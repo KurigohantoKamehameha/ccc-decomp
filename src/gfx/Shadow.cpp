@@ -33,14 +33,14 @@ void Shadow_RenderModelStub(Camera *camera)
 {
 }
 
-void Shadow_DrawTriangle(Vec4 *p, int a, unsigned int color)
+void Shadow_DrawTriangle(Vec4 *points, int a, unsigned int color)
 {
     TexColorVertex *vertex = (TexColorVertex *)sceGuGetMemory(sizeof(TexColorVertex) * 3);
     int i;
     for (i = 0; i < 3; i++) {
-        vertex[i].x = p[i].x;
-        vertex[i].y = p[i].y;
-        vertex[i].z = p[i].z;
+        vertex[i].x = points[i].x;
+        vertex[i].y = points[i].y;
+        vertex[i].z = points[i].z;
         vertex[i].color = color;
     }
     vertex[0].u = 0.0f;
@@ -52,11 +52,11 @@ void Shadow_DrawTriangle(Vec4 *p, int a, unsigned int color)
     sceGuDrawArray(4, (void *)0x19F, 3, 0, vertex);
 }
 
-unsigned int *Shadow_WriteAddress(unsigned int *p, int a, int b, int c, unsigned int d)
+unsigned int *Shadow_WriteAddress(unsigned int *cursor, int a, int b, int c, unsigned int d)
 {
-    *p++ = (a << 24) | (((d >> 24) & 0xF) << 16) | c;
-    *p++ = (b << 24) | (d & 0xFFFFFF);
-    return p;
+    *cursor++ = (a << 24) | (((d >> 24) & 0xF) << 16) | c;
+    *cursor++ = (b << 24) | (d & 0xFFFFFF);
+    return cursor;
 }
 
 struct CameraHead {
@@ -85,26 +85,26 @@ void *Shadow_Create(Model *owner)
     up.x = 0.0f;
     up.y = 1.0f;
     up.z = 0.0f;
-    int big = 0;
-    Fx *fx = new Fx;
-    if (!fx)
+    int fitsInEdram = 0;
+    Fx *shadow = new Fx;
+    if (!shadow)
         return 0;
-    fx->flags = 0;
-    fx->model = (int)owner;
-    fx->mesh = (int)Model_FindMesh((int)owner, D_089BE4D8);
-    fx->copyList = (int)Shadow_BuildCopyList((int)owner);
+    shadow->flags = 0;
+    shadow->model = (int)owner;
+    shadow->mesh = (int)Model_FindMesh((int)owner, D_089BE4D8);
+    shadow->copyList = (int)Shadow_BuildCopyList((int)owner);
     if (Size_Align16OrFail(0x4000) < Edram_GetFreeSize())
-        big = 1;
-    if (big == 1 && (fx->texture = Edram_New(0x4000, D_089BE4E4, 0xB2)) != 0)
-        fx->flags |= 2;
+        fitsInEdram = 1;
+    if (fitsInEdram == 1 && (shadow->texture = Edram_New(0x4000, D_089BE4E4, 0xB2)) != 0)
+        shadow->flags |= 2;
     else
-        fx->texture = Mem_NewArray(0x4000);
-    fx->camera.left = 0;
-    fx->camera.top = 0;
-    Camera_SetWidth((Camera *)&fx->camera, 0x80);
-    Camera_SetHeight((Camera *)&fx->camera, 0x40);
-    Camera_SetUp((Camera *)&fx->camera, (const Vec3W *)&up);
-    return fx;
+        shadow->texture = Mem_NewArray(0x4000);
+    shadow->camera.left = 0;
+    shadow->camera.top = 0;
+    Camera_SetWidth((Camera *)&shadow->camera, 0x80);
+    Camera_SetHeight((Camera *)&shadow->camera, 0x40);
+    Camera_SetUp((Camera *)&shadow->camera, (const Vec3W *)&up);
+    return shadow;
 }
 
 void Shadow_Delete(Shadow *shadow)
@@ -217,83 +217,83 @@ struct ShadowView {
     float x, y, z;
 };
 
-void Shadow_RenderModel(Shadow *shadow, ShadowView *m, unsigned int color)
+void Shadow_RenderModel(Shadow *shadow, ShadowView *actor, unsigned int color)
 {
     Vec3WA t;
     Vec3WA *pt = &t;
-    float rad;
-    Vec3WA eye, pos, d, off, dir;
-    char *ed = sceGeEdramGetAddr();
+    float radius;
+    Vec3WA eye, pos, diff, offset, dir;
+    char *edram = sceGeEdramGetAddr();
     if (!shadow)
         return;
     if (!shadow->texture)
         return;
     if (shadow->model) {
-        Model_GetBoundSphere((Model *)shadow->model, (Vec3 *)&off, &rad);
-        rad *= 0.01f;
-        off *= 0.01f;
-        rad *= 0.8f;
-        off *= 0.8f;
+        Model_GetBoundSphere((Model *)shadow->model, (Vec3 *)&offset, &radius);
+        radius *= 0.01f;
+        offset *= 0.01f;
+        radius *= 0.8f;
+        offset *= 0.8f;
     } else {
-        rad = 2.5f;
+        radius = 2.5f;
     }
-    pos.x = m->x;
-    pos.y = m->y;
-    pos.z = m->z;
-    pos += off;
+    pos.x = actor->x;
+    pos.y = actor->y;
+    pos.z = actor->z;
+    pos += offset;
     eye = pos;
     dir = BgField_GetLight()->direction;
     Normalize(t, dir);
     dir = t;
-    dir *= rad * 2.0f;
+    dir *= radius * 2.0f;
     eye += dir;
     Sub(t, eye, pos);
-    d = t;
-    float len = Length(d);
+    diff = t;
+    float dist = Length(diff);
     Camera_SetEye(&shadow->camera, (const Vec3W *)&eye);
     Camera_SetTarget(&shadow->camera, (const Vec3W *)&pos);
-    float nr = len - rad;
-    float fr = nr + rad * 2.0f;
-    Camera_SetFov(&shadow->camera, asinf(rad / len) * 2.0f);
-    Camera_SetNear(&shadow->camera, nr);
-    Camera_SetFar(&shadow->camera, fr);
+    float zNear = dist - radius;
+    float zFar = zNear + radius * 2.0f;
+    Camera_SetFov(&shadow->camera, asinf(radius / dist) * 2.0f);
+    Camera_SetNear(&shadow->camera, zNear);
+    Camera_SetFar(&shadow->camera, zFar);
     Camera_ApplyViewport(&shadow->camera);
     sceGuViewport(0x750, 0x798, 0x80, 0x40);
     sceGuClear(1);
-    void *mob = shadow->model;
-    if (mob)
-        Model_DrawMesh(mob, shadow->mesh);
+    void *model = shadow->model;
+    if (model)
+        Model_DrawMesh(model, shadow->mesh);
     sceGuCallMode(0);
     sceGuCallList(shadow->copyList);
     sceGuEnable(4);
     sceGuDrawBufferList((void *)1, (int *)0xD6000, 0x40);
     sceGuViewport(0x7A8, 0x7CC, 0x40, 0x20);
     sceGuScissor(0, 0, 0x40, 0x20);
-    sceGuTexImage(0, 0x40, 0x20, 0x40, (char *)((unsigned)ed + 0xD4000u));
+    sceGuTexImage(0, 0x40, 0x20, 0x40, (char *)((unsigned)edram + 0xD4000u));
     sceGuBlendFunc(0, 2, 3, 0, 0);
     sceGuClearColor(0);
     sceGuClear(1);
     for (int i = 0; i < 4; i++) {
         TexColorVertex *vertex = (TexColorVertex *)sceGuGetMemory(0x60);
-        Vec2 of[4];
-        of[0].x = -0.5f;
-        of[0].y = -0.5f;
-        of[1].x = 0.5f;
-        of[1].y = -0.5f;
-        of[2].x = -0.5f;
-        of[2].y = 0.5f;
-        of[3].x = 0.5f;
-        of[3].y = 0.5f;
+        Vec2 offsets[4];
+        offsets[0].x = -0.5f;
+        offsets[0].y = -0.5f;
+        offsets[1].x = 0.5f;
+        offsets[1].y = -0.5f;
+        offsets[2].x = -0.5f;
+        offsets[2].y = 0.5f;
+        offsets[3].x = 0.5f;
+        offsets[3].y = 0.5f;
         SetPos(vertex, 64.0f, 32.0f);
         for (int j = 0; j < 4; j++) {
-            vertex[j].x += of[i].x;
-            vertex[j].y += of[i].y;
+            vertex[j].x += offsets[i].x;
+            vertex[j].y += offsets[i].y;
             vertex[j].color = color;
         }
         SetUv(vertex, 64.0f, 32.0f);
         sceGuDrawArray(4, (void *)0x80019F, 4, 0, vertex);
     }
-    sceGuCopyImage(1, 0, 0, 0x40, 0x20, 0x40, (char *)((unsigned)ed + 0xD6000u), 0, 0, 0x40, shadow->texture);
+    sceGuCopyImage(1, 0, 0, 0x40, 0x20, 0x40, (char *)((unsigned)edram + 0xD6000u), 0, 0, 0x40, shadow->texture);
     sceGuTexFlush();
     sceGuTexSync();
     sceGuDrawBufferList((void *)1, (int *)0xCC000, 0x80);

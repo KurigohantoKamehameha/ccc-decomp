@@ -2,30 +2,30 @@ extern "C" {
 #include "game/save.h"
 #include "game/message_speed_funcs.h"
 
-void MessageSpeed_GetRates(int *a, int *b)
+void MessageSpeed_GetRates(int *outFirst, int *outSecond)
 {
-    int x = 4, y = 2;
+    int first = 4, second = 2;
     switch (g_Save.config.messageSpeed) {
     case 0:
-        x = 8;
-        y = 4;
+        first = 8;
+        second = 4;
         break;
     case 1:
-        x = 4;
-        y = 2;
+        first = 4;
+        second = 2;
         break;
     case 2:
-        x = 2;
-        y = 1;
+        first = 2;
+        second = 1;
         break;
     case 3:
-        x = 0;
-        y = 0;
+        first = 0;
+        second = 0;
         break;
     }
-    if (a)
-        *a = x;
-    if (b)
-        *b = y;
+    if (outFirst)
+        *outFirst = first;
+    if (outSecond)
+        *outSecond = second;
 }
 }

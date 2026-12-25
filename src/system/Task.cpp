@@ -42,10 +42,10 @@ static inline Node *NewNode(const HeapTag &tag = HeapTag())
     return node;
 }
 
-static inline void Clear(List<Item *> *l, const HeapTag &tag = HeapTag())
+static inline void Clear(List<Item *> *list, const HeapTag &tag = HeapTag())
 {
-    l->head = 0;
-    l->head = NewNode();
+    list->head = 0;
+    list->head = NewNode();
 }
 
 Task *Task_Ctor(Task *task, int owner)
@@ -75,11 +75,11 @@ Task *Task_Ctor(Task *task, int owner)
     return task;
 }
 
-void Task_RunAll(void *a, void *b)
+void Task_RunAll(void *task, void *slot)
 {
     int i;
     for (i = 0; i < 8; i++)
-        Task_RunPriority((Task *)a, (int)b, i);
+        Task_RunPriority((Task *)task, (int)slot, i);
 }
 
 int Task_ReturnFalse(void)
@@ -108,9 +108,9 @@ void Task_SetState(ScreenState *state, ScreenStateFunc method, bool force)
     Task_SetStateRef(state, &copy, force);
 }
 
-void Task_SetPhase(ScreenState *screenState, int x)
+void Task_SetPhase(ScreenState *screenState, int phase)
 {
-    screenState->phase = x;
+    screenState->phase = phase;
 }
 
 void Task_UpdateDefault(void)

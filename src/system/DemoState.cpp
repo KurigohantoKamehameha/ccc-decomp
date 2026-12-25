@@ -10,10 +10,10 @@ extern int DemoState_vtable;
 extern char D_08A1FAC8[1];
 }
 
-int **DemoState_Ctor(int **arg0)
+int **DemoState_Ctor(int **state)
 {
-    *arg0 = &DemoState_vtable;
-    return arg0;
+    *state = &DemoState_vtable;
+    return state;
 }
 
 template <class T> struct R {
@@ -38,13 +38,13 @@ struct T {
     static void operator delete(void *p) { Heap_FreeOrFail(Heap_Get(3), p); }
 };
 
-void DemoState_Dtor(void *tArg, int f)
+void DemoState_Dtor(void *stateArg, int flag)
 {
-    T *t = (T *)tArg;
-    if (t) {
-        t->vt = FlowState_vtable;
-        if (f & 1) {
-            R<T> r(t);
+    T *state = (T *)stateArg;
+    if (state) {
+        state->vt = FlowState_vtable;
+        if (flag & 1) {
+            R<T> r(state);
             Heap_FreeOrFail(Heap_Get(3), r.p);
         }
     }
@@ -52,8 +52,8 @@ void DemoState_Dtor(void *tArg, int f)
 
 int DemoState_Open(void)
 {
-    int r0 = DemoScene_Create();
-    if (r0 == 0) {
+    int created = DemoScene_Create();
+    if (created == 0) {
         return 0;
     }
     DemoScene_Open();
@@ -78,8 +78,8 @@ void DemoState_Close(int a, int b, int c, int d)
 
 int DemoState_UpdateClose(void)
 {
-    int r0 = DemoScene_UpdateClose();
-    if (r0 == 0) {
+    int done = DemoScene_UpdateClose();
+    if (done == 0) {
         return 0;
     }
     DemoScene_Destroy();
@@ -108,9 +108,9 @@ void *DemoState_New(void)
     g_GameState.nextState = 0;
     A *z = 0;
     NewR r(z);
-    void *m = Heap_NewTaggedOrFail(Heap_Get(3), 8, 2, 0x10, D_08A1FAC8, 0x9E);
-    A *res = r.p;
-    if (m)
-        res = new (m) A;
-    return res;
+    void *mem = Heap_NewTaggedOrFail(Heap_Get(3), 8, 2, 0x10, D_08A1FAC8, 0x9E);
+    A *state = r.p;
+    if (mem)
+        state = new (mem) A;
+    return state;
 }

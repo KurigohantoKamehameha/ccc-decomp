@@ -20,17 +20,17 @@ struct CamAnimView {
     float roll;
 };
 
-void CamAnim_Apply(CamAnim *anim, CamAnimView *c, float *time, Vec3WA *origin, bool loop, float angle)
+void CamAnim_Apply(CamAnim *anim, CamAnimView *view, float *time, Vec3WA *origin, bool loop, float angle)
 {
     Vec3WA p, s, d, n, base, up, dir, rel;
     Vec3WA *pup = &up;
-    float len = (float)anim->length;
+    float length = (float)anim->length;
     if (loop) {
-        if (len < *time)
+        if (length < *time)
             *time = 0.0f;
     } else {
-        if (len < *time)
-            *time = len;
+        if (length < *time)
+            *time = length;
     }
     CamAnim_SamplePosition((Vec3 *)&p, anim->position, *time);
     base = p;
@@ -40,8 +40,8 @@ void CamAnim_Apply(CamAnim *anim, CamAnimView *c, float *time, Vec3WA *origin, b
     CamAnim_SamplePosition((Vec3 *)&d, anim->look, *time);
     Add(s, d, *origin);
     Add(p, s, base);
-    c->pos = p;
-    Sub(d, c->pos, *origin);
+    view->pos = p;
+    Sub(d, view->pos, *origin);
     rel = d;
     Vec3_RotateAxis((Vec3W *)&d, (Vec3W *)&rel, (Vec3W *)&up, angle);
     dir = d;
@@ -49,25 +49,25 @@ void CamAnim_Apply(CamAnim *anim, CamAnimView *c, float *time, Vec3WA *origin, b
     Vec3WA *pn = &n;
     Scale(s, *pn, Length(rel));
     Add(d, *origin, s);
-    c->pos = d;
+    view->pos = d;
     if (anim->flags & 2) {
-        Vec3WA q, u, ang;
-        Mat44A m;
-        Vec4A r, f;
+        Vec3WA q, u, angles;
+        Mat44A matrix;
+        Vec4A transformed, f;
         Vec3WA v;
-        CamAnim_SampleAngles((Vec3 *)&ang, anim->rotation, *time);
-        Vfpu_Mat4Identity(&m);
-        sceVfpuMatrix4RotX(&m, &m, ang.x * 0.017453292f);
-        sceVfpuMatrix4RotY(&m, &m, ang.y * 0.017453292f);
-        sceVfpuMatrix4RotZ(&m, &m, ang.z * 0.017453292f);
-        float l = -Length(rel);
+        CamAnim_SampleAngles((Vec3 *)&angles, anim->rotation, *time);
+        Vfpu_Mat4Identity(&matrix);
+        sceVfpuMatrix4RotX(&matrix, &matrix, angles.x * 0.017453292f);
+        sceVfpuMatrix4RotY(&matrix, &matrix, angles.y * 0.017453292f);
+        sceVfpuMatrix4RotZ(&matrix, &matrix, angles.z * 0.017453292f);
+        float negDistance = -Length(rel);
         f.x = 0.0f;
         f.y = 0.0f;
-        f.z = l;
+        f.z = negDistance;
         f.w = 0.0f;
         Vec4A *pf = &f;
-        Vfpu_Mat4TransformVec4(&r, &m, pf);
-        float x = r.x, y = r.y, z = r.z;
+        Vfpu_Mat4TransformVec4(&transformed, &matrix, pf);
+        float x = transformed.x, y = transformed.y, z = transformed.z;
         v.x = x;
         v.y = y;
         v.z = z;
@@ -76,16 +76,16 @@ void CamAnim_Apply(CamAnim *anim, CamAnimView *c, float *time, Vec3WA *origin, b
         dir = q;
         Normalize(u, dir);
         Vec3WA *pu = &u;
-        Add(q, c->pos, *pu);
-        c->look = q;
+        Add(q, view->pos, *pu);
+        view->look = q;
     } else {
         Vec3WA q, u, v, w;
         Vec3WA *pq = &q;
         CamAnim_SamplePosition((Vec3 *)&v, anim->rotation, *time);
         Add(u, v, *origin);
         Add(q, u, base);
-        c->look = q;
-        Sub(v, c->look, *origin);
+        view->look = q;
+        Sub(v, view->look, *origin);
         rel = v;
         Vec3_RotateAxis((Vec3W *)&v, (Vec3W *)&rel, (Vec3W *)&up, angle);
         dir = v;
@@ -93,21 +93,21 @@ void CamAnim_Apply(CamAnim *anim, CamAnimView *c, float *time, Vec3WA *origin, b
         Vec3WA *pw = &w;
         Scale(u, *pw, Length(rel));
         Add(v, *origin, u);
-        c->look = v;
+        view->look = v;
     }
     {
-        float k = 1.7647059f;
-        float f = CamAnim_SampleFocalLength(&anim->fov, *time);
-        f = atanf(35.991871f / (f * 2.0f)) * 2.0f;
-        c->fov = atanf(tanf(f * 0.5f) / k) * 2.0f;
+        float aspect = 1.7647059f;
+        float focalLength = CamAnim_SampleFocalLength(&anim->fov, *time);
+        focalLength = atanf(35.991871f / (focalLength * 2.0f)) * 2.0f;
+        view->fov = atanf(tanf(focalLength * 0.5f) / aspect) * 2.0f;
     }
     if (anim->flags & 2) {
-        Vec3WA ang;
-        CamAnim_SampleAngles((Vec3 *)&ang, anim->rotation, *time);
-        c->roll = -ang.z;
+        Vec3WA angles;
+        CamAnim_SampleAngles((Vec3 *)&angles, anim->rotation, *time);
+        view->roll = -angles.z;
     } else {
-        c->roll = -CamAnim_SampleFocalLength(&anim->roll, *time);
+        view->roll = -CamAnim_SampleFocalLength(&anim->roll, *time);
     }
-    c->flags |= 2;
-    c->flags |= 1;
+    view->flags |= 2;
+    view->flags |= 1;
 }

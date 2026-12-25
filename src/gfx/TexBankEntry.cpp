@@ -3,12 +3,12 @@
 
 void TexBankEntry_Reset(ActorTextures *actorTextures)
 {
-    int *p = (int *)actorTextures;
-    if (p) {
-        p[0] = -1;
-        p[1] = 0;
-        p[2] = 0;
-        p[3] = 0;
+    int *words = (int *)actorTextures;
+    if (words) {
+        words[0] = -1;
+        words[1] = 0;
+        words[2] = 0;
+        words[3] = 0;
     }
 }
 

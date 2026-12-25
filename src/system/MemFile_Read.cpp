@@ -2,19 +2,19 @@
 #include "game/mem_file_funcs.h"
 
 extern "C" {
-unsigned int MemFile_Read(int param_1, unsigned int param_2, unsigned char *param_3, int param_4, unsigned int param_5)
+unsigned int MemFile_Read(int data, unsigned int fileSize, unsigned char *dst, int offset, unsigned int size)
 {
     unsigned int new_var;
-    void *new_var2;
-    if (param_1 == 0) {
+    void *src;
+    if (data == 0) {
         return 0;
     }
-    new_var2 = (void *)(param_1 + param_4);
-    if (param_2 < (param_4 + param_5)) {
-        new_var = param_2;
-        param_5 = param_5 - ((param_4 + param_5) - new_var);
+    src = (void *)(data + offset);
+    if (fileSize < (offset + size)) {
+        new_var = fileSize;
+        size = size - ((offset + size) - new_var);
     }
-    memcpy(param_3, new_var2, param_5);
-    return param_5;
+    memcpy(dst, src, size);
+    return size;
 }
 }

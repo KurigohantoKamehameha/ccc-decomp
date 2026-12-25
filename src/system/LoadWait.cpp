@@ -13,10 +13,10 @@ bool LoadWait_Create(int *arg0)
 {
     if (!g_LoadWait) {
         struct LoadWait *loadWait = 0;
-        struct LoadWait *p = (struct LoadWait *)Mem_New(0x48);
-        if (p) {
-            LoadWait_Ctor(p);
-            loadWait = p;
+        struct LoadWait *wait = (struct LoadWait *)Mem_New(0x48);
+        if (wait) {
+            LoadWait_Ctor(wait);
+            loadWait = wait;
         }
         g_LoadWait = loadWait;
     }
@@ -45,12 +45,12 @@ void LoadWait_Close(void)
 
 void LoadWait_Update(void)
 {
-    int r0 = Pak_PendingCount();
-    if (r0 != 0) {
+    int pending = Pak_PendingCount();
+    if (pending != 0) {
         return;
     }
-    int r1 = (int)GameFlow_Get();
-    GameFlow_CloseLoadState((GameFlow *)r1);
+    int gameFlow = (int)GameFlow_Get();
+    GameFlow_CloseLoadState((GameFlow *)gameFlow);
 }
 
 void LoadWait_Draw(void)
@@ -66,22 +66,22 @@ void *LoadWait_Ctor(LoadWait *loadWait)
     return loadWait;
 }
 
-void LoadWait_Dtor(LoadWait *loadWait, int f)
+void LoadWait_Dtor(LoadWait *loadWait, int flag)
 {
     if (loadWait) {
         loadWait->vtable = LoadWait_vtable;
         Task_Dtor((Task *)loadWait, 0);
-        if (f & 1)
+        if (flag & 1)
             Mem_Free(loadWait);
     }
 }
 
-void LoadWait_ShowScreen(void *arg0)
+void LoadWait_ShowScreen(void *loadWait)
 {
     LoadScreen_SetMode(1);
 }
 
-void LoadWait_HideScreen(void *arg0)
+void LoadWait_HideScreen(void *loadWait)
 {
     LoadScreen_SetMode(0);
 }

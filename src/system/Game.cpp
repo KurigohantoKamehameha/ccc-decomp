@@ -83,18 +83,18 @@ int sceKernelCheckCallback(void);
 extern "C" {
 int func_08806D18(void)
 {
-    int r = 0;
+    int result = 0;
     if (Event_IsActive())
         return 0;
     if (g_GameState.pauseMode)
         return 0;
     if (Field_HasFlag(0x400) || Field_HasFlag(0x40000))
-        r = 1;
+        result = 1;
     if (Party_IsDown()) {
         Field_SetFlag(0x4000);
-        r = 1;
+        result = 1;
     }
-    return r;
+    return result;
 }
 }
 
@@ -150,12 +150,12 @@ void Game_ReleaseAll(void)
     Field_ReleaseLists();
 }
 
-unsigned int Game_OnPowerEvent(unsigned int param_1, unsigned int param_2)
+unsigned int Game_OnPowerEvent(unsigned int arg, unsigned int flags)
 {
-    if ((param_2 & 0x10000) != 0) {
+    if ((flags & 0x10000) != 0) {
         Battle_RequestSuspend();
     }
-    if ((param_2 & 0x40000) != 0) {
+    if ((flags & 0x40000) != 0) {
         Battle_RequestResume();
     }
     return 0;
@@ -166,33 +166,33 @@ static inline int HasFlag(void *v, const char *s, unsigned char n)
     return Str_InList((const char *)v, (const char **)s, n);
 }
 
-int Game_PickFileHeap(void *v)
+int Game_PickFileHeap(void *name)
 {
     switch (g_Save.playerId) {
     case 0:
-        if (HasFlag(v, D_08A29678, 4))
+        if (HasFlag(name, D_08A29678, 4))
             return 4;
         break;
     case 1:
-        if (HasFlag(v, D_08A29688, 4))
+        if (HasFlag(name, D_08A29688, 4))
             return 4;
         break;
     }
     switch (g_Save.servantId) {
     case CHARA_SABER:
-        if (HasFlag(v, D_08A29698, 5))
+        if (HasFlag(name, D_08A29698, 5))
             return 5;
         break;
     case CHARA_ARCHER:
-        if (HasFlag(v, D_08A296AC, 5))
+        if (HasFlag(name, D_08A296AC, 5))
             return 5;
         break;
     case CHARA_CASTER:
-        if (HasFlag(v, D_08A296C0, 5))
+        if (HasFlag(name, D_08A296C0, 5))
             return 5;
         break;
     case CHARA_GILGAMESH:
-        if (HasFlag(v, D_08A296D4, 4))
+        if (HasFlag(name, D_08A296D4, 4))
             return 5;
         break;
     }
@@ -212,9 +212,9 @@ int Game_IsCatchUpStep(void)
     return g_CatchUpStep;
 }
 
-void Game_SetCatchUpStep(int v)
+void Game_SetCatchUpStep(int step)
 {
-    g_CatchUpStep = v;
+    g_CatchUpStep = step;
 }
 
 void Game_FrameStub()
@@ -237,9 +237,9 @@ int Game_Exit(void)
     return 0;
 }
 
-void Game_SetSuspended(unsigned char x)
+void Game_SetSuspended(unsigned char suspended)
 {
-    g_GameSuspended = x;
+    g_GameSuspended = suspended;
 }
 
 struct S1 {
@@ -273,7 +273,7 @@ inline void *operator new(unsigned int size)
 
 void Game_InitSystem(void)
 {
-    unsigned int tm[4];
+    unsigned int time[4];
     sceKernelChangeCurrentThreadAttr(0, 0x4000);
     sceKernelRegisterExitCallback(sceKernelCreateCallback(D_08A21158, (void (*)())Game_Exit, 0));
     sceImposeSetLanguageMode(0, 0);
@@ -300,8 +300,8 @@ void Game_InitSystem(void)
     EffectSystem_Init(0, 0);
     EffectSystem_SetFlag10(1);
     EffectSystem_SetWorkBuffer((int)Edram_New(0x10000, D_08A21160, 0x16E));
-    sceRtcGetCurrentClockLocalTime(tm);
-    srand(tm[3]);
+    sceRtcGetCurrentClockLocalTime(time);
+    srand(time[3]);
     ScreenFilter_Clear();
     (*(char *)&g_GameRunning) = 1;
     GameFlow_Init();

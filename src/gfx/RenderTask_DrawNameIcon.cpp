@@ -18,25 +18,25 @@ void Surface_CtorWithImage(Surface *, SurfacePos *, int, int, int, int);
 void __record_needed_destruction(void *);
 }
 
-static inline void SetPrio(Surface *surface, int p)
+static inline void SetPrio(Surface *surface, int layer)
 {
-    surface->layer = p;
+    surface->layer = layer;
 }
 
-int RenderTask_DrawNameIcon(MobLayout *res, RenderTask *renderTask)
+int RenderTask_DrawNameIcon(MobLayout *layout, RenderTask *renderTask)
 {
     const char *name = (const char *)renderTask->data;
     int r = 1;
-    if (!name || ((MobPart *)res->parts)[(int)renderTask->param].frame == -1)
+    if (!name || ((MobPart *)layout->parts)[(int)renderTask->param].frame == -1)
         return r;
     {
         MobPart *part = &((MobPart *)((MobLayout *)LayoutRes_Get(0x20, 1))->parts)[renderTask->param2];
         if (!part->color.rgba[3])
             return r;
         {
-            void *q = (void *)SkillIcon_Get();
-            if (q)
-                SkillIcon_RequestFromNamePlate((SkillIcon *)q);
+            void *skillIcon = (void *)SkillIcon_Get();
+            if (skillIcon)
+                SkillIcon_RequestFromNamePlate((SkillIcon *)skillIcon);
             int id = NamePlate_FindIconId(name);
             if (id != -1)
                 D_08A2A388 = id;

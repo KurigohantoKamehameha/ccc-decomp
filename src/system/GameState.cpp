@@ -3,10 +3,10 @@
 #include "game/libc_funcs.h"
 #include "game/save.h"
 
-void GameState_Set(int arg0)
+void GameState_Set(int pauseMode)
 {
-    (*(int *)&g_GameState) = arg0;
-    if (arg0 != 0) {
+    (*(int *)&g_GameState) = pauseMode;
+    if (pauseMode != 0) {
         EffectSystem_SetPaused(1);
         return;
     }
@@ -15,15 +15,15 @@ void GameState_Set(int arg0)
 
 int GameState_NextSerial(void)
 {
-    int v = g_GameState.serial++;
-    if (!(v < 10000))
-        v = 0;
-    return v;
+    int serial = g_GameState.serial++;
+    if (!(serial < 10000))
+        serial = 0;
+    return serial;
 }
 
-void GameState_SetAiValue(int p0)
+void GameState_SetAiValue(int aiValue)
 {
-    g_GameState.aiValue = p0;
+    g_GameState.aiValue = aiValue;
 }
 
 int GameState_GetAiValue(void)
@@ -33,7 +33,7 @@ int GameState_GetAiValue(void)
 
 int GameState_Reset(void)
 {
-    int result = (int)memset((&g_GameState), 0, 0x64);
+    int result = (int)memset(&g_GameState, 0, 0x64);
     g_GameState.nextArea = -1;
     g_GameState.fC = -1;
     return result;

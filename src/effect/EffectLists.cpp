@@ -27,10 +27,10 @@ void EffectLists_Create(int p0)
 void EffectLists_Destroy(int p0)
 {
     if (!(p0 == 0)) {
-        EffectList_Destroy((EffectList *)(&g_BattleEffectList));
+        EffectList_Destroy((EffectList *)&g_BattleEffectList);
         return;
     }
-    EffectList_Destroy((EffectList *)(&g_FieldEffectList));
+    EffectList_Destroy((EffectList *)&g_FieldEffectList);
 }
 
 void *EffectLists_NewEffect(int p0, int p1, EffectPack *effectPack, int p3)
@@ -51,14 +51,14 @@ void EffectLists_Delete(int p0)
     if (p0 == 0) {
         return;
     }
-    EffectList_Delete((EffectList *)(&g_FieldEffectList), (Effect *)p0);
-    EffectList_Delete((EffectList *)(&g_BattleEffectList), (Effect *)p0);
+    EffectList_Delete((EffectList *)&g_FieldEffectList, (Effect *)p0);
+    EffectList_Delete((EffectList *)&g_BattleEffectList, (Effect *)p0);
 }
 
 int EffectLists_GetCount(int arg0, int arg1)
 {
-    int r0 = EffectList_GetCount((EffectList *)(&g_FieldEffectList));
-    int r1 = EffectList_GetCount((EffectList *)(&g_BattleEffectList));
+    int r0 = EffectList_GetCount((EffectList *)&g_FieldEffectList);
+    int r1 = EffectList_GetCount((EffectList *)&g_BattleEffectList);
     return (r0 + r1);
 }
 
@@ -71,28 +71,28 @@ void EffectLists_Update(float v)
 void EffectLists_DrawFront(int p0)
 {
     if (!(p0 == 0)) {
-        EffectList_DrawFront((EffectList *)(&g_BattleEffectList));
+        EffectList_DrawFront((EffectList *)&g_BattleEffectList);
         return;
     }
-    EffectList_DrawFront((EffectList *)(&g_FieldEffectList));
+    EffectList_DrawFront((EffectList *)&g_FieldEffectList);
 }
 
 void EffectLists_DrawBack(int p0)
 {
     if (!(p0 == 0)) {
-        EffectList_DrawBack((EffectList *)(&g_BattleEffectList));
+        EffectList_DrawBack((EffectList *)&g_BattleEffectList);
         return;
     }
-    EffectList_DrawBack((EffectList *)(&g_FieldEffectList));
+    EffectList_DrawBack((EffectList *)&g_FieldEffectList);
 }
 
 void EffectLists_DrawOverlay(int p0)
 {
     if (!(p0 == 0)) {
-        EffectList_DrawOverlay((EffectList *)(&g_BattleEffectList));
+        EffectList_DrawOverlay((EffectList *)&g_BattleEffectList);
         return;
     }
-    EffectList_DrawOverlay((EffectList *)(&g_FieldEffectList));
+    EffectList_DrawOverlay((EffectList *)&g_FieldEffectList);
 }
 
 int EffectLists_Contains(int effect)
@@ -100,14 +100,14 @@ int EffectLists_Contains(int effect)
     if (!(effect == 0)) {
         int r0 = EffectSystem_IsBattle();
         if (!(r0 == 0)) {
-            int r2 = EffectList_Contains((&g_BattleEffectList), (void *)effect);
+            int r2 = EffectList_Contains(&g_BattleEffectList, (void *)effect);
             if (!(r2 != 0)) {
-                int r3 = EffectList_Contains((&g_FieldEffectList), (void *)effect);
+                int r3 = EffectList_Contains(&g_FieldEffectList, (void *)effect);
                 return r3;
             }
             return 0x1;
         }
-        int r1 = EffectList_Contains((&g_FieldEffectList), (void *)effect);
+        int r1 = EffectList_Contains(&g_FieldEffectList, (void *)effect);
         return r1;
     }
     return 0;

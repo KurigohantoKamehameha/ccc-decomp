@@ -7,11 +7,11 @@ extern "C" {
 
 void GameCamera_StepFov(GameCamera *camera)
 {
-    int temp_a0;
+    int frames;
 
-    temp_a0 = camera->fovFrames;
-    if (temp_a0 > 0) {
-        camera->fovFrames = (int)(temp_a0 - 1);
+    frames = camera->fovFrames;
+    if (frames > 0) {
+        camera->fovFrames = (int)(frames - 1);
         GameCamera_SetFov(camera, GameCamera_GetFov(camera) + (camera->fovStep * 0.017453292f));
     }
 }

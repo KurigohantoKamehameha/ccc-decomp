@@ -48,17 +48,17 @@ void ScreenBreak_UpdateMatrices(void)
 void ScreenBreak_Update(void)
 {
     ScreenBreak *screenBreak = &g_ScreenBreak;
-    signed char f = screenBreak->flags;
-    if (!(f & 1) || !g_ScreenBreak.work)
+    signed char flags = screenBreak->flags;
+    if (!(flags & 1) || !g_ScreenBreak.work)
         return;
     screenBreak->frame++;
     screenBreak->totalFrames++;
-    if (screenBreak->duration < screenBreak->frame || (f & 0x10)) {
+    if (screenBreak->duration < screenBreak->frame || (flags & 0x10)) {
         ScreenFx_Stop();
         return;
     }
     if (screenBreak->holdFrames < screenBreak->frame) {
-        screenBreak->flags = f | 4;
+        screenBreak->flags = flags | 4;
         if (!(screenBreak->flags & 8))
             screenBreak->frame--;
     }
@@ -92,17 +92,17 @@ void ScreenBreak_UpdateQuads(void)
 {
     int i;
     int n;
-    int v;
+    int alpha;
     if (!(g_ScreenBreak.flags & 8)) {
         g_ScreenBreak.noiseAlpha = Random_Next() & 0xFF;
     } else {
         n = 20 - g_ScreenBreak.frame;
         if (n < 1)
             n = 1;
-        v = g_ScreenBreak.noiseAlpha - g_ScreenBreak.noiseAlpha / n;
-        if (v < 0)
-            v = 0;
-        g_ScreenBreak.noiseAlpha = v;
+        alpha = g_ScreenBreak.noiseAlpha - g_ScreenBreak.noiseAlpha / n;
+        if (alpha < 0)
+            alpha = 0;
+        g_ScreenBreak.noiseAlpha = alpha;
     }
     for (i = 0; i < 126; i++) {
         if (g_ScreenBreak.work->delay[i] < g_ScreenBreak.totalFrames / 2) {
@@ -111,11 +111,11 @@ void ScreenBreak_UpdateQuads(void)
             g_ScreenBreak.work->blue[i] -= 0x20;
         }
         if (g_ScreenBreak.holdFrames < g_ScreenBreak.frame) {
-            v = g_ScreenBreak.work->alpha[i] -
-                g_ScreenBreak.work->alpha[i] / (g_ScreenBreak.duration - g_ScreenBreak.frame);
-            if (v < 0)
-                v = 0;
-            g_ScreenBreak.work->alpha[i] = v;
+            alpha = g_ScreenBreak.work->alpha[i] -
+                    g_ScreenBreak.work->alpha[i] / (g_ScreenBreak.duration - g_ScreenBreak.frame);
+            if (alpha < 0)
+                alpha = 0;
+            g_ScreenBreak.work->alpha[i] = alpha;
             Vfpu_Vec3Add(
                 &g_ScreenBreak.work->rotation[i], &g_ScreenBreak.work->rotation[i], &g_ScreenBreak.work->spin[i]);
             Vfpu_Vec3Add(
@@ -180,7 +180,7 @@ void ScreenBreak_Start(int kind)
     {
         void *tex = EffectScreen_GetDrawBuffer();
         char *vram = sceGeEdramGetAddr();
-        int st = (int)sceGuGetAllStatus();
+        int savedStatus = (int)sceGuGetAllStatus();
         Vtx *vertex;
         sceGuDrawBufferList((void *)1, (int *)0xCC000, 0x100);
         sceGuDisable(5);
@@ -220,7 +220,7 @@ void ScreenBreak_Start(int kind)
         sceGuCopyImage(1, 0, 0, 0x100, 0x80, 0x100, (void *)((unsigned int)vram + 0xCC000u), 0, 0, 0x100, snap->data);
         sceGuTexSync();
         sceGuTexFlush();
-        sceGuSetAllStatus((void *)st);
+        sceGuSetAllStatus((void *)savedStatus);
         snap->busy = 1;
         snap->b4 = 0;
         snap->ready = 1;
@@ -327,13 +327,13 @@ void ScreenBreak_InitQuads(void)
 void ScreenBreak_DrawQuads(int arg0)
 {
     unsigned int rgb = 0x00FFFF00;
-    int st;
+    int savedStatus;
     struct Mat44A m0, m1, m2;
     struct Vec3WA at, eye, up;
     struct Mat44A m3, m4;
     if (!(g_ScreenBreak.flags & 1) || !(g_ScreenBreak.flags & 2) || !g_ScreenBreak.work)
         return;
-    st = (int)sceGuGetAllStatus();
+    savedStatus = (int)sceGuGetAllStatus();
     sceGuSetAllStatus(0);
     at.x = 0.0f;
     at.y = 0.0f;
@@ -377,33 +377,33 @@ void ScreenBreak_DrawQuads(int arg0)
         int count = 0;
         int i;
         struct ColorVertex *p;
-        int idx = 0;
+        int vertIndex = 0;
         for (i = 0; i < 0x7E; i++) {
-            vertex[idx].x = g_ScreenBreak.work->quads[i].v[0].x;
-            vertex[idx].y = g_ScreenBreak.work->quads[i].v[0].y;
-            vertex[idx].z = 0.0f;
-            vertex[idx].color = ((unsigned int)g_ScreenBreak.work->alpha[i] << 24) | rgb;
-            idx++;
-            vertex[idx].x = g_ScreenBreak.work->quads[i].v[1].x;
-            vertex[idx].y = g_ScreenBreak.work->quads[i].v[1].y;
-            vertex[idx].z = 0.0f;
-            vertex[idx].color = ((unsigned int)g_ScreenBreak.work->alpha[i] << 24) | rgb;
-            idx++;
-            vertex[idx].x = g_ScreenBreak.work->quads[i].v[3].x;
-            vertex[idx].y = g_ScreenBreak.work->quads[i].v[3].y;
-            vertex[idx].color = ((unsigned int)g_ScreenBreak.work->alpha[i] << 24) | rgb;
-            vertex[idx].z = 0.0f;
-            idx++;
-            vertex[idx].x = g_ScreenBreak.work->quads[i].v[2].x;
-            vertex[idx].y = g_ScreenBreak.work->quads[i].v[2].y;
-            vertex[idx].z = 0.0f;
-            vertex[idx].color = ((unsigned int)g_ScreenBreak.work->alpha[i] << 24) | rgb;
-            idx++;
-            vertex[idx].x = g_ScreenBreak.work->quads[i].v[0].x;
-            vertex[idx].y = g_ScreenBreak.work->quads[i].v[0].y;
-            vertex[idx].z = 0.0f;
-            vertex[idx].color = ((unsigned int)g_ScreenBreak.work->alpha[i] << 24) | rgb;
-            idx++;
+            vertex[vertIndex].x = g_ScreenBreak.work->quads[i].v[0].x;
+            vertex[vertIndex].y = g_ScreenBreak.work->quads[i].v[0].y;
+            vertex[vertIndex].z = 0.0f;
+            vertex[vertIndex].color = ((unsigned int)g_ScreenBreak.work->alpha[i] << 24) | rgb;
+            vertIndex++;
+            vertex[vertIndex].x = g_ScreenBreak.work->quads[i].v[1].x;
+            vertex[vertIndex].y = g_ScreenBreak.work->quads[i].v[1].y;
+            vertex[vertIndex].z = 0.0f;
+            vertex[vertIndex].color = ((unsigned int)g_ScreenBreak.work->alpha[i] << 24) | rgb;
+            vertIndex++;
+            vertex[vertIndex].x = g_ScreenBreak.work->quads[i].v[3].x;
+            vertex[vertIndex].y = g_ScreenBreak.work->quads[i].v[3].y;
+            vertex[vertIndex].color = ((unsigned int)g_ScreenBreak.work->alpha[i] << 24) | rgb;
+            vertex[vertIndex].z = 0.0f;
+            vertIndex++;
+            vertex[vertIndex].x = g_ScreenBreak.work->quads[i].v[2].x;
+            vertex[vertIndex].y = g_ScreenBreak.work->quads[i].v[2].y;
+            vertex[vertIndex].z = 0.0f;
+            vertex[vertIndex].color = ((unsigned int)g_ScreenBreak.work->alpha[i] << 24) | rgb;
+            vertIndex++;
+            vertex[vertIndex].x = g_ScreenBreak.work->quads[i].v[0].x;
+            vertex[vertIndex].y = g_ScreenBreak.work->quads[i].v[0].y;
+            vertex[vertIndex].z = 0.0f;
+            vertex[vertIndex].color = ((unsigned int)g_ScreenBreak.work->alpha[i] << 24) | rgb;
+            vertIndex++;
             count++;
         }
         sceGuDrawArrayN(2, 0x19C, 5, count, 0, vertex);
@@ -411,7 +411,7 @@ void ScreenBreak_DrawQuads(int arg0)
     EffectCamera_GetProjection((Mat4 *)&m3);
     sceGuSetMatrix(0, &m3);
     sceGuSetMatrix(1, EffectCamera_GetView(&m4));
-    sceGuSetAllStatus((void *)st);
+    sceGuSetAllStatus((void *)savedStatus);
 }
 
 typedef struct InitShardsCorner {
@@ -459,11 +459,11 @@ static inline unsigned char Mod(unsigned int a, unsigned char m)
         SET_UV(2)                                                                                                      \
         SET_UV(3)                                                                                                      \
         SET_UV(4)                                                                                                      \
-        SET_UV(5) SET_UV(6) SET_UV(7) g_ScreenBreak.work->shards[n].v[0].color =                                       \
-            g_ScreenBreak.work->shards[n].v[1].color = g_ScreenBreak.work->shards[n].v[2].color =                      \
-                g_ScreenBreak.work->shards[n].v[3].color = g_ScreenBreak.work->shards[n].v[4].color =                  \
-                    g_ScreenBreak.work->shards[n].v[5].color = g_ScreenBreak.work->shards[n].v[6].color =              \
-                        g_ScreenBreak.work->shards[n].v[7].color = -1;                                                 \
+        SET_UV(5)                                                                                                      \
+        SET_UV(6) SET_UV(7) g_ScreenBreak.work->shards[n].v[0].color = g_ScreenBreak.work->shards[n].v[1].color =      \
+            g_ScreenBreak.work->shards[n].v[2].color = g_ScreenBreak.work->shards[n].v[3].color =                      \
+                g_ScreenBreak.work->shards[n].v[4].color = g_ScreenBreak.work->shards[n].v[5].color =                  \
+                    g_ScreenBreak.work->shards[n].v[6].color = g_ScreenBreak.work->shards[n].v[7].color = -1;          \
         g_ScreenBreak.work->alpha[n] = g_ScreenBreak.work->red[n] = g_ScreenBreak.work->green[n] =                     \
             g_ScreenBreak.work->blue[n] = 255;                                                                         \
         do {                                                                                                           \
@@ -534,17 +534,17 @@ void ScreenBreak_UpdateShards(void)
 {
     int i;
     int n;
-    int v;
+    int alpha;
     if (!(g_ScreenBreak.flags & 8)) {
         g_ScreenBreak.noiseAlpha = Random_Next() & 0xFF;
     } else {
         n = 20 - g_ScreenBreak.frame;
         if (n < 1)
             n = 1;
-        v = g_ScreenBreak.noiseAlpha - g_ScreenBreak.noiseAlpha / n;
-        if (v < 0)
-            v = 0;
-        g_ScreenBreak.noiseAlpha = v;
+        alpha = g_ScreenBreak.noiseAlpha - g_ScreenBreak.noiseAlpha / n;
+        if (alpha < 0)
+            alpha = 0;
+        g_ScreenBreak.noiseAlpha = alpha;
     }
     for (i = 0; i < 105; i++) {
         if (g_ScreenBreak.work->delay[i] < g_ScreenBreak.totalFrames / 2) {
@@ -559,11 +559,11 @@ void ScreenBreak_UpdateShards(void)
                 g_ScreenBreak.work->blue[i] = 0xFF;
         }
         if (g_ScreenBreak.work->delay[i] < g_ScreenBreak.frame / 2 && g_ScreenBreak.holdFrames < g_ScreenBreak.frame) {
-            v = g_ScreenBreak.work->alpha[i] -
-                g_ScreenBreak.work->alpha[i] / (g_ScreenBreak.duration - g_ScreenBreak.frame);
-            if (v < 0)
-                v = 0;
-            g_ScreenBreak.work->alpha[i] = v;
+            alpha = g_ScreenBreak.work->alpha[i] -
+                    g_ScreenBreak.work->alpha[i] / (g_ScreenBreak.duration - g_ScreenBreak.frame);
+            if (alpha < 0)
+                alpha = 0;
+            g_ScreenBreak.work->alpha[i] = alpha;
             Vfpu_Vec3Add(
                 &g_ScreenBreak.work->velocity[i], &g_ScreenBreak.work->velocity[i], &g_ScreenBreak.work->velocity[i]);
             Vfpu_Vec3Add((Vec3 *)&g_ScreenBreak.work->shards[i].v[0].x, (Vec3 *)&g_ScreenBreak.work->shards[i].v[0].x,
@@ -575,13 +575,13 @@ void ScreenBreak_UpdateShards(void)
 void ScreenBreak_DrawShards(int arg0)
 {
     unsigned int rgb = 0x00FFFF00;
-    int st;
+    int savedStatus;
     struct Mat44A m0, m1, m2;
     struct Vec3WA at, eye, up;
     struct Mat44A m3, m4;
     if (!(g_ScreenBreak.flags & 1) || !(g_ScreenBreak.flags & 2) || !g_ScreenBreak.work)
         return;
-    st = (int)sceGuGetAllStatus();
+    savedStatus = (int)sceGuGetAllStatus();
     sceGuSetAllStatus(0);
     at.x = 0.0f;
     at.y = 0.0f;
@@ -624,43 +624,43 @@ void ScreenBreak_DrawShards(int arg0)
         struct ColorVertex *vertex = (struct ColorVertex *)sceGuGetMemory(0x2DF0);
         int count = 0;
         int i;
-        int idx = 0;
+        int vertIndex = 0;
         for (i = 0; i < 0x69; i++) {
-            vertex[idx].x = g_ScreenBreak.work->shards[i].v[1].x;
-            vertex[idx].y = g_ScreenBreak.work->shards[i].v[1].y;
-            vertex[idx].z = 0.0f;
-            vertex[idx].color = ((unsigned int)g_ScreenBreak.work->alpha[i] << 24) | rgb;
-            idx++;
-            vertex[idx].x = g_ScreenBreak.work->shards[i].v[2].x;
-            vertex[idx].y = g_ScreenBreak.work->shards[i].v[2].y;
-            vertex[idx].z = 0.0f;
-            vertex[idx].color = ((unsigned int)g_ScreenBreak.work->alpha[i] << 24) | rgb;
-            idx++;
-            vertex[idx].x = g_ScreenBreak.work->shards[i].v[3].x;
-            vertex[idx].y = g_ScreenBreak.work->shards[i].v[3].y;
-            vertex[idx].color = ((unsigned int)g_ScreenBreak.work->alpha[i] << 24) | rgb;
-            vertex[idx].z = 0.0f;
-            idx++;
-            vertex[idx].x = g_ScreenBreak.work->shards[i].v[4].x;
-            vertex[idx].y = g_ScreenBreak.work->shards[i].v[4].y;
-            vertex[idx].z = 0.0f;
-            vertex[idx].color = ((unsigned int)g_ScreenBreak.work->alpha[i] << 24) | rgb;
-            idx++;
-            vertex[idx].x = g_ScreenBreak.work->shards[i].v[5].x;
-            vertex[idx].y = g_ScreenBreak.work->shards[i].v[5].y;
-            vertex[idx].z = 0.0f;
-            vertex[idx].color = ((unsigned int)g_ScreenBreak.work->alpha[i] << 24) | rgb;
-            idx++;
-            vertex[idx].x = g_ScreenBreak.work->shards[i].v[6].x;
-            vertex[idx].y = g_ScreenBreak.work->shards[i].v[6].y;
-            vertex[idx].z = 0.0f;
-            vertex[idx].color = ((unsigned int)g_ScreenBreak.work->alpha[i] << 24) | rgb;
-            idx++;
-            vertex[idx].x = g_ScreenBreak.work->shards[i].v[7].x;
-            vertex[idx].y = g_ScreenBreak.work->shards[i].v[7].y;
-            vertex[idx].z = 0.0f;
-            vertex[idx].color = ((unsigned int)g_ScreenBreak.work->alpha[i] << 24) | rgb;
-            idx++;
+            vertex[vertIndex].x = g_ScreenBreak.work->shards[i].v[1].x;
+            vertex[vertIndex].y = g_ScreenBreak.work->shards[i].v[1].y;
+            vertex[vertIndex].z = 0.0f;
+            vertex[vertIndex].color = ((unsigned int)g_ScreenBreak.work->alpha[i] << 24) | rgb;
+            vertIndex++;
+            vertex[vertIndex].x = g_ScreenBreak.work->shards[i].v[2].x;
+            vertex[vertIndex].y = g_ScreenBreak.work->shards[i].v[2].y;
+            vertex[vertIndex].z = 0.0f;
+            vertex[vertIndex].color = ((unsigned int)g_ScreenBreak.work->alpha[i] << 24) | rgb;
+            vertIndex++;
+            vertex[vertIndex].x = g_ScreenBreak.work->shards[i].v[3].x;
+            vertex[vertIndex].y = g_ScreenBreak.work->shards[i].v[3].y;
+            vertex[vertIndex].color = ((unsigned int)g_ScreenBreak.work->alpha[i] << 24) | rgb;
+            vertex[vertIndex].z = 0.0f;
+            vertIndex++;
+            vertex[vertIndex].x = g_ScreenBreak.work->shards[i].v[4].x;
+            vertex[vertIndex].y = g_ScreenBreak.work->shards[i].v[4].y;
+            vertex[vertIndex].z = 0.0f;
+            vertex[vertIndex].color = ((unsigned int)g_ScreenBreak.work->alpha[i] << 24) | rgb;
+            vertIndex++;
+            vertex[vertIndex].x = g_ScreenBreak.work->shards[i].v[5].x;
+            vertex[vertIndex].y = g_ScreenBreak.work->shards[i].v[5].y;
+            vertex[vertIndex].z = 0.0f;
+            vertex[vertIndex].color = ((unsigned int)g_ScreenBreak.work->alpha[i] << 24) | rgb;
+            vertIndex++;
+            vertex[vertIndex].x = g_ScreenBreak.work->shards[i].v[6].x;
+            vertex[vertIndex].y = g_ScreenBreak.work->shards[i].v[6].y;
+            vertex[vertIndex].z = 0.0f;
+            vertex[vertIndex].color = ((unsigned int)g_ScreenBreak.work->alpha[i] << 24) | rgb;
+            vertIndex++;
+            vertex[vertIndex].x = g_ScreenBreak.work->shards[i].v[7].x;
+            vertex[vertIndex].y = g_ScreenBreak.work->shards[i].v[7].y;
+            vertex[vertIndex].z = 0.0f;
+            vertex[vertIndex].color = ((unsigned int)g_ScreenBreak.work->alpha[i] << 24) | rgb;
+            vertIndex++;
             count++;
         }
         sceGuDrawArrayN(2, 0x19C, 7, count, 0, vertex);
@@ -669,5 +669,5 @@ void ScreenBreak_DrawShards(int arg0)
     sceGuSetMatrix(0, &m3);
     sceGuSetMatrix(1, EffectCamera_GetView(&m4));
     EffectScreen_DrawNoise(g_ScreenBreak.noiseAlpha);
-    sceGuSetAllStatus((void *)st);
+    sceGuSetAllStatus((void *)savedStatus);
 }

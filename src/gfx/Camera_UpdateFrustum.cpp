@@ -15,29 +15,29 @@ extern "C" {
 Mat4A Mat4_Inverse(Mat4A *);
 }
 
-inline void Set(Vec3WA &t, float x, float y, float z)
+inline void Set(Vec3WA &out, float x, float y, float z)
 {
-    t.x = x;
-    t.y = y;
-    t.z = z;
+    out.x = x;
+    out.y = y;
+    out.z = z;
 }
 
-inline void Xf(Vec3WA &o, Mat4A *m, const Vec3WA &a)
+inline void Xf(Vec3WA &out, Mat4A *matrix, const Vec3WA &input)
 {
-    Vec4A r, i;
-    i.x = a.x;
-    i.y = a.y;
-    i.z = a.z;
+    Vec4A transformed, i;
+    i.x = input.x;
+    i.y = input.y;
+    i.z = input.z;
     i.w = 1.0f;
-    Vfpu_Mat4TransformVec4(&r, m, &i);
-    if (r.w != 0.0f) {
-        o.x = r.x / r.w;
-        o.y = r.y / r.w;
-        o.z = r.z / r.w;
+    Vfpu_Mat4TransformVec4(&transformed, matrix, &i);
+    if (transformed.w != 0.0f) {
+        out.x = transformed.x / transformed.w;
+        out.y = transformed.y / transformed.w;
+        out.z = transformed.z / transformed.w;
     } else {
-        o.x = r.x;
-        o.y = r.y;
-        o.z = r.z;
+        out.x = transformed.x;
+        out.y = transformed.y;
+        out.z = transformed.z;
     }
 }
 

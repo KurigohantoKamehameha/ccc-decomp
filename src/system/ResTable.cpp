@@ -21,39 +21,39 @@ typedef struct Entry8E5 {
 int ResTable_LoadFile(const char *path, ResTableEntry *resTableEntry, int a2)
 {
     int i;
-    Entry8E5 *x;
+    Entry8E5 *items;
     int *flags;
     resTableEntry->data = (void *)File_Load(path, 0, 0, -1, 0, 0);
     if (!resTableEntry->data)
         return 0;
     resTableEntry->count = PackFile_GetCount((ObjFilePack *)resTableEntry);
-    x = (Entry8E5 *)Mem_NewArray(resTableEntry->count * 8);
-    memset(x, 0, resTableEntry->count * 8);
+    items = (Entry8E5 *)Mem_NewArray(resTableEntry->count * 8);
+    memset(items, 0, resTableEntry->count * 8);
     flags = (int *)PackFile_GetSizes(resTableEntry);
     for (i = 0; i < resTableEntry->count; i++) {
         if (flags[i]) {
             int j, id;
-            const char *s;
-            x[i].item = (MobAnim *)PackFile_GetData((ObjFilePack *)resTableEntry, i);
-            x[i].item->tracks = (MobAnimTrack *)MobAnim_GetTracks(x[i].item);
-            for (j = 0; j < x[i].item->trackCount; j++) {
-                x[i].item->tracks[j].keys = (void *)MobAnim_GetTrackKeys(x[i].item, j);
+            const char *name;
+            items[i].item = (MobAnim *)PackFile_GetData((ObjFilePack *)resTableEntry, i);
+            items[i].item->tracks = (MobAnimTrack *)MobAnim_GetTracks(items[i].item);
+            for (j = 0; j < items[i].item->trackCount; j++) {
+                items[i].item->tracks[j].keys = (void *)MobAnim_GetTrackKeys(items[i].item, j);
             }
             id = i;
-            s = PackFile_GetName((ObjFilePack *)resTableEntry, i);
-            if (s)
-                id = atoi(s);
-            x[i].id = id;
+            name = PackFile_GetName((ObjFilePack *)resTableEntry, i);
+            if (name)
+                id = atoi(name);
+            items[i].id = id;
         } else {
-            x[i].item = 0;
+            items[i].item = 0;
         }
     }
     resTableEntry->id = a2;
-    resTableEntry->resource = x;
+    resTableEntry->resource = items;
     return 1;
 }
 
-void *ResTable_Add(const char *a, int id)
+void *ResTable_Add(const char *path, int id)
 {
     int i;
     ResTableEntry *entry;
@@ -65,12 +65,12 @@ void *ResTable_Add(const char *a, int id)
     }
     if (i == 256)
         return 0;
-    return (void *)ResTable_LoadFile(a, entry, id);
+    return (void *)ResTable_LoadFile(path, entry, id);
 }
 
-void ResTable_FreeSlot(int i)
+void ResTable_FreeSlot(int slotIndex)
 {
-    ResTableEntry *entry = &g_ResTable[i];
+    ResTableEntry *entry = &g_ResTable[slotIndex];
     if (entry->resource) {
         Mem_FreeHeap3(entry->resource);
         if (entry->data) {
@@ -108,7 +108,7 @@ ResTableEntry *ResTable_Get(int id)
     return entry;
 }
 
-double *ResTable_GetItem(int id, int k)
+double *ResTable_GetItem(int id, int index)
 {
     int i;
     ResTableEntry *entry;
@@ -118,7 +118,7 @@ double *ResTable_GetItem(int id, int k)
     }
     if (i == 256)
         return 0;
-    return (double *)entry->resource + k;
+    return (double *)entry->resource + index;
 }
 
 void ResTable_InitStatic(void)

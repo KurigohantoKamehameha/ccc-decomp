@@ -364,5 +364,5 @@ Effect *EffectSlots_FindByKey2(int key)
 
 void EffectSlots_InitGlobal(void)
 {
-    __vec_new((&g_EffectSlots), 0x24, 0x10, (&EffectSlot_Ctor));
+    __vec_new(&g_EffectSlots, 0x24, 0x10, &EffectSlot_Ctor);
 }

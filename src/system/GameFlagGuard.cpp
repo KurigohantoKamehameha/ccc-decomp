@@ -10,10 +10,10 @@ GameFlagGuard *GameFlagGuard_Ctor(GameFlagGuard *guard)
     return guard;
 }
 
-void GameFlagGuard_Dtor(void *p, int flag)
+void GameFlagGuard_Dtor(void *guard, int flag)
 {
-    if (p && (flag & 1))
-        Mem_Free(p);
+    if (guard && (flag & 1))
+        Mem_Free(guard);
 }
 
 void GameFlagGuard_Set(GameFlagGuard *guard)
@@ -22,9 +22,9 @@ void GameFlagGuard_Set(GameFlagGuard *guard)
     g_GameState.flags = (g_GameState.flags | 0x100000);
 }
 
-void GameFlagGuard_Restore(unsigned char *arg0)
+void GameFlagGuard_Restore(unsigned char *wasSet)
 {
-    if (*arg0 == 0) {
+    if (*wasSet == 0) {
         g_GameState.flags = (int)(g_GameState.flags & 0xFFEFFFFF);
     }
 }

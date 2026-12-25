@@ -20,9 +20,9 @@
 #include "game/system_dialog_funcs.h"
 #include "game/system_dialog_globals.h"
 
-void Frame_SetEffectsBeforeUi(unsigned char x)
+void Frame_SetEffectsBeforeUi(unsigned char enabled)
 {
-    g_EffectsBeforeUi = x;
+    g_EffectsBeforeUi = enabled;
 }
 
 void Frame_Begin(void)
@@ -44,17 +44,17 @@ void Frame_End(void)
     }
     BgField_DrawCurrentFrontModels();
     if (g_GameState.screenParams[0] | g_GameState.screenParams[4] | g_GameState.screenParams[7]) {
-        ScreenBuffers fx;
-        ScreenFx_Ctor(&fx);
-        ScreenFx_Begin(&fx);
+        ScreenBuffers buffers;
+        ScreenFx_Ctor(&buffers);
+        ScreenFx_Begin(&buffers);
         if (g_GameState.screenParams[0])
             ScreenFx_DrawBloom(
-                &fx, g_GameState.screenParams[1], g_GameState.screenParams[2], g_GameState.screenParams[3]);
+                &buffers, g_GameState.screenParams[1], g_GameState.screenParams[2], g_GameState.screenParams[3]);
         if (g_GameState.screenParams[4])
-            ScreenFx_DrawZoom(&fx, g_GameState.screenParams[6], (float)g_GameState.screenParams[5]);
+            ScreenFx_DrawZoom(&buffers, g_GameState.screenParams[6], (float)g_GameState.screenParams[5]);
         if (g_GameState.screenParams[7])
-            ScreenFx_DrawShifted(&fx, g_GameState.screenParams[8], g_GameState.screenParams[9]);
-        ScreenFx_End(&fx);
+            ScreenFx_DrawShifted(&buffers, g_GameState.screenParams[8], g_GameState.screenParams[9]);
+        ScreenFx_End(&buffers);
     }
     ScreenFilter_Draw(0);
     GfxCmd_FlushFront();
@@ -66,9 +66,9 @@ void Frame_End(void)
     Gfx_WaitVblank(g_FrameInterval);
     SystemDialog_UpdateDialogs((SystemDialog *)g_SystemDialog);
     {
-        void *p = InstallTask_Get();
-        if (p)
-            InstallTask_UpdateDialog((InstallTask *)p);
+        void *installTask = InstallTask_Get();
+        if (installTask)
+            InstallTask_UpdateDialog((InstallTask *)installTask);
     }
     Gfx_SwapBuffers();
 }

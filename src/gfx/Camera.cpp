@@ -35,33 +35,33 @@ Camera *Camera_Ctor(Camera *camera)
     return camera;
 }
 
-void Camera_Dtor(void *p, int flag)
+void Camera_Dtor(void *camera, int flag)
 {
-    if (p && (flag & 1))
-        Mem_Free(p);
+    if (camera && (flag & 1))
+        Mem_Free(camera);
 }
 
-void Camera_SetWidth(Camera *camera, int v)
+void Camera_SetWidth(Camera *camera, int width)
 {
-    camera->width = v;
+    camera->width = width;
     camera->dirty |= 1;
 }
 
-void Camera_SetHeight(Camera *camera, int v)
+void Camera_SetHeight(Camera *camera, int height)
 {
-    camera->height = v;
+    camera->height = height;
     camera->dirty |= 1;
 }
 
-void Camera_SetFov(Camera *camera, float v)
+void Camera_SetFov(Camera *camera, float fov)
 {
-    camera->fov = v;
+    camera->fov = fov;
     camera->dirty |= 1;
 }
 
-void Camera_SetNear(Camera *camera, float v)
+void Camera_SetNear(Camera *camera, float zNear)
 {
-    camera->zNear = v;
+    camera->zNear = zNear;
     camera->dirty |= 1;
 }
 
@@ -70,9 +70,9 @@ float Camera_GetNear(Camera *camera)
     return camera->zNear;
 }
 
-void Camera_SetFar(Camera *camera, float v)
+void Camera_SetFar(Camera *camera, float zFar)
 {
-    camera->zFar = v;
+    camera->zFar = zFar;
     camera->dirty |= 1;
 }
 
@@ -92,26 +92,27 @@ float *Camera_GetProjection(Camera *camera)
 
 void Camera_BuildProjection(Camera *camera)
 {
-    float m[16];
-    sceVfpuPerspectiveMatrix(m, camera->fov, (float)camera->width / (float)camera->height, camera->zNear, camera->zFar);
-    memcpy(camera->projection, m, 0x40);
+    float matrix[16];
+    sceVfpuPerspectiveMatrix(
+        matrix, camera->fov, (float)camera->width / (float)camera->height, camera->zNear, camera->zFar);
+    memcpy(camera->projection, matrix, 0x40);
 }
 
-void Camera_SetEye(Camera *camera, const Vec3W *v)
+void Camera_SetEye(Camera *camera, const Vec3W *eye)
 {
-    camera->eye = *v;
+    camera->eye = *eye;
     camera->dirty |= 2;
 }
 
-void Camera_SetTarget(Camera *camera, const Vec3W *v)
+void Camera_SetTarget(Camera *camera, const Vec3W *target)
 {
-    camera->target = *v;
+    camera->target = *target;
     camera->dirty |= 2;
 }
 
-void Camera_SetUp(Camera *camera, const Vec3W *v)
+void Camera_SetUp(Camera *camera, const Vec3W *up)
 {
-    camera->up = *v;
+    camera->up = *up;
     camera->dirty |= 2;
 }
 
@@ -127,7 +128,7 @@ void *Camera_GetView(Camera *camera)
 void Camera_BuildView(Camera *camera)
 {
     Vec4 eye, at, up;
-    float m[16];
+    float matrix[16];
     eye.x = camera->eye.x;
     eye.y = camera->eye.y;
     eye.z = camera->eye.z;
@@ -140,9 +141,9 @@ void Camera_BuildView(Camera *camera)
     up.y = camera->up.y;
     up.z = camera->up.z;
     up.w = 1.0f;
-    Vfpu_Mat4LookAt(m, &eye, &at, &up);
-    sceVfpuMatrix4RotZ(m, m, camera->roll * 0.017453292f);
-    memcpy(camera->view, m, 0x40);
+    Vfpu_Mat4LookAt(matrix, &eye, &at, &up);
+    sceVfpuMatrix4RotZ(matrix, matrix, camera->roll * 0.017453292f);
+    memcpy(camera->view, matrix, 0x40);
 }
 
 float Camera_GetYaw(Camera *camera)
@@ -155,13 +156,13 @@ Mat4 *Camera_GetInverseRotation(Camera *camera)
 {
     Camera_GetView(camera);
     if (camera->dirty & 4) {
-        Mat4 t;
+        Mat4 inverse;
         memcpy(&camera->inverseRotation, camera->view, sizeof(Mat4));
         camera->inverseRotation.m[12] = 0.0f;
         camera->inverseRotation.m[13] = 0.0f;
         camera->inverseRotation.m[14] = 0.0f;
-        Mat4_Inverse(&t, &camera->inverseRotation);
-        camera->inverseRotation = t;
+        Mat4_Inverse(&inverse, &camera->inverseRotation);
+        camera->inverseRotation = inverse;
         camera->dirty &= ~4;
     }
     return &camera->inverseRotation;
@@ -205,34 +206,34 @@ static inline void minv(Mat4V *m)
     *m = r;
 }
 
-void *Camera_GetListenerMatrix(Camera *cam)
+void *Camera_GetListenerMatrix(Camera *camera)
 {
-    Vec4A t0;
+    Vec4A diff;
     Vec4A eye;
     Vec4A at;
     Vec4A up;
     Vec4A zAxis;
     Mat4V mat;
     Vec4A xTmp;
-    eye.x = cam->eye.x;
-    eye.y = cam->eye.y;
-    eye.z = cam->eye.z;
+    eye.x = camera->eye.x;
+    eye.y = camera->eye.y;
+    eye.z = camera->eye.z;
     eye.w = 1.0f;
-    at.x = cam->target.x;
-    at.y = cam->target.y;
-    at.z = cam->target.z;
+    at.x = camera->target.x;
+    at.y = camera->target.y;
+    at.z = camera->target.z;
     at.w = 1.0f;
-    up.x = cam->up.x;
-    up.y = cam->up.y;
-    up.z = cam->up.z;
+    up.x = camera->up.x;
+    up.y = camera->up.y;
+    up.z = camera->up.z;
     up.w = 1.0f;
-    zAxis = vnorm((t0 = vsub(&at, &eye), &t0));
+    zAxis = vnorm((diff = vsub(&at, &eye), &diff));
     Vfpu_Vec4Cross(&xTmp, &up, &zAxis);
     build_axes(&mat, &xTmp, &zAxis);
     mat.r3 = eye;
     minv(&mat);
-    memcpy(((Mat4V *)&cam->listenerMatrix), &mat, 0x40);
-    return ((Mat4V *)&cam->listenerMatrix);
+    memcpy(((Mat4V *)&camera->listenerMatrix), &mat, 0x40);
+    return ((Mat4V *)&camera->listenerMatrix);
 }
 
 void Camera_ApplyViewport(Camera *camera)
@@ -243,12 +244,13 @@ void Camera_ApplyViewport(Camera *camera)
     dx = (camera->width == 480) ? 0 : (camera->width >> 1);
     dy = (camera->height == 272) ? 0 : (camera->height >> 1);
     {
-        float ox = camera->offsetX;
-        float oy = camera->offsetY;
-        float ow = camera->originWidth;
-        float oh = camera->originHeight;
-        sceGuViewport((int)((float)(camera->left - dx + 2048) + ox), (int)((float)(camera->top - dy + 2048) + oy),
-            (int)((float)camera->width + ow), (int)((float)camera->height + oh));
+        float offsetX = camera->offsetX;
+        float offsetY = camera->offsetY;
+        float originWidth = camera->originWidth;
+        float originHeight = camera->originHeight;
+        sceGuViewport((int)((float)(camera->left - dx + 2048) + offsetX),
+            (int)((float)(camera->top - dy + 2048) + offsetY), (int)((float)camera->width + originWidth),
+            (int)((float)camera->height + originHeight));
     }
     camera->viewportX = (float)(camera->left - dx + 2048);
     camera->viewportY = (float)(camera->top - dy + 2048);
@@ -278,43 +280,43 @@ static inline void xform(Vec3 *v, Mat44A *m)
     }
 }
 
-Vec3 *Camera_Project(Camera *cam, Vec3 *dst, Vec3 *src)
+Vec3 *Camera_Project(Camera *camera, Vec3 *dst, Vec3 *src)
 {
-    Mat44A m;
-    Vec3 v;
-    Vec3 *pv = &v;
-    v.x = src->x;
-    v.y = src->y;
-    v.z = src->z;
-    memcpy(&m, Camera_GetView(cam), 0x40);
-    xform(&v, &m);
-    memcpy(&m, Camera_GetProjection(cam), 0x40);
-    xform(&v, &m);
-    Vfpu_Mat4Identity(&m);
-    m.m[0][0] = cam->width * 0.5f;
-    m.m[1][1] = -cam->height * 0.5f;
-    m.m[3][0] = cam->width * 0.5f;
-    m.m[3][1] = cam->height * 0.5f;
-    xform(&v, &m);
-    dst->x = v.x + cam->left;
-    dst->y = v.y + cam->top;
-    dst->z = v.z;
+    Mat44A matrix;
+    Vec3 pos;
+    Vec3 *pv = &pos;
+    pos.x = src->x;
+    pos.y = src->y;
+    pos.z = src->z;
+    memcpy(&matrix, Camera_GetView(camera), 0x40);
+    xform(&pos, &matrix);
+    memcpy(&matrix, Camera_GetProjection(camera), 0x40);
+    xform(&pos, &matrix);
+    Vfpu_Mat4Identity(&matrix);
+    matrix.m[0][0] = camera->width * 0.5f;
+    matrix.m[1][1] = -camera->height * 0.5f;
+    matrix.m[3][0] = camera->width * 0.5f;
+    matrix.m[3][1] = camera->height * 0.5f;
+    xform(&pos, &matrix);
+    dst->x = pos.x + camera->left;
+    dst->y = pos.y + camera->top;
+    dst->z = pos.z;
     return dst;
 }
 
-int Camera_TestSphere(Camera *camera, void *a, float t)
+int Camera_TestSphere(Camera *camera, void *center, float radius)
 {
-    void *b = a;
+    void *b = center;
     Camera_UpdateFrustum(camera);
-    return Frustum_TestSphere((Vec3 *)b, (Plane *)&camera->frustumPlanes, ((char *)&camera->frustumCorners), 1, t);
+    return Frustum_TestSphere((Vec3 *)b, (Plane *)&camera->frustumPlanes, ((char *)&camera->frustumCorners), 1, radius);
 }
 
-void Camera_ApplyView(void *c)
+void Camera_ApplyView(void *camera)
 {
-    Gfx_SetViewMatrix((const float *)Camera_GetView((Camera *)c));
+    Gfx_SetViewMatrix((const float *)Camera_GetView((Camera *)camera));
 }
 
-void Camera_ApplyProjection(void *c)
+void Camera_ApplyProjection(void *camera)
 {
-    Gfx_SetProjectionMatrix(Camera_GetProjection((Camera *)c));
+    Gfx_SetProjectionMatrix(Camera_GetProjection((Camera *)camera));
 }

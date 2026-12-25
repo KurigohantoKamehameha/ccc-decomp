@@ -5,6 +5,6 @@ extern "C" char D_089BE5B0[];
 
 int Dns_SetKey(int fd)
 {
-    int r = sceIoIoctl(fd, 0x04100001, D_089BE5B0, 0x10, 0, 0);
-    return r != 0 ? -1 : 0;
+    int result = sceIoIoctl(fd, 0x04100001, D_089BE5B0, 0x10, 0, 0);
+    return result != 0 ? -1 : 0;
 }

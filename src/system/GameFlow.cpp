@@ -29,14 +29,14 @@ void *GameFlow_Get(void)
     return ((char *)&g_GameFlow);
 }
 
-void GameFlow_SetOnClose(GameFlow *gameFlow, int x)
+void GameFlow_SetOnClose(GameFlow *gameFlow, int callback)
 {
-    gameFlow->onClose = x;
+    gameFlow->onClose = callback;
 }
 
-void GameFlow_SetOnOpened(GameFlow *gameFlow, int x)
+void GameFlow_SetOnOpened(GameFlow *gameFlow, int callback)
 {
-    gameFlow->onOpened = x;
+    gameFlow->onOpened = callback;
 }
 
 void GameFlow_RequestNext(GameFlow *gameFlow)
@@ -78,10 +78,10 @@ GameFlow *GameFlow_Ctor(GameFlow *gameFlow)
     return gameFlow;
 }
 
-void GameFlow_Dtor(void *p, int flag)
+void GameFlow_Dtor(void *gameFlow, int flag)
 {
-    if (p && (flag & 1))
-        Mem_Free(p);
+    if (gameFlow && (flag & 1))
+        Mem_Free(gameFlow);
 }
 
 struct Scene {
@@ -203,11 +203,11 @@ void *GameFlow_New(void)
 {
     A *z = 0;
     R r(z);
-    void *m = Heap_NewTaggedOrFail(Heap_Get(3), 4, 2, 16, D_08A21124, 0x9E);
-    A *res = r.p;
-    if (m)
-        res = new (m) A;
-    return res;
+    void *mem = Heap_NewTaggedOrFail(Heap_Get(3), 4, 2, 16, D_08A21124, 0x9E);
+    A *state = r.p;
+    if (mem)
+        state = new (mem) A;
+    return state;
 }
 
 void GameFlow_InitOnCloseStub(void)

@@ -47,22 +47,22 @@ void Model_Unload(Model *model)
     Model_ReleaseDrawLists(model);
     if (!(((int)model->skinMatrices) == 0)) {
         Model_FreeMemory(model, model->skinMatrices);
-        model->skinMatrices = (Mat4 *)(0);
+        model->skinMatrices = (Mat4 *)0;
     }
     if (!(((int)model->boneMatrices) == 0)) {
         Model_FreeMemory(model, model->boneMatrices);
-        model->boneMatrices = (Mat4 *)(0);
+        model->boneMatrices = (Mat4 *)0;
     }
     if (!(((int)model->textures) == 0)) {
-        __vec_delete(((int)model->textures), -1, 0x18, (&TexRef_Dtor), 0x1, 0);
-        model->textures = (void *)(0);
+        __vec_delete(((int)model->textures), -1, 0x18, &TexRef_Dtor, 0x1, 0);
+        model->textures = (void *)0;
     }
     if (!(model->tagged8 != 0)) {
         if (!(((int)model->data) == 0)) {
             ObjFile_FindValueByKey(((int)model->data));
             Model_DeleteTextures(model);
             File_Free(model->data);
-            model->data = (void *)(0);
+            model->data = (void *)0;
         }
     }
 }

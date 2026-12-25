@@ -26,19 +26,19 @@ extern Mat4A D_08AEFE80;
 
 Mat4A *Emitter_BuildRotation(Emitter *emitter, void *r)
 {
-    Vfpu_Mat4Identity((&D_08AEFE80));
+    Vfpu_Mat4Identity(&D_08AEFE80);
     if (!((-0.00001f < ((V3 *)r)->v[0] < 0.00001f) && (-0.00001f < ((V3 *)r)->v[1] < 0.00001f) &&
             (-0.00001f < ((V3 *)r)->v[2] < 0.00001f))) {
         if (((V3 *)r)->x != 0.0f && ((V3 *)r)->y == 0.0f && ((V3 *)r)->z == 0.0f) {
-            sceVfpuMatrix4RotX((&D_08AEFE80), (&D_08AEFE80), ((V3 *)r)->x);
+            sceVfpuMatrix4RotX(&D_08AEFE80, &D_08AEFE80, ((V3 *)r)->x);
             return &D_08AEFE80;
         }
         if (((V3 *)r)->x == 0.0f && ((V3 *)r)->y != 0.0f && ((V3 *)r)->z == 0.0f) {
-            sceVfpuMatrix4RotY((&D_08AEFE80), (&D_08AEFE80), ((V3 *)r)->y);
+            sceVfpuMatrix4RotY(&D_08AEFE80, &D_08AEFE80, ((V3 *)r)->y);
             return &D_08AEFE80;
         }
         if (((V3 *)r)->x == 0.0f && ((V3 *)r)->y == 0.0f && ((V3 *)r)->z != 0.0f) {
-            sceVfpuMatrix4RotZ((&D_08AEFE80), (&D_08AEFE80), ((V3 *)r)->z);
+            sceVfpuMatrix4RotZ(&D_08AEFE80, &D_08AEFE80, ((V3 *)r)->z);
             return &D_08AEFE80;
         }
         float z, y, x;

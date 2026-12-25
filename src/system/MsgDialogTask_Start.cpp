@@ -9,12 +9,12 @@ typedef struct MsgParam {
 
 int MsgDialog_Start(void *, MsgParam);
 
-void MsgDialogTask_Start(MsgDialogTask *obj, MsgParam p)
+void MsgDialogTask_Start(MsgDialogTask *task, MsgParam params)
 {
-    if (MsgDialog_Start(&obj->dialog, p) != 0) {
+    if (MsgDialog_Start(&task->dialog, params) != 0) {
         int z1 = 0;
         int z2 = 0;
-        obj->busy = 1;
+        task->busy = 1;
         Pad_SetEnabled((PadRepeat *)&g_Pad, z1, z2);
     }
 }

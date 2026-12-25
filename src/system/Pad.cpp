@@ -26,10 +26,10 @@ PadRepeat *Pad_Init(PadRepeat *padRepeat)
     return padRepeat;
 }
 
-void Pad_Dtor(void *p, int flag)
+void Pad_Dtor(void *pad, int flag)
 {
-    if (p && (flag & 1))
-        Mem_Free(p);
+    if (pad && (flag & 1))
+        Mem_Free(pad);
 }
 
 void Pad_Clear(PadRepeat *padRepeat)
@@ -42,12 +42,12 @@ void Pad_Clear(PadRepeat *padRepeat)
     padRepeat->masked = 0xFFFF;
 }
 
-void Pad_SetEnabled(PadRepeat *padRepeat, unsigned char a, unsigned char b)
+void Pad_SetEnabled(PadRepeat *padRepeat, unsigned char enabled, unsigned char preserveState)
 {
-    if (padRepeat->enabled != a) {
-        padRepeat->enabled = a;
-        if (!b) {
-            if (!a)
+    if (padRepeat->enabled != enabled) {
+        padRepeat->enabled = enabled;
+        if (!preserveState) {
+            if (!enabled)
                 Pad_Clear(padRepeat);
             else
                 padRepeat->masked = 0xFFFF;
@@ -55,31 +55,31 @@ void Pad_SetEnabled(PadRepeat *padRepeat, unsigned char a, unsigned char b)
     }
 }
 
-unsigned char Pad_IsRepeat(PadRepeat *padRepeat, int i, int mod, unsigned int th)
+unsigned char Pad_IsRepeat(PadRepeat *padRepeat, int buttonIndex, int interval, unsigned int threshold)
 {
-    int r;
-    int d;
-    if (padRepeat->buttons[i].time == 1)
+    int result;
+    int elapsed;
+    if (padRepeat->buttons[buttonIndex].time == 1)
         return 1;
-    if (padRepeat->buttons[i].time < th)
+    if (padRepeat->buttons[buttonIndex].time < threshold)
         return 0;
-    d = padRepeat->buttons[i].time - th;
-    r = 0;
-    if (d == 0 || d % mod == 0)
-        r = 1;
-    return r;
+    elapsed = padRepeat->buttons[buttonIndex].time - threshold;
+    result = 0;
+    if (elapsed == 0 || elapsed % interval == 0)
+        result = 1;
+    return result;
 }
 
-unsigned char Pad_IsFastRepeat(PadRepeat *padRepeat, int i)
+unsigned char Pad_IsFastRepeat(PadRepeat *padRepeat, int buttonIndex)
 {
-    if (padRepeat->buttons[i].time < 0x20)
-        return Pad_IsRepeat(padRepeat, i, 2, 0x10);
-    return Pad_IsRepeat(padRepeat, i, 1, 0);
+    if (padRepeat->buttons[buttonIndex].time < 0x20)
+        return Pad_IsRepeat(padRepeat, buttonIndex, 2, 0x10);
+    return Pad_IsRepeat(padRepeat, buttonIndex, 1, 0);
 }
 
-unsigned char Pad_IsMenuRepeat(PadRepeat *padRepeat, int i)
+unsigned char Pad_IsMenuRepeat(PadRepeat *padRepeat, int buttonIndex)
 {
-    return Pad_IsRepeat(padRepeat, i, 4, 8);
+    return Pad_IsRepeat(padRepeat, buttonIndex, 4, 8);
 }
 
 struct __attribute__((aligned(16))) V {
@@ -167,9 +167,9 @@ static inline V operator*(const V &a, float k)
     return r;
 }
 
-void Pad_Update(Pad *pArg)
+void Pad_Update(Pad *padArg)
 {
-    UpdatePad *pad = (UpdatePad *)pArg;
+    UpdatePad *pad = (UpdatePad *)padArg;
     V unused, unused2;
     V *pu = &unused;
     V *pu2 = &unused2;
@@ -192,7 +192,7 @@ void Pad_Update(Pad *pArg)
         int y = Center(pad->cur.ly);
         pad->x = Axis(x);
         pad->y = Axis(y);
-        float dead = 0.37795275f;
+        float deadzone = 0.37795275f;
         float fx = (float)x / 127.0f;
         float fy = (float)-y / 127.0f;
         V dir;
@@ -209,21 +209,21 @@ void Pad_Update(Pad *pArg)
         } else {
             dir = V(0.0f, 0.0f, 1.0f, 0.0f);
         }
-        float m = MaxF(AbsF(fx), AbsF(fy));
-        float k;
-        if (!(dead < m))
-            k = 0.0f;
+        float maxAxis = MaxF(AbsF(fx), AbsF(fy));
+        float magnitude;
+        if (!(deadzone < maxAxis))
+            magnitude = 0.0f;
         else
-            k = (m - dead) / (1.0f - dead);
-        pad->stick = dir * k;
-        unsigned int b = pad->cur.buttons;
-        b |= (pad->y > 0.0f) << 18;
-        b |= (pad->x < 0.0f) << 19;
+            magnitude = (maxAxis - deadzone) / (1.0f - deadzone);
+        pad->stick = dir * magnitude;
+        unsigned int buttons = pad->cur.buttons;
+        buttons |= (pad->y > 0.0f) << 18;
+        buttons |= (pad->x < 0.0f) << 19;
         int add = ((pad->y < 0.0f) << 16) | ((pad->x > 0.0f) << 17);
-        b |= add;
+        buttons |= add;
         if (pad->masked) {
-            pad->masked &= b;
-            b &= ~pad->masked;
+            pad->masked &= buttons;
+            buttons &= ~pad->masked;
             if (pad->masked & 0xF) {
                 if ((pad->y < 0.0f && (pad->masked & 0xC)) || (pad->y > 0.0f && (pad->masked & 0xE))) {
                     pad->y = 0.0f;
@@ -235,9 +235,9 @@ void Pad_Update(Pad *pArg)
                 }
             }
         }
-        pad->buttons = b;
+        pad->buttons = buttons;
         for (int i = 0; i < 16; i++) {
-            if (b & D_089BE7A8[i]) {
+            if (buttons & D_089BE7A8[i]) {
                 pad->e[i].state = IsDown(pad, i) ? 1 : 0;
                 pad->e[i].time++;
             } else {

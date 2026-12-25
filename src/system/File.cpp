@@ -23,30 +23,30 @@ extern void func_0897C1E8(int);
 extern char D_089BE770[];
 }
 
-void File_SetHeapPicker(void *f)
+void File_SetHeapPicker(void *picker)
 {
-    D_08A29A08 = f;
+    D_08A29A08 = picker;
 }
 
 typedef long long s64;
 
-void *File_LoadDirect(const char *path, int flags, int *out, int heap, void *(*get)(unsigned int, int), void *put)
+void *File_LoadDirect(const char *path, int flags, int *outSize, int heap, void *(*get)(unsigned int, int), void *put)
 {
     s64 size;
     int state;
     char buf[256];
-    void *p;
+    void *buffer;
     sprintf(buf, D_089BE6EC, path);
     if (Binder_GetFileSize((int)buf, (int)&size)) {
         return 0;
     }
     if ((flags & 0x20000) && get && put)
-        p = get((unsigned int)size, 0x10);
+        buffer = get((unsigned int)size, 0x10);
     else if (flags & 4)
-        p = Heap_NewTaggedOrFail(Heap_Get(heap), (unsigned int)size, 3, 0x10, D_089BE6B8, 0xFF);
+        buffer = Heap_NewTaggedOrFail(Heap_Get(heap), (unsigned int)size, 3, 0x10, D_089BE6B8, 0xFF);
     else
-        p = Heap_NewOrFail(Heap_Get(heap), (unsigned int)size, 3, 0x10, D_089BE6B8, 0x107);
-    Binder_LoadFile((void *)g_FileLoader, (int)buf, 0, size, (int)p, size);
+        buffer = Heap_NewOrFail(Heap_Get(heap), (unsigned int)size, 3, 0x10, D_089BE6B8, 0x107);
+    Binder_LoadFile((void *)g_FileLoader, (int)buf, 0, size, (int)buffer, size);
     for (;;) {
         func_0897C300((void *)g_FileLoader, &state);
         if (state == 2)
@@ -58,9 +58,9 @@ void *File_LoadDirect(const char *path, int flags, int *out, int heap, void *(*g
         sceKernelDelayThread(10000);
         sceKernelCheckCallback();
     }
-    if (out)
-        *out = (int)size;
-    return p;
+    if (outSize)
+        *outSize = (int)size;
+    return buffer;
 }
 
 typedef struct Entry {
@@ -71,24 +71,24 @@ typedef struct Entry {
 void *File_Load(const char *name, int flags, int *outSize, int heap, void *(*create)(int, int), void (*release)(void *))
 {
     int size;
-    void *p = ObjFile_FindDataByName(name, 1, outSize);
-    if (!p) {
+    void *data = ObjFile_FindDataByName(name, 1, outSize);
+    if (!data) {
         int h = File_PickHeap(heap, (int)name);
-        p = File_LoadDirect(name, flags, &size, h, (void *(*)(unsigned int, int))create, release);
-        sceKernelDcacheWritebackRange(p, size);
+        data = File_LoadDirect(name, flags, &size, h, (void *(*)(unsigned int, int))create, release);
+        sceKernelDcacheWritebackRange(data, size);
         if (strstr(name, D_089BE700)) {
-            Entry *entry = (Entry *)ObjFile_CreatePackEntry(name, p, flags, size, h, create, release);
+            Entry *entry = (Entry *)ObjFile_CreatePackEntry(name, data, flags, size, h, create, release);
             if (entry)
                 entry->freeFn = release;
         } else {
-            Entry *entry = (Entry *)ObjFile_CreateEntry(name, (int)p, flags, size, h);
+            Entry *entry = (Entry *)ObjFile_CreateEntry(name, (int)data, flags, size, h);
             if (entry)
                 entry->freeFn = release;
         }
         if (outSize)
             *outSize = size;
     }
-    return p;
+    return data;
 }
 
 int File_Free(void *ptr)
@@ -127,46 +127,46 @@ void File_DecodeText(void)
     func_08984870();
 }
 
-int File_ReadAsync(int fd, const char *name, int c, int d, unsigned int e, int wait)
+int File_ReadAsync(int fd, const char *name, int buffer, int offset, unsigned int size, int wait)
 {
     char buf[256];
-    long long r;
-    int st;
+    long long readSize;
+    int state;
     sprintf(buf, D_089BE6EC, name);
-    if (Binder_LoadFile((void *)fd, (int)buf, d, e, c, e))
+    if (Binder_LoadFile((void *)fd, (int)buf, offset, size, buffer, size))
         return -1;
     if (!wait)
         return 1;
     for (;;) {
-        func_0897C300((void *)fd, &st);
-        if (st == 2)
+        func_0897C300((void *)fd, &state);
+        if (state == 2)
             break;
         func_0896E640();
         sceKernelDelayThread(10000);
     }
-    func_0897C370(fd, &r);
-    return (int)r;
+    func_0897C370(fd, &readSize);
+    return (int)readSize;
 }
 
-int File_GetReadSize(int x)
+int File_GetReadSize(int loader)
 {
-    long long v;
-    int st;
-    func_0897C300((void *)x, &st);
-    if (st == 2) {
-        func_0897C370(x, &v);
-        return (int)v;
+    long long readSize;
+    int state;
+    func_0897C300((void *)loader, &state);
+    if (state == 2) {
+        func_0897C370(loader, &readSize);
+        return (int)readSize;
     }
     return -1;
 }
 
-void File_WaitClose(int x)
+void File_WaitClose(int loader)
 {
-    func_0897C1E8(x);
+    func_0897C1E8(loader);
     for (;;) {
-        int st;
-        func_0897C300((void *)x, &st);
-        if (!st)
+        int state;
+        func_0897C300((void *)loader, &state);
+        if (!state)
             break;
         func_0896E640();
         sceKernelDelayThread(10000);
@@ -175,14 +175,14 @@ void File_WaitClose(int x)
 
 typedef int (*Fn)(int);
 
-int File_PickHeap(int a, int b)
+int File_PickHeap(int heap, int path)
 {
-    if (a == -1) {
-        a = 3;
+    if (heap == -1) {
+        heap = 3;
         if ((*(Fn *)&D_08A29A08))
-            a = (*(Fn *)&D_08A29A08)(b);
+            heap = (*(Fn *)&D_08A29A08)(path);
     }
-    return a;
+    return heap;
 }
 
 void File_NewBuffer(FileBuffer *fileBuffer, unsigned int size)
@@ -190,7 +190,7 @@ void File_NewBuffer(FileBuffer *fileBuffer, unsigned int size)
     Heap_NewOrFail(Heap_Get(fileBuffer->heapId), size, 3, fileBuffer->alignment, D_089BE770, 0x120);
 }
 
-void File_FreeBuffer(FileBuffer *fileBuffer, void *p)
+void File_FreeBuffer(FileBuffer *fileBuffer, void *ptr)
 {
-    Heap_FreeOrFail(Heap_Get(fileBuffer->heapId), p);
+    Heap_FreeOrFail(Heap_Get(fileBuffer->heapId), ptr);
 }

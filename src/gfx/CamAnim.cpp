@@ -23,16 +23,16 @@ void CamAnim_Relocate(CamAnim *camAnim)
 
 void CamAnim_SamplePosition(Vec3 *out, CamTrack *camTrack, float t)
 {
-    float v[3];
+    float values[3];
     CamKey *next = 0;
-    int c;
+    int axis;
     CamTrack *track;
     float *o;
-    v[2] = 0.0f;
-    v[1] = 0.0f;
-    v[0] = 0.0f;
+    values[2] = 0.0f;
+    values[1] = 0.0f;
+    values[0] = 0.0f;
     if (camTrack) {
-        for (c = 0, track = camTrack, o = v; c < 3; c++, track++, o++) {
+        for (axis = 0, track = camTrack, o = values; axis < 3; axis++, track++, o++) {
             float time = t;
             CamKey *prev = 0;
             int i;
@@ -50,30 +50,30 @@ void CamAnim_SamplePosition(Vec3 *out, CamTrack *camTrack, float t)
             else if (!next)
                 next = prev;
             if (prev && next) {
-                float d = (float)(next->time - prev->time);
-                if (d == 0.0f)
-                    d = 1.0f;
-                *o = prev->value + (next->value - prev->value) / d * (time - (float)prev->time);
+                float span = (float)(next->time - prev->time);
+                if (span == 0.0f)
+                    span = 1.0f;
+                *o = prev->value + (next->value - prev->value) / span * (time - (float)prev->time);
             }
         }
     }
-    out->x = v[0] * 0.01f;
-    out->y = v[1] * 0.01f;
-    out->z = v[2] * 0.01f;
+    out->x = values[0] * 0.01f;
+    out->y = values[1] * 0.01f;
+    out->z = values[2] * 0.01f;
 }
 
 void CamAnim_SampleAngles(Vec3 *out, CamTrack *camTrack, float t)
 {
-    float v[3];
+    float values[3];
     CamKey *next = 0;
-    int c;
+    int axis;
     CamTrack *track;
     float *o;
-    v[2] = 0.0f;
-    v[1] = 0.0f;
-    v[0] = 0.0f;
+    values[2] = 0.0f;
+    values[1] = 0.0f;
+    values[0] = 0.0f;
     if (camTrack) {
-        for (c = 0, track = camTrack, o = v; c < 3; c++, track++, o++) {
+        for (axis = 0, track = camTrack, o = values; axis < 3; axis++, track++, o++) {
             float time = t;
             CamKey *prev = 0;
             int i;
@@ -91,16 +91,16 @@ void CamAnim_SampleAngles(Vec3 *out, CamTrack *camTrack, float t)
             else if (!next)
                 next = prev;
             if (prev && next) {
-                float d = (float)(next->time - prev->time);
-                if (d == 0.0f)
-                    d = 1.0f;
-                *o = prev->value + (next->value - prev->value) / d * (time - (float)prev->time);
+                float span = (float)(next->time - prev->time);
+                if (span == 0.0f)
+                    span = 1.0f;
+                *o = prev->value + (next->value - prev->value) / span * (time - (float)prev->time);
             }
         }
     }
-    out->x = v[0];
-    out->y = v[1];
-    out->z = v[2];
+    out->x = values[0];
+    out->y = values[1];
+    out->z = values[2];
 }
 
 typedef struct T {
@@ -109,31 +109,31 @@ typedef struct T {
     CamKey *p;
 } T;
 
-float CamAnim_SampleFocalLength(CamTrack *camTrack, float x)
+float CamAnim_SampleFocalLength(CamTrack *camTrack, float time)
 {
-    CamKey *lo = 0, *hi = 0;
-    float r = 35.0f;
+    CamKey *prev = 0, *next = 0;
+    float result = 35.0f;
     int i;
     if ((T *)camTrack) {
-        if (((T *)camTrack)->max < x)
-            x = ((T *)camTrack)->max;
+        if (((T *)camTrack)->max < time)
+            time = ((T *)camTrack)->max;
         for (i = 0; i < ((T *)camTrack)->n; i++) {
-            if (!(((T *)camTrack)->p[i].time <= x)) {
-                hi = &((T *)camTrack)->p[i];
+            if (!(((T *)camTrack)->p[i].time <= time)) {
+                next = &((T *)camTrack)->p[i];
                 break;
             }
-            lo = &((T *)camTrack)->p[i];
+            prev = &((T *)camTrack)->p[i];
         }
-        if (!lo)
-            lo = hi;
-        else if (!hi)
-            hi = lo;
-        if (lo && hi) {
-            float d = hi->time - lo->time;
-            if (d == 0.0f)
-                d = 1.0f;
-            r = lo->value + (hi->value - lo->value) / d * (x - lo->time);
+        if (!prev)
+            prev = next;
+        else if (!next)
+            next = prev;
+        if (prev && next) {
+            float span = next->time - prev->time;
+            if (span == 0.0f)
+                span = 1.0f;
+            result = prev->value + (next->value - prev->value) / span * (time - prev->time);
         }
     }
-    return r;
+    return result;
 }

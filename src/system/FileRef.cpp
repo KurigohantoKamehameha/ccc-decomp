@@ -8,12 +8,12 @@ struct S1 {
 
 int FileRef_Load(int name, FileRef *fileRef, int outSize)
 {
-    S1 *p1 = (S1 *)fileRef;
+    S1 *ref = (S1 *)fileRef;
     if (name == 0) {
         return 0;
     }
     int result = (int)File_Load((const char *)name, 0, (int *)outSize, -1, 0, 0);
-    p1->data = result;
+    ref->data = result;
     return (result != 0);
 }
 
@@ -29,12 +29,12 @@ struct SetView {
     int size;
 };
 
-void FileRef_Set(PopupDialog *popupDialog, int p1, int p2)
+void FileRef_Set(PopupDialog *popupDialog, int data, int size)
 {
-    SetView *p0 = (SetView *)popupDialog;
-    if (p0->data != 0) {
+    SetView *dialog = (SetView *)popupDialog;
+    if (dialog->data != 0) {
         return;
     }
-    p0->data = p1;
-    p0->size = p2;
+    dialog->data = data;
+    dialog->size = size;
 }

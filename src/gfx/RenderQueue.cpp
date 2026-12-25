@@ -17,16 +17,16 @@ void RenderQueue_Init(void)
     g_OverlayDrawQueue = g_OverlayDrawBuffer;
 }
 
-int *RenderQueue_RunTexMapMode(int *p)
+int *RenderQueue_RunTexMapMode(int *cmd)
 {
-    sceGuTexMapMode(p[1], p[2], p[3]);
-    return p + 4;
+    sceGuTexMapMode(cmd[1], cmd[2], cmd[3]);
+    return cmd + 4;
 }
 
-int *RenderQueue_RunTexProjMapMode(int *p)
+int *RenderQueue_RunTexProjMapMode(int *cmd)
 {
-    sceGuTexProjMapMode(p[1]);
-    return p + 2;
+    sceGuTexProjMapMode(cmd[1]);
+    return cmd + 2;
 }
 
 struct MtxCmd {
@@ -56,10 +56,10 @@ void RenderQueue_Select(int which)
 
 void RenderQueue_Flush(void)
 {
-    int *b = (int *)g_MainDrawBuffer;
-    RenderQueue_Run(b);
-    g_MainDrawQueue = (char *)b;
-    b[0] = 0;
+    int *buffer = (int *)g_MainDrawBuffer;
+    RenderQueue_Run(buffer);
+    g_MainDrawQueue = (char *)buffer;
+    buffer[0] = 0;
 }
 
 struct Fn {
@@ -68,146 +68,146 @@ struct Fn {
     int a, b, c;
 };
 
-void RenderQueue_Run(int *p)
+void RenderQueue_Run(int *cmd)
 {
-    while (*p) {
-        switch (*p) {
+    while (*cmd) {
+        switch (*cmd) {
         case 21:
-            sceGuMaterial(p[1], p[2]);
-            p += 3;
+            sceGuMaterial(cmd[1], cmd[2]);
+            cmd += 3;
             break;
         case 22:
-            sceGuTexMode(p[1], p[2], p[3], p[4]);
-            p += 5;
+            sceGuTexMode(cmd[1], cmd[2], cmd[3], cmd[4]);
+            cmd += 5;
             break;
         case 23:
-            sceGuTexImage(p[1], p[2], p[3], p[4], (const void *)p[5]);
-            p += 6;
+            sceGuTexImage(cmd[1], cmd[2], cmd[3], cmd[4], (const void *)cmd[5]);
+            cmd += 6;
             break;
         case 24:
-            p = RenderQueue_RunTexMapMode(p);
+            cmd = RenderQueue_RunTexMapMode(cmd);
             break;
         case 25:
-            p = RenderQueue_RunTexProjMapMode(p);
+            cmd = RenderQueue_RunTexProjMapMode(cmd);
             break;
         case 26:
-            p = (int *)RenderQueue_RunMatrix((MtxCmd *)p);
+            cmd = (int *)RenderQueue_RunMatrix((MtxCmd *)cmd);
             break;
         case 29:
-            sceGuDrawArray(p[1], (void *)p[2], p[3], (const void *)p[4], (const void *)p[5]);
-            p += 6;
+            sceGuDrawArray(cmd[1], (void *)cmd[2], cmd[3], (const void *)cmd[4], (const void *)cmd[5]);
+            cmd += 6;
             break;
         case 20:
-            Gfx_SetWorldMatrix(p + 4);
-            p += 20;
+            Gfx_SetWorldMatrix(cmd + 4);
+            cmd += 20;
             break;
         case 19:
             Gfx_PopMatrix();
-            p += 1;
+            cmd += 1;
             break;
         case 18:
-            Gfx_PushMatrix((Mat4 *)(p + 4));
-            p += 20;
+            Gfx_PushMatrix((Mat4 *)(cmd + 4));
+            cmd += 20;
             break;
         case 17: {
-            Fn *f = (Fn *)p;
-            switch (f->kind) {
+            Fn *funcCmd = (Fn *)cmd;
+            switch (funcCmd->kind) {
             case 0:
-                sceGuColorFunc(f->a, f->b, f->c);
+                sceGuColorFunc(funcCmd->a, funcCmd->b, funcCmd->c);
                 break;
             case 1:
-                sceGuAlphaFunc(f->a, f->b, f->c);
+                sceGuAlphaFunc(funcCmd->a, funcCmd->b, funcCmd->c);
                 break;
             case 2:
-                sceGuStencilFunc(f->a, f->b, f->c);
+                sceGuStencilFunc(funcCmd->a, funcCmd->b, funcCmd->c);
                 break;
             case 3:
-                sceGuDepthFunc(f->a);
+                sceGuDepthFunc(funcCmd->a);
                 break;
             }
-            p += 5;
+            cmd += 5;
             break;
         }
         case 16:
-            sceGuBlendFunc(p[1], p[2], p[3], p[4], p[5]);
-            p += 6;
+            sceGuBlendFunc(cmd[1], cmd[2], cmd[3], cmd[4], cmd[5]);
+            cmd += 6;
             break;
         case 15:
-            sceGuDrawSprite(p[1], p[2], p[3], p[4], p[5], p[6], p[7]);
-            p += 8;
+            sceGuDrawSprite(cmd[1], cmd[2], cmd[3], cmd[4], cmd[5], cmd[6], cmd[7]);
+            cmd += 8;
             break;
         case 14:
-            sceGuSpriteMode(p[1], p[2], p[3], p[4]);
-            p += 5;
+            sceGuSpriteMode(cmd[1], cmd[2], cmd[3], cmd[4]);
+            cmd += 5;
             break;
         case 13:
-            sceGuClutMode(p[1], p[2], p[3], p[4]);
-            p += 5;
+            sceGuClutMode(cmd[1], cmd[2], cmd[3], cmd[4]);
+            cmd += 5;
             break;
         case 12:
-            sceGuClutLoad(p[1], (void *)p[2]);
-            p += 3;
+            sceGuClutLoad(cmd[1], (void *)cmd[2]);
+            cmd += 3;
             break;
         case 11:
-            sceGuBoneMatrix(p[1], (const float *)(p + 4));
-            p += 20;
+            sceGuBoneMatrix(cmd[1], (const float *)(cmd + 4));
+            cmd += 20;
             break;
         case 10:
-            sceGuSetStatus(p[1], ((unsigned char *)p)[8]);
-            p += 3;
+            sceGuSetStatus(cmd[1], ((unsigned char *)cmd)[8]);
+            cmd += 3;
             break;
         case 9:
-            sceGuTexWrap(((unsigned char *)p)[4], ((unsigned char *)p)[5]);
-            p += 2;
+            sceGuTexWrap(((unsigned char *)cmd)[4], ((unsigned char *)cmd)[5]);
+            cmd += 2;
             break;
         case 8:
-            sceGuFrontFace(((unsigned char *)p)[4]);
-            p += 2;
+            sceGuFrontFace(((unsigned char *)cmd)[4]);
+            cmd += 2;
             break;
         case 7:
-            sceGuTexOffset(((float *)p)[1], ((float *)p)[2]);
-            p += 3;
+            sceGuTexOffset(((float *)cmd)[1], ((float *)cmd)[2]);
+            cmd += 3;
             break;
         case 6:
-            sceGuTexFunc(p[1], p[2]);
-            p += 3;
+            sceGuTexFunc(cmd[1], cmd[2]);
+            cmd += 3;
             break;
         case 5:
-            sceGuModelColor(0, p[2], p[1], p[3]);
-            p += 4;
+            sceGuModelColor(0, cmd[2], cmd[1], cmd[3]);
+            cmd += 4;
             break;
         case 4:
-            sceGuFog(((float *)p)[2], ((float *)p)[3], p[1]);
-            p += 4;
+            sceGuFog(((float *)cmd)[2], ((float *)cmd)[3], cmd[1]);
+            cmd += 4;
             break;
         case 3:
-            sceGuTexFilter(p[1], p[2]);
-            p += 3;
+            sceGuTexFilter(cmd[1], cmd[2]);
+            cmd += 3;
             break;
         case 2:
-            sceGuDepthMask(p[1]);
-            p += 2;
+            sceGuDepthMask(cmd[1]);
+            cmd += 2;
             break;
         case 1:
-            sceGuColorMaterial(p[1]);
-            p += 2;
+            sceGuColorMaterial(cmd[1]);
+            cmd += 2;
             break;
         case 27:
-            ((void (*)(int))p[1])(p[2]);
-            p += 3;
+            ((void (*)(int))cmd[1])(cmd[2]);
+            cmd += 3;
             break;
         case 28:
-            sceGuAmbient((int *)p[1]);
-            p += 2;
+            sceGuAmbient((int *)cmd[1]);
+            cmd += 2;
             break;
         case 30:
             sceGuCallMode(0);
-            sceGuCallList((const void *)p[1]);
-            p += 2;
+            sceGuCallList((const void *)cmd[1]);
+            cmd += 2;
             break;
         case 31:
-            ((void (*)(int, void *, float))p[1])(p[2], p + 4, ((float *)p)[8]);
-            p += 12;
+            ((void (*)(int, void *, float))cmd[1])(cmd[2], cmd + 4, ((float *)cmd)[8]);
+            cmd += 12;
             break;
         }
     }

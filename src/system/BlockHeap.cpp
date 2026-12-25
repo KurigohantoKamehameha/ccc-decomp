@@ -3,7 +3,7 @@
 #include "game/block_heap_globals.h"
 #include "game/libc_funcs.h"
 
-int BlockHeap_Create(BlockHeap *blockHeap, int size, int q)
+int BlockHeap_Create(BlockHeap *blockHeap, int size, int isExternal)
 {
     BlockHeapBlock *block = (BlockHeapBlock *)memalign(0x40, size);
     memset(block, 0xCD, size);
@@ -16,7 +16,7 @@ int BlockHeap_Create(BlockHeap *blockHeap, int size, int q)
         blockHeap->head.prev = block;
         blockHeap->head.next = block;
         blockHeap->current = &blockHeap->head;
-        blockHeap->isExternal = q;
+        blockHeap->isExternal = isExternal;
         block->size = size;
         block->magic = 0xB3;
         block->flags = 0;
@@ -32,32 +32,32 @@ int BlockHeap_Create(BlockHeap *blockHeap, int size, int q)
     return 0;
 }
 
-static inline char *Al(char *a, int al)
+static inline char *Al(char *a, int align)
 {
-    return (char *)((int)(a + al + 0x58 + al - 1) & -al);
+    return (char *)((int)(a + align + 0x58 + align - 1) & -align);
 }
 
 void *BlockHeap_NewFront(BlockHeap *blockHeap, int size0, int unit, const char *file, int line)
 {
-    int sz = (int)Al((char *)size0, unit);
+    int alignedSize = (int)Al((char *)size0, unit);
     BlockHeapBlock *block = blockHeap->current;
     do {
-        if (!(block->flags & 1) && block->size >= sz) {
-            unsigned int rem = block->size - sz;
-            if (rem >= 0x69) {
-                BlockHeapBlock *q = (BlockHeapBlock *)((char *)block + sz);
-                q->size = rem;
-                q->magic = 0xB3;
-                q->flags = 0;
-                q->guard[0] = 0xCDCDCDCD;
-                q->guard[1] = 0xCDCDCDCD;
-                q->guard[2] = 0xCDCDCDCD;
-                q->guard[3] = 0xCDCDCDCD;
-                block->next->prev = q;
-                q->next = block->next;
-                block->next = q;
-                q->prev = block;
-                block->size = sz;
+        if (!(block->flags & 1) && block->size >= alignedSize) {
+            unsigned int remaining = block->size - alignedSize;
+            if (remaining >= 0x69) {
+                BlockHeapBlock *nextBlock = (BlockHeapBlock *)((char *)block + alignedSize);
+                nextBlock->size = remaining;
+                nextBlock->magic = 0xB3;
+                nextBlock->flags = 0;
+                nextBlock->guard[0] = 0xCDCDCDCD;
+                nextBlock->guard[1] = 0xCDCDCDCD;
+                nextBlock->guard[2] = 0xCDCDCDCD;
+                nextBlock->guard[3] = 0xCDCDCDCD;
+                block->next->prev = nextBlock;
+                nextBlock->next = block->next;
+                block->next = nextBlock;
+                nextBlock->prev = block;
+                block->size = alignedSize;
                 block->flags = 1;
             } else {
                 block->flags = 1;
@@ -68,12 +68,12 @@ void *BlockHeap_NewFront(BlockHeap *blockHeap, int size0, int unit, const char *
                 len = 16;
             sprintf(block->name, D_089BE6A0, &file[strlen(file) - len], line, size0);
             blockHeap->current = block;
-            int off = (((int)block + unit + 87) & -unit) - (int)block - 88;
-            char *p = (char *)block + off + 88;
-            p[-4] = off;
-            memset(p, 0xCD, size0);
+            int offset = (((int)block + unit + 87) & -unit) - (int)block - 88;
+            char *ptr = (char *)block + offset + 88;
+            ptr[-4] = offset;
+            memset(ptr, 0xCD, size0);
             blockHeap->freeSize -= block->size;
-            return p;
+            return ptr;
         }
         block = block->next;
     } while (block != blockHeap->current);
@@ -93,21 +93,21 @@ static inline void Init(BlockHeapBlock *block, int size, int flags)
 
 void *BlockHeap_NewBack(BlockHeap *blockHeap, int size0, int unit, const char *file, int line)
 {
-    int sz = (int)Al((char *)size0, unit);
+    int alignedSize = (int)Al((char *)size0, unit);
     BlockHeapBlock *end = ((BlockHeapBlock *)&blockHeap->head);
     BlockHeapBlock *block = end->prev;
     while (block != end) {
-        if (!(block->flags & 1) && block->size >= sz) {
-            unsigned int rem = block->size - sz;
-            if (rem >= 0x69) {
-                BlockHeapBlock *q = (BlockHeapBlock *)((char *)block + block->size - sz);
-                Init(q, sz, 3);
-                block->next->prev = q;
-                q->next = block->next;
-                block->next = q;
-                q->prev = block;
-                block->size -= sz;
-                block = q;
+        if (!(block->flags & 1) && block->size >= alignedSize) {
+            unsigned int remaining = block->size - alignedSize;
+            if (remaining >= 0x69) {
+                BlockHeapBlock *newBlock = (BlockHeapBlock *)((char *)block + block->size - alignedSize);
+                Init(newBlock, alignedSize, 3);
+                block->next->prev = newBlock;
+                newBlock->next = block->next;
+                block->next = newBlock;
+                newBlock->prev = block;
+                block->size -= alignedSize;
+                block = newBlock;
             } else {
                 block->flags = 3;
             }
@@ -116,20 +116,20 @@ void *BlockHeap_NewBack(BlockHeap *blockHeap, int size0, int unit, const char *f
             if (len > 16)
                 len = 16;
             sprintf(block->name, D_089BE6A0, &file[strlen(file) - len], line, size0);
-            int off = (((int)block + unit + 87) & -unit) - (int)block - 88;
-            char *p = (char *)block + off + 88;
-            p[-4] = off;
+            int offset = (((int)block + unit + 87) & -unit) - (int)block - 88;
+            char *ptr = (char *)block + offset + 88;
+            ptr[-4] = offset;
             blockHeap->freeSize -= block->size;
-            return p;
+            return ptr;
         }
         block = block->prev;
     }
     return 0;
 }
 
-char *BlockHeap_GetBlockSize(char *a, int al)
+char *BlockHeap_GetBlockSize(char *a, int align)
 {
-    return (char *)((int)(a + al + 0x58 + al - 1) & -al);
+    return (char *)((int)(a + align + 0x58 + align - 1) & -align);
 }
 
 int BlockHeap_GetFreeSize(BlockHeap *blockHeap)
@@ -137,31 +137,31 @@ int BlockHeap_GetFreeSize(BlockHeap *blockHeap)
     return blockHeap->freeSize;
 }
 
-int BlockHeap_Init(BlockHeap *blockHeap, BlockHeapBlock *blockHeapBlock, int size, int p3)
+int BlockHeap_Init(BlockHeap *blockHeap, BlockHeapBlock *blockHeapBlock, int size, int isExternal)
 {
-    struct BlockHeap *pa = blockHeap;
-    struct BlockHeapBlock *pb = blockHeapBlock;
-    memset(pb, 0xCD, size);
-    if (!pb)
+    struct BlockHeap *heap = blockHeap;
+    struct BlockHeapBlock *block = blockHeapBlock;
+    memset(block, 0xCD, size);
+    if (!block)
         return 0;
     blockHeap->size = size;
     blockHeap->freeSize = size;
-    blockHeap->isExternal = p3;
+    blockHeap->isExternal = isExternal;
     blockHeap->head.size = 0x54;
     blockHeap->head.magic = 0xB3;
     blockHeap->head.flags = 1;
-    blockHeap->head.prev = pb;
-    blockHeap->head.next = pb;
+    blockHeap->head.prev = block;
+    blockHeap->head.next = block;
     blockHeap->current = (BlockHeapBlock *)&blockHeap->head.guard[0];
-    pb->size = size;
-    pb->magic = 0xB3;
-    pb->flags = 0;
-    pb->prev = (BlockHeapBlock *)&blockHeap->head.guard[0];
-    pb->next = (BlockHeapBlock *)&blockHeap->head.guard[0];
-    pb->owner = blockHeap;
-    pb->guard[0] = 0xCDCDCDCD;
-    pb->guard[1] = 0xCDCDCDCD;
-    pb->guard[2] = 0xCDCDCDCD;
-    pb->guard[3] = 0xCDCDCDCD;
+    block->size = size;
+    block->magic = 0xB3;
+    block->flags = 0;
+    block->prev = (BlockHeapBlock *)&blockHeap->head.guard[0];
+    block->next = (BlockHeapBlock *)&blockHeap->head.guard[0];
+    block->owner = blockHeap;
+    block->guard[0] = 0xCDCDCDCD;
+    block->guard[1] = 0xCDCDCDCD;
+    block->guard[2] = 0xCDCDCDCD;
+    block->guard[3] = 0xCDCDCDCD;
     return 1;
 }

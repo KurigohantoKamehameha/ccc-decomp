@@ -14,19 +14,19 @@ int TexPack_Load(...);
 extern char D_089BE460[1];
 }
 
-void TexBank_SetSlot(int i, int v)
+void TexBank_SetSlot(int id, int slot)
 {
-    if (i != -1 && i >= 0 && i < 0x400)
-        g_TexBankSlots[i] = v;
+    if (id != -1 && id >= 0 && id < 0x400)
+        g_TexBankSlots[id] = slot;
 }
 
 TexBankEntry *TexBank_Get(int id)
 {
-    int k;
+    int slot;
     if (id == -1 || id < 0 || id >= 0x400)
         return 0;
-    k = g_TexBankSlots[id];
-    if (k == -1) {
+    slot = g_TexBankSlots[id];
+    if (slot == -1) {
         int i;
         TexBankEntry *entry;
         for (i = 0, entry = g_TexBankEntries; i < 128; i++, entry++) {
@@ -35,7 +35,7 @@ TexBankEntry *TexBank_Get(int id)
         }
         return 0;
     }
-    return &g_TexBankEntries[k];
+    return &g_TexBankEntries[slot];
 }
 
 TexBankEntry *TexBank_FindFree(int *out)
@@ -53,69 +53,69 @@ TexBankEntry *TexBank_FindFree(int *out)
     return entry;
 }
 
-TexRef *TexBank_GetImage(int h)
+TexRef *TexBank_GetImage(int handle)
 {
-    int id = h >> 16;
-    int i;
+    int id = handle >> 16;
+    int index;
     TexBankEntry *entry;
     if (id == -1 || id < 0 || id >= 0x400)
         return 0;
-    i = h & 0xFFFF;
+    index = handle & 0xFFFF;
     entry = TexBank_Get(id);
     if (!entry)
         return 0;
-    if (i >= entry->count && id != 0 && id != 1)
+    if (index >= entry->count && id != 0 && id != 1)
         return 0;
-    if (id != 0 && id != 1 && ((int)((TexRef *)entry->textures)[i].texture) == 0)
+    if (id != 0 && id != 1 && ((int)((TexRef *)entry->textures)[index].texture) == 0)
         return 0;
-    return &((TexRef *)entry->textures)[i];
+    return &((TexRef *)entry->textures)[index];
 }
 
-void *TexBank_New(int p0, int p1)
+void *TexBank_New(int id, int count)
 {
-    int l0;
-    TexBankEntry *r0 = TexBank_FindFree((&l0));
-    if (r0 == 0) {
+    int slot;
+    TexBankEntry *entry = TexBank_FindFree(&slot);
+    if (entry == 0) {
         return 0;
     }
-    int r1 = __vec_new(0, p1, 0x18, (&TexRef_Ctor));
-    r0->textures = (void *)(r1);
-    r0->id = p0;
-    r0->count = p1;
-    r0->file = (void *)(0);
-    TexBank_SetSlot(p0, l0);
-    return r0;
+    int textures = __vec_new(0, count, 0x18, &TexRef_Ctor);
+    entry->textures = (void *)textures;
+    entry->id = id;
+    entry->count = count;
+    entry->file = (void *)0;
+    TexBank_SetSlot(id, slot);
+    return entry;
 }
 
-void TexBank_Free(int x)
+void TexBank_Free(int id)
 {
-    void *p = TexBank_Get(x);
-    if (p)
-        TexBank_Destroy((TexBankEntry *)p);
+    void *entry = TexBank_Get(id);
+    if (entry)
+        TexBank_Destroy((TexBankEntry *)entry);
 }
 
-unsigned int TexBank_Load(char *param_1, int param_2, unsigned int param_3)
+unsigned int TexBank_Load(char *name, int id, unsigned int flags)
 {
     int new_var;
     short new_var2;
-    void *pvVar1;
-    int *piVar2;
-    int local_20;
-    new_var2 = param_3 & 0xff;
+    void *existing;
+    int *entry;
+    int slot;
+    new_var2 = flags & 0xff;
     do {
     } while (0);
-    new_var = (int)TexBank_Get(param_2);
-    pvVar1 = (void *)new_var;
-    if (pvVar1 != ((void *)(0x0 ^ 0))) {
+    new_var = (int)TexBank_Get(id);
+    existing = (void *)new_var;
+    if (existing != ((void *)(0x0 ^ 0))) {
         return 1;
     }
-    piVar2 = (int *)TexBank_FindFree(&local_20);
-    if (piVar2 == (int *)0x0) {
+    entry = (int *)TexBank_FindFree(&slot);
+    if (entry == (int *)0x0) {
         return 0;
     }
-    TexPack_Load(param_1, piVar2, new_var2);
-    TexBank_SetSlot(param_2, local_20);
-    *piVar2 = param_2;
+    TexPack_Load(name, entry, new_var2);
+    TexBank_SetSlot(id, slot);
+    *entry = id;
     return 1;
 }
 
@@ -180,21 +180,21 @@ int TexBank_GetResourceSize(Texture *texture)
 {
     if (!texture)
         return 0;
-    int n = Size_Align16OrFail(0x10);
-    n += Size_Align16OrFail(texture->imageCount * 0x20);
+    int totalSize = Size_Align16OrFail(0x10);
+    totalSize += Size_Align16OrFail(texture->imageCount * 0x20);
     for (int i = 0; i < texture->imageCount; i++)
-        n += Size_Align16OrFail(((struct GetResourceSizeA *)texture->image)[i].size);
+        totalSize += Size_Align16OrFail(((struct GetResourceSizeA *)texture->image)[i].size);
     if (texture->paletteCount) {
-        n += Size_Align16OrFail(texture->paletteCount * 0x10);
+        totalSize += Size_Align16OrFail(texture->paletteCount * 0x10);
         for (int i = 0; i < texture->paletteCount; i++)
-            n += Size_Align16OrFail(((struct GetResourceSizeB *)texture->palette)[i].size);
+            totalSize += Size_Align16OrFail(((struct GetResourceSizeB *)texture->palette)[i].size);
     }
-    return n;
+    return totalSize;
 }
 
-void TexBank_SetUseEdram(unsigned char v)
+void TexBank_SetUseEdram(unsigned char useEdram)
 {
-    g_UseEdramTextures = v;
+    g_UseEdramTextures = useEdram;
 }
 
 typedef struct SubB {
@@ -204,7 +204,7 @@ typedef struct SubB {
     void *colors;
 } SubB;
 
-Texture *TexBank_CreateResource(Texture *a0)
+Texture *TexBank_CreateResource(Texture *src)
 {
     int err = 0;
     Texture *dst;
@@ -212,7 +212,7 @@ Texture *TexBank_CreateResource(Texture *a0)
     if (!g_UseEdramTextures) {
         return 0;
     }
-    if (Edram_GetFreeSize() < TexBank_GetResourceSize(a0)) {
+    if (Edram_GetFreeSize() < TexBank_GetResourceSize(src)) {
         return 0;
     }
     dst = (Texture *)Edram_New(0x10, D_089BE460, 0x303);
@@ -220,36 +220,36 @@ Texture *TexBank_CreateResource(Texture *a0)
         return 0;
     }
     memset(dst, 0, 0x10);
-    dst->image = (TexImage *)Edram_New(a0->imageCount * 0x20, D_089BE460, 0x309);
+    dst->image = (TexImage *)Edram_New(src->imageCount * 0x20, D_089BE460, 0x309);
     if (!((TexImage *)dst->image)) {
         TexBank_DeleteResource(dst);
         return 0;
     }
-    memset(((TexImage *)dst->image), 0, a0->imageCount * 0x20);
-    dst->imageCount = a0->imageCount;
-    dst->paletteCount = a0->paletteCount;
+    memset(((TexImage *)dst->image), 0, src->imageCount * 0x20);
+    dst->imageCount = src->imageCount;
+    dst->paletteCount = src->paletteCount;
     if (((TexImage *)dst->image)) {
-        for (i = 0; i < a0->imageCount; i++) {
-            memcpy(&((TexImage *)dst->image)[i], &((TexImage *)a0->image)[i], 0x20);
-            ((TexImage *)dst->image)[i].data = Edram_New(((TexImage *)a0->image)[i].size, D_089BE460, 0x31A);
+        for (i = 0; i < src->imageCount; i++) {
+            memcpy(&((TexImage *)dst->image)[i], &((TexImage *)src->image)[i], 0x20);
+            ((TexImage *)dst->image)[i].data = Edram_New(((TexImage *)src->image)[i].size, D_089BE460, 0x31A);
             if (((TexImage *)dst->image)[i].data) {
-                memcpy(
-                    ((TexImage *)dst->image)[i].data, ((TexImage *)a0->image)[i].data, ((TexImage *)a0->image)[i].size);
+                memcpy(((TexImage *)dst->image)[i].data, ((TexImage *)src->image)[i].data,
+                    ((TexImage *)src->image)[i].size);
             } else {
                 err = 1;
                 break;
             }
         }
         if (!err) {
-            if (a0->paletteCount) {
-                dst->palette = (Palette *)(SubB *)Edram_New(a0->paletteCount * 0x10, D_089BE460, 0x326);
+            if (src->paletteCount) {
+                dst->palette = (Palette *)(SubB *)Edram_New(src->paletteCount * 0x10, D_089BE460, 0x326);
                 if (((SubB *)dst->palette)) {
-                    memset(((SubB *)dst->palette), 0, a0->paletteCount * 0x10);
-                    for (i = 0; i < a0->paletteCount; i++) {
-                        memcpy(&((SubB *)dst->palette)[i], &((SubB *)a0->palette)[i], 0x10);
+                    memset(((SubB *)dst->palette), 0, src->paletteCount * 0x10);
+                    for (i = 0; i < src->paletteCount; i++) {
+                        memcpy(&((SubB *)dst->palette)[i], &((SubB *)src->palette)[i], 0x10);
                         ((SubB *)dst->palette)[i].colors = Edram_New(((SubB *)dst->palette)[i].size, D_089BE460, 0x32D);
                         if (((SubB *)dst->palette)[i].colors) {
-                            memcpy(((SubB *)dst->palette)[i].colors, ((SubB *)a0->palette)[i].colors,
+                            memcpy(((SubB *)dst->palette)[i].colors, ((SubB *)src->palette)[i].colors,
                                 ((SubB *)dst->palette)[i].size);
                         } else {
                             err = 1;

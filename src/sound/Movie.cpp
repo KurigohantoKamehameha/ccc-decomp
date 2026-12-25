@@ -108,7 +108,7 @@ int Movie_Play(int p0)
     if (!(g_Sound == 0)) {
         Sound_SilenceStreams((Sound *)g_Sound);
     }
-    memset((&g_MoviePlayback), 0, 0x8);
+    memset(&g_MoviePlayback, 0, 0x8);
     Movie_Init((const char *)p0);
     Movie_Shutdown();
     Frame_Begin();
@@ -175,7 +175,7 @@ int Movie_Shutdown(void)
         func_0897EA4C(g_MovieFile);
     }
     if (g_MovieInitFlags & 4) {
-        sceMpegDelete((&g_MovieMpeg));
+        sceMpegDelete(&g_MovieMpeg);
     }
     if (g_MovieInitFlags & 2) {
         sceMpegRingbufferDestruct(&g_MovieMpegRing);
@@ -250,7 +250,7 @@ int Movie_CheckReadDone(void *a)
 int Movie_CheckEndFlag(int p0)
 {
     int l0;
-    MovieSync_GetFlags((MovieSync *)p0, (&l0));
+    MovieSync_GetFlags((MovieSync *)p0, &l0);
     if ((l0 & 0x800) == 0) {
         return 0;
     }
@@ -714,9 +714,9 @@ int Movie_InitFrameBuffer(MovieVideo *movieVideo, void *mpeg, int count, int for
 {
     int ret = 0, i, size;
     char *base;
-    movieVideo->frames = (void *)(0);
-    movieVideo->times = (void *)(0);
-    movieVideo->mpeg = (void *)(mpeg);
+    movieVideo->frames = (void *)0;
+    movieVideo->times = (void *)0;
+    movieVideo->mpeg = (void *)mpeg;
     movieVideo->frameCount = count;
     movieVideo->thread = e;
     movieVideo->sema = sceKernelCreateSema(D_08A1D360, 0, 1, 1, 0);
@@ -759,7 +759,7 @@ int Movie_InitFrameBuffer(MovieVideo *movieVideo, void *mpeg, int count, int for
         base += 0x154000;
     else
         base += 0xCC000;
-    movieVideo->frameBuffer = (void *)(base);
+    movieVideo->frameBuffer = (void *)base;
     goto end;
 fail:
     if (((void **)movieVideo->frames)) {
@@ -770,11 +770,11 @@ fail:
             }
         }
         Heap_FreeOrFail(Heap_Get(3), ((void **)movieVideo->frames));
-        movieVideo->frames = (void *)(0);
+        movieVideo->frames = (void *)0;
     }
     if (((void *)movieVideo->times)) {
         Heap_FreeOrFail(Heap_Get(3), ((void *)movieVideo->times));
-        movieVideo->times = (void *)(0);
+        movieVideo->times = (void *)0;
     }
 end:
     return ret;

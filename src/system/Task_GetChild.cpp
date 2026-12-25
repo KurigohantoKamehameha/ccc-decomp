@@ -23,10 +23,10 @@ struct It {
     void inc() { p = p->next; }
 };
 
-int Task_GetChild(Task *task, int n)
+int Task_GetChild(Task *task, int index)
 {
-    It it(task->h->first);
-    for (int i = 0; i < n; i++)
-        it.inc();
-    return it.p->v;
+    It iter(task->h->first);
+    for (int i = 0; i < index; i++)
+        iter.inc();
+    return iter.p->v;
 }

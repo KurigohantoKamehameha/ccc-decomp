@@ -18,18 +18,18 @@ extern int s_interface_logo_0000_txb;
 
 void Logo_LoadAssets(void)
 {
-    int temp_v0;
-    int var_s1;
+    int mem;
+    int logo;
 
     if (g_Logo == 0) {
         TexBank_Load((char *)&s_interface_logo_0000_txb, 0x195, 0);
-        var_s1 = 0;
-        temp_v0 = (int)(Mem_New(0xC0));
-        if (temp_v0 != 0) {
-            Logo_Update((Logo *)temp_v0);
-            var_s1 = temp_v0;
+        logo = 0;
+        mem = (int)(Mem_New(0xC0));
+        if (mem != 0) {
+            Logo_Update((Logo *)mem);
+            logo = mem;
         }
-        g_Logo = (Logo *)var_s1;
+        g_Logo = (Logo *)logo;
     }
 }
 
@@ -98,13 +98,13 @@ Logo *Logo_Update(Logo *logoArg)
     return (Logo *)logo;
 }
 
-void Logo_Dtor(Logo *logo, int f)
+void Logo_Dtor(Logo *logo, int flag)
 {
     if (logo) {
         logo->vtable = Logo_vtable;
         Surface_Dtor((Surface *)logo->surface, 2);
         Task_Dtor((Task *)logo, 0);
-        if (f & 1)
+        if (flag & 1)
             Mem_Free(logo);
     }
 }
@@ -195,13 +195,13 @@ void Logo_Draw(Logo *logo)
     }
 }
 
-void Logo_StartFade(Logo *logo, int p1, int p2, int p3)
+void Logo_StartFade(Logo *logo, int fadeFrom, int fadeTo, int fadeLength)
 {
-    logo->fadeFrom = p1;
-    logo->fadeTo = p2;
+    logo->fadeFrom = fadeFrom;
+    logo->fadeTo = fadeTo;
     logo->fadeTime = 0;
-    logo->fadeLength = p3;
-    logo->color = (((((((p1 << 24) >> 24) & 0xFF) << 24) | (((logo->color >> 16) & 0xFF) << 16)) |
+    logo->fadeLength = fadeLength;
+    logo->color = (((((((fadeFrom << 24) >> 24) & 0xFF) << 24) | (((logo->color >> 16) & 0xFF) << 16)) |
                        (((logo->color >> 8) & 0xFF) << 8)) |
                    (logo->color & 0xFF));
 }

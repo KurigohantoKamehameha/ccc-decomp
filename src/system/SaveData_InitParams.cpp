@@ -12,24 +12,24 @@ extern int D_08A1C838;
 extern int D_08A1D084;
 extern int *D_08A29A50;
 
-void SaveData_InitParams(int *saveDialog, void *arg1)
+void SaveData_InitParams(int *saveDialog, void *params)
 {
-    memset(arg1, 0, 0x600);
-    SaveData_SetSystemParams((int)g_SystemDialog, (Param *)arg1);
-    (*(int *)((char *)arg1 + 0)) = 0x600;
-    (*(int *)((char *)arg1 + 0x38)) = 1;
-    strcpy(((void *)((signed char *)arg1 + 0x3C)), &D_08A1D084);
-    strcpy(((void *)((signed char *)arg1 + 0x4C)), (int *)&D_08A1D03C);
-    (*(int **)((char *)arg1 + 0x60)) = (int *)&D_08A1C858;
-    strcpy(((void *)((signed char *)arg1 + 0x64)), (int *)&D_08A1D090);
-    (*(int *)((char *)arg1 + 0x74)) = (int)*saveDialog;
-    (*(int **)((char *)arg1 + 0x78)) = (int *)0x67418;
-    (*(int **)((char *)arg1 + 0x7C)) = (int *)0x67418;
-    strcpy(((void *)((signed char *)arg1 + 0x80)), D_08A29A50);
-    (*(signed char *)((char *)arg1 + 0x580)) = 8;
-    memcpy(((void *)((signed char *)arg1 + 0x5DC)), &D_08A1C838, 0x10);
-    (*(int *)((char *)arg1 + 0x5EC)) = 0;
-    (*(int *)((char *)arg1 + 0x5C8)) = 3;
+    memset(params, 0, 0x600);
+    SaveData_SetSystemParams((int)g_SystemDialog, (Param *)params);
+    (*(int *)((char *)params + 0)) = 0x600;
+    (*(int *)((char *)params + 0x38)) = 1;
+    strcpy(((void *)((signed char *)params + 0x3C)), &D_08A1D084);
+    strcpy(((void *)((signed char *)params + 0x4C)), (int *)&D_08A1D03C);
+    (*(int **)((char *)params + 0x60)) = (int *)&D_08A1C858;
+    strcpy(((void *)((signed char *)params + 0x64)), (int *)&D_08A1D090);
+    (*(int *)((char *)params + 0x74)) = (int)*saveDialog;
+    (*(int **)((char *)params + 0x78)) = (int *)0x67418;
+    (*(int **)((char *)params + 0x7C)) = (int *)0x67418;
+    strcpy(((void *)((signed char *)params + 0x80)), D_08A29A50);
+    (*(signed char *)((char *)params + 0x580)) = 8;
+    memcpy(((void *)((signed char *)params + 0x5DC)), &D_08A1C838, 0x10);
+    (*(int *)((char *)params + 0x5EC)) = 0;
+    (*(int *)((char *)params + 0x5C8)) = 3;
 }
 
 #ifdef __cplusplus

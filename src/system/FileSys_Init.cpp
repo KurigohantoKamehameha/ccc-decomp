@@ -27,25 +27,25 @@ int func_0897AA14(int *);
 
 void FileSys_Init(void)
 {
-    FsConfig cfg;
+    FsConfig config;
     int size;
     if (sceUmdCheckMedium() == 0)
         sceUmdWaitDriveStatCB(2, 0);
     sceUmdActivate(1, D_089BE6B0);
     sceUmdWaitDriveStatCB(0x20, 0);
     func_089848B0(File_DecodeText);
-    memset(&cfg, 0, sizeof(cfg));
-    cfg.threadModel = 0;
-    cfg.numBinders = 2;
-    cfg.numLoaders = 4;
-    cfg.numGroupLoaders = 2;
-    cfg.numStdioHandles = 4;
-    cfg.maxBinds = 2;
-    cfg.maxFiles = 4;
-    cfg.maxPath = 0x80;
-    func_0896DDD4(&cfg, &size);
+    memset(&config, 0, sizeof(config));
+    config.threadModel = 0;
+    config.numBinders = 2;
+    config.numLoaders = 4;
+    config.numGroupLoaders = 2;
+    config.numStdioHandles = 4;
+    config.maxBinds = 2;
+    config.maxFiles = 4;
+    config.maxPath = 0x80;
+    func_0896DDD4(&config, &size);
     D_08B6C450 = Heap_NewOrFail(Heap_Get(3), size, 3, 0x10, D_089BE6B8, 0x6C);
-    func_0896DF80(&cfg, D_08B6C450, size);
+    func_0896DF80(&config, D_08B6C450, size);
     D_08B6C458 = scePowerRegisterCallback(-1, func_08979D34());
     Binder_Init();
     Binder_UseSavedData(1);

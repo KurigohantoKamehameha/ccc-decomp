@@ -7,11 +7,11 @@ extern "C" {
 
 void GameCamera_StepRoll(GameCamera *camera)
 {
-    int temp_a0;
+    int frames;
 
-    temp_a0 = camera->rollFrames;
-    if (temp_a0 > 0) {
-        camera->rollFrames = (int)(temp_a0 - 1);
+    frames = camera->rollFrames;
+    if (frames > 0) {
+        camera->rollFrames = (int)(frames - 1);
         GameCamera_SetRoll(camera, GameCamera_GetRoll(camera) + camera->rollStep);
     }
 }

@@ -40,11 +40,11 @@ typedef struct G {
     GE e[1];
 } G;
 
-void Inventory_SetCount(int kind, int id, int v)
+void Inventory_SetCount(int kind, int id, int count)
 {
-    int i = ItemParam_IndexOf(kind, id);
-    if (i != -1)
-        ((G *)&g_Save)->e[i].a = v;
+    int index = ItemParam_IndexOf(kind, id);
+    if (index != -1)
+        ((G *)&g_Save)->e[index].a = count;
 }
 
 struct E8 {
@@ -57,11 +57,11 @@ struct GetFreeSpaceG {
     E8 e[16];
 };
 
-int Inventory_GetFreeSpace(int arg0, int arg1)
+int Inventory_GetFreeSpace(int kind, int id)
 {
-    int i = ItemParam_IndexOf(arg0, arg1);
-    if (i != -1)
-        return 0x63 - ((GetFreeSpaceG *)&g_Save)->e[i].a;
+    int index = ItemParam_IndexOf(kind, id);
+    if (index != -1)
+        return 0x63 - ((GetFreeSpaceG *)&g_Save)->e[index].a;
     return 0;
 }
 

@@ -12,16 +12,16 @@ FileRef *FileBuf_Ctor(FileRef *ref)
     return ref;
 }
 
-void FileBuf_Dtor(int p0, int p1)
+void FileBuf_Dtor(int fileBuf, int flag)
 {
-    if (p0 == 0) {
+    if (fileBuf == 0) {
         return;
     }
-    FileBuf_Release((FileBuffer *)p0);
-    if ((p1 & 1) == 0) {
+    FileBuf_Release((FileBuffer *)fileBuf);
+    if ((flag & 1) == 0) {
         return;
     }
-    Mem_Free((void *)(p0));
+    Mem_Free((void *)fileBuf);
 }
 
 void FileBuf_Load(FileRef *ref, int name)

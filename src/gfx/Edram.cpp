@@ -24,9 +24,9 @@ void *Edram_New(unsigned int size, const char *file, int line)
     return Heap_NewOrFail(g_EdramHeap, size, 0xFFFFF, 0x10, file, line);
 }
 
-void Edram_Delete(void *p)
+void Edram_Delete(void *ptr)
 {
-    Heap_FreeOrFail(g_EdramHeap, p);
+    Heap_FreeOrFail(g_EdramHeap, ptr);
 }
 
 int Edram_GetFreeSize(void)

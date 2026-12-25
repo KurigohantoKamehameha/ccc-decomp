@@ -1,26 +1,26 @@
 #include "game/color.h"
 
 extern "C" {
-Rgba Color8888_ToGray(Rgba c)
+Rgba Color8888_ToGray(Rgba color)
 {
-    if (c.r == 0 && c.g == 0xFF && c.b == 0) {
-        *(unsigned int *)&c = 0;
-        return c;
+    if (color.r == 0 && color.g == 0xFF && color.b == 0) {
+        *(unsigned int *)&color = 0;
+        return color;
     }
-    c.b = c.g = c.r = (int)(c.r * 0.299f + c.g * 0.587f + c.b * 0.114f);
-    return c;
+    color.b = color.g = color.r = (int)(color.r * 0.299f + color.g * 0.587f + color.b * 0.114f);
+    return color;
 }
 
-Rgba Color8888_ToSepia(Rgba c)
+Rgba Color8888_ToSepia(Rgba color)
 {
-    if (c.r == 0 && c.g == 0xFF && c.b == 0) {
-        *(unsigned int *)&c = 0;
-        return c;
+    if (color.r == 0 && color.g == 0xFF && color.b == 0) {
+        *(unsigned int *)&color = 0;
+        return color;
     }
-    float y = c.r * 0.299f + c.g * 0.587f + c.b * 0.114f;
-    c.r = (int)(y * (240.0f / 255.0f));
-    c.g = (int)(y * (200.0f / 255.0f));
-    c.b = (int)(y * (145.0f / 255.0f));
-    return c;
+    float y = color.r * 0.299f + color.g * 0.587f + color.b * 0.114f;
+    color.r = (int)(y * (240.0f / 255.0f));
+    color.g = (int)(y * (200.0f / 255.0f));
+    color.b = (int)(y * (145.0f / 255.0f));
+    return color;
 }
 }

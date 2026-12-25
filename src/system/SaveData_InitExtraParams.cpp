@@ -44,23 +44,23 @@ int memcpy(...);
 int memset(...);
 int strcpy(...);
 
-void SaveData_InitExtraParams(SaveDialog *saveDialog, void *p1Arg, int mode)
+void SaveData_InitExtraParams(SaveDialog *saveDialog, void *paramsArg, int mode)
 {
-    int p0 = (int)saveDialog;
-    S_SaveData_InitExtraParams_p1 *p1 = (S_SaveData_InitExtraParams_p1 *)p1Arg;
-    memset((int)p1, 0, 0x600);
-    SaveData_SetSystemParams((int)g_SystemDialog, (Param *)p1);
-    p1->size = 0x600;
-    p1->overwriteMode = 1;
-    strcpy(&p1->gameName, D_08A1D09C);
-    strcpy(&p1->saveName, D_08A1D03C);
-    p1->saveNameList = (int)D_08A1C858;
-    strcpy(&p1->fileName, D_08A1D090);
-    strcpy(&p1->title, D_08A29A54);
-    p1->parentalLevel = '\x05';
-    memcpy(&p1->key, &D_08A1C848, 0x10);
-    p1->secureVersion = 0;
-    p1->focus = 3;
+    int unused = (int)saveDialog;
+    S_SaveData_InitExtraParams_p1 *params = (S_SaveData_InitExtraParams_p1 *)paramsArg;
+    memset((int)params, 0, 0x600);
+    SaveData_SetSystemParams((int)g_SystemDialog, (Param *)params);
+    params->size = 0x600;
+    params->overwriteMode = 1;
+    strcpy(&params->gameName, D_08A1D09C);
+    strcpy(&params->saveName, D_08A1D03C);
+    params->saveNameList = (int)D_08A1C858;
+    strcpy(&params->fileName, D_08A1D090);
+    strcpy(&params->title, D_08A29A54);
+    params->parentalLevel = '\x05';
+    memcpy(&params->key, &D_08A1C848, 0x10);
+    params->secureVersion = 0;
+    params->focus = 3;
     return;
 }
 }

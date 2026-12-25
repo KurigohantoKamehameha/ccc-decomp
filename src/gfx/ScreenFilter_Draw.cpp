@@ -13,26 +13,26 @@ extern ScreenFilter g_ScreenFilter;
 
 void ScreenFilter_Draw(ScreenFilter *screenFilter)
 {
-    Vec4A pts[6];
-    pts[0].x = 0.0f;
-    pts[0].y = 0.0f;
-    pts[1].x = 160.0f;
-    pts[1].y = 0.0f;
-    pts[2].x = 320.0f;
-    pts[2].y = 0.0f;
-    pts[3].x = 0.0f;
-    pts[3].y = 136.0f;
-    pts[4].x = 160.0f;
-    pts[4].y = 136.0f;
-    pts[5].x = 320.0f;
-    pts[5].y = 136.0f;
+    Vec4A points[6];
+    points[0].x = 0.0f;
+    points[0].y = 0.0f;
+    points[1].x = 160.0f;
+    points[1].y = 0.0f;
+    points[2].x = 320.0f;
+    points[2].y = 0.0f;
+    points[3].x = 0.0f;
+    points[3].y = 136.0f;
+    points[4].x = 160.0f;
+    points[4].y = 136.0f;
+    points[5].x = 320.0f;
+    points[5].y = 136.0f;
     if (!screenFilter) {
         screenFilter = &g_ScreenFilter;
     }
     if (!screenFilter->enabled) {
         return;
     }
-    int s1 = (int)sceGuGetAllStatus();
+    int savedStatus = (int)sceGuGetAllStatus();
     sceGuEnable(6);
     sceGuDisable(3);
     sceGuDisable(1);
@@ -61,17 +61,17 @@ void ScreenFilter_Draw(ScreenFilter *screenFilter)
     sceGuDisable(9);
     for (int i = 0; i < 6; i++) {
         TexColorVertex *vertex = (TexColorVertex *)sceGuGetMemory(0x60);
-        vertex[0].x = pts[i].x;
-        vertex[0].y = pts[i].y;
+        vertex[0].x = points[i].x;
+        vertex[0].y = points[i].y;
         vertex[0].z = 0.0f;
-        vertex[1].x = pts[i].x + 160.0f;
-        vertex[1].y = pts[i].y;
+        vertex[1].x = points[i].x + 160.0f;
+        vertex[1].y = points[i].y;
         vertex[1].z = 0.0f;
-        vertex[2].x = pts[i].x;
-        vertex[2].y = pts[i].y + 136.0f;
+        vertex[2].x = points[i].x;
+        vertex[2].y = points[i].y + 136.0f;
         vertex[2].z = 0.0f;
-        vertex[3].x = pts[i].x + 160.0f;
-        vertex[3].y = pts[i].y + 136.0f;
+        vertex[3].x = points[i].x + 160.0f;
+        vertex[3].y = points[i].y + 136.0f;
         vertex[3].z = 0.0f;
         vertex[0].u = 0.0f;
         vertex[0].v = 0.0f;
@@ -87,6 +87,6 @@ void ScreenFilter_Draw(ScreenFilter *screenFilter)
         sceGuDrawArray(4, (void *)0x80019F, 4, 0, vertex);
     }
     sceGuEnable(9);
-    sceGuSetAllStatus((void *)s1);
+    sceGuSetAllStatus((void *)savedStatus);
 }
 }

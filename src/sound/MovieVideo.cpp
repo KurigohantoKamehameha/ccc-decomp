@@ -22,9 +22,9 @@ extern int sceKernelExitThread(int);
 int MovieVideo_SetSize(MovieVideo *movieVideo, int p1, int p2, int p3, int p4)
 {
     movieVideo->sema = p1;
-    movieVideo->frames = (void *)(p3);
+    movieVideo->frames = (void *)p3;
     movieVideo->event = p2;
-    movieVideo->frameBuffer = (void *)(p4);
+    movieVideo->frameBuffer = (void *)p4;
     return 0;
 }
 
@@ -87,11 +87,11 @@ int MovieVideo_Release(MovieVideo *movieVideo)
             } while (i < movieVideo->frameCount);
         }
         Heap_FreeOrFail(Heap_Get(3), ((void **)movieVideo->frames));
-        movieVideo->frames = (void *)(0);
+        movieVideo->frames = (void *)0;
     }
     if (((void *)movieVideo->times)) {
         Heap_FreeOrFail(Heap_Get(3), ((void *)movieVideo->times));
-        movieVideo->times = (void *)(0);
+        movieVideo->times = (void *)0;
     }
     return 0;
 }
@@ -163,7 +163,7 @@ int MovieVideo_GetCount(MovieVideo *movieVideo)
 int MovieVideo_IsEnd(MovieVideo *movieVideo)
 {
     int l0;
-    MovieSync_GetFlags((MovieSync *)movieVideo->thread, (&l0));
+    MovieSync_GetFlags((MovieSync *)movieVideo->thread, &l0);
     if ((l0 & 0x20) == 0) {
         return 0;
     }

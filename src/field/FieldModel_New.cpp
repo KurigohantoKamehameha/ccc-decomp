@@ -80,10 +80,10 @@ extern "C" char *FieldModel_New(char *name, int n, short flags, unsigned int fl,
     o->models->used = 0;
     Model_ShowMesh((Model *)o->models, D_089BDBA0, 0);
     for (int i = 1; i < n; i++) {
-        Model_InitFrom((Model *)(&o->models[i]), (Model *)o->models, 0, 0);
-        Model_SetScale((Model *)(&o->models[i]), f);
+        Model_InitFrom((Model *)&o->models[i], (Model *)o->models, 0, 0);
+        Model_SetScale((Model *)&o->models[i], f);
         o->models[i].used = 0;
-        Model_ShowMesh((Model *)(&o->models[i]), D_089BDBA0, 0);
+        Model_ShowMesh((Model *)&o->models[i], D_089BDBA0, 0);
     }
     o->category = -1;
     o->flags = 0;
@@ -96,28 +96,28 @@ extern "C" char *FieldModel_New(char *name, int n, short flags, unsigned int fl,
             sprintf(path, D_089BDBAC, base);
             UvAnimData_LoadFile((UvAnimData *)&o->uvAnim, path);
             for (int i = 0; i < n; i++)
-                Model_SetUvAnim((Model *)(&o->models[i]), (int *)(&o->uvAnim));
+                Model_SetUvAnim((Model *)&o->models[i], (int *)(&o->uvAnim));
         }
         if (flags & 2) {
             sprintf(path, D_089BDBB4, base);
             MaterialAnim_LoadFile((MaterialAnim *)&o->materialAnim, path);
             for (int i = 0; i < n; i++)
-                Model_SetMaterialAnim((Model *)(&o->models[i]), (MaterialAnim *)(&o->materialAnim));
+                Model_SetMaterialAnim((Model *)&o->models[i], (MaterialAnim *)&o->materialAnim);
         }
         if (flags & 4) {
             sprintf(path, D_089BDBBC, base);
             Motion_LoadFile((Motion *)&o->motion, path);
             o->motion.w[1] = 0;
             for (int i = 0; i < n; i++) {
-                Model_AddMotion((Model *)(&o->models[i]), (Motion *)(&o->motion));
-                Model_PlayMotion((Model *)(&o->models[i]), 0, 0, 1, 0, 0.0f);
+                Model_AddMotion((Model *)&o->models[i], (Motion *)&o->motion);
+                Model_PlayMotion((Model *)&o->models[i], 0, 0, 1, 0, 0.0f);
             }
         }
         if (flags & 8) {
             sprintf(path, D_089BDBC4, base);
             ColorAnim_Load((ColorAnim *)&o->colorAnim, path);
             for (int i = 0; i < n; i++)
-                Model_SetColorAnim((Model *)(&o->models[i]), (int)(&o->colorAnim));
+                Model_SetColorAnim((Model *)&o->models[i], (int)(&o->colorAnim));
         }
     }
     return (char *)o;

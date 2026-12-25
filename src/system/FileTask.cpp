@@ -64,25 +64,25 @@ FileTask *FileTask_FindByBaseName(const char *name)
 
 #define NULL 0
 
-void *FileTask_Find(int arg0)
+void *FileTask_Find(int name)
 {
-    int temp_a0;
-    void *temp_s3;
-    void *var_s4;
+    int state;
+    void *task;
+    void *node;
 
-    var_s4 = (*(void **)((char *)(&g_FileTaskList) + 4));
-    if (var_s4 != &g_FileTaskList) {
+    node = (*(void **)((char *)(&g_FileTaskList) + 4));
+    if (node != &g_FileTaskList) {
     loop_2:
-        temp_s3 = (*(void **)((char *)var_s4 + 0));
-        temp_a0 = (*(int *)((char *)temp_s3 + 0x44));
-        if ((temp_a0 == 0x32) || (temp_a0 == 0x33) || (strcmp((const char *)temp_s3, (const char *)arg0) != 0)) {
-            var_s4 = (*(void **)((char *)var_s4 + 4));
-            if (var_s4 == &g_FileTaskList) {
+        task = (*(void **)((char *)node + 0));
+        state = (*(int *)((char *)task + 0x44));
+        if ((state == 0x32) || (state == 0x33) || (strcmp((const char *)task, (const char *)name) != 0)) {
+            node = (*(void **)((char *)node + 4));
+            if (node == &g_FileTaskList) {
                 return NULL;
             }
             goto loop_2;
         }
-        return temp_s3;
+        return task;
     }
     return NULL;
 }
@@ -115,7 +115,7 @@ void FileTask_Update(void)
     if (node != &g_FileTaskList) {
         FileTask *task = (FileTask *)node->data;
         char path[0x100];
-        int st, st2;
+        int state, st2;
         strcpy(path, task->name);
         switch ((int)task->state) {
         case 0:
@@ -135,10 +135,10 @@ void FileTask_Update(void)
                 break;
             task->state = 0x14;
         case 0x14:
-            func_0897C300(g_FileTaskLoader, &st);
-            if (st == 2)
+            func_0897C300(g_FileTaskLoader, &state);
+            if (state == 2)
                 task->state = 0x1E;
-            else if (st == 3)
+            else if (state == 3)
                 task->state = 0xA;
             if ((int)task->state != 0x1E)
                 break;

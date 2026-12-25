@@ -16,10 +16,10 @@ Mat44A *Vfpu_Mat4Translate(Mat44A *, const Mat44A *, const Vec4A *);
 void ScreenBreak_BuildQuadMatrices(int arg0)
 {
     Vec4A center;
-    Vec3 pts[4];
-    Mat44A m;
+    Vec3 points[4];
+    Mat44A matrix;
     int i = 0;
-    memcpy(pts, D_08A2B430, sizeof(pts));
+    memcpy(points, D_08A2B430, sizeof(points));
     for (; i < 0x7E; i++) {
         Vfpu_Mat4Identity(&g_ScreenBreak.work->matrices[i]);
         g_ScreenBreak.work->quads[i].v[0].color = g_ScreenBreak.work->quads[i].v[1].color =
@@ -37,37 +37,37 @@ void ScreenBreak_BuildQuadMatrices(int arg0)
         Vfpu_Vec4Set(&center, g_ScreenBreak.work->position[i].x, g_ScreenBreak.work->position[i].y,
             g_ScreenBreak.work->position[i].z, 0.0f);
         Vfpu_Mat4Translate(&g_ScreenBreak.work->matrices[i], &g_ScreenBreak.work->matrices[i], &center);
-        Vfpu_Mat4Identity(&m);
-        m.m[3][0] = pts[0].x;
-        m.m[3][1] = pts[0].y;
-        m.m[3][2] = pts[0].z;
-        Vfpu_Mat4Mul(&m, &g_ScreenBreak.work->matrices[i], &m);
-        g_ScreenBreak.work->quads[i].v[0].x = m.m[3][0];
-        g_ScreenBreak.work->quads[i].v[0].y = m.m[3][1];
-        g_ScreenBreak.work->quads[i].v[0].z = m.m[3][2];
-        Vfpu_Mat4Identity(&m);
-        m.m[3][0] = pts[1].x;
-        m.m[3][1] = pts[1].y;
-        m.m[3][2] = pts[1].z;
-        Vfpu_Mat4Mul(&m, &g_ScreenBreak.work->matrices[i], &m);
-        g_ScreenBreak.work->quads[i].v[1].x = m.m[3][0];
-        g_ScreenBreak.work->quads[i].v[1].y = m.m[3][1];
-        g_ScreenBreak.work->quads[i].v[1].z = m.m[3][2];
-        Vfpu_Mat4Identity(&m);
-        m.m[3][0] = pts[2].x;
-        m.m[3][1] = pts[2].y;
-        m.m[3][2] = pts[2].z;
-        Vfpu_Mat4Mul(&m, &g_ScreenBreak.work->matrices[i], &m);
-        g_ScreenBreak.work->quads[i].v[2].x = m.m[3][0];
-        g_ScreenBreak.work->quads[i].v[2].y = m.m[3][1];
-        g_ScreenBreak.work->quads[i].v[2].z = m.m[3][2];
-        Vfpu_Mat4Identity(&m);
-        m.m[3][0] = pts[3].x;
-        m.m[3][1] = pts[3].y;
-        m.m[3][2] = pts[3].z;
-        Vfpu_Mat4Mul(&m, &g_ScreenBreak.work->matrices[i], &m);
-        g_ScreenBreak.work->quads[i].v[3].x = m.m[3][0];
-        g_ScreenBreak.work->quads[i].v[3].y = m.m[3][1];
-        g_ScreenBreak.work->quads[i].v[3].z = m.m[3][2];
+        Vfpu_Mat4Identity(&matrix);
+        matrix.m[3][0] = points[0].x;
+        matrix.m[3][1] = points[0].y;
+        matrix.m[3][2] = points[0].z;
+        Vfpu_Mat4Mul(&matrix, &g_ScreenBreak.work->matrices[i], &matrix);
+        g_ScreenBreak.work->quads[i].v[0].x = matrix.m[3][0];
+        g_ScreenBreak.work->quads[i].v[0].y = matrix.m[3][1];
+        g_ScreenBreak.work->quads[i].v[0].z = matrix.m[3][2];
+        Vfpu_Mat4Identity(&matrix);
+        matrix.m[3][0] = points[1].x;
+        matrix.m[3][1] = points[1].y;
+        matrix.m[3][2] = points[1].z;
+        Vfpu_Mat4Mul(&matrix, &g_ScreenBreak.work->matrices[i], &matrix);
+        g_ScreenBreak.work->quads[i].v[1].x = matrix.m[3][0];
+        g_ScreenBreak.work->quads[i].v[1].y = matrix.m[3][1];
+        g_ScreenBreak.work->quads[i].v[1].z = matrix.m[3][2];
+        Vfpu_Mat4Identity(&matrix);
+        matrix.m[3][0] = points[2].x;
+        matrix.m[3][1] = points[2].y;
+        matrix.m[3][2] = points[2].z;
+        Vfpu_Mat4Mul(&matrix, &g_ScreenBreak.work->matrices[i], &matrix);
+        g_ScreenBreak.work->quads[i].v[2].x = matrix.m[3][0];
+        g_ScreenBreak.work->quads[i].v[2].y = matrix.m[3][1];
+        g_ScreenBreak.work->quads[i].v[2].z = matrix.m[3][2];
+        Vfpu_Mat4Identity(&matrix);
+        matrix.m[3][0] = points[3].x;
+        matrix.m[3][1] = points[3].y;
+        matrix.m[3][2] = points[3].z;
+        Vfpu_Mat4Mul(&matrix, &g_ScreenBreak.work->matrices[i], &matrix);
+        g_ScreenBreak.work->quads[i].v[3].x = matrix.m[3][0];
+        g_ScreenBreak.work->quads[i].v[3].y = matrix.m[3][1];
+        g_ScreenBreak.work->quads[i].v[3].z = matrix.m[3][2];
     }
 }

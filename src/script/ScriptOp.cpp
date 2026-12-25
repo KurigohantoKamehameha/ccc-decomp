@@ -1471,7 +1471,7 @@ int *ScriptOp_Motion(Script *script)
         float fx, fy;
         x = Script_VarIndex(script, script->pc[2]);
         y = Script_VarIndex(script, script->pc[3]);
-        DialogBox_DrawFullScreenArrow(script, (Item *)(&script->owner->tasks[i]), &fx, &fy);
+        DialogBox_DrawFullScreenArrow(script, (Item *)&script->owner->tasks[i], &fx, &fy);
         script->owner->vars[x] = (int)fx;
         script->owner->vars[y] = (int)fy;
         script->pc += 4;
@@ -2374,7 +2374,7 @@ int *ScriptOp_Params(Script *script)
         Vec3Copy n;
         ParamsSub(d, *(Vec3Copy *)&g_Camera->target, *(Vec3Copy *)&g_Camera->eye);
         ParamsNormalize(n, d);
-        GameCamera_Dolly(g_Camera, (Vec3A *)(&n), a);
+        GameCamera_Dolly(g_Camera, (Vec3A *)&n, a);
         script->pc += 2;
         break;
     }
@@ -3030,7 +3030,7 @@ int *ScriptOp_FieldScene(Script *script)
         v.x = ((float *)script->pc)[1];
         v.y = ((float *)script->pc)[2];
         v.z = ((float *)script->pc)[3];
-        BgField_UpdateCurrentVisibility((&v));
+        BgField_UpdateCurrentVisibility(&v);
         script->pc += 4;
         break;
     }
@@ -3120,7 +3120,7 @@ int *ScriptOp_FieldScene(Script *script)
         actor = Actor_FindByKind(*a);
         if (actor) {
             Actor_GetPos(actor, &pos);
-            BgField_UpdateCurrentVisibility((&pos));
+            BgField_UpdateCurrentVisibility(&pos);
         }
         break;
     }

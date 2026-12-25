@@ -17,8 +17,8 @@ void Save_InitNew(void)
     g_Save.servantId = 0x11;
     g_Save.servantCostume = 0;
     {
-        void *p = CharaParam_FindIndex();
-        ServantParam_Copy((ServantParam *)&g_Save.servantParam, (unsigned int)p, -1);
+        void *paramIndex = CharaParam_FindIndex();
+        ServantParam_Copy((ServantParam *)&g_Save.servantParam, (unsigned int)paramIndex, -1);
     }
     sprintf(g_Save.familyName, g_DefaultFamilyName);
     sprintf(g_Save.givenName, g_DefaultGivenName);

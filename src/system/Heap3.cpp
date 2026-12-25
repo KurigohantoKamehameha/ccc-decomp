@@ -21,7 +21,7 @@ void *Heap3_NewArrayTagged(int size, int tagged)
     return New(size, D_089BE000, tagged);
 }
 
-void Heap3_Delete(void *p)
+void Heap3_Delete(void *ptr)
 {
-    Heap_FreeOrFail(Heap_Get(3), p);
+    Heap_FreeOrFail(Heap_Get(3), ptr);
 }

@@ -85,28 +85,28 @@ inline void ClampMin(Pos3W *p)
     p->y = Max(p->y, 0.0f);
 }
 
-void GameCamera_UpdateKeyMove(CamN *cam)
+void GameCamera_UpdateKeyMove(CamN *camera)
 {
     BattleView *battle = (BattleView *)Battle_Get();
     if (!battle)
         return;
     Pos3W t, eye, at;
     Pos3W *pt = &t;
-    Copy(t, cam->eye);
+    Copy(t, camera->eye);
     eye = t;
-    CamN *c2 = cam;
+    CamN *c2 = camera;
     t.x = c2->target.x;
     t.y = c2->target.y;
     t.z = c2->target.z;
     at = t;
-    if (cam->shotFrame == 0) {
-        GameCamera_SetRoll((GameCamera *)cam, 0.0f);
-        GameCamera_StartRollStep((GameCamera *)cam, 0, 0.0f);
-        BattleUnit **us = battle->units;
-        int r = BattleCamera_GetMoveRow(us[0], us[1]);
-        BattleCameraMove sh = battle->Tab()->moves[r][cam->lastRandomShot];
-        BattleCameraKey k0 = sh.from, k1 = sh.to;
-        if (!At(us, k0.unit))
+    if (camera->shotFrame == 0) {
+        GameCamera_SetRoll((GameCamera *)camera, 0.0f);
+        GameCamera_StartRollStep((GameCamera *)camera, 0, 0.0f);
+        BattleUnit **units = battle->units;
+        int row = BattleCamera_GetMoveRow(units[0], units[1]);
+        BattleCameraMove move = battle->Tab()->moves[row][camera->lastRandomShot];
+        BattleCameraKey k0 = move.from, k1 = move.to;
+        if (!At(units, k0.unit))
             return;
         Pos3W ea, eb, ta, tb, dir;
         int un;
@@ -115,7 +115,7 @@ void GameCamera_UpdateKeyMove(CamN *cam)
         for (int i = 0; i < 2; i++) {
             BattleCameraKey *key = i == 0 ? &k0 : &k1;
             e = *key;
-            BattleUnit *unit = At(us, e.unit);
+            BattleUnit *unit = At(units, e.unit);
             if (!unit)
                 return;
             Pos3W *pa, *pe;
@@ -127,31 +127,31 @@ void GameCamera_UpdateKeyMove(CamN *cam)
                 pe = &tb;
             }
             BattleUnit_GetForward(unit, (Vec3 *)&dir);
-            cam->shotForward = dir;
-            GameCamera_GetUnitPoint((GameCamera *)cam, e.unit, e.part, (Vec3A *)pe, 0.0f, 0.0f, 0.0f);
+            camera->shotForward = dir;
+            GameCamera_GetUnitPoint((GameCamera *)camera, e.unit, e.part, (Vec3A *)pe, 0.0f, 0.0f, 0.0f);
             ClampMin(pe);
-            GameCamera_PlaceAround((Camera *)cam, (Vec3WA *)pa, (const Vec3WA *)pe, (const Vec3WA *)&cam->shotForward,
-                e.dist, e.pitch, e.yaw, e.roll);
+            GameCamera_PlaceAround((Camera *)camera, (Vec3WA *)pa, (const Vec3WA *)pe,
+                (const Vec3WA *)&camera->shotForward, e.dist, e.pitch, e.yaw, e.roll);
             if (e.offsetX != 0.0f || e.offsetY != 0.0f || e.offsetZ != 0.0f)
                 GameCamera_GetUnitPoint(
-                    (GameCamera *)cam, e.unit, e.part, (Vec3A *)pe, e.offsetX, e.offsetY, e.offsetZ);
+                    (GameCamera *)camera, e.unit, e.part, (Vec3A *)pe, e.offsetX, e.offsetY, e.offsetZ);
         }
         eye = ea;
         at = eb;
-        if (sh.frames > 0) {
-            int m = sh.mode == 0 ? 0 : sh.mode == 1 ? 1 : 2;
-            GameCamera_SetMode((GameCamera *)cam, 4, 0);
-            cam->S4(m);
-            cam->S3(sh.frames);
-            cam->Pa(eye);
-            cam->Pb(at);
-            cam->Pc(ta);
-            cam->Pd(tb);
-            GameCamera_ClearMove((GameCamera *)cam);
+        if (move.frames > 0) {
+            int mode = move.mode == 0 ? 0 : move.mode == 1 ? 1 : 2;
+            GameCamera_SetMode((GameCamera *)camera, 4, 0);
+            camera->S4(mode);
+            camera->S3(move.frames);
+            camera->Pa(eye);
+            camera->Pb(at);
+            camera->Pc(ta);
+            camera->Pd(tb);
+            GameCamera_ClearMove((GameCamera *)camera);
         }
-        GameCamera_SetRoll((GameCamera *)cam, k0.cameraRoll);
+        GameCamera_SetRoll((GameCamera *)camera, k0.cameraRoll);
     }
-    cam->eye = eye;
-    cam->target = at;
-    cam->shotFrame++;
+    camera->eye = eye;
+    camera->target = at;
+    camera->shotFrame++;
 }

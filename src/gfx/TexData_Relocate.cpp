@@ -25,13 +25,13 @@ typedef struct Obj {
 }
 #define R(p) (p) = (p) ? (p) + (int)&(p) : 0
 
-void TexData_Relocate(void *o)
+void TexData_Relocate(void *texData)
 {
     B *b = 0;
     int i;
     Hdr *header;
-    R(((Obj *)o)->hdr);
-    header = (Hdr *)((Obj *)o)->hdr;
+    R(((Obj *)texData)->hdr);
+    header = (Hdr *)((Obj *)texData)->hdr;
     if (header->na) {
         R(header->a);
         {
@@ -46,7 +46,7 @@ void TexData_Relocate(void *o)
             b = (B *)header->b;
             for (i = 0; i < header->nb; i++) {
                 R(b[i].rel);
-                Palette_ClearKeyColor((Palette *)(&b[i]), 0, 0xFF, 0);
+                Palette_ClearKeyColor((Palette *)&b[i], 0, 0xFF, 0);
             }
         }
     }

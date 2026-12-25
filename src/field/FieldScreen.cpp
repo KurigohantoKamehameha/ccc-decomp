@@ -24,8 +24,8 @@ char *sceGeEdramGetAddr(void);
 
 void FieldScreen_ResetState(void)
 {
-    memset((&g_SavedScreenFilter), 0, 0x38);
-    memset((&g_SavedFieldState), 0, 0x48);
+    memset(&g_SavedScreenFilter, 0, 0x38);
+    memset(&g_SavedFieldState, 0, 0x48);
     ScreenFilter_Clear();
 }
 

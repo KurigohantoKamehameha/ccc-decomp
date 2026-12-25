@@ -419,13 +419,13 @@ int *ScriptOp_ActorAi(Script *script)
             p = t3;
             pl->tgt = p;
             reach = 0.1f + pl->settings->width;
-            if (CollisionGroup_SphereCast((CollisionGroup *)w, &delta, reach, 2, 1, (Vec4A *)(&hit), &normal, 0)) {
+            if (CollisionGroup_SphereCast((CollisionGroup *)w, &delta, reach, 2, 1, (Vec4A *)&hit, &normal, 0)) {
                 pl->tgt.x = hit.x + normal.x * reach;
                 pl->tgt.z = hit.z + normal.z * reach;
-            } else if (CollisionGroup_RayCast((CollisionGroup *)w, &delta, &p, 2, (Vec4A *)(&hit), &normal, 0)) {
+            } else if (CollisionGroup_RayCast((CollisionGroup *)w, &delta, &p, 2, (Vec4A *)&hit, &normal, 0)) {
                 pl->tgt.x = delta.x = hit.x + normal.x * reach;
                 delta.z = pl->tgt.z = hit.z + normal.z * reach;
-            } else if (CollisionGroup_SphereCast((CollisionGroup *)w, &p, reach, 2, 1, (Vec4A *)(&hit), &normal, 0)) {
+            } else if (CollisionGroup_SphereCast((CollisionGroup *)w, &p, reach, 2, 1, (Vec4A *)&hit, &normal, 0)) {
                 pl->tgt.x = hit.x + normal.x * reach;
                 pl->tgt.z = hit.z + normal.z * reach;
             }
@@ -677,13 +677,13 @@ int *ScriptOp_ActorAi(Script *script)
             p = t3;
             pl->tgt = p;
             reach = 0.1f + pl->settings->width;
-            if (CollisionGroup_SphereCast((CollisionGroup *)w, &b, reach, 2, 1, (Vec4A *)(&hit), &normal, 0)) {
+            if (CollisionGroup_SphereCast((CollisionGroup *)w, &b, reach, 2, 1, (Vec4A *)&hit, &normal, 0)) {
                 pl->tgt.x = hit.x + normal.x * reach;
                 pl->tgt.z = hit.z + normal.z * reach;
-            } else if (CollisionGroup_RayCast((CollisionGroup *)w, &b, &p, 2, (Vec4A *)(&hit), &normal, 0)) {
+            } else if (CollisionGroup_RayCast((CollisionGroup *)w, &b, &p, 2, (Vec4A *)&hit, &normal, 0)) {
                 b.x = pl->tgt.x = hit.x + normal.x * reach;
                 b.z = pl->tgt.z = hit.z + normal.z * reach;
-            } else if (CollisionGroup_SphereCast((CollisionGroup *)w, &p, reach, 2, 1, (Vec4A *)(&hit), &normal, 0)) {
+            } else if (CollisionGroup_SphereCast((CollisionGroup *)w, &p, reach, 2, 1, (Vec4A *)&hit, &normal, 0)) {
                 pl->tgt.x = hit.x + normal.x * reach;
                 pl->tgt.z = hit.z + normal.z * reach;
             }

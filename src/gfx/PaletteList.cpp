@@ -20,21 +20,21 @@ void PaletteList_Clear(PaletteList *paletteList)
 {
     int i;
     for (i = paletteList->count - 1; i >= 0; i--) {
-        int type = ((PaletteListEntry *)paletteList->entries)[i].kind;
-        void *p = ((PaletteListEntry *)paletteList->entries)[i].palette;
-        if (p) {
-            switch (type) {
+        int kind = ((PaletteListEntry *)paletteList->entries)[i].kind;
+        void *palette = ((PaletteListEntry *)paletteList->entries)[i].palette;
+        if (palette) {
+            switch (kind) {
             case 0:
-                Palette16x16_Dtor((void *)p, 3);
+                Palette16x16_Dtor((void *)palette, 3);
                 break;
             case 1:
-                Palette16x32_Dtor((void *)p, 3);
+                Palette16x32_Dtor((void *)palette, 3);
                 break;
             case 2:
-                Palette256x16_Dtor((void *)p, 3);
+                Palette256x16_Dtor((void *)palette, 3);
                 break;
             case 3:
-                Palette256x32_Dtor((void *)p, 3);
+                Palette256x32_Dtor((void *)palette, 3);
                 break;
             }
             ((PaletteListEntry *)paletteList->entries)[i].palette = 0;
@@ -55,10 +55,10 @@ PaletteList *PaletteList_Ctor(PaletteList *paletteList)
     return paletteList;
 }
 
-void PaletteList_Dtor(void *p, int flag)
+void PaletteList_Dtor(void *paletteList, int flag)
 {
-    if (p && (flag & 1))
-        Mem_Free(p);
+    if (paletteList && (flag & 1))
+        Mem_Free(paletteList);
 }
 
 struct Hd;
@@ -103,77 +103,77 @@ struct E {
     T *t;
 };
 
-inline PaletteListEntry *NewPool(int m)
+inline PaletteListEntry *NewPool(int count)
 {
     PaletteListEntry *entry = 0;
     int n;
-    int p = (int)Heap3_NewArrayTagged((n = m) * 8 + g_ArrayHeaderSize, 1);
-    if (p) {
+    int mem = (int)Heap3_NewArrayTagged((n = count) * 8 + g_ArrayHeaderSize, 1);
+    if (mem) {
         int zd = g_ArrayHeaderSize;
-        entry = (PaletteListEntry *)func_0898854C((char *)(p + zd), n, 8, (void (*)())PaletteSlot_Ctor, 0);
+        entry = (PaletteListEntry *)func_0898854C((char *)(mem + zd), n, 8, (void (*)())PaletteSlot_Ctor, 0);
     }
     return entry;
 }
 
-int PaletteList_CopyFromTextures(PaletteList *paletteList, void *e, int n, unsigned char pooled)
+int PaletteList_CopyFromTextures(PaletteList *paletteList, void *entries, int count, unsigned char pooled)
 {
-    if (!((E *)e) || n <= 0)
+    if (!((E *)entries) || count <= 0)
         return 0;
     PaletteListEntry *entry;
     if (pooled)
-        entry = NewPool(n);
+        entry = NewPool(count);
     else
-        entry = (PaletteListEntry *)__vec_new(0, n, 8, (void (*)())PaletteSlot_Ctor);
+        entry = (PaletteListEntry *)__vec_new(0, count, 8, (void (*)())PaletteSlot_Ctor);
     if (!entry)
         return 0;
     paletteList->entries = (PaletteListEntry *)entry;
-    paletteList->count = n;
-    for (int i = 0; i < n; i++) {
-        Hd *header = ((E *)e)[i].t->h;
-        int k = Palette_GetKind((Palette *)header);
-        switch (k) {
+    paletteList->count = count;
+    for (int i = 0; i < count; i++) {
+        Hd *header = ((E *)entries)[i].t->h;
+        int kind = Palette_GetKind((Palette *)header);
+        switch (kind) {
         case 0: {
-            P0 *p;
+            P0 *palette;
             if (pooled)
-                p = new (1) P0;
+                palette = new (1) P0;
             else
-                p = new P0;
-            if (p && Palette_Copy16x16((Palette *)header, p))
-                ((PaletteListEntry *)paletteList->entries)[i].palette = p;
-            ((PaletteListEntry *)paletteList->entries)[i].kind = k;
+                palette = new P0;
+            if (palette && Palette_Copy16x16((Palette *)header, palette))
+                ((PaletteListEntry *)paletteList->entries)[i].palette = palette;
+            ((PaletteListEntry *)paletteList->entries)[i].kind = kind;
             break;
         }
         case 1: {
-            P1 *p;
+            P1 *palette;
             if (pooled)
-                p = new (1) P1;
+                palette = new (1) P1;
             else
-                p = new P1;
-            if (p && Palette_Copy16x32((Palette *)header, (int)p))
-                ((PaletteListEntry *)paletteList->entries)[i].palette = p;
-            ((PaletteListEntry *)paletteList->entries)[i].kind = k;
+                palette = new P1;
+            if (palette && Palette_Copy16x32((Palette *)header, (int)palette))
+                ((PaletteListEntry *)paletteList->entries)[i].palette = palette;
+            ((PaletteListEntry *)paletteList->entries)[i].kind = kind;
             break;
         }
         case 2: {
-            P2 *p;
+            P2 *palette;
             if (pooled)
-                p = new (1) P2;
+                palette = new (1) P2;
             else
-                p = new P2;
-            if (p && Palette_Copy256x16((Palette *)header, p))
-                ((PaletteListEntry *)paletteList->entries)[i].palette = p;
-            ((PaletteListEntry *)paletteList->entries)[i].kind = k;
+                palette = new P2;
+            if (palette && Palette_Copy256x16((Palette *)header, palette))
+                ((PaletteListEntry *)paletteList->entries)[i].palette = palette;
+            ((PaletteListEntry *)paletteList->entries)[i].kind = kind;
             break;
         }
         case 3: {
-            P3 *p;
+            P3 *palette;
             if (pooled)
-                p = new (1) P3;
+                palette = new (1) P3;
             else
-                p = new P3;
-            if (p && Palette_Copy256x32((Palette *)header, p))
-                ((PaletteListEntry *)paletteList->entries)[i].palette = p;
-            ((PaletteListEntry *)paletteList->entries)[i].kind = k;
+                palette = new P3;
+            if (palette && Palette_Copy256x32((Palette *)header, palette))
+                ((PaletteListEntry *)paletteList->entries)[i].palette = palette;
+            ((PaletteListEntry *)paletteList->entries)[i].kind = kind;
             break;
         }
         }

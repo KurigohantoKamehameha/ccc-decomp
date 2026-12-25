@@ -14,8 +14,8 @@ void FieldModel_SetPaletteAnim(FieldModel *fieldModel, int id, int r, int g, int
     int k = Model_GetTexture((Model *)((Mdl *)fieldModel->models), id);
     if (k == 0)
         return;
-    PaletteAnim_SetParams((&fieldModel->paletteAnim), r, g, b, a, t);
-    PaletteAnim_SetTexture((&fieldModel->paletteAnim), (Texture *)k);
+    PaletteAnim_SetParams(&fieldModel->paletteAnim, r, g, b, a, t);
+    PaletteAnim_SetTexture(&fieldModel->paletteAnim, (Texture *)k);
     for (i = 0; i < fieldModel->modelCount; i++)
         Model_SetFlags((Model *)(&((Mdl *)fieldModel->models)[i]), 0x1000);
 }

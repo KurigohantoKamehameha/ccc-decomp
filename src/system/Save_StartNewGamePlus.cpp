@@ -33,9 +33,9 @@ extern const int g_NewGamePlusFlags[258];
 
 void Save_StartNewGamePlus(void)
 {
-    char block[0x1B8];
+    char enemyKills[0x1B8];
     char items[0xC00];
-    char head[0x1C];
+    char config[0x1C];
     int flags[256];
     int vars[256];
     char names[3][12];
@@ -46,18 +46,18 @@ void Save_StartNewGamePlus(void)
     memset(flags, 0, 0x400);
     memset(vars, 0, 0x400);
     long long stamp = g_Save.stamp;
-    int f70 = g_Save.money;
-    int f2C = g_Save.clearCount;
-    memcpy(head, g_Save.config, 0x1C);
-    memcpy(block, g_Save.enemyKills, 0x1B8);
+    int money = g_Save.money;
+    int clearCount = g_Save.clearCount;
+    memcpy(config, g_Save.config, 0x1C);
+    memcpy(enemyKills, g_Save.enemyKills, 0x1B8);
     memcpy(items, g_Save.items, 0xC00);
     memcpy(flagIds, g_NewGamePlusFlags, 0x408);
     for (i = 0; i < 258; i++) {
         if (Flag_Get(flagIds[i])) {
-            int k = flagIds[i];
-            int w = k / 32;
-            int bit = k % 32;
-            flags[w] |= 1 << bit;
+            int flagId = flagIds[i];
+            int wordIndex = flagId / 32;
+            int bit = flagId % 32;
+            flags[wordIndex] |= 1 << bit;
         }
     }
     varIds[0] = 0x5B;
@@ -69,19 +69,19 @@ void Save_StartNewGamePlus(void)
     strcpy(names[0], g_Save.names[0]);
     strcpy(names[1], g_Save.names[1]);
     strcpy(names[2], g_Save.names[2]);
-    int fAC = g_Save.playerProfile;
+    int playerProfile = g_Save.playerProfile;
     memset(&g_Save, 0, 0x67410);
-    g_Save.money = f70;
-    g_Save.clearCount = f2C;
+    g_Save.money = money;
+    g_Save.clearCount = clearCount;
     g_Save.stamp = stamp;
-    memcpy(g_Save.config, head, 0x1C);
-    memcpy(g_Save.enemyKills, block, 0x1B8);
+    memcpy(g_Save.config, config, 0x1C);
+    memcpy(g_Save.enemyKills, enemyKills, 0x1B8);
     memcpy(g_Flags, flags, 0x400);
     memcpy(g_Vars, vars, 0x400);
     strcpy(g_Save.names[0], names[0]);
     strcpy(g_Save.names[1], names[1]);
     strcpy(g_Save.names[2], names[2]);
-    g_Save.playerProfile = fAC;
+    g_Save.playerProfile = playerProfile;
     Inventory_CarryOver((Item *)g_Save.items, (const Item *)items);
     pairs[0] = 0x650002;
     pairs[1] = 0x660000;

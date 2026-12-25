@@ -23,46 +23,46 @@ extern int g_RoomCostumes1;
 extern const int g_RoundTriggerItems[7][2];
 }
 
-ItemParam *Item_Find(int a, int b)
+ItemParam *Item_Find(int category, int id)
 {
     for (int i = 0; i < g_ItemTable->count; i++) {
-        if (g_ItemTable->items[i].category == a && g_ItemTable->items[i].id == b)
+        if (g_ItemTable->items[i].category == category && g_ItemTable->items[i].id == id)
             return &g_ItemTable->items[i];
     }
     return 0;
 }
 
-ItemParam *Item_GetByIndex(unsigned int id)
+ItemParam *Item_GetByIndex(unsigned int index)
 {
-    unsigned int n = 0;
+    unsigned int currentIndex = 0;
     int i;
     for (i = 0; i < g_ItemTable->count; i++) {
-        if (n == id)
+        if (currentIndex == index)
             return &g_ItemTable->items[i];
-        n++;
+        currentIndex++;
     }
     return 0;
 }
 
 void *Item_GetInv(int kind, int id)
 {
-    int i = ItemParam_IndexOf(kind, id);
-    if (i != -1)
-        return &g_Save.inv[i];
+    int index = ItemParam_IndexOf(kind, id);
+    if (index != -1)
+        return &g_Save.inv[index];
     return 0;
 }
 
-int Item_CountOwnedInCategory(int cat)
+int Item_CountOwnedInCategory(int category)
 {
-    int n = Item_Count();
-    int i, k = 0;
-    for (i = 0; i < n; i++) {
+    int count = Item_Count();
+    int i, ownedCount = 0;
+    for (i = 0; i < count; i++) {
         ItemParam *itemParam;
         if (g_Save.inv[i].count && (itemParam = (ItemParam *)Item_GetByIndex(i)) &&
-            UseScope_Matches(cat, ((int *)itemParam)[0x15]))
-            k++;
+            UseScope_Matches(category, ((int *)itemParam)[0x15]))
+            ownedCount++;
     }
-    return k;
+    return ownedCount;
 }
 
 typedef struct Item {
@@ -73,17 +73,17 @@ typedef struct Item {
 void *Item_GetOwnedInCategory(int n, int category, int *count)
 {
     int end = Item_Count();
-    int i, k = 0;
+    int i, matchIndex = 0;
     for (i = 0; i < end; i++) {
         if (g_Save.inv[i].count) {
             Item *item = (Item *)Item_GetByIndex(i);
             if (item && UseScope_Matches(category, item->kind)) {
-                if (k == n) {
+                if (matchIndex == n) {
                     if (count)
                         *count = g_Save.inv[i].count;
                     return item;
                 }
-                k++;
+                matchIndex++;
             }
         }
     }
@@ -95,11 +95,11 @@ int Item_Count(void)
     return g_ItemTable->count;
 }
 
-int Item_GetScriptIndex(unsigned int p0, int p1)
+int Item_GetScriptIndex(unsigned int category, int id)
 {
     int new_var;
-    new_var = p0 + p0;
-    return ((p0 + new_var) + (p0 + new_var)) + p1;
+    new_var = category + category;
+    return ((category + new_var) + (category + new_var)) + id;
 }
 
 inline int Rank(ItemParam *it)
@@ -114,10 +114,10 @@ inline int Rank(ItemParam *it)
 
 int Item_GetIconKind(int kind, int id)
 {
-    ItemParam *it = Item_Find(kind, id);
-    void *eq = Equip_Find(kind, id);
-    if (it) {
-        switch (it->category << 16 | it->id) {
+    ItemParam *item = Item_Find(kind, id);
+    void *equip = Equip_Find(kind, id);
+    if (item) {
+        switch (item->category << 16 | item->id) {
         case 0x150000:
         case 0x150001:
         case 0x150002:
@@ -169,144 +169,144 @@ int Item_GetIconKind(int kind, int id)
         case 0x1E0004:
             return 5;
         }
-        return Rank(it);
+        return Rank(item);
     }
-    if (eq)
+    if (equip)
         return 2;
     return 0;
 }
 
-int Item_GetIconImage(int arg0, int arg1)
+int Item_GetIconImage(int kind, int id)
 {
-    int r = -1;
-    switch (Item_GetIconKind(arg0, arg1)) {
+    int iconImage = -1;
+    switch (Item_GetIconKind(kind, id)) {
     case 1:
-        r = 0x1340006;
+        iconImage = 0x1340006;
         break;
     case 2:
-        r = 0x1340005;
+        iconImage = 0x1340005;
         break;
     case 3:
-        r = 0x1340008;
+        iconImage = 0x1340008;
         break;
     case 4:
-        r = 0x1340007;
+        iconImage = 0x1340007;
         break;
     case 5:
-        r = 0x1340009;
+        iconImage = 0x1340009;
         break;
     }
-    return r;
+    return iconImage;
 }
 
-int Item_IsInFlag42List(int a, int b)
+int Item_IsInFlag42List(int category, int id)
 {
-    int k = (a << 16) | b;
+    int packedId = (category << 16) | id;
     for (unsigned i = 0; i < 23; i++)
-        if (g_Flag42Items[i] == k)
+        if (g_Flag42Items[i] == packedId)
             return 1;
     return 0;
 }
 
-int Item_IsPlayerCostume(int a, int b, int w)
+int Item_IsPlayerCostume(int category, int id, int playerId)
 {
-    int k = (a << 16) | b;
-    if (w == 0) {
+    int packedId = (category << 16) | id;
+    if (playerId == 0) {
         for (unsigned i = 0; i < 4; i++)
-            if (g_PlayerCostumesMale[i] == k)
+            if (g_PlayerCostumesMale[i] == packedId)
                 return 1;
         return 0;
     }
-    if (w == 1) {
+    if (playerId == 1) {
         for (unsigned i = 0; i < 4; i++)
-            if (g_PlayerCostumesFemale[i] == k)
+            if (g_PlayerCostumesFemale[i] == packedId)
                 return 1;
     }
     return 0;
 }
 
-unsigned int Item_IsServantCostume(int param_1, unsigned int param_2, int param_3)
+unsigned int Item_IsServantCostume(int category, unsigned int id, int servantId)
 {
-    unsigned int *puVar1;
-    unsigned int uVar2;
+    unsigned int *entry;
+    unsigned int i;
 
-    param_2 = param_1 << 0x10 | param_2;
-    if (param_3 == 0x11) {
-        uVar2 = 0;
-        puVar1 = (unsigned int *)&g_ServantCostumes0;
+    id = category << 0x10 | id;
+    if (servantId == 0x11) {
+        i = 0;
+        entry = (unsigned int *)&g_ServantCostumes0;
         do {
-            uVar2 = uVar2 + 1;
-            if (*puVar1 == param_2) {
+            i = i + 1;
+            if (*entry == id) {
                 return 1;
             }
-            puVar1 = puVar1 + 1;
-        } while (uVar2 < 5);
-    } else if (param_3 == 0x12) {
-        uVar2 = 0;
-        puVar1 = (unsigned int *)&g_ServantCostumes1;
+            entry = entry + 1;
+        } while (i < 5);
+    } else if (servantId == 0x12) {
+        i = 0;
+        entry = (unsigned int *)&g_ServantCostumes1;
         do {
-            uVar2 = uVar2 + 1;
-            if (*puVar1 == param_2) {
+            i = i + 1;
+            if (*entry == id) {
                 return 1;
             }
-            puVar1 = puVar1 + 1;
-        } while (uVar2 < 5);
-    } else if (param_3 == 0x13) {
-        uVar2 = 0;
-        puVar1 = (unsigned int *)&g_ServantCostumes2;
+            entry = entry + 1;
+        } while (i < 5);
+    } else if (servantId == 0x13) {
+        i = 0;
+        entry = (unsigned int *)&g_ServantCostumes2;
         do {
-            uVar2 = uVar2 + 1;
-            if (*puVar1 == param_2) {
+            i = i + 1;
+            if (*entry == id) {
                 return 1;
             }
-            puVar1 = puVar1 + 1;
-        } while (uVar2 < 5);
-    } else if (param_3 == 0x14) {
-        uVar2 = 0;
-        puVar1 = (unsigned int *)&g_ServantCostumes3;
+            entry = entry + 1;
+        } while (i < 5);
+    } else if (servantId == 0x14) {
+        i = 0;
+        entry = (unsigned int *)&g_ServantCostumes3;
         do {
-            uVar2 = uVar2 + 1;
-            if (*puVar1 == param_2) {
+            i = i + 1;
+            if (*entry == id) {
                 return 1;
             }
-            puVar1 = puVar1 + 1;
-        } while (uVar2 < 5);
+            entry = entry + 1;
+        } while (i < 5);
     }
     return 0;
 }
 
-int Item_IsRoomExtra(int a, int b, int w)
+int Item_IsRoomExtra(int category, int id, int playerId)
 {
-    int k = (a << 16) | b;
-    if (w == 0) {
+    int packedId = (category << 16) | id;
+    if (playerId == 0) {
         for (unsigned i = 0; i < 1; i++)
-            if (g_RoomExtraItem0[i] == k)
+            if (g_RoomExtraItem0[i] == packedId)
                 return 1;
         return 0;
     }
-    if (w == 1) {
+    if (playerId == 1) {
         for (unsigned i = 0; i < 1; i++)
-            if (g_RoomExtraItem1[i] == k)
+            if (g_RoomExtraItem1[i] == packedId)
                 return 1;
     }
     return 0;
 }
 
-int Item_IsRoomCostume(int arg0, int arg1, int arg2)
+int Item_IsRoomCostume(int category, int id, int playerId)
 {
     int *var_a1;
     int *var_a1_2;
-    int temp_a0;
+    int packedId;
     unsigned int var_a2;
     unsigned int var_a2_2;
 
-    temp_a0 = (arg0 << 0x10) | arg1;
-    if (arg2 == 0) {
+    packedId = (category << 0x10) | id;
+    if (playerId == 0) {
         var_a2 = 0;
         var_a1 = &g_RoomCostumes0;
     loop_2:
         var_a2 += 1;
-        if (*var_a1 != temp_a0) {
+        if (*var_a1 != packedId) {
             var_a1 += 1;
             if (var_a2 >= 5U) {
                 return 0;
@@ -315,12 +315,12 @@ int Item_IsRoomCostume(int arg0, int arg1, int arg2)
         }
         return 1;
     }
-    if (arg2 == 1) {
+    if (playerId == 1) {
         var_a2_2 = 0;
         var_a1_2 = &g_RoomCostumes1;
     loop_8:
         var_a2_2 += 1;
-        if (*var_a1_2 != temp_a0) {
+        if (*var_a1_2 != packedId) {
             var_a1_2 += 1;
             if (var_a2_2 >= 5U) {
                 return 0;
@@ -370,14 +370,14 @@ struct S1 {
     int value;
 };
 
-int Item_GetOwned(int p0, const ItemParam **itemParam, int *arg2)
+int Item_GetOwned(int index, const ItemParam **itemParam, int *outCount)
 {
-    S1 *p1 = (S1 *)itemParam;
-    int result = (int)Item_GetOwnedInCategory(p0, 2, arg2);
+    S1 *outItem = (S1 *)itemParam;
+    int result = (int)Item_GetOwnedInCategory(index, 2, outCount);
     if (result == 0) {
         return 0;
     }
-    p1->value = result;
+    outItem->value = result;
     return 1;
 }
 
@@ -416,24 +416,24 @@ int Item_FindOwned(int group, int id, const ItemView **entry, int *quantity)
     return 1;
 }
 
-unsigned int Item_IsOwned(int param_1, int param_2)
+unsigned int Item_IsOwned(int category, int id)
 {
-    int iVar1;
-    int *piVar2;
-    int iVar3;
-    unsigned int local_20;
+    int ownedCount;
+    int *item;
+    int i;
+    unsigned int count;
 
-    iVar1 = Item_CountOwnedInCategory(2);
-    iVar3 = 0;
-    if (iVar3 < iVar1) {
+    ownedCount = Item_CountOwnedInCategory(2);
+    i = 0;
+    if (i < ownedCount) {
         do {
-            local_20 = 0;
-            piVar2 = (int *)Item_GetOwnedInCategory(iVar3, 2, (int *)&local_20);
-            if (((piVar2 != (int *)0x0) && (*piVar2 == param_1)) && (piVar2[1] == param_2)) {
+            count = 0;
+            item = (int *)Item_GetOwnedInCategory(i, 2, (int *)&count);
+            if (((item != (int *)0x0) && (*item == category)) && (item[1] == id)) {
                 return 1;
             }
-            iVar3 = iVar3 + 1;
-        } while (iVar3 < iVar1);
+            i = i + 1;
+        } while (i < ownedCount);
     }
     return 0;
 }

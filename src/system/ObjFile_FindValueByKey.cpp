@@ -11,7 +11,7 @@ int ObjFile_FindValueByKey(int key)
         if (entry->flags & 1) {
             int i;
             for (i = 0; i < entry->pack.count; i++) {
-                if (key == (int)PackFile_GetData((&entry->pack), i))
+                if (key == (int)PackFile_GetData(&entry->pack, i))
                     return entry->packRefs[i];
             }
         } else if (key == (int)entry->source.data) {

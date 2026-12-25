@@ -4,49 +4,49 @@
 #include "game/libc_funcs.h"
 #include "game/mem_funcs.h"
 
-void *IntRing_Ctor(void *arg0)
+void *IntRing_Ctor(void *intRing)
 {
-    (*(int **)((char *)arg0 + 0xC)) = (int *)&IntRing_vtable;
-    (*(int *)((char *)arg0 + 0)) = 0;
-    (*(int *)((char *)arg0 + 4)) = 0;
-    (*(int *)((char *)arg0 + 8)) = 0;
-    return arg0;
+    (*(int **)((char *)intRing + 0xC)) = (int *)&IntRing_vtable;
+    (*(int *)((char *)intRing + 0)) = 0;
+    (*(int *)((char *)intRing + 4)) = 0;
+    (*(int *)((char *)intRing + 8)) = 0;
+    return intRing;
 }
 
-void IntRing_Dtor(IntRing *intRing, int f)
+void IntRing_Dtor(IntRing *intRing, int flag)
 {
     if (intRing) {
         intRing->vtable = (int)((void *)IntRing_vtable);
         IntRing_Clear(intRing);
-        if (f & 1)
+        if (flag & 1)
             Mem_Free(intRing);
     }
 }
 
-int IntRing_NewOrFail(IntRing *intRing, int p1)
+int IntRing_NewOrFail(IntRing *intRing, int size)
 {
-    if (p1 == 0) {
+    if (size == 0) {
         return 0;
     }
     if ((*(int *)&intRing->data) != 0) {
         return 0;
     }
-    intRing->size = p1;
-    int r0 = (int)Mem_NewArray((p1 << 2));
-    (*(int *)&intRing->data) = r0;
-    return (r0 != 0);
+    intRing->size = size;
+    int data = (int)Mem_NewArray((size << 2));
+    (*(int *)&intRing->data) = data;
+    return (data != 0);
 }
 
-void IntRing_Clear(void *arg0)
+void IntRing_Clear(void *intRing)
 {
-    int temp_a0;
+    int data;
 
-    temp_a0 = (*(int *)((char *)arg0 + 0));
-    if (temp_a0 != 0) {
-        Mem_FreeHeap3((void *)temp_a0);
-        (*(int *)((char *)arg0 + 0)) = 0;
+    data = (*(int *)((char *)intRing + 0));
+    if (data != 0) {
+        Mem_FreeHeap3((void *)data);
+        (*(int *)((char *)intRing + 0)) = 0;
     }
-    (*(int *)((char *)arg0 + 4)) = 0;
+    (*(int *)((char *)intRing + 4)) = 0;
 }
 
 struct S3;
@@ -60,22 +60,22 @@ struct S2 {
     int value;
 };
 
-int IntRing_Set(IntRing *intRing, int *p1, int p2)
+int IntRing_Set(IntRing *intRing, int *value, int index)
 {
     if (((S3 *)intRing->data) == 0) {
         return 0;
     }
-    if (((unsigned int)p2 < (unsigned int)intRing->size) == 0) {
+    if (((unsigned int)index < (unsigned int)intRing->size) == 0) {
         return 0;
     }
-    ((S3 *)intRing->data)->items[p2] = ((S2 *)p1)->value;
+    ((S3 *)intRing->data)->items[index] = ((S2 *)value)->value;
     return 0x1;
 }
 
-int IntRing_Get(IntRing *intRing, int *out, unsigned int i)
+int IntRing_Get(IntRing *intRing, int *out, unsigned int index)
 {
-    if (intRing->data && i < intRing->size) {
-        *out = intRing->data[i];
+    if (intRing->data && index < intRing->size) {
+        *out = intRing->data[index];
         return 1;
     }
     return 0;
@@ -99,8 +99,8 @@ void IntRing_RotateForward(IntRing *intRing)
     intRing->data[((unsigned int)intRing->size) - 1] = first;
     intRing->index++;
     if (intRing->index < 0) {
-        int r = abs(intRing->index) % ((unsigned int)intRing->size);
-        intRing->index = -r;
+        int rem = abs(intRing->index) % ((unsigned int)intRing->size);
+        intRing->index = -rem;
     } else {
         intRing->index = intRing->index % ((unsigned int)intRing->size);
     }
@@ -111,16 +111,16 @@ void IntRing_RotateBack(IntRing *intRing)
     if (!intRing->data) {
         return;
     }
-    int n = ((unsigned int)intRing->size) - 1;
-    int last = intRing->data[n];
-    for (int i = n; i > 0; i--) {
+    int lastIndex = ((unsigned int)intRing->size) - 1;
+    int last = intRing->data[lastIndex];
+    for (int i = lastIndex; i > 0; i--) {
         intRing->data[i] = intRing->data[i - 1];
     }
     intRing->data[0] = last;
     intRing->index--;
     if (intRing->index < 0) {
-        int r = abs(intRing->index) % ((unsigned int)intRing->size);
-        intRing->index = -r;
+        int rem = abs(intRing->index) % ((unsigned int)intRing->size);
+        intRing->index = -rem;
     } else {
         intRing->index = intRing->index % ((unsigned int)intRing->size);
     }

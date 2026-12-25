@@ -8,7 +8,7 @@ extern int Movie_RingFree(MovieRing *);
 
 int MovieRing_Setup(MovieRing *movieRing, int p1, int p2)
 {
-    movieRing->ring = (void *)(p1);
+    movieRing->ring = (void *)p1;
     movieRing->sync = p2;
     return 0;
 }
@@ -39,14 +39,14 @@ int MovieRing_SetState(MovieRing *movieRing, int p1)
 int MovieRing_IsReadEnd(MovieRing *movieRing)
 {
     int l0;
-    MovieSync_GetFlags((MovieSync *)movieRing->sync, (&l0));
+    MovieSync_GetFlags((MovieSync *)movieRing->sync, &l0);
     return ((l0 & 0x10) != 0);
 }
 
 int MovieRing_IsFull(MovieRing *movieRing)
 {
     int l0;
-    MovieSync_GetFlags((MovieSync *)movieRing->sync, (&l0));
+    MovieSync_GetFlags((MovieSync *)movieRing->sync, &l0);
     int r1 = MovieRing_IsReadEnd(movieRing);
     if (!(r1 == 0)) {
         return 0x1;
@@ -70,7 +70,7 @@ int MovieRing_SetReadEnd(MovieRing *movieRing)
 int MovieRing_UpdateState(MovieRing *movieRing)
 {
     int l0;
-    MovieSync_GetFlags((MovieSync *)movieRing->sync, (&l0));
+    MovieSync_GetFlags((MovieSync *)movieRing->sync, &l0);
     if (!((l0 & 0xFF) != 0xFF)) {
         MovieRing_SetState(movieRing, 0x3);
     }

@@ -28,7 +28,7 @@ struct FieldObj {
     for (int i = 0; i < n; i += 2) {                                                                                   \
         SET_VEC(a, s->pts[i])                                                                                          \
         SET_VEC(b, s->pts[i + 1])                                                                                      \
-        if (Box_ContainsPoint((Vec3 *)(&pos), (Vec3 *)(&a), (Vec3 *)(&b), &m))                                         \
+        if (Box_ContainsPoint((Vec3 *)&pos, (Vec3 *)&a, (Vec3 *)&b, &m))                                               \
             return 1;                                                                                                  \
     }
 
@@ -49,7 +49,7 @@ extern "C" int FieldObj_IsActorInside(FieldObj *fieldObj, Actor *actor)
             Vfpu_Mat4Translate(&m, &m, &t);
             SET_VEC(a, s->pts[0])
             SET_VEC(b, s->pts[1])
-            if (Box_ContainsPoint((Vec3 *)(&pos), (Vec3 *)(&a), (Vec3 *)(&b), &m))
+            if (Box_ContainsPoint((Vec3 *)&pos, (Vec3 *)&a, (Vec3 *)&b, &m))
                 return 1;
             break;
         }

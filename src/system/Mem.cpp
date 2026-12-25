@@ -24,14 +24,14 @@ void *Mem_NewArray(unsigned int size)
     return Heap_NewOrFail(Heap_Get(3), size, 2, 0x10, D_089BE000, 0x9D);
 }
 
-void Mem_Free(void *p)
+void Mem_Free(void *ptr)
 {
-    Heap_FreeOrFail(Heap_Get(3), p);
+    Heap_FreeOrFail(Heap_Get(3), ptr);
 }
 
-void Mem_FreeHeap3(void *p)
+void Mem_FreeHeap3(void *ptr)
 {
-    Heap_FreeOrFail(Heap_Get(3), p);
+    Heap_FreeOrFail(Heap_Get(3), ptr);
 }
 
 void *Mem_NewFromHeap(int heap, unsigned int size, int align)

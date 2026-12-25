@@ -27,14 +27,14 @@ void Task_Dtor(Task *task, int flags)
         D_08A29A4C++;
         Task_DeleteChildren(task);
         if (task->parent) {
-            List<Task *>::iterator it;
-            it = task->parent->l.begin();
-            while (it != task->parent->l.end()) {
-                if (*it == task) {
-                    task->parent->l.erase(it);
+            List<Task *>::iterator iter;
+            iter = task->parent->l.begin();
+            while (iter != task->parent->l.end()) {
+                if (*iter == task) {
+                    task->parent->l.erase(iter);
                     break;
                 }
-                ++it;
+                ++iter;
             }
         }
         D_08A29A4C--;

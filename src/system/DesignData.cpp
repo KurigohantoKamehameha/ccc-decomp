@@ -22,9 +22,9 @@ struct Mdl {
     int f1C;
 };
 
-void *DesignData_Load(char *src)
+void *DesignData_Load(char *path)
 {
-    Mdl *model = (Mdl *)File_Load(src, 0, 0, -1, 0, 0);
+    Mdl *model = (Mdl *)File_Load(path, 0, 0, -1, 0, 0);
     if (!model)
         return 0;
     model->e10 = (E32 *)(model + 1);
@@ -33,10 +33,10 @@ void *DesignData_Load(char *src)
     return model;
 }
 
-void DesignData_Free(void *h)
+void DesignData_Free(void *data)
 {
-    if (h)
-        File_Free(h);
+    if (data)
+        File_Free(data);
 }
 
 int DesignData_GetModelCount(DesignData *designData)
@@ -60,38 +60,38 @@ int DesignData_GetMarkerCount(DesignData *designData)
     return 0;
 }
 
-DesignModel *DesignData_GetModel(DesignData *designData, int i)
+DesignModel *DesignData_GetModel(DesignData *designData, int index)
 {
-    if (i < designData->modelCount)
-        return &designData->models[i];
+    if (index < designData->modelCount)
+        return &designData->models[index];
     return 0;
 }
 
-int DesignData_GetModelInstances(DesignData *designData, int i)
+int DesignData_GetModelInstances(DesignData *designData, int index)
 {
-    if (i < designData->modelCount)
-        return designData->models[i].instances;
+    if (index < designData->modelCount)
+        return designData->models[index].instances;
     return 0;
 }
 
-int DesignData_GetModelFlags(DesignData *designData, int i)
+int DesignData_GetModelFlags(DesignData *designData, int index)
 {
-    if (i < designData->modelCount)
-        return designData->models[i].flags;
+    if (index < designData->modelCount)
+        return designData->models[index].flags;
     return 0;
 }
 
-DesignPart *DesignData_GetPart(DesignData *designData, int i)
+DesignPart *DesignData_GetPart(DesignData *designData, int index)
 {
-    if (i < designData->partCount)
-        return &designData->parts[i];
+    if (index < designData->partCount)
+        return &designData->parts[index];
     return 0;
 }
 
-DesignMarker *DesignData_GetMarker(DesignData *designData, int i)
+DesignMarker *DesignData_GetMarker(DesignData *designData, int index)
 {
-    if (i < designData->markerCount)
-        return &designData->markers[i];
+    if (index < designData->markerCount)
+        return &designData->markers[index];
     return 0;
 }
 

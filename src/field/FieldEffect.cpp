@@ -469,7 +469,7 @@ int FieldEffect_UpdateFadeRange(Effect *effect, void *arg)
     col.z = 1.0f;
     col.w = alpha;
     (*(Vec4A *)&effect->color) = col;
-    if (alpha == 0.0f || !Camera_TestSphere((Camera *)(&g_Camera->camera.dirty), (&effect->position), range->radius)) {
+    if (alpha == 0.0f || !Camera_TestSphere((Camera *)&g_Camera->camera.dirty, &effect->position, range->radius)) {
         effect->drawCallback = (void *)FieldEffect_IsVisible;
         ret = 0;
     } else {

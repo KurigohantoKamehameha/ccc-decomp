@@ -8,9 +8,9 @@ extern "C" int GameFlow_SetOnOpened(int, void *);
 
 extern "C" void GameFlow_Init(void)
 {
-    GameFlow_SetState((&GameFlow_New));
+    GameFlow_SetState(&GameFlow_New);
     int r1 = GameFlow_Get();
-    GameFlow_SetOnClose(r1, (&GameFlow_InitOnCloseStub));
+    GameFlow_SetOnClose(r1, &GameFlow_InitOnCloseStub);
     int r3 = GameFlow_Get();
-    GameFlow_SetOnOpened(r3, (&GameFlow_InitOnOpenedStub));
+    GameFlow_SetOnOpened(r3, &GameFlow_InitOnOpenedStub);
 }

@@ -5,8 +5,8 @@ extern "C" {
 
 void Config_SetDefaults(void)
 {
-    SaveConfig c;
-    SaveConfig_SetDefaults(&c);
-    g_Save.config = c;
+    SaveConfig config;
+    SaveConfig_SetDefaults(&config);
+    g_Save.config = config;
 }
 }

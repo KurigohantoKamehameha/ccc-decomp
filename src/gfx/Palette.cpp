@@ -96,17 +96,17 @@ void Palette_Rotate(Palette *p, unsigned char row, unsigned char start, unsigned
 
 int Palette_GetKind(Palette *palette)
 {
-    int r = -1;
+    int kind = -1;
     if (palette) {
         if (palette->count == 0x10) {
             switch (palette->format) {
             case 0:
             case 1:
             case 2:
-                r = 0;
+                kind = 0;
                 break;
             case 3:
-                r = 1;
+                kind = 1;
                 break;
             }
         } else if (palette->count == 0x100) {
@@ -114,42 +114,42 @@ int Palette_GetKind(Palette *palette)
             case 0:
             case 1:
             case 2:
-                r = 2;
+                kind = 2;
                 break;
             case 3:
-                r = 3;
+                kind = 3;
                 break;
             }
         }
     }
-    return r;
+    return kind;
 }
 
 int Palette_GetFormat(Palette *palette)
 {
-    int r = -1;
+    int format = -1;
     if (palette) {
         switch (palette->format) {
         case 0:
-            r = 1;
+            format = 1;
             break;
         case 1:
-            r = 0;
+            format = 0;
             break;
         case 2:
-            r = 2;
+            format = 2;
             break;
         case 3:
-            r = 3;
+            format = 3;
             break;
         }
     }
-    return r;
+    return format;
 }
 
-int Palette_GetColorCount(int t)
+int Palette_GetColorCount(int kind)
 {
-    switch (t) {
+    switch (kind) {
     case 0:
         return 0x10;
     case 1:
@@ -172,16 +172,16 @@ int Palette_Copy16x16(Palette *palette, void *dst)
     return 1;
 }
 
-unsigned char Palette_Copy16x32(Palette *p0, int p1)
+unsigned char Palette_Copy16x32(Palette *palette, int dst)
 {
-    if (p1 == 0) {
+    if (dst == 0) {
         return 0;
     }
-    int r0 = Palette_GetKind(p0);
-    if (r0 != 0x1) {
+    int kind = Palette_GetKind(palette);
+    if (kind != 0x1) {
         return 0;
     }
-    memcpy((void *)p1, p0->colors, 0x40);
+    memcpy((void *)dst, palette->colors, 0x40);
     return 0x1;
 }
 
@@ -205,34 +205,34 @@ int Palette_Copy256x32(Palette *palette, void *dst)
     return 1;
 }
 
-int Palette_CopyIf16x32(void *x, Palette *palette)
+int Palette_CopyIf16x32(void *dst, Palette *palette)
 {
     if (!palette)
         return 0;
     if (Palette_GetKind(palette) != 1)
         return 0;
-    return Palette_Copy16x32(palette, (int)x);
+    return Palette_Copy16x32(palette, (int)dst);
 }
 
-void Palette_ToGray(void *a, void *b, int c)
+void Palette_ToGray(void *kind, void *format, int colors)
 {
-    int n = Palette_GetColorCount((int)a);
-    for (int i = 0; i < n; i++)
-        Palette_ColorToGray((int)a, (int)b, (void *)c, i);
+    int count = Palette_GetColorCount((int)kind);
+    for (int i = 0; i < count; i++)
+        Palette_ColorToGray((int)kind, (int)format, (void *)colors, i);
 }
 
-void Palette_ToSepia(int arg0, int arg1, int arg2)
+void Palette_ToSepia(int kind, int format, int colors)
 {
-    int temp_v0;
-    int var_s3;
+    int count;
+    int i;
 
-    temp_v0 = Palette_GetColorCount(arg0);
-    var_s3 = 0;
-    if (var_s3 < temp_v0) {
+    count = Palette_GetColorCount(kind);
+    i = 0;
+    if (i < count) {
         do {
-            Palette_ColorToSepia(arg0, arg1, (void *)arg2, var_s3);
-            var_s3 += 1;
-        } while (var_s3 < temp_v0);
+            Palette_ColorToSepia(kind, format, (void *)colors, i);
+            i += 1;
+        } while (i < count);
     }
 }
 
@@ -305,13 +305,13 @@ static __inline void Set(void *p, int n, int fmt, int i, int r, int g, int b, in
     }
 }
 
-void Palette_SetColor(int psm, int fmt, void *p, int i, int r, int g, int b, int a)
+void Palette_SetColor(int psm, int fmt, void *colors, int index, int r, int g, int b, int a)
 {
-    int n = Palette_GetColorCount(psm);
+    int count = Palette_GetColorCount(psm);
     switch (psm) {
     case 0:
-        if (i >= 0 && i < n) {
-            unsigned short c = *(unsigned short *)p;
+        if (index >= 0 && index < count) {
+            unsigned short c = *(unsigned short *)colors;
             switch (fmt) {
             case 0:
                 c = X1(r, g, b, a);
@@ -323,16 +323,16 @@ void Palette_SetColor(int psm, int fmt, void *p, int i, int r, int g, int b, int
                 c = X3(r, g, b, a);
                 break;
             }
-            W(p, i, c);
+            W(colors, index, c);
         }
         break;
     case 1:
-        if (i >= 0 && i < n)
-            ((unsigned *)p)[i] = X4(r, g, b, a);
+        if (index >= 0 && index < count)
+            ((unsigned *)colors)[index] = X4(r, g, b, a);
         break;
     case 2:
-        if (i >= 0 && i < n) {
-            unsigned short c = *(unsigned short *)p;
+        if (index >= 0 && index < count) {
+            unsigned short c = *(unsigned short *)colors;
             switch (fmt) {
             case 0:
                 c = X1(r, g, b, a);
@@ -344,12 +344,12 @@ void Palette_SetColor(int psm, int fmt, void *p, int i, int r, int g, int b, int
                 c = X3(r, g, b, a);
                 break;
             }
-            W(p, i, c);
+            W(colors, index, c);
         }
         break;
     case 3:
-        if (i >= 0 && i < n)
-            ((unsigned *)p)[i] = X4(r, g, b, a);
+        if (index >= 0 && index < count)
+            ((unsigned *)colors)[index] = X4(r, g, b, a);
         break;
     }
 }
@@ -362,15 +362,15 @@ extern "C" {
 struct Color Color8888_ToGray(struct Color);
 }
 
-void Palette_ColorToGray(int a0, int a1, void *a2, int a3)
+void Palette_ColorToGray(int kind, int format, void *colors, int index)
 {
-    int n = Palette_GetColorCount(a0);
-    switch (a0) {
+    int count = Palette_GetColorCount(kind);
+    switch (kind) {
     case 0:
-        if (a3 >= 0 && a3 < n) {
-            unsigned short *p = (unsigned short *)a2;
+        if (index >= 0 && index < count) {
+            unsigned short *p = (unsigned short *)colors;
             unsigned short v = *p;
-            switch (a1) {
+            switch (format) {
             case 0:
                 v = Color5551_ToGray(v);
                 break;
@@ -381,22 +381,22 @@ void Palette_ColorToGray(int a0, int a1, void *a2, int a3)
                 v = Color4444_ToGray(v);
                 break;
             }
-            p[a3] = v;
+            p[index] = v;
         }
         break;
     case 1:
-        if (a3 >= 0 && a3 < n) {
-            struct Color *color = (struct Color *)a2;
-            struct Color c = color[a3];
+        if (index >= 0 && index < count) {
+            struct Color *color = (struct Color *)colors;
+            struct Color c = color[index];
             c = Color8888_ToGray(c);
-            color[a3] = c;
+            color[index] = c;
         }
         break;
     case 2:
-        if (a3 >= 0 && a3 < n) {
-            unsigned short *p = (unsigned short *)a2;
+        if (index >= 0 && index < count) {
+            unsigned short *p = (unsigned short *)colors;
             unsigned short v = *p;
-            switch (a1) {
+            switch (format) {
             case 0:
                 v = Color5551_ToGray(v);
                 break;
@@ -407,15 +407,15 @@ void Palette_ColorToGray(int a0, int a1, void *a2, int a3)
                 v = Color4444_ToGray(v);
                 break;
             }
-            p[a3] = v;
+            p[index] = v;
         }
         break;
     case 3:
-        if (a3 >= 0 && a3 < n) {
-            struct Color *color = (struct Color *)a2;
-            struct Color c = color[a3];
+        if (index >= 0 && index < count) {
+            struct Color *color = (struct Color *)colors;
+            struct Color c = color[index];
             c = Color8888_ToGray(c);
-            color[a3] = c;
+            color[index] = c;
         }
         break;
     }
@@ -425,15 +425,15 @@ extern "C" {
 struct Color Color8888_ToSepia(struct Color);
 }
 
-void Palette_ColorToSepia(int a0, int a1, void *a2, int a3)
+void Palette_ColorToSepia(int kind, int format, void *colors, int index)
 {
-    int n = Palette_GetColorCount(a0);
-    switch (a0) {
+    int count = Palette_GetColorCount(kind);
+    switch (kind) {
     case 0:
-        if (a3 >= 0 && a3 < n) {
-            unsigned short *p = (unsigned short *)a2;
+        if (index >= 0 && index < count) {
+            unsigned short *p = (unsigned short *)colors;
             unsigned short v = *p;
-            switch (a1) {
+            switch (format) {
             case 0:
                 v = Color5551_ToSepia(v);
                 break;
@@ -444,22 +444,22 @@ void Palette_ColorToSepia(int a0, int a1, void *a2, int a3)
                 v = Color4444_ToSepia(v);
                 break;
             }
-            p[a3] = v;
+            p[index] = v;
         }
         break;
     case 1:
-        if (a3 >= 0 && a3 < n) {
-            struct Color *color = (struct Color *)a2;
-            struct Color c = color[a3];
+        if (index >= 0 && index < count) {
+            struct Color *color = (struct Color *)colors;
+            struct Color c = color[index];
             c = Color8888_ToSepia(c);
-            color[a3] = c;
+            color[index] = c;
         }
         break;
     case 2:
-        if (a3 >= 0 && a3 < n) {
-            unsigned short *p = (unsigned short *)a2;
+        if (index >= 0 && index < count) {
+            unsigned short *p = (unsigned short *)colors;
             unsigned short v = *p;
-            switch (a1) {
+            switch (format) {
             case 0:
                 v = Color5551_ToSepia(v);
                 break;
@@ -470,15 +470,15 @@ void Palette_ColorToSepia(int a0, int a1, void *a2, int a3)
                 v = Color4444_ToSepia(v);
                 break;
             }
-            p[a3] = v;
+            p[index] = v;
         }
         break;
     case 3:
-        if (a3 >= 0 && a3 < n) {
-            struct Color *color = (struct Color *)a2;
-            struct Color c = color[a3];
+        if (index >= 0 && index < count) {
+            struct Color *color = (struct Color *)colors;
+            struct Color c = color[index];
             c = Color8888_ToSepia(c);
-            color[a3] = c;
+            color[index] = c;
         }
         break;
     }

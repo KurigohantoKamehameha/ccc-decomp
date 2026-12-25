@@ -54,12 +54,12 @@ static inline void Release(Slot *slot)
 void Slot_StopById(int id)
 {
     Slot *slot = 0;
-    unsigned int t = EffectSystem_IsBattle();
+    unsigned int isBattle = EffectSystem_IsBattle();
     int all = id == 0;
     int i;
     for (i = 0; i < g_EffectPackPool.capacity; i++) {
         slot = (Slot *)&g_EffectPackPool.items[i];
-        if (slot->id && slot->b2 == t) {
+        if (slot->id && slot->b2 == isBattle) {
             if (all ? !slot->b1 : id == slot->id) {
                 Release(slot);
                 if (!all)
@@ -71,23 +71,23 @@ void Slot_StopById(int id)
     }
 }
 
-void Slot_ClearNoFail_08955060(void *arg0)
+void Slot_ClearNoFail_08955060(void *slot)
 {
-    int var_s2;
-    void *var_s1;
+    int i;
+    void *cursor;
 
-    (*(int *)((char *)arg0 + 0)) = 0;
-    (*(short *)((char *)arg0 + 4)) = 0;
-    (*(short *)((char *)arg0 + 6)) = 0;
-    (*(short *)((char *)arg0 + 0x48)) = -1;
-    (*(signed char *)((char *)arg0 + 0x4A)) = 0;
-    (*(signed char *)((char *)arg0 + 0x4B)) = 0;
-    var_s2 = 0;
-    var_s1 = arg0;
+    (*(int *)((char *)slot + 0)) = 0;
+    (*(short *)((char *)slot + 4)) = 0;
+    (*(short *)((char *)slot + 6)) = 0;
+    (*(short *)((char *)slot + 0x48)) = -1;
+    (*(signed char *)((char *)slot + 0x4A)) = 0;
+    (*(signed char *)((char *)slot + 0x4B)) = 0;
+    i = 0;
+    cursor = slot;
     do {
-        EmitterPool_Free((*(short *)((char *)var_s1 + 8)));
-        var_s2 += 1;
-        var_s1 = (void *)((signed char *)var_s1 + 2);
-    } while (var_s2 < 0x20);
-    sceVfpuMemset((unsigned char *)(void *)((signed char *)arg0 + 8), -1, 0x40);
+        EmitterPool_Free((*(short *)((char *)cursor + 8)));
+        i += 1;
+        cursor = (void *)((signed char *)cursor + 2);
+    } while (i < 0x20);
+    sceVfpuMemset((unsigned char *)(void *)((signed char *)slot + 8), -1, 0x40);
 }

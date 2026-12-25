@@ -2,14 +2,14 @@
 #include "game/mem_funcs.h"
 #include "game/palette256x32_funcs.h"
 
-void *Palette256x32_Ctor(void *p)
+void *Palette256x32_Ctor(void *palette)
 {
-    memset(p, -1, 0x400);
-    return p;
+    memset(palette, -1, 0x400);
+    return palette;
 }
 
-void Palette256x32_Dtor(void *p, int flag)
+void Palette256x32_Dtor(void *palette, int flag)
 {
-    if (p && (flag & 1))
-        Mem_Free(p);
+    if (palette && (flag & 1))
+        Mem_Free(palette);
 }

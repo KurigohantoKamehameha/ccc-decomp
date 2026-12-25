@@ -16,26 +16,26 @@ extern C *g_PrimTask;
 
 void PrimTask_Create(void)
 {
-    C *r = 0;
-    C *p = (C *)Mem_New(0x48);
-    if (p) {
-        Task_Ctor((Task *)p, 0);
-        p->vt = D_08A2D4B0;
-        Task_AddChild((Task *)g_RootTask, (Task *)p);
-        Task_SetPriority((Task *)p, 4);
-        r = p;
+    C *result = 0;
+    C *task = (C *)Mem_New(0x48);
+    if (task) {
+        Task_Ctor((Task *)task, 0);
+        task->vt = D_08A2D4B0;
+        Task_AddChild((Task *)g_RootTask, (Task *)task);
+        Task_SetPriority((Task *)task, 4);
+        result = task;
     }
-    g_PrimTask = r;
+    g_PrimTask = result;
 }
 
-void PrimTask_Dtor(int param_1, unsigned int param_2)
+void PrimTask_Dtor(int task, unsigned int flag)
 {
-    if (param_1 != 0) {
-        *(unsigned char **)(param_1 + 0x44) = (unsigned char *)&D_08A2D4B0;
-        *(unsigned char *)(param_1 + 0x34) = 1;
-        Task_Dtor((Task *)param_1, 0);
-        if ((param_2 & 1) != 0) {
-            Mem_Free((void *)param_1);
+    if (task != 0) {
+        *(unsigned char **)(task + 0x44) = (unsigned char *)&D_08A2D4B0;
+        *(unsigned char *)(task + 0x34) = 1;
+        Task_Dtor((Task *)task, 0);
+        if ((flag & 1) != 0) {
+            Mem_Free((void *)task);
         }
     }
 }

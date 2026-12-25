@@ -4,20 +4,20 @@
 #include "game/libc_funcs.h"
 #include "game/mem_funcs.h"
 
-void *CharTable_Ctor(void *arg0)
+void *CharTable_Ctor(void *charTable)
 {
-    (*(int **)((char *)arg0 + 8)) = (int *)&CharTable_vtable;
-    (*(int *)((char *)arg0 + 0)) = 0;
-    (*(int *)((char *)arg0 + 4)) = 0;
-    return arg0;
+    (*(int **)((char *)charTable + 8)) = (int *)&CharTable_vtable;
+    (*(int *)((char *)charTable + 0)) = 0;
+    (*(int *)((char *)charTable + 4)) = 0;
+    return charTable;
 }
 
-void CharTable_Dtor(CharTable *charTable, int f)
+void CharTable_Dtor(CharTable *charTable, int flag)
 {
     if (charTable) {
         charTable->vtable = (void *)CharTable_vtable;
         CharTable_Clear(charTable);
-        if (f & 1)
+        if (flag & 1)
             Mem_Free(charTable);
     }
 }
@@ -27,18 +27,18 @@ typedef struct Pair {
     int b;
 } Pair;
 
-int CharTable_Init(CharTable *charTable, unsigned int n)
+int CharTable_Init(CharTable *charTable, unsigned int count)
 {
     unsigned int i;
     CharTable_Clear(charTable);
-    charTable->entries = Mem_NewArray(n * 8);
+    charTable->entries = Mem_NewArray(count * 8);
     if (((Pair *)charTable->entries) == 0)
         return 0;
-    for (i = 0; i < n; i++) {
+    for (i = 0; i < count; i++) {
         memset(&((Pair *)charTable->entries)[i], 0, 4);
         ((Pair *)charTable->entries)[i].b = 0;
     }
-    charTable->count = n;
+    charTable->count = count;
     return 1;
 }
 
@@ -78,25 +78,25 @@ struct S2 {
     int value;
 };
 
-int CharTable_Set(int p0, char **p1Arg, int p2, int p3)
+int CharTable_Set(int charTable, char **valueArg, int row, int col)
 {
-    S1 *p1 = (S1 *)p1Arg;
-    S2 *r0 = (S2 *)CharTable_GetSlot((void *)p0, p2, p3);
-    if (r0 == 0) {
+    S1 *value = (S1 *)valueArg;
+    S2 *slot = (S2 *)CharTable_GetSlot((void *)charTable, row, col);
+    if (slot == 0) {
         return 0;
     }
-    r0->value = p1->value;
+    slot->value = value->value;
     return 0x1;
 }
 
-int CharTable_Get(int p0, char **p1Arg, int p2, int p3)
+int CharTable_Get(int charTable, char **outArg, int row, int col)
 {
-    S2 *p1 = (S2 *)p1Arg;
-    S1 *r0 = (S1 *)CharTable_FindSlot((void *)p0, p2, p3);
-    if (r0 == 0) {
+    S2 *out = (S2 *)outArg;
+    S1 *slot = (S1 *)CharTable_FindSlot((void *)charTable, row, col);
+    if (slot == 0) {
         return 0;
     }
-    p1->value = r0->value;
+    out->value = slot->value;
     return 0x1;
 }
 
@@ -105,42 +105,42 @@ int CharTable_GetRowCount(CharTable *charTable)
     return charTable->count;
 }
 
-int CharTable_GetRowLength(void *arg0, unsigned int arg1)
+int CharTable_GetRowLength(void *charTable, unsigned int row)
 {
-    int temp_a2;
+    int entries;
 
-    temp_a2 = (*(int *)((char *)arg0 + 0));
-    if ((temp_a2 != 0) && (arg1 < (unsigned int)(*(unsigned int *)((char *)arg0 + 4)))) {
-        return (*(int *)((char *)((temp_a2 + (arg1 * 8))) + 4));
+    entries = (*(int *)((char *)charTable + 0));
+    if ((entries != 0) && (row < (unsigned int)(*(unsigned int *)((char *)charTable + 4)))) {
+        return (*(int *)((char *)((entries + (row * 8))) + 4));
     }
     return 0;
 }
 
-int CharTable_GetSlot(void *arg0, unsigned int arg1, unsigned int arg2)
+int CharTable_GetSlot(void *charTable, unsigned int row, unsigned int col)
 {
-    int temp_a3_2;
-    void *temp_a3;
+    int entries;
+    void *slot;
 
-    temp_a3_2 = (*(int *)((char *)arg0 + 0));
-    if ((temp_a3_2 != 0) && (arg1 < (unsigned int)(*(unsigned int *)((char *)arg0 + 4)))) {
-        temp_a3 = (void *)(temp_a3_2 + (arg1 * 8));
-        if (arg2 < (unsigned int)(*(unsigned int *)((char *)temp_a3 + 4))) {
-            return (*(int *)((char *)temp_a3 + 0)) + (arg2 * 4);
+    entries = (*(int *)((char *)charTable + 0));
+    if ((entries != 0) && (row < (unsigned int)(*(unsigned int *)((char *)charTable + 4)))) {
+        slot = (void *)(entries + (row * 8));
+        if (col < (unsigned int)(*(unsigned int *)((char *)slot + 4))) {
+            return (*(int *)((char *)slot + 0)) + (col * 4);
         }
     }
     return 0;
 }
 
-int CharTable_FindSlot(void *arg0, unsigned int arg1, unsigned int arg2)
+int CharTable_FindSlot(void *charTable, unsigned int row, unsigned int col)
 {
-    int temp_a3_2;
-    void *temp_a3;
+    int entries;
+    void *slot;
 
-    temp_a3_2 = (*(int *)((char *)arg0 + 0));
-    if ((temp_a3_2 != 0) && (arg1 < (unsigned int)(*(unsigned int *)((char *)arg0 + 4)))) {
-        temp_a3 = (void *)(temp_a3_2 + (arg1 * 8));
-        if (arg2 < (unsigned int)(*(unsigned int *)((char *)temp_a3 + 4))) {
-            return (*(int *)((char *)temp_a3 + 0)) + (arg2 * 4);
+    entries = (*(int *)((char *)charTable + 0));
+    if ((entries != 0) && (row < (unsigned int)(*(unsigned int *)((char *)charTable + 4)))) {
+        slot = (void *)(entries + (row * 8));
+        if (col < (unsigned int)(*(unsigned int *)((char *)slot + 4))) {
+            return (*(int *)((char *)slot + 0)) + (col * 4);
         }
     }
     return 0;

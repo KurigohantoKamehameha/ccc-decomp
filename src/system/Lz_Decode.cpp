@@ -5,14 +5,14 @@ extern "C" {
 extern unsigned char D_08B6B3C8[0x1000];
 extern const char D_089BE668[1];
 
-static inline void ReadByte(const unsigned char *p, int *out)
+static inline void ReadByte(const unsigned char *src, int *out)
 {
-    *out = *p;
+    *out = *src;
 }
 
 unsigned char *Lz_Decode(unsigned char *src, int size, int *outSize, void *(*create)(int, int), int arg4)
 {
-    int i, j, k, r, c;
+    int i, j, k, ringPos, byte;
     unsigned int flags;
     int total;
     unsigned char *out, *dst;
@@ -34,26 +34,26 @@ unsigned char *Lz_Decode(unsigned char *src, int size, int *outSize, void *(*cre
     dst = out;
     for (i = 0; i < 0xFEE; i++)
         D_08B6B3C8[i] = 0;
-    r = 0xFEE;
+    ringPos = 0xFEE;
     flags = 0;
     for (;;) {
         if (((flags >>= 1) & 0x100) == 0) {
             if (size == 0)
                 break;
-            ReadByte(src, &c);
+            ReadByte(src, &byte);
             src++;
             size--;
-            flags = c | 0xFF00;
+            flags = byte | 0xFF00;
         }
         if (flags & 1) {
             if (size == 0)
                 break;
-            ReadByte(src, &c);
+            ReadByte(src, &byte);
             src++;
             size--;
-            *dst++ = c;
-            D_08B6B3C8[r++] = c;
-            r &= 0xFFF;
+            *dst++ = byte;
+            D_08B6B3C8[ringPos++] = byte;
+            ringPos &= 0xFFF;
         } else {
             if (size == 0)
                 break;
@@ -68,10 +68,10 @@ unsigned char *Lz_Decode(unsigned char *src, int size, int *outSize, void *(*cre
             i |= (j & 0xF0) << 4;
             j = (j & 0xF) + 2;
             for (k = 0; k <= j; k++) {
-                c = D_08B6B3C8[(i + k) & 0xFFF];
-                *dst++ = c;
-                D_08B6B3C8[r++] = c;
-                r &= 0xFFF;
+                byte = D_08B6B3C8[(i + k) & 0xFFF];
+                *dst++ = byte;
+                D_08B6B3C8[ringPos++] = byte;
+                ringPos &= 0xFFF;
             }
         }
     }

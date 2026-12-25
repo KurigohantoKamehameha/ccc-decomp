@@ -6,12 +6,12 @@
 extern "C" {
 #endif
 
-void PakListGlobal_Dtor(int arg0, int arg1)
+void PakListGlobal_Dtor(int entry, int flag)
 {
-    if (arg0 != 0) {
-        ListLink_Dtor((ObjFileEntry *)arg0, 0);
-        if (arg1 & 1) {
-            Heap_FreeOrFail(Heap_Get(3), (void *)(arg0));
+    if (entry != 0) {
+        ListLink_Dtor((ObjFileEntry *)entry, 0);
+        if (flag & 1) {
+            Heap_FreeOrFail(Heap_Get(3), (void *)entry);
         }
     }
 }

@@ -4,14 +4,14 @@
 
 void TaskList_Clear(ListHead *listHead)
 {
-    struct ListNode *n = listHead->head->next;
-    while (n != listHead->head) {
-        struct ListNode *d = n;
-        n = n->next;
-        if (d)
-            Mem_Free(d);
+    struct ListNode *node = listHead->head->next;
+    while (node != listHead->head) {
+        struct ListNode *dead = node;
+        node = node->next;
+        if (dead)
+            Mem_Free(dead);
     }
-    struct ListNode *h = listHead->head;
-    h->next = h;
-    h->prev = h;
+    struct ListNode *head = listHead->head;
+    head->next = head;
+    head->prev = head;
 }

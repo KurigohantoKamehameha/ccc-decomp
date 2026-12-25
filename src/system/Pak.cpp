@@ -24,23 +24,23 @@ int Pak_IsIdle(void)
     return 0;
 }
 
-void Pak_Release(int arg0)
+void Pak_Release(int name)
 {
-    void *var_a0;
-    void *var_s1;
-    var_s1 = *((void **)(((signed char *)(&g_ObjFileList)) + 4));
-    if (var_s1 != 0) {
-        var_a0 = (void *)(((signed char *)var_s1) + 0x18);
+    void *entryName;
+    void *entry;
+    entry = *((void **)(((signed char *)(&g_ObjFileList)) + 4));
+    if (entry != 0) {
+        entryName = (void *)(((signed char *)entry) + 0x18);
     loop_2:
-        if (!(strcmp((const char *)var_a0, (const char *)arg0) != 0)) {
-            ObjFile_FreeBuffers((ObjFileEntry *)var_s1);
-            ListLink_Remove((ListLink *)var_s1);
-            ListLink_Dtor((ObjFileEntry *)var_s1, 0);
-            Heap_FreeOrFail(Heap_Get(3), var_s1);
+        if (!(strcmp((const char *)entryName, (const char *)name) != 0)) {
+            ObjFile_FreeBuffers((ObjFileEntry *)entry);
+            ListLink_Remove((ListLink *)entry);
+            ListLink_Dtor((ObjFileEntry *)entry, 0);
+            Heap_FreeOrFail(Heap_Get(3), entry);
         } else {
-            var_s1 = *((void **)(((signed char *)var_s1) + 4));
-            var_a0 = (void *)(((signed char *)var_s1) + 0x18);
-            if (var_s1 == 0) {
+            entry = *((void **)(((signed char *)entry) + 4));
+            entryName = (void *)(((signed char *)entry) + 0x18);
+            if (entry == 0) {
             } else {
                 goto loop_2;
             }
@@ -73,15 +73,15 @@ int Pak_Request(const char *name, unsigned int flags, int heap, void *(*create)(
     sprintf(path, D_089BE718, name);
     node = (Node *)ObjFile_FindEntry(path);
     if (node) {
-        void *buf;
+        void *data;
         int h;
         size = 0;
-        buf = Lz_Decode((unsigned char *)node->data, node->size, &size, create, (int)release);
+        data = Lz_Decode((unsigned char *)node->data, node->size, &size, create, (int)release);
         sprintf(path, D_089BE710, name);
         if (create && release)
             flags |= 0x20000;
         h = File_PickHeap(heap, (int)path);
-        ObjFile_CreatePackEntry(path, buf, flags, size, h, create, release);
+        ObjFile_CreatePackEntry(path, data, flags, size, h, create, release);
         return 1;
     }
     task = (FileTask *)FixedPool_Take(g_FileTaskPool);
@@ -125,34 +125,35 @@ typedef struct Ent {
     int length;
 } Ent;
 
-int Pak_Open(const char *name, unsigned int flags, int mode, int a, int b)
+int Pak_Open(const char *name, unsigned int flags, int heap, int create, int release)
 {
     char path[0x100];
     int size;
     Ent *entry;
-    int r;
-    int m;
+    int data;
+    int heapUsed;
     sprintf(path, D_089BE718, name);
     entry = (Ent *)ObjFile_FindEntry(path);
     if (entry) {
         size = 0;
-        r = (int)Lz_Decode((unsigned char *)entry->data, entry->length, &size, (void *(*)(int, int))a, b);
+        data = (int)Lz_Decode((unsigned char *)entry->data, entry->length, &size, (void *(*)(int, int))create, release);
         sprintf(path, D_089BE710, name);
-        if (a && b)
+        if (create && release)
             flags |= 0x20000;
         entry = (Ent *)ObjFile_FindEntry(path);
-        m = File_PickHeap(mode, (int)path);
+        heapUsed = File_PickHeap(heap, (int)path);
         if (entry)
-            ObjFile_ResetPackRefs((ObjFileEntry *)entry, (int)path, (void *)r, flags, size, m, (void *(*)(int, int))a,
-                (void (*)(void *))b);
+            ObjFile_ResetPackRefs((ObjFileEntry *)entry, (int)path, (void *)data, flags, size, heapUsed,
+                (void *(*)(int, int))create, (void (*)(void *))release);
         else
-            ObjFile_CreatePackEntry(path, (void *)r, flags, size, m, (void *(*)(int, int))a, (void (*)(void *))b);
-        return r;
+            ObjFile_CreatePackEntry(
+                path, (void *)data, flags, size, heapUsed, (void *(*)(int, int))create, (void (*)(void *))release);
+        return data;
     }
     return 0;
 }
 
-void Pak_ReleaseByName(int x)
+void Pak_ReleaseByName(int name)
 {
-    FileTask_Cancel((FileTask *)FileTask_Find(x));
+    FileTask_Cancel((FileTask *)FileTask_Find(name));
 }

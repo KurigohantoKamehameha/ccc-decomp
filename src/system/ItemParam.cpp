@@ -45,14 +45,14 @@ typedef struct EquipTbl {
 
 int ItemParam_IndexOf(int kind, int id)
 {
-    int idx = 0;
+    int index = 0;
     {
         ItemTbl *table = (ItemTbl *)g_ItemTable;
         int i;
         for (i = 0; i < table->n; i++) {
             if (table->e[i].kind == kind && table->e[i].id == id)
-                return idx;
-            idx++;
+                return index;
+            index++;
         }
     }
     {
@@ -60,8 +60,8 @@ int ItemParam_IndexOf(int kind, int id)
         int i;
         for (i = 0; i < table->n; i++) {
             if (table->e[i].kind == kind && table->e[i].id == id)
-                return idx;
-            idx++;
+                return index;
+            index++;
         }
     }
     return -1;

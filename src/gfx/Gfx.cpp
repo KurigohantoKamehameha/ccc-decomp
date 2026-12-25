@@ -40,19 +40,19 @@ struct Rc {
     int x, y, w, h;
 };
 
-void Gfx_PushScissorRect(int layer, int pri, float dx, float dy, float h, float w)
+void Gfx_PushScissorRect(int layer, int priority, float dx, float dy, float height, float width)
 {
     struct Rc r;
     r.x = 0;
     r.y = 0;
-    r.w = (int)w;
-    r.h = (int)h;
-    GfxCmd_PushScissor((Rect *)&r, layer, pri, dx, dy);
+    r.w = (int)width;
+    r.h = (int)height;
+    GfxCmd_PushScissor((Rect *)&r, layer, priority, dx, dy);
 }
 
-void Gfx_PushScreenScissor(void *a, void *b)
+void Gfx_PushScreenScissor(void *layer, void *priority)
 {
-    Gfx_PushScissorRect((int)a, (int)b, 0.0f, 0.0f, 480.0f, 272.0f);
+    Gfx_PushScissorRect((int)layer, (int)priority, 0.0f, 0.0f, 480.0f, 272.0f);
 }
 
 void Gfx_OnVblank(void)
@@ -61,10 +61,10 @@ void Gfx_OnVblank(void)
     g_FrameVblanks++;
 }
 
-void Gfx_WaitVblank(int n)
+void Gfx_WaitVblank(int frames)
 {
     sceKernelDelayThread(1);
-    while (g_FrameVblanks < n - 1)
+    while (g_FrameVblanks < frames - 1)
         sceKernelDelayThreadCB(1);
     sceDisplayWaitVblankStartCB();
     Gfx_CountLostFrames();
@@ -72,10 +72,10 @@ void Gfx_WaitVblank(int n)
 
 void Gfx_CountLostFrames(void)
 {
-    int t = 0;
+    int lost = 0;
     if (g_FrameVblanks - 2)
-        t = g_FrameVblanks + g_LostFrames - 2;
-    g_LostFrames = t;
+        lost = g_FrameVblanks + g_LostFrames - 2;
+    g_LostFrames = lost;
     g_FrameVblanks = 0;
 }
 
@@ -97,7 +97,7 @@ void Gfx_SwapBuffers(void)
 
 void Gfx_Init(void)
 {
-    GfxLight l;
+    GfxLight light;
     RenderQueue_Init();
     Gfx_InitMatrixStack();
     sceGuInit();
@@ -113,20 +113,20 @@ void Gfx_Init(void)
     sceGuDepthFunc(7);
     sceGuEnable(1);
     Gfx_ResetState();
-    l.index = 0;
-    l.components = 2;
-    l.type = 0;
-    l.color = -1;
-    l.x = 1.0f;
-    l.y = -1.0f;
-    l.z = 0.0f;
-    Gfx_SetLight(&l);
-    l.index = 1;
-    Gfx_SetLight(&l);
-    l.index = 2;
-    Gfx_SetLight(&l);
-    l.index = 3;
-    Gfx_SetLight(&l);
+    light.index = 0;
+    light.components = 2;
+    light.type = 0;
+    light.color = -1;
+    light.x = 1.0f;
+    light.y = -1.0f;
+    light.z = 0.0f;
+    Gfx_SetLight(&light);
+    light.index = 1;
+    Gfx_SetLight(&light);
+    light.index = 2;
+    Gfx_SetLight(&light);
+    light.index = 3;
+    Gfx_SetLight(&light);
     Gfx_EnableLight(0xB, 0);
     Gfx_EnableLight(0xC, 0);
     Gfx_EnableLight(0xD, 0);
@@ -158,19 +158,19 @@ void Gfx_SetLight(GfxLight *gfxLight)
     sceGuLight(gfxLight->index, gfxLight->type, gfxLight->components, ((int *)&gfxLight->x));
 }
 
-void Gfx_EnableLight(unsigned char n, unsigned char on)
+void Gfx_EnableLight(unsigned char index, unsigned char enable)
 {
-    int s = 0xB;
-    if (n == 1)
-        s = 0xC;
-    else if (n == 2)
-        s = 0xD;
-    else if (n == 3)
-        s = 0xE;
-    if (on)
-        sceGuEnable(s);
+    int state = 0xB;
+    if (index == 1)
+        state = 0xC;
+    else if (index == 2)
+        state = 0xD;
+    else if (index == 3)
+        state = 0xE;
+    if (enable)
+        sceGuEnable(state);
     else
-        sceGuDisable(s);
+        sceGuDisable(state);
 }
 
 void Gfx_StartList(void)
@@ -184,31 +184,31 @@ void Gfx_FinishList(void)
     sceGuSync(0, 0);
 }
 
-void Gfx_SetClearValues(int a, int b, int c)
+void Gfx_SetClearValues(int color, int depth, int stencil)
 {
-    sceGuClearColor(a);
-    D_08A2973C = a;
-    sceGuClearDepth(b);
-    D_08A29740 = b;
-    sceGuClearStencil(c);
-    D_08A29744 = c;
+    sceGuClearColor(color);
+    D_08A2973C = color;
+    sceGuClearDepth(depth);
+    D_08A29740 = depth;
+    sceGuClearStencil(stencil);
+    D_08A29744 = stencil;
 }
 
-void Gfx_SetWorldMatrix(const void *m)
+void Gfx_SetWorldMatrix(const void *matrix)
 {
-    sceGuSetMatrix(2, (const float *)m);
+    sceGuSetMatrix(2, (const float *)matrix);
 }
 
-void Gfx_SetProjectionMatrix(const float *m)
+void Gfx_SetProjectionMatrix(const float *matrix)
 {
-    sceVfpuMemcpy((unsigned int *)g_ProjectionMatrix, (const unsigned int *)m, 0x40);
-    sceGuSetMatrix(0, m);
+    sceVfpuMemcpy((unsigned int *)g_ProjectionMatrix, (const unsigned int *)matrix, 0x40);
+    sceGuSetMatrix(0, matrix);
 }
 
-void Gfx_SetViewMatrix(const float *m)
+void Gfx_SetViewMatrix(const float *matrix)
 {
-    sceVfpuMemcpy((unsigned int *)g_ViewMatrix, (const unsigned int *)m, 0x40);
-    sceGuSetMatrix(1, m);
+    sceVfpuMemcpy((unsigned int *)g_ViewMatrix, (const unsigned int *)matrix, 0x40);
+    sceGuSetMatrix(1, matrix);
 }
 
 void Gfx_InitMatrixStack(void)
@@ -223,37 +223,37 @@ void Gfx_PopMatrix(void)
         g_MatrixStackTop--;
         Gfx_SetWorldMatrix(g_MatrixStackTop);
     } else {
-        Mat4 m;
-        Vfpu_Mat4Identity(&m);
-        Gfx_SetWorldMatrix(&m);
+        Mat4 identity;
+        Vfpu_Mat4Identity(&identity);
+        Gfx_SetWorldMatrix(&identity);
     }
 }
 
-void Gfx_PushMatrix(Mat4 *m)
+void Gfx_PushMatrix(Mat4 *matrix)
 {
     if (g_MatrixStackTop < g_MatrixStack + 32) {
         g_MatrixStackTop++;
-        sceVfpuMemcpy((unsigned int *)g_MatrixStackTop, (const unsigned int *)m, 0x40);
-        Gfx_SetWorldMatrix(m);
+        sceVfpuMemcpy((unsigned int *)g_MatrixStackTop, (const unsigned int *)matrix, 0x40);
+        Gfx_SetWorldMatrix(matrix);
     } else {
-        Gfx_SetWorldMatrix(m);
+        Gfx_SetWorldMatrix(matrix);
     }
 }
 
-void Gfx_SetPerspective(float fov, float width, float height, float znear, float zfar)
+void Gfx_SetPerspective(float fov, float width, float height, float zNear, float zFar)
 {
-    float c, s, cot, asp, d, sum;
+    float c, s, cot, asp, invDepth, sum;
     g_ScreenWidth = width;
     D_08A2972C = height;
     g_ScreenAspect = width / height;
-    D_08A29734 = znear;
-    g_FarPlane = zfar;
+    D_08A29734 = zNear;
+    g_FarPlane = zFar;
     c = cosf(fov * 0.5f);
     s = sinf(fov * 0.5f);
     cot = c / s;
     asp = 1.0f / g_ScreenAspect;
-    d = 1.0f / (znear - zfar);
-    sum = znear + zfar;
+    invDepth = 1.0f / (zNear - zFar);
+    sum = zNear + zFar;
     g_ProjectionMatrix[0] = asp * cot;
     g_ProjectionMatrix[1] = 0.0f;
     g_ProjectionMatrix[2] = 0.0f;
@@ -264,32 +264,32 @@ void Gfx_SetPerspective(float fov, float width, float height, float znear, float
     g_ProjectionMatrix[7] = 0.0f;
     g_ProjectionMatrix[8] = 0.0f;
     g_ProjectionMatrix[9] = 0.0f;
-    g_ProjectionMatrix[10] = d * sum;
+    g_ProjectionMatrix[10] = invDepth * sum;
     g_ProjectionMatrix[11] = -1.0f;
     g_ProjectionMatrix[12] = 0.0f;
     g_ProjectionMatrix[13] = 0.0f;
-    g_ProjectionMatrix[14] = 2.0f * znear * zfar * d;
+    g_ProjectionMatrix[14] = 2.0f * zNear * zFar * invDepth;
     g_ProjectionMatrix[15] = 0.0f;
     Gfx_SetProjectionMatrix(g_ProjectionMatrix);
 }
 
 void Gfx_FlushDisplayLists(void)
 {
-    int *a = (int *)g_MainDrawBuffer;
-    int *b;
-    RenderQueue_Run(a);
-    b = (int *)g_OverlayDrawBuffer;
-    RenderQueue_Run(b);
-    g_MainDrawQueue = (char *)a;
-    a[0] = 0;
-    g_OverlayDrawQueue = (char *)b;
-    b[0] = 0;
+    int *mainBuf = (int *)g_MainDrawBuffer;
+    int *overlayBuf;
+    RenderQueue_Run(mainBuf);
+    overlayBuf = (int *)g_OverlayDrawBuffer;
+    RenderQueue_Run(overlayBuf);
+    g_MainDrawQueue = (char *)mainBuf;
+    mainBuf[0] = 0;
+    g_OverlayDrawQueue = (char *)overlayBuf;
+    overlayBuf[0] = 0;
 }
 
-void Gfx_RotatePoint(float *x, float *y, float t)
+void Gfx_RotatePoint(float *x, float *y, float angle)
 {
-    float c = Vfpu_Cosf(t);
-    float s = Vfpu_Sinf(t);
+    float c = Vfpu_Cosf(angle);
+    float s = Vfpu_Sinf(angle);
     float nx = *x * c - *y * s;
     float ny = *x * s + *y * c;
     *x = nx;
@@ -308,24 +308,24 @@ void Gfx_SetRecolorMode3(void)
 
 void *Gfx_UseTexture(unsigned int id)
 {
-    void *p;
+    void *texRef;
     if (id == g_CurrentTextureId)
         return (void *)g_CurrentTexture;
-    p = TexBank_GetImage(id);
-    if (!p)
+    texRef = TexBank_GetImage(id);
+    if (!texRef)
         return 0;
-    TexRef_BindImage((TexRef *)p, id);
-    g_CurrentTexture = (int)p;
+    TexRef_BindImage((TexRef *)texRef, id);
+    g_CurrentTexture = (int)texRef;
     g_CurrentTextureId = id;
-    return p;
+    return texRef;
 }
 
-int Gfx_DrawPoly(TexColorVertex *src, int a, int b, int c, int layer, int pri, float dx, float dy)
+int Gfx_DrawPoly(TexColorVertex *src, int blend, int flip, int texture, int layer, int priority, float dx, float dy)
 {
     GfxPolyCmd *cmd = (GfxPolyCmd *)GfxCmd_New(0x20);
     if (cmd) {
         int i;
-        GfxCmd_Push((GfxCmd *)cmd, layer, pri);
+        GfxCmd_Push((GfxCmd *)cmd, layer, priority);
         cmd->type = 2;
         cmd->vertices = sceGuGetMemory(0x60);
         memcpy(cmd->vertices, src, 0x60);
@@ -335,107 +335,108 @@ int Gfx_DrawPoly(TexColorVertex *src, int a, int b, int c, int layer, int pri, f
         }
         cmd->dx = dx;
         cmd->dy = dy;
-        cmd->blend = a;
-        cmd->flip = b;
-        cmd->texture = c;
-        Gfx_FlipQuad(cmd->vertices, b);
+        cmd->blend = blend;
+        cmd->flip = flip;
+        cmd->texture = texture;
+        Gfx_FlipQuad(cmd->vertices, flip);
         return 1;
     }
     return 0;
 }
 
-int Gfx_DrawCircle(int a, int b, int c, int d, int layer, int pri, float x0, float y0, float x1, float y1, float x2)
+int Gfx_DrawCircle(int segments, int color, int blend, int texture, int layer, int priority, float centerX,
+    float centerY, float scaleX, float scaleY, float radius)
 {
     GfxCircleCmd *cmd = (GfxCircleCmd *)GfxCmd_New(0x30);
     if (!cmd)
         return 0;
-    GfxCmd_Push((GfxCmd *)cmd, layer, pri);
+    GfxCmd_Push((GfxCmd *)cmd, layer, priority);
     cmd->type = 5;
-    cmd->centerX = x0;
-    cmd->centerY = y0;
-    cmd->scaleX = x1;
-    cmd->scaleY = y1;
-    cmd->radius = x2;
-    cmd->segments = a;
-    cmd->texture = d;
-    cmd->blend = c;
-    cmd->edgeColor = b;
-    cmd->centerColor = b;
+    cmd->centerX = centerX;
+    cmd->centerY = centerY;
+    cmd->scaleX = scaleX;
+    cmd->scaleY = scaleY;
+    cmd->radius = radius;
+    cmd->segments = segments;
+    cmd->texture = texture;
+    cmd->blend = blend;
+    cmd->edgeColor = color;
+    cmd->centerColor = color;
     return 1;
 }
 
-int Gfx_DrawCircleGradient(
-    int a, int b, int c, int d, int e, int layer, int pri, float x0, float y0, float x1, float y1, float x2)
+int Gfx_DrawCircleGradient(int segments, int centerColor, int edgeColor, int blend, int texture, int layer,
+    int priority, float centerX, float centerY, float scaleX, float scaleY, float radius)
 {
     GfxCircleCmd *cmd = (GfxCircleCmd *)GfxCmd_New(0x30);
     if (!cmd)
         return 0;
-    GfxCmd_Push((GfxCmd *)cmd, layer, pri);
+    GfxCmd_Push((GfxCmd *)cmd, layer, priority);
     cmd->type = 5;
-    cmd->centerX = x0;
-    cmd->centerY = y0;
-    cmd->scaleX = x1;
-    cmd->scaleY = y1;
-    cmd->radius = x2;
-    cmd->segments = a;
-    cmd->texture = e;
-    cmd->blend = d;
-    cmd->centerColor = b;
-    cmd->edgeColor = c;
+    cmd->centerX = centerX;
+    cmd->centerY = centerY;
+    cmd->scaleX = scaleX;
+    cmd->scaleY = scaleY;
+    cmd->radius = radius;
+    cmd->segments = segments;
+    cmd->texture = texture;
+    cmd->blend = blend;
+    cmd->centerColor = centerColor;
+    cmd->edgeColor = edgeColor;
     return 1;
 }
 
-int Gfx_DrawRing(
-    int a, int b, int c, int d, int layer, int pri, float x0, float y0, float x1, float y1, float x2, float y2)
+int Gfx_DrawRing(int segments, int color, int blend, int texture, int layer, int priority, float centerX, float centerY,
+    float scaleX, float scaleY, float radius, float radius2)
 {
     GfxRingCmd *cmd = (GfxRingCmd *)GfxCmd_New(0x34);
     if (!cmd)
         return 0;
-    GfxCmd_Push((GfxCmd *)cmd, layer, pri);
+    GfxCmd_Push((GfxCmd *)cmd, layer, priority);
     cmd->type = 6;
-    cmd->centerX = x0;
-    cmd->centerY = y0;
-    cmd->scaleX = x1;
-    cmd->scaleY = y1;
-    cmd->radius = x2;
-    cmd->radius2 = y2;
-    cmd->segments = a;
-    cmd->texture = d;
-    cmd->blend = c;
-    cmd->color2 = b;
-    cmd->color = b;
+    cmd->centerX = centerX;
+    cmd->centerY = centerY;
+    cmd->scaleX = scaleX;
+    cmd->scaleY = scaleY;
+    cmd->radius = radius;
+    cmd->radius2 = radius2;
+    cmd->segments = segments;
+    cmd->texture = texture;
+    cmd->blend = blend;
+    cmd->color2 = color;
+    cmd->color = color;
     return 0;
 }
 
-int Gfx_DrawRingGradient(
-    int a, int b, int c, int d, int e, int layer, int pri, float x0, float y0, float x1, float y1, float x2, float y2)
+int Gfx_DrawRingGradient(int segments, int color, int color2, int blend, int texture, int layer, int priority,
+    float centerX, float centerY, float scaleX, float scaleY, float radius, float radius2)
 {
     GfxRingCmd *cmd = (GfxRingCmd *)GfxCmd_New(0x34);
     if (!cmd)
         return 0;
-    GfxCmd_Push((GfxCmd *)cmd, layer, pri);
+    GfxCmd_Push((GfxCmd *)cmd, layer, priority);
     cmd->type = 6;
-    cmd->centerX = x0;
-    cmd->centerY = y0;
-    cmd->scaleX = x1;
-    cmd->scaleY = y1;
-    cmd->radius = x2;
-    cmd->radius2 = y2;
-    cmd->segments = a;
-    cmd->texture = e;
-    cmd->blend = d;
-    cmd->color = b;
-    cmd->color2 = c;
+    cmd->centerX = centerX;
+    cmd->centerY = centerY;
+    cmd->scaleX = scaleX;
+    cmd->scaleY = scaleY;
+    cmd->radius = radius;
+    cmd->radius2 = radius2;
+    cmd->segments = segments;
+    cmd->texture = texture;
+    cmd->blend = blend;
+    cmd->color = color;
+    cmd->color2 = color2;
     return 0;
 }
 
 int Gfx_DrawTriangle(
-    TexColorVertex *src, int a, TexColorVertex *texColorVertex, int c, int layer, int pri, float dx, float dy)
+    TexColorVertex *src, int blend, TexColorVertex *flip, int texture, int layer, int priority, float dx, float dy)
 {
     GfxPolyCmd *cmd = (GfxPolyCmd *)GfxCmd_New(0x20);
     if (cmd) {
         int i;
-        GfxCmd_Push((GfxCmd *)cmd, layer, pri);
+        GfxCmd_Push((GfxCmd *)cmd, layer, priority);
         cmd->type = 0xA;
         cmd->vertices = sceGuGetMemory(0x48);
         memcpy(cmd->vertices, src, 0x48);
@@ -445,10 +446,10 @@ int Gfx_DrawTriangle(
         }
         cmd->dx = dx;
         cmd->dy = dy;
-        cmd->blend = a;
-        cmd->flip = (int)texColorVertex;
-        cmd->texture = c;
-        Gfx_FlipQuad(cmd->vertices, (int)texColorVertex);
+        cmd->blend = blend;
+        cmd->flip = (int)flip;
+        cmd->texture = texture;
+        Gfx_FlipQuad(cmd->vertices, (int)flip);
         return 1;
     }
     return 0;
@@ -464,8 +465,8 @@ struct TexSet {
     TexInfo *info;
 };
 
-int Gfx_DrawSprite(
-    int color, int a, int b, int tex, int layer, int pri, float x, float y, float sx, float sy, float rot)
+int Gfx_DrawSprite(int color, int blend, int flip, int tex, int layer, int priority, float x, float y, float scaleX,
+    float scaleY, float rotation)
 {
     TexRef *texture = TexBank_GetImage(tex);
     GfxQuadCmd *cmd;
@@ -473,23 +474,23 @@ int Gfx_DrawSprite(
         return 0;
     cmd = (GfxQuadCmd *)GfxCmd_New(0x80);
     if (cmd) {
-        float hw;
-        float hh;
+        float halfWidth;
+        float halfHeight;
         int i;
-        GfxCmd_Push((GfxCmd *)cmd, layer, pri);
+        GfxCmd_Push((GfxCmd *)cmd, layer, priority);
         cmd->type = 0xB;
-        hw = (float)texture->halfWidth * sx;
-        hh = (float)texture->halfHeight * sy;
-        cmd->vertices[0].x = -hw;
-        cmd->vertices[0].y = -hh;
-        cmd->vertices[1].x = hw;
-        cmd->vertices[1].y = -hh;
-        cmd->vertices[2].x = -hw;
-        cmd->vertices[2].y = hh;
-        cmd->vertices[3].x = hw;
-        cmd->vertices[3].y = hh;
+        halfWidth = (float)texture->halfWidth * scaleX;
+        halfHeight = (float)texture->halfHeight * scaleY;
+        cmd->vertices[0].x = -halfWidth;
+        cmd->vertices[0].y = -halfHeight;
+        cmd->vertices[1].x = halfWidth;
+        cmd->vertices[1].y = -halfHeight;
+        cmd->vertices[2].x = -halfWidth;
+        cmd->vertices[2].y = halfHeight;
+        cmd->vertices[3].x = halfWidth;
+        cmd->vertices[3].y = halfHeight;
         for (i = 0; i < 4; i++)
-            Gfx_RotatePoint(&cmd->vertices[i].x, &cmd->vertices[i].y, rot);
+            Gfx_RotatePoint(&cmd->vertices[i].x, &cmd->vertices[i].y, rotation);
         for (i = 0; i < 4; i++) {
             cmd->vertices[i].color = color;
             cmd->vertices[i].x += x;
@@ -497,8 +498,8 @@ int Gfx_DrawSprite(
         }
         cmd->offsetX = 0.0f;
         cmd->offsetY = 0.0f;
-        cmd->flip = b;
-        cmd->blend = a;
+        cmd->flip = flip;
+        cmd->blend = blend;
         cmd->texture = tex;
         Gfx_FlipQuad(cmd->vertices, cmd->flip);
         return 1;
@@ -516,7 +517,7 @@ struct B {
     struct C *image;
 };
 
-int Gfx_DrawTiledImage(float x, float y, TexColorVertex *src, int a, int b, int id, int c, int d)
+int Gfx_DrawTiledImage(float x, float y, TexColorVertex *src, int blend, int flip, int id, int layer, int priority)
 {
     struct TexRef *texture = TexBank_GetImage(id);
     struct GfxQuadCmd *cmd;
@@ -525,13 +526,13 @@ int Gfx_DrawTiledImage(float x, float y, TexColorVertex *src, int a, int b, int 
     cmd = (GfxQuadCmd *)GfxCmd_New(0x80);
     if (!cmd)
         return 0;
-    GfxCmd_Push((GfxCmd *)cmd, c, d);
+    GfxCmd_Push((GfxCmd *)cmd, layer, priority);
     cmd->type = 0xB;
     memcpy(&cmd->vertices, src, 0x60);
     cmd->offsetX = x;
     cmd->offsetY = y;
-    cmd->blend = a;
-    cmd->flip = b;
+    cmd->blend = blend;
+    cmd->flip = flip;
     cmd->texture = id;
     Gfx_FlipQuad((TexColorVertex *)&cmd->vertices, cmd->flip);
     return 1;
@@ -802,12 +803,12 @@ void Gfx_BindTexture(TexRef *texRef, int mode, int arg2)
     if (texRef) {
         if (texRef->flags & 4) {
             if (g_RecolorMode != -1) {
-                void *p = func_089966EC(0x10, TexRef_GetClutSize(texRef));
-                if (p) {
+                void *buffer = func_089966EC(0x10, TexRef_GetClutSize(texRef));
+                if (buffer) {
                     if (texRef->flags & 4)
-                        Gfx_RecolorClut(((Tex *)texRef->texture), 0xFF, p, ((Tex *)texRef->texture)->clut->colors);
+                        Gfx_RecolorClut(((Tex *)texRef->texture), 0xFF, buffer, ((Tex *)texRef->texture)->clut->colors);
                     sceGuClutMode(((Tex *)texRef->texture)->clut->format, 0, 0xFF, 0);
-                    sceGuClutLoad(TexRef_GetClutBlocks(texRef), p);
+                    sceGuClutLoad(TexRef_GetClutBlocks(texRef), buffer);
                 }
             } else {
                 sceGuClutMode(((Tex *)texRef->texture)->clut->format, 0, 0xFF, mode & 0xFF);
@@ -839,37 +840,39 @@ void Gfx_BindTexture(TexRef *texRef, int mode, int arg2)
     }
 }
 
-void Gfx_DrawDisc(void *a0, Vec3 *a1, Vec3WA *segsArg, unsigned int centerCol, unsigned int edgeCol, float radius)
+void Gfx_DrawDisc(
+    void *matrix, Vec3 *center, Vec3WA *segmentsArg, unsigned int centerCol, unsigned int edgeCol, float radius)
 {
-    int segs = (int)segsArg;
+    int segments = (int)segmentsArg;
     float theta = 0.0f;
-    struct TexColorVertex *vertex = (struct TexColorVertex *)sceGuGetMemory((segs + 2) * sizeof(struct TexColorVertex));
-    float da;
+    struct TexColorVertex *vertex =
+        (struct TexColorVertex *)sceGuGetMemory((segments + 2) * sizeof(struct TexColorVertex));
+    float stepDeg;
     int i;
     vertex[0].color = centerCol;
     vertex[0].u = theta;
     vertex[0].v = theta;
-    vertex[0].x = a1->x;
-    vertex[0].y = a1->y;
-    vertex[0].z = a1->z;
-    da = 360.0f / (float)segs;
-    for (i = segs + 1; i > 0; i--) {
+    vertex[0].x = center->x;
+    vertex[0].y = center->y;
+    vertex[0].z = center->z;
+    stepDeg = 360.0f / (float)segments;
+    for (i = segments + 1; i > 0; i--) {
         struct Vec4A pt;
         float rad = theta * 0.017453292f;
         pt.x = cosf(rad) * radius;
         pt.y = 0.0f;
         pt.z = sinf(rad) * radius;
         pt.w = 1.0f;
-        if (a0) {
-            Vfpu_Mat4TransformVec4(&pt, a0, &pt);
+        if (matrix) {
+            Vfpu_Mat4TransformVec4(&pt, matrix, &pt);
         }
-        vertex[i].x = pt.x + a1->x;
-        vertex[i].y = pt.y + a1->y;
-        vertex[i].z = pt.z + a1->z;
+        vertex[i].x = pt.x + center->x;
+        vertex[i].y = pt.y + center->y;
+        vertex[i].z = pt.z + center->z;
         vertex[i].color = edgeCol;
         vertex[i].u = 0.0f;
         vertex[i].v = 0.0f;
-        theta = da + theta;
+        theta = stepDeg + theta;
     }
-    sceGuDrawArray(5, (void *)0x19F, segs + 2, 0, vertex);
+    sceGuDrawArray(5, (void *)0x19F, segments + 2, 0, vertex);
 }

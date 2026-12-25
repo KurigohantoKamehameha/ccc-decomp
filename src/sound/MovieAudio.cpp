@@ -44,11 +44,11 @@ int MovieAudio_Release(MovieAudio *movieAudio)
             }
         }
         Heap_FreeOrFail(Heap_Get(3), ((void **)movieAudio->buffers));
-        movieAudio->buffers = (void *)(0);
+        movieAudio->buffers = (void *)0;
     }
     if (((void *)movieAudio->times)) {
         Heap_FreeOrFail(Heap_Get(3), ((void *)movieAudio->times));
-        movieAudio->times = (void *)(0);
+        movieAudio->times = (void *)0;
     }
     for (i = 0; i < 2; i++) {
         if (g_MovieAudioOutput[i]) {
@@ -129,7 +129,7 @@ int MovieAudio_GetCount(MovieAudio *movieAudio)
 int MovieAudio_IsEnd(MovieAudio *movieAudio)
 {
     int l0;
-    MovieSync_GetFlags((MovieSync *)movieAudio->sync, (&l0));
+    MovieSync_GetFlags((MovieSync *)movieAudio->sync, &l0);
     if ((l0 & 0x20) == 0) {
         return 0;
     }
@@ -206,8 +206,8 @@ int MovieAudio_Init(MovieAudio *movieAudio, int size, int count, int x)
 {
     int i;
     int ret;
-    movieAudio->buffers = (void *)(0);
-    movieAudio->times = (void *)(0);
+    movieAudio->buffers = (void *)0;
+    movieAudio->times = (void *)0;
     movieAudio->bufferSize = size;
     movieAudio->bufferCount = count;
     movieAudio->sync = x;
@@ -256,11 +256,11 @@ fail:
             }
         }
         Heap_FreeOrFail(Heap_Get(3), ((void **)movieAudio->buffers));
-        movieAudio->buffers = (void *)(0);
+        movieAudio->buffers = (void *)0;
     }
     if (((void *)movieAudio->times)) {
         Heap_FreeOrFail(Heap_Get(3), ((void *)movieAudio->times));
-        movieAudio->times = (void *)(0);
+        movieAudio->times = (void *)0;
     }
     for (i = 0; i < 2; i++) {
         if (g_MovieAudioOutput[i]) {

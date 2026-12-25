@@ -34,37 +34,37 @@ typedef struct S_List_Init_p0 {
     int f44;
 } S_List_Init_p0;
 
-int SystemDialog_Ctor(SystemDialog *p0)
+int SystemDialog_Ctor(SystemDialog *systemDialog)
 {
-    MsgDialogTask *temp_v0;
-    MsgDialogTask *temp_v0_2;
-    MsgDialogTask *var_s1;
-    MsgDialogTask *var_s3;
+    MsgDialogTask *saveMem;
+    MsgDialogTask *msgMem;
+    MsgDialogTask *saveDialog;
+    MsgDialogTask *msgDialog;
 
-    Task_Ctor((Task *)((S_List_Init_p0 *)p0), 0);
-    p0->vtable = &SystemDialog_vtable;
-    g_SystemDialog = p0;
-    Task_AddChild(g_RootTask, (Task *)((MsgDialogTask *)p0));
-    var_s1 = 0;
-    temp_v0 = (MsgDialogTask *)Mem_New(0x694U);
-    if (temp_v0 != 0) {
-        SaveDialogTask_Ctor(temp_v0);
-        var_s1 = temp_v0;
+    Task_Ctor((Task *)((S_List_Init_p0 *)systemDialog), 0);
+    systemDialog->vtable = &SystemDialog_vtable;
+    g_SystemDialog = systemDialog;
+    Task_AddChild(g_RootTask, (Task *)((MsgDialogTask *)systemDialog));
+    saveDialog = 0;
+    saveMem = (MsgDialogTask *)Mem_New(0x694U);
+    if (saveMem != 0) {
+        SaveDialogTask_Ctor(saveMem);
+        saveDialog = saveMem;
     }
-    p0->saveDialog = var_s1;
-    Task_AddChild((Task *)g_SystemDialog, (Task *)var_s1);
-    var_s3 = 0;
-    temp_v0_2 = (MsgDialogTask *)Mem_New(0x318U);
-    if (temp_v0_2 != 0) {
-        MsgDialogTask_Ctor(temp_v0_2);
-        var_s3 = temp_v0_2;
+    systemDialog->saveDialog = saveDialog;
+    Task_AddChild((Task *)g_SystemDialog, (Task *)saveDialog);
+    msgDialog = 0;
+    msgMem = (MsgDialogTask *)Mem_New(0x318U);
+    if (msgMem != 0) {
+        MsgDialogTask_Ctor(msgMem);
+        msgDialog = msgMem;
     }
-    p0->msgDialog = var_s3;
-    Task_AddChild((Task *)g_SystemDialog, (Task *)var_s3);
-    return (int)p0;
+    systemDialog->msgDialog = msgDialog;
+    Task_AddChild((Task *)g_SystemDialog, (Task *)msgDialog);
+    return (int)systemDialog;
 }
 
-void SystemDialog_Dtor(SystemDialog *systemDialog, int f)
+void SystemDialog_Dtor(SystemDialog *systemDialog, int flag)
 {
     if (systemDialog) {
         systemDialog->vtable = (void *)SystemDialog_vtable;
@@ -72,7 +72,7 @@ void SystemDialog_Dtor(SystemDialog *systemDialog, int f)
         systemDialog->saveDialog = (void *)0;
         systemDialog->msgDialog = (void *)0;
         Task_Dtor((Task *)systemDialog, 0);
-        if (f & 1)
+        if (flag & 1)
             Mem_Free(systemDialog);
     }
 }
@@ -109,21 +109,21 @@ typedef struct Src {
 
 int SystemDialog_IsBusy(SystemDialog *systemDialog)
 {
-    Req q;
-    int r = 0;
-    int a;
+    Req req;
+    int result = 0;
+    int active;
     if (((SaveDialogTask *)systemDialog->saveDialog)->busy)
-        r = 1;
+        result = 1;
     Src *source = ((Src *)systemDialog->msgDialog);
-    q.vt = MsgDialog_vtable;
-    q.a = source->a;
-    q.b = source->b;
-    q.d = source->d;
-    a = q.a;
-    MsgDialog_Dtor((MsgDialog *)&q, 2);
-    if (a)
-        r = 1;
-    return r;
+    req.vt = MsgDialog_vtable;
+    req.a = source->a;
+    req.b = source->b;
+    req.d = source->d;
+    active = req.a;
+    MsgDialog_Dtor((MsgDialog *)&req, 2);
+    if (active)
+        result = 1;
+    return result;
 }
 
 int SystemDialog_ReturnFalse(void)

@@ -13,18 +13,19 @@ struct H {
     static void *operator new(unsigned n, int k) { return Heap3_NewTagged(n, k); }
 };
 
-void *PackFile_Load(const char *a, int b, void *c, int d, void *e, int f, unsigned char tmp)
+void *PackFile_Load(const char *path, int flags, void *outSize, int heap, void *create, int release, unsigned char tmp)
 {
-    H *h;
+    H *handle;
     if (tmp)
-        h = new (1) H;
+        handle = new (1) H;
     else
-        h = new H;
-    if (h) {
-        h->p = File_Load(a, b, (int *)c, d, (void *(*)(int, int))e, (void (*)(void *))f);
-        if (h->p)
-            return h;
-        Mem_Free(h);
+        handle = new H;
+    if (handle) {
+        handle->p =
+            File_Load(path, flags, (int *)outSize, heap, (void *(*)(int, int))create, (void (*)(void *))release);
+        if (handle->p)
+            return handle;
+        Mem_Free(handle);
     }
     return 0;
 }
@@ -48,59 +49,59 @@ unsigned int *PackFile_GetSizes(ResTableEntry *resTableEntry)
     return *pp + 1;
 }
 
-unsigned int PackFile_GetSize(ObjFilePack *objFilePack, int i)
+unsigned int PackFile_GetSize(ObjFilePack *objFilePack, int index)
 {
     unsigned int **pp = (unsigned int **)objFilePack;
-    return (*pp)[i + 1];
+    return (*pp)[index + 1];
 }
 
-char *PackFile_GetData(ObjFilePack *objFilePack, int i)
+char *PackFile_GetData(ObjFilePack *objFilePack, int index)
 {
     unsigned int **pp = (unsigned int **)objFilePack;
     int j;
     unsigned int *hdr;
-    int n;
+    int count;
     int pad;
-    char *p;
-    if (PackFile_GetSizes((ResTableEntry *)pp)[i] == 0)
+    char *cursor;
+    if (PackFile_GetSizes((ResTableEntry *)pp)[index] == 0)
         return 0;
     hdr = *pp;
-    n = PackFile_GetCount((ObjFilePack *)pp);
+    count = PackFile_GetCount((ObjFilePack *)pp);
     pad = PackFile_HasNames(pp) << 6;
-    p = (char *)(hdr + n + 1);
-    if (i >= n)
+    cursor = (char *)(hdr + count + 1);
+    if (index >= count)
         return 0;
     {
-        int hs = (n + 1) * sizeof(int);
-        p += ((hs + 15) & ~15) - hs;
+        int headerSize = (count + 1) * sizeof(int);
+        cursor += ((headerSize + 15) & ~15) - headerSize;
     }
-    for (j = 0; j < i; j++) {
-        int s = hdr[j + 1] + pad;
-        p += s;
+    for (j = 0; j < index; j++) {
+        int entrySize = hdr[j + 1] + pad;
+        cursor += entrySize;
     }
-    return p + pad;
+    return cursor + pad;
 }
 
-char *PackFile_GetName(ObjFilePack *objFilePack, int i)
+char *PackFile_GetName(ObjFilePack *objFilePack, int index)
 {
     unsigned int **pp = (unsigned int **)objFilePack;
     unsigned int *hdr = *pp;
     int j;
-    int n;
+    int count;
     int pad;
-    char *p;
-    n = PackFile_GetCount((ObjFilePack *)pp);
+    char *cursor;
+    count = PackFile_GetCount((ObjFilePack *)pp);
     pad = PackFile_HasNames(pp) << 6;
-    if (pad == 0 || i >= n)
+    if (pad == 0 || index >= count)
         return 0;
-    p = (char *)(hdr + n + 1);
+    cursor = (char *)(hdr + count + 1);
     {
-        int hs = (n + 1) * sizeof(int);
-        p += ((hs + 15) & ~15) - hs;
+        int headerSize = (count + 1) * sizeof(int);
+        cursor += ((headerSize + 15) & ~15) - headerSize;
     }
-    for (j = 0; j < i; j++) {
-        int s = hdr[j + 1] + pad;
-        p += s;
+    for (j = 0; j < index; j++) {
+        int entrySize = hdr[j + 1] + pad;
+        cursor += entrySize;
     }
-    return p;
+    return cursor;
 }

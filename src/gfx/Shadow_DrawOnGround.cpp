@@ -30,13 +30,13 @@ extern "C" {
 extern Off D_08A29888[21];
 }
 
-void Shadow_DrawOnGround(Shadow *shadow, CollisionMesh *collisionMesh, int *seen, int unused, void *a, float alpha)
+void Shadow_DrawOnGround(Shadow *shadow, CollisionMesh *collisionMesh, int *seen, int unused, void *actor, float alpha)
 {
     Vec3WA v[3];
-    Mat4A m;
+    Mat4A matrix;
     Mat4A bias;
-    Vec3WA *pts = ((Vec3WA *)collisionMesh->vertices);
-    int gx, gz;
+    Vec3WA *vertices = ((Vec3WA *)collisionMesh->vertices);
+    int gridX, gridZ;
     int i, k;
     if (shadow->texture) {
         Mat4A *proj;
@@ -47,64 +47,64 @@ void Shadow_DrawOnGround(Shadow *shadow, CollisionMesh *collisionMesh, int *seen
         bias.m[9] = 0.5f;
         proj = (Mat4A *)Camera_GetProjection(&shadow->camera);
         Mat4A *view = (Mat4A *)Camera_GetView(&shadow->camera);
-        Vfpu_Mat4Mul(&m, proj, view);
-        Vfpu_Mat4Mul(&m, &bias, &m);
-        sceGuSetMatrix(3, &m);
-        Vfpu_Mat4Identity(&m);
-        sceGuSetMatrix(2, &m);
+        Vfpu_Mat4Mul(&matrix, proj, view);
+        Vfpu_Mat4Mul(&matrix, &bias, &matrix);
+        sceGuSetMatrix(3, &matrix);
+        Vfpu_Mat4Identity(&matrix);
+        sceGuSetMatrix(2, &matrix);
         sceGuTexImage(0, 0x40, 0x20, 0x40, shadow->texture);
-        int px = (int)((Act *)a)->x;
-        int pz = (int)((Act *)a)->z;
-        gx = (int)((float)px - collisionMesh->originX);
-        gz = (int)((float)pz - collisionMesh->originZ);
+        int px = (int)((Act *)actor)->x;
+        int pz = (int)((Act *)actor)->z;
+        gridX = (int)((float)px - collisionMesh->originX);
+        gridZ = (int)((float)pz - collisionMesh->originZ);
         for (i = 0; i < 21; i++) {
-            int x = gx + D_08A29888[i].x;
+            int x = gridX + D_08A29888[i].x;
             int z;
             Cell *cell;
             if (x < 0)
                 continue;
             if (x > collisionMesh->width - 1)
                 continue;
-            z = gz + D_08A29888[i].z;
+            z = gridZ + D_08A29888[i].z;
             if (z < 0)
                 continue;
             if (z > collisionMesh->depth - 1)
                 continue;
-            cell = &((Cell *)collisionMesh->cells)[z * collisionMesh->width + gx + D_08A29888[i].x];
+            cell = &((Cell *)collisionMesh->cells)[z * collisionMesh->width + gridX + D_08A29888[i].x];
             for (k = 0; k < cell->n; k++)
                 seen[cell->idx[k]] = 0;
         }
         {
             for (i = 0; i < 21; i++) {
-                int x = gx + D_08A29888[i].x;
+                int x = gridX + D_08A29888[i].x;
                 int z;
                 Cell *cell;
                 if (x < 0)
                     continue;
                 if (x > collisionMesh->width - 1)
                     continue;
-                z = gz + D_08A29888[i].z;
+                z = gridZ + D_08A29888[i].z;
                 if (z < 0)
                     continue;
                 if (z > collisionMesh->depth - 1)
                     continue;
-                cell = &((Cell *)collisionMesh->cells)[z * collisionMesh->width + gx + D_08A29888[i].x];
+                cell = &((Cell *)collisionMesh->cells)[z * collisionMesh->width + gridX + D_08A29888[i].x];
                 for (k = 0; k < cell->n; k++) {
-                    int id = cell->idx[k];
-                    Tri *triangle = &((Tri *)collisionMesh->triangles)[id];
-                    if (seen[id] == 0) {
-                        int col;
-                        seen[id] = 1;
-                        v[0] = pts[triangle->c];
-                        v[1] = pts[triangle->b];
-                        v[2] = pts[triangle->a];
+                    int triIndex = cell->idx[k];
+                    Tri *triangle = &((Tri *)collisionMesh->triangles)[triIndex];
+                    if (seen[triIndex] == 0) {
+                        int color;
+                        seen[triIndex] = 1;
+                        v[0] = vertices[triangle->c];
+                        v[1] = vertices[triangle->b];
+                        v[2] = vertices[triangle->a];
                         v[0].y += 0.01f;
                         v[1].y += 0.01f;
                         v[2].y += 0.01f;
-                        col = BgField_GetLight()->shadowColor;
+                        color = BgField_GetLight()->shadowColor;
                         Shadow_DrawTriangle((Vec4 *)v, -1,
-                            ((int)(alpha * 255.0f) & 0xFF) << 24 | (col >> 16 & 0xFF) << 16 | (col >> 8 & 0xFF) << 8 |
-                                (col & 0xFF));
+                            ((int)(alpha * 255.0f) & 0xFF) << 24 | (color >> 16 & 0xFF) << 16 |
+                                (color >> 8 & 0xFF) << 8 | (color & 0xFF));
                     }
                 }
             }

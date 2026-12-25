@@ -39,9 +39,9 @@ extern const char D_08A1D1FC[1];
 extern const char D_08A1D200[1];
 }
 
-void SaveData_SetIsClearData(unsigned char x)
+void SaveData_SetIsClearData(unsigned char isClearData)
 {
-    g_IsClearData = x;
+    g_IsClearData = isClearData;
 }
 
 unsigned char SaveData_IsClearData(void)
@@ -49,9 +49,9 @@ unsigned char SaveData_IsClearData(void)
     return g_IsClearData;
 }
 
-void SaveData_SetNameShift(unsigned char x)
+void SaveData_SetNameShift(unsigned char nameShift)
 {
-    g_NameShift = x;
+    g_NameShift = nameShift;
 }
 
 unsigned char SaveData_GetNameShift(void)
@@ -71,7 +71,7 @@ struct S1 {
     int soundThread;
 };
 
-void SaveData_SetSystemParams(int p0, Param *param)
+void SaveData_SetSystemParams(int dialog, Param *param)
 {
     S1 *p1 = (S1 *)param;
     p1->language = 0;
@@ -82,19 +82,19 @@ void SaveData_SetSystemParams(int p0, Param *param)
     p1->soundThread = 0x11;
 }
 
-void SaveData_LoadIconFile(unsigned int param_1, int param_2, unsigned int param_3)
+void SaveData_LoadIconFile(unsigned int param_1, int index, unsigned int outSize)
 {
-    File_Load(D_08A29B18 + param_2 * 0xff, 0, (int *)param_3, 0xffffffff, 0, 0);
+    File_Load(D_08A29B18 + index * 0xff, 0, (int *)outSize, 0xffffffff, 0, 0);
 }
 
-void SaveData_FormatSfo(int *param_1, int param_2)
+void SaveData_FormatSfo(int *dataPtr, int outParams)
 {
-    int iVar1;
-    unsigned char auStack_10[4];
+    int saveData;
+    unsigned char unused[4];
 
-    iVar1 = *param_1;
-    SaveData_FormatTitle((unsigned int)auStack_10, (char *)(param_2 + 0x100), (void *)(iVar1 + 8));
-    SaveData_FormatDetail(auStack_10, (char *)(param_2 + 0x180), (Save *)(unsigned int *)(iVar1 + 8));
+    saveData = *dataPtr;
+    SaveData_FormatTitle((unsigned int)unused, (char *)(outParams + 0x100), (void *)(saveData + 8));
+    SaveData_FormatDetail(unused, (char *)(outParams + 0x180), (Save *)(unsigned int *)(saveData + 8));
 }
 
 typedef unsigned long long u64;
@@ -126,10 +126,10 @@ void SaveData_FormatDetail(void *self, char *out, Save *save)
     char conv[1024];
     int len;
     char *title;
-    char *s;
-    char *d;
-    int hours, mins, flag;
-    char c;
+    char *src;
+    char *dst;
+    int hours, mins, chapter;
+    char ch;
     u64 h = save->playTime / D_08A1D178 / D_08A1D180;
     int low = h < D_08A1D218;
     title = save->familyName;
@@ -138,50 +138,50 @@ void SaveData_FormatDetail(void *self, char *out, Save *save)
     else
         hours = D_08A1D220 < h ? D_08A1D220 : h;
     mins = Clamp(save->playTime / D_08A1D178 % D_08A1D180 / D_08A1D188, D_08A1D218, D_08A1D228);
-    flag = Var_Get(VAR_CHAPTER);
+    chapter = Var_Get(VAR_CHAPTER);
     if (!title[0] || SaveData_IsClearData()) {
         sprintf(text, brief, hours, mins);
-    } else if (!flag) {
+    } else if (!chapter) {
         sprintf(text, mid, title, save->givenName, sexes[save->playerProfile], save->nickName, hours, mins);
     } else {
-        int cls = save->servantId;
-        if (cls == 0x11 || cls == 0x12 || cls == 0x13 || cls == 0x14 || cls == 0x26) {
-            int idx = 0;
-            switch (cls) {
+        int servantId = save->servantId;
+        if (servantId == 0x11 || servantId == 0x12 || servantId == 0x13 || servantId == 0x14 || servantId == 0x26) {
+            int nameIndex = 0;
+            switch (servantId) {
             case 0x12:
-                idx = 1;
+                nameIndex = 1;
                 break;
             case 0x13:
-                idx = 2;
+                nameIndex = 2;
                 break;
             case 0x14:
-                idx = 3;
+                nameIndex = 3;
                 break;
             case 0x26:
-                idx = 4;
+                nameIndex = 4;
                 break;
             }
             sprintf(text, full, title, save->givenName, sexes[save->playerProfile], save->nickName, save->servantLevel,
-                names[idx], hours, mins);
+                names[nameIndex], hours, mins);
         } else {
             sprintf(text, mid, title, save->givenName, sexes[save->playerProfile], save->nickName, hours, mins);
         }
     }
-    s = text;
-    d = conv;
+    src = text;
+    dst = conv;
     sceVfpuMemset((unsigned char *)conv, 0, 1024);
-    for (c = *s; c;) {
-        if ((c & 0xFF) < 0x80) {
-            *d++ = c;
-            c = *++s;
+    for (ch = *src; ch;) {
+        if ((ch & 0xFF) < 0x80) {
+            *dst++ = ch;
+            ch = *++src;
         } else {
-            GlyphMap_GetUtf8((int)((char *)&g_GlyphMap1), (unsigned char)c << 8 | (unsigned char)s[1], d, &len);
+            GlyphMap_GetUtf8((int)((char *)&g_GlyphMap1), (unsigned char)ch << 8 | (unsigned char)src[1], dst, &len);
             if (len == 1)
-                s++;
+                src++;
             else
-                s += 2;
-            c = *s;
-            d += len;
+                src += 2;
+            ch = *src;
+            dst += len;
         }
     }
     sceVfpuMemcpy((unsigned int *)out, (const unsigned int *)conv, 1024);
@@ -204,17 +204,17 @@ extern Pair D_08B6C488[86];
 extern const Pair D_08A1C588[86];
 }
 
-void SaveData_FormatTitle(int unused, char *out, void *o)
+void SaveData_FormatTitle(int unused, char *out, void *save)
 {
     const char *fc, *fa, *fb, *fd;
     const char *names[9];
     char buf[0x80];
     char conv[0x80];
-    int n;
-    int no, i, found, id;
+    int len;
+    int chapter, i, found, id;
     const char *name;
-    char *s, *d;
-    int c;
+    char *src, *dst;
+    int ch;
     if (!D_08B6C738) {
         D_08B6C738 = 1;
         for (i = 0; i < 86; i++)
@@ -233,8 +233,8 @@ void SaveData_FormatTitle(int unused, char *out, void *o)
     names[6] = D_08A1D1E4;
     names[7] = D_08A1D1EC;
     names[8] = D_08A1D1F4;
-    no = Var_Get(VAR_CHAPTER);
-    id = ((Obj *)o)->id;
+    chapter = Var_Get(VAR_CHAPTER);
+    id = ((Obj *)save)->id;
     name = D_08A1D1FC;
     found = 0;
     unsigned int k = 0;
@@ -251,46 +251,47 @@ void SaveData_FormatTitle(int unused, char *out, void *o)
     if (SaveData_IsClearData())
         sprintf(buf, D_08A1D200);
     else if (SaveData_GetNameShift()) {
-        if (no == 4)
-            no = 8;
-        else if (no == 8)
-            no = 5;
-        else if (no != 7)
-            no++;
-        if (((Obj *)o)->flags & 4)
-            sprintf(buf, fd, names[no]);
+        if (chapter == 4)
+            chapter = 8;
+        else if (chapter == 8)
+            chapter = 5;
+        else if (chapter != 7)
+            chapter++;
+        if (((Obj *)save)->flags & 4)
+            sprintf(buf, fd, names[chapter]);
         else
-            sprintf(buf, fc, names[no]);
+            sprintf(buf, fc, names[chapter]);
     } else {
         if (found) {
-            if (((Obj *)o)->flags & 4)
-                sprintf(buf, fb, names[no], name);
+            if (((Obj *)save)->flags & 4)
+                sprintf(buf, fb, names[chapter], name);
             else
-                sprintf(buf, fa, names[no], name);
+                sprintf(buf, fa, names[chapter], name);
         } else {
-            if (((Obj *)o)->flags & 4)
-                sprintf(buf, fd, names[no]);
+            if (((Obj *)save)->flags & 4)
+                sprintf(buf, fd, names[chapter]);
             else
-                sprintf(buf, fc, names[no]);
+                sprintf(buf, fc, names[chapter]);
         }
     }
-    s = buf;
-    d = conv;
-    sceVfpuMemset((unsigned char *)d, 0, 0x80);
-    while ((c = *s) != 0) {
-        if ((c & 0xFF) < 0x80) {
-            *d = *s;
-            s++;
-            c = *s;
-            d++;
+    src = buf;
+    dst = conv;
+    sceVfpuMemset((unsigned char *)dst, 0, 0x80);
+    while ((ch = *src) != 0) {
+        if ((ch & 0xFF) < 0x80) {
+            *dst = *src;
+            src++;
+            ch = *src;
+            dst++;
             continue;
         } else {
-            GlyphMap_GetUtf8((int)((char *)&g_GlyphMap1), (short)((unsigned char)*s << 8 | (unsigned char)s[1]), d, &n);
-            if (n == 1)
-                s++;
+            GlyphMap_GetUtf8(
+                (int)((char *)&g_GlyphMap1), (short)((unsigned char)*src << 8 | (unsigned char)src[1]), dst, &len);
+            if (len == 1)
+                src++;
             else
-                s += 2;
-            d += n;
+                src += 2;
+            dst += len;
         }
     }
     sceVfpuMemcpy((unsigned int *)out, (const unsigned int *)conv, 0x80);

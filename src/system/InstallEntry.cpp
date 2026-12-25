@@ -2,24 +2,24 @@
 #include "game/libc_funcs.h"
 #include "game/mem_funcs.h"
 
-void *InstallEntry_Ctor(void *param_1, char *param_2, unsigned char param_3)
+void *InstallEntry_Ctor(void *entry, char *name, unsigned char flag)
 {
-    unsigned int sVar1;
+    unsigned int len;
 
-    memset(param_1, 0, 0x10);
-    if (param_2 != (char *)0x0) {
-        sVar1 = strlen(param_2);
-        if ((int)sVar1 > 0xc) {
-            return param_1;
+    memset(entry, 0, 0x10);
+    if (name != (char *)0x0) {
+        len = strlen(name);
+        if ((int)len > 0xc) {
+            return entry;
         }
-        memcpy(param_1, param_2, 0xc);
+        memcpy(entry, name, 0xc);
     }
-    *(unsigned char *)((int)param_1 + 0xd) = param_3 != '\0';
-    return param_1;
+    *(unsigned char *)((int)entry + 0xd) = flag != '\0';
+    return entry;
 }
 
-void InstallEntry_Dtor(void *p, int flag)
+void InstallEntry_Dtor(void *entry, int flag)
 {
-    if (p && (flag & 1))
-        Mem_Free(p);
+    if (entry && (flag & 1))
+        Mem_Free(entry);
 }

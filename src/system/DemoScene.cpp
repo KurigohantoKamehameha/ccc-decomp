@@ -10,10 +10,10 @@ bool DemoScene_Create(void)
 {
     if (!g_DemoScene) {
         struct DemoScene *demoScene = 0;
-        struct DemoScene *p = (struct DemoScene *)Mem_New(0x50);
-        if (p) {
-            DemoScene_Ctor(p);
-            demoScene = p;
+        struct DemoScene *scene = (struct DemoScene *)Mem_New(0x50);
+        if (scene) {
+            DemoScene_Ctor(scene);
+            demoScene = scene;
         }
         g_DemoScene = demoScene;
     }
@@ -69,12 +69,12 @@ void *DemoScene_Ctor(DemoScene *demoScene)
     return demoScene;
 }
 
-void DemoScene_Dtor(DemoScene *demoScene, int f)
+void DemoScene_Dtor(DemoScene *demoScene, int flag)
 {
     if (demoScene) {
         demoScene->vtable = DemoScene_vtable;
         Task_Dtor((Task *)demoScene, 0);
-        if (f & 1)
+        if (flag & 1)
             Mem_Free(demoScene);
     }
 }
@@ -84,23 +84,23 @@ void DemoScene_StartWait(DemoScene *demoScene)
     demoScene->step = 10;
 }
 
-int DemoScene_IsWaitDone(void *arg0)
+int DemoScene_IsWaitDone(void *scene)
 {
-    int temp_a1;
+    int step;
 
-    temp_a1 = (*(int *)((char *)arg0 + 0x48)) - 1;
-    (*(int *)((char *)arg0 + 0x48)) = temp_a1;
-    if (temp_a1 < 0) {
+    step = (*(int *)((char *)scene + 0x48)) - 1;
+    (*(int *)((char *)scene + 0x48)) = step;
+    if (step < 0) {
         return 1;
     }
     return 0;
 }
 
-void DemoScene_Release(void *arg0)
+void DemoScene_Release(void *scene)
 {
 }
 
-int DemoScene_IsReleased(void *arg0)
+int DemoScene_IsReleased(void *scene)
 {
     return 1;
 }

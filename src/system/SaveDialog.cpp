@@ -28,13 +28,13 @@ void SaveDialog_Dtor(SaveDialog *self, int flags)
     int g = flags;
     SaveDialog *dialog = self;
     if (dialog) {
-        Holder h(dialog, g);
+        Holder holder(dialog, g);
         void *heap = Heap_Get(3);
-        dialog = h.self;
+        dialog = holder.self;
         Heap_FreeOrFail(heap, dialog->info);
-        SaveDialog_FreeIcons(h.self);
-        dialog = h.self;
-        g = h.flags;
+        SaveDialog_FreeIcons(holder.self);
+        dialog = holder.self;
+        g = holder.flags;
         if (g & 1)
             Mem_Free(dialog);
     }
@@ -98,9 +98,9 @@ int SaveDialog_Start(SaveDialog *saveDialog, int mode)
         return 0;
     }
     {
-        int r = 1;
-        saveDialog->active = r;
-        return r;
+        int active = 1;
+        saveDialog->active = active;
+        return active;
     }
 }
 
@@ -111,13 +111,13 @@ void SaveDialog_Update(void)
 
 int SaveDialog_GetResult(SaveDialog *saveDialog, bool raw)
 {
-    int m;
+    int result;
     if (raw) {
-        m = saveDialog->result;
+        result = saveDialog->result;
     } else {
-        m = saveDialog->result == 2 ? saveDialog->cancelResult : saveDialog->result;
+        result = saveDialog->result == 2 ? saveDialog->cancelResult : saveDialog->result;
     }
-    return m;
+    return result;
 }
 
 struct S1;
@@ -127,18 +127,18 @@ struct S1 {
     int mode;
 };
 
-void SaveDialog_SetupLoad(SaveDialog *saveDialog, void *p1Arg)
+void SaveDialog_SetupLoad(SaveDialog *saveDialog, void *paramsArg)
 {
-    int p0 = (int)saveDialog;
-    S1 *p1 = (S1 *)p1Arg;
-    p1->mode = 0x4;
+    int unused = (int)saveDialog;
+    S1 *params = (S1 *)paramsArg;
+    params->mode = 0x4;
 }
 
-void SaveDialog_SetupDelete(SaveDialog *saveDialog, void *p1Arg)
+void SaveDialog_SetupDelete(SaveDialog *saveDialog, void *paramsArg)
 {
-    int p0 = (int)saveDialog;
-    S1 *p1 = (S1 *)p1Arg;
-    p1->mode = 0x7;
+    int unused = (int)saveDialog;
+    S1 *params = (S1 *)paramsArg;
+    params->mode = 0x7;
 }
 
 void SaveDialog_FreeIcons(SaveDialog *saveDialog)

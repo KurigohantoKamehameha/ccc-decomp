@@ -65,13 +65,13 @@ void InstallNotice_Dtor(InstallNotice *installNotice, int flag)
 
 void InstallNotice_Create(void)
 {
-    void *r = 0;
-    void *p = Mem_New(0xA0);
-    if (p) {
-        InstallNotice_Ctor(p);
-        r = p;
+    void *result = 0;
+    void *notice = Mem_New(0xA0);
+    if (notice) {
+        InstallNotice_Ctor(notice);
+        result = notice;
     }
-    g_InstallNotice = (InstallNotice *)r;
+    g_InstallNotice = (InstallNotice *)result;
 }
 
 int InstallNotice_Get(void)
@@ -104,10 +104,10 @@ void InstallNotice_Update(InstallNotice *installNotice)
     }
 }
 
-void InstallNotice_Draw(char *p)
+void InstallNotice_Draw(char *notice)
 {
-    if (InstallNotice_IsOpen((InstallNotice *)p))
-        Surface_Draw((Surface *)(p + 0x50));
+    if (InstallNotice_IsOpen((InstallNotice *)notice))
+        Surface_Draw((Surface *)(notice + 0x50));
 }
 
 void InstallNotice_Open(InstallNotice *installNotice, int skip)
@@ -122,12 +122,12 @@ void InstallNotice_Open(InstallNotice *installNotice, int skip)
 int InstallNotice_IsOpen(InstallNotice *installNotice)
 {
     int new_var;
-    int r;
-    r = 0;
+    int result;
+    result = 0;
     new_var = installNotice->state;
     switch (new_var) {
     case 0:
-        new_var = r;
+        new_var = result;
         return new_var;
 
     case 1:
@@ -135,14 +135,14 @@ int InstallNotice_IsOpen(InstallNotice *installNotice)
     case 2:
 
     case 3:
-        r = 1 ^ r;
+        result = 1 ^ result;
         break;
 
     default:
-        r = r;
+        result = result;
     }
 
-    return r;
+    return result;
 }
 
 void InstallNotice_Close(InstallNotice *installNotice)

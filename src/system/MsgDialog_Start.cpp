@@ -8,18 +8,18 @@ typedef struct Params {
 void MsgDialog_SetupParams(MsgDialog *d, void *params, Params p);
 int sceUtilityMsgDialogInitStart(void *params);
 
-int MsgDialog_Start(MsgDialog *msgDialog, Params p)
+int MsgDialog_Start(MsgDialog *msgDialog, Params params)
 {
     msgDialog->pressedButton = 0;
     if (msgDialog->active)
         return 0;
-    MsgDialog_SetupParams(msgDialog, msgDialog->params, p);
+    MsgDialog_SetupParams(msgDialog, msgDialog->params, params);
     if (sceUtilityMsgDialogInitStart(msgDialog->params) != 0)
         return 0;
     {
-        int r = 1;
-        msgDialog->active = r;
-        return r;
+        int active = 1;
+        msgDialog->active = active;
+        return active;
     }
 }
 }

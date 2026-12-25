@@ -10,7 +10,7 @@ extern void Gfx_DrawPoly(float, float, TexColorVertex *, int, int, int, int, int
 
 int RenderTask_DrawScreenFrame(MobLayout *mobLayout, MobPart *mobPart)
 {
-    TexColorVertex v[4];
+    TexColorVertex verts[4];
     if (mobPart->color.rgba[3] == 0) {
         return 1;
     }
@@ -38,65 +38,66 @@ int RenderTask_DrawScreenFrame(MobLayout *mobLayout, MobPart *mobPart)
     }
     int i;
     for (i = 0; i < 4; i++) {
-        v[i].u = 0.0f;
-        v[i].v = 0.0f;
-        v[i].z = 0.0f;
+        verts[i].u = 0.0f;
+        verts[i].v = 0.0f;
+        verts[i].z = 0.0f;
     }
     for (i = 0; i < 4; i++) {
-        v[i].color = (((unsigned int)(int)((float)mobPart->color.rgba[3] * 204.0f / 255.0f) << 24) | bgB) | (bgG | bgR);
+        verts[i].color =
+            (((unsigned int)(int)((float)mobPart->color.rgba[3] * 204.0f / 255.0f) << 24) | bgB) | (bgG | bgR);
     }
-    v[0].x = 3.0f;
-    v[0].y = 3.0f;
-    v[1].x = 477.0f;
-    v[1].y = 3.0f;
-    v[2].x = 3.0f;
-    v[2].y = 269.0f;
-    v[3].x = 477.0f;
-    v[3].y = 269.0f;
-    Gfx_DrawPoly(0.0f, 0.0f, v, mobPart->blend, mobPart->flip, -1, layer, mobPart->priority);
+    verts[0].x = 3.0f;
+    verts[0].y = 3.0f;
+    verts[1].x = 477.0f;
+    verts[1].y = 3.0f;
+    verts[2].x = 3.0f;
+    verts[2].y = 269.0f;
+    verts[3].x = 477.0f;
+    verts[3].y = 269.0f;
+    Gfx_DrawPoly(0.0f, 0.0f, verts, mobPart->blend, mobPart->flip, -1, layer, mobPart->priority);
     for (i = 0; i < 4; i++) {
-        v[i].color =
+        verts[i].color =
             (((unsigned int)(int)((float)mobPart->color.rgba[3] * 255.0f / 255.0f) << 24) | brdB) | (brdG | brdR);
     }
-    v[0].x = 0.0f;
-    v[0].y = 0.0f;
-    v[1].x = 3.0f;
-    v[1].y = 0.0f;
-    v[2].x = 0.0f;
-    v[2].y = 272.0f;
-    v[3].x = 3.0f;
-    v[3].y = 272.0f;
-    Gfx_DrawPoly(0.0f, 0.0f, v, 0x100, mobPart->flip, -1, layer, mobPart->priority);
-    v[0].x = 3.0f;
-    v[0].y = 0.0f;
-    v[1].x = 477.0f;
-    v[1].y = 0.0f;
-    v[2].x = 3.0f;
-    v[2].y = 3.0f;
-    v[3].x = 477.0f;
-    v[3].y = 3.0f;
-    Gfx_DrawPoly(0.0f, 0.0f, v, 0x100, mobPart->flip, -1, layer, mobPart->priority);
-    v[0].x = 477.0f;
-    v[0].y = 0.0f;
-    v[1].x = 480.0f;
-    v[1].y = 0.0f;
-    v[2].x = 477.0f;
-    v[2].y = 272.0f;
-    v[3].x = 480.0f;
-    v[3].y = 272.0f;
-    Gfx_DrawPoly(0.0f, 0.0f, v, 0x100, mobPart->flip, -1, layer, mobPart->priority);
-    v[0].x = 3.0f;
-    v[0].y = 269.0f;
-    v[1].x = 477.0f;
-    v[1].y = 269.0f;
-    v[2].x = 3.0f;
-    v[2].y = 272.0f;
-    v[3].x = 477.0f;
-    v[3].y = 272.0f;
-    Gfx_DrawPoly(0.0f, 0.0f, v, 0x100, mobPart->flip, -1, layer, mobPart->priority);
-    void *p = (void *)SkillIcon_Get();
-    if (p) {
-        SkillIcon_RequestFromFrame((SkillIcon *)p);
+    verts[0].x = 0.0f;
+    verts[0].y = 0.0f;
+    verts[1].x = 3.0f;
+    verts[1].y = 0.0f;
+    verts[2].x = 0.0f;
+    verts[2].y = 272.0f;
+    verts[3].x = 3.0f;
+    verts[3].y = 272.0f;
+    Gfx_DrawPoly(0.0f, 0.0f, verts, 0x100, mobPart->flip, -1, layer, mobPart->priority);
+    verts[0].x = 3.0f;
+    verts[0].y = 0.0f;
+    verts[1].x = 477.0f;
+    verts[1].y = 0.0f;
+    verts[2].x = 3.0f;
+    verts[2].y = 3.0f;
+    verts[3].x = 477.0f;
+    verts[3].y = 3.0f;
+    Gfx_DrawPoly(0.0f, 0.0f, verts, 0x100, mobPart->flip, -1, layer, mobPart->priority);
+    verts[0].x = 477.0f;
+    verts[0].y = 0.0f;
+    verts[1].x = 480.0f;
+    verts[1].y = 0.0f;
+    verts[2].x = 477.0f;
+    verts[2].y = 272.0f;
+    verts[3].x = 480.0f;
+    verts[3].y = 272.0f;
+    Gfx_DrawPoly(0.0f, 0.0f, verts, 0x100, mobPart->flip, -1, layer, mobPart->priority);
+    verts[0].x = 3.0f;
+    verts[0].y = 269.0f;
+    verts[1].x = 477.0f;
+    verts[1].y = 269.0f;
+    verts[2].x = 3.0f;
+    verts[2].y = 272.0f;
+    verts[3].x = 477.0f;
+    verts[3].y = 272.0f;
+    Gfx_DrawPoly(0.0f, 0.0f, verts, 0x100, mobPart->flip, -1, layer, mobPart->priority);
+    void *skillIcon = (void *)SkillIcon_Get();
+    if (skillIcon) {
+        SkillIcon_RequestFromFrame((SkillIcon *)skillIcon);
     }
     return 1;
 }

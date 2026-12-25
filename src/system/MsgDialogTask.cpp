@@ -52,10 +52,10 @@ typedef struct MsgParam {
     int f0[0xA7];
 } MsgParam;
 
-void MsgDialogTask_Request(MsgDialogTask *obj, MsgParam p)
+void MsgDialogTask_Request(MsgDialogTask *task, MsgParam params)
 {
-    if (obj->busy == 0 && obj->dialog.active == 0 && SystemDialog_IsBusy((SystemDialog *)g_SystemDialog) == 0) {
-        MsgDialogTask_Start(obj, p);
+    if (task->busy == 0 && task->dialog.active == 0 && SystemDialog_IsBusy((SystemDialog *)g_SystemDialog) == 0) {
+        MsgDialogTask_Start(task, params);
     }
 }
 
@@ -72,16 +72,16 @@ void MsgDialogTask_UpdateDialog(MsgDialogTask *msgDialogTask)
 
 void MsgDialogTask_End(MsgDialogTask *msgDialogTask)
 {
-    MsgDialogTask *new_var3;
-    int new_var2;
-    char (*new_var)[1];
-    unsigned char new_var4;
-    new_var3 = msgDialogTask;
-    new_var3->busy = 0;
-    new_var4 = 0x1;
-    new_var = (char (*)[1]) & g_Pad;
-    new_var2 = 0x0;
-    Pad_SetEnabled((PadRepeat *)new_var, new_var4, new_var2);
+    MsgDialogTask *task;
+    int arg;
+    char (*pad)[1];
+    unsigned char enable;
+    task = msgDialogTask;
+    task->busy = 0;
+    enable = 0x1;
+    pad = (char (*)[1]) & g_Pad;
+    arg = 0x0;
+    Pad_SetEnabled((PadRepeat *)pad, enable, arg);
 }
 
 int MsgDialogTask_ReturnFalse(void)

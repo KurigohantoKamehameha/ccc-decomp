@@ -34,12 +34,12 @@ void Model_SetUvAnim(Model *model, int *anim)
 
 void Model_SetColorAnim(Model *model, int anim)
 {
-    model->colorAnim = (void *)(anim);
+    model->colorAnim = (void *)anim;
 }
 
 void Model_SetMaterialAnim(Model *model, MaterialAnim *anim)
 {
-    model->materialAnim = (void *)(anim);
+    model->materialAnim = (void *)anim;
 }
 
 int Model_FindMaterialIndex(Model *model, const char *name)
@@ -571,29 +571,29 @@ void Model_ReleaseDrawLists(Model *model)
 {
     if (!(((int)model->materialBuffer) == 0)) {
         Mem_FreeHeap3(model->materialBuffer);
-        model->materialBuffer = (void *)(0);
+        model->materialBuffer = (void *)0;
     }
     if (!(((int)model->materials) == 0)) {
         Model_FreeMaterialTweens(model);
         Mem_FreeHeap3(model->materials);
-        model->materials = (void *)(0);
+        model->materials = (void *)0;
     }
     if (!(((int)model->bones) == 0)) {
         Mem_FreeHeap3(model->bones);
-        model->bones = (void *)(0);
+        model->bones = (void *)0;
     }
     if (!(((int)model->boneBuffer) == 0)) {
         Mem_FreeHeap3(model->boneBuffer);
-        model->boneBuffer = (void *)(0);
+        model->boneBuffer = (void *)0;
     }
     if (!(((int)model->partBuffer) == 0)) {
         Mem_FreeHeap3(model->partBuffer);
-        model->partBuffer = (void *)(0);
+        model->partBuffer = (void *)0;
     }
     if (!(((int)model->parts) == 0)) {
         Model_FreeBoneTweens(model);
         Mem_FreeHeap3(model->parts);
-        model->parts = (void *)(0);
+        model->parts = (void *)0;
     }
     model->flags = (model->flags & -33);
 }
@@ -829,8 +829,8 @@ union Bits {
     PUTF(p, op, m.m[1][0])                                                                                             \
     PUTF(p, op, m.m[1][1])                                                                                             \
     PUTF(p, op, m.m[1][2])                                                                                             \
-    PUTF(p, op, m.m[2][0]) PUTF(p, op, m.m[2][1]) PUTF(p, op, m.m[2][2]) PUTF(p, op, m.m[3][0]) PUTF(p, op, m.m[3][1]) \
-        PUTF(p, op, m.m[3][2])
+    PUTF(p, op, m.m[2][0])                                                                                             \
+    PUTF(p, op, m.m[2][1]) PUTF(p, op, m.m[2][2]) PUTF(p, op, m.m[3][0]) PUTF(p, op, m.m[3][1]) PUTF(p, op, m.m[3][2])
 #define PUTADR(p, op, a)                                                                                               \
     {                                                                                                                  \
         *p++ = ((u32)(a) >> 24 & 0xF) << 16 | 0x10000000;                                                              \
@@ -870,7 +870,7 @@ int Model_BuildDrawLists(Model *model)
         cmd = ((u32 *)model->materialBuffer);
         for (i = 0; i < ((ModelData *)model->data)->materialCount; i++) {
             ((ModelMaterialCmds *)model->materials)[i].commands = cmd;
-            ((ModelMaterialCmds *)model->materials)[i].tween = (MaterialTween *)(0);
+            ((ModelMaterialCmds *)model->materials)[i].tween = (MaterialTween *)0;
             ((ModelMaterialCmds *)model->materials)[i].flags =
                 (((ModelData *)model->data)->materials[i].flags & 0x100) ? 2 : 0;
             if (((int)model->flags) & 0x100)
@@ -970,7 +970,7 @@ int Model_BuildDrawLists(Model *model)
         ModelMesh *part = &((ModelData *)model->data)->meshes[i];
         ((ModelPartCmds *)model->parts)[i].commands = cmd;
         ((ModelPartCmds *)model->parts)[i].flags = 0;
-        ((ModelPartCmds *)model->parts)[i].tweens = (BoneTweens *)(0);
+        ((ModelPartCmds *)model->parts)[i].tweens = (BoneTweens *)0;
         PUTADR(cmd, 8, ((ModelPartCmds *)model->parts)[i].commands + 2)
         if (!(((int)model->flags) & 0x18))
             CALL(cmd, ((ModelBoneCmds *)model->bones)[i + pack->numSets].commands)

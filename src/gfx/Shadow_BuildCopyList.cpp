@@ -14,26 +14,26 @@ void *Shadow_BuildCopyList(int arg0)
 {
     unsigned int edram = (unsigned int)sceGeEdramGetAddr();
     unsigned int size = 0xA8;
-    unsigned int *buf = (unsigned int *)Mem_NewArray(size);
-    unsigned int *p = buf;
-    TexColorVertex *vtx = (TexColorVertex *)((char *)buf + 0x48);
-    *p++ = 0xD2000001;
-    p = Shadow_WriteAddress(p, 0x9D, 0x9C, 0x40, 0xD4000);
-    *p++ = 0x1D000000;
-    *p++ = 0xC6000101;
-    *p++ = 0xC9010000;
-    *p++ = 0xC2000000;
-    *p++ = 0xC3000001;
-    *p++ = 0xCB000000;
-    *p++ = 0x1E000001;
-    int w = ilog2(0x80);
-    int h = ilog2(0x40);
-    p = Shadow_WriteAddress(p, 0xA8, 0xA0, 0x80, edram + 0xCC000);
-    *p++ = 0xB8000000 | (h << 8) | w;
-    *p++ = 0x1280019F;
-    p = Shadow_WriteAddress(p, 0x10, 1, 0, (unsigned int)vtx);
-    *p++ = 0x04040004;
-    *p++ = 0x0B000000;
+    unsigned int *cmdBuf = (unsigned int *)Mem_NewArray(size);
+    unsigned int *cursor = cmdBuf;
+    TexColorVertex *vtx = (TexColorVertex *)((char *)cmdBuf + 0x48);
+    *cursor++ = 0xD2000001;
+    cursor = Shadow_WriteAddress(cursor, 0x9D, 0x9C, 0x40, 0xD4000);
+    *cursor++ = 0x1D000000;
+    *cursor++ = 0xC6000101;
+    *cursor++ = 0xC9010000;
+    *cursor++ = 0xC2000000;
+    *cursor++ = 0xC3000001;
+    *cursor++ = 0xCB000000;
+    *cursor++ = 0x1E000001;
+    int logWidth = ilog2(0x80);
+    int logHeight = ilog2(0x40);
+    cursor = Shadow_WriteAddress(cursor, 0xA8, 0xA0, 0x80, edram + 0xCC000);
+    *cursor++ = 0xB8000000 | (logHeight << 8) | logWidth;
+    *cursor++ = 0x1280019F;
+    cursor = Shadow_WriteAddress(cursor, 0x10, 1, 0, (unsigned int)vtx);
+    *cursor++ = 0x04040004;
+    *cursor++ = 0x0B000000;
     vtx[0].x = 0.0f;
     vtx[0].y = 0.0f;
     vtx[0].z = 0.0f;
@@ -57,7 +57,7 @@ void *Shadow_BuildCopyList(int arg0)
     vtx[2].v = 64.0f;
     vtx[3].u = 128.0f;
     vtx[3].v = 64.0f;
-    sceKernelDcacheWritebackRange(buf, size);
-    return buf;
+    sceKernelDcacheWritebackRange(cmdBuf, size);
+    return cmdBuf;
 }
 }

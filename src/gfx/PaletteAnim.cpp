@@ -39,9 +39,9 @@ void PaletteAnim_SetTexture(PaletteAnim *paletteAnim, Texture *texture)
     paletteAnim->originalPalette = ((Palette *)texture->palette)->colors;
     if (((Palette *)texture->palette)) {
         Palette *palette = ((Palette *)texture->palette);
-        unsigned short n = palette->count;
+        unsigned short count = palette->count;
         if (palette->format >= 3 && palette->format < 4)
-            memcpy(paletteAnim, palette->colors, n << 2);
+            memcpy(paletteAnim, palette->colors, count << 2);
     }
 }
 
@@ -91,14 +91,14 @@ void PaletteAnim_Restore(PaletteAnim *paletteAnim)
         ((Y *)paletteAnim->texture)->link->link = ((Y *)paletteAnim->savedClut);
 }
 
-void PaletteAnim_SetParams(
-    PaletteAnim *paletteAnim, unsigned char r, unsigned char g, unsigned char b, unsigned char a, float x)
+void PaletteAnim_SetParams(PaletteAnim *paletteAnim, unsigned char row, unsigned char start, unsigned char backwards,
+    unsigned char count, float speed)
 {
-    paletteAnim->row = r;
-    paletteAnim->start = g;
-    paletteAnim->backwards = b;
-    paletteAnim->count = a;
-    paletteAnim->speed = x;
+    paletteAnim->row = row;
+    paletteAnim->start = start;
+    paletteAnim->backwards = backwards;
+    paletteAnim->count = count;
+    paletteAnim->speed = speed;
 }
 
 void PaletteAnim_Clear(PaletteAnim *paletteAnim)

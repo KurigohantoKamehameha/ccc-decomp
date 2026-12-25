@@ -31,7 +31,7 @@ AreaShape *AreaShape_New(void *shape)
 void AreaShape_Add(DesignMarker *designMarker)
 {
     int r0 = (int)AreaShape_New(designMarker);
-    DList_InsertBefore((DListNode *)(&g_AreaShapeList), (DListNode *)(r0 + 16));
+    DList_InsertBefore((DListNode *)&g_AreaShapeList, (DListNode *)(r0 + 16));
 }
 
 void AreaShape_DeleteAll(void)

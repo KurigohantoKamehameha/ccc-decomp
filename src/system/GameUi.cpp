@@ -2,19 +2,19 @@
 #include "game/dialog_box_funcs.h"
 #include "game/name_plate_funcs.h"
 
-void GameUi_SetNamePlateLayer(int a)
+void GameUi_SetNamePlateLayer(int layer)
 {
-    NamePlate_SetLayer(a);
+    NamePlate_SetLayer(layer);
 }
 
-void GameUi_SetDialogTextLayer(int a)
+void GameUi_SetDialogTextLayer(int layer)
 {
-    DialogBox_SetTextLayer(a);
+    DialogBox_SetTextLayer(layer);
 }
 
-void GameUi_SetDialogFrameLayer(int a)
+void GameUi_SetDialogFrameLayer(int layer)
 {
-    DialogBox_SetFrameLayer(a);
+    DialogBox_SetFrameLayer(layer);
 }
 
 int GameUi_GetNamePlateLayer(void)

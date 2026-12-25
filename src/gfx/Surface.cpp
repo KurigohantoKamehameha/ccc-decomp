@@ -24,11 +24,11 @@ Surface *Surface_Ctor(Surface *surface)
     return surface;
 }
 
-void Surface_Dtor(Surface *surface, int f)
+void Surface_Dtor(Surface *surface, int flag)
 {
     if (surface) {
         surface->vtable = Surface_vtable;
-        if (f & 1)
+        if (flag & 1)
             Mem_Free(surface);
     }
 }

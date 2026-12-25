@@ -42,12 +42,12 @@ struct S1 {
     int data;
 };
 
-void *ListLink_Init(void *p0Arg)
+void *ListLink_Init(void *linkArg)
 {
-    S1 *p0 = (S1 *)p0Arg;
-    ListLink_Ctor((ListLink *)p0Arg);
-    p0->data = 0;
-    return p0;
+    S1 *link = (S1 *)linkArg;
+    ListLink_Ctor((ListLink *)linkArg);
+    link->data = 0;
+    return link;
 }
 
 struct S {
@@ -55,8 +55,8 @@ struct S {
     int v;
 };
 
-int ListLink_GetNext(void *sArg)
+int ListLink_GetNext(void *linkArg)
 {
-    S *s = (S *)sArg;
-    return s->v;
+    S *link = (S *)linkArg;
+    return link->v;
 }

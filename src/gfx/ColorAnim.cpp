@@ -77,20 +77,20 @@ typedef struct Anim {
 void *ColorAnim_FindKeys(ColorAnim *colorAnim, int id, void *prev, void *next, float t)
 {
     Anim *anim = (Anim *)colorAnim->data;
-    ColorAnimTrack *tr = 0;
+    ColorAnimTrack *track = 0;
     float rate = anim->rate;
     Key *key;
     int i;
     for (i = 0; i < anim->n; i++) {
         if (anim->tracks[i].id == id) {
-            tr = &anim->tracks[i];
+            track = &anim->tracks[i];
             break;
         }
     }
-    if (tr == 0)
+    if (track == 0)
         return 0;
-    key = tr->keys;
-    for (i = 0; i < tr->n; i++, key++) {
+    key = track->keys;
+    for (i = 0; i < track->n; i++, key++) {
         if (!(rate * key->t < t)) {
             if (i != 0) {
                 *((Key **)prev) = key - 1;
@@ -99,10 +99,10 @@ void *ColorAnim_FindKeys(ColorAnim *colorAnim, int id, void *prev, void *next, f
                 *((Key **)next) = key;
                 *((Key **)prev) = key;
             }
-            return tr;
+            return track;
         }
     }
-    return tr;
+    return track;
 }
 
 typedef struct Ent {
@@ -115,16 +115,16 @@ void ColorAnim_Relocate(ColorAnim *colorAnim)
     if (!(((AnimTiming *)colorAnim->data)->flags & 1)) {
         Ent *entry;
         int i;
-        int p = 0;
+        int tracks = 0;
         if (((AnimTiming *)colorAnim->data)->tracks)
-            p = (int)((AnimTiming *)colorAnim->data)->tracks + (int)&((AnimTiming *)colorAnim->data)->tracks;
-        ((AnimTiming *)colorAnim->data)->tracks = (void *)p;
+            tracks = (int)((AnimTiming *)colorAnim->data)->tracks + (int)&((AnimTiming *)colorAnim->data)->tracks;
+        ((AnimTiming *)colorAnim->data)->tracks = (void *)tracks;
         entry = (Ent *)((AnimTiming *)colorAnim->data)->tracks;
         for (i = 0; i < ((AnimTiming *)colorAnim->data)->trackCount; i++) {
-            int q = 0;
+            int keys = 0;
             if (entry[i].off)
-                q = entry[i].off + (int)&entry[i].off;
-            entry[i].off = q;
+                keys = entry[i].off + (int)&entry[i].off;
+            entry[i].off = keys;
         }
         ((AnimTiming *)colorAnim->data)->flags |= 1;
     }
@@ -135,25 +135,25 @@ static inline float Clamp(float x)
     return x > 1.0f ? 1.0f : x < 0.0f ? 0.0f : x;
 }
 
-void ColorAnim_Init(ColorKeyAnim *colorKeyAnim, void *t)
+void ColorAnim_Init(ColorKeyAnim *colorKeyAnim, void *keys)
 {
     float r, g, b, a;
     ColorKey *key;
     KeyAnim_Clear((KeyAnim *)colorKeyAnim);
-    r = ColorKeys_GetRandomR((char *)t);
-    g = ColorKeys_GetRandomG(t);
-    b = ColorKeys_GetRandomB((char *)t);
-    a = ColorKeys_GetRandomA(t);
+    r = ColorKeys_GetRandomR((char *)keys);
+    g = ColorKeys_GetRandomG(keys);
+    b = ColorKeys_GetRandomB((char *)keys);
+    a = ColorKeys_GetRandomA(keys);
     r = Clamp(r);
     g = Clamp(g);
     b = Clamp(b);
     a = Clamp(a);
-    if (t) {
-        key = (ColorKey *)KeyAnim_GetKey((int)t, 0x10, 0);
-        if (ColorKeys_GetRandomR((char *)t) != 0.0f || ColorKeys_GetRandomG(t) != 0.0f ||
-            ColorKeys_GetRandomB((char *)t) != 0.0f || ColorKeys_GetRandomA(t) != 0.0f) {
-            if (ColorKeys_GetRandomR((char *)t) != 0.0f && ColorKeys_GetRandomG(t) < 0.0f &&
-                ColorKeys_GetRandomB((char *)t) < 0.0f) {
+    if (keys) {
+        key = (ColorKey *)KeyAnim_GetKey((int)keys, 0x10, 0);
+        if (ColorKeys_GetRandomR((char *)keys) != 0.0f || ColorKeys_GetRandomG(keys) != 0.0f ||
+            ColorKeys_GetRandomB((char *)keys) != 0.0f || ColorKeys_GetRandomA(keys) != 0.0f) {
+            if (ColorKeys_GetRandomR((char *)keys) != 0.0f && ColorKeys_GetRandomG(keys) < 0.0f &&
+                ColorKeys_GetRandomB((char *)keys) < 0.0f) {
                 colorKeyAnim->r = colorKeyAnim->g = colorKeyAnim->b = 1.0f - Random_FloatHalf() * r;
             } else {
                 colorKeyAnim->r = 1.0f - Random_FloatHalf() * r;
@@ -169,7 +169,7 @@ void ColorAnim_Init(ColorKeyAnim *colorKeyAnim, void *t)
         colorKeyAnim->green = key->g;
         colorKeyAnim->blue = key->b;
         colorKeyAnim->alpha = key->a;
-        KeyAnim_CheckKeys((KeyAnim *)colorKeyAnim, (int)t, 0x10);
+        KeyAnim_CheckKeys((KeyAnim *)colorKeyAnim, (int)keys, 0x10);
     }
 }
 
@@ -196,25 +196,25 @@ static inline void SetColor(Obj *object, float r, float g, float b, float a)
     object->a = ToByte(a);
 }
 
-void ColorAnim_Update(void *s, int frame)
+void ColorAnim_Update(void *anim, int frame)
 {
-    ColorKey *key = (ColorKey *)KeyAnim_Advance((KeyAnim *)((Obj *)s), (void *)frame, 0x10, g_ParticleStep);
-    float t;
+    ColorKey *key = (ColorKey *)KeyAnim_Advance((KeyAnim *)((Obj *)anim), (void *)frame, 0x10, g_ParticleStep);
+    float ratio;
     unsigned char r, g, b, a;
     if (!key)
         return;
-    t = KeyAnim_GetRatio((KeyAnim *)((Obj *)s), (void *)frame, 0x10);
-    if (t == 0.0f)
+    ratio = KeyAnim_GetRatio((KeyAnim *)((Obj *)anim), (void *)frame, 0x10);
+    if (ratio == 0.0f)
         return;
-    ((Obj *)s)->r = (int)Lerp(key[0].r, key[1].r, t);
-    ((Obj *)s)->g = (int)Lerp(key[0].g, key[1].g, t);
-    ((Obj *)s)->b = (int)Lerp(key[0].b, key[1].b, t);
-    ((Obj *)s)->a = (int)Lerp(key[0].a, key[1].a, t);
-    r = ((Obj *)s)->r;
-    g = ((Obj *)s)->g;
-    b = ((Obj *)s)->b;
-    a = ((Obj *)s)->a;
-    SetColor((Obj *)s, r, g, b, a);
+    ((Obj *)anim)->r = (int)Lerp(key[0].r, key[1].r, ratio);
+    ((Obj *)anim)->g = (int)Lerp(key[0].g, key[1].g, ratio);
+    ((Obj *)anim)->b = (int)Lerp(key[0].b, key[1].b, ratio);
+    ((Obj *)anim)->a = (int)Lerp(key[0].a, key[1].a, ratio);
+    r = ((Obj *)anim)->r;
+    g = ((Obj *)anim)->g;
+    b = ((Obj *)anim)->b;
+    a = ((Obj *)anim)->a;
+    SetColor((Obj *)anim, r, g, b, a);
 }
 
 struct Vec4View : Vec4 {
@@ -223,27 +223,27 @@ struct Vec4View : Vec4 {
 
 extern Rgba D_08AEFEE0;
 
-Rgba ColorAnim_GetColor(void *m, Vec4View *t)
+Rgba ColorAnim_GetColor(void *anim, Vec4View *scale)
 {
-    Vec4View c;
-    if (t) {
-        c[0] = ((unsigned char *)m)[0x20] * ((float *)m)[4] * (*t)[0];
-        c[1] = ((unsigned char *)m)[0x21] * ((float *)m)[5] * (*t)[1];
-        c[2] = ((unsigned char *)m)[0x22] * ((float *)m)[6] * (*t)[2];
-        c[3] = ((unsigned char *)m)[0x23] * ((float *)m)[7] * (*t)[3];
+    Vec4View color;
+    if (scale) {
+        color[0] = ((unsigned char *)anim)[0x20] * ((float *)anim)[4] * (*scale)[0];
+        color[1] = ((unsigned char *)anim)[0x21] * ((float *)anim)[5] * (*scale)[1];
+        color[2] = ((unsigned char *)anim)[0x22] * ((float *)anim)[6] * (*scale)[2];
+        color[3] = ((unsigned char *)anim)[0x23] * ((float *)anim)[7] * (*scale)[3];
     } else {
-        c[0] = ((unsigned char *)m)[0x20] * ((float *)m)[4];
-        c[1] = ((unsigned char *)m)[0x21] * ((float *)m)[5];
-        c[2] = ((unsigned char *)m)[0x22] * ((float *)m)[6];
-        c[3] = ((unsigned char *)m)[0x23] * ((float *)m)[7];
+        color[0] = ((unsigned char *)anim)[0x20] * ((float *)anim)[4];
+        color[1] = ((unsigned char *)anim)[0x21] * ((float *)anim)[5];
+        color[2] = ((unsigned char *)anim)[0x22] * ((float *)anim)[6];
+        color[3] = ((unsigned char *)anim)[0x23] * ((float *)anim)[7];
     }
-    c[0] = c[0] >= 0.0f ? (c[0] <= 255.0f ? c[0] : 255.0f) : 0.0f;
-    c[1] = c[1] >= 0.0f ? (c[1] <= 255.0f ? c[1] : 255.0f) : 0.0f;
-    c[2] = c[2] >= 0.0f ? (c[2] <= 255.0f ? c[2] : 255.0f) : 0.0f;
-    c[3] = c[3] >= 0.0f ? (c[3] <= 255.0f ? c[3] : 255.0f) : 0.0f;
-    D_08AEFEE0.r = (int)c[0];
-    D_08AEFEE0.g = (int)c[1];
-    D_08AEFEE0.b = (int)c[2];
-    D_08AEFEE0.a = (int)c[3];
+    color[0] = color[0] >= 0.0f ? (color[0] <= 255.0f ? color[0] : 255.0f) : 0.0f;
+    color[1] = color[1] >= 0.0f ? (color[1] <= 255.0f ? color[1] : 255.0f) : 0.0f;
+    color[2] = color[2] >= 0.0f ? (color[2] <= 255.0f ? color[2] : 255.0f) : 0.0f;
+    color[3] = color[3] >= 0.0f ? (color[3] <= 255.0f ? color[3] : 255.0f) : 0.0f;
+    D_08AEFEE0.r = (int)color[0];
+    D_08AEFEE0.g = (int)color[1];
+    D_08AEFEE0.b = (int)color[2];
+    D_08AEFEE0.a = (int)color[3];
     return D_08AEFEE0;
 }

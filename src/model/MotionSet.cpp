@@ -43,7 +43,7 @@ void MotionSet_SetPak(MotionSet *motionSet, int i, int pak)
 
 void MotionSet_SetUvAnims(MotionSet *motionSet, int uvAnims)
 {
-    motionSet->uvAnims = (void *)(uvAnims);
+    motionSet->uvAnims = (void *)uvAnims;
 }
 
 struct Group {

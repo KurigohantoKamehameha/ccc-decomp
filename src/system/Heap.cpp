@@ -2,52 +2,52 @@
 #include "game/heap_funcs.h"
 #include "game/heap_globals.h"
 
-void *Heap_Get(int i)
+void *Heap_Get(int index)
 {
-    void *h = 0;
-    if (i == 0)
-        h = g_HeapSound;
-    if (i == 1)
-        h = g_HeapNewWork;
-    if (i == 2)
-        h = g_HeapSystem;
-    if (i == 3)
-        h = g_HeapGame;
-    if (i == 4)
-        h = g_HeapMaster;
-    if (i == 5)
-        h = g_HeapServant;
-    if (i == 6)
-        h = g_HeapCri;
-    return h;
+    void *heap = 0;
+    if (index == 0)
+        heap = g_HeapSound;
+    if (index == 1)
+        heap = g_HeapNewWork;
+    if (index == 2)
+        heap = g_HeapSystem;
+    if (index == 3)
+        heap = g_HeapGame;
+    if (index == 4)
+        heap = g_HeapMaster;
+    if (index == 5)
+        heap = g_HeapServant;
+    if (index == 6)
+        heap = g_HeapCri;
+    return heap;
 }
 
-void Heap_Create(int a, int b, int c)
+void Heap_Create(int heap, int name, int size)
 {
-    BlockHeap_Create((BlockHeap *)a, c, 0);
+    BlockHeap_Create((BlockHeap *)heap, size, 0);
 }
 
-void Heap_InitBlock(int a, int b, int c, int d, int arg4)
+void Heap_InitBlock(int block, int heap, int name, int size, int arg4)
 {
-    BlockHeap_Init((BlockHeap *)b, (BlockHeapBlock *)a, d, 1);
+    BlockHeap_Init((BlockHeap *)heap, (BlockHeapBlock *)block, size, 1);
 }
 
-void *Heap_NewOrFail(void *h, unsigned int size, int x, int align, const char *file, int line)
+void *Heap_NewOrFail(void *heap, unsigned int size, int x, int align, const char *file, int line)
 {
-    return BlockHeap_NewFront((BlockHeap *)h, size, align, file, line);
+    return BlockHeap_NewFront((BlockHeap *)heap, size, align, file, line);
 }
 
-void *Heap_NewTaggedOrFail(void *h, unsigned int size, int x, int align, const char *file, int line)
+void *Heap_NewTaggedOrFail(void *heap, unsigned int size, int x, int align, const char *file, int line)
 {
-    return BlockHeap_NewBack((BlockHeap *)h, size, align, file, line);
+    return BlockHeap_NewBack((BlockHeap *)heap, size, align, file, line);
 }
 
-void Heap_FreeOrFail(void *h, void *p)
+void Heap_FreeOrFail(void *heap, void *ptr)
 {
-    BlockHeap_Free(h, p);
+    BlockHeap_Free(heap, ptr);
 }
 
-int Heap_GetFreeSize(void *h)
+int Heap_GetFreeSize(void *heap)
 {
-    return BlockHeap_GetFreeSize((BlockHeap *)h);
+    return BlockHeap_GetFreeSize((BlockHeap *)heap);
 }

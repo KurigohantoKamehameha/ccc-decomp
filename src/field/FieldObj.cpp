@@ -1402,7 +1402,7 @@ void FieldObj_IsBarrier(FieldObj *fieldObj)
 
 void FieldObj_DestroyScripts(void)
 {
-    __vec_delete((&g_FieldObjScripts), 0x20, 0xE0, (&Script_Dtor), 0, 0);
+    __vec_delete(&g_FieldObjScripts, 0x20, 0xE0, &Script_Dtor, 0, 0);
 }
 
 struct Mat {
@@ -1467,8 +1467,8 @@ void FieldObj_CollideActor(Actor *actor)
                     from.z = actor->pos.z;
                     Set(to, actor->pos.x, actor->pos.y - 100.0f, actor->pos.z);
                     actor->onGround =
-                        (int)CollisionData_RayCast((CollisionMesh *)fieldObj->collisionData, (Vec3WA *)(&from),
-                            (Vec3WA *)(&to), 1, 1, &hit, (Vec3WA *)(&actor->groundNormal), &actor->groundAttr, 0);
+                        (int)CollisionData_RayCast((CollisionMesh *)fieldObj->collisionData, (Vec3WA *)&from,
+                            (Vec3WA *)&to, 1, 1, &hit, (Vec3WA *)&actor->groundNormal, &actor->groundAttr, 0);
                     if (actor->onGround)
                         actor->pos.y = hit.y;
                 }

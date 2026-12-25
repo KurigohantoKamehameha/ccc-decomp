@@ -2,8 +2,8 @@
 #include "game/size_funcs.h"
 
 extern "C" {
-int Size_Align16OrFail(int a)
+int Size_Align16OrFail(int size)
 {
-    return (int)BlockHeap_GetBlockSize((char *)a, 0x10);
+    return (int)BlockHeap_GetBlockSize((char *)size, 0x10);
 }
 }

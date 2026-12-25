@@ -20,43 +20,43 @@ typedef struct Track {
 
 extern Track *ColorAnim_FindKeys(ColorAnim *, int, Key **, Key **);
 
-void ColorAnim_WriteColor(ColorAnim *colorAnim, int a1, unsigned int *dst, float time)
+void ColorAnim_WriteColor(ColorAnim *colorAnim, int id, unsigned int *dst, float time)
 {
     float rgba[4];
     Key *k0;
     Key *k1;
     float step;
-    Track *tr;
-    float t;
-    float z = 0.0f;
+    Track *track;
+    float ratio;
+    float zero = 0.0f;
     step = ((AnimTiming *)colorAnim->data)->frameTime;
-    rgba[0] = z;
-    rgba[1] = z;
-    rgba[2] = z;
-    rgba[3] = z;
+    rgba[0] = zero;
+    rgba[1] = zero;
+    rgba[2] = zero;
+    rgba[3] = zero;
     k0 = 0;
     k1 = 0;
-    tr = ColorAnim_FindKeys(colorAnim, a1, &k0, &k1);
-    if (!tr || !k0 || !k1) {
+    track = ColorAnim_FindKeys(colorAnim, id, &k0, &k1);
+    if (!track || !k0 || !k1) {
         return;
     }
-    t = Vfpu_Fabsf((float)k1->frame * step - time - step);
-    if (t != 0.0f) {
-        t /= step;
+    ratio = Vfpu_Fabsf((float)k1->frame * step - time - step);
+    if (ratio != 0.0f) {
+        ratio /= step;
     }
-    if (tr->hasColor) {
+    if (track->hasColor) {
         if (k0->r != k1->r) {
-            Math_Lerp(&rgba[1], k0->r, k1->r, t);
+            Math_Lerp(&rgba[1], k0->r, k1->r, ratio);
         } else {
             rgba[1] = k0->r;
         }
         if (k0->g != k1->g) {
-            Math_Lerp(&rgba[2], k0->g, k1->g, t);
+            Math_Lerp(&rgba[2], k0->g, k1->g, ratio);
         } else {
             rgba[2] = k0->g;
         }
         if (k0->b != k1->b) {
-            Math_Lerp(&rgba[3], k0->b, k1->b, t);
+            Math_Lerp(&rgba[3], k0->b, k1->b, ratio);
         } else {
             rgba[3] = k0->b;
         }
@@ -65,9 +65,9 @@ void ColorAnim_WriteColor(ColorAnim *colorAnim, int a1, unsigned int *dst, float
         rgba[2] = (float)((*dst & 0xFF00U) >> 8) / 255.0f;
         rgba[3] = (float)((*dst & 0xFF0000U) >> 16) / 255.0f;
     }
-    if (tr->hasAlpha) {
+    if (track->hasAlpha) {
         if (k0->a != k1->a) {
-            Math_Lerp(&rgba[0], k0->a, k1->a, t);
+            Math_Lerp(&rgba[0], k0->a, k1->a, ratio);
         } else {
             rgba[0] = k0->a;
         }

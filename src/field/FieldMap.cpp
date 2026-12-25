@@ -160,7 +160,7 @@ void FieldMap_DeleteModels(FieldMap *map)
     if ((*(int *)&map->models) == 0) {
         return;
     }
-    __vec_delete((*(int *)&map->models), -1, 0x6C0, (&FieldModelSlot_Dtor), 1, 0);
+    __vec_delete((*(int *)&map->models), -1, 0x6C0, &FieldModelSlot_Dtor, 1, 0);
     (*(int *)&map->models) = 0;
 }
 

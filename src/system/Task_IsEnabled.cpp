@@ -13,9 +13,9 @@ struct Task {
 
 unsigned char Task_IsEnabled(Task *task)
 {
-    unsigned char r = 0;
+    unsigned char result = 0;
     int i;
     for (i = 0; i < 2; i++)
-        r = r || task->e[i].b;
-    return r;
+        result = result || task->e[i].b;
+    return result;
 }

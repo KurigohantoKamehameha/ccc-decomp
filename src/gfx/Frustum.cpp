@@ -2,91 +2,91 @@
 #include "game/geom_funcs.h"
 #include "game/vec.h"
 
-Vec3WA *Frustum_GetFace(Vec3WA *d, Vec3WA *s, int k)
+Vec3WA *Frustum_GetFace(Vec3WA *out, Vec3WA *corners, int face)
 {
-    switch (k) {
+    switch (face) {
     case 0:
-        d[0] = s[0];
-        d[1] = s[2];
-        d[2] = s[3];
-        d[3] = s[1];
+        out[0] = corners[0];
+        out[1] = corners[2];
+        out[2] = corners[3];
+        out[3] = corners[1];
         break;
     case 1:
-        d[0] = s[4];
-        d[1] = s[5];
-        d[2] = s[7];
-        d[3] = s[6];
+        out[0] = corners[4];
+        out[1] = corners[5];
+        out[2] = corners[7];
+        out[3] = corners[6];
         break;
     case 2:
-        d[0] = s[0];
-        d[1] = s[4];
-        d[2] = s[6];
-        d[3] = s[2];
+        out[0] = corners[0];
+        out[1] = corners[4];
+        out[2] = corners[6];
+        out[3] = corners[2];
         break;
     case 3:
-        d[0] = s[1];
-        d[1] = s[3];
-        d[2] = s[7];
-        d[3] = s[5];
+        out[0] = corners[1];
+        out[1] = corners[3];
+        out[2] = corners[7];
+        out[3] = corners[5];
         break;
     case 4:
-        d[0] = s[2];
-        d[1] = s[6];
-        d[2] = s[7];
-        d[3] = s[3];
+        out[0] = corners[2];
+        out[1] = corners[6];
+        out[2] = corners[7];
+        out[3] = corners[3];
         break;
     case 5:
-        d[0] = s[0];
-        d[1] = s[1];
-        d[2] = s[5];
-        d[3] = s[4];
+        out[0] = corners[0];
+        out[1] = corners[1];
+        out[2] = corners[5];
+        out[3] = corners[4];
         break;
     }
-    return d;
+    return out;
 }
 
 struct Plane {
     float a, b, c, d;
 };
 
-int Frustum_TestSphere(Vec3 *a0, Plane *a1, void *a2, int a3, float f0)
+int Frustum_TestSphere(Vec3 *center, Plane *planes, void *corners, int positive, float radius)
 {
     float dists[6];
     struct Vec4A normal;
     struct Vec4A verts[4];
     struct Vec4A hit;
-    int i, cnt;
-    cnt = 0;
-    if (a3) {
+    int i, count;
+    count = 0;
+    if (positive) {
         for (i = 0; i < 6; i++) {
-            dists[i] = a1[i].a * a0->x + a1[i].b * a0->y + a1[i].c * a0->z + a1[i].d;
+            dists[i] = planes[i].a * center->x + planes[i].b * center->y + planes[i].c * center->z + planes[i].d;
             if (dists[i] >= 0.0f) {
-                cnt++;
+                count++;
             }
         }
     } else {
         for (i = 0; i < 6; i++) {
-            dists[i] = a1[i].a * a0->x + a1[i].b * a0->y + a1[i].c * a0->z + a1[i].d;
+            dists[i] = planes[i].a * center->x + planes[i].b * center->y + planes[i].c * center->z + planes[i].d;
             if (dists[i] <= 0.0f) {
-                cnt++;
+                count++;
             }
         }
     }
-    if (cnt == 6) {
+    if (count == 6) {
         for (i = 0; i < 6; i++) {
-            if (dists[i] < f0) {
+            if (dists[i] < radius) {
                 return 2;
             }
         }
         return 1;
     }
     for (i = 0; i < 6; i++) {
-        normal.x = a1[i].a;
-        normal.y = a1[i].b;
-        normal.z = a1[i].c;
-        Frustum_GetFace((Vec3WA *)verts, (Vec3WA *)a2, i);
+        normal.x = planes[i].a;
+        normal.y = planes[i].b;
+        normal.z = planes[i].c;
+        Frustum_GetFace((Vec3WA *)verts, (Vec3WA *)corners, i);
         if (Geom_SphereVsFrustumFace(
-                (Vec3Copy *)&hit, (const Vec3WA *)a0, (const Vec3WA *)verts, (Vec3WA *)&normal, f0, 4)) {
+                (Vec3Copy *)&hit, (const Vec3WA *)center, (const Vec3WA *)verts, (Vec3WA *)&normal, radius, 4)) {
             return 3;
         }
     }

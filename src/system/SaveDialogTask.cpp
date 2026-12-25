@@ -15,14 +15,14 @@ extern int D_08A29AB0;
 void Pad_SetEnabled(void *, int, int);
 }
 
-void *SaveDialogTask_Ctor(void *arg0)
+void *SaveDialogTask_Ctor(void *task)
 {
-    Task_Ctor((Task *)arg0, 0);
-    (*(int **)((char *)arg0 + 0x44)) = (int *)&SaveDialogTask_vtable;
-    SaveDialog_Ctor((SaveDialog *)(void *)((signed char *)arg0 + 0x48));
-    (*(signed char *)((char *)arg0 + 0x690)) = 0;
-    (*(int *)((char *)arg0 + 0x68C)) = -1;
-    return arg0;
+    Task_Ctor((Task *)task, 0);
+    (*(int **)((char *)task + 0x44)) = (int *)&SaveDialogTask_vtable;
+    SaveDialog_Ctor((SaveDialog *)(void *)((signed char *)task + 0x48));
+    (*(signed char *)((char *)task + 0x690)) = 0;
+    (*(int *)((char *)task + 0x68C)) = -1;
+    return task;
 }
 
 void SaveDialogTask_Dtor(SaveDialogTask *saveDialogTask, int flag)
@@ -36,25 +36,25 @@ void SaveDialogTask_Dtor(SaveDialogTask *saveDialogTask, int flag)
     }
 }
 
-void SaveDialogTask_Update(void *arg0)
+void SaveDialogTask_Update(void *task)
 {
-    void *temp_s1;
-    if ((*((unsigned char *)(((signed char *)arg0) + 0x690))) != 0) {
-        temp_s1 = (void *)(((signed char *)arg0) + 0x48);
-        SaveDialog_Finish((SaveDialog *)temp_s1);
-        if ((*((unsigned char *)(((signed char *)arg0) + 0x50))) == 0) {
-            SaveDialogTask_End(arg0);
-            if ((SaveDialog_GetResult((SaveDialog *)temp_s1, 1) == 2) &&
-                ((*((int *)(((signed char *)arg0) + 0x620))) == 1)) {
-                SaveDialogTask_Request((SaveDialogTask *)arg0, *((int *)(((signed char *)arg0) + 0x68C)));
+    void *dialog;
+    if ((*((unsigned char *)(((signed char *)task) + 0x690))) != 0) {
+        dialog = (void *)(((signed char *)task) + 0x48);
+        SaveDialog_Finish((SaveDialog *)dialog);
+        if ((*((unsigned char *)(((signed char *)task) + 0x50))) == 0) {
+            SaveDialogTask_End(task);
+            if ((SaveDialog_GetResult((SaveDialog *)dialog, 1) == 2) &&
+                ((*((int *)(((signed char *)task) + 0x620))) == 1)) {
+                SaveDialogTask_Request((SaveDialogTask *)task, *((int *)(((signed char *)task) + 0x68C)));
             }
         }
     }
 }
 
-void SaveDialogTask_Draw(int param_1)
+void SaveDialogTask_Draw(int task)
 {
-    if (*(unsigned char *)(param_1 + 0x690) != '\0') {
+    if (*(unsigned char *)(task + 0x690) != '\0') {
         Gfx_DrawPoly((TexColorVertex *)&D_08A29AB0, 0, 0, 0xffffffff, 2, 0, 0.0, 0.0);
     }
 }
@@ -81,12 +81,12 @@ void SaveDialogTask_Request(SaveDialogTask *saveDialogTask, int mode)
     }
 }
 
-void SaveDialogTask_Start(SaveDialogTask *saveDialogTask, int arg1)
+void SaveDialogTask_Start(SaveDialogTask *saveDialogTask, int mode)
 {
     unsigned char new_var2;
     int new_var;
     new_var = 0;
-    if (SaveDialog_Start((SaveDialog *)(void *)(((signed char *)saveDialogTask) + 0x48), arg1) != new_var) {
+    if (SaveDialog_Start((SaveDialog *)(void *)(((signed char *)saveDialogTask) + 0x48), mode) != new_var) {
         *((signed char *)(((signed char *)saveDialogTask) + 0x690)) = 1;
         Pad_SetEnabled(&g_Pad, new_var2 = new_var, new_var);
     }

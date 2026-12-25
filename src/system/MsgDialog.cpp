@@ -12,19 +12,19 @@ int sceUtilityMsgDialogShutdownStart(void);
 extern int sceUtilityMsgDialogUpdate(int, int);
 }
 
-void *MsgDialog_Ctor(void *arg0)
+void *MsgDialog_Ctor(void *msgDialog)
 {
-    (*(int **)((char *)arg0 + 0x2C8)) = (int *)&MsgDialog_vtable;
-    (*(signed char *)((char *)arg0 + 0)) = 0;
-    (*(signed char *)((char *)arg0 + 1)) = 0;
-    return arg0;
+    (*(int **)((char *)msgDialog + 0x2C8)) = (int *)&MsgDialog_vtable;
+    (*(signed char *)((char *)msgDialog + 0)) = 0;
+    (*(signed char *)((char *)msgDialog + 1)) = 0;
+    return msgDialog;
 }
 
-void MsgDialog_Dtor(MsgDialog *msgDialog, int f)
+void MsgDialog_Dtor(MsgDialog *msgDialog, int flag)
 {
     if (msgDialog) {
         msgDialog->vtable = MsgDialog_vtable;
-        if (f & 1)
+        if (flag & 1)
             Mem_Free(msgDialog);
     }
 }
@@ -106,35 +106,35 @@ void MsgDialog_SetupParams(MsgDialog *unused, Param *param, Info info)
             strcpy(param->right, info.right);
     }
     int isNormal = info.isNormal;
-    Param *q = param;
-    int flags = q->flags;
+    Param *paramPtr = param;
+    int flags = paramPtr->flags;
     unsigned char hasSound = info.hasSound;
     int buttonType = info.buttonType;
     unsigned char canCancel = info.canCancel;
     int defaultButton = info.defaultButton;
     if (isNormal) {
         flags |= 1;
-        q->flags = flags;
+        paramPtr->flags = flags;
     }
     if (!hasSound) {
         flags |= 2;
-        q->flags = flags;
+        paramPtr->flags = flags;
     }
     if (buttonType) {
         if (buttonType == 1)
             flags |= 0x10;
         else
             flags |= 0x20;
-        q->flags = flags;
+        paramPtr->flags = flags;
     }
     if (!canCancel) {
         flags |= 0x80;
-        q->flags = flags;
+        paramPtr->flags = flags;
     }
     if (defaultButton == 0) {
     } else if (defaultButton == 1) {
     } else if (defaultButton == 2) {
         flags |= 0x100;
-        q->flags = flags;
+        paramPtr->flags = flags;
     }
 }

@@ -64,9 +64,9 @@ void EffectModel_SetPosition(Model *, Vec3 *);
 void EffectModel_UpdateMatrix(Model *);
 }
 #define SCALE()                                                                                                        \
-    Mat4_ScaleRow0((Mat4 *)(&m), (&m), scl.x);                                                                         \
-    Mat4_ScaleRow1((Mat4 *)(&m), (&m), scl.y);                                                                         \
-    Mat4_ScaleRow2((Mat4 *)(&m), (&m), scl.z)
+    Mat4_ScaleRow0((Mat4 *)&m, &m, scl.x);                                                                             \
+    Mat4_ScaleRow1((Mat4 *)&m, &m, scl.y);                                                                             \
+    Mat4_ScaleRow2((Mat4 *)&m, &m, scl.z)
 #define MOVING() ((sys->flags & 1) || (sys->flags & 2) || (sys->flags & 4) || (sys->flags & 0x20))
 #define APPLY(M)                                                                                                       \
     if (cam)                                                                                                           \
@@ -172,7 +172,7 @@ float Particle_BuildMatrix(Particle *particle, Mat44A *out, int arg2)
                 } else if (((Cfg *)&g_EffectRenderContext)->follow == 2) {
                     Mat44A t;
                     EffectCamera_GetBasis((Mat44 *)&t);
-                    Mat4_TransformPoint((float *)(&pos), (float *)(&pos), (float *)(&t));
+                    Mat4_TransformPoint((float *)&pos, (float *)&pos, (float *)&t);
                     Vfpu_Mat4Copy(&a, &t);
                     par = &a;
                 }
@@ -186,7 +186,7 @@ float Particle_BuildMatrix(Particle *particle, Mat44A *out, int arg2)
                     } else if (((Cfg *)&g_EffectRenderContext)->follow == 2) {
                         Mat44A t;
                         Model_GetRotation((char **)sys->bones, &t);
-                        Mat4_TransformPoint((float *)(&pos), (float *)(&pos), (float *)(&t));
+                        Mat4_TransformPoint((float *)&pos, (float *)&pos, (float *)&t);
                         Vfpu_Mat4Copy(&a, &t);
                         par = &a;
                     }
@@ -205,7 +205,7 @@ float Particle_BuildMatrix(Particle *particle, Mat44A *out, int arg2)
                         Vfpu_Mat4Copy(&a, &t);
                         par = &a;
                         a.m[3][1] = 0.0f;
-                        Mat4_TransformPoint((float *)(&pos), (float *)(&pos), (float *)(&a));
+                        Mat4_TransformPoint((float *)&pos, (float *)&pos, (float *)&a);
                     }
                 }
                 break;
@@ -220,7 +220,7 @@ float Particle_BuildMatrix(Particle *particle, Mat44A *out, int arg2)
                         } else if (((Cfg *)&g_EffectRenderContext)->follow == 2) {
                             Mat44A t;
                             Bone_LoadRotation(&t, (int)sys->bones, ((Cfg *)&g_EffectRenderContext)->kind - 26);
-                            Mat4_TransformPoint((float *)(&pos), (float *)(&pos), (float *)(&t));
+                            Mat4_TransformPoint((float *)&pos, (float *)&pos, (float *)&t);
                             Vfpu_Mat4Copy(&a, &t);
                             par = &a;
                         }
@@ -268,9 +268,9 @@ float Particle_BuildMatrix(Particle *particle, Mat44A *out, int arg2)
         case 1:
             if (MOVING() && !linked && !((Cfg *)&g_EffectRenderContext)->noScale) {
                 if (rel)
-                    Mat4_TransformPoint((float *)(&pos), (float *)(&pos), (float *)(&sys->world));
+                    Mat4_TransformPoint((float *)&pos, (float *)&pos, (float *)&sys->world);
                 else
-                    Mat4_TransformPoint((float *)(&pos), (float *)(&pos), (float *)(&sys->view));
+                    Mat4_TransformPoint((float *)&pos, (float *)&pos, (float *)&sys->view);
             }
             Vfpu_Mat4Translate(out, out, &pos);
             return r;
@@ -334,9 +334,9 @@ float Particle_BuildMatrix(Particle *particle, Mat44A *out, int arg2)
                         t.y = scale->y;
                         t.z = scale->z;
                         Vfpu_Vec3Mul(&ofs, oofs, &t);
-                        Mat4_TransformDir((float *)(&ofs), (float *)(&ofs), (float *)((Mat44A *)&particle->matrix));
+                        Mat4_TransformDir((float *)&ofs, (float *)&ofs, (float *)((Mat44A *)&particle->matrix));
                     } else {
-                        Mat4_TransformDir((float *)(&ofs), (float *)oofs, (float *)((Mat44A *)&particle->matrix));
+                        Mat4_TransformDir((float *)&ofs, (float *)oofs, (float *)((Mat44A *)&particle->matrix));
                     }
                     Vfpu_Vec3Add(&pos, &pos, &ofs);
                     SCALE();
@@ -355,9 +355,9 @@ float Particle_BuildMatrix(Particle *particle, Mat44A *out, int arg2)
                         t.y = scale->y;
                         t.z = scale->z;
                         Vfpu_Vec3Mul(&ofs, oofs, &t);
-                        Mat4_TransformDir((float *)(&ofs), (float *)(&ofs), (float *)((Mat44A *)&particle->matrix));
+                        Mat4_TransformDir((float *)&ofs, (float *)&ofs, (float *)((Mat44A *)&particle->matrix));
                     } else {
-                        Mat4_TransformDir((float *)(&ofs), (float *)oofs, (float *)((Mat44A *)&particle->matrix));
+                        Mat4_TransformDir((float *)&ofs, (float *)oofs, (float *)((Mat44A *)&particle->matrix));
                     }
                 }
                 SCALE();

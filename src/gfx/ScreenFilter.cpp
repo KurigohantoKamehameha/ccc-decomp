@@ -9,15 +9,15 @@ void *ScreenFilter_Get(void)
 
 void ScreenFilter_Clear(void)
 {
-    (int)memset((&g_ScreenFilter), 0, 0x38);
+    (int)memset(&g_ScreenFilter, 0, 0x38);
 }
 
-void ScreenFilter_Set(int p0)
+void ScreenFilter_Set(int src)
 {
-    memcpy((&g_ScreenFilter), (const void *)p0, 0x38);
+    memcpy(&g_ScreenFilter, (const void *)src, 0x38);
 }
 
-void ScreenFilter_SetEnabled(int x)
+void ScreenFilter_SetEnabled(int enabled)
 {
-    (*(int *)&g_ScreenFilter) = x;
+    (*(int *)&g_ScreenFilter) = enabled;
 }

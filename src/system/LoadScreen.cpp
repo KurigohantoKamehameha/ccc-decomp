@@ -60,20 +60,20 @@ void LoadScreen_LoadAssets(void)
     LayoutMob_SetLayer((Mob *)((LoadingMob *)g_LoadScreen->mob), 4);
 }
 
-void LoadScreen_SetMode(int param_1)
+void LoadScreen_SetMode(int mode)
 {
     if ((*(int *)&g_LoadScreen) != 0) {
-        if (!(param_1 == 0)) {
+        if (!(mode == 0)) {
             *((unsigned int *)((*(int *)&g_LoadScreen) + 0x4c)) =
                 (*((unsigned int *)((*(int *)&g_LoadScreen) + 0x4c))) | 1;
-            if (param_1 == 2) {
+            if (mode == 2) {
                 *((unsigned int *)((*(int *)&g_LoadScreen) + 0x4c)) =
                     (*((unsigned int *)((*(int *)&g_LoadScreen) + 0x4c))) | 2;
             }
         } else {
             *((unsigned int *)((*(int *)&g_LoadScreen) + 0x4c)) =
                 (*((unsigned int *)((*(int *)&g_LoadScreen) + 0x4c))) & 0xfffffffd;
-            if (param_1) {
+            if (mode) {
             }
             *((unsigned int *)((*(int *)&g_LoadScreen) + 0x4c)) =
                 (*((unsigned int *)((*(int *)&g_LoadScreen) + 0x4c))) & 0xfffffffe;
@@ -91,20 +91,20 @@ void *LoadScreen_Ctor(LoadScreen *screen)
     return screen;
 }
 
-void LoadScreen_Dtor(LoadScreen *screen, int f)
+void LoadScreen_Dtor(LoadScreen *screen, int flag)
 {
     if (screen) {
         screen->vtable = LoadScreen_vtable;
         Task_Dtor((Task *)screen, 0);
-        if (f & 1)
+        if (flag & 1)
             Mem_Free(screen);
     }
 }
 
-void LoadScreen_AddTask(int p0)
+void LoadScreen_AddTask(int screen)
 {
-    Task_AddChild((Task *)g_RootTask, (Task *)p0);
-    Task_SetPriority((Task *)p0, 7);
+    Task_AddChild((Task *)g_RootTask, (Task *)screen);
+    Task_SetPriority((Task *)screen, 7);
 }
 
 typedef struct Entry {

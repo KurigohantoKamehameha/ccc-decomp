@@ -10,7 +10,7 @@ int Debug_CallPrintHook(int a, int b, void *c)
     return 0;
 }
 
-void Debug_SetPrintHook(void *f)
+void Debug_SetPrintHook(void *hook)
 {
-    g_DebugPrintHook = f;
+    g_DebugPrintHook = hook;
 }

@@ -34,51 +34,51 @@ void *func_0898854C(char *, int, int, TexRef *(*)(TexRef *), int);
 void *__vec_new(void *, int, int, TexRef *(*)(TexRef *));
 }
 
-inline TexRef *NewItems(int n)
+inline TexRef *NewItems(int count)
 {
-    TexRef *texture = 0;
-    int s = n;
+    TexRef *items = 0;
+    int s = count;
     void *p = Heap3_NewArrayTagged(s * sizeof(TexRef) + g_ArrayHeaderSize, 1);
     if (p)
-        texture = (TexRef *)func_0898854C((char *)p + g_ArrayHeaderSize, s, sizeof(TexRef), TexRef_Ctor, 0);
-    return texture;
+        items = (TexRef *)func_0898854C((char *)p + g_ArrayHeaderSize, s, sizeof(TexRef), TexRef_Ctor, 0);
+    return items;
 }
 
 void *TexPack_Load(const char *name, ActorTextures *actorTextures, unsigned char tmp)
 {
     Set *set = (Set *)actorTextures;
-    void *buf;
-    int n, i, j;
+    void *packFile;
+    int count, i, j;
     if (tmp)
-        buf = PackFile_Load(name, 0, 0, -1, 0, 0, tmp);
+        packFile = PackFile_Load(name, 0, 0, -1, 0, 0, tmp);
     else
-        buf = PackFile_Load(name, 0, 0, -1, 0, 0, 0);
-    if (!buf)
+        packFile = PackFile_Load(name, 0, 0, -1, 0, 0, 0);
+    if (!packFile)
         return 0;
-    n = PackFile_GetCount((ObjFilePack *)buf);
+    count = PackFile_GetCount((ObjFilePack *)packFile);
     if (tmp)
-        set->items = NewItems(n);
+        set->items = NewItems(count);
     else
-        set->items = (TexRef *)__vec_new(0, n, sizeof(TexRef), TexRef_Ctor);
-    for (i = 0; i < n; i++) {
-        Img *image = (Img *)PackFile_GetData((ObjFilePack *)buf, i);
+        set->items = (TexRef *)__vec_new(0, count, sizeof(TexRef), TexRef_Ctor);
+    for (i = 0; i < count; i++) {
+        Img *image = (Img *)PackFile_GetData((ObjFilePack *)packFile, i);
         if (image) {
             TexImage *texImage = image->recs;
-            char *p = (char *)(texImage + image->imageCount);
+            char *cursor = (char *)(texImage + image->imageCount);
             for (j = 0; j < image->imageCount; j++) {
-                texImage[j].data = p;
-                p += texImage[j].size;
+                texImage[j].data = cursor;
+                cursor += texImage[j].size;
             }
-            Palette *palette = (Palette *)p;
-            p = (char *)(palette + image->paletteCount);
+            Palette *palette = (Palette *)cursor;
+            cursor = (char *)(palette + image->paletteCount);
             for (int r = 0; r < image->paletteCount; r++) {
-                palette[r].colors = (void *)p;
-                p += palette[r].size;
+                palette[r].colors = (void *)cursor;
+                cursor += palette[r].size;
             }
             if (texImage->flags & 1) {
-                Pal *palette = (Pal *)p;
-                p += sizeof(Pal);
-                palette->data = p;
+                Pal *palette = (Pal *)cursor;
+                cursor += sizeof(Pal);
+                palette->data = cursor;
                 texImage->palette = palette;
             }
             int k = 0;
@@ -131,8 +131,8 @@ void *TexPack_Load(const char *name, ActorTextures *actorTextures, unsigned char
             set->items[i].texture = image;
         }
     }
-    set->count = n;
-    set->data = buf;
+    set->count = count;
+    set->data = packFile;
     set->id = -1;
     return set;
 }

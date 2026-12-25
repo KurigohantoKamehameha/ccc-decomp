@@ -49,16 +49,16 @@ int Install_SetMessage(int name, unsigned char off)
 {
     Binder *binder = Binder_Get();
     SystemDialog *systemDialog = g_SystemDialog;
-    int r = 0;
+    int result = 0;
     if (!SystemDialog_IsBusy(systemDialog)) {
         binder->usesNotice = off;
-        r = 1;
+        result = 1;
         if (!off) {
             P p;
             C c;
-            void *t;
+            void *msgDialog;
             FileBuf_Ctor((FileRef *)&c);
-            t = systemDialog->msgDialog;
+            msgDialog = systemDialog->msgDialog;
             p.a = 1;
             p.b = 0;
             p.d = 1;
@@ -66,44 +66,44 @@ int Install_SetMessage(int name, unsigned char off)
             p.f = 0;
             p.e = 2;
             p.g = 0;
-            if (t && name) {
+            if (msgDialog && name) {
                 FileBuf_Load((FileRef *)&c, (int)D_089BE620);
-                int *s = (int *)Chunk_Find((int *)&c, name);
-                sprintf(p.buf, D_089BE61C, s);
-                MsgDialogTask_Request(t, &p);
+                int *text = (int *)Chunk_Find((int *)&c, name);
+                sprintf(p.buf, D_089BE61C, text);
+                MsgDialogTask_Request(msgDialog, &p);
                 FileBuf_Release((FileBuffer *)&c);
             }
             FileBuf_Dtor((int)&c, 2);
         } else {
-            void *v = (void *)InstallNotice_Get();
+            void *notice = (void *)InstallNotice_Get();
             if (name)
-                InstallNotice_Open((InstallNotice *)v, 0);
+                InstallNotice_Open((InstallNotice *)notice, 0);
         }
     }
-    return r;
+    return result;
 }
 
 int Install_OpenDiscDns(void)
 {
     Binder *binder = Binder_Get();
-    const char *s = D_089BE5C0;
-    int r = -1;
+    const char *name = D_089BE5C0;
+    int result = -1;
     if (binder->bindState != 1)
-        r = func_08970620(binder->binder, 0, s, binder->work, binder->workSize, &binder->bindId);
-    return r;
+        result = func_08970620(binder->binder, 0, name, binder->work, binder->workSize, &binder->bindId);
+    return result;
 }
 
 int Install_OpenSavedDns(void)
 {
     Binder *binder = Binder_Get();
-    const char *t = D_089BE63C;
-    const char *s = D_089BE5C0;
+    const char *path = D_089BE63C;
+    const char *name = D_089BE5C0;
     int z0 = 0;
     int z1 = 0;
-    int r = -1;
+    int result = -1;
     if (binder->bindState != 2)
-        r = func_08970A00(binder->binder, z0, t, z1, s, binder->work, binder->workSize, &binder->bindId);
-    return r;
+        result = func_08970A00(binder->binder, z0, path, z1, name, binder->work, binder->workSize, &binder->bindId);
+    return result;
 }
 
 typedef struct unsignedchar {
@@ -113,15 +113,15 @@ typedef struct unsignedchar {
 } unsignedchar;
 
 extern "C" {
-Install *Install_Init(Install *install, unsignedchar *src, int n)
+Install *Install_Init(Install *install, unsignedchar *src, int count)
 {
     int i;
     install->entries = 0;
     install->entryCount = 0;
     install->status = -1;
-    if (n > 0 && (install->entries = Mem_NewArray(n * sizeof(unsignedchar))) != 0) {
-        install->entryCount = n;
-        for (i = 0; i < n; i++)
+    if (count > 0 && (install->entries = Mem_NewArray(count * sizeof(unsignedchar))) != 0) {
+        install->entryCount = count;
+        for (i = 0; i < count; i++)
             ((unsignedchar *)install->entries)[i] = src[i];
     }
     {
@@ -142,29 +142,29 @@ Install *Install_Init(Install *install, unsignedchar *src, int n)
 }
 }
 
-void Install_Dtor(Install *p0, int p1)
+void Install_Dtor(Install *install, int flag)
 {
-    if (!(p0 == 0)) {
-        if (!(((int)p0->entries) == 0)) {
-            Mem_FreeHeap3(p0->entries);
-            p0->entries = (void *)(0);
+    if (!(install == 0)) {
+        if (!(((int)install->entries) == 0)) {
+            Mem_FreeHeap3(install->entries);
+            install->entries = (void *)0;
         }
-        if (!((p1 & 0x1) == 0)) {
-            Mem_Free(p0);
+        if (!((flag & 0x1) == 0)) {
+            Mem_Free(install);
         }
     }
 }
 
-void Install_GetStatus(Install *in)
+void Install_GetStatus(Install *install)
 {
-    int st;
-    if (in->status < 0)
+    int status;
+    if (install->status < 0)
         return;
-    st = sceUtilityGamedataInstallGetStatus();
+    status = sceUtilityGamedataInstallGetStatus();
     sceKernelPowerTick(6);
-    if (in->active == 0)
+    if (install->active == 0)
         return;
-    switch (st) {
+    switch (status) {
     case 1:
         break;
     case 0:
@@ -175,16 +175,16 @@ void Install_GetStatus(Install *in)
     }
 }
 
-void Install_Update(Install *in)
+void Install_Update(Install *install)
 {
-    int st;
-    if (in->status < 0)
+    int status;
+    if (install->status < 0)
         return;
-    st = sceUtilityGamedataInstallGetStatus();
+    status = sceUtilityGamedataInstallGetStatus();
     sceKernelPowerTick(6);
-    if (in->active == 0)
+    if (install->active == 0)
         return;
-    switch (st) {
+    switch (status) {
     case 1:
         break;
     case 3:
@@ -209,52 +209,52 @@ int Install_GetResult(Install *install)
     return install->result;
 }
 
-int Install_Start(Install *p0)
+int Install_Start(Install *install)
 {
-    int r0 = sceUtilityGamedataInstallInitStart();
-    if (r0 != 0) {
+    int result = sceUtilityGamedataInstallInitStart();
+    if (result != 0) {
         return 0;
     }
-    p0->status = 0;
+    install->status = 0;
     return 0x1;
 }
 
-void Install_SetTitleId(int arg0, int arg1)
+void Install_SetTitleId(int install, int titleId)
 {
-    if (arg1 != 0) {
-        memcpy((void *)(arg0 + 0x34), (const void *)arg1, strlen((const char *)arg1));
+    if (titleId != 0) {
+        memcpy((void *)(install + 0x34), (const void *)titleId, strlen((const char *)titleId));
     }
 }
 
-void Install_SetDirName(int arg0, int arg1)
+void Install_SetDirName(int install, int dirName)
 {
-    if (arg1 != 0) {
-        memcpy((void *)(arg0 + 0x44), (const void *)arg1, strlen((const char *)arg1));
+    if (dirName != 0) {
+        memcpy((void *)(install + 0x44), (const void *)dirName, strlen((const char *)dirName));
     }
 }
 
-void Install_SetTitle(int arg0, int arg1)
+void Install_SetTitle(int install, int title)
 {
-    if (arg1 != 0) {
-        memcpy((void *)(arg0 + 0x58), (const void *)arg1, strlen((const char *)arg1));
+    if (title != 0) {
+        memcpy((void *)(install + 0x58), (const void *)title, strlen((const char *)title));
     }
 }
 
-void Install_SetSaveTitle(int arg0, int arg1)
+void Install_SetSaveTitle(int install, int saveTitle)
 {
-    if (arg1 != 0) {
-        memcpy((void *)(arg0 + 0xD8), (const void *)arg1, strlen((const char *)arg1));
+    if (saveTitle != 0) {
+        memcpy((void *)(install + 0xD8), (const void *)saveTitle, strlen((const char *)saveTitle));
     }
 }
 
-void Install_SetDetail(int arg0, int arg1)
+void Install_SetDetail(int install, int detail)
 {
-    if (arg1 != 0) {
-        memcpy((void *)(arg0 + 0x158), (const void *)arg1, strlen((const char *)arg1));
+    if (detail != 0) {
+        memcpy((void *)(install + 0x158), (const void *)detail, strlen((const char *)detail));
     }
 }
 
-void Install_SetParentalLevel(Install *p0, int p1)
+void Install_SetParentalLevel(Install *install, int level)
 {
-    p0->parentalLevel = (p1 & 0xFFFF);
+    install->parentalLevel = (level & 0xFFFF);
 }

@@ -68,8 +68,8 @@ void Save_SetServant(int id)
     Save *save = &g_Save;
     save->servantId = id;
     save->chosenServantId = id;
-    void *p = (void *)CharaParam_FindIndex(id);
-    ServantParam_Copy((ServantParam *)save->servantParam, (unsigned int)p, save->servantLevel);
+    void *paramIndex = (void *)CharaParam_FindIndex(id);
+    ServantParam_Copy((ServantParam *)save->servantParam, (unsigned int)paramIndex, save->servantLevel);
     Save_RecalcParams(save->servantLevel);
     Save_FillServantHpMp();
 }
@@ -191,7 +191,7 @@ struct S2 {
 
 void Save_LoadFromDialog(void)
 {
-    memcpy((&g_Save), (const void *)(((S1 *)g_SystemDialog)->saveDialog->f48 + 8), 0x67410);
+    memcpy(&g_Save, (const void *)(((S1 *)g_SystemDialog)->saveDialog->f48 + 8), 0x67410);
     Save_ApplyLoaded();
 }
 
@@ -208,11 +208,11 @@ inline int Clamp(const int &v, const int &lo, const int &hi)
     return v < lo ? lo : hi < v ? hi : v;
 }
 
-void Save_SetResumePoint(int mode, int a, int b)
+void Save_SetResumePoint(int mode, int area, int entryPoint)
 {
     g_Save.startFlags &= ~7;
-    g_Save.resumeArea = Fix(a);
-    g_Save.resumeEntryPoint = Fix(b);
+    g_Save.resumeArea = Fix(area);
+    g_Save.resumeEntryPoint = Fix(entryPoint);
     switch (mode) {
     case 0:
         g_Save.resumeX = 0;
@@ -227,7 +227,7 @@ void Save_SetResumePoint(int mode, int a, int b)
         break;
     case 1:
         Actor *actor = Actor_FindByKind(0);
-        Actor *q = Actor_FindByKind(1);
+        Actor *partner = Actor_FindByKind(1);
         if (actor) {
             g_Save.resumeX = actor->position.x;
             g_Save.resumeY = actor->position.y;
@@ -235,10 +235,10 @@ void Save_SetResumePoint(int mode, int a, int b)
             g_Save.resumeYaw = Actor_GetYaw(actor);
             g_Save.startFlags |= 1;
         }
-        if (q) {
-            g_ResumePosX = q->position.x;
-            D_08B29654 = q->position.y;
-            g_ResumePosZ = q->position.z;
+        if (partner) {
+            g_ResumePosX = partner->position.x;
+            D_08B29654 = partner->position.y;
+            g_ResumePosZ = partner->position.z;
             g_HasResumePoint = 1;
         }
         break;
@@ -289,9 +289,9 @@ void Save_FillServantHpMp(void)
     g_Save.servantMp = g_Save.servantMaxMp;
 }
 
-void Save_RecalcParams(int a)
+void Save_RecalcParams(int level)
 {
-    CharaParam_SetLevel(a, (int)(((char *)&g_Save) + 0xEB0), (CharaParamView *)(((char *)&g_Save) + 0xCC4));
+    CharaParam_SetLevel(level, (int)(((char *)&g_Save) + 0xEB0), (CharaParamView *)(((char *)&g_Save) + 0xCC4));
 }
 
 struct Ls {
@@ -311,14 +311,14 @@ int Save_StepLevelUp(int *exp, int *level)
         return 0;
     int step = 10;
     if (g_Save.nextExp < 10 || *exp < 10) {
-        int m = Min(g_Save.nextExp, *exp);
-        step += m;
+        int minExp = Min(g_Save.nextExp, *exp);
+        step += minExp;
         step -= 10;
     }
     g_Save.nextExp -= step;
     *exp -= step;
-    int up = g_Save.nextExp <= 0;
-    if (up) {
+    int leveledUp = g_Save.nextExp <= 0;
+    if (leveledUp) {
         ++*level;
         g_Save.paramPoints += 3;
         g_Save.newParamPoints += 3;
@@ -335,5 +335,5 @@ int Save_StepLevelUp(int *exp, int *level)
         Save_FillMasterMp();
         Save_FillServantHpMp();
     }
-    return up;
+    return leveledUp;
 }
