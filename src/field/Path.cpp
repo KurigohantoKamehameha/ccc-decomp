@@ -2,57 +2,57 @@
 #include "game/path_funcs.h"
 #include "game/str_funcs.h"
 
-char *Path_GetExt(const char *s)
+char *Path_GetExt(const char *path)
 {
-    char *p = Str_FindLast(s, '.');
-    if (p)
-        p++;
-    return p;
+    char *dot = Str_FindLast(path, '.');
+    if (dot)
+        dot++;
+    return dot;
 }
 
-char *Path_StripExt(const char *s, char *d)
+char *Path_StripExt(const char *src, char *dst)
 {
-    int n = strlen(s);
+    int len = strlen(src);
     int i;
-    for (i = 0; i < n; i++) {
-        char c = *(const char *)((int)s + i);
-        if (c == 0x2E)
+    for (i = 0; i < len; i++) {
+        char ch = *(const char *)((int)src + i);
+        if (ch == 0x2E)
             break;
-        d[i] = c;
+        dst[i] = ch;
     }
-    d[i] = 0;
-    return d;
+    dst[i] = 0;
+    return dst;
 }
 
-char *Path_GetDir(const char *p, char *d)
+char *Path_GetDir(const char *src, char *dst)
 {
-    int n = strlen(p);
+    int len = strlen(src);
     int i;
-    strcpy(d, p);
-    for (i = n - 1; i >= 0; i--) {
-        char c = *(const char *)((int)p + i);
-        if (c == 0x5C || c == 0x2F) {
-            d[i] = 0;
+    strcpy(dst, src);
+    for (i = len - 1; i >= 0; i--) {
+        char ch = *(const char *)((int)src + i);
+        if (ch == 0x5C || ch == 0x2F) {
+            dst[i] = 0;
             break;
         }
     }
-    return d;
+    return dst;
 }
 
-char *Path_GetFileName(const char *p, char *d)
+char *Path_GetFileName(const char *src, char *dst)
 {
     int found = 0;
-    int n = strlen(p);
+    int len = strlen(src);
     int i;
-    for (i = n - 1; i > 0; i--) {
-        char c = *(const char *)((int)p + i);
-        if (c == 0x5C || c == 0x2F) {
+    for (i = len - 1; i > 0; i--) {
+        char ch = *(const char *)((int)src + i);
+        if (ch == 0x5C || ch == 0x2F) {
             found = 1;
             break;
         }
     }
     if (found)
         i++;
-    strcpy(d, (const char *)((int)p + i));
-    return d;
+    strcpy(dst, (const char *)((int)src + i));
+    return dst;
 }

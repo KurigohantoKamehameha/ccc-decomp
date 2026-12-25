@@ -23,7 +23,7 @@ void AreaTrigger_ClearCurrent(void)
     g_TriggerScripts = 0;
 }
 
-void AreaTrigger_SetZone(int x)
+void AreaTrigger_SetZone(int zone)
 {
-    g_TriggerZone = x;
+    g_TriggerZone = zone;
 }

@@ -88,17 +88,17 @@ bool FieldDirectory_Find(int id, FieldDirectory *out)
     if (!(*(int **)&g_FieldDirList) || !((int *)g_FieldFileList))
         return 0;
     ItemTab *table = (ItemTab *)((int *)g_FieldFileList);
-    int cnt = *((int *)g_FieldFileList);
+    int fileCount = *((int *)g_FieldFileList);
     RecTab *rl = (RecTab *)(*(int **)&g_FieldDirList);
-    Item *it = table->v;
-    int rn = *(*(int **)&g_FieldDirList);
+    Item *files = table->v;
+    int recordCount = *(*(int **)&g_FieldDirList);
     Rec *record = rl->v;
-    for (int i = 0; i < rn; i++) {
+    for (int i = 0; i < recordCount; i++) {
         if (record[i].id == id) {
             int n = 0, m = 0;
-            for (int j = 0; j < cnt; j++)
+            for (int j = 0; j < fileCount; j++)
                 if (HasI(record, i, j)) {
-                    memcpy(&((Item *)&out->entries)[n], &it[j], sizeof(Item));
+                    memcpy(&((Item *)&out->entries)[n], &files[j], sizeof(Item));
                     n++;
                 }
             m = 0;

@@ -21,42 +21,42 @@ struct Ctx {
     float radius;
 };
 
-int Particle_CheckVisibleBillboard(Particle *a0, Emitter *a1, ParticleMtx4 *a2, float *a3)
+int Particle_CheckVisibleBillboard(Particle *particle, Emitter *emitter, ParticleMtx4 *matrix, float *outDepth)
 {
-    struct Ctx *ctx = (Ctx *)ParticlePool_GetMatrix(a0->node);
+    struct Ctx *ctx = (Ctx *)ParticlePool_GetMatrix(particle->node);
     struct ParticleMtx4 tmp;
-    struct ParticleMtx4 m;
+    struct ParticleMtx4 viewMatrix;
 
-    struct Vec3 p;
+    struct Vec3 pos;
     {
-        float x = a2->t[0];
-        float y = a2->t[1];
-        float z = a2->t[2];
-        Vfpu_Vec3Set(&p, x, y, z);
+        float x = matrix->t[0];
+        float y = matrix->t[1];
+        float z = matrix->t[2];
+        Vfpu_Vec3Set(&pos, x, y, z);
     }
 
-    Vfpu_Mat4Identity(&m);
-    m.t[0] = a2->t[0];
-    m.t[1] = a2->t[1];
-    m.t[2] = a2->t[2];
-    Vfpu_Mat4Mul(&m, EffectCamera_GetView(&tmp), &m);
-    if ((a1->flags & 0x40) || (a1->flags & 0x80)) {
-        Emitter_ApplyDepthFade(a1, a2->t[2], &ctx->alpha);
+    Vfpu_Mat4Identity(&viewMatrix);
+    viewMatrix.t[0] = matrix->t[0];
+    viewMatrix.t[1] = matrix->t[1];
+    viewMatrix.t[2] = matrix->t[2];
+    Vfpu_Mat4Mul(&viewMatrix, EffectCamera_GetView(&tmp), &viewMatrix);
+    if ((emitter->flags & 0x40) || (emitter->flags & 0x80)) {
+        Emitter_ApplyDepthFade(emitter, matrix->t[2], &ctx->alpha);
         if (ctx->alpha == 0) {
             return 0;
         }
     }
-    if (EffectContext_IsOutsideView(m.t[0], m.t[1], m.t[2], ctx->radius)) {
+    if (EffectContext_IsOutsideView(viewMatrix.t[0], viewMatrix.t[1], viewMatrix.t[2], ctx->radius)) {
         return 0;
     }
-    if (a1->flags2 & 1) {
-        float x = p.x;
-        float y = p.y;
-        float z = p.z;
-        Particle_CheckVisibleStub(a0, ctx->col, x, y, z);
+    if (emitter->flags2 & 1) {
+        float x = pos.x;
+        float y = pos.y;
+        float z = pos.z;
+        Particle_CheckVisibleStub(particle, ctx->col, x, y, z);
     }
-    if (a3) {
-        *a3 = a2->t[2];
+    if (outDepth) {
+        *outDepth = matrix->t[2];
     }
     return 1;
 }

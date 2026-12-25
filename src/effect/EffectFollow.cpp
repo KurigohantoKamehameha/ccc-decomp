@@ -10,9 +10,9 @@
 #include "game/vec.h"
 #include "game/vfpu_funcs.h"
 
-void EffectFollow_SetTarget(int x)
+void EffectFollow_SetTarget(int target)
 {
-    g_EffectFollowTarget = x;
+    g_EffectFollowTarget = target;
 }
 
 void EffectFollow_ClearTarget(void)
@@ -67,56 +67,57 @@ struct Eff {
     short trackIds[32];
 };
 
-int EffectFollow_Update(void *eff)
+int EffectFollow_Update(void *effect)
 {
-    Mat m;
-    Vfpu_Mat4Identity(&m);
+    Mat matrix;
+    Vfpu_Mat4Identity(&matrix);
     if ((*(Src **)&g_EffectFollowTarget)) {
         Vec2WA pos = (*(Src **)&g_EffectFollowTarget)->Get();
         pos.x -= 240.0f;
         pos.y -= 136.0f;
         pos.y = -pos.y;
-        m.t.x = pos.x;
-        m.t.y = pos.y;
+        matrix.t.x = pos.x;
+        matrix.t.y = pos.y;
     }
     EffectContext_UpdateFrustum();
-    EffectContext_BeginUpdate((Effect *)((Eff *)eff));
+    EffectContext_BeginUpdate((Effect *)((Eff *)effect));
     for (int i = 0; i < 32; i++) {
-        Ent *ent = (Ent *)EffectTrackPool_Get(((Eff *)eff)->trackIds[i]);
-        if (!ent)
+        Ent *track = (Ent *)EffectTrackPool_Get(((Eff *)effect)->trackIds[i]);
+        if (!track)
             continue;
-        for (int j = 0; j < ent->emitterCount; j++) {
-            Group *group = (Group *)EmitterPool_Get(ent->emitterIds[j]);
-            if (!group)
+        for (int j = 0; j < track->emitterCount; j++) {
+            Group *emitter = (Group *)EmitterPool_Get(track->emitterIds[j]);
+            if (!emitter)
                 continue;
-            int n = 0;
-            for (Unit *unit = (Unit *)ParticleList_First((ParticleList *)group->list); unit;
-                unit = (Unit *)ParticleList_Next((ParticleList *)group->list)) {
-                if (unit->state & 2)
+            int movedCount = 0;
+            for (Unit *particle = (Unit *)ParticleList_First((ParticleList *)emitter->list); particle;
+                particle = (Unit *)ParticleList_Next((ParticleList *)emitter->list)) {
+                if (particle->state & 2)
                     continue;
-                if (unit->flags & 0x10) {
-                    unit->flags |= 0x40;
-                    unit->matrix = m;
+                if (particle->flags & 0x10) {
+                    particle->flags |= 0x40;
+                    particle->matrix = matrix;
                 }
-                if (!(unit->flags & 0x40))
+                if (!(particle->flags & 0x40))
                     continue;
-                Mat t;
-                Vfpu_Mat4Copy((Mat44A *)&t, (const Mat44A *)&unit->matrix);
-                Node *node = (Node *)ParticlePool_GetMatrix(unit->node);
-                if (node) {
-                    node->x += t.t.x;
-                    node->y += t.t.y;
-                    node->z += *(float *)&t.t.z;
-                    if (unit->model) {
-                        EffectModel_SetScale((EffectModel *)unit->model, node->x, node->y, node->z);
-                        EffectModel_SetRotation((EffectModel *)unit->model, (Mat44A *)node);
-                        EffectModel_UpdateMatrix((EffectModel *)unit->model);
+                Mat world;
+                Vfpu_Mat4Copy((Mat44A *)&world, (const Mat44A *)&particle->matrix);
+                Node *partMatrix = (Node *)ParticlePool_GetMatrix(particle->node);
+                if (partMatrix) {
+                    partMatrix->x += world.t.x;
+                    partMatrix->y += world.t.y;
+                    partMatrix->z += *(float *)&world.t.z;
+                    if (particle->model) {
+                        EffectModel_SetScale(
+                            (EffectModel *)particle->model, partMatrix->x, partMatrix->y, partMatrix->z);
+                        EffectModel_SetRotation((EffectModel *)particle->model, (Mat44A *)partMatrix);
+                        EffectModel_UpdateMatrix((EffectModel *)particle->model);
                     }
                 }
-                n++;
+                movedCount++;
             }
-            if (n)
-                Emitter_BuildQuads((Emitter *)group);
+            if (movedCount)
+                Emitter_BuildQuads((Emitter *)emitter);
         }
     }
     return 1;

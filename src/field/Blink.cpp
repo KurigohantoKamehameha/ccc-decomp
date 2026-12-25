@@ -17,8 +17,8 @@ int Blink_GetRandomWait(Actor *actor)
 int Blink_ShouldRepeat(Actor *actor)
 {
     if (!actor->hiAgain) {
-        Rng r;
-        if (r.Next() % 10 < 2)
+        Rng rng;
+        if (rng.Next() % 10 < 2)
             return 1;
     }
     return 0;

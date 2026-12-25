@@ -14,30 +14,30 @@ int Recovery_HealHp(Actor *source, Actor *target, int amount, unsigned char kind
     return total;
 }
 
-int Recovery_HealHpPercent(Actor *actor, Actor *actor2, int b, unsigned char arg3)
+int Recovery_HealHpPercent(Actor *source, Actor *target, int percent, unsigned char arg3)
 {
-    int r = (int)((float)(Chara_GetMaxHp(actor2) * b) / 100.0f);
-    if (r > 0)
-        Chara_AddHp(actor2, r);
-    return r;
+    int total = (int)((float)(Chara_GetMaxHp(target) * percent) / 100.0f);
+    if (total > 0)
+        Chara_AddHp(target, total);
+    return total;
 }
 
-int Recovery_HealMp(Actor *unused, Actor *state, int a, int b, unsigned char random)
+int Recovery_HealMp(Actor *unused, Actor *target, int amount, int percent, unsigned char random)
 {
-    float scaled = (float)((int)((unsigned)b * (unsigned)a)) / 100.0f;
+    float scaled = (float)((int)((unsigned)percent * (unsigned)amount)) / 100.0f;
     int factor = Random_Range(random, 240, 271);
     int result = (int)((scaled * (float)factor) * (1.0f / 256.0f));
     if (result > 0)
-        Chara_AddMp(state, result);
+        Chara_AddMp(target, result);
     return result;
 }
 
-int Recovery_HealMpPercent(Actor *actor, Actor *actor2, int b, unsigned char arg3)
+int Recovery_HealMpPercent(Actor *source, Actor *target, int percent, unsigned char arg3)
 {
-    int r = (int)((float)(Chara_GetMaxMp(actor2) * b) / 100.0f);
-    if (r > 0)
-        Chara_AddMp(actor2, r);
-    return r;
+    int total = (int)((float)(Chara_GetMaxMp(target) * percent) / 100.0f);
+    if (total > 0)
+        Chara_AddMp(target, total);
+    return total;
 }
 
 void Recovery_Apply(Actor *source, Actor *target, Recovery *amount, int mode, int value, int extra)

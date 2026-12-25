@@ -73,55 +73,55 @@ extern char D_08A21198[];
 
 void Field_ResetSceneFlags(void)
 {
-    int var_a0;
-    int var_s0;
+    int current;
+    int flag;
     GameState_SetAiValue(-1);
-    var_s0 = 0x707;
-    var_a0 = 0x707;
+    flag = 0x707;
+    current = 0x707;
     do {
-        var_a0 = var_s0;
-        Flag_Set(var_a0, 0);
-        var_s0 += 1;
-    } while (var_s0 < 0x747);
+        current = flag;
+        Flag_Set(current, 0);
+        flag += 1;
+    } while (flag < 0x747);
 }
 
-int Field_RequestLevelPak(int id)
+int Field_RequestLevelPak(int areaId)
 {
-    BgField *bg;
-    int lvl;
-    if (Area_IsDungeon(id) != 0 || Area_UsesDungeonPaks(id) != 0) {
-        bg = (BgField *)BgField_Get();
-        if (bg != 0) {
-            bg->fieldLevel = -1;
-            if (bg->dungeonLevel == Area_GetChapter(id))
+    BgField *bgField;
+    int level;
+    if (Area_IsDungeon(areaId) != 0 || Area_UsesDungeonPaks(areaId) != 0) {
+        bgField = (BgField *)BgField_Get();
+        if (bgField != 0) {
+            bgField->fieldLevel = -1;
+            if (bgField->dungeonLevel == Area_GetChapter(areaId))
                 return 0;
-            lvl = Area_GetChapter(id);
-            if (lvl == -1)
+            level = Area_GetChapter(areaId);
+            if (level == -1)
                 return 0;
-            bg->dungeonLevel = lvl;
+            bgField->dungeonLevel = level;
             memset(D_08B6CA30, 0, 0x40);
-            sprintf(D_08B6CA30, D_08A1FBC0, lvl);
+            sprintf(D_08B6CA30, D_08A1FBC0, level);
             Pak_Request(D_08B6CA30, 0, -1, 0, 0);
         }
     } else {
-        bg = (BgField *)BgField_Get();
-        if (bg != 0) {
-            bg->dungeonLevel = -1;
-            if (bg->fieldLevel == Area_GetPakKind(id))
+        bgField = (BgField *)BgField_Get();
+        if (bgField != 0) {
+            bgField->dungeonLevel = -1;
+            if (bgField->fieldLevel == Area_GetPakKind(areaId))
                 return 0;
-            lvl = Area_GetPakKind(id);
-            bg->fieldLevel = lvl;
-            if (lvl == -1)
+            level = Area_GetPakKind(areaId);
+            bgField->fieldLevel = level;
+            if (level == -1)
                 return 0;
             memset(D_08B6CA30, 0, 0x40);
-            sprintf(D_08B6CA30, D_08A1FBD8, lvl);
+            sprintf(D_08B6CA30, D_08A1FBD8, level);
             Pak_Request(D_08B6CA30, 0, -1, 0, 0);
         }
     }
     {
-        int r = 1;
-        g_LevelRequested = r;
-        return r;
+        int result = 1;
+        g_LevelRequested = result;
+        return result;
     }
 }
 
@@ -134,11 +134,11 @@ int Field_IsLevelPakReady(void)
 
 void Field_ReleaseLevelPak(void)
 {
-    char buf[0x100];
-    memset(buf, 0, 0xFF);
-    sprintf(buf, D_08A1FBF0, D_08B6CA30);
-    Pak_ReleaseByName((int)buf);
-    Pak_Release((int)(buf));
+    char path[0x100];
+    memset(path, 0, 0xFF);
+    sprintf(path, D_08A1FBF0, D_08B6CA30);
+    Pak_ReleaseByName((int)path);
+    Pak_Release((int)(path));
 }
 
 struct Arr1 {
@@ -206,18 +206,18 @@ void Field_ReleaseLevel(void)
     Field_ReleaseLevelPak();
 }
 
-int Field_LoadTexture(int p0, int p1)
+int Field_LoadTexture(int id, int name)
 {
-    int r0 = TexBank_Load((char *)p1, p0, 0);
-    return r0;
+    int result = TexBank_Load((char *)name, id, 0);
+    return result;
 }
 
 int Field_LoadLists(void)
 {
-    int r0 = (int)File_Load((const char *)(&D_08A1FC50), 0, 0, -1, 0, 0);
-    g_FieldDirList = r0;
-    int r1 = (int)File_Load((const char *)(&D_08A1FC6C), 0, 0, -1, 0, 0);
-    g_FieldFileList = (FieldFileList *)r1;
+    int dirList = (int)File_Load((const char *)(&D_08A1FC50), 0, 0, -1, 0, 0);
+    g_FieldDirList = dirList;
+    int fileList = (int)File_Load((const char *)(&D_08A1FC6C), 0, 0, -1, 0, 0);
+    g_FieldFileList = (FieldFileList *)fileList;
     return 0x1;
 }
 
@@ -233,11 +233,11 @@ void Field_ReleaseLists(void)
     }
 }
 
-void Field_RequestMapPak(void *t, int a)
+void Field_RequestMapPak(void *t, int areaId)
 {
-    char buf[0x100];
-    sprintf(buf, D_08A1FDF0, a);
-    Pak_Request(buf, 0, -1, 0, 0);
+    char path[0x100];
+    sprintf(path, D_08A1FDF0, areaId);
+    Pak_Request(path, 0, -1, 0, 0);
 }
 
 struct O {
@@ -245,21 +245,21 @@ struct O {
     char name[0x40];
 };
 
-void Field_ReleaseMapPak(void *oArg)
+void Field_ReleaseMapPak(void *bgFieldArg)
 {
-    O *o = (O *)oArg;
-    char buf[0x100];
+    O *bgField = (O *)bgFieldArg;
+    char path[0x100];
     struct FieldDirectory info;
-    char buf2[0x80];
-    sprintf(buf, D_08A1FE04, g_GameState.area);
-    Pak_ReleaseByName((int)buf);
-    Pak_Release((int)buf);
+    char subPath[0x80];
+    sprintf(path, D_08A1FE04, g_GameState.area);
+    Pak_ReleaseByName((int)path);
+    Pak_Release((int)path);
     FieldDirectory_Ctor(&info);
-    if (FieldDirectory_Find(g_GameState.area, &info) && info.nameCount > 0 && strlen(o->name)) {
-        sprintf(buf2, D_08A1FE1C, o->name);
-        Pak_ReleaseByName((int)buf2);
-        Pak_Release((int)buf2);
-        memset(o->name, 0, 0x40);
+    if (FieldDirectory_Find(g_GameState.area, &info) && info.nameCount > 0 && strlen(bgField->name)) {
+        sprintf(subPath, D_08A1FE1C, bgField->name);
+        Pak_ReleaseByName((int)subPath);
+        Pak_Release((int)subPath);
+        memset(bgField->name, 0, 0x40);
     }
     FieldDirectory_Dtor(&info, 2);
 }
@@ -269,18 +269,18 @@ typedef struct Obj {
     char name[1];
 } Obj;
 
-unsigned char Field_IsServantName(void *oArg)
+unsigned char Field_IsServantName(void *bgFieldArg)
 {
-    Obj *object = (Obj *)oArg;
-    char *s = object->name;
-    int r;
-    if (strlen(s) == 0)
+    Obj *bgField = (Obj *)bgFieldArg;
+    char *name = bgField->name;
+    int result;
+    if (strlen(name) == 0)
         return 0;
-    r = 0;
-    if (strstr(s, D_08A1FE58) != 0 || strstr(s, D_08A1FE5C) != 0 || strstr(s, D_08A1FE60) != 0 ||
-        strstr(s, D_08A1FE64) != 0)
-        r = 1;
-    return r;
+    result = 0;
+    if (strstr(name, D_08A1FE58) != 0 || strstr(name, D_08A1FE5C) != 0 || strstr(name, D_08A1FE60) != 0 ||
+        strstr(name, D_08A1FE64) != 0)
+        result = 1;
+    return result;
 }
 
 typedef struct Sub4C {
@@ -308,149 +308,149 @@ typedef struct Slot {
     void *collision;
 } Slot;
 
-void Field_LoadFld(BgField *bgField, Actor *actor, int id)
+void Field_LoadFld(BgField *bgField, Actor *actor, int modelId)
 {
-    const char *tbl[0x1A];
+    const char *table[0x1A];
     char buf0[0x100];
     char buf1[0x100];
     char buf2[0x100];
-    Mat44A m;
+    Mat44A matrix;
     Vec4A pos;
     const char *name;
-    char *hit;
-    int idx;
+    char *match;
+    int index;
     if (!actor) {
         return;
     }
-    memcpy(tbl, D_08A2B584, sizeof(tbl));
-    name = (const char *)DesignData_GetModel((DesignData *)bgField->design, id);
+    memcpy(table, D_08A2B584, sizeof(table));
+    name = (const char *)DesignData_GetModel((DesignData *)bgField->design, modelId);
     for (int i = 0; i < 0x1A; i++) {
-        hit = strstr(name, tbl[i]);
-        if (hit) {
+        match = strstr(name, table[i]);
+        if (match) {
             goto found;
         }
     }
     return;
 found:
-    idx = -1;
+    index = -1;
     sprintf(buf1, D_08A1FFC8, g_GameState.area);
-    Path_StripExt(hit, buf2);
+    Path_StripExt(match, buf2);
     sprintf(buf0, D_08A1FFD8, buf1, buf2);
     for (int i = 0; i < bgField->modelCount; i++) {
         if (!((Slot *)bgField->partCollisions)[i].data) {
             ((Slot *)bgField->partCollisions)[i].data = CollisionData_Load(buf0, 0);
             actor->collisionData = ((Slot *)bgField->partCollisions)[i].data;
             ((Slot *)bgField->partCollisions)[i].owner = actor;
-            idx = i;
+            index = i;
             break;
         }
     }
-    if (idx < 0 || idx >= bgField->modelCount) {
+    if (index < 0 || index >= bgField->modelCount) {
         return;
     }
-    Vfpu_Mat4Identity(&m);
-    sceVfpuMatrix4RotY(&m, &m, actor->yaw);
+    Vfpu_Mat4Identity(&matrix);
+    sceVfpuMatrix4RotY(&matrix, &matrix, actor->yaw);
     pos.x = actor->x;
     pos.y = actor->y;
     pos.z = actor->z;
     pos.w = 1.0f;
-    Vfpu_Mat4Translate(&m, &m, &pos);
+    Vfpu_Mat4Translate(&matrix, &matrix, &pos);
     if (actor->collisionData) {
-        actor->collision = (void *)FieldAsset_AddCollision((int)actor->collisionData, 0, &m);
-        ((Slot *)bgField->partCollisions)[idx].collision =
-            (void *)FieldAsset_AddCollision((int)actor->collisionData, 0, &m);
-        actor->shapeLink->collision = ((Slot *)bgField->partCollisions)[idx].collision;
+        actor->collision = (void *)FieldAsset_AddCollision((int)actor->collisionData, 0, &matrix);
+        ((Slot *)bgField->partCollisions)[index].collision =
+            (void *)FieldAsset_AddCollision((int)actor->collisionData, 0, &matrix);
+        actor->shapeLink->collision = ((Slot *)bgField->partCollisions)[index].collision;
     }
 }
 
-void Field_MakeSubMapPakName(FieldMapPack *fieldMapPack, int path, char *out, int a, int sel)
+void Field_MakeSubMapPakName(FieldMapPack *fieldMapPack, int areaId, char *out, int a, int costume)
 {
-    FieldDirectory d;
+    FieldDirectory dir;
     int area;
-    int v;
-    FieldDirectory_Ctor(&d);
-    FieldDirectory_Find(path, &d);
+    int chosen;
+    FieldDirectory_Ctor(&dir);
+    FieldDirectory_Find(areaId, &dir);
     area = g_Save.chosenServantId;
-    v = sel;
-    if (sel < 0)
-        v = g_Save.chosenServantCostume;
-    if (d.hasServantVariant) {
+    chosen = costume;
+    if (costume < 0)
+        chosen = g_Save.chosenServantCostume;
+    if (dir.hasServantVariant) {
         if (area == 0x11)
-            sprintf(out, D_08A1FFF8, path, v);
+            sprintf(out, D_08A1FFF8, areaId, chosen);
         else if (area == 0x12)
-            sprintf(out, D_08A2001C, path, v);
+            sprintf(out, D_08A2001C, areaId, chosen);
         else if (area == 0x13)
-            sprintf(out, D_08A20040, path, v);
+            sprintf(out, D_08A20040, areaId, chosen);
         else
-            sprintf(out, D_08A20064, path, v);
-    } else if (d.hasVarVariant) {
-        sprintf(out, D_08A20088, path, Var_Get(VAR_SAKURA_COSTUME));
+            sprintf(out, D_08A20064, areaId, chosen);
+    } else if (dir.hasVarVariant) {
+        sprintf(out, D_08A20088, areaId, Var_Get(VAR_SAKURA_COSTUME));
     } else {
-        sprintf(out, D_08A200AC, path);
+        sprintf(out, D_08A200AC, areaId);
     }
-    FieldDirectory_Dtor(&d, 2);
+    FieldDirectory_Dtor(&dir, 2);
 }
 
 int Field_IsMapPakReady(void)
 {
-    int temp_v0;
-    int var_v0;
+    int bgField;
+    int ready;
 
-    temp_v0 = BgField_Get();
-    var_v0 = 0;
-    if (temp_v0 != 0) {
-        var_v0 = BgField_IsMapPakReady(temp_v0);
+    bgField = BgField_Get();
+    ready = 0;
+    if (bgField != 0) {
+        ready = BgField_IsMapPakReady(bgField);
     }
-    return var_v0;
+    return ready;
 }
 
-void Field_RequestSubMapPak(int p0, int p1, int p2)
+void Field_RequestSubMapPak(int areaId, int p1, int p2)
 {
-    int r0 = BgField_Get();
-    if (r0 == 0) {
+    int bgField = BgField_Get();
+    if (bgField == 0) {
         return;
     }
-    BgField_RequestSubMapPak((FieldMapPack *)r0, p0, p1, p2);
+    BgField_RequestSubMapPak((FieldMapPack *)bgField, areaId, p1, p2);
 }
 
 void Field_ReleaseSubMapPak(void)
 {
-    void *p = (void *)BgField_Get();
-    if (p)
-        BgField_ReleaseSubMapPak((FieldMapPack *)p);
+    void *bgField = (void *)BgField_Get();
+    if (bgField)
+        BgField_ReleaseSubMapPak((FieldMapPack *)bgField);
 }
 
 int Field_IsSubMapPakReady(void)
 {
-    int temp_v0;
-    int var_v0;
+    int bgField;
+    int ready;
 
-    temp_v0 = BgField_Get();
-    var_v0 = 0;
-    if (temp_v0 != 0) {
-        var_v0 = BgField_IsSubMapPakReady(temp_v0);
+    bgField = BgField_Get();
+    ready = 0;
+    if (bgField != 0) {
+        ready = BgField_IsSubMapPakReady(bgField);
     }
-    return var_v0;
+    return ready;
 }
 
-void Field_LoadMapTextures(int a)
+void Field_LoadMapTextures(int areaId)
 {
-    void *p = (void *)BgField_Get();
-    if (p)
-        BgField_LoadTextures((int)p, a);
+    void *bgField = (void *)BgField_Get();
+    if (bgField)
+        BgField_LoadTextures((int)bgField, areaId);
 }
 
 void Field_ReleaseMapResources(void)
 {
-    void *p = (void *)BgField_Get();
-    if (p)
-        BgField_ReleaseResources((int *)p);
+    void *bgField = (void *)BgField_Get();
+    if (bgField)
+        BgField_ReleaseResources((int *)bgField);
 }
 
 int Field_LoadParamList(void)
 {
-    int r0 = (int)File_Load((const char *)(&D_08A20200), 0, 0, -1, 0, 0);
-    g_FieldParamTable = r0;
+    int table = (int)File_Load((const char *)(&D_08A20200), 0, 0, -1, 0, 0);
+    g_FieldParamTable = table;
     return 0x1;
 }
 
@@ -475,58 +475,58 @@ typedef struct Table {
 
 int Field_FindParam(int id, FieldView *out)
 {
-    Table *d020;
+    Table *table;
     int y40;
     FieldView *field;
     if (!(*(Table **)&g_FieldParamTable)) {
         return 0;
     }
-    int i, n, r;
-    d020 = (*(Table **)&g_FieldParamTable);
-    r = 0;
-    n = (*(Table **)&g_FieldParamTable)->count;
-    field = (FieldView *)(1 + d020);
-    for (i = 0; i < n; i++, field++) {
+    int i, count, found;
+    table = (*(Table **)&g_FieldParamTable);
+    found = 0;
+    count = (*(Table **)&g_FieldParamTable)->count;
+    field = (FieldView *)(1 + table);
+    for (i = 0; i < count; i++, field++) {
         if (field->id == id) {
             *((FieldView *)out) = *field;
             y40 = 1;
-            r = y40;
+            found = y40;
             break;
         }
     }
-    return r;
+    return found;
 }
 
-int Field_RequestResidentPak(int id)
+int Field_RequestResidentPak(int areaId)
 {
     char a[256], b[256];
-    int k;
-    BgField *bg;
-    if (Area_IsDungeon(id) != 0 || Area_UsesDungeonPaks(id) != 0) {
-        bg = (BgField *)BgField_Get();
-        if (bg != 0) {
-            k = 1;
-            if (bg->residentKind == k)
+    int kind;
+    BgField *bgField;
+    if (Area_IsDungeon(areaId) != 0 || Area_UsesDungeonPaks(areaId) != 0) {
+        bgField = (BgField *)BgField_Get();
+        if (bgField != 0) {
+            kind = 1;
+            if (bgField->residentKind == kind)
                 return 0;
-            bg->residentKind = k;
+            bgField->residentKind = kind;
             sprintf(a, D_08A20220);
             Pak_Request(a, 0, -1, 0, 0);
         }
     } else {
-        bg = (BgField *)BgField_Get();
-        if (bg != 0) {
-            k = 2;
-            if (bg->residentKind == k)
+        bgField = (BgField *)BgField_Get();
+        if (bgField != 0) {
+            kind = 2;
+            if (bgField->residentKind == kind)
                 return 0;
-            bg->residentKind = k;
+            bgField->residentKind = kind;
             sprintf(b, D_08A20238);
             Pak_Request(b, 0, -1, 0, 0);
         }
     }
     {
-        int r = 1;
-        g_ResidentRequested = r;
-        return r;
+        int result = 1;
+        g_ResidentRequested = result;
+        return result;
     }
 }
 
@@ -539,34 +539,34 @@ int Field_IsResidentPakReady(void)
 
 void Field_ReleaseResidentPak(void)
 {
-    int iVar1;
-    unsigned char auStack_110[256];
+    int bgField;
+    unsigned char path[256];
 
-    iVar1 = BgField_Get();
-    if (iVar1 != 0) {
-        if (*(int *)(iVar1 + 0x1ac) == 1) {
-            sprintf((char *)auStack_110, D_08A20250);
+    bgField = BgField_Get();
+    if (bgField != 0) {
+        if (*(int *)(bgField + 0x1ac) == 1) {
+            sprintf((char *)path, D_08A20250);
         } else {
-            sprintf((char *)auStack_110, D_08A2026C);
+            sprintf((char *)path, D_08A2026C);
         }
-        Pak_ReleaseByName((int)auStack_110);
-        Pak_Release((int)auStack_110);
+        Pak_ReleaseByName((int)path);
+        Pak_Release((int)path);
     }
 }
 
 void Field_ReleaseResidentIfChanged(void)
 {
-    int temp_s0;
-    int temp_s1;
+    int bgField;
+    int areaId;
 
-    temp_s1 = (*(int *)((char *)(Field_Get()) + 0x50));
-    temp_s0 = BgField_Get();
-    if ((Area_IsDungeon(temp_s1) != 0) || (Area_UsesDungeonPaks(temp_s1) != 0)) {
-        if ((temp_s0 != 0) && ((*(int *)((char *)temp_s0 + 0x1AC)) != 1)) {
+    areaId = (*(int *)((char *)(Field_Get()) + 0x50));
+    bgField = BgField_Get();
+    if ((Area_IsDungeon(areaId) != 0) || (Area_UsesDungeonPaks(areaId) != 0)) {
+        if ((bgField != 0) && ((*(int *)((char *)bgField + 0x1AC)) != 1)) {
             Field_ReleaseResidentData();
             Field_ReleaseResidentPak();
         }
-    } else if ((temp_s0 != 0) && ((*(int *)((char *)temp_s0 + 0x1AC)) == 1)) {
+    } else if ((bgField != 0) && ((*(int *)((char *)bgField + 0x1AC)) == 1)) {
         Field_ReleaseResidentData();
         Field_ReleaseResidentPak();
     }
@@ -638,9 +638,9 @@ int Field_Get(void)
     return (int)g_FieldScene;
 }
 
-void Field_SetSkipNext(unsigned char x)
+void Field_SetSkipNext(unsigned char skip)
 {
-    g_FieldSkipNext = x;
+    g_FieldSkipNext = skip;
 }
 
 unsigned char Field_GetSkipNext(void)
@@ -650,8 +650,8 @@ unsigned char Field_GetSkipNext(void)
 
 int Field_IsActive(void)
 {
-    int r0 = Field_Get();
-    return (r0 != 0);
+    int scene = Field_Get();
+    return (scene != 0);
 }
 
 void Field_Destroy(void)
@@ -661,175 +661,175 @@ void Field_Destroy(void)
 
 void Field_Unload(void)
 {
-    int r0 = Field_Get();
-    if (r0 == 0) {
+    int scene = Field_Get();
+    if (scene == 0) {
         return;
     }
-    FieldScene_Unload((FieldScene *)r0);
+    FieldScene_Unload((FieldScene *)scene);
     BgField_ReleaseMapPak();
 }
 
 int Field_GetInfo(void)
 {
-    int temp_v0;
-    int var_v0;
+    int scene;
+    int result;
 
-    temp_v0 = Field_Get();
-    var_v0 = 0;
-    if (temp_v0 != 0) {
-        var_v0 = temp_v0 + 0x48;
+    scene = Field_Get();
+    result = 0;
+    if (scene != 0) {
+        result = scene + 0x48;
     }
-    return var_v0;
+    return result;
 }
 
-void Field_SetFlag(int p0)
+void Field_SetFlag(int flag)
 {
-    FieldScene *r0 = (FieldScene *)Field_Get();
-    if (r0 == 0) {
+    FieldScene *scene = (FieldScene *)Field_Get();
+    if (scene == 0) {
         return;
     }
-    r0->flags = (r0->flags | p0);
+    scene->flags = (scene->flags | flag);
 }
 
 int Field_GetFlags(void)
 {
-    int ret;
-    FieldScene *r0 = (FieldScene *)Field_Get();
-    if (r0 != 0) {
-        ret = r0->flags;
+    int flags;
+    FieldScene *scene = (FieldScene *)Field_Get();
+    if (scene != 0) {
+        flags = scene->flags;
     } else {
-        ret = 0x0;
+        flags = 0x0;
     }
-    return ret;
+    return flags;
 }
 
-void Field_ClearFlag(int p0)
+void Field_ClearFlag(int flag)
 {
-    FieldScene *r0 = (FieldScene *)Field_Get();
-    if (r0 == 0) {
+    FieldScene *scene = (FieldScene *)Field_Get();
+    if (scene == 0) {
         return;
     }
-    r0->flags = (r0->flags & (~p0));
+    scene->flags = (scene->flags & (~flag));
 }
 
-int Field_HasFlag(int p0)
+int Field_HasFlag(int flag)
 {
-    int ret;
-    FieldScene *r0 = (FieldScene *)Field_Get();
-    if (r0 == 0) {
-        ret = 0x0;
+    int result;
+    FieldScene *scene = (FieldScene *)Field_Get();
+    if (scene == 0) {
+        result = 0x0;
     } else {
-        ret = ((r0->flags & p0) != 0);
+        result = ((scene->flags & flag) != 0);
     }
-    return ret;
+    return result;
 }
 
-void Field_SetPointTable(int p0)
+void Field_SetPointTable(int table)
 {
-    FieldScene *r0 = (FieldScene *)Field_Get();
-    if (r0 != 0) {
-        r0->pointTable = p0;
+    FieldScene *scene = (FieldScene *)Field_Get();
+    if (scene != 0) {
+        scene->pointTable = table;
         return;
     }
 }
 
-void Field_SetPointNames(int p0)
+void Field_SetPointNames(int names)
 {
-    FieldScene *r0 = (FieldScene *)Field_Get();
-    if (r0 != 0) {
-        r0->pointNames = (void *)p0;
+    FieldScene *scene = (FieldScene *)Field_Get();
+    if (scene != 0) {
+        scene->pointNames = (void *)names;
         return;
     }
 }
 
-int Field_GetPoint(int arg0, int arg1)
+int Field_GetPoint(int index, int out)
 {
-    int temp_v0;
-    int var_v0;
+    int scene;
+    int result;
 
-    temp_v0 = Field_Get();
-    var_v0 = 0;
-    if (temp_v0 != 0) {
-        var_v0 = (int)FieldScene_GetPoint(temp_v0, arg0, (unsigned int *)arg1);
+    scene = Field_Get();
+    result = 0;
+    if (scene != 0) {
+        result = (int)FieldScene_GetPoint(scene, index, (unsigned int *)out);
     }
-    return var_v0;
+    return result;
 }
 
-int Field_FindPoint(int arg0)
+int Field_FindPoint(int name)
 {
-    int temp_v0;
-    int var_v0;
+    int scene;
+    int result;
 
-    temp_v0 = Field_Get();
-    var_v0 = -1;
-    if (temp_v0 != 0) {
-        var_v0 = FieldScene_FindPoint((FieldScene *)temp_v0, (char *)arg0);
+    scene = Field_Get();
+    result = -1;
+    if (scene != 0) {
+        result = FieldScene_FindPoint((FieldScene *)scene, (char *)name);
     }
-    return var_v0;
+    return result;
 }
 
-void Field_SetArea(int arg0)
+void Field_SetArea(int areaId)
 {
-    int temp_v0;
+    int scene;
 
-    if (arg0 != -1) {
-        temp_v0 = Field_Get();
-        if (temp_v0 != 0) {
-            (*(int *)((char *)temp_v0 + 0x50)) = arg0;
-            if ((arg0 == 0x20) || (arg0 == 0x21)) {
+    if (areaId != -1) {
+        scene = Field_Get();
+        if (scene != 0) {
+            (*(int *)((char *)scene + 0x50)) = areaId;
+            if ((areaId == 0x20) || (areaId == 0x21)) {
                 TexBank_SetUseEdram(0);
             } else {
                 TexBank_SetUseEdram(1);
             }
-            (*(int *)((char *)temp_v0 + 0x4C)) = 1;
+            (*(int *)((char *)scene + 0x4C)) = 1;
         }
     }
 }
 
 int Field_GetScript(void)
 {
-    int temp_v0;
-    int var_v0;
+    int scene;
+    int result;
 
-    temp_v0 = Field_Get();
-    var_v0 = 0;
-    if (temp_v0 != 0) {
-        var_v0 = temp_v0 + 0x80;
+    scene = Field_Get();
+    result = 0;
+    if (scene != 0) {
+        result = scene + 0x80;
     }
-    return var_v0;
+    return result;
 }
 
 void Field_CopyScript(Script *script)
 {
-    int iVar1;
-    unsigned int uVar2;
+    int fieldScript;
+    unsigned int value;
 
-    if ((((((unsigned int *)script) != (unsigned int *)0x0) && (iVar1 = Field_GetScript(), iVar1 != 0)) &&
-            (*(int *)(iVar1 + 0x88) != 0)) &&
-        (*(unsigned int *)(iVar1 + 0x4c) != 0)) {
-        ((unsigned int *)script)[0x13] = *(unsigned int *)(iVar1 + 0x4c);
-        ((unsigned int *)script)[0x12] = *(unsigned int *)(iVar1 + 0x48);
-        ((unsigned int *)script)[0x22] = *(unsigned int *)(iVar1 + 0x88);
-        uVar2 = *(unsigned int *)(iVar1 + 0x84);
+    if ((((((unsigned int *)script) != (unsigned int *)0x0) && (fieldScript = Field_GetScript(), fieldScript != 0)) &&
+            (*(int *)(fieldScript + 0x88) != 0)) &&
+        (*(unsigned int *)(fieldScript + 0x4c) != 0)) {
+        ((unsigned int *)script)[0x13] = *(unsigned int *)(fieldScript + 0x4c);
+        ((unsigned int *)script)[0x12] = *(unsigned int *)(fieldScript + 0x48);
+        ((unsigned int *)script)[0x22] = *(unsigned int *)(fieldScript + 0x88);
+        value = *(unsigned int *)(fieldScript + 0x84);
         *((unsigned int *)script) = *((unsigned int *)script) | 0x60;
-        ((unsigned int *)script)[0x21] = uVar2;
+        ((unsigned int *)script)[0x21] = value;
     }
 }
 
-void Field_RequestArea(int p0, int p1)
+void Field_RequestArea(int areaId, int entryPoint)
 {
     g_GameState.flags = (g_GameState.flags | 0x40000);
-    g_GameState.nextArea = p0;
-    g_GameState.entryPoint = p1;
+    g_GameState.nextArea = areaId;
+    g_GameState.entryPoint = entryPoint;
 }
 
-void Field_ChangeArea(int a)
+void Field_ChangeArea(int areaId)
 {
     struct FieldScene *scene = (FieldScene *)Field_Get();
     if (!scene)
         return;
-    scene->areaId = a;
-    if (a == 0x20 || a == 0x21)
+    scene->areaId = areaId;
+    if (areaId == 0x20 || areaId == 0x21)
         TexBank_SetUseEdram(0);
     else
         TexBank_SetUseEdram(1);
@@ -843,75 +843,75 @@ void Field_ChangeArea(int a)
         scene->state = 8;
 }
 
-void Field_SetScriptTable(int p0)
+void Field_SetScriptTable(int table)
 {
-    FieldScene *r0 = (FieldScene *)Field_Get();
-    if (r0 != 0) {
-        r0->scriptTable = p0;
+    FieldScene *scene = (FieldScene *)Field_Get();
+    if (scene != 0) {
+        scene->scriptTable = table;
         return;
     }
 }
 
-int Field_RunScript(int arg0)
+int Field_RunScript(int scriptId)
 {
-    int temp_v0;
-    int var_v0;
+    int scene;
+    int result;
 
-    temp_v0 = Field_Get();
-    var_v0 = 0;
-    if (temp_v0 != 0) {
-        var_v0 = FieldScene_RunScript(temp_v0, arg0);
+    scene = Field_Get();
+    result = 0;
+    if (scene != 0) {
+        result = FieldScene_RunScript(scene, scriptId);
     }
-    return var_v0;
+    return result;
 }
 
-void Field_StartBattle(int p0, int p1, int p2, int p3, float x0)
+void Field_StartBattle(int player, int enemy, int p2, int p3, float angle)
 {
-    int r0 = Field_Get();
-    if (r0 == 0) {
+    int scene = Field_Get();
+    if (scene == 0) {
         return;
     }
-    if (p0 == 0) {
+    if (player == 0) {
         return;
     }
-    if (p1 == 0) {
+    if (enemy == 0) {
         return;
     }
-    FieldScene_StartBattle((FieldScene *)r0, (Actor *)p0, (Actor *)p1, p2, p3, x0);
+    FieldScene_StartBattle((FieldScene *)scene, (Actor *)player, (Actor *)enemy, p2, p3, angle);
 }
 
 BattleParam Field_GetBattleParam(BattleParam *battleParam)
 {
-    BattleParam s;
-    int p = Field_Get();
+    BattleParam param;
+    int scene = Field_Get();
     int k;
-    if (p == 0) {
-        s.outcome = 0;
-        s.actionCount = 0;
-        s.perfectFlags = 0;
-        s.battleId = -1;
-        s.flags = 0;
+    if (scene == 0) {
+        param.outcome = 0;
+        param.actionCount = 0;
+        param.perfectFlags = 0;
+        param.battleId = -1;
+        param.flags = 0;
         for (k = 0; k < 4; k++) {
-            s.slotIds[k] = -1;
-            s.paramIds[k] = -1;
-            s.unitParams[k] = 0;
-            s.f38[k] = -1;
-            s.modelVariants[k] = 1;
-            s.costumes[k] = -1;
-            s.paramOffsets[k] = 0;
+            param.slotIds[k] = -1;
+            param.paramIds[k] = -1;
+            param.unitParams[k] = 0;
+            param.f38[k] = -1;
+            param.modelVariants[k] = 1;
+            param.costumes[k] = -1;
+            param.paramOffsets[k] = 0;
         }
-        s.battleArea = 0x82;
-        s.turnLimit = 0;
-        return s;
+        param.battleArea = 0x82;
+        param.turnLimit = 0;
+        return param;
     }
-    return *(BattleParam *)(p + 0x160);
+    return *(BattleParam *)(scene + 0x160);
 }
 
 void Field_SetBattleParam(BattleParam *battleParam)
 {
-    void *p = (void *)Field_Get();
-    if (p)
-        FieldScene_SetBattleParam((FieldScene *)p, battleParam);
+    void *scene = (void *)Field_Get();
+    if (scene)
+        FieldScene_SetBattleParam((FieldScene *)scene, battleParam);
 }
 
 struct S1;
@@ -921,14 +921,14 @@ struct S1 {
     int perfectFlags;
 };
 
-void Field_RecordPerfectBattle(void *p0Arg)
+void Field_RecordPerfectBattle(void *paramArg)
 {
-    S1 *p0 = (S1 *)p0Arg;
-    if ((p0->perfectFlags & 0x1) == 0) {
+    S1 *param = (S1 *)paramArg;
+    if ((param->perfectFlags & 0x1) == 0) {
         return;
     }
-    int r0 = Var_Get(VAR_STORY_PROGRESS);
-    if (r0 != 0x83E) {
+    int progress = Var_Get(VAR_STORY_PROGRESS);
+    if (progress != 0x83E) {
         return;
     }
     Flag_Set(FLAG_PERFECT_BATTLE, 0x1);
@@ -936,48 +936,48 @@ void Field_RecordPerfectBattle(void *p0Arg)
 
 int Field_GetEnemyKind(void)
 {
-    int ret;
-    FieldScene *r0 = (FieldScene *)Field_Get();
-    if (r0 != 0) {
-        ret = r0->enemyKind;
+    int kind;
+    FieldScene *scene = (FieldScene *)Field_Get();
+    if (scene != 0) {
+        kind = scene->enemyKind;
     } else {
-        ret = -1;
+        kind = -1;
     }
-    return ret;
+    return kind;
 }
 
 void Field_StartFadeIn(void)
 {
-    void *p = (void *)Field_Get();
-    if (p)
-        FieldScene_StartFadeIn((FieldScene *)p);
+    void *scene = (void *)Field_Get();
+    if (scene)
+        FieldScene_StartFadeIn((FieldScene *)scene);
 }
 
 void Field_ClearFade(void)
 {
-    void *p = (void *)Field_Get();
-    if (p)
-        FieldScene_ClearFade((FieldScene *)p);
+    void *scene = (void *)Field_Get();
+    if (scene)
+        FieldScene_ClearFade((FieldScene *)scene);
 }
 
 int Field_UpdateFade(void)
 {
-    int temp_v0;
+    int scene;
 
-    temp_v0 = Field_Get();
-    if (temp_v0 != 0) {
-        return FieldScene_UpdateFade((FieldScene *)temp_v0);
+    scene = Field_Get();
+    if (scene != 0) {
+        return FieldScene_UpdateFade((FieldScene *)scene);
     }
     return 1;
 }
 
 int Field_HasNoFade(void)
 {
-    int temp_v0;
+    int scene;
 
-    temp_v0 = Field_Get();
-    if (temp_v0 != 0) {
-        return FieldScene_HasNoFade((FieldScene *)temp_v0);
+    scene = Field_Get();
+    if (scene != 0) {
+        return FieldScene_HasNoFade((FieldScene *)scene);
     }
     return 1;
 }
@@ -989,34 +989,34 @@ struct T {
     unsigned char scriptFlag;
 };
 
-void Field_SetScriptFlag(unsigned char a)
+void Field_SetScriptFlag(unsigned char flag)
 {
     unsigned short new_var2;
-    struct T *t = (T *)(Field_Get());
+    struct T *scene = (T *)(Field_Get());
     unsigned char new_var;
-    new_var = a;
-    if (t) {
+    new_var = flag;
+    if (scene) {
         new_var2 = new_var;
-        t->scriptFlag = new_var2;
+        scene->scriptFlag = new_var2;
     }
 }
 
 int Field_GetScriptFlag(void)
 {
-    int ret;
-    FieldScene *r0 = (FieldScene *)Field_Get();
-    if (r0 != 0) {
-        ret = r0->scriptFlag;
+    int flag;
+    FieldScene *scene = (FieldScene *)Field_Get();
+    if (scene != 0) {
+        flag = scene->scriptFlag;
     } else {
-        ret = 0x0;
+        flag = 0x0;
     }
-    return ret;
+    return flag;
 }
 
 void Field_UpdateObjectiveTimer(void)
 {
-    int r0 = Field_HasFlag(0x1);
-    if (r0 == 0) {
+    int hasFlag = Field_HasFlag(0x1);
+    if (hasFlag == 0) {
         return;
     }
     ObjectiveTimer_Update();
@@ -1024,10 +1024,10 @@ void Field_UpdateObjectiveTimer(void)
 
 void Field_ShowObjective(void)
 {
-    int temp_v0;
+    int dungeonNext;
 
-    temp_v0 = DungeonNext_Get();
-    if ((temp_v0 != 0) && (g_ObjectiveTimerState != 3) && (DungeonNext_IsShown((DungeonNext *)temp_v0) == 0)) {
+    dungeonNext = DungeonNext_Get();
+    if ((dungeonNext != 0) && (g_ObjectiveTimerState != 3) && (DungeonNext_IsShown((DungeonNext *)dungeonNext) == 0)) {
         g_ObjectiveTimerCount = 0;
         g_ObjectiveTimerLimit = 0;
         g_ObjectiveTimerState = 3;
@@ -1045,10 +1045,10 @@ void Field_HideObjective(void)
 
 void Field_ShowObjectiveBriefly(void)
 {
-    int temp_v0;
+    int dungeonNext;
 
-    temp_v0 = DungeonNext_Get();
-    if ((temp_v0 != 0) && (g_ObjectiveTimerState != 6) && (DungeonNext_IsShown((DungeonNext *)temp_v0) == 0)) {
+    dungeonNext = DungeonNext_Get();
+    if ((dungeonNext != 0) && (g_ObjectiveTimerState != 6) && (DungeonNext_IsShown((DungeonNext *)dungeonNext) == 0)) {
         g_ObjectiveTimerCount = 0;
         g_ObjectiveTimerLimit = 0;
         g_ObjectiveTimerState = 6;
@@ -1096,16 +1096,16 @@ struct X {
 
 void Field_PlayEncounterEffect(Actor *actor, Actor *actor2)
 {
-    Vec3W m;
-    Vec3Copy h, d;
+    Vec3W midpoint;
+    Vec3Copy halfDelta, delta;
     Vec3W pos;
     Vec3WA scale;
     Vec3WA rot;
     int i, j;
-    Sub(d, ((X *)actor2)->pos, ((X *)actor)->pos);
-    Scale(h, d, 0.5f);
-    Add(m, ((X *)actor)->pos, h);
-    pos = m;
+    Sub(delta, ((X *)actor2)->pos, ((X *)actor)->pos);
+    Scale(halfDelta, delta, 0.5f);
+    Add(midpoint, ((X *)actor)->pos, halfDelta);
+    pos = midpoint;
     scale.x = 1.0f;
     scale.y = 1.0f;
     scale.z = 1.0f;

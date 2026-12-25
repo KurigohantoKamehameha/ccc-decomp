@@ -16,18 +16,18 @@ extern int D_08A2A400[4][256];
 
 char *EffectScreen_GetDrawBuffer(void)
 {
-    char *p = sceGeEdramGetAddr();
+    char *buffer = sceGeEdramGetAddr();
     if (!(g_FrameIndex & 1))
-        p += 0x44000;
-    return p;
+        buffer += 0x44000;
+    return buffer;
 }
 
 char *EffectScreen_GetShownBuffer(void)
 {
-    char *p = sceGeEdramGetAddr();
+    char *buffer = sceGeEdramGetAddr();
     if (g_FrameIndex & 1)
-        p += 0x44000;
-    return p;
+        buffer += 0x44000;
+    return buffer;
 }
 
 typedef struct Vtx {
@@ -43,15 +43,15 @@ void EffectScreen_DrawNoise(unsigned char alpha)
         for (y = 0, j = 0; j < 17; j++, y += 16) {
             int glyph = Random_Next() & 3;
             Vtx *vertex = (Vtx *)sceGuGetMemory(0xC0);
-            int n = 0;
+            int count = 0;
             for (k = 0; k < 256; k++) {
-                int c = D_08A2A400[glyph][k];
-                if (c) {
-                    vertex[n].color = alpha << 24 | c;
-                    vertex[n].x = x + k % 16;
-                    vertex[n].y = y + k / 16;
-                    vertex[n].z = 0;
-                    n++;
+                int color = D_08A2A400[glyph][k];
+                if (color) {
+                    vertex[count].color = alpha << 24 | color;
+                    vertex[count].x = x + k % 16;
+                    vertex[count].y = y + k / 16;
+                    vertex[count].z = 0;
+                    count++;
                 }
             }
             sceGuDrawArrayN(0, 0x80011C, 1, 0x10, 0, vertex);
@@ -63,14 +63,14 @@ int EffectScreen_Init(void)
 {
     sceVfpuMemset((unsigned char *)(&g_EffectWorkBuffer), 0, 0x3A0);
     (*(int *)&g_ScreenBreak) = 0;
-    int r1 = (int)EffectHeap_New(0xBE80);
-    (*(int *)&g_ScreenBreak) = r1;
-    return r1;
+    int screenBreak = (int)EffectHeap_New(0xBE80);
+    (*(int *)&g_ScreenBreak) = screenBreak;
+    return screenBreak;
 }
 
-void EffectScreen_SetWorkBuffer(int x)
+void EffectScreen_SetWorkBuffer(int buffer)
 {
-    (*(int *)g_EffectWorkBuffer) = x;
+    (*(int *)g_EffectWorkBuffer) = buffer;
 }
 
 void EffectScreen_UseDrawBuffer(void)
@@ -78,13 +78,13 @@ void EffectScreen_UseDrawBuffer(void)
     EffectScreen_SetDrawTexture(0x200, 0x200, 0x200);
 }
 
-void EffectScreen_SetDrawTexture(int p0, int p1, int p2)
+void EffectScreen_SetDrawTexture(int width, int height, int stride)
 {
-    int r0 = (int)EffectScreen_GetDrawBuffer();
+    int buffer = (int)EffectScreen_GetDrawBuffer();
     sceGuTexFunc(0, 0);
     sceGuTexFilter(0x1, 0x1);
     sceGuTexMode(0x1, 0, 0, 0);
-    sceGuTexImage(0, p0, p1, p2, (const void *)r0);
+    sceGuTexImage(0, width, height, stride, (const void *)buffer);
     sceGuScissor(0, 0, 0x1E0, 0x110);
 }
 
@@ -93,13 +93,13 @@ void EffectScreen_UseShownBuffer(void)
     EffectScreen_SetShownTexture(0x200, 0x200, 0x200);
 }
 
-void EffectScreen_SetShownTexture(int p0, int p1, int p2)
+void EffectScreen_SetShownTexture(int width, int height, int stride)
 {
-    int r0 = (int)EffectScreen_GetShownBuffer();
+    int buffer = (int)EffectScreen_GetShownBuffer();
     sceGuTexFunc(0, 0);
     sceGuTexFilter(0x1, 0x1);
     sceGuTexMode(0x1, 0, 0, 0);
-    sceGuTexImage(0, p0, p1, p2, (const void *)r0);
+    sceGuTexImage(0, width, height, stride, (const void *)buffer);
     sceGuScissor(0, 0, 0x1E0, 0x110);
 }
 
@@ -149,7 +149,7 @@ static inline void Setup(void)
     n++;                                                                                                               \
     q++
 
-void EffectScreen_DrawDistortion(Vec3 pp, Vec3 ps, int col, int arg3)
+void EffectScreen_DrawDistortion(Vec3 origin, Vec3 scale, int color, int arg3)
 {
     float px, py, wx, wy, w, h, cx, cy, xs, ys, t, r, u, tv, x, y;
     int ny, n;
@@ -158,14 +158,14 @@ void EffectScreen_DrawDistortion(Vec3 pp, Vec3 ps, int col, int arg3)
     sceGuTexOffset(0.0f, 0.0f);
     w = 512.0f;
     h = w;
-    wx = ps.x;
-    wy = ps.y;
+    wx = scale.x;
+    wy = scale.y;
     cx = w * 0.5f;
     t = h / wx;
-    px = pp.x;
+    px = origin.x;
     cy = h * 0.5f;
     xs = h * wx / h;
-    py = pp.y;
+    py = origin.y;
     ys = h * wy / h;
     n = Ceil(t) * 2 + 2;
     ny = Ceil(w / xs);
@@ -215,7 +215,7 @@ void EffectScreen_DrawDistortion(Vec3 pp, Vec3 ps, int col, int arg3)
     sceGuTexWrap(1, 1);
     sceGuEnable(4);
     sceGuEnable(9);
-    sceGuColor(col);
+    sceGuColor(color);
     sceGuDrawArray(5, (void *)0x183, n, 0, vertex);
 }
 
@@ -245,11 +245,11 @@ typedef struct Arg {
     n++;                                                                                                               \
     q++
 
-void EffectScreen_DrawKind9(void *s)
+void EffectScreen_DrawKind9(void *arg)
 {
     Mat44A proj, view, world;
     Vec3WA at, eye, up;
-    int st = (int)sceGuGetAllStatus();
+    int status = (int)sceGuGetAllStatus();
     int n, ny, r, g, b, a;
     float w, h, sp, wx, zoom, wy, hx, hy, zx, zy, t, u, tv, x, y;
     DrawKind9Vtx *vertex, *q;
@@ -277,18 +277,18 @@ void EffectScreen_DrawKind9(void *s)
     w = 512.0f;
     h = w;
     wx = 3.0f;
-    zoom = ((Arg *)s)->zoom;
+    zoom = ((Arg *)arg)->zoom;
     Vec3 pos;
-    pos.x = ((Arg *)s)->pos.x;
-    pos.y = ((Arg *)s)->pos.y;
-    pos.z = ((Arg *)s)->pos.z;
-    r = ((Arg *)s)->r;
-    g = ((Arg *)s)->g;
-    b = ((Arg *)s)->b;
+    pos.x = ((Arg *)arg)->pos.x;
+    pos.y = ((Arg *)arg)->pos.y;
+    pos.z = ((Arg *)arg)->pos.z;
+    r = ((Arg *)arg)->r;
+    g = ((Arg *)arg)->g;
+    b = ((Arg *)arg)->b;
     hx = w * 0.5f;
     hy = h * 0.5f;
     wy = h * wx / w;
-    a = ((Arg *)s)->a;
+    a = ((Arg *)arg)->a;
     t = w / wx;
     zy = w * zoom / h;
     int nx = Ceil(t) * 2 + 2;
@@ -303,28 +303,28 @@ void EffectScreen_DrawKind9(void *s)
     n = 1;
     q = vertex + 1;
     for (t = 0.0f; t < w; t += wx) {
-        u = t / w - ((Arg *)s)->amount * zoom * ((t - vertex->x) / hx);
-        tv = 1.0f - ((Arg *)s)->amount * zy * ((h - vertex->y) / hy);
+        u = t / w - ((Arg *)arg)->amount * zoom * ((t - vertex->x) / hx);
+        tv = 1.0f - ((Arg *)arg)->amount * zy * ((h - vertex->y) / hy);
         DrawKind9VTX(q, u, tv, (float)(int)t, (float)(int)h);
     }
     for (t = 0.0f; t < h; t += wy) {
         tv = 1.0f - t / h;
-        u = 1.0f - ((Arg *)s)->amount * zoom * ((w - vertex->x) / hx);
+        u = 1.0f - ((Arg *)arg)->amount * zoom * ((w - vertex->x) / hx);
         y = h - t;
-        tv -= ((Arg *)s)->amount * zy * ((y - vertex->y) / hy);
+        tv -= ((Arg *)arg)->amount * zy * ((y - vertex->y) / hy);
         DrawKind9VTX(q, u, tv, (float)(int)w, (float)(int)y);
     }
     for (t = 0.0f; t < w; t += wx) {
         x = w - t;
-        u = 1.0f - t / w - ((Arg *)s)->amount * zoom * ((x - vertex->x) / hx);
+        u = 1.0f - t / w - ((Arg *)arg)->amount * zoom * ((x - vertex->x) / hx);
         tv = 0.0f;
-        tv += ((Arg *)s)->amount * zy * vertex->y / hy;
+        tv += ((Arg *)arg)->amount * zy * vertex->y / hy;
         DrawKind9VTX(q, u, tv, (float)(int)x, 0.0f);
     }
     for (t = 0.0f; t < h; t += wy) {
         u = 0.0f;
-        u += ((Arg *)s)->amount * zoom * pos.x / hx;
-        tv = t / h - ((Arg *)s)->amount * zy * ((t - pos.y) / hy);
+        u += ((Arg *)arg)->amount * zoom * pos.x / hx;
+        tv = t / h - ((Arg *)arg)->amount * zy * ((t - pos.y) / hy);
         DrawKind9VTX(q, u, tv, 0.0f, (float)(int)t);
     }
     q->u = vertex[1].u;
@@ -338,7 +338,7 @@ void EffectScreen_DrawKind9(void *s)
     sceGuEnable(4);
     sceGuEnable(9);
     sceGuDrawArray(5, (void *)0x19F, n, 0, vertex);
-    sceGuSetAllStatus((void *)st);
+    sceGuSetAllStatus((void *)status);
     sceGuTexScale(1.0f, 1.0f);
     sceGuTexFunc(0, 1);
     sceGuTexFilter(0, 0);
@@ -352,14 +352,14 @@ typedef struct CopyToWorkVtx {
     short z;
 } CopyToWorkVtx;
 
-void EffectScreen_CopyToWork(int a0)
+void EffectScreen_CopyToWork(int color)
 {
-    void *tex = EffectScreen_GetShownBuffer();
+    void *shownBuffer = EffectScreen_GetShownBuffer();
     int state = (int)sceGuGetAllStatus();
-    void *fb = (*(void **)g_EffectWorkBuffer);
-    if (fb) {
+    void *workBuffer = (*(void **)g_EffectWorkBuffer);
+    if (workBuffer) {
         CopyToWorkVtx *vertex;
-        sceGuDrawBufferList((void *)1, (int *)fb, 0x100);
+        sceGuDrawBufferList((void *)1, (int *)workBuffer, 0x100);
         sceGuDisable(5);
         sceGuTexFilter(1, 1);
         sceGuTexFunc(0, 0);
@@ -370,7 +370,7 @@ void EffectScreen_CopyToWork(int a0)
         sceGuDisable(1);
         sceGuClear(1);
         sceGuSetStatus(0x15, 0);
-        sceGuTexImage(0, 0x200, 0x200, 0x200, tex);
+        sceGuTexImage(0, 0x200, 0x200, 0x200, shownBuffer);
         vertex = (CopyToWorkVtx *)sceGuGetMemory(0xA0);
         vertex[0].u = 0;
         vertex[0].v = 0;
@@ -453,7 +453,7 @@ void EffectScreen_CopyToWork(int a0)
         vertex[15].y = 0x80;
         vertex[15].z = 0;
         sceGuEnable(9);
-        sceGuColor(a0);
+        sceGuColor(color);
         sceGuDrawArray(6, (void *)0x800102, 0x10, 0, vertex);
     }
     sceGuSetAllStatus((void *)state);

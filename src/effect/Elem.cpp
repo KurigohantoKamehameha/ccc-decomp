@@ -39,34 +39,34 @@ struct S1 {
 
 void Elem_ClearNoFail(Item *item)
 {
-    S1 *p0 = (S1 *)item;
-    p0->positionKeys = 0;
-    p0->shapeKeys = 0;
-    p0->directionKeys = 0;
-    p0->rateKeys = 0;
-    p0->textureKeys = 0;
-    p0->uvKeys = 0;
-    p0->uvKeys2 = 0;
-    p0->scaleKeys = 0;
-    p0->speedKeys = 0;
-    p0->colorKeys = 0;
-    p0->rotationKeys = 0;
-    p0->forceKeys = 0;
-    p0->offsetKeys = 0;
-    p0->flags = 0;
-    p0->particleLife = 0;
-    p0->startTime = 0.0f;
-    p0->endTime = 0.0f;
-    p0->time = 0.0f;
-    p0->lastSpawnTime = 0.0f;
-    p0->id = -1;
-    p0->parentEmitter = -1;
-    p0->priority = 0;
-    if (!(p0->quads == 0)) {
-        EffectHeap_Free((void *)p0->quads);
-        p0->quads = 0;
+    S1 *emitter = (S1 *)item;
+    emitter->positionKeys = 0;
+    emitter->shapeKeys = 0;
+    emitter->directionKeys = 0;
+    emitter->rateKeys = 0;
+    emitter->textureKeys = 0;
+    emitter->uvKeys = 0;
+    emitter->uvKeys2 = 0;
+    emitter->scaleKeys = 0;
+    emitter->speedKeys = 0;
+    emitter->colorKeys = 0;
+    emitter->rotationKeys = 0;
+    emitter->forceKeys = 0;
+    emitter->offsetKeys = 0;
+    emitter->flags = 0;
+    emitter->particleLife = 0;
+    emitter->startTime = 0.0f;
+    emitter->endTime = 0.0f;
+    emitter->time = 0.0f;
+    emitter->lastSpawnTime = 0.0f;
+    emitter->id = -1;
+    emitter->parentEmitter = -1;
+    emitter->priority = 0;
+    if (!(emitter->quads == 0)) {
+        EffectHeap_Free((void *)emitter->quads);
+        emitter->quads = 0;
     }
-    ParticleList_Free((int)((char *)p0 + 224));
+    ParticleList_Free((int)((char *)emitter + 224));
 }
 
 static inline void SetId(Emitter *emitter, short id)

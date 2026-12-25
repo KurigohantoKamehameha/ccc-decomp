@@ -6,29 +6,29 @@
 #include "game/prop_table_funcs.h"
 #include "game/prop_table_globals.h"
 
-void FieldAsset_Create(int a)
+void FieldAsset_Create(int count)
 {
-    AssetTable_Create(a);
+    AssetTable_Create(count);
 }
 
-void FieldAsset_SetModel(int a, int b)
+void FieldAsset_SetModel(int index, int model)
 {
-    AssetTable_SetModel(a, b);
+    AssetTable_SetModel(index, model);
 }
 
-int FieldAsset_GetModel(int a)
+int FieldAsset_GetModel(int index)
 {
-    return AssetTable_GetModel(a);
+    return AssetTable_GetModel(index);
 }
 
-void FieldAsset_SetCollision(int a, int b)
+void FieldAsset_SetCollision(int index, int collision)
 {
-    AssetTable_SetCollision(a, b);
+    AssetTable_SetCollision(index, collision);
 }
 
-int FieldAsset_GetCollision(int a)
+int FieldAsset_GetCollision(int index)
 {
-    return AssetTable_GetCollision(a);
+    return AssetTable_GetCollision(index);
 }
 
 void FieldAsset_Clear(void)
@@ -51,9 +51,9 @@ void FieldAsset_ClearCollisions(void)
     CollisionList_Clear();
 }
 
-void FieldAsset_CreateProps(int a)
+void FieldAsset_CreateProps(int count)
 {
-    PropTable_Create(a);
+    PropTable_Create(count);
 }
 
 void FieldAsset_DestroyProps(void)
@@ -66,18 +66,18 @@ void FieldAsset_LoadProp(int a, int b, int c, int d)
     PropTable_Load(a, b, c, d);
 }
 
-void FieldAsset_SetPropLoop(int a, int b)
+void FieldAsset_SetPropLoop(int index, int loop)
 {
-    PropTable_SetModelLoop(a, b);
+    PropTable_SetModelLoop(index, loop);
 }
 
-void FieldAsset_SetPropColor(int p0, int p1, int p2, int p3, int p4, int p5, float x0)
+void FieldAsset_SetPropColor(int index, int p1, int p2, int p3, int p4, int p5, float speed)
 {
-    int r0 = PropTable_Get(p0);
-    if (r0 == 0) {
+    int model = PropTable_Get(index);
+    if (model == 0) {
         return;
     }
-    FieldModel_SetPaletteAnim((FieldModel *)r0, p1, p2, p3, p4, p5, x0);
+    FieldModel_SetPaletteAnim((FieldModel *)model, p1, p2, p3, p4, p5, speed);
 }
 
 int FieldAsset_GetPropCount(void)
@@ -85,10 +85,10 @@ int FieldAsset_GetPropCount(void)
     return g_PropCount;
 }
 
-int FieldAsset_GetProp(int arg0)
+int FieldAsset_GetProp(int index)
 {
-    if (arg0 < g_PropCount) {
-        return PropTable_Get(arg0);
+    if (index < g_PropCount) {
+        return PropTable_Get(index);
     }
     return 0;
 }
@@ -130,8 +130,8 @@ void FieldAsset_RestorePropColors(void)
     }
 }
 
-int FieldAsset_AddCollision(int p0, int arg1, void *arg2)
+int FieldAsset_AddCollision(int data, int arg1, void *matrix)
 {
-    int r0 = CollisionList_Add(p0, 0, (int)arg2);
-    return r0;
+    int result = CollisionList_Add(data, 0, (int)matrix);
+    return result;
 }

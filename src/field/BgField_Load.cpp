@@ -176,8 +176,8 @@ void BgField_Load(BgFieldView *bgField, int id)
     bgField->id = id;
     BgField_ResetState(bgField);
     if (FieldDirectory_Find(id, (FieldDirectory *)&dir)) {
-        int nm = 0, n1 = 0, n2 = 0, n3 = 0, n4 = 0;
-        int mx = 5;
+        int modelCount = 0, uvCount = 0, motionCount = 0, materialCount = 0, colorCount = 0;
+        int maxCount = 5;
         for (i = 0; i < dir.n; i++) {
             char *name = dir.e[i];
             char *ext = Path_GetExt(name);
@@ -207,46 +207,46 @@ void BgField_Load(BgFieldView *bgField, int id)
                 } else if (!strcmp(ext, D_08A20100)) {
                     bgField->navigation = NavGrid_Load(file);
                 } else if (!strcmp(ext, D_08A20104) && strstr(name, D_08A20108)) {
-                    if (nm <= mx) {
-                        Md *models = &bgField->models[nm];
-                        if (nm == 0)
+                    if (modelCount <= maxCount) {
+                        Md *models = &bgField->models[modelCount];
+                        if (modelCount == 0)
                             Model_Load((unsigned int *)(&models->model), (unsigned int)file, 0x12, 0);
                         else
                             Model_Load((unsigned int *)(&models->model), (unsigned int)file, 2, 0);
                         Model_SetScale((Model *)&models->model, 0.1f);
                         models->flags |= 1;
                         models->color = models->model.color;
-                        nm++;
+                        modelCount++;
                     }
                 } else if (!strcmp(ext, D_08A20110) && strstr(name, D_08A20108)) {
-                    if (n2 <= mx) {
-                        Md *d = &bgField->models[nm - 1];
-                        Motion_LoadFile((Motion *)&d->motion, file);
-                        d->motionId = 0;
-                        Model_AddMotion((Model *)&d->model, (Motion *)&d->motion);
-                        Model_PlayMotion((Model *)&d->model, 0, 0, 1, 0, 0.0f);
-                        n2++;
+                    if (motionCount <= maxCount) {
+                        Md *model = &bgField->models[modelCount - 1];
+                        Motion_LoadFile((Motion *)&model->motion, file);
+                        model->motionId = 0;
+                        Model_AddMotion((Model *)&model->model, (Motion *)&model->motion);
+                        Model_PlayMotion((Model *)&model->model, 0, 0, 1, 0, 0.0f);
+                        motionCount++;
                     }
                 } else if (!strcmp(ext, D_08A20114) && strstr(name, D_08A20108)) {
-                    if (n1 <= mx) {
-                        Md *d = &bgField->models[nm - 1];
-                        UvAnimData_LoadFile((UvAnimData *)&d->uvAnim, file);
-                        Model_SetUvAnim((Model *)&d->model, &d->uvAnim);
-                        n1++;
+                    if (uvCount <= maxCount) {
+                        Md *model = &bgField->models[modelCount - 1];
+                        UvAnimData_LoadFile((UvAnimData *)&model->uvAnim, file);
+                        Model_SetUvAnim((Model *)&model->model, &model->uvAnim);
+                        uvCount++;
                     }
                 } else if (!strcmp(ext, D_08A2011C) && strstr(name, D_08A20108)) {
-                    if (n3 <= mx) {
-                        Md *d = &bgField->models[nm - 1];
-                        MaterialAnim_LoadFile((MaterialAnim *)&d->materialAnim, file);
-                        Model_SetMaterialAnim((Model *)&d->model, (MaterialAnim *)&d->materialAnim);
-                        n3++;
+                    if (materialCount <= maxCount) {
+                        Md *model = &bgField->models[modelCount - 1];
+                        MaterialAnim_LoadFile((MaterialAnim *)&model->materialAnim, file);
+                        Model_SetMaterialAnim((Model *)&model->model, (MaterialAnim *)&model->materialAnim);
+                        materialCount++;
                     }
                 } else if (!strcmp(ext, D_08A20124) && strstr(name, D_08A20108)) {
-                    if (n4 <= mx) {
-                        Md *d = &bgField->models[nm - 1];
-                        ColorAnim_Load((ColorAnim *)&d->colorAnim, file);
-                        Model_SetColorAnim((Model *)&d->model, (int)(&d->colorAnim));
-                        n4++;
+                    if (colorCount <= maxCount) {
+                        Md *model = &bgField->models[modelCount - 1];
+                        ColorAnim_Load((ColorAnim *)&model->colorAnim, file);
+                        Model_SetColorAnim((Model *)&model->model, (int)(&model->colorAnim));
+                        colorCount++;
                     }
                 } else if (!strcmp(ext, D_08A2012C)) {
                     if (strstr(name, D_08A20130)) {

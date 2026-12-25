@@ -6,9 +6,9 @@
 
 #define MIN(a, b) ((a) <= (b) ? (a) : (b))
 
-void BgField_PlayModel(BgField *bgField, int i, bool on)
+void BgField_PlayModel(BgField *bgField, int index, bool on)
 {
-    BgFieldModel *model = &((BgFieldModel *)bgField->models)[i];
+    BgFieldModel *model = &((BgFieldModel *)bgField->models)[index];
     if (model == 0 || !(model->flags & 1))
         return;
     if (((int)model->model.motion) != 0) {

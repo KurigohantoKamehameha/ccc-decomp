@@ -26,34 +26,34 @@ struct H {
 void *NavGrid_Load(char *name)
 {
     Hp hp;
-    H *h = (H *)File_Load(name, 0, 0, -1, 0, 0);
-    if (!h)
+    H *grid = (H *)File_Load(name, 0, 0, -1, 0, 0);
+    if (!grid)
         return 0;
-    if (!(h->flags & 1)) {
+    if (!(grid->flags & 1)) {
         int i;
-        h->cells = h->cells ? h->cells + (int)&h->cells : 0;
-        h->routes = h->routes ? (int *)((char *)h->routes + (int)&h->routes) : 0;
-        for (i = 0; i < h->n; i++) {
-            h->routes[i] = h->routes[i] ? h->routes[i] + (int)&h->routes[i] : 0;
+        grid->cells = grid->cells ? grid->cells + (int)&grid->cells : 0;
+        grid->routes = grid->routes ? (int *)((char *)grid->routes + (int)&grid->routes) : 0;
+        for (i = 0; i < grid->n; i++) {
+            grid->routes[i] = grid->routes[i] ? grid->routes[i] + (int)&grid->routes[i] : 0;
         }
-        h->flags |= 1;
+        grid->flags |= 1;
     }
-    return h;
+    return grid;
 }
 
-void NavGrid_Free(int a)
+void NavGrid_Free(int navGrid)
 {
-    File_Free((void *)a);
+    File_Free((void *)navGrid);
 }
 
-int NavGrid_GetDirection(NavGrid *navGrid, const void *a, const void *b)
+int NavGrid_GetDirection(NavGrid *navGrid, const void *from, const void *to)
 {
     int x0, z0, x1, z1, c0, c1;
     if (navGrid) {
-        x0 = (int)((((float *)a)[0] - navGrid->originX) * 0.25f);
-        z0 = (int)((((float *)a)[2] - navGrid->originZ) * 0.25f);
-        x1 = (int)((((float *)b)[0] - navGrid->originX) * 0.25f);
-        z1 = (int)((((float *)b)[2] - navGrid->originZ) * 0.25f);
+        x0 = (int)((((float *)from)[0] - navGrid->originX) * 0.25f);
+        z0 = (int)((((float *)from)[2] - navGrid->originZ) * 0.25f);
+        x1 = (int)((((float *)to)[0] - navGrid->originX) * 0.25f);
+        z1 = (int)((((float *)to)[2] - navGrid->originZ) * 0.25f);
         if (x0 >= 0 && x0 < navGrid->width && z0 >= 0 && z0 < navGrid->height && x1 >= 0 && x1 < navGrid->width &&
             z1 >= 0 && z1 < navGrid->height) {
             c0 = navGrid->cells[z0 * navGrid->width + x0];
@@ -67,41 +67,41 @@ int NavGrid_GetDirection(NavGrid *navGrid, const void *a, const void *b)
     return 0;
 }
 
-short NavGrid_GetDistance(NavGrid *navGrid, const void *a, const void *b)
+short NavGrid_GetDistance(NavGrid *navGrid, const void *from, const void *to)
 {
     int x0, z0, x1, z1, c0, c1;
-    short r = -1;
+    short result = -1;
     if (navGrid) {
-        x0 = (int)((((float *)a)[0] - navGrid->originX) * 0.25f);
-        z0 = (int)((((float *)a)[2] - navGrid->originZ) * 0.25f);
-        x1 = (int)((((float *)b)[0] - navGrid->originX) * 0.25f);
-        z1 = (int)((((float *)b)[2] - navGrid->originZ) * 0.25f);
+        x0 = (int)((((float *)from)[0] - navGrid->originX) * 0.25f);
+        z0 = (int)((((float *)from)[2] - navGrid->originZ) * 0.25f);
+        x1 = (int)((((float *)to)[0] - navGrid->originX) * 0.25f);
+        z1 = (int)((((float *)to)[2] - navGrid->originZ) * 0.25f);
         if (x0 >= 0 && x0 < navGrid->width && z0 >= 0 && z0 < navGrid->height && x1 >= 0 && x1 < navGrid->width &&
             z1 >= 0 && z1 < navGrid->height) {
             c0 = navGrid->cells[z0 * navGrid->width + x0];
-            if (c0 != r) {
+            if (c0 != result) {
                 c1 = navGrid->cells[z1 * navGrid->width + x1];
-                if (c1 != r)
+                if (c1 != result)
                     return (unsigned)(navGrid->routes[c0][c1] & 0xFFF0) >> 4;
             }
         }
     }
-    return r;
+    return result;
 }
 
-void NavGrid_DirToVec(Vec3 *v, short d)
+void NavGrid_DirToVec(Vec3 *out, short dir)
 {
-    v->x = 0.0f;
-    v->y = 0.0f;
-    v->z = 0.0f;
-    if (d & 1)
-        v->z = -1.0f;
-    else if (d & 2)
-        v->z = 1.0f;
-    else if (d & 4)
-        v->x = -1.0f;
-    else if (d & 8)
-        v->x = 1.0f;
+    out->x = 0.0f;
+    out->y = 0.0f;
+    out->z = 0.0f;
+    if (dir & 1)
+        out->z = -1.0f;
+    else if (dir & 2)
+        out->z = 1.0f;
+    else if (dir & 4)
+        out->x = -1.0f;
+    else if (dir & 8)
+        out->x = 1.0f;
 }
 
 void NavGrid_GetCellCenter(NavGrid *navGrid, Vec3 *in, Vec3 *out)
@@ -125,24 +125,24 @@ static inline unsigned short Next(unsigned int *a)
     return (*a >> 16) & 0x7FFF;
 }
 
-int NavGrid_FindNearbyCell(NavGrid *navGrid, Vec3 *pos, int r, Vec3 *out)
+int NavGrid_FindNearbyCell(NavGrid *navGrid, Vec3 *pos, int radius, Vec3 *out)
 {
     int list[25];
     unsigned int seed;
     unsigned int *ps = &seed;
     int best;
-    int n, i, j, x, z, c, d, lo, e, hi;
+    int count, i, j, x, z, c, bestDist, lo, e, hi;
     if (!navGrid)
         return 0;
     x = (int)((pos->x - navGrid->originX) * 0.25f);
     z = (int)((pos->z - navGrid->originZ) * 0.25f);
     if (x < 0 || x >= navGrid->width || z < 0 || z >= navGrid->height)
         return 0;
-    lo = -r;
-    hi = r;
-    e = r;
-    n = 0;
-    for (i = -r; i < e; i++) {
+    lo = -radius;
+    hi = radius;
+    e = radius;
+    count = 0;
+    for (i = -radius; i < e; i++) {
         int k = i + z;
         if (k < 0 || k >= navGrid->height)
             continue;
@@ -152,8 +152,8 @@ int NavGrid_FindNearbyCell(NavGrid *navGrid, Vec3 *pos, int r, Vec3 *out)
                 continue;
             at = s + k * navGrid->width;
             if ((i || j) && i != 1 && j != 1 && ((int *)navGrid->cells)[at] != -1) {
-                list[n] = at;
-                n++;
+                list[count] = at;
+                count++;
             }
         }
     }
@@ -164,23 +164,23 @@ int NavGrid_FindNearbyCell(NavGrid *navGrid, Vec3 *pos, int r, Vec3 *out)
     if (c == -1)
         return 0;
     best = -1;
-    d = 9999999;
-    for (i = 0; i < n; i++) {
+    bestDist = 9999999;
+    for (i = 0; i < count; i++) {
         int k = ((int *)navGrid->cells)[list[i]], take;
         if (k == -1)
             continue;
         take = 0;
 #define DIST ((int)((unsigned int)(((short **)navGrid->routes)[c][k] & 0xFFF0) >> 4))
-        if (DIST >= d && DIST < 4) {
+        if (DIST >= bestDist && DIST < 4) {
             seed = rand();
             if (Next(&seed) % 10 < 5)
                 take = 1;
         }
-        if (DIST < d)
+        if (DIST < bestDist)
             take = 1;
         if (take) {
             best = list[i];
-            d = DIST;
+            bestDist = DIST;
         }
     }
     if (best == -1)

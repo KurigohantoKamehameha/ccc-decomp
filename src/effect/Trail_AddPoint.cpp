@@ -21,7 +21,7 @@ struct Trail {
     Vec3 axis;
 };
 
-void Trail_AddPoint(Trail *trail, float *m, float width, float maxLen)
+void Trail_AddPoint(Trail *trail, float *matrix, float width, float maxLen)
 {
     float dist = 0.0f;
     Vec3 dir = {0.0f, 1.0f, 0.0f};
@@ -29,13 +29,13 @@ void Trail_AddPoint(Trail *trail, float *m, float width, float maxLen)
     int i;
     if (trail->flags & 1) {
         Vec3 pos;
-        pos.x = m[12];
-        pos.y = m[13];
-        pos.z = m[14];
-        float *mat = m;
+        pos.x = matrix[12];
+        pos.y = matrix[13];
+        pos.z = matrix[14];
+        float *mat = matrix;
         trail->flags &= ~1;
-        int cnt = Trail_CountActive(trail);
-        if (cnt != 0) {
+        int activeCount = Trail_CountActive(trail);
+        if (activeCount != 0) {
             for (i = trail->n - 1; i >= 0; i--) {
                 if (trail->seg[i].active) {
                     dist = Vec3_DistanceSq(&pos, &trail->seg[i].pos);
@@ -57,7 +57,7 @@ void Trail_AddPoint(Trail *trail, float *m, float width, float maxLen)
         Vfpu_Vec3Normalize(&dir, &dir);
         Vfpu_Vec3Scale(&dir, &dir, width);
         Seg *cur;
-        if (cnt == 0) {
+        if (activeCount == 0) {
             cur = &trail->seg[0];
         } else {
             if ((unsigned int)(last + 1) >= (unsigned int)trail->n)
@@ -67,7 +67,7 @@ void Trail_AddPoint(Trail *trail, float *m, float width, float maxLen)
         cur->dir = dir;
         cur->pos = pos;
         cur->active = 1;
-        if (cnt + 1 < 2)
+        if (activeCount + 1 < 2)
             return;
         Seg *next = &trail->seg[last + 1];
         Seg *seg = next - 1;
@@ -76,12 +76,12 @@ void Trail_AddPoint(Trail *trail, float *m, float width, float maxLen)
         for (;;) {
             if (seg->len + dist > maxLen) {
                 float over = seg->len + dist - maxLen;
-                Vec3 d;
-                Vfpu_Vec3Sub(&d, &seg[1].pos, &seg->pos);
-                Vfpu_Vec3Normalize(&d, &d);
-                Vfpu_Vec3Scale(&d, &d, over);
-                Vfpu_Vec3Add(&d, &seg->pos, &d);
-                seg->pos = d;
+                Vec3 delta;
+                Vfpu_Vec3Sub(&delta, &seg[1].pos, &seg->pos);
+                Vfpu_Vec3Normalize(&delta, &delta);
+                Vfpu_Vec3Scale(&delta, &delta, over);
+                Vfpu_Vec3Add(&delta, &seg->pos, &delta);
+                seg->pos = delta;
                 seg->len = maxLen;
                 for (i = 0; (unsigned int)i < (unsigned int)trail->n; i++) {
                     if (&trail->seg[i] >= seg)

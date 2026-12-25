@@ -2,20 +2,20 @@
 #include "game/mem_funcs.h"
 #include "game/model_funcs.h"
 
-void FieldModelInstance_Dtor(int p0, int p1)
+void FieldModelInstance_Dtor(int instance, int flags)
 {
-    if (p0 == 0) {
+    if (instance == 0) {
         return;
     }
-    Model_Dtor((Model *)p0, 0x2);
-    if ((p1 & 0x1) == 0) {
+    Model_Dtor((Model *)instance, 0x2);
+    if ((flags & 0x1) == 0) {
         return;
     }
-    Mem_Free((void *)p0);
+    Mem_Free((void *)instance);
 }
 
-void *FieldModelInstance_Ctor(void *p, int b, int c, int d)
+void *FieldModelInstance_Ctor(void *instance, int b, int c, int d)
 {
-    Model_Ctor(p);
-    return p;
+    Model_Ctor(instance);
+    return instance;
 }

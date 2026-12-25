@@ -51,11 +51,11 @@ void EffectSlots_Clear(void)
     D_08A2B550 = 0;
 }
 
-void EffectSlots_SpawnAt(int key, Vec3 *v)
+void EffectSlots_SpawnAt(int key, Vec3 *position)
 {
     Effect *effect = EffectSystem_Create(key, 1);
     if (effect)
-        effect->position = *v;
+        effect->position = *position;
 }
 
 Effect *EffectSlots_Attach(Actor *actor, int id, int bone, int mode, float range)
@@ -131,22 +131,22 @@ Effect *EffectSlots_Attach(Actor *actor, int id, int bone, int mode, float range
     return effect;
 }
 
-int EffectSlots_IsEventEffect(void *arg0)
+int EffectSlots_IsEventEffect(void *effect)
 {
-    int temp_v0;
-    int var_s0;
-    int var_v0;
+    int event;
+    int hasFile;
+    int result;
 
-    temp_v0 = Event_Get();
-    var_v0 = 0;
-    if (temp_v0 != 0) {
-        var_s0 = 0;
-        if (Event_HasEffectFile((Event *)temp_v0, *(*(int **)((char *)arg0 + 8))) != 0) {
-            var_s0 = 1;
+    event = Event_Get();
+    result = 0;
+    if (event != 0) {
+        hasFile = 0;
+        if (Event_HasEffectFile((Event *)event, *(*(int **)((char *)effect + 8))) != 0) {
+            hasFile = 1;
         }
-        var_v0 = var_s0;
+        result = hasFile;
     }
-    return var_v0;
+    return result;
 }
 
 int EffectSlots_Spawn(void *arg)
@@ -233,24 +233,24 @@ void EffectSlots_DeleteEventEffects(void)
     }
 }
 
-void EffectSlots_DeleteByTarget(int key)
+void EffectSlots_DeleteByTarget(int target)
 {
     int i;
     EffectSlot *slot;
     for (i = 0, slot = g_EffectSlots; i < 36; i++, slot++) {
-        if (slot->effect && ((int)slot->effect->target) == key) {
+        if (slot->effect && ((int)slot->effect->target) == target) {
             Effect_Delete(slot->effect);
             *slot = EffectSlot();
         }
     }
 }
 
-void EffectSlots_Delete(void *o)
+void EffectSlots_Delete(void *effect)
 {
     int i;
     EffectSlot *slot;
     for (i = 0, slot = g_EffectSlots; i < 36; i++, slot++) {
-        if (slot->effect && slot->effect == o) {
+        if (slot->effect && slot->effect == effect) {
             Effect_Delete(slot->effect);
             *slot = EffectSlot();
             break;
@@ -264,61 +264,61 @@ struct Count {
 
 int EffectSlots_CountById(int id)
 {
-    int n = 0;
+    int count = 0;
     for (int i = 0; i < 0x24; i++) {
         if (g_EffectSlots[i].effect && g_EffectSlots[i].effect->key == id)
-            n++;
+            count++;
     }
-    Count c;
-    c.v = n;
-    return c.v;
+    Count holder;
+    holder.v = count;
+    return holder.v;
 }
 
 int EffectSlots_CountByActor(const char *name)
 {
-    int n = 0;
+    int count = 0;
     Actor *actor = Actor_FindByName(name);
     int i;
     for (i = 0; i < 0x24; i++) {
         if (g_EffectSlots[i].effect && g_EffectSlots[i].effect->target == actor)
-            n++;
+            count++;
     }
-    return n;
+    return count;
 }
 
-Effect *EffectSlots_GetById(int key, int n)
+Effect *EffectSlots_GetById(int key, int nth)
 {
-    int k = 0;
+    int count = 0;
     Effect *effect = 0;
     int i;
     for (i = 0; i < 0x24; i++) {
-        Effect *o = g_EffectSlots[i].effect;
-        if (o == 0)
+        Effect *candidate = g_EffectSlots[i].effect;
+        if (candidate == 0)
             continue;
-        if (o->key != key)
+        if (candidate->key != key)
             continue;
-        if (k == n) {
-            effect = o;
+        if (count == nth) {
+            effect = candidate;
             break;
         }
-        k++;
+        count++;
     }
     return effect;
 }
 
 Effect *EffectSlots_GetByActor(const char *name, int nth)
 {
-    int n = 0;
+    int count = 0;
     Effect *effect = 0;
-    int id = (int)Actor_FindByName(name);
+    int actor = (int)Actor_FindByName(name);
     int i;
     for (i = 0; i < 0x24; i++) {
-        if (g_EffectSlots[i].effect && g_EffectSlots[i].effect->target == (void *)id) {
-            if (n == nth) {
+        if (g_EffectSlots[i].effect && g_EffectSlots[i].effect->target == (void *)actor) {
+            if (count == nth) {
                 effect = g_EffectSlots[i].effect;
                 break;
             }
-            n++;
+            count++;
         }
     }
     return effect;

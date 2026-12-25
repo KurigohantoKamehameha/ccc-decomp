@@ -32,48 +32,49 @@ void Sound_Update(Sound *sound)
     if (((char *)g_Camera))
         view = *(Mat44A *)Camera_GetListenerMatrix((Camera *)(((char *)g_Camera) + 0x50));
     sound->listenerMatrix = view;
-    int n = 0;
+    int activeCount = 0;
     for (int i = 0; i < 0x32F6; i++) {
-        int ch = sound->voiceIds[i];
-        if (ch != -1) {
-            if (!At3_IsPlaying(ch)) {
+        int channel = sound->voiceIds[i];
+        if (channel != -1) {
+            if (!At3_IsPlaying(channel)) {
                 sound->voiceTimes[i] = Sound_GetStopTimeAt3(sound->voiceIds[i]);
                 sound->voiceIds[i] = -1;
             } else {
-                if (sound->fades[ch].mode == 0) {
-                    if (At3_IsFinished(ch)) {
-                        int vol = Lerp(0, sound->channels[ch].volume, sound->fades[ch].value);
-                        SetVolume(sound, ch, vol);
-                        sound->fades[ch].value += sound->fades[ch].step;
-                        if (vol >= sound->channels[ch].volume)
-                            sound->fades[ch].mode = 2;
+                if (sound->fades[channel].mode == 0) {
+                    if (At3_IsFinished(channel)) {
+                        int volume = Lerp(0, sound->channels[channel].volume, sound->fades[channel].value);
+                        SetVolume(sound, channel, volume);
+                        sound->fades[channel].value += sound->fades[channel].step;
+                        if (volume >= sound->channels[channel].volume)
+                            sound->fades[channel].mode = 2;
                     }
-                } else if (sound->fades[ch].mode == 1) {
-                    int vol = Lerp(sound->channels[ch].volume, 0, sound->fades[ch].value);
-                    SetVolume(sound, ch, vol);
-                    sound->fades[ch].value += sound->fades[ch].step;
-                    if (vol <= 0) {
-                        sound->fades[ch].mode = 2;
-                        Sound_StopAt3(ch);
-                        sound->channels[ch].voiceId = -1;
+                } else if (sound->fades[channel].mode == 1) {
+                    int volume = Lerp(sound->channels[channel].volume, 0, sound->fades[channel].value);
+                    SetVolume(sound, channel, volume);
+                    sound->fades[channel].value += sound->fades[channel].step;
+                    if (volume <= 0) {
+                        sound->fades[channel].mode = 2;
+                        Sound_StopAt3(channel);
+                        sound->channels[channel].voiceId = -1;
                     }
-                } else if (sound->fades[ch].mode == 3) {
-                    int vol = Lerp(sound->channels[ch].volume, sound->fades[ch].target, sound->fades[ch].value);
-                    SetVolume(sound, ch, vol);
-                    sound->fades[ch].value += sound->fades[ch].step;
-                    if (sound->fades[ch].value > 1.0f) {
-                        sound->fades[ch].mode = 2;
-                        vol = sound->channels[ch].volume = sound->fades[ch].target;
-                        SetVolume(sound, ch, vol);
+                } else if (sound->fades[channel].mode == 3) {
+                    int volume = Lerp(
+                        sound->channels[channel].volume, sound->fades[channel].target, sound->fades[channel].value);
+                    SetVolume(sound, channel, volume);
+                    sound->fades[channel].value += sound->fades[channel].step;
+                    if (sound->fades[channel].value > 1.0f) {
+                        sound->fades[channel].mode = 2;
+                        volume = sound->channels[channel].volume = sound->fades[channel].target;
+                        SetVolume(sound, channel, volume);
                     }
                 } else {
-                    SetVolume(sound, ch, sound->channels[ch].volume);
+                    SetVolume(sound, channel, sound->channels[channel].volume);
                 }
             }
-            At3_UpdateDelay(ch);
-            n++;
+            At3_UpdateDelay(channel);
+            activeCount++;
         }
-        if (n >= 2)
+        if (activeCount >= 2)
             break;
     }
     for (int i = 0; i < 2; i++) {

@@ -17,13 +17,13 @@ void func_08988788(void *, int, int, void *, void *, int);
 void __vec_delete(void *, int, int, void *, int, int);
 }
 
-void FieldModel_PlayAnim(int *param_1, int param_2, int param_3)
+void FieldModel_PlayAnim(int *fieldModel, int modelIndex, int motionIndex)
 {
-    unsigned int *puVar1;
+    unsigned int *model;
 
-    puVar1 = (unsigned int *)(*param_1 + param_2 * 0x240);
-    Model_AddMotion((Model *)puVar1, (Motion *)(param_1[0x19] + param_3 * 8));
-    Model_PlayMotion((Model *)puVar1, 0, 0, 1, '\0', 0.0);
+    model = (unsigned int *)(*fieldModel + modelIndex * 0x240);
+    Model_AddMotion((Model *)model, (Motion *)(fieldModel[0x19] + motionIndex * 8));
+    Model_PlayMotion((Model *)model, 0, 0, 1, '\0', 0.0);
 }
 
 void FieldModel_Delete(FieldModel *fieldModel)
@@ -71,14 +71,14 @@ struct T {
     T() { Model_Ctor(this); }
 };
 
-void *FieldModel_NewInstance(int **arg0)
+void *FieldModel_NewInstance(int **fieldModel)
 {
-    T *p = new (Heap_NewOrFail(Heap_Get(3), 0x230, 0x23, 0x10, D_089BDAE0, 0x9D)) T;
-    Model_InitFrom((Model *)p, (Model *)*arg0, **arg0, 0);
-    Model_CopyAnims((Model *)p, (Model *)*arg0);
-    if (p->motionCount)
-        Model_PlayMotion((Model *)p, 0, 0, 1, 0, 0.0f);
-    return p;
+    T *instance = new (Heap_NewOrFail(Heap_Get(3), 0x230, 0x23, 0x10, D_089BDAE0, 0x9D)) T;
+    Model_InitFrom((Model *)instance, (Model *)*fieldModel, **fieldModel, 0);
+    Model_CopyAnims((Model *)instance, (Model *)*fieldModel);
+    if (instance->motionCount)
+        Model_PlayMotion((Model *)instance, 0, 0, 1, 0, 0.0f);
+    return instance;
 }
 
 void FieldModel_ReleaseInstance(FieldModel *fieldModel, Model *instance)

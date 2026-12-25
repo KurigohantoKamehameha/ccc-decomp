@@ -6,23 +6,23 @@
 extern "C" {
 #endif
 
-int SoundBank_FindByName(int arg0)
+int SoundBank_FindByName(int name)
 {
-    int *var_s1;
-    int var_s2;
+    int *filePtr;
+    int index;
 
-    var_s2 = 0;
-    var_s1 = (int *)&g_SoundBankFiles;
+    index = 0;
+    filePtr = (int *)&g_SoundBankFiles;
 loop_1:
-    if (strcmp((const char *)*var_s1, (const char *)arg0) != 0) {
-        var_s2 += 1;
-        var_s1 += 1;
-        if (var_s2 >= 0xF1) {
+    if (strcmp((const char *)*filePtr, (const char *)name) != 0) {
+        index += 1;
+        filePtr += 1;
+        if (index >= 0xF1) {
             return -1;
         }
         goto loop_1;
     }
-    return var_s2;
+    return index;
 }
 
 #ifdef __cplusplus

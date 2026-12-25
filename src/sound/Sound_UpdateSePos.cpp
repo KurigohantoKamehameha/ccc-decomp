@@ -36,34 +36,34 @@ inline void Set(Vec4A &v, float x, float y, float z, float w)
     v.w = w;
 }
 
-void Sound_UpdateSePos(Sound *mgr, int h, const Vec3 *pos, float near, float far, float volNear, float volFar)
+void Sound_UpdateSePos(Sound *sound, int handle, const Vec3 *pos, float near, float far, float volNear, float volFar)
 {
-    if (!h)
+    if (!handle)
         return;
-    Vec4A d;
+    Vec4A localDir;
     Vec4A in;
     Vec4A *pin = &in;
-    Mat44A m;
+    Mat44A listener;
     Set(in, pos->x, pos->y, pos->z, 1.0f);
-    memcpy(&m, &mgr->listenerMatrix, sizeof(m));
-    Vfpu_Mat4TransformVec4(&d, &m, pin);
-    d.w = 0.0f;
-    float dist = Vfpu_Sqrtf(d.x * d.x + d.y * d.y + d.z * d.z);
-    float c = Clamp(dist, near, far);
+    memcpy(&listener, &sound->listenerMatrix, sizeof(listener));
+    Vfpu_Mat4TransformVec4(&localDir, &listener, pin);
+    localDir.w = 0.0f;
+    float dist = Vfpu_Sqrtf(localDir.x * localDir.x + localDir.y * localDir.y + localDir.z * localDir.z);
+    float clampedDist = Clamp(dist, near, far);
     dist = Min(dist, far);
-    float vol = far == near ? volNear : (c - near) / (far - near) * (volFar - volNear) + volNear;
-    d.y = 0.0f;
-    d = Normalize(d);
-    vol *= 127.0f;
-    if (d.z < 0.0f)
-        vol *= (d.z + 1.0f) * 0.5f + 0.5f;
+    float volume = far == near ? volNear : (clampedDist - near) / (far - near) * (volFar - volNear) + volNear;
+    localDir.y = 0.0f;
+    localDir = Normalize(localDir);
+    volume *= 127.0f;
+    if (localDir.z < 0.0f)
+        volume *= (localDir.z + 1.0f) * 0.5f + 0.5f;
     float pan = 64.0f;
-    if (d.x != 0.0f) {
-        if (d.x > 0.0f)
+    if (localDir.x != 0.0f) {
+        if (localDir.x > 0.0f)
             pan -= dist / far * 64.0f;
         else
             pan += dist / far * 64.0f;
     }
-    Sound_SetSeVolume(mgr, (void *)h, (int)vol);
-    Sound_SetSePan(mgr, h, (int)pan);
+    Sound_SetSeVolume(sound, (void *)handle, (int)volume);
+    Sound_SetSePan(sound, handle, (int)pan);
 }

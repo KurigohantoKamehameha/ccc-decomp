@@ -16,53 +16,53 @@ int SoundSystem_Init(void)
         return -1;
     if (SeVoice_Init() < 0)
         return -1;
-    int r = At3_Init();
-    if (r < 0)
+    int result = At3_Init();
+    if (result < 0)
         return -1;
-    return r;
+    return result;
 }
 
 int SoundSystem_Shutdown(int arg0)
 {
-    int iVar1;
+    int result;
 
-    iVar1 = At3_Shutdown();
-    if (iVar1 < 0) {
+    result = At3_Shutdown();
+    if (result < 0) {
         return -1;
     }
-    iVar1 = SeVoice_Shutdown();
-    if (iVar1 < 0) {
+    result = SeVoice_Shutdown();
+    if (result < 0) {
         return -1;
     }
-    iVar1 = sceWaveExit();
-    if (iVar1 < 0) {
+    result = sceWaveExit();
+    if (result < 0) {
         return -1;
     }
-    iVar1 = SoundSystem_UnloadModules();
-    if (iVar1 < 0) {
+    result = SoundSystem_UnloadModules();
+    if (result < 0) {
         return -1;
     }
-    return iVar1;
+    return result;
 }
 
 int SoundSystem_LoadModules(void)
 {
-    int r = sceUtilityLoadModule(0x300);
-    if (r < 0)
-        return r;
-    r = sceUtilityLoadModule(0x301);
-    if (r < 0)
-        return r;
+    int result = sceUtilityLoadModule(0x300);
+    if (result < 0)
+        return result;
+    result = sceUtilityLoadModule(0x301);
+    if (result < 0)
+        return result;
     return sceUtilityLoadModule(0x302);
 }
 
 int SoundSystem_UnloadModules(void)
 {
-    int r = sceUtilityUnloadModule(0x302);
-    if (r < 0)
-        return r;
-    r = sceUtilityUnloadModule(0x300);
-    if (r < 0)
-        return r;
+    int result = sceUtilityUnloadModule(0x302);
+    if (result < 0)
+        return result;
+    result = sceUtilityUnloadModule(0x300);
+    if (result < 0)
+        return result;
     return sceUtilityUnloadModule(0x301);
 }

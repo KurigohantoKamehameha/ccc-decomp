@@ -15,80 +15,80 @@ void *EffectLists_GetCurrent(void)
     return (&g_FieldEffectList);
 }
 
-void EffectLists_Create(int p0)
+void EffectLists_Create(int isBattle)
 {
-    if (!(p0 == 0)) {
+    if (!(isBattle == 0)) {
         EffectList_Create((unsigned int *)(&g_BattleEffectList), 0x40);
         return;
     }
     EffectList_Create((unsigned int *)(&g_FieldEffectList), 0x40);
 }
 
-void EffectLists_Destroy(int p0)
+void EffectLists_Destroy(int isBattle)
 {
-    if (!(p0 == 0)) {
+    if (!(isBattle == 0)) {
         EffectList_Destroy((EffectList *)&g_BattleEffectList);
         return;
     }
     EffectList_Destroy((EffectList *)&g_FieldEffectList);
 }
 
-void *EffectLists_NewEffect(int p0, int p1, EffectPack *effectPack, int p3)
+void *EffectLists_NewEffect(int data, int list, EffectPack *effectPack, int flag)
 {
-    int r0 = (int)EffectLists_GetCurrent();
-    FieldObj *r1 = (FieldObj *)EffectList_New((EffectList *)r0, p0, p1, (int)effectPack, p3);
-    if (r1 == 0) {
-        return r1;
+    int effectList = (int)EffectLists_GetCurrent();
+    FieldObj *effect = (FieldObj *)EffectList_New((EffectList *)effectList, data, list, (int)effectPack, flag);
+    if (effect == 0) {
+        return effect;
     }
-    r1->attachActorId = -1;
-    r1->attachBone = -1;
+    effect->attachActorId = -1;
+    effect->attachBone = -1;
     effectPack->refCount = (effectPack->refCount + 1);
-    return r1;
+    return effect;
 }
 
-void EffectLists_Delete(int p0)
+void EffectLists_Delete(int effect)
 {
-    if (p0 == 0) {
+    if (effect == 0) {
         return;
     }
-    EffectList_Delete((EffectList *)&g_FieldEffectList, (Effect *)p0);
-    EffectList_Delete((EffectList *)&g_BattleEffectList, (Effect *)p0);
+    EffectList_Delete((EffectList *)&g_FieldEffectList, (Effect *)effect);
+    EffectList_Delete((EffectList *)&g_BattleEffectList, (Effect *)effect);
 }
 
 int EffectLists_GetCount(int arg0, int arg1)
 {
-    int r0 = EffectList_GetCount((EffectList *)&g_FieldEffectList);
+    int fieldCount = EffectList_GetCount((EffectList *)&g_FieldEffectList);
     int r1 = EffectList_GetCount((EffectList *)&g_BattleEffectList);
-    return (r0 + r1);
+    return (fieldCount + r1);
 }
 
-void EffectLists_Update(float v)
+void EffectLists_Update(float dt)
 {
-    EffectList_Update((EffectList *)g_FieldEffectList, v);
-    EffectList_Update((EffectList *)g_BattleEffectList, v);
+    EffectList_Update((EffectList *)g_FieldEffectList, dt);
+    EffectList_Update((EffectList *)g_BattleEffectList, dt);
 }
 
-void EffectLists_DrawFront(int p0)
+void EffectLists_DrawFront(int isBattle)
 {
-    if (!(p0 == 0)) {
+    if (!(isBattle == 0)) {
         EffectList_DrawFront((EffectList *)&g_BattleEffectList);
         return;
     }
     EffectList_DrawFront((EffectList *)&g_FieldEffectList);
 }
 
-void EffectLists_DrawBack(int p0)
+void EffectLists_DrawBack(int isBattle)
 {
-    if (!(p0 == 0)) {
+    if (!(isBattle == 0)) {
         EffectList_DrawBack((EffectList *)&g_BattleEffectList);
         return;
     }
     EffectList_DrawBack((EffectList *)&g_FieldEffectList);
 }
 
-void EffectLists_DrawOverlay(int p0)
+void EffectLists_DrawOverlay(int isBattle)
 {
-    if (!(p0 == 0)) {
+    if (!(isBattle == 0)) {
         EffectList_DrawOverlay((EffectList *)&g_BattleEffectList);
         return;
     }
@@ -98,17 +98,17 @@ void EffectLists_DrawOverlay(int p0)
 int EffectLists_Contains(int effect)
 {
     if (!(effect == 0)) {
-        int r0 = EffectSystem_IsBattle();
-        if (!(r0 == 0)) {
-            int r2 = EffectList_Contains(&g_BattleEffectList, (void *)effect);
-            if (!(r2 != 0)) {
-                int r3 = EffectList_Contains(&g_FieldEffectList, (void *)effect);
-                return r3;
+        int isBattle = EffectSystem_IsBattle();
+        if (!(isBattle == 0)) {
+            int foundBattle = EffectList_Contains(&g_BattleEffectList, (void *)effect);
+            if (!(foundBattle != 0)) {
+                int foundField = EffectList_Contains(&g_FieldEffectList, (void *)effect);
+                return foundField;
             }
             return 0x1;
         }
-        int r1 = EffectList_Contains(&g_FieldEffectList, (void *)effect);
-        return r1;
+        int found = EffectList_Contains(&g_FieldEffectList, (void *)effect);
+        return found;
     }
     return 0;
 }

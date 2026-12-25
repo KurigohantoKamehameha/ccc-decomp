@@ -74,15 +74,15 @@ struct T {
     char b[4];
 };
 
-void AreaRoute_Dtor(void *t, int f)
+void AreaRoute_Dtor(void *route, int flags)
 {
-    if ((T *)t) {
-        ((T *)t)->vt = AreaRoute_vtable;
-        AreaRoute_ReleasePack((AreaRoute *)((T *)t));
+    if ((T *)route) {
+        ((T *)route)->vt = AreaRoute_vtable;
+        AreaRoute_ReleasePack((AreaRoute *)((T *)route));
         g_AreaRoute = 0;
-        Task_Dtor((Task *)((T *)t), 0);
-        if (f & 1)
-            Mem_Free((T *)t);
+        Task_Dtor((Task *)((T *)route), 0);
+        if (flags & 1)
+            Mem_Free((T *)route);
     }
 }
 

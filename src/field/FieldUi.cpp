@@ -5,22 +5,22 @@
 
 void FieldUi_Show(void)
 {
-    int temp_s0;
-    int temp_v0;
+    int timeIcon;
+    int bgField;
 
-    temp_v0 = BgField_Get();
-    if (temp_v0 != 0) {
-        temp_s0 = TimeIcon_Get();
-        if (BgField_IsDungeon((BgField *)temp_v0) != 0) {
+    bgField = BgField_Get();
+    if (bgField != 0) {
+        timeIcon = TimeIcon_Get();
+        if (BgField_IsDungeon((BgField *)bgField) != 0) {
             DungeonHud_Show();
             DungeonHud_PlayMotion2();
-            if (temp_s0 != 0) {
-                TimeIcon_Hide((TimeIcon *)temp_s0);
+            if (timeIcon != 0) {
+                TimeIcon_Hide((TimeIcon *)timeIcon);
             }
         } else {
             DungeonHud_Hide();
-            if (temp_s0 != 0) {
-                TimeIcon_Show(temp_s0);
+            if (timeIcon != 0) {
+                TimeIcon_Show(timeIcon);
             }
         }
     }
@@ -28,31 +28,31 @@ void FieldUi_Show(void)
 
 void FieldUi_Enable(void)
 {
-    void *bg = (void *)BgField_Get();
-    if (bg) {
-        if (BgField_IsDungeon((BgField *)bg)) {
+    void *bgField = (void *)BgField_Get();
+    if (bgField) {
+        if (BgField_IsDungeon((BgField *)bgField)) {
             DungeonHud_Enable();
         } else {
-            void *x = (void *)TimeIcon_Get();
-            if (x)
-                TimeIcon_Show((int)x);
+            void *timeIcon = (void *)TimeIcon_Get();
+            if (timeIcon)
+                TimeIcon_Show((int)timeIcon);
         }
     }
 }
 
 void FieldUi_Disable(unsigned char flag)
 {
-    void *bg = (void *)BgField_Get();
-    if (bg) {
-        if (BgField_IsDungeon((BgField *)bg)) {
+    void *bgField = (void *)BgField_Get();
+    if (bgField) {
+        if (BgField_IsDungeon((BgField *)bgField)) {
             DungeonHud_Disable();
         } else {
-            void *x = (void *)TimeIcon_Get();
-            if (x) {
+            void *timeIcon = (void *)TimeIcon_Get();
+            if (timeIcon) {
                 if (flag)
-                    TimeIcon_HideNow((int)x);
+                    TimeIcon_HideNow((int)timeIcon);
                 else
-                    TimeIcon_Hide((TimeIcon *)x);
+                    TimeIcon_Hide((TimeIcon *)timeIcon);
             }
         }
     }

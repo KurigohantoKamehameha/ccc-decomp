@@ -64,7 +64,7 @@ static __inline unsigned char Chk3(Emitter *emitter)
            PositionKeys_GetAttachKind(emitter->positionKeys) < 0x10;
 }
 
-int Emitter_Setup(Emitter *o, char *base, EmitterEntry *entry, short id, unsigned char c, int fl)
+int Emitter_Setup(Emitter *o, char *base, EmitterEntry *entry, short parentEmitter, unsigned char index, int flag)
 {
     Em *e;
     char *p;
@@ -75,14 +75,14 @@ int Emitter_Setup(Emitter *o, char *base, EmitterEntry *entry, short id, unsigne
             o->startTime = entry->startTime;
             o->endTime = entry->endTime;
             o->lastSpawnTime = 0.0f;
-            o->parentEmitter = id;
+            o->parentEmitter = parentEmitter;
             ret = 1;
             o->priority = entry->priority;
             if (entry->fC > 0)
                 o->fC0 = sqrtf(entry->fC * 0.01f);
             else
                 o->fC0 = entry->fC;
-            o->index = c;
+            o->index = index;
             o->particleLife = e->particleLife;
             o->timeScaleRandom = e->timeScaleRandom;
             o->gravity = e->gravity * 0.01f;
@@ -137,7 +137,7 @@ int Emitter_Setup(Emitter *o, char *base, EmitterEntry *entry, short id, unsigne
             o->b5 = (unsigned char)entry->f9;
             o->b6 = (unsigned char)(o->fadeInRate <= 0.0f ? 0 : 1);
             o->b7 = (unsigned char)(o->fadeOutRate <= 0.0f ? 0 : 1);
-            o->c0 = fl;
+            o->c0 = flag;
             o->c1 = (unsigned char)entry->hidesParent;
             o->c3 = (unsigned char)entry->fD;
             if (o->b4)

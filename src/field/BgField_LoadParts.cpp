@@ -38,81 +38,81 @@ void BgField_LoadParts(BgField *bgField, const char *dir, int arg2)
     char path[128];
     char base[128];
     const char *keys[3] = {D_08A2018C, D_08A20194, D_08A201A8};
-    int n = DesignData_GetModelCount(((DungeonMap *)bgField->map)->design);
-    if (!n)
+    int count = DesignData_GetModelCount(((DungeonMap *)bgField->map)->design);
+    if (!count)
         return;
-    bgField->modelCount = n;
-    ((DungeonMap *)bgField->map)->models = (void **)((Obj **)Mem_NewArray(n * 4));
-    Obj **objs = ((Obj **)((DungeonMap *)bgField->map)->models);
-    for (int i = 0; i < n; i++) {
-        char *nm = DesignData_GetModel(((DungeonMap *)bgField->map)->design, i);
-        int cnt = DesignData_GetModelInstances(((DungeonMap *)bgField->map)->design, i);
-        short fl = DesignData_GetModelFlags(((DungeonMap *)bgField->map)->design, i);
-        if (cnt == 0)
-            cnt = 1;
-        if (*nm) {
-            Path_StripExt(nm, base);
+    bgField->modelCount = count;
+    ((DungeonMap *)bgField->map)->models = (void **)((Obj **)Mem_NewArray(count * 4));
+    Obj **models = ((Obj **)((DungeonMap *)bgField->map)->models);
+    for (int i = 0; i < count; i++) {
+        char *name = DesignData_GetModel(((DungeonMap *)bgField->map)->design, i);
+        int instances = DesignData_GetModelInstances(((DungeonMap *)bgField->map)->design, i);
+        short flags = DesignData_GetModelFlags(((DungeonMap *)bgField->map)->design, i);
+        if (instances == 0)
+            instances = 1;
+        if (*name) {
+            Path_StripExt(name, base);
             sprintf(path, D_08A201B0, dir, base);
-            if (strstr(nm, D_08A201C0)) {
+            if (strstr(name, D_08A201C0)) {
                 int add = 0;
-                if (strstr(nm, D_08A201C8)) {
-                    fl |= 2;
+                if (strstr(name, D_08A201C8)) {
+                    flags |= 2;
                     add = 2;
                 }
-                objs[i] = (Obj *)FieldModel_New(path, cnt, fl, 0x110, 0.1f);
-                Setup((objs[i])->model, 0x19);
-                Model_EnableClip((objs[i])->model);
-                (objs[i])->flags |= add;
-                strcpy((objs[i])->name, nm);
+                models[i] = (Obj *)FieldModel_New(path, instances, flags, 0x110, 0.1f);
+                Setup((models[i])->model, 0x19);
+                Model_EnableClip((models[i])->model);
+                (models[i])->flags |= add;
+                strcpy((models[i])->name, name);
                 for (int j = 0; j < 3; j++) {
-                    char *p = strstr(nm, keys[j]);
-                    if (!p)
+                    char *match = strstr(name, keys[j]);
+                    if (!match)
                         continue;
                     switch (j) {
                     case 0:
-                        (objs[i])->category = 0;
+                        (models[i])->category = 0;
                         break;
                     case 1: {
-                        int t = atoi(p + 17);
+                        int t = atoi(match + 17);
                         switch (t) {
                         case 0:
-                            (objs[i])->category = 0;
+                            (models[i])->category = 0;
                             break;
                         case 1:
-                            (objs[i])->category = 1;
+                            (models[i])->category = 1;
                             break;
                         case 2:
-                            (objs[i])->category = 2;
+                            (models[i])->category = 2;
                             break;
                         case 3:
-                            (objs[i])->category = 3;
+                            (models[i])->category = 3;
                             break;
                         case 4:
-                            (objs[i])->category = 4;
+                            (models[i])->category = 4;
                             break;
                         }
                         break;
                     }
                     case 2:
-                        (objs[i])->category = atoi(p + 5);
+                        (models[i])->category = atoi(match + 5);
                         break;
                     }
                 }
-            } else if (strstr(nm, D_08A201D8)) {
-                objs[i] = (Obj *)FieldModel_New(path, cnt, fl, 0x10, 0.1f);
-                Setup((objs[i])->model, 0xFF);
-                (objs[i])->flags |= 1;
-                (objs[i])->category = 2;
-                strcpy((objs[i])->name, nm);
+            } else if (strstr(name, D_08A201D8)) {
+                models[i] = (Obj *)FieldModel_New(path, instances, flags, 0x10, 0.1f);
+                Setup((models[i])->model, 0xFF);
+                (models[i])->flags |= 1;
+                (models[i])->category = 2;
+                strcpy((models[i])->name, name);
             } else {
-                objs[i] = (Obj *)FieldModel_New(path, cnt, fl, 0, 0.1f);
-                strcpy((objs[i])->name, nm);
+                models[i] = (Obj *)FieldModel_New(path, instances, flags, 0, 0.1f);
+                strcpy((models[i])->name, name);
             }
-            Obj *object = objs[i];
-            if (object)
-                strcpy(object->name, base);
+            Obj *model = models[i];
+            if (model)
+                strcpy(model->name, base);
         } else {
-            objs[i] = 0;
+            models[i] = 0;
         }
     }
     if (bgField->modelCount)

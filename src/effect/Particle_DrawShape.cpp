@@ -28,32 +28,33 @@ void sceGuDrawArray(int, int, int, const void *, const void *);
 void sceGuEnable(int);
 void sceGuDisable(int);
 
-void Particle_DrawShape(Particle *particle, int mode, int b, void *s)
+void Particle_DrawShape(Particle *particle, int mode, int node, void *matrix)
 {
-    Mat4 m;
-    void *p;
-    g_EffectColor = (((Src *)s)->c[1] << 8 | ((Src *)s)->c[0]) | (((Src *)s)->c[3] << 24 | ((Src *)s)->c[2] << 16);
+    Mat4 identity;
+    void *verts;
+    g_EffectColor = (((Src *)matrix)->c[1] << 8 | ((Src *)matrix)->c[0]) |
+                    (((Src *)matrix)->c[3] << 24 | ((Src *)matrix)->c[2] << 16);
     sceGuColor();
-    Vfpu_Mat4Identity(&m);
-    sceGuSetMatrix(3, &m);
+    Vfpu_Mat4Identity(&identity);
+    sceGuSetMatrix(3, &identity);
     sceGuTexOffset(0.0f, 0.0f);
-    sceGuSetMatrix(2, (Src *)s);
+    sceGuSetMatrix(2, (Src *)matrix);
     switch (mode) {
     case 0: {
-        Quad0 q;
-        memcpy(&q, &D_08A1F7C8, sizeof(q));
-        p = sceGuGetMemory(sizeof(q));
-        sceVfpuMemcpy((unsigned int *)p, (const unsigned int *)&q, sizeof(q));
-        sceGuDrawArray(4, 0x180, 4, 0, p);
+        Quad0 quad;
+        memcpy(&quad, &D_08A1F7C8, sizeof(quad));
+        verts = sceGuGetMemory(sizeof(quad));
+        sceVfpuMemcpy((unsigned int *)verts, (const unsigned int *)&quad, sizeof(quad));
+        sceGuDrawArray(4, 0x180, 4, 0, verts);
         break;
     }
     case 1: {
-        Quad1 q;
-        memcpy(&q, &D_08A1F7F8, sizeof(q));
-        p = sceGuGetMemory(sizeof(q));
-        sceVfpuMemcpy((unsigned int *)p, (const unsigned int *)&q, sizeof(q));
+        Quad1 quad;
+        memcpy(&quad, &D_08A1F7F8, sizeof(quad));
+        verts = sceGuGetMemory(sizeof(quad));
+        sceVfpuMemcpy((unsigned int *)verts, (const unsigned int *)&quad, sizeof(quad));
         sceGuEnable(9);
-        sceGuDrawArray(4, 0x183, 4, 0, p);
+        sceGuDrawArray(4, 0x183, 4, 0, verts);
         sceGuDisable(9);
         break;
     }

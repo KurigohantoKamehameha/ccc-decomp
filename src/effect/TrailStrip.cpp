@@ -25,25 +25,25 @@ struct TrailStripView {
     TrailStripView() {}
 };
 
-TrailStripView *TrailStrip_Create(float a, TrailStripView *trailStrip, Vec3WA *src, int c, int d)
+TrailStripView *TrailStrip_Create(float width, TrailStripView *trailStrip, Vec3WA *point, int texture, int color)
 {
     int i;
     if (!trailStrip)
         trailStrip = new TrailStripView;
     for (i = 0; i < 32; i++)
-        trailStrip->points[i] = *src;
-    trailStrip->texture = c;
-    trailStrip->color = d;
-    trailStrip->width = a;
+        trailStrip->points[i] = *point;
+    trailStrip->texture = texture;
+    trailStrip->color = color;
+    trailStrip->width = width;
     trailStrip->index = 0;
     trailStrip->count = 0;
-    TrailStrip_AddPoint((TrailStrip *)trailStrip, (const Vec3W *)src);
+    TrailStrip_AddPoint((TrailStrip *)trailStrip, (const Vec3W *)point);
     return trailStrip;
 }
 
-void TrailStrip_AddPoint(TrailStrip *trailStrip, const Vec3W *v)
+void TrailStrip_AddPoint(TrailStrip *trailStrip, const Vec3W *point)
 {
-    trailStrip->points[trailStrip->index] = *v;
+    trailStrip->points[trailStrip->index] = *point;
     trailStrip->index++;
     trailStrip->index &= 0x1F;
     trailStrip->count++;
@@ -53,15 +53,15 @@ void TrailStrip_AddPoint(TrailStrip *trailStrip, const Vec3W *v)
 
 void TrailStrip_Draw(TrailStrip *trailStrip)
 {
-    struct Mat4 m;
+    struct Mat4 identity;
     sceGuSetStatus(1, 0);
     sceGuSetStatus(7, 0);
     sceGuSetStatus(9, 0);
     sceGuSetStatus(5, 0);
     sceGuDepthMask(0);
     sceGuBlendFunc(0, 2, 10, 0, -1);
-    Vfpu_Mat4Identity(&m);
-    sceGuSetMatrix(2, &m);
+    Vfpu_Mat4Identity(&identity);
+    sceGuSetMatrix(2, &identity);
     TrailStrip_DrawQuads((const Vec3WA *)trailStrip, trailStrip->count, trailStrip->index, 0x20, trailStrip->texture,
         trailStrip->color, trailStrip->width);
     sceGuSetStatus(9, 1);
@@ -69,9 +69,9 @@ void TrailStrip_Draw(TrailStrip *trailStrip)
     sceGuSetStatus(1, 1);
 }
 
-void TrailStrip_DrawNow(void *a)
+void TrailStrip_DrawNow(void *trailStrip)
 {
-    TrailStrip_Draw((TrailStrip *)a);
+    TrailStrip_Draw((TrailStrip *)trailStrip);
 }
 
 struct Vtx {
@@ -80,9 +80,9 @@ struct Vtx {
     Vec3 p;
 };
 
-void TrailStrip_DrawQuads(const Vec3WA *pts, int n, int idx, int mask, int c1, int c2, float w)
+void TrailStrip_DrawQuads(const Vec3WA *points, int count, int index, int mask, int color1, int color2, float width)
 {
-    if (n == 1)
+    if (count == 1)
         return;
     Vec3WA t, at, eye, dir, nn, cr, e, s, cr2, e2, s2;
     GameCamera *camera = g_Camera;
@@ -97,24 +97,24 @@ void TrailStrip_DrawQuads(const Vec3WA *pts, int n, int idx, int mask, int c1, i
     Sub(t, eye, at);
     dir = t;
     int i;
-    int cnt = n * 2 - 2;
-    float step = w / (float)(n - 1);
-    float k = w;
-    cnt += 2;
-    int size = cnt * sizeof(Vtx);
-    Vtx *vb = (Vtx *)sceGuGetMemory(size);
-    Vtx *vertex = vb;
-    for (int i = 0; i < n; i++) {
+    int vertexCount = count * 2 - 2;
+    float step = width / (float)(count - 1);
+    float k = width;
+    vertexCount += 2;
+    int size = vertexCount * sizeof(Vtx);
+    Vtx *verts = (Vtx *)sceGuGetMemory(size);
+    Vtx *vertex = verts;
+    for (int i = 0; i < count; i++) {
         const Vec3WA *a, *b;
-        if (i == n - 1) {
-            int ia = (idx - 1 - i) & (mask - 1), ib = (idx - i) & (mask - 1);
-            const Vec3WA *z = &pts[ia];
-            b = &pts[ib];
+        if (i == count - 1) {
+            int ia = (index - 1 - i) & (mask - 1), ib = (index - i) & (mask - 1);
+            const Vec3WA *z = &points[ia];
+            b = &points[ib];
             a = z;
         } else {
-            int ia = (idx - 1 - i) & (mask - 1), ib = (idx - 2 - i) & (mask - 1);
-            a = (const Vec3WA *)((const char *)pts + ia * 16);
-            b = (const Vec3WA *)((const char *)pts + ib * 16);
+            int ia = (index - 1 - i) & (mask - 1), ib = (index - 2 - i) & (mask - 1);
+            a = (const Vec3WA *)((const char *)points + ia * 16);
+            b = (const Vec3WA *)((const char *)points + ib * 16);
         }
         Sub(e, *a, *b);
         Vfpu_Vec3Cross(&cr, &e, &dir);
@@ -122,7 +122,7 @@ void TrailStrip_DrawQuads(const Vec3WA *pts, int n, int idx, int mask, int c1, i
         Normalize(cr, nn);
         nn = cr;
         vertex->p = *(const Vec3 *)a;
-        vertex->col = c1;
+        vertex->col = color1;
         Vtx *v2 = vertex + 1;
         Vec3 *q = &v2->p;
         float kk = k;
@@ -130,26 +130,26 @@ void TrailStrip_DrawQuads(const Vec3WA *pts, int n, int idx, int mask, int c1, i
         Scale(s, nn, kk);
         Add(e, *a, s);
         *q = *(const Vec3 *)&e;
-        v2->col = c2;
+        v2->col = color2;
         vertex = v2;
         vertex++;
         k -= step;
     }
-    int nv = cnt;
+    int nv = vertexCount;
     int ty = 4;
-    sceGuDrawArray(ty, (void *)0x19F, nv, 0, vb);
-    vb = (Vtx *)sceGuGetMemory(cnt * sizeof(Vtx));
-    vertex = vb;
-    for (i = 0; i < n; i++) {
+    sceGuDrawArray(ty, (void *)0x19F, nv, 0, verts);
+    verts = (Vtx *)sceGuGetMemory(vertexCount * sizeof(Vtx));
+    vertex = verts;
+    for (i = 0; i < count; i++) {
         const Vec3WA *a, *b;
-        if (i == n - 1) {
-            int ia = (idx - 1 - i) & (mask - 1), ib = (idx - i) & (mask - 1);
-            a = &pts[ia];
-            b = &pts[ib];
+        if (i == count - 1) {
+            int ia = (index - 1 - i) & (mask - 1), ib = (index - i) & (mask - 1);
+            a = &points[ia];
+            b = &points[ib];
         } else {
-            int ia = (idx - 1 - i) & (mask - 1), ib = (idx - 2 - i) & (mask - 1);
-            a = (const Vec3WA *)((const char *)pts + (ia) * 16);
-            b = (const Vec3WA *)((const char *)pts + (ib) * 16);
+            int ia = (index - 1 - i) & (mask - 1), ib = (index - 2 - i) & (mask - 1);
+            a = (const Vec3WA *)((const char *)points + (ia) * 16);
+            b = (const Vec3WA *)((const char *)points + (ib) * 16);
         }
         Sub(e2, *a, *b);
         Vfpu_Vec3Cross(&cr2, &e2, &dir);
@@ -157,17 +157,17 @@ void TrailStrip_DrawQuads(const Vec3WA *pts, int n, int idx, int mask, int c1, i
         Normalize(cr2, nn);
         nn = cr2;
         vertex->p = *(const Vec3 *)a;
-        vertex->col = c1;
+        vertex->col = color1;
         Vtx *v2 = vertex + 1;
         Vec3 *q = &v2->p;
         Vec3WA *p2 = &s2;
-        Scale(s2, nn, -w);
+        Scale(s2, nn, -width);
         Add(e2, *a, s2);
         *q = *(const Vec3 *)&e2;
-        v2->col = c2;
+        v2->col = color2;
         vertex = v2;
         vertex++;
-        w -= step;
+        width -= step;
     }
-    sceGuDrawArray(4, (void *)0x19F, cnt, 0, vb);
+    sceGuDrawArray(4, (void *)0x19F, vertexCount, 0, verts);
 }

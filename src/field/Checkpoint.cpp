@@ -8,16 +8,16 @@
 
 void Checkpoint_Create(int arg0)
 {
-    int *new_var;
+    int *checkpoint;
     Save_SetResumePoint(0, -1, -1);
-    new_var = &g_Checkpoint;
-    memcpy(new_var, (((unsigned char *)&g_Save)) + 0x5C, 0x339D8);
+    checkpoint = &g_Checkpoint;
+    memcpy(checkpoint, (((unsigned char *)&g_Save)) + 0x5C, 0x339D8);
 }
 
 void Checkpoint_Load(void)
 {
-    int *new_var;
-    new_var = &g_Checkpoint;
+    int *checkpoint;
+    checkpoint = &g_Checkpoint;
     memcpy((((unsigned char *)&g_Save)) + 0x5C, &g_Checkpoint, 0x339D8);
     Save_ApplyLoaded();
 }

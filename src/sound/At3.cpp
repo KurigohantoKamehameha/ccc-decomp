@@ -31,49 +31,49 @@ int At3_Init(void)
 
 int At3_Shutdown(void)
 {
-    int *var_s0;
-    int *var_s1;
-    int *var_s2;
-    int temp_a0;
-    int var_s3;
+    int *outputPtr;
+    int *streamPtr;
+    int *threadPtr;
+    int thread;
+    int index;
 
-    var_s3 = 0;
-    var_s2 = (int *)&g_At3Threads;
-    var_s1 = (int *)&g_At3StreamBuffers;
-    var_s0 = (int *)&g_At3OutputBuffers;
+    index = 0;
+    threadPtr = (int *)&g_At3Threads;
+    streamPtr = (int *)&g_At3StreamBuffers;
+    outputPtr = (int *)&g_At3OutputBuffers;
     do {
-        temp_a0 = *var_s2;
-        if (temp_a0 > 0) {
-            sceKernelWaitThreadEnd(temp_a0, 0);
+        thread = *threadPtr;
+        if (thread > 0) {
+            sceKernelWaitThreadEnd(thread, 0);
         }
-        if (*var_s1 != 0) {
-            Heap_FreeOrFail(Heap_Get(0), (void *)(*var_s1));
-            *var_s1 = 0;
+        if (*streamPtr != 0) {
+            Heap_FreeOrFail(Heap_Get(0), (void *)(*streamPtr));
+            *streamPtr = 0;
         }
-        if (*var_s0 != 0) {
-            Heap_FreeOrFail(Heap_Get(0), (void *)(*var_s0));
-            *var_s0 = 0;
+        if (*outputPtr != 0) {
+            Heap_FreeOrFail(Heap_Get(0), (void *)(*outputPtr));
+            *outputPtr = 0;
         }
-        var_s3 += 1;
-        var_s2 = (int *)((signed char *)var_s2 + 4);
-        var_s1 = (int *)((signed char *)var_s1 + 4);
-        var_s0 = (int *)((signed char *)var_s0 + 4);
-    } while (var_s3 < 2);
+        index += 1;
+        threadPtr = (int *)((signed char *)threadPtr + 4);
+        streamPtr = (int *)((signed char *)streamPtr + 4);
+        outputPtr = (int *)((signed char *)outputPtr + 4);
+    } while (index < 2);
     return 0;
 }
 
-int At3_IsValidChannel(int i)
+int At3_IsValidChannel(int channel)
 {
-    if (i >= 0 && i < 2)
+    if (channel >= 0 && channel < 2)
         return 1;
     return 0;
 }
 
-int At3_IsPlaying(int i)
+int At3_IsPlaying(int channel)
 {
-    if (!At3_IsValidChannel(i))
+    if (!At3_IsValidChannel(channel))
         return 0;
-    return g_At3Playing[i] != 0;
+    return g_At3Playing[channel] != 0;
 }
 
 template <class T> static inline void Clamp(T &v, const T &lo, const T &hi)
@@ -84,26 +84,26 @@ template <class T> static inline void Clamp(T &v, const T &lo, const T &hi)
         v = hi;
 }
 
-void At3_SetVolume(int i, int v)
+void At3_SetVolume(int channel, int volume)
 {
-    if (At3_IsPlaying(i)) {
-        Clamp(v, 0, 0x7F);
-        g_At3Volumes[i] = v;
+    if (At3_IsPlaying(channel)) {
+        Clamp(volume, 0, 0x7F);
+        g_At3Volumes[channel] = volume;
     }
 }
 
-int At3_GetState(int i)
+int At3_GetState(int channel)
 {
-    return g_At3States[i];
+    return g_At3States[channel];
 }
 
-unsigned char At3_IsFinished(int i)
+unsigned char At3_IsFinished(int channel)
 {
-    return g_At3Finished[i];
+    return g_At3Finished[channel];
 }
 
-void At3_UpdateDelay(int i)
+void At3_UpdateDelay(int channel)
 {
-    if (g_At3Delays[i] > 0)
-        g_At3Delays[i]--;
+    if (g_At3Delays[channel] > 0)
+        g_At3Delays[channel]--;
 }

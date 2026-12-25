@@ -3,14 +3,14 @@
 extern "C" {
 int EffectModel_Clone();
 
-unsigned int EffectPack_CloneModel(int param_1, int param_2)
+unsigned int EffectPack_CloneModel(int effectPack, int index)
 {
-    unsigned int uVar1;
+    unsigned int result;
 
-    if ((*(int *)(param_1 + 0x10) == 0) || (*(int *)(*(int *)(param_1 + 0x10) + param_2 * 4) == 0)) {
+    if ((*(int *)(effectPack + 0x10) == 0) || (*(int *)(*(int *)(effectPack + 0x10) + index * 4) == 0)) {
         return 0;
     }
-    uVar1 = EffectModel_Clone();
-    return uVar1;
+    result = EffectModel_Clone();
+    return result;
 }
 }

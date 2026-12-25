@@ -5,10 +5,10 @@ void FieldEffect_SetScaleByKey2(int key, float scale)
 {
     Effect *effect = FieldEffect_FindByKey2(key);
     if (effect) {
-        Vec3 t;
-        t.x = scale;
-        t.y = scale;
-        t.z = scale;
-        effect->scale = t;
+        Vec3 vec;
+        vec.x = scale;
+        vec.y = scale;
+        vec.z = scale;
+        effect->scale = vec;
     }
 }

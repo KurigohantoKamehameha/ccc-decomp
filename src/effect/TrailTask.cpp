@@ -22,16 +22,16 @@ struct O {
     int f274;
 };
 
-void *TrailTask_Ctor(void *o, Vec3WA *src, int c, int d, float f)
+void *TrailTask_Ctor(void *task, Vec3WA *target, int texture, int color, float width)
 {
-    Task_Ctor((Task *)((O *)o), 0);
-    ((O *)o)->vt = TrailTask_vtable;
-    TrailStrip_Create(f, (TrailStripView *)(((O *)o)->strip), src, c, d);
-    ((O *)o)->target = (void *)src;
-    ((O *)o)->f274 = 0;
-    Task_AddChild((Task *)g_RootTask, (Task *)((O *)o));
-    Task_SetPriority((Task *)((O *)o), 6);
-    return ((O *)o);
+    Task_Ctor((Task *)((O *)task), 0);
+    ((O *)task)->vt = TrailTask_vtable;
+    TrailStrip_Create(width, (TrailStripView *)(((O *)task)->strip), target, texture, color);
+    ((O *)task)->target = (void *)target;
+    ((O *)task)->f274 = 0;
+    Task_AddChild((Task *)g_RootTask, (Task *)((O *)task));
+    Task_SetPriority((Task *)((O *)task), 6);
+    return ((O *)task);
 }
 
 struct UpdateView {
@@ -41,28 +41,28 @@ struct UpdateView {
     Vec3W *target;
 };
 
-void TrailTask_Update(void *oArg)
+void TrailTask_Update(void *taskArg)
 {
-    UpdateView *update = (UpdateView *)oArg;
+    UpdateView *task = (UpdateView *)taskArg;
     if (!(*(int *)&g_GameState))
-        TrailStrip_AddPoint(&update->strip, update->target);
+        TrailStrip_AddPoint(&task->strip, task->target);
 }
 
-void TrailTask_Draw(int arg0)
+void TrailTask_Draw(int task)
 {
-    int *temp_a0;
-    int *temp_a2;
+    int *cmd;
+    int *colorCmd;
 
     RenderQueue_Select(1);
-    temp_a2 = *g_RenderQueue;
-    (*(int *)((char *)temp_a2 + 0)) = 0x1C;
-    (*(int **)((char *)temp_a2 + 4)) = (int *)0xFF9B9B9B;
+    colorCmd = *g_RenderQueue;
+    (*(int *)((char *)colorCmd + 0)) = 0x1C;
+    (*(int **)((char *)colorCmd + 4)) = (int *)0xFF9B9B9B;
     *g_RenderQueue += 2;
     **g_RenderQueue = 0;
-    temp_a0 = *g_RenderQueue;
-    (*(int *)((char *)temp_a0 + 0)) = 0x1B;
-    (*(int **)((char *)temp_a0 + 4)) = (int *)&TrailStrip_DrawNow;
-    (*(int *)((char *)temp_a0 + 8)) = (int)(arg0 + 0x50);
+    cmd = *g_RenderQueue;
+    (*(int *)((char *)cmd + 0)) = 0x1B;
+    (*(int **)((char *)cmd + 4)) = (int *)&TrailStrip_DrawNow;
+    (*(int *)((char *)cmd + 8)) = (int)(task + 0x50);
     *g_RenderQueue += 3;
     **g_RenderQueue = 0;
 }
@@ -72,12 +72,12 @@ struct T {
     void *vt;
 };
 
-void TrailTask_Dtor(void *t, int f)
+void TrailTask_Dtor(void *task, int flags)
 {
-    if ((T *)t) {
-        ((T *)t)->vt = TrailTask_vtable;
-        Task_Dtor((Task *)((T *)t), 0);
-        if (f & 1)
-            Mem_Free((T *)t);
+    if ((T *)task) {
+        ((T *)task)->vt = TrailTask_vtable;
+        Task_Dtor((Task *)((T *)task), 0);
+        if (flags & 1)
+            Mem_Free((T *)task);
     }
 }

@@ -6,15 +6,15 @@ extern "C" {
 #endif
 extern unsigned int D_08AF08B8;
 
-void EffectRender_SetDepthTest(Particle *particle, unsigned int arg1)
+void EffectRender_SetDepthTest(Particle *particle, unsigned int depthTest)
 {
-    if (arg1 != D_08AF08B8) {
-        if (arg1 != 0) {
+    if (depthTest != D_08AF08B8) {
+        if (depthTest != 0) {
             sceGuDepthFunc(1);
         } else {
             sceGuDepthFunc(7);
         }
-        D_08AF08B8 = arg1;
+        D_08AF08B8 = depthTest;
     }
 }
 

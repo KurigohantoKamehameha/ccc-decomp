@@ -6,9 +6,9 @@ extern "C" {
 extern int D_08AEFED8;
 }
 
-void EffectTime_SetStep(float x)
+void EffectTime_SetStep(float step)
 {
-    g_EffectStep = x;
+    g_EffectStep = step;
 }
 
 float EffectTime_GetStep(void)
@@ -16,9 +16,9 @@ float EffectTime_GetStep(void)
     return g_EffectStep;
 }
 
-void EffectTime_SetParticleStep(float x)
+void EffectTime_SetParticleStep(float step)
 {
-    g_ParticleStep = x;
+    g_ParticleStep = step;
 }
 
 float EffectTime_GetParticleStep(void)
@@ -26,14 +26,14 @@ float EffectTime_GetParticleStep(void)
     return g_ParticleStep;
 }
 
-void EffectTime_SetKind(int x)
+void EffectTime_SetKind(int kind)
 {
-    D_08AEFED8 = x;
+    D_08AEFED8 = kind;
 }
 
-void EffectTime_SetTag(int x)
+void EffectTime_SetTag(int tag)
 {
-    g_EffectTag = x;
+    g_EffectTag = tag;
 }
 
 int EffectTime_GetTag(void)

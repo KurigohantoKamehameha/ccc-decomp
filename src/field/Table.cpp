@@ -8,23 +8,23 @@ struct Arr {
     char data[1];
 };
 
-char *Table_GetRow(void *pArg, int i)
+char *Table_GetRow(void *tableArg, int index)
 {
-    Arr *p = (Arr *)pArg;
-    char *base = p->data;
-    return base + p->stride * i;
+    Arr *table = (Arr *)tableArg;
+    char *base = table->data;
+    return base + table->stride * index;
 }
 
-unsigned int Table_NewRowOrFail(int *param_1, unsigned int param_2, int param_3)
+unsigned int Table_NewRowOrFail(int *table, unsigned int index, int count)
 {
-    int new_var;
-    void *pvVar1;
-    if ((((*param_1) == 0) || (((unsigned int)param_1[1]) <= param_2)) ||
-        ((pvVar1 = Mem_NewArray(param_3 << 2), pvVar1 == (void *)0x0))) {
+    int offset;
+    void *row;
+    if ((((*table) == 0) || (((unsigned int)table[1]) <= index)) ||
+        ((row = Mem_NewArray(count << 2), row == (void *)0x0))) {
         return 0;
     }
-    *((void **)((*param_1) + (param_2 * 8))) = pvVar1;
-    new_var = param_2 * 8;
-    *((int *)(((*param_1) + new_var) + 4)) = param_3;
+    *((void **)((*table) + (index * 8))) = row;
+    offset = index * 8;
+    *((int *)(((*table) + offset) + 4)) = count;
     return 1;
 }

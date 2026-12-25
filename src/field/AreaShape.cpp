@@ -36,16 +36,16 @@ void AreaShape_Add(DesignMarker *designMarker)
 
 void AreaShape_DeleteAll(void)
 {
-    void *temp_s1;
-    void *var_a0;
+    void *next;
+    void *node;
 
-    var_a0 = (*(void **)((char *)(&g_AreaShapeList) + 4));
-    if (var_a0 != &g_AreaShapeList) {
+    node = (*(void **)((char *)(&g_AreaShapeList) + 4));
+    if (node != &g_AreaShapeList) {
         do {
-            temp_s1 = (*(void **)((char *)var_a0 + 4));
-            AreaShape_Delete((AreaShape *)(*(int *)((char *)var_a0 + 0)));
-            var_a0 = temp_s1;
-        } while (var_a0 != &g_AreaShapeList);
+            next = (*(void **)((char *)node + 4));
+            AreaShape_Delete((AreaShape *)(*(int *)((char *)node + 0)));
+            node = next;
+        } while (node != &g_AreaShapeList);
     }
 }
 
@@ -58,23 +58,23 @@ void AreaShape_Delete(AreaShape *areaShape)
 
 #define NULL 0
 
-void *AreaShape_FindById(int arg0)
+void *AreaShape_FindById(int id)
 {
-    void *temp_v0;
-    void *var_a1;
+    void *shape;
+    void *node;
 
-    var_a1 = (*(void **)((char *)(&g_AreaShapeList) + 4));
-    if (var_a1 != &g_AreaShapeList) {
+    node = (*(void **)((char *)(&g_AreaShapeList) + 4));
+    if (node != &g_AreaShapeList) {
     loop_1:
-        temp_v0 = (*(void **)((char *)var_a1 + 0));
-        if ((short)((((AreaShape *)temp_v0)->shape->id) & 0xFFFF) != arg0) {
-            var_a1 = (*(void **)((char *)var_a1 + 4));
-            if (var_a1 == &g_AreaShapeList) {
+        shape = (*(void **)((char *)node + 0));
+        if ((short)((((AreaShape *)shape)->shape->id) & 0xFFFF) != id) {
+            node = (*(void **)((char *)node + 4));
+            if (node == &g_AreaShapeList) {
                 return NULL;
             }
             goto loop_1;
         }
-        return temp_v0;
+        return shape;
     }
     return NULL;
 }
@@ -109,18 +109,18 @@ AreaShape *AreaShape_FindByFieldObj(FieldObj *fieldObj)
     return 0;
 }
 
-void AreaShape_SetActive(unsigned int param_1, int param_2)
+void AreaShape_SetActive(unsigned int id, int active)
 {
-    unsigned int *puVar1;
-    unsigned int uVar2;
-    puVar1 = (unsigned int *)AreaShape_FindById(param_1);
-    if (puVar1 != (unsigned int *)0x0) {
-        if (!(param_2 == 0)) {
-            uVar2 = (*puVar1) & 0xfffffffe;
+    unsigned int *shape;
+    unsigned int flags;
+    shape = (unsigned int *)AreaShape_FindById(id);
+    if (shape != (unsigned int *)0x0) {
+        if (!(active == 0)) {
+            flags = (*shape) & 0xfffffffe;
         } else {
-            uVar2 = (*puVar1) | 1;
+            flags = (*shape) | 1;
         }
-        *puVar1 = uVar2;
+        *shape = flags;
     }
 }
 
@@ -134,16 +134,16 @@ void AreaShape_DeleteWithObj(AreaShape *areaShape)
     }
 }
 
-void AreaShape_DeleteById(int arg0)
+void AreaShape_DeleteById(int id)
 {
-    int r0 = (int)AreaShape_FindById(arg0);
-    AreaShape_DeleteWithObj((AreaShape *)r0);
+    int shape = (int)AreaShape_FindById(id);
+    AreaShape_DeleteWithObj((AreaShape *)shape);
 }
 
-void AreaShape_DeleteByFieldObj(int arg0)
+void AreaShape_DeleteByFieldObj(int fieldObj)
 {
-    int r0 = (int)AreaShape_FindByFieldObj((FieldObj *)arg0);
-    AreaShape_Delete((AreaShape *)r0);
+    int shape = (int)AreaShape_FindByFieldObj((FieldObj *)fieldObj);
+    AreaShape_Delete((AreaShape *)shape);
 }
 
 AreaShape *AreaShape_FindByGroup(int id)
@@ -166,11 +166,11 @@ AreaShape *AreaShape_FindByGroup(int id)
     return 0;
 }
 
-int AreaShape_RemoveGroup(void *a, int k)
+int AreaShape_RemoveGroup(void *groupId, int flag)
 {
-    AreaShape *area = AreaShape_FindByGroup((int)a);
+    AreaShape *area = AreaShape_FindByGroup((int)groupId);
     if (area) {
-        if (k)
+        if (flag)
             ((FieldObj *)area->fieldObj)->flags |= 0x40020;
         else
             ((FieldObj *)area->fieldObj)->flags |= 0x200020;

@@ -44,7 +44,7 @@ void *FieldScreen_GetScriptVar15Ptr(void)
     return (((char *)g_ScreenBars)) + 8;
 }
 
-void FieldScreen_StartFade(int a, int b, int c, int d)
+void FieldScreen_StartFade(int fromColor, int toColor, int duration, int layer)
 {
     struct FieldScene *scene = (FieldScene *)Field_Get();
     struct MobLayout *layout;
@@ -63,13 +63,13 @@ void FieldScreen_StartFade(int a, int b, int c, int d)
     task->position[1].base = 136.0f;
     task->position[0].flags |= 0x80000000;
     task->position[1].flags |= 0x80000000;
-    task->color.from = a;
-    task->color.to = b;
-    task->color.duration = c;
+    task->color.from = fromColor;
+    task->color.to = toColor;
+    task->color.duration = duration;
     task->color.time = 0;
     task->color.current = task->color.from;
     task->priority = 0xF;
-    layout->layer = d;
+    layout->layer = layer;
     task->color.flags |= 1;
     task->flags |= 3;
     RenderTask_BuildMatrix(layout, 0x4A, task, 0);
@@ -77,16 +77,16 @@ void FieldScreen_StartFade(int a, int b, int c, int d)
 
 int FieldScreen_IsFadeDone(void)
 {
-    int temp_v0;
-    void *temp_a0;
-    void *temp_a0_2;
+    int script;
+    void *task;
+    void *tasks;
 
-    temp_v0 = Field_GetScript();
-    if (temp_v0 != 0) {
-        temp_a0_2 = (*(void **)((char *)((*(void **)((char *)temp_v0 + 0xD4))) + 0x88));
-        if ((*(int *)((char *)temp_a0_2 + 0x8C50)) & 1) {
-            temp_a0 = ((void *)((signed char *)temp_a0_2 + 0x8AC0));
-            return (*(int *)((char *)temp_a0 + 0x194)) == ((*(int *)((char *)temp_a0 + 0x198)) << 8);
+    script = Field_GetScript();
+    if (script != 0) {
+        tasks = (*(void **)((char *)((*(void **)((char *)script + 0xD4))) + 0x88));
+        if ((*(int *)((char *)tasks + 0x8C50)) & 1) {
+            task = ((void *)((signed char *)tasks + 0x8AC0));
+            return (*(int *)((char *)task + 0x194)) == ((*(int *)((char *)task + 0x198)) << 8);
         }
     }
     return 1;
@@ -102,7 +102,7 @@ struct T {
     struct MobLayout s;
 };
 
-void FieldScreen_StartFieldFade(int a, int b, int c)
+void FieldScreen_StartFieldFade(int fromColor, int toColor, int duration)
 {
     struct FieldScene *scene = (FieldScene *)Field_Get();
     struct MobLayout *layout;
@@ -123,9 +123,9 @@ void FieldScreen_StartFieldFade(int a, int b, int c)
     task->position[1].base = 136.0f;
     task->position[0].flags |= 0x80000000;
     task->position[1].flags |= 0x80000000;
-    task->color.from = a;
-    task->color.to = b;
-    task->color.duration = c;
+    task->color.from = fromColor;
+    task->color.to = toColor;
+    task->color.duration = duration;
     task->color.time = 0;
     task->color.current = task->color.from;
     task->priority = 0xF;
@@ -159,26 +159,26 @@ typedef struct P {
 int FieldScreen_IsFieldFadeDone(void)
 {
     FieldScene *scene = (FieldScene *)Field_Get();
-    P *p;
-    Sub *s;
+    P *screenTask;
+    Sub *sub;
     if (scene == 0)
         return 1;
-    p = (P *)scene->screenTask;
-    if (p == 0)
+    screenTask = (P *)scene->screenTask;
+    if (screenTask == 0)
         return 1;
-    s = &p->sub;
-    if (s) {
-        X *x = s->owner->tasks;
-        if (x->fadeFlags & 1)
-            return x->fadeTime == x->fadeDuration << 8;
+    sub = &screenTask->sub;
+    if (sub) {
+        X *task = sub->owner->tasks;
+        if (task->fadeFlags & 1)
+            return task->fadeTime == task->fadeDuration << 8;
     }
     return 1;
 }
 
-void FieldScreen_SetFilterOn(unsigned char a)
+void FieldScreen_SetFilterOn(unsigned char enabled)
 {
-    int *p = (int *)ScreenFilter_Get();
-    *p = a ? (*(int *)&g_SavedScreenFilter) : 0;
+    int *filter = (int *)ScreenFilter_Get();
+    *filter = enabled ? (*(int *)&g_SavedScreenFilter) : 0;
 }
 
 static inline void SetPos(TexColorVertex *vertex, float x, float y, float z)
@@ -212,10 +212,10 @@ static inline int Index(void)
 
 static inline int Off(int i)
 {
-    int o = 0;
+    int offset = 0;
     if (i)
-        o = 0x44000;
-    return o;
+        offset = 0x44000;
+    return offset;
 }
 
 static inline int Back(void)
@@ -226,8 +226,8 @@ static inline int Back(void)
 void FieldScreen_DrawWave(void)
 {
     FieldWave *fieldWave = (FieldWave *)BgField_GetWave();
-    int st, phase, scroll;
-    float cur, prev, a_step, y, base;
+    int status, phase, scroll;
+    float cur, prev, ampStep, y, base;
     if (!fieldWave->on)
         return;
     sceGuDrawBufferList((void *)1, (int *)0xCC000, 0x100);
@@ -263,7 +263,7 @@ void FieldScreen_DrawWave(void)
     sceGuClearColor(0);
     sceGuOffset(0x710, 0x778);
     Gfx_ResetState();
-    st = (int)sceGuGetAllStatus();
+    status = (int)sceGuGetAllStatus();
     GameCamera_ApplyViewport((GameCamera *)g_Camera, 0);
     sceGuDisable(5);
     sceGuTexMode(1, 0, 0, 0);
@@ -281,24 +281,24 @@ void FieldScreen_DrawWave(void)
     phase = fieldWave->phase;
     scroll = 0;
     TexColorVertex *mem = (TexColorVertex *)sceGuGetMemory(0x1B00);
-    a_step = fieldWave->amplitude / fieldWave->steps;
+    ampStep = fieldWave->amplitude / fieldWave->steps;
     y = 0.0f;
-    prev = cur = a_step;
+    prev = cur = ampStep;
     base = phase;
     for (int row = 0; row < 9; row++) {
         TexColorVertex *vertex = mem + row * 32;
         float x = 0.0f;
         int i = 0;
-        float a = (phase + scroll) * 0.017453292f;
+        float angle = (phase + scroll) * 0.017453292f;
         float t = 30.117647f;
         t *= row;
         for (TexColorVertex *q = vertex; i < 32; i += 2, q += 2) {
             SetPos(&q[0], x, y, 0.0f);
             SetPos(&q[1], x, q[0].y + 32.0f, 0.0f);
             {
-                int c = fieldWave->color;
-                q[0].color = c;
-                q[1].color = c;
+                int color = fieldWave->color;
+                q[0].color = color;
+                q[1].color = color;
             }
             float u = (i >> 1) * 17.066668f;
             q[0].u = u + Vfpu_Sinf((phase + scroll) * 0.017453292f) * prev;
@@ -316,7 +316,7 @@ void FieldScreen_DrawWave(void)
             x += 32.0f;
         }
         prev = cur;
-        cur = a_step + cur;
+        cur = ampStep + cur;
         if (fieldWave->amplitude < cur)
             cur = fieldWave->amplitude;
         cur *= fieldWave->fade;
@@ -338,6 +338,6 @@ void FieldScreen_DrawWave(void)
         sceGuEnable(9);
     }
     sceGuDepthMask(0);
-    sceGuSetAllStatus((void *)st);
+    sceGuSetAllStatus((void *)status);
     sceGuEnable(1);
 }

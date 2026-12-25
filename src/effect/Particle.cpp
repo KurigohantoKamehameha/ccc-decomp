@@ -48,24 +48,24 @@ extern Vec4A D_08A1F7B0;
 int func_08956138(char *);
 }
 
-void Particle_GetForceLocal(Particle *particle, Vec3 *out, float s)
+void Particle_GetForceLocal(Particle *particle, Vec3 *out, float scale)
 {
-    float m[16];
-    struct Vec3 v;
-    Vfpu_QuatToMat4((Mat4 *)m, &particle->quaternion);
-    Mat4_TransformDir((float *)&v, (const float *)&particle->force, m);
-    Vfpu_Vec3Scale(out, &v, s);
+    float matrix[16];
+    struct Vec3 dir;
+    Vfpu_QuatToMat4((Mat4 *)matrix, &particle->quaternion);
+    Mat4_TransformDir((float *)&dir, (const float *)&particle->force, matrix);
+    Vfpu_Vec3Scale(out, &dir, scale);
 }
 
-void Particle_GetForceRotated(Particle *particle, Vec3 *out, float s)
+void Particle_GetForceRotated(Particle *particle, Vec3 *out, float scale)
 {
-    float m[16], r[16];
-    struct Vec3 v;
-    Vfpu_QuatToMat4((Mat4 *)m, &particle->quaternion);
-    sceVfpuMatrix4RotZ(r, r, particle->forceAngle);
-    Vfpu_Mat4Mul(m, m, r);
-    Mat4_TransformDir((float *)&v, (const float *)&particle->force, m);
-    Vfpu_Vec3Scale(out, &v, s);
+    float matrix[16], rotMatrix[16];
+    struct Vec3 dir;
+    Vfpu_QuatToMat4((Mat4 *)matrix, &particle->quaternion);
+    sceVfpuMatrix4RotZ(rotMatrix, rotMatrix, particle->forceAngle);
+    Vfpu_Mat4Mul(matrix, matrix, rotMatrix);
+    Mat4_TransformDir((float *)&dir, (const float *)&particle->force, matrix);
+    Vfpu_Vec3Scale(out, &dir, scale);
 }
 
 void Particle_CheckVisibleStub(Particle *particle, unsigned char *arg1, float arg2, float arg3, float arg4)
@@ -76,14 +76,14 @@ typedef struct D {
     unsigned char c[4];
 } D;
 
-int Particle_CheckVisibleModel(Particle *particle, Emitter *emitter, Mat4 *m)
+int Particle_CheckVisibleModel(Particle *particle, Emitter *emitter, Mat4 *matrix)
 {
     if ((emitter->flags & 0x40) || (emitter->flags & 0x80)) {
-        D *d = (D *)ParticlePool_GetColor(particle->node);
-        Mat4 w, v;
-        Vfpu_Mat4Mul(&w, EffectCamera_GetView(&v), m);
-        Emitter_ApplyDepthFade(emitter, w.m[14], &d->c[3]);
-        if (d->c[3] == 0) {
+        D *color = (D *)ParticlePool_GetColor(particle->node);
+        Mat4 worldView, view;
+        Vfpu_Mat4Mul(&worldView, EffectCamera_GetView(&view), matrix);
+        Emitter_ApplyDepthFade(emitter, worldView.m[14], &color->c[3]);
+        if (color->c[3] == 0) {
             if (particle->model)
                 EffectModel_SetVisible((EffectModel *)particle->model, 0);
             return 0;
@@ -99,19 +99,19 @@ struct ParticleView {
     Vec3 pos;
 };
 
-int Particle_CheckVisibleScreen(Particle *particle, Emitter *emitter, ParticleView *o)
+int Particle_CheckVisibleScreen(Particle *particle, Emitter *emitter, ParticleView *matrix)
 {
     if (emitter->flags2 & 1)
-        Particle_CheckVisibleStub(
-            particle, (unsigned char *)ParticlePool_GetColor(particle->node), o->pos.x, o->pos.y, o->pos.z);
+        Particle_CheckVisibleStub(particle, (unsigned char *)ParticlePool_GetColor(particle->node), matrix->pos.x,
+            matrix->pos.y, matrix->pos.z);
     if (PositionKeys_GetAttachKind(((char *)emitter->positionKeys)) == 0xC) {
-        Vec3 r, t;
-        float x = o->pos.x, y = o->pos.y, z = o->pos.z;
-        Vfpu_Vec3Set(&t, x, y, z);
-        EffectCamera_ProjectPoint(&r, &t);
-        o->pos.x = r.x;
-        o->pos.y = r.y;
-        o->pos.z = r.z;
+        Vec3 projected, pos;
+        float x = matrix->pos.x, y = matrix->pos.y, z = matrix->pos.z;
+        Vfpu_Vec3Set(&pos, x, y, z);
+        EffectCamera_ProjectPoint(&projected, &pos);
+        matrix->pos.x = projected.x;
+        matrix->pos.y = projected.y;
+        matrix->pos.z = projected.z;
     }
     return 1;
 }
@@ -123,41 +123,41 @@ typedef struct Obj {
     float z;
 } Obj;
 
-int Particle_GetDepth(int a, Emitter *emitter, int *oArg, float *depth)
+int Particle_GetDepth(int particle, Emitter *emitter, int *matrixArg, float *depth)
 {
     int b = (int)emitter;
-    Obj *object = (Obj *)oArg;
-    Vec4 v;
-    Mat4 m;
-    EffectCamera_GetView(&m);
-    Vfpu_Vec3Set(&v, object->x, object->y, object->z);
-    Mat4_TransformPoint((float *)&v, (const float *)&v, (const float *)&m);
+    Obj *matrix = (Obj *)matrixArg;
+    Vec4 pos;
+    Mat4 view;
+    EffectCamera_GetView(&view);
+    Vfpu_Vec3Set(&pos, matrix->x, matrix->y, matrix->z);
+    Mat4_TransformPoint((float *)&pos, (const float *)&pos, (const float *)&view);
     if (depth != 0)
-        *depth = v.z;
+        *depth = pos.z;
     return 1;
 }
 
-void Particle_DrawQuad(Particle *p0, Emitter *p1, void *p2)
+void Particle_DrawQuad(Particle *particle, Emitter *emitter, void *pack)
 {
-    unsigned int n = 0;
+    unsigned int texCount = 0;
     int m = 0;
-    int k;
-    if (p0->texture >= 0) {
-        EffectPack_BindTexture((EffectPack *)p2, p0->texture, 0, p1->textureWrap);
-        n = 1;
+    int matrix;
+    if (particle->texture >= 0) {
+        EffectPack_BindTexture((EffectPack *)pack, particle->texture, 0, emitter->textureWrap);
+        texCount = 1;
     }
-    if (p0->previousTexture >= 0) {
-        if (n == 0)
+    if (particle->previousTexture >= 0) {
+        if (texCount == 0)
             m = 1;
-        n = (n + 1) & 0xFF;
+        texCount = (texCount + 1) & 0xFF;
     }
-    EffectRender_SetDepthTest(p0, KeyAnim_IsFlag4((KeyAnim *)(&((signed char *)&p0->matrix)[0xC0])));
-    if (g_EffectTexCount != n)
-        g_EffectTexCount = n;
+    EffectRender_SetDepthTest(particle, KeyAnim_IsFlag4((KeyAnim *)(&((signed char *)&particle->matrix)[0xC0])));
+    if (g_EffectTexCount != texCount)
+        g_EffectTexCount = texCount;
     if (D_08AF08B0 != m)
         D_08AF08B0 = m;
-    k = ParticlePool_GetMatrix(p0->node);
-    Particle_DrawShape(p0, n, p0->node & 0xFFFF, (void *)k);
+    matrix = ParticlePool_GetMatrix(particle->node);
+    Particle_DrawShape(particle, texCount, particle->node & 0xFFFF, (void *)matrix);
 }
 
 typedef struct T1 {
@@ -167,34 +167,35 @@ typedef struct T1 {
     unsigned char f1F;
 } T1;
 
-void Particle_DrawPoint(Particle *p0, int p1, int p2)
+void Particle_DrawPoint(Particle *particle, int emitter, int pack)
 {
     short temp_a0;
-    unsigned int n;
+    unsigned int texCount;
     EffectContext_GetEffect();
-    temp_a0 = p0->texture;
-    n = 0;
+    temp_a0 = particle->texture;
+    texCount = 0;
     if (temp_a0 >= 0) {
-        EffectPack_BindTexture((EffectPack *)((T1 *)p2), (int)temp_a0, 0, *((int *)(((signed char *)p1) + 0xF4)));
-        n = 1;
+        EffectPack_BindTexture(
+            (EffectPack *)((T1 *)pack), (int)temp_a0, 0, *((int *)(((signed char *)emitter) + 0xF4)));
+        texCount = 1;
     }
-    if (p0->previousTexture >= 0) {
-        n = (n + 1) & 0xFF;
+    if (particle->previousTexture >= 0) {
+        texCount = (texCount + 1) & 0xFF;
     }
-    EffectRender_SetDepthTest(p0, KeyAnim_IsFlag4((KeyAnim *)(&((signed char *)&p0->matrix)[0xC0])));
-    if (g_EffectTexCount != n) {
-        g_EffectTexCount = n;
+    EffectRender_SetDepthTest(particle, KeyAnim_IsFlag4((KeyAnim *)(&((signed char *)&particle->matrix)[0xC0])));
+    if (g_EffectTexCount != texCount) {
+        g_EffectTexCount = texCount;
     }
-    Particle_DrawPointShape((int)p0, (int)n, p0->node & 0xFFFF);
+    Particle_DrawPointShape((int)particle, (int)texCount, particle->node & 0xFFFF);
 }
 
-void Particle_DrawModel(Particle *p0, Emitter *emitter, int arg2)
+void Particle_DrawModel(Particle *particle, Emitter *emitter, int arg2)
 {
-    ParticlePool_GetMatrix(p0->node);
-    if (((int)p0->model) == 0) {
+    ParticlePool_GetMatrix(particle->node);
+    if (((int)particle->model) == 0) {
         return;
     }
-    EffectModel_Draw((EffectModel *)p0->model);
+    EffectModel_Draw((EffectModel *)particle->model);
 }
 
 struct U {
@@ -202,19 +203,19 @@ struct U {
     float x, y, z;
 };
 
-void Particle_DrawPointShape(int a, int k, unsigned short id)
+void Particle_DrawPointShape(int particle, int mode, unsigned short node)
 {
-    struct U *u = (U *)ParticlePool_GetMatrixOrNull((short)id);
-    switch (k) {
+    struct U *matrix = (U *)ParticlePool_GetMatrixOrNull((short)node);
+    switch (mode) {
     case 0: {
-        void *v = sceGuGetMemory(0xC);
-        Vfpu_Vec3Set(v, u->x, u->y, u->z);
-        sceGuDrawArray(0, (void *)0x180, 1, 0, v);
+        void *vertex = sceGuGetMemory(0xC);
+        Vfpu_Vec3Set(vertex, matrix->x, matrix->y, matrix->z);
+        sceGuDrawArray(0, (void *)0x180, 1, 0, vertex);
     } break;
     case 1: {
-        void *v = sceGuGetMemory(0xC);
-        Vfpu_Vec3Set(v, u->x, u->y, u->z);
-        sceGuDrawArray(0, (void *)0x180, 1, 0, v);
+        void *vertex = sceGuGetMemory(0xC);
+        Vfpu_Vec3Set(vertex, matrix->x, matrix->y, matrix->z);
+        sceGuDrawArray(0, (void *)0x180, 1, 0, vertex);
     } break;
     }
 }
@@ -227,28 +228,28 @@ void Particle_InitBurst(Particle *particle, void *arg1)
     particle->distortV = Random_Float01();
 }
 
-void Particle_InitTrail(int param_1, void *arg1)
+void Particle_InitTrail(int particle, void *arg1)
 {
-    unsigned int uVar1;
+    unsigned int trail;
     int new_var;
-    unsigned char auStack_20[12];
+    unsigned char pos[12];
     new_var = 0x1e;
-    *((unsigned char *)(param_1 + 0x23c)) = (*((char *)(param_1 + 0x23c))) | 8;
+    *((unsigned char *)(particle + 0x23c)) = (*((char *)(particle + 0x23c))) | 8;
     if (1) {
-        sceVfpuMemcpy((unsigned int *)auStack_20, (const unsigned int *)(param_1 + 0xb4), 0xc);
-        uVar1 = (unsigned int)Trail_New(new_var, (const Vec3 *)auStack_20);
-        *((int *)(param_1 + 0x1a4)) = uVar1;
+        sceVfpuMemcpy((unsigned int *)pos, (const unsigned int *)(particle + 0xb4), 0xc);
+        trail = (unsigned int)Trail_New(new_var, (const Vec3 *)pos);
+        *((int *)(particle + 0x1a4)) = trail;
         return;
     }
 }
 
-void Particle_UpdateSpin(Particle *rotation, Emitter *emitter)
+void Particle_UpdateSpin(Particle *particle, Emitter *emitter)
 {
-    rotation->textureTime += rotation->textureStep;
-    if (rotation->textureTime < -360.0f)
-        rotation->textureTime += 360.0f;
-    if (!(rotation->textureTime <= 360.0f))
-        rotation->textureTime -= 360.0f;
+    particle->textureTime += particle->textureStep;
+    if (particle->textureTime < -360.0f)
+        particle->textureTime += 360.0f;
+    if (!(particle->textureTime <= 360.0f))
+        particle->textureTime -= 360.0f;
 }
 
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
@@ -256,8 +257,8 @@ void Particle_UpdateSpin(Particle *rotation, Emitter *emitter)
 
 void Particle_AddLight(Particle *particle, Emitter *emitter)
 {
-    Vec3 v, c;
-    float s = particle->scale.x;
+    Vec3 position, color;
+    float scale = particle->scale.x;
     if (particle->scale.x != 0.0f) {
         int r = particle->red * particle->lightRed;
         int g = particle->green * particle->lightGreen;
@@ -266,14 +267,14 @@ void Particle_AddLight(Particle *particle, Emitter *emitter)
             int r1 = MIN(MAX(r, 0), 255);
             int g1 = MIN(MAX(g, 0), 255);
             int b1 = MIN(MAX(b, 0), 255);
-            c.x = r1 * (1.0f / 255.0f);
-            c.y = g1 * (1.0f / 255.0f);
-            c.z = b1 * (1.0f / 255.0f);
+            color.x = r1 * (1.0f / 255.0f);
+            color.y = g1 * (1.0f / 255.0f);
+            color.z = b1 * (1.0f / 255.0f);
         }
         {
-            float q = particle->scale.x * particle->scale.x;
-            Particle_GetWorldPos(particle, &v);
-            Effect_AddLight((Effect *)EffectContext_GetEffect(), &v, &c, q);
+            float radiusSquared = particle->scale.x * particle->scale.x;
+            Particle_GetWorldPos(particle, &position);
+            Effect_AddLight((Effect *)EffectContext_GetEffect(), &position, &color, radiusSquared);
         }
     }
 }
@@ -308,33 +309,33 @@ struct S1 {
 
 void Particle_Clear(Particle *particle)
 {
-    S1 *p0 = (S1 *)particle;
-    sceVfpuMemset((unsigned char *)p0, 0, 0x250);
-    Vfpu_Mat4Identity(p0);
-    Vfpu_Mat4Identity((S1 *)((char *)p0 + 64));
-    p0->model = 0;
-    p0->motionId = 0;
-    p0->state = 0;
-    p0->node = -1;
-    p0->next = -1;
-    p0->parent = -1;
+    S1 *view = (S1 *)particle;
+    sceVfpuMemset((unsigned char *)view, 0, 0x250);
+    Vfpu_Mat4Identity(view);
+    Vfpu_Mat4Identity((S1 *)((char *)view + 64));
+    view->model = 0;
+    view->motionId = 0;
+    view->state = 0;
+    view->node = -1;
+    view->next = -1;
+    view->parent = -1;
 }
 
-void Particle_Draw(Particle *particle, Emitter *emitter, int a)
+void Particle_Draw(Particle *particle, Emitter *emitter, int pack)
 {
     if (particle->flags & 8) {
         switch (emitter->kind) {
         case 0:
-            Particle_DrawQuad(particle, emitter, (void *)a);
+            Particle_DrawQuad(particle, emitter, (void *)pack);
             break;
         case 1:
-            Particle_DrawPoint(particle, (int)emitter, a);
+            Particle_DrawPoint(particle, (int)emitter, pack);
             break;
         case 2:
-            Particle_DrawModel(particle, emitter, a);
+            Particle_DrawModel(particle, emitter, pack);
             break;
         case 5:
-            Particle_DrawTrail(particle, emitter, (void *)a);
+            Particle_DrawTrail(particle, emitter, (void *)pack);
             break;
         case 3:
         case 4:
@@ -356,28 +357,29 @@ typedef struct Mesh {
     TexColorVertex *v;
 } Mesh;
 
-void Particle_BuildQuad(Particle *particle, Emitter *emitter, unsigned int idx)
+void Particle_BuildQuad(Particle *particle, Emitter *emitter, unsigned int vertexIndex)
 {
-    Vec4 q[4];
-    Img *img;
+    Vec4 corners[4];
+    Img *matrix;
     unsigned int i = 0;
-    memcpy(q, D_08A2A3C0, sizeof(q));
-    img = (Img *)ParticlePool_GetMatrix(particle->node);
+    memcpy(corners, D_08A2A3C0, sizeof(corners));
+    matrix = (Img *)ParticlePool_GetMatrix(particle->node);
     for (; i < 4; i++) {
-        Vfpu_Mat4TransformVec4(&q[i], img, &q[i]);
-        ((Mesh *)emitter)->v[idx + i].x = q[i].x;
-        ((Mesh *)emitter)->v[idx + i].y = q[i].y;
-        ((Mesh *)emitter)->v[idx + i].z = q[i].z;
-        ((Mesh *)emitter)->v[idx + i].color = (img->c[1] << 8 | img->c[0]) | (img->c[3] << 24 | img->c[2] << 16);
+        Vfpu_Mat4TransformVec4(&corners[i], matrix, &corners[i]);
+        ((Mesh *)emitter)->v[vertexIndex + i].x = corners[i].x;
+        ((Mesh *)emitter)->v[vertexIndex + i].y = corners[i].y;
+        ((Mesh *)emitter)->v[vertexIndex + i].z = corners[i].z;
+        ((Mesh *)emitter)->v[vertexIndex + i].color =
+            (matrix->c[1] << 8 | matrix->c[0]) | (matrix->c[3] << 24 | matrix->c[2] << 16);
     }
-    ((Mesh *)emitter)->v[idx].u = 0.0f;
-    ((Mesh *)emitter)->v[idx].v = 0.0f;
-    ((Mesh *)emitter)->v[idx + 1].u = 0.0f;
-    ((Mesh *)emitter)->v[idx + 1].v = 1.0f;
-    ((Mesh *)emitter)->v[idx + 2].u = 1.0f;
-    ((Mesh *)emitter)->v[idx + 2].v = 0.0f;
-    ((Mesh *)emitter)->v[idx + 3].u = 1.0f;
-    ((Mesh *)emitter)->v[idx + 3].v = 1.0f;
+    ((Mesh *)emitter)->v[vertexIndex].u = 0.0f;
+    ((Mesh *)emitter)->v[vertexIndex].v = 0.0f;
+    ((Mesh *)emitter)->v[vertexIndex + 1].u = 0.0f;
+    ((Mesh *)emitter)->v[vertexIndex + 1].v = 1.0f;
+    ((Mesh *)emitter)->v[vertexIndex + 2].u = 1.0f;
+    ((Mesh *)emitter)->v[vertexIndex + 2].v = 0.0f;
+    ((Mesh *)emitter)->v[vertexIndex + 3].u = 1.0f;
+    ((Mesh *)emitter)->v[vertexIndex + 3].v = 1.0f;
 }
 
 void Particle_DrawBlur(Particle *particle, Emitter *emitter, int arg2)
@@ -411,29 +413,29 @@ void Particle_DrawBlur(Particle *particle, Emitter *emitter, int arg2)
     float pz = v3.z;
     float sx = 1.0f;
     float sy = 1.0f;
-    void *tex = emitter->scaleKeys;
-    if (tex) {
-        sx = ScaleKeys_GetRandomX(tex);
-        sy = ScaleKeys_GetRandomY((char *)tex);
+    void *scaleKeys = emitter->scaleKeys;
+    if (scaleKeys) {
+        sx = ScaleKeys_GetRandomX(scaleKeys);
+        sy = ScaleKeys_GetRandomY((char *)scaleKeys);
     }
     float u0 = emitter->position.position.x;
     float u1 = emitter->position.position.y;
-    ZoomBlur p;
-    p.count = id;
-    p.alphaStart = x0;
-    p.alphaEnd = x1;
-    p.red = c0;
-    p.green = c1;
-    p.blue = c2;
-    p.alpha = c3;
-    p.startScaleX = px;
-    p.startScaleY = py;
-    p.textureScale = pz;
-    p.scaleX = sx;
-    p.scaleY = sy;
-    p.offsetX = u0;
-    p.offsetY = u1;
-    EffectScreen_DrawZoomBlur(&p);
+    ZoomBlur zoomBlur;
+    zoomBlur.count = id;
+    zoomBlur.alphaStart = x0;
+    zoomBlur.alphaEnd = x1;
+    zoomBlur.red = c0;
+    zoomBlur.green = c1;
+    zoomBlur.blue = c2;
+    zoomBlur.alpha = c3;
+    zoomBlur.startScaleX = px;
+    zoomBlur.startScaleY = py;
+    zoomBlur.textureScale = pz;
+    zoomBlur.scaleX = sx;
+    zoomBlur.scaleY = sy;
+    zoomBlur.offsetX = u0;
+    zoomBlur.offsetY = u1;
+    EffectScreen_DrawZoomBlur(&zoomBlur);
 }
 
 typedef struct __attribute__((aligned(16))) Mat {
@@ -455,30 +457,31 @@ typedef struct Node {
 
 void Particle_DrawKind9(Particle *particle, Emitter *emitter, int arg2)
 {
-    Spr d;
+    Spr arg;
     float x = 0.0f, y = x, z = y;
     if (particle && (Node *)emitter) {
         Node *node = (Node *)ParticlePool_GetMatrix(particle->node);
         if (!(((Node *)emitter)->flags & 0x10)) {
             Mat a, m, b;
-            Vec3 v;
-            float s;
+            Vec3 pos;
+            float invNegZ;
             Vfpu_Mat4Identity(&m);
             m.x = node->x;
             m.y = node->y;
             m.z = node->z;
             Vfpu_Mat4Mul(&m, EffectCamera_GetView(&b), &m);
-            v.x = m.x;
-            v.y = m.y;
-            v.z = m.z;
-            if (!(v.z < 0.0f))
+            pos.x = m.x;
+            pos.y = m.y;
+            pos.z = m.z;
+            if (!(pos.z < 0.0f))
                 return;
-            s = 1.0f / -v.z;
-            Mat4_TransformPoint((float *)&v, (const float *)&v, (const float *)EffectCamera_GetProjection((Mat4 *)&a));
-            Vfpu_Vec3Scale(&v, &v, s);
-            x = (v.x * 0.5f + 0.5f) * 480.0f;
-            y = (v.y * -0.5f + 0.5f) * 272.0f;
-            z = (v.z + 1.0f) * 16777215.0f;
+            invNegZ = 1.0f / -pos.z;
+            Mat4_TransformPoint(
+                (float *)&pos, (const float *)&pos, (const float *)EffectCamera_GetProjection((Mat4 *)&a));
+            Vfpu_Vec3Scale(&pos, &pos, invNegZ);
+            x = (pos.x * 0.5f + 0.5f) * 480.0f;
+            y = (pos.y * -0.5f + 0.5f) * 272.0f;
+            z = (pos.z + 1.0f) * 16777215.0f;
         } else {
             x = node->x;
             y = node->y;
@@ -488,37 +491,37 @@ void Particle_DrawKind9(Particle *particle, Emitter *emitter, int arg2)
     {
         {
             int r = particle->red, g = particle->green, b = particle->blue, a = particle->alpha;
-            float v = particle->scale.x, u = particle->scale.y;
-            d.r = r;
-            d.g = g;
-            d.b = b;
-            d.a = a;
-            d.x = x;
-            d.y = y;
-            d.z = z;
-            d.v = v;
-            d.u = u;
+            float pos = particle->scale.x, u = particle->scale.y;
+            arg.r = r;
+            arg.g = g;
+            arg.b = b;
+            arg.a = a;
+            arg.x = x;
+            arg.y = y;
+            arg.z = z;
+            arg.v = pos;
+            arg.u = u;
         }
-        EffectScreen_DrawKind9(&d);
+        EffectScreen_DrawKind9(&arg);
     }
 }
 
 typedef struct O O;
 
-void Particle_DrawScreen(void *o, Emitter *emitter, int a)
+void Particle_DrawScreen(void *particle, Emitter *emitter, int pack)
 {
     switch (emitter->kind) {
     case 4:
-        Particle_DrawBurst((Particle *)((O *)o), emitter, a);
+        Particle_DrawBurst((Particle *)((O *)particle), emitter, pack);
         break;
     case 6:
-        Particle_DrawKind6((Particle *)((O *)o), emitter, a);
+        Particle_DrawKind6((Particle *)((O *)particle), emitter, pack);
         break;
     case 8:
-        Particle_DrawBlur((Particle *)((O *)o), emitter, a);
+        Particle_DrawBlur((Particle *)((O *)particle), emitter, pack);
         break;
     case 9:
-        Particle_DrawKind9((Particle *)((O *)o), emitter, a);
+        Particle_DrawKind9((Particle *)((O *)particle), emitter, pack);
         break;
     }
 }
@@ -546,83 +549,84 @@ static __inline int Flip(Emitter *emitter)
     return ((unsigned)(emitter->flags & 0x10)) >> 4;
 }
 
-void Particle_UpdateMove(void *o, Emitter *emitter)
+void Particle_UpdateMove(void *particle, Emitter *emitter)
 {
-    Vec3 v;
-    Vec3 d;
+    Vec3 move;
+    Vec3 force;
     float dt = EffectTime_GetParticleStep();
     int flip = Flip(emitter);
-    if (((UpdateMoveView *)o)->flags & 4) {
-        ((UpdateMoveView *)o)->state &= ~0x40;
+    if (((UpdateMoveView *)particle)->flags & 4) {
+        ((UpdateMoveView *)particle)->state &= ~0x40;
         return;
     }
     {
         float s, r, k;
-        ((UpdateMoveView *)o)->previousPosition = ((UpdateMoveView *)o)->pos;
-        r = ((UpdateMoveView *)o)->forceStrength;
-        s = ((UpdateMoveView *)o)->speed;
-        int c = KeyAnim_IsFlag4((KeyAnim *)(((UpdateMoveView *)o)->forceAnim));
-        int f = ((UpdateMoveView *)o)->state;
+        ((UpdateMoveView *)particle)->previousPosition = ((UpdateMoveView *)particle)->pos;
+        r = ((UpdateMoveView *)particle)->forceStrength;
+        s = ((UpdateMoveView *)particle)->speed;
+        int c = KeyAnim_IsFlag4((KeyAnim *)(((UpdateMoveView *)particle)->forceAnim));
+        int f = ((UpdateMoveView *)particle)->state;
         if (!c)
             r = dt * r;
         k = emitter->gravity;
         if (dt != 1.0f)
             s = dt * s;
         if (f & 0x20)
-            v = ((UpdateMoveView *)o)->velocity;
+            move = ((UpdateMoveView *)particle)->velocity;
         else if (s != 0.0f)
-            Vfpu_Vec3Scale(&v, &((UpdateMoveView *)o)->velocity, s);
+            Vfpu_Vec3Scale(&move, &((UpdateMoveView *)particle)->velocity, s);
         else
-            sceVfpuMemset((unsigned char *)&v, 0, sizeof(Vec3));
+            sceVfpuMemset((unsigned char *)&move, 0, sizeof(Vec3));
         if (r != 0.0f) {
             switch (ForceKeys_GetKind((char *)emitter->forceKeys)) {
             case 0:
-                Particle_GetForceWorld((int)((UpdateMoveView *)o), &d, r);
+                Particle_GetForceWorld((int)((UpdateMoveView *)particle), &force, r);
                 break;
             case 1:
-                Particle_GetForceLocal((Particle *)((UpdateMoveView *)o), &d, r);
+                Particle_GetForceLocal((Particle *)((UpdateMoveView *)particle), &force, r);
                 break;
             case 2:
-                Particle_GetForceRotated((Particle *)((UpdateMoveView *)o), &d, r);
+                Particle_GetForceRotated((Particle *)((UpdateMoveView *)particle), &force, r);
                 break;
             }
             if (flip)
-                d.y = -d.y;
-            Vfpu_Vec3Add(&v, &v, &d);
+                force.y = -force.y;
+            Vfpu_Vec3Add(&move, &move, &force);
         }
         if (k != 0.0f) {
             float de = EffectTime_GetParticleStep();
-            float ca = ((UpdateMoveView *)o)->time;
-            int fl = ((UpdateMoveView *)o)->state;
+            float ca = ((UpdateMoveView *)particle)->time;
+            int fl = ((UpdateMoveView *)particle)->state;
             float bb = ca + de;
-            float y = v.y;
+            float y = move.y;
             if (bb != ca)
-                ((UpdateMoveView *)o)->fallSpeed = func_08994908(((UpdateMoveView *)o)->fallSpeed, k * fabs(bb - ca));
+                ((UpdateMoveView *)particle)->fallSpeed =
+                    func_08994908(((UpdateMoveView *)particle)->fallSpeed, k * fabs(bb - ca));
             if (!(fl & 0x80))
-                v.y = y + ((UpdateMoveView *)o)->fallSpeed * dt;
+                move.y = y + ((UpdateMoveView *)particle)->fallSpeed * dt;
             else
-                v.y = y - dt * k;
+                move.y = y - dt * k;
         }
         if (s != 0.0f || r != 0.0f || k != 0.0f)
-            Vfpu_Vec3Add(&((UpdateMoveView *)o)->pos, &((UpdateMoveView *)o)->pos, &v);
+            Vfpu_Vec3Add(&((UpdateMoveView *)particle)->pos, &((UpdateMoveView *)particle)->pos, &move);
     }
 }
 
-static inline void Align(Mat44A *a, const Vec4A *ref, const Vec4A *d, Vec4A *ax, float *flip)
+static inline void Align(Mat44A *matrix, const Vec4A *ref, const Vec4A *dir, Vec4A *axis, float *flip)
 {
-    float dot = Vfpu_Vec3Dot(ref, d);
+    float dot = Vfpu_Vec3Dot(ref, dir);
     if (dot >= 0.999999f) {
-        Vfpu_Mat4Identity(a);
+        Vfpu_Mat4Identity(matrix);
         return;
     }
     if (dot <= -0.999999f) {
-        Vfpu_Mat4Identity(a);
+        Vfpu_Mat4Identity(matrix);
         *flip = -1.0f;
         return;
     }
-    Vfpu_Vec3Cross(ax, ref, d);
-    if (!(ax->x == 0.0f && ax->y == 0.0f && ax->z == 0.0f))
-        Mat4_FromAxisAngle((Mat4 *)a, a, (Vec4 *)ax, sceVfpuScalarAcos(dot));
+    Vfpu_Vec3Cross(axis, ref, dir);
+    if (!(axis->x == 0.0f && axis->y == 0.0f && axis->z == 0.0f))
+        Mat4_FromAxisAngle((Mat4 *)matrix, matrix, (Vec4 *)axis, sceVfpuScalarAcos(dot));
 }
 
 static inline void Rot3(Particle *particle, float x, float y, float z)
@@ -637,7 +641,7 @@ static inline void Rot3(Particle *particle, float x, float y, float z)
         Mat4_RotateYXZ((Mat4 *)((Mat44A *)&particle->matrix), (Mat4 *)((Mat44A *)&particle->matrix), x, y, z);
 }
 
-static inline void Sw(Particle *particle, Mat44A *pc, Mat44A *pd, int mode)
+static inline void Sw(Particle *particle, Mat44A *rotX, Mat44A *rotZ, int mode)
 {
     switch (mode) {
     case 0:
@@ -654,9 +658,9 @@ static inline void Sw(Particle *particle, Mat44A *pc, Mat44A *pd, int mode)
             Mat4_RotateYXZ((Mat4 *)((Mat44A *)&particle->matrix), (Mat4 *)((Mat44A *)&particle->matrix),
                 particle->rotation.x, particle->rotation.y, particle->rotation.z);
         else {
-            sceVfpuMatrix4RotX(pc, pc, particle->rotation.x);
-            sceVfpuMatrix4RotZ(pd, pd, particle->rotation.z);
-            Vfpu_Mat4Mul(((Mat44A *)&particle->matrix), pc, pd);
+            sceVfpuMatrix4RotX(rotX, rotX, particle->rotation.x);
+            sceVfpuMatrix4RotZ(rotZ, rotZ, particle->rotation.z);
+            Vfpu_Mat4Mul(((Mat44A *)&particle->matrix), rotX, rotZ);
         }
         break;
     case 4:
@@ -669,12 +673,12 @@ static inline void Sw(Particle *particle, Mat44A *pc, Mat44A *pd, int mode)
 
 static inline void Rot(Particle *particle, int mode)
 {
-    Mat44A c, d;
-    Vfpu_Mat4Identity(&c);
-    Vfpu_Mat4Identity(&d);
+    Mat44A rotX, rotZ;
+    Vfpu_Mat4Identity(&rotX);
+    Vfpu_Mat4Identity(&rotZ);
     Vfpu_Mat4Identity(((Mat44A *)&particle->matrix));
-    int k = mode;
-    Sw(particle, &c, &d, k);
+    int rotMode = mode;
+    Sw(particle, &rotX, &rotZ, rotMode);
 }
 
 void Particle_UpdateRotation(Particle *particle, int mode, int arg2)
@@ -682,24 +686,24 @@ void Particle_UpdateRotation(Particle *particle, int mode, int arg2)
     if (particle->flags & 0x20)
         return;
     if (mode == 7) {
-        Vec4A d, ax;
+        Vec4A dir, axis;
         Mat44A a, b;
-        d.x = 0.0f;
-        d.y = 0.0f;
-        d.z = 0.0f;
-        ax.x = 0.0f;
-        ax.y = 0.0f;
-        ax.z = 0.0f;
-        ax.w = 1.0f;
+        dir.x = 0.0f;
+        dir.y = 0.0f;
+        dir.z = 0.0f;
+        axis.x = 0.0f;
+        axis.y = 0.0f;
+        axis.z = 0.0f;
+        axis.w = 1.0f;
         Vfpu_Mat4Identity(&a);
         Vfpu_Mat4Identity(&b);
         Vfpu_Mat4Identity(((Mat44A *)&particle->matrix));
-        Vfpu_Vec3Sub(&d, ((float *)&particle->position), ((float *)&particle->previousPosition));
-        Vfpu_Vec3Normalize(&d, &d);
+        Vfpu_Vec3Sub(&dir, ((float *)&particle->position), ((float *)&particle->previousPosition));
+        Vfpu_Vec3Normalize(&dir, &dir);
         if (particle->state & 4) {
-            Align(&a, &D_08A1F7BC, &d, &ax, &a.m[2][2]);
+            Align(&a, &D_08A1F7BC, &dir, &axis, &a.m[2][2]);
         } else {
-            Align(&a, &D_08A1F7B0, &d, &ax, &a.m[1][1]);
+            Align(&a, &D_08A1F7B0, &dir, &axis, &a.m[1][1]);
         }
         Mat4_RotateYXZ((Mat4 *)&b, (Mat4 *)&b, particle->rotation.x, particle->rotation.y, particle->rotation.z);
         Vfpu_Mat4Mul(((Mat44A *)&particle->matrix), &a, &b);
@@ -832,16 +836,16 @@ void Particle_Update(void *q, Emitter *emitter)
 {
     int kind;
     if (!(((Q *)q)->state & 2)) {
-        Particle *particle = (Particle *)ParticlePool_Get(((Q *)q)->parent);
-        if (particle && particle->node < 0)
+        Particle *parent = (Particle *)ParticlePool_Get(((Q *)q)->parent);
+        if (parent && parent->node < 0)
             ((Q *)q)->parent = -1;
         kind = emitter->kind;
         EffectTime_SetParticleStep(EffectTime_GetStep() * ((Q *)q)->timeScale);
         if (EffectTime_GetTag() && KeyAnim_IsConstant((KeyAnim *)(((Q *)q)->colorAnim)) && !((Q *)q)->alpha)
             ((Q *)q)->state &= ~1;
         if (emitter->flags2 & 6 && PositionKeys_GetAttachKind((char *)emitter->positionKeys) == 6) {
-            void *p = (void *)EmitterPool_Get(emitter->parentEmitter);
-            if (!p || !Emitter_HasParticle((int)p, ((Q *)q)->parent)) {
+            void *parentEmitter = (void *)EmitterPool_Get(emitter->parentEmitter);
+            if (!parentEmitter || !Emitter_HasParticle((int)parentEmitter, ((Q *)q)->parent)) {
                 ((Q *)q)->state &= ~1;
                 ((Q *)q)->life = 0.0f;
             }
@@ -922,18 +926,18 @@ static inline void SetPos(TexColorVertex *vertex, float x, float y, float z)
 void Particle_DrawBurst(Particle *particle, Emitter *emitter, int arg2)
 {
     Mat44A m0, m1, m2, world;
-    Vec3 size, pos, scr, half;
+    Vec3 size, pos, screenPos, half;
     Vec3WA at, eye, up;
     DrawBurstNode *node;
-    TexColorVertex *vertex, *q;
+    TexColorVertex *vertex, *cur;
     unsigned char *c;
-    float lim, rx, ry, a, b, d, ang;
+    float lim, rx, ry, a, b, d, angle;
     int i, iw, ih, blend;
     Mat44A *view = &m2, *look = &m1;
     int one = 1, two = 2;
     float scale = 1.0f;
-    int cnt = 10;
-    unsigned int cc;
+    int vertexCount = 10;
+    unsigned int color;
     float P134, P138, P13C;
     size = particle->scale;
     lim = size.z;
@@ -969,18 +973,18 @@ void Particle_DrawBurst(Particle *particle, Emitter *emitter, int arg2)
         half.z = 0.0f;
         Mat4_TransformPoint((float *)&pos, (const float *)&pos, (const float *)EffectCamera_GetProjection((Mat4 *)&m0));
         Vfpu_Vec3Scale(&pos, &pos, scale);
-        scr.x = (pos.x * 0.5f + 0.5f) * 480.0f;
-        scr.y = (pos.y * -0.5f + 0.5f) * 272.0f;
-        scr.z = (pos.z + 1.0f) * 16777215.0f;
+        screenPos.x = (pos.x * 0.5f + 0.5f) * 480.0f;
+        screenPos.y = (pos.y * -0.5f + 0.5f) * 272.0f;
+        screenPos.z = (pos.z + 1.0f) * 16777215.0f;
         Mat4_TransformPoint(
             (float *)&size, (const float *)&half, (const float *)EffectCamera_GetProjection((Mat4 *)&m0));
         Vfpu_Vec3Scale(&size, &size, scale);
         half.x = size.x * 480.0f;
         half.y = size.y * 272.0f;
     } else {
-        scr.x = node->m[3][0];
-        scr.y = node->m[3][1];
-        scr.z = node->m[3][2];
+        screenPos.x = node->m[3][0];
+        screenPos.y = node->m[3][1];
+        screenPos.z = node->m[3][2];
         half.x = size.x;
         half.y = size.y;
         half.z = 0.0f;
@@ -996,43 +1000,43 @@ void Particle_DrawBurst(Particle *particle, Emitter *emitter, int arg2)
         rx = lim;
     if (ry > lim)
         ry = lim;
-    ang = 0.0f;
+    angle = 0.0f;
     vertex = (TexColorVertex *)sceGuGetMemory(0xF0);
     i = 0;
-    q = vertex;
-    for (i = 0, q = vertex; i < cnt; i++, q++) {
+    cur = vertex;
+    for (i = 0, cur = vertex; i < vertexCount; i++, cur++) {
         if (i == 0) {
-            q->x = scr.x;
-            q->y = scr.y;
-            q->z = 0.0f;
-            q->u = q->x * iu;
-            q->v = q->y * iv;
-            q->u += Vfpu_Sinf(Math_DegToRad(a)) * rx * b;
-            q->v += Vfpu_Cosf(Math_DegToRad(a)) * ry * d;
-            cc = c[1] << 8 | c[0];
-            cc |= c[3] << 24;
-            cc |= c[2] << 16;
-            q->color = cc;
-            q->u *= 0.9375f;
-            q->v *= 0.53125f;
-        } else if (i == cnt - 1) {
-            q->x = vertex[1].x;
-            q->y = vertex[1].y;
-            q->z = 0.0f;
-            q->u = vertex[1].u;
-            q->v = vertex[1].v;
-            q->color = vertex[1].color;
+            cur->x = screenPos.x;
+            cur->y = screenPos.y;
+            cur->z = 0.0f;
+            cur->u = cur->x * iu;
+            cur->v = cur->y * iv;
+            cur->u += Vfpu_Sinf(Math_DegToRad(a)) * rx * b;
+            cur->v += Vfpu_Cosf(Math_DegToRad(a)) * ry * d;
+            color = c[1] << 8 | c[0];
+            color |= c[3] << 24;
+            color |= c[2] << 16;
+            cur->color = color;
+            cur->u *= 0.9375f;
+            cur->v *= 0.53125f;
+        } else if (i == vertexCount - 1) {
+            cur->x = vertex[1].x;
+            cur->y = vertex[1].y;
+            cur->z = 0.0f;
+            cur->u = vertex[1].u;
+            cur->v = vertex[1].v;
+            cur->color = vertex[1].color;
         } else {
             float s, k;
-            s = Vfpu_Sinf(Math_DegToRad(ang));
-            k = Vfpu_Cosf(Math_DegToRad(ang));
-            ang += 45.0f;
-            SetPos(q, scr.x + s * iw, scr.y + k * ih, 0.0f);
-            q->u = q->x * iu;
-            q->v = q->y * iv;
-            q->color = c[2] << 16 | c[1] << 8 | c[0];
-            q->u *= 0.9375f;
-            q->v *= 0.53125f;
+            s = Vfpu_Sinf(Math_DegToRad(angle));
+            k = Vfpu_Cosf(Math_DegToRad(angle));
+            angle += 45.0f;
+            SetPos(cur, screenPos.x + s * iw, screenPos.y + k * ih, 0.0f);
+            cur->u = cur->x * iu;
+            cur->v = cur->y * iv;
+            cur->color = c[2] << 16 | c[1] << 8 | c[0];
+            cur->u *= 0.9375f;
+            cur->v *= 0.53125f;
         }
     }
     Set(&at, 0.0f, 0.0f, 0.0f);
@@ -1059,7 +1063,7 @@ void Particle_DrawBurst(Particle *particle, Emitter *emitter, int arg2)
     sceGuTexOffset(0.0f, 0.0f);
     sceGuTexWrap(0, 0);
     sceGuEnable(9);
-    sceGuDrawArray(5, (void *)0x19F, cnt, 0, vertex);
+    sceGuDrawArray(5, (void *)0x19F, vertexCount, 0, vertex);
 }
 
 void Particle_UpdateBlurStub(int arg0)

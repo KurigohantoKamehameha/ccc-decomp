@@ -42,94 +42,95 @@ struct T {
     T() {}
 };
 
-void *CollisionGroup_Add(int a, char *list, int c, void *mat)
+void *CollisionGroup_Add(int data, char *list, int useGrid, void *matrix)
 {
-    T *t = new T;
-    if (t) {
-        DList_Init(&t->node);
-        t->data = a;
-        t->useGrid = c;
-        t->flags = 2;
-        if (mat) {
-            memcpy(t->matrix, mat, 0x40);
-            t->flags |= 1;
+    T *collision = new T;
+    if (collision) {
+        DList_Init(&collision->node);
+        collision->data = data;
+        collision->useGrid = useGrid;
+        collision->flags = 2;
+        if (matrix) {
+            memcpy(collision->matrix, matrix, 0x40);
+            collision->flags |= 1;
         } else
-            Vfpu_Mat4Identity(t->matrix);
-        t->node.data = t;
-        DList_InsertBefore((DListNode *)(list + 0x50), &t->node);
+            Vfpu_Mat4Identity(collision->matrix);
+        collision->node.data = collision;
+        DList_InsertBefore((DListNode *)(list + 0x50), &collision->node);
     }
-    return t;
+    return collision;
 }
 
-int CollisionGroup_RayCast(CollisionGroup *collisionGroup, Vec3WA *a, Vec3WA *b, int m, Vec4A *out, Vec3WA *on, int id)
+int CollisionGroup_RayCast(
+    CollisionGroup *collisionGroup, Vec3WA *a, Vec3WA *b, int mask, Vec4A *out, Vec3WA *outNormal, int attr)
 {
-    Vec3WA n;
+    Vec3WA normal;
     Vec4A hit;
     Vec4A best;
-    int ret = 0;
+    int result = 0;
     best.w = -999999.9f;
     for (DListNode *it = collisionGroup->list.next; it != &collisionGroup->list; it = it->next) {
         Collision *collision = (Collision *)it->data;
         if (collision->flags & 2) {
             if (collision->flags & 1) {
-                int r = (int)CollisionData_RayCast((CollisionMesh *)collision->data, a, b, m, (int)collision->useGrid,
-                    &hit, &n, (int *)id, &collision->matrix);
-                if (r && best.w <= hit.w) {
-                    ret = r;
-                    if (on)
-                        *on = n;
+                int hitTri = (int)CollisionData_RayCast((CollisionMesh *)collision->data, a, b, mask,
+                    (int)collision->useGrid, &hit, &normal, (int *)attr, &collision->matrix);
+                if (hitTri && best.w <= hit.w) {
+                    result = hitTri;
+                    if (outNormal)
+                        *outNormal = normal;
                     best = hit;
                 }
             } else {
-                int r = (int)CollisionData_RayCast(
-                    (CollisionMesh *)collision->data, a, b, m, (int)collision->useGrid, &hit, &n, (int *)id, 0);
-                if (r && best.w <= hit.w) {
-                    ret = r;
-                    if (on)
-                        *on = n;
+                int hitTri = (int)CollisionData_RayCast((CollisionMesh *)collision->data, a, b, mask,
+                    (int)collision->useGrid, &hit, &normal, (int *)attr, 0);
+                if (hitTri && best.w <= hit.w) {
+                    result = hitTri;
+                    if (outNormal)
+                        *outNormal = normal;
                     best = hit;
                 }
             }
         }
     }
-    if (ret && out)
+    if (result && out)
         *out = best;
-    return ret;
+    return result;
 }
 
-int CollisionGroup_SphereCast(
-    CollisionGroup *collisionGroup, Vec3WA *a, float rad, int m, int, Vec4A *out, Vec3WA *on, Vec3WA *id)
+int CollisionGroup_SphereCast(CollisionGroup *collisionGroup, Vec3WA *a, float radius, int mask, int, Vec4A *out,
+    Vec3WA *outNormal, Vec3WA *count)
 {
-    Vec3WA n;
+    Vec3WA normal;
     Vec4A hit;
     Vec4A best;
-    int ret = 0;
+    int result = 0;
     best.w = -999999.9f;
     for (DListNode *it = collisionGroup->list.next; it != &collisionGroup->list; it = it->next) {
         Collision *collision = (Collision *)it->data;
         if (collision->flags & 2) {
             if (collision->flags & 1) {
-                int r = (int)CollisionData_SphereCast((CollisionMesh *)collision->data, a, m, (int)collision->useGrid,
-                    &hit, &n, (int *)id, &collision->matrix, rad);
-                if (r && best.w <= hit.w) {
-                    ret = r;
-                    if (on)
-                        *on = n;
+                int hitTri = (int)CollisionData_SphereCast((CollisionMesh *)collision->data, a, mask,
+                    (int)collision->useGrid, &hit, &normal, (int *)count, &collision->matrix, radius);
+                if (hitTri && best.w <= hit.w) {
+                    result = hitTri;
+                    if (outNormal)
+                        *outNormal = normal;
                     best = hit;
                 }
             } else {
-                int r = (int)CollisionData_SphereCast(
-                    (CollisionMesh *)collision->data, a, m, (int)collision->useGrid, &hit, &n, (int *)id, 0, rad);
-                if (r && best.w <= hit.w) {
-                    ret = r;
-                    if (on)
-                        *on = n;
+                int hitTri = (int)CollisionData_SphereCast((CollisionMesh *)collision->data, a, mask,
+                    (int)collision->useGrid, &hit, &normal, (int *)count, 0, radius);
+                if (hitTri && best.w <= hit.w) {
+                    result = hitTri;
+                    if (outNormal)
+                        *outNormal = normal;
                     best = hit;
                 }
             }
         }
     }
-    if (ret && out)
+    if (result && out)
         *out = best;
-    return ret;
+    return result;
 }

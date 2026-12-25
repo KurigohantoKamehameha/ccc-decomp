@@ -75,24 +75,24 @@ template <class T> struct R {
 
 int EffectModel_AddMotion(EffectModel *effectModel, void *data, int unused, int *out)
 {
-    Anim *z = 0;
-    R<Anim> r(z);
-    Anim *a = (Anim *)Heap_NewOrFail(Heap_Get(3), 0x10, 0x24, 0x10, D_08A1F760, 0x9D);
+    Anim *initial = 0;
+    R<Anim> holder(initial);
+    Anim *anim = (Anim *)Heap_NewOrFail(Heap_Get(3), 0x10, 0x24, 0x10, D_08A1F760, 0x9D);
     {
-        Anim *c = r.p;
-        if (a) {
-            Motion_Ctor((Motion *)a);
-            c = a;
+        Anim *result = holder.p;
+        if (anim) {
+            Motion_Ctor((Motion *)anim);
+            result = anim;
         }
-        a = c;
+        anim = result;
     }
-    if (a && data) {
-        a->data = data;
-        Motion_Relocate((Motion *)a);
-        a->index = 0;
+    if (anim && data) {
+        anim->data = data;
+        Motion_Relocate((Motion *)anim);
+        anim->index = 0;
         if (out)
-            *out = a->index;
-        effectModel->motion = a;
+            *out = anim->index;
+        effectModel->motion = anim;
         return 1;
     }
     return 0;
@@ -115,26 +115,26 @@ template <class X> struct AddTexAnimR {
     AddTexAnimR(X *q) : p(q) {}
 };
 
-bool EffectModel_AddTexAnim(EffectModel *effectModel, int id, int unused, int *out, bool hi)
+bool EffectModel_AddTexAnim(EffectModel *effectModel, int id, int unused, int *out, bool tagged)
 {
     AddTexAnimR<T> ra;
     AddTexAnimR<T> rb;
-    if (hi) {
+    if (tagged) {
         T *z = 0;
         rb.p = z;
-        void *m = Heap_NewTaggedOrFail(Heap_Get(3), 0x30, 0x25, 16, D_08A1F760, 0x9E);
-        T *res = rb.p;
-        if (m)
-            res = new (m) T;
-        effectModel->uvAnim = (void *)res;
+        void *mem = Heap_NewTaggedOrFail(Heap_Get(3), 0x30, 0x25, 16, D_08A1F760, 0x9E);
+        T *texAnim = rb.p;
+        if (mem)
+            texAnim = new (mem) T;
+        effectModel->uvAnim = (void *)texAnim;
     } else {
         T *z = 0;
         ra.p = z;
-        void *m = Heap_NewOrFail(Heap_Get(3), 0x30, 0x25, 16, D_08A1F760, 0x9D);
-        T *res = ra.p;
-        if (m)
-            res = new (m) T;
-        effectModel->uvAnim = (void *)res;
+        void *mem = Heap_NewOrFail(Heap_Get(3), 0x30, 0x25, 16, D_08A1F760, 0x9D);
+        T *texAnim = ra.p;
+        if (mem)
+            texAnim = new (mem) T;
+        effectModel->uvAnim = (void *)texAnim;
     }
     if (((T *)effectModel->uvAnim) && id) {
         ((T *)effectModel->uvAnim)->data = id;
@@ -195,34 +195,34 @@ template <class T> inline T *New(int tag)
     return r;
 }
 
-EffectModel *EffectModel_Clone(EffectModel *src)
+EffectModel *EffectModel_Clone(EffectModel *source)
 {
-    EffectModel *model = (EffectModel *)EffectHeap_New(0x14);
-    CloneModel *base = ((CloneModel *)src->model);
+    EffectModel *clone = (EffectModel *)EffectHeap_New(0x14);
+    CloneModel *base = ((CloneModel *)source->model);
     CloneModel *cloneModel = New<CloneModel>(0x23);
     Model_InitFrom((Model *)cloneModel, (Model *)base, 0, 0);
     int size = base->size;
     sceKernelDcacheWritebackRange(cloneModel->data, size);
-    model->model = (void *)cloneModel;
-    model->isClone = 1;
-    if (((CloneAnim *)src->motion)) {
+    clone->model = (void *)cloneModel;
+    clone->isClone = 1;
+    if (((CloneAnim *)source->motion)) {
         CloneAnim *anim = New<CloneAnim>(0x24);
-        anim->data = ((CloneAnim *)src->motion)->data;
-        int id = ((CloneAnim *)src->motion)->index;
-        anim->index = id;
-        model->motion = (void *)anim;
-        EffectModel_StartMotion(model, id);
+        anim->data = ((CloneAnim *)source->motion)->data;
+        int motionIndex = ((CloneAnim *)source->motion)->index;
+        anim->index = motionIndex;
+        clone->motion = (void *)anim;
+        EffectModel_StartMotion(clone, motionIndex);
     } else
-        model->motion = (void *)0;
-    if (((Mot *)src->uvAnim)) {
+        clone->motion = (void *)0;
+    if (((Mot *)source->uvAnim)) {
         Mot *motion = New<Mot>(0x25);
-        motion->data = ((Mot *)src->uvAnim)->data;
-        motion->index = ((Mot *)src->uvAnim)->index;
-        model->uvAnim = (void *)motion;
-        Model_SetUvAnim((Model *)((CloneModel *)model->model), (int *)((Mot *)src->uvAnim));
+        motion->data = ((Mot *)source->uvAnim)->data;
+        motion->index = ((Mot *)source->uvAnim)->index;
+        clone->uvAnim = (void *)motion;
+        Model_SetUvAnim((Model *)((CloneModel *)clone->model), (int *)((Mot *)source->uvAnim));
     } else
-        model->uvAnim = (void *)0;
-    return model;
+        clone->uvAnim = (void *)0;
+    return clone;
 }
 
 void EffectModel_ClearVisible(EffectModel *effectModel)
@@ -230,9 +230,9 @@ void EffectModel_ClearVisible(EffectModel *effectModel)
     effectModel->visible = 0;
 }
 
-void EffectModel_SetVisible(EffectModel *effectModel, unsigned char x)
+void EffectModel_SetVisible(EffectModel *effectModel, unsigned char visible)
 {
-    effectModel->visible = x;
+    effectModel->visible = visible;
 }
 
 void EffectModel_SetScale(EffectModel *effectModel, float x, float y, float z)
@@ -243,14 +243,14 @@ void EffectModel_SetScale(EffectModel *effectModel, float x, float y, float z)
     model->position.z = z;
 }
 
-void EffectModel_SetPosition(EffectModel *effectModel, Vec3 *p1)
+void EffectModel_SetPosition(EffectModel *effectModel, Vec3 *position)
 {
-    sceVfpuMemcpy((unsigned int *)(((int)effectModel->model) + 640), (const unsigned int *)p1, 0xC);
+    sceVfpuMemcpy((unsigned int *)(((int)effectModel->model) + 640), (const unsigned int *)position, 0xC);
 }
 
-void EffectModel_SetRotation(EffectModel *effectModel, Mat44A *p1)
+void EffectModel_SetRotation(EffectModel *effectModel, Mat44A *rotation)
 {
-    sceVfpuMemcpy((unsigned int *)(((int)effectModel->model) + 576), (const unsigned int *)p1, 0x40);
+    sceVfpuMemcpy((unsigned int *)(((int)effectModel->model) + 576), (const unsigned int *)rotation, 0x40);
 }
 
 void EffectModel_StartMotion(EffectModel *effectModel, int arg1)
@@ -272,33 +272,33 @@ struct P {
 
 void EffectModel_UpdateMatrix(EffectModel *effectModel)
 {
-    struct P *p;
-    struct Mat4 m;
+    struct P *model;
+    struct Mat4 matrix;
     if (!effectModel)
         return;
-    p = (P *)effectModel->model;
-    if (!p->data)
+    model = (P *)effectModel->model;
+    if (!model->data)
         return;
-    Vfpu_Mat4Identity(&m);
-    Mat4_ScaleRow0(&m, &m, p->scaleX);
-    Mat4_ScaleRow1(&m, &m, p->scaleY);
-    Mat4_ScaleRow2(&m, &m, p->scaleZ);
-    Vfpu_Mat4Mul(&m, &p->rotation, &m);
-    m.m[12] = 0;
-    m.m[13] = 0;
-    m.m[14] = 0;
-    m.m[15] = 1.0f;
-    Vfpu_Mat4Translate(p->world, &m, p->translation);
-    Model_UpdateTweens((Model *)p);
-    Model_UpdateAnims((Model *)p);
+    Vfpu_Mat4Identity(&matrix);
+    Mat4_ScaleRow0(&matrix, &matrix, model->scaleX);
+    Mat4_ScaleRow1(&matrix, &matrix, model->scaleY);
+    Mat4_ScaleRow2(&matrix, &matrix, model->scaleZ);
+    Vfpu_Mat4Mul(&matrix, &model->rotation, &matrix);
+    matrix.m[12] = 0;
+    matrix.m[13] = 0;
+    matrix.m[14] = 0;
+    matrix.m[15] = 1.0f;
+    Vfpu_Mat4Translate(model->world, &matrix, model->translation);
+    Model_UpdateTweens((Model *)model);
+    Model_UpdateAnims((Model *)model);
 }
 
 void EffectModel_Draw(EffectModel *effectModel)
 {
     if (effectModel->visible) {
         Model *model = (Model *)effectModel->model;
-        int st = (int)sceGuGetAllStatus();
-        float m[16];
+        int status = (int)sceGuGetAllStatus();
+        float matrix[16];
         if (model->alpha / 255.0f == 1.0f) {
             sceGuEnable(1);
             sceGuDepthMask(0);
@@ -307,8 +307,8 @@ void EffectModel_Draw(EffectModel *effectModel)
         sceGuDisable(7);
         sceGuEnable(10);
         if (model->uvAnim) {
-            if (UvAnimData_GetMatrix((int)model->uvAnim, 0, m, model->uvTime))
-                sceGuTexOffset(-m[12], m[13]);
+            if (UvAnimData_GetMatrix((int)model->uvAnim, 0, matrix, model->uvTime))
+                sceGuTexOffset(-matrix[12], matrix[13]);
             else
                 sceGuTexOffset(0.0f, 0.0f);
         } else {
@@ -317,35 +317,35 @@ void EffectModel_Draw(EffectModel *effectModel)
         sceGuTexFilter(1, 1);
         Model_DrawLists(model);
         sceGuDisable(10);
-        sceGuSetAllStatus((void *)st);
+        sceGuSetAllStatus((void *)status);
         sceGuDepthMask(1);
     }
 }
 
-void EffectModel_SetSpeed(EffectModel *effectModel, float x0, float arg2)
+void EffectModel_SetSpeed(EffectModel *effectModel, float speed, float arg2)
 {
     if (effectModel == 0) {
         return;
     }
-    ((Model *)effectModel->model)->speed = (x0 * 2.0f);
-    ((Model *)effectModel->model)->uvSpeed = (x0 * 2.0f);
-    ((Model *)effectModel->model)->materialSpeed = (x0 * 2.0f);
+    ((Model *)effectModel->model)->speed = (speed * 2.0f);
+    ((Model *)effectModel->model)->uvSpeed = (speed * 2.0f);
+    ((Model *)effectModel->model)->materialSpeed = (speed * 2.0f);
 }
 
-void EffectModel_SetAlpha(EffectModel *effectModel, float v)
+void EffectModel_SetAlpha(EffectModel *effectModel, float alpha)
 {
     if (effectModel) {
         struct Model *model = ((struct Model *)effectModel->model);
         model->flags |= 0x40;
-        model->alpha = (int)(v * 255.0f);
+        model->alpha = (int)(alpha * 255.0f);
     }
 }
 
-void EffectModel_SetColor(EffectModel *effectModel, int v)
+void EffectModel_SetColor(EffectModel *effectModel, int color)
 {
     if (effectModel) {
         struct Model *model = ((struct Model *)effectModel->model);
-        model->color = v;
+        model->color = color;
         model->flags |= 0x80;
     }
 }
@@ -385,10 +385,10 @@ static inline void sd(struct EffectModel *model, unsigned char v)
     ((struct Model *)model->model)->materialPaused = v;
 }
 
-void EffectModel_SetFlag(EffectModel *effectModel, unsigned char v)
+void EffectModel_SetFlag(EffectModel *effectModel, unsigned char paused)
 {
-    sa(effectModel, v);
-    sb(effectModel, v);
-    sc(effectModel, v);
-    sd(effectModel, v);
+    sa(effectModel, paused);
+    sb(effectModel, paused);
+    sc(effectModel, paused);
+    sd(effectModel, paused);
 }

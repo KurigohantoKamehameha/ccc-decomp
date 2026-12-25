@@ -4,29 +4,29 @@
 extern "C" {
 #endif
 
-float EffectTrack_GetMaxLife(void *arg0)
+float EffectTrack_GetMaxLife(void *track)
 {
-    float temp_f0;
-    float var_f20;
-    int temp_v0;
-    int var_s1;
-    void *var_s0;
+    float life;
+    float maxLife;
+    int emitter;
+    int index;
+    void *cursor;
 
-    var_f20 = 0.0f;
-    var_s1 = 0;
-    var_s0 = arg0;
+    maxLife = 0.0f;
+    index = 0;
+    cursor = track;
     do {
-        temp_v0 = EmitterPool_Get(((*(short *)((char *)var_s0 + 8))));
-        if (temp_v0 != 0) {
-            temp_f0 = Emitter_GetMaxLife(temp_v0);
-            if (!(temp_f0 <= var_f20)) {
-                var_f20 = temp_f0;
+        emitter = EmitterPool_Get(((*(short *)((char *)cursor + 8))));
+        if (emitter != 0) {
+            life = Emitter_GetMaxLife(emitter);
+            if (!(life <= maxLife)) {
+                maxLife = life;
             }
         }
-        var_s1 += 1;
-        var_s0 += 2;
-    } while (var_s1 < 0x20);
-    return var_f20;
+        index += 1;
+        cursor += 2;
+    } while (index < 0x20);
+    return maxLife;
 }
 
 #ifdef __cplusplus

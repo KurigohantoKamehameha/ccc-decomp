@@ -14,11 +14,11 @@ struct VE {
 
 int Trail_CountActive(Trail *trail)
 {
-    int c = 0;
+    int count = 0;
     for (unsigned i = 0; i < trail->count; i++)
         if (((struct VE *)trail->segments)[i].f)
-            c++;
-    return c;
+            count++;
+    return count;
 }
 
 typedef struct Seg {
@@ -34,29 +34,29 @@ typedef struct TrailView {
     unsigned char a;
 } TrailView;
 
-int Trail_BuildVertices(Trail *trail, TrailView *v, Rgba *rgba, int arg3)
+int Trail_BuildVertices(Trail *trail, TrailView *out, Rgba *rgba, int arg3)
 {
-    float inv = 0.0f;
-    int cnt = 0;
+    float invLen = 0.0f;
+    int count = 0;
     unsigned int i;
     for (i = 0; i < trail->count; i++) {
         if (((Seg *)trail->segments)[i].on) {
-            inv = 1.0f / ((Seg *)trail->segments)[i].len;
+            invLen = 1.0f / ((Seg *)trail->segments)[i].len;
             break;
         }
     }
     for (i = 0; i < trail->count; i++) {
         if (((Seg *)trail->segments)[i].on) {
-            unsigned char a;
-            sceVfpuMemcpy((unsigned int *)&v[cnt], (const unsigned int *)(((Seg *)trail->segments)[i].a), 12);
-            Vfpu_Vec3Sub(&v[cnt + 1], ((Seg *)trail->segments)[i].a, ((Seg *)trail->segments)[i].b);
-            a = rgba->a * (1.0f - ((Seg *)trail->segments)[i].len * inv);
-            v[cnt].a = a;
-            v[cnt + 1].a = a;
-            cnt += 2;
+            unsigned char alpha;
+            sceVfpuMemcpy((unsigned int *)&out[count], (const unsigned int *)(((Seg *)trail->segments)[i].a), 12);
+            Vfpu_Vec3Sub(&out[count + 1], ((Seg *)trail->segments)[i].a, ((Seg *)trail->segments)[i].b);
+            alpha = rgba->a * (1.0f - ((Seg *)trail->segments)[i].len * invLen);
+            out[count].a = alpha;
+            out[count + 1].a = alpha;
+            count += 2;
         }
     }
-    return cnt;
+    return count;
 }
 
 template <class Trail> struct R {
@@ -73,28 +73,28 @@ struct I {
     I(int x) : v(x) {}
 };
 
-Trail *Trail_New(int n, const Vec3 *v)
+Trail *Trail_New(int count, const Vec3 *axis)
 {
     R<Trail> rt;
-    R<const Vec3> rv(v);
-    I rn(n);
+    R<const Vec3> rv(axis);
+    I rn(count);
     Trail *trail;
     trail = (Trail *)EffectHeap_New(sizeof(Trail));
     rt.p = trail;
     sceVfpuMemset((unsigned char *)trail, 0, sizeof(Trail));
     trail = rt.p;
-    v = rv.p;
-    n = rn.v;
+    axis = rv.p;
+    count = rn.v;
     if (trail) {
-        unsigned int sz;
-        void *b;
-        rn.v = n;
-        rv.p = v;
-        sz = n * 32;
+        unsigned int size;
+        void *segments;
+        rn.v = count;
+        rv.p = axis;
+        size = count * 32;
         rt.p = trail;
-        b = EffectHeap_New(sz);
-        rt.p->segments = b;
-        sceVfpuMemset((unsigned char *)b, 0, sz);
+        segments = EffectHeap_New(size);
+        rt.p->segments = segments;
+        sceVfpuMemset((unsigned char *)segments, 0, size);
         sceVfpuMemcpy((unsigned int *)&rt.p->axis, (const unsigned int *)rv.p, sizeof(Vec3));
         trail = rt.p;
         trail->count = rn.v;
@@ -102,25 +102,25 @@ Trail *Trail_New(int n, const Vec3 *v)
     return trail;
 }
 
-void Trail_Delete(Trail *p0)
+void Trail_Delete(Trail *trail)
 {
-    if (!(((int)p0->segments) == 0)) {
-        EffectHeap_Free(p0->segments);
-        p0->segments = (void *)0;
+    if (!(((int)trail->segments) == 0)) {
+        EffectHeap_Free(trail->segments);
+        trail->segments = (void *)0;
     }
-    if (!(p0 == 0)) {
-        EffectHeap_Free(p0);
+    if (!(trail == 0)) {
+        EffectHeap_Free(trail);
     }
 }
 
-int Trail_IsDone(Trail *p0)
+int Trail_IsDone(Trail *trail)
 {
-    return ((unsigned int)(p0->flags & 0x2) >> 1);
+    return ((unsigned int)(trail->flags & 0x2) >> 1);
 }
 
-void Trail_MarkDirty(Trail *p0)
+void Trail_MarkDirty(Trail *trail)
 {
-    p0->flags = (p0->flags | 0x1);
+    trail->flags = (trail->flags | 0x1);
 }
 
 typedef struct E {
@@ -146,10 +146,11 @@ void Trail_DropOldest(Trail *trail, float arg1)
     }
 }
 
-void Trail_Draw(void *o, float x, float y, unsigned char a, int b, unsigned char c, void *d)
+void Trail_Draw(
+    void *trail, float width, float maxLen, unsigned char count, int matrix, unsigned char type, void *color)
 {
-    Trail_AddPoint((Trail *)o, (float *)b, x, y);
-    Trail_DrawStrip((Trail *)o, c, a, (unsigned char *)d);
+    Trail_AddPoint((Trail *)trail, (float *)matrix, width, maxLen);
+    Trail_DrawStrip((Trail *)trail, type, count, (unsigned char *)color);
 }
 
 struct Vtx {
@@ -169,69 +170,69 @@ struct G24 {
     Vec3 pos;
 };
 
-inline unsigned Col(unsigned char *c)
+inline unsigned Col(unsigned char *color)
 {
-    unsigned r = c[1] << 8 | c[0];
-    r |= c[3] << 24;
-    r |= c[2] << 16;
-    return r;
+    unsigned result = color[1] << 8 | color[0];
+    result |= color[3] << 24;
+    result |= color[2] << 16;
+    return result;
 }
 
-inline unsigned Col2(unsigned char *c)
+inline unsigned Col2(unsigned char *color)
 {
-    unsigned r = c[1] << 16 | c[0];
-    r |= c[3] << 24;
-    r |= c[2] << 16;
-    return r;
+    unsigned result = color[1] << 16 | color[0];
+    result |= color[3] << 24;
+    result |= color[2] << 16;
+    return result;
 }
 
-void Trail_DrawStrip(Trail *trail, unsigned char type, unsigned char n, unsigned char *c)
+void Trail_DrawStrip(Trail *trail, unsigned char type, unsigned char count, unsigned char *color)
 {
-    Mat4A m;
+    Mat4A identity;
     int i;
-    G24 *g;
-    if (Trail_CountActive(trail) < 2 || n <= 0 || c[3] == 0)
+    G24 *verts;
+    if (Trail_CountActive(trail) < 2 || count <= 0 || color[3] == 0)
         return;
     Vtx *vertex = (Vtx *)EffectHeap_New(trail->count * 48);
     if (vertex) {
         sceGuDisable(5);
-        Vfpu_Mat4Identity(&m);
-        sceGuSetMatrix(2, &m);
+        Vfpu_Mat4Identity(&identity);
+        sceGuSetMatrix(2, &identity);
         switch (type) {
         case 0: {
-            int cnt = Trail_BuildVertices(trail, (TrailView *)vertex, (Rgba *)c, n);
-            G16 *g = (G16 *)sceGuGetMemory(cnt * sizeof(G16));
-            int last = cnt - 2;
-            for (i = 0; i < cnt; i++) {
-                g[i].c = Col(c);
-                g[i].pos = vertex[i].pos;
+            int vertexCount = Trail_BuildVertices(trail, (TrailView *)vertex, (Rgba *)color, count);
+            G16 *verts = (G16 *)sceGuGetMemory(vertexCount * sizeof(G16));
+            int last = vertexCount - 2;
+            for (i = 0; i < vertexCount; i++) {
+                verts[i].c = Col(color);
+                verts[i].pos = vertex[i].pos;
             }
-            sceGuDrawArray(4, (void *)0x19C, last, 0, g);
+            sceGuDrawArray(4, (void *)0x19C, last, 0, verts);
             break;
         }
         case 1: {
-            int cnt = Trail_BuildTexVertices(trail, (TrailView *)vertex, (Rgba *)c, n);
-            g = (G24 *)sceGuGetMemory(cnt * sizeof(G24));
-            int last = cnt - 2;
-            for (i = 0; i < cnt; i++) {
-                g[i].u = vertex[i].u;
-                g[i].v = vertex[i].v;
-                g[i].c = Col2(c);
-                g[i].pos = vertex[i].pos;
+            int vertexCount = Trail_BuildTexVertices(trail, (TrailView *)vertex, (Rgba *)color, count);
+            verts = (G24 *)sceGuGetMemory(vertexCount * sizeof(G24));
+            int last = vertexCount - 2;
+            for (i = 0; i < vertexCount; i++) {
+                verts[i].u = vertex[i].u;
+                verts[i].v = vertex[i].v;
+                verts[i].c = Col2(color);
+                verts[i].pos = vertex[i].pos;
             }
-            sceGuDrawArray(4, (void *)0x19F, last, 0, g);
+            sceGuDrawArray(4, (void *)0x19F, last, 0, verts);
             break;
         }
         case 2: {
-            int cnt = Trail_BuildTexVertices(trail, (TrailView *)vertex, (Rgba *)c, n);
-            g = (G24 *)sceGuGetMemory(cnt * sizeof(G24));
-            for (i = 0; i < cnt; i++) {
-                g->u = vertex->u;
-                g->v = vertex->v;
-                g->c = Col(c);
-                g->pos = vertex->pos;
+            int vertexCount = Trail_BuildTexVertices(trail, (TrailView *)vertex, (Rgba *)color, count);
+            verts = (G24 *)sceGuGetMemory(vertexCount * sizeof(G24));
+            for (i = 0; i < vertexCount; i++) {
+                verts->u = vertex->u;
+                verts->v = vertex->v;
+                verts->c = Col(color);
+                verts->pos = vertex->pos;
             }
-            sceGuDrawArray(4, (void *)0x19F, cnt, 0, g);
+            sceGuDrawArray(4, (void *)0x19F, vertexCount, 0, verts);
             break;
         }
         }

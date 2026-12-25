@@ -12,16 +12,16 @@ struct S1 {
     float interval;
 };
 
-void EmitterRateAnim_Init(RateKeyAnim *rateKeyAnim, int p1)
+void EmitterRateAnim_Init(RateKeyAnim *rateKeyAnim, int keys)
 {
     KeyAnim_Clear((KeyAnim *)rateKeyAnim);
-    if (p1 == 0) {
+    if (keys == 0) {
         return;
     }
-    S1 *r1 = (S1 *)KeyAnim_GetKey(p1, 0x10, 0);
-    rateKeyAnim->count = r1->count;
-    rateKeyAnim->interval = r1->interval;
-    KeyAnim_CheckKeys((KeyAnim *)rateKeyAnim, p1, 0x10);
+    S1 *key = (S1 *)KeyAnim_GetKey(keys, 0x10, 0);
+    rateKeyAnim->count = key->count;
+    rateKeyAnim->interval = key->interval;
+    KeyAnim_CheckKeys((KeyAnim *)rateKeyAnim, keys, 0x10);
 }
 
 struct E {
@@ -35,21 +35,21 @@ struct E {
     float nextInterval;
 };
 
-void EmitterRateAnim_Update(RateKeyAnim *rateKeyAnim, int k)
+void EmitterRateAnim_Update(RateKeyAnim *rateKeyAnim, int keys)
 {
-    struct E *e = (E *)KeyAnim_Advance((KeyAnim *)rateKeyAnim, (void *)k, 0x10, g_EffectStep);
-    float f;
-    if (!e)
+    struct E *current = (E *)KeyAnim_Advance((KeyAnim *)rateKeyAnim, (void *)keys, 0x10, g_EffectStep);
+    float ratio;
+    if (!current)
         return;
-    f = KeyAnim_GetRatio((KeyAnim *)rateKeyAnim, (void *)k, 0x10);
-    if (f == 0.0f)
+    ratio = KeyAnim_GetRatio((KeyAnim *)rateKeyAnim, (void *)keys, 0x10);
+    if (ratio == 0.0f)
         return;
     {
-        float lo = e->count;
-        rateKeyAnim->count = (short)(((float)e->nextCount - lo) * f + lo);
+        float lo = current->count;
+        rateKeyAnim->count = (short)(((float)current->nextCount - lo) * ratio + lo);
     }
     {
-        float lo2 = e->interval;
-        rateKeyAnim->interval = (e->nextInterval - lo2) * f + lo2;
+        float lo2 = current->interval;
+        rateKeyAnim->interval = (current->nextInterval - lo2) * ratio + lo2;
     }
 }

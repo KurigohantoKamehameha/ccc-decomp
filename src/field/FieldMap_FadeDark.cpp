@@ -6,19 +6,19 @@ typedef struct Sub {
     int v;
 } Sub;
 
-void FieldMap_FadeDark(unsigned int *map, int param_2)
+void FieldMap_FadeDark(unsigned int *map, int duration)
 {
-    int iVar1;
+    int color;
     if (map[1] != 0) {
-        if (param_2 == 0) {
+        if (duration == 0) {
             map[0x19] = -1;
             map[0x18] = -1;
             FieldMap_SetColor((int *)map, 0xff282828);
             return;
         }
         map[0x19] = 0;
-        map[0x18] = param_2;
-        map[0x1a] = (iVar1 = ((Sub *)((*map) + 0x10))[0].v);
+        map[0x18] = duration;
+        map[0x1a] = (color = ((Sub *)((*map) + 0x10))[0].v);
         map[0x1b] = -0xd7d7d8;
         map[0x1c] = map[0x1a];
     }

@@ -21,41 +21,41 @@ struct Ent {
     Vec3WA *pos;
 };
 
-void BgField_UpdatePartFades(BgField *bgField, Vec3WA *pos, float size)
+void BgField_UpdatePartFades(BgField *bgField, Vec3WA *pos, float cellSize)
 {
-    Vec3WA d;
+    Vec3WA delta;
     Vec3WA t;
     Vec3WA *pt = &t;
     if ((((int)g_GameState.flags) & GAME_DUNGEON) && pos && ((DungeonMap *)bgField->map) &&
         ((DungeonMap *)bgField->map)->design) {
         DungeonMapGrid *grid = ((DungeonMapGrid *)((DungeonMap *)bgField->map)->grid);
-        int cx = (int)((pos->x - grid->originX) / size);
-        float oz = grid->originZ;
-        int cz = (int)((pos->z - oz) / size);
-        int w = grid->width;
-        int h = grid->height;
-        int r = 8;
+        int cellX = (int)((pos->x - grid->originX) / cellSize);
+        float originZ = grid->originZ;
+        int cellZ = (int)((pos->z - originZ) / cellSize);
+        int width = grid->width;
+        int height = grid->height;
+        int radius = 8;
         int x0, x1, z0, z1;
         if (Field_HasFlag(0x80000))
-            r = 16;
-        int cnt = DesignData_GetPartCount((DesignData *)(((DungeonMap *)bgField->map)->design));
+            radius = 16;
+        int partCount = DesignData_GetPartCount((DesignData *)(((DungeonMap *)bgField->map)->design));
         BgField_ClearPartFades(bgField);
-        if (cnt >= 11) {
-            x0 = cx - r;
+        if (partCount >= 11) {
+            x0 = cellX - radius;
             if (x0 < 0)
                 x0 = 0;
-            x1 = cx + r;
-            if (x1 >= w)
-                x1 = w;
-            z0 = cz - r;
+            x1 = cellX + radius;
+            if (x1 >= width)
+                x1 = width;
+            z0 = cellZ - radius;
             if (z0 < 0)
                 z0 = 0;
-            z1 = cz + r;
-            if (z1 >= h)
-                z1 = h;
+            z1 = cellZ + radius;
+            if (z1 >= height)
+                z1 = height;
         } else {
             x0 = 0;
-            w = 1;
+            width = 1;
             x1 = 1;
             z0 = 0;
             z1 = 1;
@@ -63,18 +63,18 @@ void BgField_UpdatePartFades(BgField *bgField, Vec3WA *pos, float size)
         BlockCell *cells = ((BlockCell *)((DungeonMap *)bgField->map)->cells);
         Ent *ents = ((Ent *)((DungeonMap *)bgField->map)->entries);
         if (cells && ents) {
-            int n = DesignData_GetPartCount((DesignData *)(((DungeonMap *)bgField->map)->design));
+            int count = DesignData_GetPartCount((DesignData *)(((DungeonMap *)bgField->map)->design));
             float zero = 0.0f;
             float dist = 15.0f;
             if (Field_HasFlag(0x80000))
                 dist = 30.0f;
-            if (n < 11) {
-                for (int i = 0; i < n; i++)
+            if (count < 11) {
+                for (int i = 0; i < count; i++)
                     ents[i].a = 1.0f;
             } else {
                 for (int z = z0; z < z1; z++) {
                     for (int x = x0; x < x1; x++) {
-                        int at = z * w + x;
+                        int at = z * width + x;
                         BlockCell *cell = cells + at;
                         int num = cell->count;
                         for (int k = 0; k < num; k++) {
@@ -82,9 +82,9 @@ void BgField_UpdatePartFades(BgField *bgField, Vec3WA *pos, float size)
                             entry->on = 1;
                             if (entry->pos) {
                                 Sub(t, *entry->pos, *pos);
-                                d = t;
-                                d.y = zero;
-                                float len = Vfpu_Fabsf(Length(d));
+                                delta = t;
+                                delta.y = zero;
+                                float len = Vfpu_Fabsf(Length(delta));
                                 if (dist <= len) {
                                     len -= dist;
                                     if (!(len < 5.0f)) {

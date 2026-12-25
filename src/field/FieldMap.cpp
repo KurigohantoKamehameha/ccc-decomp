@@ -43,31 +43,31 @@ void *FieldMap_Ctor(FieldMap *map)
     return map;
 }
 
-void FieldMap_Dtor(FieldMap *map, int f)
+void FieldMap_Dtor(FieldMap *map, int flags)
 {
     if (map) {
         map->vtable = (void *)FieldMap_vtable;
         FieldMap_DeleteModels(map);
         FieldSettings_Dtor(((char *)&map->bgParams), 2);
-        if (f & 1)
+        if (flags & 1)
             Mem_Free(map);
     }
 }
 
-void FieldMap_RequestPak(FieldMap *state, int map)
+void FieldMap_RequestPak(FieldMap *fieldMap, int mapId)
 {
     char path[256];
-    sprintf(path, s_pack_field_map_03d, map);
+    sprintf(path, s_pack_field_map_03d, mapId);
     Pak_Request(path, 0, -1, 0, 0);
-    state->mapId = map;
+    fieldMap->mapId = mapId;
 }
 
 void FieldMap_ReleasePak(FieldMap *map)
 {
-    char buf[256];
-    sprintf(buf, s_pack_field_map_03d_pak, map->mapId);
-    Pak_ReleaseByName((int)buf);
-    Pak_Release((int)(buf));
+    char path[256];
+    sprintf(path, s_pack_field_map_03d_pak, map->mapId);
+    Pak_ReleaseByName((int)path);
+    Pak_Release((int)(path));
 }
 
 typedef struct E {
@@ -87,11 +87,11 @@ void FieldMap_Release(FieldMap *map)
         File_Free(map->extraFile);
     if (BgField_GetId() == map->mapId) {
         for (i = 0; i < 5; i++) {
-            E *e = (E *)&map->models[i];
-            Model_Unload((Model *)e->m10);
-            Model_Reset(e->m10);
-            Model_ClearMotions((Model *)e->m10);
-            e->f0 = 0;
+            E *model = (E *)&map->models[i];
+            Model_Unload((Model *)model->m10);
+            Model_Reset(model->m10);
+            Model_ClearMotions((Model *)model->m10);
+            model->f0 = 0;
         }
         if (map->script) {
             Script_Dtor((Script *)map->script, 3);
@@ -99,15 +99,15 @@ void FieldMap_Release(FieldMap *map)
         }
     } else {
         for (i = 0; i < 5; i++) {
-            E *e = (E *)&map->models[i];
-            UvAnimData_Release((UvAnimData *)e->m240);
-            MaterialAnim_Release((MaterialAnim *)e->m274);
-            Motion_Release((Motion *)e->m26C);
-            ColorAnim_Unload((ColorAnim *)e->m264);
-            Model_Unload((Model *)e->m10);
-            Model_Reset(e->m10);
-            Model_ClearMotions((Model *)e->m10);
-            e->f0 = 0;
+            E *model = (E *)&map->models[i];
+            UvAnimData_Release((UvAnimData *)model->m240);
+            MaterialAnim_Release((MaterialAnim *)model->m274);
+            Motion_Release((Motion *)model->m26C);
+            ColorAnim_Unload((ColorAnim *)model->m264);
+            Model_Unload((Model *)model->m10);
+            Model_Reset(model->m10);
+            Model_ClearMotions((Model *)model->m10);
+            model->f0 = 0;
         }
         if (map->script) {
             Script_Dtor((Script *)map->script, 3);
@@ -193,15 +193,15 @@ struct SetColorE {
     char pad[0x6C0 - 0x10 - sizeof(X)];
 };
 
-void FieldMap_SetColor(FieldMap *map, int v)
+void FieldMap_SetColor(FieldMap *map, int color)
 {
     if (map->script) {
         for (int i = 0; i < 5; i++) {
-            SetColorE *e = &((SetColorE *)map->models)[i];
-            if (e->flags & 1) {
-                X *x = &e->x;
-                x->f1E0 = v;
-                x->flags |= 0x80;
+            SetColorE *entry = &((SetColorE *)map->models)[i];
+            if (entry->flags & 1) {
+                X *model = &entry->x;
+                model->f1E0 = color;
+                model->flags |= 0x80;
             }
         }
     }
@@ -212,19 +212,19 @@ typedef struct Sub {
     int v;
 } Sub;
 
-void FieldMap_FadeBack(unsigned int *map, unsigned int param_2)
+void FieldMap_FadeBack(unsigned int *map, unsigned int duration)
 {
-    int iVar1;
+    int color;
     if (map[1] != 0) {
-        if (param_2 == 0) {
+        if (duration == 0) {
             map[0x19] = -1;
             map[0x18] = -1;
             FieldMap_SetColor((FieldMap *)map, map[0x15]);
             return;
         }
         map[0x19] = 0x1a * 0;
-        map[0x18] = param_2;
-        iVar1 = (map[0x1a] = ((Sub *)((*map) + 0x10))[0].v);
+        map[0x18] = duration;
+        color = (map[0x1a] = ((Sub *)((*map) + 0x10))[0].v);
         map[0x1b] = map[0x15];
         map[0x1c] = map[0x1a];
     }
@@ -264,23 +264,23 @@ inline int Lerp(const int &from, const int &to, const int &n, const int &t)
     return (a2 << 24 | b2 << 16) | (g2 << 8 | r2);
 }
 
-void FieldMap_Update(FieldMapView *view)
+void FieldMap_Update(FieldMapView *map)
 {
-    if (view->script) {
-        Script_Update((Script *)view->script, 0);
+    if (map->script) {
+        Script_Update((Script *)map->script, 0);
         for (int i = 0; i < 5; i++)
-            if (((Slot *)view->models)[i].flags & 1)
-                Model_Update((Model *)(((Slot *)view->models)[i].body));
-        if (view->fadeLength >= 0) {
-            if (view->fadeLength != view->fadeTime)
-                view->color = Lerp(view->fadeFrom, view->fadeTo, view->fadeLength, view->fadeTime);
+            if (((Slot *)map->models)[i].flags & 1)
+                Model_Update((Model *)(((Slot *)map->models)[i].body));
+        if (map->fadeLength >= 0) {
+            if (map->fadeLength != map->fadeTime)
+                map->color = Lerp(map->fadeFrom, map->fadeTo, map->fadeLength, map->fadeTime);
             else {
-                view->color = view->fadeTo;
-                view->Rs();
-                FieldMap_SetColor(view, view->color);
+                map->color = map->fadeTo;
+                map->Rs();
+                FieldMap_SetColor(map, map->color);
             }
-            view->fadeTime++;
-            view->fadeTime = Clamp(view->fadeTime, 0, view->fadeLength);
+            map->fadeTime++;
+            map->fadeTime = Clamp(map->fadeTime, 0, map->fadeLength);
         }
     }
 }

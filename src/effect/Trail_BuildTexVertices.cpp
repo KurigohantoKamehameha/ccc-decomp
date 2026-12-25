@@ -19,30 +19,31 @@ struct TrailView {
     char pad[3];
 };
 
-int Trail_BuildTexVertices(Trail *trail, TrailView *out, Rgba *col, int arg3)
+int Trail_BuildTexVertices(Trail *trail, TrailView *out, Rgba *color, int arg3)
 {
-    float inv8 = 1.0f / trail->length;
-    float inv18 = 0.0f;
+    float invLength = 1.0f / trail->length;
+    float invAge = 0.0f;
     unsigned int i;
     int total = 0;
     for (i = 0; i < trail->count; i++) {
         if (((struct ArrItem *)trail->segments)[i].active) {
-            inv18 = 1.0f / ((struct ArrItem *)trail->segments)[i].age;
+            invAge = 1.0f / ((struct ArrItem *)trail->segments)[i].age;
             break;
         }
     }
     for (i = 0; i < trail->count; i++) {
         if (((struct ArrItem *)trail->segments)[i].active) {
-            unsigned char a;
+            unsigned char alpha;
             float u;
             sceVfpuMemcpy((unsigned int *)out[total].p,
                 (const unsigned int *)(((struct ArrItem *)trail->segments)[i].position), 0xC);
             Vfpu_Vec3Sub(out[total + 1].p, ((struct ArrItem *)trail->segments)[i].position,
                 ((struct ArrItem *)trail->segments)[i].offset);
-            a = (unsigned char)(int)((float)col->a * (1.0f - ((struct ArrItem *)trail->segments)[i].age * inv18));
-            out[total].a = a;
-            out[total + 1].a = a;
-            u = ((struct ArrItem *)trail->segments)[i].age * inv8;
+            alpha =
+                (unsigned char)(int)((float)color->a * (1.0f - ((struct ArrItem *)trail->segments)[i].age * invAge));
+            out[total].a = alpha;
+            out[total + 1].a = alpha;
+            u = ((struct ArrItem *)trail->segments)[i].age * invLength;
             out[total].v = 0.0f;
             out[total + 1].v = 1.0f;
             out[total].u = u;

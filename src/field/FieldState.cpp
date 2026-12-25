@@ -13,11 +13,11 @@ extern int FieldState_vtable;
 extern char D_08A1FA58[1];
 }
 
-void *FieldState_Ctor(void *arg0, int arg1)
+void *FieldState_Ctor(void *state, int skipNext)
 {
-    (*(int **)((char *)arg0 + 0)) = &FieldState_vtable;
-    (*(signed char *)((char *)arg0 + 4)) = (signed char)(arg1 & 0xFF);
-    return arg0;
+    (*(int **)((char *)state + 0)) = &FieldState_vtable;
+    (*(signed char *)((char *)state + 4)) = (signed char)(skipNext & 0xFF);
+    return state;
 }
 
 template <class T> struct R {
@@ -42,14 +42,14 @@ struct T {
     static void operator delete(void *p) { Heap_FreeOrFail(Heap_Get(3), p); }
 };
 
-void FieldState_Dtor(void *tArg, int f)
+void FieldState_Dtor(void *stateArg, int flags)
 {
-    T *t = (T *)tArg;
-    if (t) {
-        t->vt = FlowState_vtable;
-        if (f & 1) {
-            R<T> r(t);
-            Heap_FreeOrFail(Heap_Get(3), r.p);
+    T *state = (T *)stateArg;
+    if (state) {
+        state->vt = FlowState_vtable;
+        if (flags & 1) {
+            R<T> holder(state);
+            Heap_FreeOrFail(Heap_Get(3), holder.p);
         }
     }
 }
@@ -61,11 +61,11 @@ struct S1 {
     unsigned char f4;
 };
 
-int FieldState_Open(void *p0Arg)
+int FieldState_Open(void *stateArg)
 {
-    S1 *p0 = (S1 *)p0Arg;
-    int r0 = FieldScene_Create(p0->f4);
-    if (r0 == 0) {
+    S1 *state = (S1 *)stateArg;
+    int created = FieldScene_Create(state->f4);
+    if (created == 0) {
         return 0;
     }
     FieldScene_OpenCurrent();

@@ -24,19 +24,19 @@ static inline int Half(int n)
 
 int Atrac_Decode(int size, Atrac *atrac)
 {
-    int ch = atrac->channel;
-    int remain, half, wr, rd, vol, end, n, err;
-    int *buf;
+    int channel = atrac->channel;
+    int remain, half, writePos, readPos, volume, isEnd, decodedSamples, error;
+    int *outputBuf;
     float gain;
     int on;
-    g_At3Volumes[ch] = atrac->volume;
-    g_At3Finished[ch] = 0;
+    g_At3Volumes[channel] = atrac->volume;
+    g_At3Finished[channel] = 0;
     if (Atrac_Open(atrac, 0x80) < 0) {
-        g_At3Threads[ch] = 0;
-        g_At3Stopping[ch] = 0;
-        g_At3Playing[ch] = 0;
-        g_At3States[ch] = 0;
-        g_At3Finished[ch] = 0;
+        g_At3Threads[channel] = 0;
+        g_At3Stopping[channel] = 0;
+        g_At3Playing[channel] = 0;
+        g_At3States[channel] = 0;
+        g_At3Finished[channel] = 0;
         sceKernelExitDeleteThread(0);
         return -1;
     }
@@ -48,55 +48,55 @@ int Atrac_Decode(int size, Atrac *atrac)
     half = Half(remain);
     if (half < 1)
         half = 1;
-    buf = (int *)((g_At3OutputBuffers[ch] + 0x3C) & ~0x3F);
-    wr = 0;
-    rd = 0;
-    vol = 0x8000;
-    while (g_At3Delays[ch] > 0)
+    outputBuf = (int *)((g_At3OutputBuffers[channel] + 0x3C) & ~0x3F);
+    writePos = 0;
+    readPos = 0;
+    volume = 0x8000;
+    while (g_At3Delays[channel] > 0)
         sceKernelDelayThread(10000);
-    g_At3States[ch] = 3;
+    g_At3States[channel] = 3;
     on = 1;
     do {
         int avail;
-        if (sceAtracDecodeData(atrac->atracId, buf + wr, &n, &end, &remain) < 0)
-            sceAtracGetInternalErrorInfo(atrac->atracId, &err);
-        gain = g_At3Volumes[ch] * 256.0f * (1.0f / 32768.0f);
-        wr = (int)((unsigned int)wr + n);
-        avail = wr - rd;
+        if (sceAtracDecodeData(atrac->atracId, outputBuf + writePos, &decodedSamples, &isEnd, &remain) < 0)
+            sceAtracGetInternalErrorInfo(atrac->atracId, &error);
+        gain = g_At3Volumes[channel] * 256.0f * (1.0f / 32768.0f);
+        writePos = (int)((unsigned int)writePos + decodedSamples);
+        avail = writePos - readPos;
         if (avail >= 0x800) {
-            int m = avail & ~0x3F, v;
-            g_At3Finished[ch] = 0;
-            func_08999EF8(ch, m);
-            v = (int)(vol * gain);
-            func_08999F68(ch, v, v, buf + rd);
-            rd += m;
+            int chunkSize = avail & ~0x3F, scaledVol;
+            g_At3Finished[channel] = 0;
+            func_08999EF8(channel, chunkSize);
+            scaledVol = (int)(volume * gain);
+            func_08999F68(channel, scaledVol, scaledVol, outputBuf + readPos);
+            readPos += chunkSize;
         }
-        g_At3Finished[ch] = on;
-        if (wr >= 0x1800) {
-            wr -= rd;
-            memcpy(buf, buf + rd, wr * 4);
-            rd = 0;
+        g_At3Finished[channel] = on;
+        if (writePos >= 0x1800) {
+            writePos -= readPos;
+            memcpy(outputBuf, outputBuf + readPos, writePos * 4);
+            readPos = 0;
         }
         if (half >= remain && remain != -1 && remain != -2)
             Atrac_GetStreamInfo(atrac);
-        if (g_At3Stopping[ch]) {
-            vol = 0;
-            end = on;
+        if (g_At3Stopping[channel]) {
+            volume = 0;
+            isEnd = on;
         }
         sceKernelDelayThread(10000);
-    } while (!end);
-    sceAtracGetNextDecodePosition(atrac->atracId, &g_At3Positions[ch]);
-    if (vol && rd < wr) {
-        int v, left = wr - rd;
+    } while (!isEnd);
+    sceAtracGetNextDecodePosition(atrac->atracId, &g_At3Positions[channel]);
+    if (volume && readPos < writePos) {
+        int scaledVol, left = writePos - readPos;
         left = 0x800 - left;
-        memset(buf + wr, 0, left * 4);
+        memset(outputBuf + writePos, 0, left * 4);
         func_08999EF8(atrac->channel, 0x800);
-        v = (int)(vol * gain);
-        func_08999F68(ch, v, v, buf + rd);
+        scaledVol = (int)(volume * gain);
+        func_08999F68(channel, scaledVol, scaledVol, outputBuf + readPos);
     }
-    func_08999F68(ch, vol, vol, 0);
+    func_08999F68(channel, volume, volume, 0);
     Atrac_Close(atrac);
-    g_At3Threads[ch] = 0;
+    g_At3Threads[channel] = 0;
     sceKernelExitDeleteThread(0);
     return 0;
 }

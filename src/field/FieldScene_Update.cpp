@@ -62,10 +62,10 @@ void FieldScene_Update(Field *field)
     case 0:
         break;
     case 1: {
-        int n = 3;
+        int nextState = 3;
         if (Field_RequestResidentPak(field->areaId))
-            n = 2;
-        field->state = n;
+            nextState = 2;
+        field->state = nextState;
         break;
     }
     case 2:
@@ -75,10 +75,10 @@ void FieldScene_Update(Field *field)
         }
         break;
     case 3: {
-        int n = 5;
+        int nextState = 5;
         if (Field_RequestLevelPak(field->areaId))
-            n = 4;
-        field->state = n;
+            nextState = 4;
+        field->state = nextState;
         break;
     }
     case 4:
@@ -147,28 +147,28 @@ void FieldScene_Update(Field *field)
             if (g_GameState.pauseMode)
                 return;
             if (g_Pad.B() & !field->Is80()) {
-                unsigned int f = g_GameState.flags;
-                if (!(f & 0x100000) && !(f & 0x40200))
+                unsigned int flags = g_GameState.flags;
+                if (!(flags & 0x100000) && !(flags & 0x40200))
                     Backlog_OpenCurrent();
             }
         }
         {
-            unsigned int f = g_GameState.flags;
-            if (f & 4) {
-                int v;
+            unsigned int flags = g_GameState.flags;
+            if (flags & 4) {
+                int deleteFlags;
                 g_GameState.pauseMode = 0;
-                g_GameState.flags = f & ~4;
-                v = 0;
+                g_GameState.flags = flags & ~4;
+                deleteFlags = 0;
                 if (field->enemyKind == 2 || field->enemyKind == 3)
-                    v = 0x20000000;
-                FieldObj_DeleteByFlags(v);
+                    deleteFlags = 0x20000000;
+                FieldObj_DeleteByFlags(deleteFlags);
                 DungeonHud_ClearLog();
                 DungeonNext_Hide((DungeonNext *)DungeonNext_Get());
                 Battle_New((BattleParam *)field->battleParam);
                 FieldScene_SetEnabled((FieldScene *)field, 0, 1);
                 return;
             }
-            if (!(field->flags & 0x80) && !(f & 0x20000000)) {
+            if (!(field->flags & 0x80) && !(flags & 0x20000000)) {
                 FieldScene_UpdatePadToggle(field);
                 if (!Event_Get()) {
                     if (g_GameState.pauseMode == 0)

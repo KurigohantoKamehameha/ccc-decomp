@@ -71,18 +71,18 @@ void FieldScene_DestroyStub(void)
 
 struct T;
 
-bool FieldScene_Create(unsigned char a)
+bool FieldScene_Create(unsigned char skipNext)
 {
     if (!g_FieldScene) {
-        struct T *r = 0;
+        struct T *scene = 0;
         struct T *p = (struct T *)Mem_New(0x210);
         if (p) {
-            FieldScene_Ctor((FieldScene *)p, a);
-            r = p;
+            FieldScene_Ctor((FieldScene *)p, skipNext);
+            scene = p;
         }
-        g_FieldScene = (FieldScene *)r;
+        g_FieldScene = (FieldScene *)scene;
         FieldScene_Init((FieldScene *)g_FieldScene);
-        Field_SetSkipNext(a);
+        Field_SetSkipNext(skipNext);
     }
     return g_FieldScene != 0;
 }
@@ -135,21 +135,21 @@ int FieldScene_UpdateClose(int arg0, int arg1, int arg2, int arg3)
     return r0;
 }
 
-void FieldScene_Draw(int param_1)
+void FieldScene_Draw(int fieldScene)
 {
     int iVar1;
     int new_var;
-    unsigned int uVar2;
+    unsigned int mainMenu;
     iVar1 = CharaRes_AllReady();
     if (iVar1 != 0) {
         iVar1 = Event_Get();
         if (iVar1 == 0) {
-            RenderTask_DrawAll(param_1 + 0x80);
-            iVar1 = *((int *)(param_1 + 0x4c));
+            RenderTask_DrawAll(fieldScene + 0x80);
+            iVar1 = *((int *)(fieldScene + 0x4c));
         } else {
-            uVar2 = Event_Get();
-            Event_Draw(uVar2);
-            iVar1 = *((int *)(param_1 + 0x4c));
+            mainMenu = Event_Get();
+            Event_Draw(mainMenu);
+            iVar1 = *((int *)(fieldScene + 0x4c));
         }
         new_var = iVar1;
         if (new_var < 8) {
@@ -160,14 +160,14 @@ void FieldScene_Draw(int param_1)
             return;
         }
         BgField_DrawCurrent();
-        uVar2 = (unsigned int)MainMenu_GetInstance();
-        MainMenu_Draw((MainMenuView *)uVar2);
+        mainMenu = (unsigned int)MainMenu_GetInstance();
+        MainMenu_Draw((MainMenuView *)mainMenu);
     }
 }
 
 void FieldScene_Unload(FieldScene *fieldScene)
 {
-    void *e;
+    void *event;
     int i;
     Bpt_Disable();
     AreaShape_DeleteAll();
@@ -188,9 +188,9 @@ void FieldScene_Unload(FieldScene *fieldScene)
     FieldAsset_ClearCollisions();
     FieldAsset_DestroyProps();
     Script_Release(&fieldScene->script);
-    e = (void *)Event_Get();
-    if (e != 0)
-        Event_RestoreActors((Event *)e);
+    event = (void *)Event_Get();
+    if (event != 0)
+        Event_RestoreActors((Event *)event);
     ActorMgr_ClearHiddenRequests();
     ActorMgr_ReleaseActors();
     CharaData_FreeAll();
@@ -219,20 +219,20 @@ void FieldScene_Unload(FieldScene *fieldScene)
     fieldScene->battle.perfectFlags = 0;
 }
 
-unsigned int *FieldScene_GetPoint(int param_1, int param_2, unsigned int *param_3)
+unsigned int *FieldScene_GetPoint(int fieldScene, int index, unsigned int *out)
 {
-    unsigned int *puVar1;
-    unsigned int new_var2;
+    unsigned int *entry;
+    unsigned int offset;
     int *new_var;
-    int *piVar2;
-    piVar2 = *((int **)(param_1 + 0x54));
+    int *table;
+    table = *((int **)(fieldScene + 0x54));
     new_var = (int *)0x0;
-    if (((piVar2 == new_var) || ((*piVar2) <= param_2)) != 0) {
+    if (((table == new_var) || ((*table) <= index)) != 0) {
         return (unsigned int *)0x0;
     }
-    puVar1 = (unsigned int *)((*((int *)(param_1 + 0xc4))) + (new_var2 = piVar2[param_2 + 1]));
-    *param_3 = *puVar1;
-    return puVar1 + 1;
+    entry = (unsigned int *)((*((int *)(fieldScene + 0xc4))) + (offset = table[index + 1]));
+    *out = *entry;
+    return entry + 1;
 }
 
 struct L {
@@ -242,14 +242,14 @@ struct L {
 
 int FieldScene_FindPoint(FieldScene *fieldScene, char *name)
 {
-    struct L *l = (L *)fieldScene->pointNames;
-    int i, n;
-    if (!l)
+    struct L *names = (L *)fieldScene->pointNames;
+    int i, count;
+    if (!names)
         return 0;
-    n = l->n;
-    for (i = 0; i < n; i++) {
-        int k = l->off[i];
-        if (strcmp(name, fieldScene->script.base + k) == 0)
+    count = names->n;
+    for (i = 0; i < count; i++) {
+        int offset = names->off[i];
+        if (strcmp(name, fieldScene->script.base + offset) == 0)
             return i;
     }
     return -1;
@@ -260,15 +260,15 @@ void FieldScene_SetBattleParam(FieldScene *scene, BattleParam *param)
     scene->battle = *param;
 }
 
-void FieldScene_UpdatePadToggle(Field *arg0)
+void FieldScene_UpdatePadToggle(Field *fieldScene)
 {
     if (Ui_AreAllDone() != 0) {
         if ((g_Pad.btn[1].pressed == 0) & 0xFF) {
-            (*(unsigned char *)((char *)arg0 + 0x1F1)) =
-                (unsigned char)((*(unsigned char *)((char *)arg0 + 0x1F1)) == 0);
+            (*(unsigned char *)((char *)fieldScene + 0x1F1)) =
+                (unsigned char)((*(unsigned char *)((char *)fieldScene + 0x1F1)) == 0);
         }
     } else {
-        FieldScene_ClearPadToggle((FieldScene *)arg0);
+        FieldScene_ClearPadToggle((FieldScene *)fieldScene);
     }
 }
 
@@ -285,14 +285,14 @@ void FieldScene_ClearPadToggle(FieldScene *fieldScene)
 
 void FieldScene_StartFadeIn(FieldScene *fieldScene)
 {
-    int t = fieldScene->fadeInFrames;
-    if (t > 0) {
+    int frames = fieldScene->fadeInFrames;
+    if (frames > 0) {
         if (!fieldScene->whiteFade) {
-            ScreenFx_StartFieldFade(0xFF000000, 0, t);
+            ScreenFx_StartFieldFade(0xFF000000, 0, frames);
             return;
             return;
         }
-        ScreenFx_StartFieldFade(0xFFFFFFFF, 0xFFFFFF, t);
+        ScreenFx_StartFieldFade(0xFFFFFFFF, 0xFFFFFF, frames);
     }
 }
 
@@ -329,7 +329,7 @@ void FieldScene_RunSubScript(FieldScene *fieldScene)
     }
 }
 
-FieldScene *FieldScene_Ctor(FieldScene *fieldScene, unsigned char k)
+FieldScene *FieldScene_Ctor(FieldScene *fieldScene, unsigned char skipNext)
 {
     int i;
     Task_Ctor((Task *)fieldScene, 0);
@@ -361,7 +361,7 @@ FieldScene *FieldScene_Ctor(FieldScene *fieldScene, unsigned char k)
     fieldScene->battle.battleArea = 0x82;
     fieldScene->battle.turnLimit = 0;
     fieldScene->f1EC = 0;
-    fieldScene->skipNext = k;
+    fieldScene->skipNext = skipNext;
     fieldScene->padToggle = 0;
     fieldScene->fadeOutFrames = 0;
     fieldScene->fadeInFrames = 0;
@@ -370,13 +370,13 @@ FieldScene *FieldScene_Ctor(FieldScene *fieldScene, unsigned char k)
     return fieldScene;
 }
 
-void FieldScene_Dtor(FieldScene *fieldScene, int f)
+void FieldScene_Dtor(FieldScene *fieldScene, int flags)
 {
     if (fieldScene) {
         fieldScene->vtable = (void *)FieldScene_vtable;
         Script_Dtor((Script *)((char *)fieldScene + 0x80), 2);
         Task_Dtor((Task *)fieldScene, 0);
-        if (f & 1)
+        if (flags & 1)
             Mem_Free(fieldScene);
     }
 }
@@ -392,10 +392,10 @@ struct T {
 void FieldScene_Open(FieldScene *fieldScene)
 {
     g_GameState.startArea = g_GameState.nextArea != -1 ? g_GameState.nextArea : 0x47;
-    T *t = new T(0x20, 1, 1);
-    fieldScene->screenTask = t;
-    if (t)
-        ScriptTask_LoadFile((ScriptTask *)t, D_08A20338);
+    T *screenTask = new T(0x20, 1, 1);
+    fieldScene->screenTask = screenTask;
+    if (screenTask)
+        ScriptTask_LoadFile((ScriptTask *)screenTask, D_08A20338);
 }
 
 int FieldScene_IsOpen(void *arg0)
@@ -403,7 +403,7 @@ int FieldScene_IsOpen(void *arg0)
     return 1;
 }
 
-void FieldScene_Close(int a)
+void FieldScene_Close(int fieldScene)
 {
     FieldScene_Destroy();
 }
@@ -439,18 +439,18 @@ struct Iter {
     bool operator!=(const Iter &b) const { return n != b.n; }
 };
 
-void FieldScene_SetEnabled(FieldScene *self, unsigned char mode, int skip)
+void FieldScene_SetEnabled(FieldScene *fieldScene, unsigned char enabled, int skip)
 {
-    Task_SetEnabled((Task *)self, mode);
+    Task_SetEnabled((Task *)fieldScene, enabled);
     Iter it;
-    for (it = Iter(((Node *)self->children)->next); it != Iter(((Node *)self->children)); ++it) {
+    for (it = Iter(((Node *)fieldScene->children)->next); it != Iter(((Node *)fieldScene->children)); ++it) {
         if (it->obj)
-            Task_SetEnabled((Task *)it->obj, mode);
+            Task_SetEnabled((Task *)it->obj, enabled);
     }
-    Chara_SetTaskEnabled(mode);
-    ScreenFx_SaveOrRestore(mode);
+    Chara_SetTaskEnabled(enabled);
+    ScreenFx_SaveOrRestore(enabled);
     if (skip) {
-        if (mode == 0) {
+        if (enabled == 0) {
             GameState *gameState = &g_GameState;
             (*(u32 *)&gameState->flags) &= ~0x10;
             (*(u32 *)&gameState->flags) |= 8;
@@ -460,7 +460,7 @@ void FieldScene_SetEnabled(FieldScene *self, unsigned char mode, int skip)
         }
         return;
     }
-    if (mode == 0) {
+    if (enabled == 0) {
         (*(u32 *)&g_GameState.flags) &= ~GAME_FIELD_ACTIVE;
         (*(u32 *)&g_GameState.flags) |= GAME_FIELD_SUSPENDED;
         Event_SetActive(1);
@@ -469,109 +469,109 @@ void FieldScene_SetEnabled(FieldScene *self, unsigned char mode, int skip)
         return;
     }
     {
-        Actor *me = Actor_FindByKind(0);
-        if (me) {
+        Actor *player = Actor_FindByKind(0);
+        if (player) {
             int anim = 0;
-            if (self->battle.outcome == 1) {
+            if (fieldScene->battle.outcome == 1) {
                 if ((*(u32 *)&g_GameState.flags) & GAME_BATTLE_FADE) {
                     if (g_Save.servantHp <= 0)
                         g_Save.servantHp = 1;
                 } else {
-                    me->blinkTime = 150;
+                    player->blinkTime = 150;
                     anim = 0x11;
                     FieldStatus_Remove(3);
                 }
-            } else if (self->battle.outcome == 2) {
+            } else if (fieldScene->battle.outcome == 2) {
                 Actor *actor;
-                me->blinkTime = 150;
+                player->blinkTime = 150;
                 if (!((*(u32 *)&g_GameState.flags) & GAME_BATTLE_FADE))
-                    me->aiEvents |= 0x40000000;
-                actor = Actor_FindByKind(self->enemyKind);
+                    player->aiEvents |= 0x40000000;
+                actor = Actor_FindByKind(fieldScene->enemyKind);
                 if (actor) {
                     actor->blinkTime = 150;
                     Actor_ResetAiDash(actor);
                 }
             } else {
-                int kind = self->enemyKind;
+                int kind = fieldScene->enemyKind;
                 if (kind != 2 && kind != 3) {
                     Actor *actor = Actor_FindByKind(kind);
                     if (actor) {
-                        Actor *t;
+                        Actor *target;
                         int hit;
-                        me->autoWinCount++;
-                        if (!me->partner)
-                            t = me;
+                        player->autoWinCount++;
+                        if (!player->partner)
+                            target = player;
                         else
-                            t = me->partner;
+                            target = player->partner;
                         hit = 0;
                         if (strcmp(actor->name, s_shab_pay_01) == 0) {
-                            me->aiEvents |= 0x10000000;
+                            player->aiEvents |= 0x10000000;
                             hit = 1;
                         } else if (strcmp(actor->name, s_E_RED_01) == 0) {
-                            self->redEnemyWins++;
-                            me->aiEvents |= 0x20000000;
+                            fieldScene->redEnemyWins++;
+                            player->aiEvents |= 0x20000000;
                             hit = 1;
                         } else if (strcmp(actor->name, s_E_RED_02) == 0) {
-                            self->redEnemyWins++;
-                            me->aiEvents |= 0x20000000;
+                            fieldScene->redEnemyWins++;
+                            player->aiEvents |= 0x20000000;
                             hit = 1;
                         } else if (strcmp(actor->name, D_08A2037C) == 0) {
-                            self->redEnemyWins++;
-                            me->aiEvents |= 0x20000000;
+                            fieldScene->redEnemyWins++;
+                            player->aiEvents |= 0x20000000;
                             hit = 1;
                         }
                         if (!hit) {
-                            if (self->battle.flags & 0x8000) {
-                                self->battle.flags &= ~0x8000;
-                                me->aiEvents |= 0x4000000;
+                            if (fieldScene->battle.flags & 0x8000) {
+                                fieldScene->battle.flags &= ~0x8000;
+                                player->aiEvents |= 0x4000000;
                             } else {
-                                if (!Actor_CompareLevel(t, actor))
-                                    me->aiEvents |= 4;
+                                if (!Actor_CompareLevel(target, actor))
+                                    player->aiEvents |= 4;
                                 else
-                                    me->aiEvents |= 1;
+                                    player->aiEvents |= 1;
                             }
-                            if (self->battle.flags & 0x200000) {
-                                self->battle.flags &= ~0x200000;
-                                me->aiEvents |= 0x8000000;
+                            if (fieldScene->battle.flags & 0x200000) {
+                                fieldScene->battle.flags &= ~0x200000;
+                                player->aiEvents |= 0x8000000;
                             }
                         }
                     }
                 } else {
-                    me->aiEvents |= 0x10;
+                    player->aiEvents |= 0x10;
                 }
             }
-            me->flags |= 2;
-            me->primaryAction = anim;
-            me->footprintDelay = 4;
-            if (me->partner) {
-                me->partner->flags |= 2;
-                me->partner->primaryAction = anim;
-                me->partner->footprintDelay = 4;
+            player->flags |= 2;
+            player->primaryAction = anim;
+            player->footprintDelay = 4;
+            if (player->partner) {
+                player->partner->flags |= 2;
+                player->partner->primaryAction = anim;
+                player->partner->footprintDelay = 4;
             }
-            me->autoBattleTimer += 3;
+            player->autoBattleTimer += 3;
         }
     }
     {
-        int kind = self->enemyKind;
+        int kind = fieldScene->enemyKind;
         if (kind == 2 || kind == 3) {
             int anim = 0;
-            int hp = 0;
+            int blinkTime = 0;
             Actor *actor = Actor_FindByKind(2);
             if (actor) {
-                if (!self->battle.outcome) {
+                if (!fieldScene->battle.outcome) {
                     anim = 0x11;
                     if (!((*(u32 *)&g_GameState.flags) & GAME_BATTLE_FADE))
-                        hp = 150;
+                        blinkTime = 150;
                 } else {
                     actor->aiEvents |= 0x10;
                 }
-                if (hp)
-                    actor->blinkTime = hp;
+                if (blinkTime)
+                    actor->blinkTime = blinkTime;
                 actor->flags |= 2;
                 actor->primaryAction = anim;
                 if (actor->partner) {
-                    if (hp)
-                        actor->partner->blinkTime = hp;
+                    if (blinkTime)
+                        actor->partner->blinkTime = blinkTime;
                     actor->partner->flags |= 2;
                     actor->partner->primaryAction = anim;
                 }
@@ -579,9 +579,9 @@ void FieldScene_SetEnabled(FieldScene *self, unsigned char mode, int skip)
         } else {
             Actor *actor = Actor_FindByKind(kind);
             if (actor) {
-                if (self->battle.outcome)
+                if (fieldScene->battle.outcome)
                     actor->safeTime = 0;
-                if (!(actor->flags & 0x20000000) && !self->battle.outcome) {
+                if (!(actor->flags & 0x20000000) && !fieldScene->battle.outcome) {
                     int id;
                     if (actor->assetFlags & 1) {
                         actor->stateFlags |= 0x200;
@@ -590,7 +590,7 @@ void FieldScene_SetEnabled(FieldScene *self, unsigned char mode, int skip)
                         actor->flags |= 0x80;
                         Actor_SetAction(actor, ACTION_DEFEATED, 0);
                     }
-                    id = self->enemyRank;
+                    id = fieldScene->enemyRank;
                     if (id != EnemyId_GetRank(actor->charaId, actor->id)) {
                         Actor *actor = Actor_FindByKind(0);
                         if (actor)
@@ -603,11 +603,11 @@ void FieldScene_SetEnabled(FieldScene *self, unsigned char mode, int skip)
     (*(u32 *)&g_GameState.flags) &= ~GAME_FIELD_SUSPENDED;
     (*(u32 *)&g_GameState.flags) &= ~GAME_BATTLE_PENDING;
     if ((*(u32 *)&g_GameState.flags) & GAME_BATTLE_FADE) {
-        int ev;
+        int event;
         (*(u32 *)&g_GameState.flags) |= GAME_FIELD_ACTIVE;
-        ev = Event_Get();
-        if (ev) {
-            Event_StartLoad((Event *)ev);
+        event = Event_Get();
+        if (event) {
+            Event_StartLoad((Event *)event);
             ScreenFx_StartFade(0xFF000000, 0xFF000000, 1, 0);
         }
     } else {
@@ -627,9 +627,9 @@ void FieldScene_SetEnabled(FieldScene *self, unsigned char mode, int skip)
     if (!FieldTrap_IsPoisonOn())
         FieldStatus_Remove(3);
     if (!FieldTrap_IsZoneOn()) {
-        int bg = BgField_Get();
-        if (bg)
-            BgField_DeleteGroundEffect((BgField *)bg);
+        int bgField = BgField_Get();
+        if (bgField)
+            BgField_DeleteGroundEffect((BgField *)bgField);
     }
 }
 
@@ -662,19 +662,19 @@ typedef struct Scene {
 
 void FieldScene_Load(Scene *scene, int id)
 {
-    char buf0[0x100];
-    char buf1[0x100];
-    char buf2[0x100];
-    char buf3[0x10];
+    char scriptPath[0x100];
+    char dirPath[0x100];
+    char tempPath[0x100];
+    char areaStr[0x10];
     int i;
     scene->flags = 0;
     scene->pointTable = 0;
     scene->pointNames = 0;
     EffectSystem_Open();
-    sprintf(buf0, D_08A20388, id);
-    Path_GetDir(buf0, buf2);
-    Path_GetFileName(buf2, buf3);
-    g_GameState.area = atoi(buf3);
+    sprintf(scriptPath, D_08A20388, id);
+    Path_GetDir(scriptPath, tempPath);
+    Path_GetFileName(tempPath, areaStr);
+    g_GameState.area = atoi(areaStr);
     g_GameState.f20 = 0;
     g_GameState.fieldId = id;
     g_Save.checkpointArea = id;
@@ -686,11 +686,11 @@ void FieldScene_Load(Scene *scene, int id)
     PrimFilter_ClearFlags(4);
     g_GameState.flags &= 0x30800;
     g_GameState.flags |= GAME_FIELD_ACTIVE;
-    Path_GetDir(buf0, buf1);
+    Path_GetDir(scriptPath, dirPath);
     Save_RecalcParams(g_Save.servantLevel);
     Save_FillMasterMp();
     Save_FillServantHpMp();
-    Script_LoadFile((Script *)&scene->script, buf0);
+    Script_LoadFile((Script *)&scene->script, scriptPath);
     scene->subCount = 0x20;
     scene->subs = (Script *)__vec_new(0, scene->subCount, 0xE0, (void *)Script_Init);
     for (int i = 0; i < scene->subCount; i++) {

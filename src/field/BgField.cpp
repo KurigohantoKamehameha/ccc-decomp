@@ -100,33 +100,33 @@ int BgField_IsMapPakReady(int a)
     return 0;
 }
 
-void BgField_RequestSubMapPak(FieldMapPack *fieldMapPack, int path, int a, int b)
+void BgField_RequestSubMapPak(FieldMapPack *fieldMapPack, int areaId, int a, int b)
 {
-    FieldDirectory d;
+    FieldDirectory dir;
     char name[0x80];
-    FieldDirectory_Ctor(&d);
-    if (FieldDirectory_Find(path, &d) != 0 && d.nameCount > 0) {
-        Field_MakeSubMapPakName(fieldMapPack, path, name, a, b);
+    FieldDirectory_Ctor(&dir);
+    if (FieldDirectory_Find(areaId, &dir) != 0 && dir.nameCount > 0) {
+        Field_MakeSubMapPakName(fieldMapPack, areaId, name, a, b);
         Path_StripExt(name, name);
         Pak_Request(name, 0, -1, 0, 0);
         memset(fieldMapPack->pak, 0, 0x40);
         memcpy(fieldMapPack->pak, name, 0x40);
     }
-    FieldDirectory_Dtor(&d, 2);
+    FieldDirectory_Dtor(&dir, 2);
 }
 
 void BgField_ReleaseSubMapPak(FieldMapPack *fieldMapPack)
 {
-    FieldDirectory d;
+    FieldDirectory dir;
     char path[0x80];
-    FieldDirectory_Ctor(&d);
-    if (FieldDirectory_Find(g_GameState.area, &d) != 0 && d.nameCount > 0 && strlen(fieldMapPack->pak) != 0) {
+    FieldDirectory_Ctor(&dir);
+    if (FieldDirectory_Find(g_GameState.area, &dir) != 0 && dir.nameCount > 0 && strlen(fieldMapPack->pak) != 0) {
         sprintf(path, D_08A1FE1C, fieldMapPack->pak);
         Pak_ReleaseByName((int)path);
         Pak_Release((int)path);
         memset(fieldMapPack->pak, 0, 0x40);
     }
-    FieldDirectory_Dtor(&d, 2);
+    FieldDirectory_Dtor(&dir, 2);
 }
 
 int BgField_IsSubMapPakReady(int a)
@@ -136,14 +136,14 @@ int BgField_IsSubMapPakReady(int a)
     return 0;
 }
 
-void BgField_LoadTextures(int a, int path)
+void BgField_LoadTextures(int a, int areaId)
 {
-    FieldDirectory d;
+    FieldDirectory dir;
     int i;
-    FieldDirectory_Ctor(&d);
-    if (FieldDirectory_Find(path, &d) != 0 && d.nameCount > 0) {
-        for (i = 0; i < d.nameCount; i++) {
-            char *name = d.names[i];
+    FieldDirectory_Ctor(&dir);
+    if (FieldDirectory_Find(areaId, &dir) != 0 && dir.nameCount > 0) {
+        for (i = 0; i < dir.nameCount; i++) {
+            char *name = dir.names[i];
             char *ext = Path_GetExt(name);
             int id;
             if (strstr(name, D_08A1FE24) != 0) {
@@ -157,17 +157,17 @@ void BgField_LoadTextures(int a, int path)
             }
         }
     }
-    FieldDirectory_Dtor(&d, 2);
+    FieldDirectory_Dtor(&dir, 2);
 }
 
-void BgField_ReleaseResources(int *path)
+void BgField_ReleaseResources(int *areaId)
 {
-    FieldDirectory d;
+    FieldDirectory dir;
     int i;
-    FieldDirectory_Ctor(&d);
-    if (FieldDirectory_Find(*path, &d) != 0 && d.nameCount > 0) {
-        for (i = 0; i < d.nameCount; i++) {
-            char *name = d.names[i];
+    FieldDirectory_Ctor(&dir);
+    if (FieldDirectory_Find(*areaId, &dir) != 0 && dir.nameCount > 0) {
+        for (i = 0; i < dir.nameCount; i++) {
+            char *name = dir.names[i];
             char *ext = Path_GetExt(name);
             int id;
             if (strcmp(ext, D_08A1FE48) == 0) {
@@ -183,17 +183,17 @@ void BgField_ReleaseResources(int *path)
             }
         }
     }
-    FieldDirectory_Dtor(&d, 2);
+    FieldDirectory_Dtor(&dir, 2);
 }
 
 void BgField_Update(BgField *bgField)
 {
     if (((struct DungeonMap *)bgField->map)) {
         struct Vec3WA pos;
-        void *act = Actor_FindByKind(g_Camera->actorKind);
-        int n, i;
-        if (act) {
-            Actor_GetPos((Actor *)act, &pos);
+        void *actor = Actor_FindByKind(g_Camera->actorKind);
+        int count, i;
+        if (actor) {
+            Actor_GetPos((Actor *)actor, &pos);
         } else {
             struct Vec3WA tmp;
             struct Vec3WA *pt = &tmp;
@@ -203,8 +203,8 @@ void BgField_Update(BgField *bgField)
             pos = tmp;
         }
         BgField_CollectParts(bgField, &pos, 4.0f);
-        n = DesignData_GetModelCount((DesignData *)(((struct DungeonMap *)bgField->map)->design));
-        for (i = 0; i < n; i++) {
+        count = DesignData_GetModelCount((DesignData *)(((struct DungeonMap *)bgField->map)->design));
+        for (i = 0; i < count; i++) {
             struct FieldModel *model = ((struct FieldModel **)((struct DungeonMap *)bgField->map)->models)[i];
             if (model && (model->flags & 2)) {
                 Model_UpdateMaterialAnim((Model *)model->models);
@@ -258,23 +258,23 @@ struct Obj {
     int waveColor;
 };
 
-void BgField_ResetState(void *oArg)
+void BgField_ResetState(void *bgFieldArg)
 {
-    Obj *object = (Obj *)oArg;
-    object->lightOn = 1;
-    object->lightDirection = Pos3W(0.0f, 0.93969297f, 0.34202f);
-    object->lightPosition = Pos3W(0.0f, 0.0f, 0.0f);
-    object->shadowColor = 0x80FFFFFF;
-    object->fogEnabled = 0;
-    object->fogNear = 0.0f;
-    object->fogFar = 1000.0f;
-    object->fogColor = 0;
-    object->waveOn = 0;
-    object->waveAmplitude = 0.0f;
-    object->dungeonAnimStep = 0;
-    object->waveSpeed = 0.0f;
-    object->waveColor = 0;
-    CollisionGroup_Init((CollisionGroup *)object->sub);
+    Obj *bgField = (Obj *)bgFieldArg;
+    bgField->lightOn = 1;
+    bgField->lightDirection = Pos3W(0.0f, 0.93969297f, 0.34202f);
+    bgField->lightPosition = Pos3W(0.0f, 0.0f, 0.0f);
+    bgField->shadowColor = 0x80FFFFFF;
+    bgField->fogEnabled = 0;
+    bgField->fogNear = 0.0f;
+    bgField->fogFar = 1000.0f;
+    bgField->fogColor = 0;
+    bgField->waveOn = 0;
+    bgField->waveAmplitude = 0.0f;
+    bgField->dungeonAnimStep = 0;
+    bgField->waveSpeed = 0.0f;
+    bgField->waveColor = 0;
+    CollisionGroup_Init((CollisionGroup *)bgField->sub);
 }
 
 void BgField_DrawAnimatedPass(BgField *bgField)
@@ -324,14 +324,14 @@ void BgField_DrawOpaquePass(BgField *bgField)
         return;
     if (Field_HasFlag(0x8000))
         return;
-    V v(0.0f, 0.0f, 0.0f);
-    A *a = (A *)Actor_FindByKind(((G *)g_Camera)->kind);
-    if (a)
-        v = a->pos;
+    V pos(0.0f, 0.0f, 0.0f);
+    A *actor = (A *)Actor_FindByKind(((G *)g_Camera)->kind);
+    if (actor)
+        pos = actor->pos;
     else
-        v = V(((G *)g_Camera)->pos);
+        pos = V(((G *)g_Camera)->pos);
     if (BgField_IsDrawStep())
-        BgField_DrawOpaquePartList(bgField, &v);
+        BgField_DrawOpaquePartList(bgField, &pos);
 }
 
 typedef struct Info {
@@ -418,28 +418,28 @@ void BgField_ApplyFog(BgField *bgField)
     RenderQueue_Flush();
 }
 
-void BgField_SetVisible(BgField *bgField, int arg1)
+void BgField_SetVisible(BgField *bgField, int visible)
 {
-    int temp_a0;
-    int var_a0;
-    int var_s2;
+    int flags;
+    int nextFlags;
+    int index;
 
-    var_s2 = 0;
+    index = 0;
     do {
-        if (arg1 != 0) {
-            BgField_ShowModel(bgField, var_s2);
+        if (visible != 0) {
+            BgField_ShowModel(bgField, index);
         } else {
-            BgField_HideModel(bgField, var_s2);
+            BgField_HideModel(bgField, index);
         }
-        var_s2 += 1;
-    } while (var_s2 < 5);
-    temp_a0 = (*(int *)((char *)bgField + 4));
-    if (arg1 != 0) {
-        var_a0 = temp_a0 & ~2;
+        index += 1;
+    } while (index < 5);
+    flags = (*(int *)((char *)bgField + 4));
+    if (visible != 0) {
+        nextFlags = flags & ~2;
     } else {
-        var_a0 = temp_a0 | 2;
+        nextFlags = flags | 2;
     }
-    (*(int *)((char *)bgField + 4)) = var_a0;
+    (*(int *)((char *)bgField + 4)) = nextFlags;
 }
 
 int BgField_IsHidden(BgField *bgField)
@@ -447,19 +447,19 @@ int BgField_IsHidden(BgField *bgField)
     return ((bgField->flags & 0x2) != 0);
 }
 
-void BgField_SetTrapEnterSub(BgField *bgField, int x)
+void BgField_SetTrapEnterSub(BgField *bgField, int sub)
 {
-    bgField->trapEnterSub = x;
+    bgField->trapEnterSub = sub;
 }
 
-void BgField_SetTrapLeaveSub(BgField *bgField, int x)
+void BgField_SetTrapLeaveSub(BgField *bgField, int sub)
 {
-    bgField->trapLeaveSub = x;
+    bgField->trapLeaveSub = sub;
 }
 
-void BgField_SetTrapsEnabled(BgField *bgField, int p1)
+void BgField_SetTrapsEnabled(BgField *bgField, int enabled)
 {
-    if (!((p1 & 0xFF) == 0)) {
+    if (!((enabled & 0xFF) == 0)) {
         bgField->flags = (bgField->flags | 0x4);
         return;
     }
@@ -663,24 +663,24 @@ static inline void DestroyRange(int *, int *)
         }                                                                                                              \
     }
 
-void BgField_Dtor(void *o, int flags)
+void BgField_Dtor(void *bgField, int flags)
 {
-    if ((DtorObj *)o) {
-        BgField_Unload((DtorObj *)o);
-        Field_ReleaseMapPak((DtorObj *)o);
-        if (((DtorObj *)o)->cells) {
-            __vec_delete(((DtorObj *)o)->cells, -1, 0x6C0, (void *)FieldModelSlot_Dtor, 1, 0);
-            ((DtorObj *)o)->cells = 0;
+    if ((DtorObj *)bgField) {
+        BgField_Unload((DtorObj *)bgField);
+        Field_ReleaseMapPak((DtorObj *)bgField);
+        if (((DtorObj *)bgField)->cells) {
+            __vec_delete(((DtorObj *)bgField)->cells, -1, 0x6C0, (void *)FieldModelSlot_Dtor, 1, 0);
+            ((DtorObj *)bgField)->cells = 0;
         }
         g_BgField = 0;
-        FREE_VECTOR(((DtorObj *)o)->soundBanks);
-        FREE_VECTOR(((DtorObj *)o)->items);
-        FREE_VECTOR(((DtorObj *)o)->blocks);
-        FREE_VECTOR(((DtorObj *)o)->frontModels);
-        FREE_VECTOR(((DtorObj *)o)->mainModels);
-        __vec_delete(((DtorObj *)o)->slots, 5, 8, (void *)PaletteList_Dtor, 0, 0);
+        FREE_VECTOR(((DtorObj *)bgField)->soundBanks);
+        FREE_VECTOR(((DtorObj *)bgField)->items);
+        FREE_VECTOR(((DtorObj *)bgField)->blocks);
+        FREE_VECTOR(((DtorObj *)bgField)->frontModels);
+        FREE_VECTOR(((DtorObj *)bgField)->mainModels);
+        __vec_delete(((DtorObj *)bgField)->slots, 5, 8, (void *)PaletteList_Dtor, 0, 0);
         if (flags & 1)
-            Mem_Free((DtorObj *)o);
+            Mem_Free((DtorObj *)bgField);
     }
 }
 
@@ -703,25 +703,25 @@ void BgField_Close(void)
     FieldUi_Disable(0x1);
 }
 
-void BgField_RequestMapPak(int a)
+void BgField_RequestMapPak(int areaId)
 {
-    void *p = (void *)BgField_Get();
-    if (p)
-        Field_RequestMapPak(p, a);
+    void *bgField = (void *)BgField_Get();
+    if (bgField)
+        Field_RequestMapPak(bgField, areaId);
 }
 
 void BgField_ReleaseMapPak(void)
 {
-    void *p = (void *)BgField_Get();
-    if (p)
-        Field_ReleaseMapPak(p);
+    void *bgField = (void *)BgField_Get();
+    if (bgField)
+        Field_ReleaseMapPak(bgField);
 }
 
-void BgField_Open(int a)
+void BgField_Open(int areaId)
 {
-    void *p = (void *)BgField_Get();
-    if (p)
-        BgField_Load((BgFieldView *)p, a);
+    void *bgField = (void *)BgField_Get();
+    if (bgField)
+        BgField_Load((BgFieldView *)bgField, areaId);
 }
 
 int BgField_GetCollision(void)
@@ -870,77 +870,78 @@ struct UnloadObj {
     int modelCount;
 };
 
-void BgField_Unload(void *o)
+void BgField_Unload(void *bgField)
 {
-    if (((UnloadObj *)o)->id == -1)
+    if (((UnloadObj *)bgField)->id == -1)
         return;
     for (int i = 0; i < 5; i++)
-        PaletteList_Clear(&((UnloadObj *)o)->palettes[i]);
-    ((UnloadObj *)o)->paletteFrom = -1;
-    ((UnloadObj *)o)->paletteTo = -1;
-    ((UnloadObj *)o)->paletteTime = 0;
-    ((UnloadObj *)o)->paletteDuration = 0;
-    ((UnloadObj *)o)->paletteFadeActive = 0;
-    BgField_ClearParts((BgFieldView *)((UnloadObj *)o));
-    if (((UnloadObj *)o)->partCollisions) {
-        for (int i = 0; i < ((UnloadObj *)o)->modelCount; i++) {
-            if (((UnloadObj *)o)->partCollisions[i].collision)
-                Collision_Delete((Collision *)(((UnloadObj *)o)->partCollisions[i].collision));
-            if (((UnloadObj *)o)->partCollisions[i].data)
-                CollisionData_Free(((UnloadObj *)o)->partCollisions[i].data);
+        PaletteList_Clear(&((UnloadObj *)bgField)->palettes[i]);
+    ((UnloadObj *)bgField)->paletteFrom = -1;
+    ((UnloadObj *)bgField)->paletteTo = -1;
+    ((UnloadObj *)bgField)->paletteTime = 0;
+    ((UnloadObj *)bgField)->paletteDuration = 0;
+    ((UnloadObj *)bgField)->paletteFadeActive = 0;
+    BgField_ClearParts((BgFieldView *)((UnloadObj *)bgField));
+    if (((UnloadObj *)bgField)->partCollisions) {
+        for (int i = 0; i < ((UnloadObj *)bgField)->modelCount; i++) {
+            if (((UnloadObj *)bgField)->partCollisions[i].collision)
+                Collision_Delete((Collision *)(((UnloadObj *)bgField)->partCollisions[i].collision));
+            if (((UnloadObj *)bgField)->partCollisions[i].data)
+                CollisionData_Free(((UnloadObj *)bgField)->partCollisions[i].data);
         }
-        __vec_delete(((UnloadObj *)o)->partCollisions, -1, 0xC, 0, 1, 0);
-        ((UnloadObj *)o)->partCollisions = 0;
+        __vec_delete(((UnloadObj *)bgField)->partCollisions, -1, 0xC, 0, 1, 0);
+        ((UnloadObj *)bgField)->partCollisions = 0;
     }
-    if (((UnloadObj *)o)->shadowCollision) {
-        CollisionData_Free(((UnloadObj *)o)->shadowCollision);
-        ((UnloadObj *)o)->shadowCollision = 0;
+    if (((UnloadObj *)bgField)->shadowCollision) {
+        CollisionData_Free(((UnloadObj *)bgField)->shadowCollision);
+        ((UnloadObj *)bgField)->shadowCollision = 0;
     }
-    if (((UnloadObj *)o)->shadowSeen) {
-        CollisionData_DeleteSeenFlags(((UnloadObj *)o)->shadowSeen);
-        ((UnloadObj *)o)->shadowSeen = 0;
+    if (((UnloadObj *)bgField)->shadowSeen) {
+        CollisionData_DeleteSeenFlags(((UnloadObj *)bgField)->shadowSeen);
+        ((UnloadObj *)bgField)->shadowSeen = 0;
     }
-    if (((UnloadObj *)o)->soundBanks.size()) {
-        for (int *p = ((UnloadObj *)o)->soundBanks.begin, *e = ((UnloadObj *)o)->soundBanks.end; p != e; ++p)
+    if (((UnloadObj *)bgField)->soundBanks.size()) {
+        for (int *p = ((UnloadObj *)bgField)->soundBanks.begin, *e = ((UnloadObj *)bgField)->soundBanks.end; p != e;
+            ++p)
             Sound_FreeBank((Sound *)g_Sound, *p);
-        ((UnloadObj *)o)->soundBanks.clear();
+        ((UnloadObj *)bgField)->soundBanks.clear();
     }
-    if (((UnloadObj *)o)->lightBox) {
-        File_Free(((UnloadObj *)o)->lightBox);
-        ((UnloadObj *)o)->lightBox = 0;
+    if (((UnloadObj *)bgField)->lightBox) {
+        File_Free(((UnloadObj *)bgField)->lightBox);
+        ((UnloadObj *)bgField)->lightBox = 0;
     }
-    CollisionGroup_Clear((CollisionGroup *)(((UnloadObj *)o)->collisionList));
-    if (((UnloadObj *)o)->navigation) {
-        NavGrid_Free((int)(((UnloadObj *)o)->navigation));
-        ((UnloadObj *)o)->navigation = 0;
+    CollisionGroup_Clear((CollisionGroup *)(((UnloadObj *)bgField)->collisionList));
+    if (((UnloadObj *)bgField)->navigation) {
+        NavGrid_Free((int)(((UnloadObj *)bgField)->navigation));
+        ((UnloadObj *)bgField)->navigation = 0;
     }
-    if (((UnloadObj *)o)->map) {
-        int n = DesignData_GetModelCount((DesignData *)(((UnloadObj *)o)->map->design));
-        if (n > 0 && ((UnloadObj *)o)->map->models)
+    if (((UnloadObj *)bgField)->map) {
+        int n = DesignData_GetModelCount((DesignData *)(((UnloadObj *)bgField)->map->design));
+        if (n > 0 && ((UnloadObj *)bgField)->map->models)
             for (int i = 0; i < n; i++)
-                FieldModel_Delete((FieldModel *)(((UnloadObj *)o)->map->models[i]));
-        if (((UnloadObj *)o)->map->models) {
-            Mem_FreeHeap3(((UnloadObj *)o)->map->models);
-            ((UnloadObj *)o)->map->models = 0;
+                FieldModel_Delete((FieldModel *)(((UnloadObj *)bgField)->map->models[i]));
+        if (((UnloadObj *)bgField)->map->models) {
+            Mem_FreeHeap3(((UnloadObj *)bgField)->map->models);
+            ((UnloadObj *)bgField)->map->models = 0;
         }
-        File_Free(((UnloadObj *)o)->map);
-        ((UnloadObj *)o)->map = 0;
+        File_Free(((UnloadObj *)bgField)->map);
+        ((UnloadObj *)bgField)->map = 0;
     }
-    if (((UnloadObj *)o)->design) {
-        DesignData_Free(((UnloadObj *)o)->design);
-        ((UnloadObj *)o)->design = 0;
+    if (((UnloadObj *)bgField)->design) {
+        DesignData_Free(((UnloadObj *)bgField)->design);
+        ((UnloadObj *)bgField)->design = 0;
     }
-    if (((UnloadObj *)o)->collision) {
-        CollisionData_Free(((UnloadObj *)o)->collision);
-        ((UnloadObj *)o)->collision = 0;
+    if (((UnloadObj *)bgField)->collision) {
+        CollisionData_Free(((UnloadObj *)bgField)->collision);
+        ((UnloadObj *)bgField)->collision = 0;
     }
     {
-        int *a = ((UnloadObj *)o)->mainModels.begin, *b = ((UnloadObj *)o)->frontModels.begin;
-        ((UnloadObj *)o)->mainModels.end = Vec::E(a, ((UnloadObj *)o)->mainModels.end);
-        ((UnloadObj *)o)->frontModels.end = Vec::E(b, ((UnloadObj *)o)->frontModels.end);
+        int *a = ((UnloadObj *)bgField)->mainModels.begin, *b = ((UnloadObj *)bgField)->frontModels.begin;
+        ((UnloadObj *)bgField)->mainModels.end = Vec::E(a, ((UnloadObj *)bgField)->mainModels.end);
+        ((UnloadObj *)bgField)->frontModels.end = Vec::E(b, ((UnloadObj *)bgField)->frontModels.end);
     }
     for (int i = 0; i < 5; i++) {
-        Ent *entry = &((UnloadObj *)o)->models[i];
+        Ent *entry = &((UnloadObj *)bgField)->models[i];
         if (entry) {
             ColorAnim_Unload((ColorAnim *)entry->colorAnim);
             Motion_Release((Motion *)entry->motion);
@@ -956,7 +957,7 @@ void BgField_Unload(void *o)
     }
     {
         D2 dir;
-        if (FieldDirectory_Find(((UnloadObj *)o)->id, (FieldDirectory *)&dir)) {
+        if (FieldDirectory_Find(((UnloadObj *)bgField)->id, (FieldDirectory *)&dir)) {
             for (int i = 0; i < dir.n; i++) {
                 char *name = dir.e[i];
                 char *ext = Path_GetExt(name);
@@ -973,7 +974,7 @@ void BgField_Unload(void *o)
                 }
             }
         }
-        ((UnloadObj *)o)->id = -1;
-        ((UnloadObj *)o)->flags = 0;
+        ((UnloadObj *)bgField)->id = -1;
+        ((UnloadObj *)bgField)->flags = 0;
     }
 }

@@ -14,22 +14,22 @@ static inline int Get(struct EffectTrack *track, struct EmitterEntry *entry)
     return h;
 }
 
-void EffectTrack_CreateEmitters(EffectTrack *effectTrack, int a)
+void EffectTrack_CreateEmitters(EffectTrack *effectTrack, int data)
 {
     int i = 0;
     EmitterEntry *entry = ((struct EmitterEntry *)effectTrack->data);
     if (entry) {
         while (entry->startTime < 0x4000) {
             if (entry) {
-                int h = Get(effectTrack, entry);
-                int g = h;
-                int r = EmitterPool_New(a, entry, g, i, (unsigned int)(effectTrack->flags & 2) >> 1);
-                if (r >= 0) {
-                    effectTrack->emitterIds[i] = r;
+                int parentId = Get(effectTrack, entry);
+                int parent = parentId;
+                int emitterId = EmitterPool_New(data, entry, parent, i, (unsigned int)(effectTrack->flags & 2) >> 1);
+                if (emitterId >= 0) {
+                    effectTrack->emitterIds[i] = emitterId;
                     effectTrack->liveCount++;
                     effectTrack->emitterCount++;
-                    if (entry->hidesParent && h >= 0) {
-                        Emitter *emitter = EmitterPool_Get(g);
+                    if (entry->hidesParent && parentId >= 0) {
+                        Emitter *emitter = EmitterPool_Get(parent);
                         if (emitter)
                             emitter->flags |= 8;
                     }

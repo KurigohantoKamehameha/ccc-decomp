@@ -19,12 +19,12 @@ extern int sceKernelDelayThread(unsigned int);
 extern int sceKernelExitThread(int);
 }
 
-int MovieVideo_SetSize(MovieVideo *movieVideo, int p1, int p2, int p3, int p4)
+int MovieVideo_SetSize(MovieVideo *movieVideo, int sema, int event, int frames, int frameBuffer)
 {
-    movieVideo->sema = p1;
-    movieVideo->frames = (void *)p3;
-    movieVideo->event = p2;
-    movieVideo->frameBuffer = (void *)p4;
+    movieVideo->sema = sema;
+    movieVideo->frames = (void *)frames;
+    movieVideo->event = event;
+    movieVideo->frameBuffer = (void *)frameBuffer;
     return 0;
 }
 
@@ -76,11 +76,11 @@ int MovieVideo_Release(MovieVideo *movieVideo)
                 if (At(((void **)movieVideo->frames), off)) {
                     Holder h(off, i);
                     Heap_FreeOrFail(Heap_Get(3), At(((void **)movieVideo->frames), h.off));
-                    void **t = ((void **)movieVideo->frames);
-                    int o = h.off;
+                    void **frames = ((void **)movieVideo->frames);
+                    int offset = h.off;
                     i = h.i;
-                    At(t, o) = 0;
-                    off = o;
+                    At(frames, offset) = 0;
+                    off = offset;
                 }
                 i++;
                 off += 4;
@@ -96,24 +96,25 @@ int MovieVideo_Release(MovieVideo *movieVideo)
     return 0;
 }
 
-void MovieVideo_GetWriteBuffer(void *param_1, unsigned int *param_2)
+void MovieVideo_GetWriteBuffer(void *movieVideo, unsigned int *outBuffer)
 {
-    int iVar1;
-    iVar1 = MovieVideo_GetFreeCount((MovieVideo *)param_1);
-    if (!(iVar1 < 1)) {
-        *param_2 = *((unsigned int *)((*((int *)(((int)param_1) + 8))) + ((*((int *)(((int)param_1) + 0x14))) * 4)));
+    int freeCount;
+    freeCount = MovieVideo_GetFreeCount((MovieVideo *)movieVideo);
+    if (!(freeCount < 1)) {
+        *outBuffer =
+            *((unsigned int *)((*((int *)(((int)movieVideo) + 8))) + ((*((int *)(((int)movieVideo) + 0x14))) * 4)));
     } else {
-        *param_2 = 0;
-        if (!param_2) {
+        *outBuffer = 0;
+        if (!outBuffer) {
         }
     }
 }
 
-int MovieVideo_SetWindow(MovieVideo *movieVideo, int p1, int p2)
+int MovieVideo_SetWindow(MovieVideo *movieVideo, int windowX, int windowY)
 {
     sceKernelWaitSema(movieVideo->sema, 0x1, 0);
-    movieVideo->windowX = p1;
-    movieVideo->windowY = p2;
+    movieVideo->windowX = windowX;
+    movieVideo->windowY = windowY;
     sceKernelSignalSema(movieVideo->sema, 0x1);
     return 0;
 }
@@ -129,24 +130,24 @@ struct S3 {
     int value;
 };
 
-int MovieVideo_GetWindow(MovieVideo *movieVideo, int *p1, int *p2)
+int MovieVideo_GetWindow(MovieVideo *movieVideo, int *outX, int *outY)
 {
     sceKernelWaitSema(movieVideo->sema, 0x1, 0);
-    ((S2 *)p1)->value = movieVideo->windowX;
-    ((S3 *)p2)->value = movieVideo->windowY;
+    ((S2 *)outX)->value = movieVideo->windowX;
+    ((S3 *)outY)->value = movieVideo->windowY;
     sceKernelSignalSema(movieVideo->sema, 0x1);
     return 0;
 }
 
-int MovieVideo_Push(void *arg0)
+int MovieVideo_Push(void *movieVideo)
 {
-    int temp_hi;
+    int nextWrite;
 
-    sceKernelWaitSema((*(int *)((char *)arg0 + 0)), 1, 0);
-    temp_hi = (int)((*(int *)((char *)arg0 + 0x14)) + 1) % (int)(*(int *)((char *)arg0 + 0x20));
-    (*(int *)((char *)arg0 + 0x1C)) = (int)((*(int *)((char *)arg0 + 0x1C)) + 1);
-    (*(int *)((char *)arg0 + 0x14)) = temp_hi;
-    sceKernelSignalSema((*(int *)((char *)arg0 + 0)), 1);
+    sceKernelWaitSema((*(int *)((char *)movieVideo + 0)), 1, 0);
+    nextWrite = (int)((*(int *)((char *)movieVideo + 0x14)) + 1) % (int)(*(int *)((char *)movieVideo + 0x20));
+    (*(int *)((char *)movieVideo + 0x1C)) = (int)((*(int *)((char *)movieVideo + 0x1C)) + 1);
+    (*(int *)((char *)movieVideo + 0x14)) = nextWrite;
+    sceKernelSignalSema((*(int *)((char *)movieVideo + 0)), 1);
     return 0;
 }
 
@@ -162,9 +163,9 @@ int MovieVideo_GetCount(MovieVideo *movieVideo)
 
 int MovieVideo_IsEnd(MovieVideo *movieVideo)
 {
-    int l0;
-    MovieSync_GetFlags((MovieSync *)movieVideo->thread, &l0);
-    if ((l0 & 0x20) == 0) {
+    int flags;
+    MovieSync_GetFlags((MovieSync *)movieVideo->thread, &flags);
+    if ((flags & 0x20) == 0) {
         return 0;
     }
     MovieVideo_SetMode(movieVideo, 0xFF);
@@ -177,11 +178,11 @@ struct SetTimeView {
     int times[1];
 };
 
-int MovieVideo_SetTime(MovieVideo *movieVideo, int p1)
+int MovieVideo_SetTime(MovieVideo *movieVideo, int time)
 {
-    int ret = 0x0;
-    ((SetTimeView *)movieVideo->times)->times[movieVideo->writeIndex] = p1;
-    return ret;
+    int result = 0x0;
+    ((SetTimeView *)movieVideo->times)->times[movieVideo->writeIndex] = time;
+    return result;
 }
 
 struct GetTimeView;
@@ -190,18 +191,18 @@ struct GetTimeView {
     int times[1];
 };
 
-int MovieVideo_GetTime(MovieVideo *movieVideo, int *p1Arg)
+int MovieVideo_GetTime(MovieVideo *movieVideo, int *outTime)
 {
-    S3 *p1 = (S3 *)p1Arg;
-    int ret;
-    p1->value = ((GetTimeView *)movieVideo->times)->times[movieVideo->readIndex];
-    ret = 0x0;
-    return ret;
+    S3 *timeOut = (S3 *)outTime;
+    int result;
+    timeOut->value = ((GetTimeView *)movieVideo->times)->times[movieVideo->readIndex];
+    result = 0x0;
+    return result;
 }
 
-int MovieVideo_SetMode(MovieVideo *movieVideo, int p1)
+int MovieVideo_SetMode(MovieVideo *movieVideo, int mode)
 {
-    movieVideo->mode = p1;
+    movieVideo->mode = mode;
     return 0;
 }
 
@@ -231,13 +232,13 @@ int sceKernelReferEventFlagStatus(int, struct Info *);
 int MovieVideo_IsPaused(MovieVideo *movieVideo)
 {
     struct Info info;
-    int r;
+    int paused;
     info.size = sizeof(info);
-    r = 0;
+    paused = 0;
     sceKernelReferEventFlagStatus(movieVideo->event, &info);
     if (info.cur == 1)
-        r = 1;
-    return r;
+        paused = 1;
+    return paused;
 }
 
 int MovieVideo_ThreadMain(unsigned int argc, MovieTime **argv)

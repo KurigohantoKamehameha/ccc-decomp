@@ -13,7 +13,7 @@ extern struct {
     int flags;
 } g_GameState;
 
-void FieldScene_ResetCamera(FieldScene *obj)
+void FieldScene_ResetCamera(FieldScene *fieldScene)
 {
     Vec3WA rot;
     void *actor;
@@ -43,6 +43,6 @@ void FieldScene_ResetCamera(FieldScene *obj)
     g_Camera->angles = rot;
     GameCamera_SetRoll(g_Camera, 0.0f);
     g_Camera->flags = 2;
-    ((int *)obj)[0x6C / 4] = 0;
+    ((int *)fieldScene)[0x6C / 4] = 0;
 }
 }

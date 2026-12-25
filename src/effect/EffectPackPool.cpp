@@ -4,16 +4,16 @@
 #include "game/effect_pack_pool_globals.h"
 #include "game/effect_system_funcs.h"
 
-char *EffectPackPool_Init(char *base, int n)
+char *EffectPackPool_Init(char *base, int capacity)
 {
     int i;
     char *end;
     base = (char *)(((int)base + 0x1F) & ~0x1F);
-    end = base + n * 0x24;
+    end = base + capacity * 0x24;
     g_EffectPackPool.items = (struct EffectPack *)base;
-    g_EffectPackPool.capacity = n;
+    g_EffectPackPool.capacity = capacity;
     g_EffectPackPool.count = 0;
-    for (i = 0; i < n; i++)
+    for (i = 0; i < capacity; i++)
         EffectPack_Clear(&g_EffectPackPool.items[i]);
     return end;
 }
@@ -43,16 +43,16 @@ int EffectPackPool_Contains(int id)
     return 0;
 }
 
-int EffectPackPool_FindEffect(EffectPack **out, int *res, int k)
+int EffectPackPool_FindEffect(EffectPack **out, int *outEffect, int name)
 {
-    if (!out || !res)
+    if (!out || !outEffect)
         return 0;
     for (int i = 0; i < g_EffectPackPool.capacity; i++) {
         EffectPack *pack = &g_EffectPackPool.items[i];
         bool used = pack->id != 0;
         if (used) {
-            *res = EffectPack_FindEffect(pack, (const char *)k);
-            if (*res) {
+            *outEffect = EffectPack_FindEffect(pack, (const char *)name);
+            if (*outEffect) {
                 *out = &g_EffectPackPool.items[i];
                 return 1;
             }
@@ -67,17 +67,17 @@ static inline int Start(EffectPack *pack, int t, int a, int b, int c)
     return r;
 }
 
-int EffectPackPool_Load(int a, int b, int c)
+int EffectPackPool_Load(int data, int b1, int tagged)
 {
-    int t = 0;
+    int isBattle = 0;
     int i;
     if (g_EffectPackPool.count < g_EffectPackPool.capacity) {
-        t = EffectSystem_IsBattle();
+        isBattle = EffectSystem_IsBattle();
         for (i = 0; i < g_EffectPackPool.capacity; i++) {
             EffectPack *pack = &g_EffectPackPool.items[i];
             if (pack->id)
                 continue;
-            if (Start(pack, t, a, b, c)) {
+            if (Start(pack, isBattle, data, b1, tagged)) {
                 g_EffectPackPool.count++;
                 return 1;
             }

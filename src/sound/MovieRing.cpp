@@ -6,21 +6,21 @@ extern "C" {
 extern int Movie_RingFree(MovieRing *);
 }
 
-int MovieRing_Setup(MovieRing *movieRing, int p1, int p2)
+int MovieRing_Setup(MovieRing *movieRing, int ring, int sync)
 {
-    movieRing->ring = (void *)p1;
-    movieRing->sync = p2;
+    movieRing->ring = (void *)ring;
+    movieRing->sync = sync;
     return 0;
 }
 
-int MovieRing_SetFile(MovieRing *movieRing, int p1)
+int MovieRing_SetFile(MovieRing *movieRing, int packetCount)
 {
     movieRing->state = 0x1;
-    movieRing->packetCount = p1;
+    movieRing->packetCount = packetCount;
     return 0;
 }
 
-int MovieRing_Release(void *arg0)
+int MovieRing_Release(void *movieRing)
 {
     return 0;
 }
@@ -30,29 +30,29 @@ int MovieRing_GetState(MovieRing *movieRing)
     return movieRing->state;
 }
 
-int MovieRing_SetState(MovieRing *movieRing, int p1)
+int MovieRing_SetState(MovieRing *movieRing, int state)
 {
-    movieRing->state = p1;
+    movieRing->state = state;
     return 0;
 }
 
 int MovieRing_IsReadEnd(MovieRing *movieRing)
 {
-    int l0;
-    MovieSync_GetFlags((MovieSync *)movieRing->sync, &l0);
-    return ((l0 & 0x10) != 0);
+    int flags;
+    MovieSync_GetFlags((MovieSync *)movieRing->sync, &flags);
+    return ((flags & 0x10) != 0);
 }
 
 int MovieRing_IsFull(MovieRing *movieRing)
 {
-    int l0;
-    MovieSync_GetFlags((MovieSync *)movieRing->sync, &l0);
-    int r1 = MovieRing_IsReadEnd(movieRing);
-    if (!(r1 == 0)) {
+    int flags;
+    MovieSync_GetFlags((MovieSync *)movieRing->sync, &flags);
+    int readEnd = MovieRing_IsReadEnd(movieRing);
+    if (!(readEnd == 0)) {
         return 0x1;
     }
-    int r2 = Movie_RingFree(movieRing);
-    return ((unsigned int)r2 < 1);
+    int freeCount = Movie_RingFree(movieRing);
+    return ((unsigned int)freeCount < 1);
 }
 
 int MovieRing_SetEndFlags(MovieRing *movieRing)
@@ -69,9 +69,9 @@ int MovieRing_SetReadEnd(MovieRing *movieRing)
 
 int MovieRing_UpdateState(MovieRing *movieRing)
 {
-    int l0;
-    MovieSync_GetFlags((MovieSync *)movieRing->sync, &l0);
-    if (!((l0 & 0xFF) != 0xFF)) {
+    int flags;
+    MovieSync_GetFlags((MovieSync *)movieRing->sync, &flags);
+    if (!((flags & 0xFF) != 0xFF)) {
         MovieRing_SetState(movieRing, 0x3);
     }
     return 0;

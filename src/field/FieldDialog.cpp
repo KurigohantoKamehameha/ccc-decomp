@@ -47,62 +47,62 @@ void FieldDialog_Draw(FieldDialog *fieldDialog)
     PopupDialog_Draw((PopupDialog *)fieldDialog->popup);
 }
 
-void FieldDialog_Open(FieldDialog *fieldDialog, int p1, int p2, int p3)
+void FieldDialog_Open(FieldDialog *fieldDialog, int text, int noPause, int mode)
 {
-    PopupDialog_SetNoPause((PopupDialog *)((char *)fieldDialog + 80), p2);
-    PopupDialog_SetMode((PopupDialog *)((char *)fieldDialog + 80), p3);
-    PopupDialog_SetText((PopupDialog *)((char *)fieldDialog + 80), (const char *)p1, 0);
+    PopupDialog_SetNoPause((PopupDialog *)((char *)fieldDialog + 80), noPause);
+    PopupDialog_SetMode((PopupDialog *)((char *)fieldDialog + 80), mode);
+    PopupDialog_SetText((PopupDialog *)((char *)fieldDialog + 80), (const char *)text, 0);
     fieldDialog->f168 = -1;
     fieldDialog->f16C = -1;
     g_GameState.flags = (g_GameState.flags | 0x100000);
 }
 
-void FieldDialog_OpenItem(void *arg0, int arg1, int arg2, int arg3)
+void FieldDialog_OpenItem(void *dialog, int text, int noPause, int mode)
 {
-    int temp_s1;
-    int temp_s3;
+    int itemType;
+    int popup;
 
-    temp_s3 = (int)(void *)((signed char *)arg0 + 0x50);
-    PopupDialog_SetNoPause((PopupDialog *)temp_s3, arg2);
-    PopupDialog_SetMode((PopupDialog *)temp_s3, arg3);
-    PopupDialog_SetText((PopupDialog *)temp_s3, (const char *)arg1, 0);
-    temp_s1 = Text_GetNumberVar(0);
-    (*(int *)((char *)arg0 + 0x168)) = Item_GetIconImage(temp_s1, Text_GetNumberVar(1));
-    (*(int *)((char *)arg0 + 0x16C)) = -1;
+    popup = (int)(void *)((signed char *)dialog + 0x50);
+    PopupDialog_SetNoPause((PopupDialog *)popup, noPause);
+    PopupDialog_SetMode((PopupDialog *)popup, mode);
+    PopupDialog_SetText((PopupDialog *)popup, (const char *)text, 0);
+    itemType = Text_GetNumberVar(0);
+    (*(int *)((char *)dialog + 0x168)) = Item_GetIconImage(itemType, Text_GetNumberVar(1));
+    (*(int *)((char *)dialog + 0x16C)) = -1;
     g_GameState.flags = (int)(g_GameState.flags | 0x100000);
 }
 
-void FieldDialog_OpenMode3(int p0, int p1)
+void FieldDialog_OpenMode3(int dialog, int text)
 {
-    PopupDialog_SetNoPause((PopupDialog *)(p0 + 80), 0);
-    PopupDialog_SetMode((PopupDialog *)(p0 + 80), 0x3);
-    PopupDialog_SetText((PopupDialog *)(p0 + 80), (const char *)p1, 0);
+    PopupDialog_SetNoPause((PopupDialog *)(dialog + 80), 0);
+    PopupDialog_SetMode((PopupDialog *)(dialog + 80), 0x3);
+    PopupDialog_SetText((PopupDialog *)(dialog + 80), (const char *)text, 0);
     g_GameState.flags = (g_GameState.flags | 0x100000);
 }
 
-void FieldDialog_OpenMode4(int p0, int p1)
+void FieldDialog_OpenMode4(int dialog, int text)
 {
-    PopupDialog_SetNoPause((PopupDialog *)(p0 + 80), 0);
-    PopupDialog_SetMode((PopupDialog *)(p0 + 80), 0x4);
-    PopupDialog_SetText((PopupDialog *)(p0 + 80), (const char *)p1, 0);
+    PopupDialog_SetNoPause((PopupDialog *)(dialog + 80), 0);
+    PopupDialog_SetMode((PopupDialog *)(dialog + 80), 0x4);
+    PopupDialog_SetText((PopupDialog *)(dialog + 80), (const char *)text, 0);
     g_GameState.flags = (g_GameState.flags | 0x100000);
 }
 
-void FieldDialog_OpenMode5(int p0, int p1, int p2)
+void FieldDialog_OpenMode5(int dialog, int text1, int text2)
 {
-    PopupDialog_SetNoPause((PopupDialog *)(p0 + 80), 0);
-    PopupDialog_SetMode((PopupDialog *)(p0 + 80), 0x5);
-    PopupDialog_SetText((PopupDialog *)(p0 + 80), (const char *)p1, 0);
-    PopupDialog_SetText((PopupDialog *)(p0 + 80), (const char *)p2, 0x1);
+    PopupDialog_SetNoPause((PopupDialog *)(dialog + 80), 0);
+    PopupDialog_SetMode((PopupDialog *)(dialog + 80), 0x5);
+    PopupDialog_SetText((PopupDialog *)(dialog + 80), (const char *)text1, 0);
+    PopupDialog_SetText((PopupDialog *)(dialog + 80), (const char *)text2, 0x1);
     g_GameState.flags = (g_GameState.flags | 0x100000);
 }
 
-void FieldDialog_OpenMode6(int p0, int p1, int p2)
+void FieldDialog_OpenMode6(int dialog, int text1, int text2)
 {
-    PopupDialog_SetNoPause((PopupDialog *)(p0 + 80), 0);
-    PopupDialog_SetMode((PopupDialog *)(p0 + 80), 0x6);
-    PopupDialog_SetText((PopupDialog *)(p0 + 80), (const char *)p1, 0);
-    PopupDialog_SetText((PopupDialog *)(p0 + 80), (const char *)p2, 0x1);
+    PopupDialog_SetNoPause((PopupDialog *)(dialog + 80), 0);
+    PopupDialog_SetMode((PopupDialog *)(dialog + 80), 0x6);
+    PopupDialog_SetText((PopupDialog *)(dialog + 80), (const char *)text1, 0);
+    PopupDialog_SetText((PopupDialog *)(dialog + 80), (const char *)text2, 0x1);
     g_GameState.flags = (g_GameState.flags | 0x100000);
 }
 
@@ -114,9 +114,9 @@ int FieldDialog_IsYes(FieldDialog *fieldDialog)
     return 0x1;
 }
 
-void FieldDialog_SetText(FieldDialog *fieldDialog, int arg1, int arg2)
+void FieldDialog_SetText(FieldDialog *fieldDialog, int text, int index)
 {
-    PopupDialog_SetText((PopupDialog *)fieldDialog->popup, (const char *)arg1, arg2);
+    PopupDialog_SetText((PopupDialog *)fieldDialog->popup, (const char *)text, index);
 }
 
 void *FieldDialog_Ctor(FieldDialog *fieldDialog)

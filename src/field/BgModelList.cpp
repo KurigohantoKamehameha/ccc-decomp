@@ -56,26 +56,26 @@ struct V {
     }
 };
 
-void BgModelList_Reserve(void *v, unsigned int n)
+void BgModelList_Reserve(void *list, unsigned int count)
 {
-    if (((V *)v)->capacity() < n) {
-        const unsigned old = ((V *)v)->size();
-        E *t;
-        if (((V *)v)->start) {
-            t = ((V *)v)->NewCopy(n, ((V *)v)->start, ((V *)v)->finish);
-            if (((V *)v)->start)
-                Mem_Free(((V *)v)->start);
+    if (((V *)list)->capacity() < count) {
+        const unsigned oldSize = ((V *)list)->size();
+        E *newStart;
+        if (((V *)list)->start) {
+            newStart = ((V *)list)->NewCopy(count, ((V *)list)->start, ((V *)list)->finish);
+            if (((V *)list)->start)
+                Mem_Free(((V *)list)->start);
         } else
-            t = Get(n);
-        ((V *)v)->start = t;
-        ((V *)v)->finish = t + old;
-        ((V *)v)->eos = t + n;
+            newStart = Get(count);
+        ((V *)list)->start = newStart;
+        ((V *)list)->finish = newStart + oldSize;
+        ((V *)list)->eos = newStart + count;
     }
 }
 
 int BgModelList_GetCopyTag(void)
 {
-    volatile char new_var;
-    new_var = 0;
-    return new_var;
+    volatile char tag;
+    tag = 0;
+    return tag;
 }

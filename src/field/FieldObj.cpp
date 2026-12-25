@@ -90,20 +90,20 @@ extern void __record_needed_destruction(void *);
 
 int FieldObj_InitLists(void)
 {
-    int *var_s0;
-    int temp_v0;
-    int var_s1;
+    int *listPtr;
+    int list;
+    int index;
 
     g_FieldObjPool = (int)FixedPool_New(0x420, 0x80);
-    var_s1 = 0;
-    var_s0 = (int *)&g_FieldObjLists;
+    index = 0;
+    listPtr = (int *)&g_FieldObjLists;
     do {
-        temp_v0 = (int)FixedPool_Take((void *)g_FieldObjPool);
-        *var_s0 = temp_v0;
-        DList_Init((DListNode *)(temp_v0 + 0x230));
-        var_s1 += 1;
-        var_s0 = (int *)((signed char *)var_s0 + 4);
-    } while (var_s1 < 4);
+        list = (int)FixedPool_Take((void *)g_FieldObjPool);
+        *listPtr = list;
+        DList_Init((DListNode *)(list + 0x230));
+        index += 1;
+        listPtr = (int *)((signed char *)listPtr + 4);
+    } while (index < 4);
     return 1;
 }
 
@@ -138,25 +138,25 @@ FieldObj *FieldObj_FindById(int id)
 
 FieldObj *FieldObj_FindByName(const char *name, int id)
 {
-    char **w;
+    char **listPtr;
     int i;
     FieldObjNode *node;
     FieldObj *fieldObj;
 
     i = 0;
-    w = (char **)g_FieldObjLists;
+    listPtr = (char **)g_FieldObjLists;
     do {
-        node = ((FieldObjNode *)(*w + 0x230))->next;
-        if (node != (FieldObjNode *)(*w + 0x230)) {
+        node = ((FieldObjNode *)(*listPtr + 0x230))->next;
+        if (node != (FieldObjNode *)(*listPtr + 0x230)) {
             do {
                 fieldObj = node->obj;
                 node = node->next;
                 if (strcmp(fieldObj->name, name) == 0 && fieldObj->id == id)
                     return fieldObj;
-            } while (node != (FieldObjNode *)(*w + 0x230));
+            } while (node != (FieldObjNode *)(*listPtr + 0x230));
         }
         i++;
-        w++;
+        listPtr++;
     } while (i < 4);
     return 0;
 }
@@ -210,23 +210,23 @@ FieldObj *FieldObj_FindByFlags(unsigned int mask, int id)
 
 #define HEAD(l) ((struct FieldObjNode *)(*(l) + 0x230))
 
-void FieldObj_SetRadiusByName(const char *name, float v)
+void FieldObj_SetRadiusByName(const char *name, float radius)
 {
     int i = 0;
-    int *l = (int *)g_FieldObjLists;
+    int *listPtr = (int *)g_FieldObjLists;
     do {
-        struct FieldObjNode *node = HEAD(l);
+        struct FieldObjNode *node = HEAD(listPtr);
         struct FieldObjNode *next = node->next;
         if (next != node) {
             do {
                 struct FieldObj *fieldObj = next->obj;
                 next = next->next;
                 if (strcmp(fieldObj->name, name) == 0)
-                    fieldObj->radius = v;
-            } while (next != HEAD(l));
+                    fieldObj->radius = radius;
+            } while (next != HEAD(listPtr));
         }
         i++;
-        l++;
+        listPtr++;
     } while (i < 4);
 }
 
@@ -246,57 +246,57 @@ void FieldObj_DeleteByFlags(int flags)
 
 FieldObj *FieldObj_FindNearest(Vec3WA *pos, int mask, int excl, float *dist)
 {
-    Vec3WA d;
+    Vec3WA delta;
     Vec3WA n;
     Vec3WA *pn = &n;
     float best = 99999.0f;
-    FieldObj *ret = 0;
+    FieldObj *nearest = 0;
     for (int i = 0; i < 4; i++) {
         FieldObjNode *node = &g_FieldObjLists[i]->head;
         for (FieldObjNode *it = node->next; it != &g_FieldObjLists[i]->head; it = it->next) {
             FieldObj *fieldObj = it->obj;
             if ((fieldObj->flags & mask) && !(fieldObj->flags & excl)) {
-                float len;
-                int t = NavGrid_GetDistance((NavGrid *)BgField_GetNavigation(), pos, &fieldObj->position);
-                if (t == -1 || t < 4) {
+                float distVal;
+                int gridDist = NavGrid_GetDistance((NavGrid *)BgField_GetNavigation(), pos, &fieldObj->position);
+                if (gridDist == -1 || gridDist < 4) {
                     Sub(n, *pos, fieldObj->position);
-                    d = n;
-                    len = Length(d);
+                    delta = n;
+                    distVal = Length(delta);
                 } else {
-                    len = (float)(t * 4);
+                    distVal = (float)(gridDist * 4);
                 }
-                if (len < best) {
-                    best = len;
-                    ret = fieldObj;
+                if (distVal < best) {
+                    best = distVal;
+                    nearest = fieldObj;
                 }
             }
         }
     }
     if (dist)
         *dist = best;
-    return ret;
+    return nearest;
 }
 
 int FieldObj_CountByFlags(int m1, int m2)
 {
-    int n = 0;
+    int count = 0;
     int i = 0;
-    int *l = (int *)g_FieldObjLists;
+    int *listPtr = (int *)g_FieldObjLists;
     do {
-        struct FieldObjNode *node = HEAD(l);
+        struct FieldObjNode *node = HEAD(listPtr);
         struct FieldObjNode *next = node->next;
         if (next != node) {
             do {
-                int f = next->obj->flags;
-                if ((f & m1) && !(f & m2))
-                    n++;
+                int flags = next->obj->flags;
+                if ((flags & m1) && !(flags & m2))
+                    count++;
                 next = next->next;
             } while (next != node);
         }
         i++;
-        l++;
+        listPtr++;
     } while (i < 4);
-    return n;
+    return count;
 }
 
 void FieldObj_SetDisabled(const char *name, int id, int on)
@@ -468,7 +468,7 @@ void FieldObj_ToggleRaniDoor(int id, int on)
     }
 }
 
-void FieldObj_ToggleJinakoDoor(int n0, int zz22)
+void FieldObj_ToggleJinakoDoor(int id, int on)
 {
     FieldObjNode *head = 0;
     FieldObj *fieldObj = 0;
@@ -477,13 +477,13 @@ void FieldObj_ToggleJinakoDoor(int n0, int zz22)
         head = (FieldObjNode *)(((char **)g_FieldObjLists)[i] + 0x230);
         for (head = head->next; head != (FieldObjNode *)(((char **)g_FieldObjLists)[i] + 0x230); head = head->next) {
             fieldObj = head->obj;
-            if (strcmp(fieldObj->name, D_089BDA6C) == 0 && n0 == fieldObj->id) {
-                if (zz22) {
+            if (strcmp(fieldObj->name, D_089BDA6C) == 0 && id == fieldObj->id) {
+                if (on) {
                     fieldObj->flags |= 0x20;
-                    Flag_SetJinakoDoor(n0, 1);
+                    Flag_SetJinakoDoor(id, 1);
                 } else {
                     fieldObj->flags &= ~0x20;
-                    Flag_SetJinakoDoor(n0, 0);
+                    Flag_SetJinakoDoor(id, 0);
                 }
             }
         }
@@ -735,8 +735,8 @@ void FieldObj_CollidePairs(void)
     for (int i = 0; i < 4; i++) {
         for (Node *it1 = ((FieldList **)g_FieldObjLists)[i]->list.begin();
             it1 != ((FieldList **)g_FieldObjLists)[i]->list.end(); it1 = it1->next) {
-            FieldObj *s3 = it1->val;
-            if ((s3->flags & 0x410200) || !(s3->flags & 0x100)) {
+            FieldObj *first = it1->val;
+            if ((first->flags & 0x410200) || !(first->flags & 0x100)) {
                 continue;
             }
             for (int j = 0; j < 4; j++) {
@@ -745,32 +745,32 @@ void FieldObj_CollidePairs(void)
                 }
                 for (Node *it2 = ((FieldList **)g_FieldObjLists)[j]->list.begin();
                     it2 != ((FieldList **)g_FieldObjLists)[j]->list.end(); it2 = it2->next) {
-                    FieldObj *s1 = it2->val;
-                    if ((s1->flags & 0x410200) || !(s1->flags & 0x100)) {
+                    FieldObj *second = it2->val;
+                    if ((second->flags & 0x410200) || !(second->flags & 0x100)) {
                         continue;
                     }
-                    if (FieldObj_IsTouching(s3, s1)) {
-                        Effect *s0 = EffectSystem_Create(0x1008000, 1);
-                        if (s0) {
-                            Vec3A p, s, d;
-                            CollidePairsSub(d, (*(Vec3A *)&s1->position), (*(Vec3A *)&s3->position));
-                            CollidePairsScale(s, d, 0.5f);
-                            CollidePairsAdd(p, (*(Vec3A *)&s3->position), s);
-                            Vec3 pos = *(Vec3 *)&p;
+                    if (FieldObj_IsTouching(first, second)) {
+                        Effect *effect = EffectSystem_Create(0x1008000, 1);
+                        if (effect) {
+                            Vec3A midpoint, halfDelta, delta;
+                            CollidePairsSub(delta, (*(Vec3A *)&second->position), (*(Vec3A *)&first->position));
+                            CollidePairsScale(halfDelta, delta, 0.5f);
+                            CollidePairsAdd(midpoint, (*(Vec3A *)&first->position), halfDelta);
+                            Vec3 pos = *(Vec3 *)&midpoint;
                             Vec3 *ppos = &pos;
                             pos.y -= 0.75f;
                             Vec3 rot;
                             Vec3 *prot = &rot;
                             rot.x = 0.0f;
-                            rot.y = s3->rotation.y;
+                            rot.y = first->rotation.y;
                             rot.z = 0.0f;
-                            s0->position = pos;
-                            s0->rotation = rot;
+                            effect->position = pos;
+                            effect->rotation = rot;
                         }
                         bool b = false;
                         Sound_PlaySeIndex((Sound *)g_Sound, 0x60, b, 0, 0x7F, 0x40);
-                        s3->flags |= 0x200;
-                        s1->flags |= 0x200;
+                        first->flags |= 0x200;
+                        second->flags |= 0x200;
                     }
                 }
             }
@@ -855,9 +855,9 @@ void FieldObj_DrawNormal(void)
     }
 }
 
-void FieldObj_LoadScript(const char *path, int i)
+void FieldObj_LoadScript(const char *path, int slot)
 {
-    Script *script = &g_FieldObjScripts[i];
+    Script *script = &g_FieldObjScripts[slot];
     if (!path) {
         if (!script->file)
             return;
@@ -884,16 +884,16 @@ int FieldObj_FindScriptEntry(int unused, const char *name, int *outSlot, int *ou
     do {
         if (((Sub80 *)script->file)) {
             int j;
-            int *p = (int *)(((char *)script->base) + ((Sub80 *)script->file)->namesOffset);
-            for (j = 0; *p; j++) {
-                if (strcmp(((char *)script->base) + *p, name) == 0) {
+            int *namePtr = (int *)(((char *)script->base) + ((Sub80 *)script->file)->namesOffset);
+            for (j = 0; *namePtr; j++) {
+                if (strcmp(((char *)script->base) + *namePtr, name) == 0) {
                     if (outSlot)
                         *outSlot = i;
                     if (outIndex)
                         *outIndex = j;
                     return 1;
                 }
-                p++;
+                namePtr++;
             }
         }
         ++i;
@@ -930,7 +930,7 @@ void FieldObj_ClearFlagsByName(const char *name, int flags)
     }
 }
 
-int FieldObj_RayCast(Pos3W *a, Pos3W *b, Pos3W *c, Pos3W *d)
+int FieldObj_RayCast(Pos3W *from, Pos3W *to, Pos3W *outHit, Pos3W *outNormal)
 {
     int i;
     for (i = 0; i < 4; i++) {
@@ -939,7 +939,8 @@ int FieldObj_RayCast(Pos3W *a, Pos3W *b, Pos3W *c, Pos3W *d)
         for (node = head->next; node != (FieldObjNode *)(((char **)g_FieldObjLists)[i] + 0x230); node = node->next) {
             FieldObj *fieldObj = node->obj;
             if (fieldObj && !(fieldObj->flags & 0x10008) && fieldObj->collisionData && fieldObj->collision &&
-                Collision_RayCast(fieldObj->collision, (Vec3WA *)a, (Vec3WA *)b, 4, (Vec4A *)c, (Vec3WA *)d, 0))
+                Collision_RayCast(
+                    fieldObj->collision, (Vec3WA *)from, (Vec3WA *)to, 4, (Vec4A *)outHit, (Vec3WA *)outNormal, 0))
                 return 1;
         }
     }
@@ -1161,13 +1162,13 @@ struct Sub168 {
 
 int FieldObj_Update(FieldObj *fieldObj)
 {
-    int res;
+    int result;
     if ((fieldObj->flags & 0x10) && !(g_GameState.flags & GAME_FIELD_ACTIVE)) {
         return 1;
     }
     g_ScriptContext.object = fieldObj;
     g_ScriptContext.actor = fieldObj->actor;
-    res = Script_Update((Script *)fieldObj, 0);
+    result = Script_Update((Script *)fieldObj, 0);
     if (fieldObj->attachActorId >= 0) {
         Actor *actor = Actor_FindById(fieldObj->attachActorId);
         if (actor) {
@@ -1175,44 +1176,44 @@ int FieldObj_Update(FieldObj *fieldObj)
             if (Actor_GetBoneMatrix(actor, fieldObj->attachBone, &mat)) {
                 struct Sub168 *sub = (Sub168 *)fieldObj->model;
                 if (sub) {
-                    struct Vec4A sc;
-                    struct Mat44A m2;
-                    struct Vec4A *psc = &sc;
-                    sc.x = 10.0f;
-                    sc.y = 10.0f;
-                    sc.z = 10.0f;
-                    sc.w = 10.0f;
-                    Vfpu_Mat4Identity(&m2);
-                    m2.m[0][0] = sc.x;
-                    m2.m[1][1] = sc.y;
-                    m2.m[2][2] = sc.z;
-                    Vfpu_Mat4Mul(&mat, &mat, &m2);
+                    struct Vec4A scaleVec;
+                    struct Mat44A scaleMat;
+                    struct Vec4A *psc = &scaleVec;
+                    scaleVec.x = 10.0f;
+                    scaleVec.y = 10.0f;
+                    scaleVec.z = 10.0f;
+                    scaleVec.w = 10.0f;
+                    Vfpu_Mat4Identity(&scaleMat);
+                    scaleMat.m[0][0] = scaleVec.x;
+                    scaleMat.m[1][1] = scaleVec.y;
+                    scaleMat.m[2][2] = scaleVec.z;
+                    Vfpu_Mat4Mul(&mat, &mat, &scaleMat);
                     sub->mat = mat;
                 }
             }
         }
     }
-    return res;
+    return result;
 }
 
 void FieldObj_UpdateFade(FieldObj *fieldObj)
 {
-    float lo, step, v;
+    float alphaFrom, step, alpha255;
     struct Model *model;
     if (fieldObj->fadeFrames <= 0 || fieldObj->fadeFrame >= fieldObj->fadeFrames)
         return;
-    lo = fieldObj->alphaFrom;
-    step = (fieldObj->alphaTo - lo) / (float)fieldObj->fadeFrames;
+    alphaFrom = fieldObj->alphaFrom;
+    step = (fieldObj->alphaTo - alphaFrom) / (float)fieldObj->fadeFrames;
     fieldObj->fadeFrame++;
-    fieldObj->alpha = lo + step * (float)fieldObj->fadeFrame;
+    fieldObj->alpha = alphaFrom + step * (float)fieldObj->fadeFrame;
     if (!((struct Model **)fieldObj->vars))
         return;
     model = *((struct Model **)fieldObj->vars);
     if (!model)
         return;
-    v = fieldObj->alpha * 255.0f;
+    alpha255 = fieldObj->alpha * 255.0f;
     model->flags |= 0x40;
-    model->alpha = (int)v;
+    model->alpha = (int)alpha255;
 }
 
 struct UpdateMoveM {
@@ -1243,14 +1244,14 @@ void FieldObj_UpdateMove(FieldObj *fieldObj)
 {
     if (fieldObj->moveDuration) {
         if (fieldObj->moveTime != fieldObj->moveDuration) {
-            struct Vec3WA v;
-            v.x = fieldObj->moveFrom.x +
-                  (fieldObj->moveTo.x - fieldObj->moveFrom.x) / fieldObj->moveDuration * fieldObj->moveTime;
-            v.y = fieldObj->moveFrom.y +
-                  (fieldObj->moveTo.y - fieldObj->moveFrom.y) / fieldObj->moveDuration * fieldObj->moveTime;
-            v.z = fieldObj->moveFrom.z +
-                  (fieldObj->moveTo.z - fieldObj->moveFrom.z) / fieldObj->moveDuration * fieldObj->moveTime;
-            fieldObj->position = v;
+            struct Vec3WA pos;
+            pos.x = fieldObj->moveFrom.x +
+                    (fieldObj->moveTo.x - fieldObj->moveFrom.x) / fieldObj->moveDuration * fieldObj->moveTime;
+            pos.y = fieldObj->moveFrom.y +
+                    (fieldObj->moveTo.y - fieldObj->moveFrom.y) / fieldObj->moveDuration * fieldObj->moveTime;
+            pos.z = fieldObj->moveFrom.z +
+                    (fieldObj->moveTo.z - fieldObj->moveFrom.z) / fieldObj->moveDuration * fieldObj->moveTime;
+            fieldObj->position = pos;
             if (((struct R1 *)fieldObj->vars) && ((struct R1 *)fieldObj->vars)->m) {
                 struct Vec3WA *position = &fieldObj->position;
                 SetPos(((struct R1 *)fieldObj->vars)->m, position);
@@ -1261,12 +1262,12 @@ void FieldObj_UpdateMove(FieldObj *fieldObj)
     }
 }
 
-void FieldObj_StartMove(FieldObj *fieldObj, Vec3W *v, int x)
+void FieldObj_StartMove(FieldObj *fieldObj, Vec3W *target, int duration)
 {
     (*(Vec3W *)&fieldObj->moveFrom) = (*(Vec3W *)&fieldObj->position);
-    (*(Vec3W *)&fieldObj->moveTo) = *v;
+    (*(Vec3W *)&fieldObj->moveTo) = *target;
     fieldObj->moveTime = 0;
-    fieldObj->moveDuration = x;
+    fieldObj->moveDuration = duration;
 }
 
 struct FU {
@@ -1279,43 +1280,43 @@ struct FT {
     struct FU *u;
 };
 
-void FieldObj_SetModelColor(FieldObj *fieldObj, int v)
+void FieldObj_SetModelColor(FieldObj *fieldObj, int color)
 {
     struct FT *t = ((struct FT *)fieldObj->vars);
     if (t) {
         struct FU *u = t->u;
         if (u) {
-            u->v = v;
+            u->v = color;
             u->f |= 0x80;
         }
     }
 }
 
-void FieldObj_StartDarken(FieldObj *fieldObj, int a)
+void FieldObj_StartDarken(FieldObj *fieldObj, int duration)
 {
     if (((struct Model **)fieldObj->vars) && *((struct Model **)fieldObj->vars)) {
         struct Model *model = *((struct Model **)fieldObj->vars);
-        if (!a) {
+        if (!duration) {
             FieldObj_SetModelColor(fieldObj, D_08A29648);
             return;
         }
         fieldObj->colorTime = 0;
-        fieldObj->colorDuration = a;
+        fieldObj->colorDuration = duration;
         fieldObj->colorFrom = model->color;
         fieldObj->colorTo = D_08A29648;
     }
 }
 
-void FieldObj_StartRestoreColor(FieldObj *fieldObj, int a)
+void FieldObj_StartRestoreColor(FieldObj *fieldObj, int duration)
 {
     if (((struct Model **)fieldObj->vars) && *((struct Model **)fieldObj->vars)) {
         struct Model *model = *((struct Model **)fieldObj->vars);
-        if (!a) {
+        if (!duration) {
             FieldObj_SetModelColor(fieldObj, fieldObj->originalColor);
             return;
         }
         fieldObj->colorTime = 0;
-        fieldObj->colorDuration = a;
+        fieldObj->colorDuration = duration;
         fieldObj->colorFrom = model->color;
         fieldObj->colorTo = fieldObj->originalColor;
     }
@@ -1328,20 +1329,20 @@ typedef struct S {
 
 int FieldObj_IsTouching(FieldObj *fieldObj, FieldObj *fieldObj2)
 {
-    S *s = ((S *)fieldObj->shape);
-    S *t;
-    if (s == 0)
+    S *shape1 = ((S *)fieldObj->shape);
+    S *shape2;
+    if (shape1 == 0)
         return 0;
-    t = ((S *)fieldObj2->shape);
-    if (t == 0)
+    shape2 = ((S *)fieldObj2->shape);
+    if (shape2 == 0)
         return 0;
-    switch (s->type) {
+    switch (shape1->type) {
     case 0:
     case 1:
         break;
     case 2:
         if (Sphere_Overlaps((const Vec3Copy *)((float *)&fieldObj->position),
-                (const Vec3Copy *)((float *)&fieldObj2->position), s->r, t->r))
+                (const Vec3Copy *)((float *)&fieldObj2->position), shape1->r, shape2->r))
             return 1;
         break;
     case 3:
@@ -1352,48 +1353,48 @@ int FieldObj_IsTouching(FieldObj *fieldObj, FieldObj *fieldObj2)
 
 void FieldObj_Draw(FieldObj *fieldObj)
 {
-    int temp_a0;
-    int temp_a0_2;
-    int var_s1;
-    int var_s2;
+    int drawCode;
+    int subDrawCode;
+    int offset;
+    int index;
 
     (*(void **)((char *)(&g_ScriptContext) + 0x18)) = fieldObj;
     (*(int *)((char *)(&g_ScriptContext) + 0xC)) = (int)(*(int *)((char *)fieldObj + 0x1B8));
-    temp_a0 = (*(int *)((char *)fieldObj + 0x10));
-    if (temp_a0 != 0) {
-        Script_RunAt((Script *)fieldObj, (int *)temp_a0);
+    drawCode = (*(int *)((char *)fieldObj + 0x10));
+    if (drawCode != 0) {
+        Script_RunAt((Script *)fieldObj, (int *)drawCode);
     }
-    var_s2 = 0;
-    var_s1 = 0;
-    if (var_s2 < (*(int *)((char *)fieldObj + 0x78))) {
+    index = 0;
+    offset = 0;
+    if (index < (*(int *)((char *)fieldObj + 0x78))) {
         do {
-            temp_a0_2 = (*(int *)((char *)(((*(int *)((char *)fieldObj + 0x7C)) + var_s1)) + 0x10));
-            if (temp_a0_2 != 0) {
-                Script_RunAt((Script *)fieldObj, (int *)temp_a0_2);
+            subDrawCode = (*(int *)((char *)(((*(int *)((char *)fieldObj + 0x7C)) + offset)) + 0x10));
+            if (subDrawCode != 0) {
+                Script_RunAt((Script *)fieldObj, (int *)subDrawCode);
             }
-            var_s2 += 1;
-            var_s1 += 0xE0;
-        } while (var_s2 < (*(int *)((char *)fieldObj + 0x78)));
+            index += 1;
+            offset += 0xE0;
+        } while (index < (*(int *)((char *)fieldObj + 0x78)));
     }
 }
 
 void FieldObj_SetTakenFlag(FieldObj *fieldObj)
 {
-    int new_var;
-    new_var = -1;
-    if (fieldObj->id == new_var) {
+    int value;
+    value = -1;
+    if (fieldObj->id == value) {
         return;
     }
-    Flag_SetObjTaken(fieldObj->id, new_var);
+    Flag_SetObjTaken(fieldObj->id, value);
 }
 
 void FieldObj_IsBarrier(FieldObj *fieldObj)
 {
     if (!(fieldObj->name[0] == 0)) {
-        int r0 = (int)strstr((const char *)(&D_089BDAD0), ((char *)fieldObj + 288));
-        if (!(r0 != 0)) {
-            int r1 = (int)strstr((const char *)(&D_089BDB98), ((char *)fieldObj + 288));
-            if (!(r1 != 0)) {
+        int match1 = (int)strstr((const char *)(&D_089BDAD0), ((char *)fieldObj + 288));
+        if (!(match1 != 0)) {
+            int match2 = (int)strstr((const char *)(&D_089BDB98), ((char *)fieldObj + 288));
+            if (!(match2 != 0)) {
                 fieldObj->drawFlags = (fieldObj->drawFlags | 0x4);
             }
         }
@@ -1442,7 +1443,7 @@ void FieldObj_CollideActor(Actor *actor)
                 continue;
             if (!fieldObj->collision)
                 continue;
-            Vec3A from, to, n;
+            Vec3A from, to, normal;
             Vec4A hit;
             int count;
             float yaw = sceVfpuScalarAtan2(actor->forward.x, actor->forward.z);
@@ -1459,9 +1460,10 @@ void FieldObj_CollideActor(Actor *actor)
                 to = (*(Vec3A *)&actor->prevPosition);
                 from.y += 0.5f;
                 to.y += 0.5f;
-                if (Collision_RayCast(fieldObj->collision, (Vec3WA *)&from, (Vec3WA *)&to, 2, &hit, (Vec3WA *)&n, 0)) {
-                    actor->pos.x = hit.x + n.x * actor->settings->width;
-                    actor->pos.z = hit.z + n.z * actor->settings->width;
+                if (Collision_RayCast(
+                        fieldObj->collision, (Vec3WA *)&from, (Vec3WA *)&to, 2, &hit, (Vec3WA *)&normal, 0)) {
+                    actor->pos.x = hit.x + normal.x * actor->settings->width;
+                    actor->pos.z = hit.z + normal.z * actor->settings->width;
                     from.x = actor->pos.x;
                     from.y = actor->pos.y + 100.0f;
                     from.z = actor->pos.z;
@@ -1479,11 +1481,11 @@ void FieldObj_CollideActor(Actor *actor)
             for (int i = 0; i < 2; i++) {
                 count = 0;
                 hit.w = -99999.9f;
-                if (Collision_SphereCast(fieldObj->collision, (Vec3WA *)&from, 2, 1, &hit, (Vec3WA *)&n, (int)&count,
-                        actor->settings->width)) {
-                    n *= hit.w;
-                    from.x += n.x;
-                    from.z += n.z;
+                if (Collision_SphereCast(fieldObj->collision, (Vec3WA *)&from, 2, 1, &hit, (Vec3WA *)&normal,
+                        (int)&count, actor->settings->width)) {
+                    normal *= hit.w;
+                    from.x += normal.x;
+                    from.z += normal.z;
                     moved = 1;
                     actor->stateFlags |= 0x100;
                 }
@@ -1491,16 +1493,16 @@ void FieldObj_CollideActor(Actor *actor)
                     break;
             }
             if (moved) {
-                Vec4A q;
-                q.x = from.x;
-                q.y = actor->pos.y;
-                q.z = from.z;
-                q.w = 1.0f;
-                Mat m;
-                Vfpu_Mat4Identity(&m);
-                sceVfpuMatrix4RotY(&m, &m, yaw);
-                Vfpu_Mat4Translate(&m, &m, &q);
-                memcpy(((Mat *)&actor->right), &m, 0x40);
+                Vec4A pos;
+                pos.x = from.x;
+                pos.y = actor->pos.y;
+                pos.z = from.z;
+                pos.w = 1.0f;
+                Mat matrix;
+                Vfpu_Mat4Identity(&matrix);
+                sceVfpuMatrix4RotY(&matrix, &matrix, yaw);
+                Vfpu_Mat4Translate(&matrix, &matrix, &pos);
+                memcpy(((Mat *)&actor->right), &matrix, 0x40);
                 actor->position.x = actor->pos.x;
                 actor->position.y = actor->pos.y;
                 actor->position.z = actor->pos.z;
@@ -1516,22 +1518,22 @@ void FieldObj_UpdateSinking(FieldObj *fieldObj)
     int ids[3] = {5, 6, 7};
     int one[1] = {9};
     Vec3 a, b;
-    int id, n;
-    int *p;
+    int effectId, boneCount;
+    int *boneIds;
     if (mdl && !Field_HasFlag(0x100)) {
         Vfpu_Mat4Identity(&m);
         switch (fieldObj->kind) {
         case 0x17:
-            id = 0x222600B;
+            effectId = 0x222600B;
             Model_GetBoneWorldMatrix((Model *)mdl, (void *)4, &m);
-            p = ids;
-            n = 3;
+            boneIds = ids;
+            boneCount = 3;
             break;
         case 0x18:
-            id = 0x222600C;
+            effectId = 0x222600C;
             Model_GetBoneWorldMatrix((Model *)mdl, (void *)9, &m);
-            p = one;
-            n = 1;
+            boneIds = one;
+            boneCount = 1;
             break;
         default:
             return;
@@ -1541,10 +1543,10 @@ void FieldObj_UpdateSinking(FieldObj *fieldObj)
             if (m.m[3][1] - fieldObj->position.y > 0.0f) {
                 fieldObj->state = 1;
                 if (fieldObj->kind == 0x18) {
-                    for (int i = 0; i < n; i++) {
-                        Effect *effect = EffectSystem_Create(id, 1);
+                    for (int i = 0; i < boneCount; i++) {
+                        Effect *effect = EffectSystem_Create(effectId, 1);
                         if (effect) {
-                            Model_GetBoneWorldMatrix((Model *)mdl, (void *)p[i], &m);
+                            Model_GetBoneWorldMatrix((Model *)mdl, (void *)boneIds[i], &m);
                             a.x = m.m[3][0];
                             a.y = fieldObj->position.y;
                             a.z = m.m[3][2];
@@ -1557,10 +1559,10 @@ void FieldObj_UpdateSinking(FieldObj *fieldObj)
         case 1:
             if (m.m[3][1] - fieldObj->position.y < 0.0f) {
                 fieldObj->state = 0;
-                for (int i = 0; i < n; i++) {
-                    Effect *effect = EffectSystem_Create(id, 1);
+                for (int i = 0; i < boneCount; i++) {
+                    Effect *effect = EffectSystem_Create(effectId, 1);
                     if (effect) {
-                        Model_GetBoneWorldMatrix((Model *)mdl, (void *)p[i], &m);
+                        Model_GetBoneWorldMatrix((Model *)mdl, (void *)boneIds[i], &m);
                         b.x = m.m[3][0];
                         b.y = fieldObj->position.y;
                         b.z = m.m[3][2];
@@ -1643,7 +1645,7 @@ FieldObj *FieldObj_New(FieldObjList *list, int scriptId, int kind, const Vec3WA 
 
 void FieldObj_HitActor(FieldObj *fieldObj, Actor *actor)
 {
-    int st = 0, fl = 0;
+    int reactions = 0, stateFlags = 0;
     if (((int)actor->flags) & 0x10000)
         return;
     if (Actor_HasHitId(actor, fieldObj->serial))
@@ -1661,12 +1663,12 @@ void FieldObj_HitActor(FieldObj *fieldObj, Actor *actor)
             return;
     }
     if (fieldObj->effectKind != -1) {
-        int d = Actor_ApplyHpMpEffect(actor, fieldObj->effectKind, fieldObj->effectAmount, fieldObj->effectParam);
-        DungeonDamage_Show(&actor->position, d, -1, 0, 0);
+        int damage = Actor_ApplyHpMpEffect(actor, fieldObj->effectKind, fieldObj->effectAmount, fieldObj->effectParam);
+        DungeonDamage_Show(&actor->position, damage, -1, 0, 0);
         if ((((int)actor->flags) & 0x4000) && actor->partner) {
-            d = Actor_ApplyHpMpEffect(
+            damage = Actor_ApplyHpMpEffect(
                 actor->partner, fieldObj->effectKind, fieldObj->effectAmount, fieldObj->effectParam);
-            DungeonDamage_Show(&actor->partner->position, d, -1, 0, 0);
+            DungeonDamage_Show(&actor->partner->position, damage, -1, 0, 0);
         }
     }
     switch (fieldObj->effectKind) {
@@ -1684,32 +1686,32 @@ void FieldObj_HitActor(FieldObj *fieldObj, Actor *actor)
                     }
                 }
                 FieldTrap_ShowBlast(actor);
-                st = 9;
-                fl = 0x20;
+                reactions = 9;
+                stateFlags = 0x20;
             } else {
                 Actor_SwapWithPartner(((char *)&fieldObj->position), ((char *)&fieldObj->actor->position), actor);
                 FieldTrap_ShowHit(actor);
-                fl = 0x8000;
+                stateFlags = 0x8000;
             }
             ActorMgr_RequestHidden(0, 0xF, 0);
         }
         break;
     case 0x1D:
-        st = 1;
-        fl = 0x20;
+        reactions = 1;
+        stateFlags = 0x20;
         switch (fieldObj->hitKind) {
         case 0:
-            st = 0x11;
+            reactions = 0x11;
             break;
         case 1:
-            st = 0x21;
+            reactions = 0x21;
             break;
         }
         actor->autoBattleTimer -= 2;
         break;
     }
-    if (fl) {
-        if (!(fl & 0x8000)) {
+    if (stateFlags) {
+        if (!(stateFlags & 0x8000)) {
             if (((int)actor->flags) & 0x14000) {
                 actor->blinkTime = 0x96;
                 if ((((int)actor->flags) & 0x4000) && actor->partner)
@@ -1727,9 +1729,9 @@ void FieldObj_HitActor(FieldObj *fieldObj, Actor *actor)
         if (fieldObj->flags & 0x400000) {
             GameCamera_StartShakeEx((GameCamera *)((int)g_Camera), 4, 0x1E, 0.0f, 1.25f, 0.75f, 0.75f, 100.0f, 100.0f);
         } else if (actor->kind) {
-            Actor *p = Actor_FindByKind(0);
-            if (p) {
-                if (Chara_GetLevel(p) - Chara_GetLevel(actor) >= 5) {
+            Actor *player = Actor_FindByKind(0);
+            if (player) {
+                if (Chara_GetLevel(player) - Chara_GetLevel(actor) >= 5) {
                     if (!(*((int *)actor->settings) & 0x8000)) {
                         actor->flags |= 0x80;
                         Actor_SetAction(actor, 17, 0);
@@ -1737,7 +1739,7 @@ void FieldObj_HitActor(FieldObj *fieldObj, Actor *actor)
                     goto end;
                 } else if (fieldObj->actor && !fieldObj->actor->group && (FieldStatus_GetFlags() & 0x80)) {
                     actor->safeTime = 0xE1;
-                    st |= 0x40;
+                    reactions |= 0x40;
                     FieldTrap_SpawnStan(actor);
                 } else {
                     actor->safeTime = 0x96;
@@ -1750,11 +1752,11 @@ void FieldObj_HitActor(FieldObj *fieldObj, Actor *actor)
             }
         }
     end:
-        actor->stateFlags |= fl;
-        actor->reactions = st;
+        actor->stateFlags |= stateFlags;
+        actor->reactions = reactions;
         if ((((int)actor->flags) & 0x4000) && actor->partner) {
-            actor->partner->stateFlags |= fl;
-            actor->partner->reactions = st;
+            actor->partner->stateFlags |= stateFlags;
+            actor->partner->reactions = reactions;
         }
         if ((((int)actor->flags) & 0x4000) && actor->partner && Chara_GetHp(actor->partner) <= 0)
             Chara_SetHp(actor->partner, 1);

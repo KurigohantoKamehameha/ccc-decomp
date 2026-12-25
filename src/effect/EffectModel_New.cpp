@@ -39,18 +39,18 @@ inline void *operator new(unsigned int, void *p)
 inline Model *NewModel()
 {
     Model *model = 0;
-    void *p = Heap_NewOrFail(Heap_Get(3), sizeof(Model), 0x23, 0x10, D_08A1F760, 0x9D);
-    if (p)
-        model = new (p) Model;
+    void *mem = Heap_NewOrFail(Heap_Get(3), sizeof(Model), 0x23, 0x10, D_08A1F760, 0x9D);
+    if (mem)
+        model = new (mem) Model;
     return model;
 }
 
 inline Model *NewTaggedModel()
 {
     Model *model = 0;
-    void *p = Heap_NewTaggedOrFail(Heap_Get(3), sizeof(Model), 0x23, 0x10, D_08A1F760, 0x9E);
-    if (p)
-        model = new (p) Model;
+    void *mem = Heap_NewTaggedOrFail(Heap_Get(3), sizeof(Model), 0x23, 0x10, D_08A1F760, 0x9E);
+    if (mem)
+        model = new (mem) Model;
     return model;
 }
 

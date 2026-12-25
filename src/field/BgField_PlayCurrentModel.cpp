@@ -4,14 +4,14 @@ void BgField_PlayModel(void *, int, int);
 
 extern "C" int BgField_Get(void);
 
-void BgField_PlayCurrentModel(int arg0, int arg1)
+void BgField_PlayCurrentModel(int index, int on)
 {
-    int new_var;
-    int temp_v0;
-    new_var = arg1 & 0xFF;
-    temp_v0 = BgField_Get();
-    if (temp_v0 != 0) {
-        BgField_PlayModel((void *)temp_v0, arg0, new_var);
+    int flag;
+    int bgField;
+    flag = on & 0xFF;
+    bgField = BgField_Get();
+    if (bgField != 0) {
+        BgField_PlayModel((void *)bgField, index, flag);
     }
 }
 }

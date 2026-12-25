@@ -28,24 +28,24 @@ int ColorAnim_GetColor(Mat *, V4 *);
 
 void Particle_PrepareDraw(Particle *particle)
 {
-    Sub *s = 0;
-    s = (Sub *)ParticlePool_GetMatrix(((Obj *)particle)->node);
-    LayoutColor c;
+    Sub *matrix = 0;
+    matrix = (Sub *)ParticlePool_GetMatrix(((Obj *)particle)->node);
+    LayoutColor color;
     signed char x, y, z;
-    c.word = ColorAnim_GetColor((Mat *)((Obj *)particle)->colorAnim, (V4 *)g_EffectRenderContext.color);
-    signed char *d = 0;
-    d = (signed char *)&s->color;
-    x = c.rgba[0];
-    y = c.rgba[1];
-    z = c.rgba[2];
-    d[0] = x;
-    d[1] = y;
-    d[2] = z;
-    x = c.rgba[3];
-    d[3] = x;
-    ((Obj *)particle)->visible = s->color.a != 0;
+    color.word = ColorAnim_GetColor((Mat *)((Obj *)particle)->colorAnim, (V4 *)g_EffectRenderContext.color);
+    signed char *dst = 0;
+    dst = (signed char *)&matrix->color;
+    x = color.rgba[0];
+    y = color.rgba[1];
+    z = color.rgba[2];
+    dst[0] = x;
+    dst[1] = y;
+    dst[2] = z;
+    x = color.rgba[3];
+    dst[3] = x;
+    ((Obj *)particle)->visible = matrix->color.a != 0;
     if (g_EffectRenderContext.forceVisible || ((Obj *)particle)->visible)
-        s->radius = Particle_BuildMatrix((Particle *)((Obj *)particle), (Mat44A *)s, 0);
+        matrix->radius = Particle_BuildMatrix((Particle *)((Obj *)particle), (Mat44A *)matrix, 0);
     if (g_EffectRenderContext.mode == 2 && ((Obj *)particle)->model) {
         if (!((Obj *)particle)->hidden)
             EffectModel_SetVisible((EffectModel *)(((Obj *)particle)->model), ((Obj *)particle)->visible);

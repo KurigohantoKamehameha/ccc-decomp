@@ -19,11 +19,11 @@
 #include "game/treasure_globals.h"
 #include "game/var_funcs.h"
 
-void Treasure_SetTextVars(int p0, int p1, int p2)
+void Treasure_SetTextVars(int itemKind, int itemId, int amount)
 {
-    Text_SetNumberVar(0, p0);
-    Text_SetNumberVar(0x1, p1);
-    Text_SetNumberVar(0x2, p2);
+    Text_SetNumberVar(0, itemKind);
+    Text_SetNumberVar(0x1, itemId);
+    Text_SetNumberVar(0x2, amount);
 }
 
 void Treasure_Init(void)
@@ -40,11 +40,11 @@ void Treasure_Release(void)
     g_TreasureTable = 0;
 }
 
-int Treasure_Load(int p0)
+int Treasure_Load(int path)
 {
-    int r0 = (int)File_Load((const char *)p0, 0, 0, -1, 0, 0);
-    g_TreasureTable = (TreasureEntry *)r0;
-    return r0;
+    int table = (int)File_Load((const char *)path, 0, 0, -1, 0, 0);
+    g_TreasureTable = (TreasureEntry *)table;
+    return table;
 }
 
 TreasureEntry *Treasure_GetTable(void)
@@ -52,23 +52,23 @@ TreasureEntry *Treasure_GetTable(void)
     return g_TreasureTable;
 }
 
-int Treasure_GetMessageKind(int a, int b, int c)
+int Treasure_GetMessageKind(int itemKind, int itemId, int isFull)
 {
-    switch (Item_GetIconKind(a, b)) {
+    switch (Item_GetIconKind(itemKind, itemId)) {
     case 1:
-        if (c) {
+        if (isFull) {
             return 3;
         }
         return 1;
     case 2:
-        if (c) {
+        if (isFull) {
             return 6;
         }
         return 5;
     case 3:
         return 7;
     case 4:
-        if (c) {
+        if (isFull) {
             return 9;
         }
         return 8;
@@ -85,36 +85,36 @@ struct S2 {
     int id;
 };
 
-int Treasure_OpenByGroup(Script *script, int p1)
+int Treasure_OpenByGroup(Script *script, int groupId)
 {
-    AreaShape *r0 = AreaShape_FindByGroup(p1);
-    if (r0 == 0) {
+    AreaShape *areaShape = AreaShape_FindByGroup(groupId);
+    if (areaShape == 0) {
         return 0;
     }
-    int r1 = Treasure_Open((int)script, (((((S2 *)r0->shape)->id & 0xFFFF) << 16) >> 16));
-    return r1;
+    int result = Treasure_Open((int)script, (((((S2 *)areaShape->shape)->id & 0xFFFF) << 16) >> 16));
+    return result;
 }
 
-unsigned int Treasure_GiveItem(unsigned int param_1, unsigned int param_2, unsigned int param_3)
+unsigned int Treasure_GiveItem(unsigned int itemKind, unsigned int itemId, unsigned int amount)
 {
     int zv_ = 0;
-    int iVar1;
-    unsigned int uVar2;
+    int addResult;
+    unsigned int msgKind;
 
-    if ((param_1 & param_2) == 0xffffffff) {
-        Money_Add(param_3);
-        uVar2 = 2;
+    if ((itemKind & itemId) == 0xffffffff) {
+        Money_Add(amount);
+        msgKind = 2;
     } else {
-        iVar1 = Inventory_Add(param_1, param_2, param_3);
-        if (iVar1 == 2) {
-            uVar2 = Treasure_GetMessageKind(param_1, param_2, 1);
+        addResult = Inventory_Add(itemKind, itemId, amount);
+        if (addResult == 2) {
+            msgKind = Treasure_GetMessageKind(itemKind, itemId, 1);
         } else {
-            uVar2 = Treasure_GetMessageKind(param_1, param_2, 0);
+            msgKind = Treasure_GetMessageKind(itemKind, itemId, 0);
         }
     }
-    Treasure_SetTextVars(param_1, param_2, param_3);
+    Treasure_SetTextVars(itemKind, itemId, amount);
     Sound_PlaySeIndex((Sound *)g_Sound, 0x17, zv_, 0, 0x7f, 0x40);
-    return uVar2;
+    return msgKind;
 }
 
 struct TreasureEntry {
@@ -131,68 +131,68 @@ inline void PlaySe(int id, bool flag = false)
     Sound_PlaySeIndex((Sound *)g_Sound, id, flag, 0, 0x7F, 0x40);
 }
 
-int Treasure_Open(int unused, int a1)
+int Treasure_Open(int unused, int shapeId)
 {
-    EquipParam *eq = 0;
-    TreasureEntry *tbl = g_TreasureTable;
-    AreaShape *obj = (AreaShape *)AreaShape_FindById(a1);
-    if (!tbl)
+    EquipParam *equip = 0;
+    TreasureEntry *table = g_TreasureTable;
+    AreaShape *areaShape = (AreaShape *)AreaShape_FindById(shapeId);
+    if (!table)
         return 0;
-    int idx = obj->shape->id >> 16;
-    if (idx == -1)
+    int index = areaShape->shape->id >> 16;
+    if (index == -1)
         return 0;
-    TreasureEntry *treasure = &tbl[idx];
+    TreasureEntry *treasure = &table[index];
     if (!treasure->valid)
         return 0;
-    int res;
+    int result;
     if (treasure->itemKind == -1 && treasure->itemId == -1) {
         Money_Add(treasure->amount);
-        res = 2;
+        result = 2;
     } else {
-        int r = Inventory_Add(treasure->itemKind, treasure->itemId, treasure->amount);
-        if (r == 2)
-            res = Treasure_GetMessageKind(treasure->itemKind, treasure->itemId, 1);
+        int addResult = Inventory_Add(treasure->itemKind, treasure->itemId, treasure->amount);
+        if (addResult == 2)
+            result = Treasure_GetMessageKind(treasure->itemKind, treasure->itemId, 1);
         else
-            res = Treasure_GetMessageKind(treasure->itemKind, treasure->itemId, 0);
+            result = Treasure_GetMessageKind(treasure->itemKind, treasure->itemId, 0);
     }
-    FieldObj *fo = obj->fieldObj;
-    if (FieldObj_IsRareTreasure(fo)) {
+    FieldObj *fieldObj = areaShape->fieldObj;
+    if (FieldObj_IsRareTreasure(fieldObj)) {
         Flag_SetRareTreasure(treasure->flagId);
         Var_AddClamp(VAR_RARE_TREASURES, 1, 0, 9999999);
     } else {
         Flag_SetTreasure(treasure->flagId);
     }
     Treasure_SetTextVars(treasure->itemKind, treasure->itemId, treasure->amount);
-    obj->fieldObj->flags |= 0x40020;
-    AreaShape_Delete(obj);
-    Actor *act = Actor_FindByKind(0);
-    eq = Equip_Find(treasure->itemKind, treasure->itemId);
+    areaShape->fieldObj->flags |= 0x40020;
+    AreaShape_Delete(areaShape);
+    Actor *player = Actor_FindByKind(0);
+    equip = Equip_Find(treasure->itemKind, treasure->itemId);
     if (!treasure->silent) {
-        ItemParam *it = Item_Find(treasure->itemKind, treasure->itemId);
-        int val = 0;
+        ItemParam *item = Item_Find(treasure->itemKind, treasure->itemId);
+        int value = 0;
         if (((treasure->itemKind << 16) | treasure->itemId) == 0xC0005)
-            res = 10;
-        if (res != 2) {
-            if (it)
-                val = it->price;
-            else if (eq)
-                val = eq->price;
+            result = 10;
+        if (result != 2) {
+            if (item)
+                value = item->price;
+            else if (equip)
+                value = equip->price;
         } else {
-            val = treasure->amount;
+            value = treasure->amount;
         }
-        if (FieldObj_IsRareTreasure(fo) && eq)
-            act->aiEvents |= 0x200000;
-        else if (FieldObj_IsRareTreasure(fo))
-            act->aiEvents |= 0x1000;
-        else if (val < 100)
-            act->aiEvents |= 0x100000;
+        if (FieldObj_IsRareTreasure(fieldObj) && equip)
+            player->aiEvents |= 0x200000;
+        else if (FieldObj_IsRareTreasure(fieldObj))
+            player->aiEvents |= 0x1000;
+        else if (value < 100)
+            player->aiEvents |= 0x100000;
         else if (((treasure->itemKind << 16) | treasure->itemId) == 0xC0005)
-            act->aiEvents |= 0x2000000;
+            player->aiEvents |= 0x2000000;
         else
-            act->aiEvents |= 8;
-        act->treasureCount++;
+            player->aiEvents |= 8;
+        player->treasureCount++;
     }
     PlaySe(0x40);
     Var_AddClamp(VAR_TREASURES_OPENED, 1, 0, 9999999);
-    return res;
+    return result;
 }

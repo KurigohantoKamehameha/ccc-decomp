@@ -2,7 +2,7 @@
 
 extern "C" int Vfpu_Vec3Scale(int, int, int);
 
-void Particle_GetForceWorld(int p0, Vec3 *p1, float arg2)
+void Particle_GetForceWorld(int particle, Vec3 *out, float scale)
 {
-    Vfpu_Vec3Scale((int)p1, (p0 + 376), (p0 + 376));
+    Vfpu_Vec3Scale((int)out, (particle + 376), (particle + 376));
 }

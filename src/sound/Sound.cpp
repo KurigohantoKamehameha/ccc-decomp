@@ -28,9 +28,9 @@ extern char D_08A1BF94[1];
 extern char D_08A1BF9C[1];
 }
 
-int Sound_GetAt3State(int a)
+int Sound_GetAt3State(int channel)
 {
-    return At3_GetState(a);
+    return At3_GetState(channel);
 }
 
 int Sound_PlayAt3(Atrac *atrac)
@@ -57,44 +57,44 @@ int Sound_PlayAt3(Atrac *atrac)
     return g_At3Threads[atrac->channel];
 }
 
-int Sound_GetStopTimeAt3(int i)
+int Sound_GetStopTimeAt3(int channel)
 {
-    int r = 0;
-    if (At3_IsValidChannel(i))
-        r = g_At3Positions[i];
-    return r;
+    int time = 0;
+    if (At3_IsValidChannel(channel))
+        time = g_At3Positions[channel];
+    return time;
 }
 
-void Sound_StopAt3(int i)
+void Sound_StopAt3(int channel)
 {
-    if (At3_IsPlaying(i)) {
-        g_At3Stopping[i] = 1;
-        g_At3States[i] = 0;
+    if (At3_IsPlaying(channel)) {
+        g_At3Stopping[channel] = 1;
+        g_At3States[channel] = 0;
     }
 }
 
 #define CH(o) ((SeVoices *)(((char *)g_SeVoices) + (o)))
 
-void Sound_StopNote(int id, int n)
+void Sound_StopNote(int id, int fadeFrames)
 {
-    int i = SeVoice_Find(id);
+    int index = SeVoice_Find(id);
     SeVoices *seVoices;
-    if (i == -1)
+    if (index == -1)
         return;
-    i *= 0x2C;
-    seVoices = CH(i);
-    if (n > 0) {
+    index *= 0x2C;
+    seVoices = CH(index);
+    if (fadeFrames > 0) {
         seVoices->voices[0].targetVolume = 0;
         seVoices->voices[0].startVolume = seVoices->voices[0].volume;
-        seVoices->voices[0].fade = n | (n > 0 ? 0x40000 : 0x80000);
+        seVoices->voices[0].fade = fadeFrames | (fadeFrames > 0 ? 0x40000 : 0x80000);
         seVoices->voices[0].current = 0.0f;
-        seVoices->voices[0].step = n > 0 ? 1.0f / n : 0.0f;
+        seVoices->voices[0].step = fadeFrames > 0 ? 1.0f / fadeFrames : 0.0f;
     } else {
-        int r = sceSsNoteOff(0, seVoices->voices[0].tone, id);
-        if (r == 0)
-            r = func_0899B6F8(CH(i)->voices[0].handle);
-        if (r)
-            CH(i)->voices[0].used = 0;
+        int result = sceSsNoteOff(0, seVoices->voices[0].tone, id);
+        if (result == 0)
+            result = func_0899B6F8(CH(index)->voices[0].handle);
+        if (result)
+            CH(index)->voices[0].used = 0;
     }
 }
 
@@ -108,15 +108,15 @@ int Sound_StartThread(void)
 {
     int created;
     int id;
-    struct Th *t;
+    struct Th *thread;
     g_SeVoiceThreadRunning = 1;
     created = sceKernelCreateThread(D_089BE8AC, (int (*)(unsigned int, void *))SeVoice_ThreadMain, 0x11, 0x1000, 0, 0);
-    t = (Th *)g_SeVoices;
-    t->id = created;
-    if (t->id < 0) {
+    thread = (Th *)g_SeVoices;
+    thread->id = created;
+    if (thread->id < 0) {
         return -1;
     }
-    id = t->id;
+    id = thread->id;
     if (sceKernelStartThread(id, 0, 0)) {
         return -1;
     }
@@ -206,46 +206,46 @@ int Sound_LoadBank(Sound *sound, int id)
     if (id < 0 || id >= 0xF1)
         return 0;
     R<char> name(g_SoundBankFiles[id]);
-    int r = 0;
+    int result = 0;
     if (sound->banks[id] != -1)
         return 0;
     sound->banks[id] = Sound_LoadPbd(sound, name.p);
     if (sound->banks[id] != -1)
-        r = 1;
-    return r;
+        result = 1;
+    return result;
 }
 
-int Sound_FreeBank(Sound *sound, int i)
+int Sound_FreeBank(Sound *sound, int id)
 {
-    if (i < 0 || i >= 0xF1)
+    if (id < 0 || id >= 0xF1)
         return 0;
-    if (sound->banks[i] == -1)
+    if (sound->banks[id] == -1)
         return 1;
-    Sound_StopBank(sound, i);
-    int r = Sound_UnloadBank(sound, sound->banks[i]);
-    if (r)
-        sound->banks[i] = -1;
-    return r;
+    Sound_StopBank(sound, id);
+    int result = Sound_UnloadBank(sound, sound->banks[id]);
+    if (result)
+        sound->banks[id] = -1;
+    return result;
 }
 
-int Sound_PlaySeIndex(Sound *sound, int id, unsigned char c, int d, int e, int f)
+int Sound_PlaySeIndex(Sound *sound, int id, unsigned char single, int fade, int volume, int pan)
 {
     if (id >= 0 && id < 0x351) {
         SoundEffect se = g_SeTable[id];
         if (sound->banks[se.bank] != -1)
-            return Sound_PlaySe(sound, se.bank, se.cue, se.priority, c, d, e, f);
+            return Sound_PlaySe(sound, se.bank, se.cue, se.priority, single, fade, volume, pan);
     }
     return 0;
 }
 
-void Sound_QueueSe(Sound *sound, int a, int b, unsigned char c, int d, int e, int f)
+void Sound_QueueSe(Sound *sound, int seId, int delay, unsigned char single, int fade, int volume, int pan)
 {
-    sound->queuedSe = a;
-    sound->queueDelay = b;
-    sound->queuedSingle = c;
-    sound->queuedFade = d;
-    sound->queuedVolume = e;
-    sound->queuedPan = f;
+    sound->queuedSe = seId;
+    sound->queueDelay = delay;
+    sound->queuedSingle = single;
+    sound->queuedFade = fade;
+    sound->queuedVolume = volume;
+    sound->queuedPan = pan;
 }
 
 template <class T> inline T Clamp(const T &v, const T &lo, const T &hi)
@@ -253,22 +253,22 @@ template <class T> inline T Clamp(const T &v, const T &lo, const T &hi)
     return v < lo ? lo : (hi < v ? hi : v);
 }
 
-int Sound_PlaySe(Sound *sound, int id, int a, int b, unsigned char flag, int c, int vol, int pan)
+int Sound_PlaySe(Sound *sound, int bank, int program, int tone, unsigned char single, int fade, int volume, int pan)
 {
-    if (id < 0 || id >= 0xF1 || sound->banks[id] == -1)
+    if (bank < 0 || bank >= 0xF1 || sound->banks[bank] == -1)
         return 0;
-    vol = Clamp(vol, 0, 0x7F);
-    vol = (int)((float)vol * ((float)sound->seVolume / 10.0f));
+    volume = Clamp(volume, 0, 0x7F);
+    volume = (int)((float)volume * ((float)sound->seVolume / 10.0f));
     pan = Clamp(pan, 0, 0x7F);
-    return SeVoice_Play(sound->banks[id], a, b, c, vol, pan, flag);
+    return SeVoice_Play(sound->banks[bank], program, tone, fade, volume, pan, single);
 }
 
-int Sound_PlaySeAtPos(int snd, int id, void *c, float a, float b, float d, float e)
+int Sound_PlaySeAtPos(int sound, int id, void *pos, float near, float far, float volNear, float volFar)
 {
-    int h = Sound_PlaySeIndex((Sound *)snd, id, 0, 0, 0x7F, 0x40);
-    if (h)
-        Sound_UpdateSePos((Sound *)snd, h, (const Vec3 *)c, a, b, d, e);
-    return h;
+    int handle = Sound_PlaySeIndex((Sound *)sound, id, 0, 0, 0x7F, 0x40);
+    if (handle)
+        Sound_UpdateSePos((Sound *)sound, handle, (const Vec3 *)pos, near, far, volNear, volFar);
+    return handle;
 }
 
 void Sound_ReleaseSe(int unused, int id, int fade)
@@ -277,59 +277,59 @@ void Sound_ReleaseSe(int unused, int id, int fade)
         Sound_StopNote(id, fade);
 }
 
-void Sound_SetSeVolume(Sound *sound, void *ch, int vol)
+void Sound_SetSeVolume(Sound *sound, void *handle, int volume)
 {
-    if (ch) {
-        int v = (int)(vol * (sound->seVolume / 10.0f));
-        int neg = v < 0;
-        int r = 0;
+    if (handle) {
+        int scaled = (int)(volume * (sound->seVolume / 10.0f));
+        int neg = scaled < 0;
+        int clamped = 0;
         if (!neg) {
-            r = v;
-            if ((0x7F < r) != 0)
-                r = 0x7F;
+            clamped = scaled;
+            if ((0x7F < clamped) != 0)
+                clamped = 0x7F;
         }
-        SeVoice_SetVolume((int)ch, r);
+        SeVoice_SetVolume((int)handle, clamped);
     }
 }
 
-void Sound_FadeSeVolume(Sound *sound, void *ch, int vol, int arg)
+void Sound_FadeSeVolume(Sound *sound, void *handle, int volume, int frames)
 {
-    if (ch) {
-        int v = (int)(vol * (sound->seVolume / 10.0f));
-        int neg = v < 0;
-        int r = 0;
+    if (handle) {
+        int scaled = (int)(volume * (sound->seVolume / 10.0f));
+        int neg = scaled < 0;
+        int clamped = 0;
         if (!neg) {
-            r = v;
-            if ((0x7F < r) != 0)
-                r = 0x7F;
+            clamped = scaled;
+            if ((0x7F < clamped) != 0)
+                clamped = 0x7F;
         }
-        SeVoice_FadeVolume((int)ch, r, arg);
+        SeVoice_FadeVolume((int)handle, clamped, frames);
     }
 }
 
-void Sound_SetSePan(Sound *sound, int ch, int vol)
+void Sound_SetSePan(Sound *sound, int handle, int pan)
 {
-    int v = vol;
-    if (ch) {
-        int neg = v < 0;
-        int r = 0;
+    int value = pan;
+    if (handle) {
+        int neg = value < 0;
+        int clamped = 0;
         if (!neg) {
-            if (0x7F < v) {
-                v = 0x7F;
+            if (0x7F < value) {
+                value = 0x7F;
             }
-            r = v;
+            clamped = value;
         }
-        SeVoice_SetPan(ch, r, r, neg);
+        SeVoice_SetPan(handle, clamped, clamped, neg);
     }
 }
 
-void Sound_StopBank(Sound *sound, int i)
+void Sound_StopBank(Sound *sound, int bank)
 {
-    if (i < 0 || i > 0xF0)
+    if (bank < 0 || bank > 0xF0)
         return;
-    if (sound->banks[i] == -1)
+    if (sound->banks[bank] == -1)
         return;
-    SeVoice_ReleaseBankNotes(sound->banks[i]);
+    SeVoice_ReleaseBankNotes(sound->banks[bank]);
 }
 
 void Sound_StopStream(Sound *sound)
@@ -343,10 +343,10 @@ void Sound_StopStream(Sound *sound)
     sound->queuedPan = 0x40;
 }
 
-void Sound_StopVoiceById(int arg0, int arg1, int arg2)
+void Sound_StopVoiceById(int sound, int id, int fadeFrames)
 {
-    if (Sound_IsVoicePlaying((Sound *)arg0, arg1) != 0) {
-        Sound_StopVoice((Sound *)arg0, (*(int *)((char *)((arg0 + (arg1 * 4))) + 0x468)), arg2);
+    if (Sound_IsVoicePlaying((Sound *)sound, id) != 0) {
+        Sound_StopVoice((Sound *)sound, (*(int *)((char *)((sound + (id * 4))) + 0x468)), fadeFrames);
     }
 }
 
@@ -372,62 +372,62 @@ typedef union Snd {
     } c;
 } Snd;
 
-void Sound_StopVoice(Sound *sound, int i, int n)
+void Sound_StopVoice(Sound *sound, int channel, int fadeFrames)
 {
     Snd *s = (Snd *)sound;
-    if (Sound_IsStreamPlaying((Sound *)s, i)) {
-        if (n == 0) {
-            Sound_StopAt3(i);
-            s->bank[i].id = -1;
+    if (Sound_IsStreamPlaying((Sound *)s, channel)) {
+        if (fadeFrames == 0) {
+            Sound_StopAt3(channel);
+            s->bank[channel].id = -1;
         } else {
-            s->c.ch[i].state = 1;
-            s->c.ch[i].t = 0.0f;
-            s->c.ch[i].rate = 1.0f / (float)n;
+            s->c.ch[channel].state = 1;
+            s->c.ch[channel].t = 0.0f;
+            s->c.ch[channel].rate = 1.0f / (float)fadeFrames;
         }
     }
 }
 
-void Sound_SetStreamVolume(int arg0, int arg1, int arg2, int arg3)
+void Sound_SetStreamVolume(int sound, int channel, int fadeFrames, int volume)
 {
-    void *temp_a0;
-    if ((Sound_IsStreamPlaying((Sound *)arg0, arg1) != 0) &&
-        ((temp_a0 = (void *)(arg0 + (arg1 * 0x10)), (*((int *)(((signed char *)temp_a0) + 0x84))) == 2))) {
+    void *fade;
+    if ((Sound_IsStreamPlaying((Sound *)sound, channel) != 0) &&
+        ((fade = (void *)(sound + (channel * 0x10)), (*((int *)(((signed char *)fade) + 0x84))) == 2))) {
         if (1) {
         }
-        if (!(arg2 != 0)) {
-            Sound_ApplyStreamVolume((Sound *)arg0, arg1, arg3);
+        if (!(fadeFrames != 0)) {
+            Sound_ApplyStreamVolume((Sound *)sound, channel, volume);
         } else {
-            *((int *)(((signed char *)temp_a0) + 0x84)) = 3;
-            *((float *)(((signed char *)temp_a0) + 0x88)) = 0.0f;
-            *((float *)(((signed char *)temp_a0) + 0x8C)) = (float)(1.0f / ((float)arg2));
-            *((int *)(((signed char *)temp_a0) + 0x90)) = (int)(((float)arg3) * 0.25f);
+            *((int *)(((signed char *)fade) + 0x84)) = 3;
+            *((float *)(((signed char *)fade) + 0x88)) = 0.0f;
+            *((float *)(((signed char *)fade) + 0x8C)) = (float)(1.0f / ((float)fadeFrames));
+            *((int *)(((signed char *)fade) + 0x90)) = (int)(((float)volume) * 0.25f);
         }
     }
 }
 
-int Sound_IsVoicePlaying(Sound *sound, int i)
+int Sound_IsVoicePlaying(Sound *sound, int voiceId)
 {
-    int id;
-    if (i < 0 || i >= 0x32F6)
+    int channel;
+    if (voiceId < 0 || voiceId >= 0x32F6)
         return 0;
-    id = sound->voiceIds[i];
-    if (id == -1)
+    channel = sound->voiceIds[voiceId];
+    if (channel == -1)
         return 0;
-    if (At3_IsPlaying(id))
+    if (At3_IsPlaying(channel))
         return 1;
     return 0;
 }
 
-int Sound_IsStreamPlaying(Sound *sound, int x)
+int Sound_IsStreamPlaying(Sound *sound, int channel)
 {
-    if (At3_IsPlaying(x))
+    if (At3_IsPlaying(channel))
         return 1;
     return 0;
 }
 
-int Sound_IsChannelStarted(void *o, int i)
+int Sound_IsChannelStarted(void *o, int channel)
 {
-    if (g_SoundChannelStarted[i])
+    if (g_SoundChannelStarted[channel])
         return 1;
     return 0;
 }
@@ -437,11 +437,11 @@ inline unsigned char BaseVolume(struct Sound *sound, int ch)
     return ch == 0 ? sound->bgmVolume : sound->seVolume;
 }
 
-void Sound_ApplyStreamVolume(Sound *sound, int ch, int vol)
+void Sound_ApplyStreamVolume(Sound *sound, int channel, int volume)
 {
-    if (Sound_IsStreamPlaying(sound, ch)) {
-        At3_SetVolume(ch, (int)((float)vol * ((float)BaseVolume(sound, ch) / 10.0f)));
-        sound->channels[ch].volume = (int)((float)vol * 0.25f);
+    if (Sound_IsStreamPlaying(sound, channel)) {
+        At3_SetVolume(channel, (int)((float)volume * ((float)BaseVolume(sound, channel) / 10.0f)));
+        sound->channels[channel].volume = (int)((float)volume * 0.25f);
     }
 }
 
@@ -468,14 +468,14 @@ void Sound_SilenceStreams(Sound *sound)
 
 int Sound_ReleaseAllBanks(Sound *sound)
 {
-    int r = 1;
+    int result = 1;
     int i;
     Sound_SilenceStreams(sound);
     for (i = 0; i < 0xF1; i++) {
         if (sound->banks[i] != -1)
             Sound_FreeBank(sound, i);
     }
-    return r;
+    return result;
 }
 
 struct Elem {
@@ -513,32 +513,32 @@ void Sound_CloseStreams(Sound *sound)
     } while (i < 2);
 }
 
-void Sound_SetBgmLevel(Sound *sound, unsigned char vol)
+void Sound_SetBgmLevel(Sound *sound, unsigned char level)
 {
-    int v = vol & 0xFF;
-    int r = 0;
-    int neg = v < 0;
+    int value = level & 0xFF;
+    int clamped = 0;
+    int neg = value < 0;
     if (!neg) {
-        r = 10;
-        if ((r < v) == 0)
-            r = v;
+        clamped = 10;
+        if ((clamped < value) == 0)
+            clamped = value;
     }
-    sound->bgmVolume = r;
+    sound->bgmVolume = clamped;
     if (At3_IsPlaying(0))
         At3_SetVolume(0, (int)(sound->channels[0].volume * (sound->bgmVolume / 10.0f)));
 }
 
-void Sound_SetVoiceLevel(Sound *sound, unsigned char vol)
+void Sound_SetVoiceLevel(Sound *sound, unsigned char level)
 {
-    int v = vol & 0xFF;
-    int r = 0;
-    int neg = v < 0;
+    int value = level & 0xFF;
+    int clamped = 0;
+    int neg = value < 0;
     if (!neg) {
-        r = 10;
-        if ((r < v) == 0)
-            r = v;
+        clamped = 10;
+        if ((clamped < value) == 0)
+            clamped = value;
     }
-    sound->seVolume = r;
+    sound->seVolume = clamped;
     if (At3_IsPlaying(1))
         At3_SetVolume(1, (int)(sound->channels[1].volume * (sound->seVolume / 10.0f)));
 }
@@ -601,9 +601,9 @@ void Sound_Shutdown(Sound *sound)
     SoundSystem_Shutdown((int)sound);
 }
 
-void *Sound_LoadFile(void *x, char *src)
+void *Sound_LoadFile(void *x, char *path)
 {
-    return File_Load(src, 0, 0, -1, 0, 0);
+    return File_Load(path, 0, 0, -1, 0, 0);
 }
 
 struct P {
@@ -618,32 +618,32 @@ struct LoadPbdSnd {
     List<P *> l;
 };
 
-int Sound_LoadPbd(Sound *sound, const char *n)
+int Sound_LoadPbd(Sound *sound, const char *basePath)
 {
     LoadPbdSnd *loadPbdSnd = (LoadPbdSnd *)sound;
-    char a[256], b[256];
-    strcpy(a, n);
-    strcat(a, D_08A1BF94);
-    strcpy(b, n);
-    strcat(b, D_08A1BF9C);
-    P *p = (P *)Mem_New(0x14);
-    p->header = Sound_LoadFile(loadPbdSnd, a);
-    p->body = Sound_LoadFile(loadPbdSnd, b);
-    p->id = SeVoice_BindBank((int)p, (int)p->header, (int)p->body);
+    char headerPath[256], bodyPath[256];
+    strcpy(headerPath, basePath);
+    strcat(headerPath, D_08A1BF94);
+    strcpy(bodyPath, basePath);
+    strcat(bodyPath, D_08A1BF9C);
+    P *bank = (P *)Mem_New(0x14);
+    bank->header = Sound_LoadFile(loadPbdSnd, headerPath);
+    bank->body = Sound_LoadFile(loadPbdSnd, bodyPath);
+    bank->id = SeVoice_BindBank((int)bank, (int)bank->header, (int)bank->body);
     int bad = 0;
-    if (p->id < 0)
+    if (bank->id < 0)
         bad = 1;
     if (bad) {
-        if (p->header)
-            File_Free(p->header);
-        if (p->body)
-            File_Free(p->body);
-        if (p)
-            Mem_Free(p);
+        if (bank->header)
+            File_Free(bank->header);
+        if (bank->body)
+            File_Free(bank->body);
+        if (bank)
+            Mem_Free(bank);
         return -1;
     }
-    loadPbdSnd->l.push_back(p);
-    return p->Id();
+    loadPbdSnd->l.push_back(bank);
+    return bank->Id();
 }
 
 void Sound_UpdateQueuedSe(Sound *sound)

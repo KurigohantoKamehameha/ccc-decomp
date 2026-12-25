@@ -56,8 +56,8 @@ void EffectScreen_DrawZoomBlur(ZoomBlur *zoomBlur)
 {
     Mat44A proj, view, world;
     Vec3WA at, eye, up;
-    int st = sceGuGetAllStatus();
-    int i, j, n, cnt, step;
+    int status = sceGuGetAllStatus();
+    int i, j, n, stripCount, step;
     float sx, sy, dx, dy;
     Set(&at, 0.0f, 0.0f, 0.0f);
     Set(&eye, 0.0f, 0.0f, 1.0f);
@@ -125,10 +125,10 @@ void EffectScreen_DrawZoomBlur(ZoomBlur *zoomBlur)
         y0 += zoomBlur->offsetY;
         x1 += zoomBlur->offsetX;
         y1 += zoomBlur->offsetY;
-        float c = x1 - x0;
+        float span = x1 - x0;
         Vtx *vertex;
-        cnt = ceilf(c * 0.015625f);
-        n = cnt * 4;
+        stripCount = ceilf(span * 0.015625f);
+        n = stripCount * 4;
         if (n >= 4) {
             if (n == 4) {
                 vertex = (Vtx *)sceGuGetMemory(0x30);
@@ -143,8 +143,8 @@ void EffectScreen_DrawZoomBlur(ZoomBlur *zoomBlur)
             } else {
                 float du, dw;
                 vertex = (Vtx *)sceGuGetMemory(n * sizeof(Vtx));
-                dw = c / cnt;
-                du = 256.0f / cnt;
+                dw = span / stripCount;
+                du = 256.0f / stripCount;
                 for (j = 0; j < n / 4; j++) {
                     Vtx *q0 = vertex + j * 4, *q1 = vertex + j * 4 + 1, *q2 = vertex + j * 4 + 2,
                         *q3 = vertex + j * 4 + 3;
@@ -161,11 +161,11 @@ void EffectScreen_DrawZoomBlur(ZoomBlur *zoomBlur)
                     SetUv(&q3[0], du * (j + 1), 128.0f);
                     q3[0].color = COL;
                 }
-                sceGuDrawArrayN(6, 0x80019F, 4, cnt, 0, vertex);
+                sceGuDrawArrayN(6, 0x80019F, 4, stripCount, 0, vertex);
             }
         }
     }
-    sceGuSetAllStatus(st);
+    sceGuSetAllStatus(status);
     sceGuTexScale(1.0f, 1.0f);
     sceGuTexFunc(0, 1);
     sceGuTexFilter(0, 0);

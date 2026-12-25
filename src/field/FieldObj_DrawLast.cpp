@@ -9,34 +9,34 @@ extern "C" {
 
 void FieldObj_DrawLast(void)
 {
-    int *var_s2;
-    int temp_a0_2;
-    int var_s3;
-    void *temp_a0;
-    void *temp_a1;
-    void *var_s1;
+    int *listPtr;
+    int drawFlags;
+    int index;
+    void *head;
+    void *fieldObj;
+    void *node;
 
     if ((Field_HasFlag(0x1100) == 0) && (g_GameState.flags & GAME_FIELD_ACTIVE)) {
-        var_s3 = 0;
-        var_s2 = &g_FieldObjLists;
+        index = 0;
+        listPtr = &g_FieldObjLists;
         do {
-            temp_a0 = *var_s2 + 0x230;
-            var_s1 = (*(void **)((char *)temp_a0 + 4));
-            if (var_s1 != temp_a0) {
+            head = *listPtr + 0x230;
+            node = (*(void **)((char *)head + 4));
+            if (node != head) {
                 do {
-                    temp_a1 = (*(void **)((char *)var_s1 + 0));
-                    if (!((*(int *)((char *)temp_a1 + 0xEC)) & 0x10000)) {
-                        temp_a0_2 = (*(int *)((char *)temp_a1 + 0xF0));
-                        if (!(temp_a0_2 & 1) && (temp_a0_2 & 8)) {
-                            FieldObj_Draw(temp_a1);
+                    fieldObj = (*(void **)((char *)node + 0));
+                    if (!((*(int *)((char *)fieldObj + 0xEC)) & 0x10000)) {
+                        drawFlags = (*(int *)((char *)fieldObj + 0xF0));
+                        if (!(drawFlags & 1) && (drawFlags & 8)) {
+                            FieldObj_Draw(fieldObj);
                         }
                     }
-                    var_s1 = (*(void **)((char *)var_s1 + 4));
-                } while (var_s1 != (*var_s2 + 0x230));
+                    node = (*(void **)((char *)node + 4));
+                } while (node != (*listPtr + 0x230));
             }
-            var_s3 += 1;
-            var_s2 += 1;
-        } while (var_s3 < 4);
+            index += 1;
+            listPtr += 1;
+        } while (index < 4);
     }
 }
 

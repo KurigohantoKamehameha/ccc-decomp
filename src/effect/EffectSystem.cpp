@@ -28,20 +28,20 @@ char *EffectSystem_Init(int arg0, int arg1)
 {
     unsigned int limit = 0x80000;
     char *base = g_HeapsReady;
-    char *p = EffectPackPool_Init(base, 0x20);
-    p = (char *)EffectTrackPool_Init((int)p, 0x80);
-    p = (char *)EmitterPool_Init((int)p, 0x80);
-    p = ParticlePool_Init((int)p, 0x100);
-    unsigned int used = p - base;
-    char *end = p;
-    unsigned int size = limit;
+    char *cursor = EffectPackPool_Init(base, 0x20);
+    cursor = (char *)EffectTrackPool_Init((int)cursor, 0x80);
+    cursor = (char *)EmitterPool_Init((int)cursor, 0x80);
+    cursor = ParticlePool_Init((int)cursor, 0x100);
+    unsigned int used = cursor - base;
+    char *end = cursor;
+    unsigned int totalSize = limit;
     if (used > limit)
         return 0;
     Random_Init();
     EffectContext_Init();
     ((Flags *)&g_EffectSystem)->b0 = 1;
     ((Flags *)&g_EffectSystem)->b4 = 1;
-    EffectHeap_Init(end, size - used);
+    EffectHeap_Init(end, totalSize - used);
     EffectSystem_InitStub();
     EffectScreen_Init();
     return end;
@@ -101,55 +101,55 @@ void EffectSystem_CloseBattle(void)
     EffectSystem_InitStub();
 }
 
-int EffectSystem_AddPack(int p0, int p1, int p2)
+int EffectSystem_AddPack(int data, int b1, int tagged)
 {
-    if ((g_EffectSystem & 1) && (p0 != 0)) {
-        if (EffectPackPool_Contains(p0) != 0) {
+    if ((g_EffectSystem & 1) && (data != 0)) {
+        if (EffectPackPool_Contains(data) != 0) {
             return 1;
         }
-        return EffectPackPool_Load(p0, p1, p2);
+        return EffectPackPool_Load(data, b1, tagged);
     }
     return 0;
 }
 
-void EffectSystem_RemovePack(int p0)
+void EffectSystem_RemovePack(int pack)
 {
     if ((g_EffectSystem & 0x1) == 0) {
         return;
     }
-    if (p0 == 0) {
+    if (pack == 0) {
         return;
     }
-    Slot_StopById(p0);
+    Slot_StopById(pack);
 }
 
-Effect *EffectSystem_Create(int p0, int p1)
+Effect *EffectSystem_Create(int id, int tagged)
 {
-    int r0 = (int)EffectName_FromId(p0);
-    Effect *r1 = (Effect *)EffectSystem_CreateByName((void *)r0, p1);
-    if (r1 != 0) {
-        r1->key = p0;
-        return r1;
+    int name = (int)EffectName_FromId(id);
+    Effect *effect = (Effect *)EffectSystem_CreateByName((void *)name, tagged);
+    if (effect != 0) {
+        effect->key = id;
+        return effect;
     }
-    return r1;
+    return effect;
 }
 
 typedef int code(...);
 
-void *EffectSystem_CreateWithCallback(unsigned int param_1, int param_2, unsigned char *param_3)
+void *EffectSystem_CreateWithCallback(unsigned int id, int tagged, unsigned char *callback)
 {
-    char *pcVar1;
-    void *pvVar2;
+    char *name;
+    void *effect;
 
-    pcVar1 = (char *)EffectName_FromId(param_1);
-    pvVar2 = (void *)EffectSystem_CreateByName(pcVar1, param_2);
-    if (pvVar2 != (void *)0x0) {
-        *(unsigned int *)((int)pvVar2 + 0x160) = param_1;
+    name = (char *)EffectName_FromId(id);
+    effect = (void *)EffectSystem_CreateByName(name, tagged);
+    if (effect != (void *)0x0) {
+        *(unsigned int *)((int)effect + 0x160) = id;
     }
-    if (param_3 != (unsigned char *)0x0) {
-        (*(code *)param_3)(pvVar2);
+    if (callback != (unsigned char *)0x0) {
+        (*(code *)callback)(effect);
     }
-    return pvVar2;
+    return effect;
 }
 
 typedef struct CreateByNameFlags {
@@ -160,19 +160,19 @@ typedef struct Hdr {
     unsigned short off;
 } Hdr;
 
-int EffectSystem_CreateByName(void *p, int z)
+int EffectSystem_CreateByName(void *name, int tagged)
 {
-    int n;
+    int pack;
 
     union {
         Hdr *h;
         char *c;
-    } u;
+    } data;
 
-    if ((((CreateByNameFlags *)&g_EffectSystem)->b2 || ((CreateByNameFlags *)&g_EffectSystem)->b3) && p) {
-        if (EffectPackPool_FindEffect((EffectPack **)&n, (int *)&u, (int)p)) {
-            if (u.h->off)
-                return (int)EffectLists_NewEffect((int)u.h, (int)(u.c + u.h->off), (EffectPack *)n, z);
+    if ((((CreateByNameFlags *)&g_EffectSystem)->b2 || ((CreateByNameFlags *)&g_EffectSystem)->b3) && name) {
+        if (EffectPackPool_FindEffect((EffectPack **)&pack, (int *)&data, (int)name)) {
+            if (data.h->off)
+                return (int)EffectLists_NewEffect((int)data.h, (int)(data.c + data.h->off), (EffectPack *)pack, tagged);
         }
     }
     return 0;
@@ -180,8 +180,8 @@ int EffectSystem_CreateByName(void *p, int z)
 
 void EffectSystem_ResetEffects(void)
 {
-    int r0 = EffectSystem_IsFieldOpen();
-    if (r0 == 0) {
+    int isOpen = EffectSystem_IsFieldOpen();
+    if (isOpen == 0) {
         return;
     }
     EffectLists_Destroy(0);
@@ -193,22 +193,22 @@ int EffectSystem_IsAlive(int effect)
     return EffectLists_Contains(effect);
 }
 
-void EffectSystem_Update(float arg0)
+void EffectSystem_Update(float dt)
 {
-    int temp_a0;
-    int temp_a1;
+    int battleFlag;
+    int fieldFlag;
 
     if (!(g_EffectSystem & 0x40) &&
-        ((temp_a1 = g_EffectSystem & 4, temp_a0 = g_EffectSystem & 8, (temp_a1 != 0)) || (temp_a0 != 0)) &&
-        (EffectLists_GetCount(temp_a0, temp_a1) != 0)) {
-        EffectLists_Update(arg0);
+        ((fieldFlag = g_EffectSystem & 4, battleFlag = g_EffectSystem & 8, (fieldFlag != 0)) || (battleFlag != 0)) &&
+        (EffectLists_GetCount(battleFlag, fieldFlag) != 0)) {
+        EffectLists_Update(dt);
     }
     ScreenBreak_Update();
 }
 
-void EffectSystem_SetPaused(int p0)
+void EffectSystem_SetPaused(int paused)
 {
-    g_EffectSystem = ((g_EffectSystem & -65) | ((p0 & 0x1) << 6));
+    g_EffectSystem = ((g_EffectSystem & -65) | ((paused & 0x1) << 6));
 }
 
 int EffectSystem_IsPaused(void)
@@ -249,9 +249,9 @@ void EffectSystem_DrawOverlay(void)
     EffectRender_End();
 }
 
-void EffectSystem_SetFlag10(int p0)
+void EffectSystem_SetFlag10(int enabled)
 {
-    g_EffectSystem = ((g_EffectSystem & -17) | ((p0 & 0x1) << 4));
+    g_EffectSystem = ((g_EffectSystem & -17) | ((enabled & 0x1) << 4));
 }
 
 void EffectSystem_PrepareModels(void)
@@ -269,10 +269,10 @@ int EffectSystem_IsFieldOpen(void)
     return ((unsigned int)(g_EffectSystem & 0x4) >> 2);
 }
 
-void EffectSystem_SetWorkBuffer(int arg0)
+void EffectSystem_SetWorkBuffer(int buffer)
 {
     if ((*(int *)((char *)(&g_EffectSystem) + 0)) & 1) {
-        (*(int *)((char *)(&g_EffectSystem) + 4)) = arg0;
-        EffectScreen_SetWorkBuffer(arg0);
+        (*(int *)((char *)(&g_EffectSystem) + 4)) = buffer;
+        EffectScreen_SetWorkBuffer(buffer);
     }
 }

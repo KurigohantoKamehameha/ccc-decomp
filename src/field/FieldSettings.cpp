@@ -4,14 +4,14 @@
 
 void *FieldSettings_Ctor(void *self)
 {
-    int new_var;
-    new_var = -1;
+    int none;
+    none = -1;
     *((int *)(((signed char *)self) + 0)) = 0;
     *((float *)(((signed char *)self) + 4)) = 0.0f;
     *((float *)(((signed char *)self) + 8)) = 0.0f;
     *((int *)(((signed char *)self) + 0xC)) = 0;
     *((int *)(((signed char *)self) + 0x10)) = 0;
-    *((int *)(((signed char *)self) + 0x14)) = new_var;
+    *((int *)(((signed char *)self) + 0x14)) = none;
     *((int *)(((signed char *)self) + 0x18)) = 0;
     *((float *)(((signed char *)self) + 0x1C)) = 0.0f;
     *((float *)(((signed char *)self) + 0x20)) = 0.0f;
@@ -27,10 +27,10 @@ void *FieldSettings_Ctor(void *self)
     return self;
 }
 
-void FieldSettings_Dtor(void *p, int flag)
+void FieldSettings_Dtor(void *settings, int flags)
 {
-    if (p && (flag & 1))
-        Mem_Free(p);
+    if (settings && (flags & 1))
+        Mem_Free(settings);
 }
 
 void FieldSettings_InitStatic(void)

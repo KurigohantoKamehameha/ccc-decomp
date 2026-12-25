@@ -7,15 +7,15 @@
 #include "game/bg_field_globals.h"
 
 extern "C" {
-void BgField_ChangeModelMotion(BgField *bgField, int i, int n)
+void BgField_ChangeModelMotion(BgField *bgField, int index, int motionId)
 {
-    char buf[256];
-    struct BgFieldModel *model = &((struct BgFieldModel *)bgField->models)[i];
+    char path[256];
+    struct BgFieldModel *model = &((struct BgFieldModel *)bgField->models)[index];
     if (model && (model->flags & 1)) {
-        memset(buf, 0, 0xFF);
-        sprintf(buf, D_08A1FFE4, bgField->id, n);
+        memset(path, 0, 0xFF);
+        sprintf(path, D_08A1FFE4, bgField->id, motionId);
         Motion_Release((Motion *)&model->motion);
-        Motion_LoadFileMode4((Motion *)&model->motion, buf);
+        Motion_LoadFileMode4((Motion *)&model->motion, path);
         model->motionId = 0;
         Model_AddMotion((Model *)((char *)&model->model), (Motion *)((char *)&model->motion));
         Model_PlayMotion((Model *)((char *)&model->model), 0, 0, 1, 0, 0.0f);

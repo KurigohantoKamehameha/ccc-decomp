@@ -35,20 +35,21 @@ extern int EffectBone_Place(int, int);
 
 int FieldEffect_PlaceOnBone(Effect *effect, int arg1)
 {
-    Mat4 m;
-    Vfpu_Mat4Identity(&m);
+    Mat4 matrix;
+    Vfpu_Mat4Identity(&matrix);
     if (effect) {
-        Mat4 r;
-        Model_GetWorldMatrixById((Model *)(((char *)effect->target) + 0x3F0), effect->bone, &m);
-        Mat4_Set((Mat4A *)r.m, m.m[0], m.m[1], m.m[2], m.m[3], m.m[4], m.m[5], m.m[6], m.m[7], m.m[8], m.m[9], m.m[10],
-            m.m[11], m.m[12], m.m[13], m.m[14], m.m[15]);
-        Mat4_NormalizeAxes(&r);
+        Mat4 normalized;
+        Model_GetWorldMatrixById((Model *)(((char *)effect->target) + 0x3F0), effect->bone, &matrix);
+        Mat4_Set((Mat4A *)normalized.m, matrix.m[0], matrix.m[1], matrix.m[2], matrix.m[3], matrix.m[4], matrix.m[5],
+            matrix.m[6], matrix.m[7], matrix.m[8], matrix.m[9], matrix.m[10], matrix.m[11], matrix.m[12], matrix.m[13],
+            matrix.m[14], matrix.m[15]);
+        Mat4_NormalizeAxes(&normalized);
         {
-            Mat4 *q = &r;
-            m = *q;
+            Mat4 *q = &normalized;
+            matrix = *q;
         }
     }
-    Effect_SetMatrix(effect, &m);
+    Effect_SetMatrix(effect, &matrix);
     return 1;
 }
 
@@ -67,65 +68,65 @@ struct O {
     C col;
 };
 
-int FieldEffect_UpdateDistanceFade(void *o, int kind, float dist)
+int FieldEffect_UpdateDistanceFade(void *effect, int kind, float dist)
 {
-    C c;
-    Vec3WA d;
+    C color;
+    Vec3WA delta;
     Vec3WA pos;
     Vec3WA t;
     Vec3WA u;
     Vec3WA *pu = &u;
-    void *act;
-    int ret = 1;
-    void *a = Actor_FindByKind(g_Camera->actorKind);
-    act = ((O *)o)->act;
-    if (dist < 0.0f || !act)
+    void *actor;
+    int result = 1;
+    void *target = Actor_FindByKind(g_Camera->actorKind);
+    actor = ((O *)effect)->act;
+    if (dist < 0.0f || !actor)
         return 0;
     switch (kind) {
     case 3:
     case 4:
     case 6:
     case 7: {
-        Vec3WA *p = Actor_BackupPos((Actor *)act);
+        Vec3WA *p = Actor_BackupPos((Actor *)actor);
         if (p)
             t = *p;
         pos = t;
     } break;
     case 5:
-        pos.x = ((O *)o)->pos.x;
-        pos.y = ((O *)o)->pos.y;
-        pos.z = ((O *)o)->pos.z;
+        pos.x = ((O *)effect)->pos.x;
+        pos.y = ((O *)effect)->pos.y;
+        pos.z = ((O *)effect)->pos.z;
         break;
     }
     float x = pos.x, y = pos.y, z = pos.z;
-    if (a)
-        Actor_GetPos((Actor *)a, &d);
+    if (target)
+        Actor_GetPos((Actor *)target, &delta);
     else {
         GameCamera *camera = g_Camera;
         u.x = camera->target.x;
         u.y = camera->target.y;
         u.z = camera->target.z;
-        d = u;
+        delta = u;
     }
-    d.x -= x;
-    d.y -= y;
-    d.z -= z;
-    float k = (dist - Vfpu_Sqrtf(d.x * d.x + d.y * d.y + d.z * d.z)) / 5.0f;
-    if (k > 1.0f)
-        k = 1.0f;
-    else if (k <= 0.0f)
-        k = 0.0f;
-    c.r = 1.0f;
-    c.g = 1.0f;
-    c.b = 1.0f;
-    c.a = k;
-    ((O *)o)->col = c;
-    if (k == 0.0f) {
-        ((O *)o)->cb = FieldEffect_IsVisible;
-        ret = 0;
+    delta.x -= x;
+    delta.y -= y;
+    delta.z -= z;
+    float alpha = (dist - Vfpu_Sqrtf(delta.x * delta.x + delta.y * delta.y + delta.z * delta.z)) / 5.0f;
+    if (alpha > 1.0f)
+        alpha = 1.0f;
+    else if (alpha <= 0.0f)
+        alpha = 0.0f;
+    color.r = 1.0f;
+    color.g = 1.0f;
+    color.b = 1.0f;
+    color.a = alpha;
+    ((O *)effect)->col = color;
+    if (alpha == 0.0f) {
+        ((O *)effect)->cb = FieldEffect_IsVisible;
+        result = 0;
     } else
-        ((O *)o)->cb = 0;
-    return ret;
+        ((O *)effect)->cb = 0;
+    return result;
 }
 
 void FieldEffect_Clear(void)
@@ -133,9 +134,9 @@ void FieldEffect_Clear(void)
     EffectSlots_Clear();
 }
 
-void FieldEffect_SpawnAt(int a, Vec3WA *b)
+void FieldEffect_SpawnAt(int id, Vec3WA *pos)
 {
-    EffectSlots_SpawnAt(a, (Vec3 *)b);
+    EffectSlots_SpawnAt(id, (Vec3 *)pos);
 }
 
 Effect *FieldEffect_Attach(Actor *actor, int id, int bone, int mode, float range)
@@ -143,9 +144,9 @@ Effect *FieldEffect_Attach(Actor *actor, int id, int bone, int mode, float range
     return EffectSlots_Attach(actor, id, bone, mode, range);
 }
 
-void FieldEffect_Spawn(int a)
+void FieldEffect_Spawn(int id)
 {
-    EffectSlots_Spawn((void *)a);
+    EffectSlots_Spawn((void *)id);
 }
 
 void FieldEffect_Add(Effect *effect)
@@ -153,14 +154,14 @@ void FieldEffect_Add(Effect *effect)
     EffectSlots_Add(effect);
 }
 
-void FieldEffect_DeleteById(int a)
+void FieldEffect_DeleteById(int id)
 {
-    EffectSlots_DeleteById(a);
+    EffectSlots_DeleteById(id);
 }
 
-void FieldEffect_DeleteByKey2(int a)
+void FieldEffect_DeleteByKey2(int key)
 {
-    EffectSlots_DeleteByKey2(a);
+    EffectSlots_DeleteByKey2(key);
 }
 
 void FieldEffect_DeleteFirstByActor(const char *name, int id)
@@ -173,19 +174,19 @@ void FieldEffect_DeleteEventEffects(void)
     EffectSlots_DeleteEventEffects();
 }
 
-void FieldEffect_DeleteByTarget(int a)
+void FieldEffect_DeleteByTarget(int target)
 {
-    EffectSlots_DeleteByTarget(a);
+    EffectSlots_DeleteByTarget(target);
 }
 
-void FieldEffect_Delete(int a)
+void FieldEffect_Delete(int effect)
 {
-    EffectSlots_Delete((void *)a);
+    EffectSlots_Delete((void *)effect);
 }
 
-int FieldEffect_CountById(int a)
+int FieldEffect_CountById(int id)
 {
-    return EffectSlots_CountById(a);
+    return EffectSlots_CountById(id);
 }
 
 int FieldEffect_CountByActor(const char *name)
@@ -218,49 +219,49 @@ void FieldEffect_RemoveFinished(void)
     EffectSlots_RemoveFinished();
 }
 
-int FieldEffect_UpdateMode3(int x, float *p)
+int FieldEffect_UpdateMode3(int effect, float *range)
 {
-    int b = 1;
-    int a = EffectBone_FollowActor(x, 0);
-    if (p)
-        b = FieldEffect_UpdateDistanceFade((void *)x, 3, *p);
-    return a != 0 && b != 0;
+    int faded = 1;
+    int moved = EffectBone_FollowActor(effect, 0);
+    if (range)
+        faded = FieldEffect_UpdateDistanceFade((void *)effect, 3, *range);
+    return moved != 0 && faded != 0;
 }
 
-int FieldEffect_UpdateMode4(int x, float *p)
+int FieldEffect_UpdateMode4(int effect, float *range)
 {
-    int b = 1;
-    int a = EffectBone_Follow(x, 0);
-    if (p)
-        b = FieldEffect_UpdateDistanceFade((void *)x, 4, *p);
-    return a != 0 && b != 0;
+    int faded = 1;
+    int moved = EffectBone_Follow(effect, 0);
+    if (range)
+        faded = FieldEffect_UpdateDistanceFade((void *)effect, 4, *range);
+    return moved != 0 && faded != 0;
 }
 
-int FieldEffect_UpdateMode5(int x, float *p)
+int FieldEffect_UpdateMode5(int effect, float *range)
 {
-    int b = 1;
-    int a = EffectBone_Place(x, 0);
-    if (p)
-        b = FieldEffect_UpdateDistanceFade((void *)x, 5, *p);
-    return a != 0 && b != 0;
+    int faded = 1;
+    int moved = EffectBone_Place(effect, 0);
+    if (range)
+        faded = FieldEffect_UpdateDistanceFade((void *)effect, 5, *range);
+    return moved != 0 && faded != 0;
 }
 
-int FieldEffect_UpdateMode6(int x, float *p)
+int FieldEffect_UpdateMode6(int effect, float *range)
 {
-    int b = 1;
-    int a = FieldEffect_PlaceOnBone((Effect *)x, 0);
-    if (p)
-        b = FieldEffect_UpdateDistanceFade((void *)x, 6, *p);
-    return a != 0 && b != 0;
+    int faded = 1;
+    int moved = FieldEffect_PlaceOnBone((Effect *)effect, 0);
+    if (range)
+        faded = FieldEffect_UpdateDistanceFade((void *)effect, 6, *range);
+    return moved != 0 && faded != 0;
 }
 
-int FieldEffect_UpdateMode7(int x, float *p)
+int FieldEffect_UpdateMode7(int effect, float *range)
 {
-    int b = 1;
-    int a = FieldEffect_MoveParticles((void *)x, 0);
-    if (p)
-        b = FieldEffect_UpdateDistanceFade((void *)x, 7, *p);
-    return a != 0 && b != 0;
+    int faded = 1;
+    int moved = FieldEffect_MoveParticles((void *)effect, 0);
+    if (range)
+        faded = FieldEffect_UpdateDistanceFade((void *)effect, 7, *range);
+    return moved != 0 && faded != 0;
 }
 
 struct Mdl {
@@ -275,16 +276,16 @@ extern "C" {
 Mat44A EffectBone_GetTranslation(Mdl *);
 }
 
-int FieldEffect_MoveParticles(void *mdl, int arg1)
+int FieldEffect_MoveParticles(void *effect, int arg1)
 {
-    if (!((Mdl *)mdl))
+    if (!((Mdl *)effect))
         return 1;
-    Mat44A a = EffectBone_GetTranslation((Mdl *)mdl);
+    Mat44A translation = EffectBone_GetTranslation((Mdl *)effect);
     EffectContext_UpdateFrustum();
-    EffectContext_BeginUpdate((Effect *)((Mdl *)mdl));
+    EffectContext_BeginUpdate((Effect *)((Mdl *)effect));
     int changed = 0;
     for (int i = 0; i < 32; i++) {
-        EffectTrack *track = (EffectTrack *)EffectTrackPool_Get(((Mdl *)mdl)->ids[i]);
+        EffectTrack *track = (EffectTrack *)EffectTrackPool_Get(((Mdl *)effect)->ids[i]);
         if (!track)
             continue;
         for (int j = 0; j < track->emitterCount; j++) {
@@ -293,22 +294,23 @@ int FieldEffect_MoveParticles(void *mdl, int arg1)
                 continue;
             for (Particle *particle = ParticleList_First(&emitter->particles); particle;
                 particle = ParticleList_Next(&emitter->particles)) {
-                Mat44A b;
+                Mat44A attach;
                 if (particle->state & 2)
                     continue;
                 if (particle->flags & 0x10) {
                     particle->flags |= 0x40;
-                    particle->attachMatrix = a;
+                    particle->attachMatrix = translation;
                 }
-                Vfpu_Mat4Copy(&b, &particle->attachMatrix);
-                Mat44A *n = (Mat44A *)ParticlePool_GetMatrix(particle->node);
-                if (n && (particle->flags & 0x40)) {
-                    n->m[3][0] = n->m[3][0] - ((Mdl *)mdl)->x + b.m[3][0];
-                    n->m[3][1] = n->m[3][1] - ((Mdl *)mdl)->y + b.m[3][1];
-                    n->m[3][2] = n->m[3][2] - ((Mdl *)mdl)->z + b.m[3][2];
+                Vfpu_Mat4Copy(&attach, &particle->attachMatrix);
+                Mat44A *matrix = (Mat44A *)ParticlePool_GetMatrix(particle->node);
+                if (matrix && (particle->flags & 0x40)) {
+                    matrix->m[3][0] = matrix->m[3][0] - ((Mdl *)effect)->x + attach.m[3][0];
+                    matrix->m[3][1] = matrix->m[3][1] - ((Mdl *)effect)->y + attach.m[3][1];
+                    matrix->m[3][2] = matrix->m[3][2] - ((Mdl *)effect)->z + attach.m[3][2];
                     if (particle->model) {
-                        EffectModel_SetScale((EffectModel *)particle->model, n->m[3][0], n->m[3][1], n->m[3][2]);
-                        EffectModel_SetRotation((EffectModel *)particle->model, n);
+                        EffectModel_SetScale(
+                            (EffectModel *)particle->model, matrix->m[3][0], matrix->m[3][1], matrix->m[3][2]);
+                        EffectModel_SetRotation((EffectModel *)particle->model, matrix);
                         EffectModel_UpdateMatrix((EffectModel *)particle->model);
                     }
                     changed = 1;
@@ -318,10 +320,10 @@ int FieldEffect_MoveParticles(void *mdl, int arg1)
                 Emitter_BuildQuads(emitter);
         }
     }
-    ((Mdl *)mdl)->x = a.m[3][0];
-    ((Mdl *)mdl)->y = a.m[3][1];
-    ((Mdl *)mdl)->z = a.m[3][2];
-    ((Mdl *)mdl)->flags |= 0x40;
+    ((Mdl *)effect)->x = translation.m[3][0];
+    ((Mdl *)effect)->y = translation.m[3][1];
+    ((Mdl *)effect)->z = translation.m[3][2];
+    ((Mdl *)effect)->flags |= 0x40;
     return 1;
 }
 
@@ -347,34 +349,34 @@ static inline int check_flags(struct Effect *a0, struct Actor *p1)
     return flag;
 }
 
-int FieldEffect_FollowActor(Effect *a0, Actor *a1)
+int FieldEffect_FollowActor(Effect *effect, Actor *actor)
 {
-    struct Actor *p1 = a1;
-    int flag = check_flags(a0, p1);
-    struct Vec4A col;
-    struct Vec4A *pc = &col;
-    col.x = 1.0f;
-    col.y = 1.0f;
-    col.z = 1.0f;
-    col.w = 1.0f - (float)p1->fadeStep / 5.0f;
-    (*(Vec4A *)&a0->color) = col;
-    if (a0->flags & 0x20) {
-        struct Mat44A m;
-        memcpy(&m, ((Mat44A *)&p1->right), 0x40);
-        m.m[3][0] += a0->position.x;
-        m.m[3][1] += a0->position.y;
-        m.m[3][2] += a0->position.z;
-        Effect_SetMatrix(a0, &m);
+    struct Actor *target = actor;
+    int flag = check_flags(effect, target);
+    struct Vec4A color;
+    struct Vec4A *pc = &color;
+    color.x = 1.0f;
+    color.y = 1.0f;
+    color.z = 1.0f;
+    color.w = 1.0f - (float)target->fadeStep / 5.0f;
+    (*(Vec4A *)&effect->color) = color;
+    if (effect->flags & 0x20) {
+        struct Mat44A matrix;
+        memcpy(&matrix, ((Mat44A *)&target->right), 0x40);
+        matrix.m[3][0] += effect->position.x;
+        matrix.m[3][1] += effect->position.y;
+        matrix.m[3][2] += effect->position.z;
+        Effect_SetMatrix(effect, &matrix);
     }
-    if (!flag || p1->fadeStep == 5) {
-        a0->drawCallback = FieldEffect_IsVisible;
-        switch (p1->hidden) {
+    if (!flag || target->fadeStep == 5) {
+        effect->drawCallback = FieldEffect_IsVisible;
+        switch (target->hidden) {
         case 0:
             return 1;
         }
     } else {
-        a0->drawCallback = 0;
-        switch (p1->hidden) {
+        effect->drawCallback = 0;
+        switch (target->hidden) {
         case 0:
             return 1;
         }
@@ -396,34 +398,34 @@ static inline int check_flags(struct Actor *p1)
     return flag;
 }
 
-int FieldEffect_FollowActorAlways(Effect *a0, Actor *a1)
+int FieldEffect_FollowActorAlways(Effect *effect, Actor *actor)
 {
-    struct Actor *p1 = a1;
-    int flag = check_flags(p1);
-    struct Vec4A col;
-    struct Vec4A *pc = &col;
-    col.x = 1.0f;
-    col.y = 1.0f;
-    col.z = 1.0f;
-    col.w = 1.0f - (float)p1->fadeStep / 5.0f;
-    (*(Vec4A *)&a0->color) = col;
-    if (a0->flags & 0x20) {
-        struct Mat44A m;
-        memcpy(&m, ((Mat44A *)&p1->right), 0x40);
-        m.m[3][0] += a0->position.x;
-        m.m[3][1] += a0->position.y;
-        m.m[3][2] += a0->position.z;
-        Effect_SetMatrix(a0, &m);
+    struct Actor *target = actor;
+    int flag = check_flags(target);
+    struct Vec4A color;
+    struct Vec4A *pc = &color;
+    color.x = 1.0f;
+    color.y = 1.0f;
+    color.z = 1.0f;
+    color.w = 1.0f - (float)target->fadeStep / 5.0f;
+    (*(Vec4A *)&effect->color) = color;
+    if (effect->flags & 0x20) {
+        struct Mat44A matrix;
+        memcpy(&matrix, ((Mat44A *)&target->right), 0x40);
+        matrix.m[3][0] += effect->position.x;
+        matrix.m[3][1] += effect->position.y;
+        matrix.m[3][2] += effect->position.z;
+        Effect_SetMatrix(effect, &matrix);
     }
-    if (!flag || p1->fadeStep == 5) {
-        a0->drawCallback = FieldEffect_IsVisible;
-        switch (p1->hidden) {
+    if (!flag || target->fadeStep == 5) {
+        effect->drawCallback = FieldEffect_IsVisible;
+        switch (target->hidden) {
         case 0:
             return 1;
         }
     } else {
-        a0->drawCallback = 0;
-        switch (p1->hidden) {
+        effect->drawCallback = 0;
+        switch (target->hidden) {
         case 0:
             return 1;
         }
@@ -439,14 +441,14 @@ typedef struct FadeRange {
 int FieldEffect_UpdateFadeRange(Effect *effect, void *arg)
 {
     FadeRange *range = (FadeRange *)arg;
-    Vec4A col;
+    Vec4A color;
     Vec3WA pos;
     Vec3WA tmp;
-    Vec4A *pc = &col;
+    Vec4A *pc = &color;
     Vec3WA *pt = &tmp;
     void *actor;
     float alpha;
-    int ret = 1;
+    int result = 1;
     actor = Actor_FindByKind(g_Camera->actorKind);
     if (actor) {
         Actor_GetPos((Actor *)actor, &pos);
@@ -464,18 +466,18 @@ int FieldEffect_UpdateFadeRange(Effect *effect, void *arg)
         alpha = 1.0f;
     else if (alpha <= 0.0f)
         alpha = 0.0f;
-    col.x = 1.0f;
-    col.y = 1.0f;
-    col.z = 1.0f;
-    col.w = alpha;
-    (*(Vec4A *)&effect->color) = col;
+    color.x = 1.0f;
+    color.y = 1.0f;
+    color.z = 1.0f;
+    color.w = alpha;
+    (*(Vec4A *)&effect->color) = color;
     if (alpha == 0.0f || !Camera_TestSphere((Camera *)&g_Camera->camera.dirty, &effect->position, range->radius)) {
         effect->drawCallback = (void *)FieldEffect_IsVisible;
-        ret = 0;
+        result = 0;
     } else {
         effect->drawCallback = 0;
     }
-    return ret;
+    return result;
 }
 
 typedef struct Src {
@@ -499,13 +501,13 @@ static inline void SetWhite(Vec4 *out, const Src *s)
     *out = c;
 }
 
-int FieldEffect_FollowObj(Effect *effect, void *sArg)
+int FieldEffect_FollowObj(Effect *effect, void *objArg)
 {
-    Src *s = (Src *)sArg;
-    effect->position = s->pos1;
-    effect->rotation = s->pos2;
-    SetWhite(&effect->color, s);
-    if (s->flags & 0x10000) {
+    Src *obj = (Src *)objArg;
+    effect->position = obj->pos1;
+    effect->rotation = obj->pos2;
+    SetWhite(&effect->color, obj);
+    if (obj->flags & 0x10000) {
         effect->drawCallback = FieldEffect_IsVisible;
         return 0;
     }
@@ -519,22 +521,22 @@ struct S1 {
     float value;
 };
 
-int FieldEffect_UpdateTimeScale(Effect *p0, void *p1Arg)
+int FieldEffect_UpdateTimeScale(Effect *effect, void *scaleArg)
 {
-    S1 *p1 = (S1 *)p1Arg;
-    p0->timeScale = p1->value;
+    S1 *scale = (S1 *)scaleArg;
+    effect->timeScale = scale->value;
     return 0x1;
 }
 
-void FieldEffect_SpawnWithAlpha(int n)
+void FieldEffect_SpawnWithAlpha(int alphaStep)
 {
     struct Effect *effect = (Effect *)EffectSystem_CreateWithCallback(0x22C3001, 1, (unsigned char *)FieldEffect_Add);
     if (effect) {
-        Vec4 c;
-        c.x = 1.0f;
-        c.y = 1.0f;
-        c.z = 1.0f;
-        c.w = (float)n * 0.25f;
-        effect->color = c;
+        Vec4 color;
+        color.x = 1.0f;
+        color.y = 1.0f;
+        color.z = 1.0f;
+        color.w = (float)alphaStep * 0.25f;
+        effect->color = color;
     }
 }

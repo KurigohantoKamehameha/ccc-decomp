@@ -21,79 +21,81 @@ void Collision_Delete(Collision *collision)
     Mem_Free(collision);
 }
 
-void *Collision_RayCast(Collision *collision, Vec3WA *a, Vec3WA *b, int m, Vec4A *out, Vec3WA *on, int id)
+void *Collision_RayCast(Collision *collision, Vec3WA *a, Vec3WA *b, int mask, Vec4A *out, Vec3WA *outNormal, int attr)
 {
-    Vec3WA n;
+    Vec3WA normal;
     Vec4A hit;
     Vec4A best;
-    void *ret = 0;
-    void *r = 0;
+    void *result = 0;
+    void *hitTri = 0;
     best.w = -999999.9f;
     Collision *shape = collision;
     if (!(shape->flags & 2))
         return 0;
     if (shape->flags & 1) {
-        r = CollisionData_RayCast((CollisionMesh *)shape->data, a, b, m, (int)shape->useGrid, &hit, &n, (int *)id,
-            (Mat4 *)((int *)&shape->matrix));
-        if (r) {
+        hitTri = CollisionData_RayCast((CollisionMesh *)shape->data, a, b, mask, (int)shape->useGrid, &hit, &normal,
+            (int *)attr, (Mat4 *)((int *)&shape->matrix));
+        if (hitTri) {
             if (!(best.w <= hit.w))
                 return 0;
-            ret = r;
-            if (on)
-                *on = n;
+            result = hitTri;
+            if (outNormal)
+                *outNormal = normal;
             best = hit;
         }
     } else {
-        r = CollisionData_RayCast((CollisionMesh *)shape->data, a, b, m, (int)shape->useGrid, &hit, &n, (int *)id, 0);
-        if (r) {
+        hitTri = CollisionData_RayCast(
+            (CollisionMesh *)shape->data, a, b, mask, (int)shape->useGrid, &hit, &normal, (int *)attr, 0);
+        if (hitTri) {
             if (!(best.w <= hit.w))
                 return 0;
-            ret = r;
-            if (on)
-                *on = n;
+            result = hitTri;
+            if (outNormal)
+                *outNormal = normal;
             best = hit;
         }
     }
-    if (ret && out)
+    if (result && out)
         *out = best;
-    return ret;
+    return result;
 }
 
-void *Collision_SphereCast(Collision *collision, Vec3WA *a, int m, int zz, Vec4A *out, Vec3WA *on, int id, float rad)
+void *Collision_SphereCast(
+    Collision *collision, Vec3WA *a, int mask, int zz, Vec4A *out, Vec3WA *outNormal, int count, float radius)
 {
-    Vec3WA k1;
-    Vec4A q;
-    void *s2 = 0;
-    void *res = 0;
-    Vec4A i1;
-    i1.w = -999999.9f;
+    Vec3WA normal;
+    Vec4A hit;
+    void *result = 0;
+    void *hitTri = 0;
+    Vec4A best;
+    best.w = -999999.9f;
     Collision *shape = collision;
     if (!shape || !(shape->flags & 2))
         return 0;
     if (shape->flags & 1) {
-        res = CollisionData_SphereCast((CollisionMesh *)shape->data, a, m, (int)shape->useGrid, &q, &k1, (int *)id,
-            (Mat4 *)((int *)&shape->matrix), rad);
-        if (res) {
-            if (!(i1.w <= q.w))
+        hitTri = CollisionData_SphereCast((CollisionMesh *)shape->data, a, mask, (int)shape->useGrid, &hit, &normal,
+            (int *)count, (Mat4 *)((int *)&shape->matrix), radius);
+        if (hitTri) {
+            if (!(best.w <= hit.w))
                 return 0;
-            s2 = res;
-            if (on)
-                *on = k1;
-            i1 = q;
+            result = hitTri;
+            if (outNormal)
+                *outNormal = normal;
+            best = hit;
         }
     } else {
-        res = CollisionData_SphereCast(
-            (CollisionMesh *)shape->data, a, m, (int)shape->useGrid, &q, &k1, (int *)id, 0, rad);
-        if (res) {
-            if (!(i1.w <= q.w))
+        hitTri = CollisionData_SphereCast(
+            (CollisionMesh *)shape->data, a, mask, (int)shape->useGrid, &hit, &normal, (int *)count, 0, radius);
+        if (hitTri) {
+            if (!(best.w <= hit.w))
                 return 0;
-            s2 = res;
-            if (on)
-                *on = k1;
-            i1 = q;
+            result = hitTri;
+            if (outNormal)
+                *outNormal = normal;
+            best = hit;
         }
     }
-    if (s2 && out)
-        *out = i1;
-    return s2;
+    if (result && out)
+        *out = best;
+    return result;
 }

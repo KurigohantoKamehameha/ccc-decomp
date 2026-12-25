@@ -103,21 +103,21 @@ static inline void TexSize(Key *key, signed char id, int *w, int *h)
             EffectTexture_GetSize(key->imgs[i], w, h);
 }
 
-static inline Mat44A *CopyMat(Mat44A *d, const Mat44A *src)
+static inline Mat44A *CopyMat(Mat44A *dest, const Mat44A *src)
 {
-    if (d) {
-        *d = *src;
-        return d;
+    if (dest) {
+        *dest = *src;
+        return dest;
     }
     return 0;
 }
 
 float Particle_BuildMatrix(Particle *particle, Mat44A *out, int arg2)
 {
-    float r = 0.0f;
+    float radius = 0.0f;
     if (!(particle->flags & 0x20)) {
         Mat44A m, n;
-        Vec3 pos, scl, ofs;
+        Vec3 pos, scl, offset;
         Mat44A a;
         int w, h;
         Mat44A *cam = 0;
@@ -130,7 +130,7 @@ float Particle_BuildMatrix(Particle *particle, Mat44A *out, int arg2)
         int rel = 0;
         Vfpu_Vec3Set(&pos, 0.0f, 0.0f, 0.0f);
         Vfpu_Vec3Set(&scl, 1.0f, 1.0f, 1.0f);
-        Vfpu_Vec3Set(&ofs, 1.0f, 1.0f, 1.0f);
+        Vfpu_Vec3Set(&offset, 1.0f, 1.0f, 1.0f);
         Sys *sys = (Sys *)EffectContext_GetEffect();
         Vec3 *scale = &particle->scale;
         Vec3 *oofs = &particle->offset;
@@ -144,9 +144,9 @@ float Particle_BuildMatrix(Particle *particle, Mat44A *out, int arg2)
                 Vfpu_Vec3Mul(&pos, &pos, &sys->scale);
             switch (((Cfg *)&g_EffectRenderContext)->kind) {
             case 6: {
-                Particle *q = (Particle *)ParticlePool_Get(particle->parent);
-                if (q) {
-                    int id = q->node;
+                Particle *parent = (Particle *)ParticlePool_Get(particle->parent);
+                if (parent) {
+                    int id = parent->node;
                     if (id >= 0) {
                         Node *node = (Node *)ParticlePool_GetMatrixOrNull(id);
                         Vec3 t;
@@ -273,7 +273,7 @@ float Particle_BuildMatrix(Particle *particle, Mat44A *out, int arg2)
                     Mat4_TransformPoint((float *)&pos, (float *)&pos, (float *)&sys->view);
             }
             Vfpu_Mat4Translate(out, out, &pos);
-            return r;
+            return radius;
         case 4:
         case 6:
             scl = *scale;
@@ -333,12 +333,12 @@ float Particle_BuildMatrix(Particle *particle, Mat44A *out, int arg2)
                         t.x = scale->x;
                         t.y = scale->y;
                         t.z = scale->z;
-                        Vfpu_Vec3Mul(&ofs, oofs, &t);
-                        Mat4_TransformDir((float *)&ofs, (float *)&ofs, (float *)((Mat44A *)&particle->matrix));
+                        Vfpu_Vec3Mul(&offset, oofs, &t);
+                        Mat4_TransformDir((float *)&offset, (float *)&offset, (float *)((Mat44A *)&particle->matrix));
                     } else {
-                        Mat4_TransformDir((float *)&ofs, (float *)oofs, (float *)((Mat44A *)&particle->matrix));
+                        Mat4_TransformDir((float *)&offset, (float *)oofs, (float *)((Mat44A *)&particle->matrix));
                     }
-                    Vfpu_Vec3Add(&pos, &pos, &ofs);
+                    Vfpu_Vec3Add(&pos, &pos, &offset);
                     SCALE();
                     Vfpu_Mat4Mul(out, cam, &m);
                 } else {
@@ -354,18 +354,18 @@ float Particle_BuildMatrix(Particle *particle, Mat44A *out, int arg2)
                         t.x = scale->x;
                         t.y = scale->y;
                         t.z = scale->z;
-                        Vfpu_Vec3Mul(&ofs, oofs, &t);
-                        Mat4_TransformDir((float *)&ofs, (float *)&ofs, (float *)((Mat44A *)&particle->matrix));
+                        Vfpu_Vec3Mul(&offset, oofs, &t);
+                        Mat4_TransformDir((float *)&offset, (float *)&offset, (float *)((Mat44A *)&particle->matrix));
                     } else {
-                        Mat4_TransformDir((float *)&ofs, (float *)oofs, (float *)((Mat44A *)&particle->matrix));
+                        Mat4_TransformDir((float *)&offset, (float *)oofs, (float *)((Mat44A *)&particle->matrix));
                     }
                 }
                 SCALE();
                 Vfpu_Mat4Mul(&n, ((Mat44A *)&particle->matrix), &m);
                 if (hasOfs) {
-                    n.m[3][0] = ofs.x;
-                    n.m[3][1] = ofs.y;
-                    n.m[3][2] = ofs.z;
+                    n.m[3][0] = offset.x;
+                    n.m[3][1] = offset.y;
+                    n.m[3][2] = offset.z;
                 }
                 Vfpu_Mat4Mul(out, cam, &n);
                 PLACE();
@@ -374,24 +374,24 @@ float Particle_BuildMatrix(Particle *particle, Mat44A *out, int arg2)
             if (hasOfs) {
                 if (ofsScale) {
                     Vec3 v;
-                    Vec4A q;
+                    Vec4A parent;
                     Vec3 t;
                     t.x = scale->x;
                     t.y = scale->y;
                     t.z = scale->z;
                     Vfpu_Vec3Mul(&v, oofs, &t);
                     float x = v.x, y = v.y, z = v.z;
-                    Vfpu_Vec4Set(&q, x, y, z, 1.0f);
-                    Vfpu_Mat4Translate(&m, &m, &q);
+                    Vfpu_Vec4Set(&parent, x, y, z, 1.0f);
+                    Vfpu_Mat4Translate(&m, &m, &parent);
                     Vfpu_Mat4Mul(&n, ((Mat44A *)&particle->matrix), &m);
                     Vfpu_Mat4Identity(&m);
                     SCALE();
                     Vfpu_Mat4Mul(out, &n, &m);
                 } else {
-                    Vec4A q;
-                    Vfpu_Vec4Set(&q, oofs->x, oofs->y, oofs->z, 1.0f);
+                    Vec4A parent;
+                    Vfpu_Vec4Set(&parent, oofs->x, oofs->y, oofs->z, 1.0f);
                     SCALE();
-                    Vfpu_Mat4Translate(&n, &m, &q);
+                    Vfpu_Mat4Translate(&n, &m, &parent);
                     Vfpu_Mat4Mul(out, ((Mat44A *)&particle->matrix), &n);
                 }
                 if (post)
@@ -412,10 +412,10 @@ float Particle_BuildMatrix(Particle *particle, Mat44A *out, int arg2)
         if (((Cfg *)&g_EffectRenderContext)->emitter->flags & 0x10)
             out->m[3][2] = 0.0f;
         if (scl.x > scl.y)
-            r = scl.x;
+            radius = scl.x;
         else
-            r = scl.y;
-        r *= 1.5f;
+            radius = scl.y;
+        radius *= 1.5f;
     }
     if ((particle->flags & 0x20) && out)
         CopyMat(out, ((Mat44A *)&particle->matrix));
@@ -428,17 +428,17 @@ float Particle_BuildMatrix(Particle *particle, Mat44A *out, int arg2)
         Vec3 last;
         Node *node = (Node *)ParticlePool_GetMatrix(particle->node);
         EffectModel_SetAlpha(((Model *)particle->model), node->c[3] / 255.0f);
-        unsigned int cc;
-        Model *md = ((Model *)particle->model);
-        cc = node->c[1] << 8 | node->c[0];
-        cc |= node->c[3] << 24;
-        cc |= node->c[2] << 16;
-        EffectModel_SetColor(md, cc);
+        unsigned int color;
+        Model *model = ((Model *)particle->model);
+        color = node->c[1] << 8 | node->c[0];
+        color |= node->c[3] << 24;
+        color |= node->c[2] << 16;
+        EffectModel_SetColor(model, color);
         EffectModel_SetScale(((Model *)particle->model), node->mat.m[3][0], node->mat.m[3][1], node->mat.m[3][2]);
         EffectModel_SetRotation(((Model *)particle->model), node);
         EffectModel_SetSpeed(((Model *)particle->model), particle->motionId, EffectTime_GetStep());
         EffectModel_SetPosition(((Model *)particle->model), &particle->scale);
         EffectModel_UpdateMatrix(((Model *)particle->model));
     }
-    return r;
+    return radius;
 }

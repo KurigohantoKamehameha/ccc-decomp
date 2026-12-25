@@ -8,10 +8,10 @@ struct S1 {
     int f8;
 };
 
-void EffectRef_Clear(void *p0Arg)
+void EffectRef_Clear(void *effectArg)
 {
-    S1 *p0 = (S1 *)p0Arg;
-    p0->f0 = 0;
-    p0->f4 = 0;
-    p0->f8 = 0;
+    S1 *effect = (S1 *)effectArg;
+    effect->f0 = 0;
+    effect->f4 = 0;
+    effect->f8 = 0;
 }

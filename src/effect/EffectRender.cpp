@@ -32,9 +32,9 @@ void EffectRender_ResetColor(void)
 
 int EffectRender_ResetDepth(void)
 {
-    int r0 = (int)sceVfpuMemset((unsigned char *)(&D_08AF08B8), -1, 0x4);
+    int result = (int)sceVfpuMemset((unsigned char *)(&D_08AF08B8), -1, 0x4);
     D_08AF08B0 = 0;
-    return r0;
+    return result;
 }
 
 void *EffectRender_GetContext(void)
@@ -62,21 +62,21 @@ void EffectRender_Begin3D(void)
 void EffectRender_SetProjection(int mode)
 {
     if (mode == 0) {
-        Mat4A m, v;
-        EffectCamera_GetProjection((Mat4 *)&m);
-        sceGuSetMatrix(0, &m);
-        sceGuSetMatrix(1, EffectCamera_GetView(&v));
+        Mat4A proj, view;
+        EffectCamera_GetProjection((Mat4 *)&proj);
+        sceGuSetMatrix(0, &proj);
+        sceGuSetMatrix(1, EffectCamera_GetView(&view));
     } else if (mode == 1) {
         Mat4A p;
-        float n = 0.0f, f = 0.0f;
-        Mat4A v;
+        float nearPlane = 0.0f, farPlane = 0.0f;
+        Mat4A view;
         Vec3W eye, at, up;
         Vfpu_Mat4Identity(&p);
-        EffectCamera_LoadNear(&n);
-        EffectCamera_LoadFar(&f);
-        sceVfpuOrthoMatrix(&p, 0.0f, 480.0f, 0.0f, 272.0f, n + -500.0f, f + 500.0f);
+        EffectCamera_LoadNear(&nearPlane);
+        EffectCamera_LoadFar(&farPlane);
+        sceVfpuOrthoMatrix(&p, 0.0f, 480.0f, 0.0f, 272.0f, nearPlane + -500.0f, farPlane + 500.0f);
         sceGuSetMatrix(0, &p);
-        Vfpu_Mat4Identity(&v);
+        Vfpu_Mat4Identity(&view);
         eye.x = 0.0f;
         eye.y = 0.0f;
         eye.z = 0.0f;
@@ -89,8 +89,8 @@ void EffectRender_SetProjection(int mode)
         up.y = 1.0f;
         up.z = 0.0f;
         up.w = 0;
-        Vfpu_Mat4LookAt(&v, &at, &eye, &up);
-        sceGuSetMatrix(1, &v);
+        Vfpu_Mat4LookAt(&view, &at, &eye, &up);
+        sceGuSetMatrix(1, &view);
     }
 }
 
@@ -125,14 +125,14 @@ void EffectRender_Begin(void)
 
 void EffectRender_End(void)
 {
-    unsigned int uVar1;
-    unsigned char auStack_90[64];
-    unsigned char auStack_50[64];
+    unsigned int view;
+    unsigned char proj[64];
+    unsigned char viewBuf[64];
 
-    EffectCamera_GetProjection((Mat4 *)((unsigned int *)auStack_90));
-    sceGuSetMatrix(0, auStack_90);
-    uVar1 = (unsigned int)EffectCamera_GetView((unsigned int *)auStack_50);
-    sceGuSetMatrix(1, (const void *)uVar1);
+    EffectCamera_GetProjection((Mat4 *)((unsigned int *)proj));
+    sceGuSetMatrix(0, proj);
+    view = (unsigned int)EffectCamera_GetView((unsigned int *)viewBuf);
+    sceGuSetMatrix(1, (const void *)view);
     g_EffectSystem = g_EffectSystem & 0xfffffffd;
     sceGuSetAllStatus((void *)g_EffectSavedGuState);
 }

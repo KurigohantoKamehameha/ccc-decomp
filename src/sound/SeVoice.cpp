@@ -42,35 +42,35 @@ inline void *New(unsigned size, int align)
 
 int SeVoice_Init(void)
 {
-    int i, r;
-    struct EffectParam p;
+    int i, result;
+    struct EffectParam param;
     for (i = 0; i < 2; i++)
         g_SeVoiceBuffers[i] = New(0x400, 0x40);
-    r = func_0899A054(2, 0);
-    if (r < 0)
-        return r;
-    r = func_08999EF8(2, 0x100);
-    if (r < 0)
-        return r;
-    r = func_0899B548(0x20);
-    if (r < 0)
-        return r;
-    p.mask = -1;
-    p.type = 3;
-    p.delay = 0;
-    p.feedback = 0;
-    p.volLeft = 0x1000;
-    p.volRight = 0x1000;
-    p.dry = 1;
-    p.wet = 1;
-    r = sceSsSetEffectParam(&p);
-    if (r < 0)
-        return r;
+    result = func_0899A054(2, 0);
+    if (result < 0)
+        return result;
+    result = func_08999EF8(2, 0x100);
+    if (result < 0)
+        return result;
+    result = func_0899B548(0x20);
+    if (result < 0)
+        return result;
+    param.mask = -1;
+    param.type = 3;
+    param.delay = 0;
+    param.feedback = 0;
+    param.volLeft = 0x1000;
+    param.volRight = 0x1000;
+    param.dry = 1;
+    param.wet = 1;
+    result = sceSsSetEffectParam(&param);
+    if (result < 0)
+        return result;
     g_SeVoices = (SeVoices *)Mem_New(0x588);
     SeVoice_Clear();
-    r = Sound_StartThread();
-    if (r < 0)
-        return r;
+    result = Sound_StartThread();
+    if (result < 0)
+        return result;
     return 0;
 }
 
@@ -88,21 +88,21 @@ int SeVoice_Shutdown(void)
     int b = func_0899ADCC();
     if (b < 0)
         return b;
-    void **p = g_SeVoiceBuffers;
+    void **bufferPtr = g_SeVoiceBuffers;
     if (g_SeVoices) {
         Mem_Free(g_SeVoices);
         g_SeVoices = 0;
     }
     int i = 0;
     do {
-        if (*p) {
+        if (*bufferPtr) {
             Holder h(i);
-            Heap_FreeOrFail(Heap_Get(0), *p);
-            *p = 0;
+            Heap_FreeOrFail(Heap_Get(0), *bufferPtr);
+            *bufferPtr = 0;
             i = h.i;
         }
         i++;
-        p++;
+        bufferPtr++;
     } while (i < 2);
     return 0;
 }
@@ -117,55 +117,55 @@ void SeVoice_UnbindBank(int a)
     func_0899AF00(a);
 }
 
-void SeVoice_SetVolume(int param_1, unsigned int param_2)
+void SeVoice_SetVolume(int id, unsigned int volume)
 {
-    int iVar1;
+    int index;
 
-    iVar1 = SeVoice_Find(param_1);
-    if (iVar1 != -1) {
-        iVar1 = iVar1 * 0x2c;
-        func_0899B81C(*(unsigned int *)((*(int *)&g_SeVoices) + iVar1 + 0x18), param_2);
-        func_0899B93C(*(unsigned int *)((*(int *)&g_SeVoices) + iVar1 + 0x18), param_2);
-        *(char *)((*(int *)&g_SeVoices) + iVar1 + 0x30) = (char)param_2;
+    index = SeVoice_Find(id);
+    if (index != -1) {
+        index = index * 0x2c;
+        func_0899B81C(*(unsigned int *)((*(int *)&g_SeVoices) + index + 0x18), volume);
+        func_0899B93C(*(unsigned int *)((*(int *)&g_SeVoices) + index + 0x18), volume);
+        *(char *)((*(int *)&g_SeVoices) + index + 0x30) = (char)volume;
     }
 }
 
-void SeVoice_FadeVolume(int p0, int p1, int p2)
+void SeVoice_FadeVolume(int id, int volume, int frames)
 {
-    int i = SeVoice_Find(p0);
-    if (i == -1)
+    int index = SeVoice_Find(id);
+    if (index == -1)
         return;
-    i = i * 0x2C;
-    if (p2 == 0) {
+    index = index * 0x2C;
+    if (frames == 0) {
         SeVoices *seVoices;
-        func_0899B81C(((SeVoices *)(((char *)g_SeVoices) + i))->voices[0].handle, p1);
-        func_0899B93C(((SeVoices *)(((char *)g_SeVoices) + i))->voices[0].handle, p1);
-        seVoices = (SeVoices *)(((char *)g_SeVoices) + i);
-        seVoices->voices[0].volume = p1;
-        seVoices->voices[0].targetVolume = p1;
+        func_0899B81C(((SeVoices *)(((char *)g_SeVoices) + index))->voices[0].handle, volume);
+        func_0899B93C(((SeVoices *)(((char *)g_SeVoices) + index))->voices[0].handle, volume);
+        seVoices = (SeVoices *)(((char *)g_SeVoices) + index);
+        seVoices->voices[0].volume = volume;
+        seVoices->voices[0].targetVolume = volume;
         return;
     }
     {
-        SeVoices *seVoices = (SeVoices *)(((char *)g_SeVoices) + i);
-        float inv = 1.0f / (float)p2;
-        seVoices->voices[0].fade = p2 | 0x30000;
+        SeVoices *seVoices = (SeVoices *)(((char *)g_SeVoices) + index);
+        float inv = 1.0f / (float)frames;
+        seVoices->voices[0].fade = frames | 0x30000;
         seVoices->voices[0].current = 0.0f;
         seVoices->voices[0].step = inv;
-        seVoices->voices[0].targetVolume = p1;
+        seVoices->voices[0].targetVolume = volume;
         seVoices->voices[0].startVolume = seVoices->voices[0].volume;
     }
 }
 
-void SeVoice_SetPan(int arg0, int arg1, int arg2, int arg3)
+void SeVoice_SetPan(int id, int pan, int arg2, int arg3)
 {
-    int temp_s1;
-    int temp_v0;
+    int offset;
+    int index;
 
-    temp_v0 = SeVoice_Find(arg0);
-    if (temp_v0 != -1) {
-        temp_s1 = temp_v0 * 0x2C;
-        func_0899B8AC((*(int *)((char *)(((*(int *)&g_SeVoices) + temp_s1)) + 0x18)), arg1);
-        func_0899B9CC((*(int *)((char *)(((*(int *)&g_SeVoices) + temp_s1)) + 0x18)), arg1);
+    index = SeVoice_Find(id);
+    if (index != -1) {
+        offset = index * 0x2C;
+        func_0899B8AC((*(int *)((char *)(((*(int *)&g_SeVoices) + offset)) + 0x18)), pan);
+        func_0899B9CC((*(int *)((char *)(((*(int *)&g_SeVoices) + offset)) + 0x18)), pan);
     }
 }
 
@@ -176,29 +176,29 @@ int SeVoice_IsPlaying(int id)
     return 1;
 }
 
-void SeVoice_ReleaseBankNotes(int arg0)
+void SeVoice_ReleaseBankNotes(int bank)
 {
-    int var_a0;
-    int var_s2;
-    int var_s3;
-    void *temp_a0;
+    int result;
+    int offset;
+    int index;
+    void *voice;
 
-    var_s3 = 0;
-    var_s2 = 0;
+    index = 0;
+    offset = 0;
     do {
-        temp_a0 = (void *)((*(int *)&g_SeVoices) + var_s2);
-        if (((*(unsigned char *)((char *)temp_a0 + 0x28)) != 0) && ((*(int *)((char *)temp_a0 + 8)) == arg0)) {
-            var_a0 = sceSsNoteOff(0, (*(int *)((char *)temp_a0 + 0x10)), (*(int *)((char *)temp_a0 + 0x14)));
-            if (var_a0 == 0) {
-                var_a0 = func_0899B6F8((*(int *)((char *)(((*(int *)&g_SeVoices) + var_s2)) + 0x18)));
+        voice = (void *)((*(int *)&g_SeVoices) + offset);
+        if (((*(unsigned char *)((char *)voice + 0x28)) != 0) && ((*(int *)((char *)voice + 8)) == bank)) {
+            result = sceSsNoteOff(0, (*(int *)((char *)voice + 0x10)), (*(int *)((char *)voice + 0x14)));
+            if (result == 0) {
+                result = func_0899B6F8((*(int *)((char *)(((*(int *)&g_SeVoices) + offset)) + 0x18)));
             }
-            if (var_a0 != 0) {
-                (*(signed char *)((char *)(((*(int *)&g_SeVoices) + var_s2)) + 0x28)) = 0;
+            if (result != 0) {
+                (*(signed char *)((char *)(((*(int *)&g_SeVoices) + offset)) + 0x28)) = 0;
             }
         }
-        var_s3 += 1;
-        var_s2 += 0x2C;
-    } while (var_s3 < 0x20);
+        index += 1;
+        offset += 0x2C;
+    } while (index < 0x20);
 }
 
 void SeVoice_ReleaseAll(void)
@@ -209,36 +209,36 @@ void SeVoice_ReleaseAll(void)
 
 int SeVoice_EndThread(void)
 {
-    int *p = ((int *)g_SeVoices);
-    unsigned char *f = &g_SeVoiceThreadRunning;
-    *f = 0;
-    sceKernelWaitThreadEnd(*p, 0);
+    int *threadPtr = ((int *)g_SeVoices);
+    unsigned char *running = &g_SeVoiceThreadRunning;
+    *running = 0;
+    sceKernelWaitThreadEnd(*threadPtr, 0);
     sceKernelDeleteThread(*((int *)g_SeVoices));
     return 0;
 }
 
 void SeVoice_Clear(void)
 {
-    int var_a1;
-    void *var_a0;
-    if (!var_a1) {
+    int index;
+    void *voice;
+    if (!index) {
     }
-    var_a0 = g_SeVoices;
-    var_a1 = 0;
-    *((int *)(((signed char *)var_a0) + 4)) = 0;
+    voice = g_SeVoices;
+    index = 0;
+    *((int *)(((signed char *)voice) + 4)) = 0;
     do {
-        *((signed char *)(((signed char *)var_a0) + 0x28)) = 0;
-        *((int *)(((signed char *)var_a0) + 8)) = 0;
-        *((int *)(((signed char *)var_a0) + 0xC)) = 0;
-        *((int *)(((signed char *)var_a0) + 0x10)) = 0;
-        *((int *)(((signed char *)var_a0) + 0x14)) = 0;
-        *((int *)(((signed char *)var_a0) + 0x18)) = 0;
-        *((signed char *)(((signed char *)var_a0) + 0x30)) = 0;
-        *((signed char *)(((signed char *)var_a0) + 0x31)) = 0;
-        *((signed char *)(((signed char *)var_a0) + 0x32)) = 0;
-        var_a1 = var_a1 + 1;
-        var_a0 = (void *)(((signed char *)var_a0) + 0x2C);
-    } while (var_a1 < 0x20);
+        *((signed char *)(((signed char *)voice) + 0x28)) = 0;
+        *((int *)(((signed char *)voice) + 8)) = 0;
+        *((int *)(((signed char *)voice) + 0xC)) = 0;
+        *((int *)(((signed char *)voice) + 0x10)) = 0;
+        *((int *)(((signed char *)voice) + 0x14)) = 0;
+        *((int *)(((signed char *)voice) + 0x18)) = 0;
+        *((signed char *)(((signed char *)voice) + 0x30)) = 0;
+        *((signed char *)(((signed char *)voice) + 0x31)) = 0;
+        *((signed char *)(((signed char *)voice) + 0x32)) = 0;
+        index = index + 1;
+        voice = (void *)(((signed char *)voice) + 0x2C);
+    } while (index < 0x20);
 }
 
 struct E {
@@ -252,21 +252,21 @@ struct E {
 int SeVoice_Find(int key)
 {
     int i;
-    int r = -1;
+    int result = -1;
     for (i = 0; i < 32; i++) {
         if (((E *)g_SeVoices)[i].used && ((E *)g_SeVoices)[i].serial == key) {
-            r = i;
+            result = i;
             break;
         }
     }
-    return r;
+    return result;
 }
 
-int SeVoice_FindFirstBit(unsigned int m)
+int SeVoice_FindFirstBit(unsigned int mask)
 {
     int i;
     for (i = 0; i < 32; i++) {
-        if ((m >> i) & 1)
+        if ((mask >> i) & 1)
             return i;
     }
     return 0;
@@ -288,14 +288,14 @@ inline void Chan_Start(struct SeVoice *seVoice, SeVoices *seVoices, unsigned cha
     seVoice->f24 = on;
 }
 
-int SeVoice_Play(int bank, int prog, int tone, int fade, int vol, int pan, unsigned char single)
+int SeVoice_Play(int bank, int program, int tone, int fade, int volume, int pan, unsigned char single)
 {
     struct SeVoice *seVoice = 0;
     bool found = false;
     if (single) {
         for (int i = 0; i < 32; i++) {
             if (g_SeVoices->voices[i].used && g_SeVoices->voices[i].bank == bank &&
-                g_SeVoices->voices[i].program == prog && g_SeVoices->voices[i].tone == tone) {
+                g_SeVoices->voices[i].program == program && g_SeVoices->voices[i].tone == tone) {
                 Sound_StopNote(g_SeVoices->voices[i].serial, 0);
                 found = true;
                 seVoice = &g_SeVoices->voices[i];
@@ -313,26 +313,26 @@ int SeVoice_Play(int bank, int prog, int tone, int fade, int vol, int pan, unsig
     }
     if (!found)
         return 0;
-    struct Tone t;
-    t.volL = fade > 0 ? 0 : (unsigned char)vol;
-    t.panL = pan;
+    struct Tone toneParam;
+    toneParam.volL = fade > 0 ? 0 : (unsigned char)volume;
+    toneParam.panL = pan;
     SeVoices *seVoices = g_SeVoices;
-    t.volR = fade > 0 ? 0 : (unsigned char)vol;
-    t.panR = pan;
-    t.f4 = 0;
-    seVoice->startVolume = fade > 0 ? 0 : (unsigned char)vol;
-    seVoice->targetVolume = vol;
-    seVoice->volume = fade > 0 ? 0 : (unsigned char)vol;
+    toneParam.volR = fade > 0 ? 0 : (unsigned char)volume;
+    toneParam.panR = pan;
+    toneParam.f4 = 0;
+    seVoice->startVolume = fade > 0 ? 0 : (unsigned char)volume;
+    seVoice->targetVolume = volume;
+    seVoice->volume = fade > 0 ? 0 : (unsigned char)volume;
     seVoice->fade = fade | (fade > 0 ? 0x20000 : 0x80000);
     seVoice->step = fade > 0 ? 1.0f / (float)fade : 0.0f;
     seVoice->current = 0.0f;
     seVoice->bank = bank;
-    seVoice->program = prog;
+    seVoice->program = program;
     seVoice->tone = tone;
-    int h = sceSsNoteOnByTone(seVoice->bank, seVoice->tone, 0x40, seVoices->serial + 1, &t);
-    if (h < 0)
+    int mask = sceSsNoteOnByTone(seVoice->bank, seVoice->tone, 0x40, seVoices->serial + 1, &toneParam);
+    if (mask < 0)
         return 0;
-    int handle = SeVoice_FindFirstBit(h << 1);
+    int handle = SeVoice_FindFirstBit(mask << 1);
     seVoices = g_SeVoices;
     seVoice->handle = handle;
     Chan_Start(seVoice, seVoices, 1);

@@ -23,33 +23,33 @@ typedef struct Effect {
 void Effect_CreateTracks(Effect *effect)
 {
     E *list = effect->list;
-    E *e = list;
-    float *src = 0;
-    int any;
+    E *entry = list;
+    float *lightPos = 0;
+    int hasLight;
     int i;
-    if (EffectList_GetLightOffset(e))
-        src = (float *)(effect->data + EffectList_GetLightOffset(list));
-    any = 0;
+    if (EffectList_GetLightOffset(entry))
+        lightPos = (float *)(effect->data + EffectList_GetLightOffset(list));
+    hasLight = 0;
     i = 0;
-    while (e->id != 0x4000) {
+    while (entry->id != 0x4000) {
         if (i < 0x20) {
-            int r = EffectTrackPool_New((int)effect->data, (int)e);
-            if (r >= 0) {
-                effect->slot[i] = r;
+            int trackId = EffectTrackPool_New((int)effect->data, (int)entry);
+            if (trackId >= 0) {
+                effect->slot[i] = trackId;
                 effect->count++;
             }
-            if (e->flag && !any)
-                any = 1;
+            if (entry->flag && !hasLight)
+                hasLight = 1;
         }
-        e++;
+        entry++;
         i++;
     }
-    if (any) {
+    if (hasLight) {
         effect->pos = (float *)EffectHeap_New(0xF0);
-        if (src) {
-            effect->pos[0] = src[0];
-            effect->pos[1] = src[1];
-            effect->pos[2] = src[2];
+        if (lightPos) {
+            effect->pos[0] = lightPos[0];
+            effect->pos[1] = lightPos[1];
+            effect->pos[2] = lightPos[2];
         }
     }
 }

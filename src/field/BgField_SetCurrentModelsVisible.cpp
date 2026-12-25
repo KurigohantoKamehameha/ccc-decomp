@@ -4,14 +4,14 @@ void BgField_SetModelsVisible(void *, int);
 
 extern "C" int BgField_Get(void);
 
-void BgField_SetCurrentModelsVisible(int arg0)
+void BgField_SetCurrentModelsVisible(int visible)
 {
-    int new_var;
-    int temp_v0;
-    new_var = arg0 & 0xFF;
-    temp_v0 = BgField_Get();
-    if (temp_v0 != 0) {
-        BgField_SetModelsVisible((void *)temp_v0, new_var);
+    int flag;
+    int bgField;
+    flag = visible & 0xFF;
+    bgField = BgField_Get();
+    if (bgField != 0) {
+        BgField_SetModelsVisible((void *)bgField, flag);
     }
 }
 }

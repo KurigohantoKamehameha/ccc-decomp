@@ -13,19 +13,20 @@ typedef struct BoneModel {
 
 void EffectBone_GetMatrix(Mat4 *out, BoneModel *model)
 {
-    Mat4 m;
-    Vfpu_Mat4Identity(&m);
+    Mat4 matrix;
+    Vfpu_Mat4Identity(&matrix);
     if (model) {
-        Mat4 r;
-        Model_GetWorldMatrixById((Model *)(model->skel + 0x3F0), model->bone, &m);
-        Mat4_Set((Mat4A *)r.m, m.m[0], m.m[1], m.m[2], m.m[3], m.m[4], m.m[5], m.m[6], m.m[7], m.m[8], m.m[9], m.m[10],
-            m.m[11], m.m[12], m.m[13], m.m[14], m.m[15]);
-        Mat4_NormalizeAxes(&r);
+        Mat4 normalized;
+        Model_GetWorldMatrixById((Model *)(model->skel + 0x3F0), model->bone, &matrix);
+        Mat4_Set((Mat4A *)normalized.m, matrix.m[0], matrix.m[1], matrix.m[2], matrix.m[3], matrix.m[4], matrix.m[5],
+            matrix.m[6], matrix.m[7], matrix.m[8], matrix.m[9], matrix.m[10], matrix.m[11], matrix.m[12], matrix.m[13],
+            matrix.m[14], matrix.m[15]);
+        Mat4_NormalizeAxes(&normalized);
         {
-            Mat4 *result = &r;
-            m = *result;
+            Mat4 *result = &normalized;
+            matrix = *result;
         }
     }
-    *out = m;
+    *out = matrix;
 }
 }

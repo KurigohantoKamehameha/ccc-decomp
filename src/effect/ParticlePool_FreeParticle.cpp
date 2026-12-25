@@ -27,11 +27,11 @@ extern "C" G g_ParticlePool;
 
 void ParticlePool_FreeParticle(Particle *particle)
 {
-    O *o = (O *)particle;
-    int i = o->slot;
-    R<G> r(&g_ParticlePool);
-    g_ParticlePool.cur = i;
-    Slot_ClearNoFail_089498A8((Item *)(g_ParticlePool.list + i));
-    if (r.p->busy > 0)
-        r.p->busy--;
+    O *view = (O *)particle;
+    int index = view->slot;
+    R<G> holder(&g_ParticlePool);
+    g_ParticlePool.cur = index;
+    Slot_ClearNoFail_089498A8((Item *)(g_ParticlePool.list + index));
+    if (holder.p->busy > 0)
+        holder.p->busy--;
 }

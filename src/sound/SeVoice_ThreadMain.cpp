@@ -29,31 +29,34 @@ static inline float ClampF(const float &v, const float &lo, const float &hi)
 
 int SeVoice_ThreadMain(void)
 {
-    int buf = 0;
+    int bufferIndex = 0;
     while (g_SeVoiceThreadRunning) {
         int i;
-        func_0899B564(g_SeVoiceBuffers[buf]);
-        func_08999F68(2, 0x8000, 0x8000, g_SeVoiceBuffers[buf]);
-        buf ^= 1;
+        func_0899B564(g_SeVoiceBuffers[bufferIndex]);
+        func_08999F68(2, 0x8000, 0x8000, g_SeVoiceBuffers[bufferIndex]);
+        bufferIndex ^= 1;
         for (i = 0; i < 32; i++) {
             unsigned int state, flags;
-            int timer, vol, changed;
+            int timer, volume, changed;
             if (!g_SeVoices->ch[i].used)
                 continue;
             state = g_SeVoices->ch[i].fade;
             flags = state >> 16;
             timer = state & 0xFFFF;
             changed = 0;
-            vol = 0;
+            volume = 0;
             if (flags & 2) {
-                vol = LerpU8(g_SeVoices->ch[i].startVolume, g_SeVoices->ch[i].targetVolume, g_SeVoices->ch[i].current);
+                volume =
+                    LerpU8(g_SeVoices->ch[i].startVolume, g_SeVoices->ch[i].targetVolume, g_SeVoices->ch[i].current);
                 changed = 1;
             } else if (flags & 4) {
-                vol = LerpU8(g_SeVoices->ch[i].startVolume, g_SeVoices->ch[i].targetVolume, g_SeVoices->ch[i].current);
+                volume =
+                    LerpU8(g_SeVoices->ch[i].startVolume, g_SeVoices->ch[i].targetVolume, g_SeVoices->ch[i].current);
                 changed = 1;
             }
             if (flags & 3) {
-                vol = LerpU8(g_SeVoices->ch[i].startVolume, g_SeVoices->ch[i].targetVolume, g_SeVoices->ch[i].current);
+                volume =
+                    LerpU8(g_SeVoices->ch[i].startVolume, g_SeVoices->ch[i].targetVolume, g_SeVoices->ch[i].current);
                 changed = 1;
             }
             if (!changed)
@@ -61,7 +64,7 @@ int SeVoice_ThreadMain(void)
             g_SeVoices->ch[i].current += g_SeVoices->ch[i].step;
             timer--;
             g_SeVoices->ch[i].current = ClampF(g_SeVoices->ch[i].current, 0.0f, 1.0f);
-            SeVoice_SetVolume(g_SeVoices->ch[i].serial, vol);
+            SeVoice_SetVolume(g_SeVoices->ch[i].serial, volume);
             if (timer < 0) {
                 if (flags & 4) {
                     Sound_StopNote(g_SeVoices->ch[i].serial, 0);

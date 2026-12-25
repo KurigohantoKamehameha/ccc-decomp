@@ -19,11 +19,11 @@ void FieldTrigger_ClearCurrent(void)
     AreaTrigger_ClearCurrent();
 }
 
-void FieldTrigger_SetCurrent(int p0, int p1)
+void FieldTrigger_SetCurrent(int current, int id)
 {
-    g_TriggerCurrent = p0;
-    g_TriggerCurrentId = p1;
-    g_TriggerLastId = p1;
+    g_TriggerCurrent = current;
+    g_TriggerCurrentId = id;
+    g_TriggerLastId = id;
 }
 
 int FieldTrigger_GetCurrent(void)
@@ -37,18 +37,18 @@ struct S1 {
     int leaveScript;
 };
 
-int FieldTrigger_GetCurrentAndScript(Vec3WA *p0Arg)
+int FieldTrigger_GetCurrentAndScript(Vec3WA *outArg)
 {
-    S1 *p0 = (S1 *)p0Arg;
-    if (!(p0 == 0)) {
-        p0->leaveScript = g_TriggerLeaveScript;
+    S1 *out = (S1 *)outArg;
+    if (!(out == 0)) {
+        out->leaveScript = g_TriggerLeaveScript;
     }
     return g_TriggerCurrent;
 }
 
-void FieldTrigger_SetLeaveScript(int x)
+void FieldTrigger_SetLeaveScript(int script)
 {
-    g_TriggerLeaveScript = x;
+    g_TriggerLeaveScript = script;
 }
 
 int FieldTrigger_GetLeaveScript(void)
@@ -61,9 +61,9 @@ int FieldTrigger_GetCurrentId(void)
     return g_TriggerCurrentId;
 }
 
-void FieldTrigger_SetLastId(int x)
+void FieldTrigger_SetLastId(int id)
 {
-    g_TriggerLastId = x;
+    g_TriggerLastId = id;
 }
 
 int FieldTrigger_GetLastId(void)
@@ -71,9 +71,9 @@ int FieldTrigger_GetLastId(void)
     return g_TriggerLastId;
 }
 
-void FieldTrigger_SetScriptValue(int x)
+void FieldTrigger_SetScriptValue(int value)
 {
-    g_TriggerScriptValue = x;
+    g_TriggerScriptValue = value;
 }
 
 int FieldTrigger_GetScriptValue(void)
@@ -81,9 +81,9 @@ int FieldTrigger_GetScriptValue(void)
     return g_TriggerScriptValue;
 }
 
-void FieldTrigger_SetZone(int a)
+void FieldTrigger_SetZone(int zone)
 {
-    AreaTrigger_SetZone(a);
+    AreaTrigger_SetZone(zone);
 }
 
 int FieldTrigger_GetZone(void)
@@ -91,9 +91,9 @@ int FieldTrigger_GetZone(void)
     return g_TriggerZone;
 }
 
-void FieldTrigger_SetZoneLeaveScript(int x)
+void FieldTrigger_SetZoneLeaveScript(int script)
 {
-    g_TriggerZoneLeaveScript = x;
+    g_TriggerZoneLeaveScript = script;
 }
 
 int FieldTrigger_GetZoneLeaveScript(void)
@@ -108,13 +108,13 @@ int FieldTrigger_GetScripts(void)
 
 int FieldTrigger_GetCurrentActor(void)
 {
-    int r0 = FieldTrigger_GetCurrent();
-    if (r0 == 0) {
+    int current = FieldTrigger_GetCurrent();
+    if (current == 0) {
         return 0;
     }
-    AreaShape *r1 = AreaShape_FindByShape((void *)r0);
-    if (r1 == 0) {
+    AreaShape *areaShape = AreaShape_FindByShape((void *)current);
+    if (areaShape == 0) {
         return 0;
     }
-    return (*(int *)&r1->owner);
+    return (*(int *)&areaShape->owner);
 }

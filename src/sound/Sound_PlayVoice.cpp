@@ -46,62 +46,62 @@ extern struct Chan g_NextStreams[1];
 extern struct SoundFade g_NextFades[1];
 }
 
-int Sound_PlayVoice(SoundView *sound, int id, int ch, unsigned char resume, int fade, int vol)
+int Sound_PlayVoice(SoundView *sound, int id, int channel, unsigned char resume, int fade, int volume)
 {
     if (id < 0 || id >= 0x32F6)
         return 0x270F;
-    if (ch == 0)
-        vol = (int)((float)vol * ((float)sound->bgmVolume / 10.0f));
+    if (channel == 0)
+        volume = (int)((float)volume * ((float)sound->bgmVolume / 10.0f));
     else
-        vol = (int)((float)vol * ((float)sound->seVolume / 10.0f));
-    struct Entry e = D_08A027DC[id];
-    if (ch == -1 || !At3_IsValidChannel(ch))
+        volume = (int)((float)volume * ((float)sound->seVolume / 10.0f));
+    struct Entry entry = D_08A027DC[id];
+    if (channel == -1 || !At3_IsValidChannel(channel))
         goto fail;
-    struct Chan c;
-    c.name = e.name;
-    c.ch = ch;
-    c.volume = (int)((float)vol * 0.25f);
-    c.loop = e.loop;
-    c.id = id;
-    c.needsData = 0;
-    c.memFile[0] = 0;
+    struct Chan stream;
+    stream.name = entry.name;
+    stream.ch = channel;
+    stream.volume = (int)((float)volume * 0.25f);
+    stream.loop = entry.loop;
+    stream.id = id;
+    stream.needsData = 0;
+    stream.memFile[0] = 0;
     if (resume) {
-        c.times[sound->index] = sound->times[id];
-        c.index = sound->index;
+        stream.times[sound->index] = sound->times[id];
+        stream.index = sound->index;
     } else {
-        c.times[0] = 0;
-        c.times[1] = 0;
-        c.index = sound->index;
+        stream.times[0] = 0;
+        stream.times[1] = 0;
+        stream.index = sound->index;
     }
-    struct SoundFade f;
+    struct SoundFade fadeState;
     if (fade > 0) {
-        f.mode = 0;
-        f.value = 0.0f;
-        f.step = 1.0f / (float)fade;
+        fadeState.mode = 0;
+        fadeState.value = 0.0f;
+        fadeState.step = 1.0f / (float)fade;
     } else {
-        f.mode = 2;
+        fadeState.mode = 2;
     }
-    if (!Sound_IsStreamPlaying((Sound *)sound, ch)) {
-        sound->ch[ch] = c;
-        sound->fade[ch] = f;
-        if (Sound_PlayAt3((Atrac *)&sound->ch[ch]) < 0)
+    if (!Sound_IsStreamPlaying((Sound *)sound, channel)) {
+        sound->ch[channel] = stream;
+        sound->fade[channel] = fadeState;
+        if (Sound_PlayAt3((Atrac *)&sound->ch[channel]) < 0)
             goto fail;
-        sound->ids[id] = ch;
-        if (sound->fade[ch].mode == 0)
+        sound->ids[id] = channel;
+        if (sound->fade[channel].mode == 0)
             goto start;
         goto done;
     fail:
         return 0x270F;
     } else {
-        Sound_StopAt3(ch);
-        g_SoundChannelStarted[ch] = 1;
-        g_NextStreams[ch] = c;
-        g_NextVoiceIds[ch] = id;
-        g_NextFades[ch] = f;
-        return ch;
+        Sound_StopAt3(channel);
+        g_SoundChannelStarted[channel] = 1;
+        g_NextStreams[channel] = stream;
+        g_NextVoiceIds[channel] = id;
+        g_NextFades[channel] = fadeState;
+        return channel;
     }
 start:
-    At3_SetVolume(ch, 0);
+    At3_SetVolume(channel, 0);
 done:
-    return ch;
+    return channel;
 }

@@ -4,31 +4,31 @@
 extern "C" {
 #endif
 
-float Effect_GetMaxLife(void *actorEffect)
+float Effect_GetMaxLife(void *effect)
 {
-    float temp_f0;
-    float var_f20;
-    int temp_v0;
-    int var_s1;
-    void *var_s0;
+    float life;
+    float maxLife;
+    int track;
+    int index;
+    void *cursor;
 
-    var_f20 = 0.0f;
-    if ((int)(*(unsigned char *)((char *)actorEffect + 0xD2)) > 0) {
-        var_s1 = 0;
-        var_s0 = actorEffect;
+    maxLife = 0.0f;
+    if ((int)(*(unsigned char *)((char *)effect + 0xD2)) > 0) {
+        index = 0;
+        cursor = effect;
         do {
-            temp_v0 = EffectTrackPool_Get(((*(short *)((char *)var_s0 + 0x92))));
-            if (temp_v0 != 0) {
-                temp_f0 = EffectTrack_GetMaxLife(temp_v0);
-                if (!(temp_f0 <= var_f20)) {
-                    var_f20 = temp_f0;
+            track = EffectTrackPool_Get(((*(short *)((char *)cursor + 0x92))));
+            if (track != 0) {
+                life = EffectTrack_GetMaxLife(track);
+                if (!(life <= maxLife)) {
+                    maxLife = life;
                 }
             }
-            var_s1 += 1;
-            var_s0 += 2;
-        } while (var_s1 < 0x20);
+            index += 1;
+            cursor += 2;
+        } while (index < 0x20);
     }
-    return var_f20;
+    return maxLife;
 }
 
 #ifdef __cplusplus

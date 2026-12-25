@@ -15,21 +15,21 @@ typedef struct P {
 
 void Particle_GetWorldPos(Particle *particle, Vec3 *out)
 {
-    int on = KeyAnim_IsFlag4((KeyAnim *)particle->offsetAnim);
-    short f;
-    if (on) {
-        Mat4 m;
-        Mat4_RotateYXZ(&m, &m, particle->rotation.x, particle->rotation.y, particle->rotation.z);
-        Mat4_TransformDir((float *)out, (const float *)&particle->offset, (const float *)&m);
+    int hasOffset = KeyAnim_IsFlag4((KeyAnim *)particle->offsetAnim);
+    short flags;
+    if (hasOffset) {
+        Mat4 rotMatrix;
+        Mat4_RotateYXZ(&rotMatrix, &rotMatrix, particle->rotation.x, particle->rotation.y, particle->rotation.z);
+        Mat4_TransformDir((float *)out, (const float *)&particle->offset, (const float *)&rotMatrix);
         Vfpu_Vec3Add(out, out, &particle->position);
     } else {
         *out = particle->position;
     }
-    f = ((P *)EffectContext_GetEffect())->flags;
-    on = 0;
-    if ((f & 1) || (f & 2) || (f & 4) || (f & 0x20))
-        on = 1;
-    if (on)
+    flags = ((P *)EffectContext_GetEffect())->flags;
+    hasOffset = 0;
+    if ((flags & 1) || (flags & 2) || (flags & 4) || (flags & 0x20))
+        hasOffset = 1;
+    if (hasOffset)
         Mat4_TransformPoint((float *)out, (const float *)out, (const float *)(((P *)EffectContext_GetEffect())->d));
 }
 }

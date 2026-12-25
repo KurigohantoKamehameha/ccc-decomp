@@ -24,21 +24,21 @@ extern "C" {
 extern Mat4A D_08AEFE80;
 }
 
-Mat4A *Emitter_BuildRotation(Emitter *emitter, void *r)
+Mat4A *Emitter_BuildRotation(Emitter *emitter, void *rotation)
 {
     Vfpu_Mat4Identity(&D_08AEFE80);
-    if (!((-0.00001f < ((V3 *)r)->v[0] < 0.00001f) && (-0.00001f < ((V3 *)r)->v[1] < 0.00001f) &&
-            (-0.00001f < ((V3 *)r)->v[2] < 0.00001f))) {
-        if (((V3 *)r)->x != 0.0f && ((V3 *)r)->y == 0.0f && ((V3 *)r)->z == 0.0f) {
-            sceVfpuMatrix4RotX(&D_08AEFE80, &D_08AEFE80, ((V3 *)r)->x);
+    if (!((-0.00001f < ((V3 *)rotation)->v[0] < 0.00001f) && (-0.00001f < ((V3 *)rotation)->v[1] < 0.00001f) &&
+            (-0.00001f < ((V3 *)rotation)->v[2] < 0.00001f))) {
+        if (((V3 *)rotation)->x != 0.0f && ((V3 *)rotation)->y == 0.0f && ((V3 *)rotation)->z == 0.0f) {
+            sceVfpuMatrix4RotX(&D_08AEFE80, &D_08AEFE80, ((V3 *)rotation)->x);
             return &D_08AEFE80;
         }
-        if (((V3 *)r)->x == 0.0f && ((V3 *)r)->y != 0.0f && ((V3 *)r)->z == 0.0f) {
-            sceVfpuMatrix4RotY(&D_08AEFE80, &D_08AEFE80, ((V3 *)r)->y);
+        if (((V3 *)rotation)->x == 0.0f && ((V3 *)rotation)->y != 0.0f && ((V3 *)rotation)->z == 0.0f) {
+            sceVfpuMatrix4RotY(&D_08AEFE80, &D_08AEFE80, ((V3 *)rotation)->y);
             return &D_08AEFE80;
         }
-        if (((V3 *)r)->x == 0.0f && ((V3 *)r)->y == 0.0f && ((V3 *)r)->z != 0.0f) {
-            sceVfpuMatrix4RotZ(&D_08AEFE80, &D_08AEFE80, ((V3 *)r)->z);
+        if (((V3 *)rotation)->x == 0.0f && ((V3 *)rotation)->y == 0.0f && ((V3 *)rotation)->z != 0.0f) {
+            sceVfpuMatrix4RotZ(&D_08AEFE80, &D_08AEFE80, ((V3 *)rotation)->z);
             return &D_08AEFE80;
         }
         float z, y, x;
@@ -47,33 +47,33 @@ Mat4A *Emitter_BuildRotation(Emitter *emitter, void *r)
         z = ((O *)emitter)->rot.z;
         switch (((O *)emitter)->order) {
         case 0: {
-            Mat4A t;
-            Mat4_RotateLocalXYZ((Mat4 *)&t, (Mat4 *)&D_08AEFE80, x, y, z);
+            Mat4A temp;
+            Mat4_RotateLocalXYZ((Mat4 *)&temp, (Mat4 *)&D_08AEFE80, x, y, z);
             break;
         }
         case 1: {
-            Mat4A t;
-            Mat4_RotateLocalXZY((Mat4 *)&t, (Mat4 *)&D_08AEFE80, x, y, z);
+            Mat4A temp;
+            Mat4_RotateLocalXZY((Mat4 *)&temp, (Mat4 *)&D_08AEFE80, x, y, z);
             break;
         }
         case 2: {
-            Mat4A t;
-            Mat4_RotateLocalYXZ((Mat4 *)&t, (Mat4 *)&D_08AEFE80, x, y, z);
+            Mat4A temp;
+            Mat4_RotateLocalYXZ((Mat4 *)&temp, (Mat4 *)&D_08AEFE80, x, y, z);
             break;
         }
         case 3: {
-            Mat4A t;
-            Mat4_RotateLocalYZX((Mat4 *)&t, (Mat4 *)&D_08AEFE80, x, y, z);
+            Mat4A temp;
+            Mat4_RotateLocalYZX((Mat4 *)&temp, (Mat4 *)&D_08AEFE80, x, y, z);
             break;
         }
         case 4: {
-            Mat4A t;
-            Mat4_RotateLocalZXY((Mat4 *)&t, (Mat4 *)&D_08AEFE80, x, y, z);
+            Mat4A temp;
+            Mat4_RotateLocalZXY((Mat4 *)&temp, (Mat4 *)&D_08AEFE80, x, y, z);
             break;
         }
         case 5: {
-            Mat4A t;
-            Mat4_RotateLocalZYX((Mat4 *)&t, (Mat4 *)&D_08AEFE80, x, y, z);
+            Mat4A temp;
+            Mat4_RotateLocalZYX((Mat4 *)&temp, (Mat4 *)&D_08AEFE80, x, y, z);
             break;
         }
         }

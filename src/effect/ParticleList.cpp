@@ -11,9 +11,9 @@ void ParticleList_Init(ParticleList *particleList)
     particleList->count = 0;
 }
 
-void ParticleList_Free(int a)
+void ParticleList_Free(int particleList)
 {
-    ParticleList_FreeAll((void *)a);
+    ParticleList_FreeAll((void *)particleList);
 }
 
 struct Arg1 {
@@ -27,48 +27,48 @@ struct S1 {
     unsigned short count;
 };
 
-void ParticleList_Spawn(void *s1, ParticleSpawn *particleSpawn)
+void ParticleList_Spawn(void *particleList, ParticleSpawn *particleSpawn)
 {
-    int id = ParticlePool_New((int)((Arg1 *)particleSpawn));
-    if (id < 0)
+    int nodeId = ParticlePool_New((int)((Arg1 *)particleSpawn));
+    if (nodeId < 0)
         return;
-    ParticlePool_Get(id);
-    if (((S1 *)s1)->first >= 0) {
-        struct Particle *particle = (Particle *)ParticlePool_Get(((S1 *)s1)->next);
+    ParticlePool_Get(nodeId);
+    if (((S1 *)particleList)->first >= 0) {
+        struct Particle *particle = (Particle *)ParticlePool_Get(((S1 *)particleList)->next);
         {
-            short v = id;
+            short v = nodeId;
             particle->next = v;
         }
 
-        ((S1 *)s1)->next = id;
+        ((S1 *)particleList)->next = nodeId;
     } else {
-        ((S1 *)s1)->first = id;
-        ((S1 *)s1)->next = id;
+        ((S1 *)particleList)->first = nodeId;
+        ((S1 *)particleList)->next = nodeId;
     }
-    ((S1 *)s1)->count++;
+    ((S1 *)particleList)->count++;
     if (((Arg1 *)particleSpawn)->emitter) {
         ((Arg1 *)particleSpawn)->emitter->flags2 |= 0x20;
     }
 }
 
-void ParticleList_FreeAll(void *arg0)
+void ParticleList_FreeAll(void *particleList)
 {
-    short var_s1;
-    int new_var;
-    short var_s2;
-    var_s1 = *((short *)(((signed char *)arg0) + 6));
-    if (var_s1 >= 0) {
-        var_s2 = var_s1;
+    short next;
+    int index;
+    short cur;
+    next = *((short *)(((signed char *)particleList) + 6));
+    if (next >= 0) {
+        cur = next;
         do {
-            new_var = (int)var_s2;
-            var_s1 = *((short *)(((signed char *)ParticlePool_Get((int)var_s1)) + 0x240));
-            ParticlePool_Free(new_var);
-            var_s2 = var_s1;
-        } while (var_s1 >= 0);
+            index = (int)cur;
+            next = *((short *)(((signed char *)ParticlePool_Get((int)next)) + 0x240));
+            ParticlePool_Free(index);
+            cur = next;
+        } while (next >= 0);
     }
-    *((short *)(((signed char *)arg0) + 6)) = -1;
-    *((short *)(((signed char *)arg0) + 8)) = -1;
-    *((short *)(((signed char *)arg0) + 0xA)) = 0;
+    *((short *)(((signed char *)particleList) + 6)) = -1;
+    *((short *)(((signed char *)particleList) + 8)) = -1;
+    *((short *)(((signed char *)particleList) + 0xA)) = 0;
 }
 
 Particle *ParticleList_First(ParticleList *particleList)
@@ -76,11 +76,11 @@ Particle *ParticleList_First(ParticleList *particleList)
     if (particleList->first < 0) {
         return 0;
     }
-    Particle *r0 = (Particle *)ParticlePool_Get(particleList->first);
+    Particle *particle = (Particle *)ParticlePool_Get(particleList->first);
     particleList->current = -1;
     particleList->previous = particleList->first;
-    particleList->nextIndex = r0->next;
-    return r0;
+    particleList->nextIndex = particle->next;
+    return particle;
 }
 
 Particle *ParticleList_Next(ParticleList *particleList)
@@ -119,9 +119,9 @@ void ParticleList_RemoveCurrent(ParticleListView *particleList)
         particleList->next = particleList->current;
     if (particleList->current >= 0) {
         ParticleView *particle = (ParticleView *)ParticlePool_Get(particleList->current);
-        ParticleView *b = (ParticleView *)ParticlePool_Get(particleList->previous);
-        particle->Set(b->Get());
-        particleList->nextIndex = b->next;
+        ParticleView *current = (ParticleView *)ParticlePool_Get(particleList->previous);
+        particle->Set(current->Get());
+        particleList->nextIndex = current->next;
         ParticlePool_Free(particleList->previous);
         particleList->previous = particleList->current;
     } else {

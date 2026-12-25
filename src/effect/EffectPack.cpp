@@ -8,12 +8,12 @@
 #include "game/psp_funcs.h"
 #include "game/slot_funcs.h"
 
-int EffectPack_IsMagicValid(void *arg0)
+int EffectPack_IsMagicValid(void *data)
 {
-    signed char temp_a0;
+    signed char thirdChar;
 
-    if (((*(signed char *)((char *)arg0 + 0)) == 0x45) && ((*(signed char *)((char *)arg0 + 1)) == 0x46) &&
-        ((temp_a0 = (*(signed char *)((char *)arg0 + 2)), (temp_a0 == 0x43)) || (temp_a0 == 0x50))) {
+    if (((*(signed char *)((char *)data + 0)) == 0x45) && ((*(signed char *)((char *)data + 1)) == 0x46) &&
+        ((thirdChar = (*(signed char *)((char *)data + 2)), (thirdChar == 0x43)) || (thirdChar == 0x50))) {
         return 1;
     }
     return 0;
@@ -41,16 +41,16 @@ struct S1 {
     unsigned short version;
 };
 
-int EffectPack_IsValid(int p0, Chunk *p1)
+int EffectPack_IsValid(int p0, Chunk *chunk)
 {
-    if (((S1 *)p1) == 0) {
+    if (((S1 *)chunk) == 0) {
         return 0;
     }
-    int r0 = EffectPack_IsMagicValid((S1 *)p1);
-    if (r0 == 0) {
+    int magicValid = EffectPack_IsMagicValid((S1 *)chunk);
+    if (magicValid == 0) {
         return 0;
     }
-    if (((S1 *)p1)->version != 0x64) {
+    if (((S1 *)chunk)->version != 0x64) {
         return 0;
     }
     return 0x1;
@@ -99,15 +99,15 @@ struct FindEffectView {
     int val;
 };
 
-int EffectPack_FindEffect(EffectPack *effectPack, const char *s)
+int EffectPack_FindEffect(EffectPack *effectPack, const char *name)
 {
-    int n = effectPack->effectCount;
-    int len = strlen(s);
-    if (!effectPack->id || !n || !s)
+    int count = effectPack->effectCount;
+    int len = strlen(name);
+    if (!effectPack->id || !count || !name)
         return 0;
-    for (int i = 0; i < n; i++) {
-        const char *nm = ((FindEffectView *)effectPack->effects)[i].name;
-        if (nm && strncasecmp(s, nm, len) == 0)
+    for (int i = 0; i < count; i++) {
+        const char *entryName = ((FindEffectView *)effectPack->effects)[i].name;
+        if (entryName && strncasecmp(name, entryName, len) == 0)
             return ((FindEffectView *)effectPack->effects)[i].val;
     }
     return 0;
@@ -122,11 +122,11 @@ typedef struct C {
 void EffectPack_BindTexture(EffectPack *effectPack, int id, int unused, int wrap)
 {
     int i;
-    C *c;
+    C *cache;
     if (effectPack == 0)
         return;
-    c = (C *)&D_08AF0C9C;
-    if (c->t == effectPack && c->id == id && c->wrap == wrap)
+    cache = (C *)&D_08AF0C9C;
+    if (cache->t == effectPack && cache->id == id && cache->wrap == wrap)
         return;
     for (i = 0; i < effectPack->textureCount; i++) {
         if (EffectTexture_GetId((EffectTexture *)(((void **)effectPack->textures)[i])) == id) {
@@ -136,9 +136,9 @@ void EffectPack_BindTexture(EffectPack *effectPack, int id, int unused, int wrap
             sceGuTexFilter(1, 1);
             sceGuMaterial(1, -1);
             EffectTexture_Bind((EffectTexture *)(((void **)effectPack->textures)[i]), id);
-            c->t = effectPack;
-            c->id = id;
-            c->wrap = wrap;
+            cache->t = effectPack;
+            cache->id = id;
+            cache->wrap = wrap;
             break;
         }
     }
@@ -146,24 +146,24 @@ void EffectPack_BindTexture(EffectPack *effectPack, int id, int unused, int wrap
 
 void EffectPack_PrepareModels(EffectPack *effectPack)
 {
-    unsigned char bVar1;
-    void *p0;
-    int iVar2;
-    int new_var;
+    unsigned char count;
+    void *model;
+    int offset;
+    int index;
     if (((int)effectPack) != 0) {
-        bVar1 = *((unsigned char *)(((int)effectPack) + 0x20));
-        new_var = (new_var < ((int)((unsigned int)bVar1))) * 0;
-        new_var = new_var;
-        iVar2 = new_var;
-        if (new_var < bVar1) {
+        count = *((unsigned char *)(((int)effectPack) + 0x20));
+        index = (index < ((int)((unsigned int)count))) * 0;
+        index = index;
+        offset = index;
+        if (index < count) {
             do {
-                p0 = *((void **)((*((int *)(((int)effectPack) + 0x10))) + iVar2));
-                if (p0 != (void *)0x0) {
-                    EffectModel_Prepare((EffectModel *)p0);
+                model = *((void **)((*((int *)(((int)effectPack) + 0x10))) + offset));
+                if (model != (void *)0x0) {
+                    EffectModel_Prepare((EffectModel *)model);
                 }
-                new_var = new_var + 1;
-                iVar2 = iVar2 + 4;
-            } while (new_var < ((int)((unsigned int)bVar1)));
+                index = index + 1;
+                offset = offset + 4;
+            } while (index < ((int)((unsigned int)count)));
         }
     }
 }

@@ -7,9 +7,9 @@
 #include "game/vec.h"
 #include "game/vfpu_funcs.h"
 
-void EffectContext_SetEffect(int p0)
+void EffectContext_SetEffect(int effect)
 {
-    g_EffectContext.effect = p0;
+    g_EffectContext.effect = effect;
 }
 
 struct G {
@@ -28,8 +28,8 @@ void EffectContext_UpdateInverse(void)
 void EffectContext_UpdateWorldView(void)
 {
     char buf[0x40];
-    void *r = EffectCamera_GetView(buf);
-    Vfpu_Mat4Mul(((G *)&g_EffectContext)->b, r, ((G *)&g_EffectContext)->p + 0x10);
+    void *view = EffectCamera_GetView(buf);
+    Vfpu_Mat4Mul(((G *)&g_EffectContext)->b, view, ((G *)&g_EffectContext)->p + 0x10);
 }
 
 void EffectContext_BeginUpdateStub(void)
@@ -38,16 +38,16 @@ void EffectContext_BeginUpdateStub(void)
 
 void EffectContext_Init(void)
 {
-    Mat4 *m = ((Mat4 *)&g_EffectContext);
-    Mat4 *a, *b;
-    Vfpu_Mat4Identity(&m[0]);
-    Vfpu_Mat4Identity(&m[1]);
-    a = &m[2];
-    Vfpu_Mat4Identity(a);
-    b = &m[3];
-    Vfpu_Mat4Identity(b);
-    sceVfpuMatrix4RotX(a, a, Math_DegToRad(-90.0f));
-    sceVfpuMatrix4RotY(b, b, Math_DegToRad(90.0f));
+    Mat4 *matrices = ((Mat4 *)&g_EffectContext);
+    Mat4 *rotX, *rotY;
+    Vfpu_Mat4Identity(&matrices[0]);
+    Vfpu_Mat4Identity(&matrices[1]);
+    rotX = &matrices[2];
+    Vfpu_Mat4Identity(rotX);
+    rotY = &matrices[3];
+    Vfpu_Mat4Identity(rotY);
+    sceVfpuMatrix4RotX(rotX, rotX, Math_DegToRad(-90.0f));
+    sceVfpuMatrix4RotY(rotY, rotY, Math_DegToRad(90.0f));
 }
 
 void EffectContext_BeginUpdate(Effect *effect)
@@ -78,18 +78,18 @@ typedef struct View {
 
 void EffectContext_UpdateFrustum(void)
 {
-    M4 m;
+    M4 viewMatrix;
     Vec3 eye;
     Vec3 at;
     Vec3 dir;
     Vec4A vp;
-    Vec3 c[4];
+    Vec3 corners[4];
     float aspect;
-    float h;
-    float w;
+    float height;
+    float width;
     int i;
-    EffectCamera_GetView(&m);
-    Vfpu_Mat4InverseRigid((Mat4A *)&((View *)&g_EffectContext)->view, (Mat4A *)&m);
+    EffectCamera_GetView(&viewMatrix);
+    Vfpu_Mat4InverseRigid((Mat4A *)&((View *)&g_EffectContext)->view, (Mat4A *)&viewMatrix);
     ((View *)&g_EffectContext)->view.r[3].x = 0.0f;
     ((View *)&g_EffectContext)->view.r[3].y = 0.0f;
     ((View *)&g_EffectContext)->view.r[3].z = 0.0f;
@@ -113,45 +113,45 @@ void EffectContext_UpdateFrustum(void)
     ((View *)&g_EffectContext)->depth = 100.0f;
     EffectCamera_GetVec2B0((Vec4 *)&vp);
     aspect = vp.z / vp.w;
-    h = Vfpu_Tanf(EffectCamera_GetFov() * 1.5f * 0.5f) * 100.0f;
-    w = -(h / aspect);
-    h = -h;
-    Vfpu_Vec3Set(&c[0], ((View *)&g_EffectContext)->dist, 0.0f, h);
-    Vfpu_Vec3Set(&c[1], -((View *)&g_EffectContext)->dist, 0.0f, h);
-    Vfpu_Vec3Set(&c[2], 0.0f, -((View *)&g_EffectContext)->dist, w);
-    Vfpu_Vec3Set(&c[3], 0.0f, ((View *)&g_EffectContext)->dist, w);
+    height = Vfpu_Tanf(EffectCamera_GetFov() * 1.5f * 0.5f) * 100.0f;
+    width = -(height / aspect);
+    height = -height;
+    Vfpu_Vec3Set(&corners[0], ((View *)&g_EffectContext)->dist, 0.0f, height);
+    Vfpu_Vec3Set(&corners[1], -((View *)&g_EffectContext)->dist, 0.0f, height);
+    Vfpu_Vec3Set(&corners[2], 0.0f, -((View *)&g_EffectContext)->dist, width);
+    Vfpu_Vec3Set(&corners[3], 0.0f, ((View *)&g_EffectContext)->dist, width);
     for (i = 0; i < 4; i++)
-        Vfpu_Vec3Set(&((View *)&g_EffectContext)->corner[i], c[i].x, c[i].y, c[i].z);
+        Vfpu_Vec3Set(&((View *)&g_EffectContext)->corner[i], corners[i].x, corners[i].y, corners[i].z);
 }
 
-bool EffectContext_IsOutsideView(float x, float y, float z, float r)
+bool EffectContext_IsOutsideView(float x, float y, float z, float radius)
 {
-    Vec3 p;
-    Vec3 n;
-    float d;
-    p.x = x;
-    p.y = y;
-    p.z = z;
-    d = r - z;
-    if (d < g_EffectContext.distance)
+    Vec3 point;
+    Vec3 normal;
+    float depth;
+    point.x = x;
+    point.y = y;
+    point.z = z;
+    depth = radius - z;
+    if (depth < g_EffectContext.distance)
         return true;
-    if (!(d <= g_EffectContext.depth))
+    if (!(depth <= g_EffectContext.depth))
         return true;
-    n = g_EffectContext.corners[0];
-    Vfpu_Vec3Normalize(&n, &n);
-    if (Vfpu_Vec3Dot(&n, &p) < -r)
+    normal = g_EffectContext.corners[0];
+    Vfpu_Vec3Normalize(&normal, &normal);
+    if (Vfpu_Vec3Dot(&normal, &point) < -radius)
         return true;
-    n = g_EffectContext.corners[1];
-    Vfpu_Vec3Normalize(&n, &n);
-    if (Vfpu_Vec3Dot(&n, &p) < -r)
+    normal = g_EffectContext.corners[1];
+    Vfpu_Vec3Normalize(&normal, &normal);
+    if (Vfpu_Vec3Dot(&normal, &point) < -radius)
         return true;
-    n = g_EffectContext.corners[2];
-    Vfpu_Vec3Normalize(&n, &n);
-    if (Vfpu_Vec3Dot(&n, &p) < -r)
+    normal = g_EffectContext.corners[2];
+    Vfpu_Vec3Normalize(&normal, &normal);
+    if (Vfpu_Vec3Dot(&normal, &point) < -radius)
         return true;
-    n = g_EffectContext.corners[3];
-    Vfpu_Vec3Normalize(&n, &n);
-    if (Vfpu_Vec3Dot(&n, &p) < -r)
+    normal = g_EffectContext.corners[3];
+    Vfpu_Vec3Normalize(&normal, &normal);
+    if (Vfpu_Vec3Dot(&normal, &point) < -radius)
         return true;
     return false;
 }

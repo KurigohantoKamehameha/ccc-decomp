@@ -33,41 +33,44 @@ extern int sceAtracGetBufferInfoForResetting(int, int, BufInfo *);
 
 int Atrac_Rewind(Atrac *atrac, int u, int id, int sample)
 {
-    int r = 0;
-    int n = 0;
+    int result = 0;
+    int readSize = 0;
     if (sample) {
-        BufInfo bi;
-        sceAtracGetBufferInfoForResetting(id, sample, &bi);
-        if (bi.minWriteByte) {
+        BufInfo bufInfo;
+        sceAtracGetBufferInfoForResetting(id, sample, &bufInfo);
+        if (bufInfo.minWriteByte) {
             if (atrac->memFile)
-                n = MemFile_Read(atrac->memFile, atrac->memFileSize, bi.writePos, bi.filePos, bi.writableByte);
+                readSize = MemFile_Read(
+                    atrac->memFile, atrac->memFileSize, bufInfo.writePos, bufInfo.filePos, bufInfo.writableByte);
             else
-                n = File_ReadAsync(
-                    atrac->binder, (const char *)atrac->name, (int)bi.writePos, bi.filePos, bi.writableByte, 1);
-            if (n < 0)
-                return r;
+                readSize = File_ReadAsync(atrac->binder, (const char *)atrac->name, (int)bufInfo.writePos,
+                    bufInfo.filePos, bufInfo.writableByte, 1);
+            if (readSize < 0)
+                return result;
         }
-        r = sceAtracResetPlayPosition(id, sample, n, 0);
+        result = sceAtracResetPlayPosition(id, sample, readSize, 0);
     }
-    return r;
+    return result;
 }
 
 int Atrac_Open(Atrac *atrac, int arg1)
 {
-    int ok, n;
+    int ok, readSize;
     atrac->heapBuffer = g_At3StreamBuffers[atrac->channel];
     atrac->bufferSize = 0x20000;
     ok = 1;
     if (atrac->memFile) {
-        n = MemFile_Read(atrac->memFile, atrac->memFileSize, (unsigned char *)atrac->heapBuffer, 0, atrac->bufferSize);
+        readSize =
+            MemFile_Read(atrac->memFile, atrac->memFileSize, (unsigned char *)atrac->heapBuffer, 0, atrac->bufferSize);
     } else {
         if (func_0897AA14(&atrac->binder))
             ok = 0;
-        n = File_ReadAsync(atrac->binder, (const char *)atrac->name, (int)atrac->heapBuffer, 0, atrac->bufferSize, 1);
+        readSize =
+            File_ReadAsync(atrac->binder, (const char *)atrac->name, (int)atrac->heapBuffer, 0, atrac->bufferSize, 1);
     }
     atrac->atracId = -1;
     if (ok) {
-        atrac->atracId = sceAtracSetDataAndGetID(atrac->heapBuffer, n);
+        atrac->atracId = sceAtracSetDataAndGetID(atrac->heapBuffer, readSize);
         if (atrac->atracId < 0)
             ok = 0;
         else
@@ -77,10 +80,10 @@ int Atrac_Open(Atrac *atrac, int arg1)
         int st = 0;
         unsigned int lp = 0;
         sceAtracGetLoopStatus(atrac->atracId, &st, &lp);
-        int num = 0;
+        int loopNum = 0;
         if (atrac->loop == 1)
-            num = -1;
-        sceAtracSetLoopNum(atrac->atracId, num);
+            loopNum = -1;
+        sceAtracSetLoopNum(atrac->atracId, loopNum);
     }
     if (!ok) {
         Atrac_Close(atrac);
@@ -131,13 +134,13 @@ void Atrac_GetStreamInfo(Atrac *atrac)
 {
     unsigned char *buf;
     unsigned int size, pos;
-    int r;
+    int result;
     if (atrac->needsData) {
         Atrac_AddData(atrac);
         return;
     }
-    r = sceAtracGetStreamDataInfo(atrac->atracId, &buf, &size, &pos);
-    if (size == 0 || r < 0)
+    result = sceAtracGetStreamDataInfo(atrac->atracId, &buf, &size, &pos);
+    if (size == 0 || result < 0)
         return;
     if (atrac->memFile) {
         MemFile_Read(atrac->memFile, atrac->memFileSize, buf, pos, size);
@@ -150,10 +153,10 @@ void Atrac_GetStreamInfo(Atrac *atrac)
 
 void Atrac_AddData(Atrac *atrac)
 {
-    int n = File_GetReadSize(atrac->binder);
-    if (n < 0)
+    int readSize = File_GetReadSize(atrac->binder);
+    if (readSize < 0)
         return;
-    if (sceAtracAddStreamData(atrac->atracId, n) < 0)
+    if (sceAtracAddStreamData(atrac->atracId, readSize) < 0)
         return;
     atrac->needsData = 0;
 }

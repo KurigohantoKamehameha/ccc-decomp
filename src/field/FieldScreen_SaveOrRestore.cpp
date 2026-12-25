@@ -43,7 +43,7 @@ void FieldScreen_SaveOrRestore(unsigned char restore)
 {
     ScreenFilter *screenFilter = (ScreenFilter *)ScreenFilter_Get();
     FieldWave *fieldWave = (FieldWave *)BgField_GetWave();
-    C *c = (C *)BgField_GetFog();
+    C *fog = (C *)BgField_GetFog();
     if (!restore) {
         g_SavedFieldState.waveOn = fieldWave->on;
         g_SavedFieldState.waveAmplitude = fieldWave->amplitude;
@@ -53,11 +53,11 @@ void FieldScreen_SaveOrRestore(unsigned char restore)
         g_SavedFieldState.waveColor = fieldWave->color;
         g_SavedFieldState.waveFade = fieldWave->fade;
         g_SavedFieldState.waveSteps = fieldWave->steps;
-        g_SavedFieldState.fogOn = c->on;
-        g_SavedFieldState.fogColor = c->color;
-        g_SavedFieldState.fogNear = c->near;
-        g_SavedFieldState.fogFar = c->far;
-        g_SavedFieldState.f34 = c->f10;
+        g_SavedFieldState.fogOn = fog->on;
+        g_SavedFieldState.fogColor = fog->color;
+        g_SavedFieldState.fogNear = fog->near;
+        g_SavedFieldState.fogFar = fog->far;
+        g_SavedFieldState.f34 = fog->f10;
         g_SavedFieldState.bloomOn = g_GameState.screenParams[0];
         g_SavedFieldState.bloomBrightness = g_GameState.screenParams[1];
         g_SavedFieldState.bloomSmoothing = g_GameState.screenParams[2];
@@ -76,11 +76,11 @@ void FieldScreen_SaveOrRestore(unsigned char restore)
         fieldWave->color = g_SavedFieldState.waveColor;
         fieldWave->fade = g_SavedFieldState.waveFade;
         fieldWave->steps = g_SavedFieldState.waveSteps;
-        c->on = g_SavedFieldState.fogOn;
-        c->color = g_SavedFieldState.fogColor;
-        c->near = g_SavedFieldState.fogNear;
-        c->far = g_SavedFieldState.fogFar;
-        c->f10 = g_SavedFieldState.f34;
+        fog->on = g_SavedFieldState.fogOn;
+        fog->color = g_SavedFieldState.fogColor;
+        fog->near = g_SavedFieldState.fogNear;
+        fog->far = g_SavedFieldState.fogFar;
+        fog->f10 = g_SavedFieldState.f34;
         g_GameState.screenParams[0] = g_SavedFieldState.bloomOn;
         g_GameState.screenParams[1] = g_SavedFieldState.bloomBrightness;
         g_GameState.screenParams[2] = g_SavedFieldState.bloomSmoothing;

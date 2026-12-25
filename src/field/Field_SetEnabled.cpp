@@ -2,14 +2,14 @@
 extern "C" {
 int FieldScene_SetEnabled(int, int, int);
 
-void Field_SetEnabled(int arg0, int arg1)
+void Field_SetEnabled(int enabled, int skip)
 {
-    short new_var;
-    int temp_v0;
-    new_var = arg0 & 0xFF;
-    temp_v0 = Field_Get();
-    if (temp_v0 != 0) {
-        FieldScene_SetEnabled(temp_v0, new_var, arg1);
+    short flag;
+    int scene;
+    flag = enabled & 0xFF;
+    scene = Field_Get();
+    if (scene != 0) {
+        FieldScene_SetEnabled(scene, flag, skip);
     }
 }
 }

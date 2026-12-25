@@ -4,47 +4,47 @@
 #include "game/story_vars.h"
 #include "game/var_funcs.h"
 
-int Area_GetBattleArea(int p0)
+int Area_GetBattleArea(int areaId)
 {
-    int res = -1;
-    switch (p0) {
+    int result = -1;
+    switch (areaId) {
     case 0x5A:
     case 0x5B:
     case 0x5C:
     case 0x3E7:
-        res = 0x82;
+        result = 0x82;
         break;
     case 0x46:
     case 0x4F:
-        res = 0x8B;
+        result = 0x8B;
         break;
     case 0x3F:
     case 0x5D:
     case 0x5E:
     case 0x5F:
-        res = 0x83;
+        result = 0x83;
         break;
     case 0x40:
     case 0x60:
     case 0x61:
     case 0x62:
-        res = 0x84;
+        result = 0x84;
         break;
     case 0x63:
     case 0x64:
     case 0x65:
     case 0x7A:
-        res = 0x85;
+        result = 0x85;
         break;
     case 0x66:
     case 0x67:
     case 0x68:
     case 0x74:
     case 0x7C:
-        res = 0x86;
+        result = 0x86;
         break;
     case 0x384:
-        res = 0x86;
+        result = 0x86;
         break;
     case 0x69:
     case 0x6A:
@@ -53,46 +53,46 @@ int Area_GetBattleArea(int p0)
     case 0x76:
     case 0x77:
     case 0x7B:
-        res = 0x87;
+        result = 0x87;
         break;
     case 0x6E:
-        res = 0x89;
+        result = 0x89;
         break;
     case 0x70:
-        res = 0x8A;
+        result = 0x8A;
         break;
     case 0x96:
-        res = 0x96;
+        result = 0x96;
         break;
     case 0x97:
-        res = 0x97;
+        result = 0x97;
         break;
     case 0x98:
-        res = 0x98;
+        result = 0x98;
         break;
     case 0x99:
-        res = 0x99;
+        result = 0x99;
         break;
     case 0x9A:
-        res = 0x9A;
+        result = 0x9A;
         break;
     case 0x9B:
-        res = 0x9B;
+        result = 0x9B;
         break;
     case 0x9C:
-        res = 0x9C;
+        result = 0x9C;
         break;
     case 0x9D:
-        res = 0x9D;
+        result = 0x9D;
         break;
     case 0xA2:
-        res = 0xA2;
+        result = 0xA2;
         break;
     case 0x385:
-        res = 0x9A;
+        result = 0x9A;
         break;
     case 0x88:
-        res = 0x88;
+        result = 0x88;
         break;
     case 0xB4:
     case 0xB5:
@@ -124,26 +124,26 @@ int Area_GetBattleArea(int p0)
     case 0xCF:
     case 0xD0:
     case 0xD1:
-        res = 0x8C;
+        result = 0x8C;
         break;
     case 0x45:
         if (Var_Get(VAR_SERVANT_ID) == 0x11) {
-            res = 0x9E;
+            result = 0x9E;
         } else if (Var_Get(VAR_SERVANT_ID) == 0x12) {
-            res = 0x9F;
+            result = 0x9F;
         } else if (Var_Get(VAR_SERVANT_ID) == 0x13) {
-            res = 0xA0;
+            result = 0xA0;
         } else if (Var_Get(VAR_SERVANT_ID) == 0x14) {
-            res = 0xA1;
+            result = 0xA1;
         }
         break;
     }
-    return res;
+    return result;
 }
 
-int Area_GetPakKind(int a)
+int Area_GetPakKind(int areaId)
 {
-    switch (a) {
+    switch (areaId) {
     case 1:
     case 2:
     case 3:
@@ -265,9 +265,9 @@ int Area_GetChapter(int id)
     return -1;
 }
 
-int Area_GetSaveIndex(int p0)
+int Area_GetSaveIndex(int areaId)
 {
-    switch (p0) {
+    switch (areaId) {
     case 0x5A:
         return 0x0;
     case 0x5B:
@@ -399,19 +399,19 @@ int Area_GetSaveIndex(int p0)
     return -1;
 }
 
-int Area_GetStartFloor(int a)
+int Area_GetStartFloor(int areaId)
 {
-    int new_var;
-    new_var = a;
-    if (new_var == 0x5A) {
+    int id;
+    id = areaId;
+    if (id == 0x5A) {
         return 1;
     }
-    return Area_GetFloor(a);
+    return Area_GetFloor(areaId);
 }
 
-int Area_GetFloor(int k)
+int Area_GetFloor(int areaId)
 {
-    switch (k) {
+    switch (areaId) {
     case 90:
         return 1;
     case 91:
@@ -476,9 +476,9 @@ int Area_GetFloor(int k)
     return 1;
 }
 
-int Area_GetFloorTextId(int k)
+int Area_GetFloorTextId(int areaId)
 {
-    switch (k) {
+    switch (areaId) {
     case 90:
         return 0x66E;
     case 91:
@@ -530,9 +530,9 @@ int Area_GetFloorTextId(int k)
     return -1;
 }
 
-int Area_UsesSecondAnkle(int a)
+int Area_UsesSecondAnkle(int areaId)
 {
-    switch (a) {
+    switch (areaId) {
     case 3:
     case 4:
     case 5:
@@ -663,9 +663,9 @@ int Area_UsesMotionPak4(void)
     return 0x1;
 }
 
-int Area_UsesDungeonPaks(int a)
+int Area_UsesDungeonPaks(int areaId)
 {
-    switch (a) {
+    switch (areaId) {
     case 136:
     case 150:
     case 151:

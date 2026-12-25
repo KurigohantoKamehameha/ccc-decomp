@@ -5,15 +5,15 @@
 #include "game/effect_list_funcs.h"
 #include "game/vfpu_funcs.h"
 
-void EffectList_Create(unsigned int *param_1, int param_2)
+void EffectList_Create(unsigned int *effectList, int count)
 {
-    unsigned int uVar1;
+    unsigned int effects;
 
-    uVar1 = (unsigned int)EffectHeap_New(param_2 * 0x170);
-    *param_1 = uVar1;
-    sceVfpuMemset((unsigned char *)uVar1, 0, param_2 * 0x170);
-    param_1[1] = param_2;
-    param_1[2] = 0;
+    effects = (unsigned int)EffectHeap_New(count * 0x170);
+    *effectList = effects;
+    sceVfpuMemset((unsigned char *)effects, 0, count * 0x170);
+    effectList[1] = count;
+    effectList[2] = 0;
 }
 
 struct Holder {
@@ -35,10 +35,10 @@ void EffectList_Destroy(EffectList *effectList)
         if (i < effectList->count) {
             off = 0;
             do {
-                Holder h(off, i);
+                Holder holder(off, i);
                 Effect_Release((Effect *)((char *)effectList->effects + off));
-                i = h.i;
-                off = h.off;
+                i = holder.i;
+                off = holder.off;
                 i++;
                 off += 0x170;
             } while (i < effectList->count);
@@ -58,7 +58,7 @@ int EffectList_GetCount(EffectList *effectList)
     return effectList->used;
 }
 
-void EffectList_Update(EffectList *effectList, float t)
+void EffectList_Update(EffectList *effectList, float dt)
 {
     int i;
     if (!((struct Effect *)effectList->effects))
@@ -67,7 +67,7 @@ void EffectList_Update(EffectList *effectList, float t)
         struct Effect *effect = &((struct Effect *)effectList->effects)[i];
         int ok = effect ? (effect->data && effect->list && effect->tracks) : 0;
         if (ok)
-            Effect_Update(effect, t);
+            Effect_Update(effect, dt);
     }
 }
 
@@ -88,12 +88,12 @@ void EffectList_DrawFront(EffectList *effectList)
     if (!((struct E *)effectList->effects))
         return;
     for (i = 0; i < effectList->count; i++) {
-        struct E *e = &((struct E *)effectList->effects)[i];
-        int ok = e ? (e->a && e->b && e->c) : 0;
+        struct E *effect = &((struct E *)effectList->effects)[i];
+        int ok = effect ? (effect->a && effect->b && effect->c) : 0;
         if (ok) {
-            int h = e->hide;
-            if (h == 0)
-                Effect_Draw((Effect *)e);
+            int hide = effect->hide;
+            if (hide == 0)
+                Effect_Draw((Effect *)effect);
         }
     }
 }
@@ -104,12 +104,12 @@ void EffectList_DrawBack(EffectList *effectList)
     if (!((struct E *)effectList->effects))
         return;
     for (i = 0; i < effectList->count; i++) {
-        struct E *e = &((struct E *)effectList->effects)[i];
-        int ok = e ? (e->a && e->b && e->c) : 0;
+        struct E *effect = &((struct E *)effectList->effects)[i];
+        int ok = effect ? (effect->a && effect->b && effect->c) : 0;
         if (ok) {
-            int h = e->hide;
-            if (h == 1)
-                Effect_Draw((Effect *)e);
+            int hide = effect->hide;
+            if (hide == 1)
+                Effect_Draw((Effect *)effect);
         }
     }
 }
@@ -120,10 +120,10 @@ void EffectList_DrawOverlay(EffectList *effectList)
     if (!((struct E *)effectList->effects))
         return;
     for (i = 0; i < effectList->count; i++) {
-        struct E *e = &((struct E *)effectList->effects)[i];
-        int ok = e ? (e->a && e->b && e->c) : 0;
-        if (ok && e->off == 1)
-            Effect_Draw((Effect *)e);
+        struct E *effect = &((struct E *)effectList->effects)[i];
+        int ok = effect ? (effect->a && effect->b && effect->c) : 0;
+        if (ok && effect->off == 1)
+            Effect_Draw((Effect *)effect);
     }
 }
 
@@ -150,19 +150,19 @@ static inline int Ok(ContainsE *e)
     return r;
 }
 
-int EffectList_Contains(void *g, void *p)
+int EffectList_Contains(void *effectList, void *effect)
 {
     int i;
-    if (((G *)g)->tab) {
-        for (i = 0; i < ((G *)g)->n; i++) {
-            if (&((G *)g)->tab[i] == ((ContainsE *)p) && Ok(&((G *)g)->tab[i]))
+    if (((G *)effectList)->tab) {
+        for (i = 0; i < ((G *)effectList)->n; i++) {
+            if (&((G *)effectList)->tab[i] == ((ContainsE *)effect) && Ok(&((G *)effectList)->tab[i]))
                 return 1;
         }
     }
     return 0;
 }
 
-unsigned short EffectList_GetLightOffset(void *arg0)
+unsigned short EffectList_GetLightOffset(void *entry)
 {
-    return (*(unsigned short *)((char *)arg0 + -2));
+    return (*(unsigned short *)((char *)entry + -2));
 }

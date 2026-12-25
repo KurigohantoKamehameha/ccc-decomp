@@ -18,18 +18,18 @@ void FieldTrap_ShowHit(Actor *actor)
 {
     Effect *effect = EffectSystem_Create(0x1007000, 1);
     if (effect) {
-        Mat44A m;
-        Vec3 v;
-        Model_GetWorldMatrixById(&actor->model, 0, &m);
-        v.x = m.m[3][0];
-        v.y = m.m[3][1];
-        v.z = m.m[3][2];
-        v.y += 0.75f;
-        effect->position = v;
-        v.x = 0.0f;
-        v.y = (actor->flags & 0x4000) ? Actor_GetYaw(actor->partner) : Actor_GetYaw(actor);
-        v.z = 0.0f;
-        effect->rotation = v;
+        Mat44A matrix;
+        Vec3 vec;
+        Model_GetWorldMatrixById(&actor->model, 0, &matrix);
+        vec.x = matrix.m[3][0];
+        vec.y = matrix.m[3][1];
+        vec.z = matrix.m[3][2];
+        vec.y += 0.75f;
+        effect->position = vec;
+        vec.x = 0.0f;
+        vec.y = (actor->flags & 0x4000) ? Actor_GetYaw(actor->partner) : Actor_GetYaw(actor);
+        vec.z = 0.0f;
+        effect->rotation = vec;
     }
     GameCamera_StartShakeEx((GameCamera *)((int)g_Camera), 4, 0x1E, 0.0f, 0.25f, 0.75f, 0.75f, 140.0f, 140.0f);
     Se(0x5E, false);

@@ -59,31 +59,32 @@ int MovieAudio_Release(MovieAudio *movieAudio)
     return 0;
 }
 
-void MovieAudio_GetWriteBuffer(void *param_1, unsigned int *param_2)
+void MovieAudio_GetWriteBuffer(void *movieAudio, unsigned int *outBuffer)
 {
-    int iVar1;
-    iVar1 = MovieAudio_GetFreeCount((MovieAudio *)param_1);
-    if (!(iVar1 < 1)) {
-        *param_2 = *((unsigned int *)((*((int *)(((int)param_1) + 4))) + ((*((int *)(((int)param_1) + 0xc))) * 4)));
+    int freeCount;
+    freeCount = MovieAudio_GetFreeCount((MovieAudio *)movieAudio);
+    if (!(freeCount < 1)) {
+        *outBuffer =
+            *((unsigned int *)((*((int *)(((int)movieAudio) + 4))) + ((*((int *)(((int)movieAudio) + 0xc))) * 4)));
     } else {
         goto dummy_label_317092;
     dummy_label_317092:;
-        *param_2 = 0;
+        *outBuffer = 0;
     }
     goto dummy_label_379181;
 dummy_label_379181:;
 }
 
-unsigned int MovieAudio_SetTime(int param_1, int param_2)
+unsigned int MovieAudio_SetTime(int movieAudio, int time)
 {
-    unsigned int new_var;
-    new_var = 0;
-    if (param_2 == (-1)) {
-        param_2 = (*((int *)(param_1 + 0x24))) + g_MovieAudioTicks;
+    unsigned int result;
+    result = 0;
+    if (time == (-1)) {
+        time = (*((int *)(movieAudio + 0x24))) + g_MovieAudioTicks;
     }
-    *((int *)(param_1 + 0x24)) = param_2;
-    *((int *)((*((int *)(param_1 + 8))) + ((*((int *)(param_1 + 0xc))) * 4))) = param_2;
-    return new_var;
+    *((int *)(movieAudio + 0x24)) = time;
+    *((int *)((*((int *)(movieAudio + 8))) + ((*((int *)(movieAudio + 0xc))) * 4))) = time;
+    return result;
 }
 
 struct S2;
@@ -97,22 +98,22 @@ struct S3 {
     int value;
 };
 
-int MovieAudio_GetTime(MovieAudio *movieAudio, int *p1Arg)
+int MovieAudio_GetTime(MovieAudio *movieAudio, int *outTime)
 {
-    S3 *p1 = (S3 *)p1Arg;
-    int ret;
-    p1->value = ((S2 *)movieAudio->times)->times[movieAudio->readIndex];
-    ret = 0x0;
-    return ret;
+    S3 *timeOut = (S3 *)outTime;
+    int result;
+    timeOut->value = ((S2 *)movieAudio->times)->times[movieAudio->readIndex];
+    result = 0x0;
+    return result;
 }
 
-int MovieAudio_Push(unsigned int *arg0)
+int MovieAudio_Push(unsigned int *movieAudio)
 {
-    sceKernelWaitSema((*(int *)((char *)arg0 + 0)), 1, 0);
-    (*(int *)((char *)arg0 + 0x14)) = (int)((*(int *)((char *)arg0 + 0x14)) + 1);
-    sceKernelSignalSema((*(int *)((char *)arg0 + 0)), 1);
-    (*(int *)((char *)arg0 + 0xC)) =
-        (int)((int)((*(int *)((char *)arg0 + 0xC)) + 1) % (int)(*(int *)((char *)arg0 + 0x18)));
+    sceKernelWaitSema((*(int *)((char *)movieAudio + 0)), 1, 0);
+    (*(int *)((char *)movieAudio + 0x14)) = (int)((*(int *)((char *)movieAudio + 0x14)) + 1);
+    sceKernelSignalSema((*(int *)((char *)movieAudio + 0)), 1);
+    (*(int *)((char *)movieAudio + 0xC)) =
+        (int)((int)((*(int *)((char *)movieAudio + 0xC)) + 1) % (int)(*(int *)((char *)movieAudio + 0x18)));
     return 0;
 }
 
@@ -128,9 +129,9 @@ int MovieAudio_GetCount(MovieAudio *movieAudio)
 
 int MovieAudio_IsEnd(MovieAudio *movieAudio)
 {
-    int l0;
-    MovieSync_GetFlags((MovieSync *)movieAudio->sync, &l0);
-    if ((l0 & 0x20) == 0) {
+    int flags;
+    MovieSync_GetFlags((MovieSync *)movieAudio->sync, &flags);
+    if ((flags & 0x20) == 0) {
         return 0;
     }
     return 0x1;
@@ -175,16 +176,16 @@ template <class T> static inline T Clamp(const T &v, const T &lo, const T &hi)
 
 int MovieAudio_Output(MovieAudio *movieAudio, void *src, void *arg2)
 {
-    int vol;
+    int volume;
     memcpy(g_MovieAudioOutput[D_08A2A170], src, movieAudio->bufferSize);
     movieAudio->readIndex = (movieAudio->readIndex + 1) % movieAudio->bufferCount;
-    vol = 0x2500;
+    volume = 0x2500;
     if (g_MoviePlayback.skipping) {
-        float t = (float)g_MoviePlayback.fadeFrame / 5.0f;
-        float v = Clamp(t, 0.0f, 1.0f);
-        vol = (int)(v * -9472.0f + 9472.0f);
+        float ratio = (float)g_MoviePlayback.fadeFrame / 5.0f;
+        float clamped = Clamp(ratio, 0.0f, 1.0f);
+        volume = (int)(clamped * -9472.0f + 9472.0f);
     }
-    func_08999F68(0, vol, vol, g_MovieAudioOutput[D_08A2A170]);
+    func_08999F68(0, volume, volume, g_MovieAudioOutput[D_08A2A170]);
     D_08A2A170 ^= 1;
     return 0;
 }
@@ -202,7 +203,7 @@ int MovieAudio_OutputCurrent(MovieAudio *movieAudio)
     return 0;
 }
 
-int MovieAudio_Init(MovieAudio *movieAudio, int size, int count, int x)
+int MovieAudio_Init(MovieAudio *movieAudio, int size, int count, int sync)
 {
     int i;
     int ret;
@@ -210,7 +211,7 @@ int MovieAudio_Init(MovieAudio *movieAudio, int size, int count, int x)
     movieAudio->times = (void *)0;
     movieAudio->bufferSize = size;
     movieAudio->bufferCount = count;
-    movieAudio->sync = x;
+    movieAudio->sync = sync;
     g_MovieAudioOutput[0] = 0;
     g_MovieAudioOutput[1] = 0;
     ret = 0;

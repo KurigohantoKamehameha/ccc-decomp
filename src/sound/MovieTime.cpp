@@ -22,21 +22,21 @@ struct I {
     I(int x) : v(x) {}
 };
 
-int MovieTime_Init(MovieTime *movieTime, int a, int b, int n)
+int MovieTime_Init(MovieTime *movieTime, int video, int audio, int capacity)
 {
-    I hn(n);
+    I hn(capacity);
     R<MovieTime> hs(movieTime);
     void *buf;
-    movieTime->video = a;
-    movieTime->audio = b;
+    movieTime->video = video;
+    movieTime->audio = audio;
     movieTime->buffer = (int *)0;
     buf = Heap_NewOrFail(Heap_Get(3), hn.v * 4, 2, 0x10, D_08A1D2C8, 0x9D);
     movieTime = hs.p;
     movieTime->buffer = (int *)buf;
-    n = hn.v;
+    capacity = hn.v;
     if (buf == 0)
         return -1;
-    movieTime->capacity = n;
+    movieTime->capacity = capacity;
     g_MovieFrameTicks = (int)(90000.0f / sceDisplayGetFramePerSec() * 2.0f);
     return 0;
 }
@@ -53,11 +53,11 @@ struct O {
     void *buf;
 };
 
-int MovieTime_Release(void *oArg)
+int MovieTime_Release(void *movieTimeArg)
 {
-    O *o = (O *)oArg;
-    if (o->buf) {
-        R<O> r(o);
+    O *movieTime = (O *)movieTimeArg;
+    if (movieTime->buf) {
+        R<O> r(movieTime);
         Heap_FreeOrFail(Heap_Get(3), r.p->buf);
         r.p->buf = 0;
     }
@@ -72,55 +72,55 @@ int MovieTime_ClearRing(MovieTime *movieTime)
     return 0;
 }
 
-unsigned int MovieTime_Push(MovieTime *movieTime, int param_2)
+unsigned int MovieTime_Push(MovieTime *movieTime, int time)
 {
     int param_1 = (int)movieTime;
-    unsigned int new_var;
-    new_var = 0;
-    if (param_2 == (-1)) {
-        param_2 = (*((int *)(param_1 + 0x1c))) + g_MovieFrameTicks;
+    unsigned int result;
+    result = 0;
+    if (time == (-1)) {
+        time = (*((int *)(param_1 + 0x1c))) + g_MovieFrameTicks;
     }
-    *((int *)(param_1 + 0x1c)) = param_2;
-    *((int *)((*((int *)(param_1 + 8))) + (2 * ((*((int *)(param_1 + 0xc))) * 2)))) = param_2;
+    *((int *)(param_1 + 0x1c)) = time;
+    *((int *)((*((int *)(param_1 + 8))) + (2 * ((*((int *)(param_1 + 0xc))) * 2)))) = time;
     *((int *)(param_1 + 0x14)) = (*((int *)(param_1 + 0x14))) + 1;
     *((int *)(param_1 + 0xc)) = ((*((int *)(param_1 + 0xc))) + 1) % (*((int *)(param_1 + 0x18)));
-    return new_var;
+    return result;
 }
 
-int MovieTime_Pop(MovieTime *movieTime, unsigned int *param_2)
+int MovieTime_Pop(MovieTime *movieTime, unsigned int *outTime)
 {
     int param_1 = (int)movieTime;
-    *param_2 = *(unsigned int *)(*(int *)(param_1 + 8) + *(int *)(param_1 + 0x10) * 4);
+    *outTime = *(unsigned int *)(*(int *)(param_1 + 8) + *(int *)(param_1 + 0x10) * 4);
     *(int *)(param_1 + 0x14) = *(int *)(param_1 + 0x14) + -1;
     *(int *)(param_1 + 0x10) = (*(int *)(param_1 + 0x10) + 1) % *(int *)(param_1 + 0x18);
-    int r = 0;
-    return r;
+    int result = 0;
+    return result;
 }
 
-inline int GetRange(int d)
+inline int GetRange(int diff)
 {
-    int r;
-    if (d >= -(g_MovieFrameTicks * 2) && d <= g_MovieFrameTicks * 4)
-        r = 1;
-    else if (d > g_MovieFrameTicks * 4)
-        r = 2;
+    int result;
+    if (diff >= -(g_MovieFrameTicks * 2) && diff <= g_MovieFrameTicks * 4)
+        result = 1;
+    else if (diff > g_MovieFrameTicks * 4)
+        result = 2;
     else
-        r = 4;
-    return r;
+        result = 4;
+    return result;
 }
 
 int MovieTime_CompareAv(MovieTime *movieTime)
 {
-    int x, y, r;
+    int audioTime, videoTime, result;
     if (!((void *)movieTime->audio))
-        r = 1;
+        result = 1;
     else if (!MovieAudio_GetCount((MovieAudio *)movieTime->audio) ||
              !MovieVideo_GetCount((MovieVideo *)movieTime->video))
-        r = 1;
+        result = 1;
     else {
-        MovieAudio_GetTime((MovieAudio *)movieTime->audio, &x);
-        MovieVideo_GetTime((MovieVideo *)movieTime->video, &y);
-        r = GetRange(x - y);
+        MovieAudio_GetTime((MovieAudio *)movieTime->audio, &audioTime);
+        MovieVideo_GetTime((MovieVideo *)movieTime->video, &videoTime);
+        result = GetRange(audioTime - videoTime);
     }
-    return r;
+    return result;
 }

@@ -4,15 +4,15 @@
 
 int EffectHandle_New(void)
 {
-    int r0 = (int)EffectHeap_New(0x4);
-    sceVfpuMemset((unsigned char *)r0, 0, 0x4);
-    return r0;
+    int handle = (int)EffectHeap_New(0x4);
+    sceVfpuMemset((unsigned char *)handle, 0, 0x4);
+    return handle;
 }
 
-void EffectHandle_Free(int p0)
+void EffectHandle_Free(int handle)
 {
-    if (p0 == 0) {
+    if (handle == 0) {
         return;
     }
-    EffectHeap_Free((void *)p0);
+    EffectHeap_Free((void *)handle);
 }

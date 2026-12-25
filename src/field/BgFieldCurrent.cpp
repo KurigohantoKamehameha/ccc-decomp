@@ -54,59 +54,59 @@ int BgField_GetId(void)
     return -1;
 }
 
-void BgField_LoadCurrentFld(int p0, int p1)
+void BgField_LoadCurrentFld(int actor, int p1)
 {
     int r0 = BgField_Get();
     if (r0 == 0) {
         return;
     }
-    Field_LoadFld((BgField *)r0, (Actor *)p0, p1);
+    Field_LoadFld((BgField *)r0, (Actor *)actor, p1);
 }
 
-void BgField_UpdateCurrentVisibility(void *a)
+void BgField_UpdateCurrentVisibility(void *pos)
 {
-    void *t = (void *)BgField_Get();
-    if (t)
-        BgField_UpdatePartFades((BgField *)t, (Vec3WA *)a, 4.0f);
+    void *bgField = (void *)BgField_Get();
+    if (bgField)
+        BgField_UpdatePartFades((BgField *)bgField, (Vec3WA *)pos, 4.0f);
 }
 
-void BgField_DrawCurrentFaded(int a)
+void BgField_DrawCurrentFaded(int arg)
 {
-    void *t = (void *)BgField_Get();
-    if (t)
-        BgField_DrawFadedPartList((BgField *)t, a, 4.0f);
+    void *bgField = (void *)BgField_Get();
+    if (bgField)
+        BgField_DrawFadedPartList((BgField *)bgField, arg, 4.0f);
 }
 
-void BgField_DrawCurrentAnimated(int a)
+void BgField_DrawCurrentAnimated(int arg)
 {
-    void *t = (void *)BgField_Get();
-    if (t)
-        BgField_DrawAnimatedPartList((BgField *)t, a, 4.0f);
+    void *bgField = (void *)BgField_Get();
+    if (bgField)
+        BgField_DrawAnimatedPartList((BgField *)bgField, arg, 4.0f);
 }
 
-void BgField_CheckTraps(int a)
+void BgField_CheckTraps(int actor)
 {
-    void *t = (void *)BgField_Get();
-    if (t)
-        BgField_CheckTrapsAt((BgField *)t, (Actor *)a, 4.0f);
+    void *bgField = (void *)BgField_Get();
+    if (bgField)
+        BgField_CheckTrapsAt((BgField *)bgField, (Actor *)actor, 4.0f);
 }
 
-unsigned int BgField_CheckCurrentWalkable(const void *param_1)
+unsigned int BgField_CheckCurrentWalkable(const void *pos)
 {
-    void *pvVar1;
+    void *bgField;
     double new_var3;
     void *new_var2;
-    unsigned int uVar2;
-    pvVar1 = (new_var2 = (void *)BgField_Get());
+    unsigned int result;
+    bgField = (new_var2 = (void *)BgField_Get());
     new_var3 = 4.0;
-    if (pvVar1 == (void *)0x0) {
+    if (bgField == (void *)0x0) {
         do {
         } while (0);
         return 0xffffffff;
     }
-    uVar2 = new_var3;
-    uVar2 = BgField_CheckWalkable((BgField *)pvVar1, (Vec3 *)((float *)param_1), uVar2);
-    return uVar2;
+    result = new_var3;
+    result = BgField_CheckWalkable((BgField *)bgField, (Vec3 *)((float *)pos), result);
+    return result;
 }
 
 void BgField_RunFadedPass(void)
@@ -130,16 +130,16 @@ void BgField_RunAnimatedPass(void)
         BgField_DrawAnimatedPass((BgField *)p);
 }
 
-void BgField_SetCurrentModelFlags(int p0, int p1)
+void BgField_SetCurrentModelFlags(int index, int flags)
 {
-    if (p0 < 0) {
+    if (index < 0) {
         return;
     }
-    int r0 = BgField_Get();
-    if (r0 == 0) {
+    int bgField = BgField_Get();
+    if (bgField == 0) {
         return;
     }
-    BgField_SetModelFlags((BgField *)r0, p0, p1);
+    BgField_SetModelFlags((BgField *)bgField, index, flags);
 }
 
 BgLight *BgField_GetLight(void)
@@ -157,11 +157,11 @@ struct S1 {
     int lightBox;
 };
 
-void BgField_SetLightBox(int p0)
+void BgField_SetLightBox(int lightBox)
 {
-    S1 *r0 = (S1 *)BgField_Get();
-    if (r0 != 0) {
-        r0->lightBox = p0;
+    S1 *bgField = (S1 *)BgField_Get();
+    if (bgField != 0) {
+        bgField->lightBox = lightBox;
         return;
     }
 }
@@ -173,10 +173,10 @@ struct S {
 
 int BgField_GetLightBox(void)
 {
-    S *p = (S *)BgField_Get();
-    if (!p)
+    S *bgField = (S *)BgField_Get();
+    if (!bgField)
         return 0;
-    return p->v;
+    return bgField->v;
 }
 
 void *BgField_GetFog(void)
@@ -211,11 +211,11 @@ int BgField_GetBaseAmbient(void)
     return bgField->baseAmbient;
 }
 
-void BgField_StartCurrentModelFade(int a, int b, float x, float y)
+void BgField_StartCurrentModelFade(int index, int duration, float start, float end)
 {
-    void *bg = (void *)BgField_Get();
-    if (bg)
-        BgField_StartModelFade((BgField *)bg, a, b, x, y);
+    void *bgField = (void *)BgField_Get();
+    if (bgField)
+        BgField_StartModelFade((BgField *)bgField, index, duration, start, end);
 }
 
 void BgField_ApplyCurrentFog(void)
@@ -225,60 +225,60 @@ void BgField_ApplyCurrentFog(void)
         BgField_ApplyFog((BgField *)p);
 }
 
-void BgField_ApplyCurrentParam(int a)
+void BgField_ApplyCurrentParam(int id)
 {
-    void *p = (void *)BgField_Get();
-    if (p)
-        BgField_ApplyParam((BgField *)p, a);
+    void *bgField = (void *)BgField_Get();
+    if (bgField)
+        BgField_ApplyParam((BgField *)bgField, id);
 }
 
-int BgField_GetCurrentModel(int arg0)
+int BgField_GetCurrentModel(int index)
 {
-    int temp_v0;
-    int var_v0;
+    int bgField;
+    int result;
 
-    temp_v0 = BgField_Get();
-    var_v0 = 0;
-    if (temp_v0 != 0) {
-        var_v0 = BgField_GetModel((void *)temp_v0, arg0);
+    bgField = BgField_Get();
+    result = 0;
+    if (bgField != 0) {
+        result = BgField_GetModel((void *)bgField, index);
     }
-    return var_v0;
+    return result;
 }
 
-void BgField_SetCurrentModelScroll(int p0, float x0)
+void BgField_SetCurrentModelScroll(int index, float speed)
 {
-    int r0 = BgField_Get();
-    if (r0 == 0) {
+    int bgField = BgField_Get();
+    if (bgField == 0) {
         return;
     }
-    BgField_SetModelScroll(x0, r0, p0);
+    BgField_SetModelScroll(speed, bgField, index);
 }
 
-void BgField_StartCurrentPaletteAnim(int p0, int p1, int p2, int p3, int p4, int p5, float x0)
+void BgField_StartCurrentPaletteAnim(int index, int p1, int p2, int p3, int p4, int p5, float x0)
 {
-    int r0 = BgField_Get();
-    if (r0 == 0) {
+    int bgField = BgField_Get();
+    if (bgField == 0) {
         return;
     }
-    BgField_StartPaletteAnim((BgField *)r0, p0, p1, p2, p3, p4, p5, x0);
+    BgField_StartPaletteAnim((BgField *)bgField, index, p1, p2, p3, p4, p5, x0);
 }
 
-void BgField_SetCurrentModelFrame(int p0, int p1)
+void BgField_SetCurrentModelFrame(int index, int frame)
 {
-    int r0 = BgField_Get();
-    if (r0 == 0) {
+    int bgField = BgField_Get();
+    if (bgField == 0) {
         return;
     }
-    BgField_SetModelFrame((BgField *)r0, p0, p1);
+    BgField_SetModelFrame((BgField *)bgField, index, frame);
 }
 
-void BgField_StartCurrentPaletteFade(int p0, int p1, int p2)
+void BgField_StartCurrentPaletteFade(int from, int to, int duration)
 {
-    int r0 = BgField_Get();
-    if (r0 == 0) {
+    int bgField = BgField_Get();
+    if (bgField == 0) {
         return;
     }
-    BgField_StartPaletteFade((BgField *)r0, p0, p1, p2);
+    BgField_StartPaletteFade((BgField *)bgField, from, to, duration);
 }
 
 void BgField_DrawCurrentFrontModels(void)
@@ -303,7 +303,7 @@ inline void Se(int id, bool f = false)
     Sound_PlaySeIndex((Sound *)g_Sound, id, f, 0, 0x7F, 0x40);
 }
 
-void BgField_CheckTrapsAt(BgField *bgField, Actor *actor, float size)
+void BgField_CheckTrapsAt(BgField *bgField, Actor *actor, float cellSize)
 {
     if (!(bgField->flags & 4) || !(((int)g_GameState.flags) & GAME_DUNGEON) || !(bgField->flags & 1) ||
         !((DungeonMap *)bgField->map))
@@ -312,39 +312,39 @@ void BgField_CheckTrapsAt(BgField *bgField, Actor *actor, float size)
         return;
     DungeonMapGrid *grid = ((DungeonMapGrid *)((DungeonMap *)bgField->map)->grid);
     float ox = grid->originX, oz = grid->originZ;
-    int c1 = (int)((actor->position.x - ox) / size);
-    int h = grid->height;
+    int cellX = (int)((actor->position.x - ox) / cellSize);
+    int height = grid->height;
     int c0 = grid->width;
-    int c2 = (int)((actor->position.z - oz) / size);
+    int cellZ = (int)((actor->position.z - oz) / cellSize);
     DesignData_GetPartCount((DesignData *)(((DungeonMap *)bgField->map)->design));
-    if (c1 < 0 || c1 >= c0 || c2 < 0 || c2 >= h)
+    if (cellX < 0 || cellX >= c0 || cellZ < 0 || cellZ >= height)
         return;
     DungeonMap *map = ((DungeonMap *)bgField->map);
     Ent *ents = ((Ent *)map->entries);
     BlockCell *cells = ((BlockCell *)map->cells);
     if (!ents)
         return;
-    int k = c0 * c2 + c1;
+    int k = c0 * cellZ + cellX;
     for (int i = 0; i < 1; i++) {
-        int fl = ents[cells[k].indices[i]].ref->flags;
-        if (fl & 0x1000000) {
+        int flags = ents[cells[k].indices[i]].ref->flags;
+        if (flags & 0x1000000) {
             if (FieldTrap_IsPoisonOn())
                 continue;
-            int fx = 0x22C3000;
+            int effectId = 0x22C3000;
             Se(0x20F);
-            FieldEffect_SpawnAt(fx, &actor->position);
+            FieldEffect_SpawnAt(effectId, &actor->position);
             FieldEffect_SpawnAt(0x2000050, &actor->position);
             FieldStatus_Add(-1, 3, 0, 0);
             FieldTrap_SpawnPoison(actor);
             FieldTrap_SetPoisonOn();
             actor->stateFlags |= 0x20;
             actor->reactions |= 0x80;
-        } else if (fl & 0x2000000) {
+        } else if (flags & 0x2000000) {
             if (FieldTrap_IsStanOn())
                 continue;
-            int fx = 0x22C3000;
+            int effectId = 0x22C3000;
             Se(0x210);
-            FieldEffect_SpawnAt(fx, &actor->position);
+            FieldEffect_SpawnAt(effectId, &actor->position);
             FieldEffect_SpawnAt(0x200005A, &actor->position);
             actor->safeTime = 0x3C;
             FieldTrap_SpawnStanTrap(actor);
@@ -352,12 +352,12 @@ void BgField_CheckTrapsAt(BgField *bgField, Actor *actor, float size)
             actor->reactions |= 0x100;
             FieldTrap_SetStanOn();
             FieldStatus_Add(-1, 4, 0, 0);
-        } else if (fl & 0x4000000) {
+        } else if (flags & 0x4000000) {
             if (FieldTrap_IsZoneOn())
                 continue;
-            int fx = 0x22C300A;
+            int effectId = 0x22C300A;
             Se(0x211);
-            FieldEffect_SpawnAt(fx, &actor->position);
+            FieldEffect_SpawnAt(effectId, &actor->position);
             BgField_SpawnGroundEffect(bgField);
             FieldTrap_SetZoneOn();
             FieldStatus_Add(-1, 0x2E, 0, 0);
@@ -392,25 +392,25 @@ typedef struct Door {
     char p2C[0x234];
 } Door;
 
-int BgField_CheckWalkable(BgField *self, Vec3 *pos, float radius)
+int BgField_CheckWalkable(BgField *bgField, Vec3 *pos, float radius)
 {
     float minX, minZ, maxX, maxZ;
     if (!(((int)g_GameState.flags) & GAME_DUNGEON))
         return -1;
-    if (!self->map)
+    if (!bgField->map)
         return -1;
     {
-        Prop *prop = (Prop *)BgField_PartsBegin(self);
-        Prop *end = (Prop *)BgField_PartsEnd(self);
+        Prop *prop = (Prop *)BgField_PartsBegin(bgField);
+        Prop *end = (Prop *)BgField_PartsEnd(bgField);
         if (prop != end) {
             radius *= 0.5f;
             do {
                 if (pos->x >= prop->pos.x - radius && pos->x < prop->pos.x + radius && pos->z >= prop->pos.z - radius &&
                     pos->z < prop->pos.z + radius) {
                     if (!strstr(prop->res->name, D_08A20174)) {
-                        int f = prop->flags;
-                        if ((f & 0x2000) && !(f & 0x10000) && !(f & 0x40000) && !(f & 0x80000) && !(f & 0x100000) &&
-                            !(f & 0x200000) && !(f & 0x400000) && !(f & 0x800000))
+                        int flags = prop->flags;
+                        if ((flags & 0x2000) && !(flags & 0x10000) && !(flags & 0x40000) && !(flags & 0x80000) &&
+                            !(flags & 0x100000) && !(flags & 0x200000) && !(flags & 0x400000) && !(flags & 0x800000))
                             return 0;
                     }
                 }
@@ -419,49 +419,49 @@ int BgField_CheckWalkable(BgField *self, Vec3 *pos, float radius)
         }
     }
     {
-        Door *door = (Door *)BgField_AnimPartsBegin(self);
-        Door *end = (Door *)BgField_AnimPartsEnd(self);
+        Door *door = (Door *)BgField_AnimPartsBegin(bgField);
+        Door *end = (Door *)BgField_AnimPartsEnd(bgField);
         maxZ = minZ = maxX = minX = 0.0f;
         for (; door != end; door++) {
             FieldModel *res = door->res;
-            float a = door->angle * 57.29578f;
-            if (a > 0.0f && a < 90.0f)
-                a = 0.0f;
-            else if (a > 90.0f && a < 180.0f)
-                a = 90.0f;
-            else if (a < 0.0f && a > -90.0f)
-                a = 0.0f;
-            else if (a < -90.0f && a > -180.0f)
-                a = -90.0f;
+            float angle = door->angle * 57.29578f;
+            if (angle > 0.0f && angle < 90.0f)
+                angle = 0.0f;
+            else if (angle > 90.0f && angle < 180.0f)
+                angle = 90.0f;
+            else if (angle < 0.0f && angle > -90.0f)
+                angle = 0.0f;
+            else if (angle < -90.0f && angle > -180.0f)
+                angle = -90.0f;
             if (strstr(res->name, D_08A20180)) {
-                if (a == 0.0f || a == -180.0f || a == 180.0f) {
+                if (angle == 0.0f || angle == -180.0f || angle == 180.0f) {
                     minX = door->pos.x - 2.0f;
                     minZ = door->pos.z - 0.5f;
                     maxX = door->pos.x + 2.0f;
                     maxZ = door->pos.z + 0.5f;
-                } else if (a == -90.0f || a == 90.0f) {
+                } else if (angle == -90.0f || angle == 90.0f) {
                     minX = door->pos.x - 0.5f;
                     minZ = door->pos.z - 2.0f;
                     maxX = door->pos.x + 0.5f;
                     maxZ = door->pos.z + 2.0f;
                 }
             } else {
-                if (a == 0.0f) {
+                if (angle == 0.0f) {
                     minX = door->pos.x - 2.0f;
                     minZ = door->pos.z - 4.0f;
                     maxX = door->pos.x + 2.0f;
                     maxZ = door->pos.z;
-                } else if (a == -180.0f || a == 180.0f) {
+                } else if (angle == -180.0f || angle == 180.0f) {
                     minX = door->pos.x - 2.0f;
                     minZ = door->pos.z;
                     maxX = door->pos.x + 2.0f;
                     maxZ = door->pos.z + 4.0f;
-                } else if (a == 90.0f) {
+                } else if (angle == 90.0f) {
                     minX = door->pos.x - 4.0f;
                     minZ = door->pos.z - 2.0f;
                     maxX = door->pos.x;
                     maxZ = door->pos.z + 2.0f;
-                } else if (a == -90.0f) {
+                } else if (angle == -90.0f) {
                     minX = door->pos.x;
                     minZ = door->pos.z - 2.0f;
                     maxX = door->pos.x + 4.0f;

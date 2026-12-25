@@ -23,52 +23,52 @@ struct Out {
     char p[0x14];
 };
 
-void *EffectTexture_New(int a, signed char b, Texture *t0)
+void *EffectTexture_New(int a, signed char id, Texture *textureArg)
 {
-    struct Out *o = (Out *)EffectHeap_New(0x30);
+    struct Out *out = (Out *)EffectHeap_New(0x30);
     struct Texture *texture;
-    char *p;
-    struct TexImage *img;
-    Palette *cl;
+    char *cursor;
+    struct TexImage *image;
+    Palette *palette;
     unsigned int i;
-    texture = t0;
-    o->id = b;
-    p = (char *)(t0 + 1);
-    img = (struct TexImage *)p;
-    p += texture->imageCount * sizeof(struct TexImage);
+    texture = textureArg;
+    out->id = id;
+    cursor = (char *)(textureArg + 1);
+    image = (struct TexImage *)cursor;
+    cursor += texture->imageCount * sizeof(struct TexImage);
     for (i = 0; i < texture->imageCount; i++) {
-        img[i].data = p;
-        p += img[i].size;
+        image[i].data = cursor;
+        cursor += image[i].size;
     }
-    cl = (Palette *)p;
-    p = (char *)(cl + texture->paletteCount);
+    palette = (Palette *)cursor;
+    cursor = (char *)(palette + texture->paletteCount);
     for (i = 0; i < texture->paletteCount; i++) {
-        cl[i].colors = p;
-        p += cl[i].size;
+        palette[i].colors = cursor;
+        cursor += palette[i].size;
     }
-    if (img->flags & 1) {
-        struct Mip *mip = (struct Mip *)p;
-        p += 0x14;
-        mip->data = p;
-        img->palette = mip;
+    if (image->flags & 1) {
+        struct Mip *mip = (struct Mip *)cursor;
+        cursor += 0x14;
+        mip->data = cursor;
+        image->palette = mip;
     }
-    texture->image = img;
-    texture->palette = cl;
-    o->width = img->width;
-    o->height = ((struct TexImage *)texture->image)->height;
-    o->halfWidth = o->width >> 1;
-    o->halfHeight = o->height >> 1;
-    o->f8 = 8;
-    o->data = texture;
-    return o;
+    texture->image = image;
+    texture->palette = palette;
+    out->width = image->width;
+    out->height = ((struct TexImage *)texture->image)->height;
+    out->halfWidth = out->width >> 1;
+    out->halfHeight = out->height >> 1;
+    out->f8 = 8;
+    out->data = texture;
+    return out;
 }
 
-void EffectTexture_Delete(int p0)
+void EffectTexture_Delete(int effectTexture)
 {
-    if (p0 == 0) {
+    if (effectTexture == 0) {
         return;
     }
-    EffectHeap_Free((void *)p0);
+    EffectHeap_Free((void *)effectTexture);
 }
 
 struct Clut {
@@ -82,14 +82,14 @@ void EffectTexture_Bind(EffectTexture *effectTexture, signed char arg1)
     struct Texture *texture = (Texture *)effectTexture->data;
     if (texture && ((struct TexImage *)texture->image)) {
         if (((struct TexImage *)texture->image)->format >= 4) {
-            int n;
+            int loadCount;
             sceGuClutMode(((struct Clut *)texture->palette)->mode, 0, 0xFF, 0);
-            n = ((struct Clut *)texture->palette)->count / 16;
+            loadCount = ((struct Clut *)texture->palette)->count / 16;
             if (((struct Clut *)texture->palette)->mode == 3)
-                n *= 2;
-            if (n > 0x20)
-                n = 0x20;
-            sceGuClutLoad(n, ((struct Clut *)texture->palette)->data);
+                loadCount *= 2;
+            if (loadCount > 0x20)
+                loadCount = 0x20;
+            sceGuClutLoad(loadCount, ((struct Clut *)texture->palette)->data);
         }
         sceGuTexMode(((struct TexImage *)texture->image)->format, 0, 0, ((struct TexImage *)texture->image)->swizzled);
         sceGuTexImage(0, ((struct TexImage *)texture->image)->width, ((struct TexImage *)texture->image)->height,
@@ -108,19 +108,19 @@ struct S3 {
     int value;
 };
 
-void EffectTexture_GetSize(EffectTexture *effectTexture, int *p1, int *p2)
+void EffectTexture_GetSize(EffectTexture *effectTexture, int *outWidth, int *outHeight)
 {
     if (effectTexture == 0) {
         return;
     }
-    if (((S2 *)p1) == 0) {
+    if (((S2 *)outWidth) == 0) {
         return;
     }
-    if (((S3 *)p2) == 0) {
+    if (((S3 *)outHeight) == 0) {
         return;
     }
-    ((S2 *)p1)->value = effectTexture->width;
-    ((S3 *)p2)->value = effectTexture->height;
+    ((S2 *)outWidth)->value = effectTexture->width;
+    ((S3 *)outHeight)->value = effectTexture->height;
 }
 
 signed char EffectTexture_GetId(EffectTexture *effectTexture)

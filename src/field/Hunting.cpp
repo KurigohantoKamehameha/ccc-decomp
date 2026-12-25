@@ -63,16 +63,16 @@ void Hunting_LoadAssets(void)
     HuntingHud_Start((int)g_HuntingHud);
 }
 
-void Hunting_RequestPack(int p0)
+void Hunting_RequestPack(int index)
 {
-    if (!((p0 < 2) == 0)) {
-        if (!(p0 < 0)) {
+    if (!((index < 2) == 0)) {
+        if (!(index < 0)) {
             Pak_Request((const char *)(&D_089BC030), 0, -1, 0, 0);
             return;
         }
         return;
     }
-    if (!((p0 < 4) == 0)) {
+    if (!((index < 4) == 0)) {
         Pak_Request((const char *)(&D_089BC044), 0, -1, 0, 0);
         return;
     }
@@ -87,11 +87,11 @@ struct HuntingGet {
 
 void Hunting_LoadAssets2(HuntingGet *huntingGet)
 {
-    float v[4];
-    int k;
-    v[0] = 240.0f;
-    v[1] = 136.0f;
-    v[2] = 0.0f;
+    float pos[4];
+    int part;
+    pos[0] = 240.0f;
+    pos[1] = 136.0f;
+    pos[2] = 0.0f;
     switch (huntingGet->state) {
     case 0:
     case 1:
@@ -107,7 +107,7 @@ void Hunting_LoadAssets2(HuntingGet *huntingGet)
         huntingGet->flags |= 1;
         break;
     }
-    Mob_MoveRootParts(LayoutRes_Get(0x4C, 1), (const Vec3A *)v);
+    Mob_MoveRootParts(LayoutRes_Get(0x4C, 1), (const Vec3A *)pos);
     Mob_SetFrame(LayoutRes_Get(0x4C, 1), 0x101);
     Mob_SetPriority(LayoutRes_Get(0x4C, 1), 0xB);
     huntingGet->mob = Mob_CreateOrFail(1, LayoutRes_Get(0x4C, 1), -1, 0, 0);
@@ -115,15 +115,15 @@ void Hunting_LoadAssets2(HuntingGet *huntingGet)
     switch (huntingGet->state) {
     case 0:
     case 1:
-        k = Mob_FindPart(huntingGet->mob->layout, D_089BC168);
-        if (k != -1) {
-            Mob_SetPartFrame(huntingGet->mob->layout, k, 0x134);
-            Mob_SetPartImage(huntingGet->mob->layout, k, 0, 0x134000C);
+        part = Mob_FindPart(huntingGet->mob->layout, D_089BC168);
+        if (part != -1) {
+            Mob_SetPartFrame(huntingGet->mob->layout, part, 0x134);
+            Mob_SetPartImage(huntingGet->mob->layout, part, 0, 0x134000C);
         }
-        k = Mob_FindPart(huntingGet->mob->layout, D_089BC178);
-        if (k != -1) {
-            Mob_SetPartFrame(huntingGet->mob->layout, k, 0x134);
-            Mob_SetPartImage(huntingGet->mob->layout, k, 0, 0x134000C);
+        part = Mob_FindPart(huntingGet->mob->layout, D_089BC178);
+        if (part != -1) {
+            Mob_SetPartFrame(huntingGet->mob->layout, part, 0x134);
+            Mob_SetPartImage(huntingGet->mob->layout, part, 0, 0x134000C);
         }
         break;
     case 2:

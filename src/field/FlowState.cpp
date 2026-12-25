@@ -6,13 +6,13 @@ struct T {
     void *vt;
 };
 
-void FlowState_Dtor(void *tArg, int f)
+void FlowState_Dtor(void *stateArg, int flags)
 {
-    T *t = (T *)tArg;
-    if (t) {
-        t->vt = FlowState_vtable;
-        if (f & 1)
-            Mem_Free(t);
+    T *state = (T *)stateArg;
+    if (state) {
+        state->vt = FlowState_vtable;
+        if (flags & 1)
+            Mem_Free(state);
     }
 }
 

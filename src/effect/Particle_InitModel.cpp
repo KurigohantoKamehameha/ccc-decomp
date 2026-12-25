@@ -8,15 +8,15 @@
 extern "C" {
 void Particle_InitModel(Particle *particle, void *arg1)
 {
-    int s;
-    void *p;
+    int pack;
+    void *model;
     particle->state |= 4;
-    s = (int)(((Effect *)EffectContext_GetEffect())->tracks);
-    p = particle->model = (void *)EffectPack_CloneModel(s, particle->texture);
-    if (p) {
-        EffectModel_ClearVisible((EffectModel *)p);
+    pack = (int)(((Effect *)EffectContext_GetEffect())->tracks);
+    model = particle->model = (void *)EffectPack_CloneModel(pack, particle->texture);
+    if (model) {
+        EffectModel_ClearVisible((EffectModel *)model);
         if (particle->previousTexture >= 0)
-            particle->motionId = Particle_InitModelStub(s, particle->texture);
+            particle->motionId = Particle_InitModelStub(pack, particle->texture);
     }
 }
 }

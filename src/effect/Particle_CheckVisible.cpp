@@ -15,40 +15,40 @@ unsigned char Particle_CheckVisibleModel(Obj *, Emitter *, int *);
 unsigned char Particle_CheckVisibleTrail(Obj *, Emitter *, int *, int);
 unsigned char Particle_GetDepth(Obj *, Emitter *, int *, int);
 
-unsigned char Particle_CheckVisible(Particle *particle, Emitter *emitter, int z)
+unsigned char Particle_CheckVisible(Particle *particle, Emitter *emitter, int outDepth)
 {
     Obj *object = (Obj *)particle;
-    int *a = (int *)ParticlePool_GetMatrixOrNull(object->node);
-    unsigned char r = 0;
+    int *matrix = (int *)ParticlePool_GetMatrixOrNull(object->node);
+    unsigned char visible = 0;
     if (!(emitter->flags & 1)) {
         switch (emitter->kind) {
         case 0:
         case 4:
         case 6:
             if (!(emitter->flags & 0x10))
-                r = Particle_CheckVisibleBillboard(object, emitter, a, z);
+                visible = Particle_CheckVisibleBillboard(object, emitter, matrix, outDepth);
             else
-                r = Particle_CheckVisibleScreen(object, emitter, a);
+                visible = Particle_CheckVisibleScreen(object, emitter, matrix);
             break;
         case 2:
             if (!(emitter->flags & 0x10))
-                r = Particle_CheckVisibleModel(object, emitter, a);
+                visible = Particle_CheckVisibleModel(object, emitter, matrix);
             else
-                r = Particle_CheckVisibleScreen(object, emitter, a);
+                visible = Particle_CheckVisibleScreen(object, emitter, matrix);
             break;
         case 1:
-            r = Particle_CheckVisibleTrail(object, emitter, a, z);
+            visible = Particle_CheckVisibleTrail(object, emitter, matrix, outDepth);
             break;
         case 5:
-            r = Particle_GetDepth(object, emitter, a, z);
+            visible = Particle_GetDepth(object, emitter, matrix, outDepth);
             break;
         case 3:
         case 7:
             break;
         }
-        object->drawn = r & 0xFF;
+        object->drawn = visible & 0xFF;
     }
-    return r;
+    return visible;
 }
 #ifdef __cplusplus
 }

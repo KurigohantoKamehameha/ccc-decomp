@@ -5,13 +5,13 @@
 #include "game/vec.h"
 #include "game/vfpu_funcs.h"
 
-void EmitterShapeAnim_Init(ShapeKeyAnim *shapeKeyAnim, int k)
+void EmitterShapeAnim_Init(ShapeKeyAnim *shapeKeyAnim, int keys)
 {
     KeyAnim_Clear((KeyAnim *)shapeKeyAnim);
-    if (k) {
-        shapeKeyAnim->size = *(struct Vec3 *)(KeyAnim_GetKey(k, 0x20, 0) + 8);
-        shapeKeyAnim->rotation = *(struct Vec3 *)(KeyAnim_GetKey(k, 0x20, 0) + 0x14);
-        KeyAnim_CheckKeys((KeyAnim *)shapeKeyAnim, k, 0x20);
+    if (keys) {
+        shapeKeyAnim->size = *(struct Vec3 *)(KeyAnim_GetKey(keys, 0x20, 0) + 8);
+        shapeKeyAnim->rotation = *(struct Vec3 *)(KeyAnim_GetKey(keys, 0x20, 0) + 0x14);
+        KeyAnim_CheckKeys((KeyAnim *)shapeKeyAnim, keys, 0x20);
     }
 }
 
@@ -32,31 +32,31 @@ struct E {
     Vec3 v1;
 };
 
-void EmitterShapeAnim_Interpolate(
-    ShapeKeyAnim *shapeKeyAnim, void *o1, void *o2, void *q, unsigned char m, void *c, float f)
+void EmitterShapeAnim_Interpolate(ShapeKeyAnim *shapeKeyAnim, void *outSize, void *outRotation, void *keys,
+    unsigned char stride, void *current, float ratio)
 {
-    int k = ((K *)c)->flags & 0x10;
-    if (k == 0) {
-        Vfpu_Vec3Lerp((Vec3 *)o1, &((K *)c)->a0, &((K *)c)->b0, f);
-        Vfpu_Vec3Lerp((Vec3 *)o2, &((K *)c)->a1, &((K *)c)->b1, f);
-    } else if (k == 0x10) {
+    int isSpline = ((K *)current)->flags & 0x10;
+    if (isSpline == 0) {
+        Vfpu_Vec3Lerp((Vec3 *)outSize, &((K *)current)->a0, &((K *)current)->b0, ratio);
+        Vfpu_Vec3Lerp((Vec3 *)outRotation, &((K *)current)->a1, &((K *)current)->b1, ratio);
+    } else if (isSpline == 0x10) {
         E *e0, *e1, *e2, *e3;
-        KeyAnim_GetSplineKeys((int)((void *)shapeKeyAnim), (unsigned int)q, m, (unsigned int *)&e0, (unsigned int *)&e1,
-            (unsigned int *)&e2, (unsigned int *)&e3);
-        sceVfpuVector3Hermite(o1, &e0->v0, &e1->v0, &e2->v0, &e3->v0, f);
-        sceVfpuVector3Hermite(o2, &e0->v1, &e1->v1, &e2->v1, &e3->v1, f);
+        KeyAnim_GetSplineKeys((int)((void *)shapeKeyAnim), (unsigned int)keys, stride, (unsigned int *)&e0,
+            (unsigned int *)&e1, (unsigned int *)&e2, (unsigned int *)&e3);
+        sceVfpuVector3Hermite(outSize, &e0->v0, &e1->v0, &e2->v0, &e3->v0, ratio);
+        sceVfpuVector3Hermite(outRotation, &e0->v1, &e1->v1, &e2->v1, &e3->v1, ratio);
     }
 }
 
-void EmitterShapeAnim_Update(ShapeKeyAnim *shapeKeyAnim, int k)
+void EmitterShapeAnim_Update(ShapeKeyAnim *shapeKeyAnim, int keys)
 {
-    void *e = KeyAnim_Advance((KeyAnim *)shapeKeyAnim, (void *)k, 0x20, g_EffectStep);
-    float f;
-    if (!e)
+    void *current = KeyAnim_Advance((KeyAnim *)shapeKeyAnim, (void *)keys, 0x20, g_EffectStep);
+    float ratio;
+    if (!current)
         return;
-    f = KeyAnim_GetRatio((KeyAnim *)shapeKeyAnim, (void *)k, 0x20);
-    if (f == 0.0f)
+    ratio = KeyAnim_GetRatio((KeyAnim *)shapeKeyAnim, (void *)keys, 0x20);
+    if (ratio == 0.0f)
         return;
-    EmitterShapeAnim_Interpolate(
-        shapeKeyAnim, ((char *)&shapeKeyAnim->size), ((char *)&shapeKeyAnim->rotation), (void *)k, 0x20, e, f);
+    EmitterShapeAnim_Interpolate(shapeKeyAnim, ((char *)&shapeKeyAnim->size), ((char *)&shapeKeyAnim->rotation),
+        (void *)keys, 0x20, current, ratio);
 }

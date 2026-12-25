@@ -27,63 +27,63 @@ typedef struct Emitter {
 void Particle_GetAttachPos(Particle *particle, Vec3 *out, Emitter *emitter, int unused, Model *model)
 {
     unsigned char mode = emitter->mode;
-    Model *md;
-    Vec3 v;
-    void *w;
-    int id;
+    Model *effect;
+    Vec3 pos;
+    void *skeleton;
+    int attachKind;
     if (!mode) {
         out->x = 0.0f;
         out->y = 0.0f;
         out->z = 0.0f;
         return;
     }
-    md = (Model *)EffectContext_GetEffect();
-    v = model ? particle->previousPosition : particle->position;
-    id = PositionKeys_GetAttachKind((char *)emitter->name);
-    switch (id) {
+    effect = (Model *)EffectContext_GetEffect();
+    pos = model ? particle->previousPosition : particle->position;
+    attachKind = PositionKeys_GetAttachKind((char *)emitter->name);
+    switch (attachKind) {
     case 6: {
-        Particle *q = (Particle *)ParticlePool_Get(particle->parent);
-        if (q) {
-            Node *node = (Node *)ParticlePool_GetMatrixOrNull(q->node);
-            Vec3 t;
+        Particle *parent = (Particle *)ParticlePool_Get(particle->parent);
+        if (parent) {
+            Node *node = (Node *)ParticlePool_GetMatrixOrNull(parent->node);
+            Vec3 tmp;
             float x = node->x, y = node->y, z = node->z;
-            Vfpu_Vec3Set(&t, x, y, z);
-            Vfpu_Vec3Add(&v, &v, &t);
+            Vfpu_Vec3Set(&tmp, x, y, z);
+            Vfpu_Vec3Add(&pos, &pos, &tmp);
         }
         break;
     }
     case 21:
-        w = md->motions[27];
-        if (w) {
+        skeleton = effect->motions[27];
+        if (skeleton) {
             if (mode == 1) {
-                Vec3 t;
-                Model_GetPosition((Model *)w, &t);
-                Vfpu_Vec3Add(&v, &t, &v);
+                Vec3 tmp;
+                Model_GetPosition((Model *)skeleton, &tmp);
+                Vfpu_Vec3Add(&pos, &tmp, &pos);
             } else if (mode == 2) {
-                Mat4A t;
-                Model_GetRotation((char **)w, &t);
-                Mat4_TransformPoint((float *)&v, (const float *)&v, (const float *)&t);
+                Mat4A tmp;
+                Model_GetRotation((char **)skeleton, &tmp);
+                Mat4_TransformPoint((float *)&pos, (const float *)&pos, (const float *)&tmp);
             }
         }
         break;
     default:
-        if ((unsigned)id >= 0x1A && (unsigned)id < 0x402) {
-            w = md->motions[27];
-            if (w) {
+        if ((unsigned)attachKind >= 0x1A && (unsigned)attachKind < 0x402) {
+            skeleton = effect->motions[27];
+            if (skeleton) {
                 if (mode == 1) {
-                    Vec3A t;
-                    Bone_LoadPositionOrZero(&t, (int)w, id - 0x1A);
-                    Vfpu_Vec3Add(&v, (Vec3 *)&t, &v);
+                    Vec3A tmp;
+                    Bone_LoadPositionOrZero(&tmp, (int)skeleton, attachKind - 0x1A);
+                    Vfpu_Vec3Add(&pos, (Vec3 *)&tmp, &pos);
                 } else if (mode == 2) {
-                    Mat4A t;
-                    Bone_LoadRotation(&t, (int)w, id - 0x1A);
-                    Mat4_TransformPoint((float *)&v, (const float *)&v, (const float *)&t);
+                    Mat4A tmp;
+                    Bone_LoadRotation(&tmp, (int)skeleton, attachKind - 0x1A);
+                    Mat4_TransformPoint((float *)&pos, (const float *)&pos, (const float *)&tmp);
                 }
             }
         }
         break;
     }
-    *out = v;
+    *out = pos;
 }
 #ifdef __cplusplus
 }
