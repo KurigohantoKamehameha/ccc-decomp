@@ -501,11 +501,11 @@ int Model_GetVertexFormat(Model *model, int b, int i)
 
 void Model_RebuildBonesPruned(void *model, int rootId, int skipIds, int count)
 {
-    int temp_v0;
+    const char *boneName;
 
-    if ((*(int *)((char *)model + 4)) != 0) {
-        temp_v0 = (int)Model_GetBoneById((Model *)model, rootId);
-        if ((temp_v0 != 0) && (Model_FindBoneByName((Model *)model, (const char *)temp_v0) >= 0)) {
+    if (((Model *)model)->data != 0) {
+        boneName = (const char *)Model_GetBoneById((Model *)model, rootId);
+        if ((boneName != 0) && (Model_FindBoneByName((Model *)model, boneName) >= 0)) {
             Model_RebuildBoneTreePruned(model, rootId, (int *)skipIds, count);
         }
     }
@@ -513,9 +513,10 @@ void Model_RebuildBonesPruned(void *model, int rootId, int skipIds, int count)
 
 void Model_RebuildBonesSkipping(int model, unsigned int rootId, unsigned int skipIds, unsigned int count)
 {
-    int iVar1;
-    if ((((*((int *)(model + 4))) != 0) && ((iVar1 = (int)Model_GetBoneById((Model *)model, rootId), iVar1 != 0))) &&
-        ((iVar1 = Model_FindBoneByName((Model *)model, (const char *)iVar1), ((-1) + 1) <= iVar1))) {
+    const char *boneName;
+    if (((((Model *)model)->data) != 0) &&
+        ((boneName = (const char *)Model_GetBoneById((Model *)model, rootId), boneName != 0)) &&
+        (Model_FindBoneByName((Model *)model, boneName) >= 0)) {
         Model_RebuildBoneTreeSkipping((void *)model, rootId, (int *)skipIds, count, 0);
     }
 }

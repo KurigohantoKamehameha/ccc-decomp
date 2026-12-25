@@ -15,14 +15,14 @@ extern TexColorVertex D_08ADF1D0[32];
 extern TexColorVertex D_08ADF4D0[2][32];
 }
 
-typedef struct D {
+typedef struct Plane {
     Vec4 v;
-    float f10;
-    char p[0xC];
-} D;
+    float scale;
+    float pad[3];
+} Plane;
 
 extern "C" {
-extern D D_08ADFAD0[5];
+extern Plane D_08ADFAD0[5];
 }
 
 int ModelClip_UpdatePlanes(void)
@@ -37,7 +37,7 @@ int ModelClip_UpdatePlanes(void)
             D_08ADFAD0[i].v.y = camera->frustumPlanes[idx[i]].y;
             D_08ADFAD0[i].v.z = camera->frustumPlanes[idx[i]].z;
             D_08ADFAD0[i].v.w = camera->frustumPlanes[idx[i]].w;
-            D_08ADFAD0[i].f10 = 0.0f;
+            D_08ADFAD0[i].scale = 0.0f;
         }
     }
     return 0;
@@ -101,12 +101,6 @@ void ModelClip_TransformPlane(Vec4 *out, Vec4 *plane, Vec4 *m)
     out->w = -(out->x * ax + out->y * zw + out->z * tz);
 }
 
-typedef struct Plane {
-    float x, y, z, w;
-    float scale;
-    float pad[3];
-} Plane;
-
 typedef struct Dist {
     float f;
 } Dist;
@@ -143,9 +137,9 @@ int ModelClip_ClipTriangle(int fmt, Plane *plane, int n, TexColorVertex *src)
         unsigned int k;
         TexColorVertex *vertex = src;
         for (k = 0; k < num; k++) {
-            dist[k].f =
-                (src[k].x * 0.1f * plane->x + src[k].y * 0.1f * plane->y + src[k].z * 0.1f * plane->z + plane->w) *
-                plane->scale;
+            dist[k].f = (src[k].x * 0.1f * plane->v.x + src[k].y * 0.1f * plane->v.y + src[k].z * 0.1f * plane->v.z +
+                            plane->v.w) *
+                        plane->scale;
             mask |= 1 << Sign(dist[k].f);
         }
         dist[k] = dist[0];

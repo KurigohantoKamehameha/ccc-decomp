@@ -1,4 +1,5 @@
 #include "game/mob.h"
+#include "game/mob_anim.h"
 #include "game/mob_funcs.h"
 
 struct K {
@@ -13,12 +14,7 @@ struct K {
     };
 };
 
-struct H {
-    short flags;
-    int trackCount;
-};
-
-extern "C" K *Mob_SampleTrack(Mob *s, K *mobKey, H *mobAnim, int k, int t)
+extern "C" K *Mob_SampleTrack(Mob *s, K *mobKey, MobAnim *mobAnim, int k, int t)
 {
     K *a;
     K *b;
@@ -29,9 +25,9 @@ extern "C" K *Mob_SampleTrack(Mob *s, K *mobKey, H *mobAnim, int k, int t)
         return 0;
     if (((int *)s->trackEnabled) && ((int *)s->trackEnabled)[k] == 0)
         return 0;
-    int len = Mob_GetTrackLength(s, (MobAnim *)mobAnim, k) << 8;
+    int len = Mob_GetTrackLength(s, mobAnim, k) << 8;
     t = len < t ? len : t;
-    Mob_FindKeys(s, (MobAnim *)mobAnim, k, &a, &b, t, &i0, &i1);
+    Mob_FindKeys(s, mobAnim, k, &a, &b, t, &i0, &i1);
     if (!a)
         a = b;
     if (a && b) {

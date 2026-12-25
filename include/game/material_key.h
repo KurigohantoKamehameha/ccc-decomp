@@ -2,6 +2,7 @@
 #define GAME_MATERIAL_KEY_H
 
 #include "game/vec.h"
+#include "game/model_data.h"
 
 typedef struct MaterialKey {
     float time;
@@ -19,10 +20,10 @@ typedef struct MaterialTrack {
 
 typedef struct MaterialAnimData {
     int trackCount;
-    int f4;
+    int textureCount;
     float length;
-    int fC;
-    int f10;
+    int flags;
+    ModelTexture *textures;
     MaterialTrack *tracks;
 } MaterialAnimData;
 

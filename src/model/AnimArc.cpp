@@ -1,17 +1,7 @@
+#include "game/anim_arc.h"
 #include "game/anim_arc_entry_funcs.h"
 #include "game/anim_arc_funcs.h"
 #include "game/anim_arc_header_funcs.h"
-
-struct AnimArcHeader {
-    int f0;
-    int count;
-    int w[6];
-};
-
-struct AnimArcEntry {
-    int len;
-    int w[31];
-};
 
 int AnimArc_ReadHeader(const void *src, void *dst)
 {

@@ -13,48 +13,38 @@ extern "C" {
 double func_089948A0(double, double);
 }
 
-struct Obj {
-    int time;
-    signed char flags;
-    char pad[3];
-    struct Vec3 force;
-    float strength;
-    float angle;
-    float strengthScale;
-};
-
 void ForceAnim_Init(void *anim, void *keys)
 {
-    KeyAnim_Clear((KeyAnim *)((Obj *)anim));
+    KeyAnim_Clear((KeyAnim *)((ForceKeyAnim *)anim));
     if (keys) {
         struct ForceKey *key = (ForceKey *)KeyAnim_GetKey((int)keys, 0x18, 0);
         float random;
         {
             unsigned char b = ForceKeys_IsAccelerating((char *)keys);
             b &= 1;
-            ((Obj *)anim)->flags = (((Obj *)anim)->flags & ~4) | (b << 2);
+            ((ForceKeyAnim *)anim)->flags = (((ForceKeyAnim *)anim)->flags & ~4) | (b << 2);
         }
-        ((Obj *)anim)->force = key->force;
-        ((Obj *)anim)->strength = (((Obj *)anim)->flags & 4) ? 0.0f : key->strength;
-        KeyAnim_CheckKeys((KeyAnim *)((Obj *)anim), (int)keys, 0x18);
+        ((ForceKeyAnim *)anim)->force = key->force;
+        ((ForceKeyAnim *)anim)->strength = (((ForceKeyAnim *)anim)->flags & 4) ? 0.0f : key->strength;
+        KeyAnim_CheckKeys((KeyAnim *)((ForceKeyAnim *)anim), (int)keys, 0x18);
         if (ForceKeys_GetKind((char *)keys) == 2) {
-            ((Obj *)anim)->angle = Random_Float01() * D_08A1F750 * 2.0f;
+            ((ForceKeyAnim *)anim)->angle = Random_Float01() * D_08A1F750 * 2.0f;
         }
-        ((Obj *)anim)->strengthScale = 1.0f;
+        ((ForceKeyAnim *)anim)->strengthScale = 1.0f;
         random = ForceKeys_GetRandom((char *)keys);
         if (random != 0.0f) {
             float k = 1.0f - Random_FloatHalf() * random;
-            ((Obj *)anim)->flags |= 8;
-            ((Obj *)anim)->strengthScale = k;
-            ((Obj *)anim)->strength *= k;
+            ((ForceKeyAnim *)anim)->flags |= 8;
+            ((ForceKeyAnim *)anim)->strengthScale = k;
+            ((ForceKeyAnim *)anim)->strength *= k;
         }
     } else {
-        ((Obj *)anim)->force.x = 0.0f;
-        ((Obj *)anim)->force.y = 0.0f;
-        ((Obj *)anim)->force.z = 0.0f;
-        ((Obj *)anim)->strength = 0.0f;
-        ((Obj *)anim)->angle = 0.0f;
-        ((Obj *)anim)->strengthScale = 1.0f;
+        ((ForceKeyAnim *)anim)->force.x = 0.0f;
+        ((ForceKeyAnim *)anim)->force.y = 0.0f;
+        ((ForceKeyAnim *)anim)->force.z = 0.0f;
+        ((ForceKeyAnim *)anim)->strength = 0.0f;
+        ((ForceKeyAnim *)anim)->angle = 0.0f;
+        ((ForceKeyAnim *)anim)->strengthScale = 1.0f;
     }
 }
 

@@ -139,18 +139,18 @@ int MaterialAnim_HasFlag(MaterialAnim *materialAnim, unsigned int mask)
 void MaterialAnim_Relocate(MaterialAnim *anim)
 {
     MaterialAnimData **header = (MaterialAnimData **)&anim->data;
-    if (!((*header)->fC & 1)) {
+    if (!((*header)->flags & 1)) {
         ModelTexture *textures;
         MaterialTrack *tracks;
         int i;
-        FIX(int, (*header)->f10);
+        FIX(ModelTexture *, (*header)->textures);
         FIX(MaterialTrack *, (*header)->tracks);
-        textures = (ModelTexture *)(*header)->f10;
+        textures = (*header)->textures;
         tracks = (*header)->tracks;
         for (i = 0; i < (*header)->trackCount; i++)
             FIX(MaterialKey *, tracks[i].keys);
-        for (i = 0; i < (*header)->f4; i++)
+        for (i = 0; i < (*header)->textureCount; i++)
             TexData_Relocate(&textures[i]);
-        (*header)->fC |= 1;
+        (*header)->flags |= 1;
     }
 }

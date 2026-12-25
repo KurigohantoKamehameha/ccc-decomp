@@ -66,13 +66,13 @@ void KeyAnim_GetSplineKeys(int keyAnim, unsigned int keys, unsigned char stride,
 {
     unsigned int uVar1;
 
-    uVar1 = KeyAnim_GetKey(keys, stride, *(unsigned char *)(keyAnim + 5) - 1);
+    uVar1 = KeyAnim_GetKey(keys, stride, ((KeyAnim *)keyAnim)->key - 1);
     *out0 = uVar1;
-    uVar1 = KeyAnim_GetKey(keys, stride, *(unsigned char *)(keyAnim + 5));
+    uVar1 = KeyAnim_GetKey(keys, stride, ((KeyAnim *)keyAnim)->key);
     *out1 = uVar1;
-    uVar1 = KeyAnim_GetKey(keys, stride, *(unsigned char *)(keyAnim + 5) + 1);
+    uVar1 = KeyAnim_GetKey(keys, stride, ((KeyAnim *)keyAnim)->key + 1);
     *out2 = uVar1;
-    uVar1 = KeyAnim_GetKey(keys, stride, *(unsigned char *)(keyAnim + 5) + 2);
+    uVar1 = KeyAnim_GetKey(keys, stride, ((KeyAnim *)keyAnim)->key + 2);
     *out3 = uVar1;
     if (*(unsigned short *)*out1 == 0) {
         *out0 = (unsigned int)((unsigned short *)*out1);

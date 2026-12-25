@@ -65,6 +65,7 @@ typedef struct ForceKeyAnim {
     Vec3 force;
     float strength;
     float angle;
+    float strengthScale;
 } ForceKeyAnim;
 
 typedef struct VecKey {
