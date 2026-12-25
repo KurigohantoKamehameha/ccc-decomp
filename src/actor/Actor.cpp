@@ -166,7 +166,7 @@ void Actor_Dtor(Actor *actor, unsigned int mode)
     if (actor) {
         actor->vtable = &Actor_vtable;
         if (actor->fx) {
-            Effect_Delete((Effect *)actor->fx);
+            Effect_Delete(actor->fx);
             actor->fx = 0;
         }
         Actor_FreePartFades(actor);
@@ -259,7 +259,7 @@ void Actor_UpdateMovement(Actor *actor)
         LookAt_ClearTurning(lookAt);
     Actor_GetHeadPos(actor, &head);
     LookAt_Update(lookAt, &head, (const Vec3WA *)((Vec3W *)&actor->rot), height);
-    Effect *effect = (Effect *)actor->fx;
+    Effect *effect = actor->fx;
     if (effect)
         effect->color.w = actor->model.alpha / 255.0f;
 }
@@ -803,7 +803,7 @@ void Actor_DeleteEffect(Actor *actor)
     if (actor->fx == 0) {
         return;
     }
-    FieldEffect_Delete(actor->fx);
+    FieldEffect_Delete((int)actor->fx);
     actor->fx = 0;
 }
 

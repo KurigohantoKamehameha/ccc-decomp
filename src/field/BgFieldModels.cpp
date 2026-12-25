@@ -679,20 +679,17 @@ void BgField_StartBrighten(BgField *bgField, int n)
 
 void BgField_SpawnGroundEffect(BgField *bgField)
 {
-    int r0 = FieldEffect_FindById(0x22C300B);
-    if (r0 != 0) {
+    if (FieldEffect_FindById(0x22C300B))
         return;
-    }
     FieldEffect_Spawn(0x22C300B);
 }
 
 void BgField_DeleteGroundEffect(BgField *bgField)
 {
-    int r0 = FieldEffect_FindById(0x22C300B);
-    if (r0 == 0) {
+    Effect *effect = FieldEffect_FindById(0x22C300B);
+    if (!effect)
         return;
-    }
-    Effect_RequestEnd((Effect *)r0);
+    Effect_RequestEnd(effect);
 }
 
 void BgField_DrawFrontModels(BgField *bgField)

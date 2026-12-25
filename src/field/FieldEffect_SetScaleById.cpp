@@ -1,15 +1,14 @@
-#include "game/vec.h"
 #include "game/effect.h"
-extern "C" Effect *FieldEffect_FindById(void);
+#include "game/field_effect_funcs.h"
 
-extern "C" void FieldEffect_SetScaleById(float f, float arg1)
+void FieldEffect_SetScaleById(int id, float scale)
 {
-    Effect *o = FieldEffect_FindById();
-    if (o) {
+    Effect *effect = FieldEffect_FindById(id);
+    if (effect) {
         Vec3 t;
-        t.x = f;
-        t.y = f;
-        t.z = f;
-        o->scale = t;
+        t.x = scale;
+        t.y = scale;
+        t.z = scale;
+        effect->scale = t;
     }
 }

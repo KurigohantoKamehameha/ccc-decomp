@@ -1894,8 +1894,8 @@ int *ScriptOp_Chara(Script *script)
             pp = 0;
             cnt = 0;
             memset(ents, 0, sizeof(ents));
-            for (i = 0; i < FieldEffect_CountByActor((int)zname); i++) {
-                ents[cnt] = (Attach *)FieldEffect_GetByActor((int)zname, i);
+            for (i = 0; i < FieldEffect_CountByActor((const char *)zname); i++) {
+                ents[cnt] = (Attach *)FieldEffect_GetByActor((const char *)zname, i);
                 cnt++;
             }
             e = CharaPack_GetAltData(aid);

@@ -8,6 +8,13 @@ struct GameState;
 struct Save;
 struct FieldObj;
 
+typedef struct MatrixRows {
+    Vec4A right;
+    Vec4A up;
+    Vec4A forward;
+    Vec4A position;
+} MatrixRows;
+
 typedef struct ScriptContext {
     void *persistent;
     struct Save *save;
@@ -17,9 +24,9 @@ typedef struct ScriptContext {
     struct Actor *leader;
     struct FieldObj *object;
     unsigned int effectFlags;
-    Vec3W effectPosition;
-    Vec3W effectRotation;
-    Mat4 effectMatrix;
+    Vec3WA effectPosition;
+    Vec3WA effectRotation;
+    MatrixRows effectMatrix;
     unsigned int effectOptions;
     int effectKey;
     int effectTime;

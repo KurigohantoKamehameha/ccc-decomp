@@ -254,7 +254,7 @@ typedef struct Actor {
     int overlayTo;
     float overlayTime;
     float overlayLength;
-    int fx;
+    struct Effect *fx;
     int battleEnemyId;
     int scriptMarker;
     int scriptEntry;

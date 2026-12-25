@@ -4663,7 +4663,7 @@ int *ScriptOp_Event(Script *script)
                 Effect *m;
                 if (j >= FieldEffect_CountById(ids[i]))
                     break;
-                m = (Effect *)FieldEffect_GetById(ids[i], j);
+                m = FieldEffect_GetById(ids[i], j);
                 if (m)
                     m->flags = (m->flags & ~0x400) | (on << 10);
             }
@@ -4683,7 +4683,7 @@ int *ScriptOp_Event(Script *script)
                 Effect *m;
                 if (j >= FieldEffect_CountById(ids[i]))
                     break;
-                m = (Effect *)FieldEffect_GetById(ids[i], j);
+                m = FieldEffect_GetById(ids[i], j);
                 if (m)
                     m->flags = (m->flags & ~0x400) | (on << 10);
             }

@@ -58,77 +58,77 @@ void EffectSlots_SpawnAt(int key, Vec3 *v)
         o->position = *v;
 }
 
-Effect *EffectSlots_Attach(int p0, int p1, int p2, int p3, float f0)
+Effect *EffectSlots_Attach(Actor *actor, int id, int bone, int mode, float range)
 {
-    Effect *t;
-    struct EffectSlot *sub;
-    if (p1 == -1) {
+    Effect *effect;
+    EffectSlot *slot;
+    if (id == -1) {
         return 0;
     }
-    t = (Effect *)EffectSystem_CreateWithCallback(p1, 1, (unsigned char *)FieldEffect_Add);
-    sub = 0;
-    if (t) {
-        if (f0 >= 0.0f) {
-            sub = EffectSlots_Find(t);
-            sub->time = f0;
+    effect = (Effect *)EffectSystem_CreateWithCallback(id, 1, (unsigned char *)FieldEffect_Add);
+    slot = 0;
+    if (effect) {
+        if (range >= 0.0f) {
+            slot = EffectSlots_Find(effect);
+            slot->time = range;
         }
-        t->bone = p2;
-        t->target = (void *)p0;
-        switch (p3) {
+        effect->bone = bone;
+        effect->target = actor;
+        switch (mode) {
         case 2:
-            t->callbackFlags |= g_EffectCallbackAfterFlag;
-            t->updateCallback = (void *)EffectBone_MoveParticles;
-            t->updateArg = 0;
+            effect->callbackFlags |= g_EffectCallbackAfterFlag;
+            effect->updateCallback = (void *)EffectBone_MoveParticles;
+            effect->updateArg = 0;
             break;
         case 3:
-            if (sub) {
-                t->updateCallback = (void *)FieldEffect_UpdateMode3;
-                t->updateArg = &sub->time;
+            if (slot) {
+                effect->updateCallback = (void *)FieldEffect_UpdateMode3;
+                effect->updateArg = &slot->time;
             } else {
-                t->updateCallback = (void *)FieldEffect_UpdateMode3;
-                t->updateArg = 0;
+                effect->updateCallback = (void *)FieldEffect_UpdateMode3;
+                effect->updateArg = 0;
             }
             break;
         case 4:
-            if (sub) {
-                t->updateCallback = (void *)FieldEffect_UpdateMode4;
-                t->updateArg = &sub->time;
+            if (slot) {
+                effect->updateCallback = (void *)FieldEffect_UpdateMode4;
+                effect->updateArg = &slot->time;
             } else {
-                t->updateCallback = (void *)FieldEffect_UpdateMode4;
-                t->updateArg = 0;
+                effect->updateCallback = (void *)FieldEffect_UpdateMode4;
+                effect->updateArg = 0;
             }
             break;
         case 5:
-            if (sub) {
-                t->updateCallback = (void *)FieldEffect_UpdateMode5;
-                t->updateArg = &sub->time;
+            if (slot) {
+                effect->updateCallback = (void *)FieldEffect_UpdateMode5;
+                effect->updateArg = &slot->time;
             } else {
-                t->updateCallback = (void *)FieldEffect_UpdateMode5;
-                t->updateArg = 0;
+                effect->updateCallback = (void *)FieldEffect_UpdateMode5;
+                effect->updateArg = 0;
             }
             break;
         case 6:
-            if (sub) {
-                t->updateCallback = (void *)FieldEffect_UpdateMode6;
-                t->updateArg = &sub->time;
+            if (slot) {
+                effect->updateCallback = (void *)FieldEffect_UpdateMode6;
+                effect->updateArg = &slot->time;
             } else {
-                t->updateCallback = (void *)FieldEffect_UpdateMode6;
-                t->updateArg = 0;
+                effect->updateCallback = (void *)FieldEffect_UpdateMode6;
+                effect->updateArg = 0;
             }
             break;
         case 7:
-            t->callbackFlags |= g_EffectCallbackAfterFlag;
-            if (sub) {
-                t->updateCallback = (void *)FieldEffect_UpdateMode7;
-                t->updateArg = &sub->time;
+            effect->callbackFlags |= g_EffectCallbackAfterFlag;
+            if (slot) {
+                effect->updateCallback = (void *)FieldEffect_UpdateMode7;
+                effect->updateArg = &slot->time;
             } else {
-                t->updateCallback = (void *)FieldEffect_UpdateMode7;
-                t->updateArg = 0;
+                effect->updateCallback = (void *)FieldEffect_UpdateMode7;
+                effect->updateArg = 0;
             }
             break;
         }
     }
-    return t;
+    return effect;
 }
 
 int EffectSlots_IsEventEffect(void *arg0)
@@ -168,16 +168,16 @@ int EffectSlots_Spawn(void *arg)
     return result;
 }
 
-void EffectSlots_Add(void *p)
+void EffectSlots_Add(Effect *effect)
 {
     int i;
     EffectSlot *s = g_EffectSlots;
     for (i = 0; i < 36; i++, s++) {
-        if (s->effect == p)
+        if (s->effect == effect)
             break;
         if (!s->effect) {
-            s->effect = (Effect *)p;
-            s->id = EffectSlots_IsEventEffect(p);
+            s->effect = effect;
+            s->id = EffectSlots_IsEventEffect(effect);
             break;
         }
     }
@@ -208,12 +208,12 @@ void EffectSlots_DeleteByKey2(int key)
     }
 }
 
-void EffectSlots_DeleteFirstByActor(char *name, int arg1)
+void EffectSlots_DeleteFirstByActor(const char *name, int id)
 {
-    void *a = Actor_FindByName(name);
+    Actor *actor = Actor_FindByName(name);
     EffectSlot *s = g_EffectSlots;
     for (int i = 0; i < 36; i++, s++) {
-        if (s->effect && s->effect->target == a) {
+        if (s->effect && s->effect->target == actor) {
             Effect_Delete(s->effect);
             *s = EffectSlot();
             break;
@@ -274,13 +274,13 @@ int EffectSlots_CountById(int id)
     return c.v;
 }
 
-int EffectSlots_CountByActor(int a)
+int EffectSlots_CountByActor(const char *name)
 {
     int n = 0;
-    int id = (int)Actor_FindByName((const char *)a);
+    Actor *actor = Actor_FindByName(name);
     int i;
     for (i = 0; i < 0x24; i++) {
-        if (g_EffectSlots[i].effect && g_EffectSlots[i].effect->target == (void *)id)
+        if (g_EffectSlots[i].effect && g_EffectSlots[i].effect->target == actor)
             n++;
     }
     return n;
@@ -306,11 +306,11 @@ Effect *EffectSlots_GetById(int key, int n)
     return r;
 }
 
-Effect *EffectSlots_GetByActor(int a, int nth)
+Effect *EffectSlots_GetByActor(const char *name, int nth)
 {
     int n = 0;
     Effect *r = 0;
-    int id = (int)Actor_FindByName((const char *)a);
+    int id = (int)Actor_FindByName(name);
     int i;
     for (i = 0; i < 0x24; i++) {
         if (g_EffectSlots[i].effect && g_EffectSlots[i].effect->target == (void *)id) {
@@ -344,46 +344,24 @@ void EffectSlots_RemoveFinished(void)
 
 #define NULL 0
 
-void *EffectSlots_FindById(int arg0)
+Effect *EffectSlots_FindById(int id)
 {
-    int *var_a1;
-    int var_a2;
-    void *temp_v0;
-
-    var_a2 = 0;
-    var_a1 = (int *)&g_EffectSlots;
-loop_1:
-    temp_v0 = (*(void **)((char *)var_a1 + 4));
-    if ((temp_v0 == NULL) || ((*(int *)((char *)temp_v0 + 0x160)) != arg0)) {
-        var_a2 += 1;
-        var_a1 += 4;
-        if (var_a2 >= 0x24) {
-            return NULL;
-        }
-        goto loop_1;
+    for (int i = 0; i < 36; i++) {
+        Effect *effect = g_EffectSlots[i].effect;
+        if (effect && effect->key == id)
+            return effect;
     }
-    return temp_v0;
+    return 0;
 }
 
-void *EffectSlots_FindByKey2(int arg0)
+Effect *EffectSlots_FindByKey2(int key)
 {
-    int *var_a1;
-    int var_a2;
-    void *temp_v0;
-
-    var_a2 = 0;
-    var_a1 = (int *)&g_EffectSlots;
-loop_1:
-    temp_v0 = (*(void **)((char *)var_a1 + 4));
-    if ((temp_v0 == NULL) || ((*(int *)((char *)temp_v0 + 0x164)) != arg0)) {
-        var_a2 += 1;
-        var_a1 += 4;
-        if (var_a2 >= 0x24) {
-            return NULL;
-        }
-        goto loop_1;
+    for (int i = 0; i < 36; i++) {
+        Effect *effect = g_EffectSlots[i].effect;
+        if (effect && effect->key2 == key)
+            return effect;
     }
-    return temp_v0;
+    return 0;
 }
 
 void EffectSlots_InitGlobal(void)

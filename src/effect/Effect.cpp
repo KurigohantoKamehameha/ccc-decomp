@@ -13,6 +13,7 @@
 #include "game/field_effect_funcs.h"
 #include "game/mat4_funcs.h"
 #include "game/psp_funcs.h"
+#include "game/script_context_globals.h"
 #include "game/vec.h"
 #include "game/vfpu_funcs.h"
 
@@ -36,34 +37,19 @@ struct Mtx4 {
     int m[16];
 };
 
-struct Global211 {
-    char pad0[0x1C];
-    int effectFlags;
-    struct Vec3W effectPosition;
-    struct Vec3W effectRotation;
-    struct Mtx4 effectMatrix;
-    int effectOptions;
-    int effectKey;
-    int effectTime;
-};
-
-extern "C" {
-extern struct Global211 g_ScriptContext;
-}
-
 void Effect_ApplySpawnParams(Effect *a0)
 {
-    struct Vec3W z;
-    struct Mtx4 m;
+    Vec3WA z;
+    MatrixRows m;
     if (g_ScriptContext.effectFlags & 1) {
-        a0->position = *(struct Vec3 *)&g_ScriptContext.effectPosition;
-        a0->rotation = *(struct Vec3 *)&g_ScriptContext.effectRotation;
-        g_ScriptContext.effectPosition = z;
-        g_ScriptContext.effectRotation = z;
+        a0->position = *(Vec3 *)&g_ScriptContext.effectPosition;
+        a0->rotation = *(Vec3 *)&g_ScriptContext.effectRotation;
+        g_ScriptContext.effectPosition = *(Vec3WA *)&z;
+        g_ScriptContext.effectRotation = *(Vec3WA *)&z;
         g_ScriptContext.effectFlags &= ~1;
     } else if (g_ScriptContext.effectFlags & 2) {
         Effect_SetMatrix(a0, &g_ScriptContext.effectMatrix);
-        g_ScriptContext.effectMatrix = m;
+        g_ScriptContext.effectMatrix = *(MatrixRows *)&m;
         g_ScriptContext.effectFlags &= ~2;
     }
     if (g_ScriptContext.effectFlags & 8) {

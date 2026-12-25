@@ -198,10 +198,10 @@ void Actor_ShowByName(const char *name, int enabled)
     if (!enabled) {
         if (actor->flags & ACTOR_UNLINKED)
             return;
-        int count = FieldEffect_CountByActor((int)name);
+        int count = FieldEffect_CountByActor(name);
         int i;
         for (i = 0; i < count; ++i) {
-            Effect *effect = (Effect *)FieldEffect_GetByActor((int)name, i);
+            Effect *effect = FieldEffect_GetByActor(name, i);
             if (effect && (effect->key == 0x11F4000 || effect->key == 0x11F4002))
                 FieldEffect_Delete((int)effect);
         }

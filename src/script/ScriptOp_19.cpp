@@ -11,6 +11,7 @@
 #include "game/script_funcs.h"
 #include "game/script_strings.h"
 #include "game/script_op_funcs.h"
+#include "game/field_obj.h"
 #include "game/field_obj_funcs.h"
 #include "game/design_data_funcs.h"
 #include "game/actor_funcs.h"
@@ -69,11 +70,6 @@ struct Act {
     AI *ai;
     char p950[0x40];
     char name[0x90];
-    Vec3WA pos;
-};
-
-struct Obj {
-    char p[0x170];
     Vec3WA pos;
 };
 
@@ -612,10 +608,10 @@ int *ScriptOp_19(Script *script)
             break;
         }
         case 10: {
-            Obj *o;
-            o = (Obj *)FieldObj_FindNearest(&A->pos, 0x1000, 0x10020, 0);
+            FieldObj *o;
+            o = FieldObj_FindNearest(&A->pos, 0x1000, 0x10020, 0);
             if (0 != o) {
-                pl->tgt = o->pos;
+                pl->tgt = o->position;
                 script->res2 = script->res = 1;
             } else {
                 SETFAR(pl->tgt);
@@ -623,10 +619,10 @@ int *ScriptOp_19(Script *script)
             break;
         }
         case 11: {
-            Obj *o;
-            o = (Obj *)FieldObj_FindNearest(&A->pos, 0x8000000, 0, 0);
+            FieldObj *o;
+            o = FieldObj_FindNearest(&A->pos, 0x8000000, 0, 0);
             if (o != 0) {
-                pl->tgt = o->pos;
+                pl->tgt = o->position;
                 script->res2 = script->res = 1;
             } else {
                 SETFAR(pl->tgt);
@@ -735,11 +731,11 @@ int *ScriptOp_19(Script *script)
             break;
         }
         case 15: {
-            Obj *o;
+            FieldObj *o;
             o = 0;
-            o = (Obj *)FieldObj_FindNearest(&A->pos, 0x10000000, 0, 0);
+            o = FieldObj_FindNearest(&A->pos, 0x10000000, 0, 0);
             if (o != 0) {
-                pl->tgt = o->pos;
+                pl->tgt = o->position;
                 script->res2 = script->res = 1;
             } else {
                 SETFAR(pl->tgt);

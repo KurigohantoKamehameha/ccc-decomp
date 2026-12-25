@@ -133,7 +133,7 @@ int *ScriptOp_Field(Script *script)
         act = Actor_FindByName((const char *)script->pc);
         o = 0;
         if (act)
-            o = (Effect *)FieldEffect_Attach((Actor *)act, x, y, z, -1.0f);
+            o = FieldEffect_Attach((Actor *)act, x, y, z, -1.0f);
         if (o && (g_ScriptContext.effectFlags & 0x20))
             o->time = (float)g_ScriptContext.effectTime;
         g_ScriptContext.effectTime = 0;
@@ -360,7 +360,7 @@ int *ScriptOp_Field(Script *script)
         break;
     }
     case 48:
-        FieldEffect_Add((int)EffectSystem_Create(0x22C300B, 1));
+        FieldEffect_Add(EffectSystem_Create(0x22C300B, 1));
         script->pc += 1;
         break;
     case 49:

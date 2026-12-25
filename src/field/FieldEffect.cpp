@@ -156,9 +156,9 @@ void FieldEffect_SpawnAt(int a, Vec3WA *b)
     EffectSlots_SpawnAt(a, (Vec3 *)b);
 }
 
-int FieldEffect_Attach(Actor *actor, int b, int c, int d, float arg4)
+Effect *FieldEffect_Attach(Actor *actor, int id, int bone, int mode, float range)
 {
-    return (int)EffectSlots_Attach((int)actor, b, c, d, arg4);
+    return EffectSlots_Attach(actor, id, bone, mode, range);
 }
 
 void FieldEffect_Spawn(int a)
@@ -166,9 +166,9 @@ void FieldEffect_Spawn(int a)
     EffectSlots_Spawn((void *)a);
 }
 
-void FieldEffect_Add(int a)
+void FieldEffect_Add(Effect *effect)
 {
-    EffectSlots_Add((void *)a);
+    EffectSlots_Add(effect);
 }
 
 void FieldEffect_DeleteById(int a)
@@ -181,9 +181,9 @@ void FieldEffect_DeleteByKey2(int a)
     EffectSlots_DeleteByKey2(a);
 }
 
-void FieldEffect_DeleteFirstByActor(int a, int b)
+void FieldEffect_DeleteFirstByActor(const char *name, int id)
 {
-    EffectSlots_DeleteFirstByActor((char *)a, b);
+    EffectSlots_DeleteFirstByActor(name, id);
 }
 
 void FieldEffect_DeleteEventEffects(void)
@@ -206,29 +206,29 @@ int FieldEffect_CountById(int a)
     return EffectSlots_CountById(a);
 }
 
-int FieldEffect_CountByActor(int a)
+int FieldEffect_CountByActor(const char *name)
 {
-    return EffectSlots_CountByActor(a);
+    return EffectSlots_CountByActor(name);
 }
 
-int FieldEffect_GetById(int a, int b)
+Effect *FieldEffect_GetById(int id, int index)
 {
-    return (int)EffectSlots_GetById(a, b);
+    return EffectSlots_GetById(id, index);
 }
 
-int FieldEffect_GetByActor(int a, int b)
+Effect *FieldEffect_GetByActor(const char *name, int index)
 {
-    return (int)EffectSlots_GetByActor(a, b);
+    return EffectSlots_GetByActor(name, index);
 }
 
-int FieldEffect_FindById(int a)
+Effect *FieldEffect_FindById(int id)
 {
-    return (int)EffectSlots_FindById(a);
+    return EffectSlots_FindById(id);
 }
 
-int FieldEffect_FindByKey2(int a)
+Effect *FieldEffect_FindByKey2(int key)
 {
-    return (int)EffectSlots_FindByKey2(a);
+    return EffectSlots_FindByKey2(key);
 }
 
 void FieldEffect_RemoveFinished(void)
