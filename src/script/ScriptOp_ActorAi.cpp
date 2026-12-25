@@ -295,7 +295,7 @@ inline DListNode *Head(AMgr *m)
     return &m->list;
 }
 
-int *ScriptOp_19(Script *script)
+int *ScriptOp_ActorAi(Script *script)
 {
     int zr;
     int *a;

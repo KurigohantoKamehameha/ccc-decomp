@@ -6074,17 +6074,17 @@ src/script/ScriptOp.cpp	0893BC7C	SNC 1.2.7503.0	-O2 CPP
 src/script/ScriptOp.cpp	0893BC84	SNC 1.2.7503.0	-O2 CPP
 src/script/ScriptOp.cpp	0893BCAC	SNC 1.2.7503.0	-O2 CPP
 src/script/ScriptOp.cpp	08965D58	SNC 1.2.7503.0	-O2 CPP
-src/script/ScriptOp_0F.cpp	0892331C	SNC 1.2.7503.0	-O2 CPP
-src/script/ScriptOp_14.cpp	08936EE0	SNC 1.2.7503.0	-O2 CPP
-src/script/ScriptOp_19.cpp	08934630	SNC 1.2.7503.0	-O3 CPP
-src/script/ScriptOp_1E.cpp	08923934	SNC 1.2.7503.0	-O2 CPP
-src/script/ScriptOp_25.cpp	0891E19C	SNC 1.2.7503.0	-O2 CPP
+src/script/ScriptOp_ActorAi.cpp	08934630	SNC 1.2.7503.0	-O3 CPP
 src/script/ScriptOp_Battle.cpp	08938C6C	SNC 1.2.7503.0	-O2 CPP
+src/script/ScriptOp_BattleUnit.cpp	08936EE0	SNC 1.2.7503.0	-O2 CPP
 src/script/ScriptOp_Chara.cpp	0892575C	SNC 1.2.7503.0	-O2 CPP
+src/script/ScriptOp_Effect.cpp	08923934	SNC 1.2.7503.0	-O2 CPP
 src/script/ScriptOp_Field.cpp	0892D72C	SNC 1.2.7503.0	-O2 CPP
 src/script/ScriptOp_FieldObj.cpp	0892FEA8	SNC 1.2.7503.0	-O2 CPP
 src/script/ScriptOp_Game.c	08932648	SNC 1.2.7503.0	-O2
+src/script/ScriptOp_Model.cpp	0892331C	SNC 1.2.7503.0	-O2 CPP
 src/script/ScriptOp_RenderTask.cpp	0891C998	SNC 1.2.7503.0	-O2 CPP
+src/script/ScriptOp_RenderWave.cpp	0891E19C	SNC 1.2.7503.0	-O2 CPP
 src/script/ScriptOp_Save.c	0892CB94	SNC 1.2.7503.0	-O2
 src/script/ScriptTask.cpp	0893A60C	SNC 1.2.7503.0	-O2 CPP
 src/script/ScriptTask.cpp	0893A660	SNC 1.2.7503.0	-O2 CPP

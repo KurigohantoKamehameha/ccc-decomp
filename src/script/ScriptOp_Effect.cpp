@@ -38,7 +38,7 @@ inline void Scale(void *m, const Vec4A *v)
     Vfpu_Mat4Mul(m, m, &sm);
 }
 
-int *ScriptOp_1E(Script *script)
+int *ScriptOp_Effect(Script *script)
 {
     int *a;
     int *b;

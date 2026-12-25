@@ -65,7 +65,7 @@ match the first (smallest) member, then the rest from it as a template.
 | 56 | 3 | 592 | func_08955A8C (188 B) | func_08955B48, func_08955C10 |
 | 57 | 2 | 580 | func_088D6440 (264 B) | func_088D6548 |
 | 58 | 2 | 576 | func_088271B0 (276 B) | func_088272C4 |
-| 59 | 2 | 572 | ScriptOp_05 (280 B) | ScriptOp_Vars |
+| 59 | 2 | 572 | ScriptOp_VarMath (280 B) | ScriptOp_Vars |
 | 60 | 2 | 568 | func_0893B558 (276 B) | func_0893B70C |
 | 61 | 2 | 560 | func_088644DC (276 B) | func_08864090 |
 | 62 | 2 | 540 | func_089099B0 (268 B) | func_08909BB0 |

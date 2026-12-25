@@ -44,7 +44,7 @@ inline BattleUnit *UnitAt(Battle *b, int i)
     return *t;
 }
 
-int *ScriptOp_14(Script *script)
+int *ScriptOp_BattleUnit(Script *script)
 {
     int *a;
     int *b;

@@ -156,15 +156,15 @@ docs/NOTES.md has findings from earlier sessions (sessions 30, 36, 37, 38 are th
   reload through a union alias) can shift its register for the whole function (ScriptOp_Chara).
 - A 0/1 result masked with `andi 0xFF` before an int store is an explicit cast: `r = (unsigned char)(x == 0);`.
   For an `||` test that branches and masks on each path, assign first and cast after:
-  `r = 0; if (a == 0 || a == 1) r = 1; r = (unsigned char)r;` (ScriptOp_10; `bool`, inline bool methods and
+  `r = 0; if (a == 0 || a == 1) r = 1; r = (unsigned char)r;` (ScriptOp_Pad; `bool`, inline bool methods and
   `unsigned char` locals all drop the mask).
 - Script ops (ScriptOp_*): each case reads its operands with `Script_Arg(s, s->pc[n])` (the compiler hoists
   the shared `s->pc[1]` load into the jump-table dispatch), advances with `s->pc += n;` and the function
   ends `return s->pc;`; stores that may alias force the reload the original has. Row tables at
   `s->ctx->rows` (rows of 480 bytes) are indexed as real arrays (`rows[i].c[j].f`), not byte
   offsets. Two stores of one value whose address chains are both computed before either store are a chained
-  assignment `x.b = x.a = v;` (ScriptOp_21). Values read from the bytecode after a name string are floats
-  in place (`((float *)p)[3]`), not ints converted (ScriptOp_0F).
+  assignment `x.b = x.a = v;` (ScriptOp_RenderPos). Values read from the bytecode after a name string are floats
+  in place (`((float *)p)[3]`), not ints converted (ScriptOp_Model).
 - A constant passed to an `unsigned char` (or any) parameter as `ori rX, zero, 0` instead of `move rX, zero`
   came through a variable: `unsigned char q = 0; f(.., q, ..)` (ScriptOp_Sound); a literal gives `move`.
 - Operand pointers loaded before the `s->pc` store (`lw a0, 0(sp)` above `sw v0, 8(s0)`) mean the values
@@ -257,13 +257,13 @@ docs/NOTES.md has findings from earlier sessions (sessions 30, 36, 37, 38 are th
   function (the target jumps there from case 0 with `b`); without it SNC places that block right after
   the first empty case (ScriptOp_Flow).
 - A local the target places at the end of the frame (after every case-local slot) belongs to an inline
-  helper: SNC allocates inlined locals after the caller's (ScriptOp_1E scale matrix:
+  helper: SNC allocates inlined locals after the caller's (ScriptOp_Effect scale matrix:
   `inline void Scale(Mat *m, const F4 *v) { Mat sm; ... }`).
 - A read-modify-write that keeps a redundant `and ~bit` before `or bit` comes from an inline setter with a
   bool argument (`void Set13(bool on) { f90 = (f90 & ~0x2000) | (on << 13); }`); a literal or a bitfield
-  folds to the `or` alone (ScriptOp_1E case 107).
+  folds to the `or` alone (ScriptOp_Effect case 107).
 - Zeroed vectors written through a temporary (`P z; z.x = z.y = z.z = 0; C.pos = z;`) give the stack
-  stores plus the integer copy with the uninitialised w (ScriptOp_1E).
+  stores plus the integer copy with the uninitialised w (ScriptOp_Effect).
 - Codex batch (Chara_LoadData and the skill/damage helpers) found: a switch whose case ranges share one
   return (`case 154: case 158 ... case 182: return x;`) closes a 20-instruction gap; an inline do-while
   helper for a channel traversal fixed six register differences; an unsigned counter gives the right
@@ -284,7 +284,7 @@ docs/NOTES.md has findings from earlier sessions (sessions 30, 36, 37, 38 are th
   conditional control flow. If the target loads a struct's fields into saved registers before a loop
   with branches, keeps them there, and stores them back after the loop, that file was built with
   `-O3` (same as -O2 plus fcm=2 and mopt=4; `#pragma control fcm=2` reproduces it for testing).
-  ScriptOp_19 only matches this way. In a test, all 2406 matched game functions that could be checked, and the
+  ScriptOp_ActorAi only matches this way. In a test, all 2406 matched game functions that could be checked, and the
   other script ops, compile to the same bytes with -O2 and -O3, so -O2 matches do not show that a file was
   built with -O2. It is probably a mix per file: Proc_UpdateInput has such a loop but the target keeps the
   vector in memory, which only -O2 gives. Try `-O3` on every stuck function that has a loop with
@@ -328,7 +328,7 @@ docs/NOTES.md has findings from earlier sessions (sessions 30, 36, 37, 38 are th
   1,5) after the two the manual describes. The scheduler breaks priority ties in source order. A static
   non-inline function is not inlined at -O2; only `inline` and in-class definitions are.
   A sweep of the less common control variables (cih, jnm, jnmlev, dejnm, intedge, fltedge, domain, space,
-  alnstd, alnref, gprreserve, ...) on ScriptOp_14 and ScriptOp_19 found nothing better than the defaults.
+  alnstd, alnref, gprreserve, ...) on ScriptOp_BattleUnit and ScriptOp_ActorAi found nothing better than the defaults.
 
 - Scheduler findings from `-tt19,2048` (pass 1): pass 1 runs in register-pressure mode
   (`zp_pick_reg_min`) and picks the ready instruction with the LOWEST priority; ties go to source order.
@@ -351,13 +351,13 @@ docs/NOTES.md has findings from earlier sessions (sessions 30, 36, 37, 38 are th
     address-taken locals, labels, long long, bitfields, arrays and alloca do not.
   - A struct temporary copied to a pointer destination (`P f; f.x = ...; *dst = f;`) loads the uninitialised
     word early unless the temporary's address is taken (`P *pf = &f;`); with it, the load waits behind the
-    destination stores as in the original (ScriptOp_19's FAR fills).
+    destination stores as in the original (ScriptOp_ActorAi's FAR fills).
   - A helper that needs its input address computed before its output address writes
     `const P *pv = &v; V3 r; Vfpu_...(&r, pv, ...)`.
   - When the target reloads `s->pc` on both paths around a null check but we reuse the dispatch value
     (`beql` with `addiu a0, a0, k` in the slot), read the call's operands before the check.
   - Byte-offset string skips `(int *)((char *)p + (k * sizeof(int) + sizeof(int)))` keep the add of the
-    base last, as in ScriptOp_1E and Params.
+    base last, as in ScriptOp_Effect and Params.
   - A clamp written `MinF(MaxF(v, lo), hi)` with `MaxF { float r = b; if (!(a < b)) r = a; }` and
     `MinF { float r = b; if (a <= b) r = a; }` gives the original's compare-against-variable form.
 - Locals are laid out in declaration order walking into nested blocks: a variable the original places
@@ -379,7 +379,7 @@ docs/NOTES.md has findings from earlier sessions (sessions 30, 36, 37, 38 are th
   swc1 y(sp); ...`) needs a destination pointer that SNC does not think can reach the local vector. How the
   pointer was computed decides that: `int idx = 0; if (vars) idx = *vars; ... units[idx]` makes every copy
   through it conservative (reloads, or all stack stores first), `int idx = s->ctx->vars ? *s->ctx->vars : 0;`
-  does not (ScriptOp_14 cases 0 and 5). To find such a cause quickly, strip the function to the one case
+  does not (ScriptOp_BattleUnit cases 0 and 5). To find such a cause quickly, strip the function to the one case
   and vary the prologue.
 
 - When two saved registers are swapped across a whole dispatcher, check which locals are shared between
@@ -390,13 +390,13 @@ docs/NOTES.md has findings from earlier sessions (sessions 30, 36, 37, 38 are th
 
 - EABI passes floats in their own registers, so a prototype's float position cannot be read from the
   registers, but it does change the order of the argument moves. When only `mov.s f12` sits in the wrong
-  place before a call, move the float in the prototype (func_08998D3C and func_088F65BC in ScriptOp_19).
+  place before a call, move the float in the prototype (func_08998D3C and func_088F65BC in ScriptOp_ActorAi).
 - Clamp with both compares against the same register: `inline float Clamp(const float &v, const float &lo,
   const float &hi) { return v < lo ? lo : (v <= hi ? v : hi); }`.
 - SNC canonicalises comparisons by variable name (`c.lt a,b` against `c.le b,a` + inverted branch), so
   renaming a local can break a match. Keep the alphabetical order when renaming (`dist` before `nearest`).
 - A spilled value is stored two instructions after its definition, or at the end of the block when fewer
-  remain. Two spill stores in the wrong order means one definition has to move; in ScriptOp_19 the address
+  remain. Two spill stores in the wrong order means one definition has to move; in ScriptOp_ActorAi the address
   comes from a second pointer (`Act *self = pl;`) and `dst = &self->tgt` is set after the loop variable.
 
 - Global allocator priority is (uses + defs) / blocks spanned, weighted by loop depth; live ranges are

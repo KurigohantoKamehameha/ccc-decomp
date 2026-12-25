@@ -144,7 +144,7 @@ Run these side by side; together they take one to two minutes.
 
 | File | Why |
 |---|---|
-| `ScriptOp_19` | Has its own `Act`; with the shared `Actor` the saved registers change |
+| `ScriptOp_ActorAi` | Has its own `Act`; with the shared `Actor` the saved registers change |
 | `BattleUnit_ResetWeapons` | Declares four actor functions itself; with the shared prototypes a saved register disappears |
 | `StatusList_GetFlags` | The switch only matches in its odd shape |
 | `Actor_ResolvePosition` | Its own vector type in the parameter list; a pointer copy changes the order of a load and a store |

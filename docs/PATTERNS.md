@@ -436,7 +436,7 @@ matched (see source): NameEntry_MoveFirstNameCursor, NameEntry_MoveLastNameCurso
 ```
 
 ## 17. 15 instructions, 9 unmatched, 0 matched
-unmatched: ScriptOp_Pak, ScriptOp_0F, ScriptOp_Control, ScriptOp_Battle, ScriptOp_Field, ScriptOp_FieldScene, ScriptOp_1E, ScriptOp_FieldObj, ScriptOp_Chara
+unmatched: ScriptOp_Pak, ScriptOp_Model, ScriptOp_Control, ScriptOp_Battle, ScriptOp_Field, ScriptOp_FieldScene, ScriptOp_Effect, ScriptOp_FieldObj, ScriptOp_Chara
 ```
   lw R,0x8(R)
   jal strlen
@@ -517,7 +517,7 @@ unmatched: func_088A8080, func_088A81CC, func_088A6F24, func_088A71C8, func_088A
 ```
 
 ## 21. 13 instructions, 9 unmatched, 0 matched
-unmatched: ScriptOp_0E, ScriptOp_Pak, ScriptOp_Event, ScriptOp_Save, ScriptOp_Params, ScriptOp_FieldScene, ScriptOp_1E, ScriptOp_19, ScriptOp_Chara
+unmatched: ScriptOp_Collision, ScriptOp_Pak, ScriptOp_Event, ScriptOp_Save, ScriptOp_Params, ScriptOp_FieldScene, ScriptOp_Effect, ScriptOp_ActorAi, ScriptOp_Chara
 ```
   jal strlen
   addiu R,R,0x4
@@ -617,7 +617,7 @@ unmatched: func_088644DC, func_08864344, func_088641AC, func_08863E00
 ```
 
 ## 25. 14 instructions, 7 unmatched, 0 matched
-unmatched: ScriptOp_0E, ScriptOp_Pak, ScriptOp_Event, ScriptOp_Save, ScriptOp_FieldScene, ScriptOp_19, ScriptOp_Chara
+unmatched: ScriptOp_Collision, ScriptOp_Pak, ScriptOp_Event, ScriptOp_Save, ScriptOp_FieldScene, ScriptOp_ActorAi, ScriptOp_Chara
 ```
   lw R,0x8(R)
   jal strlen
@@ -695,7 +695,7 @@ unmatched: func_088B176C, func_088B0F68, func_088B12F4, func_088965D4, func_0888
 ```
 
 ## 29. 16 instructions, 6 unmatched, 0 matched
-unmatched: ScriptOp_0E, ScriptOp_Event, ScriptOp_Save, ScriptOp_FieldScene, ScriptOp_19, ScriptOp_Chara
+unmatched: ScriptOp_Collision, ScriptOp_Event, ScriptOp_Save, ScriptOp_FieldScene, ScriptOp_ActorAi, ScriptOp_Chara
 ```
   lw R,0x8(R)
   jal strlen
@@ -716,7 +716,7 @@ unmatched: ScriptOp_0E, ScriptOp_Event, ScriptOp_Save, ScriptOp_FieldScene, Scri
 ```
 
 ## 30. 16 instructions, 6 unmatched, 0 matched
-unmatched: ScriptOp_0F, ScriptOp_Battle, ScriptOp_Field, ScriptOp_FieldScene, ScriptOp_FieldObj, ScriptOp_Chara
+unmatched: ScriptOp_Model, ScriptOp_Battle, ScriptOp_Field, ScriptOp_FieldScene, ScriptOp_FieldObj, ScriptOp_Chara
 ```
   or R,R,$zero
   lw R,0x8(R)
@@ -844,7 +844,7 @@ matched (see source): FieldObj_ToggleChocolate, FieldObj_ToggleShield, FieldObj_
 ```
 
 ## 35. 18 instructions, 5 unmatched, 0 matched
-unmatched: ScriptOp_25, ScriptOp_22, ScriptOp_23, ScriptOp_21, ScriptOp_ExtData
+unmatched: ScriptOp_RenderWave, ScriptOp_RenderScale, ScriptOp_RenderRot, ScriptOp_RenderPos, ScriptOp_ExtData
 ```
   or R,R,$zero
   jal Script_Arg
@@ -867,7 +867,7 @@ unmatched: ScriptOp_25, ScriptOp_22, ScriptOp_23, ScriptOp_21, ScriptOp_ExtData
 ```
 
 ## 36. 22 instructions, 4 unmatched, 0 matched
-unmatched: ScriptOp_25, ScriptOp_22, ScriptOp_21, ScriptOp_14
+unmatched: ScriptOp_RenderWave, ScriptOp_RenderScale, ScriptOp_RenderPos, ScriptOp_BattleUnit
 ```
   jal Script_Arg
   or R,R,$zero
@@ -966,7 +966,7 @@ unmatched: func_0881AFD4, func_08834A70, func_08828F88, func_08851398, func_0886
 ```
 
 ## 40. 14 instructions, 6 unmatched, 0 matched
-unmatched: ScriptOp_22, ScriptOp_RenderAnim, ScriptOp_23, ScriptOp_MobCtrl, ScriptOp_21, ScriptOp_ExtData
+unmatched: ScriptOp_RenderScale, ScriptOp_RenderAnim, ScriptOp_RenderRot, ScriptOp_MobCtrl, ScriptOp_RenderPos, ScriptOp_ExtData
 ```
   or R,R,$zero
   jal Script_Arg
@@ -1002,7 +1002,7 @@ unmatched: ScriptOp_Pak, ScriptOp_Sound, ScriptOp_Battle, ScriptOp_Save, ScriptO
 ```
 
 ## 42. 21 instructions, 4 unmatched, 0 matched
-unmatched: ScriptOp_0F, ScriptOp_Battle, ScriptOp_FieldScene, ScriptOp_FieldObj
+unmatched: ScriptOp_Model, ScriptOp_Battle, ScriptOp_FieldScene, ScriptOp_FieldObj
 ```
   or R,R,$zero
   lw R,0x8(R)
@@ -1050,7 +1050,7 @@ matched (see source): func_08868A08, func_08868CA0, func_0886A0B0, func_0886A3A0
 ```
 
 ## 44. 20 instructions, 4 unmatched, 0 matched
-unmatched: ScriptOp_25, ScriptOp_22, ScriptOp_RenderTask, ScriptOp_14
+unmatched: ScriptOp_RenderWave, ScriptOp_RenderScale, ScriptOp_RenderTask, ScriptOp_BattleUnit
 ```
   b 
   sw R,0x8(R)
@@ -1172,7 +1172,7 @@ unmatched: func_088910A4, func_0881275C, Sound_Update, func_08846EC0
 ```
 
 ## 49. 19 instructions, 4 unmatched, 0 matched
-unmatched: ScriptOp_23, ScriptOp_MobCtrl, ScriptOp_21, ScriptOp_ExtData
+unmatched: ScriptOp_RenderRot, ScriptOp_MobCtrl, ScriptOp_RenderPos, ScriptOp_ExtData
 ```
   sw R,0x0(R)
   lw R,0x8(R)
@@ -1303,7 +1303,7 @@ unmatched: func_088B12F4, func_088965D4, func_08887BD8, Shop_LoadAssets
 ```
 
 ## 55. 12 instructions, 6 unmatched, 0 matched
-unmatched: ScriptOp_0F, ScriptOp_Sound, ScriptOp_Control, ScriptOp_Battle, ScriptOp_Game, ScriptOp_FieldObj
+unmatched: ScriptOp_Model, ScriptOp_Sound, ScriptOp_Control, ScriptOp_Battle, ScriptOp_Game, ScriptOp_FieldObj
 ```
   b 
   sw R,0x8(R)

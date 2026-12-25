@@ -14,7 +14,7 @@ typedef struct Grid {
     Cell c[1][20];
 } Grid;
 
-int *ScriptOp_25(Script *script)
+int *ScriptOp_RenderWave(Script *script)
 {
     int *pc = script->pc;
     switch ((pc[0] >> 8) & 0xFF) {

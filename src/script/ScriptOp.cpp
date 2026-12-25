@@ -155,7 +155,7 @@ int *ScriptOp_Vars(Script *script)
     return script->pc;
 }
 
-int *ScriptOp_05(Script *script)
+int *ScriptOp_VarMath(Script *script)
 {
     int op = (script->pc[0] >> 8) & 0xFF;
     int *val = 0;
@@ -937,7 +937,7 @@ int *ScriptOp_Compare(Script *script)
     return pc;
 }
 
-int *ScriptOp_21(Script *script)
+int *ScriptOp_RenderPos(Script *script)
 {
     switch ((script->pc[0] >> 8) & 0xFF) {
     case 0: {
@@ -1030,7 +1030,7 @@ int *ScriptOp_21(Script *script)
     return script->pc;
 }
 
-int *ScriptOp_22(Script *script)
+int *ScriptOp_RenderScale(Script *script)
 {
     int *pc = script->pc;
     switch ((pc[0] >> 8) & 0xFF) {
@@ -1083,7 +1083,7 @@ int *ScriptOp_22(Script *script)
     return pc;
 }
 
-int *ScriptOp_23(Script *script)
+int *ScriptOp_RenderRot(Script *script)
 {
     int *pc = script->pc;
     switch ((pc[0] >> 8) & 0xFF) {
@@ -1542,19 +1542,6 @@ int *ScriptOp_Motion(Script *script)
     return script->pc;
 }
 
-typedef struct RowLayout {
-    char p[0x88];
-    RenderTask *rows;
-} RowLayout;
-
-typedef struct ExtDataRow {
-    char p0[0x1C];
-    RowLayout *layout;
-    int type;
-    int param;
-    char tail[0x1B8];
-} ExtDataRow;
-
 typedef struct Names {
     char p[0x10];
     char *names;
@@ -1584,18 +1571,18 @@ int *ScriptOp_ExtData(Script *script)
         int i = Script_Arg(script, script->pc[1]);
         int a = Script_Arg(script, script->pc[2]);
         int b = Script_Arg(script, script->pc[3]);
-        ((ExtDataRow *)script->owner->tasks)[i].type = 10;
-        ((ExtDataRow *)script->owner->tasks)[i].layout = (RowLayout *)LayoutRes_Get(a, b);
-        ((ExtDataRow *)script->owner->tasks)[i].param = 0;
+        script->owner->tasks[i].type = 10;
+        script->owner->tasks[i].data = LayoutRes_Get(a, b);
+        script->owner->tasks[i].param = 0;
         if (a == 0x34 || a == 0x35)
-            ((ExtDataRow *)script->owner->tasks)[i].type = 0x1D;
+            script->owner->tasks[i].type = 0x1D;
         script->pc += 4;
         break;
     }
     case 3: {
         int i = Script_Arg(script, script->pc[1]);
         int a = Script_Arg(script, script->pc[2]);
-        RowLayout *l = ((ExtDataRow *)script->owner->tasks)[i].layout;
+        Script *l = (Script *)script->owner->tasks[i].data;
         if (l)
             LayoutRes_ReturnCopy(a, (Script *)l);
         script->pc += 3;
@@ -1604,14 +1591,14 @@ int *ScriptOp_ExtData(Script *script)
     case 4: {
         int i = Script_Arg(script, script->pc[1]);
         int a = Script_Arg(script, script->pc[2]);
-        Mob_SetFrame((Script *)(((ExtDataRow *)script->owner->tasks)[i].layout), a);
+        Mob_SetFrame((Script *)script->owner->tasks[i].data, a);
         script->pc += 3;
         break;
     }
     case 5: {
         int i = Script_Arg(script, script->pc[1]);
         int a = Script_Arg(script, script->pc[2]);
-        Mob_SetPriority((Script *)(((ExtDataRow *)script->owner->tasks)[i].layout), a);
+        Mob_SetPriority((Script *)script->owner->tasks[i].data, a);
         script->pc += 3;
         break;
     }
@@ -1619,7 +1606,7 @@ int *ScriptOp_ExtData(Script *script)
         int i = Script_Arg(script, script->pc[1]);
         int j = Script_Arg(script, script->pc[2]);
         int a = Script_Arg(script, script->pc[3]);
-        ((ExtDataRow *)script->owner->tasks)[i].layout->rows[j].link = a;
+        ((Script *)script->owner->tasks[i].data)->tasks[j].link = a;
         script->pc += 4;
         break;
     }
@@ -1628,7 +1615,7 @@ int *ScriptOp_ExtData(Script *script)
         int x = Script_Arg(script, script->pc[2]);
         int y = Script_Arg(script, script->pc[3]);
         int z = Script_Arg(script, script->pc[4]);
-        RowLayout *l = ((ExtDataRow *)script->owner->tasks)[i].layout;
+        Script *l = (Script *)script->owner->tasks[i].data;
         v.x = (float)x;
         v.y = (float)y;
         v.z = (float)z;
@@ -1640,7 +1627,7 @@ int *ScriptOp_ExtData(Script *script)
         int i = Script_Arg(script, script->pc[1]);
         int j = Script_Arg(script, script->pc[2]);
         Script_Arg(script, script->pc[3]);
-        ((ExtDataRow *)script->owner->tasks)[i].layout->rows[j].flags |= 0x400;
+        ((Script *)script->owner->tasks[i].data)->tasks[j].flags |= 0x400;
         script->pc += 4;
         break;
     }
@@ -1648,7 +1635,7 @@ int *ScriptOp_ExtData(Script *script)
         int i = Script_Arg(script, script->pc[1]);
         int j = Script_Arg(script, script->pc[2]);
         Script_Arg(script, script->pc[3]);
-        ((ExtDataRow *)script->owner->tasks)[i].layout->rows[j].flags &= ~0x400;
+        ((Script *)script->owner->tasks[i].data)->tasks[j].flags &= ~0x400;
         script->pc += 4;
         break;
     }
@@ -1657,7 +1644,7 @@ int *ScriptOp_ExtData(Script *script)
         int a = Script_Arg(script, script->pc[2]);
         int b = Script_Arg(script, script->pc[3]);
         int c = Script_Arg(script, script->pc[4]);
-        Mob_SetPartImage((Script *)(((ExtDataRow *)script->owner->tasks)[i].layout), a, b, c);
+        Mob_SetPartImage((Script *)script->owner->tasks[i].data, a, b, c);
         script->pc += 5;
         break;
     }
@@ -1665,21 +1652,21 @@ int *ScriptOp_ExtData(Script *script)
         int i = Script_Arg(script, script->pc[1]);
         int a = Script_Arg(script, script->pc[2]);
         int b = Script_Arg(script, script->pc[3]);
-        Mob_SetPartFrame((Script *)(((ExtDataRow *)script->owner->tasks)[i].layout), a, b);
+        Mob_SetPartFrame((Script *)script->owner->tasks[i].data, a, b);
         script->pc += 4;
         break;
     }
     case 12: {
         int i = Script_Arg(script, script->pc[1]);
         int a = Script_Arg(script, script->pc[2]);
-        Mob_SetPartFlags((Script *)(((ExtDataRow *)script->owner->tasks)[i].layout), a);
+        Mob_SetPartFlags((Script *)script->owner->tasks[i].data, a);
         script->pc += 3;
         break;
     }
     case 13: {
         int i = Script_Arg(script, script->pc[1]);
         int a = Script_Arg(script, script->pc[2]);
-        Mob_ClearPartFlags((Script *)(((ExtDataRow *)script->owner->tasks)[i].layout), a);
+        Mob_ClearPartFlags((Script *)script->owner->tasks[i].data, a);
         script->pc += 3;
         break;
     }
@@ -1835,7 +1822,7 @@ int *ScriptOp_MobCtrl(Script *script)
     return script->pc;
 }
 
-int *ScriptOp_10(Script *script)
+int *ScriptOp_Pad(Script *script)
 {
     int *a;
     switch ((script->pc[0] >> 8) & 0xFF) {
@@ -1891,12 +1878,12 @@ int *ScriptOp_10(Script *script)
     return script->pc;
 }
 
-int *ScriptOp_12(Script *script)
+int *ScriptOp_NoOp(Script *script)
 {
     return script->pc;
 }
 
-int *ScriptOp_0E(Script *script)
+int *ScriptOp_Collision(Script *script)
 {
     int *pc = script->pc;
     int *a;
@@ -1993,7 +1980,7 @@ int *ScriptOp_Pak(Script *script)
     return pc;
 }
 
-int *ScriptOp_0D(Script *script)
+int *ScriptOp_SaveDialog(Script *script)
 {
     switch ((script->pc[0] >> 8) & 0xFF) {
     case 0:
@@ -2024,7 +2011,7 @@ int *ScriptOp_0D(Script *script)
     return script->pc;
 }
 
-int *ScriptOp_0C(Script *script)
+int *ScriptOp_GameFlow(Script *script)
 {
     int *pc = script->pc;
     switch ((pc[0] >> 8) & 0xFF) {
@@ -2889,7 +2876,7 @@ void ScriptOp_PlayMotionOf(Script *script, int on, int keep, int two)
     }
 }
 
-int *ScriptOp_31(Script *script)
+int *ScriptOp_FieldStatus(Script *script)
 {
     if (((*script->pc >> 8) & 0xFF) == 0) {
         int v = FieldStatus_GetFlags();
@@ -2911,7 +2898,7 @@ int *ScriptOp_33(Script *script)
     return script->pc;
 }
 
-int *ScriptOp_1C(Script *script)
+int *ScriptOp_Inventory(Script *script)
 {
     int *a;
     int *b;
@@ -3623,7 +3610,7 @@ int *ScriptOp_FieldScene(Script *script)
     return script->pc;
 }
 
-int *ScriptOp_1B(Script *script)
+int *ScriptOp_AreaShape(Script *script)
 {
     int *a;
     int *b;

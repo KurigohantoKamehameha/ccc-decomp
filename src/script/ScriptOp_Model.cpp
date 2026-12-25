@@ -30,7 +30,7 @@ struct Obj {
     void SetF1C3(bool v) { materialPaused = v; }
 };
 
-int *ScriptOp_0F(Script *script)
+int *ScriptOp_Model(Script *script)
 {
     int *a;
     int *b;

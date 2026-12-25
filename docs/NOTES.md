@@ -874,7 +874,7 @@
 - Placement new for allocators other than Mem_New (MATCHING.md).
 - func_0895BFAC keeps `&f->f78->s` (the sub-object at +0x50, as in func_0895BE1C), not the object.
 - Near misses: func_0895BFAC (3 off, float store scheduling around `f188 = a`), func_088108B4 (15, branch
-  layout of the `g_GameState.flags & 8` tail), ScriptOp_05 (53, if-chain on k < 6), func_089593AC (36).
+  layout of the `g_GameState.flags & 8` tail), ScriptOp_VarMath (53, if-chain on k < 6), func_089593AC (36).
   The first is in permuter bundle jobs12 with the other two; func_088108B4 failed there on its
   `#include "game/save.h"` and needs inline declarations before it can be re-queued.
 - Permuter (jobs12) matched func_089593AC with junk (an empty `if` reading bg->f1A4 twice); the clean
@@ -1014,14 +1014,14 @@
     Event_FormatPakName); a pointer parameter copied to a second s-register likewise (Install_GetStatus
     gets to 17 with `Install *p = install;`).
   * A field reloaded right after it was read or stored = the same field read through another type
-    (anonymous `union { int *pc; char *str; }` in ScriptOp_0E); load several operands into locals before
-    a run of global stores (ScriptOp_0C); `p = s->data = f()` when the store comes before the copy.
+    (anonymous `union { int *pc; char *str; }` in ScriptOp_Collision); load several operands into locals before
+    a run of global stores (ScriptOp_GameFlow); `p = s->data = f()` when the store comes before the copy.
   * Stack frame bigger than the locals: a struct by value (MsgDialog_Start takes a 0x29C-byte Params by
     value: the caller-side copy explains the unused 0x29C bytes at sp+0), a 4-byte field after an array
     (func_0895E2E8's Dir is 0x380C), 16-aligned vectors.
   * Block-local `int j` in a second switch case when the target swaps the -1 constant and the result
     between s-registers (Hunting_LoadAssets2).
-  Open: ScriptOp_10 (63: single-compare bools keep an andi 0xFF), Script_Update (60, s0/s1 swap only),
+  Open: ScriptOp_Pad (63: single-compare bools keep an andi 0xFF), Script_Update (60, s0/s1 swap only),
   Model_ShowShape (23, s-register rotation), Field_RequestResidentPak (12, a0/a1 swap), Sound_LoadBank
   (18), Hunting_LoadAssets (22, temp registers; needs `float *pp = position` to keep the dead stores),
   func_088DC7EC/func_088DC8BC/FieldObj_Toggle*Door (register numbering in list walks).
@@ -1065,7 +1065,7 @@
   script pointer from s4 to s5 across the whole function.
 
 ## Script ops round (2026-12-18)
-Matched: ScriptOp_10, Compare, Pak, 25, 22, 23, RenderAnim, Memory, MobCtrl, 0F, 21, ExtData, RenderTask,
+Matched: ScriptOp_Pad, Compare, Pak, 25, 22, 23, RenderAnim, Memory, MobCtrl, 0F, 21, ExtData, RenderTask,
 Control. Near misses parked outside the repo (claude-wip/scriptops, README there): Flow, Sound (96.9%),
 Battle (98.3%), Event (99.5% modulo s1/s2) - all register-allocation leftovers, permuter jobs. Next:
 ScriptOp_Save (drafting), then Motion, Field, Params, FieldScene, 1E, Proc, Game, 14, FieldObj, 19,
@@ -1076,17 +1076,17 @@ Matched: ScriptOp_Motion, ScriptOp_Battle, ScriptOp_Field (plus the 14 from the 
 Drafts outside the repo in /mnt/d/CCC/claude-wip/scriptops (README.txt lists what is left in each; best
 drafts are named ScriptOp_X.best*.txt, permuter runs in perm/ via claude-wip/snperm_tag.py):
 Save 99.2%, FieldScene 99.0%, Game 98.8%, Params 94.8%, Proc 87.5% (93.8% ignoring registers),
-ScriptOp_14 77.6% (one register choice), Event/Sound/Flow from round one. The tails are register
-allocation or scheduling; permuter jobs. ScriptOp_1E, FieldObj, 19 are being drafted, then ScriptOp_Chara.
+ScriptOp_BattleUnit 77.6% (one register choice), Event/Sound/Flow from round one. The tails are register
+allocation or scheduling; permuter jobs. ScriptOp_Effect, FieldObj, 19 are being drafted, then ScriptOp_Chara.
 
 ## Script ops, third round (2026-12-19)
-- Matched ScriptOp_Save, ScriptOp_Params, ScriptOp_Flow, ScriptOp_1E (patterns in docs/MATCHING.md:
+- Matched ScriptOp_Save, ScriptOp_Params, ScriptOp_Flow, ScriptOp_Effect (patterns in docs/MATCHING.md:
   dead early assignment for register order, unused `&t` to keep a struct in memory, early-return inline
   bool helpers, `else x = 0.0f`, switch compare-chain order, pc-in-v0 without a pc local, `default:` last,
   inline helper locals at the frame end, bool setters keeping `and ~bit`).
 - Near misses (drafts outside the repo): FieldScene 99.7% (case 91), Game 99.5% (cases 10, 80),
-  Proc 98.9% (96, 104, 106), Sound 96.9% (case 0), Event 88% (s1/s2 swap only), ScriptOp_14 77.6%.
-  Not started: ScriptOp_FieldObj, ScriptOp_19.
+  Proc 98.9% (96, 104, 106), Sound 96.9% (case 0), Event 88% (s1/s2 swap only), ScriptOp_BattleUnit 77.6%.
+  Not started: ScriptOp_FieldObj, ScriptOp_ActorAi.
 
 
 ## Shop, gallery, battle and surface pass below 0x088C0000 (2026-12-22)
