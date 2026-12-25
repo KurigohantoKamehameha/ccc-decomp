@@ -1,5 +1,4 @@
 #include "game/save.h"
-#define BATTLE_UNIT_ARRAY
 #include "game/battle.h"
 #include "game/battle_hud_funcs.h"
 #include "game/skill_data_funcs.h"
@@ -137,7 +136,7 @@ void Battle_StartResult(Battle *battle)
         mm = 0;
         aa = 0;
         zz = 0;
-        BattleUnitArray &l = battle->units;
+        BattleUnitArray &l = battle->unitArray;
         if (((BattleUnitView *)l.u[0])->Id() == CHARA_SABER || ((BattleUnitView *)l.u[0])->Id() == CHARA_CASTER ||
             ((BattleUnitView *)l.u[0])->Id() == CHARA_ARCHER || ((BattleUnitView *)l.u[0])->Id() == CHARA_GILGAMESH) {
             int z0 = 0;

@@ -1,4 +1,3 @@
-#define BATTLE_UNIT_ARRAY
 #include "game/battle.h"
 #include "game/actor_funcs.h"
 #include "game/rng.h"
@@ -58,7 +57,7 @@ void Battle_PlayTurnVoice(Battle *battle)
     int kd[2];
     int v = -1;
     BattleUnitView *who = (BattleUnitView *)0;
-    BattleUnitArray &l = battle->units;
+    BattleUnitArray &l = battle->unitArray;
     int arg = 0;
     for (int i = 0; i < 2; i++) {
         ids[i] = -1;

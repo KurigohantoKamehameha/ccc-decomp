@@ -22,7 +22,7 @@ int EventUI_IsFinished(void);
 int EventUI_IsMotionDone(EventUI *event);
 int EventUI_IsReady(void);
 void EventUI_Open(int p0, int p1);
-int EventUI_PlayMotion(EventUI *event);
+void EventUI_PlayMotion(EventUI *event);
 void EventUI_SetMotion(EventUI *event, int motion, int p2);
 void EventUI_SetParam(void *state, const EventUIParams *eventUIParams);
 void EventUI_SetPhase(ScreenState *screenState, int x);

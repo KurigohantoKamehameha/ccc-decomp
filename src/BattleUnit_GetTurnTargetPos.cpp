@@ -1,4 +1,3 @@
-#define BATTLE_UNIT_ARRAY
 #include "game/battle.h"
 #include "game/actor_funcs.h"
 #include "game/battle_funcs.h"
@@ -51,18 +50,18 @@ int BattleUnit_GetTurnTargetPos(BattleUnit *unit, int k, void *o)
         Battle *b = Battle_Get();
         if (b) {
             int e = unit->side;
-            if (e == 0 && b->units.At(2))
+            if (e == 0 && b->unitArray.At(2))
                 j = 2;
-            else if (e == 1 && b->units.At(3))
+            else if (e == 1 && b->unitArray.At(3))
                 j = 3;
-            else if (2 == e && b->units.At(0))
+            else if (2 == e && b->unitArray.At(0))
                 j = 0;
-            else if (e == 3 && b->units.At(1))
+            else if (e == 3 && b->unitArray.At(1))
                 j = 1;
         }
         if (j != -1) {
             BattleUnit *u;
-            u = b->units.At(j);
+            u = b->unitArray.At(j);
             V t(u->position);
             *((V *)o) = t;
             r = 1;

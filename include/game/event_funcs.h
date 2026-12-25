@@ -65,7 +65,7 @@ void Event_SetReplaceNextPak(Event *s);
 void Event_Setup(int a);
 void Event_ShowActors(int *o);
 void Event_ShowPicture(Event *e, int id);
-int Event_StartLoad(Event *p0);
+void Event_StartLoad(Event *p0);
 void Event_StartMotions(Event *x);
 void Event_Update(Event *s);
 #ifdef __cplusplus

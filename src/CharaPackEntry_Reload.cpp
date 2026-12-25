@@ -3,9 +3,8 @@
 
 extern "C" int CharaPack_Request();
 
-int CharaPackEntry_Reload(CharaPackInfo *info)
+void CharaPackEntry_Reload(CharaPackInfo *info)
 {
-    int result = CharaPack_Request();
+    CharaPack_Request();
     info->state = 2;
-    return result;
 }

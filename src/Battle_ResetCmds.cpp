@@ -1,4 +1,3 @@
-#define BATTLE_UNIT_ARRAY
 #include "game/battle.h"
 #include "game/rng.h"
 #include "game/battle_funcs.h"
@@ -18,7 +17,7 @@ struct BattleUnitView : BattleUnit {
 
 void Battle_ResetCmds(Battle *battle)
 {
-    BattleUnitArray &l = battle->units;
+    BattleUnitArray &l = battle->unitArray;
     battle->actionIdx = 0;
     for (int i = 0; i < 2; i++) {
         for (int j = 0; j < 6; j++) {

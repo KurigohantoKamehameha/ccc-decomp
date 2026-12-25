@@ -25,7 +25,7 @@ int Particle_CheckVisibleModel(Particle *o, Emitter *e, Mat4 *m);
 int Particle_CheckVisibleScreen(Particle *a, Emitter *b, ParticleView *o);
 void Particle_CheckVisibleStub(Particle *particle, unsigned char *arg1, float arg2, float arg3, float arg4);
 int Particle_CheckVisibleTrail(Particle *a, Emitter *e, ParticleView *o, float *out);
-int Particle_Clear(Particle *particle);
+void Particle_Clear(Particle *particle);
 void Particle_Draw(Particle *o, Emitter *x, int a);
 void Particle_DrawBlur(Particle *a, Emitter *b, int arg2);
 void Particle_DrawBurst(Particle *e, Emitter *o, int arg2);

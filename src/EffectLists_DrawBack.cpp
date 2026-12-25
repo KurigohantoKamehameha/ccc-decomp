@@ -4,12 +4,11 @@
 
 extern "C" int EffectList_DrawBack(void *);
 
-int EffectLists_DrawBack(int p0)
+void EffectLists_DrawBack(int p0)
 {
     if (!(p0 == 0)) {
-        int r1 = EffectList_DrawBack((&g_BattleEffectList));
-        return r1;
+        EffectList_DrawBack((&g_BattleEffectList));
+        return;
     }
-    int r0 = EffectList_DrawBack((&g_FieldEffectList));
-    return r0;
+    EffectList_DrawBack((&g_FieldEffectList));
 }

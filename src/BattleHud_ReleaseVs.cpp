@@ -6,13 +6,12 @@
 #include "game/tex_bank_funcs.h"
 extern "C" int BattleEffect_ReleaseVs();
 
-int BattleHud_ReleaseVs(BattleHud *hud)
+void BattleHud_ReleaseVs(BattleHud *hud)
 {
     Layout_Release(&hud->vsLayout);
     TexBank_Free(0x1F8);
     ResTable_Remove(0x7D2);
     LayoutRes_Unload(0x7DA);
-    int result = BattleEffect_ReleaseVs();
+    BattleEffect_ReleaseVs();
     hud->vsStep = -1;
-    return result;
 }

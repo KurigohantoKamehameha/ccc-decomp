@@ -38,7 +38,7 @@ int Equip_IsSlot0Locked(void);
 int Equip_IsSlot1Locked(void);
 int Equip_ListOwned(EquipEntry *out, int max, int skip);
 void Equip_LoadAssets(EquipMenu *menu);
-int Equip_ReleasePack(void);
+void Equip_ReleasePack(void);
 void Equip_RequestPack(void);
 int Equip_SetSlot0(int equip0Category, int equip0Id);
 int Equip_SetSlot1(int equip1Category, int equip1Id);

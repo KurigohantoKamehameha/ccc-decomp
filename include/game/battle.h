@@ -4,15 +4,12 @@
 #include "game/battle_unit.h"
 #include "game/task.h"
 
-#ifdef BATTLE_UNIT_ARRAY
+#ifdef __cplusplus
 struct BattleUnitArray {
     BattleUnit *u[4];
     BattleUnit *At(int i) const { if (i < 0 || i >= 4) return 0; return u[i]; }
     int Has(int i) const { int r = At(i) != 0; return r; }
 };
-#define BATTLE_UNITS BattleUnitArray units
-#else
-#define BATTLE_UNITS BattleUnit *units[4]
 #endif
 
 typedef struct BattleSide {
@@ -74,7 +71,14 @@ typedef TASK_BEGIN(Battle)
     int turn;
     int chain;
     int resultFlags;
-    BATTLE_UNITS;
+#ifdef __cplusplus
+    union {
+        BattleUnit *units[4];
+        BattleUnitArray unitArray;
+    };
+#else
+    BattleUnit *units[4];
+#endif
     BattleSide side[2];
     int savedTrack;
     int track;

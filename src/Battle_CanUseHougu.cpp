@@ -1,4 +1,3 @@
-#define BATTLE_UNIT_ARRAY
 #include "game/battle.h"
 #include "game/battle_funcs.h"
 
@@ -18,7 +17,7 @@ bool Battle_CanUseHougu(int i)
         return 0;
     bool r = 1;
     if (i == 0) {
-        BattleUnit *u = b->units.At(i);
+        BattleUnit *u = b->unitArray.At(i);
         if (!u)
             r = 0;
         else {
@@ -27,7 +26,7 @@ bool Battle_CanUseHougu(int i)
             BattleSide *sd = b->side;
             int busy = (i + sd)->houguCount != 0;
             bool idle = !(u->houguUses | busy);
-            BattleUnitArray &l = b->units;
+            BattleUnitArray &l = b->unitArray;
             BattleUnit *e = l.u[1];
 
             switch (u->kind) {

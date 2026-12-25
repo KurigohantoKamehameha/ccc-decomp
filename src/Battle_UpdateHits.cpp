@@ -1,4 +1,3 @@
-#define BATTLE_UNIT_ARRAY
 #include "game/battle.h"
 #include "game/battle_camera.h"
 #include "game/battle_hud.h"
@@ -98,7 +97,7 @@ void Battle_UpdateHits(Battle *battle)
     for (int i = 0; i < 2; i++) {
         int o = i == 0;
         id[i] = -1;
-        BattleUnitView *u = (BattleUnitView *)battle->units.At(i);
+        BattleUnitView *u = (BattleUnitView *)battle->unitArray.At(i);
         BattleUnitView *t = (BattleUnitView *)u->foe;
         if (u) {
             if (BattleUnit_TakeHit(u)) {
@@ -176,7 +175,7 @@ void Battle_UpdateHits(Battle *battle)
         }
     }
     for (int i = 0; i < 2; i++) {
-        BattleUnitView *u = (BattleUnitView *)battle->units.At(i);
+        BattleUnitView *u = (BattleUnitView *)battle->unitArray.At(i);
         BattleUnitView *t = (BattleUnitView *)u->foe;
         if (u) {
             if (b[i]) {

@@ -1,4 +1,3 @@
-#define BATTLE_UNIT_ARRAY
 #include "game/battle.h"
 #include "game/battle_hud.h"
 #include "game/rng.h"
@@ -181,8 +180,8 @@ void Battle_ResolveAction(Battle *battle)
         battle->timeFlags |= 0x20;
     battle->extraAttacker = -1;
     int best = -1;
-    if (battle->actionIdx == 0 && Gr(battle->units.u, 0))
-        GameCamera_StartKeyShot((GameCameraView *)g_Camera, Gr(battle->units.u, 0)->kind);
+    if (battle->actionIdx == 0 && Gr(battle->unitArray.u, 0))
+        GameCamera_StartKeyShot((GameCameraView *)g_Camera, Gr(battle->unitArray.u, 0)->kind);
     if (!b4) {
         if (battle->actionIdx == 0)
             ((BattleHudView *)battle->hud)->One(1, 0, 0);
@@ -190,7 +189,7 @@ void Battle_ResolveAction(Battle *battle)
             ((BattleHudView *)battle->hud)->One(battle->actionIdx + 1, 0, 0);
     }
     for (int i = 0; i < 2; i++) {
-        BattleUnit *u = battle->units.At(i);
+        BattleUnit *u = battle->unitArray.At(i);
         if (u) {
             BattleUnit_ClearHits(u);
             u->reactFlags = 0;
@@ -204,7 +203,7 @@ void Battle_ResolveAction(Battle *battle)
     unsigned char any = 0;
     for (int i = 0; i < 2; i++) {
         done[i] = 0;
-        BattleUnit *u = battle->units.At(i);
+        BattleUnit *u = battle->unitArray.At(i);
         if (!u)
             continue;
         void *c = (void *)battle->side[i].cmd[battle->actionIdx];
@@ -296,7 +295,7 @@ void Battle_ResolveAction(Battle *battle)
         unsigned char ok = 1;
         for (int i = 0; i < 2; i++) {
             int r = Battle_GetChain(battle);
-            BattleUnit *u = battle->units.At(i);
+            BattleUnit *u = battle->unitArray.At(i);
             if (q) {
                 battle->chain = 0;
                 r = battle->chain;
@@ -355,14 +354,14 @@ void Battle_ResolveAction(Battle *battle)
                     same = 1;
                 for (int i = 0; i < 2; i++) {
                     int o = i == 0;
-                    int a = PI(battle, battle->units, i), b = PI(battle, battle->units, o);
+                    int a = PI(battle, battle->unitArray, i), b = PI(battle, battle->unitArray, o);
                     if (b < a)
                         battle->helpKinds[o] = a - b;
                     if (same)
                         battle->unitFlags[i] |= 8;
                     else {
                         {
-                            BattleUnit *u = battle->units.At(i);
+                            BattleUnit *u = battle->unitArray.At(i);
                             u->condFlags |= 0x10;
                         }
                         battle->unitFlags[i] |= 0x10;
@@ -371,97 +370,97 @@ void Battle_ResolveAction(Battle *battle)
             }
         } else if (r == 3) {
             {
-                BattleUnitArray &l = battle->units;
+                BattleUnitArray &l = battle->unitArray;
                 l.u[0]->condFlags |= 0x10;
             }
-            BattleUnit_StartAction(Gr(battle->units.u, 0), 0);
-            BattleUnit_UpdateScript(Gr(battle->units.u, 0));
-            BattleUnit_Update(Gr(battle->units.u, 0));
+            BattleUnit_StartAction(Gr(battle->unitArray.u, 0), 0);
+            BattleUnit_UpdateScript(Gr(battle->unitArray.u, 0));
+            BattleUnit_Update(Gr(battle->unitArray.u, 0));
             if (ids[1] == 8)
-                BattleUnit_StartAction(Gr(battle->units.u, 1), 8);
+                BattleUnit_StartAction(Gr(battle->unitArray.u, 1), 8);
             else {
-                BattleUnit_StartAction(Gr(battle->units.u, 1), 0);
+                BattleUnit_StartAction(Gr(battle->unitArray.u, 1), 0);
                 battle->unitFlags[1] |= 0x80;
             }
         } else if (r == 5) {
             {
-                BattleUnitArray &l = battle->units;
+                BattleUnitArray &l = battle->unitArray;
                 l.u[0]->condFlags |= 0x10;
             }
-            BattleUnit_StartAction(Gr(battle->units.u, 0), 0);
-            BattleUnit_UpdateScript(Gr(battle->units.u, 0));
-            BattleUnit_Update(Gr(battle->units.u, 0));
+            BattleUnit_StartAction(Gr(battle->unitArray.u, 0), 0);
+            BattleUnit_UpdateScript(Gr(battle->unitArray.u, 0));
+            BattleUnit_Update(Gr(battle->unitArray.u, 0));
             if (ids[1] != 8) {
-                BattleUnit_StartAction(Gr(battle->units.u, 1), 0);
+                BattleUnit_StartAction(Gr(battle->unitArray.u, 1), 0);
                 battle->unitFlags[1] |= 2;
                 battle->unitFlags[1] |= 4;
             }
         } else if (r == 4) {
             {
-                BattleUnitArray &l = battle->units;
+                BattleUnitArray &l = battle->unitArray;
                 l.u[1]->condFlags |= 0x10;
             }
-            BattleUnit_StartAction(Gr(battle->units.u, 1), 0);
-            BattleUnit_UpdateScript(Gr(battle->units.u, 1));
-            BattleUnit_Update(Gr(battle->units.u, 1));
+            BattleUnit_StartAction(Gr(battle->unitArray.u, 1), 0);
+            BattleUnit_UpdateScript(Gr(battle->unitArray.u, 1));
+            BattleUnit_Update(Gr(battle->unitArray.u, 1));
             if (ids[0] == 8)
-                BattleUnit_StartAction(Gr(battle->units.u, 0), 8);
+                BattleUnit_StartAction(Gr(battle->unitArray.u, 0), 8);
             else {
-                BattleUnit_StartAction(Gr(battle->units.u, 0), 0);
+                BattleUnit_StartAction(Gr(battle->unitArray.u, 0), 0);
                 battle->unitFlags[0] |= 0x80;
             }
         } else if (r == 6) {
             {
-                BattleUnitArray &l = battle->units;
+                BattleUnitArray &l = battle->unitArray;
                 l.u[1]->condFlags |= 0x10;
             }
-            BattleUnit_StartAction(Gr(battle->units.u, 1), 0);
-            BattleUnit_UpdateScript(Gr(battle->units.u, 1));
-            BattleUnit_Update(Gr(battle->units.u, 1));
+            BattleUnit_StartAction(Gr(battle->unitArray.u, 1), 0);
+            BattleUnit_UpdateScript(Gr(battle->unitArray.u, 1));
+            BattleUnit_Update(Gr(battle->unitArray.u, 1));
             if (ids[0] != 8) {
-                BattleUnit_StartAction(Gr(battle->units.u, 0), 0);
+                BattleUnit_StartAction(Gr(battle->unitArray.u, 0), 0);
                 battle->unitFlags[0] |= 2;
                 battle->unitFlags[0] |= 4;
             }
         } else if (r == 7) {
             battle->unitFlags[0] |= 0x200;
             {
-                BattleUnitArray &l = battle->units;
+                BattleUnitArray &l = battle->unitArray;
                 l.u[1]->condFlags |= 0x10;
             }
-            battle->helpKinds[0] = Battle_GetActionTime(battle->side[1].action, (unsigned int *)(Gr(battle->units.u, 1)->actionTimes));
+            battle->helpKinds[0] = Battle_GetActionTime(battle->side[1].action, (unsigned int *)(Gr(battle->unitArray.u, 1)->actionTimes));
         } else if (r == 8) {
             battle->unitFlags[1] |= 0x200;
             {
-                BattleUnitArray &l = battle->units;
+                BattleUnitArray &l = battle->unitArray;
                 l.u[0]->condFlags |= 0x10;
             }
-            battle->helpKinds[1] = Battle_GetActionTime(battle->side[0].action, (unsigned int *)(Gr(battle->units.u, 0)->actionTimes));
+            battle->helpKinds[1] = Battle_GetActionTime(battle->side[0].action, (unsigned int *)(Gr(battle->unitArray.u, 0)->actionTimes));
         } else if (r == 9) {
             battle->unitFlags[0] |= 0x200;
             {
-                BattleUnitArray &l = battle->units;
+                BattleUnitArray &l = battle->unitArray;
                 l.u[1]->condFlags |= 0x10;
             }
             battle->helpKinds[0] = 0x270F;
         } else if (r == 10) {
             battle->unitFlags[1] |= 0x200;
             {
-                BattleUnitArray &l = battle->units;
+                BattleUnitArray &l = battle->unitArray;
                 l.u[0]->condFlags |= 0x10;
             }
             battle->helpKinds[1] = 0x270F;
         } else if (r == 11) {
             battle->unitFlags[0] |= 0x200;
             {
-                BattleUnitArray &l = battle->units;
+                BattleUnitArray &l = battle->unitArray;
                 l.u[1]->condFlags |= 0x10;
             }
             battle->helpKinds[0] = 0x270F;
         } else if (r == 12) {
             battle->unitFlags[1] |= 0x200;
             {
-                BattleUnitArray &l = battle->units;
+                BattleUnitArray &l = battle->unitArray;
                 l.u[0]->condFlags |= 0x10;
             }
             battle->helpKinds[1] = 0x270F;
@@ -486,21 +485,21 @@ void Battle_ResolveAction(Battle *battle)
                                 Draw(battle);
                             else {
                                 battle->unitFlags[i] |= 0x20;
-                                battle->helpKinds[i] = PI(battle, battle->units, o) + 9;
+                                battle->helpKinds[i] = PI(battle, battle->unitArray, o) + 9;
                             }
                         } else if (ids[o] == 8 && i != r) {
                             {
-                                BattleUnit *u = battle->units.At(i);
+                                BattleUnit *u = battle->unitArray.At(i);
                                 u->condFlags |= 0x10;
                             }
                             {
-                                BattleUnit *u = battle->units.At(i);
+                                BattleUnit *u = battle->unitArray.At(i);
                                 u->condFlags |= 0x80;
                             }
                         }
                     } else if (r == 0 || r == 1) {
                         if (i != r) {
-                            int a = PI(battle, battle->units, i), b = PI(battle, battle->units, o);
+                            int a = PI(battle, battle->unitArray, i), b = PI(battle, battle->unitArray, o);
                             int x = 0;
                             if (b >= a)
                                 x = (int)((b + b - a) * 0.5f);
@@ -519,7 +518,7 @@ void Battle_ResolveAction(Battle *battle)
                 if (i == r)
                     w = 1;
                 if (w) {
-                    BattleUnit *u = battle->units.At(i);
+                    BattleUnit *u = battle->unitArray.At(i);
                     u->condFlags |= 0x10;
                 }
             }

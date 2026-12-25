@@ -16,17 +16,16 @@ struct S1 {
 extern "C" int sceVfpuMemset(S1 *, int, int);
 extern "C" int Vfpu_Mat4Identity(S1 *);
 
-int Particle_Clear(Particle *particle)
+void Particle_Clear(Particle *particle)
 {
     S1 *p0 = (S1 *)particle;
     sceVfpuMemset(p0, 0, 0x250);
     Vfpu_Mat4Identity(p0);
-    int r2 = Vfpu_Mat4Identity((S1 *)((char *)p0 + 64));
+    Vfpu_Mat4Identity((S1 *)((char *)p0 + 64));
     p0->model = 0;
     p0->motionId = 0;
     p0->state = 0;
     p0->node = -1;
     p0->next = -1;
     p0->parent = -1;
-    return r2;
 }

@@ -9,7 +9,7 @@ extern "C" {
 void CharaPackEntry_CreateActor(CharaPackInfo *info);
 CharaPackInfo *CharaPackEntry_Ctor(CharaPackInfo *info);
 void CharaPackEntry_Dtor(CharaPackInfo *info, int p1);
-int CharaPackEntry_Reload(CharaPackInfo *info);
+void CharaPackEntry_Reload(CharaPackInfo *info);
 void CharaPackEntry_SaveTransform(CharaPackInfo *info);
 void CharaPackEntry_SetAlias(CharaPackInfo *info, int p1);
 void CharaPackEntry_Setup(CharaPackInfo *request, int arg74, int arg78, int character, int kind, int arg80, int arg84, unsigned char argA8, int argA4, int arg90, int arg98, int variant, int arg8C, int spawn, unsigned char argA9, unsigned char argAA, unsigned char immediate, unsigned char skipPack, unsigned char argB0, unsigned char argB1);

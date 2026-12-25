@@ -4,12 +4,11 @@
 
 extern "C" int EffectList_Destroy(void *);
 
-int EffectLists_Destroy(int p0)
+void EffectLists_Destroy(int p0)
 {
     if (!(p0 == 0)) {
-        int r1 = EffectList_Destroy((&g_BattleEffectList));
-        return r1;
+        EffectList_Destroy((&g_BattleEffectList));
+        return;
     }
-    int r0 = EffectList_Destroy((&g_FieldEffectList));
-    return r0;
+    EffectList_Destroy((&g_FieldEffectList));
 }

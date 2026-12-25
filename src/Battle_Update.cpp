@@ -1,4 +1,3 @@
-#define BATTLE_UNIT_ARRAY
 #include "game/battle.h"
 #include "game/battle_camera.h"
 #include "game/script.h"
@@ -58,9 +57,9 @@ inline void KillAll(Battle *s)
     BattleUnit *const *p;
     i = 0;
     in = 1;
-    w = s->units.u[0];
+    w = s->unitArray.u[0];
     h = w != 0;
-    p = s->units.u;
+    p = s->unitArray.u;
     do {
         if (i < 0 || !in)
             w = 0;
@@ -119,7 +118,7 @@ void Battle_Update(Battle *battle)
         if (battle->nextShotId != -1) {
             if (--battle->nextShotDelay < 0) {
                 GameCamera_SetMode((GameCamera *)g_Camera, 7, 0);
-                battle->shotUnit = battle->units.At(battle->nextShotUnit);
+                battle->shotUnit = battle->unitArray.At(battle->nextShotUnit);
                 GameCamera_StartShot((GameCamera *)g_Camera, battle->nextShotId);
                 battle->nextShotId = -1;
                 battle->nextShotUnit = 0;
@@ -158,8 +157,8 @@ void Battle_Update(Battle *battle)
                 FieldMap_Update((FieldMapView *)t);
         }
         for (int i = 0; i < 4; i++)
-            if (battle->units.Has(i))
-                BattleUnit_UpdateScript(battle->units.At(i));
+            if (battle->unitArray.Has(i))
+                BattleUnit_UpdateScript(battle->unitArray.At(i));
         if (battle->phase == 5)
             Battle_UpdateHits(battle);
         Battle_RunSkillHits(battle);
@@ -198,9 +197,9 @@ void Battle_Update(Battle *battle)
                     BattleUnit *const *p;
                     i = 0;
                     in = 1;
-                    w = battle->units.u[0];
+                    w = battle->unitArray.u[0];
                     h = w != 0;
-                    p = battle->units.u;
+                    p = battle->unitArray.u;
                     do {
                         if (i < 0 || !in)
                             w = 0;
@@ -227,15 +226,15 @@ void Battle_Update(Battle *battle)
         GameCamera_UpdateIfDirty(g_Camera);
         if (two)
             for (int i = 0; i < 2; i++)
-                BattleUnit_ShowDamageNumber(battle->units.At(i), 0xC, 0, 0, 0);
+                BattleUnit_ShowDamageNumber(battle->unitArray.At(i), 0xC, 0, 0, 0);
         if (!((unsigned char *)battle)[0x34] && v != 3 && !Game_IsCatchUpStep()) {
             v = BattleEffect_GetField(v);
             if (v)
                 FieldMap_Draw((FieldMap *)v);
         }
         for (int i = 0; i < 4; i++)
-            if (battle->units.Has(i))
-                BattleUnit_Update(battle->units.At(i));
+            if (battle->unitArray.Has(i))
+                BattleUnit_Update(battle->unitArray.At(i));
         break;
     }
     }
