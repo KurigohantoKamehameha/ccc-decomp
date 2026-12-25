@@ -15,6 +15,16 @@ typedef struct MatrixRows {
     Vec4A position;
 } MatrixRows;
 
+// effectFlags: what the next spawned effect gets, and how the next operation looks an effect up.
+enum {
+    NEXT_EFFECT_POSITION = 1,
+    NEXT_EFFECT_MATRIX = 2,
+    NEXT_EFFECT_OPTIONS = 4,
+    NEXT_EFFECT_KEY = 8,
+    FIND_EFFECT_BY_KEY = 0x10,
+    NEXT_EFFECT_TIME = 0x20
+};
+
 typedef struct ScriptContext {
     void *persistent;
     struct Save *save;

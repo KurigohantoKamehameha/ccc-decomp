@@ -92,7 +92,7 @@ By folder, so nobody has to look up addresses. The two halves add up to 6,361 an
    It writes nothing when a function that is already in the file would no longer match. What usually keeps a function out is a header
    prototype that differs from the original in argument order, return type or signedness; correct the header and check all callers.
 6. **Split what is too long to read** into `inline` helpers with good names, where it still matches.
-   `FORCE_INLINE` (game/force_inline.h) works where SNC has stopped inlining. Done: `ScriptOp_Chara`, `ScriptOp_FieldObj`, `ScriptOp_ActorAi`.
+   `FORCE_INLINE` (game/force_inline.h) works where SNC has stopped inlining. Done: `ScriptOp_Chara`, `ScriptOp_FieldObj`, `ScriptOp_ActorAi`, `ScriptOp_Effect`, `ScriptOp_BattleUnit`.
 7. **Name the module's own flags, modes and states** in its header.
 8. **Read it once more from top to bottom**, format, check, push, and update the Status column.
 

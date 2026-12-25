@@ -135,10 +135,10 @@ int *ScriptOp_Field(Script *script)
         effect = 0;
         if (actor)
             effect = FieldEffect_Attach((Actor *)actor, x, y, z, -1.0f);
-        if (effect && (g_ScriptContext.effectFlags & 0x20))
+        if (effect && (g_ScriptContext.effectFlags & NEXT_EFFECT_TIME))
             effect->time = (float)g_ScriptContext.effectTime;
         g_ScriptContext.effectTime = 0;
-        g_ScriptContext.effectFlags &= ~0x20;
+        g_ScriptContext.effectFlags &= ~NEXT_EFFECT_TIME;
         SkipString(script);
         break;
     }

@@ -1124,7 +1124,7 @@ float Particle_BuildMatrix(Particle *particle, Mat44A *out, int arg2)
     if ((particle->flags & 0x20) && out)
         CopyMat(out, ((Mat44A *)&particle->matrix));
     if (particle->model && g_EffectRenderContext.mode == 2) {
-        if ((((Effect *)EffectContext_GetEffect())->flags & 0x2000) || EffectSystem_IsPaused())
+        if ((((Effect *)EffectContext_GetEffect())->flags & EFFECT_PAUSED) || EffectSystem_IsPaused())
             EffectModel_SetFlag((EffectModel *)particle->model, 1);
         else
             EffectModel_SetFlag((EffectModel *)particle->model, 0);

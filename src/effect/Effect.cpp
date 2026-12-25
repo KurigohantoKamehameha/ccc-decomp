@@ -39,33 +39,33 @@ void Effect_ApplySpawnParams(Effect *effect)
 {
     Vec3WA zero;
     MatrixRows matrix;
-    if (g_ScriptContext.effectFlags & 1) {
+    if (g_ScriptContext.effectFlags & NEXT_EFFECT_POSITION) {
         effect->position = *(Vec3 *)&g_ScriptContext.effectPosition;
         effect->rotation = *(Vec3 *)&g_ScriptContext.effectRotation;
         g_ScriptContext.effectPosition = *(Vec3WA *)&zero;
         g_ScriptContext.effectRotation = *(Vec3WA *)&zero;
-        g_ScriptContext.effectFlags &= ~1;
-    } else if (g_ScriptContext.effectFlags & 2) {
+        g_ScriptContext.effectFlags &= ~NEXT_EFFECT_POSITION;
+    } else if (g_ScriptContext.effectFlags & NEXT_EFFECT_MATRIX) {
         Effect_SetMatrix(effect, &g_ScriptContext.effectMatrix);
         g_ScriptContext.effectMatrix = *(MatrixRows *)&matrix;
-        g_ScriptContext.effectFlags &= ~2;
+        g_ScriptContext.effectFlags &= ~NEXT_EFFECT_MATRIX;
     }
-    if (g_ScriptContext.effectFlags & 8) {
+    if (g_ScriptContext.effectFlags & NEXT_EFFECT_KEY) {
         effect->key2 = g_ScriptContext.effectKey;
         g_ScriptContext.effectKey = -1;
-        g_ScriptContext.effectFlags &= ~8;
+        g_ScriptContext.effectFlags &= ~NEXT_EFFECT_KEY;
     }
-    if (g_ScriptContext.effectFlags & 0x20) {
+    if (g_ScriptContext.effectFlags & NEXT_EFFECT_TIME) {
         effect->time = (float)g_ScriptContext.effectTime;
         g_ScriptContext.effectTime = 0;
-        g_ScriptContext.effectFlags &= ~0x20;
+        g_ScriptContext.effectFlags &= ~NEXT_EFFECT_TIME;
     }
-    if (g_ScriptContext.effectFlags & 4) {
+    if (g_ScriptContext.effectFlags & NEXT_EFFECT_OPTIONS) {
         if (g_ScriptContext.effectOptions & 1) {
             effect->flags |= 0x4000;
         }
         g_ScriptContext.effectOptions = 0;
-        g_ScriptContext.effectFlags &= ~4;
+        g_ScriptContext.effectFlags &= ~NEXT_EFFECT_OPTIONS;
     }
 }
 
@@ -288,7 +288,7 @@ void Effect_Update(Effect *effect, float dt)
         if (!(*(int (**)(Effect *, void *))&effect->updateCallback)(effect, effect->updateArg))
             return;
     }
-    if (effect->trackCount && !(effect->flags & 0x2000)) {
+    if (effect->trackCount && !(effect->flags & EFFECT_PAUSED)) {
         int active = 0;
         int i;
         dt = effect->timeScale * dt;
