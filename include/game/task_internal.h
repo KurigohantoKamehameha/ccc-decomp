@@ -1,11 +1,12 @@
 #ifndef GAME_TASK_INTERNAL_H
 #define GAME_TASK_INTERNAL_H
 
+#include "game/mem_funcs.h"
 #include "game/stl.h"
 
 typedef struct TaskFlag {
     unsigned char enabled;
-    unsigned char used;
+    bool used;
 } TaskFlag;
 
 typedef struct TaskSlot {
@@ -28,6 +29,18 @@ struct Task {
     int f3C;
     int f40;
     void *vt;
+};
+
+// Task as a class: the vtable pointer follows the data.
+struct TaskObject {
+    char data[0x44];
+    virtual ~TaskObject();
+    virtual void Update();
+    virtual void Draw();
+    virtual void OnEvent(int event);
+    virtual void SendEvent(int event);
+
+    static inline void operator delete(void *task) { Mem_Free(task); }
 };
 
 #endif

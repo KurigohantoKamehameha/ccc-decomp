@@ -189,3 +189,119 @@ void TaskList_Clear(ListHead *listHead)
     head->next = head;
     head->prev = head;
 }
+
+void Task_SetPriority(Task *task, int priority)
+{
+    for (int i = 0; i < 2; i++)
+        task->slots[i].priority = priority;
+    for (int rank = 0; rank < 8; rank++) {
+        bool used = task->flags[rank].used | (rank == priority);
+        Task_UpdatePriorityMask(task, priority, used);
+    }
+}
+
+void Task_AddChild(Task *task, Task *child)
+{
+    int i, j;
+    task->children.push_back(child);
+    task->iter1 = task->children.end();
+    task->iter2 = task->children.end();
+    child->parent = task;
+    for (i = 0; i < 2; i++) {
+        child->slots[i].priority = task->slots[i].priority;
+        for (j = 0; j < 8; j++) {
+            task->flags[j].used = task->flags[j].used | (j == child->slots[i].priority);
+            Task_UpdatePriorityMask(task, j, task->flags[j].used);
+        }
+    }
+}
+
+void Task_SendEvent(Task *task, int event)
+{
+    ((TaskObject *)task)->OnEvent(event);
+    if (task->children.size()) {
+        List<Task *>::iterator &cur = task->iter2;
+        cur = task->children.begin();
+        while (cur != task->children.end()) {
+            List<Task *>::iterator start = cur;
+            ((TaskObject *)*cur)->SendEvent(event);
+            if (!task->children.size())
+                break;
+            if (cur == task->children.end())
+                break;
+            if (cur == start)
+                ++cur;
+        }
+        cur = task->children.end();
+    }
+}
+
+static inline bool IsRunning(Task *task, int slot, int priority)
+{
+    TaskFlag *flags = &task->flags[0];
+    TaskSlot *slots = &task->slots[0];
+    return flags[priority].enabled && slots[slot].enabled;
+}
+
+void Task_RunPriority(Task *task, int slot, int priority)
+{
+    if (task->flags[priority].enabled && task->slots[slot].enabled) {
+        if (task->slots[slot].active && task->slots[slot].priority == priority) {
+            switch (slot) {
+            case 0:
+                if (!task->done)
+                    ((TaskObject *)task)->Update();
+                task->updated = 1;
+                break;
+            case 1:
+                if (task->updated && !task->done)
+                    ((TaskObject *)task)->Draw();
+                break;
+            }
+        }
+        if (task->children.size()) {
+            List<Task *>::iterator &cur = task->iter1;
+            cur = task->children.begin();
+            while (cur != task->children.end()) {
+                List<Task *>::iterator start = cur;
+                Task *child = *cur;
+                if (IsRunning(child, slot, priority))
+                    Task_RunPriority(child, slot, priority);
+                if (!task->children.size())
+                    break;
+                if (cur == task->children.end())
+                    break;
+                if (cur == start)
+                    ++cur;
+                if (child->done)
+                    delete (TaskObject *)child;
+            }
+            cur = task->children.end();
+        }
+    }
+}
+
+static inline void SetUsed(Task *task, int id, bool on)
+{
+    task->flags[id].used = on;
+}
+
+void Task_UpdatePriorityMask(Task *task, int id, bool on)
+{
+    if (task->parent) {
+        if (!on) {
+            for (int i = 0; i < 2; i++) {
+                on |= task->slots[i].priority == id;
+                if (on)
+                    break;
+            }
+            for (int i = 0; i < 8; i++) {
+                on |= task->flags[i].used;
+                if (on)
+                    break;
+            }
+        }
+        SetUsed(task->parent, id, on);
+        Task_UpdatePriorityMask(task->parent, id, on);
+    }
+}
