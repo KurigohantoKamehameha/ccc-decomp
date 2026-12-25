@@ -3,6 +3,7 @@
 #include "game/day_funcs.h"
 #include "game/event_funcs.h"
 #include "game/field_obj_funcs.h"
+#include "game/flag_funcs.h"
 #include "game/game_funcs.h"
 #include "game/game_state_funcs.h"
 #include "game/if_model_funcs.h"
@@ -20,33 +21,6 @@ typedef struct GameCamera GameCamera;
 
 GameCamera *g_Camera;
 char D_08A1DDA8[1];
-int Flag_Get();
-int Flag_Set();
-int Flag_SetFloorObject();
-int Flag_SetObject();
-int Flag_GetRareTreasure();
-int Flag_GetTreasure();
-int Flag_SetDoor();
-int Flag_GetDoor();
-int Flag_GetObject();
-int Flag_SetShieldLv1();
-int Flag_GetShieldLv1();
-int Flag_SetShieldLv2();
-int Flag_GetShieldLv2();
-int Flag_SetShieldLv3();
-int Flag_GetShieldLv3();
-int Flag_SetFloorObjectInArea();
-int Flag_GetFloorObject();
-int Flag_SetJinakoDoor();
-int Flag_SetJinakoDoorInArea();
-int Flag_GetJinakoDoor();
-int Flag_SetAreaFloor();
-int Flag_GetAreaFloor();
-int Flag_SetShield();
-int Flag_GetShield();
-int Flag_SetShieldInArea();
-int Flag_SetSwitch();
-int Flag_GetSwitch();
 int func_08806800();
 
 int *ScriptOp_Save(Script *script)
@@ -168,11 +142,11 @@ int *ScriptOp_Save(Script *script)
         break;
     case 19:
         script->pc = Script_ReadOpOperands2(script, script->pc, &a, &b);
-        Flag_SetDoor(*a, *b);
+        Flag_SetDoor((*a), (*b));
         break;
     case 20:
         script->pc = Script_ReadOpOperand(script, script->pc, &a);
-        r = Flag_GetDoor(*a);
+        r = Flag_GetDoor((*a));
         script->res = r;
         script->res2 = r;
         break;
@@ -182,11 +156,11 @@ int *ScriptOp_Save(Script *script)
         break;
     case 22:
         script->pc = Script_ReadOpOperands2(script, script->pc, &a, &b);
-        Flag_SetSwitch(*a, *b);
+        Flag_SetSwitch((*a), (*b));
         break;
     case 23:
         script->pc = Script_ReadOpOperand(script, script->pc, &a);
-        r = Flag_GetSwitch(*a);
+        r = Flag_GetSwitch((*a));
         script->res = r;
         script->res2 = r;
         break;
@@ -214,71 +188,71 @@ int *ScriptOp_Save(Script *script)
         break;
     case 30:
         script->pc = Script_ReadOpOperands2(script, script->pc, &a, &b);
-        Flag_SetObject(*a, *b);
+        Flag_SetObject((*a), (*b));
         break;
     case 31:
         script->pc = Script_ReadOpOperand(script, script->pc, &a);
-        r = Flag_GetObject(*a);
+        r = Flag_GetObject((*a));
         script->res = r;
         script->res2 = r;
         break;
     case 32:
         script->pc = Script_ReadOpOperand(script, script->pc, &a);
-        Flag_SetShieldLv1(*a, *b);
+        Flag_SetShieldLv1((*a), (*b));
         break;
     case 33:
         script->pc = Script_ReadOpOperand(script, script->pc, &a);
-        r = Flag_GetShieldLv1(*a);
+        r = Flag_GetShieldLv1((*a));
         script->res = r;
         script->res2 = r;
         break;
     case 34:
         script->pc = Script_ReadOpOperand(script, script->pc, &a);
-        Flag_SetShieldLv2(*a, *b);
+        Flag_SetShieldLv2((*a), (*b));
         break;
     case 35:
         script->pc = Script_ReadOpOperand(script, script->pc, &a);
-        r = Flag_GetShieldLv2(*a);
+        r = Flag_GetShieldLv2((*a));
         script->res = r;
         script->res2 = r;
         break;
     case 36:
         script->pc = Script_ReadOpOperand(script, script->pc, &a);
-        Flag_SetShieldLv3(*a, *b);
+        Flag_SetShieldLv3((*a), (*b));
         break;
     case 37:
         script->pc = Script_ReadOpOperand(script, script->pc, &a);
-        r = Flag_GetShieldLv3(*a);
+        r = Flag_GetShieldLv3((*a));
         script->res = r;
         script->res2 = r;
         break;
     case 38:
         script->pc = Script_ReadOpOperand(script, script->pc, &a);
-        Flag_SetFloorObject(*a, *b);
+        Flag_SetFloorObject((*a), (*b));
         break;
     case 39:
         script->pc = Script_ReadOpOperand(script, script->pc, &a);
-        r = Flag_GetFloorObject(*a);
+        r = Flag_GetFloorObject((*a));
         script->res = r;
         script->res2 = r;
         break;
     case 40:
         script->pc = Script_ReadOpOperand(script, script->pc, &a);
-        Flag_SetJinakoDoor(*a, *b);
+        Flag_SetJinakoDoor((*a), (*b));
         break;
     case 41:
         script->pc = Script_ReadOpOperand(script, script->pc, &a);
-        r = Flag_GetJinakoDoor(*a);
+        r = Flag_GetJinakoDoor((*a));
         script->res = r;
         script->res2 = r;
         break;
     case 42:
         script->pc = Script_ReadOpOperands2(script, script->pc, &a, &b);
-        Flag_SetAreaFloor(*a, *b);
+        Flag_SetAreaFloor((*a), (*b));
         break;
     case 43:
         script->pc = Script_ReadOpOperand(script, script->pc, &a);
-        r = Flag_GetAreaFloor(*a);
+        r = Flag_GetAreaFloor((*a));
         script->res = r;
         script->res2 = r;
         break;
@@ -288,7 +262,7 @@ int *ScriptOp_Save(Script *script)
         break;
     case 45:
         script->pc = Script_ReadOpOperand(script, script->pc, &a);
-        r = Flag_GetShield(*a);
+        r = Flag_GetShield((*a));
         script->res = r;
         script->res2 = r;
         break;
@@ -306,11 +280,11 @@ int *ScriptOp_Save(Script *script)
         break;
     case 100:
         script->pc = Script_ReadOpOperands2(script, script->pc, &a, &b);
-        Flag_Set(*a, *b);
+        Flag_Set((*a), (*b));
         break;
     case 101:
         script->pc = Script_ReadOpOperand(script, script->pc, &a);
-        r = Flag_Get(*a);
+        r = Flag_Get((*a));
         script->res = r;
         script->res2 = r;
         break;
@@ -338,13 +312,13 @@ int *ScriptOp_Save(Script *script)
         break;
     case 106:
         script->pc = Script_ReadOpOperand(script, script->pc, &a);
-        r = Flag_GetRareTreasure(*a);
+        r = Flag_GetRareTreasure((*a));
         script->res = r;
         script->res2 = r;
         break;
     case 107:
         script->pc = Script_ReadOpOperand(script, script->pc, &a);
-        r = Flag_GetTreasure(*a);
+        r = Flag_GetTreasure((*a));
         script->res = r;
         script->res2 = r;
         break;

@@ -60,7 +60,7 @@ void BattleHud_OpenDialog(int dialog);
 void BattleHud_PlayVs(BattleHud *hud, int vsStep);
 void BattleHud_ProjectBone(int unused, BattleUnit *battleUnit, int kind, int x, int y, Vec3W *out);
 void BattleHud_ReleaseVs(BattleHud *hud);
-void BattleHud_RequestVs(void);
+void BattleHud_RequestVs(BattleHud *hud);
 void BattleHud_SetHelpText(BattleHud *battleHud, int p1, void *arg2);
 void BattleHud_SetHitIcons(Layout *layout, unsigned int mask);
 void BattleHud_SetNumber(Layout *display, int value, int base);

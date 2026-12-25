@@ -160,11 +160,11 @@ int Flag_GetJinakoDoor(int arg0)
     return Flag_Get(Area_GetSaveIndex(g_GameState.area) + arg0 + 0x115D);
 }
 
-void Flag_SetAreaFloor(void)
+void Flag_SetAreaFloor(int area, int enabled)
 {
 }
 
-int Flag_GetAreaFloor(void)
+int Flag_GetAreaFloor(int area)
 {
     int r0 = Area_GetFloorTextId(g_GameState.area);
     int r1 = Flag_Get(r0);

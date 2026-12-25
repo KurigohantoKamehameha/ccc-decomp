@@ -65,7 +65,7 @@ void GameCamera_StartKeyMove(CamN *cam, int alt);
 void GameCamera_StartKeyMove0(int p0, int arg1);
 void GameCamera_StartKeyMove1(int p0, int arg1);
 void GameCamera_StartKeyShot(GameCameraView *view, int kind);
-void GameCamera_StartOrbit(GameCamera *camera, int orbitXFrames, int orbitYFrames, float orbitXStep, float orbitYStep, int dollyFrames, float dollyStep);
+void GameCamera_StartOrbit(GameCamera *camera, int orbitXFrames, float orbitXStep, int orbitYFrames, float orbitYStep, int dollyFrames, float dollyStep);
 void GameCamera_StartRollStep(GameCamera *camera, int rollFrames, float rollStep);
 void GameCamera_StartShake(GameCamera *state, int mode, int duration, float first, float second);
 void GameCamera_StartShakeEx(GameCamera *camera, int mode, int duration, float first, float second, float c, float d, float e, float f);

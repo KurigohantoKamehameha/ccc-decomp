@@ -3,6 +3,7 @@
 #include "game/area_shape.h"
 #include "game/area_shape_funcs.h"
 #include "game/battle_funcs.h"
+#include "game/bg_field_funcs.h"
 #include "game/camera_globals.h"
 #include "game/chara_data_funcs.h"
 #include "game/chara_funcs.h"
@@ -30,6 +31,7 @@
 #include "game/field_trigger_funcs.h"
 #include "game/file_funcs.h"
 #include "game/game_camera.h"
+#include "game/game_camera_funcs.h"
 #include "game/game_flags.h"
 #include "game/game_flow_funcs.h"
 #include "game/game_state_funcs.h"
@@ -97,16 +99,6 @@ extern void __vec_delete(void *, int, int, void *, int, int);
 extern char D_08A1D950[1];
 extern char D_08A1D95C[1];
 extern int func_08806D18(void);
-extern void BgField_UpdateCurrentVisibility(Vec3A *p);
-extern void BgField_SetCurrentShapeVisible(int a, int *pc, unsigned char b);
-extern void BgField_SetCurrentModelFlags(int a, int b);
-extern void *BgField_GetDesign(void);
-extern void *BgField_GetNavigation(void);
-extern void BgField_SetLightBox(char *p);
-extern int BgField_GetCurrentModel(int a);
-extern void BgField_StartCurrentPaletteAnim(int a, int *name, int b, int c, int d, int e, float f);
-extern void BgField_StartCurrentModelFade(int a, int b, float c, float d);
-extern void *BgField_GetCollisionList(float f);
 extern char D_08A1F270[1];
 extern char D_08A1F284[1];
 }
@@ -365,7 +357,7 @@ int *ScriptOp_Control(ScriptView *script)
     }
     case 21:
         script->pc = Script_ReadOpOperand(script, script->pc, &a);
-        Script_Dtor((int)((ScriptView *)*a), 3);
+        Script_Dtor((Script *)*a, 3);
         break;
     case 22:
         script->pc = Script_ReadOpOperand(script, script->pc, &a);
@@ -2419,35 +2411,6 @@ inline void ParamsNormalize(Vec3Copy &o, const Vec3Copy &v)
     o = r;
 }
 
-extern "C" {
-extern void GameCamera_SetFov(GameCameraView *c, float f);
-extern void GameCamera_Dolly(GameCameraView *c, Vec3Copy *v, float f);
-extern unsigned char GameCamera_IsMoveDone(GameCameraView *c);
-extern void GameCamera_ClearMove(GameCameraView *c);
-extern void GameCamera_SetMode(GameCameraView *c, int a, int b);
-extern int GameCamera_TestModel(GameCameraView *c, int a);
-extern void GameCamera_FaceTarget(GameCameraView *c);
-extern void GameCamera_StartShake(GameCameraView *c, int a, int b, float f, float g);
-extern int GameCamera_IsShaking(GameCameraView *c);
-extern void GameCamera_StartOrbit(GameCameraView *c, int a, float f, int b, float g, int d, float h);
-extern int GameCamera_IsOrbiting(GameCameraView *c);
-extern void GameCamera_SetRoll(GameCameraView *c, float f);
-extern void GameCamera_StartRollStep(GameCameraView *c, int a, float f);
-extern void GameCamera_StartFovStep(GameCameraView *c, int a, float f);
-extern void GameCamera_HaltShake(GameCameraView *c);
-extern void GameCamera_StartShakeEx(
-    GameCameraView *c, int a, int b, float f, float g, float h, float i, float j, float k);
-extern void GameCamera_SetNear(GameCameraView *c, float f);
-extern void GameCamera_SetFar(GameCameraView *c, float f);
-extern void GameCamera_SetFovNow(GameCameraView *c, float f);
-extern void GameCamera_SetRollNow(GameCameraView *c, float f);
-extern void GameCamera_ApplyToCamera(GameCameraView *c);
-extern void GameCamera_BuildView(GameCameraView *c);
-extern void GameCamera_BuildProjection(GameCameraView *c);
-extern void GameCamera_ApplyView(GameCameraView *c);
-extern void GameCamera_ApplyProjection(GameCameraView *c);
-}
-
 inline bool Check()
 {
     Target *tg = (*(Target **)&((GameCameraView *)g_Camera)->camAnim);
@@ -2493,7 +2456,7 @@ int *ScriptOp_Params(Script *script)
         ParamsSub(
             d, *(Vec3Copy *)&((GameCameraView *)g_Camera)->target, *(Vec3Copy *)&((GameCameraView *)g_Camera)->eye);
         ParamsNormalize(n, d);
-        GameCamera_Dolly(((GameCameraView *)g_Camera), &n, a);
+        GameCamera_Dolly(((GameCameraView *)g_Camera), (Vec3A *)(&n), a);
         script->pc += 2;
         break;
     }
@@ -2596,7 +2559,7 @@ int *ScriptOp_Params(Script *script)
         int *a;
         int r;
         script->pc = Script_ReadOpOperand(script, script->pc, &a);
-        r = GameCamera_TestModel(((GameCameraView *)g_Camera), *a);
+        r = GameCamera_TestModel((char *)((GameCameraView *)g_Camera), (void *)(*a));
         script->res = r;
         script->res2 = r;
         break;
@@ -2923,11 +2886,11 @@ int *ScriptOp_Params(Script *script)
         break;
     }
     case 50:
-        GameCamera_SetFovNow(((GameCameraView *)g_Camera), ((float *)script->pc)[1] * 0.017453292f);
+        GameCamera_SetFovNow((int)((GameCameraView *)g_Camera), ((float *)script->pc)[1] * 0.017453292f);
         script->pc += 2;
         break;
     case 51:
-        GameCamera_SetRollNow(((GameCameraView *)g_Camera), ((float *)script->pc)[1]);
+        GameCamera_SetRollNow((int)((GameCameraView *)g_Camera), ((float *)script->pc)[1]);
         script->pc += 2;
         break;
     case 52: {
@@ -3138,12 +3101,6 @@ struct Pos {
     int shadowColor;
 };
 
-extern "C" {
-extern Pos *BgField_GetLight(void);
-extern Ent *BgField_GetModels(void);
-extern ObjList *BgField_GetMap(void);
-}
-
 #define SKIPAT(o)                                                                                                      \
     do {                                                                                                               \
         int *p_ = script->pc;                                                                                          \
@@ -3206,7 +3163,7 @@ int *ScriptOp_FieldScene(Script *script)
         v.x = ((float *)script->pc)[1];
         v.y = ((float *)script->pc)[2];
         v.z = ((float *)script->pc)[3];
-        BgField_UpdateCurrentVisibility(&v);
+        BgField_UpdateCurrentVisibility((&v));
         script->pc += 4;
         break;
     }
@@ -3241,7 +3198,7 @@ int *ScriptOp_FieldScene(Script *script)
         break;
     case 15:
         script->pc = Script_ReadOpOperands2(script, script->pc, &a, &b);
-        BgField_SetCurrentShapeVisible(*a, script->pc, *b != 0);
+        BgField_SetCurrentShapeVisible(*a, (int)script->pc, (unsigned char)(*b != 0));
         SKIPAT(0);
         break;
     case 16:
@@ -3269,7 +3226,7 @@ int *ScriptOp_FieldScene(Script *script)
     }
     case 20: {
         int off = script->pc[1];
-        BgField_SetLightBox(script->base + off);
+        BgField_SetLightBox((int)(script->base + off));
     }
         script->pc += 2;
         break;
@@ -3296,7 +3253,7 @@ int *ScriptOp_FieldScene(Script *script)
         ac = Actor_FindByKind(*a);
         if (ac) {
             Actor_GetPos(ac, &pos);
-            BgField_UpdateCurrentVisibility(&pos);
+            BgField_UpdateCurrentVisibility((&pos));
         }
         break;
     }
@@ -3348,7 +3305,7 @@ int *ScriptOp_FieldScene(Script *script)
         FieldModel_PlayAnim((int *)(void *)FieldAsset_GetProp(*a), *b, *c);
         break;
     case 31: {
-        Pos *p = BgField_GetLight();
+        Pos *p = (Pos *)BgField_GetLight();
         if (p) {
             p->x = ((float *)script->pc)[1];
             p->y = ((float *)script->pc)[2];
@@ -3372,7 +3329,7 @@ int *ScriptOp_FieldScene(Script *script)
         break;
     }
     case 34: {
-        Pos *p = BgField_GetLight();
+        Pos *p = (Pos *)BgField_GetLight();
         if (p) {
             p->directionX = ((float *)script->pc)[1];
             p->directionY = ((float *)script->pc)[2];
@@ -3385,7 +3342,7 @@ int *ScriptOp_FieldScene(Script *script)
         Ent *e;
         int i;
         script->pc = Script_ReadOpOperand(script, script->pc, &a);
-        e = BgField_GetModels();
+        e = (Ent *)BgField_GetModels();
         if (e) {
             for (i = 0; i < 2; i++) {
                 if (e[i].flags & 1)
@@ -3398,7 +3355,7 @@ int *ScriptOp_FieldScene(Script *script)
         Ent *e;
         int i;
         script->pc = Script_ReadOpOperand(script, script->pc, &a);
-        e = BgField_GetModels();
+        e = (Ent *)BgField_GetModels();
         for (i = 0; i < 2; i++) {
             if (e[i].flags & 1)
                 e[i].sub.Set1(*a != 0);
@@ -3409,7 +3366,7 @@ int *ScriptOp_FieldScene(Script *script)
         Ent *e;
         int i;
         script->pc = Script_ReadOpOperand(script, script->pc, &a);
-        e = BgField_GetModels();
+        e = (Ent *)BgField_GetModels();
         for (i = 0; i < 2; i++) {
             if (e[i].flags & 1)
                 e[i].sub.Set2(*a != 0);
@@ -3420,7 +3377,7 @@ int *ScriptOp_FieldScene(Script *script)
         Ent *e;
         int i;
         script->pc = Script_ReadOpOperand(script, script->pc, &a);
-        e = BgField_GetModels();
+        e = (Ent *)BgField_GetModels();
         for (i = 0; i < 2; i++) {
             if (e[i].flags & 1)
                 e[i].sub.Set3(*a != 0);
@@ -3431,7 +3388,7 @@ int *ScriptOp_FieldScene(Script *script)
         void *l;
         Copy4 *d, *src;
         script->pc = Script_ReadOpOperands2(script, script->pc, &a, &b);
-        l = BgField_GetDesign();
+        l = (void *)BgField_GetDesign();
         d = (Copy4 *)DesignData_FindMarkerByData((DesignData *)l, *a);
         if (d && (src = (Copy4 *)DesignData_FindStartMarker((DesignData *)l, *b)) != 0) {
             AreaShape *sh;
@@ -3483,8 +3440,8 @@ int *ScriptOp_FieldScene(Script *script)
     case 46: {
         int i;
         if (BgField_GetMap()) {
-            int n = DesignData_GetModelCount((DesignData *)(BgField_GetMap()->design));
-            FieldModel **lst = BgField_GetMap()->items;
+            int n = DesignData_GetModelCount((DesignData *)(((ObjList *)BgField_GetMap())->design));
+            FieldModel **lst = ((ObjList *)BgField_GetMap())->items;
             int j;
             for (j = 0; j < n; j++) {
                 if (lst[j] && ((int)lst[j]->models) && strcmp(lst[j]->name, (const char *)(script->pc + 7)) == 0) {
@@ -3546,7 +3503,7 @@ int *ScriptOp_FieldScene(Script *script)
     case 52: {
         int *p = Script_ReadOpOperand(script, script->pc, &a);
         script->pc = p;
-        BgField_StartCurrentPaletteAnim(*a, p + 5, p[0], p[1], p[2], p[3], ((float *)p)[4]);
+        BgField_StartCurrentPaletteAnim(*a, (int)(p + 5), p[0], p[1], p[2], p[3], ((float *)p)[4]);
         SKIPAT(5);
         break;
     }
@@ -4290,7 +4247,7 @@ int *ScriptOp_Proc(Script *script)
                 pa.y += 0.5f;
                 pb.y += 0.5f;
                 r = CollisionGroup_RayCast(
-                    (CollisionGroup *)BgField_GetCollisionList(pa.y), &pa, &pb, 2, (Vec4A *)&pe, &pf, 0);
+                    (CollisionGroup *)BgField_GetCollisionList(), &pa, &pb, 2, (Vec4A *)&pe, &pf, 0);
                 script->res = r;
                 script->res2 = r;
             } else {

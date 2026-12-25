@@ -465,12 +465,12 @@ void Battle_Enter(Battle *b)
     ((EnterB *)b)->startVoice = -1;
 }
 
-void Battle_StartEffectLoad(void)
+void Battle_StartEffectLoad(Battle *battle)
 {
     BattleEffect_StartLoad();
 }
 
-int Battle_IsEffectLoadDone(void)
+int Battle_IsEffectLoadDone(Battle *battle)
 {
     return BattleEffect_IsUnitPacksLoaded();
 }
@@ -541,16 +541,16 @@ int Battle_BeginPhase7(Battle *battle)
     return 1;
 }
 
-unsigned int Battle_UpdateResultPhase(int param_1)
+unsigned int Battle_UpdateResultPhase(Battle *battle)
 {
     int iVar1;
     unsigned int uVar2;
     uVar2 = 0;
-    *((unsigned int *)(param_1 + 0xdc)) = 8 & 0xFFFFu;
-    if (!((*((int *)(param_1 + 0xc0))) == 0)) {
+    *((unsigned int *)((int)battle + 0xdc)) = 8 & 0xFFFFu;
+    if (!((*((int *)((int)battle + 0xc0))) == 0)) {
         uVar2 = 1;
     } else {
-        iVar1 = BattleHud_UpdateResultEnd((BattleHud *)(*((unsigned int *)(param_1 + 0x3e0))));
+        iVar1 = BattleHud_UpdateResultEnd((BattleHud *)(*((unsigned int *)((int)battle + 0x3e0))));
         if (iVar1 != 0) {
             uVar2 = 1;
         }
@@ -740,7 +740,7 @@ void Battle_Cleanup(Battle *battle)
         }
     }
     if (battle->script) {
-        Script_Dtor(battle->script, 3);
+        Script_Dtor((Script *)battle->script, 3);
         battle->script = 0;
     }
     File_Free(battle->camera);

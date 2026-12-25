@@ -31,7 +31,7 @@ void BattleUnit_Release(BattleUnit *unit)
     Actor_ShowWeapon(unit->actor, 5, 0);
     Actor_ShowWeapon(unit->actor, 6, 0);
     if (unit->script) {
-        Script_Dtor((int)unit->script, 3);
+        Script_Dtor((Script *)unit->script, 3);
         unit->script = 0;
     }
     BattleUnit_DeleteProp(unit);

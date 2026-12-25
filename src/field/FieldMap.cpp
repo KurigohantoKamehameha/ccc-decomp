@@ -94,7 +94,7 @@ void FieldMap_Release(FieldMap *map)
             e->f0 = 0;
         }
         if (map->script) {
-            Script_Dtor((int)map->script, 3);
+            Script_Dtor((Script *)map->script, 3);
             map->script = 0;
         }
     } else {
@@ -110,7 +110,7 @@ void FieldMap_Release(FieldMap *map)
             e->f0 = 0;
         }
         if (map->script) {
-            Script_Dtor((int)map->script, 3);
+            Script_Dtor((Script *)map->script, 3);
             map->script = 0;
         }
         FieldMap_ReleasePak(map);

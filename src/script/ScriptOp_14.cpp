@@ -1,5 +1,6 @@
 #include "game/battle.h"
 #include "game/battle_unit.h"
+#include "game/battle_unit_funcs.h"
 #include "game/chara_funcs.h"
 #include "game/vec.h"
 #include "game/script.h"
@@ -19,75 +20,6 @@ typedef struct Obj1128 {
 } Obj1128;
 
 extern char D_08A1ED28[1], D_08A1ED3C[1];
-extern "C" void BattleUnit_SetState(BattleUnit *u, int a, int b);
-extern "C" int BattleUnit_IsStateDone(BattleUnit *u);
-extern "C" void BattleUnit_SetTurnTarget(BattleUnit *u, int a, unsigned char b);
-extern "C" void BattleUnit_StartTurn(BattleUnit *u, int a, unsigned char b, int c);
-extern "C" int BattleUnit_IsTurning(BattleUnit *u);
-extern "C" void BattleUnit_QueueHit(BattleUnit *u, int a, int b, int c, int d, int e, int f, int g, int h);
-extern "C" void BattleUnit_StartFade(BattleUnit *u, unsigned char a, int b);
-extern "C" void BattleUnit_StartFadeOnDeath(BattleUnit *u, unsigned char a, int b);
-extern "C" void BattleUnit_QueueShot(BattleUnit *u, int a, int b, int c, int d, int e);
-extern "C" void BattleUnit_StartShot(BattleUnit *u, int a, int b, int c, int d);
-extern "C" void BattleUnit_QueueShow(BattleUnit *u, int a, unsigned char b, int c, int d);
-extern "C" void BattleUnit_Show(BattleUnit *u, unsigned char a, int b, int c);
-extern "C" void BattleUnit_QueueFreeze(BattleUnit *u, int a, int b, int c);
-extern "C" void BattleUnit_StartFreeze(BattleUnit *u, int a, int b);
-extern "C" void BattleUnit_QueueShake(BattleUnit *u, int a, int b, int c, float f, float g, int d);
-extern "C" void BattleUnit_StartShake(BattleUnit *u, int a, int b, float f, float g, int c);
-extern "C" void BattleUnit_QueueSlow(BattleUnit *u, int a, int b, int c, int d);
-extern "C" void BattleUnit_StartSlow(BattleUnit *u, int a, int b, int c);
-extern "C" void BattleUnit_QueueEffect(BattleUnit *u, int a, int b, int c, int d, int e, int f, int g);
-extern "C" void BattleUnit_StartEffect(BattleUnit *u, int a, int b, int c, int d, int e);
-extern "C" void BattleUnit_QueueSkillHit(BattleUnit *u, int a, int b, int c, int d, int e, int f, unsigned char g);
-extern "C" void BattleUnit_QueueRoll(BattleUnit *u, int a, float f, int b, int c);
-extern "C" void BattleUnit_StartRoll(BattleUnit *u, float f, int a, int b);
-extern "C" void BattleUnit_QueueFov(BattleUnit *u, int a, float f, int b, int c);
-extern "C" void BattleUnit_StartFov(BattleUnit *u, float f, int a, int b);
-extern "C" void BattleUnit_QueueHands(BattleUnit *u, int a, int b, int c, int d);
-extern "C" void BattleUnit_QueueWeapon(BattleUnit *u, int a, int b, int c, int d);
-extern "C" void BattleUnit_QueueFace(BattleUnit *u, int a, int b, int c);
-extern "C" void BattleUnit_QueueBlink(BattleUnit *u, int a, int b, int c);
-extern "C" void BattleUnit_QueueDamageNumber(BattleUnit *u, int a, int b, int c, int d, int e);
-extern "C" void BattleUnit_ShowDamageNumber(BattleUnit *u, int a, int b, int c, int d);
-extern "C" void BattleUnit_QueueField(BattleUnit *u, int a, int b, int c);
-extern "C" void BattleUnit_ChangeField(BattleUnit *u, int a, int b);
-extern "C" void BattleUnit_QueueScreenFade(BattleUnit *u, int a, int b, int c, int d, int e, int f);
-extern "C" void BattleUnit_StartScreenFade(BattleUnit *u, int a, int b, int c, int d, int e);
-extern "C" void BattleUnit_RequestHougu(BattleUnit *u);
-extern "C" int BattleUnit_UpdateHouguLoad(BattleUnit *u);
-extern "C" void BattleUnit_ReleaseHougu(BattleUnit *u);
-extern "C" void BattleUnit_QueueHold(BattleUnit *u, int a, int b, int c, int d);
-extern "C" void BattleUnit_Hold(BattleUnit *u, int a, int b, int c);
-extern "C" void BattleUnit_QueueFieldFade(BattleUnit *u, int a, int b, int c, int d);
-extern "C" void BattleUnit_StartFieldFade(BattleUnit *u, int a, int b, int c);
-extern "C" void BattleUnit_QueueFade(BattleUnit *u, int a, int b, int c, int d);
-extern "C" void BattleUnit_FadeIf(BattleUnit *u, int a, int b, int c);
-extern "C" void BattleUnit_QueueActionVoice(BattleUnit *u, int a, int b, int c);
-extern "C" void BattleUnit_ActionVoiceIf(BattleUnit *u, int a, int b);
-extern "C" void BattleUnit_PlayVoice(BattleUnit *u, int a, int b);
-extern "C" void BattleUnit_QueueMove(BattleUnit *u, int a, int b, int c, int d, float f, float g, float h);
-extern "C" void BattleUnit_MoveTo(BattleUnit *u, int a, int b, int c, float f, float g, float h);
-extern "C" int BattleUnit_IsGroup65Or74Or7E(BattleUnit *u);
-extern "C" void BattleUnit_QueueNear(BattleUnit *u, int a, float f, int b);
-extern "C" void BattleUnit_QueueFar(BattleUnit *u, int a, float f, int b);
-extern "C" void BattleUnit_SetZoom(BattleUnit *u, int a, float f, int b, int c);
-extern "C" void BattleUnit_QueueZoom(BattleUnit *u, int a, int b, float f, int c, int d);
-extern "C" void BattleUnit_SetShift(BattleUnit *u, int a, int b, int c, int d);
-extern "C" void BattleUnit_QueueShift(BattleUnit *u, int a, int b, int c, int d, int e);
-extern "C" void BattleUnit_SetBloom(BattleUnit *u, int a, int b, int c, int d, int e);
-extern "C" void BattleUnit_QueueBloom(BattleUnit *u, int a, int b, int c, int d, int e, int f);
-extern "C" void BattleUnit_QueueEffectAt(BattleUnit *u, int a, int b, int c, int d, float f, float g, float h);
-extern "C" void BattleUnit_StartEffectAt(BattleUnit *u, int a, int b, int c, float f, float g, float h);
-extern "C" void BattleUnit_PlayMotion(BattleUnit *u, int a, int b);
-extern "C" int BattleUnit_IsMotionDone(BattleUnit *u);
-extern "C" void BattleUnit_QueueText(BattleUnit *u, int a, int *name, int b, int c);
-extern "C" void BattleUnit_LoadPropPair(BattleUnit *u, char *a, char *b);
-extern "C" void BattleUnit_DeleteProp(BattleUnit *u);
-extern "C" void BattleUnit_QueuePropShow(BattleUnit *u, int a, unsigned char b, int c, int d);
-extern "C" void BattleUnit_ShowProp(BattleUnit *u, unsigned char a, int b, int c);
-extern "C" void BattleUnit_DeleteEffectById(BattleUnit *u, int a);
-extern "C" void BattleUnit_QueueEffectDelete(BattleUnit *u, int a, int b, int c, int d);
 
 struct Rng {
     unsigned int script;
@@ -138,7 +70,7 @@ int *ScriptOp_14(Script *script)
     }
     case 1:
         script->pc = Script_ReadOpOperand(script, script->pc, &a);
-        BattleUnit_SetState(u, *a, 0);
+        BattleUnit_SetState((BattleUnitView *)u, *a, 0);
         break;
     case 2:
         if (!BattleUnit_IsStateDone(u))
@@ -147,7 +79,7 @@ int *ScriptOp_14(Script *script)
         break;
     case 3:
         script->pc = Script_ReadOpOperands2(script, script->pc, &a, &b);
-        BattleUnit_SetTurnTarget(u, *a, *b != 0);
+        BattleUnit_SetTurnTarget(u, *a, (unsigned char)(*b != 0));
         break;
     case 4: {
         int *p = Script_ReadOpOperands2(script, script->pc, &a, &b);
@@ -508,7 +440,7 @@ int *ScriptOp_14(Script *script)
     case 81: {
         int x1 = Script_Arg(script, script->pc[1]);
         int x2 = Script_Arg(script, script->pc[2]);
-        BattleUnit_MoveTo(u, x1, x2, 0, F(3), F(4), F(5));
+        BattleUnit_MoveTo((Unit *)u, x1, x2, 0, F(3), F(4), F(5));
         script->pc += 6;
         break;
     }
@@ -636,7 +568,7 @@ int *ScriptOp_14(Script *script)
     case 99: {
         int *p;
         int n;
-        BattleUnit_QueueText(u, script->pc[1], script->pc + 2, script->pc[3], script->pc[4]);
+        BattleUnit_QueueText(u, script->pc[1], (char *)(script->pc + 2), script->pc[3], script->pc[4]);
         p = script->pc;
         n = strlen((const char *)(p + 2)) + 1;
         script->pc = (int *)((char *)p + ((((n + 3) & ~3) / 4) * sizeof(int) + 4 * sizeof(int)));
@@ -652,7 +584,7 @@ int *ScriptOp_14(Script *script)
         break;
     case 151:
         script->pc = Script_ReadOpOperands2(script, script->pc, &a, &b);
-        BattleUnit_SetState(u, *a, *b);
+        BattleUnit_SetState((BattleUnitView *)u, *a, *b);
         break;
     case 152:
         if (((int)u->actor) != 0) {
@@ -667,7 +599,7 @@ int *ScriptOp_14(Script *script)
                 sprintf(b1, D_08A1ED28, anm);
                 memset(b2, 0, 0x40);
                 sprintf(b2, D_08A1ED3C, anm);
-                BattleUnit_LoadPropPair(u, b1, b2);
+                BattleUnit_LoadPropPair(u, (int)b1, (int)b2);
             }
         }
         script->pc = 2 + script->pc;

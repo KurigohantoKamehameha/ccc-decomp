@@ -903,7 +903,7 @@ unsigned int GameCamera_IsShaking(GameCamera *camera)
     return 1;
 }
 
-void GameCamera_StartOrbit(GameCamera *camera, int orbitXFrames, int orbitYFrames, float orbitXStep, float orbitYStep,
+void GameCamera_StartOrbit(GameCamera *camera, int orbitXFrames, float orbitXStep, int orbitYFrames, float orbitYStep,
     int dollyFrames, float dollyStep)
 {
     camera->orbitXFrames = orbitXFrames;

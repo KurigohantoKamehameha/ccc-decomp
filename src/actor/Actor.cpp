@@ -177,8 +177,8 @@ void Actor_Dtor(Actor *actor, unsigned int mode)
         CharaRotationList_Dtor((CharaRotationList *)&actor->rotations, 2);
         Model_Dtor(&actor->model, 2);
         if (&actor->script2)
-            Script_Dtor((int)&actor->script2, 2);
-        Script_Dtor((int)&actor->script, 2);
+            Script_Dtor(&actor->script2, 2);
+        Script_Dtor(&actor->script, 2);
         if (mode & 1)
             Mem_Free(actor);
     }

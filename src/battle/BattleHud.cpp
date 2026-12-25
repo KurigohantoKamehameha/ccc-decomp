@@ -862,7 +862,7 @@ void BattleHud_SetHelpText(BattleHud *battleHud, int p1, void *arg2)
     g_BattleHelpVisible = 0;
 }
 
-void BattleHud_RequestVs(void)
+void BattleHud_RequestVs(BattleHud *hud)
 {
     BattleEffect_RequestVs();
 }

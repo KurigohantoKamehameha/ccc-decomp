@@ -374,7 +374,7 @@ void FieldScene_Dtor(FieldScene *fieldScene, int f)
 {
     if (fieldScene) {
         fieldScene->vtable = (void *)FieldScene_vtable;
-        Script_Dtor((int)((char *)fieldScene + 0x80), 2);
+        Script_Dtor((Script *)((char *)fieldScene + 0x80), 2);
         Task_Dtor((Task *)fieldScene, 0);
         if (f & 1)
             Mem_Free(fieldScene);

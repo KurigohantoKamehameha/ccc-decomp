@@ -8,7 +8,7 @@ extern "C" {
 #endif
 int Script_Arg(Script *script, int value);
 int Script_AttachFile(Script *script, int *header);
-void Script_Dtor(int p0, int flags);
+void Script_Dtor(Script *script, int flags);
 int Script_GetCodeAddr(Script *script, int offset);
 Script *Script_Init(Script *script);
 int Script_LoadFile(Script *script, const char *path);

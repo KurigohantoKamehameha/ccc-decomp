@@ -1,6 +1,8 @@
 #include "game/script.h"
 #include "game/battle.h"
 #include "game/battle_field_funcs.h"
+#include "game/battle_funcs.h"
+#include "game/battle_hud_funcs.h"
 #include "game/script_funcs.h"
 #include "game/script_strings.h"
 #include "game/game_camera_funcs.h"
@@ -14,58 +16,6 @@
 #include "game/camera_globals.h"
 
 extern "C" {
-int Battle_UpdateCmdInput(...);
-int Battle_SetupTurn(...);
-int Battle_UpdateAction(...);
-int Battle_StartAction(...);
-int Battle_HasDeadUnit(...);
-int Battle_TickEffects(...);
-int Battle_ShowTickResults(...);
-int Battle_IsAutoBattle(...);
-int Battle_StartEffectLoad(...);
-int Battle_IsEffectLoadDone(...);
-int Battle_BeginVsPhase(...);
-int Battle_BeginPhase2(Battle *, unsigned char);
-int Battle_BeginPhase3(...);
-int Battle_UpdateDownPhase(...);
-int Battle_BeginPhase7(...);
-int Battle_UpdateResultPhase(...);
-int Battle_IsMainPair(...);
-int Battle_IsPlayerHouguDone(...);
-int Battle_PlayerCanUseHougu(...);
-int Battle_IsKind27LastTurn(...);
-int Battle_UpdateFoeAction(...);
-int Battle_StartApproach(...);
-int Battle_ResetToStart(...);
-int Battle_PlaceForTurn(...);
-int Battle_FinishApproach(...);
-int Battle_StartReturn(...);
-int Battle_SetReturnSpeed(...);
-int Battle_UpdateReturn(...);
-int Battle_StartPlayerHougu(...);
-int Battle_StartFoeHougu(...);
-int Battle_RequestDelete(...);
-int Battle_PlaceCamera(...);
-int Battle_PlaceNextCamera(...);
-int Battle_ShowUnits(...);
-int Battle_PlayVoice(...);
-int Battle_IsVoicePlaying(...);
-int Battle_IsStartVoicePlaying(...);
-int Battle_StopVoice(...);
-int Battle_SaveClip(...);
-int Battle_RestoreClip(...);
-int Battle_Load(...);
-int Battle_StartResult(...);
-int Battle_PlayStartVoice(...);
-int BattleHud_RequestVs(...);
-int BattleHud_ReleaseVs(...);
-int BattleHud_IsVsDone(...);
-int BattleHud_PlayVs(...);
-int BattleHud_LoadVs(...);
-void Battle_SetCameraPoint(Battle *b, int x, int y, float f, float g, float h);
-void Battle_SetCameraAngles(Battle *b, float f, float g, float h, float i);
-extern "C" Battle *Battle_Get(void);
-
 int *ScriptOp_Battle(Script *script)
 {
     int *a;
@@ -77,7 +27,7 @@ int *ScriptOp_Battle(Script *script)
         return script->pc;
     switch ((script->pc[0] >> 8) & 0xFF) {
     case 0:
-        r = Battle_Load(b);
+        r = Battle_Load((BattleView *)b);
         script->res = r;
         script->res2 = r;
         script->pc += 1;
@@ -119,7 +69,7 @@ int *ScriptOp_Battle(Script *script)
         script->pc += 1;
         break;
     case 10:
-        Battle_SetupTurn(b);
+        Battle_SetupTurn((BattleView *)b);
         script->pc += 1;
         break;
     case 11:
@@ -132,7 +82,7 @@ int *ScriptOp_Battle(Script *script)
         break;
     case 15:
         script->pc = Script_ReadOpOperand(script, script->pc, &a);
-        r = Battle_BeginPhase2(b, *a != 0);
+        r = Battle_BeginPhase2(b, (unsigned char)(*a != 0));
         script->res = r;
         script->res2 = r;
         break;
@@ -216,7 +166,7 @@ int *ScriptOp_Battle(Script *script)
         break;
     case 32:
         script->pc = Script_ReadOpOperand(script, script->pc, &a);
-        BattleHud_PlayVs(b->hud, *a);
+        BattleHud_PlayVs(b->hud, (*a));
         break;
     case 33:
         if (BattleHud_IsVsDone(b->hud) == 0)
@@ -241,7 +191,7 @@ int *ScriptOp_Battle(Script *script)
         break;
     case 37:
         script->pc = Script_ReadOpOperands2(script, script->pc, &a, &c);
-        Battle_PlayVoice(b, *a, *c);
+        Battle_PlayVoice(b, (*a), (*c));
         break;
     case 38:
         if (Battle_IsVoicePlaying(b) != 0)
@@ -261,7 +211,7 @@ int *ScriptOp_Battle(Script *script)
         script->pc += 1;
         break;
     case 41:
-        Battle_StartPlayerHougu(b);
+        Battle_StartPlayerHougu((signed char *)b);
         script->pc += 1;
         break;
     case 42:
@@ -305,7 +255,7 @@ int *ScriptOp_Battle(Script *script)
         break;
     case 50:
         script->pc = Script_ReadOpOperand(script, script->pc, &a);
-        Battle_PlayStartVoice(b, *a);
+        Battle_PlayStartVoice(b, (*a));
         break;
     case 51:
         if (Battle_IsStartVoicePlaying(b) != 0)

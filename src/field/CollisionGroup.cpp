@@ -98,7 +98,7 @@ int CollisionGroup_RayCast(CollisionGroup *collisionGroup, Vec3WA *a, Vec3WA *b,
 }
 
 int CollisionGroup_SphereCast(
-    CollisionGroup *collisionGroup, Vec3WA *a, int m, int, Vec4A *out, Vec3WA *on, Vec3WA *id, float rad)
+    CollisionGroup *collisionGroup, Vec3WA *a, float rad, int m, int, Vec4A *out, Vec3WA *on, Vec3WA *id)
 {
     Vec3WA n;
     Vec4A hit;

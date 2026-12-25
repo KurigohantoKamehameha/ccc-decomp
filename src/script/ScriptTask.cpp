@@ -99,7 +99,7 @@ void ScriptTask_Dtor(ScriptTask *scriptTask, unsigned int flags)
             ListLink_Remove(&node->link);
         if (node)
             ListLink_Dtor((ObjFileEntry *)node, 0);
-        Script_Dtor((int)&scriptTask->script, 2);
+        Script_Dtor(&scriptTask->script, 2);
         Task_Dtor((Task *)scriptTask, 0);
         if (flags & 1)
             Mem_Free(scriptTask);

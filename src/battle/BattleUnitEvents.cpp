@@ -222,7 +222,7 @@ int BattleUnit_StartShot(BattleUnit *unit, int id, int pri, int c, int d)
     return r;
 }
 
-void BattleUnit_QueueShake(BattleUnit *owner, int index, int value, int extra, int flags, float first, float second)
+void BattleUnit_QueueShake(BattleUnit *owner, int index, int value, int extra, float first, float second, int flags)
 {
     if (index < 0) {
         return;
@@ -246,7 +246,7 @@ int BattleUnit_RunShakeEvents(BattleUnit *unit)
         while (it != unit->events11DC.end()) {
             if ((*it).frame == unit->frame) {
                 UnitEvent11DC e = *it;
-                BattleUnit_StartShake(unit, e.a, e.b, e.cond, e.x, e.y);
+                BattleUnit_StartShake(unit, e.a, e.b, e.x, e.y, e.cond);
                 it = unit->events11DC.erase(it);
             } else
                 ++it;
@@ -257,7 +257,7 @@ int BattleUnit_RunShakeEvents(BattleUnit *unit)
 
 struct O;
 
-int BattleUnit_StartShake(BattleUnit *unit, int mode, int duration, int cond, float c, float d)
+int BattleUnit_StartShake(BattleUnit *unit, int mode, int duration, float c, float d, int cond)
 {
     int r;
     if (!Battle_Get())
@@ -511,7 +511,7 @@ int BattleUnit_DeleteEffectIf(BattleUnit *unit, int p1, int p2)
     return result;
 }
 
-void BattleUnit_QueueRoll(BattleUnit *owner, int index, unsigned int value, int extra, float amount)
+void BattleUnit_QueueRoll(BattleUnit *owner, int index, float amount, unsigned int value, int extra)
 {
     if ((int)(value | index) < 0) {
         return;
@@ -533,7 +533,7 @@ int BattleUnit_RunRollEvents(BattleUnit *unit)
         while (it != unit->events11F4.end()) {
             if ((*it).frame == unit->frame) {
                 UnitEvent11F4 e = *it;
-                BattleUnit_StartRoll(e.f, unit, e.b, e.cond);
+                BattleUnit_StartRoll(unit, e.f, e.b, e.cond);
                 it = unit->events11F4.erase(it);
             } else
                 ++it;
@@ -542,7 +542,7 @@ int BattleUnit_RunRollEvents(BattleUnit *unit)
     return 0;
 }
 
-int BattleUnit_StartRoll(float roll, BattleUnit *unit, int rollFrames, int param_4)
+int BattleUnit_StartRoll(BattleUnit *unit, float roll, int rollFrames, int param_4)
 {
     int iVar1;
 
@@ -560,7 +560,7 @@ int BattleUnit_StartRoll(float roll, BattleUnit *unit, int rollFrames, int param
     return iVar1;
 }
 
-void BattleUnit_QueueFov(BattleUnit *owner, int index, unsigned int value, int extra, float amount)
+void BattleUnit_QueueFov(BattleUnit *owner, int index, float amount, unsigned int value, int extra)
 {
     if ((int)(value | index) < 0) {
         return;
@@ -582,7 +582,7 @@ int BattleUnit_RunFovEvents(BattleUnit *unit)
         while (it != unit->events11F8.end()) {
             if ((*it).frame == unit->frame) {
                 UnitEvent11F8 e = *it;
-                BattleUnit_StartFov(e.f, unit, e.b, e.cond);
+                BattleUnit_StartFov(unit, e.f, e.b, e.cond);
                 it = unit->events11F8.erase(it);
             } else
                 ++it;
@@ -591,7 +591,7 @@ int BattleUnit_RunFovEvents(BattleUnit *unit)
     return 0;
 }
 
-unsigned int BattleUnit_StartFov(float fov, BattleUnit *unit, int fovFrames, int param_4)
+unsigned int BattleUnit_StartFov(BattleUnit *unit, float fov, int fovFrames, int param_4)
 {
     int iVar1;
     int new_var;
@@ -1479,7 +1479,7 @@ int BattleUnit_MoveTo(Unit *unit, int mode, int kind, int id, float x, float y, 
     return 0;
 }
 
-void BattleUnit_QueueZoom(BattleUnit *owner, int index, int value, int extra, int flags, float amount)
+void BattleUnit_QueueZoom(BattleUnit *owner, int index, int value, float amount, int extra, int flags)
 {
     if (!owner || index < 0) {
         return;
@@ -1502,7 +1502,7 @@ int BattleUnit_RunZoomEvents(BattleUnit *unit)
         while (it != unit->events1234.end()) {
             if ((*it).frame == unit->frame) {
                 UnitEvent1234 e = *it;
-                BattleUnit_SetZoom(unit, e.a, e.c, e.cond, e.f);
+                BattleUnit_SetZoom(unit, e.a, e.f, e.c, e.cond);
                 it = unit->events1234.erase(it);
             } else
                 ++it;
@@ -1511,7 +1511,7 @@ int BattleUnit_RunZoomEvents(BattleUnit *unit)
     return 0;
 }
 
-void BattleUnit_SetZoom(BattleUnit *arg_pad, int ev, int arg2, int arg3, float arg0)
+void BattleUnit_SetZoom(BattleUnit *arg_pad, int ev, float arg0, int arg2, int arg3)
 {
     if (BattleUnit_CheckCond(arg_pad, arg3) != 0) {
         g_GameState.screenParams[4] = ev;

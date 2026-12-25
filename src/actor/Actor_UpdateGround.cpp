@@ -78,8 +78,8 @@ void Actor_UpdateGround(Actor *actor)
     for (int i = 0; i < 2; i++) {
         count = 0;
         hit.w = -99999.9f;
-        if (CollisionGroup_SphereCast((CollisionGroup *)group, (Vec3WA *)&from, 2, 1, &hit, (Vec3WA *)&normal,
-                (Vec3WA *)&count, actor->settings->width)) {
+        if (CollisionGroup_SphereCast((CollisionGroup *)group, (Vec3WA *)&from, actor->settings->width, 2, 1, &hit,
+                (Vec3WA *)&normal, (Vec3WA *)&count)) {
             normal *= hit.w;
             from.x += normal.x;
             from.z += normal.z;

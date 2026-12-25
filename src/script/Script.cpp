@@ -143,12 +143,12 @@ Script *Script_Init(Script *script)
     return script;
 }
 
-void Script_Dtor(int p0, int flags)
+void Script_Dtor(Script *script, int flags)
 {
-    if (p0) {
-        Script_Release((Script *)p0);
+    if (script) {
+        Script_Release(script);
         if (flags & 1)
-            Mem_Free((void *)p0);
+            Mem_Free(script);
     }
 }
 

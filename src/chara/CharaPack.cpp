@@ -511,9 +511,9 @@ struct GetAltDataEntry {
     char q[17];
 };
 
-int CharaPack_GetAltData(int id)
+unsigned char CharaPack_GetAltData(int id)
 {
-    int result = 0;
+    unsigned char result = 0;
     GetAltDataEntry *entry = 0;
     int i = 0;
     GetAltDataEntry *cursor = (GetAltDataEntry *)(g_CharaPackEntries + i);

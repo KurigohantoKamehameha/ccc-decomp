@@ -12,7 +12,7 @@ void *CollisionGroup_Add(int a, char *list, int c, void *mat);
 void CollisionGroup_Clear(CollisionGroup *group);
 void CollisionGroup_Init(CollisionGroup *group);
 int CollisionGroup_RayCast(CollisionGroup *collisionGroup, Vec3WA *a, Vec3WA *b, int m, Vec4A *out, Vec3WA *on, int id);
-int CollisionGroup_SphereCast(CollisionGroup *collisionGroup, Vec3WA *a, int m, int, Vec4A *out, Vec3WA *on, Vec3WA *id, float rad);
+int CollisionGroup_SphereCast(CollisionGroup *collisionGroup, Vec3WA *a, float rad, int m, int, Vec4A *out, Vec3WA *on, Vec3WA *id);
 #ifdef __cplusplus
 }
 #endif
