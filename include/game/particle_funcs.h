@@ -7,6 +7,7 @@ typedef struct Mat44A Mat44A;
 typedef struct Model Model;
 typedef struct Particle Particle;
 typedef struct ParticleMtx4 ParticleMtx4;
+typedef struct ParticleNode ParticleNode;
 typedef struct ParticleSpawn ParticleSpawn;
 typedef struct ParticleView ParticleView;
 typedef struct Vec3 Vec3;
@@ -19,12 +20,12 @@ void Particle_BuildFlare(void *o, Emitter *emitter);
 float Particle_BuildMatrix(Particle *o, Mat44A *out, int arg2);
 void Particle_BuildMatrixTrap(void);
 void Particle_BuildQuad(Particle *s, Emitter *emitter, unsigned int idx);
-unsigned char Particle_CheckVisible(Particle *particle, Emitter *s, int z);
-int Particle_CheckVisibleBillboard(Particle *a0, Emitter *a1, ParticleMtx4 *a2, float *a3);
-int Particle_CheckVisibleModel(Particle *o, Emitter *e, Mat4 *m);
-int Particle_CheckVisibleScreen(Particle *a, Emitter *b, ParticleView *o);
+unsigned char Particle_CheckVisible(Particle *particle, Emitter *emitter, float *outDepth);
+unsigned char Particle_CheckVisibleBillboard(Particle *a0, Emitter *a1, ParticleMtx4 *a2, float *a3);
+unsigned char Particle_CheckVisibleModel(Particle *o, Emitter *e, Mat4 *m);
+unsigned char Particle_CheckVisibleScreen(Particle *a, Emitter *b, ParticleView *o);
 void Particle_CheckVisibleStub(Particle *particle, unsigned char *arg1, float arg2, float arg3, float arg4);
-int Particle_CheckVisibleTrail(Particle *a, Emitter *e, ParticleView *o, float *out);
+unsigned char Particle_CheckVisibleTrail(Particle *particle, Emitter *emitter, ParticleNode *matrix, float *outDepth);
 void Particle_Clear(Particle *particle);
 void Particle_Draw(Particle *o, Emitter *x, int a);
 void Particle_DrawBlur(Particle *a, Emitter *b, int arg2);
@@ -39,7 +40,7 @@ void Particle_DrawScreen(void *o, Emitter *x, int a);
 void Particle_DrawShape(Particle *particle, int mode, int b, void *s);
 void Particle_DrawTrail(Particle *s, Emitter *c, void *dst);
 void Particle_GetAttachPos(Particle *o, Vec3 *out, Emitter *emitter, int unused, Model *m);
-int Particle_GetDepth(int a, Emitter *emitter, int *oArg, float *depth);
+unsigned char Particle_GetDepth(int a, Emitter *emitter, int *oArg, float *depth);
 void Particle_GetForceLocal(Particle *o, Vec3 *out, float s);
 void Particle_GetForceRotated(Particle *o, Vec3 *out, float s);
 void Particle_GetForceWorld(int p0, Vec3 *p1, float arg2);
@@ -58,7 +59,7 @@ void Particle_UpdateMove(void *o, Emitter *p);
 void Particle_UpdateRotation(Particle *o, int mode, int arg2);
 void Particle_UpdateSpin(Particle *rotation, Emitter *emitter);
 #ifdef __cplusplus
-bool Particle_Setup(ParticleView *particle, ParticleSpawn *particleSpawn);
+bool Particle_Setup(Particle *particle, ParticleSpawn *particleSpawn);
 }
 #endif
 

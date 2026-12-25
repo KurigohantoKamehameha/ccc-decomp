@@ -41,17 +41,37 @@ typedef struct Emitter {
     float lastSpawnTime;
     union {
         struct {
-            signed char flags;
-            signed char flags2;
+            union {
+                signed char flags;
+                struct {
+                    unsigned char firstUpdate : 1;
+                    unsigned char endless : 1;
+                    unsigned char flag2 : 1;
+                    unsigned char flag3 : 1;
+                    unsigned char onScreen : 1;
+                    unsigned char flag5 : 1;
+                    unsigned char fadesIn : 1;
+                    unsigned char fadesOut : 1;
+                };
+            };
+            union {
+                signed char flags2;
+                struct {
+                    unsigned char scripted : 1;
+                    unsigned char hidesParent : 2;
+                    unsigned char blendMode : 2;
+                    unsigned char : 3;
+                };
+            };
         };
         short flags16;
     };
-    short particleLife;
+    unsigned short particleLife;
     short id;
     short parentEmitter;
     unsigned char index;
     signed char priority;
-    signed char timeScaleRandom;
+    unsigned char timeScaleRandom;
     char padDF[0x1];
     ParticleList particles;
     void *quads;

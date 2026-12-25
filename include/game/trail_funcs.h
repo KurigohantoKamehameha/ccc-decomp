@@ -14,7 +14,7 @@ int Trail_BuildTexVertices(Trail *s, TrailView *out, Rgba *col, int arg3);
 int Trail_BuildVertices(Trail *t, TrailView *v, Rgba *rgba, int arg3);
 int Trail_CountActive(Trail *v);
 void Trail_Delete(Trail *p0);
-void Trail_Draw(void *o, float x, float y, unsigned char a, int b, unsigned char c, void *d);
+void Trail_Draw(void *trail, unsigned char count, int matrix, int type, void *color, float width, float maxLen);
 void Trail_DrawStrip(Trail *o, unsigned char type, unsigned char n, unsigned char *c);
 void Trail_DropOldest(Trail *s, float arg1);
 int Trail_IsDone(Trail *p0);

@@ -60,7 +60,15 @@ typedef struct Particle {
     union {
         struct {
             signed char state;
-            signed char flags;
+            union {
+                signed char flags;
+                struct {
+                    unsigned char blendMode : 3;
+                    unsigned char visible : 1;
+                    unsigned char hidden : 1;
+                    unsigned char : 3;
+                };
+            };
         };
         short stateFlags;
     };

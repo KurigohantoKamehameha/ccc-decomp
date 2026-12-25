@@ -33,6 +33,7 @@ void srand(unsigned int seed);
 int strcasecmp(const char *, const char *);
 char *strcat(char *dst, const char *src);
 char *strchr(const char *s, int c);
+float sqrtf(float);
 int strcmp(const char *a, const char *b);
 char *strcpy(char *dst, const char *src);
 unsigned int strlen(const char *s);

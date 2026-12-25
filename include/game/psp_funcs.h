@@ -49,7 +49,7 @@ void sceGuDisable(int);
 void sceGuDispBuffer(int, int, void *, int);
 void sceGuDisplay(int);
 void sceGuDrawArray(int prim, void *vtype, int count, const void *idx, const void *verts);
-void sceGuDrawArrayN(int, int, int, int, const void *, const void *);
+void sceGuDrawArrayN(int, void *, int, int, const void *, const void *);
 void sceGuDrawBuffer(int, void *, int);
 void sceGuDrawBufferList(void *, int *, int);
 void sceGuDrawSprite(int, int, int, int, int, int, int);

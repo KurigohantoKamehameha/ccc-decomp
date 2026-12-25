@@ -374,7 +374,7 @@ void EffectModel_Draw(EffectModel *effectModel)
     }
 }
 
-void EffectModel_SetSpeed(EffectModel *effectModel, float speed, int unused)
+void EffectModel_SetSpeed(EffectModel *effectModel, int unused, float speed)
 {
     if (effectModel == 0) {
         return;

@@ -75,7 +75,7 @@ int ParticlePool_New(int spawn)
     Particle *particle = ParticlePool_Take(holder.v);
     int spawnPtr = holder.v;
     if (particle) {
-        if (Particle_Setup((ParticleView *)particle, (ParticleSpawn *)spawnPtr))
+        if (Particle_Setup(particle, (ParticleSpawn *)spawnPtr))
             return particle->node;
         ParticlePool_FreeParticle(particle);
     }

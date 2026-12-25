@@ -1,5 +1,4 @@
 #include "game/emitter.h"
-#include "game/effect_work.h"
 #include "game/bone_funcs.h"
 #include "game/bone_ref_funcs.h"
 #include "game/color_keys_funcs.h"
@@ -14,7 +13,9 @@
 #include "game/effect_render_globals.h"
 #include "game/effect_screen_funcs.h"
 #include "game/effect_time_funcs.h"
+#include "game/effect_work.h"
 #include "game/emitter_dir_anim_funcs.h"
+#include "game/emitter_entry.h"
 #include "game/emitter_funcs.h"
 #include "game/emitter_pool_funcs.h"
 #include "game/emitter_pos_anim_funcs.h"
@@ -22,6 +23,7 @@
 #include "game/emitter_shape_anim_funcs.h"
 #include "game/force_anim_globals.h"
 #include "game/key_anim_funcs.h"
+#include "game/libc_funcs.h"
 #include "game/mat4_funcs.h"
 #include "game/math_funcs.h"
 #include "game/model_funcs.h"
@@ -35,6 +37,8 @@
 #include "game/random_funcs.h"
 #include "game/rotation_keys_funcs.h"
 #include "game/shape_keys_funcs.h"
+#include "game/texture_keys_funcs.h"
+#include "game/uv_keys_funcs.h"
 #include "game/vec.h"
 #include "game/vfpu_funcs.h"
 
@@ -751,6 +755,120 @@ void Emitter_SpawnFromParent(Emitter *emitter)
     }
 }
 
+typedef struct EmitterData {
+    unsigned short particleLife, timeScaleRandom;
+    float gravity;
+    unsigned short kind, positionOffset, shapeOffset, directionOffset, rateOffset, textureOffset, scaleOffset,
+        speedOffset, colorOffset, rotationOffset, forceOffset, offsetOffset;
+} EmitterData;
+
+static __inline char *OffsetOrNull(char *b, int o)
+{
+    char *r = 0;
+    if (o)
+        r = b + o;
+    return r;
+}
+
+static __inline unsigned char IsAttachedToScreen(Emitter *emitter)
+{
+    return PositionKeys_GetAttachKind((char *)emitter->positionKeys) >= 0xBu &&
+           PositionKeys_GetAttachKind((char *)emitter->positionKeys) < 0x10u;
+}
+
+int Emitter_Setup(Emitter *emitter, char *base, EmitterEntry *entry, short parentEmitter, unsigned char index, int flag)
+{
+    EmitterData *data;
+    char *p;
+    int ret = 1;
+    if (entry->dataOffset) {
+        data = (EmitterData *)(base + entry->dataOffset);
+        if (data->kind != 3 || ((Effect *)EffectContext_GetEffect())->lights) {
+            emitter->startTime = entry->startTime;
+            emitter->endTime = entry->endTime;
+            emitter->lastSpawnTime = 0.0f;
+            emitter->parentEmitter = parentEmitter;
+            ret = 1;
+            emitter->priority = entry->priority;
+            if (entry->fC > 0)
+                emitter->fC0 = sqrtf(entry->fC * 0.01f);
+            else
+                emitter->fC0 = entry->fC;
+            emitter->index = index;
+            emitter->particleLife = data->particleLife;
+            emitter->timeScaleRandom = data->timeScaleRandom;
+            emitter->gravity = data->gravity * 0.01f;
+            emitter->kind = data->kind;
+            p = data->positionOffset ? base + data->positionOffset : 0;
+            emitter->positionKeys = (int)p;
+            p = data->shapeOffset ? base + data->shapeOffset : 0;
+            emitter->shapeKeys = (int)p;
+            p = data->directionOffset ? base + data->directionOffset : 0;
+            emitter->directionKeys = (int)p;
+            p = data->rateOffset ? base + data->rateOffset : 0;
+            emitter->rateKeys = (int)p;
+            p = data->textureOffset ? base + data->textureOffset : 0;
+            emitter->textureKeys = p;
+            p = data->scaleOffset ? base + data->scaleOffset : 0;
+            emitter->scaleKeys = p;
+            p = data->speedOffset ? base + data->speedOffset : 0;
+            emitter->speedKeys = p;
+            p = data->colorOffset ? base + data->colorOffset : 0;
+            emitter->colorKeys = p;
+            p = data->forceOffset ? base + data->forceOffset : 0;
+            emitter->forceKeys = p;
+            if (emitter->kind != 1) {
+                emitter->rotationKeys = OffsetOrNull(base, data->rotationOffset);
+                emitter->offsetKeys = OffsetOrNull(base, data->offsetOffset);
+                if (emitter->textureKeys) {
+                    p = 0;
+                    if (TextureKeys_GetUvOffset((char *)emitter->textureKeys))
+                        p = base + TextureKeys_GetUvOffset((char *)emitter->textureKeys);
+                    emitter->uvKeys = p;
+                    p = 0;
+                    if (TextureKeys_GetUvOffset2((char *)emitter->textureKeys))
+                        p = base + TextureKeys_GetUvOffset2((char *)emitter->textureKeys);
+                    emitter->uvKeys2 = p;
+                    emitter->textureWrap = emitter->uvKeys ? UvKeys_GetWrap((char *)emitter->uvKeys) : 1;
+                    emitter->textureWrap2 = emitter->uvKeys2 ? UvKeys_GetWrap((char *)emitter->uvKeys2) : 1;
+                } else {
+                    emitter->textureWrap = ret;
+                    emitter->textureWrap2 = ret;
+                }
+            }
+            emitter->rotationOrder = ShapeKeys_GetRotationOrder((char *)emitter->shapeKeys);
+            EmitterPosAnim_Init(&emitter->position, emitter->positionKeys);
+            EmitterShapeAnim_Init(&emitter->shape, emitter->shapeKeys);
+            EmitterDirAnim_Init(&emitter->direction, emitter->directionKeys);
+            EmitterRateAnim_Init(&emitter->rate, emitter->rateKeys);
+            emitter->depthFade = (Vec4 *)(entry->depthFadeOffset ? base + entry->depthFadeOffset : 0);
+            if (emitter->depthFade && emitter->kind != 6) {
+                emitter->fadeInStart = emitter->depthFade->x;
+                emitter->fadeInRate = emitter->depthFade->y;
+                emitter->fadeOutEnd = emitter->depthFade->z;
+                emitter->fadeOutRate = emitter->depthFade->w;
+            } else {
+                emitter->fadeInRate = -1.0f;
+                emitter->fadeOutRate = -1.0f;
+            }
+            emitter->flags16 = 0;
+            emitter->firstUpdate = 1;
+            emitter->endless = (unsigned char)(entry->endTime == 0);
+            emitter->onScreen = IsAttachedToScreen(emitter);
+            emitter->flag5 = (unsigned char)entry->f9;
+            emitter->fadesIn = (unsigned char)(emitter->fadeInRate <= 0.0f ? 0 : 1);
+            emitter->fadesOut = (unsigned char)(emitter->fadeOutRate <= 0.0f ? 0 : 1);
+            emitter->scripted = flag;
+            emitter->hidesParent = (unsigned char)entry->hidesParent;
+            emitter->blendMode = (unsigned char)entry->fD;
+            if (emitter->onScreen)
+                emitter->gravity = -emitter->gravity;
+            return ret;
+        }
+    }
+    return 0;
+}
+
 void Emitter_DrawBatch(Emitter *emitter, void *pack)
 {
     Mat4 m;
@@ -770,12 +888,12 @@ void Emitter_DrawBatch(Emitter *emitter, void *pack)
         verts = sceGuGetMemory(size);
         sceVfpuMemcpy((unsigned int *)verts, (const unsigned int *)emitter->quads, size);
         sceGuEnable(9);
-        sceGuDrawArrayN(4, 0x19F, 4, quadCount, 0, verts);
+        sceGuDrawArrayN(4, (void *)0x19F, 4, quadCount, 0, verts);
         sceGuDisable(9);
     } else {
         verts = sceGuGetMemory(size);
         sceVfpuMemcpy((unsigned int *)verts, (const unsigned int *)emitter->quads, size);
-        sceGuDrawArrayN(4, 0x19F, 4, quadCount, 0, verts);
+        sceGuDrawArrayN(4, (void *)0x19F, 4, quadCount, 0, verts);
     }
     for (particle = ParticleList_First((ParticleList *)((int *)&emitter->particles)); particle;
         particle = ParticleList_Next((ParticleList *)((int *)&emitter->particles)))

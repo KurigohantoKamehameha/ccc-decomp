@@ -209,7 +209,7 @@ void ScreenBreak_Start(int kind)
         Put(&vertex[15], 480, 272, 256, 128, 0);
         sceGuEnable(9);
         sceGuColor(-1);
-        sceGuDrawArrayN(6, 0x800102, 2, 8, 0, vertex);
+        sceGuDrawArrayN(6, (void *)0x800102, 2, 8, 0, vertex);
         sceGuDrawBufferList((void *)1, (int *)(g_FrameIndex & 1 ? 0x44000 : 0), 0x200);
         sceGuScissor(0, 0, 480, 272);
         snap->data = g_EffectWorkBuffer.buffer;
@@ -364,7 +364,7 @@ void ScreenBreak_DrawQuads(int arg0)
     sceGuScissor(0, 0, 0x1E0, 0x110);
     sceGuEnable(9);
     sceKernelDcacheWritebackRange(g_ScreenBreak.work->quads, 0x2F40);
-    sceGuDrawArrayN(4, 0x19F, 4, 0x7E, 0, g_ScreenBreak.work->quads);
+    sceGuDrawArrayN(4, (void *)0x19F, 4, 0x7E, 0, g_ScreenBreak.work->quads);
     sceGuDisable(9);
     sceGuSetStatus(0x15, 1);
     sceGuBlendFunc(0, 6, 0xA, 0, -1);
@@ -402,7 +402,7 @@ void ScreenBreak_DrawQuads(int arg0)
             vertIndex++;
             count++;
         }
-        sceGuDrawArrayN(2, 0x19C, 5, count, 0, vertex);
+        sceGuDrawArrayN(2, (void *)0x19C, 5, count, 0, vertex);
     }
     EffectCamera_GetProjection((Mat4 *)&m3);
     sceGuSetMatrix(0, &m3);
@@ -614,7 +614,7 @@ void ScreenBreak_DrawShards(int arg0)
     sceGuScissor(0, 0, 0x1E0, 0x110);
     sceGuEnable(9);
     sceKernelDcacheWritebackRange(g_ScreenBreak.work->shards, 0x4EC0);
-    sceGuDrawArrayN(5, 0x19F, 8, 0x69, 0, g_ScreenBreak.work->shards);
+    sceGuDrawArrayN(5, (void *)0x19F, 8, 0x69, 0, g_ScreenBreak.work->shards);
     sceGuDisable(9);
     sceGuSetStatus(0x15, 1);
     sceGuBlendFunc(0, 6, 0xA, 0, -1);
@@ -661,7 +661,7 @@ void ScreenBreak_DrawShards(int arg0)
             vertIndex++;
             count++;
         }
-        sceGuDrawArrayN(2, 0x19C, 7, count, 0, vertex);
+        sceGuDrawArrayN(2, (void *)0x19C, 7, count, 0, vertex);
     }
     EffectCamera_GetProjection((Mat4 *)&m3);
     sceGuSetMatrix(0, &m3);

@@ -130,9 +130,9 @@ void Trail_DropOldest(Trail *trail, float arg1)
     }
 }
 
-void Trail_Draw(
-    void *trail, float width, float maxLen, unsigned char count, int matrix, unsigned char type, void *color)
+void Trail_Draw(void *trail, unsigned char count, int matrix, int typeArg, void *color, float width, float maxLen)
 {
+    unsigned char type = typeArg;
     Trail_AddPoint((Trail *)trail, (float *)matrix, width, maxLen);
     Trail_DrawStrip((Trail *)trail, type, count, (unsigned char *)color);
 }
