@@ -4124,6 +4124,7 @@ src/libc/Crt_Write.c	0896DCF4	GCC 3.3.3 PSP build (tools/gcc33)	-O3 -G0 -mabi=ea
 src/libc/EhStack_PushArrayAlloc.cpp	0898824C	SNC 1.2.7503.0	-O2 -Xc=cp
 src/libc/__0FKerror_text6Nan_error_code.c	08987F8C	SNC 1.2.7503.0	-O2 -g
 src/libc/__0FKfree_arrayPvUiPFPvi_vPFPv_viTC.c	08988290	SNC 1.2.7503.0	-O2 -g
+src/libc/__0FRarray_new_generalPviUiTBPFPv_vPFPvi_vPFUi_PvTFNDCTD.c	089882EC	SNC 1.2.7503.0	-O2 -g
 src/libc/__0FUarray_delete_generalPviUiPFPvi_vTCPFPv_vTCTD.c	089885D8	SNC 1.2.7503.0	-O2 -g
 src/libc/__abort_execution.c	08988094	SNC 1.2.7503.0	-O2 -g
 src/libc/__already_marked_for_destruction.c	08987F1C	SNC 1.2.7503.0	-O2
