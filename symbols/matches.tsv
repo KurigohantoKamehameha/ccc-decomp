@@ -2194,10 +2194,10 @@ src/effect/Effect.cpp	08954C50	SNC 1.2.7503.0	-O2 CPP
 src/effect/Effect.cpp	08954C9C	SNC 1.2.7503.0	-O2 CPP
 src/effect/EffectBone.cpp	0883BB84	SNC 1.2.7503.0	-O2 CPP
 src/effect/EffectBone.cpp	0883BD54	SNC 1.2.7503.0	-O2 CPP
+src/effect/EffectBone.cpp	0883BEE4	SNC 1.2.7503.0	-O2 CPP
 src/effect/EffectBone.cpp	0883C25C	SNC 1.2.7503.0	-O2 CPP
 src/effect/EffectBone.cpp	0883C448	SNC 1.2.7503.0	-O2 CPP
 src/effect/EffectBone.cpp	0883C514	SNC 1.2.7503.0	-O2 CPP
-src/effect/EffectBone_MoveParticles.cpp	0883BEE4	SNC 1.2.7503.0	-O2 CPP
 src/effect/EffectCamera.cpp	08940710	SNC 1.2.7503.0	-O2 CPP
 src/effect/EffectCamera.cpp	089407B4	SNC 1.2.7503.0	-O2 CPP
 src/effect/EffectCamera.cpp	08940888	SNC 1.2.7503.0	-O2 CPP
@@ -2236,6 +2236,8 @@ src/effect/EffectHeap.cpp	089479AC	SNC 1.2.7503.0	-O2 CPP
 src/effect/EffectHeap.cpp	08947A50	SNC 1.2.7503.0	-O2 CPP
 src/effect/EffectList.cpp	08955700	SNC 1.2.7503.0	-O2 CPP
 src/effect/EffectList.cpp	0895576C	SNC 1.2.7503.0	-O2 CPP
+src/effect/EffectList.cpp	089557F0	SNC 1.2.7503.0	-O2 CPP
+src/effect/EffectList.cpp	0895592C	SNC 1.2.7503.0	-O2 CPP
 src/effect/EffectList.cpp	089559C0	SNC 1.2.7503.0	-O2 CPP
 src/effect/EffectList.cpp	089559D8	SNC 1.2.7503.0	-O2 CPP
 src/effect/EffectList.cpp	08955A8C	SNC 1.2.7503.0	-O2 CPP
@@ -2243,8 +2245,6 @@ src/effect/EffectList.cpp	08955B48	SNC 1.2.7503.0	-O2 CPP
 src/effect/EffectList.cpp	08955C10	SNC 1.2.7503.0	-O2 CPP
 src/effect/EffectList.cpp	08955CDC	SNC 1.2.7503.0	-O2 CPP
 src/effect/EffectList.cpp	089560AC	SNC 1.2.7503.0	-O2 CPP
-src/effect/EffectList_Delete.cpp	0895592C	SNC 1.2.7503.0	-O2 CPP
-src/effect/EffectList_New.c	089557F0	SNC 1.2.7503.0	-O2
 src/effect/EffectLists.cpp	08955D60	SNC 1.2.7503.0	-O2 CPP
 src/effect/EffectLists.cpp	08955D9C	SNC 1.2.7503.0	-O2 CPP
 src/effect/EffectLists.cpp	08955DE0	SNC 1.2.7503.0	-O2 CPP
@@ -2286,12 +2286,12 @@ src/effect/EffectPack.cpp	08953338	SNC 1.2.7503.0	-O2 CPP
 src/effect/EffectPack.cpp	08953420	SNC 1.2.7503.0	-O2 CPP
 src/effect/EffectPack.cpp	0895354C	SNC 1.2.7503.0	-O2 CPP
 src/effect/EffectPack.cpp	08953594	SNC 1.2.7503.0	-O2 CPP
+src/effect/EffectPack.cpp	08953610	SNC 1.2.7503.0	-O2 CPP
 src/effect/EffectPackPool.cpp	08953A60	SNC 1.2.7503.0	-O2 CPP
 src/effect/EffectPackPool.cpp	08953B00	SNC 1.2.7503.0	-O2 CPP
 src/effect/EffectPackPool.cpp	08953B6C	SNC 1.2.7503.0	-O2 CPP
 src/effect/EffectPackPool.cpp	08953C60	SNC 1.2.7503.0	-O2 CPP
 src/effect/EffectPackPool.cpp	08953E94	SNC 1.2.7503.0	-O2 CPP
-src/effect/EffectPack_Load.cpp	08953610	SNC 1.2.7503.0	-O2 CPP
 src/effect/EffectRender.cpp	08940E94	SNC 1.2.7503.0	-O2 CPP
 src/effect/EffectRender.cpp	08948600	SNC 1.2.7503.0	-O2 CPP
 src/effect/EffectRender.cpp	089486A0	SNC 1.2.7503.0	-O2 CPP
@@ -2377,6 +2377,7 @@ src/effect/EffectTime.cpp	089441B8	SNC 1.2.7503.0	-O2 CPP
 src/effect/EffectTime.cpp	089441C4	SNC 1.2.7503.0	-O2 CPP
 src/effect/EffectTime.cpp	089441D0	SNC 1.2.7503.0	-O2 CPP
 src/effect/EffectTime.cpp	089441DC	SNC 1.2.7503.0	-O2 CPP
+src/effect/EffectTrack.cpp	08954D24	SNC 1.2.7503.0	-O2 CPP
 src/effect/EffectTrack.cpp	08954E58	SNC 1.2.7503.0	-O2 CPP
 src/effect/EffectTrack.cpp	08954F38	SNC 1.2.7503.0	-O2 CPP
 src/effect/EffectTrack.cpp	08955020	SNC 1.2.7503.0	-O2 CPP
@@ -2391,7 +2392,6 @@ src/effect/EffectTrackPool.cpp	08955624	SNC 1.2.7503.0	-O2 CPP
 src/effect/EffectTrackPool.cpp	08955640	SNC 1.2.7503.0	-O2 CPP
 src/effect/EffectTrackPool.cpp	0895569C	SNC 1.2.7503.0	-O2 CPP
 src/effect/EffectTrackPool.cpp	089556BC	SNC 1.2.7503.0	-O2 CPP
-src/effect/EffectTrack_CreateEmitters.cpp	08954D24	SNC 1.2.7503.0	-O2 CPP
 src/effect/Elem.cpp	08941624	SNC 1.2.7503.0	-O2 CPP
 src/effect/Elem.cpp	08943750	SNC 1.2.7503.0	-O2 CPP
 src/effect/Emitter.cpp	08941040	SNC 1.2.7503.0	-O2 CPP
@@ -3340,11 +3340,11 @@ src/gfx/ColorAnim.cpp	088FAB18	SNC 1.2.7503.0	-O2 CPP
 src/gfx/ColorAnim.cpp	088FAB60	SNC 1.2.7503.0	-O2 CPP
 src/gfx/ColorAnim.cpp	088FABA8	SNC 1.2.7503.0	-O2 CPP
 src/gfx/ColorAnim.cpp	088FABD4	SNC 1.2.7503.0	-O2 CPP
+src/gfx/ColorAnim.cpp	088FACA0	SNC 1.2.7503.0	-O2 CPP
 src/gfx/ColorAnim.cpp	088FAFBC	SNC 1.2.7503.0	-O2 CPP
 src/gfx/ColorAnim.cpp	08945908	SNC 1.2.7503.0	-O2 CPP
 src/gfx/ColorAnim.cpp	08945BCC	SNC 1.2.7503.0	-O2 CPP
 src/gfx/ColorAnim.cpp	08945E10	SNC 1.2.7503.0	-O2 CPP
-src/gfx/ColorAnim_WriteColor.cpp	088FACA0	SNC 1.2.7503.0	-O2 CPP
 src/gfx/ColorKeys.cpp	08956180	SNC 1.2.7503.0	-O2 CPP
 src/gfx/ColorKeys.cpp	08956188	SNC 1.2.7503.0	-O2 CPP
 src/gfx/ColorKeys.cpp	08956190	SNC 1.2.7503.0	-O2 CPP
@@ -3439,6 +3439,7 @@ src/gfx/Gfx.cpp	088E2CA4	SNC 1.2.7503.0	-O3 CPP
 src/gfx/Gfx.cpp	088E2CB0	SNC 1.2.7503.0	-O3 CPP
 src/gfx/Gfx.cpp	088E2CD4	SNC 1.2.7503.0	-O3 CPP
 src/gfx/Gfx.cpp	088E2D00	SNC 1.2.7503.0	-O3 CPP
+src/gfx/Gfx.cpp	088E2F70	SNC 1.2.7503.0	-O3 CPP
 src/gfx/Gfx.cpp	088E3078	SNC 1.2.7503.0	-O3 CPP
 src/gfx/Gfx.cpp	088E30DC	SNC 1.2.7503.0	-O3 CPP
 src/gfx/Gfx.cpp	088E3150	SNC 1.2.7503.0	-O3 CPP
@@ -3498,7 +3499,6 @@ src/gfx/GfxCmd.cpp	088EECEC	SNC 1.2.7503.0	-O2 CPP
 src/gfx/GfxCmd.cpp	088EECF4	SNC 1.2.7503.0	-O2 CPP
 src/gfx/GfxCmd.cpp	088EF0C0	SNC 1.2.7503.0	-O2 CPP
 src/gfx/GfxCmd.cpp	088EF394	SNC 1.2.7503.0	-O2 CPP
-src/gfx/Gfx_ResetState.cpp	088E2F70	SNC 1.2.7503.0	-O2 CPP
 src/gfx/LensFlare.cpp	0894DC30	SNC 1.2.7503.0	-O2 CPP
 src/gfx/LensFlare.cpp	0894DD28	SNC 1.2.7503.0	-O2 CPP
 src/gfx/LensFlare.cpp	0894DEF0	SNC 1.2.7503.0	-O2 CPP
@@ -3641,6 +3641,7 @@ src/gfx/Shadow.cpp	088F9F74	SNC 1.2.7503.0	-O2 CPP
 src/gfx/Shadow.cpp	088FA5F8	SNC 1.2.7503.0	-O2 CPP
 src/gfx/Shadow_BuildCopyList.cpp	088F9D5C	SNC 1.2.7503.0	-O2 CPP
 src/gfx/Surface.cpp	088B9400	SNC 1.2.7503.0	-O2 CPP
+src/gfx/Surface.cpp	088B947C	SNC 1.2.7503.0	-O2 CPP
 src/gfx/Surface.cpp	088B94F8	SNC 1.2.7503.0	-O2 CPP
 src/gfx/Surface.cpp	088B952C	SNC 1.2.7503.0	-O2 CPP
 src/gfx/Surface.cpp	088B95F0	SNC 1.2.7503.0	-O2 CPP
@@ -3648,12 +3649,12 @@ src/gfx/Surface.cpp	088B9600	SNC 1.2.7503.0	-O2 CPP
 src/gfx/Surface.cpp	088B9640	SNC 1.2.7503.0	-O2 CPP
 src/gfx/Surface.cpp	088B9680	SNC 1.2.7503.0	-O2 CPP
 src/gfx/Surface.cpp	088B97E8	SNC 1.2.7503.0	-O2 CPP
-src/gfx/Surface_CtorWithImage.c	088B947C	SNC 1.2.7503.0	-O2
 src/gfx/TexBank.cpp	088F0388	SNC 1.2.7503.0	-O2 CPP
 src/gfx/TexBank.cpp	088F03DC	SNC 1.2.7503.0	-O2 CPP
 src/gfx/TexBank.cpp	088F0454	SNC 1.2.7503.0	-O2 CPP
 src/gfx/TexBank.cpp	088F04B8	SNC 1.2.7503.0	-O2 CPP
 src/gfx/TexBank.cpp	088F05A0	SNC 1.2.7503.0	-O2 CPP
+src/gfx/TexBank.cpp	088F0664	SNC 1.2.7503.0	-O2 CPP
 src/gfx/TexBank.cpp	088F06EC	SNC 1.2.7503.0	-O2 CPP
 src/gfx/TexBank.cpp	088F072C	SNC 1.2.7503.0	-O2 CPP
 src/gfx/TexBank.cpp	088F07F0	SNC 1.2.7503.0	-O2 CPP
@@ -3663,7 +3664,6 @@ src/gfx/TexBank.cpp	088F0A54	SNC 1.2.7503.0	-O2 CPP
 src/gfx/TexBank.cpp	088F19A4	SNC 1.2.7503.0	-O2 CPP
 src/gfx/TexBankEntry.cpp	088F03BC	SNC 1.2.7503.0	-O2 CPP
 src/gfx/TexBankEntry.cpp	089A4F5C	SNC 1.2.7503.0	-O2 CPP
-src/gfx/TexBank_Destroy.c	088F0664	SNC 1.2.7503.0	-O2
 src/gfx/TexPack.cpp	088F1120	SNC 1.2.7503.0	-O2 CPP
 src/gfx/TexPack.cpp	088FB048	SNC 1.2.7503.0	-O2 CPP
 src/gfx/TexRef.cpp	088F0594	SNC 1.2.7503.0	-O2 CPP

@@ -1,8 +1,8 @@
 #include "game/color.h"
 #include "game/trail.h"
+#include "game/trail_funcs.h"
 #include "game/vfpu_funcs.h"
 
-extern "C" {
 struct TrailView {
     Vec3 pos;
     float u;
@@ -41,5 +41,4 @@ int Trail_BuildTexVertices(Trail *trail, TrailView *out, Rgba *color, int arg3)
         }
     }
     return total;
-}
 }

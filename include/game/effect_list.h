@@ -4,7 +4,7 @@
 #include "game/vec.h"
 
 typedef struct EffectList {
-    void *effects;
+    struct Effect *effects;
     int count;
     int used;
 } EffectList;

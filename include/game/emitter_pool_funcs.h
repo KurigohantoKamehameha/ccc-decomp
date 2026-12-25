@@ -15,7 +15,7 @@ int EmitterPool_Get(int arg0);
 int EmitterPool_GetParent(short param_1);
 int EmitterPool_Init(int a, int b);
 char *EmitterPool_InitList(char *base, int n);
-int EmitterPool_New(int a, EmitterEntry *emitterEntry, short c, unsigned char d, int e);
+int EmitterPool_New(int base, EmitterEntry *emitterEntry, short parentEmitter, unsigned char index, int flag);
 #ifdef __cplusplus
 }
 #endif

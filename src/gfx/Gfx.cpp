@@ -36,6 +36,7 @@ extern float g_PerspectiveHeight;
 extern float g_ScreenAspect;
 extern int D_08A29810[1];
 void *func_089966EC(int, int);
+extern const int D_089BE070[];
 }
 
 void Gfx_PushScissorRect(int layer, int priority, float dx, float dy, float height, float width)
@@ -848,4 +849,28 @@ void Gfx_DrawDisc(
         theta = stepDeg + theta;
     }
     sceGuDrawArray(5, (void *)0x19F, segments + 2, 0, vertex);
+}
+
+void Gfx_ResetState(void)
+{
+    sceGuEnable(4);
+    sceGuScissor(0, 0, 480, 272);
+    sceGuSetStatus(2, 1);
+    sceGuEnable(9);
+    sceGuShadeModel(1);
+    sceGuSetDither(D_089BE070);
+    sceGuEnable(6);
+    sceGuColorMaterial(0xB);
+    sceGuFrontFace(1);
+    sceGuEnable(5);
+    sceGuTexMode(1, 1, 0, 0);
+    sceGuTexFilter(5, 1);
+    sceGuTexFunc(0, 1);
+    sceGuTexWrap(0, 0);
+    sceGuTexMapMode(0, 0, 0);
+    sceGuBlendFunc(0, 2, 3, 0, 0);
+    sceGuSetStatus(0x15, 1);
+    sceGuAlphaFunc(6, 0, 0xFF);
+    sceGuEnable(0);
+    sceGuTexOffset(0, 0);
 }

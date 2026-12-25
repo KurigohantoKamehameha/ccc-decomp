@@ -7,6 +7,7 @@
 #include "game/tex_bank_funcs.h"
 #include "game/tex_ref.h"
 #include "game/texture.h"
+#include "game/vec.h"
 
 Surface *Surface_Ctor(Surface *surface)
 {
@@ -150,4 +151,22 @@ void Surface_Draw(Surface *surface)
 void Surface_AddAlwaysFlag1(void)
 {
     g_SurfaceFlagsAlways = (g_SurfaceFlagsAlways | 1);
+}
+
+Surface *Surface_CtorWithImage(Surface *surface, SurfacePos *pos, int id, int color, int priority, int enabled)
+{
+    surface->vtable = Surface_vtable;
+    surface->pos.x = pos->x;
+    surface->pos.y = pos->y;
+    surface->scaleX = 1.0f;
+    surface->scaleY = 1.0f;
+    surface->color = color;
+    surface->priority = priority;
+    surface->f30 = 0.0f;
+    surface->flags = 0;
+    surface->enabled = enabled;
+    surface->width = 0;
+    surface->height = 0;
+    Surface_SetResource(surface, id);
+    return surface;
 }

@@ -3,10 +3,21 @@
 #include "game/bone_model.h"
 #include "game/effect.h"
 #include "game/effect_bone_funcs.h"
+#include "game/effect_context_funcs.h"
 #include "game/effect_funcs.h"
+#include "game/effect_model_funcs.h"
+#include "game/effect_track.h"
+#include "game/effect_track_pool_funcs.h"
+#include "game/emitter.h"
+#include "game/emitter_funcs.h"
+#include "game/emitter_pool_funcs.h"
 #include "game/mat4_funcs.h"
 #include "game/model_funcs.h"
+#include "game/particle.h"
+#include "game/particle_list_funcs.h"
+#include "game/particle_pool_funcs.h"
 #include "game/types.h"
+#include "game/vec.h"
 #include "game/vfpu_funcs.h"
 
 void EffectBone_GetMatrix(Mat4 *out, BoneModel *model)
@@ -28,7 +39,7 @@ void EffectBone_GetMatrix(Mat4 *out, BoneModel *model)
     *out = matrix;
 }
 
-void EffectBone_GetTranslation(Mat4 *out, BoneModel *model)
+Mat4 EffectBone_GetTranslation(BoneModel *model)
 {
     BoneTransform transform;
     Vec4 position;
@@ -39,7 +50,7 @@ void EffectBone_GetTranslation(Mat4 *out, BoneModel *model)
     position = transform.parts.position;
     Vfpu_Mat4Identity(&transform.matrix);
     transform.parts.position = position;
-    *out = transform.matrix;
+    return transform.matrix;
 }
 
 int EffectBone_FollowActor(BoneModel *model)
@@ -98,9 +109,7 @@ int EffectBone_Place(Target *target)
     int one = 1;
     if (target && !(((Effect *)target)->fF4 & 1)) {
         Mat4 copy;
-        Mat4 result;
-        EffectBone_GetTranslation(&result, (BoneModel *)target);
-        copy = result;
+        copy = EffectBone_GetTranslation((BoneModel *)target);
         Effect_SetMatrix((Effect *)target, &copy);
 
         short state = ((Effect *)target)->flags;
@@ -109,4 +118,53 @@ int EffectBone_Place(Target *target)
         ((Effect *)target)->fF4 = flags | 1;
     }
     return one;
+}
+
+int EffectBone_MoveParticles(void *effect)
+{
+    if (effect) {
+        Mat4 translation = EffectBone_GetTranslation((BoneModel *)effect);
+        EffectContext_UpdateFrustum();
+        EffectContext_BeginUpdate((Effect *)effect);
+        for (int i = 0; i < 32; i++) {
+            EffectTrack *track = (EffectTrack *)EffectTrackPool_Get(((Effect *)effect)->trackIds[i]);
+            if (!track)
+                continue;
+            for (int j = 0; j < track->emitterCount; j++) {
+                Emitter *emitter = (Emitter *)EmitterPool_Get(track->emitterIds[j]);
+                if (!emitter)
+                    continue;
+                int movedCount = 0;
+                for (Particle *particle = ParticleList_First(&emitter->particles); particle;
+                    particle = ParticleList_Next(&emitter->particles)) {
+                    if (particle->state & 2)
+                        continue;
+                    if (particle->flags & 0x10) {
+                        particle->flags |= 0x40;
+                        *(Mat4 *)&particle->attachMatrix = translation;
+                    }
+                    if (particle->flags & 0x40) {
+                        Mat44A world;
+                        Vfpu_Mat4Copy(&world, &particle->attachMatrix);
+                        ParticleNode *matrix = (ParticleNode *)ParticlePool_GetMatrix(particle->node);
+                        if (matrix) {
+                            matrix->matrix.m[12] += world.m[3][0];
+                            matrix->matrix.m[13] += world.m[3][1];
+                            matrix->matrix.m[14] += world.m[3][2];
+                            if (particle->model) {
+                                EffectModel_SetScale((EffectModel *)particle->model, matrix->matrix.m[12],
+                                    matrix->matrix.m[13], matrix->matrix.m[14]);
+                                EffectModel_SetRotation((EffectModel *)particle->model, (Mat44A *)matrix);
+                                EffectModel_UpdateMatrix((EffectModel *)particle->model);
+                            }
+                        }
+                        movedCount++;
+                    }
+                }
+                if (movedCount)
+                    Emitter_BuildQuads(emitter);
+            }
+        }
+    }
+    return 1;
 }

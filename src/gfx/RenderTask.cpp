@@ -34,7 +34,6 @@ extern int g_NameIconReady;
 extern Surface g_NameIconSurface;
 extern int g_NameIconId;
 extern int D_08A2A37C[1];
-void Surface_CtorWithImage(Surface *, SurfacePos *, int, int, int, int);
 void __record_needed_destruction(void *);
 void Text_Draw(
     float, float, float, float, int, int, const char *, int, unsigned int, int, unsigned int, int, int, int, int);

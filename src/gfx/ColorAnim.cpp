@@ -6,10 +6,12 @@
 #include "game/file_funcs.h"
 #include "game/heap_funcs.h"
 #include "game/key_anim_funcs.h"
+#include "game/math_funcs.h"
 #include "game/particle_globals.h"
 #include "game/random_funcs.h"
 #include "game/value_anims.h"
 #include "game/vec.h"
+#include "game/vfpu_funcs.h"
 
 ColorAnim *ColorAnim_Ctor(ColorAnim *colorAnim)
 {
@@ -217,4 +219,67 @@ Rgba ColorAnim_GetColor(void *animPtr, Vec4View *scale)
     g_ColorAnimResult.b = (int)color[2];
     g_ColorAnimResult.a = (int)color[3];
     return g_ColorAnimResult;
+}
+
+void ColorAnim_WriteColor(ColorAnim *colorAnim, int id, unsigned int *dst, float time)
+{
+    float rgba[4];
+    ColorAnimKey *k0;
+    ColorAnimKey *k1;
+    float step;
+    ColorAnimTrack *track;
+    float ratio;
+    float zero = 0.0f;
+    step = ((AnimTiming *)colorAnim->data)->frameTime;
+    rgba[0] = zero;
+    rgba[1] = zero;
+    rgba[2] = zero;
+    rgba[3] = zero;
+    k0 = 0;
+    k1 = 0;
+    track = (ColorAnimTrack *)ColorAnim_FindKeys(colorAnim, id, &k0, &k1, time);
+    if (!track || !k0 || !k1) {
+        return;
+    }
+    ratio = Vfpu_Fabsf((float)k1->frame * step - time - step);
+    if (ratio != 0.0f) {
+        ratio /= step;
+    }
+    if (track->hasColor) {
+        if (k0->r != k1->r) {
+            Math_Lerp(&rgba[1], k0->r, k1->r, ratio);
+        } else {
+            rgba[1] = k0->r;
+        }
+        if (k0->g != k1->g) {
+            Math_Lerp(&rgba[2], k0->g, k1->g, ratio);
+        } else {
+            rgba[2] = k0->g;
+        }
+        if (k0->b != k1->b) {
+            Math_Lerp(&rgba[3], k0->b, k1->b, ratio);
+        } else {
+            rgba[3] = k0->b;
+        }
+    } else {
+        rgba[1] = (float)(*dst & 0xFFU) / 255.0f;
+        rgba[2] = (float)((*dst & 0xFF00U) >> 8) / 255.0f;
+        rgba[3] = (float)((*dst & 0xFF0000U) >> 16) / 255.0f;
+    }
+    if (track->hasAlpha) {
+        if (k0->a != k1->a) {
+            Math_Lerp(&rgba[0], k0->a, k1->a, ratio);
+        } else {
+            rgba[0] = k0->a;
+        }
+        rgba[0] = 1.0f - rgba[0];
+    } else {
+        rgba[0] = (float)((*dst & 0xFF000000U) >> 24) / 255.0f;
+    }
+    if (dst) {
+        *dst = (((unsigned int)(unsigned char)(int)(rgba[0] * 255.0f) & 0xFF) << 24) |
+               (((unsigned int)(unsigned char)(int)(rgba[3] * 255.0f) & 0xFF) << 16) |
+               (((unsigned int)(unsigned char)(int)(rgba[2] * 255.0f) & 0xFF) << 8) |
+               ((unsigned int)(unsigned char)(int)(rgba[1] * 255.0f) & 0xFF);
+    }
 }

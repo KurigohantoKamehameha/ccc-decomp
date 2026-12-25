@@ -66,8 +66,9 @@ inline EffectModelObj *NewTaggedModel()
     return model;
 }
 
-EffectModel *EffectModel_New(EffectModel *effectModel, void *data, int size, unsigned char tagged)
+EffectModel *EffectModel_New(EffectModel *effectModel, void *data, int size, int taggedArg)
 {
+    unsigned char tagged = taggedArg;
     if (!effectModel) {
         effectModel = (EffectModel *)EffectHeap_New(0x14);
         effectModel->model = 0;
@@ -184,8 +185,9 @@ template <class X> struct AddTexAnimR {
     AddTexAnimR(X *q) : p(q) {}
 };
 
-bool EffectModel_AddTexAnim(EffectModel *effectModel, int id, int unused, int *out, bool tagged)
+bool EffectModel_AddTexAnim(EffectModel *effectModel, int id, int unused, int *out, int taggedArg)
 {
+    unsigned char tagged = taggedArg;
     AddTexAnimR<T> ra;
     AddTexAnimR<T> rb;
     if (tagged) {

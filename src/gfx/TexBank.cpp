@@ -1,6 +1,8 @@
 #include "game/tex_bank.h"
 #include "game/edram_funcs.h"
+#include "game/file_funcs.h"
 #include "game/libc_funcs.h"
+#include "game/mem_funcs.h"
 #include "game/palette.h"
 #include "game/size_funcs.h"
 #include "game/tex_bank_funcs.h"
@@ -12,6 +14,7 @@ extern "C" {
 extern char TexRef_Ctor[];
 extern int __vec_new(int, int, int, void *);
 int TexPack_Load(...);
+extern int __vec_delete(void *, int, int, void *, int, int);
 }
 
 void TexBank_SetSlot(int id, int slot)
@@ -239,4 +242,21 @@ Texture *TexBank_CreateResource(Texture *src)
         dst = 0;
     }
     return dst;
+}
+
+void TexBank_Destroy(TexBankEntry *entry)
+{
+    TexBank_DestroyStub();
+    __vec_delete(entry->textures, -1, sizeof(TexRef), 0, 1, 0);
+    void **file = (void **)entry->file;
+    if (file) {
+        File_Free(*file);
+        Mem_Free(entry->file);
+        entry->file = 0;
+    }
+    int id = entry->id;
+    if (id != -1)
+        TexBank_SetSlot(id, -1);
+    entry->textures = 0;
+    entry->id = -1;
 }

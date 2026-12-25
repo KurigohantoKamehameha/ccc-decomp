@@ -67,7 +67,7 @@ void sceGuModelColor(int, int, int, int);
 void sceGuOffset(int, int);
 void sceGuScissor(int, int, int, int);
 void sceGuSetAllStatus(void *);
-int sceGuSetDither(void);
+void sceGuSetDither(const int *matrix);
 void sceGuSetMatrix(int, const void *);
 void sceGuSetStatus(int state, int);
 void sceGuShadeModel(int);

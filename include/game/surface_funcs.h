@@ -15,6 +15,7 @@ void Surface_NegatePriority(Surface *surface);
 void Surface_RestorePriority(Surface *surface);
 void Surface_SetResource(Surface *surface, int id);
 #ifdef __cplusplus
+Surface *Surface_CtorWithImage(Surface *surface, struct Pos2W *pos, int id, int color, int priority, int enabled);
 }
 #endif
 

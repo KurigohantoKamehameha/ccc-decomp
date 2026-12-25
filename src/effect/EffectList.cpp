@@ -61,10 +61,10 @@ int EffectList_GetCount(EffectList *effectList)
 void EffectList_Update(EffectList *effectList, float dt)
 {
     int i;
-    if (!((struct Effect *)effectList->effects))
+    if (!effectList->effects)
         return;
     for (i = 0; i < effectList->count; i++) {
-        struct Effect *effect = &((struct Effect *)effectList->effects)[i];
+        struct Effect *effect = &effectList->effects[i];
         int ok = effect ? (effect->data && effect->list && effect->pack) : 0;
         if (ok)
             Effect_Update(effect, dt);
@@ -166,4 +166,56 @@ int EffectList_Contains(void *effectList, void *effect)
 unsigned short EffectList_GetLightOffset(void *entry)
 {
     return (*(unsigned short *)((char *)entry + -2));
+}
+
+static inline int Busy(Effect *effect)
+{
+    int busy = 0;
+    if (effect)
+        busy = effect->data && effect->list && effect->pack;
+    return busy;
+}
+
+Effect *EffectList_New(EffectList *effectList, int data, int list, int pack, int flag)
+{
+    int i;
+    if (effectList->used < effectList->count) {
+        for (i = 0; i < effectList->count; i++) {
+            if (Busy(&effectList->effects[i]))
+                continue;
+            Effect_Init(&effectList->effects[i]);
+            if (Effect_Setup(&effectList->effects[i], data, list, pack, flag)) {
+                effectList->used++;
+                return &effectList->effects[i];
+            }
+        }
+    }
+    return 0;
+}
+
+template <class T> struct Ref {
+    T *target;
+
+    Ref(T *t) : target(t) {}
+};
+
+void EffectList_Delete(EffectList *effectList, Effect *effect)
+{
+    int i;
+    if (effectList == 0 || effectList->effects == 0 || effect == 0)
+        return;
+    for (i = 0; i < effectList->count; i++) {
+        if (&effectList->effects[i] == effect) {
+            Ref<EffectList> list(effectList);
+            Effect_Release(&effectList->effects[i]);
+            int zero = 0;
+            int used = list.target->used - 1;
+            EffectList *target = list.target;
+            target->used = used;
+            if (used >= 0)
+                zero = used;
+            target->used = zero;
+            return;
+        }
+    }
 }

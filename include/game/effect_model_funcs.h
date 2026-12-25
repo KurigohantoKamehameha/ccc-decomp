@@ -13,7 +13,7 @@ void EffectModel_ClearVisible(EffectModel *effectModel);
 EffectModel *EffectModel_Clone(EffectModel *src);
 void EffectModel_Delete(EffectModel *effectModel);
 void EffectModel_Draw(EffectModel *effectModel);
-EffectModel *EffectModel_New(EffectModel *effectModel, void *data, int size, unsigned char tagged);
+EffectModel *EffectModel_New(EffectModel *effectModel, void *data, int size, int tagged);
 void EffectModel_Prepare(EffectModel *effectModel);
 void EffectModel_SetAlpha(EffectModel *effectModel, float v);
 void EffectModel_SetColor(EffectModel *effectModel, int v);
@@ -26,7 +26,7 @@ void EffectModel_SetVisible(EffectModel *effectModel, unsigned char x);
 void EffectModel_StartMotion(EffectModel *effectModel, int arg1);
 void EffectModel_UpdateMatrix(EffectModel *effectModel);
 #ifdef __cplusplus
-bool EffectModel_AddTexAnim(EffectModel *effectModel, int id, int unused, int *out, bool hi);
+bool EffectModel_AddTexAnim(EffectModel *effectModel, int id, int unused, int *out, int tagged);
 }
 #endif
 
