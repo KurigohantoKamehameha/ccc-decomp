@@ -92,7 +92,7 @@ By folder, so nobody has to look up addresses. The two halves add up to 6,361 an
    It writes nothing when a function that is already in the file would no longer match. What usually keeps a function out is a header
    prototype that differs from the original in argument order, return type or signedness; correct the header and check all callers.
 6. **Split what is too long to read** into `inline` helpers with good names, where it still matches.
-   `FORCE_INLINE` (game/force_inline.h) works where SNC has stopped inlining. Done: `ScriptOp_Chara`.
+   `FORCE_INLINE` (game/force_inline.h) works where SNC has stopped inlining. Done: `ScriptOp_Chara`, `ScriptOp_FieldObj`, `ScriptOp_ActorAi`.
 7. **Name the module's own flags, modes and states** in its header.
 8. **Read it once more from top to bottom**, format, check, push, and update the Status column.
 
@@ -151,7 +151,7 @@ Run these side by side; together they take one to two minutes.
 | `RenderTask`, `RenderTask_DrawNameText`, `RenderTask_DrawScreenFrame` | Declare some draw functions with the floats first; the match depends on the parameter order |
 | `Effect_Setup`, `EffectList`, `Trail_BuildVertices`, `Particle_CheckVisibleScreen`, `EffectBone_MoveParticles` | Own views of the shared structs; bit fields and copies compile differently |
 | `BgPartList_...`, `BgAnimPartList_...` | The private type is part of the C++ name of the function |
-| `ScriptOp_ActorAi` | Has its own `Act` and `NavGrid_...` prototypes; with the shared ones the saved registers change or a result is sign-extended |
+| `ScriptOp_ActorAi` | Has its own `NavGrid_...` prototypes; with the shared ones a result is sign-extended |
 | `ScriptOp_Game`, `ScriptOp_Save` | Stay C; as C++ they do not match. `ScriptOp_Game` declares the `MyRoom_...` functions itself, whose header has `bool` |
 | `BattleUnit_ResetWeapons` | Declares four actor functions itself; with the shared prototypes a saved register disappears |
 | `StatusList_GetFlags` | The switch only matches in its odd shape |

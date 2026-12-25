@@ -156,7 +156,7 @@ docs/NOTES.md has findings from earlier sessions (sessions 30, 36, 37, 38 are th
   reload through a union alias) can shift its register for the whole function (ScriptOp_Chara).
   `inline __attribute__((always_inline))` (`FORCE_INLINE` in game/force_inline.h) ignores the budget, and the code stays
   the same as when written in place. That is how `ScriptOp_Chara` was split into helpers. Locals that share a stack slot
-  have to stay in the caller and go in as `int *&`; a helper returning `bool` for "wait" changes the code.
+  have to stay in the caller and go in as `int *&` (vectors as `Vec3WA &`: the temporaries of nested inlines come last on the stack); a helper returning `bool` for "wait" changes the code.
 - A 0/1 result masked with `andi 0xFF` before an int store is an explicit cast: `r = (unsigned char)(x == 0);`.
   For an `||` test that branches and masks on each path, assign first and cast after:
   `r = 0; if (a == 0 || a == 1) r = 1; r = (unsigned char)r;` (ScriptOp_Pad; `bool`, inline bool methods and
