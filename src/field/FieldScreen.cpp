@@ -18,10 +18,6 @@
 #include "game/script_state.h"
 #include "game/vfpu_funcs.h"
 
-extern "C" {
-char *sceGeEdramGetAddr(void);
-}
-
 void FieldScreen_ResetState(void)
 {
     memset(&g_SavedScreenFilter, 0, 0x38);
@@ -211,7 +207,7 @@ void FieldScreen_DrawWave(void)
     sceGuDisable(1);
     sceGuClear(1);
     sceGuSetStatus(0x15, 0);
-    char *vram = sceGeEdramGetAddr();
+    char *vram = (char *)sceGeEdramGetAddr();
     int back = Back();
     sceGuTexImage(0, 0x200, 0x200, 0x200, back + vram);
     {

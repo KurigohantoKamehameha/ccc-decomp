@@ -565,7 +565,7 @@ void DungeonHud_DrawOverlay(DungeonHud *dungeonHud)
         v[3].z = 0.0f;
         for (int i = 0; i < 4; i++)
             v[i].color = 0x64000000;
-        Gfx_DrawPoly(v, 0, 0, -1, 0, 12, 0.0f, 0.0f);
+        Gfx_DrawPoly(v, 0.0f, 0.0f, 0, 0, -1, 0, 12);
         Minimap_Draw((Minimap *)BgField_GetMap(), (Marks *)(((char *)dungeonHud) + 0x150), (Vec3 *)(a + 0xA20),
             g_GameState.area, 999, 0xFF, 12, 0, 240.0f, 116.0f, 4.0f);
     }

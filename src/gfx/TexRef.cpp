@@ -8,10 +8,6 @@
 #include "game/tex_ref_funcs.h"
 #include "game/texture.h"
 
-extern "C" {
-int sceGeEdramGetAddr(void);
-}
-
 TexRef *TexRef_Ctor(TexRef *texRef)
 {
     texRef->texture = 0;
@@ -118,7 +114,7 @@ void TexRef_BindImage(TexRef *texRef, int arg1)
                 texRef->texture->image->bufferWidth, texRef->texture->image->data);
         }
     } else if (texRef->flags & 2) {
-        int vram = sceGeEdramGetAddr();
+        int vram = (int)sceGeEdramGetAddr();
         int off = (((*(int *)&g_FrameIndex) % 2) ^ 1) * 0x44000;
         int texturePtr = vram + off;
         sceGuTexMode(1, 0, 0, 0);

@@ -319,7 +319,7 @@ void *Gfx_UseTexture(unsigned int id)
     return texRef;
 }
 
-int Gfx_DrawPoly(TexColorVertex *src, int blend, int flip, int texture, int layer, int priority, float dx, float dy)
+int Gfx_DrawPoly(TexColorVertex *src, float dx, float dy, int blend, int flip, int texture, int layer, int priority)
 {
     GfxPolyCmd *cmd = (GfxPolyCmd *)GfxCmd_New(0x20);
     if (cmd) {

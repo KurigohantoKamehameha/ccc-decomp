@@ -9,10 +9,6 @@
 #include "game/psp_funcs.h"
 #include "game/vec.h"
 
-extern "C" {
-char *sceGeEdramGetAddr(void);
-}
-
 void *PrimFilter_GetBuffer(void)
 {
     return g_PrimFilterBuffer;
@@ -100,7 +96,7 @@ void PrimFilter_Capture(void)
     sceGuDisable(1);
     sceGuClear(1);
     sceGuSetStatus(0x15, 0);
-    char *edram = sceGeEdramGetAddr();
+    char *edram = (char *)sceGeEdramGetAddr();
     sceGuTexImage(0, 0x200, 0x200, 0x200, Back() + (int)edram);
     TexColorVertex *vertex = (TexColorVertex *)sceGuGetMemory(0x60);
     SetPos(vertex, 256.0f, 128.0f);

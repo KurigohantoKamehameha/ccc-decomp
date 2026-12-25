@@ -106,7 +106,7 @@ void BattleHud_DrawImageRect(unsigned int color, int texture, int, int mode, int
     quad[3].v = v + height;
     for (int i = 0; i < 4; ++i)
         quad[i].color = color;
-    Gfx_DrawPoly((TexColorVertex *)quad, 0, mode, texture, 0, priority, 0.0f, 0.0f);
+    Gfx_DrawPoly((TexColorVertex *)quad, 0.0f, 0.0f, 0, mode, texture, 0, priority);
 }
 
 void BattleHud_DrawNumber4(int value, int origin, int y, LayoutColor input, int priority, int base, int spacing)

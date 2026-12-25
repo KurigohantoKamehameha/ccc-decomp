@@ -18,7 +18,7 @@ void Gfx_CountLostFrames(void);
 int Gfx_DrawCircle(int a, int b, int c, int d, int layer, int pri, float x0, float y0, float x1, float y1, float x2);
 int Gfx_DrawCircleGradient(int a, int b, int c, int d, int e, int layer, int pri, float x0, float y0, float x1, float y1, float x2);
 void Gfx_DrawDisc(void *a0, Vec3 *a1, Vec3WA *segsArg, unsigned int centerCol, unsigned int edgeCol, float radius);
-int Gfx_DrawPoly(TexColorVertex *src, int a, int b, int c, int layer, int pri, float dx, float dy);
+int Gfx_DrawPoly(TexColorVertex *vertices, float x, float y, int blend, int flip, int texture, int layer, int priority);
 int Gfx_DrawRing(int a, int b, int c, int d, int layer, int pri, float x0, float y0, float x1, float y1, float x2, float y2);
 int Gfx_DrawRingGradient(int a, int b, int c, int d, int e, int layer, int pri, float x0, float y0, float x1, float y1, float x2, float y2);
 int Gfx_DrawSprite(int color, int a, int b, int tex, int layer, int pri, float x, float y, float sx, float sy, float rot);

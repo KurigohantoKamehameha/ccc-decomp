@@ -1,15 +1,16 @@
 #include "game/edram_funcs.h"
 #include "game/edram_globals.h"
 #include "game/heap_funcs.h"
+#include "game/psp_funcs.h"
 
 extern "C" {
 extern char D_EC000[];
-unsigned int sceGeEdramGetAddr(void);
 }
 
 void Edram_Init(void)
 {
-    g_EdramHeapBase = (char *)((unsigned int)D_EC000 + sceGeEdramGetAddr());
+    unsigned int base = (unsigned int)sceGeEdramGetAddr();
+    g_EdramHeapBase = (char *)((unsigned int)D_EC000 + base);
     Edram_InitHeap();
 }
 

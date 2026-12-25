@@ -22,7 +22,7 @@ void Shadow_EndDraw(void *arg);
 void Shadow_EndPass(void);
 void Shadow_RenderModel(Shadow *r, ShadowView *m, unsigned int color);
 void Shadow_RenderModelStub(Camera *camera);
-unsigned int *Shadow_WriteAddress(unsigned int *p, int a, int b, int c, unsigned int d);
+unsigned int *Shadow_WriteAddress(unsigned int *p, int a, int b, unsigned int c, unsigned int d);
 #ifdef __cplusplus
 }
 #endif

@@ -11,6 +11,21 @@
 #include "game/system_dialog_globals.h"
 #include "game/task_funcs.h"
 
+extern "C" {
+extern int D_08A29AB0;
+}
+
+void *SaveDialogTask_Ctor(void *taskPtr)
+{
+    SaveDialogTask *task = (SaveDialogTask *)taskPtr;
+    Task_Ctor((Task *)task, 0);
+    task->vtable = &SaveDialogTask_vtable;
+    SaveDialog_Ctor(&task->dialog);
+    task->locked = 0;
+    task->mode = -1;
+    return task;
+}
+
 void SaveDialogTask_Dtor(SaveDialogTask *saveDialogTask, int flag)
 {
     if (saveDialogTask) {
@@ -63,12 +78,10 @@ void SaveDialogTask_Request(SaveDialogTask *saveDialogTask, int mode)
 void SaveDialogTask_End(void *taskArg)
 {
     SaveDialogTask *task = (SaveDialogTask *)taskArg;
-    int new_var;
-    int new_var3;
-    new_var3 = 0x1;
-    new_var = 0x0 ^ 0;
+    unsigned char enabled = 1;
+    unsigned char preserveState = 0;
     task->locked = 0;
-    Pad_SetEnabled((PadRepeat *)&g_Pad, new_var3, new_var);
+    Pad_SetEnabled((PadRepeat *)&g_Pad, enabled, preserveState);
 }
 
 int SaveDialogTask_ReturnFalse(void)
@@ -85,4 +98,21 @@ void SaveDialogTask_UpdateDialog(SaveDialogTask *saveDialogTask)
 {
     if (saveDialogTask->locked && IsDone(&saveDialogTask->dialog))
         SaveDialog_Update(&saveDialogTask->dialog);
+}
+
+void SaveDialogTask_Draw(int task)
+{
+    if (((SaveDialogTask *)task)->locked != 0) {
+        Gfx_DrawPoly((TexColorVertex *)&D_08A29AB0, 0.0f, 0.0f, 0, 0, -1, 2, 0);
+    }
+}
+
+void SaveDialogTask_Start(SaveDialogTask *saveDialogTask, int mode)
+{
+    if (SaveDialog_Start(&saveDialogTask->dialog, mode) != 0) {
+        saveDialogTask->locked = 1;
+        unsigned char enabled = 0;
+        unsigned char preserveState = 0;
+        Pad_SetEnabled((PadRepeat *)&g_Pad, enabled, preserveState);
+    }
 }

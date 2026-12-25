@@ -623,7 +623,7 @@ def main():
         alone_n += len(alone)
         print('%s/%s: %d joined, %d alone' % (folder, file, len(good), len(alone)), flush=True)
         for k, v in log.items():
-            if k == 'format' or any(p.endswith('/%s.cpp' % k) or p == k for p in alone):
+            if k == 'format' or len(alone) != len(set(alone)) or any(p.endswith('/%s.cpp' % k) or p == k for p in alone):
                 print('   ', os.path.basename(k), '|', v.replace('\n', ' ')[:170], flush=True)
         if a.save:
             json.dump(job, open(os.path.join(a.save, file + '.json'), 'w'))
@@ -636,6 +636,12 @@ def write(job):
     """Put a joined file in the tree and move the functions that stay alone next to it."""
     folder, file, text, good, alone, _, opts = job
     rows = matches.load()
+    fit = {x for x, _ in good}
+    lost = [x for p in {p for _, p in good} | set(alone) for x in matches.every(rows[p][0])
+            if len(matches.every(rows[p][0])) > 1 and x not in fit]
+    if lost:
+        print('    NOT WRITTEN, these no longer fit in the file they are in:', ' '.join(matches.name_at()[x] for x in sorted(lost)))
+        return
     os.makedirs(ROOT + '/src/' + folder, exist_ok=True)
     if good:
         path = 'src/%s/%s.cpp' % (folder, file)

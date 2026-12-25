@@ -33,11 +33,11 @@ void FieldScreen_SaveOrRestore(unsigned char restore)
         g_SavedFieldState.bloomBrightness = g_GameState.screenParams[1];
         g_SavedFieldState.bloomSmoothing = g_GameState.screenParams[2];
         g_SavedFieldState.bloomAlpha = g_GameState.screenParams[3];
-        g_SavedScreenFilter.on = screenFilter->on;
+        g_SavedScreenFilter.enabled = screenFilter->enabled;
         g_SavedScreenFilter.blend = screenFilter->blend;
         memcpy(g_SavedScreenFilter.colors, screenFilter->colors, sizeof(screenFilter->colors));
     } else {
-        screenFilter->on = g_SavedScreenFilter.on;
+        screenFilter->enabled = g_SavedScreenFilter.enabled;
         screenFilter->blend = g_SavedScreenFilter.blend;
         fieldWave->on = g_SavedFieldState.wave.on;
         fieldWave->amplitude = g_SavedFieldState.wave.amplitude;

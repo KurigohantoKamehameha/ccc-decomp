@@ -8,10 +8,6 @@
 #include "game/screen_fx_funcs.h"
 #include "game/screen_fx_globals.h"
 
-extern "C" {
-char *sceGeEdramGetAddr(void);
-}
-
 typedef struct TexShortVertex {
     short u, v, x, y, z;
 } TexShortVertex;
@@ -24,7 +20,7 @@ inline int Min(int a, int b)
 void ScreenFx_DrawToBuffer(void *buffer, int bufferWidth, int srcOffset, int size, int x, int y)
 {
     int i, width;
-    sceGuTexImage(0, size, size, size, sceGeEdramGetAddr() + srcOffset);
+    sceGuTexImage(0, size, size, size, (char *)sceGeEdramGetAddr() + srcOffset);
     sceGuDrawBufferList((void *)g_GuPixelFormat, (int *)buffer, bufferWidth);
     int step = 128;
     width = size * 480 / 512;
@@ -53,7 +49,7 @@ inline int Conv(int a, int b)
 
 void ScreenFx_DrawRect(int buffer, int bufferWidth, int srcOffset, int size, Rect *dst, Rect *src)
 {
-    sceGuTexImage(0, size, size, size, sceGeEdramGetAddr() + srcOffset);
+    sceGuTexImage(0, size, size, size, (char *)sceGeEdramGetAddr() + srcOffset);
     sceGuDrawBufferList((void *)g_GuPixelFormat, (int *)buffer, bufferWidth);
     int step = 128;
     int srcWidth = Conv(src->w - src->x, size);
@@ -131,7 +127,7 @@ void ScreenFx_Smooth(int addr, int size, int count)
 {
     int i, j, rows, h;
     short step;
-    void *texPtr = sceGeEdramGetAddr() + addr;
+    void *texPtr = (char *)sceGeEdramGetAddr() + addr;
     sceGuTexImage(0, size, size, size, texPtr);
     unsigned char b = 8;
     sceGuDrawBufferList((void *)g_GuPixelFormat, (int *)addr, size);

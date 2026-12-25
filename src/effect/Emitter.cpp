@@ -42,7 +42,6 @@ extern "C" {
 extern Mat4A g_EmitterRotation;
 extern const Vec3 D_08A1F678;
 extern const Vec3 D_08A1F684;
-extern void *sceGeEdramGetAddr(void);
 }
 
 Mat4A *Emitter_BuildRotation(Emitter *emitter, void *rotation)

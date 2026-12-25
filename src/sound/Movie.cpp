@@ -73,7 +73,6 @@ int sceKernelCreateSema(const char *, int, int, int, void *);
 int sceKernelCreateEventFlag(const char *, int, int, void *);
 int sceMpegAvcQueryYCbCrSize(void *, int, int, int, int *);
 int sceMpegAvcInitYCbCr(void *, int, int, int, void *);
-void *sceGeEdramGetAddr(void);
 int sceMpegRingbufferPut(void *, int, int);
 void sceKernelDelayThread(int);
 void sceKernelExitThread(int);

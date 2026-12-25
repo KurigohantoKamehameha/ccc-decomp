@@ -18,7 +18,6 @@
 #include "game/vec.h"
 
 extern "C" {
-void sceKernelDcacheWritebackRange(void *, int);
 extern char s_RUBS[1];
 }
 

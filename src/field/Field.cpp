@@ -117,6 +117,88 @@ void Field_ReleaseLevelPak(void)
     Pak_Release((int)(path));
 }
 
+void Field_ReleaseLevelIfChanged(void)
+{
+    int areaId = ((FieldScene *)Field_Get())->areaId;
+    struct BgField *bgField = (BgField *)BgField_Get();
+    int id = areaId;
+    if (Area_IsDungeon(areaId) || Area_UsesDungeonPaks(id)) {
+        if (bgField) {
+            int level = bgField->dungeonLevel;
+            if (level == -1) {
+                Field_ReleaseLevelData();
+                Field_ReleaseLevelPak();
+            } else if (level != Area_GetChapter(id)) {
+                Field_ReleaseLevelData();
+                Field_ReleaseLevelPak();
+            }
+        }
+    } else {
+        bgField = (BgField *)BgField_Get();
+        if (bgField) {
+            int level = bgField->fieldLevel;
+            if (level == -1) {
+                Field_ReleaseLevelData();
+                Field_ReleaseLevelPak();
+            } else if (level != Area_GetPakKind(areaId)) {
+                Field_ReleaseLevelData();
+                Field_ReleaseLevelPak();
+            }
+        }
+    }
+}
+
+void Field_ReleaseLevelData(void)
+{
+    if (g_LevelSoundBanks.count > 0 && g_LevelSoundBanks.items) {
+        int i;
+        for (i = 0; i < g_LevelSoundBanks.count; i++) {
+            if (g_LevelSoundBanks.items[i]) {
+                if (*(int *)g_LevelSoundBanks.items[i] >= 0) {
+                    Sound_FreeBank((Sound *)g_Sound, *(int *)g_LevelSoundBanks.items[i]);
+                }
+                if (g_LevelSoundBanks.items[i]) {
+                    Mem_Free(g_LevelSoundBanks.items[i]);
+                    g_LevelSoundBanks.items[i] = 0;
+                }
+                g_LevelSoundBanks.items[i] = 0;
+            }
+        }
+        if (g_LevelSoundBanks.items) {
+            Mem_FreeHeap3(g_LevelSoundBanks.items);
+            g_LevelSoundBanks.items = 0;
+        }
+        g_LevelSoundBanks.items = 0;
+    }
+    if (g_LevelEffects.count > 0 && g_LevelEffects.data) {
+        int i;
+        for (i = 0; i < g_LevelEffects.count; i++) {
+            if (g_LevelEffects.data[i]) {
+                if (g_LevelEffects.data[i]->pack) {
+                    EffectSystem_RemovePack((int)g_LevelEffects.data[i]->pack);
+                    File_Free(g_LevelEffects.data[i]->pack);
+                    g_LevelEffects.data[i]->pack = 0;
+                }
+                if (g_LevelEffects.data[i]) {
+                    Mem_Free(g_LevelEffects.data[i]);
+                    g_LevelEffects.data[i] = 0;
+                }
+                g_LevelEffects.data[i] = 0;
+            }
+        }
+        if (g_LevelEffects.data) {
+            Mem_FreeHeap3(g_LevelEffects.data);
+            g_LevelEffects.data = 0;
+        }
+        g_LevelEffects.data = 0;
+    }
+    if (((void *)g_LevelFile)) {
+        File_Free(((void *)g_LevelFile));
+        g_LevelFile = 0;
+    }
+    g_LevelRequested = 0;
+}
+
 void Field_ReleaseLevel(void)
 {
     Field_ReleaseLevelData();
@@ -575,6 +657,16 @@ void Field_Unload(void)
     BgField_ReleaseMapPak();
 }
 
+void Field_Exit(void)
+{
+    Field_Destroy();
+    if (Field_GetSkipNext()) {
+        Field_SetSkipNext(0);
+        return;
+    }
+    GameFlow_RequestNext((GameFlow *)GameFlow_Get());
+}
+
 int Field_GetInfo(void)
 {
     FieldScene *scene;
@@ -690,6 +782,13 @@ void Field_SetArea(int areaId)
             scene->state = 1;
         }
     }
+}
+
+void Field_SetEnabled(unsigned char enabled, int skip)
+{
+    int scene = Field_Get();
+    if (scene)
+        FieldScene_SetEnabled((FieldScene *)scene, enabled, skip);
 }
 
 int Field_GetScript(void)
@@ -1012,52 +1111,4 @@ void Field_PlayEncounterEffect(Actor *actor, Actor *actor2)
         FieldObj_New(g_FieldObjLists[2], i, j, (Vec3WA *)&pos, &scale, &rot, 0, 0);
     GameCamera_StartShakeEx(g_Camera, 4, 0x5A, 0.0f, 1.25f, 0.875f, 0.875f, 100.0f, 100.0f);
     Field_PlayEncounterEffectStub((X *)actor2, 0);
-}
-
-void Field_ReleaseLevelIfChanged(void)
-{
-    int areaId = ((FieldScene *)Field_Get())->areaId;
-    struct BgField *bgField = (BgField *)BgField_Get();
-    int id = areaId;
-    if (Area_IsDungeon(areaId) || Area_UsesDungeonPaks(id)) {
-        if (bgField) {
-            int level = bgField->dungeonLevel;
-            if (level == -1) {
-                Field_ReleaseLevelData();
-                Field_ReleaseLevelPak();
-            } else if (level != Area_GetChapter(id)) {
-                Field_ReleaseLevelData();
-                Field_ReleaseLevelPak();
-            }
-        }
-    } else {
-        bgField = (BgField *)BgField_Get();
-        if (bgField) {
-            int level = bgField->fieldLevel;
-            if (level == -1) {
-                Field_ReleaseLevelData();
-                Field_ReleaseLevelPak();
-            } else if (level != Area_GetPakKind(areaId)) {
-                Field_ReleaseLevelData();
-                Field_ReleaseLevelPak();
-            }
-        }
-    }
-}
-
-void Field_Exit(void)
-{
-    Field_Destroy();
-    if (Field_GetSkipNext()) {
-        Field_SetSkipNext(0);
-        return;
-    }
-    GameFlow_RequestNext((GameFlow *)GameFlow_Get());
-}
-
-void Field_SetEnabled(unsigned char enabled, int skip)
-{
-    int scene = Field_Get();
-    if (scene)
-        FieldScene_SetEnabled((FieldScene *)scene, enabled, skip);
 }

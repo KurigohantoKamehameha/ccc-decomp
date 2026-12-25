@@ -3,14 +3,12 @@
 #include "game/frustum_funcs.h"
 #include "game/gfx_funcs.h"
 #include "game/libc_funcs.h"
+#include "game/mat4_funcs.h"
 #include "game/mem_funcs.h"
+#include "game/plane_funcs.h"
 #include "game/psp_funcs.h"
 #include "game/vec.h"
 #include "game/vfpu_funcs.h"
-
-extern "C" {
-extern void Mat4_Inverse(Mat4 *, Mat4 *);
-}
 
 Camera *Camera_Ctor(Camera *camera)
 {
@@ -156,13 +154,11 @@ Mat4 *Camera_GetInverseRotation(Camera *camera)
 {
     Camera_GetView(camera);
     if (camera->dirty & 4) {
-        Mat4 inverse;
         memcpy(&camera->inverseRotation, camera->view, sizeof(Mat4));
         camera->inverseRotation.m[12] = 0.0f;
         camera->inverseRotation.m[13] = 0.0f;
         camera->inverseRotation.m[14] = 0.0f;
-        Mat4_Inverse(&inverse, &camera->inverseRotation);
-        camera->inverseRotation = inverse;
+        camera->inverseRotation = Mat4_Inverse(&camera->inverseRotation);
         camera->dirty &= ~4;
     }
     return &camera->inverseRotation;
@@ -199,11 +195,14 @@ static inline void build_axes(Mat4V *m, Vec4A *xTmp, Vec4A *zAxis)
     Vfpu_Vec4Cross(p + 1, r2, p);
 }
 
-static inline void minv(Mat4V *m)
+union CameraAxes {
+    Mat4V axes;
+    Mat4 matrix;
+};
+
+static inline void Invert(Mat4 *matrix)
 {
-    Mat4V r;
-    Mat4_Inverse((Mat4 *)&r, (Mat4 *)m);
-    *m = r;
+    *matrix = Mat4_Inverse(matrix);
 }
 
 void *Camera_GetListenerMatrix(Camera *camera)
@@ -213,7 +212,7 @@ void *Camera_GetListenerMatrix(Camera *camera)
     Vec4A at;
     Vec4A up;
     Vec4A zAxis;
-    Mat4V mat;
+    CameraAxes mat;
     Vec4A xTmp;
     eye.x = camera->eye.x;
     eye.y = camera->eye.y;
@@ -229,9 +228,9 @@ void *Camera_GetListenerMatrix(Camera *camera)
     up.w = 1.0f;
     zAxis = vnorm((diff = vsub(&at, &eye), &diff));
     Vfpu_Vec4Cross(&xTmp, &up, &zAxis);
-    build_axes(&mat, &xTmp, &zAxis);
-    mat.r3 = eye;
-    minv(&mat);
+    build_axes(&mat.axes, &xTmp, &zAxis);
+    mat.axes.r3 = eye;
+    Invert(&mat.matrix);
     memcpy(((Mat4V *)&camera->listenerMatrix), &mat, 0x40);
     return ((Mat4V *)&camera->listenerMatrix);
 }
@@ -319,4 +318,74 @@ void Camera_ApplyView(void *camera)
 void Camera_ApplyProjection(void *camera)
 {
     Gfx_SetProjectionMatrix(Camera_GetProjection((Camera *)camera));
+}
+
+static inline void SetCorner(Vec3WA &out, float x, float y, float z)
+{
+    out.x = x;
+    out.y = y;
+    out.z = z;
+}
+
+static inline void ProjectCorner(Vec3WA &out, Mat4 *matrix, const Vec3WA &input)
+{
+    Vec4A transformed, i;
+    i.x = input.x;
+    i.y = input.y;
+    i.z = input.z;
+    i.w = 1.0f;
+    Vfpu_Mat4TransformVec4(&transformed, matrix, &i);
+    if (transformed.w != 0.0f) {
+        out.x = transformed.x / transformed.w;
+        out.y = transformed.y / transformed.w;
+        out.z = transformed.z / transformed.w;
+    } else {
+        out.x = transformed.x;
+        out.y = transformed.y;
+        out.z = transformed.z;
+    }
+}
+
+void Camera_UpdateFrustum(Camera *camera)
+{
+    if (!(camera->dirty & 0x40))
+        return;
+    Mat4 m;
+    Vec3WA t;
+    Vec3WA *pt = &t;
+    Mat4 pr = *(Mat4 *)Camera_GetProjection(camera);
+    Mat4 vw = *(Mat4 *)Camera_GetView(camera);
+    Vfpu_Mat4Mul(&m, &pr, &vw);
+    m = Mat4_Inverse(&m);
+    SetCorner(t, -1.0f, -1.0f, 0.0f);
+    *(Vec3WA *)&camera->frustumCorners[0] = t;
+    SetCorner(t, 1.0f, -1.0f, 0.0f);
+    *(Vec3WA *)&camera->frustumCorners[1] = t;
+    SetCorner(t, -1.0f, 1.0f, 0.0f);
+    *(Vec3WA *)&camera->frustumCorners[2] = t;
+    SetCorner(t, 1.0f, 1.0f, 0.0f);
+    *(Vec3WA *)&camera->frustumCorners[3] = t;
+    SetCorner(t, -1.0f, -1.0f, 1.0f);
+    *(Vec3WA *)&camera->frustumCorners[4] = t;
+    SetCorner(t, 1.0f, -1.0f, 1.0f);
+    *(Vec3WA *)&camera->frustumCorners[5] = t;
+    SetCorner(t, -1.0f, 1.0f, 1.0f);
+    *(Vec3WA *)&camera->frustumCorners[6] = t;
+    SetCorner(t, 1.0f, 1.0f, 1.0f);
+    *(Vec3WA *)&camera->frustumCorners[7] = t;
+    for (int i = 0; i < 8; i++)
+        ProjectCorner(*(Vec3WA *)&camera->frustumCorners[i], &m, *(Vec3WA *)&camera->frustumCorners[i]);
+    Plane_FromPoints((Plane *)&camera->frustumPlanes[0], (const Vec3Copy *)&camera->frustumCorners[1],
+        (const Vec3Copy *)&camera->frustumCorners[0], (const Vec3Copy *)&camera->frustumCorners[2]);
+    Plane_FromPoints((Plane *)&camera->frustumPlanes[1], (const Vec3Copy *)&camera->frustumCorners[7],
+        (const Vec3Copy *)&camera->frustumCorners[6], (const Vec3Copy *)&camera->frustumCorners[5]);
+    Plane_FromPoints((Plane *)&camera->frustumPlanes[2], (const Vec3Copy *)&camera->frustumCorners[6],
+        (const Vec3Copy *)&camera->frustumCorners[2], (const Vec3Copy *)&camera->frustumCorners[4]);
+    Plane_FromPoints((Plane *)&camera->frustumPlanes[3], (const Vec3Copy *)&camera->frustumCorners[3],
+        (const Vec3Copy *)&camera->frustumCorners[7], (const Vec3Copy *)&camera->frustumCorners[5]);
+    Plane_FromPoints((Plane *)&camera->frustumPlanes[4], (const Vec3Copy *)&camera->frustumCorners[3],
+        (const Vec3Copy *)&camera->frustumCorners[2], (const Vec3Copy *)&camera->frustumCorners[6]);
+    Plane_FromPoints((Plane *)&camera->frustumPlanes[5], (const Vec3Copy *)&camera->frustumCorners[0],
+        (const Vec3Copy *)&camera->frustumCorners[1], (const Vec3Copy *)&camera->frustumCorners[4]);
+    camera->dirty &= ~0x40;
 }

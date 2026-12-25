@@ -37,6 +37,51 @@ extern int D_08A2A37C[1];
 void __record_needed_destruction(void *);
 void Text_Draw(
     float, float, float, float, int, int, const char *, int, unsigned int, int, unsigned int, int, int, int, int);
+void Text_DrawTwoColor(float, float, float, float, int, int, const char *, int, unsigned int, unsigned int, int,
+    unsigned int, int, int, int, int);
+}
+
+void RenderTask_Clear(void *renderTask)
+{
+    int i;
+    RenderTask *posTask;
+    RenderTask *scaleTask;
+    RenderTask *rotTask;
+
+    int none = -1;
+    ((RenderTask *)renderTask)->flags = 0;
+    ((RenderTask *)renderTask)->frame = none;
+    ((RenderTask *)renderTask)->blend = 0;
+    ((RenderTask *)renderTask)->color.current.word = none;
+    ((RenderTask *)renderTask)->color.flags = 0;
+    ((RenderTask *)renderTask)->parent = none;
+    ((RenderTask *)renderTask)->f18 = 0;
+    ((RenderTask *)renderTask)->type = none;
+    ((RenderTask *)renderTask)->priority = 0;
+    ((RenderTask *)renderTask)->param = 0;
+    ((RenderTask *)renderTask)->param2 = 0;
+    ((RenderTask *)renderTask)->param3 = 0;
+    ((RenderTask *)renderTask)->link = 0;
+    ((RenderTask *)renderTask)->data = 0;
+    ((RenderTask *)renderTask)->flip = 0;
+    i = 0;
+    posTask = (RenderTask *)renderTask;
+    scaleTask = (RenderTask *)renderTask;
+    rotTask = (RenderTask *)renderTask;
+    do {
+        ((RenderTask *)renderTask)->position[i].flags = 0;
+        ((RenderTask *)renderTask)->position[i].current = 0.0f;
+        ((RenderTask *)renderTask)->position[i].base = 0.0f;
+        ((RenderTask *)renderTask)->scale[i].flags = 0;
+        ((RenderTask *)renderTask)->scale[i].current = 100.0f;
+        ((RenderTask *)renderTask)->scale[i].base = 100.0f;
+        ((RenderTask *)renderTask)->rotation[i].flags = 0;
+        ((RenderTask *)renderTask)->rotation[i].current = 0.0f;
+        ((RenderTask *)renderTask)->rotation[i].base = 0.0f;
+        ((RenderTask *)renderTask)->wave[i].flags = 0;
+        i += 1;
+    } while (i < 3);
+    Vfpu_Mat4Identity(&((RenderTask *)renderTask)->matrix);
 }
 
 void RenderTask_AnimatePos(Script *script, int partIndex, int axis, int to, int duration, int bit)
@@ -566,9 +611,9 @@ void RenderTask_DrawLayout(void *mobLayout, void *mobPart)
 static __inline void Draw(MobLayout *layout, RenderTask *item, TexColorVertex *vertex)
 {
     if (g_DialogTextLayer < 0)
-        Gfx_DrawPoly(vertex, item->blend, item->flip, item->frame, layout->layer, item->priority, 0.0f, 0.0f);
+        Gfx_DrawPoly(vertex, 0.0f, 0.0f, item->blend, item->flip, item->frame, layout->layer, item->priority);
     else
-        Gfx_DrawPoly(vertex, item->blend, item->flip, item->frame, g_DialogTextLayer, item->priority, 0.0f, 0.0f);
+        Gfx_DrawPoly(vertex, 0.0f, 0.0f, item->blend, item->flip, item->frame, g_DialogTextLayer, item->priority);
 }
 
 int RenderTask_DrawImage(MobLayout *mobLayout, RenderTask *item)
@@ -715,6 +760,144 @@ int RenderTask_DrawNameText(MobLayout *mobLayout, RenderTask *renderTask)
             Text_Draw(part->mtx[12], part->mtx[13] + 17.0f, part->baseScaleX, part->baseScaleY, -1, -1, text, 5,
                 part->color.word, part->blend, 0x200000, mobLayout->layer, part->priority + 1, 0, 0);
         }
+    }
+    return 1;
+}
+
+static __inline Vec2A V2_Sub(float ax, float ay, float bx, float by)
+{
+    Vec2A r;
+    r.x = ax - bx;
+    r.y = ay - by;
+    return r;
+}
+
+void RenderTask_ApplyCamera(Mat4A *matrix, RenderTask *task)
+{
+    if (task->flags & 0x20) {
+        Vec2A d;
+        LayoutCamera *camera = (LayoutCamera *)g_LayoutCamera;
+        float x = matrix->m[12];
+        d = V2_Sub(x, matrix->m[13], camera->pos.x, camera->pos.y);
+        matrix->m[12] = d.x;
+        matrix->m[13] = d.y;
+        if (((LayoutCamera *)g_LayoutCamera)->scale != 1.0f)
+            Vfpu_Mat4Mul(matrix, ((Mat4A *)&g_LayoutCameraMatrix), matrix);
+        task->position[0].base = matrix->m[12];
+        task->position[1].base = matrix->m[13];
+        task->position[2].base = matrix->m[14];
+    }
+}
+
+int RenderTask_DrawText2Color(MobLayout *mobLayout, RenderTask *task)
+{
+    int r = 1;
+    if (task->color.current.a) {
+        LayoutColor c1, c2;
+        Mat4A matrix;
+        memcpy(&matrix, &task->matrix, sizeof(Mat4A));
+        RenderTask_ApplyCamera(&matrix, task);
+        c1.word = (unsigned int)task->param;
+        c2.word = (unsigned int)task->param2;
+        c1.a = task->color.current.a;
+        c2.a = task->color.current.a;
+        Text_DrawTwoColor(matrix.m[12], matrix.m[13], task->scale[0].base, task->scale[1].base, -1, -1,
+            (const char *)task->data, 0, c1.word, c2.word, task->blend, 0x200000, mobLayout->layer, task->priority, 0,
+            0);
+    }
+    return r;
+}
+
+int RenderTask_DrawScreenFrame(MobLayout *mobLayout, MobPart *mobPart)
+{
+    TexColorVertex verts[4];
+    if (mobPart->color.rgba[3] == 0) {
+        return 1;
+    }
+    int layer = 0;
+    unsigned int bgB, bgG, bgR;
+    unsigned int brdB, brdG, brdR;
+    if (mobPart->childOffsetY == 0) {
+        bgB = 0xA0000;
+        bgG = 0x600;
+        bgR = 0x3;
+        brdB = 0x820000;
+        brdG = 0x8900;
+        brdR = 0x13;
+    } else {
+        bgB = 0xA0000;
+        bgG = 0x0;
+        bgR = 0x8;
+        brdB = 0x280000;
+        brdG = 0x2800;
+        brdR = 0xBC;
+    }
+    layer = mobLayout->layer;
+    if (g_DialogWindowLayer >= 0) {
+        layer = g_DialogWindowLayer;
+    }
+    int i;
+    for (i = 0; i < 4; i++) {
+        verts[i].u = 0.0f;
+        verts[i].v = 0.0f;
+        verts[i].z = 0.0f;
+    }
+    for (i = 0; i < 4; i++) {
+        verts[i].color =
+            (((unsigned int)(int)((float)mobPart->color.rgba[3] * 204.0f / 255.0f) << 24) | bgB) | (bgG | bgR);
+    }
+    verts[0].x = 3.0f;
+    verts[0].y = 3.0f;
+    verts[1].x = 477.0f;
+    verts[1].y = 3.0f;
+    verts[2].x = 3.0f;
+    verts[2].y = 269.0f;
+    verts[3].x = 477.0f;
+    verts[3].y = 269.0f;
+    Gfx_DrawPoly(verts, 0.0f, 0.0f, mobPart->blend, mobPart->flip, -1, layer, mobPart->priority);
+    for (i = 0; i < 4; i++) {
+        verts[i].color =
+            (((unsigned int)(int)((float)mobPart->color.rgba[3] * 255.0f / 255.0f) << 24) | brdB) | (brdG | brdR);
+    }
+    verts[0].x = 0.0f;
+    verts[0].y = 0.0f;
+    verts[1].x = 3.0f;
+    verts[1].y = 0.0f;
+    verts[2].x = 0.0f;
+    verts[2].y = 272.0f;
+    verts[3].x = 3.0f;
+    verts[3].y = 272.0f;
+    Gfx_DrawPoly(verts, 0.0f, 0.0f, 0x100, mobPart->flip, -1, layer, mobPart->priority);
+    verts[0].x = 3.0f;
+    verts[0].y = 0.0f;
+    verts[1].x = 477.0f;
+    verts[1].y = 0.0f;
+    verts[2].x = 3.0f;
+    verts[2].y = 3.0f;
+    verts[3].x = 477.0f;
+    verts[3].y = 3.0f;
+    Gfx_DrawPoly(verts, 0.0f, 0.0f, 0x100, mobPart->flip, -1, layer, mobPart->priority);
+    verts[0].x = 477.0f;
+    verts[0].y = 0.0f;
+    verts[1].x = 480.0f;
+    verts[1].y = 0.0f;
+    verts[2].x = 477.0f;
+    verts[2].y = 272.0f;
+    verts[3].x = 480.0f;
+    verts[3].y = 272.0f;
+    Gfx_DrawPoly(verts, 0.0f, 0.0f, 0x100, mobPart->flip, -1, layer, mobPart->priority);
+    verts[0].x = 3.0f;
+    verts[0].y = 269.0f;
+    verts[1].x = 477.0f;
+    verts[1].y = 269.0f;
+    verts[2].x = 3.0f;
+    verts[2].y = 272.0f;
+    verts[3].x = 477.0f;
+    verts[3].y = 272.0f;
+    Gfx_DrawPoly(verts, 0.0f, 0.0f, 0x100, mobPart->flip, -1, layer, mobPart->priority);
+    SkillIcon *skillIcon = (SkillIcon *)SkillIcon_Get();
+    if (skillIcon) {
+        SkillIcon_RequestFromFrame(skillIcon);
     }
     return 1;
 }

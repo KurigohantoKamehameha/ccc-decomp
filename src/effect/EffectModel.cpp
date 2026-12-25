@@ -16,7 +16,6 @@
 #include "game/vfpu_funcs.h"
 
 extern "C" {
-int sceKernelDcacheWritebackRange(const void *, unsigned);
 int UvAnimData_GetMatrix(int, int, float *, float);
 }
 

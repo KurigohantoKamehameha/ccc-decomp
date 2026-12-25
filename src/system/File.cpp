@@ -13,6 +13,7 @@
 #include "game/obj_file_funcs.h"
 #include "game/obj_file_globals.h"
 #include "game/pack_file_funcs.h"
+#include "game/psp_funcs.h"
 
 extern "C" {
 extern void *g_FileSysWork;
@@ -28,7 +29,6 @@ void func_0897C300(void *, int *);
 void func_0896E640(void);
 void sceKernelDelayThread(int);
 void sceKernelCheckCallback(void);
-void sceKernelDcacheWritebackRange(void *, int);
 extern int func_08984870();
 void func_0897C370(int, long long *);
 extern void func_0897C1E8(int);

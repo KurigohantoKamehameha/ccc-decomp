@@ -1,11 +1,10 @@
 #ifndef GAME_SCREEN_FILTER_H
 #define GAME_SCREEN_FILTER_H
 
-
 typedef struct ScreenFilter {
-    int on;
+    int enabled;
     int blend;
-    char colors[0x30];
+    unsigned int colors[12];
 } ScreenFilter;
 
 #endif

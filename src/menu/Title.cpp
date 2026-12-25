@@ -429,7 +429,7 @@ void Title_DrawFade(Title *fade)
             vertices[i].color = color;
             vertices[i].z = 0.0f;
         } while (++i < 4);
-        Gfx_DrawPoly(vertices, 0, 0, -1, 0, 6, 0.0f, 0.0f);
+        Gfx_DrawPoly(vertices, 0.0f, 0.0f, 0, 0, -1, 0, 6);
     }
 }
 

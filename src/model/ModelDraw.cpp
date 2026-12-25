@@ -24,7 +24,6 @@
 #include "game/vfpu_funcs.h"
 
 extern "C" {
-void sceKernelDcacheWritebackRange(void *, int);
 unsigned int *TexRef_WriteImageCmds(TexRef *, unsigned int *, int);
 unsigned int *TexRef_WriteClutCmds(TexRef *, unsigned int *);
 }

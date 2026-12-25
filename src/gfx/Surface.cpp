@@ -143,7 +143,7 @@ void Surface_Draw(Surface *surface)
     quad.vertices[3].u = width;
     quad.vertices[3].v = height;
     if (HasFlag(surface->flags, 2))
-        Gfx_DrawPoly(quad.vertices, mode, flip, surface->image, surface->layer, surface->priority, 0, 0);
+        Gfx_DrawPoly(quad.vertices, 0, 0, mode, flip, surface->image, surface->layer, surface->priority);
     else if (surface->flags & 1)
         Gfx_DrawTiledImage(0, 0, quad.vertices, mode, flip, surface->image, surface->layer, surface->priority);
 }

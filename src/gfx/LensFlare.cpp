@@ -5,12 +5,9 @@
 #include "game/gfx_vertex.h"
 #include "game/key_anim_funcs.h"
 #include "game/lens_flare_funcs.h"
+#include "game/psp_funcs.h"
 #include "game/vec.h"
 #include "game/vfpu_funcs.h"
-
-extern "C" {
-void sceKernelDcacheWritebackRange(void *, int);
-}
 
 void LensFlare_GetEndPoint(Vec3 *out, const Vec3 *point)
 {

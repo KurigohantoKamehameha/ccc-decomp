@@ -358,7 +358,7 @@ void BgField_ApplyParam(BgField *bgField, int id)
         g_GameState.screenParams[3] = info.bloomAlpha;
     }
     if (info.filterOn && (screenFilter = (ScreenFilter *)ScreenFilter_Get()) != 0) {
-        screenFilter->on = info.filterOn;
+        screenFilter->enabled = info.filterOn;
         screenFilter->blend = info.filterBlend;
         memcpy(screenFilter->colors, info.filterColors, sizeof(screenFilter->colors));
     }

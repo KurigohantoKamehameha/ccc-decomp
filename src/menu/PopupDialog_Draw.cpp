@@ -75,7 +75,7 @@ extern const TexColorVertex g_DialogDimQuad[4];
 extern const char *g_PopupDialogFont00Part, *g_PopupDialogFont01Part, *g_PopupDialogFont02Part,
     *g_PopupDialogFont03Part, *g_PopupDialogFont04Part, *g_PopupDialogFont05Part, *g_PopupDialogFont03Part2,
     *g_PopupDialogFont04Part2, *g_PopupDialogFont05Part2;
-int Gfx_DrawPoly(TexColorVertex *, int, int, int, int, int, float, float);
+int Gfx_DrawPoly(TexColorVertex *, float, float, int, int, int, int, int);
 void Layout_SetLayer(Layout *, int);
 void Layout_SetPriority(Layout *, int);
 void Layout_Draw(Layout *);
@@ -129,7 +129,7 @@ extern "C" void PopupDialog_Draw(PopupDialog *popupDialog)
                 unsigned char al = a;
                 v[i].color = al << 24;
             }
-            Gfx_DrawPoly(v, 0, 0, -1, popupDialog->layer, 9, 0.0f, 0.0f);
+            Gfx_DrawPoly(v, 0.0f, 0.0f, 0, 0, -1, popupDialog->layer, 9);
         }
         Layout_SetLayer(l, popupDialog->layer);
         Layout_SetPriority(l, 10);

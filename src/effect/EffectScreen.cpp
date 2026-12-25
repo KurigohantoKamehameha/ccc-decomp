@@ -11,13 +11,12 @@
 #include "game/vfpu_funcs.h"
 
 extern "C" {
-extern char *sceGeEdramGetAddr(void);
 extern int g_NoiseGlyphColors[4][256];
 }
 
 char *EffectScreen_GetDrawBuffer(void)
 {
-    char *buffer = sceGeEdramGetAddr();
+    char *buffer = (char *)sceGeEdramGetAddr();
     if (!(g_FrameIndex & 1))
         buffer += 0x44000;
     return buffer;
@@ -25,7 +24,7 @@ char *EffectScreen_GetDrawBuffer(void)
 
 char *EffectScreen_GetShownBuffer(void)
 {
-    char *buffer = sceGeEdramGetAddr();
+    char *buffer = (char *)sceGeEdramGetAddr();
     if (g_FrameIndex & 1)
         buffer += 0x44000;
     return buffer;

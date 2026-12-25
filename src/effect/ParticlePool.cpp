@@ -147,3 +147,15 @@ char *ParticlePool_Init(int base, int capacity)
         Vfpu_Mat4Identity(&g_ParticleNodes[i].matrix);
     return (char *)g_ParticleNodes + size;
 }
+
+int ParticlePool_GetMatrix(int index)
+{
+    short slot = index;
+    if (slot < 0) {
+        return 0;
+    }
+    if (slot >= g_ParticlePool.capacity) {
+        return 0;
+    }
+    return (int)&g_ParticleNodes[slot];
+}

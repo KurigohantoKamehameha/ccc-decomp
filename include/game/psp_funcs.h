@@ -23,6 +23,7 @@ typedef struct Tone {
 #ifdef __cplusplus
 extern "C" {
 #endif
+void *sceGeEdramGetAddr(void);
 int sceGuAlphaFunc(int, int, int);
 void sceGuAmbient(int *);
 void sceGuAmbientColor(unsigned int);
@@ -96,6 +97,7 @@ void sceSsVoiceAllKeyOff(void);
 int sceSsVoiceGetStatus(int);
 int sceWaveExit(void);
 int sceWaveInit(void);
+void sceKernelDcacheWritebackRange(const void *, unsigned int);
 #ifdef __cplusplus
 }
 #endif
