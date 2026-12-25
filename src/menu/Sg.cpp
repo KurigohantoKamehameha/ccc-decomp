@@ -871,7 +871,7 @@ extern VG g_SgVoices[12];
 inline void Pl(int id)
 {
     int z = 0;
-    Sound_PlayVoice((SoundView *)g_Sound, id, 1, z, 0, 0x7F);
+    Sound_PlayVoice(g_Sound, id, 1, z, 0, 0x7F);
 }
 
 void Sg_PlayVoice(void *sg, int voice)

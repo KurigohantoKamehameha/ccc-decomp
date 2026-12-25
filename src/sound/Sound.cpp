@@ -23,6 +23,7 @@
 #include "game/sound_system_funcs.h"
 #include "game/stl.h"
 #include "game/vec.h"
+#include "game/vfpu_funcs.h"
 
 extern "C" {
 extern int sceKernelCreateThread(const char *, int (*)(unsigned int, void *), int, int, unsigned int, void *);
@@ -42,12 +43,12 @@ int Sound_PlayAt3(Atrac *atrac)
         return -1;
     if (g_At3Playing[atrac->channel] == 1 || g_At3Stopping[atrac->channel] == 1)
         return -1;
-    if (!((int)atrac->name))
+    if (!atrac->name)
         return -1;
     g_At3Playing[atrac->channel] = 1;
     g_At3Stopping[atrac->channel] = 0;
     g_At3Positions[atrac->channel] = 0;
-    atrac->memFile = (int)ObjFile_FindDataByName((const char *)atrac->name, 0, &atrac->memFileSize);
+    atrac->file.data = (int)ObjFile_FindDataByName(atrac->name, 0, &atrac->file.size);
     g_At3Threads[atrac->channel] =
         sceKernelCreateThread("ATRAC3 play thread", (int (*)(unsigned int, void *))Atrac_Decode, 0x10, 0x10000, 0, 0);
     if (g_At3Threads[atrac->channel] < 0)
@@ -203,7 +204,7 @@ int Sound_FreeBank(Sound *sound, int id)
     if (sound->banks[id] == -1)
         return 1;
     Sound_StopBank(sound, id);
-    int result = Sound_UnloadBank(sound, sound->banks[id]);
+    int result = Sound_UnloadBank((SoundBankList *)sound, sound->banks[id]);
     if (result)
         sound->banks[id] = -1;
     return result;
@@ -250,6 +251,70 @@ int Sound_PlaySeAtPos(int sound, int id, void *pos, float near, float far, float
     if (handle)
         Sound_UpdateSePos((Sound *)sound, handle, (const Vec3 *)pos, near, far, volNear, volFar);
     return handle;
+}
+
+template <class T> inline T MinDistance(const T &v, const T &hi)
+{
+    T r = v;
+    if (hi < r)
+        r = hi;
+    return r;
+}
+
+template <class T> inline T ClampDistance(T v, const T &lo, const T &hi)
+{
+    T r = lo;
+    if (r <= v)
+        r = MinDistance(v, hi);
+    return r;
+}
+
+inline Vec4A NormalizeDirection(const Vec4A &v)
+{
+    Vec4A r;
+    Vfpu_Vec4Normalize3(&r, &v);
+    r.w = 0.0f;
+    return r;
+}
+
+inline void SetVec4(Vec4A &v, float x, float y, float z, float w)
+{
+    v.x = x;
+    v.y = y;
+    v.z = z;
+    v.w = w;
+}
+
+void Sound_UpdateSePos(Sound *sound, int handle, const Vec3 *pos, float near, float far, float volNear, float volFar)
+{
+    if (!handle)
+        return;
+    Vec4A localDir;
+    Vec4A in;
+    Vec4A *pin = &in;
+    Mat44A listener;
+    SetVec4(in, pos->x, pos->y, pos->z, 1.0f);
+    memcpy(&listener, &sound->listenerMatrix, sizeof(listener));
+    Vfpu_Mat4TransformVec4(&localDir, &listener, pin);
+    localDir.w = 0.0f;
+    float dist = Vfpu_Sqrtf(localDir.x * localDir.x + localDir.y * localDir.y + localDir.z * localDir.z);
+    float clampedDist = ClampDistance(dist, near, far);
+    dist = MinDistance(dist, far);
+    float volume = far == near ? volNear : (clampedDist - near) / (far - near) * (volFar - volNear) + volNear;
+    localDir.y = 0.0f;
+    localDir = NormalizeDirection(localDir);
+    volume *= 127.0f;
+    if (localDir.z < 0.0f)
+        volume *= (localDir.z + 1.0f) * 0.5f + 0.5f;
+    float pan = 64.0f;
+    if (localDir.x != 0.0f) {
+        if (localDir.x > 0.0f)
+            pan -= dist / far * 64.0f;
+        else
+            pan += dist / far * 64.0f;
+    }
+    Sound_SetSeVolume(sound, (void *)handle, (int)volume);
+    Sound_SetSePan(sound, handle, (int)pan);
 }
 
 void Sound_ReleaseSe(int unused, int id, int fade)
@@ -674,4 +739,109 @@ void SoundGlobal_Dtor(void *p, int flag)
 {
     if (p && (flag & 1))
         Mem_Free(p);
+}
+
+struct VoiceEntry {
+    const char *name;
+    unsigned char loop;
+};
+
+extern "C" {
+extern const struct VoiceEntry D_08A027DC[1];
+}
+
+int Sound_PlayVoice(Sound *sound, int id, int channel, unsigned char resume, int fade, int volume)
+{
+    if (id < 0 || id >= 0x32F6)
+        return 0x270F;
+    if (channel == 0)
+        volume = (int)((float)volume * ((float)sound->bgmVolume / 10.0f));
+    else
+        volume = (int)((float)volume * ((float)sound->seVolume / 10.0f));
+    struct VoiceEntry entry = D_08A027DC[id];
+    if (channel == -1 || !At3_IsValidChannel(channel))
+        goto fail;
+    Atrac stream;
+    stream.name = entry.name;
+    stream.channel = channel;
+    stream.volume = (int)((float)volume * 0.25f);
+    stream.loop = entry.loop;
+    stream.voiceId = id;
+    stream.needsData = 0;
+    stream.file.data = 0;
+    if (resume) {
+        stream.loopFiles[sound->index] = sound->voiceTimes[id];
+        stream.loopIndex = sound->index;
+    } else {
+        stream.loopFiles[0] = 0;
+        stream.loopFiles[1] = 0;
+        stream.loopIndex = sound->index;
+    }
+    SoundFade fadeState;
+    if (fade > 0) {
+        fadeState.mode = 0;
+        fadeState.value = 0.0f;
+        fadeState.step = 1.0f / (float)fade;
+    } else {
+        fadeState.mode = 2;
+    }
+    if (!Sound_IsStreamPlaying(sound, channel)) {
+        sound->channels[channel] = stream;
+        sound->fades[channel] = fadeState;
+        if (Sound_PlayAt3(&sound->channels[channel]) < 0)
+            goto fail;
+        sound->voiceIds[id] = channel;
+        if (sound->fades[channel].mode == 0)
+            goto start;
+        goto done;
+    fail:
+        return 0x270F;
+    } else {
+        Sound_StopAt3(channel);
+        g_SoundChannelStarted[channel] = 1;
+        g_NextStreams[channel] = stream;
+        g_NextVoiceIds[channel] = id;
+        g_NextFades[channel] = fadeState;
+        return channel;
+    }
+start:
+    At3_SetVolume(channel, 0);
+done:
+    return channel;
+}
+
+void Sound_ApplyStreamVolume(Sound *sound, int channel, int volume)
+{
+    if (Sound_IsStreamPlaying(sound, channel)) {
+        At3_SetVolume(channel, (int)((float)volume * ((float)BaseVolume(sound, channel) / 10.0f)));
+        sound->channels[channel].volume = (int)((float)volume * 0.25f);
+    }
+}
+
+struct SoundBankList {
+    List<SoundBankEntry *> list;
+};
+
+int Sound_UnloadBank(SoundBankList *banks, int id)
+{
+    if (!banks->list.size())
+        return 0;
+    int removed = 0;
+    List<SoundBankEntry *>::iterator it;
+    it = banks->list.begin();
+    while (it != banks->list.end()) {
+        if ((*it)->id == id) {
+            SeVoice_UnbindBank((*it)->id);
+            if ((*it)->header)
+                File_Free((*it)->header);
+            if ((*it)->body)
+                File_Free((*it)->body);
+            Mem_Free(*it);
+            banks->list.erase(it);
+            removed = 1;
+            break;
+        }
+        ++it;
+    }
+    return removed;
 }

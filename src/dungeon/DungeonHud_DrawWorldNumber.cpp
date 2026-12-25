@@ -73,19 +73,19 @@ void DungeonHud_DrawWorldNumber(int a, Vec3WA *pos, int c, int d, int e, int f, 
     if (t) {
         float x = p.x + t->halfWidth;
         float y = p.y + t->halfHeight;
-        Gfx_DrawSprite(Mix(alpha, back[lv]), 0x100, 0, 0x19006F, 0, 5, x, y, 1.0f, 1.0f, 0.0f);
+        Gfx_DrawSprite(x, y, 1.0f, 1.0f, 0.0f, Mix(alpha, back[lv]), 0x100, 0, 0x19006F, 0, 5);
     }
     t = TexBank_GetImage(0x19006E);
     if (t) {
         float x = p.x + t->halfWidth + 3.0f;
         float y = p.y + t->halfHeight + 10.0f;
-        Gfx_DrawSprite(Mix(alpha, fore[lv]), 0, 0, 0x19006E, 0, 5, x, y, 1.0f, 1.0f, 0.0f);
+        Gfx_DrawSprite(x, y, 1.0f, 1.0f, 0.0f, Mix(alpha, fore[lv]), 0, 0, 0x19006E, 0, 5);
     }
     t = TexBank_GetImage(0x190070);
     if (t) {
         float x = p.x + t->halfWidth + 10.0f;
         float y = p.y + t->halfHeight + 14.0f;
-        Gfx_DrawSprite(Mix(alpha, fore[lv]), 0, 0, 0x190070, 0, 5, x, y, 1.0f, 1.0f, 0.0f);
+        Gfx_DrawSprite(x, y, 1.0f, 1.0f, 0.0f, Mix(alpha, fore[lv]), 0, 0, 0x190070, 0, 5);
     }
     dig[0] = 0x190071;
     dig[1] = 0x190072;
@@ -103,7 +103,7 @@ void DungeonHud_DrawWorldNumber(int a, Vec3WA *pos, int c, int d, int e, int f, 
         float x = ox + p.x + 8.0f;
         float y = 8.0f;
         y = y + p.y + 8.0f;
-        Gfx_DrawSprite(Mix(alpha, fore[lv]), 0, 0, dig[buf[i] - '0'], 0, 5, x, y, 1.0f, 1.0f, 0.0f);
+        Gfx_DrawSprite(x, y, 1.0f, 1.0f, 0.0f, Mix(alpha, fore[lv]), 0, 0, dig[buf[i] - '0'], 0, 5);
     }
 }
 }

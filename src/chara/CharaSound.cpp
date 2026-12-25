@@ -118,6 +118,6 @@ int CharaSound_PlayVoice(int groupId, int id, int pan, int volume)
         int finalVolume = volume;
         int finalPan = pan;
         void *sound = g_Sound;
-        return Sound_PlayVoice((SoundView *)sound, cue, 1, channel, finalPan, finalVolume);
+        return Sound_PlayVoice((Sound *)sound, cue, 1, channel, finalPan, finalVolume);
     }
 }

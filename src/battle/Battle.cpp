@@ -754,7 +754,7 @@ void Battle_Cleanup(Battle *battle)
     if (!(battle->flags & 4)) {
         if (battle->savedTrack != -1) {
             int play = 1;
-            Sound_PlayVoice((SoundView *)g_Sound, (int)(char *)(battle->savedTrack), 0, play, (int)(void *)(30), 127);
+            Sound_PlayVoice(g_Sound, (int)(char *)(battle->savedTrack), 0, play, (int)(void *)(30), 127);
         }
     } else {
         Sound_StopVoice((Sound *)g_Sound, 0, 0);
@@ -1276,7 +1276,7 @@ void Battle_Update(Battle *battle)
         if (battle->trackPending && !Sound_IsStreamPlaying((Sound *)g_Sound, 0)) {
             int id = battle->track;
             unsigned char play = 1;
-            Sound_PlayVoice((SoundView *)g_Sound, id, 0, play, 0xF, 0x7F);
+            Sound_PlayVoice(g_Sound, id, 0, play, 0xF, 0x7F);
             battle->trackPending = 0;
         }
         BattleHud_Update(battle->hud);

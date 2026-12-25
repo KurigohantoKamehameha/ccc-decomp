@@ -14,7 +14,7 @@ int Chara_GetSlot(int);
 
 inline void PlayVoice(int id, int ch, unsigned char z, int x, int y)
 {
-    Sound_PlayVoice((SoundView *)g_Sound, id, ch, z, x, y);
+    Sound_PlayVoice(g_Sound, id, ch, z, x, y);
 }
 
 inline int Slot(BattleUnit *s)

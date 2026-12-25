@@ -85,7 +85,7 @@ extern "C" void Number_DrawEx(
             int c = col;
             if (mark[i] == 1 && col2)
                 c = col2;
-            Gfx_DrawSprite(c, 0, 0, id, layer, prio, p.x, p.y, 1.0f, 1.0f, 0.0f);
+            Gfx_DrawSprite(p.x, p.y, 1.0f, 1.0f, 0.0f, c, 0, 0, id, layer, prio);
         }
         p.x += size->x;
     }

@@ -2033,7 +2033,7 @@ int *ScriptOp_GameFlow(Script *script)
 
 inline void PlayVoice(Sound *sound, int id, int ch, unsigned char z, int x, int y)
 {
-    Sound_PlayVoice((SoundView *)sound, id, ch, z, x, y);
+    Sound_PlayVoice((Sound *)sound, id, ch, z, x, y);
 }
 
 int *ScriptOp_Sound(Script *script)
@@ -2093,7 +2093,7 @@ int *ScriptOp_Sound(Script *script)
         z = *c;
         {
             unsigned char q = 0;
-            Sound_PlayVoice((SoundView *)g_Sound, x, 1, q, y, z);
+            Sound_PlayVoice(g_Sound, x, 1, q, y, z);
         }
         break;
     }
@@ -2106,7 +2106,7 @@ int *ScriptOp_Sound(Script *script)
         z = *c;
         {
             unsigned char q = 0;
-            Sound_PlayVoice((SoundView *)g_Sound, x, 0, q, y, z);
+            Sound_PlayVoice(g_Sound, x, 0, q, y, z);
         }
         break;
     }
@@ -2243,7 +2243,7 @@ int *ScriptOp_Sound(Script *script)
                 id = Save_SelectByPlayer(v);
                 {
                     unsigned char q = 0;
-                    Sound_PlayVoice((SoundView *)g_Sound, id, 1, q, 0, 0x7F);
+                    Sound_PlayVoice(g_Sound, id, 1, q, 0, 0x7F);
                 }
             }
         }

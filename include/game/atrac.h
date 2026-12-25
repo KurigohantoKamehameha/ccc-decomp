@@ -3,8 +3,13 @@
 
 #include "game/vec.h"
 
+typedef struct AtracFile {
+    int data;
+    int size;
+} AtracFile;
+
 typedef struct Atrac {
-    int name;
+    const char *name;
     void * heapBuffer;
     int bufferSize;
     int channel;
@@ -19,8 +24,7 @@ typedef struct Atrac {
     int loopFiles[2];
     int loopIndex;
     int binder;
-    int memFile;
-    int memFileSize;
+    AtracFile file;
 } Atrac;
 
 #endif

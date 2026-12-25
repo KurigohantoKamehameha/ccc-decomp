@@ -127,7 +127,7 @@ void DungeonLog_PushCharaMsg(void *lArg, int id, int arg2)
 
 static inline void PlayVoice(int id, bool k)
 {
-    Sound_PlayVoice((SoundView *)g_Sound, id, 1, k, 0, 0x7F);
+    Sound_PlayVoice(g_Sound, id, 1, k, 0, 0x7F);
 }
 
 void DungeonLog_Update(DungeonHud *dungeonHud)

@@ -39,6 +39,7 @@ void Text_Draw(
     float, float, float, float, int, int, const char *, int, unsigned int, int, unsigned int, int, int, int, int);
 void Text_DrawTwoColor(float, float, float, float, int, int, const char *, int, unsigned int, unsigned int, int,
     unsigned int, int, int, int, int);
+extern int (*g_RenderTaskDrawers[1])(MobLayout *, RenderTask *);
 }
 
 void RenderTask_Clear(void *renderTask)
@@ -898,6 +899,261 @@ int RenderTask_DrawScreenFrame(MobLayout *mobLayout, MobPart *mobPart)
     SkillIcon *skillIcon = (SkillIcon *)SkillIcon_Get();
     if (skillIcon) {
         SkillIcon_RequestFromFrame(skillIcon);
+    }
+    return 1;
+}
+
+void RenderTask_Draw(MobLayout *mobLayout, RenderTask *element)
+{
+    int r = 0;
+    if (element->type != -1)
+        r = g_RenderTaskDrawers[element->type & 0xFFFF](mobLayout, element);
+    if (!r) {
+        Vec4A v;
+        Mat4A matrix;
+        TexColorVertex verts[4];
+        memcpy(&matrix, &element->matrix, 0x40);
+        if (element->flags & 0x20) {
+            Vec2W a, b, d, q;
+            d.x = matrix.m[12] - ((LayoutCamera *)g_LayoutCamera)->pos.x;
+            d.y = matrix.m[13] - ((LayoutCamera *)g_LayoutCamera)->pos.y;
+            b = d;
+            a = b;
+            matrix.m[12] = a.x;
+            matrix.m[13] = a.y;
+            if (((LayoutCamera *)g_LayoutCamera)->scale != 1.0f)
+                Vfpu_Mat4Mul(&matrix, (Mat4A *)&g_LayoutCameraMatrix, &matrix);
+            element->position[0].base = matrix.m[12];
+            element->position[1].base = matrix.m[13];
+            element->position[2].base = matrix.m[14];
+        }
+        if (element->color.current.a && !(element->flags & 4)) {
+            TexRef *texRef = TexBank_GetImage(element->frame);
+            if (texRef) {
+                int i;
+                v.x = -(float)texRef->halfWidth;
+                v.y = -(float)texRef->halfHeight;
+                v.z = 0.0f;
+                v.w = 1.0f;
+                Vfpu_Mat4TransformVec4(&v, &matrix, &v);
+                verts[0].x = v.x;
+                verts[0].y = v.y;
+                verts[0].z = v.z;
+                v.x = (float)texRef->halfWidth;
+                v.y = -(float)texRef->halfHeight;
+                v.z = 0.0f;
+                v.w = 1.0f;
+                Vfpu_Mat4TransformVec4(&v, &matrix, &v);
+                verts[1].x = v.x;
+                verts[1].y = v.y;
+                verts[1].z = v.z;
+                v.x = -(float)texRef->halfWidth;
+                v.y = (float)texRef->halfHeight;
+                v.z = 0.0f;
+                v.w = 1.0f;
+                Vfpu_Mat4TransformVec4(&v, &matrix, &v);
+                verts[2].x = v.x;
+                verts[2].y = v.y;
+                verts[2].z = v.z;
+                v.x = (float)texRef->halfWidth;
+                v.y = (float)texRef->halfHeight;
+                v.z = 0.0f;
+                v.w = 1.0f;
+                Vfpu_Mat4TransformVec4(&v, &matrix, &v);
+                verts[3].x = v.x;
+                verts[3].y = v.y;
+                verts[3].z = v.z;
+                for (i = 0; i < 4; i++)
+                    verts[i].color = element->color.current.word;
+                verts[0].u = 0.0f;
+                verts[0].v = 0.0f;
+                verts[1].u = texRef->width;
+                verts[1].v = 0.0f;
+                verts[2].u = 0.0f;
+                verts[2].v = texRef->height;
+                verts[3].u = texRef->width;
+                verts[3].v = texRef->height;
+                if (texRef->texture && (texRef->texture->image->flags & 1))
+                    Gfx_DrawTiledImage(0.0f, 0.0f, verts, element->blend, element->flip, element->frame,
+                        mobLayout->layer, element->priority);
+                else
+                    Gfx_DrawPoly(verts, 0.0f, 0.0f, element->blend, element->flip, element->frame, mobLayout->layer,
+                        element->priority);
+            }
+        }
+    }
+}
+
+typedef struct CircleTaskData {
+    float radius;
+    int segments;
+} CircleTaskData;
+
+int RenderTask_DrawCircle(MobLayout *mobLayout, RenderTask *task)
+{
+    CircleTaskData *data = (CircleTaskData *)task->data;
+    int r = 1;
+    if (task->color.current.a) {
+        Mat4 matrix;
+        memcpy(&matrix, &task->matrix, sizeof(Mat4));
+        RenderTask_ApplyCamera((Mat4A *)&matrix, task);
+        Gfx_DrawCircle(matrix.m[12], matrix.m[13], task->scale[0].base, task->scale[1].base, data->radius,
+            data->segments, task->color.current.word, task->blend, task->frame, mobLayout->layer, task->priority);
+    }
+    return r;
+}
+
+typedef struct CircleGradientTaskData {
+    float radius;
+    int segments;
+    LayoutColor centerColor;
+    LayoutColor edgeColor;
+} CircleGradientTaskData;
+
+extern "C" {
+int RenderTask_DrawCircleGradient(MobLayout *mobLayout, RenderTask *task)
+{
+    CircleGradientTaskData *data = (CircleGradientTaskData *)task->data;
+    int r = 1;
+    if (task->color.current.a) {
+        Mat4 matrix;
+        LayoutColor k0, k1;
+        memcpy(&matrix, &task->matrix, sizeof(Mat4));
+        RenderTask_ApplyCamera((Mat4A *)&matrix, task);
+        k0.word = data->centerColor.word;
+        k1.word = data->edgeColor.word;
+        k0.a = data->centerColor.a * (float)task->color.current.a / 255.0f;
+        k1.a = data->edgeColor.a * (float)task->color.current.a / 255.0f;
+        Gfx_DrawCircleGradient(matrix.m[12], matrix.m[13], task->scale[0].base, task->scale[1].base, data->radius,
+            data->segments, k0.word, k1.word, task->blend, task->frame, mobLayout->layer, task->priority);
+    }
+    return r;
+}
+}
+
+typedef struct RingTaskData {
+    float radius;
+    float radius2;
+    int segments;
+} RingTaskData;
+
+int RenderTask_DrawRing(MobLayout *mobLayout, RenderTask *task)
+{
+    RingTaskData *data = (RingTaskData *)task->data;
+    int r = 1;
+    if (task->color.current.a) {
+        Mat4 matrix;
+        memcpy(&matrix, &task->matrix, sizeof(Mat4));
+        RenderTask_ApplyCamera((Mat4A *)&matrix, task);
+        Gfx_DrawRing(matrix.m[12], matrix.m[13], task->scale[0].base, task->scale[1].base, data->radius, data->radius2,
+            data->segments, task->color.current.word, task->blend, task->frame, mobLayout->layer, task->priority);
+    }
+    return r;
+}
+
+typedef struct RingGradientTaskData {
+    float radius;
+    float radius2;
+    int segments;
+    LayoutColor color1;
+    LayoutColor color2;
+} RingGradientTaskData;
+
+extern "C" {
+int RenderTask_DrawRingGradient(MobLayout *mobLayout, RenderTask *task)
+{
+    RingGradientTaskData *data = (RingGradientTaskData *)task->data;
+    int r = 1;
+    if (task->color.current.a) {
+        LayoutColor k0, k1;
+        Mat4A matrix;
+        memcpy(&matrix, &task->matrix, sizeof(Mat4A));
+        RenderTask_ApplyCamera(&matrix, task);
+        k0.word = data->color1.word;
+        k1.word = data->color2.word;
+        k0.a = data->color1.a * (float)task->color.current.a / 255.0f;
+        k1.a = data->color2.a * (float)task->color.current.a / 255.0f;
+        Gfx_DrawRingGradient(matrix.m[12], matrix.m[13], task->scale[0].base, task->scale[1].base, data->radius,
+            data->radius2, data->segments, k0.word, k1.word, task->blend, task->frame, mobLayout->layer,
+            task->priority);
+    }
+    return r;
+}
+}
+
+int RenderTask_DrawPortrait(void *a0, RenderTask *renderTask)
+{
+    if (renderTask->frame != -1) {
+        MobLayout *res = (MobLayout *)LayoutRes_Get(0x20, 1);
+        RenderTask *part = &((RenderTask *)res->parts)[(int)renderTask->param];
+        if (part->color.current.a) {
+            int hi = renderTask->frame >> 16;
+            int lo = renderTask->frame & 0xFFFF;
+            int bg = hi;
+            switch (hi) {
+            case 0x87:
+                bg = 0x5A;
+                break;
+            case 0x88:
+                bg = 0x5B;
+                break;
+            case 0x89:
+                bg = 0x5C;
+                break;
+            case 0x8A:
+                bg = 0x7F;
+                break;
+            case 0x8B:
+                bg = 0x50;
+                break;
+            case 0x8C:
+                bg = 0x51;
+                break;
+            case 0x8D:
+                bg = 0x82;
+                break;
+            case 0x8E:
+                bg = 0x69;
+                break;
+            case 0x8F:
+                bg = 0x52;
+                break;
+            case 0x90:
+                bg = 0x81;
+                break;
+            case 0x91:
+                bg = 0x7C;
+                break;
+            case 0x92:
+                bg = 0x72;
+                break;
+            case 0x93:
+                bg = 0x7B;
+                break;
+            }
+            TexRef *texRef = TexBank_GetImage(bg << 16);
+            if (texRef) {
+                if (g_NamePlateLayer < 0)
+                    Gfx_DrawSprite(part->matrix.m[12] + (float)texRef->halfWidth,
+                        part->matrix.m[13] + (float)texRef->halfHeight, 1.0f, 1.0f, 0.0f, part->color.current.word,
+                        renderTask->blend, part->flip, bg << 16, 0, part->priority + 5);
+                else
+                    Gfx_DrawSprite(part->matrix.m[12] + (float)texRef->halfWidth,
+                        part->matrix.m[13] + (float)texRef->halfHeight, 1.0f, 1.0f, 0.0f, part->color.current.word,
+                        renderTask->blend, part->flip, bg << 16, g_NamePlateLayer, part->priority + 5);
+            }
+            texRef = TexBank_GetImage((hi << 16) | lo);
+            if (texRef) {
+                if (g_NamePlateLayer < 0)
+                    Gfx_DrawSprite(part->matrix.m[12] + (float)texRef->halfWidth,
+                        part->matrix.m[13] + (float)texRef->halfHeight, 1.0f, 1.0f, 0.0f, part->color.current.word,
+                        renderTask->blend, part->flip, (hi << 16) | lo, 0, part->priority + 5);
+                else
+                    Gfx_DrawSprite(part->matrix.m[12] + (float)texRef->halfWidth,
+                        part->matrix.m[13] + (float)texRef->halfHeight, 1.0f, 1.0f, 0.0f, part->color.current.word,
+                        renderTask->blend, part->flip, (hi << 16) | lo, g_NamePlateLayer, part->priority + 5);
+            }
+        }
     }
     return 1;
 }

@@ -12,6 +12,45 @@
 #include "game/field_effect_funcs.h"
 #include "game/file_funcs.h"
 
+extern "C" {
+extern int g_LoadedEffectPacks[1];
+extern int g_LoadedEffectPackCount;
+extern int __vec_new(void *, int, int, void *);
+}
+
+EffectSlot *EffectSlots_Find(Effect *effect)
+{
+    EffectSlot *slot = g_EffectSlots;
+    for (int i = 0; i < 36; i++, slot++) {
+        if ((int)slot->effect == 0)
+            continue;
+        if ((int)slot->effect == (int)effect)
+            return slot;
+    }
+    return 0;
+}
+
+void EffectSlots_Clear(void)
+{
+    int i;
+    EffectSlot *slot;
+    int j;
+    for (i = 0, slot = g_EffectSlots; i < 36; i++, slot++) {
+        if (slot->effect) {
+            Effect_Delete(slot->effect);
+            *slot = EffectSlot();
+        }
+    }
+    for (j = 0; j < g_LoadedEffectPackCount; j++) {
+        if (g_LoadedEffectPacks[j]) {
+            EffectSystem_RemovePack(g_LoadedEffectPacks[j]);
+            File_Free((void *)g_LoadedEffectPacks[j]);
+            g_LoadedEffectPacks[j] = 0;
+        }
+    }
+    g_LoadedEffectPackCount = 0;
+}
+
 void EffectSlots_SpawnAt(int key, Vec3 *position)
 {
     Effect *effect = EffectSystem_Create(key, 1);
@@ -328,4 +367,9 @@ void *EffectSlot_Ctor(void *slotArg)
     slot->time = -1.0f;
     slot->f0C = -1;
     return slot;
+}
+
+void EffectSlots_InitGlobal(void)
+{
+    __vec_new(&g_EffectSlots, 0x24, 0x10, (void *)EffectSlot_Ctor);
 }

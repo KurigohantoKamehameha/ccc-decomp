@@ -118,7 +118,7 @@ extern Pad g_Pad;
 
 inline void Voice(int id, bool lp)
 {
-    Sound_PlayVoice((SoundView *)g_Sound, id, 0, lp, 0, 0x7F);
+    Sound_PlayVoice(g_Sound, id, 0, lp, 0, 0x7F);
 }
 
 inline void Play(int id, bool ch)
@@ -139,7 +139,7 @@ void GameOverMenu_UpdateMain(GameOver *gameOver)
         Mob_Play(gameOver->mob, -1, 2, 0);
         if (!Sound_IsVoicePlaying((Sound *)g_Sound, 0x2E)) {
             unsigned char z = 0;
-            Sound_PlayVoice((SoundView *)g_Sound, 0x2E, 0, z, 0, 0x7F);
+            Sound_PlayVoice(g_Sound, 0x2E, 0, z, 0, 0x7F);
         }
         gameOver->step = 1;
         break;

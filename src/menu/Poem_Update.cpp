@@ -27,7 +27,7 @@ extern Seq D_089BD460[1];
 static inline void PlayVoice(int id)
 {
     int z = 0;
-    Sound_PlayVoice((SoundView *)g_Sound, id, 1, z, 0, 0x7F);
+    Sound_PlayVoice(g_Sound, id, 1, z, 0, 0x7F);
 }
 
 void Poem_Update(Poem *o)

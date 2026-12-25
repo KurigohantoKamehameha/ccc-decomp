@@ -197,7 +197,7 @@ void DungeonDamage_Draw(DungeonDamage *dungeonDamage)
             unsigned int col = (s->color.rgba[3] << 24) | (((dungeonDamage->slots[i].color >> 16) & 0xFF) << 16) |
                                (((dungeonDamage->slots[i].color >> 8) & 0xFF) << 8) |
                                (dungeonDamage->slots[i].color & 0xFF);
-            Gfx_DrawSprite(col, 0, 0, tbl[buf[j] - '0'], 0, s->priority, x, y, 1.0f, 1.0f, 0.0f);
+            Gfx_DrawSprite(x, y, 1.0f, 1.0f, 0.0f, col, 0, 0, tbl[buf[j] - '0'], 0, s->priority);
             j++;
         }
     }

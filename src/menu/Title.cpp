@@ -476,7 +476,7 @@ void Title_UpdateMenu(void *titleArg)
         title->menuMob->flags |= 1;
         int z = 0;
         title->step = 1;
-        Sound_PlayVoice((SoundView *)g_Sound, 0, 0, z, 0, 0x7F);
+        Sound_PlayVoice(g_Sound, 0, 0, z, 0, 0x7F);
         Effect *e = title->startEffect = EffectSystem_Create(0x2032348, 1);
         if (e)
             e->flags |= 0x8000;
@@ -615,7 +615,7 @@ void Title_CheckInstall(Title *title)
     case 40: {
         Mob_Play(self->mob, -1, 13, 0);
         int z = 0;
-        Sound_PlayVoice((SoundView *)g_Sound, 0, 0, z, 0, 0x7F);
+        Sound_PlayVoice(g_Sound, 0, 0, z, 0, 0x7F);
         self->installState = 50;
         break;
     }

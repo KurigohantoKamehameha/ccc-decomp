@@ -343,8 +343,8 @@ int Gfx_DrawPoly(TexColorVertex *src, float dx, float dy, int blend, int flip, i
     return 0;
 }
 
-int Gfx_DrawCircle(int segments, int color, int blend, int texture, int layer, int priority, float centerX,
-    float centerY, float scaleX, float scaleY, float radius)
+int Gfx_DrawCircle(float centerX, float centerY, float scaleX, float scaleY, float radius, int segments, int color,
+    int blend, int texture, int layer, int priority)
 {
     GfxCircleCmd *cmd = (GfxCircleCmd *)GfxCmd_New(0x30);
     if (!cmd)
@@ -364,8 +364,8 @@ int Gfx_DrawCircle(int segments, int color, int blend, int texture, int layer, i
     return 1;
 }
 
-int Gfx_DrawCircleGradient(int segments, int centerColor, int edgeColor, int blend, int texture, int layer,
-    int priority, float centerX, float centerY, float scaleX, float scaleY, float radius)
+int Gfx_DrawCircleGradient(float centerX, float centerY, float scaleX, float scaleY, float radius, int segments,
+    int centerColor, int edgeColor, int blend, int texture, int layer, int priority)
 {
     GfxCircleCmd *cmd = (GfxCircleCmd *)GfxCmd_New(0x30);
     if (!cmd)
@@ -385,8 +385,8 @@ int Gfx_DrawCircleGradient(int segments, int centerColor, int edgeColor, int ble
     return 1;
 }
 
-int Gfx_DrawRing(int segments, int color, int blend, int texture, int layer, int priority, float centerX, float centerY,
-    float scaleX, float scaleY, float radius, float radius2)
+int Gfx_DrawRing(float centerX, float centerY, float scaleX, float scaleY, float radius, float radius2, int segments,
+    int color, int blend, int texture, int layer, int priority)
 {
     GfxRingCmd *cmd = (GfxRingCmd *)GfxCmd_New(0x34);
     if (!cmd)
@@ -407,8 +407,8 @@ int Gfx_DrawRing(int segments, int color, int blend, int texture, int layer, int
     return 0;
 }
 
-int Gfx_DrawRingGradient(int segments, int color, int color2, int blend, int texture, int layer, int priority,
-    float centerX, float centerY, float scaleX, float scaleY, float radius, float radius2)
+int Gfx_DrawRingGradient(float centerX, float centerY, float scaleX, float scaleY, float radius, float radius2,
+    int segments, int color, int color2, int blend, int texture, int layer, int priority)
 {
     GfxRingCmd *cmd = (GfxRingCmd *)GfxCmd_New(0x34);
     if (!cmd)
@@ -454,8 +454,8 @@ int Gfx_DrawTriangle(
     return 0;
 }
 
-int Gfx_DrawSprite(int color, int blend, int flip, int tex, int layer, int priority, float x, float y, float scaleX,
-    float scaleY, float rotation)
+int Gfx_DrawSprite(float x, float y, float scaleX, float scaleY, float rotation, int color, int blend, int flip,
+    int tex, int layer, int priority)
 {
     TexRef *texture = TexBank_GetImage(tex);
     GfxQuadCmd *cmd;

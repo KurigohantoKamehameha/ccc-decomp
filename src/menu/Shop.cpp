@@ -565,7 +565,7 @@ void Shop_PlayRandomVoice3(Shop *shop)
 {
     unsigned int i = rnd() % 3u;
     int resume = 0;
-    Sound_PlayVoice((SoundView *)g_Sound, g_ShopVoices3[i], 1, resume, 0, 0x7F);
+    Sound_PlayVoice(g_Sound, g_ShopVoices3[i], 1, resume, 0, 0x7F);
 }
 
 extern char g_ShopVoices5[1];
@@ -576,7 +576,7 @@ void Shop_PlayRandomVoice5(Shop *shop)
     int iVar1;
     iVar1 = rand();
     new_var = 0;
-    Sound_PlayVoice((SoundView *)g_Sound,
+    Sound_PlayVoice(g_Sound,
         *((unsigned int *)((((((((iVar1 * 0x343fd) + 0x269ec3U) >> 0x10) & 0x7fff) & 0xFFFF) % 5) * 4) +
                            ((int)g_ShopVoices5))),
         1, new_var, 0, 0x7f);
@@ -588,7 +588,7 @@ void Shop_PlayCharacterVoice(Shop *shop)
     int z = 0;
     if (g_Save.servantId == CHARA_GILGAMESH)
         id = 0x2A62;
-    Sound_PlayVoice((SoundView *)g_Sound, (int)((char *)id), 1, z, 0, 0x7F);
+    Sound_PlayVoice(g_Sound, (int)((char *)id), 1, z, 0, 0x7F);
 }
 
 void Shop_PlayCategoryVoice(Shop *shop)
@@ -622,7 +622,7 @@ void Shop_PlayCategoryVoice(Shop *shop)
     }
     if (id >= 0) {
         int z = 0;
-        Sound_PlayVoice((SoundView *)g_Sound, (int)((char *)id), 1, z, 0, 0x7F);
+        Sound_PlayVoice(g_Sound, (int)((char *)id), 1, z, 0, 0x7F);
     }
 }
 
@@ -1273,7 +1273,7 @@ void Shop_PlayFirstVoice(Shop *menu)
         Flag_Set(FLAG_SHOPKEEPER7_GREETED, 0);
     }
     int delay = 0;
-    Sound_PlayVoice((SoundView *)g_Sound, (int)((char *)voice), 1, delay, 0, 127);
+    Sound_PlayVoice(g_Sound, (int)((char *)voice), 1, delay, 0, 127);
 }
 
 struct __attribute__((aligned(16))) V3 {

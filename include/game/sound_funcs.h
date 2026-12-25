@@ -3,7 +3,7 @@
 
 typedef struct Atrac Atrac;
 typedef struct Sound Sound;
-typedef struct SoundView SoundView;
+typedef struct SoundBankList SoundBankList;
 typedef struct Vec3 Vec3;
 
 #ifdef __cplusplus
@@ -31,7 +31,7 @@ int Sound_PlaySe(Sound *s, int id, int a, int b, unsigned char flag, int c, int 
 void Sound_PlaySeAt(int p0, int p1, float arg2, float arg3, float arg4, float arg5);
 int Sound_PlaySeAtPos(int snd, int id, void *c, float a, float b, float d, float e);
 int Sound_PlaySeIndex(Sound *s, int id, unsigned char c, int d, int e, int f);
-int Sound_PlayVoice(SoundView *s, int id, int ch, unsigned char resume, int fade, int vol);
+int Sound_PlayVoice(Sound *s, int id, int ch, unsigned char resume, int fade, int vol);
 void Sound_QueueSe(Sound *s, int a, int b, unsigned char c, int d, int e, int f);
 int Sound_ReleaseAllBanks(Sound *o);
 void Sound_ReleaseSe(int unused, int id, int fade);
@@ -49,7 +49,7 @@ void Sound_StopNote(int id, int n);
 void Sound_StopStream(Sound *s);
 void Sound_StopVoice(Sound *sound, int i, int n);
 void Sound_StopVoiceById(int arg0, int arg1, int arg2);
-int Sound_UnloadBank(Sound *sound, int id);
+int Sound_UnloadBank(SoundBankList *banks, int id);
 void Sound_Update(Sound *s);
 void Sound_UpdateQueuedSe(Sound *o);
 void Sound_UpdateSePos(Sound *mgr, int h, const Vec3 *pos, float near, float far, float volNear, float volFar);

@@ -453,7 +453,7 @@ void Gallery_UpdateMovie(Gallery *gallery)
     case 3: {
         int id = gallery->voiceId;
         int play = 1;
-        Sound_PlayVoice((SoundView *)g_Sound, id, 0, play, 30, 127);
+        Sound_PlayVoice(g_Sound, id, 0, play, 30, 127);
         Gallery_SetState((ScreenState *)&gallery->sequence, Gallery_UpdateSelect_method, 0);
         break;
     }

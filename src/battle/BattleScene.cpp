@@ -217,7 +217,7 @@ void Battle_PlayVoice(Battle *battle, int arg1, int arg2)
         s = g_BattleVoiceBases[v];
         snd = g_Sound;
         z = 0;
-        Sound_PlayVoice((SoundView *)snd, (int)s, 1, z, 0, 0x7F);
+        Sound_PlayVoice((Sound *)snd, (int)s, 1, z, 0, 0x7F);
     }
 }
 
@@ -415,7 +415,7 @@ void Battle_StartBgm(Battle *battle)
     int track = BattleBgm_Find((int)((void *)battle->battleArea), second, first);
     if (battle->savedTrack != track) {
         int pan = 0;
-        Sound_PlayVoice((SoundView *)g_Sound, (int)((char *)track), 0, pan, 0, 0x7F);
+        Sound_PlayVoice(g_Sound, (int)((char *)track), 0, pan, 0, 0x7F);
     } else {
         battle->savedTrack = -1;
     }
@@ -880,7 +880,7 @@ void Battle_PlayStartVoice(Battle *battle, int who)
         battle->startVoice = k;
         int z = 0;
         int id = g_BattleStartVoices[k][who];
-        Sound_PlayVoice((SoundView *)g_Sound, id, 1, z, 0, 0x7F);
+        Sound_PlayVoice(g_Sound, id, 1, z, 0, 0x7F);
     } else {
         T t;
         BattleUnit *u;

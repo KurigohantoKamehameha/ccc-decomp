@@ -346,7 +346,7 @@ void Battle_PlayTurnVoice(Battle *battle)
                 }
             }
             if (vo != -1) {
-                Sound_PlayVoice((SoundView *)g_Sound, vo, 1, z, 0, 0x7F);
+                Sound_PlayVoice(g_Sound, vo, 1, z, 0, 0x7F);
             }
         }
         return;

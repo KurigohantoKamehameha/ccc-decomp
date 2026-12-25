@@ -115,7 +115,7 @@ inline void FreePool(Pool *p)
 
 inline void Voice(Sound *p, int v, int a, bool b, int c, int d)
 {
-    Sound_PlayVoice((SoundView *)p, v, a, b, c, d);
+    Sound_PlayVoice((Sound *)p, v, a, b, c, d);
 }
 
 inline void Help(Q &q, signed char n)
