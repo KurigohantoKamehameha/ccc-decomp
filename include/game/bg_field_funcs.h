@@ -3,6 +3,7 @@
 
 typedef struct Actor Actor;
 typedef struct BgField BgField;
+typedef struct BgLight BgLight;
 typedef struct BgFieldView BgFieldView;
 typedef struct FieldMapPack FieldMapPack;
 typedef struct Vec3 Vec3;
@@ -59,7 +60,7 @@ int BgField_GetCurrentModel(int arg0);
 int BgField_GetDesign(void);
 void *BgField_GetFog(void);
 int BgField_GetId(void);
-void *BgField_GetLight(void);
+BgLight *BgField_GetLight(void);
 int BgField_GetLightBox(void);
 int BgField_GetMap(void);
 int BgField_GetModel(void *arg0, int arg1);

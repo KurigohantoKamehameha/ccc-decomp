@@ -8,6 +8,16 @@ typedef struct BgFieldPalette {
     int count;
 } BgFieldPalette;
 
+typedef struct BgLight {
+    int lightBox;
+    int enabled;
+    char pad8[0x8];
+    Vec3WA direction;
+    Vec3WA position;
+    int shadowColor;
+    char pad34[0xC];
+} BgLight;
+
 typedef struct BgField {
     int id;
     unsigned int flags;
@@ -25,15 +35,7 @@ typedef struct BgField {
     float fogNear;
     float fogFar;
     char pad98[0x8];
-    char light[4];
-    int lightOn;
-    char padA8[0x8];
-    Vec3 lightDirection;
-    char padBC[0x4];
-    Vec3 lightPosition;
-    char padCC[0x4];
-    int shadowColor;
-    char padD4[0xC];
+    BgLight light;
     char wave[4];
     char padE4[0x8];
     int dungeonAnimTime;

@@ -1,3 +1,5 @@
+#include "game/bg_field.h"
+#include "game/bg_field_funcs.h"
 #include "game/vec.h"
 #include "game/shadow.h"
 #include "game/collision.h"
@@ -24,14 +26,8 @@ typedef struct Act {
     float x, y, z;
 } Act;
 
-typedef struct Sys {
-    char p0[0x30];
-    int color;
-} Sys;
-
 extern "C" {
 extern Off D_08A29888[21];
-Sys *BgField_GetLight(void);
 }
 
 void Shadow_DrawOnGround(Shadow *o, CollisionMesh *collisionMesh, int *seen, int unused, void *a, float alpha)
@@ -105,7 +101,7 @@ void Shadow_DrawOnGround(Shadow *o, CollisionMesh *collisionMesh, int *seen, int
                         v[0].y += 0.01f;
                         v[1].y += 0.01f;
                         v[2].y += 0.01f;
-                        col = BgField_GetLight()->color;
+                        col = BgField_GetLight()->shadowColor;
                         Shadow_DrawTriangle((Vec4 *)v, -1,
                             ((int)(alpha * 255.0f) & 0xFF) << 24 | (col >> 16 & 0xFF) << 16 | (col >> 8 & 0xFF) << 8 |
                                 (col & 0xFF));

@@ -372,14 +372,14 @@ void BgField_ApplyParam(BgField *bgField, int id)
         memcpy(x->colors, info.filterColors, sizeof(x->colors));
     }
     if (info.lightOn) {
-        bgField->lightOn = info.lightOn;
-        bgField->lightDirection.x = info.lightDirection.x;
-        bgField->lightDirection.y = info.lightDirection.y;
-        bgField->lightDirection.z = info.lightDirection.z;
-        bgField->lightPosition.x = info.lightPosition.x;
-        bgField->lightPosition.y = info.lightPosition.y;
-        bgField->lightPosition.z = info.lightPosition.z;
-        bgField->shadowColor = info.shadowColor;
+        bgField->light.enabled = info.lightOn;
+        bgField->light.direction.x = info.lightDirection.x;
+        bgField->light.direction.y = info.lightDirection.y;
+        bgField->light.direction.z = info.lightDirection.z;
+        bgField->light.position.x = info.lightPosition.x;
+        bgField->light.position.y = info.lightPosition.y;
+        bgField->light.position.z = info.lightPosition.z;
+        bgField->light.shadowColor = info.shadowColor;
     }
     if (info.poisonOn) {
         bgField->poisonRate.x = info.poisonRate.x;

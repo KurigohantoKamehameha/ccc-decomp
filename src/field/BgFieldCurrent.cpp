@@ -142,12 +142,12 @@ void BgField_SetCurrentModelFlags(int p0, int p1)
     BgField_SetModelFlags((BgField *)r0, p0, p1);
 }
 
-void *BgField_GetLight(void)
+BgLight *BgField_GetLight(void)
 {
     BgField *p = (BgField *)BgField_Get();
     if (!p)
         return 0;
-    return p->light;
+    return &p->light;
 }
 
 struct S1;

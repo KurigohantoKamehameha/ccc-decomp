@@ -1,3 +1,5 @@
+#include "game/bg_field.h"
+#include "game/bg_field_funcs.h"
 #include "game/shadow.h"
 #include "game/camera.h"
 #include "game/camera_funcs.h"
@@ -25,7 +27,6 @@ extern "C" {
 extern char D_089BE4D8[];
 extern char D_089BE4E4[];
 char *sceGeEdramGetAddr(void);
-char *BgField_GetLight(void);
 }
 
 void Shadow_RenderModelStub(Camera *camera)
@@ -258,7 +259,7 @@ void Shadow_RenderModel(Shadow *r, ShadowView *m, unsigned int color)
     pos.z = m->z;
     pos += off;
     eye = pos;
-    dir = *(Vec3WA *)(BgField_GetLight() + 0x10);
+    dir = BgField_GetLight()->direction;
     Normalize(t, dir);
     dir = t;
     dir *= rad * 2.0f;

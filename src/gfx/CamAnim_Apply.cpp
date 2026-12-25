@@ -9,16 +9,6 @@
 
 using namespace vec_ops_plain;
 
-struct CamAnim {
-    CamTrack pos[3];
-    CamTrack look[3];
-    CamTrack rot[3];
-    CamTrack fov;
-    CamTrack roll;
-    int len;
-    int flags;
-};
-
 struct CamAnimView {
     int flags;
     int p4[4];
@@ -44,7 +34,7 @@ void CamAnim_Apply(CamAnim *a, CamAnimView *c, float *time, Vec3WA *origin, bool
 {
     Vec3WA p, s, d, n, base, up, dir, rel;
     Vec3WA *pup = &up;
-    float len = (float)a->len;
+    float len = (float)a->length;
     if (loop) {
         if (len < *time)
             *time = 0.0f;
@@ -52,7 +42,7 @@ void CamAnim_Apply(CamAnim *a, CamAnimView *c, float *time, Vec3WA *origin, bool
         if (len < *time)
             *time = len;
     }
-    CamAnim_SamplePosition((Vec3 *)&p, a->pos, *time);
+    CamAnim_SamplePosition((Vec3 *)&p, a->position, *time);
     base = p;
     up.x = 0.0f;
     up.y = 1.0f;
@@ -75,7 +65,7 @@ void CamAnim_Apply(CamAnim *a, CamAnimView *c, float *time, Vec3WA *origin, bool
         Mat44A m;
         Vec4A r, f;
         Vec3WA v;
-        CamAnim_SampleAngles((Vec3 *)&ang, a->rot, *time);
+        CamAnim_SampleAngles((Vec3 *)&ang, a->rotation, *time);
         Vfpu_Mat4Identity(&m);
         sceVfpuMatrix4RotX(&m, &m, ang.x * 0.017453292f);
         sceVfpuMatrix4RotY(&m, &m, ang.y * 0.017453292f);
@@ -101,7 +91,7 @@ void CamAnim_Apply(CamAnim *a, CamAnimView *c, float *time, Vec3WA *origin, bool
     } else {
         Vec3WA q, u, v, w;
         Vec3WA *pq = &q;
-        CamAnim_SamplePosition((Vec3 *)&v, a->rot, *time);
+        CamAnim_SamplePosition((Vec3 *)&v, a->rotation, *time);
         Add(u, v, *origin);
         Add(q, u, base);
         c->look = q;
@@ -123,7 +113,7 @@ void CamAnim_Apply(CamAnim *a, CamAnimView *c, float *time, Vec3WA *origin, bool
     }
     if (a->flags & 2) {
         Vec3WA ang;
-        CamAnim_SampleAngles((Vec3 *)&ang, a->rot, *time);
+        CamAnim_SampleAngles((Vec3 *)&ang, a->rotation, *time);
         c->roll = -ang.z;
     } else {
         c->roll = -CamAnim_SampleFocalLength(&a->roll, *time);

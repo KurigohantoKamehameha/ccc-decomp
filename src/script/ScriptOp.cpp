@@ -56,8 +56,17 @@
 #include "game/player_funcs.h"
 #include "game/portrait_funcs.h"
 #include "game/proc_funcs.h"
+#include "game/pad.h"
+#include "game/cam_track.h"
+#include "game/design_parts.h"
+#include "game/dungeon_map.h"
+#include "game/bg_field.h"
+#include "game/bg_field_model.h"
+#include "game/field_scene.h"
 #include "game/render_task.h"
+#include "game/rng.h"
 #include "game/render_task_funcs.h"
+#include "game/rng.h"
 #include "game/res_table_funcs.h"
 #include "game/save.h"
 #include "game/save_dialog_funcs.h"
@@ -70,6 +79,7 @@
 #include "game/script_context_globals.h"
 #include "game/script_funcs.h"
 #include "game/script_strings.h"
+#include "game/script_task.h"
 #include "game/script_op_funcs.h"
 #include "game/script_state.h"
 #include "game/script_task_funcs.h"
@@ -182,14 +192,8 @@ struct ScriptView : Script {
     ScriptView();
 };
 
-struct Task {
-    char p[0x50];
-    unsigned int scriptFlags;
-    char p54[0xE0 - 0x54];
-    char matrix[0x40];
-    int layer;
-    char p124[0x140 - 0x124];
-    Task();
+struct ScriptTaskView : ScriptTask {
+    ScriptTaskView();
 };
 
 inline void *operator new(unsigned int size)
@@ -240,17 +244,17 @@ int *ScriptOp_Control(ScriptView *script)
         script->pc = script->pc + 1;
         break;
     case 5: {
-        Task *t = new Task;
+        ScriptTaskView *t = new ScriptTaskView;
         script->pc = Script_ReadOpOperand(script, script->pc, &a);
         {
-            int r = ScriptTask_LoadFile((ScriptTask *)t, (const char *)script->pc);
+            int r = ScriptTask_LoadFile(t, (const char *)script->pc);
             script->res = r;
             script->res2 = r;
         }
         if (script->flags & SCRIPT_HAS_MATRIX) {
-            t->scriptFlags |= SCRIPT_HAS_MATRIX;
-            memcpy(t->matrix, script->mtx, 0x40);
-            t->layer = script->layer;
+            t->script.flags |= SCRIPT_HAS_MATRIX;
+            memcpy(t->script.mtx, script->mtx, 0x40);
+            t->script.layer = script->layer;
         }
         SkipString(script);
         break;
@@ -361,7 +365,7 @@ int *ScriptOp_Control(ScriptView *script)
         break;
     case 22:
         script->pc = Script_ReadOpOperand(script, script->pc, &a);
-        Script_Update((ScriptView *)*a, 1);
+        Script_Update((Script *)*a, 1);
         break;
     case 23:
         script->pc = Script_ReadOpOperands2(script, script->pc, &a, &b);
@@ -497,18 +501,6 @@ int *ScriptOp_Control(ScriptView *script)
     return script->pc;
 }
 
-struct Rng {
-    unsigned int script;
-
-    Rng() : script(rand()) {}
-
-    unsigned short next()
-    {
-        script = script * 0x343FD + 0x269EC3;
-        return (script >> 16) & 0x7FFF;
-    }
-};
-
 int *ScriptOp_Flow(Script *script)
 {
     int *a;
@@ -635,7 +627,7 @@ int *ScriptOp_Flow(Script *script)
         for (i = 0; i < *e; i++)
             sum += script->pc[i * 2];
         Rng r;
-        int v = r.next() % sum;
+        int v = r.Next() % sum;
         p = script->pc;
         i = 0;
         for (t = v - *p; t >= 0; t -= *p) {
@@ -846,7 +838,7 @@ int *ScriptOp_Memory(Script *script)
     case 22: {
         script->pc = Script_ReadOpOperand(script, script->pc, &a);
         Rng r;
-        int v = r.next() % *a;
+        int v = r.Next() % *a;
         script->res = v;
         script->res2 = v;
         break;
@@ -864,7 +856,7 @@ int *ScriptOp_Memory(Script *script)
         int lo = *a;
         int d = *b - lo;
         Rng r;
-        int v = d + r.next() % lo;
+        int v = d + r.Next() % lo;
         script->res = v;
         script->res2 = v;
         break;
@@ -945,23 +937,6 @@ int *ScriptOp_Compare(Script *script)
     return pc;
 }
 
-typedef struct Cell {
-    float a;
-    float b;
-    float x;
-    float y;
-    float z;
-    unsigned int flags;
-    char p[8];
-} Cell;
-
-typedef struct Row {
-    unsigned int flags;
-    char pad[0x34 - 4];
-    Cell c[13];
-    char tail[480 - 0x34 - 13 * 32];
-} Row;
-
 int *ScriptOp_21(Script *script)
 {
     switch ((script->pc[0] >> 8) & 0xFF) {
@@ -969,9 +944,9 @@ int *ScriptOp_21(Script *script)
         int i = Script_Arg(script, script->pc[1]);
         int j = Script_Arg(script, script->pc[2]);
         int v = Script_Arg(script, script->pc[3]);
-        ((Row *)script->owner->tasks)[i].c[j].b = ((Row *)script->owner->tasks)[i].c[j].a = (float)v;
-        ((Row *)script->owner->tasks)[i].c[j].flags |= 0x80000000;
-        ((Row *)script->owner->tasks)[i].flags |= 3;
+        script->owner->tasks[i].position[j].base = script->owner->tasks[i].position[j].current = (float)v;
+        script->owner->tasks[i].position[j].flags |= 0x80000000;
+        script->owner->tasks[i].flags |= 3;
         script->pc += 4;
         break;
     }
@@ -1008,12 +983,12 @@ int *ScriptOp_21(Script *script)
         int x = Script_Arg(script, script->pc[3]);
         int y = Script_Arg(script, script->pc[4]);
         int z = Script_Arg(script, script->pc[5]);
-        ((Row *)script->owner->tasks)[i].c[j].x = (float)x;
-        ((Row *)script->owner->tasks)[i].c[j].y = (float)y;
-        ((Row *)script->owner->tasks)[i].c[j].z = (float)z;
-        ((Row *)script->owner->tasks)[i].c[j].flags &= ~0x3F;
-        ((Row *)script->owner->tasks)[i].c[j].flags |= 0x80000008;
-        ((Row *)script->owner->tasks)[i].flags |= 1;
+        script->owner->tasks[i].position[j].from = (float)x;
+        script->owner->tasks[i].position[j].to = (float)y;
+        script->owner->tasks[i].position[j].offset = (float)z;
+        script->owner->tasks[i].position[j].flags &= ~0x3F;
+        script->owner->tasks[i].position[j].flags |= 0x80000008;
+        script->owner->tasks[i].flags |= 1;
         script->pc += 6;
         break;
     }
@@ -1021,10 +996,10 @@ int *ScriptOp_21(Script *script)
         int i = Script_Arg(script, script->pc[1]);
         int j = Script_Arg(script, script->pc[2]);
         int z = Script_Arg(script, script->pc[3]);
-        ((Row *)script->owner->tasks)[i].c[j].z = (float)z;
-        ((Row *)script->owner->tasks)[i].c[j].flags &= ~0x3F;
-        ((Row *)script->owner->tasks)[i].c[j].flags |= 0x80000020;
-        ((Row *)script->owner->tasks)[i].flags |= 1;
+        script->owner->tasks[i].position[j].offset = (float)z;
+        script->owner->tasks[i].position[j].flags &= ~0x3F;
+        script->owner->tasks[i].position[j].flags |= 0x80000020;
+        script->owner->tasks[i].flags |= 1;
         script->pc += 4;
         break;
     }
@@ -1034,12 +1009,12 @@ int *ScriptOp_21(Script *script)
         int x = Script_Arg(script, script->pc[3]);
         int y = Script_Arg(script, script->pc[4]);
         int z = Script_Arg(script, script->pc[5]);
-        ((Row *)script->owner->tasks)[i].c[j].x = (float)x;
-        ((Row *)script->owner->tasks)[i].c[j].y = (float)y;
-        ((Row *)script->owner->tasks)[i].c[j].z = (float)z / 100.0f;
-        ((Row *)script->owner->tasks)[i].c[j].flags &= ~0x3F;
-        ((Row *)script->owner->tasks)[i].c[j].flags |= 0x80000008;
-        ((Row *)script->owner->tasks)[i].flags |= 1;
+        script->owner->tasks[i].position[j].from = (float)x;
+        script->owner->tasks[i].position[j].to = (float)y;
+        script->owner->tasks[i].position[j].offset = (float)z / 100.0f;
+        script->owner->tasks[i].position[j].flags &= ~0x3F;
+        script->owner->tasks[i].position[j].flags |= 0x80000008;
+        script->owner->tasks[i].flags |= 1;
         script->pc += 6;
         break;
     }
@@ -1047,7 +1022,7 @@ int *ScriptOp_21(Script *script)
         int i = Script_Arg(script, script->pc[1]);
         int j = Script_Arg(script, script->pc[2]);
         int k = Script_VarIndex(script, script->pc[3]);
-        script->owner->vars[k] = (int)((Row *)script->owner->tasks)[i].c[j].b;
+        script->owner->vars[k] = (int)script->owner->tasks[i].position[j].base;
         script->pc += 4;
         break;
     }
@@ -1063,10 +1038,10 @@ int *ScriptOp_22(Script *script)
         int i = Script_Arg(script, script->pc[1]);
         int j = Script_Arg(script, script->pc[2]);
         int v = Script_Arg(script, script->pc[3]);
-        ((RenderTask *)script->owner->tasks)[i].scale[j].current = (float)v;
-        ((RenderTask *)script->owner->tasks)[i].scale[j].flags &= ~7;
-        ((RenderTask *)script->owner->tasks)[i].scale[j].flags |= 0x80000000;
-        ((RenderTask *)script->owner->tasks)[i].flags |= 3;
+        script->owner->tasks[i].scale[j].current = (float)v;
+        script->owner->tasks[i].scale[j].flags &= ~7;
+        script->owner->tasks[i].scale[j].flags |= 0x80000000;
+        script->owner->tasks[i].flags |= 3;
         pc = script->pc + 4;
         script->pc = pc;
         break;
@@ -1116,10 +1091,10 @@ int *ScriptOp_23(Script *script)
         int i = Script_Arg(script, script->pc[1]);
         int j = Script_Arg(script, script->pc[2]);
         int v = Script_Arg(script, script->pc[3]);
-        ((RenderTask *)script->owner->tasks)[i].rotation[j].current = (float)v;
-        ((RenderTask *)script->owner->tasks)[i].rotation[j].flags &= ~0xF;
-        ((RenderTask *)script->owner->tasks)[i].rotation[j].flags |= 0x80000000;
-        ((RenderTask *)script->owner->tasks)[i].flags |= 3;
+        script->owner->tasks[i].rotation[j].current = (float)v;
+        script->owner->tasks[i].rotation[j].flags &= ~0xF;
+        script->owner->tasks[i].rotation[j].flags |= 0x80000000;
+        script->owner->tasks[i].flags |= 3;
         pc = script->pc + 4;
         script->pc = pc;
         break;
@@ -1128,10 +1103,10 @@ int *ScriptOp_23(Script *script)
         int i = Script_Arg(script, script->pc[1]);
         int j = Script_Arg(script, script->pc[2]);
         int v = Script_Arg(script, script->pc[3]);
-        ((RenderTask *)script->owner->tasks)[i].rotation[j].from = (float)v;
-        ((RenderTask *)script->owner->tasks)[i].rotation[j].flags &= ~0xF;
-        ((RenderTask *)script->owner->tasks)[i].rotation[j].flags |= 0x80000001;
-        ((RenderTask *)script->owner->tasks)[i].flags |= 1;
+        script->owner->tasks[i].rotation[j].from = (float)v;
+        script->owner->tasks[i].rotation[j].flags &= ~0xF;
+        script->owner->tasks[i].rotation[j].flags |= 0x80000001;
+        script->owner->tasks[i].flags |= 1;
         pc = script->pc + 4;
         script->pc = pc;
         break;
@@ -1241,17 +1216,17 @@ int *ScriptOp_Motion(Script *script)
     case 0: {
         int i = Script_Arg(script, script->pc[1]);
         x = Script_Arg(script, script->pc[2]);
-        ((RenderTask *)script->owner->tasks)[i].type = x;
+        script->owner->tasks[i].type = x;
         script->pc += 3;
         break;
     }
     case 1: {
         int i = Script_Arg(script, script->pc[1]);
         x = Script_Arg(script, script->pc[2]);
-        ((RenderTask *)script->owner->tasks)[i].type = x;
+        script->owner->tasks[i].type = x;
         {
             int off = script->pc[3];
-            ((RenderTask *)script->owner->tasks)[i].data = (script->base + off);
+            script->owner->tasks[i].data = (script->base + off);
         }
         script->pc += 4;
         break;
@@ -1260,8 +1235,8 @@ int *ScriptOp_Motion(Script *script)
         int i = Script_Arg(script, script->pc[1]);
         x = Script_Arg(script, script->pc[2]);
         y = Script_Arg(script, script->pc[3]);
-        ((RenderTask *)script->owner->tasks)[i].type = x;
-        ((RenderTask *)script->owner->tasks)[i].param = (TextScroll *)y;
+        script->owner->tasks[i].type = x;
+        script->owner->tasks[i].param = (TextScroll *)y;
         script->pc += 4;
         break;
     }
@@ -1271,30 +1246,30 @@ int *ScriptOp_Motion(Script *script)
         x = Script_Arg(script, script->pc[2]);
         y = Script_Arg(script, script->pc[3]);
         v = Script_Arg(script, script->pc[4]);
-        ((RenderTask *)script->owner->tasks)[i].type = x;
-        ((RenderTask *)script->owner->tasks)[i].param = (TextScroll *)y;
-        ((RenderTask *)script->owner->tasks)[i].param2 = v;
+        script->owner->tasks[i].type = x;
+        script->owner->tasks[i].param = (TextScroll *)y;
+        script->owner->tasks[i].param2 = v;
         script->pc += 5;
         break;
     }
     case 4: {
         int i = Script_Arg(script, script->pc[1]);
         x = Script_Arg(script, script->pc[2]);
-        ((RenderTask *)script->owner->tasks)[i].param = (TextScroll *)x;
+        script->owner->tasks[i].param = (TextScroll *)x;
         script->pc += 3;
         break;
     }
     case 5: {
         int i = Script_Arg(script, script->pc[1]);
         x = Script_Arg(script, script->pc[2]);
-        ((RenderTask *)script->owner->tasks)[i].param2 = x;
+        script->owner->tasks[i].param2 = x;
         script->pc += 3;
         break;
     }
     case 6: {
         int i = Script_Arg(script, script->pc[1]);
         x = Script_Arg(script, script->pc[2]);
-        ((RenderTask *)script->owner->tasks)[i].param3 = x;
+        script->owner->tasks[i].param3 = x;
         script->pc += 3;
         break;
     }
@@ -1302,7 +1277,7 @@ int *ScriptOp_Motion(Script *script)
         int i = Script_Arg(script, script->pc[1]);
         {
             int off = script->pc[2];
-            ((RenderTask *)script->owner->tasks)[i].param = (TextScroll *)(script->base + off);
+            script->owner->tasks[i].param = (TextScroll *)(script->base + off);
         }
         script->pc += 3;
         break;
@@ -1311,7 +1286,7 @@ int *ScriptOp_Motion(Script *script)
         int i = Script_Arg(script, script->pc[1]);
         {
             int off = script->pc[2];
-            ((RenderTask *)script->owner->tasks)[i].param2 = (int)(script->base + off);
+            script->owner->tasks[i].param2 = (int)(script->base + off);
         }
         script->pc += 3;
         break;
@@ -1320,7 +1295,7 @@ int *ScriptOp_Motion(Script *script)
         int i = Script_Arg(script, script->pc[1]);
         {
             int off = script->pc[2];
-            ((RenderTask *)script->owner->tasks)[i].param3 = (int)(script->base + off);
+            script->owner->tasks[i].param3 = (int)(script->base + off);
         }
         script->pc += 3;
         break;
@@ -1329,7 +1304,7 @@ int *ScriptOp_Motion(Script *script)
         int i = Script_Arg(script, script->pc[1]);
         {
             int off = script->pc[2];
-            ((RenderTask *)script->owner->tasks)[i].data = (script->base + off);
+            script->owner->tasks[i].data = (script->base + off);
         }
         script->pc += 3;
         break;
@@ -1340,14 +1315,14 @@ int *ScriptOp_Motion(Script *script)
         i = Script_Arg(script, *script->pc);
         {
             int off = *a;
-            ((RenderTask *)script->owner->tasks)[i].data = script->base + off;
+            script->owner->tasks[i].data = script->base + off;
         }
         script->pc += 1;
         break;
     }
     case 12: {
         int i = Script_Arg(script, script->pc[1]);
-        ((RenderTask *)script->owner->tasks)[i].data = 0;
+        script->owner->tasks[i].data = 0;
         script->pc += 2;
         break;
     }
@@ -1355,20 +1330,19 @@ int *ScriptOp_Motion(Script *script)
         int i = Script_Arg(script, script->pc[1]);
         int n;
         TextScroll *f;
-        ((RenderTask *)script->owner->tasks)[i].type = 9;
+        script->owner->tasks[i].type = 9;
         {
             int off = script->pc[2];
-            ((RenderTask *)script->owner->tasks)[i].data = (script->base + off);
+            script->owner->tasks[i].data = (script->base + off);
         }
         {
             int off = script->pc[3];
-            ((RenderTask *)script->owner->tasks)[i].param = (TextScroll *)(script->base + off);
+            script->owner->tasks[i].param = (TextScroll *)(script->base + off);
         }
-        f = (TextScroll *)(((RenderTask *)script->owner->tasks)[i].param);
+        f = (TextScroll *)(script->owner->tasks[i].param);
         n = 0;
         f->position = 0;
-        Text_Parse((char *)(((RenderTask *)script->owner->tasks)[i].data), f->width, f->height, f->wrap, -1, 0, &n, 0,
-            0, 0, 10);
+        Text_Parse((char *)(script->owner->tasks[i].data), f->width, f->height, f->wrap, -1, 0, &n, 0, 0, 0, 10);
         script->res = n;
         script->res2 = n;
         script->pc += 4;
@@ -1376,7 +1350,7 @@ int *ScriptOp_Motion(Script *script)
     }
     case 51: {
         int i = Script_Arg(script, script->pc[1]);
-        int r = TextTask_GetPos(&((RenderTask *)script->owner->tasks)[i]);
+        int r = TextTask_GetPos(&script->owner->tasks[i]);
         script->res = r;
         script->res2 = r;
         script->pc += 2;
@@ -1385,28 +1359,28 @@ int *ScriptOp_Motion(Script *script)
     case 52: {
         int i = Script_Arg(script, script->pc[1]);
         x = Script_Arg(script, script->pc[2]);
-        TextTask_SetFadeSpan(&((RenderTask *)script->owner->tasks)[i], x);
+        TextTask_SetFadeSpan(&script->owner->tasks[i], x);
         script->pc += 3;
         break;
     }
     case 53: {
         int i = Script_Arg(script, script->pc[1]);
         x = Script_Arg(script, script->pc[2]);
-        TextTask_SetCharDelay(&((RenderTask *)script->owner->tasks)[i], x);
+        TextTask_SetCharDelay(&script->owner->tasks[i], x);
         script->pc += 3;
         break;
     }
     case 54: {
         int i = Script_Arg(script, script->pc[1]);
         x = Script_Arg(script, script->pc[2]);
-        TextTask_SetPos(&((RenderTask *)script->owner->tasks)[i], x);
+        TextTask_SetPos(&script->owner->tasks[i], x);
         script->pc += 3;
         break;
     }
     case 55: {
         int i = Script_Arg(script, script->pc[1]);
         x = Script_Arg(script, script->pc[2]);
-        TextTask_SetWrap(&((RenderTask *)script->owner->tasks)[i], x);
+        TextTask_SetWrap(&script->owner->tasks[i], x);
         script->pc += 3;
         break;
     }
@@ -1416,13 +1390,12 @@ int *ScriptOp_Motion(Script *script)
         TextScroll *f;
         {
             int off = script->pc[2];
-            ((RenderTask *)script->owner->tasks)[i].param = (TextScroll *)(script->base + off);
+            script->owner->tasks[i].param = (TextScroll *)(script->base + off);
         }
-        f = (TextScroll *)(((RenderTask *)script->owner->tasks)[i].param);
+        f = (TextScroll *)(script->owner->tasks[i].param);
         n = 0;
         f->position = 0;
-        Text_Parse((char *)(((RenderTask *)script->owner->tasks)[i].data), f->width, f->height, f->wrap, -1, 0, &n, 0,
-            0, 0, 10);
+        Text_Parse((char *)(script->owner->tasks[i].data), f->width, f->height, f->wrap, -1, 0, &n, 0, 0, 0, 10);
         script->res = n;
         script->res2 = n;
         script->pc += 3;
@@ -1444,7 +1417,7 @@ int *ScriptOp_Motion(Script *script)
     case 58: {
         int i = Script_Arg(script, script->pc[1]);
         x = Script_Arg(script, script->pc[2]);
-        TextTask_SetAlign(&((RenderTask *)script->owner->tasks)[i], x);
+        TextTask_SetAlign(&script->owner->tasks[i], x);
         script->pc += 3;
         break;
     }
@@ -1468,7 +1441,7 @@ int *ScriptOp_Motion(Script *script)
         x = Script_Arg(script, script->pc[2]);
         y = Script_Arg(script, script->pc[3]);
         v = Script_Arg(script, script->pc[4]);
-        ScriptOp_Motion61Stub(script, &((RenderTask *)script->owner->tasks)[i], x, y, v);
+        ScriptOp_Motion61Stub(script, &script->owner->tasks[i], x, y, v);
         script->pc += 5;
         break;
     }
@@ -1476,13 +1449,13 @@ int *ScriptOp_Motion(Script *script)
         int i = Script_Arg(script, script->pc[1]);
         x = Script_Arg(script, script->pc[2]);
         y = Script_Arg(script, script->pc[3]);
-        ScriptOp_Motion62Stub(script, (char *)(((RenderTask *)script->owner->tasks)[i].data), x, y);
+        ScriptOp_Motion62Stub(script, (char *)(script->owner->tasks[i].data), x, y);
         script->pc += 4;
         break;
     }
     case 63: {
         int i = Script_Arg(script, script->pc[1]);
-        int r = RenderTask_GetMobId(&((RenderTask *)script->owner->tasks)[i]);
+        int r = RenderTask_GetMobId(&script->owner->tasks[i]);
         script->res = r;
         script->res2 = r;
         script->pc += 2;
@@ -1493,7 +1466,7 @@ int *ScriptOp_Motion(Script *script)
         float fx, fy;
         x = Script_VarIndex(script, script->pc[2]);
         y = Script_VarIndex(script, script->pc[3]);
-        DialogBox_DrawFullScreenArrow(script, (Item *)(&((RenderTask *)script->owner->tasks)[i]), &fx, &fy);
+        DialogBox_DrawFullScreenArrow(script, (Item *)(&script->owner->tasks[i]), &fx, &fy);
         script->owner->vars[x] = (int)fx;
         script->owner->vars[y] = (int)fy;
         script->pc += 4;
@@ -1503,7 +1476,7 @@ int *ScriptOp_Motion(Script *script)
         int i = Script_Arg(script, script->pc[1]);
         x = Script_Arg(script, script->pc[2]);
         y = Script_Arg(script, script->pc[3]);
-        TextTask_SetSize(&((RenderTask *)script->owner->tasks)[i], x, y);
+        TextTask_SetSize(&script->owner->tasks[i], x, y);
         script->pc += 4;
         break;
     }
@@ -1515,21 +1488,21 @@ int *ScriptOp_Motion(Script *script)
         break;
     case 67: {
         int i = Script_Arg(script, script->pc[1]);
-        ScriptOp_Motion67Stub(script, &((RenderTask *)script->owner->tasks)[i]);
+        ScriptOp_Motion67Stub(script, &script->owner->tasks[i]);
         script->pc += 2;
         break;
     }
     case 68: {
         int i = Script_Arg(script, script->pc[1]);
         MessageSpeed_GetRates(&x, &y);
-        TextTask_SetFadeSpan(&((RenderTask *)script->owner->tasks)[i], x);
+        TextTask_SetFadeSpan(&script->owner->tasks[i], x);
         script->pc += 2;
         break;
     }
     case 69: {
         int i = Script_Arg(script, script->pc[1]);
         MessageSpeed_GetRates(&x, &y);
-        TextTask_SetCharDelay(&((RenderTask *)script->owner->tasks)[i], y);
+        TextTask_SetCharDelay(&script->owner->tasks[i], y);
         script->pc += 2;
         break;
     }
@@ -1540,15 +1513,14 @@ int *ScriptOp_Motion(Script *script)
         TextScroll *f, *g;
         int *p;
         x = Script_Arg(script, script->pc[2]);
-        rows = ((RenderTask *)script->owner->tasks);
+        rows = script->owner->tasks;
         r = &rows[i];
         f = (TextScroll *)r->param;
         g = (TextScroll *)rows[x].param;
         if (f && g) {
             int w1, w2;
             Text_Parse((char *)r->data, f->width, f->height, f->wrap, -1, &w1, 0, 0, 0, 0, 10);
-            Text_Parse((char *)(((RenderTask *)script->owner->tasks)[x].data), g->width, g->height, g->wrap, -1, &w2, 0,
-                0, 0, 0, 10);
+            Text_Parse((char *)(script->owner->tasks[x].data), g->width, g->height, g->wrap, -1, &w2, 0, 0, 0, 0, 10);
             int b = w2 < w1;
             p = script->pc + 3;
             script->res2 = b ? (script->res = w1) : (script->res = w2);
@@ -1734,11 +1706,6 @@ int *ScriptOp_ExtData(Script *script)
     return script->pc;
 }
 
-typedef struct Res {
-    char p[0x84];
-    int count;
-} Res;
-
 int *ScriptOp_MobCtrl(Script *script)
 {
     int *pc;
@@ -1760,17 +1727,17 @@ int *ScriptOp_MobCtrl(Script *script)
     case 2: {
         int i = Script_Arg(script, script->pc[1]);
         int v = Script_Arg(script, script->pc[2]);
-        Res *r = (Res *)((RenderTask *)script->owner->tasks)[i].data;
-        ((RenderTask *)script->owner->tasks)[i].param = Mob_CreateOrFail(v, (Script *)r, r->count, 0, 0);
+        Script *r = (Script *)script->owner->tasks[i].data;
+        script->owner->tasks[i].param = Mob_CreateOrFail(v, r, r->taskCount, 0, 0);
         script->pc += 3;
         break;
     }
     case 3: {
         int i = Script_Arg(script, script->pc[1]);
-        Mob *m = ((Mob *)((RenderTask *)script->owner->tasks)[i].param);
+        Mob *m = ((Mob *)script->owner->tasks[i].param);
         if (m) {
             Mob_Delete(m);
-            ((RenderTask *)script->owner->tasks)[i].param = 0;
+            script->owner->tasks[i].param = 0;
         }
         script->pc += 2;
         break;
@@ -1779,7 +1746,7 @@ int *ScriptOp_MobCtrl(Script *script)
         int i = Script_Arg(script, script->pc[1]);
         int j = Script_Arg(script, script->pc[2]);
         int v = Script_Arg(script, script->pc[3]);
-        ((Mob *)((RenderTask *)script->owner->tasks)[i].param)->packs[j] = v;
+        ((Mob *)script->owner->tasks[i].param)->packs[j] = v;
         script->pc += 4;
         break;
     }
@@ -1787,7 +1754,7 @@ int *ScriptOp_MobCtrl(Script *script)
         int i = Script_Arg(script, script->pc[1]);
         int a = Script_Arg(script, script->pc[2]);
         int on = Script_Arg(script, script->pc[3]);
-        Mob *m = ((Mob *)((RenderTask *)script->owner->tasks)[i].param);
+        Mob *m = ((Mob *)script->owner->tasks[i].param);
         Mob_Play(m, -1, a, 0);
         if (on)
             m->flags |= 1;
@@ -1798,7 +1765,7 @@ int *ScriptOp_MobCtrl(Script *script)
     }
     case 6: {
         int i = Script_Arg(script, script->pc[1]);
-        RenderTask *r = &((RenderTask *)script->owner->tasks)[i];
+        RenderTask *r = &script->owner->tasks[i];
         Mob *m = (Mob *)r->param;
         if (r->frame == -1) {
             script->pc += 2;
@@ -1812,34 +1779,34 @@ int *ScriptOp_MobCtrl(Script *script)
     case 7: {
         int i = Script_Arg(script, script->pc[1]);
         unsigned int v = Script_Arg(script, script->pc[2]);
-        ((Mob *)((RenderTask *)script->owner->tasks)[i].param)->flags |= v;
+        ((Mob *)script->owner->tasks[i].param)->flags |= v;
         script->pc += 3;
         break;
     }
     case 8: {
         int i = Script_Arg(script, script->pc[1]);
         unsigned int v = Script_Arg(script, script->pc[2]);
-        ((Mob *)((RenderTask *)script->owner->tasks)[i].param)->flags &= ~v;
+        ((Mob *)script->owner->tasks[i].param)->flags &= ~v;
         script->pc += 3;
         break;
     }
     case 9: {
         int i = Script_Arg(script, script->pc[1]);
         int v = Script_Arg(script, script->pc[2]);
-        Mob_SetTime(((Mob *)((RenderTask *)script->owner->tasks)[i].param), v);
+        Mob_SetTime(((Mob *)script->owner->tasks[i].param), v);
         script->pc += 3;
         break;
     }
     case 10: {
         int i = Script_Arg(script, script->pc[1]);
         int v = Script_Arg(script, script->pc[2]);
-        ((Mob *)((RenderTask *)script->owner->tasks)[i].param)->step = v;
+        ((Mob *)script->owner->tasks[i].param)->step = v;
         script->pc += 3;
         break;
     }
     case 11: {
         int i = Script_Arg(script, script->pc[1]);
-        Mob *m = ((Mob *)((RenderTask *)script->owner->tasks)[i].param);
+        Mob *m = ((Mob *)script->owner->tasks[i].param);
         script->res = 1;
         script->res2 = 1;
         if (!(m->flags & 1) && !(m->flags & 2)) {
@@ -1853,7 +1820,7 @@ int *ScriptOp_MobCtrl(Script *script)
         int i = Script_Arg(script, script->pc[1]);
         int a = Script_Arg(script, script->pc[2]);
         int on = Script_Arg(script, script->pc[3]);
-        Mob *m = ((Mob *)((RenderTask *)script->owner->tasks)[i].param);
+        Mob *m = ((Mob *)script->owner->tasks[i].param);
         if (m->animIndex != a) {
             Mob_Play(m, -1, a, 0);
             if (on)
@@ -1868,20 +1835,6 @@ int *ScriptOp_MobCtrl(Script *script)
     return script->pc;
 }
 
-typedef struct Btn {
-    int f0;
-    int state;
-} Btn;
-
-typedef struct Pad {
-    char p[8];
-    Btn btn[1];
-} Pad;
-
-extern "C" {
-extern Pad g_Pad;
-}
-
 int *ScriptOp_10(Script *script)
 {
     int *a;
@@ -1889,7 +1842,7 @@ int *ScriptOp_10(Script *script)
     case 0: {
         int st, r;
         script->pc = Script_ReadOpOperand(script, script->pc, &a);
-        st = g_Pad.btn[*a].state;
+        st = g_Pad.btn[*a].pressed;
         r = 0;
         if (st == 0 || st == 1)
             r = 1;
@@ -1901,7 +1854,7 @@ int *ScriptOp_10(Script *script)
     case 1: {
         int r;
         script->pc = Script_ReadOpOperand(script, script->pc, &a);
-        r = (unsigned char)(g_Pad.btn[*a].state == 0);
+        r = (unsigned char)(g_Pad.btn[*a].pressed == 0);
         script->res = r;
         script->res2 = r;
         break;
@@ -1909,7 +1862,7 @@ int *ScriptOp_10(Script *script)
     case 2: {
         int st, r;
         script->pc = Script_ReadOpOperand(script, script->pc, &a);
-        st = g_Pad.btn[*a].state;
+        st = g_Pad.btn[*a].pressed;
         r = 0;
         if (st == 2 || st == 3)
             r = 1;
@@ -1921,7 +1874,7 @@ int *ScriptOp_10(Script *script)
     case 3: {
         int r;
         script->pc = Script_ReadOpOperand(script, script->pc, &a);
-        r = (unsigned char)(g_Pad.btn[*a].state == 2);
+        r = (unsigned char)(g_Pad.btn[*a].pressed == 2);
         script->res = r;
         script->res2 = r;
         break;
@@ -2094,12 +2047,6 @@ int *ScriptOp_0C(Script *script)
     return script->pc;
 }
 
-typedef struct Ch {
-    char p[0x20];
-    int id;
-    char t[0x40 - 0x24];
-} Ch;
-
 inline void PlayVoice(Sound *g, int id, int ch, unsigned char z, int x, int y)
 {
     Sound_PlayVoice((SoundView *)g, id, ch, z, x, y);
@@ -2118,8 +2065,8 @@ int *ScriptOp_Sound(Script *script)
         script->pc = Script_ReadOperand(script, script->pc, &c);
         script->pc = Script_ReadOperand(script, script->pc, &d);
         int ch = *a;
-        Ch *arr = ((Ch *)&g_Sound->channels);
-        if (arr[ch].id != *b) {
+        Atrac *arr = g_Sound->channels;
+        if (arr[ch].voiceId != *b) {
             PlayVoice(g_Sound, *b, ch, 0, *c, *d);
         } else {
             int v = *d;
@@ -2387,16 +2334,6 @@ struct Flags {
     void Set(unsigned int m) { v |= m; }
 };
 
-struct Target {
-    char p[0x84];
-    int length;
-};
-
-struct __attribute__((aligned(16))) Mtx {
-    char p[0x30];
-    float x, y, z;
-};
-
 inline void ParamsSub(Vec3Copy &o, const Vec3Copy &a, const Vec3Copy &b)
 {
     Vec3Copy r;
@@ -2413,9 +2350,9 @@ inline void ParamsNormalize(Vec3Copy &o, const Vec3Copy &v)
 
 inline bool Check()
 {
-    Target *tg = (*(Target **)&((GameCameraView *)g_Camera)->camAnim);
+    CamAnim *tg = (CamAnim *)g_Camera->camAnim;
     if (tg)
-        return (float)tg->length <= ((GameCameraView *)g_Camera)->camAnimTime;
+        return (float)tg->length <= g_Camera->camAnimTime;
     return true;
 }
 
@@ -2429,8 +2366,8 @@ int *ScriptOp_Params(Script *script)
         v.x = ((float *)script->pc)[1];
         v.y = ((float *)script->pc)[2];
         v.z = ((float *)script->pc)[3];
-        ((GameCameraView *)g_Camera)->eye = v;
-        ((GameCameraView *)g_Camera)->flags |= 0x20;
+        g_Camera->eye = v;
+        g_Camera->flags |= 0x20;
         script->pc += 4;
         break;
     }
@@ -2439,24 +2376,23 @@ int *ScriptOp_Params(Script *script)
         v.x = ((float *)script->pc)[1];
         v.y = ((float *)script->pc)[2];
         v.z = ((float *)script->pc)[3];
-        ((GameCameraView *)g_Camera)->target = v;
-        ((GameCameraView *)g_Camera)->flags |= 0x20;
+        g_Camera->target = v;
+        g_Camera->flags |= 0x20;
         script->pc += 4;
         break;
     }
     case 2:
-        GameCamera_SetFov(((GameCameraView *)g_Camera), ((float *)script->pc)[1] * 0.017453292f);
-        ((GameCameraView *)g_Camera)->flags |= 0x20;
+        GameCamera_SetFov(g_Camera, ((float *)script->pc)[1] * 0.017453292f);
+        g_Camera->flags |= 0x20;
         script->pc += 2;
         break;
     case 3: {
         float a = ((float *)script->pc)[1];
         Vec3Copy d;
         Vec3Copy n;
-        ParamsSub(
-            d, *(Vec3Copy *)&((GameCameraView *)g_Camera)->target, *(Vec3Copy *)&((GameCameraView *)g_Camera)->eye);
+        ParamsSub(d, *(Vec3Copy *)&g_Camera->target, *(Vec3Copy *)&g_Camera->eye);
         ParamsNormalize(n, d);
-        GameCamera_Dolly(((GameCameraView *)g_Camera), (Vec3A *)(&n), a);
+        GameCamera_Dolly(g_Camera, (Vec3A *)(&n), a);
         script->pc += 2;
         break;
     }
@@ -2465,8 +2401,8 @@ int *ScriptOp_Params(Script *script)
         v.x = ((float *)script->pc)[1];
         v.y = ((float *)script->pc)[2];
         v.z = ((float *)script->pc)[3];
-        (*(Vec3WA *)&((GameCameraView *)g_Camera)->moveFromEye) = v;
-        ((GameCameraView *)g_Camera)->flags |= 0x20;
+        (*(Vec3WA *)&g_Camera->moveFromEye) = v;
+        g_Camera->flags |= 0x20;
         script->pc += 4;
         break;
     }
@@ -2475,8 +2411,8 @@ int *ScriptOp_Params(Script *script)
         v.x = ((float *)script->pc)[1];
         v.y = ((float *)script->pc)[2];
         v.z = ((float *)script->pc)[3];
-        (*(Vec3WA *)&((GameCameraView *)g_Camera)->moveFromTarget) = v;
-        ((GameCameraView *)g_Camera)->flags |= 0x20;
+        (*(Vec3WA *)&g_Camera->moveFromTarget) = v;
+        g_Camera->flags |= 0x20;
         script->pc += 4;
         break;
     }
@@ -2485,8 +2421,8 @@ int *ScriptOp_Params(Script *script)
         v.x = ((float *)script->pc)[1];
         v.y = ((float *)script->pc)[2];
         v.z = ((float *)script->pc)[3];
-        (*(Vec3WA *)&((GameCameraView *)g_Camera)->moveToEye) = v;
-        ((GameCameraView *)g_Camera)->flags |= 0x20;
+        (*(Vec3WA *)&g_Camera->moveToEye) = v;
+        g_Camera->flags |= 0x20;
         script->pc += 4;
         break;
     }
@@ -2495,14 +2431,14 @@ int *ScriptOp_Params(Script *script)
         v.x = ((float *)script->pc)[1];
         v.y = ((float *)script->pc)[2];
         v.z = ((float *)script->pc)[3];
-        (*(Vec3WA *)&((GameCameraView *)g_Camera)->moveToTarget) = v;
-        ((GameCameraView *)g_Camera)->flags |= 0x20;
+        (*(Vec3WA *)&g_Camera->moveToTarget) = v;
+        g_Camera->flags |= 0x20;
         script->pc += 4;
         break;
     }
     case 9:
-        ((GameCameraView *)g_Camera)->moveFrames = script->pc[1];
-        ((GameCameraView *)g_Camera)->flags |= 0x20;
+        g_Camera->moveFrames = script->pc[1];
+        g_Camera->flags |= 0x20;
         script->pc += 2;
         break;
     case 10: {
@@ -2513,32 +2449,32 @@ int *ScriptOp_Params(Script *script)
             v = 1;
         else
             v = 2;
-        ((GameCameraView *)g_Camera)->moveEase = v;
-        ((GameCameraView *)g_Camera)->flags |= 0x20;
+        g_Camera->moveEase = v;
+        g_Camera->flags |= 0x20;
         script->pc += 2;
         break;
     }
     case 11:
-        if (!GameCamera_IsMoveDone(((GameCameraView *)g_Camera)))
+        if (!GameCamera_IsMoveDone(g_Camera))
             return 0;
         script->pc += 1;
         break;
     case 12:
-        GameCamera_ClearMove(((GameCameraView *)g_Camera));
+        GameCamera_ClearMove(g_Camera);
         script->pc += 1;
         break;
     case 13: {
         int *a;
         script->pc = Script_ReadOpOperand(script, script->pc, &a);
-        GameCamera_SetMode(((GameCameraView *)g_Camera), *a, 0);
+        GameCamera_SetMode(g_Camera, *a, 0);
         break;
     }
     case 14: {
         int *a;
         int *b;
         script->pc = Script_ReadOpOperands2(script, script->pc, &a, &b);
-        ((GameCameraView *)g_Camera)->actorKind = *b;
-        ((GameCameraView *)g_Camera)->flags |= 0x20;
+        g_Camera->actorKind = *b;
+        g_Camera->flags |= 0x20;
         break;
     }
     case 15: {
@@ -2546,26 +2482,26 @@ int *ScriptOp_Params(Script *script)
         v.x = ((float *)script->pc)[1];
         v.y = ((float *)script->pc)[2];
         v.z = ((float *)script->pc)[3];
-        (*(Vec3WA *)&((GameCameraView *)g_Camera)->eyeOffset) = v;
-        ((GameCameraView *)g_Camera)->flags |= 0x20;
+        (*(Vec3WA *)&g_Camera->eyeOffset) = v;
+        g_Camera->flags |= 0x20;
         script->pc += 4;
         break;
     }
     case 16:
-        GameCamera_SetMode(((GameCameraView *)g_Camera), ((GameCameraView *)g_Camera)->prevMode, 0);
+        GameCamera_SetMode(g_Camera, g_Camera->prevMode, 0);
         script->pc += 1;
         break;
     case 17: {
         int *a;
         int r;
         script->pc = Script_ReadOpOperand(script, script->pc, &a);
-        r = GameCamera_TestModel((char *)((GameCameraView *)g_Camera), (void *)(*a));
+        r = GameCamera_TestModel((char *)g_Camera, (void *)(*a));
         script->res = r;
         script->res2 = r;
         break;
     }
     case 18:
-        GameCamera_FaceTarget(((GameCameraView *)g_Camera));
+        GameCamera_FaceTarget(g_Camera);
         script->pc += 1;
         break;
     case 19: {
@@ -2573,7 +2509,7 @@ int *ScriptOp_Params(Script *script)
         v.x = ((float *)script->pc)[1];
         v.y = ((float *)script->pc)[2];
         v.z = ((float *)script->pc)[3];
-        ((GameCameraView *)g_Camera)->pathEyeBase = v;
+        g_Camera->pathEyeBase = v;
         script->pc += 4;
         break;
     }
@@ -2582,50 +2518,50 @@ int *ScriptOp_Params(Script *script)
         v.x = ((float *)script->pc)[1];
         v.y = ((float *)script->pc)[2];
         v.z = ((float *)script->pc)[3];
-        ((GameCameraView *)g_Camera)->pathTargetOffset = v;
+        g_Camera->pathTargetOffset = v;
         script->pc += 4;
         break;
     }
     case 21: {
         float x = ((float *)script->pc)[1];
         float y = ((float *)script->pc)[2];
-        ((GameCameraView *)g_Camera)->yawMin = x;
-        ((GameCameraView *)g_Camera)->yawMax = y;
+        g_Camera->yawMin = x;
+        g_Camera->yawMax = y;
     }
-        ((GameCameraView *)g_Camera)->flags |= 0x20;
+        g_Camera->flags |= 0x20;
         script->pc += 3;
         break;
     case 22:
-        GameCamera_StartShake(((GameCameraView *)g_Camera), script->pc[1], script->pc[2], ((float *)script->pc)[3],
-            ((float *)script->pc)[4]);
+        GameCamera_StartShake(
+            g_Camera, script->pc[1], script->pc[2], ((float *)script->pc)[3], ((float *)script->pc)[4]);
         script->pc += 5;
         break;
     case 23:
-        if (GameCamera_IsShaking(((GameCameraView *)g_Camera)))
+        if (GameCamera_IsShaking(g_Camera))
             return 0;
         script->pc += 1;
         break;
     case 24:
-        t.x = ((GameCameraView *)g_Camera)->eye.x;
-        t.y = ((GameCameraView *)g_Camera)->eye.y;
-        t.z = ((GameCameraView *)g_Camera)->eye.z;
-        (*(Vec3WA *)&((GameCameraView *)g_Camera)->moveFromEye) = t;
-        ((GameCameraView *)g_Camera)->flags |= 0x20;
-        t.x = ((GameCameraView *)g_Camera)->target.x;
-        t.y = ((GameCameraView *)g_Camera)->target.y;
-        t.z = ((GameCameraView *)g_Camera)->target.z;
-        (*(Vec3WA *)&((GameCameraView *)g_Camera)->moveFromTarget) = t;
-        ((GameCameraView *)g_Camera)->flags |= 0x20;
+        t.x = g_Camera->eye.x;
+        t.y = g_Camera->eye.y;
+        t.z = g_Camera->eye.z;
+        (*(Vec3WA *)&g_Camera->moveFromEye) = t;
+        g_Camera->flags |= 0x20;
+        t.x = g_Camera->target.x;
+        t.y = g_Camera->target.y;
+        t.z = g_Camera->target.z;
+        (*(Vec3WA *)&g_Camera->moveFromTarget) = t;
+        g_Camera->flags |= 0x20;
         script->pc += 1;
         break;
     case 25: {
         int *a;
         script->pc = Script_ReadOpOperand(script, script->pc, &a);
-        ((GameCameraView *)g_Camera)->pathId = *a;
+        g_Camera->pathId = *a;
         break;
     }
     case 26:
-        GameCamera_StartOrbit(((GameCameraView *)g_Camera), script->pc[1], ((float *)script->pc)[2], script->pc[3],
+        GameCamera_StartOrbit(g_Camera, script->pc[1], ((float *)script->pc)[2], script->pc[3],
             ((float *)script->pc)[4], script->pc[5], ((float *)script->pc)[6]);
         script->pc += 7;
         break;
@@ -2650,29 +2586,29 @@ int *ScriptOp_Params(Script *script)
             r3 = c / (float)n3;
         else
             r3 = 0.0f;
-        GameCamera_StartOrbit(((GameCameraView *)g_Camera), n1, r1, n2, r2, n3, r3);
+        GameCamera_StartOrbit(g_Camera, n1, r1, n2, r2, n3, r3);
         script->pc += 7;
         break;
     }
     case 28:
-        if (GameCamera_IsOrbiting(((GameCameraView *)g_Camera)))
+        if (GameCamera_IsOrbiting(g_Camera))
             return 0;
         script->pc += 1;
         break;
     case 29:
-        GameCamera_SetRoll(((GameCameraView *)g_Camera), ((float *)script->pc)[1]);
-        ((GameCameraView *)g_Camera)->flags |= 0x20;
+        GameCamera_SetRoll(g_Camera, ((float *)script->pc)[1]);
+        g_Camera->flags |= 0x20;
         script->pc += 2;
         break;
     case 30: {
         float a = ((float *)script->pc)[1];
-        GameCamera_StartRollStep(((GameCameraView *)g_Camera), script->pc[2], a);
+        GameCamera_StartRollStep(g_Camera, script->pc[2], a);
     }
         script->pc += 3;
         break;
     case 31: {
         float a = ((float *)script->pc)[1];
-        GameCamera_StartFovStep(((GameCameraView *)g_Camera), script->pc[2], a);
+        GameCamera_StartFovStep(g_Camera, script->pc[2], a);
     }
         script->pc += 3;
         break;
@@ -2682,12 +2618,12 @@ int *ScriptOp_Params(Script *script)
         script->pc = Script_ReadOpOperand(script, script->pc, &a);
         v = *a;
         if (v == 13 || v == 1) {
-            ((GameCameraView *)g_Camera)->flags |= 0x10;
-            ((GameCameraView *)g_Camera)->approachFrames = 5;
+            g_Camera->flags |= 0x10;
+            g_Camera->approachFrames = 5;
         }
-        ((GameCameraView *)g_Camera)->prevMode = ((GameCameraView *)g_Camera)->mode;
-        ((GameCameraView *)g_Camera)->mode = v;
-        GameCamera_HaltShake(((GameCameraView *)g_Camera));
+        g_Camera->prevMode = g_Camera->mode;
+        g_Camera->mode = v;
+        GameCamera_HaltShake(g_Camera);
         break;
     }
     case 33:
@@ -2703,13 +2639,12 @@ int *ScriptOp_Params(Script *script)
     case 35: {
         int *a;
         script->pc = Script_ReadOpOperand(script, script->pc, &a);
-        ((GameCameraView *)g_Camera)->flags |= *a;
+        g_Camera->flags |= *a;
         break;
     }
     case 36:
-        GameCamera_StartShakeEx(((GameCameraView *)g_Camera), 4, script->pc[1], ((float *)script->pc)[2],
-            ((float *)script->pc)[3], ((float *)script->pc)[4], ((float *)script->pc)[5], ((float *)script->pc)[6],
-            ((float *)script->pc)[7]);
+        GameCamera_StartShakeEx(g_Camera, 4, script->pc[1], ((float *)script->pc)[2], ((float *)script->pc)[3],
+            ((float *)script->pc)[4], ((float *)script->pc)[5], ((float *)script->pc)[6], ((float *)script->pc)[7]);
         script->pc += 8;
         break;
     case 37: {
@@ -2721,14 +2656,14 @@ int *ScriptOp_Params(Script *script)
         }
         if (act) {
             Vec3WA v;
-            Mtx m;
+            MatrixRows m;
             float ang = Actor_GetYaw(act);
             Model_GetWorldMatrixById(&act->model, 2, &m);
-            v.x = m.x + sinf(ang) * ((float *)script->pc)[0];
-            v.y = m.y + ((float *)script->pc)[1];
-            v.z = m.z + cosf(ang) * ((float *)script->pc)[0];
-            ((GameCameraView *)g_Camera)->eye = v;
-            ((GameCameraView *)g_Camera)->flags |= 0x20;
+            v.x = m.position.x + sinf(ang) * ((float *)script->pc)[0];
+            v.y = m.position.y + ((float *)script->pc)[1];
+            v.z = m.position.z + cosf(ang) * ((float *)script->pc)[0];
+            g_Camera->eye = v;
+            g_Camera->flags |= 0x20;
         }
         script->pc += 2;
         break;
@@ -2742,14 +2677,14 @@ int *ScriptOp_Params(Script *script)
         }
         if (act) {
             Vec3WA v;
-            Mtx m;
+            MatrixRows m;
             float ang = Actor_GetYaw(act);
             Model_GetWorldMatrixById(&act->model, 2, &m);
-            v.x = m.x + sinf(ang) * ((float *)script->pc)[0];
-            v.y = m.y + ((float *)script->pc)[1];
-            v.z = m.z + cosf(ang) * ((float *)script->pc)[0];
-            ((GameCameraView *)g_Camera)->target = v;
-            ((GameCameraView *)g_Camera)->flags |= 0x20;
+            v.x = m.position.x + sinf(ang) * ((float *)script->pc)[0];
+            v.y = m.position.y + ((float *)script->pc)[1];
+            v.z = m.position.z + cosf(ang) * ((float *)script->pc)[0];
+            g_Camera->target = v;
+            g_Camera->flags |= 0x20;
         }
         script->pc += 2;
         break;
@@ -2759,14 +2694,14 @@ int *ScriptOp_Params(Script *script)
         v.x = ((float *)script->pc)[1] * 0.017453292f;
         v.y = ((float *)script->pc)[2] * 0.017453292f;
         v.z = ((float *)script->pc)[3] * 0.017453292f;
-        ((GameCameraView *)g_Camera)->angles = v;
+        g_Camera->angles = v;
         script->pc += 4;
         break;
     }
     case 40: {
         int *a;
         script->pc = Script_ReadOpOperand(script, script->pc, &a);
-        ((GameCameraView *)g_Camera)->smoothFrame = *a;
+        g_Camera->smoothFrame = *a;
         break;
     }
     case 41: {
@@ -2781,8 +2716,8 @@ int *ScriptOp_Params(Script *script)
             v.x = o->position.x + sinf(ang) * ((float *)script->pc)[0];
             v.y = o->position.y + ((float *)script->pc)[1];
             v.z = o->position.z + cosf(ang) * ((float *)script->pc)[0];
-            (*(Vec3WA *)&((GameCameraView *)g_Camera)->moveToEye) = v;
-            ((GameCameraView *)g_Camera)->flags |= 0x20;
+            (*(Vec3WA *)&g_Camera->moveToEye) = v;
+            g_Camera->flags |= 0x20;
         }
         p = script->pc;
         {
@@ -2803,8 +2738,8 @@ int *ScriptOp_Params(Script *script)
             v.x = o->position.x + sinf(ang) * ((float *)script->pc)[0];
             v.y = o->position.y + ((float *)script->pc)[1];
             v.z = o->position.z + cosf(ang) * ((float *)script->pc)[0];
-            (*(Vec3WA *)&((GameCameraView *)g_Camera)->moveToTarget) = v;
-            ((GameCameraView *)g_Camera)->flags |= 0x20;
+            (*(Vec3WA *)&g_Camera->moveToTarget) = v;
+            g_Camera->flags |= 0x20;
         }
         p = script->pc;
         {
@@ -2814,32 +2749,32 @@ int *ScriptOp_Params(Script *script)
         break;
     }
     case 43:
-        if (((GameCameraView *)g_Camera))
-            GameCamera_HaltShake(((GameCameraView *)g_Camera));
+        if (g_Camera)
+            GameCamera_HaltShake(g_Camera);
         script->pc += 1;
         break;
     case 44: {
         float a = ((float *)script->pc)[1];
-        if (((GameCameraView *)g_Camera))
-            GameCamera_SetNear(((GameCameraView *)g_Camera), a);
+        if (g_Camera)
+            GameCamera_SetNear(g_Camera, a);
     }
         script->pc += 2;
         break;
     case 45: {
         float a = ((float *)script->pc)[1];
-        if (((GameCameraView *)g_Camera))
-            GameCamera_SetFar(((GameCameraView *)g_Camera), a);
+        if (g_Camera)
+            GameCamera_SetFar(g_Camera, a);
     }
         script->pc += 2;
         break;
     case 46:
-        if (((GameCameraView *)g_Camera))
-            GameCamera_SetNear(((GameCameraView *)g_Camera), 0.4f);
+        if (g_Camera)
+            GameCamera_SetNear(g_Camera, 0.4f);
         script->pc += 1;
         break;
     case 47:
-        if (((GameCameraView *)g_Camera))
-            GameCamera_SetFar(((GameCameraView *)g_Camera), 10000.0f);
+        if (g_Camera)
+            GameCamera_SetFar(g_Camera, 10000.0f);
         script->pc += 1;
         break;
     case 48: {
@@ -2852,8 +2787,8 @@ int *ScriptOp_Params(Script *script)
             v.x = ((float *)Actor_BackupPos(act))[0] + x;
             v.y = ((float *)Actor_BackupPos(act))[1] + y;
             v.z = ((float *)Actor_BackupPos(act))[2] + z;
-            GameCamera_SetMode(((GameCameraView *)g_Camera), 5, 0);
-            ((GameCameraView *)g_Camera)->eye = v;
+            GameCamera_SetMode(g_Camera, 5, 0);
+            g_Camera->eye = v;
         }
         {
             int *p = script->pc;
@@ -2874,7 +2809,7 @@ int *ScriptOp_Params(Script *script)
             v.x = ((float *)Actor_BackupPos(act))[0] + x;
             v.y = ((float *)Actor_BackupPos(act))[1] + y;
             v.z = ((float *)Actor_BackupPos(act))[2] + z;
-            ((GameCameraView *)g_Camera)->target = v;
+            g_Camera->target = v;
         }
         {
             int *p = script->pc;
@@ -2886,22 +2821,22 @@ int *ScriptOp_Params(Script *script)
         break;
     }
     case 50:
-        GameCamera_SetFovNow((int)((GameCameraView *)g_Camera), ((float *)script->pc)[1] * 0.017453292f);
+        GameCamera_SetFovNow((int)g_Camera, ((float *)script->pc)[1] * 0.017453292f);
         script->pc += 2;
         break;
     case 51:
-        GameCamera_SetRollNow((int)((GameCameraView *)g_Camera), ((float *)script->pc)[1]);
+        GameCamera_SetRollNow((int)g_Camera, ((float *)script->pc)[1]);
         script->pc += 2;
         break;
     case 52: {
         Flags *fl;
-        GameCamera_ApplyToCamera(((GameCameraView *)g_Camera));
-        GameCamera_BuildView(((GameCameraView *)g_Camera));
-        GameCamera_BuildProjection(((GameCameraView *)g_Camera));
-        GameCamera_ApplyView(((GameCameraView *)g_Camera));
-        GameCamera_ApplyProjection(((GameCameraView *)g_Camera));
-        ((GameCameraView *)g_Camera)->flags |= 0x20;
-        fl = ((Flags *)&((GameCameraView *)g_Camera)->camera);
+        GameCamera_ApplyToCamera(g_Camera);
+        GameCamera_BuildView(g_Camera);
+        GameCamera_BuildProjection(g_Camera);
+        GameCamera_ApplyView(g_Camera);
+        GameCamera_ApplyProjection(g_Camera);
+        g_Camera->flags |= 0x20;
+        fl = ((Flags *)&g_Camera->camera);
         if (fl) {
             fl->Set(1);
             fl->Set(2);
@@ -2910,7 +2845,7 @@ int *ScriptOp_Params(Script *script)
         break;
     }
     case 53:
-        ((GameCameraView *)g_Camera)->flags |= 0x80;
+        g_Camera->flags |= 0x80;
         script->pc += 1;
         break;
     }
@@ -2976,11 +2911,6 @@ int *ScriptOp_33(Script *script)
     return script->pc;
 }
 
-typedef struct Inv {
-    int f0;
-    int count;
-} Inv;
-
 int *ScriptOp_1C(Script *script)
 {
     int *a;
@@ -3012,11 +2942,11 @@ int *ScriptOp_1C(Script *script)
         break;
     }
     case 0x34: {
-        Inv *inv;
+        InvSlot *inv;
         script->pc = Script_ReadOpOperands2(script, script->pc, &a, &b);
         script->res = 0;
         script->res2 = 0;
-        inv = (Inv *)Item_GetInv(*a, *b);
+        inv = (InvSlot *)Item_GetInv(*a, *b);
         if (inv != 0) {
             script->res = inv->count;
             script->res2 = inv->count;
@@ -3056,50 +2986,25 @@ int *ScriptOp_Money(Script *script)
     return script->pc;
 }
 
-struct Field {
-    char p[0x80];
-    Script sub[2];
-};
+inline void SetMotionPaused(Model *model, bool paused)
+{
+    model->motionPaused = paused;
+}
 
-struct FieldSceneSub {
-    char p[0x1C0];
-    unsigned char b0, b1, b2, b3;
+inline void SetUvPaused(Model *model, bool paused)
+{
+    model->uvPaused = paused;
+}
 
-    void Set0(bool v) { b0 = v; }
+inline void SetColorPaused(Model *model, bool paused)
+{
+    model->colorPaused = paused;
+}
 
-    void Set1(bool v) { b1 = v; }
-
-    void Set2(bool v) { b2 = v; }
-
-    void Set3(bool v) { b3 = v; }
-};
-
-struct Ent {
-    unsigned int flags;
-    char p4[0xC];
-    FieldSceneSub sub;
-    char rest[0x4EC];
-};
-
-struct ObjList {
-    FieldModel **items;
-    char p4[4];
-    void *design;
-};
-
-struct Copy4 {
-    float a, b, c;
-    int d;
-};
-
-struct Pos {
-    char p[0x10];
-    float x, y, z;
-    char p1C[4];
-    float directionX, directionY, directionZ;
-    char p2C[4];
-    int shadowColor;
-};
+inline void SetMaterialPaused(Model *model, bool paused)
+{
+    model->materialPaused = paused;
+}
 
 #define SKIPAT(o)                                                                                                      \
     do {                                                                                                               \
@@ -3268,14 +3173,14 @@ int *ScriptOp_FieldScene(Script *script)
         SKIPAT(0);
         break;
     case 28: {
-        Field *f;
+        FieldScene *f;
         script->res = 0;
         script->res2 = 0;
-        f = (Field *)Field_Get();
+        f = (FieldScene *)Field_Get();
         if (f) {
-            Script *sc = &f->sub[1];
-            if (sc) {
-                switch (sc->res) {
+            BattleParam *battle = &f->battle;
+            if (battle) {
+                switch (battle->outcome) {
                 case 0:
                     script->res = 1;
                     script->res2 = 1;
@@ -3305,94 +3210,94 @@ int *ScriptOp_FieldScene(Script *script)
         FieldModel_PlayAnim((int *)(void *)FieldAsset_GetProp(*a), *b, *c);
         break;
     case 31: {
-        Pos *p = (Pos *)BgField_GetLight();
+        BgLight *p = BgField_GetLight();
         if (p) {
-            p->x = ((float *)script->pc)[1];
-            p->y = ((float *)script->pc)[2];
-            p->z = ((float *)script->pc)[3];
+            p->direction.x = ((float *)script->pc)[1];
+            p->direction.y = ((float *)script->pc)[2];
+            p->direction.z = ((float *)script->pc)[3];
         }
         script->pc += 4;
         break;
     }
     case 32: {
-        int *p = (int *)BgField_GetLight();
+        BgLight *p = BgField_GetLight();
         if (p)
-            p[12] = script->pc[1];
+            p->shadowColor = script->pc[1];
         script->pc += 2;
         break;
     }
     case 33: {
-        int *p = (int *)BgField_GetLight();
+        BgLight *p = BgField_GetLight();
         if (p)
-            p[1] = script->pc[1];
+            p->enabled = script->pc[1];
         script->pc += 2;
         break;
     }
     case 34: {
-        Pos *p = (Pos *)BgField_GetLight();
+        BgLight *p = BgField_GetLight();
         if (p) {
-            p->directionX = ((float *)script->pc)[1];
-            p->directionY = ((float *)script->pc)[2];
-            p->directionZ = ((float *)script->pc)[3];
+            p->position.x = ((float *)script->pc)[1];
+            p->position.y = ((float *)script->pc)[2];
+            p->position.z = ((float *)script->pc)[3];
         }
         script->pc += 4;
         break;
     }
     case 35: {
-        Ent *e;
+        BgFieldModel *e;
         int i;
         script->pc = Script_ReadOpOperand(script, script->pc, &a);
-        e = (Ent *)BgField_GetModels();
+        e = (BgFieldModel *)BgField_GetModels();
         if (e) {
             for (i = 0; i < 2; i++) {
                 if (e[i].flags & 1)
-                    e[i].sub.Set0(*a != 0);
+                    SetMotionPaused(&e[i].model, *a != 0);
             }
         }
         break;
     }
     case 36: {
-        Ent *e;
+        BgFieldModel *e;
         int i;
         script->pc = Script_ReadOpOperand(script, script->pc, &a);
-        e = (Ent *)BgField_GetModels();
+        e = (BgFieldModel *)BgField_GetModels();
         for (i = 0; i < 2; i++) {
             if (e[i].flags & 1)
-                e[i].sub.Set1(*a != 0);
+                SetUvPaused(&e[i].model, *a != 0);
         }
         break;
     }
     case 37: {
-        Ent *e;
+        BgFieldModel *e;
         int i;
         script->pc = Script_ReadOpOperand(script, script->pc, &a);
-        e = (Ent *)BgField_GetModels();
+        e = (BgFieldModel *)BgField_GetModels();
         for (i = 0; i < 2; i++) {
             if (e[i].flags & 1)
-                e[i].sub.Set2(*a != 0);
+                SetColorPaused(&e[i].model, *a != 0);
         }
         break;
     }
     case 38: {
-        Ent *e;
+        BgFieldModel *e;
         int i;
         script->pc = Script_ReadOpOperand(script, script->pc, &a);
-        e = (Ent *)BgField_GetModels();
+        e = (BgFieldModel *)BgField_GetModels();
         for (i = 0; i < 2; i++) {
             if (e[i].flags & 1)
-                e[i].sub.Set3(*a != 0);
+                SetMaterialPaused(&e[i].model, *a != 0);
         }
         break;
     }
     case 39: {
         void *l;
-        Copy4 *d, *src;
+        DesignMarker *d, *src;
         script->pc = Script_ReadOpOperands2(script, script->pc, &a, &b);
         l = (void *)BgField_GetDesign();
-        d = (Copy4 *)DesignData_FindMarkerByData((DesignData *)l, *a);
-        if (d && (src = (Copy4 *)DesignData_FindStartMarker((DesignData *)l, *b)) != 0) {
+        d = DesignData_FindMarkerByData((DesignData *)l, *a);
+        if (d && (src = DesignData_FindStartMarker((DesignData *)l, *b)) != 0) {
             AreaShape *sh;
-            *d = *src;
+            d->position = src->position;
             sh = AreaShape_FindByShape(d);
             if (sh)
                 sh->owner = 0;
@@ -3440,8 +3345,8 @@ int *ScriptOp_FieldScene(Script *script)
     case 46: {
         int i;
         if (BgField_GetMap()) {
-            int n = DesignData_GetModelCount((DesignData *)(((ObjList *)BgField_GetMap())->design));
-            FieldModel **lst = ((ObjList *)BgField_GetMap())->items;
+            int n = DesignData_GetModelCount((DesignData *)(((DungeonMap *)BgField_GetMap())->design));
+            FieldModel **lst = (FieldModel **)((DungeonMap *)BgField_GetMap())->models;
             int j;
             for (j = 0; j < n; j++) {
                 if (lst[j] && ((int)lst[j]->models) && strcmp(lst[j]->name, (const char *)(script->pc + 7)) == 0) {
@@ -4367,9 +4272,10 @@ int *ScriptOp_Proc(Script *script)
     return script->pc;
 }
 
-struct EventGameCameraView : GameCamera {
-    void Set561(bool v) { camAnimLoop = v; }
-};
+inline void SetCamAnimLoop(bool loop)
+{
+    g_Camera->camAnimLoop = loop;
+}
 
 typedef struct Obj {
     char p[0x20];
@@ -4380,11 +4286,6 @@ typedef struct Anim {
     char p[0x14];
     int eventPak;
 } Anim;
-
-typedef struct Item {
-    char p[0x20];
-    unsigned int assetFlags;
-} Item;
 
 typedef struct List {
     DListNode head;
@@ -4771,7 +4672,7 @@ int *ScriptOp_Event(Script *script)
     case 36: {
         v = script->pc[1];
         if (Event_Get())
-            ((EventGameCameraView *)g_Camera)->Set561(v != 0);
+            SetCamAnimLoop(v != 0);
         script->pc += 2;
         break;
     }
@@ -4800,7 +4701,7 @@ int *ScriptOp_Event(Script *script)
             DListNode *n;
             for (n = h->next; n != h; n = n->next) {
                 if (n->data)
-                    ((Item *)n->data)->assetFlags |= 8;
+                    ((Actor *)n->data)->assetFlags |= 8;
             }
         }
         script->pc += 1;
