@@ -21,45 +21,23 @@ void ItemParam_Load(void)
         g_EquipTable->items = (EquipParam *)((char *)g_EquipTable + 8);
 }
 
-typedef struct ItemEnt {
-    int kind;
-    int id;
-    char p[0xE4 - 8];
-} ItemEnt;
-
-typedef struct EquipEnt {
-    int kind;
-    int id;
-    char p[0xB8 - 8];
-} EquipEnt;
-
-typedef struct ItemTbl {
-    int n;
-    ItemEnt *e;
-} ItemTbl;
-
-typedef struct EquipTbl {
-    int n;
-    EquipEnt *e;
-} EquipTbl;
-
 int ItemParam_IndexOf(int kind, int id)
 {
     int index = 0;
     {
-        ItemTbl *table = (ItemTbl *)g_ItemTable;
+        ItemTable *table = g_ItemTable;
         int i;
-        for (i = 0; i < table->n; i++) {
-            if (table->e[i].kind == kind && table->e[i].id == id)
+        for (i = 0; i < table->count; i++) {
+            if (table->items[i].category == kind && table->items[i].id == id)
                 return index;
             index++;
         }
     }
     {
-        EquipTbl *table = (EquipTbl *)g_EquipTable;
+        EquipTable *table = g_EquipTable;
         int i;
-        for (i = 0; i < table->n; i++) {
-            if (table->e[i].kind == kind && table->e[i].id == id)
+        for (i = 0; i < table->count; i++) {
+            if (table->items[i].category == kind && table->items[i].id == id)
                 return index;
             index++;
         }

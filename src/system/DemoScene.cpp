@@ -61,9 +61,9 @@ void DemoScene_Draw(void)
 void *DemoScene_Ctor(DemoScene *demoScene)
 {
     Task_Ctor((Task *)demoScene, 0);
-    (*(int **)((char *)demoScene + 0x44)) = (int *)&DemoScene_vtable;
-    (*(int *)((char *)demoScene + 0x48)) = 0;
-    (*(signed char *)((char *)demoScene + 0x4C)) = 0;
+    demoScene->vtable = &DemoScene_vtable;
+    demoScene->step = 0;
+    demoScene->pad4C[0] = 0;
     Task_AddChild((Task *)g_RootTask, (Task *)demoScene);
     Task_SetPriority((Task *)demoScene, 7);
     return demoScene;
@@ -88,8 +88,8 @@ int DemoScene_IsWaitDone(void *scene)
 {
     int step;
 
-    step = (*(int *)((char *)scene + 0x48)) - 1;
-    (*(int *)((char *)scene + 0x48)) = step;
+    step = ((DemoScene *)scene)->step - 1;
+    ((DemoScene *)scene)->step = step;
     if (step < 0) {
         return 1;
     }

@@ -1,45 +1,40 @@
-#ifdef __cplusplus
-extern "C" {
-#endif
-int memset(int, int, int);
+#include "game/block_heap.h"
+#include "game/block_heap_funcs.h"
+#include "game/block_heap_globals.h"
+#include "game/libc_funcs.h"
+
 extern unsigned char D_08A29A00;
 
 void BlockHeap_Free(void *heap, void *ptr)
 {
-    void *temp_a0;
-    void *next;
-    void *prev;
-    void *block;
+    BlockHeapBlock *temp;
+    BlockHeapBlock *next;
+    BlockHeapBlock *prev;
+    BlockHeapBlock *block;
 
-    block = (ptr - (*(signed char *)((char *)ptr + -4))) - 0x58;
-    (*(int *)((char *)block + 0x48)) = 0;
-    (*(int *)((char *)heap + 8)) = (int)((*(int *)((char *)heap + 8)) + (*(int *)((char *)block + 0x10)));
+    block = (BlockHeapBlock *)((char *)ptr - ((signed char *)ptr)[-4] - 0x58);
+    block->owner = 0;
+    ((BlockHeap *)heap)->freeSize += block->size;
     if (D_08A29A00 == 1) {
-        memset(ptr, 0xCD, (*(int *)((char *)block + 0x10)) - (ptr - block));
+        memset(ptr, 0xCD, block->size - ((char *)ptr - (char *)block));
     }
-    next = (*(void **)((char *)block + 0x50));
-    prev = (*(void **)((char *)block + 0x4C));
-    if (!((*(unsigned char *)((char *)next + 0x15)) & 1)) {
-        (*(void **)((char *)prev + 0x50)) = next;
-        (*(void **)((char *)next + 0x4C)) = (void *)(*(void **)((char *)block + 0x4C));
-        temp_a0 = (*(void **)((char *)block + 0x50));
-        (*(int *)((char *)temp_a0 + 0x10)) =
-            (int)((*(int *)((char *)temp_a0 + 0x10)) + (*(int *)((char *)block + 0x10)));
-        block = (*(void **)((char *)block + 0x50));
-        prev = (*(void **)((char *)block + 0x4C));
+    next = block->prev;
+    prev = block->next;
+    if (!(next->flags & 1)) {
+        prev->prev = next;
+        next->next = block->next;
+        temp = block->prev;
+        temp->size += block->size;
+        block = block->prev;
+        prev = block->next;
     }
-    if (!((*(unsigned char *)((char *)prev + 0x15)) & 1)) {
-        (*(void **)((char *)((*(void **)((char *)prev + 0x4C))) + 0x50)) = block;
-        (*(int *)((char *)block + 0x10)) =
-            (int)((*(int *)((char *)block + 0x10)) + (*(int *)((char *)((*(void **)((char *)block + 0x4C))) + 0x10)));
-        (*(void **)((char *)block + 0x4C)) = (void *)(*(void **)((char *)((*(void **)((char *)block + 0x4C))) + 0x4C));
+    if (!(prev->flags & 1)) {
+        prev->next->prev = block;
+        block->size += block->next->size;
+        block->next = block->next->next;
     }
-    if (!((*(unsigned char *)((char *)block + 0x15)) & 2)) {
-        (*(int *)((char *)heap + 0x60)) = (int)(*(int *)((char *)block + 0x50));
+    if (!(block->flags & 2)) {
+        ((BlockHeap *)heap)->current = block->prev;
     }
-    (*(unsigned char *)((char *)block + 0x15)) = 0U;
+    block->flags = 0;
 }
-
-#ifdef __cplusplus
-}
-#endif

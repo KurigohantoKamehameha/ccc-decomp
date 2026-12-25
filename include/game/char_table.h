@@ -3,8 +3,13 @@
 
 #include "game/vec.h"
 
+typedef struct CharTableRow {
+    void *data;
+    int count;
+} CharTableRow;
+
 typedef struct CharTable {
-    void *entries;
+    CharTableRow *entries;
     int count;
     void *vtable;
 } CharTable;

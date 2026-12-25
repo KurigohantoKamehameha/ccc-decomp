@@ -58,17 +58,11 @@ int Item_CountOwnedInCategory(int category)
     int i, ownedCount = 0;
     for (i = 0; i < count; i++) {
         ItemParam *itemParam;
-        if (g_Save.inv[i].count && (itemParam = (ItemParam *)Item_GetByIndex(i)) &&
-            UseScope_Matches(category, ((int *)itemParam)[0x15]))
+        if (g_Save.inv[i].count && (itemParam = Item_GetByIndex(i)) && UseScope_Matches(category, itemParam->scope))
             ownedCount++;
     }
     return ownedCount;
 }
-
-typedef struct Item {
-    char p[0x54];
-    int kind;
-} Item;
 
 void *Item_GetOwnedInCategory(int n, int category, int *count)
 {
@@ -76,8 +70,8 @@ void *Item_GetOwnedInCategory(int n, int category, int *count)
     int i, matchIndex = 0;
     for (i = 0; i < end; i++) {
         if (g_Save.inv[i].count) {
-            Item *item = (Item *)Item_GetByIndex(i);
-            if (item && UseScope_Matches(category, item->kind)) {
+            ItemParam *item = Item_GetByIndex(i);
+            if (item && UseScope_Matches(category, item->scope)) {
                 if (matchIndex == n) {
                     if (count)
                         *count = g_Save.inv[i].count;
@@ -366,18 +360,13 @@ int Item_CountOwned(void)
     return Item_CountOwnedInCategory(2);
 }
 
-struct S1 {
-    int value;
-};
-
 int Item_GetOwned(int index, const ItemParam **itemParam, int *outCount)
 {
-    S1 *outItem = (S1 *)itemParam;
-    int result = (int)Item_GetOwnedInCategory(index, 2, outCount);
-    if (result == 0) {
+    const ItemParam *result = (const ItemParam *)Item_GetOwnedInCategory(index, 2, outCount);
+    if (!result) {
         return 0;
     }
-    outItem->value = result;
+    *itemParam = result;
     return 1;
 }
 
@@ -390,7 +379,7 @@ int Item_FindOwned(int group, int id, const ItemView **entry, int *quantity)
 {
     const ItemView *selected = (const ItemView *)Item_Find(group, id);
     if (selected == 0) {
-        *((const ItemView **)entry) = selected;
+        *entry = selected;
         *quantity = 0;
         return 1;
     }
@@ -403,7 +392,7 @@ int Item_FindOwned(int group, int id, const ItemView **entry, int *quantity)
         do {
             if (Item_GetOwned(index, (const ItemParam **)&owned, &count) && selected->group == owned->group &&
                 selected->id == owned->id) {
-                *((const ItemView **)entry) = owned;
+                *entry = owned;
                 *quantity = count;
                 return 1;
             }
@@ -411,7 +400,7 @@ int Item_FindOwned(int group, int id, const ItemView **entry, int *quantity)
         } while (index < length);
     }
 
-    *((const ItemView **)entry) = selected;
+    *entry = selected;
     *quantity = 0;
     return 1;
 }
@@ -419,7 +408,7 @@ int Item_FindOwned(int group, int id, const ItemView **entry, int *quantity)
 unsigned int Item_IsOwned(int category, int id)
 {
     int ownedCount;
-    int *item;
+    ItemParam *item;
     int i;
     unsigned int count;
 
@@ -428,8 +417,8 @@ unsigned int Item_IsOwned(int category, int id)
     if (i < ownedCount) {
         do {
             count = 0;
-            item = (int *)Item_GetOwnedInCategory(i, 2, (int *)&count);
-            if (((item != (int *)0x0) && (*item == category)) && (item[1] == id)) {
+            item = (ItemParam *)Item_GetOwnedInCategory(i, 2, (int *)&count);
+            if (item && item->category == category && item->id == id) {
                 return 1;
             }
             i = i + 1;

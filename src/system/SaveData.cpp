@@ -192,13 +192,6 @@ typedef struct Pair {
     const char *name;
 } Pair;
 
-typedef struct Obj {
-    char p0[0x5C];
-    int flags;
-    int f60;
-    int id;
-} Obj;
-
 extern "C" {
 extern Pair D_08B6C488[86];
 extern const Pair D_08A1C588[86];
@@ -234,7 +227,7 @@ void SaveData_FormatTitle(int unused, char *out, void *save)
     names[7] = D_08A1D1EC;
     names[8] = D_08A1D1F4;
     chapter = Var_Get(VAR_CHAPTER);
-    id = ((Obj *)save)->id;
+    id = ((Save *)save)->checkpointArea;
     name = D_08A1D1FC;
     found = 0;
     unsigned int k = 0;
@@ -257,18 +250,18 @@ void SaveData_FormatTitle(int unused, char *out, void *save)
             chapter = 5;
         else if (chapter != 7)
             chapter++;
-        if (((Obj *)save)->flags & 4)
+        if (((Save *)save)->startFlags & 4)
             sprintf(buf, fd, names[chapter]);
         else
             sprintf(buf, fc, names[chapter]);
     } else {
         if (found) {
-            if (((Obj *)save)->flags & 4)
+            if (((Save *)save)->startFlags & 4)
                 sprintf(buf, fb, names[chapter], name);
             else
                 sprintf(buf, fa, names[chapter], name);
         } else {
-            if (((Obj *)save)->flags & 4)
+            if (((Save *)save)->startFlags & 4)
                 sprintf(buf, fd, names[chapter]);
             else
                 sprintf(buf, fc, names[chapter]);

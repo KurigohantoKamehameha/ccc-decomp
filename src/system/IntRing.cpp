@@ -6,10 +6,10 @@
 
 void *IntRing_Ctor(void *intRing)
 {
-    (*(int **)((char *)intRing + 0xC)) = (int *)&IntRing_vtable;
-    (*(int *)((char *)intRing + 0)) = 0;
-    (*(int *)((char *)intRing + 4)) = 0;
-    (*(int *)((char *)intRing + 8)) = 0;
+    ((IntRing *)intRing)->vtable = (int)&IntRing_vtable;
+    ((IntRing *)intRing)->data = 0;
+    ((IntRing *)intRing)->size = 0;
+    ((IntRing *)intRing)->index = 0;
     return intRing;
 }
 
@@ -39,37 +39,24 @@ int IntRing_NewOrFail(IntRing *intRing, int size)
 
 void IntRing_Clear(void *intRing)
 {
-    int data;
-
-    data = (*(int *)((char *)intRing + 0));
+    int *data = ((IntRing *)intRing)->data;
     if (data != 0) {
-        Mem_FreeHeap3((void *)data);
-        (*(int *)((char *)intRing + 0)) = 0;
+        Mem_FreeHeap3(data);
+        ((IntRing *)intRing)->data = 0;
     }
-    (*(int *)((char *)intRing + 4)) = 0;
+    ((IntRing *)intRing)->size = 0;
 }
-
-struct S3;
-struct S2;
-
-struct S3 {
-    int items[1];
-};
-
-struct S2 {
-    int value;
-};
 
 int IntRing_Set(IntRing *intRing, int *value, int index)
 {
-    if (((S3 *)intRing->data) == 0) {
+    if (!intRing->data) {
         return 0;
     }
     if (((unsigned int)index < (unsigned int)intRing->size) == 0) {
         return 0;
     }
-    ((S3 *)intRing->data)->items[index] = ((S2 *)value)->value;
-    return 0x1;
+    intRing->data[index] = *value;
+    return 1;
 }
 
 int IntRing_Get(IntRing *intRing, int *out, unsigned int index)

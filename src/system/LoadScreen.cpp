@@ -5,6 +5,7 @@
 #include "game/load_screen_funcs.h"
 #include "game/load_screen_globals.h"
 #include "game/mem_funcs.h"
+#include "game/mob.h"
 #include "game/mob_funcs.h"
 #include "game/pak_funcs.h"
 #include "game/res_table_funcs.h"
@@ -62,23 +63,19 @@ void LoadScreen_LoadAssets(void)
 
 void LoadScreen_SetMode(int mode)
 {
-    if ((*(int *)&g_LoadScreen) != 0) {
-        if (!(mode == 0)) {
-            *((unsigned int *)((*(int *)&g_LoadScreen) + 0x4c)) =
-                (*((unsigned int *)((*(int *)&g_LoadScreen) + 0x4c))) | 1;
+    if (g_LoadScreen != 0) {
+        if (mode != 0) {
+            g_LoadScreen->flags |= 1;
             if (mode == 2) {
-                *((unsigned int *)((*(int *)&g_LoadScreen) + 0x4c)) =
-                    (*((unsigned int *)((*(int *)&g_LoadScreen) + 0x4c))) | 2;
+                g_LoadScreen->flags |= 2;
             }
         } else {
-            *((unsigned int *)((*(int *)&g_LoadScreen) + 0x4c)) =
-                (*((unsigned int *)((*(int *)&g_LoadScreen) + 0x4c))) & 0xfffffffd;
+            g_LoadScreen->flags &= ~2;
             if (mode) {
             }
-            *((unsigned int *)((*(int *)&g_LoadScreen) + 0x4c)) =
-                (*((unsigned int *)((*(int *)&g_LoadScreen) + 0x4c))) & 0xfffffffe;
+            g_LoadScreen->flags &= ~1;
         }
-        *((unsigned int *)((*(int *)&g_LoadScreen) + 0x50)) = 0;
+        g_LoadScreen->ticks = 0;
     }
 }
 
@@ -107,11 +104,6 @@ void LoadScreen_AddTask(int screen)
     Task_SetPriority((Task *)screen, 7);
 }
 
-typedef struct Entry {
-    int f0;
-    void *ptr;
-} Entry;
-
 void LoadScreen_Update(LoadScreen *screen)
 {
     if (!(screen->flags & 2)) {
@@ -123,14 +115,9 @@ void LoadScreen_Update(LoadScreen *screen)
         if (!(screen->flags & 1) && screen->ticks < 150)
             return;
     }
-    Mob_Update((Mob *)((Entry *)screen->mob));
-    Mob_UpdateParts((MobLayout *)(((Entry *)screen->mob)->ptr), 0, 0, 0);
+    Mob_Update((Mob *)screen->mob);
+    Mob_UpdateParts((MobLayout *)((Mob *)screen->mob)->layout, 0, 0, 0);
 }
-
-struct H {
-    int a;
-    int mob;
-};
 
 void LoadScreen_Draw(LoadScreen *screen)
 {
@@ -140,5 +127,5 @@ void LoadScreen_Draw(LoadScreen *screen)
         if (!(screen->flags & 1) && screen->ticks < 150)
             return;
     }
-    Mob_Draw((Script *)(((struct H *)screen->mob)->mob), 0.0f, 0.0f, 0);
+    Mob_Draw(((Mob *)screen->mob)->layout, 0.0f, 0.0f, 0);
 }

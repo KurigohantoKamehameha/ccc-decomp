@@ -15,13 +15,14 @@ extern int D_08A29AB0;
 void Pad_SetEnabled(void *, int, int);
 }
 
-void *SaveDialogTask_Ctor(void *task)
+void *SaveDialogTask_Ctor(void *taskPtr)
 {
+    SaveDialogTask *task = (SaveDialogTask *)taskPtr;
     Task_Ctor((Task *)task, 0);
-    (*(int **)((char *)task + 0x44)) = (int *)&SaveDialogTask_vtable;
-    SaveDialog_Ctor((SaveDialog *)(void *)((signed char *)task + 0x48));
-    (*(signed char *)((char *)task + 0x690)) = 0;
-    (*(int *)((char *)task + 0x68C)) = -1;
+    task->vtable = &SaveDialogTask_vtable;
+    SaveDialog_Ctor((SaveDialog *)task->dialog);
+    task->locked = 0;
+    task->mode = -1;
     return task;
 }
 
@@ -39,14 +40,14 @@ void SaveDialogTask_Dtor(SaveDialogTask *saveDialogTask, int flag)
 void SaveDialogTask_Update(void *task)
 {
     void *dialog;
-    if ((*((unsigned char *)(((signed char *)task) + 0x690))) != 0) {
-        dialog = (void *)(((signed char *)task) + 0x48);
+    if (((SaveDialogTask *)task)->locked != 0) {
+        dialog = ((SaveDialogTask *)task)->dialog;
         SaveDialog_Finish((SaveDialog *)dialog);
-        if ((*((unsigned char *)(((signed char *)task) + 0x50))) == 0) {
+        if (((SaveDialogTask *)task)->busy == 0) {
             SaveDialogTask_End(task);
             if ((SaveDialog_GetResult((SaveDialog *)dialog, 1) == 2) &&
                 ((*((int *)(((signed char *)task) + 0x620))) == 1)) {
-                SaveDialogTask_Request((SaveDialogTask *)task, *((int *)(((signed char *)task) + 0x68C)));
+                SaveDialogTask_Request((SaveDialogTask *)task, ((SaveDialogTask *)task)->mode);
             }
         }
     }
@@ -54,7 +55,7 @@ void SaveDialogTask_Update(void *task)
 
 void SaveDialogTask_Draw(int task)
 {
-    if (*(unsigned char *)(task + 0x690) != '\0') {
+    if (((SaveDialogTask *)task)->locked != 0) {
         Gfx_DrawPoly((TexColorVertex *)&D_08A29AB0, 0, 0, 0xffffffff, 2, 0, 0.0, 0.0);
     }
 }
@@ -83,12 +84,11 @@ void SaveDialogTask_Request(SaveDialogTask *saveDialogTask, int mode)
 
 void SaveDialogTask_Start(SaveDialogTask *saveDialogTask, int mode)
 {
-    unsigned char new_var2;
-    int new_var;
-    new_var = 0;
-    if (SaveDialog_Start((SaveDialog *)(void *)(((signed char *)saveDialogTask) + 0x48), mode) != new_var) {
-        *((signed char *)(((signed char *)saveDialogTask) + 0x690)) = 1;
-        Pad_SetEnabled(&g_Pad, new_var2 = new_var, new_var);
+    unsigned char off;
+    int zero = 0;
+    if (SaveDialog_Start((SaveDialog *)saveDialogTask->dialog, mode) != zero) {
+        saveDialogTask->locked = 1;
+        Pad_SetEnabled(&g_Pad, off = zero, zero);
     }
 }
 

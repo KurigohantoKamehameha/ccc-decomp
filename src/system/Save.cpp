@@ -76,10 +76,10 @@ void Save_SetServant(int id)
 
 void Save_SnapshotParams(void)
 {
-    *((int *)(((signed char *)(((char *)&g_Save))) + 0xE9C)) = 0;
-    memcpy(&g_SnapshotMasterParams, (((char *)&g_Save)) + 0xCC4, 0x16);
-    memcpy(&g_SnapshotServantParam, (((char *)&g_Save)) + 0xEB0, 0x6C);
-    memcpy(&g_SnapshotAbilities, (((char *)&g_Save)) + 0xB0, 0x14);
+    g_Save.newParamPoints = 0;
+    memcpy(&g_SnapshotMasterParams, &g_Save.masterId, 0x16);
+    memcpy(&g_SnapshotServantParam, g_Save.servantParam, 0x6C);
+    memcpy(&g_SnapshotAbilities, g_Save.padB0, 0x14);
     if (1) {
         ServantSkill_List(&g_SnapshotSkills, 0);
     }
@@ -101,32 +101,32 @@ void Save_SetObjective(int objective)
 
 void Save_Reset(void)
 {
-    int new_var;
+    int defaultId;
     memset(&g_Save, 0, 0x67410);
     Config_SetDefaults();
-    *((int *)(((signed char *)(&g_Save)) + 0x7C)) = 1;
-    *((int *)(((signed char *)(&g_Save)) + 0x6C)) = -1;
-    *((int *)(((signed char *)(&g_Save)) + 8)) = -1;
-    *((int *)(((signed char *)(&g_Save)) + 0x24)) = -1;
-    *((int *)(((signed char *)(&g_Save)) + 0x10)) = 1;
-    *((int *)(((signed char *)(&g_Save)) + 0x14)) = 1;
-    *((int *)(((signed char *)(&g_Save)) + 0x18)) = 1;
-    *((short *)(((signed char *)(&g_Save)) + 0x1C)) = 0;
-    *((short *)(((signed char *)(&g_Save)) + 0x1E)) = 0;
-    *((short *)(((signed char *)(&g_Save)) + 0x20)) = 0;
-    *((short *)(((signed char *)(&g_Save)) + 0x22)) = 0;
-    new_var = 1;
-    *((int *)(((signed char *)(&g_Save)) + 0xCDC)) = 0;
-    *((int *)(((signed char *)(&g_Save)) + 0xCE0)) = Level_GetNextExp(1);
-    *((int *)(((signed char *)(&g_Save)) + 8)) = new_var;
-    *((int *)(((signed char *)(&g_Save)) + 0xC)) = new_var;
-    *((int *)(((signed char *)(&g_Save)) + 0x24)) = 0x11;
-    *((int *)(((signed char *)(&g_Save)) + 0x28)) = new_var;
-    *((int *)(((signed char *)(&g_Save)) + 0x38)) = 0x11;
-    *((int *)(((signed char *)(&g_Save)) + 0x3C)) = new_var;
-    Var_Set(VAR_PLAYER_OUTFIT, new_var);
-    Var_Set(VAR_SERVANT_COSTUME, *((int *)(((signed char *)(&g_Save)) + 0x28)));
-    Var_Set(VAR_SERVANT_ID, new_var = *((int *)(((signed char *)(&g_Save)) + 0x24)));
+    g_Save.f7C = 1;
+    g_Save.f6C = -1;
+    g_Save.playerId = -1;
+    g_Save.servantId = -1;
+    g_Save.costumePart0 = 1;
+    g_Save.costumePart1 = 1;
+    g_Save.costumePart2 = 1;
+    g_Save.glassColor = 0;
+    g_Save.legColor = 0;
+    g_Save.accessoryFlags = 0;
+    g_Save.accessoryFlags2 = 0;
+    defaultId = 1;
+    g_Save.totalExp = 0;
+    g_Save.nextExp = Level_GetNextExp(1);
+    g_Save.playerId = defaultId;
+    g_Save.playerOutfit = defaultId;
+    g_Save.servantId = 0x11;
+    g_Save.servantCostume = defaultId;
+    g_Save.chosenServantId = 0x11;
+    g_Save.chosenServantCostume = defaultId;
+    Var_Set(VAR_PLAYER_OUTFIT, defaultId);
+    Var_Set(VAR_SERVANT_COSTUME, g_Save.servantCostume);
+    Var_Set(VAR_SERVANT_ID, defaultId = g_Save.servantId);
 }
 
 void Save_SetDifficulty(int difficulty)
@@ -291,7 +291,7 @@ void Save_FillServantHpMp(void)
 
 void Save_RecalcParams(int level)
 {
-    CharaParam_SetLevel(level, (int)(((char *)&g_Save) + 0xEB0), (CharaParamView *)(((char *)&g_Save) + 0xCC4));
+    CharaParam_SetLevel(level, (int)g_Save.servantParam, (CharaParamView *)&g_Save.masterId);
 }
 
 struct Ls {

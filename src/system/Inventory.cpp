@@ -30,46 +30,22 @@ int Inventory_Add(int kind, int item, int delta)
     return -1;
 }
 
-typedef struct GE {
-    int a;
-    int b;
-} GE;
-
-typedef struct G {
-    char p[0xC8];
-    GE e[1];
-} G;
-
 void Inventory_SetCount(int kind, int id, int count)
 {
     int index = ItemParam_IndexOf(kind, id);
     if (index != -1)
-        ((G *)&g_Save)->e[index].a = count;
+        g_Save.inv[index].count = count;
 }
-
-struct E8 {
-    int a;
-    int b;
-};
-
-struct GetFreeSpaceG {
-    char pad[0xC8];
-    E8 e[16];
-};
 
 int Inventory_GetFreeSpace(int kind, int id)
 {
     int index = ItemParam_IndexOf(kind, id);
     if (index != -1)
-        return 0x63 - ((GetFreeSpaceG *)&g_Save)->e[index].a;
+        return 0x63 - g_Save.inv[index].count;
     return 0;
 }
 
-typedef struct Item {
-    int flags, count;
-} Item;
-
-void Inventory_CarryOver(Item *dst, const Item *src)
+void Inventory_CarryOver(InvSlot *dst, const InvSlot *src)
 {
     int count = Item_Count();
     int end = count + g_EquipTable->count;
