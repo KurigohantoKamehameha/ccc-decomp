@@ -891,7 +891,7 @@ int *ScriptOp_ActorAi(Script *script)
             int azan;
             str_ = script->pc;
             azan = strlen((const char *)(1 + str_)) + 1;
-            script->pc = (int *)((char *)str_ + ((((azan + 3) & ~3) / 4) * sizeof(int) + sizeof(int)));
+            script->pc = AFTER_STRING(str_, azan, 1);
         }
         break;
     case 17:
@@ -1109,9 +1109,7 @@ int *ScriptOp_ActorAi(Script *script)
             SETFAR(pl->tgt);
         }
         int n_;
-        script->pc =
-            (int *)((char *)script->pc +
-                    (((((n_ = strlen((char *)script->pc + 4) + 1) + 3) & ~3) / 4) * sizeof(int) + sizeof(int)));
+        script->pc = AFTER_STRING(script->pc, n_ = strlen((char *)script->pc + 4) + 1, 1);
         break;
     }
     case 42: {

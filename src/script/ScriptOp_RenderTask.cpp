@@ -3,6 +3,7 @@
 #include "game/render_task_funcs.h"
 #include "game/prim_filter_funcs.h"
 #include "game/script_funcs.h"
+#include "game/script_strings.h"
 #include "game/libc_funcs.h"
 #include "game/script_op_funcs.h"
 #include "game/tex_bank_funcs.h"
@@ -14,7 +15,7 @@ void __vec_delete(void *p, int n, int size, void *dtor, int del, int x);
     do {                                                                                                               \
         int *p_ = script->pc;                                                                                          \
         int n_ = strlen((const char *)(p_ + (o))) + 1;                                                                 \
-        script->pc = (int *)((char *)p_ + ((((n_ + 3) & ~3) / 4) * sizeof(int) + (o) * sizeof(int)));                  \
+        script->pc = AFTER_STRING(p_, n_, o);                                                                          \
     } while (0)
 
 int *ScriptOp_RenderTask(Script *script)

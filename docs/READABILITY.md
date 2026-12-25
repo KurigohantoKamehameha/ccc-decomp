@@ -151,4 +151,3 @@ Run these side by side; together they take one to two minutes.
 | `Script_AttachFile`, `Script_LoadFile` | The code base is read twice through a `volatile` pointer, and the names `start`, `base`, `exit` decide the operand order |
 | `Proc` | The test for resting actors stands in it four times; as an `inline` helper, in any shape, it changes the code |
 | `ScriptOp_Chara` | Declares `CharaPack_Spawn` itself; it only matches when two arguments are `int`, its other callers need `unsigned char` |
-| `ScriptOp`, `ScriptOp_Chara`, `ScriptOp_RenderTask` | Keep their own string-skip macros; the others share `script_strings.h` |

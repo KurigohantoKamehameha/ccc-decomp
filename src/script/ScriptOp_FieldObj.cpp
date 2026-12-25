@@ -141,9 +141,7 @@ int *ScriptOp_FieldObj(Script *script)
             o->markerId = *b;
         script->res2 = script->res = (int)o;
         int n;
-        script->pc =
-            (int *)((char *)script->pc +
-                    (((((n = strlen((char *)script->pc + 0x18) + 1) + 3) & ~3) / 4) * sizeof(int) + 6 * sizeof(int)));
+        script->pc = AFTER_STRING(script->pc, n = strlen((char *)script->pc + 0x18) + 1, 6);
         break;
     }
     case 4: {
@@ -686,8 +684,7 @@ int *ScriptOp_FieldObj(Script *script)
             script->res2 = 1;
         }
         int n;
-        script->pc =
-            (int *)((char *)script->pc + (((((n = strlen((const char *)script->pc) + 1) + 3) & ~3) / 4) * sizeof(int)));
+        script->pc = AFTER_STRING(script->pc, n = strlen((const char *)script->pc) + 1, 0);
         break;
     }
     case 48:
@@ -832,8 +829,7 @@ int *ScriptOp_FieldObj(Script *script)
         }
         script->pc += 3;
         int n;
-        script->pc =
-            (int *)((char *)script->pc + (((((n = strlen((char *)script->pc) + 1) + 3) & ~3) / 4) * sizeof(int)));
+        script->pc = AFTER_STRING(script->pc, n = strlen((char *)script->pc) + 1, 0);
         break;
     }
     case 64:
@@ -862,8 +858,7 @@ int *ScriptOp_FieldObj(Script *script)
         }
         script->pc += 5;
         int n;
-        script->pc =
-            (int *)((char *)script->pc + (((((n = strlen((const char *)name) + 1) + 3) & ~3) / 4) * sizeof(int)));
+        script->pc = AFTER_STRING(script->pc, n = strlen((const char *)name) + 1, 0);
         break;
     }
     case 66:
@@ -890,13 +885,13 @@ int *ScriptOp_FieldObj(Script *script)
             memcpy(((FieldObj *)o)->name2, q, n);
         }
         int n;
-        script->pc = (int *)((char *)script->pc + (((((n = strlen((const char *)q) + 1) + 3) & ~3) / 4) * sizeof(int)));
+        script->pc = AFTER_STRING(script->pc, n = strlen((const char *)q) + 1, 0);
         break;
     }
     case 69: {
         const char *name = (const char *)(script->pc + 1);
         int n;
-        script->pc = (int *)((char *)script->pc + (((((n = strlen(name) + 1) + 3) & ~3) / 4) * sizeof(int)));
+        script->pc = AFTER_STRING(script->pc, n = strlen(name) + 1, 0);
         int *q = script->pc;
         int x = q[1];
         int y = q[2];
@@ -908,7 +903,7 @@ int *ScriptOp_FieldObj(Script *script)
     case 70: {
         const char *name = (const char *)(script->pc + 1);
         int n;
-        script->pc = (int *)((char *)script->pc + (((((n = strlen(name) + 1) + 3) & ~3) / 4) * sizeof(int)));
+        script->pc = AFTER_STRING(script->pc, n = strlen(name) + 1, 0);
         int *q = script->pc;
         int x = q[1];
         script->pc += 2;
@@ -918,7 +913,7 @@ int *ScriptOp_FieldObj(Script *script)
     case 71: {
         const char *name = (const char *)(script->pc + 1);
         int n;
-        script->pc = (int *)((char *)script->pc + (((((n = strlen(name) + 1) + 3) & ~3) / 4) * sizeof(int)));
+        script->pc = AFTER_STRING(script->pc, n = strlen(name) + 1, 0);
         int *q = script->pc;
         int k = q[1];
         float x = ((float *)q)[2];
@@ -933,7 +928,7 @@ int *ScriptOp_FieldObj(Script *script)
     case 72: {
         const char *name = (const char *)(script->pc + 1);
         int n;
-        script->pc = (int *)((char *)script->pc + (((((n = strlen(name) + 1) + 3) & ~3) / 4) * sizeof(int)));
+        script->pc = AFTER_STRING(script->pc, n = strlen(name) + 1, 0);
         int *q = script->pc;
         int k = q[1];
         Pos3W v(((float *)q)[2], ((float *)q)[3], ((float *)q)[4]);

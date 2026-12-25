@@ -25,6 +25,7 @@
 #include "game/field_trigger_funcs.h"
 #include "game/chara_id_funcs.h"
 #include "game/script_funcs.h"
+#include "game/script_strings.h"
 #include "game/chara_res_funcs.h"
 #include "game/chara_funcs.h"
 #include "game/motion_set_funcs.h"
@@ -98,7 +99,7 @@ void CharaPack_Spawn(int, int, int, int, int, int, int, void *, int, int, int, i
     do {                                                                                                               \
         int *p_ = (p);                                                                                                 \
         int n_ = strlen(script->str) + 1;                                                                              \
-        (p) = p_ + ((n_ + 3) & ~3) / 4;                                                                                \
+        (p) = p_ + STRING_WORDS(n_);                                                                                   \
     } while (0)
 
 int *ScriptOp_Chara(Script *script)
@@ -118,7 +119,7 @@ int *ScriptOp_Chara(Script *script)
         script->res = (int)act;
         script->res2 = (int)act;
         int n = strlen((const char *)(pc + 1)) + 1;
-        pc += ((n + 3) & ~3) / 4 + 1;
+        pc += STRING_WORDS(n) + 1;
         script->pc = pc;
         break;
     }
@@ -128,7 +129,7 @@ int *ScriptOp_Chara(Script *script)
         script->res = (int)act;
         script->res2 = (int)act;
         int n = strlen((const char *)(pc + 1)) + 1;
-        pc += ((n + 3) & ~3) / 4 + 1;
+        pc += STRING_WORDS(n) + 1;
         script->pc = pc;
         break;
     }
@@ -217,7 +218,7 @@ int *ScriptOp_Chara(Script *script)
         script->res = (int)act;
         script->res2 = (int)act;
         int n = strlen((const char *)(pc + 1)) + 1;
-        pc += ((n + 3) & ~3) / 4 + 1;
+        pc += STRING_WORDS(n) + 1;
         script->pc = pc;
         break;
     }
@@ -475,12 +476,12 @@ int *ScriptOp_Chara(Script *script)
                 return 0;
             pc = script->pc;
             int n = strlen((const char *)(pc + 1)) + 1;
-            pc += ((n + 3) & ~3) / 4 + 1;
+            pc += STRING_WORDS(n) + 1;
             script->pc = pc;
         } else {
             pc = script->pc;
             int n = strlen((const char *)(pc + 1)) + 1;
-            pc += ((n + 3) & ~3) / 4 + 1;
+            pc += STRING_WORDS(n) + 1;
             script->pc = pc;
         }
         break;
@@ -497,7 +498,7 @@ int *ScriptOp_Chara(Script *script)
         Actor_ShowByName((const char *)(pc + 1), 0);
         pc = script->pc;
         int n = strlen((const char *)(pc + 1)) + 1;
-        pc += ((n + 3) & ~3) / 4 + 1;
+        pc += STRING_WORDS(n) + 1;
         script->pc = pc;
         break;
     }
@@ -505,7 +506,7 @@ int *ScriptOp_Chara(Script *script)
         Actor_ShowByName((const char *)(pc + 1), 1);
         pc = script->pc;
         int n = strlen((const char *)(pc + 1)) + 1;
-        pc += ((n + 3) & ~3) / 4 + 1;
+        pc += STRING_WORDS(n) + 1;
         script->pc = pc;
         break;
     }
@@ -1042,7 +1043,7 @@ int *ScriptOp_Chara(Script *script)
         }
         int aaazazan;
         aaazazan = strlen((const char *)name) + 1;
-        pc += ((aaazazan + 3) & ~3) / 4 + 1;
+        pc += STRING_WORDS(aaazazan) + 1;
         script->pc = pc;
         break;
     }
@@ -1088,7 +1089,7 @@ int *ScriptOp_Chara(Script *script)
         Actor *act = Actor_FindByName((const char *)(pc + 1));
         pc = script->pc;
         int n = strlen((const char *)(pc + 1)) + 1;
-        pc += ((n + 3) & ~3) / 4 + 1;
+        pc += STRING_WORDS(n) + 1;
         script->pc = pc;
         if (act)
             Actor_ClearFollow(act);
@@ -1099,7 +1100,7 @@ int *ScriptOp_Chara(Script *script)
             return 0;
         pc = script->pc;
         int n = strlen((const char *)(pc + 1)) + 1;
-        pc += ((n + 3) & ~3) / 4 + 1;
+        pc += STRING_WORDS(n) + 1;
         script->pc = pc;
         break;
     }
@@ -1111,7 +1112,7 @@ int *ScriptOp_Chara(Script *script)
         zq = script->pc;
         int zn;
         zn = strlen((const char *)(1 + zq)) + 1;
-        zq += ((zn + 3) & ~3) / 4 + 1;
+        zq += STRING_WORDS(zn) + 1;
         int zzzaam;
         script->pc = zq;
         zzzaam = strlen(script->str) + 1;
@@ -1296,7 +1297,7 @@ int *ScriptOp_Chara(Script *script)
         Actor *a1 = Actor_FindByName((const char *)(pc + 1));
         pc = script->pc;
         int n = strlen((const char *)(pc + 1)) + 1;
-        pc += ((n + 3) & ~3) / 4 + 1;
+        pc += STRING_WORDS(n) + 1;
         script->pc = pc;
         Actor *a2;
         a2 = Actor_FindByName((const char *)script->pc);
@@ -1313,7 +1314,7 @@ int *ScriptOp_Chara(Script *script)
         Actor *act = Actor_FindByName((const char *)(pc + 1));
         pc = script->pc;
         int n = strlen((const char *)(pc + 1)) + 1;
-        pc += ((n + 3) & ~3) / 4 + 1;
+        pc += STRING_WORDS(n) + 1;
         script->pc = pc;
         if (act) {
             Actor_SetPosVec(act, &(*(Pos3W *)&act->returnPos));
@@ -1332,7 +1333,7 @@ int *ScriptOp_Chara(Script *script)
     }
     case 106: {
         int n = strlen(script->str + 4) + 1;
-        pc += ((n + 3) & ~3) / 4 + 1;
+        pc += STRING_WORDS(n) + 1;
         script->pc = pc;
         break;
     }
@@ -1503,7 +1504,7 @@ int *ScriptOp_Chara(Script *script)
     case 115: {
         int *name = pc + 1;
         int n = strlen((const char *)name) + 1;
-        script->pc = pc + ((n + 3) & ~3) / 4;
+        script->pc = pc + STRING_WORDS(n);
         int *p = script->pc;
         int k;
         k = p[1];
@@ -1533,7 +1534,7 @@ int *ScriptOp_Chara(Script *script)
     case 118: {
         int *name = pc + 1;
         int n = strlen(script->str + 4) + 1;
-        script->pc = pc + ((n + 3) & ~3) / 4;
+        script->pc = pc + STRING_WORDS(n);
         int v = script->pc[1];
         Actor *act = Actor_FindByName((const char *)name);
         if (act != 0) {
@@ -1546,7 +1547,7 @@ int *ScriptOp_Chara(Script *script)
     case 119: {
         int *name = pc + 1;
         int n = strlen(script->str + 4) + 1;
-        script->pc = pc + ((n + 3) & ~3) / 4;
+        script->pc = pc + STRING_WORDS(n);
         int v = script->pc[1];
         Actor *act = Actor_FindByName((const char *)name);
         if (act) {
@@ -1635,7 +1636,7 @@ int *ScriptOp_Chara(Script *script)
         act = Actor_FindByName((const char *)script->pc);
         int *p = script->pc;
         int n = strlen((const char *)name) + 1;
-        script->pc = p + ((n + 3) & ~3) / 4;
+        script->pc = p + STRING_WORDS(n);
         if (act) {
             Pos3W *pk_v;
             Pos3W v;
@@ -1662,7 +1663,7 @@ int *ScriptOp_Chara(Script *script)
         zaazn = strlen(4 + script->str) + 1;
         Actor *a1;
         a1 = 0;
-        pc += ((zaazn + 3) & ~3) / 4 + 1;
+        pc += STRING_WORDS(zaazn) + 1;
         a1 = 0;
         script->pc = pc;
         a1 = 0;
@@ -1734,7 +1735,7 @@ int *ScriptOp_Chara(Script *script)
     case 129: {
         int *name = pc + 1;
         int n = strlen((const char *)name) + 1;
-        script->pc = pc + ((n + 3) & ~3) / 4;
+        script->pc = pc + STRING_WORDS(n);
         int v = script->pc[1];
         script->pc += 2;
         Actor *act = Actor_FindByName((const char *)name);
@@ -1796,7 +1797,7 @@ int *ScriptOp_Chara(Script *script)
         int v;
         int aw;
         Actor *act;
-        script->pc = pc + ((n + 3) & ~3) / 4;
+        script->pc = pc + STRING_WORDS(n);
         v = script->pc[1];
         aw = script->pc[2];
         script->pc = script->pc + 3;
@@ -2127,7 +2128,7 @@ int *ScriptOp_Chara(Script *script)
         Actor *act = Actor_FindByName((const char *)name);
         int *q = script->pc;
         int n = strlen((const char *)name) + 1;
-        script->pc = q + ((n + 3) & ~3) / 4;
+        script->pc = q + STRING_WORDS(n);
         float f = ((float *)script->pc)[1];
         script->pc += 2;
         if (act)
@@ -2141,7 +2142,7 @@ int *ScriptOp_Chara(Script *script)
         Actor *self = act;
         int *q = script->pc;
         int n = strlen((const char *)name) + 1;
-        int *p = q + ((n + 3) & ~3) / 4;
+        int *p = q + STRING_WORDS(n);
         script->pc = p;
         int x = p[1];
         int y = p[2];
@@ -2163,7 +2164,7 @@ int *ScriptOp_Chara(Script *script)
         Actor *self = act;
         int *q = script->pc;
         int n = strlen((const char *)name) + 1;
-        int *p = q + ((n + 3) & ~3) / 4;
+        int *p = q + STRING_WORDS(n);
         script->pc = p;
         int x = p[1];
         int y = p[2];
@@ -2184,7 +2185,7 @@ int *ScriptOp_Chara(Script *script)
         Actor *act = Actor_FindByName((const char *)name1);
         int *q = script->pc;
         int n = strlen((const char *)name1) + 1;
-        int *p = q + ((n + 3) & ~3) / 4;
+        int *p = q + STRING_WORDS(n);
         int *name2;
         name2 = p + 1;
         script->pc = p;
@@ -2216,7 +2217,7 @@ int *ScriptOp_Chara(Script *script)
         Actor *act = Actor_FindByName((const char *)name);
         int *q = script->pc;
         int n = strlen((const char *)name) + 1;
-        script->pc = q + ((n + 3) & ~3) / 4;
+        script->pc = q + STRING_WORDS(n);
         float f = ((float *)script->pc)[1] * 0.017453292f;
         script->pc += 2;
         if (act) {
@@ -2243,7 +2244,7 @@ int *ScriptOp_Chara(Script *script)
         p = script->pc + 2;
         script->pc = p;
         int n = strlen((const char *)name) + 1;
-        script->pc = p + ((n + 3) & ~3) / 4;
+        script->pc = p + STRING_WORDS(n);
         break;
     }
     case 158: {
@@ -2292,7 +2293,7 @@ int *ScriptOp_Chara(Script *script)
         Actor *act = Actor_FindByName((const char *)name);
         int *p = script->pc;
         int n = strlen((const char *)name) + 1;
-        p += ((n + 3) & ~3) / 4;
+        p += STRING_WORDS(n);
         script->pc = p;
         float x = ((float *)p)[1];
         float y = ((float *)p)[2];
@@ -2315,7 +2316,7 @@ int *ScriptOp_Chara(Script *script)
         int *p;
         p = script->pc;
         int n = strlen((const char *)name) + 1;
-        p += ((n + 3) & ~3) / 4;
+        p += STRING_WORDS(n);
         script->pc = p;
         int enable = script->pc[1];
         if (actor) {
@@ -2354,7 +2355,7 @@ int *ScriptOp_Chara(Script *script)
         }
         int *q = script->pc;
         int n = strlen((const char *)name) + 1;
-        script->pc = q + ((n + 3) & ~3) / 4;
+        script->pc = q + STRING_WORDS(n);
         script->pc += 1;
         break;
     }
@@ -2363,7 +2364,7 @@ int *ScriptOp_Chara(Script *script)
         CharaPack_ReloadByName(name);
         int *q = script->pc;
         int n = strlen((const char *)name) + 1;
-        script->pc = q + ((n + 3) & ~3) / 4;
+        script->pc = q + STRING_WORDS(n);
         script->pc += 1;
         break;
     }
@@ -2375,12 +2376,12 @@ int *ScriptOp_Chara(Script *script)
                 return 0;
             int *p = script->pc;
             int n = strlen((const char *)name) + 1;
-            script->pc = p + ((n + 3) & ~3) / 4;
+            script->pc = p + STRING_WORDS(n);
             script->pc++;
         } else {
             int *p = script->pc;
             int n = strlen((const char *)name) + 1;
-            script->pc = p + ((n + 3) & ~3) / 4;
+            script->pc = p + STRING_WORDS(n);
             script->pc++;
         }
         break;
@@ -2392,7 +2393,7 @@ int *ScriptOp_Chara(Script *script)
         first = p + 1;
         script->pc = p;
         int n = strlen((const char *)first) + 1;
-        p += ((n + 3) & ~3) / 4;
+        p += STRING_WORDS(n);
         script->pc = p;
         p = script->pc + 1;
         script->pc = p;
@@ -2401,7 +2402,7 @@ int *ScriptOp_Chara(Script *script)
             Actor_ShowShape(actor, (const char *)first, value);
         int *end = script->pc;
         int length = strlen((const char *)p) + 1;
-        script->pc = end + ((length + 3) & ~3) / 4;
+        script->pc = end + STRING_WORDS(length);
         break;
     }
     case 170: {
@@ -2409,7 +2410,7 @@ int *ScriptOp_Chara(Script *script)
         Actor *actor = Actor_FindByName((const char *)name);
         int *p = script->pc;
         int n = strlen((const char *)name) + 1;
-        p += ((n + 3) & ~3) / 4;
+        p += STRING_WORDS(n);
         script->pc = p;
         int pct = script->pc[1];
         if (pct > 100)
@@ -2467,7 +2468,7 @@ int *ScriptOp_Chara(Script *script)
         int *p;
         p = script->pc;
         int n = strlen((const char *)name) + 1;
-        p += ((n + 3) & ~3) / 4;
+        p += STRING_WORDS(n);
         script->pc = p;
         if (actor) {
             if (!(actor->flags & 0x20))
@@ -2485,7 +2486,7 @@ int *ScriptOp_Chara(Script *script)
         int *p;
         p = script->pc;
         int n = strlen((const char *)name) + 1;
-        p += ((n + 3) & ~3) / 4;
+        p += STRING_WORDS(n);
         script->pc = p;
         if (actor) {
             if ((actor->flags & 0x20) != 0)
@@ -2568,7 +2569,7 @@ int *ScriptOp_Chara(Script *script)
     case 183: {
         int *name = pc + 1;
         int n = strlen((const char *)name) + 1;
-        script->pc = pc + ((n + 3) & ~3) / 4;
+        script->pc = pc + STRING_WORDS(n);
         int v = script->pc[1];
         Actor *act = Actor_FindByName((const char *)name);
         if (act) {

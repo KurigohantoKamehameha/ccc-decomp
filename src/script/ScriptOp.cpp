@@ -418,7 +418,7 @@ int *ScriptOp_Control(ScriptView *script)
         pc = script->pc + 1;
         script->pc = pc;
         n = strlen(script->str) + 1;
-        script->pc = pc + ((n + 3) & ~3) / 4;
+        script->pc = pc + STRING_WORDS(n);
         break;
     }
     case 51:
@@ -441,10 +441,10 @@ int *ScriptOp_Control(ScriptView *script)
         pc = script->pc + 1;
         script->pc = pc;
         n = strlen(script->str) + 1;
-        pc += ((n + 3) & ~3) / 4;
+        pc += STRING_WORDS(n);
         script->pc = pc;
         n = strlen(script->str) + 1;
-        script->pc = pc + ((n + 3) & ~3) / 4;
+        script->pc = pc + STRING_WORDS(n);
         break;
     }
     case 99:
@@ -1560,7 +1560,7 @@ int *ScriptOp_ExtData(Script *script)
         LayoutRes_Load((const char *)(script->pc + 3), a, (void *)b);
         pc = script->pc;
         n = strlen((const char *)(pc + 3)) + 1;
-        pc += ((n + 3) & ~3) / 4 + 3;
+        pc += STRING_WORDS(n) + 3;
         script->pc = pc;
         break;
     }
@@ -1686,7 +1686,7 @@ int *ScriptOp_ExtData(Script *script)
         strcpy(((Names *)g_ScriptContext.extData)->names + i * 32, (const char *)(script->pc + 2));
         pc = script->pc;
         n = strlen((const char *)(pc + 2)) + 1;
-        pc += ((n + 3) & ~3) / 4 + 2;
+        pc += STRING_WORDS(n) + 2;
         script->pc = pc;
         break;
     }
@@ -1704,7 +1704,7 @@ int *ScriptOp_MobCtrl(Script *script)
         ResTable_Add((const char *)(script->pc + 2), v);
         pc = script->pc;
         n = strlen((const char *)(pc + 2)) + 1;
-        pc += ((n + 3) & ~3) / 4 + 2;
+        pc += STRING_WORDS(n) + 2;
         script->pc = pc;
         break;
     }
@@ -1892,7 +1892,7 @@ int *ScriptOp_Collision(Script *script)
     switch ((pc[0] >> 8) & 0xFF) {
     case 0: {
         int n = strlen(script->str + 4) + 1;
-        pc += ((n + 3) & ~3) / 4 + 1;
+        pc += STRING_WORDS(n) + 1;
         script->pc = pc;
         break;
     }
@@ -1928,7 +1928,7 @@ int *ScriptOp_Pak(Script *script)
         Pak_Request((char *)script->pc, *a, -1, 0, 0);
         pc = script->pc;
         n = strlen((const char *)pc) + 1;
-        pc += ((n + 3) & ~3) / 4;
+        pc += STRING_WORDS(n);
         script->pc = pc;
         break;
     }
@@ -1973,7 +1973,7 @@ int *ScriptOp_Pak(Script *script)
         Pak_Release((int)(pc + 1));
         pc = script->pc;
         n = strlen((const char *)(pc + 1)) + 1;
-        pc += ((n + 3) & ~3) / 4 + 1;
+        pc += STRING_WORDS(n) + 1;
         script->pc = pc;
         break;
     }
@@ -2640,7 +2640,7 @@ int *ScriptOp_Params(Script *script)
         {
             int *p = script->pc;
             int n = strlen((const char *)(p + 1)) + 1;
-            script->pc = (int *)((char *)p + ((((n + 3) & ~3) / 4) * sizeof(int) + sizeof(int)));
+            script->pc = AFTER_STRING(p, n, 1);
         }
         if (act) {
             Vec3WA v;
@@ -2661,7 +2661,7 @@ int *ScriptOp_Params(Script *script)
         {
             int *p = script->pc;
             int n = strlen((const char *)(p + 1)) + 1;
-            script->pc = (int *)((char *)p + ((((n + 3) & ~3) / 4) * sizeof(int) + sizeof(int)));
+            script->pc = AFTER_STRING(p, n, 1);
         }
         if (act) {
             Vec3WA v;
@@ -2710,7 +2710,7 @@ int *ScriptOp_Params(Script *script)
         p = script->pc;
         {
             int n = strlen((const char *)(p + 2)) + 1;
-            script->pc = (int *)((char *)p + ((((n + 3) & ~3) / 4) * sizeof(int) + 2 * sizeof(int)));
+            script->pc = AFTER_STRING(p, n, 2);
         }
         break;
     }
@@ -2732,7 +2732,7 @@ int *ScriptOp_Params(Script *script)
         p = script->pc;
         {
             int n = strlen((const char *)(p + 2)) + 1;
-            script->pc = (int *)((char *)p + ((((n + 3) & ~3) / 4) * sizeof(int) + 2 * sizeof(int)));
+            script->pc = AFTER_STRING(p, n, 2);
         }
         break;
     }
@@ -2783,7 +2783,7 @@ int *ScriptOp_Params(Script *script)
             int n;
             script->pc = p + 4;
             n = strlen(script->str) + 1;
-            script->pc = p + 4 + ((n + 3) & ~3) / 4;
+            script->pc = p + 4 + STRING_WORDS(n);
         }
         break;
     }
@@ -2804,7 +2804,7 @@ int *ScriptOp_Params(Script *script)
             int n;
             script->pc = p + 4;
             n = strlen(script->str) + 1;
-            script->pc = p + 4 + ((n + 3) & ~3) / 4;
+            script->pc = p + 4 + STRING_WORDS(n);
         }
         break;
     }
@@ -2853,14 +2853,14 @@ void ScriptOp_PlayMotionOf(Script *script, int on, int keep, int two)
     tgt = act;
     p = script->str;
     n = strlen(p) + 1;
-    script->pc = (int *)p + ((n + 3) & ~3) / 4;
+    script->pc = (int *)p + STRING_WORDS(n);
     if (two) {
         tgt = Actor_FindByName(script->str);
         if (!tgt)
             tgt = act;
         p = script->str;
         n = strlen(p) + 1;
-        script->pc = (int *)p + ((n + 3) & ~3) / 4;
+        script->pc = (int *)p + STRING_WORDS(n);
     }
     if (act) {
         act->flags |= 8;
@@ -2978,7 +2978,7 @@ int *ScriptOp_Money(Script *script)
     do {                                                                                                               \
         int *p_ = script->pc;                                                                                          \
         int n_ = strlen((const char *)(p_ + (o))) + 1;                                                                 \
-        script->pc = (int *)((char *)p_ + ((((n_ + 3) & ~3) / 4) * sizeof(int) + (o) * sizeof(int)));                  \
+        script->pc = AFTER_STRING(p_, n_, o);                                                                          \
     } while (0)
 
 int *ScriptOp_FieldScene(Script *script)
@@ -3020,7 +3020,7 @@ int *ScriptOp_FieldScene(Script *script)
         script->pc = Script_ReadOperand(script, script->pc, &c);
         p = script->pc;
         n = strlen(script->str) + 1;
-        script->pc = p + ((n + 3) & ~3) / 4;
+        script->pc = p + STRING_WORDS(n);
     } break;
     case 6:
         script->res2 = Field_IsActive() ? (script->res = FieldTrigger_GetCurrentId()) : (script->res = -1);
@@ -3306,7 +3306,7 @@ int *ScriptOp_FieldScene(Script *script)
         {
             int *p = script->pc;
             int n = strlen((const char *)name) + 1;
-            script->pc = p + ((n + 3) & ~3) / 4;
+            script->pc = p + STRING_WORDS(n);
         }
         return 0;
     }
@@ -3334,9 +3334,7 @@ int *ScriptOp_FieldScene(Script *script)
         }
         {
             int n_;
-            script->pc =
-                (int *)((char *)script->pc +
-                        (((((n_ = strlen(script->str + 0x1C) + 1) + 3) & ~3) / 4) * sizeof(int) + 7 * sizeof(int)));
+            script->pc = AFTER_STRING(script->pc, n_ = strlen(script->str + 0x1C) + 1, 7);
         }
         break;
     }
@@ -3410,12 +3408,12 @@ int *ScriptOp_FieldScene(Script *script)
             TexBank_Load((char *)script->pc, *a, 0);
         p = script->pc;
         n = strlen(script->str) + 1;
-        script->pc = p + ((n + 3) & ~3) / 4;
+        script->pc = p + STRING_WORDS(n);
     } break;
     case 59: {
         int *p = script->pc;
         int n = strlen(script->str + 4) + 1;
-        script->pc = (int *)((char *)p + ((((n + 3) & ~3) / 4) * sizeof(int) + sizeof(int)));
+        script->pc = AFTER_STRING(p, n, 1);
         break;
     }
     case 60:
@@ -3434,7 +3432,7 @@ int *ScriptOp_FieldScene(Script *script)
     case 63: {
         int *p = script->pc;
         int n = strlen(script->str + 4) + 1;
-        script->pc = (int *)((char *)p + ((((n + 3) & ~3) / 4) * sizeof(int) + sizeof(int)));
+        script->pc = AFTER_STRING(p, n, 1);
         break;
     }
     case 64:
@@ -3492,14 +3490,14 @@ int *ScriptOp_FieldScene(Script *script)
         {
             int *p = script->pc;
             int n = strlen((const char *)name) + 1;
-            script->pc = (int *)((char *)p + ((((n + 3) & ~3) / 4) * sizeof(int) + sizeof(int)));
+            script->pc = AFTER_STRING(p, n, 1);
         }
         name = script->pc;
         a2 = Actor_FindByName((const char *)name);
         {
             int *p = script->pc;
             int n = strlen((const char *)name) + 1;
-            script->pc = p + ((n + 3) & ~3) / 4;
+            script->pc = p + STRING_WORDS(n);
         }
         v = script->pc[1];
         script->pc += 1;
@@ -3534,8 +3532,7 @@ int *ScriptOp_FieldScene(Script *script)
             }
         }
         int n;
-        script->pc = (int *)((char *)script->pc +
-                             (((((n = strlen(script->str + 4) + 1) + 3) & ~3) / 4) * sizeof(int) + sizeof(int)));
+        script->pc = AFTER_STRING(script->pc, n = strlen(script->str + 4) + 1, 1);
         break;
     }
     case 92:
@@ -4272,8 +4269,7 @@ extern ActorMgr g_ActorMgr;
 #define SKIP_STR1()                                                                                                    \
     do {                                                                                                               \
         int n_;                                                                                                        \
-        script->pc = (int *)((char *)script->pc +                                                                      \
-                             (((((n_ = strlen(script->str + 4) + 1) + 3) & ~3) / 4) * sizeof(int) + sizeof(int)));     \
+        script->pc = AFTER_STRING(script->pc, n_ = strlen(script->str + 4) + 1, 1);                                    \
     } while (0)
 
 int *ScriptOp_Event(Script *script)
@@ -4302,8 +4298,7 @@ int *ScriptOp_Event(Script *script)
         }
         {
             int n;
-            script->pc = (int *)((char *)script->pc +
-                                 (((((n = strlen(script->str + 4) + 1) + 3) & ~3) / 4) * sizeof(int) + sizeof(int)));
+            script->pc = AFTER_STRING(script->pc, n = strlen(script->str + 4) + 1, 1);
         }
         break;
     case 3:
@@ -4507,7 +4502,7 @@ int *ScriptOp_Event(Script *script)
     case 23: {
         name = script->pc + 1;
         int n;
-        script->pc += (((n = strlen((const char *)name) + 1) + 3) & ~3) / 4;
+        script->pc += STRING_WORDS(n = strlen((const char *)name) + 1);
         int v = script->pc[1];
         id = Chara_FindIdByName((const char *)name);
         e = (int *)Event_Get();

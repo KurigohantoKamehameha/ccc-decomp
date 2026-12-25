@@ -10,6 +10,7 @@
 #include "game/battle_funcs.h"
 #include "game/rng.h"
 #include "game/script_funcs.h"
+#include "game/script_strings.h"
 #include "game/game_camera_funcs.h"
 #include "game/script_op_funcs.h"
 #include "game/libc_funcs.h"
@@ -495,7 +496,7 @@ int *ScriptOp_BattleUnit(Script *script)
         {
             int *q = script->pc;
             int n = strlen(script->str + 4) + 1;
-            script->pc = q + ((n + 3) & ~3) / 4;
+            script->pc = q + STRING_WORDS(n);
         }
         script->pc += 1;
         break;
@@ -555,7 +556,7 @@ int *ScriptOp_BattleUnit(Script *script)
         BattleUnit_QueueText(u, script->pc[1], (char *)(script->pc + 2), script->pc[3], script->pc[4]);
         p = script->pc;
         n = strlen((const char *)(p + 2)) + 1;
-        script->pc = (int *)((char *)p + ((((n + 3) & ~3) / 4) * sizeof(int) + 4 * sizeof(int)));
+        script->pc = AFTER_STRING(p, n, 4);
         break;
     }
     case 150:

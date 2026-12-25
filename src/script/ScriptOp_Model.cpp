@@ -143,7 +143,7 @@ int *ScriptOp_Model(Script *script)
         script->pc = Script_ReadOpOperand(script, script->pc, &a);
         p = script->pc;
         n = strlen((const char *)p) + 1;
-        script->pc = p + ((n + 3) & ~3) / 4;
+        script->pc = p + STRING_WORDS(n);
         break;
     }
     case 16: {
@@ -155,7 +155,7 @@ int *ScriptOp_Model(Script *script)
         Model_EnableMaterialTween((Model *)*a, (const char *)p);
         q = script->pc;
         n = strlen((const char *)p) + 1;
-        script->pc = q + ((n + 3) & ~3) / 4;
+        script->pc = q + STRING_WORDS(n);
         break;
     }
     }

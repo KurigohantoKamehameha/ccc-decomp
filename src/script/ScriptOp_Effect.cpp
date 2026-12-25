@@ -8,6 +8,7 @@
 #include "game/collision_data_funcs.h"
 #include "game/vfpu_funcs.h"
 #include "game/script_funcs.h"
+#include "game/script_strings.h"
 #include "game/script_op_funcs.h"
 #include "game/actor.h"
 #include "game/field_effect_funcs.h"
@@ -104,9 +105,7 @@ int *ScriptOp_Effect(Script *script)
             script->res = (int)t;
             script->res2 = (int)t;
         }
-        pc = script->pc;
-        n = strlen((const char *)pc) + 1;
-        script->pc = pc + ((n + 3) & ~3) / 4;
+        SkipString(script);
         break;
     }
     case 8: {
@@ -505,7 +504,7 @@ int *ScriptOp_Effect(Script *script)
         void *ac = Actor_FindByName((const char *)(script->pc + 1));
         int *p = script->pc;
         int n = strlen((const char *)(p + 1)) + 1;
-        script->pc = (int *)((char *)p + ((((n + 3) & ~3) / 4) * sizeof(int) + sizeof(int)));
+        script->pc = AFTER_STRING(p, n, 1);
         if (ac) {
             g_ScriptContext.effectFlags &= ~3;
             g_ScriptContext.effectPosition.x = ((Actor *)ac)->position.x + F(0);
@@ -522,9 +521,7 @@ int *ScriptOp_Effect(Script *script)
         int n;
         script->pc = Script_ReadOpOperand(script, pc, &a);
         o = FieldObj_FindByName((const char *)script->pc, *a);
-        pc = script->pc;
-        n = strlen((const char *)pc) + 1;
-        script->pc = pc + ((n + 3) & ~3) / 4;
+        SkipString(script);
         if (o) {
             g_ScriptContext.effectFlags &= ~3;
             g_ScriptContext.effectPosition.x = o->position.x + F(0);
@@ -625,7 +622,7 @@ int *ScriptOp_Effect(Script *script)
     case 111: {
         int *name = pc + 1;
         int n = strlen(script->str + 4) + 1;
-        script->pc = (int *)((char *)pc + ((((n + 3) & ~3) / 4) * sizeof(int) + sizeof(int)));
+        script->pc = AFTER_STRING(pc, n, 1);
         FieldEffect_DeleteFirstByActor((const char *)name, script->pc[0]);
         script->pc += 1;
         break;
