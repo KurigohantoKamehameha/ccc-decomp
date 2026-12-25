@@ -21,7 +21,7 @@ import matches
 COLS = {
     'types': r'(?m)^(?:typedef )?(?:struct|union|class)\b[^;()=]*\{',
     'protos': r'(?m)^(?:extern )?(?:"C" )?(?!return\b)[A-Za-z_][\w \*]*?[ \*][A-Z]\w*_\w+\([^{}=]*?\);',
-    'raw': r'\((?:unsigned |signed )?(?:char|int|short) \*\)\s*[\w>&(-]+[^;,\n]{0,24}?\+ *(?:0x|\d)|M2C_|\bvar_\w+|\btemp_\w+|\*\([\w ]+ \*+\)\(\(',
+    'raw': r'\((?:unsigned |signed )?(?:char|int|short) \*\)\s*[\w>&(-]+[^;,\n]{0,24}?\+ *(?:0x|\d)|M2C_|\bvar_(?!funcs)\w+|\btemp_\w+|\*\([\w ]+ \*+\)\(\(',
     'unnamed': r'\b(?:func|D)_[0-9A-F]{8}\b|(?:->|\.)f[0-9A-F]{1,4}\b(?!\()',
     'short': r'\b[A-Z]\w+ \*[a-z]\b(?= *[=;,)])',
     'long': r'(?m)^.{121,}$',

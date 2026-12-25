@@ -454,7 +454,7 @@ struct Ge {
     Cmd *cur;
 };
 
-template <class T> inline void Callback(void (*fn)(T *), void *arg)
+template <class T> inline void QueueCallback(void (*fn)(T *), void *arg)
 {
     RenderQueue_Select(1);
     Cmd *cmd = ((Ge *)g_RenderQueue)->cur;
@@ -472,7 +472,7 @@ void Proc_Render3D(void)
     if (!CharaRes_AllReady())
         return;
     if ((!(g_GameState.flags & GAME_DUNGEON) || (g_GameState.flags & 0x80)) && BgField_GetShadowCollision()) {
-        Callback(ActorMgr_BeginShadows, 0);
+        QueueCallback(ActorMgr_BeginShadows, 0);
         for (i = 0; i < 4; i++) {
             ActorLink *head = &g_ActorMgr[i].node;
             for (node = head->next; node != head; node = node->next) {
@@ -487,10 +487,10 @@ void Proc_Render3D(void)
                     continue;
                 if (!(((Shadow *)actor->effect)->flags & 1))
                     continue;
-                Callback(Actor_DrawShadow, actor);
+                QueueCallback(Actor_DrawShadow, actor);
             }
         }
-        Callback(ActorMgr_EndShadows, 0);
+        QueueCallback(ActorMgr_EndShadows, 0);
     }
     int statusFlags = FieldStatus_GetFlags();
     i = 0;

@@ -176,11 +176,9 @@ int *ScriptOp_FieldObj(Script *script)
         FieldModel *model = (FieldModel *)FieldAsset_GetProp(*b);
         if (model) {
             FieldObj_FindScriptEntry(-1, model->name, &u0, &u1);
-            FieldObj *f =
-                FieldObj_New(g_FieldObjLists[*a], u0, u1, &pos, ps, &rot, 0, FieldModel_AcquireInstance(model));
-            if (f)
-                strcpy(f->name, model->name);
-            fieldObj = f;
+            fieldObj = FieldObj_New(g_FieldObjLists[*a], u0, u1, &pos, ps, &rot, 0, FieldModel_AcquireInstance(model));
+            if (fieldObj)
+                strcpy(fieldObj->name, model->name);
         }
         script->res2 = script->res = (int)fieldObj;
         script->pc += 6;
@@ -347,11 +345,11 @@ int *ScriptOp_FieldObj(Script *script)
         script->res2 = script->res = 0;
         AreaShape *area = AreaShape_FindByFieldObj(g_ScriptContext.object);
         if (area) {
-            TreasureEntry *treasure = Treasure_GetTable();
-            if (treasure) {
-                TreasureEntry *x = treasure + (area->shape->id >> 16);
-                if (x->silent) {
-                    int r = Flag_GetRareTreasure(x->flagId);
+            TreasureEntry *table = Treasure_GetTable();
+            if (table) {
+                TreasureEntry *entry = table + (area->shape->id >> 16);
+                if (entry->silent) {
+                    int r = Flag_GetRareTreasure(entry->flagId);
                     script->res = r;
                     script->res2 = r;
                 }
@@ -649,14 +647,14 @@ int *ScriptOp_FieldObj(Script *script)
         AreaShape *area = AreaShape_FindByFieldObj(g_ScriptContext.object);
         int rare = FieldObj_IsRareTreasure(g_ScriptContext.object);
         if (area) {
-            TreasureEntry *treasure = Treasure_GetTable();
-            if (treasure) {
-                TreasureEntry *x = treasure + (area->shape->id >> 16);
-                if (x->silent == 0) {
+            TreasureEntry *table = Treasure_GetTable();
+            if (table) {
+                TreasureEntry *entry = table + (area->shape->id >> 16);
+                if (entry->silent == 0) {
                     if (rare)
-                        script->res2 = script->res = Flag_GetRareTreasure(x->flagId);
+                        script->res2 = script->res = Flag_GetRareTreasure(entry->flagId);
                     else
-                        script->res2 = script->res = Flag_GetTreasure(x->flagId);
+                        script->res2 = script->res = Flag_GetTreasure(entry->flagId);
                 }
             }
         }

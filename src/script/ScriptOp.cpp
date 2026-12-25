@@ -109,11 +109,7 @@ using namespace vec_ops;
 extern "C" {
 extern void *__vec_new(void *, int, int, void *);
 extern void __vec_delete(void *, int, int, void *, int, int);
-extern char D_08A1D950[1];
-extern char D_08A1D95C[1];
 extern int func_08806D18(void);
-extern char D_08A1F270[1];
-extern char D_08A1F284[1];
 }
 
 void ScriptOp_FieldObjStub(void *arg0)
@@ -1722,9 +1718,9 @@ int *ScriptOp_MobCtrl(Script *script)
     }
     case 3: {
         int i = Script_Arg(script, script->pc[1]);
-        Mob *m = ((Mob *)script->owner->tasks[i].param);
-        if (m) {
-            Mob_Delete(m);
+        Mob *mob = ((Mob *)script->owner->tasks[i].param);
+        if (mob) {
+            Mob_Delete(mob);
             script->owner->tasks[i].param = 0;
         }
         script->pc += 2;
@@ -1742,12 +1738,12 @@ int *ScriptOp_MobCtrl(Script *script)
         int i = Script_Arg(script, script->pc[1]);
         int a = Script_Arg(script, script->pc[2]);
         int on = Script_Arg(script, script->pc[3]);
-        Mob *m = ((Mob *)script->owner->tasks[i].param);
-        Mob_Play(m, -1, a, 0);
+        Mob *mob = ((Mob *)script->owner->tasks[i].param);
+        Mob_Play(mob, -1, a, 0);
         if (on)
-            m->flags |= 1;
+            mob->flags |= 1;
         else
-            m->flags &= ~1;
+            mob->flags &= ~1;
         script->pc += 4;
         break;
     }
@@ -1794,10 +1790,10 @@ int *ScriptOp_MobCtrl(Script *script)
     }
     case 11: {
         int i = Script_Arg(script, script->pc[1]);
-        Mob *m = ((Mob *)script->owner->tasks[i].param);
+        Mob *mob = ((Mob *)script->owner->tasks[i].param);
         script->res = 1;
         script->res2 = 1;
-        if (!(m->flags & 1) && !(m->flags & 2)) {
+        if (!(mob->flags & 1) && !(mob->flags & 2)) {
             script->res = 0;
             script->res2 = 0;
         }
@@ -1808,13 +1804,13 @@ int *ScriptOp_MobCtrl(Script *script)
         int i = Script_Arg(script, script->pc[1]);
         int a = Script_Arg(script, script->pc[2]);
         int on = Script_Arg(script, script->pc[3]);
-        Mob *m = ((Mob *)script->owner->tasks[i].param);
-        if (m->animIndex != a) {
-            Mob_Play(m, -1, a, 0);
+        Mob *mob = ((Mob *)script->owner->tasks[i].param);
+        if (mob->animIndex != a) {
+            Mob_Play(mob, -1, a, 0);
             if (on)
-                m->flags |= 1;
+                mob->flags |= 1;
             else
-                m->flags &= ~1;
+                mob->flags &= ~1;
         }
         script->pc += 4;
         break;
@@ -1955,9 +1951,9 @@ int *ScriptOp_Pak(Script *script)
     case 10: {
         int n = Day_GetRound();
         if (n == -1)
-            sprintf(buf, D_08A1D950, g_Save.chapter);
+            sprintf(buf, "DATA/DAY%d", g_Save.chapter);
         else
-            sprintf(buf, D_08A1D95C, n);
+            sprintf(buf, "DATA/ROUND%d", n);
         criFs_BeginGroup(buf, 0);
         pc = script->pc + 1;
         script->pc = pc;
@@ -4318,9 +4314,9 @@ int *ScriptOp_Event(Script *script)
         if (actor) {
             memset(path, 0, 0xFF);
             if (actor->variant >= 0)
-                sprintf(path, D_08A1F270, Chara_GetSlot(actor->id), actor->variant);
+                sprintf(path, "chr/%s/0006_%d.mob", Chara_GetSlot(actor->id), actor->variant);
             else
-                sprintf(path, D_08A1F284, Chara_GetSlot(actor->id));
+                sprintf(path, "chr/%s/0006.mob", Chara_GetSlot(actor->id));
             CharaData_Find(actor->id);
             {
                 int h = (int)MotionPak_Load(path, 0);

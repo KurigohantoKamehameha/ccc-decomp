@@ -1,3 +1,4 @@
+#include "game/field_map.h"
 #include "game/script.h"
 #include "game/battle.h"
 #include "game/battle_field_funcs.h"
@@ -385,17 +386,17 @@ int *ScriptOp_Battle(Script *script)
     case 150:
         script->pc = Script_ReadOpOperands2(script, script->pc, &a, &c);
         {
-            int **t = (int **)BattleEffect_GetField(BattleEffect_GetFieldSlot());
-            if (t)
-                *(int *)((char *)*t + *a * 0x6C0) = *c;
+            FieldMap *map = (FieldMap *)BattleEffect_GetField(BattleEffect_GetFieldSlot());
+            if (map)
+                map->models[*a].flags = *c;
         }
         break;
     case 151:
         script->pc = Script_ReadOpOperands2(script, script->pc, &a, &c);
         {
-            int **t = (int **)BattleEffect_GetField(BattleEffect_GetFieldSlot());
-            if (t)
-                *(int *)((char *)*t + *a * 0x6C0) |= *c;
+            FieldMap *map = (FieldMap *)BattleEffect_GetField(BattleEffect_GetFieldSlot());
+            if (map)
+                map->models[*a].flags |= *c;
         }
         break;
     case 152:

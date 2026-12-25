@@ -29,14 +29,14 @@ struct EffectView : Effect {
 
 #define F(k) (((float *)script->pc)[k])
 
-inline void Scale(void *m, const Vec4A *v)
+inline void Scale(void *matrix, const Vec4A *scale)
 {
-    Mat4A sm;
-    Vfpu_Mat4Identity(&sm);
-    sm.m[0] = v->x;
-    sm.m[5] = v->y;
-    sm.m[10] = v->z;
-    Vfpu_Mat4Mul(m, m, &sm);
+    Mat4A scaling;
+    Vfpu_Mat4Identity(&scaling);
+    scaling.m[0] = scale->x;
+    scaling.m[5] = scale->y;
+    scaling.m[10] = scale->z;
+    Vfpu_Mat4Mul(matrix, matrix, &scaling);
 }
 
 int *ScriptOp_Effect(Script *script)

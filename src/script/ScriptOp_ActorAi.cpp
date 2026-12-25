@@ -1,3 +1,4 @@
+#include "game/game_camera.h"
 #include "game/dlist.h"
 #include "game/actor.h"
 #include "game/bg_field_funcs.h"
@@ -283,7 +284,7 @@ int *ScriptOp_ActorAi(Script *script)
         Vec3WA t;
         Mat4A m;
         Vec3WA *pk_ad = &delta;
-        void *cv = ((char *)g_Camera) + 0x50;
+        Camera *camera = &g_Camera->camera;
         float *f;
         script->pc = Script_ReadOpOperand(script, script->pc, (int **)&f);
         Actor_GetPos((Actor *)A, &p);
@@ -294,7 +295,7 @@ int *ScriptOp_ActorAi(Script *script)
         NormTo(n, e);
         ScaleE(delta, n, f);
         e = delta;
-        float ang = Camera_GetYaw((Camera *)cv);
+        float ang = Camera_GetYaw((Camera *)camera);
         Vfpu_Mat4Identity(&m);
         sceVfpuMatrix4RotY(&m, &m, ang);
         ProjP(m, e, e);
@@ -459,7 +460,7 @@ int *ScriptOp_ActorAi(Script *script)
             pl->tgt = pl->save;
             break;
         case 9: {
-            Vec3WA q;
+            Vec3WA otherPos;
             Vec3WA t;
             void *best;
             ActorLink *node;
@@ -479,12 +480,12 @@ int *ScriptOp_ActorAi(Script *script)
                     continue;
                 if (((Actor *)o)->kind == 3 || !Actor_IsTargetable((Actor *)o, 0))
                     continue;
-                Actor_GetPos((Actor *)o, &q);
-                int k = NavGrid_GetDistance((void *)BgField_GetNavigation(), &p, &q);
+                Actor_GetPos((Actor *)o, &otherPos);
+                int k = NavGrid_GetDistance((void *)BgField_GetNavigation(), &p, &otherPos);
                 if (-1 == k || k < 4) {
                     Vec3WA u;
                     Vec3WA *pu = &u;
-                    Sub(u, p, q);
+                    Sub(u, p, otherPos);
                     t = u;
                     d = Length(t);
                 } else
@@ -525,10 +526,10 @@ int *ScriptOp_ActorAi(Script *script)
             break;
         }
         case 12: {
-            Vec3WA *q;
-            q = (Vec3WA *)DesignData_FindStartMarker((DesignData *)BgField_GetDesign(), A->patrolPoint);
-            if (q != 0) {
-                A->tgt = *q;
+            Vec3WA *marker;
+            marker = (Vec3WA *)DesignData_FindStartMarker((DesignData *)BgField_GetDesign(), A->patrolPoint);
+            if (marker != 0) {
+                A->tgt = *marker;
                 script->res2 = script->res = 1;
             } else {
                 SETFAR(A->tgt);
@@ -557,24 +558,24 @@ int *ScriptOp_ActorAi(Script *script)
             otherPos = &actor->pos;
             A->tgt = f;
             for (idx = 0; idx < 30; idx++) {
-                Vec3WA *q;
-                q = (Vec3WA *)DesignData_FindStartMarker((DesignData *)w, idx + 100);
-                if (q) {
+                Vec3WA *marker;
+                marker = (Vec3WA *)DesignData_FindStartMarker((DesignData *)w, idx + 100);
+                if (marker) {
                     int cells;
-                    cells = NavGrid_GetDistance((void *)BgField_GetNavigation(), q, otherPos);
+                    cells = NavGrid_GetDistance((void *)BgField_GetNavigation(), marker, otherPos);
                     float dist;
                     if (cells == -1 || cells < 4) {
                         Vec3WA u;
                         Vec3WA *pu;
                         pu = &u;
-                        Sub(u, *q, *otherPos);
+                        Sub(u, *marker, *otherPos);
                         t = u;
                         dist = Length(t);
                     } else {
                         dist = (float)(cells << 2);
                     }
                     if (dist < nearest) {
-                        A->tgt = *q;
+                        A->tgt = *marker;
                         script->res2 = script->res = 1;
                         nearest = dist;
                     }
@@ -600,24 +601,24 @@ int *ScriptOp_ActorAi(Script *script)
             otherPos = &actor->pos;
             for (idx = 0; idx < 30; idx++) {
                 float dist;
-                Vec3WA *q;
-                q = (Vec3WA *)DesignData_FindStartMarker((DesignData *)w, idx + 100);
-                if (q != 0) {
+                Vec3WA *marker;
+                marker = (Vec3WA *)DesignData_FindStartMarker((DesignData *)w, idx + 100);
+                if (marker != 0) {
                     int cells;
                     Vec3WA u;
-                    cells = NavGrid_GetDistance((void *)BgField_GetNavigation(), q, otherPos);
+                    cells = NavGrid_GetDistance((void *)BgField_GetNavigation(), marker, otherPos);
                     if (-1 == cells || cells < 4) {
                         Vec3WA *pk_u;
                         Vec3WA *pu;
                         pu = &u;
-                        Sub(u, *q, *otherPos);
+                        Sub(u, *marker, *otherPos);
                         t = u;
                         dist = Length(t);
                     } else {
                         dist = (float)(cells << 2);
                     }
                     if (nearest < dist) {
-                        A->tgt = *q;
+                        A->tgt = *marker;
                         script->res2 = script->res = 1;
                         nearest = dist;
                     }
@@ -970,7 +971,7 @@ int *ScriptOp_ActorAi(Script *script)
     case 41: {
         Act *pl = A;
         Vec3WA p;
-        Vec3WA q;
+        Vec3WA otherPos;
         Vec3WA t;
         ActorLink *node;
         void *best = 0;
@@ -982,12 +983,12 @@ int *ScriptOp_ActorAi(Script *script)
             float d;
             if (strcmp(((Actor *)o)->name, (char *)script->pc + 4) != 0 || !Actor_IsTargetable((Actor *)o, 0))
                 continue;
-            Actor_GetPos((Actor *)o, &q);
-            int k = NavGrid_GetDistance((void *)BgField_GetNavigation(), &p, &q);
+            Actor_GetPos((Actor *)o, &otherPos);
+            int k = NavGrid_GetDistance((void *)BgField_GetNavigation(), &p, &otherPos);
             if (k == -1 || k < 4) {
                 Vec3WA u;
                 Vec3WA *pu = &u;
-                Sub(u, p, q);
+                Sub(u, p, otherPos);
                 t = u;
                 d = Length(t);
             } else

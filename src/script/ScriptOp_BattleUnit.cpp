@@ -16,8 +16,6 @@
 #include "game/libc_funcs.h"
 #include "game/camera_globals.h"
 
-extern char D_08A1ED28[1], D_08A1ED3C[1];
-
 #define F(k) (((float *)script->pc)[k])
 
 inline BattleUnit *UnitAt(Battle *battle, int i)
@@ -505,30 +503,30 @@ int *ScriptOp_BattleUnit(Script *script)
         int k = script->pc[1];
         int x = script->pc[2];
         int y = script->pc[3];
-        BattleUnit *t = 0;
+        BattleUnit *target = 0;
         if (k == 0)
-            t = unit;
+            target = unit;
         else if (k == 1 && unit->foe)
-            t = unit->foe;
+            target = unit->foe;
         else if (k == 2 && unit->master)
-            t = unit->master;
-        if (t != 0)
-            BattleUnit_PlayMotion(t, x, y);
+            target = unit->master;
+        if (target != 0)
+            BattleUnit_PlayMotion(target, x, y);
         script->pc += 4;
         break;
     }
     case 96: {
         int k = script->pc[1];
         script->pc++;
-        BattleUnit *t = 0;
+        BattleUnit *target = 0;
         if (!k)
-            t = unit;
+            target = unit;
         else if (k == 1 && unit->foe)
-            t = unit->foe;
+            target = unit->foe;
         else if (k == 2 && unit->master)
-            t = unit->master;
+            target = unit->master;
         int ok = 0;
-        if (t && BattleUnit_IsMotionDone(unit))
+        if (target && BattleUnit_IsMotionDone(unit))
             ok = 1;
         if (!ok)
             return 0;
@@ -581,9 +579,9 @@ int *ScriptOp_BattleUnit(Script *script)
                 char path1[64];
                 char path2[64];
                 memset(path1, 0, 0x40);
-                sprintf(path1, D_08A1ED28, charaName);
+                sprintf(path1, "obj/%s/0001.psp.Im", charaName);
                 memset(path2, 0, 0x40);
-                sprintf(path2, D_08A1ED3C, charaName);
+                sprintf(path2, "obj/%s/0001.mob", charaName);
                 BattleUnit_LoadPropPair(unit, (int)path1, (int)path2);
             }
         }

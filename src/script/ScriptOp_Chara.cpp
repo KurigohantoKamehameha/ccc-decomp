@@ -63,13 +63,9 @@ void CharaPack_SetScriptMarker(int, int);
 void CharaPack_ReleaseByKind(int);
 unsigned char CharaPack_GetAltData(int);
 void CharaPack_ResetBySecondaryId(int);
-extern char D_08A1DD78[1];
-extern char D_08A1DD80[1];
 extern int D_08B2964C;
 void CharaPack_RequestNew(int, int);
 
-extern char D_08A1DD88[1];
-extern char D_08A1DD90[1];
 void CharaPack_SaveTransformById(int);
 void CharaPack_UnloadByCharaId(int);
 void CharaPack_ReloadByName(const void *);
@@ -1876,8 +1872,8 @@ int *ScriptOp_Chara(Script *script)
         a1 = 0;
         Actor *a2;
         a2 = 0;
-        a1 = Actor_FindByName(D_08A1DD78);
-        a2 = Actor_FindByName(D_08A1DD80);
+        a1 = Actor_FindByName("player");
+        a2 = Actor_FindByName("servant");
         int angleDeg;
         angleDeg = script->pc[1];
         if (a1 && a2) {
@@ -2243,7 +2239,7 @@ int *ScriptOp_Chara(Script *script)
         break;
     }
     case 159: {
-        Actor *act = Actor_FindByName(D_08A1DD88);
+        Actor *act = Actor_FindByName("tmaster");
         if (act != 0) {
             int id = act->id;
             CharaPack_SaveTransformById(act->kind);
@@ -2257,7 +2253,7 @@ int *ScriptOp_Chara(Script *script)
         break;
     }
     case 160: {
-        Actor *act = Actor_FindByName(D_08A1DD90);
+        Actor *act = Actor_FindByName("tservant");
         if (act) {
             int id = act->id;
             CharaPack_SaveTransformById(act->kind);

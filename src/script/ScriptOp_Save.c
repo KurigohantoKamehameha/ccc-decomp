@@ -20,7 +20,6 @@
 typedef struct GameCamera GameCamera;
 
 GameCamera *g_Camera;
-char D_08A1DDA8[1];
 int func_08806800();
 
 int *ScriptOp_Save(Script *script)
@@ -69,7 +68,7 @@ int *ScriptOp_Save(Script *script)
             task = newTask;
         }
         gameState->flags &= 0x800;
-        sprintf(buf, D_08A1DDA8);
+        sprintf(buf, "field_new/main/0000.dat");
         result = ScriptTask_LoadFile(task, buf);
         script->res = result;
         script->res2 = result;
