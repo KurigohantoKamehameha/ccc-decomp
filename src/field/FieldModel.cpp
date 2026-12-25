@@ -73,7 +73,8 @@ struct T {
 
 void *FieldModel_NewInstance(int **fieldModel)
 {
-    T *instance = new (Heap_NewOrFail(Heap_Get(3), 0x230, 0x23, 0x10, D_089BDAE0, 0x9D)) T;
+    T *instance = new (
+        Heap_NewOrFail(Heap_Get(3), 0x230, 0x23, 0x10, "p:/Game2/Fate/Fate//IePSPlib/System/IePSPMemory.h", 0x9D)) T;
     Model_InitFrom((Model *)instance, (Model *)*fieldModel, **fieldModel, 0);
     Model_CopyAnims((Model *)instance, (Model *)*fieldModel);
     if (instance->motionCount)

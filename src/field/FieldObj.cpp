@@ -470,7 +470,7 @@ void FieldObj_SetCheckpointActive(int id, int on)
         node = (FieldObjNode *)(((char **)g_FieldObjLists)[i] + 0x230);
         for (node = node->next; node != (FieldObjNode *)(((char **)g_FieldObjLists)[i] + 0x230); node = node->next) {
             fieldObj = node->obj;
-            if (strcmp(fieldObj->name, ((char *)D_089BDA78)) == 0) {
+            if (strcmp(fieldObj->name, ("checkpoint")) == 0) {
                 if (on)
                     fieldObj->flags |= 0x20;
                 else
@@ -508,7 +508,7 @@ void FieldObj_DarkenAll(void)
         node = &g_FieldObjLists[i]->head;
         for (node = node->next; node != &g_FieldObjLists[i]->head; node = node->next) {
             fieldObj = node->obj;
-            if (fieldObj && strcmp(fieldObj->name, D_089BDA84) != 0)
+            if (fieldObj && strcmp(fieldObj->name, "FIELD_ITEM") != 0)
                 FieldObj_StartDarken(fieldObj, 0);
         }
     }
@@ -523,7 +523,7 @@ void FieldObj_RestoreColorAll(void)
         node = &g_FieldObjLists[i]->head;
         for (node = node->next; node != &g_FieldObjLists[i]->head; node = node->next) {
             fieldObj = node->obj;
-            if (fieldObj && strcmp(fieldObj->name, D_089BDA84) != 0)
+            if (fieldObj && strcmp(fieldObj->name, "FIELD_ITEM") != 0)
                 FieldObj_StartRestoreColor(fieldObj, 0);
         }
     }
@@ -537,7 +537,7 @@ void FieldObj_SetSwitch(int id, int on)
         FieldObjNode *node;
         for (node = head->next; node != (FieldObjNode *)(((char **)g_FieldObjLists)[i] + 0x230); node = node->next) {
             FieldObj *fieldObj = node->obj;
-            if ((strcmp(fieldObj->name, ((char *)D_089BDA90)) == 0 || strcmp(fieldObj->name, "switch_r") == 0 ||
+            if ((strcmp(fieldObj->name, ("switch")) == 0 || strcmp(fieldObj->name, "switch_r") == 0 ||
                     strcmp(fieldObj->name, "switch_y") == 0 || strcmp(fieldObj->name, "switch_b") == 0) &&
                 id == fieldObj->id) {
                 if (on) {
@@ -942,7 +942,7 @@ int FieldObj_IsShinjiWallOrRoadblock(int id)
         for (node = head->next; node != &g_FieldObjLists[i]->head; node = node->next) {
             FieldObj *fieldObj = node->obj;
             if (id == fieldObj->id) {
-                if (strstr(fieldObj->name, D_089BDAC4) || strstr(fieldObj->name, D_089BDAD0))
+                if (strstr(fieldObj->name, "wall_shinji") || strstr(fieldObj->name, "roadclosed"))
                     return 1;
             }
         }
@@ -1048,7 +1048,7 @@ int FieldObj_IsCheckpoint(FieldObj *fieldObj)
 {
     if (!fieldObj)
         return 0;
-    if (strcmp(fieldObj->name, D_089BDA78) != 0)
+    if (strcmp(fieldObj->name, "checkpoint") != 0)
         return 0;
     return 1;
 }
@@ -1073,7 +1073,7 @@ int FieldObj_IsRecovery(FieldObj *fieldObj)
 
 int FieldObj_IsSwitch(FieldObj *fieldObj)
 {
-    if (fieldObj && strncmp(fieldObj->name, D_089BDA90, strlen(D_089BDA90)) == 0)
+    if (fieldObj && strncmp(fieldObj->name, "switch", strlen("switch")) == 0)
         return 1;
     return 0;
 }
@@ -1094,7 +1094,7 @@ int FieldObj_IsWall(FieldObj *fieldObj)
     if (fieldObj && ((first = D_08A2965C, name = fieldObj->name, strncmp(name, first, strlen(first)) == 0) ||
                         (second = D_08A29660, strncmp(name, second, strlen(second)) == 0) ||
                         (third = D_08A29664, strncmp(name, third, strlen(third)) == 0) ||
-                        strcmp(name, D_089BDAC4) == 0 || strcmp(name, D_089BDAD0) == 0))
+                        strcmp(name, "wall_shinji") == 0 || strcmp(name, "roadclosed") == 0))
         return 1;
     return 0;
 }
@@ -1332,7 +1332,7 @@ void FieldObj_SetTakenFlag(FieldObj *fieldObj)
 void FieldObj_IsBarrier(FieldObj *fieldObj)
 {
     if (!(fieldObj->name[0] == 0)) {
-        int match1 = (int)strstr((const char *)(&D_089BDAD0), fieldObj->name);
+        int match1 = (int)strstr((const char *)("roadclosed"), fieldObj->name);
         if (!(match1 != 0)) {
             int match2 = (int)strstr((const char *)("gpwall"), fieldObj->name);
             if (!(match2 != 0)) {

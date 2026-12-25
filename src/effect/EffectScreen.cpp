@@ -226,7 +226,6 @@ typedef struct Arg {
     float amount;
 } Arg;
 
-#define COLOR(a) (((a) << 24 | b << 16) | (g << 8 | r))
 #define DrawKind9VTX(q, a_, b_, c, d)                                                                                  \
     a_ = MIN(MAX(a_, 0.0f), 1.0f);                                                                                     \
     b_ = MIN(MAX(b_, 0.0f), 1.0f);                                                                                     \

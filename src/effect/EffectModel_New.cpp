@@ -39,7 +39,8 @@ inline void *operator new(unsigned int, void *p)
 inline EffectModelObj *NewModel()
 {
     EffectModelObj *model = 0;
-    void *mem = Heap_NewOrFail(Heap_Get(3), sizeof(EffectModelObj), 0x23, 0x10, D_08A1F760, 0x9D);
+    void *mem = Heap_NewOrFail(Heap_Get(3), sizeof(EffectModelObj), 0x23, 0x10,
+        "p:/Game2/Fate/Fate//IePSPlib/Graphic/3D/../../System/../System/IePSPMemory.h", 0x9D);
     if (mem)
         model = new (mem) EffectModelObj;
     return model;
@@ -48,7 +49,8 @@ inline EffectModelObj *NewModel()
 inline EffectModelObj *NewTaggedModel()
 {
     EffectModelObj *model = 0;
-    void *mem = Heap_NewTaggedOrFail(Heap_Get(3), sizeof(EffectModelObj), 0x23, 0x10, D_08A1F760, 0x9E);
+    void *mem = Heap_NewTaggedOrFail(Heap_Get(3), sizeof(EffectModelObj), 0x23, 0x10,
+        "p:/Game2/Fate/Fate//IePSPlib/Graphic/3D/../../System/../System/IePSPMemory.h", 0x9E);
     if (mem)
         model = new (mem) EffectModelObj;
     return model;

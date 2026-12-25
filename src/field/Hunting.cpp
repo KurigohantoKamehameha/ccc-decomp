@@ -54,13 +54,13 @@ void Hunting_RequestPack(int index)
 {
     if (!((index < 2) == 0)) {
         if (!(index < 0)) {
-            Pak_Request((const char *)(&D_089BC030), 0, -1, 0, 0);
+            Pak_Request((const char *)("pack/hunting_get"), 0, -1, 0, 0);
             return;
         }
         return;
     }
     if (!((index < 4) == 0)) {
-        Pak_Request((const char *)(&D_089BC044), 0, -1, 0, 0);
+        Pak_Request((const char *)("pack/hunting_title"), 0, -1, 0, 0);
         return;
     }
 }
@@ -108,10 +108,10 @@ void Hunting_LoadAssets2(HuntingGet *huntingGet)
         break;
     case 2:
     case 3: {
-        int j = Mob_FindPart(((Mob *)huntingGet->mob)->layout, "shar_32x32");
-        if (j != -1) {
-            Mob_SetPartFrame(((Mob *)huntingGet->mob)->layout, j, 0x134);
-            Mob_SetPartImage(((Mob *)huntingGet->mob)->layout, j, 0, 0x134000C);
+        int part = Mob_FindPart(((Mob *)huntingGet->mob)->layout, "shar_32x32");
+        if (part != -1) {
+            Mob_SetPartFrame(((Mob *)huntingGet->mob)->layout, part, 0x134);
+            Mob_SetPartImage(((Mob *)huntingGet->mob)->layout, part, 0, 0x134000C);
         }
         break;
     }

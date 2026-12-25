@@ -218,7 +218,7 @@ void Field_ReleaseMapPak(void *bgFieldArg)
     Pak_Release((int)path);
     FieldDirectory_Ctor(&info);
     if (FieldDirectory_Find(g_GameState.area, &info) && info.nameCount > 0 && strlen(bgField->pak)) {
-        sprintf(subPath, D_08A1FE1C, bgField->pak);
+        sprintf(subPath, "%s.pak", bgField->pak);
         Pak_ReleaseByName((int)subPath);
         Pak_Release((int)subPath);
         memset(bgField->pak, 0, 0x40);

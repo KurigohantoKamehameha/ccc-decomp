@@ -213,10 +213,10 @@ void BgField_Load(BgFieldView *bgField, int id)
                     }
                 } else if (!strcmp(ext, "bin")) {
                     if (strstr(name, "treasure")) {
-                        char list[0x100];
-                        memset(list, 0, 0xFF);
-                        sprintf(list, "cmn/treasure_%03d.bin", id);
-                        Treasure_Load((int)list);
+                        char path[0x100];
+                        memset(path, 0, 0xFF);
+                        sprintf(path, "cmn/treasure_%03d.bin", id);
+                        Treasure_Load((int)path);
                     } else if (strstr(name, "lightbox")) {
                         bgField->lightBox = 0;
                         bgField->lightBox = File_Load(file, 0, 0, -1, 0, 0);

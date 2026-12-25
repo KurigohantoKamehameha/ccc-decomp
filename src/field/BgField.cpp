@@ -121,7 +121,7 @@ void BgField_ReleaseSubMapPak(FieldMapPack *fieldMapPack)
     char path[0x80];
     FieldDirectory_Ctor(&dir);
     if (FieldDirectory_Find(g_GameState.area, &dir) != 0 && dir.nameCount > 0 && strlen(fieldMapPack->pak) != 0) {
-        sprintf(path, D_08A1FE1C, fieldMapPack->pak);
+        sprintf(path, "%s.pak", fieldMapPack->pak);
         Pak_ReleaseByName((int)path);
         Pak_Release((int)path);
         memset(fieldMapPack->pak, 0, 0x40);
@@ -146,11 +146,11 @@ void BgField_LoadTextures(int a, int areaId)
             char *name = dir.names[i];
             char *ext = Path_GetExt(name);
             int id;
-            if (strstr(name, D_08A1FE24) != 0) {
+            if (strstr(name, "interface/cmn") != 0) {
                 id = BustTex_FindIdByPath(name);
                 if (id >= 0)
                     TexBank_Load(name, id, 0);
-            } else if (strstr(ext, D_08A1FE34) == 0) {
+            } else if (strstr(ext, "interface/dungeon") == 0) {
                 id = DungeonIcon_FindIdByPath(name);
                 if (id >= 0)
                     TexBank_Load(name, id, 0);
@@ -172,11 +172,11 @@ void BgField_ReleaseResources(int *areaId)
             int id;
             if (strcmp(ext, "mob") == 0) {
                 Actor_FindByName("servant");
-            } else if (strcmp(ext, D_08A1FE54) == 0 && strstr(name, D_08A1FE24) != 0) {
+            } else if (strcmp(ext, "txb") == 0 && strstr(name, "interface/cmn") != 0) {
                 id = BustTex_FindIdByPath(name);
                 if (id >= 0)
                     TexBank_Free(id);
-            } else if (strcmp(ext, D_08A1FE54) == 0 && strstr(name, D_08A1FE34) != 0) {
+            } else if (strcmp(ext, "txb") == 0 && strstr(name, "interface/dungeon") != 0) {
                 id = DungeonIcon_FindIdByPath(name);
                 if (id >= 0)
                     TexBank_Free(id);
@@ -929,11 +929,11 @@ void BgField_Unload(void *bgField)
                 char *name = dir.entries[i];
                 char *ext = Path_GetExt(name);
                 if (ext) {
-                    if (!strcmp(ext, D_08A1FE54) && strstr(name, D_08A1FE24)) {
+                    if (!strcmp(ext, "txb") && strstr(name, "interface/cmn")) {
                         int id = BustTex_FindIdByPath(name);
                         if (id >= 0)
                             TexBank_Free(id);
-                    } else if (!strcmp(ext, D_08A1FE54) && strstr(name, D_08A1FE34)) {
+                    } else if (!strcmp(ext, "txb") && strstr(name, "interface/dungeon")) {
                         int id = DungeonIcon_FindIdByPath(name);
                         if (id >= 0)
                             TexBank_Free(id);

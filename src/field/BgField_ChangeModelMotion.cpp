@@ -13,7 +13,7 @@ void BgField_ChangeModelMotion(BgField *bgField, int index, int motionId)
     struct BgFieldModel *model = &((struct BgFieldModel *)bgField->models)[index];
     if (model && (model->flags & 1)) {
         memset(path, 0, 0xFF);
-        sprintf(path, D_08A1FFE4, bgField->id, motionId);
+        sprintf(path, "field_new/%03d/%s", bgField->id, motionId);
         Motion_Release((Motion *)&model->motion);
         Motion_LoadFileMode4((Motion *)&model->motion, path);
         model->motionId = 0;

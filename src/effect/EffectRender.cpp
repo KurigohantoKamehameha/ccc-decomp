@@ -67,15 +67,15 @@ void EffectRender_SetProjection(int mode)
         sceGuSetMatrix(0, &proj);
         sceGuSetMatrix(1, EffectCamera_GetView(&view));
     } else if (mode == 1) {
-        Mat4A p;
+        Mat4A proj;
         float nearPlane = 0.0f, farPlane = 0.0f;
         Mat4A view;
         Vec3W eye, at, up;
-        Vfpu_Mat4Identity(&p);
+        Vfpu_Mat4Identity(&proj);
         EffectCamera_LoadNear(&nearPlane);
         EffectCamera_LoadFar(&farPlane);
-        sceVfpuOrthoMatrix(&p, 0.0f, 480.0f, 0.0f, 272.0f, nearPlane + -500.0f, farPlane + 500.0f);
-        sceGuSetMatrix(0, &p);
+        sceVfpuOrthoMatrix(&proj, 0.0f, 480.0f, 0.0f, 272.0f, nearPlane + -500.0f, farPlane + 500.0f);
+        sceGuSetMatrix(0, &proj);
         Vfpu_Mat4Identity(&view);
         eye.x = 0.0f;
         eye.y = 0.0f;

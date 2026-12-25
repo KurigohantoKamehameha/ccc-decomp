@@ -25,11 +25,12 @@ int Particle_CheckVisibleTrail(Particle *particle, Emitter *emitter, ParticleNod
         if (outDepth)
             *outDepth = viewPos.z;
     } else if (outDepth) {
-        Vec3 t;
+        Vec3 viewPos;
         float x = matrix->matrix.m[12], y = matrix->matrix.m[13], z = matrix->matrix.m[14];
-        Vfpu_Vec3Set(&t, x, y, z);
-        Mat4_TransformPoint((float *)&t, (const float *)&t, (const float *)EffectCamera_GetView(&viewMatrix));
-        *outDepth = t.z;
+        Vfpu_Vec3Set(&viewPos, x, y, z);
+        Mat4_TransformPoint(
+            (float *)&viewPos, (const float *)&viewPos, (const float *)EffectCamera_GetView(&viewMatrix));
+        *outDepth = viewPos.z;
     }
     return 1;
 }
