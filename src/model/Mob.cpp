@@ -1,6 +1,7 @@
 #include "game/mob.h"
 #include "game/layout_funcs.h"
 #include "game/libc_funcs.h"
+#include "game/mem_funcs.h"
 #include "game/mob_anim.h"
 #include "game/mob_funcs.h"
 #include "game/mob_layout.h"
@@ -11,10 +12,6 @@
 #include "game/script_state.h"
 #include "game/vec.h"
 #include "game/vfpu_funcs.h"
-
-extern "C" {
-int Mob_SampleTrack(Mob *, MobKey *, MobAnim *, int, int, int);
-}
 
 void Mob_UpdateParts(MobLayout *mobLayout, int unused, Mat4 *matrix, Mat4 *out)
 {
@@ -382,4 +379,371 @@ void Mob_Update(Mob *mob)
                 Apply(mob, part, ((MobAnimEntry *)mob->anim)->anim, i, mob->time, ((MobKey *)mob->keys));
         }
     }
+}
+
+void Mob_DrawParts(MobLayout *mobLayout, float x, float y, int c, int d)
+{
+    int i;
+    for (i = 0; i < mobLayout->count; i++) {
+        struct RenderTask *task = &((struct RenderTask *)mobLayout->parts)[i];
+        if ((task->flags & 1) && Layout_DrawFrame(mobLayout, (MobPart *)task, c, d, x, y) == 2)
+            return;
+    }
+}
+
+extern void Mob_Draw(Script *script, float x, float y, int a)
+{
+    Mob_DrawParts((MobLayout *)script, x, y, -1, 0);
+}
+
+extern void Mob_SetFrame(Script *script, int frame)
+{
+    int i;
+    for (i = 0; i < script->taskCount; i++) {
+        if (script->tasks[i].flags & 1)
+            script->tasks[i].frame = frame << 16;
+    }
+}
+
+extern void Mob_SetPartFrame(Script *script, int part, int frame)
+{
+    if (script && script->tasks && part >= 0 && part < script->taskCount) {
+        RenderTask *task = &script->tasks[part];
+        task->frame = frame << 16;
+    }
+}
+
+extern void Mob_SetPartFlags(Script *script, int flags)
+{
+    int i;
+    for (i = 0; i < script->taskCount; i++)
+        script->tasks[i].flags |= flags;
+}
+
+extern void Mob_ClearPartFlags(Script *script, int flags)
+{
+    int i;
+    for (i = 0; i < script->taskCount; i++)
+        script->tasks[i].flags &= ~flags;
+}
+
+extern void Mob_SetPriority(Script *script, int priority)
+{
+    int i;
+    for (i = 0; i < script->taskCount; i++)
+        script->tasks[i].priority = priority;
+}
+
+extern void Mob_NegatePriorities(Script *script)
+{
+    int i;
+    for (i = 0; i < script->taskCount; i++) {
+        RenderTask *task = &script->tasks[i];
+        task->priority++;
+        task->priority = -task->priority;
+    }
+}
+
+extern void Mob_RestorePriorities(Script *script)
+{
+    int i;
+    for (i = 0; i < script->taskCount; i++) {
+        RenderTask *task = &script->tasks[i];
+        task->priority = -task->priority;
+        task->priority--;
+    }
+}
+
+extern void Mob_SetPartPriority(Script *script, int part, int priority)
+{
+    if (script && script->tasks && part >= 0)
+        script->tasks[part].priority = priority;
+}
+
+extern int Mob_GetPartPriority(Script *script, int part)
+{
+    if (!script || !script->tasks || part < 0)
+        return -1;
+    return script->tasks[part].priority;
+}
+
+extern int Mob_GetPartCount(Script *script)
+{
+    if (script)
+        return script->taskCount;
+    return 0;
+}
+
+extern void Mob_GetPartPos(Script *script, int part, void *pos)
+{
+    Vec3 *out = (Vec3 *)pos;
+    RenderTask *task = &script->tasks[part];
+    out->x = task->matrix.m[12];
+    out->y = task->matrix.m[13];
+    out->z = task->matrix.m[14];
+}
+
+extern void Mob_SetPartPos(Script *script, int part, const void *pos)
+{
+    if (script && script->tasks && part >= 0 && pos) {
+        const Vec3 *src = (const Vec3 *)pos;
+        RenderTask *task = &script->tasks[part];
+        task->matrix.m[12] = src->x;
+        task->matrix.m[13] = src->y;
+        task->matrix.m[14] = src->z;
+    }
+}
+
+extern void Mob_SetPartOffset(Script *script, int part, const void *offset)
+{
+    const Vec2 *src = (const Vec2 *)offset;
+    if (script && script->tasks && part >= 0) {
+        RenderTask *task = &script->tasks[part];
+        task->position[0].offset = src->x;
+        task->position[1].offset = src->y;
+        task->flags |= 0x2000;
+    }
+}
+
+extern void Mob_MoveRootParts(Script *script, const Vec3A *offset)
+{
+    int i;
+    if (!script || !script->tasks)
+        return;
+    for (i = 0; i < script->taskCount; i++) {
+        RenderTask *part = &script->tasks[i];
+        if ((part->flags & 1) && part->parent == -1) {
+            part->position[0].current += offset->x;
+            part->position[0].base = part->position[0].current;
+            part->position[1].current += offset->y;
+            part->position[1].base = part->position[1].current;
+            part->position[2].current += offset->z;
+            part->position[2].base = part->position[2].current;
+            part->flags |= 2;
+        }
+    }
+}
+
+extern void Mob_SetPartImage(Script *script, int part, int index, int image)
+{
+    if (script && script->tasks && part >= 0 && part < script->taskCount) {
+        RenderTask *task = &script->tasks[part];
+        if (task->flags & 1) {
+            int n = index * 3 + 2;
+            ((int *)task->data)[n] = image;
+        }
+    }
+}
+
+extern int Mob_GetPartImage(Script *script, int part, int index)
+{
+    RenderTask *task;
+    int n;
+    if (!script || !script->tasks || part < 0 || index < 0)
+        return -1;
+    task = &script->tasks[part];
+    if (!(task->flags & 1))
+        return -1;
+    n = index * 3 + 2;
+    return ((int *)task->data)[n];
+}
+
+extern int Mob_GetPartMatrix(Script *script, int part, float **mtx)
+{
+    if (script && script->tasks && part >= 0) {
+        *mtx = script->tasks[part].matrix.m;
+        return 1;
+    }
+    return 0;
+}
+
+extern int Mob_SetPartMatrix(Script *script, int part, const float *mtx)
+{
+    if (!script || !script->tasks || part < 0 || !mtx)
+        return 0;
+    script->tasks[part].matrix = *(const Mat4 *)mtx;
+    return 1;
+}
+
+extern int Mob_ResetPartMatrix(Script *script, int part)
+{
+    if (!script || !script->tasks || part < 0)
+        return 0;
+    script->tasks[part].matrix = *(Mat4 *)script->mtx;
+    return 1;
+}
+
+typedef struct PartName {
+    char text[0x20];
+} PartName;
+
+int Mob_FindPart(Script *script, const char *name)
+{
+    PartName *names = (PartName *)((MobLayout *)script)->partNames;
+    int i;
+    if (names == 0)
+        return -1;
+    for (i = 0; i < script->taskCount; i++) {
+        if (strcmp(names[i].text, name) == 0)
+            return i;
+    }
+    return -1;
+}
+
+extern LayoutColor Mob_GetPartColor(Script *script, int part)
+{
+    LayoutColor none;
+    if (!script || !script->tasks || part < 0 || part >= script->taskCount) {
+        none.word = -1;
+        return none;
+    }
+    return script->tasks[part].color.current;
+}
+
+extern void Mob_SetPartColor(Script *script, int part, LayoutColor color)
+{
+    if (script && script->tasks && part >= 0 && part < script->taskCount) {
+        RenderTask *task = &script->tasks[part];
+        task->color.current = color;
+    }
+}
+
+extern void Mob_SetPartScale(Script *script, int part, const Vec2A *scale)
+{
+    if (script && script->tasks && part >= 0 && part < script->taskCount) {
+        RenderTask *task = &script->tasks[part];
+        task->scale[0].current = scale->x;
+        task->scale[1].current = scale->y;
+    }
+}
+
+extern void Mob_SetVar(LayoutRes *res, int var, int value)
+{
+    if (res->vars)
+        res->vars[var] = value;
+}
+
+Mob *Mob_CreateOrFail(int slots, Script *script, int cap, unsigned int flags, void *source)
+{
+    MobLayout *layout = (MobLayout *)script;
+    Mob *mob = 0;
+    Mob *p;
+    int i;
+    Mat4 m;
+    p = (Mob *)Mem_New(sizeof(Mob));
+    if (p)
+        mob = p;
+    p = mob;
+    if (cap == -1)
+        cap = layout->count;
+    p->flags = flags;
+    p->layout = script;
+    if (!(flags & 0x10)) {
+        unsigned int size = cap * sizeof(MobKey);
+        p->keys = (MobKey *)Mem_NewArray(size);
+        memset(p->keys, 0, size);
+        layout->keys = p->keys;
+    } else {
+        p->keys = ((Mob *)source)->keys;
+    }
+    p->packs = (int *)Mem_NewArray(slots * 4);
+    p->packCount = slots;
+    for (i = 0; i < slots; i++)
+        p->packs[i] = -1;
+    p->step = 0x100;
+    p->animIndex = 0;
+    p->packIndex = 0;
+    p->time = 0;
+    p->scale = 1.0f;
+    p->anim = 0;
+    p->extraFromKey = -1;
+    p->extraFrames = 0;
+    p->trackEnabled = 0;
+    Vfpu_Mat4Identity(&m);
+    memcpy(&p->matrix, &m, sizeof(m));
+    return mob;
+}
+
+extern void Mob_Delete(Mob *mob)
+{
+    if (mob) {
+        if (mob->packs)
+            Mem_FreeHeap3(mob->packs);
+        if (!(mob->flags & 0x10) && mob->keys)
+            Mem_FreeHeap3(mob->keys);
+        Mem_Free(mob);
+    }
+}
+
+extern int Mob_GetFlags(Mob *mob)
+{
+    if (mob)
+        return mob->flags;
+    return 0;
+}
+
+typedef struct MobKeySample {
+    union {
+        int words[13];
+        MobKey key;
+    };
+} MobKeySample;
+
+extern MobKey *Mob_SampleTrack(Mob *mob, MobKey *key, MobAnim *anim, int track, int time, int unused)
+{
+    MobKey *from;
+    MobKey *to;
+    int fromOffset = 0;
+    int toOffset = 0;
+    MobKeySample mixed;
+    if (!(track < anim->trackCount))
+        return 0;
+    if (((int *)mob->trackEnabled) && ((int *)mob->trackEnabled)[track] == 0)
+        return 0;
+    int end = Mob_GetTrackLength(mob, anim, track) << 8;
+    time = end < time ? end : time;
+    Mob_FindKeys(mob, anim, track, &from, &to, time, &fromOffset, &toOffset);
+    if (!from)
+        from = to;
+    if (from && to) {
+        int toTime = to->time + toOffset;
+        int fromTime = from->time + fromOffset;
+        float length = toTime - fromTime;
+        if (length == 0.0f)
+            length = 1.0f;
+        length *= 256.0f;
+        float elapsed = time - (fromTime << 8);
+        if (anim->flags & 2)
+            Mob_LerpKey(mob, &mixed.key, from, to, length, elapsed);
+        else
+            Mob_LerpWideKey(mob, &mixed.key, from, to, length, elapsed);
+        mixed.key.rotX = from->rotX + (to->rotX - from->rotX) / length * elapsed;
+        mixed.key.rotY = (to->time + toOffset) << 8 == time ? to->rotY : from->rotY;
+        if ((to->time + toOffset) << 8 == time) {
+            mixed.key.drawOrder = to->drawOrder;
+            mixed.key.imageIndex = to->imageIndex;
+        } else {
+            mixed.key.drawOrder = from->drawOrder;
+            mixed.key.imageIndex = from->imageIndex;
+        }
+        if ((mob->flags & 8) && (track == 0 || track == 1 || track == 2)) {
+            mixed.key.x *= mob->scale;
+            mixed.key.y *= mob->scale;
+        }
+        if (mixed.key.x == key->x && mixed.key.y == key->y && mixed.key.scaleX == key->scaleX &&
+            mixed.key.scaleY == key->scaleY && mixed.key.rotX == key->rotX && mixed.key.rotY == key->rotY &&
+            mixed.key.rotZ == key->rotZ) {
+            key->flags = mixed.key.flags | (key->flags & 0x10000);
+            key->color.word = mixed.key.color.word;
+            key->color2 = mixed.key.color2;
+            key->drawOrder = mixed.key.drawOrder;
+            key->imageIndex = mixed.key.imageIndex;
+        } else {
+            *(MobKeySample *)key = mixed;
+            key->flags |= 0x10000;
+        }
+    } else {
+        key->flags |= 0x10000;
+    }
+    return from;
 }

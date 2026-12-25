@@ -17,6 +17,7 @@ int Mob_GetLength(Mob *m);
 int Mob_GetTrackLength(Mob *o, MobAnim *mobAnim, int k);
 void Mob_LerpKey(Mob *self, void *d, void *a, void *b, float len, float t);
 void Mob_LerpWideKey(Mob *self, MobKey *mobKey, const MobKey *mobKey2, const MobKey *mobKey22, float dur, float t);
+MobKey *Mob_SampleTrack(Mob *mob, MobKey *key, MobAnim *anim, int track, int time, int unused);
 MobAnimEntry *Mob_StartAnim(Mob *o, int pack, int id, int frame);
 void Mob_UpdateParts(MobLayout *mobLayout, int u, Mat4 *m, Mat4 *out);
 #ifdef __cplusplus

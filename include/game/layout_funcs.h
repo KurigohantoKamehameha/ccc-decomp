@@ -34,7 +34,7 @@ unsigned char Layout_CreateMobFromScript(Layout *l, Script *script, int packId);
 #endif
 
 int Mob_GetFlags(Mob *mob);
-int Mob_Delete(Mob *mob);
+void Mob_Delete(Mob *mob);
 void Mob_SetTime(Mob *mob, int time);
 void Mob_Draw(Script *script, float x, float y, int a);
 void Mob_SetFrame(Script *script, int frame);
