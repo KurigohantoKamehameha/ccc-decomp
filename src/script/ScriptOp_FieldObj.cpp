@@ -3,7 +3,7 @@
 #include "game/dungeon_map.h"
 #include "game/effect.h"
 #include "game/field_model.h"
-#include "game/model.h"
+#include "game/model_ops.h"
 #include "game/treasure.h"
 #include "game/actor_funcs.h"
 #include "game/bg_field_funcs.h"
@@ -78,11 +78,6 @@ inline void SetAlpha(Model *r, float a)
 {
     r->flags |= 0x40;
     r->alpha = (int)(a * 255.0f);
-}
-
-inline void SetHide(Model *r, bool v)
-{
-    r->motionPaused = v;
 }
 
 struct Deletable {
@@ -798,9 +793,9 @@ int *ScriptOp_FieldObj(Script *script)
             Model *r = *f->vars;
             if (r) {
                 if (on)
-                    SetHide(r, false);
+                    SetMotionPaused(r, false);
                 else
-                    SetHide(r, true);
+                    SetMotionPaused(r, true);
             }
         }
         SkipString(script);
@@ -817,9 +812,9 @@ int *ScriptOp_FieldObj(Script *script)
                 if (!(v < Motion_GetLength((Motion *)r->motion)))
                     v = Motion_GetLength((Motion *)r->motion);
                 r->frame = v;
-                SetHide(r, false);
+                SetMotionPaused(r, false);
                 Model_UpdateAnims(r);
-                SetHide(r, true);
+                SetMotionPaused(r, true);
             }
         }
         SkipString(script);

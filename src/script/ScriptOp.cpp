@@ -63,6 +63,7 @@
 #include "game/bg_field.h"
 #include "game/bg_field_model.h"
 #include "game/field_scene.h"
+#include "game/model_ops.h"
 #include "game/render_task.h"
 #include "game/rng.h"
 #include "game/render_task_funcs.h"
@@ -2971,26 +2972,6 @@ int *ScriptOp_Money(Script *script)
         break;
     }
     return script->pc;
-}
-
-inline void SetMotionPaused(Model *model, bool paused)
-{
-    model->motionPaused = paused;
-}
-
-inline void SetUvPaused(Model *model, bool paused)
-{
-    model->uvPaused = paused;
-}
-
-inline void SetColorPaused(Model *model, bool paused)
-{
-    model->colorPaused = paused;
-}
-
-inline void SetMaterialPaused(Model *model, bool paused)
-{
-    model->materialPaused = paused;
 }
 
 #define SKIPAT(o)                                                                                                      \

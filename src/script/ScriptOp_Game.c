@@ -34,7 +34,9 @@
 #include "game/progress_funcs.h"
 #include "game/reizyu_funcs.h"
 #include "game/reizyu_leo_funcs.h"
+#include "game/render_task.h"
 #include "game/save.h"
+#include "game/script_funcs.h"
 #include "game/save_data_funcs.h"
 #include "game/save_funcs.h"
 #include "game/save_menu_funcs.h"
@@ -49,12 +51,6 @@
 #include "game/trigger_get_funcs.h"
 #include "game/trigger_use_funcs.h"
 #include "game/tutorial_funcs.h"
-
-typedef struct Row {
-    char p0[0x1C];
-    char *text;
-    char tail[480 - 0x20];
-} Row;
 
 int Bpt_IsShown();
 int MyRoom_Open();
@@ -206,7 +202,7 @@ int *ScriptOp_Game(Script *script)
             fl = 1;
         p = script->pc;
         int off = p[1];
-        Backlog_Add((script->base + off), (((Row *)script->owner->tasks)[p[2]].text), fl);
+        Backlog_Add((script->base + off), (script->owner->tasks[p[2]].data), fl);
     }
         script->pc += 4;
         break;

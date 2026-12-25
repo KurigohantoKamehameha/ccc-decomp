@@ -39,17 +39,12 @@
 #include "game/list_link_funcs.h"
 #include "game/chara_param_funcs.h"
 #include "game/script_context_globals.h"
+#include "game/save.h"
+#include "game/game_state_funcs.h"
+#include "game/design_parts.h"
+#include "game/effect.h"
+#include "game/field_obj.h"
 #include "game/story_vars.h"
-
-struct V3 {
-    float x, y, z;
-
-    V3() {}
-
-    V3(float a, float b, float c) : x(a), y(b), z(c) {}
-
-    V3(const V3 &o) : x(o.x), y(o.y), z(o.z) {}
-} __attribute__((aligned(16)));
 
 inline float Yaw(Vec3WA v)
 {
@@ -69,68 +64,17 @@ struct ActorMgr {
     AList lists[4];
 };
 
-struct Spawn {
-    float pos[3];
-    char pC[8];
-    float rot;
-};
-
-struct Save {
-    char p0[8];
-    int playerId;
-    int playerOutfit;
-    char p10[0x14];
-    int charaId;
-    int servantCostume;
-    char p2C[0xC];
-    int chosenServantId;
-    int chosenServantCostume;
-    char p40[0xC84];
-
-    union {
-        char masterId[0x1DC];
-
-        struct {
-            short masterIdShort;
-            short servantLevel;
-        };
-    };
-
-    float pos[3];
-    float rot;
-    char servantParam[4];
-};
-
-struct GameState {
-    int f0;
-    unsigned int flags;
-    char p8[8];
-    int entryPoint;
-};
-
 extern "C" {
-extern Save g_Save;
-extern GameState g_GameState;
 
 void CharaPack_SetAliasById(int, int *);
 extern ActorMgr g_ActorMgr;
-
-struct Marker {
-    char p[0xC];
-    Actor *actor;
-};
-
-struct Pt {
-    int flags;
-    V3 *pos;
-};
 
 void CharaPack_ReleaseByCharaId(int);
 
 extern int D_08A2A248;
 extern int D_08A2A24C;
-void CharaPack_SetPosition(int, V3 *);
-void CharaPack_SetRotation(int, V3 *);
+void CharaPack_SetPosition(int, Pos3W *);
+void CharaPack_SetRotation(int, Pos3W *);
 void CharaPack_SetBattleEnemyId(int, int);
 void CharaPack_SetScriptMarker(int, int);
 void CharaPack_ReleaseByKind(int);
@@ -141,21 +85,11 @@ extern char D_08A1DD80[1];
 extern int D_08B2964C;
 void CharaPack_RequestNew(int, int);
 
-struct Mark {
-    char p[0x170];
-    V3 pos;
-};
-
 extern char D_08A1DD88[1];
 extern char D_08A1DD90[1];
 void CharaPack_SaveTransformById(int);
 void CharaPack_UnloadByCharaId(int);
 void CharaPack_ReloadByName(const void *);
-
-struct Attach {
-    char p[0xF0];
-    Actor *owner;
-};
 
 void CharaPack_Spawn(int, int, int, int, int, int, int, void *, int, int, int, int, int, int, int, int, int, int, int);
 }
@@ -217,9 +151,9 @@ int *ScriptOp_Chara(Script *script)
         script->pc = Script_ReadOpOperand(script, pc, &a);
         Actor *act = (Actor *)*a;
         if (act != 0) {
-            const V3 *v_src = (V3 *)script->pc;
-            V3 v;
-            V3 *pk_v = &v;
+            const Pos3W *v_src = (Pos3W *)script->pc;
+            Pos3W v;
+            Pos3W *pk_v = &v;
             v.x = v_src->x;
             v.y = v_src->y;
             v.z = v_src->z;
@@ -232,7 +166,7 @@ int *ScriptOp_Chara(Script *script)
     case 8: {
         script->pc = Script_ReadOpOperand(script, pc, &a);
         Actor *act = (Actor *)*a;
-        V3 r;
+        Pos3W r;
         r.x = 0.0f;
         r.y = *(float *)script->pc * 0.017453292f;
         r.z = 0.0f;
@@ -251,7 +185,7 @@ int *ScriptOp_Chara(Script *script)
         script->pc = Script_ReadOpOperands2(script, pc, &a, &b);
         script->pc = Script_ReadOperand(script, script->pc, &c);
         azid = Chara_FindIdByName((const char *)script->pc);
-        if (CharaId_IsServant(azid) && g_Save.charaId != azid) {
+        if (CharaId_IsServant(azid) && g_Save.servantId != azid) {
             aaaok = 0;
         }
         if (0 != aaaok) {
@@ -288,7 +222,7 @@ int *ScriptOp_Chara(Script *script)
         break;
     }
     case 15: {
-        V3 pos;
+        Pos3W pos;
         float *zzazd;
         Actor *to;
         to = 0;
@@ -333,7 +267,7 @@ int *ScriptOp_Chara(Script *script)
         int id1, id2;
         if (0 == *a) {
             id1 = g_Save.playerId;
-            id2 = g_Save.charaId;
+            id2 = g_Save.servantId;
             p1 = &g_Save.masterId;
             p2 = &g_Save.servantParam;
             m1 = g_Save.playerOutfit;
@@ -362,26 +296,26 @@ int *ScriptOp_Chara(Script *script)
                 if (*a == 1)
                     cur->flags |= 0x800000;
                 if (0 == *a && (0x800 & g_GameState.flags)) {
-                    V3 p;
-                    p.x = g_Save.pos[0];
-                    p.y = g_Save.pos[1];
-                    p.z = g_Save.pos[2];
+                    Pos3W p;
+                    p.x = g_Save.resumeX;
+                    p.y = g_Save.resumeY;
+                    p.z = g_Save.resumeZ;
                     Actor_SetPosVec(cur, &p);
-                    Actor_SetRotY(cur, g_Save.rot);
+                    Actor_SetRotY(cur, g_Save.resumeYaw);
                     g_GameState.flags = g_GameState.flags & ~GAME_RESUME_POSITION;
                 } else if (spawn != 0) {
                     if (*b != -1) {
                         int ol97982 = *b;
                         ast = ol97982;
                     }
-                    Spawn *sp;
-                    sp = (Spawn *)DesignData_FindStartMarker((DesignData *)spawn, ast);
+                    DesignMarker *sp;
+                    sp = DesignData_FindStartMarker((DesignData *)spawn, ast);
                     if (0 != sp) {
-                        Actor_SetPosVec(cur, (V3 *)sp->pos);
-                        Actor_SetRotY(cur, sp->rot);
+                        Actor_SetPosVec(cur, (Pos3W *)&sp->position);
+                        Actor_SetRotY(cur, sp->rotation.y);
                     } else {
-                        V3 z;
-                        V3 *pk_z = &z;
+                        Pos3W z;
+                        Pos3W *pk_z = &z;
                         Vec3_Set((Vec3 *)&z, 0.0f, 0.0f, 0.0f);
                         Actor_SetPosVec(cur, &z);
                         Actor_SetRotY(cur, 0.0f);
@@ -390,8 +324,8 @@ int *ScriptOp_Chara(Script *script)
                 Actor_SyncLookAt(cur);
                 cur->footprintDelay = 4;
                 if ((g_GameState.flags & GAME_DUNGEON) && 0 == *a) {
-                    V3 pos;
-                    V3 *pk_pos = &pos;
+                    Pos3W pos;
+                    Pos3W *pk_pos = &pos;
                     Actor_GetPos(cur, &pos);
                     BgField_UpdateCurrentVisibility(&pos);
                 }
@@ -411,8 +345,8 @@ int *ScriptOp_Chara(Script *script)
                 float r;
                 r = Actor_GetYaw(cur);
                 act2->leader = cur;
-                V3 pos;
-                V3 *pk_pos = &pos;
+                Pos3W pos;
+                Pos3W *pk_pos = &pos;
                 cur->partner = act2;
                 Actor_GetPos(cur, &pos);
                 pos.x = pos.x - sinf(r) * 1.5f;
@@ -438,10 +372,10 @@ int *ScriptOp_Chara(Script *script)
         break;
     }
     case 18: {
-        V3 v;
+        Pos3W v;
         float *t;
         script->pc = Script_ReadOpOperand(script, pc, (int **)&t);
-        const V3 *v_src = (V3 *)script->pc;
+        const Pos3W *v_src = (Pos3W *)script->pc;
         v.x = v_src->x;
         v.y = v_src->y;
         v.z = v_src->z;
@@ -462,10 +396,10 @@ int *ScriptOp_Chara(Script *script)
         void *spawn = (void *)BgField_GetDesign();
         if (!spawn)
             break;
-        Spawn *sp = (Spawn *)DesignData_FindStartMarker((DesignData *)spawn, *a);
+        DesignMarker *sp = DesignData_FindStartMarker((DesignData *)spawn, *a);
         if (sp == 0)
             break;
-        Actor_MoveTo(act, (V3 *)sp->pos, *t);
+        Actor_MoveTo(act, (Pos3W *)&sp->position, *t);
         break;
     }
     case 20: {
@@ -494,13 +428,13 @@ int *ScriptOp_Chara(Script *script)
         aol99254 = *a;
         ol46790 = aol99254;
         zaol41939 = ol46790;
-        Spawn *sp;
-        sp = (Spawn *)DesignData_FindStartMarker((DesignData *)spawn, zaol41939);
+        DesignMarker *sp;
+        sp = DesignData_FindStartMarker((DesignData *)spawn, zaol41939);
         if (!sp) {
             break;
         }
-        Actor_SetPosVec(act, (V3 *)sp->pos);
-        Actor_SetRotY(act, sp->rot);
+        Actor_SetPosVec(act, (Pos3W *)&sp->position);
+        Actor_SetRotY(act, sp->rotation.y);
         Actor_UpdateGround(act);
         Actor_SyncLookAt(act);
         act->moveFlags &= mask;
@@ -520,10 +454,10 @@ int *ScriptOp_Chara(Script *script)
         void *spawn = (void *)BgField_GetDesign();
         if (spawn == 0)
             break;
-        Spawn *sp = (Spawn *)DesignData_FindStartMarker((DesignData *)spawn, *a);
+        DesignMarker *sp = DesignData_FindStartMarker((DesignData *)spawn, *a);
         if (!sp)
             break;
-        int r = Actor_TurnToRad(act, sp->rot, *t);
+        int r = Actor_TurnToRad(act, sp->rotation.y, *t);
         script->res = (int)r;
         script->res2 = (int)r;
         break;
@@ -616,8 +550,8 @@ int *ScriptOp_Chara(Script *script)
         if (BgField_GetNavigation() && act) {
             AreaShape *e = AreaShape_FindByGroup(*a);
             if (e) {
-                V3 pos;
-                V3 *pk_pos = &pos;
+                Pos3W pos;
+                Pos3W *pk_pos = &pos;
                 Actor_GetPos(act, &pos);
                 int d =
                     NavGrid_GetDistance((NavGrid *)BgField_GetNavigation(), &pos, (const void *)(*(int *)&e->shape)) -
@@ -729,12 +663,12 @@ int *ScriptOp_Chara(Script *script)
         if (spawn == 0) {
             break;
         }
-        Spawn *sp;
-        sp = (Spawn *)DesignData_FindStartMarker((DesignData *)spawn, zaaazzk);
+        DesignMarker *sp;
+        sp = DesignData_FindStartMarker((DesignData *)spawn, zaaazzk);
         if (0 == sp) {
             break;
         }
-        Actor_LookAtPoint(act, sp->pos[0], sp->pos[1], sp->pos[2]);
+        Actor_LookAtPoint(act, sp->position.x, sp->position.y, sp->position.z);
         break;
     }
     case 44: {
@@ -777,11 +711,11 @@ int *ScriptOp_Chara(Script *script)
         if (p == 0) {
             break;
         }
-        Marker *m;
-        m = (Marker *)AreaShape_FindByShape(p);
+        AreaShape *m;
+        m = AreaShape_FindByShape(p);
         if (m)
-            m->actor = act;
-        Actor_GetPos(act, (V3 *)p);
+            m->owner = act;
+        Actor_GetPos(act, (Pos3W *)p);
         break;
     }
     case 49: {
@@ -821,7 +755,7 @@ int *ScriptOp_Chara(Script *script)
             n = 0;
             for (n = (ANode *)ListLink_GetNext(l); n != (ANode *)l; n = (ANode *)ListLink_GetNext(n)) {
                 Actor *act = n->actor;
-                Actor_GetPos(act, &(*(V3 *)&act->returnPos));
+                Actor_GetPos(act, &(*(Pos3W *)&act->returnPos));
                 act->returnPitch = 0.0f;
                 act->returnYaw = Actor_GetYaw(act);
                 act->returnRoll = 0.0f;
@@ -876,8 +810,8 @@ int *ScriptOp_Chara(Script *script)
         if (!tgt || !who) {
             break;
         }
-        V3 p, q;
-        V3 *out = &q;
+        Pos3W p, q;
+        Pos3W *out = &q;
         Actor_GetHeadPos(who, &p);
         Vec3_Copy(out, &p);
         Actor_LookAtActor(tgt, out, who->id);
@@ -899,10 +833,10 @@ int *ScriptOp_Chara(Script *script)
         }
         Vec3WA d;
         Vec3WA pa, pb;
-        Actor_GetPos(tgt, (V3 *)&pa);
-        Actor_GetPos(who, (V3 *)&pb);
+        Actor_GetPos(tgt, (Pos3W *)&pa);
+        Actor_GetPos(who, (Pos3W *)&pb);
         float azazdiff;
-        Vec3_Sub((int)((V3 *)&pb), (Vec3 *)&d, (V3 *)&pa);
+        Vec3_Sub((int)((Pos3W *)&pb), (Vec3 *)&d, (Pos3W *)&pa);
         azazdiff = 0;
         pa = d;
         azazdiff = Angle_AbsDiffRad(sceVfpuScalarAtan2(pa.x, pa.z), tgt->returnYaw);
@@ -910,7 +844,7 @@ int *ScriptOp_Chara(Script *script)
         script->res2 = 0;
         if (fabs(azazdiff) > 1.0471976f) {
             int r;
-            r = Actor_TurnTowardPosition(tgt, (V3 *)&pb, *aaat);
+            r = Actor_TurnTowardPosition(tgt, (Pos3W *)&pb, *aaat);
             script->res = (int)r;
             script->res2 = (int)r;
         }
@@ -929,8 +863,8 @@ int *ScriptOp_Chara(Script *script)
         if (!tgt || !who) {
             break;
         }
-        V3 p, q;
-        V3 *out = &q;
+        Pos3W p, q;
+        Pos3W *out = &q;
         Actor_GetHeadPos(who, &p);
         Vec3_Copy(out, &p);
         Actor_StartLookAtActor(tgt, out, who->id);
@@ -1117,13 +1051,13 @@ int *ScriptOp_Chara(Script *script)
         script->pc = Script_ReadOpOperand(script, pc, (int **)&t);
         Actor *act = Actor_FindByName((const char *)script->pc);
         SKIP_STR(script->pc);
-        Pt *m = (Pt *)AreaShape_FindById((int)FieldTrigger_GetCurrentId());
+        AreaShape *m = (AreaShape *)AreaShape_FindById((int)FieldTrigger_GetCurrentId());
         script->res = 0;
         script->res2 = 0;
         if (!m || !act) {
             break;
         }
-        int r = Actor_TurnTowardPosition(act, m->pos, *t);
+        int r = Actor_TurnTowardPosition(act, (Pos3W *)&m->shape->position, *t);
         script->res = (int)r;
         script->res2 = (int)r;
         break;
@@ -1200,11 +1134,11 @@ int *ScriptOp_Chara(Script *script)
         pc += (zaazzan & ~3) / 4 + 1;
         script->pc = pc;
         if (act != 0) {
-            const V3 *v_src;
+            const Pos3W *v_src;
             v_src = 0;
-            V3 v;
-            v_src = (V3 *)script->pc;
-            V3 *pk_v;
+            Pos3W v;
+            v_src = (Pos3W *)script->pc;
+            Pos3W *pk_v;
             pk_v = &v;
             pk_v = 0;
             v.x = v_src->x;
@@ -1228,9 +1162,9 @@ int *ScriptOp_Chara(Script *script)
         act = Actor_FindByName((const char *)script->pc);
         SKIP_STR(script->pc);
         if (act) {
-            const V3 *v_src;
-            v_src = (V3 *)script->pc;
-            V3 v;
+            const Pos3W *v_src;
+            v_src = (Pos3W *)script->pc;
+            Pos3W v;
             v.x = v_src->x;
             v.y = v_src->y;
             v.z = v_src->z;
@@ -1260,13 +1194,13 @@ int *ScriptOp_Chara(Script *script)
         Actor *act = Actor_FindByName((const char *)script->pc);
         SKIP_STR(script->pc);
         if (act) {
-            const V3 *v_src = (V3 *)script->pc;
-            V3 v;
-            V3 *pk_v = &v;
+            const Pos3W *v_src = (Pos3W *)script->pc;
+            Pos3W v;
+            Pos3W *pk_v = &v;
             v.x = v_src->x;
             v.y = v_src->y;
             v.z = v_src->z;
-            Vec3_AddTo((Vec3W *)&v, (Vec3W *)(&(*(V3 *)&act->position)));
+            Vec3_AddTo((Vec3W *)&v, (Vec3W *)(&(*(Pos3W *)&act->position)));
             Actor_MoveTo(act, &v, *t);
         }
         script->pc += 3;
@@ -1305,13 +1239,13 @@ int *ScriptOp_Chara(Script *script)
         int ol23429;
         ol9409 = *a;
         ol23429 = ol9409;
-        Spawn *sp;
-        sp = (Spawn *)DesignData_FindStartMarker((DesignData *)spawn, ol23429);
+        DesignMarker *sp;
+        sp = DesignData_FindStartMarker((DesignData *)spawn, ol23429);
         if (0 == sp) {
             break;
         }
         int r;
-        r = Actor_TurnTowardPosition(act, (V3 *)sp->pos, *t);
+        r = Actor_TurnTowardPosition(act, (Pos3W *)&sp->position, *t);
         script->res = (int)r;
         script->res2 = (int)r;
         break;
@@ -1382,7 +1316,7 @@ int *ScriptOp_Chara(Script *script)
         pc += ((n + 3) & ~3) / 4 + 1;
         script->pc = pc;
         if (act) {
-            Actor_SetPosVec(act, &(*(V3 *)&act->returnPos));
+            Actor_SetPosVec(act, &(*(Pos3W *)&act->returnPos));
             Actor_SetRotY(act, act->returnYaw);
             act->footprintDelay = 4;
         }
@@ -1426,7 +1360,7 @@ int *ScriptOp_Chara(Script *script)
         break;
     }
     case 110: {
-        int id = g_Save.charaId;
+        int id = g_Save.servantId;
         if (id != -1) {
             int k = CharaParam_FindIndex(id);
             void *pp = g_Save.servantParam;
@@ -1466,7 +1400,7 @@ int *ScriptOp_Chara(Script *script)
         int zzid;
         zzid = Chara_FindIdByName((const char *)script->pc);
         int zok = 1;
-        if (CharaId_IsServant(zzid) && g_Save.charaId != zzid) {
+        if (CharaId_IsServant(zzid) && g_Save.servantId != zzid) {
             zok = 0;
         }
         int n = zm;
@@ -1511,7 +1445,7 @@ int *ScriptOp_Chara(Script *script)
         int mode1;
         if (0 == kind) {
             azid1 = g_Save.playerId;
-            id2 = g_Save.charaId;
+            id2 = g_Save.servantId;
             p1 = &g_Save.masterId;
             p2 = &g_Save.servantParam;
             m1 = g_Save.playerOutfit;
@@ -1653,7 +1587,7 @@ int *ScriptOp_Chara(Script *script)
             mode = -1;
             void *pp;
             pp = 0;
-            V3 pos, rot;
+            Pos3W pos, rot;
             Vec3_CopyIfSet(&pos, Actor_BackupPos(act));
             Vec3_CopyIfSet(&rot, Actor_GetRotation(act));
             void *y;
@@ -1663,7 +1597,7 @@ int *ScriptOp_Chara(Script *script)
                 CharaData_Free((CharacterData *)y);
             }
             if (!slot) {
-                pp = g_Save.masterId;
+                pp = &g_Save.masterId;
                 g_Save.playerOutfit = v;
                 mode = 0;
             } else if (slot == 1) {
@@ -1703,8 +1637,8 @@ int *ScriptOp_Chara(Script *script)
         int n = strlen((const char *)name) + 1;
         script->pc = p + ((n + 3) & ~3) / 4;
         if (act) {
-            V3 *pk_v;
-            V3 v;
+            Pos3W *pk_v;
+            Pos3W v;
             Vec3_Set((Vec3 *)&v, x, y, z);
             pk_v = &v;
             Actor_TurnTowardPosition(act, &v, azr);
@@ -1750,14 +1684,14 @@ int *ScriptOp_Chara(Script *script)
         if (act) {
             void *spawn = (void *)BgField_GetDesign();
             if (spawn != 0) {
-                Spawn *sp = (Spawn *)DesignData_FindStartMarker((DesignData *)spawn, k);
+                DesignMarker *sp = DesignData_FindStartMarker((DesignData *)spawn, k);
                 if (sp) {
-                    Actor_SetPosVec(act, (V3 *)sp->pos);
-                    Actor_SetRotY(act, sp->rot);
+                    Actor_SetPosVec(act, (Pos3W *)&sp->position);
+                    Actor_SetRotY(act, sp->rotation.y);
                     if (act->partner) {
                         float r = Actor_GetYaw(act);
-                        V3 pos;
-                        V3 *pk_pos = &pos;
+                        Pos3W pos;
+                        Pos3W *pk_pos = &pos;
                         Actor_GetPos(act, &pos);
                         pos.x -= sinf(r) * 1.5f;
                         pos.z -= cosf(r) * 1.5f;
@@ -1782,12 +1716,12 @@ int *ScriptOp_Chara(Script *script)
         Actor *a1 = Actor_FindByName((const char *)name1);
         Actor *a2 = Actor_FindByName((const char *)name2);
         if (a1 && a2) {
-            V3 v;
+            Pos3W v;
             v.x = ((float *)Actor_BackupPos(a2))[0] + x;
             v.y = ((float *)Actor_BackupPos(a2))[1] + y;
             v.z = ((float *)Actor_BackupPos(a2))[2] + z;
             Actor_SetPosVec(a1, &v);
-            V3 rr(0.0f, r * 0.017453292f, 0.0f);
+            Pos3W rr(0.0f, r * 0.017453292f, 0.0f);
             Actor_SetRotationVec(a1, &rr);
         }
         SKIP_STR(script->pc);
@@ -1822,7 +1756,7 @@ int *ScriptOp_Chara(Script *script)
         int id = Chara_FindIdByName((const char *)script->pc);
         if (!Actor_FindByKind(kind)) {
             int ok = 1;
-            if (CharaId_IsServant(id) && g_Save.charaId != id)
+            if (CharaId_IsServant(id) && g_Save.servantId != id)
                 ok = 0;
             if (ok) {
                 if (m == -1)
@@ -1876,10 +1810,10 @@ int *ScriptOp_Chara(Script *script)
             int k = CharaParam_FindIndex(aid);
             int z = Chara_GetLevel(act);
             unsigned char b = act->async;
-            V3 pos, rot;
+            Pos3W pos, rot;
             void *pp;
             int mode;
-            Attach *ents[36];
+            Effect *ents[36];
             int cnt;
             int i;
             unsigned char e;
@@ -1895,7 +1829,7 @@ int *ScriptOp_Chara(Script *script)
             cnt = 0;
             memset(ents, 0, sizeof(ents));
             for (i = 0; i < FieldEffect_CountByActor((const char *)zname); i++) {
-                ents[cnt] = (Attach *)FieldEffect_GetByActor((const char *)zname, i);
+                ents[cnt] = FieldEffect_GetByActor((const char *)zname, i);
                 cnt++;
             }
             e = CharaPack_GetAltData(aid);
@@ -1908,7 +1842,7 @@ int *ScriptOp_Chara(Script *script)
             int second = 1;
             int current = slot;
             if (slot == 0) {
-                pp = g_Save.masterId;
+                pp = &g_Save.masterId;
                 Var_Set(VAR_PLAYER_OUTFIT, v);
                 mode = 0;
             } else if (current == second) {
@@ -1939,7 +1873,7 @@ int *ScriptOp_Chara(Script *script)
                 int j;
                 void *evp;
                 for (j = 0; j < cnt; j++)
-                    ents[j]->owner = na;
+                    ents[j]->target = na;
                 Actor_SetPosVec(na, &pos);
                 Actor_SetRotationVec(na, &rot);
                 Actor_SetScriptEntry(na, scriptEntry);
@@ -1963,9 +1897,9 @@ int *ScriptOp_Chara(Script *script)
         int zaaaaaang;
         zaaaaaang = script->pc[1];
         if (a1 && a2) {
-            V3 tmp, u, t, pos, rot, up;
+            Pos3W tmp, u, t, pos, rot, up;
             Mat4 m;
-            V3 res;
+            Pos3W res;
             Vec3_CopyIfSet(&pos, Actor_BackupPos(a1));
             Vec3_CopyIfSet(&rot, Actor_GetRotation(a1));
             Vec3_Set((Vec3 *)&up, 0.0f, 0.0f, 1.0f);
@@ -1975,7 +1909,7 @@ int *ScriptOp_Chara(Script *script)
             Mat4_RotateY(&m, (float)zaaaaaang * 3.1415927f / 180.0f);
             Vec3_Transform((Vec3 *)&up, &m, (Vec3 *)&up);
             float distance = 0.84f;
-            V3 *result = &res;
+            Pos3W *result = &res;
             Vec3_Scale((int)&up, (Vec3 *)&t, -1.0f);
             Vec3_Scale((int)&t, (Vec3 *)&u, distance);
             Vec3_Add((int)&pos, (Vec3 *)result, &u);
@@ -2005,7 +1939,7 @@ int *ScriptOp_Chara(Script *script)
         aol84733 = ol33808;
         zzzfld = aol84733;
         int zzzaid;
-        zzzaid = g_Save.charaId;
+        zzzaid = g_Save.servantId;
         if (zzzaid != -1) {
             Actor *x;
             x = (Actor *)Actor_FindById(zzzaid);
@@ -2013,10 +1947,10 @@ int *ScriptOp_Chara(Script *script)
                 Pos3W *pk_tmp;
                 pk_tmp = 0;
                 Pos3W tmp;
-                Vec3_CopyIfSet((V3 *)&tmp, Actor_BackupPos(x));
+                Vec3_CopyIfSet((Pos3W *)&tmp, Actor_BackupPos(x));
                 pk_tmp = &tmp;
                 s_v0 = tmp;
-                Vec3_CopyIfSet((V3 *)&tmp, Actor_GetRotation(x));
+                Vec3_CopyIfSet((Pos3W *)&tmp, Actor_GetRotation(x));
                 s_v1 = tmp;
                 Model_DeleteTextures(&x->model);
                 Chara_ReleaseResources(x, 1);
@@ -2050,7 +1984,7 @@ int *ScriptOp_Chara(Script *script)
         int id;
         id = 0;
         Field_LoadMapTextures((int)BgField_GetId());
-        id = g_Save.charaId;
+        id = g_Save.servantId;
         int zk;
         int slot;
         slot = 0;
@@ -2059,8 +1993,8 @@ int *ScriptOp_Chara(Script *script)
         int mode = -1;
         int second = g_Save.servantCostume;
         CharaPack_Spawn(0, slot, id, 1, -1, zk, 1, g_Save.servantParam, 1, 1, second, 1, mode, 0, 0, 0, 0, 0, 0);
-        CharaPack_SetPosition(slot, (V3 *)&s_v0);
-        CharaPack_SetRotation(slot, (V3 *)&s_v1);
+        CharaPack_SetPosition(slot, (Pos3W *)&s_v0);
+        CharaPack_SetRotation(slot, (Pos3W *)&s_v1);
         void *q;
         q = (void *)MyRoom_Get();
         if (q != 0)
@@ -2113,17 +2047,17 @@ int *ScriptOp_Chara(Script *script)
         script->pc += 2;
         break;
     case 144:
-        g_Save.chosenServantId = g_Save.charaId;
+        g_Save.chosenServantId = g_Save.servantId;
         g_Save.chosenServantCostume = g_Save.servantCostume;
-        g_Save.charaId = 0x26;
+        g_Save.servantId = 0x26;
         g_Save.servantCostume = -1;
         script->pc += 1;
         break;
     case 145:
-        g_Save.charaId = g_Save.chosenServantId;
+        g_Save.servantId = g_Save.chosenServantId;
         g_Save.servantCostume = g_Save.chosenServantCostume;
         ServantParam_Copy(
-            (ServantParam *)g_Save.servantParam, CharaParam_FindIndex(g_Save.charaId), g_Save.servantLevel);
+            (ServantParam *)g_Save.servantParam, CharaParam_FindIndex(g_Save.servantId), g_Save.servantLevel);
         script->pc += 1;
         break;
     case 146: {
@@ -2132,7 +2066,7 @@ int *ScriptOp_Chara(Script *script)
         float z = ((float *)pc)[3];
         Actor *act = Actor_FindByName((const char *)(pc + 4));
         if (act != 0) {
-            V3 v;
+            Pos3W v;
             Vec3_Set((Vec3 *)&v, x, y, z);
             Actor_SetPosVec(act, &v);
         }
@@ -2144,10 +2078,11 @@ int *ScriptOp_Chara(Script *script)
         Actor *act = Actor_FindByName((const char *)(pc + 1));
         if (act && (act->flags & 0x40000000) && act->respawnEvent != -1) {
             act->respawnTime = 0;
-            V3 tmp;
-            V3 *pk_tmp = &tmp;
-            Sound_PlaySeAt(0x3F, (int)(V3 *)Vec3_CopyIfSet(&tmp, (V3 *)&act->spawnPos.x), 5.0f, 24.0f, 1.0f, 0.0f);
-            Actor_SetPosVec(act, (V3 *)&act->spawnPos.x);
+            Pos3W tmp;
+            Pos3W *pk_tmp = &tmp;
+            Sound_PlaySeAt(
+                0x3F, (int)(Pos3W *)Vec3_CopyIfSet(&tmp, (Pos3W *)&act->spawnPos.x), 5.0f, 24.0f, 1.0f, 0.0f);
+            Actor_SetPosVec(act, (Pos3W *)&act->spawnPos.x);
             Actor_SetAiState(act, 0);
             ActorMgr_Link(act);
             act->flags &= ~0x40000080;
@@ -2258,9 +2193,9 @@ int *ScriptOp_Chara(Script *script)
         int v = script->pc[1];
         float f = ((float *)script->pc)[2];
         script->pc += 3;
-        Mark *mk = (Mark *)FieldObj_FindByName((const char *)name2, v);
+        FieldObj *mk = FieldObj_FindByName((const char *)name2, v);
         if (act && mk)
-            Actor_TurnTowardPosition(act, &mk->pos, f);
+            Actor_TurnTowardPosition(act, &mk->position, f);
         break;
     }
     case 155: {
@@ -2285,8 +2220,8 @@ int *ScriptOp_Chara(Script *script)
         float f = ((float *)script->pc)[1] * 0.017453292f;
         script->pc += 2;
         if (act) {
-            V3 r;
-            V3 *pk_r = &r;
+            Pos3W r;
+            Pos3W *pk_r = &r;
             Vec3_CopyIfSet(&r, Actor_GetRotation(act));
             r.z = f;
             Actor_SetRotation(act, &r);

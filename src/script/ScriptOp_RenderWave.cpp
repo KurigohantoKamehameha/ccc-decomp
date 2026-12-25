@@ -1,19 +1,10 @@
 #include "game/script.h"
+#include "game/render_task.h"
 #include "game/render_task_funcs.h"
 #include "game/script_funcs.h"
 #include "game/script_op_funcs.h"
 
 extern "C" {
-typedef struct Cell {
-    int v;
-    char p[20];
-} Cell;
-
-typedef struct Grid {
-    char pad[0x150];
-    Cell c[1][20];
-} Grid;
-
 int *ScriptOp_RenderWave(Script *script)
 {
     int *pc = script->pc;
@@ -57,7 +48,7 @@ int *ScriptOp_RenderWave(Script *script)
     case 3: {
         int i = Script_Arg(script, script->pc[1]);
         int j = Script_Arg(script, script->pc[2]);
-        ((Grid *)script->owner->tasks)->c[i][j].v = 0;
+        script->owner->tasks[i].wave[j].flags = 0;
         pc = script->pc + 3;
         script->pc = pc;
         break;

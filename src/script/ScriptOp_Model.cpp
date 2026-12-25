@@ -2,33 +2,17 @@
 #include "game/script.h"
 #include "game/libc_funcs.h"
 #include "game/model_funcs.h"
+#include "game/model_ops.h"
+#include "game/motion.h"
 #include "game/motion_funcs.h"
 #include "game/script_funcs.h"
 #include "game/script_strings.h"
 #include "game/script_op_funcs.h"
 
-struct Obj {
-    char p0[9];
-    unsigned char pathDirty;
-    char pA[0x80 - 0xA];
-    void *motion;
-    char p84[0x10C - 0x84];
-    float frame;
-    char p110[0x145 - 0x110];
-    bool loop;
-    char p146[0x1C0 - 0x146];
-    unsigned char motionPaused, uvPaused, colorPaused, materialPaused;
-
-    void SetF9(bool v) { pathDirty = v; }
-
-    void SetF1C0(bool v) { motionPaused = v; }
-
-    void SetF1C1(bool v) { uvPaused = v; }
-
-    void SetF1C2(bool v) { colorPaused = v; }
-
-    void SetF1C3(bool v) { materialPaused = v; }
-};
+inline void SetF9(Model *model, bool on)
+{
+    model->f9 = on;
+}
 
 int *ScriptOp_Model(Script *script)
 {
@@ -41,19 +25,19 @@ int *ScriptOp_Model(Script *script)
         break;
     case 1:
         script->pc = Script_ReadOpOperand(script, script->pc, &a);
-        Model_Dtor((Model *)((Obj *)*a), 3);
+        Model_Dtor((Model *)*a, 3);
         break;
     case 2:
         script->pc = Script_ReadOpOperand(script, script->pc, &a);
-        Model_Update((Model *)((Obj *)*a));
+        Model_Update((Model *)*a);
         break;
     case 3:
         script->pc = Script_ReadOpOperand(script, script->pc, &a);
-        Model_DrawLists((Model *)((Obj *)*a));
+        Model_DrawLists((Model *)*a);
         break;
     case 4:
         script->pc = Script_ReadOpOperands2(script, script->pc, &a, &b);
-        ((Obj *)*a)->SetF9(*b != 0);
+        SetF9((Model *)*a, *b != 0);
         break;
     case 5: {
         int o;
@@ -112,37 +96,37 @@ int *ScriptOp_Model(Script *script)
     }
     case 8:
         script->pc = Script_ReadOpOperands2(script, script->pc, &a, &b);
-        ((Obj *)*a)->SetF1C0(*b != 0);
+        SetMotionPaused((Model *)*a, *b != 0);
         break;
     case 9:
         script->pc = Script_ReadOpOperands2(script, script->pc, &a, &b);
-        ((Obj *)*a)->SetF1C1(*b != 0);
+        SetUvPaused((Model *)*a, *b != 0);
         break;
     case 10:
         script->pc = Script_ReadOpOperands2(script, script->pc, &a, &b);
-        ((Obj *)*a)->SetF1C2(*b != 0);
+        SetColorPaused((Model *)*a, *b != 0);
         break;
     case 11:
         script->pc = Script_ReadOpOperands2(script, script->pc, &a, &b);
-        ((Obj *)*a)->SetF1C3(*b != 0);
+        SetMaterialPaused((Model *)*a, *b != 0);
         break;
     case 12:
         script->pc = Script_ReadOpOperands2(script, script->pc, &a, &b);
         {
-            Obj *o = (Obj *)*a;
+            Model *o = (Model *)*a;
             o->loop = *b != 0;
         }
         break;
     case 13:
         script->pc = Script_ReadOpOperands2(script, script->pc, &a, &b);
-        Model_ShowMesh((Model *)((Obj *)*a), (const char *)script->pc, *b != 0);
+        Model_ShowMesh((Model *)*a, (const char *)script->pc, *b != 0);
         SkipStringReread(script);
         break;
     case 14: {
-        Obj *o;
+        Model *o;
         int v;
         script->pc = Script_ReadOpOperands2(script, script->pc, &a, &b);
-        o = (Obj *)*a;
+        o = (Model *)*a;
         v = *b;
         {
             float fv = (float)v;
@@ -168,7 +152,7 @@ int *ScriptOp_Model(Script *script)
         int n;
         script->pc = Script_ReadOpOperand(script, script->pc, &a);
         p = script->pc;
-        Model_EnableMaterialTween((Model *)((Obj *)*a), (const char *)p);
+        Model_EnableMaterialTween((Model *)*a, (const char *)p);
         q = script->pc;
         n = strlen((const char *)p) + 1;
         script->pc = q + ((n + 3) & ~3) / 4;

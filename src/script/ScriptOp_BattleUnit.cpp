@@ -8,30 +8,14 @@
 #include "game/actor_funcs.h"
 #include "game/battle_prop_funcs.h"
 #include "game/battle_funcs.h"
+#include "game/rng.h"
 #include "game/script_funcs.h"
 #include "game/game_camera_funcs.h"
 #include "game/script_op_funcs.h"
 #include "game/libc_funcs.h"
 #include "game/camera_globals.h"
 
-typedef struct Obj1128 {
-    char p[0x7C];
-    Script *subs;
-} Obj1128;
-
 extern char D_08A1ED28[1], D_08A1ED3C[1];
-
-struct Rng {
-    unsigned int script;
-
-    Rng() : script(rand()) {}
-
-    unsigned short next()
-    {
-        script = script * 0x343FD + 0x269EC3;
-        return (script >> 16) & 0x7FFF;
-    }
-};
 
 #define F(k) (((float *)script->pc)[k])
 
@@ -445,7 +429,7 @@ int *ScriptOp_BattleUnit(Script *script)
         break;
     }
     case 82:
-        if (((Obj1128 *)u->script)->subs->pc != 0)
+        if (((Script *)u->script)->subs->pc != 0)
             return 0;
         script->pc += 1;
         break;
@@ -579,7 +563,7 @@ int *ScriptOp_BattleUnit(Script *script)
         {
             int pad[2];
             Rng r;
-            script->res2 = r.next() % *a;
+            script->res2 = r.Next() % *a;
         }
         break;
     case 151:
