@@ -2,9 +2,12 @@
 #define GAME_EFFECT_RENDER_H
 
 
+typedef struct EffectPack EffectPack;
+typedef struct Emitter Emitter;
+
 typedef struct EffectRenderContext {
-    void *emitter;
-    void *pack;
+    Emitter *emitter;
+    EffectPack *pack;
     int mode;
     int kind;
     int space;

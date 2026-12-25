@@ -3,6 +3,7 @@
 #include "game/effect_funcs.h"
 #include "game/effect_handle_funcs.h"
 #include "game/effect_heap_funcs.h"
+#include "game/effect_pack.h"
 #include "game/effect_pack_funcs.h"
 #include "game/effect_ref_funcs.h"
 #include "game/effect_render_funcs.h"
@@ -151,68 +152,34 @@ void Effect_UpdateMatrix(Effect *effect)
     }
 }
 
-typedef struct S_func_08954330_p0 {
-    char pad0[0xC];
-    float time;
-    unsigned char field_0x10;
-    char pad11[0x3F];
-    unsigned char field_0x50;
-    char pad51[0x3F];
-    unsigned short flags;
-    char pad92[0x4A];
-    int updateCallback;
-    int drawCallback;
-    int updateArg;
-    int drawArg;
-    char padEC[0xC];
-    int skeleton;
-    int fFC;
-    int f100;
-    float timeScale;
-    unsigned char field_0x108;
-    char pad109[0xB];
-    unsigned char field_0x114;
-    char pad115[0xB];
-    unsigned char field_0x120;
-    char pad121[0xF];
-    float colorR;
-    float colorG;
-    float colorB;
-    float colorA;
-    unsigned char f140;
-    char pad141[0x23];
-    int key2;
-} S_func_08954330_p0;
-
 void Effect_ResetTransform(Effect *effect)
 {
-    S_func_08954330_p0 *view = (S_func_08954330_p0 *)effect;
-    view->time = 0.0;
-    view->flags = 0;
-    view->skeleton = 0;
-    view->fFC = 0;
-    view->f100 = 0;
-    view->timeScale = 1.0;
-    view->key2 = -1;
-    Vfpu_Mat4Identity(&view->field_0x10);
-    Vfpu_Mat4Identity(&view->field_0x50);
-    Vfpu_Vec3Set(&view->field_0x108, 0.0, 0.0, 0.0);
-    Vfpu_Vec3Set(&view->field_0x114, 0.0, 0.0, 0.0);
-    Vfpu_Vec3Set(&view->field_0x120, 1.0, 1.0, 1.0);
-    view->colorA = 1.0;
-    view->colorB = 1.0;
-    view->colorG = 1.0;
-    view->colorR = 1.0;
-    view->f140 = '\0';
-    view->updateCallback = 0;
-    view->drawCallback = 0;
-    view->updateArg = 0;
-    view->drawArg = 0;
+    effect->time = 0.0;
+    effect->flags = 0;
+    effect->skeleton = 0;
+    effect->fFC = 0;
+    effect->f100 = 0;
+    effect->timeScale = 1.0;
+    effect->key2 = -1;
+    Vfpu_Mat4Identity(&effect->world);
+    Vfpu_Mat4Identity(&effect->local);
+    Vfpu_Vec3Set(&effect->position, 0.0, 0.0, 0.0);
+    Vfpu_Vec3Set(&effect->rotation, 0.0, 0.0, 0.0);
+    Vfpu_Vec3Set(&effect->scale, 1.0, 1.0, 1.0);
+    effect->color.w = 1.0;
+    effect->color.z = 1.0;
+    effect->color.y = 1.0;
+    effect->color.x = 1.0;
+    effect->f140 = 0;
+    effect->updateCallback = 0;
+    effect->drawCallback = 0;
+    effect->updateArg = 0;
+    effect->drawArg = 0;
 }
 
 int Effect_ClearTracks(Effect *effect)
 {
-    int result = (int)sceVfpuMemset((unsigned char *)((char *)effect + 146), -1, 0x40);
+    int result = (int)sceVfpuMemset((unsigned char *)effect->trackIds, -1, sizeof(effect->trackIds));
     effect->trackCount = 0;
     effect->lights = 0;
     return result;
@@ -220,23 +187,20 @@ int Effect_ClearTracks(Effect *effect)
 
 void Effect_FreeTracks(Effect *effect)
 {
-    int lights;
+    EffectLightList *lights;
     int index;
-    void *cursor;
 
     index = 0;
-    cursor = effect;
     do {
-        EffectTrackPool_Free((*(short *)((char *)cursor + 0x92)));
+        EffectTrackPool_Free(effect->trackIds[index]);
         index += 1;
-        cursor = (void *)((signed char *)cursor + 2);
     } while (index < 0x20);
-    sceVfpuMemset((unsigned char *)(void *)((signed char *)effect + 0x92), -1, 0x40);
-    lights = (*(int *)((char *)effect + 0xD8));
-    (*(signed char *)((char *)effect + 0xD2)) = 0;
+    sceVfpuMemset((unsigned char *)effect->trackIds, -1, sizeof(effect->trackIds));
+    lights = effect->lights;
+    effect->trackCount = 0;
     if (lights != 0) {
-        EffectHeap_Free((void *)lights);
-        (*(int *)((char *)effect + 0xD8)) = 0;
+        EffectHeap_Free(lights);
+        effect->lights = 0;
     }
 }
 
@@ -257,63 +221,62 @@ int Effect_Init(Effect *effect)
 void Effect_Release(Effect *effect)
 {
     unsigned short refCount;
-    void *pack;
+    EffectPack *pack;
 
-    EffectHandle_Free((*(int *)((char *)effect + 0x100)));
-    (*(int *)((char *)effect + 0x100)) = 0;
-    EffectHandle_Free((*(int *)((char *)effect + 0xFC)));
-    (*(int *)((char *)effect + 0xFC)) = 0;
-    EffectHandle_Free((*(int *)((char *)effect + 0xF8)));
-    (*(int *)((char *)effect + 0xF8)) = 0;
-    if ((*(int *)((char *)effect + 0)) != 0) {
-        pack = (*(void **)((char *)effect + 8));
-        if ((int)(*(unsigned char *)((char *)effect + 0xD2)) > 0) {
+    EffectHandle_Free(effect->f100);
+    effect->f100 = 0;
+    EffectHandle_Free(effect->fFC);
+    effect->fFC = 0;
+    EffectHandle_Free(effect->skeleton);
+    effect->skeleton = 0;
+    if (effect->data != 0) {
+        pack = (EffectPack *)effect->tracks;
+        if ((int)effect->trackCount > 0) {
             Effect_FreeTracks(effect);
         }
-        refCount = (*(unsigned short *)((char *)pack + 0x1C));
+        refCount = pack->refCount;
         if ((int)refCount > 0) {
-            (*(unsigned short *)((char *)pack + 0x1C)) = (unsigned short)(refCount - 1);
+            pack->refCount = (unsigned short)(refCount - 1);
         }
-        EffectPack_ReleaseIfUnused((EffectPack *)pack);
+        EffectPack_ReleaseIfUnused(pack);
         EffectRef_Clear(effect);
     }
 }
 
-typedef struct F {
-    unsigned short lo : 7, f7 : 1, f8 : 1, f9 : 1, f10 : 1, f11 : 1, hi : 4;
-} F;
-
-typedef struct O {
-    int a;
-    int b;
-    int c;
-    float t;
+struct EffectSetupView {
+    int data;
+    int list;
+    int tracks;
+    float time;
     char pad[0x90 - 0x10];
 
     union {
         short all;
-        F f;
-    } u;
+
+        struct {
+            unsigned short lo : 7, f7 : 1, f8 : 1, f9 : 1, f10 : 1, f11 : 1, hi : 4;
+        } f;
+    } flags;
 
     char pad2[0xD4 - 0x92];
-    int d4;
-} O;
+    int tag;
+};
 
 int Effect_Setup(Effect *effect, int data, int list, int id, int flag)
 {
-    O *view = (O *)effect;
+    EffectSetupView *view = (EffectSetupView *)effect;
     if (data == 0 || list == 0)
         return 0;
-    view->a = data;
-    view->t = 0.0f;
-    view->b = list;
-    view->c = id;
-    view->d4 = 0;
-    view->u.all = 0;
-    view->u.f.f7 = func_089560A4(list);
-    view->u.f.f8 = (unsigned short)flag;
-    view->u.f.f11 = 0;
-    view->u.f.f10 = 1;
+    view->data = data;
+    view->time = 0.0f;
+    view->list = list;
+    view->tracks = id;
+    view->tag = 0;
+    view->flags.all = 0;
+    view->flags.f.f7 = func_089560A4(list);
+    view->flags.f.f8 = (unsigned short)flag;
+    view->flags.f.f11 = 0;
+    view->flags.f.f10 = 1;
     Effect_CreateTracks((Effect *)view);
     return 1;
 }
@@ -331,7 +294,7 @@ void Effect_Update(Effect *effect, float dt)
         Effect_UpdateFlags(effect);
         Effect_UpdateMatrix(effect);
         if (effect->lights) {
-            ((char *)effect->lights)[0xEC] = 0;
+            effect->lights->count = 0;
         }
         EffectContext_UpdateFrustum();
         EffectContext_BeginUpdate(effect);
@@ -398,26 +361,14 @@ void Effect_Draw(Effect *effect)
     }
 }
 
-typedef struct Ent28 {
-    Vec3 position;
-    Vec3 color;
-    float radiusSquared;
-} Ent28;
-
-typedef struct SubD8 {
-    char pad0[0xC];
-    Ent28 lights[8];
-    unsigned char count;
-} SubD8;
-
 void Effect_AddLight(Effect *effect, Vec3 *position, Vec3 *color, float radiusSquared)
 {
-    if (((SubD8 *)effect->lights)->count < 8) {
-        Ent28 *light = &((SubD8 *)effect->lights)->lights[((SubD8 *)effect->lights)->count];
+    if (effect->lights->count < 8) {
+        EffectLight *light = &effect->lights->lights[effect->lights->count];
         light->position = *position;
         light->color = *color;
         light->radiusSquared = radiusSquared;
-        ((SubD8 *)effect->lights)->count++;
+        effect->lights->count++;
     }
 }
 
@@ -449,6 +400,6 @@ void Effect_RequestEnd(Effect *effect)
 void Effect_SetMatrix(Effect *effect, void *matrix)
 {
     effect->flags = (effect->flags | 0x20);
-    Vfpu_Mat4Copy((Mat44A *)((char *)effect + 16), (const Mat44A *)matrix);
-    Vfpu_Mat4Copy((Mat44A *)((char *)effect + 80), (const Mat44A *)matrix);
+    Vfpu_Mat4Copy((Mat44A *)&effect->world, (const Mat44A *)matrix);
+    Vfpu_Mat4Copy((Mat44A *)&effect->local, (const Mat44A *)matrix);
 }

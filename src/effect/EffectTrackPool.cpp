@@ -101,8 +101,8 @@ int EffectTrackPool_Get(int index)
     int offset;
     offset = ((short)index) * 0x4C;
     result = 0;
-    if ((((short)index) >= 0) && (((short)index) < (*((int *)(((signed char *)(&g_EffectTrackPool)) + 4))))) {
-        result = (*((int *)(((signed char *)(&g_EffectTrackPool)) + 0))) + offset;
+    if ((short)index >= 0 && (short)index < g_EffectTrackPool.capacity) {
+        result = (int)g_EffectTrackPool.items + offset;
     }
     return result;
 }

@@ -1,8 +1,9 @@
-#include "game/vec.h"
-#include "game/particle_funcs.h"
-#include "game/libc_funcs.h"
-#include "game/vfpu_funcs.h"
 #include "game/effect_globals.h"
+#include "game/libc_funcs.h"
+#include "game/particle.h"
+#include "game/particle_funcs.h"
+#include "game/vec.h"
+#include "game/vfpu_funcs.h"
 
 extern "C" {
 typedef struct Quad0 {
@@ -12,11 +13,6 @@ typedef struct Quad0 {
 typedef struct Quad1 {
     char b[0x50];
 } Quad1;
-
-typedef struct Src {
-    float mtx[16];
-    unsigned char c[4];
-} Src;
 
 extern Quad0 D_08A1F7C8;
 extern Quad1 D_08A1F7F8;
@@ -32,13 +28,13 @@ void Particle_DrawShape(Particle *particle, int mode, int node, void *matrix)
 {
     Mat4 identity;
     void *verts;
-    g_EffectColor = (((Src *)matrix)->c[1] << 8 | ((Src *)matrix)->c[0]) |
-                    (((Src *)matrix)->c[3] << 24 | ((Src *)matrix)->c[2] << 16);
+    g_EffectColor = (((ParticleNode *)matrix)->color[1] << 8 | ((ParticleNode *)matrix)->color[0]) |
+                    (((ParticleNode *)matrix)->color[3] << 24 | ((ParticleNode *)matrix)->color[2] << 16);
     sceGuColor();
     Vfpu_Mat4Identity(&identity);
     sceGuSetMatrix(3, &identity);
     sceGuTexOffset(0.0f, 0.0f);
-    sceGuSetMatrix(2, (Src *)matrix);
+    sceGuSetMatrix(2, &((ParticleNode *)matrix)->matrix);
     switch (mode) {
     case 0: {
         Quad0 quad;

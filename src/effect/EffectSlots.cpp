@@ -141,7 +141,7 @@ int EffectSlots_IsEventEffect(void *effect)
     result = 0;
     if (event != 0) {
         hasFile = 0;
-        if (Event_HasEffectFile((Event *)event, *(*(int **)((char *)effect + 8))) != 0) {
+        if (Event_HasEffectFile((Event *)event, *(int *)((Effect *)effect)->tracks) != 0) {
             hasFile = 1;
         }
         result = hasFile;
@@ -324,20 +324,17 @@ Effect *EffectSlots_GetByActor(const char *name, int nth)
     return effect;
 }
 
-struct P {
-    void *a;
-    void *b;
-    void *c;
-
-    bool Ready() const { return a && b && c; }
-};
+static inline bool Effect_IsReady(Effect *effect)
+{
+    return effect->data && effect->list && effect->tracks;
+}
 
 void EffectSlots_RemoveFinished(void)
 {
     EffectSlot *slot;
     int i;
     for (i = 0, slot = g_EffectSlots; i < 0x24; i++, slot++) {
-        if (((P *)slot->effect) && !((P *)slot->effect)->Ready())
+        if (slot->effect && !Effect_IsReady(slot->effect))
             *slot = EffectSlot();
     }
 }

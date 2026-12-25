@@ -1,25 +1,9 @@
-#include "game/vec.h"
 #include "game/mat4_funcs.h"
+#include "game/trail.h"
+#include "game/trail_funcs.h"
+#include "game/vec.h"
 #include "game/vec3_funcs.h"
 #include "game/vfpu_funcs.h"
-#include "game/trail_funcs.h"
-
-struct Seg {
-    Vec3 pos;
-    Vec3 dir;
-    float len;
-    unsigned char active;
-    char p[3];
-};
-
-struct Trail {
-    Seg *seg;
-    int n;
-    float length;
-    signed char flags;
-    char pD[3];
-    Vec3 axis;
-};
 
 void Trail_AddPoint(Trail *trail, float *matrix, float width, float maxLen)
 {
@@ -36,17 +20,17 @@ void Trail_AddPoint(Trail *trail, float *matrix, float width, float maxLen)
         trail->flags &= ~1;
         int activeCount = Trail_CountActive(trail);
         if (activeCount != 0) {
-            for (i = trail->n - 1; i >= 0; i--) {
-                if (trail->seg[i].active) {
-                    dist = Vec3_DistanceSq(&pos, &trail->seg[i].pos);
+            for (i = trail->count - 1; i >= 0; i--) {
+                if (trail->segments[i].active) {
+                    dist = Vec3_DistanceSq(&pos, &trail->segments[i].a);
                     last = i;
                     break;
                 }
             }
             if (dist == 0.0f) {
-                for (i = 0; (unsigned int)i < (unsigned int)trail->n; i++) {
-                    if (trail->seg[i].active) {
-                        sceVfpuMemset((unsigned char *)&trail->seg[i], 0, sizeof(Seg));
+                for (i = 0; (unsigned int)i < (unsigned int)trail->count; i++) {
+                    if (trail->segments[i].active) {
+                        sceVfpuMemset((unsigned char *)&trail->segments[i], 0, sizeof(TrailSegment));
                         break;
                     }
                 }
@@ -56,48 +40,48 @@ void Trail_AddPoint(Trail *trail, float *matrix, float width, float maxLen)
         Mat4_TransformDir((float *)&dir, (const float *)&trail->axis, mat);
         Vfpu_Vec3Normalize(&dir, &dir);
         Vfpu_Vec3Scale(&dir, &dir, width);
-        Seg *cur;
+        TrailSegment *cur;
         if (activeCount == 0) {
-            cur = &trail->seg[0];
+            cur = &trail->segments[0];
         } else {
-            if ((unsigned int)(last + 1) >= (unsigned int)trail->n)
+            if ((unsigned int)(last + 1) >= (unsigned int)trail->count)
                 return;
-            cur = &trail->seg[last + 1];
+            cur = &trail->segments[last + 1];
         }
-        cur->dir = dir;
-        cur->pos = pos;
+        cur->b = dir;
+        cur->a = pos;
         cur->active = 1;
         if (activeCount + 1 < 2)
             return;
-        Seg *next = &trail->seg[last + 1];
-        Seg *seg = next - 1;
-        dist = (dist == 0.0f) ? Vec3_Distance(&next->pos, &seg->pos) : Vfpu_Sqrtf(dist);
+        TrailSegment *next = &trail->segments[last + 1];
+        TrailSegment *seg = next - 1;
+        dist = (dist == 0.0f) ? Vec3_Distance(&next->a, &seg->a) : Vfpu_Sqrtf(dist);
         maxLen *= 0.5f;
         for (;;) {
-            if (seg->len + dist > maxLen) {
-                float over = seg->len + dist - maxLen;
+            if (seg->length + dist > maxLen) {
+                float over = seg->length + dist - maxLen;
                 Vec3 delta;
-                Vfpu_Vec3Sub(&delta, &seg[1].pos, &seg->pos);
+                Vfpu_Vec3Sub(&delta, &seg[1].a, &seg->a);
                 Vfpu_Vec3Normalize(&delta, &delta);
                 Vfpu_Vec3Scale(&delta, &delta, over);
-                Vfpu_Vec3Add(&delta, &seg->pos, &delta);
-                seg->pos = delta;
-                seg->len = maxLen;
-                for (i = 0; (unsigned int)i < (unsigned int)trail->n; i++) {
-                    if (&trail->seg[i] >= seg)
+                Vfpu_Vec3Add(&delta, &seg->a, &delta);
+                seg->a = delta;
+                seg->length = maxLen;
+                for (i = 0; (unsigned int)i < (unsigned int)trail->count; i++) {
+                    if (&trail->segments[i] >= seg)
                         break;
-                    trail->seg[i].active = 0;
+                    trail->segments[i].active = 0;
                 }
                 break;
             }
-            seg->len += dist;
-            if (seg == trail->seg)
+            seg->length += dist;
+            if (seg == trail->segments)
                 break;
             seg--;
         }
-        for (i = trail->n - 1; i >= 0; i--) {
-            if (trail->seg[i].active) {
-                trail->length = trail->seg[i].len;
+        for (i = trail->count - 1; i >= 0; i--) {
+            if (trail->segments[i].active) {
+                trail->length = trail->segments[i].length;
             }
         }
     }

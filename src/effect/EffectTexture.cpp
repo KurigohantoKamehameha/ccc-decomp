@@ -71,56 +71,33 @@ void EffectTexture_Delete(int effectTexture)
     EffectHeap_Free((void *)effectTexture);
 }
 
-struct Clut {
-    unsigned short mode, count;
-    char p[8];
-    void *data;
-};
-
 void EffectTexture_Bind(EffectTexture *effectTexture, signed char arg1)
 {
-    struct Texture *texture = (Texture *)effectTexture->data;
-    if (texture && ((struct TexImage *)texture->image)) {
-        if (((struct TexImage *)texture->image)->format >= 4) {
+    Texture *texture = (Texture *)effectTexture->data;
+    if (texture && texture->image) {
+        if (texture->image->format >= 4) {
             int loadCount;
-            sceGuClutMode(((struct Clut *)texture->palette)->mode, 0, 0xFF, 0);
-            loadCount = ((struct Clut *)texture->palette)->count / 16;
-            if (((struct Clut *)texture->palette)->mode == 3)
+            sceGuClutMode(texture->palette->format, 0, 0xFF, 0);
+            loadCount = texture->palette->count / 16;
+            if (texture->palette->format == 3)
                 loadCount *= 2;
             if (loadCount > 0x20)
                 loadCount = 0x20;
-            sceGuClutLoad(loadCount, ((struct Clut *)texture->palette)->data);
+            sceGuClutLoad(loadCount, texture->palette->colors);
         }
-        sceGuTexMode(((struct TexImage *)texture->image)->format, 0, 0, ((struct TexImage *)texture->image)->swizzled);
-        sceGuTexImage(0, ((struct TexImage *)texture->image)->width, ((struct TexImage *)texture->image)->height,
-            ((struct TexImage *)texture->image)->bufferWidth, ((struct TexImage *)texture->image)->data);
+        sceGuTexMode(texture->image->format, 0, 0, texture->image->swizzled);
+        sceGuTexImage(
+            0, texture->image->width, texture->image->height, texture->image->bufferWidth, texture->image->data);
     }
 }
 
-struct S2;
-struct S3;
-
-struct S2 {
-    int value;
-};
-
-struct S3 {
-    int value;
-};
-
 void EffectTexture_GetSize(EffectTexture *effectTexture, int *outWidth, int *outHeight)
 {
-    if (effectTexture == 0) {
+    if (!effectTexture || !outWidth || !outHeight) {
         return;
     }
-    if (((S2 *)outWidth) == 0) {
-        return;
-    }
-    if (((S3 *)outHeight) == 0) {
-        return;
-    }
-    ((S2 *)outWidth)->value = effectTexture->width;
-    ((S3 *)outHeight)->value = effectTexture->height;
+    *outWidth = effectTexture->width;
+    *outHeight = effectTexture->height;
 }
 
 signed char EffectTexture_GetId(EffectTexture *effectTexture)

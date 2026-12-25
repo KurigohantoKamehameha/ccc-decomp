@@ -10,10 +10,10 @@
 
 int EffectPack_IsMagicValid(void *data)
 {
+    signed char *magic = (signed char *)data;
     signed char thirdChar;
 
-    if (((*(signed char *)((char *)data + 0)) == 0x45) && ((*(signed char *)((char *)data + 1)) == 0x46) &&
-        ((thirdChar = (*(signed char *)((char *)data + 2)), (thirdChar == 0x43)) || (thirdChar == 0x50))) {
+    if (magic[0] == 'E' && magic[1] == 'F' && ((thirdChar = magic[2]), (thirdChar == 'C' || thirdChar == 'P'))) {
         return 1;
     }
     return 0;
@@ -34,51 +34,39 @@ void EffectPack_Clear(EffectPack *effectPack)
     EffectTexture_ClearCurrent();
 }
 
-struct S1;
-
-struct S1 {
-    char pad0[0x4];
-    unsigned short version;
-};
-
 int EffectPack_IsValid(int p0, Chunk *chunk)
 {
-    if (((S1 *)chunk) == 0) {
+    if (!chunk) {
         return 0;
     }
-    int magicValid = EffectPack_IsMagicValid((S1 *)chunk);
+    int magicValid = EffectPack_IsMagicValid(chunk);
     if (magicValid == 0) {
         return 0;
     }
-    if (((S1 *)chunk)->version != 0x64) {
+    if (((EffectPackHeader *)chunk)->version != 0x64) {
         return 0;
     }
-    return 0x1;
+    return 1;
 }
-
-typedef struct P {
-    int a;
-    int b;
-} P;
 
 void EffectPack_Release(EffectPack *effectPack)
 {
     int i;
     for (i = 0; i < effectPack->effectCount; i++)
-        EffectHeap_Free(&((P *)effectPack->effects)[i]);
-    effectPack->effects = (void *)0;
+        EffectHeap_Free(&effectPack->effects[i]);
+    effectPack->effects = 0;
     for (i = effectPack->textureCount - 1; i >= 0; i--) {
-        EffectTexture_Delete((int)(((void **)effectPack->textures)[i]));
-        ((void **)effectPack->textures)[i] = 0;
+        EffectTexture_Delete((int)effectPack->textures[i]);
+        effectPack->textures[i] = 0;
     }
-    EffectHeap_Free((void **)effectPack->textures);
-    effectPack->textures = (void *)0;
+    EffectHeap_Free(effectPack->textures);
+    effectPack->textures = 0;
     for (i = effectPack->modelCount - 1; i >= 0; i--) {
-        EffectModel_Delete((EffectModel *)(((void **)effectPack->models)[i]));
-        ((void **)effectPack->models)[i] = 0;
+        EffectModel_Delete(effectPack->models[i]);
+        effectPack->models[i] = 0;
     }
-    EffectHeap_Free((void **)effectPack->models);
-    effectPack->models = (void *)0;
+    EffectHeap_Free(effectPack->models);
+    effectPack->models = 0;
     EffectPack_Clear(effectPack);
     Slot_StopById((int)effectPack);
 }
@@ -94,11 +82,6 @@ void EffectPack_ReleaseIfUnused(EffectPack *effectPack)
     EffectPack_Release(effectPack);
 }
 
-struct FindEffectView {
-    const char *name;
-    int val;
-};
-
 int EffectPack_FindEffect(EffectPack *effectPack, const char *name)
 {
     int count = effectPack->effectCount;
@@ -106,37 +89,37 @@ int EffectPack_FindEffect(EffectPack *effectPack, const char *name)
     if (!effectPack->id || !count || !name)
         return 0;
     for (int i = 0; i < count; i++) {
-        const char *entryName = ((FindEffectView *)effectPack->effects)[i].name;
+        const char *entryName = effectPack->effects[i].name;
         if (entryName && strncasecmp(name, entryName, len) == 0)
-            return ((FindEffectView *)effectPack->effects)[i].val;
+            return (int)effectPack->effects[i].data;
     }
     return 0;
 }
 
-typedef struct C {
-    EffectPack *t;
+typedef struct TextureBindCache {
+    EffectPack *pack;
     int id;
     int wrap;
-} C;
+} TextureBindCache;
 
 void EffectPack_BindTexture(EffectPack *effectPack, int id, int unused, int wrap)
 {
     int i;
-    C *cache;
+    TextureBindCache *cache;
     if (effectPack == 0)
         return;
-    cache = (C *)&D_08AF0C9C;
-    if (cache->t == effectPack && cache->id == id && cache->wrap == wrap)
+    cache = (TextureBindCache *)&D_08AF0C9C;
+    if (cache->pack == effectPack && cache->id == id && cache->wrap == wrap)
         return;
     for (i = 0; i < effectPack->textureCount; i++) {
-        if (EffectTexture_GetId((EffectTexture *)(((void **)effectPack->textures)[i])) == id) {
+        if (EffectTexture_GetId(effectPack->textures[i]) == id) {
             sceGuTexFunc(0, 1);
             sceGuTexMapMode(0, 0, 0);
             sceGuTexWrap(wrap, wrap);
             sceGuTexFilter(1, 1);
             sceGuMaterial(1, -1);
-            EffectTexture_Bind((EffectTexture *)(((void **)effectPack->textures)[i]), id);
-            cache->t = effectPack;
+            EffectTexture_Bind(effectPack->textures[i], id);
+            cache->pack = effectPack;
             cache->id = id;
             cache->wrap = wrap;
             break;
@@ -147,23 +130,15 @@ void EffectPack_BindTexture(EffectPack *effectPack, int id, int unused, int wrap
 void EffectPack_PrepareModels(EffectPack *effectPack)
 {
     unsigned char count;
-    void *model;
-    int offset;
+    EffectModel *model;
     int index;
-    if (((int)effectPack) != 0) {
-        count = *((unsigned char *)(((int)effectPack) + 0x20));
-        index = (index < ((int)((unsigned int)count))) * 0;
-        index = index;
-        offset = index;
-        if (index < count) {
-            do {
-                model = *((void **)((*((int *)(((int)effectPack) + 0x10))) + offset));
-                if (model != (void *)0x0) {
-                    EffectModel_Prepare((EffectModel *)model);
-                }
-                index = index + 1;
-                offset = offset + 4;
-            } while (index < ((int)((unsigned int)count)));
+    if (effectPack) {
+        count = effectPack->modelCount;
+        for (index = 0; index < count; index++) {
+            model = effectPack->models[index];
+            if (model) {
+                EffectModel_Prepare(model);
+            }
         }
     }
 }

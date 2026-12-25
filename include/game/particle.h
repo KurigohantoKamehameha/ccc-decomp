@@ -3,6 +3,12 @@
 
 #include "game/vec.h"
 
+typedef struct ParticleNode {
+    Mat4 matrix;
+    unsigned char color[4];
+    char pad44[0xC];
+} ParticleNode;
+
 typedef struct Particle {
     Mat4 matrix;
     Mat44A attachMatrix;
@@ -11,23 +17,22 @@ typedef struct Particle {
     Vec3 position;
     Vec3 previousPosition;
     Vec3 velocity;
-    int textureAnim;
-    char padC4[0x4];
+    char textureAnim[8];
     short texture;
     short previousTexture;
-    char padCC[0x8];
+    char uvAnim[8];
     float textureTime;
     float textureStep;
-    char padDC[0x8];
+    char uvAnim2[8];
     float distortU;
     float distortV;
-    char padEC[0x14];
+    char scaleAnim[0x14];
     Vec3 scale;
-    char pad10C[0xC];
+    char speedAnim[0xC];
     float speed;
-    char pad11C[0x18];
+    char rotationAnim[0x18];
     Vec3 rotation;
-    char pad140[0x10];
+    char colorAnim[0x10];
     float lightRed;
     float lightGreen;
     float lightBlue;
@@ -36,7 +41,8 @@ typedef struct Particle {
     unsigned char green;
     unsigned char blue;
     unsigned char alpha;
-    char pad164[0x14];
+    char pad164[0xC];
+    char forceAnim[0x8];
     Vec3 force;
     float forceStrength;
     float forceAngle;
@@ -49,14 +55,19 @@ typedef struct Particle {
     float timeScale;
     float life;
     float fallSpeed;
-    float spawnTimes[16];
-    char pad1FC[0x40];
-    signed char state;
-    signed char flags;
+    float spawnTimes[32];
+    union {
+        struct {
+            signed char state;
+            signed char flags;
+        };
+        short stateFlags;
+    };
     short node;
     short next;
     short parent;
-    char pad244[0xC];
+    int f244;
+    char pad248[0x8];
 } Particle;
 
 typedef struct ParticlePool {

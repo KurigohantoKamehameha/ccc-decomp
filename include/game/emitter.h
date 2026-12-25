@@ -8,7 +8,7 @@
 #include "game/particle_list.h"
 
 typedef struct Emitter {
-    int depthFade;
+    Vec4 *depthFade;
     int positionKeys;
     int shapeKeys;
     int directionKeys;
@@ -46,7 +46,8 @@ typedef struct Emitter {
     short parentEmitter;
     unsigned char index;
     signed char priority;
-    char padDE[0x2];
+    signed char timeScaleRandom;
+    char padDF[0x1];
     ParticleList particles;
     void *quads;
     unsigned short quadCount;

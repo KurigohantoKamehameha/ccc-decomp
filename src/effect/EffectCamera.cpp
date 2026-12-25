@@ -10,7 +10,7 @@
 Mat4 *EffectCamera_GetProjection(Mat4 *out)
 {
     if (out && g_Camera) {
-        Mat4 *projection = &(*(Mat4 *)&g_Camera->camera.projection);
+        Mat4 *projection = (Mat4 *)&g_Camera->camera.projection;
         out->m[0] = projection->m[0];
         out->m[1] = projection->m[1];
         out->m[2] = projection->m[2];
@@ -32,79 +32,35 @@ Mat4 *EffectCamera_GetProjection(Mat4 *out)
     return 0;
 }
 
-struct S2;
-struct S1;
-
-struct S2 {
-    float m00;
-    float m01;
-    float m02;
-    float m03;
-    float m10;
-    float m11;
-    float m12;
-    float m13;
-    float m20;
-    float m21;
-    float m22;
-    float m23;
-    float m30;
-    float m31;
-    float m32;
-    float m33;
-};
-
-struct S1 {
-    float m00;
-    float m01;
-    float m02;
-    float m03;
-    float m10;
-    float m11;
-    float m12;
-    float m13;
-    float m20;
-    float m21;
-    float m22;
-    float m23;
-    float m30;
-    float m31;
-    float m32;
-    float m33;
-};
-
 void *EffectCamera_GetView(void *out)
 {
-    if (((S2 *)out) == 0) {
+    if (!out || !g_Camera) {
         return 0;
     }
-    if ((*(int *)&g_Camera) == 0) {
-        return 0;
-    }
-    S1 *view = (S1 *)Camera_GetView((Camera *)((*(int *)&g_Camera) + 80));
-    ((S2 *)out)->m00 = view->m00;
-    ((S2 *)out)->m01 = view->m01;
-    ((S2 *)out)->m02 = view->m02;
-    ((S2 *)out)->m03 = view->m03;
-    ((S2 *)out)->m10 = view->m10;
-    ((S2 *)out)->m11 = view->m11;
-    ((S2 *)out)->m12 = view->m12;
-    ((S2 *)out)->m13 = view->m13;
-    ((S2 *)out)->m20 = view->m20;
-    ((S2 *)out)->m21 = view->m21;
-    ((S2 *)out)->m22 = view->m22;
-    ((S2 *)out)->m23 = view->m23;
-    ((S2 *)out)->m30 = view->m30;
-    ((S2 *)out)->m31 = view->m31;
-    ((S2 *)out)->m32 = view->m32;
-    ((S2 *)out)->m33 = view->m33;
-    return ((S2 *)out);
+    Mat4 *view = (Mat4 *)Camera_GetView((Camera *)((char *)g_Camera + 80));
+    ((Mat4 *)out)->m[0] = view->m[0];
+    ((Mat4 *)out)->m[1] = view->m[1];
+    ((Mat4 *)out)->m[2] = view->m[2];
+    ((Mat4 *)out)->m[3] = view->m[3];
+    ((Mat4 *)out)->m[4] = view->m[4];
+    ((Mat4 *)out)->m[5] = view->m[5];
+    ((Mat4 *)out)->m[6] = view->m[6];
+    ((Mat4 *)out)->m[7] = view->m[7];
+    ((Mat4 *)out)->m[8] = view->m[8];
+    ((Mat4 *)out)->m[9] = view->m[9];
+    ((Mat4 *)out)->m[10] = view->m[10];
+    ((Mat4 *)out)->m[11] = view->m[11];
+    ((Mat4 *)out)->m[12] = view->m[12];
+    ((Mat4 *)out)->m[13] = view->m[13];
+    ((Mat4 *)out)->m[14] = view->m[14];
+    ((Mat4 *)out)->m[15] = view->m[15];
+    return out;
 }
 
 Vec4 *EffectCamera_GetVec2B0(Vec4 *out)
 {
     if (out && g_Camera) {
-        struct Vec4 *viewport = &(*(Vec4 *)&g_Camera->camera.viewportX);
+        Vec4 *viewport = (Vec4 *)&g_Camera->camera.viewportX;
         out->x = viewport->x;
         out->y = viewport->y;
         out->z = viewport->z;
@@ -130,32 +86,20 @@ float EffectCamera_GetNear(void)
     return 0.0f;
 }
 
-struct LoadNearView;
-
-struct LoadNearView {
-    float nearPlane;
-};
-
 float EffectCamera_LoadNear(float *out)
 {
-    if (!(g_Camera == 0)) {
-        ((LoadNearView *)out)->nearPlane = g_Camera->camera.zNear;
+    if (g_Camera) {
+        *out = g_Camera->camera.zNear;
     }
-    return ((LoadNearView *)out)->nearPlane;
+    return *out;
 }
-
-struct LoadFarView;
-
-struct LoadFarView {
-    float farPlane;
-};
 
 float EffectCamera_LoadFar(float *out)
 {
-    if (!(g_Camera == 0)) {
-        ((LoadFarView *)out)->farPlane = g_Camera->camera.zFar;
+    if (g_Camera) {
+        *out = g_Camera->camera.zFar;
     }
-    return ((LoadFarView *)out)->farPlane;
+    return *out;
 }
 
 Vec3 *EffectCamera_GetEye(Vec3 *out)
@@ -221,15 +165,6 @@ Vec3 *EffectCamera_ProjectPoint(Vec3 *out, Vec3 *in)
     return out;
 }
 
-struct Cam {
-    char pad0[0x330];
-    struct Vec3 pos;
-    int pad33C;
-    struct Vec3 target;
-    int pad34C;
-    struct Vec3 up;
-};
-
 Mat44 *EffectCamera_GetBasis(Mat44 *out)
 {
     struct Vec3 tmp;
@@ -240,43 +175,43 @@ Mat44 *EffectCamera_GetBasis(Mat44 *out)
     struct Vec3 yaxis;
     struct Vec3 xaxis;
     struct Vec4A diff;
-    struct Cam *cam;
+    GameCamera *cam;
     if (!out)
         return 0;
-    cam = (Cam *)g_Camera;
+    cam = g_Camera;
     if (!cam)
         return 0;
     target.x = 0.0f;
     target.y = 0.0f;
     target.z = 0.0f;
     target.w = 1.0f;
-    tmp.x = cam->target.x;
-    tmp.y = cam->target.y;
-    tmp.z = cam->target.z;
+    tmp.x = cam->eye.x;
+    tmp.y = cam->eye.y;
+    tmp.z = cam->eye.z;
     target.x = tmp.x;
-    tmp.x = cam->target.x;
-    tmp.y = cam->target.y;
-    tmp.z = cam->target.z;
+    tmp.x = cam->eye.x;
+    tmp.y = cam->eye.y;
+    tmp.z = cam->eye.z;
     target.y = tmp.y;
-    tmp.x = cam->target.x;
-    tmp.y = cam->target.y;
-    tmp.z = cam->target.z;
+    tmp.x = cam->eye.x;
+    tmp.y = cam->eye.y;
+    tmp.z = cam->eye.z;
     target.z = tmp.z;
     pos.x = 0.0f;
     pos.y = 0.0f;
     pos.z = 0.0f;
     pos.w = 1.0f;
-    tmp.x = cam->pos.x;
-    tmp.y = cam->pos.y;
-    tmp.z = cam->pos.z;
+    tmp.x = cam->target.x;
+    tmp.y = cam->target.y;
+    tmp.z = cam->target.z;
     pos.x = tmp.x;
-    tmp.x = cam->pos.x;
-    tmp.y = cam->pos.y;
-    tmp.z = cam->pos.z;
+    tmp.x = cam->target.x;
+    tmp.y = cam->target.y;
+    tmp.z = cam->target.z;
     pos.y = tmp.y;
-    tmp.x = cam->pos.x;
-    tmp.y = cam->pos.y;
-    tmp.z = cam->pos.z;
+    tmp.x = cam->target.x;
+    tmp.y = cam->target.y;
+    tmp.z = cam->target.z;
     pos.z = tmp.z;
     up.x = 0.0f;
     up.y = 0.0f;
@@ -294,7 +229,7 @@ Mat44 *EffectCamera_GetBasis(Mat44 *out)
     tmp.y = cam->up.y;
     tmp.z = cam->up.z;
     up.z = tmp.z;
-    Vfpu_Vec3Sub(&diff, &cam->pos, &cam->target);
+    Vfpu_Vec3Sub(&diff, &cam->target, &cam->eye);
     {
         struct Vec3 *tmpPtr = &tmp;
         tmp.x = diff.x;

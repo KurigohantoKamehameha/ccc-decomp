@@ -71,25 +71,25 @@ void EffectList_Update(EffectList *effectList, float dt)
     }
 }
 
-struct E {
-    void *a;
-    void *b;
-    void *c;
-    char p[0x90 - 12];
-    unsigned short f90lo : 14;
+struct EffectFlagView {
+    void *data;
+    void *list;
+    void *tracks;
+    char pad[0x90 - 12];
+    unsigned short lo : 14;
     unsigned short hide : 1;
-    unsigned short off : 1;
-    char q[0x170 - 0x92];
+    unsigned short overlay : 1;
+    char pad2[0x170 - 0x92];
 };
 
 void EffectList_DrawFront(EffectList *effectList)
 {
     int i;
-    if (!((struct E *)effectList->effects))
+    if (!effectList->effects)
         return;
     for (i = 0; i < effectList->count; i++) {
-        struct E *effect = &((struct E *)effectList->effects)[i];
-        int ok = effect ? (effect->a && effect->b && effect->c) : 0;
+        EffectFlagView *effect = &((EffectFlagView *)effectList->effects)[i];
+        int ok = effect ? (effect->data && effect->list && effect->tracks) : 0;
         if (ok) {
             int hide = effect->hide;
             if (hide == 0)
@@ -101,11 +101,11 @@ void EffectList_DrawFront(EffectList *effectList)
 void EffectList_DrawBack(EffectList *effectList)
 {
     int i;
-    if (!((struct E *)effectList->effects))
+    if (!effectList->effects)
         return;
     for (i = 0; i < effectList->count; i++) {
-        struct E *effect = &((struct E *)effectList->effects)[i];
-        int ok = effect ? (effect->a && effect->b && effect->c) : 0;
+        EffectFlagView *effect = &((EffectFlagView *)effectList->effects)[i];
+        int ok = effect ? (effect->data && effect->list && effect->tracks) : 0;
         if (ok) {
             int hide = effect->hide;
             if (hide == 1)
@@ -117,45 +117,46 @@ void EffectList_DrawBack(EffectList *effectList)
 void EffectList_DrawOverlay(EffectList *effectList)
 {
     int i;
-    if (!((struct E *)effectList->effects))
+    if (!effectList->effects)
         return;
     for (i = 0; i < effectList->count; i++) {
-        struct E *effect = &((struct E *)effectList->effects)[i];
-        int ok = effect ? (effect->a && effect->b && effect->c) : 0;
-        if (ok && effect->off == 1)
+        EffectFlagView *effect = &((EffectFlagView *)effectList->effects)[i];
+        int ok = effect ? (effect->data && effect->list && effect->tracks) : 0;
+        if (ok && effect->overlay == 1)
             Effect_Draw((Effect *)effect);
     }
 }
 
-struct ContainsE {
+struct EffectContainsEntry {
     int a, b, c;
     char pad[0x170 - 12];
 };
 
-struct G {
-    ContainsE *tab;
-    int n;
-};
-
-static inline int Full(ContainsE *e)
+static inline int Effect_HasRefs(EffectContainsEntry *effect)
 {
-    return e->a && e->b && e->c;
+    return effect->a && effect->b && effect->c;
 }
 
-static inline int Ok(ContainsE *e)
+static inline int Effect_IsActive(EffectContainsEntry *effect)
 {
     int r = 0;
-    if (e)
-        r = Full(e);
+    if (effect)
+        r = Effect_HasRefs(effect);
     return r;
 }
+
+struct EffectListView {
+    EffectContainsEntry *tab;
+    int n;
+};
 
 int EffectList_Contains(void *effectList, void *effect)
 {
     int i;
-    if (((G *)effectList)->tab) {
-        for (i = 0; i < ((G *)effectList)->n; i++) {
-            if (&((G *)effectList)->tab[i] == ((ContainsE *)effect) && Ok(&((G *)effectList)->tab[i]))
+    if (((EffectListView *)effectList)->tab) {
+        for (i = 0; i < ((EffectListView *)effectList)->n; i++) {
+            if (&((EffectListView *)effectList)->tab[i] == ((EffectContainsEntry *)effect) &&
+                Effect_IsActive(&((EffectListView *)effectList)->tab[i]))
                 return 1;
         }
     }

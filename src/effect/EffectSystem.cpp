@@ -143,8 +143,8 @@ void *EffectSystem_CreateWithCallback(unsigned int id, int tagged, unsigned char
 
     name = (char *)EffectName_FromId(id);
     effect = (void *)EffectSystem_CreateByName(name, tagged);
-    if (effect != (void *)0x0) {
-        *(unsigned int *)((int)effect + 0x160) = id;
+    if (effect != 0) {
+        ((Effect *)effect)->key = id;
     }
     if (callback != (unsigned char *)0x0) {
         (*(code *)callback)(effect);
@@ -271,8 +271,8 @@ int EffectSystem_IsFieldOpen(void)
 
 void EffectSystem_SetWorkBuffer(int buffer)
 {
-    if ((*(int *)((char *)(&g_EffectSystem) + 0)) & 1) {
-        (*(int *)((char *)(&g_EffectSystem) + 4)) = buffer;
+    if (g_EffectSystem & 1) {
+        ((int *)&g_EffectSystem)[1] = buffer;
         EffectScreen_SetWorkBuffer(buffer);
     }
 }

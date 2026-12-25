@@ -1,38 +1,9 @@
+#include "game/effect_pack.h"
 #include "game/effect_texture_funcs.h"
 #include "game/vfpu_funcs.h"
 #include "game/effect_pack_funcs.h"
 #include "game/effect_heap_funcs.h"
 #include "game/libc_funcs.h"
-
-typedef struct Chunk {
-    int size;
-    unsigned char type;
-    char pad05[3];
-    char name[24];
-    char data[1];
-} Chunk;
-
-typedef struct Head {
-    char pad00[0xC];
-    unsigned char effectCount, modelCount, pad0E, textureCount;
-} Head;
-
-typedef struct Pair {
-    char *name;
-    void *data;
-} Pair;
-
-typedef struct Pack {
-    Head *head;
-    const char *name;
-    Pair *effects;
-    void **textures;
-    void **models;
-    int f14;
-    unsigned b0 : 1, b1 : 1, b2 : 1, rest : 29;
-    short refCount;
-    unsigned char effectCount, textureCount, modelCount;
-} Pack;
 
 extern "C" {
 extern char D_08A1FA28[], D_08A1FA2C[], D_08A1FA34[], D_08A1FA3C[];
@@ -40,12 +11,12 @@ void *EffectModel_New(void *, void *, int, int);
 int EffectModel_AddMotion(void *, void *, int, int *);
 int EffectModel_AddTexAnim(void *, void *, int, int *, int);
 
-static inline Chunk *NextChunk(Chunk *node)
+static inline EffectPackChunk *NextChunk(EffectPackChunk *node)
 {
-    return (Chunk *)((char *)node + node->size);
+    return (EffectPackChunk *)((char *)node + node->size);
 }
 
-static inline char *Ext(Chunk *chunk)
+static inline char *Ext(EffectPackChunk *chunk)
 {
     int i;
     for (i = strlen(chunk->name); i >= 0; i--)
@@ -54,7 +25,7 @@ static inline char *Ext(Chunk *chunk)
     return &chunk->name[i];
 }
 
-static inline void AddData(void *model, Chunk *chunk, int tagged)
+static inline void AddData(void *model, EffectPackChunk *chunk, int tagged)
 {
     char *ext = Ext(chunk);
     if (strcasecmp(ext, D_08A1FA2C) == 0 || strcasecmp(ext, D_08A1FA34) == 0)
@@ -63,7 +34,7 @@ static inline void AddData(void *model, Chunk *chunk, int tagged)
         EffectModel_AddTexAnim(model, chunk->data, chunk->size - 0x20, 0, tagged);
 }
 
-static inline Chunk *AddAll(Pack *pack, void *model, Chunk *node, int tagged)
+static inline EffectPackChunk *AddAll(EffectPack *pack, void *model, EffectPackChunk *node, int tagged)
 {
     if (!node)
         return node;
@@ -78,46 +49,45 @@ static inline Chunk *AddAll(Pack *pack, void *model, Chunk *node, int tagged)
 int EffectPack_Load(EffectPack *effectPack, void *data, unsigned int b1, unsigned int b2, int tagged)
 {
     int index = 0;
-    Chunk *chunk = (Chunk *)((Head *)data);
+    EffectPackChunk *chunk = (EffectPackChunk *)data;
     int type;
-    if (((Pack *)effectPack) && (Head *)data) {
-        if (EffectPack_IsValid((int)((Pack *)effectPack), chunk)) {
-            ((Pack *)effectPack)->name = D_08A1FA28;
-            if (((Head *)chunk)->textureCount > 0) {
-                ((Pack *)effectPack)->textures = (void **)EffectHeap_New(((Head *)chunk)->textureCount * 4);
-                sceVfpuMemset((unsigned char *)(((Pack *)effectPack)->textures), 0, ((Head *)chunk)->textureCount * 4);
+    if (effectPack && data) {
+        if (EffectPack_IsValid((int)effectPack, (Chunk *)chunk)) {
+            effectPack->name = D_08A1FA28;
+            if (((EffectPackHeader *)chunk)->textureCount > 0) {
+                effectPack->textures = (EffectTexture **)EffectHeap_New(((EffectPackHeader *)chunk)->textureCount * 4);
+                sceVfpuMemset((unsigned char *)effectPack->textures, 0, ((EffectPackHeader *)chunk)->textureCount * 4);
             }
-            if (((Head *)chunk)->effectCount > 0) {
-                ((Pack *)effectPack)->effects = (Pair *)EffectHeap_New(((Head *)chunk)->effectCount * 8);
-                sceVfpuMemset((unsigned char *)(((Pack *)effectPack)->effects), 0, ((Head *)chunk)->effectCount * 4);
+            if (((EffectPackHeader *)chunk)->effectCount > 0) {
+                effectPack->effects = (EffectPackEntry *)EffectHeap_New(((EffectPackHeader *)chunk)->effectCount * 8);
+                sceVfpuMemset((unsigned char *)effectPack->effects, 0, ((EffectPackHeader *)chunk)->effectCount * 4);
             }
-            if (((Head *)chunk)->modelCount > 0) {
-                ((Pack *)effectPack)->models = (void **)EffectHeap_New(((Head *)chunk)->modelCount * 4);
-                sceVfpuMemset((unsigned char *)(((Pack *)effectPack)->models), 0, ((Head *)chunk)->modelCount * 4);
+            if (((EffectPackHeader *)chunk)->modelCount > 0) {
+                effectPack->models = (EffectModel **)EffectHeap_New(((EffectPackHeader *)chunk)->modelCount * 4);
+                sceVfpuMemset((unsigned char *)effectPack->models, 0, ((EffectPackHeader *)chunk)->modelCount * 4);
             }
-            chunk = (Chunk *)((char *)((Head *)data) + 0x10);
+            chunk = (EffectPackChunk *)((char *)data + 0x10);
             while (type = chunk->type) {
                 switch (type) {
                 case 1:
-                    ((Pack *)effectPack)->effects[((Pack *)effectPack)->effectCount].name = chunk->name;
-                    ((Pack *)effectPack)->effects[((Pack *)effectPack)->effectCount].data = chunk->data;
+                    effectPack->effects[effectPack->effectCount].name = chunk->name;
+                    effectPack->effects[effectPack->effectCount].data = chunk->data;
                     chunk = NextChunk(chunk);
-                    ((Pack *)effectPack)->effectCount++;
+                    effectPack->effectCount++;
                     break;
                 case 4:
-                    ((Pack *)effectPack)->textures[((Pack *)effectPack)->textureCount] =
-                        EffectTexture_New((int)(((Pack *)effectPack)->textures[((Pack *)effectPack)->textureCount]),
-                            index, (Texture *)chunk->data);
+                    effectPack->textures[effectPack->textureCount] = (EffectTexture *)EffectTexture_New(
+                        (int)effectPack->textures[effectPack->textureCount], index, (Texture *)chunk->data);
                     index++;
-                    ((Pack *)effectPack)->textureCount++;
+                    effectPack->textureCount++;
                     chunk = NextChunk(chunk);
                     break;
                 case 2: {
                     void *obj = 0;
                     obj = EffectModel_New(obj, chunk->data, chunk->size - 0x20, tagged);
-                    ((Pack *)effectPack)->models[((Pack *)effectPack)->modelCount] = obj;
+                    effectPack->models[effectPack->modelCount] = (EffectModel *)obj;
                     chunk = NextChunk(chunk);
-                    chunk = AddAll((Pack *)effectPack, obj, chunk, tagged);
+                    chunk = AddAll(effectPack, obj, chunk, tagged);
                     break;
                 }
                 case 3:
@@ -128,17 +98,16 @@ int EffectPack_Load(EffectPack *effectPack, void *data, unsigned int b1, unsigne
                     break;
                 }
             }
-            if (!((Pack *)effectPack)->effectCount && !((Pack *)effectPack)->textureCount &&
-                !((Pack *)effectPack)->modelCount) {
-                EffectPack_Release((EffectPack *)((Pack *)effectPack));
+            if (!effectPack->effectCount && !effectPack->textureCount && !effectPack->modelCount) {
+                EffectPack_Release(effectPack);
                 return 0;
             }
         }
-        ((Pack *)effectPack)->head = (Head *)data;
-        ((Pack *)effectPack)->f14 = 0;
-        ((Pack *)effectPack)->b0 = 0;
-        ((Pack *)effectPack)->b1 = b1;
-        ((Pack *)effectPack)->b2 = b2;
+        effectPack->id = (int)data;
+        effectPack->f14 = 0;
+        effectPack->flags &= ~1;
+        effectPack->flags = (effectPack->flags & ~2) | ((b1 & 1) << 1);
+        effectPack->flags = (effectPack->flags & ~4) | ((b2 & 1) << 2);
         return 1;
     }
     return 0;

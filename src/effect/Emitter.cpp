@@ -53,25 +53,24 @@ void Emitter_UpdateSpawn(Emitter *emitter)
 
 void Emitter_UpdateParticles(Emitter *emitter)
 {
-    int particle;
-    int list;
+    Particle *particle;
+    ParticleList *list = &emitter->particles;
 
-    list = ((int)emitter) + 0xe0;
-    particle = (int)ParticleList_First((ParticleList *)((unsigned short *)list));
+    particle = ParticleList_First(list);
     if (particle != 0) {
         do {
-            Particle_Update((void *)particle, emitter);
-            if ((*(char *)(particle + 0x23c) & 2) != 0) {
-                ParticleList_RemoveCurrent((ParticleListView *)((short *)list));
+            Particle_Update(particle, emitter);
+            if (particle->state & 2) {
+                ParticleList_RemoveCurrent((ParticleListView *)list);
             }
-            particle = (int)ParticleList_Next((ParticleList *)((unsigned short *)list));
+            particle = ParticleList_Next(list);
         } while (particle != 0);
     }
 }
 
 void Emitter_DrawByKind(Emitter *emitter, int pack)
 {
-    switch (*(int *)(((int)emitter) + 0xA8)) {
+    switch (emitter->kind) {
     case 4:
         Emitter_DrawKind4((int)emitter, pack);
         break;
@@ -110,35 +109,30 @@ void Emitter_BuildQuads(Emitter *emitter)
 
 void Emitter_Clear(Emitter *emitter)
 {
-    sceVfpuMemset((unsigned char *)emitter, 0, 0xFC);
-    (*(short *)((char *)emitter + 0xD8)) = -1;
-    (*(short *)((char *)emitter + 0xDA)) = -1;
-    (*(int *)((char *)emitter + 0xAC)) = 2;
-    (*(int *)((char *)emitter + 0xF4)) = 1;
-    (*(int *)((char *)emitter + 0xF8)) = 1;
-    ParticleList_Init((ParticleList *)(void *)((signed char *)emitter + 0xE0));
+    sceVfpuMemset((unsigned char *)emitter, 0, sizeof(Emitter));
+    emitter->id = -1;
+    emitter->parentEmitter = -1;
+    emitter->rotationOrder = 2;
+    emitter->textureWrap = 1;
+    emitter->textureWrap2 = 1;
+    ParticleList_Init(&emitter->particles);
 }
-
-#define NULL 0
 
 int Emitter_HasParticle(int emitter, short node)
 {
-    int list;
-    void *particle;
+    ParticleList *list;
+    Particle *particle;
 
     if (node >= 0) {
-        list = emitter + 0xE0;
-        particle = ParticleList_First((ParticleList *)list);
-        if (particle != NULL) {
-        loop_2:
-            if (node != (*(short *)((char *)particle + 0x23E))) {
-                particle = ParticleList_Next((ParticleList *)list);
-                if (particle == NULL) {
-                    return 0;
+        list = &((Emitter *)emitter)->particles;
+        particle = ParticleList_First(list);
+        if (particle != 0) {
+            do {
+                if (node == particle->node) {
+                    return 1;
                 }
-                goto loop_2;
-            }
-            return 1;
+                particle = ParticleList_Next(list);
+            } while (particle != 0);
         }
     }
     return 0;
@@ -236,15 +230,15 @@ void Emitter_Draw(Emitter *emitter, int pack)
 
 void Emitter_DrawScreenParticles(int emitter, int pack)
 {
-    int list;
-    int particle;
+    ParticleList *list;
+    Particle *particle;
 
-    list = emitter + 0xE0;
-    particle = (int)ParticleList_First((ParticleList *)list);
+    list = &((Emitter *)emitter)->particles;
+    particle = ParticleList_First(list);
     if (particle != 0) {
         do {
-            Particle_DrawScreen((void *)particle, (Emitter *)emitter, pack);
-            particle = (int)ParticleList_Next((ParticleList *)list);
+            Particle_DrawScreen(particle, (Emitter *)emitter, pack);
+            particle = ParticleList_Next(list);
         } while (particle != 0);
     }
 }
@@ -382,11 +376,6 @@ void Emitter_GetSpawnBase(Emitter *emitter, Vec3 *out, Vec3 *outOrigin, Particle
     }
 }
 
-typedef struct Joint {
-    char pad[0x134];
-    Vec3 rot;
-} Joint;
-
 void Emitter_GetSpawnOffset(Emitter *emitter, Mat4A *out, Particle *particle, Vec3 *size, Mat4A *rotation)
 {
     Effect *effect = (Effect *)EffectContext_GetEffect();
@@ -412,8 +401,8 @@ void Emitter_GetSpawnOffset(Emitter *emitter, Mat4A *out, Particle *particle, Ve
         attachKind = PositionKeys_GetAttachKind((char *)emitter->positionKeys);
         switch (attachKind) {
         case 6:
-            if ((Joint *)particle) {
-                sceVfpuMatrix4Rot(rotation, rotation, &((Joint *)particle)->rot);
+            if (particle) {
+                sceVfpuMatrix4Rot(rotation, rotation, &particle->rotation);
                 Mat4_TransformDir((float *)out, (const float *)out, (const float *)rotation);
             }
             break;

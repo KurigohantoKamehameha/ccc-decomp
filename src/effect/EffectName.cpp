@@ -1,17 +1,17 @@
 #include "game/effect_name_funcs.h"
 #include "game/libc_funcs.h"
 
-extern "C" {
-extern char D_08B6C988[];
-extern char D_08A1FA1C[];
-}
-
-struct Q16 {
-    int a[4];
+struct EffectNamePrefix {
+    int used;
+    const char *name;
+    int f8;
+    int fC;
 };
 
 extern "C" {
-extern struct Q16 D_08A1F9C4[1];
+extern char D_08B6C988[];
+extern char D_08A1FA1C[];
+extern EffectNamePrefix D_08A1F9C4[1];
 }
 
 void *EffectName_FindPrefix(int id)
@@ -22,18 +22,13 @@ void *EffectName_FindPrefix(int id)
     return 0;
 }
 
-typedef struct Ent {
-    int used;
-    const char *name;
-} Ent;
-
 char *EffectName_FromId(int id)
 {
     int type = (id >> 24) & 0xFF;
     int hi = (id >> 12) & 0xFFF;
     int lo = id & 0xFFF;
     if (type == 1 || type == 2 || type == 3 || type == 4) {
-        Ent *entry = (Ent *)EffectName_FindPrefix(id);
+        EffectNamePrefix *entry = (EffectNamePrefix *)EffectName_FindPrefix(id);
         if (entry && entry->used) {
             sprintf(D_08B6C988, D_08A1FA1C, entry->name, hi, lo);
             return D_08B6C988;

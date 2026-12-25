@@ -3,6 +3,7 @@
 #include "game/particle.h"
 #include "game/particle_list_funcs.h"
 #include "game/particle_pool_funcs.h"
+#include "game/particle_spawn.h"
 
 void ParticleList_Init(ParticleList *particleList)
 {
@@ -16,38 +17,26 @@ void ParticleList_Free(int particleList)
     ParticleList_FreeAll((void *)particleList);
 }
 
-struct Arg1 {
-    struct Emitter *emitter;
-};
-
-struct S1 {
-    char pad[6];
-    short first;
-    short next;
-    unsigned short count;
-};
-
 void ParticleList_Spawn(void *particleList, ParticleSpawn *particleSpawn)
 {
-    int nodeId = ParticlePool_New((int)((Arg1 *)particleSpawn));
+    int nodeId = ParticlePool_New((int)particleSpawn);
     if (nodeId < 0)
         return;
     ParticlePool_Get(nodeId);
-    if (((S1 *)particleList)->first >= 0) {
-        struct Particle *particle = (Particle *)ParticlePool_Get(((S1 *)particleList)->next);
+    if (((ParticleList *)particleList)->first >= 0) {
+        Particle *particle = (Particle *)ParticlePool_Get(((ParticleList *)particleList)->next);
         {
             short v = nodeId;
             particle->next = v;
         }
-
-        ((S1 *)particleList)->next = nodeId;
+        ((ParticleList *)particleList)->next = nodeId;
     } else {
-        ((S1 *)particleList)->first = nodeId;
-        ((S1 *)particleList)->next = nodeId;
+        ((ParticleList *)particleList)->first = nodeId;
+        ((ParticleList *)particleList)->next = nodeId;
     }
-    ((S1 *)particleList)->count++;
-    if (((Arg1 *)particleSpawn)->emitter) {
-        ((Arg1 *)particleSpawn)->emitter->flags2 |= 0x20;
+    ((ParticleList *)particleList)->count++;
+    if (particleSpawn->emitter) {
+        particleSpawn->emitter->flags2 |= 0x20;
     }
 }
 
@@ -56,19 +45,19 @@ void ParticleList_FreeAll(void *particleList)
     short next;
     int index;
     short cur;
-    next = *((short *)(((signed char *)particleList) + 6));
+    next = ((ParticleList *)particleList)->first;
     if (next >= 0) {
         cur = next;
         do {
             index = (int)cur;
-            next = *((short *)(((signed char *)ParticlePool_Get((int)next)) + 0x240));
+            next = ((Particle *)ParticlePool_Get((int)next))->next;
             ParticlePool_Free(index);
             cur = next;
         } while (next >= 0);
     }
-    *((short *)(((signed char *)particleList) + 6)) = -1;
-    *((short *)(((signed char *)particleList) + 8)) = -1;
-    *((short *)(((signed char *)particleList) + 0xA)) = 0;
+    ((ParticleList *)particleList)->first = -1;
+    ((ParticleList *)particleList)->next = -1;
+    ((ParticleList *)particleList)->count = 0;
 }
 
 Particle *ParticleList_First(ParticleList *particleList)
@@ -85,7 +74,7 @@ Particle *ParticleList_First(ParticleList *particleList)
 
 Particle *ParticleList_Next(ParticleList *particleList)
 {
-    struct Particle *particle;
+    Particle *particle;
     if (particleList->nextIndex < 0)
         return 0;
     particleList->current = particleList->previous;

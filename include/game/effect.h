@@ -3,6 +3,25 @@
 
 #include "game/vec.h"
 
+typedef struct EffectLight {
+    Vec3 position;
+    Vec3 color;
+    float radiusSquared;
+} EffectLight;
+
+typedef struct EffectLightList {
+    Vec3 position;
+    EffectLight lights[8];
+    unsigned char count;
+    char padED[0x3];
+} EffectLightList;
+
+typedef struct EffectTrackEntry {
+    unsigned short id;
+    unsigned short f2;
+    unsigned short hasLight;
+} EffectTrackEntry;
+
 typedef struct Effect {
     void *data;
     void *list;
@@ -15,7 +34,7 @@ typedef struct Effect {
     unsigned char trackCount;
     char padD3[0x1];
     int tag;
-    void *lights;
+    EffectLightList *lights;
     void *updateCallback;
     void *drawCallback;
     void *updateArg;

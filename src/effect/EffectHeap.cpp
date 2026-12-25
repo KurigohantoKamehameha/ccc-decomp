@@ -8,23 +8,17 @@ extern char *D_08AF08A8;
 extern int D_08A2A3B4;
 }
 
-typedef struct Arena {
-    void *self;
-    int size;
-    int magic;
-} Arena;
-
 void EffectHeap_Init(char *buffer, int size)
 {
-    Arena *arena;
+    EffectHeapBlock *arena;
     D_08AF08A8 = buffer;
     D_08A2A3B4 = size;
     memset(D_08AF08A8, 0, D_08A2A3B4);
-    arena = (Arena *)D_08AF08A8;
+    arena = (EffectHeapBlock *)D_08AF08A8;
     size = D_08A2A3B4;
-    g_EffectHeap = (EffectHeapBlock *)arena;
+    g_EffectHeap = arena;
     arena->size = size;
-    arena->self = arena;
+    arena->next = arena;
     arena->magic = 0xBCBCBCBC;
 }
 

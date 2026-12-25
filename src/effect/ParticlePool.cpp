@@ -88,10 +88,8 @@ void ParticlePool_Free(int index)
 
 int ParticlePool_Get(int index)
 {
-    int items;
-    if ((((short)index) >= 0) && (((short)index) < (*((int *)(((signed char *)(&g_ParticlePool)) + 4))))) {
-        items = *((int *)(((signed char *)(&g_ParticlePool)) + 0));
-        return items + (((short)index) * 0x250);
+    if ((short)index >= 0 && (short)index < g_ParticlePool.capacity) {
+        return (int)g_ParticlePool.items + ((short)index * sizeof(Particle));
     }
     return 0;
 }

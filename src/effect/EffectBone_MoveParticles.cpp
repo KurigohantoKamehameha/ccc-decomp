@@ -1,99 +1,58 @@
-#include "game/particle_list_funcs.h"
-#include "game/emitter_pool_funcs.h"
-#include "game/particle_pool_funcs.h"
+#include "game/effect.h"
 #include "game/effect_context_funcs.h"
-#include "game/emitter_funcs.h"
 #include "game/effect_model_funcs.h"
+#include "game/effect_track.h"
 #include "game/effect_track_pool_funcs.h"
+#include "game/emitter.h"
+#include "game/emitter_funcs.h"
+#include "game/emitter_pool_funcs.h"
+#include "game/particle.h"
+#include "game/particle_list_funcs.h"
+#include "game/particle_pool_funcs.h"
+#include "game/vec.h"
 #include "game/vfpu_funcs.h"
 
-typedef signed char signed_char;
-
-struct __attribute__((aligned(16))) Mi {
+struct __attribute__((aligned(16))) RawMat4 {
     int m[16];
 };
 
-struct __attribute__((aligned(16))) Mt {
-    float m[3][4];
-    float x, y, z, w;
-};
-
-struct Obj {
-    char pad0[0x92];
-    short trackIds[32];
-};
-
-struct Nd {
-    char pad0[0x8];
-    short emitterIds[33];
-    char pad4A[0x1];
-    unsigned char emitterCount;
-    char pad4C[0x14];
-};
-
-struct Lk {
-    int a;
-};
-
-struct Tg {
-    char pad0[0xE0];
-    Lk particles;
-};
-
-struct Yv {
-    char pad0[0x30];
-    float x;
-    float y;
-    float z;
-};
-
-struct Xn {
-    char pad0[0x40];
-    Mi matrix;
-    char pad80[0x124];
-    int *model;
-    char pad1A8[0x94];
-    signed_char state;
-    signed_char flags;
-    short node;
-};
-
 extern "C" {
-Mi EffectBone_GetTranslation(Obj *);
+RawMat4 EffectBone_GetTranslation(Effect *);
 
 int EffectBone_MoveParticles(void *effect)
 {
-    if ((Obj *)effect) {
-        Mi translation = EffectBone_GetTranslation((Obj *)effect);
+    if (effect) {
+        RawMat4 translation = EffectBone_GetTranslation((Effect *)effect);
         EffectContext_UpdateFrustum();
-        EffectContext_BeginUpdate((Effect *)((Obj *)effect));
+        EffectContext_BeginUpdate((Effect *)effect);
         for (int i = 0; i < 32; i++) {
-            Nd *track = (Nd *)EffectTrackPool_Get(((Obj *)effect)->trackIds[i]);
+            EffectTrack *track = (EffectTrack *)EffectTrackPool_Get(((Effect *)effect)->trackIds[i]);
             if (!track)
                 continue;
             for (int j = 0; j < track->emitterCount; j++) {
-                Tg *emitter = (Tg *)EmitterPool_Get(track->emitterIds[j]);
+                Emitter *emitter = (Emitter *)EmitterPool_Get(track->emitterIds[j]);
                 if (!emitter)
                     continue;
                 int movedCount = 0;
-                for (Xn *particle = (Xn *)ParticleList_First((ParticleList *)&emitter->particles); particle;
-                    particle = (Xn *)ParticleList_Next((ParticleList *)&emitter->particles)) {
+                for (Particle *particle = ParticleList_First(&emitter->particles); particle;
+                    particle = ParticleList_Next(&emitter->particles)) {
                     if (particle->state & 2)
                         continue;
                     if (particle->flags & 0x10) {
                         particle->flags |= 0x40;
-                        particle->matrix = translation;
+                        *(RawMat4 *)&particle->attachMatrix = translation;
                     }
                     if (particle->flags & 0x40) {
-                        Mt world;
-                        Vfpu_Mat4Copy((Mat44A *)&world, (const Mat44A *)&particle->matrix);
-                        Yv *matrix = (Yv *)ParticlePool_GetMatrix(particle->node);
+                        Mat44A world;
+                        Vfpu_Mat4Copy(&world, &particle->attachMatrix);
+                        ParticleNode *matrix = (ParticleNode *)ParticlePool_GetMatrix(particle->node);
                         if (matrix) {
-                            matrix->x += world.x;
-                            matrix->y += world.y;
-                            matrix->z += world.z;
+                            matrix->matrix.m[12] += world.m[3][0];
+                            matrix->matrix.m[13] += world.m[3][1];
+                            matrix->matrix.m[14] += world.m[3][2];
                             if (particle->model) {
-                                EffectModel_SetScale((EffectModel *)particle->model, matrix->x, matrix->y, matrix->z);
+                                EffectModel_SetScale((EffectModel *)particle->model, matrix->matrix.m[12],
+                                    matrix->matrix.m[13], matrix->matrix.m[14]);
                                 EffectModel_SetRotation((EffectModel *)particle->model, (Mat44A *)matrix);
                                 EffectModel_UpdateMatrix((EffectModel *)particle->model);
                             }
@@ -102,7 +61,7 @@ int EffectBone_MoveParticles(void *effect)
                     }
                 }
                 if (movedCount)
-                    Emitter_BuildQuads((Emitter *)emitter);
+                    Emitter_BuildQuads(emitter);
             }
         }
     }

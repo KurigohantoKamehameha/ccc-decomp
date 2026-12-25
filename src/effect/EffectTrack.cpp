@@ -29,30 +29,20 @@ void EffectTrack_FreeEmitter(EffectTrack *effectTrack, int idx)
     }
 }
 
-typedef struct X {
-    char pad[0xC8];
-    float endTime;
-    float time;
-    char pad2[4];
-    char b0 : 1, b1 : 1, b2 : 1;
-    char pad3[5];
-    short parentEmitter;
-} X;
-
 void EffectTrack_UpdateEmitters(EffectTrack *effectTrack, float dt)
 {
     int i;
     for (i = 0; i < 32; i++) {
-        X *emitter = (X *)EmitterPool_Get(effectTrack->emitterIds[i]);
+        Emitter *emitter = (Emitter *)EmitterPool_Get(effectTrack->emitterIds[i]);
         if (emitter == 0)
             continue;
         if ((effectTrack->flags & 4) && emitter->parentEmitter < 0) {
-            emitter->b1 = 0;
+            emitter->flags &= ~2;
             emitter->endTime = emitter->time;
-            emitter->b0 = 0;
+            emitter->flags &= ~1;
         }
-        Emitter_Update((Emitter *)emitter, dt);
-        if (emitter->b2)
+        Emitter_Update(emitter, dt);
+        if (emitter->flags & 4)
             EffectTrack_FreeEmitter(effectTrack, i);
     }
 }
@@ -65,25 +55,17 @@ void EffectTrack_Clear(EffectTrack *effectTrack)
     effectTrack->id = -1;
     effectTrack->liveCount = 0;
     effectTrack->emitterCount = 0;
-    sceVfpuMemset((unsigned char *)((char *)effectTrack + 8), -1, 0x40);
+    sceVfpuMemset((unsigned char *)effectTrack->emitterIds, -1, sizeof(effectTrack->emitterIds));
 }
-
-struct W {
-    int data;
-    unsigned short created : 1;
-    unsigned short f1 : 1;
-    unsigned short rest : 14;
-    unsigned short startFrame;
-};
 
 void EffectTrack_Setup(EffectTrack *effectTrack, int base, unsigned short *entry)
 {
-    ((W *)effectTrack)->startFrame = entry[0];
+    effectTrack->startFrame = entry[0];
     int data = 0;
     if (entry[1])
         data = base + entry[1];
-    ((W *)effectTrack)->data = data;
-    ((W *)effectTrack)->f1 = entry[2] & 1;
+    effectTrack->data = data;
+    effectTrack->flags = (effectTrack->flags & ~2) | ((entry[2] & 1) << 1);
 }
 
 struct EffectTrackView {

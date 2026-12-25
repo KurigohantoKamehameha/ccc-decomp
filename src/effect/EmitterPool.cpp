@@ -70,8 +70,8 @@ int EmitterPool_Get(int index)
     int result;
     result = 0;
     offset = ((short)index) * 0xFC;
-    if ((((short)index) >= 0) && (((short)index) < (*((int *)(((signed char *)(&g_EmitterPool)) + 4))))) {
-        result = (*((int *)(((signed char *)(&g_EmitterPool)) + 0))) + offset;
+    if ((short)index >= 0 && (short)index < g_EmitterPool.capacity) {
+        result = (int)g_EmitterPool.items + offset;
     }
     if (0) {
     }
@@ -80,12 +80,11 @@ int EmitterPool_Get(int index)
 
 int EmitterPool_GetParent(short index)
 {
-    int emitter;
+    Emitter *emitter;
 
-    emitter = EmitterPool_Get((int)index);
+    emitter = (Emitter *)EmitterPool_Get((int)index);
     if (emitter == 0) {
         return 0;
     }
-    emitter = EmitterPool_Get((int)*(short *)(emitter + 0xda));
-    return emitter;
+    return EmitterPool_Get(emitter->parentEmitter);
 }
