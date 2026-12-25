@@ -4,11 +4,12 @@
 #include "game/vec.h"
 #include "game/dlist.h"
 
+struct DesignMarker;
 struct FieldObj;
 
 typedef struct AreaShape {
     int flags;
-    void *shape;
+    struct DesignMarker *shape;
     struct FieldObj *fieldObj;
     void *owner;
     DListNode node;

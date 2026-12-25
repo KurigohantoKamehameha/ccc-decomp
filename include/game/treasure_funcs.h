@@ -2,12 +2,13 @@
 #define GAME_TREASURE_FUNCS_H
 
 typedef struct Script Script;
+typedef struct TreasureEntry TreasureEntry;
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 int Treasure_GetMessageKind(int a, int b, int c);
-int Treasure_GetTable(void);
+TreasureEntry *Treasure_GetTable(void);
 unsigned int Treasure_GiveItem(unsigned int param_1, unsigned int param_2, unsigned int param_3);
 void Treasure_Init(void);
 int Treasure_Load(int p0);

@@ -38,7 +38,7 @@ void FieldModel_Delete(FieldModel *fieldModel)
         func_08988788(fieldModel->motions, -1, 8, Motion_Dtor, Heap3_Delete, 0);
     if (fieldModel->models)
         __vec_delete(fieldModel->models, -1, 0x240, FieldModelInstance_Dtor, 1, 0);
-    PaletteAnim_Dtor((PaletteAnim *)&fieldModel->paletteAnim, 2);
+    PaletteAnim_Dtor(&fieldModel->paletteAnim, 2);
     MaterialAnim_Dtor(&fieldModel->materialAnim, 2);
     Motion_Dtor(&fieldModel->motion, 2);
     ColorAnim_Dtor((ColorAnim *)&fieldModel->colorAnim, 2);
@@ -46,26 +46,15 @@ void FieldModel_Delete(FieldModel *fieldModel)
     Mem_Free(fieldModel);
 }
 
-int FieldModel_AcquireInstance(int *param_1)
+Model *FieldModel_AcquireInstance(FieldModel *fieldModel)
 {
-    int iVar1;
-    int iVar2;
-    int iVar3;
-
-    iVar1 = 0;
-    if (iVar1 < param_1[0x125]) {
-        iVar2 = *param_1;
-        iVar3 = 0;
-        do {
-            iVar1 = iVar1 + 1;
-            if (*(char *)(iVar2 + 0x230) == '\0') {
-                *(unsigned char *)(iVar2 + 0x230) = 1;
-                Model_ResetPlayback((void *)(*param_1 + iVar3));
-                return *param_1 + iVar3;
-            }
-            iVar3 = iVar3 + 0x240;
-            iVar2 = iVar2 + 0x240;
-        } while (iVar1 < param_1[0x125]);
+    int i;
+    for (i = 0; i < fieldModel->modelCount; i++) {
+        if (!fieldModel->models[i].used) {
+            fieldModel->models[i].used = 1;
+            Model_ResetPlayback((Model *)&fieldModel->models[i]);
+            return (Model *)&fieldModel->models[i];
+        }
     }
     return 0;
 }
@@ -92,27 +81,15 @@ void *FieldModel_NewInstance(int **arg0)
     return p;
 }
 
-struct E {
-    char p[0x230];
-    unsigned char used;
-    char q[0x240 - 0x231];
-};
-
-struct O {
-    struct E *models;
-    char p[0x494 - 4];
-    int modelCount;
-};
-
-void FieldModel_ReleaseInstance(void *o, void *p)
+void FieldModel_ReleaseInstance(FieldModel *fieldModel, Model *instance)
 {
     int i;
-    for (i = 0; i < ((O *)o)->modelCount; i++) {
-        if (&((O *)o)->models[i] != (E *)p)
+    for (i = 0; i < fieldModel->modelCount; i++) {
+        if (&fieldModel->models[i].model != instance)
             continue;
-        ((O *)o)->models[i].used = 0;
-        Model_FreeBoneTweens((Model *)(&((O *)o)->models[i]));
-        Model_FreeMaterialTweens((Model *)(&((O *)o)->models[i]));
+        fieldModel->models[i].used = 0;
+        Model_FreeBoneTweens(&fieldModel->models[i].model);
+        Model_FreeMaterialTweens(&fieldModel->models[i].model);
         break;
     }
 }

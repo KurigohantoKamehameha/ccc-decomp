@@ -196,7 +196,7 @@ int Minimap_Load(MinimapMarks *minimapMarks)
                 minimapMarks->marks[k].kind = 2;
                 minimapMarks->marks[k].id = o->id;
                 ok = 1;
-            } else if (FieldObj_IsTreasure((int)o)) {
+            } else if (FieldObj_IsTreasure(o)) {
                 if (tb) {
                     DesignMarker *s = DesignData_FindMarker((DesignData *)BgField_GetDesign(), o->markerId);
                     if (!s)
@@ -206,7 +206,7 @@ int Minimap_Load(MinimapMarks *minimapMarks)
                     minimapMarks->marks[k].id = tb[id].b;
                     ok = 1;
                 }
-            } else if (FieldObj_IsRareTreasure((int)o)) {
+            } else if (FieldObj_IsRareTreasure(o)) {
                 if (tb) {
                     DesignMarker *s = DesignData_FindMarker((DesignData *)BgField_GetDesign(), o->markerId);
                     if (!s)
@@ -216,27 +216,27 @@ int Minimap_Load(MinimapMarks *minimapMarks)
                     minimapMarks->marks[k].id = tb[id].b;
                     ok = 1;
                 }
-            } else if (FieldObj_IsStairs((int)o)) {
+            } else if (FieldObj_IsStairs(o)) {
                 minimapMarks->marks[k].kind = 3;
                 ok = 1;
-            } else if (FieldObj_IsCheckpoint((int)o)) {
+            } else if (FieldObj_IsCheckpoint(o)) {
                 minimapMarks->marks[k].kind = 4;
                 ok = 1;
-            } else if (FieldObj_IsDoor((int)o)) {
+            } else if (FieldObj_IsDoor(o)) {
                 minimapMarks->marks[k].kind = 5;
                 minimapMarks->marks[k].angle = -o->rotation.y;
                 ok = 1;
-            } else if (FieldObj_IsRecovery((int)o)) {
+            } else if (FieldObj_IsRecovery(o)) {
                 minimapMarks->marks[k].kind = 6;
                 ok = 1;
-            } else if (FieldObj_IsSwitch((int)o)) {
+            } else if (FieldObj_IsSwitch(o)) {
                 minimapMarks->marks[k].kind = 7;
                 ok = 1;
             } else if (FieldObj_IsEnemyFlagObj(o)) {
                 minimapMarks->marks[k].kind = 8;
                 ok = 1;
-                en = FieldObj_IsEnemyFlag((int)o);
-            } else if (FieldObj_IsWall((int)o)) {
+                en = FieldObj_IsEnemyFlag(o);
+            } else if (FieldObj_IsWall(o)) {
                 minimapMarks->marks[k].kind = 9;
                 ok = 1;
             }

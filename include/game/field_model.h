@@ -1,10 +1,18 @@
 #ifndef GAME_FIELD_MODEL_H
 #define GAME_FIELD_MODEL_H
 
+#include "game/model.h"
+#include "game/palette_anim.h"
 #include "game/vec.h"
 
+typedef struct FieldModelInstance {
+    Model model;
+    char used;
+    char pad231[0xF];
+} FieldModelInstance;
+
 typedef struct FieldModel {
-    void *models;
+    FieldModelInstance *models;
     char name[32];
     char uvAnim[0x20];
     char pad44[0x4];
@@ -15,8 +23,7 @@ typedef struct FieldModel {
     char materialAnim[0xC];
     void *motions;
     char pad68[0x8];
-    char paletteAnim[0x41C];
-    char pad48C[0x4];
+    PaletteAnim paletteAnim;
     int category;
     int modelCount;
     int flags;

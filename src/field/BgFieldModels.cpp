@@ -705,9 +705,9 @@ void BgField_DrawFrontModels(BgField *bgField)
             it = next;
             continue;
         }
-        PaletteAnim_Apply((PaletteAnim *)((*it)->paletteAnim));
+        PaletteAnim_Apply(&(*it)->paletteAnim);
         Model_DrawLists(&(*it)->model);
-        PaletteAnim_Restore((PaletteAnim *)((*it)->paletteAnim));
+        PaletteAnim_Restore(&(*it)->paletteAnim);
         it = next;
     }
 }
@@ -744,7 +744,7 @@ void BgField_UpdateDungeonModels(BgField *bgField)
         for (j = 0; j < n; j++) {
             FieldModel *z = list[j];
             if (z && ((unsigned int *)z->models) && (*((unsigned int *)z->models) & 0x1000))
-                PaletteAnim_Update((PaletteAnim *)z->paletteAnim);
+                PaletteAnim_Update(&z->paletteAnim);
         }
     }
     for (i = 0; i < 5; i++) {
@@ -802,7 +802,7 @@ void BgField_UpdateModels(BgField *bgField)
         temp_a1 = (int *)((*(int *)((char *)bgField + 8)) + var_s1);
         temp_a0 = *temp_a1;
         if ((temp_a0 & 1) && !(temp_a0 & 0x20)) {
-            PaletteAnim_Update((PaletteAnim *)((int *)((signed char *)temp_a1 + 0x280)));
+            PaletteAnim_Update(&((BgFieldModel *)temp_a1)->paletteAnim);
             Model_Update((Model *)(void *)((*(int *)((char *)bgField + 8)) + var_s1 + 0x10));
         }
         var_s2 += 1;
@@ -823,9 +823,9 @@ void BgField_DrawModels(BgField *bgField)
             it = next;
             continue;
         }
-        PaletteAnim_Apply((PaletteAnim *)((*it)->paletteAnim));
+        PaletteAnim_Apply(&(*it)->paletteAnim);
         Model_Draw(&(*it)->model);
-        PaletteAnim_Restore((PaletteAnim *)((*it)->paletteAnim));
+        PaletteAnim_Restore(&(*it)->paletteAnim);
         it = next;
     }
 }

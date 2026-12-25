@@ -15,6 +15,7 @@
 #include "game/dungeon_menu_funcs.h"
 #include "game/dungeon_select_funcs.h"
 #include "game/equip_funcs.h"
+#include "game/event_ui_funcs.h"
 #include "game/game_flow_funcs.h"
 #include "game/game_over_funcs.h"
 #include "game/game_ui_funcs.h"
@@ -56,13 +57,6 @@ typedef struct Row {
 } Row;
 
 int Bpt_IsShown();
-int EventUI_Open();
-int EventUI_Close();
-int EventUI_IsFinished();
-int EventUI_IsReady();
-void *EventUI_Get(void);
-void EventUI_SetMotion(void *o, int a, unsigned char b);
-int EventUI_IsMotionDone();
 int MyRoom_Open();
 int MyRoom_Close();
 int MyRoom_IsClosed();
@@ -828,7 +822,7 @@ int *ScriptOp_Game(Script *script)
         int y = script->pc[2];
         void *o = EventUI_Get();
         if (o)
-            EventUI_SetMotion(o, x, y != 0);
+            EventUI_SetMotion(o, x, (unsigned char)(y != 0));
     }
         script->pc += 3;
         break;

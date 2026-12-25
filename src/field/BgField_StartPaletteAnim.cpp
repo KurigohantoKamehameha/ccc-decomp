@@ -12,8 +12,8 @@ void BgField_StartPaletteAnim(BgField *bgField, int i, int id, int r, int g, int
     int k = Model_FindTexture(((char *)&((BgFieldModel *)bgField->models)[i].model), id);
     if (k == 0)
         return;
-    PaletteAnim_SetParams(((BgFieldModel *)bgField->models)[i].paletteAnim, t, r, g, b, a);
-    PaletteAnim_SetTexture(((BgFieldModel *)bgField->models)[i].paletteAnim, k);
+    PaletteAnim_SetParams(&((BgFieldModel *)bgField->models)[i].paletteAnim, t, r, g, b, a);
+    PaletteAnim_SetTexture(&((BgFieldModel *)bgField->models)[i].paletteAnim, k);
     Model_SetFlags((Model *)((char *)&((BgFieldModel *)bgField->models)[i].model), 0x1000);
 }
 }

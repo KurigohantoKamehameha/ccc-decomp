@@ -1,3 +1,5 @@
+#include "game/actor.h"
+#include "game/field_obj.h"
 #include "game/camera_globals.h"
 #include "game/chara_id_funcs.h"
 #include "game/effect.h"
@@ -134,97 +136,71 @@ void FieldTrap_ClearZoneOn(void)
     }
 }
 
-typedef struct O {
-    char p[0x1B8];
-    void *owner;
-} O;
-
-typedef struct Actor {
-    char p[0x14];
-    int chara;
-    char p18[0x3C - 0x18];
-    unsigned int flags;
-    char q[0xA20 - 0x40];
-    Vec3W pos;
-} Actor;
-
 void FieldTrap_SpawnStan(Actor *actor)
 {
-    O *o;
-    o = 0;
-    if (!(actor->flags & 0x8000)) {
-        Vec3W pos = actor->pos;
-        Vec4 scale;
-        Vec4 rot;
-        int a, b;
+    FieldObj *fieldObj;
+    fieldObj = 0;
+    if (!(actor->options & 0x8000)) {
+        Vec3WA position = actor->position;
+        Vec3WA scale;
+        Vec3WA rotation;
+        int slot, kind;
         scale.x = 1.0f;
         scale.y = 1.0f;
         scale.z = 1.0f;
-        rot.x = 0.0f;
-        rot.y = 0.0f;
-        rot.z = 0.0f;
-        if (CharaId_GetBase(actor->chara) == 0x61) {
-            if (FieldObj_FindScriptEntry(-1, D_08A211A4, &a, &b))
-                o = (O *)FieldObj_New((Obj8E0 *)g_FieldObjLists[1], a, b, &pos, (Vec3W *)&scale, (Vec3W *)&rot, 0, 0);
+        rotation.x = 0.0f;
+        rotation.y = 0.0f;
+        rotation.z = 0.0f;
+        if (CharaId_GetBase(actor->id) == 0x61) {
+            if (FieldObj_FindScriptEntry(-1, D_08A211A4, &slot, &kind))
+                fieldObj = FieldObj_New(g_FieldObjLists[1], slot, kind, &position, &scale, &rotation, 0, 0);
         } else {
-            if (FieldObj_FindScriptEntry(-1, D_08A211AC, &a, &b))
-                o = (O *)FieldObj_New((Obj8E0 *)g_FieldObjLists[1], a, b, &pos, (Vec3W *)&scale, (Vec3W *)&rot, 0, 0);
+            if (FieldObj_FindScriptEntry(-1, D_08A211AC, &slot, &kind))
+                fieldObj = FieldObj_New(g_FieldObjLists[1], slot, kind, &position, &scale, &rotation, 0, 0);
         }
-        if (o)
-            o->owner = actor;
+        if (fieldObj)
+            fieldObj->actor = actor;
     }
 }
 
-typedef struct X {
-    char p[0xA20];
-    Vec3W pos;
-} X;
-
 void FieldTrap_SpawnPoison(Actor *actor)
 {
-    Vec3W pos = ((X *)actor)->pos;
-    Vec4 scale;
-    Vec4 rot;
-    int a, b;
-    O *o;
-    o = 0;
+    Vec3WA position = actor->position;
+    Vec3WA scale;
+    Vec3WA rotation;
+    int slot, kind;
+    FieldObj *fieldObj;
+    fieldObj = 0;
     scale.x = 1.0f;
     scale.y = 1.0f;
     scale.z = 1.0f;
-    rot.x = 0.0f;
-    rot.y = 0.0f;
-    rot.z = 0.0f;
-    if (FieldObj_FindScriptEntry(-1, D_08A211B4, &a, &b))
-        o = (O *)FieldObj_New((Obj8E0 *)g_FieldObjLists[1], a, b, &pos, (Vec3W *)&scale, (Vec3W *)&rot, 0, 0);
-    if (o)
-        o->owner = (X *)actor;
+    rotation.x = 0.0f;
+    rotation.y = 0.0f;
+    rotation.z = 0.0f;
+    if (FieldObj_FindScriptEntry(-1, D_08A211B4, &slot, &kind))
+        fieldObj = FieldObj_New(g_FieldObjLists[1], slot, kind, &position, &scale, &rotation, 0, 0);
+    if (fieldObj)
+        fieldObj->actor = actor;
 }
-
-typedef struct SpawnStanTrapX {
-    char p[0x3C];
-    unsigned int flags;
-    char q[0xA20 - 0x40];
-    Vec3W pos;
-} SpawnStanTrapX;
 
 void FieldTrap_SpawnStanTrap(Actor *actor)
 {
-    O *o;
-    o = 0;
-    if (!(((SpawnStanTrapX *)actor)->flags & 0x8000)) {
-        Vec3W pos = ((SpawnStanTrapX *)actor)->pos;
-        Vec4 scale;
-        Vec4 rot;
-        int a, b;
+    FieldObj *fieldObj;
+    fieldObj = 0;
+    if (!(actor->options & 0x8000)) {
+        Vec3WA position = actor->position;
+        Vec3WA scale;
+        Vec3WA rotation;
+        int slot, kind;
         scale.x = 1.0f;
         scale.y = 1.0f;
         scale.z = 1.0f;
-        rot.x = 0.0f;
-        rot.y = 0.0f;
-        rot.z = 0.0f;
-        if (FieldObj_FindScriptEntry(-1, D_08A211BC, &a, &b))
-            o = (O *)FieldObj_New((Obj8E0 *)g_FieldObjLists[1], a, b, &pos, (Vec3W *)&scale, (Vec3W *)&rot, 0, 0);
-        if (o)
-            o->owner = (SpawnStanTrapX *)actor;
+        rotation.x = 0.0f;
+        rotation.y = 0.0f;
+        rotation.z = 0.0f;
+        if (FieldObj_FindScriptEntry(-1, D_08A211BC, &slot, &kind))
+            fieldObj = FieldObj_New(g_FieldObjLists[1], slot, kind, &position, &scale, &rotation, 0, 0);
+        if (fieldObj)
+            fieldObj->actor = actor;
     }
 }

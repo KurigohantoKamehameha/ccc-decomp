@@ -3,6 +3,7 @@
 #include "game/area_shape_funcs.h"
 #include "game/area_shape_globals.h"
 #include "game/d_list_funcs.h"
+#include "game/design_parts.h"
 #include "game/dlist.h"
 #include "game/field_obj.h"
 #include "game/field_obj_funcs.h"
@@ -21,7 +22,7 @@ AreaShape *AreaShape_New(void *shape)
     DList_Init(&r->node);
     r->node.data = r;
     r->flags = 0;
-    r->shape = shape;
+    r->shape = (DesignMarker *)shape;
     r->fieldObj = 0;
     r->owner = 0;
     return r;
@@ -66,7 +67,7 @@ void *AreaShape_FindById(int arg0)
     if (var_a1 != &g_AreaShapeList) {
     loop_1:
         temp_v0 = (*(void **)((char *)var_a1 + 0));
-        if ((short)((*(int *)((char *)((*(void **)((char *)temp_v0 + 4))) + 0x28)) & 0xFFFF) != arg0) {
+        if ((short)((((AreaShape *)temp_v0)->shape->id) & 0xFFFF) != arg0) {
             var_a1 = (*(void **)((char *)var_a1 + 4));
             if (var_a1 == &g_AreaShapeList) {
                 return NULL;
@@ -145,11 +146,6 @@ void AreaShape_DeleteByFieldObj(int arg0)
     AreaShape_Delete((AreaShape *)r0);
 }
 
-typedef struct Sub2 {
-    char pad[0x28];
-    int id;
-} Sub2;
-
 AreaShape *AreaShape_FindByGroup(int id)
 {
     int i;
@@ -162,7 +158,7 @@ AreaShape *AreaShape_FindByGroup(int id)
             n = n->next;
             if (o->flags & 0x1000) {
                 s = AreaShape_FindByFieldObj(o);
-                if (s && (((Sub2 *)s->shape)->id >> 16) == id)
+                if (s && (s->shape->id >> 16) == id)
                     return s;
             }
         }

@@ -1,24 +1,32 @@
 #ifndef GAME_FIELD_OBJ_H
 #define GAME_FIELD_OBJ_H
 
+#include "game/dlist.h"
+#include "game/script_state.h"
 #include "game/vec.h"
+
+struct Actor;
+struct Collision;
+struct Model;
 
 typedef struct FieldObj {
     int f0;
     int speed;
     int f8;
     float fC;
-    char pad10[0x34];
-    void *scriptBase;
-    char pad48[0x4];
-    void * vars;
+    int *drawCode;
+    int *frameCode;
+    char pad18[0x2C];
+    char *scriptBase;
+    int varCount;
+    struct Model **vars;
     char pad50[0x4];
     int state;
     char pad58[0x20];
     int subScriptCount;
-    void *subScripts;
+    struct Script *subScripts;
     char pad80[0x54];
-    void *owner;
+    struct FieldObj *owner;
     char padD8[0x4];
     void * follow;
     int kind;
@@ -29,16 +37,16 @@ typedef struct FieldObj {
     int markerId;
     int serial;
     int hitKind;
-    char pad100[0xC];
+    int hitParams[3];
     int effectKind;
     int effectAmount;
-    char pad114[0x8];
+    int effectOptions[2];
     int effectParam;
     char name[32];
     char name2[32];
     int attachActorId;
     int attachBone;
-    void *model;
+    struct Model *model;
     char pad16C[0x4];
     Vec3WA position;
     Vec3WA scale;
@@ -49,14 +57,14 @@ typedef struct FieldObj {
     float alpha;
     float alphaFrom;
     float alphaTo;
-    int actor;
+    struct Actor *actor;
     char pad1BC[0x4];
     Vec3WA moveTarget;
     int fadeFrame;
     int fadeFrames;
     unsigned int savedDrawFlags;
-    int collisionData;
-    void *collision;
+    void *collisionData;
+    struct Collision *collision;
     int colorFrom;
     int colorTo;
     int colorTime;
@@ -68,8 +76,7 @@ typedef struct FieldObj {
     char pad208[0x8];
     Vec3WA moveFrom;
     Vec3WA moveTo;
-    void *listNext;
-    char pad234[0x1EC];
+    DListNode node;
 } FieldObj;
 
 #endif

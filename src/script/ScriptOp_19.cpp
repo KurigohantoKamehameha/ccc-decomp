@@ -2,6 +2,7 @@
 #include "game/actor.h"
 #include "game/bg_field_funcs.h"
 #include "game/camera_funcs.h"
+#include "game/collision_group_funcs.h"
 #include "game/script_context.h"
 #include "game/vec.h"
 #include "game/script.h"
@@ -81,8 +82,6 @@ struct AMgr {
     DListNode list;
 };
 
-extern "C" int CollisionGroup_SphereCast(void *, Vec3WA *, float, int, int, Vec3WA *, Vec3WA *, int);
-extern "C" int CollisionGroup_RayCast(void *, Vec3WA *, Vec3WA *, int, Vec3WA *, Vec3WA *, int);
 extern "C" int NavGrid_GetDistance(void *, Vec3WA *, Vec3WA *);
 extern "C" int NavGrid_GetDirection(void *, Vec3WA *, Vec3WA *);
 extern "C" void NavGrid_GetCellCenter(void *, Vec3WA *, Vec3WA *);
@@ -530,13 +529,13 @@ int *ScriptOp_19(Script *script)
             p = t3;
             pl->tgt = p;
             reach = 0.1f + pl->settings->width;
-            if (CollisionGroup_SphereCast(w, &ad, reach, 2, 1, &hit, &nrm, 0)) {
+            if (CollisionGroup_SphereCast((CollisionGroup *)w, &ad, reach, 2, 1, (Vec4A *)(&hit), &nrm, 0)) {
                 pl->tgt.x = hit.x + nrm.x * reach;
                 pl->tgt.z = hit.z + nrm.z * reach;
-            } else if (CollisionGroup_RayCast(w, &ad, &p, 2, &hit, &nrm, 0)) {
+            } else if (CollisionGroup_RayCast((CollisionGroup *)w, &ad, &p, 2, (Vec4A *)(&hit), &nrm, 0)) {
                 pl->tgt.x = ad.x = hit.x + nrm.x * reach;
                 ad.z = pl->tgt.z = hit.z + nrm.z * reach;
-            } else if (CollisionGroup_SphereCast(w, &p, reach, 2, 1, &hit, &nrm, 0)) {
+            } else if (CollisionGroup_SphereCast((CollisionGroup *)w, &p, reach, 2, 1, (Vec4A *)(&hit), &nrm, 0)) {
                 pl->tgt.x = hit.x + nrm.x * reach;
                 pl->tgt.z = hit.z + nrm.z * reach;
             }
@@ -787,13 +786,13 @@ int *ScriptOp_19(Script *script)
             p = t3;
             pl->tgt = p;
             reach = 0.1f + pl->settings->width;
-            if (CollisionGroup_SphereCast(w, &b, reach, 2, 1, &hit, &nrm, 0)) {
+            if (CollisionGroup_SphereCast((CollisionGroup *)w, &b, reach, 2, 1, (Vec4A *)(&hit), &nrm, 0)) {
                 pl->tgt.x = hit.x + nrm.x * reach;
                 pl->tgt.z = hit.z + nrm.z * reach;
-            } else if (CollisionGroup_RayCast(w, &b, &p, 2, &hit, &nrm, 0)) {
+            } else if (CollisionGroup_RayCast((CollisionGroup *)w, &b, &p, 2, (Vec4A *)(&hit), &nrm, 0)) {
                 b.x = pl->tgt.x = hit.x + nrm.x * reach;
                 b.z = pl->tgt.z = hit.z + nrm.z * reach;
-            } else if (CollisionGroup_SphereCast(w, &p, reach, 2, 1, &hit, &nrm, 0)) {
+            } else if (CollisionGroup_SphereCast((CollisionGroup *)w, &p, reach, 2, 1, (Vec4A *)(&hit), &nrm, 0)) {
                 pl->tgt.x = hit.x + nrm.x * reach;
                 pl->tgt.z = hit.z + nrm.z * reach;
             }
@@ -842,7 +841,7 @@ int *ScriptOp_19(Script *script)
                 b0 = t;
                 a0.y = 0.6f + a0.y;
                 b0.y += 0.6f;
-                if (!CollisionGroup_RayCast(w, &a0, &b0, 2, 0, 0, 0)) {
+                if (!CollisionGroup_RayCast((CollisionGroup *)w, &a0, &b0, 2, 0, 0, 0)) {
                     okFlag = 1;
                 }
             }

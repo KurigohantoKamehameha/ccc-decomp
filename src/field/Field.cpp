@@ -1099,8 +1099,8 @@ void Field_PlayEncounterEffect(Actor *actor, Actor *actor2)
     Vec3W m;
     Vec3Copy h, d;
     Vec3W pos;
-    Vec4 scale;
-    Vec4 rot;
+    Vec3WA scale;
+    Vec3WA rot;
     int i, j;
     Sub(d, ((X *)actor2)->pos, ((X *)actor)->pos);
     Scale(h, d, 0.5f);
@@ -1113,7 +1113,7 @@ void Field_PlayEncounterEffect(Actor *actor, Actor *actor2)
     rot.y = 0.0f;
     rot.z = 0.0f;
     if (FieldObj_FindScriptEntry(-1, D_08A21198, &i, &j))
-        FieldObj_New((Obj8E0 *)g_FieldObjLists[2], i, j, &pos, (Vec3W *)&scale, (Vec3W *)&rot, 0, 0);
+        FieldObj_New(g_FieldObjLists[2], i, j, (Vec3WA *)&pos, &scale, &rot, 0, 0);
     GameCamera_StartShakeEx(g_Camera, 4, 0x5A, 0.0f, 1.25f, 0.875f, 0.875f, 100.0f, 100.0f);
     Field_PlayEncounterEffectStub((X *)actor2, 0);
 }

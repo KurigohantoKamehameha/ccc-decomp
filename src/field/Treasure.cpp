@@ -1,5 +1,6 @@
 #include "game/actor_funcs.h"
 #include "game/area_shape.h"
+#include "game/design_parts.h"
 #include "game/area_shape_funcs.h"
 #include "game/equip_funcs.h"
 #include "game/field_obj.h"
@@ -49,9 +50,9 @@ int Treasure_Load(int p0)
     return r0;
 }
 
-int Treasure_GetTable(void)
+TreasureEntry *Treasure_GetTable(void)
 {
-    return (int)g_TreasureTable;
+    return g_TreasureTable;
 }
 
 int Treasure_GetMessageKind(int a, int b, int c)
@@ -128,11 +129,6 @@ struct TreasureEntry {
     int amount;
 };
 
-struct ObjSub4 {
-    char pad0[0x28];
-    int id;
-};
-
 inline void PlaySe(int id, bool flag = false)
 {
     Sound_PlaySeIndex((Sound *)g_Sound, id, flag, 0, 0x7F, 0x40);
@@ -145,7 +141,7 @@ int Treasure_Open(int unused, int a1)
     AreaShape *obj = (AreaShape *)AreaShape_FindById(a1);
     if (!tbl)
         return 0;
-    int idx = ((ObjSub4 *)obj->shape)->id >> 16;
+    int idx = obj->shape->id >> 16;
     if (idx == -1)
         return 0;
     TreasureEntry *e = &tbl[idx];
@@ -163,7 +159,7 @@ int Treasure_Open(int unused, int a1)
             res = Treasure_GetMessageKind(e->itemKind, e->itemId, 0);
     }
     FieldObj *fo = obj->fieldObj;
-    if (FieldObj_IsRareTreasure((int)fo)) {
+    if (FieldObj_IsRareTreasure(fo)) {
         Flag_SetRareTreasure(e->flagId);
         Var_AddClamp(VAR_RARE_TREASURES, 1, 0, 9999999);
     } else {
@@ -187,9 +183,9 @@ int Treasure_Open(int unused, int a1)
         } else {
             val = e->amount;
         }
-        if (FieldObj_IsRareTreasure((int)fo) && eq)
+        if (FieldObj_IsRareTreasure(fo) && eq)
             act->aiEvents |= 0x200000;
-        else if (FieldObj_IsRareTreasure((int)fo))
+        else if (FieldObj_IsRareTreasure(fo))
             act->aiEvents |= 0x1000;
         else if (val < 100)
             act->aiEvents |= 0x100000;
