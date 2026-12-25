@@ -19,12 +19,12 @@ void GameFlagGuard_Dtor(void *guard, int flag)
 void GameFlagGuard_Set(GameFlagGuard *guard)
 {
     guard->wasSet = ((g_GameState.flags & GAME_SCREEN_OPEN) != 0);
-    g_GameState.flags = (g_GameState.flags | 0x100000);
+    g_GameState.flags = (g_GameState.flags | GAME_SCREEN_OPEN);
 }
 
 void GameFlagGuard_Restore(unsigned char *wasSet)
 {
     if (*wasSet == 0) {
-        g_GameState.flags = (int)(g_GameState.flags & 0xFFEFFFFF);
+        g_GameState.flags = (int)(g_GameState.flags & ~GAME_SCREEN_OPEN);
     }
 }

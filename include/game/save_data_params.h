@@ -3,7 +3,13 @@
 
 typedef struct SaveDataParams {
     int size;
-    char pad4[0x2C];
+    int language;
+    int buttonSwap;
+    int graphicsThread;
+    int accessThread;
+    int fontThread;
+    int soundThread;
+    char pad1C[0x14];
     int mode;
     int pad34;
     int overwriteMode;

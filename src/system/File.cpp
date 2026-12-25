@@ -61,11 +61,6 @@ void *File_LoadDirect(const char *path, int flags, int *outSize, int heap, void 
     return buffer;
 }
 
-typedef struct Entry {
-    char pad00[0x6C];
-    void (*freeFn)(void *);
-} Entry;
-
 void *File_Load(const char *name, int flags, int *outSize, int heap, void *(*create)(int, int), void (*release)(void *))
 {
     int size;
@@ -75,11 +70,11 @@ void *File_Load(const char *name, int flags, int *outSize, int heap, void *(*cre
         data = File_LoadDirect(name, flags, &size, h, (void *(*)(unsigned int, int))create, release);
         sceKernelDcacheWritebackRange(data, size);
         if (strstr(name, ".pak")) {
-            Entry *entry = (Entry *)ObjFile_CreatePackEntry(name, data, flags, size, h, create, release);
+            ObjFileEntry *entry = ObjFile_CreatePackEntry(name, data, flags, size, h, create, release);
             if (entry)
                 entry->freeFn = release;
         } else {
-            Entry *entry = (Entry *)ObjFile_CreateEntry(name, (int)data, flags, size, h);
+            ObjFileEntry *entry = ObjFile_CreateEntry(name, (int)data, flags, size, h);
             if (entry)
                 entry->freeFn = release;
         }

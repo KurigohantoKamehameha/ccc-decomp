@@ -5,6 +5,7 @@
 #include "game/save.h"
 #include "game/save_data_funcs.h"
 #include "game/save_data_globals.h"
+#include "game/save_data_params.h"
 #include "game/story_vars.h"
 #include "game/var_funcs.h"
 #include "game/vfpu_funcs.h"
@@ -58,21 +59,9 @@ unsigned char SaveData_GetNameShift(void)
     return g_NameShift;
 }
 
-struct S1;
-
-struct S1 {
-    char pad0[0x4];
-    int language;
-    int buttonSwap;
-    int graphicsThread;
-    int accessThread;
-    int fontThread;
-    int soundThread;
-};
-
 void SaveData_SetSystemParams(int dialog, Param *param)
 {
-    S1 *p1 = (S1 *)param;
+    SaveDataParams *p1 = (SaveDataParams *)param;
     p1->language = 0;
     p1->buttonSwap = 0;
     p1->graphicsThread = 0x12;
