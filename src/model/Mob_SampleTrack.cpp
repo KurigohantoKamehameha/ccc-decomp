@@ -31,7 +31,7 @@ extern "C" K *Mob_SampleTrack(Mob *s, K *mobKey, H *mobAnim, int k, int t)
         return 0;
     int len = Mob_GetTrackLength(s, (MobAnim *)mobAnim, k) << 8;
     t = len < t ? len : t;
-    Mob_FindKeys(s, (Track *)mobAnim, k, &a, &b, t, &i0, &i1);
+    Mob_FindKeys(s, (MobAnim *)mobAnim, k, &a, &b, t, &i0, &i1);
     if (!a)
         a = b;
     if (a && b) {

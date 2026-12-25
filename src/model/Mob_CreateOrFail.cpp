@@ -1,26 +1,14 @@
 #include "game/vec.h"
 #include "game/mob.h"
+#include "game/mob_layout.h"
 #include "game/vfpu_funcs.h"
 #include "game/mem_funcs.h"
 #include "game/libc_funcs.h"
 
 extern "C" {
-typedef struct Owner {
-    char pad[0x50];
-    void *buf;
-    char pad54[0x84 - 0x54];
-    int cap;
-} Owner;
-
-typedef struct Src {
-    int f0;
-    int f4;
-    void *buf;
-} Src;
-
-Mob *Mob_CreateOrFail(int packCount, Owner *owner, int cap, unsigned int flags, Src *src)
+Mob *Mob_CreateOrFail(int packCount, MobLayout *owner, int cap, unsigned int flags, Mob *src)
 {
-    Owner *ow = owner;
+    MobLayout *ow = owner;
     Mob *mob = 0;
     Mob *p;
     int i;
@@ -30,16 +18,16 @@ Mob *Mob_CreateOrFail(int packCount, Owner *owner, int cap, unsigned int flags, 
         mob = p;
     p = mob;
     if (cap == -1)
-        cap = ow->cap;
+        cap = ow->count;
     p->flags = flags;
     p->layout = (Script *)owner;
     if (!(flags & 0x10)) {
-        unsigned int size = cap * 0x34;
+        unsigned int size = cap * sizeof(MobKey);
         p->keys = (MobKey *)Mem_NewArray(size);
         memset(p->keys, 0, size);
-        ow->buf = p->keys;
+        ow->keys = p->keys;
     } else {
-        p->keys = (MobKey *)src->buf;
+        p->keys = src->keys;
     }
     p->packs = (int *)Mem_NewArray(packCount * 4);
     p->packCount = packCount;

@@ -1,3 +1,4 @@
+#include "game/mob.h"
 #include "game/mob_anim.h"
 #include "game/mob_anim_funcs.h"
 
@@ -8,20 +9,15 @@ char *MobAnim_GetTracks(MobAnim *mobAnim)
     return p + off;
 }
 
-struct P {
-    int a;
-    char *b;
-};
-
 char *MobAnim_GetTrackKeys(MobAnim *mobAnim, int trackIndex)
 {
     int keyCount = 0;
     int i;
     char *base;
     for (i = 0; i < trackIndex; i++)
-        keyCount += ((P *)mobAnim->tracks)[i].a;
+        keyCount += mobAnim->tracks[i].keyCount;
     base = (char *)(mobAnim->trackCount * 8 + (int)mobAnim) + 0x10;
     if (mobAnim->flags & 2)
-        return base + keyCount * 0x34;
-    return base + keyCount * 0x28;
+        return base + keyCount * sizeof(MobKey);
+    return base + keyCount * sizeof(MobKeyShort);
 }

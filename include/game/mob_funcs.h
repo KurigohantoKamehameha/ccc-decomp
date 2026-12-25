@@ -7,13 +7,12 @@ typedef struct MobAnim MobAnim;
 typedef struct MobAnimEntry MobAnimEntry;
 typedef struct MobKey MobKey;
 typedef struct MobLayout MobLayout;
-typedef struct Track Track;
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 void Mob_DrawParts(MobLayout *mobLayout, float x, float y, int c, int d);
-void Mob_FindKeys(Mob *s, Track *track, int idx, void *prev, void *next, int time, int *prevOffset, int *nextOffset);
+void Mob_FindKeys(Mob *s, MobAnim *track, int idx, void *prev, void *next, int time, int *prevOffset, int *nextOffset);
 int Mob_GetLength(Mob *m);
 int Mob_GetTrackLength(Mob *o, MobAnim *mobAnim, int k);
 void Mob_LerpKey(Mob *self, void *d, void *a, void *b, float len, float t);

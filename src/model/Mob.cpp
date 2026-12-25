@@ -38,71 +38,40 @@ void Mob_UpdateParts(MobLayout *mobLayout, int unused, Mat4 *matrix, Mat4 *out)
     }
 }
 
-struct S34 {
-    int x;
-    char pad[0x30];
-};
-
-struct S28 {
-    int x;
-    char pad[0x24];
-};
-
-struct P2 {
-    int a;
-    char *b;
-};
-
 int Mob_GetTrackLength(Mob *mob, MobAnim *mobAnim, int trackIndex)
 {
     int isWide = mobAnim->flags & 2;
-    P2 *p = &((P2 *)mobAnim->tracks)[trackIndex];
-    char *b = p->b;
-    int a = p->a;
+    MobAnimTrack *track = &mobAnim->tracks[trackIndex];
+    char *keys = (char *)track->keys;
+    int keyCount = track->keyCount;
     if (isWide)
-        return ((S34 *)b)[a - 1].x + mob->extraFrames;
-    return ((S28 *)b)[a - 1].x + mob->extraFrames;
+        return ((MobKey *)keys)[keyCount - 1].time + mob->extraFrames;
+    return ((MobKeyShort *)keys)[keyCount - 1].time + mob->extraFrames;
 }
-
-struct WideKey {
-    int time;
-    char p4[0x30];
-};
-
-struct Key {
-    int time;
-    char p4[0x24];
-};
-
-struct Channel {
-    int count;
-    Key *keys;
-};
-
-struct Track {
-    short flags;
-    char p2[0xA];
-    Channel *channels;
-};
 
 template <class T> static inline T *KeyAt(void *keys, unsigned int i)
 {
     return (T *)keys + i;
 }
 
-void Mob_FindKeys(Mob *mob, Track *track, int idx, void *prev, void *next, int time, int *prevOffset, int *nextOffset)
+struct ShortTrack {
+    int keyCount;
+    MobKeyShort *keys;
+};
+
+void Mob_FindKeys(Mob *mob, MobAnim *anim, int idx, void *prev, void *next, int time, int *prevOffset, int *nextOffset)
 {
     int i;
     void *prevKey = 0, *nextKey = 0;
     int prevOff = 0, nextOff = 0;
-    int wide = track->flags & 2;
-    Channel *channel = &track->channels[idx];
-    int count = channel->count;
+    int wide = anim->flags & 2;
+    ShortTrack *track = (ShortTrack *)&anim->tracks[idx];
+    int count = track->keyCount;
     if (wide) {
-        WideKey *keys = (WideKey *)channel->keys;
+        MobKey *keys = (MobKey *)track->keys;
         for (i = 0; i < count; i++) {
-            WideKey *timed = KeyAt<WideKey>(keys, i);
-            WideKey *key = &keys[i];
+            MobKey *timed = KeyAt<MobKey>(keys, i);
+            MobKey *key = &keys[i];
             if (i >= mob->extraFromKey) {
                 if ((timed->time + mob->extraFrames) << 8 >= time) {
                     nextKey = key;
@@ -111,7 +80,7 @@ void Mob_FindKeys(Mob *mob, Track *track, int idx, void *prev, void *next, int t
                 }
                 prevOff = mob->extraFrames;
             } else {
-                if (KeyAt<Key>(channel->keys, i)->time << 8 >= time) {
+                if (KeyAt<MobKeyShort>(track->keys, i)->time << 8 >= time) {
                     nextKey = key;
                     break;
                 }
@@ -120,8 +89,8 @@ void Mob_FindKeys(Mob *mob, Track *track, int idx, void *prev, void *next, int t
         }
     } else {
         for (i = 0; i < count; i++) {
-            int t = channel->keys[i].time;
-            Key *key = &channel->keys[i];
+            int t = track->keys[i].time;
+            MobKeyShort *key = &track->keys[i];
             if (i >= mob->extraFromKey) {
                 if ((t + mob->extraFrames) << 8 >= time) {
                     nextKey = key;
@@ -180,15 +149,6 @@ void Mob_UpdateOwnerParts(Mob *mob)
     Mob_UpdateParts((MobLayout *)mob->layout, 0, (Mat4 *)((int *)&mob->matrix), (Mat4 *)mob->color);
 }
 
-struct B {
-    int a, b, length;
-};
-
-struct A {
-    int a;
-    B *item;
-};
-
 static inline int Min(int a, int b)
 {
     if (a < b)
@@ -199,26 +159,20 @@ static inline int Min(int a, int b)
 void Mob_SetTime(Mob *mob, int time)
 {
     if (time == -1) {
-        if (((A *)mob->anim))
-            mob->time = (((A *)mob->anim)->item->length + mob->extraFrames) << 8;
+        if (mob->anim)
+            mob->time = (((MobAnimEntry *)mob->anim)->anim->length + mob->extraFrames) << 8;
     } else {
         mob->time = time << 8;
-        mob->time = Min((((A *)mob->anim)->item->length + mob->extraFrames) << 8, mob->time);
+        mob->time = Min((((MobAnimEntry *)mob->anim)->anim->length + mob->extraFrames) << 8, mob->time);
     }
 }
 
 int Mob_GetLength(Mob *mob)
 {
-    if (((A *)mob->anim))
-        return ((A *)mob->anim)->item->length + mob->extraFrames;
+    if (mob->anim)
+        return ((MobAnimEntry *)mob->anim)->anim->length + mob->extraFrames;
     return 0;
 }
-
-typedef struct LerpKeyKey {
-    float f0, x, y, w, h, f14, f18, rot, f20, f24;
-    int c0, c1;
-    int flags;
-} LerpKeyKey;
 
 #define LERP(OUT, A, B)                                                                                                \
     if (f & (A))                                                                                                       \
@@ -251,10 +205,10 @@ void Mob_LerpKey(Mob *self, void *dst, void *prev, void *next, float len, float 
     int n0 = 1, d0 = 1, n1 = 1, d1 = 1;
     len *= 1.0f / 256.0f;
     t *= 1.0f / 256.0f;
-    f = ((LerpKeyKey *)next)->flags;
-    ((LerpKeyKey *)dst)->flags = f;
-    v0 = ((LerpKeyKey *)prev)->x;
-    v1 = ((LerpKeyKey *)next)->x;
+    f = ((MobKey *)next)->flags;
+    ((MobKey *)dst)->flags = f;
+    v0 = ((MobKey *)prev)->x;
+    v1 = ((MobKey *)next)->x;
     if (f & 0xD3) {
         n0 = (int)(t * t);
         d0 = (int)(len * len);
@@ -272,29 +226,22 @@ void Mob_LerpKey(Mob *self, void *dst, void *prev, void *next, float len, float 
             d1 /= 2;
         }
     }
-    LERP(((LerpKeyKey *)dst)->x, 1, 4)
-    v0 = ((LerpKeyKey *)prev)->y;
-    v1 = ((LerpKeyKey *)next)->y;
-    LERP(((LerpKeyKey *)dst)->y, 2, 8)
-    v0 = ((LerpKeyKey *)prev)->w;
-    v1 = ((LerpKeyKey *)next)->w;
-    LERP(((LerpKeyKey *)dst)->w, 0x40, 0x100)
-    v0 = ((LerpKeyKey *)prev)->h;
-    v1 = ((LerpKeyKey *)next)->h;
-    LERP(((LerpKeyKey *)dst)->h, 0x80, 0x200)
-    v0 = ((LerpKeyKey *)prev)->rot;
-    v1 = ((LerpKeyKey *)next)->rot;
-    LERP(((LerpKeyKey *)dst)->rot, 0x10, 0x20)
-    MC(((LerpKeyKey *)dst)->c0, ((LerpKeyKey *)prev)->c0, ((LerpKeyKey *)next)->c0);
-    MC(((LerpKeyKey *)dst)->c1, ((LerpKeyKey *)prev)->c1, ((LerpKeyKey *)next)->c1);
+    LERP(((MobKey *)dst)->x, 1, 4)
+    v0 = ((MobKey *)prev)->y;
+    v1 = ((MobKey *)next)->y;
+    LERP(((MobKey *)dst)->y, 2, 8)
+    v0 = ((MobKey *)prev)->scaleX;
+    v1 = ((MobKey *)next)->scaleX;
+    LERP(((MobKey *)dst)->scaleX, 0x40, 0x100)
+    v0 = ((MobKey *)prev)->scaleY;
+    v1 = ((MobKey *)next)->scaleY;
+    LERP(((MobKey *)dst)->scaleY, 0x80, 0x200)
+    v0 = ((MobKey *)prev)->rotZ;
+    v1 = ((MobKey *)next)->rotZ;
+    LERP(((MobKey *)dst)->rotZ, 0x10, 0x20)
+    MC(((MobKey *)dst)->color.word, ((MobKey *)prev)->color.word, ((MobKey *)next)->color.word);
+    MC(((MobKey *)dst)->color2, ((MobKey *)prev)->color2, ((MobKey *)next)->color2);
 }
-
-typedef struct Pack {
-    void *p0;
-    int id;
-    int n;
-    MobAnimEntry *items;
-} Pack;
 
 static inline void Apply4(Mob *mob, MobPart *part, MobKey *key, MobAnim *anim, int i, int t)
 {
@@ -312,11 +259,11 @@ MobAnimEntry *Mob_StartAnim(Mob *mob, int pack, int id, int frame)
     int i, j;
     if (pack == -1) {
         for (i = 0; i < mob->packCount; i++) {
-            Pack *pack = (Pack *)ResTable_Get(mob->packs[i]);
-            if (pack)
-                for (j = 0; j < pack->n; j++)
-                    if (pack->items[j].id == id) {
-                        entry = &pack->items[j];
+            MobAnimPack *animPack = (MobAnimPack *)ResTable_Get(mob->packs[i]);
+            if (animPack)
+                for (j = 0; j < animPack->count; j++)
+                    if (animPack->items[j].id == id) {
+                        entry = &animPack->items[j];
                         break;
                     }
         }
