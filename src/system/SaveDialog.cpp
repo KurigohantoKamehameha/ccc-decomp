@@ -3,9 +3,11 @@
 #include "game/heap_funcs.h"
 #include "game/libc_funcs.h"
 #include "game/mem_funcs.h"
+#include "game/save.h"
 #include "game/save_data_funcs.h"
 #include "game/save_data_params.h"
 #include "game/save_dialog_funcs.h"
+#include "game/vfpu_funcs.h"
 
 extern "C" {
 int sceUtilitySavedataGetStatus(void);
@@ -100,7 +102,7 @@ int SaveDialog_Start(SaveDialog *saveDialog, int mode)
         SaveData_InitParams(saveDialog, (SaveDataParams *)saveDialog->params);
     switch (mode) {
     case 0:
-        SaveDialog_SetupSave(saveDialog, (Param *)saveDialog->params);
+        SaveDialog_SetupSave(saveDialog, (SaveDataParams *)saveDialog->params);
         break;
     case 1:
         SaveDialog_SetupLoad(saveDialog, saveDialog->params);
@@ -141,6 +143,43 @@ int SaveDialog_GetResult(SaveDialog *saveDialog, bool raw)
     return result;
 }
 
+struct SaveFile {
+    char pad0[8];
+    Save save;
+};
+
+void SaveDialog_SetupSave(SaveDialog *saveDialog, SaveDataParams *params)
+{
+    params->mode = 5;
+    sceVfpuMemcpy((unsigned int *)&((SaveFile *)saveDialog->info)->save, (const unsigned int *)&g_Save, 0x67418);
+    SaveData_FormatSfo((int *)saveDialog, (int)params);
+    sceVfpuMemset((unsigned char *)&saveDialog->dataBuffer, 0, 0x14);
+    saveDialog->dataBuffer = SaveData_LoadIconFile(saveDialog, 2, &saveDialog->dataSize);
+    saveDialog->dataBufferSize = saveDialog->dataSize;
+    saveDialog->dataFileSize = saveDialog->dataSize;
+    saveDialog->f63C = 0;
+    params->newData = (SaveDataFile *)&saveDialog->dataBuffer;
+    if (!((SaveFile *)saveDialog->info)->save.clearCount)
+        saveDialog->icon0Buffer = SaveData_LoadIconFile(saveDialog, 0, &saveDialog->icon0Size);
+    else
+        saveDialog->icon0Buffer = SaveData_LoadIconFile(saveDialog, 1, &saveDialog->icon0Size);
+    saveDialog->icon1Buffer = 0;
+    saveDialog->pictureBuffer = SaveData_LoadIconFile(saveDialog, 4, &saveDialog->pictureSize);
+    saveDialog->soundBuffer = 0;
+    params->icon0.buffer = saveDialog->icon0Buffer;
+    params->icon0.bufferSize = saveDialog->icon0Size;
+    params->icon0.size = saveDialog->icon0Size;
+    params->icon1.buffer = saveDialog->icon1Buffer;
+    params->icon1.bufferSize = 0;
+    params->icon1.size = 0;
+    params->picture.buffer = saveDialog->pictureBuffer;
+    params->picture.bufferSize = saveDialog->pictureSize;
+    params->picture.size = saveDialog->pictureSize;
+    params->sound.buffer = saveDialog->soundBuffer;
+    params->sound.bufferSize = 0;
+    params->sound.size = 0;
+}
+
 void SaveDialog_SetupLoad(SaveDialog *saveDialog, void *paramsArg)
 {
     int unused = (int)saveDialog;
@@ -158,23 +197,23 @@ void SaveDialog_SetupDelete(SaveDialog *saveDialog, void *paramsArg)
 void SaveDialog_FreeIcons(SaveDialog *saveDialog)
 {
     if (!(saveDialog->dataBuffer == 0)) {
-        File_Free((void *)saveDialog->dataBuffer);
+        File_Free(saveDialog->dataBuffer);
         saveDialog->dataBuffer = 0;
     }
     if (!(saveDialog->icon0Buffer == 0)) {
-        File_Free((void *)saveDialog->icon0Buffer);
+        File_Free(saveDialog->icon0Buffer);
         saveDialog->icon0Buffer = 0;
     }
     if (!(saveDialog->icon1Buffer == 0)) {
-        File_Free((void *)saveDialog->icon1Buffer);
+        File_Free(saveDialog->icon1Buffer);
         saveDialog->icon1Buffer = 0;
     }
     if (!(saveDialog->pictureBuffer == 0)) {
-        File_Free((void *)saveDialog->pictureBuffer);
+        File_Free(saveDialog->pictureBuffer);
         saveDialog->pictureBuffer = 0;
     }
     if (!(saveDialog->soundBuffer == 0)) {
-        File_Free((void *)saveDialog->soundBuffer);
+        File_Free(saveDialog->soundBuffer);
         saveDialog->soundBuffer = 0;
     }
 }

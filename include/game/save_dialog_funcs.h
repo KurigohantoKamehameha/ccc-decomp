@@ -1,7 +1,7 @@
 #ifndef GAME_SAVE_DIALOG_FUNCS_H
 #define GAME_SAVE_DIALOG_FUNCS_H
 
-typedef struct Param Param;
+typedef struct SaveDataParams SaveDataParams;
 typedef struct SaveDialog SaveDialog;
 
 #ifdef __cplusplus
@@ -13,7 +13,7 @@ void SaveDialog_Finish(SaveDialog *saveDialog);
 void SaveDialog_FreeIcons(SaveDialog *saveDialog);
 void SaveDialog_SetupDelete(SaveDialog *saveDialog, void *p1Arg);
 void SaveDialog_SetupLoad(SaveDialog *saveDialog, void *p1Arg);
-void SaveDialog_SetupSave(SaveDialog *saveDialog, Param *p);
+void SaveDialog_SetupSave(SaveDialog *saveDialog, SaveDataParams *params);
 int SaveDialog_Start(SaveDialog *saveDialog, int mode);
 void SaveDialog_Update(SaveDialog *saveDialog);
 #ifdef __cplusplus

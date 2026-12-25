@@ -15,10 +15,6 @@
 #include "game/vec.h"
 #include "game/vfpu_funcs.h"
 
-extern "C" {
-int UvAnimData_GetMatrix(int, int, float *, float);
-}
-
 struct Mat4V {
     Vec4 v[4];
 };
@@ -359,7 +355,7 @@ void EffectModel_Draw(EffectModel *effectModel)
         sceGuDisable(7);
         sceGuEnable(10);
         if (model->uvAnim) {
-            if (UvAnimData_GetMatrix((int)model->uvAnim, 0, matrix, model->uvTime))
+            if (UvAnimData_GetMatrix((UvAnimData *)model->uvAnim, 0, (Mat44 *)matrix, model->uvTime))
                 sceGuTexOffset(-matrix[12], matrix[13]);
             else
                 sceGuTexOffset(0.0f, 0.0f);

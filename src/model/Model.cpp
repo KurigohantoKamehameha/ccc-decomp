@@ -606,9 +606,49 @@ void Model_RebuildBonesPruned(void *model, int rootId, int skipIds, int count)
     if (((Model *)model)->data != 0) {
         boneName = (const char *)Model_GetBoneById((Model *)model, rootId);
         if ((boneName != 0) && (Model_FindBoneByName((Model *)model, boneName) >= 0)) {
-            Model_RebuildBoneTreePruned(model, rootId, (int *)skipIds, count);
+            Model_RebuildBoneTreePruned((Model *)model, rootId, (int *)skipIds, count);
         }
     }
+}
+
+void Model_RebuildBoneTreePruned(Model *model, int id, int *skipIds, int count)
+{
+    unsigned short skipChild, skipSibling;
+    struct ModelBone *child, *sibling;
+    struct ModelBone *rootBone = Model_GetBoneById(model, id);
+    if (!rootBone)
+        return;
+    Model_RebuildBone(model, rootBone->id);
+    skipChild = 0;
+    child = Model_GetBone(model, rootBone->child);
+    if (!child)
+        skipChild = 1;
+    if (skipIds && count && !skipChild) {
+        int i;
+        for (i = 0; i < count; i++) {
+            if (skipIds[i] == child->id) {
+                skipChild = 1;
+                break;
+            }
+        }
+    }
+    if (!skipChild)
+        Model_RebuildBoneTreePruned(model, child->id, skipIds, count);
+    skipSibling = 0;
+    sibling = Model_GetBone(model, rootBone->nextSibling);
+    if (!sibling)
+        skipSibling = 1;
+    if (skipIds && count && !skipSibling) {
+        int i;
+        for (i = 0; i < count; i++) {
+            if (skipIds[i] == sibling->id) {
+                skipSibling = 1;
+                break;
+            }
+        }
+    }
+    if (!skipSibling)
+        Model_RebuildBoneTreePruned(model, sibling->id, skipIds, count);
 }
 
 void Model_RebuildBonesSkipping(int model, unsigned int rootId, unsigned int skipIds, unsigned int count)

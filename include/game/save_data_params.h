@@ -1,6 +1,13 @@
 #ifndef GAME_SAVE_DATA_PARAMS_H
 #define GAME_SAVE_DATA_PARAMS_H
 
+typedef struct SaveDataFile {
+    void *buffer;
+    int bufferSize;
+    int size;
+    int unused;
+} SaveDataFile;
+
 typedef struct SaveDataParams {
     unsigned int size;
     int language;
@@ -23,7 +30,12 @@ typedef struct SaveDataParams {
     char title[0x80];
     char pad100[0x480];
     unsigned char parentalLevel;
-    char pad581[0x47];
+    char pad581[0x3];
+    SaveDataFile icon0;
+    SaveDataFile icon1;
+    SaveDataFile picture;
+    SaveDataFile sound;
+    SaveDataFile *newData;
     int focus;
     char pad5CC[0x10];
     unsigned char key[0x10];

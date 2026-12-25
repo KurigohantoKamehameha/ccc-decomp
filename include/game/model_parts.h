@@ -53,7 +53,10 @@ typedef struct MaterialColorTween {
     int mode;
     int time;
     int duration;
-    int current;
+    union {
+        int current;
+        unsigned char currentBytes[4];
+    };
     int from;
     int to;
     int step;

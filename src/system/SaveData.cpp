@@ -72,9 +72,9 @@ void SaveData_SetSystemParams(int dialog, Param *param)
     p1->soundThread = 0x11;
 }
 
-void SaveData_LoadIconFile(unsigned int param_1, int index, unsigned int outSize)
+void *SaveData_LoadIconFile(SaveDialog *saveDialog, int index, int *outSize)
 {
-    File_Load(g_SaveIconPaths + index * 0xff, 0, (int *)outSize, 0xffffffff, 0, 0);
+    return File_Load(g_SaveIconPaths + index * 0xff, 0, outSize, 0xffffffff, 0, 0);
 }
 
 void SaveData_FormatSfo(int *dataPtr, int outParams)

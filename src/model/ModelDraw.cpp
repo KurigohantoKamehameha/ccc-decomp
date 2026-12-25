@@ -4,6 +4,7 @@
 #include "game/libc_funcs.h"
 #include "game/material_anim_funcs.h"
 #include "game/mem_funcs.h"
+#include "game/mob.h"
 #include "game/model.h"
 #include "game/model_clip_funcs.h"
 #include "game/model_data.h"
@@ -397,6 +398,231 @@ void Model_SetFog(Model *model, float fogNear, float fogFar, int fogColor)
     model->fogColor = fogColor;
 }
 
+typedef struct ColorCmd {
+    unsigned long op;
+    int kind;
+    unsigned int color;
+} ColorCmd;
+
+typedef struct IntCmd {
+    unsigned long op;
+    int v;
+} IntCmd;
+
+typedef struct StateCmd {
+    unsigned long op;
+    int state;
+    unsigned char on;
+} StateCmd;
+
+typedef struct ByteCmd {
+    unsigned long op;
+    unsigned char a, b;
+} ByteCmd;
+
+typedef struct UvCmd {
+    unsigned long op;
+    float u, v;
+} UvCmd;
+
+typedef struct BlendCmd {
+    unsigned long op;
+    int eq, src, dst;
+    int fa;
+    unsigned int fb;
+} BlendCmd;
+
+typedef struct FilterCmd {
+    unsigned long op;
+    int a, b;
+} FilterCmd;
+
+template <class T> static inline void Next(T *k)
+{
+    *g_RenderQueue += sizeof(T);
+    *(int *)*g_RenderQueue = 0;
+}
+
+static inline void PutColor(int kind, unsigned int color)
+{
+    ColorCmd *cmd = (ColorCmd *)*g_RenderQueue;
+    cmd->op = 0x15;
+    cmd->color = color;
+    cmd->kind = kind;
+    Next(cmd);
+}
+
+static inline void PutAmbient(unsigned int color)
+{
+    IntCmd *cmd = (IntCmd *)*g_RenderQueue;
+    cmd->op = 0x1C;
+    cmd->v = color;
+    Next(cmd);
+}
+
+static inline void PutState(int state, unsigned char on)
+{
+    StateCmd *cmd = (StateCmd *)*g_RenderQueue;
+    cmd->op = 0xA;
+    cmd->state = state;
+    cmd->on = on;
+    Next(cmd);
+}
+
+static inline void PutWrap(int a, int b)
+{
+    ByteCmd *cmd = (ByteCmd *)*g_RenderQueue;
+    cmd->op = 9;
+    cmd->a = a;
+    cmd->b = b;
+    Next(cmd);
+}
+
+static inline void PutTexMode(unsigned int a)
+{
+    ByteCmd *cmd = (ByteCmd *)*g_RenderQueue;
+    cmd->op = 8;
+    cmd->a = a;
+    Next(cmd);
+}
+
+static inline void PutUv(float u, float v)
+{
+    UvCmd *cmd = (UvCmd *)*g_RenderQueue;
+    cmd->op = 7;
+    cmd->u = u;
+    cmd->v = v;
+    Next(cmd);
+}
+
+static inline void PutBlend(int eq, int src, int dst, int fa, unsigned int fb)
+{
+    BlendCmd *cmd = (BlendCmd *)*g_RenderQueue;
+    cmd->op = 0x10;
+    cmd->eq = eq;
+    cmd->src = src;
+    cmd->dst = dst;
+    cmd->fa = fa;
+    cmd->fb = fb;
+    Next(cmd);
+}
+
+static inline void PutFilter(int a, int b)
+{
+    FilterCmd *cmd = (FilterCmd *)*g_RenderQueue;
+    cmd->op = 3;
+    cmd->a = a;
+    cmd->b = b;
+    Next(cmd);
+}
+
+static inline void PutDepth(int a)
+{
+    IntCmd *cmd = (IntCmd *)*g_RenderQueue;
+    cmd->op = 2;
+    cmd->v = a;
+    Next(cmd);
+}
+
+#define Alpha(c) (((c) & 0xFF000000) >> 24)
+
+int Model_EmitMaterial(Model *model, int idx)
+{
+    Mat44 uvMat;
+    unsigned int color;
+    unsigned int texture;
+    unsigned char hasAlpha = 0;
+    ModelMaterial *mat = &((ModelData *)model->data)->materials[idx];
+    model->alpha = 0xFF;
+    RenderQueue_Select(0);
+    if (model->colorAnim) {
+        color = mat->diffuse;
+        if (Alpha(color) < 0xFF) {
+            RenderQueue_Select(1);
+            hasAlpha = 1;
+        } else if (!(((int)mat->flags) & 0x100))
+            RenderQueue_Select(0);
+        ColorAnim_WriteColor((ColorAnim *)model->colorAnim, idx, &color, model->colorTime);
+        unsigned char a = color >> 24 & 0xFF;
+        color = 0xFF000000 | (color >> 16 & 0xFF) << 16 | (color >> 8 & 0xFF) << 8 | (color & 0xFF);
+        PutColor(2, color);
+        PutColor(1, color);
+        PutAmbient((a & 0xFF) << 24 | 0x9B9B9B);
+    } else if (model->alpha == 0xFF) {
+        if (Alpha(mat->diffuse) < 0xFF || Alpha(mat->specular) < 0xFF) {
+            hasAlpha = 1;
+            RenderQueue_Select(1);
+        } else if (!(((int)mat->flags) & 0x100))
+            RenderQueue_Select(0);
+        PutColor(2, mat->diffuse);
+        PutColor(1, mat->specular);
+        PutAmbient(0xFF9B9B9B);
+    } else {
+        PutColor(2, mat->diffuse);
+        PutColor(1, mat->specular);
+        PutAmbient((model->alpha & 0xFF) << 24 | 0x9B9B9B);
+        hasAlpha = 1;
+    }
+    if (mat->texture != -1) {
+        if (model->materialAnim) {
+            if (MaterialAnim_GetValue((ModelTexture *)model->materialAnim,
+                    &((ModelData *)model->data)->textures[mat->texture], &texture, model->materialTime))
+                TexRef_SetTexture(&((TexRef *)model->textures)[mat->texture], (void *)texture);
+        }
+        TexRef_QueueImage(&((TexRef *)model->textures)[mat->texture], 0);
+        TexRef_QueueClut(&((TexRef *)model->textures)[mat->texture]);
+        int u = 0, v = 0;
+        if (((int)mat->flags) & 0x400)
+            u = 1;
+        if (((int)mat->flags) & 0x800)
+            v = 1;
+        PutWrap(u, v);
+        PutState(9, 1);
+    } else {
+        PutState(9, 0);
+    }
+    PutTexMode(1);
+    PutState(5, 1);
+    if (model->uvAnim) {
+        if (UvAnimData_GetMatrix((UvAnimData *)model->uvAnim, idx, &uvMat, model->uvTime))
+            PutUv(-uvMat.m[3][0], uvMat.m[3][1]);
+        else
+            PutUv(0.0f, 0.0f);
+    } else {
+        PutUv(0.0f, 0.0f);
+    }
+    if (((int)mat->flags) & 1)
+        PutState(5, 0);
+    else
+        PutState(5, 1);
+    if (((int)mat->flags) & 8)
+        PutBlend(0, 2, 10, 0, -1);
+    else if (((int)mat->flags) & 0x10)
+        PutBlend(2, 2, 10, 0, -1);
+    else
+        PutBlend(0, 2, 3, 0, 0);
+    {
+        int f = ((int)mat->flags) & 0x20, g = ((int)mat->flags) & 0x40;
+        int a = 1, b = 1;
+        if (f)
+            a = 0;
+        if (g)
+            b = 0;
+        PutFilter(a, b);
+    }
+    if (((int)mat->flags) & 0x80)
+        PutDepth(1);
+    else
+        PutDepth(0);
+    if (model->flags & 4) {
+        unsigned char a = 1;
+        if (((int)mat->flags) & 0x200)
+            a = 0;
+        PutState(7, a);
+    }
+    return hasAlpha;
+}
+
 int Model_GetTexCmdCount(Model *model, int i)
 {
     int n = 0;
@@ -406,21 +632,15 @@ int Model_GetTexCmdCount(Model *model, int i)
     return n + 1;
 }
 
-typedef struct StateCmd {
-    int op;
-    int state;
-    unsigned char on;
-} StateCmd;
-
 typedef struct FogCmd {
-    int op;
+    unsigned long op;
     int color;
     float fogNear;
     float fogFar;
 } FogCmd;
 
 typedef struct CallCmd {
-    int op;
+    unsigned long op;
     int list;
 } CallCmd;
 
@@ -432,16 +652,6 @@ static inline void PutFog(float n, float f, int color)
     cmd->fogNear = n;
     cmd->fogFar = f;
     *g_RenderQueue += 0x10;
-    *(int *)*g_RenderQueue = 0;
-}
-
-static inline void PutState(int state, unsigned char on)
-{
-    StateCmd *cmd = (StateCmd *)*g_RenderQueue;
-    cmd->op = 0xA;
-    cmd->state = state;
-    cmd->on = on;
-    *g_RenderQueue += 0xC;
     *(int *)*g_RenderQueue = 0;
 }
 
@@ -556,6 +766,125 @@ int Model_GetMaterialCmdCount(Model *model, int i)
         return n + 1;
     }
     return n;
+}
+
+typedef union GeFloat {
+    float f;
+    unsigned int u;
+} GeFloat;
+
+static inline unsigned int Fix(float f)
+{
+    GeFloat x;
+    x.f = f;
+    return x.u >> 8;
+}
+
+#define GE(op, v) ((v) & 0xFFFFFF | (op) << 24)
+#define GEI(op, v) ((v) | (op) << 24)
+#define RGBA(r, g, b, a) ((((a) << 24 | (b) << 16) | (g) << 8) | (r))
+
+static inline void SetBlend(Model *model, int idx, int a)
+{
+    if (a != 0xFF) {
+        ((ModelMaterialCmds *)model->materials)[idx].flags |= 1;
+    } else {
+        ((ModelMaterialCmds *)model->materials)[idx].flags &= ~1;
+    }
+}
+
+int Model_PatchMaterialCmd(Model *o, unsigned int *cmd, int idx, unsigned char *fade)
+{
+    int ret = 0;
+    ModelData *data = (ModelData *)o->data;
+    if (data && idx < data->materialCount && idx >= 0 && o->materials) {
+        MaterialTween *tween = 0;
+        if (o->materials && ((ModelMaterialCmds *)o->materials)[idx].tween) {
+            tween = ((ModelMaterialCmds *)o->materials)[idx].tween;
+        }
+        ModelMaterial *material = &data->materials[idx];
+        if (o->colorAnim) {
+            float f = o->alpha / 255.0f;
+            unsigned int color = material->diffuse;
+            ColorAnim_WriteColor((ColorAnim *)o->colorAnim, idx, &color, o->colorTime);
+            if (tween) {
+                f *= tween->color.currentBytes[3] / 255.0f;
+            }
+            unsigned char a = (float)(color >> 24 & 0xFF) * f;
+            color = ((0xFF000000 | (color >> 16 & 0xFF) << 16) | (color >> 8 & 0xFF) << 8) | (color & 0xFF);
+            *cmd++ = GE(0x56, color);
+            *cmd++ = GE(0x55, color);
+            *cmd++ = GEI(0x58, color >> 24);
+            *cmd++ = GE(0x5C, RGBA(o->colorBytes[0], o->colorBytes[1], o->colorBytes[2], a));
+            *cmd++ = GEI(0x5D, a);
+            SetBlend(o, idx, a);
+            ret = 1;
+        } else if (tween) {
+            float f = o->alpha / 255.0f;
+            unsigned char a = tween->color.currentBytes[3] * f;
+            unsigned int color = tween->color.current;
+            *cmd++ = GE(0x56, color);
+            *cmd++ = GE(0x55, color);
+            *cmd++ = GEI(0x58, color >> 24);
+            *cmd++ = GE(0x5C, RGBA(o->colorBytes[0], o->colorBytes[1], o->colorBytes[2], a));
+            *cmd++ = GEI(0x5D, a);
+            SetBlend(o, idx, a);
+            ret = 1;
+        } else if (o->flags & 0xC0) {
+            float f = o->alpha / 255.0f;
+            if (fade) {
+                f *= *fade / 255.0f;
+            }
+            unsigned char a = (float)(material->diffuse >> 24 & 0xFF) * f;
+            *cmd++ = GE(0x56, material->diffuse);
+            *cmd++ = GE(0x55, material->specular);
+            *cmd++ = GEI(0x58, material->specular >> 24);
+            *cmd++ = GE(0x5C, RGBA(o->colorBytes[0], o->colorBytes[1], o->colorBytes[2], a));
+            *cmd++ = GEI(0x5D, a);
+            SetBlend(o, idx, a);
+            ret = 1;
+        } else {
+            cmd += 5;
+        }
+        if (o->uvAnim) {
+            Mat44A uvMat;
+            if (UvAnimData_GetMatrix((UvAnimData *)o->uvAnim, idx, (Mat44 *)&uvMat, o->uvTime)) {
+                *cmd++ = GEI(0x4A, Fix(-uvMat.m[3][0]));
+                *cmd++ = GEI(0x4B, Fix(uvMat.m[3][1]));
+                ret = 1;
+            } else {
+                cmd += 2;
+            }
+        } else if (tween) {
+            *cmd++ = GEI(0x4A, Fix(-tween->offset.x));
+            *cmd++ = GEI(0x4B, Fix(tween->offset.y));
+            ret = 1;
+        } else {
+            *cmd++ = GEI(0x4A, Fix(0.0f));
+            *cmd++ = GEI(0x4B, Fix(0.0f));
+        }
+        int tex = material->texture;
+        if (tex != -1) {
+            if (o->materialAnim) {
+                int id;
+                data = (ModelData *)o->data;
+                ModelTexture *nm = &data->textures[tex];
+                float texTime = o->materialTime;
+                id = 0;
+                if (MaterialAnim_GetValue((ModelTexture *)o->materialAnim, nm, (unsigned int *)(&id), texTime)) {
+                    TexRef_SetTexture(&((TexRef *)o->textures)[material->texture], (void *)id);
+                    cmd = TexRef_WriteImageCmds(&((TexRef *)o->textures)[material->texture], cmd, 0);
+                    TexRef_WriteClutCmds(&((TexRef *)o->textures)[material->texture], cmd);
+                    ret = 1;
+                }
+            } else if (o->flags & 0x1000 || ((int)((ModelMaterialCmds *)o->materials)[idx].flags) & 4) {
+                cmd = TexRef_WriteImageCmds(&((TexRef *)o->textures)[tex], cmd, 0);
+                TexRef_WriteClutCmds(&((TexRef *)o->textures)[material->texture], cmd);
+                ret = 1;
+            }
+        }
+    }
+    return ret;
 }
 
 void Model_ReleaseDrawLists(Model *model)
@@ -1170,6 +1499,235 @@ void Model_UpdateBoneTweens(Model *model)
     }
 }
 
+struct ColorTween {
+    int mode, time, dur;
+    LayoutColor cur, from, to, step;
+};
+
+struct __attribute__((aligned(16))) M2 {
+    float m[2][2];
+};
+
+inline Vec2WA Add(const Vec2WA &a, const Vec2WA &b)
+{
+    Vec2WA r = Vfpu_Vec2Add(&a, &b);
+    return r;
+}
+
+inline Vec2WA Sub(const Vec2WA &a, const Vec2WA &b)
+{
+    Vec2WA r = Vfpu_Vec2Sub(&a, &b);
+    return r;
+}
+
+inline Vec2WA Scale(const Vec2WA &a, float k)
+{
+    Vec2WA r = Vfpu_Vec2Scale(&a, k);
+    return r;
+}
+
+inline Vec2WA Div(const Vec2WA &a, float k)
+{
+    Vec2WA r = Scale(a, 1.0f / k);
+    return r;
+}
+
+inline Vec2WA &operator+=(Vec2WA &a, const Vec2WA &b)
+{
+    a = Add(a, b);
+    return a;
+}
+
+#define EACH(M) M(r) M(g) M(b) M(a)
+#define LERP(A, B)                                                                                                     \
+    c->cur.r = c->A.r + (c->B.r - c->A.r) / (float)c->dur * c->time;                                                   \
+    c->cur.g = c->A.g + (c->B.g - c->A.g) / (float)c->dur * c->time;                                                   \
+    c->cur.b = c->A.b + (c->B.b - c->A.b) / (float)c->dur * c->time;                                                   \
+    c->cur.a = c->A.a + (c->B.a - c->A.a) / (float)c->dur * c->time;
+#define EASE(A, B)                                                                                                     \
+    c->cur.r = c->A.r + (c->B.r - c->A.r) * (float)t / (float)d;                                                       \
+    c->cur.g = c->A.g + (c->B.g - c->A.g) * (float)t / (float)d;                                                       \
+    c->cur.b = c->A.b + (c->B.b - c->A.b) * (float)t / (float)d;                                                       \
+    c->cur.a = c->A.a + (c->B.a - c->A.a) * (float)t / (float)d;
+#define STEP(k) c->cur.k += c->step.k;
+#define WRAPC(k)                                                                                                       \
+    if (c->cur.k <= c->from.k)                                                                                         \
+        c->cur.k += c->to.k - c->from.k;                                                                               \
+    if (c->cur.k > c->to.k)                                                                                            \
+        c->cur.k += c->from.k - c->to.k;
+#define WRAPF(v, lo, hi)                                                                                               \
+    if (v <= lo)                                                                                                       \
+        v += hi - lo;                                                                                                  \
+    if (v > hi)                                                                                                        \
+        v += lo - hi;
+
+void Model_UpdateMaterialTweens(Model *model)
+{
+    if (!(model->flags & 0x400))
+        return;
+    for (int i = 0; i < ((ModelData *)model->data)->materialCount; i++) {
+        MaterialTween *anim = ((ModelMaterialCmds *)model->materials)[i].tween;
+        if (!anim)
+            continue;
+        UvTween *tween = &anim->uv;
+        if (tween->mode) {
+            int active = 0;
+            switch (tween->mode) {
+            case 1:
+                tween->time++;
+                if (tween->time >= tween->duration) {
+                    tween->current = tween->to;
+                    tween->angle = tween->angleTo;
+                } else {
+                    *(Vec2WA *)&tween->current = Add(*(Vec2WA *)&tween->from,
+                        Scale(Div(Sub(*(Vec2WA *)&tween->to, *(Vec2WA *)&tween->from), (float)tween->duration),
+                            (float)tween->time));
+                    tween->angle = tween->angleFrom +
+                                   (tween->angleTo - tween->angleFrom) / (float)tween->duration * (float)tween->time;
+                }
+                active = 1;
+                break;
+            case 2: {
+                int t = ++tween->time, d = tween->duration;
+                if (t >= d) {
+                    tween->current = tween->to;
+                    tween->angle = tween->angleTo;
+                } else {
+                    t *= t;
+                    d *= d;
+                    while (t > 0x40000) {
+                        t /= 2;
+                        d /= 2;
+                    }
+                    *(Vec2WA *)&tween->current = Add(*(Vec2WA *)&tween->from,
+                        Div(Scale(Sub(*(Vec2WA *)&tween->to, *(Vec2WA *)&tween->from), (float)t), (float)d));
+                    tween->angle = tween->angleFrom + (tween->angleTo - tween->angleFrom) * (float)t / (float)d;
+                }
+                active = 1;
+                break;
+            }
+            case 3: {
+                int t = ++tween->time, d = tween->duration;
+                if (t >= d) {
+                    tween->current = tween->to;
+                    tween->angle = tween->angleTo;
+                } else {
+                    t = d - t;
+                    t *= t;
+                    d *= d;
+                    while (t > 0x40000) {
+                        t /= 2;
+                        d /= 2;
+                    }
+                    *(Vec2WA *)&tween->current = Add(*(Vec2WA *)&tween->to,
+                        Div(Scale(Sub(*(Vec2WA *)&tween->from, *(Vec2WA *)&tween->to), (float)t), (float)d));
+                    tween->angle = tween->angleTo + (tween->angleFrom - tween->angleTo) * (float)t / (float)d;
+                }
+                active = 1;
+                break;
+            }
+            case 4:
+                *(Vec2WA *)&tween->current += *(Vec2WA *)&tween->step;
+                WRAPF(tween->current.x, tween->from.x, tween->to.x)
+                WRAPF(tween->current.y, tween->from.y, tween->to.y)
+                tween->angle += tween->angleStep;
+                WRAPF(tween->angle, tween->angleFrom, tween->angleTo)
+                active = 1;
+                break;
+            case 5:
+                *(Vec2WA *)&tween->current += *(Vec2WA *)&tween->step;
+                tween->angle += tween->angleStep;
+                active = 1;
+                break;
+            }
+            if (active) {
+                M2 m;
+                Vec2 out, v;
+                Vfpu_Mat2Identity(&m);
+                sceVfpuMatrix2RotZ(&m, &m, tween->angle);
+                v.x = tween->current.x;
+                v.y = tween->current.y;
+                Vfpu_Mat2TransformVec2(&out, &m, &v);
+                anim->offset.x = out.x;
+                anim->offset.y = out.y;
+            }
+        }
+        ColorTween *c = ((ColorTween *)&anim->color);
+        if (c->mode)
+            switch (c->mode) {
+            case 1:
+                c->time++;
+                if (c->time >= c->dur) {
+                    c->cur = c->to;
+                    c->mode = 0;
+                } else {
+                    LERP(from, to)
+                }
+                break;
+            case 2: {
+                int t = ++c->time, d = c->dur;
+                if (t >= d) {
+                    c->cur = c->to;
+                    c->mode = 0;
+                } else {
+                    t *= t;
+                    d *= d;
+                    while (t > 0x40000) {
+                        t /= 2;
+                        d /= 2;
+                    }
+                    EASE(from, to)
+                }
+                break;
+            }
+            case 3: {
+                int t = ++c->time, d = c->dur;
+                if (t >= d) {
+                    c->cur = c->to;
+                    c->mode = 0;
+                } else {
+                    t = d - t;
+                    t *= t;
+                    d *= d;
+                    while (t > 0x40000) {
+                        t /= 2;
+                        d /= 2;
+                    }
+                    EASE(to, from)
+                }
+                break;
+            }
+            case 4:
+                EACH(STEP)
+                EACH(WRAPC)
+                break;
+            case 5:
+                EACH(STEP)
+                break;
+            case 6:
+                c->time++;
+                if (c->time < c->dur) {
+                    LERP(from, to)
+                } else {
+                    c->time = 0;
+                    c->cur.word = c->to.word;
+                    c->mode = 7;
+                }
+                break;
+            case 7:
+                c->time++;
+                if (c->time < c->dur) {
+                    LERP(to, from)
+                } else {
+                    c->time = 0;
+                    c->cur.word = c->from.word;
+                    c->mode = 6;
+                }
+                break;
+            }
+    }
+}
+
 int Model_EnableClip(Model *model)
 {
     model->flags |= 0x8000;
@@ -1244,11 +1802,6 @@ unsigned int *Model_EmitTextureImage(Model *model, unsigned int *cmd, int idx)
 
 #define GE(op, v) ((op) << 24 | ((v) & 0xFFFFFF))
 #define GEI(op, v) ((op) << 24 | (v))
-
-typedef union GeFloat {
-    float f;
-    unsigned int u;
-} GeFloat;
 
 unsigned int *Model_BuildMaterialCmd(Model *model, unsigned int *cmd, int idx)
 {

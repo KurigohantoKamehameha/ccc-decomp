@@ -2508,6 +2508,7 @@ src/effect/ParticlePool.cpp	0894D8E0	SNC 1.2.7503.0	-O2 CPP
 src/effect/Particle_BuildMatrixTrap.cpp	0894BEA4	SNC 1.2.7503.0	-O0 -Xc=cp
 src/effect/Trail.cpp	0893FA78	SNC 1.2.7503.0	-O2 CPP
 src/effect/Trail.cpp	0893FAB4	SNC 1.2.7503.0	-O2 CPP
+src/effect/Trail.cpp	0893FC30	SNC 1.2.7503.0	-O2 CPP
 src/effect/Trail.cpp	0893FDE0	SNC 1.2.7503.0	-O2 CPP
 src/effect/Trail.cpp	0893FE80	SNC 1.2.7503.0	-O2 CPP
 src/effect/Trail.cpp	0893FEC8	SNC 1.2.7503.0	-O2 CPP
@@ -2525,7 +2526,6 @@ src/effect/TrailTask.cpp	088F91A8	SNC 1.2.7503.0	-O2 CPP
 src/effect/TrailTask.cpp	088F924C	SNC 1.2.7503.0	-O2 CPP
 src/effect/TrailTask.cpp	088F927C	SNC 1.2.7503.0	-O2 CPP
 src/effect/TrailTask.cpp	089A506C	SNC 1.2.7503.0	-O2 CPP
-src/effect/Trail_BuildTexVertices.cpp	0893FC30	SNC 1.2.7503.0	-O2 CPP
 src/event/Event.cpp	08805710	SNC 1.2.7503.0	-O2 CPP
 src/event/Event.cpp	08805724	SNC 1.2.7503.0	-O2 CPP
 src/event/Event.cpp	088D7A90	SNC 1.2.7503.0	-O2 CPP
@@ -5878,6 +5878,7 @@ src/model/Model.cpp	088FDAC0	SNC 1.2.7503.0	-O3 CPP
 src/model/Model.cpp	088FDE40	SNC 1.2.7503.0	-O3 CPP
 src/model/Model.cpp	088FDE48	SNC 1.2.7503.0	-O3 CPP
 src/model/Model.cpp	088FE1F0	SNC 1.2.7503.0	-O3 CPP
+src/model/Model.cpp	088FE274	SNC 1.2.7503.0	-O3 CPP
 src/model/Model.cpp	088FE5A8	SNC 1.2.7503.0	-O3 CPP
 src/model/Model.cpp	088FE630	SNC 1.2.7503.0	-O3 CPP
 src/model/Model.cpp	088FE9A0	SNC 1.2.7503.0	-O3 CPP
@@ -5927,6 +5928,7 @@ src/model/ModelDraw.cpp	088FE820	SNC 1.2.7503.0	-O3 CPP
 src/model/ModelDraw.cpp	088FE860	SNC 1.2.7503.0	-O3 CPP
 src/model/ModelDraw.cpp	088FE8F8	SNC 1.2.7503.0	-O3 CPP
 src/model/ModelDraw.cpp	088FE990	SNC 1.2.7503.0	-O3 CPP
+src/model/ModelDraw.cpp	0890059C	SNC 1.2.7503.0	-O3 CPP
 src/model/ModelDraw.cpp	08901268	SNC 1.2.7503.0	-O3 CPP
 src/model/ModelDraw.cpp	089012C4	SNC 1.2.7503.0	-O3 CPP
 src/model/ModelDraw.cpp	08901354	SNC 1.2.7503.0	-O3 CPP
@@ -5934,6 +5936,7 @@ src/model/ModelDraw.cpp	08901540	SNC 1.2.7503.0	-O3 CPP
 src/model/ModelDraw.cpp	08901714	SNC 1.2.7503.0	-O3 CPP
 src/model/ModelDraw.cpp	089017EC	SNC 1.2.7503.0	-O3 CPP
 src/model/ModelDraw.cpp	08901858	SNC 1.2.7503.0	-O3 CPP
+src/model/ModelDraw.cpp	08901A4C	SNC 1.2.7503.0	-O3 CPP
 src/model/ModelDraw.cpp	089028BC	SNC 1.2.7503.0	-O3 CPP
 src/model/ModelDraw.cpp	0890298C	SNC 1.2.7503.0	-O3 CPP
 src/model/ModelDraw.cpp	08902A34	SNC 1.2.7503.0	-O3 CPP
@@ -5945,11 +5948,8 @@ src/model/ModelDraw.cpp	0890326C	SNC 1.2.7503.0	-O3 CPP
 src/model/ModelDraw.cpp	089032E8	SNC 1.2.7503.0	-O3 CPP
 src/model/ModelDraw.cpp	0890380C	SNC 1.2.7503.0	-O3 CPP
 src/model/ModelDraw.cpp	08904584	SNC 1.2.7503.0	-O3 CPP
+src/model/ModelDraw.cpp	08905040	SNC 1.2.7503.0	-O3 CPP
 src/model/ModelDraw.cpp	089066AC	SNC 1.2.7503.0	-O3 CPP
-src/model/Model_EmitMaterial.cpp	0890059C	SNC 1.2.7503.0	-O2 CPP
-src/model/Model_PatchMaterialCmd.cpp	08901A4C	SNC 1.2.7503.0	-O2 CPP
-src/model/Model_RebuildBoneTreePruned.c	088FE274	SNC 1.2.7503.0	-O3
-src/model/Model_UpdateMaterialTweens.cpp	08905040	SNC 1.2.7503.0	-O3 CPP
 src/model/Motion.cpp	089078A0	SNC 1.2.7503.0	-O2 CPP
 src/model/Motion.cpp	089078BC	SNC 1.2.7503.0	-O2 CPP
 src/model/MotionPak.cpp	088F7EEC	SNC 1.2.7503.0	-O2 CPP
@@ -6715,6 +6715,7 @@ src/system/SaveDialog.cpp	089151B0	SNC 1.2.7503.0	-O2 CPP
 src/system/SaveDialog.cpp	08915264	SNC 1.2.7503.0	-O2 CPP
 src/system/SaveDialog.cpp	089153B0	SNC 1.2.7503.0	-O2 CPP
 src/system/SaveDialog.cpp	089153CC	SNC 1.2.7503.0	-O2 CPP
+src/system/SaveDialog.cpp	089155BC	SNC 1.2.7503.0	-O2 CPP
 src/system/SaveDialog.cpp	089156FC	SNC 1.2.7503.0	-O2 CPP
 src/system/SaveDialog.cpp	08915708	SNC 1.2.7503.0	-O2 CPP
 src/system/SaveDialog.cpp	08915750	SNC 1.2.7503.0	-O2 CPP
@@ -6727,7 +6728,6 @@ src/system/SaveDialogTask.cpp	089144D4	SNC 1.2.7503.0	-O2 CPP
 src/system/SaveDialogTask.cpp	08914524	SNC 1.2.7503.0	-O2 CPP
 src/system/SaveDialogTask.cpp	0891456C	SNC 1.2.7503.0	-O2 CPP
 src/system/SaveDialogTask.cpp	089A5228	SNC 1.2.7503.0	-O2 CPP
-src/system/SaveDialog_SetupSave.cpp	089155BC	SNC 1.2.7503.0	-O2 CPP
 src/system/Slot.cpp	089498A8	SNC 1.2.7503.0	-O2 CPP
 src/system/Slot.cpp	08953D5C	SNC 1.2.7503.0	-O2 CPP
 src/system/Slot.cpp	08955060	SNC 1.2.7503.0	-O2 CPP

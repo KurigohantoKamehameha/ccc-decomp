@@ -15,7 +15,7 @@ unsigned char SaveData_GetNameShift(void);
 void SaveData_InitExtraParams(SaveDialog *saveDialog, struct SaveDataParams *params, int mode);
 void SaveData_InitParams(SaveDialog *saveDialog, struct SaveDataParams *params);
 unsigned char SaveData_IsClearData(void);
-void SaveData_LoadIconFile(unsigned int param_1, int param_2, unsigned int param_3);
+void *SaveData_LoadIconFile(SaveDialog *saveDialog, int index, int *outSize);
 void SaveData_SetIsClearData(unsigned char x);
 void SaveData_SetNameShift(unsigned char x);
 void SaveData_SetSystemParams(int p0, Param *param);

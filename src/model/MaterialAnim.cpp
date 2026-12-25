@@ -79,7 +79,7 @@ void MaterialAnim_FindKey(MaterialAnim *materialAnim, int i, float t, MaterialKe
     }
 }
 
-unsigned int MaterialAnim_GetValue(float time, ModelTexture *anim, ModelTexture *name, unsigned int *outValue)
+unsigned int MaterialAnim_GetValue(ModelTexture *anim, ModelTexture *name, unsigned int *outValue, float time)
 {
     int trackIndex;
     int key;

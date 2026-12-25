@@ -15,18 +15,19 @@ typedef struct SaveDialog {
     char pad2C[0x5AC];
     int cancelResult;
     char pad5DC[0x30];
-    int icon0Buffer;
+    void *icon0Buffer;
     int icon0Size;
-    int icon1Buffer;
+    void *icon1Buffer;
     int icon1Size;
-    int pictureBuffer;
+    void *pictureBuffer;
     int pictureSize;
-    int soundBuffer;
+    void *soundBuffer;
     int soundSize;
-    int dataBuffer;
+    void *dataBuffer;
     int dataBufferSize;
     int dataFileSize;
-    char pad638[0x8];
+    int pad638;
+    int f63C;
     int dataSize;
 } SaveDialog;
 

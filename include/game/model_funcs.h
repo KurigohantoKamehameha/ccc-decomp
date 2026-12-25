@@ -91,7 +91,7 @@ void Model_PlayMotion(Model *model, int kind, int key, unsigned char loop, unsig
 void Model_PlayMotionRange(Model *o, int a1, int a2, unsigned char a3, unsigned char a4, float f0, float f1, float f2, float f3);
 void Model_QueueDraw(Model *a0);
 void Model_RebuildBone(void *, int);
-void Model_RebuildBoneTreePruned(void *m, int id, int *arr, int count);
+void Model_RebuildBoneTreePruned(Model *model, int id, int *skipIds, int count);
 void Model_RebuildBoneTreeSkipping(void *m, int root, int *list, int n, unsigned char skip);
 void Model_RebuildBonesPruned(void *arg0, int arg1, int arg2, int arg3);
 void Model_RebuildBonesSkipping(int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);

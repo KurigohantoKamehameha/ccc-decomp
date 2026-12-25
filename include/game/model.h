@@ -59,7 +59,10 @@ typedef struct Model {
     float rootScaleY;
     float rootScaleZ;
     char pad1DC[0x4];
-    int color;
+    union {
+        int color;
+        unsigned char colorBytes[4];
+    };
     void *rotations;
     int f1E8;
     void *shapeMotion;
