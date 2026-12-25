@@ -144,17 +144,17 @@ typedef struct X {
 int MovieAudio_ThreadMain(unsigned int argc, void *argpArg)
 {
     X **argp = (X **)argpArg;
-    MovieAudio *c = (*argp)->c;
-    MovieSync_WaitAudioStart((MovieSync *)c->sync);
-    MovieSync_WaitVblank((void *)c->sync);
+    MovieAudio *movieAudio = (*argp)->c;
+    MovieSync_WaitAudioStart((MovieSync *)movieAudio->sync);
+    MovieSync_WaitVblank((void *)movieAudio->sync);
     for (;;) {
-        if (MovieAudio_IsEnd(c) && !MovieAudio_GetCount(c))
+        if (MovieAudio_IsEnd(movieAudio) && !MovieAudio_GetCount(movieAudio))
             break;
-        if (MovieAudio_GetCount(c) > 0) {
-            MovieAudio_OutputCurrent(c);
-            sceKernelWaitSema(c->sema, 1, 0);
-            c->filledCount--;
-            sceKernelSignalSema(c->sema, 1);
+        if (MovieAudio_GetCount(movieAudio) > 0) {
+            MovieAudio_OutputCurrent(movieAudio);
+            sceKernelWaitSema(movieAudio->sema, 1, 0);
+            movieAudio->filledCount--;
+            sceKernelSignalSema(movieAudio->sema, 1);
             g_MovieAudioPlayed++;
         } else {
             g_MovieAudioMissed++;
@@ -163,7 +163,7 @@ int MovieAudio_ThreadMain(unsigned int argc, void *argpArg)
     }
     while (func_0899A090(0))
         sceKernelDelayThread(1000);
-    MovieSync_SetFlag((MovieSync *)c->sync, 0x80);
+    MovieSync_SetFlag((MovieSync *)movieAudio->sync, 0x80);
     sceKernelExitThread(0);
     return 0;
 }

@@ -34,10 +34,10 @@ void ParticleList_Spawn(void *s1, ParticleSpawn *particleSpawn)
         return;
     ParticlePool_Get(id);
     if (((S1 *)s1)->first >= 0) {
-        struct Particle *x = (Particle *)ParticlePool_Get(((S1 *)s1)->next);
+        struct Particle *particle = (Particle *)ParticlePool_Get(((S1 *)s1)->next);
         {
             short v = id;
-            x->next = v;
+            particle->next = v;
         }
 
         ((S1 *)s1)->next = id;
@@ -85,14 +85,14 @@ Particle *ParticleList_First(ParticleList *particleList)
 
 Particle *ParticleList_Next(ParticleList *particleList)
 {
-    struct Particle *r;
+    struct Particle *particle;
     if (particleList->nextIndex < 0)
         return 0;
     particleList->current = particleList->previous;
     particleList->previous = particleList->nextIndex;
-    r = (Particle *)ParticlePool_Get(particleList->previous);
-    particleList->nextIndex = r->next;
-    return r;
+    particle = (Particle *)ParticlePool_Get(particleList->previous);
+    particleList->nextIndex = particle->next;
+    return particle;
 }
 
 struct ParticleView : Particle {
@@ -110,28 +110,28 @@ struct ParticleListView {
     unsigned short count;
 };
 
-void ParticleList_RemoveCurrent(ParticleListView *s)
+void ParticleList_RemoveCurrent(ParticleListView *particleList)
 {
-    if (s == 0)
+    if (particleList == 0)
         return;
-    ParticleList_RemoveCurrentStub(s->previous);
-    if (s->previous == s->next)
-        s->next = s->current;
-    if (s->current >= 0) {
-        ParticleView *a = (ParticleView *)ParticlePool_Get(s->current);
-        ParticleView *b = (ParticleView *)ParticlePool_Get(s->previous);
-        a->Set(b->Get());
-        s->nextIndex = b->next;
-        ParticlePool_Free(s->previous);
-        s->previous = s->current;
+    ParticleList_RemoveCurrentStub(particleList->previous);
+    if (particleList->previous == particleList->next)
+        particleList->next = particleList->current;
+    if (particleList->current >= 0) {
+        ParticleView *particle = (ParticleView *)ParticlePool_Get(particleList->current);
+        ParticleView *b = (ParticleView *)ParticlePool_Get(particleList->previous);
+        particle->Set(b->Get());
+        particleList->nextIndex = b->next;
+        ParticlePool_Free(particleList->previous);
+        particleList->previous = particleList->current;
     } else {
-        ParticleView *b = (ParticleView *)ParticlePool_Get(s->previous);
-        s->first = s->nextIndex = b->next;
-        ParticlePool_Free(s->previous);
-        s->previous = -1;
+        ParticleView *particle = (ParticleView *)ParticlePool_Get(particleList->previous);
+        particleList->first = particleList->nextIndex = particle->next;
+        ParticlePool_Free(particleList->previous);
+        particleList->previous = -1;
     }
-    if (s->count > 0)
-        s->count--;
+    if (particleList->count > 0)
+        particleList->count--;
 }
 
 void ParticleList_RemoveCurrentStub(int arg0)

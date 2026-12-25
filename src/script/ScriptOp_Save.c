@@ -57,20 +57,20 @@ int *ScriptOp_Save(Script *script)
         break;
     case 4: {
         char buf[32];
-        ScriptTask *t;
+        ScriptTask *task;
         ScriptTask *m;
         GameState *gs;
         gs = 0;
-        t = 0;
+        task = 0;
         m = (ScriptTask *)Mem_New(0x140);
         gs = &g_GameState;
         if (m) {
             ScriptTask_Init(m);
-            t = m;
+            task = m;
         }
         gs->flags &= 0x800;
         sprintf(buf, D_08A1DDA8);
-        r = ScriptTask_LoadFile(t, buf);
+        r = ScriptTask_LoadFile(task, buf);
         script->res = r;
         script->res2 = r;
     }

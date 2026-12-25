@@ -24,7 +24,7 @@ typedef struct Emitter {
     unsigned char b0 : 1, mode : 2, b3 : 5;
 } Emitter;
 
-void Particle_GetAttachPos(Particle *o, Vec3 *out, Emitter *emitter, int unused, Model *m)
+void Particle_GetAttachPos(Particle *particle, Vec3 *out, Emitter *emitter, int unused, Model *model)
 {
     unsigned char mode = emitter->mode;
     Model *md;
@@ -38,15 +38,15 @@ void Particle_GetAttachPos(Particle *o, Vec3 *out, Emitter *emitter, int unused,
         return;
     }
     md = (Model *)EffectContext_GetEffect();
-    v = m ? o->previousPosition : o->position;
+    v = model ? particle->previousPosition : particle->position;
     id = PositionKeys_GetAttachKind((char *)emitter->name);
     switch (id) {
     case 6: {
-        Particle *q = (Particle *)ParticlePool_Get(o->parent);
+        Particle *q = (Particle *)ParticlePool_Get(particle->parent);
         if (q) {
-            Node *p = (Node *)ParticlePool_GetMatrixOrNull(q->node);
+            Node *node = (Node *)ParticlePool_GetMatrixOrNull(q->node);
             Vec3 t;
-            float x = p->x, y = p->y, z = p->z;
+            float x = node->x, y = node->y, z = node->z;
             Vfpu_Vec3Set(&t, x, y, z);
             Vfpu_Vec3Add(&v, &v, &t);
         }

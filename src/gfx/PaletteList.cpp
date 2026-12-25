@@ -105,32 +105,32 @@ struct E {
 
 inline PaletteListEntry *NewPool(int m)
 {
-    PaletteListEntry *r = 0;
+    PaletteListEntry *entry = 0;
     int n;
     int p = (int)Heap3_NewArrayTagged((n = m) * 8 + g_ArrayHeaderSize, 1);
     if (p) {
         int zd = g_ArrayHeaderSize;
-        r = (PaletteListEntry *)func_0898854C((char *)(p + zd), n, 8, (void (*)())PaletteSlot_Ctor, 0);
+        entry = (PaletteListEntry *)func_0898854C((char *)(p + zd), n, 8, (void (*)())PaletteSlot_Ctor, 0);
     }
-    return r;
+    return entry;
 }
 
 int PaletteList_CopyFromTextures(PaletteList *paletteList, void *e, int n, unsigned char pooled)
 {
     if (!((E *)e) || n <= 0)
         return 0;
-    PaletteListEntry *s;
+    PaletteListEntry *entry;
     if (pooled)
-        s = NewPool(n);
+        entry = NewPool(n);
     else
-        s = (PaletteListEntry *)__vec_new(0, n, 8, (void (*)())PaletteSlot_Ctor);
-    if (!s)
+        entry = (PaletteListEntry *)__vec_new(0, n, 8, (void (*)())PaletteSlot_Ctor);
+    if (!entry)
         return 0;
-    paletteList->entries = (PaletteListEntry *)s;
+    paletteList->entries = (PaletteListEntry *)entry;
     paletteList->count = n;
     for (int i = 0; i < n; i++) {
-        Hd *h = ((E *)e)[i].t->h;
-        int k = Palette_GetKind((Palette *)h);
+        Hd *header = ((E *)e)[i].t->h;
+        int k = Palette_GetKind((Palette *)header);
         switch (k) {
         case 0: {
             P0 *p;
@@ -138,7 +138,7 @@ int PaletteList_CopyFromTextures(PaletteList *paletteList, void *e, int n, unsig
                 p = new (1) P0;
             else
                 p = new P0;
-            if (p && Palette_Copy16x16((Palette *)h, p))
+            if (p && Palette_Copy16x16((Palette *)header, p))
                 ((PaletteListEntry *)paletteList->entries)[i].palette = p;
             ((PaletteListEntry *)paletteList->entries)[i].kind = k;
             break;
@@ -149,7 +149,7 @@ int PaletteList_CopyFromTextures(PaletteList *paletteList, void *e, int n, unsig
                 p = new (1) P1;
             else
                 p = new P1;
-            if (p && Palette_Copy16x32((Palette *)h, (int)p))
+            if (p && Palette_Copy16x32((Palette *)header, (int)p))
                 ((PaletteListEntry *)paletteList->entries)[i].palette = p;
             ((PaletteListEntry *)paletteList->entries)[i].kind = k;
             break;
@@ -160,7 +160,7 @@ int PaletteList_CopyFromTextures(PaletteList *paletteList, void *e, int n, unsig
                 p = new (1) P2;
             else
                 p = new P2;
-            if (p && Palette_Copy256x16((Palette *)h, p))
+            if (p && Palette_Copy256x16((Palette *)header, p))
                 ((PaletteListEntry *)paletteList->entries)[i].palette = p;
             ((PaletteListEntry *)paletteList->entries)[i].kind = k;
             break;
@@ -171,7 +171,7 @@ int PaletteList_CopyFromTextures(PaletteList *paletteList, void *e, int n, unsig
                 p = new (1) P3;
             else
                 p = new P3;
-            if (p && Palette_Copy256x32((Palette *)h, p))
+            if (p && Palette_Copy256x32((Palette *)header, p))
                 ((PaletteListEntry *)paletteList->entries)[i].palette = p;
             ((PaletteListEntry *)paletteList->entries)[i].kind = k;
             break;

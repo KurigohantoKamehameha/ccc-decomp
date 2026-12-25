@@ -175,20 +175,20 @@ void RenderTask_BuildMatrix(MobLayout *mobLayout, int i, RenderTask *renderTask,
         renderTask->flags |= 0x100;
     }
     for (k = 0; k < 3; k++) {
-        TaskWave *w = &renderTask->wave[k];
-        int fl = w->flags;
+        TaskWave *wave = &renderTask->wave[k];
+        int fl = wave->flags;
         for (int j = 0; j < 3; j++, fl >>= 1) {
             if (!(fl & 1))
                 continue;
             switch (j) {
             case 0:
-                r[k] += w->current;
+                r[k] += wave->current;
                 break;
             case 1:
-                s[k] += w->current / 100.0f;
+                s[k] += wave->current / 100.0f;
                 break;
             case 2:
-                t[k] += w->current;
+                t[k] += wave->current;
                 break;
             }
         }
@@ -218,8 +218,8 @@ void RenderTask_BuildMatrix(MobLayout *mobLayout, int i, RenderTask *renderTask,
     }
     if (renderTask->parent != -1) {
         Mat4A c;
-        RenderTask *p = &((RenderTask *)mobLayout->parts)[renderTask->parent];
-        memcpy(&c, ((Mat4A *)&p->matrix), 0x40);
+        RenderTask *task = &((RenderTask *)mobLayout->parts)[renderTask->parent];
+        memcpy(&c, ((Mat4A *)&task->matrix), 0x40);
         Vfpu_Mat4Mul(&m, &c, &m);
     } else if ((mobLayout->flags & 4) && !(renderTask->flags & 0x40)) {
         Mat4A c;
@@ -288,17 +288,17 @@ extern "C" {
 extern int (*D_08A2A178[1])(MobLayout *, Elem *);
 }
 
-void RenderTask_Draw(MobLayout *mobLayout, Elem *e)
+void RenderTask_Draw(MobLayout *mobLayout, Elem *element)
 {
     int r = 0;
-    if (e->cb != -1)
-        r = D_08A2A178[e->cb & 0xFFFF](mobLayout, e);
+    if (element->cb != -1)
+        r = D_08A2A178[element->cb & 0xFFFF](mobLayout, element);
     if (!r) {
         Vec4A v;
         Mat m;
         TexColorVertex vt[4];
-        memcpy(&m, e->mat, 0x40);
-        if (e->flags & 0x20) {
+        memcpy(&m, element->mat, 0x40);
+        if (element->flags & 0x20) {
             Vec2W a, b, d, q;
             d.x = m.t.x - ((Cam *)g_LayoutCamera)->x;
             d.y = m.t.y - ((Cam *)g_LayoutCamera)->y;
@@ -308,12 +308,12 @@ void RenderTask_Draw(MobLayout *mobLayout, Elem *e)
             m.t.y = a.y;
             if (((Cam *)g_LayoutCamera)->zoom != 1.0f)
                 Vfpu_Mat4Mul(&m, ((Mat *)&g_LayoutCameraMatrix), &m);
-            e->x = m.t.x;
-            e->y = m.t.y;
-            e->z = ((FMat *)&m)->z;
+            element->x = m.t.x;
+            element->y = m.t.y;
+            element->z = ((FMat *)&m)->z;
         }
-        if (e->u.c[3] && !(e->flags & 4)) {
-            TexRef *img = TexBank_GetImage(e->icon);
+        if (element->u.c[3] && !(element->flags & 4)) {
+            TexRef *img = TexBank_GetImage(element->icon);
             if (img) {
                 int i;
                 v.x = -(float)img->halfWidth;
@@ -349,7 +349,7 @@ void RenderTask_Draw(MobLayout *mobLayout, Elem *e)
                 vt[3].y = v.y;
                 vt[3].z = v.z;
                 for (i = 0; i < 4; i++)
-                    vt[i].color = e->u.color;
+                    vt[i].color = element->u.color;
                 vt[0].u = 0.0f;
                 vt[0].v = 0.0f;
                 vt[1].u = img->width;
@@ -359,9 +359,11 @@ void RenderTask_Draw(MobLayout *mobLayout, Elem *e)
                 vt[3].u = img->width;
                 vt[3].v = img->height;
                 if (((Tex *)img->texture) && (((Tex *)img->texture)->sub->flags & 1))
-                    Gfx_DrawTiledImage(vt, e->blend, e->flip, e->icon, mobLayout->layer, e->priority, 0.0f, 0.0f);
+                    Gfx_DrawTiledImage(vt, element->blend, element->flip, element->icon, mobLayout->layer,
+                        element->priority, 0.0f, 0.0f);
                 else
-                    Gfx_DrawPoly(vt, e->blend, e->flip, e->icon, mobLayout->layer, e->priority, 0.0f, 0.0f);
+                    Gfx_DrawPoly(vt, element->blend, element->flip, element->icon, mobLayout->layer, element->priority,
+                        0.0f, 0.0f);
             }
         }
     }
@@ -490,27 +492,27 @@ void RenderTask_UpdateAll(MobLayout *o)
             bits >>= 1;
         }
         for (k = 0; k < 3; k++) {
-            TaskPosTrack *t = &e->position[k];
-            bits = t->flags;
+            TaskPosTrack *track = &e->position[k];
+            bits = track->flags;
             for (j = 0; j < 6; j++) {
                 if (bits & 1)
                     switch (j) {
                     case 0:
-                        LINEAR(t, 1) break;
+                        LINEAR(track, 1) break;
                     case 1:
-                        EASEIN(t, 2) break;
+                        EASEIN(track, 2) break;
                     case 2:
-                        EASEOUT(t, 4) break;
+                        EASEOUT(track, 4) break;
                     case 3:
-                        t->current += t->offset * Fix(o->speed);
-                        if (t->current <= t->from)
-                            t->current += t->to - t->from;
-                        if (t->current > t->to)
-                            t->current += t->from - t->to;
+                        track->current += track->offset * Fix(o->speed);
+                        if (track->current <= track->from)
+                            track->current += track->to - track->from;
+                        if (track->current > track->to)
+                            track->current += track->from - track->to;
                         e->flags |= 2;
                         break;
                     case 5:
-                        t->current += t->offset * Fix(o->speed);
+                        track->current += track->offset * Fix(o->speed);
                         e->flags |= 2;
                         break;
                     }
@@ -518,45 +520,45 @@ void RenderTask_UpdateAll(MobLayout *o)
             }
         }
         for (k = 0; k < 3; k++) {
-            TaskTrack *t = &e->scale[k];
-            bits = t->flags;
+            TaskTrack *track = &e->scale[k];
+            bits = track->flags;
             for (j = 0; j < 3; j++) {
                 if (bits & 1)
                     switch (j) {
                     case 0:
-                        LINEAR(t, 1) break;
+                        LINEAR(track, 1) break;
                     case 1:
-                        EASEIN(t, 2) break;
+                        EASEIN(track, 2) break;
                     case 2:
-                        EASEOUT(t, 4) break;
+                        EASEOUT(track, 4) break;
                     }
                 bits >>= 1;
             }
         }
         for (k = 0; k < 3; k++) {
-            TaskTrack *t = &e->rotation[k];
-            bits = t->flags;
+            TaskTrack *track = &e->rotation[k];
+            bits = track->flags;
             for (j = 0; j < 4; j++) {
                 if (bits & 1)
                     switch (j) {
                     case 0:
-                        t->current += t->from * Fix(o->speed);
-                        t->current = Wrap(t->current);
+                        track->current += track->from * Fix(o->speed);
+                        track->current = Wrap(track->current);
                         e->flags |= 2;
                         break;
                     case 1:
-                        LINEAR(t, 2) break;
+                        LINEAR(track, 2) break;
                     case 2:
-                        EASEIN(t, 4) break;
+                        EASEIN(track, 4) break;
                     case 3:
-                        EASEOUT(t, 8) break;
+                        EASEOUT(track, 8) break;
                     }
                 bits >>= 1;
             }
         }
         for (k = 0; k < 3; k++) {
-            TaskWave *w = &e->wave[k];
-            bits = w->flags;
+            TaskWave *wave = &e->wave[k];
+            bits = wave->flags;
             for (j = 0; j < 3; j++) {
                 if (bits & 1)
                     switch (j) {
@@ -564,9 +566,9 @@ void RenderTask_UpdateAll(MobLayout *o)
                     case 1:
                     case 2: {
                         float dt = (float)o->speed / 256.0f;
-                        w->current = w->amplitude * sinf(w->angle * 0.017453292f);
-                        w->angle += w->speed * dt;
-                        w->amplitude -= dt * (w->amplitude - w->amplitude * w->damping);
+                        wave->current = wave->amplitude * sinf(wave->angle * 0.017453292f);
+                        wave->angle += wave->speed * dt;
+                        wave->amplitude -= dt * (wave->amplitude - wave->amplitude * wave->damping);
                         e->flags |= 2;
                         break;
                     }
@@ -779,18 +781,18 @@ typedef struct DrawCircleGradientB {
 extern "C" {
 int RenderTask_DrawCircleGradient(MobLayout *mobLayout, DrawCircleGradientB *b)
 {
-    DrawCircleGradientC *c = b->data;
+    DrawCircleGradientC *data = b->data;
     int r = 1;
     if (b->color.b.on) {
         Mat4 m;
         K k0, k1;
         memcpy(&m, &b->matrix, sizeof(Mat4));
         RenderTask_ApplyCamera((Mat4A *)&m, (RenderTask *)b);
-        k0.i = c->centerColor.i;
-        k1.i = c->edgeColor.i;
-        k0.c.a = c->centerColor.c.a * (float)b->color.b.on / 255.0f;
-        k1.c.a = c->edgeColor.c.a * (float)b->color.b.on / 255.0f;
-        Gfx_DrawCircleGradient(m.m[12], m.m[13], b->baseScaleX, b->baseScaleY, c->radius, c->segments, k0.i, k1.i,
+        k0.i = data->centerColor.i;
+        k1.i = data->edgeColor.i;
+        k0.c.a = data->centerColor.c.a * (float)b->color.b.on / 255.0f;
+        k1.c.a = data->edgeColor.c.a * (float)b->color.b.on / 255.0f;
+        Gfx_DrawCircleGradient(m.m[12], m.m[13], b->baseScaleX, b->baseScaleY, data->radius, data->segments, k0.i, k1.i,
             b->blend, b->frame, mobLayout->layer, b->priority);
     }
     return r;
@@ -883,19 +885,19 @@ typedef struct DrawRingGradientB {
 extern "C" {
 int RenderTask_DrawRingGradient(MobLayout *mobLayout, DrawRingGradientB *b)
 {
-    DrawRingGradientC *c = b->data;
+    DrawRingGradientC *data = b->data;
     int r = 1;
     if (b->color.b.on) {
         K k0, k1;
         Mat4A m;
         memcpy(&m, &b->matrix, sizeof(Mat4A));
         RenderTask_ApplyCamera(&m, (RenderTask *)b);
-        k0.i = c->color1.i;
-        k1.i = c->color2.i;
-        k0.c.a = c->color1.c.a * (float)b->color.b.on / 255.0f;
-        k1.c.a = c->color2.c.a * (float)b->color.b.on / 255.0f;
-        Gfx_DrawRingGradient(m.m[12], m.m[13], b->baseScaleX, b->baseScaleY, c->radius, c->radius2, c->segments, k0.i,
-            k1.i, b->blend, b->frame, mobLayout->layer, b->priority);
+        k0.i = data->color1.i;
+        k1.i = data->color2.i;
+        k0.c.a = data->color1.c.a * (float)b->color.b.on / 255.0f;
+        k1.c.a = data->color2.c.a * (float)b->color.b.on / 255.0f;
+        Gfx_DrawRingGradient(m.m[12], m.m[13], b->baseScaleX, b->baseScaleY, data->radius, data->radius2,
+            data->segments, k0.i, k1.i, b->blend, b->frame, mobLayout->layer, b->priority);
     }
     return r;
 }
@@ -1003,7 +1005,7 @@ int RenderTask_DrawType21Stub(void)
 
 int RenderTask_DrawDialogMob(void *o, RenderTask *renderTask)
 {
-    MobLayout *l = (MobLayout *)renderTask->data;
+    MobLayout *layout = (MobLayout *)renderTask->data;
     int r = 1;
     int i;
     int w;
@@ -1017,10 +1019,10 @@ int RenderTask_DrawDialogMob(void *o, RenderTask *renderTask)
         w = MAX(w, a);
     if (b > 0)
         w = MAX(w, b);
-    l->layer = w;
-    for (i = 0; i < l->count; i++)
-        ((RenderTask *)l->parts)[i].priority = 8;
-    Mob_Draw((Script *)l, 0.0f, 0.0f, 0);
+    layout->layer = w;
+    for (i = 0; i < layout->count; i++)
+        ((RenderTask *)layout->parts)[i].priority = 8;
+    Mob_Draw((Script *)layout, 0.0f, 0.0f, 0);
     return r;
 }
 

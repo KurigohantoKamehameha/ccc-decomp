@@ -12,11 +12,11 @@ struct VE {
     char p[3];
 };
 
-int Trail_CountActive(Trail *v)
+int Trail_CountActive(Trail *trail)
 {
     int c = 0;
-    for (unsigned i = 0; i < v->count; i++)
-        if (((struct VE *)v->segments)[i].f)
+    for (unsigned i = 0; i < trail->count; i++)
+        if (((struct VE *)trail->segments)[i].f)
             c++;
     return c;
 }
@@ -34,23 +34,23 @@ typedef struct TrailView {
     unsigned char a;
 } TrailView;
 
-int Trail_BuildVertices(Trail *t, TrailView *v, Rgba *rgba, int arg3)
+int Trail_BuildVertices(Trail *trail, TrailView *v, Rgba *rgba, int arg3)
 {
     float inv = 0.0f;
     int cnt = 0;
     unsigned int i;
-    for (i = 0; i < t->count; i++) {
-        if (((Seg *)t->segments)[i].on) {
-            inv = 1.0f / ((Seg *)t->segments)[i].len;
+    for (i = 0; i < trail->count; i++) {
+        if (((Seg *)trail->segments)[i].on) {
+            inv = 1.0f / ((Seg *)trail->segments)[i].len;
             break;
         }
     }
-    for (i = 0; i < t->count; i++) {
-        if (((Seg *)t->segments)[i].on) {
+    for (i = 0; i < trail->count; i++) {
+        if (((Seg *)trail->segments)[i].on) {
             unsigned char a;
-            sceVfpuMemcpy((unsigned int *)&v[cnt], (const unsigned int *)(((Seg *)t->segments)[i].a), 12);
-            Vfpu_Vec3Sub(&v[cnt + 1], ((Seg *)t->segments)[i].a, ((Seg *)t->segments)[i].b);
-            a = rgba->a * (1.0f - ((Seg *)t->segments)[i].len * inv);
+            sceVfpuMemcpy((unsigned int *)&v[cnt], (const unsigned int *)(((Seg *)trail->segments)[i].a), 12);
+            Vfpu_Vec3Sub(&v[cnt + 1], ((Seg *)trail->segments)[i].a, ((Seg *)trail->segments)[i].b);
+            a = rgba->a * (1.0f - ((Seg *)trail->segments)[i].len * inv);
             v[cnt].a = a;
             v[cnt + 1].a = a;
             cnt += 2;
@@ -78,28 +78,28 @@ Trail *Trail_New(int n, const Vec3 *v)
     R<Trail> rt;
     R<const Vec3> rv(v);
     I rn(n);
-    Trail *t;
-    t = (Trail *)EffectHeap_New(sizeof(Trail));
-    rt.p = t;
-    sceVfpuMemset((unsigned char *)t, 0, sizeof(Trail));
-    t = rt.p;
+    Trail *trail;
+    trail = (Trail *)EffectHeap_New(sizeof(Trail));
+    rt.p = trail;
+    sceVfpuMemset((unsigned char *)trail, 0, sizeof(Trail));
+    trail = rt.p;
     v = rv.p;
     n = rn.v;
-    if (t) {
+    if (trail) {
         unsigned int sz;
         void *b;
         rn.v = n;
         rv.p = v;
         sz = n * 32;
-        rt.p = t;
+        rt.p = trail;
         b = EffectHeap_New(sz);
         rt.p->segments = b;
         sceVfpuMemset((unsigned char *)b, 0, sz);
         sceVfpuMemcpy((unsigned int *)&rt.p->axis, (const unsigned int *)rv.p, sizeof(Vec3));
-        t = rt.p;
-        t->count = rn.v;
+        trail = rt.p;
+        trail->count = rn.v;
     }
-    return t;
+    return trail;
 }
 
 void Trail_Delete(Trail *p0)
@@ -129,18 +129,18 @@ typedef struct E {
     char p2[3];
 } E;
 
-void Trail_DropOldest(Trail *s, float arg1)
+void Trail_DropOldest(Trail *trail, float arg1)
 {
     unsigned int i;
-    if (!(s->flags & 4))
-        s->flags |= 4;
-    if (Trail_CountActive(s) < 2) {
-        s->flags |= 2;
+    if (!(trail->flags & 4))
+        trail->flags |= 4;
+    if (Trail_CountActive(trail) < 2) {
+        trail->flags |= 2;
         return;
     }
-    for (i = 0; i < s->count; i++) {
-        if (((E *)s->segments)[i].on) {
-            ((E *)s->segments)[i].on = 0;
+    for (i = 0; i < trail->count; i++) {
+        if (((E *)trail->segments)[i].on) {
+            ((E *)trail->segments)[i].on = 0;
             break;
         }
     }
@@ -185,56 +185,56 @@ inline unsigned Col2(unsigned char *c)
     return r;
 }
 
-void Trail_DrawStrip(Trail *o, unsigned char type, unsigned char n, unsigned char *c)
+void Trail_DrawStrip(Trail *trail, unsigned char type, unsigned char n, unsigned char *c)
 {
     Mat4A m;
     int i;
     G24 *g;
-    if (Trail_CountActive(o) < 2 || n <= 0 || c[3] == 0)
+    if (Trail_CountActive(trail) < 2 || n <= 0 || c[3] == 0)
         return;
-    Vtx *v = (Vtx *)EffectHeap_New(o->count * 48);
-    if (v) {
+    Vtx *vertex = (Vtx *)EffectHeap_New(trail->count * 48);
+    if (vertex) {
         sceGuDisable(5);
         Vfpu_Mat4Identity(&m);
         sceGuSetMatrix(2, &m);
         switch (type) {
         case 0: {
-            int cnt = Trail_BuildVertices(o, (TrailView *)v, (Rgba *)c, n);
+            int cnt = Trail_BuildVertices(trail, (TrailView *)vertex, (Rgba *)c, n);
             G16 *g = (G16 *)sceGuGetMemory(cnt * sizeof(G16));
             int last = cnt - 2;
             for (i = 0; i < cnt; i++) {
                 g[i].c = Col(c);
-                g[i].pos = v[i].pos;
+                g[i].pos = vertex[i].pos;
             }
             sceGuDrawArray(4, (void *)0x19C, last, 0, g);
             break;
         }
         case 1: {
-            int cnt = Trail_BuildTexVertices(o, (TrailView *)v, (Rgba *)c, n);
+            int cnt = Trail_BuildTexVertices(trail, (TrailView *)vertex, (Rgba *)c, n);
             g = (G24 *)sceGuGetMemory(cnt * sizeof(G24));
             int last = cnt - 2;
             for (i = 0; i < cnt; i++) {
-                g[i].u = v[i].u;
-                g[i].v = v[i].v;
+                g[i].u = vertex[i].u;
+                g[i].v = vertex[i].v;
                 g[i].c = Col2(c);
-                g[i].pos = v[i].pos;
+                g[i].pos = vertex[i].pos;
             }
             sceGuDrawArray(4, (void *)0x19F, last, 0, g);
             break;
         }
         case 2: {
-            int cnt = Trail_BuildTexVertices(o, (TrailView *)v, (Rgba *)c, n);
+            int cnt = Trail_BuildTexVertices(trail, (TrailView *)vertex, (Rgba *)c, n);
             g = (G24 *)sceGuGetMemory(cnt * sizeof(G24));
             for (i = 0; i < cnt; i++) {
-                g->u = v->u;
-                g->v = v->v;
+                g->u = vertex->u;
+                g->v = vertex->v;
                 g->c = Col(c);
-                g->pos = v->pos;
+                g->pos = vertex->pos;
             }
             sceGuDrawArray(4, (void *)0x19F, cnt, 0, g);
             break;
         }
         }
     }
-    EffectHeap_Free(v);
+    EffectHeap_Free(vertex);
 }

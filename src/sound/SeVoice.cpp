@@ -137,22 +137,22 @@ void SeVoice_FadeVolume(int p0, int p1, int p2)
         return;
     i = i * 0x2C;
     if (p2 == 0) {
-        SeVoices *p;
+        SeVoices *seVoices;
         func_0899B81C(((SeVoices *)(((char *)g_SeVoices) + i))->voices[0].handle, p1);
         func_0899B93C(((SeVoices *)(((char *)g_SeVoices) + i))->voices[0].handle, p1);
-        p = (SeVoices *)(((char *)g_SeVoices) + i);
-        p->voices[0].volume = p1;
-        p->voices[0].targetVolume = p1;
+        seVoices = (SeVoices *)(((char *)g_SeVoices) + i);
+        seVoices->voices[0].volume = p1;
+        seVoices->voices[0].targetVolume = p1;
         return;
     }
     {
-        SeVoices *p = (SeVoices *)(((char *)g_SeVoices) + i);
+        SeVoices *seVoices = (SeVoices *)(((char *)g_SeVoices) + i);
         float inv = 1.0f / (float)p2;
-        p->voices[0].fade = p2 | 0x30000;
-        p->voices[0].current = 0.0f;
-        p->voices[0].step = inv;
-        p->voices[0].targetVolume = p1;
-        p->voices[0].startVolume = p->voices[0].volume;
+        seVoices->voices[0].fade = p2 | 0x30000;
+        seVoices->voices[0].current = 0.0f;
+        seVoices->voices[0].step = inv;
+        seVoices->voices[0].targetVolume = p1;
+        seVoices->voices[0].startVolume = seVoices->voices[0].volume;
     }
 }
 
@@ -280,17 +280,17 @@ struct Tone {
     int f4;
 };
 
-inline void Chan_Start(struct SeVoice *c, SeVoices *m, unsigned char on)
+inline void Chan_Start(struct SeVoice *seVoice, SeVoices *seVoices, unsigned char on)
 {
-    m->serial++;
-    c->used = on;
-    c->serial = m->serial;
-    c->f24 = on;
+    seVoices->serial++;
+    seVoice->used = on;
+    seVoice->serial = seVoices->serial;
+    seVoice->f24 = on;
 }
 
 int SeVoice_Play(int bank, int prog, int tone, int fade, int vol, int pan, unsigned char single)
 {
-    struct SeVoice *c = 0;
+    struct SeVoice *seVoice = 0;
     bool found = false;
     if (single) {
         for (int i = 0; i < 32; i++) {
@@ -298,14 +298,14 @@ int SeVoice_Play(int bank, int prog, int tone, int fade, int vol, int pan, unsig
                 g_SeVoices->voices[i].program == prog && g_SeVoices->voices[i].tone == tone) {
                 Sound_StopNote(g_SeVoices->voices[i].serial, 0);
                 found = true;
-                c = &g_SeVoices->voices[i];
+                seVoice = &g_SeVoices->voices[i];
             }
         }
     }
     if (!found) {
         for (int i = 0; i < 32; i++) {
             if (!g_SeVoices->voices[i].used) {
-                c = &g_SeVoices->voices[i];
+                seVoice = &g_SeVoices->voices[i];
                 found = true;
                 break;
             }
@@ -316,25 +316,25 @@ int SeVoice_Play(int bank, int prog, int tone, int fade, int vol, int pan, unsig
     struct Tone t;
     t.volL = fade > 0 ? 0 : (unsigned char)vol;
     t.panL = pan;
-    SeVoices *m = g_SeVoices;
+    SeVoices *seVoices = g_SeVoices;
     t.volR = fade > 0 ? 0 : (unsigned char)vol;
     t.panR = pan;
     t.f4 = 0;
-    c->startVolume = fade > 0 ? 0 : (unsigned char)vol;
-    c->targetVolume = vol;
-    c->volume = fade > 0 ? 0 : (unsigned char)vol;
-    c->fade = fade | (fade > 0 ? 0x20000 : 0x80000);
-    c->step = fade > 0 ? 1.0f / (float)fade : 0.0f;
-    c->current = 0.0f;
-    c->bank = bank;
-    c->program = prog;
-    c->tone = tone;
-    int h = sceSsNoteOnByTone(c->bank, c->tone, 0x40, m->serial + 1, &t);
+    seVoice->startVolume = fade > 0 ? 0 : (unsigned char)vol;
+    seVoice->targetVolume = vol;
+    seVoice->volume = fade > 0 ? 0 : (unsigned char)vol;
+    seVoice->fade = fade | (fade > 0 ? 0x20000 : 0x80000);
+    seVoice->step = fade > 0 ? 1.0f / (float)fade : 0.0f;
+    seVoice->current = 0.0f;
+    seVoice->bank = bank;
+    seVoice->program = prog;
+    seVoice->tone = tone;
+    int h = sceSsNoteOnByTone(seVoice->bank, seVoice->tone, 0x40, seVoices->serial + 1, &t);
     if (h < 0)
         return 0;
     int handle = SeVoice_FindFirstBit(h << 1);
-    m = g_SeVoices;
-    c->handle = handle;
-    Chan_Start(c, m, 1);
-    return c->serial;
+    seVoices = g_SeVoices;
+    seVoice->handle = handle;
+    Chan_Start(seVoice, seVoices, 1);
+    return seVoice->serial;
 }

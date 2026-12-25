@@ -41,18 +41,18 @@ extern ScreenFilter g_SavedScreenFilter;
 
 void FieldScreen_SaveOrRestore(unsigned char restore)
 {
-    ScreenFilter *a = (ScreenFilter *)ScreenFilter_Get();
-    FieldWave *b = (FieldWave *)BgField_GetWave();
+    ScreenFilter *screenFilter = (ScreenFilter *)ScreenFilter_Get();
+    FieldWave *fieldWave = (FieldWave *)BgField_GetWave();
     C *c = (C *)BgField_GetFog();
     if (!restore) {
-        g_SavedFieldState.waveOn = b->on;
-        g_SavedFieldState.waveAmplitude = b->amplitude;
-        g_SavedFieldState.waveSpeed = b->speed;
-        g_SavedFieldState.wavePhase = b->phase;
-        g_SavedFieldState.waveStep = b->step;
-        g_SavedFieldState.waveColor = b->color;
-        g_SavedFieldState.waveFade = b->fade;
-        g_SavedFieldState.waveSteps = b->steps;
+        g_SavedFieldState.waveOn = fieldWave->on;
+        g_SavedFieldState.waveAmplitude = fieldWave->amplitude;
+        g_SavedFieldState.waveSpeed = fieldWave->speed;
+        g_SavedFieldState.wavePhase = fieldWave->phase;
+        g_SavedFieldState.waveStep = fieldWave->step;
+        g_SavedFieldState.waveColor = fieldWave->color;
+        g_SavedFieldState.waveFade = fieldWave->fade;
+        g_SavedFieldState.waveSteps = fieldWave->steps;
         g_SavedFieldState.fogOn = c->on;
         g_SavedFieldState.fogColor = c->color;
         g_SavedFieldState.fogNear = c->near;
@@ -62,20 +62,20 @@ void FieldScreen_SaveOrRestore(unsigned char restore)
         g_SavedFieldState.bloomBrightness = g_GameState.screenParams[1];
         g_SavedFieldState.bloomSmoothing = g_GameState.screenParams[2];
         g_SavedFieldState.bloomAlpha = g_GameState.screenParams[3];
-        g_SavedScreenFilter.on = a->on;
-        g_SavedScreenFilter.blend = a->blend;
-        memcpy(g_SavedScreenFilter.colors, a->colors, sizeof(a->colors));
+        g_SavedScreenFilter.on = screenFilter->on;
+        g_SavedScreenFilter.blend = screenFilter->blend;
+        memcpy(g_SavedScreenFilter.colors, screenFilter->colors, sizeof(screenFilter->colors));
     } else {
-        a->on = g_SavedScreenFilter.on;
-        a->blend = g_SavedScreenFilter.blend;
-        b->on = g_SavedFieldState.waveOn;
-        b->amplitude = g_SavedFieldState.waveAmplitude;
-        b->speed = g_SavedFieldState.waveSpeed;
-        b->phase = g_SavedFieldState.wavePhase;
-        b->step = g_SavedFieldState.waveStep;
-        b->color = g_SavedFieldState.waveColor;
-        b->fade = g_SavedFieldState.waveFade;
-        b->steps = g_SavedFieldState.waveSteps;
+        screenFilter->on = g_SavedScreenFilter.on;
+        screenFilter->blend = g_SavedScreenFilter.blend;
+        fieldWave->on = g_SavedFieldState.waveOn;
+        fieldWave->amplitude = g_SavedFieldState.waveAmplitude;
+        fieldWave->speed = g_SavedFieldState.waveSpeed;
+        fieldWave->phase = g_SavedFieldState.wavePhase;
+        fieldWave->step = g_SavedFieldState.waveStep;
+        fieldWave->color = g_SavedFieldState.waveColor;
+        fieldWave->fade = g_SavedFieldState.waveFade;
+        fieldWave->steps = g_SavedFieldState.waveSteps;
         c->on = g_SavedFieldState.fogOn;
         c->color = g_SavedFieldState.fogColor;
         c->near = g_SavedFieldState.fogNear;

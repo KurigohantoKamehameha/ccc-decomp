@@ -44,14 +44,14 @@ inline void *New(unsigned size)
 
 inline Elem *NewPool(int c)
 {
-    Elem *r = 0;
+    Elem *element = 0;
     int n;
     int p = (int)New((n = c) * sizeof(Elem) + g_ArrayHeaderSize);
     if (p) {
         int zd = g_ArrayHeaderSize;
-        r = (Elem *)func_0898854C((char *)(p + zd), n, sizeof(Elem), UvAnimData_Ctor, 0);
+        element = (Elem *)func_0898854C((char *)(p + zd), n, sizeof(Elem), UvAnimData_Ctor, 0);
     }
-    return r;
+    return element;
 }
 
 void *UvAnimPak_Load(const char *name, unsigned char pooled)
@@ -124,7 +124,7 @@ struct T {
     int count;
 };
 
-int UvAnimPak_Play(void *t, Model *x, int id, float f)
+int UvAnimPak_Play(void *t, Model *model, int id, float f)
 {
     E *e = 0;
     if ((T *)t) {
@@ -137,7 +137,7 @@ int UvAnimPak_Play(void *t, Model *x, int id, float f)
             }
         }
     }
-    x->uvTime = f;
-    Model_SetUvAnim(x, (int *)e);
+    model->uvTime = f;
+    Model_SetUvAnim(model, (int *)e);
     return 1;
 }

@@ -42,19 +42,19 @@ void EffectScreen_DrawNoise(unsigned char alpha)
     for (x = 0, i = 0; i < 30; i++, x += 16) {
         for (y = 0, j = 0; j < 17; j++, y += 16) {
             int glyph = Random_Next() & 3;
-            Vtx *v = (Vtx *)sceGuGetMemory(0xC0);
+            Vtx *vertex = (Vtx *)sceGuGetMemory(0xC0);
             int n = 0;
             for (k = 0; k < 256; k++) {
                 int c = D_08A2A400[glyph][k];
                 if (c) {
-                    v[n].color = alpha << 24 | c;
-                    v[n].x = x + k % 16;
-                    v[n].y = y + k / 16;
-                    v[n].z = 0;
+                    vertex[n].color = alpha << 24 | c;
+                    vertex[n].x = x + k % 16;
+                    vertex[n].y = y + k / 16;
+                    vertex[n].z = 0;
                     n++;
                 }
             }
-            sceGuDrawArrayN(0, 0x80011C, 1, 0x10, 0, v);
+            sceGuDrawArrayN(0, 0x80011C, 1, 0x10, 0, vertex);
         }
     }
 }
@@ -153,7 +153,7 @@ void EffectScreen_DrawDistortion(Vec3 pp, Vec3 ps, int col, int arg3)
 {
     float px, py, wx, wy, w, h, cx, cy, xs, ys, t, r, u, tv, x, y;
     int ny, n;
-    TexVertex *v, *q;
+    TexVertex *vertex, *q;
     Setup();
     sceGuTexOffset(0.0f, 0.0f);
     w = 512.0f;
@@ -169,34 +169,34 @@ void EffectScreen_DrawDistortion(Vec3 pp, Vec3 ps, int col, int arg3)
     ys = h * wy / h;
     n = Ceil(t) * 2 + 2;
     ny = Ceil(w / xs);
-    v = (TexVertex *)sceGuGetMemory((n + ny * 2) * sizeof(TexVertex));
-    v->u = px / w;
-    v->v = py / w;
-    v->x = px;
-    v->y = py;
-    v->z = 0.0f;
+    vertex = (TexVertex *)sceGuGetMemory((n + ny * 2) * sizeof(TexVertex));
+    vertex->u = px / w;
+    vertex->v = py / w;
+    vertex->x = px;
+    vertex->y = py;
+    vertex->z = 0.0f;
     n = 1;
-    q = v + 1;
+    q = vertex + 1;
     for (t = 0.0f; t < w; t += wx) {
         r = Random_Float01();
-        u = t / w - r * wy * ((t - v->x) / cx);
-        tv = 1.0f - r * ys * ((w - v->y) / cy);
+        u = t / w - r * wy * ((t - vertex->x) / cx);
+        tv = 1.0f - r * ys * ((w - vertex->y) / cy);
         VTX(q, u, tv, t, h);
     }
     for (t = 0.0f; t < h; t += xs) {
         r = Random_Float01();
         tv = 1.0f - t / h;
-        u = 1.0f - r * wy * ((w - v->x) / cx);
+        u = 1.0f - r * wy * ((w - vertex->x) / cx);
         y = h - t;
-        tv -= r * ys * ((y - v->y) / cy);
+        tv -= r * ys * ((y - vertex->y) / cy);
         VTX(q, u, tv, w, y);
     }
     for (t = 0.0f; t < w; t += wx) {
         r = Random_Float01();
         x = w - t;
-        u = 1.0f - t / w - r * wy * ((x - v->x) / cx);
+        u = 1.0f - t / w - r * wy * ((x - vertex->x) / cx);
         tv = 0.0f;
-        tv += r * ys * v->y / cy;
+        tv += r * ys * vertex->y / cy;
         VTX(q, u, tv, x, 0.0f);
     }
     for (t = 0.0f; t < h; t += xs) {
@@ -206,17 +206,17 @@ void EffectScreen_DrawDistortion(Vec3 pp, Vec3 ps, int col, int arg3)
         tv = t / w - r * ys * ((t - py) / cy);
         VTX(q, u, tv, 0.0f, t);
     }
-    q->u = v[1].u;
-    q->v = v[1].v;
-    q->x = v[1].x;
-    q->y = v[1].y;
-    q->z = v[1].z;
+    q->u = vertex[1].u;
+    q->v = vertex[1].v;
+    q->x = vertex[1].x;
+    q->y = vertex[1].y;
+    q->z = vertex[1].z;
     n++;
     sceGuTexWrap(1, 1);
     sceGuEnable(4);
     sceGuEnable(9);
     sceGuColor(col);
-    sceGuDrawArray(5, (void *)0x183, n, 0, v);
+    sceGuDrawArray(5, (void *)0x183, n, 0, vertex);
 }
 
 typedef struct DrawKind9Vtx {
@@ -252,7 +252,7 @@ void EffectScreen_DrawKind9(void *s)
     int st = (int)sceGuGetAllStatus();
     int n, ny, r, g, b, a;
     float w, h, sp, wx, zoom, wy, hx, hy, zx, zy, t, u, tv, x, y;
-    DrawKind9Vtx *v, *q;
+    DrawKind9Vtx *vertex, *q;
     Set(&at, 0.0f, 0.0f, 0.0f);
     Set(&eye, 0.0f, 0.0f, 1.0f);
     Set(&up, 0.0f, 1.0f, 0.0f);
@@ -293,32 +293,32 @@ void EffectScreen_DrawKind9(void *s)
     zy = w * zoom / h;
     int nx = Ceil(t) * 2 + 2;
     ny = Ceil(h / wy);
-    v = (DrawKind9Vtx *)sceGuGetMemory((nx + ny * 2) * sizeof(DrawKind9Vtx));
-    v->u = pos.x / w;
-    v->v = pos.y / h;
-    v->x = pos.x;
-    v->y = pos.y;
-    v->z = 0.0f;
-    v->color = b << 16 | g << 8 | r;
+    vertex = (DrawKind9Vtx *)sceGuGetMemory((nx + ny * 2) * sizeof(DrawKind9Vtx));
+    vertex->u = pos.x / w;
+    vertex->v = pos.y / h;
+    vertex->x = pos.x;
+    vertex->y = pos.y;
+    vertex->z = 0.0f;
+    vertex->color = b << 16 | g << 8 | r;
     n = 1;
-    q = v + 1;
+    q = vertex + 1;
     for (t = 0.0f; t < w; t += wx) {
-        u = t / w - ((Arg *)s)->amount * zoom * ((t - v->x) / hx);
-        tv = 1.0f - ((Arg *)s)->amount * zy * ((h - v->y) / hy);
+        u = t / w - ((Arg *)s)->amount * zoom * ((t - vertex->x) / hx);
+        tv = 1.0f - ((Arg *)s)->amount * zy * ((h - vertex->y) / hy);
         DrawKind9VTX(q, u, tv, (float)(int)t, (float)(int)h);
     }
     for (t = 0.0f; t < h; t += wy) {
         tv = 1.0f - t / h;
-        u = 1.0f - ((Arg *)s)->amount * zoom * ((w - v->x) / hx);
+        u = 1.0f - ((Arg *)s)->amount * zoom * ((w - vertex->x) / hx);
         y = h - t;
-        tv -= ((Arg *)s)->amount * zy * ((y - v->y) / hy);
+        tv -= ((Arg *)s)->amount * zy * ((y - vertex->y) / hy);
         DrawKind9VTX(q, u, tv, (float)(int)w, (float)(int)y);
     }
     for (t = 0.0f; t < w; t += wx) {
         x = w - t;
-        u = 1.0f - t / w - ((Arg *)s)->amount * zoom * ((x - v->x) / hx);
+        u = 1.0f - t / w - ((Arg *)s)->amount * zoom * ((x - vertex->x) / hx);
         tv = 0.0f;
-        tv += ((Arg *)s)->amount * zy * v->y / hy;
+        tv += ((Arg *)s)->amount * zy * vertex->y / hy;
         DrawKind9VTX(q, u, tv, (float)(int)x, 0.0f);
     }
     for (t = 0.0f; t < h; t += wy) {
@@ -327,17 +327,17 @@ void EffectScreen_DrawKind9(void *s)
         tv = t / h - ((Arg *)s)->amount * zy * ((t - pos.y) / hy);
         DrawKind9VTX(q, u, tv, 0.0f, (float)(int)t);
     }
-    q->u = v[1].u;
-    q->v = v[1].v;
-    q->x = v[1].x;
-    q->y = v[1].y;
-    q->z = v[1].z;
-    q->color = v[1].color;
+    q->u = vertex[1].u;
+    q->v = vertex[1].v;
+    q->x = vertex[1].x;
+    q->y = vertex[1].y;
+    q->z = vertex[1].z;
+    q->color = vertex[1].color;
     n++;
     sceGuTexWrap(1, 1);
     sceGuEnable(4);
     sceGuEnable(9);
-    sceGuDrawArray(5, (void *)0x19F, n, 0, v);
+    sceGuDrawArray(5, (void *)0x19F, n, 0, vertex);
     sceGuSetAllStatus((void *)st);
     sceGuTexScale(1.0f, 1.0f);
     sceGuTexFunc(0, 1);
@@ -358,7 +358,7 @@ void EffectScreen_CopyToWork(int a0)
     int state = (int)sceGuGetAllStatus();
     void *fb = (*(void **)g_EffectWorkBuffer);
     if (fb) {
-        CopyToWorkVtx *v;
+        CopyToWorkVtx *vertex;
         sceGuDrawBufferList((void *)1, (int *)fb, 0x100);
         sceGuDisable(5);
         sceGuTexFilter(1, 1);
@@ -371,90 +371,90 @@ void EffectScreen_CopyToWork(int a0)
         sceGuClear(1);
         sceGuSetStatus(0x15, 0);
         sceGuTexImage(0, 0x200, 0x200, 0x200, tex);
-        v = (CopyToWorkVtx *)sceGuGetMemory(0xA0);
-        v[0].u = 0;
-        v[0].v = 0;
-        v[0].x = 0;
-        v[0].y = 0;
-        v[0].z = 0;
-        v[1].u = 0x3C;
-        v[1].v = 0x110;
-        v[1].x = 0x20;
-        v[1].y = 0x80;
-        v[1].z = 0;
-        v[2].u = 0x3C;
-        v[2].v = 0;
-        v[2].x = 0x20;
-        v[2].y = 0;
-        v[2].z = 0;
-        v[3].u = 0x78;
-        v[3].v = 0x110;
-        v[3].x = 0x40;
-        v[3].y = 0x80;
-        v[3].z = 0;
-        v[4].u = 0x78;
-        v[4].v = 0;
-        v[4].x = 0x40;
-        v[4].y = 0;
-        v[4].z = 0;
-        v[5].u = 0xB4;
-        v[5].v = 0x110;
-        v[5].x = 0x60;
-        v[5].y = 0x80;
-        v[5].z = 0;
-        v[6].u = 0xB4;
-        v[6].v = 0;
-        v[6].x = 0x60;
-        v[6].y = 0;
-        v[6].z = 0;
-        v[7].u = 0xF0;
-        v[7].v = 0x110;
-        v[7].x = 0x80;
-        v[7].y = 0x80;
-        v[7].z = 0;
-        v[8].u = 0xF0;
-        v[8].v = 0;
-        v[8].x = 0x80;
-        v[8].y = 0;
-        v[8].z = 0;
-        v[9].u = 0x12C;
-        v[9].v = 0x110;
-        v[9].x = 0xA0;
-        v[9].y = 0x80;
-        v[9].z = 0;
-        v[10].u = 0x12C;
-        v[10].v = 0;
-        v[10].x = 0xA0;
-        v[10].y = 0;
-        v[10].z = 0;
-        v[11].u = 0x168;
-        v[11].v = 0x110;
-        v[11].x = 0xC4;
-        v[11].y = 0x80;
-        v[11].z = 0;
-        v[12].u = 0x168;
-        v[12].v = 0;
-        v[12].x = 0xC0;
-        v[12].y = 0;
-        v[12].z = 0;
-        v[13].u = 0x1A4;
-        v[13].v = 0x110;
-        v[13].x = 0xE0;
-        v[13].y = 0x80;
-        v[13].z = 0;
-        v[14].u = 0x1A4;
-        v[14].v = 0;
-        v[14].x = 0xE0;
-        v[14].y = 0;
-        v[14].z = 0;
-        v[15].u = 0x1E0;
-        v[15].v = 0x110;
-        v[15].x = 0x100;
-        v[15].y = 0x80;
-        v[15].z = 0;
+        vertex = (CopyToWorkVtx *)sceGuGetMemory(0xA0);
+        vertex[0].u = 0;
+        vertex[0].v = 0;
+        vertex[0].x = 0;
+        vertex[0].y = 0;
+        vertex[0].z = 0;
+        vertex[1].u = 0x3C;
+        vertex[1].v = 0x110;
+        vertex[1].x = 0x20;
+        vertex[1].y = 0x80;
+        vertex[1].z = 0;
+        vertex[2].u = 0x3C;
+        vertex[2].v = 0;
+        vertex[2].x = 0x20;
+        vertex[2].y = 0;
+        vertex[2].z = 0;
+        vertex[3].u = 0x78;
+        vertex[3].v = 0x110;
+        vertex[3].x = 0x40;
+        vertex[3].y = 0x80;
+        vertex[3].z = 0;
+        vertex[4].u = 0x78;
+        vertex[4].v = 0;
+        vertex[4].x = 0x40;
+        vertex[4].y = 0;
+        vertex[4].z = 0;
+        vertex[5].u = 0xB4;
+        vertex[5].v = 0x110;
+        vertex[5].x = 0x60;
+        vertex[5].y = 0x80;
+        vertex[5].z = 0;
+        vertex[6].u = 0xB4;
+        vertex[6].v = 0;
+        vertex[6].x = 0x60;
+        vertex[6].y = 0;
+        vertex[6].z = 0;
+        vertex[7].u = 0xF0;
+        vertex[7].v = 0x110;
+        vertex[7].x = 0x80;
+        vertex[7].y = 0x80;
+        vertex[7].z = 0;
+        vertex[8].u = 0xF0;
+        vertex[8].v = 0;
+        vertex[8].x = 0x80;
+        vertex[8].y = 0;
+        vertex[8].z = 0;
+        vertex[9].u = 0x12C;
+        vertex[9].v = 0x110;
+        vertex[9].x = 0xA0;
+        vertex[9].y = 0x80;
+        vertex[9].z = 0;
+        vertex[10].u = 0x12C;
+        vertex[10].v = 0;
+        vertex[10].x = 0xA0;
+        vertex[10].y = 0;
+        vertex[10].z = 0;
+        vertex[11].u = 0x168;
+        vertex[11].v = 0x110;
+        vertex[11].x = 0xC4;
+        vertex[11].y = 0x80;
+        vertex[11].z = 0;
+        vertex[12].u = 0x168;
+        vertex[12].v = 0;
+        vertex[12].x = 0xC0;
+        vertex[12].y = 0;
+        vertex[12].z = 0;
+        vertex[13].u = 0x1A4;
+        vertex[13].v = 0x110;
+        vertex[13].x = 0xE0;
+        vertex[13].y = 0x80;
+        vertex[13].z = 0;
+        vertex[14].u = 0x1A4;
+        vertex[14].v = 0;
+        vertex[14].x = 0xE0;
+        vertex[14].y = 0;
+        vertex[14].z = 0;
+        vertex[15].u = 0x1E0;
+        vertex[15].v = 0x110;
+        vertex[15].x = 0x100;
+        vertex[15].y = 0x80;
+        vertex[15].z = 0;
         sceGuEnable(9);
         sceGuColor(a0);
-        sceGuDrawArray(6, (void *)0x800102, 0x10, 0, v);
+        sceGuDrawArray(6, (void *)0x800102, 0x10, 0, vertex);
     }
     sceGuSetAllStatus((void *)state);
     sceGuDrawBufferList((void *)1, (int *)((g_FrameIndex & 1) ? (void *)0x44000 : (void *)0), 0x200);

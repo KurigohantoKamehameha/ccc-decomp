@@ -77,13 +77,13 @@ void *File_Load(const char *name, int flags, int *outSize, int heap, void *(*cre
         p = File_LoadDirect(name, flags, &size, h, (void *(*)(unsigned int, int))create, release);
         sceKernelDcacheWritebackRange(p, size);
         if (strstr(name, D_089BE700)) {
-            Entry *e = (Entry *)ObjFile_CreatePackEntry(name, p, flags, size, h, create, release);
-            if (e)
-                e->freeFn = release;
+            Entry *entry = (Entry *)ObjFile_CreatePackEntry(name, p, flags, size, h, create, release);
+            if (entry)
+                entry->freeFn = release;
         } else {
-            Entry *e = (Entry *)ObjFile_CreateEntry(name, (int)p, flags, size, h);
-            if (e)
-                e->freeFn = release;
+            Entry *entry = (Entry *)ObjFile_CreateEntry(name, (int)p, flags, size, h);
+            if (entry)
+                entry->freeFn = release;
         }
         if (outSize)
             *outSize = size;
@@ -93,31 +93,31 @@ void *File_Load(const char *name, int flags, int *outSize, int heap, void *(*cre
 
 int File_Free(void *ptr)
 {
-    ObjFileEntry *n = g_ObjFileList.first;
-    while (n) {
-        if (n->flags & 1) {
+    ObjFileEntry *entry = g_ObjFileList.first;
+    while (entry) {
+        if (entry->flags & 1) {
             int i;
-            for (i = 0; i < n->pack.count; i++) {
-                if (ptr == PackFile_GetData(&n->pack, i)) {
-                    n->packRefs[i]--;
-                    if (n->packRefs[i] == 0)
+            for (i = 0; i < entry->pack.count; i++) {
+                if (ptr == PackFile_GetData(&entry->pack, i)) {
+                    entry->packRefs[i]--;
+                    if (entry->packRefs[i] == 0)
                         goto ret0;
                     return 1;
                 }
             }
-        } else if (ptr == n->source.data) {
-            n->refs--;
-            if (n->refs == 0) {
-                Heap_FreeOrFail(Heap_Get(n->heap), ptr);
-                ListLink_Remove((ListLink *)n);
-                ListLink_Dtor(n, 0);
-                Heap_FreeOrFail(Heap_Get(3), n);
+        } else if (ptr == entry->source.data) {
+            entry->refs--;
+            if (entry->refs == 0) {
+                Heap_FreeOrFail(Heap_Get(entry->heap), ptr);
+                ListLink_Remove((ListLink *)entry);
+                ListLink_Dtor(entry, 0);
+                Heap_FreeOrFail(Heap_Get(3), entry);
             ret0:
                 return 0;
             }
             return 1;
         }
-        n = n->next;
+        entry = entry->next;
     }
     return -1;
 }

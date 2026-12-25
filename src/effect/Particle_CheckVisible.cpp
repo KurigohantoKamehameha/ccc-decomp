@@ -15,38 +15,38 @@ unsigned char Particle_CheckVisibleModel(Obj *, Emitter *, int *);
 unsigned char Particle_CheckVisibleTrail(Obj *, Emitter *, int *, int);
 unsigned char Particle_GetDepth(Obj *, Emitter *, int *, int);
 
-unsigned char Particle_CheckVisible(Particle *particle, Emitter *s, int z)
+unsigned char Particle_CheckVisible(Particle *particle, Emitter *emitter, int z)
 {
-    Obj *o = (Obj *)particle;
-    int *a = (int *)ParticlePool_GetMatrixOrNull(o->node);
+    Obj *object = (Obj *)particle;
+    int *a = (int *)ParticlePool_GetMatrixOrNull(object->node);
     unsigned char r = 0;
-    if (!(s->flags & 1)) {
-        switch (s->kind) {
+    if (!(emitter->flags & 1)) {
+        switch (emitter->kind) {
         case 0:
         case 4:
         case 6:
-            if (!(s->flags & 0x10))
-                r = Particle_CheckVisibleBillboard(o, s, a, z);
+            if (!(emitter->flags & 0x10))
+                r = Particle_CheckVisibleBillboard(object, emitter, a, z);
             else
-                r = Particle_CheckVisibleScreen(o, s, a);
+                r = Particle_CheckVisibleScreen(object, emitter, a);
             break;
         case 2:
-            if (!(s->flags & 0x10))
-                r = Particle_CheckVisibleModel(o, s, a);
+            if (!(emitter->flags & 0x10))
+                r = Particle_CheckVisibleModel(object, emitter, a);
             else
-                r = Particle_CheckVisibleScreen(o, s, a);
+                r = Particle_CheckVisibleScreen(object, emitter, a);
             break;
         case 1:
-            r = Particle_CheckVisibleTrail(o, s, a, z);
+            r = Particle_CheckVisibleTrail(object, emitter, a, z);
             break;
         case 5:
-            r = Particle_GetDepth(o, s, a, z);
+            r = Particle_GetDepth(object, emitter, a, z);
             break;
         case 3:
         case 7:
             break;
         }
-        o->drawn = r & 0xFF;
+        object->drawn = r & 0xFF;
     }
     return r;
 }

@@ -47,19 +47,19 @@ int ItemParam_IndexOf(int kind, int id)
 {
     int idx = 0;
     {
-        ItemTbl *t = (ItemTbl *)g_ItemTable;
+        ItemTbl *table = (ItemTbl *)g_ItemTable;
         int i;
-        for (i = 0; i < t->n; i++) {
-            if (t->e[i].kind == kind && t->e[i].id == id)
+        for (i = 0; i < table->n; i++) {
+            if (table->e[i].kind == kind && table->e[i].id == id)
                 return idx;
             idx++;
         }
     }
     {
-        EquipTbl *t = (EquipTbl *)g_EquipTable;
+        EquipTbl *table = (EquipTbl *)g_EquipTable;
         int i;
-        for (i = 0; i < t->n; i++) {
-            if (t->e[i].kind == kind && t->e[i].id == id)
+        for (i = 0; i < table->n; i++) {
+            if (table->e[i].kind == kind && table->e[i].id == id)
                 return idx;
             idx++;
         }

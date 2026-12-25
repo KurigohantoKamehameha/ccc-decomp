@@ -36,15 +36,15 @@ void PaletteAnim_Dtor(PaletteAnim *paletteAnim, int flag)
     }
 }
 
-void PaletteAnim_SetTexture(PaletteAnim *paletteAnim, Texture *s)
+void PaletteAnim_SetTexture(PaletteAnim *paletteAnim, Texture *texture)
 {
-    paletteAnim->texture = s;
-    paletteAnim->originalPalette = ((Palette *)s->palette)->colors;
-    if (((Palette *)s->palette)) {
-        Palette *h = ((Palette *)s->palette);
-        unsigned short n = h->count;
-        if (h->format >= 3 && h->format < 4)
-            memcpy(paletteAnim, h->colors, n << 2);
+    paletteAnim->texture = texture;
+    paletteAnim->originalPalette = ((Palette *)texture->palette)->colors;
+    if (((Palette *)texture->palette)) {
+        Palette *palette = ((Palette *)texture->palette);
+        unsigned short n = palette->count;
+        if (palette->format >= 3 && palette->format < 4)
+            memcpy(paletteAnim, palette->colors, n << 2);
     }
 }
 
@@ -63,18 +63,18 @@ void PaletteAnim_Detach(PaletteAnim *paletteAnim)
 
 void PaletteAnim_Update(PaletteAnim *paletteAnim)
 {
-    Palette *p = ((Palette *)paletteAnim->texture);
-    if (!p)
+    Palette *palette = ((Palette *)paletteAnim->texture);
+    if (!palette)
         return;
     if (paletteAnim->time >= 1.0f)
         paletteAnim->time -= 1.0f;
     paletteAnim->time += paletteAnim->speed;
     if (paletteAnim->time < 1.0f)
         return;
-    if (!((Palette *)p->colors))
+    if (!((Palette *)palette->colors))
         return;
-    paletteAnim->savedClut = ((Palette *)((Palette *)p->colors)->colors);
-    ((Palette *)p->colors)->colors = (void *)((Palette *)paletteAnim);
+    paletteAnim->savedClut = ((Palette *)((Palette *)palette->colors)->colors);
+    ((Palette *)palette->colors)->colors = (void *)((Palette *)paletteAnim);
     Palette_Rotate(((Palette *)((Palette *)paletteAnim->texture)->colors), paletteAnim->row, paletteAnim->start,
         paletteAnim->count, paletteAnim->backwards);
     ((Palette *)((Palette *)paletteAnim->texture)->colors)->colors = (void *)((Palette *)paletteAnim->savedClut);

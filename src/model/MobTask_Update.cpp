@@ -17,21 +17,21 @@ struct Cam {
     Vec2A pos;
 };
 
-inline Vec2A Sub2(const Vec2A &a, const Cam *b)
+inline Vec2A Sub2(const Vec2A &a, const Cam *camera)
 {
     Vec2A r;
-    r.x = a.x - b->pos.x;
-    r.y = a.y - b->pos.y;
+    r.x = a.x - camera->pos.x;
+    r.y = a.y - camera->pos.y;
     return r;
 }
 
 int MobTask_Update(MobLayout *mobLayout, MobPart *mobPart)
 {
-    MobLayout *s = ((MobLayout *)mobPart->images);
+    MobLayout *layout = ((MobLayout *)mobPart->images);
     if (mobPart->frame == -1)
         return 1;
     Mat4A a, b;
-    MobKey *kf = ((MobKey *)s->keys);
+    MobKey *kf = ((MobKey *)layout->keys);
     char *mob = (*(char **)&mobPart->childOffsetY);
     Mat4A *mat = ((Mat4A *)&mobPart->mtx);
     if (mob) {
@@ -52,8 +52,8 @@ int MobTask_Update(MobLayout *mobLayout, MobPart *mobPart)
     } else {
         memcpy(&a, mat, 0x40);
     }
-    for (int i = 0; i < s->count; i++) {
-        RenderTask *it = &((RenderTask *)s->parts)[i];
+    for (int i = 0; i < layout->count; i++) {
+        RenderTask *it = &((RenderTask *)layout->parts)[i];
         if (!(it->flags & 1))
             continue;
         Mat4A *pm;
@@ -67,7 +67,7 @@ int MobTask_Update(MobLayout *mobLayout, MobPart *mobPart)
         } else {
             pm = 0;
         }
-        RenderTask_BuildMatrix(s, i, it, pm);
+        RenderTask_BuildMatrix(layout, i, it, pm);
         if (mobPart->flags & 0x800) {
             Mat4A c;
             memcpy(&c, mat, 0x40);

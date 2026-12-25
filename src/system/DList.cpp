@@ -35,8 +35,8 @@ void DList_Remove(DListNode *dListNode)
 int DList_Count(DListNode *dListNode)
 {
     int n = 0;
-    DListNode *p;
-    for (p = dListNode->next; p != dListNode; p = p->next)
+    DListNode *node;
+    for (node = dListNode->next; node != dListNode; node = node->next)
         n++;
     return n;
 }

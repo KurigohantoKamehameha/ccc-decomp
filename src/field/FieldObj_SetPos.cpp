@@ -7,12 +7,12 @@ struct Handle {
     Model *model;
 };
 
-static inline void SetPos(Model *m, const Pos3W *v)
+static inline void SetPos(Model *model, const Pos3W *v)
 {
     if (v) {
-        m->position.x = v->x;
-        m->position.y = v->y;
-        m->position.z = v->z;
+        model->position.x = v->x;
+        model->position.y = v->y;
+        model->position.z = v->z;
     }
 }
 

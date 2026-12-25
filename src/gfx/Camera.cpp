@@ -12,27 +12,27 @@ extern "C" {
 extern void Mat4_Inverse(Mat4 *, Mat4 *);
 }
 
-Camera *Camera_Ctor(Camera *c)
+Camera *Camera_Ctor(Camera *camera)
 {
-    c->dirty = 0;
-    c->left = 0;
-    c->top = 0;
+    camera->dirty = 0;
+    camera->left = 0;
+    camera->top = 0;
     {
-        char *p = c->f290;
-        char *q = c->f2A0;
-        c->f2B0 = 0.0f;
-        c->f2B4 = 0.0f;
+        char *p = camera->f290;
+        char *q = camera->f2A0;
+        camera->f2B0 = 0.0f;
+        camera->f2B4 = 0.0f;
         memset(p, 0, 0x10);
         memset(q, 0, 0x10);
     }
-    c->f2C0 = c->f2C4 = c->f2C8 = 1.0f;
-    c->roll = 0.0f;
-    c->width = 480;
-    c->height = 272;
-    Camera_SetFov(c, 0.7853982f);
-    c->offsetX = c->offsetY = 0.0f;
-    c->originWidth = c->originHeight = 0.0f;
-    return c;
+    camera->f2C0 = camera->f2C4 = camera->f2C8 = 1.0f;
+    camera->roll = 0.0f;
+    camera->width = 480;
+    camera->height = 272;
+    Camera_SetFov(camera, 0.7853982f);
+    camera->offsetX = camera->offsetY = 0.0f;
+    camera->originWidth = camera->originHeight = 0.0f;
+    return camera;
 }
 
 void Camera_Dtor(void *p, int flag)
@@ -41,130 +41,130 @@ void Camera_Dtor(void *p, int flag)
         Mem_Free(p);
 }
 
-void Camera_SetWidth(Camera *c, int v)
+void Camera_SetWidth(Camera *camera, int v)
 {
-    c->width = v;
-    c->dirty |= 1;
+    camera->width = v;
+    camera->dirty |= 1;
 }
 
-void Camera_SetHeight(Camera *c, int v)
+void Camera_SetHeight(Camera *camera, int v)
 {
-    c->height = v;
-    c->dirty |= 1;
+    camera->height = v;
+    camera->dirty |= 1;
 }
 
-void Camera_SetFov(Camera *c, float v)
+void Camera_SetFov(Camera *camera, float v)
 {
-    c->fov = v;
-    c->dirty |= 1;
+    camera->fov = v;
+    camera->dirty |= 1;
 }
 
-void Camera_SetNear(Camera *c, float v)
+void Camera_SetNear(Camera *camera, float v)
 {
-    c->zNear = v;
-    c->dirty |= 1;
+    camera->zNear = v;
+    camera->dirty |= 1;
 }
 
-float Camera_GetNear(Camera *c)
+float Camera_GetNear(Camera *camera)
 {
-    return c->zNear;
+    return camera->zNear;
 }
 
-void Camera_SetFar(Camera *c, float v)
+void Camera_SetFar(Camera *camera, float v)
 {
-    c->zFar = v;
-    c->dirty |= 1;
+    camera->zFar = v;
+    camera->dirty |= 1;
 }
 
-float Camera_GetFar(Camera *c)
+float Camera_GetFar(Camera *camera)
 {
-    return c->zFar;
+    return camera->zFar;
 }
 
-float *Camera_GetProjection(Camera *c)
+float *Camera_GetProjection(Camera *camera)
 {
-    if (c->dirty & 1) {
-        Camera_BuildProjection(c);
-        c->dirty = (c->dirty & ~1) | 0x40;
+    if (camera->dirty & 1) {
+        Camera_BuildProjection(camera);
+        camera->dirty = (camera->dirty & ~1) | 0x40;
     }
-    return c->projection;
+    return camera->projection;
 }
 
-void Camera_BuildProjection(Camera *c)
+void Camera_BuildProjection(Camera *camera)
 {
     float m[16];
-    sceVfpuPerspectiveMatrix(m, c->fov, (float)c->width / (float)c->height, c->zNear, c->zFar);
-    memcpy(c->projection, m, 0x40);
+    sceVfpuPerspectiveMatrix(m, camera->fov, (float)camera->width / (float)camera->height, camera->zNear, camera->zFar);
+    memcpy(camera->projection, m, 0x40);
 }
 
-void Camera_SetEye(Camera *c, const Vec3W *v)
+void Camera_SetEye(Camera *camera, const Vec3W *v)
 {
-    c->eye = *v;
-    c->dirty |= 2;
+    camera->eye = *v;
+    camera->dirty |= 2;
 }
 
-void Camera_SetTarget(Camera *c, const Vec3W *v)
+void Camera_SetTarget(Camera *camera, const Vec3W *v)
 {
-    c->target = *v;
-    c->dirty |= 2;
+    camera->target = *v;
+    camera->dirty |= 2;
 }
 
-void Camera_SetUp(Camera *c, const Vec3W *v)
+void Camera_SetUp(Camera *camera, const Vec3W *v)
 {
-    c->up = *v;
-    c->dirty |= 2;
+    camera->up = *v;
+    camera->dirty |= 2;
 }
 
-void *Camera_GetView(Camera *c)
+void *Camera_GetView(Camera *camera)
 {
-    if (c->dirty & 2) {
-        Camera_BuildView(c);
-        c->dirty = (c->dirty & ~2) | 0x44;
+    if (camera->dirty & 2) {
+        Camera_BuildView(camera);
+        camera->dirty = (camera->dirty & ~2) | 0x44;
     }
-    return c->view;
+    return camera->view;
 }
 
-void Camera_BuildView(Camera *c)
+void Camera_BuildView(Camera *camera)
 {
     Vec4 eye, at, up;
     float m[16];
-    eye.x = c->eye.x;
-    eye.y = c->eye.y;
-    eye.z = c->eye.z;
+    eye.x = camera->eye.x;
+    eye.y = camera->eye.y;
+    eye.z = camera->eye.z;
     eye.w = 1.0f;
-    at.x = c->target.x;
-    at.y = c->target.y;
-    at.z = c->target.z;
+    at.x = camera->target.x;
+    at.y = camera->target.y;
+    at.z = camera->target.z;
     at.w = 1.0f;
-    up.x = c->up.x;
-    up.y = c->up.y;
-    up.z = c->up.z;
+    up.x = camera->up.x;
+    up.y = camera->up.y;
+    up.z = camera->up.z;
     up.w = 1.0f;
     Vfpu_Mat4LookAt(m, &eye, &at, &up);
-    sceVfpuMatrix4RotZ(m, m, c->roll * 0.017453292f);
-    memcpy(c->view, m, 0x40);
+    sceVfpuMatrix4RotZ(m, m, camera->roll * 0.017453292f);
+    memcpy(camera->view, m, 0x40);
 }
 
-float Camera_GetYaw(Camera *c)
+float Camera_GetYaw(Camera *camera)
 {
-    Camera_GetView(c);
-    return sceVfpuScalarAtan2(c->view[8], c->view[10]);
+    Camera_GetView(camera);
+    return sceVfpuScalarAtan2(camera->view[8], camera->view[10]);
 }
 
-Mat4 *Camera_GetInverseRotation(Camera *c)
+Mat4 *Camera_GetInverseRotation(Camera *camera)
 {
-    Camera_GetView(c);
-    if (c->dirty & 4) {
+    Camera_GetView(camera);
+    if (camera->dirty & 4) {
         Mat4 t;
-        memcpy(&c->inverseRotation, c->view, sizeof(Mat4));
-        c->inverseRotation.m[12] = 0.0f;
-        c->inverseRotation.m[13] = 0.0f;
-        c->inverseRotation.m[14] = 0.0f;
-        Mat4_Inverse(&t, &c->inverseRotation);
-        c->inverseRotation = t;
-        c->dirty &= ~4;
+        memcpy(&camera->inverseRotation, camera->view, sizeof(Mat4));
+        camera->inverseRotation.m[12] = 0.0f;
+        camera->inverseRotation.m[13] = 0.0f;
+        camera->inverseRotation.m[14] = 0.0f;
+        Mat4_Inverse(&t, &camera->inverseRotation);
+        camera->inverseRotation = t;
+        camera->dirty &= ~4;
     }
-    return &c->inverseRotation;
+    return &camera->inverseRotation;
 }
 
 typedef struct __attribute__((aligned(16))) Mat4V {
@@ -235,26 +235,26 @@ void *Camera_GetListenerMatrix(Camera *cam)
     return ((Mat4V *)&cam->listenerMatrix);
 }
 
-void Camera_ApplyViewport(Camera *c)
+void Camera_ApplyViewport(Camera *camera)
 {
     int dx, dy;
-    Gfx_SetProjectionMatrix(Camera_GetProjection(c));
-    Gfx_SetViewMatrix((const float *)Camera_GetView(c));
-    dx = (c->width == 480) ? 0 : (c->width >> 1);
-    dy = (c->height == 272) ? 0 : (c->height >> 1);
+    Gfx_SetProjectionMatrix(Camera_GetProjection(camera));
+    Gfx_SetViewMatrix((const float *)Camera_GetView(camera));
+    dx = (camera->width == 480) ? 0 : (camera->width >> 1);
+    dy = (camera->height == 272) ? 0 : (camera->height >> 1);
     {
-        float ox = c->offsetX;
-        float oy = c->offsetY;
-        float ow = c->originWidth;
-        float oh = c->originHeight;
-        sceGuViewport((int)((float)(c->left - dx + 2048) + ox), (int)((float)(c->top - dy + 2048) + oy),
-            (int)((float)c->width + ow), (int)((float)c->height + oh));
+        float ox = camera->offsetX;
+        float oy = camera->offsetY;
+        float ow = camera->originWidth;
+        float oh = camera->originHeight;
+        sceGuViewport((int)((float)(camera->left - dx + 2048) + ox), (int)((float)(camera->top - dy + 2048) + oy),
+            (int)((float)camera->width + ow), (int)((float)camera->height + oh));
     }
-    c->viewportX = (float)(c->left - dx + 2048);
-    c->viewportY = (float)(c->top - dy + 2048);
-    c->viewportWidth = (float)c->width;
-    c->viewportHeight = (float)c->height;
-    if (c->dirty & 8) {
+    camera->viewportX = (float)(camera->left - dx + 2048);
+    camera->viewportY = (float)(camera->top - dy + 2048);
+    camera->viewportWidth = (float)camera->width;
+    camera->viewportHeight = (float)camera->height;
+    if (camera->dirty & 8) {
         sceGuClear(6);
     }
 }
@@ -302,11 +302,11 @@ Vec3 *Camera_Project(Camera *cam, Vec3 *dst, Vec3 *src)
     return dst;
 }
 
-int Camera_TestSphere(Camera *o, void *a, float t)
+int Camera_TestSphere(Camera *camera, void *a, float t)
 {
     void *b = a;
-    Camera_UpdateFrustum(o);
-    return Frustum_TestSphere((Vec3 *)b, (Plane *)&o->frustumPlanes, ((char *)&o->frustumCorners), 1, t);
+    Camera_UpdateFrustum(camera);
+    return Frustum_TestSphere((Vec3 *)b, (Plane *)&camera->frustumPlanes, ((char *)&camera->frustumCorners), 1, t);
 }
 
 void Camera_ApplyView(void *c)

@@ -65,12 +65,12 @@ void Save_SetPlayer(int profile)
 
 void Save_SetServant(int id)
 {
-    Save *s = &g_Save;
-    s->servantId = id;
-    s->chosenServantId = id;
+    Save *save = &g_Save;
+    save->servantId = id;
+    save->chosenServantId = id;
     void *p = (void *)CharaParam_FindIndex(id);
-    ServantParam_Copy((ServantParam *)s->servantParam, (unsigned int)p, s->servantLevel);
-    Save_RecalcParams(s->servantLevel);
+    ServantParam_Copy((ServantParam *)save->servantParam, (unsigned int)p, save->servantLevel);
+    Save_RecalcParams(save->servantLevel);
     Save_FillServantHpMp();
 }
 
@@ -226,13 +226,13 @@ void Save_SetResumePoint(int mode, int a, int b)
         g_Save.startFlags |= 2;
         break;
     case 1:
-        Actor *p = Actor_FindByKind(0);
+        Actor *actor = Actor_FindByKind(0);
         Actor *q = Actor_FindByKind(1);
-        if (p) {
-            g_Save.resumeX = p->position.x;
-            g_Save.resumeY = p->position.y;
-            g_Save.resumeZ = p->position.z;
-            g_Save.resumeYaw = Actor_GetYaw(p);
+        if (actor) {
+            g_Save.resumeX = actor->position.x;
+            g_Save.resumeY = actor->position.y;
+            g_Save.resumeZ = actor->position.z;
+            g_Save.resumeYaw = Actor_GetYaw(actor);
             g_Save.startFlags |= 1;
         }
         if (q) {
@@ -323,12 +323,12 @@ int Save_StepLevelUp(int *exp, int *level)
         g_Save.paramPoints += 3;
         g_Save.newParamPoints += 3;
         g_Save.nextExp = Level_GetNextExp(*level);
-        Battle *b = Battle_Get();
-        if (b) {
-            Ls &l = (*(Ls *)b->units);
-            BattleUnit *u = l.u[2];
-            if (u) {
-                Chara_SetLevel(u->actor, *level);
+        Battle *battle = Battle_Get();
+        if (battle) {
+            Ls &l = (*(Ls *)battle->units);
+            BattleUnit *unit = l.u[2];
+            if (unit) {
+                Chara_SetLevel(unit->actor, *level);
                 Save_RecalcParams(*level);
             }
         }

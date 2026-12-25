@@ -32,26 +32,26 @@ void ObjFile_FreeBuffers(ObjFileEntry *objFileEntry)
 
 void *ObjFile_FindDataByName(const char *name, int ref, int *size)
 {
-    ObjFileEntry *n;
-    for (n = g_ObjFileList.first; n; n = n->next) {
-        if (n->flags & 1) {
+    ObjFileEntry *entry;
+    for (entry = g_ObjFileList.first; entry; entry = entry->next) {
+        if (entry->flags & 1) {
             int i;
-            for (i = 0; i < n->pack.count; i++) {
-                const char *s = PackFile_GetName(&n->pack, i);
+            for (i = 0; i < entry->pack.count; i++) {
+                const char *s = PackFile_GetName(&entry->pack, i);
                 if (s && strcmp(name, s) == 0) {
                     if (ref)
-                        n->packRefs[i]++;
+                        entry->packRefs[i]++;
                     if (size)
-                        *size = PackFile_GetSize(&n->pack, i);
-                    return PackFile_GetData(&n->pack, i);
+                        *size = PackFile_GetSize(&entry->pack, i);
+                    return PackFile_GetData(&entry->pack, i);
                 }
             }
-        } else if (strcmp(name, n->name) == 0) {
+        } else if (strcmp(name, entry->name) == 0) {
             if (ref)
-                n->refs++;
+                entry->refs++;
             if (size)
-                *size = n->info.size;
-            return n->source.data;
+                *size = entry->info.size;
+            return entry->source.data;
         }
     }
     return 0;
@@ -59,7 +59,7 @@ void *ObjFile_FindDataByName(const char *name, int ref, int *size)
 
 ObjFileEntry *ObjFile_CreateEntry(const char *name, int mode, unsigned int flags, int heap, int owner)
 {
-    ObjFileEntry *e = 0;
+    ObjFileEntry *entry = 0;
     void *m;
     if (flags & 4)
         m = Heap_NewTaggedOrFail(Heap_Get(3), sizeof(ObjFileEntry), 2, 0x10, D_089BE6B8, 0x223);
@@ -69,22 +69,22 @@ ObjFileEntry *ObjFile_CreateEntry(const char *name, int mode, unsigned int flags
         void *n = m;
         if (n) {
             ObjFileEntry_Ctor((ObjFileEntry *)n);
-            e = (ObjFileEntry *)n;
+            entry = (ObjFileEntry *)n;
         }
     }
-    e->source.mode = mode;
-    e->flags = flags;
-    e->refs = 1;
-    e->info.heap = heap;
-    e->heap = owner;
-    strcpy(e->name, name);
-    ListLink_InsertAfter((ListLink *)&g_ObjFileList, (ListLink *)e);
-    return e;
+    entry->source.mode = mode;
+    entry->flags = flags;
+    entry->refs = 1;
+    entry->info.heap = heap;
+    entry->heap = owner;
+    strcpy(entry->name, name);
+    ListLink_InsertAfter((ListLink *)&g_ObjFileList, (ListLink *)entry);
+    return entry;
 }
 
 ObjFileEntry *ObjFile_CreateBufferEntry(const char *name, int mode, unsigned int flags, int heap, int owner)
 {
-    ObjFileEntry *e = 0;
+    ObjFileEntry *entry = 0;
     void *m;
     if (flags & 4)
         m = Heap_NewTaggedOrFail(Heap_Get(3), sizeof(ObjFileEntry), 2, 0x10, D_089BE6B8, 0x23C);
@@ -94,23 +94,23 @@ ObjFileEntry *ObjFile_CreateBufferEntry(const char *name, int mode, unsigned int
         void *n = m;
         if (n) {
             ObjFileEntry_Ctor((ObjFileEntry *)n);
-            e = (ObjFileEntry *)n;
+            entry = (ObjFileEntry *)n;
         }
     }
-    e->source.mode = mode;
-    e->flags = flags | 0x10;
-    e->refs = 1;
-    e->info.heap = heap;
-    e->heap = owner;
-    strcpy(e->name, name);
-    ListLink_InsertAfter((ListLink *)&g_ObjFileList, (ListLink *)e);
-    return e;
+    entry->source.mode = mode;
+    entry->flags = flags | 0x10;
+    entry->refs = 1;
+    entry->info.heap = heap;
+    entry->heap = owner;
+    strcpy(entry->name, name);
+    ListLink_InsertAfter((ListLink *)&g_ObjFileList, (ListLink *)entry);
+    return entry;
 }
 
 ObjFileEntry *ObjFile_CreatePackEntry(const char *name, void *data, unsigned int flags, int size, int heap,
     void *(*create)(int, int), void (*release)(void *))
 {
-    ObjFileEntry *r = 0;
+    ObjFileEntry *entry = 0;
     ObjFileEntry *n;
     int bytes;
     if (flags & 4)
@@ -121,10 +121,10 @@ ObjFileEntry *ObjFile_CreatePackEntry(const char *name, void *data, unsigned int
         ObjFileEntry *t = n;
         if (t) {
             ObjFileEntry_Ctor(t);
-            r = t;
+            entry = t;
         }
     }
-    n = r;
+    n = entry;
     if (!n)
         return 0;
     n->source.data = data;
@@ -145,7 +145,7 @@ ObjFileEntry *ObjFile_CreatePackEntry(const char *name, void *data, unsigned int
     memset(n->packRefs, 0, bytes);
     strcpy(n->name, name);
     ListLink_InsertAfter((ListLink *)&g_ObjFileList, (ListLink *)n);
-    return r;
+    return entry;
 }
 
 ObjFileEntry *ObjFile_ResetPackRefs(ObjFileEntry *objFileEntry, int u, void *data, unsigned int flags, int size,
@@ -219,19 +219,19 @@ int ObjFile_ReleaseByFlags(int mask, int skip)
     return n;
 }
 
-static inline void FreeBuffers(ObjFileEntry *e)
+static inline void FreeBuffers(ObjFileEntry *entry)
 {
-    if (e->source.data) {
-        if (e->freeFn)
-            e->freeFn(e->source.data);
+    if (entry->source.data) {
+        if (entry->freeFn)
+            entry->freeFn(entry->source.data);
         else
-            Heap_FreeOrFail(Heap_Get(e->heap), e->source.data);
+            Heap_FreeOrFail(Heap_Get(entry->heap), entry->source.data);
     }
-    if (e->packRefs) {
-        if (e->freeFn)
-            e->freeFn(e->packRefs);
+    if (entry->packRefs) {
+        if (entry->freeFn)
+            entry->freeFn(entry->packRefs);
         else
-            Heap_FreeOrFail(Heap_Get(e->heap), e->packRefs);
+            Heap_FreeOrFail(Heap_Get(entry->heap), entry->packRefs);
     }
 }
 
@@ -239,17 +239,17 @@ int ObjFile_ReleaseFlag10(void)
 {
     int n = 0;
     ObjFileEntry *next = 0;
-    ObjFileEntry *e = g_ObjFileList.first;
-    while (e) {
-        next = e->next;
-        if (e->flags & 0x10) {
-            FreeBuffers(e);
-            ListLink_Remove((ListLink *)e);
-            ListLink_Dtor(e, 0);
-            Heap_FreeOrFail(Heap_Get(3), e);
+    ObjFileEntry *entry = g_ObjFileList.first;
+    while (entry) {
+        next = entry->next;
+        if (entry->flags & 0x10) {
+            FreeBuffers(entry);
+            ListLink_Remove((ListLink *)entry);
+            ListLink_Dtor(entry, 0);
+            Heap_FreeOrFail(Heap_Get(3), entry);
             n++;
         }
-        e = next;
+        entry = next;
     }
     return n;
 }

@@ -48,10 +48,10 @@ int EffectPackPool_FindEffect(EffectPack **out, int *res, int k)
     if (!out || !res)
         return 0;
     for (int i = 0; i < g_EffectPackPool.capacity; i++) {
-        EffectPack *e = &g_EffectPackPool.items[i];
-        bool used = e->id != 0;
+        EffectPack *pack = &g_EffectPackPool.items[i];
+        bool used = pack->id != 0;
         if (used) {
-            *res = EffectPack_FindEffect(e, (const char *)k);
+            *res = EffectPack_FindEffect(pack, (const char *)k);
             if (*res) {
                 *out = &g_EffectPackPool.items[i];
                 return 1;
@@ -61,9 +61,9 @@ int EffectPackPool_FindEffect(EffectPack **out, int *res, int k)
     return 0;
 }
 
-static inline int Start(EffectPack *s, int t, int a, int b, int c)
+static inline int Start(EffectPack *pack, int t, int a, int b, int c)
 {
-    int r = EffectPack_Load(s, (void *)a, b, t, c);
+    int r = EffectPack_Load(pack, (void *)a, b, t, c);
     return r;
 }
 
@@ -74,10 +74,10 @@ int EffectPackPool_Load(int a, int b, int c)
     if (g_EffectPackPool.count < g_EffectPackPool.capacity) {
         t = EffectSystem_IsBattle();
         for (i = 0; i < g_EffectPackPool.capacity; i++) {
-            EffectPack *s = &g_EffectPackPool.items[i];
-            if (s->id)
+            EffectPack *pack = &g_EffectPackPool.items[i];
+            if (pack->id)
                 continue;
-            if (Start(s, t, a, b, c)) {
+            if (Start(pack, t, a, b, c)) {
                 g_EffectPackPool.count++;
                 return 1;
             }
@@ -91,8 +91,8 @@ void EffectPackPool_PrepareModels(void)
 {
     int i;
     for (i = 0; i < g_EffectPackPool.capacity; i++) {
-        struct EffectPack *e = &g_EffectPackPool.items[i];
-        if (e->id)
-            EffectPack_PrepareModels(e);
+        struct EffectPack *pack = &g_EffectPackPool.items[i];
+        if (pack->id)
+            EffectPack_PrepareModels(pack);
     }
 }

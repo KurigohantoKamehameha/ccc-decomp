@@ -364,10 +364,10 @@ int *ScriptOp_Chara(Script *script)
                 Chara_FillMp(act2, 0, 0);
             act2->flags = act2->flags | 0x801000;
         } else {
-            Actor *o = (Actor *)Chara_GetSlot(id2);
+            Actor *actor = (Actor *)Chara_GetSlot(id2);
             Chara_FillMp(act2, 0, 0);
-            if (o != 0) {
-                Actor_ShowByName((const char *)o, 0);
+            if (actor != 0) {
+                Actor_ShowByName((const char *)actor, 0);
             }
         }
         break;
@@ -549,14 +549,14 @@ int *ScriptOp_Chara(Script *script)
         script->pc = Script_ReadOpOperands2(script, pc, &a, &b);
         Actor *act = Actor_FindByName((const char *)script->pc);
         if (BgField_GetNavigation() && act) {
-            AreaShape *e = AreaShape_FindByGroup(*a);
-            if (e) {
+            AreaShape *area = AreaShape_FindByGroup(*a);
+            if (area) {
                 Pos3W pos;
                 Pos3W *pk_pos = &pos;
                 Actor_GetPos(act, &pos);
-                int d =
-                    NavGrid_GetDistance((NavGrid *)BgField_GetNavigation(), &pos, (const void *)(*(int *)&e->shape)) -
-                    *b;
+                int d = NavGrid_GetDistance(
+                            (NavGrid *)BgField_GetNavigation(), &pos, (const void *)(*(int *)&area->shape)) -
+                        *b;
                 script->res = d;
                 script->res2 = d;
             } else {
@@ -712,10 +712,10 @@ int *ScriptOp_Chara(Script *script)
         if (p == 0) {
             break;
         }
-        AreaShape *m;
-        m = AreaShape_FindByShape(p);
-        if (m)
-            m->owner = act;
+        AreaShape *area;
+        area = AreaShape_FindByShape(p);
+        if (area)
+            area->owner = act;
         Actor_GetPos(act, (Pos3W *)p);
         break;
     }
@@ -730,10 +730,11 @@ int *ScriptOp_Chara(Script *script)
     case 50: {
         int i;
         for (i = 0; i < 4; i++) {
-            ANode *n;
-            AList *l = &g_ActorMgr.lists[i];
-            for (n = (ANode *)ListLink_GetNext(l); n != (ANode *)l; n = (ANode *)ListLink_GetNext(n)) {
-                Actor *act = n->actor;
+            ANode *node;
+            AList *list = &g_ActorMgr.lists[i];
+            for (node = (ANode *)ListLink_GetNext(list); node != (ANode *)list;
+                node = (ANode *)ListLink_GetNext(node)) {
+                Actor *act = node->actor;
                 if (act->flags & 0x80008) {
                     act->flags &= ~0x80008;
                     act->primaryAction = ACTION_IDLE;
@@ -751,11 +752,12 @@ int *ScriptOp_Chara(Script *script)
     case 51: {
         int i;
         for (i = 0; i < 4; i++) {
-            AList *l = &g_ActorMgr.lists[i];
-            ANode *n;
-            n = 0;
-            for (n = (ANode *)ListLink_GetNext(l); n != (ANode *)l; n = (ANode *)ListLink_GetNext(n)) {
-                Actor *act = n->actor;
+            AList *list = &g_ActorMgr.lists[i];
+            ANode *node;
+            node = 0;
+            for (node = (ANode *)ListLink_GetNext(list); node != (ANode *)list;
+                node = (ANode *)ListLink_GetNext(node)) {
+                Actor *act = node->actor;
                 Actor_GetPos(act, &(*(Pos3W *)&act->returnPos));
                 act->returnPitch = 0.0f;
                 act->returnYaw = Actor_GetYaw(act);
@@ -771,12 +773,13 @@ int *ScriptOp_Chara(Script *script)
         int i;
         i = 0;
         for (i = 0; i < 4; i++) {
-            AList *l = &g_ActorMgr.lists[i];
-            ANode *n;
-            n = 0;
-            for (n = (ANode *)ListLink_GetNext(l); n != (ANode *)l; n = (ANode *)ListLink_GetNext(n)) {
+            AList *list = &g_ActorMgr.lists[i];
+            ANode *node;
+            node = 0;
+            for (node = (ANode *)ListLink_GetNext(list); node != (ANode *)list;
+                node = (ANode *)ListLink_GetNext(node)) {
                 Actor *act;
-                act = n->actor;
+                act = node->actor;
                 if ((act->flags & 0x11) == 0x11) {
                     if (Actor_TurnToRad(act, act->returnYaw, *t))
                         Actor_SetAction(act, ACTION_TURN_SCRIPTED, 0);
@@ -1052,13 +1055,13 @@ int *ScriptOp_Chara(Script *script)
         script->pc = Script_ReadOpOperand(script, pc, (int **)&t);
         Actor *act = Actor_FindByName((const char *)script->pc);
         SKIP_STR(script->pc);
-        AreaShape *m = (AreaShape *)AreaShape_FindById((int)FieldTrigger_GetCurrentId());
+        AreaShape *area = (AreaShape *)AreaShape_FindById((int)FieldTrigger_GetCurrentId());
         script->res = 0;
         script->res2 = 0;
-        if (!m || !act) {
+        if (!area || !act) {
             break;
         }
-        int r = Actor_TurnTowardPosition(act, (Pos3W *)&m->shape->position, *t);
+        int r = Actor_TurnTowardPosition(act, (Pos3W *)&area->shape->position, *t);
         script->res = (int)r;
         script->res2 = (int)r;
         break;
@@ -1075,11 +1078,12 @@ int *ScriptOp_Chara(Script *script)
     case 84: {
         int i;
         for (i = 0; i < 4; i++) {
-            AList *l = &g_ActorMgr.lists[i];
-            ANode *n;
-            for (n = (ANode *)ListLink_GetNext(l); n != (ANode *)l; n = (ANode *)ListLink_GetNext(n)) {
-                if (n->actor)
-                    Actor_SuspendLookAt(n->actor);
+            AList *list = &g_ActorMgr.lists[i];
+            ANode *node;
+            for (node = (ANode *)ListLink_GetNext(list); node != (ANode *)list;
+                node = (ANode *)ListLink_GetNext(node)) {
+                if (node->actor)
+                    Actor_SuspendLookAt(node->actor);
             }
         }
         script->pc += 1;
@@ -1343,9 +1347,9 @@ int *ScriptOp_Chara(Script *script)
         ActorMgr_SetNoCollideEnemies(ol5559);
         break;
     case 108: {
-        Actor *r = (Actor *)Party_IsDown();
-        script->res = (int)r;
-        script->res2 = (int)r;
+        Actor *actor = (Actor *)Party_IsDown();
+        script->res = (int)actor;
+        script->res2 = (int)actor;
         script->pc += 1;
         break;
     }
@@ -1942,19 +1946,19 @@ int *ScriptOp_Chara(Script *script)
         int zzzaid;
         zzzaid = g_Save.servantId;
         if (zzzaid != -1) {
-            Actor *x;
-            x = (Actor *)Actor_FindById(zzzaid);
-            if (x) {
+            Actor *actor;
+            actor = (Actor *)Actor_FindById(zzzaid);
+            if (actor) {
                 Pos3W *pk_tmp;
                 pk_tmp = 0;
                 Pos3W tmp;
-                Vec3_CopyIfSet((Pos3W *)&tmp, Actor_BackupPos(x));
+                Vec3_CopyIfSet((Pos3W *)&tmp, Actor_BackupPos(actor));
                 pk_tmp = &tmp;
                 s_v0 = tmp;
-                Vec3_CopyIfSet((Pos3W *)&tmp, Actor_GetRotation(x));
+                Vec3_CopyIfSet((Pos3W *)&tmp, Actor_GetRotation(actor));
                 s_v1 = tmp;
-                Model_DeleteTextures(&x->model);
-                Chara_ReleaseResources(x, 1);
+                Model_DeleteTextures(&actor->model);
+                Chara_ReleaseResources(actor, 1);
             }
             void *y;
             y = CharaData_Find(zzzaid);
@@ -2009,33 +2013,33 @@ int *ScriptOp_Chara(Script *script)
         script->pc = next;
         int enabled = *arg;
         if (enabled) {
-            Actor *x;
-            x = (Actor *)Actor_FindById(g_Save.playerId);
-            if (!x) {
+            Actor *actor;
+            actor = (Actor *)Actor_FindById(g_Save.playerId);
+            if (!actor) {
                 break;
             }
-            if (x->id != 1) {
+            if (actor->id != 1) {
                 break;
             }
-            D_08B2964C = x->costumeTextures.part2;
+            D_08B2964C = actor->costumeTextures.part2;
             int aap;
-            aap = Actor_GetCostumePart0(x);
-            Player_SetCostume(aap, Actor_GetFemaleCostumePart1(x), 5);
+            aap = Actor_GetCostumePart0(actor);
+            Player_SetCostume(aap, Actor_GetFemaleCostumePart1(actor), 5);
         } else {
-            Actor *x;
-            x = (Actor *)Actor_FindById(g_Save.playerId);
-            if (0 == x) {
+            Actor *actor;
+            actor = (Actor *)Actor_FindById(g_Save.playerId);
+            if (0 == actor) {
                 break;
             }
-            if (x->id != 1) {
+            if (actor->id != 1) {
                 break;
             }
-            if (Actor_GetCostumePart2(x) != 5) {
+            if (Actor_GetCostumePart2(actor) != 5) {
                 break;
             }
             int aap;
-            aap = Actor_GetCostumePart0(x);
-            Player_SetCostume(aap, Actor_GetFemaleCostumePart1(x), D_08B2964C);
+            aap = Actor_GetCostumePart0(actor);
+            Player_SetCostume(aap, Actor_GetFemaleCostumePart1(actor), D_08B2964C);
         }
         break;
     }
@@ -2445,10 +2449,11 @@ int *ScriptOp_Chara(Script *script)
     case 174: {
         int i;
         for (i = 0; i < 4; i++) {
-            AList *l = &g_ActorMgr.lists[i];
-            ANode *n;
-            for (n = (ANode *)ListLink_GetNext(l); n != (ANode *)l; n = (ANode *)ListLink_GetNext(n)) {
-                Actor *act = n->actor;
+            AList *list = &g_ActorMgr.lists[i];
+            ANode *node;
+            for (node = (ANode *)ListLink_GetNext(list); node != (ANode *)list;
+                node = (ANode *)ListLink_GetNext(node)) {
+                Actor *act = node->actor;
                 if (act) {
                     act->flags |= 8;
                     act->motionSet->flags |= 1;
@@ -2499,9 +2504,9 @@ int *ScriptOp_Chara(Script *script)
         break;
     }
     case 177: {
-        Actor *x;
-        x = (Actor *)Actor_FindById(g_Save.playerId);
-        if (x && x->action == ACTION_PLAYER_BUTTON) {
+        Actor *actor;
+        actor = (Actor *)Actor_FindById(g_Save.playerId);
+        if (actor && actor->action == ACTION_PLAYER_BUTTON) {
             return 0;
         }
         script->pc = script->pc + 1;
@@ -2509,8 +2514,8 @@ int *ScriptOp_Chara(Script *script)
     }
     case 178: {
         int r = 0;
-        Actor *x = (Actor *)Actor_FindById(g_Save.playerId);
-        if (x && x->action == ACTION_PLAYER_BUTTON)
+        Actor *actor = (Actor *)Actor_FindById(g_Save.playerId);
+        if (actor && actor->action == ACTION_PLAYER_BUTTON)
             r = 1;
         script->res = (int)r;
         script->res2 = (int)r;
@@ -2521,12 +2526,13 @@ int *ScriptOp_Chara(Script *script)
         int i;
         i = 0;
         for (i = 0; i < 4; i++) {
-            AList *l;
-            l = &g_ActorMgr.lists[i];
-            ANode *n;
-            n = 0;
-            for (n = (ANode *)ListLink_GetNext(l); n != (ANode *)l; n = (ANode *)ListLink_GetNext(n)) {
-                Actor *act = n->actor;
+            AList *list;
+            list = &g_ActorMgr.lists[i];
+            ANode *node;
+            node = 0;
+            for (node = (ANode *)ListLink_GetNext(list); node != (ANode *)list;
+                node = (ANode *)ListLink_GetNext(node)) {
+                Actor *act = node->actor;
                 if (act && CharaId_IsEnemy(act->id))
                     act->stateFlags |= 0x10000000;
             }
@@ -2538,10 +2544,11 @@ int *ScriptOp_Chara(Script *script)
         int i;
         i = 0;
         for (i = 0; i < 4; i++) {
-            AList *l = &g_ActorMgr.lists[i];
-            ANode *n;
-            for (n = (ANode *)ListLink_GetNext(l); n != (ANode *)l; n = (ANode *)ListLink_GetNext(n)) {
-                Actor *act = n->actor;
+            AList *list = &g_ActorMgr.lists[i];
+            ANode *node;
+            for (node = (ANode *)ListLink_GetNext(list); node != (ANode *)list;
+                node = (ANode *)ListLink_GetNext(node)) {
+                Actor *act = node->actor;
                 if (act && CharaId_IsEnemy(act->id)) {
                     act->stateFlags &= ~0x10000000;
                 }

@@ -7,16 +7,16 @@ int PackFile_GetData(void *, int);
 
 int ObjFile_FindValueByKey(int key)
 {
-    ObjFileEntry *n;
-    for (n = g_ObjFileList.first; n != 0; n = n->next) {
-        if (n->flags & 1) {
+    ObjFileEntry *entry;
+    for (entry = g_ObjFileList.first; entry != 0; entry = entry->next) {
+        if (entry->flags & 1) {
             int i;
-            for (i = 0; i < n->pack.count; i++) {
-                if (key == PackFile_GetData(&n->pack, i))
-                    return n->packRefs[i];
+            for (i = 0; i < entry->pack.count; i++) {
+                if (key == PackFile_GetData(&entry->pack, i))
+                    return entry->packRefs[i];
             }
-        } else if (key == (int)n->source.data) {
-            return n->refs;
+        } else if (key == (int)entry->source.data) {
+            return entry->refs;
         }
     }
     return -1;

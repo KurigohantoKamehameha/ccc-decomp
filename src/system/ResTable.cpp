@@ -56,39 +56,39 @@ int ResTable_LoadFile(const char *path, ResTableEntry *resTableEntry, int a2)
 void *ResTable_Add(const char *a, int id)
 {
     int i;
-    ResTableEntry *e;
-    for (i = 0, e = g_ResTable; i < 256; i++, e++) {
-        if (e->resource == 0)
+    ResTableEntry *entry;
+    for (i = 0, entry = g_ResTable; i < 256; i++, entry++) {
+        if (entry->resource == 0)
             break;
-        if (e->id == id)
+        if (entry->id == id)
             return 0;
     }
     if (i == 256)
         return 0;
-    return (void *)ResTable_LoadFile(a, e, id);
+    return (void *)ResTable_LoadFile(a, entry, id);
 }
 
 void ResTable_FreeSlot(int i)
 {
-    ResTableEntry *e = &g_ResTable[i];
-    if (e->resource) {
-        Mem_FreeHeap3(e->resource);
-        if (e->data) {
-            ResTableEntry *f = e;
+    ResTableEntry *entry = &g_ResTable[i];
+    if (entry->resource) {
+        Mem_FreeHeap3(entry->resource);
+        if (entry->data) {
+            ResTableEntry *f = entry;
             File_Free(f->data);
         }
-        e->resource = 0;
-        e->id = -1;
-        e->count = 0;
+        entry->resource = 0;
+        entry->id = -1;
+        entry->count = 0;
     }
 }
 
 void ResTable_Remove(int id)
 {
     int i;
-    ResTableEntry *e;
-    for (i = 0, e = g_ResTable; i < 256; i++, e++) {
-        if (e->id == id && e->resource != 0)
+    ResTableEntry *entry;
+    for (i = 0, entry = g_ResTable; i < 256; i++, entry++) {
+        if (entry->id == id && entry->resource != 0)
             break;
     }
     if (i != 256)
@@ -97,28 +97,28 @@ void ResTable_Remove(int id)
 
 ResTableEntry *ResTable_Get(int id)
 {
-    ResTableEntry *e = g_ResTable;
+    ResTableEntry *entry = g_ResTable;
     int i;
-    for (i = 0; i < 256; i++, e++) {
-        if (e->id == id && e->resource != 0)
+    for (i = 0; i < 256; i++, entry++) {
+        if (entry->id == id && entry->resource != 0)
             break;
     }
     if (i == 256)
         return 0;
-    return e;
+    return entry;
 }
 
 double *ResTable_GetItem(int id, int k)
 {
     int i;
-    ResTableEntry *e;
-    for (i = 0, e = g_ResTable; i < 256; i++, e++) {
-        if (e->id == id && e->resource != 0)
+    ResTableEntry *entry;
+    for (i = 0, entry = g_ResTable; i < 256; i++, entry++) {
+        if (entry->id == id && entry->resource != 0)
             break;
     }
     if (i == 256)
         return 0;
-    return (double *)e->resource + k;
+    return (double *)entry->resource + k;
 }
 
 void ResTable_InitStatic(void)

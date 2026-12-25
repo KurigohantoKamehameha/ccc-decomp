@@ -36,10 +36,10 @@ struct Task {
 
 static inline Node *NewNode(const HeapTag &tag = HeapTag())
 {
-    Node *n = (Node *)Mem_New(sizeof(Node));
-    n->next = n;
-    n->prev = n;
-    return n;
+    Node *node = (Node *)Mem_New(sizeof(Node));
+    node->next = node;
+    node->prev = node;
+    return node;
 }
 
 static inline void Clear(List<Item *> *l, const HeapTag &tag = HeapTag())

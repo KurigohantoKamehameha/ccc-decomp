@@ -68,11 +68,11 @@ int EffectBone_MoveParticles(void *o)
         EffectContext_UpdateFrustum();
         EffectContext_BeginUpdate((Effect *)((Obj *)o));
         for (int i = 0; i < 32; i++) {
-            Nd *n = (Nd *)EffectTrackPool_Get(((Obj *)o)->trackIds[i]);
-            if (!n)
+            Nd *node = (Nd *)EffectTrackPool_Get(((Obj *)o)->trackIds[i]);
+            if (!node)
                 continue;
-            for (int j = 0; j < n->emitterCount; j++) {
-                Tg *t = (Tg *)EmitterPool_Get(n->emitterIds[j]);
+            for (int j = 0; j < node->emitterCount; j++) {
+                Tg *t = (Tg *)EmitterPool_Get(node->emitterIds[j]);
                 if (!t)
                     continue;
                 int cnt = 0;

@@ -69,9 +69,9 @@ void Elem_ClearNoFail(Item *item)
     ParticleList_Free((int)((char *)p0 + 224));
 }
 
-static inline void SetId(Emitter *e, short id)
+static inline void SetId(Emitter *emitter, short id)
 {
-    e->id = id;
+    emitter->id = id;
 }
 
 Emitter *Elem_NewOrFail(void)
@@ -80,15 +80,15 @@ Emitter *Elem_NewOrFail(void)
         int start = g_EmitterPool.last;
         int i = start;
         for (;;) {
-            Emitter *e = &g_EmitterPool.items[i];
-            if (e->id < 0) {
+            Emitter *emitter = &g_EmitterPool.items[i];
+            if (emitter->id < 0) {
                 Emitter_Clear(&g_EmitterPool.items[i]);
                 int next = (i + 1) % g_EmitterPool.capacity;
-                Emitter *r = &g_EmitterPool.items[i];
-                SetId(r, i);
+                Emitter *emitter = &g_EmitterPool.items[i];
+                SetId(emitter, i);
                 g_EmitterPool.count++;
                 g_EmitterPool.last = next;
-                return r;
+                return emitter;
             }
             i = (i + 1) % g_EmitterPool.capacity;
             if (i == start)

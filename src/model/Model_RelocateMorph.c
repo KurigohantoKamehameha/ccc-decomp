@@ -16,9 +16,9 @@ typedef struct D {
 
 int Model_GetVertexFormat(Model *, int, int);
 
-void Model_RelocateMorph(Model *c)
+void Model_RelocateMorph(Model *model)
 {
-    D *d = ((ModelData *)c->data)->drawPack;
+    D *d = ((ModelData *)model->data)->drawPack;
     unsigned int ***u;
     int i, j, k, x;
     REL(d->sets);
@@ -27,11 +27,11 @@ void Model_RelocateMorph(Model *c)
     for (i = 0; (int)d->numSets > i; i++)
         REL(d->sets[i].bones);
     u = d->prims;
-    for (i = 0; i < ((ModelData *)c->data)->meshCount; i++) {
-        ModelMesh *m = &((ModelData *)c->data)->meshes[i];
+    for (i = 0; i < ((ModelData *)model->data)->meshCount; i++) {
+        ModelMesh *mesh = &((ModelData *)model->data)->meshes[i];
         REL(u[i]);
-        for (j = 0; (int)j < m->count; j++) {
-            MeshGroup *node = &m->groups[j];
+        for (j = 0; (int)j < mesh->count; j++) {
+            MeshGroup *node = &mesh->groups[j];
             REL(u[i][j]);
             for (k = 0; k < node->count; k++) {
                 DrawRange *src;
@@ -41,7 +41,7 @@ void Model_RelocateMorph(Model *c)
                 unsigned int *line = u[i][j][k];
                 src = item->ranges;
                 cmd = (unsigned int *)line;
-                int base = Model_GetVertexFormat(c, item->format, item->type);
+                int base = Model_GetVertexFormat(model, item->format, item->type);
                 for (x = 0; item->count > x; x++) {
                     if (src->strip) {
                         *cmd++ = (base & 0xFFFFFF) | 0x12000000;
@@ -59,6 +59,6 @@ void Model_RelocateMorph(Model *c)
             }
         }
     }
-    for (i = 0; i < ((ModelData *)c->data)->materialCount; i++)
+    for (i = 0; i < ((ModelData *)model->data)->materialCount; i++)
         REL(d->mats[i].cmds);
 }

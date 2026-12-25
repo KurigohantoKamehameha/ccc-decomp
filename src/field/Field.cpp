@@ -271,8 +271,8 @@ typedef struct Obj {
 
 unsigned char Field_IsServantName(void *oArg)
 {
-    Obj *o = (Obj *)oArg;
-    char *s = o->name;
+    Obj *object = (Obj *)oArg;
+    char *s = object->name;
     int r;
     if (strlen(s) == 0)
         return 0;
@@ -477,7 +477,7 @@ int Field_FindParam(int id, FieldView *out)
 {
     Table *d020;
     int y40;
-    FieldView *e;
+    FieldView *field;
     if (!(*(Table **)&g_FieldParamTable)) {
         return 0;
     }
@@ -485,10 +485,10 @@ int Field_FindParam(int id, FieldView *out)
     d020 = (*(Table **)&g_FieldParamTable);
     r = 0;
     n = (*(Table **)&g_FieldParamTable)->count;
-    e = (FieldView *)(1 + d020);
-    for (i = 0; i < n; i++, e++) {
-        if (e->id == id) {
-            *((FieldView *)out) = *e;
+    field = (FieldView *)(1 + d020);
+    for (i = 0; i < n; i++, field++) {
+        if (field->id == id) {
+            *((FieldView *)out) = *field;
             y40 = 1;
             r = y40;
             break;
@@ -825,22 +825,22 @@ void Field_RequestArea(int p0, int p1)
 
 void Field_ChangeArea(int a)
 {
-    struct FieldScene *f = (FieldScene *)Field_Get();
-    if (!f)
+    struct FieldScene *scene = (FieldScene *)Field_Get();
+    if (!scene)
         return;
-    f->areaId = a;
+    scene->areaId = a;
     if (a == 0x20 || a == 0x21)
         TexBank_SetUseEdram(0);
     else
         TexBank_SetUseEdram(1);
-    if (f->fadeOutFrames > 0) {
-        if (!f->whiteFade)
-            ScreenFx_StartFieldFade(0, 0xFF000000, f->fadeOutFrames);
+    if (scene->fadeOutFrames > 0) {
+        if (!scene->whiteFade)
+            ScreenFx_StartFieldFade(0, 0xFF000000, scene->fadeOutFrames);
         else
-            ScreenFx_StartFieldFade(0xFFFFFF, 0xFFFFFFFF, f->fadeOutFrames);
-        f->state = 13;
+            ScreenFx_StartFieldFade(0xFFFFFF, 0xFFFFFFFF, scene->fadeOutFrames);
+        scene->state = 13;
     } else
-        f->state = 8;
+        scene->state = 8;
 }
 
 void Field_SetScriptTable(int p0)

@@ -30,22 +30,22 @@ void TexData_Relocate(void *o)
 {
     B *b = 0;
     int i;
-    Hdr *h;
+    Hdr *header;
     R(((Obj *)o)->hdr);
-    h = (Hdr *)((Obj *)o)->hdr;
-    if (h->na) {
-        R(h->a);
+    header = (Hdr *)((Obj *)o)->hdr;
+    if (header->na) {
+        R(header->a);
         {
-            A *a = (A *)h->a;
-            for (i = 0; i < h->na; i++)
+            A *a = (A *)header->a;
+            for (i = 0; i < header->na; i++)
                 R(a[i].rel);
         }
     }
-    if (h->nb) {
+    if (header->nb) {
         {
-            h->b = h->b ? h->b + (int)&h->b : 0;
-            b = (B *)h->b;
-            for (i = 0; i < h->nb; i++) {
+            header->b = header->b ? header->b + (int)&header->b : 0;
+            b = (B *)header->b;
+            for (i = 0; i < header->nb; i++) {
                 R(b[i].rel);
                 Palette_ClearKeyColor(&b[i], 0, 0xFF, 0);
             }

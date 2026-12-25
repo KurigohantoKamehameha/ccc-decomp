@@ -24,9 +24,9 @@ extern char D_08A211BC[];
 
 void FieldTrap_ShowBlast(Actor *actor)
 {
-    Effect *t = EffectSystem_Create(0x1001001, 1);
+    Effect *effect = EffectSystem_Create(0x1001001, 1);
     unsigned char z;
-    if (t) {
+    if (effect) {
         float m[16];
         Vec3 p, s;
         Model_GetWorldMatrixById((Model *)(((char *)actor) + 0x3F0), 0, m);
@@ -36,8 +36,8 @@ void FieldTrap_ShowBlast(Actor *actor)
         s.x = 1.5f;
         s.y = 1.5f;
         s.z = 1.5f;
-        t->position = p;
-        t->scale = s;
+        effect->position = p;
+        effect->scale = s;
     }
     GameCamera_StartShakeEx((GameCamera *)g_Camera, 4, 30, 0.0f, 0.6f, 0.75f, 0.75f, 140.0f, 140.0f);
     Sound_PlaySeIndex((Sound *)g_Sound, 0x4E, z = 0, 0, 0x7F, 0x40);

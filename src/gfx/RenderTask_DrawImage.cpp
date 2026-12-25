@@ -31,32 +31,32 @@ extern "C" {
 void RenderTask_ApplyCamera(Mat4A *, Item *);
 }
 
-static __inline void Draw(MobLayout *o, Item *e, TexColorVertex *v)
+static __inline void Draw(MobLayout *layout, Item *item, TexColorVertex *vertex)
 {
     if (g_DialogTextLayer < 0)
-        Gfx_DrawPoly(v, e->a, e->b, e->tex, o->layer, e->pri, 0.0f, 0.0f);
+        Gfx_DrawPoly(vertex, item->a, item->b, item->tex, layout->layer, item->pri, 0.0f, 0.0f);
     else
-        Gfx_DrawPoly(v, e->a, e->b, e->tex, g_DialogTextLayer, e->pri, 0.0f, 0.0f);
+        Gfx_DrawPoly(vertex, item->a, item->b, item->tex, g_DialogTextLayer, item->pri, 0.0f, 0.0f);
 }
 
-int RenderTask_DrawImage(MobLayout *mobLayout, Item *e)
+int RenderTask_DrawImage(MobLayout *mobLayout, Item *item)
 {
     Vec4A p;
     Mat4A m;
     TexColorVertex vt[4];
     int r = 1;
     int i, j;
-    if (e->k.c[3]) {
-        memcpy(&m, &e->m, sizeof(Mat4A));
-        RenderTask_ApplyCamera(&m, e);
-        if (e->tex == 0x10003) {
+    if (item->k.c[3]) {
+        memcpy(&m, &item->m, sizeof(Mat4A));
+        RenderTask_ApplyCamera(&m, item);
+        if (item->tex == 0x10003) {
             float step = 17.066668f;
             vt[0].z = 0.0f;
             vt[1].z = 0.0f;
             vt[2].z = 0.0f;
             vt[3].z = 0.0f;
             for (i = 0; i < 4; i++)
-                vt[i].color = e->k.color;
+                vt[i].color = item->k.color;
             for (i = 0; i < 15; i++) {
                 float x = (float)(i * 32);
                 vt[0].x = x;
@@ -76,11 +76,11 @@ int RenderTask_DrawImage(MobLayout *mobLayout, Item *e)
                 vt[2].v = 128.0f;
                 vt[3].u = vt[2].u + step;
                 vt[3].v = 128.0f;
-                Draw(mobLayout, e, vt);
+                Draw(mobLayout, item, vt);
             }
         } else {
-            float w = (float)(e->w >> 1);
-            float h = (float)(e->h >> 1);
+            float w = (float)(item->w >> 1);
+            float h = (float)(item->h >> 1);
             p.x = -w;
             p.y = -h;
             p.z = 0.0f;
@@ -114,7 +114,7 @@ int RenderTask_DrawImage(MobLayout *mobLayout, Item *e)
             vt[3].y = p.y;
             vt[3].z = p.z;
             for (i = 0; i < 4; i++)
-                vt[i].color = e->k.color;
+                vt[i].color = item->k.color;
             vt[0].u = 0.0f;
             vt[0].v = 0.0f;
             vt[1].u = 480.0f;
@@ -123,7 +123,7 @@ int RenderTask_DrawImage(MobLayout *mobLayout, Item *e)
             vt[2].v = 272.0f;
             vt[3].u = 480.0f;
             vt[3].v = 272.0f;
-            Draw(mobLayout, e, vt);
+            Draw(mobLayout, item, vt);
         }
     }
     return r;

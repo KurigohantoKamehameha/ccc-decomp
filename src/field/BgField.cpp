@@ -68,13 +68,13 @@ void BgField_DrawBlobShadows(void)
 bool BgField_CreateInstance(void)
 {
     if (!g_BgField) {
-        struct BgField *r = 0;
+        struct BgField *bgField = 0;
         struct BgField *p = (struct BgField *)Mem_New(0x200);
         if (p) {
             BgField_Ctor(p);
-            r = p;
+            bgField = p;
         }
-        g_BgField = r;
+        g_BgField = bgField;
     }
     return g_BgField != 0;
 }
@@ -205,9 +205,9 @@ void BgField_Update(BgField *bgField)
         BgField_CollectParts(bgField, &pos, 4.0f);
         n = DesignData_GetModelCount((DesignData *)(((struct DungeonMap *)bgField->map)->design));
         for (i = 0; i < n; i++) {
-            struct FieldModel *e = ((struct FieldModel **)((struct DungeonMap *)bgField->map)->models)[i];
-            if (e && (e->flags & 2)) {
-                Model_UpdateMaterialAnim((Model *)e->models);
+            struct FieldModel *model = ((struct FieldModel **)((struct DungeonMap *)bgField->map)->models)[i];
+            if (model && (model->flags & 2)) {
+                Model_UpdateMaterialAnim((Model *)model->models);
             }
         }
     }
@@ -260,21 +260,21 @@ struct Obj {
 
 void BgField_ResetState(void *oArg)
 {
-    Obj *o = (Obj *)oArg;
-    o->lightOn = 1;
-    o->lightDirection = Pos3W(0.0f, 0.93969297f, 0.34202f);
-    o->lightPosition = Pos3W(0.0f, 0.0f, 0.0f);
-    o->shadowColor = 0x80FFFFFF;
-    o->fogEnabled = 0;
-    o->fogNear = 0.0f;
-    o->fogFar = 1000.0f;
-    o->fogColor = 0;
-    o->waveOn = 0;
-    o->waveAmplitude = 0.0f;
-    o->dungeonAnimStep = 0;
-    o->waveSpeed = 0.0f;
-    o->waveColor = 0;
-    CollisionGroup_Init((CollisionGroup *)o->sub);
+    Obj *object = (Obj *)oArg;
+    object->lightOn = 1;
+    object->lightDirection = Pos3W(0.0f, 0.93969297f, 0.34202f);
+    object->lightPosition = Pos3W(0.0f, 0.0f, 0.0f);
+    object->shadowColor = 0x80FFFFFF;
+    object->fogEnabled = 0;
+    object->fogNear = 0.0f;
+    object->fogFar = 1000.0f;
+    object->fogColor = 0;
+    object->waveOn = 0;
+    object->waveAmplitude = 0.0f;
+    object->dungeonAnimStep = 0;
+    object->waveSpeed = 0.0f;
+    object->waveColor = 0;
+    CollisionGroup_Init((CollisionGroup *)object->sub);
 }
 
 void BgField_DrawAnimatedPass(BgField *bgField)
@@ -357,7 +357,7 @@ typedef struct Info {
 void BgField_ApplyParam(BgField *bgField, int id)
 {
     Info info;
-    ScreenFilter *x;
+    ScreenFilter *screenFilter;
     if (!Field_FindParam(id, (FieldView *)&info))
         return;
     if (info.bloomOn) {
@@ -366,10 +366,10 @@ void BgField_ApplyParam(BgField *bgField, int id)
         g_GameState.screenParams[2] = info.bloomSmoothing;
         g_GameState.screenParams[3] = info.bloomAlpha;
     }
-    if (info.filterOn && (x = (ScreenFilter *)ScreenFilter_Get()) != 0) {
-        x->on = info.filterOn;
-        x->blend = info.filterBlend;
-        memcpy(x->colors, info.filterColors, sizeof(x->colors));
+    if (info.filterOn && (screenFilter = (ScreenFilter *)ScreenFilter_Get()) != 0) {
+        screenFilter->on = info.filterOn;
+        screenFilter->blend = info.filterBlend;
+        memcpy(screenFilter->colors, info.filterColors, sizeof(screenFilter->colors));
     }
     if (info.lightOn) {
         bgField->light.enabled = info.lightOn;
@@ -395,16 +395,16 @@ typedef struct Cmd {
     float y;
 } Cmd;
 
-inline void Put(BgField *o)
+inline void Put(BgField *bgField)
 {
-    float x = o->fogNear;
-    float y = o->fogFar;
-    int a = o->fogColor;
-    Cmd *c = (Cmd *)*g_RenderQueue;
-    c->op = 4;
-    c->a = a;
-    c->x = x;
-    c->y = y;
+    float x = bgField->fogNear;
+    float y = bgField->fogFar;
+    int a = bgField->fogColor;
+    Cmd *cmd = (Cmd *)*g_RenderQueue;
+    cmd->op = 4;
+    cmd->a = a;
+    cmd->x = x;
+    cmd->y = y;
     *g_RenderQueue += 0x10;
     *(int *)*g_RenderQueue = 0;
 }
@@ -579,11 +579,11 @@ void *BgField_Ctor(BgField *bgField)
     ((CtorObj *)bgField)->entries = (BgFieldModel *)__vec_new(0, 5, 0x6C0, (void (*)(void *))FieldModelSlot_Ctor);
     {
         int j;
-        BgFieldModel *e;
+        BgFieldModel *model;
         for (j = 0; j < 5; j++) {
-            e = &((CtorObj *)bgField)->entries[j];
-            if (e)
-                e->flags = 0;
+            model = &((CtorObj *)bgField)->entries[j];
+            if (model)
+                model->flags = 0;
             ((CtorObj *)bgField)->slots[j].entries = (void *)0;
             ((CtorObj *)bgField)->slots[j].count = 0;
         }
@@ -629,23 +629,23 @@ static inline void DestroyModel(char *m)
     Model_Dtor((Model *)m, 2);
 }
 
-static inline void Destroy(Item *p)
+static inline void Destroy(Item *item)
 {
-    if (p)
-        DestroyModel(p->model);
+    if (item)
+        DestroyModel(item->model);
 }
 
-static inline void DestroyRange(Item *a, Item *b)
+static inline void DestroyRange(Item *item, Item *b)
 {
     Item *last = b;
-    Item *p = a;
+    Item *p = item;
     for (; p != last; p++)
         Destroy(p);
 }
 
-static inline void DestroyRange(Block *a, Block *b)
+static inline void DestroyRange(Block *block, Block *b)
 {
-    Block *p = a;
+    Block *p = block;
     for (; p != b; p++)
         ;
 }
@@ -726,58 +726,58 @@ void BgField_Open(int a)
 
 int BgField_GetCollision(void)
 {
-    BgField *p = (BgField *)BgField_Get();
-    if (!p)
+    BgField *bgField = (BgField *)BgField_Get();
+    if (!bgField)
         return 0;
-    return ((int)p->collision);
+    return ((int)bgField->collision);
 }
 
 int BgField_GetShadowCollision(void)
 {
-    BgField *p = (BgField *)BgField_Get();
-    if (!p)
+    BgField *bgField = (BgField *)BgField_Get();
+    if (!bgField)
         return 0;
-    return ((int)p->shadowCollision);
+    return ((int)bgField->shadowCollision);
 }
 
 int BgField_GetShadowSeen(void)
 {
-    BgField *p = (BgField *)BgField_Get();
-    if (!p)
+    BgField *bgField = (BgField *)BgField_Get();
+    if (!bgField)
         return 0;
-    return ((int)p->shadowSeen);
+    return ((int)bgField->shadowSeen);
 }
 
 void *BgField_GetCollisionList(void)
 {
-    BgField *p = (BgField *)BgField_Get();
-    if (!p)
+    BgField *bgField = (BgField *)BgField_Get();
+    if (!bgField)
         return 0;
-    return p->collisionList;
+    return bgField->collisionList;
 }
 
 int BgField_GetDesign(void)
 {
-    BgField *p = (BgField *)BgField_Get();
-    if (!p)
+    BgField *bgField = (BgField *)BgField_Get();
+    if (!bgField)
         return 0;
-    return ((int)p->design);
+    return ((int)bgField->design);
 }
 
 int BgField_GetNavigation(void)
 {
-    BgField *p = (BgField *)BgField_Get();
-    if (!p)
+    BgField *bgField = (BgField *)BgField_Get();
+    if (!bgField)
         return 0;
-    return ((int)p->navigation);
+    return ((int)bgField->navigation);
 }
 
 int BgField_GetMap(void)
 {
-    BgField *p = (BgField *)BgField_Get();
-    if (!p)
+    BgField *bgField = (BgField *)BgField_Get();
+    if (!bgField)
         return 0;
-    return ((int)p->map);
+    return ((int)bgField->map);
 }
 
 int BgField_IsDrawStep(void)
@@ -940,18 +940,18 @@ void BgField_Unload(void *o)
         ((UnloadObj *)o)->frontModels.end = Vec::E(b, ((UnloadObj *)o)->frontModels.end);
     }
     for (int i = 0; i < 5; i++) {
-        Ent *p = &((UnloadObj *)o)->models[i];
-        if (p) {
-            ColorAnim_Unload((ColorAnim *)p->colorAnim);
-            Motion_Release((Motion *)p->motion);
-            MaterialAnim_Release((MaterialAnim *)p->materialAnim);
-            UvAnimData_Release((UvAnimData *)p->uvAnim);
-            PaletteAnim_Clear((PaletteAnim *)p->paletteAnim);
-            Model_Unload((Model *)p->model);
-            Model_Reset(p->model);
-            Model_ClearMotions((Model *)p->model);
-            p->fadeActive = 0;
-            p->flags = 0;
+        Ent *entry = &((UnloadObj *)o)->models[i];
+        if (entry) {
+            ColorAnim_Unload((ColorAnim *)entry->colorAnim);
+            Motion_Release((Motion *)entry->motion);
+            MaterialAnim_Release((MaterialAnim *)entry->materialAnim);
+            UvAnimData_Release((UvAnimData *)entry->uvAnim);
+            PaletteAnim_Clear((PaletteAnim *)entry->paletteAnim);
+            Model_Unload((Model *)entry->model);
+            Model_Reset(entry->model);
+            Model_ClearMotions((Model *)entry->model);
+            entry->fadeActive = 0;
+            entry->flags = 0;
         }
     }
     {

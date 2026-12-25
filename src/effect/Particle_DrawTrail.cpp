@@ -24,29 +24,29 @@ typedef struct Img {
 extern Cam *EffectContext_GetEffect(void);
 extern void Trail_Draw(int, unsigned char, Img *, int, void *, float, float);
 
-void Particle_DrawTrail(Particle *s, Emitter *c, void *dst)
+void Particle_DrawTrail(Particle *particle, Emitter *emitter, void *dst)
 {
     unsigned int n = 0;
     Vec3 v;
     Img *img;
-    if (s->texture >= 0) {
-        EffectPack_BindTexture((EffectPack *)dst, s->texture, 0, c->textureWrap);
+    if (particle->texture >= 0) {
+        EffectPack_BindTexture((EffectPack *)dst, particle->texture, 0, emitter->textureWrap);
         n = 1;
     }
-    if (s->previousTexture >= 0) {
-        EffectPack_BindTexture((EffectPack *)dst, s->previousTexture, 0, c->textureWrap2);
+    if (particle->previousTexture >= 0) {
+        EffectPack_BindTexture((EffectPack *)dst, particle->previousTexture, 0, emitter->textureWrap2);
         n = (n + 1) & 0xFF;
     }
-    EffectRender_SetDepthTest(s, KeyAnim_IsFlag4((KeyAnim *)((char *)s + 0xC0)));
+    EffectRender_SetDepthTest(particle, KeyAnim_IsFlag4((KeyAnim *)((char *)particle + 0xC0)));
     if (g_EffectTexCount != n)
         g_EffectTexCount = n;
-    v = s->scale;
-    img = (Img *)ParticlePool_GetMatrix(s->node);
+    v = particle->scale;
+    img = (Img *)ParticlePool_GetMatrix(particle->node);
     int zoom = (unsigned int)(EffectContext_GetEffect()->flags & 4) >> 2;
     if (zoom) {
         v.x *= EffectContext_GetEffect()->sx;
         v.y *= EffectContext_GetEffect()->sy;
     }
-    Trail_Draw((int)s->model, (int)v.z, img, n, &img->color, v.y, v.x);
+    Trail_Draw((int)particle->model, (int)v.z, img, n, &img->color, v.y, v.x);
 }
 }

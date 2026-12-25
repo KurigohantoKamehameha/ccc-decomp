@@ -467,9 +467,9 @@ struct TexSet {
 int Gfx_DrawSprite(
     int color, int a, int b, int tex, int layer, int pri, float x, float y, float sx, float sy, float rot)
 {
-    TexRef *t = TexBank_GetImage(tex);
+    TexRef *texture = TexBank_GetImage(tex);
     GfxQuadCmd *cmd;
-    if (t == 0 || (((TexSet *)t->texture)->info->flags & 1) == 0)
+    if (texture == 0 || (((TexSet *)texture->texture)->info->flags & 1) == 0)
         return 0;
     cmd = (GfxQuadCmd *)GfxCmd_New(0x80);
     if (cmd) {
@@ -478,8 +478,8 @@ int Gfx_DrawSprite(
         int i;
         GfxCmd_Push((GfxCmd *)cmd, layer, pri);
         cmd->type = 0xB;
-        hw = (float)t->halfWidth * sx;
-        hh = (float)t->halfHeight * sy;
+        hw = (float)texture->halfWidth * sx;
+        hh = (float)texture->halfHeight * sy;
         cmd->vertices[0].x = -hw;
         cmd->vertices[0].y = -hh;
         cmd->vertices[1].x = hw;
@@ -518,22 +518,22 @@ struct B {
 
 int Gfx_DrawTiledImage(float x, float y, TexColorVertex *src, int a, int b, int id, int c, int d)
 {
-    struct TexRef *o = TexBank_GetImage(id);
-    struct GfxQuadCmd *e;
-    if (!o || !(((struct B *)o->texture)->image->flags & 1))
+    struct TexRef *texture = TexBank_GetImage(id);
+    struct GfxQuadCmd *cmd;
+    if (!texture || !(((struct B *)texture->texture)->image->flags & 1))
         return 0;
-    e = (GfxQuadCmd *)GfxCmd_New(0x80);
-    if (!e)
+    cmd = (GfxQuadCmd *)GfxCmd_New(0x80);
+    if (!cmd)
         return 0;
-    GfxCmd_Push((GfxCmd *)e, c, d);
-    e->type = 0xB;
-    memcpy(&e->vertices, src, 0x60);
-    e->offsetX = x;
-    e->offsetY = y;
-    e->blend = a;
-    e->flip = b;
-    e->texture = id;
-    Gfx_FlipQuad((TexColorVertex *)&e->vertices, e->flip);
+    GfxCmd_Push((GfxCmd *)cmd, c, d);
+    cmd->type = 0xB;
+    memcpy(&cmd->vertices, src, 0x60);
+    cmd->offsetX = x;
+    cmd->offsetY = y;
+    cmd->blend = a;
+    cmd->flip = b;
+    cmd->texture = id;
+    Gfx_FlipQuad((TexColorVertex *)&cmd->vertices, cmd->flip);
     return 1;
 }
 
@@ -581,26 +581,26 @@ void Gfx_RecolorClut(void *tex, int mode, void *dst, void *src)
     int r, g, b;
     switch (((Tex *)tex)->clut->format) {
     case 3: {
-        Rgba *s = (Rgba *)src;
+        Rgba *color = (Rgba *)src;
         Rgba *d = (Rgba *)dst;
         switch (g_RecolorMode) {
         case 1:
             for (int i = 0; i < ((Tex *)tex)->clut->count; i++) {
-                if (s[i].r == 0 && s[i].g == 0xFF && s[i].b == 0) {
+                if (color[i].r == 0 && color[i].g == 0xFF && color[i].b == 0) {
                     ((int *)d)[i] = 0;
                 } else {
                     d[i].r = g_RecolorColor.r;
                     d[i].g = g_RecolorColor.g;
                     d[i].b = g_RecolorColor.b;
-                    d[i].a = s[i].a;
+                    d[i].a = color[i].a;
                 }
             }
             break;
         case 2:
             for (int i = 0; i < ((Tex *)tex)->clut->count; i++) {
-                r = s[i].r;
-                g = s[i].g;
-                b = s[i].b;
+                r = color[i].r;
+                g = color[i].g;
+                b = color[i].b;
                 if (r == 0 && g == 0xFF && b == 0) {
                     ((int *)d)[i] = 0;
                 } else {
@@ -608,27 +608,27 @@ void Gfx_RecolorClut(void *tex, int mode, void *dst, void *src)
                     d[i].r = (unsigned char)(lum * (240.0f / 255.0f));
                     d[i].g = (unsigned char)(lum * (200.0f / 255.0f));
                     d[i].b = (unsigned char)(lum * (145.0f / 255.0f));
-                    d[i].r = MIX(d[i].r, s[i].r);
-                    d[i].g = MIX(d[i].g, s[i].g);
-                    d[i].b = MIX(d[i].b, s[i].b);
-                    d[i].a = s[i].a;
+                    d[i].r = MIX(d[i].r, color[i].r);
+                    d[i].g = MIX(d[i].g, color[i].g);
+                    d[i].b = MIX(d[i].b, color[i].b);
+                    d[i].a = color[i].a;
                 }
             }
             break;
         case 3: {
             Rgba c;
             for (int i = 0; i < ((Tex *)tex)->clut->count; i++) {
-                r = s[i].r;
-                g = s[i].g;
-                b = s[i].b;
+                r = color[i].r;
+                g = color[i].g;
+                b = color[i].b;
                 if (r == 0 && g == 0xFF && b == 0) {
                     ((int *)d)[i] = 0;
                 } else {
                     c.b = c.g = c.r = (unsigned char)LUM(r, g, b);
-                    d[i].r = MIX(c.r, s[i].r);
-                    d[i].g = MIX(c.g, s[i].g);
-                    d[i].b = MIX(c.b, s[i].b);
-                    d[i].a = s[i].a;
+                    d[i].r = MIX(c.r, color[i].r);
+                    d[i].g = MIX(c.g, color[i].g);
+                    d[i].b = MIX(c.b, color[i].b);
+                    d[i].a = color[i].a;
                 }
             }
             break;
@@ -843,15 +843,15 @@ void Gfx_DrawDisc(void *a0, Vec3 *a1, Vec3WA *segsArg, unsigned int centerCol, u
 {
     int segs = (int)segsArg;
     float theta = 0.0f;
-    struct TexColorVertex *v = (struct TexColorVertex *)sceGuGetMemory((segs + 2) * sizeof(struct TexColorVertex));
+    struct TexColorVertex *vertex = (struct TexColorVertex *)sceGuGetMemory((segs + 2) * sizeof(struct TexColorVertex));
     float da;
     int i;
-    v[0].color = centerCol;
-    v[0].u = theta;
-    v[0].v = theta;
-    v[0].x = a1->x;
-    v[0].y = a1->y;
-    v[0].z = a1->z;
+    vertex[0].color = centerCol;
+    vertex[0].u = theta;
+    vertex[0].v = theta;
+    vertex[0].x = a1->x;
+    vertex[0].y = a1->y;
+    vertex[0].z = a1->z;
     da = 360.0f / (float)segs;
     for (i = segs + 1; i > 0; i--) {
         struct Vec4A pt;
@@ -863,13 +863,13 @@ void Gfx_DrawDisc(void *a0, Vec3 *a1, Vec3WA *segsArg, unsigned int centerCol, u
         if (a0) {
             Vfpu_Mat4TransformVec4(&pt, a0, &pt);
         }
-        v[i].x = pt.x + a1->x;
-        v[i].y = pt.y + a1->y;
-        v[i].z = pt.z + a1->z;
-        v[i].color = edgeCol;
-        v[i].u = 0.0f;
-        v[i].v = 0.0f;
+        vertex[i].x = pt.x + a1->x;
+        vertex[i].y = pt.y + a1->y;
+        vertex[i].z = pt.z + a1->z;
+        vertex[i].color = edgeCol;
+        vertex[i].u = 0.0f;
+        vertex[i].v = 0.0f;
         theta = da + theta;
     }
-    sceGuDrawArray(5, (void *)0x19F, segs + 2, 0, v);
+    sceGuDrawArray(5, (void *)0x19F, segs + 2, 0, vertex);
 }

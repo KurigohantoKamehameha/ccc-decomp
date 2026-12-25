@@ -104,11 +104,11 @@ void EffectModel_UpdateMatrix(Model *);
         }                                                                                                              \
     }
 
-static inline void TexSize(Key *k, signed char id, int *w, int *h)
+static inline void TexSize(Key *key, signed char id, int *w, int *h)
 {
-    for (int i = 0; i < k->count; i++)
-        if (EffectTexture_GetId(k->imgs[i]) == id)
-            EffectTexture_GetSize(k->imgs[i], w, h);
+    for (int i = 0; i < key->count; i++)
+        if (EffectTexture_GetId(key->imgs[i]) == id)
+            EffectTexture_GetSize(key->imgs[i], w, h);
 }
 
 static inline Mat44A *CopyMat(Mat44A *d, const Mat44A *src)
@@ -120,10 +120,10 @@ static inline Mat44A *CopyMat(Mat44A *d, const Mat44A *src)
     return 0;
 }
 
-float Particle_BuildMatrix(Particle *o, Mat44A *out, int arg2)
+float Particle_BuildMatrix(Particle *particle, Mat44A *out, int arg2)
 {
     float r = 0.0f;
-    if (!(o->flags & 0x20)) {
+    if (!(particle->flags & 0x20)) {
         Mat44A m, n;
         Vec3 pos, scl, ofs;
         Mat44A a;
@@ -132,7 +132,7 @@ float Particle_BuildMatrix(Particle *o, Mat44A *out, int arg2)
         Mat44A *post = 0;
         Mat44A *par = 0;
         int space = ((Cfg *)&g_EffectRenderContext)->space;
-        int hasOfs = KeyAnim_IsFlag4((KeyAnim *)o->offsetAnim);
+        int hasOfs = KeyAnim_IsFlag4((KeyAnim *)particle->offsetAnim);
         int ofsScale = (hasOfs != 0) & (((Cfg *)&g_EffectRenderContext)->ofsScale != 0);
         int linked = 0;
         int rel = 0;
@@ -140,29 +140,29 @@ float Particle_BuildMatrix(Particle *o, Mat44A *out, int arg2)
         Vfpu_Vec3Set(&scl, 1.0f, 1.0f, 1.0f);
         Vfpu_Vec3Set(&ofs, 1.0f, 1.0f, 1.0f);
         Sys *sys = EffectContext_GetEffect();
-        Vec3 *scale = &o->scale;
-        Vec3 *oofs = &o->offset;
+        Vec3 *scale = &particle->scale;
+        Vec3 *oofs = &particle->offset;
         Vfpu_Mat4Identity(&m);
         Vfpu_Mat4Identity(&n);
         Vfpu_Mat4Identity(out);
-        pos = o->position;
+        pos = particle->position;
         if (((Cfg *)&g_EffectRenderContext)->follow) {
             rel = 1;
             if (!((Cfg *)&g_EffectRenderContext)->noScale)
                 Vfpu_Vec3Mul(&pos, &pos, &sys->scale);
             switch (((Cfg *)&g_EffectRenderContext)->kind) {
             case 6: {
-                Particle *q = (Particle *)ParticlePool_Get(o->parent);
+                Particle *q = (Particle *)ParticlePool_Get(particle->parent);
                 if (q) {
                     int id = q->node;
                     if (id >= 0) {
-                        Node *p = (Node *)ParticlePool_GetMatrixOrNull(id);
+                        Node *node = (Node *)ParticlePool_GetMatrixOrNull(id);
                         Vec3 t;
-                        float x = p->mat.m[3][0], y = p->mat.m[3][1], z = p->mat.m[3][2];
+                        float x = node->mat.m[3][0], y = node->mat.m[3][1], z = node->mat.m[3][2];
                         Vfpu_Vec3Set(&t, x, y, z);
                         Vfpu_Vec3Add(&pos, &pos, &t);
                         if (((Cfg *)&g_EffectRenderContext)->follow == 2 && space != 7) {
-                            Vfpu_Mat4Copy(&a, &p->mat);
+                            Vfpu_Mat4Copy(&a, &node->mat);
                             Vfpu_Mat4Orthonormalize(&a, &a);
                             par = &a;
                         }
@@ -238,7 +238,7 @@ float Particle_BuildMatrix(Particle *o, Mat44A *out, int arg2)
             }
         } else if (((Cfg *)&g_EffectRenderContext)->kind) {
             Vec3 t;
-            Vec3 *org = &o->origin;
+            Vec3 *org = &particle->origin;
             rel = 1;
             Vfpu_Vec3Sub(&t, &pos, org);
             if (!((Cfg *)&g_EffectRenderContext)->noScale)
@@ -247,7 +247,7 @@ float Particle_BuildMatrix(Particle *o, Mat44A *out, int arg2)
         }
         switch (((Cfg *)&g_EffectRenderContext)->mode) {
         case 0: {
-            int id = o->texture;
+            int id = particle->texture;
             if (id >= 0)
                 TexSize(((Cfg *)&g_EffectRenderContext)->pack, id, &w, &h);
             else {
@@ -342,16 +342,16 @@ float Particle_BuildMatrix(Particle *o, Mat44A *out, int arg2)
                         t.y = scale->y;
                         t.z = scale->z;
                         Vfpu_Vec3Mul(&ofs, oofs, &t);
-                        Mat4_TransformDir(&ofs, &ofs, ((Mat44A *)&o->matrix));
+                        Mat4_TransformDir(&ofs, &ofs, ((Mat44A *)&particle->matrix));
                     } else {
-                        Mat4_TransformDir(&ofs, oofs, ((Mat44A *)&o->matrix));
+                        Mat4_TransformDir(&ofs, oofs, ((Mat44A *)&particle->matrix));
                     }
                     Vfpu_Vec3Add(&pos, &pos, &ofs);
                     SCALE();
                     Vfpu_Mat4Mul(out, cam, &m);
                 } else {
                     SCALE();
-                    Vfpu_Mat4Mul(&n, ((Mat44A *)&o->matrix), &m);
+                    Vfpu_Mat4Mul(&n, ((Mat44A *)&particle->matrix), &m);
                     Vfpu_Mat4Mul(out, cam, &n);
                 }
                 PLACE();
@@ -363,13 +363,13 @@ float Particle_BuildMatrix(Particle *o, Mat44A *out, int arg2)
                         t.y = scale->y;
                         t.z = scale->z;
                         Vfpu_Vec3Mul(&ofs, oofs, &t);
-                        Mat4_TransformDir(&ofs, &ofs, ((Mat44A *)&o->matrix));
+                        Mat4_TransformDir(&ofs, &ofs, ((Mat44A *)&particle->matrix));
                     } else {
-                        Mat4_TransformDir(&ofs, oofs, ((Mat44A *)&o->matrix));
+                        Mat4_TransformDir(&ofs, oofs, ((Mat44A *)&particle->matrix));
                     }
                 }
                 SCALE();
-                Vfpu_Mat4Mul(&n, ((Mat44A *)&o->matrix), &m);
+                Vfpu_Mat4Mul(&n, ((Mat44A *)&particle->matrix), &m);
                 if (hasOfs) {
                     n.m[3][0] = ofs.x;
                     n.m[3][1] = ofs.y;
@@ -391,7 +391,7 @@ float Particle_BuildMatrix(Particle *o, Mat44A *out, int arg2)
                     float x = v.x, y = v.y, z = v.z;
                     Vfpu_Vec4Set(&q, x, y, z, 1.0f);
                     Vfpu_Mat4Translate(&m, &m, &q);
-                    Vfpu_Mat4Mul(&n, ((Mat44A *)&o->matrix), &m);
+                    Vfpu_Mat4Mul(&n, ((Mat44A *)&particle->matrix), &m);
                     Vfpu_Mat4Identity(&m);
                     SCALE();
                     Vfpu_Mat4Mul(out, &n, &m);
@@ -400,19 +400,19 @@ float Particle_BuildMatrix(Particle *o, Mat44A *out, int arg2)
                     Vfpu_Vec4Set(&q, oofs->x, oofs->y, oofs->z, 1.0f);
                     SCALE();
                     Vfpu_Mat4Translate(&n, &m, &q);
-                    Vfpu_Mat4Mul(out, ((Mat44A *)&o->matrix), &n);
+                    Vfpu_Mat4Mul(out, ((Mat44A *)&particle->matrix), &n);
                 }
                 if (post)
                     Vfpu_Mat4Mul(out, out, post);
             } else {
                 SCALE();
                 if (post) {
-                    Vfpu_Mat4Mul(&n, ((Mat44A *)&o->matrix), post);
+                    Vfpu_Mat4Mul(&n, ((Mat44A *)&particle->matrix), post);
                     Vfpu_Mat4Mul(out, &n, &m);
-                } else if (((Model *)o->model) && ((Cfg *)&g_EffectRenderContext)->mode == 2) {
-                    Vfpu_Mat4Copy(out, ((Mat44A *)&o->matrix));
+                } else if (((Model *)particle->model) && ((Cfg *)&g_EffectRenderContext)->mode == 2) {
+                    Vfpu_Mat4Copy(out, ((Mat44A *)&particle->matrix));
                 } else {
-                    Vfpu_Mat4Mul(out, ((Mat44A *)&o->matrix), &m);
+                    Vfpu_Mat4Mul(out, ((Mat44A *)&particle->matrix), &m);
                 }
             }
             PLACE();
@@ -425,28 +425,28 @@ float Particle_BuildMatrix(Particle *o, Mat44A *out, int arg2)
             r = scl.y;
         r *= 1.5f;
     }
-    if ((o->flags & 0x20) && out)
-        CopyMat(out, ((Mat44A *)&o->matrix));
-    if (((Model *)o->model) && ((Cfg *)&g_EffectRenderContext)->mode == 2) {
+    if ((particle->flags & 0x20) && out)
+        CopyMat(out, ((Mat44A *)&particle->matrix));
+    if (((Model *)particle->model) && ((Cfg *)&g_EffectRenderContext)->mode == 2) {
         if ((EffectContext_GetEffect()->flags & 0x2000) || EffectSystem_IsPaused())
-            EffectModel_SetFlag(((Model *)o->model), 1);
+            EffectModel_SetFlag(((Model *)particle->model), 1);
         else
-            EffectModel_SetFlag(((Model *)o->model), 0);
+            EffectModel_SetFlag(((Model *)particle->model), 0);
         Mat44A work[14];
         Vec3 last;
-        Node *p = (Node *)ParticlePool_GetMatrix(o->node);
-        EffectModel_SetAlpha(((Model *)o->model), p->c[3] / 255.0f);
+        Node *node = (Node *)ParticlePool_GetMatrix(particle->node);
+        EffectModel_SetAlpha(((Model *)particle->model), node->c[3] / 255.0f);
         unsigned int cc;
-        Model *md = ((Model *)o->model);
-        cc = p->c[1] << 8 | p->c[0];
-        cc |= p->c[3] << 24;
-        cc |= p->c[2] << 16;
+        Model *md = ((Model *)particle->model);
+        cc = node->c[1] << 8 | node->c[0];
+        cc |= node->c[3] << 24;
+        cc |= node->c[2] << 16;
         EffectModel_SetColor(md, cc);
-        EffectModel_SetScale(((Model *)o->model), p->mat.m[3][0], p->mat.m[3][1], p->mat.m[3][2]);
-        EffectModel_SetRotation(((Model *)o->model), p);
-        EffectModel_SetSpeed(((Model *)o->model), o->motionId, EffectTime_GetStep());
-        EffectModel_SetPosition(((Model *)o->model), &o->scale);
-        EffectModel_UpdateMatrix(((Model *)o->model));
+        EffectModel_SetScale(((Model *)particle->model), node->mat.m[3][0], node->mat.m[3][1], node->mat.m[3][2]);
+        EffectModel_SetRotation(((Model *)particle->model), node);
+        EffectModel_SetSpeed(((Model *)particle->model), particle->motionId, EffectTime_GetStep());
+        EffectModel_SetPosition(((Model *)particle->model), &particle->scale);
+        EffectModel_UpdateMatrix(((Model *)particle->model));
     }
     return r;
 }

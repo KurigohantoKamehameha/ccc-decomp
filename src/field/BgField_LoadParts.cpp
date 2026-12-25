@@ -25,10 +25,10 @@ Obj *FieldModel_New(char *, int, short, unsigned, float);
 void *__vec_new(int, int, int, void (*)(void));
 }
 
-inline void Setup(Model *m, int v)
+inline void Setup(Model *model, int v)
 {
-    m->alpha = v;
-    m->flags |= 0x40;
+    model->alpha = v;
+    model->flags |= 0x40;
 }
 
 void BgField_LoadParts(BgField *bgField, const char *dir, int arg2)
@@ -108,9 +108,9 @@ void BgField_LoadParts(BgField *bgField, const char *dir, int arg2)
                 objs[i] = FieldModel_New(path, cnt, fl, 0, 0.1f);
                 strcpy((objs[i])->name, nm);
             }
-            Obj *b = objs[i];
-            if (b)
-                strcpy(b->name, base);
+            Obj *object = objs[i];
+            if (object)
+                strcpy(object->name, base);
         } else {
             objs[i] = 0;
         }

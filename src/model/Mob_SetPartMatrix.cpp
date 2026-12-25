@@ -10,11 +10,11 @@ typedef struct E {
     M m;
 } E;
 
-int Mob_SetPartMatrix(MobLayout *a, int i, const M *m)
+int Mob_SetPartMatrix(MobLayout *layout, int i, const M *m)
 {
-    if (!a || !((E *)a->parts) || i < 0 || !m)
+    if (!layout || !((E *)layout->parts) || i < 0 || !m)
         return 0;
-    ((E *)a->parts)[i].m = *m;
+    ((E *)layout->parts)[i].m = *m;
     return 1;
 }
 }

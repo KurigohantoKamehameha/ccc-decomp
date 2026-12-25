@@ -26,24 +26,24 @@ void CamAnim_SamplePosition(Vec3 *out, CamTrack *camTrack, float t)
     float v[3];
     CamKey *next = 0;
     int c;
-    CamTrack *p;
+    CamTrack *track;
     float *o;
     v[2] = 0.0f;
     v[1] = 0.0f;
     v[0] = 0.0f;
     if (camTrack) {
-        for (c = 0, p = camTrack, o = v; c < 3; c++, p++, o++) {
+        for (c = 0, track = camTrack, o = v; c < 3; c++, track++, o++) {
             float time = t;
             CamKey *prev = 0;
             int i;
-            if ((float)p->end < time)
-                time = (float)p->end;
-            for (i = 0; i < p->count; i++) {
-                if ((float)p->keys[i].time > time) {
-                    next = &p->keys[i];
+            if ((float)track->end < time)
+                time = (float)track->end;
+            for (i = 0; i < track->count; i++) {
+                if ((float)track->keys[i].time > time) {
+                    next = &track->keys[i];
                     break;
                 }
-                prev = &p->keys[i];
+                prev = &track->keys[i];
             }
             if (!prev)
                 prev = next;
@@ -67,24 +67,24 @@ void CamAnim_SampleAngles(Vec3 *out, CamTrack *camTrack, float t)
     float v[3];
     CamKey *next = 0;
     int c;
-    CamTrack *p;
+    CamTrack *track;
     float *o;
     v[2] = 0.0f;
     v[1] = 0.0f;
     v[0] = 0.0f;
     if (camTrack) {
-        for (c = 0, p = camTrack, o = v; c < 3; c++, p++, o++) {
+        for (c = 0, track = camTrack, o = v; c < 3; c++, track++, o++) {
             float time = t;
             CamKey *prev = 0;
             int i;
-            if ((float)p->end < time)
-                time = (float)p->end;
-            for (i = 0; i < p->count; i++) {
-                if ((float)p->keys[i].time > time) {
-                    next = &p->keys[i];
+            if ((float)track->end < time)
+                time = (float)track->end;
+            for (i = 0; i < track->count; i++) {
+                if ((float)track->keys[i].time > time) {
+                    next = &track->keys[i];
                     break;
                 }
-                prev = &p->keys[i];
+                prev = &track->keys[i];
             }
             if (!prev)
                 prev = next;

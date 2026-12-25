@@ -49,14 +49,14 @@ void FileTask_Remove(FileTask *fileTask)
 
 FileTask *FileTask_FindByBaseName(const char *name)
 {
-    DListNode *n;
-    for (n = g_FileTaskList.next; n != &g_FileTaskList; n = n->next) {
-        FileTask *o = (FileTask *)n->data;
-        if (o->state != 0x32 && o->state != 0x33) {
+    DListNode *node;
+    for (node = g_FileTaskList.next; node != &g_FileTaskList; node = node->next) {
+        FileTask *task = (FileTask *)node->data;
+        if (task->state != 0x32 && task->state != 0x33) {
             char buf[0x100];
-            Path_StripExt((const char *)o, buf);
+            Path_StripExt((const char *)task, buf);
             if (strcmp(buf, name) == 0)
-                return o;
+                return task;
         }
     }
     return 0;
@@ -111,60 +111,62 @@ void FileTask_Update(void)
         g_Save.config.useSavedData = 0;
         return;
     }
-    DListNode *n = g_FileTaskList.next;
-    if (n != &g_FileTaskList) {
-        FileTask *t = (FileTask *)n->data;
+    DListNode *node = g_FileTaskList.next;
+    if (node != &g_FileTaskList) {
+        FileTask *task = (FileTask *)node->data;
         char path[0x100];
         int st, st2;
-        strcpy(path, t->name);
-        switch ((int)t->state) {
+        strcpy(path, task->name);
+        switch ((int)task->state) {
         case 0:
-            Binder_GetFileSize((int)path, (int)&t->size);
-            if (t->flags & 0x10)
-                t->data = Heap_NewTaggedOrFail(Heap_Get(t->heap), (int)t->size, 3, 0x10, D_089BE720, 0xF7);
-            else if (t->flags & 4)
-                t->data = Heap_NewTaggedOrFail(Heap_Get(t->heap), (int)t->size, 3, 0x10, D_089BE720, 0xFE);
+            Binder_GetFileSize((int)path, (int)&task->size);
+            if (task->flags & 0x10)
+                task->data = Heap_NewTaggedOrFail(Heap_Get(task->heap), (int)task->size, 3, 0x10, D_089BE720, 0xF7);
+            else if (task->flags & 4)
+                task->data = Heap_NewTaggedOrFail(Heap_Get(task->heap), (int)task->size, 3, 0x10, D_089BE720, 0xFE);
             else
-                t->data = Heap_NewOrFail(Heap_Get(t->heap), (int)t->size, 3, 0x10, D_089BE720, 0x104);
-            if (!t->data)
+                task->data = Heap_NewOrFail(Heap_Get(task->heap), (int)task->size, 3, 0x10, D_089BE720, 0x104);
+            if (!task->data)
                 break;
-            t->state = 0xA;
+            task->state = 0xA;
         case 0xA:
-            if (Binder_LoadFile((void *)g_FileTaskLoader, (int)path, D_089BE708, t->size, (int)t->data, t->size))
+            if (Binder_LoadFile(
+                    (void *)g_FileTaskLoader, (int)path, D_089BE708, task->size, (int)task->data, task->size))
                 break;
-            t->state = 0x14;
+            task->state = 0x14;
         case 0x14:
             func_0897C300(g_FileTaskLoader, &st);
             if (st == 2)
-                t->state = 0x1E;
+                task->state = 0x1E;
             else if (st == 3)
-                t->state = 0xA;
-            if ((int)t->state != 0x1E)
+                task->state = 0xA;
+            if ((int)task->state != 0x1E)
                 break;
         case 0x1E:
             if (!Binder_IsDiscReady())
                 break;
-            t->state = 0x28;
+            task->state = 0x28;
         case 0x28: {
-            if (t->flags & 0x40)
-                ObjFile_CreateEntry((const char *)t, (int)t->data, t->flags, (int)t->size, t->heap);
-            else if (t->flags & 0x10)
-                ObjFile_CreateBufferEntry((const char *)t, (int)t->data, t->flags, (int)t->size, t->heap);
+            if (task->flags & 0x40)
+                ObjFile_CreateEntry((const char *)task, (int)task->data, task->flags, (int)task->size, task->heap);
+            else if (task->flags & 0x10)
+                ObjFile_CreateBufferEntry(
+                    (const char *)task, (int)task->data, task->flags, (int)task->size, task->heap);
             else
-                ObjFile_CreatePackEntry(
-                    (const char *)t, t->data, t->flags, (int)t->size, t->heap, t->create, t->release);
-            DList_Remove(&t->link);
-            FixedPool_Return((char *)g_FileTaskPool, t);
+                ObjFile_CreatePackEntry((const char *)task, task->data, task->flags, (int)task->size, task->heap,
+                    task->create, task->release);
+            DList_Remove(&task->link);
+            FixedPool_Return((char *)g_FileTaskPool, task);
             break;
         }
         case 0x32:
             func_0897C1E8(g_FileTaskLoader);
-            t->state = 0x33;
+            task->state = 0x33;
         case 0x33:
             func_0897C300(g_FileTaskLoader, &st2);
             if (st2)
                 break;
-            FileTask_Remove(t);
+            FileTask_Remove(task);
             break;
         }
     }

@@ -56,16 +56,16 @@ int *ScriptOp_Effect(Script *script)
         EffectSystem_SetPaused((unsigned char)(*a != 0));
         break;
     case 4: {
-        EffectView *t;
+        EffectView *effect;
         script->pc = Script_ReadOpOperands2(script, pc, &a, &b);
         script->pc = Script_ReadOperand(script, script->pc, &c);
-        t = (EffectView *)EffectSystem_CreateWithCallback(
+        effect = (EffectView *)EffectSystem_CreateWithCallback(
             *a << 24 | *b << 12 | *c, 1, (unsigned char *)FieldEffect_Add);
-        if (t) {
-            Effect_ApplySpawnParams(t);
+        if (effect) {
+            Effect_ApplySpawnParams(effect);
         }
-        script->res = (int)t;
-        script->res2 = (int)t;
+        script->res = (int)effect;
+        script->res2 = (int)effect;
         break;
     }
     case 5: {
@@ -91,19 +91,19 @@ int *ScriptOp_Effect(Script *script)
         script->res2 = 0;
         ac = Actor_FindByName((const char *)script->pc);
         if (ac) {
-            EffectView *t = (EffectView *)EffectSystem_CreateWithCallback(*a, 1, (unsigned char *)FieldEffect_Add);
-            if (t) {
-                Effect_ApplySpawnParams(t);
+            EffectView *effect = (EffectView *)EffectSystem_CreateWithCallback(*a, 1, (unsigned char *)FieldEffect_Add);
+            if (effect) {
+                Effect_ApplySpawnParams(effect);
                 if (*a == 0x11F4000) {
-                    t->updateCallback = (void *)FieldEffect_FollowActorAlways;
-                    t->updateArg = ac;
+                    effect->updateCallback = (void *)FieldEffect_FollowActorAlways;
+                    effect->updateArg = ac;
                 } else {
-                    t->updateCallback = (void *)FieldEffect_FollowActor;
-                    t->updateArg = ac;
+                    effect->updateCallback = (void *)FieldEffect_FollowActor;
+                    effect->updateArg = ac;
                 }
             }
-            script->res = (int)t;
-            script->res2 = (int)t;
+            script->res = (int)effect;
+            script->res2 = (int)effect;
         }
         SkipString(script);
         break;
@@ -120,19 +120,19 @@ int *ScriptOp_Effect(Script *script)
         } else
             ac = g_ScriptContext.actor;
         if (ac) {
-            EffectView *t = (EffectView *)EffectSystem_CreateWithCallback(*a, 1, (unsigned char *)FieldEffect_Add);
-            if (t) {
-                Effect_ApplySpawnParams(t);
+            EffectView *effect = (EffectView *)EffectSystem_CreateWithCallback(*a, 1, (unsigned char *)FieldEffect_Add);
+            if (effect) {
+                Effect_ApplySpawnParams(effect);
                 if (*a == 0x11F4000) {
-                    t->updateCallback = (void *)FieldEffect_FollowActorAlways;
-                    t->updateArg = ac;
+                    effect->updateCallback = (void *)FieldEffect_FollowActorAlways;
+                    effect->updateArg = ac;
                 } else {
-                    t->updateCallback = (void *)FieldEffect_FollowActor;
-                    t->updateArg = ac;
+                    effect->updateCallback = (void *)FieldEffect_FollowActor;
+                    effect->updateArg = ac;
                 }
             }
-            script->res = (int)t;
-            script->res2 = (int)t;
+            script->res = (int)effect;
+            script->res2 = (int)effect;
         }
         break;
     }
@@ -155,16 +155,16 @@ int *ScriptOp_Effect(Script *script)
         script->res = 0;
         script->res2 = 0;
         if (g_ScriptContext.object) {
-            EffectView *t = (EffectView *)EffectSystem_CreateWithCallback(*a, 1, (unsigned char *)FieldEffect_Add);
-            if (t) {
-                FieldObj *o;
-                Effect_ApplySpawnParams(t);
-                o = g_ScriptContext.object;
-                t->updateCallback = (void *)FieldEffect_FollowObj;
-                t->updateArg = o;
+            EffectView *effect = (EffectView *)EffectSystem_CreateWithCallback(*a, 1, (unsigned char *)FieldEffect_Add);
+            if (effect) {
+                FieldObj *fieldObj;
+                Effect_ApplySpawnParams(effect);
+                fieldObj = g_ScriptContext.object;
+                effect->updateCallback = (void *)FieldEffect_FollowObj;
+                effect->updateArg = fieldObj;
             }
-            script->res = (int)t;
-            script->res2 = (int)t;
+            script->res = (int)effect;
+            script->res2 = (int)effect;
         }
         break;
     case 12:
@@ -173,17 +173,17 @@ int *ScriptOp_Effect(Script *script)
             Effect_Delete((Effect *)((void *)*a));
         break;
     case 13: {
-        EffectView *t;
+        EffectView *effect;
         script->pc = Script_ReadOpOperands2(script, pc, &a, &b);
-        t = (EffectView *)EffectSystem_CreateWithCallback(*a, 1, (unsigned char *)FieldEffect_Add);
-        if (t) {
-            Effect_ApplySpawnParams(t);
+        effect = (EffectView *)EffectSystem_CreateWithCallback(*a, 1, (unsigned char *)FieldEffect_Add);
+        if (effect) {
+            Effect_ApplySpawnParams(effect);
             int *x = b;
-            t->updateCallback = (void *)FieldEffect_UpdateTimeScale;
-            t->updateArg = x;
+            effect->updateCallback = (void *)FieldEffect_UpdateTimeScale;
+            effect->updateArg = x;
         }
-        script->res = (int)t;
-        script->res2 = (int)t;
+        script->res = (int)effect;
+        script->res2 = (int)effect;
         break;
     }
     case 14:
@@ -191,12 +191,12 @@ int *ScriptOp_Effect(Script *script)
         script->res = 0;
         script->res2 = 0;
         if (g_ScriptContext.actor) {
-            EffectView *t = (EffectView *)EffectSystem_CreateWithCallback(*a, 1, (unsigned char *)FieldEffect_Add);
-            if (t) {
-                Effect_ApplySpawnParams(t);
+            EffectView *effect = (EffectView *)EffectSystem_CreateWithCallback(*a, 1, (unsigned char *)FieldEffect_Add);
+            if (effect) {
+                Effect_ApplySpawnParams(effect);
             }
-            script->res = (int)t;
-            script->res2 = (int)t;
+            script->res = (int)effect;
+            script->res2 = (int)effect;
         }
         break;
     case 15:
@@ -228,12 +228,12 @@ int *ScriptOp_Effect(Script *script)
         script->res = 0;
         script->res2 = 0;
         if (g_ScriptContext.actor) {
-            EffectView *t = (EffectView *)FieldEffect_Attach(g_ScriptContext.actor, x, y, z, -1.0f);
-            if (t) {
-                Effect_ApplySpawnParams(t);
+            EffectView *effect = (EffectView *)FieldEffect_Attach(g_ScriptContext.actor, x, y, z, -1.0f);
+            if (effect) {
+                Effect_ApplySpawnParams(effect);
             }
-            script->res = (int)t;
-            script->res2 = (int)t;
+            script->res = (int)effect;
+            script->res2 = (int)effect;
         }
         script->pc += 4;
         break;
@@ -516,46 +516,46 @@ int *ScriptOp_Effect(Script *script)
         break;
     }
     case 103: {
-        FieldObj *o;
+        FieldObj *fieldObj;
         int *p;
         int n;
         script->pc = Script_ReadOpOperand(script, pc, &a);
-        o = FieldObj_FindByName((const char *)script->pc, *a);
+        fieldObj = FieldObj_FindByName((const char *)script->pc, *a);
         SkipString(script);
-        if (o) {
+        if (fieldObj) {
             g_ScriptContext.effectFlags &= ~3;
-            g_ScriptContext.effectPosition.x = o->position.x + F(0);
-            g_ScriptContext.effectPosition.y = o->position.y + F(1);
-            g_ScriptContext.effectPosition.z = o->position.z + F(2);
-            g_ScriptContext.effectRotation.x = o->rotation.x;
-            g_ScriptContext.effectRotation.y = o->rotation.y;
-            g_ScriptContext.effectRotation.z = o->rotation.z;
+            g_ScriptContext.effectPosition.x = fieldObj->position.x + F(0);
+            g_ScriptContext.effectPosition.y = fieldObj->position.y + F(1);
+            g_ScriptContext.effectPosition.z = fieldObj->position.z + F(2);
+            g_ScriptContext.effectRotation.x = fieldObj->rotation.x;
+            g_ScriptContext.effectRotation.y = fieldObj->rotation.y;
+            g_ScriptContext.effectRotation.z = fieldObj->rotation.z;
             g_ScriptContext.effectFlags |= 1;
         }
         break;
     }
     case 104: {
-        EffectView *m;
+        EffectView *effect;
         int id = pc[2];
         if (g_ScriptContext.effectFlags & 0x10) {
-            m = (EffectView *)FieldEffect_FindByKey2(id);
+            effect = (EffectView *)FieldEffect_FindByKey2(id);
             g_ScriptContext.effectFlags &= ~0x10;
         } else {
-            m = (EffectView *)FieldEffect_FindById(id);
+            effect = (EffectView *)FieldEffect_FindById(id);
         }
-        if (m)
-            Effect_RequestEnd(m);
+        if (effect)
+            Effect_RequestEnd(effect);
         script->pc += 3;
         break;
     }
     case 105: {
-        EffectView *m;
+        EffectView *effect;
         int id = pc[2];
         if (g_ScriptContext.effectFlags & 0x10)
-            m = (EffectView *)FieldEffect_FindByKey2(id);
+            effect = (EffectView *)FieldEffect_FindByKey2(id);
         else
-            m = (EffectView *)FieldEffect_FindById(id);
-        if (m)
+            effect = (EffectView *)FieldEffect_FindById(id);
+        if (effect)
             return 0;
         g_ScriptContext.effectFlags &= ~0x10;
         script->pc += 3;
@@ -567,30 +567,30 @@ int *ScriptOp_Effect(Script *script)
         script->pc += 2;
         break;
     case 107: {
-        EffectView *m;
+        EffectView *effect;
         int id = pc[2];
         if (g_ScriptContext.effectFlags & 0x10) {
-            m = (EffectView *)FieldEffect_FindByKey2(id);
+            effect = (EffectView *)FieldEffect_FindByKey2(id);
             g_ScriptContext.effectFlags &= ~0x10;
         } else {
-            m = (EffectView *)FieldEffect_FindById(id);
+            effect = (EffectView *)FieldEffect_FindById(id);
         }
-        if (m)
-            m->Set13(true);
+        if (effect)
+            effect->Set13(true);
         script->pc += 3;
         break;
     }
     case 108: {
-        EffectView *m;
+        EffectView *effect;
         int id = pc[2];
         if (g_ScriptContext.effectFlags & 0x10) {
-            m = (EffectView *)FieldEffect_FindByKey2(id);
+            effect = (EffectView *)FieldEffect_FindByKey2(id);
             g_ScriptContext.effectFlags &= ~0x10;
         } else {
-            m = (EffectView *)FieldEffect_FindById(id);
+            effect = (EffectView *)FieldEffect_FindById(id);
         }
-        if (m)
-            m->flags &= ~0x2000;
+        if (effect)
+            effect->flags &= ~0x2000;
         script->pc += 3;
         break;
     }
@@ -606,16 +606,16 @@ int *ScriptOp_Effect(Script *script)
         break;
     }
     case 110: {
-        EffectView *m;
+        EffectView *effect;
         int id = pc[1];
         if (g_ScriptContext.effectFlags & 0x10) {
-            m = (EffectView *)FieldEffect_FindByKey2(id);
+            effect = (EffectView *)FieldEffect_FindByKey2(id);
             g_ScriptContext.effectFlags &= ~0x10;
         } else {
-            m = (EffectView *)FieldEffect_FindById(id);
+            effect = (EffectView *)FieldEffect_FindById(id);
         }
-        if (m)
-            Effect_ClearTracksOf(m);
+        if (effect)
+            Effect_ClearTracksOf(effect);
         script->pc += 2;
         break;
     }

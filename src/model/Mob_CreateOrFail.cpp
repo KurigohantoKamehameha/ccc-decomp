@@ -21,14 +21,14 @@ typedef struct Src {
 Mob *Mob_CreateOrFail(int n, Owner *owner, int cap, unsigned int flags, Src *src)
 {
     Owner *ow = owner;
-    Mob *r = 0;
+    Mob *mob = 0;
     Mob *p;
     int i;
     Mat4 m;
     p = (Mob *)Mem_New(sizeof(Mob));
     if (p)
-        r = p;
-    p = r;
+        mob = p;
+    p = mob;
     if (cap == -1)
         cap = ow->cap;
     p->flags = flags;
@@ -56,6 +56,6 @@ Mob *Mob_CreateOrFail(int n, Owner *owner, int cap, unsigned int flags, Src *src
     p->trackEnabled = 0;
     Vfpu_Mat4Identity(&m);
     memcpy(&p->matrix, &m, sizeof(m));
-    return r;
+    return mob;
 }
 }

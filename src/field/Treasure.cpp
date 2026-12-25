@@ -144,36 +144,36 @@ int Treasure_Open(int unused, int a1)
     int idx = obj->shape->id >> 16;
     if (idx == -1)
         return 0;
-    TreasureEntry *e = &tbl[idx];
-    if (!e->valid)
+    TreasureEntry *treasure = &tbl[idx];
+    if (!treasure->valid)
         return 0;
     int res;
-    if (e->itemKind == -1 && e->itemId == -1) {
-        Money_Add(e->amount);
+    if (treasure->itemKind == -1 && treasure->itemId == -1) {
+        Money_Add(treasure->amount);
         res = 2;
     } else {
-        int r = Inventory_Add(e->itemKind, e->itemId, e->amount);
+        int r = Inventory_Add(treasure->itemKind, treasure->itemId, treasure->amount);
         if (r == 2)
-            res = Treasure_GetMessageKind(e->itemKind, e->itemId, 1);
+            res = Treasure_GetMessageKind(treasure->itemKind, treasure->itemId, 1);
         else
-            res = Treasure_GetMessageKind(e->itemKind, e->itemId, 0);
+            res = Treasure_GetMessageKind(treasure->itemKind, treasure->itemId, 0);
     }
     FieldObj *fo = obj->fieldObj;
     if (FieldObj_IsRareTreasure(fo)) {
-        Flag_SetRareTreasure(e->flagId);
+        Flag_SetRareTreasure(treasure->flagId);
         Var_AddClamp(VAR_RARE_TREASURES, 1, 0, 9999999);
     } else {
-        Flag_SetTreasure(e->flagId);
+        Flag_SetTreasure(treasure->flagId);
     }
-    Treasure_SetTextVars(e->itemKind, e->itemId, e->amount);
+    Treasure_SetTextVars(treasure->itemKind, treasure->itemId, treasure->amount);
     obj->fieldObj->flags |= 0x40020;
     AreaShape_Delete(obj);
     Actor *act = Actor_FindByKind(0);
-    eq = Equip_Find(e->itemKind, e->itemId);
-    if (!e->silent) {
-        ItemParam *it = Item_Find(e->itemKind, e->itemId);
+    eq = Equip_Find(treasure->itemKind, treasure->itemId);
+    if (!treasure->silent) {
+        ItemParam *it = Item_Find(treasure->itemKind, treasure->itemId);
         int val = 0;
-        if (((e->itemKind << 16) | e->itemId) == 0xC0005)
+        if (((treasure->itemKind << 16) | treasure->itemId) == 0xC0005)
             res = 10;
         if (res != 2) {
             if (it)
@@ -181,7 +181,7 @@ int Treasure_Open(int unused, int a1)
             else if (eq)
                 val = eq->price;
         } else {
-            val = e->amount;
+            val = treasure->amount;
         }
         if (FieldObj_IsRareTreasure(fo) && eq)
             act->aiEvents |= 0x200000;
@@ -189,7 +189,7 @@ int Treasure_Open(int unused, int a1)
             act->aiEvents |= 0x1000;
         else if (val < 100)
             act->aiEvents |= 0x100000;
-        else if (((e->itemKind << 16) | e->itemId) == 0xC0005)
+        else if (((treasure->itemKind << 16) | treasure->itemId) == 0xC0005)
             act->aiEvents |= 0x2000000;
         else
             act->aiEvents |= 8;

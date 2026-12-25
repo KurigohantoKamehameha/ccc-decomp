@@ -17,10 +17,10 @@ void CollisionGroup_Init(CollisionGroup *group)
 
 void CollisionGroup_Clear(CollisionGroup *group)
 {
-    DListNode *n = group->list.next;
-    while (n != &group->list) {
-        Collision *collision = (Collision *)n->data;
-        n = n->next;
+    DListNode *node = group->list.next;
+    while (node != &group->list) {
+        Collision *collision = (Collision *)node->data;
+        node = node->next;
         Collision_Delete(collision);
     }
 }
@@ -69,11 +69,11 @@ int CollisionGroup_RayCast(CollisionGroup *collisionGroup, Vec3WA *a, Vec3WA *b,
     int ret = 0;
     best.w = -999999.9f;
     for (DListNode *it = collisionGroup->list.next; it != &collisionGroup->list; it = it->next) {
-        Collision *s = (Collision *)it->data;
-        if (s->flags & 2) {
-            if (s->flags & 1) {
-                int r = (int)CollisionData_RayCast(
-                    (CollisionMesh *)s->data, a, b, m, (int)s->useGrid, &hit, &n, (int *)id, &s->matrix);
+        Collision *collision = (Collision *)it->data;
+        if (collision->flags & 2) {
+            if (collision->flags & 1) {
+                int r = (int)CollisionData_RayCast((CollisionMesh *)collision->data, a, b, m, (int)collision->useGrid,
+                    &hit, &n, (int *)id, &collision->matrix);
                 if (r && best.w <= hit.w) {
                     ret = r;
                     if (on)
@@ -82,7 +82,7 @@ int CollisionGroup_RayCast(CollisionGroup *collisionGroup, Vec3WA *a, Vec3WA *b,
                 }
             } else {
                 int r = (int)CollisionData_RayCast(
-                    (CollisionMesh *)s->data, a, b, m, (int)s->useGrid, &hit, &n, (int *)id, 0);
+                    (CollisionMesh *)collision->data, a, b, m, (int)collision->useGrid, &hit, &n, (int *)id, 0);
                 if (r && best.w <= hit.w) {
                     ret = r;
                     if (on)
@@ -106,11 +106,11 @@ int CollisionGroup_SphereCast(
     int ret = 0;
     best.w = -999999.9f;
     for (DListNode *it = collisionGroup->list.next; it != &collisionGroup->list; it = it->next) {
-        Collision *s = (Collision *)it->data;
-        if (s->flags & 2) {
-            if (s->flags & 1) {
-                int r = (int)CollisionData_SphereCast(
-                    (CollisionMesh *)s->data, a, m, (int)s->useGrid, &hit, &n, (int *)id, &s->matrix, rad);
+        Collision *collision = (Collision *)it->data;
+        if (collision->flags & 2) {
+            if (collision->flags & 1) {
+                int r = (int)CollisionData_SphereCast((CollisionMesh *)collision->data, a, m, (int)collision->useGrid,
+                    &hit, &n, (int *)id, &collision->matrix, rad);
                 if (r && best.w <= hit.w) {
                     ret = r;
                     if (on)
@@ -119,7 +119,7 @@ int CollisionGroup_SphereCast(
                 }
             } else {
                 int r = (int)CollisionData_SphereCast(
-                    (CollisionMesh *)s->data, a, m, (int)s->useGrid, &hit, &n, (int *)id, 0, rad);
+                    (CollisionMesh *)collision->data, a, m, (int)collision->useGrid, &hit, &n, (int *)id, 0, rad);
                 if (r && best.w <= hit.w) {
                     ret = r;
                     if (on)

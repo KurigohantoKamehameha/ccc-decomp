@@ -792,28 +792,28 @@ typedef struct Packet {
 int Movie_FillRing(int argc, MovieRing **argp)
 {
     int size = 0;
-    MovieRing *p = *argp;
+    MovieRing *movieRing = *argp;
     int pos = 0;
     while (1) {
-        MovieRing_UpdateState(p);
-        if (MovieRing_GetState(p) == 3)
+        MovieRing_UpdateState(movieRing);
+        if (MovieRing_GetState(movieRing) == 3)
             break;
-        size = sceMpegRingbufferAvailableSize(p->ring);
-        if (MovieRing_GetState(p) == 1) {
-            size = sceMpegRingbufferPut(p->ring, 0x20, size);
+        size = sceMpegRingbufferAvailableSize(movieRing->ring);
+        if (MovieRing_GetState(movieRing) == 1) {
+            size = sceMpegRingbufferPut(movieRing->ring, 0x20, size);
             if (size < 0) {
-                MovieRing_SetState(p, 2);
-                MovieRing_SetEndFlags(p);
+                MovieRing_SetState(movieRing, 2);
+                MovieRing_SetEndFlags(movieRing);
                 size = 0;
             }
             pos += (int)((Packet *)0 + size);
-            size = p->packetCount;
+            size = movieRing->packetCount;
         } else {
-            size = p->packetCount;
+            size = movieRing->packetCount;
         }
-        if (pos == size && MovieRing_GetState(p) == 1) {
-            MovieRing_SetState(p, 3);
-            MovieRing_SetReadEnd(p);
+        if (pos == size && MovieRing_GetState(movieRing) == 1) {
+            MovieRing_SetState(movieRing, 3);
+            MovieRing_SetReadEnd(movieRing);
             break;
         }
         sceKernelDelayThread(100);

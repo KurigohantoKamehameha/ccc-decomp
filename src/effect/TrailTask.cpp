@@ -43,9 +43,9 @@ struct UpdateView {
 
 void TrailTask_Update(void *oArg)
 {
-    UpdateView *o = (UpdateView *)oArg;
+    UpdateView *update = (UpdateView *)oArg;
     if (!(*(int *)&g_GameState))
-        TrailStrip_AddPoint(&o->strip, o->target);
+        TrailStrip_AddPoint(&update->strip, update->target);
 }
 
 void TrailTask_Draw(int arg0)

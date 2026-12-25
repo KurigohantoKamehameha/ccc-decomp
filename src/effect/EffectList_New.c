@@ -3,24 +3,24 @@
 void Effect_Init(Effect *);
 int Effect_Setup(Effect *, int, int, int, int);
 
-static inline int Busy(Effect *e)
+static inline int Busy(Effect *effect)
 {
-    if (!e)
+    if (!effect)
         return 0;
-    return e->data && e->list && e->tracks;
+    return effect->data && effect->list && effect->tracks;
 }
 
-Effect *EffectList_New(EffectList *p, int a, int b, int c, int d)
+Effect *EffectList_New(EffectList *effectList, int a, int b, int c, int d)
 {
     int i;
-    if (p->used < p->count) {
-        for (i = 0; i < p->count; i++) {
-            if (Busy(&((Effect *)p->effects)[i]))
+    if (effectList->used < effectList->count) {
+        for (i = 0; i < effectList->count; i++) {
+            if (Busy(&((Effect *)effectList->effects)[i]))
                 continue;
-            Effect_Init(&((Effect *)p->effects)[i]);
-            if (Effect_Setup(&((Effect *)p->effects)[i], a, b, c, d)) {
-                p->used++;
-                return &((Effect *)p->effects)[i];
+            Effect_Init(&((Effect *)effectList->effects)[i]);
+            if (Effect_Setup(&((Effect *)effectList->effects)[i], a, b, c, d)) {
+                effectList->used++;
+                return &((Effect *)effectList->effects)[i];
             }
         }
     }

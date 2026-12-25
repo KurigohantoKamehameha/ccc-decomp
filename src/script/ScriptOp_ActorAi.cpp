@@ -260,14 +260,14 @@ inline void ScaleE(Vec3WA &o, const Vec3WA &v, float *&f)
     o.z = r.z;
 }
 
-inline DListNode *First(AMgr *m)
+inline DListNode *First(AMgr *manager)
 {
-    return m->list.next;
+    return manager->list.next;
 }
 
-inline DListNode *End(AMgr *m)
+inline DListNode *End(AMgr *manager)
 {
-    return &m->list;
+    return &manager->list;
 }
 
 inline void Fin(Script *script, void *best, Vec3WA *dst)
@@ -290,9 +290,9 @@ inline void FinR(Script *script, void *best, Vec3WA &dst)
     }
 }
 
-inline DListNode *Head(AMgr *m)
+inline DListNode *Head(AMgr *manager)
 {
-    return &m->list;
+    return &manager->list;
 }
 
 int *ScriptOp_ActorAi(Script *script)
@@ -329,14 +329,14 @@ int *ScriptOp_ActorAi(Script *script)
         }
         break;
     case 3: {
-        Act *o;
+        Act *actor;
         script->pc = Script_ReadOpOperand(script, script->pc, &a);
-        o = (Act *)Actor_FindByKind((A->side ^ 1) * 2);
+        actor = (Act *)Actor_FindByKind((A->side ^ 1) * 2);
         script->res = 0;
         script->res2 = 0;
-        if (0 != o) {
+        if (0 != actor) {
             unsigned int v;
-            v = o->flags & *a;
+            v = actor->flags & *a;
             script->res = v;
             script->res2 = v;
         }
@@ -344,12 +344,12 @@ int *ScriptOp_ActorAi(Script *script)
     }
     case 4: {
         script->pc = Script_ReadOpOperand(script, script->pc, &a);
-        Act *o;
-        o = (Act *)Actor_FindByKind((A->side ^ 1) * 2);
+        Act *actor;
+        actor = (Act *)Actor_FindByKind((A->side ^ 1) * 2);
         script->res = 0;
         script->res2 = 0;
-        if (o && o->partner) {
-            unsigned int v = o->partner->flags & *a;
+        if (actor && actor->partner) {
+            unsigned int v = actor->partner->flags & *a;
             script->res = v;
             script->res2 = v;
         }
@@ -372,11 +372,11 @@ int *ScriptOp_ActorAi(Script *script)
         Actor_SetAiSubState((Actor *)A, *a);
         break;
     case 9: {
-        Act *o = (Act *)Actor_FindByKind((A->side ^ 1) * 2);
+        Act *actor = (Act *)Actor_FindByKind((A->side ^ 1) * 2);
         float zr;
         float *distance;
         script->pc = Script_ReadOpOperand(script, script->pc, (int **)&distance);
-        zr = Actor_GetPathDistance((Actor *)o, *distance);
+        zr = Actor_GetPathDistance((Actor *)actor, *distance);
         script->res = (int)(zr * 100.0f);
         script->res2 = (int)(zr * 100.0f);
         break;
@@ -444,10 +444,10 @@ int *ScriptOp_ActorAi(Script *script)
             break;
         }
         case 3: {
-            Act *o;
-            o = (Act *)Actor_FindByKind((pl->side ^ 1) * 2);
-            if (o && o->partner) {
-                Actor_GetPos((Actor *)o->partner, &p);
+            Act *actor;
+            actor = (Act *)Actor_FindByKind((pl->side ^ 1) * 2);
+            if (actor && actor->partner) {
+                Actor_GetPos((Actor *)actor->partner, &p);
                 pl->tgt = p;
                 script->res2 = script->res = 1;
             }
@@ -567,7 +567,7 @@ int *ScriptOp_ActorAi(Script *script)
             Vec3WA q;
             Vec3WA t;
             void *best;
-            DListNode *n;
+            DListNode *node;
             float bd;
             Vec3WA *dst;
             bd = 99999.9f;
@@ -575,10 +575,10 @@ int *ScriptOp_ActorAi(Script *script)
             Actor_GetPos((Actor *)pl, &p);
             DListNode *l = &((AMgr *)g_ActorMgr)->list;
             Act *self = pl;
-            n = ((AMgr *)g_ActorMgr)->list.next;
+            node = ((AMgr *)g_ActorMgr)->list.next;
             dst = &self->tgt;
-            for (; n != l; n = n->next) {
-                void *o = n->data;
+            for (; node != l; node = node->next) {
+                void *o = node->data;
                 float d;
                 if (*(int *)((char *)o + 0xC) == 2)
                     continue;
@@ -608,10 +608,10 @@ int *ScriptOp_ActorAi(Script *script)
             break;
         }
         case 10: {
-            FieldObj *o;
-            o = FieldObj_FindNearest(&A->pos, 0x1000, 0x10020, 0);
-            if (0 != o) {
-                pl->tgt = o->position;
+            FieldObj *fieldObj;
+            fieldObj = FieldObj_FindNearest(&A->pos, 0x1000, 0x10020, 0);
+            if (0 != fieldObj) {
+                pl->tgt = fieldObj->position;
                 script->res2 = script->res = 1;
             } else {
                 SETFAR(pl->tgt);
@@ -619,10 +619,10 @@ int *ScriptOp_ActorAi(Script *script)
             break;
         }
         case 11: {
-            FieldObj *o;
-            o = FieldObj_FindNearest(&A->pos, 0x8000000, 0, 0);
-            if (o != 0) {
-                pl->tgt = o->position;
+            FieldObj *fieldObj;
+            fieldObj = FieldObj_FindNearest(&A->pos, 0x8000000, 0, 0);
+            if (fieldObj != 0) {
+                pl->tgt = fieldObj->position;
                 script->res2 = script->res = 1;
             } else {
                 SETFAR(pl->tgt);
@@ -649,9 +649,9 @@ int *ScriptOp_ActorAi(Script *script)
             Vec3WA *op;
             op = 0;
             int idx;
-            Act *o;
-            o = 0;
-            o = (Act *)Actor_FindByKind((pl->side ^ 1) * 2);
+            Act *actor;
+            actor = 0;
+            actor = (Act *)Actor_FindByKind((pl->side ^ 1) * 2);
             idx = 0;
             Vec3WA f;
             Vec3WA *pk_f;
@@ -659,7 +659,7 @@ int *ScriptOp_ActorAi(Script *script)
             Vec3WA t;
             f.y = FAR;
             f.z = FAR;
-            op = &o->pos;
+            op = &actor->pos;
             A->tgt = f;
             for (idx = 0; idx < 30; idx++) {
                 Vec3WA *q;
@@ -691,8 +691,8 @@ int *ScriptOp_ActorAi(Script *script)
             void *w;
             w = (void *)BgField_GetDesign();
             nearest = -99999.9f;
-            Act *o;
-            o = (Act *)Actor_FindByKind((pl->side ^ 1) * 2);
+            Act *actor;
+            actor = (Act *)Actor_FindByKind((pl->side ^ 1) * 2);
             int idx;
             idx = 0;
             Vec3WA *op;
@@ -702,7 +702,7 @@ int *ScriptOp_ActorAi(Script *script)
             f.y = FAR;
             f.z = FAR;
             A->tgt = f;
-            op = &o->pos;
+            op = &actor->pos;
             for (idx = 0; idx < 30; idx++) {
                 float dist;
                 Vec3WA *q;
@@ -731,11 +731,11 @@ int *ScriptOp_ActorAi(Script *script)
             break;
         }
         case 15: {
-            FieldObj *o;
-            o = 0;
-            o = FieldObj_FindNearest(&A->pos, 0x10000000, 0, 0);
-            if (o != 0) {
-                pl->tgt = o->position;
+            FieldObj *fieldObj;
+            fieldObj = 0;
+            fieldObj = FieldObj_FindNearest(&A->pos, 0x10000000, 0, 0);
+            if (fieldObj != 0) {
+                pl->tgt = fieldObj->position;
                 script->res2 = script->res = 1;
             } else {
                 SETFAR(pl->tgt);
@@ -756,9 +756,9 @@ int *ScriptOp_ActorAi(Script *script)
             Vec3WA nrm;
             void *w;
             w = 0;
-            Act *o;
-            o = (Act *)Actor_FindByKind(0);
-            Sub(t, pl->pos, o->pos);
+            Act *actor;
+            actor = (Act *)Actor_FindByKind(0);
+            Sub(t, pl->pos, actor->pos);
             p = t;
             NormTo(t, p);
             p = t;
@@ -899,12 +899,12 @@ int *ScriptOp_ActorAi(Script *script)
         script->pc += 1;
         break;
     case 18: {
-        Act *o;
+        Act *actor;
         script->pc = Script_ReadOpOperand(script, script->pc, &a);
-        o = (Act *)Actor_FindByName((const char *)script->pc);
+        actor = (Act *)Actor_FindByName((const char *)script->pc);
         SkipString(script);
-        if (o) {
-            Actor_SetAiSubState((Actor *)o, *a);
+        if (actor) {
+            Actor_SetAiSubState((Actor *)actor, *a);
         }
         break;
     }
@@ -1018,12 +1018,12 @@ int *ScriptOp_ActorAi(Script *script)
         script->pc = script->pc + 1;
         break;
     case 32: {
-        Act *o;
+        Act *actor;
         script->pc = Script_ReadOpOperand(script, script->pc, &a);
-        o = (Act *)Actor_FindByName((const char *)script->pc);
+        actor = (Act *)Actor_FindByName((const char *)script->pc);
         SkipString(script);
-        if (o) {
-            Actor_SetAiState((Actor *)o, *a);
+        if (actor) {
+            Actor_SetAiState((Actor *)actor, *a);
         }
         break;
     }
@@ -1077,13 +1077,13 @@ int *ScriptOp_ActorAi(Script *script)
         Vec3WA p;
         Vec3WA q;
         Vec3WA t;
-        DListNode *n;
+        DListNode *node;
         void *best = 0;
         float bd = 99999.9f;
         Actor_GetPos((Actor *)pl, &p);
         script->res2 = script->res = 0;
-        for (n = ((AMgr *)g_ActorMgr)->list.next; n != &((AMgr *)g_ActorMgr)->list; n = n->next) {
-            void *o = n->data;
+        for (node = ((AMgr *)g_ActorMgr)->list.next; node != &((AMgr *)g_ActorMgr)->list; node = node->next) {
+            void *o = node->data;
             float d;
             if (strcmp((char *)o + 0x990, (char *)script->pc + 4) != 0 || !Actor_IsTargetable((Actor *)o, 0))
                 continue;
@@ -1113,12 +1113,12 @@ int *ScriptOp_ActorAi(Script *script)
         break;
     }
     case 42: {
-        Act *o = A;
+        Act *actor = A;
         script->res = 0;
         script->res2 = 0;
-        if (o != 0) {
+        if (actor != 0) {
             int zr;
-            zr = Actor_IsOnPath((Actor *)o);
+            zr = Actor_IsOnPath((Actor *)actor);
             if (zr) {
                 script->res = 1;
                 script->res2 = 1;

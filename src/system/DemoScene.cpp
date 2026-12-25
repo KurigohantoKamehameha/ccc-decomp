@@ -9,13 +9,13 @@
 bool DemoScene_Create(void)
 {
     if (!g_DemoScene) {
-        struct DemoScene *r = 0;
+        struct DemoScene *demoScene = 0;
         struct DemoScene *p = (struct DemoScene *)Mem_New(0x50);
         if (p) {
             DemoScene_Ctor(p);
-            r = p;
+            demoScene = p;
         }
-        g_DemoScene = r;
+        g_DemoScene = demoScene;
     }
     return g_DemoScene != 0;
 }

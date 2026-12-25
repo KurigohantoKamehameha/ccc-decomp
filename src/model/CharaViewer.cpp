@@ -55,14 +55,14 @@ void CharaViewer_Update(CharaViewer *charaViewer)
     if (charaViewer->active) {
         int id = g_Save.playerId;
         if (id != -1) {
-            Actor *a = Actor_FindById(id);
-            if (a) {
+            Actor *actor = Actor_FindById(id);
+            if (actor) {
                 if (MenuInput_IsLHeld())
                     charaViewer->angle += 0.2f;
                 else if (MenuInput_IsRHeld())
                     charaViewer->angle -= 0.2f;
-                ((ViewerActor *)a)->Refresh();
-                Actor_SetShapeEnabled(a, 0);
+                ((ViewerActor *)actor)->Refresh();
+                Actor_SetShapeEnabled(actor, 0);
             }
         }
     }
@@ -85,8 +85,8 @@ void CharaViewer_Draw(CharaViewer *charaViewer)
     if (id == -1) {
         return;
     }
-    Actor *a = Actor_FindById(id);
-    if (!a) {
+    Actor *actor = Actor_FindById(id);
+    if (!actor) {
         return;
     }
     Mat44A world;
@@ -122,6 +122,6 @@ void CharaViewer_Draw(CharaViewer *charaViewer)
     Vfpu_Mat4Mul(&world, &world, &scale);
     sceVfpuMatrix4RotY(&world, &world, charaViewer->angle);
     Vfpu_Mat4Translate(&world, &world, ((Vec3WA *)&charaViewer->x));
-    ((DrawViewerActor *)a)->matrix = world;
-    ((DrawViewerActor *)a)->v1();
+    ((DrawViewerActor *)actor)->matrix = world;
+    ((DrawViewerActor *)actor)->v1();
 }

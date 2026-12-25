@@ -37,17 +37,17 @@ static inline void Set(Vec3WA *v, float x, float y, float z)
     v->w = 0;
 }
 
-static inline void SetPos(Vtx *v, float x, float y, float z)
+static inline void SetPos(Vtx *vertex, float x, float y, float z)
 {
-    v->x = x;
-    v->y = y;
-    v->z = z;
+    vertex->x = x;
+    vertex->y = y;
+    vertex->z = z;
 }
 
-static inline void SetUv(Vtx *v, float a, float b)
+static inline void SetUv(Vtx *vertex, float a, float b)
 {
-    v->u = a;
-    v->v = b;
+    vertex->u = a;
+    vertex->v = b;
 }
 
 #define COL ((alpha << 24 | b << 16) | (g << 8 | r))
@@ -126,27 +126,28 @@ void EffectScreen_DrawZoomBlur(ZoomBlur *zoomBlur)
         x1 += zoomBlur->offsetX;
         y1 += zoomBlur->offsetY;
         float c = x1 - x0;
-        Vtx *v;
+        Vtx *vertex;
         cnt = ceilf(c * 0.015625f);
         n = cnt * 4;
         if (n >= 4) {
             if (n == 4) {
-                v = (Vtx *)sceGuGetMemory(0x30);
-                SetPos(&v[0], x0, y0, 0.0f);
-                SetUv(&v[0], 0.0f, 0.0f);
-                v[0].color = COL;
-                Vtx *second = v + 1;
+                vertex = (Vtx *)sceGuGetMemory(0x30);
+                SetPos(&vertex[0], x0, y0, 0.0f);
+                SetUv(&vertex[0], 0.0f, 0.0f);
+                vertex[0].color = COL;
+                Vtx *second = vertex + 1;
                 SetPos(second, x1, y1, 0.0f);
                 SetUv(second, 256.0f, 128.0f);
                 second->color = COL;
-                sceGuDrawArray(6, 0x80019F, 2, 0, v);
+                sceGuDrawArray(6, 0x80019F, 2, 0, vertex);
             } else {
                 float du, dw;
-                v = (Vtx *)sceGuGetMemory(n * sizeof(Vtx));
+                vertex = (Vtx *)sceGuGetMemory(n * sizeof(Vtx));
                 dw = c / cnt;
                 du = 256.0f / cnt;
                 for (j = 0; j < n / 4; j++) {
-                    Vtx *q0 = v + j * 4, *q1 = v + j * 4 + 1, *q2 = v + j * 4 + 2, *q3 = v + j * 4 + 3;
+                    Vtx *q0 = vertex + j * 4, *q1 = vertex + j * 4 + 1, *q2 = vertex + j * 4 + 2,
+                        *q3 = vertex + j * 4 + 3;
                     SetPos(&q0[0], x0 + dw * j, y0, 0.0f);
                     SetUv(&q0[0], du * j, 0.0f);
                     q0[0].color = COL;
@@ -160,7 +161,7 @@ void EffectScreen_DrawZoomBlur(ZoomBlur *zoomBlur)
                     SetUv(&q3[0], du * (j + 1), 128.0f);
                     q3[0].color = COL;
                 }
-                sceGuDrawArrayN(6, 0x80019F, 4, cnt, 0, v);
+                sceGuDrawArrayN(6, 0x80019F, 4, cnt, 0, vertex);
             }
         }
     }

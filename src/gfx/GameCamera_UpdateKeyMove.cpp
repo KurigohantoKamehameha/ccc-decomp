@@ -87,8 +87,8 @@ inline void ClampMin(Pos3W *p)
 
 void GameCamera_UpdateKeyMove(CamN *cam)
 {
-    BattleView *b = (BattleView *)Battle_Get();
-    if (!b)
+    BattleView *battle = (BattleView *)Battle_Get();
+    if (!battle)
         return;
     Pos3W t, eye, at;
     Pos3W *pt = &t;
@@ -102,9 +102,9 @@ void GameCamera_UpdateKeyMove(CamN *cam)
     if (cam->shotFrame == 0) {
         GameCamera_SetRoll((GameCamera *)cam, 0.0f);
         GameCamera_StartRollStep((GameCamera *)cam, 0, 0.0f);
-        BattleUnit **us = b->units;
+        BattleUnit **us = battle->units;
         int r = BattleCamera_GetMoveRow(us[0], us[1]);
-        BattleCameraMove sh = b->Tab()->moves[r][cam->lastRandomShot];
+        BattleCameraMove sh = battle->Tab()->moves[r][cam->lastRandomShot];
         BattleCameraKey k0 = sh.from, k1 = sh.to;
         if (!At(us, k0.unit))
             return;
@@ -113,10 +113,10 @@ void GameCamera_UpdateKeyMove(CamN *cam)
         BattleCameraKey e;
         int *pun = &un;
         for (int i = 0; i < 2; i++) {
-            BattleCameraKey *p = i == 0 ? &k0 : &k1;
-            e = *p;
-            BattleUnit *u = At(us, e.unit);
-            if (!u)
+            BattleCameraKey *key = i == 0 ? &k0 : &k1;
+            e = *key;
+            BattleUnit *unit = At(us, e.unit);
+            if (!unit)
                 return;
             Pos3W *pa, *pe;
             if (i == 0) {
@@ -126,7 +126,7 @@ void GameCamera_UpdateKeyMove(CamN *cam)
                 pa = &ta;
                 pe = &tb;
             }
-            BattleUnit_GetForward(u, (Vec3 *)&dir);
+            BattleUnit_GetForward(unit, (Vec3 *)&dir);
             cam->shotForward = dir;
             GameCamera_GetUnitPoint((GameCamera *)cam, e.unit, e.part, (Vec3A *)pe, 0.0f, 0.0f, 0.0f);
             ClampMin(pe);

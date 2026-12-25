@@ -151,9 +151,9 @@ static __inline int G58(IfModel **p)
     return (*p)->priority;
 }
 
-static __inline void SetK(MobHead *m, int k)
+static __inline void SetK(MobHead *mob, int k)
 {
-    *m->f1C = k;
+    *mob->f1C = k;
 }
 
 static __inline void SetZyx(Vec4 *p, float z, float y, float x)
@@ -181,27 +181,27 @@ void IfModel_LoadAssets(IfModel *model)
     float f = 136.0f;
     Vec4 pos;
     float z = 0;
-    IfModel *t = model;
-    IfModel **pt = &t;
+    IfModel *ifModel = model;
+    IfModel **pt = &ifModel;
     pos.x = 240.0f;
     int kindValue = model->modelId;
     pos.y = f;
     pos.z = z;
     sprintf(path, s_interface_ifmodel_s_txb, g_IfModelNames[kindValue]);
     TexBank_Load(path, 0x10C, 0);
-    sprintf(path, s_interface_ifmodel_s_dat, t->modelId[g_IfModelNames]);
+    sprintf(path, s_interface_ifmodel_s_dat, ifModel->modelId[g_IfModelNames]);
     LayoutRes_Load(path, 0x44, (void *)1);
-    sprintf(path, s_interface_ifmodel_s_mob, t->modelId[g_IfModelNames]);
+    sprintf(path, s_interface_ifmodel_s_mob, ifModel->modelId[g_IfModelNames]);
     ResTable_Add(path, 0x1C);
     Vec4 *q = &pos;
     Mob_MoveRootParts(LayoutRes_Get(0x44, 1), (const Vec3A *)q);
     Mob_SetFrame(LayoutRes_Get(0x44, 1), 0x10C);
-    Mob_SetPriority(LayoutRes_Get(0x44, 1), t->priority);
-    MobHead *m = (MobHead *)Mob_CreateOrFail(1, LayoutRes_Get(0x44, 1), -1, 0, 0);
-    model = t;
+    Mob_SetPriority(LayoutRes_Get(0x44, 1), ifModel->priority);
+    MobHead *mob = (MobHead *)Mob_CreateOrFail(1, LayoutRes_Get(0x44, 1), -1, 0, 0);
+    model = ifModel;
     IfModel *sValue = model;
-    model->mob = (int)m;
-    *m->f1C = 0x1C;
+    model->mob = (int)mob;
+    *mob->f1C = 0x1C;
     if (sValue->hidden != 0)
         ((MobHead *)model->mob)->flags |= 1;
     Mob_Play(((Mob *)model->mob), -1, 0, 0);

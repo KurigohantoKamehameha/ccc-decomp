@@ -200,13 +200,13 @@ struct R {
 
 int TexRef_GetClutBlocks(TexRef *texRef)
 {
-    Palette *h;
+    Palette *palette;
     int n;
     if (!(texRef->flags & 4))
         return 0;
-    h = ((R *)texRef->texture)->palette;
-    n = h->count / 16;
-    if (h->format == 3)
+    palette = ((R *)texRef->texture)->palette;
+    n = palette->count / 16;
+    if (palette->format == 3)
         n *= 2;
     if (n > 32)
         n = 32;
@@ -244,10 +244,10 @@ int TexRef_GetClutSize(TexRef *texRef)
 
 void TexRef_SetTexture(TexRef *texRef, void *tArg)
 {
-    Tex *t = (Tex *)tArg;
-    texRef->texture = t;
-    texRef->width = t->hdr->w;
-    texRef->height = t->hdr->h;
+    Tex *texture = (Tex *)tArg;
+    texRef->texture = texture;
+    texRef->width = texture->hdr->w;
+    texRef->height = texture->hdr->h;
     texRef->halfWidth = texRef->width >> 1;
     texRef->halfHeight = texRef->height >> 1;
     texRef->flags = 4;

@@ -92,14 +92,14 @@ FloatKey *KeyAnim_Advance(KeyAnim *keyAnim, void *p1, unsigned char p2, float dt
 {
     struct FloatKey *ret = 0;
     if ((keyAnim->flags & 1) && !(keyAnim->flags & 0x10) && keyAnim->time < 16384.0f) {
-        struct FloatKey *k = (FloatKey *)KeyAnim_GetKey((int)p1, p2, keyAnim->key + 1);
+        struct FloatKey *key = (FloatKey *)KeyAnim_GetKey((int)p1, p2, keyAnim->key + 1);
         float t;
-        if (!(keyAnim->time < (float)k->frame)) {
-            if (k->jump >= 0 && k->tag == 0 && k->tag == g_EffectTag) {
-                struct FloatKey *k2 = (FloatKey *)KeyAnim_GetKey((int)p1, p2, k->jump);
+        if (!(keyAnim->time < (float)key->frame)) {
+            if (key->jump >= 0 && key->tag == 0 && key->tag == g_EffectTag) {
+                struct FloatKey *k2 = (FloatKey *)KeyAnim_GetKey((int)p1, p2, key->jump);
                 keyAnim->time = (float)k2->frame;
                 t = keyAnim->time + dt;
-                keyAnim->key = k->jump;
+                keyAnim->key = key->jump;
             } else {
                 t = keyAnim->time + dt;
                 keyAnim->key++;
@@ -108,7 +108,7 @@ FloatKey *KeyAnim_Advance(KeyAnim *keyAnim, void *p1, unsigned char p2, float dt
         } else {
             t = keyAnim->time + dt;
             keyAnim->flags &= ~2;
-            if (k->frame == 0x4000) {
+            if (key->frame == 0x4000) {
                 keyAnim->flags |= 0x10;
             }
         }
@@ -122,8 +122,8 @@ FloatKey *KeyAnim_AdvanceStep(KeyAnim *keyAnim, void *p1, unsigned char p2, floa
 {
     struct FloatKey *ret = 0;
     if ((keyAnim->flags & 1) && !(keyAnim->flags & 0x10) && keyAnim->time < 16384.0f) {
-        struct FloatKey *k = (FloatKey *)KeyAnim_GetKey((int)p1, p2, keyAnim->key + 1);
-        if (!(keyAnim->time < (float)k->frame)) {
+        struct FloatKey *key = (FloatKey *)KeyAnim_GetKey((int)p1, p2, keyAnim->key + 1);
+        if (!(keyAnim->time < (float)key->frame)) {
             struct FloatKey *kcur = (FloatKey *)KeyAnim_GetKey((int)p1, p2, keyAnim->key);
             if (kcur->jump >= 0 && kcur->tag == 0 && kcur->tag == g_EffectTag) {
                 struct FloatKey *k2 = (FloatKey *)KeyAnim_GetKey((int)p1, p2, kcur->jump);
@@ -135,7 +135,7 @@ FloatKey *KeyAnim_AdvanceStep(KeyAnim *keyAnim, void *p1, unsigned char p2, floa
             keyAnim->flags |= 2;
         } else {
             keyAnim->flags &= ~2;
-            if (k->frame == 0x4000) {
+            if (key->frame == 0x4000) {
                 keyAnim->flags |= 0x10;
             }
         }

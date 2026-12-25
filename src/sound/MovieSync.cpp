@@ -61,18 +61,18 @@ template <class T> struct R {
     R(T *q) : p(q) {}
 };
 
-int MovieSync_Release(Sync *s)
+int MovieSync_Release(Sync *sync)
 {
     int r = 0;
-    void *buf = s->buf;
+    void *buf = sync->buf;
     if (buf != 0) {
-        R<Sync> h(s);
+        R<Sync> h(sync);
         MovieFlags_Release((MovieFlags *)buf);
         Heap_FreeOrFail(Heap_Get(3), h.p->buf);
-        s = h.p;
-        s->buf = 0;
+        sync = h.p;
+        sync->buf = 0;
     }
-    sceKernelDeleteEventFlag(s->flag);
+    sceKernelDeleteEventFlag(sync->flag);
     return r;
 }
 

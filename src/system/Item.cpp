@@ -57,8 +57,9 @@ int Item_CountOwnedInCategory(int cat)
     int n = Item_Count();
     int i, k = 0;
     for (i = 0; i < n; i++) {
-        ItemParam *e;
-        if (g_Save.inv[i].count && (e = (ItemParam *)Item_GetByIndex(i)) && UseScope_Matches(cat, ((int *)e)[0x15]))
+        ItemParam *itemParam;
+        if (g_Save.inv[i].count && (itemParam = (ItemParam *)Item_GetByIndex(i)) &&
+            UseScope_Matches(cat, ((int *)itemParam)[0x15]))
             k++;
     }
     return k;

@@ -17,17 +17,17 @@ typedef struct ParticleView {
     Vec3 pos;
 } ParticleView;
 
-int Particle_CheckVisibleTrail(Particle *a, Emitter *e, ParticleView *o, float *out)
+int Particle_CheckVisibleTrail(Particle *particle, Emitter *emitter, ParticleView *o, float *out)
 {
     Mat4 m;
-    if ((e->flags & 0x40) || (e->flags & 0x80)) {
-        D *d = (D *)ParticlePool_GetColor(a->node);
+    if ((emitter->flags & 0x40) || (emitter->flags & 0x80)) {
+        D *d = (D *)ParticlePool_GetColor(particle->node);
         Vec3 v;
         v.x = o->pos.x;
         v.y = o->pos.y;
         v.z = o->pos.z;
         Mat4_TransformPoint((float *)&v, (const float *)&v, (const float *)EffectCamera_GetView(&m));
-        Emitter_ApplyDepthFade(e, v.z, &d->c[3]);
+        Emitter_ApplyDepthFade(emitter, v.z, &d->c[3]);
         if (!d->c[3])
             return 0;
         if (out)

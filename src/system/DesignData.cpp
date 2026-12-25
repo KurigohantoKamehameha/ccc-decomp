@@ -24,13 +24,13 @@ struct Mdl {
 
 void *DesignData_Load(char *src)
 {
-    Mdl *m = (Mdl *)File_Load(src, 0, 0, -1, 0, 0);
-    if (!m)
+    Mdl *model = (Mdl *)File_Load(src, 0, 0, -1, 0, 0);
+    if (!model)
         return 0;
-    m->e10 = (E32 *)(m + 1);
-    m->e14 = (DesignPart *)(m->e10 + m->n4);
-    m->e18 = (E96 *)(m->e14 + m->n8);
-    return m;
+    model->e10 = (E32 *)(model + 1);
+    model->e14 = (DesignPart *)(model->e10 + model->n4);
+    model->e18 = (E96 *)(model->e14 + model->n8);
+    return model;
 }
 
 void DesignData_Free(void *h)

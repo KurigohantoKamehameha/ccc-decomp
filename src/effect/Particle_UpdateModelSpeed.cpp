@@ -6,12 +6,12 @@
 extern "C" {
 void EffectModel_SetSpeed(struct EffectModel *, float, int);
 
-void Particle_UpdateModelSpeed(Particle *o, Emitter *emitter)
+void Particle_UpdateModelSpeed(Particle *particle, Emitter *emitter)
 {
-    struct EffectModel *p = (EffectModel *)o->model;
-    if (p) {
-        int b = o->motionId;
-        EffectModel_SetSpeed(p, EffectTime_GetParticleStep(), b);
+    struct EffectModel *model = (EffectModel *)particle->model;
+    if (model) {
+        int b = particle->motionId;
+        EffectModel_SetSpeed(model, EffectTime_GetParticleStep(), b);
     }
 }
 }

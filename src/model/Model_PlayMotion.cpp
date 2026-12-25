@@ -28,34 +28,34 @@ struct Model {
 
 void Model_PlayMotion(Model *model, int kind, int key, unsigned char loop, unsigned char fade, float time)
 {
-    Motion *m = 0;
+    Motion *motion = 0;
     model->loop = loop;
     int idx = -1;
     if (kind == 0) {
         if (key < 0 || key >= 32)
             return;
-        m = model->motions[key];
+        motion = model->motions[key];
         idx = key;
     } else if (kind == 1) {
         for (int i = 0; i < model->count; i++) {
-            Motion *a = model->motions[i];
-            if (a && a->id == key) {
-                m = a;
+            Motion *motions = model->motions[i];
+            if (motions && motions->id == key) {
+                motion = motions;
                 idx = i;
                 break;
             }
         }
     }
-    if (m) {
-        if (fade == 1 && model->cur && model->prev != model->cur && model->cur != m) {
+    if (motion) {
+        if (fade == 1 && model->cur && model->prev != model->cur && model->cur != motion) {
             model->prev = model->cur;
             if (model->flags & 1) {
                 model->t0 = model->time;
                 if (model->t0 > Motion_GetLength(model->prev))
                     model->t0 = Motion_GetLength(model->prev);
                 model->t1 = 1.0f / model->speed;
-                if (model->t1 > Motion_GetLength(m))
-                    model->t1 = Motion_GetLength(m);
+                if (model->t1 > Motion_GetLength(motion))
+                    model->t1 = Motion_GetLength(motion);
             } else {
                 model->t0 = model->time;
                 model->t1 = 0.0f;
@@ -65,7 +65,7 @@ void Model_PlayMotion(Model *model, int kind, int key, unsigned char loop, unsig
         } else {
             model->blend = 1.0f;
         }
-        model->cur = m;
+        model->cur = motion;
         model->time = time < 0.0f ? 0.0f : time;
     }
     model->rangeStart = -1.0f;

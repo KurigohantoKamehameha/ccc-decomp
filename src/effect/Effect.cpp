@@ -73,23 +73,23 @@ void Effect_ApplySpawnParams(Effect *a0)
 
 Effect *Effect_CreateWithRange(int kind, int mode, Vec2 *v)
 {
-    Effect *o = (Effect *)EffectSystem_CreateWithCallback(kind, 1, (unsigned char *)FieldEffect_Add);
-    if (o) {
-        Effect_ApplySpawnParams(o);
+    Effect *effect = (Effect *)EffectSystem_CreateWithCallback(kind, 1, (unsigned char *)FieldEffect_Add);
+    if (effect) {
+        Effect_ApplySpawnParams(effect);
         if (v->x != 0.0f || v->y != 0.0f) {
             switch (mode) {
             case 0:
-                o->updateCallback = FieldEffect_FadeByRange;
-                o->updateArg = v;
+                effect->updateCallback = FieldEffect_FadeByRange;
+                effect->updateArg = v;
                 break;
             case 1:
-                o->updateCallback = FieldEffect_FadeByRangeOnce;
-                o->updateArg = v;
+                effect->updateCallback = FieldEffect_FadeByRangeOnce;
+                effect->updateArg = v;
                 break;
             }
         }
     }
-    return o;
+    return effect;
 }
 
 void Effect_UpdateFlags(Effect *a0)
@@ -123,33 +123,33 @@ void Effect_UpdateFlags(Effect *a0)
     }
 }
 
-void Effect_UpdateMatrix(Effect *n)
+void Effect_UpdateMatrix(Effect *effect)
 {
     Mat4 rot, scale, m, unused;
     Vec4 v;
-    if (n->flags & 0x20)
+    if (effect->flags & 0x20)
         return;
-    if (n->flags & 0x40)
+    if (effect->flags & 0x40)
         return;
-    if ((n->flags & 1) || (n->flags & 2) || (n->flags & 4)) {
+    if ((effect->flags & 1) || (effect->flags & 2) || (effect->flags & 4)) {
         Vfpu_Mat4Identity(&rot);
         Vfpu_Mat4Identity(&scale);
         Vfpu_Mat4Identity(&m);
         Vfpu_Mat4Identity(&unused);
-        Mat4_ScaleRow0(&rot, &rot, n->scale.x);
-        Mat4_ScaleRow1(&rot, &rot, n->scale.y);
-        Mat4_ScaleRow2(&rot, &rot, n->scale.z);
-        Mat4_RotateYXZ(&scale, &scale, n->rotation.x, n->rotation.y, n->rotation.z);
+        Mat4_ScaleRow0(&rot, &rot, effect->scale.x);
+        Mat4_ScaleRow1(&rot, &rot, effect->scale.y);
+        Mat4_ScaleRow2(&rot, &rot, effect->scale.z);
+        Mat4_RotateYXZ(&scale, &scale, effect->rotation.x, effect->rotation.y, effect->rotation.z);
         Vfpu_Mat4Mul(&m, &rot, &scale);
-        v.x = n->position.x;
-        v.y = n->position.y;
-        v.z = n->position.z;
+        v.x = effect->position.x;
+        v.y = effect->position.y;
+        v.z = effect->position.z;
         v.w = 0.0f;
-        Vfpu_Mat4Translate(&n->world, &m, &v);
-        Vfpu_Mat4Translate(&n->local, &scale, &v);
+        Vfpu_Mat4Translate(&effect->world, &m, &v);
+        Vfpu_Mat4Translate(&effect->local, &scale, &v);
     } else {
-        Vfpu_Mat4Identity(&n->world);
-        Vfpu_Mat4Identity(&n->local);
+        Vfpu_Mat4Identity(&effect->world);
+        Vfpu_Mat4Identity(&effect->local);
     }
 }
 
@@ -320,54 +320,54 @@ int Effect_Setup(Effect *effect, int a, int b, int c, int d)
     return 1;
 }
 
-void Effect_Update(Effect *o, float dt)
+void Effect_Update(Effect *effect, float dt)
 {
-    if (o->updateCallback && !(o->callbackFlags & 1)) {
-        if (!(*(int (**)(Effect *, void *))&o->updateCallback)(o, o->updateArg))
+    if (effect->updateCallback && !(effect->callbackFlags & 1)) {
+        if (!(*(int (**)(Effect *, void *))&effect->updateCallback)(effect, effect->updateArg))
             return;
     }
-    if (o->trackCount && !(o->flags & 0x2000)) {
+    if (effect->trackCount && !(effect->flags & 0x2000)) {
         int active = 0;
         int i;
-        dt = o->timeScale * dt;
-        Effect_UpdateFlags(o);
-        Effect_UpdateMatrix(o);
-        if (o->lights) {
-            ((char *)o->lights)[0xEC] = 0;
+        dt = effect->timeScale * dt;
+        Effect_UpdateFlags(effect);
+        Effect_UpdateMatrix(effect);
+        if (effect->lights) {
+            ((char *)effect->lights)[0xEC] = 0;
         }
         EffectContext_UpdateFrustum();
-        EffectContext_BeginUpdate(o);
+        EffectContext_BeginUpdate(effect);
         for (i = 0; i < 0x20; i++) {
-            struct EffectTrack *c = (EffectTrack *)EffectTrackPool_Get(o->trackIds[i]);
-            if (c) {
-                if (o->flags & 0x200) {
-                    c->flags |= 4;
+            struct EffectTrack *track = (EffectTrack *)EffectTrackPool_Get(effect->trackIds[i]);
+            if (track) {
+                if (effect->flags & 0x200) {
+                    track->flags |= 4;
                 }
-                if (EffectTrack_Update((EffectTrackView *)c, (unsigned int)o->time, (int)o->data, dt)) {
+                if (EffectTrack_Update((EffectTrackView *)track, (unsigned int)effect->time, (int)effect->data, dt)) {
                     active++;
                 }
             }
         }
         if (!active) {
-            if (o->flags & 0x100) {
-                Effect_Delete(o);
+            if (effect->flags & 0x100) {
+                Effect_Delete(effect);
                 return;
             }
-            Effect_FreeTracks(o);
+            Effect_FreeTracks(effect);
         }
-        o->time += dt;
+        effect->time += dt;
     }
-    if (o->updateCallback && (o->callbackFlags & 1)) {
-        (*(int (**)(Effect *, void *))&o->updateCallback)(o, o->updateArg);
+    if (effect->updateCallback && (effect->callbackFlags & 1)) {
+        (*(int (**)(Effect *, void *))&effect->updateCallback)(effect, effect->updateArg);
     }
 }
 
-void Effect_Draw(Effect *o)
+void Effect_Draw(Effect *effect)
 {
     int ok = 1;
-    if (o->drawCallback)
-        ok = (*(int (**)(Effect *, int))&o->drawCallback)(o, o->drawArg);
-    if (ok && (o->flags & 0x400) && o->trackCount) {
+    if (effect->drawCallback)
+        ok = (*(int (**)(Effect *, int))&effect->drawCallback)(effect, effect->drawArg);
+    if (ok && (effect->flags & 0x400) && effect->trackCount) {
         int i = 0;
         int st = (int)sceGuGetAllStatus();
         sceGuSetStatus(0, 1);
@@ -389,12 +389,12 @@ void Effect_Draw(Effect *o)
         sceGuDepthMask(1);
         sceGuShadeModel(1);
         EffectRender_ResetState();
-        Effect_UpdateFlags(o);
-        EffectContext_BeginDraw(o);
-        for (; i < o->trackCount; i++) {
-            void *m = (void *)EffectTrackPool_Get(o->trackIds[i]);
+        Effect_UpdateFlags(effect);
+        EffectContext_BeginDraw(effect);
+        for (; i < effect->trackCount; i++) {
+            void *m = (void *)EffectTrackPool_Get(effect->trackIds[i]);
             if (m)
-                EffectTrack_Draw((EffectTrack *)m, o);
+                EffectTrack_Draw((EffectTrack *)m, effect);
         }
         sceGuSetAllStatus((void *)st);
     }
@@ -412,14 +412,14 @@ typedef struct SubD8 {
     unsigned char count;
 } SubD8;
 
-void Effect_AddLight(Effect *o, Vec3 *a, Vec3 *b, float f)
+void Effect_AddLight(Effect *effect, Vec3 *a, Vec3 *b, float f)
 {
-    if (((SubD8 *)o->lights)->count < 8) {
-        Ent28 *e = &((SubD8 *)o->lights)->lights[((SubD8 *)o->lights)->count];
+    if (((SubD8 *)effect->lights)->count < 8) {
+        Ent28 *e = &((SubD8 *)effect->lights)->lights[((SubD8 *)effect->lights)->count];
         e->position = *a;
         e->color = *b;
         e->radiusSquared = f;
-        ((SubD8 *)o->lights)->count++;
+        ((SubD8 *)effect->lights)->count++;
     }
 }
 
@@ -443,9 +443,9 @@ void Effect_Delete(Effect *p0)
     EffectLists_Delete();
 }
 
-void Effect_RequestEnd(Effect *s)
+void Effect_RequestEnd(Effect *effect)
 {
-    s->tag = 1;
+    effect->tag = 1;
 }
 
 void Effect_SetMatrix(Effect *p0, void *p1)

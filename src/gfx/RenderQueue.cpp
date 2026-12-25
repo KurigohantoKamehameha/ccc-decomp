@@ -37,10 +37,10 @@ struct MtxCmd {
     int pad2[3];
 };
 
-MtxCmd *RenderQueue_RunMatrix(MtxCmd *c)
+MtxCmd *RenderQueue_RunMatrix(MtxCmd *cmd)
 {
-    sceGuSetMatrix(c->type, c->m);
-    return c + 1;
+    sceGuSetMatrix(cmd->type, cmd->m);
+    return cmd + 1;
 }
 
 void RenderQueue_Select(int which)

@@ -70,9 +70,9 @@ int *ScriptOp_Field(Script *script)
         break;
     }
     case 7: {
-        FieldScene *f = (FieldScene *)Field_Get();
-        if (f)
-            FieldScene_ResetCamera(f);
+        FieldScene *scene = (FieldScene *)Field_Get();
+        if (scene)
+            FieldScene_ResetCamera(scene);
         script->pc += 1;
         break;
     }
@@ -128,14 +128,14 @@ int *ScriptOp_Field(Script *script)
         int y = script->pc[4];
         int z = script->pc[6];
         void *act;
-        Effect *o;
+        Effect *effect;
         script->pc += 7;
         act = Actor_FindByName((const char *)script->pc);
-        o = 0;
+        effect = 0;
         if (act)
-            o = FieldEffect_Attach((Actor *)act, x, y, z, -1.0f);
-        if (o && (g_ScriptContext.effectFlags & 0x20))
-            o->time = (float)g_ScriptContext.effectTime;
+            effect = FieldEffect_Attach((Actor *)act, x, y, z, -1.0f);
+        if (effect && (g_ScriptContext.effectFlags & 0x20))
+            effect->time = (float)g_ScriptContext.effectTime;
         g_ScriptContext.effectTime = 0;
         g_ScriptContext.effectFlags &= ~0x20;
         SkipString(script);
@@ -264,9 +264,9 @@ int *ScriptOp_Field(Script *script)
         break;
     }
     case 39: {
-        FieldScene *f = (FieldScene *)Field_Get();
-        if (f) {
-            r = f->padToggle;
+        FieldScene *scene = (FieldScene *)Field_Get();
+        if (scene) {
+            r = scene->padToggle;
             script->res = r;
             script->res2 = r;
         }
@@ -282,10 +282,10 @@ int *ScriptOp_Field(Script *script)
         break;
     }
     case 41: {
-        FieldScene *f = (FieldScene *)Field_Get();
+        FieldScene *scene = (FieldScene *)Field_Get();
         BgField *bg = (BgField *)BgField_Get();
-        if (f && bg) {
-            Script *sc = &f->script;
+        if (scene && bg) {
+            Script *sc = &scene->script;
             if (sc) {
                 int id = bg->trapEnterSub;
                 if (id != -1) {
@@ -299,9 +299,9 @@ int *ScriptOp_Field(Script *script)
         break;
     }
     case 42: {
-        FieldScene *f = (FieldScene *)Field_Get();
-        if (f)
-            FieldScene_ClearPadToggle(f);
+        FieldScene *scene = (FieldScene *)Field_Get();
+        if (scene)
+            FieldScene_ClearPadToggle(scene);
         script->pc += 1;
         break;
     }
@@ -315,12 +315,12 @@ int *ScriptOp_Field(Script *script)
     }
     case 44: {
         int v = script->pc[1];
-        FieldScene *f = (FieldScene *)Field_Get();
-        if (f) {
+        FieldScene *scene = (FieldScene *)Field_Get();
+        if (scene) {
             if (v)
-                f->flags |= 0x4000000;
+                scene->flags |= 0x4000000;
             else
-                *(unsigned int *)((char *)f + 0x48) = f->flags & ~0x4000000;
+                *(unsigned int *)((char *)scene + 0x48) = scene->flags & ~0x4000000;
         }
         script->pc += 2;
         break;
@@ -368,7 +368,7 @@ int *ScriptOp_Field(Script *script)
         script->pc += 1;
         break;
     case 50: {
-        FieldScene *f;
+        FieldScene *scene;
         int *p1;
         int *p2;
         int *p3;
@@ -379,11 +379,11 @@ int *ScriptOp_Field(Script *script)
         script->pc = Script_ReadOperand(script, script->pc, &p4);
         script->pc = Script_ReadOperand(script, script->pc, &p5);
         Field_RequestArea(*p1, *p2);
-        f = (FieldScene *)Field_Get();
-        if (f) {
-            f->fadeOutFrames = *p4;
-            f->fadeInFrames = *p5;
-            f->whiteFade = *p3;
+        scene = (FieldScene *)Field_Get();
+        if (scene) {
+            scene->fadeOutFrames = *p4;
+            scene->fadeInFrames = *p5;
+            scene->whiteFade = *p3;
         }
         break;
     }
@@ -433,9 +433,9 @@ int *ScriptOp_Field(Script *script)
         script->pc += 1;
         break;
     case 60: {
-        FieldScene *f = (FieldScene *)Field_Get();
-        if (f)
-            f->subScript = script->pc[1];
+        FieldScene *scene = (FieldScene *)Field_Get();
+        if (scene)
+            scene->subScript = script->pc[1];
         script->pc += 2;
         break;
     }
@@ -447,10 +447,10 @@ int *ScriptOp_Field(Script *script)
         break;
     }
     case 62: {
-        FieldScene *f = (FieldScene *)Field_Get();
+        FieldScene *scene = (FieldScene *)Field_Get();
         BgField *bg = (BgField *)BgField_Get();
-        if (f && bg) {
-            Script *sc = &f->script;
+        if (scene && bg) {
+            Script *sc = &scene->script;
             if (sc) {
                 int id = bg->trapLeaveSub;
                 if (id != -1) {
@@ -464,9 +464,9 @@ int *ScriptOp_Field(Script *script)
         break;
     }
     case 63: {
-        FieldScene *f = (FieldScene *)Field_Get();
+        FieldScene *scene = (FieldScene *)Field_Get();
         Script *sc;
-        if (f && (sc = &f->script) != 0) {
+        if (scene && (sc = &scene->script) != 0) {
             BgField *bg;
             if (sc->pc) {
                 script->res = 0;

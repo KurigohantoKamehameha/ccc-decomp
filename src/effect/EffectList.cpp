@@ -64,10 +64,10 @@ void EffectList_Update(EffectList *effectList, float t)
     if (!((struct Effect *)effectList->effects))
         return;
     for (i = 0; i < effectList->count; i++) {
-        struct Effect *e = &((struct Effect *)effectList->effects)[i];
-        int ok = e ? (e->data && e->list && e->tracks) : 0;
+        struct Effect *effect = &((struct Effect *)effectList->effects)[i];
+        int ok = effect ? (effect->data && effect->list && effect->tracks) : 0;
         if (ok)
-            Effect_Update(e, t);
+            Effect_Update(effect, t);
     }
 }
 

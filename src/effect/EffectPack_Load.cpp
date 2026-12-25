@@ -63,7 +63,7 @@ static inline void AddData(void *obj, Chunk *node, int flag)
         EffectModel_AddTexAnim(obj, node->data, node->size - 0x20, 0, flag);
 }
 
-static inline Chunk *AddAll(Pack *p, void *obj, Chunk *node, int flag)
+static inline Chunk *AddAll(Pack *pack, void *obj, Chunk *node, int flag)
 {
     if (!node)
         return node;
@@ -71,7 +71,7 @@ static inline Chunk *AddAll(Pack *p, void *obj, Chunk *node, int flag)
         AddData(obj, node, flag);
         node = NextChunk(node);
     }
-    p->modelCount++;
+    pack->modelCount++;
     return node;
 }
 

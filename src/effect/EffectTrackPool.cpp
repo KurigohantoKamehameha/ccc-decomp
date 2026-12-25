@@ -18,9 +18,9 @@ char *EffectTrackPool_InitList(char *base, int n)
     return end;
 }
 
-static inline void SetId(EffectTrack *e, short id)
+static inline void SetId(EffectTrack *track, short id)
 {
-    e->id = id;
+    track->id = id;
 }
 
 EffectTrack *EffectTrackPool_Take(void)
@@ -29,15 +29,15 @@ EffectTrack *EffectTrackPool_Take(void)
         int start = g_EffectTrackPool.last;
         int i = start;
         for (;;) {
-            EffectTrack *e = &g_EffectTrackPool.items[i];
-            if (e->id < 0) {
+            EffectTrack *track = &g_EffectTrackPool.items[i];
+            if (track->id < 0) {
                 EffectTrack_Clear(&g_EffectTrackPool.items[i]);
                 int next = (i + 1) % g_EffectTrackPool.capacity;
-                EffectTrack *r = &g_EffectTrackPool.items[i];
-                SetId(r, i);
+                EffectTrack *track = &g_EffectTrackPool.items[i];
+                SetId(track, i);
                 g_EffectTrackPool.count++;
                 g_EffectTrackPool.last = next;
-                return r;
+                return track;
             }
             i = (i + 1) % g_EffectTrackPool.capacity;
             if (i == start)
@@ -80,12 +80,12 @@ int EffectTrackPool_New(int a, int b)
 {
     I hb(b);
     I ha(a);
-    EffectTrack *e = EffectTrackPool_Take();
+    EffectTrack *track = EffectTrackPool_Take();
     b = hb.v;
     a = ha.v;
-    if (e) {
-        EffectTrack_Setup(e, a, (unsigned short *)b);
-        return e->id;
+    if (track) {
+        EffectTrack_Setup(track, a, (unsigned short *)b);
+        return track->id;
     }
     return -1;
 }

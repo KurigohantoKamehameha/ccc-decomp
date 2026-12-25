@@ -119,14 +119,14 @@ extern "C" {
 int sceCtrlReadBufferPositive(Ctrl *, int);
 }
 
-static inline bool IsDown(UpdatePad *p, int i)
+static inline bool IsDown(UpdatePad *pad, int i)
 {
-    return p->e[i].state == 0 || p->e[i].state == 1;
+    return pad->e[i].state == 0 || pad->e[i].state == 1;
 }
 
-static inline bool IsUp(UpdatePad *p, int i)
+static inline bool IsUp(UpdatePad *pad, int i)
 {
-    return p->e[i].state == 2 || p->e[i].state == 3;
+    return pad->e[i].state == 2 || pad->e[i].state == 3;
 }
 
 static inline int Abs(int v)
@@ -169,29 +169,29 @@ static inline V operator*(const V &a, float k)
 
 void Pad_Update(Pad *pArg)
 {
-    UpdatePad *p = (UpdatePad *)pArg;
+    UpdatePad *pad = (UpdatePad *)pArg;
     V unused, unused2;
     V *pu = &unused;
     V *pu2 = &unused2;
-    p->prev = p->cur;
-    sceCtrlReadBufferPositive(&p->cur, 1);
-    if ((p->cur.buttons & 0x20000) || (p->cur.buttons & 0x10000)) {
-        Pad_Clear((PadRepeat *)p);
-        p->x = 0.0f;
-        p->y = 0.0f;
-        p->stick.x = 0.0f;
-        p->stick.y = 0.0f;
-        p->stick.z = 0.0f;
-        p->stick.w = 0.0f;
+    pad->prev = pad->cur;
+    sceCtrlReadBufferPositive(&pad->cur, 1);
+    if ((pad->cur.buttons & 0x20000) || (pad->cur.buttons & 0x10000)) {
+        Pad_Clear((PadRepeat *)pad);
+        pad->x = 0.0f;
+        pad->y = 0.0f;
+        pad->stick.x = 0.0f;
+        pad->stick.y = 0.0f;
+        pad->stick.z = 0.0f;
+        pad->stick.w = 0.0f;
         return;
     }
-    if (!p->enabled)
+    if (!pad->enabled)
         return;
     {
-        int x = Center(p->cur.lx);
-        int y = Center(p->cur.ly);
-        p->x = Axis(x);
-        p->y = Axis(y);
+        int x = Center(pad->cur.lx);
+        int y = Center(pad->cur.ly);
+        pad->x = Axis(x);
+        pad->y = Axis(y);
         float dead = 0.37795275f;
         float fx = (float)x / 127.0f;
         float fy = (float)-y / 127.0f;
@@ -215,34 +215,34 @@ void Pad_Update(Pad *pArg)
             k = 0.0f;
         else
             k = (m - dead) / (1.0f - dead);
-        p->stick = dir * k;
-        unsigned int b = p->cur.buttons;
-        b |= (p->y > 0.0f) << 18;
-        b |= (p->x < 0.0f) << 19;
-        int add = ((p->y < 0.0f) << 16) | ((p->x > 0.0f) << 17);
+        pad->stick = dir * k;
+        unsigned int b = pad->cur.buttons;
+        b |= (pad->y > 0.0f) << 18;
+        b |= (pad->x < 0.0f) << 19;
+        int add = ((pad->y < 0.0f) << 16) | ((pad->x > 0.0f) << 17);
         b |= add;
-        if (p->masked) {
-            p->masked &= b;
-            b &= ~p->masked;
-            if (p->masked & 0xF) {
-                if ((p->y < 0.0f && (p->masked & 0xC)) || (p->y > 0.0f && (p->masked & 0xE))) {
-                    p->y = 0.0f;
-                    p->stick.z = 0.0f;
+        if (pad->masked) {
+            pad->masked &= b;
+            b &= ~pad->masked;
+            if (pad->masked & 0xF) {
+                if ((pad->y < 0.0f && (pad->masked & 0xC)) || (pad->y > 0.0f && (pad->masked & 0xE))) {
+                    pad->y = 0.0f;
+                    pad->stick.z = 0.0f;
                 }
-                if (p->x < 0.0f || (p->x > 0.0f && (p->masked & 0xD))) {
-                    p->x = 0.0f;
-                    p->stick.x = 0.0f;
+                if (pad->x < 0.0f || (pad->x > 0.0f && (pad->masked & 0xD))) {
+                    pad->x = 0.0f;
+                    pad->stick.x = 0.0f;
                 }
             }
         }
-        p->buttons = b;
+        pad->buttons = b;
         for (int i = 0; i < 16; i++) {
             if (b & D_089BE7A8[i]) {
-                p->e[i].state = IsDown(p, i) ? 1 : 0;
-                p->e[i].time++;
+                pad->e[i].state = IsDown(pad, i) ? 1 : 0;
+                pad->e[i].time++;
             } else {
-                p->e[i].state = IsUp(p, i) ? 3 : 2;
-                p->e[i].time = 0;
+                pad->e[i].state = IsUp(pad, i) ? 3 : 2;
+                pad->e[i].time = 0;
             }
         }
     }

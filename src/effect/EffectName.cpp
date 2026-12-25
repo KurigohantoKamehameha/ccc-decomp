@@ -33,9 +33,9 @@ char *EffectName_FromId(int id)
     int hi = (id >> 12) & 0xFFF;
     int lo = id & 0xFFF;
     if (type == 1 || type == 2 || type == 3 || type == 4) {
-        Ent *e = (Ent *)EffectName_FindPrefix(id);
-        if (e && e->used) {
-            sprintf(D_08B6C988, D_08A1FA1C, e->name, hi, lo);
+        Ent *entry = (Ent *)EffectName_FindPrefix(id);
+        if (entry && entry->used) {
+            sprintf(D_08B6C988, D_08A1FA1C, entry->name, hi, lo);
             return D_08B6C988;
         }
     }

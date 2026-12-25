@@ -11,9 +11,9 @@ void EffectTrack_FreeEmitter(EffectTrack *effectTrack, int idx)
     int last = 1;
     int i;
     for (i = 0; i < 32; i++) {
-        Emitter *e = (Emitter *)EmitterPool_Get(effectTrack->emitterIds[i]);
-        if (e && e->parentEmitter == effectTrack->emitterIds[idx]) {
-            if (!e->particles.count) {
+        Emitter *emitter = (Emitter *)EmitterPool_Get(effectTrack->emitterIds[i]);
+        if (emitter && emitter->parentEmitter == effectTrack->emitterIds[idx]) {
+            if (!emitter->particles.count) {
                 EmitterPool_Free(effectTrack->emitterIds[i]);
                 effectTrack->emitterIds[i] = -1;
                 effectTrack->liveCount--;
@@ -130,19 +130,19 @@ int EffectTrack_Update(EffectTrackView *effectTrack, unsigned int a1, int v, flo
     return 1;
 }
 
-void EffectTrack_Draw(EffectTrack *effectTrack, Effect *p)
+void EffectTrack_Draw(EffectTrack *effectTrack, Effect *effect)
 {
     int i;
     for (i = 0; i < effectTrack->emitterCount; i++) {
-        Emitter *u = (Emitter *)EmitterPool_Get(effectTrack->emitterIds[i]);
-        if (!u)
+        Emitter *emitter = (Emitter *)EmitterPool_Get(effectTrack->emitterIds[i]);
+        if (!emitter)
             continue;
-        if (u->particles.count == 0)
+        if (emitter->particles.count == 0)
             continue;
-        if (u->kind == 3)
+        if (emitter->kind == 3)
             continue;
-        if (p->color.w == 0.0f && u->kind != 5)
+        if (effect->color.w == 0.0f && emitter->kind != 5)
             continue;
-        Emitter_Draw(u, (int)p->tracks);
+        Emitter_Draw(emitter, (int)effect->tracks);
     }
 }

@@ -242,34 +242,34 @@ int MovieVideo_IsPaused(MovieVideo *movieVideo)
 
 int MovieVideo_ThreadMain(unsigned int argc, MovieTime **argv)
 {
-    MovieTime *a = *argv;
-    MovieVideo *s = (MovieVideo *)a->video;
-    MovieSync_WaitVideoStart((MovieSync *)s->thread);
+    MovieTime *movieTime = *argv;
+    MovieVideo *movieVideo = (MovieVideo *)movieTime->video;
+    MovieSync_WaitVideoStart((MovieSync *)movieVideo->thread);
     sceGuDisplay(1);
     for (;;) {
-        if (MovieVideo_IsEnd(s) && !MovieVideo_GetCount(s))
+        if (MovieVideo_IsEnd(movieVideo) && !MovieVideo_GetCount(movieVideo))
             break;
-        if (MovieVideo_IsPaused(s) == 1) {
+        if (MovieVideo_IsPaused(movieVideo) == 1) {
             sceKernelDelayThread(1000000);
-            MovieVideo_ClearPause(s);
+            MovieVideo_ClearPause(movieVideo);
         }
-        MovieVideo_SetMode(s, MovieTime_CompareAv(a));
-        if (MovieVideo_GetCount(s) > 0) {
-            if (MovieVideo_GetMode(s) != 4) {
-                MovieVideo_ShowFrame(s);
-                sceKernelWaitSema(s->sema, 1, 0);
-                s->queued--;
-                sceKernelSignalSema(s->sema, 1);
+        MovieVideo_SetMode(movieVideo, MovieTime_CompareAv(movieTime));
+        if (MovieVideo_GetCount(movieVideo) > 0) {
+            if (MovieVideo_GetMode(movieVideo) != 4) {
+                MovieVideo_ShowFrame(movieVideo);
+                sceKernelWaitSema(movieVideo->sema, 1, 0);
+                movieVideo->queued--;
+                sceKernelSignalSema(movieVideo->sema, 1);
                 g_MovieShownFrames++;
             }
         } else {
             g_MovieMissedFrames++;
         }
-        MovieSync_WaitVblank((void *)s->thread);
+        MovieSync_WaitVblank((void *)movieVideo->thread);
     }
-    MovieSync_WaitVblank((void *)s->thread);
+    MovieSync_WaitVblank((void *)movieVideo->thread);
     Gfx_SwapBuffers();
-    MovieSync_SetFlag((MovieSync *)s->thread, 0x40);
+    MovieSync_SetFlag((MovieSync *)movieVideo->thread, 0x40);
     sceKernelExitThread(0);
     return 0;
 }

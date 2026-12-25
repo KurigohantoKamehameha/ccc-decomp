@@ -58,29 +58,30 @@ static __inline char *Off(char *b, int o)
     p = e->f ? base + e->f : 0;                                                                                        \
     o->k = p;
 
-static __inline unsigned char Chk3(Emitter *o)
+static __inline unsigned char Chk3(Emitter *emitter)
 {
-    return PositionKeys_GetAttachKind(o->positionKeys) >= 0xB && PositionKeys_GetAttachKind(o->positionKeys) < 0x10;
+    return PositionKeys_GetAttachKind(emitter->positionKeys) >= 0xB &&
+           PositionKeys_GetAttachKind(emitter->positionKeys) < 0x10;
 }
 
-int Emitter_Setup(Emitter *o, char *base, EmitterEntry *r, short id, unsigned char c, int fl)
+int Emitter_Setup(Emitter *o, char *base, EmitterEntry *entry, short id, unsigned char c, int fl)
 {
     Em *e;
     char *p;
     int ret = 1;
-    if (r->dataOffset) {
-        e = (Em *)(base + r->dataOffset);
+    if (entry->dataOffset) {
+        e = (Em *)(base + entry->dataOffset);
         if (e->kind != 3 || EffectContext_GetEffect()->lights) {
-            o->startTime = r->startTime;
-            o->endTime = r->endTime;
+            o->startTime = entry->startTime;
+            o->endTime = entry->endTime;
             o->lastSpawnTime = 0.0f;
             o->parentEmitter = id;
             ret = 1;
-            o->priority = r->priority;
-            if (r->fC > 0)
-                o->fC0 = sqrtf(r->fC * 0.01f);
+            o->priority = entry->priority;
+            if (entry->fC > 0)
+                o->fC0 = sqrtf(entry->fC * 0.01f);
             else
-                o->fC0 = r->fC;
+                o->fC0 = entry->fC;
             o->index = c;
             o->particleLife = e->particleLife;
             o->timeScaleRandom = e->timeScaleRandom;
@@ -119,7 +120,7 @@ int Emitter_Setup(Emitter *o, char *base, EmitterEntry *r, short id, unsigned ch
             EmitterShapeAnim_Init((ShapeKeyAnim *)o->shapeAnim, (int)o->shapeKeys);
             EmitterDirAnim_Init((DirKeyAnim *)o->directionAnim, (int)o->directionKeys);
             EmitterRateAnim_Init((RateKeyAnim *)o->rateAnim, (int)o->rateKeys);
-            o->depthFade = (Vec4 *)(r->depthFadeOffset ? base + r->depthFadeOffset : 0);
+            o->depthFade = (Vec4 *)(entry->depthFadeOffset ? base + entry->depthFadeOffset : 0);
             if (o->depthFade && o->kind != 6) {
                 o->fadeInStart = o->depthFade->x;
                 o->fadeInRate = o->depthFade->y;
@@ -131,14 +132,14 @@ int Emitter_Setup(Emitter *o, char *base, EmitterEntry *r, short id, unsigned ch
             }
             *(short *)((char *)o + 0xD4) = 0;
             o->firstUpdate = 1;
-            o->b1 = (unsigned char)(r->endTime == 0);
+            o->b1 = (unsigned char)(entry->endTime == 0);
             o->b4 = Chk3(o);
-            o->b5 = (unsigned char)r->f9;
+            o->b5 = (unsigned char)entry->f9;
             o->b6 = (unsigned char)(o->fadeInRate <= 0.0f ? 0 : 1);
             o->b7 = (unsigned char)(o->fadeOutRate <= 0.0f ? 0 : 1);
             o->c0 = fl;
-            o->c1 = (unsigned char)r->hidesParent;
-            o->c3 = (unsigned char)r->fD;
+            o->c1 = (unsigned char)entry->hidesParent;
+            o->c3 = (unsigned char)entry->fD;
             if (o->b4)
                 o->gravity = -o->gravity;
             return ret;

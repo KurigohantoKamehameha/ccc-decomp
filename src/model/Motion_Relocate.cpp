@@ -17,22 +17,22 @@ struct Hdr {
     int flags;
 };
 
-void Motion_Relocate(Motion *o)
+void Motion_Relocate(Motion *motion)
 {
     int i;
     Item *it;
-    Hdr *h = ((Hdr *)o->data);
-    if (!(h->flags & 8)) {
+    Hdr *header = ((Hdr *)motion->data);
+    if (!(header->flags & 8)) {
         {
-            int v = h->data;
+            int v = header->data;
             int r = 0;
             if (v)
-                r = v + (int)&h->data;
-            h->data = r;
+                r = v + (int)&header->data;
+            header->data = r;
         }
-        h = ((Hdr *)o->data);
-        it = (Item *)h->data;
-        for (i = 0; i < h->count; i++, h = ((Hdr *)o->data)) {
+        header = ((Hdr *)motion->data);
+        it = (Item *)header->data;
+        for (i = 0; i < header->count; i++, header = ((Hdr *)motion->data)) {
             {
                 int r = 0;
                 int v = it[i].a;
@@ -54,7 +54,7 @@ void Motion_Relocate(Motion *o)
                     r = v + (int)&it[i].c;
                 it[i].c = r;
             }
-            if (((Hdr *)o->data)->flags & 4) {
+            if (((Hdr *)motion->data)->flags & 4) {
                 {
                     int r = 0;
                     int v = it[i].d;
@@ -64,7 +64,7 @@ void Motion_Relocate(Motion *o)
                 }
             }
         }
-        h->flags |= 8;
+        header->flags |= 8;
     }
 }
 }

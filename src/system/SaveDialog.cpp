@@ -26,17 +26,17 @@ struct Holder {
 void SaveDialog_Dtor(SaveDialog *self, int flags)
 {
     int g = flags;
-    SaveDialog *q = self;
-    if (q) {
-        Holder h(q, g);
+    SaveDialog *dialog = self;
+    if (dialog) {
+        Holder h(dialog, g);
         void *heap = Heap_Get(3);
-        q = h.self;
-        Heap_FreeOrFail(heap, q->info);
+        dialog = h.self;
+        Heap_FreeOrFail(heap, dialog->info);
         SaveDialog_FreeIcons(h.self);
-        q = h.self;
+        dialog = h.self;
         g = h.flags;
         if (g & 1)
-            Mem_Free(q);
+            Mem_Free(dialog);
     }
 }
 

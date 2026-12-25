@@ -22,19 +22,19 @@ typedef struct O {
     int st;
 } O;
 
-void Slot_ClearNoFail_089498A8(Item *o)
+void Slot_ClearNoFail_089498A8(Item *item)
 {
-    if (((O *)o)->f.c & 4) {
-        EffectModel_Delete((EffectModel *)(((O *)o)->h));
-        ((O *)o)->h = 0;
+    if (((O *)item)->f.c & 4) {
+        EffectModel_Delete((EffectModel *)(((O *)item)->h));
+        ((O *)item)->h = 0;
     }
-    if (((O *)o)->f.c & 8)
-        Trail_Delete((Trail *)(((O *)o)->h));
-    ((O *)o)->f.s = 0;
-    ((O *)o)->a = -1;
-    ((O *)o)->b = -1;
-    ((O *)o)->c = -1;
-    ((O *)o)->st = 2;
+    if (((O *)item)->f.c & 8)
+        Trail_Delete((Trail *)(((O *)item)->h));
+    ((O *)item)->f.s = 0;
+    ((O *)item)->a = -1;
+    ((O *)item)->b = -1;
+    ((O *)item)->c = -1;
+    ((O *)item)->st = 2;
 }
 
 typedef struct Slot {
@@ -44,30 +44,30 @@ typedef struct Slot {
     char pad1C[8];
 } Slot;
 
-static inline void Release(Slot *s)
+static inline void Release(Slot *slot)
 {
-    EffectPack_Release((EffectPack *)s);
+    EffectPack_Release((EffectPack *)slot);
     if (g_EffectPackPool.count > 0)
         g_EffectPackPool.count--;
 }
 
 void Slot_StopById(int id)
 {
-    Slot *s = 0;
+    Slot *slot = 0;
     unsigned int t = EffectSystem_IsBattle();
     int all = id == 0;
     int i;
     for (i = 0; i < g_EffectPackPool.capacity; i++) {
-        s = (Slot *)&g_EffectPackPool.items[i];
-        if (s->id && s->b2 == t) {
-            if (all ? !s->b1 : id == s->id) {
-                Release(s);
+        slot = (Slot *)&g_EffectPackPool.items[i];
+        if (slot->id && slot->b2 == t) {
+            if (all ? !slot->b1 : id == slot->id) {
+                Release(slot);
                 if (!all)
                     break;
             }
         }
-        if (s->id && s->b2 && all)
-            Release(s);
+        if (slot->id && slot->b2 && all)
+            Release(slot);
     }
 }
 

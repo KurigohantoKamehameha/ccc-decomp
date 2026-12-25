@@ -113,12 +113,12 @@ void Model_Load(unsigned int *param_1, unsigned int param_2, unsigned int param_
     sceKernelDcacheWritebackRange(param_1[1], local_20);
 }
 
-void Model_ClearMotions(Model *s)
+void Model_ClearMotions(Model *model)
 {
     int i;
-    s->motionCount = 0;
+    model->motionCount = 0;
     for (i = 0; i < 32; i++)
-        s->motions[i] = 0;
+        model->motions[i] = 0;
 }
 
 void *Model_NewMemoryOrFail(Model *model, unsigned int size)
@@ -137,76 +137,76 @@ void Model_FreeMemory(Model *unused, void *p)
         Heap_FreeOrFail(Heap_Get(3), p);
 }
 
-void Model_AddMotion(Model *s, Motion *motion)
+void Model_AddMotion(Model *model, Motion *motion)
 {
     if (motion) {
-        for (int i = 0; i < s->motionCount; i++) {
-            if (s->motions[i] == motion)
+        for (int i = 0; i < model->motionCount; i++) {
+            if (model->motions[i] == motion)
                 return;
         }
         for (int i = 0; i < 32; i++) {
-            if (s->motions[i])
+            if (model->motions[i])
                 continue;
-            s->motions[i] = motion;
-            s->motionCount++;
+            model->motions[i] = motion;
+            model->motionCount++;
             break;
         }
     }
 }
 
 void Model_PlayMotionRange(
-    Model *o, int a1, int a2, unsigned char a3, unsigned char a4, float f0, float f1, float f2, float f3)
+    Model *model, int a1, int a2, unsigned char a3, unsigned char a4, float f0, float f1, float f2, float f3)
 {
-    Model_PlayMotion(o, a1, a2, a3, a4, f0);
-    o->speedScale = f2;
-    o->rangeStart = f0;
-    o->rangeEnd = f1;
+    Model_PlayMotion(model, a1, a2, a3, a4, f0);
+    model->speedScale = f2;
+    model->rangeStart = f0;
+    model->rangeEnd = f1;
     if (a4 != 0 && f3 >= 0.0f) {
-        o->blend = f3;
+        model->blend = f3;
     }
 }
 
-void Model_AdvanceMotion(Model *a)
+void Model_AdvanceMotion(Model *model)
 {
-    if (!((int)a->data))
+    if (!((int)model->data))
         return;
-    float d = a->speed * a->speedScale;
-    if (((int)a->motion)) {
-        if (a->blend != 1.0f) {
-            a->blend += a->blendStep;
-            if (!(a->blend < 1.0f)) {
-                a->blend = 1.0f;
-                a->frame = a->nextFrame;
+    float d = model->speed * model->speedScale;
+    if (((int)model->motion)) {
+        if (model->blend != 1.0f) {
+            model->blend += model->blendStep;
+            if (!(model->blend < 1.0f)) {
+                model->blend = 1.0f;
+                model->frame = model->nextFrame;
             }
         }
-        a->frame += d;
+        model->frame += d;
     } else {
-        a->frame += d;
+        model->frame += d;
     }
-    if (!((int)a->motion))
+    if (!((int)model->motion))
         return;
     {
-        float end = Motion_GetLength((Motion *)a->motion);
+        float end = Motion_GetLength((Motion *)model->motion);
         float h, lo, cur, hi, l;
-        h = a->rangeEnd;
-        cur = a->frame;
+        h = model->rangeEnd;
+        cur = model->frame;
         hi = end;
         lo = 0.0f;
-        l = a->rangeStart;
+        l = model->rangeStart;
         if (!(h < 0.0f))
             hi = h;
         if (!(l < 0.0f))
             lo = l;
-        if (a->loop) {
+        if (model->loop) {
             if (cur > hi) {
-                a->frame = lo;
+                model->frame = lo;
                 cur = lo;
             }
             if (cur < lo)
-                a->frame = hi;
+                model->frame = hi;
         } else {
             if (cur > hi)
-                a->frame = hi;
+                model->frame = hi;
         }
     }
 }
@@ -233,15 +233,15 @@ void Model_SetBoneMatrices(void *o, unsigned char rec, int *idx, int n)
     }
 }
 
-void Model_GetBounds(Model *o, Vec4 *hi, Vec4 *lo)
+void Model_GetBounds(Model *model, Vec4 *hi, Vec4 *lo)
 {
     Vec4 b, a;
-    a.x = ((ModelData *)o->data)->boundsMin.x * o->scale;
-    a.y = ((ModelData *)o->data)->boundsMin.y * o->scale;
-    a.z = ((ModelData *)o->data)->boundsMin.z * o->scale;
-    b.x = ((ModelData *)o->data)->boundsMax.x * o->scale;
-    b.y = ((ModelData *)o->data)->boundsMax.y * o->scale;
-    b.z = ((ModelData *)o->data)->boundsMax.z * o->scale;
+    a.x = ((ModelData *)model->data)->boundsMin.x * model->scale;
+    a.y = ((ModelData *)model->data)->boundsMin.y * model->scale;
+    a.z = ((ModelData *)model->data)->boundsMin.z * model->scale;
+    b.x = ((ModelData *)model->data)->boundsMax.x * model->scale;
+    b.y = ((ModelData *)model->data)->boundsMax.y * model->scale;
+    b.z = ((ModelData *)model->data)->boundsMax.z * model->scale;
     if (hi) {
         hi->x = b.x;
         hi->y = b.y;
@@ -254,14 +254,14 @@ void Model_GetBounds(Model *o, Vec4 *hi, Vec4 *lo)
     }
 }
 
-void Model_GetBoundSphere(Model *o, Vec3 *outPos, float *outW)
+void Model_GetBoundSphere(Model *model, Vec3 *outPos, float *outW)
 {
     struct Vec3 pos;
     float w;
-    pos.x = ((struct ModelData *)o->data)->center.x;
-    pos.y = ((struct ModelData *)o->data)->center.y;
-    pos.z = ((struct ModelData *)o->data)->center.z;
-    w = ((struct ModelData *)o->data)->radius;
+    pos.x = ((struct ModelData *)model->data)->center.x;
+    pos.y = ((struct ModelData *)model->data)->center.y;
+    pos.z = ((struct ModelData *)model->data)->center.z;
+    w = ((struct ModelData *)model->data)->radius;
     if (outPos) {
         outPos->x = pos.x;
         outPos->y = pos.y;
@@ -284,23 +284,23 @@ struct E64 {
     int w[16];
 };
 
-void *Model_GetBoneMatrix(Model *o, int i)
+void *Model_GetBoneMatrix(Model *model, int i)
 {
     if (i < 0)
         return 0;
-    return &((E64 *)o->boneMatrices)[i];
+    return &((E64 *)model->boneMatrices)[i];
 }
 
-int Model_FindBone(Model *o, int id)
+int Model_FindBone(Model *model, int id)
 {
     if (id >= 0) {
-        ModelData *s = ((ModelData *)o->data);
-        if (s) {
-            ModelBone *b = ((ModelBone *)s->bones);
-            int n = s->boneCount;
+        ModelData *data = ((ModelData *)model->data);
+        if (data) {
+            ModelBone *bone = ((ModelBone *)data->bones);
+            int n = data->boneCount;
             int i;
-            for (i = 0; i < n; i++, b++) {
-                if (b->id == id)
+            for (i = 0; i < n; i++, bone++) {
+                if (bone->id == id)
                     return i;
             }
         }
@@ -309,84 +309,84 @@ int Model_FindBone(Model *o, int id)
     return -1;
 }
 
-int Model_GetBoneId(Model *o, int i)
+int Model_GetBoneId(Model *model, int i)
 {
-    ModelData *s = ((ModelData *)o->data);
-    if (!s)
+    ModelData *data = ((ModelData *)model->data);
+    if (!data)
         return -1;
-    if (i < 0 || i >= s->boneCount)
+    if (i < 0 || i >= data->boneCount)
         return -1;
-    return s->bones[i].id;
+    return data->bones[i].id;
 }
 
-ModelBone *Model_GetBone(Model *o, int i)
+ModelBone *Model_GetBone(Model *model, int i)
 {
-    ModelData *s = ((ModelData *)o->data);
-    if (s && i >= 0 && i < s->boneCount)
-        return &((ModelBone *)s->bones)[i];
+    ModelData *data = ((ModelData *)model->data);
+    if (data && i >= 0 && i < data->boneCount)
+        return &((ModelBone *)data->bones)[i];
     return 0;
 }
 
-ModelBone *Model_GetBoneById(Model *o, int id)
+ModelBone *Model_GetBoneById(Model *model, int id)
 {
-    return Model_GetBone(o, Model_FindBone(o, id));
+    return Model_GetBone(model, Model_FindBone(model, id));
 }
 
-void Model_GetWorldMatrixById(Model *o, int id, void *x)
+void Model_GetWorldMatrixById(Model *model, int id, void *x)
 {
-    if (o->data)
-        Model_GetBoneWorldMatrix(o, (void *)Model_FindBone(o, id), x);
+    if (model->data)
+        Model_GetBoneWorldMatrix(model, (void *)Model_FindBone(model, id), x);
 }
 
-void Model_SetScale(Model *o, float f)
+void Model_SetScale(Model *model, float f)
 {
-    o->scale = f;
+    model->scale = f;
 }
 
-int Model_FindBoneByName(Model *o, const char *name)
+int Model_FindBoneByName(Model *model, const char *name)
 {
-    ModelBone *items = ((ModelData *)o->data)->bones;
+    ModelBone *items = ((ModelData *)model->data)->bones;
     int i = 0;
-    if (i < ((ModelData *)o->data)->boneCount) {
-        ModelBone *p = items + i;
+    if (i < ((ModelData *)model->data)->boneCount) {
+        ModelBone *bone = items + i;
         do {
-            if (strcmp(p->name, name) == 0)
+            if (strcmp(bone->name, name) == 0)
                 return i;
             ++i;
-            ++p;
-        } while (i < ((ModelData *)o->data)->boneCount);
+            ++bone;
+        } while (i < ((ModelData *)model->data)->boneCount);
     }
     return -1;
 }
 
-int Model_FindBoneIndex(Model *o, int id)
+int Model_FindBoneIndex(Model *model, int id)
 {
-    ModelData *l = (ModelData *)o->data;
+    ModelData *data = (ModelData *)model->data;
     ModelBone *items;
     int i;
-    if (l == 0)
+    if (data == 0)
         return -1;
-    items = l->bones;
+    items = data->bones;
     i = 0;
-    if (i < l->boneCount) {
-        ModelBone *p = items;
+    if (i < data->boneCount) {
+        ModelBone *bone = items;
         do {
-            if (p->id == id)
+            if (bone->id == id)
                 return i;
             ++i;
-            ++p;
-        } while (i < l->boneCount);
+            ++bone;
+        } while (i < data->boneCount);
     }
     return -1;
 }
 
-bool Model_IsMotionDone(Model *o)
+bool Model_IsMotionDone(Model *model)
 {
-    if (o->motion == 0)
+    if (model->motion == 0)
         return 1;
-    if (o->loop)
+    if (model->loop)
         return 1;
-    return !(o->frame < Motion_GetLength((Motion *)o->motion));
+    return !(model->frame < Motion_GetLength((Motion *)model->motion));
 }
 
 struct S {
@@ -394,13 +394,13 @@ struct S {
     int modelData;
 };
 
-void Model_InitFrom(Model *t, Model *sArg, unsigned int fl, unsigned char b)
+void Model_InitFrom(Model *model, Model *sArg, unsigned int fl, unsigned char b)
 {
     S *s = (S *)sArg;
-    t->tagged8 = 1;
-    t->data = (void *)(s->modelData);
-    t->flags |= fl;
-    Model_CreateInstanceData(t, b);
+    model->tagged8 = 1;
+    model->data = (void *)(s->modelData);
+    model->flags |= fl;
+    Model_CreateInstanceData(model, b);
 }
 
 char *Model_FindMesh(int param_1, char *param_2)
@@ -430,88 +430,88 @@ char *Model_FindMesh(int param_1, char *param_2)
     return (char *)0x0;
 }
 
-void Model_ShowMesh(Model *m, const char *name, unsigned char show)
+void Model_ShowMesh(Model *model, const char *name, unsigned char show)
 {
-    struct ModelMesh *s = 0;
+    struct ModelMesh *mesh = 0;
     int i;
-    if (((struct ModelData *)m->data) == 0)
+    if (((struct ModelData *)model->data) == 0)
         return;
-    if (m->flags & 0x20) {
-        Model_SetPartVisibleByName(m, name, show);
+    if (model->flags & 0x20) {
+        Model_SetPartVisibleByName(model, name, show);
         return;
     }
-    for (i = 0; i < ((struct ModelData *)m->data)->meshCount; i++) {
-        s = &((struct ModelData *)m->data)->meshes[i];
-        if (!name || strcmp(s->name, name) == 0) {
+    for (i = 0; i < ((struct ModelData *)model->data)->meshCount; i++) {
+        mesh = &((struct ModelData *)model->data)->meshes[i];
+        if (!name || strcmp(mesh->name, name) == 0) {
             if (!show)
-                s->flags |= 1;
+                mesh->flags |= 1;
             else
-                s->flags &= ~1;
+                mesh->flags &= ~1;
         }
     }
 }
 
-void Model_SetMeshVisible(Model *o, int i, unsigned char on)
+void Model_SetMeshVisible(Model *model, int i, unsigned char on)
 {
-    struct ModelData *t = (ModelData *)o->data;
-    if (!t || i >= t->meshCount || i < 0)
+    struct ModelData *data = (ModelData *)model->data;
+    if (!data || i >= data->meshCount || i < 0)
         return;
-    if (o->flags & 0x20) {
-        Model_SetPartVisible(o, i, on);
+    if (model->flags & 0x20) {
+        Model_SetPartVisible(model, i, on);
         return;
     }
     if (!on)
-        ((struct ModelMesh *)t->meshes)[i].flags |= 1;
+        ((struct ModelMesh *)data->meshes)[i].flags |= 1;
     else
-        ((struct ModelMesh *)t->meshes)[i].flags &= ~1;
+        ((struct ModelMesh *)data->meshes)[i].flags &= ~1;
 }
 
-void Model_SetFlags(Model *o, unsigned int m)
+void Model_SetFlags(Model *model, unsigned int m)
 {
-    o->flags |= m;
+    model->flags |= m;
 }
 
-void Model_ClearFlags(Model *o, unsigned int m)
+void Model_ClearFlags(Model *model, unsigned int m)
 {
-    o->flags &= ~m;
+    model->flags &= ~m;
 }
 
-void Model_SetBaseModel(Model *o, Model *model2)
+void Model_SetBaseModel(Model *model, Model *model2)
 {
-    o->baseModel = model2;
+    model->baseModel = model2;
 }
 
-void Model_EnableBoneOffsets(Model *o)
+void Model_EnableBoneOffsets(Model *model)
 {
-    o->useBoneOffsets = 1;
+    model->useBoneOffsets = 1;
 }
 
-void Model_DisableBoneOffsets(Model *o)
+void Model_DisableBoneOffsets(Model *model)
 {
-    o->useBoneOffsets = 0;
+    model->useBoneOffsets = 0;
 }
 
-ModelBone *Model_FindBaseBone(Model *o, int id)
+ModelBone *Model_FindBaseBone(Model *model, int id)
 {
-    Model *p = o->baseModel;
-    ModelData *s;
+    Model *baseModel = model->baseModel;
+    ModelData *data;
     int i;
-    if (!p)
+    if (!baseModel)
         return 0;
-    s = ((ModelData *)p->data);
-    if (!s)
+    data = ((ModelData *)baseModel->data);
+    if (!data)
         return 0;
-    for (i = 0; i < s->boneCount; i++) {
-        ModelBone *q = &s->bones[i];
-        if (q->id == id)
-            return q;
+    for (i = 0; i < data->boneCount; i++) {
+        ModelBone *bone = &data->bones[i];
+        if (bone->id == id)
+            return bone;
     }
     return 0;
 }
 
-void Model_SetRootMode(Model *o, int v)
+void Model_SetRootMode(Model *model, int v)
 {
-    o->rootMode = v;
+    model->rootMode = v;
 }
 
 int Model_GetVertexFormat(Model *model, int b, int i)
@@ -558,22 +558,22 @@ void Model_RebuildBonesSkipping(int param_1, unsigned int param_2, unsigned int 
 
 void Model_RebuildBoneTreeSkipping(void *m, int root, int *list, int n, unsigned char skip)
 {
-    ModelBone *b = Model_GetBoneById((Model *)m, root);
-    if (b) {
+    ModelBone *bone = Model_GetBoneById((Model *)m, root);
+    if (bone) {
         int id;
         int i, j;
         bool found = false;
         if (!skip) {
-            Model_RebuildBone(m, b->id);
-            ModelBone *c = Model_GetBone((Model *)m, b->child);
+            Model_RebuildBone(m, bone->id);
+            ModelBone *c = Model_GetBone((Model *)m, bone->child);
             if (c) {
                 VISIT(c, i)
             }
         }
         found = false;
-        b = Model_GetBone((Model *)m, ((int)b->nextSibling));
-        if (b) {
-            VISIT(b, j)
+        bone = Model_GetBone((Model *)m, ((int)bone->nextSibling));
+        if (bone) {
+            VISIT(bone, j)
         }
         found = false;
     }
@@ -589,15 +589,15 @@ typedef struct Hit {
     int i;
 } Hit;
 
-int Model_FindChildBones(Model *o, ModelBone *modelBone, void *out, int *cnt)
+int Model_FindChildBones(Model *model, ModelBone *modelBone, void *out, int *cnt)
 {
-    List *l;
+    List *list;
     ModelBone *ents;
     int n, i;
     *cnt = 0;
-    l = (List *)o->data;
-    ents = l->ent;
-    n = l->n;
+    list = (List *)model->data;
+    ents = list->ent;
+    n = list->n;
     if (ents == 0)
         return 0;
     if (n <= 0 || n >= 0x100)
@@ -612,23 +612,25 @@ int Model_FindChildBones(Model *o, ModelBone *modelBone, void *out, int *cnt)
     return *cnt > 0;
 }
 
-Vec3 Model_GetBoneOffset(Model *o, int idx)
+Vec3 Model_GetBoneOffset(Model *model, int idx)
 {
     Vec3 r;
     r.x = 0.0f;
     r.y = 0.0f;
     r.z = 0.0f;
-    if (!((ModelData *)o->data) || idx < 0 || idx >= ((ModelData *)o->data)->boneCount || !((Model *)o->baseModel))
+    if (!((ModelData *)model->data) || idx < 0 || idx >= ((ModelData *)model->data)->boneCount ||
+        !((Model *)model->baseModel))
         return r;
-    if (o->useBoneOffsets != 1) {
+    if (model->useBoneOffsets != 1) {
         idx = 0;
     } else {
-        ModelBone *e = &((ModelData *)o->data)->bones[idx];
-        for (int i = 0; i < ((ModelData *)((Model *)o->baseModel)->data)->boneCount; i++) {
-            if (e->id == ((ModelData *)((Model *)o->baseModel)->data)->bones[i].id) {
-                ModelBone *f = &((ModelData *)((Model *)o->baseModel)->data)->bones[i];
+        ModelBone *bone = &((ModelData *)model->data)->bones[idx];
+        for (int i = 0; i < ((ModelData *)((Model *)model->baseModel)->data)->boneCount; i++) {
+            if (bone->id == ((ModelData *)((Model *)model->baseModel)->data)->bones[i].id) {
+                ModelBone *f = &((ModelData *)((Model *)model->baseModel)->data)->bones[i];
                 Pos3 t;
-                Pos3 p(e->position.x, e->position.y, e->position.z), q(f->position.x, f->position.y, f->position.z), d;
+                Pos3 p(bone->position.x, bone->position.y, bone->position.z),
+                    q(f->position.x, f->position.y, f->position.z), d;
                 Vfpu_Vec3Sub(&d, &p, &q);
                 t.x = d.x;
                 t.y = d.y;
@@ -693,117 +695,117 @@ struct HS {
     RelocateHit h[256];
 };
 
-void Model_Relocate(Model *s)
+void Model_Relocate(Model *model)
 {
-    if (((ModelData *)s->data)->flags & 2)
+    if (((ModelData *)model->data)->flags & 2)
         return;
-    ((ModelData *)s->data)->materials =
-        (ModelMaterial *)(Rel(((int)((ModelData *)s->data)->materials), ((int *)&((ModelData *)s->data)->materials)));
-    ((ModelData *)s->data)->bones =
-        (ModelBone *)(Rel(((int)((ModelData *)s->data)->bones), ((int *)&((ModelData *)s->data)->bones)));
-    ((ModelData *)s->data)->textures =
-        (ModelTexture *)(Rel(((int)((ModelData *)s->data)->textures), ((int *)&((ModelData *)s->data)->textures)));
+    ((ModelData *)model->data)->materials = (ModelMaterial *)(Rel(
+        ((int)((ModelData *)model->data)->materials), ((int *)&((ModelData *)model->data)->materials)));
+    ((ModelData *)model->data)->bones =
+        (ModelBone *)(Rel(((int)((ModelData *)model->data)->bones), ((int *)&((ModelData *)model->data)->bones)));
+    ((ModelData *)model->data)->textures = (ModelTexture *)(Rel(
+        ((int)((ModelData *)model->data)->textures), ((int *)&((ModelData *)model->data)->textures)));
     {
-        Ent *e = (Ent *)((int)((ModelData *)s->data)->bones);
-        for (int i = 0; i < ((ModelData *)s->data)->boneCount; i++, e++) {
-            if (e->flags & 2)
-                e->sibling = Rel(e->sibling, &e->sibling);
+        Ent *entry = (Ent *)((int)((ModelData *)model->data)->bones);
+        for (int i = 0; i < ((ModelData *)model->data)->boneCount; i++, entry++) {
+            if (entry->flags & 2)
+                entry->sibling = Rel(entry->sibling, &entry->sibling);
         }
     }
-    Tex *t = (Tex *)((int)((ModelData *)s->data)->textures);
-    for (int i = 0; i < ((ModelData *)s->data)->textureCount; i++)
-        TexData_Relocate(&t[i]);
-    ((ModelData *)s->data)->meshes =
-        (ModelMesh *)(Rel(((int)((ModelData *)s->data)->meshes), ((int *)&((ModelData *)s->data)->meshes)));
-    G3 *g = (G3 *)((int)((ModelData *)s->data)->meshes);
-    for (int i = 0; i < ((ModelData *)s->data)->meshCount; i++) {
+    Tex *texture = (Tex *)((int)((ModelData *)model->data)->textures);
+    for (int i = 0; i < ((ModelData *)model->data)->textureCount; i++)
+        TexData_Relocate(&texture[i]);
+    ((ModelData *)model->data)->meshes =
+        (ModelMesh *)(Rel(((int)((ModelData *)model->data)->meshes), ((int *)&((ModelData *)model->data)->meshes)));
+    G3 *g = (G3 *)((int)((ModelData *)model->data)->meshes);
+    for (int i = 0; i < ((ModelData *)model->data)->meshCount; i++) {
         g[i].groups = Rel(g[i].groups, &g[i].groups);
-        A3 *a = (A3 *)g[i].groups;
+        A3 *groups = (A3 *)g[i].groups;
         for (int j = 0; j < g[i].n; j++) {
-            a[j].batches = Rel(a[j].batches, &a[j].batches);
-            B3 *b = (B3 *)a[j].batches;
-            for (int k = 0; k < a[j].n; k++) {
-                b[k].parameter = Rel(b[k].parameter, &b[k].parameter);
-                b[k].ranges = Rel(b[k].ranges, &b[k].ranges);
-                C3 *c = (C3 *)b[k].ranges;
-                for (int m = 0; m < b[k].n; m++)
-                    c[m].vertices = Rel(c[m].vertices, &c[m].vertices);
+            groups[j].batches = Rel(groups[j].batches, &groups[j].batches);
+            B3 *batches = (B3 *)groups[j].batches;
+            for (int k = 0; k < groups[j].n; k++) {
+                batches[k].parameter = Rel(batches[k].parameter, &batches[k].parameter);
+                batches[k].ranges = Rel(batches[k].ranges, &batches[k].ranges);
+                C3 *ranges = (C3 *)batches[k].ranges;
+                for (int m = 0; m < batches[k].n; m++)
+                    ranges[m].vertices = Rel(ranges[m].vertices, &ranges[m].vertices);
             }
         }
     }
-    if (((ModelData *)s->data)->flags & 1) {
-        ((ModelData *)s->data)->drawPack =
-            (void *)(Rel(((int)((ModelData *)s->data)->drawPack), ((int *)&((ModelData *)s->data)->drawPack)));
-        Model_RelocateMorph(s);
+    if (((ModelData *)model->data)->flags & 1) {
+        ((ModelData *)model->data)->drawPack =
+            (void *)(Rel(((int)((ModelData *)model->data)->drawPack), ((int *)&((ModelData *)model->data)->drawPack)));
+        Model_RelocateMorph(model);
     }
     {
-        Ent *e = (Ent *)((int)((ModelData *)s->data)->bones);
-        for (int i = 0; i < ((ModelData *)s->data)->boneCount; i++, e++)
-            e->nextSibling = -1;
+        Ent *entry = (Ent *)((int)((ModelData *)model->data)->bones);
+        for (int i = 0; i < ((ModelData *)model->data)->boneCount; i++, entry++)
+            entry->nextSibling = -1;
     }
-    Ent *e;
+    Ent *entry;
     HS q;
     q.cnt = 0;
     for (int i = 0; i < 256; i++) {
         q.h[i].e = 0;
         q.h[i].id = -1;
     }
-    e = (Ent *)((int)((ModelData *)s->data)->bones);
-    for (int i = 0; i < ((ModelData *)s->data)->boneCount; i++, e++) {
-        if (Model_FindChildBones(s, (ModelBone *)e, q.h, &q.cnt) == 1) {
+    entry = (Ent *)((int)((ModelData *)model->data)->bones);
+    for (int i = 0; i < ((ModelData *)model->data)->boneCount; i++, entry++) {
+        if (Model_FindChildBones(model, (ModelBone *)entry, q.h, &q.cnt) == 1) {
             if (i != q.h[0].id)
-                e->child = q.h[0].id;
+                entry->child = q.h[0].id;
             for (int j = 0; j < q.cnt - 1; j++)
                 q.h[j].e->nextSibling = q.h[j + 1].id;
         }
     }
-    ((ModelData *)s->data)->flags |= 2;
+    ((ModelData *)model->data)->flags |= 2;
 }
 
-void Model_SetPartVisibleByName(Model *o, const char *name, unsigned char on)
+void Model_SetPartVisibleByName(Model *model, const char *name, unsigned char on)
 {
     int i;
-    for (i = 0; i < ((ModelData *)o->data)->meshCount; i++) {
-        ModelMesh *e = &((ModelData *)o->data)->meshes[i];
-        if (!name || strcmp(e->name, name) == 0) {
-            unsigned int *cmd = ((ModelPartCmds *)o->parts)[i].commands;
-            unsigned int flags = ((ModelPartCmds *)o->parts)[i].flags;
+    for (i = 0; i < ((ModelData *)model->data)->meshCount; i++) {
+        ModelMesh *mesh = &((ModelData *)model->data)->meshes[i];
+        if (!name || strcmp(mesh->name, name) == 0) {
+            unsigned int *cmd = ((ModelPartCmds *)model->parts)[i].commands;
+            unsigned int flags = ((ModelPartCmds *)model->parts)[i].flags;
             if (!on) {
                 if (!(flags & 1)) {
-                    *cmd++ = 0x10000000 | ((((unsigned int)((ModelPartCmds *)o->parts)[i].end) >> 24) & 0xF) << 16;
-                    *cmd = 0x08000000 | (((unsigned int)((ModelPartCmds *)o->parts)[i].end) & 0xFFFFFF);
-                    sceKernelDcacheWritebackRange(((ModelPartCmds *)o->parts)[i].commands, 8);
-                    ((ModelPartCmds *)o->parts)[i].flags |= 1;
+                    *cmd++ = 0x10000000 | ((((unsigned int)((ModelPartCmds *)model->parts)[i].end) >> 24) & 0xF) << 16;
+                    *cmd = 0x08000000 | (((unsigned int)((ModelPartCmds *)model->parts)[i].end) & 0xFFFFFF);
+                    sceKernelDcacheWritebackRange(((ModelPartCmds *)model->parts)[i].commands, 8);
+                    ((ModelPartCmds *)model->parts)[i].flags |= 1;
                 }
             } else {
                 if (flags & 1) {
                     *cmd++ = 0x10000000 | ((((unsigned int)cmd + 8) >> 24) & 0xF) << 16;
-                    *cmd = 0x08000000 | (((unsigned int)((ModelPartCmds *)o->parts)[i].commands + 8) & 0xFFFFFF);
-                    sceKernelDcacheWritebackRange(((ModelPartCmds *)o->parts)[i].commands, 8);
-                    ((ModelPartCmds *)o->parts)[i].flags &= ~1;
+                    *cmd = 0x08000000 | (((unsigned int)((ModelPartCmds *)model->parts)[i].commands + 8) & 0xFFFFFF);
+                    sceKernelDcacheWritebackRange(((ModelPartCmds *)model->parts)[i].commands, 8);
+                    ((ModelPartCmds *)model->parts)[i].flags &= ~1;
                 }
             }
         }
     }
 }
 
-void Model_SetPartVisible(Model *o, int i, unsigned char on)
+void Model_SetPartVisible(Model *model, int i, unsigned char on)
 {
-    unsigned int *cmd = ((ModelPartCmds *)o->parts)[i].commands;
-    unsigned int flags = ((ModelPartCmds *)o->parts)[i].flags;
+    unsigned int *cmd = ((ModelPartCmds *)model->parts)[i].commands;
+    unsigned int flags = ((ModelPartCmds *)model->parts)[i].flags;
     if (!on) {
         if (!(flags & 1)) {
-            *cmd++ = 0x10000000 | ((((unsigned int)((ModelPartCmds *)o->parts)[i].end) >> 24) & 0xF) << 16;
-            *cmd = 0x08000000 | (((unsigned int)((ModelPartCmds *)o->parts)[i].end) & 0xFFFFFF);
-            sceKernelDcacheWritebackRange(((ModelPartCmds *)o->parts)[i].commands, 8);
-            ((ModelPartCmds *)o->parts)[i].flags |= 1;
+            *cmd++ = 0x10000000 | ((((unsigned int)((ModelPartCmds *)model->parts)[i].end) >> 24) & 0xF) << 16;
+            *cmd = 0x08000000 | (((unsigned int)((ModelPartCmds *)model->parts)[i].end) & 0xFFFFFF);
+            sceKernelDcacheWritebackRange(((ModelPartCmds *)model->parts)[i].commands, 8);
+            ((ModelPartCmds *)model->parts)[i].flags |= 1;
         }
     } else {
         if (flags & 1) {
             *cmd++ = 0x10000000 | ((((unsigned int)cmd + 8) >> 24) & 0xF) << 16;
-            *cmd = 0x08000000 | (((unsigned int)((ModelPartCmds *)o->parts)[i].commands + 8) & 0xFFFFFF);
-            sceKernelDcacheWritebackRange(((ModelPartCmds *)o->parts)[i].commands, 8);
-            ((ModelPartCmds *)o->parts)[i].flags &= ~1;
+            *cmd = 0x08000000 | (((unsigned int)((ModelPartCmds *)model->parts)[i].commands + 8) & 0xFFFFFF);
+            sceKernelDcacheWritebackRange(((ModelPartCmds *)model->parts)[i].commands, 8);
+            ((ModelPartCmds *)model->parts)[i].flags &= ~1;
         }
     }
 }
@@ -827,10 +829,10 @@ struct B {
     char v[12];
 };
 
-void *Model_GetPosition(Model *s, void *dst)
+void *Model_GetPosition(Model *model, void *dst)
 {
     int new_var;
     new_var = 0x40;
-    sceVfpuMemcpy((unsigned int *)dst, (const unsigned int *)((((char *)((B *)s->flags)) + new_var) + 0x30), 12);
+    sceVfpuMemcpy((unsigned int *)dst, (const unsigned int *)((((char *)((B *)model->flags)) + new_var) + 0x30), 12);
     return dst;
 }

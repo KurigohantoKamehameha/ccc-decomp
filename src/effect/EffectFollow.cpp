@@ -86,37 +86,37 @@ int EffectFollow_Update(void *eff)
         if (!ent)
             continue;
         for (int j = 0; j < ent->emitterCount; j++) {
-            Group *g = (Group *)EmitterPool_Get(ent->emitterIds[j]);
-            if (!g)
+            Group *group = (Group *)EmitterPool_Get(ent->emitterIds[j]);
+            if (!group)
                 continue;
             int n = 0;
-            for (Unit *u = (Unit *)ParticleList_First((ParticleList *)g->list); u;
-                u = (Unit *)ParticleList_Next((ParticleList *)g->list)) {
-                if (u->state & 2)
+            for (Unit *unit = (Unit *)ParticleList_First((ParticleList *)group->list); unit;
+                unit = (Unit *)ParticleList_Next((ParticleList *)group->list)) {
+                if (unit->state & 2)
                     continue;
-                if (u->flags & 0x10) {
-                    u->flags |= 0x40;
-                    u->matrix = m;
+                if (unit->flags & 0x10) {
+                    unit->flags |= 0x40;
+                    unit->matrix = m;
                 }
-                if (!(u->flags & 0x40))
+                if (!(unit->flags & 0x40))
                     continue;
                 Mat t;
-                Vfpu_Mat4Copy((Mat44A *)&t, (const Mat44A *)&u->matrix);
-                Node *q = (Node *)ParticlePool_GetMatrix(u->node);
-                if (q) {
-                    q->x += t.t.x;
-                    q->y += t.t.y;
-                    q->z += *(float *)&t.t.z;
-                    if (u->model) {
-                        EffectModel_SetScale((EffectModel *)u->model, q->x, q->y, q->z);
-                        EffectModel_SetRotation((EffectModel *)u->model, (Mat44A *)q);
-                        EffectModel_UpdateMatrix((EffectModel *)u->model);
+                Vfpu_Mat4Copy((Mat44A *)&t, (const Mat44A *)&unit->matrix);
+                Node *node = (Node *)ParticlePool_GetMatrix(unit->node);
+                if (node) {
+                    node->x += t.t.x;
+                    node->y += t.t.y;
+                    node->z += *(float *)&t.t.z;
+                    if (unit->model) {
+                        EffectModel_SetScale((EffectModel *)unit->model, node->x, node->y, node->z);
+                        EffectModel_SetRotation((EffectModel *)unit->model, (Mat44A *)node);
+                        EffectModel_UpdateMatrix((EffectModel *)unit->model);
                     }
                 }
                 n++;
             }
             if (n)
-                Emitter_BuildQuads((Emitter *)g);
+                Emitter_BuildQuads((Emitter *)group);
         }
     }
     return 1;

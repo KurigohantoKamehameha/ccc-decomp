@@ -5,13 +5,13 @@
 #include "game/mem_funcs.h"
 #include "game/vec.h"
 
-void Collision_SetEnabled(Collision *o, unsigned char on)
+void Collision_SetEnabled(Collision *collision, unsigned char on)
 {
-    if (o) {
+    if (collision) {
         if (on)
-            o->flags |= 2;
+            collision->flags |= 2;
         else
-            o->flags &= ~2;
+            collision->flags &= ~2;
     }
 }
 
@@ -21,7 +21,7 @@ void Collision_Delete(Collision *collision)
     Mem_Free(collision);
 }
 
-void *Collision_RayCast(Collision *s, Vec3WA *a, Vec3WA *b, int m, Vec4A *out, Vec3WA *on, int id)
+void *Collision_RayCast(Collision *collision, Vec3WA *a, Vec3WA *b, int m, Vec4A *out, Vec3WA *on, int id)
 {
     Vec3WA n;
     Vec4A hit;
@@ -29,7 +29,7 @@ void *Collision_RayCast(Collision *s, Vec3WA *a, Vec3WA *b, int m, Vec4A *out, V
     void *ret = 0;
     void *r = 0;
     best.w = -999999.9f;
-    Collision *shape = s;
+    Collision *shape = collision;
     if (!(shape->flags & 2))
         return 0;
     if (shape->flags & 1) {
@@ -59,7 +59,7 @@ void *Collision_RayCast(Collision *s, Vec3WA *a, Vec3WA *b, int m, Vec4A *out, V
     return ret;
 }
 
-void *Collision_SphereCast(Collision *s, Vec3WA *a, int m, int zz, Vec4A *out, Vec3WA *on, int id, float rad)
+void *Collision_SphereCast(Collision *collision, Vec3WA *a, int m, int zz, Vec4A *out, Vec3WA *on, int id, float rad)
 {
     Vec3WA k1;
     Vec4A q;
@@ -67,7 +67,7 @@ void *Collision_SphereCast(Collision *s, Vec3WA *a, int m, int zz, Vec4A *out, V
     void *res = 0;
     Vec4A i1;
     i1.w = -999999.9f;
-    Collision *shape = s;
+    Collision *shape = collision;
     if (!shape || !(shape->flags & 2))
         return 0;
     if (shape->flags & 1) {

@@ -63,20 +63,20 @@ int Pak_Request(const char *name, unsigned int flags, int heap, void *(*create)(
 {
     char path[256];
     int size;
-    Node *n;
-    FileTask *r;
+    Node *node;
+    FileTask *task;
     if (FileTask_FindByBaseName(name))
         return 1;
     sprintf(path, D_089BE710, name);
     if (ObjFile_FindEntry(path))
         return 2;
     sprintf(path, D_089BE718, name);
-    n = (Node *)ObjFile_FindEntry(path);
-    if (n) {
+    node = (Node *)ObjFile_FindEntry(path);
+    if (node) {
         void *buf;
         int h;
         size = 0;
-        buf = Lz_Decode((unsigned char *)n->data, n->size, &size, create, (int)release);
+        buf = Lz_Decode((unsigned char *)node->data, node->size, &size, create, (int)release);
         sprintf(path, D_089BE710, name);
         if (create && release)
             flags |= 0x20000;
@@ -84,36 +84,36 @@ int Pak_Request(const char *name, unsigned int flags, int heap, void *(*create)(
         ObjFile_CreatePackEntry(path, buf, flags, size, h, create, release);
         return 1;
     }
-    r = (FileTask *)FixedPool_Take(g_FileTaskPool);
-    if (r) {
-        DList_Init(&r->link);
-        r->flags = 0;
-        r->state = 0;
-        r->size = D_089BE708;
-        r->data = 0;
-        r->heap = -1;
-        r->create = 0;
-        r->release = 0;
-        r->link.data = r;
-        r->flags = flags;
-        r->state = 0;
-        r->data = 0;
+    task = (FileTask *)FixedPool_Take(g_FileTaskPool);
+    if (task) {
+        DList_Init(&task->link);
+        task->flags = 0;
+        task->state = 0;
+        task->size = D_089BE708;
+        task->data = 0;
+        task->heap = -1;
+        task->create = 0;
+        task->release = 0;
+        task->link.data = task;
+        task->flags = flags;
+        task->state = 0;
+        task->data = 0;
         if (create && release) {
-            r->create = create;
-            r->release = release;
-            r->flags |= 0x20000;
+            task->create = create;
+            task->release = release;
+            task->flags |= 0x20000;
         }
         if (flags & 0x40)
-            strcpy(r->name, name);
+            strcpy(task->name, name);
         else if (flags & 0x10) {
-            r->flags |= 4;
-            sprintf(r->name, D_089BE718, name);
+            task->flags |= 4;
+            sprintf(task->name, D_089BE718, name);
         } else {
-            sprintf(r->name, D_089BE710, name);
-            r->flags |= 0x80;
+            sprintf(task->name, D_089BE710, name);
+            task->flags |= 0x80;
         }
-        r->heap = File_PickHeap(heap, (int)r->name);
-        DList_InsertBefore(&g_FileTaskList, &r->link);
+        task->heap = File_PickHeap(heap, (int)task->name);
+        DList_InsertBefore(&g_FileTaskList, &task->link);
         return 1;
     }
     return 0;
@@ -129,22 +129,22 @@ int Pak_Open(const char *name, unsigned int flags, int mode, int a, int b)
 {
     char path[0x100];
     int size;
-    Ent *e;
+    Ent *entry;
     int r;
     int m;
     sprintf(path, D_089BE718, name);
-    e = (Ent *)ObjFile_FindEntry(path);
-    if (e) {
+    entry = (Ent *)ObjFile_FindEntry(path);
+    if (entry) {
         size = 0;
-        r = (int)Lz_Decode((unsigned char *)e->data, e->length, &size, (void *(*)(int, int))a, b);
+        r = (int)Lz_Decode((unsigned char *)entry->data, entry->length, &size, (void *(*)(int, int))a, b);
         sprintf(path, D_089BE710, name);
         if (a && b)
             flags |= 0x20000;
-        e = (Ent *)ObjFile_FindEntry(path);
+        entry = (Ent *)ObjFile_FindEntry(path);
         m = File_PickHeap(mode, (int)path);
-        if (e)
-            ObjFile_ResetPackRefs(
-                (ObjFileEntry *)e, (int)path, (void *)r, flags, size, m, (void *(*)(int, int))a, (void (*)(void *))b);
+        if (entry)
+            ObjFile_ResetPackRefs((ObjFileEntry *)entry, (int)path, (void *)r, flags, size, m, (void *(*)(int, int))a,
+                (void (*)(void *))b);
         else
             ObjFile_CreatePackEntry(path, (void *)r, flags, size, m, (void *(*)(int, int))a, (void (*)(void *))b);
         return r;

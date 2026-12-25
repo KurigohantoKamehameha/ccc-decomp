@@ -31,7 +31,7 @@ extern "C" {
 extern int sceAtracGetBufferInfoForResetting(int, int, BufInfo *);
 }
 
-int Atrac_Rewind(Atrac *o, int u, int id, int sample)
+int Atrac_Rewind(Atrac *atrac, int u, int id, int sample)
 {
     int r = 0;
     int n = 0;
@@ -39,10 +39,11 @@ int Atrac_Rewind(Atrac *o, int u, int id, int sample)
         BufInfo bi;
         sceAtracGetBufferInfoForResetting(id, sample, &bi);
         if (bi.minWriteByte) {
-            if (o->memFile)
-                n = MemFile_Read(o->memFile, o->memFileSize, bi.writePos, bi.filePos, bi.writableByte);
+            if (atrac->memFile)
+                n = MemFile_Read(atrac->memFile, atrac->memFileSize, bi.writePos, bi.filePos, bi.writableByte);
             else
-                n = File_ReadAsync(o->binder, (const char *)o->name, (int)bi.writePos, bi.filePos, bi.writableByte, 1);
+                n = File_ReadAsync(
+                    atrac->binder, (const char *)atrac->name, (int)bi.writePos, bi.filePos, bi.writableByte, 1);
             if (n < 0)
                 return r;
         }
@@ -51,41 +52,41 @@ int Atrac_Rewind(Atrac *o, int u, int id, int sample)
     return r;
 }
 
-int Atrac_Open(Atrac *a, int arg1)
+int Atrac_Open(Atrac *atrac, int arg1)
 {
     int ok, n;
-    a->heapBuffer = g_At3StreamBuffers[a->channel];
-    a->bufferSize = 0x20000;
+    atrac->heapBuffer = g_At3StreamBuffers[atrac->channel];
+    atrac->bufferSize = 0x20000;
     ok = 1;
-    if (a->memFile) {
-        n = MemFile_Read(a->memFile, a->memFileSize, (unsigned char *)a->heapBuffer, 0, a->bufferSize);
+    if (atrac->memFile) {
+        n = MemFile_Read(atrac->memFile, atrac->memFileSize, (unsigned char *)atrac->heapBuffer, 0, atrac->bufferSize);
     } else {
-        if (func_0897AA14(&a->binder))
+        if (func_0897AA14(&atrac->binder))
             ok = 0;
-        n = File_ReadAsync(a->binder, (const char *)a->name, (int)a->heapBuffer, 0, a->bufferSize, 1);
+        n = File_ReadAsync(atrac->binder, (const char *)atrac->name, (int)atrac->heapBuffer, 0, atrac->bufferSize, 1);
     }
-    a->atracId = -1;
+    atrac->atracId = -1;
     if (ok) {
-        a->atracId = sceAtracSetDataAndGetID(a->heapBuffer, n);
-        if (a->atracId < 0)
+        atrac->atracId = sceAtracSetDataAndGetID(atrac->heapBuffer, n);
+        if (atrac->atracId < 0)
             ok = 0;
         else
-            Atrac_Rewind(a, (int)&a->f10, a->atracId, a->loopFiles[a->loopIndex]);
+            Atrac_Rewind(atrac, (int)&atrac->f10, atrac->atracId, atrac->loopFiles[atrac->loopIndex]);
     }
-    if (ok && a->loop) {
+    if (ok && atrac->loop) {
         int st = 0;
         unsigned int lp = 0;
-        sceAtracGetLoopStatus(a->atracId, &st, &lp);
+        sceAtracGetLoopStatus(atrac->atracId, &st, &lp);
         int num = 0;
-        if (a->loop == 1)
+        if (atrac->loop == 1)
             num = -1;
-        sceAtracSetLoopNum(a->atracId, num);
+        sceAtracSetLoopNum(atrac->atracId, num);
     }
     if (!ok) {
-        Atrac_Close(a);
+        Atrac_Close(atrac);
         return -1;
     }
-    g_At3States[a->channel] = 2;
+    g_At3States[atrac->channel] = 2;
     return 0;
 }
 
@@ -111,48 +112,48 @@ void Atrac_CloseFile(Atrac *atrac)
     }
 }
 
-void Atrac_Close(Atrac *a)
+void Atrac_Close(Atrac *atrac)
 {
-    if (a->atracId >= 0) {
-        sceAtracReleaseAtracID(a->atracId);
-        a->atracId = -1;
+    if (atrac->atracId >= 0) {
+        sceAtracReleaseAtracID(atrac->atracId);
+        atrac->atracId = -1;
     }
-    if (a->f10 >= 0) {
-        a->f10 = -1;
+    if (atrac->f10 >= 0) {
+        atrac->f10 = -1;
     }
-    Atrac_CloseFile(a);
-    g_At3Playing[a->channel] = 0;
-    g_At3Stopping[a->channel] = 0;
-    g_At3States[a->channel] = 0;
+    Atrac_CloseFile(atrac);
+    g_At3Playing[atrac->channel] = 0;
+    g_At3Stopping[atrac->channel] = 0;
+    g_At3States[atrac->channel] = 0;
 }
 
-void Atrac_GetStreamInfo(Atrac *o)
+void Atrac_GetStreamInfo(Atrac *atrac)
 {
     unsigned char *buf;
     unsigned int size, pos;
     int r;
-    if (o->needsData) {
-        Atrac_AddData(o);
+    if (atrac->needsData) {
+        Atrac_AddData(atrac);
         return;
     }
-    r = sceAtracGetStreamDataInfo(o->atracId, &buf, &size, &pos);
+    r = sceAtracGetStreamDataInfo(atrac->atracId, &buf, &size, &pos);
     if (size == 0 || r < 0)
         return;
-    if (o->memFile) {
-        MemFile_Read(o->memFile, o->memFileSize, buf, pos, size);
+    if (atrac->memFile) {
+        MemFile_Read(atrac->memFile, atrac->memFileSize, buf, pos, size);
     } else {
-        if (File_ReadAsync(o->binder, (const char *)o->name, (int)buf, pos, size, 0) == -1)
+        if (File_ReadAsync(atrac->binder, (const char *)atrac->name, (int)buf, pos, size, 0) == -1)
             return;
-        o->needsData = 1;
+        atrac->needsData = 1;
     }
 }
 
-void Atrac_AddData(Atrac *o)
+void Atrac_AddData(Atrac *atrac)
 {
-    int n = File_GetReadSize(o->binder);
+    int n = File_GetReadSize(atrac->binder);
     if (n < 0)
         return;
-    if (sceAtracAddStreamData(o->atracId, n) < 0)
+    if (sceAtracAddStreamData(atrac->atracId, n) < 0)
         return;
-    o->needsData = 0;
+    atrac->needsData = 0;
 }

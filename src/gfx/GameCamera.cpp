@@ -493,37 +493,37 @@ inline void DivD(Pos3W &o, const Pos3W &a, float k)
     Copy(o, r);
 }
 
-inline void Ease0(Pos3W &t, const Pos3W &a, const Pos3W &b, GameCamera *o, int n)
+inline void Ease0(Pos3W &t, const Pos3W &a, const Pos3W &b, GameCamera *camera, int n)
 {
     using namespace vec_ops;
     Pos3W s, m, d;
     Sub(d, b, a);
     const Pos3W *qm = &d;
-    Scale(m, *qm, (float)(o->moveFrame));
+    Scale(m, *qm, (float)(camera->moveFrame));
     const Pos3W *q = &m;
     DivD(s, *q, (float)n);
     Add(t, a, s);
 }
 
-inline void Ease1(Pos3W &t, const Pos3W &a, const Pos3W &b, GameCamera *o, int n)
+inline void Ease1(Pos3W &t, const Pos3W &a, const Pos3W &b, GameCamera *camera, int n)
 {
     using namespace vec_ops;
     Pos3W s, m, d;
     Sub(d, b, a);
     const Pos3W *qm = &d;
-    Scale(m, *qm, (float)((n * 2 - o->moveFrame + 1) * o->moveFrame / 2));
+    Scale(m, *qm, (float)((n * 2 - camera->moveFrame + 1) * camera->moveFrame / 2));
     const Pos3W *q = &m;
     Div(s, *q, (float)((n + 1) * n / 2));
     Add(t, a, s);
 }
 
-inline void Ease2(Pos3W &t, const Pos3W &a, const Pos3W &b, GameCamera *o, int n)
+inline void Ease2(Pos3W &t, const Pos3W &a, const Pos3W &b, GameCamera *camera, int n)
 {
     using namespace vec_ops;
     Pos3W s, m, d;
     Sub(d, b, a);
     const Pos3W *qm = &d;
-    Scale(m, *qm, (float)((o->moveFrame - 1) * o->moveFrame / 2));
+    Scale(m, *qm, (float)((camera->moveFrame - 1) * camera->moveFrame / 2));
     const Pos3W *q = &m;
     Div(s, *q, (float)((n - 1) * n / 2));
     Add(t, a, s);
@@ -638,16 +638,16 @@ int GameCamera_SetViewMode(GameCamera *view, int mode, unsigned char force)
 
 void GameCamera_StartShot(GameCamera *camera, int id)
 {
-    Battle *b;
+    Battle *battle;
     if (id >= 0 && id < 0x642) {
         unsigned int flags = camera->flags;
         BattleCameraShot local;
         camera->shotId = id;
         camera->flags = flags | 0x20;
         camera->shotFrame = 0;
-        b = Battle_Get();
-        if (b) {
-            local = b->camera->shots[id];
+        battle = Battle_Get();
+        if (battle) {
+            local = battle->camera->shots[id];
             GameCamera_SetShotSide(camera, local.side);
             GameCamera_UpdateShot(camera);
         }
@@ -788,15 +788,15 @@ inline float Max(const float &v, const float &lo)
     return v < lo ? lo : v;
 }
 
-inline void Calc(GameCameraView *o, Vec3WA *eye, Vec3WA *at, const BattleCameraKey &c)
+inline void Calc(GameCameraView *camera, Vec3WA *eye, Vec3WA *at, const BattleCameraKey &c)
 {
     using namespace vec_ops;
-    GameCamera_GetUnitPoint(o, c.unit, c.part, (Vec3A *)at, 0.0f, 0.0f, 0.0f);
+    GameCamera_GetUnitPoint(camera, c.unit, c.part, (Vec3A *)at, 0.0f, 0.0f, 0.0f);
     at->y = Max(at->y, 0.0f);
     float dist = c.dist, pitch = c.pitch, yaw = c.yaw, roll = c.roll;
-    GameCamera_PlaceAround((Camera *)o, eye, at, ((Vec3WA *)&o->shotForward), dist, pitch, yaw, roll);
+    GameCamera_PlaceAround((Camera *)camera, eye, at, ((Vec3WA *)&camera->shotForward), dist, pitch, yaw, roll);
     if (c.offsetX != 0.0f || c.offsetY != 0.0f || c.offsetZ != 0.0f)
-        GameCamera_GetUnitPoint(o, c.unit, c.part, (Vec3A *)at, c.offsetX, c.offsetY, c.offsetZ);
+        GameCamera_GetUnitPoint(camera, c.unit, c.part, (Vec3A *)at, c.offsetX, c.offsetY, c.offsetZ);
 }
 
 void GameCamera_StartKeyShot(GameCameraView *view, int kind)
@@ -819,14 +819,14 @@ void GameCamera_StartKeyShot(GameCameraView *view, int kind)
     Vec3WA eye, at;
     who = p.unit;
     GameCamera_SetMode(view, 5, 0);
-    BattleUnit *a = ((UnitList *)((Battle *)b)->units)->Get(who);
-    if (!a)
+    BattleUnit *unit = ((UnitList *)((Battle *)b)->units)->Get(who);
+    if (!unit)
         return;
     Copy(t, view->eye);
     eye = t;
     view->PutAt(&t);
     at = t;
-    BattleUnit_GetForward(a, (Vec3 *)&t);
+    BattleUnit_GetForward(unit, (Vec3 *)&t);
     (*(Vec3WA *)&view->shotForward) = t;
     Calc(view, &eye, &at, p);
     view->eye = eye;
@@ -1058,10 +1058,10 @@ void GameCamera_UpdateOnPath(GameCamera *camera)
     pos.y = 0.0f;
     pos.z = 0.0f;
     Vec3WA *pp = &pos;
-    Actor *a = Actor_FindByKind(camera->actorKind);
-    if (!a)
+    Actor *actor = Actor_FindByKind(camera->actorKind);
+    if (!actor)
         return;
-    Actor_GetPos(a, &p);
+    Actor_GetPos(actor, &p);
     const Vec3 *q = (const Vec3 *)Field_GetPoint(camera->pathId, (int)&count);
     if (!q)
         return;
@@ -1314,10 +1314,10 @@ void GameCamera_UpdateBattleKey(GameCameraView *view)
     at = t;
     p = ((Battle *)b)->camera->battleKey;
     int who = p.unit;
-    BattleUnit *a = ((UpdateBattleKeyUnitList *)((Battle *)b)->units)->Get(who);
-    if (!a)
+    BattleUnit *unit = ((UpdateBattleKeyUnitList *)((Battle *)b)->units)->Get(who);
+    if (!unit)
         return;
-    BattleUnit_GetForward(a, (Vec3 *)&t);
+    BattleUnit_GetForward(unit, (Vec3 *)&t);
     (*(Vec3WA *)&view->shotForward) = t;
     Calc(view, &eye, &at, p);
     Vec3WA *pw = &up;
@@ -1444,12 +1444,12 @@ inline float Flip(int k, float v)
 extern "C" {
 bool GameCamera_PlaceForShot(GameCamera *camera, Pos3W *a, Vec3W *target, Cfg c)
 {
-    Battle *b = Battle_Get();
-    if (b == 0)
+    Battle *battle = Battle_Get();
+    if (battle == 0)
         return false;
     GameCamera_AddShotOffset(camera, c.idx, target, 0.0f, 0.0f, 0.0f);
     target->y = Max(target->y, 0.0f);
-    int kind = ((Turn *)b->shotUnit)->kind;
+    int kind = ((Turn *)battle->shotUnit)->kind;
     float z = c.f14, x = c.fC, y = Mirror(kind, c.f10), w = c.f18;
     GameCamera_PlaceAround(
         (Camera *)camera, (Vec3WA *)a, (const Vec3WA *)target, (const Vec3WA *)&camera->shotForward, z, x, y, w);
@@ -1491,9 +1491,9 @@ void GameCamera_SetMode(GameCamera *camera, int mode, bool force)
     case 13:
         camera->pathId = 0;
     case 1: {
-        Actor *a = Actor_FindByKind(camera->actorKind);
-        if (a)
-            camera->angles.y = Actor_GetYaw(a) + 3.1415927f;
+        Actor *actor = Actor_FindByKind(camera->actorKind);
+        if (actor)
+            camera->angles.y = Actor_GetYaw(actor) + 3.1415927f;
         camera->flags = 2;
         break;
     }
@@ -1517,9 +1517,9 @@ void GameCamera_SetMode(GameCamera *camera, int mode, bool force)
         camera->shotFrame = 0;
         if (camera->mode == 11) {
             int r = -1;
-            Battle *b = Battle_Get();
-            if (b)
-                r = Battle_TakeNextShot(b);
+            Battle *battle = Battle_Get();
+            if (battle)
+                r = Battle_TakeNextShot(battle);
             if (r != -1)
                 camera->lastRandomShot = r;
             else {
@@ -1585,14 +1585,14 @@ void GameCamera_GetUnitPoint(GameCamera *camera, int who, int kind, Vec3A *out, 
     Battle *mb = Battle_Get();
     if (!mb)
         return;
-    BattleUnitView *a = (BattleUnitView *)((GetUnitPointUnitList *)mb->units)->Get(who);
-    if (!a)
+    BattleUnitView *unit = (BattleUnitView *)((GetUnitPointUnitList *)mb->units)->Get(who);
+    if (!unit)
         return;
     Vec3A dir, n;
     Mat m;
     Vec3A t, s;
     Vec3A bside;
-    BattleUnit_GetForward(a, (Vec3 *)&dir);
+    BattleUnit_GetForward(unit, (Vec3 *)&dir);
     Normalize(n, dir);
     m.i = g_IdentityMatrix;
     Vec3A *pn = &n;
@@ -1601,24 +1601,24 @@ void GameCamera_GetUnitPoint(GameCamera *camera, int who, int kind, Vec3A *out, 
     switch (kind) {
     case 0: {
         pt = &t;
-        a->Put(&t);
+        unit->Put(&t);
         *out = t;
     } break;
     case 1: {
         pt = &t;
-        if (Chara_GetKind(a->actor) != 2)
-            Model_GetWorldMatrixById(&a->actor->model, 4, &m);
+        if (Chara_GetKind(unit->actor) != 2)
+            Model_GetWorldMatrixById(&unit->actor->model, 4, &m);
         else
-            Model_GetWorldMatrixById(&a->actor->model, 0x385, &m);
+            Model_GetWorldMatrixById(&unit->actor->model, 0x385, &m);
         SetV(*out, t, m.r.px, m.r.py, m.r.pz);
-        if (a->kind == 0x57 || a->kind == 0x58 || a->kind == 0x59 || a->kind == 0x5A || a->kind == 0x5B)
+        if (unit->kind == 0x57 || unit->kind == 0x58 || unit->kind == 0x59 || unit->kind == 0x5A || unit->kind == 0x5B)
             out->y += 1.0f;
-        if (a->kind == 0x7F || a->kind == 0x80 || a->kind == 0x81 || a->kind == 0x82 || a->kind == 0x83)
+        if (unit->kind == 0x7F || unit->kind == 0x80 || unit->kind == 0x81 || unit->kind == 0x82 || unit->kind == 0x83)
             out->y += 0.5f;
     } break;
     case 2: {
         pt = &t;
-        Model_GetWorldMatrixById(&a->actor->model, 0, &m);
+        Model_GetWorldMatrixById(&unit->actor->model, 0, &m);
         SetV(*out, t, m.r.px, m.r.py, m.r.pz);
     } break;
     case 3: {
@@ -1630,45 +1630,45 @@ void GameCamera_GetUnitPoint(GameCamera *camera, int who, int kind, Vec3A *out, 
     } break;
     case 4: {
         pt = &t;
-        Model_GetWorldMatrixById(&a->actor->model, 0xcd, &m);
+        Model_GetWorldMatrixById(&unit->actor->model, 0xcd, &m);
         SetV(*out, t, m.r.px, m.r.py, m.r.pz);
     } break;
     case 5: {
         pt = &t;
-        Model_GetWorldMatrixById(&a->actor->model, 0xce, &m);
+        Model_GetWorldMatrixById(&unit->actor->model, 0xce, &m);
         SetV(*out, t, m.r.px, m.r.py, m.r.pz);
     } break;
     case 6: {
         pt = &t;
-        Model_GetWorldMatrixById(&a->actor->model, 0xcf, &m);
+        Model_GetWorldMatrixById(&unit->actor->model, 0xcf, &m);
         SetV(*out, t, m.r.px, m.r.py, m.r.pz);
     } break;
     case 7: {
         pt = &t;
-        Model_GetWorldMatrixById(&a->actor->model, 0xd0, &m);
+        Model_GetWorldMatrixById(&unit->actor->model, 0xd0, &m);
         SetV(*out, t, m.r.px, m.r.py, m.r.pz);
     } break;
     case 8: {
         pt = &t;
-        Model_GetWorldMatrixById(&a->actor->model, 0xd1, &m);
+        Model_GetWorldMatrixById(&unit->actor->model, 0xd1, &m);
         SetV(*out, t, m.r.px, m.r.py, m.r.pz);
     } break;
     case 9: {
         pt = &t;
-        Model_GetWorldMatrixById(&a->actor->model, 0xd2, &m);
+        Model_GetWorldMatrixById(&unit->actor->model, 0xd2, &m);
         SetV(*out, t, m.r.px, m.r.py, m.r.pz);
     } break;
     case 10: {
         pt = &t;
-        Model_GetWorldMatrixById(&a->actor->model, 0xd3, &m);
+        Model_GetWorldMatrixById(&unit->actor->model, 0xd3, &m);
         SetV(*out, t, m.r.px, m.r.py, m.r.pz);
     } break;
     case 11: {
         pt = &t;
-        if (Chara_GetKind(a->actor) != 2)
-            Model_GetWorldMatrixById(&a->actor->model, 4, &m);
+        if (Chara_GetKind(unit->actor) != 2)
+            Model_GetWorldMatrixById(&unit->actor->model, 4, &m);
         else
-            Model_GetWorldMatrixById(&a->actor->model, 0x385, &m);
+            Model_GetWorldMatrixById(&unit->actor->model, 0x385, &m);
         SetV(*out, t, m.r.px, m.r.py, 0.0f);
     } break;
     }
@@ -1768,8 +1768,8 @@ void GameCamera_StartKeyMove(CamN *cam, int alt)
 {
     using namespace vec_ops;
     cam->shotFrame = 0;
-    BattleView *b = ((BattleView *)Battle_Get());
-    if (!b)
+    BattleView *battle = ((BattleView *)Battle_Get());
+    if (!battle)
         return;
     Pos3W t, eye, at;
     Pos3W *pt = &t;
@@ -1785,21 +1785,21 @@ void GameCamera_StartKeyMove(CamN *cam, int alt)
         GameCamera_StartRollStep((GameCamera *)cam, 0, 0.0f);
         BattleCameraMove sh;
         if (!alt)
-            sh = b->Tab()->endMoves[1];
+            sh = battle->Tab()->endMoves[1];
         else
-            sh = b->Tab()->endMoves[0];
+            sh = battle->Tab()->endMoves[0];
         BattleCameraKey k0 = sh.from, k1 = sh.to;
-        if (!At(b->Us(), k0.unit))
+        if (!At(battle->Us(), k0.unit))
             return;
         Pos3W ea, eb, ta, tb, dir;
         int un;
         BattleCameraKey e;
         int *pun = &un;
         for (int i = 0; i < 2; i++) {
-            BattleCameraKey *p = i == 0 ? &k0 : &k1;
-            e = *p;
-            BattleUnit *u = At(b->Us(), e.unit);
-            if (!u)
+            BattleCameraKey *key = i == 0 ? &k0 : &k1;
+            e = *key;
+            BattleUnit *unit = At(battle->Us(), e.unit);
+            if (!unit)
                 return;
             Pos3W *pa, *pe;
             if (i == 0) {
@@ -1809,7 +1809,7 @@ void GameCamera_StartKeyMove(CamN *cam, int alt)
                 pa = &ta;
                 pe = &tb;
             }
-            BattleUnit_GetForward(u, (Vec3 *)&dir);
+            BattleUnit_GetForward(unit, (Vec3 *)&dir);
             cam->shotForward = dir;
             GameCamera_GetUnitPoint((GameCamera *)cam, e.unit, e.part, (Vec3A *)pe, 0.0f, 0.0f, 0.0f);
             ClampMin(pe);

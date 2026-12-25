@@ -114,11 +114,11 @@ int SystemDialog_IsBusy(SystemDialog *systemDialog)
     int a;
     if (((SaveDialogTask *)systemDialog->saveDialog)->busy)
         r = 1;
-    Src *s = ((Src *)systemDialog->msgDialog);
+    Src *source = ((Src *)systemDialog->msgDialog);
     q.vt = MsgDialog_vtable;
-    q.a = s->a;
-    q.b = s->b;
-    q.d = s->d;
+    q.a = source->a;
+    q.b = source->b;
+    q.d = source->d;
     a = q.a;
     MsgDialog_Dtor((MsgDialog *)&q, 2);
     if (a)

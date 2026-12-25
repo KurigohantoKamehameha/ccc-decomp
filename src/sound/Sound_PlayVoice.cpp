@@ -46,14 +46,14 @@ extern struct Chan g_NextStreams[1];
 extern struct SoundFade g_NextFades[1];
 }
 
-int Sound_PlayVoice(SoundView *s, int id, int ch, unsigned char resume, int fade, int vol)
+int Sound_PlayVoice(SoundView *sound, int id, int ch, unsigned char resume, int fade, int vol)
 {
     if (id < 0 || id >= 0x32F6)
         return 0x270F;
     if (ch == 0)
-        vol = (int)((float)vol * ((float)s->bgmVolume / 10.0f));
+        vol = (int)((float)vol * ((float)sound->bgmVolume / 10.0f));
     else
-        vol = (int)((float)vol * ((float)s->seVolume / 10.0f));
+        vol = (int)((float)vol * ((float)sound->seVolume / 10.0f));
     struct Entry e = D_08A027DC[id];
     if (ch == -1 || !At3_IsValidChannel(ch))
         goto fail;
@@ -66,12 +66,12 @@ int Sound_PlayVoice(SoundView *s, int id, int ch, unsigned char resume, int fade
     c.needsData = 0;
     c.memFile[0] = 0;
     if (resume) {
-        c.times[s->index] = s->times[id];
-        c.index = s->index;
+        c.times[sound->index] = sound->times[id];
+        c.index = sound->index;
     } else {
         c.times[0] = 0;
         c.times[1] = 0;
-        c.index = s->index;
+        c.index = sound->index;
     }
     struct SoundFade f;
     if (fade > 0) {
@@ -81,13 +81,13 @@ int Sound_PlayVoice(SoundView *s, int id, int ch, unsigned char resume, int fade
     } else {
         f.mode = 2;
     }
-    if (!Sound_IsStreamPlaying((Sound *)s, ch)) {
-        s->ch[ch] = c;
-        s->fade[ch] = f;
-        if (Sound_PlayAt3((Atrac *)&s->ch[ch]) < 0)
+    if (!Sound_IsStreamPlaying((Sound *)sound, ch)) {
+        sound->ch[ch] = c;
+        sound->fade[ch] = f;
+        if (Sound_PlayAt3((Atrac *)&sound->ch[ch]) < 0)
             goto fail;
-        s->ids[id] = ch;
-        if (s->fade[ch].mode == 0)
+        sound->ids[id] = ch;
+        if (sound->fade[ch].mode == 0)
             goto start;
         goto done;
     fail:

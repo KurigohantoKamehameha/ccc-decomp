@@ -28,10 +28,10 @@ TexBankEntry *TexBank_Get(int id)
     k = g_TexBankSlots[id];
     if (k == -1) {
         int i;
-        TexBankEntry *e;
-        for (i = 0, e = g_TexBankEntries; i < 128; i++, e++) {
-            if (e->id == id)
-                return e;
+        TexBankEntry *entry;
+        for (i = 0, entry = g_TexBankEntries; i < 128; i++, entry++) {
+            if (entry->id == id)
+                return entry;
         }
         return 0;
     }
@@ -41,34 +41,34 @@ TexBankEntry *TexBank_Get(int id)
 TexBankEntry *TexBank_FindFree(int *out)
 {
     int i;
-    TexBankEntry *e;
-    for (i = 0, e = g_TexBankEntries; i < 128; i++, e++) {
-        if (e->id == -1 && e->textures == 0)
+    TexBankEntry *entry;
+    for (i = 0, entry = g_TexBankEntries; i < 128; i++, entry++) {
+        if (entry->id == -1 && entry->textures == 0)
             break;
     }
     if (i == 128)
         return 0;
     if (out)
         *out = i;
-    return e;
+    return entry;
 }
 
 TexRef *TexBank_GetImage(int h)
 {
     int id = h >> 16;
     int i;
-    TexBankEntry *e;
+    TexBankEntry *entry;
     if (id == -1 || id < 0 || id >= 0x400)
         return 0;
     i = h & 0xFFFF;
-    e = TexBank_Get(id);
-    if (!e)
+    entry = TexBank_Get(id);
+    if (!entry)
         return 0;
-    if (i >= e->count && id != 0 && id != 1)
+    if (i >= entry->count && id != 0 && id != 1)
         return 0;
-    if (id != 0 && id != 1 && ((int)((TexRef *)e->textures)[i].texture) == 0)
+    if (id != 0 && id != 1 && ((int)((TexRef *)entry->textures)[i].texture) == 0)
         return 0;
-    return &((TexRef *)e->textures)[i];
+    return &((TexRef *)entry->textures)[i];
 }
 
 void *TexBank_New(int p0, int p1)
@@ -134,32 +134,32 @@ typedef struct B {
     void *p;
 } B;
 
-void TexBank_DeleteResource(Texture *o)
+void TexBank_DeleteResource(Texture *texture)
 {
     int i;
-    if (o == 0)
+    if (texture == 0)
         return;
-    if (((A *)o->image)) {
-        for (i = 0; i < o->imageCount; i++) {
-            if (((A *)o->image)[i].p) {
-                Edram_Delete(((A *)o->image)[i].p);
-                ((A *)o->image)[i].p = 0;
+    if (((A *)texture->image)) {
+        for (i = 0; i < texture->imageCount; i++) {
+            if (((A *)texture->image)[i].p) {
+                Edram_Delete(((A *)texture->image)[i].p);
+                ((A *)texture->image)[i].p = 0;
             }
         }
-        Edram_Delete(((A *)o->image));
-        o->image = 0;
+        Edram_Delete(((A *)texture->image));
+        texture->image = 0;
     }
-    if (((B *)o->palette)) {
-        for (i = 0; i < o->paletteCount; i++) {
-            if (((B *)o->palette)[i].p) {
-                Edram_Delete(((B *)o->palette)[i].p);
-                ((B *)o->palette)[i].p = 0;
+    if (((B *)texture->palette)) {
+        for (i = 0; i < texture->paletteCount; i++) {
+            if (((B *)texture->palette)[i].p) {
+                Edram_Delete(((B *)texture->palette)[i].p);
+                ((B *)texture->palette)[i].p = 0;
             }
         }
-        Edram_Delete(((B *)o->palette));
-        o->palette = 0;
+        Edram_Delete(((B *)texture->palette));
+        texture->palette = 0;
     }
-    Edram_Delete(o);
+    Edram_Delete(texture);
 }
 
 struct GetResourceSizeA {
@@ -176,18 +176,18 @@ struct GetResourceSizeB {
     int p[2];
 };
 
-int TexBank_GetResourceSize(Texture *p)
+int TexBank_GetResourceSize(Texture *texture)
 {
-    if (!p)
+    if (!texture)
         return 0;
     int n = Size_Align16OrFail(0x10);
-    n += Size_Align16OrFail(p->imageCount * 0x20);
-    for (int i = 0; i < p->imageCount; i++)
-        n += Size_Align16OrFail(((struct GetResourceSizeA *)p->image)[i].size);
-    if (p->paletteCount) {
-        n += Size_Align16OrFail(p->paletteCount * 0x10);
-        for (int i = 0; i < p->paletteCount; i++)
-            n += Size_Align16OrFail(((struct GetResourceSizeB *)p->palette)[i].size);
+    n += Size_Align16OrFail(texture->imageCount * 0x20);
+    for (int i = 0; i < texture->imageCount; i++)
+        n += Size_Align16OrFail(((struct GetResourceSizeA *)texture->image)[i].size);
+    if (texture->paletteCount) {
+        n += Size_Align16OrFail(texture->paletteCount * 0x10);
+        for (int i = 0; i < texture->paletteCount; i++)
+            n += Size_Align16OrFail(((struct GetResourceSizeB *)texture->palette)[i].size);
     }
     return n;
 }

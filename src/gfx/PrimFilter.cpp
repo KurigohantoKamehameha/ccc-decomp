@@ -45,38 +45,38 @@ inline char *Back(void)
     return b;
 }
 
-inline void SetPos(TexColorVertex *v, float w, float h)
+inline void SetPos(TexColorVertex *vertex, float w, float h)
 {
-    v[0].x = 0.0f;
-    v[0].y = 0.0f;
-    v[0].z = 0.0f;
-    v[1].x = w;
-    v[1].y = 0.0f;
-    v[1].z = 0.0f;
-    v[2].x = 0.0f;
-    v[2].y = h;
-    v[2].z = 0.0f;
-    v[3].x = w;
-    v[3].y = h;
-    v[3].z = 0.0f;
+    vertex[0].x = 0.0f;
+    vertex[0].y = 0.0f;
+    vertex[0].z = 0.0f;
+    vertex[1].x = w;
+    vertex[1].y = 0.0f;
+    vertex[1].z = 0.0f;
+    vertex[2].x = 0.0f;
+    vertex[2].y = h;
+    vertex[2].z = 0.0f;
+    vertex[3].x = w;
+    vertex[3].y = h;
+    vertex[3].z = 0.0f;
 }
 
-inline void SetUv(TexColorVertex *v, float w, float h)
+inline void SetUv(TexColorVertex *vertex, float w, float h)
 {
-    v[0].u = 0.0f;
-    v[0].v = 0.0f;
-    v[1].u = w;
-    v[1].v = 0.0f;
-    v[2].u = 0.0f;
-    v[2].v = h;
-    v[3].u = w;
-    v[3].v = h;
+    vertex[0].u = 0.0f;
+    vertex[0].v = 0.0f;
+    vertex[1].u = w;
+    vertex[1].v = 0.0f;
+    vertex[2].u = 0.0f;
+    vertex[2].v = h;
+    vertex[3].u = w;
+    vertex[3].v = h;
 }
 
-inline void Col(TexColorVertex *v, unsigned c)
+inline void Col(TexColorVertex *vertex, unsigned c)
 {
     for (int i = 0; i < 4; i++)
-        v[i].color = c;
+        vertex[i].color = c;
 }
 
 void PrimFilter_Capture(void)
@@ -103,11 +103,11 @@ void PrimFilter_Capture(void)
     sceGuSetStatus(0x15, 0);
     char *ed = sceGeEdramGetAddr();
     sceGuTexImage(0, 0x200, 0x200, 0x200, Back() + (int)ed);
-    TexColorVertex *v = (TexColorVertex *)sceGuGetMemory(0x60);
-    SetPos(v, 256.0f, 128.0f);
-    Col(v, 0xFFFFFFFF);
-    SetUv(v, 480.0f, 272.0f);
-    sceGuDrawArray(4, (void *)0x80019F, 4, 0, v);
+    TexColorVertex *vertex = (TexColorVertex *)sceGuGetMemory(0x60);
+    SetPos(vertex, 256.0f, 128.0f);
+    Col(vertex, 0xFFFFFFFF);
+    SetUv(vertex, 480.0f, 272.0f);
+    sceGuDrawArray(4, (void *)0x80019F, 4, 0, vertex);
     sceGuClearColor(0);
     sceGuEnable(4);
     sceGuDrawBufferList((void *)1, (int *)0xDC000, 0x100);
@@ -122,7 +122,7 @@ void PrimFilter_Capture(void)
     if (blur)
         n = 4;
     for (int i = 0; i < n; i++) {
-        TexColorVertex *v = (TexColorVertex *)sceGuGetMemory(0x60);
+        TexColorVertex *vertex = (TexColorVertex *)sceGuGetMemory(0x60);
         Vec2 of[4];
         of[0].x = -0.5f;
         of[0].y = -0.5f;
@@ -132,18 +132,18 @@ void PrimFilter_Capture(void)
         of[2].y = 0.5f;
         of[3].x = 0.5f;
         of[3].y = 0.5f;
-        SetPos(v, 256.0f, 128.0f);
+        SetPos(vertex, 256.0f, 128.0f);
         for (int j = 0; j < 4; j++) {
             if (blur) {
-                v[j].x += of[i].x;
-                v[j].y += of[i].y;
-                v[j].color = 0x40FFFFFF;
+                vertex[j].x += of[i].x;
+                vertex[j].y += of[i].y;
+                vertex[j].color = 0x40FFFFFF;
             } else {
-                v[j].color = 0xFFFFFFFF;
+                vertex[j].color = 0xFFFFFFFF;
             }
         }
-        SetUv(v, 256.0f, 128.0f);
-        sceGuDrawArray(4, (void *)0x80019F, 4, 0, v);
+        SetUv(vertex, 256.0f, 128.0f);
+        sceGuDrawArray(4, (void *)0x80019F, 4, 0, vertex);
     }
     sceGuCopyImage(1, 0, 0, 0x100, 0x80, 0x100, (char *)((unsigned)ed + 0xDC000u), 0, 0, 0x100, g_PrimFilterBuffer);
     sceGuTexFlush();

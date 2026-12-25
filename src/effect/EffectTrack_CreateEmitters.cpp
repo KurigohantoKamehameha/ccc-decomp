@@ -6,36 +6,36 @@ extern "C" {
 int EmitterPool_New(int, struct EmitterEntry *, int, unsigned char, int);
 struct Emitter *EmitterPool_Get(int);
 
-static inline int Get(struct EffectTrack *o, struct EmitterEntry *e)
+static inline int Get(struct EffectTrack *track, struct EmitterEntry *entry)
 {
     int h = -1;
-    if (e->parentIndex >= 0)
-        h = o->emitterIds[e->parentIndex];
+    if (entry->parentIndex >= 0)
+        h = track->emitterIds[entry->parentIndex];
     return h;
 }
 
 void EffectTrack_CreateEmitters(EffectTrack *effectTrack, int a)
 {
     int i = 0;
-    EmitterEntry *e = ((struct EmitterEntry *)effectTrack->data);
-    if (e) {
-        while (e->startTime < 0x4000) {
-            if (e) {
-                int h = Get(effectTrack, e);
+    EmitterEntry *entry = ((struct EmitterEntry *)effectTrack->data);
+    if (entry) {
+        while (entry->startTime < 0x4000) {
+            if (entry) {
+                int h = Get(effectTrack, entry);
                 int g = h;
-                int r = EmitterPool_New(a, e, g, i, (unsigned int)(effectTrack->flags & 2) >> 1);
+                int r = EmitterPool_New(a, entry, g, i, (unsigned int)(effectTrack->flags & 2) >> 1);
                 if (r >= 0) {
                     effectTrack->emitterIds[i] = r;
                     effectTrack->liveCount++;
                     effectTrack->emitterCount++;
-                    if (e->hidesParent && h >= 0) {
-                        Emitter *p = EmitterPool_Get(g);
-                        if (p)
-                            p->flags |= 8;
+                    if (entry->hidesParent && h >= 0) {
+                        Emitter *emitter = EmitterPool_Get(g);
+                        if (emitter)
+                            emitter->flags |= 8;
                     }
                 }
             }
-            e++;
+            entry++;
             i++;
         }
     }

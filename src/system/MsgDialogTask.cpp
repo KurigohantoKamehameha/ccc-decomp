@@ -59,9 +59,9 @@ void MsgDialogTask_Request(MsgDialogTask *obj, MsgParam p)
     }
 }
 
-static inline unsigned char Ready(MsgDialog *m)
+static inline unsigned char Ready(MsgDialog *dialog)
 {
-    return m->active && m->finished;
+    return dialog->active && dialog->finished;
 }
 
 void MsgDialogTask_UpdateDialog(MsgDialogTask *msgDialogTask)

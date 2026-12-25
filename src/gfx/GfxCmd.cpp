@@ -117,13 +117,13 @@ extern void (*g_GfxCmdHandlers[])(Node *);
 
 void GfxCmd_RunLayer(int idx, int alt)
 {
-    Bank *b;
-    Node *n;
+    Bank *bank;
+    Node *node;
     int i;
-    b = (Bank *)(alt ? g_GfxBackLists : g_GfxLists);
+    bank = (Bank *)(alt ? g_GfxBackLists : g_GfxLists);
     for (i = 0; i < g_GfxPriorityCount; i++) {
-        for (n = b[idx].slots[i].head; n; n = n->next) {
-            g_GfxCmdHandlers[n->type](n);
+        for (node = bank[idx].slots[i].head; node; node = node->next) {
+            g_GfxCmdHandlers[node->type](node);
         }
     }
 }
@@ -181,12 +181,12 @@ int GfxCmd_PushScissor(Rect *rect, int layer, int pri, float dx, float dy)
 
 int GfxCmd_PushCallback(int v, int layer, int pri)
 {
-    GfxCmd *c = (GfxCmd *)GfxCmd_New(0xC);
-    if (!c)
+    GfxCmd *cmd = (GfxCmd *)GfxCmd_New(0xC);
+    if (!cmd)
         return 0;
-    GfxCmd_Push(c, layer, pri);
-    c->type = 0xD;
-    c->value = v;
+    GfxCmd_Push(cmd, layer, pri);
+    cmd->type = 0xD;
+    cmd->value = v;
     return 1;
 }
 
@@ -197,19 +197,19 @@ struct CB {
 
 int GfxCmd_RunCallback(void *cArg)
 {
-    CB *c = (CB *)cArg;
-    c->fn();
+    CB *callback = (CB *)cArg;
+    callback->fn();
     return 1;
 }
 
 int GfxCmd_PushRecolor(int v, int layer, int pri)
 {
-    GfxCmd *c = (GfxCmd *)GfxCmd_New(0xC);
-    if (!c)
+    GfxCmd *cmd = (GfxCmd *)GfxCmd_New(0xC);
+    if (!cmd)
         return 0;
-    GfxCmd_Push(c, layer, pri);
-    c->type = 0xE;
-    c->value = v;
+    GfxCmd_Push(cmd, layer, pri);
+    cmd->type = 0xE;
+    cmd->value = v;
     return 1;
 }
 
@@ -307,31 +307,31 @@ int GfxCmd_RunScissor(GfxRectCmd *gfxRectCmd)
 
 int GfxCmd_RunCircle(GfxCircleCmd *gfxCircleCmd)
 {
-    TexColorVertex *v = sceGuGetMemory((gfxCircleCmd->segments + 2) * sizeof(TexColorVertex));
+    TexColorVertex *vertex = sceGuGetMemory((gfxCircleCmd->segments + 2) * sizeof(TexColorVertex));
     int t;
     float da, theta;
     int i;
     TexColorVertex *p;
-    v[0].color = gfxCircleCmd->centerColor;
+    vertex[0].color = gfxCircleCmd->centerColor;
     t = (int)Gfx_UseTexture(gfxCircleCmd->texture);
     Gfx_BindTexture((TexRef *)t, gfxCircleCmd->blend, gfxCircleCmd->texture);
     if (!t)
         sceGuDisable(9);
-    v[0].x = gfxCircleCmd->centerX;
-    v[0].y = gfxCircleCmd->centerY;
-    v[0].z = 0.0f;
+    vertex[0].x = gfxCircleCmd->centerX;
+    vertex[0].y = gfxCircleCmd->centerY;
+    vertex[0].z = 0.0f;
     theta = 0.0f;
     da = 6.2831855f / (float)gfxCircleCmd->segments;
     for (i = 0; i < gfxCircleCmd->segments + 1; i++) {
-        v[i + 1].x = cosf(theta) * gfxCircleCmd->radius * gfxCircleCmd->scaleX;
-        v[i + 1].y = sinf(theta) * gfxCircleCmd->radius * gfxCircleCmd->scaleY;
-        v[i + 1].z = 0.0f;
-        v[i + 1].x += gfxCircleCmd->centerX;
+        vertex[i + 1].x = cosf(theta) * gfxCircleCmd->radius * gfxCircleCmd->scaleX;
+        vertex[i + 1].y = sinf(theta) * gfxCircleCmd->radius * gfxCircleCmd->scaleY;
+        vertex[i + 1].z = 0.0f;
+        vertex[i + 1].x += gfxCircleCmd->centerX;
         theta += da;
-        v[i + 1].y += gfxCircleCmd->centerY;
-        v[i + 1].color = gfxCircleCmd->edgeColor;
+        vertex[i + 1].y += gfxCircleCmd->centerY;
+        vertex[i + 1].color = gfxCircleCmd->edgeColor;
     }
-    sceGuDrawArray(5, (void *)0x80019F, gfxCircleCmd->segments + 2, 0, v);
+    sceGuDrawArray(5, (void *)0x80019F, gfxCircleCmd->segments + 2, 0, vertex);
     if (!t)
         sceGuEnable(9);
     return 1;
@@ -346,27 +346,27 @@ struct O {
 int GfxCmd_RunRectOutline(void *oArg)
 {
     O *o = (O *)oArg;
-    struct ColorVertex *v = (ColorVertex *)sceGuGetMemory(0x50);
+    struct ColorVertex *vertex = (ColorVertex *)sceGuGetMemory(0x50);
     unsigned int c;
     sceGuDisable(9);
     Gfx_BindTexture(0, o->blend, -1);
-    v[0].x = o->x0;
-    v[0].y = o->y0;
-    v[1].x = o->x1;
-    v[1].y = o->y0;
-    v[2].x = o->x1;
-    v[2].y = o->y1;
-    v[3].x = o->x0;
-    v[3].y = o->y1;
-    v[4].x = o->x0;
-    v[4].y = o->y0;
+    vertex[0].x = o->x0;
+    vertex[0].y = o->y0;
+    vertex[1].x = o->x1;
+    vertex[1].y = o->y0;
+    vertex[2].x = o->x1;
+    vertex[2].y = o->y1;
+    vertex[3].x = o->x0;
+    vertex[3].y = o->y1;
+    vertex[4].x = o->x0;
+    vertex[4].y = o->y0;
     c = o->lineColor;
-    v[0].color = c;
-    v[1].color = c;
-    v[2].color = c;
-    v[3].color = c;
-    v[4].color = c;
-    sceGuDrawArray(2, (void *)0x80019C, 5, 0, v);
+    vertex[0].color = c;
+    vertex[1].color = c;
+    vertex[2].color = c;
+    vertex[3].color = c;
+    vertex[4].color = c;
+    sceGuDrawArray(2, (void *)0x80019C, 5, 0, vertex);
     sceGuEnable(9);
     return 1;
 }
@@ -381,19 +381,19 @@ struct RunLineView {
 
 int GfxCmd_RunLine(void *oArg)
 {
-    RunLineView *o = (RunLineView *)oArg;
-    struct ColorVertex *v = (ColorVertex *)sceGuGetMemory(0x20);
+    RunLineView *runLine = (RunLineView *)oArg;
+    struct ColorVertex *vertex = (ColorVertex *)sceGuGetMemory(0x20);
     int r;
     sceGuDisable(9);
-    Gfx_BindTexture(0, o->blend, -1);
-    v[0].x = o->x0;
-    v[0].y = o->y0;
-    v[0].color = o->color0;
-    v[1].x = o->x1;
-    v[1].y = o->y1;
-    v[1].color = o->color1;
+    Gfx_BindTexture(0, runLine->blend, -1);
+    vertex[0].x = runLine->x0;
+    vertex[0].y = runLine->y0;
+    vertex[0].color = runLine->color0;
+    vertex[1].x = runLine->x1;
+    vertex[1].y = runLine->y1;
+    vertex[1].color = runLine->color1;
     r = 1;
-    sceGuDrawArray(1, (void *)0x80019C, 2, 0, v);
+    sceGuDrawArray(1, (void *)0x80019C, 2, 0, vertex);
     sceGuEnable(9);
     return r;
 }
@@ -438,7 +438,7 @@ typedef struct Vtx {
 
 int GfxCmd_RunSprite(GfxSpriteCmd *gfxSpriteCmd)
 {
-    Vtx *v = (Vtx *)sceGuGetMemory(0x40);
+    Vtx *vertex = (Vtx *)sceGuGetMemory(0x40);
     TexRef *tex = (TexRef *)Gfx_UseTexture(gfxSpriteCmd->texture);
     float w, h;
     if (!tex) {
@@ -447,138 +447,138 @@ int GfxCmd_RunSprite(GfxSpriteCmd *gfxSpriteCmd)
     Gfx_BindTexture(tex, gfxSpriteCmd->blend, gfxSpriteCmd->texture);
     w = (float)tex->halfWidth * gfxSpriteCmd->scaleX;
     h = (float)tex->halfHeight * gfxSpriteCmd->scaleY;
-    v[0].x = -w;
-    v[0].y = -h;
-    v[0].z = 0.0f;
-    v[1].x = w;
-    v[1].y = -h;
-    v[1].z = 0.0f;
-    v[2].x = -w;
-    v[2].y = h;
-    v[2].z = 0.0f;
-    v[3].x = w;
-    v[3].y = h;
-    v[3].z = 0.0f;
+    vertex[0].x = -w;
+    vertex[0].y = -h;
+    vertex[0].z = 0.0f;
+    vertex[1].x = w;
+    vertex[1].y = -h;
+    vertex[1].z = 0.0f;
+    vertex[2].x = -w;
+    vertex[2].y = h;
+    vertex[2].z = 0.0f;
+    vertex[3].x = w;
+    vertex[3].y = h;
+    vertex[3].z = 0.0f;
     if (gfxSpriteCmd->rotation != 0.0f) {
-        Gfx_RotatePoint(&v[0].x, &v[0].y, gfxSpriteCmd->rotation);
-        Gfx_RotatePoint(&v[1].x, &v[1].y, gfxSpriteCmd->rotation);
-        Gfx_RotatePoint(&v[2].x, &v[2].y, gfxSpriteCmd->rotation);
-        Gfx_RotatePoint(&v[3].x, &v[3].y, gfxSpriteCmd->rotation);
+        Gfx_RotatePoint(&vertex[0].x, &vertex[0].y, gfxSpriteCmd->rotation);
+        Gfx_RotatePoint(&vertex[1].x, &vertex[1].y, gfxSpriteCmd->rotation);
+        Gfx_RotatePoint(&vertex[2].x, &vertex[2].y, gfxSpriteCmd->rotation);
+        Gfx_RotatePoint(&vertex[3].x, &vertex[3].y, gfxSpriteCmd->rotation);
     }
-    v[0].x += gfxSpriteCmd->centerX;
-    v[0].y += gfxSpriteCmd->centerY;
-    v[1].x += gfxSpriteCmd->centerX;
-    v[1].y += gfxSpriteCmd->centerY;
-    v[2].x += gfxSpriteCmd->centerX;
-    v[2].y += gfxSpriteCmd->centerY;
-    v[3].x += gfxSpriteCmd->centerX;
-    v[3].y += gfxSpriteCmd->centerY;
-    v[0].u = 0;
-    v[0].v = 0;
-    v[1].u = tex->width;
-    v[1].v = 0;
-    v[2].u = 0;
-    v[2].v = tex->height;
-    v[3].u = tex->width;
-    v[3].v = tex->height;
+    vertex[0].x += gfxSpriteCmd->centerX;
+    vertex[0].y += gfxSpriteCmd->centerY;
+    vertex[1].x += gfxSpriteCmd->centerX;
+    vertex[1].y += gfxSpriteCmd->centerY;
+    vertex[2].x += gfxSpriteCmd->centerX;
+    vertex[2].y += gfxSpriteCmd->centerY;
+    vertex[3].x += gfxSpriteCmd->centerX;
+    vertex[3].y += gfxSpriteCmd->centerY;
+    vertex[0].u = 0;
+    vertex[0].v = 0;
+    vertex[1].u = tex->width;
+    vertex[1].v = 0;
+    vertex[2].u = 0;
+    vertex[2].v = tex->height;
+    vertex[3].u = tex->width;
+    vertex[3].v = tex->height;
     switch (gfxSpriteCmd->flip) {
     case 1: {
-        float u0 = v[0].u;
-        float v0 = v[0].v;
+        float u0 = vertex[0].u;
+        float v0 = vertex[0].v;
         float u2;
         float v2;
-        v[0].u = v[1].u;
-        v[0].v = v[1].v;
-        v[1].u = u0;
-        v[1].v = v0;
-        u2 = v[2].u;
-        v2 = v[2].v;
-        v[2].u = v[3].u;
-        v[2].v = v[3].v;
-        v[3].u = u2;
-        v[3].v = v2;
+        vertex[0].u = vertex[1].u;
+        vertex[0].v = vertex[1].v;
+        vertex[1].u = u0;
+        vertex[1].v = v0;
+        u2 = vertex[2].u;
+        v2 = vertex[2].v;
+        vertex[2].u = vertex[3].u;
+        vertex[2].v = vertex[3].v;
+        vertex[3].u = u2;
+        vertex[3].v = v2;
         break;
     }
     case 2: {
-        float u0 = v[0].u;
-        float v0 = v[0].v;
+        float u0 = vertex[0].u;
+        float v0 = vertex[0].v;
         float u1;
         float v1;
-        v[0].u = v[2].u;
-        v[0].v = v[2].v;
-        v[2].u = u0;
-        v[2].v = v0;
-        u1 = v[1].u;
-        v1 = v[1].v;
-        v[1].u = v[3].u;
-        v[1].v = v[3].v;
-        v[3].u = u1;
-        v[3].v = v1;
+        vertex[0].u = vertex[2].u;
+        vertex[0].v = vertex[2].v;
+        vertex[2].u = u0;
+        vertex[2].v = v0;
+        u1 = vertex[1].u;
+        v1 = vertex[1].v;
+        vertex[1].u = vertex[3].u;
+        vertex[1].v = vertex[3].v;
+        vertex[3].u = u1;
+        vertex[3].v = v1;
         break;
     }
     case 3: {
-        float u0 = v[0].u;
-        float v0 = v[0].v;
+        float u0 = vertex[0].u;
+        float v0 = vertex[0].v;
         float u1;
         float v1;
-        v[0].u = v[3].u;
-        v[0].v = v[3].v;
-        v[3].u = u0;
-        v[3].v = v0;
-        u1 = v[1].u;
-        v1 = v[1].v;
-        v[1].u = v[2].u;
-        v[1].v = v[2].v;
-        v[2].u = u1;
-        v[2].v = v1;
+        vertex[0].u = vertex[3].u;
+        vertex[0].v = vertex[3].v;
+        vertex[3].u = u0;
+        vertex[3].v = v0;
+        u1 = vertex[1].u;
+        v1 = vertex[1].v;
+        vertex[1].u = vertex[2].u;
+        vertex[1].v = vertex[2].v;
+        vertex[2].u = u1;
+        vertex[2].v = v1;
         break;
     }
     }
     sceGuColor(gfxSpriteCmd->color);
-    sceGuDrawArray(4, (void *)0x800182, 4, 0, v);
+    sceGuDrawArray(4, (void *)0x800182, 4, 0, vertex);
     return 1;
 }
 
 int GfxCmd_RunRing(GfxRingCmd *gfxRingCmd)
 {
     int i;
-    TexColorVertex *b;
+    TexColorVertex *vertex;
     void *k;
     float angle, add;
     k = Gfx_UseTexture(gfxRingCmd->texture);
     if (!k)
         sceGuDisable(9);
-    b = (TexColorVertex *)sceGuGetMemory(sizeof(TexColorVertex) * (gfxRingCmd->segments * 4 + 1));
+    vertex = (TexColorVertex *)sceGuGetMemory(sizeof(TexColorVertex) * (gfxRingCmd->segments * 4 + 1));
     Gfx_BindTexture((TexRef *)k, gfxRingCmd->blend, gfxRingCmd->texture);
     angle = 0.0f;
     add = 6.2831855f / (float)gfxRingCmd->segments;
     for (i = 0; i < gfxRingCmd->segments * 4; i += 4) {
-        b[i + 0].x = cosf(angle) * gfxRingCmd->radius2 * gfxRingCmd->scaleX;
-        b[i + 0].y = sinf(angle) * gfxRingCmd->radius2 * gfxRingCmd->scaleY;
-        b[i + 0].z = 0.0f;
-        b[i + 0].x += gfxRingCmd->centerX;
-        b[i + 0].y += gfxRingCmd->centerY;
-        b[i + 0].color = gfxRingCmd->color2;
-        b[i + 1].x = cosf(add + angle) * gfxRingCmd->radius2 * gfxRingCmd->scaleX;
-        b[i + 1].y = sinf(add + angle) * gfxRingCmd->radius2 * gfxRingCmd->scaleY;
-        b[i + 1].z = 0.0f;
-        b[i + 1].x += gfxRingCmd->centerX;
-        b[i + 1].y += gfxRingCmd->centerY;
-        b[i + 1].color = gfxRingCmd->color2;
-        b[i + 2].x = cosf(angle) * gfxRingCmd->radius * gfxRingCmd->scaleX;
-        b[i + 2].y = sinf(angle) * gfxRingCmd->radius * gfxRingCmd->scaleY;
-        b[i + 2].z = 0.0f;
-        b[i + 2].x += gfxRingCmd->centerX;
-        b[i + 2].y += gfxRingCmd->centerY;
-        b[i + 2].color = gfxRingCmd->color;
-        b[i + 3].x = cosf(add + angle) * gfxRingCmd->radius * gfxRingCmd->scaleX;
-        b[i + 3].y = sinf(add + angle) * gfxRingCmd->radius * gfxRingCmd->scaleY;
-        b[i + 3].z = 0.0f;
-        b[i + 3].x += gfxRingCmd->centerX;
-        b[i + 3].y += gfxRingCmd->centerY;
-        b[i + 3].color = gfxRingCmd->color;
+        vertex[i + 0].x = cosf(angle) * gfxRingCmd->radius2 * gfxRingCmd->scaleX;
+        vertex[i + 0].y = sinf(angle) * gfxRingCmd->radius2 * gfxRingCmd->scaleY;
+        vertex[i + 0].z = 0.0f;
+        vertex[i + 0].x += gfxRingCmd->centerX;
+        vertex[i + 0].y += gfxRingCmd->centerY;
+        vertex[i + 0].color = gfxRingCmd->color2;
+        vertex[i + 1].x = cosf(add + angle) * gfxRingCmd->radius2 * gfxRingCmd->scaleX;
+        vertex[i + 1].y = sinf(add + angle) * gfxRingCmd->radius2 * gfxRingCmd->scaleY;
+        vertex[i + 1].z = 0.0f;
+        vertex[i + 1].x += gfxRingCmd->centerX;
+        vertex[i + 1].y += gfxRingCmd->centerY;
+        vertex[i + 1].color = gfxRingCmd->color2;
+        vertex[i + 2].x = cosf(angle) * gfxRingCmd->radius * gfxRingCmd->scaleX;
+        vertex[i + 2].y = sinf(angle) * gfxRingCmd->radius * gfxRingCmd->scaleY;
+        vertex[i + 2].z = 0.0f;
+        vertex[i + 2].x += gfxRingCmd->centerX;
+        vertex[i + 2].y += gfxRingCmd->centerY;
+        vertex[i + 2].color = gfxRingCmd->color;
+        vertex[i + 3].x = cosf(add + angle) * gfxRingCmd->radius * gfxRingCmd->scaleX;
+        vertex[i + 3].y = sinf(add + angle) * gfxRingCmd->radius * gfxRingCmd->scaleY;
+        vertex[i + 3].z = 0.0f;
+        vertex[i + 3].x += gfxRingCmd->centerX;
+        vertex[i + 3].y += gfxRingCmd->centerY;
+        vertex[i + 3].color = gfxRingCmd->color;
         angle += add;
-        sceGuDrawArray(4, (void *)0x80019F, 4, 0, &b[i]);
+        sceGuDrawArray(4, (void *)0x80019F, 4, 0, &vertex[i]);
     }
     if (!k)
         sceGuEnable(9);
@@ -640,7 +640,7 @@ inline void Normalize(Vec2WA &o, const Vec2WA &v)
     Normalize(t, v);                                                                                                   \
     v = t;
 
-int GfxCmd_RunTiledImage(Layer *s)
+int GfxCmd_RunTiledImage(Layer *layer)
 {
     Vec2 d;
     Vec2WA v;
@@ -659,7 +659,7 @@ int GfxCmd_RunTiledImage(Layer *s)
     float y;
     int j;
     int n;
-    TexRef *spr = (TexRef *)Gfx_UseTexture(s->id);
+    TexRef *spr = (TexRef *)Gfx_UseTexture(layer->id);
     if (!spr)
         return 0;
     Map *map = ((Res *)spr->texture)->tex->map;
@@ -678,24 +678,24 @@ int GfxCmd_RunTiledImage(Layer *s)
         bytes = sz * sz * 4;
         break;
     }
-    Gfx_BindTexture(spr, s->pal, s->id);
-    d.x = s->b.x - s->a.x;
-    d.y = s->b.y - s->a.y;
+    Gfx_BindTexture(spr, layer->pal, layer->id);
+    d.x = layer->b.x - layer->a.x;
+    d.y = layer->b.y - layer->a.y;
     sx = Vfpu_Sqrtf(d.x * d.x + d.y * d.y) / (float)spr->width;
-    d.x = s->c.x - s->a.x;
-    d.y = s->c.y - s->a.y;
+    d.x = layer->c.x - layer->a.x;
+    d.y = layer->c.y - layer->a.y;
     sy = Vfpu_Sqrtf(d.x * d.x + d.y * d.y) / (float)spr->height;
     fx = 1.0f - (float)(map->size * map->w - spr->width) / (float)map->size;
     fy = 1.0f - (float)(map->size * map->h - spr->height) / (float)map->size;
     mw = map->w;
     mh = map->h;
-    v.x = s->b.x - s->a.x;
-    v.y = s->b.y - s->a.y;
+    v.x = layer->b.x - layer->a.x;
+    v.y = layer->b.y - layer->a.y;
     NRM(t)
     ax = v.x * sx * map->size * mw;
     ay = v.y * sx * map->size * mw;
-    v.x = s->c.x - s->a.x;
-    v.y = s->c.y - s->a.y;
+    v.x = layer->c.x - layer->a.x;
+    v.y = layer->c.y - layer->a.y;
     NRM(t2)
     uy = ay / map->w;
     vx = v.x * sy * map->size * mh / map->h;
@@ -704,15 +704,15 @@ int GfxCmd_RunTiledImage(Layer *s)
     n = 0;
     sceGuTexFlush();
     sceGuTexMode(((Res *)spr->texture)->tex->fmt, 0, 0, ((Res *)spr->texture)->tex->order);
-    sceGuColor(s->color);
-    int flags = s->flags;
+    sceGuColor(layer->color);
+    int flags = layer->flags;
     if ((flags & 3) == 3) {
-        y = s->a.y - (uy - fx * uy) - (dy - dy * fy) + s->oy;
+        y = layer->a.y - (uy - fx * uy) - (dy - dy * fy) + layer->oy;
         int last = -1;
         for (j = 0; j < map->h; j++) {
             int base = map->w * (map->h - j - 1);
             float py = y;
-            float px = s->a.x + vx * j - (ux - fx * ux) - (vx - fy * vx) + s->ox;
+            float px = layer->a.x + vx * j - (ux - fx * ux) - (vx - fy * vx) + layer->ox;
             for (int i = 0; i < map->w; i++) {
                 int tile = map->tiles[base + (map->w - i) - 1];
                 float nx = px + ux;
@@ -747,10 +747,10 @@ int GfxCmd_RunTiledImage(Layer *s)
         }
     } else if (flags & 1) {
         int last = -1;
-        y = s->a.y - (uy - fx * uy) + s->oy;
+        y = layer->a.y - (uy - fx * uy) + layer->oy;
         float xo = 0.0f;
         float ex = ux - fx * ux;
-        float xz = s->a.x + s->ox;
+        float xz = layer->a.x + layer->ox;
         int base = 0;
         for (j = 0; j < map->h; j++) {
             float py = y;
@@ -790,12 +790,12 @@ int GfxCmd_RunTiledImage(Layer *s)
             base += map->w;
         }
     } else if (flags & 2) {
-        y = s->a.y - (dy - dy * fy) + s->oy;
+        y = layer->a.y - (dy - dy * fy) + layer->oy;
         int last = -1;
         for (j = 0; j < map->h; j++) {
             int base = map->w * (map->h - j - 1);
             float py = y;
-            float px = s->a.x + vx * j - (vx - fy * vx) + s->ox;
+            float px = layer->a.x + vx * j - (vx - fy * vx) + layer->ox;
             for (int i = 0; i < map->w; i++) {
                 int tile = map->tiles[base + i];
                 float nx = px + ux;
@@ -829,8 +829,8 @@ int GfxCmd_RunTiledImage(Layer *s)
             y += dy;
         }
     } else {
-        y = s->a.y + s->oy;
-        float xz = s->a.x + s->ox;
+        y = layer->a.y + layer->oy;
+        float xz = layer->a.x + layer->ox;
         int base = 0;
         int last = -1;
         float xo = 0.0f;

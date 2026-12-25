@@ -10,11 +10,11 @@ void SpeedAnim_Init(SpeedKeyAnim *speedKeyAnim, int k)
 {
     KeyAnim_Clear((KeyAnim *)speedKeyAnim);
     if (k) {
-        struct FloatKey *p = (FloatKey *)KeyAnim_GetKey(k, 0xC, 0);
+        struct FloatKey *key = (FloatKey *)KeyAnim_GetKey(k, 0xC, 0);
         float f = Random_FloatHalf();
         float v = 1.0f - f * SpeedKeys_GetRandom((char *)k);
         speedKeyAnim->speed = v;
-        speedKeyAnim->baseSpeed = p->value * v;
+        speedKeyAnim->baseSpeed = key->value * v;
         KeyAnim_CheckKeys((KeyAnim *)speedKeyAnim, k, 0xC);
     }
 }

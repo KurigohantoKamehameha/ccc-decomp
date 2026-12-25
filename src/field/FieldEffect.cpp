@@ -33,13 +33,13 @@ extern int EffectBone_Place(int, int);
 int Camera_TestSphere(void *, Vec3 *, float);
 }
 
-int FieldEffect_PlaceOnBone(Effect *o, int arg1)
+int FieldEffect_PlaceOnBone(Effect *effect, int arg1)
 {
     Mat4 m;
     Vfpu_Mat4Identity(&m);
-    if (o) {
+    if (effect) {
         Mat4 r;
-        Model_GetWorldMatrixById((Model *)(((char *)o->target) + 0x3F0), o->bone, &m);
+        Model_GetWorldMatrixById((Model *)(((char *)effect->target) + 0x3F0), effect->bone, &m);
         Mat4_Set((Mat4A *)r.m, m.m[0], m.m[1], m.m[2], m.m[3], m.m[4], m.m[5], m.m[6], m.m[7], m.m[8], m.m[9], m.m[10],
             m.m[11], m.m[12], m.m[13], m.m[14], m.m[15]);
         Mat4_NormalizeAxes(&r);
@@ -48,7 +48,7 @@ int FieldEffect_PlaceOnBone(Effect *o, int arg1)
             m = *q;
         }
     }
-    Effect_SetMatrix(o, &m);
+    Effect_SetMatrix(effect, &m);
     return 1;
 }
 
@@ -76,12 +76,12 @@ inline Vec3WA SetPos(void *a)
     return r;
 }
 
-inline Vec3WA GPos(GameCamera *g)
+inline Vec3WA GPos(GameCamera *camera)
 {
     Vec3WA r;
-    r.x = g->target.x;
-    r.y = g->target.y;
-    r.z = g->target.z;
+    r.x = camera->target.x;
+    r.y = camera->target.y;
+    r.z = camera->target.z;
     return r;
 }
 
@@ -119,10 +119,10 @@ int FieldEffect_UpdateDistanceFade(void *o, int kind, float dist)
     if (a)
         Actor_GetPos((Actor *)a, &d);
     else {
-        GameCamera *g = g_Camera;
-        u.x = g->target.x;
-        u.y = g->target.y;
-        u.z = g->target.z;
+        GameCamera *camera = g_Camera;
+        u.x = camera->target.x;
+        u.y = camera->target.y;
+        u.z = camera->target.z;
         d = u;
     }
     d.x -= x;
@@ -302,37 +302,38 @@ int FieldEffect_MoveParticles(void *mdl, int arg1)
     EffectContext_BeginUpdate((Effect *)((Mdl *)mdl));
     int changed = 0;
     for (int i = 0; i < 32; i++) {
-        EffectTrack *g = (EffectTrack *)EffectTrackPool_Get(((Mdl *)mdl)->ids[i]);
-        if (!g)
+        EffectTrack *track = (EffectTrack *)EffectTrackPool_Get(((Mdl *)mdl)->ids[i]);
+        if (!track)
             continue;
-        for (int j = 0; j < g->emitterCount; j++) {
-            Emitter *o = (Emitter *)EmitterPool_Get(g->emitterIds[j]);
-            if (!o)
+        for (int j = 0; j < track->emitterCount; j++) {
+            Emitter *emitter = (Emitter *)EmitterPool_Get(track->emitterIds[j]);
+            if (!emitter)
                 continue;
-            for (Particle *q = ParticleList_First(&o->particles); q; q = ParticleList_Next(&o->particles)) {
+            for (Particle *particle = ParticleList_First(&emitter->particles); particle;
+                particle = ParticleList_Next(&emitter->particles)) {
                 Mat44A b;
-                if (q->state & 2)
+                if (particle->state & 2)
                     continue;
-                if (q->flags & 0x10) {
-                    q->flags |= 0x40;
-                    q->attachMatrix = a;
+                if (particle->flags & 0x10) {
+                    particle->flags |= 0x40;
+                    particle->attachMatrix = a;
                 }
-                Vfpu_Mat4Copy(&b, &q->attachMatrix);
-                Mat44A *n = (Mat44A *)ParticlePool_GetMatrix(q->node);
-                if (n && (q->flags & 0x40)) {
+                Vfpu_Mat4Copy(&b, &particle->attachMatrix);
+                Mat44A *n = (Mat44A *)ParticlePool_GetMatrix(particle->node);
+                if (n && (particle->flags & 0x40)) {
                     n->m[3][0] = n->m[3][0] - ((Mdl *)mdl)->x + b.m[3][0];
                     n->m[3][1] = n->m[3][1] - ((Mdl *)mdl)->y + b.m[3][1];
                     n->m[3][2] = n->m[3][2] - ((Mdl *)mdl)->z + b.m[3][2];
-                    if (q->model) {
-                        EffectModel_SetScale((EffectModel *)q->model, n->m[3][0], n->m[3][1], n->m[3][2]);
-                        EffectModel_SetRotation((EffectModel *)q->model, n);
-                        EffectModel_UpdateMatrix((EffectModel *)q->model);
+                    if (particle->model) {
+                        EffectModel_SetScale((EffectModel *)particle->model, n->m[3][0], n->m[3][1], n->m[3][2]);
+                        EffectModel_SetRotation((EffectModel *)particle->model, n);
+                        EffectModel_UpdateMatrix((EffectModel *)particle->model);
                     }
                     changed = 1;
                 }
             }
             if (changed)
-                Emitter_BuildQuads(o);
+                Emitter_BuildQuads(emitter);
         }
     }
     ((Mdl *)mdl)->x = a.m[3][0];
@@ -453,7 +454,7 @@ typedef struct FadeRange {
     float radius;
 } FadeRange;
 
-int FieldEffect_UpdateFadeRange(Effect *o, void *arg)
+int FieldEffect_UpdateFadeRange(Effect *effect, void *arg)
 {
     FadeRange *range = (FadeRange *)arg;
     Vec4A col;
@@ -473,9 +474,9 @@ int FieldEffect_UpdateFadeRange(Effect *o, void *arg)
         tmp.z = g_Camera->target.z;
         pos = tmp;
     }
-    pos.x -= o->position.x;
-    pos.y -= o->position.y;
-    pos.z -= o->position.z;
+    pos.x -= effect->position.x;
+    pos.y -= effect->position.y;
+    pos.z -= effect->position.z;
     alpha = (range->distance - Vfpu_Sqrtf(pos.x * pos.x + pos.y * pos.y + pos.z * pos.z)) / 5.0f;
     if (alpha > 1.0f)
         alpha = 1.0f;
@@ -485,12 +486,12 @@ int FieldEffect_UpdateFadeRange(Effect *o, void *arg)
     col.y = 1.0f;
     col.z = 1.0f;
     col.w = alpha;
-    (*(Vec4A *)&o->color) = col;
-    if (alpha == 0.0f || !Camera_TestSphere(&g_Camera->camera.dirty, &o->position, range->radius)) {
-        o->drawCallback = (void *)FieldEffect_IsVisible;
+    (*(Vec4A *)&effect->color) = col;
+    if (alpha == 0.0f || !Camera_TestSphere(&g_Camera->camera.dirty, &effect->position, range->radius)) {
+        effect->drawCallback = (void *)FieldEffect_IsVisible;
         ret = 0;
     } else {
-        o->drawCallback = 0;
+        effect->drawCallback = 0;
     }
     return ret;
 }
@@ -516,17 +517,17 @@ static inline void SetWhite(Vec4 *out, const Src *s)
     *out = c;
 }
 
-int FieldEffect_FollowObj(Effect *d, void *sArg)
+int FieldEffect_FollowObj(Effect *effect, void *sArg)
 {
     Src *s = (Src *)sArg;
-    d->position = s->pos1;
-    d->rotation = s->pos2;
-    SetWhite(&d->color, s);
+    effect->position = s->pos1;
+    effect->rotation = s->pos2;
+    SetWhite(&effect->color, s);
     if (s->flags & 0x10000) {
-        d->drawCallback = FieldEffect_IsVisible;
+        effect->drawCallback = FieldEffect_IsVisible;
         return 0;
     }
-    d->drawCallback = 0;
+    effect->drawCallback = 0;
     return 1;
 }
 
@@ -545,13 +546,13 @@ int FieldEffect_UpdateTimeScale(Effect *p0, void *p1Arg)
 
 void FieldEffect_SpawnWithAlpha(int n)
 {
-    struct Effect *o = (Effect *)EffectSystem_CreateWithCallback(0x22C3001, 1, (unsigned char *)FieldEffect_Add);
-    if (o) {
+    struct Effect *effect = (Effect *)EffectSystem_CreateWithCallback(0x22C3001, 1, (unsigned char *)FieldEffect_Add);
+    if (effect) {
         Vec4 c;
         c.x = 1.0f;
         c.y = 1.0f;
         c.z = 1.0f;
         c.w = (float)n * 0.25f;
-        o->color = c;
+        effect->color = c;
     }
 }

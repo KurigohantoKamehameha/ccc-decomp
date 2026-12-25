@@ -37,43 +37,43 @@ inline void *New(unsigned size)
 
 inline Motion *NewPool(int c)
 {
-    Motion *r = 0;
+    Motion *motion = 0;
     int n;
     int p = (int)New((n = c) * sizeof(Motion) + g_ArrayHeaderSize);
     if (p) {
         int zd = g_ArrayHeaderSize;
-        r = (Motion *)func_0898854C((char *)(p + zd), n, sizeof(Motion), (void *(*)(void *))Motion_Ctor, 0);
+        motion = (Motion *)func_0898854C((char *)(p + zd), n, sizeof(Motion), (void *(*)(void *))Motion_Ctor, 0);
     }
-    return r;
+    return motion;
 }
 
 MotionPak *MotionPak_Load(const char *name, unsigned char pooled)
 {
-    Res *r;
+    Res *res;
     if (pooled) {
-        r = new (1) Res;
-        r->file = PackFile_Load(name, 0, 0, -1, 0, 0, pooled);
+        res = new (1) Res;
+        res->file = PackFile_Load(name, 0, 0, -1, 0, 0, pooled);
     } else {
-        r = new Res;
-        r->file = PackFile_Load(name, 0, 0, -1, 0, 0, 0);
+        res = new Res;
+        res->file = PackFile_Load(name, 0, 0, -1, 0, 0, 0);
     }
-    r->n = PackFile_GetCount((ObjFilePack *)r->file);
+    res->n = PackFile_GetCount((ObjFilePack *)res->file);
     if (pooled)
-        r->e = NewPool(r->n);
+        res->e = NewPool(res->n);
     else
-        r->e = (Motion *)func_089884F8(
-            r->n, sizeof(Motion), (void *(*)(void *))Motion_Ctor, 0, (void *(*)(unsigned int))MotionPak_ArrayNew, 0, 0);
-    for (int i = 0; i < r->n; i++) {
-        void *p = PackFile_GetData((ObjFilePack *)r->file, i);
+        res->e = (Motion *)func_089884F8(res->n, sizeof(Motion), (void *(*)(void *))Motion_Ctor, 0,
+            (void *(*)(unsigned int))MotionPak_ArrayNew, 0, 0);
+    for (int i = 0; i < res->n; i++) {
+        void *p = PackFile_GetData((ObjFilePack *)res->file, i);
         if (p) {
-            r->e[i].data = p;
-            Motion_Relocate(&r->e[i]);
-            Motion *e = &r->e[i];
-            e->id = atoi(PackFile_GetName((ObjFilePack *)r->file, i));
+            res->e[i].data = p;
+            Motion_Relocate(&res->e[i]);
+            Motion *motion = &res->e[i];
+            motion->id = atoi(PackFile_GetName((ObjFilePack *)res->file, i));
         }
     }
-    r->refCount = 1;
-    return (MotionPak *)r;
+    res->refCount = 1;
+    return (MotionPak *)res;
 }
 
 void MotionPak_Release(MotionPak *motionPak)
@@ -105,11 +105,11 @@ void MotionPak_Relocate(MotionPak *motionPak)
     for (i = 0; i < motionPak->count; i++) {
         int k = (int)PackFile_GetData((ObjFilePack *)motionPak->file, i);
         if (k) {
-            Motion *e;
+            Motion *motion;
             ((Motion *)motionPak->motions)[i].data = (void *)k;
             Motion_Relocate(&((Motion *)motionPak->motions)[i]);
-            e = &((Motion *)motionPak->motions)[i];
-            e->id = atoi(PackFile_GetName((ObjFilePack *)motionPak->file, i));
+            motion = &((Motion *)motionPak->motions)[i];
+            motion->id = atoi(PackFile_GetName((ObjFilePack *)motionPak->file, i));
         }
     }
 }

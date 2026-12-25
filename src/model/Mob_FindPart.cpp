@@ -6,14 +6,14 @@ typedef struct Part {
     char name[0x20];
 } Part;
 
-int Mob_FindPart(MobLayout *m, const char *name)
+int Mob_FindPart(MobLayout *layout, const char *name)
 {
-    Part *p = (Part *)m->partNames;
+    Part *part = (Part *)layout->partNames;
     int i;
-    if (p == 0)
+    if (part == 0)
         return -1;
-    for (i = 0; i < m->count; i++) {
-        if (strcmp(p[i].name, name) == 0)
+    for (i = 0; i < layout->count; i++) {
+        if (strcmp(part[i].name, name) == 0)
             return i;
     }
     return -1;

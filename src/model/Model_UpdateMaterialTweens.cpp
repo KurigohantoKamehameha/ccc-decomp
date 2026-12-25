@@ -82,12 +82,12 @@ inline Vec2WA &operator+=(Vec2WA &a, const Vec2WA &b)
     if (v > hi)                                                                                                        \
         v += lo - hi;
 
-void Model_UpdateMaterialTweens(Model *o)
+void Model_UpdateMaterialTweens(Model *model)
 {
-    if (!(o->flags & 0x400))
+    if (!(model->flags & 0x400))
         return;
-    for (int i = 0; i < ((ModelData *)o->data)->materialCount; i++) {
-        MaterialTween *anim = ((ModelMaterialCmds *)o->materials)[i].tween;
+    for (int i = 0; i < ((ModelData *)model->data)->materialCount; i++) {
+        MaterialTween *anim = ((ModelMaterialCmds *)model->materials)[i].tween;
         if (!anim)
             continue;
         Tween *tw = ((Tween *)&anim->uv);

@@ -28,31 +28,31 @@ struct Node {
     static void *operator new(unsigned int n, int a) { return Heap3_NewTagged(n, a); }
 };
 
-Node *Model_GetMaterialTween(Model *s, const char *name)
+Node *Model_GetMaterialTween(Model *model, const char *name)
 {
     Node *res = 0;
     int i;
-    if (!((ModelMaterialCmds *)s->materials))
+    if (!((ModelMaterialCmds *)model->materials))
         return 0;
-    for (i = 0; i < ((ModelData *)s->data)->materialCount; i++) {
+    for (i = 0; i < ((ModelData *)model->data)->materialCount; i++) {
         char buf[0x21];
-        ModelMaterial *e = &((ModelData *)s->data)->materials[i];
+        ModelMaterial *material = &((ModelData *)model->data)->materials[i];
         memset(buf, 0, 0x21);
-        memcpy(buf, e->name, 0x20);
+        memcpy(buf, material->name, 0x20);
         if (strcmp(buf, name) == 0) {
-            res = ((Node *)((ModelMaterialCmds *)s->materials)[i].tween);
+            res = ((Node *)((ModelMaterialCmds *)model->materials)[i].tween);
             break;
         }
     }
-    if (i == ((ModelData *)s->data)->materialCount)
+    if (i == ((ModelData *)model->data)->materialCount)
         return 0;
     if (!res) {
-        if (s->useTaggedHeap) {
-            ((ModelMaterialCmds *)s->materials)[i].tween = (MaterialTween *)(new (1) Node);
+        if (model->useTaggedHeap) {
+            ((ModelMaterialCmds *)model->materials)[i].tween = (MaterialTween *)(new (1) Node);
         } else {
-            ((ModelMaterialCmds *)s->materials)[i].tween = (MaterialTween *)(new Node);
+            ((ModelMaterialCmds *)model->materials)[i].tween = (MaterialTween *)(new Node);
         }
-        res = ((Node *)((ModelMaterialCmds *)s->materials)[i].tween);
+        res = ((Node *)((ModelMaterialCmds *)model->materials)[i].tween);
         res->f0 = 0;
         res->uvMode = 0;
         res->uv = Pos2W(0.0f, 0.0f);

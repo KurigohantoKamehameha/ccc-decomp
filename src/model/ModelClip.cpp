@@ -27,16 +27,16 @@ extern D D_08ADFAD0[5];
 
 int ModelClip_UpdatePlanes(void)
 {
-    Camera *o = ((Camera *)&g_Camera->camera);
-    Camera_UpdateFrustum(o);
+    Camera *camera = ((Camera *)&g_Camera->camera);
+    Camera_UpdateFrustum(camera);
     {
         int idx[5] = {0, 2, 3, 4, 5};
         int i;
         for (i = 0; i < 5; i++) {
-            D_08ADFAD0[i].v.x = o->frustumPlanes[idx[i]].x;
-            D_08ADFAD0[i].v.y = o->frustumPlanes[idx[i]].y;
-            D_08ADFAD0[i].v.z = o->frustumPlanes[idx[i]].z;
-            D_08ADFAD0[i].v.w = o->frustumPlanes[idx[i]].w;
+            D_08ADFAD0[i].v.x = camera->frustumPlanes[idx[i]].x;
+            D_08ADFAD0[i].v.y = camera->frustumPlanes[idx[i]].y;
+            D_08ADFAD0[i].v.z = camera->frustumPlanes[idx[i]].z;
+            D_08ADFAD0[i].v.w = camera->frustumPlanes[idx[i]].w;
             D_08ADFAD0[i].f10 = 0.0f;
         }
     }
@@ -64,13 +64,13 @@ typedef struct Tri {
 } Tri;
 
 extern "C" {
-int ModelClip_DrawTriangles(void *ctx, void *a, int b, int c, Tri *t, unsigned int n)
+int ModelClip_DrawTriangles(void *ctx, void *a, int b, int c, Tri *triangle, unsigned int n)
 {
     void *vt = (void *)Model_GetVertexFormat((Model *)ctx, 0, c);
     unsigned int i;
-    for (i = 0; i < n; i += 3, t++) {
-        if (ModelClip_ClipTriangle((int)ctx, (Plane *)a, b, (TexColorVertex *)t) != 0)
-            sceGuDrawArray(4, vt, 3, 0, t);
+    for (i = 0; i < n; i += 3, triangle++) {
+        if (ModelClip_ClipTriangle((int)ctx, (Plane *)a, b, (TexColorVertex *)triangle) != 0)
+            sceGuDrawArray(4, vt, 3, 0, triangle);
     }
     return 0;
 }
@@ -141,7 +141,7 @@ int ModelClip_ClipTriangle(int fmt, Plane *plane, int n, TexColorVertex *src)
             dst = D_08ADF4D0[buf];
         int mask = 0;
         unsigned int k;
-        TexColorVertex *v = src;
+        TexColorVertex *vertex = src;
         for (k = 0; k < num; k++) {
             dist[k].f =
                 (src[k].x * 0.1f * plane->x + src[k].y * 0.1f * plane->y + src[k].z * 0.1f * plane->z + plane->w) *

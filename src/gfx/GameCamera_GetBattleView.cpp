@@ -17,27 +17,27 @@ void GameCamera_GetBattleView(GameCamera *camera, Vec3WA *at, Vec3WA *eye, int m
 {
     at->x = at->y = at->z = 0;
     eye->x = eye->y = eye->z = 0;
-    Battle *b = Battle_Get();
+    Battle *battle = Battle_Get();
     Vec3WA dir;
-    if (b) {
-        Battle_GetAxis(b, (Pos3W *)&dir, (Pos3W *)eye);
+    if (battle) {
+        Battle_GetAxis(battle, (Pos3W *)&dir, (Pos3W *)eye);
         float len = Length(dir);
         float dist = 0, angle = 0, lo = 0, hi = 0, da = 0, db = 0, dc = 0, y = 0, tilt = 0;
         float roll;
-        BattleCameraData *st = b->camera;
-        BattleCameraData *a = st;
+        BattleCameraData *st = battle->camera;
+        BattleCameraData *data = st;
         BattleCameraView *b1 = &st->evenView, *b2 = &st->finishView;
         roll = 0;
         switch (mode) {
         case 0:
-            lo = a->minDist;
-            hi = a->maxDist;
-            da = a->angles[0];
-            db = a->angles[1];
-            dc = a->angles[2];
-            y = a->y;
-            tilt = a->tilt;
-            roll = a->roll;
+            lo = data->minDist;
+            hi = data->maxDist;
+            da = data->angles[0];
+            db = data->angles[1];
+            dc = data->angles[2];
+            y = data->y;
+            tilt = data->tilt;
+            roll = data->roll;
             camera->aroundAngle = 90.0f;
             break;
         case 1:
@@ -63,7 +63,7 @@ void GameCamera_GetBattleView(GameCamera *camera, Vec3WA *at, Vec3WA *eye, int m
             camera->aroundAngle = 90.0f;
             break;
         }
-        switch (Battle_GetDistanceBand(b, len)) {
+        switch (Battle_GetDistanceBand(battle, len)) {
         case 0:
             dist = lo;
             angle = da;

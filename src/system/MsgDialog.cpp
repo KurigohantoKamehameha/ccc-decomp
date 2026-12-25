@@ -88,25 +88,25 @@ typedef struct Param {
     char right[0x40];
 } Param;
 
-void MsgDialog_SetupParams(MsgDialog *unused, Param *p, Info info)
+void MsgDialog_SetupParams(MsgDialog *unused, Param *param, Info info)
 {
     int size = sizeof(Param);
-    memset(p, 0, sizeof(Param));
-    SaveData_SetSystemParams((int)g_SystemDialog, p);
-    p->size = size;
+    memset(param, 0, sizeof(Param));
+    SaveData_SetSystemParams((int)g_SystemDialog, param);
+    param->size = size;
     if (info.hasMessage == 0) {
-        p->mode = 0;
-        p->err = info.error;
+        param->mode = 0;
+        param->err = info.error;
     } else {
-        p->mode = 1;
-        strcpy(p->msg, info.message);
-        if (p->left[0])
-            strcpy(p->left, info.left);
-        if (p->right[0])
-            strcpy(p->right, info.right);
+        param->mode = 1;
+        strcpy(param->msg, info.message);
+        if (param->left[0])
+            strcpy(param->left, info.left);
+        if (param->right[0])
+            strcpy(param->right, info.right);
     }
     int isNormal = info.isNormal;
-    Param *q = p;
+    Param *q = param;
     int flags = q->flags;
     unsigned char hasSound = info.hasSound;
     int buttonType = info.buttonType;

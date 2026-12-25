@@ -56,46 +56,46 @@ struct Field {
 
 extern Pad g_Pad;
 
-void FieldScene_Update(Field *s)
+void FieldScene_Update(Field *field)
 {
-    switch (s->state) {
+    switch (field->state) {
     case 0:
         break;
     case 1: {
         int n = 3;
-        if (Field_RequestResidentPak(s->areaId))
+        if (Field_RequestResidentPak(field->areaId))
             n = 2;
-        s->state = n;
+        field->state = n;
         break;
     }
     case 2:
         if (Field_IsResidentPakReady()) {
             Field_LoadResident();
-            s->state = 3;
+            field->state = 3;
         }
         break;
     case 3: {
         int n = 5;
-        if (Field_RequestLevelPak(s->areaId))
+        if (Field_RequestLevelPak(field->areaId))
             n = 4;
-        s->state = n;
+        field->state = n;
         break;
     }
     case 4:
         if (Field_IsLevelPakReady()) {
             Field_LoadLevelData();
-            s->state = 5;
+            field->state = 5;
         }
         break;
     case 5:
-        BgField_RequestMapPak(s->areaId);
-        Field_RequestSubMapPak(s->areaId, -1, -1);
-        s->state = 6;
+        BgField_RequestMapPak(field->areaId);
+        Field_RequestSubMapPak(field->areaId, -1, -1);
+        field->state = 6;
         break;
     case 6:
         if (Field_IsMapPakReady() && Field_IsSubMapPakReady()) {
-            FieldScene_Load((Scene *)s, s->areaId);
-            s->state = 7;
+            FieldScene_Load((Scene *)field, field->areaId);
+            field->state = 7;
         }
         break;
     case 7:
@@ -105,11 +105,11 @@ void FieldScene_Update(Field *s)
             if (ScreenFx_IsFadeDone() && ScreenFx_IsFieldFadeDone() && g_GameState.pauseMode == 0 && !Event_Get()) {
                 Field_UpdateObjectiveTimer();
                 if (!(g_GameState.flags & GAME_BATTLE_PENDING) && g_Pad.A()) {
-                    if (!(s->flags & 1))
+                    if (!(field->flags & 1))
                         return;
                     if (!(g_GameState.flags & 0x4000)) {
-                        Actor *a = Actor_FindByKind(0);
-                        if (a && !(a->stateFlags & 2)) {
+                        Actor *actor = Actor_FindByKind(0);
+                        if (actor && !(actor->stateFlags & 2)) {
                             if (Flag_Get(0x1E)) {
                                 Field_HideObjective();
                                 SaveMenu_Open(4, -1, -1);
@@ -121,14 +121,14 @@ void FieldScene_Update(Field *s)
                         }
                     }
                 } else if (!(g_GameState.flags & GAME_BATTLE_PENDING) && g_Pad.B()) {
-                    if (!(s->flags & 1))
+                    if (!(field->flags & 1))
                         return;
                     if (g_GameState.flags & GAME_DUNGEON) {
                         if (!Flag_Get(FLAG_DUNGEON_MENU_LOCKED)) {
                             Field_HideObjective();
                             if (!(g_GameState.flags & 0x8000)) {
-                                Actor *a = Actor_FindByKind(0);
-                                if (a && !(a->stateFlags & 2) && DungeonMenu_Show())
+                                Actor *actor = Actor_FindByKind(0);
+                                if (actor && !(actor->stateFlags & 2) && DungeonMenu_Show())
                                     GameState_Set(1);
                             }
                         }
@@ -138,7 +138,7 @@ void FieldScene_Update(Field *s)
                             GameState_Set(1);
                     }
                 } else if (!(g_GameState.flags & GAME_BATTLE_PENDING) && g_Pad.C()) {
-                    if (!(s->flags & 1))
+                    if (!(field->flags & 1))
                         return;
                     Field_ShowObjective();
                 }
@@ -146,7 +146,7 @@ void FieldScene_Update(Field *s)
         } else {
             if (g_GameState.pauseMode)
                 return;
-            if (g_Pad.B() & !s->Is80()) {
+            if (g_Pad.B() & !field->Is80()) {
                 unsigned int f = g_GameState.flags;
                 if (!(f & 0x100000) && !(f & 0x40200))
                     Backlog_OpenCurrent();
@@ -159,21 +159,21 @@ void FieldScene_Update(Field *s)
                 g_GameState.pauseMode = 0;
                 g_GameState.flags = f & ~4;
                 v = 0;
-                if (s->enemyKind == 2 || s->enemyKind == 3)
+                if (field->enemyKind == 2 || field->enemyKind == 3)
                     v = 0x20000000;
                 FieldObj_DeleteByFlags(v);
                 DungeonHud_ClearLog();
                 DungeonNext_Hide((DungeonNext *)DungeonNext_Get());
-                Battle_New((BattleParam *)s->battleParam);
-                FieldScene_SetEnabled((FieldScene *)s, 0, 1);
+                Battle_New((BattleParam *)field->battleParam);
+                FieldScene_SetEnabled((FieldScene *)field, 0, 1);
                 return;
             }
-            if (!(s->flags & 0x80) && !(f & 0x20000000)) {
-                FieldScene_UpdatePadToggle(s);
+            if (!(field->flags & 0x80) && !(f & 0x20000000)) {
+                FieldScene_UpdatePadToggle(field);
                 if (!Event_Get()) {
                     if (g_GameState.pauseMode == 0)
-                        Script_Update((Script *)s->script, 0);
-                    RenderTask_UpdateAll((MobLayout *)s->script);
+                        Script_Update((Script *)field->script, 0);
+                    RenderTask_UpdateAll((MobLayout *)field->script);
                 }
             }
         }
@@ -183,19 +183,19 @@ void FieldScene_Update(Field *s)
         break;
     case 8:
         if (!Event_Get()) {
-            FieldScene_Unload((FieldScene *)s);
+            FieldScene_Unload((FieldScene *)field);
             Field_ReleaseSubMapPak();
             BgField_ReleaseMapPak();
-            s->state = 9;
+            field->state = 9;
         }
         break;
     case 9:
         Field_ReleaseLevelIfChanged();
-        s->state = 10;
+        field->state = 10;
         break;
     case 10:
         Field_ReleaseResidentIfChanged();
-        s->state = 1;
+        field->state = 1;
         break;
     case 11:
     case 12:
@@ -203,8 +203,8 @@ void FieldScene_Update(Field *s)
     case 13:
         BgField_UpdateCurrent();
         if (ScreenFx_IsFieldFadeDone()) {
-            s->state = 8;
-            s->fadeOutFrames = 0;
+            field->state = 8;
+            field->fadeOutFrames = 0;
         }
         break;
     }

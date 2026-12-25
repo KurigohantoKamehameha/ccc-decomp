@@ -457,10 +457,10 @@ struct Ge {
 template <class T> inline void Callback(void (*fn)(T *), void *arg)
 {
     RenderQueue_Select(1);
-    Cmd *c = ((Ge *)g_RenderQueue)->cur;
-    c->op = 0x1B;
-    c->fn = (void *)fn;
-    c->arg = arg;
+    Cmd *cmd = ((Ge *)g_RenderQueue)->cur;
+    cmd->op = 0x1B;
+    cmd->fn = (void *)fn;
+    cmd->arg = arg;
     ((Ge *)g_RenderQueue)->cur++;
     ((Ge *)g_RenderQueue)->cur->op = 0;
 }

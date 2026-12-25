@@ -26,40 +26,40 @@ struct Out {
 void *EffectTexture_New(int a, signed char b, Texture *t0)
 {
     struct Out *o = (Out *)EffectHeap_New(0x30);
-    struct Texture *t;
+    struct Texture *texture;
     char *p;
     struct TexImage *img;
     Palette *cl;
     unsigned int i;
-    t = t0;
+    texture = t0;
     o->id = b;
     p = (char *)(t0 + 1);
     img = (struct TexImage *)p;
-    p += t->imageCount * sizeof(struct TexImage);
-    for (i = 0; i < t->imageCount; i++) {
+    p += texture->imageCount * sizeof(struct TexImage);
+    for (i = 0; i < texture->imageCount; i++) {
         img[i].data = p;
         p += img[i].size;
     }
     cl = (Palette *)p;
-    p = (char *)(cl + t->paletteCount);
-    for (i = 0; i < t->paletteCount; i++) {
+    p = (char *)(cl + texture->paletteCount);
+    for (i = 0; i < texture->paletteCount; i++) {
         cl[i].colors = p;
         p += cl[i].size;
     }
     if (img->flags & 1) {
-        struct Mip *m = (struct Mip *)p;
+        struct Mip *mip = (struct Mip *)p;
         p += 0x14;
-        m->data = p;
-        img->palette = m;
+        mip->data = p;
+        img->palette = mip;
     }
-    t->image = img;
-    t->palette = cl;
+    texture->image = img;
+    texture->palette = cl;
     o->width = img->width;
-    o->height = ((struct TexImage *)t->image)->height;
+    o->height = ((struct TexImage *)texture->image)->height;
     o->halfWidth = o->width >> 1;
     o->halfHeight = o->height >> 1;
     o->f8 = 8;
-    o->data = t;
+    o->data = texture;
     return o;
 }
 
@@ -79,21 +79,21 @@ struct Clut {
 
 void EffectTexture_Bind(EffectTexture *effectTexture, signed char arg1)
 {
-    struct Texture *t = (Texture *)effectTexture->data;
-    if (t && ((struct TexImage *)t->image)) {
-        if (((struct TexImage *)t->image)->format >= 4) {
+    struct Texture *texture = (Texture *)effectTexture->data;
+    if (texture && ((struct TexImage *)texture->image)) {
+        if (((struct TexImage *)texture->image)->format >= 4) {
             int n;
-            sceGuClutMode(((struct Clut *)t->palette)->mode, 0, 0xFF, 0);
-            n = ((struct Clut *)t->palette)->count / 16;
-            if (((struct Clut *)t->palette)->mode == 3)
+            sceGuClutMode(((struct Clut *)texture->palette)->mode, 0, 0xFF, 0);
+            n = ((struct Clut *)texture->palette)->count / 16;
+            if (((struct Clut *)texture->palette)->mode == 3)
                 n *= 2;
             if (n > 0x20)
                 n = 0x20;
-            sceGuClutLoad(n, ((struct Clut *)t->palette)->data);
+            sceGuClutLoad(n, ((struct Clut *)texture->palette)->data);
         }
-        sceGuTexMode(((struct TexImage *)t->image)->format, 0, 0, ((struct TexImage *)t->image)->swizzled);
-        sceGuTexImage(0, ((struct TexImage *)t->image)->width, ((struct TexImage *)t->image)->height,
-            ((struct TexImage *)t->image)->bufferWidth, ((struct TexImage *)t->image)->data);
+        sceGuTexMode(((struct TexImage *)texture->image)->format, 0, 0, ((struct TexImage *)texture->image)->swizzled);
+        sceGuTexImage(0, ((struct TexImage *)texture->image)->width, ((struct TexImage *)texture->image)->height,
+            ((struct TexImage *)texture->image)->bufferWidth, ((struct TexImage *)texture->image)->data);
     }
 }
 

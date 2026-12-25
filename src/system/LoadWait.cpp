@@ -15,13 +15,13 @@ extern int Pak_PendingCount();
 bool LoadWait_Create(int *arg0)
 {
     if (!g_LoadWait) {
-        struct LoadWait *r = 0;
+        struct LoadWait *loadWait = 0;
         struct LoadWait *p = (struct LoadWait *)Mem_New(0x48);
         if (p) {
             LoadWait_Ctor(p);
-            r = p;
+            loadWait = p;
         }
-        g_LoadWait = r;
+        g_LoadWait = loadWait;
     }
     return g_LoadWait != 0;
 }

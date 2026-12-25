@@ -113,8 +113,8 @@ int *ScriptOp_Model(Script *script)
     case 12:
         script->pc = Script_ReadOpOperands2(script, script->pc, &a, &b);
         {
-            Model *o = (Model *)*a;
-            o->loop = *b != 0;
+            Model *model = (Model *)*a;
+            model->loop = *b != 0;
         }
         break;
     case 13:
@@ -123,17 +123,17 @@ int *ScriptOp_Model(Script *script)
         SkipStringReread(script);
         break;
     case 14: {
-        Model *o;
+        Model *model;
         int v;
         script->pc = Script_ReadOpOperands2(script, script->pc, &a, &b);
-        o = (Model *)*a;
+        model = (Model *)*a;
         v = *b;
         {
             float fv = (float)v;
-            if (fv < Motion_GetLength((Motion *)o->motion))
-                o->frame = fv;
+            if (fv < Motion_GetLength((Motion *)model->motion))
+                model->frame = fv;
             else
-                o->frame = Motion_GetLength((Motion *)o->motion);
+                model->frame = Motion_GetLength((Motion *)model->motion);
         }
         break;
     }

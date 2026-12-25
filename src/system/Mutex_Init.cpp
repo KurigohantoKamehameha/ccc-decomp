@@ -12,12 +12,12 @@ int sceKernelCreateMutex(const char *name, int attr, int count, void *opt);
 
 int Mutex_Init(MovieFlags *movieFlags)
 {
-    Mutex *m = (Mutex *)movieFlags;
+    Mutex *mutex = (Mutex *)movieFlags;
     int r = 0;
-    memset(m, 0, 8);
-    m->id = sceKernelCreateMutex(D_08A1D400, 0, 0, 0);
-    if (m->id < 0)
-        r = m->id;
+    memset(mutex, 0, 8);
+    mutex->id = sceKernelCreateMutex(D_08A1D400, 0, 0, 0);
+    if (mutex->id < 0)
+        r = mutex->id;
     return r;
 }
 }

@@ -103,72 +103,72 @@ struct SceneMgr {
     int loadPhase;
 };
 
-void GameFlow_Update(SceneMgr *s)
+void GameFlow_Update(SceneMgr *sceneMgr)
 {
-    if (s->loadScene) {
-        switch (s->loadPhase) {
+    if (sceneMgr->loadScene) {
+        switch (sceneMgr->loadPhase) {
         case 2:
-            s->loadScene->Update();
+            sceneMgr->loadScene->Update();
             break;
         case 0:
-            if (s->loadScene->Open()) {
-                s->loadPhase++;
+            if (sceneMgr->loadScene->Open()) {
+                sceneMgr->loadPhase++;
             }
             break;
         case 1:
-            if (s->loadScene->UpdateOpen()) {
-                s->loadPhase = 2;
+            if (sceneMgr->loadScene->UpdateOpen()) {
+                sceneMgr->loadPhase = 2;
             }
             break;
         case 3:
-            s->loadScene->Close();
-            s->loadPhase++;
+            sceneMgr->loadScene->Close();
+            sceneMgr->loadPhase++;
             break;
         case 4:
-            if (s->loadScene->UpdateClose()) {
-                if (s->loadScene) {
-                    delete s->loadScene;
-                    s->loadScene = 0;
+            if (sceneMgr->loadScene->UpdateClose()) {
+                if (sceneMgr->loadScene) {
+                    delete sceneMgr->loadScene;
+                    sceneMgr->loadScene = 0;
                 }
-                s->loadPhase = 0;
+                sceneMgr->loadPhase = 0;
             }
             break;
         }
-    } else if (s->scene) {
-        switch (s->phase) {
+    } else if (sceneMgr->scene) {
+        switch (sceneMgr->phase) {
         case 2:
-            s->scene->Update();
+            sceneMgr->scene->Update();
             break;
         case 0:
-            if (s->scene->Open()) {
-                s->phase++;
+            if (sceneMgr->scene->Open()) {
+                sceneMgr->phase++;
             }
             break;
         case 1:
-            if (s->scene->UpdateOpen()) {
-                if (s->onOpened) {
-                    s->onOpened();
+            if (sceneMgr->scene->UpdateOpen()) {
+                if (sceneMgr->onOpened) {
+                    sceneMgr->onOpened();
                 }
-                s->phase = 2;
+                sceneMgr->phase = 2;
             }
             break;
         case 3:
-            if (s->onClose) {
-                s->onClose();
+            if (sceneMgr->onClose) {
+                sceneMgr->onClose();
             }
-            s->scene->Close();
-            s->phase++;
+            sceneMgr->scene->Close();
+            sceneMgr->phase++;
             break;
         case 4:
-            if (s->scene->UpdateClose()) {
-                Scene *next = s->scene->NewNextState();
+            if (sceneMgr->scene->UpdateClose()) {
+                Scene *next = sceneMgr->scene->NewNextState();
                 if (next) {
-                    s->phase = 0;
-                    if (s->scene) {
-                        delete s->scene;
-                        s->scene = 0;
+                    sceneMgr->phase = 0;
+                    if (sceneMgr->scene) {
+                        delete sceneMgr->scene;
+                        sceneMgr->scene = 0;
                     }
-                    s->scene = next;
+                    sceneMgr->scene = next;
                 }
             }
             break;

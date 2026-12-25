@@ -60,31 +60,31 @@ void ScreenFilter_Draw(ScreenFilter *screenFilter)
     sceGuSetStatus(0x15, 0);
     sceGuDisable(9);
     for (int i = 0; i < 6; i++) {
-        TexColorVertex *v = (TexColorVertex *)sceGuGetMemory(0x60);
-        v[0].x = pts[i].x;
-        v[0].y = pts[i].y;
-        v[0].z = 0.0f;
-        v[1].x = pts[i].x + 160.0f;
-        v[1].y = pts[i].y;
-        v[1].z = 0.0f;
-        v[2].x = pts[i].x;
-        v[2].y = pts[i].y + 136.0f;
-        v[2].z = 0.0f;
-        v[3].x = pts[i].x + 160.0f;
-        v[3].y = pts[i].y + 136.0f;
-        v[3].z = 0.0f;
-        v[0].u = 0.0f;
-        v[0].v = 0.0f;
-        v[1].u = 0.0f;
-        v[1].v = 0.0f;
-        v[2].u = 0.0f;
-        v[2].v = 0.0f;
-        v[3].u = 0.0f;
-        v[3].v = 0.0f;
+        TexColorVertex *vertex = (TexColorVertex *)sceGuGetMemory(0x60);
+        vertex[0].x = pts[i].x;
+        vertex[0].y = pts[i].y;
+        vertex[0].z = 0.0f;
+        vertex[1].x = pts[i].x + 160.0f;
+        vertex[1].y = pts[i].y;
+        vertex[1].z = 0.0f;
+        vertex[2].x = pts[i].x;
+        vertex[2].y = pts[i].y + 136.0f;
+        vertex[2].z = 0.0f;
+        vertex[3].x = pts[i].x + 160.0f;
+        vertex[3].y = pts[i].y + 136.0f;
+        vertex[3].z = 0.0f;
+        vertex[0].u = 0.0f;
+        vertex[0].v = 0.0f;
+        vertex[1].u = 0.0f;
+        vertex[1].v = 0.0f;
+        vertex[2].u = 0.0f;
+        vertex[2].v = 0.0f;
+        vertex[3].u = 0.0f;
+        vertex[3].v = 0.0f;
         for (int j = 0; j < 4; j++) {
-            v[j].color = screenFilter->colors[(i / 3 + j / 2) * 4 + i % 3 + j % 2];
+            vertex[j].color = screenFilter->colors[(i / 3 + j / 2) * 4 + i % 3 + j % 2];
         }
-        sceGuDrawArray(4, (void *)0x80019F, 4, 0, v);
+        sceGuDrawArray(4, (void *)0x80019F, 4, 0, vertex);
     }
     sceGuEnable(9);
     sceGuSetAllStatus((void *)s1);

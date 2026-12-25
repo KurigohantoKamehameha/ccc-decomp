@@ -54,36 +54,36 @@ struct Save;
 void SaveData_FormatSfo(Ctx *, Param *);
 void *SaveData_LoadIconFile(Ctx *, int, int *);
 
-void SaveDialog_SetupSave(SaveDialog *saveDialog, Param *p)
+void SaveDialog_SetupSave(SaveDialog *saveDialog, Param *param)
 {
-    Ctx *c = (Ctx *)saveDialog;
-    p->mode = 5;
-    sceVfpuMemcpy((unsigned int *)c->info->data, (const unsigned int *)&g_Save, 0x67418);
-    SaveData_FormatSfo(c, p);
-    sceVfpuMemset((unsigned char *)&c->data, 0, sizeof(Data));
-    c->data.buf = SaveData_LoadIconFile(c, 2, &c->dataSize);
-    c->data.bufSize = c->dataSize;
-    c->data.size = c->dataSize;
-    c->data.unk2 = 0;
-    p->data = (FileData *)&c->data;
-    if (!c->info->clearCount)
-        c->icon0.buf = SaveData_LoadIconFile(c, 0, &c->icon0.size);
+    Ctx *context = (Ctx *)saveDialog;
+    param->mode = 5;
+    sceVfpuMemcpy((unsigned int *)context->info->data, (const unsigned int *)&g_Save, 0x67418);
+    SaveData_FormatSfo(context, param);
+    sceVfpuMemset((unsigned char *)&context->data, 0, sizeof(Data));
+    context->data.buf = SaveData_LoadIconFile(context, 2, &context->dataSize);
+    context->data.bufSize = context->dataSize;
+    context->data.size = context->dataSize;
+    context->data.unk2 = 0;
+    param->data = (FileData *)&context->data;
+    if (!context->info->clearCount)
+        context->icon0.buf = SaveData_LoadIconFile(context, 0, &context->icon0.size);
     else
-        c->icon0.buf = SaveData_LoadIconFile(c, 1, &c->icon0.size);
-    c->icon1.buf = 0;
-    c->pic1.buf = SaveData_LoadIconFile(c, 4, &c->pic1.size);
-    c->snd0.buf = 0;
-    p->icon0.buf = c->icon0.buf;
-    p->icon0.bufSize = c->icon0.size;
-    p->icon0.size = c->icon0.size;
-    p->icon1.buf = c->icon1.buf;
-    p->icon1.bufSize = 0;
-    p->icon1.size = 0;
-    p->pic1.buf = c->pic1.buf;
-    p->pic1.bufSize = c->pic1.size;
-    p->pic1.size = c->pic1.size;
-    p->snd0.buf = c->snd0.buf;
-    p->snd0.bufSize = 0;
-    p->snd0.size = 0;
+        context->icon0.buf = SaveData_LoadIconFile(context, 1, &context->icon0.size);
+    context->icon1.buf = 0;
+    context->pic1.buf = SaveData_LoadIconFile(context, 4, &context->pic1.size);
+    context->snd0.buf = 0;
+    param->icon0.buf = context->icon0.buf;
+    param->icon0.bufSize = context->icon0.size;
+    param->icon0.size = context->icon0.size;
+    param->icon1.buf = context->icon1.buf;
+    param->icon1.bufSize = 0;
+    param->icon1.size = 0;
+    param->pic1.buf = context->pic1.buf;
+    param->pic1.bufSize = context->pic1.size;
+    param->pic1.size = context->pic1.size;
+    param->snd0.buf = context->snd0.buf;
+    param->snd0.bufSize = 0;
+    param->snd0.size = 0;
 }
 }

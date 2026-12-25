@@ -171,7 +171,7 @@ struct BgFieldView {
 };
 
 extern "C" {
-void BgField_Load(BgFieldView *o, int id)
+void BgField_Load(BgFieldView *bgField, int id)
 {
     Dir dir;
     FieldDirectory_Ctor((FieldDirectory *)&dir);
@@ -179,8 +179,8 @@ void BgField_Load(BgFieldView *o, int id)
     int i;
     sprintf(path, D_08A200C8, id);
     Path_GetDir(path, base);
-    o->id = id;
-    BgField_ResetState(o);
+    bgField->id = id;
+    BgField_ResetState(bgField);
     if (FieldDirectory_Find(id, (FieldDirectory *)&dir)) {
         int nm = 0, n1 = 0, n2 = 0, n3 = 0, n4 = 0;
         int mx = 5;
@@ -191,42 +191,42 @@ void BgField_Load(BgFieldView *o, int id)
                 memset(file, 0, 0xFF);
                 sprintf(file, D_08A200E0, base, name);
                 if (!strcmp(ext, D_08A200E8)) {
-                    o->design = DesignData_Load(file);
-                    BgField_AddAreaShapes((BgField *)o);
+                    bgField->design = DesignData_Load(file);
+                    BgField_AddAreaShapes((BgField *)bgField);
                 } else if (!strcmp(ext, D_08A200EC)) {
                     if (strstr(name, D_08A200F0)) {
-                        o->shadowCollision = CollisionData_Load(file, 0);
-                        o->shadowSeen = CollisionData_NewSeenFlags((DesignData *)o->shadowCollision);
+                        bgField->shadowCollision = CollisionData_Load(file, 0);
+                        bgField->shadowSeen = CollisionData_NewSeenFlags((DesignData *)bgField->shadowCollision);
                     } else {
-                        o->collision = CollisionData_Load(file, 0);
-                        CollisionGroup_Init((CollisionGroup *)o->collisionList);
-                        CollisionGroup_Add((int)o->collision, o->collisionList, 1, 0);
+                        bgField->collision = CollisionData_Load(file, 0);
+                        CollisionGroup_Init((CollisionGroup *)bgField->collisionList);
+                        CollisionGroup_Add((int)bgField->collision, bgField->collisionList, 1, 0);
                     }
                 } else if (!strcmp(ext, D_08A200FC)) {
-                    o->map = (Set *)DungeonMap_Load(file);
-                    o->map->design = o->design;
+                    bgField->map = (Set *)DungeonMap_Load(file);
+                    bgField->map->design = bgField->design;
                     if (Field_HasFlag(0x100))
-                        o->map->flags &= ~2;
+                        bgField->map->flags &= ~2;
                     else
-                        o->map->flags |= 2;
-                    o->flags |= 1;
+                        bgField->map->flags |= 2;
+                    bgField->flags |= 1;
                 } else if (!strcmp(ext, D_08A20100)) {
-                    o->navigation = NavGrid_Load(file);
+                    bgField->navigation = NavGrid_Load(file);
                 } else if (!strcmp(ext, D_08A20104) && strstr(name, D_08A20108)) {
                     if (nm <= mx) {
-                        Md *d = &o->models[nm];
+                        Md *models = &bgField->models[nm];
                         if (nm == 0)
-                            Model_Load(&d->model, file, 0x12, 0);
+                            Model_Load(&models->model, file, 0x12, 0);
                         else
-                            Model_Load(&d->model, file, 2, 0);
-                        Model_SetScale(&d->model, 0.1f);
-                        d->flags |= 1;
-                        d->color = d->model.color;
+                            Model_Load(&models->model, file, 2, 0);
+                        Model_SetScale(&models->model, 0.1f);
+                        models->flags |= 1;
+                        models->color = models->model.color;
                         nm++;
                     }
                 } else if (!strcmp(ext, D_08A20110) && strstr(name, D_08A20108)) {
                     if (n2 <= mx) {
-                        Md *d = &o->models[nm - 1];
+                        Md *d = &bgField->models[nm - 1];
                         Motion_LoadFile((Motion *)&d->motion, file);
                         d->motionId = 0;
                         Model_AddMotion(&d->model, &d->motion);
@@ -235,21 +235,21 @@ void BgField_Load(BgFieldView *o, int id)
                     }
                 } else if (!strcmp(ext, D_08A20114) && strstr(name, D_08A20108)) {
                     if (n1 <= mx) {
-                        Md *d = &o->models[nm - 1];
+                        Md *d = &bgField->models[nm - 1];
                         UvAnimData_LoadFile((UvAnimData *)&d->uvAnim, file);
                         Model_SetUvAnim(&d->model, &d->uvAnim);
                         n1++;
                     }
                 } else if (!strcmp(ext, D_08A2011C) && strstr(name, D_08A20108)) {
                     if (n3 <= mx) {
-                        Md *d = &o->models[nm - 1];
+                        Md *d = &bgField->models[nm - 1];
                         MaterialAnim_LoadFile((MaterialAnim *)&d->materialAnim, file);
                         Model_SetMaterialAnim(&d->model, &d->materialAnim);
                         n3++;
                     }
                 } else if (!strcmp(ext, D_08A20124) && strstr(name, D_08A20108)) {
                     if (n4 <= mx) {
-                        Md *d = &o->models[nm - 1];
+                        Md *d = &bgField->models[nm - 1];
                         ColorAnim_Load((ColorAnim *)&d->colorAnim, file);
                         Model_SetColorAnim(&d->model, &d->colorAnim);
                         n4++;
@@ -261,14 +261,14 @@ void BgField_Load(BgFieldView *o, int id)
                         sprintf(list, D_08A2013C, id);
                         Treasure_Load((int)list);
                     } else if (strstr(name, D_08A20154)) {
-                        o->lightBox = 0;
-                        o->lightBox = File_Load(file, 0, 0, -1, 0, 0);
+                        bgField->lightBox = 0;
+                        bgField->lightBox = File_Load(file, 0, 0, -1, 0, 0);
                     }
                 } else if (!strcmp(ext, D_08A20160) || !strcmp(ext, D_08A20164)) {
                     for (i = 0; i < 0xF1; i++) {
                         if (!strcmp(g_SoundBankFiles[i], name)) {
                             Sound_LoadBank((Sound *)g_Sound, i);
-                            o->soundBanks.push_back(i);
+                            bgField->soundBanks.push_back(i);
                         }
                     }
                 } else if (!strcmp(ext, D_08A1FE54)) {
@@ -307,38 +307,38 @@ void BgField_Load(BgFieldView *o, int id)
                 for (int j = 0; j < 0xF1; j++) {
                     if (!strcmp(g_SoundBankFiles[j], name) && j >= 0) {
                         Sound_LoadBank((Sound *)g_Sound, j);
-                        o->soundBanks.push_back(j);
+                        bgField->soundBanks.push_back(j);
                         break;
                     }
                 }
             }
         }
     }
-    BgField_ApplyParam((BgField *)o, id);
-    if ((o->flags & 1) && o->map)
-        BgField_LoadParts((BgField *)o, base, id);
+    BgField_ApplyParam((BgField *)bgField, id);
+    if ((bgField->flags & 1) && bgField->map)
+        BgField_LoadParts((BgField *)bgField, base, id);
     for (i = 0; i < 5; i++) {
         switch (id) {
         case 0x3B:
             if (i == 3 || i == 4)
-                o->frontModels.push_back(&o->models[i]);
+                bgField->frontModels.push_back(&bgField->models[i]);
             else
-                o->mainModels.push_back(&o->models[i]);
+                bgField->mainModels.push_back(&bgField->models[i]);
             break;
         case 0x3C:
             if (i == 1)
-                o->frontModels.push_back(&o->models[i]);
+                bgField->frontModels.push_back(&bgField->models[i]);
             else
-                o->mainModels.push_back(&o->models[i]);
+                bgField->mainModels.push_back(&bgField->models[i]);
             break;
         default:
-            o->mainModels.push_back(&o->models[i]);
+            bgField->mainModels.push_back(&bgField->models[i]);
             break;
         }
     }
-    o->waveColor = o->baseAmbient = 0xFF9B9B9B;
-    o->waveSteps = o->waveFade = 1.0f;
-    o->waveFlash = 0;
+    bgField->waveColor = bgField->baseAmbient = 0xFF9B9B9B;
+    bgField->waveSteps = bgField->waveFade = 1.0f;
+    bgField->waveFlash = 0;
     FieldDirectory_Dtor((FieldDirectory *)&dir, 2);
 }
 }

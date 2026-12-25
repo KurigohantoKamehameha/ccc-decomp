@@ -47,18 +47,18 @@ void MsgDialogTask_Request(void *, P *);
 
 int Install_SetMessage(int name, unsigned char off)
 {
-    Binder *x = Binder_Get();
-    SystemDialog *g = g_SystemDialog;
+    Binder *binder = Binder_Get();
+    SystemDialog *systemDialog = g_SystemDialog;
     int r = 0;
-    if (!SystemDialog_IsBusy(g)) {
-        x->usesNotice = off;
+    if (!SystemDialog_IsBusy(systemDialog)) {
+        binder->usesNotice = off;
         r = 1;
         if (!off) {
             P p;
             C c;
             void *t;
             FileBuf_Ctor((FileRef *)&c);
-            t = g->msgDialog;
+            t = systemDialog->msgDialog;
             p.a = 1;
             p.b = 0;
             p.d = 1;
@@ -85,24 +85,24 @@ int Install_SetMessage(int name, unsigned char off)
 
 int Install_OpenDiscDns(void)
 {
-    Binder *g = Binder_Get();
+    Binder *binder = Binder_Get();
     const char *s = D_089BE5C0;
     int r = -1;
-    if (g->bindState != 1)
-        r = func_08970620(g->binder, 0, s, g->work, g->workSize, &g->bindId);
+    if (binder->bindState != 1)
+        r = func_08970620(binder->binder, 0, s, binder->work, binder->workSize, &binder->bindId);
     return r;
 }
 
 int Install_OpenSavedDns(void)
 {
-    Binder *g = Binder_Get();
+    Binder *binder = Binder_Get();
     const char *t = D_089BE63C;
     const char *s = D_089BE5C0;
     int z0 = 0;
     int z1 = 0;
     int r = -1;
-    if (g->bindState != 2)
-        r = func_08970A00(g->binder, z0, t, z1, s, g->work, g->workSize, &g->bindId);
+    if (binder->bindState != 2)
+        r = func_08970A00(binder->binder, z0, t, z1, s, binder->work, binder->workSize, &binder->bindId);
     return r;
 }
 
@@ -113,32 +113,32 @@ typedef struct unsignedchar {
 } unsignedchar;
 
 extern "C" {
-Install *Install_Init(Install *t, unsignedchar *src, int n)
+Install *Install_Init(Install *install, unsignedchar *src, int n)
 {
     int i;
-    t->entries = 0;
-    t->entryCount = 0;
-    t->status = -1;
-    if (n > 0 && (t->entries = Mem_NewArray(n * sizeof(unsignedchar))) != 0) {
-        t->entryCount = n;
+    install->entries = 0;
+    install->entryCount = 0;
+    install->status = -1;
+    if (n > 0 && (install->entries = Mem_NewArray(n * sizeof(unsignedchar))) != 0) {
+        install->entryCount = n;
         for (i = 0; i < n; i++)
-            ((unsignedchar *)t->entries)[i] = src[i];
+            ((unsignedchar *)install->entries)[i] = src[i];
     }
     {
         int size = 0x598;
-        memset(t, 0, 0x598);
-        t->size = size;
+        memset(install, 0, 0x598);
+        install->size = size;
     }
-    t->language = 0;
-    t->buttonSwap = 0;
-    t->graphicsThread = 0x12;
-    t->accessThread = 0x14;
-    t->fontThread = 0x13;
-    t->soundThread = 0x11;
-    t->active = 1;
-    t->currentFile = ((unsignedchar *)t->entries);
-    t->currentIndex = t->entryCount;
-    return t;
+    install->language = 0;
+    install->buttonSwap = 0;
+    install->graphicsThread = 0x12;
+    install->accessThread = 0x14;
+    install->fontThread = 0x13;
+    install->soundThread = 0x11;
+    install->active = 1;
+    install->currentFile = ((unsignedchar *)install->entries);
+    install->currentIndex = install->entryCount;
+    return install;
 }
 }
 
@@ -204,9 +204,9 @@ int Install_QueryStatus(Install *install, int b, int c, int d)
     return sceUtilityGamedataInstallGetStatus();
 }
 
-int Install_GetResult(Install *s)
+int Install_GetResult(Install *install)
 {
-    return s->result;
+    return install->result;
 }
 
 int Install_Start(Install *p0)

@@ -88,11 +88,11 @@ inline int FindBank(const char *name)
 
 void Field_LoadResident(void)
 {
-    BgField *f = (BgField *)BgField_Get();
-    if (!f)
+    BgField *bgField = (BgField *)BgField_Get();
+    if (!bgField)
         return;
     char path[0x100];
-    int kind = f->residentKind;
+    int kind = bgField->residentKind;
     memset(path, 0, 0xFF);
     if (kind == 1) {
         sprintf(path, D_08A20288);
@@ -103,11 +103,11 @@ void Field_LoadResident(void)
     if (!g_ResidentFile)
         return;
     FieldFileEntry *recs = g_ResidentFile->recs;
-    FieldFileEntry *r = recs;
-    for (int i = 0; i < g_ResidentFile->count; i++, r++) {
-        if (!r)
+    FieldFileEntry *entry = recs;
+    for (int i = 0; i < g_ResidentFile->count; i++, entry++) {
+        if (!entry)
             continue;
-        switch (r->type) {
+        switch (entry->type) {
         case 2:
             g_ResidentSoundBanks.n++;
             break;
@@ -116,7 +116,7 @@ void Field_LoadResident(void)
             break;
         }
     }
-    r = recs;
+    entry = recs;
     if (g_ResidentSoundBanks.n > 0) {
         g_ResidentSoundBanks.items = new Snd *[g_ResidentSoundBanks.n];
         memset(g_ResidentSoundBanks.items, 0, g_ResidentSoundBanks.n * 4);
@@ -126,14 +126,14 @@ void Field_LoadResident(void)
         memset(g_ResidentEffects.items, 0, g_ResidentEffects.n * 4);
     }
     int ia = 0, ib = 0;
-    for (int i = 0; i < g_ResidentFile->count; i++, r++) {
-        if (!r)
+    for (int i = 0; i < g_ResidentFile->count; i++, entry++) {
+        if (!entry)
             continue;
-        switch (r->type) {
+        switch (entry->type) {
         case 2: {
             Snd *s = new Snd;
             if (s) {
-                s->Load(FindBank(r->name));
+                s->Load(FindBank(entry->name));
                 g_ResidentSoundBanks.items[ib] = s;
                 ib++;
             }
@@ -141,7 +141,7 @@ void Field_LoadResident(void)
         }
         case 0:
             g_ResidentEffects.items[ia] = new Res;
-            g_ResidentEffects.items[ia]->data = File_Load(r->name, 0, 0, -1, 0, 0);
+            g_ResidentEffects.items[ia]->data = File_Load(entry->name, 0, 0, -1, 0, 0);
             EffectSystem_AddPack(g_ResidentEffects.items[ia]->data, 1, 0);
             ia++;
             break;

@@ -14,17 +14,17 @@ typedef struct P {
 
 P *EffectContext_GetEffect(void);
 
-void Particle_GetWorldPos(Particle *o, Vec3 *out)
+void Particle_GetWorldPos(Particle *particle, Vec3 *out)
 {
-    int on = KeyAnim_IsFlag4((KeyAnim *)o->offsetAnim);
+    int on = KeyAnim_IsFlag4((KeyAnim *)particle->offsetAnim);
     short f;
     if (on) {
         Mat4 m;
-        Mat4_RotateYXZ(&m, &m, o->rotation.x, o->rotation.y, o->rotation.z);
-        Mat4_TransformDir((float *)out, (const float *)&o->offset, (const float *)&m);
-        Vfpu_Vec3Add(out, out, &o->position);
+        Mat4_RotateYXZ(&m, &m, particle->rotation.x, particle->rotation.y, particle->rotation.z);
+        Mat4_TransformDir((float *)out, (const float *)&particle->offset, (const float *)&m);
+        Vfpu_Vec3Add(out, out, &particle->position);
     } else {
-        *out = o->position;
+        *out = particle->position;
     }
     f = EffectContext_GetEffect()->flags;
     on = 0;

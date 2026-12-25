@@ -2,11 +2,11 @@
 #include "game/motion_data.h"
 #include "game/motion_funcs.h"
 
-float Motion_GetLength(Motion *r)
+float Motion_GetLength(Motion *motion)
 {
-    if (!((MotionData *)r->data))
+    if (!((MotionData *)motion->data))
         return 0.0f;
-    return ((MotionData *)r->data)->length;
+    return ((MotionData *)motion->data)->length;
 }
 
 struct Part {

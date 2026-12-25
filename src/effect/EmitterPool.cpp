@@ -46,11 +46,11 @@ int EmitterPool_Init(int a, int b)
 
 int EmitterPool_New(int a, EmitterEntry *emitterEntry, short c, unsigned char d, int e)
 {
-    Emitter *o = Elem_NewOrFail();
-    if (o) {
-        if (Emitter_Setup(o, (char *)a, emitterEntry, c, d, e))
-            return o->id;
-        EmitterPool_FreeEmitter(o);
+    Emitter *emitter = Elem_NewOrFail();
+    if (emitter) {
+        if (Emitter_Setup(emitter, (char *)a, emitterEntry, c, d, e))
+            return emitter->id;
+        EmitterPool_FreeEmitter(emitter);
     }
     return -1;
 }

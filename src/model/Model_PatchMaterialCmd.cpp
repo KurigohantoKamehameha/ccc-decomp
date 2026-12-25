@@ -58,12 +58,12 @@ static inline unsigned int Fix(float f)
 #define GEI(op, v) ((v) | (op) << 24)
 #define RGBA(r, g, b, a) ((((a) << 24 | (b) << 16) | (g) << 8) | (r))
 
-static inline void SetBlend(Model *o, int idx, int a)
+static inline void SetBlend(Model *model, int idx, int a)
 {
     if (a != 0xFF) {
-        o->slots[idx].flags |= 1;
+        model->slots[idx].flags |= 1;
     } else {
-        o->slots[idx].flags &= ~1;
+        model->slots[idx].flags &= ~1;
     }
 }
 
@@ -76,10 +76,10 @@ int Model_PatchMaterialCmd(Model *o, unsigned int *p, int idx, unsigned char *fa
         if (o->slots && ((Over *)o->slots[idx].tween)) {
             ov = ((Over *)o->slots[idx].tween);
         }
-        ModelMaterial *m = &((ModelMaterial *)model->materials)[idx];
+        ModelMaterial *material = &((ModelMaterial *)model->materials)[idx];
         if (o->colAnim) {
             float f = o->alpha / 255.0f;
-            unsigned int col = m->diffuse;
+            unsigned int col = material->diffuse;
             ColorAnim_WriteColor((ColorAnim *)o->colAnim, idx, &col, o->colTime);
             if (ov) {
                 f *= ov->c.ch[3] / 255.0f;
@@ -109,10 +109,10 @@ int Model_PatchMaterialCmd(Model *o, unsigned int *p, int idx, unsigned char *fa
             if (fade) {
                 f *= *fade / 255.0f;
             }
-            unsigned char a = (float)(m->diffuse >> 24 & 0xFF) * f;
-            *p++ = GE(0x56, m->diffuse);
-            *p++ = GE(0x55, m->specular);
-            *p++ = GEI(0x58, m->specular >> 24);
+            unsigned char a = (float)(material->diffuse >> 24 & 0xFF) * f;
+            *p++ = GE(0x56, material->diffuse);
+            *p++ = GE(0x55, material->specular);
+            *p++ = GEI(0x58, material->specular >> 24);
             *p++ = GE(0x5C, RGBA(o->r, o->g, o->b, a));
             *p++ = GEI(0x5D, a);
             SetBlend(o, idx, a);
@@ -137,7 +137,7 @@ int Model_PatchMaterialCmd(Model *o, unsigned int *p, int idx, unsigned char *fa
             *p++ = GEI(0x4A, Fix(0.0f));
             *p++ = GEI(0x4B, Fix(0.0f));
         }
-        int tex = m->texture;
+        int tex = material->texture;
         if (tex != -1) {
             if (o->texAnim) {
                 int id;
@@ -146,14 +146,14 @@ int Model_PatchMaterialCmd(Model *o, unsigned int *p, int idx, unsigned char *fa
                 float tm = o->texTime;
                 id = 0;
                 if (MaterialAnim_GetValue(o->texAnim, nm, &id, tm)) {
-                    TexRef_SetTexture(&o->texs[m->texture], id);
-                    p = TexRef_WriteImageCmds(&o->texs[m->texture], p, 0);
-                    TexRef_WriteClutCmds(&o->texs[m->texture], p);
+                    TexRef_SetTexture(&o->texs[material->texture], id);
+                    p = TexRef_WriteImageCmds(&o->texs[material->texture], p, 0);
+                    TexRef_WriteClutCmds(&o->texs[material->texture], p);
                     ret = 1;
                 }
             } else if (o->flags & 0x1000 || ((int)o->slots[idx].flags) & 4) {
                 p = TexRef_WriteImageCmds(&o->texs[tex], p, 0);
-                TexRef_WriteClutCmds(&o->texs[m->texture], p);
+                TexRef_WriteClutCmds(&o->texs[material->texture], p);
                 ret = 1;
             }
         }

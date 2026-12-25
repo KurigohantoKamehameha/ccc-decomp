@@ -206,15 +206,15 @@ inline void EaseB(float &r, const int &mode, int d, int tot, float a, const floa
         }
 }
 
-inline void Mix(GameCamera *s, Pos3W &p, Pos3W &q, Pos3W &n, float k, int m)
+inline void Mix(GameCamera *camera, Pos3W &p, Pos3W &q, Pos3W &n, float k, int m)
 {
     if (m) {
-        p = s->viewEye + (p - s->viewEye) * k;
-        q = s->viewTarget + (q - s->viewTarget) * k;
+        p = camera->viewEye + (p - camera->viewEye) * k;
+        q = camera->viewTarget + (q - camera->viewTarget) * k;
     } else {
-        Add3(n, s->viewEye, (p - s->viewEye) * k);
+        Add3(n, camera->viewEye, (p - camera->viewEye) * k);
         p = n;
-        Add3(n, s->viewTarget, (q - s->viewTarget) * k);
+        Add3(n, camera->viewTarget, (q - camera->viewTarget) * k);
         q = n;
     }
 }

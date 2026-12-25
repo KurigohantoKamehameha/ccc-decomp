@@ -78,22 +78,22 @@ void Frame_End(void)
 
 void Frame_Run(void)
 {
-    Task *t = (Task *)InstallNotice_Get();
-    if (InstallNotice_IsOpen((InstallNotice *)t)) {
+    Task *task = (Task *)InstallNotice_Get();
+    if (InstallNotice_IsOpen((InstallNotice *)task)) {
         Pad_Update(&g_Pad);
-        t->Update();
+        task->Update();
         Frame_Begin();
-        t->Draw();
+        task->Draw();
         GfxCmd_FlushFront();
         Gfx_FlushDisplayLists();
         Gfx_FinishList();
         Battle_HandleSuspend();
         Gfx_SwapBuffers();
     } else {
-        Battle *b = Battle_Get();
-        if (b) {
-            b->Update();
-            b->Draw();
+        Battle *battle = Battle_Get();
+        if (battle) {
+            battle->Update();
+            battle->Draw();
         }
         Battle_HandleSuspend();
     }

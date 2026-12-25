@@ -18,14 +18,14 @@ extern char EffectSlot_Ctor[];
 extern int __vec_new(void *, int, int, void *);
 }
 
-EffectSlot *EffectSlots_Find(Effect *k)
+EffectSlot *EffectSlots_Find(Effect *effect)
 {
-    EffectSlot *e = g_EffectSlots;
-    for (int i = 0; i < 36; i++, e++) {
-        if ((int)e->effect == 0)
+    EffectSlot *slot = g_EffectSlots;
+    for (int i = 0; i < 36; i++, slot++) {
+        if ((int)slot->effect == 0)
             continue;
-        if ((int)e->effect == (int)k)
-            return e;
+        if ((int)slot->effect == (int)effect)
+            return slot;
     }
     return 0;
 }
@@ -33,12 +33,12 @@ EffectSlot *EffectSlots_Find(Effect *k)
 void EffectSlots_Clear(void)
 {
     int i;
-    EffectSlot *e;
+    EffectSlot *slot;
     int j;
-    for (i = 0, e = g_EffectSlots; i < 36; i++, e++) {
-        if (e->effect) {
-            Effect_Delete(e->effect);
-            *e = EffectSlot();
+    for (i = 0, slot = g_EffectSlots; i < 36; i++, slot++) {
+        if (slot->effect) {
+            Effect_Delete(slot->effect);
+            *slot = EffectSlot();
         }
     }
     for (j = 0; j < D_08A2B550; j++) {
@@ -53,9 +53,9 @@ void EffectSlots_Clear(void)
 
 void EffectSlots_SpawnAt(int key, Vec3 *v)
 {
-    Effect *o = EffectSystem_Create(key, 1);
-    if (o)
-        o->position = *v;
+    Effect *effect = EffectSystem_Create(key, 1);
+    if (effect)
+        effect->position = *v;
 }
 
 Effect *EffectSlots_Attach(Actor *actor, int id, int bone, int mode, float range)
@@ -171,13 +171,13 @@ int EffectSlots_Spawn(void *arg)
 void EffectSlots_Add(Effect *effect)
 {
     int i;
-    EffectSlot *s = g_EffectSlots;
-    for (i = 0; i < 36; i++, s++) {
-        if (s->effect == effect)
+    EffectSlot *slot = g_EffectSlots;
+    for (i = 0; i < 36; i++, slot++) {
+        if (slot->effect == effect)
             break;
-        if (!s->effect) {
-            s->effect = effect;
-            s->id = EffectSlots_IsEventEffect(effect);
+        if (!slot->effect) {
+            slot->effect = effect;
+            slot->id = EffectSlots_IsEventEffect(effect);
             break;
         }
     }
@@ -186,11 +186,11 @@ void EffectSlots_Add(Effect *effect)
 void EffectSlots_DeleteById(int key)
 {
     int i;
-    EffectSlot *e;
-    for (i = 0, e = g_EffectSlots; i < 36; i++, e++) {
-        if (e->effect && e->effect->key == key) {
-            Effect_Delete(e->effect);
-            *e = EffectSlot();
+    EffectSlot *slot;
+    for (i = 0, slot = g_EffectSlots; i < 36; i++, slot++) {
+        if (slot->effect && slot->effect->key == key) {
+            Effect_Delete(slot->effect);
+            *slot = EffectSlot();
         }
     }
 }
@@ -198,11 +198,11 @@ void EffectSlots_DeleteById(int key)
 void EffectSlots_DeleteByKey2(int key)
 {
     int i;
-    EffectSlot *e;
-    for (i = 0, e = g_EffectSlots; i < 36; i++, e++) {
-        if (e->effect && e->effect->key2 == key) {
-            Effect_Delete(e->effect);
-            *e = EffectSlot();
+    EffectSlot *slot;
+    for (i = 0, slot = g_EffectSlots; i < 36; i++, slot++) {
+        if (slot->effect && slot->effect->key2 == key) {
+            Effect_Delete(slot->effect);
+            *slot = EffectSlot();
             break;
         }
     }
@@ -211,11 +211,11 @@ void EffectSlots_DeleteByKey2(int key)
 void EffectSlots_DeleteFirstByActor(const char *name, int id)
 {
     Actor *actor = Actor_FindByName(name);
-    EffectSlot *s = g_EffectSlots;
-    for (int i = 0; i < 36; i++, s++) {
-        if (s->effect && s->effect->target == actor) {
-            Effect_Delete(s->effect);
-            *s = EffectSlot();
+    EffectSlot *slot = g_EffectSlots;
+    for (int i = 0; i < 36; i++, slot++) {
+        if (slot->effect && slot->effect->target == actor) {
+            Effect_Delete(slot->effect);
+            *slot = EffectSlot();
             break;
         }
     }
@@ -224,11 +224,11 @@ void EffectSlots_DeleteFirstByActor(const char *name, int id)
 void EffectSlots_DeleteEventEffects(void)
 {
     int i;
-    EffectSlot *e;
-    for (i = 0, e = g_EffectSlots; i < 36; i++, e++) {
-        if (e->effect && e->id == 1) {
-            Effect_Delete(e->effect);
-            *e = EffectSlot();
+    EffectSlot *slot;
+    for (i = 0, slot = g_EffectSlots; i < 36; i++, slot++) {
+        if (slot->effect && slot->id == 1) {
+            Effect_Delete(slot->effect);
+            *slot = EffectSlot();
         }
     }
 }
@@ -236,11 +236,11 @@ void EffectSlots_DeleteEventEffects(void)
 void EffectSlots_DeleteByTarget(int key)
 {
     int i;
-    EffectSlot *e;
-    for (i = 0, e = g_EffectSlots; i < 36; i++, e++) {
-        if (e->effect && ((int)e->effect->target) == key) {
-            Effect_Delete(e->effect);
-            *e = EffectSlot();
+    EffectSlot *slot;
+    for (i = 0, slot = g_EffectSlots; i < 36; i++, slot++) {
+        if (slot->effect && ((int)slot->effect->target) == key) {
+            Effect_Delete(slot->effect);
+            *slot = EffectSlot();
         }
     }
 }
@@ -248,11 +248,11 @@ void EffectSlots_DeleteByTarget(int key)
 void EffectSlots_Delete(void *o)
 {
     int i;
-    EffectSlot *e;
-    for (i = 0, e = g_EffectSlots; i < 36; i++, e++) {
-        if (e->effect && e->effect == o) {
-            Effect_Delete(e->effect);
-            *e = EffectSlot();
+    EffectSlot *slot;
+    for (i = 0, slot = g_EffectSlots; i < 36; i++, slot++) {
+        if (slot->effect && slot->effect == o) {
+            Effect_Delete(slot->effect);
+            *slot = EffectSlot();
             break;
         }
     }
@@ -289,7 +289,7 @@ int EffectSlots_CountByActor(const char *name)
 Effect *EffectSlots_GetById(int key, int n)
 {
     int k = 0;
-    Effect *r = 0;
+    Effect *effect = 0;
     int i;
     for (i = 0; i < 0x24; i++) {
         Effect *o = g_EffectSlots[i].effect;
@@ -298,30 +298,30 @@ Effect *EffectSlots_GetById(int key, int n)
         if (o->key != key)
             continue;
         if (k == n) {
-            r = o;
+            effect = o;
             break;
         }
         k++;
     }
-    return r;
+    return effect;
 }
 
 Effect *EffectSlots_GetByActor(const char *name, int nth)
 {
     int n = 0;
-    Effect *r = 0;
+    Effect *effect = 0;
     int id = (int)Actor_FindByName(name);
     int i;
     for (i = 0; i < 0x24; i++) {
         if (g_EffectSlots[i].effect && g_EffectSlots[i].effect->target == (void *)id) {
             if (n == nth) {
-                r = g_EffectSlots[i].effect;
+                effect = g_EffectSlots[i].effect;
                 break;
             }
             n++;
         }
     }
-    return r;
+    return effect;
 }
 
 struct P {
@@ -334,11 +334,11 @@ struct P {
 
 void EffectSlots_RemoveFinished(void)
 {
-    EffectSlot *e;
+    EffectSlot *slot;
     int i;
-    for (i = 0, e = g_EffectSlots; i < 0x24; i++, e++) {
-        if (((P *)e->effect) && !((P *)e->effect)->Ready())
-            *e = EffectSlot();
+    for (i = 0, slot = g_EffectSlots; i < 0x24; i++, slot++) {
+        if (((P *)slot->effect) && !((P *)slot->effect)->Ready())
+            *slot = EffectSlot();
     }
 }
 

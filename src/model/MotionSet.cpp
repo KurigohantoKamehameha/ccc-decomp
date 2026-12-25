@@ -9,22 +9,22 @@
 
 MotionSet *MotionSet_New(Model *owner, int n, unsigned char pooled)
 {
-    MotionSet *a;
+    MotionSet *motionSet;
     int i;
     if (pooled) {
-        a = (MotionSet *)Heap3_NewTagged(sizeof(MotionSet), 1);
-        a->paks = (void **)Heap3_NewArrayTagged(n * 4, 1);
+        motionSet = (MotionSet *)Heap3_NewTagged(sizeof(MotionSet), 1);
+        motionSet->paks = (void **)Heap3_NewArrayTagged(n * 4, 1);
     } else {
-        a = (MotionSet *)Mem_New(sizeof(MotionSet));
-        a->paks = (void **)Mem_NewArray(n * 4);
+        motionSet = (MotionSet *)Mem_New(sizeof(MotionSet));
+        motionSet->paks = (void **)Mem_NewArray(n * 4);
     }
-    a->model = (void *)owner;
-    a->flags = 0;
-    a->count = n;
-    a->uvAnims = 0;
+    motionSet->model = (void *)owner;
+    motionSet->flags = 0;
+    motionSet->count = n;
+    motionSet->uvAnims = 0;
     for (i = 0; i < n; i++)
-        a->paks[i] = 0;
-    return a;
+        motionSet->paks[i] = 0;
+    return motionSet;
 }
 
 void MotionSet_Delete(MotionSet *motionSet)
@@ -68,13 +68,13 @@ int MotionSet_PlayFrom(MotionSet *motionSet, MotionSet *tbl, int idx, int id, in
         end = idx + 1;
     }
     for (; i < end; i++) {
-        struct Group *g = (Group *)tbl->paks[i];
-        if (g) {
+        struct Group *group = (Group *)tbl->paks[i];
+        if (group) {
             int j;
-            for (j = 0; j < g->count; j++) {
-                struct Motion *p = &g->items[j];
-                if (p->id == id) {
-                    found = p;
+            for (j = 0; j < group->count; j++) {
+                struct Motion *motion = &group->items[j];
+                if (motion->id == id) {
+                    found = motion;
                     i = end;
                     break;
                 }
@@ -121,13 +121,13 @@ int MotionSet_PlayRangeFrom(MotionSet *motionSet, MotionSet *tbl, int idx, int i
         end = idx + 1;
     }
     for (; i < end; i++) {
-        struct Group *g = (Group *)tbl->paks[i];
-        if (g) {
+        struct Group *group = (Group *)tbl->paks[i];
+        if (group) {
             int j;
-            for (j = 0; j < g->count; j++) {
-                struct Motion *p = &g->items[j];
-                if (p->id == id) {
-                    found = p;
+            for (j = 0; j < group->count; j++) {
+                struct Motion *motion = &group->items[j];
+                if (motion->id == id) {
+                    found = motion;
                     i = end;
                     break;
                 }
@@ -186,11 +186,11 @@ float MotionSet_GetLength(MotionSet *motionSet, int idx, int id)
         end = idx + 1;
     }
     for (; i < end; i++) {
-        Grp *g = (Grp *)motionSet->paks[i];
-        if (g == 0)
+        Grp *paks = (Grp *)motionSet->paks[i];
+        if (paks == 0)
             continue;
-        for (j = 0; j < g->n; j++) {
-            Motion *it = &g->items[j];
+        for (j = 0; j < paks->n; j++) {
+            Motion *it = &paks->items[j];
             if (it->id == id) {
                 found = it;
                 break;

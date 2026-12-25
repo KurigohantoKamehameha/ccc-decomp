@@ -24,27 +24,27 @@ void EffectModel_Delete(EffectModel *effectModel)
 {
     if (effectModel) {
         if (((struct UvAnimData *)effectModel->uvAnim)) {
-            struct UvAnimData *c = ((struct UvAnimData *)effectModel->uvAnim);
-            c->vtable = FileBuffer_vtable;
-            if (c->data) {
-                c->data = 0;
-                c->flags = 0;
+            struct UvAnimData *uvAnimData = ((struct UvAnimData *)effectModel->uvAnim);
+            uvAnimData->vtable = FileBuffer_vtable;
+            if (uvAnimData->data) {
+                uvAnimData->data = 0;
+                uvAnimData->flags = 0;
             }
-            UvAnimData_Dtor(c, 0);
-            Heap_FreeOrFail(Heap_Get(3), c);
+            UvAnimData_Dtor(uvAnimData, 0);
+            Heap_FreeOrFail(Heap_Get(3), uvAnimData);
         }
         if (((struct Motion *)effectModel->motion)) {
-            struct Motion *b = ((struct Motion *)effectModel->motion);
-            if (b->data)
-                b->data = 0;
-            Motion_Dtor(b, 0);
-            Heap_FreeOrFail(Heap_Get(3), b);
+            struct Motion *motion = ((struct Motion *)effectModel->motion);
+            if (motion->data)
+                motion->data = 0;
+            Motion_Dtor(motion, 0);
+            Heap_FreeOrFail(Heap_Get(3), motion);
         }
-        struct Model *a = ((struct Model *)effectModel->model);
-        if (a) {
-            a->data = 0;
-            Model_Dtor(a, 0);
-            Heap_FreeOrFail(Heap_Get(3), a);
+        struct Model *model = ((struct Model *)effectModel->model);
+        if (model) {
+            model->data = 0;
+            Model_Dtor(model, 0);
+            Heap_FreeOrFail(Heap_Get(3), model);
         }
         EffectHeap_Free(effectModel);
     }
@@ -197,32 +197,32 @@ template <class T> inline T *New(int tag)
 
 EffectModel *EffectModel_Clone(EffectModel *src)
 {
-    EffectModel *h = (EffectModel *)EffectHeap_New(0x14);
+    EffectModel *model = (EffectModel *)EffectHeap_New(0x14);
     CloneModel *base = ((CloneModel *)src->model);
-    CloneModel *m = New<CloneModel>(0x23);
-    Model_InitFrom((Model *)m, (Model *)base, 0, 0);
+    CloneModel *cloneModel = New<CloneModel>(0x23);
+    Model_InitFrom((Model *)cloneModel, (Model *)base, 0, 0);
     int size = base->size;
-    sceKernelDcacheWritebackRange(m->data, size);
-    h->model = (void *)m;
-    h->isClone = 1;
+    sceKernelDcacheWritebackRange(cloneModel->data, size);
+    model->model = (void *)cloneModel;
+    model->isClone = 1;
     if (((CloneAnim *)src->motion)) {
-        CloneAnim *a = New<CloneAnim>(0x24);
-        a->data = ((CloneAnim *)src->motion)->data;
+        CloneAnim *anim = New<CloneAnim>(0x24);
+        anim->data = ((CloneAnim *)src->motion)->data;
         int id = ((CloneAnim *)src->motion)->index;
-        a->index = id;
-        h->motion = (void *)a;
-        EffectModel_StartMotion(h, id);
+        anim->index = id;
+        model->motion = (void *)anim;
+        EffectModel_StartMotion(model, id);
     } else
-        h->motion = (void *)0;
+        model->motion = (void *)0;
     if (((Mot *)src->uvAnim)) {
-        Mot *a = New<Mot>(0x25);
-        a->data = ((Mot *)src->uvAnim)->data;
-        a->index = ((Mot *)src->uvAnim)->index;
-        h->uvAnim = (void *)a;
-        Model_SetUvAnim((Model *)((CloneModel *)h->model), (int *)((Mot *)src->uvAnim));
+        Mot *motion = New<Mot>(0x25);
+        motion->data = ((Mot *)src->uvAnim)->data;
+        motion->index = ((Mot *)src->uvAnim)->index;
+        model->uvAnim = (void *)motion;
+        Model_SetUvAnim((Model *)((CloneModel *)model->model), (int *)((Mot *)src->uvAnim));
     } else
-        h->uvAnim = (void *)0;
-    return h;
+        model->uvAnim = (void *)0;
+    return model;
 }
 
 void EffectModel_ClearVisible(EffectModel *effectModel)
@@ -237,10 +237,10 @@ void EffectModel_SetVisible(EffectModel *effectModel, unsigned char x)
 
 void EffectModel_SetScale(EffectModel *effectModel, float x, float y, float z)
 {
-    struct Model *t = ((struct Model *)effectModel->model);
-    t->position.x = x;
-    t->position.y = y;
-    t->position.z = z;
+    struct Model *model = ((struct Model *)effectModel->model);
+    model->position.x = x;
+    model->position.y = y;
+    model->position.z = z;
 }
 
 void EffectModel_SetPosition(EffectModel *effectModel, Vec3 *p1)
@@ -296,18 +296,18 @@ void EffectModel_UpdateMatrix(EffectModel *effectModel)
 void EffectModel_Draw(EffectModel *effectModel)
 {
     if (effectModel->visible) {
-        Model *y = (Model *)effectModel->model;
+        Model *model = (Model *)effectModel->model;
         int st = (int)sceGuGetAllStatus();
         float m[16];
-        if (y->alpha / 255.0f == 1.0f) {
+        if (model->alpha / 255.0f == 1.0f) {
             sceGuEnable(1);
             sceGuDepthMask(0);
         }
         sceGuDisable(6);
         sceGuDisable(7);
         sceGuEnable(10);
-        if (y->uvAnim) {
-            if (UvAnimData_GetMatrix((int)y->uvAnim, 0, m, y->uvTime))
+        if (model->uvAnim) {
+            if (UvAnimData_GetMatrix((int)model->uvAnim, 0, m, model->uvTime))
                 sceGuTexOffset(-m[12], m[13]);
             else
                 sceGuTexOffset(0.0f, 0.0f);
@@ -315,7 +315,7 @@ void EffectModel_Draw(EffectModel *effectModel)
             sceGuTexOffset(0.0f, 0.0f);
         }
         sceGuTexFilter(1, 1);
-        Model_DrawLists(y);
+        Model_DrawLists(model);
         sceGuDisable(10);
         sceGuSetAllStatus((void *)st);
         sceGuDepthMask(1);
@@ -335,18 +335,18 @@ void EffectModel_SetSpeed(EffectModel *effectModel, float x0, float arg2)
 void EffectModel_SetAlpha(EffectModel *effectModel, float v)
 {
     if (effectModel) {
-        struct Model *t = ((struct Model *)effectModel->model);
-        t->flags |= 0x40;
-        t->alpha = (int)(v * 255.0f);
+        struct Model *model = ((struct Model *)effectModel->model);
+        model->flags |= 0x40;
+        model->alpha = (int)(v * 255.0f);
     }
 }
 
 void EffectModel_SetColor(EffectModel *effectModel, int v)
 {
     if (effectModel) {
-        struct Model *u = ((struct Model *)effectModel->model);
-        u->color = v;
-        u->flags |= 0x80;
+        struct Model *model = ((struct Model *)effectModel->model);
+        model->color = v;
+        model->flags |= 0x80;
     }
 }
 
@@ -365,24 +365,24 @@ void EffectModel_Prepare(EffectModel *effectModel)
     }
 }
 
-static inline void sa(struct EffectModel *s, unsigned char v)
+static inline void sa(struct EffectModel *model, unsigned char v)
 {
-    ((struct Model *)s->model)->motionPaused = v;
+    ((struct Model *)model->model)->motionPaused = v;
 }
 
-static inline void sb(struct EffectModel *s, unsigned char v)
+static inline void sb(struct EffectModel *model, unsigned char v)
 {
-    ((struct Model *)s->model)->uvPaused = v;
+    ((struct Model *)model->model)->uvPaused = v;
 }
 
-static inline void sc(struct EffectModel *s, unsigned char v)
+static inline void sc(struct EffectModel *model, unsigned char v)
 {
-    ((struct Model *)s->model)->colorPaused = v;
+    ((struct Model *)model->model)->colorPaused = v;
 }
 
-static inline void sd(struct EffectModel *s, unsigned char v)
+static inline void sd(struct EffectModel *model, unsigned char v)
 {
-    ((struct Model *)s->model)->materialPaused = v;
+    ((struct Model *)model->model)->materialPaused = v;
 }
 
 void EffectModel_SetFlag(EffectModel *effectModel, unsigned char v)

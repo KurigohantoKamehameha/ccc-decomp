@@ -19,9 +19,9 @@ char *ParticlePool_InitList(char *base, int n)
     return end;
 }
 
-static inline void SetId(Particle *e, short id)
+static inline void SetId(Particle *particle, short id)
 {
-    e->node = id;
+    particle->node = id;
 }
 
 Particle *ParticlePool_Take(int arg0)
@@ -30,15 +30,15 @@ Particle *ParticlePool_Take(int arg0)
         int start = g_ParticlePool.last;
         int i = start;
         for (;;) {
-            Particle *e = &g_ParticlePool.items[i];
-            if (e->node < 0) {
+            Particle *particle = &g_ParticlePool.items[i];
+            if (particle->node < 0) {
                 Particle_Clear(&g_ParticlePool.items[i]);
                 int next = (i + 1) % g_ParticlePool.capacity;
-                Particle *r = &g_ParticlePool.items[i];
-                SetId(r, i);
+                Particle *particle = &g_ParticlePool.items[i];
+                SetId(particle, i);
                 g_ParticlePool.count++;
                 g_ParticlePool.last = next;
-                return r;
+                return particle;
             }
             i = (i + 1) % g_ParticlePool.capacity;
             if (i == start)
@@ -71,12 +71,12 @@ template <class T> struct V {
 int ParticlePool_New(int k)
 {
     V<int> h(k);
-    Particle *p = ParticlePool_Take(h.v);
+    Particle *particle = ParticlePool_Take(h.v);
     int kk = h.v;
-    if (p) {
-        if (Particle_Setup((ParticleView *)p, (ParticleSpawn *)kk))
-            return p->node;
-        ParticlePool_FreeParticle(p);
+    if (particle) {
+        if (Particle_Setup((ParticleView *)particle, (ParticleSpawn *)kk))
+            return particle->node;
+        ParticlePool_FreeParticle(particle);
     }
     return -1;
 }

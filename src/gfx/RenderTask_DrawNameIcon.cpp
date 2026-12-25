@@ -18,9 +18,9 @@ void Surface_CtorWithImage(Surface *, SurfacePos *, int, int, int, int);
 void __record_needed_destruction(void *);
 }
 
-static inline void SetPrio(Surface *s, int p)
+static inline void SetPrio(Surface *surface, int p)
 {
-    s->layer = p;
+    surface->layer = p;
 }
 
 int RenderTask_DrawNameIcon(MobLayout *res, RenderTask *renderTask)
@@ -30,8 +30,8 @@ int RenderTask_DrawNameIcon(MobLayout *res, RenderTask *renderTask)
     if (!name || ((MobPart *)res->parts)[(int)renderTask->param].frame == -1)
         return r;
     {
-        MobPart *p = &((MobPart *)LayoutRes_Get(0x20, 1)->parts)[renderTask->param2];
-        if (!p->color.rgba[3])
+        MobPart *part = &((MobPart *)LayoutRes_Get(0x20, 1)->parts)[renderTask->param2];
+        if (!part->color.rgba[3])
             return r;
         {
             void *q = (void *)SkillIcon_Get();
@@ -41,17 +41,17 @@ int RenderTask_DrawNameIcon(MobLayout *res, RenderTask *renderTask)
             if (id != -1)
                 D_08A2A388 = id;
             SurfacePos pos;
-            float x = p->mtx[12], y = p->mtx[13];
+            float x = part->mtx[12], y = part->mtx[13];
             pos.x = x;
             pos.y = y;
             if (!D_08AEFE10) {
                 D_08AEFE10 = r;
-                Surface_CtorWithImage(&D_08AEFE20, &pos, D_08A2A388, p->color.word, p->priority + 1, true);
+                Surface_CtorWithImage(&D_08AEFE20, &pos, D_08A2A388, part->color.word, part->priority + 1, true);
                 __record_needed_destruction(D_08A2A37C);
             }
             D_08AEFE20.pos = pos;
             Surface_SetResource(&D_08AEFE20, D_08A2A388);
-            D_08AEFE20.color = p->color.word;
+            D_08AEFE20.color = part->color.word;
             if (g_NamePlateLayer < 0)
                 SetPrio(&D_08AEFE20, 0);
             else

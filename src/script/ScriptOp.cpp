@@ -245,17 +245,17 @@ int *ScriptOp_Control(ScriptView *script)
         script->pc = script->pc + 1;
         break;
     case 5: {
-        ScriptTaskView *t = new ScriptTaskView;
+        ScriptTaskView *task = new ScriptTaskView;
         script->pc = Script_ReadOpOperand(script, script->pc, &a);
         {
-            int r = ScriptTask_LoadFile(t, (const char *)script->pc);
+            int r = ScriptTask_LoadFile(task, (const char *)script->pc);
             script->res = r;
             script->res2 = r;
         }
         if (script->flags & SCRIPT_HAS_MATRIX) {
-            t->script.flags |= SCRIPT_HAS_MATRIX;
-            memcpy(t->script.mtx, script->mtx, 0x40);
-            t->script.layer = script->layer;
+            task->script.flags |= SCRIPT_HAS_MATRIX;
+            memcpy(task->script.mtx, script->mtx, 0x40);
+            task->script.layer = script->layer;
         }
         SkipString(script);
         break;
@@ -1330,7 +1330,7 @@ int *ScriptOp_Motion(Script *script)
     case 50: {
         int i = Script_Arg(script, script->pc[1]);
         int n;
-        TextScroll *f;
+        TextScroll *scroll;
         script->owner->tasks[i].type = 9;
         {
             int off = script->pc[2];
@@ -1340,10 +1340,11 @@ int *ScriptOp_Motion(Script *script)
             int off = script->pc[3];
             script->owner->tasks[i].param = (TextScroll *)(script->base + off);
         }
-        f = (TextScroll *)(script->owner->tasks[i].param);
+        scroll = (TextScroll *)(script->owner->tasks[i].param);
         n = 0;
-        f->position = 0;
-        Text_Parse((char *)(script->owner->tasks[i].data), f->width, f->height, f->wrap, -1, 0, &n, 0, 0, 0, 10);
+        scroll->position = 0;
+        Text_Parse((char *)(script->owner->tasks[i].data), scroll->width, scroll->height, scroll->wrap, -1, 0, &n, 0, 0,
+            0, 10);
         script->res = n;
         script->res2 = n;
         script->pc += 4;
@@ -1388,15 +1389,16 @@ int *ScriptOp_Motion(Script *script)
     case 56: {
         int i = Script_Arg(script, script->pc[1]);
         int n;
-        TextScroll *f;
+        TextScroll *scroll;
         {
             int off = script->pc[2];
             script->owner->tasks[i].param = (TextScroll *)(script->base + off);
         }
-        f = (TextScroll *)(script->owner->tasks[i].param);
+        scroll = (TextScroll *)(script->owner->tasks[i].param);
         n = 0;
-        f->position = 0;
-        Text_Parse((char *)(script->owner->tasks[i].data), f->width, f->height, f->wrap, -1, 0, &n, 0, 0, 0, 10);
+        scroll->position = 0;
+        Text_Parse((char *)(script->owner->tasks[i].data), scroll->width, scroll->height, scroll->wrap, -1, 0, &n, 0, 0,
+            0, 10);
         script->res = n;
         script->res2 = n;
         script->pc += 3;
@@ -1510,17 +1512,17 @@ int *ScriptOp_Motion(Script *script)
     case 70: {
         int i = Script_Arg(script, script->pc[1]);
         RenderTask *rows;
-        RenderTask *r;
-        TextScroll *f, *g;
+        RenderTask *task;
+        TextScroll *scroll, *g;
         int *p;
         x = Script_Arg(script, script->pc[2]);
         rows = script->owner->tasks;
-        r = &rows[i];
-        f = (TextScroll *)r->param;
+        task = &rows[i];
+        scroll = (TextScroll *)task->param;
         g = (TextScroll *)rows[x].param;
-        if (f && g) {
+        if (scroll && g) {
             int w1, w2;
-            Text_Parse((char *)r->data, f->width, f->height, f->wrap, -1, &w1, 0, 0, 0, 0, 10);
+            Text_Parse((char *)task->data, scroll->width, scroll->height, scroll->wrap, -1, &w1, 0, 0, 0, 0, 10);
             Text_Parse((char *)(script->owner->tasks[x].data), g->width, g->height, g->wrap, -1, &w2, 0, 0, 0, 0, 10);
             int b = w2 < w1;
             p = script->pc + 3;
@@ -1583,9 +1585,9 @@ int *ScriptOp_ExtData(Script *script)
     case 3: {
         int i = Script_Arg(script, script->pc[1]);
         int a = Script_Arg(script, script->pc[2]);
-        Script *l = (Script *)script->owner->tasks[i].data;
-        if (l)
-            LayoutRes_ReturnCopy(a, (Script *)l);
+        Script *data = (Script *)script->owner->tasks[i].data;
+        if (data)
+            LayoutRes_ReturnCopy(a, (Script *)data);
         script->pc += 3;
         break;
     }
@@ -1616,11 +1618,11 @@ int *ScriptOp_ExtData(Script *script)
         int x = Script_Arg(script, script->pc[2]);
         int y = Script_Arg(script, script->pc[3]);
         int z = Script_Arg(script, script->pc[4]);
-        Script *l = (Script *)script->owner->tasks[i].data;
+        Script *data = (Script *)script->owner->tasks[i].data;
         v.x = (float)x;
         v.y = (float)y;
         v.z = (float)z;
-        Mob_MoveRootParts((Script *)l, &v);
+        Mob_MoveRootParts((Script *)data, &v);
         script->pc += 5;
         break;
     }
@@ -1715,8 +1717,8 @@ int *ScriptOp_MobCtrl(Script *script)
     case 2: {
         int i = Script_Arg(script, script->pc[1]);
         int v = Script_Arg(script, script->pc[2]);
-        Script *r = (Script *)script->owner->tasks[i].data;
-        script->owner->tasks[i].param = Mob_CreateOrFail(v, r, r->taskCount, 0, 0);
+        Script *data = (Script *)script->owner->tasks[i].data;
+        script->owner->tasks[i].param = Mob_CreateOrFail(v, data, data->taskCount, 0, 0);
         script->pc += 3;
         break;
     }
@@ -1753,13 +1755,13 @@ int *ScriptOp_MobCtrl(Script *script)
     }
     case 6: {
         int i = Script_Arg(script, script->pc[1]);
-        RenderTask *r = &script->owner->tasks[i];
-        Mob *m = (Mob *)r->param;
-        if (r->frame == -1) {
+        RenderTask *task = &script->owner->tasks[i];
+        Mob *param = (Mob *)task->param;
+        if (task->frame == -1) {
             script->pc += 2;
             return 0;
         }
-        if (!(m->flags & 1) && !(m->flags & 2))
+        if (!(param->flags & 1) && !(param->flags & 2))
             return 0;
         script->pc += 2;
         break;
@@ -2035,9 +2037,9 @@ int *ScriptOp_GameFlow(Script *script)
     return script->pc;
 }
 
-inline void PlayVoice(Sound *g, int id, int ch, unsigned char z, int x, int y)
+inline void PlayVoice(Sound *sound, int id, int ch, unsigned char z, int x, int y)
 {
-    Sound_PlayVoice((SoundView *)g, id, ch, z, x, y);
+    Sound_PlayVoice((SoundView *)sound, id, ch, z, x, y);
 }
 
 int *ScriptOp_Sound(Script *script)
@@ -2694,16 +2696,16 @@ int *ScriptOp_Params(Script *script)
     }
     case 41: {
         int *a;
-        FieldObj *o;
+        FieldObj *fieldObj;
         int *p;
         script->pc = Script_ReadOpOperand(script, script->pc, &a);
-        o = FieldObj_FindByName((const char *)(script->pc + 2), *a);
-        if (o) {
-            float ang = o->rotation.y;
+        fieldObj = FieldObj_FindByName((const char *)(script->pc + 2), *a);
+        if (fieldObj) {
+            float ang = fieldObj->rotation.y;
             Vec3WA v;
-            v.x = o->position.x + sinf(ang) * ((float *)script->pc)[0];
-            v.y = o->position.y + ((float *)script->pc)[1];
-            v.z = o->position.z + cosf(ang) * ((float *)script->pc)[0];
+            v.x = fieldObj->position.x + sinf(ang) * ((float *)script->pc)[0];
+            v.y = fieldObj->position.y + ((float *)script->pc)[1];
+            v.z = fieldObj->position.z + cosf(ang) * ((float *)script->pc)[0];
             (*(Vec3WA *)&g_Camera->moveToEye) = v;
             g_Camera->flags |= 0x20;
         }
@@ -2716,16 +2718,16 @@ int *ScriptOp_Params(Script *script)
     }
     case 42: {
         int *a;
-        FieldObj *o;
+        FieldObj *fieldObj;
         int *p;
         script->pc = Script_ReadOpOperand(script, script->pc, &a);
-        o = FieldObj_FindByName((const char *)(script->pc + 2), *a);
-        if (o) {
-            float ang = o->rotation.y;
+        fieldObj = FieldObj_FindByName((const char *)(script->pc + 2), *a);
+        if (fieldObj) {
+            float ang = fieldObj->rotation.y;
             Vec3WA v;
-            v.x = o->position.x + sinf(ang) * ((float *)script->pc)[0];
-            v.y = o->position.y + ((float *)script->pc)[1];
-            v.z = o->position.z + cosf(ang) * ((float *)script->pc)[0];
+            v.x = fieldObj->position.x + sinf(ang) * ((float *)script->pc)[0];
+            v.y = fieldObj->position.y + ((float *)script->pc)[1];
+            v.z = fieldObj->position.z + cosf(ang) * ((float *)script->pc)[0];
             (*(Vec3WA *)&g_Camera->moveToTarget) = v;
             g_Camera->flags |= 0x20;
         }
@@ -3141,12 +3143,12 @@ int *ScriptOp_FieldScene(Script *script)
         SKIPAT(0);
         break;
     case 28: {
-        FieldScene *f;
+        FieldScene *scene;
         script->res = 0;
         script->res2 = 0;
-        f = (FieldScene *)Field_Get();
-        if (f) {
-            BattleParam *battle = &f->battle;
+        scene = (FieldScene *)Field_Get();
+        if (scene) {
+            BattleParam *battle = &scene->battle;
             if (battle) {
                 switch (battle->outcome) {
                 case 0:
@@ -3178,95 +3180,95 @@ int *ScriptOp_FieldScene(Script *script)
         FieldModel_PlayAnim((int *)(void *)FieldAsset_GetProp(*a), *b, *c);
         break;
     case 31: {
-        BgLight *p = BgField_GetLight();
-        if (p) {
-            p->direction.x = ((float *)script->pc)[1];
-            p->direction.y = ((float *)script->pc)[2];
-            p->direction.z = ((float *)script->pc)[3];
+        BgLight *light = BgField_GetLight();
+        if (light) {
+            light->direction.x = ((float *)script->pc)[1];
+            light->direction.y = ((float *)script->pc)[2];
+            light->direction.z = ((float *)script->pc)[3];
         }
         script->pc += 4;
         break;
     }
     case 32: {
-        BgLight *p = BgField_GetLight();
-        if (p)
-            p->shadowColor = script->pc[1];
+        BgLight *light = BgField_GetLight();
+        if (light)
+            light->shadowColor = script->pc[1];
         script->pc += 2;
         break;
     }
     case 33: {
-        BgLight *p = BgField_GetLight();
-        if (p)
-            p->enabled = script->pc[1];
+        BgLight *light = BgField_GetLight();
+        if (light)
+            light->enabled = script->pc[1];
         script->pc += 2;
         break;
     }
     case 34: {
-        BgLight *p = BgField_GetLight();
-        if (p) {
-            p->position.x = ((float *)script->pc)[1];
-            p->position.y = ((float *)script->pc)[2];
-            p->position.z = ((float *)script->pc)[3];
+        BgLight *light = BgField_GetLight();
+        if (light) {
+            light->position.x = ((float *)script->pc)[1];
+            light->position.y = ((float *)script->pc)[2];
+            light->position.z = ((float *)script->pc)[3];
         }
         script->pc += 4;
         break;
     }
     case 35: {
-        BgFieldModel *e;
+        BgFieldModel *model;
         int i;
         script->pc = Script_ReadOpOperand(script, script->pc, &a);
-        e = (BgFieldModel *)BgField_GetModels();
-        if (e) {
+        model = (BgFieldModel *)BgField_GetModels();
+        if (model) {
             for (i = 0; i < 2; i++) {
-                if (e[i].flags & 1)
-                    SetMotionPaused(&e[i].model, *a != 0);
+                if (model[i].flags & 1)
+                    SetMotionPaused(&model[i].model, *a != 0);
             }
         }
         break;
     }
     case 36: {
-        BgFieldModel *e;
+        BgFieldModel *model;
         int i;
         script->pc = Script_ReadOpOperand(script, script->pc, &a);
-        e = (BgFieldModel *)BgField_GetModels();
+        model = (BgFieldModel *)BgField_GetModels();
         for (i = 0; i < 2; i++) {
-            if (e[i].flags & 1)
-                SetUvPaused(&e[i].model, *a != 0);
+            if (model[i].flags & 1)
+                SetUvPaused(&model[i].model, *a != 0);
         }
         break;
     }
     case 37: {
-        BgFieldModel *e;
+        BgFieldModel *model;
         int i;
         script->pc = Script_ReadOpOperand(script, script->pc, &a);
-        e = (BgFieldModel *)BgField_GetModels();
+        model = (BgFieldModel *)BgField_GetModels();
         for (i = 0; i < 2; i++) {
-            if (e[i].flags & 1)
-                SetColorPaused(&e[i].model, *a != 0);
+            if (model[i].flags & 1)
+                SetColorPaused(&model[i].model, *a != 0);
         }
         break;
     }
     case 38: {
-        BgFieldModel *e;
+        BgFieldModel *model;
         int i;
         script->pc = Script_ReadOpOperand(script, script->pc, &a);
-        e = (BgFieldModel *)BgField_GetModels();
+        model = (BgFieldModel *)BgField_GetModels();
         for (i = 0; i < 2; i++) {
-            if (e[i].flags & 1)
-                SetMaterialPaused(&e[i].model, *a != 0);
+            if (model[i].flags & 1)
+                SetMaterialPaused(&model[i].model, *a != 0);
         }
         break;
     }
     case 39: {
         void *l;
-        DesignMarker *d, *src;
+        DesignMarker *marker, *src;
         script->pc = Script_ReadOpOperands2(script, script->pc, &a, &b);
         l = (void *)BgField_GetDesign();
-        d = DesignData_FindMarkerByData((DesignData *)l, *a);
-        if (d && (src = DesignData_FindStartMarker((DesignData *)l, *b)) != 0) {
+        marker = DesignData_FindMarkerByData((DesignData *)l, *a);
+        if (marker && (src = DesignData_FindStartMarker((DesignData *)l, *b)) != 0) {
             AreaShape *sh;
-            d->position = src->position;
-            sh = AreaShape_FindByShape(d);
+            marker->position = src->position;
+            sh = AreaShape_FindByShape(marker);
             if (sh)
                 sh->owner = 0;
         }
@@ -3632,9 +3634,9 @@ inline void SetMotionPaused(Actor *actor, bool paused)
     actor->model.motionPaused = paused;
 }
 
-inline void GetNodeR(Actor *t, int k, Vec3WA &o, float a, float b, float c)
+inline void GetNodeR(Actor *actor, int k, Vec3WA &o, float a, float b, float c)
 {
-    Actor_ResolvePosition(t, k, &o, a, b, c);
+    Actor_ResolvePosition(actor, k, &o, a, b, c);
 }
 
 inline float Arg(Script *script, int k)
@@ -3853,11 +3855,11 @@ int *ScriptOp_Proc(Script *script)
         script->pc += 1;
         break;
     case 53: {
-        Actor *o;
+        Actor *actor;
         script->pc = Script_ReadOpOperand(script, script->pc, &a);
-        if (PL && (o = Actor_FindByLeader(PL)) != 0) {
-            o->secondaryAction = *a;
-            o->flags |= 0x200;
+        if (PL && (actor = Actor_FindByLeader(PL)) != 0) {
+            actor->secondaryAction = *a;
+            actor->flags |= 0x200;
         }
         break;
     }
@@ -3869,8 +3871,8 @@ int *ScriptOp_Proc(Script *script)
             switch (*a) {
             case 0: {
                 float f = Actor_GetStickTurn(PL, 0) * 57.29578f;
-                Actor *p = PL;
-                Actor_TurnToDeg(p, f + Actor_GetYaw((Actor *)p) * 57.29578f, *fb);
+                Actor *actor = PL;
+                Actor_TurnToDeg(actor, f + Actor_GetYaw((Actor *)actor) * 57.29578f, *fb);
                 script->res = 1;
                 script->res2 = 1;
             } break;
@@ -3902,14 +3904,14 @@ int *ScriptOp_Proc(Script *script)
                 }
             } break;
             case 3: {
-                Actor *o = PL->leader;
-                if (o && o->nearestTarget) {
+                Actor *actor = PL->leader;
+                if (actor && actor->nearestTarget) {
                     Vec3WA t;
                     Vec3WA *pt = &t;
                     Vec3WA p;
                     Vec3WA q;
                     Actor_GetPos(PL, &p);
-                    Actor_GetPos(o->nearestTarget, &q);
+                    Actor_GetPos(actor->nearestTarget, &q);
                     Sub(t, q, p);
                     p = t;
                     Normalize(t, p);
@@ -4053,11 +4055,11 @@ int *ScriptOp_Proc(Script *script)
     case 69:
         script->pc = Script_ReadOpOperands2(script, script->pc, &a, &b);
         {
-            Actor *p = PL;
-            Model *q = &p->model;
-            if (p) {
-                float f = q->frame;
-                Actor_PlayMotion(p, *a, *b, f);
+            Actor *actor = PL;
+            Model *model = &actor->model;
+            if (actor) {
+                float f = model->frame;
+                Actor_PlayMotion(actor, *a, *b, f);
             }
         }
         break;
@@ -4137,9 +4139,9 @@ int *ScriptOp_Proc(Script *script)
         break;
     case 101:
         if (PL) {
-            FieldObj *h = FieldObj_FindNearest(&PL->position, 0x1000, 0x10020, 0);
-            if (h) {
-                r = AreaShape_RemoveGroup((*(void **)&h->id), 1);
+            FieldObj *fieldObj = FieldObj_FindNearest(&PL->position, 0x1000, 0x10020, 0);
+            if (fieldObj) {
+                r = AreaShape_RemoveGroup((*(void **)&fieldObj->id), 1);
                 script->res = r;
                 script->res2 = r;
                 if (r) {
@@ -4160,29 +4162,29 @@ int *ScriptOp_Proc(Script *script)
     case 103:
         script->pc = Script_ReadOpOperands2(script, script->pc, &a, &b);
         if (PL) {
-            Actor *t;
+            Actor *actor;
             int k;
             int id;
             if (*a) {
                 if (!PL->partner)
                     break;
                 k = *b;
-                t = PL->partner;
+                actor = PL->partner;
             } else {
                 k = *b;
-                t = PL;
+                actor = PL;
             }
             id = 0;
             switch (k) {
             case 0:
-                id = t->fieldEffectId;
+                id = actor->fieldEffectId;
                 break;
             case 1:
-                id = t->fieldEffectGroup;
+                id = actor->fieldEffectGroup;
                 break;
             }
             if (id != -1) {
-                Vec3WA v = t->position;
+                Vec3WA v = actor->position;
                 v.y += 0.35f;
                 DungeonDamage_Show(&v, id, -1, 0, *b);
             }
@@ -4209,12 +4211,12 @@ int *ScriptOp_Proc(Script *script)
         break;
     case 106:
         if (PL) {
-            Actor *p = PL;
-            if (p->fx == 0) {
+            Actor *actor = PL;
+            if (actor->fx == 0) {
                 int id = -1;
-                id = PickId(CharaId_GetBase(p->id));
+                id = PickId(CharaId_GetBase(actor->id));
                 if (id != -1)
-                    p->fx = FieldEffect_Attach(p, id, 0x385, 3, -1.0f);
+                    actor->fx = FieldEffect_Attach(actor, id, 0x385, 3, -1.0f);
             }
         }
         script->pc += 1;
@@ -4343,29 +4345,29 @@ int *ScriptOp_Event(Script *script)
         break;
     }
     case 8: {
-        Actor *a = Actor_FindByName((const char *)(script->pc + 1));
-        if (a) {
+        Actor *actor = Actor_FindByName((const char *)(script->pc + 1));
+        if (actor) {
             memset(buf, 0, 0xFF);
-            if (a->variant >= 0)
-                sprintf(buf, D_08A1F270, Chara_GetSlot(a->id), a->variant);
+            if (actor->variant >= 0)
+                sprintf(buf, D_08A1F270, Chara_GetSlot(actor->id), actor->variant);
             else
-                sprintf(buf, D_08A1F284, Chara_GetSlot(a->id));
-            CharaData_Find(a->id);
+                sprintf(buf, D_08A1F284, Chara_GetSlot(actor->id));
+            CharaData_Find(actor->id);
             {
                 int h = (int)MotionPak_Load(buf, 0);
-                MotionSet_SetPak(((MotionSet *)a->motionSet), 5, h);
+                MotionSet_SetPak(((MotionSet *)actor->motionSet), 5, h);
             }
         }
         SKIP_STR1();
         break;
     }
     case 9: {
-        Actor *a = Actor_FindByName((const char *)(script->pc + 1));
-        if (a) {
-            int x = ((Anim *)((MotionSet *)a->motionSet)->paks)->eventPak;
+        Actor *actor = Actor_FindByName((const char *)(script->pc + 1));
+        if (actor) {
+            int x = ((Anim *)((MotionSet *)actor->motionSet)->paks)->eventPak;
             if (x) {
                 MotionPak_Release((MotionPak *)x);
-                ((Anim *)((MotionSet *)a->motionSet)->paks)->eventPak = 0;
+                ((Anim *)((MotionSet *)actor->motionSet)->paks)->eventPak = 0;
             }
         }
         SKIP_STR1();
@@ -4388,16 +4390,16 @@ int *ScriptOp_Event(Script *script)
         break;
     }
     case 12: {
-        Actor *a = Actor_FindByName((const char *)(script->pc + 1));
-        if (a)
-            Portrait_LoadEvent(a->id, 0, a->variant);
+        Actor *actor = Actor_FindByName((const char *)(script->pc + 1));
+        if (actor)
+            Portrait_LoadEvent(actor->id, 0, actor->variant);
         SKIP_STR1();
         break;
     }
     case 13: {
-        Actor *a = Actor_FindByName((const char *)(script->pc + 1));
-        if (a)
-            Portrait_FreeEvent(a->id);
+        Actor *actor = Actor_FindByName((const char *)(script->pc + 1));
+        if (actor)
+            Portrait_FreeEvent(actor->id);
         SKIP_STR1();
         break;
     }
@@ -4432,19 +4434,19 @@ int *ScriptOp_Event(Script *script)
     case 18: {
         int v = script->pc[1];
         script->pc += 2;
-        Actor *a = Actor_FindByName((const char *)script->pc);
+        Actor *actor = Actor_FindByName((const char *)script->pc);
         e = (int *)Event_Get();
         if (e) {
-            if (a) {
+            if (actor) {
                 Vec3A pos;
                 Vec3A dir;
                 Vec3A fwd;
-                Actor_GetPos(a, &pos);
+                Actor_GetPos(actor, &pos);
                 {
-                    Obj *o = ((Obj *)&a->model.matrix);
-                    float x = o->pos.x;
-                    float y = o->pos.y;
-                    float z = o->pos.z;
+                    Obj *object = ((Obj *)&actor->model.matrix);
+                    float x = object->pos.x;
+                    float y = object->pos.y;
+                    float z = object->pos.z;
                     dir.x = x;
                     dir.y = y;
                     dir.z = z;
@@ -4524,12 +4526,12 @@ int *ScriptOp_Event(Script *script)
         ids[2] = 0x11F4002;
         for (i = 0; i < 3; i++) {
             for (j = 0;; j++) {
-                Effect *m;
+                Effect *effect;
                 if (j >= FieldEffect_CountById(ids[i]))
                     break;
-                m = FieldEffect_GetById(ids[i], j);
-                if (m)
-                    m->flags = (m->flags & ~0x400) | (on << 10);
+                effect = FieldEffect_GetById(ids[i], j);
+                if (effect)
+                    effect->flags = (effect->flags & ~0x400) | (on << 10);
             }
         }
         script->pc += 1;
@@ -4544,12 +4546,12 @@ int *ScriptOp_Event(Script *script)
         ids[2] = 0x11F4002;
         for (i = 0; i < 3; i++) {
             for (j = 0;; j++) {
-                Effect *m;
+                Effect *effect;
                 if (j >= FieldEffect_CountById(ids[i]))
                     break;
-                m = FieldEffect_GetById(ids[i], j);
-                if (m)
-                    m->flags = (m->flags & ~0x400) | (on << 10);
+                effect = FieldEffect_GetById(ids[i], j);
+                if (effect)
+                    effect->flags = (effect->flags & ~0x400) | (on << 10);
             }
         }
         script->pc += 1;
@@ -4660,9 +4662,9 @@ int *ScriptOp_Event(Script *script)
     case 39: {
         int i;
         for (i = 0; i < 4; i++) {
-            DListNode *h = &g_ActorMgr.lists[i].head;
+            DListNode *node = &g_ActorMgr.lists[i].head;
             DListNode *n;
-            for (n = h->next; n != h; n = n->next) {
+            for (n = node->next; n != node; n = n->next) {
                 if (n->data)
                     ((Actor *)n->data)->assetFlags |= 8;
             }

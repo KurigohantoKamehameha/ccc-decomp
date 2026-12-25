@@ -88,13 +88,13 @@ void Model_SetColorAnim(Mo *, int *);
 
 inline Script *NewScript()
 {
-    Script *r = 0;
+    Script *script = 0;
     void *p = Mem_New(0xE0);
     if (p) {
         Script_Init((Script *)p);
-        r = (Script *)p;
+        script = (Script *)p;
     }
-    return r;
+    return script;
 }
 
 void FieldMap_Load(void *mapArg, int id, int arg2, int arg3)

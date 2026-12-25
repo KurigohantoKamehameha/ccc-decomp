@@ -38,20 +38,20 @@ inline void *operator new(unsigned int, void *p)
 
 inline Model *NewModel()
 {
-    Model *r = 0;
+    Model *model = 0;
     void *p = Heap_NewOrFail(Heap_Get(3), sizeof(Model), 0x23, 0x10, D_08A1F760, 0x9D);
     if (p)
-        r = new (p) Model;
-    return r;
+        model = new (p) Model;
+    return model;
 }
 
 inline Model *NewTaggedModel()
 {
-    Model *r = 0;
+    Model *model = 0;
     void *p = Heap_NewTaggedOrFail(Heap_Get(3), sizeof(Model), 0x23, 0x10, D_08A1F760, 0x9E);
     if (p)
-        r = new (p) Model;
-    return r;
+        model = new (p) Model;
+    return model;
 }
 
 EffectModel *EffectModel_New(EffectModel *effectModel, void *data, int size, unsigned char tagged)
@@ -64,19 +64,19 @@ EffectModel *EffectModel_New(EffectModel *effectModel, void *data, int size, uns
         effectModel->visible = 0;
         effectModel->isClone = 0;
     }
-    Model *m;
+    Model *model;
     if (tagged)
-        m = NewTaggedModel();
+        model = NewTaggedModel();
     else
-        m = NewModel();
-    if (m) {
-        m->flags |= 0x800;
-        m->data = data;
-        Model_Relocate(m);
-        Model_CreateInstanceData(m, tagged);
-        m->size = size;
-        sceKernelDcacheWritebackRange(m->data, size);
-        effectModel->model = m;
+        model = NewModel();
+    if (model) {
+        model->flags |= 0x800;
+        model->data = data;
+        Model_Relocate(model);
+        Model_CreateInstanceData(model, tagged);
+        model->size = size;
+        sceKernelDcacheWritebackRange(model->data, size);
+        effectModel->model = model;
     }
     return effectModel;
 }

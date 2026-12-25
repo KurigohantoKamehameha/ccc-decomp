@@ -29,8 +29,8 @@ void func_08970BF0(void *);
 
 void Binder_CheckErrorKind(void)
 {
-    Binder *g = Binder_Get();
-    switch (g->errorKind) {
+    Binder *binder = Binder_Get();
+    switch (binder->errorKind) {
     case 0:
         break;
     case 1:
@@ -54,7 +54,7 @@ void Binder_Init(void)
     unsigned int size;
     unsigned int need;
     void *work;
-    Binder *b = Binder_Get();
+    Binder *binder = Binder_Get();
     int a = 0;
     int c = 0;
     char *n1 = D_089BE5C0;
@@ -68,16 +68,16 @@ void Binder_Init(void)
     }
     Heap_FreeOrFail(Heap_Get(3), work);
     size = need;
-    b->work = (int)Heap_NewOrFail(Heap_Get(6), size, 3, 0x10, D_089BE5E8, 0xC7);
-    b->workSize = size;
-    func_0896F974(b, size);
+    binder->work = (int)Heap_NewOrFail(Heap_Get(6), size, 3, 0x10, D_089BE5E8, 0xC7);
+    binder->workSize = size;
+    func_0896F974(binder, size);
 }
 
 int Binder_IsSwitching(void)
 {
-    Binder *g = Binder_Get();
+    Binder *binder = Binder_Get();
     int r = 0;
-    if (g->switching != 0)
+    if (binder->switching != 0)
         r = 1;
     return r;
 }
@@ -96,9 +96,9 @@ void Binder_WaitSwitch(void)
 
 int Binder_GetFileSize(int a, int b)
 {
-    Binder *g = Binder_Get();
+    Binder *binder = Binder_Get();
     int r = 0;
-    if (func_08972DA0(g->binder, a, b))
+    if (func_08972DA0(binder->binder, a, b))
         r = 1;
     return r;
 }
@@ -106,10 +106,10 @@ int Binder_GetFileSize(int a, int b)
 int Binder_LoadFile(void *x, int a, long long b, long long c, int d, long long e)
 {
     int r;
-    Binder *t;
-    t = Binder_Get();
+    Binder *binder;
+    binder = Binder_Get();
     r = 1;
-    if (t->bindState && !func_0897AF9C(x, t->binder, a, b, c, d, e))
+    if (binder->bindState && !func_0897AF9C(x, binder->binder, a, b, c, d, e))
         r = 0;
     return r;
 }
@@ -124,34 +124,34 @@ int Binder_IsDiscReady(void)
 
 int Binder_CheckLoader(void)
 {
-    Binder *s = Binder_Get();
+    Binder *binder = Binder_Get();
     int r = 0;
     int v;
     int st;
     int busy;
-    s->errorKind = 0;
-    func_089717E4(s->bindId, &st);
+    binder->errorKind = 0;
+    func_089717E4(binder->bindId, &st);
     if (st == 6)
-        s->errorKind = 2;
-    else if (s->bindState == 2) {
-        func_08973B44(s->bindId, &busy);
+        binder->errorKind = 2;
+    else if (binder->bindState == 2) {
+        func_08973B44(binder->bindId, &busy);
         if (busy == 0) {
-            func_08971000(s->bindId, &v);
+            func_08971000(binder->bindId, &v);
             switch (v) {
             case 0:
-                s->errorKind = 1;
+                binder->errorKind = 1;
                 break;
             case 1:
-                s->errorKind = 1;
+                binder->errorKind = 1;
                 break;
             case 2:
             case 3:
-                s->errorKind = 2;
+                binder->errorKind = 2;
                 break;
             }
         }
     }
-    if (s->errorKind)
+    if (binder->errorKind)
         r = 1;
     return r;
 }
@@ -169,14 +169,14 @@ template <class T> struct R {
 
 void Binder_FallBackToDisc(void)
 {
-    Binder *x = Binder_Get();
-    void *h = (*(void **)&x->errorKind);
-    if (h && !x->errorShown) {
-        R<Binder> r(x);
+    Binder *binder = Binder_Get();
+    void *h = (*(void **)&binder->errorKind);
+    if (h && !binder->errorShown) {
+        R<Binder> r(binder);
         int ok = Install_SetMessage((int)h, 1);
-        x = r.p;
+        binder = r.p;
         if (ok) {
-            r.p = x;
+            r.p = binder;
             Binder_CheckErrorKind();
             Binder_RequestSwitch(0);
             r.p->errorShown = 1;
@@ -186,14 +186,14 @@ void Binder_FallBackToDisc(void)
 
 int Binder_Unbind(void)
 {
-    Binder *g = Binder_Get();
+    Binder *binder = Binder_Get();
     int r = 0;
-    if (g->bindId) {
-        r = criFsBinder_Unbind(g->bindId);
+    if (binder->bindId) {
+        r = criFsBinder_Unbind(binder->bindId);
         if (!r) {
-            g->bindId = 0;
-            g->bindState = 0;
-            g->usesSaved = 0;
+            binder->bindId = 0;
+            binder->bindState = 0;
+            binder->usesSaved = 0;
         }
     }
     return r;
@@ -201,18 +201,18 @@ int Binder_Unbind(void)
 
 void Binder_RequestSwitch(unsigned char flag)
 {
-    Binder *g = Binder_Get();
+    Binder *binder = Binder_Get();
     if (flag) {
-        if (g->bindState != 2) {
-            g->switching = 2;
-            g->bindState = 0;
-            g->switchState = g->usesSaved ? 2 : 1;
+        if (binder->bindState != 2) {
+            binder->switching = 2;
+            binder->bindState = 0;
+            binder->switchState = binder->usesSaved ? 2 : 1;
         }
     } else {
-        if (g->bindState != 1) {
-            g->switching = 1;
-            g->bindState = 0;
-            g->switchState = g->usesSaved ? 2 : 1;
+        if (binder->bindState != 1) {
+            binder->switching = 1;
+            binder->bindState = 0;
+            binder->switchState = binder->usesSaved ? 2 : 1;
         }
     }
     Binder_WaitSwitch();
@@ -220,50 +220,50 @@ void Binder_RequestSwitch(unsigned char flag)
 
 void Binder_UpdateSwitch(void)
 {
-    struct Binder *s = Binder_Get();
-    if (!s->switching)
+    struct Binder *binder = Binder_Get();
+    if (!binder->switching)
         return;
-    switch (s->switchState) {
+    switch (binder->switchState) {
     case 0:
         break;
     case 1:
         if (Binder_Unbind() == 0) {
             int r;
-            if (s->switching != 2)
+            if (binder->switching != 2)
                 r = Install_OpenDiscDns();
             else
                 r = Install_OpenSavedDns();
             if (r == 0) {
-                s->errorShown = 0;
-                s->switchState = 3;
+                binder->errorShown = 0;
+                binder->switchState = 3;
             }
         }
         break;
     case 2:
-        if (s->switching != 2)
-            func_08970EB4((void *)s->bindId, 2);
+        if (binder->switching != 2)
+            func_08970EB4((void *)binder->bindId, 2);
         else
-            func_08970BF0((void *)s->bindId);
-        s->errorShown = 0;
-        s->switchState = 3;
+            func_08970BF0((void *)binder->bindId);
+        binder->errorShown = 0;
+        binder->switchState = 3;
         break;
     case 3:
-        if (s->bindState == 0) {
+        if (binder->bindState == 0) {
             int st;
-            func_089717E4((int)((void *)s->bindId), &st);
+            func_089717E4((int)((void *)binder->bindId), &st);
             if (st == 2) {
-                if (s->switching == 1) {
-                    s->bindState = 1;
-                } else if (s->switching == 2) {
+                if (binder->switching == 1) {
+                    binder->bindState = 1;
+                } else if (binder->switching == 2) {
                     int tmp;
-                    func_08973B44((int)((void *)s->bindId), &tmp);
-                    s->bindState = 2;
-                    s->switchState = 0;
+                    func_08973B44((int)((void *)binder->bindId), &tmp);
+                    binder->bindState = 2;
+                    binder->switchState = 0;
                 }
-                s->switching = 0;
-                s->usesSaved = 1;
+                binder->switching = 0;
+                binder->usesSaved = 1;
             } else if (st == 6) {
-                s->switchState = !s->usesSaved ? 1 : 2;
+                binder->switchState = !binder->usesSaved ? 1 : 2;
             }
         }
         break;

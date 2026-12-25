@@ -35,21 +35,21 @@ void Shadow_RenderModelStub(Camera *camera)
 
 void Shadow_DrawTriangle(Vec4 *p, int a, unsigned int color)
 {
-    TexColorVertex *v = (TexColorVertex *)sceGuGetMemory(sizeof(TexColorVertex) * 3);
+    TexColorVertex *vertex = (TexColorVertex *)sceGuGetMemory(sizeof(TexColorVertex) * 3);
     int i;
     for (i = 0; i < 3; i++) {
-        v[i].x = p[i].x;
-        v[i].y = p[i].y;
-        v[i].z = p[i].z;
-        v[i].color = color;
+        vertex[i].x = p[i].x;
+        vertex[i].y = p[i].y;
+        vertex[i].z = p[i].z;
+        vertex[i].color = color;
     }
-    v[0].u = 0.0f;
-    v[0].v = 0.0f;
-    v[1].u = 1.0f;
-    v[1].v = 0.0f;
-    v[2].u = 1.0f;
-    v[2].v = 1.0f;
-    sceGuDrawArray(4, (void *)0x19F, 3, 0, v);
+    vertex[0].u = 0.0f;
+    vertex[0].v = 0.0f;
+    vertex[1].u = 1.0f;
+    vertex[1].v = 0.0f;
+    vertex[2].u = 1.0f;
+    vertex[2].v = 1.0f;
+    sceGuDrawArray(4, (void *)0x19F, 3, 0, vertex);
 }
 
 unsigned int *Shadow_WriteAddress(unsigned int *p, int a, int b, int c, unsigned int d)
@@ -107,19 +107,19 @@ void *Shadow_Create(Model *owner)
     return fx;
 }
 
-void Shadow_Delete(Shadow *o)
+void Shadow_Delete(Shadow *shadow)
 {
-    if (o->texture) {
-        if (o->flags & 2)
-            Edram_Delete(o->texture);
+    if (shadow->texture) {
+        if (shadow->flags & 2)
+            Edram_Delete(shadow->texture);
         else
-            Mem_FreeHeap3(o->texture);
+            Mem_FreeHeap3(shadow->texture);
     }
-    if (o->copyList)
-        Mem_FreeHeap3(o->copyList);
-    if (o) {
-        Camera_Dtor(((char *)&o->camera), 2);
-        Mem_Free(o);
+    if (shadow->copyList)
+        Mem_FreeHeap3(shadow->copyList);
+    if (shadow) {
+        Camera_Dtor(((char *)&shadow->camera), 2);
+        Mem_Free(shadow);
     }
 }
 
@@ -195,38 +195,38 @@ inline char *Back(void)
     return b;
 }
 
-inline void SetPos(TexColorVertex *v, float w, float h)
+inline void SetPos(TexColorVertex *vertex, float w, float h)
 {
-    v[0].x = 0.0f;
-    v[0].y = 0.0f;
-    v[0].z = 0.0f;
-    v[1].x = w;
-    v[1].y = 0.0f;
-    v[1].z = 0.0f;
-    v[2].x = 0.0f;
-    v[2].y = h;
-    v[2].z = 0.0f;
-    v[3].x = w;
-    v[3].y = h;
-    v[3].z = 0.0f;
+    vertex[0].x = 0.0f;
+    vertex[0].y = 0.0f;
+    vertex[0].z = 0.0f;
+    vertex[1].x = w;
+    vertex[1].y = 0.0f;
+    vertex[1].z = 0.0f;
+    vertex[2].x = 0.0f;
+    vertex[2].y = h;
+    vertex[2].z = 0.0f;
+    vertex[3].x = w;
+    vertex[3].y = h;
+    vertex[3].z = 0.0f;
 }
 
-inline void SetUv(TexColorVertex *v, float w, float h)
+inline void SetUv(TexColorVertex *vertex, float w, float h)
 {
-    v[0].u = 0.0f;
-    v[0].v = 0.0f;
-    v[1].u = w;
-    v[1].v = 0.0f;
-    v[2].u = 0.0f;
-    v[2].v = h;
-    v[3].u = w;
-    v[3].v = h;
+    vertex[0].u = 0.0f;
+    vertex[0].v = 0.0f;
+    vertex[1].u = w;
+    vertex[1].v = 0.0f;
+    vertex[2].u = 0.0f;
+    vertex[2].v = h;
+    vertex[3].u = w;
+    vertex[3].v = h;
 }
 
-inline void Col(TexColorVertex *v, unsigned c)
+inline void Col(TexColorVertex *vertex, unsigned c)
 {
     for (int i = 0; i < 4; i++)
-        v[i].color = c;
+        vertex[i].color = c;
 }
 
 struct ShadowView {
@@ -234,19 +234,19 @@ struct ShadowView {
     float x, y, z;
 };
 
-void Shadow_RenderModel(Shadow *r, ShadowView *m, unsigned int color)
+void Shadow_RenderModel(Shadow *shadow, ShadowView *m, unsigned int color)
 {
     Vec3WA t;
     Vec3WA *pt = &t;
     float rad;
     Vec3WA eye, pos, d, off, dir;
     char *ed = sceGeEdramGetAddr();
-    if (!r)
+    if (!shadow)
         return;
-    if (!r->texture)
+    if (!shadow->texture)
         return;
-    if (r->model) {
-        Model_GetBoundSphere((Model *)r->model, (Vec3 *)&off, &rad);
+    if (shadow->model) {
+        Model_GetBoundSphere((Model *)shadow->model, (Vec3 *)&off, &rad);
         rad *= 0.01f;
         off *= 0.01f;
         rad *= 0.8f;
@@ -267,21 +267,21 @@ void Shadow_RenderModel(Shadow *r, ShadowView *m, unsigned int color)
     Sub(t, eye, pos);
     d = t;
     float len = Length(d);
-    Camera_SetEye(&r->camera, (const Vec3W *)&eye);
-    Camera_SetTarget(&r->camera, (const Vec3W *)&pos);
+    Camera_SetEye(&shadow->camera, (const Vec3W *)&eye);
+    Camera_SetTarget(&shadow->camera, (const Vec3W *)&pos);
     float nr = len - rad;
     float fr = nr + rad * 2.0f;
-    Camera_SetFov(&r->camera, asinf(rad / len) * 2.0f);
-    Camera_SetNear(&r->camera, nr);
-    Camera_SetFar(&r->camera, fr);
-    Camera_ApplyViewport(&r->camera);
+    Camera_SetFov(&shadow->camera, asinf(rad / len) * 2.0f);
+    Camera_SetNear(&shadow->camera, nr);
+    Camera_SetFar(&shadow->camera, fr);
+    Camera_ApplyViewport(&shadow->camera);
     sceGuViewport(0x750, 0x798, 0x80, 0x40);
     sceGuClear(1);
-    void *mob = r->model;
+    void *mob = shadow->model;
     if (mob)
-        Model_DrawMesh(mob, r->mesh);
+        Model_DrawMesh(mob, shadow->mesh);
     sceGuCallMode(0);
-    sceGuCallList(r->copyList);
+    sceGuCallList(shadow->copyList);
     sceGuEnable(4);
     sceGuDrawBufferList((void *)1, (int *)0xD6000, 0x40);
     sceGuViewport(0x7A8, 0x7CC, 0x40, 0x20);
@@ -291,7 +291,7 @@ void Shadow_RenderModel(Shadow *r, ShadowView *m, unsigned int color)
     sceGuClearColor(0);
     sceGuClear(1);
     for (int i = 0; i < 4; i++) {
-        TexColorVertex *v = (TexColorVertex *)sceGuGetMemory(0x60);
+        TexColorVertex *vertex = (TexColorVertex *)sceGuGetMemory(0x60);
         Vec2 of[4];
         of[0].x = -0.5f;
         of[0].y = -0.5f;
@@ -301,21 +301,21 @@ void Shadow_RenderModel(Shadow *r, ShadowView *m, unsigned int color)
         of[2].y = 0.5f;
         of[3].x = 0.5f;
         of[3].y = 0.5f;
-        SetPos(v, 64.0f, 32.0f);
+        SetPos(vertex, 64.0f, 32.0f);
         for (int j = 0; j < 4; j++) {
-            v[j].x += of[i].x;
-            v[j].y += of[i].y;
-            v[j].color = color;
+            vertex[j].x += of[i].x;
+            vertex[j].y += of[i].y;
+            vertex[j].color = color;
         }
-        SetUv(v, 64.0f, 32.0f);
-        sceGuDrawArray(4, (void *)0x80019F, 4, 0, v);
+        SetUv(vertex, 64.0f, 32.0f);
+        sceGuDrawArray(4, (void *)0x80019F, 4, 0, vertex);
     }
-    sceGuCopyImage(1, 0, 0, 0x40, 0x20, 0x40, (char *)((unsigned)ed + 0xD6000u), 0, 0, 0x40, r->texture);
+    sceGuCopyImage(1, 0, 0, 0x40, 0x20, 0x40, (char *)((unsigned)ed + 0xD6000u), 0, 0, 0x40, shadow->texture);
     sceGuTexFlush();
     sceGuTexSync();
     sceGuDrawBufferList((void *)1, (int *)0xCC000, 0x80);
     sceGuBlendFunc(0, 2, 3, 0, 0);
     sceGuScissor(0, 0, 0x80, 0x40);
-    r->flags |= 1;
-    Shadow_RenderModelStub(&r->camera);
+    shadow->flags |= 1;
+    Shadow_RenderModelStub(&shadow->camera);
 }

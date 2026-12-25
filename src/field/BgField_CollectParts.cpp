@@ -36,10 +36,10 @@ struct Ent {
     void Set(char v) { on = v; }
 };
 
-inline Ent *Use(Ent *t, int i, char v)
+inline Ent *Use(Ent *entry, int i, char v)
 {
-    t[i].on = v;
-    return &t[i];
+    entry[i].on = v;
+    return &entry[i];
 }
 
 struct __attribute__((aligned(16))) A {
@@ -91,14 +91,14 @@ void BgField_CollectParts(BgField *bgField, Vec3WA *pos, float size)
     Vec3WA t;
     Vec3WA *pt = &t;
     if ((((int)g_GameState.flags) & GAME_DUNGEON) && !(((int)bgField->flags) & 2) && ((DungeonMap *)bgField->map)) {
-        DungeonMapGrid *g = ((DungeonMapGrid *)((DungeonMap *)bgField->map)->grid);
-        if (!g)
+        DungeonMapGrid *grid = ((DungeonMapGrid *)((DungeonMap *)bgField->map)->grid);
+        if (!grid)
             return;
-        float ox = g->originX, oz = g->originZ;
+        float ox = grid->originX, oz = grid->originZ;
         int cx = (int)((pos->x - ox) / size);
         int cz = (int)((pos->z - oz) / size);
-        int w = g->width;
-        int h = g->height;
+        int w = grid->width;
+        int h = grid->height;
         int r = 8;
         int x0, x1, z0, z1;
         int big = Field_HasFlag(0x80000);
@@ -131,11 +131,11 @@ void BgField_CollectParts(BgField *bgField, Vec3WA *pos, float size)
             float zero = 0.0f;
             float dist = 15.0f;
             int far1 = Field_HasFlag(0x80000);
-            DungeonMap *m = ((DungeonMap *)bgField->map);
-            void *res = m->design;
+            DungeonMap *map = ((DungeonMap *)bgField->map);
+            void *res = map->design;
             if (far1)
                 dist = 30.0f;
-            FieldModel **objs = ((FieldModel **)m->models);
+            FieldModel **objs = ((FieldModel **)map->models);
             int n = DesignData_GetPartCount((DesignData *)res);
             BgField_ClearParts((BgFieldView *)bgField);
             if (n < 11) {
@@ -145,17 +145,17 @@ void BgField_CollectParts(BgField *bgField, Vec3WA *pos, float size)
                 for (int z = z0; z < z1; z++) {
                     for (int x = x0; x < x1; x++) {
                         int at = z * w + x;
-                        Cell *c = cells + at;
-                        int num = c->n;
+                        Cell *cell = cells + at;
+                        int num = cell->n;
                         for (int k = 0; k < num; k++) {
-                            int id = c->idx[k];
+                            int id = cell->idx[k];
                             unsigned char one = 1;
-                            Ent *e = &ents[id];
-                            e->on = one;
-                            Ref *f = e->ref;
-                            if (f) {
-                                FieldModel **p = &objs[f->modelIndex];
-                                Sub(t, f->pos, *pos);
+                            Ent *entry = &ents[id];
+                            entry->on = one;
+                            Ref *ref = entry->ref;
+                            if (ref) {
+                                FieldModel **p = &objs[ref->modelIndex];
+                                Sub(t, ref->pos, *pos);
                                 d = t;
                                 d.y = zero;
                                 float len = Vfpu_Fabsf(Length(d));
@@ -163,31 +163,31 @@ void BgField_CollectParts(BgField *bgField, Vec3WA *pos, float size)
                                     len -= dist;
                                     if (!ents[k].instant) {
                                         len = 1.0f - (len - 5.0f) / 5.0f;
-                                        e->alpha = len;
+                                        entry->alpha = len;
                                         if (len < zero)
-                                            e->alpha = zero;
+                                            entry->alpha = zero;
                                         else if (len > 1.0f)
-                                            e->alpha = 1.0f;
+                                            entry->alpha = 1.0f;
                                     } else {
-                                        e->alpha = 1.0f;
+                                        entry->alpha = 1.0f;
                                     }
                                 } else {
-                                    e->alpha = 1.0f;
+                                    entry->alpha = 1.0f;
                                 }
                                 if (*p) {
                                     E1 a;
                                     if ((*p)->models) {
                                         a.model = *p;
                                         a.index = id;
-                                        a.flags = f->flags;
-                                        a.alpha = e->alpha;
-                                        a.yaw = f->yaw;
-                                        a.pos = f->pos;
+                                        a.flags = ref->flags;
+                                        a.alpha = entry->alpha;
+                                        a.yaw = ref->yaw;
+                                        a.pos = ref->pos;
                                         if (!((*p)->flags & 1)) {
-                                            if (e->alpha != 0.0f)
+                                            if (entry->alpha != 0.0f)
                                                 BgField_AddPart(bgField, a);
                                         } else {
-                                            if (e->alpha != 0.0f) {
+                                            if (entry->alpha != 0.0f) {
                                                 E2 b;
                                                 (E1 &)b = a;
                                                 BgField_AddAnimPart(bgField, b);

@@ -62,110 +62,110 @@ template <class T> static inline void Next(T *k)
 
 static inline void PutColor(int kind, unsigned int color)
 {
-    ColorCmd *k = (ColorCmd *)*g_RenderQueue;
-    k->op = 0x15;
-    k->color = color;
-    k->kind = kind;
-    Next(k);
+    ColorCmd *cmd = (ColorCmd *)*g_RenderQueue;
+    cmd->op = 0x15;
+    cmd->color = color;
+    cmd->kind = kind;
+    Next(cmd);
 }
 
 static inline void PutAmbient(unsigned int color)
 {
-    IntCmd *k = (IntCmd *)*g_RenderQueue;
-    k->op = 0x1C;
-    k->v = color;
-    Next(k);
+    IntCmd *cmd = (IntCmd *)*g_RenderQueue;
+    cmd->op = 0x1C;
+    cmd->v = color;
+    Next(cmd);
 }
 
 static inline void PutState(int state, unsigned char on)
 {
-    StateCmd *k = (StateCmd *)*g_RenderQueue;
-    k->op = 0xA;
-    k->state = state;
-    k->on = on;
-    Next(k);
+    StateCmd *cmd = (StateCmd *)*g_RenderQueue;
+    cmd->op = 0xA;
+    cmd->state = state;
+    cmd->on = on;
+    Next(cmd);
 }
 
 static inline void PutWrap(int a, int b)
 {
-    ByteCmd *k = (ByteCmd *)*g_RenderQueue;
-    k->op = 9;
-    k->a = a;
-    k->b = b;
-    Next(k);
+    ByteCmd *cmd = (ByteCmd *)*g_RenderQueue;
+    cmd->op = 9;
+    cmd->a = a;
+    cmd->b = b;
+    Next(cmd);
 }
 
 static inline void PutTexMode(unsigned int a)
 {
-    ByteCmd *k = (ByteCmd *)*g_RenderQueue;
-    k->op = 8;
-    k->a = a;
-    Next(k);
+    ByteCmd *cmd = (ByteCmd *)*g_RenderQueue;
+    cmd->op = 8;
+    cmd->a = a;
+    Next(cmd);
 }
 
 static inline void PutUv(float u, float v)
 {
-    UvCmd *k = (UvCmd *)*g_RenderQueue;
-    k->op = 7;
-    k->u = u;
-    k->v = v;
-    Next(k);
+    UvCmd *cmd = (UvCmd *)*g_RenderQueue;
+    cmd->op = 7;
+    cmd->u = u;
+    cmd->v = v;
+    Next(cmd);
 }
 
 static inline void PutBlend(int eq, int src, int dst, int fa, unsigned int fb)
 {
-    BlendCmd *k = (BlendCmd *)*g_RenderQueue;
-    k->op = 0x10;
-    k->eq = eq;
-    k->src = src;
-    k->dst = dst;
-    k->fa = fa;
-    k->fb = fb;
-    Next(k);
+    BlendCmd *cmd = (BlendCmd *)*g_RenderQueue;
+    cmd->op = 0x10;
+    cmd->eq = eq;
+    cmd->src = src;
+    cmd->dst = dst;
+    cmd->fa = fa;
+    cmd->fb = fb;
+    Next(cmd);
 }
 
 static inline void PutFilter(int a, int b)
 {
-    FilterCmd *k = (FilterCmd *)*g_RenderQueue;
-    k->op = 3;
-    k->a = a;
-    k->b = b;
-    Next(k);
+    FilterCmd *cmd = (FilterCmd *)*g_RenderQueue;
+    cmd->op = 3;
+    cmd->a = a;
+    cmd->b = b;
+    Next(cmd);
 }
 
 static inline void PutDepth(int a)
 {
-    IntCmd *k = (IntCmd *)*g_RenderQueue;
-    k->op = 2;
-    k->v = a;
-    Next(k);
+    IntCmd *cmd = (IntCmd *)*g_RenderQueue;
+    cmd->op = 2;
+    cmd->v = a;
+    Next(cmd);
 }
 
 #define Alpha(c) (((c) & 0xFF000000) >> 24)
 
-int Model_EmitMaterial(Model *o, int idx)
+int Model_EmitMaterial(Model *model, int idx)
 {
     Mat44 m;
     unsigned int col;
     int tex;
     unsigned char res = 0;
-    ModelMaterial *mat = &((ModelData *)o->data)->materials[idx];
-    o->alpha = 0xFF;
+    ModelMaterial *mat = &((ModelData *)model->data)->materials[idx];
+    model->alpha = 0xFF;
     RenderQueue_Select(0);
-    if (o->colorAnim) {
+    if (model->colorAnim) {
         col = mat->diffuse;
         if (Alpha(col) < 0xFF) {
             RenderQueue_Select(1);
             res = 1;
         } else if (!(((int)mat->flags) & 0x100))
             RenderQueue_Select(0);
-        ColorAnim_WriteColor((ColorAnim *)o->colorAnim, idx, &col, o->colorTime);
+        ColorAnim_WriteColor((ColorAnim *)model->colorAnim, idx, &col, model->colorTime);
         unsigned char a = col >> 24 & 0xFF;
         col = 0xFF000000 | (col >> 16 & 0xFF) << 16 | (col >> 8 & 0xFF) << 8 | (col & 0xFF);
         PutColor(2, col);
         PutColor(1, col);
         PutAmbient((a & 0xFF) << 24 | 0x9B9B9B);
-    } else if (o->alpha == 0xFF) {
+    } else if (model->alpha == 0xFF) {
         if (Alpha(mat->diffuse) < 0xFF || Alpha(mat->specular) < 0xFF) {
             res = 1;
             RenderQueue_Select(1);
@@ -177,17 +177,17 @@ int Model_EmitMaterial(Model *o, int idx)
     } else {
         PutColor(2, mat->diffuse);
         PutColor(1, mat->specular);
-        PutAmbient((o->alpha & 0xFF) << 24 | 0x9B9B9B);
+        PutAmbient((model->alpha & 0xFF) << 24 | 0x9B9B9B);
         res = 1;
     }
     if (mat->texture != -1) {
-        if (o->materialAnim) {
-            if (MaterialAnim_GetValue(
-                    o->materialAnim, &((ModelData *)o->data)->textures[mat->texture], &tex, o->materialTime))
-                TexRef_SetTexture(&((TexRef *)o->textures)[mat->texture], (void *)tex);
+        if (model->materialAnim) {
+            if (MaterialAnim_GetValue(model->materialAnim, &((ModelData *)model->data)->textures[mat->texture], &tex,
+                    model->materialTime))
+                TexRef_SetTexture(&((TexRef *)model->textures)[mat->texture], (void *)tex);
         }
-        TexRef_QueueImage(&((TexRef *)o->textures)[mat->texture], 0);
-        TexRef_QueueClut(&((TexRef *)o->textures)[mat->texture]);
+        TexRef_QueueImage(&((TexRef *)model->textures)[mat->texture], 0);
+        TexRef_QueueClut(&((TexRef *)model->textures)[mat->texture]);
         int u = 0, v = 0;
         if (((int)mat->flags) & 0x400)
             u = 1;
@@ -200,8 +200,8 @@ int Model_EmitMaterial(Model *o, int idx)
     }
     PutTexMode(1);
     PutState(5, 1);
-    if (o->uvAnim) {
-        if (UvAnimData_GetMatrix(o->uvAnim, idx, &m, o->uvTime))
+    if (model->uvAnim) {
+        if (UvAnimData_GetMatrix(model->uvAnim, idx, &m, model->uvTime))
             PutUv(-m.m[3][0], m.m[3][1]);
         else
             PutUv(0.0f, 0.0f);
@@ -231,7 +231,7 @@ int Model_EmitMaterial(Model *o, int idx)
         PutDepth(1);
     else
         PutDepth(0);
-    if (o->flags & 4) {
+    if (model->flags & 4) {
         unsigned char a = 1;
         if (((int)mat->flags) & 0x200)
             a = 0;

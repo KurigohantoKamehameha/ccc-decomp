@@ -25,20 +25,20 @@ struct TrailStripView {
     TrailStripView() {}
 };
 
-TrailStripView *TrailStrip_Create(float a, TrailStripView *t, Vec3WA *src, int c, int d)
+TrailStripView *TrailStrip_Create(float a, TrailStripView *trailStrip, Vec3WA *src, int c, int d)
 {
     int i;
-    if (!t)
-        t = new TrailStripView;
+    if (!trailStrip)
+        trailStrip = new TrailStripView;
     for (i = 0; i < 32; i++)
-        t->points[i] = *src;
-    t->texture = c;
-    t->color = d;
-    t->width = a;
-    t->index = 0;
-    t->count = 0;
-    TrailStrip_AddPoint((TrailStrip *)t, (const Vec3W *)src);
-    return t;
+        trailStrip->points[i] = *src;
+    trailStrip->texture = c;
+    trailStrip->color = d;
+    trailStrip->width = a;
+    trailStrip->index = 0;
+    trailStrip->count = 0;
+    TrailStrip_AddPoint((TrailStrip *)trailStrip, (const Vec3W *)src);
+    return trailStrip;
 }
 
 void TrailStrip_AddPoint(TrailStrip *trailStrip, const Vec3W *v)
@@ -85,14 +85,14 @@ void TrailStrip_DrawQuads(const Vec3WA *pts, int n, int idx, int mask, int c1, i
     if (n == 1)
         return;
     Vec3WA t, at, eye, dir, nn, cr, e, s, cr2, e2, s2;
-    GameCamera *g = g_Camera;
-    t.x = g->target.x;
-    t.y = g->target.y;
-    t.z = g->target.z;
+    GameCamera *camera = g_Camera;
+    t.x = camera->target.x;
+    t.y = camera->target.y;
+    t.z = camera->target.z;
     eye = t;
-    t.x = g->eye.x;
-    t.y = g->eye.y;
-    t.z = g->eye.z;
+    t.x = camera->eye.x;
+    t.y = camera->eye.y;
+    t.z = camera->eye.z;
     at = t;
     Sub(t, eye, at);
     dir = t;
@@ -103,7 +103,7 @@ void TrailStrip_DrawQuads(const Vec3WA *pts, int n, int idx, int mask, int c1, i
     cnt += 2;
     int size = cnt * sizeof(Vtx);
     Vtx *vb = (Vtx *)sceGuGetMemory(size);
-    Vtx *v = vb;
+    Vtx *vertex = vb;
     for (int i = 0; i < n; i++) {
         const Vec3WA *a, *b;
         if (i == n - 1) {
@@ -121,9 +121,9 @@ void TrailStrip_DrawQuads(const Vec3WA *pts, int n, int idx, int mask, int c1, i
         nn = cr;
         Normalize(cr, nn);
         nn = cr;
-        v->p = *(const Vec3 *)a;
-        v->col = c1;
-        Vtx *v2 = v + 1;
+        vertex->p = *(const Vec3 *)a;
+        vertex->col = c1;
+        Vtx *v2 = vertex + 1;
         Vec3 *q = &v2->p;
         float kk = k;
         Vec3WA *p2 = &s;
@@ -131,15 +131,15 @@ void TrailStrip_DrawQuads(const Vec3WA *pts, int n, int idx, int mask, int c1, i
         Add(e, *a, s);
         *q = *(const Vec3 *)&e;
         v2->col = c2;
-        v = v2;
-        v++;
+        vertex = v2;
+        vertex++;
         k -= step;
     }
     int nv = cnt;
     int ty = 4;
     sceGuDrawArray(ty, (void *)0x19F, nv, 0, vb);
     vb = (Vtx *)sceGuGetMemory(cnt * sizeof(Vtx));
-    v = vb;
+    vertex = vb;
     for (i = 0; i < n; i++) {
         const Vec3WA *a, *b;
         if (i == n - 1) {
@@ -156,17 +156,17 @@ void TrailStrip_DrawQuads(const Vec3WA *pts, int n, int idx, int mask, int c1, i
         nn = cr2;
         Normalize(cr2, nn);
         nn = cr2;
-        v->p = *(const Vec3 *)a;
-        v->col = c1;
-        Vtx *v2 = v + 1;
+        vertex->p = *(const Vec3 *)a;
+        vertex->col = c1;
+        Vtx *v2 = vertex + 1;
         Vec3 *q = &v2->p;
         Vec3WA *p2 = &s2;
         Scale(s2, nn, -w);
         Add(e2, *a, s2);
         *q = *(const Vec3 *)&e2;
         v2->col = c2;
-        v = v2;
-        v++;
+        vertex = v2;
+        vertex++;
         w -= step;
     }
     sceGuDrawArray(4, (void *)0x19F, cnt, 0, vb);

@@ -94,12 +94,12 @@ void Palette_Rotate(Palette *p, unsigned char row, unsigned char start, unsigned
     }
 }
 
-int Palette_GetKind(Palette *h)
+int Palette_GetKind(Palette *palette)
 {
     int r = -1;
-    if (h) {
-        if (h->count == 0x10) {
-            switch (h->format) {
+    if (palette) {
+        if (palette->count == 0x10) {
+            switch (palette->format) {
             case 0:
             case 1:
             case 2:
@@ -109,8 +109,8 @@ int Palette_GetKind(Palette *h)
                 r = 1;
                 break;
             }
-        } else if (h->count == 0x100) {
-            switch (h->format) {
+        } else if (palette->count == 0x100) {
+            switch (palette->format) {
             case 0:
             case 1:
             case 2:
@@ -125,11 +125,11 @@ int Palette_GetKind(Palette *h)
     return r;
 }
 
-int Palette_GetFormat(Palette *h)
+int Palette_GetFormat(Palette *palette)
 {
     int r = -1;
-    if (h) {
-        switch (h->format) {
+    if (palette) {
+        switch (palette->format) {
         case 0:
             r = 1;
             break;
@@ -162,13 +162,13 @@ int Palette_GetColorCount(int t)
     return 0;
 }
 
-int Palette_Copy16x16(Palette *h, void *dst)
+int Palette_Copy16x16(Palette *palette, void *dst)
 {
     if (!dst)
         return 0;
-    if (Palette_GetKind(h) != 0)
+    if (Palette_GetKind(palette) != 0)
         return 0;
-    memcpy(dst, h->colors, 0x20);
+    memcpy(dst, palette->colors, 0x20);
     return 1;
 }
 
@@ -185,33 +185,33 @@ unsigned char Palette_Copy16x32(Palette *p0, int p1)
     return 0x1;
 }
 
-int Palette_Copy256x16(Palette *h, void *dst)
+int Palette_Copy256x16(Palette *palette, void *dst)
 {
     if (!dst)
         return 0;
-    if (Palette_GetKind(h) != 2)
+    if (Palette_GetKind(palette) != 2)
         return 0;
-    memcpy(dst, h->colors, 0x200);
+    memcpy(dst, palette->colors, 0x200);
     return 1;
 }
 
-int Palette_Copy256x32(Palette *h, void *dst)
+int Palette_Copy256x32(Palette *palette, void *dst)
 {
     if (!dst)
         return 0;
-    if (Palette_GetKind(h) != 3)
+    if (Palette_GetKind(palette) != 3)
         return 0;
-    memcpy(dst, h->colors, 0x400);
+    memcpy(dst, palette->colors, 0x400);
     return 1;
 }
 
-int Palette_CopyIf16x32(void *x, Palette *h)
+int Palette_CopyIf16x32(void *x, Palette *palette)
 {
-    if (!h)
+    if (!palette)
         return 0;
-    if (Palette_GetKind(h) != 1)
+    if (Palette_GetKind(palette) != 1)
         return 0;
-    return Palette_Copy16x32(h, (int)x);
+    return Palette_Copy16x32(palette, (int)x);
 }
 
 void Palette_ToGray(void *a, void *b, int c)
@@ -386,10 +386,10 @@ void Palette_ColorToGray(int a0, int a1, void *a2, int a3)
         break;
     case 1:
         if (a3 >= 0 && a3 < n) {
-            struct Color *p = (struct Color *)a2;
-            struct Color c = p[a3];
+            struct Color *color = (struct Color *)a2;
+            struct Color c = color[a3];
             c = Color8888_ToGray(c);
-            p[a3] = c;
+            color[a3] = c;
         }
         break;
     case 2:
@@ -412,10 +412,10 @@ void Palette_ColorToGray(int a0, int a1, void *a2, int a3)
         break;
     case 3:
         if (a3 >= 0 && a3 < n) {
-            struct Color *p = (struct Color *)a2;
-            struct Color c = p[a3];
+            struct Color *color = (struct Color *)a2;
+            struct Color c = color[a3];
             c = Color8888_ToGray(c);
-            p[a3] = c;
+            color[a3] = c;
         }
         break;
     }
@@ -449,10 +449,10 @@ void Palette_ColorToSepia(int a0, int a1, void *a2, int a3)
         break;
     case 1:
         if (a3 >= 0 && a3 < n) {
-            struct Color *p = (struct Color *)a2;
-            struct Color c = p[a3];
+            struct Color *color = (struct Color *)a2;
+            struct Color c = color[a3];
             c = Color8888_ToSepia(c);
-            p[a3] = c;
+            color[a3] = c;
         }
         break;
     case 2:
@@ -475,10 +475,10 @@ void Palette_ColorToSepia(int a0, int a1, void *a2, int a3)
         break;
     case 3:
         if (a3 >= 0 && a3 < n) {
-            struct Color *p = (struct Color *)a2;
-            struct Color c = p[a3];
+            struct Color *color = (struct Color *)a2;
+            struct Color c = color[a3];
             c = Color8888_ToSepia(c);
-            p[a3] = c;
+            color[a3] = c;
         }
         break;
     }

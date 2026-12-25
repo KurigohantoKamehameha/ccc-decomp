@@ -113,7 +113,7 @@ static inline u64 Clamp(u64 v, u64 lo, u64 hi)
     return v < lo ? lo : (hi < v ? hi : v);
 }
 
-void SaveData_FormatDetail(void *self, char *out, Save *o)
+void SaveData_FormatDetail(void *self, char *out, Save *save)
 {
     u64 pad[2];
     u64 *pp = pad;
@@ -130,21 +130,21 @@ void SaveData_FormatDetail(void *self, char *out, Save *o)
     char *d;
     int hours, mins, flag;
     char c;
-    u64 h = o->playTime / D_08A1D178 / D_08A1D180;
+    u64 h = save->playTime / D_08A1D178 / D_08A1D180;
     int low = h < D_08A1D218;
-    title = o->familyName;
+    title = save->familyName;
     if (low)
         hours = D_08A1D218;
     else
         hours = D_08A1D220 < h ? D_08A1D220 : h;
-    mins = Clamp(o->playTime / D_08A1D178 % D_08A1D180 / D_08A1D188, D_08A1D218, D_08A1D228);
+    mins = Clamp(save->playTime / D_08A1D178 % D_08A1D180 / D_08A1D188, D_08A1D218, D_08A1D228);
     flag = Var_Get(VAR_CHAPTER);
     if (!title[0] || SaveData_IsClearData()) {
         sprintf(text, brief, hours, mins);
     } else if (!flag) {
-        sprintf(text, mid, title, o->givenName, sexes[o->playerProfile], o->nickName, hours, mins);
+        sprintf(text, mid, title, save->givenName, sexes[save->playerProfile], save->nickName, hours, mins);
     } else {
-        int cls = o->servantId;
+        int cls = save->servantId;
         if (cls == 0x11 || cls == 0x12 || cls == 0x13 || cls == 0x14 || cls == 0x26) {
             int idx = 0;
             switch (cls) {
@@ -161,10 +161,10 @@ void SaveData_FormatDetail(void *self, char *out, Save *o)
                 idx = 4;
                 break;
             }
-            sprintf(text, full, title, o->givenName, sexes[o->playerProfile], o->nickName, o->servantLevel, names[idx],
-                hours, mins);
+            sprintf(text, full, title, save->givenName, sexes[save->playerProfile], save->nickName, save->servantLevel,
+                names[idx], hours, mins);
         } else {
-            sprintf(text, mid, title, o->givenName, sexes[o->playerProfile], o->nickName, hours, mins);
+            sprintf(text, mid, title, save->givenName, sexes[save->playerProfile], save->nickName, hours, mins);
         }
     }
     s = text;
@@ -238,15 +238,15 @@ void SaveData_FormatTitle(int unused, char *out, void *o)
     name = D_08A1D1FC;
     found = 0;
     unsigned int k = 0;
-    Pair *p = D_08B6C488;
+    Pair *pair = D_08B6C488;
     do {
         k++;
-        if (p->id == id) {
-            name = p->name;
+        if (pair->id == id) {
+            name = pair->name;
             found = 1;
             break;
         }
-        p++;
+        pair++;
     } while (k < 86);
     if (SaveData_IsClearData())
         sprintf(buf, D_08A1D200);

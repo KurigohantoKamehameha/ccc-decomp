@@ -30,7 +30,7 @@ extern "C" {
 extern Off D_08A29888[21];
 }
 
-void Shadow_DrawOnGround(Shadow *o, CollisionMesh *collisionMesh, int *seen, int unused, void *a, float alpha)
+void Shadow_DrawOnGround(Shadow *shadow, CollisionMesh *collisionMesh, int *seen, int unused, void *a, float alpha)
 {
     Vec3WA v[3];
     Mat4A m;
@@ -38,21 +38,21 @@ void Shadow_DrawOnGround(Shadow *o, CollisionMesh *collisionMesh, int *seen, int
     Vec3WA *pts = ((Vec3WA *)collisionMesh->vertices);
     int gx, gz;
     int i, k;
-    if (o->texture) {
+    if (shadow->texture) {
         Mat4A *proj;
         Vfpu_Mat4Identity(&bias);
         bias.m[0] = 0.5f;
         bias.m[5] = -0.5f;
         bias.m[8] = 0.5f;
         bias.m[9] = 0.5f;
-        proj = (Mat4A *)Camera_GetProjection(&o->camera);
-        Mat4A *view = (Mat4A *)Camera_GetView(&o->camera);
+        proj = (Mat4A *)Camera_GetProjection(&shadow->camera);
+        Mat4A *view = (Mat4A *)Camera_GetView(&shadow->camera);
         Vfpu_Mat4Mul(&m, proj, view);
         Vfpu_Mat4Mul(&m, &bias, &m);
         sceGuSetMatrix(3, &m);
         Vfpu_Mat4Identity(&m);
         sceGuSetMatrix(2, &m);
-        sceGuTexImage(0, 0x40, 0x20, 0x40, o->texture);
+        sceGuTexImage(0, 0x40, 0x20, 0x40, shadow->texture);
         int px = (int)((Act *)a)->x;
         int pz = (int)((Act *)a)->z;
         gx = (int)((float)px - collisionMesh->originX);
@@ -60,7 +60,7 @@ void Shadow_DrawOnGround(Shadow *o, CollisionMesh *collisionMesh, int *seen, int
         for (i = 0; i < 21; i++) {
             int x = gx + D_08A29888[i].x;
             int z;
-            Cell *c;
+            Cell *cell;
             if (x < 0)
                 continue;
             if (x > collisionMesh->width - 1)
@@ -70,15 +70,15 @@ void Shadow_DrawOnGround(Shadow *o, CollisionMesh *collisionMesh, int *seen, int
                 continue;
             if (z > collisionMesh->depth - 1)
                 continue;
-            c = &((Cell *)collisionMesh->cells)[z * collisionMesh->width + gx + D_08A29888[i].x];
-            for (k = 0; k < c->n; k++)
-                seen[c->idx[k]] = 0;
+            cell = &((Cell *)collisionMesh->cells)[z * collisionMesh->width + gx + D_08A29888[i].x];
+            for (k = 0; k < cell->n; k++)
+                seen[cell->idx[k]] = 0;
         }
         {
             for (i = 0; i < 21; i++) {
                 int x = gx + D_08A29888[i].x;
                 int z;
-                Cell *c;
+                Cell *cell;
                 if (x < 0)
                     continue;
                 if (x > collisionMesh->width - 1)
@@ -88,16 +88,16 @@ void Shadow_DrawOnGround(Shadow *o, CollisionMesh *collisionMesh, int *seen, int
                     continue;
                 if (z > collisionMesh->depth - 1)
                     continue;
-                c = &((Cell *)collisionMesh->cells)[z * collisionMesh->width + gx + D_08A29888[i].x];
-                for (k = 0; k < c->n; k++) {
-                    int id = c->idx[k];
-                    Tri *t = &((Tri *)collisionMesh->triangles)[id];
+                cell = &((Cell *)collisionMesh->cells)[z * collisionMesh->width + gx + D_08A29888[i].x];
+                for (k = 0; k < cell->n; k++) {
+                    int id = cell->idx[k];
+                    Tri *triangle = &((Tri *)collisionMesh->triangles)[id];
                     if (seen[id] == 0) {
                         int col;
                         seen[id] = 1;
-                        v[0] = pts[t->c];
-                        v[1] = pts[t->b];
-                        v[2] = pts[t->a];
+                        v[0] = pts[triangle->c];
+                        v[1] = pts[triangle->b];
+                        v[2] = pts[triangle->a];
                         v[0].y += 0.01f;
                         v[1].y += 0.01f;
                         v[2].y += 0.01f;

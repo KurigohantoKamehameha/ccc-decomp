@@ -16,16 +16,16 @@ typedef struct Arena {
 
 void EffectHeap_Init(char *buf, int size)
 {
-    Arena *a;
+    Arena *arena;
     D_08AF08A8 = buf;
     D_08A2A3B4 = size;
     memset(D_08AF08A8, 0, D_08A2A3B4);
-    a = (Arena *)D_08AF08A8;
+    arena = (Arena *)D_08AF08A8;
     size = D_08A2A3B4;
-    g_EffectHeap = (EffectHeapBlock *)a;
-    a->size = size;
-    a->self = a;
-    a->magic = 0xBCBCBCBC;
+    g_EffectHeap = (EffectHeapBlock *)arena;
+    arena->size = size;
+    arena->self = arena;
+    arena->magic = 0xBCBCBCBC;
 }
 
 void *EffectHeap_New(unsigned int n)
@@ -35,30 +35,30 @@ void *EffectHeap_New(unsigned int n)
     int wrapped = 0;
     EffectHeapBlock *head = g_EffectHeap;
     EffectHeapBlock *prev = head;
-    EffectHeapBlock *p = prev->next;
+    EffectHeapBlock *block = prev->next;
     for (;;) {
-        if (p->size >= size) {
-            if (p->size == size) {
-                prev->next = p->next;
+        if (block->size >= size) {
+            if (block->size == size) {
+                prev->next = block->next;
             } else {
-                p->size -= size;
-                p = (EffectHeapBlock *)((char *)p + p->size);
-                p->size = size;
+                block->size -= size;
+                block = (EffectHeapBlock *)((char *)block + block->size);
+                block->size = size;
             }
-            r = p + 1;
+            r = block + 1;
             g_EffectHeap = prev;
-            p->magic = 0xABABABAB;
+            block->magic = 0xABABABAB;
             break;
         }
-        if (p == p->next)
+        if (block == block->next)
             break;
-        if (head->next == p) {
+        if (head->next == block) {
             if (wrapped)
                 break;
             wrapped = 1;
         }
-        prev = p;
-        p = p->next;
+        prev = block;
+        block = block->next;
     }
     return r;
 }
@@ -66,33 +66,33 @@ void *EffectHeap_New(unsigned int n)
 void EffectHeap_Free(void *ap)
 {
     EffectHeapBlock *bp;
-    EffectHeapBlock *p;
+    EffectHeapBlock *block;
     if (ap == 0)
         return;
     bp = (EffectHeapBlock *)ap - 1;
     if (bp->magic != 0xABABABAB)
         return;
-    for (p = g_EffectHeap; !(bp > p && bp < p->next); p = p->next)
-        if (p >= p->next && (bp > p || bp < p->next))
+    for (block = g_EffectHeap; !(bp > block && bp < block->next); block = block->next)
+        if (block >= block->next && (bp > block || bp < block->next))
             break;
-    if ((EffectHeapBlock *)((char *)bp + bp->size) == p->next) {
-        bp->size += p->next->size;
-        bp->next = p->next->next;
+    if ((EffectHeapBlock *)((char *)bp + bp->size) == block->next) {
+        bp->size += block->next->size;
+        bp->next = block->next->next;
         bp->magic = 0xBCBCBCBC;
-        if (p == p->next) {
+        if (block == block->next) {
             bp->next = bp;
             g_EffectHeap = bp;
             return;
         }
     } else {
-        bp->next = p->next;
+        bp->next = block->next;
         bp->magic = 0xBCBCBCBC;
     }
-    if ((EffectHeapBlock *)((char *)p + p->size) == bp) {
-        p->size += bp->size;
-        p->next = bp->next;
+    if ((EffectHeapBlock *)((char *)block + block->size) == bp) {
+        block->size += bp->size;
+        block->next = bp->next;
     } else {
-        p->next = bp;
+        block->next = bp;
     }
-    g_EffectHeap = p;
+    g_EffectHeap = block;
 }

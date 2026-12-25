@@ -13,13 +13,13 @@
 bool FieldDialog_Create(void)
 {
     if (!g_FieldDialog) {
-        struct FieldDialog *r = 0;
+        struct FieldDialog *dialog = 0;
         struct FieldDialog *p = (struct FieldDialog *)Mem_New(0x180);
         if (p) {
             FieldDialog_Ctor(p);
-            r = p;
+            dialog = p;
         }
-        g_FieldDialog = r;
+        g_FieldDialog = dialog;
     }
     return g_FieldDialog != 0;
 }

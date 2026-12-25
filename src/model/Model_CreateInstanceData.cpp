@@ -42,15 +42,15 @@ void *__vec_new(void *, int, int, void *(*)(void *));
 
 inline struct TexRef *NewPool(int m)
 {
-    struct TexRef *r = 0;
+    struct TexRef *texture = 0;
     int n;
     int p = (int)Heap3_NewArrayTagged((n = m) * sizeof(struct TexRef) + g_ArrayHeaderSize, 1);
     if (p) {
         int zd = g_ArrayHeaderSize;
-        r = (struct TexRef *)func_0898854C(
+        texture = (struct TexRef *)func_0898854C(
             (char *)(p + zd), n, sizeof(struct TexRef), (void *(*)(void *))TexRef_Ctor, 0);
     }
-    return r;
+    return texture;
 }
 
 void Model_CreateInstanceData(Model *model, unsigned char tagged)

@@ -64,20 +64,20 @@ struct RecTab {
     Rec v[1];
 };
 
-static inline int HasI(Rec *v, int i, int j)
+static inline int HasI(Rec *record, int i, int j)
 {
     int on = 0;
     if (j >= 0 && j < 32) {
-        if (v[i].items[0] & (1 << j))
+        if (record[i].items[0] & (1 << j))
             on = 1;
     } else if (j >= 32 && j < 64) {
-        if (v[i].items[1] & (1 << (j - 32)))
+        if (record[i].items[1] & (1 << (j - 32)))
             on = 1;
     } else if (j >= 64 && j < 96) {
-        if (v[i].items[2] & (1 << (j - 64)))
+        if (record[i].items[2] & (1 << (j - 64)))
             on = 1;
     } else if (j >= 96 && j < 128) {
-        if (v[i].items[3] & (1 << (j - 96)))
+        if (record[i].items[3] & (1 << (j - 96)))
             on = 1;
     }
     return on;
@@ -87,29 +87,29 @@ bool FieldDirectory_Find(int id, FieldDirectory *out)
 {
     if (!(*(int **)&g_FieldDirList) || !((int *)g_FieldFileList))
         return 0;
-    ItemTab *q = (ItemTab *)((int *)g_FieldFileList);
+    ItemTab *table = (ItemTab *)((int *)g_FieldFileList);
     int cnt = *((int *)g_FieldFileList);
     RecTab *rl = (RecTab *)(*(int **)&g_FieldDirList);
-    Item *it = q->v;
+    Item *it = table->v;
     int rn = *(*(int **)&g_FieldDirList);
-    Rec *v = rl->v;
+    Rec *record = rl->v;
     for (int i = 0; i < rn; i++) {
-        if (v[i].id == id) {
+        if (record[i].id == id) {
             int n = 0, m = 0;
             for (int j = 0; j < cnt; j++)
-                if (HasI(v, i, j)) {
+                if (HasI(record, i, j)) {
                     memcpy(&((Item *)&out->entries)[n], &it[j], sizeof(Item));
                     n++;
                 }
             m = 0;
             for (int j = 0; j < 64; j++) {
                 if (j >= 0 && j < 32) {
-                    if (v[i].text[0] & (1 << j)) {
+                    if (record[i].text[0] & (1 << j)) {
                         char buf[0x80];
                         TEXTS(buf)
                     }
                 } else if (j >= 32 && j < 64) {
-                    if (v[i].text[1] & (1 << (j - 32))) {
+                    if (record[i].text[1] & (1 << (j - 32))) {
                         char buf[0x80];
                         TEXTS(buf)
                     }
@@ -117,8 +117,9 @@ bool FieldDirectory_Find(int id, FieldDirectory *out)
             }
             out->nameCount = m;
             out->fileCount = n;
-            out->hasServantVariant = (v[i].text[0] & 1) || (v[i].text[1] & 0x100) || (v[i].text[1] & 0x200);
-            out->hasVarVariant = (v[i].text[0] & 2) != 0;
+            out->hasServantVariant =
+                (record[i].text[0] & 1) || (record[i].text[1] & 0x100) || (record[i].text[1] & 0x200);
+            out->hasVarVariant = (record[i].text[0] & 2) != 0;
             break;
         }
     }

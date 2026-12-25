@@ -3,21 +3,21 @@
 #include "game/mob_part.h"
 
 extern "C" {
-void Mob_MoveRootParts(MobLayout *s, Vec3 *d)
+void Mob_MoveRootParts(MobLayout *layout, Vec3 *d)
 {
     int i;
-    if (s == 0 || ((MobPart *)s->parts) == 0)
+    if (layout == 0 || ((MobPart *)layout->parts) == 0)
         return;
-    for (i = 0; i < s->count; i++) {
-        MobPart *p = &((MobPart *)s->parts)[i];
-        if ((p->flags & 1) && p->parent == -1) {
-            p->x += d->x;
-            p->baseX = p->x;
-            p->y += d->y;
-            p->baseY = p->y;
-            p->z += d->z;
-            p->baseZ = p->z;
-            p->flags |= 2;
+    for (i = 0; i < layout->count; i++) {
+        MobPart *part = &((MobPart *)layout->parts)[i];
+        if ((part->flags & 1) && part->parent == -1) {
+            part->x += d->x;
+            part->baseX = part->x;
+            part->y += d->y;
+            part->baseY = part->y;
+            part->z += d->z;
+            part->baseZ = part->z;
+            part->flags |= 2;
         }
     }
 }

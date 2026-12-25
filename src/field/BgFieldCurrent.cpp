@@ -144,10 +144,10 @@ void BgField_SetCurrentModelFlags(int p0, int p1)
 
 BgLight *BgField_GetLight(void)
 {
-    BgField *p = (BgField *)BgField_Get();
-    if (!p)
+    BgField *bgField = (BgField *)BgField_Get();
+    if (!bgField)
         return 0;
-    return &p->light;
+    return &bgField->light;
 }
 
 struct S1;
@@ -181,34 +181,34 @@ int BgField_GetLightBox(void)
 
 void *BgField_GetFog(void)
 {
-    BgField *p = (BgField *)BgField_Get();
-    if (!p)
+    BgField *bgField = (BgField *)BgField_Get();
+    if (!bgField)
         return 0;
-    return ((char *)&p->fogEnabled);
+    return ((char *)&bgField->fogEnabled);
 }
 
 void *BgField_GetWave(void)
 {
-    BgField *p = (BgField *)BgField_Get();
-    if (!p)
+    BgField *bgField = (BgField *)BgField_Get();
+    if (!bgField)
         return 0;
-    return p->wave;
+    return bgField->wave;
 }
 
 void *BgField_GetPoisonRate(void)
 {
-    BgField *p = (BgField *)BgField_Get();
-    if (!p)
+    BgField *bgField = (BgField *)BgField_Get();
+    if (!bgField)
         return 0;
-    return ((char *)&p->poisonRate);
+    return ((char *)&bgField->poisonRate);
 }
 
 int BgField_GetBaseAmbient(void)
 {
-    BgField *p = (BgField *)BgField_Get();
-    if (!p)
+    BgField *bgField = (BgField *)BgField_Get();
+    if (!bgField)
         return 0;
-    return p->baseAmbient;
+    return bgField->baseAmbient;
 }
 
 void BgField_StartCurrentModelFade(int a, int b, float x, float y)
@@ -303,25 +303,25 @@ inline void Se(int id, bool f = false)
     Sound_PlaySeIndex((Sound *)g_Sound, id, f, 0, 0x7F, 0x40);
 }
 
-void BgField_CheckTrapsAt(BgField *bgField, Actor *a, float size)
+void BgField_CheckTrapsAt(BgField *bgField, Actor *actor, float size)
 {
     if (!(bgField->flags & 4) || !(((int)g_GameState.flags) & GAME_DUNGEON) || !(bgField->flags & 1) ||
         !((DungeonMap *)bgField->map))
         return;
     if (!(Field_Get() + 0x160))
         return;
-    DungeonMapGrid *g = ((DungeonMapGrid *)((DungeonMap *)bgField->map)->grid);
-    float ox = g->originX, oz = g->originZ;
-    int c1 = (int)((a->position.x - ox) / size);
-    int h = g->height;
-    int c0 = g->width;
-    int c2 = (int)((a->position.z - oz) / size);
+    DungeonMapGrid *grid = ((DungeonMapGrid *)((DungeonMap *)bgField->map)->grid);
+    float ox = grid->originX, oz = grid->originZ;
+    int c1 = (int)((actor->position.x - ox) / size);
+    int h = grid->height;
+    int c0 = grid->width;
+    int c2 = (int)((actor->position.z - oz) / size);
     DesignData_GetPartCount((DesignData *)(((DungeonMap *)bgField->map)->design));
     if (c1 < 0 || c1 >= c0 || c2 < 0 || c2 >= h)
         return;
-    DungeonMap *m = ((DungeonMap *)bgField->map);
-    Ent *ents = ((Ent *)m->entries);
-    BlockCell *cells = ((BlockCell *)m->cells);
+    DungeonMap *map = ((DungeonMap *)bgField->map);
+    Ent *ents = ((Ent *)map->entries);
+    BlockCell *cells = ((BlockCell *)map->cells);
     if (!ents)
         return;
     int k = c0 * c2 + c1;
@@ -332,24 +332,24 @@ void BgField_CheckTrapsAt(BgField *bgField, Actor *a, float size)
                 continue;
             int fx = 0x22C3000;
             Se(0x20F);
-            FieldEffect_SpawnAt(fx, &a->position);
-            FieldEffect_SpawnAt(0x2000050, &a->position);
+            FieldEffect_SpawnAt(fx, &actor->position);
+            FieldEffect_SpawnAt(0x2000050, &actor->position);
             FieldStatus_Add(-1, 3, 0, 0);
-            FieldTrap_SpawnPoison(a);
+            FieldTrap_SpawnPoison(actor);
             FieldTrap_SetPoisonOn();
-            a->stateFlags |= 0x20;
-            a->reactions |= 0x80;
+            actor->stateFlags |= 0x20;
+            actor->reactions |= 0x80;
         } else if (fl & 0x2000000) {
             if (FieldTrap_IsStanOn())
                 continue;
             int fx = 0x22C3000;
             Se(0x210);
-            FieldEffect_SpawnAt(fx, &a->position);
-            FieldEffect_SpawnAt(0x200005A, &a->position);
-            a->safeTime = 0x3C;
-            FieldTrap_SpawnStanTrap(a);
-            a->stateFlags |= 0x20;
-            a->reactions |= 0x100;
+            FieldEffect_SpawnAt(fx, &actor->position);
+            FieldEffect_SpawnAt(0x200005A, &actor->position);
+            actor->safeTime = 0x3C;
+            FieldTrap_SpawnStanTrap(actor);
+            actor->stateFlags |= 0x20;
+            actor->reactions |= 0x100;
             FieldTrap_SetStanOn();
             FieldStatus_Add(-1, 4, 0, 0);
         } else if (fl & 0x4000000) {
@@ -357,7 +357,7 @@ void BgField_CheckTrapsAt(BgField *bgField, Actor *a, float size)
                 continue;
             int fx = 0x22C300A;
             Se(0x211);
-            FieldEffect_SpawnAt(fx, &a->position);
+            FieldEffect_SpawnAt(fx, &actor->position);
             BgField_SpawnGroundEffect(bgField);
             FieldTrap_SetZoneOn();
             FieldStatus_Add(-1, 0x2E, 0, 0);
@@ -400,31 +400,31 @@ int BgField_CheckWalkable(BgField *self, Vec3 *pos, float radius)
     if (!self->map)
         return -1;
     {
-        Prop *p = (Prop *)BgField_PartsBegin(self);
+        Prop *prop = (Prop *)BgField_PartsBegin(self);
         Prop *end = (Prop *)BgField_PartsEnd(self);
-        if (p != end) {
+        if (prop != end) {
             radius *= 0.5f;
             do {
-                if (pos->x >= p->pos.x - radius && pos->x < p->pos.x + radius && pos->z >= p->pos.z - radius &&
-                    pos->z < p->pos.z + radius) {
-                    if (!strstr(p->res->name, D_08A20174)) {
-                        int f = p->flags;
+                if (pos->x >= prop->pos.x - radius && pos->x < prop->pos.x + radius && pos->z >= prop->pos.z - radius &&
+                    pos->z < prop->pos.z + radius) {
+                    if (!strstr(prop->res->name, D_08A20174)) {
+                        int f = prop->flags;
                         if ((f & 0x2000) && !(f & 0x10000) && !(f & 0x40000) && !(f & 0x80000) && !(f & 0x100000) &&
                             !(f & 0x200000) && !(f & 0x400000) && !(f & 0x800000))
                             return 0;
                     }
                 }
-                p++;
-            } while (p != end);
+                prop++;
+            } while (prop != end);
         }
     }
     {
-        Door *d = (Door *)BgField_AnimPartsBegin(self);
+        Door *door = (Door *)BgField_AnimPartsBegin(self);
         Door *end = (Door *)BgField_AnimPartsEnd(self);
         maxZ = minZ = maxX = minX = 0.0f;
-        for (; d != end; d++) {
-            FieldModel *res = d->res;
-            float a = d->angle * 57.29578f;
+        for (; door != end; door++) {
+            FieldModel *res = door->res;
+            float a = door->angle * 57.29578f;
             if (a > 0.0f && a < 90.0f)
                 a = 0.0f;
             else if (a > 90.0f && a < 180.0f)
@@ -435,43 +435,43 @@ int BgField_CheckWalkable(BgField *self, Vec3 *pos, float radius)
                 a = -90.0f;
             if (strstr(res->name, D_08A20180)) {
                 if (a == 0.0f || a == -180.0f || a == 180.0f) {
-                    minX = d->pos.x - 2.0f;
-                    minZ = d->pos.z - 0.5f;
-                    maxX = d->pos.x + 2.0f;
-                    maxZ = d->pos.z + 0.5f;
+                    minX = door->pos.x - 2.0f;
+                    minZ = door->pos.z - 0.5f;
+                    maxX = door->pos.x + 2.0f;
+                    maxZ = door->pos.z + 0.5f;
                 } else if (a == -90.0f || a == 90.0f) {
-                    minX = d->pos.x - 0.5f;
-                    minZ = d->pos.z - 2.0f;
-                    maxX = d->pos.x + 0.5f;
-                    maxZ = d->pos.z + 2.0f;
+                    minX = door->pos.x - 0.5f;
+                    minZ = door->pos.z - 2.0f;
+                    maxX = door->pos.x + 0.5f;
+                    maxZ = door->pos.z + 2.0f;
                 }
             } else {
                 if (a == 0.0f) {
-                    minX = d->pos.x - 2.0f;
-                    minZ = d->pos.z - 4.0f;
-                    maxX = d->pos.x + 2.0f;
-                    maxZ = d->pos.z;
+                    minX = door->pos.x - 2.0f;
+                    minZ = door->pos.z - 4.0f;
+                    maxX = door->pos.x + 2.0f;
+                    maxZ = door->pos.z;
                 } else if (a == -180.0f || a == 180.0f) {
-                    minX = d->pos.x - 2.0f;
-                    minZ = d->pos.z;
-                    maxX = d->pos.x + 2.0f;
-                    maxZ = d->pos.z + 4.0f;
+                    minX = door->pos.x - 2.0f;
+                    minZ = door->pos.z;
+                    maxX = door->pos.x + 2.0f;
+                    maxZ = door->pos.z + 4.0f;
                 } else if (a == 90.0f) {
-                    minX = d->pos.x - 4.0f;
-                    minZ = d->pos.z - 2.0f;
-                    maxX = d->pos.x;
-                    maxZ = d->pos.z + 2.0f;
+                    minX = door->pos.x - 4.0f;
+                    minZ = door->pos.z - 2.0f;
+                    maxX = door->pos.x;
+                    maxZ = door->pos.z + 2.0f;
                 } else if (a == -90.0f) {
-                    minX = d->pos.x;
-                    minZ = d->pos.z - 2.0f;
-                    maxX = d->pos.x + 4.0f;
-                    maxZ = d->pos.z + 2.0f;
+                    minX = door->pos.x;
+                    minZ = door->pos.z - 2.0f;
+                    maxX = door->pos.x + 4.0f;
+                    maxZ = door->pos.z + 2.0f;
                 }
             }
             if (pos->x >= minX && pos->x < maxX && pos->z >= minZ && pos->z < maxZ) {
                 if (res && res->models && (res->flags & 1))
                     return 0;
-                if ((d->flags & 0x2000) && !(d->flags & 0x10000))
+                if ((door->flags & 0x2000) && !(door->flags & 0x10000))
                     return 0;
             }
         }

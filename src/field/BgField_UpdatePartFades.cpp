@@ -28,12 +28,12 @@ void BgField_UpdatePartFades(BgField *bgField, Vec3WA *pos, float size)
     Vec3WA *pt = &t;
     if ((((int)g_GameState.flags) & GAME_DUNGEON) && pos && ((DungeonMap *)bgField->map) &&
         ((DungeonMap *)bgField->map)->design) {
-        DungeonMapGrid *g = ((DungeonMapGrid *)((DungeonMap *)bgField->map)->grid);
-        int cx = (int)((pos->x - g->originX) / size);
-        float oz = g->originZ;
+        DungeonMapGrid *grid = ((DungeonMapGrid *)((DungeonMap *)bgField->map)->grid);
+        int cx = (int)((pos->x - grid->originX) / size);
+        float oz = grid->originZ;
         int cz = (int)((pos->z - oz) / size);
-        int w = g->width;
-        int h = g->height;
+        int w = grid->width;
+        int h = grid->height;
         int r = 8;
         int x0, x1, z0, z1;
         if (Field_HasFlag(0x80000))
@@ -75,13 +75,13 @@ void BgField_UpdatePartFades(BgField *bgField, Vec3WA *pos, float size)
                 for (int z = z0; z < z1; z++) {
                     for (int x = x0; x < x1; x++) {
                         int at = z * w + x;
-                        BlockCell *c = cells + at;
-                        int num = c->count;
+                        BlockCell *cell = cells + at;
+                        int num = cell->count;
                         for (int k = 0; k < num; k++) {
-                            Ent *e = &ents[c->indices[k]];
-                            e->on = 1;
-                            if (e->pos) {
-                                Sub(t, *e->pos, *pos);
+                            Ent *entry = &ents[cell->indices[k]];
+                            entry->on = 1;
+                            if (entry->pos) {
+                                Sub(t, *entry->pos, *pos);
                                 d = t;
                                 d.y = zero;
                                 float len = Vfpu_Fabsf(Length(d));
@@ -89,14 +89,14 @@ void BgField_UpdatePartFades(BgField *bgField, Vec3WA *pos, float size)
                                     len -= dist;
                                     if (!(len < 5.0f)) {
                                         len = 1.0f - (len - 5.0f) / 5.0f;
-                                        e->a = len;
+                                        entry->a = len;
                                         if (len < zero)
-                                            e->a = zero;
+                                            entry->a = zero;
                                     } else {
-                                        e->a = 1.0f;
+                                        entry->a = 1.0f;
                                     }
                                 } else {
-                                    e->a = 1.0f;
+                                    entry->a = 1.0f;
                                 }
                             }
                         }
