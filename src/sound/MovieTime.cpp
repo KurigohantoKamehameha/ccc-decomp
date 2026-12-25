@@ -7,7 +7,6 @@
 
 extern "C" {
 extern float sceDisplayGetFramePerSec(void);
-extern char D_08A1D2C8[];
 }
 
 template <class T> struct R {
@@ -30,7 +29,7 @@ int MovieTime_Init(MovieTime *movieTime, int video, int audio, int capacity)
     movieTime->video = video;
     movieTime->audio = audio;
     movieTime->buffer = (int *)0;
-    buf = Heap_NewOrFail(Heap_Get(3), hn.v * 4, 2, 0x10, D_08A1D2C8, 0x9D);
+    buf = Heap_NewOrFail(Heap_Get(3), hn.v * 4, 2, 0x10, "p:/Game2/Fate/Fate//IePSPlib/System/IePSPMemory.h", 0x9D);
     movieTime = hs.p;
     movieTime->buffer = (int *)buf;
     capacity = hn.v;

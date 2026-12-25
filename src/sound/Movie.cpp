@@ -48,14 +48,7 @@ extern int D_08ADFCC0;
 extern int D_08ADFD00;
 extern int D_08ADFD40;
 extern const long long D_08A1D230;
-extern const char D_08A1D240[1];
-extern const char D_08A1D274[1];
-extern const char D_08A1D278[1];
-extern const char D_08A1D280[1];
 extern const char D_08A1D298[1];
-extern const char D_08A1D29C[1];
-extern const char D_08A1D2AC[1];
-extern const char D_08A1D2B8[1];
 extern char _ctype_[];
 int sceMpegInit(void);
 int sceMpegRingbufferQueryMemSize(int);
@@ -76,9 +69,6 @@ int sceMpegAvcDecodeStopYCbCr(...);
 extern const float D_08A1D348[];
 extern char D_08ADFDC0[];
 extern const short D_08A1D354[];
-extern const char D_08A1D360[1];
-extern const char D_08A1D36C[1];
-extern const char D_08A1D380[1];
 int sceKernelCreateSema(const char *, int, int, int, void *);
 int sceKernelCreateEventFlag(const char *, int, int, void *);
 int sceMpegAvcQueryYCbCrSize(void *, int, int, int, int *);
@@ -87,7 +77,6 @@ void *sceGeEdramGetAddr(void);
 int sceMpegRingbufferPut(void *, int, int);
 void sceKernelDelayThread(int);
 void sceKernelExitThread(int);
-extern char D_08A21108[1];
 }
 
 int Movie_ReadSectors(void *buf, int sectors, void *arg2)
@@ -399,9 +388,11 @@ int Movie_Init(const char *name)
     memSize = sceMpegQueryMemSize(0);
     if (memSize < 0)
         goto fail;
-    if (!(g_MovieRingBuffer = Heap_NewOrFail(Heap_Get(3), ringSize, 2, 0x10, D_08A1D240, 0x9D)))
+    if (!(g_MovieRingBuffer = Heap_NewOrFail(
+              Heap_Get(3), ringSize, 2, 0x10, "p:/Game2/Fate/Fate//IePSPlib/System/IePSPMemory.h", 0x9D)))
         goto fail;
-    if (!(g_MovieMpegWork = Heap_NewOrFail(Heap_Get(3), memSize, 2, 0x10, D_08A1D240, 0x9D)))
+    if (!(g_MovieMpegWork = Heap_NewOrFail(
+              Heap_Get(3), memSize, 2, 0x10, "p:/Game2/Fate/Fate//IePSPlib/System/IePSPMemory.h", 0x9D)))
         goto fail;
     if (sceMpegRingbufferConstruct(
             &g_MovieMpegRing, 0x3C0, g_MovieRingBuffer, ringSize, (void *)Movie_ReadSectors, &D_08ADFD40))
@@ -415,10 +406,10 @@ int Movie_Init(const char *name)
     sceMpegAvcDecodeMode(&g_MovieMpeg, &D_08ADFD44);
     memset(path, 0, sizeof(path));
     memset(upper, 0, sizeof(upper));
-    sprintf(upper, D_08A1D274, name);
+    sprintf(upper, "%s", name);
     for (cursor = upper; *cursor; cursor++)
         *cursor = ((_ctype_ + 1)[*cursor] & 2 ? *cursor - 0x20 : *cursor);
-    sprintf(path, D_08A1D278, D_08A1D280, upper);
+    sprintf(path, "%s%s", "disc0:/PSP_GAME/USRDIR/", upper);
     if (!(g_MovieFile = func_0897E9C8(0, path, D_08A1D298)))
         goto fail;
     g_MovieInitFlags |= 8;
@@ -438,47 +429,54 @@ int Movie_Init(const char *name)
     if (g_MovieHasAudio == 1) {
         if (sceMpegQueryAtracEsSize(&g_MovieMpeg, &esSize, &outSize))
             goto fail;
-        g_MovieAtracEsBuffer = Heap_NewOrFail(Heap_Get(3), esSize, 2, 0x40, D_08A1D240, 0x9D);
+        g_MovieAtracEsBuffer =
+            Heap_NewOrFail(Heap_Get(3), esSize, 2, 0x40, "p:/Game2/Fate/Fate//IePSPlib/System/IePSPMemory.h", 0x9D);
         if (!g_MovieAtracEsBuffer)
             goto fail;
         if (sceMpegInitAu(&g_MovieMpeg, g_MovieAtracEsBuffer, &D_08ADFD00))
             goto fail;
     }
-    accessUnits = g_MovieAccessUnits = Heap_NewOrFail(Heap_Get(3), 0x10, 2, 0x10, D_08A1D240, 0x9D);
+    accessUnits = g_MovieAccessUnits =
+        Heap_NewOrFail(Heap_Get(3), 0x10, 2, 0x10, "p:/Game2/Fate/Fate//IePSPlib/System/IePSPMemory.h", 0x9D);
     if (!accessUnits)
         goto fail;
     MovieVideo_SetSize(
         (MovieVideo *)accessUnits, (int)g_MovieStreams[0], (int)&D_08ADFCC0, (int)g_MovieStreams[1], (int)&D_08ADFD00);
-    sync = g_MovieSync = (MovieSync *)Heap_NewOrFail(Heap_Get(3), 8, 2, 0x10, D_08A1D240, 0x9D);
+    sync = g_MovieSync =
+        (MovieSync *)Heap_NewOrFail(Heap_Get(3), 8, 2, 0x10, "p:/Game2/Fate/Fate//IePSPlib/System/IePSPMemory.h", 0x9D);
     if (!sync)
         goto fail;
     MovieSync_Init((MovieSync *)sync);
-    movieVideo = g_MovieVideo = (MovieVideo *)Heap_NewOrFail(Heap_Get(3), 0x40, 2, 0x10, D_08A1D240, 0x9D);
+    movieVideo = g_MovieVideo = (MovieVideo *)Heap_NewOrFail(
+        Heap_Get(3), 0x40, 2, 0x10, "p:/Game2/Fate/Fate//IePSPlib/System/IePSPMemory.h", 0x9D);
     if (!movieVideo)
         goto fail;
     if (Movie_InitFrameBuffer((MovieVideo *)movieVideo, &g_MovieMpeg, 4, D_08ADFD44.pixelMode, (int)g_MovieSync) < 0)
         goto fail;
     if (g_MovieHasAudio == 1) {
-        audio = g_MovieAudio = (MovieAudio *)Heap_NewOrFail(Heap_Get(3), 0x28, 2, 0x10, D_08A1D240, 0x9D);
+        audio = g_MovieAudio = (MovieAudio *)Heap_NewOrFail(
+            Heap_Get(3), 0x28, 2, 0x10, "p:/Game2/Fate/Fate//IePSPlib/System/IePSPMemory.h", 0x9D);
         if (!audio)
             goto fail;
         if (MovieAudio_Init((MovieAudio *)audio, outSize, 4, (int)g_MovieSync) < 0)
             goto fail;
     }
-    ring = g_MovieRing = (MovieRing *)Heap_NewOrFail(Heap_Get(3), 0x10, 2, 0x10, D_08A1D240, 0x9D);
+    ring = g_MovieRing = (MovieRing *)Heap_NewOrFail(
+        Heap_Get(3), 0x10, 2, 0x10, "p:/Game2/Fate/Fate//IePSPlib/System/IePSPMemory.h", 0x9D);
     if (!ring)
         goto fail;
     if (MovieRing_Setup((MovieRing *)ring, (int)&g_MovieMpegRing, (int)g_MovieSync) < 0)
         goto fail;
-    movieTime = g_MovieTime = (MovieTime *)Heap_NewOrFail(Heap_Get(3), 0x20, 2, 0x10, D_08A1D240, 0x9D);
+    movieTime = g_MovieTime = (MovieTime *)Heap_NewOrFail(
+        Heap_Get(3), 0x20, 2, 0x10, "p:/Game2/Fate/Fate//IePSPlib/System/IePSPMemory.h", 0x9D);
     if (!movieTime)
         goto fail;
     if (MovieTime_Init((MovieTime *)movieTime, (int)g_MovieVideo, (int)g_MovieAudio, 6) < 0)
         goto fail;
-    g_MovieVideoThread = sceKernelCreateThread(D_08A1D29C, (void *)MovieVideo_ThreadMain, 0x3F, 0x1000, 0, 0);
-    g_MovieReadThread = sceKernelCreateThread(D_08A1D2AC, (void *)Movie_FillRing, 0x41, 0x800, 0, 0);
+    g_MovieVideoThread = sceKernelCreateThread("displayThread", (void *)MovieVideo_ThreadMain, 0x3F, 0x1000, 0, 0);
+    g_MovieReadThread = sceKernelCreateThread("readThread", (void *)Movie_FillRing, 0x41, 0x800, 0, 0);
     if (g_MovieHasAudio == 1)
-        g_MovieAudioThread = sceKernelCreateThread(D_08A1D2B8, (void *)MovieAudio_ThreadMain, 0x3D, 0x800, 0, 0);
+        g_MovieAudioThread = sceKernelCreateThread("soundThread", (void *)MovieAudio_ThreadMain, 0x3D, 0x800, 0, 0);
     if (func_0897EACC((void *)g_MovieFile, start, 0) < D_08A1D230)
         goto fail;
     if (g_MovieHasAudio == 1)
@@ -722,10 +720,10 @@ int Movie_InitFrameBuffer(MovieVideo *movieVideo, void *mpeg, int count, int for
     movieVideo->mpeg = (void *)mpeg;
     movieVideo->frameCount = count;
     movieVideo->thread = sync;
-    movieVideo->sema = sceKernelCreateSema(D_08A1D360, 0, 1, 1, 0);
-    movieVideo->event = sceKernelCreateEventFlag(D_08A1D36C, 0x200, 0, 0);
-    movieVideo->frames =
-        (void *)((void **)Heap_NewOrFail(Heap_Get(3), movieVideo->frameCount * 4, 2, 0x10, D_08A1D380, 0x9D));
+    movieVideo->sema = sceKernelCreateSema("lockSema", 0, 1, 1, 0);
+    movieVideo->event = sceKernelCreateEventFlag("display_delay_flag", 0x200, 0, 0);
+    movieVideo->frames = (void *)((void **)Heap_NewOrFail(
+        Heap_Get(3), movieVideo->frameCount * 4, 2, 0x10, "p:/Game2/Fate/Fate//IePSPlib/System/IePSPMemory.h", 0x9D));
     if (!((void **)movieVideo->frames)) {
         ret = -1;
         goto fail;
@@ -736,7 +734,8 @@ int Movie_InitFrameBuffer(MovieVideo *movieVideo, void *mpeg, int count, int for
     if (ret)
         goto fail;
     for (i = 0; i < movieVideo->frameCount; i++) {
-        ((void **)movieVideo->frames)[i] = Heap_NewOrFail(Heap_Get(3), size, 2, 0x40, D_08A1D380, 0x9D);
+        ((void **)movieVideo->frames)[i] =
+            Heap_NewOrFail(Heap_Get(3), size, 2, 0x40, "p:/Game2/Fate/Fate//IePSPlib/System/IePSPMemory.h", 0x9D);
         if (!((void **)movieVideo->frames)[i]) {
             ret = -1;
             goto fail;
@@ -747,7 +746,8 @@ int Movie_InitFrameBuffer(MovieVideo *movieVideo, void *mpeg, int count, int for
         if (ret)
             goto fail;
     }
-    movieVideo->times = (void *)(Heap_NewOrFail(Heap_Get(3), movieVideo->frameCount * 4, 2, 0x10, D_08A1D380, 0x9D));
+    movieVideo->times = (void *)(Heap_NewOrFail(
+        Heap_Get(3), movieVideo->frameCount * 4, 2, 0x10, "p:/Game2/Fate/Fate//IePSPlib/System/IePSPMemory.h", 0x9D));
     if (!((void *)movieVideo->times)) {
         ret = -1;
         goto fail;
@@ -836,7 +836,7 @@ void Movie_StartDemo(void *owner)
         char buf[0x80];
         int demoId = g_GameState.demoId;
         memset(buf, 0, sizeof(buf));
-        sprintf(buf, D_08A21108, demoId);
+        sprintf(buf, "movie/demo%02d.pmf", demoId);
         Movie_Play((int)buf);
         GameFlow_RequestNext((GameFlow *)GameFlow_Get());
         ((O *)owner)->done = 1;

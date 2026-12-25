@@ -19,8 +19,6 @@ extern int D_08A2A170;
 extern int func_08999F68(int, int, int, void *);
 int func_08999EF8(int, int);
 int sceKernelCreateSema(const char *, int, int, int, void *);
-extern const char D_08A1D3B8[1];
-extern const char D_08A1D3C8[1];
 }
 
 int MovieAudio_Reset(MovieAudio *movieAudio)
@@ -195,9 +193,9 @@ int MovieAudio_Init(MovieAudio *movieAudio, int size, int count, int sync)
         ret = -1;
         goto fail;
     }
-    movieAudio->sema = sceKernelCreateSema(D_08A1D3B8, 0, 1, 1, 0);
-    movieAudio->buffers =
-        (void *)((void **)Heap_NewOrFail(Heap_Get(3), movieAudio->bufferCount * 4, 2, 0x10, D_08A1D3C8, 0x9D));
+    movieAudio->sema = sceKernelCreateSema("sound_lockSema", 0, 1, 1, 0);
+    movieAudio->buffers = (void *)((void **)Heap_NewOrFail(
+        Heap_Get(3), movieAudio->bufferCount * 4, 2, 0x10, "p:/Game2/Fate/Fate//IePSPlib/System/IePSPMemory.h", 0x9D));
     if (!((void **)movieAudio->buffers)) {
         ret = -1;
         goto fail;
@@ -205,20 +203,22 @@ int MovieAudio_Init(MovieAudio *movieAudio, int size, int count, int sync)
     for (i = 0; i < movieAudio->bufferCount; i++)
         ((void **)movieAudio->buffers)[i] = 0;
     for (i = 0; i < movieAudio->bufferCount; i++) {
-        ((void **)movieAudio->buffers)[i] =
-            Heap_NewOrFail(Heap_Get(3), movieAudio->bufferSize, 2, 0x40, D_08A1D3C8, 0x9D);
+        ((void **)movieAudio->buffers)[i] = Heap_NewOrFail(
+            Heap_Get(3), movieAudio->bufferSize, 2, 0x40, "p:/Game2/Fate/Fate//IePSPlib/System/IePSPMemory.h", 0x9D);
         if (!((void **)movieAudio->buffers)[i]) {
             ret = -1;
             goto fail;
         }
     }
-    movieAudio->times = (void *)(Heap_NewOrFail(Heap_Get(3), movieAudio->bufferCount * 4, 2, 0x10, D_08A1D3C8, 0x9D));
+    movieAudio->times = (void *)(Heap_NewOrFail(
+        Heap_Get(3), movieAudio->bufferCount * 4, 2, 0x10, "p:/Game2/Fate/Fate//IePSPlib/System/IePSPMemory.h", 0x9D));
     if (!((void *)movieAudio->times)) {
         ret = -1;
         goto fail;
     }
     for (i = 0; i < 2; i++) {
-        g_MovieAudioOutput[i] = Heap_NewOrFail(Heap_Get(3), movieAudio->bufferSize, 2, 0x10, D_08A1D3C8, 0x9D);
+        g_MovieAudioOutput[i] = Heap_NewOrFail(
+            Heap_Get(3), movieAudio->bufferSize, 2, 0x10, "p:/Game2/Fate/Fate//IePSPlib/System/IePSPMemory.h", 0x9D);
         if (!g_MovieAudioOutput[i])
             goto fail;
     }

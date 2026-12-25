@@ -6,8 +6,6 @@
 #include "game/mutex_funcs.h"
 
 extern "C" {
-extern char D_08A1D300[1];
-extern char D_08A1D334[1];
 int sceKernelCreateEventFlag(const char *, int, int, int);
 extern int sceKernelDeleteEventFlag(int id);
 extern int sceKernelClearEventFlag(int, int);
@@ -18,12 +16,12 @@ extern int sceDisplayWaitVblankStart();
 
 inline void *operator new(unsigned int n, int h)
 {
-    return Heap_NewOrFail(Heap_Get(h), n, 2, 0x10, D_08A1D300, 0x9D);
+    return Heap_NewOrFail(Heap_Get(h), n, 2, 0x10, "p:/Game2/Fate/Fate//IePSPlib/System/IePSPMemory.h", 0x9D);
 }
 
 inline void *operator new(unsigned int n, void *h, int l)
 {
-    return Heap_NewOrFail(h, n, 2, 0x10, D_08A1D300, l);
+    return Heap_NewOrFail(h, n, 2, 0x10, "p:/Game2/Fate/Fate//IePSPlib/System/IePSPMemory.h", l);
 }
 
 int MovieSync_Init(MovieSync *movieSync)
@@ -36,7 +34,7 @@ int MovieSync_Init(MovieSync *movieSync)
     else {
         result = Mutex_Init(((MovieFlags *)movieSync->buffer));
         if (result >= 0) {
-            movieSync->flag = sceKernelCreateEventFlag(D_08A1D334, 0x200, 0, 0);
+            movieSync->flag = sceKernelCreateEventFlag("control_waitFlag", 0x200, 0, 0);
             goto done;
         }
     }
