@@ -52,6 +52,7 @@
 #include "game/actor_kinds.h"
 #include "game/ai_events.h"
 #include "game/actor_fade.h"
+#include "game/chara_ids.h"
 
 extern "C" {
 
@@ -168,21 +169,21 @@ FORCE_INLINE void SetFoundActorYaw(Script *script, int *pc, int *&address)
     script->pc += 1;
 }
 
-FORCE_INLINE void SpawnNpcModel(Script *script, int *pc, int *&kind, int *&slot, int *&variant)
+FORCE_INLINE void SpawnNpcModel(Script *script, int *pc, int *&kind, int *&linkId, int *&levelArg)
 {
     int shouldSpawn = 1;
-    int option = 0;
-    script->pc = Script_ReadOpOperands2(script, pc, &kind, &slot);
-    script->pc = Script_ReadOperand(script, script->pc, &variant);
+    int level = 0;
+    script->pc = Script_ReadOpOperands2(script, pc, &kind, &linkId);
+    script->pc = Script_ReadOperand(script, script->pc, &levelArg);
     int charaId = Chara_FindIdByName((const char *)script->pc);
     if (CharaId_IsServant(charaId) && g_Save.servantId != charaId)
         shouldSpawn = 0;
     if (shouldSpawn) {
-        option = *variant;
-        if (option == -1)
-            option = 1;
+        level = *levelArg;
+        if (level == -1)
+            level = 1;
         Actor *actor = Chara_LoadModel(
-            1, *kind, charaId, *slot, CharaParam_FindIndex(charaId), 1, 0, option, 0, -1, 1, 0, 0, 0, 0);
+            1, *kind, charaId, *linkId, CharaParam_FindIndex(charaId), 1, 0, level, 0, -1, 1, 0, 0, 0, 0);
         if (actor) {
             actor->flags |= ACTOR_USES_AI | ACTOR_NO_FIELD_COLLISION | ACTOR_IMMOVABLE | 1;
             if (g_GameState.flags & GAME_DUNGEON) {
@@ -778,12 +779,12 @@ FORCE_INLINE void TurnToCurrentTrigger(Script *script, int *pc)
     SetResult(script, turning);
 }
 
-FORCE_INLINE void SetParamLevel(Script *script, int *pc, int *&level)
+FORCE_INLINE void SetParamLevel(Script *script, int *pc, int *&charaId)
 {
-    script->pc = Script_ReadOpOperand(script, pc, &level);
+    script->pc = Script_ReadOpOperand(script, pc, &charaId);
     Actor *actor = ReadActor(script);
     if (actor)
-        Chara_SetParamLevel(actor, *level);
+        Chara_SetParamLevel(actor, *charaId);
 }
 
 FORCE_INLINE void SuspendAllLookAt(Script *script)
@@ -954,6 +955,7 @@ FORCE_INLINE void MakePartners(Script *script, int *pc)
     master->partner = partner;
     partner->leader = master;
     master->flags |= ACTOR_IS_MASTER;
+    // Original bug: this flag belongs to the partner.
     master->flags |= ACTOR_IS_PARTNER;
 }
 
@@ -1252,6 +1254,7 @@ FORCE_INLINE void LookAtPosition(Script *script, int *pc, Actor *noActor)
     float y = ((float *)pc)[4];
     float z = ((float *)pc)[6];
     if (Actor_FindByName((const char *)(pc + 7)))
+        // Original bug: noActor is always 0; the actor found above is meant.
         Actor_LookAtPoint(noActor, x, y, z);
     script->pc += 7;
     SkipName(script);
@@ -1267,6 +1270,7 @@ FORCE_INLINE void LookAtActorPosition(Script *script, int *pc, Actor *noActor)
     Actor *target = Actor_FindByName((const char *)pc);
     if (actor && target) {
         Vec3WA *position = Actor_BackupPos(target);
+        // Original bug: noActor is always 0; actor is meant.
         Actor_LookAtPoint(noActor, position->x, position->y, position->z);
     }
     SkipName(script);
@@ -1531,7 +1535,7 @@ FORCE_INLINE void FinishSubMapChange(Script *script, Pos3W &servantPosition, Pos
     Field_LoadMapTextures(BgField_GetId());
     int servantId = g_Save.servantId;
     int paramIndex = CharaParam_FindIndex(servantId);
-    int kind = 1;
+    int kind = ACTOR_KIND_SERVANT;
     int none = -1;
     int costume = g_Save.servantCostume;
     CharaPack_Spawn(
@@ -1551,7 +1555,7 @@ FORCE_INLINE void SwapCostumePart2(Script *script, int *pc, int *&enabled)
         Actor *player = Actor_FindById(g_Save.playerId);
         if (!player)
             return;
-        if (player->id != 1)
+        if (player->id != CHARA_WOMAN)
             return;
         g_SavedCostumePart2 = player->costumeTextures.part2;
         int part0 = Actor_GetCostumePart0(player);
@@ -1560,7 +1564,7 @@ FORCE_INLINE void SwapCostumePart2(Script *script, int *pc, int *&enabled)
         Actor *player = Actor_FindById(g_Save.playerId);
         if (!player)
             return;
-        if (player->id != 1)
+        if (player->id != CHARA_WOMAN)
             return;
         if (Actor_GetCostumePart2(player) != 5)
             return;
@@ -1573,7 +1577,7 @@ FORCE_INLINE void HideChosenServant(Script *script)
 {
     g_Save.chosenServantId = g_Save.servantId;
     g_Save.chosenServantCostume = g_Save.servantCostume;
-    g_Save.servantId = 0x26;
+    g_Save.servantId = CHARA_ELIZABETH_PARTNER;
     g_Save.servantCostume = -1;
     script->pc += 1;
 }
@@ -2103,10 +2107,10 @@ FORCE_INLINE void PlaceSpawnedServant(Actor *servant, Actor *player, int charaId
             Chara_FillMp(servant, 0, 0);
         servant->flags |= ACTOR_USES_AI | ACTOR_ALWAYS_ACTIVE;
     } else {
-        Actor *previous = (Actor *)Chara_GetSlot(charaId);
+        const char *name = (const char *)Chara_GetSlot(charaId);
         Chara_FillMp(servant, 0, 0);
-        if (previous)
-            Actor_ShowByName((const char *)previous, 0);
+        if (name)
+            Actor_ShowByName(name, 0);
     }
 }
 

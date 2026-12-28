@@ -241,13 +241,13 @@ void BgField_SetCurrentModelScroll(int index, float speed)
     BgField_SetModelScroll(speed, bgField, index);
 }
 
-void BgField_StartCurrentPaletteAnim(int index, int texId, int row, int start, int backwards, int count, float speed)
+void BgField_StartCurrentPaletteAnim(int index, int texName, int row, int start, int backwards, int count, float speed)
 {
     int bgField = BgField_Get();
     if (bgField == 0) {
         return;
     }
-    BgField_StartPaletteAnim((BgField *)bgField, index, texId, row, start, backwards, count, speed);
+    BgField_StartPaletteAnim((BgField *)bgField, index, texName, row, start, backwards, count, speed);
 }
 
 void BgField_SetCurrentModelFrame(int index, int frame)

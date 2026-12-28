@@ -36,7 +36,7 @@
 using namespace vec_ops;
 
 extern "C" {
-void DungeonHud_DrawNumberAt(Vec4 *, float, int, int, int, int, int, int);
+void DungeonHud_DrawNumberAt(float, Vec4 *, int, int, int, int, int, int);
 }
 
 void Proc_UpdateAnimations(void)
@@ -576,7 +576,7 @@ void Proc_Render3D(void)
                 continue;
             if (Event_IsActive())
                 continue;
-            DungeonHud_DrawNumberAt((Vec4 *)&actor->position, actor->settings->radius, Chara_GetHp(actor),
+            DungeonHud_DrawNumberAt(actor->settings->radius, (Vec4 *)&actor->position, Chara_GetHp(actor),
                 Chara_GetMaxHp(actor), Chara_GetMp(actor), Chara_GetMaxMp(actor), Chara_GetLevel(actor),
                 (int)(255.0f - actor->fadeStep / (float)ACTOR_FADE_STEPS * 255.0f));
         }

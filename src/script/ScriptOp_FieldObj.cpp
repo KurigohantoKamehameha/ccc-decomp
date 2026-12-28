@@ -136,7 +136,7 @@ FORCE_INLINE void AimAtFoundActor(float *&sideways, float *&height)
 }
 
 FORCE_INLINE void SpawnByName(
-    Script *script, int *&a, int *&b, Vec3WA &pos, Vec3WA &scale, Vec3WA &rot, int &au0, int &au1)
+    Script *script, int *&a, int *&b, Vec3WA &pos, Vec3WA &scale, Vec3WA &rot, int &scriptId, int &entry)
 {
     script->pc = Script_ReadOpOperands2(script, script->pc, &a, &b);
     float *p = (float *)script->pc;
@@ -151,8 +151,8 @@ FORCE_INLINE void SpawnByName(
     rot.z = p[5] * 0.017453292f;
     FieldObj *fieldObj = 0;
     Vec3WA *ps = &scale;
-    if (FieldObj_FindScriptEntry(-1, (const char *)(p + 6), &au0, &au1)) {
-        fieldObj = FieldObj_New(g_FieldObjLists[*a], au0, au1, &pos, ps, &rot, 0, 0);
+    if (FieldObj_FindScriptEntry(-1, (const char *)(p + 6), &scriptId, &entry)) {
+        fieldObj = FieldObj_New(g_FieldObjLists[*a], scriptId, entry, &pos, ps, &rot, 0, 0);
         strcpy(fieldObj->name, (char *)script->pc + 0x18);
     } else if (BgField_GetDesign()) {
         int i;
@@ -234,10 +234,10 @@ FORCE_INLINE void SetObjectId(Script *script, int *&address, int *&id)
         fieldObj->id = *id;
 }
 
-FORCE_INLINE void LoadModel(Script *script, int *&arg, int *&count)
+FORCE_INLINE void LoadModel(Script *script, int *&instanceCount, int *&loadFlags)
 {
-    script->pc = Script_ReadOpOperands2(script, script->pc, &arg, &count);
-    int model = (int)FieldModel_New((char *)script->pc, *arg, (short)*count, 0, 1.0f);
+    script->pc = Script_ReadOpOperands2(script, script->pc, &instanceCount, &loadFlags);
+    int model = (int)FieldModel_New((char *)script->pc, *instanceCount, (short)*loadFlags, 0, 1.0f);
     script->res2 = script->res = model;
     SkipString(script);
 }
@@ -369,14 +369,14 @@ FORCE_INLINE void SetMoveTarget(Script *script, int *&mode, float *&distance, fl
     }
 }
 
-FORCE_INLINE void StartTrail(Script *script, int *&arg, int *&arg2, float *&arg3)
+FORCE_INLINE void StartTrail(Script *script, int *&color, int *&edgeColor, float *&width)
 {
-    script->pc = Script_ReadOpOperands2(script, script->pc, &arg, &arg2);
-    script->pc = Script_ReadOperand(script, script->pc, (int **)&arg3);
+    script->pc = Script_ReadOpOperands2(script, script->pc, &color, &edgeColor);
+    script->pc = Script_ReadOperand(script, script->pc, (int **)&width);
     void *trail = 0;
     void *memory = Mem_New(0x280);
     if (memory) {
-        TrailTask_Ctor(memory, &SELF->position, *arg, *arg2, *arg3);
+        TrailTask_Ctor(memory, &SELF->position, *color, *edgeColor, *width);
         trail = memory;
     }
     script->res2 = script->res = (int)trail;
@@ -733,9 +733,9 @@ int *ScriptOp_FieldObj(Script *script)
         Vec3WA pos;
         Vec3WA scale;
         Vec3WA rot;
-        int au0;
-        int au1;
-        SpawnByName(script, a, b, pos, scale, rot, au0, au1);
+        int scriptId;
+        int entry;
+        SpawnByName(script, a, b, pos, scale, rot, scriptId, entry);
         break;
     }
     case 4: {
@@ -812,6 +812,7 @@ int *ScriptOp_FieldObj(Script *script)
             bonePosition.y = matrix.m[13];
             bonePosition.z = matrix.m[14];
             bonePosition.w = 1.0f;
+            // Original bug: this function gives the upper corner first, so the two are swapped.
             Model_GetBounds(model, (Vec4 *)&boundsMin, (Vec4 *)&boundsMax);
             Vfpu_Mat4Identity(&matrix);
             Vfpu_Mat4Translate(&matrix, &matrix, &bonePosition);
@@ -919,8 +920,8 @@ int *ScriptOp_FieldObj(Script *script)
         break;
     }
     case 25: {
-        float *arg3;
-        StartTrail(script, a, b, arg3);
+        float *width;
+        StartTrail(script, a, b, width);
         break;
     }
     case 26:
@@ -1126,14 +1127,14 @@ int *ScriptOp_FieldObj(Script *script)
         const char *name = (const char *)(script->pc + 1);
         int n;
         script->pc = AFTER_STRING(script->pc, n = strlen(name) + 1, 0);
-        int *q = script->pc;
-        int k = q[1];
-        float x = ((float *)q)[2];
-        float y = ((float *)q)[3];
-        float z = ((float *)q)[4];
-        int e = q[5];
-        Pos3W v(x, y, z);
-        FieldObj_MoveByName(name, k, v, e);
+        int *args = script->pc;
+        int id = args[1];
+        float x = ((float *)args)[2];
+        float y = ((float *)args)[3];
+        float z = ((float *)args)[4];
+        int duration = args[5];
+        Pos3W position(x, y, z);
+        FieldObj_MoveByName(name, id, position, duration);
         script->pc += 6;
         break;
     }
@@ -1141,10 +1142,10 @@ int *ScriptOp_FieldObj(Script *script)
         const char *name = (const char *)(script->pc + 1);
         int n;
         script->pc = AFTER_STRING(script->pc, n = strlen(name) + 1, 0);
-        int *q = script->pc;
-        int k = q[1];
-        Pos3W v(((float *)q)[2], ((float *)q)[3], ((float *)q)[4]);
-        FieldObj_SetPosByName(name, k, v);
+        int *args = script->pc;
+        int id = args[1];
+        Pos3W position(((float *)args)[2], ((float *)args)[3], ((float *)args)[4]);
+        FieldObj_SetPosByName(name, id, position);
         script->pc += 5;
         break;
     }

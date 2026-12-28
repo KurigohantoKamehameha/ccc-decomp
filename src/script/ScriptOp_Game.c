@@ -187,11 +187,11 @@ FORCE_INLINE void SetMyRoomIconVisible(Script *script)
 FORCE_INLINE void PlayMyRoomMotion(Script *script)
 {
     int motion = script->pc[1];
-    int first = script->pc[2];
-    int second = script->pc[3];
+    int tryPlay = script->pc[2];
+    int loop = script->pc[3];
     void *room = MyRoom_Get();
     if (room)
-        MyRoom_PlayMotion(room, motion, first != 0, second != 0);
+        MyRoom_PlayMotion(room, motion, tryPlay != 0, loop != 0);
     script->pc += 4;
 }
 
@@ -832,7 +832,7 @@ int *ScriptOp_Game(Script *script)
         script->pc += 1;
         break;
     case 184:
-        if (IfModel_IsLoaded())
+        if (IfModel_IsLoading())
             return 0;
         script->pc += 1;
         break;

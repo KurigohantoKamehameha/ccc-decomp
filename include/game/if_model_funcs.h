@@ -11,7 +11,7 @@ void IfModel_Close(void);
 void *IfModel_Ctor(IfModel *model, int index, int loop, int priority);
 void IfModel_Draw(IfModel *model);
 void IfModel_Dtor(IfModel *model, int flags);
-int IfModel_IsLoaded(void);
+int IfModel_IsLoading(void);
 int IfModel_IsMotionDone(void);
 int IfModel_IsOpen(void);
 void IfModel_LoadAssets(IfModel *model);

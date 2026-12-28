@@ -85,28 +85,29 @@ FORCE_INLINE void SetTurnPoint(Script *script, BattleUnit *unit, Vec3WA &turnPoi
 
 FORCE_INLINE void QueueHit(Script *script, BattleUnit *unit)
 {
-    int id = Script_Arg(script, script->pc[1]);
+    int frame = Script_Arg(script, script->pc[1]);
     int sound = Script_Arg(script, script->pc[2]);
     int bone = Script_Arg(script, script->pc[3]);
     int effect = Script_Arg(script, script->pc[4]);
-    int sound2 = Script_Arg(script, script->pc[5]);
-    int bone2 = Script_Arg(script, script->pc[6]);
-    int effect2 = Script_Arg(script, script->pc[7]);
-    BattleUnit_QueueHit(unit, id, sound, bone, effect, sound2, bone2, effect2, Script_Arg(script, script->pc[8]));
+    int critSound = Script_Arg(script, script->pc[5]);
+    int critBone = Script_Arg(script, script->pc[6]);
+    int critEffect = Script_Arg(script, script->pc[7]);
+    BattleUnit_QueueHit(
+        unit, frame, sound, bone, effect, critSound, critBone, critEffect, Script_Arg(script, script->pc[8]));
     script->pc += 9;
 }
 
 FORCE_INLINE void StartEffect(
-    Script *script, int *&id, int *&slot, int *&target, int *&mode, int *&which, BattleUnit *unit)
+    Script *script, int *&id, int *&bone, int *&sound, int *&mode, int *&which, BattleUnit *unit)
 {
-    ReadOperands4(script, id, slot, target, mode);
+    ReadOperands4(script, id, bone, sound, mode);
     script->pc = Script_ReadOperand(script, script->pc, &which);
     if (*which == 0)
-        BattleUnit_StartEffect(unit, *id, *slot, *target, *mode, 0);
+        BattleUnit_StartEffect(unit, *id, *bone, *sound, *mode, 0);
     else if (*which == 1 && unit->foe)
-        BattleUnit_StartEffect(unit->foe, *id, *slot, *target, *mode, 0);
+        BattleUnit_StartEffect(unit->foe, *id, *bone, *sound, *mode, 0);
     else if (*which == 2 && unit->master)
-        BattleUnit_StartEffect(unit->master, *id, *slot, *target, *mode, 0);
+        BattleUnit_StartEffect(unit->master, *id, *bone, *sound, *mode, 0);
 }
 
 FORCE_INLINE void QueueSkillHit(Script *script, BattleUnit *unit)
@@ -144,20 +145,20 @@ FORCE_INLINE void GetChainStep(Script *script, BattleUnit *unit, Battle *battle)
 FORCE_INLINE void QueueDamageNumber(Script *script, BattleUnit *unit)
 {
     int frame = Script_Arg(script, script->pc[1]);
-    int x = Script_Arg(script, script->pc[2]);
-    int y = Script_Arg(script, script->pc[3]);
-    int z = Script_Arg(script, script->pc[4]);
+    int kind = Script_Arg(script, script->pc[2]);
+    int x = Script_Arg(script, script->pc[3]);
+    int y = Script_Arg(script, script->pc[4]);
     int cond = Script_Arg(script, script->pc[5]);
-    BattleUnit_QueueDamageNumber(unit, frame, x, y, z, cond);
+    BattleUnit_QueueDamageNumber(unit, frame, kind, x, y, cond);
     script->pc += 6;
 }
 
 FORCE_INLINE void ShowDamageNumber(Script *script, BattleUnit *unit)
 {
-    int x = Script_Arg(script, script->pc[1]);
-    int y = Script_Arg(script, script->pc[2]);
-    int z = Script_Arg(script, script->pc[3]);
-    BattleUnit_ShowDamageNumber(unit, x, y, z, 0);
+    int kind = Script_Arg(script, script->pc[1]);
+    int x = Script_Arg(script, script->pc[2]);
+    int y = Script_Arg(script, script->pc[3]);
+    BattleUnit_ShowDamageNumber(unit, kind, x, y, 0);
     script->pc += 4;
 }
 
@@ -659,6 +660,7 @@ int *ScriptOp_BattleUnit(Script *script)
         script->pc++;
         BattleUnit *target = SelectUnit(unit, which);
         int done = 0;
+        // Original bug: asks unit instead of target.
         if (target && BattleUnit_IsMotionDone(unit))
             done = 1;
         if (!done)

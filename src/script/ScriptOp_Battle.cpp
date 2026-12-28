@@ -225,8 +225,8 @@ int *ScriptOp_Battle(Script *script)
         script->pc += 1;
         break;
     case 35: {
-        int one = 1;
-        if (Sound_GetAt3State(one) == AT3_STARTED)
+        int channel = CHANNEL_VOICE;
+        if (Sound_GetAt3State(channel) == AT3_STARTED)
             return 0;
         script->pc += 1;
         break;
@@ -322,6 +322,7 @@ int *ScriptOp_Battle(Script *script)
         StartCameraShot(script, a);
         break;
     case 100:
+        // The last operand is a whole number, unlike the two before it.
         Battle_SetCameraPoint(battle, script->pc[1], script->pc[2], F(3), F(4), (float)script->pc[5]);
         script->pc += 6;
         break;

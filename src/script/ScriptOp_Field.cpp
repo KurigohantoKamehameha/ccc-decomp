@@ -126,7 +126,7 @@ FORCE_INLINE void RunTrapEnterSub(Script *script)
     script->pc += 1;
 }
 
-FORCE_INLINE void SetSceneFlag4000000(Script *script)
+FORCE_INLINE void SetNoFootsteps(Script *script)
 {
     int on = script->pc[1];
     FieldScene *scene = (FieldScene *)Field_Get();
@@ -389,9 +389,9 @@ int *ScriptOp_Field(Script *script)
         script->pc += 1;
         break;
     case 38: {
-        int v = script->pc[1];
+        int visible = script->pc[1];
         if (BgField_Get())
-            BgField_SetVisible((BgField *)BgField_Get(), v);
+            BgField_SetVisible((BgField *)BgField_Get(), visible);
         script->pc += 2;
         break;
     }
@@ -399,10 +399,10 @@ int *ScriptOp_Field(Script *script)
         GetPadToggle(script);
         break;
     case 40: {
-        int v = script->pc[1];
+        int sub = script->pc[1];
         BgField *bgField = (BgField *)BgField_Get();
         if (bgField)
-            BgField_SetTrapEnterSub(bgField, v);
+            BgField_SetTrapEnterSub(bgField, sub);
         script->pc += 2;
         break;
     }
@@ -417,15 +417,15 @@ int *ScriptOp_Field(Script *script)
         break;
     }
     case 43: {
-        int v = script->pc[1];
+        int enabled = script->pc[1];
         BgField *bgField = (BgField *)BgField_Get();
         if (bgField)
-            BgField_SetTrapsEnabled(bgField, (unsigned char)(v != 0));
+            BgField_SetTrapsEnabled(bgField, (unsigned char)(enabled != 0));
         script->pc += 2;
         break;
     }
     case 44:
-        SetSceneFlag4000000(script);
+        SetNoFootsteps(script);
         break;
     case 45:
         DarkenMap(script);

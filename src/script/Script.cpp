@@ -1,5 +1,4 @@
 #include "game/script.h"
-#include "game/field_obj_globals.h"
 #include "game/file_funcs.h"
 #include "game/libc_funcs.h"
 #include "game/mem_funcs.h"
@@ -210,7 +209,7 @@ void Script_PrepareSubAt(Script *script, int index, int offset)
     script->subs[index].depth = 0;
 }
 
-void Script_Run(Script *script)
+void Script_RunExit(Script *script)
 {
     script->pc = script->exitCode;
     while (script->pc) {
@@ -222,7 +221,7 @@ void Script_Run(Script *script)
 void Script_Release(Script *script)
 {
     if (script->owner == script) {
-        Script_Run(script);
+        Script_RunExit(script);
         if (script->vars) {
             if (!(script->flags & SCRIPT_KEEP_VARS))
                 Mem_FreeHeap3(script->vars);

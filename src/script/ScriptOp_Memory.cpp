@@ -1,5 +1,4 @@
 #include "game/rng.h"
-#include "game/rng.h"
 #include "game/script_funcs.h"
 #include "game/script_task.h"
 #include "game/script_op_funcs.h"
@@ -145,6 +144,7 @@ FORCE_INLINE void RandomBetween(Script *script, int *&a, int *&b)
     int low = *a;
     int range = *b - low;
     Rng rng;
+    // Original bug: low and range are swapped, so the result is not between the two operands.
     SetResult(script, range + rng.Next() % low);
 }
 

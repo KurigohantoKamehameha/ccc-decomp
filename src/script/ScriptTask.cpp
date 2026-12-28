@@ -145,7 +145,7 @@ void ScriptTask_Update(ScriptTask *scriptTask)
     }
 }
 
-void ScriptTask_RunAt(ScriptTask *scriptTask)
+void ScriptTask_Draw(ScriptTask *scriptTask)
 {
     Script *script = &scriptTask->script;
     int i;
@@ -155,6 +155,7 @@ void ScriptTask_RunAt(ScriptTask *scriptTask)
         Script_RunAt(script, scriptTask->script.drawCode);
     for (i = 0; i < scriptTask->script.subCount; i++) {
         if (scriptTask->script.subs[i].drawCode)
+            // Original bug: runs the code of the sub script with the state of the main script.
             Script_RunAt(script, scriptTask->script.subs[i].drawCode);
     }
 }

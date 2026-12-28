@@ -19,7 +19,7 @@ int *Script_ReadOpOperand(Script *script, int *pc, int **out);
 int *Script_ReadOpOperands2(Script *script, int *pc, int **first, int **second);
 int *Script_ReadOperand(Script *script, int *pc, int **out);
 void Script_Release(Script *script);
-void Script_Run(Script *script);
+void Script_RunExit(Script *script);
 int *Script_RunAt(Script *script, int *pc);
 void Script_SetMemRefHandler(ScriptMemRefHandler handler);
 void Script_StopSub(Script *script, int index);

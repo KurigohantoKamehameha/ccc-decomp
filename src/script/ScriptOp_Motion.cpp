@@ -253,14 +253,15 @@ FORCE_INLINE void GetTaskMobId(Script *script)
     script->pc += 2;
 }
 
-FORCE_INLINE void DrawDialogArrow(Script *script, int &xVar, int &yVar, float &arrowX, float &arrowY)
+FORCE_INLINE void GetTextEnd(Script *script, int &xVar, int &yVar, float &endX, float &endY)
 {
     int i = Script_Arg(script, script->pc[1]);
     xVar = Script_VarIndex(script, script->pc[2]);
     yVar = Script_VarIndex(script, script->pc[3]);
-    DialogBox_DrawFullScreenArrow(script, (Item *)&script->owner->tasks[i], &arrowX, &arrowY);
-    script->owner->vars[xVar] = (int)arrowX;
-    script->owner->vars[yVar] = (int)arrowY;
+    // Despite its name this draws nothing, it only finds the end of the text.
+    DialogBox_DrawFullScreenArrow(script, (Item *)&script->owner->tasks[i], &endX, &endY);
+    script->owner->vars[xVar] = (int)endX;
+    script->owner->vars[yVar] = (int)endY;
     script->pc += 4;
 }
 
@@ -428,9 +429,9 @@ int *ScriptOp_Motion(Script *script)
         GetTaskMobId(script);
         break;
     case 64: {
-        float arrowX;
-        float arrowY;
-        DrawDialogArrow(script, x, y, arrowX, arrowY);
+        float endX;
+        float endY;
+        GetTextEnd(script, x, y, endX, endY);
         break;
     }
     case 65:

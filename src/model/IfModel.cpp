@@ -50,7 +50,7 @@ int IfModel_IsOpen(void)
     return g_IfModel != 0;
 }
 
-int IfModel_IsLoaded(void)
+int IfModel_IsLoading(void)
 {
     if (g_IfModel == 0)
         return 1;

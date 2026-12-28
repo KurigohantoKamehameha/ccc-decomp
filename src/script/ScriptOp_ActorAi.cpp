@@ -167,10 +167,10 @@ FORCE_INLINE void TargetRandomPoint(Actor *pl, Vec3WA &position)
     pl->aiPos.z = position.z + cosf(angle) * pl->homeRange;
 }
 
-FORCE_INLINE void GetPathDistance(Script *script, float *&distance)
+FORCE_INLINE void GetPathDistance(Script *script, float *&radius)
 {
-    script->pc = Script_ReadOpOperand(script, script->pc, (int **)&distance);
-    float result = Actor_GetPathDistance(A, *distance);
+    script->pc = Script_ReadOpOperand(script, script->pc, (int **)&radius);
+    float result = Actor_GetPathDistance(A, *radius);
     script->res2 = script->res = (int)(100.0f * result);
 }
 
@@ -215,11 +215,11 @@ FORCE_INLINE void TestEnemyPartnerFlags(Script *script, int *&flags)
     }
 }
 
-FORCE_INLINE void GetEnemyPathDistance(Script *script, float *&distance)
+FORCE_INLINE void GetEnemyPathDistance(Script *script, float *&radius)
 {
     Actor *enemy = Actor_FindByKind((A->group ^ 1) * 2);
-    script->pc = Script_ReadOpOperand(script, script->pc, (int **)&distance);
-    float result = Actor_GetPathDistance(enemy, *distance);
+    script->pc = Script_ReadOpOperand(script, script->pc, (int **)&radius);
+    float result = Actor_GetPathDistance(enemy, *radius);
     script->res = (int)(result * 100.0f);
     script->res2 = (int)(result * 100.0f);
 }
@@ -290,10 +290,10 @@ FORCE_INLINE void IsWithinFacingArc(Script *script, float *&arc)
     script->res2 = result;
 }
 
-FORCE_INLINE void IsTargetInView(Script *script, float *&range)
+FORCE_INLINE void IsTargetInView(Script *script, float *&fov)
 {
-    script->pc = Script_ReadOpOperand(script, script->pc, (int **)&range);
-    int result = Actor_IsTargetInView(A, *range);
+    script->pc = Script_ReadOpOperand(script, script->pc, (int **)&fov);
+    int result = Actor_IsTargetInView(A, *fov);
     script->res2 = script->res = result;
 }
 

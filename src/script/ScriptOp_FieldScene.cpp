@@ -244,14 +244,14 @@ FORCE_INLINE void SkipNameAt(Script *script, const int *name, int words)
 
 FORCE_INLINE void StartBattleWithNamed(Script *script)
 {
-    int advantage = script->pc[1];
+    int battleFlags = script->pc[1];
     float angle = F(2);
-    int flags = script->pc[3];
-    int param = script->pc[4];
+    int startFlags = script->pc[3];
+    int turnLimit = script->pc[4];
     int *name = script->pc + 5;
     script->pc = name;
     Actor *player = Actor_FindByKind(ACTOR_KIND_PLAYER);
-    Battle_StartFromField(player, Actor_FindByName((const char *)name), advantage, 1, flags, param, angle);
+    Battle_StartFromField(player, Actor_FindByName((const char *)name), battleFlags, 1, startFlags, turnLimit, angle);
     SkipNameAt(script, name, 0);
 }
 
@@ -263,21 +263,21 @@ FORCE_INLINE void StartBattleBetweenNamed(Script *script)
     name = script->pc;
     Actor *second = Actor_FindByName((const char *)name);
     SkipNameAt(script, name, 0);
-    int param = script->pc[1];
+    int turnLimit = script->pc[1];
     script->pc += 1;
-    Battle_StartFromField(first, second, 0, 1, 3, param, 0.0f);
+    Battle_StartFromField(first, second, 0, 1, 3, turnLimit, 0.0f);
 }
 
 FORCE_INLINE void StartBattleWithKind(Script *script)
 {
     int kind = script->pc[1];
-    int advantage = script->pc[2];
+    int battleFlags = script->pc[2];
     float angle = F(3);
-    int flags = script->pc[4];
-    int param = script->pc[5];
+    int startFlags = script->pc[4];
+    int turnLimit = script->pc[5];
     script->pc += 6;
     Battle_StartFromField(
-        Actor_FindByKind(ACTOR_KIND_PLAYER), Actor_FindByKind(kind), advantage, 1, flags, param, angle);
+        Actor_FindByKind(ACTOR_KIND_PLAYER), Actor_FindByKind(kind), battleFlags, 1, startFlags, turnLimit, angle);
 }
 
 // Operands and vectors stay in the case: as locals of the helpers they change the stack order.

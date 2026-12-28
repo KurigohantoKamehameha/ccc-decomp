@@ -693,19 +693,19 @@ int *ScriptOp_Proc(Script *script)
                 which = *b;
                 actor = SELF;
             }
-            int effect = 0;
+            int amount = 0;
             switch (which) {
             case 0:
-                effect = actor->fieldEffectId;
+                amount = actor->fieldEffectId;
                 break;
             case 1:
-                effect = actor->fieldEffectGroup;
+                amount = actor->fieldEffectGroup;
                 break;
             }
-            if (effect != -1) {
+            if (amount != -1) {
                 Vec3WA position = actor->position;
                 position.y += 0.35f;
-                DungeonDamage_Show(&position, effect, -1, 0, *b);
+                DungeonDamage_Show(&position, amount, -1, 0, *b);
             }
         }
         break;

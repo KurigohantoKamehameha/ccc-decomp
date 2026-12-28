@@ -25,8 +25,8 @@ FORCE_INLINE void SkipStringAt(Script *script, int words)
 FORCE_INLINE void LoadLayout(Script *script)
 {
     int id = Script_Arg(script, script->pc[1]);
-    int data = Script_Arg(script, script->pc[2]);
-    LayoutRes_Load((const char *)(script->pc + 3), id, (void *)data);
+    int count = Script_Arg(script, script->pc[2]);
+    LayoutRes_Load((const char *)(script->pc + 3), id, (void *)count);
     SkipStringAt(script, 3);
 }
 

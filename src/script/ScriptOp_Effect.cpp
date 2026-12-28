@@ -292,6 +292,7 @@ FORCE_INLINE void SetEffectPositionByTarget(Script *script)
         g_ScriptContext.effectPosition.z = g_ScriptContext.actor->nearestTarget->position.z + F(2);
         g_ScriptContext.effectFlags |= NEXT_EFFECT_POSITION;
     } else {
+        // Original bug: also comes here without an actor and then reads address 0.
         g_ScriptContext.effectPosition.x = g_ScriptContext.actor->position.x + F(0);
         g_ScriptContext.effectPosition.y = g_ScriptContext.actor->position.y + F(1);
         g_ScriptContext.effectPosition.z = g_ScriptContext.actor->position.z + F(2);
@@ -489,10 +490,10 @@ FORCE_INLINE void SetEffectPositionToNamedActor(Script *script)
     script->pc += 3;
 }
 
-FORCE_INLINE void SetEffectPlaceToNamedObject(Script *script, int *&kind, int *pc)
+FORCE_INLINE void SetEffectPlaceToNamedObject(Script *script, int *&id, int *pc)
 {
-    script->pc = Script_ReadOpOperand(script, pc, &kind);
-    FieldObj *fieldObj = FieldObj_FindByName((const char *)script->pc, *kind);
+    script->pc = Script_ReadOpOperand(script, pc, &id);
+    FieldObj *fieldObj = FieldObj_FindByName((const char *)script->pc, *id);
     SkipString(script);
     if (fieldObj) {
         g_ScriptContext.effectFlags &= ~(NEXT_EFFECT_POSITION | NEXT_EFFECT_MATRIX);

@@ -12,9 +12,9 @@ void FieldAsset_Create(int count)
     AssetTable_Create(count);
 }
 
-void FieldAsset_SetModel(int index, int model)
+void FieldAsset_SetModel(int model, int index)
 {
-    AssetTable_SetModel(index, model);
+    AssetTable_SetModel(model, index);
 }
 
 int FieldAsset_GetModel(int index)
@@ -22,9 +22,9 @@ int FieldAsset_GetModel(int index)
     return AssetTable_GetModel(index);
 }
 
-void FieldAsset_SetCollision(int index, int collision)
+void FieldAsset_SetCollision(int collision, int index)
 {
-    AssetTable_SetCollision(index, collision);
+    AssetTable_SetCollision(collision, index);
 }
 
 int FieldAsset_GetCollision(int index)

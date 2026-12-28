@@ -48,6 +48,7 @@ FORCE_INLINE void PlayStream(Script *script, int *&channelArg, int *&id, int *&f
         PlayVoice(g_Sound, *id, channel, 0, *fade, *volumeArg);
     } else {
         int volume = *volumeArg;
+        // Original bug: passes the id of the voice where the channel is expected.
         Sound_ApplyStreamVolume(g_Sound, *id, volume);
     }
 }
@@ -147,7 +148,7 @@ FORCE_INLINE void FadeStreamVolume(Script *script, int *&a, int *&b, int *&c)
     Sound_SetStreamVolume((int)g_Sound, channel, fadeFrames, volume);
 }
 
-FORCE_INLINE void StopAt3(Script *script)
+FORCE_INLINE void StopAllSe(Script *script)
 {
     Sound_StopStream(g_Sound);
     script->pc += 1;
@@ -307,7 +308,7 @@ int *ScriptOp_Sound(Script *script)
         break;
     }
     case 37:
-        StopAt3(script);
+        StopAllSe(script);
         break;
     case 38:
         QueueSe(script, a, b);
@@ -325,7 +326,7 @@ int *ScriptOp_Sound(Script *script)
         break;
     }
     case 41:
-        StopAt3(script);
+        StopAllSe(script);
         break;
     }
     return script->pc;

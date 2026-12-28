@@ -83,11 +83,11 @@ FORCE_INLINE void SetScreenShift(Script *script)
 {
     int *pc = script->pc;
     int on = pc[1];
-    int strength = pc[2];
-    int alpha = pc[3];
+    int dx = pc[2];
+    int dy = pc[3];
     g_GameState.screenParams[7] = on;
-    g_GameState.screenParams[8] = strength;
-    g_GameState.screenParams[9] = alpha;
+    g_GameState.screenParams[8] = dx;
+    g_GameState.screenParams[9] = dy;
     script->pc += 4;
 }
 
@@ -107,13 +107,13 @@ FORCE_INLINE void SetBloom(Script *script)
 {
     int *pc = script->pc;
     int on = pc[1];
-    int brightness = pc[2];
-    int smoothing = pc[3];
-    int alpha = pc[4];
+    int threshold = pc[2];
+    int passes = pc[3];
+    int intensity = pc[4];
     g_GameState.screenParams[0] = on;
-    g_GameState.screenParams[1] = brightness;
-    g_GameState.screenParams[2] = smoothing;
-    g_GameState.screenParams[3] = alpha;
+    g_GameState.screenParams[1] = threshold;
+    g_GameState.screenParams[2] = passes;
+    g_GameState.screenParams[3] = intensity;
     script->pc += 5;
 }
 
@@ -138,7 +138,7 @@ FORCE_INLINE void ShowCharaEffects(Script *script, int visible)
     script->pc += 1;
 }
 
-FORCE_INLINE void SetActorAssetFlag8(Script *script)
+FORCE_INLINE void KeepEventMotions(Script *script)
 {
     for (int i = 0; i < 4; i++) {
         ActorLink *head = &g_ActorMgr[i].link;
@@ -318,11 +318,11 @@ int *ScriptOp_Event(Script *script)
         name = script->pc + 1;
         int size;
         script->pc += STRING_WORDS(size = strlen((const char *)name) + 1);
-        int group = script->pc[1];
+        int variant = script->pc[1];
         id = Chara_FindIdByName((const char *)name);
         event = (Event *)Event_Get();
         if (event)
-            Event_AddActor(event, id, group);
+            Event_AddActor(event, id, variant);
         script->pc += 2;
         break;
     }
@@ -431,7 +431,7 @@ int *ScriptOp_Event(Script *script)
         script->pc += 1;
         break;
     case 39:
-        SetActorAssetFlag8(script);
+        KeepEventMotions(script);
         break;
     }
     return script->pc;

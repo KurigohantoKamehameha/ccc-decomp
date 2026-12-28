@@ -15,7 +15,7 @@ void ScriptTask_InitGlobal(void);
 int ScriptTask_LoadFile(ScriptTask *scriptTask, const char *path);
 int ScriptTask_NewId(void);
 void ScriptTask_Release(ScriptTask *scriptTask);
-void ScriptTask_RunAt(ScriptTask *scriptTask);
+void ScriptTask_Draw(ScriptTask *scriptTask);
 void ScriptTask_Update(ScriptTask *scriptTask);
 #ifdef __cplusplus
 }

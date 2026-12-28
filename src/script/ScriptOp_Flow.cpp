@@ -1,5 +1,4 @@
 #include "game/rng.h"
-#include "game/rng.h"
 #include "game/script_funcs.h"
 #include "game/script_task.h"
 #include "game/script_op_funcs.h"

@@ -1644,7 +1644,7 @@
 0887B7A4	IfModel_Close	?
 0887B7F0	IfModel_Trap	?
 0887B7F8	IfModel_IsOpen	?
-0887B808	IfModel_IsLoaded	?
+0887B808	IfModel_IsLoading	?
 0887B83C	IfModel_IsMotionDone	?
 0887B880	IfModel_RequestPack	?
 0887B8D0	IfModel_ReleaseAllPacks	?
@@ -4265,7 +4265,7 @@
 0893A7F0	Script_LoadFile	?
 0893A894	Script_PrepareSub	?
 0893A8D4	Script_PrepareSubAt	?
-0893A944	Script_Run	?
+0893A944	Script_RunExit	?
 0893A9B0	Script_Release	?
 0893AAD4	Script_Update	?
 0893AC58	Script_RunAt	?
@@ -4281,7 +4281,7 @@
 0893B0C4	ScriptTask_Release	?
 0893B0F4	ScriptTask_HandleEvent	?
 0893B118	ScriptTask_Update	?
-0893B170	ScriptTask_RunAt	?
+0893B170	ScriptTask_Draw	?
 0893B20C	ScriptTask_InitGlobal	?
 0893B238	RenderTask_ApplyCamera	?
 0893B310	RenderTask_DrawText	?

@@ -1139,7 +1139,7 @@ int FieldObj_IsEnemyFlag(FieldObj *fieldObj)
 void FieldObj_Delete(FieldObj *fieldObj)
 {
     g_ScriptContext.object = fieldObj;
-    Script_Run((Script *)fieldObj);
+    Script_RunExit((Script *)fieldObj);
     if (!(fieldObj->flags & FIELD_OBJ_UNLISTED)) {
         DList_Remove(&fieldObj->node);
     }

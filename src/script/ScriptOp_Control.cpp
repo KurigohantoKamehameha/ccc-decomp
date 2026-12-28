@@ -40,6 +40,7 @@ FORCE_INLINE void ResetVars(Script *script, int count)
 {
     script->owner->varCount = count;
     script->owner->vars = (int *)Mem_NewArray(script->owner->varCount << 2);
+    // Original bug: clears the wrong block when a sub script does this.
     memset(script->vars, 0, script->owner->varCount << 2);
 }
 
@@ -54,6 +55,7 @@ FORCE_INLINE void FreeVars(Script *script)
     if (script->owner->vars) {
         if (!(script->flags & SCRIPT_KEEP_VARS))
             Mem_FreeHeap3(script->owner->vars);
+        // Original bug: vars still points to the freed block, so Script_Release frees it again.
         script->owner->varCount = 0;
     }
     script->pc += 1;
@@ -172,6 +174,7 @@ FORCE_INLINE void ShareVars(Script *script, int *&a, int *&b, int *&c)
     if (*a) {
         script->owner->vars = (int *)*a;
         script->owner->varCount = *b;
+        // Original bug: Script_Release looks for this flag in the owner.
         script->flags |= SCRIPT_KEEP_VARS;
         SetResult(script, 1);
     } else {

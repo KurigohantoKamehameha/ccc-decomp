@@ -457,6 +457,7 @@ int *ScriptOp_Params(Script *script)
         break;
     }
     case 33:
+        // Original bug: only skips one word, so the operand runs as the next command.
         ((GameCameraView *)g_Camera)->SetCamAnimPaused(script->pc[1] != 0);
         script->pc += 1;
         break;

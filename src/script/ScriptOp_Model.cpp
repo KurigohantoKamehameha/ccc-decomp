@@ -151,8 +151,8 @@ int *ScriptOp_Model(Script *script)
 {
     int *a;
     int *b;
-    Vec3A v1, v2, v3;
-    Vec2A u1, u2, u3;
+    Vec3A from, to, step;
+    Vec2A uvFrom, uvTo, uvStep;
     switch ((script->pc[0] >> 8) & 0xFF) {
     case 0:
         break;
@@ -169,10 +169,10 @@ int *ScriptOp_Model(Script *script)
         SetModelF9(script, a, b);
         break;
     case 5:
-        StartBoneTween(script, a, v1, v2, v3);
+        StartBoneTween(script, a, from, to, step);
         break;
     case 6:
-        StartUvTween(script, a, u1, u2, u3);
+        StartUvTween(script, a, uvFrom, uvTo, uvStep);
         break;
     case 7:
         StartColorTween(script, a);

@@ -1008,9 +1008,9 @@ void BgField_UpdateColorFade(BgField *bgField)
 }
 
 void BgField_StartPaletteAnim(
-    BgField *bgField, int index, int texId, int row, int start, int backwards, int count, float speed)
+    BgField *bgField, int index, int texName, int row, int start, int backwards, int count, float speed)
 {
-    int texture = Model_FindTexture(((char *)&((BgFieldModel *)bgField->models)[index].model), texId);
+    int texture = Model_FindTexture(((char *)&((BgFieldModel *)bgField->models)[index].model), texName);
     if (texture == 0)
         return;
     PaletteAnim_SetParams((&((BgFieldModel *)bgField->models)[index].paletteAnim), row, start, backwards, count, speed);

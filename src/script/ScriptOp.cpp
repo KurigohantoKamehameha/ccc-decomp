@@ -191,80 +191,81 @@ int *ScriptOp_RenderPos(Script *script)
 {
     switch ((script->pc[0] >> 8) & 0xFF) {
     case 0: {
-        int i = Script_Arg(script, script->pc[1]);
-        int j = Script_Arg(script, script->pc[2]);
-        int v = Script_Arg(script, script->pc[3]);
-        script->owner->tasks[i].position[j].base = script->owner->tasks[i].position[j].current = (float)v;
-        script->owner->tasks[i].position[j].flags |= TASK_TRACK_USED;
-        script->owner->tasks[i].flags |= RENDER_TASK_SHOWN | RENDER_TASK_MOVED;
+        int index = Script_Arg(script, script->pc[1]);
+        int axis = Script_Arg(script, script->pc[2]);
+        int value = Script_Arg(script, script->pc[3]);
+        script->owner->tasks[index].position[axis].base = script->owner->tasks[index].position[axis].current =
+            (float)value;
+        script->owner->tasks[index].position[axis].flags |= TASK_TRACK_USED;
+        script->owner->tasks[index].flags |= RENDER_TASK_SHOWN | RENDER_TASK_MOVED;
         script->pc += 4;
         break;
     }
     case 1: {
-        int a = Script_Arg(script, script->pc[1]);
-        int b = Script_Arg(script, script->pc[2]);
-        int c = Script_Arg(script, script->pc[3]);
-        int d = Script_Arg(script, script->pc[4]);
-        RenderTask_AnimatePos(script, a, b, c, d, TASK_MOVE_LINEAR);
+        int index = Script_Arg(script, script->pc[1]);
+        int axis = Script_Arg(script, script->pc[2]);
+        int to = Script_Arg(script, script->pc[3]);
+        int duration = Script_Arg(script, script->pc[4]);
+        RenderTask_AnimatePos(script, index, axis, to, duration, TASK_MOVE_LINEAR);
         script->pc += 5;
         break;
     }
     case 2: {
-        int a = Script_Arg(script, script->pc[1]);
-        int b = Script_Arg(script, script->pc[2]);
-        int c = Script_Arg(script, script->pc[3]);
-        int d = Script_Arg(script, script->pc[4]);
-        RenderTask_AnimatePos(script, a, b, c, d, TASK_MOVE_EASE_IN);
+        int index = Script_Arg(script, script->pc[1]);
+        int axis = Script_Arg(script, script->pc[2]);
+        int to = Script_Arg(script, script->pc[3]);
+        int duration = Script_Arg(script, script->pc[4]);
+        RenderTask_AnimatePos(script, index, axis, to, duration, TASK_MOVE_EASE_IN);
         script->pc += 5;
         break;
     }
     case 3: {
-        int a = Script_Arg(script, script->pc[1]);
-        int b = Script_Arg(script, script->pc[2]);
-        int c = Script_Arg(script, script->pc[3]);
-        int d = Script_Arg(script, script->pc[4]);
-        RenderTask_AnimatePos(script, a, b, c, d, TASK_MOVE_EASE_OUT);
+        int index = Script_Arg(script, script->pc[1]);
+        int axis = Script_Arg(script, script->pc[2]);
+        int to = Script_Arg(script, script->pc[3]);
+        int duration = Script_Arg(script, script->pc[4]);
+        RenderTask_AnimatePos(script, index, axis, to, duration, TASK_MOVE_EASE_OUT);
         script->pc += 5;
         break;
     }
     case 4: {
-        int i = Script_Arg(script, script->pc[1]);
-        int j = Script_Arg(script, script->pc[2]);
+        int index = Script_Arg(script, script->pc[1]);
+        int axis = Script_Arg(script, script->pc[2]);
         int x = Script_Arg(script, script->pc[3]);
         int y = Script_Arg(script, script->pc[4]);
         int z = Script_Arg(script, script->pc[5]);
-        script->owner->tasks[i].position[j].from = (float)x;
-        script->owner->tasks[i].position[j].to = (float)y;
-        script->owner->tasks[i].position[j].offset = (float)z;
-        script->owner->tasks[i].position[j].flags &= ~TASK_MOVE_ALL;
-        script->owner->tasks[i].position[j].flags |= TASK_TRACK_USED | (1 << TASK_MOVE_LOOP);
-        script->owner->tasks[i].flags |= RENDER_TASK_SHOWN;
+        script->owner->tasks[index].position[axis].from = (float)x;
+        script->owner->tasks[index].position[axis].to = (float)y;
+        script->owner->tasks[index].position[axis].offset = (float)z;
+        script->owner->tasks[index].position[axis].flags &= ~TASK_MOVE_ALL;
+        script->owner->tasks[index].position[axis].flags |= TASK_TRACK_USED | (1 << TASK_MOVE_LOOP);
+        script->owner->tasks[index].flags |= RENDER_TASK_SHOWN;
         script->pc += 6;
         break;
     }
     case 5: {
-        int i = Script_Arg(script, script->pc[1]);
-        int j = Script_Arg(script, script->pc[2]);
+        int index = Script_Arg(script, script->pc[1]);
+        int axis = Script_Arg(script, script->pc[2]);
         int z = Script_Arg(script, script->pc[3]);
-        script->owner->tasks[i].position[j].offset = (float)z;
-        script->owner->tasks[i].position[j].flags &= ~TASK_MOVE_ALL;
-        script->owner->tasks[i].position[j].flags |= TASK_TRACK_USED | (1 << TASK_MOVE_SLIDE);
-        script->owner->tasks[i].flags |= RENDER_TASK_SHOWN;
+        script->owner->tasks[index].position[axis].offset = (float)z;
+        script->owner->tasks[index].position[axis].flags &= ~TASK_MOVE_ALL;
+        script->owner->tasks[index].position[axis].flags |= TASK_TRACK_USED | (1 << TASK_MOVE_SLIDE);
+        script->owner->tasks[index].flags |= RENDER_TASK_SHOWN;
         script->pc += 4;
         break;
     }
     case 6: {
-        int i = Script_Arg(script, script->pc[1]);
-        int j = Script_Arg(script, script->pc[2]);
+        int index = Script_Arg(script, script->pc[1]);
+        int axis = Script_Arg(script, script->pc[2]);
         int x = Script_Arg(script, script->pc[3]);
         int y = Script_Arg(script, script->pc[4]);
         int z = Script_Arg(script, script->pc[5]);
-        script->owner->tasks[i].position[j].from = (float)x;
-        script->owner->tasks[i].position[j].to = (float)y;
-        script->owner->tasks[i].position[j].offset = (float)z / 100.0f;
-        script->owner->tasks[i].position[j].flags &= ~TASK_MOVE_ALL;
-        script->owner->tasks[i].position[j].flags |= TASK_TRACK_USED | (1 << TASK_MOVE_LOOP);
-        script->owner->tasks[i].flags |= RENDER_TASK_SHOWN;
+        script->owner->tasks[index].position[axis].from = (float)x;
+        script->owner->tasks[index].position[axis].to = (float)y;
+        script->owner->tasks[index].position[axis].offset = (float)z / 100.0f;
+        script->owner->tasks[index].position[axis].flags &= ~TASK_MOVE_ALL;
+        script->owner->tasks[index].position[axis].flags |= TASK_TRACK_USED | (1 << TASK_MOVE_LOOP);
+        script->owner->tasks[index].flags |= RENDER_TASK_SHOWN;
         script->pc += 6;
         break;
     }
@@ -285,46 +286,46 @@ int *ScriptOp_RenderScale(Script *script)
     int *pc = script->pc;
     switch ((pc[0] >> 8) & 0xFF) {
     case 0: {
-        int i = Script_Arg(script, script->pc[1]);
-        int j = Script_Arg(script, script->pc[2]);
-        int v = Script_Arg(script, script->pc[3]);
-        script->owner->tasks[i].scale[j].current = (float)v;
-        script->owner->tasks[i].scale[j].flags &= ~TASK_SCALE_ALL;
-        script->owner->tasks[i].scale[j].flags |= TASK_TRACK_USED;
-        script->owner->tasks[i].flags |= RENDER_TASK_SHOWN | RENDER_TASK_MOVED;
+        int index = Script_Arg(script, script->pc[1]);
+        int axis = Script_Arg(script, script->pc[2]);
+        int value = Script_Arg(script, script->pc[3]);
+        script->owner->tasks[index].scale[axis].current = (float)value;
+        script->owner->tasks[index].scale[axis].flags &= ~TASK_SCALE_ALL;
+        script->owner->tasks[index].scale[axis].flags |= TASK_TRACK_USED;
+        script->owner->tasks[index].flags |= RENDER_TASK_SHOWN | RENDER_TASK_MOVED;
         pc = script->pc + 4;
         script->pc = pc;
         break;
     }
     case 1: {
-        int a = Script_Arg(script, script->pc[1]);
-        int b = Script_Arg(script, script->pc[2]);
-        int c = Script_Arg(script, script->pc[3]);
-        int d = Script_Arg(script, script->pc[4]);
-        int e = Script_Arg(script, script->pc[5]);
-        RenderTask_AnimateScale(script, a, b, c, d, e, TASK_SCALE_LINEAR);
+        int index = Script_Arg(script, script->pc[1]);
+        int axis = Script_Arg(script, script->pc[2]);
+        int from = Script_Arg(script, script->pc[3]);
+        int to = Script_Arg(script, script->pc[4]);
+        int duration = Script_Arg(script, script->pc[5]);
+        RenderTask_AnimateScale(script, index, axis, from, to, duration, TASK_SCALE_LINEAR);
         pc = script->pc + 6;
         script->pc = pc;
         break;
     }
     case 2: {
-        int a = Script_Arg(script, script->pc[1]);
-        int b = Script_Arg(script, script->pc[2]);
-        int c = Script_Arg(script, script->pc[3]);
-        int d = Script_Arg(script, script->pc[4]);
-        int e = Script_Arg(script, script->pc[5]);
-        RenderTask_AnimateScale(script, a, b, c, d, e, TASK_SCALE_EASE_IN);
+        int index = Script_Arg(script, script->pc[1]);
+        int axis = Script_Arg(script, script->pc[2]);
+        int from = Script_Arg(script, script->pc[3]);
+        int to = Script_Arg(script, script->pc[4]);
+        int duration = Script_Arg(script, script->pc[5]);
+        RenderTask_AnimateScale(script, index, axis, from, to, duration, TASK_SCALE_EASE_IN);
         pc = script->pc + 6;
         script->pc = pc;
         break;
     }
     case 3: {
-        int a = Script_Arg(script, script->pc[1]);
-        int b = Script_Arg(script, script->pc[2]);
-        int c = Script_Arg(script, script->pc[3]);
-        int d = Script_Arg(script, script->pc[4]);
-        int e = Script_Arg(script, script->pc[5]);
-        RenderTask_AnimateScale(script, a, b, c, d, e, TASK_SCALE_EASE_OUT);
+        int index = Script_Arg(script, script->pc[1]);
+        int axis = Script_Arg(script, script->pc[2]);
+        int from = Script_Arg(script, script->pc[3]);
+        int to = Script_Arg(script, script->pc[4]);
+        int duration = Script_Arg(script, script->pc[5]);
+        RenderTask_AnimateScale(script, index, axis, from, to, duration, TASK_SCALE_EASE_OUT);
         pc = script->pc + 6;
         script->pc = pc;
         break;
@@ -338,55 +339,55 @@ int *ScriptOp_RenderRot(Script *script)
     int *pc = script->pc;
     switch ((pc[0] >> 8) & 0xFF) {
     case 0: {
-        int i = Script_Arg(script, script->pc[1]);
-        int j = Script_Arg(script, script->pc[2]);
-        int v = Script_Arg(script, script->pc[3]);
-        script->owner->tasks[i].rotation[j].current = (float)v;
-        script->owner->tasks[i].rotation[j].flags &= ~TASK_ROTATE_ALL;
-        script->owner->tasks[i].rotation[j].flags |= TASK_TRACK_USED;
-        script->owner->tasks[i].flags |= RENDER_TASK_SHOWN | RENDER_TASK_MOVED;
+        int index = Script_Arg(script, script->pc[1]);
+        int axis = Script_Arg(script, script->pc[2]);
+        int value = Script_Arg(script, script->pc[3]);
+        script->owner->tasks[index].rotation[axis].current = (float)value;
+        script->owner->tasks[index].rotation[axis].flags &= ~TASK_ROTATE_ALL;
+        script->owner->tasks[index].rotation[axis].flags |= TASK_TRACK_USED;
+        script->owner->tasks[index].flags |= RENDER_TASK_SHOWN | RENDER_TASK_MOVED;
         pc = script->pc + 4;
         script->pc = pc;
         break;
     }
     case 1: {
-        int i = Script_Arg(script, script->pc[1]);
-        int j = Script_Arg(script, script->pc[2]);
-        int v = Script_Arg(script, script->pc[3]);
-        script->owner->tasks[i].rotation[j].from = (float)v;
-        script->owner->tasks[i].rotation[j].flags &= ~TASK_ROTATE_ALL;
-        script->owner->tasks[i].rotation[j].flags |= TASK_TRACK_USED | (1 << TASK_ROTATE_SPIN);
-        script->owner->tasks[i].flags |= RENDER_TASK_SHOWN;
+        int index = Script_Arg(script, script->pc[1]);
+        int axis = Script_Arg(script, script->pc[2]);
+        int value = Script_Arg(script, script->pc[3]);
+        script->owner->tasks[index].rotation[axis].from = (float)value;
+        script->owner->tasks[index].rotation[axis].flags &= ~TASK_ROTATE_ALL;
+        script->owner->tasks[index].rotation[axis].flags |= TASK_TRACK_USED | (1 << TASK_ROTATE_SPIN);
+        script->owner->tasks[index].flags |= RENDER_TASK_SHOWN;
         pc = script->pc + 4;
         script->pc = pc;
         break;
     }
     case 2: {
-        int angle = Script_Arg(script, script->pc[1]);
-        int b = Script_Arg(script, script->pc[2]);
-        int c = Script_Arg(script, script->pc[3]);
-        int d = Script_Arg(script, script->pc[4]);
-        RenderTask_AnimateRot(script, angle, b, c, d, TASK_ROTATE_LINEAR);
+        int index = Script_Arg(script, script->pc[1]);
+        int axis = Script_Arg(script, script->pc[2]);
+        int to = Script_Arg(script, script->pc[3]);
+        int duration = Script_Arg(script, script->pc[4]);
+        RenderTask_AnimateRot(script, index, axis, to, duration, TASK_ROTATE_LINEAR);
         pc = script->pc + 5;
         script->pc = pc;
         break;
     }
     case 3: {
-        int angle = Script_Arg(script, script->pc[1]);
-        int b = Script_Arg(script, script->pc[2]);
-        int c = Script_Arg(script, script->pc[3]);
-        int d = Script_Arg(script, script->pc[4]);
-        RenderTask_AnimateRot(script, angle, b, c, d, TASK_ROTATE_EASE_IN);
+        int index = Script_Arg(script, script->pc[1]);
+        int axis = Script_Arg(script, script->pc[2]);
+        int to = Script_Arg(script, script->pc[3]);
+        int duration = Script_Arg(script, script->pc[4]);
+        RenderTask_AnimateRot(script, index, axis, to, duration, TASK_ROTATE_EASE_IN);
         pc = script->pc + 5;
         script->pc = pc;
         break;
     }
     case 4: {
-        int angle = Script_Arg(script, script->pc[1]);
-        int b = Script_Arg(script, script->pc[2]);
-        int c = Script_Arg(script, script->pc[3]);
-        int d = Script_Arg(script, script->pc[4]);
-        RenderTask_AnimateRot(script, angle, b, c, d, TASK_ROTATE_EASE_OUT);
+        int index = Script_Arg(script, script->pc[1]);
+        int axis = Script_Arg(script, script->pc[2]);
+        int to = Script_Arg(script, script->pc[3]);
+        int duration = Script_Arg(script, script->pc[4]);
+        RenderTask_AnimateRot(script, index, axis, to, duration, TASK_ROTATE_EASE_OUT);
         pc = script->pc + 5;
         script->pc = pc;
         break;
@@ -651,13 +652,13 @@ int *ScriptOp_GameFlow(Script *script)
     int *pc = script->pc;
     switch ((pc[0] >> 8) & 0xFF) {
     case 0: {
-        int a = pc[1];
-        int b = pc[2];
-        int c = pc[3];
+        int demoId = pc[1];
+        int nextArea = pc[2];
+        int entryPoint = pc[3];
         g_GameState.nextState = 2;
-        g_GameState.demoId = a;
-        g_GameState.nextArea = b;
-        g_GameState.entryPoint = c;
+        g_GameState.demoId = demoId;
+        g_GameState.nextArea = nextArea;
+        g_GameState.entryPoint = entryPoint;
     }
         GameFlow_RequestNext((GameFlow *)GameFlow_Get());
         script->pc += 4;
@@ -669,7 +670,7 @@ int *ScriptOp_GameFlow(Script *script)
     return script->pc;
 }
 
-void ScriptOp_PlayMotionOf(Script *script, int on, int keep, int two)
+void ScriptOp_PlayMotionOf(Script *script, int loop, int keepFade, int hasTarget)
 {
     int *a;
     int *b;
@@ -683,7 +684,7 @@ void ScriptOp_PlayMotionOf(Script *script, int on, int keep, int two)
     p = script->str;
     n = strlen(p) + 1;
     script->pc = (int *)p + STRING_WORDS(n);
-    if (two) {
+    if (hasTarget) {
         tgt = Actor_FindByName(script->str);
         if (!tgt)
             tgt = act;
@@ -693,14 +694,14 @@ void ScriptOp_PlayMotionOf(Script *script, int on, int keep, int two)
     }
     if (act) {
         act->flags |= ACTOR_PLAYING_FIXED_MOTION;
-        if (on)
+        if (loop)
             *((unsigned int *)act->motionSet) |= MOTION_SET_LOOP;
         else
             *((unsigned int *)act->motionSet) &= ~MOTION_SET_LOOP;
-        if (!keep)
+        if (!keepFade)
             *((unsigned int *)act->motionSet) &= ~MOTION_SET_FADE;
         Actor_PlayMotionOf(act, tgt, *a, *b, 0.0f);
-        *((unsigned int *)act->motionSet) |= 4;
+        *((unsigned int *)act->motionSet) |= MOTION_SET_FADE;
         act->scriptMotion = *b;
         act->footprintDelay = 4;
     }
@@ -785,6 +786,7 @@ int *ScriptOp_Money(Script *script)
         script->res2 = 0;
         {
             int m = g_Save.money;
+            // Having exactly the amount is not enough.
             r = *val < m;
         }
         script->res = r;
