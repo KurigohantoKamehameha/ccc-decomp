@@ -20,22 +20,22 @@ inline void *operator new(unsigned int size)
 
 struct TrailStripView {
     Vec3WA points[32];
-    int index, texture, color;
+    int index, color, edgeColor;
     float width;
     int count;
 
     TrailStripView() {}
 };
 
-TrailStripView *TrailStrip_Create(float width, TrailStripView *trailStrip, Vec3WA *point, int texture, int color)
+TrailStripView *TrailStrip_Create(float width, TrailStripView *trailStrip, Vec3WA *point, int color, int edgeColor)
 {
     int i;
     if (!trailStrip)
         trailStrip = new TrailStripView;
     for (i = 0; i < 32; i++)
         trailStrip->points[i] = *point;
-    trailStrip->texture = texture;
     trailStrip->color = color;
+    trailStrip->edgeColor = edgeColor;
     trailStrip->width = width;
     trailStrip->index = 0;
     trailStrip->count = 0;
@@ -64,8 +64,8 @@ void TrailStrip_Draw(TrailStrip *trailStrip)
     sceGuBlendFunc(GU_ADD, GU_SRC_ALPHA, GU_FIXED, 0, -1);
     Vfpu_Mat4Identity(&identity);
     sceGuSetMatrix(GU_MATRIX_WORLD, &identity);
-    TrailStrip_DrawQuads((const Vec3WA *)trailStrip, trailStrip->count, trailStrip->index, 0x20, trailStrip->texture,
-        trailStrip->color, trailStrip->width);
+    TrailStrip_DrawQuads((const Vec3WA *)trailStrip, trailStrip->count, trailStrip->index, 0x20, trailStrip->color,
+        trailStrip->edgeColor, trailStrip->width);
     sceGuSetStatus(GU_TEXTURE, 1);
     sceGuSetStatus(GU_CULL_FACE, 1);
     sceGuSetStatus(GU_DEPTH_TEST, 1);
@@ -76,21 +76,21 @@ void TrailStrip_DrawNow(void *trailStrip)
     TrailStrip_Draw((TrailStrip *)trailStrip);
 }
 
-void TrailStrip_DrawQuads(const Vec3WA *points, int count, int index, int mask, int color1, int color2, float width)
+void TrailStrip_DrawQuads(const Vec3WA *points, int count, int index, int mask, int color, int edgeColor, float width)
 {
     if (count == 1)
         return;
-    Vec3WA t, at, eye, dir, nn, cr, e, s, cr2, e2, s2;
+    Vec3WA t, eye, target, dir, nn, cr, e, s, cr2, e2, s2;
     GameCamera *camera = g_Camera;
     t.x = camera->target.x;
     t.y = camera->target.y;
     t.z = camera->target.z;
-    eye = t;
+    target = t;
     t.x = camera->eye.x;
     t.y = camera->eye.y;
     t.z = camera->eye.z;
-    at = t;
-    Sub(t, eye, at);
+    eye = t;
+    Sub(t, target, eye);
     dir = t;
     int i;
     int vertexCount = count * 2 - 2;
@@ -118,7 +118,7 @@ void TrailStrip_DrawQuads(const Vec3WA *points, int count, int index, int mask, 
         Normalize(cr, nn);
         nn = cr;
         *(Vec3 *)&vertex->x = *(const Vec3 *)a;
-        vertex->color = color1;
+        vertex->color = color;
         TexColorVertex *v2 = vertex + 1;
         Vec3 *q = (Vec3 *)&v2->x;
         float kk = k;
@@ -126,13 +126,13 @@ void TrailStrip_DrawQuads(const Vec3WA *points, int count, int index, int mask, 
         Scale(s, nn, kk);
         Add(e, *a, s);
         *q = *(const Vec3 *)&e;
-        v2->color = color2;
+        v2->color = edgeColor;
         vertex = v2;
         vertex++;
         k -= step;
     }
     int nv = vertexCount;
-    int ty = 4;
+    int ty = GU_TRIANGLE_STRIP;
     sceGuDrawArray(ty, (void *)GU_VERTEX_TEXTURED, nv, 0, verts);
     verts = (TexColorVertex *)sceGuGetMemory(vertexCount * sizeof(TexColorVertex));
     vertex = verts;
@@ -153,14 +153,14 @@ void TrailStrip_DrawQuads(const Vec3WA *points, int count, int index, int mask, 
         Normalize(cr2, nn);
         nn = cr2;
         *(Vec3 *)&vertex->x = *(const Vec3 *)a;
-        vertex->color = color1;
+        vertex->color = color;
         TexColorVertex *v2 = vertex + 1;
         Vec3 *q = (Vec3 *)&v2->x;
         Vec3WA *p2 = &s2;
         Scale(s2, nn, -width);
         Add(e2, *a, s2);
         *q = *(const Vec3 *)&e2;
-        v2->color = color2;
+        v2->color = edgeColor;
         vertex = v2;
         vertex++;
         width -= step;

@@ -113,40 +113,40 @@ void Mob_FindKeys(Mob *mob, MobAnim *anim, int idx, void *prev, void *next, int 
     *nextOffset = nextOff;
 }
 
-void Mob_LerpWideKey(Mob *self, MobKey *mobKey, const MobKey *mobKey2, const MobKey *mobKey22, float dur, float t)
+void Mob_LerpShortKey(Mob *self, MobKey *out, const MobKey *prev, const MobKey *next, float dur, float t)
 {
     float duration = dur * (1.0f / 256);
     float time = t * (1.0f / 256);
-    mobKey->x = mobKey2->x + (mobKey22->x - mobKey2->x) / duration * time;
-    mobKey->y = mobKey2->y + (mobKey22->y - mobKey2->y) / duration * time;
-    mobKey->scaleX = mobKey2->scaleX + (mobKey22->scaleX - mobKey2->scaleX) / duration * time;
-    mobKey->scaleY = mobKey2->scaleY + (mobKey22->scaleY - mobKey2->scaleY) / duration * time;
-    mobKey->rotZ = mobKey2->rotZ + (mobKey22->rotZ - mobKey2->rotZ) / duration * time;
-    mobKey->color.word = -1;
-    mobKey->color2 = 0;
+    out->x = prev->x + (next->x - prev->x) / duration * time;
+    out->y = prev->y + (next->y - prev->y) / duration * time;
+    out->scaleX = prev->scaleX + (next->scaleX - prev->scaleX) / duration * time;
+    out->scaleY = prev->scaleY + (next->scaleY - prev->scaleY) / duration * time;
+    out->rotZ = prev->rotZ + (next->rotZ - prev->rotZ) / duration * time;
+    out->color.word = -1;
+    out->color2 = 0;
 }
 
-int Mob_Play(Mob *mob, int anim, int frame, int loop)
+int Mob_Play(Mob *mob, int pack, int id, int backwards)
 {
     int result;
-    if (loop) {
+    if (backwards) {
         mob->flags |= MOB_BACKWARDS;
-        loop = 0;
-        result = (int)Mob_StartAnim(mob, anim, frame, loop);
+        backwards = 0;
+        result = (int)Mob_StartAnim(mob, pack, id, backwards);
         if (mob == 0)
             goto fail;
         Mob_SetTime(mob, -1);
         return result;
     }
     mob->flags &= ~MOB_BACKWARDS;
-    return (int)Mob_StartAnim(mob, anim, frame, 0);
+    return (int)Mob_StartAnim(mob, pack, id, 0);
 fail:
     return 0;
 }
 
 void Mob_UpdateOwnerParts(Mob *mob)
 {
-    Mob_UpdateParts((MobLayout *)mob->layout, 0, (Mat4 *)((int *)&mob->matrix), (Mat4 *)mob->color);
+    Mob_UpdateParts((MobLayout *)mob->layout, 0, (Mat4 *)((int *)&mob->matrix), &mob->rootMatrix);
 }
 
 static inline int Min(int a, int b)
@@ -268,7 +268,7 @@ MobAnimEntry *Mob_StartAnim(Mob *mob, int pack, int id, int frame)
                     }
         }
     } else
-        entry = (MobAnimEntry *)ResTable_GetItem(mob->packs[pack], id);
+        entry = ResTable_GetItem(mob->packs[pack], id);
     if (entry) {
         if (((int)mob->flags) & MOB_ROOT_MOTION) {
             Mat44A a, b;
@@ -719,7 +719,7 @@ MobKey *Mob_SampleTrack(Mob *mob, MobKey *key, MobAnim *anim, int track, int tim
         if (anim->flags & MOB_ANIM_FULL_KEYS)
             Mob_LerpKey(mob, &mixed.key, from, to, length, elapsed);
         else
-            Mob_LerpWideKey(mob, &mixed.key, from, to, length, elapsed);
+            Mob_LerpShortKey(mob, &mixed.key, from, to, length, elapsed);
         mixed.key.rotX = from->rotX + (to->rotX - from->rotX) / length * elapsed;
         mixed.key.rotY = (to->time + toOffset) << 8 == time ? to->rotY : from->rotY;
         if ((to->time + toOffset) << 8 == time) {

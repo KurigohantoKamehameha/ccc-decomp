@@ -157,38 +157,38 @@ unsigned int Game_OnPowerEvent(unsigned int arg, unsigned int flags)
     return 0;
 }
 
-static inline int HasFlag(void *v, const char *s, unsigned char n)
+static inline int IsInList(void *name, const char *list, unsigned char count)
 {
-    return Str_InList((const char *)v, (const char **)s, n);
+    return Str_InList((const char *)name, (const char **)list, count);
 }
 
 int Game_PickFileHeap(void *name)
 {
     switch (g_Save.playerId) {
     case 0:
-        if (HasFlag(name, D_08A29678, 4))
+        if (IsInList(name, D_08A29678, 4))
             return HEAP_MASTER;
         break;
     case 1:
-        if (HasFlag(name, D_08A29688, 4))
+        if (IsInList(name, D_08A29688, 4))
             return HEAP_MASTER;
         break;
     }
     switch (g_Save.servantId) {
     case CHARA_SABER:
-        if (HasFlag(name, D_08A29698, 5))
+        if (IsInList(name, D_08A29698, 5))
             return HEAP_SERVANT;
         break;
     case CHARA_ARCHER:
-        if (HasFlag(name, D_08A296AC, 5))
+        if (IsInList(name, D_08A296AC, 5))
             return HEAP_SERVANT;
         break;
     case CHARA_CASTER:
-        if (HasFlag(name, D_08A296C0, 5))
+        if (IsInList(name, D_08A296C0, 5))
             return HEAP_SERVANT;
         break;
     case CHARA_GILGAMESH:
-        if (HasFlag(name, D_08A296D4, 4))
+        if (IsInList(name, D_08A296D4, 4))
             return HEAP_SERVANT;
         break;
     }

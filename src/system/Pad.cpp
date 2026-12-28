@@ -112,7 +112,7 @@ struct UpdatePad {
     unsigned char enabled;
     int buttons;
     int masked;
-    PadRepeatButton e[PAD_BUTTON_COUNT];
+    PadRepeatButton repeat[PAD_BUTTON_COUNT];
     int f8C;
     float x, y;
     V stick;
@@ -126,12 +126,12 @@ int sceCtrlReadBufferPositive(Ctrl *, int);
 
 static inline bool IsDown(UpdatePad *pad, int i)
 {
-    return pad->e[i].state == PAD_PRESSED || pad->e[i].state == PAD_HELD;
+    return pad->repeat[i].state == PAD_PRESSED || pad->repeat[i].state == PAD_HELD;
 }
 
 static inline bool IsUp(UpdatePad *pad, int i)
 {
-    return pad->e[i].state == PAD_RELEASED || pad->e[i].state == PAD_IDLE;
+    return pad->repeat[i].state == PAD_RELEASED || pad->repeat[i].state == PAD_IDLE;
 }
 
 static inline int Abs(int v)
@@ -229,6 +229,7 @@ void Pad_Update(Pad *padArg)
         if (pad->masked) {
             pad->masked &= buttons;
             buttons &= ~pad->masked;
+            // The stick has bits 16 to 19, so a masked stick direction is never cleared here.
             if (pad->masked & 0xF) {
                 if ((pad->y < 0.0f && (pad->masked & 0xC)) || (pad->y > 0.0f && (pad->masked & 0xE))) {
                     pad->y = 0.0f;
@@ -243,11 +244,11 @@ void Pad_Update(Pad *padArg)
         pad->buttons = buttons;
         for (int i = 0; i < PAD_BUTTON_COUNT; i++) {
             if (buttons & D_089BE7A8[i]) {
-                pad->e[i].state = IsDown(pad, i) ? PAD_HELD : PAD_PRESSED;
-                pad->e[i].time++;
+                pad->repeat[i].state = IsDown(pad, i) ? PAD_HELD : PAD_PRESSED;
+                pad->repeat[i].time++;
             } else {
-                pad->e[i].state = IsUp(pad, i) ? PAD_IDLE : PAD_RELEASED;
-                pad->e[i].time = 0;
+                pad->repeat[i].state = IsUp(pad, i) ? PAD_IDLE : PAD_RELEASED;
+                pad->repeat[i].time = 0;
             }
         }
     }

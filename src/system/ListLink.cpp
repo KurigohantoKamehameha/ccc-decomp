@@ -9,10 +9,10 @@ ListLink *ListLink_Ctor(ListLink *listLink)
     return listLink;
 }
 
-void ListLink_Dtor(ObjFileEntry *objFileEntry, int flag)
+void ListLink_Dtor(ListLink *listLink, int flag)
 {
-    if (objFileEntry && (flag & 1))
-        Mem_Free(objFileEntry);
+    if (listLink && (flag & 1))
+        Mem_Free(listLink);
 }
 
 void ListLink_Remove(ListLink *listLink)
@@ -25,14 +25,14 @@ void ListLink_Remove(ListLink *listLink)
     listLink->prev = 0;
 }
 
-void ListLink_InsertAfter(ListLink *listLink, ListLink *listLink2)
+void ListLink_InsertAfter(ListLink *listLink, ListLink *added)
 {
     if (listLink->next) {
-        listLink->next->prev = listLink2;
-        listLink2->next = listLink->next;
+        listLink->next->prev = added;
+        added->next = listLink->next;
     }
-    listLink->next = listLink2;
-    listLink2->prev = listLink;
+    listLink->next = added;
+    added->prev = listLink;
 }
 
 struct S1;
@@ -52,11 +52,11 @@ void *ListLink_Init(void *linkArg)
 
 struct S {
     char pad[0x4];
-    int v;
+    int next;
 };
 
 int ListLink_GetNext(void *linkArg)
 {
     S *link = (S *)linkArg;
-    return link->v;
+    return link->next;
 }

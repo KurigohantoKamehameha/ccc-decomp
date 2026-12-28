@@ -8,7 +8,7 @@ typedef struct FileRef FileRef;
 extern "C" {
 #endif
 FileRef *FileBuf_Ctor(FileRef *ref);
-void FileBuf_Dtor(int p0, int p1);
+void FileBuf_Dtor(int fileBuf, int flag);
 void FileBuf_Load(FileRef *ref, int name);
 void FileBuf_Release(FileBuffer *buf);
 #ifdef __cplusplus

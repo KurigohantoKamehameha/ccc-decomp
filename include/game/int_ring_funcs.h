@@ -6,16 +6,16 @@ typedef struct IntRing IntRing;
 #ifdef __cplusplus
 extern "C" {
 #endif
-void IntRing_Clear(void *arg0);
-void *IntRing_Ctor(void *arg0);
-void IntRing_Dtor(IntRing *intRing, int f);
-int IntRing_Get(IntRing *intRing, int *out, unsigned int i);
+void IntRing_Clear(void *intRing);
+void *IntRing_Ctor(void *intRing);
+void IntRing_Dtor(IntRing *intRing, int flag);
+int IntRing_Get(IntRing *intRing, int *out, unsigned int index);
 int IntRing_GetOffset(IntRing *intRing);
 int IntRing_GetSize(IntRing *intRing);
-int IntRing_NewOrFail(IntRing *intRing, int p1);
+int IntRing_NewOrFail(IntRing *intRing, int size);
 void IntRing_RotateBack(IntRing *intRing);
 void IntRing_RotateForward(IntRing *intRing);
-int IntRing_Set(IntRing *intRing, int *p1, int p2);
+int IntRing_Set(IntRing *intRing, int *value, int index);
 #ifdef __cplusplus
 }
 #endif

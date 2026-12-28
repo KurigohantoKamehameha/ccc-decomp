@@ -192,7 +192,7 @@ static inline EffectPackChunk *AddAll(EffectPack *pack, EffectModel *model, Effe
     return node;
 }
 
-int EffectPack_Load(EffectPack *effectPack, void *data, unsigned int b1, unsigned int b2, int tagged)
+int EffectPack_Load(EffectPack *effectPack, void *data, unsigned int b1, unsigned int isBattle, int tagged)
 {
     int index = 0;
     EffectPackChunk *chunk = (EffectPackChunk *)data;
@@ -206,6 +206,7 @@ int EffectPack_Load(EffectPack *effectPack, void *data, unsigned int b1, unsigne
             }
             if (((EffectPackHeader *)chunk)->effectCount > 0) {
                 effectPack->effects = (EffectPackEntry *)EffectHeap_New(((EffectPackHeader *)chunk)->effectCount * 8);
+                // Original bug: an entry has 8 bytes, so only half of the array is cleared.
                 sceVfpuMemset((unsigned char *)effectPack->effects, 0, ((EffectPackHeader *)chunk)->effectCount * 4);
             }
             if (((EffectPackHeader *)chunk)->modelCount > 0) {
@@ -253,7 +254,7 @@ int EffectPack_Load(EffectPack *effectPack, void *data, unsigned int b1, unsigne
         effectPack->f14 = 0;
         effectPack->flags &= ~EFFECT_PACK_FREED_WHEN_UNUSED;
         effectPack->flags = (effectPack->flags & ~2) | ((b1 & 1) << 1);
-        effectPack->flags = (effectPack->flags & ~EFFECT_PACK_BATTLE) | ((b2 & 1) << 2);
+        effectPack->flags = (effectPack->flags & ~EFFECT_PACK_BATTLE) | ((isBattle & 1) << 2);
         return 1;
     }
     return 0;

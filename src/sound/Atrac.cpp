@@ -82,7 +82,7 @@ int Atrac_Open(Atrac *atrac, int arg1)
         if (atrac->atracId < 0)
             ok = 0;
         else
-            Atrac_Rewind(atrac, (int)&atrac->f10, atrac->atracId, atrac->loopFiles[atrac->loopIndex]);
+            Atrac_Rewind(atrac, (int)&atrac->f10, atrac->atracId, atrac->startSamples[atrac->startIndex]);
     }
     if (ok && atrac->loop) {
         int st = 0;
@@ -175,13 +175,13 @@ int Atrac_Decode(int size, Atrac *atrac)
     float gain;
     int on;
     g_At3Volumes[channel] = atrac->volume;
-    g_At3Finished[channel] = 0;
+    g_At3BlockDone[channel] = 0;
     if (Atrac_Open(atrac, 0x80) < 0) {
         g_At3Threads[channel] = 0;
         g_At3Stopping[channel] = 0;
         g_At3Playing[channel] = 0;
         g_At3States[channel] = AT3_IDLE;
-        g_At3Finished[channel] = 0;
+        g_At3BlockDone[channel] = 0;
         sceKernelExitDeleteThread(0);
         return -1;
     }
@@ -210,13 +210,13 @@ int Atrac_Decode(int size, Atrac *atrac)
         avail = writePos - readPos;
         if (avail >= 0x800) {
             int chunkSize = avail & ~0x3F, scaledVol;
-            g_At3Finished[channel] = 0;
+            g_At3BlockDone[channel] = 0;
             func_08999EF8(channel, chunkSize);
             scaledVol = (int)(volume * gain);
             func_08999F68(channel, scaledVol, scaledVol, outputBuf + readPos);
             readPos += chunkSize;
         }
-        g_At3Finished[channel] = on;
+        g_At3BlockDone[channel] = on;
         if (writePos >= 0x1800) {
             writePos -= readPos;
             memcpy(outputBuf, outputBuf + readPos, writePos * 4);

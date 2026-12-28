@@ -6,8 +6,8 @@
 typedef struct TrailStrip {
     Vec3W points[32];
     int index;
-    int texture;
     int color;
+    int edgeColor;
     float width;
     int count;
 } TrailStrip;

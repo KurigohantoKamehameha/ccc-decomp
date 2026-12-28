@@ -9,17 +9,17 @@ typedef struct Vec3 Vec3;
 #ifdef __cplusplus
 extern "C" {
 #endif
-void Trail_AddPoint(Trail *trail, float *m, float width, float maxLen);
-int Trail_BuildTexVertices(Trail *s, TrailView *out, Rgba *col, int arg3);
-int Trail_BuildVertices(Trail *t, TrailView *v, Rgba *rgba, int arg3);
-int Trail_CountActive(Trail *v);
-void Trail_Delete(Trail *p0);
+void Trail_AddPoint(Trail *trail, float *matrix, float width, float maxLen);
+int Trail_BuildTexVertices(Trail *trail, TrailView *out, Rgba *color, int arg3);
+int Trail_BuildVertices(Trail *trail, TrailView *out, Rgba *rgba, int arg3);
+int Trail_CountActive(Trail *trail);
+void Trail_Delete(Trail *trail);
 void Trail_Draw(void *trail, unsigned char count, int matrix, int type, void *color, float width, float maxLen);
-void Trail_DrawStrip(Trail *o, unsigned char type, unsigned char n, unsigned char *c);
-void Trail_DropOldest(Trail *s, float arg1);
-int Trail_IsDone(Trail *p0);
-void Trail_MarkDirty(Trail *p0);
-Trail *Trail_New(int n, const Vec3 *v);
+void Trail_DrawStrip(Trail *trail, unsigned char type, unsigned char count, unsigned char *color);
+void Trail_DropOldest(Trail *trail, float arg1);
+int Trail_IsDone(Trail *trail);
+void Trail_MarkDirty(Trail *trail);
+Trail *Trail_New(int count, const Vec3 *axis);
 #ifdef __cplusplus
 }
 #endif

@@ -13,7 +13,7 @@ extern "C" {
 extern void __vec_new(void *, int, int, void (*)(void));
 }
 
-int ResTable_LoadFile(const char *path, ResTableEntry *resTableEntry, int a2)
+int ResTable_LoadFile(const char *path, ResTableEntry *resTableEntry, int id)
 {
     int i;
     MobAnimEntry *items;
@@ -27,23 +27,23 @@ int ResTable_LoadFile(const char *path, ResTableEntry *resTableEntry, int a2)
     flags = (int *)PackFile_GetSizes(resTableEntry);
     for (i = 0; i < resTableEntry->count; i++) {
         if (flags[i]) {
-            int j, id;
+            int j, entryId;
             const char *name;
             items[i].anim = (MobAnim *)PackFile_GetData((ObjFilePack *)resTableEntry, i);
             items[i].anim->tracks = (MobAnimTrack *)MobAnim_GetTracks(items[i].anim);
             for (j = 0; j < items[i].anim->trackCount; j++) {
                 items[i].anim->tracks[j].keys = (void *)MobAnim_GetTrackKeys(items[i].anim, j);
             }
-            id = i;
+            entryId = i;
             name = PackFile_GetName((ObjFilePack *)resTableEntry, i);
             if (name)
-                id = atoi(name);
-            items[i].id = id;
+                entryId = atoi(name);
+            items[i].id = entryId;
         } else {
             items[i].anim = 0;
         }
     }
-    resTableEntry->id = a2;
+    resTableEntry->id = id;
     resTableEntry->resource = items;
     return 1;
 }
@@ -103,7 +103,7 @@ ResTableEntry *ResTable_Get(int id)
     return entry;
 }
 
-double *ResTable_GetItem(int id, int index)
+MobAnimEntry *ResTable_GetItem(int id, int index)
 {
     int i;
     ResTableEntry *entry;
@@ -113,7 +113,7 @@ double *ResTable_GetItem(int id, int index)
     }
     if (i == 256)
         return 0;
-    return (double *)entry->resource + index;
+    return (MobAnimEntry *)entry->resource + index;
 }
 
 void ResTable_InitStatic(void)

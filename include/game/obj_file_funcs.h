@@ -6,11 +6,11 @@ typedef struct ObjFileEntry ObjFileEntry;
 #ifdef __cplusplus
 extern "C" {
 #endif
-ObjFileEntry *ObjFile_CreateBufferEntry(const char *name, int mode, unsigned int flags, int heap, int owner);
-ObjFileEntry *ObjFile_CreateEntry(const char *name, int mode, unsigned int flags, int heap, int owner);
+ObjFileEntry *ObjFile_CreateBufferEntry(const char *name, int data, unsigned int flags, int size, int heap);
+ObjFileEntry *ObjFile_CreateEntry(const char *name, int data, unsigned int flags, int size, int heap);
 ObjFileEntry *ObjFile_CreatePackEntry(const char *name, void *data, unsigned int flags, int size, int heap, void *(*create)(int, int), void (*release)(void *));
 void *ObjFile_FindDataByName(const char *name, int ref, int *size);
-void *ObjFile_FindEntry(const char *s);
+void *ObjFile_FindEntry(const char *name);
 int ObjFile_FindValueByKey(int key);
 void ObjFile_FreeBuffers(ObjFileEntry *objFileEntry);
 void ObjFile_InitGlobal(void);

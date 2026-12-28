@@ -293,7 +293,7 @@ void EffectModel_SetVisible(EffectModel *effectModel, unsigned char visible)
     effectModel->visible = visible;
 }
 
-void EffectModel_SetScale(EffectModel *effectModel, float x, float y, float z)
+void EffectModel_SetPosition(EffectModel *effectModel, float x, float y, float z)
 {
     struct Model *model = ((struct Model *)effectModel->model);
     model->position.x = x;
@@ -301,9 +301,9 @@ void EffectModel_SetScale(EffectModel *effectModel, float x, float y, float z)
     model->position.z = z;
 }
 
-void EffectModel_SetPosition(EffectModel *effectModel, Vec3 *position)
+void EffectModel_SetScale(EffectModel *effectModel, Vec3 *scale)
 {
-    sceVfpuMemcpy((unsigned int *)&((EffectModelData *)effectModel->model)->scale, (const unsigned int *)position, 0xC);
+    sceVfpuMemcpy((unsigned int *)&((EffectModelData *)effectModel->model)->scale, (const unsigned int *)scale, 0xC);
 }
 
 void EffectModel_SetRotation(EffectModel *effectModel, Mat44A *rotation)
@@ -414,30 +414,30 @@ void EffectModel_Prepare(EffectModel *effectModel)
     }
 }
 
-static inline void sa(struct EffectModel *model, unsigned char v)
+static inline void PauseMotion(struct EffectModel *model, unsigned char paused)
 {
-    ((struct Model *)model->model)->motionPaused = v;
+    ((struct Model *)model->model)->motionPaused = paused;
 }
 
-static inline void sb(struct EffectModel *model, unsigned char v)
+static inline void PauseUv(struct EffectModel *model, unsigned char paused)
 {
-    ((struct Model *)model->model)->uvPaused = v;
+    ((struct Model *)model->model)->uvPaused = paused;
 }
 
-static inline void sc(struct EffectModel *model, unsigned char v)
+static inline void PauseColor(struct EffectModel *model, unsigned char paused)
 {
-    ((struct Model *)model->model)->colorPaused = v;
+    ((struct Model *)model->model)->colorPaused = paused;
 }
 
-static inline void sd(struct EffectModel *model, unsigned char v)
+static inline void PauseMaterial(struct EffectModel *model, unsigned char paused)
 {
-    ((struct Model *)model->model)->materialPaused = v;
+    ((struct Model *)model->model)->materialPaused = paused;
 }
 
-void EffectModel_SetFlag(EffectModel *effectModel, unsigned char paused)
+void EffectModel_SetPaused(EffectModel *effectModel, unsigned char paused)
 {
-    sa(effectModel, paused);
-    sb(effectModel, paused);
-    sc(effectModel, paused);
-    sd(effectModel, paused);
+    PauseMotion(effectModel, paused);
+    PauseUv(effectModel, paused);
+    PauseColor(effectModel, paused);
+    PauseMaterial(effectModel, paused);
 }

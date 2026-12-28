@@ -4,7 +4,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-unsigned int MemFile_Read(int param_1, unsigned int param_2, unsigned char *param_3, int param_4, unsigned int param_5);
+unsigned int MemFile_Read(int data, unsigned int fileSize, unsigned char *dst, int offset, unsigned int size);
 #ifdef __cplusplus
 }
 #endif

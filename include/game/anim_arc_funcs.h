@@ -4,10 +4,10 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-int AnimArc_GetEntry(void *a, void *out, int idx);
-char *AnimArc_GetEntryData(char *base, void *h, int idx);
-int AnimArc_ReadEntry(char *b, void *r, void *out, int idx);
-int AnimArc_ReadHeader(const void *s, void *d);
+int AnimArc_GetEntry(void *arc, void *out, int index);
+char *AnimArc_GetEntryData(char *base, void *header, int index);
+int AnimArc_ReadEntry(char *base, void *header, void *out, int index);
+int AnimArc_ReadHeader(const void *src, void *dst);
 #ifdef __cplusplus
 }
 #endif

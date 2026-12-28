@@ -1044,7 +1044,7 @@ void BgField_ChangeModelMotion(BgField *bgField, int index, int motionId)
         memset(path, 0, 0xFF);
         sprintf(path, "field_new/%03d/%s", bgField->id, motionId);
         Motion_Release((Motion *)&model->motion);
-        Motion_LoadFileMode4((Motion *)&model->motion, path);
+        Motion_LoadAtHeapEnd((Motion *)&model->motion, path);
         model->motionId = 0;
         Model_AddMotion((Model *)((char *)&model->model), (Motion *)((char *)&model->motion));
         Model_PlayMotion((Model *)((char *)&model->model), 0, 0, 1, 0, 0.0f);

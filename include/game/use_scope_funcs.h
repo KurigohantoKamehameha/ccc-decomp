@@ -4,7 +4,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-unsigned int UseScope_Matches(int param_1, int param_2);
+unsigned int UseScope_Matches(int scope, int itemScope);
 #ifdef __cplusplus
 }
 #endif

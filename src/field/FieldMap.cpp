@@ -320,7 +320,7 @@ FORCE_INLINE void CopyLoadedModels(FieldMap *map)
 FORCE_INLINE void LoadMotion(FieldMap *map, char *filePath, int modelCount)
 {
     BgFieldModel *model = &map->models[modelCount - 1];
-    Motion_LoadFileMode4((Motion *)&model->motion, filePath);
+    Motion_LoadAtHeapEnd((Motion *)&model->motion, filePath);
     model->motionId = 0;
     Model_AddMotion(&model->model, (Motion *)&model->motion);
     Model_PlayMotion(&model->model, 0, 0, 1, 0, 0.0f);
@@ -336,7 +336,7 @@ FORCE_INLINE void LoadUvAnim(FieldMap *map, char *filePath, int modelCount)
 FORCE_INLINE void LoadMaterialAnim(FieldMap *map, char *filePath, int modelCount)
 {
     BgFieldModel *model = &map->models[modelCount - 1];
-    MaterialAnim_LoadFileMode4((MaterialAnim *)model->materialAnim, filePath);
+    MaterialAnim_LoadAtHeapEnd((MaterialAnim *)model->materialAnim, filePath);
     Model_SetMaterialAnim(&model->model, (MaterialAnim *)model->materialAnim);
 }
 

@@ -75,7 +75,7 @@ int EffectFollow_Update(void *effect)
                     partMatrix->matrix.m[13] += world.m[3][1];
                     partMatrix->matrix.m[14] += world.m[3][2];
                     if (particle->model) {
-                        EffectModel_SetScale((EffectModel *)particle->model, partMatrix->matrix.m[12],
+                        EffectModel_SetPosition((EffectModel *)particle->model, partMatrix->matrix.m[12],
                             partMatrix->matrix.m[13], partMatrix->matrix.m[14]);
                         EffectModel_SetRotation((EffectModel *)particle->model, (Mat44A *)partMatrix);
                         EffectModel_UpdateMatrix((EffectModel *)particle->model);

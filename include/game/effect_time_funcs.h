@@ -7,10 +7,10 @@ extern "C" {
 float EffectTime_GetParticleStep(void);
 float EffectTime_GetStep(void);
 int EffectTime_GetTag(void);
-void EffectTime_SetKind(int x);
-void EffectTime_SetParticleStep(float x);
-void EffectTime_SetStep(float x);
-void EffectTime_SetTag(int x);
+void EffectTime_SetKind(int kind);
+void EffectTime_SetParticleStep(float step);
+void EffectTime_SetStep(float step);
+void EffectTime_SetTag(int tag);
 #ifdef __cplusplus
 }
 #endif

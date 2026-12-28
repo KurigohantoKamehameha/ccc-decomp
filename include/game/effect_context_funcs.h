@@ -14,14 +14,14 @@ int EffectContext_GetEffect(void);
 void *EffectContext_GetInverseView(void);
 void *EffectContext_GetRotX(void);
 void *EffectContext_GetRotY(void);
-void *EffectContext_GetWorldView(void);
+void *EffectContext_GetUprightRotation(void);
 void EffectContext_Init(void);
-void EffectContext_SetEffect(int p0);
+void EffectContext_SetEffect(int effect);
 void EffectContext_UpdateFrustum(void);
 void EffectContext_UpdateInverse(void);
 void EffectContext_UpdateWorldView(void);
 #ifdef __cplusplus
-bool EffectContext_IsOutsideView(float x, float y, float z, float r);
+bool EffectContext_IsOutsideView(float x, float y, float z, float radius);
 }
 #endif
 

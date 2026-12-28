@@ -4,14 +4,14 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-int At3_GetState(int i);
+int At3_GetState(int channel);
 int At3_Init(void);
-unsigned char At3_IsFinished(int i);
-int At3_IsPlaying(int i);
-int At3_IsValidChannel(int i);
-void At3_SetVolume(int i, int v);
+unsigned char At3_IsBlockDone(int channel);
+int At3_IsPlaying(int channel);
+int At3_IsValidChannel(int channel);
+void At3_SetVolume(int channel, int volume);
 int At3_Shutdown(void);
-void At3_UpdateDelay(int i);
+void At3_UpdateDelay(int channel);
 #ifdef __cplusplus
 }
 #endif

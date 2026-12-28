@@ -53,7 +53,7 @@ typedef struct Mob {
     int extraFrames;
     char pad34[0xC];
     Mat4 matrix;
-    int color[16];
+    Mat4 rootMatrix;
     void *trackEnabled;
     char padC4[0xC];
 } Mob;

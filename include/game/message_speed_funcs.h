@@ -4,7 +4,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-void MessageSpeed_GetRates(int *a, int *b);
+void MessageSpeed_GetRates(int *outFirst, int *outSecond);
 #ifdef __cplusplus
 }
 #endif

@@ -96,6 +96,8 @@ void Effect_UpdateFlags(Effect *effect)
 {
     if (!(effect->flags & EFFECT_HAS_MATRIX)) {
         unsigned short flag;
+        // Original bug: a < b < c compares the result of a < b, so only vectors that are
+        // negative in every part count as zero. The scale is also compared with 0 instead of 1.
         flag = ((-0.00001f < effect->position.x < 0.00001f) && (-0.00001f < effect->position.y < 0.00001f) &&
                    (-0.00001f < effect->position.z < 0.00001f))
                    ? 0

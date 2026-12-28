@@ -14,7 +14,7 @@ extern void __record_needed_destruction(void *);
 
 void GameFlow_StartLoadWait(void)
 {
-    GameFlow_SetLoadState((ScreenState *)GameFlow_Get(), (int (*)(void))LoadWaitState_New);
+    GameFlow_SetLoadState((GameFlow *)GameFlow_Get(), (int (*)(void))LoadWaitState_New);
 }
 
 int GameFlow_SetState(int (*fn)(void))
@@ -55,10 +55,10 @@ void GameFlow_RequestNext(GameFlow *gameFlow)
     gameFlow->phase = SCENE_CLOSE;
 }
 
-void GameFlow_SetLoadState(ScreenState *screenState, int (*fn)(void))
+void GameFlow_SetLoadState(GameFlow *gameFlow, int (*fn)(void))
 {
-    if (screenState->phase == 0 && fn)
-        screenState->phase = fn();
+    if (gameFlow->loadScene == 0 && fn)
+        gameFlow->loadScene = fn();
 }
 
 void GameFlow_CloseLoadState(GameFlow *gameFlow)

@@ -79,7 +79,7 @@ int InstallNotice_Get(void)
     return (int)g_InstallNotice;
 }
 
-inline bool Idle()
+inline bool IsConfirmPressed()
 {
     return g_Pad.btn[PAD_CIRCLE].pressed == PAD_PRESSED;
 }
@@ -93,7 +93,7 @@ void InstallNotice_Update(InstallNotice *installNotice)
         installNotice->state = INSTALL_NOTICE_OPEN;
         break;
     case INSTALL_NOTICE_OPEN:
-        if (Idle()) {
+        if (IsConfirmPressed()) {
             Se_Play(SE_CONFIRM);
             installNotice->state = INSTALL_NOTICE_CLOSING;
         }
@@ -121,14 +121,14 @@ void InstallNotice_Open(InstallNotice *installNotice, int skip)
 
 int InstallNotice_IsOpen(InstallNotice *installNotice)
 {
-    int new_var;
+    int state;
     int result;
     result = 0;
-    new_var = installNotice->state;
-    switch (new_var) {
+    state = installNotice->state;
+    switch (state) {
     case INSTALL_NOTICE_CLOSED:
-        new_var = result;
-        return new_var;
+        state = result;
+        return state;
 
     case INSTALL_NOTICE_OPENING:
 

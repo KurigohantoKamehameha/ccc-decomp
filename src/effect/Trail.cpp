@@ -181,6 +181,7 @@ inline unsigned Col(unsigned char *color)
 
 inline unsigned Col2(unsigned char *color)
 {
+    // Original bug: green goes into the byte of blue.
     unsigned result = color[1] << 16 | color[0];
     result |= color[3] << 24;
     result |= color[2] << 16;
@@ -228,6 +229,7 @@ void Trail_DrawStrip(Trail *trail, unsigned char type, unsigned char count, unsi
             int vertexCount = Trail_BuildTexVertices(trail, (TrailView *)vertex, (Rgba *)color, count);
             verts = (TexColorVertex *)sceGuGetMemory(vertexCount * sizeof(TexColorVertex));
             for (i = 0; i < vertexCount; i++) {
+                // Original bug: every round writes the first vertex only.
                 verts->u = vertex->u;
                 verts->v = vertex->v;
                 verts->color = Col(color);

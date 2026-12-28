@@ -152,6 +152,7 @@ struct SaveFile {
 void SaveDialog_SetupSave(SaveDialog *saveDialog, SaveDataParams *params)
 {
     params->mode = SAVE_DATA_LIST_SAVE;
+    // Copies 8 bytes too many: the end lies behind g_Save and behind the buffer.
     sceVfpuMemcpy((unsigned int *)&((SaveFile *)saveDialog->info)->save, (const unsigned int *)&g_Save, 0x67418);
     SaveData_FormatSfo((int *)saveDialog, (int)params);
     sceVfpuMemset((unsigned char *)&saveDialog->dataBuffer, 0, 0x14);

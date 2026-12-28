@@ -7,7 +7,7 @@ extern "C" {
 void Frame_Begin(void);
 void Frame_End(void);
 void Frame_Run(void);
-void Frame_SetEffectsBeforeUi(unsigned char x);
+void Frame_SetEffectsBeforeUi(unsigned char enabled);
 #ifdef __cplusplus
 }
 #endif

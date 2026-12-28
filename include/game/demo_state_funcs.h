@@ -5,8 +5,8 @@
 extern "C" {
 #endif
 void DemoState_Close(int a, int b, int c, int d);
-int **DemoState_Ctor(int **arg0);
-void DemoState_Dtor(void *tArg, int f);
+int **DemoState_Ctor(int **state);
+void DemoState_Dtor(void *state, int flag);
 void *DemoState_New(void);
 int DemoState_Open(void);
 void DemoState_Update(void);

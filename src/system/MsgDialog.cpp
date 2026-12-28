@@ -76,6 +76,7 @@ void MsgDialog_SetupParams(MsgDialog *unused, MsgDialogParam *param, MsgDialogIn
     } else {
         param->mode = MSG_DIALOG_TEXT;
         strcpy(param->msg, info.message);
+        // Tests the cleared copy instead of info, so these two texts are never set.
         if (param->left[0])
             strcpy(param->left, info.left);
         if (param->right[0])

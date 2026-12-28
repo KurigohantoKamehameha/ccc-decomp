@@ -6,8 +6,8 @@ typedef struct RateKeyAnim RateKeyAnim;
 #ifdef __cplusplus
 extern "C" {
 #endif
-void EmitterRateAnim_Init(RateKeyAnim *rateKeyAnim, int p1);
-void EmitterRateAnim_Update(RateKeyAnim *rateKeyAnim, int k);
+void EmitterRateAnim_Init(RateKeyAnim *rateKeyAnim, int keys);
+void EmitterRateAnim_Update(RateKeyAnim *rateKeyAnim, int keys);
 #ifdef __cplusplus
 }
 #endif

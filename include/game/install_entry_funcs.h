@@ -4,8 +4,8 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-void *InstallEntry_Ctor(void *param_1, char *param_2, unsigned char param_3);
-void InstallEntry_Dtor(void *p, int flag);
+void *InstallEntry_Ctor(void *entry, char *name, unsigned char flag);
+void InstallEntry_Dtor(void *entry, int flag);
 #ifdef __cplusplus
 }
 #endif

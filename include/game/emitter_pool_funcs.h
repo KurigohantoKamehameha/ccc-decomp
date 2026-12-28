@@ -7,14 +7,14 @@ typedef struct EmitterEntry EmitterEntry;
 #ifdef __cplusplus
 extern "C" {
 #endif
-void EmitterPool_Free(int p0);
-void EmitterPool_FreeEmitter(Emitter *p0);
-void EmitterPool_FreeIndex(int i);
+void EmitterPool_Free(int index);
+void EmitterPool_FreeEmitter(Emitter *emitter);
+void EmitterPool_FreeIndex(int index);
 void EmitterPool_FreeIndexStub(short arg0);
-int EmitterPool_Get(int arg0);
-int EmitterPool_GetParent(short param_1);
-int EmitterPool_Init(int a, int b);
-char *EmitterPool_InitList(char *base, int n);
+int EmitterPool_Get(int index);
+int EmitterPool_GetParent(short index);
+int EmitterPool_Init(int base, int capacity);
+char *EmitterPool_InitList(char *base, int capacity);
 int EmitterPool_New(int base, EmitterEntry *emitterEntry, short parentEmitter, unsigned char index, int flag);
 #ifdef __cplusplus
 }

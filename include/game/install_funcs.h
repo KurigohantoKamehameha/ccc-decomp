@@ -6,22 +6,22 @@ typedef struct Install Install;
 #ifdef __cplusplus
 extern "C" {
 #endif
-void Install_Dtor(Install *p0, int p1);
-int Install_GetResult(Install *s);
-void Install_GetStatus(Install *in);
-int Install_IsInstalled(Install *p0);
+void Install_Dtor(Install *install, int flag);
+int Install_GetResult(Install *install);
+void Install_GetStatus(Install *install);
+int Install_IsInstalled(Install *install);
 int Install_OpenDiscDns(void);
 int Install_OpenSavedDns(void);
 int Install_QueryStatus(Install *install, int status);
-void Install_SetDetail(int arg0, int arg1);
-void Install_SetDirName(int arg0, int arg1);
+void Install_SetDetail(int install, int detail);
+void Install_SetDirName(int install, int dirName);
 int Install_SetMessage(int name, unsigned char off);
-void Install_SetParentalLevel(Install *p0, int p1);
-void Install_SetSaveTitle(int arg0, int arg1);
-void Install_SetTitle(int arg0, int arg1);
-void Install_SetTitleId(int arg0, int arg1);
-int Install_Start(Install *p0);
-void Install_Update(Install *in);
+void Install_SetParentalLevel(Install *install, int level);
+void Install_SetSaveTitle(int install, int saveTitle);
+void Install_SetTitle(int install, int title);
+void Install_SetTitleId(int install, int titleId);
+int Install_Start(Install *install);
+void Install_Update(Install *install);
 #ifdef __cplusplus
 }
 #endif

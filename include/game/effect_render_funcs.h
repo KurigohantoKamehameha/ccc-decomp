@@ -17,7 +17,7 @@ void EffectRender_ResetColor(void);
 int EffectRender_ResetDepth(void);
 void EffectRender_ResetState(void);
 void EffectRender_ResetTexCount(void);
-void EffectRender_SetDepthTest(Particle *particle, unsigned int arg1);
+void EffectRender_SetDepthTest(Particle *particle, unsigned int depthTest);
 void EffectRender_SetProjection(int onScreen);
 #ifdef __cplusplus
 }

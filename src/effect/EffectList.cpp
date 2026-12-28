@@ -77,7 +77,7 @@ struct EffectFlagView {
     void *pack;
     char pad[0x90 - 12];
     unsigned short lo : 14;
-    unsigned short hide : 1;
+    unsigned short drawnBack : 1;
     unsigned short overlay : 1;
     char pad2[0x170 - 0x92];
 };
@@ -91,8 +91,8 @@ void EffectList_DrawFront(EffectList *effectList)
         EffectFlagView *effect = &((EffectFlagView *)effectList->effects)[i];
         int ok = effect ? (effect->data && effect->list && effect->pack) : 0;
         if (ok) {
-            int hide = effect->hide;
-            if (hide == 0)
+            int drawnBack = effect->drawnBack;
+            if (drawnBack == 0)
                 Effect_Draw((Effect *)effect);
         }
     }
@@ -107,8 +107,8 @@ void EffectList_DrawBack(EffectList *effectList)
         EffectFlagView *effect = &((EffectFlagView *)effectList->effects)[i];
         int ok = effect ? (effect->data && effect->list && effect->pack) : 0;
         if (ok) {
-            int hide = effect->hide;
-            if (hide == 1)
+            int drawnBack = effect->drawnBack;
+            if (drawnBack == 1)
                 Effect_Draw((Effect *)effect);
         }
     }
@@ -128,13 +128,13 @@ void EffectList_DrawOverlay(EffectList *effectList)
 }
 
 struct EffectContainsEntry {
-    int a, b, c;
+    int data, list, pack;
     char pad[0x170 - 12];
 };
 
 static inline int Effect_HasRefs(EffectContainsEntry *effect)
 {
-    return effect->a && effect->b && effect->c;
+    return effect->data && effect->list && effect->pack;
 }
 
 static inline int Effect_IsActive(EffectContainsEntry *effect)

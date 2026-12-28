@@ -12,7 +12,7 @@ enum At3State {
 extern "C" {
 #endif
 extern int g_At3Delays[2];
-extern unsigned char g_At3Finished[2];
+extern unsigned char g_At3BlockDone[2];
 extern void *g_At3OutputBuffers[2];
 extern unsigned char g_At3Playing[2];
 extern int g_At3Positions[2];

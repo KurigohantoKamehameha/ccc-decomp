@@ -16,8 +16,8 @@ enum MovieFlag {
 };
 
 typedef struct MovieSync {
-    int flag;
-    void *buffer;
+    int eventFlag;
+    void *flags;
 } MovieSync;
 
 #endif

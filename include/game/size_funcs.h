@@ -4,7 +4,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-int Size_Align16OrFail(int a);
+int Size_Align16OrFail(int size);
 #ifdef __cplusplus
 }
 #endif

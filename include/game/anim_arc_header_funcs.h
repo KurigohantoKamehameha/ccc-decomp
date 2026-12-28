@@ -4,8 +4,8 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-int *AnimArcHeader_Ctor(int *p);
-void AnimArcHeader_Dtor(void *p, int flag);
+int *AnimArcHeader_Ctor(int *header);
+void AnimArcHeader_Dtor(void *header, int flag);
 #ifdef __cplusplus
 }
 #endif

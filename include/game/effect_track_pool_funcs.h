@@ -6,12 +6,12 @@ typedef struct EffectTrack EffectTrack;
 #ifdef __cplusplus
 extern "C" {
 #endif
-void EffectTrackPool_Free(int p0);
-void EffectTrackPool_FreeIndex(int i);
-int EffectTrackPool_Get(int arg0);
-int EffectTrackPool_Init(int a, int b);
-char *EffectTrackPool_InitList(char *base, int n);
-int EffectTrackPool_New(int a, int b);
+void EffectTrackPool_Free(int index);
+void EffectTrackPool_FreeIndex(int index);
+int EffectTrackPool_Get(int index);
+int EffectTrackPool_Init(int base, int capacity);
+char *EffectTrackPool_InitList(char *base, int capacity);
+int EffectTrackPool_New(int data, int entry);
 EffectTrack *EffectTrackPool_Take(void);
 #ifdef __cplusplus
 }

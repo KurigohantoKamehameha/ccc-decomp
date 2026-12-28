@@ -6,7 +6,7 @@ typedef struct MobAnim MobAnim;
 #ifdef __cplusplus
 extern "C" {
 #endif
-char *MobAnim_GetTrackKeys(MobAnim *mobAnim, int n);
+char *MobAnim_GetTrackKeys(MobAnim *mobAnim, int trackIndex);
 char *MobAnim_GetTracks(MobAnim *mobAnim);
 #ifdef __cplusplus
 }

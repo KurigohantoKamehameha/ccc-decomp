@@ -4,7 +4,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-void PakListGlobal_Dtor(int arg0, int arg1);
+void PakListGlobal_Dtor(int entry, int flag);
 #ifdef __cplusplus
 }
 #endif

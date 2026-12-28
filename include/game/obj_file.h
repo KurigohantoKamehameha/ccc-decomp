@@ -11,8 +11,8 @@ typedef struct ObjFileEntry {
     struct ObjFileEntry *next;
     unsigned int flags;
     int refs;
-    union { void *data; int mode; } source;
-    union { int size; int heap; } info;
+    union { void *data; int address; } source;
+    union { int size; } info;
     char name[0x40];
     int *packRefs;
     ObjFilePack pack;

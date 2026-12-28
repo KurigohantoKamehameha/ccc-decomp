@@ -7,6 +7,7 @@
 #include "game/libc_funcs.h"
 #include "game/save.h"
 #include "game/use_scope_funcs.h"
+#include "game/chara_ids.h"
 
 extern "C" {
 extern int g_Flag42Items[1];
@@ -225,7 +226,7 @@ unsigned int Item_IsServantCostume(int category, unsigned int id, int servantId)
     unsigned int i;
 
     id = category << 0x10 | id;
-    if (servantId == 0x11) {
+    if (servantId == CHARA_SABER) {
         i = 0;
         entry = (unsigned int *)&g_ServantCostumes0;
         do {
@@ -235,7 +236,7 @@ unsigned int Item_IsServantCostume(int category, unsigned int id, int servantId)
             }
             entry = entry + 1;
         } while (i < 5);
-    } else if (servantId == 0x12) {
+    } else if (servantId == CHARA_ARCHER) {
         i = 0;
         entry = (unsigned int *)&g_ServantCostumes1;
         do {
@@ -245,7 +246,7 @@ unsigned int Item_IsServantCostume(int category, unsigned int id, int servantId)
             }
             entry = entry + 1;
         } while (i < 5);
-    } else if (servantId == 0x13) {
+    } else if (servantId == CHARA_CASTER) {
         i = 0;
         entry = (unsigned int *)&g_ServantCostumes2;
         do {
@@ -255,7 +256,7 @@ unsigned int Item_IsServantCostume(int category, unsigned int id, int servantId)
             }
             entry = entry + 1;
         } while (i < 5);
-    } else if (servantId == 0x14) {
+    } else if (servantId == CHARA_GILGAMESH) {
         i = 0;
         entry = (unsigned int *)&g_ServantCostumes3;
         do {

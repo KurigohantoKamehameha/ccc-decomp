@@ -8,11 +8,11 @@ typedef struct MsgDialogParam MsgDialogParam;
 #ifdef __cplusplus
 extern "C" {
 #endif
-void *MsgDialog_Ctor(void *arg0);
-void MsgDialog_Dtor(MsgDialog *msgDialog, int f);
+void *MsgDialog_Ctor(void *msgDialog);
+void MsgDialog_Dtor(MsgDialog *msgDialog, int flag);
 void MsgDialog_Finish(MsgDialog *msgDialog);
-void MsgDialog_SetupParams(MsgDialog *unused, MsgDialogParam *p, MsgDialogInfo info);
-int MsgDialog_Start(MsgDialog *msgDialog, MsgDialogInfo p);
+void MsgDialog_SetupParams(MsgDialog *unused, MsgDialogParam *param, MsgDialogInfo info);
+int MsgDialog_Start(MsgDialog *msgDialog, MsgDialogInfo params);
 void MsgDialog_Update(MsgDialog *msgDialog);
 #ifdef __cplusplus
 }

@@ -8,7 +8,7 @@ extern "C" {
 #endif
 int FileTask_Cancel(FileTask *fileTask);
 void FileTask_CloseLoader(void);
-void *FileTask_Find(int arg0);
+void *FileTask_Find(int name);
 FileTask *FileTask_FindByBaseName(const char *name);
 void FileTask_InitQueue(void);
 void FileTask_Remove(FileTask *fileTask);

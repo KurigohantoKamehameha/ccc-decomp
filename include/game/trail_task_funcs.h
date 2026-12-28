@@ -6,10 +6,10 @@ typedef struct Vec3WA Vec3WA;
 #ifdef __cplusplus
 extern "C" {
 #endif
-void *TrailTask_Ctor(void *o, Vec3WA *src, int c, int d, float f);
-void TrailTask_Draw(int arg0);
-void TrailTask_Dtor(void *t, int f);
-void TrailTask_Update(void *oArg);
+void *TrailTask_Ctor(void *task, Vec3WA *target, int color, int edgeColor, float width);
+void TrailTask_Draw(int task);
+void TrailTask_Dtor(void *task, int flags);
+void TrailTask_Update(void *task);
 #ifdef __cplusplus
 }
 #endif

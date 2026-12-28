@@ -12,6 +12,7 @@ int Size_Align16OrFail(int size)
 int BlockHeap_Create(BlockHeap *blockHeap, int size, int isExternal)
 {
     BlockHeapBlock *block = (BlockHeapBlock *)memalign(0x40, size);
+    // Fills the block before testing whether it exists.
     memset(block, 0xCD, size);
     if (block) {
         blockHeap->size = size;
@@ -147,6 +148,7 @@ int BlockHeap_Init(BlockHeap *blockHeap, BlockHeapBlock *blockHeapBlock, int siz
 {
     struct BlockHeap *heap = blockHeap;
     struct BlockHeapBlock *block = blockHeapBlock;
+    // Same mistake as in BlockHeap_Create.
     memset(block, 0xCD, size);
     if (!block)
         return 0;
@@ -172,7 +174,7 @@ int BlockHeap_Init(BlockHeap *blockHeap, BlockHeapBlock *blockHeapBlock, int siz
     return 1;
 }
 
-extern unsigned char D_08A29A00;
+extern unsigned char g_BlockHeapFillFreed;
 
 void BlockHeap_Free(void *heap, void *ptr)
 {
@@ -184,7 +186,7 @@ void BlockHeap_Free(void *heap, void *ptr)
     block = (BlockHeapBlock *)((char *)ptr - ((signed char *)ptr)[-4] - 0x58);
     block->owner = 0;
     ((BlockHeap *)heap)->freeSize += block->size;
-    if (D_08A29A00 == 1) {
+    if (g_BlockHeapFillFreed == 1) {
         memset(ptr, 0xCD, block->size - ((char *)ptr - (char *)block));
     }
     next = block->prev;

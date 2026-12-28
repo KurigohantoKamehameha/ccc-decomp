@@ -7,9 +7,9 @@ typedef struct EffectPack EffectPack;
 extern "C" {
 #endif
 int EffectPackPool_Contains(int id);
-int EffectPackPool_FindEffect(EffectPack **out, int *res, int k);
-char *EffectPackPool_Init(char *base, int n);
-int EffectPackPool_Load(int a, int b, int c);
+int EffectPackPool_FindEffect(EffectPack **out, int *outEffect, int name);
+char *EffectPackPool_Init(char *base, int capacity);
+int EffectPackPool_Load(int data, int b1, int tagged);
 void EffectPackPool_PrepareModels(void);
 #ifdef __cplusplus
 }

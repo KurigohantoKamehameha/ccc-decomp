@@ -5,7 +5,7 @@
 extern "C" {
 #endif
 int Debug_CallPrintHook(int a, int b, void *c);
-void Debug_SetPrintHook(void *f);
+void Debug_SetPrintHook(void *hook);
 #ifdef __cplusplus
 }
 #endif

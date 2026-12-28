@@ -5,8 +5,8 @@
 extern "C" {
 #endif
 void LoadWaitState_Close(void);
-int **LoadWaitState_Ctor(int **arg0);
-void LoadWaitState_Dtor(unsigned int *param_1, unsigned int param_2);
+int **LoadWaitState_Ctor(int **state);
+void LoadWaitState_Dtor(unsigned int *state, unsigned int flag);
 void *LoadWaitState_New(void);
 int LoadWaitState_NewNextState(void);
 int LoadWaitState_Open(void);

@@ -8,8 +8,8 @@ extern "C" {
 #endif
 int Inventory_Add(int kind, int item, int delta);
 void Inventory_CarryOver(InvSlot *dst, const InvSlot *src);
-int Inventory_GetFreeSpace(int arg0, int arg1);
-void Inventory_SetCount(int kind, int id, int v);
+int Inventory_GetFreeSpace(int kind, int id);
+void Inventory_SetCount(int kind, int id, int count);
 #ifdef __cplusplus
 }
 #endif

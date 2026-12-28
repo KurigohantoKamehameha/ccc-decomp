@@ -54,6 +54,7 @@ Mat4A *Emitter_BuildRotation(Emitter *emitter, void *rotation)
 {
     Vec3 *rot = (Vec3 *)rotation;
     Vfpu_Mat4Identity(&g_EmitterRotation);
+    // Same broken comparison as in Effect_UpdateFlags.
     if (!((-0.00001f < ((float *)rotation)[0] < 0.00001f) && (-0.00001f < ((float *)rotation)[1] < 0.00001f) &&
             (-0.00001f < ((float *)rotation)[2] < 0.00001f))) {
         if (((Vec3 *)rotation)->x != 0.0f && ((Vec3 *)rotation)->y == 0.0f && ((Vec3 *)rotation)->z == 0.0f) {
@@ -209,12 +210,12 @@ int Emitter_HasParticle(int emitter, short node)
 void Emitter_ApplyDepthFade(Emitter *emitter, float depth, unsigned char *alpha)
 {
     signed char flags = emitter->flags;
-    if ((flags & 0x40) && depth <= 0.0f && depth > emitter->fadeInStart) {
+    if ((flags & EMITTER_FADES_IN) && depth <= 0.0f && depth > emitter->fadeInStart) {
         float fade = 1.0f - (depth - emitter->fadeInStart) * emitter->fadeInRate;
         if (fade <= 0.0f)
             fade = 0.0f;
         *alpha = *alpha * fade;
-    } else if ((flags & 0x80) && depth < emitter->fadeOutEnd) {
+    } else if ((flags & EMITTER_FADES_OUT) && depth < emitter->fadeOutEnd) {
         float fade = 1.0f - (emitter->fadeOutEnd - depth) * emitter->fadeOutRate;
         if (fade <= 0.0f)
             fade = 0.0f;
@@ -438,8 +439,7 @@ void Emitter_GetSpawnBase(Emitter *emitter, Vec3 *out, Vec3 *outOrigin, Particle
         if (particle && !(emitter->flags2 & EMITTER_FOLLOW_MASK)) {
             Vec3 tmp;
             if (Mode((Emitter *)EmitterPool_GetParent(emitter->id))) {
-                Particle_GetAttachPos(
-                    particle, &tmp, emitter, (int)effect->pack, (Model *)(emitter->rate.interval <= 0.0f));
+                Particle_GetAttachPos(particle, &tmp, emitter, (int)effect->pack, emitter->rate.interval <= 0.0f);
             } else {
                 Vec3 *chosen = !(emitter->rate.interval <= 0.0f) ? &particle->position : &particle->previousPosition;
                 tmp = *chosen;
@@ -721,6 +721,7 @@ void Emitter_SpawnFromParent(Emitter *emitter)
     spawn.time = emitter->time;
     spawn.index = emitter->index;
     timeStep = EffectTime_GetStep();
+    // Not scaled by the time step, unlike in Emitter_SpawnParticles.
     interval = emitter->rate.interval;
     rotation = (M4 *)Emitter_BuildRotation(emitter, &emitter->shape.rotation);
     for (particle = ParticleList_First((ParticleList *)parentList); particle;
@@ -1006,9 +1007,9 @@ void Emitter_DrawKind9(int emitter, int pack)
     Emitter_DrawScreenParticles(emitter, pack);
 }
 
-static __inline int HasFlag(Effect *effect)
+static __inline int IsTinted(Effect *effect)
 {
-    return ((unsigned int)effect->flags & 0x10) >> 4;
+    return ((unsigned int)effect->flags & EFFECT_TINTED) >> 4;
 }
 
 void Emitter_PrepareDraw(Emitter *emitter, void *pack)
@@ -1041,7 +1042,7 @@ void Emitter_PrepareDraw(Emitter *emitter, void *pack)
     }
     effectRenderContext->needsMatrix = ((emitter->flags & EMITTER_FOLLOWED) || emitter->kind == EMITTER_TRAILS) ? 1 : 0;
     effectRenderContext->color =
-        HasFlag((Effect *)EffectContext_GetEffect()) ? &((Effect *)EffectContext_GetEffect())->color : 0;
+        IsTinted((Effect *)EffectContext_GetEffect()) ? &((Effect *)EffectContext_GetEffect())->color : 0;
     emitter->quadCount = 0;
     particle = ParticleList_First(&emitter->particles);
     while (particle) {

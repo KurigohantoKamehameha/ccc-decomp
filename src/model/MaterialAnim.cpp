@@ -39,7 +39,7 @@ void MaterialAnim_LoadFile(MaterialAnim *materialAnim, char *src)
     MaterialAnim_Relocate(materialAnim);
 }
 
-void MaterialAnim_LoadFileMode4(MaterialAnim *materialAnim, char *src)
+void MaterialAnim_LoadAtHeapEnd(MaterialAnim *materialAnim, char *src)
 {
     materialAnim->data = File_Load(src, FILE_AT_HEAP_END, 0, -1, 0, 0);
     MaterialAnim_Relocate(materialAnim);
@@ -88,6 +88,7 @@ unsigned int MaterialAnim_GetValue(ModelTexture *anim, ModelTexture *name, unsig
     if ((*((int *)anim) != 0) && (*(int *)(*((int *)anim) + 0x10) != 0)) {
         key = 0;
         trackIndex = MaterialAnim_FindTrack((int *)anim, (char *)name);
+        // Original bug: compares with the number of textures instead of tracks.
         if ((trackIndex != -1) && (trackIndex < *(int *)(*((int *)anim) + 4))) {
             MaterialAnim_FindKey((MaterialAnim *)((int *)anim), trackIndex, time, (MaterialKey **)&key);
             if (key != 0) {

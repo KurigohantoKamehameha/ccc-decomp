@@ -12,9 +12,9 @@ typedef struct MotionPart {
     char pad00[0x28];
     short id;
     char pad2A[0x16];
-    int a;
-    int b;
-    int c;
+    int positions;
+    int rotations;
+    int scales;
     int d;
 } MotionPart;
 

@@ -24,10 +24,10 @@ typedef struct MovieVideo {
     int pixelFormat;
     int mode;
     int scale;
-    int windowX;
-    int windowY;
+    int width;
+    int height;
     void *mpeg;
-    int thread;
+    int sync;
 } MovieVideo;
 
 #endif

@@ -337,6 +337,7 @@ void EffectScreen_DrawZoomBlur(ZoomBlur *zoomBlur)
     sx = zoomBlur->startScaleX;
     sy = zoomBlur->startScaleY;
     for (i = 0; i < zoomBlur->count; i++) {
+        // Original bug: starts at the full alpha instead of the scaled alphaStart.
         int alpha = a + i * step;
         float zx = sx + i * dx, zy = sy + i * dy;
         float w = 480.0f, h = 272.0f;
@@ -381,6 +382,7 @@ void EffectScreen_DrawZoomBlur(ZoomBlur *zoomBlur)
                     SetVertexPos(&q0[0], x0 + dw * j, y0, 0.0f);
                     SetVertexUv(&q0[0], du * j, 0.0f);
                     q0[0].color = COL;
+                    // Original bug: the middle is only right for y0 == 0.
                     SetVertexPos(&q1[0], x0 + dw * (j + 1), y1 * 0.5f, 0.0f);
                     SetVertexUv(&q1[0], du * (j + 1), 64.0f);
                     q1[0].color = COL;
@@ -553,6 +555,7 @@ void EffectScreen_CopyToWork(int color)
         SetWorkVertex(&vertex[8], 0xF0, 0, 0x80, 0);
         SetWorkVertex(&vertex[9], 0x12C, 0x110, 0xA0, 0x80);
         SetWorkVertex(&vertex[10], 0x12C, 0, 0xA0, 0);
+        // Original typo: 0xC4 should be 0xC0.
         SetWorkVertex(&vertex[11], 0x168, 0x110, 0xC4, 0x80);
         SetWorkVertex(&vertex[12], 0x168, 0, 0xC0, 0);
         SetWorkVertex(&vertex[13], 0x1A4, 0x110, 0xE0, 0x80);

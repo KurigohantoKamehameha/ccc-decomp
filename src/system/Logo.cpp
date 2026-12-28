@@ -26,7 +26,7 @@ void Logo_LoadAssets(void)
         logo = 0;
         mem = (int)(Mem_New(0xC0));
         if (mem != 0) {
-            Logo_Update((Logo *)mem);
+            Logo_Ctor((Logo *)mem);
             logo = mem;
         }
         g_Logo = (Logo *)logo;
@@ -51,7 +51,7 @@ int Logo_IsDone(void)
     return (g_Logo->flags & LOGO_DONE);
 }
 
-Logo *Logo_Update(Logo *logo)
+Logo *Logo_Ctor(Logo *logo)
 {
     Task_Ctor((Task *)logo, 0);
     logo->vtable = Logo_vtable;

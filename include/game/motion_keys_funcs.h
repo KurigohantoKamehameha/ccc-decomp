@@ -7,7 +7,7 @@ typedef struct MotionKeys MotionKeys;
 extern "C" {
 #endif
 MotionKeys *MotionKeys_Ctor(MotionKeys *motionKeys);
-void MotionKeys_Dtor(MotionKeys *motionKeys, int p1);
+void MotionKeys_Dtor(MotionKeys *motionKeys, int flags);
 #ifdef __cplusplus
 }
 #endif

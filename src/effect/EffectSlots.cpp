@@ -160,7 +160,7 @@ int EffectSlots_Spawn(void *arg)
             break;
         if (!slot->effect) {
             slot->effect = (Effect *)key;
-            slot->id = (int)EffectSlots_IsEventEffect(key);
+            slot->isEventEffect = (int)EffectSlots_IsEventEffect(key);
             result = i;
             break;
         }
@@ -177,7 +177,7 @@ void EffectSlots_Add(Effect *effect)
             break;
         if (!slot->effect) {
             slot->effect = effect;
-            slot->id = EffectSlots_IsEventEffect(effect);
+            slot->isEventEffect = EffectSlots_IsEventEffect(effect);
             break;
         }
     }
@@ -226,7 +226,7 @@ void EffectSlots_DeleteEventEffects(void)
     int i;
     EffectSlot *slot;
     for (i = 0, slot = g_EffectSlots; i < 36; i++, slot++) {
-        if (slot->effect && slot->id == 1) {
+        if (slot->effect && slot->isEventEffect == 1) {
             Effect_Delete(slot->effect);
             *slot = EffectSlot();
         }
@@ -362,7 +362,7 @@ Effect *EffectSlots_FindByKey2(int key)
 void *EffectSlot_Ctor(void *slotArg)
 {
     EffectSlot *slot = (EffectSlot *)slotArg;
-    slot->id = -1;
+    slot->isEventEffect = -1;
     slot->effect = 0;
     slot->time = -1.0f;
     slot->f0C = -1;

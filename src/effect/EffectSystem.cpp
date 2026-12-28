@@ -27,7 +27,7 @@ typedef struct Flags {
 char *EffectSystem_Init(int arg0, int arg1)
 {
     unsigned int limit = 0x80000;
-    char *base = g_HeapsReady;
+    char *base = g_EffectWorkMemory;
     char *cursor = EffectPackPool_Init(base, 0x20);
     cursor = (char *)EffectTrackPool_Init((int)cursor, 0x80);
     cursor = (char *)EmitterPool_Init((int)cursor, 0x80);

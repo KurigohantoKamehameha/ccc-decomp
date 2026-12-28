@@ -6,9 +6,9 @@ extern "C" {
 extern char s_fmt_s[1];
 }
 
-void Portrait_LoadTexture(int p0, int p1, int p2, int p3)
+void Portrait_LoadTexture(int bank, int path, int unused, int option)
 {
-    TexBank_Load((char *)p1, p0, (p3 & 0xFF));
+    TexBank_Load((char *)path, bank, (option & 0xFF));
 }
 
 struct PortraitEntry {

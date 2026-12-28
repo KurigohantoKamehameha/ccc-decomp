@@ -4,9 +4,9 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-void OffsetAnim_Init(void *oArg, int k);
-void OffsetAnim_Interpolate(void *p, float *o, void *q, unsigned char m, void *c, float f);
-void OffsetAnim_Update(void *o, int k);
+void OffsetAnim_Init(void *anim, int keys);
+void OffsetAnim_Interpolate(void *anim, float *out, void *keys, unsigned char stride, void *key, float ratio);
+void OffsetAnim_Update(void *anim, int keys);
 #ifdef __cplusplus
 }
 #endif

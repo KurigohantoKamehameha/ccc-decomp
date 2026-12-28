@@ -15,6 +15,8 @@ enum SoundLevel {
 };
 
 enum SoundCount {
+    SOUND_CHANNEL_COUNT = 2,
+    SE_VOICE_COUNT = 32,
     SE_COUNT = 849,
     SOUND_BANK_COUNT = 241,
     VOICE_COUNT = 13046
@@ -49,8 +51,8 @@ typedef struct SoundFade {
 
 typedef struct Sound {
     void *bankList;
-    Atrac channels[2];
-    SoundFade fades[2];
+    Atrac channels[SOUND_CHANNEL_COUNT];
+    SoundFade fades[SOUND_CHANNEL_COUNT];
     int banks[SOUND_BANK_COUNT];
     int voiceIds[VOICE_COUNT];
     int voiceTimes[VOICE_COUNT];
@@ -99,7 +101,7 @@ typedef struct SeVoice {
 typedef struct SeVoices {
     int thread;
     int serial;
-    SeVoice voices[32];
+    SeVoice voices[SE_VOICE_COUNT];
 } SeVoices;
 
 #endif

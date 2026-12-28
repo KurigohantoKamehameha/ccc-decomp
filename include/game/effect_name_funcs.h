@@ -4,7 +4,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-void *EffectName_FindPrefix(int x);
+void *EffectName_FindPrefix(int id);
 char *EffectName_FromId(int id);
 #ifdef __cplusplus
 }

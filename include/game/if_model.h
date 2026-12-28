@@ -10,7 +10,7 @@ typedef struct IfModel {
     int mob;
     int modelId;
     int state;
-    int hidden;
+    int loop;
     int priority;
 } IfModel;
 

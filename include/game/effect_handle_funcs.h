@@ -4,7 +4,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-void EffectHandle_Free(int p0);
+void EffectHandle_Free(int handle);
 int EffectHandle_New(void);
 #ifdef __cplusplus
 }

@@ -1,6 +1,7 @@
 #include "game/at3_funcs.h"
 #include "game/at3_globals.h"
 #include "game/heap_funcs.h"
+#include "game/sound.h"
 
 extern "C" {
 int sceKernelWaitThreadEnd(int, int);
@@ -14,11 +15,11 @@ inline void *New(unsigned size, int align)
 
 int At3_Init(void)
 {
-    for (int i = 0; i < 2; i++) {
+    for (int i = 0; i < SOUND_CHANNEL_COUNT; i++) {
         g_At3StreamBuffers[i] = New(0x20002, 0x40);
         g_At3OutputBuffers[i] = New(0x8038, 0x10);
     }
-    for (int k = 0; k < 2; k++) {
+    for (int k = 0; k < SOUND_CHANNEL_COUNT; k++) {
         g_At3Playing[k] = 0;
         g_At3Stopping[k] = 0;
         g_At3Volumes[k] = 0;
@@ -44,13 +45,13 @@ int At3_Shutdown(void)
             g_At3OutputBuffers[index] = 0;
         }
         index += 1;
-    } while (index < 2);
+    } while (index < SOUND_CHANNEL_COUNT);
     return 0;
 }
 
 int At3_IsValidChannel(int channel)
 {
-    if (channel >= 0 && channel < 2)
+    if (channel >= 0 && channel < SOUND_CHANNEL_COUNT)
         return 1;
     return 0;
 }
@@ -73,7 +74,7 @@ template <class T> static inline void Clamp(T &v, const T &lo, const T &hi)
 void At3_SetVolume(int channel, int volume)
 {
     if (At3_IsPlaying(channel)) {
-        Clamp(volume, 0, 0x7F);
+        Clamp<int>(volume, 0, FULL_VOLUME);
         g_At3Volumes[channel] = volume;
     }
 }
@@ -83,9 +84,9 @@ int At3_GetState(int channel)
     return g_At3States[channel];
 }
 
-unsigned char At3_IsFinished(int channel)
+unsigned char At3_IsBlockDone(int channel)
 {
-    return g_At3Finished[channel];
+    return g_At3BlockDone[channel];
 }
 
 void At3_UpdateDelay(int channel)

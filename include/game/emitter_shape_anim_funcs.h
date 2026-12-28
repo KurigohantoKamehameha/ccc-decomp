@@ -6,9 +6,9 @@ typedef struct ShapeKeyAnim ShapeKeyAnim;
 #ifdef __cplusplus
 extern "C" {
 #endif
-void EmitterShapeAnim_Init(ShapeKeyAnim *shapeKeyAnim, int k);
-void EmitterShapeAnim_Interpolate(ShapeKeyAnim *shapeKeyAnim, void *o1, void *o2, void *q, unsigned char m, void *c, float f);
-void EmitterShapeAnim_Update(ShapeKeyAnim *shapeKeyAnim, int k);
+void EmitterShapeAnim_Init(ShapeKeyAnim *shapeKeyAnim, int keys);
+void EmitterShapeAnim_Interpolate(ShapeKeyAnim *shapeKeyAnim, void *outSize, void *outRotation, void *keys, unsigned char stride, void *current, float ratio);
+void EmitterShapeAnim_Update(ShapeKeyAnim *shapeKeyAnim, int keys);
 #ifdef __cplusplus
 }
 #endif

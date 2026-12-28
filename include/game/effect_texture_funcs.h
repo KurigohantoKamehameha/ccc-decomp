@@ -9,10 +9,10 @@ extern "C" {
 #endif
 void EffectTexture_Bind(EffectTexture *effectTexture, signed char arg1);
 void EffectTexture_ClearCurrent(void);
-void EffectTexture_Delete(int p0);
+void EffectTexture_Delete(int effectTexture);
 signed char EffectTexture_GetId(EffectTexture *effectTexture);
-void EffectTexture_GetSize(EffectTexture *effectTexture, int *p1, int *p2);
-void *EffectTexture_New(int a, signed char b, Texture *t0);
+void EffectTexture_GetSize(EffectTexture *effectTexture, int *outWidth, int *outHeight);
+void *EffectTexture_New(int a, signed char id, Texture *texture);
 #ifdef __cplusplus
 }
 #endif

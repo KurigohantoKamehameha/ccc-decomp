@@ -9,7 +9,7 @@ extern "C" {
 #endif
 int FileRef_Free(FileRef *ref);
 int FileRef_Load(int name, FileRef *fileRef, int outSize);
-void FileRef_Set(PopupDialog *popupDialog, int p1, int p2);
+void FileRef_Set(PopupDialog *popupDialog, int data, int size);
 #ifdef __cplusplus
 }
 #endif

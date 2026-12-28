@@ -379,6 +379,7 @@ void Sound_StopBank(Sound *sound, int bank)
     SeVoice_ReleaseBankNotes(sound->banks[bank]);
 }
 
+// Stops the sound effects, not the streams, despite its name.
 void Sound_StopStream(Sound *sound)
 {
     SeVoice_ReleaseAll();
@@ -458,7 +459,7 @@ int Sound_IsChannelStarted(void *o, int channel)
 void Sound_FadeOutStreams(Sound *sound, int frames)
 {
     int i;
-    for (i = 0; i < 2; i++) {
+    for (i = 0; i < SOUND_CHANNEL_COUNT; i++) {
         if (frames == 0) {
             Sound_StopAt3(i);
             sound->channels[i].voiceId = -1;
@@ -510,7 +511,7 @@ void Sound_CloseStreams(Sound *sound)
         element = h.p;
         i++;
         element++;
-    } while (i < 2);
+    } while (i < SOUND_CHANNEL_COUNT);
 }
 
 void Sound_SetBgmLevel(Sound *sound, unsigned char level)
@@ -548,7 +549,7 @@ void Sound_Init(Sound *sound)
     int i;
     SoundSystem_Init();
     List_ClearNoFail_089A51C0((ListHead *)sound);
-    for (i = 0; i < 2; i++) {
+    for (i = 0; i < SOUND_CHANNEL_COUNT; i++) {
         sound->channels[i].f10 = -1;
         sound->channels[i].atracId = -1;
         sound->channels[i].voiceId = -1;
@@ -660,7 +661,7 @@ void Sound_Update(Sound *sound)
                 sound->voiceIds[i] = -1;
             } else {
                 if (sound->fades[channel].mode == SOUND_FADE_IN) {
-                    if (At3_IsFinished(channel)) {
+                    if (At3_IsBlockDone(channel)) {
                         int volume = Lerp(0, sound->channels[channel].volume, sound->fades[channel].value);
                         SetVolume(sound, channel, volume);
                         sound->fades[channel].value += sound->fades[channel].step;
@@ -696,7 +697,7 @@ void Sound_Update(Sound *sound)
         if (activeCount >= 2)
             break;
     }
-    for (int i = 0; i < 2; i++) {
+    for (int i = 0; i < SOUND_CHANNEL_COUNT; i++) {
         if (g_SoundChannelStarted[i] && !At3_IsPlaying(i)) {
             sound->channels[i] = g_NextStreams[i];
             sound->fades[i] = g_NextFades[i];
@@ -771,12 +772,12 @@ int Sound_PlayVoice(Sound *sound, int id, int channel, unsigned char resume, int
     stream.needsData = 0;
     stream.file.data = 0;
     if (resume) {
-        stream.loopFiles[sound->index] = sound->voiceTimes[id];
-        stream.loopIndex = sound->index;
+        stream.startSamples[sound->index] = sound->voiceTimes[id];
+        stream.startIndex = sound->index;
     } else {
-        stream.loopFiles[0] = 0;
-        stream.loopFiles[1] = 0;
-        stream.loopIndex = sound->index;
+        stream.startSamples[0] = 0;
+        stream.startSamples[1] = 0;
+        stream.startIndex = sound->index;
     }
     SoundFade fadeState;
     if (fade > 0) {

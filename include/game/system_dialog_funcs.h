@@ -6,9 +6,9 @@ typedef struct SystemDialog SystemDialog;
 #ifdef __cplusplus
 extern "C" {
 #endif
-int SystemDialog_Ctor(SystemDialog *p0);
+int SystemDialog_Ctor(SystemDialog *systemDialog);
 void SystemDialog_Draw(void);
-void SystemDialog_Dtor(SystemDialog *systemDialog, int f);
+void SystemDialog_Dtor(SystemDialog *systemDialog, int flag);
 int SystemDialog_IsBusy(SystemDialog *systemDialog);
 int SystemDialog_ReturnFalse(void);
 void SystemDialog_Update(void);

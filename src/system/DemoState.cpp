@@ -21,16 +21,6 @@ template <class T> struct R {
     R(T *q) : p(q) {}
 };
 
-struct P2 {
-    int x;
-    static void operator delete(void *p);
-};
-
-inline void P2::operator delete(void *p)
-{
-    Heap_FreeOrFail(Heap_Get(HEAP_GAME), p);
-}
-
 struct T {
     void *vt;
 

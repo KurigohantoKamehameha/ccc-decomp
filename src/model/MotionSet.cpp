@@ -48,7 +48,8 @@ void MotionSet_SetUvAnims(MotionSet *motionSet, int uvAnims)
     motionSet->uvAnims = (void *)uvAnims;
 }
 
-int MotionSet_PlayFrom(MotionSet *motionSet, MotionSet *table, int idx, int id, int unused4, int flag5, float startTime)
+int MotionSet_PlayFrom(
+    MotionSet *motionSet, MotionSet *table, int idx, int id, int unused4, int useBoneOffsets, float startTime)
 {
     Motion *found = 0;
     int ret;
@@ -78,7 +79,8 @@ int MotionSet_PlayFrom(MotionSet *motionSet, MotionSet *table, int idx, int id, 
         }
     }
     if (found) {
-        if (i == 2 || i == 3 || flag5) {
+        // The search leaves i one past the end, so for a given idx this means pak 0 or 1.
+        if (i == 2 || i == 3 || useBoneOffsets) {
             Model_EnableBoneOffsets((Model *)motionSet->model);
             Model_SetRootMode((Model *)motionSet->model, 0xD);
         } else {
@@ -101,8 +103,8 @@ do_clear:
     return ret;
 }
 
-int MotionSet_PlayRangeFrom(MotionSet *motionSet, MotionSet *table, int idx, int id, int unused4, int flag5, int flag6,
-    float f12, float f13, float f14, float f15)
+int MotionSet_PlayRangeFrom(MotionSet *motionSet, MotionSet *table, int idx, int id, int unused4, int loop,
+    int useBoneOffsets, float start, float last, float speed, float blend)
 {
     Motion *found = 0;
     int ret;
@@ -132,7 +134,8 @@ int MotionSet_PlayRangeFrom(MotionSet *motionSet, MotionSet *table, int idx, int
         }
     }
     if (found) {
-        if (i == 2 || i == 3 || flag6) {
+        // The search leaves i one past the end, so for a given idx this means pak 0 or 1.
+        if (i == 2 || i == 3 || useBoneOffsets) {
             Model_EnableBoneOffsets((Model *)motionSet->model);
             Model_SetRootMode((Model *)motionSet->model, 0xD);
         } else {
@@ -141,15 +144,15 @@ int MotionSet_PlayRangeFrom(MotionSet *motionSet, MotionSet *table, int idx, int
         }
         Model_ClearMotions((Model *)motionSet->model);
         Model_AddMotion((Model *)motionSet->model, found);
-        Model_PlayMotionRange((Model *)motionSet->model, 1, id, flag5 != 0, (motionSet->flags & MOTION_SET_FADE) != 0,
-            f12, f13, f14, f15);
+        Model_PlayMotionRange((Model *)motionSet->model, 1, id, loop != 0, (motionSet->flags & MOTION_SET_FADE) != 0,
+            start, last, speed, blend);
         if (motionSet->uvAnims)
             goto do_fc;
         goto do_clear;
     }
     return ret;
 do_fc:
-    UvAnimPak_Play(motionSet->uvAnims, (Model *)motionSet->model, id, f12);
+    UvAnimPak_Play(motionSet->uvAnims, (Model *)motionSet->model, id, start);
 do_clear:
     motionSet->flags &= ~MOTION_SET_DONE;
     return ret;
@@ -195,13 +198,13 @@ none:
     return 0.0f;
 }
 
-void MotionSet_Play(int a, int b, int c, int d, int e, float arg5)
+void MotionSet_Play(int motionSet, int idx, int id, int unused4, int useBoneOffsets, float startTime)
 {
-    MotionSet_PlayFrom((MotionSet *)a, (MotionSet *)a, b, c, d, e, arg5);
+    MotionSet_PlayFrom((MotionSet *)motionSet, (MotionSet *)motionSet, idx, id, unused4, useBoneOffsets, startTime);
 }
 
-void MotionSet_PlayRange(
-    MotionSet *motionSet, int b, int c, int d, int e, int f, float arg6, float arg7, float arg8, float arg9)
+void MotionSet_PlayRange(MotionSet *motionSet, int idx, int id, int unused4, int loop, int useBoneOffsets, float start,
+    float last, float speed, float blend)
 {
-    MotionSet_PlayRangeFrom(motionSet, motionSet, b, c, d, e, f, arg6, arg7, arg8, arg9);
+    MotionSet_PlayRangeFrom(motionSet, motionSet, idx, id, unused4, loop, useBoneOffsets, start, last, speed, blend);
 }

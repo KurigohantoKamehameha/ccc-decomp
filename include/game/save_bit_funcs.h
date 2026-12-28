@@ -4,8 +4,8 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-int SaveBit_Get(int a, int b, int c);
-void SaveBit_Set(int a, int b, int c);
+int SaveBit_Get(int charaIndex, int bitIndex, int row);
+void SaveBit_Set(int charaIndex, int bitIndex, int row);
 #ifdef __cplusplus
 }
 #endif

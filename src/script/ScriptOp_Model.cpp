@@ -58,7 +58,8 @@ FORCE_INLINE void StartBoneTween(Script *script, int *&a, Vec3A &from, Vec3A &to
     step.x = values[9];
     step.y = values[10];
     step.z = values[11];
-    Model_StartBoneTween((Model *)model, (int)name, p[0], p[1], p[2], (Vec3W *)&from, (Vec3W *)&to, (Vec3W *)&step);
+    Model_StartBoneTween(
+        (Model *)model, (const char *)name, p[0], p[1], p[2], (Vec3W *)&from, (Vec3W *)&to, (Vec3W *)&step);
     script->pc += 12;
 }
 

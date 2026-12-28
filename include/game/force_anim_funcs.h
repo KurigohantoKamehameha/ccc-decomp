@@ -7,9 +7,9 @@ typedef struct ForceKeyAnim ForceKeyAnim;
 #ifdef __cplusplus
 extern "C" {
 #endif
-void ForceAnim_Init(void *s, void *a1);
-void ForceAnim_Interpolate(ForceKeyAnim *forceKeyAnim, void *o, void *q, unsigned char m, ForceKey *forceKey, float f);
-void ForceAnim_Update(ForceKeyAnim *forceKeyAnim, char *t);
+void ForceAnim_Init(void *anim, void *keys);
+void ForceAnim_Interpolate(ForceKeyAnim *forceKeyAnim, void *out, void *keys, unsigned char stride, ForceKey *forceKey, float ratio);
+void ForceAnim_Update(ForceKeyAnim *forceKeyAnim, char *keys);
 #ifdef __cplusplus
 }
 #endif

@@ -236,7 +236,7 @@ void Task_SendEvent(Task *task, int event)
     }
 }
 
-static inline bool IsRunning(Task *task, int slot, int priority)
+static inline bool IsEnabled(Task *task, int slot, int priority)
 {
     TaskFlag *flags = &task->flags[0];
     TaskSlot *slots = &task->slots[0];
@@ -265,7 +265,7 @@ void Task_RunPriority(Task *task, int slot, int priority)
             while (cur != task->children.end()) {
                 List<Task *>::iterator start = cur;
                 Task *child = *cur;
-                if (IsRunning(child, slot, priority))
+                if (IsEnabled(child, slot, priority))
                     Task_RunPriority(child, slot, priority);
                 if (!task->children.size())
                     break;

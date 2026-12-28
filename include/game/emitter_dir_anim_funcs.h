@@ -6,9 +6,9 @@ typedef struct DirKeyAnim DirKeyAnim;
 #ifdef __cplusplus
 extern "C" {
 #endif
-void EmitterDirAnim_Init(DirKeyAnim *dirKeyAnim, int k);
-void EmitterDirAnim_Interpolate(void *p, void *o, void *q, unsigned char m, void *c, float f);
-void EmitterDirAnim_Update(void *o, int k);
+void EmitterDirAnim_Init(DirKeyAnim *dirKeyAnim, int keys);
+void EmitterDirAnim_Interpolate(void *anim, void *out, void *keys, unsigned char stride, void *current, float ratio);
+void EmitterDirAnim_Update(void *anim, int keys);
 #ifdef __cplusplus
 }
 #endif

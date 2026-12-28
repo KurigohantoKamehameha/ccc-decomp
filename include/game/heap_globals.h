@@ -11,7 +11,7 @@ extern char g_HeapNewWork[];
 extern char g_HeapServant[];
 extern char g_HeapSound[];
 extern char g_HeapSystem[];
-extern char *g_HeapsReady;
+extern char *g_EffectWorkMemory;
 #ifdef __cplusplus
 }
 #endif

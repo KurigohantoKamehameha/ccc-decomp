@@ -34,7 +34,7 @@ void Pak_Release(int name)
         if (strcmp(entry->name, (const char *)name) == 0) {
             ObjFile_FreeBuffers(entry);
             ListLink_Remove((ListLink *)entry);
-            ListLink_Dtor(entry, 0);
+            ListLink_Dtor((ListLink *)entry, 0);
             Heap_FreeOrFail(Heap_Get(HEAP_GAME), entry);
             break;
         }
@@ -144,7 +144,7 @@ void Pak_ReleaseByName(int name)
 void PakListGlobal_Dtor(int entry, int flag)
 {
     if (entry != 0) {
-        ListLink_Dtor((ObjFileEntry *)entry, 0);
+        ListLink_Dtor((ListLink *)entry, 0);
         if (flag & 1) {
             Heap_FreeOrFail(Heap_Get(HEAP_GAME), (void *)entry);
         }

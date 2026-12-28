@@ -152,7 +152,7 @@ int EffectBone_MoveParticles(void *effect)
                             matrix->matrix.m[13] += world.m[3][1];
                             matrix->matrix.m[14] += world.m[3][2];
                             if (particle->model) {
-                                EffectModel_SetScale((EffectModel *)particle->model, matrix->matrix.m[12],
+                                EffectModel_SetPosition((EffectModel *)particle->model, matrix->matrix.m[12],
                                     matrix->matrix.m[13], matrix->matrix.m[14]);
                                 EffectModel_SetRotation((EffectModel *)particle->model, (Mat44A *)matrix);
                                 EffectModel_UpdateMatrix((EffectModel *)particle->model);

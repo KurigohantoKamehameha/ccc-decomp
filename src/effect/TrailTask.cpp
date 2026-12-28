@@ -22,12 +22,12 @@ struct TrailTask {
     int f274;
 };
 
-void *TrailTask_Ctor(void *taskArg, Vec3WA *target, int texture, int color, float width)
+void *TrailTask_Ctor(void *taskArg, Vec3WA *target, int color, int edgeColor, float width)
 {
     TrailTask *task = (TrailTask *)taskArg;
     Task_Ctor((Task *)task, 0);
     task->vt = TrailTask_vtable;
-    TrailStrip_Create(width, (TrailStripView *)&task->strip, target, texture, color);
+    TrailStrip_Create(width, (TrailStripView *)&task->strip, target, color, edgeColor);
     task->target = (Vec3W *)target;
     task->f274 = 0;
     Task_AddChild((Task *)g_RootTask, (Task *)task);

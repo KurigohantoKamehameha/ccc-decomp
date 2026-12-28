@@ -11,10 +11,10 @@ int MovieRing_Setup(MovieRing *movieRing, int ring, int sync)
     return 0;
 }
 
-int MovieRing_SetFile(MovieRing *movieRing, int packetCount)
+int MovieRing_SetFile(MovieRing *movieRing, int streamSize)
 {
     movieRing->state = MOVIE_RING_READING;
-    movieRing->packetCount = packetCount;
+    movieRing->streamSize = streamSize;
     return 0;
 }
 
@@ -53,7 +53,7 @@ int MovieRing_IsFull(MovieRing *movieRing)
     return ((unsigned int)freeCount < 1);
 }
 
-int MovieRing_SetEndFlags(MovieRing *movieRing)
+int MovieRing_ReportBadRead(MovieRing *movieRing)
 {
     MovieSync_SetFlag((MovieSync *)movieRing->sync, MOVIE_FLAG_READ_FAILED);
     return 0;

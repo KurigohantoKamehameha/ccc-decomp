@@ -4,7 +4,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-void EffectRef_Clear(void *p0Arg);
+void EffectRef_Clear(void *effect);
 #ifdef __cplusplus
 }
 #endif

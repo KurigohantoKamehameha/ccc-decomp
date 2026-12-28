@@ -7,6 +7,7 @@
 #include "game/vec.h"
 #include "game/vfpu_funcs.h"
 #include "game/key_anim.h"
+#include "game/emitter.h"
 
 void RotAnim_Interpolate(RotKeyAnim *rotKeyAnim, Vec3 *out, void *keys, unsigned char stride, void *key, float ratio)
 {
@@ -45,12 +46,12 @@ void RotAnim_Init(RotKeyAnim *rotKeyAnim, int keys)
         return;
     firstKey = (VecKey *)KeyAnim_GetKey(keys, 0x14, 0);
     switch (RotationKeys_GetMode((char *)keys)) {
-    case 0:
+    case ROTATION_FACE_CAMERA:
         rotKeyAnim->velocity.x = 0.0f;
         rotKeyAnim->velocity.y = 0.0f;
         rotKeyAnim->velocity.z = Random_FloatSigned() * RotationKeys_GetRandomZ((char *)keys);
         break;
-    case 2:
+    case ROTATION_UPRIGHT:
         rotKeyAnim->velocity.x = Random_FloatSigned() * RotationKeys_GetRandomX((char *)keys);
         rotKeyAnim->velocity.y = 0.0f;
         rotKeyAnim->velocity.z = Random_FloatSigned() * RotationKeys_GetRandomZ((char *)keys);

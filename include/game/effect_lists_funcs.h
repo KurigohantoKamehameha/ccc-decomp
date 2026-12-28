@@ -7,16 +7,16 @@ typedef struct EffectPack EffectPack;
 extern "C" {
 #endif
 int EffectLists_Contains(int effect);
-void EffectLists_Create(int p0);
-void EffectLists_Delete(int p0);
-void EffectLists_Destroy(int p0);
-void EffectLists_DrawBack(int p0);
-void EffectLists_DrawFront(int p0);
-void EffectLists_DrawOverlay(int p0);
+void EffectLists_Create(int isBattle);
+void EffectLists_Delete(int effect);
+void EffectLists_Destroy(int isBattle);
+void EffectLists_DrawBack(int isBattle);
+void EffectLists_DrawFront(int isBattle);
+void EffectLists_DrawOverlay(int isBattle);
 int EffectLists_GetCount(int arg0, int arg1);
 void *EffectLists_GetCurrent(void);
-void *EffectLists_NewEffect(int p0, int p1, EffectPack *effectPack, int p3);
-void EffectLists_Update(float v);
+void *EffectLists_NewEffect(int data, int list, EffectPack *effectPack, int flag);
+void EffectLists_Update(float dt);
 #ifdef __cplusplus
 }
 #endif

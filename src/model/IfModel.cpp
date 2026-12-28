@@ -22,12 +22,12 @@ extern char s_pack_s[1], s_pack_s_pak[1];
 extern const char s_interface_ifmodel_s_txb[1], s_interface_ifmodel_s_dat[1], s_interface_ifmodel_s_mob[1];
 }
 
-void IfModel_Open(int index, int hidden, int priority)
+void IfModel_Open(int index, int loop, int priority)
 {
     if (!g_IfModel) {
         IfModel *p = (IfModel *)Mem_New(0x5C);
         if (p) {
-            IfModel_Ctor(p, index, hidden, priority);
+            IfModel_Ctor(p, index, loop, priority);
         }
     }
 }
@@ -98,12 +98,12 @@ void IfModel_ReleaseAllPacks(void)
     } while (index < 5);
 }
 
-void *IfModel_Ctor(IfModel *model, int index, int hidden, int priority)
+void *IfModel_Ctor(IfModel *model, int index, int loop, int priority)
 {
     Task_Ctor((Task *)model, 0);
     model->vtable = &IfModel_vtable;
     model->mob = 0;
-    model->hidden = hidden;
+    model->loop = loop;
     model->priority = priority;
     Task_AddChild((Task *)g_RootTask, (Task *)model);
     IfModel_BeginLoad(model, index);
@@ -160,7 +160,7 @@ void IfModel_LoadAssets(IfModel *model)
     IfModel *sValue = model;
     model->mob = (int)mob;
     *mob->packs = 0x1C;
-    if (sValue->hidden != 0)
+    if (sValue->loop != 0)
         ((Mob *)model->mob)->flags |= MOB_LOOPS;
     Mob_Play(((Mob *)model->mob), -1, 0, 0);
 }

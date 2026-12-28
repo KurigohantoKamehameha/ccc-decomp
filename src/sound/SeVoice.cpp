@@ -104,14 +104,14 @@ int SeVoice_Shutdown(void)
     return 0;
 }
 
-int SeVoice_BindBank(int a, int b, int c)
+int SeVoice_BindBank(int bank, int header, int body)
 {
-    return sceSsBindSoundData(a, b, c);
+    return sceSsBindSoundData(bank, header, body);
 }
 
-void SeVoice_UnbindBank(int a)
+void SeVoice_UnbindBank(int id)
 {
-    func_0899AF00(a);
+    func_0899AF00(id);
 }
 
 void SeVoice_SetVolume(int id, unsigned int volume)
@@ -188,7 +188,7 @@ void SeVoice_ReleaseBankNotes(int bank)
         }
         index += 1;
         offset += sizeof(SeVoice);
-    } while (index < 32);
+    } while (index < SE_VOICE_COUNT);
 }
 
 void SeVoice_ReleaseAll(void)
@@ -228,14 +228,14 @@ void SeVoice_Clear(void)
         voice->voices[0].startVolume = 0;
         index = index + 1;
         voice = (SeVoices *)((char *)voice + sizeof(SeVoice));
-    } while (index < 32);
+    } while (index < SE_VOICE_COUNT);
 }
 
 int SeVoice_Find(int key)
 {
     int i;
     int result = -1;
-    for (i = 0; i < 32; i++) {
+    for (i = 0; i < SE_VOICE_COUNT; i++) {
         if (g_SeVoices->voices[i].used && g_SeVoices->voices[i].serial == key) {
             result = i;
             break;
@@ -247,7 +247,7 @@ int SeVoice_Find(int key)
 int SeVoice_FindFirstBit(unsigned int mask)
 {
     int i;
-    for (i = 0; i < 32; i++) {
+    for (i = 0; i < SE_VOICE_COUNT; i++) {
         if ((mask >> i) & 1)
             return i;
     }
@@ -267,7 +267,7 @@ int SeVoice_Play(int bank, int program, int tone, int fade, int volume, int pan,
     struct SeVoice *seVoice = 0;
     bool found = false;
     if (single) {
-        for (int i = 0; i < 32; i++) {
+        for (int i = 0; i < SE_VOICE_COUNT; i++) {
             if (g_SeVoices->voices[i].used && g_SeVoices->voices[i].bank == bank &&
                 g_SeVoices->voices[i].program == program && g_SeVoices->voices[i].tone == tone) {
                 Sound_StopNote(g_SeVoices->voices[i].serial, 0);
@@ -277,7 +277,7 @@ int SeVoice_Play(int bank, int program, int tone, int fade, int volume, int pan,
         }
     }
     if (!found) {
-        for (int i = 0; i < 32; i++) {
+        for (int i = 0; i < SE_VOICE_COUNT; i++) {
             if (!g_SeVoices->voices[i].used) {
                 seVoice = &g_SeVoices->voices[i];
                 found = true;
@@ -316,7 +316,7 @@ int SeVoice_Play(int bank, int program, int tone, int fade, int volume, int pan,
 void SeVoice_UpdateFinished(void)
 {
     int i;
-    for (i = 0; i < 32; i++) {
+    for (i = 0; i < SE_VOICE_COUNT; i++) {
         if (g_SeVoices->voices[i].used) {
             int status = sceSsVoiceGetStatus(g_SeVoices->voices[i].handle);
             if (status < 0 || status == VOICE_ENDED)
@@ -343,7 +343,7 @@ int SeVoice_ThreadMain(void)
         func_0899B564(g_SeVoiceBuffers[bufferIndex]);
         func_08999F68(2, 0x8000, 0x8000, g_SeVoiceBuffers[bufferIndex]);
         bufferIndex ^= 1;
-        for (i = 0; i < 32; i++) {
+        for (i = 0; i < SE_VOICE_COUNT; i++) {
             unsigned int state, flags;
             int timer, volume, changed;
             if (!g_SeVoices->voices[i].used)

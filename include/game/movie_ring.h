@@ -10,7 +10,7 @@ enum MovieRingState {
 };
 
 typedef struct MovieRing {
-    int packetCount;
+    int streamSize;
     int state;
     void *ring;
     int sync;

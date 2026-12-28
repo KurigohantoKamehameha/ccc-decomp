@@ -8,12 +8,12 @@ extern "C" {
 #endif
 void Logo_Close(void);
 void Logo_Draw(Logo *logo);
-void Logo_Dtor(Logo *logo, int f);
+void Logo_Dtor(Logo *logo, int flag);
 int Logo_IsDone(void);
 int Logo_IsSkipPressed(void);
 void Logo_LoadAssets(void);
-void Logo_StartFade(Logo *logo, int p1, int p2, int p3);
-Logo *Logo_Update(Logo *logo);
+void Logo_StartFade(Logo *logo, int fadeFrom, int fadeTo, int fadeLength);
+Logo *Logo_Ctor(Logo *logo);
 void Logo_UpdateTask(Logo *show);
 #ifdef __cplusplus
 }

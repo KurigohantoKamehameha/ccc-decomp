@@ -99,7 +99,7 @@ void ScriptTask_Dtor(ScriptTask *scriptTask, unsigned int flags)
         if (scriptTask->id != SCRIPT_TASK_MAX_ID)
             ListLink_Remove(&node->link);
         if (node)
-            ListLink_Dtor((ObjFileEntry *)node, 0);
+            ListLink_Dtor((ListLink *)node, 0);
         Script_Dtor(&scriptTask->script, 2);
         Task_Dtor((Task *)scriptTask, 0);
         if (flags & 1)
@@ -168,7 +168,7 @@ void ScriptTask_InitGlobal(void)
 void ScriptTaskList_Dtor(ScriptTaskLink *list, int flags)
 {
     if (list) {
-        ListLink_Dtor((ObjFileEntry *)list, 0);
+        ListLink_Dtor((ListLink *)list, 0);
         if (flags & 1)
             Mem_Free(list);
     }

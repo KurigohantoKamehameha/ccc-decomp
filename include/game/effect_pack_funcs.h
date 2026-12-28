@@ -9,11 +9,11 @@ extern "C" {
 #endif
 void EffectPack_BindTexture(EffectPack *effectPack, int id, int unused, int wrap);
 void EffectPack_Clear(EffectPack *effectPack);
-unsigned int EffectPack_CloneModel(int param_1, int param_2);
-int EffectPack_FindEffect(EffectPack *effectPack, const char *s);
-int EffectPack_IsMagicValid(void *arg0);
-int EffectPack_IsValid(int p0, Chunk *p1);
-int EffectPack_Load(EffectPack *effectPack, void *t, unsigned int b1, unsigned int b2, int tagged);
+unsigned int EffectPack_CloneModel(int effectPack, int index);
+int EffectPack_FindEffect(EffectPack *effectPack, const char *name);
+int EffectPack_IsMagicValid(void *data);
+int EffectPack_IsValid(int p0, Chunk *chunk);
+int EffectPack_Load(EffectPack *effectPack, void *data, unsigned int b1, unsigned int isBattle, int tagged);
 void EffectPack_PrepareModels(EffectPack *effectPack);
 void EffectPack_Release(EffectPack *effectPack);
 void EffectPack_ReleaseIfUnused(EffectPack *effectPack);

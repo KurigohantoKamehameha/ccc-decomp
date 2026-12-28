@@ -150,7 +150,7 @@ int KeyAnim_IsActive(KeyAnim *keyAnim)
     return (keyAnim->flags & KEY_ANIM_ACTIVE);
 }
 
-int KeyAnim_IsFlag2(KeyAnim *keyAnim)
+int KeyAnim_IsNewKey(KeyAnim *keyAnim)
 {
     return ((unsigned int)(keyAnim->flags & KEY_ANIM_NEW_KEY) >> 1);
 }

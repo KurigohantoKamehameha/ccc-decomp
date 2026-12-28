@@ -27,22 +27,22 @@ inline void *operator new(unsigned int n, void *h, int l)
 int MovieSync_Init(MovieSync *movieSync)
 {
     int result;
-    movieSync->buffer = 0;
-    movieSync->buffer = new (HEAP_GAME) MovieFlags;
-    if (!((MovieFlags *)movieSync->buffer))
+    movieSync->flags = 0;
+    movieSync->flags = new (HEAP_GAME) MovieFlags;
+    if (!((MovieFlags *)movieSync->flags))
         result = -1;
     else {
-        result = Mutex_Init(((MovieFlags *)movieSync->buffer));
+        result = Mutex_Init(((MovieFlags *)movieSync->flags));
         if (result >= 0) {
-            movieSync->flag = sceKernelCreateEventFlag("control_waitFlag", 0x200, 0, 0);
+            movieSync->eventFlag = sceKernelCreateEventFlag("control_waitFlag", 0x200, 0, 0);
             goto done;
         }
     }
-    sceKernelDeleteEventFlag(movieSync->flag);
-    if (((MovieFlags *)movieSync->buffer)) {
-        MovieFlags_Release(((MovieFlags *)movieSync->buffer));
-        Heap_FreeOrFail(Heap_Get(HEAP_GAME), ((MovieFlags *)movieSync->buffer));
-        movieSync->buffer = 0;
+    sceKernelDeleteEventFlag(movieSync->eventFlag);
+    if (((MovieFlags *)movieSync->flags)) {
+        MovieFlags_Release(((MovieFlags *)movieSync->flags));
+        Heap_FreeOrFail(Heap_Get(HEAP_GAME), ((MovieFlags *)movieSync->flags));
+        movieSync->flags = 0;
     }
 done:
     return result;
@@ -57,51 +57,51 @@ template <class T> struct R {
 int MovieSync_Release(Sync *syncArg)
 {
     int result = 0;
-    void *buf = ((MovieSync *)syncArg)->buffer;
+    void *buf = ((MovieSync *)syncArg)->flags;
     if (buf != 0) {
         R<MovieSync> holder((MovieSync *)syncArg);
         MovieFlags_Release((MovieFlags *)buf);
-        Heap_FreeOrFail(Heap_Get(HEAP_GAME), holder.p->buffer);
+        Heap_FreeOrFail(Heap_Get(HEAP_GAME), holder.p->flags);
         syncArg = (Sync *)holder.p;
-        ((MovieSync *)syncArg)->buffer = 0;
+        ((MovieSync *)syncArg)->flags = 0;
     }
-    sceKernelDeleteEventFlag(((MovieSync *)syncArg)->flag);
+    sceKernelDeleteEventFlag(((MovieSync *)syncArg)->eventFlag);
     return result;
 }
 
 int MovieSync_Clear(MovieSync *movieSync)
 {
     int result = 0x0;
-    sceKernelClearEventFlag(movieSync->flag, 0);
-    MovieFlags_Clear((MovieFlags *)movieSync->buffer);
+    sceKernelClearEventFlag(movieSync->eventFlag, 0);
+    MovieFlags_Clear((MovieFlags *)movieSync->flags);
     return result;
 }
 
 void MovieSync_SetFlag(MovieSync *movieSync, int flag)
 {
-    MovieFlags_Set(movieSync->buffer, flag);
+    MovieFlags_Set(movieSync->flags, flag);
 }
 
 void MovieSync_GetFlags(MovieSync *movieSync, int *outFlags)
 {
-    MovieFlags_Get((MovieFlags *)movieSync->buffer, outFlags);
+    MovieFlags_Get((MovieFlags *)movieSync->flags, outFlags);
 }
 
 void MovieSync_WaitAudioStart(MovieSync *movieSync)
 {
-    sceKernelWaitEventFlag(movieSync->flag, MOVIE_FLAG_AUDIO_START, 0x1, 0, 0);
+    sceKernelWaitEventFlag(movieSync->eventFlag, MOVIE_FLAG_AUDIO_START, 0x1, 0, 0);
 }
 
 void MovieSync_StartAudio(MovieSync *movieSync)
 {
     MovieSync_SetFlag(movieSync, MOVIE_FLAG_AUDIO_START);
-    sceKernelSetEventFlag(movieSync->flag, MOVIE_FLAG_AUDIO_START);
+    sceKernelSetEventFlag(movieSync->eventFlag, MOVIE_FLAG_AUDIO_START);
 }
 
 int MovieSync_WaitVideoStart(MovieSync *movieSync)
 {
     int result = 0x0;
-    sceKernelWaitEventFlag(movieSync->flag, MOVIE_FLAG_VIDEO_START, 0x1, 0, 0);
+    sceKernelWaitEventFlag(movieSync->eventFlag, MOVIE_FLAG_VIDEO_START, 0x1, 0, 0);
     return result;
 }
 
@@ -109,7 +109,7 @@ int MovieSync_StartVideo(MovieSync *movieSync)
 {
     int result = 0x0;
     MovieSync_SetFlag(movieSync, MOVIE_FLAG_VIDEO_START);
-    sceKernelSetEventFlag(movieSync->flag, MOVIE_FLAG_VIDEO_START);
+    sceKernelSetEventFlag(movieSync->eventFlag, MOVIE_FLAG_VIDEO_START);
     return result;
 }
 
@@ -117,7 +117,7 @@ int MovieSync_RaiseAll(MovieSync *movieSync)
 {
     int result = 0x0;
     MovieSync_SetFlag(movieSync, MOVIE_FLAG_STOP_ALL);
-    sceKernelSetEventFlag(movieSync->flag, 0xFFFF);
+    sceKernelSetEventFlag(movieSync->eventFlag, 0xFFFF);
     return result;
 }
 

@@ -91,7 +91,7 @@ void EffectContext_UpdateFrustum(void)
     g_EffectContext.rotation.m[15] = 1.0f;
     g_EffectContext.distance = EffectCamera_GetNear();
     g_EffectContext.depth = 100.0f;
-    EffectCamera_GetVec2B0((Vec4 *)&vp);
+    EffectCamera_GetViewport((Vec4 *)&vp);
     aspect = vp.z / vp.w;
     height = Vfpu_Tanf(EffectCamera_GetFov() * 1.5f * 0.5f) * 100.0f;
     width = -(height / aspect);
@@ -148,7 +148,7 @@ void *EffectContext_GetInverseView(void)
     return &g_EffectContext.view;
 }
 
-void *EffectContext_GetWorldView(void)
+void *EffectContext_GetUprightRotation(void)
 {
     return &g_EffectContext.rotation;
 }

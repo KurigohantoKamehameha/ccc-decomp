@@ -9,6 +9,7 @@
 #include "game/vec.h"
 #include "game/vfpu_funcs.h"
 #include "game/key_anim.h"
+#include "game/emitter.h"
 
 extern "C" {
 double func_089948A0(double, double);
@@ -29,7 +30,7 @@ void ForceAnim_Init(void *anim, void *keys)
         ((ForceKeyAnim *)anim)->strength =
             (((ForceKeyAnim *)anim)->flags & FORCE_ANIM_ACCELERATES) ? 0.0f : key->strength;
         KeyAnim_CheckKeys((KeyAnim *)((ForceKeyAnim *)anim), (int)keys, 0x18);
-        if (ForceKeys_GetKind((char *)keys) == 2) {
+        if (ForceKeys_GetKind((char *)keys) == PARTICLE_FORCE_ROTATED) {
             ((ForceKeyAnim *)anim)->angle = Random_Float01() * D_08A1F750 * 2.0f;
         }
         ((ForceKeyAnim *)anim)->strengthScale = 1.0f;
@@ -79,7 +80,7 @@ void ForceAnim_Update(ForceKeyAnim *forceKeyAnim, char *keys)
             ForceAnim_Interpolate(forceKeyAnim, ((char *)&forceKeyAnim->force), keys, 0x18, key, f);
         if (!(forceKeyAnim->flags & FORCE_ANIM_ACCELERATES))
             forceKeyAnim->strength = Lerp(key->strength, key[1].strength, f);
-        if (ForceKeys_GetKind(keys) == 2 && KeyAnim_IsFlag2((KeyAnim *)forceKeyAnim))
+        if (ForceKeys_GetKind(keys) == PARTICLE_FORCE_ROTATED && KeyAnim_IsNewKey((KeyAnim *)forceKeyAnim))
             forceKeyAnim->angle = Random_FloatHalf() * D_08A1F750 * 2.0f;
     }
     if (forceKeyAnim->flags & FORCE_ANIM_ACCELERATES) {

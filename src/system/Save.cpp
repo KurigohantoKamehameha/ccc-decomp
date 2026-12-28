@@ -60,11 +60,11 @@ void Save_SetPlayer(int profile)
         Inventory_SetCount(0x1D, 0, 0);
         Inventory_SetCount(0x1E, 0, 1);
     }
-    int language = 0;
+    int chosenProfile = 0;
     if (profile != -1) {
-        language = profile;
+        chosenProfile = profile;
     }
-    g_Save.playerProfile = language;
+    g_Save.playerProfile = chosenProfile;
     int paramIndex = CharaParam_FindIndex(g_Save.playerId);
     MasterParam_Copy(&g_Save.masterId, paramIndex);
     if (g_Save.equip0Category != -1) {
@@ -135,7 +135,7 @@ void Save_Reset(void)
     g_Save.playerOutfit = defaultId;
     g_Save.servantId = CHARA_SABER;
     g_Save.servantCostume = defaultId;
-    g_Save.chosenServantId = 0x11;
+    g_Save.chosenServantId = CHARA_SABER;
     g_Save.chosenServantCostume = defaultId;
     Var_Set(VAR_PLAYER_OUTFIT, defaultId);
     Var_Set(VAR_SERVANT_COSTUME, g_Save.servantCostume);
@@ -199,12 +199,12 @@ struct S1 {
 
 struct S2 {
     char pad0[0x48];
-    int f48;
+    int info;
 };
 
 void Save_LoadFromDialog(void)
 {
-    memcpy(&g_Save, (const void *)(((S1 *)g_SystemDialog)->saveDialog->f48 + 8), 0x67410);
+    memcpy(&g_Save, (const void *)(((S1 *)g_SystemDialog)->saveDialog->info + 8), 0x67410);
     Save_ApplyLoaded();
 }
 
@@ -380,10 +380,10 @@ void Save_StartNewGamePlus(void)
             flags[wordIndex] |= 1 << bit;
         }
     }
-    varIds[0] = 0x5B;
-    varIds[1] = 0x5C;
-    varIds[2] = 0x5D;
-    varIds[3] = 0x5E;
+    varIds[0] = VAR_SABER_CLEAR_LEVEL;
+    varIds[1] = VAR_ARCHER_CLEAR_LEVEL;
+    varIds[2] = VAR_CASTER_CLEAR_LEVEL;
+    varIds[3] = VAR_GILGAMESH_CLEAR_LEVEL;
     for (i = 0; i < 4; i++)
         vars[varIds[i]] = Var_Get(varIds[i]);
     strcpy(names[0], g_Save.familyName);
@@ -449,18 +449,18 @@ void PlayTime_Tick(void)
 
 void SaveConfig_SetDefaults(SaveConfig *saveConfig)
 {
-    volatile unsigned int new_var;
-    unsigned long new_var2;
-    int new_var3;
-    new_var2 = 10;
-    new_var3 = 1;
-    new_var = new_var3;
+    volatile unsigned int difficulty;
+    unsigned long voiceVolume;
+    int enabled;
+    voiceVolume = 10;
+    enabled = 1;
+    difficulty = enabled;
     saveConfig->messageSpeed = MESSAGE_FAST;
-    saveConfig->voiceEnabled = new_var3;
+    saveConfig->voiceEnabled = enabled;
     saveConfig->bgmVolume = 7;
-    saveConfig->voiceVolume = new_var2;
+    saveConfig->voiceVolume = voiceVolume;
     saveConfig->cameraReversed = 0;
-    saveConfig->difficulty = new_var;
+    saveConfig->difficulty = difficulty;
     saveConfig->useSavedData = 0;
 }
 

@@ -4,7 +4,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-int SoundBank_FindByName(int arg0);
+int SoundBank_FindByName(int name);
 #ifdef __cplusplus
 }
 #endif

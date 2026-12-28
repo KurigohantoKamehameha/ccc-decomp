@@ -5970,7 +5970,7 @@ src/model/MotionSet.cpp	088F88E0	SNC 1.2.7503.0	-O2 CPP
 src/model/Motion_Ctor.cpp	0890776C	SNC 1.2.7503.0	-O2 CPP -g
 src/model/Motion_Dtor.cpp	08907780	SNC 1.2.7503.0	-O2 -Xc=cp -Xsched=1
 src/model/Motion_LoadFile.cpp	08907810	SNC 1.2.7503.0	-O2 -Xc=cp -Xsched=1
-src/model/Motion_LoadFileMode4.cpp	08907858	SNC 1.2.7503.0	-O2 -Xc=cp -Xsched=1
+src/model/Motion_LoadAtHeapEnd.cpp	08907858	SNC 1.2.7503.0	-O2 -Xc=cp -Xsched=1
 src/model/Motion_Release.cpp	089077D8	SNC 1.2.7503.0	-O2 -Xc=cp -Xsched=1
 src/model/Motion_Relocate.cpp	08907910	SNC 1.2.7503.0	-O2 CPP -Xsched=1 -Xdefvol -Xalias=0
 src/model/OffsetAnim.cpp	08946540	SNC 1.2.7503.0	-O2 CPP

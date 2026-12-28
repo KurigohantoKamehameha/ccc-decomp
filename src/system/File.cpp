@@ -184,7 +184,7 @@ int File_Free(void *ptr)
             if (entry->refs == 0) {
                 Heap_FreeOrFail(Heap_Get(entry->heap), ptr);
                 ListLink_Remove((ListLink *)entry);
-                ListLink_Dtor(entry, 0);
+                ListLink_Dtor((ListLink *)entry, 0);
                 Heap_FreeOrFail(Heap_Get(HEAP_GAME), entry);
             ret0:
                 return 0;

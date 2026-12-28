@@ -1757,7 +1757,7 @@
 08889544	Logo_LoadAssets	ui/logo
 088895B8	Logo_Close	?
 08889600	Logo_IsDone	?
-08889624	Logo_Update	?
+08889624	Logo_Ctor	?
 08889714	Logo_Dtor	?
 0888977C	Logo_UpdateTask	?
 088899EC	Logo_Draw	?
@@ -3374,7 +3374,7 @@
 088E59CC	Mob_Delete	?
 088E5A30	Mob_GetTrackLength	?
 088E5A90	Mob_FindKeys	?
-088E5C1C	Mob_LerpWideKey	?
+088E5C1C	Mob_LerpShortKey	?
 088E5CC8	Mob_Play	?
 088E5D8C	Mob_UpdateOwnerParts	?
 088E5DB4	Mob_SetTime	?
@@ -3743,7 +3743,7 @@
 08907780	Motion_Dtor	?
 089077D8	Motion_Release	?
 08907810	Motion_LoadFile	?
-08907858	Motion_LoadFileMode4	?
+08907858	Motion_LoadAtHeapEnd	?
 089078A0	Motion_GetLength	?
 089078BC	Motion_FindPart	?
 08907910	Motion_Relocate	?
@@ -3788,7 +3788,7 @@
 0890A720	MaterialAnim_Dtor	?
 0890A778	MaterialAnim_Release	?
 0890A7B0	MaterialAnim_LoadFile	?
-0890A7F8	MaterialAnim_LoadFileMode4	?
+0890A7F8	MaterialAnim_LoadAtHeapEnd	?
 0890A840	MaterialAnim_SetData	?
 0890A884	MaterialAnim_GetLength	?
 0890A8A8	MaterialAnim_FindKey	?
@@ -3943,7 +3943,7 @@
 089108D4	Atrac_GetStreamInfo	?
 089109A0	Atrac_AddData	?
 089109E8	At3_GetState	?
-08910A00	At3_IsFinished	?
+08910A00	At3_IsBlockDone	?
 08910A14	At3_UpdateDelay	?
 08910A3C	Atrac_Decode	?
 08910E18	SeVoice_Init	?
@@ -4080,7 +4080,7 @@
 08915DE8	Movie_CheckReadDone	?
 08915E28	Movie_CheckEndFlag	?
 08915E68	Movie_RaiseAllFlags	?
-08915E88	Movie_FlushVideo	?
+08915E88	Movie_DecodeLoop	?
 089160D4	Movie_QueryStream	?
 0891623C	Movie_ReadPad	?
 089162C0	Movie_Init	?
@@ -4102,16 +4102,16 @@
 08916F04	MovieSync_StartVideo	?
 08916F48	MovieSync_RaiseAll	?
 08916F8C	MovieSync_WaitVblank	?
-08916FB4	MovieVideo_SetSize	?
+08916FB4	MovieStreamPair_Init	?
 08916FCC	Movie_DecodeAudio	?
 0891708C	Movie_DecodeVideo	?
 08917198	Movie_StopVideo	?
-08917238	MovieVideo_ClearWindow	?
+08917238	MovieVideo_ClearFrameSize	?
 0891725C	MovieVideo_Reset	?
 089172BC	MovieVideo_Release	?
 089173B4	MovieVideo_GetWriteBuffer	?
-08917408	MovieVideo_SetWindow	?
-08917468	MovieVideo_GetWindow	?
+08917408	MovieVideo_SetFrameSize	?
+08917468	MovieVideo_GetFrameSize	?
 089174D0	MovieVideo_Push	?
 08917538	MovieVideo_GetFreeCount	?
 08917548	MovieVideo_GetCount	?
@@ -4134,7 +4134,7 @@
 08918028	MovieRing_IsReadEnd	?
 08918054	MovieRing_IsFull	?
 089180B0	Movie_RingFree	?
-089180CC	MovieRing_SetEndFlags	?
+089180CC	MovieRing_ReportBadRead	?
 089180F0	MovieRing_SetReadEnd	?
 08918114	MovieRing_UpdateState	?
 08918160	Movie_FillRing	?
@@ -4367,7 +4367,7 @@
 089403B0	Trail_DrawStrip	?
 08940710	EffectCamera_GetProjection	?
 089407B4	EffectCamera_GetView	?
-08940888	EffectCamera_GetVec2B0	?
+08940888	EffectCamera_GetViewport	?
 089408CC	EffectCamera_GetFov	?
 08940908	EffectCamera_GetNear	?
 08940928	EffectCamera_LoadNear	?
@@ -4426,7 +4426,7 @@
 089440D4	Bone_LoadPositionOrZero	?
 08944130	EffectContext_ClearCounters	?
 08944148	EffectContext_GetInverseView	?
-08944154	EffectContext_GetWorldView	?
+08944154	EffectContext_GetUprightRotation	?
 08944164	EffectContext_GetRotX	?
 08944174	EffectContext_GetRotY	?
 08944184	EffectContext_GetEffect	?
@@ -4445,7 +4445,7 @@
 08944534	KeyAnim_Advance	?
 089446B0	KeyAnim_AdvanceStep	?
 08944844	KeyAnim_IsActive	?
-08944850	KeyAnim_IsFlag2	?
+08944850	KeyAnim_IsNewKey	?
 08944860	KeyAnim_IsFlag4	?
 08944870	KeyAnim_IsConstant	?
 08944880	EmitterPosAnim_Init	?
@@ -4517,8 +4517,8 @@
 089480A4	EffectModel_Clone	?
 089482E8	EffectModel_ClearVisible	?
 089482F0	EffectModel_SetVisible	?
-089482FC	EffectModel_SetScale	?
-08948310	EffectModel_SetPosition	?
+089482FC	EffectModel_SetPosition	?
+08948310	EffectModel_SetScale	?
 08948334	EffectModel_SetRotation	?
 08948358	EffectModel_StartMotion	?
 089483A8	EffectModel_UpdateMatrix	?
@@ -4528,7 +4528,7 @@
 089485DC	EffectModel_SetColor	?
 08948600	EffectRender_BeginStub	?
 08948608	EffectModel_Prepare	?
-08948668	EffectModel_SetFlag	?
+08948668	EffectModel_SetPaused	?
 089486A0	EffectRender_ResetTexCount	?
 089486B0	EffectRender_ResetColor	?
 089486D8	EffectRender_ResetDepth	?
@@ -4542,7 +4542,7 @@
 08948A84	Particle_CheckVisibleBillboard	?
 08948BEC	Particle_CheckVisibleModel	?
 08948CD4	Particle_CheckVisibleScreen	?
-08948D8C	Particle_CheckVisibleTrail	?
+08948D8C	Particle_CheckVisiblePoint	?
 08948EB8	Particle_GetDepth	?
 08948F30	Particle_DrawQuad	?
 0894900C	Particle_DrawPoint	?

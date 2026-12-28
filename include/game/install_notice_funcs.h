@@ -9,7 +9,7 @@ extern "C" {
 void InstallNotice_Close(InstallNotice *installNotice);
 void InstallNotice_Create(void);
 void *InstallNotice_Ctor(void *oArg);
-void InstallNotice_Draw(char *p);
+void InstallNotice_Draw(char *notice);
 void InstallNotice_Dtor(InstallNotice *installNotice, int flag);
 int InstallNotice_Get(void);
 int InstallNotice_IsOpen(InstallNotice *installNotice);

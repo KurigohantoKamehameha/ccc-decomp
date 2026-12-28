@@ -6,12 +6,12 @@ typedef struct Effect Effect;
 #ifdef __cplusplus
 extern "C" {
 #endif
-int EffectSystem_AddPack(int p0, int p1, int p2);
+int EffectSystem_AddPack(int data, int b1, int tagged);
 void EffectSystem_Close(void);
 void EffectSystem_CloseBattle(void);
-Effect *EffectSystem_Create(int p0, int p1);
-int EffectSystem_CreateByName(void *p, int z);
-void *EffectSystem_CreateWithCallback(unsigned int param_1, int param_2, unsigned char *param_3);
+Effect *EffectSystem_Create(int id, int tagged);
+int EffectSystem_CreateByName(void *name, int tagged);
+void *EffectSystem_CreateWithCallback(unsigned int id, int tagged, unsigned char *callback);
 void EffectSystem_DrawBack(void);
 void EffectSystem_DrawFront(void);
 void EffectSystem_DrawOverlay(void);
@@ -25,12 +25,12 @@ int EffectSystem_IsPaused(void);
 void EffectSystem_Open(void);
 void EffectSystem_OpenBattle(int arg0);
 void EffectSystem_PrepareModels(void);
-void EffectSystem_RemovePack(int p0);
+void EffectSystem_RemovePack(int pack);
 void EffectSystem_ResetEffects(void);
-void EffectSystem_SetFlag10(int p0);
-void EffectSystem_SetPaused(int p0);
-void EffectSystem_SetWorkBuffer(int arg0);
-void EffectSystem_Update(float arg0);
+void EffectSystem_SetFlag10(int enabled);
+void EffectSystem_SetPaused(int paused);
+void EffectSystem_SetWorkBuffer(int buffer);
+void EffectSystem_Update(float dt);
 #ifdef __cplusplus
 }
 #endif

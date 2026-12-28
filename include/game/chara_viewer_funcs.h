@@ -8,8 +8,8 @@ extern "C" {
 #endif
 CharaViewer *CharaViewer_Ctor(CharaViewer *charaViewer);
 void CharaViewer_Draw(CharaViewer *charaViewer);
-void CharaViewer_Dtor(CharaViewer *charaViewer, int f);
-void CharaViewer_SetActive(CharaViewer *charaViewer, unsigned char x);
+void CharaViewer_Dtor(CharaViewer *charaViewer, int flags);
+void CharaViewer_SetActive(CharaViewer *charaViewer, unsigned char active);
 void CharaViewer_Update(CharaViewer *charaViewer);
 #ifdef __cplusplus
 }

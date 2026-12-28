@@ -6,7 +6,7 @@
 
 typedef struct MaterialKey {
     float time;
-    int f4;
+    int textureIndex;
     int f8;
 } MaterialKey;
 

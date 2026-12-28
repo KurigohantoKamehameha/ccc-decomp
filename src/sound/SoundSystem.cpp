@@ -8,6 +8,12 @@ extern int sceUtilityLoadModule(int);
 extern int sceUtilityUnloadModule(int);
 }
 
+enum {
+    AV_CODEC_MODULE = 0x300,
+    AV_SAS_MODULE = 0x301,
+    AV_ATRAC_MODULE = 0x302
+};
+
 int SoundSystem_Init(void)
 {
     if (SoundSystem_LoadModules() < 0)
@@ -47,22 +53,22 @@ int SoundSystem_Shutdown(int arg0)
 
 int SoundSystem_LoadModules(void)
 {
-    int result = sceUtilityLoadModule(0x300);
+    int result = sceUtilityLoadModule(AV_CODEC_MODULE);
     if (result < 0)
         return result;
-    result = sceUtilityLoadModule(0x301);
+    result = sceUtilityLoadModule(AV_SAS_MODULE);
     if (result < 0)
         return result;
-    return sceUtilityLoadModule(0x302);
+    return sceUtilityLoadModule(AV_ATRAC_MODULE);
 }
 
 int SoundSystem_UnloadModules(void)
 {
-    int result = sceUtilityUnloadModule(0x302);
+    int result = sceUtilityUnloadModule(AV_ATRAC_MODULE);
     if (result < 0)
         return result;
-    result = sceUtilityUnloadModule(0x300);
+    result = sceUtilityUnloadModule(AV_CODEC_MODULE);
     if (result < 0)
         return result;
-    return sceUtilityUnloadModule(0x301);
+    return sceUtilityUnloadModule(AV_SAS_MODULE);
 }

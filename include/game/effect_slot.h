@@ -5,15 +5,15 @@
 
 #ifdef __cplusplus
 struct EffectSlot {
-    int id;
+    int isEventEffect;
     Effect *effect;
     float time;
     int f0C;
-    EffectSlot() : id(-1), effect(0), time(-1.0f), f0C(-1) {}
+    EffectSlot() : isEventEffect(-1), effect(0), time(-1.0f), f0C(-1) {}
 };
 #else
 typedef struct EffectSlot {
-    int id;
+    int isEventEffect;
     Effect *effect;
     float time;
     int f0C;

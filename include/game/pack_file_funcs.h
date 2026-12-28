@@ -8,12 +8,12 @@ typedef struct ResTableEntry ResTableEntry;
 extern "C" {
 #endif
 unsigned int PackFile_GetCount(ObjFilePack *objFilePack);
-char *PackFile_GetData(ObjFilePack *objFilePack, int i);
-char *PackFile_GetName(ObjFilePack *objFilePack, int i);
-unsigned int PackFile_GetSize(ObjFilePack *objFilePack, int i);
+char *PackFile_GetData(ObjFilePack *objFilePack, int index);
+char *PackFile_GetName(ObjFilePack *objFilePack, int index);
+unsigned int PackFile_GetSize(ObjFilePack *objFilePack, int index);
 unsigned int *PackFile_GetSizes(ResTableEntry *resTableEntry);
 int PackFile_HasNames(unsigned int **pp);
-void *PackFile_Load(const char *a, int b, void *c, int d, void *e, int f, unsigned char tmp);
+void *PackFile_Load(const char *path, int flags, void *outSize, int heap, void *create, int release, unsigned char tmp);
 #ifdef __cplusplus
 }
 #endif

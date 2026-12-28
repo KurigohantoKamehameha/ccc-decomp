@@ -132,7 +132,7 @@ unsigned char Particle_CheckVisibleScreen(Particle *particle, Emitter *emitter, 
 }
 
 extern "C" {
-unsigned char Particle_CheckVisibleTrail(Particle *particle, Emitter *emitter, ParticleNode *matrix, float *outDepth)
+unsigned char Particle_CheckVisiblePoint(Particle *particle, Emitter *emitter, ParticleNode *matrix, float *outDepth)
 {
     Mat4 viewMatrix;
     if ((emitter->flags & EMITTER_FADES_IN) || (emitter->flags & EMITTER_FADES_OUT)) {
@@ -805,19 +805,19 @@ FORCE_INLINE void UpdateNodeModel(Particle *particle, ParticleNode *node)
     color |= node->color[3] << 24;
     color |= node->color[2] << 16;
     EffectModel_SetColor(model, color);
-    EffectModel_SetScale((EffectModel *)particle->model, node->matrix.m[12], node->matrix.m[13], node->matrix.m[14]);
+    EffectModel_SetPosition((EffectModel *)particle->model, node->matrix.m[12], node->matrix.m[13], node->matrix.m[14]);
     EffectModel_SetRotation((EffectModel *)particle->model, (Mat44A *)&node->matrix);
     EffectModel_SetSpeed((EffectModel *)particle->model, particle->motionId, EffectTime_GetStep());
-    EffectModel_SetPosition((EffectModel *)particle->model, &particle->scale);
+    EffectModel_SetScale((EffectModel *)particle->model, &particle->scale);
     EffectModel_UpdateMatrix((EffectModel *)particle->model);
 }
 
 FORCE_INLINE void PauseModel(Particle *particle)
 {
     if ((((Effect *)EffectContext_GetEffect())->flags & EFFECT_PAUSED) || EffectSystem_IsPaused())
-        EffectModel_SetFlag((EffectModel *)particle->model, 1);
+        EffectModel_SetPaused((EffectModel *)particle->model, 1);
     else
-        EffectModel_SetFlag((EffectModel *)particle->model, 0);
+        EffectModel_SetPaused((EffectModel *)particle->model, 0);
 }
 
 FORCE_INLINE void AddBonePos(Effect *effect, Vec3 &pos, Vec4A &t)
@@ -1163,7 +1163,7 @@ float Particle_BuildMatrix(Particle *particle, Mat44A *out, int arg2)
             break;
         case ROTATION_UPRIGHT:
         case ROTATION_UPRIGHT_OFFSET:
-            cam = (Mat44A *)EffectContext_GetWorldView();
+            cam = (Mat44A *)EffectContext_GetUprightRotation();
             break;
         case ROTATION_FREE:
             ScaleByEffect(effect, scl, rel);
@@ -1277,7 +1277,6 @@ float Particle_BuildMatrix(Particle *particle, Mat44A *out, int arg2)
 }
 
 extern "C" {
-int func_08956138(char *);
 }
 
 bool Particle_Setup(Particle *particle, ParticleSpawn *particleSpawn)
@@ -1509,21 +1508,21 @@ void Particle_DrawBurst(Particle *particle, Emitter *emitter, int arg2)
     float scale = 1.0f;
     int vertexCount = 10;
     unsigned int color;
-    float P134, P138, P13C;
+    float rotX, rotY, rotZ;
     size = particle->scale;
     lim = size.z;
     a = particle->textureTime;
     b = particle->distortU;
     d = particle->distortV;
-    P134 = particle->rotation.x;
-    P138 = particle->rotation.y;
-    P13C = particle->rotation.z;
-    if (P134 > 0.0f)
-        a = P134 * 57.29578f;
-    if (P138 > 0.0f)
-        b = P138 * 57.29578f;
-    if (P13C > 0.0f)
-        d = P13C * 57.29578f;
+    rotX = particle->rotation.x;
+    rotY = particle->rotation.y;
+    rotZ = particle->rotation.z;
+    if (rotX > 0.0f)
+        a = rotX * 57.29578f;
+    if (rotY > 0.0f)
+        b = rotY * 57.29578f;
+    if (rotZ > 0.0f)
+        d = rotZ * 57.29578f;
     node = (ParticleNode *)ParticlePool_GetMatrix(particle->node);
     c = node->color;
     if (!(emitter->flags & EMITTER_ON_SCREEN)) {
@@ -1721,7 +1720,7 @@ unsigned char Particle_CheckVisible(Particle *particle, Emitter *emitter, float 
                 visible = Particle_CheckVisibleScreen(particle, emitter, (ParticleView *)matrix);
             break;
         case EMITTER_POINTS:
-            visible = Particle_CheckVisibleTrail(particle, emitter, matrix, outDepth);
+            visible = Particle_CheckVisiblePoint(particle, emitter, matrix, outDepth);
             break;
         case EMITTER_TRAILS:
             visible = Particle_GetDepth((int)particle, emitter, (int *)matrix, outDepth);
@@ -1756,6 +1755,7 @@ unsigned char Particle_CheckVisibleBillboard(
     viewMatrix.t[2] = matrix->t[2];
     Vfpu_Mat4Mul(&viewMatrix, EffectCamera_GetView(&tmp), &viewMatrix);
     if ((emitter->flags & EMITTER_FADES_IN) || (emitter->flags & EMITTER_FADES_OUT)) {
+        // Fades by the world Z; the other kinds use the Z seen from the camera.
         Emitter_ApplyDepthFade(emitter, matrix->t[2], &ctx->color[3]);
         if (ctx->color[3] == 0) {
             return 0;
@@ -1805,7 +1805,7 @@ void Particle_PrepareDraw(Particle *particle)
     }
 }
 
-void Particle_GetAttachPos(Particle *particle, Vec3 *out, Emitter *emitter, int unused, Model *model)
+void Particle_GetAttachPos(Particle *particle, Vec3 *out, Emitter *emitter, int unused, int usePrevious)
 {
     unsigned char mode = (unsigned int)(emitter->flags2 & EMITTER_FOLLOW_MASK) >> 1;
     Effect *effect;
@@ -1819,7 +1819,7 @@ void Particle_GetAttachPos(Particle *particle, Vec3 *out, Emitter *emitter, int 
         return;
     }
     effect = (Effect *)EffectContext_GetEffect();
-    pos = model ? particle->previousPosition : particle->position;
+    pos = usePrevious ? particle->previousPosition : particle->position;
     attachKind = PositionKeys_GetAttachKind((char *)emitter->positionKeys);
     switch (attachKind) {
     case ATTACH_PARENT_PARTICLE: {

@@ -4,7 +4,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-void UvAnim_Update(void *o, int k);
+void UvAnim_Update(void *anim, int keys);
 #ifdef __cplusplus
 }
 #endif

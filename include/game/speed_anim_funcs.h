@@ -6,9 +6,9 @@ typedef struct SpeedKeyAnim SpeedKeyAnim;
 #ifdef __cplusplus
 extern "C" {
 #endif
-void SpeedAnim_Init(SpeedKeyAnim *speedKeyAnim, int k);
-void SpeedAnim_Interpolate(SpeedKeyAnim *speedKeyAnim, float *o, void *q, unsigned char m, void *c, float f);
-void SpeedAnim_Update(SpeedKeyAnim *speedKeyAnim, int k);
+void SpeedAnim_Init(SpeedKeyAnim *speedKeyAnim, int keys);
+void SpeedAnim_Interpolate(SpeedKeyAnim *speedKeyAnim, float *out, void *keys, unsigned char stride, void *key, float ratio);
+void SpeedAnim_Update(SpeedKeyAnim *speedKeyAnim, int keys);
 #ifdef __cplusplus
 }
 #endif

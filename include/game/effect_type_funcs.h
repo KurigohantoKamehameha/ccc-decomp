@@ -4,7 +4,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-int EffectType_TicksInPhase(int a, unsigned char b);
+int EffectType_TicksInPhase(int type, unsigned char phase);
 #ifdef __cplusplus
 }
 #endif

@@ -57,7 +57,7 @@ void *EffectCamera_GetView(void *out)
     return out;
 }
 
-Vec4 *EffectCamera_GetVec2B0(Vec4 *out)
+Vec4 *EffectCamera_GetViewport(Vec4 *out)
 {
     if (out && g_Camera) {
         Vec4 *viewport = (Vec4 *)&g_Camera->camera.viewportX;
@@ -168,8 +168,8 @@ Vec3 *EffectCamera_ProjectPoint(Vec3 *out, Vec3 *in)
 Mat44 *EffectCamera_GetBasis(Mat44 *out)
 {
     struct Vec3 tmp;
+    struct Vec4A eye;
     struct Vec4A target;
-    struct Vec4A pos;
     struct Vec4A up;
     struct Vec3 zaxis;
     struct Vec3 yaxis;
@@ -181,38 +181,38 @@ Mat44 *EffectCamera_GetBasis(Mat44 *out)
     cam = g_Camera;
     if (!cam)
         return 0;
+    eye.x = 0.0f;
+    eye.y = 0.0f;
+    eye.z = 0.0f;
+    eye.w = 1.0f;
+    tmp.x = cam->eye.x;
+    tmp.y = cam->eye.y;
+    tmp.z = cam->eye.z;
+    eye.x = tmp.x;
+    tmp.x = cam->eye.x;
+    tmp.y = cam->eye.y;
+    tmp.z = cam->eye.z;
+    eye.y = tmp.y;
+    tmp.x = cam->eye.x;
+    tmp.y = cam->eye.y;
+    tmp.z = cam->eye.z;
+    eye.z = tmp.z;
     target.x = 0.0f;
     target.y = 0.0f;
     target.z = 0.0f;
     target.w = 1.0f;
-    tmp.x = cam->eye.x;
-    tmp.y = cam->eye.y;
-    tmp.z = cam->eye.z;
+    tmp.x = cam->target.x;
+    tmp.y = cam->target.y;
+    tmp.z = cam->target.z;
     target.x = tmp.x;
-    tmp.x = cam->eye.x;
-    tmp.y = cam->eye.y;
-    tmp.z = cam->eye.z;
+    tmp.x = cam->target.x;
+    tmp.y = cam->target.y;
+    tmp.z = cam->target.z;
     target.y = tmp.y;
-    tmp.x = cam->eye.x;
-    tmp.y = cam->eye.y;
-    tmp.z = cam->eye.z;
+    tmp.x = cam->target.x;
+    tmp.y = cam->target.y;
+    tmp.z = cam->target.z;
     target.z = tmp.z;
-    pos.x = 0.0f;
-    pos.y = 0.0f;
-    pos.z = 0.0f;
-    pos.w = 1.0f;
-    tmp.x = cam->target.x;
-    tmp.y = cam->target.y;
-    tmp.z = cam->target.z;
-    pos.x = tmp.x;
-    tmp.x = cam->target.x;
-    tmp.y = cam->target.y;
-    tmp.z = cam->target.z;
-    pos.y = tmp.y;
-    tmp.x = cam->target.x;
-    tmp.y = cam->target.y;
-    tmp.z = cam->target.z;
-    pos.z = tmp.z;
     up.x = 0.0f;
     up.y = 0.0f;
     up.z = 0.0f;
@@ -237,7 +237,7 @@ Mat44 *EffectCamera_GetBasis(Mat44 *out)
         tmp.z = diff.z;
         zaxis = *tmpPtr;
     }
-    Vfpu_Vec3Sub(&zaxis, &target, &pos);
+    Vfpu_Vec3Sub(&zaxis, &eye, &target);
     Vfpu_Vec3Normalize(&zaxis, &zaxis);
     Vfpu_Vec3Cross(&xaxis, &up, &zaxis);
     Vfpu_Vec3Normalize(&xaxis, &xaxis);
@@ -255,9 +255,9 @@ Mat44 *EffectCamera_GetBasis(Mat44 *out)
     out->m[2][1] = zaxis.y;
     out->m[2][2] = zaxis.z;
     out->m[2][3] = 0.0f;
-    out->m[3][0] = target.x;
-    out->m[3][1] = target.y;
-    out->m[3][2] = target.z;
+    out->m[3][0] = eye.x;
+    out->m[3][1] = eye.y;
+    out->m[3][2] = eye.z;
     out->m[3][3] = 1.0f;
     return out;
 }

@@ -61,7 +61,7 @@ LayoutRes *LayoutRes_Find(int id);
 int LayoutRes_CreateVars(LayoutRes *res);
 void Mob_SetVar(LayoutRes *res, int var, int value);
 Mob *Mob_CreateOrFail(int slots, Script *script, int cap, unsigned int flags, void *source);
-int Mob_Play(Mob *mob, int anim, int slot, int loop);
+int Mob_Play(Mob *mob, int pack, int id, int backwards);
 void Mob_Update(Mob *mob);
 void Mob_UpdateOwnerParts(Mob *mob);
 int Mob_ResetPartMatrix(Script *script, int part);

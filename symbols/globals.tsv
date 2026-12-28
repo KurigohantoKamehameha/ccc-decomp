@@ -44,7 +44,7 @@ g_TriggerScriptValue		field_trigger
 g_TriggerScripts		field_trigger
 g_TriggerZone		field_trigger
 g_PropCount		prop_table
-g_HeapsReady	char *	heap
+g_EffectWorkMemory	char *	heap
 g_EdramHeapBase		edram
 g_HasResumePoint		save
 g_BattleHelpVisible	unsigned char	battle_hud

@@ -12,12 +12,12 @@ int Game_IsCatchUpStep(void);
 void Game_LoadInitData(void);
 void Game_LoadInitDataStub(void);
 void Game_Main(void);
-unsigned int Game_OnPowerEvent(unsigned int param_1, unsigned int param_2);
-int Game_PickFileHeap(void *v);
+unsigned int Game_OnPowerEvent(unsigned int arg, unsigned int flags);
+int Game_PickFileHeap(void *name);
 void Game_ReleaseAll(void);
 void Game_ReleaseAllStub(void);
-void Game_SetCatchUpStep(int v);
-void Game_SetSuspended(unsigned char x);
+void Game_SetCatchUpStep(int step);
+void Game_SetSuspended(unsigned char suspended);
 #ifdef __cplusplus
 }
 #endif

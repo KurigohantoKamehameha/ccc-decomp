@@ -10,13 +10,13 @@ typedef struct ParticleSpawn ParticleSpawn;
 extern "C" {
 #endif
 Particle *ParticleList_First(ParticleList *particleList);
-void ParticleList_Free(int a);
-void ParticleList_FreeAll(void *arg0);
+void ParticleList_Free(int particleList);
+void ParticleList_FreeAll(void *particleList);
 void ParticleList_Init(ParticleList *particleList);
 Particle *ParticleList_Next(ParticleList *particleList);
-void ParticleList_RemoveCurrent(ParticleListView *s);
+void ParticleList_RemoveCurrent(ParticleListView *particleList);
 void ParticleList_RemoveCurrentStub(int arg0);
-void ParticleList_Spawn(void *s1, ParticleSpawn *particleSpawn);
+void ParticleList_Spawn(void *particleList, ParticleSpawn *particleSpawn);
 #ifdef __cplusplus
 }
 #endif

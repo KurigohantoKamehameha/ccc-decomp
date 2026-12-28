@@ -12,7 +12,7 @@ int EffectBone_Follow(void *target);
 int EffectBone_FollowActor(BoneModel *model);
 void EffectBone_GetMatrix(Mat4 *out, BoneModel *model);
 Mat4 EffectBone_GetTranslation(BoneModel *model);
-int EffectBone_MoveParticles(void *o);
+int EffectBone_MoveParticles(void *effect);
 int EffectBone_Place(Target *target);
 #ifdef __cplusplus
 }

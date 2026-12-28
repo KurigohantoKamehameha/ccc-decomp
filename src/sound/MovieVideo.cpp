@@ -9,6 +9,7 @@
 #include "game/movie_video_funcs.h"
 #include "game/psp_funcs.h"
 #include "game/movie_sync.h"
+#include "game/movie_stream_pair.h"
 
 extern "C" {
 extern int sceKernelClearEventFlag(int, int);
@@ -20,18 +21,19 @@ extern int sceKernelDelayThread(unsigned int);
 extern int sceKernelExitThread(int);
 }
 
-int MovieVideo_SetSize(MovieVideo *movieVideo, int sema, int event, int frames, int frameBuffer)
+int MovieStreamPair_Init(
+    MovieStreamPair *streams, void *videoStream, MovieAu *videoAu, void *audioStream, MovieAu *audioAu)
 {
-    movieVideo->sema = sema;
-    movieVideo->frames = (void *)frames;
-    movieVideo->event = event;
-    movieVideo->frameBuffer = (void *)frameBuffer;
+    streams->videoStream = videoStream;
+    streams->audioStream = audioStream;
+    streams->videoAu = videoAu;
+    streams->audioAu = audioAu;
     return 0;
 }
 
-int MovieVideo_ClearWindow(MovieVideo *movieVideo)
+int MovieVideo_ClearFrameSize(MovieVideo *movieVideo)
 {
-    MovieVideo_SetWindow(movieVideo, 0, 0);
+    MovieVideo_SetFrameSize(movieVideo, 0, 0);
     return 0;
 }
 
@@ -110,20 +112,20 @@ void MovieVideo_GetWriteBuffer(void *movieVideoArg, unsigned int *outBuffer)
     }
 }
 
-int MovieVideo_SetWindow(MovieVideo *movieVideo, int windowX, int windowY)
+int MovieVideo_SetFrameSize(MovieVideo *movieVideo, int width, int height)
 {
     sceKernelWaitSema(movieVideo->sema, 0x1, 0);
-    movieVideo->windowX = windowX;
-    movieVideo->windowY = windowY;
+    movieVideo->width = width;
+    movieVideo->height = height;
     sceKernelSignalSema(movieVideo->sema, 0x1);
     return 0;
 }
 
-int MovieVideo_GetWindow(MovieVideo *movieVideo, int *outX, int *outY)
+int MovieVideo_GetFrameSize(MovieVideo *movieVideo, int *outWidth, int *outHeight)
 {
     sceKernelWaitSema(movieVideo->sema, 0x1, 0);
-    *outX = movieVideo->windowX;
-    *outY = movieVideo->windowY;
+    *outWidth = movieVideo->width;
+    *outHeight = movieVideo->height;
     sceKernelSignalSema(movieVideo->sema, 0x1);
     return 0;
 }
@@ -154,7 +156,7 @@ int MovieVideo_GetCount(MovieVideo *movieVideo)
 int MovieVideo_IsEnd(MovieVideo *movieVideo)
 {
     int flags;
-    MovieSync_GetFlags((MovieSync *)movieVideo->thread, &flags);
+    MovieSync_GetFlags((MovieSync *)movieVideo->sync, &flags);
     if ((flags & MOVIE_FLAG_STREAM_END) == 0) {
         return 0;
     }
@@ -222,7 +224,7 @@ int MovieVideo_ThreadMain(unsigned int argc, MovieTime **argv)
 {
     MovieTime *movieTime = *argv;
     MovieVideo *movieVideo = (MovieVideo *)movieTime->video;
-    MovieSync_WaitVideoStart((MovieSync *)movieVideo->thread);
+    MovieSync_WaitVideoStart((MovieSync *)movieVideo->sync);
     sceGuDisplay(1);
     for (;;) {
         if (MovieVideo_IsEnd(movieVideo) && !MovieVideo_GetCount(movieVideo))
@@ -243,11 +245,11 @@ int MovieVideo_ThreadMain(unsigned int argc, MovieTime **argv)
         } else {
             g_MovieMissedFrames++;
         }
-        MovieSync_WaitVblank((void *)movieVideo->thread);
+        MovieSync_WaitVblank((void *)movieVideo->sync);
     }
-    MovieSync_WaitVblank((void *)movieVideo->thread);
+    MovieSync_WaitVblank((void *)movieVideo->sync);
     Gfx_SwapBuffers();
-    MovieSync_SetFlag((MovieSync *)movieVideo->thread, MOVIE_FLAG_VIDEO_END);
+    MovieSync_SetFlag((MovieSync *)movieVideo->sync, MOVIE_FLAG_VIDEO_END);
     sceKernelExitThread(0);
     return 0;
 }
@@ -259,7 +261,7 @@ int MovieVideo_ShowFrame(MovieVideo *movieVideo)
         Movie_ConvertFrame(movieVideo, (void *)(((int *)movieVideo->frames)[movieVideo->readIndex]));
         sceGuSync(0, 0);
         movieVideo->readIndex = (movieVideo->readIndex + 1) % movieVideo->frameCount;
-        MovieSync_WaitVblank((void *)movieVideo->thread);
+        MovieSync_WaitVblank((void *)movieVideo->sync);
         Gfx_SwapBuffers();
     } else {
         movieVideo->readIndex = (movieVideo->readIndex + 1) % movieVideo->frameCount;

@@ -7,16 +7,16 @@ typedef struct KeyAnim KeyAnim;
 #ifdef __cplusplus
 extern "C" {
 #endif
-FloatKey *KeyAnim_Advance(KeyAnim *keyAnim, void *p1, unsigned char p2, float dt);
-FloatKey *KeyAnim_AdvanceStep(KeyAnim *keyAnim, void *p1, unsigned char p2, float dt);
-void KeyAnim_CheckKeys(KeyAnim *keyAnim, int a, unsigned char b);
+FloatKey *KeyAnim_Advance(KeyAnim *keyAnim, void *keys, unsigned char stride, float dt);
+FloatKey *KeyAnim_AdvanceStep(KeyAnim *keyAnim, void *keys, unsigned char stride, float dt);
+void KeyAnim_CheckKeys(KeyAnim *keyAnim, int keys, unsigned char stride);
 void KeyAnim_Clear(KeyAnim *keyAnim);
-int KeyAnim_GetKey(int p0, int p1, int p2);
-float KeyAnim_GetRatio(KeyAnim *keyAnim, void *p1, unsigned char p2);
-void KeyAnim_GetSplineKeys(int param_1, unsigned int param_2, unsigned char param_3, unsigned int *param_4, unsigned int *param_5, unsigned int *param_6, unsigned int *param_7);
+int KeyAnim_GetKey(int keys, int stride, int index);
+float KeyAnim_GetRatio(KeyAnim *keyAnim, void *keys, unsigned char stride);
+void KeyAnim_GetSplineKeys(int keyAnim, unsigned int keys, unsigned char stride, unsigned int *out0, unsigned int *out1, unsigned int *out2, unsigned int *out3);
 int KeyAnim_IsActive(KeyAnim *keyAnim);
 int KeyAnim_IsConstant(KeyAnim *keyAnim);
-int KeyAnim_IsFlag2(KeyAnim *keyAnim);
+int KeyAnim_IsNewKey(KeyAnim *keyAnim);
 int KeyAnim_IsFlag4(KeyAnim *keyAnim);
 #ifdef __cplusplus
 }

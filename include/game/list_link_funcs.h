@@ -8,10 +8,10 @@ typedef struct ObjFileEntry ObjFileEntry;
 extern "C" {
 #endif
 ListLink *ListLink_Ctor(ListLink *listLink);
-void ListLink_Dtor(ObjFileEntry *objFileEntry, int flag);
-int ListLink_GetNext(void *sArg);
-void *ListLink_Init(void *p0Arg);
-void ListLink_InsertAfter(ListLink *listLink, ListLink *listLink2);
+void ListLink_Dtor(ListLink *listLink, int flag);
+int ListLink_GetNext(void *link);
+void *ListLink_Init(void *link);
+void ListLink_InsertAfter(ListLink *listLink, ListLink *added);
 void ListLink_Remove(ListLink *listLink);
 #ifdef __cplusplus
 }

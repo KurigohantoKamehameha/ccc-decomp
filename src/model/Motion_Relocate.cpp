@@ -20,24 +20,24 @@ void Motion_Relocate(Motion *motion)
         for (i = 0; i < header->partCount; i++, header = (MotionData *)motion->data) {
             {
                 int r = 0;
-                int v = item[i].a;
+                int v = item[i].positions;
                 if (v)
-                    r = v + (int)&item[i].a;
-                item[i].a = r;
+                    r = v + (int)&item[i].positions;
+                item[i].positions = r;
             }
             {
                 int r = 0;
-                int v = item[i].b;
+                int v = item[i].rotations;
                 if (v)
-                    r = v + (int)&item[i].b;
-                item[i].b = r;
+                    r = v + (int)&item[i].rotations;
+                item[i].rotations = r;
             }
             {
                 int r = 0;
-                int v = item[i].c;
+                int v = item[i].scales;
                 if (v)
-                    r = v + (int)&item[i].c;
-                item[i].c = r;
+                    r = v + (int)&item[i].scales;
+                item[i].scales = r;
             }
             if (((MotionData *)motion->data)->flags & MOTION_DATA_FOUR_TRACKS) {
                 {

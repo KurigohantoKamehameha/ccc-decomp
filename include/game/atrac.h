@@ -21,8 +21,8 @@ typedef struct Atrac {
     int voiceId;
     unsigned char needsData;
     char pad25[0x3];
-    int loopFiles[2];
-    int loopIndex;
+    int startSamples[2];
+    int startIndex;
     int binder;
     AtracFile file;
 } Atrac;

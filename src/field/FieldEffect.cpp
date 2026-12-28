@@ -285,7 +285,7 @@ int FieldEffect_MoveParticles(void *effect, int arg1)
                     matrix->m[3][1] = matrix->m[3][1] - ((Effect *)effect)->world.m[13] + attach.m[3][1];
                     matrix->m[3][2] = matrix->m[3][2] - ((Effect *)effect)->world.m[14] + attach.m[3][2];
                     if (particle->model) {
-                        EffectModel_SetScale(
+                        EffectModel_SetPosition(
                             (EffectModel *)particle->model, matrix->m[3][0], matrix->m[3][1], matrix->m[3][2]);
                         EffectModel_SetRotation((EffectModel *)particle->model, matrix);
                         EffectModel_UpdateMatrix((EffectModel *)particle->model);

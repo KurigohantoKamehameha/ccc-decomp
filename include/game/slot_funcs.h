@@ -6,8 +6,8 @@ typedef struct Item Item;
 #ifdef __cplusplus
 extern "C" {
 #endif
-void Slot_ClearNoFail_089498A8(Item *o);
-void Slot_ClearNoFail_08955060(void *arg0);
+void Slot_ClearNoFail_089498A8(Item *item);
+void Slot_ClearNoFail_08955060(void *slot);
 void Slot_StopById(int id);
 #ifdef __cplusplus
 }

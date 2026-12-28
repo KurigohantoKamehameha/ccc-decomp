@@ -8,10 +8,10 @@ extern "C" {
 #endif
 int MovieTime_ClearRing(MovieTime *movieTime);
 int MovieTime_CompareAv(MovieTime *movieTime);
-int MovieTime_Init(MovieTime *movieTime, int a, int b, int n);
-int MovieTime_Pop(MovieTime *movieTime, unsigned int *param_2);
-unsigned int MovieTime_Push(MovieTime *movieTime, int param_2);
-int MovieTime_Release(void *oArg);
+int MovieTime_Init(MovieTime *movieTime, int video, int audio, int capacity);
+int MovieTime_Pop(MovieTime *movieTime, unsigned int *outTime);
+unsigned int MovieTime_Push(MovieTime *movieTime, int time);
+int MovieTime_Release(void *movieTime);
 int MovieTime_Reset(MovieTime *movieTime);
 #ifdef __cplusplus
 }

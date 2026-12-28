@@ -5,12 +5,12 @@
 extern "C" {
 #endif
 void AssetTable_Clear(void);
-void AssetTable_Create(int param_1);
+void AssetTable_Create(int count);
 void AssetTable_Destroy(void);
-int AssetTable_GetCollision(int p0);
-int AssetTable_GetModel(int p0);
-void AssetTable_SetCollision(int p0, int p1);
-void AssetTable_SetModel(int p0, int p1);
+int AssetTable_GetCollision(int index);
+int AssetTable_GetModel(int index);
+void AssetTable_SetCollision(int collision, int index);
+void AssetTable_SetModel(int model, int index);
 #ifdef __cplusplus
 }
 #endif

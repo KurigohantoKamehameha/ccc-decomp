@@ -6,12 +6,12 @@ typedef struct LoadScreen LoadScreen;
 #ifdef __cplusplus
 extern "C" {
 #endif
-void LoadScreen_AddTask(int p0);
+void LoadScreen_AddTask(int screen);
 void *LoadScreen_Ctor(LoadScreen *screen);
 void LoadScreen_Draw(LoadScreen *screen);
-void LoadScreen_Dtor(LoadScreen *screen, int f);
+void LoadScreen_Dtor(LoadScreen *screen, int flag);
 void LoadScreen_LoadAssets(void);
-void LoadScreen_SetMode(int param_1);
+void LoadScreen_SetMode(int mode);
 void LoadScreen_Update(LoadScreen *screen);
 #ifdef __cplusplus
 }

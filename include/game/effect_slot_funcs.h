@@ -4,7 +4,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-void *EffectSlot_Ctor(void *arg0);
+void *EffectSlot_Ctor(void *slot);
 #ifdef __cplusplus
 }
 #endif

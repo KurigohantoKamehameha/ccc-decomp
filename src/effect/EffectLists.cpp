@@ -4,12 +4,12 @@
 #include "game/effect_pack.h"
 #include "game/effect_system_funcs.h"
 #include "game/field_effect_globals.h"
-#include "game/field_obj.h"
+#include "game/effect.h"
 
 void *EffectLists_GetCurrent(void)
 {
-    int r0 = EffectSystem_IsBattle();
-    if (!(r0 == 0)) {
+    int isBattle = EffectSystem_IsBattle();
+    if (!(isBattle == 0)) {
         return (&g_BattleEffectList);
     }
     return (&g_FieldEffectList);
@@ -36,12 +36,12 @@ void EffectLists_Destroy(int isBattle)
 void *EffectLists_NewEffect(int data, int list, EffectPack *effectPack, int flag)
 {
     int effectList = (int)EffectLists_GetCurrent();
-    FieldObj *effect = (FieldObj *)EffectList_New((EffectList *)effectList, data, list, (int)effectPack, flag);
+    Effect *effect = (Effect *)EffectList_New((EffectList *)effectList, data, list, (int)effectPack, flag);
     if (effect == 0) {
         return effect;
     }
-    effect->attachActorId = -1;
-    effect->attachBone = -1;
+    effect->key = -1;
+    effect->key2 = -1;
     effectPack->refCount = (effectPack->refCount + 1);
     return effect;
 }
@@ -57,9 +57,9 @@ void EffectLists_Delete(int effect)
 
 int EffectLists_GetCount(int arg0, int arg1)
 {
-    int fieldCount = EffectList_GetCount((EffectList *)&g_FieldEffectList);
-    int r1 = EffectList_GetCount((EffectList *)&g_BattleEffectList);
-    return (fieldCount + r1);
+    int countField = EffectList_GetCount((EffectList *)&g_FieldEffectList);
+    int countInBattle = EffectList_GetCount((EffectList *)&g_BattleEffectList);
+    return (countField + countInBattle);
 }
 
 void EffectLists_Update(float dt)

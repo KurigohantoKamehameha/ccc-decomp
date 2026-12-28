@@ -14,9 +14,9 @@
 
 int SystemDialog_Ctor(SystemDialog *systemDialog)
 {
-    MsgDialogTask *saveMem;
+    SaveDialogTask *saveMem;
     MsgDialogTask *msgMem;
-    MsgDialogTask *saveDialog;
+    SaveDialogTask *saveDialog;
     MsgDialogTask *msgDialog;
 
     Task_Ctor((Task *)systemDialog, 0);
@@ -24,7 +24,7 @@ int SystemDialog_Ctor(SystemDialog *systemDialog)
     g_SystemDialog = systemDialog;
     Task_AddChild(g_RootTask, (Task *)((MsgDialogTask *)systemDialog));
     saveDialog = 0;
-    saveMem = (MsgDialogTask *)Mem_New(0x694U);
+    saveMem = (SaveDialogTask *)Mem_New(0x694U);
     if (saveMem != 0) {
         SaveDialogTask_Ctor(saveMem);
         saveDialog = saveMem;

@@ -7,8 +7,8 @@ typedef struct GameFlagGuard GameFlagGuard;
 extern "C" {
 #endif
 GameFlagGuard *GameFlagGuard_Ctor(GameFlagGuard *guard);
-void GameFlagGuard_Dtor(void *p, int flag);
-void GameFlagGuard_Restore(unsigned char *arg0);
+void GameFlagGuard_Dtor(void *guard, int flag);
+void GameFlagGuard_Restore(unsigned char *wasSet);
 void GameFlagGuard_Set(GameFlagGuard *guard);
 #ifdef __cplusplus
 }

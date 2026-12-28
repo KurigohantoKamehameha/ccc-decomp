@@ -38,13 +38,6 @@ void *Model_Ctor(void *model)
     return model;
 }
 
-typedef struct B B;
-
-struct B {
-    char pad[0x70];
-    char v[12];
-};
-
 void Model_Dtor(Model *model, int flag)
 {
     if (model) {
@@ -79,13 +72,6 @@ void Model_Unload(Model *model)
     }
 }
 
-typedef struct UnloadB UnloadB;
-
-struct UnloadB {
-    char pad[0x70];
-    char v[12];
-};
-
 void Model_ResetPlayback(void *modelArg)
 {
     long new_var;
@@ -117,7 +103,7 @@ void Model_Load(unsigned int *model, unsigned int path, unsigned int flags, unsi
     unsigned int size;
     unsigned int new_var;
     loadMode = 0;
-    if (((flags ^ 0) & MODEL_LOAD_MODE_4) != 0) {
+    if (((flags ^ 0) & MODEL_AT_HEAP_END) != 0) {
         loadMode = FILE_AT_HEAP_END;
     }
     uVar1 = (unsigned int)File_Load((const char *)path, loadMode, (int *)&size, 0xffffffff, 0, 0);
@@ -132,13 +118,6 @@ void Model_Load(unsigned int *model, unsigned int path, unsigned int flags, unsi
     Model_CreateInstanceData((Model *)model, tagged);
     sceKernelDcacheWritebackRange(((Model *)model)->data, size);
 }
-
-typedef struct LoadB LoadB;
-
-struct LoadB {
-    char pad[0x70];
-    char v[12];
-};
 
 void Model_ClearMotions(Model *model)
 {
@@ -249,15 +228,15 @@ void Model_PlayMotion(Model *model, int kind, int key, unsigned char loop, unsig
         ((MotionListener *)model->boneListener)->OnMotion(model, (Motion *)model->motion, kind, idx);
 }
 
-void Model_PlayMotionRange(
-    Model *model, int a1, int a2, unsigned char a3, unsigned char a4, float f0, float f1, float f2, float f3)
+void Model_PlayMotionRange(Model *model, int kind, int key, unsigned char loop, unsigned char fade, float start,
+    float end, float speed, float blend)
 {
-    Model_PlayMotion(model, a1, a2, a3, a4, f0);
-    model->speedScale = f2;
-    model->rangeStart = f0;
-    model->rangeEnd = f1;
-    if (a4 != 0 && f3 >= 0.0f) {
-        model->blend = f3;
+    Model_PlayMotion(model, kind, key, loop, fade, start);
+    model->speedScale = speed;
+    model->rangeStart = start;
+    model->rangeEnd = end;
+    if (fade != 0 && blend >= 0.0f) {
+        model->blend = blend;
     }
 }
 
@@ -592,13 +571,6 @@ int Model_GetVertexFormat(Model *model, int b, int i)
 {
     return D_08A29930[i];
 }
-
-typedef struct GetVertexFormatB GetVertexFormatB;
-
-struct GetVertexFormatB {
-    char pad[0x70];
-    char v[12];
-};
 
 void Model_RebuildBonesPruned(void *model, int rootId, int skipIds, int count)
 {
@@ -995,13 +967,6 @@ void Model_SetPartVisibleByName(Model *model, const char *name, unsigned char on
     }
 }
 
-typedef struct SetPartVisibleByNameB SetPartVisibleByNameB;
-
-struct SetPartVisibleByNameB {
-    char pad[0x70];
-    char v[12];
-};
-
 void Model_SetPartVisible(Model *model, int i, unsigned char on)
 {
     unsigned int *cmd = ((ModelPartCmds *)model->parts)[i].commands;
@@ -1022,13 +987,6 @@ void Model_SetPartVisible(Model *model, int i, unsigned char on)
         }
     }
 }
-
-typedef struct SetPartVisibleB SetPartVisibleB;
-
-struct SetPartVisibleB {
-    char pad[0x70];
-    char v[12];
-};
 
 #define REL(T, x) ((x) = (T)((x) ? (int)(x) + (int)&(x) : 0))
 
@@ -1084,6 +1042,7 @@ float *Model_GetRotation(char **p, void *outArg)
     float *out = (float *)outArg;
     float m[16];
     sceVfpuMemcpy((unsigned int *)out, (const unsigned int *)(*p + 0x40), 0x40);
+    // Original bug: overwrites the copy with the matrix m, which was never set.
     sceVfpuMemcpy((unsigned int *)out, (const unsigned int *)m, 0x40);
     out[0] = 1.0f;
     out[5] = 1.0f;
@@ -1091,18 +1050,10 @@ float *Model_GetRotation(char **p, void *outArg)
     return out;
 }
 
-typedef struct GetPositionB GetPositionB;
-
-struct GetPositionB {
-    char pad[0x70];
-    char v[12];
-};
-
 void *Model_GetPosition(Model *model, void *out)
 {
     int new_var;
     new_var = 0x40;
-    sceVfpuMemcpy(
-        (unsigned int *)out, (const unsigned int *)((((char *)((GetPositionB *)model->flags)) + new_var) + 0x30), 12);
+    sceVfpuMemcpy((unsigned int *)out, (const unsigned int *)(((char *)model->flags + new_var) + 0x30), 12);
     return out;
 }

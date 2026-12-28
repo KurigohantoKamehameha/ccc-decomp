@@ -12,14 +12,14 @@ typedef struct MobLayout MobLayout;
 extern "C" {
 #endif
 void Mob_DrawParts(MobLayout *mobLayout, float x, float y, int c, int d);
-void Mob_FindKeys(Mob *s, MobAnim *track, int idx, void *prev, void *next, int time, int *prevOffset, int *nextOffset);
-int Mob_GetLength(Mob *m);
-int Mob_GetTrackLength(Mob *o, MobAnim *mobAnim, int k);
-void Mob_LerpKey(Mob *self, void *d, void *a, void *b, float len, float t);
-void Mob_LerpWideKey(Mob *self, MobKey *mobKey, const MobKey *mobKey2, const MobKey *mobKey22, float dur, float t);
+void Mob_FindKeys(Mob *mob, MobAnim *anim, int idx, void *prev, void *next, int time, int *prevOffset, int *nextOffset);
+int Mob_GetLength(Mob *mob);
+int Mob_GetTrackLength(Mob *mob, MobAnim *mobAnim, int trackIndex);
+void Mob_LerpKey(Mob *self, void *dst, void *prev, void *next, float len, float t);
+void Mob_LerpShortKey(Mob *self, MobKey *out, const MobKey *prev, const MobKey *next, float dur, float t);
 MobKey *Mob_SampleTrack(Mob *mob, MobKey *key, MobAnim *anim, int track, int time, int unused);
-MobAnimEntry *Mob_StartAnim(Mob *o, int pack, int id, int frame);
-void Mob_UpdateParts(MobLayout *mobLayout, int u, Mat4 *m, Mat4 *out);
+MobAnimEntry *Mob_StartAnim(Mob *mob, int pack, int id, int frame);
+void Mob_UpdateParts(MobLayout *mobLayout, int unused, Mat4 *matrix, Mat4 *out);
 #ifdef __cplusplus
 }
 #endif

@@ -9,20 +9,20 @@ typedef struct ModelTexture ModelTexture;
 #ifdef __cplusplus
 extern "C" {
 #endif
-void MaterialAnim_ClearFlag(MaterialAnim *materialAnim, unsigned int m);
+void MaterialAnim_ClearFlag(MaterialAnim *materialAnim, unsigned int mask);
 MaterialAnim *MaterialAnim_Ctor(MaterialAnim *materialAnim);
-void MaterialAnim_Dtor(void *r, int flag);
+void MaterialAnim_Dtor(void *anim, int flag);
 void MaterialAnim_FindKey(MaterialAnim *materialAnim, int i, float t, MaterialKey **out);
-int MaterialAnim_FindTrack(int *param_1, char *param_2);
+int MaterialAnim_FindTrack(int *anim, char *name);
 float MaterialAnim_GetLength(MaterialAnim *materialAnim);
-unsigned int MaterialAnim_GetValue(ModelTexture *modelTexture, ModelTexture *modelTexture2, unsigned int *param_4, float param_1);
-int MaterialAnim_HasFlag(MaterialAnim *materialAnim, unsigned int m);
+unsigned int MaterialAnim_GetValue(ModelTexture *anim, ModelTexture *name, unsigned int *outValue, float time);
+int MaterialAnim_HasFlag(MaterialAnim *materialAnim, unsigned int mask);
 void MaterialAnim_LoadFile(MaterialAnim *materialAnim, char *src);
-void MaterialAnim_LoadFileMode4(MaterialAnim *materialAnim, char *src);
+void MaterialAnim_LoadAtHeapEnd(MaterialAnim *materialAnim, char *src);
 void MaterialAnim_Release(MaterialAnim *materialAnim);
-void MaterialAnim_Relocate(MaterialAnim *ppArg);
+void MaterialAnim_Relocate(MaterialAnim *anim);
 int MaterialAnim_SetData(MaterialAnim *materialAnim, MaterialAnimData *materialAnimData);
-void MaterialAnim_SetFlag(MaterialAnim *materialAnim, unsigned int m);
+void MaterialAnim_SetFlag(MaterialAnim *materialAnim, unsigned int mask);
 #ifdef __cplusplus
 }
 #endif

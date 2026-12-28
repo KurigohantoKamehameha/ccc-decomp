@@ -7,9 +7,9 @@ typedef struct Vec3 Vec3;
 #ifdef __cplusplus
 extern "C" {
 #endif
-void ScaleAnim_Init(ScaleKeyAnim *scaleKeyAnim, int e, int each);
-void ScaleAnim_Interpolate(ScaleKeyAnim *scaleKeyAnim, Vec3 *o, void *q, unsigned char m, void *c, float f);
-void ScaleAnim_Update(ScaleKeyAnim *scaleKeyAnim, int k);
+void ScaleAnim_Init(ScaleKeyAnim *scaleKeyAnim, int keys, int each);
+void ScaleAnim_Interpolate(ScaleKeyAnim *scaleKeyAnim, Vec3 *out, void *keys, unsigned char stride, void *key, float ratio);
+void ScaleAnim_Update(ScaleKeyAnim *scaleKeyAnim, int keys);
 #ifdef __cplusplus
 }
 #endif

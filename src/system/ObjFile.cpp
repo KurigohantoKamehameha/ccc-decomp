@@ -58,7 +58,7 @@ void *ObjFile_FindDataByName(const char *name, int ref, int *size)
     return 0;
 }
 
-ObjFileEntry *ObjFile_CreateEntry(const char *name, int mode, unsigned int flags, int heap, int owner)
+ObjFileEntry *ObjFile_CreateEntry(const char *name, int data, unsigned int flags, int size, int heap)
 {
     ObjFileEntry *entry = 0;
     void *mem;
@@ -75,17 +75,17 @@ ObjFileEntry *ObjFile_CreateEntry(const char *name, int mode, unsigned int flags
             entry = (ObjFileEntry *)node;
         }
     }
-    entry->source.mode = mode;
+    entry->source.address = data;
     entry->flags = flags;
     entry->refs = 1;
-    entry->info.heap = heap;
-    entry->heap = owner;
+    entry->info.size = size;
+    entry->heap = heap;
     strcpy(entry->name, name);
     ListLink_InsertAfter((ListLink *)&g_ObjFileList, (ListLink *)entry);
     return entry;
 }
 
-ObjFileEntry *ObjFile_CreateBufferEntry(const char *name, int mode, unsigned int flags, int heap, int owner)
+ObjFileEntry *ObjFile_CreateBufferEntry(const char *name, int data, unsigned int flags, int size, int heap)
 {
     ObjFileEntry *entry = 0;
     void *mem;
@@ -102,11 +102,11 @@ ObjFileEntry *ObjFile_CreateBufferEntry(const char *name, int mode, unsigned int
             entry = (ObjFileEntry *)node;
         }
     }
-    entry->source.mode = mode;
+    entry->source.address = data;
     entry->flags = flags | FILE_COMPRESSED;
     entry->refs = 1;
-    entry->info.heap = heap;
-    entry->heap = owner;
+    entry->info.size = size;
+    entry->heap = heap;
     strcpy(entry->name, name);
     ListLink_InsertAfter((ListLink *)&g_ObjFileList, (ListLink *)entry);
     return entry;
@@ -209,7 +209,7 @@ int ObjFile_ReleaseByFlags(int mask, int skip)
         if ((entry->flags & mask) && !(entry->flags & skip)) {
             ObjFile_FreeBuffers(entry);
             ListLink_Remove((ListLink *)entry);
-            ListLink_Dtor(entry, 0);
+            ListLink_Dtor((ListLink *)entry, 0);
             Heap_FreeOrFail(Heap_Get(HEAP_GAME), entry);
             count++;
         }
@@ -243,7 +243,7 @@ int ObjFile_ReleaseFlag10(void)
         if (entry->flags & FILE_COMPRESSED) {
             FreeBuffers(entry);
             ListLink_Remove((ListLink *)entry);
-            ListLink_Dtor(entry, 0);
+            ListLink_Dtor((ListLink *)entry, 0);
             Heap_FreeOrFail(Heap_Get(HEAP_GAME), entry);
             count++;
         }

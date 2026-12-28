@@ -6,9 +6,9 @@ typedef struct PosKeyAnim PosKeyAnim;
 #ifdef __cplusplus
 extern "C" {
 #endif
-void EmitterPosAnim_Init(PosKeyAnim *posKeyAnim, int k);
-void EmitterPosAnim_Interpolate(PosKeyAnim *posKeyAnim, void *o, void *q, unsigned char m, void *c, float f);
-void EmitterPosAnim_Update(PosKeyAnim *posKeyAnim, int k);
+void EmitterPosAnim_Init(PosKeyAnim *posKeyAnim, int keys);
+void EmitterPosAnim_Interpolate(PosKeyAnim *posKeyAnim, void *out, void *keys, unsigned char stride, void *current, float ratio);
+void EmitterPosAnim_Update(PosKeyAnim *posKeyAnim, int keys);
 #ifdef __cplusplus
 }
 #endif

@@ -997,13 +997,14 @@ BoneTweens *Model_GetBoneTween(Model *model, const char *name)
     return res;
 }
 
-void Model_StartBoneTween(Model *model, int name, int idx, int mode, int duration, Vec3W *v1, Vec3W *v2, Vec3W *v3)
+void Model_StartBoneTween(
+    Model *model, const char *name, int idx, int mode, int duration, Vec3W *from, Vec3W *to, Vec3W *step)
 {
     struct BoneTween *slot = 0;
     struct BoneTweens *boneTweens;
     if (idx < 0 || idx >= 3)
         return;
-    boneTweens = (BoneTweens *)Model_GetBoneTween(model, (const char *)name);
+    boneTweens = (BoneTweens *)Model_GetBoneTween(model, name);
     if (!boneTweens)
         return;
     switch (idx) {
@@ -1020,9 +1021,9 @@ void Model_StartBoneTween(Model *model, int name, int idx, int mode, int duratio
     slot->mode = mode;
     slot->time = 0;
     slot->duration = duration;
-    slot->from = *v1;
-    slot->to = *v2;
-    slot->step = *v3;
+    slot->from = *from;
+    slot->to = *to;
+    slot->step = *step;
     slot->current = slot->from;
     model->flags |= MODEL_BONE_TWEENS;
 }
@@ -1162,6 +1163,7 @@ int Model_BuildDrawLists(Model *model)
             *cmd++ = CMD(0xB, 0);
             ((ModelMaterialCmds *)model->materials)[i].alpha = 0xFF;
         }
+        // Original bug: flushes the list of materials instead of the command buffer.
         sceKernelDcacheWritebackRange(((ModelMaterialCmds *)model->materials), model->materialBufferSize);
     }
     model->boneCount = pack->numSets;
@@ -1544,11 +1546,6 @@ void Model_UpdateBoneTweens(Model *model)
     }
 }
 
-struct ColorTween {
-    int mode, time, dur;
-    LayoutColor cur, from, to, step;
-};
-
 struct __attribute__((aligned(16))) M2 {
     float m[2][2];
 };
@@ -1616,6 +1613,11 @@ FORCE_INLINE void ApplyUvTween(MaterialTween *anim, UvTween *tween, M2 &m, Vec2 
     anim->offset.x = out.x;
     anim->offset.y = out.y;
 }
+
+struct ColorTween {
+    int mode, time, dur;
+    LayoutColor cur, from, to, step;
+};
 
 FORCE_INLINE void EaseColorIn(ColorTween *c)
 {

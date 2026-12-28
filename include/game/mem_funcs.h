@@ -4,8 +4,8 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-void Mem_Free(void *p);
-void Mem_FreeHeap3(void *p);
+void Mem_Free(void *ptr);
+void Mem_FreeHeap3(void *ptr);
 void Mem_InitHeaps(void);
 void Mem_InitHeapsStub(void);
 void *Mem_New(unsigned int size);
