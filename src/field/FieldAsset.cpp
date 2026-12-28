@@ -62,9 +62,9 @@ void FieldAsset_DestroyProps(void)
     PropTable_Destroy();
 }
 
-void FieldAsset_LoadProp(int a, int b, int c, int d)
+void FieldAsset_LoadProp(int id, int slot, int instanceCount, int loadFlags)
 {
-    PropTable_Load(a, b, c, d);
+    PropTable_Load(id, slot, instanceCount, loadFlags);
 }
 
 void FieldAsset_SetPropLoop(int index, int loop)
@@ -72,13 +72,13 @@ void FieldAsset_SetPropLoop(int index, int loop)
     PropTable_SetModelLoop(index, loop);
 }
 
-void FieldAsset_SetPropColor(int index, int p1, int p2, int p3, int p4, int p5, float speed)
+void FieldAsset_SetPropColor(int index, int texId, int row, int start, int backwards, int count, float speed)
 {
     int model = PropTable_Get(index);
     if (model == 0) {
         return;
     }
-    FieldModel_SetPaletteAnim((FieldModel *)model, p1, p2, p3, p4, p5, speed);
+    FieldModel_SetPaletteAnim((FieldModel *)model, texId, row, start, backwards, count, speed);
 }
 
 int FieldAsset_GetPropCount(void)

@@ -6,7 +6,7 @@ typedef struct BgAnimPartList BgAnimPartList;
 #ifdef __cplusplus
 extern "C" {
 #endif
-void BgAnimPartList_Reserve(BgAnimPartList *v, unsigned int n);
+void BgAnimPartList_Reserve(BgAnimPartList *list, unsigned int n);
 #ifdef __cplusplus
 }
 #endif

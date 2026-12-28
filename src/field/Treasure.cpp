@@ -94,7 +94,7 @@ int Treasure_OpenByGroup(Script *script, int groupId)
 
 unsigned int Treasure_GiveItem(unsigned int itemKind, unsigned int itemId, unsigned int amount)
 {
-    int zv_ = 0;
+    int single = 0;
     int addResult;
     unsigned int msgKind;
 
@@ -110,7 +110,7 @@ unsigned int Treasure_GiveItem(unsigned int itemKind, unsigned int itemId, unsig
         }
     }
     Treasure_SetTextVars(itemKind, itemId, amount);
-    Sound_PlaySeIndex((Sound *)g_Sound, 0x17, zv_, 0, FULL_VOLUME, CENTER_PAN);
+    Sound_PlaySeIndex((Sound *)g_Sound, 0x17, single, 0, FULL_VOLUME, CENTER_PAN);
     return msgKind;
 }
 

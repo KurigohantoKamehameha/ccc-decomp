@@ -15,14 +15,14 @@ void Shadow_BeginDraw(void *arg);
 void Shadow_BeginPass(void);
 void *Shadow_BuildCopyList(int arg0);
 void *Shadow_Create(Model *owner);
-void Shadow_Delete(Shadow *o);
-void Shadow_DrawOnGround(Shadow *o, CollisionMesh *collisionMesh, int *seen, int unused, void *a, float alpha);
-void Shadow_DrawTriangle(Vec4 *p, int a, unsigned int color);
+void Shadow_Delete(Shadow *shadow);
+void Shadow_DrawOnGround(Shadow *shadow, CollisionMesh *collisionMesh, int *seen, int unused, void *actor, float alpha);
+void Shadow_DrawTriangle(Vec4 *points, int a, unsigned int color);
 void Shadow_EndDraw(void *arg);
 void Shadow_EndPass(void);
-void Shadow_RenderModel(Shadow *r, ShadowView *m, unsigned int color);
+void Shadow_RenderModel(Shadow *shadow, ShadowView *actor, unsigned int color);
 void Shadow_RenderModelStub(Camera *camera);
-unsigned int *Shadow_WriteAddress(unsigned int *p, int a, int b, unsigned int c, unsigned int d);
+unsigned int *Shadow_WriteAddress(unsigned int *cursor, int highCmd, int lowCmd, unsigned int param, unsigned int address);
 #ifdef __cplusplus
 }
 #endif

@@ -22,7 +22,7 @@ extern char g_OverlayDrawBuffer[];
 extern float g_ProjectionMatrix[16];
 extern int g_RecolorMode;
 extern char g_ViewMatrix[];
-extern float D_08A29734;
+extern float g_NearPlane;
 #ifdef __cplusplus
 }
 #endif

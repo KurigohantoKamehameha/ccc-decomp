@@ -284,7 +284,7 @@ FORCE_INLINE void OpenNearbyTreasure(Script *script, int &opened)
         FieldObj *fieldObj =
             FieldObj_FindNearest(&SELF->position, FIELD_OBJ_TREASURE, FIELD_OBJ_USED | FIELD_OBJ_DISABLED, 0);
         if (fieldObj) {
-            opened = AreaShape_RemoveGroup((void *)fieldObj->id, 1);
+            opened = AreaShape_RemoveGroup(fieldObj->id, 1);
             SetResult(script, opened);
             if (opened) {
                 SELF->treasureCount++;

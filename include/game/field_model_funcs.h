@@ -9,12 +9,12 @@ extern "C" {
 #endif
 Model *FieldModel_AcquireInstance(FieldModel *fieldModel);
 void FieldModel_Delete(FieldModel *fieldModel);
-char *FieldModel_New(char *name, int n, short flags, unsigned int fl, float f);
-void *FieldModel_NewInstance(int **arg0);
-void FieldModel_PlayAnim(int *param_1, int param_2, int param_3);
+char *FieldModel_New(char *name, int instanceCount, short loadFlags, unsigned int modelFlags, float scale);
+void *FieldModel_NewInstance(int **fieldModel);
+void FieldModel_PlayAnim(int *fieldModel, int modelIndex, int motionIndex);
 void FieldModel_ReleaseInstance(FieldModel *fieldModel, Model *instance);
 void FieldModel_SetLoop(FieldModel *model, int loop);
-void FieldModel_SetPaletteAnim(FieldModel *fieldModel, int id, int r, int g, int b, int a, float t);
+void FieldModel_SetPaletteAnim(FieldModel *fieldModel, int texId, int row, int start, int backwards, int count, float speed);
 #ifdef __cplusplus
 }
 #endif

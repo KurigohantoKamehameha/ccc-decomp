@@ -8,7 +8,7 @@ extern "C" {
 #endif
 void Hunting_LoadAssets(void);
 void Hunting_LoadAssets2(HuntingGet *huntingGet);
-void Hunting_RequestPack(int p0);
+void Hunting_RequestPack(int index);
 #ifdef __cplusplus
 }
 #endif

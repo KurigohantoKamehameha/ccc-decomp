@@ -64,6 +64,7 @@ void ScreenFx_DrawRect(int buffer, int bufferWidth, int srcOffset, int size, Rec
         vertex[0].u = i;
         vertex[0].v = Conv(src->y, size);
         vertex[0].x = (i - Conv(src->x, size)) * dstWidth / srcWidth + Conv(dst->x, bufferWidth);
+        // Original bug: the rest uses bufferWidth, so this needs both sizes to be equal.
         vertex[0].y = Conv(dst->y, size);
         vertex[0].z = 0;
         int e = h + i;

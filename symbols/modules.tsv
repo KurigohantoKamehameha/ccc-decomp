@@ -3130,7 +3130,7 @@
 088DB688	FieldObj_DeleteAll	?
 088DB704	FieldObj_FindById	?
 088DB760	FieldObj_FindByName	?
-088DB844	FieldObj_SetHidden	?
+088DB844	FieldObj_SetAnimPlaying	?
 088DB8BC	FieldObj_FindByFlags	?
 088DB928	FieldObj_SetRadiusByName	?
 088DB9D0	FieldObj_DeleteByFlags	?
@@ -3206,7 +3206,7 @@
 088DF550	FieldObj_Draw	?
 088DF5EC	ScriptOp_FieldObjStub	?
 088DF5F4	FieldObj_SetTakenFlag	?
-088DF620	FieldObj_IsBarrier	?
+088DF620	FieldObj_DrawFirstUnlessBarrier	?
 088DF68C	FieldObj_DestroyScripts	?
 088DF6C4	FieldObj_CollideActor	?
 088DFB5C	FieldModel_New	?
@@ -3604,7 +3604,7 @@
 088FAA88	ColorAnim_Dtor	?
 088FAAE0	ColorAnim_Unload	?
 088FAB18	ColorAnim_Load	?
-088FAB60	ColorAnim_LoadMode4	?
+088FAB60	ColorAnim_LoadAtHeapEnd	?
 088FABA8	ColorAnim_GetLength	?
 088FABD4	ColorAnim_FindKeys	?
 088FACA0	ColorAnim_WriteColor	?
@@ -5048,8 +5048,8 @@
 0895F798	BgField_StartPaletteAnim	field
 0895F890	BgField_PlayModel	field
 0895F960	BgField_PlayAllModels	field
-0895FA50	BgField_SetModelsVisible	field
-0895FA98	BgField_SetModelFlag145	field
+0895FA50	BgField_SetModelsLoop	field
+0895FA98	BgField_SetModelLoop	field
 0895FAE8	BgField_SetModelFrame	field
 0895FB7C	BgField_StartPaletteFade	field
 0895FC54	BgField_UpdatePaletteFade	field
@@ -5139,8 +5139,8 @@
 08961E80	BgField_StartCurrentPaletteAnim	field
 08961F18	BgField_PlayAllCurrentModels	field
 08961F50	BgField_PlayCurrentModel	field
-08961F94	BgField_SetCurrentModelsVisible	field
-08961FCC	BgField_SetCurrentModelFlag145	field
+08961F94	BgField_SetCurrentModelsLoop	field
+08961FCC	BgField_SetCurrentModelLoop	field
 08962010	BgField_SetCurrentModelFrame	field
 08962054	BgField_StartCurrentPaletteFade	field
 089620A8	BgField_IsDrawStep	field
@@ -5383,7 +5383,7 @@
 0896C7E8	Frame_Run	?
 0896C8F4	Game_Main	?
 0896C9EC	func_0896C9EC	?
-0896CA44	FieldEffect_IsVisible	?
+0896CA44	FieldEffect_SkipDraw	?
 0896CA4C	FieldEffect_FollowActor	?
 0896CC58	FieldEffect_FollowActorAlways	?
 0896CE30	FieldEffect_UpdateFadeRange	?

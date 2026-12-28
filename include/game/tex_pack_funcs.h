@@ -6,7 +6,7 @@ typedef struct ActorTextures ActorTextures;
 #ifdef __cplusplus
 extern "C" {
 #endif
-void *TexPack_Load(const char *name, ActorTextures *actorTextures, unsigned char tmp);
+void *TexPack_Load(const char *name, ActorTextures *actorTextures, unsigned char pooled);
 #ifdef __cplusplus
 }
 #endif

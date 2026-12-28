@@ -11,12 +11,12 @@ typedef struct Vec4A Vec4A;
 #ifdef __cplusplus
 extern "C" {
 #endif
-void CollisionData_DeleteSeenFlags(void *p);
-void CollisionData_Free(void *p);
+void CollisionData_DeleteSeenFlags(void *flags);
+void CollisionData_Free(void *data);
 CollisionMesh *CollisionData_Load(const void *name, int mode);
 void *CollisionData_NewSeenFlags(DesignData *designData);
-CollisionTriangle *CollisionData_RayCast(CollisionMesh *collisionMesh, Vec3WA *a, Vec3WA *b, int mask, int grid, Vec4A *out, Vec3WA *on, int *attr, Mat4 *xf);
-CollisionTriangle *CollisionData_SphereCast(CollisionMesh *collisionMesh, Vec3WA *a, int mask, int grid, Vec4A *out, Vec3WA *on, int *count, Mat4 *xf, float rad);
+CollisionTriangle *CollisionData_RayCast(CollisionMesh *collisionMesh, Vec3WA *a, Vec3WA *b, int mask, int useGrid, Vec4A *out, Vec3WA *outNormal, int *attr, Mat4 *matrix);
+CollisionTriangle *CollisionData_SphereCast(CollisionMesh *collisionMesh, Vec3WA *a, int mask, int useGrid, Vec4A *out, Vec3WA *outNormal, int *count, Mat4 *matrix, float radius);
 #ifdef __cplusplus
 }
 #endif

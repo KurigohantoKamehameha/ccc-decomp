@@ -8,8 +8,8 @@ typedef struct Vec3WA Vec3WA;
 #ifdef __cplusplus
 extern "C" {
 #endif
-Vec3WA *Frustum_GetFace(Vec3WA *d, Vec3WA *s, int k);
-int Frustum_TestSphere(Vec3 *a0, Plane *a1, void *a2, int a3, float f0);
+Vec3WA *Frustum_GetFace(Vec3WA *out, Vec3WA *corners, int face);
+int Frustum_TestSphere(Vec3 *center, Plane *planes, void *corners, int positive, float radius);
 #ifdef __cplusplus
 }
 #endif

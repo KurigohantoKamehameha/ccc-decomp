@@ -5,6 +5,7 @@
 #include "game/palette_anim_funcs.h"
 #include "game/palette_funcs.h"
 #include "game/texture.h"
+#include "game/gu.h"
 
 PaletteAnim *PaletteAnim_Ctor(PaletteAnim *paletteAnim)
 {
@@ -40,7 +41,7 @@ void PaletteAnim_SetTexture(PaletteAnim *paletteAnim, Texture *texture)
     if (((Palette *)texture->palette)) {
         Palette *palette = ((Palette *)texture->palette);
         unsigned short count = palette->count;
-        if (palette->format >= 3 && palette->format < 4)
+        if (palette->format >= GU_FORMAT_8888 && palette->format < GU_FORMAT_CLUT4)
             memcpy(paletteAnim, palette->colors, count << 2);
     }
 }

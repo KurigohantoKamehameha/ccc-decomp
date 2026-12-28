@@ -40,7 +40,7 @@ void FieldUi_Enable(void)
     }
 }
 
-void FieldUi_Disable(unsigned char flag)
+void FieldUi_Disable(unsigned char immediate)
 {
     void *bgField = (void *)BgField_Get();
     if (bgField) {
@@ -49,7 +49,7 @@ void FieldUi_Disable(unsigned char flag)
         } else {
             void *timeIcon = (void *)TimeIcon_Get();
             if (timeIcon) {
-                if (flag)
+                if (immediate)
                     TimeIcon_HideNow((int)timeIcon);
                 else
                     TimeIcon_Hide((TimeIcon *)timeIcon);

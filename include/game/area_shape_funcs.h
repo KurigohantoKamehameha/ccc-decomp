@@ -12,19 +12,19 @@ extern "C" {
 void AreaShape_Add(DesignMarker *designMarker);
 void AreaShape_Delete(AreaShape *areaShape);
 void AreaShape_DeleteAll(void);
-void AreaShape_DeleteByFieldObj(int arg0);
-void AreaShape_DeleteById(int arg0);
+void AreaShape_DeleteByFieldObj(FieldObj *fieldObj);
+void AreaShape_DeleteById(int id);
 void AreaShape_DeleteWithObj(AreaShape *areaShape);
 AreaShape *AreaShape_FindByActor(Actor *owner);
 AreaShape *AreaShape_FindByFieldObj(FieldObj *fieldObj);
 AreaShape *AreaShape_FindByGroup(int id);
-void *AreaShape_FindById(int arg0);
+void *AreaShape_FindById(int id);
 AreaShape *AreaShape_FindByShape(void *data);
 void AreaShape_InitList(void);
 void AreaShape_LinkObjects(void);
 AreaShape *AreaShape_New(void *shape);
-int AreaShape_RemoveGroup(void *a, int k);
-void AreaShape_SetActive(unsigned int param_1, int param_2);
+int AreaShape_RemoveGroup(int groupId, int flag);
+void AreaShape_SetActive(unsigned int id, int active);
 #ifdef __cplusplus
 }
 #endif

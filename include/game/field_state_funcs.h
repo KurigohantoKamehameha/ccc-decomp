@@ -5,10 +5,10 @@
 extern "C" {
 #endif
 void FieldState_Close(int a, int b, int c, int d);
-void *FieldState_Ctor(void *arg0, int arg1);
-void FieldState_Dtor(void *tArg, int f);
+void *FieldState_Ctor(void *state, int skipNext);
+void FieldState_Dtor(void *state, int flags);
 void *FieldState_NewNextState(void);
-int FieldState_Open(void *p0Arg);
+int FieldState_Open(void *state);
 void FieldState_Update(void);
 int FieldState_UpdateClose(int a, int b, int c, int d);
 int FieldState_UpdateOpen(int a, int b, int c, int d);

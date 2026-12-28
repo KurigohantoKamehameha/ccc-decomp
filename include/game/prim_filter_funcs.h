@@ -5,10 +5,10 @@
 extern "C" {
 #endif
 void PrimFilter_Capture(void);
-void PrimFilter_ClearFlags(unsigned int m);
+void PrimFilter_ClearFlags(unsigned int flags);
 void *PrimFilter_GetBuffer(void);
 void PrimFilter_InitBuffer(void);
-void PrimFilter_SetFlags(unsigned int m);
+void PrimFilter_SetFlags(unsigned int flags);
 #ifdef __cplusplus
 }
 #endif

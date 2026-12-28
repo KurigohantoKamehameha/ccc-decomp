@@ -4,8 +4,8 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-void *Palette256x32_Ctor(void *p);
-void Palette256x32_Dtor(void *p, int flag);
+void *Palette256x32_Ctor(void *palette);
+void Palette256x32_Dtor(void *palette, int flag);
 #ifdef __cplusplus
 }
 #endif

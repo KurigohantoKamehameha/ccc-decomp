@@ -6,7 +6,7 @@
 #include "game/save_funcs.h"
 #include "game/var_funcs.h"
 
-void Checkpoint_Create(int arg0)
+void Checkpoint_Create(int unused)
 {
     int *checkpoint;
     Save_SetResumePoint(RESUME_AT_AREA, -1, -1);

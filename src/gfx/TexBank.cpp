@@ -116,6 +116,7 @@ unsigned int TexBank_Load(char *name, int id, unsigned int flags)
     if (entry == (int *)0x0) {
         return 0;
     }
+    // Original bug: the slot is taken even when the file could not be loaded.
     TexPack_Load(name, entry, new_var2);
     TexBank_SetSlot(id, slot);
     *entry = id;

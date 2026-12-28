@@ -7,7 +7,7 @@ typedef struct BattleCameraKey {
     float pitch;
     float yaw;
     float dist;
-    float roll;
+    float fov;
     float offsetX;
     float offsetY;
     float offsetZ;
@@ -27,7 +27,7 @@ typedef struct BattleCameraView {
     float y;
     float angles[3];
     float roll;
-    float tilt;
+    float fov;
     char pad20[0x20];
     int freezeFrames;
     int endDelay;
@@ -41,7 +41,7 @@ typedef struct BattleCameraShot {
     float pitch;
     float yaw;
     float dist;
-    float roll;
+    float fov;
     float offsetX;
     float offsetY;
     float offsetZ;
@@ -69,7 +69,7 @@ typedef struct BattleCameraData {
     char pad20[0x8];
     float angles[3];
     float roll;
-    float tilt;
+    float fov;
     BattleCameraMove moves[6][3];
     BattleCameraKey keys[3];
     BattleCameraView evenView;

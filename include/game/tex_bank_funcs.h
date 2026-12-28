@@ -8,19 +8,19 @@ typedef struct Texture Texture;
 #ifdef __cplusplus
 extern "C" {
 #endif
-Texture *TexBank_CreateResource(Texture *a0);
-void TexBank_DeleteResource(Texture *o);
-void TexBank_Destroy(TexBankEntry *arg0);
+Texture *TexBank_CreateResource(Texture *src);
+void TexBank_DeleteResource(Texture *texture);
+void TexBank_Destroy(TexBankEntry *entry);
 void TexBank_DestroyStub(void);
 TexBankEntry *TexBank_FindFree(int *out);
-void TexBank_Free(int x);
+void TexBank_Free(int id);
 TexBankEntry *TexBank_Get(int id);
-TexRef *TexBank_GetImage(int h);
-int TexBank_GetResourceSize(Texture *p);
-unsigned int TexBank_Load(char *param_1, int param_2, unsigned int param_3);
-void *TexBank_New(int p0, int p1);
-void TexBank_SetSlot(int i, int v);
-void TexBank_SetUseEdram(unsigned char v);
+TexRef *TexBank_GetImage(int handle);
+int TexBank_GetResourceSize(Texture *texture);
+unsigned int TexBank_Load(char *name, int id, unsigned int flags);
+void *TexBank_New(int id, int count);
+void TexBank_SetSlot(int id, int slot);
+void TexBank_SetUseEdram(unsigned char useEdram);
 #ifdef __cplusplus
 }
 #endif

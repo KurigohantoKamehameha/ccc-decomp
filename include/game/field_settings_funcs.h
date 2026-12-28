@@ -5,7 +5,7 @@
 extern "C" {
 #endif
 void *FieldSettings_Ctor(void *self);
-void FieldSettings_Dtor(void *p, int flag);
+void FieldSettings_Dtor(void *settings, int flags);
 void FieldSettings_InitStatic(void);
 #ifdef __cplusplus
 }

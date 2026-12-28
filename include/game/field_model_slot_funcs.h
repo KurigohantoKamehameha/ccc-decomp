@@ -4,8 +4,8 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-void *FieldModelSlot_Ctor(void *arg0);
-void FieldModelSlot_Dtor(int p0, int p1);
+void *FieldModelSlot_Ctor(void *slot);
+void FieldModelSlot_Dtor(int slot, int flags);
 #ifdef __cplusplus
 }
 #endif

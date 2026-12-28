@@ -4,11 +4,11 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-unsigned short ColorKeys_GetBlend(void *arg0);
-float ColorKeys_GetRandomA(void *arg0);
-float ColorKeys_GetRandomB(char *p);
-float ColorKeys_GetRandomG(void *arg0);
-float ColorKeys_GetRandomR(char *p);
+unsigned short ColorKeys_GetBlend(void *keys);
+float ColorKeys_GetRandomA(void *keys);
+float ColorKeys_GetRandomB(char *keys);
+float ColorKeys_GetRandomG(void *keys);
+float ColorKeys_GetRandomR(char *keys);
 #ifdef __cplusplus
 }
 #endif

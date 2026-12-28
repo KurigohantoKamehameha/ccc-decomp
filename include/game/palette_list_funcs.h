@@ -7,9 +7,9 @@ typedef struct PaletteList PaletteList;
 extern "C" {
 #endif
 void PaletteList_Clear(PaletteList *paletteList);
-int PaletteList_CopyFromTextures(PaletteList *paletteList, void *e, int n, unsigned char pooled);
+int PaletteList_CopyFromTextures(PaletteList *paletteList, void *entries, int count, unsigned char pooled);
 PaletteList *PaletteList_Ctor(PaletteList *paletteList);
-void PaletteList_Dtor(void *p, int flag);
+void PaletteList_Dtor(void *paletteList, int flag);
 #ifdef __cplusplus
 }
 #endif

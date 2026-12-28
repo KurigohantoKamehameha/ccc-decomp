@@ -343,7 +343,7 @@ FORCE_INLINE void LoadMaterialAnim(FieldMap *map, char *filePath, int modelCount
 FORCE_INLINE void LoadColorAnim(FieldMap *map, char *filePath, int modelCount)
 {
     BgFieldModel *model = &map->models[modelCount - 1];
-    ColorAnim_LoadMode4((ColorAnim *)&model->colorAnim, filePath);
+    ColorAnim_LoadAtHeapEnd((ColorAnim *)&model->colorAnim, filePath);
     Model_SetColorAnim(&model->model, (int)(&model->colorAnim));
 }
 
@@ -359,6 +359,7 @@ FORCE_INLINE void LoadFieldModel(FieldMap *map, char *filePath, int idValue, int
         Model_ShowMesh(&model->model, s_floor00Shape, 0);
     Model_SetScale(&model->model, 0.1f);
     model->flags |= BG_MODEL_SHOWN;
+    // Original bug: i counts files, but there are only 3 colors, so this can hit the fade.
     map->modelColors[i] = model->model.color;
 }
 
@@ -408,6 +409,7 @@ void FieldMap_Load(void *mapArg, int id, int arg2, int arg3)
                 memset(filePath, 0, 0xFF);
                 sprintf(filePath, s_fmt_s_s, scriptPath, name);
                 if (!strcmp(ext, s_Im)) {
+                    // Original bug: <= lets a sixth file through, but there are only 5 models.
                     if (modelCount <= maxCount) {
                         LoadFieldModel(map, filePath, idValue, modelCount, i);
                         modelCount++;

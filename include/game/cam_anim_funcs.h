@@ -10,12 +10,12 @@ typedef struct Vec3WA Vec3WA;
 #ifdef __cplusplus
 extern "C" {
 #endif
-void CamAnim_Relocate(CamAnim *r);
+void CamAnim_Relocate(CamAnim *camAnim);
 void CamAnim_SampleAngles(Vec3 *out, CamTrack *camTrack, float t);
-float CamAnim_SampleFocalLength(CamTrack *camTrack, float x);
+float CamAnim_SampleFocalLength(CamTrack *camTrack, float time);
 void CamAnim_SamplePosition(Vec3 *out, CamTrack *camTrack, float t);
 #ifdef __cplusplus
-void CamAnim_Apply(CamAnim *a, Camera *c, float *time, Vec3WA *origin, bool loop, float angle);
+void CamAnim_Apply(CamAnim *anim, Camera *view, float *time, Vec3WA *origin, bool loop, float angle);
 }
 #endif
 

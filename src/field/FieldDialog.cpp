@@ -54,7 +54,7 @@ void FieldDialog_Open(FieldDialog *fieldDialog, int text, int noPause, int mode)
     PopupDialog_SetMode((PopupDialog *)fieldDialog->popup, mode);
     PopupDialog_SetText((PopupDialog *)fieldDialog->popup, (const char *)text, 0);
     fieldDialog->itemIcon = -1;
-    fieldDialog->f16C = -1;
+    fieldDialog->secondIcon = -1;
     g_GameState.flags = (g_GameState.flags | GAME_SCREEN_OPEN);
 }
 
@@ -69,7 +69,7 @@ void FieldDialog_OpenItem(void *dialog, int text, int noPause, int mode)
     PopupDialog_SetText(popup, (const char *)text, 0);
     itemType = Text_GetNumberVar(0);
     ((FieldDialog *)dialog)->itemIcon = Item_GetIconImage(itemType, Text_GetNumberVar(1));
-    ((FieldDialog *)dialog)->f16C = -1;
+    ((FieldDialog *)dialog)->secondIcon = -1;
     g_GameState.flags = (int)(g_GameState.flags | GAME_SCREEN_OPEN);
 }
 

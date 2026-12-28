@@ -7,7 +7,7 @@ typedef struct FieldDirectory {
     char names[64][0x80];
     int nameCount;
     unsigned char hasServantVariant;
-    unsigned char hasVarVariant;
+    unsigned char hasSakuraVariant;
     char pad380A[2];
 } FieldDirectory;
 

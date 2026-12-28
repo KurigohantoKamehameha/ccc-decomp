@@ -49,10 +49,11 @@ void Shadow_DrawTriangle(Vec4 *points, int a, unsigned int color)
     sceGuDrawArray(GU_TRIANGLE_STRIP, (void *)GU_VERTEX_TEXTURED, 3, 0, vertex);
 }
 
-unsigned int *Shadow_WriteAddress(unsigned int *cursor, int a, int b, unsigned int c, unsigned int d)
+unsigned int *Shadow_WriteAddress(
+    unsigned int *cursor, int highCmd, int lowCmd, unsigned int param, unsigned int address)
 {
-    *cursor++ = (a << 24) | (((d >> 24) & 0xF) << 16) | c;
-    *cursor++ = (b << 24) | (d & 0xFFFFFF);
+    *cursor++ = (highCmd << 24) | (((address >> 24) & 0xF) << 16) | param;
+    *cursor++ = (lowCmd << 24) | (address & 0xFFFFFF);
     return cursor;
 }
 
@@ -295,11 +296,6 @@ typedef struct Off {
     int x, z;
 } Off;
 
-typedef struct Act {
-    char p0[0x30];
-    float x, y, z;
-} Act;
-
 extern "C" {
 extern Off g_ShadowCellOffsets[21];
 }
@@ -327,8 +323,8 @@ void Shadow_DrawOnGround(Shadow *shadow, CollisionMesh *collisionMesh, int *seen
         Vfpu_Mat4Identity(&matrix);
         sceGuSetMatrix(GU_MATRIX_WORLD, &matrix);
         sceGuTexImage(0, 0x40, 0x20, 0x40, shadow->texture);
-        int px = (int)((Act *)actor)->x;
-        int pz = (int)((Act *)actor)->z;
+        int px = (int)((ShadowView *)actor)->x;
+        int pz = (int)((ShadowView *)actor)->z;
         gridX = (int)((float)px - collisionMesh->originX);
         gridZ = (int)((float)pz - collisionMesh->originZ);
         for (i = 0; i < 21; i++) {

@@ -167,9 +167,9 @@ FORCE_INLINE void SpawnByName(
             if (map && map->models) {
                 fieldObj = FieldObj_New(g_FieldObjLists[*a], 0, 0, &pos, ps, &rot, 0,
                     FieldModel_AcquireInstance((FieldModel *)map->models[i]));
-                BgField_LoadCurrentFld((int)fieldObj, i);
+                BgField_LoadCurrentFld((FieldObj *)fieldObj, i);
                 strcpy(fieldObj->name, (char *)script->pc + 0x18);
-                FieldObj_IsBarrier(fieldObj);
+                FieldObj_DrawFirstUnlessBarrier(fieldObj);
             }
         }
     }
@@ -1017,7 +1017,7 @@ int *ScriptOp_FieldObj(Script *script)
         break;
     case 48:
         script->pc = Script_ReadOpOperands2(script, script->pc, &a, &b);
-        FieldObj_SetHidden((char *)script->pc, *a, *b);
+        FieldObj_SetAnimPlaying((char *)script->pc, *a, *b);
         SkipString(script);
         break;
     case 49:

@@ -6,6 +6,7 @@
 #include "game/libc_funcs.h"
 #include "game/mem_funcs.h"
 #include "game/pack_file_funcs.h"
+#include "game/obj_file.h"
 
 void *CamBank_Load(int path)
 {
@@ -37,18 +38,14 @@ void CamBank_Relocate(CamBank *camBank)
     }
 }
 
-struct In {
-    void *r;
-};
-
 void CamBank_Delete(CamBank *camBank)
 {
     if (camBank) {
         if (camBank->items)
             Mem_FreeHeap3(camBank->items);
-        if (((In *)camBank->file)) {
-            File_Free((void *)(int)(((In *)camBank->file)->r));
-            Mem_Free(((In *)camBank->file));
+        if (((ObjFilePack *)camBank->file)) {
+            File_Free((void *)(int)(((ObjFilePack *)camBank->file)->data));
+            Mem_Free(((ObjFilePack *)camBank->file));
         }
         Mem_Free(camBank);
     }

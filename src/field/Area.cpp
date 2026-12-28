@@ -3,6 +3,7 @@
 #include "game/save.h"
 #include "game/story_vars.h"
 #include "game/var_funcs.h"
+#include "game/chara_ids.h"
 
 int Area_GetBattleArea(int areaId)
 {
@@ -127,13 +128,13 @@ int Area_GetBattleArea(int areaId)
         result = 0x8C;
         break;
     case 0x45:
-        if (Var_Get(VAR_SERVANT_ID) == 0x11) {
+        if (Var_Get(VAR_SERVANT_ID) == CHARA_SABER) {
             result = 0x9E;
-        } else if (Var_Get(VAR_SERVANT_ID) == 0x12) {
+        } else if (Var_Get(VAR_SERVANT_ID) == CHARA_ARCHER) {
             result = 0x9F;
-        } else if (Var_Get(VAR_SERVANT_ID) == 0x13) {
+        } else if (Var_Get(VAR_SERVANT_ID) == CHARA_CASTER) {
             result = 0xA0;
-        } else if (Var_Get(VAR_SERVANT_ID) == 0x14) {
+        } else if (Var_Get(VAR_SERVANT_ID) == CHARA_GILGAMESH) {
             result = 0xA1;
         }
         break;

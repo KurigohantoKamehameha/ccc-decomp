@@ -53,6 +53,7 @@ void CamAnim_SamplePosition(Vec3 *out, CamTrack *camTrack, float t)
                 }
                 prev = &track->keys[i];
             }
+            // Original bug: next still holds the key of the last axis when this one has no later key.
             if (!prev)
                 prev = next;
             else if (!next)
@@ -94,6 +95,7 @@ void CamAnim_SampleAngles(Vec3 *out, CamTrack *camTrack, float t)
                 }
                 prev = &track->keys[i];
             }
+            // Same mistake as in CamAnim_SamplePosition.
             if (!prev)
                 prev = next;
             else if (!next)

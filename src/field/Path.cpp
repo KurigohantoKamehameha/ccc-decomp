@@ -51,6 +51,7 @@ char *Path_GetFileName(const char *src, char *dst)
             break;
         }
     }
+    // Original bug: i is -1 for an empty path, so the copy starts in front of it.
     if (found)
         i++;
     strcpy(dst, (const char *)((int)src + i));

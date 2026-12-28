@@ -134,9 +134,9 @@ void AreaShape_DeleteById(int id)
     AreaShape_DeleteWithObj((AreaShape *)shape);
 }
 
-void AreaShape_DeleteByFieldObj(int fieldObj)
+void AreaShape_DeleteByFieldObj(FieldObj *fieldObj)
 {
-    int shape = (int)AreaShape_FindByFieldObj((FieldObj *)fieldObj);
+    int shape = (int)AreaShape_FindByFieldObj(fieldObj);
     AreaShape_Delete((AreaShape *)shape);
 }
 
@@ -160,9 +160,9 @@ AreaShape *AreaShape_FindByGroup(int id)
     return 0;
 }
 
-int AreaShape_RemoveGroup(void *groupId, int flag)
+int AreaShape_RemoveGroup(int groupId, int flag)
 {
-    AreaShape *area = AreaShape_FindByGroup((int)groupId);
+    AreaShape *area = AreaShape_FindByGroup(groupId);
     if (area) {
         if (flag)
             ((FieldObj *)area->fieldObj)->flags |= FIELD_OBJ_USED | FIELD_OBJ_OPENED;

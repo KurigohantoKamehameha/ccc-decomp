@@ -109,6 +109,7 @@ void ScreenBreak_UpdateQuads(void)
             g_ScreenBreak.work->blue[i] -= 0x20;
         }
         if (g_ScreenBreak.holdFrames < g_ScreenBreak.frame) {
+            // Original bug: divides by 0 in the last frame. The PSP allows that, a PC does not.
             alpha = g_ScreenBreak.work->alpha[i] -
                     g_ScreenBreak.work->alpha[i] / (g_ScreenBreak.duration - g_ScreenBreak.frame);
             if (alpha < 0)
@@ -204,6 +205,7 @@ void ScreenBreak_Start(int kind)
         Put(&vertex[8], 240, 0, 128, 0, 0);
         Put(&vertex[9], 300, 272, 160, 128, 0);
         Put(&vertex[10], 300, 0, 160, 0, 0);
+        // Original typo: 196 should be 192.
         Put(&vertex[11], 360, 272, 196, 128, 0);
         Put(&vertex[12], 360, 0, 192, 0, 0);
         Put(&vertex[13], 420, 272, 224, 128, 0);
@@ -561,6 +563,7 @@ void ScreenBreak_UpdateShards(void)
                 g_ScreenBreak.work->blue[i] = 0xFF;
         }
         if (g_ScreenBreak.work->delay[i] < g_ScreenBreak.frame / 2 && g_ScreenBreak.holdFrames < g_ScreenBreak.frame) {
+            // Original bug: divides by 0 in the last frame, like ScreenBreak_UpdateQuads.
             alpha = g_ScreenBreak.work->alpha[i] -
                     g_ScreenBreak.work->alpha[i] / (g_ScreenBreak.duration - g_ScreenBreak.frame);
             if (alpha < 0)

@@ -161,6 +161,7 @@ void BgField_LoadTextures(int a, int areaId)
                 id = BustTex_FindIdByPath(name);
                 if (id >= 0)
                     TexBank_Load(name, id, 0);
+                // Original bug: tests the extension instead of the name, so all other textures get here.
             } else if (strstr(ext, "interface/dungeon") == 0) {
                 id = DungeonIcon_FindIdByPath(name);
                 if (id >= 0)
@@ -171,12 +172,12 @@ void BgField_LoadTextures(int a, int areaId)
     FieldDirectory_Dtor(&dir, 2);
 }
 
-void BgField_ReleaseResources(int *areaId)
+void BgField_ReleaseResources(int *bgField)
 {
     FieldDirectory dir;
     int i;
     FieldDirectory_Ctor(&dir);
-    if (FieldDirectory_Find(*areaId, &dir) != 0 && dir.nameCount > 0) {
+    if (FieldDirectory_Find(*bgField, &dir) != 0 && dir.nameCount > 0) {
         for (i = 0; i < dir.nameCount; i++) {
             char *name = dir.names[i];
             char *ext = Path_GetExt(name);
@@ -1250,6 +1251,7 @@ void BgField_Load(BgFieldView *bgField, int id)
                 } else if (!strcmp(ext, "nav")) {
                     bgField->navigation = NavGrid_Load(file);
                 } else if (!strcmp(ext, "Im") && strstr(name, "bg")) {
+                    // Original bug: <= lets a sixth file through, but there are only 5 models.
                     if (modelCount <= maxCount) {
                         LoadFieldModel(bgField, file, modelCount);
                         modelCount++;

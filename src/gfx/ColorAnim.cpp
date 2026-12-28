@@ -42,7 +42,7 @@ void ColorAnim_Load(ColorAnim *colorAnim, char *src)
     ColorAnim_Relocate(colorAnim);
 }
 
-void ColorAnim_LoadMode4(ColorAnim *colorAnim, char *src)
+void ColorAnim_LoadAtHeapEnd(ColorAnim *colorAnim, char *src)
 {
     colorAnim->data = File_Load(src, FILE_AT_HEAP_END, 0, -1, 0, 0);
     ColorAnim_Relocate(colorAnim);

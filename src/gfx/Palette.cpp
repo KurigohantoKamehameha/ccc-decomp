@@ -260,21 +260,6 @@ static __inline unsigned short X3(int r, int g, int b, int a)
     return (k & 0xF) << 12 | (j & 0xF) << 8 | (i & 0xF) << 4 | (h & 0xF);
 }
 
-static __inline unsigned short Conv(unsigned short c, int fmt, int r, int g, int b, int a)
-{
-    switch (fmt) {
-    case PALETTE_FORMAT_5551:
-        c = X1(r, g, b, a);
-        break;
-    case PALETTE_FORMAT_565:
-        c = X2(r, g, b, a);
-        break;
-    case PALETTE_FORMAT_4444:
-        c = X3(r, g, b, a);
-        break;
-    }
-}
-
 static __inline unsigned X4(int r, int g, int b, int a)
 {
     unsigned h = a << 24 | b << 16, l = g << 8 | r;
@@ -286,25 +271,6 @@ static __inline unsigned X4(int r, int g, int b, int a)
         int o = i * 2;                                                                                                 \
         *(unsigned short *)((char *)p + o) = c;                                                                        \
     }
-
-static __inline void Set(void *p, int n, int fmt, int i, int r, int g, int b, int a)
-{
-    if (i >= 0 && i < n) {
-        unsigned short c = *(unsigned short *)p;
-        switch (fmt) {
-        case PALETTE_FORMAT_5551:
-            c = X1(r, g, b, a);
-            break;
-        case PALETTE_FORMAT_565:
-            c = X2(r, g, b, a);
-            break;
-        case PALETTE_FORMAT_4444:
-            c = X3(r, g, b, a);
-            break;
-        }
-        W(p, i, c);
-    }
-}
 
 void Palette_SetColor(int psm, int fmt, void *colors, int index, int r, int g, int b, int a)
 {
@@ -370,6 +336,7 @@ void Palette_ColorToGray(int kind, int format, void *colors, int index)
     case PALETTE_16_COLORS_16BIT:
         if (index >= 0 && index < count) {
             unsigned short *p = (unsigned short *)colors;
+            // Original bug: reads the first color of the palette instead of the one at index.
             unsigned short v = *p;
             switch (format) {
             case PALETTE_FORMAT_5551:
@@ -396,6 +363,7 @@ void Palette_ColorToGray(int kind, int format, void *colors, int index)
     case PALETTE_256_COLORS_16BIT:
         if (index >= 0 && index < count) {
             unsigned short *p = (unsigned short *)colors;
+            // Same mistake as above.
             unsigned short v = *p;
             switch (format) {
             case PALETTE_FORMAT_5551:
@@ -433,6 +401,7 @@ void Palette_ColorToSepia(int kind, int format, void *colors, int index)
     case PALETTE_16_COLORS_16BIT:
         if (index >= 0 && index < count) {
             unsigned short *p = (unsigned short *)colors;
+            // Same mistake as above.
             unsigned short v = *p;
             switch (format) {
             case PALETTE_FORMAT_5551:
@@ -459,6 +428,7 @@ void Palette_ColorToSepia(int kind, int format, void *colors, int index)
     case PALETTE_256_COLORS_16BIT:
         if (index >= 0 && index < count) {
             unsigned short *p = (unsigned short *)colors;
+            // Same mistake as above.
             unsigned short v = *p;
             switch (format) {
             case PALETTE_FORMAT_5551:

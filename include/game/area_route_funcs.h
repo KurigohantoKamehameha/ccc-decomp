@@ -9,7 +9,7 @@ extern "C" {
 void AreaRoute_Close(void);
 void *AreaRoute_Ctor(AreaRoute *route);
 void AreaRoute_Draw(AreaRoute *areaRoute);
-void AreaRoute_Dtor(void *t, int f);
+void AreaRoute_Dtor(void *route, int flags);
 int AreaRoute_Exists(void);
 int AreaRoute_IsFinished(void);
 void AreaRoute_LoadAssets(AreaRoute *areaRoute);

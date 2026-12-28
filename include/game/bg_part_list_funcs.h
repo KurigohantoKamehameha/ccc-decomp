@@ -6,7 +6,7 @@ typedef struct BgPartList BgPartList;
 #ifdef __cplusplus
 extern "C" {
 #endif
-void BgPartList_Reserve(BgPartList *v, unsigned int n);
+void BgPartList_Reserve(BgPartList *list, unsigned int n);
 #ifdef __cplusplus
 }
 #endif

@@ -5,7 +5,7 @@
 extern "C" {
 #endif
 int BgModelList_GetCopyTag(void);
-void BgModelList_Reserve(void *v, unsigned int n);
+void BgModelList_Reserve(void *list, unsigned int count);
 #ifdef __cplusplus
 }
 #endif

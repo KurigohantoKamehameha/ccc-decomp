@@ -4,8 +4,8 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-unsigned short Color565_ToGray(unsigned short c);
-unsigned short Color565_ToSepia(unsigned short c);
+unsigned short Color565_ToGray(unsigned short color);
+unsigned short Color565_ToSepia(unsigned short color);
 #ifdef __cplusplus
 }
 #endif

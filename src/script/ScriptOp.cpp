@@ -815,13 +815,13 @@ int *ScriptOp_AreaShape(Script *script)
     case 11: {
         int v;
         script->pc = Script_ReadOpOperands2(script, script->pc, &a, &b);
-        v = AreaShape_RemoveGroup((void *)*a, *b);
+        v = AreaShape_RemoveGroup(*a, *b);
         script->res = v;
         script->res2 = v;
         break;
     }
     case 12:
-        AreaShape_DeleteByFieldObj(((int)g_ScriptContext.object));
+        AreaShape_DeleteByFieldObj((FieldObj *)g_ScriptContext.object);
         script->pc++;
         break;
     case 13:

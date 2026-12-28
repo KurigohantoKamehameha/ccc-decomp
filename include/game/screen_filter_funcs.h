@@ -9,8 +9,8 @@ extern "C" {
 void ScreenFilter_Clear(void);
 void ScreenFilter_Draw(ScreenFilter *screenFilter);
 void *ScreenFilter_Get(void);
-void ScreenFilter_Set(int p0);
-void ScreenFilter_SetEnabled(int x);
+void ScreenFilter_Set(int src);
+void ScreenFilter_SetEnabled(int enabled);
 #ifdef __cplusplus
 }
 #endif

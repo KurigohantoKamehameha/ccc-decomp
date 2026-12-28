@@ -4,8 +4,8 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-void *FieldModelInstance_Ctor(void *p, int b, int c, int d);
-void FieldModelInstance_Dtor(int p0, int p1);
+void *FieldModelInstance_Ctor(void *instance, int b, int c, int d);
+void FieldModelInstance_Dtor(int instance, int flags);
 #ifdef __cplusplus
 }
 #endif

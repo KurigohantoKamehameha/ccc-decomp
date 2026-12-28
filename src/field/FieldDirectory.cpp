@@ -119,9 +119,10 @@ bool FieldDirectory_Find(int id, FieldDirectory *out)
             out->fileCount = n;
             out->hasServantVariant =
                 (record[i].text[0] & 1) || (record[i].text[1] & 0x100) || (record[i].text[1] & 0x200);
-            out->hasVarVariant = (record[i].text[0] & 2) != 0;
+            out->hasSakuraVariant = (record[i].text[0] & 2) != 0;
             break;
         }
     }
+    // Also when no record has the id; out then stays as the caller made it.
     return 1;
 }

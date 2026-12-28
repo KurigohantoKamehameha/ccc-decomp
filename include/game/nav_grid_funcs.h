@@ -7,12 +7,12 @@ typedef struct Vec3 Vec3;
 #ifdef __cplusplus
 extern "C" {
 #endif
-void NavGrid_DirToVec(Vec3 *v, short d);
-int NavGrid_FindNearbyCell(NavGrid *navGrid, Vec3 *pos, int r, Vec3 *out);
-void NavGrid_Free(int a);
+void NavGrid_DirToVec(Vec3 *out, short dir);
+int NavGrid_FindNearbyCell(NavGrid *navGrid, Vec3 *pos, int radius, Vec3 *out);
+void NavGrid_Free(int navGrid);
 void NavGrid_GetCellCenter(NavGrid *navGrid, Vec3 *in, Vec3 *out);
-int NavGrid_GetDirection(NavGrid *navGrid, const void *a, const void *b);
-short NavGrid_GetDistance(NavGrid *navGrid, const void *a, const void *b);
+int NavGrid_GetDirection(NavGrid *navGrid, const void *from, const void *to);
+short NavGrid_GetDistance(NavGrid *navGrid, const void *from, const void *to);
 void *NavGrid_Load(char *name);
 #ifdef __cplusplus
 }

@@ -7,20 +7,20 @@ typedef struct Palette Palette;
 extern "C" {
 #endif
 void Palette_ClearKeyColor(Palette *t, unsigned char r, unsigned char g, unsigned char b);
-void Palette_ColorToGray(int a0, int a1, void *a2, int a3);
-void Palette_ColorToSepia(int a0, int a1, void *a2, int a3);
-int Palette_Copy16x16(Palette *h, void *dst);
-unsigned char Palette_Copy16x32(Palette *p0, int p1);
-int Palette_Copy256x16(Palette *h, void *dst);
-int Palette_Copy256x32(Palette *h, void *dst);
-int Palette_CopyIf16x32(void *x, Palette *h);
-int Palette_GetColorCount(int t);
-int Palette_GetFormat(Palette *h);
-int Palette_GetKind(Palette *h);
+void Palette_ColorToGray(int kind, int format, void *colors, int index);
+void Palette_ColorToSepia(int kind, int format, void *colors, int index);
+int Palette_Copy16x16(Palette *palette, void *dst);
+unsigned char Palette_Copy16x32(Palette *palette, int dst);
+int Palette_Copy256x16(Palette *palette, void *dst);
+int Palette_Copy256x32(Palette *palette, void *dst);
+int Palette_CopyIf16x32(void *dst, Palette *palette);
+int Palette_GetColorCount(int kind);
+int Palette_GetFormat(Palette *palette);
+int Palette_GetKind(Palette *palette);
 void Palette_Rotate(Palette *p, unsigned char row, unsigned char start, unsigned char count, unsigned char back);
-void Palette_SetColor(int psm, int fmt, void *p, int i, int r, int g, int b, int a);
-void Palette_ToGray(void *a, void *b, int c);
-void Palette_ToSepia(int arg0, int arg1, int arg2);
+void Palette_SetColor(int psm, int fmt, void *colors, int index, int r, int g, int b, int a);
+void Palette_ToGray(void *kind, void *format, int colors);
+void Palette_ToSepia(int kind, int format, int colors);
 #ifdef __cplusplus
 }
 #endif

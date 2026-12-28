@@ -6,8 +6,8 @@ typedef struct Rgba Rgba;
 #ifdef __cplusplus
 extern "C" {
 #endif
-Rgba Color8888_ToGray(Rgba c);
-Rgba Color8888_ToSepia(Rgba c);
+Rgba Color8888_ToGray(Rgba color);
+Rgba Color8888_ToSepia(Rgba color);
 #ifdef __cplusplus
 }
 #endif

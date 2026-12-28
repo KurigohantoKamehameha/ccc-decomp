@@ -19,6 +19,7 @@
 #include "game/actor_flags.h"
 #include "game/field_status.h"
 #include "game/sound.h"
+#include "game/field_obj.h"
 
 int BgField_IsCurrentServantName(void)
 {
@@ -53,13 +54,13 @@ int BgField_GetId(void)
     return -1;
 }
 
-void BgField_LoadCurrentFld(int actor, int p1)
+void BgField_LoadCurrentFld(FieldObj *fieldObj, int modelId)
 {
     int r0 = BgField_Get();
     if (r0 == 0) {
         return;
     }
-    Field_LoadFld((BgField *)r0, (Actor *)actor, p1);
+    Field_LoadFld((BgField *)r0, fieldObj, modelId);
 }
 
 void BgField_UpdateCurrentVisibility(void *pos)
@@ -240,13 +241,13 @@ void BgField_SetCurrentModelScroll(int index, float speed)
     BgField_SetModelScroll(speed, bgField, index);
 }
 
-void BgField_StartCurrentPaletteAnim(int index, int p1, int p2, int p3, int p4, int p5, float x0)
+void BgField_StartCurrentPaletteAnim(int index, int texId, int row, int start, int backwards, int count, float speed)
 {
     int bgField = BgField_Get();
     if (bgField == 0) {
         return;
     }
-    BgField_StartPaletteAnim((BgField *)bgField, index, p1, p2, p3, p4, p5, x0);
+    BgField_StartPaletteAnim((BgField *)bgField, index, texId, row, start, backwards, count, speed);
 }
 
 void BgField_SetCurrentModelFrame(int index, int frame)
@@ -284,6 +285,7 @@ void BgField_CheckTrapsAt(BgField *bgField, Actor *actor, float cellSize)
     if (!(bgField->flags & BG_FIELD_TRAPS_ENABLED) || !(((int)g_GameState.flags) & GAME_DUNGEON) ||
         !(bgField->flags & BG_FIELD_HAS_MAP) || !bgField->map)
         return;
+    // Original bug: tests the address of a field of the scene, which is never 0.
     if (!(Field_Get() + 0x160))
         return;
     DungeonMapGrid *grid = ((DungeonMapGrid *)bgField->map->grid);
@@ -441,30 +443,30 @@ void BgField_SetCurrentShapeVisible(int index, int name, unsigned char visible)
         BgField_SetShapeVisible(bgField, index, name, visible);
 }
 
-void BgField_PlayAllCurrentModels(bool back)
+void BgField_PlayAllCurrentModels(bool paused)
 {
     int bgField = BgField_Get();
     if (bgField)
-        BgField_PlayAllModels((BgField *)bgField, back);
+        BgField_PlayAllModels((BgField *)bgField, paused);
 }
 
-void BgField_PlayCurrentModel(int index, bool on)
+void BgField_PlayCurrentModel(int index, bool paused)
 {
     int bgField = BgField_Get();
     if (bgField)
-        BgField_PlayModel((BgField *)bgField, index, on);
+        BgField_PlayModel((BgField *)bgField, index, paused);
 }
 
-void BgField_SetCurrentModelsVisible(bool visible)
+void BgField_SetCurrentModelsLoop(bool loop)
 {
     int bgField = BgField_Get();
     if (bgField)
-        BgField_SetModelsVisible((BgField *)bgField, visible);
+        BgField_SetModelsLoop((BgField *)bgField, loop);
 }
 
-void BgField_SetCurrentModelFlag145(int index, unsigned char value)
+void BgField_SetCurrentModelLoop(int index, unsigned char loop)
 {
     int bgField = BgField_Get();
     if (bgField)
-        BgField_SetModelFlag145(bgField, index, value);
+        BgField_SetModelLoop(bgField, index, loop);
 }

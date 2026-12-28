@@ -9,7 +9,7 @@ extern "C" {
 void FieldTrigger_ClearCurrent(void);
 int FieldTrigger_GetCurrent(void);
 int FieldTrigger_GetCurrentActor(void);
-int FieldTrigger_GetCurrentAndScript(Vec3WA *p0Arg);
+int FieldTrigger_GetCurrentAndScript(Vec3WA *out);
 int FieldTrigger_GetCurrentId(void);
 int FieldTrigger_GetLastId(void);
 int FieldTrigger_GetLeaveScript(void);
@@ -19,12 +19,12 @@ int FieldTrigger_GetZone(void);
 int FieldTrigger_GetZoneLeaveScript(void);
 void FieldTrigger_Init(void);
 void FieldTrigger_Reset(void);
-void FieldTrigger_SetCurrent(int p0, int p1);
-void FieldTrigger_SetLastId(int x);
-void FieldTrigger_SetLeaveScript(int x);
-void FieldTrigger_SetScriptValue(int x);
-void FieldTrigger_SetZone(int a);
-void FieldTrigger_SetZoneLeaveScript(int x);
+void FieldTrigger_SetCurrent(int current, int id);
+void FieldTrigger_SetLastId(int id);
+void FieldTrigger_SetLeaveScript(int script);
+void FieldTrigger_SetScriptValue(int value);
+void FieldTrigger_SetZone(int zone);
+void FieldTrigger_SetZoneLeaveScript(int script);
 #ifdef __cplusplus
 }
 #endif

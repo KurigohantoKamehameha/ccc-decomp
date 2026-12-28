@@ -12,7 +12,7 @@ void CollisionList_Clear(void)
     CollisionGroup_Clear((CollisionGroup *)g_CollisionList);
 }
 
-int CollisionList_Add(int data, int p1, int matrix)
+int CollisionList_Add(int data, int unused, int matrix)
 {
     int result = (int)CollisionGroup_Add(data, (char *)(&g_CollisionList), 0, (void *)matrix);
     return result;

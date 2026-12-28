@@ -63,7 +63,7 @@ void *Collision_RayCast(Collision *collision, Vec3WA *a, Vec3WA *b, int mask, Ve
 }
 
 void *Collision_SphereCast(
-    Collision *collision, Vec3WA *a, int mask, int zz, Vec4A *out, Vec3WA *outNormal, int count, float radius)
+    Collision *collision, Vec3WA *a, int mask, int unused, Vec4A *out, Vec3WA *outNormal, int count, float radius)
 {
     Vec3WA normal;
     Vec4A hit;

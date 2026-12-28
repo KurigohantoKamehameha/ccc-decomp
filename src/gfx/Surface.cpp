@@ -161,6 +161,7 @@ Surface *Surface_CtorWithImage(Surface *surface, SurfacePos *pos, int id, int co
     surface->pos.y = pos->y;
     surface->scaleX = 1.0f;
     surface->scaleY = 1.0f;
+    // Original bug: layer is never set.
     surface->color = color;
     surface->priority = priority;
     surface->f30 = 0.0f;

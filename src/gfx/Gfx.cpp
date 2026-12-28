@@ -54,6 +54,7 @@ void Gfx_PushScissorRect(int layer, int priority, float dx, float dy, float heig
 
 void Gfx_PushScreenScissor(void *layer, void *priority)
 {
+    // Original bug: height comes before width, so this leaves only 272 of the 480 columns.
     Gfx_PushScissorRect((int)layer, (int)priority, 0.0f, 0.0f, 480.0f, 272.0f);
 }
 
@@ -129,17 +130,18 @@ void Gfx_Init(void)
     Gfx_SetLight(&light);
     light.index = 3;
     Gfx_SetLight(&light);
-    Gfx_EnableLight(0xB, 0);
-    Gfx_EnableLight(0xC, 0);
-    Gfx_EnableLight(0xD, 0);
-    Gfx_EnableLight(0xE, 0);
+    // Original bug: passes states instead of indices 0 to 3, so all four turn off light 0.
+    Gfx_EnableLight(GU_LIGHT0, 0);
+    Gfx_EnableLight(GU_LIGHT1, 0);
+    Gfx_EnableLight(GU_LIGHT2, 0);
+    Gfx_EnableLight(GU_LIGHT3, 0);
     sceGuEnable(GU_LIGHTING);
     sceGuFog(14.5f, 25.0f, 0xFFFFFF);
     sceGuAmbient((int *)0xFF9B9B9B);
     sceGuAmbientColor(0x808080);
     Vfpu_Mat4Identity(g_ViewMatrix);
     Gfx_SetViewMatrix((const float *)g_ViewMatrix);
-    Gfx_SetPerspective(0.7853982f, 480.0f, 272.0f, D_08A29734, g_FarPlane);
+    Gfx_SetPerspective(0.7853982f, 480.0f, 272.0f, g_NearPlane, g_FarPlane);
     sceGuClearColor(0);
     sceGuClearDepth(0);
     sceGuClearStencil(0);
@@ -162,13 +164,13 @@ void Gfx_SetLight(GfxLight *gfxLight)
 
 void Gfx_EnableLight(unsigned char index, unsigned char enable)
 {
-    int state = 0xB;
+    int state = GU_LIGHT0;
     if (index == 1)
-        state = 0xC;
+        state = GU_LIGHT1;
     else if (index == 2)
-        state = 0xD;
+        state = GU_LIGHT2;
     else if (index == 3)
-        state = 0xE;
+        state = GU_LIGHT3;
     if (enable)
         sceGuEnable(state);
     else
@@ -248,7 +250,7 @@ void Gfx_SetPerspective(float fov, float width, float height, float zNear, float
     g_ScreenWidth = width;
     g_PerspectiveHeight = height;
     g_ScreenAspect = width / height;
-    D_08A29734 = zNear;
+    g_NearPlane = zNear;
     g_FarPlane = zFar;
     c = cosf(fov * 0.5f);
     s = sinf(fov * 0.5f);
@@ -407,6 +409,7 @@ int Gfx_DrawRing(float centerX, float centerY, float scaleX, float scaleY, float
     cmd->blend = blend;
     cmd->color2 = color;
     cmd->color = color;
+    // Original bug: 0 means failure everywhere else.
     return 0;
 }
 
@@ -429,11 +432,11 @@ int Gfx_DrawRingGradient(float centerX, float centerY, float scaleX, float scale
     cmd->blend = blend;
     cmd->color = color;
     cmd->color2 = color2;
+    // Same mistake as in Gfx_DrawRing.
     return 0;
 }
 
-int Gfx_DrawTriangle(
-    TexColorVertex *src, int blend, TexColorVertex *flip, int texture, int layer, int priority, float dx, float dy)
+int Gfx_DrawTriangle(TexColorVertex *src, int blend, int flip, int texture, int layer, int priority, float dx, float dy)
 {
     GfxPolyCmd *cmd = (GfxPolyCmd *)GfxCmd_New(0x20);
     if (cmd) {
@@ -449,9 +452,10 @@ int Gfx_DrawTriangle(
         cmd->dx = dx;
         cmd->dy = dy;
         cmd->blend = blend;
-        cmd->flip = (int)flip;
+        cmd->flip = flip;
         cmd->texture = texture;
-        Gfx_FlipQuad(cmd->vertices, (int)flip);
+        // Original bug: swaps with a fourth vertex, which lies behind the 0x48 bytes of the triangle.
+        Gfx_FlipQuad(cmd->vertices, flip);
         return 1;
     }
     return 0;
@@ -548,6 +552,8 @@ void Gfx_FlipQuad(TexColorVertex *texColorVertex, int mode)
 }
 
 #define LUM(r, g, b) ((r) * 0.299f + (g) * 0.587f + (b) * 0.114f)
+// Original bug: parts of the 16-bit formats keep 3 to 6 bits here but are packed as if they had 8,
+// so the sepia and gray colors come out almost black.
 #define MIX(from, to) ((from) + ((to) - (from)) * g_RecolorColor.r / 255)
 #define MIXF(from, to) ((from) + ((to) - (from)) * g_RecolorColor.r / 255.0f)
 #define P5551(r, g, b, a) ((a) << 15 | ((b) >> 3) << 10 | ((g) >> 3) << 5 | (r) >> 3)
@@ -620,6 +626,7 @@ void Gfx_RecolorClut(void *tex, int mode, void *dst, void *src)
         switch (g_RecolorMode) {
         case GFX_RECOLOR_FILL:
             for (int i = 0; i < ((Texture *)tex)->palette->count; i++) {
+                // Original bug: red and blue are swapped here, but not in the 8888 and 4444 formats.
                 d[i] = (s[i] == 0x83E0 || s[i] == 0x3E0)
                            ? 0
                            : P5551(g_RecolorColor.b, g_RecolorColor.g, g_RecolorColor.r, s[i] >> 15 & 1);
@@ -666,6 +673,7 @@ void Gfx_RecolorClut(void *tex, int mode, void *dst, void *src)
         switch (g_RecolorMode) {
         case GFX_RECOLOR_FILL:
             for (int i = 0; i < ((Texture *)tex)->palette->count; i++) {
+                // Original bug: red and blue are swapped here as well.
                 d[i] = (s[i] == 0x7E0) ? 0 : P565(g_RecolorColor.b, g_RecolorColor.g, g_RecolorColor.r);
             }
             break;
@@ -817,10 +825,8 @@ void Gfx_BindTexture(TexRef *texRef, int mode, int arg2)
     }
 }
 
-void Gfx_DrawDisc(
-    void *matrix, Vec3 *center, Vec3WA *segmentsArg, unsigned int centerCol, unsigned int edgeCol, float radius)
+void Gfx_DrawDisc(void *matrix, Vec3 *center, int segments, unsigned int centerCol, unsigned int edgeCol, float radius)
 {
-    int segments = (int)segmentsArg;
     float theta = 0.0f;
     struct TexColorVertex *vertex =
         (struct TexColorVertex *)sceGuGetMemory((segments + 2) * sizeof(struct TexColorVertex));

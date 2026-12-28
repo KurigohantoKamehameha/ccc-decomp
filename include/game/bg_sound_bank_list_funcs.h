@@ -5,7 +5,7 @@
 extern "C" {
 #endif
 int BgSoundBankList_GetCopyTag(void);
-void BgSoundBankList_Reserve(void *v, unsigned int n);
+void BgSoundBankList_Reserve(void *list, unsigned int count);
 #ifdef __cplusplus
 }
 #endif

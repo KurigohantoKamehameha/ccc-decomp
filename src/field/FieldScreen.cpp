@@ -220,6 +220,7 @@ void FieldScreen_SaveOrRestore(unsigned char restore)
         g_SavedScreenFilter.blend = screenFilter->blend;
         memcpy(g_SavedScreenFilter.colors, screenFilter->colors, sizeof(screenFilter->colors));
     } else {
+        // Original bug: the saved colors of the filter are never put back.
         screenFilter->enabled = g_SavedScreenFilter.enabled;
         screenFilter->blend = g_SavedScreenFilter.blend;
         fieldWave->on = g_SavedFieldState.wave.on;

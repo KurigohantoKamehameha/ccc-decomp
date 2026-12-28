@@ -8,12 +8,12 @@ typedef struct ScreenBuffers ScreenBuffers;
 extern "C" {
 #endif
 void ScreenFx_Begin(ScreenBuffers *screenBuffers);
-void ScreenFx_BlurInto(void *dst, int stride, int src, int sw, int ox, int oy);
+void ScreenFx_BlurInto(void *dst, int stride, int src, int srcWidth, int offsetX, int offsetY);
 ScreenBuffers *ScreenFx_Ctor(ScreenBuffers *screenBuffers);
-void ScreenFx_DrawBloom(ScreenBuffers *screenBuffers, unsigned int param_2, unsigned int param_3, int param_4);
-void ScreenFx_DrawRect(int buf, int bw, int off, int size, Rect *dst, Rect *src);
+void ScreenFx_DrawBloom(ScreenBuffers *screenBuffers, unsigned int threshold, unsigned int passes, int intensity);
+void ScreenFx_DrawRect(int buffer, int bufferWidth, int srcOffset, int size, Rect *dst, Rect *src);
 void ScreenFx_DrawShifted(ScreenBuffers *screenBuffers, int dx, int dy);
-void ScreenFx_DrawToBuffer(void *buf, int bw, int off, int size, int x, int y);
+void ScreenFx_DrawToBuffer(void *buffer, int bufferWidth, int srcOffset, int size, int x, int y);
 void ScreenFx_DrawWave(void);
 void ScreenFx_DrawZoom(ScreenBuffers *screenBuffers, int alpha, float scale);
 void ScreenFx_End(ScreenBuffers *screenBuffers);
@@ -23,8 +23,8 @@ int ScreenFx_GetScriptVar15Ptr(void);
 int ScreenFx_IsFadeDone(void);
 int ScreenFx_IsFieldFadeDone(void);
 void ScreenFx_Reset(void);
-void ScreenFx_SaveOrRestore(int p0);
-void ScreenFx_SetFilterOn(int p0);
+void ScreenFx_SaveOrRestore(int mode);
+void ScreenFx_SetFilterOn(int enabled);
 void ScreenFx_Smooth(int addr, int size, int count);
 void ScreenFx_StartFade(int a, int b, int c, int d);
 void ScreenFx_StartFieldFade(int a, int b, int c);

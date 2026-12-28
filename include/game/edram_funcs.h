@@ -4,7 +4,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-void Edram_Delete(void *p);
+void Edram_Delete(void *ptr);
 int Edram_GetFreeSize(void);
 void Edram_Init(void);
 void Edram_InitHeap(void);

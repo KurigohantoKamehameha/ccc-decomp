@@ -168,14 +168,14 @@ int GfxCmd_PushCallback(int value, int layer, int priority)
     return 1;
 }
 
-struct CB {
+struct CallbackCmd {
     int a, b;
     void (*fn)(void);
 };
 
 int GfxCmd_RunCallback(void *callbackArg)
 {
-    CB *callback = (CB *)callbackArg;
+    CallbackCmd *callback = (CallbackCmd *)callbackArg;
     callback->fn();
     return 1;
 }
@@ -315,7 +315,7 @@ int GfxCmd_RunCircle(GfxCircleCmd *gfxCircleCmd)
     return 1;
 }
 
-struct O {
+struct RectOutlineCmd {
     char p[8];
     int x0, y0, x1, y1, blend;
     unsigned int lineColor;
@@ -323,7 +323,7 @@ struct O {
 
 int GfxCmd_RunRectOutline(void *cmdArg)
 {
-    O *cmd = (O *)cmdArg;
+    RectOutlineCmd *cmd = (RectOutlineCmd *)cmdArg;
     struct ColorVertex *vertex = (ColorVertex *)sceGuGetMemory(0x50);
     unsigned int color;
     sceGuDisable(GU_TEXTURE);
@@ -407,15 +407,15 @@ int GfxCmd_RunType12Stub(void)
     return 1;
 }
 
-typedef struct Vtx {
+typedef struct SpriteVertex {
     unsigned short u;
     unsigned short v;
     float x;
     float y;
     float z;
-} Vtx;
+} SpriteVertex;
 
-FORCE_INLINE void FlipSprite(Vtx *vertex, int flip)
+FORCE_INLINE void FlipSprite(SpriteVertex *vertex, int flip)
 {
     switch (flip) {
     case GFX_FLIP_HORIZONTAL: {
@@ -472,7 +472,7 @@ FORCE_INLINE void FlipSprite(Vtx *vertex, int flip)
     }
 }
 
-FORCE_INLINE void MoveSprite(Vtx *vertex, GfxSpriteCmd *gfxSpriteCmd)
+FORCE_INLINE void MoveSprite(SpriteVertex *vertex, GfxSpriteCmd *gfxSpriteCmd)
 {
     vertex[0].x += gfxSpriteCmd->centerX;
     vertex[0].y += gfxSpriteCmd->centerY;
@@ -484,7 +484,7 @@ FORCE_INLINE void MoveSprite(Vtx *vertex, GfxSpriteCmd *gfxSpriteCmd)
     vertex[3].y += gfxSpriteCmd->centerY;
 }
 
-FORCE_INLINE void SetCorners(Vtx *vertex, float width, float height)
+FORCE_INLINE void SetCorners(SpriteVertex *vertex, float width, float height)
 {
     vertex[0].x = -width;
     vertex[0].y = -height;
@@ -500,7 +500,7 @@ FORCE_INLINE void SetCorners(Vtx *vertex, float width, float height)
     vertex[3].z = 0.0f;
 }
 
-FORCE_INLINE void RotateSprite(Vtx *vertex, GfxSpriteCmd *gfxSpriteCmd)
+FORCE_INLINE void RotateSprite(SpriteVertex *vertex, GfxSpriteCmd *gfxSpriteCmd)
 {
     Gfx_RotatePoint(&vertex[0].x, &vertex[0].y, gfxSpriteCmd->rotation);
     Gfx_RotatePoint(&vertex[1].x, &vertex[1].y, gfxSpriteCmd->rotation);
@@ -510,7 +510,7 @@ FORCE_INLINE void RotateSprite(Vtx *vertex, GfxSpriteCmd *gfxSpriteCmd)
 
 int GfxCmd_RunSprite(GfxSpriteCmd *gfxSpriteCmd)
 {
-    Vtx *vertex = (Vtx *)sceGuGetMemory(0x40);
+    SpriteVertex *vertex = (SpriteVertex *)sceGuGetMemory(0x40);
     TexRef *tex = (TexRef *)Gfx_UseTexture(gfxSpriteCmd->texture);
     float width, height;
     if (!tex) {
@@ -584,7 +584,7 @@ int GfxCmd_RunRing(GfxRingCmd *gfxRingCmd)
     return 1;
 }
 
-struct RunTiledImageVtx {
+struct TileVertex {
     short u, v;
     float x, y, z;
 };
@@ -598,16 +598,16 @@ typedef struct TileMap {
 
 typedef struct GfxTiledImageCmd {
     char pad0[8];
-    float ox, oy;
-    int flags;
-    int id, pal;
+    float offsetX, offsetY;
+    int flip;
+    int texture, blend;
     char pad1C[8];
     unsigned int color;
-    Vec3 a;
+    Vec3 topLeft;
     char pad34[0xC];
-    Vec3 b;
+    Vec3 topRight;
     char pad4C[0xC];
-    Vec3 c;
+    Vec3 bottomLeft;
 } GfxTiledImageCmd;
 
 struct R2 {
@@ -638,8 +638,8 @@ FORCE_INLINE int TileBytes(int format, int tileSize)
     }
 }
 
-FORCE_INLINE void PlaceTile(RunTiledImageVtx *verts, int n, int i1, int i2, int i3, float px, float py, float nx,
-    float ux, float uy, float vx, float dy)
+FORCE_INLINE void PlaceTile(TileVertex *verts, int n, int i1, int i2, int i3, float px, float py, float nx, float ux,
+    float uy, float vx, float dy)
 {
     verts[n].x = px;
     verts[n].y = py;
@@ -651,7 +651,7 @@ FORCE_INLINE void PlaceTile(RunTiledImageVtx *verts, int n, int i1, int i2, int 
     verts[i3].y = verts[i2].y + uy;
 }
 
-FORCE_INLINE void FlattenTile(RunTiledImageVtx *verts, int n, int i1, int i2, int i3)
+FORCE_INLINE void FlattenTile(TileVertex *verts, int n, int i1, int i2, int i3)
 {
     verts[n].z = 0.0f;
     verts[i1].z = 0.0f;
@@ -659,7 +659,7 @@ FORCE_INLINE void FlattenTile(RunTiledImageVtx *verts, int n, int i1, int i2, in
     verts[i3].z = 0.0f;
 }
 
-int GfxCmd_RunTiledImage(GfxTiledImageCmd *layer)
+int GfxCmd_RunTiledImage(GfxTiledImageCmd *cmd)
 {
     Vec2 d;
     Vec2WA v;
@@ -678,33 +678,33 @@ int GfxCmd_RunTiledImage(GfxTiledImageCmd *layer)
     float y;
     int j;
     int n;
-    TexRef *texRef = (TexRef *)Gfx_UseTexture(layer->id);
+    TexRef *texRef = (TexRef *)Gfx_UseTexture(cmd->texture);
     if (!texRef)
         return 0;
     TileMap *map = (TileMap *)texRef->texture->image->palette;
     char *data = (char *)texRef->texture->image->data;
-    RunTiledImageVtx *verts = (RunTiledImageVtx *)sceGuGetMemory(map->count * 64);
+    TileVertex *verts = (TileVertex *)sceGuGetMemory(map->count * 64);
     int bytes;
     int tileSize = map->size;
     bytes = TileBytes(texRef->texture->image->format, tileSize);
-    Gfx_BindTexture(texRef, layer->pal, layer->id);
-    d.x = layer->b.x - layer->a.x;
-    d.y = layer->b.y - layer->a.y;
+    Gfx_BindTexture(texRef, cmd->blend, cmd->texture);
+    d.x = cmd->topRight.x - cmd->topLeft.x;
+    d.y = cmd->topRight.y - cmd->topLeft.y;
     sx = Vfpu_Sqrtf(d.x * d.x + d.y * d.y) / (float)texRef->width;
-    d.x = layer->c.x - layer->a.x;
-    d.y = layer->c.y - layer->a.y;
+    d.x = cmd->bottomLeft.x - cmd->topLeft.x;
+    d.y = cmd->bottomLeft.y - cmd->topLeft.y;
     sy = Vfpu_Sqrtf(d.x * d.x + d.y * d.y) / (float)texRef->height;
     fx = 1.0f - (float)(map->size * map->w - texRef->width) / (float)map->size;
     fy = 1.0f - (float)(map->size * map->h - texRef->height) / (float)map->size;
     mw = map->w;
     mh = map->h;
-    v.x = layer->b.x - layer->a.x;
-    v.y = layer->b.y - layer->a.y;
+    v.x = cmd->topRight.x - cmd->topLeft.x;
+    v.y = cmd->topRight.y - cmd->topLeft.y;
     NRM(t)
     ax = v.x * sx * map->size * mw;
     ay = v.y * sx * map->size * mw;
-    v.x = layer->c.x - layer->a.x;
-    v.y = layer->c.y - layer->a.y;
+    v.x = cmd->bottomLeft.x - cmd->topLeft.x;
+    v.y = cmd->bottomLeft.y - cmd->topLeft.y;
     NRM(t2)
     uy = ay / map->w;
     vx = v.x * sy * map->size * mh / map->h;
@@ -713,15 +713,15 @@ int GfxCmd_RunTiledImage(GfxTiledImageCmd *layer)
     n = 0;
     sceGuTexFlush();
     sceGuTexMode(texRef->texture->image->format, 0, 0, texRef->texture->image->swizzled);
-    sceGuColor(layer->color);
-    int flags = layer->flags;
+    sceGuColor(cmd->color);
+    int flags = cmd->flip;
     if ((flags & GFX_FLIP_BOTH) == GFX_FLIP_BOTH) {
-        y = layer->a.y - (uy - fx * uy) - (dy - dy * fy) + layer->oy;
+        y = cmd->topLeft.y - (uy - fx * uy) - (dy - dy * fy) + cmd->offsetY;
         int lastOff = -1;
         for (j = 0; j < map->h; j++) {
             int base = map->w * (map->h - j - 1);
             float py = y;
-            float px = layer->a.x + vx * j - (ux - fx * ux) - (vx - fy * vx) + layer->ox;
+            float px = cmd->topLeft.x + vx * j - (ux - fx * ux) - (vx - fy * vx) + cmd->offsetX;
             for (int i = 0; i < map->w; i++) {
                 int tile = map->tiles[base + (map->w - i) - 1];
                 float nx = px + ux;
@@ -747,10 +747,10 @@ int GfxCmd_RunTiledImage(GfxTiledImageCmd *layer)
         }
     } else if (flags & GFX_FLIP_HORIZONTAL) {
         int lastOff = -1;
-        y = layer->a.y - (uy - fx * uy) + layer->oy;
+        y = cmd->topLeft.y - (uy - fx * uy) + cmd->offsetY;
         float xo = 0.0f;
         float ex = ux - fx * ux;
-        float xz = layer->a.x + layer->ox;
+        float xz = cmd->topLeft.x + cmd->offsetX;
         int base = 0;
         for (j = 0; j < map->h; j++) {
             float py = y;
@@ -781,12 +781,12 @@ int GfxCmd_RunTiledImage(GfxTiledImageCmd *layer)
             base += map->w;
         }
     } else if (flags & GFX_FLIP_VERTICAL) {
-        y = layer->a.y - (dy - dy * fy) + layer->oy;
+        y = cmd->topLeft.y - (dy - dy * fy) + cmd->offsetY;
         int lastOff = -1;
         for (j = 0; j < map->h; j++) {
             int base = map->w * (map->h - j - 1);
             float py = y;
-            float px = layer->a.x + vx * j - (vx - fy * vx) + layer->ox;
+            float px = cmd->topLeft.x + vx * j - (vx - fy * vx) + cmd->offsetX;
             for (int i = 0; i < map->w; i++) {
                 int tile = map->tiles[base + i];
                 float nx = px + ux;
@@ -811,8 +811,8 @@ int GfxCmd_RunTiledImage(GfxTiledImageCmd *layer)
             y += dy;
         }
     } else {
-        y = layer->a.y + layer->oy;
-        float xz = layer->a.x + layer->ox;
+        y = cmd->topLeft.y + cmd->offsetY;
+        float xz = cmd->topLeft.x + cmd->offsetX;
         int base = 0;
         int lastOff = -1;
         float xo = 0.0f;

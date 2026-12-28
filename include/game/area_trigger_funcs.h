@@ -6,7 +6,7 @@ extern "C" {
 #endif
 void AreaTrigger_ClearCurrent(void);
 void AreaTrigger_Reset(void);
-void AreaTrigger_SetZone(int x);
+void AreaTrigger_SetZone(int zone);
 #ifdef __cplusplus
 }
 #endif

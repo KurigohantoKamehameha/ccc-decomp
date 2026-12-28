@@ -4,7 +4,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-int CollisionList_Add(int p0, int p1, int p2);
+int CollisionList_Add(int data, int unused, int matrix);
 void CollisionList_Clear(void);
 void CollisionList_Init(void);
 #ifdef __cplusplus

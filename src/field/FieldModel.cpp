@@ -1,7 +1,6 @@
 #include "game/field_model.h"
 #include "game/color_anim_funcs.h"
 #include "game/field_model_funcs.h"
-#include "game/field_model_globals.h"
 #include "game/field_model_instance_funcs.h"
 #include "game/heap3_funcs.h"
 #include "game/heap_funcs.h"
@@ -26,7 +25,7 @@ void FieldModel_PlayAnim(int *fieldModel, int modelIndex, int motionIndex)
     unsigned int *model;
 
     model = (unsigned int *)(*fieldModel + modelIndex * 0x240);
-    Model_AddMotion((Model *)model, (Motion *)(fieldModel[0x19] + motionIndex * 8));
+    Model_AddMotion((Model *)model, (Motion *)((int)((FieldModel *)fieldModel)->motions + motionIndex * 8));
     Model_PlayMotion((Model *)model, 0, 0, 1, '\0', 0.0);
 }
 
@@ -99,13 +98,14 @@ void FieldModel_ReleaseInstance(FieldModel *fieldModel, Model *instance)
     }
 }
 
-void FieldModel_SetPaletteAnim(FieldModel *fieldModel, int texId, int r, int g, int b, int a, float speed)
+void FieldModel_SetPaletteAnim(
+    FieldModel *fieldModel, int texId, int row, int start, int backwards, int count, float speed)
 {
     int i;
     int texture = Model_GetTexture(&fieldModel->models->model, texId);
     if (texture == 0)
         return;
-    PaletteAnim_SetParams(&fieldModel->paletteAnim, r, g, b, a, speed);
+    PaletteAnim_SetParams(&fieldModel->paletteAnim, row, start, backwards, count, speed);
     PaletteAnim_SetTexture(&fieldModel->paletteAnim, (Texture *)texture);
     for (i = 0; i < fieldModel->modelCount; i++)
         Model_SetFlags(&fieldModel->models[i].model, MODEL_TEXTURES_CHANGE);
@@ -130,7 +130,7 @@ struct MotionInit {
 };
 
 struct MaterialAnimInit {
-    int w[6];
+    int w[3];
 
     MaterialAnimInit() { MaterialAnim_Ctor((MaterialAnim *)this); }
 };
@@ -148,63 +148,64 @@ struct FieldModelInit {
     ColorAnimInit colorAnim;
     MotionInit motion;
     MaterialAnimInit materialAnim;
+    int motions, pad68[2];
     PaletteAnimInit paletteAnim;
     int category, modelCount, flags, pad49C;
 
     static void *operator new(unsigned n) { return Mem_New(n); }
 };
 
-char *FieldModel_New(char *name, int n, short flags, unsigned int fl, float f)
+char *FieldModel_New(char *name, int instanceCount, short loadFlags, unsigned int modelFlags, float scale)
 {
     FieldModelInit *fieldModel = new FieldModelInit;
-    fieldModel->models = (FieldModelInstance *)__vec_new(0, n, 0x240, (void (*)())FieldModelInstance_Ctor);
-    fieldModel->materialAnim.w[3] = 0;
-    if (flags & FIELD_MODEL_LOAD_ONE_LIST_FIELD)
-        fl |= MODEL_ONE_LIST_FIELD;
-    if (flags & FIELD_MODEL_LOAD_ONE_LIST_CHARA)
-        fl |= MODEL_ONE_LIST_CHARA;
-    Model_Load((unsigned int *)fieldModel->models, (unsigned int)name, fl | MODEL_OWN_TEXTURES, 0);
-    Model_SetScale(&fieldModel->models->model, f);
+    fieldModel->models = (FieldModelInstance *)__vec_new(0, instanceCount, 0x240, (void (*)())FieldModelInstance_Ctor);
+    fieldModel->motions = 0;
+    if (loadFlags & FIELD_MODEL_LOAD_ONE_LIST_FIELD)
+        modelFlags |= MODEL_ONE_LIST_FIELD;
+    if (loadFlags & FIELD_MODEL_LOAD_ONE_LIST_CHARA)
+        modelFlags |= MODEL_ONE_LIST_CHARA;
+    Model_Load((unsigned int *)fieldModel->models, (unsigned int)name, modelFlags | MODEL_OWN_TEXTURES, 0);
+    Model_SetScale(&fieldModel->models->model, scale);
     fieldModel->models->used = 0;
     Model_ShowMesh(&fieldModel->models->model, "brectShape", 0);
-    for (int i = 1; i < n; i++) {
+    for (int i = 1; i < instanceCount; i++) {
         Model_InitFrom(&fieldModel->models[i].model, &fieldModel->models->model, 0, 0);
-        Model_SetScale(&fieldModel->models[i].model, f);
+        Model_SetScale(&fieldModel->models[i].model, scale);
         fieldModel->models[i].used = 0;
         Model_ShowMesh(&fieldModel->models[i].model, "brectShape", 0);
     }
     fieldModel->category = -1;
     fieldModel->flags = 0;
-    fieldModel->modelCount = n;
-    if (flags) {
+    fieldModel->modelCount = instanceCount;
+    if (loadFlags) {
         char base[32];
         char path[32];
         Path_StripExt(name, base);
-        if (flags & FIELD_MODEL_LOAD_UV_ANIM) {
+        if (loadFlags & FIELD_MODEL_LOAD_UV_ANIM) {
             sprintf(path, "%s.Imta", base);
             UvAnimData_LoadFile((UvAnimData *)&fieldModel->uvAnim, path);
-            for (int i = 0; i < n; i++)
+            for (int i = 0; i < instanceCount; i++)
                 Model_SetUvAnim(&fieldModel->models[i].model, (int *)(&fieldModel->uvAnim));
         }
-        if (flags & FIELD_MODEL_LOAD_MATERIAL_ANIM) {
+        if (loadFlags & FIELD_MODEL_LOAD_MATERIAL_ANIM) {
             sprintf(path, "%s.Impt", base);
             MaterialAnim_LoadFile((MaterialAnim *)&fieldModel->materialAnim, path);
-            for (int i = 0; i < n; i++)
+            for (int i = 0; i < instanceCount; i++)
                 Model_SetMaterialAnim(&fieldModel->models[i].model, (MaterialAnim *)&fieldModel->materialAnim);
         }
-        if (flags & FIELD_MODEL_LOAD_MOTION) {
+        if (loadFlags & FIELD_MODEL_LOAD_MOTION) {
             sprintf(path, "%s.Imm", base);
             Motion_LoadFile((Motion *)&fieldModel->motion, path);
             fieldModel->motion.w[1] = 0;
-            for (int i = 0; i < n; i++) {
+            for (int i = 0; i < instanceCount; i++) {
                 Model_AddMotion(&fieldModel->models[i].model, (Motion *)&fieldModel->motion);
                 Model_PlayMotion(&fieldModel->models[i].model, 0, 0, 1, 0, 0.0f);
             }
         }
-        if (flags & FIELD_MODEL_LOAD_COLOR_ANIM) {
+        if (loadFlags & FIELD_MODEL_LOAD_COLOR_ANIM) {
             sprintf(path, "%s.Imma", base);
             ColorAnim_Load((ColorAnim *)&fieldModel->colorAnim, path);
-            for (int i = 0; i < n; i++)
+            for (int i = 0; i < instanceCount; i++)
                 Model_SetColorAnim(&fieldModel->models[i].model, (int)(&fieldModel->colorAnim));
         }
     }

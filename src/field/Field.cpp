@@ -45,6 +45,8 @@
 #include "game/vfpu_funcs.h"
 #include "game/game_camera.h"
 #include "game/game_flags.h"
+#include "game/field_obj.h"
+#include "game/chara_ids.h"
 
 extern "C" {
 extern const char *D_08A2B584[0x1A];
@@ -153,6 +155,7 @@ void Field_ReleaseLevelIfChanged(void)
 
 void Field_ReleaseLevelData(void)
 {
+    // Original bug: neither count goes back to 0, so the next level adds to the old numbers.
     if (g_LevelSoundBanks.count > 0 && g_LevelSoundBanks.items) {
         int i;
         for (i = 0; i < g_LevelSoundBanks.count; i++) {
@@ -258,6 +261,7 @@ void Field_LoadLevelData(void)
         if (!entry)
             continue;
         switch (entry->type) {
+        // Original bug: the sound banks are counted, but the loop below never loads them.
         case 2:
             g_LevelSoundBanks.count++;
             break;
@@ -358,32 +362,13 @@ unsigned char Field_IsServantName(void *bgFieldArg)
     return result;
 }
 
-typedef struct Sub4C {
-    char pad00[0x14];
-    void *collision;
-} Sub4C;
-
-typedef struct Actor {
-    char pad00[0x4C];
-    Sub4C *shapeLink;
-    char pad50[0x120];
-    float x;
-    float y;
-    float z;
-    char pad17C[0x18];
-    float yaw;
-    char pad198[0x44];
-    void *collisionData;
-    void *collision;
-} Actor;
-
 typedef struct Slot {
-    Actor *owner;
+    FieldObj *owner;
     void *data;
     void *collision;
 } Slot;
 
-void Field_LoadFld(BgField *bgField, Actor *actor, int modelId)
+void Field_LoadFld(BgField *bgField, FieldObj *fieldObj, int modelId)
 {
     const char *table[0x1A];
     char buf0[0x100];
@@ -394,7 +379,7 @@ void Field_LoadFld(BgField *bgField, Actor *actor, int modelId)
     const char *name;
     char *match;
     int index;
-    if (!actor) {
+    if (!fieldObj) {
         return;
     }
     memcpy(table, D_08A2B584, sizeof(table));
@@ -414,8 +399,8 @@ found:
     for (int i = 0; i < bgField->modelCount; i++) {
         if (!((Slot *)bgField->partCollisions)[i].data) {
             ((Slot *)bgField->partCollisions)[i].data = CollisionData_Load(buf0, 0);
-            actor->collisionData = ((Slot *)bgField->partCollisions)[i].data;
-            ((Slot *)bgField->partCollisions)[i].owner = actor;
+            fieldObj->collisionData = ((Slot *)bgField->partCollisions)[i].data;
+            ((Slot *)bgField->partCollisions)[i].owner = fieldObj;
             index = i;
             break;
         }
@@ -424,41 +409,41 @@ found:
         return;
     }
     Vfpu_Mat4Identity(&matrix);
-    sceVfpuMatrix4RotY(&matrix, &matrix, actor->yaw);
-    pos.x = actor->x;
-    pos.y = actor->y;
-    pos.z = actor->z;
+    sceVfpuMatrix4RotY(&matrix, &matrix, fieldObj->rotation.y);
+    pos.x = fieldObj->position.x;
+    pos.y = fieldObj->position.y;
+    pos.z = fieldObj->position.z;
     pos.w = 1.0f;
     Vfpu_Mat4Translate(&matrix, &matrix, &pos);
-    if (actor->collisionData) {
-        actor->collision = (void *)FieldAsset_AddCollision((int)actor->collisionData, 0, &matrix);
+    if (fieldObj->collisionData) {
+        fieldObj->collision = (Collision *)FieldAsset_AddCollision((int)fieldObj->collisionData, 0, &matrix);
         ((Slot *)bgField->partCollisions)[index].collision =
-            (void *)FieldAsset_AddCollision((int)actor->collisionData, 0, &matrix);
-        actor->shapeLink->collision = ((Slot *)bgField->partCollisions)[index].collision;
+            (void *)FieldAsset_AddCollision((int)fieldObj->collisionData, 0, &matrix);
+        fieldObj->vars[5] = (Model *)((Slot *)bgField->partCollisions)[index].collision;
     }
 }
 
 void Field_MakeSubMapPakName(FieldMapPack *fieldMapPack, int areaId, char *out, int a, int costume)
 {
     FieldDirectory dir;
-    int area;
+    int servantId;
     int chosen;
     FieldDirectory_Ctor(&dir);
     FieldDirectory_Find(areaId, &dir);
-    area = g_Save.chosenServantId;
+    servantId = g_Save.chosenServantId;
     chosen = costume;
     if (costume < 0)
         chosen = g_Save.chosenServantCostume;
     if (dir.hasServantVariant) {
-        if (area == 0x11)
+        if (servantId == CHARA_SABER)
             sprintf(out, "pack/field_map_sub_%03d_ner_%d.pak", areaId, chosen);
-        else if (area == 0x12)
+        else if (servantId == CHARA_ARCHER)
             sprintf(out, "pack/field_map_sub_%03d_emi_%d.pak", areaId, chosen);
-        else if (area == 0x13)
+        else if (servantId == CHARA_CASTER)
             sprintf(out, "pack/field_map_sub_%03d_tam_%d.pak", areaId, chosen);
         else
             sprintf(out, "pack/field_map_sub_%03d_gil_%d.pak", areaId, chosen);
-    } else if (dir.hasVarVariant) {
+    } else if (dir.hasSakuraVariant) {
         sprintf(out, "pack/field_map_sub_%03d_sak_%d.pak", areaId, Var_Get(VAR_SAKURA_COSTUME));
     } else {
         sprintf(out, "pack/field_map_sub_%03d.pak", areaId);
@@ -649,6 +634,7 @@ void Field_ReleaseResidentIfChanged(void)
 
 void Field_ReleaseResidentData(void)
 {
+    // Same mistake as in Field_ReleaseLevelData.
     if (g_ResidentSoundBanks.count > 0 && g_ResidentSoundBanks.items) {
         int i;
         for (i = 0; i < g_ResidentSoundBanks.count; i++) {

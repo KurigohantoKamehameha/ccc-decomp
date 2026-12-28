@@ -344,11 +344,11 @@ int *ScriptOp_Field(Script *script)
         script->pc += 5;
         break;
     case 26:
-        BgField_SetCurrentModelsVisible(script->pc[2] != 0);
+        BgField_SetCurrentModelsLoop(script->pc[2] != 0);
         script->pc += 3;
         break;
     case 27:
-        BgField_SetCurrentModelFlag145(script->pc[2], script->pc[4] != 0);
+        BgField_SetCurrentModelLoop(script->pc[2], script->pc[4] != 0);
         script->pc += 5;
         break;
     case 28:

@@ -4,7 +4,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-void TexData_Relocate(void *o);
+void TexData_Relocate(void *texData);
 #ifdef __cplusplus
 }
 #endif

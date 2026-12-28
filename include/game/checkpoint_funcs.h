@@ -4,7 +4,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-void Checkpoint_Create(int arg0);
+void Checkpoint_Create(int unused);
 void Checkpoint_CreateForRound(void);
 void Checkpoint_Load(void);
 void Checkpoint_Restore(void);

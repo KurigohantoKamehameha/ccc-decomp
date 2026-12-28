@@ -144,6 +144,7 @@ FieldObj *FieldObj_FindByName(const char *name, int id)
     return 0;
 }
 
+// Fields motionPaused, uvPaused, colorPaused and materialPaused of Model.
 struct Flags {
     char a, b, c, d;
 
@@ -161,7 +162,7 @@ struct Obj {
     Flags flags;
 };
 
-void FieldObj_SetHidden(const char *name, int id, int hide)
+void FieldObj_SetAnimPlaying(const char *name, int id, int playing)
 {
     FieldObj *fieldObj = FieldObj_FindByName(name, id);
     if (!fieldObj)
@@ -169,7 +170,7 @@ void FieldObj_SetHidden(const char *name, int id, int hide)
     Obj *object = ((Obj *)fieldObj->model);
     if (!object)
         return;
-    if (hide)
+    if (playing)
         object->flags.set(0, 0, 0, 0);
     else
         object->flags.set(1, 1, 1, 1);
@@ -260,7 +261,7 @@ FieldObj *FieldObj_FindNearest(Vec3WA *pos, int mask, int excl, float *dist)
     return nearest;
 }
 
-int FieldObj_CountByFlags(int m1, int m2)
+int FieldObj_CountByFlags(int mask, int without)
 {
     int count = 0;
     int i = 0;
@@ -271,7 +272,7 @@ int FieldObj_CountByFlags(int m1, int m2)
         if (next != node) {
             do {
                 int flags = next->obj->flags;
-                if ((flags & m1) && !(flags & m2))
+                if ((flags & mask) && !(flags & without))
                     count++;
                 next = next->next;
             } while (next != node);
@@ -473,7 +474,7 @@ void FieldObj_ToggleJinakoDoor(int id, int on)
     }
 }
 
-void FieldObj_SetCheckpointActive(int id, int on)
+void FieldObj_SetCheckpointActive(int unused, int on)
 {
     FieldObjNode *node = 0;
     FieldObj *fieldObj = 0;
@@ -1348,14 +1349,15 @@ void FieldObj_SetTakenFlag(FieldObj *fieldObj)
     Flag_SetObjTaken(fieldObj->id, value);
 }
 
-void FieldObj_IsBarrier(FieldObj *fieldObj)
+void FieldObj_DrawFirstUnlessBarrier(FieldObj *fieldObj)
 {
+    // Original bug: searches the short name for the full one, so "gpwall_01" is no barrier.
     if (!(fieldObj->name[0] == 0)) {
         int match1 = (int)strstr((const char *)("roadclosed"), fieldObj->name);
         if (!(match1 != 0)) {
             int match2 = (int)strstr((const char *)("gpwall"), fieldObj->name);
             if (!(match2 != 0)) {
-                fieldObj->drawFlags = (fieldObj->drawFlags | 0x4);
+                fieldObj->drawFlags = (fieldObj->drawFlags | FIELD_OBJ_DRAWN_FIRST);
             }
         }
     }
@@ -1939,7 +1941,7 @@ int FieldObj_IsActorInside(FieldObj *fieldObj, Actor *actor)
     return 0;
 }
 
-void FieldObj_MoveByName(const char *name, int id, Pos3W pos, int arg)
+void FieldObj_MoveByName(const char *name, int id, Pos3W pos, int duration)
 {
     FieldObjNode *node = 0;
     FieldObj *fieldObj = 0;
@@ -1949,7 +1951,7 @@ void FieldObj_MoveByName(const char *name, int id, Pos3W pos, int arg)
         for (node = node->next; node != &g_FieldObjLists[i]->head; node = node->next) {
             fieldObj = node->obj;
             if (fieldObj && strcmp(fieldObj->name, name) == 0 && fieldObj->id == id) {
-                FieldObj_StartMove(fieldObj, pos, arg);
+                FieldObj_StartMove(fieldObj, pos, duration);
                 break;
             }
         }

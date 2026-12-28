@@ -38,19 +38,19 @@ inline TexRef *NewItems(int count)
     return items;
 }
 
-void *TexPack_Load(const char *name, ActorTextures *actorTextures, unsigned char tmp)
+void *TexPack_Load(const char *name, ActorTextures *actorTextures, unsigned char pooled)
 {
     TexBankEntry *set = (TexBankEntry *)actorTextures;
     void *packFile;
     int count, i, j;
-    if (tmp)
-        packFile = PackFile_Load(name, 0, 0, -1, 0, 0, tmp);
+    if (pooled)
+        packFile = PackFile_Load(name, 0, 0, -1, 0, 0, pooled);
     else
         packFile = PackFile_Load(name, 0, 0, -1, 0, 0, 0);
     if (!packFile)
         return 0;
     count = PackFile_GetCount((ObjFilePack *)packFile);
-    if (tmp)
+    if (pooled)
         set->textures = NewItems(count);
     else
         set->textures = (TexRef *)__vec_new(0, count, sizeof(TexRef), TexRef_Ctor);
@@ -131,21 +131,21 @@ void *TexPack_Load(const char *name, ActorTextures *actorTextures, unsigned char
     return set;
 }
 
-typedef struct A {
+typedef struct ImageView {
     char p0[0x10];
     int rel;
     char p14[0xC];
-} A;
+} ImageView;
 
-typedef struct B {
+typedef struct PaletteView {
     char p0[0xC];
     int rel;
-} B;
+} PaletteView;
 
-typedef struct Hdr {
-    int na, nb;
-    int a, b;
-} Hdr;
+typedef struct TexDataView {
+    int imageCount, paletteCount;
+    int images, palettes;
+} TexDataView;
 
 typedef struct Obj {
     char p0[0x20];
@@ -156,24 +156,24 @@ typedef struct Obj {
 
 void TexData_Relocate(void *texData)
 {
-    B *b = 0;
+    PaletteView *b = 0;
     int i;
-    Hdr *header;
+    TexDataView *header;
     R(((Obj *)texData)->hdr);
-    header = (Hdr *)((Obj *)texData)->hdr;
-    if (header->na) {
-        R(header->a);
+    header = (TexDataView *)((Obj *)texData)->hdr;
+    if (header->imageCount) {
+        R(header->images);
         {
-            A *a = (A *)header->a;
-            for (i = 0; i < header->na; i++)
+            ImageView *a = (ImageView *)header->images;
+            for (i = 0; i < header->imageCount; i++)
                 R(a[i].rel);
         }
     }
-    if (header->nb) {
+    if (header->paletteCount) {
         {
-            header->b = header->b ? header->b + (int)&header->b : 0;
-            b = (B *)header->b;
-            for (i = 0; i < header->nb; i++) {
+            header->palettes = header->palettes ? header->palettes + (int)&header->palettes : 0;
+            b = (PaletteView *)header->palettes;
+            for (i = 0; i < header->paletteCount; i++) {
                 R(b[i].rel);
                 Palette_ClearKeyColor((Palette *)&b[i], 0, 0xFF, 0);
             }

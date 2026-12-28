@@ -8,7 +8,7 @@ extern "C" {
 #endif
 void CamBank_Delete(CamBank *camBank);
 void *CamBank_Find(CamBank *camBank, int key);
-void *CamBank_Load(int p0);
+void *CamBank_Load(int path);
 void CamBank_Relocate(CamBank *camBank);
 #ifdef __cplusplus
 }

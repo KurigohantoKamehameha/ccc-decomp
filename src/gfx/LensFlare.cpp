@@ -133,6 +133,7 @@ void LensFlare_BuildQuads(LensFlareQuad *quads, unsigned int *colors, int count,
             unsigned int packedColor;
             Vfpu_Mat4Identity(&matrix);
             sceVfpuMatrix4RotZ(&matrix, &matrix, work->rotation);
+            // Original bug: red gets the alpha.
             packedColor = (colorKey->g << 8) | colorKey->a;
             packedColor |= (colorKey->a << 24);
             packedColor |= (colorKey->b << 16);

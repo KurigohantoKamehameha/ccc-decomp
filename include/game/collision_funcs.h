@@ -9,9 +9,9 @@ typedef struct Vec4A Vec4A;
 extern "C" {
 #endif
 void Collision_Delete(Collision *collision);
-void *Collision_RayCast(Collision *s, Vec3WA *a, Vec3WA *b, int m, Vec4A *out, Vec3WA *on, int id);
-void Collision_SetEnabled(Collision *o, unsigned char on);
-void *Collision_SphereCast(Collision *s, Vec3WA *a, int m, int zz, Vec4A *out, Vec3WA *on, int id, float rad);
+void *Collision_RayCast(Collision *collision, Vec3WA *a, Vec3WA *b, int mask, Vec4A *out, Vec3WA *outNormal, int attr);
+void Collision_SetEnabled(Collision *collision, unsigned char on);
+void *Collision_SphereCast(Collision *collision, Vec3WA *a, int mask, int zz, Vec4A *out, Vec3WA *outNormal, int count, float radius);
 #ifdef __cplusplus
 }
 #endif

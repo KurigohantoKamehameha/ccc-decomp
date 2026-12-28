@@ -13,8 +13,8 @@ PaletteAnim *PaletteAnim_Ctor(PaletteAnim *paletteAnim);
 void PaletteAnim_Detach(PaletteAnim *paletteAnim);
 void PaletteAnim_Dtor(PaletteAnim *paletteAnim, int flag);
 void PaletteAnim_Restore(PaletteAnim *paletteAnim);
-void PaletteAnim_SetParams(PaletteAnim *paletteAnim, unsigned char r, unsigned char g, unsigned char b, unsigned char a, float x);
-void PaletteAnim_SetTexture(PaletteAnim *paletteAnim, Texture *s);
+void PaletteAnim_SetParams(PaletteAnim *paletteAnim, unsigned char row, unsigned char start, unsigned char backwards, unsigned char count, float speed);
+void PaletteAnim_SetTexture(PaletteAnim *paletteAnim, Texture *texture);
 void PaletteAnim_Update(PaletteAnim *paletteAnim);
 #ifdef __cplusplus
 }

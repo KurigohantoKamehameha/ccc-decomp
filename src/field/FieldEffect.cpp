@@ -111,7 +111,7 @@ int FieldEffect_UpdateDistanceFade(void *effect, int kind, float dist)
     color.w = alpha;
     ((Effect *)effect)->color = color;
     if (alpha == 0.0f) {
-        ((Effect *)effect)->drawCallback = (void *)FieldEffect_IsVisible;
+        ((Effect *)effect)->drawCallback = (void *)FieldEffect_SkipDraw;
         result = 0;
     } else
         ((Effect *)effect)->drawCallback = 0;
@@ -304,7 +304,7 @@ int FieldEffect_MoveParticles(void *effect, int arg1)
     return 1;
 }
 
-int FieldEffect_IsVisible(void)
+int FieldEffect_SkipDraw(void)
 {
     return 0;
 }
@@ -346,7 +346,7 @@ int FieldEffect_FollowActor(Effect *effect, Actor *actor)
         Effect_SetMatrix(effect, &matrix);
     }
     if (!flag || target->fadeStep == ACTOR_FADE_STEPS) {
-        effect->drawCallback = FieldEffect_IsVisible;
+        effect->drawCallback = FieldEffect_SkipDraw;
         switch (target->hidden) {
         case 0:
             return 1;
@@ -395,7 +395,7 @@ int FieldEffect_FollowActorAlways(Effect *effect, Actor *actor)
         Effect_SetMatrix(effect, &matrix);
     }
     if (!flag || target->fadeStep == ACTOR_FADE_STEPS) {
-        effect->drawCallback = FieldEffect_IsVisible;
+        effect->drawCallback = FieldEffect_SkipDraw;
         switch (target->hidden) {
         case 0:
             return 1;
@@ -448,8 +448,8 @@ int FieldEffect_UpdateFadeRange(Effect *effect, void *arg)
     color.z = 1.0f;
     color.w = alpha;
     (*(Vec4A *)&effect->color) = color;
-    if (alpha == 0.0f || !Camera_TestSphere((Camera *)&g_Camera->camera.dirty, &effect->position, range->radius)) {
-        effect->drawCallback = (void *)FieldEffect_IsVisible;
+    if (alpha == 0.0f || !Camera_TestSphere(&g_Camera->camera, &effect->position, range->radius)) {
+        effect->drawCallback = (void *)FieldEffect_SkipDraw;
         result = 0;
     } else {
         effect->drawCallback = 0;
@@ -474,7 +474,7 @@ int FieldEffect_FollowObj(Effect *effect, void *objArg)
     effect->rotation = *(Vec3 *)&obj->rotation;
     SetWhite(&effect->color, obj);
     if (obj->flags & FIELD_OBJ_DISABLED) {
-        effect->drawCallback = (void *)FieldEffect_IsVisible;
+        effect->drawCallback = (void *)FieldEffect_SkipDraw;
         return 0;
     }
     effect->drawCallback = 0;

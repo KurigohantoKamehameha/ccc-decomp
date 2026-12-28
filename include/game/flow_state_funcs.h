@@ -5,7 +5,7 @@
 extern "C" {
 #endif
 void FlowState_CloseDefault(void);
-void FlowState_Dtor(void *tArg, int f);
+void FlowState_Dtor(void *state, int flags);
 int FlowState_OpenDefault(void);
 int FlowState_ReturnFalse(void);
 int FlowState_UpdateCloseDefault(void);

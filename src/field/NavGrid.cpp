@@ -109,16 +109,17 @@ void NavGrid_GetCellCenter(NavGrid *navGrid, Vec3 *in, Vec3 *out)
     out->z = (iz << 2) + navGrid->originZ + 2.0f;
 }
 
-static inline unsigned short Next(unsigned int *a)
+static inline unsigned short Next(unsigned int *seed)
 {
     int p = 0;
     p = 0x269EC3;
-    *a = *a * 0x343FD + p;
-    return (*a >> 16) & 0x7FFF;
+    *seed = *seed * 0x343FD + p;
+    return (*seed >> 16) & 0x7FFF;
 }
 
 int NavGrid_FindNearbyCell(NavGrid *navGrid, Vec3 *pos, int radius, Vec3 *out)
 {
+    // Holds the cells for a radius up to 2; nobody asks for more.
     int list[25];
     unsigned int seed;
     unsigned int *ps = &seed;
@@ -143,6 +144,7 @@ int NavGrid_FindNearbyCell(NavGrid *navGrid, Vec3 *pos, int radius, Vec3 *out)
             if (s < 0 || s >= navGrid->width)
                 continue;
             at = s + k * navGrid->width;
+            // Skips the whole row and column at 1, but not those at -1.
             if ((i || j) && i != 1 && j != 1 && ((int *)navGrid->cells)[at] != -1) {
                 list[count] = at;
                 count++;

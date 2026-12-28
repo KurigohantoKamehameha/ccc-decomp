@@ -4,8 +4,8 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-char *Table_GetRow(void *pArg, int i);
-unsigned int Table_NewRowOrFail(int *param_1, unsigned int param_2, int param_3);
+char *Table_GetRow(void *table, int index);
+unsigned int Table_NewRowOrFail(int *table, unsigned int index, int count);
 #ifdef __cplusplus
 }
 #endif

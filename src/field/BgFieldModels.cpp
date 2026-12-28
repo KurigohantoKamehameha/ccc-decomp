@@ -350,17 +350,17 @@ int BgField_IsDungeon(BgField *bgField)
     return Area_IsDungeon((int)((void *)bgField->id));
 }
 
-static inline void SetLoop(BgFieldModel *model, unsigned char v)
+static inline void SetMotionPaused(BgFieldModel *model, unsigned char v)
 {
     model->model.motionPaused = v;
 }
 
-static inline void SetPos(BgFieldModel *model, float v)
+static inline void SetSpeedScale(BgFieldModel *model, float v)
 {
     model->model.speedScale = v;
 }
 
-void BgField_PlayAllModels(BgField *bgField, bool back)
+void BgField_PlayAllModels(BgField *bgField, bool paused)
 {
     int i;
     BgFieldModel *model = 0;
@@ -374,35 +374,35 @@ void BgField_PlayAllModels(BgField *bgField, bool back)
             model->model.frame = Motion_GetLength((Motion *)model->model.motion) <= 0.0f
                                      ? Motion_GetLength((Motion *)model->model.motion)
                                      : 0.0f;
-            if (back)
-                SetPos(model, 0.0f);
+            if (paused)
+                SetSpeedScale(model, 0.0f);
             else
-                SetPos(model, 1.0f);
+                SetSpeedScale(model, 1.0f);
             Model_Update(&model->model);
         }
-        SetLoop(model, back);
+        SetMotionPaused(model, paused);
     }
 }
 
-static inline void BgModel_SetLoop(BgFieldModel *model, int v)
+static inline void SetModelLoop(BgFieldModel *model, int v)
 {
     *(bool *)&model->model.loop = v;
 }
 
-void BgField_SetModelsVisible(BgField *bgField, bool visible)
+void BgField_SetModelsLoop(BgField *bgField, bool loop)
 {
     for (int i = 0; i < 5; i++) {
         BgFieldModel *model = &((BgFieldModel *)bgField->models)[i];
         if (model && (model->flags & BG_MODEL_SHOWN))
-            BgModel_SetLoop(model, visible);
+            SetModelLoop(model, loop);
     }
 }
 
-void BgField_SetModelFlag145(int bgField, int index, unsigned char value)
+void BgField_SetModelLoop(int bgField, int index, unsigned char loop)
 {
     BgFieldModel *model = &((BgFieldModel *)((BgField *)bgField)->models)[index];
     if (model && (model->flags & BG_MODEL_SHOWN)) {
-        model->model.loop = value != 0;
+        model->model.loop = loop != 0;
     }
 }
 
@@ -431,6 +431,7 @@ void BgField_StartPaletteFade(BgField *bgField, int from, int to, int duration)
             PaletteList_CopyFromTextures((PaletteList *)&bgField->palettes[i], (void *)x, data->textureCount, 0);
         }
     }
+    // Original bug: paletteTime is not set back, so the next fade starts where the last one ended.
     bgField->paletteFrom = from;
     bgField->paletteTo = to;
     bgField->paletteDuration = duration;
@@ -899,29 +900,29 @@ void BgField_DrawDungeon(BgField *bgField)
         BgFieldModel **it = (BgFieldModel **)bgField->mainModels, **end = (BgFieldModel **)bgField->mainModelsEnd;
         int flags = 0;
         ModelData *data = 0;
-        BgFieldModel *actor = 0;
-        Model *part = 0;
+        BgFieldModel *bgModel = 0;
+        Model *model = 0;
         while (it != end) {
             BgFieldModel **next;
-            actor = *it;
+            bgModel = *it;
             next = it + 1;
-            flags = actor->flags;
+            flags = bgModel->flags;
             if (!(flags & BG_MODEL_SHOWN) || (flags & BG_MODEL_HIDDEN)) {
                 it = next;
                 continue;
             }
-            PaletteAnim_Apply(&actor->paletteAnim);
-            actor = *it;
-            part = &actor->model;
-            data = (ModelData *)part->data;
+            PaletteAnim_Apply(&bgModel->paletteAnim);
+            bgModel = *it;
+            model = &bgModel->model;
+            data = (ModelData *)model->data;
             if (data) {
                 if (data->flags & MODEL_DATA_HAS_DRAW_PACK)
-                    Model_DrawSorted(part);
+                    Model_DrawSorted(model);
                 else
-                    Model_DrawLists(part);
-                actor = *it;
+                    Model_DrawLists(model);
+                bgModel = *it;
             }
-            PaletteAnim_Restore(&actor->paletteAnim);
+            PaletteAnim_Restore(&bgModel->paletteAnim);
             it = next;
         }
         if (bgField->map) {
@@ -1006,26 +1007,27 @@ void BgField_UpdateColorFade(BgField *bgField)
     }
 }
 
-void BgField_StartPaletteAnim(BgField *bgField, int index, int texId, int r, int g, int b, int a, float speed)
+void BgField_StartPaletteAnim(
+    BgField *bgField, int index, int texId, int row, int start, int backwards, int count, float speed)
 {
     int texture = Model_FindTexture(((char *)&((BgFieldModel *)bgField->models)[index].model), texId);
     if (texture == 0)
         return;
-    PaletteAnim_SetParams((&((BgFieldModel *)bgField->models)[index].paletteAnim), r, g, b, a, speed);
+    PaletteAnim_SetParams((&((BgFieldModel *)bgField->models)[index].paletteAnim), row, start, backwards, count, speed);
     PaletteAnim_SetTexture((&((BgFieldModel *)bgField->models)[index].paletteAnim), (Texture *)texture);
     Model_SetFlags((Model *)((char *)&((BgFieldModel *)bgField->models)[index].model), MODEL_TEXTURES_CHANGE);
 }
 
 #define MIN(a, b) ((a) <= (b) ? (a) : (b))
 
-void BgField_PlayModel(BgField *bgField, int index, bool on)
+void BgField_PlayModel(BgField *bgField, int index, bool paused)
 {
     BgFieldModel *model = &((BgFieldModel *)bgField->models)[index];
     if (model == 0 || !(model->flags & BG_MODEL_SHOWN))
         return;
     if (((int)model->model.motion) != 0) {
         model->model.frame = MIN(Motion_GetLength((Motion *)((int)model->model.motion)), 0.0f);
-        if (on) {
+        if (paused) {
             model->model.speedScale = 0.0f;
         } else {
             float one = 1.0f;
@@ -1033,7 +1035,7 @@ void BgField_PlayModel(BgField *bgField, int index, bool on)
         }
         Model_Update(&model->model);
     }
-    model->model.motionPaused = on & 0xFF;
+    model->model.motionPaused = paused & 0xFF;
 }
 
 void BgField_ChangeModelMotion(BgField *bgField, int index, int motionId)
@@ -1190,6 +1192,7 @@ FORCE_INLINE void FadePart(DungeonPartEntry *ents, DungeonPartEntry *entry, int 
 {
     if (!(len < dist)) {
         len -= dist;
+        // Original bug: k counts the parts of the cell and is not an index of ents.
         if (!ents[k].instant) {
             len = 1.0f - (len - 5.0f) / 5.0f;
             entry->alpha = len;
