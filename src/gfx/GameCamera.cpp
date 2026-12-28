@@ -810,7 +810,7 @@ void GameCamera_StartShakeEx(
     camera->f518 = f;
     camera->f51C = c;
     camera->f520 = d;
-    camera->flags |= 0x20;
+    camera->flags |= CAMERA_DIRTY;
 }
 
 void GameCamera_HaltShake(GameCamera *camera)
@@ -844,7 +844,7 @@ void GameCamera_StartOrbit(GameCamera *camera, int orbitXFrames, float orbitXSte
     camera->orbitYStep = orbitYStep;
     camera->dollyFrames = dollyFrames;
     camera->dollyStep = dollyStep;
-    camera->flags |= 0x20;
+    camera->flags |= CAMERA_DIRTY;
 }
 
 int GameCamera_IsOrbiting(GameCamera *camera)
@@ -911,9 +911,9 @@ struct C : B {
 
 int GameCamera_UpdateIfDirty(void *camera)
 {
-    if (((C *)camera)->flags & 0x20) {
+    if (((C *)camera)->flags & CAMERA_DIRTY) {
         ((C *)camera)->f1();
-        ((C *)camera)->flags &= ~0x20;
+        ((C *)camera)->flags &= ~CAMERA_DIRTY;
         return 1;
     }
     return 0;
@@ -1394,7 +1394,7 @@ void GameCamera_SetMode(GameCamera *camera, int mode, bool force)
         camera->shakeTarget = t;
     }
     camera->camAnim = 0;
-    camera->flags |= 0x20;
+    camera->flags |= CAMERA_DIRTY;
     switch (camera->mode) {
     case 0:
         break;
@@ -1780,7 +1780,7 @@ void GameCamera_StartShake(GameCamera *camera, int mode, int duration, float fir
     g_CameraShakeFrame = 0;
     g_CameraShakePhaseX = 0.0f;
     g_CameraShakePhaseY = 0.0f;
-    camera->flags |= 0x20;
+    camera->flags |= CAMERA_DIRTY;
 }
 
 static inline Pos3W &Pos(Vec3WA &v)
@@ -2102,10 +2102,10 @@ void GameCamera_UpdateFollow(GameCamera *cam)
                 }
             }
         }
-        if (cam->flags & 0x80) {
+        if (cam->flags & CAMERA_SNAP_BEHIND_ACTOR) {
             cam->smoothDistance = cam->distance;
             cam->angles.y = cam->goalYaw = yaw + 3.1415927f;
-            cam->flags &= ~0x80;
+            cam->flags &= ~CAMERA_SNAP_BEHIND_ACTOR;
         }
         if (cam->flags & 8) {
             if (cam->distance != cam->smoothDistance) {
@@ -2132,11 +2132,11 @@ void GameCamera_UpdateFollow(GameCamera *cam)
         if (cam->flags & 2) {
             cam->flags &= ~2;
             k = 1.0f;
-        } else if (cam->flags & 0x10) {
+        } else if (cam->flags & CAMERA_APPROACHING) {
             cam->approachFrames--;
             k = 0.25f;
             if (cam->approachFrames == -5)
-                cam->flags &= ~0x10;
+                cam->flags &= ~CAMERA_APPROACHING;
         }
         const Pos3W &pp = pos;
         at.x = pp.x;

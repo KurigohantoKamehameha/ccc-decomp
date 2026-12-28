@@ -6058,15 +6058,12 @@ src/script/ScriptOp.cpp	0892149C	SNC 1.2.7503.0	-O2 CPP
 src/script/ScriptOp.cpp	089216B8	SNC 1.2.7503.0	-O2 CPP
 src/script/ScriptOp.cpp	089217B8	SNC 1.2.7503.0	-O2 CPP
 src/script/ScriptOp.cpp	0892184C	SNC 1.2.7503.0	-O2 CPP
-src/script/ScriptOp.cpp	08922040	SNC 1.2.7503.0	-O2 CPP
 src/script/ScriptOp.cpp	089250EC	SNC 1.2.7503.0	-O2 CPP
 src/script/ScriptOp.cpp	08925434	SNC 1.2.7503.0	-O2 CPP
 src/script/ScriptOp.cpp	0892548C	SNC 1.2.7503.0	-O2 CPP
 src/script/ScriptOp.cpp	089254E8	SNC 1.2.7503.0	-O2 CPP
 src/script/ScriptOp.cpp	0892563C	SNC 1.2.7503.0	-O2 CPP
-src/script/ScriptOp.cpp	0892B524	SNC 1.2.7503.0	-O2 CPP
 src/script/ScriptOp.cpp	0892E5CC	SNC 1.2.7503.0	-O2 CPP
-src/script/ScriptOp.cpp	0892E6E4	SNC 1.2.7503.0	-O2 CPP
 src/script/ScriptOp.cpp	089397B0	SNC 1.2.7503.0	-O2 CPP
 src/script/ScriptOp.cpp	0893BBE8	SNC 1.2.7503.0	-O2 CPP
 src/script/ScriptOp.cpp	0893BBF0	SNC 1.2.7503.0	-O2 CPP
@@ -6081,8 +6078,11 @@ src/script/ScriptOp_Chara.cpp	0892575C	SNC 1.2.7503.0	-O2 CPP
 src/script/ScriptOp_Effect.cpp	08923934	SNC 1.2.7503.0	-O2 CPP
 src/script/ScriptOp_Field.cpp	0892D72C	SNC 1.2.7503.0	-O2 CPP
 src/script/ScriptOp_FieldObj.cpp	0892FEA8	SNC 1.2.7503.0	-O2 CPP
+src/script/ScriptOp_FieldScene.cpp	0892B524	SNC 1.2.7503.0	-O2 CPP
 src/script/ScriptOp_Game.c	08932648	SNC 1.2.7503.0	-O2
 src/script/ScriptOp_Model.cpp	0892331C	SNC 1.2.7503.0	-O2 CPP
+src/script/ScriptOp_Params.cpp	08922040	SNC 1.2.7503.0	-O2 CPP
+src/script/ScriptOp_Proc.cpp	0892E6E4	SNC 1.2.7503.0	-O2 CPP
 src/script/ScriptOp_RenderTask.cpp	0891C998	SNC 1.2.7503.0	-O2 CPP
 src/script/ScriptOp_RenderWave.cpp	0891E19C	SNC 1.2.7503.0	-O2 CPP
 src/script/ScriptOp_Save.c	0892CB94	SNC 1.2.7503.0	-O2

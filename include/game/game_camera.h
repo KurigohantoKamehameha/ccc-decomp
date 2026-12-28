@@ -5,6 +5,12 @@
 
 #include "game/camera.h"
 
+enum {
+    CAMERA_APPROACHING = 0x10,
+    CAMERA_DIRTY = 0x20,
+    CAMERA_SNAP_BEHIND_ACTOR = 0x80
+};
+
 typedef struct GameCamera {
     char pad0[0x44];
     void *vtable;
