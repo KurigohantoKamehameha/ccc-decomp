@@ -29,6 +29,7 @@
 #include "game/vec.h"
 #include "game/vfpu_funcs.h"
 #include "game/force_inline.h"
+#include "game/gfx_cmd.h"
 
 extern "C" {
 extern int g_NameIconReady;
@@ -93,9 +94,9 @@ void RenderTask_AnimatePos(Script *script, int partIndex, int axis, int to, int 
     ((RenderTask *)((MobLayout *)script->owner)->parts)[partIndex].position[axis].to = to;
     ((RenderTask *)((MobLayout *)script->owner)->parts)[partIndex].position[axis].duration = duration;
     ((RenderTask *)((MobLayout *)script->owner)->parts)[partIndex].position[axis].time = 0;
-    ((RenderTask *)((MobLayout *)script->owner)->parts)[partIndex].position[axis].flags &= ~0x3F;
-    ((RenderTask *)((MobLayout *)script->owner)->parts)[partIndex].position[axis].flags |= (1 << bit) | 0x80000000;
-    ((RenderTask *)((MobLayout *)script->owner)->parts)[partIndex].flags |= 1;
+    ((RenderTask *)((MobLayout *)script->owner)->parts)[partIndex].position[axis].flags &= ~TASK_MOVE_ALL;
+    ((RenderTask *)((MobLayout *)script->owner)->parts)[partIndex].position[axis].flags |= (1 << bit) | TASK_TRACK_USED;
+    ((RenderTask *)((MobLayout *)script->owner)->parts)[partIndex].flags |= RENDER_TASK_SHOWN;
 }
 
 void RenderTask_AnimateScale(Script *script, int partIndex, int axis, int from, int to, int duration, int bit)
@@ -104,9 +105,9 @@ void RenderTask_AnimateScale(Script *script, int partIndex, int axis, int from, 
     ((RenderTask *)((MobLayout *)script->owner)->parts)[partIndex].scale[axis].to = to;
     ((RenderTask *)((MobLayout *)script->owner)->parts)[partIndex].scale[axis].duration = duration;
     ((RenderTask *)((MobLayout *)script->owner)->parts)[partIndex].scale[axis].time = 0;
-    ((RenderTask *)((MobLayout *)script->owner)->parts)[partIndex].scale[axis].flags &= ~0x7;
-    ((RenderTask *)((MobLayout *)script->owner)->parts)[partIndex].scale[axis].flags |= (1 << bit) | 0x80000000;
-    ((RenderTask *)((MobLayout *)script->owner)->parts)[partIndex].flags |= 1;
+    ((RenderTask *)((MobLayout *)script->owner)->parts)[partIndex].scale[axis].flags &= ~TASK_SCALE_ALL;
+    ((RenderTask *)((MobLayout *)script->owner)->parts)[partIndex].scale[axis].flags |= (1 << bit) | TASK_TRACK_USED;
+    ((RenderTask *)((MobLayout *)script->owner)->parts)[partIndex].flags |= RENDER_TASK_SHOWN;
 }
 
 void RenderTask_AnimateRot(Script *script, int partIndex, int axis, int to, int duration, int bit)
@@ -116,9 +117,9 @@ void RenderTask_AnimateRot(Script *script, int partIndex, int axis, int to, int 
     ((RenderTask *)((MobLayout *)script->owner)->parts)[partIndex].rotation[axis].to = to;
     ((RenderTask *)((MobLayout *)script->owner)->parts)[partIndex].rotation[axis].duration = duration;
     ((RenderTask *)((MobLayout *)script->owner)->parts)[partIndex].rotation[axis].time = 0;
-    ((RenderTask *)((MobLayout *)script->owner)->parts)[partIndex].rotation[axis].flags &= ~0xF;
-    ((RenderTask *)((MobLayout *)script->owner)->parts)[partIndex].rotation[axis].flags |= (1 << bit) | 0x80000000;
-    ((RenderTask *)((MobLayout *)script->owner)->parts)[partIndex].flags |= 1;
+    ((RenderTask *)((MobLayout *)script->owner)->parts)[partIndex].rotation[axis].flags &= ~TASK_ROTATE_ALL;
+    ((RenderTask *)((MobLayout *)script->owner)->parts)[partIndex].rotation[axis].flags |= (1 << bit) | TASK_TRACK_USED;
+    ((RenderTask *)((MobLayout *)script->owner)->parts)[partIndex].flags |= RENDER_TASK_SHOWN;
 }
 
 void RenderTask_StartWave(
@@ -128,9 +129,9 @@ void RenderTask_StartWave(
     ((RenderTask *)((MobLayout *)script->owner)->parts)[partIndex].wave[axis].damping = damping / 100.0f;
     ((RenderTask *)((MobLayout *)script->owner)->parts)[partIndex].wave[axis].speed = speed;
     ((RenderTask *)((MobLayout *)script->owner)->parts)[partIndex].wave[axis].angle = angle;
-    ((RenderTask *)((MobLayout *)script->owner)->parts)[partIndex].wave[axis].flags &= ~0x7;
-    ((RenderTask *)((MobLayout *)script->owner)->parts)[partIndex].wave[axis].flags |= (1 << bit) | 0x80000000;
-    ((RenderTask *)((MobLayout *)script->owner)->parts)[partIndex].flags |= 1;
+    ((RenderTask *)((MobLayout *)script->owner)->parts)[partIndex].wave[axis].flags &= ~TASK_WAVE_ALL;
+    ((RenderTask *)((MobLayout *)script->owner)->parts)[partIndex].wave[axis].flags |= (1 << bit) | TASK_TRACK_USED;
+    ((RenderTask *)((MobLayout *)script->owner)->parts)[partIndex].flags |= RENDER_TASK_SHOWN;
 }
 
 void RenderTask_DrawAll(int layoutPtr)
@@ -143,7 +144,7 @@ void RenderTask_DrawAll(int layoutPtr)
         offset = 0;
         do {
             RenderTask *task = (RenderTask *)((char *)((MobLayout *)layoutPtr)->parts + offset);
-            if (task->flags & 1) {
+            if (task->flags & RENDER_TASK_SHOWN) {
                 RenderTask_Draw((MobLayout *)layoutPtr, task);
             }
             i += 1;
@@ -174,11 +175,11 @@ void RenderTask_BuildMatrix(MobLayout *mobLayout, int i, RenderTask *renderTask,
         scale[k] = renderTask->scale[k].current / 100.0f;
         rot[k] = renderTask->rotation[k].current;
     }
-    if ((renderTask->type & 0xFFFF) == 8) {
-        renderTask->flags &= ~0x100;
+    if ((renderTask->type & 0xFFFF) == RENDER_TASK_LAYOUT) {
+        renderTask->flags &= ~RENDER_TASK_KEY_APPLIED;
         if (!Layout_GetPartOffset(mobLayout, i, renderTask, pos, scale, rot))
             return;
-        renderTask->flags |= 0x100;
+        renderTask->flags |= RENDER_TASK_KEY_APPLIED;
     }
     for (k = 0; k < 3; k++) {
         TaskWave *wave = &renderTask->wave[k];
@@ -187,25 +188,25 @@ void RenderTask_BuildMatrix(MobLayout *mobLayout, int i, RenderTask *renderTask,
             if (!(flags & 1))
                 continue;
             switch (j) {
-            case 0:
+            case TASK_WAVE_POSITION:
                 pos[k] += wave->current;
                 break;
-            case 1:
+            case TASK_WAVE_SCALE:
                 scale[k] += wave->current / 100.0f;
                 break;
-            case 2:
+            case TASK_WAVE_ROTATION:
                 rot[k] += wave->current;
                 break;
             }
         }
     }
-    if (renderTask->rotation[1].flags & 0x80000000)
+    if (renderTask->rotation[1].flags & TASK_TRACK_USED)
         sceVfpuMatrix4RotY(&matrix, &matrix, rot[1] * 0.017453292f);
-    if (renderTask->rotation[0].flags & 0x80000000)
+    if (renderTask->rotation[0].flags & TASK_TRACK_USED)
         sceVfpuMatrix4RotX(&matrix, &matrix, rot[0] * 0.017453292f);
-    if (renderTask->rotation[2].flags & 0x80000000)
+    if (renderTask->rotation[2].flags & TASK_TRACK_USED)
         sceVfpuMatrix4RotZ(&matrix, &matrix, rot[2] * 0.017453292f);
-    if ((renderTask->scale[0].flags | renderTask->scale[1].flags | renderTask->scale[2].flags) & 0x80000000) {
+    if ((renderTask->scale[0].flags | renderTask->scale[1].flags | renderTask->scale[2].flags) & TASK_TRACK_USED) {
         v.x = scale[0];
         v.y = scale[1];
         v.z = scale[2];
@@ -227,7 +228,7 @@ void RenderTask_BuildMatrix(MobLayout *mobLayout, int i, RenderTask *renderTask,
         RenderTask *task = &((RenderTask *)mobLayout->parts)[renderTask->parent];
         memcpy(&c, ((Mat4A *)&task->matrix), 0x40);
         Vfpu_Mat4Mul(&matrix, &c, &matrix);
-    } else if ((mobLayout->flags & 4) && !(renderTask->flags & 0x40)) {
+    } else if ((mobLayout->flags & SCRIPT_HAS_MATRIX) && !(renderTask->flags & RENDER_TASK_NO_LAYOUT_MATRIX)) {
         Mat4A c;
         memcpy(&c, ((Mat4A *)&mobLayout->matrix), 0x40);
         Vfpu_Mat4Mul(&matrix, &c, &matrix);
@@ -252,7 +253,7 @@ void RenderTask_BuildMatrix(MobLayout *mobLayout, int i, RenderTask *renderTask,
             t->flags &= ~(bit);                                                                                        \
         } else                                                                                                         \
             t->current = t->from + (t->to - t->from) / (float)total * (float)t->time;                                  \
-        e->flags |= 2;                                                                                                 \
+        e->flags |= RENDER_TASK_MOVED;                                                                                 \
     }
 #define EASEIN(t, bit)                                                                                                 \
     {                                                                                                                  \
@@ -270,7 +271,7 @@ void RenderTask_BuildMatrix(MobLayout *mobLayout, int i, RenderTask *renderTask,
             }                                                                                                          \
             t->current = t->from + (t->to - t->from) * (float)time / (float)total;                                     \
         }                                                                                                              \
-        e->flags |= 2;                                                                                                 \
+        e->flags |= RENDER_TASK_MOVED;                                                                                 \
     }
 #define EASEOUT(t, bit)                                                                                                \
     {                                                                                                                  \
@@ -289,7 +290,7 @@ void RenderTask_BuildMatrix(MobLayout *mobLayout, int i, RenderTask *renderTask,
             }                                                                                                          \
             t->current = t->to + (t->from - t->to) * (float)time / (float)total;                                       \
         }                                                                                                              \
-        e->flags |= 2;                                                                                                 \
+        e->flags |= RENDER_TASK_MOVED;                                                                                 \
     }
 
 static inline float Wrap(float a)
@@ -305,12 +306,12 @@ static inline float Fix(int step)
 FORCE_INLINE void UpdateText(MobLayout *o, RenderTask *e)
 {
     switch (e->type & 0xFFFF) {
-    case 9:
-    case 0x1B:
+    case RENDER_TASK_DIALOG_TEXT:
+    case RENDER_TASK_HIDDEN_TEXT:
         TextTask_Update(o, e);
         break;
-    case 8:
-        e->flags |= 2;
+    case RENDER_TASK_LAYOUT:
+        e->flags |= RENDER_TASK_MOVED;
         break;
     }
 }
@@ -318,10 +319,10 @@ FORCE_INLINE void UpdateText(MobLayout *o, RenderTask *e)
 FORCE_INLINE void UpdateMob(MobLayout *o, RenderTask *e)
 {
     switch (e->type & 0xFFFF) {
-    case 10:
-    case 18:
-    case 21:
-    case 29:
+    case RENDER_TASK_MOB:
+    case RENDER_TASK_MOB_UNUSED1:
+    case RENDER_TASK_MOB_UNUSED2:
+    case RENDER_TASK_DIALOG_MOB:
         MobTask_Update(o, (MobPart *)e);
         break;
     }
@@ -333,7 +334,7 @@ FORCE_INLINE void SwingWave(MobLayout *o, RenderTask *e, TaskWave *wave)
     wave->current = wave->amplitude * sinf(wave->angle * 0.017453292f);
     wave->angle += wave->speed * dt;
     wave->amplitude -= dt * (wave->amplitude - wave->amplitude * wave->damping);
-    e->flags |= 2;
+    e->flags |= RENDER_TASK_MOVED;
 }
 
 FORCE_INLINE void LoopTrack(MobLayout *o, RenderTask *e, TaskPosTrack *track)
@@ -343,53 +344,62 @@ FORCE_INLINE void LoopTrack(MobLayout *o, RenderTask *e, TaskPosTrack *track)
         track->current += track->to - track->from;
     if (track->current > track->to)
         track->current += track->from - track->to;
-    e->flags |= 2;
+    e->flags |= RENDER_TASK_MOVED;
 }
 
 FORCE_INLINE void StepRotation(MobLayout *o, RenderTask *e, TaskTrack *track, int j)
 {
     switch (j) {
-    case 0:
+    case TASK_ROTATE_SPIN:
         track->current += track->from * Fix(o->speed);
         track->current = Wrap(track->current);
-        e->flags |= 2;
+        e->flags |= RENDER_TASK_MOVED;
         break;
-    case 1:
-        LINEAR(track, 2) break;
-    case 2:
-        EASEIN(track, 4) break;
-    case 3:
-        EASEOUT(track, 8) break;
+    case TASK_ROTATE_LINEAR:
+        LINEAR(track, 1 << TASK_ROTATE_LINEAR);
+        break;
+    case TASK_ROTATE_EASE_IN:
+        EASEIN(track, 1 << TASK_ROTATE_EASE_IN);
+        break;
+    case TASK_ROTATE_EASE_OUT:
+        EASEOUT(track, 1 << TASK_ROTATE_EASE_OUT);
+        break;
     }
 }
 
 FORCE_INLINE void StepScale(MobLayout *o, RenderTask *e, TaskTrack *track, int j)
 {
     switch (j) {
-    case 0:
-        LINEAR(track, 1) break;
-    case 1:
-        EASEIN(track, 2) break;
-    case 2:
-        EASEOUT(track, 4) break;
+    case TASK_SCALE_LINEAR:
+        LINEAR(track, 1 << TASK_SCALE_LINEAR);
+        break;
+    case TASK_SCALE_EASE_IN:
+        EASEIN(track, 1 << TASK_SCALE_EASE_IN);
+        break;
+    case TASK_SCALE_EASE_OUT:
+        EASEOUT(track, 1 << TASK_SCALE_EASE_OUT);
+        break;
     }
 }
 
 FORCE_INLINE void StepPosition(MobLayout *o, RenderTask *e, TaskPosTrack *track, int j)
 {
     switch (j) {
-    case 0:
-        LINEAR(track, 1) break;
-    case 1:
-        EASEIN(track, 2) break;
-    case 2:
-        EASEOUT(track, 4) break;
-    case 3:
+    case TASK_MOVE_LINEAR:
+        LINEAR(track, 1 << TASK_MOVE_LINEAR);
+        break;
+    case TASK_MOVE_EASE_IN:
+        EASEIN(track, 1 << TASK_MOVE_EASE_IN);
+        break;
+    case TASK_MOVE_EASE_OUT:
+        EASEOUT(track, 1 << TASK_MOVE_EASE_OUT);
+        break;
+    case TASK_MOVE_LOOP:
         LoopTrack(o, e, track);
         break;
-    case 5:
+    case TASK_MOVE_SLIDE:
         track->current += track->offset * Fix(o->speed);
-        e->flags |= 2;
+        e->flags |= RENDER_TASK_MOVED;
         break;
     }
 }
@@ -403,8 +413,8 @@ FORCE_INLINE void BlinkToEnd(MobLayout *o, TaskColor *c)
     } else {
         c->time = 0;
         c->current.word = c->to.word;
-        c->flags &= ~2;
-        c->flags |= 4;
+        c->flags &= ~(1 << TASK_COLOR_BLINK_TO_END);
+        c->flags |= 1 << TASK_COLOR_BLINK_TO_START;
     }
 }
 
@@ -417,8 +427,8 @@ FORCE_INLINE void BlinkToStart(MobLayout *o, TaskColor *c)
     } else {
         c->time = 0;
         c->current.word = c->from.word;
-        c->flags &= ~4;
-        c->flags |= 2;
+        c->flags &= ~(1 << TASK_COLOR_BLINK_TO_START);
+        c->flags |= 1 << TASK_COLOR_BLINK_TO_END;
     }
 }
 
@@ -426,7 +436,7 @@ void RenderTask_UpdateAll(MobLayout *o)
 {
     for (int i = 0; i < o->count; i++) {
         RenderTask *e = &((RenderTask *)o->parts)[i];
-        if (!(e->flags & 1))
+        if (!(e->flags & RENDER_TASK_SHOWN))
             continue;
         int j, k, bits;
         TaskColor *c = &e->color;
@@ -434,26 +444,26 @@ void RenderTask_UpdateAll(MobLayout *o)
         for (j = 0; j < 4; j++) {
             if (bits & 1)
                 switch (j) {
-                case 0:
-                case 3: {
+                case TASK_COLOR_FADE:
+                case TASK_COLOR_FADE_THEN_CLEAR: {
                     c->time += o->speed;
                     int total = c->duration << 8;
                     if (c->time < total) {
                         LERP4(from, to)
-                    } else if (j == 3) {
+                    } else if (j == TASK_COLOR_FADE_THEN_CLEAR) {
                         RenderTask_Clear(e);
                         continue;
                     } else {
                         c->current.word = c->to.word;
-                        c->flags &= ~1;
+                        c->flags &= ~(1 << TASK_COLOR_FADE);
                     }
                     break;
                 }
-                case 1: {
+                case TASK_COLOR_BLINK_TO_END: {
                     BlinkToEnd(o, c);
                     break;
                 }
-                case 2: {
+                case TASK_COLOR_BLINK_TO_START: {
                     BlinkToStart(o, c);
                     break;
                 }
@@ -493,9 +503,9 @@ void RenderTask_UpdateAll(MobLayout *o)
             for (j = 0; j < 3; j++) {
                 if (bits & 1)
                     switch (j) {
-                    case 0:
-                    case 1:
-                    case 2: {
+                    case TASK_WAVE_POSITION:
+                    case TASK_WAVE_SCALE:
+                    case TASK_WAVE_ROTATION: {
                         SwingWave(o, e, wave);
                         break;
                     }
@@ -505,10 +515,10 @@ void RenderTask_UpdateAll(MobLayout *o)
         }
         UpdateText(o, e);
         if (e->parent != -1)
-            e->flags |= 2;
-        if (e->flags & 2) {
+            e->flags |= RENDER_TASK_MOVED;
+        if (e->flags & RENDER_TASK_MOVED) {
             RenderTask_BuildMatrix(o, i, e, 0);
-            e->flags &= ~2;
+            e->flags &= ~RENDER_TASK_MOVED;
         }
         UpdateMob(o, e);
     }
@@ -673,7 +683,7 @@ int RenderTask_DrawImage(MobLayout *mobLayout, RenderTask *item)
     if (item->color.current.a) {
         memcpy(&matrix, &item->matrix, sizeof(Mat4A));
         RenderTask_ApplyCamera(&matrix, item);
-        if (item->frame == 0x10003) {
+        if (item->frame == GFX_TEXTURE_PRIM_FILTER) {
             float step = 17.066668f;
             verts[0].z = 0.0f;
             verts[1].z = 0.0f;
@@ -821,7 +831,7 @@ static __inline Vec2A V2_Sub(float ax, float ay, float bx, float by)
 
 void RenderTask_ApplyCamera(Mat4A *matrix, RenderTask *task)
 {
-    if (task->flags & 0x20) {
+    if (task->flags & RENDER_TASK_USES_CAMERA) {
         Vec2A d;
         LayoutCamera *camera = (LayoutCamera *)g_LayoutCamera;
         float x = matrix->m[12];
@@ -914,7 +924,7 @@ int RenderTask_DrawScreenFrame(MobLayout *mobLayout, MobPart *mobPart)
     verts[2].y = 272.0f;
     verts[3].x = 3.0f;
     verts[3].y = 272.0f;
-    Gfx_DrawPoly(verts, 0.0f, 0.0f, 0x100, mobPart->flip, -1, layer, mobPart->priority);
+    Gfx_DrawPoly(verts, 0.0f, 0.0f, GFX_BLEND_ADD, mobPart->flip, -1, layer, mobPart->priority);
     verts[0].x = 3.0f;
     verts[0].y = 0.0f;
     verts[1].x = 477.0f;
@@ -923,7 +933,7 @@ int RenderTask_DrawScreenFrame(MobLayout *mobLayout, MobPart *mobPart)
     verts[2].y = 3.0f;
     verts[3].x = 477.0f;
     verts[3].y = 3.0f;
-    Gfx_DrawPoly(verts, 0.0f, 0.0f, 0x100, mobPart->flip, -1, layer, mobPart->priority);
+    Gfx_DrawPoly(verts, 0.0f, 0.0f, GFX_BLEND_ADD, mobPart->flip, -1, layer, mobPart->priority);
     verts[0].x = 477.0f;
     verts[0].y = 0.0f;
     verts[1].x = 480.0f;
@@ -932,7 +942,7 @@ int RenderTask_DrawScreenFrame(MobLayout *mobLayout, MobPart *mobPart)
     verts[2].y = 272.0f;
     verts[3].x = 480.0f;
     verts[3].y = 272.0f;
-    Gfx_DrawPoly(verts, 0.0f, 0.0f, 0x100, mobPart->flip, -1, layer, mobPart->priority);
+    Gfx_DrawPoly(verts, 0.0f, 0.0f, GFX_BLEND_ADD, mobPart->flip, -1, layer, mobPart->priority);
     verts[0].x = 3.0f;
     verts[0].y = 269.0f;
     verts[1].x = 477.0f;
@@ -941,7 +951,7 @@ int RenderTask_DrawScreenFrame(MobLayout *mobLayout, MobPart *mobPart)
     verts[2].y = 272.0f;
     verts[3].x = 477.0f;
     verts[3].y = 272.0f;
-    Gfx_DrawPoly(verts, 0.0f, 0.0f, 0x100, mobPart->flip, -1, layer, mobPart->priority);
+    Gfx_DrawPoly(verts, 0.0f, 0.0f, GFX_BLEND_ADD, mobPart->flip, -1, layer, mobPart->priority);
     SkillIcon *skillIcon = (SkillIcon *)SkillIcon_Get();
     if (skillIcon) {
         SkillIcon_RequestFromFrame(skillIcon);
@@ -959,7 +969,7 @@ void RenderTask_Draw(MobLayout *mobLayout, RenderTask *element)
         Mat4A matrix;
         TexColorVertex verts[4];
         memcpy(&matrix, &element->matrix, 0x40);
-        if (element->flags & 0x20) {
+        if (element->flags & RENDER_TASK_USES_CAMERA) {
             Vec2W a, b, d, q;
             d.x = matrix.m[12] - ((LayoutCamera *)g_LayoutCamera)->pos.x;
             d.y = matrix.m[13] - ((LayoutCamera *)g_LayoutCamera)->pos.y;
@@ -973,7 +983,7 @@ void RenderTask_Draw(MobLayout *mobLayout, RenderTask *element)
             element->position[1].base = matrix.m[13];
             element->position[2].base = matrix.m[14];
         }
-        if (element->color.current.a && !(element->flags & 4)) {
+        if (element->color.current.a && !(element->flags & RENDER_TASK_NO_IMAGE)) {
             TexRef *texRef = TexBank_GetImage(element->frame);
             if (texRef) {
                 int i;
@@ -1019,7 +1029,7 @@ void RenderTask_Draw(MobLayout *mobLayout, RenderTask *element)
                 verts[2].v = texRef->height;
                 verts[3].u = texRef->width;
                 verts[3].v = texRef->height;
-                if (texRef->texture && (texRef->texture->image->flags & 1))
+                if (texRef->texture && (texRef->texture->image->flags & TEX_IMAGE_TILED))
                     Gfx_DrawTiledImage(0.0f, 0.0f, verts, element->blend, element->flip, element->frame,
                         mobLayout->layer, element->priority);
                 else

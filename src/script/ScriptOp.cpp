@@ -192,8 +192,8 @@ int *ScriptOp_RenderPos(Script *script)
         int j = Script_Arg(script, script->pc[2]);
         int v = Script_Arg(script, script->pc[3]);
         script->owner->tasks[i].position[j].base = script->owner->tasks[i].position[j].current = (float)v;
-        script->owner->tasks[i].position[j].flags |= 0x80000000;
-        script->owner->tasks[i].flags |= 3;
+        script->owner->tasks[i].position[j].flags |= TASK_TRACK_USED;
+        script->owner->tasks[i].flags |= RENDER_TASK_SHOWN | RENDER_TASK_MOVED;
         script->pc += 4;
         break;
     }
@@ -202,7 +202,7 @@ int *ScriptOp_RenderPos(Script *script)
         int b = Script_Arg(script, script->pc[2]);
         int c = Script_Arg(script, script->pc[3]);
         int d = Script_Arg(script, script->pc[4]);
-        RenderTask_AnimatePos(script, a, b, c, d, 0);
+        RenderTask_AnimatePos(script, a, b, c, d, TASK_MOVE_LINEAR);
         script->pc += 5;
         break;
     }
@@ -211,7 +211,7 @@ int *ScriptOp_RenderPos(Script *script)
         int b = Script_Arg(script, script->pc[2]);
         int c = Script_Arg(script, script->pc[3]);
         int d = Script_Arg(script, script->pc[4]);
-        RenderTask_AnimatePos(script, a, b, c, d, 1);
+        RenderTask_AnimatePos(script, a, b, c, d, TASK_MOVE_EASE_IN);
         script->pc += 5;
         break;
     }
@@ -220,7 +220,7 @@ int *ScriptOp_RenderPos(Script *script)
         int b = Script_Arg(script, script->pc[2]);
         int c = Script_Arg(script, script->pc[3]);
         int d = Script_Arg(script, script->pc[4]);
-        RenderTask_AnimatePos(script, a, b, c, d, 2);
+        RenderTask_AnimatePos(script, a, b, c, d, TASK_MOVE_EASE_OUT);
         script->pc += 5;
         break;
     }
@@ -233,9 +233,9 @@ int *ScriptOp_RenderPos(Script *script)
         script->owner->tasks[i].position[j].from = (float)x;
         script->owner->tasks[i].position[j].to = (float)y;
         script->owner->tasks[i].position[j].offset = (float)z;
-        script->owner->tasks[i].position[j].flags &= ~0x3F;
-        script->owner->tasks[i].position[j].flags |= 0x80000008;
-        script->owner->tasks[i].flags |= 1;
+        script->owner->tasks[i].position[j].flags &= ~TASK_MOVE_ALL;
+        script->owner->tasks[i].position[j].flags |= TASK_TRACK_USED | (1 << TASK_MOVE_LOOP);
+        script->owner->tasks[i].flags |= RENDER_TASK_SHOWN;
         script->pc += 6;
         break;
     }
@@ -244,9 +244,9 @@ int *ScriptOp_RenderPos(Script *script)
         int j = Script_Arg(script, script->pc[2]);
         int z = Script_Arg(script, script->pc[3]);
         script->owner->tasks[i].position[j].offset = (float)z;
-        script->owner->tasks[i].position[j].flags &= ~0x3F;
-        script->owner->tasks[i].position[j].flags |= 0x80000020;
-        script->owner->tasks[i].flags |= 1;
+        script->owner->tasks[i].position[j].flags &= ~TASK_MOVE_ALL;
+        script->owner->tasks[i].position[j].flags |= TASK_TRACK_USED | (1 << TASK_MOVE_SLIDE);
+        script->owner->tasks[i].flags |= RENDER_TASK_SHOWN;
         script->pc += 4;
         break;
     }
@@ -259,9 +259,9 @@ int *ScriptOp_RenderPos(Script *script)
         script->owner->tasks[i].position[j].from = (float)x;
         script->owner->tasks[i].position[j].to = (float)y;
         script->owner->tasks[i].position[j].offset = (float)z / 100.0f;
-        script->owner->tasks[i].position[j].flags &= ~0x3F;
-        script->owner->tasks[i].position[j].flags |= 0x80000008;
-        script->owner->tasks[i].flags |= 1;
+        script->owner->tasks[i].position[j].flags &= ~TASK_MOVE_ALL;
+        script->owner->tasks[i].position[j].flags |= TASK_TRACK_USED | (1 << TASK_MOVE_LOOP);
+        script->owner->tasks[i].flags |= RENDER_TASK_SHOWN;
         script->pc += 6;
         break;
     }
@@ -286,9 +286,9 @@ int *ScriptOp_RenderScale(Script *script)
         int j = Script_Arg(script, script->pc[2]);
         int v = Script_Arg(script, script->pc[3]);
         script->owner->tasks[i].scale[j].current = (float)v;
-        script->owner->tasks[i].scale[j].flags &= ~7;
-        script->owner->tasks[i].scale[j].flags |= 0x80000000;
-        script->owner->tasks[i].flags |= 3;
+        script->owner->tasks[i].scale[j].flags &= ~TASK_SCALE_ALL;
+        script->owner->tasks[i].scale[j].flags |= TASK_TRACK_USED;
+        script->owner->tasks[i].flags |= RENDER_TASK_SHOWN | RENDER_TASK_MOVED;
         pc = script->pc + 4;
         script->pc = pc;
         break;
@@ -299,7 +299,7 @@ int *ScriptOp_RenderScale(Script *script)
         int c = Script_Arg(script, script->pc[3]);
         int d = Script_Arg(script, script->pc[4]);
         int e = Script_Arg(script, script->pc[5]);
-        RenderTask_AnimateScale(script, a, b, c, d, e, 0);
+        RenderTask_AnimateScale(script, a, b, c, d, e, TASK_SCALE_LINEAR);
         pc = script->pc + 6;
         script->pc = pc;
         break;
@@ -310,7 +310,7 @@ int *ScriptOp_RenderScale(Script *script)
         int c = Script_Arg(script, script->pc[3]);
         int d = Script_Arg(script, script->pc[4]);
         int e = Script_Arg(script, script->pc[5]);
-        RenderTask_AnimateScale(script, a, b, c, d, e, 1);
+        RenderTask_AnimateScale(script, a, b, c, d, e, TASK_SCALE_EASE_IN);
         pc = script->pc + 6;
         script->pc = pc;
         break;
@@ -321,7 +321,7 @@ int *ScriptOp_RenderScale(Script *script)
         int c = Script_Arg(script, script->pc[3]);
         int d = Script_Arg(script, script->pc[4]);
         int e = Script_Arg(script, script->pc[5]);
-        RenderTask_AnimateScale(script, a, b, c, d, e, 2);
+        RenderTask_AnimateScale(script, a, b, c, d, e, TASK_SCALE_EASE_OUT);
         pc = script->pc + 6;
         script->pc = pc;
         break;
@@ -339,9 +339,9 @@ int *ScriptOp_RenderRot(Script *script)
         int j = Script_Arg(script, script->pc[2]);
         int v = Script_Arg(script, script->pc[3]);
         script->owner->tasks[i].rotation[j].current = (float)v;
-        script->owner->tasks[i].rotation[j].flags &= ~0xF;
-        script->owner->tasks[i].rotation[j].flags |= 0x80000000;
-        script->owner->tasks[i].flags |= 3;
+        script->owner->tasks[i].rotation[j].flags &= ~TASK_ROTATE_ALL;
+        script->owner->tasks[i].rotation[j].flags |= TASK_TRACK_USED;
+        script->owner->tasks[i].flags |= RENDER_TASK_SHOWN | RENDER_TASK_MOVED;
         pc = script->pc + 4;
         script->pc = pc;
         break;
@@ -351,9 +351,9 @@ int *ScriptOp_RenderRot(Script *script)
         int j = Script_Arg(script, script->pc[2]);
         int v = Script_Arg(script, script->pc[3]);
         script->owner->tasks[i].rotation[j].from = (float)v;
-        script->owner->tasks[i].rotation[j].flags &= ~0xF;
-        script->owner->tasks[i].rotation[j].flags |= 0x80000001;
-        script->owner->tasks[i].flags |= 1;
+        script->owner->tasks[i].rotation[j].flags &= ~TASK_ROTATE_ALL;
+        script->owner->tasks[i].rotation[j].flags |= TASK_TRACK_USED | (1 << TASK_ROTATE_SPIN);
+        script->owner->tasks[i].flags |= RENDER_TASK_SHOWN;
         pc = script->pc + 4;
         script->pc = pc;
         break;
@@ -363,7 +363,7 @@ int *ScriptOp_RenderRot(Script *script)
         int b = Script_Arg(script, script->pc[2]);
         int c = Script_Arg(script, script->pc[3]);
         int d = Script_Arg(script, script->pc[4]);
-        RenderTask_AnimateRot(script, angle, b, c, d, 1);
+        RenderTask_AnimateRot(script, angle, b, c, d, TASK_ROTATE_LINEAR);
         pc = script->pc + 5;
         script->pc = pc;
         break;
@@ -373,7 +373,7 @@ int *ScriptOp_RenderRot(Script *script)
         int b = Script_Arg(script, script->pc[2]);
         int c = Script_Arg(script, script->pc[3]);
         int d = Script_Arg(script, script->pc[4]);
-        RenderTask_AnimateRot(script, angle, b, c, d, 2);
+        RenderTask_AnimateRot(script, angle, b, c, d, TASK_ROTATE_EASE_IN);
         pc = script->pc + 5;
         script->pc = pc;
         break;
@@ -383,7 +383,7 @@ int *ScriptOp_RenderRot(Script *script)
         int b = Script_Arg(script, script->pc[2]);
         int c = Script_Arg(script, script->pc[3]);
         int d = Script_Arg(script, script->pc[4]);
-        RenderTask_AnimateRot(script, angle, b, c, d, 3);
+        RenderTask_AnimateRot(script, angle, b, c, d, TASK_ROTATE_EASE_OUT);
         pc = script->pc + 5;
         script->pc = pc;
         break;
@@ -400,7 +400,7 @@ int *ScriptOp_RenderAnim(Script *script)
         int i = Script_Arg(script, script->pc[1]);
         int v = Script_Arg(script, script->pc[2]);
         ((MobPart *)script->owner->tasks)[i].color.word = v;
-        ((MobPart *)script->owner->tasks)[i].flags |= 1;
+        ((MobPart *)script->owner->tasks)[i].flags |= RENDER_TASK_SHOWN;
         pc = script->pc + 3;
         script->pc = pc;
         break;
@@ -413,9 +413,9 @@ int *ScriptOp_RenderAnim(Script *script)
         ((MobPart *)script->owner->tasks)[i].colorTo.word = colorTo;
         ((MobPart *)script->owner->tasks)[i].colorDuration = duration;
         ((MobPart *)script->owner->tasks)[i].colorTime = 0;
-        ((MobPart *)script->owner->tasks)[i].colorFlags &= ~0xF;
-        ((MobPart *)script->owner->tasks)[i].colorFlags |= 1;
-        ((MobPart *)script->owner->tasks)[i].flags |= 1;
+        ((MobPart *)script->owner->tasks)[i].colorFlags &= ~TASK_COLOR_ALL;
+        ((MobPart *)script->owner->tasks)[i].colorFlags |= 1 << TASK_COLOR_FADE;
+        ((MobPart *)script->owner->tasks)[i].flags |= RENDER_TASK_SHOWN;
         pc = script->pc + 4;
         script->pc = pc;
         break;
@@ -428,9 +428,9 @@ int *ScriptOp_RenderAnim(Script *script)
         ((MobPart *)script->owner->tasks)[i].colorTo.word = colorTo;
         ((MobPart *)script->owner->tasks)[i].colorDuration = duration;
         ((MobPart *)script->owner->tasks)[i].colorTime = 0;
-        ((MobPart *)script->owner->tasks)[i].colorFlags &= ~0xF;
-        ((MobPart *)script->owner->tasks)[i].colorFlags |= 2;
-        ((MobPart *)script->owner->tasks)[i].flags |= 1;
+        ((MobPart *)script->owner->tasks)[i].colorFlags &= ~TASK_COLOR_ALL;
+        ((MobPart *)script->owner->tasks)[i].colorFlags |= 1 << TASK_COLOR_BLINK_TO_END;
+        ((MobPart *)script->owner->tasks)[i].flags |= RENDER_TASK_SHOWN;
         pc = script->pc + 4;
         script->pc = pc;
         break;
@@ -443,9 +443,9 @@ int *ScriptOp_RenderAnim(Script *script)
         ((MobPart *)script->owner->tasks)[i].colorTo.word = colorTo;
         ((MobPart *)script->owner->tasks)[i].colorDuration = duration;
         ((MobPart *)script->owner->tasks)[i].colorTime = 0;
-        ((MobPart *)script->owner->tasks)[i].colorFlags &= ~0xF;
-        ((MobPart *)script->owner->tasks)[i].colorFlags |= 8;
-        ((MobPart *)script->owner->tasks)[i].flags |= 1;
+        ((MobPart *)script->owner->tasks)[i].colorFlags &= ~TASK_COLOR_ALL;
+        ((MobPart *)script->owner->tasks)[i].colorFlags |= 1 << TASK_COLOR_FADE_THEN_CLEAR;
+        ((MobPart *)script->owner->tasks)[i].flags |= RENDER_TASK_SHOWN;
         pc = script->pc + 4;
         script->pc = pc;
         break;

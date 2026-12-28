@@ -50,7 +50,7 @@ void LoadScreen_LoadAssets(void)
     mob = Mob_CreateOrFail(1, (Script *)layoutIdForMob, -1, 0, 0);
     g_LoadScreen->mob = mob;
     *((Mob *)g_LoadScreen->mob)->packs = 0x11;
-    ((Mob *)g_LoadScreen->mob)->flags |= 1;
+    ((Mob *)g_LoadScreen->mob)->flags |= MOB_LOOPS;
     Mob_Play((Mob *)g_LoadScreen->mob, -1, 0, 0);
     LayoutMob_SetLayer((Mob *)g_LoadScreen->mob, 4);
 }

@@ -17,7 +17,7 @@ char *MobAnim_GetTrackKeys(MobAnim *mobAnim, int trackIndex)
     for (i = 0; i < trackIndex; i++)
         keyCount += mobAnim->tracks[i].keyCount;
     base = (char *)(mobAnim->trackCount * 8 + (int)mobAnim) + 0x10;
-    if (mobAnim->flags & 2)
+    if (mobAnim->flags & MOB_ANIM_FULL_KEYS)
         return base + keyCount * sizeof(MobKey);
     return base + keyCount * sizeof(MobKeyShort);
 }

@@ -139,7 +139,7 @@ void AreaRoute_Update(AreaRoute *areaRoute)
             areaRoute->step = 13;
             break;
         case 13:
-            if (((Mob *)areaRoute->mob)->flags & 2) {
+            if (((Mob *)areaRoute->mob)->flags & MOB_ENDED) {
                 areaRoute->done = 1;
                 areaRoute->state = 20;
                 return;

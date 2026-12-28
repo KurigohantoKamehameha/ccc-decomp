@@ -23,9 +23,18 @@ typedef struct MobKey {
     int flags;
 } MobKey;
 
+enum MobKeyFlag {
+    MOB_KEY_CHANGED = 0x10000
+};
+
 enum MobFlag {
     MOB_LOOPS = 1,
-    MOB_ENDED = 2
+    MOB_ENDED = 2,
+    MOB_ROOT_MOTION = 4,
+    MOB_SCALED = 8,
+    MOB_SHARES_KEYS = 0x10,
+    MOB_BACKWARDS = 0x20,
+    MOB_JUST_LOOPED = 0x40
 };
 
 typedef struct Mob {

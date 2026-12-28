@@ -41,11 +41,11 @@ FORCE_INLINE void SetTaskLayout(Script *script)
     int i = Script_Arg(script, script->pc[1]);
     int id = Script_Arg(script, script->pc[2]);
     int shared = Script_Arg(script, script->pc[3]);
-    script->owner->tasks[i].type = 10;
+    script->owner->tasks[i].type = RENDER_TASK_MOB;
     script->owner->tasks[i].data = LayoutRes_Get(id, shared);
     script->owner->tasks[i].param = 0;
     if (id == 0x34 || id == 0x35)
-        script->owner->tasks[i].type = 0x1D;
+        script->owner->tasks[i].type = RENDER_TASK_DIALOG_MOB;
     script->pc += 4;
 }
 

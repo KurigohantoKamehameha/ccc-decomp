@@ -21,7 +21,7 @@ void Mob_UpdateParts(MobLayout *mobLayout, int unused, Mat4 *matrix, Mat4 *out)
     int i;
     for (i = 0; i < mobLayout->count; i++) {
         RenderTask *task = &((RenderTask *)mobLayout->parts)[i];
-        if (task->flags & 1) {
+        if (task->flags & RENDER_TASK_SHOWN) {
             RenderTask_BuildMatrix(mobLayout, i, task, 0);
             if (i == 0) {
                 if (out)
@@ -40,7 +40,7 @@ void Mob_UpdateParts(MobLayout *mobLayout, int unused, Mat4 *matrix, Mat4 *out)
 
 int Mob_GetTrackLength(Mob *mob, MobAnim *mobAnim, int trackIndex)
 {
-    int isWide = mobAnim->flags & 2;
+    int isWide = mobAnim->flags & MOB_ANIM_FULL_KEYS;
     MobAnimTrack *track = &mobAnim->tracks[trackIndex];
     char *keys = (char *)track->keys;
     int keyCount = track->keyCount;
@@ -64,7 +64,7 @@ void Mob_FindKeys(Mob *mob, MobAnim *anim, int idx, void *prev, void *next, int 
     int i;
     void *prevKey = 0, *nextKey = 0;
     int prevOff = 0, nextOff = 0;
-    int wide = anim->flags & 2;
+    int wide = anim->flags & MOB_ANIM_FULL_KEYS;
     ShortTrack *track = (ShortTrack *)&anim->tracks[idx];
     int count = track->keyCount;
     if (wide) {
@@ -130,7 +130,7 @@ int Mob_Play(Mob *mob, int anim, int frame, int loop)
 {
     int result;
     if (loop) {
-        mob->flags |= 0x20;
+        mob->flags |= MOB_BACKWARDS;
         loop = 0;
         result = (int)Mob_StartAnim(mob, anim, frame, loop);
         if (mob == 0)
@@ -138,7 +138,7 @@ int Mob_Play(Mob *mob, int anim, int frame, int loop)
         Mob_SetTime(mob, -1);
         return result;
     }
-    mob->flags &= ~0x20;
+    mob->flags &= ~MOB_BACKWARDS;
     return (int)Mob_StartAnim(mob, anim, frame, 0);
 fail:
     return 0;
@@ -270,7 +270,7 @@ MobAnimEntry *Mob_StartAnim(Mob *mob, int pack, int id, int frame)
     } else
         entry = (MobAnimEntry *)ResTable_GetItem(mob->packs[pack], id);
     if (entry) {
-        if (((int)mob->flags) & 4) {
+        if (((int)mob->flags) & MOB_ROOT_MOTION) {
             Mat44A a, b;
             Vfpu_Mat4Identity(&a);
             if (((MobAnimEntry *)mob->anim)) {
@@ -307,16 +307,16 @@ MobAnimEntry *Mob_StartAnim(Mob *mob, int pack, int id, int frame)
         if (((MobAnimEntry *)mob->anim))
             for (i = 0; i < script->taskCount; i++) {
                 MobPart *part = &((MobPart *)script->tasks)[i];
-                if (part->flags & 1) {
-                    if (((MobAnimEntry *)mob->anim)->anim->flags & 2)
+                if (part->flags & RENDER_TASK_SHOWN) {
+                    if (((MobAnimEntry *)mob->anim)->anim->flags & MOB_ANIM_FULL_KEYS)
                         Apply4(mob, part, ((MobKey *)mob->keys), ((MobAnimEntry *)mob->anim)->anim, i, mob->time);
                     else
                         Apply4(mob, part, ((MobKey *)mob->keys), ((MobAnimEntry *)mob->anim)->anim, i, mob->time);
-                    ((MobKey *)mob->keys)[i].flags |= 0x10000;
+                    ((MobKey *)mob->keys)[i].flags |= MOB_KEY_CHANGED;
                 }
             }
     }
-    mob->flags &= ~2;
+    mob->flags &= ~MOB_ENDED;
     return ((MobAnimEntry *)mob->anim);
 }
 
@@ -336,47 +336,47 @@ void Mob_Update(Mob *mob)
     int i;
     if (!((MobAnimEntry *)mob->anim))
         return;
-    if (((int)mob->flags) & 0x20) {
+    if (((int)mob->flags) & MOB_BACKWARDS) {
         mob->time -= mob->step;
-        mob->flags &= ~0x40;
+        mob->flags &= ~MOB_JUST_LOOPED;
         if (mob->time <= 0) {
-            if (((int)mob->flags) & 1) {
+            if (((int)mob->flags) & MOB_LOOPS) {
                 mob->time = (((MobAnimEntry *)mob->anim)->anim->length + mob->extraFrames) << 8;
-                if (((int)mob->flags) & 4) {
+                if (((int)mob->flags) & MOB_ROOT_MOTION) {
                     memcpy(&a, ((Mat44A *)&mob->matrix), sizeof(Mat44A));
                     Vfpu_Mat4Mul(&a, &a, (Mat44A *)((MobPart *)script->tasks)->mtx);
                     memcpy(((Mat44A *)&mob->matrix), &a, sizeof(Mat44A));
                 }
-                mob->flags |= 0x40;
+                mob->flags |= MOB_JUST_LOOPED;
             } else {
                 mob->time = 0;
-                mob->flags |= 2;
+                mob->flags |= MOB_ENDED;
             }
         }
     } else {
         int end;
         mob->time += mob->step;
-        mob->flags &= ~0x40;
+        mob->flags &= ~MOB_JUST_LOOPED;
         end = (((MobAnimEntry *)mob->anim)->anim->length + mob->extraFrames) << 8;
         if (mob->time >= end) {
-            if (((int)mob->flags) & 1) {
+            if (((int)mob->flags) & MOB_LOOPS) {
                 mob->time = 0;
-                if (((int)mob->flags) & 4) {
+                if (((int)mob->flags) & MOB_ROOT_MOTION) {
                     memcpy(&a, ((Mat44A *)&mob->matrix), sizeof(Mat44A));
                     Vfpu_Mat4Mul(&a, &a, (Mat44A *)((MobPart *)script->tasks)->mtx);
                     memcpy(((Mat44A *)&mob->matrix), &a, sizeof(Mat44A));
                 }
-                mob->flags |= 0x40;
+                mob->flags |= MOB_JUST_LOOPED;
             } else {
                 mob->time = end;
-                mob->flags |= 2;
+                mob->flags |= MOB_ENDED;
             }
         }
     }
     for (i = 0; i < script->taskCount; i++) {
         MobPart *part = &((MobPart *)script->tasks)[i];
-        if (part->flags & 1) {
-            if (((MobAnimEntry *)mob->anim)->anim->flags & 2)
+        if (part->flags & RENDER_TASK_SHOWN) {
+            if (((MobAnimEntry *)mob->anim)->anim->flags & MOB_ANIM_FULL_KEYS)
                 Apply(mob, part, ((MobAnimEntry *)mob->anim)->anim, i, mob->time, ((MobKey *)mob->keys));
             else
                 Apply(mob, part, ((MobAnimEntry *)mob->anim)->anim, i, mob->time, ((MobKey *)mob->keys));
@@ -389,7 +389,7 @@ void Mob_DrawParts(MobLayout *mobLayout, float x, float y, int c, int d)
     int i;
     for (i = 0; i < mobLayout->count; i++) {
         struct RenderTask *task = &((struct RenderTask *)mobLayout->parts)[i];
-        if ((task->flags & 1) && Layout_DrawFrame(mobLayout, (MobPart *)task, c, d, x, y) == 2)
+        if ((task->flags & RENDER_TASK_SHOWN) && Layout_DrawFrame(mobLayout, (MobPart *)task, c, d, x, y) == 2)
             return;
     }
 }
@@ -403,7 +403,7 @@ void Mob_SetFrame(Script *script, int frame)
 {
     int i;
     for (i = 0; i < script->taskCount; i++) {
-        if (script->tasks[i].flags & 1)
+        if (script->tasks[i].flags & RENDER_TASK_SHOWN)
             script->tasks[i].frame = frame << 16;
     }
 }
@@ -504,7 +504,7 @@ void Mob_SetPartOffset(Script *script, int part, const void *offset)
         RenderTask *task = &script->tasks[part];
         task->position[0].offset = src->x;
         task->position[1].offset = src->y;
-        task->flags |= 0x2000;
+        task->flags |= RENDER_TASK_HAS_OFFSET;
     }
 }
 
@@ -515,14 +515,14 @@ void Mob_MoveRootParts(Script *script, const Vec3A *offset)
         return;
     for (i = 0; i < script->taskCount; i++) {
         RenderTask *part = &script->tasks[i];
-        if ((part->flags & 1) && part->parent == -1) {
+        if ((part->flags & RENDER_TASK_SHOWN) && part->parent == -1) {
             part->position[0].current += offset->x;
             part->position[0].base = part->position[0].current;
             part->position[1].current += offset->y;
             part->position[1].base = part->position[1].current;
             part->position[2].current += offset->z;
             part->position[2].base = part->position[2].current;
-            part->flags |= 2;
+            part->flags |= RENDER_TASK_MOVED;
         }
     }
 }
@@ -531,7 +531,7 @@ void Mob_SetPartImage(Script *script, int part, int index, int image)
 {
     if (script && script->tasks && part >= 0 && part < script->taskCount) {
         RenderTask *task = &script->tasks[part];
-        if (task->flags & 1) {
+        if (task->flags & RENDER_TASK_SHOWN) {
             int n = index * 3 + 2;
             ((int *)task->data)[n] = image;
         }
@@ -545,7 +545,7 @@ int Mob_GetPartImage(Script *script, int part, int index)
     if (!script || !script->tasks || part < 0 || index < 0)
         return -1;
     task = &script->tasks[part];
-    if (!(task->flags & 1))
+    if (!(task->flags & RENDER_TASK_SHOWN))
         return -1;
     n = index * 3 + 2;
     return ((int *)task->data)[n];
@@ -641,7 +641,7 @@ Mob *Mob_CreateOrFail(int slots, Script *script, int cap, unsigned int flags, vo
         cap = layout->count;
     p->flags = flags;
     p->layout = script;
-    if (!(flags & 0x10)) {
+    if (!(flags & MOB_SHARES_KEYS)) {
         unsigned int size = cap * sizeof(MobKey);
         p->keys = (MobKey *)Mem_NewArray(size);
         memset(p->keys, 0, size);
@@ -672,7 +672,7 @@ void Mob_Delete(Mob *mob)
     if (mob) {
         if (mob->packs)
             Mem_FreeHeap3(mob->packs);
-        if (!(mob->flags & 0x10) && mob->keys)
+        if (!(mob->flags & MOB_SHARES_KEYS) && mob->keys)
             Mem_FreeHeap3(mob->keys);
         Mem_Free(mob);
     }
@@ -716,7 +716,7 @@ MobKey *Mob_SampleTrack(Mob *mob, MobKey *key, MobAnim *anim, int track, int tim
             length = 1.0f;
         length *= 256.0f;
         float elapsed = time - (fromTime << 8);
-        if (anim->flags & 2)
+        if (anim->flags & MOB_ANIM_FULL_KEYS)
             Mob_LerpKey(mob, &mixed.key, from, to, length, elapsed);
         else
             Mob_LerpWideKey(mob, &mixed.key, from, to, length, elapsed);
@@ -729,24 +729,24 @@ MobKey *Mob_SampleTrack(Mob *mob, MobKey *key, MobAnim *anim, int track, int tim
             mixed.key.drawOrder = from->drawOrder;
             mixed.key.imageIndex = from->imageIndex;
         }
-        if ((mob->flags & 8) && (track == 0 || track == 1 || track == 2)) {
+        if ((mob->flags & MOB_SCALED) && (track == 0 || track == 1 || track == 2)) {
             mixed.key.x *= mob->scale;
             mixed.key.y *= mob->scale;
         }
         if (mixed.key.x == key->x && mixed.key.y == key->y && mixed.key.scaleX == key->scaleX &&
             mixed.key.scaleY == key->scaleY && mixed.key.rotX == key->rotX && mixed.key.rotY == key->rotY &&
             mixed.key.rotZ == key->rotZ) {
-            key->flags = mixed.key.flags | (key->flags & 0x10000);
+            key->flags = mixed.key.flags | (key->flags & MOB_KEY_CHANGED);
             key->color.word = mixed.key.color.word;
             key->color2 = mixed.key.color2;
             key->drawOrder = mixed.key.drawOrder;
             key->imageIndex = mixed.key.imageIndex;
         } else {
             *(MobKeySample *)key = mixed;
-            key->flags |= 0x10000;
+            key->flags |= MOB_KEY_CHANGED;
         }
     } else {
-        key->flags |= 0x10000;
+        key->flags |= MOB_KEY_CHANGED;
     }
     return from;
 }
@@ -770,7 +770,7 @@ int MobTask_Update(MobLayout *mobLayout, MobPart *mobPart)
     Mat4A *mat = ((Mat4A *)&mobPart->mtx);
     if (mob) {
         memcpy(&b, mat, 0x40);
-        if (mobPart->flags & 0x20) {
+        if (mobPart->flags & RENDER_TASK_USES_CAMERA) {
             Vec2A p;
             p.x = b.m[12];
             p.y = b.m[13];
@@ -788,21 +788,21 @@ int MobTask_Update(MobLayout *mobLayout, MobPart *mobPart)
     }
     for (int i = 0; i < layout->count; i++) {
         RenderTask *task = &((RenderTask *)layout->parts)[i];
-        if (!(task->flags & 1))
+        if (!(task->flags & RENDER_TASK_SHOWN))
             continue;
         Mat4A *parentMat;
         if (task->link != -1) {
             RenderTask *parent = &((RenderTask *)mobLayout->parts)[task->link];
             parentMat = ((Mat4A *)&parent->matrix);
-            if (task->flags & 0x400)
+            if (task->flags & RENDER_TASK_LINKED_FRAME)
                 task->frame = parent->frame;
             if (keys)
-                keys[i].flags |= 0x10000;
+                keys[i].flags |= MOB_KEY_CHANGED;
         } else {
             parentMat = 0;
         }
         RenderTask_BuildMatrix(layout, i, task, parentMat);
-        if (mobPart->flags & 0x800) {
+        if (mobPart->flags & RENDER_TASK_MOVES_MOB_PARTS) {
             Mat4A c;
             memcpy(&c, mat, 0x40);
             memcpy(&a, ((Mat4A *)&task->matrix), 0x40);

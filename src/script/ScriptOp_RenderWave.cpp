@@ -16,7 +16,7 @@ int *ScriptOp_RenderWave(Script *script)
         int d = Script_Arg(script, script->pc[4]);
         int e = Script_Arg(script, script->pc[5]);
         int f = Script_Arg(script, script->pc[6]);
-        RenderTask_StartWave(script, a, b, c, d, e, f, 0);
+        RenderTask_StartWave(script, a, b, c, d, e, f, TASK_WAVE_POSITION);
         pc = script->pc + 7;
         script->pc = pc;
         break;
@@ -28,7 +28,7 @@ int *ScriptOp_RenderWave(Script *script)
         int d = Script_Arg(script, script->pc[4]);
         int e = Script_Arg(script, script->pc[5]);
         int f = Script_Arg(script, script->pc[6]);
-        RenderTask_StartWave(script, a, b, c, d, e, f, 1);
+        RenderTask_StartWave(script, a, b, c, d, e, f, TASK_WAVE_SCALE);
         pc = script->pc + 7;
         script->pc = pc;
         break;
@@ -40,7 +40,7 @@ int *ScriptOp_RenderWave(Script *script)
         int d = Script_Arg(script, script->pc[4]);
         int e = Script_Arg(script, script->pc[5]);
         int f = Script_Arg(script, script->pc[6]);
-        RenderTask_StartWave(script, a, b, c, d, e, f, 2);
+        RenderTask_StartWave(script, a, b, c, d, e, f, TASK_WAVE_ROTATION);
         pc = script->pc + 7;
         script->pc = pc;
         break;

@@ -1,6 +1,11 @@
 #ifndef GAME_MOB_ANIM_H
 #define GAME_MOB_ANIM_H
 
+// Without it the tracks hold MobKeyShort keys.
+enum MobAnimFlag {
+    MOB_ANIM_FULL_KEYS = 2
+};
+
 typedef struct MobKeyShort {
     int time;
     char pad4[0x24];

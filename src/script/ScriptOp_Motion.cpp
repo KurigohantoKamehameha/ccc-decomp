@@ -143,7 +143,7 @@ FORCE_INLINE void RestartText(Script *script, int i, int &count)
 FORCE_INLINE void StartText(Script *script, int &count)
 {
     int i = Script_Arg(script, script->pc[1]);
-    script->owner->tasks[i].type = 9;
+    script->owner->tasks[i].type = RENDER_TASK_DIALOG_TEXT;
     script->owner->tasks[i].data = CodeAddress(script, 2);
     script->owner->tasks[i].param = (void *)CodeAddress(script, 3);
     RestartText(script, i, count);

@@ -55,15 +55,15 @@ void FieldScreen_StartFade(int fromColor, int toColor, int duration, int layer)
     layout = ((MobLayout *)&scene->script);
     task = (struct RenderTask *)(((char *)((Script *)layout->parentScript)->tasks) + 0x8AC0);
     RenderTask_Clear(task);
-    task->type = 2;
+    task->type = RENDER_TASK_IMAGE;
     task->param = (void *)0x1E0;
     task->param2 = 0x110;
     task->position[0].current = 240.0f;
     task->position[0].base = 240.0f;
     task->position[1].current = 136.0f;
     task->position[1].base = 136.0f;
-    task->position[0].flags |= 0x80000000;
-    task->position[1].flags |= 0x80000000;
+    task->position[0].flags |= TASK_TRACK_USED;
+    task->position[1].flags |= TASK_TRACK_USED;
     task->color.from.word = fromColor;
     task->color.to.word = toColor;
     task->color.duration = duration;
@@ -71,8 +71,8 @@ void FieldScreen_StartFade(int fromColor, int toColor, int duration, int layer)
     task->color.current.word = task->color.from.word;
     task->priority = 0xF;
     layout->layer = layer;
-    task->color.flags |= 1;
-    task->flags |= 3;
+    task->color.flags |= 1 << TASK_COLOR_FADE;
+    task->flags |= RENDER_TASK_SHOWN | RENDER_TASK_MOVED;
     RenderTask_BuildMatrix(layout, 0x4A, task, 0);
 }
 
@@ -81,7 +81,7 @@ int FieldScreen_IsFadeDone(void)
     Script *script = (Script *)Field_GetScript();
     if (script) {
         RenderTask *tasks = script->owner->tasks;
-        if (tasks[0x4A].color.flags & 1) {
+        if (tasks[0x4A].color.flags & (1 << TASK_COLOR_FADE)) {
             RenderTask *task = &tasks[0x4A];
             return task->color.time == (task->color.duration << 8);
         }
@@ -106,23 +106,23 @@ void FieldScreen_StartFieldFade(int fromColor, int toColor, int duration)
     layout = (MobLayout *)&((FieldScreenTask *)scene->screenTask)->script;
     task = ((Script *)layout->parentScript)->tasks;
     RenderTask_Clear(task);
-    task->type = 2;
+    task->type = RENDER_TASK_IMAGE;
     task->param = (void *)0x1E0;
     task->param2 = 0x110;
     task->position[0].current = 240.0f;
     task->position[0].base = 240.0f;
     task->position[1].current = 136.0f;
     task->position[1].base = 136.0f;
-    task->position[0].flags |= 0x80000000;
-    task->position[1].flags |= 0x80000000;
+    task->position[0].flags |= TASK_TRACK_USED;
+    task->position[1].flags |= TASK_TRACK_USED;
     task->color.from.word = fromColor;
     task->color.to.word = toColor;
     task->color.duration = duration;
     task->color.time = 0;
     task->color.current.word = task->color.from.word;
     task->priority = 0xF;
-    task->color.flags |= 1;
-    task->flags |= 3;
+    task->color.flags |= 1 << TASK_COLOR_FADE;
+    task->flags |= RENDER_TASK_SHOWN | RENDER_TASK_MOVED;
     RenderTask_BuildMatrix(layout, 0, task, 0);
 }
 
@@ -139,7 +139,7 @@ int FieldScreen_IsFieldFadeDone(void)
     script = &screenTask->script;
     if (script) {
         RenderTask *task = script->owner->tasks;
-        if (task->color.flags & 1)
+        if (task->color.flags & (1 << TASK_COLOR_FADE))
             return task->color.time == (task->color.duration << 8);
     }
     return 1;
