@@ -1602,6 +1602,96 @@ inline Vec2WA &operator+=(Vec2WA &a, const Vec2WA &b)
     if (v > hi)                                                                                                        \
         v += lo - hi;
 
+FORCE_INLINE void ApplyUvTween(MaterialTween *anim, UvTween *tween, M2 &m, Vec2 &out, Vec2 &v)
+{
+    Vfpu_Mat2Identity(&m);
+    sceVfpuMatrix2RotZ(&m, &m, tween->angle);
+    v.x = tween->current.x;
+    v.y = tween->current.y;
+    Vfpu_Mat2TransformVec2(&out, &m, &v);
+    anim->offset.x = out.x;
+    anim->offset.y = out.y;
+}
+
+FORCE_INLINE void EaseColorIn(ColorTween *c)
+{
+    int t = ++c->time, d = c->dur;
+    if (t >= d) {
+        c->cur = c->to;
+        c->mode = 0;
+    } else {
+        t *= t;
+        d *= d;
+        while (t > 0x40000) {
+            t /= 2;
+            d /= 2;
+        }
+        EASE(from, to)
+    }
+}
+
+FORCE_INLINE void EaseColorOut(ColorTween *c)
+{
+    int t = ++c->time, d = c->dur;
+    if (t >= d) {
+        c->cur = c->to;
+        c->mode = 0;
+    } else {
+        t = d - t;
+        t *= t;
+        d *= d;
+        while (t > 0x40000) {
+            t /= 2;
+            d /= 2;
+        }
+        EASE(to, from)
+    }
+}
+
+FORCE_INLINE void PulseToEnd(ColorTween *c)
+{
+    c->time++;
+    if (c->time < c->dur) {
+        LERP(from, to)
+    } else {
+        c->time = 0;
+        c->cur.word = c->to.word;
+        c->mode = 7;
+    }
+}
+
+FORCE_INLINE void PulseToStart(ColorTween *c)
+{
+    c->time++;
+    if (c->time < c->dur) {
+        LERP(to, from)
+    } else {
+        c->time = 0;
+        c->cur.word = c->from.word;
+        c->mode = 6;
+    }
+}
+
+FORCE_INLINE void MoveColorLinear(ColorTween *c)
+{
+    c->time++;
+    if (c->time >= c->dur) {
+        c->cur = c->to;
+        c->mode = 0;
+    } else {
+        LERP(from, to)
+    }
+}
+
+FORCE_INLINE void ScrollUv(UvTween *tween)
+{
+    *(Vec2WA *)&tween->current += *(Vec2WA *)&tween->step;
+    WRAPF(tween->current.x, tween->from.x, tween->to.x)
+    WRAPF(tween->current.y, tween->from.y, tween->to.y)
+    tween->angle += tween->angleStep;
+    WRAPF(tween->angle, tween->angleFrom, tween->angleTo)
+}
+
 void Model_UpdateMaterialTweens(Model *model)
 {
     if (!(model->flags & 0x400))
@@ -1668,11 +1758,7 @@ void Model_UpdateMaterialTweens(Model *model)
                 break;
             }
             case 4:
-                *(Vec2WA *)&tween->current += *(Vec2WA *)&tween->step;
-                WRAPF(tween->current.x, tween->from.x, tween->to.x)
-                WRAPF(tween->current.y, tween->from.y, tween->to.y)
-                tween->angle += tween->angleStep;
-                WRAPF(tween->angle, tween->angleFrom, tween->angleTo)
+                ScrollUv(tween);
                 active = 1;
                 break;
             case 5:
@@ -1684,58 +1770,21 @@ void Model_UpdateMaterialTweens(Model *model)
             if (active) {
                 M2 m;
                 Vec2 out, v;
-                Vfpu_Mat2Identity(&m);
-                sceVfpuMatrix2RotZ(&m, &m, tween->angle);
-                v.x = tween->current.x;
-                v.y = tween->current.y;
-                Vfpu_Mat2TransformVec2(&out, &m, &v);
-                anim->offset.x = out.x;
-                anim->offset.y = out.y;
+                ApplyUvTween(anim, tween, m, out, v);
             }
         }
         ColorTween *c = ((ColorTween *)&anim->color);
         if (c->mode)
             switch (c->mode) {
             case 1:
-                c->time++;
-                if (c->time >= c->dur) {
-                    c->cur = c->to;
-                    c->mode = 0;
-                } else {
-                    LERP(from, to)
-                }
+                MoveColorLinear(c);
                 break;
             case 2: {
-                int t = ++c->time, d = c->dur;
-                if (t >= d) {
-                    c->cur = c->to;
-                    c->mode = 0;
-                } else {
-                    t *= t;
-                    d *= d;
-                    while (t > 0x40000) {
-                        t /= 2;
-                        d /= 2;
-                    }
-                    EASE(from, to)
-                }
+                EaseColorIn(c);
                 break;
             }
             case 3: {
-                int t = ++c->time, d = c->dur;
-                if (t >= d) {
-                    c->cur = c->to;
-                    c->mode = 0;
-                } else {
-                    t = d - t;
-                    t *= t;
-                    d *= d;
-                    while (t > 0x40000) {
-                        t /= 2;
-                        d /= 2;
-                    }
-                    EASE(to, from)
-                }
+                EaseColorOut(c);
                 break;
             }
             case 4:
@@ -1746,24 +1795,10 @@ void Model_UpdateMaterialTweens(Model *model)
                 EACH(STEP)
                 break;
             case 6:
-                c->time++;
-                if (c->time < c->dur) {
-                    LERP(from, to)
-                } else {
-                    c->time = 0;
-                    c->cur.word = c->to.word;
-                    c->mode = 7;
-                }
+                PulseToEnd(c);
                 break;
             case 7:
-                c->time++;
-                if (c->time < c->dur) {
-                    LERP(to, from)
-                } else {
-                    c->time = 0;
-                    c->cur.word = c->from.word;
-                    c->mode = 6;
-                }
+                PulseToStart(c);
                 break;
             }
     }

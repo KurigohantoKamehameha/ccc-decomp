@@ -11,6 +11,7 @@
 #include "game/vec.h"
 #include "game/vfpu_funcs.h"
 #include "game/zoom_blur.h"
+#include "game/force_inline.h"
 
 extern "C" {
 extern int g_NoiseGlyphColors[4][256];
@@ -263,24 +264,22 @@ static inline void SetVertexUv(TexColorVertex *vertex, float a, float b)
 
 #define COL ((int)(alpha << 24 | b << 16 | g << 8 | r))
 
-void EffectScreen_DrawZoomBlur(ZoomBlur *zoomBlur)
+FORCE_INLINE void ClampStartScale(ZoomBlur *zoomBlur)
 {
-    Mat44A proj, view, world;
-    Vec3WA at, eye, up;
-    void *status = sceGuGetAllStatus();
-    int i, j, n, stripCount, step;
-    float sx, sy, dx, dy;
-    SetVec3(&at, 0.0f, 0.0f, 0.0f);
-    SetVec3(&eye, 0.0f, 0.0f, 1.0f);
-    SetVec3(&up, 0.0f, 1.0f, 0.0f);
-    Vfpu_Mat4Identity(&proj);
-    sceVfpuOrthoMatrix(&proj, 0.0f, 480.0f, 272.0f, 0.0f, 0.01f, 3000.0f);
-    sceGuSetMatrix(0, &proj);
-    Vfpu_Mat4Identity(&view);
-    Vfpu_Mat4LookAt(&view, &eye, &at, &up);
-    sceGuSetMatrix(1, &view);
-    Vfpu_Mat4Identity(&world);
-    sceGuSetMatrix(2, &world);
+    if (zoomBlur->startScaleX > 1.0f) {
+        zoomBlur->startScaleX = 1.0f;
+    } else if (zoomBlur->startScaleX < 0.0f) {
+        zoomBlur->startScaleX = 0.0f;
+    }
+    if (zoomBlur->startScaleY > 1.0f) {
+        zoomBlur->startScaleY = 1.0f;
+    } else if (zoomBlur->startScaleY < 0.0f) {
+        zoomBlur->startScaleY = 0.0f;
+    }
+}
+
+FORCE_INLINE void SetBlurState(ZoomBlur *zoomBlur)
+{
     sceGuEnable(4);
     sceGuDisable(1);
     sceGuTexScale(zoomBlur->textureScale, zoomBlur->textureScale);
@@ -292,16 +291,33 @@ void EffectScreen_DrawZoomBlur(ZoomBlur *zoomBlur)
     sceGuEnable(9);
     sceGuDepthMask(1);
     EffectScreen_SetWorkTexture(0x100, 0x80);
-    if (zoomBlur->startScaleX > 1.0f) {
-        zoomBlur->startScaleX = 1.0f;
-    } else if (zoomBlur->startScaleX < 0.0f) {
-        zoomBlur->startScaleX = 0.0f;
-    }
-    if (zoomBlur->startScaleY > 1.0f) {
-        zoomBlur->startScaleY = 1.0f;
-    } else if (zoomBlur->startScaleY < 0.0f) {
-        zoomBlur->startScaleY = 0.0f;
-    }
+}
+
+FORCE_INLINE void SetScreenMatrices(Mat44A &proj, Mat44A &view, Mat44A &world, Vec3WA &at, Vec3WA &eye, Vec3WA &up)
+{
+    SetVec3(&at, 0.0f, 0.0f, 0.0f);
+    SetVec3(&eye, 0.0f, 0.0f, 1.0f);
+    SetVec3(&up, 0.0f, 1.0f, 0.0f);
+    Vfpu_Mat4Identity(&proj);
+    sceVfpuOrthoMatrix(&proj, 0.0f, 480.0f, 272.0f, 0.0f, 0.01f, 3000.0f);
+    sceGuSetMatrix(0, &proj);
+    Vfpu_Mat4Identity(&view);
+    Vfpu_Mat4LookAt(&view, &eye, &at, &up);
+    sceGuSetMatrix(1, &view);
+    Vfpu_Mat4Identity(&world);
+    sceGuSetMatrix(2, &world);
+}
+
+void EffectScreen_DrawZoomBlur(ZoomBlur *zoomBlur)
+{
+    Mat44A proj, view, world;
+    Vec3WA at, eye, up;
+    void *status = sceGuGetAllStatus();
+    int i, j, n, stripCount, step;
+    float sx, sy, dx, dy;
+    SetScreenMatrices(proj, view, world, at, eye, up);
+    SetBlurState(zoomBlur);
+    ClampStartScale(zoomBlur);
     int a0 = zoomBlur->alphaStart, a1 = zoomBlur->alphaEnd, r = zoomBlur->red, g = zoomBlur->green, b = zoomBlur->blue;
     int a = zoomBlur->alpha;
     a0 = (int)(a0 * ((float)a / 255.0f));
@@ -489,6 +505,29 @@ typedef struct CopyToWorkVtx {
     short z;
 } CopyToWorkVtx;
 
+FORCE_INLINE void SetWorkVertex(CopyToWorkVtx *vertex, int u, int v, int x, int y)
+{
+    vertex->u = u;
+    vertex->v = v;
+    vertex->x = x;
+    vertex->y = y;
+    vertex->z = 0;
+}
+
+FORCE_INLINE void SetCopyState()
+{
+    sceGuDisable(5);
+    sceGuTexFilter(1, 1);
+    sceGuTexFunc(0, 0);
+    sceGuScissor(0, 0, 0x100, 0x80);
+    sceGuDisable(6);
+    sceGuTexMode(1, 0, 0, 0);
+    sceGuDisable(4);
+    sceGuDisable(1);
+    sceGuClear(1);
+    sceGuSetStatus(0x15, 0);
+}
+
 void EffectScreen_CopyToWork(int color)
 {
     void *shownBuffer = EffectScreen_GetShownBuffer();
@@ -497,98 +536,25 @@ void EffectScreen_CopyToWork(int color)
     if (workBuffer) {
         CopyToWorkVtx *vertex;
         sceGuDrawBufferList((void *)1, (int *)workBuffer, 0x100);
-        sceGuDisable(5);
-        sceGuTexFilter(1, 1);
-        sceGuTexFunc(0, 0);
-        sceGuScissor(0, 0, 0x100, 0x80);
-        sceGuDisable(6);
-        sceGuTexMode(1, 0, 0, 0);
-        sceGuDisable(4);
-        sceGuDisable(1);
-        sceGuClear(1);
-        sceGuSetStatus(0x15, 0);
+        SetCopyState();
         sceGuTexImage(0, 0x200, 0x200, 0x200, shownBuffer);
         vertex = (CopyToWorkVtx *)sceGuGetMemory(0xA0);
-        vertex[0].u = 0;
-        vertex[0].v = 0;
-        vertex[0].x = 0;
-        vertex[0].y = 0;
-        vertex[0].z = 0;
-        vertex[1].u = 0x3C;
-        vertex[1].v = 0x110;
-        vertex[1].x = 0x20;
-        vertex[1].y = 0x80;
-        vertex[1].z = 0;
-        vertex[2].u = 0x3C;
-        vertex[2].v = 0;
-        vertex[2].x = 0x20;
-        vertex[2].y = 0;
-        vertex[2].z = 0;
-        vertex[3].u = 0x78;
-        vertex[3].v = 0x110;
-        vertex[3].x = 0x40;
-        vertex[3].y = 0x80;
-        vertex[3].z = 0;
-        vertex[4].u = 0x78;
-        vertex[4].v = 0;
-        vertex[4].x = 0x40;
-        vertex[4].y = 0;
-        vertex[4].z = 0;
-        vertex[5].u = 0xB4;
-        vertex[5].v = 0x110;
-        vertex[5].x = 0x60;
-        vertex[5].y = 0x80;
-        vertex[5].z = 0;
-        vertex[6].u = 0xB4;
-        vertex[6].v = 0;
-        vertex[6].x = 0x60;
-        vertex[6].y = 0;
-        vertex[6].z = 0;
-        vertex[7].u = 0xF0;
-        vertex[7].v = 0x110;
-        vertex[7].x = 0x80;
-        vertex[7].y = 0x80;
-        vertex[7].z = 0;
-        vertex[8].u = 0xF0;
-        vertex[8].v = 0;
-        vertex[8].x = 0x80;
-        vertex[8].y = 0;
-        vertex[8].z = 0;
-        vertex[9].u = 0x12C;
-        vertex[9].v = 0x110;
-        vertex[9].x = 0xA0;
-        vertex[9].y = 0x80;
-        vertex[9].z = 0;
-        vertex[10].u = 0x12C;
-        vertex[10].v = 0;
-        vertex[10].x = 0xA0;
-        vertex[10].y = 0;
-        vertex[10].z = 0;
-        vertex[11].u = 0x168;
-        vertex[11].v = 0x110;
-        vertex[11].x = 0xC4;
-        vertex[11].y = 0x80;
-        vertex[11].z = 0;
-        vertex[12].u = 0x168;
-        vertex[12].v = 0;
-        vertex[12].x = 0xC0;
-        vertex[12].y = 0;
-        vertex[12].z = 0;
-        vertex[13].u = 0x1A4;
-        vertex[13].v = 0x110;
-        vertex[13].x = 0xE0;
-        vertex[13].y = 0x80;
-        vertex[13].z = 0;
-        vertex[14].u = 0x1A4;
-        vertex[14].v = 0;
-        vertex[14].x = 0xE0;
-        vertex[14].y = 0;
-        vertex[14].z = 0;
-        vertex[15].u = 0x1E0;
-        vertex[15].v = 0x110;
-        vertex[15].x = 0x100;
-        vertex[15].y = 0x80;
-        vertex[15].z = 0;
+        SetWorkVertex(&vertex[0], 0, 0, 0, 0);
+        SetWorkVertex(&vertex[1], 0x3C, 0x110, 0x20, 0x80);
+        SetWorkVertex(&vertex[2], 0x3C, 0, 0x20, 0);
+        SetWorkVertex(&vertex[3], 0x78, 0x110, 0x40, 0x80);
+        SetWorkVertex(&vertex[4], 0x78, 0, 0x40, 0);
+        SetWorkVertex(&vertex[5], 0xB4, 0x110, 0x60, 0x80);
+        SetWorkVertex(&vertex[6], 0xB4, 0, 0x60, 0);
+        SetWorkVertex(&vertex[7], 0xF0, 0x110, 0x80, 0x80);
+        SetWorkVertex(&vertex[8], 0xF0, 0, 0x80, 0);
+        SetWorkVertex(&vertex[9], 0x12C, 0x110, 0xA0, 0x80);
+        SetWorkVertex(&vertex[10], 0x12C, 0, 0xA0, 0);
+        SetWorkVertex(&vertex[11], 0x168, 0x110, 0xC4, 0x80);
+        SetWorkVertex(&vertex[12], 0x168, 0, 0xC0, 0);
+        SetWorkVertex(&vertex[13], 0x1A4, 0x110, 0xE0, 0x80);
+        SetWorkVertex(&vertex[14], 0x1A4, 0, 0xE0, 0);
+        SetWorkVertex(&vertex[15], 0x1E0, 0x110, 0x100, 0x80);
         sceGuEnable(9);
         sceGuColor(color);
         sceGuDrawArray(6, (void *)0x800102, 0x10, 0, vertex);

@@ -60,6 +60,7 @@
 #include "game/var_funcs.h"
 #include "game/vec.h"
 #include "game/vec_copy.h"
+#include "game/force_inline.h"
 
 extern "C" {
 void *__vec_new(void *, int, int, void (*)(void *));
@@ -844,42 +845,119 @@ struct UnloadObj {
     int modelCount;
 };
 
+FORCE_INLINE void FreeTexture(char *name, char *ext)
+{
+    if (!strcmp(ext, "txb") && strstr(name, "interface/cmn")) {
+        int id = BustTex_FindIdByPath(name);
+        if (id >= 0)
+            TexBank_Free(id);
+    } else if (!strcmp(ext, "txb") && strstr(name, "interface/dungeon")) {
+        int id = DungeonIcon_FindIdByPath(name);
+        if (id >= 0)
+            TexBank_Free(id);
+    }
+}
+
+FORCE_INLINE void UnloadModel(BgFieldModel *entry)
+{
+    if (entry) {
+        ColorAnim_Unload((ColorAnim *)&entry->colorAnim);
+        Motion_Release((Motion *)&entry->motion);
+        MaterialAnim_Release((MaterialAnim *)entry->materialAnim);
+        UvAnimData_Release((UvAnimData *)entry->uvAnim);
+        PaletteAnim_Clear(&entry->paletteAnim);
+        Model_Unload(&entry->model);
+        Model_Reset(&entry->model);
+        Model_ClearMotions(&entry->model);
+        entry->fadeActive = 0;
+        entry->flags = 0;
+    }
+}
+
+FORCE_INLINE void UnloadMap(UnloadObj *bgField)
+{
+    if (bgField->map) {
+        int n = DesignData_GetModelCount((DesignData *)(bgField->map->design));
+        if (n > 0 && bgField->map->models)
+            for (int i = 0; i < n; i++)
+                FieldModel_Delete((FieldModel *)(bgField->map->models[i]));
+        if (bgField->map->models) {
+            Mem_FreeHeap3(bgField->map->models);
+            bgField->map->models = 0;
+        }
+        File_Free(bgField->map);
+        bgField->map = 0;
+    }
+}
+
+FORCE_INLINE void UnloadPartCollisions(UnloadObj *bgField)
+{
+    if (bgField->partCollisions) {
+        for (int i = 0; i < bgField->modelCount; i++) {
+            if (bgField->partCollisions[i].collision)
+                Collision_Delete((Collision *)(bgField->partCollisions[i].collision));
+            if (bgField->partCollisions[i].data)
+                CollisionData_Free(bgField->partCollisions[i].data);
+        }
+        __vec_delete(bgField->partCollisions, -1, 0xC, 0, 1, 0);
+        bgField->partCollisions = 0;
+    }
+}
+
+FORCE_INLINE void FreeSoundBanks(UnloadObj *bgField)
+{
+    if (bgField->soundBanks.size()) {
+        for (int *p = bgField->soundBanks.begin, *e = bgField->soundBanks.end; p != e; ++p)
+            Sound_FreeBank((Sound *)g_Sound, *p);
+        bgField->soundBanks.clear();
+    }
+}
+
+FORCE_INLINE void ClearPalettes(UnloadObj *bgField)
+{
+    for (int i = 0; i < 5; i++)
+        PaletteList_Clear(&bgField->palettes[i]);
+    bgField->paletteFrom = -1;
+    bgField->paletteTo = -1;
+    bgField->paletteTime = 0;
+    bgField->paletteDuration = 0;
+    bgField->paletteFadeActive = 0;
+}
+
+FORCE_INLINE void UnloadShadow(UnloadObj *bgField)
+{
+    if (bgField->shadowCollision) {
+        CollisionData_Free(bgField->shadowCollision);
+        bgField->shadowCollision = 0;
+    }
+    if (bgField->shadowSeen) {
+        CollisionData_DeleteSeenFlags(bgField->shadowSeen);
+        bgField->shadowSeen = 0;
+    }
+}
+
+FORCE_INLINE void FreeTextures(UnloadObj *bgField, D2 &dir)
+{
+    if (FieldDirectory_Find(bgField->id, &dir)) {
+        for (int i = 0; i < dir.fileCount; i++) {
+            char *name = dir.entries[i];
+            char *ext = Path_GetExt(name);
+            if (ext) {
+                FreeTexture(name, ext);
+            }
+        }
+    }
+}
+
 void BgField_Unload(void *bgField)
 {
     if (((UnloadObj *)bgField)->id == -1)
         return;
-    for (int i = 0; i < 5; i++)
-        PaletteList_Clear(&((UnloadObj *)bgField)->palettes[i]);
-    ((UnloadObj *)bgField)->paletteFrom = -1;
-    ((UnloadObj *)bgField)->paletteTo = -1;
-    ((UnloadObj *)bgField)->paletteTime = 0;
-    ((UnloadObj *)bgField)->paletteDuration = 0;
-    ((UnloadObj *)bgField)->paletteFadeActive = 0;
+    ClearPalettes((UnloadObj *)bgField);
     BgField_ClearParts((BgFieldView *)((UnloadObj *)bgField));
-    if (((UnloadObj *)bgField)->partCollisions) {
-        for (int i = 0; i < ((UnloadObj *)bgField)->modelCount; i++) {
-            if (((UnloadObj *)bgField)->partCollisions[i].collision)
-                Collision_Delete((Collision *)(((UnloadObj *)bgField)->partCollisions[i].collision));
-            if (((UnloadObj *)bgField)->partCollisions[i].data)
-                CollisionData_Free(((UnloadObj *)bgField)->partCollisions[i].data);
-        }
-        __vec_delete(((UnloadObj *)bgField)->partCollisions, -1, 0xC, 0, 1, 0);
-        ((UnloadObj *)bgField)->partCollisions = 0;
-    }
-    if (((UnloadObj *)bgField)->shadowCollision) {
-        CollisionData_Free(((UnloadObj *)bgField)->shadowCollision);
-        ((UnloadObj *)bgField)->shadowCollision = 0;
-    }
-    if (((UnloadObj *)bgField)->shadowSeen) {
-        CollisionData_DeleteSeenFlags(((UnloadObj *)bgField)->shadowSeen);
-        ((UnloadObj *)bgField)->shadowSeen = 0;
-    }
-    if (((UnloadObj *)bgField)->soundBanks.size()) {
-        for (int *p = ((UnloadObj *)bgField)->soundBanks.begin, *e = ((UnloadObj *)bgField)->soundBanks.end; p != e;
-            ++p)
-            Sound_FreeBank((Sound *)g_Sound, *p);
-        ((UnloadObj *)bgField)->soundBanks.clear();
-    }
+    UnloadPartCollisions((UnloadObj *)bgField);
+    UnloadShadow((UnloadObj *)bgField);
+    FreeSoundBanks((UnloadObj *)bgField);
     if (((UnloadObj *)bgField)->lightBox) {
         File_Free(((UnloadObj *)bgField)->lightBox);
         ((UnloadObj *)bgField)->lightBox = 0;
@@ -889,18 +967,7 @@ void BgField_Unload(void *bgField)
         NavGrid_Free((int)(((UnloadObj *)bgField)->navigation));
         ((UnloadObj *)bgField)->navigation = 0;
     }
-    if (((UnloadObj *)bgField)->map) {
-        int n = DesignData_GetModelCount((DesignData *)(((UnloadObj *)bgField)->map->design));
-        if (n > 0 && ((UnloadObj *)bgField)->map->models)
-            for (int i = 0; i < n; i++)
-                FieldModel_Delete((FieldModel *)(((UnloadObj *)bgField)->map->models[i]));
-        if (((UnloadObj *)bgField)->map->models) {
-            Mem_FreeHeap3(((UnloadObj *)bgField)->map->models);
-            ((UnloadObj *)bgField)->map->models = 0;
-        }
-        File_Free(((UnloadObj *)bgField)->map);
-        ((UnloadObj *)bgField)->map = 0;
-    }
+    UnloadMap((UnloadObj *)bgField);
     if (((UnloadObj *)bgField)->design) {
         DesignData_Free(((UnloadObj *)bgField)->design);
         ((UnloadObj *)bgField)->design = 0;
@@ -916,38 +983,11 @@ void BgField_Unload(void *bgField)
     }
     for (int i = 0; i < 5; i++) {
         BgFieldModel *entry = &((UnloadObj *)bgField)->models[i];
-        if (entry) {
-            ColorAnim_Unload((ColorAnim *)&entry->colorAnim);
-            Motion_Release((Motion *)&entry->motion);
-            MaterialAnim_Release((MaterialAnim *)entry->materialAnim);
-            UvAnimData_Release((UvAnimData *)entry->uvAnim);
-            PaletteAnim_Clear(&entry->paletteAnim);
-            Model_Unload(&entry->model);
-            Model_Reset(&entry->model);
-            Model_ClearMotions(&entry->model);
-            entry->fadeActive = 0;
-            entry->flags = 0;
-        }
+        UnloadModel(entry);
     }
     {
         D2 dir;
-        if (FieldDirectory_Find(((UnloadObj *)bgField)->id, &dir)) {
-            for (int i = 0; i < dir.fileCount; i++) {
-                char *name = dir.entries[i];
-                char *ext = Path_GetExt(name);
-                if (ext) {
-                    if (!strcmp(ext, "txb") && strstr(name, "interface/cmn")) {
-                        int id = BustTex_FindIdByPath(name);
-                        if (id >= 0)
-                            TexBank_Free(id);
-                    } else if (!strcmp(ext, "txb") && strstr(name, "interface/dungeon")) {
-                        int id = DungeonIcon_FindIdByPath(name);
-                        if (id >= 0)
-                            TexBank_Free(id);
-                    }
-                }
-            }
-        }
+        FreeTextures((UnloadObj *)bgField, dir);
         ((UnloadObj *)bgField)->id = -1;
         ((UnloadObj *)bgField)->flags = 0;
     }
@@ -1050,6 +1090,134 @@ struct BgFieldView {
     int baseAmbient;
 };
 
+FORCE_INLINE void LoadMotion(BgFieldView *bgField, char *file, int modelCount)
+{
+    BgFieldModel *model = &bgField->models[modelCount - 1];
+    Motion_LoadFile((Motion *)&model->motion, file);
+    model->motionId = 0;
+    Model_AddMotion(&model->model, (Motion *)&model->motion);
+    Model_PlayMotion(&model->model, 0, 0, 1, 0, 0.0f);
+}
+
+FORCE_INLINE void LoadUvAnim(BgFieldView *bgField, char *file, int modelCount)
+{
+    BgFieldModel *model = &bgField->models[modelCount - 1];
+    UvAnimData_LoadFile((UvAnimData *)model->uvAnim, file);
+    Model_SetUvAnim(&model->model, (int *)model->uvAnim);
+}
+
+FORCE_INLINE void LoadMaterialAnim(BgFieldView *bgField, char *file, int modelCount)
+{
+    BgFieldModel *model = &bgField->models[modelCount - 1];
+    MaterialAnim_LoadFile((MaterialAnim *)model->materialAnim, file);
+    Model_SetMaterialAnim(&model->model, (MaterialAnim *)model->materialAnim);
+}
+
+FORCE_INLINE void LoadColorAnim(BgFieldView *bgField, char *file, int modelCount)
+{
+    BgFieldModel *model = &bgField->models[modelCount - 1];
+    ColorAnim_Load((ColorAnim *)&model->colorAnim, file);
+    Model_SetColorAnim(&model->model, (int)(&model->colorAnim));
+}
+
+FORCE_INLINE void LoadFieldModel(BgFieldView *bgField, char *file, int modelCount)
+{
+    BgFieldModel *models = &bgField->models[modelCount];
+    if (modelCount == 0)
+        Model_Load((unsigned int *)(&models->model), (unsigned int)file, 0x12, 0);
+    else
+        Model_Load((unsigned int *)(&models->model), (unsigned int)file, 2, 0);
+    Model_SetScale(&models->model, 0.1f);
+    models->flags |= 1;
+    models->color = models->model.color;
+}
+
+FORCE_INLINE void LoadCollision(BgFieldView *bgField, char *name, char *file)
+{
+    if (strstr(name, "bg_shadow")) {
+        bgField->shadowCollision = CollisionData_Load(file, 0);
+        bgField->shadowSeen = CollisionData_NewSeenFlags((DesignData *)bgField->shadowCollision);
+    } else {
+        bgField->collision = CollisionData_Load(file, 0);
+        CollisionGroup_Init((CollisionGroup *)bgField->collisionList);
+        CollisionGroup_Add((int)bgField->collision, bgField->collisionList, 1, 0);
+    }
+}
+
+FORCE_INLINE void LoadMap(BgFieldView *bgField, char *file)
+{
+    bgField->map = (DungeonMap *)DungeonMap_Load(file);
+    bgField->map->design = bgField->design;
+    if (Field_HasFlag(0x100))
+        bgField->map->flags &= ~2;
+    else
+        bgField->map->flags |= 2;
+    bgField->flags |= 1;
+}
+
+FORCE_INLINE void LoadTexture(char *name)
+{
+    if (strstr(name, "interface/cmn")) {
+        int load = 1;
+        int tex = BustTex_FindIdByPath(name);
+        if (tex == 0x50 || tex == 0x51 || tex == 0x52 || tex == 0x58) {
+            int idx = BustTex_FindVariantByPath(name);
+            int var = -1;
+            switch (tex) {
+            case 0x50:
+                var = Var_Get(VAR_RIN_COSTUME);
+                break;
+            case 0x51:
+                var = Var_Get(VAR_RANI_COSTUME);
+                break;
+            case 0x52:
+                var = Var_Get(VAR_SHINJI_COSTUME);
+                break;
+            case 0x58:
+                var = Var_Get(VAR_LEO_COSTUME);
+                break;
+            }
+            if (idx != var)
+                load = 0;
+        }
+        if (tex >= 0 && load)
+            TexBank_Load(name, tex, 0);
+    } else if (strstr(name, "interface/dungeon")) {
+        int tex = DungeonIcon_FindIdByPath(name);
+        if (tex >= 0)
+            TexBank_Load(name, tex, 0);
+    }
+}
+
+FORCE_INLINE void LoadSoundBankFile(BgFieldView *bgField, char *name, int &i)
+{
+    for (i = 0; i < 0xF1; i++) {
+        if (!strcmp(g_SoundBankFiles[i], name)) {
+            Sound_LoadBank((Sound *)g_Sound, i);
+            bgField->soundBanks.push_back(i);
+        }
+    }
+}
+
+FORCE_INLINE void LoadBin(BgFieldView *bgField, char *name, char *file, int id, char (&path)[0x100])
+{
+    if (strstr(name, "treasure")) {
+        memset(path, 0, 0xFF);
+        sprintf(path, "cmn/treasure_%03d.bin", id);
+        Treasure_Load((int)path);
+    } else if (strstr(name, "lightbox")) {
+        bgField->lightBox = 0;
+        bgField->lightBox = File_Load(file, 0, 0, -1, 0, 0);
+    }
+}
+
+FORCE_INLINE void ResetWave(BgFieldView *bgField)
+{
+    bgField->waveColor = bgField->baseAmbient = 0xFF9B9B9B;
+    bgField->waveSteps = bgField->waveFade = 1.0f;
+    bgField->waveFlash = 0;
+}
+
 void BgField_Load(BgFieldView *bgField, int id)
 {
     FieldDirectory dir;
@@ -1073,114 +1241,43 @@ void BgField_Load(BgFieldView *bgField, int id)
                     bgField->design = DesignData_Load(file);
                     BgField_AddAreaShapes((BgField *)bgField);
                 } else if (!strcmp(ext, "fld")) {
-                    if (strstr(name, "bg_shadow")) {
-                        bgField->shadowCollision = CollisionData_Load(file, 0);
-                        bgField->shadowSeen = CollisionData_NewSeenFlags((DesignData *)bgField->shadowCollision);
-                    } else {
-                        bgField->collision = CollisionData_Load(file, 0);
-                        CollisionGroup_Init((CollisionGroup *)bgField->collisionList);
-                        CollisionGroup_Add((int)bgField->collision, bgField->collisionList, 1, 0);
-                    }
+                    LoadCollision(bgField, name, file);
                 } else if (!strcmp(ext, "fdw")) {
-                    bgField->map = (DungeonMap *)DungeonMap_Load(file);
-                    bgField->map->design = bgField->design;
-                    if (Field_HasFlag(0x100))
-                        bgField->map->flags &= ~2;
-                    else
-                        bgField->map->flags |= 2;
-                    bgField->flags |= 1;
+                    LoadMap(bgField, file);
                 } else if (!strcmp(ext, "nav")) {
                     bgField->navigation = NavGrid_Load(file);
                 } else if (!strcmp(ext, "Im") && strstr(name, "bg")) {
                     if (modelCount <= maxCount) {
-                        BgFieldModel *models = &bgField->models[modelCount];
-                        if (modelCount == 0)
-                            Model_Load((unsigned int *)(&models->model), (unsigned int)file, 0x12, 0);
-                        else
-                            Model_Load((unsigned int *)(&models->model), (unsigned int)file, 2, 0);
-                        Model_SetScale(&models->model, 0.1f);
-                        models->flags |= 1;
-                        models->color = models->model.color;
+                        LoadFieldModel(bgField, file, modelCount);
                         modelCount++;
                     }
                 } else if (!strcmp(ext, "Imm") && strstr(name, "bg")) {
                     if (motionCount <= maxCount) {
-                        BgFieldModel *model = &bgField->models[modelCount - 1];
-                        Motion_LoadFile((Motion *)&model->motion, file);
-                        model->motionId = 0;
-                        Model_AddMotion(&model->model, (Motion *)&model->motion);
-                        Model_PlayMotion(&model->model, 0, 0, 1, 0, 0.0f);
+                        LoadMotion(bgField, file, modelCount);
                         motionCount++;
                     }
                 } else if (!strcmp(ext, "Imta") && strstr(name, "bg")) {
                     if (uvCount <= maxCount) {
-                        BgFieldModel *model = &bgField->models[modelCount - 1];
-                        UvAnimData_LoadFile((UvAnimData *)model->uvAnim, file);
-                        Model_SetUvAnim(&model->model, (int *)model->uvAnim);
+                        LoadUvAnim(bgField, file, modelCount);
                         uvCount++;
                     }
                 } else if (!strcmp(ext, "Impt") && strstr(name, "bg")) {
                     if (materialCount <= maxCount) {
-                        BgFieldModel *model = &bgField->models[modelCount - 1];
-                        MaterialAnim_LoadFile((MaterialAnim *)model->materialAnim, file);
-                        Model_SetMaterialAnim(&model->model, (MaterialAnim *)model->materialAnim);
+                        LoadMaterialAnim(bgField, file, modelCount);
                         materialCount++;
                     }
                 } else if (!strcmp(ext, "Imma") && strstr(name, "bg")) {
                     if (colorCount <= maxCount) {
-                        BgFieldModel *model = &bgField->models[modelCount - 1];
-                        ColorAnim_Load((ColorAnim *)&model->colorAnim, file);
-                        Model_SetColorAnim(&model->model, (int)(&model->colorAnim));
+                        LoadColorAnim(bgField, file, modelCount);
                         colorCount++;
                     }
                 } else if (!strcmp(ext, "bin")) {
-                    if (strstr(name, "treasure")) {
-                        char path[0x100];
-                        memset(path, 0, 0xFF);
-                        sprintf(path, "cmn/treasure_%03d.bin", id);
-                        Treasure_Load((int)path);
-                    } else if (strstr(name, "lightbox")) {
-                        bgField->lightBox = 0;
-                        bgField->lightBox = File_Load(file, 0, 0, -1, 0, 0);
-                    }
+                    char path[0x100];
+                    LoadBin(bgField, name, file, id, path);
                 } else if (!strcmp(ext, "phd") || !strcmp(ext, "pbd")) {
-                    for (i = 0; i < 0xF1; i++) {
-                        if (!strcmp(g_SoundBankFiles[i], name)) {
-                            Sound_LoadBank((Sound *)g_Sound, i);
-                            bgField->soundBanks.push_back(i);
-                        }
-                    }
+                    LoadSoundBankFile(bgField, name, i);
                 } else if (!strcmp(ext, "txb")) {
-                    if (strstr(name, "interface/cmn")) {
-                        int load = 1;
-                        int tex = BustTex_FindIdByPath(name);
-                        if (tex == 0x50 || tex == 0x51 || tex == 0x52 || tex == 0x58) {
-                            int idx = BustTex_FindVariantByPath(name);
-                            int var = -1;
-                            switch (tex) {
-                            case 0x50:
-                                var = Var_Get(VAR_RIN_COSTUME);
-                                break;
-                            case 0x51:
-                                var = Var_Get(VAR_RANI_COSTUME);
-                                break;
-                            case 0x52:
-                                var = Var_Get(VAR_SHINJI_COSTUME);
-                                break;
-                            case 0x58:
-                                var = Var_Get(VAR_LEO_COSTUME);
-                                break;
-                            }
-                            if (idx != var)
-                                load = 0;
-                        }
-                        if (tex >= 0 && load)
-                            TexBank_Load(name, tex, 0);
-                    } else if (strstr(name, "interface/dungeon")) {
-                        int tex = DungeonIcon_FindIdByPath(name);
-                        if (tex >= 0)
-                            TexBank_Load(name, tex, 0);
-                    }
+                    LoadTexture(name);
                 }
             } else if (strstr(name, "sound") && strstr(name, "se")) {
                 for (int j = 0; j < 0xF1; j++) {
@@ -1215,9 +1312,7 @@ void BgField_Load(BgFieldView *bgField, int id)
             break;
         }
     }
-    bgField->waveColor = bgField->baseAmbient = 0xFF9B9B9B;
-    bgField->waveSteps = bgField->waveFade = 1.0f;
-    bgField->waveFlash = 0;
+    ResetWave(bgField);
     FieldDirectory_Dtor(&dir, 2);
 }
 

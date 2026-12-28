@@ -45,6 +45,7 @@
 #include "game/vec_copy.h"
 #include "game/vec_ops.h"
 #include "game/vfpu_funcs.h"
+#include "game/force_inline.h"
 
 using namespace vec_ops;
 
@@ -1588,6 +1589,63 @@ FieldObj *FieldObj_New(FieldObjList *list, int scriptId, int kind, const Vec3WA 
     return fieldObj;
 }
 
+FORCE_INLINE void ApplyHitEffect(FieldObj *fieldObj, Actor *actor)
+{
+    int damage = Actor_ApplyHpMpEffect(actor, fieldObj->effectKind, fieldObj->effectAmount, fieldObj->effectParam);
+    DungeonDamage_Show(&actor->position, damage, -1, 0, 0);
+    if ((((int)actor->flags) & 0x4000) && actor->partner) {
+        damage =
+            Actor_ApplyHpMpEffect(actor->partner, fieldObj->effectKind, fieldObj->effectAmount, fieldObj->effectParam);
+        DungeonDamage_Show(&actor->partner->position, damage, -1, 0, 0);
+    }
+}
+
+FORCE_INLINE void DrainMp(Actor *actor)
+{
+    Chara_AddMpRatio(actor, -0.13f);
+    DungeonDamage_Show(&actor->position, (int)(Chara_GetMaxMp(actor) * -0.13f), -1, 0, 0);
+    if (actor->partner) {
+        Chara_AddHpRatio(actor->partner, -0.13f);
+        DungeonDamage_Show(&actor->partner->position, (int)(Chara_GetMaxHp(actor->partner) * -0.13f), -1, 0, 0);
+        Chara_AddMpRatio(actor->partner, -0.13f);
+    }
+}
+
+FORCE_INLINE void StartBlink(Actor *actor)
+{
+    actor->blinkTime = 0x96;
+    if ((((int)actor->flags) & 0x4000) && actor->partner)
+        actor->partner->blinkTime = 0x96;
+}
+
+FORCE_INLINE void TellAiOfHit(Actor *actor)
+{
+    if (((int)actor->stateFlags) & 0x30000) {
+        if (((int)actor->flags) & 0x10000) {
+            if (actor->leader)
+                actor->leader->aiEvents |= 0x200;
+        } else {
+            actor->aiEvents |= 0x200;
+        }
+    }
+}
+
+FORCE_INLINE void SetReactions(Actor *actor, int stateFlags, int reactions)
+{
+    actor->stateFlags |= stateFlags;
+    actor->reactions = reactions;
+    if ((((int)actor->flags) & 0x4000) && actor->partner) {
+        actor->partner->stateFlags |= stateFlags;
+        actor->partner->reactions = reactions;
+    }
+}
+
+FORCE_INLINE void KeepPartnerAlive(Actor *actor)
+{
+    if ((((int)actor->flags) & 0x4000) && actor->partner && Chara_GetHp(actor->partner) <= 0)
+        Chara_SetHp(actor->partner, 1);
+}
+
 void FieldObj_HitActor(FieldObj *fieldObj, Actor *actor)
 {
     int reactions = 0, stateFlags = 0;
@@ -1608,27 +1666,14 @@ void FieldObj_HitActor(FieldObj *fieldObj, Actor *actor)
             return;
     }
     if (fieldObj->effectKind != -1) {
-        int damage = Actor_ApplyHpMpEffect(actor, fieldObj->effectKind, fieldObj->effectAmount, fieldObj->effectParam);
-        DungeonDamage_Show(&actor->position, damage, -1, 0, 0);
-        if ((((int)actor->flags) & 0x4000) && actor->partner) {
-            damage = Actor_ApplyHpMpEffect(
-                actor->partner, fieldObj->effectKind, fieldObj->effectAmount, fieldObj->effectParam);
-            DungeonDamage_Show(&actor->partner->position, damage, -1, 0, 0);
-        }
+        ApplyHitEffect(fieldObj, actor);
     }
     switch (fieldObj->effectKind) {
     case -1:
         if (fieldObj->actor) {
             if (!Actor_RollPartnerGuard(actor)) {
                 if (!actor->kind) {
-                    Chara_AddMpRatio(actor, -0.13f);
-                    DungeonDamage_Show(&actor->position, (int)(Chara_GetMaxMp(actor) * -0.13f), -1, 0, 0);
-                    if (actor->partner) {
-                        Chara_AddHpRatio(actor->partner, -0.13f);
-                        DungeonDamage_Show(
-                            &actor->partner->position, (int)(Chara_GetMaxHp(actor->partner) * -0.13f), -1, 0, 0);
-                        Chara_AddMpRatio(actor->partner, -0.13f);
-                    }
+                    DrainMp(actor);
                 }
                 FieldTrap_ShowBlast(actor);
                 reactions = 9;
@@ -1658,18 +1703,9 @@ void FieldObj_HitActor(FieldObj *fieldObj, Actor *actor)
     if (stateFlags) {
         if (!(stateFlags & 0x8000)) {
             if (((int)actor->flags) & 0x14000) {
-                actor->blinkTime = 0x96;
-                if ((((int)actor->flags) & 0x4000) && actor->partner)
-                    actor->partner->blinkTime = 0x96;
+                StartBlink(actor);
             }
-            if (((int)actor->stateFlags) & 0x30000) {
-                if (((int)actor->flags) & 0x10000) {
-                    if (actor->leader)
-                        actor->leader->aiEvents |= 0x200;
-                } else {
-                    actor->aiEvents |= 0x200;
-                }
-            }
+            TellAiOfHit(actor);
         }
         if (fieldObj->flags & 0x400000) {
             GameCamera_StartShakeEx((GameCamera *)((int)g_Camera), 4, 0x1E, 0.0f, 1.25f, 0.75f, 0.75f, 100.0f, 100.0f);
@@ -1697,14 +1733,8 @@ void FieldObj_HitActor(FieldObj *fieldObj, Actor *actor)
             }
         }
     end:
-        actor->stateFlags |= stateFlags;
-        actor->reactions = reactions;
-        if ((((int)actor->flags) & 0x4000) && actor->partner) {
-            actor->partner->stateFlags |= stateFlags;
-            actor->partner->reactions = reactions;
-        }
-        if ((((int)actor->flags) & 0x4000) && actor->partner && Chara_GetHp(actor->partner) <= 0)
-            Chara_SetHp(actor->partner, 1);
+        SetReactions(actor, stateFlags, reactions);
+        KeepPartnerAlive(actor);
     }
     if (fieldObj->flags & 0x4000000)
         actor->aiEvents |= 0x80;

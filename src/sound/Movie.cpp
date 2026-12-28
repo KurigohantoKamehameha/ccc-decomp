@@ -22,6 +22,7 @@
 #include "game/save.h"
 #include "game/sound_funcs.h"
 #include "game/sound_globals.h"
+#include "game/force_inline.h"
 
 extern "C" {
 long long func_0897EF9C(void *, long long, void *, long long);
@@ -368,12 +369,65 @@ extern "C" {
 extern Mode g_MovieAvcMode;
 }
 
+FORCE_INLINE void ToUpper(char *upper)
+{
+    for (char *cursor = upper; *cursor; cursor++)
+        *cursor = ((_ctype_ + 1)[*cursor] & 2 ? *cursor - 0x20 : *cursor);
+}
+
+FORCE_INLINE void StartThreads()
+{
+    if (g_MovieHasAudio == 1)
+        sceKernelStartThread(g_MovieAudioThread, 4, &g_MovieTime);
+    sceKernelStartThread(g_MovieVideoThread, 4, &g_MovieTime);
+    sceKernelStartThread(g_MovieReadThread, 4, &g_MovieRing);
+}
+
+FORCE_INLINE void CreateThreads()
+{
+    g_MovieVideoThread = sceKernelCreateThread("displayThread", (void *)MovieVideo_ThreadMain, 0x3F, 0x1000, 0, 0);
+    g_MovieReadThread = sceKernelCreateThread("readThread", (void *)Movie_FillRing, 0x41, 0x800, 0, 0);
+    if (g_MovieHasAudio == 1)
+        g_MovieAudioThread = sceKernelCreateThread("soundThread", (void *)MovieAudio_ThreadMain, 0x3D, 0x800, 0, 0);
+}
+
+FORCE_INLINE void WaitForThreads()
+{
+    if (g_MovieHasAudio == 1)
+        sceKernelWaitThreadEnd(g_MovieAudioThread, 0);
+    sceKernelWaitThreadEnd(g_MovieVideoThread, 0);
+    sceKernelWaitThreadEnd(g_MovieReadThread, 0);
+}
+
+FORCE_INLINE void ResetStream(int &first)
+{
+    MovieVideo_Reset((MovieVideo *)g_MovieVideo);
+    MovieRing_SetFile((MovieRing *)g_MovieRing, first);
+    MovieTime_Reset((MovieTime *)g_MovieTime);
+    MovieSync_Clear((MovieSync *)g_MovieSync);
+}
+
+FORCE_INLINE void BuildPath(char (&path)[0x100], char (&upper)[0x40], const char *name)
+{
+    memset(path, 0, sizeof(path));
+    memset(upper, 0, sizeof(upper));
+    sprintf(upper, "%s", name);
+    ToUpper(upper);
+    sprintf(path, "%s%s", "disc0:/PSP_GAME/USRDIR/", upper);
+}
+
+FORCE_INLINE void SetPixelMode()
+{
+    g_MovieAvcMode.f0 = -1;
+    g_MovieAvcMode.pixelMode = 3;
+    sceMpegAvcDecodeMode(&g_MovieMpeg, &g_MovieAvcMode);
+}
+
 int Movie_Init(const char *name)
 {
     int first, esSize, outSize, start;
     char path[0x100];
     char upper[0x40];
-    char *cursor;
     void *accessUnits, *sync, *movieVideo, *audio, *ring, *movieTime;
     int ringSize, memSize, ret;
     if (Movie_LoadModules() < 0)
@@ -398,15 +452,8 @@ int Movie_Init(const char *name)
     if (sceMpegCreate(&g_MovieMpeg, g_MovieMpegWork, memSize, &g_MovieMpegRing, 0x200, 0, 0))
         goto fail;
     g_MovieInitFlags |= 4;
-    g_MovieAvcMode.f0 = -1;
-    g_MovieAvcMode.pixelMode = 3;
-    sceMpegAvcDecodeMode(&g_MovieMpeg, &g_MovieAvcMode);
-    memset(path, 0, sizeof(path));
-    memset(upper, 0, sizeof(upper));
-    sprintf(upper, "%s", name);
-    for (cursor = upper; *cursor; cursor++)
-        *cursor = ((_ctype_ + 1)[*cursor] & 2 ? *cursor - 0x20 : *cursor);
-    sprintf(path, "%s%s", "disc0:/PSP_GAME/USRDIR/", upper);
+    SetPixelMode();
+    BuildPath(path, upper, name);
     if (!(g_MovieFile = func_0897E9C8(0, path, D_08A1D298)))
         goto fail;
     g_MovieInitFlags |= 8;
@@ -464,31 +511,19 @@ int Movie_Init(const char *name)
         goto fail;
     if (MovieTime_Init((MovieTime *)movieTime, (int)g_MovieVideo, (int)g_MovieAudio, 6) < 0)
         goto fail;
-    g_MovieVideoThread = sceKernelCreateThread("displayThread", (void *)MovieVideo_ThreadMain, 0x3F, 0x1000, 0, 0);
-    g_MovieReadThread = sceKernelCreateThread("readThread", (void *)Movie_FillRing, 0x41, 0x800, 0, 0);
-    if (g_MovieHasAudio == 1)
-        g_MovieAudioThread = sceKernelCreateThread("soundThread", (void *)MovieAudio_ThreadMain, 0x3D, 0x800, 0, 0);
+    CreateThreads();
     if (func_0897EACC((void *)g_MovieFile, start, 0) < D_08A1D230)
         goto fail;
     if (g_MovieHasAudio == 1)
         MovieAudio_Reset((MovieAudio *)g_MovieAudio);
-    MovieVideo_Reset((MovieVideo *)g_MovieVideo);
-    MovieRing_SetFile((MovieRing *)g_MovieRing, first);
-    MovieTime_Reset((MovieTime *)g_MovieTime);
-    MovieSync_Clear((MovieSync *)g_MovieSync);
-    if (g_MovieHasAudio == 1)
-        sceKernelStartThread(g_MovieAudioThread, 4, &g_MovieTime);
-    sceKernelStartThread(g_MovieVideoThread, 4, &g_MovieTime);
-    sceKernelStartThread(g_MovieReadThread, 4, &g_MovieRing);
+    ResetStream(first);
+    StartThreads();
     g_MovieAudioFirst = 1;
     g_MovieBuffered = -1;
     ret =
         Movie_FlushVideo(&g_MovieMpeg, &g_MovieMpegRing, g_MovieAccessUnits, g_MovieRing, g_MovieTime, g_MovieSync, 0);
     if (ret == 0) {
-        if (g_MovieHasAudio == 1)
-            sceKernelWaitThreadEnd(g_MovieAudioThread, 0);
-        sceKernelWaitThreadEnd(g_MovieVideoThread, 0);
-        sceKernelWaitThreadEnd(g_MovieReadThread, 0);
+        WaitForThreads();
     } else if (ret < 0)
         goto fail;
     return 0;

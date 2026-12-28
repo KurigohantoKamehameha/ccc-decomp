@@ -28,6 +28,7 @@
 #include "game/texture.h"
 #include "game/vec.h"
 #include "game/vfpu_funcs.h"
+#include "game/force_inline.h"
 
 extern "C" {
 extern int g_NameIconReady;
@@ -301,6 +302,126 @@ static inline float Fix(int step)
     return (float)step / 256.0f;
 }
 
+FORCE_INLINE void UpdateText(MobLayout *o, RenderTask *e)
+{
+    switch (e->type & 0xFFFF) {
+    case 9:
+    case 0x1B:
+        TextTask_Update(o, e);
+        break;
+    case 8:
+        e->flags |= 2;
+        break;
+    }
+}
+
+FORCE_INLINE void UpdateMob(MobLayout *o, RenderTask *e)
+{
+    switch (e->type & 0xFFFF) {
+    case 10:
+    case 18:
+    case 21:
+    case 29:
+        MobTask_Update(o, (MobPart *)e);
+        break;
+    }
+}
+
+FORCE_INLINE void SwingWave(MobLayout *o, RenderTask *e, TaskWave *wave)
+{
+    float dt = (float)o->speed / 256.0f;
+    wave->current = wave->amplitude * sinf(wave->angle * 0.017453292f);
+    wave->angle += wave->speed * dt;
+    wave->amplitude -= dt * (wave->amplitude - wave->amplitude * wave->damping);
+    e->flags |= 2;
+}
+
+FORCE_INLINE void LoopTrack(MobLayout *o, RenderTask *e, TaskPosTrack *track)
+{
+    track->current += track->offset * Fix(o->speed);
+    if (track->current <= track->from)
+        track->current += track->to - track->from;
+    if (track->current > track->to)
+        track->current += track->from - track->to;
+    e->flags |= 2;
+}
+
+FORCE_INLINE void StepRotation(MobLayout *o, RenderTask *e, TaskTrack *track, int j)
+{
+    switch (j) {
+    case 0:
+        track->current += track->from * Fix(o->speed);
+        track->current = Wrap(track->current);
+        e->flags |= 2;
+        break;
+    case 1:
+        LINEAR(track, 2) break;
+    case 2:
+        EASEIN(track, 4) break;
+    case 3:
+        EASEOUT(track, 8) break;
+    }
+}
+
+FORCE_INLINE void StepScale(MobLayout *o, RenderTask *e, TaskTrack *track, int j)
+{
+    switch (j) {
+    case 0:
+        LINEAR(track, 1) break;
+    case 1:
+        EASEIN(track, 2) break;
+    case 2:
+        EASEOUT(track, 4) break;
+    }
+}
+
+FORCE_INLINE void StepPosition(MobLayout *o, RenderTask *e, TaskPosTrack *track, int j)
+{
+    switch (j) {
+    case 0:
+        LINEAR(track, 1) break;
+    case 1:
+        EASEIN(track, 2) break;
+    case 2:
+        EASEOUT(track, 4) break;
+    case 3:
+        LoopTrack(o, e, track);
+        break;
+    case 5:
+        track->current += track->offset * Fix(o->speed);
+        e->flags |= 2;
+        break;
+    }
+}
+
+FORCE_INLINE void BlinkToEnd(MobLayout *o, TaskColor *c)
+{
+    c->time += o->speed;
+    int total = c->duration << 8;
+    if (c->time < total) {
+        LERP4(from, to)
+    } else {
+        c->time = 0;
+        c->current.word = c->to.word;
+        c->flags &= ~2;
+        c->flags |= 4;
+    }
+}
+
+FORCE_INLINE void BlinkToStart(MobLayout *o, TaskColor *c)
+{
+    c->time += o->speed;
+    int total = c->duration << 8;
+    if (c->time < total) {
+        LERP4(to, from)
+    } else {
+        c->time = 0;
+        c->current.word = c->from.word;
+        c->flags &= ~4;
+        c->flags |= 2;
+    }
+}
+
 void RenderTask_UpdateAll(MobLayout *o)
 {
     for (int i = 0; i < o->count; i++) {
@@ -329,29 +450,11 @@ void RenderTask_UpdateAll(MobLayout *o)
                     break;
                 }
                 case 1: {
-                    c->time += o->speed;
-                    int total = c->duration << 8;
-                    if (c->time < total) {
-                        LERP4(from, to)
-                    } else {
-                        c->time = 0;
-                        c->current.word = c->to.word;
-                        c->flags &= ~2;
-                        c->flags |= 4;
-                    }
+                    BlinkToEnd(o, c);
                     break;
                 }
                 case 2: {
-                    c->time += o->speed;
-                    int total = c->duration << 8;
-                    if (c->time < total) {
-                        LERP4(to, from)
-                    } else {
-                        c->time = 0;
-                        c->current.word = c->from.word;
-                        c->flags &= ~4;
-                        c->flags |= 2;
-                    }
+                    BlinkToStart(o, c);
                     break;
                 }
                 }
@@ -362,26 +465,7 @@ void RenderTask_UpdateAll(MobLayout *o)
             bits = track->flags;
             for (j = 0; j < 6; j++) {
                 if (bits & 1)
-                    switch (j) {
-                    case 0:
-                        LINEAR(track, 1) break;
-                    case 1:
-                        EASEIN(track, 2) break;
-                    case 2:
-                        EASEOUT(track, 4) break;
-                    case 3:
-                        track->current += track->offset * Fix(o->speed);
-                        if (track->current <= track->from)
-                            track->current += track->to - track->from;
-                        if (track->current > track->to)
-                            track->current += track->from - track->to;
-                        e->flags |= 2;
-                        break;
-                    case 5:
-                        track->current += track->offset * Fix(o->speed);
-                        e->flags |= 2;
-                        break;
-                    }
+                    StepPosition(o, e, track, j);
                 bits >>= 1;
             }
         }
@@ -390,14 +474,7 @@ void RenderTask_UpdateAll(MobLayout *o)
             bits = track->flags;
             for (j = 0; j < 3; j++) {
                 if (bits & 1)
-                    switch (j) {
-                    case 0:
-                        LINEAR(track, 1) break;
-                    case 1:
-                        EASEIN(track, 2) break;
-                    case 2:
-                        EASEOUT(track, 4) break;
-                    }
+                    StepScale(o, e, track, j);
                 bits >>= 1;
             }
         }
@@ -406,19 +483,7 @@ void RenderTask_UpdateAll(MobLayout *o)
             bits = track->flags;
             for (j = 0; j < 4; j++) {
                 if (bits & 1)
-                    switch (j) {
-                    case 0:
-                        track->current += track->from * Fix(o->speed);
-                        track->current = Wrap(track->current);
-                        e->flags |= 2;
-                        break;
-                    case 1:
-                        LINEAR(track, 2) break;
-                    case 2:
-                        EASEIN(track, 4) break;
-                    case 3:
-                        EASEOUT(track, 8) break;
-                    }
+                    StepRotation(o, e, track, j);
                 bits >>= 1;
             }
         }
@@ -431,40 +496,21 @@ void RenderTask_UpdateAll(MobLayout *o)
                     case 0:
                     case 1:
                     case 2: {
-                        float dt = (float)o->speed / 256.0f;
-                        wave->current = wave->amplitude * sinf(wave->angle * 0.017453292f);
-                        wave->angle += wave->speed * dt;
-                        wave->amplitude -= dt * (wave->amplitude - wave->amplitude * wave->damping);
-                        e->flags |= 2;
+                        SwingWave(o, e, wave);
                         break;
                     }
                     }
                 bits >>= 1;
             }
         }
-        switch (e->type & 0xFFFF) {
-        case 9:
-        case 0x1B:
-            TextTask_Update(o, e);
-            break;
-        case 8:
-            e->flags |= 2;
-            break;
-        }
+        UpdateText(o, e);
         if (e->parent != -1)
             e->flags |= 2;
         if (e->flags & 2) {
             RenderTask_BuildMatrix(o, i, e, 0);
             e->flags &= ~2;
         }
-        switch (e->type & 0xFFFF) {
-        case 10:
-        case 18:
-        case 21:
-        case 29:
-            MobTask_Update(o, (MobPart *)e);
-            break;
-        }
+        UpdateMob(o, e);
     }
 }
 

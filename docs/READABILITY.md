@@ -93,6 +93,9 @@ By folder, so nobody has to look up addresses. The two halves add up to 6,361 an
    prototype that differs from the original in argument order, return type or signedness; correct the header and check all callers.
 6. **Split what is too long to read** into `inline` helpers with good names, where it still matches.
    `FORCE_INLINE` (game/force_inline.h) works where SNC has stopped inlining. Done: `ScriptOp_Chara`, `ScriptOp_FieldObj`, `ScriptOp_ActorAi`, `ScriptOp_Effect`, `ScriptOp_BattleUnit`, `ScriptOp_FieldScene`, `ScriptOp_Proc`, `ScriptOp_Params`, `ScriptOp_Field`, `ScriptOp_Event`, `ScriptOp_Battle`, `ScriptOp_Motion`, `ScriptOp_Control`, `ScriptOp_Sound`, `ScriptOp_Flow`, `ScriptOp_RenderTask`, `ScriptOp_Memory`, `ScriptOp_Model`, `ScriptOp_ExtData`, `ScriptOp_MobCtrl`, `ScriptOp_Game`, `ScriptOp_Save`. All long script functions are split; what is still long is only the list of cases.
+   In `script`, `model`, `gfx`, `field`, `effect` and `sound` every other function over 100 lines has been tried too. Still long because
+   most of their blocks only match in place: `Particle_BuildMatrix`, `Gfx_RecolorClut`, `GfxCmd_RunTiledImage`, `Model_BuildDrawLists`,
+   `Proc_UpdateCollisions` and `GameCamera_UpdateFollow`. `RenderQueue_Run`, `ScriptContext_GetVarPtr` and four in `Area.cpp` are plain switches.
 7. **Name the module's own flags, modes and states** in its header.
 8. **Read it once more from top to bottom**, format, check, push, and update the Status column.
 

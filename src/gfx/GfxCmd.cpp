@@ -757,20 +757,10 @@ int GfxCmd_RunTiledImage(GfxTiledImageCmd *layer)
                 float nx = px + ux;
                 if (tile != -1) {
                     int i1 = n + 1, i2 = n + 2, i3 = n + 3;
-                    verts[n].z = 0.0f;
-                    verts[i1].z = 0.0f;
-                    verts[i2].z = 0.0f;
-                    verts[i3].z = 0.0f;
+                    FlattenTile(verts, n, i1, i2, i3);
                     verts[i3].v = verts[i2].v = verts[i2].u = verts[n].u = map->size;
                     verts[n].v = verts[i1].v = verts[i3].u = verts[i1].u = 0;
-                    verts[n].x = px;
-                    verts[n].y = py;
-                    verts[i1].x = nx;
-                    verts[i1].y = verts[n].y + uy;
-                    verts[i2].x = px + vx;
-                    verts[i2].y = verts[n].y + dy;
-                    verts[i3].x = verts[i1].x + vx;
-                    verts[i3].y = verts[i2].y + uy;
+                    PlaceTile(verts, n, i1, i2, i3, px, py, nx, ux, uy, vx, dy);
                     int tileOff = bytes * tile;
                     if (lastOff != tileOff) {
                         sceGuTexImage(0, map->size, map->size, map->size, data + tileOff);
@@ -798,20 +788,10 @@ int GfxCmd_RunTiledImage(GfxTiledImageCmd *layer)
                 float nx = px + ux;
                 if (tile != -1) {
                     int i1 = n + 1, i2 = n + 2, i3 = n + 3;
-                    verts[n].z = 0.0f;
-                    verts[i1].z = 0.0f;
-                    verts[i2].z = 0.0f;
-                    verts[i3].z = 0.0f;
+                    FlattenTile(verts, n, i1, i2, i3);
                     verts[i3].v = verts[i2].v = verts[i2].u = verts[n].u = 0;
                     verts[i3].u = verts[i1].u = verts[i1].v = verts[n].v = map->size;
-                    verts[n].x = px;
-                    verts[n].y = py;
-                    verts[i1].x = nx;
-                    verts[i1].y = verts[n].y + uy;
-                    verts[i2].x = px + vx;
-                    verts[i2].y = verts[n].y + dy;
-                    verts[i3].x = verts[i1].x + vx;
-                    verts[i3].y = verts[i2].y + uy;
+                    PlaceTile(verts, n, i1, i2, i3, px, py, nx, ux, uy, vx, dy);
                     int tileOff = bytes * tile;
                     if (lastOff != tileOff) {
                         sceGuTexImage(0, map->size, map->size, map->size, data + tileOff);
@@ -841,20 +821,10 @@ int GfxCmd_RunTiledImage(GfxTiledImageCmd *layer)
                 float nx = px + ux;
                 if (tile != -1) {
                     int i1 = n + 1, i2 = n + 2, i3 = n + 3;
-                    verts[n].z = 0.0f;
-                    verts[i1].z = 0.0f;
-                    verts[i2].z = 0.0f;
-                    verts[i3].z = 0.0f;
+                    FlattenTile(verts, n, i1, i2, i3);
                     verts[n].v = verts[i1].v = verts[i2].u = verts[n].u = 0;
                     verts[i1].u = verts[i3].u = verts[i2].v = verts[i3].v = map->size;
-                    verts[n].x = px;
-                    verts[n].y = py;
-                    verts[i1].x = nx;
-                    verts[i1].y = verts[n].y + uy;
-                    verts[i2].x = px + vx;
-                    verts[i2].y = verts[n].y + dy;
-                    verts[i3].x = verts[i1].x + vx;
-                    verts[i3].y = verts[i2].y + uy;
+                    PlaceTile(verts, n, i1, i2, i3, px, py, nx, ux, uy, vx, dy);
                     int tileOff = bytes * tile;
                     if (lastOff != tileOff) {
                         sceGuTexImage(0, map->size, map->size, map->size, data + tileOff);

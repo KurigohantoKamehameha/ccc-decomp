@@ -47,6 +47,7 @@
 #include "game/vec.h"
 #include "game/vec_ops.h"
 #include "game/vfpu_funcs.h"
+#include "game/force_inline.h"
 
 using namespace vec_ops;
 
@@ -1171,6 +1172,36 @@ void BgField_AddPart(BgField *, const PartEntryInit &);
 void BgField_AddAnimPart(BgField *, const AnimPartEntryInit &);
 }
 
+FORCE_INLINE void DescribePart(
+    FieldModel **p, DesignPart *partRef, DungeonPartEntry *entry, int id, PartEntryInit &part)
+{
+    part.model = *p;
+    part.index = id;
+    part.flags = partRef->flags;
+    part.alpha = entry->alpha;
+    part.rotationY = partRef->yaw;
+    part.position = partRef->pos;
+}
+
+FORCE_INLINE void FadePart(DungeonPartEntry *ents, DungeonPartEntry *entry, int k, float dist, float zero, float len)
+{
+    if (!(len < dist)) {
+        len -= dist;
+        if (!ents[k].instant) {
+            len = 1.0f - (len - 5.0f) / 5.0f;
+            entry->alpha = len;
+            if (len < zero)
+                entry->alpha = zero;
+            else if (len > 1.0f)
+                entry->alpha = 1.0f;
+        } else {
+            entry->alpha = 1.0f;
+        }
+    } else {
+        entry->alpha = 1.0f;
+    }
+}
+
 void BgField_CollectParts(BgField *bgField, Vec3WA *pos, float cellSize)
 {
     Vec3WA delta;
@@ -1245,30 +1276,11 @@ void BgField_CollectParts(BgField *bgField, Vec3WA *pos, float cellSize)
                                 delta = t;
                                 delta.y = zero;
                                 float len = Vfpu_Fabsf(Length(delta));
-                                if (!(len < dist)) {
-                                    len -= dist;
-                                    if (!ents[k].instant) {
-                                        len = 1.0f - (len - 5.0f) / 5.0f;
-                                        entry->alpha = len;
-                                        if (len < zero)
-                                            entry->alpha = zero;
-                                        else if (len > 1.0f)
-                                            entry->alpha = 1.0f;
-                                    } else {
-                                        entry->alpha = 1.0f;
-                                    }
-                                } else {
-                                    entry->alpha = 1.0f;
-                                }
+                                FadePart(ents, entry, k, dist, zero, len);
                                 if (*p) {
                                     PartEntryInit part;
                                     if ((*p)->models) {
-                                        part.model = *p;
-                                        part.index = id;
-                                        part.flags = partRef->flags;
-                                        part.alpha = entry->alpha;
-                                        part.rotationY = partRef->yaw;
-                                        part.position = partRef->pos;
+                                        DescribePart(p, partRef, entry, id, part);
                                         if (!((*p)->flags & 1)) {
                                             if (entry->alpha != 0.0f)
                                                 BgField_AddPart(bgField, part);

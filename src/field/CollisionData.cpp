@@ -9,6 +9,7 @@
 #include "game/vec_copy.h"
 #include "game/vec_ops.h"
 #include "game/vfpu_funcs.h"
+#include "game/force_inline.h"
 
 using namespace vec_ops;
 
@@ -191,6 +192,26 @@ CollisionTriangle *CollisionData_RayCast(CollisionMesh *collisionMesh, Vec3WA *a
     return result;
 }
 
+FORCE_INLINE void TransformTriangle(Vec3WA *tri, Mat4 *matrix, Vec3WA &n, Vec3WA &cr, Vec3WA &e, Vec3WA &f)
+{
+    for (int i = 0; i < 3; i++)
+        Transform(&tri[i], matrix);
+    Sub(e, tri[0], tri[1]);
+    Vec3WA *pe = &e;
+    Sub(f, tri[0], tri[2]);
+    Vec3WA *pf = &f;
+    Vec3WA *pc = &cr;
+    Vfpu_Vec3Cross(&cr, &e, &f);
+    n = cr;
+}
+
+FORCE_INLINE void GetTriangle(Vec3WA *tri, Vec3WA *verts, CollisionTriangle *triangle)
+{
+    tri[0] = verts[triangle->vertices[0]];
+    tri[1] = verts[triangle->vertices[1]];
+    tri[2] = verts[triangle->vertices[2]];
+}
+
 CollisionTriangle *CollisionData_SphereCast(CollisionMesh *collisionMesh, Vec3WA *a, int mask, int useGrid, Vec4A *out,
     Vec3WA *outNormal, int *count, Mat4 *matrix, float radius)
 {
@@ -214,20 +235,10 @@ CollisionTriangle *CollisionData_SphereCast(CollisionMesh *collisionMesh, Vec3WA
                     CollisionTriangle *triangle = &((CollisionTriangle *)collisionMesh->triangles)[cell->tris[j]];
                     Vec3WA n, cr, e, f;
                     if ((collisionMesh->groups[triangle->group].attrs[triangle->attributes] & mask) == mask || !mask) {
-                        tri[0] = verts[triangle->vertices[0]];
-                        tri[1] = verts[triangle->vertices[1]];
-                        tri[2] = verts[triangle->vertices[2]];
+                        GetTriangle(tri, verts, triangle);
                         n = ((Vec3WA *)collisionMesh->normals)[cell->tris[j]];
                         if (matrix) {
-                            for (int i = 0; i < 3; i++)
-                                Transform(&tri[i], matrix);
-                            Sub(e, tri[0], tri[1]);
-                            Vec3WA *pe = &e;
-                            Sub(f, tri[0], tri[2]);
-                            Vec3WA *pf = &f;
-                            Vec3WA *pc = &cr;
-                            Vfpu_Vec3Cross(&cr, &e, &f);
-                            n = cr;
+                            TransformTriangle(tri, matrix, n, cr, e, f);
                             Normalize(cr, n);
                             n = cr;
                         }
@@ -260,20 +271,10 @@ CollisionTriangle *CollisionData_SphereCast(CollisionMesh *collisionMesh, Vec3WA
             CollisionTriangle *triangle = &((CollisionTriangle *)collisionMesh->triangles)[j];
             Vec3WA n, cr, e, f;
             if ((collisionMesh->groups[triangle->group].attrs[triangle->attributes] & mask) == mask || !mask) {
-                tri[0] = verts[triangle->vertices[0]];
-                tri[1] = verts[triangle->vertices[1]];
-                tri[2] = verts[triangle->vertices[2]];
+                GetTriangle(tri, verts, triangle);
                 n = ((Vec3WA *)collisionMesh->normals)[j];
                 if (matrix) {
-                    for (int i = 0; i < 3; i++)
-                        Transform(&tri[i], matrix);
-                    Sub(e, tri[0], tri[1]);
-                    Vec3WA *pe = &e;
-                    Sub(f, tri[0], tri[2]);
-                    Vec3WA *pf = &f;
-                    Vec3WA *pc = &cr;
-                    Vfpu_Vec3Cross(&cr, &e, &f);
-                    n = cr;
+                    TransformTriangle(tri, matrix, n, cr, e, f);
                     Normalize(cr, n);
                     n = cr;
                 }

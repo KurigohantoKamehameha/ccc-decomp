@@ -3,6 +3,7 @@
 #include "game/psp_funcs.h"
 #include "game/render_queue_funcs.h"
 #include "game/render_queue_globals.h"
+#include "game/force_inline.h"
 
 extern "C" {
 extern char D_08ABF17F[];
@@ -68,6 +69,24 @@ struct Fn {
     int a, b, c;
 };
 
+FORCE_INLINE void RunTestFunc(Fn *funcCmd)
+{
+    switch (funcCmd->kind) {
+    case 0:
+        sceGuColorFunc(funcCmd->a, funcCmd->b, funcCmd->c);
+        break;
+    case 1:
+        sceGuAlphaFunc(funcCmd->a, funcCmd->b, funcCmd->c);
+        break;
+    case 2:
+        sceGuStencilFunc(funcCmd->a, funcCmd->b, funcCmd->c);
+        break;
+    case 3:
+        sceGuDepthFunc(funcCmd->a);
+        break;
+    }
+}
+
 void RenderQueue_Run(int *cmd)
 {
     while (*cmd) {
@@ -111,20 +130,7 @@ void RenderQueue_Run(int *cmd)
             break;
         case 17: {
             Fn *funcCmd = (Fn *)cmd;
-            switch (funcCmd->kind) {
-            case 0:
-                sceGuColorFunc(funcCmd->a, funcCmd->b, funcCmd->c);
-                break;
-            case 1:
-                sceGuAlphaFunc(funcCmd->a, funcCmd->b, funcCmd->c);
-                break;
-            case 2:
-                sceGuStencilFunc(funcCmd->a, funcCmd->b, funcCmd->c);
-                break;
-            case 3:
-                sceGuDepthFunc(funcCmd->a);
-                break;
-            }
+            RunTestFunc(funcCmd);
             cmd += 5;
             break;
         }

@@ -19,6 +19,7 @@
 #include "game/screen_filter_funcs.h"
 #include "game/script_state.h"
 #include "game/vfpu_funcs.h"
+#include "game/force_inline.h"
 
 void FieldScreen_ResetState(void)
 {
@@ -239,14 +240,8 @@ void FieldScreen_SaveOrRestore(unsigned char restore)
     }
 }
 
-void FieldScreen_DrawWave(void)
+FORCE_INLINE void SetCopyState()
 {
-    FieldWave *fieldWave = (FieldWave *)BgField_GetWave();
-    int status, phase, scroll;
-    float cur, prev, ampStep, y, base;
-    if (!fieldWave->on)
-        return;
-    sceGuDrawBufferList((void *)1, (int *)0xCC000, 0x100);
     sceGuDisable(5);
     sceGuTexFilter(1, 1);
     sceGuTexFunc(0, 0);
@@ -258,19 +253,73 @@ void FieldScreen_DrawWave(void)
     sceGuDisable(1);
     sceGuClear(1);
     sceGuSetStatus(0x15, 0);
+}
+
+FORCE_INLINE void DrawScreenCopy()
+{
+    TexColorVertex *vertex = (TexColorVertex *)sceGuGetMemory(0x60);
+    Rect(vertex, 0.0f, 0.0f, 256.0f, 256.0f);
+    for (int i = 0; i < 4; i++)
+        vertex[i].color = -1;
+    SetUv(&vertex[0], 0.0f, 0.0f);
+    SetUv(&vertex[1], 480.0f, 0.0f);
+    SetUv(&vertex[2], 0.0f, 272.0f);
+    SetUv(&vertex[3], 480.0f, 272.0f);
+    sceGuDrawArray(4, (void *)0x80019F, 4, 0, vertex);
+}
+
+FORCE_INLINE void DrawFlash()
+{
+    sceGuDisable(9);
+    sceGuBlendFunc(1, 2, 0, 0, 0);
+    TexColorVertex *vertex = (TexColorVertex *)sceGuGetMemory(0x60);
+    Rect(vertex, 0.0f, 0.0f, 480.0f, 272.0f);
+    for (int i = 0; i < 4; i++) {
+        vertex[i].u = 0.0f;
+        vertex[i].v = 0.0f;
+        vertex[i].color = -1;
+    }
+    sceGuDrawArray(4, (void *)0x80019F, 4, 0, vertex);
+    sceGuEnable(9);
+}
+
+FORCE_INLINE void SetWaveState()
+{
+    sceGuTexImage(0, 0x100, 0x100, 0x100, (void *)((unsigned int)sceGeEdramGetAddr() + 0xCC000u));
+    sceGuBlendFunc(0, 2, 3, 0, 0);
+    sceGuTexFilter(1, 1);
+    sceGuTexFunc(0, 0);
+    sceGuEnable(9);
+    sceGuEnable(4);
+    sceGuDisable(1);
+    sceGuDisable(5);
+    sceGuSetStatus(0x15, 1);
+    sceGuEnable(6);
+    sceGuDepthMask(1);
+}
+
+FORCE_INLINE void ClampU(TexColorVertex *vertex)
+{
+    if (vertex->u < 0.0f)
+        vertex->u = 0.0f;
+    if (!(vertex->u <= 256.0f))
+        vertex->u = 256.0f;
+}
+
+void FieldScreen_DrawWave(void)
+{
+    FieldWave *fieldWave = (FieldWave *)BgField_GetWave();
+    int status, phase, scroll;
+    float cur, prev, ampStep, y, base;
+    if (!fieldWave->on)
+        return;
+    sceGuDrawBufferList((void *)1, (int *)0xCC000, 0x100);
+    SetCopyState();
     char *vram = (char *)sceGeEdramGetAddr();
     int back = Back();
     sceGuTexImage(0, 0x200, 0x200, 0x200, back + vram);
     {
-        TexColorVertex *vertex = (TexColorVertex *)sceGuGetMemory(0x60);
-        Rect(vertex, 0.0f, 0.0f, 256.0f, 256.0f);
-        for (int i = 0; i < 4; i++)
-            vertex[i].color = -1;
-        SetUv(&vertex[0], 0.0f, 0.0f);
-        SetUv(&vertex[1], 480.0f, 0.0f);
-        SetUv(&vertex[2], 0.0f, 272.0f);
-        SetUv(&vertex[3], 480.0f, 272.0f);
-        sceGuDrawArray(4, (void *)0x80019F, 4, 0, vertex);
+        DrawScreenCopy();
     }
     scroll = Back();
     sceGuDrawBufferList((void *)1, (int *)scroll, 0x200);
@@ -283,17 +332,7 @@ void FieldScreen_DrawWave(void)
     GameCamera_ApplyViewport((GameCamera *)g_Camera, 0);
     sceGuDisable(5);
     sceGuTexMode(1, 0, 0, 0);
-    sceGuTexImage(0, 0x100, 0x100, 0x100, (void *)((unsigned int)sceGeEdramGetAddr() + 0xCC000u));
-    sceGuBlendFunc(0, 2, 3, 0, 0);
-    sceGuTexFilter(1, 1);
-    sceGuTexFunc(0, 0);
-    sceGuEnable(9);
-    sceGuEnable(4);
-    sceGuDisable(1);
-    sceGuDisable(5);
-    sceGuSetStatus(0x15, 1);
-    sceGuEnable(6);
-    sceGuDepthMask(1);
+    SetWaveState();
     phase = fieldWave->phase;
     scroll = 0;
     TexColorVertex *mem = (TexColorVertex *)sceGuGetMemory(0x1B00);
@@ -318,16 +357,10 @@ void FieldScreen_DrawWave(void)
             }
             float u = (i >> 1) * 17.066668f;
             q[0].u = u + Vfpu_Sinf((phase + scroll) * 0.017453292f) * prev;
-            if (q[0].u < 0.0f)
-                q[0].u = 0.0f;
-            if (!(q[0].u <= 256.0f))
-                q[0].u = 256.0f;
+            ClampU(&q[0]);
             q[0].v = t;
             q[1].u = u + Vfpu_Sinf((base + row * fieldWave->speed) * 0.017453292f) * cur;
-            if (q[1].u < 0.0f)
-                q[1].u = 0.0f;
-            if (!(q[1].u <= 256.0f))
-                q[1].u = 256.0f;
+            ClampU(&q[1]);
             q[1].v = q[0].v + 30.117647f;
             x += 32.0f;
         }
@@ -341,17 +374,7 @@ void FieldScreen_DrawWave(void)
         scroll = (int)(row * fieldWave->speed);
     }
     if (fieldWave->flash) {
-        sceGuDisable(9);
-        sceGuBlendFunc(1, 2, 0, 0, 0);
-        TexColorVertex *vertex = (TexColorVertex *)sceGuGetMemory(0x60);
-        Rect(vertex, 0.0f, 0.0f, 480.0f, 272.0f);
-        for (int i = 0; i < 4; i++) {
-            vertex[i].u = 0.0f;
-            vertex[i].v = 0.0f;
-            vertex[i].color = -1;
-        }
-        sceGuDrawArray(4, (void *)0x80019F, 4, 0, vertex);
-        sceGuEnable(9);
+        DrawFlash();
     }
     sceGuDepthMask(0);
     sceGuSetAllStatus((void *)status);

@@ -24,6 +24,7 @@
 #include "game/script.h"
 #include "game/script_funcs.h"
 #include "game/uv_anim_data_funcs.h"
+#include "game/force_inline.h"
 
 extern "C" {
 extern void Model_Reset(void *);
@@ -300,6 +301,80 @@ inline Script *NewScript()
     return script;
 }
 
+FORCE_INLINE void CopyLoadedModels(FieldMap *map)
+{
+    BgFieldModel *models = (BgFieldModel *)BgField_GetModels();
+    for (int i = 0; i < 5; i++) {
+        BgFieldModel *model = &map->models[i];
+        if (model && models && (models[i].flags & 1)) {
+            model->flags = models[i].flags;
+            Model_InitFrom(&model->model, &models[i].model, ModelFlagsPtr(&models[i].model)[0], 0);
+            Model_CopyAnims(&model->model, &models[i].model);
+            Model_SetScale(&model->model, 0.1f);
+            if (model->model.motionCount)
+                Model_PlayMotion(&model->model, 0, 0, 1, 0, 0.0f);
+        }
+    }
+}
+
+FORCE_INLINE void LoadMotion(FieldMap *map, char *filePath, int modelCount)
+{
+    BgFieldModel *model = &map->models[modelCount - 1];
+    Motion_LoadFileMode4((Motion *)&model->motion, filePath);
+    model->motionId = 0;
+    Model_AddMotion(&model->model, (Motion *)&model->motion);
+    Model_PlayMotion(&model->model, 0, 0, 1, 0, 0.0f);
+}
+
+FORCE_INLINE void LoadUvAnim(FieldMap *map, char *filePath, int modelCount)
+{
+    BgFieldModel *model = &map->models[modelCount - 1];
+    UvAnimData_LoadFileMode4((UvAnimData *)model->uvAnim, filePath);
+    Model_SetUvAnim(&model->model, (int *)model->uvAnim);
+}
+
+FORCE_INLINE void LoadMaterialAnim(FieldMap *map, char *filePath, int modelCount)
+{
+    BgFieldModel *model = &map->models[modelCount - 1];
+    MaterialAnim_LoadFileMode4((MaterialAnim *)model->materialAnim, filePath);
+    Model_SetMaterialAnim(&model->model, (MaterialAnim *)model->materialAnim);
+}
+
+FORCE_INLINE void LoadColorAnim(FieldMap *map, char *filePath, int modelCount)
+{
+    BgFieldModel *model = &map->models[modelCount - 1];
+    ColorAnim_LoadMode4((ColorAnim *)&model->colorAnim, filePath);
+    Model_SetColorAnim(&model->model, (int)(&model->colorAnim));
+}
+
+FORCE_INLINE void LoadFieldModel(FieldMap *map, char *filePath, int idValue, int modelCount, int i)
+{
+    BgFieldModel *model = &map->models[modelCount];
+    if (modelCount == 0)
+        Model_Load((unsigned int *)(&model->model), (unsigned int)filePath, 0x12, 0);
+    else
+        Model_Load((unsigned int *)(&model->model), (unsigned int)filePath, 2, 0);
+    if (idValue == 0xAC && i == 0)
+        Model_ShowMesh(&model->model, s_floor00Shape, 0);
+    Model_SetScale(&model->model, 0.1f);
+    model->flags |= 1;
+    map->modelColors[i] = model->model.color;
+}
+
+FORCE_INLINE void HideWaterMeshes(FieldMap *map)
+{
+    BgFieldModel *model = &map->models[1];
+    if (model) {
+        Model_ShowMesh(&model->model, s_ev_hasu_waterShape, 0);
+        Model_ShowMesh(&model->model, s_ev_hasu_under10Shape, 0);
+        Model_ShowMesh(&model->model, s_ev_water_AShape, 0);
+        Model_ShowMesh(&model->model, s_ev_water_BShape, 0);
+        Model_ShowMesh(&model->model, s_ev_hasu_bg01Shape, 0);
+        Model_ShowMesh(&model->model, s_ev_hasuShape, 0);
+        Model_ShowMesh(&model->model, s_ev_hasu_lightShape, 0);
+    }
+}
+
 void FieldMap_Load(void *mapArg, int id, int arg2, int arg3)
 {
     FieldMap *map = (FieldMap *)mapArg;
@@ -317,18 +392,7 @@ void FieldMap_Load(void *mapArg, int id, int arg2, int arg3)
     FieldDirectory dir;
     FieldDirectory_Ctor(&dir);
     if (BgField_GetId() == idValue) {
-        BgFieldModel *models = (BgFieldModel *)BgField_GetModels();
-        for (int i = 0; i < 5; i++) {
-            BgFieldModel *model = &map->models[i];
-            if (model && models && (models[i].flags & 1)) {
-                model->flags = models[i].flags;
-                Model_InitFrom(&model->model, &models[i].model, ModelFlagsPtr(&models[i].model)[0], 0);
-                Model_CopyAnims(&model->model, &models[i].model);
-                Model_SetScale(&model->model, 0.1f);
-                if (model->model.motionCount)
-                    Model_PlayMotion(&model->model, 0, 0, 1, 0, 0.0f);
-            }
-        }
+        CopyLoadedModels(map);
     } else if (FieldDirectory_Find(idValue, &dir)) {
         char tempPath[0x100];
         sprintf(tempPath, s_field_new_03d_0000_dat, idValue);
@@ -344,46 +408,27 @@ void FieldMap_Load(void *mapArg, int id, int arg2, int arg3)
                 sprintf(filePath, s_fmt_s_s, scriptPath, name);
                 if (!strcmp(ext, s_Im)) {
                     if (modelCount <= maxCount) {
-                        BgFieldModel *model = &map->models[modelCount];
-                        if (modelCount == 0)
-                            Model_Load((unsigned int *)(&model->model), (unsigned int)filePath, 0x12, 0);
-                        else
-                            Model_Load((unsigned int *)(&model->model), (unsigned int)filePath, 2, 0);
-                        if (idValue == 0xAC && i == 0)
-                            Model_ShowMesh(&model->model, s_floor00Shape, 0);
-                        Model_SetScale(&model->model, 0.1f);
-                        model->flags |= 1;
-                        map->modelColors[i] = model->model.color;
+                        LoadFieldModel(map, filePath, idValue, modelCount, i);
                         modelCount++;
                     }
                 } else if (!strcmp(ext, s_Imm)) {
                     if (motionCount <= maxCount) {
-                        BgFieldModel *model = &map->models[modelCount - 1];
-                        Motion_LoadFileMode4((Motion *)&model->motion, filePath);
-                        model->motionId = 0;
-                        Model_AddMotion(&model->model, (Motion *)&model->motion);
-                        Model_PlayMotion(&model->model, 0, 0, 1, 0, 0.0f);
+                        LoadMotion(map, filePath, modelCount);
                         motionCount++;
                     }
                 } else if (!strcmp(ext, s_Imta)) {
                     if (uvCount <= maxCount) {
-                        BgFieldModel *model = &map->models[modelCount - 1];
-                        UvAnimData_LoadFileMode4((UvAnimData *)model->uvAnim, filePath);
-                        Model_SetUvAnim(&model->model, (int *)model->uvAnim);
+                        LoadUvAnim(map, filePath, modelCount);
                         uvCount++;
                     }
                 } else if (!strcmp(ext, s_Impt)) {
                     if (materialCount <= maxCount) {
-                        BgFieldModel *model = &map->models[modelCount - 1];
-                        MaterialAnim_LoadFileMode4((MaterialAnim *)model->materialAnim, filePath);
-                        Model_SetMaterialAnim(&model->model, (MaterialAnim *)model->materialAnim);
+                        LoadMaterialAnim(map, filePath, modelCount);
                         materialCount++;
                     }
                 } else if (!strcmp(ext, s_Imma)) {
                     if (colorCount <= maxCount) {
-                        BgFieldModel *model = &map->models[modelCount - 1];
-                        ColorAnim_LoadMode4((ColorAnim *)&model->colorAnim, filePath);
-                        Model_SetColorAnim(&model->model, (int)(&model->colorAnim));
+                        LoadColorAnim(map, filePath, modelCount);
                         colorCount++;
                     }
                 } else if (!strcmp(ext, s_bin)) {
@@ -395,16 +440,7 @@ void FieldMap_Load(void *mapArg, int id, int arg2, int arg3)
     }
     BgField_ApplyCurrentParam(idValue);
     if (idValue == 0x9D) {
-        BgFieldModel *model = &map->models[1];
-        if (model) {
-            Model_ShowMesh(&model->model, s_ev_hasu_waterShape, 0);
-            Model_ShowMesh(&model->model, s_ev_hasu_under10Shape, 0);
-            Model_ShowMesh(&model->model, s_ev_water_AShape, 0);
-            Model_ShowMesh(&model->model, s_ev_water_BShape, 0);
-            Model_ShowMesh(&model->model, s_ev_hasu_bg01Shape, 0);
-            Model_ShowMesh(&model->model, s_ev_hasuShape, 0);
-            Model_ShowMesh(&model->model, s_ev_hasu_lightShape, 0);
-        }
+        HideWaterMeshes(map);
     }
     if (idValue == 0x9E || idValue == 0x9F || idValue == 0xA0 || idValue == 0xA1)
         map->models[1].flags &= ~1;

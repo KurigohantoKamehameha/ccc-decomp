@@ -37,6 +37,7 @@
 #include "game/vec_copy.h"
 #include "game/vec_ops.h"
 #include "game/vfpu_funcs.h"
+#include "game/force_inline.h"
 
 extern "C" {
 void CamAnim_Apply(void *, char *, float *, char *, float, unsigned char);
@@ -1474,6 +1475,22 @@ inline void SetV(Vec3A &o, Vec3A &t, float x, float y, float z)
     o = t;
 }
 
+FORCE_INLINE void GetHeadMatrix(BattleUnit *unit, Mat *matrix)
+{
+    if (Chara_GetKind(unit->actor) != 2)
+        Model_GetWorldMatrixById(&unit->actor->model, 4, matrix);
+    else
+        Model_GetWorldMatrixById(&unit->actor->model, 0x385, matrix);
+}
+
+FORCE_INLINE void RaiseForKind(BattleUnit *unit, Vec3A *out)
+{
+    if (unit->kind == 0x57 || unit->kind == 0x58 || unit->kind == 0x59 || unit->kind == 0x5A || unit->kind == 0x5B)
+        out->y += 1.0f;
+    if (unit->kind == 0x7F || unit->kind == 0x80 || unit->kind == 0x81 || unit->kind == 0x82 || unit->kind == 0x83)
+        out->y += 0.5f;
+}
+
 void GameCamera_GetUnitPoint(GameCamera *camera, int who, int kind, Vec3A *out, float x, float y, float z)
 {
     using namespace vec_ops;
@@ -1501,15 +1518,9 @@ void GameCamera_GetUnitPoint(GameCamera *camera, int who, int kind, Vec3A *out, 
     } break;
     case 1: {
         pt = &t;
-        if (Chara_GetKind(unit->actor) != 2)
-            Model_GetWorldMatrixById(&unit->actor->model, 4, &m);
-        else
-            Model_GetWorldMatrixById(&unit->actor->model, 0x385, &m);
+        GetHeadMatrix(unit, &m);
         SetV(*out, t, m.r.px, m.r.py, m.r.pz);
-        if (unit->kind == 0x57 || unit->kind == 0x58 || unit->kind == 0x59 || unit->kind == 0x5A || unit->kind == 0x5B)
-            out->y += 1.0f;
-        if (unit->kind == 0x7F || unit->kind == 0x80 || unit->kind == 0x81 || unit->kind == 0x82 || unit->kind == 0x83)
-            out->y += 0.5f;
+        RaiseForKind(unit, out);
     } break;
     case 2: {
         pt = &t;
@@ -1857,6 +1868,37 @@ inline float AtLeast(float a, float b)
     return b;
 }
 
+FORCE_INLINE void DampShake(GameCamera *camera)
+{
+    if (g_CameraShakeFrame < 5) {
+        camera->shakeX *= 0.8f;
+        camera->shakeY *= 0.8f;
+    } else if (g_CameraShakeFrame < 9) {
+        camera->shakeX *= 0.75f;
+        camera->shakeY *= 0.75f;
+    } else {
+        camera->shakeX *= 0.6f;
+        camera->shakeY *= 0.6f;
+    }
+}
+
+FORCE_INLINE void CountShakeFrame(GameCamera *camera)
+{
+    if (++g_CameraShakeFrame >= 30 && camera->shakeForever)
+        g_CameraShakeFrame = 30;
+}
+
+FORCE_INLINE void EndShake(GameCamera *camera, Vec3A &eye, Vec3A &target)
+{
+    if (++camera->shakeFrame == camera->shakeFrames) {
+        if (camera->shakeMode != 4) {
+            eye = (*(Vec3A *)&camera->shakeEye);
+            target = (*(Vec3A *)&camera->shakeTarget);
+        } else
+            camera->shakeFrame = -1;
+    }
+}
+
 void GameCamera_UpdateShake(GameCamera *camera)
 {
     if (!camera->shakeForever) {
@@ -1898,20 +1940,10 @@ void GameCamera_UpdateShake(GameCamera *camera)
         shakeY = camera->shakeY * sinf(g_CameraShakePhaseY * 0.017453292f);
         g_CameraShakePhaseX += 90.0f;
         g_CameraShakePhaseY += 90.0f;
-        if (g_CameraShakeFrame < 5) {
-            camera->shakeX *= 0.8f;
-            camera->shakeY *= 0.8f;
-        } else if (g_CameraShakeFrame < 9) {
-            camera->shakeX *= 0.75f;
-            camera->shakeY *= 0.75f;
-        } else {
-            camera->shakeX *= 0.6f;
-            camera->shakeY *= 0.6f;
-        }
+        DampShake(camera);
         camera->shakeX = AtLeast(camera->shakeX, zero);
         camera->shakeY = AtLeast(camera->shakeY, zero);
-        if (++g_CameraShakeFrame >= 30 && camera->shakeForever)
-            g_CameraShakeFrame = 30;
+        CountShakeFrame(camera);
         eye.x += shakeX;
         target.x += shakeX;
         eye.y += shakeY;
@@ -1928,8 +1960,7 @@ void GameCamera_UpdateShake(GameCamera *camera)
         g_CameraShakePhaseY = rng.Next() % 360;
         shakeX = camera->shakeX * cosf(g_CameraShakePhaseX * 0.017453292f);
         shakeY = camera->shakeY * sinf(g_CameraShakePhaseY * 0.017453292f);
-        if (++g_CameraShakeFrame >= 30 && camera->shakeForever)
-            g_CameraShakeFrame = 30;
+        CountShakeFrame(camera);
         if (event) {
             eye.x = camera->shakeEye.x + shakeX;
             target.x = camera->shakeTarget.x + shakeX;
@@ -1961,13 +1992,7 @@ void GameCamera_UpdateShake(GameCamera *camera)
         }
     }
     if (!camera->shakeForever) {
-        if (++camera->shakeFrame == camera->shakeFrames) {
-            if (camera->shakeMode != 4) {
-                eye = (*(Vec3A *)&camera->shakeEye);
-                target = (*(Vec3A *)&camera->shakeTarget);
-            } else
-                camera->shakeFrame = -1;
-        }
+        EndShake(camera, eye, target);
     }
     (*(Vec3A *)&camera->eye) = eye;
     (*(Vec3A *)&camera->target) = target;
@@ -2032,6 +2057,71 @@ inline unsigned char Off(int v)
     return r;
 }
 
+FORCE_INLINE void TurnByPad(GameCamera *cam, float yaw, int dir)
+{
+    if (Off(g_Pad.btn[7].pressed) && Off(g_Pad.btn[6].pressed)) {
+        cam->goalYaw = yaw + 3.1415927f;
+        cam->flags |= 4;
+        cam->flags |= 0x200;
+    } else {
+        if (Off(g_Pad.btn[7].pressed)) {
+            cam->angles.y -= g_CameraParams->fieldTurnSpeed * 0.017453292f * (float)dir;
+            if (cam->angles.y <= -6.2831855f)
+                cam->angles.y += 6.2831855f;
+            cam->flags &= ~4;
+            cam->flags |= 0x200;
+        }
+        if (Off(g_Pad.btn[6].pressed)) {
+            cam->angles.y += g_CameraParams->fieldTurnSpeed * 0.017453292f * (float)dir;
+            if (cam->angles.y >= 6.2831855f)
+                cam->angles.y -= 6.2831855f;
+            cam->flags &= ~4;
+            cam->flags |= 0x200;
+        }
+    }
+}
+
+FORCE_INLINE void SnapBehind(GameCamera *cam, float yaw)
+{
+    if (cam->flags & CAMERA_SNAP_BEHIND_ACTOR) {
+        cam->smoothDistance = cam->distance;
+        cam->angles.y = cam->goalYaw = yaw + 3.1415927f;
+        cam->flags &= ~CAMERA_SNAP_BEHIND_ACTOR;
+    }
+}
+
+FORCE_INLINE void StayAboveGround(Pos3W &eye, Pos3W &ra, Pos3W &rb, Pos3W &hit)
+{
+    ra.x = eye.x;
+    ra.y = eye.y + 100.0f;
+    ra.z = eye.z;
+    rb.x = eye.x;
+    rb.y = eye.y - 100.0f;
+    rb.z = eye.z;
+    if (CollisionData_RayCast(
+            (CollisionMesh *)BgField_GetCollision(), (Vec3WA *)&ra, (Vec3WA *)&rb, 1, 1, (Vec4A *)&hit, 0, 0, 0)) {
+        float y = hit.y;
+        if (fabs(eye.y - y) < D_089B0360)
+            eye.y = y;
+    }
+}
+
+FORCE_INLINE void RaiseBlockedCamera(GameCamera *cam, Pos3W &df, Pos3W &eye, Pos3W &at, float z)
+{
+    using namespace vec_ops_plain;
+    float t = 1.0f - Length(df) / cam->smoothDistance;
+    if (t < z)
+        t = z;
+    if (cam->mode != 0xD) {
+        float u = t * 0.3f;
+        eye.y += u;
+        at.y += u;
+    } else {
+        eye.y += t * 0.2f;
+        at.y += t * 0.5f;
+    }
+}
+
 void GameCamera_UpdateFollow(GameCamera *cam)
 {
     using namespace vec_ops_plain;
@@ -2081,32 +2171,9 @@ void GameCamera_UpdateFollow(GameCamera *cam)
             int dir = 1;
             if (g_Save.config.cameraReversed)
                 dir = -1;
-            if (Off(g_Pad.btn[7].pressed) && Off(g_Pad.btn[6].pressed)) {
-                cam->goalYaw = yaw + 3.1415927f;
-                cam->flags |= 4;
-                cam->flags |= 0x200;
-            } else {
-                if (Off(g_Pad.btn[7].pressed)) {
-                    cam->angles.y -= g_CameraParams->fieldTurnSpeed * 0.017453292f * (float)dir;
-                    if (cam->angles.y <= -6.2831855f)
-                        cam->angles.y += 6.2831855f;
-                    cam->flags &= ~4;
-                    cam->flags |= 0x200;
-                }
-                if (Off(g_Pad.btn[6].pressed)) {
-                    cam->angles.y += g_CameraParams->fieldTurnSpeed * 0.017453292f * (float)dir;
-                    if (cam->angles.y >= 6.2831855f)
-                        cam->angles.y -= 6.2831855f;
-                    cam->flags &= ~4;
-                    cam->flags |= 0x200;
-                }
-            }
+            TurnByPad(cam, yaw, dir);
         }
-        if (cam->flags & CAMERA_SNAP_BEHIND_ACTOR) {
-            cam->smoothDistance = cam->distance;
-            cam->angles.y = cam->goalYaw = yaw + 3.1415927f;
-            cam->flags &= ~CAMERA_SNAP_BEHIND_ACTOR;
-        }
+        SnapBehind(cam, yaw);
         if (cam->flags & 8) {
             if (cam->distance != cam->smoothDistance) {
                 cam->smoothDistance += 0.1f;
@@ -2147,18 +2214,7 @@ void GameCamera_UpdateFollow(GameCamera *cam)
         eye.z = pp.z + Vfpu_Cosf(cam->angles.y) * cam->distance;
         {
             Pos3W ra, rb, hit;
-            ra.x = eye.x;
-            ra.y = eye.y + 100.0f;
-            ra.z = eye.z;
-            rb.x = eye.x;
-            rb.y = eye.y - 100.0f;
-            rb.z = eye.z;
-            if (CollisionData_RayCast((CollisionMesh *)BgField_GetCollision(), (Vec3WA *)&ra, (Vec3WA *)&rb, 1, 1,
-                    (Vec4A *)&hit, 0, 0, 0)) {
-                float y = hit.y;
-                if (fabs(eye.y - y) < D_089B0360)
-                    eye.y = y;
-            }
+            StayAboveGround(eye, ra, rb, hit);
         }
         eye.y += GetEyeHeight(cam);
         Sub(n, eye, at);
@@ -2174,17 +2230,7 @@ void GameCamera_UpdateFollow(GameCamera *cam)
                 k = 1.0f;
                 Pos3W df = eye - at;
                 float z = 0.0f;
-                float t = 1.0f - Length(df) / cam->smoothDistance;
-                if (t < z)
-                    t = z;
-                if (cam->mode != 0xD) {
-                    float u = t * 0.3f;
-                    eye.y += u;
-                    at.y += u;
-                } else {
-                    eye.y += t * 0.2f;
-                    at.y += t * 0.5f;
-                }
+                RaiseBlockedCamera(cam, df, eye, at, z);
             }
         }
         if (a->options & 0x80) {
@@ -2403,6 +2449,17 @@ inline void Mul3(Pos3W &o, const Pos3W &a, float k)
     Copy(o, r);
 }
 
+FORCE_INLINE float GetBlendRate(GameCamera *cam, int id)
+{
+    float k = 0.25f;
+    for (unsigned int i = 0; i < 8; i++)
+        if (id == cam->blendShots[i]) {
+            k = cam->blendRates[i];
+            break;
+        }
+    return k;
+}
+
 void GameCamera_UpdateShot(GameCamera *cam)
 {
     using namespace vec_ops;
@@ -2427,12 +2484,7 @@ void GameCamera_UpdateShot(GameCamera *cam)
         wq = 0;
         wp = 0;
     } else {
-        float k = 0.25f;
-        for (unsigned int i = 0; i < 8; i++)
-            if (id == cam->blendShots[i]) {
-                k = cam->blendRates[i];
-                break;
-            }
+        float k = GetBlendRate(cam, id);
         int go = 1;
         if (e.kind == 2 && cam->shotFrame > 0)
             wp = 0;

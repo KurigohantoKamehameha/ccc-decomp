@@ -41,6 +41,7 @@
 #include "game/uv_keys_funcs.h"
 #include "game/vec.h"
 #include "game/vfpu_funcs.h"
+#include "game/force_inline.h"
 
 extern "C" {
 extern Mat4A g_EmitterRotation;
@@ -329,6 +330,99 @@ static __inline unsigned char Mode(Emitter *emitter)
     return ((unsigned)(emitter->flags2 & 6)) >> 1;
 }
 
+FORCE_INLINE void SetSpawnOrigin(Vec3 *out, Vec3 *outOrigin, Vec3 *basePos)
+{
+    if (outOrigin) {
+        if (basePos->x != out->x || basePos->y != out->y || basePos->z != out->z)
+            Vfpu_Vec3Sub(outOrigin, out, basePos);
+        else
+            *outOrigin = *out;
+    }
+}
+
+FORCE_INLINE void AttachToBone(Effect *effect, Emitter *emitter, Vec3 *out, Vec3 *basePos, unsigned attachKind)
+{
+    if (attachKind >= 0x1A && attachKind < 0x402) {
+        if (BoneRef_IsValid((void *)effect->skeleton) && !(emitter->flags2 & 6)) {
+            Vec3 tmp;
+            Bone_LoadPositionOrZero(&tmp, (int)((void *)effect->skeleton), attachKind - 0x1A);
+            Vfpu_Vec3Add(out, &tmp, basePos);
+        } else {
+            *out = *basePos;
+        }
+    } else {
+        out->x = 0.0f;
+        out->y = 0.0f;
+        out->z = 0.0f;
+    }
+}
+
+FORCE_INLINE void AttachToModelXz(Effect *effect, Emitter *emitter, Vec3 *out, Vec3 *basePos)
+{
+    if (effect->skeleton && !(emitter->flags2 & 6)) {
+        Vec3 tmp;
+        Model_GetPosition((Model *)effect->skeleton, &tmp);
+        out->x = basePos->x + tmp.x;
+        out->y = basePos->y;
+        out->z = basePos->z + tmp.z;
+    } else {
+        *out = *basePos;
+    }
+}
+
+FORCE_INLINE void AttachToModel(Effect *effect, Emitter *emitter, Vec3 *out, Vec3 *basePos)
+{
+    if (effect->skeleton && !(emitter->flags2 & 6)) {
+        Vec3 tmp;
+        Model_GetPosition((Model *)effect->skeleton, &tmp);
+        Vfpu_Vec3Add(out, &tmp, basePos);
+    } else {
+        *out = *basePos;
+    }
+}
+
+FORCE_INLINE void AttachToCamera(Emitter *emitter, Vec3 *out, Vec3 *basePos)
+{
+    int k = emitter->flags2 & 6;
+    if (k == 0) {
+        Mat4A a, b, c;
+        Vec3 v;
+        Vfpu_Mat4Identity(&b);
+        Vfpu_Mat4Identity(&a);
+        EffectCamera_GetBasis((Mat44 *)&a);
+        EffectCamera_GetEye(&v);
+        sceVfpuMatrix4RotY(&b, &b, Math_DegToRad(180.0f));
+        Vfpu_Mat4Mul(&c, &a, &b);
+        Mat4_TransformDir((float *)out, (const float *)basePos, (const float *)&c);
+        Vfpu_Vec3Add(out, &v, out);
+    } else if (k == 2) {
+        Mat4A a, b, c;
+        Vfpu_Mat4Identity(&b);
+        Vfpu_Mat4Identity(&a);
+        EffectCamera_GetBasis((Mat44 *)&a);
+        sceVfpuMatrix4RotY(&b, &b, Math_DegToRad(180.0f));
+        Vfpu_Mat4Mul(&c, &a, &b);
+        Mat4_TransformDir((float *)out, (const float *)basePos, (const float *)&c);
+    } else {
+        *out = *basePos;
+    }
+}
+
+FORCE_INLINE void AttachToCameraXz(Vec3 *out, Vec3 *basePos)
+{
+    Mat4A a;
+    Vec3 v;
+    EffectCamera_GetBasis((Mat44 *)&a);
+    EffectCamera_GetEye(&v);
+    out->x = basePos->x;
+    out->y = 0.0f;
+    out->z = basePos->z;
+    Mat4_TransformDir((float *)out, (const float *)out, (const float *)&a);
+    out->x += v.x;
+    out->y = basePos->y;
+    out->z += v.z;
+}
+
 void Emitter_GetSpawnBase(Emitter *emitter, Vec3 *out, Vec3 *outOrigin, Particle *particle, Vec3 *basePos)
 {
     Effect *effect = (Effect *)EffectContext_GetEffect();
@@ -359,87 +453,24 @@ void Emitter_GetSpawnBase(Emitter *emitter, Vec3 *out, Vec3 *outOrigin, Particle
         out->z = basePos->z;
         break;
     case 16: {
-        Mat4A a;
-        Vec3 v;
-        EffectCamera_GetBasis((Mat44 *)&a);
-        EffectCamera_GetEye(&v);
-        out->x = basePos->x;
-        out->y = 0.0f;
-        out->z = basePos->z;
-        Mat4_TransformDir((float *)out, (const float *)out, (const float *)&a);
-        out->x += v.x;
-        out->y = basePos->y;
-        out->z += v.z;
+        AttachToCameraXz(out, basePos);
         break;
     }
     case 17:
     case 18: {
-        int k = emitter->flags2 & 6;
-        if (k == 0) {
-            Mat4A a, b, c;
-            Vec3 v;
-            Vfpu_Mat4Identity(&b);
-            Vfpu_Mat4Identity(&a);
-            EffectCamera_GetBasis((Mat44 *)&a);
-            EffectCamera_GetEye(&v);
-            sceVfpuMatrix4RotY(&b, &b, Math_DegToRad(180.0f));
-            Vfpu_Mat4Mul(&c, &a, &b);
-            Mat4_TransformDir((float *)out, (const float *)basePos, (const float *)&c);
-            Vfpu_Vec3Add(out, &v, out);
-        } else if (k == 2) {
-            Mat4A a, b, c;
-            Vfpu_Mat4Identity(&b);
-            Vfpu_Mat4Identity(&a);
-            EffectCamera_GetBasis((Mat44 *)&a);
-            sceVfpuMatrix4RotY(&b, &b, Math_DegToRad(180.0f));
-            Vfpu_Mat4Mul(&c, &a, &b);
-            Mat4_TransformDir((float *)out, (const float *)basePos, (const float *)&c);
-        } else {
-            *out = *basePos;
-        }
+        AttachToCamera(emitter, out, basePos);
     } break;
     case 21:
-        if (effect->skeleton && !(emitter->flags2 & 6)) {
-            Vec3 tmp;
-            Model_GetPosition((Model *)effect->skeleton, &tmp);
-            Vfpu_Vec3Add(out, &tmp, basePos);
-        } else {
-            *out = *basePos;
-        }
+        AttachToModel(effect, emitter, out, basePos);
         break;
     case 22:
-        if (effect->skeleton && !(emitter->flags2 & 6)) {
-            Vec3 tmp;
-            Model_GetPosition((Model *)effect->skeleton, &tmp);
-            out->x = basePos->x + tmp.x;
-            out->y = basePos->y;
-            out->z = basePos->z + tmp.z;
-        } else {
-            *out = *basePos;
-        }
+        AttachToModelXz(effect, emitter, out, basePos);
         break;
     default:
-        if (attachKind >= 0x1A && attachKind < 0x402) {
-            if (BoneRef_IsValid((void *)effect->skeleton) && !(emitter->flags2 & 6)) {
-                Vec3 tmp;
-                Bone_LoadPositionOrZero(&tmp, (int)((void *)effect->skeleton), attachKind - 0x1A);
-                Vfpu_Vec3Add(out, &tmp, basePos);
-            } else {
-                *out = *basePos;
-            }
-        } else {
-            out->x = 0.0f;
-            out->y = 0.0f;
-            out->z = 0.0f;
-        }
+        AttachToBone(effect, emitter, out, basePos, attachKind);
         break;
     }
-    if (outOrigin) {
-        if (basePos->x != out->x || basePos->y != out->y || basePos->z != out->z)
-            Vfpu_Vec3Sub(outOrigin, out, basePos);
-        else
-            *outOrigin = *out;
-    }
+    SetSpawnOrigin(out, outOrigin, basePos);
 }
 
 void Emitter_GetSpawnOffset(Emitter *emitter, Mat4A *out, Particle *particle, Vec3 *size, Mat4A *rotation)
