@@ -61,8 +61,8 @@ By folder, so nobody has to look up addresses. The two halves add up to 6,361 an
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | `effect` | `Effect`, `Emitter`, `Particle`, `Trail` | 73 | 354 | 39 | 168 | 58 | 261 | 136 | 244 | 9 | two passes done; what is left mostly breaks the match or has no proven name; 1 function left alone (empty, compiled with other flags) |
 | `field` | `BgField`, `Field`, `FieldObj`, `Collision`, `Treasure` | 87 | 601 | 47 | 223 | 107 | 477 | 400 | 300 | 4 | two passes done; what is left mostly breaks the match or has no proven name; 1 left alone (empty, compiled with other flags) |
-| `gfx` | `GameCamera`, `Camera`, `Gfx`, `TexBank`, `Palette`, `Shadow` | 64 | 397 | 29 | 156 | 54 | 154 | 118 | 242 | 12 | two passes done; what is left mostly breaks the match or has no proven name; none left alone |
-| `model` | `Model`, `Motion`, `Mob`, `MaterialAnim` | 79 | 298 | 55 | 141 | 28 | 51 | 59 | 276 | 4 | two passes done; what is left mostly breaks the match or has no proven name; 7 left alone: 6 of `Motion` and one empty function, all compiled with other flags |
+| `gfx` | `GameCamera`, `Camera`, `Gfx`, `TexBank`, `Palette`, `Shadow` | 64 | 397 | 29 | 156 | 54 | 154 | 118 | 242 | 12 | two passes done, flags and modes named; what is left mostly breaks the match or has no proven name; none left alone |
+| `model` | `Model`, `Motion`, `Mob`, `MaterialAnim` | 79 | 298 | 55 | 141 | 28 | 51 | 59 | 276 | 4 | two passes done, flags and modes named; what is left mostly breaks the match or has no proven name; 7 left alone: 6 of `Motion` and one empty function, all compiled with other flags |
 | `script` | `Script`, `ScriptOp`, `ScriptTask` | 21 | 94 | 15 | 69 | 519 | 99 | 59 | 356 | 3 | first pass done; a few fields and globals still have no proven name; 23 `ScriptOp_*` functions have their own file because of their length |
 | `sound` | `Sound`, `SeVoice`, `Movie`, `Atrac` | 24 | 171 | 11 | 48 | 3 | 161 | 162 | 52 | 0 | two passes done; what is left mostly breaks the match or has no proven name; 1 left alone (empty, compiled with other flags) |
 | `system` | `Save`, `Pak`, `File`, `Heap`, `Task`, `Game`, `Item` | 103 | 486 | 50 | 134 | 45 | 336 | 352 | 197 | 1 | two passes done; what is left mostly breaks the match or has no proven name; 8 left alone: 6 compiled with other flags, plus `Lz_Decode` and `Dns_SetKey` |
@@ -96,7 +96,9 @@ By folder, so nobody has to look up addresses. The two halves add up to 6,361 an
    In `script`, `model`, `gfx`, `field`, `effect` and `sound` every other function over 100 lines has been tried too. Still long because
    most of their blocks only match in place: `Particle_BuildMatrix`, `Gfx_RecolorClut`, `GfxCmd_RunTiledImage`, `Model_BuildDrawLists`,
    `Proc_UpdateCollisions` and `GameCamera_UpdateFollow`. `RenderQueue_Run`, `ScriptContext_GetVarPtr` and four in `Area.cpp` are plain switches.
-7. **Name the module's own flags, modes and states** in its header.
+7. **Name the module's own flags, modes and states** in its header. Done: `gfx` and `model`, together with every place in the
+   second half that uses their numbers. The numbers of the graphics library are in `gu.h`, video memory offsets in `vram.h`. Read the
+   diff after a replacement: a wrong name with the right value compiles to the same bytes, so the checks cannot see it.
 8. **Read it once more from top to bottom**, format, check, push, and update the Status column.
 
 ### When a module is done
