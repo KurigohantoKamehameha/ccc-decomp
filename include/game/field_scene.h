@@ -6,6 +6,8 @@
 #include "game/script_state.h"
 #include "game/battle_param.h"
 
+enum { FIELD_NO_OBJECT_COLLISION = 0x10000000 };
+
 typedef struct FieldScene {
     char pad0[0x4];
     void * children;

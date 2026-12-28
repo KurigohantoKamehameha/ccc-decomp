@@ -7,6 +7,16 @@
 
 #include "game/script_state.h"
 
+// Event::state
+enum {
+    EVENT_IDLE = 0,
+    EVENT_REQUESTED = 1,
+    EVENT_LOADING = 2,
+    EVENT_PREPARE_SCRIPT = 3,
+    EVENT_RUNNING = 4,
+    EVENT_DONE = 6
+};
+
 typedef struct Event {
     int state;
     int scriptOffset;

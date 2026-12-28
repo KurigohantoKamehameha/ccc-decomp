@@ -22,7 +22,7 @@ typedef struct EffectTrackEntry {
     unsigned short hasLight;
 } EffectTrackEntry;
 
-enum { EFFECT_PAUSED = 0x2000 };
+enum { EFFECT_VISIBLE = 0x400, EFFECT_PAUSED = 0x2000 };
 
 typedef struct Effect {
     void *data;

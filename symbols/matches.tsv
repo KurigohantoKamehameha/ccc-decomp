@@ -6064,7 +6064,6 @@ src/script/ScriptOp.cpp	0892548C	SNC 1.2.7503.0	-O2 CPP
 src/script/ScriptOp.cpp	089254E8	SNC 1.2.7503.0	-O2 CPP
 src/script/ScriptOp.cpp	0892563C	SNC 1.2.7503.0	-O2 CPP
 src/script/ScriptOp.cpp	0892E5CC	SNC 1.2.7503.0	-O2 CPP
-src/script/ScriptOp.cpp	089397B0	SNC 1.2.7503.0	-O2 CPP
 src/script/ScriptOp.cpp	0893BBE8	SNC 1.2.7503.0	-O2 CPP
 src/script/ScriptOp.cpp	0893BBF0	SNC 1.2.7503.0	-O2 CPP
 src/script/ScriptOp.cpp	0893BC7C	SNC 1.2.7503.0	-O2 CPP
@@ -6076,6 +6075,7 @@ src/script/ScriptOp_Battle.cpp	08938C6C	SNC 1.2.7503.0	-O2 CPP
 src/script/ScriptOp_BattleUnit.cpp	08936EE0	SNC 1.2.7503.0	-O2 CPP
 src/script/ScriptOp_Chara.cpp	0892575C	SNC 1.2.7503.0	-O2 CPP
 src/script/ScriptOp_Effect.cpp	08923934	SNC 1.2.7503.0	-O2 CPP
+src/script/ScriptOp_Event.cpp	089397B0	SNC 1.2.7503.0	-O2 CPP
 src/script/ScriptOp_Field.cpp	0892D72C	SNC 1.2.7503.0	-O2 CPP
 src/script/ScriptOp_FieldObj.cpp	0892FEA8	SNC 1.2.7503.0	-O2 CPP
 src/script/ScriptOp_FieldScene.cpp	0892B524	SNC 1.2.7503.0	-O2 CPP

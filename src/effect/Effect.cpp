@@ -329,7 +329,7 @@ void Effect_Draw(Effect *effect)
     int ok = 1;
     if (effect->drawCallback)
         ok = (*(int (**)(Effect *, int))&effect->drawCallback)(effect, effect->drawArg);
-    if (ok && (effect->flags & 0x400) && effect->trackCount) {
+    if (ok && (effect->flags & EFFECT_VISIBLE) && effect->trackCount) {
         int i = 0;
         int status = (int)sceGuGetAllStatus();
         sceGuSetStatus(0, 1);

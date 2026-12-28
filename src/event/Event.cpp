@@ -109,23 +109,23 @@ void Event_Close(void)
 void Event_Update(Event *s)
 {
     switch (s->state) {
-    case 0:
+    case EVENT_IDLE:
         break;
-    case 1:
-        s->state = 2;
+    case EVENT_REQUESTED:
+        s->state = EVENT_LOADING;
         break;
-    case 2:
+    case EVENT_LOADING:
         if (Event_IsPakReady(s)) {
             Event_LoadFiles(s->res);
             Event_StartMotions(s);
-            s->state = 4;
+            s->state = EVENT_RUNNING;
         }
         break;
-    case 3:
+    case EVENT_PREPARE_SCRIPT:
         Event_PrepareScript(s);
-        s->state = 4;
+        s->state = EVENT_RUNNING;
         break;
-    case 4: {
+    case EVENT_RUNNING: {
         Script *t;
         if (g_GameState.pauseMode)
             break;
@@ -145,12 +145,12 @@ void Event_Update(Event *s)
             RenderTask_UpdateAll((MobLayout *)t);
         }
         if (!s->script.pc)
-            s->state = 6;
+            s->state = EVENT_DONE;
         break;
     }
     case 5:
         break;
-    case 6:
+    case EVENT_DONE:
         EventRes_ReleaseActors(s->res);
         FieldEffect_DeleteEventEffects();
         Event_RestoreActors(s);
@@ -185,7 +185,7 @@ void Event_ReleaseRes(Event *p0)
 void Event_StartLoad(Event *p0)
 {
     EventRes_RequestPaks(p0->res);
-    p0->state = 0x1;
+    p0->state = EVENT_REQUESTED;
 }
 
 void Event_SetBusy(Event *s)
@@ -209,7 +209,7 @@ void Event_LoadPak(Event *e, int *arg)
         EventRes_ReleasePakById(e->res, 0);
         EventRes_RequestPak(e->res, (const char *)arg, 0, 0, 0);
     }
-    e->state = 1;
+    e->state = EVENT_REQUESTED;
 }
 
 void Event_FormatPakName(Event *e, int kind)
@@ -237,7 +237,7 @@ void Event_FormatPakName(Event *e, int kind)
         }
         if (EventRes_HasPakId(e->res, id) == 0) {
             EventRes_RequestPak(e->res, name, id, 0, 0);
-            e->state = 1;
+            e->state = EVENT_REQUESTED;
         }
     }
 }
@@ -257,7 +257,7 @@ void Event_RequestSakuraPak(Event *e, int kind)
             id = Var_Get(VAR_SAKURA_COSTUME) + 0x5D;
         if (EventRes_HasPakId(e->res, id) == 0) {
             EventRes_RequestPak(e->res, name, id, 0, 0);
-            e->state = 1;
+            e->state = EVENT_REQUESTED;
         }
     }
 }
@@ -299,7 +299,7 @@ void Event_RequestServantExPak(Event *o, int lvl)
         if (lvl != sv->chosenServantCostume)
             Event_RequestCharaPak(o, k, 1, lvl, 0);
     }
-    o->state = 2;
+    o->state = EVENT_LOADING;
 }
 
 void Event_RequestPlayerPak(Event *o, int k)
@@ -323,7 +323,7 @@ void Event_RequestPlayerPak(Event *o, int k)
             }
         }
         EventRes_RequestPak(o->res, buf, id, 1, 0);
-        o->state = 2;
+        o->state = EVENT_LOADING;
     }
 }
 
@@ -358,7 +358,7 @@ void Event_RequestServantPak(Event *o, int k)
             id = 0x70;
         }
         EventRes_RequestPak(o->res, buf, id, 1, 0);
-        o->state = 2;
+        o->state = EVENT_LOADING;
     }
 }
 
@@ -477,7 +477,7 @@ void Event_ReloadServantEx(Event *o, int kind)
                     Event_RequestCharaPak(o, s, 0, kind, 0);
             }
         }
-        o->state = 2;
+        o->state = EVENT_LOADING;
     }
 }
 
@@ -729,7 +729,7 @@ int Event_RefreshPaks(Event *p0, int arg1)
     if (r0 == 0) {
         return r0;
     }
-    p0->state = 0x2;
+    p0->state = EVENT_LOADING;
     return r0;
 }
 

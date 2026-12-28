@@ -1,4 +1,5 @@
 #include "game/field_obj.h"
+#include "game/field_scene.h"
 #include "game/actor.h"
 #include "game/actor_funcs.h"
 #include "game/bg_field_funcs.h"
@@ -703,7 +704,7 @@ static inline Vec3A &CollidePairsAdd(Vec3A &o, const Vec3A &a, const Vec3A &b)
 
 void FieldObj_CollidePairs(void)
 {
-    if (Field_HasFlag(0x10000000) != 0) {
+    if (Field_HasFlag(FIELD_NO_OBJECT_COLLISION) != 0) {
         return;
     }
     for (int i = 0; i < 4; i++) {
@@ -1371,7 +1372,7 @@ inline void Set(Vec3A &v, float x, float y, float z)
 
 void FieldObj_CollideActor(Actor *actor)
 {
-    if (Field_HasFlag(0x10000000))
+    if (Field_HasFlag(FIELD_NO_OBJECT_COLLISION))
         return;
     if ((*(int *)&actor->flags) & 0x100)
         return;
