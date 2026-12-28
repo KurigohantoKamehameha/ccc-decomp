@@ -288,9 +288,9 @@ void GameCamera_SmoothYaw(GameCamera *motion)
     case 9:
     case 15: {
         float target = Camera_GetYaw(&motion->camera);
-        if (motion->flags & 0x40) {
+        if (motion->flags & CAMERA_RESTART_SMOOTH_YAW) {
             motion->smoothYaw = motion->smoothYawGoal = Camera_GetYaw(&motion->camera);
-            motion->flags &= ~0x40u;
+            motion->flags &= ~CAMERA_RESTART_SMOOTH_YAW;
         }
         if (motion->smoothFrame < 30) {
             float current = motion->smoothYaw;

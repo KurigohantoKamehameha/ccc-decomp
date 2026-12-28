@@ -51,6 +51,7 @@
 #include "game/trigger_get_funcs.h"
 #include "game/trigger_use_funcs.h"
 #include "game/tutorial_funcs.h"
+#include "game/force_inline.h"
 
 int Bpt_IsShown();
 int MyRoom_Open();
@@ -65,6 +66,227 @@ void MyRoom_SetIconVisible(void *o, unsigned char a);
 void MyRoom_PlayMotion(void *o, int a, unsigned char b, unsigned char c);
 int MyRoom_CheckMotionStop();
 
+FORCE_INLINE void SetResult(Script *script, int value)
+{
+    script->res = value;
+    script->res2 = value;
+}
+
+FORCE_INLINE int IsPair(int x, int y, int first, int second)
+{
+    return (x == first && y == second) || (x == second && y == first);
+}
+
+// Thirteen pairs of ids count as the same one; what they number is not proven yet.
+FORCE_INLINE void CompareIds(Script *script, int **a, int **b)
+{
+    script->pc = Script_ReadOpOperands2(script, script->pc, a, b);
+    int x = **a;
+    int y = **b;
+    script->res2 = IsPair(x, y, 0x35, 10)   ? (script->res = 0)
+                   : IsPair(x, y, 0x36, 11) ? (script->res = 0)
+                   : IsPair(x, y, 0x37, 12) ? (script->res = 0)
+                   : IsPair(x, y, 0x38, 41) ? (script->res = 0)
+                   : IsPair(x, y, 0x39, 0)  ? (script->res = 0)
+                   : IsPair(x, y, 0x3A, 1)  ? (script->res = 0)
+                   : IsPair(x, y, 0x3B, 43) ? (script->res = 0)
+                   : IsPair(x, y, 0x3C, 25) ? (script->res = 0)
+                   : IsPair(x, y, 0x3D, 2)  ? (script->res = 0)
+                   : IsPair(x, y, 0x3E, 42) ? (script->res = 0)
+                   : IsPair(x, y, 0x3F, 37) ? (script->res = 0)
+                   : IsPair(x, y, 0x40, 33) ? (script->res = 0)
+                   : IsPair(x, y, 0x41, 36) ? (script->res = 0)
+                                            : (script->res = x - y);
+}
+
+FORCE_INLINE void SetChoiceItem(Script *script, int **a, int **b)
+{
+    script->pc = Script_ReadOpOperands2(script, script->pc, a, b);
+    int item = **a;
+    int offset = *script->pc;
+    Choice_SetItem(item, script->base + offset, **b != 0);
+    script->pc += 1;
+}
+
+FORCE_INLINE void OpenBpt(Script *script, int **a)
+{
+    int *pc = Script_ReadOpOperand(script, script->pc, a);
+    script->pc = pc;
+    int offset = *pc;
+    Bpt_Open(script->base + offset, **a);
+    script->pc += 1;
+}
+
+FORCE_INLINE int ReadLayer(Script *script)
+{
+    int layer = script->pc[1];
+    if (layer > 2)
+        layer = 2;
+    return layer;
+}
+
+FORCE_INLINE void AddBacklog(Script *script)
+{
+    int kind = Script_Arg(script, script->pc[3]);
+    unsigned char flag = 0;
+    if (kind == 10)
+        flag = 1;
+    int *pc = script->pc;
+    int offset = pc[1];
+    Backlog_Add(script->base + offset, script->owner->tasks[pc[2]].data, flag);
+    script->pc += 4;
+}
+
+FORCE_INLINE void OpenSg(Script *script)
+{
+    int kind = script->pc[1];
+    if (kind >= 0 && kind < 9) {
+        Sg_Open(1, kind);
+        Sg_Start();
+    }
+    script->pc += 2;
+}
+
+FORCE_INLINE void GetMyRoomResult(Script *script)
+{
+    int result = 0;
+    void *room = MyRoom_Get();
+    if (room)
+        result = MyRoom_GetResult(room);
+    SetResult(script, result);
+    script->pc += 1;
+}
+
+FORCE_INLINE void IsMyRoomChanged(Script *script)
+{
+    int result = 0;
+    void *room = MyRoom_Get();
+    if (room)
+        result = MyRoom_IsChanged(room) != 0;
+    SetResult(script, result);
+    script->pc += 1;
+}
+
+FORCE_INLINE void ClearMyRoomChanged(Script *script)
+{
+    void *room = MyRoom_Get();
+    if (room)
+        MyRoom_ClearChanged(room);
+    script->pc += 1;
+}
+
+FORCE_INLINE void SetMyRoomIconVisible(Script *script)
+{
+    int visible = script->pc[1];
+    void *room = MyRoom_Get();
+    if (room)
+        MyRoom_SetIconVisible(room, visible != 0);
+    script->pc += 2;
+}
+
+FORCE_INLINE void PlayMyRoomMotion(Script *script)
+{
+    int motion = script->pc[1];
+    int first = script->pc[2];
+    int second = script->pc[3];
+    void *room = MyRoom_Get();
+    if (room)
+        MyRoom_PlayMotion(room, motion, first != 0, second != 0);
+    script->pc += 4;
+}
+
+FORCE_INLINE void ShowSkillIcon(Script *script)
+{
+    void *icon = SkillIcon_Get();
+    if (icon)
+        SkillIcon_ScriptShow(icon);
+    script->pc += 1;
+}
+
+FORCE_INLINE void HideSkillIcon(Script *script)
+{
+    void *icon = SkillIcon_Get();
+    if (icon)
+        SkillIcon_ScriptHide(icon);
+    script->pc += 1;
+}
+
+FORCE_INLINE void GetMatrixIconState(Script *script, int **a)
+{
+    script->pc = Script_ReadOpOperand(script, script->pc, a);
+    int state = InfoMatrix_GetIconState(**a);
+    SetResult(script, 0);
+    switch (state) {
+    case 0:
+        SetResult(script, 0);
+        break;
+    case 1:
+        SetResult(script, 1);
+        break;
+    case 2:
+        SetResult(script, 2);
+        break;
+    }
+}
+
+FORCE_INLINE void IsEquipped(Script *script)
+{
+    int equip = 0;
+    if (script->pc[1] == 0)
+        equip = Equip_GetSlot0();
+    else if (script->pc[1] == 1)
+        equip = Equip_GetSlot1();
+    SetResult(script, equip != 0);
+    script->pc += 2;
+}
+
+FORCE_INLINE void ClearEquip(Script *script)
+{
+    if (script->pc[1] == 0)
+        Equip_ClearSlot0();
+    else if (script->pc[1] == 1)
+        Equip_ClearSlot1();
+    script->pc += 2;
+}
+
+FORCE_INLINE void SetEventUIMotion(Script *script)
+{
+    int motion = script->pc[1];
+    int on = script->pc[2];
+    void *ui = EventUI_Get();
+    if (ui)
+        EventUI_SetMotion(ui, motion, (unsigned char)(on != 0));
+    script->pc += 3;
+}
+
+FORCE_INLINE void IsEventUIMotionDone(Script *script)
+{
+    int done = 0;
+    void *ui = EventUI_Get();
+    if (ui)
+        done = EventUI_IsMotionDone(ui) != 0;
+    SetResult(script, done);
+    script->pc += 1;
+}
+
+FORCE_INLINE void StartOsiokiMotion(Script *script)
+{
+    if (script->pc[1] == 0)
+        Osioki_StartMotion12();
+    else
+        Osioki_StartMotion14();
+    script->pc += 2;
+}
+
+FORCE_INLINE void ShowOsiokiLayouts(Script *script)
+{
+    if (script->pc[1] == 0)
+        Osioki_ShowLayouts(0);
+    else
+        Osioki_ShowLayouts(1);
+    script->pc += 2;
+}
+
 int *ScriptOp_Game(Script *script)
 {
     int *a;
@@ -73,15 +295,10 @@ int *ScriptOp_Game(Script *script)
     int *d;
     int *e;
     int *f;
-    int result;
     switch ((script->pc[0] >> 8) & 0xFF) {
-    case 0: {
-        int *p = Script_ReadOpOperand(script, script->pc, &a);
-        script->pc = p;
-        int offset = *p;
-        Bpt_Open((script->base + offset), *a);
-        script->pc += 1;
-    } break;
+    case 0:
+        OpenBpt(script, &a);
+        break;
     case 1:
         Bpt_IsDone();
         script->pc += 1;
@@ -95,26 +312,9 @@ int *ScriptOp_Game(Script *script)
             return 0;
         script->pc += 1;
         break;
-    case 4: {
-        int x, y;
-        script->pc = Script_ReadOpOperands2(script, script->pc, &a, &b);
-        x = *a;
-        y = *b;
-        script->res2 = ((x == 0x35 && y == 10) || (x == 10 && y == 0x35))   ? (script->res = 0)
-                       : ((x == 0x36 && y == 11) || (x == 11 && y == 0x36)) ? (script->res = 0)
-                       : ((x == 0x37 && y == 12) || (x == 12 && y == 0x37)) ? (script->res = 0)
-                       : ((x == 0x38 && y == 41) || (x == 41 && y == 0x38)) ? (script->res = 0)
-                       : ((x == 0x39 && y == 0) || (x == 0 && y == 0x39))   ? (script->res = 0)
-                       : ((x == 0x3A && y == 1) || (x == 1 && y == 0x3A))   ? (script->res = 0)
-                       : ((x == 0x3B && y == 43) || (x == 43 && y == 0x3B)) ? (script->res = 0)
-                       : ((x == 0x3C && y == 25) || (x == 25 && y == 0x3C)) ? (script->res = 0)
-                       : ((x == 0x3D && y == 2) || (x == 2 && y == 0x3D))   ? (script->res = 0)
-                       : ((x == 0x3E && y == 42) || (x == 42 && y == 0x3E)) ? (script->res = 0)
-                       : ((x == 0x3F && y == 37) || (x == 37 && y == 0x3F)) ? (script->res = 0)
-                       : ((x == 0x40 && y == 33) || (x == 33 && y == 0x40)) ? (script->res = 0)
-                       : ((x == 0x41 && y == 36) || (x == 36 && y == 0x41)) ? (script->res = 0)
-                                                                            : (script->res = x - y);
-    } break;
+    case 4:
+        CompareIds(script, &a, &b);
+        break;
     case 6:
         Poem_Open();
         script->pc += 1;
@@ -133,78 +333,49 @@ int *ScriptOp_Game(Script *script)
             return 0;
         script->pc += 1;
         break;
-    case 10: {
-        script->pc = Script_ReadOpOperands2(script, script->pc, &a, &b);
-        int x = *a;
-        int offset = *script->pc;
-        Choice_SetItem(x, script->base + offset, *b != 0);
-        script->pc += 1;
-    } break;
+    case 10:
+        SetChoiceItem(script, &a, &b);
+        break;
     case 11:
         script->pc = Script_ReadOpOperand(script, script->pc, &a);
-        Choice_Prepare((*a));
+        Choice_Prepare(*a);
         break;
     case 12:
-        result = Choice_ClearBg();
-        script->res = result;
-        script->res2 = result;
+        SetResult(script, Choice_ClearBg());
         script->pc += 1;
         break;
     case 13:
         script->pc = Script_ReadOpOperand(script, script->pc, &a);
-        Choice_Commit((*a));
+        Choice_Commit(*a);
         break;
     case 14:
-        result = Choice_IsDone();
-        script->res = result;
-        script->res2 = result;
+        SetResult(script, Choice_IsDone());
         script->pc += 1;
         break;
     case 15:
         CommonUi_ShowNoise(script->pc[1] != 0);
         script->pc += 2;
         break;
-    case 16: {
-        int v = script->pc[1];
-        if (v > 2)
-            v = 2;
-        GameUi_SetNamePlateLayer(v);
-    }
+    case 16:
+        GameUi_SetNamePlateLayer(ReadLayer(script));
         script->pc += 2;
         break;
-    case 17: {
-        int v = script->pc[1];
-        if (v > 2)
-            v = 2;
-        GameUi_SetDialogTextLayer(v);
-    }
+    case 17:
+        GameUi_SetDialogTextLayer(ReadLayer(script));
         script->pc += 2;
         break;
-    case 18: {
-        int v = script->pc[1];
-        if (v > 2)
-            v = 2;
-        GameUi_SetDialogFrameLayer(v);
-    }
+    case 18:
+        GameUi_SetDialogFrameLayer(ReadLayer(script));
         script->pc += 2;
         break;
     case 20: {
         int offset = script->pc[1];
-        Backlog_SetCurrentBuffer((script->base + offset));
-    }
+        Backlog_SetCurrentBuffer(script->base + offset);
         script->pc += 2;
         break;
-    case 21: {
-        int v = Script_Arg(script, script->pc[3]);
-        unsigned char flag = 0;
-        int *p;
-        if (v == 10)
-            flag = 1;
-        p = script->pc;
-        int offset = p[1];
-        Backlog_Add((script->base + offset), (script->owner->tasks[p[2]].data), flag);
     }
-        script->pc += 4;
+    case 21:
+        AddBacklog(script);
         break;
     case 22:
         Backlog_Clear();
@@ -262,14 +433,8 @@ int *ScriptOp_Game(Script *script)
             return 0;
         script->pc += 1;
         break;
-    case 35: {
-        int v = script->pc[1];
-        if (v >= 0 && v < 9) {
-            Sg_Open(1, v);
-            Sg_Start();
-        }
-    }
-        script->pc += 2;
+    case 35:
+        OpenSg(script);
         break;
     case 36:
         if (!Sg_IsDone())
@@ -290,57 +455,23 @@ int *ScriptOp_Game(Script *script)
         script->pc += 1;
         break;
     case 41:
-        result = MyRoom_IsClosed() != 0;
-        script->res = result;
-        script->res2 = result;
+        SetResult(script, MyRoom_IsClosed() != 0);
         script->pc += 1;
         break;
-    case 42: {
-        void *o;
-        result = 0;
-        o = MyRoom_Get();
-        if (o)
-            result = MyRoom_GetResult(o);
-        script->res = result;
-        script->res2 = result;
-    }
-        script->pc += 1;
+    case 42:
+        GetMyRoomResult(script);
         break;
-    case 43: {
-        void *o;
-        result = 0;
-        o = MyRoom_Get();
-        if (o)
-            result = MyRoom_IsChanged(o) != 0;
-        script->res = result;
-        script->res2 = result;
-    }
-        script->pc += 1;
+    case 43:
+        IsMyRoomChanged(script);
         break;
-    case 44: {
-        void *o = MyRoom_Get();
-        if (o)
-            MyRoom_ClearChanged(o);
-    }
-        script->pc += 1;
+    case 44:
+        ClearMyRoomChanged(script);
         break;
-    case 45: {
-        int v = script->pc[1];
-        void *o = MyRoom_Get();
-        if (o)
-            MyRoom_SetIconVisible(o, v != 0);
-    }
-        script->pc += 2;
+    case 45:
+        SetMyRoomIconVisible(script);
         break;
-    case 46: {
-        int x = script->pc[1];
-        int y = script->pc[2];
-        int z = script->pc[3];
-        void *o = MyRoom_Get();
-        if (o)
-            MyRoom_PlayMotion(o, x, y != 0, z != 0);
-    }
-        script->pc += 4;
+    case 46:
+        PlayMyRoomMotion(script);
         break;
     case 47: {
         void *o = MyRoom_Get();
@@ -351,7 +482,8 @@ int *ScriptOp_Game(Script *script)
         } else {
             script->pc += 1;
         }
-    } break;
+        break;
+    }
     case 48:
         MyRoom_Close();
         script->pc += 1;
@@ -361,19 +493,11 @@ int *ScriptOp_Game(Script *script)
             return 0;
         script->pc += 1;
         break;
-    case 50: {
-        void *o = SkillIcon_Get();
-        if (o)
-            SkillIcon_ScriptShow(o);
-    }
-        script->pc += 1;
+    case 50:
+        ShowSkillIcon(script);
         break;
-    case 51: {
-        void *o = SkillIcon_Get();
-        if (o)
-            SkillIcon_ScriptHide(o);
-    }
-        script->pc += 1;
+    case 51:
+        HideSkillIcon(script);
         break;
     case 52:
         DeadEnd_Open(script->pc[1], 3);
@@ -399,6 +523,7 @@ int *ScriptOp_Game(Script *script)
     case 60:
         script->pc += 1;
         NameEntry_Open();
+        // Falls through: the same command also waits.
     case 61:
         if (NameEntry_IsDone())
             return 0;
@@ -407,6 +532,7 @@ int *ScriptOp_Game(Script *script)
     case 62:
         Reizyu_Open(script->pc[1]);
         script->pc += 2;
+        // Falls through as above.
     case 63:
         if (!Reizyu_IsDone()) {
             script->pc += 1;
@@ -481,10 +607,11 @@ int *ScriptOp_Game(Script *script)
         script->pc = Script_ReadOperand(script, script->pc, &e);
         script->pc = Script_ReadOperand(script, script->pc, &f);
         int textOffset = *b;
-        char *n = script->base + textOffset;
-        int *q = (int *)(script->base + *d);
-        DungeonHud_PushLog(*a, n, *q, *e, *f);
-    } break;
+        char *text = script->base + textOffset;
+        int *value = (int *)(script->base + *d);
+        DungeonHud_PushLog(*a, text, *value, *e, *f);
+        break;
+    }
     case 81:
         DungeonHud_HideStatus();
         script->pc += 1;
@@ -520,7 +647,7 @@ int *ScriptOp_Game(Script *script)
         break;
     case 92:
         script->pc = Script_ReadOpOperands2(script, script->pc, &a, &b);
-        DungeonMenu_SetArea((*a), (*b));
+        DungeonMenu_SetArea(*a, *b);
         break;
     case 100:
         Hunting_LoadAssets();
@@ -582,7 +709,7 @@ int *ScriptOp_Game(Script *script)
         break;
     case 120:
         script->pc = Script_ReadOpOperands2(script, script->pc, &a, &b);
-        InfoMatPop_OpenEx((*a), (*b));
+        InfoMatPop_OpenEx(*a, *b);
         script->pc += 1;
         break;
     case 121:
@@ -590,30 +717,12 @@ int *ScriptOp_Game(Script *script)
             return 0;
         script->pc += 1;
         break;
-    case 122: {
-        int v;
-        script->pc = Script_ReadOpOperand(script, script->pc, &a);
-        v = InfoMatrix_GetIconState((*a));
-        script->res = 0;
-        script->res2 = 0;
-        switch (v) {
-        case 0:
-            script->res = 0;
-            script->res2 = 0;
-            break;
-        case 1:
-            script->res = 1;
-            script->res2 = 1;
-            break;
-        case 2:
-            script->res = 2;
-            script->res2 = 2;
-            break;
-        }
-    } break;
+    case 122:
+        GetMatrixIconState(script, &a);
+        break;
     case 123:
         script->pc = Script_ReadOpOperands2(script, script->pc, &a, &b);
-        InfoMatPop_Open((*a), (*b));
+        InfoMatPop_Open(*a, *b);
         break;
     case 124:
         InfoMatrix_Open(0, script->pc[1]);
@@ -633,14 +742,12 @@ int *ScriptOp_Game(Script *script)
         script->pc += 1;
         break;
     case 132:
-        result = GameOver_IsDone();
-        script->res = result;
-        script->res2 = result;
+        SetResult(script, GameOver_IsDone());
         script->pc += 1;
         break;
     case 140:
         script->pc = Script_ReadOpOperand(script, script->pc, &a);
-        Tutorial_Open((*a));
+        Tutorial_Open(*a);
         break;
     case 141:
         if (Tutorial_IsOpen())
@@ -654,7 +761,7 @@ int *ScriptOp_Game(Script *script)
         break;
     case 143:
         script->pc = Script_ReadOpOperand(script, script->pc, &a);
-        Tutorial_RequestPack((*a));
+        Tutorial_RequestPack(*a);
         break;
     case 150:
         script->pc = Script_ReadOpOperand(script, script->pc, &a);
@@ -669,14 +776,12 @@ int *ScriptOp_Game(Script *script)
         script->pc += 1;
         break;
     case 162:
-        result = Title_IsDone();
-        script->res = result;
-        script->res2 = result;
+        SetResult(script, Title_IsDone());
         script->pc += 1;
         break;
     case 169:
         script->pc = Script_ReadOpOperands2(script, script->pc, &a, &b);
-        SaveMenu_Open(2, (*a), (*b));
+        SaveMenu_Open(2, *a, *b);
         break;
     case 170:
         SaveMenu_Open(1, -1, -1);
@@ -703,29 +808,15 @@ int *ScriptOp_Game(Script *script)
         SaveMenu_Open(5, -1, -1);
         script->pc += 1;
         break;
-    case 176: {
-        int v;
-        int x = 0;
-        if (script->pc[1] == 0)
-            x = Equip_GetSlot0();
-        else if (script->pc[1] == 1)
-            x = Equip_GetSlot1();
-        v = x != 0;
-        script->res = v;
-        script->res2 = v;
-    }
-        script->pc += 2;
+    case 176:
+        IsEquipped(script);
         break;
     case 177:
-        if (script->pc[1] == 0)
-            Equip_ClearSlot0();
-        else if (script->pc[1] == 1)
-            Equip_ClearSlot1();
-        script->pc += 2;
+        ClearEquip(script);
         break;
     case 180:
         script->pc = Script_ReadOpOperands2(script, script->pc, &a, &b);
-        IfModel_Open((*a), (*b), 0);
+        IfModel_Open(*a, *b, 0);
         break;
     case 181:
         if (IfModel_IsOpen())
@@ -734,7 +825,7 @@ int *ScriptOp_Game(Script *script)
         break;
     case 182:
         script->pc = Script_ReadOpOperand(script, script->pc, &a);
-        IfModel_RequestPack((*a));
+        IfModel_RequestPack(*a);
         break;
     case 183:
         IfModel_Close();
@@ -753,7 +844,7 @@ int *ScriptOp_Game(Script *script)
     case 186:
         script->pc = Script_ReadOpOperands2(script, script->pc, &a, &b);
         script->pc = Script_ReadOperand(script, script->pc, &c);
-        IfModel_Open((*a), (*b), (*c));
+        IfModel_Open(*a, *b, *c);
         break;
     case 190:
         Beginning_Open();
@@ -813,25 +904,11 @@ int *ScriptOp_Game(Script *script)
         EventUI_Close();
         script->pc += 1;
         break;
-    case 208: {
-        int x = script->pc[1];
-        int y = script->pc[2];
-        void *o = EventUI_Get();
-        if (o)
-            EventUI_SetMotion(o, x, (unsigned char)(y != 0));
-    }
-        script->pc += 3;
+    case 208:
+        SetEventUIMotion(script);
         break;
-    case 209: {
-        void *o;
-        int v = 0;
-        o = EventUI_Get();
-        if (o)
-            v = EventUI_IsMotionDone(o) != 0;
-        script->res = v;
-        script->res2 = v;
-    }
-        script->pc += 1;
+    case 209:
+        IsEventUIMotionDone(script);
         break;
     case 210:
         ModeSelect_Open();
@@ -865,23 +942,15 @@ int *ScriptOp_Game(Script *script)
         script->pc += 1;
         break;
     case 220:
-        result = Osioki_GetChoice();
-        script->res = result;
-        script->res2 = result;
+        SetResult(script, Osioki_GetChoice());
         script->pc += 1;
         break;
     case 221:
-        result = Osioki_GetHp();
-        script->res = result;
-        script->res2 = result;
+        SetResult(script, Osioki_GetHp());
         script->pc += 1;
         break;
     case 222:
-        if (script->pc[1] == 0)
-            Osioki_StartMotion12();
-        else
-            Osioki_StartMotion14();
-        script->pc += 2;
+        StartOsiokiMotion(script);
         break;
     case 223:
         if (!Osioki_IsMotionDone())
@@ -898,11 +967,7 @@ int *ScriptOp_Game(Script *script)
         script->pc += 1;
         break;
     case 226:
-        if (script->pc[1] == 0)
-            Osioki_ShowLayouts(0);
-        else
-            Osioki_ShowLayouts(1);
-        script->pc += 2;
+        ShowOsiokiLayouts(script);
         break;
     case 227:
         Osioki_EndEffect();
@@ -910,7 +975,7 @@ int *ScriptOp_Game(Script *script)
         break;
     case 230:
         script->pc = Script_ReadOpOperand(script, script->pc, &a);
-        HuntingGet_Open((*a));
+        HuntingGet_Open(*a);
         break;
     case 231:
         if (HuntingGet_IsOpen())
@@ -928,7 +993,7 @@ int *ScriptOp_Game(Script *script)
         break;
     case 234:
         script->pc = Script_ReadOpOperand(script, script->pc, &a);
-        Hunting_RequestPack((*a));
+        Hunting_RequestPack(*a);
         break;
     case 240:
         AreaRoute_Open();
@@ -975,9 +1040,7 @@ int *ScriptOp_Game(Script *script)
         script->pc += 2;
         break;
     case 250:
-        result = Bpt_IsShown();
-        script->res = result;
-        script->res2 = result;
+        SetResult(script, Bpt_IsShown());
         script->pc += 1;
         break;
     }
