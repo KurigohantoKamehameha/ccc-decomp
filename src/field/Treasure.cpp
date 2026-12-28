@@ -19,6 +19,7 @@
 #include "game/treasure_funcs.h"
 #include "game/treasure_globals.h"
 #include "game/var_funcs.h"
+#include "game/sound.h"
 
 void Treasure_SetTextVars(int itemKind, int itemId, int amount)
 {
@@ -107,13 +108,13 @@ unsigned int Treasure_GiveItem(unsigned int itemKind, unsigned int itemId, unsig
         }
     }
     Treasure_SetTextVars(itemKind, itemId, amount);
-    Sound_PlaySeIndex((Sound *)g_Sound, 0x17, zv_, 0, 0x7f, 0x40);
+    Sound_PlaySeIndex((Sound *)g_Sound, 0x17, zv_, 0, FULL_VOLUME, CENTER_PAN);
     return msgKind;
 }
 
 inline void PlaySe(int id, bool flag = false)
 {
-    Sound_PlaySeIndex((Sound *)g_Sound, id, flag, 0, 0x7F, 0x40);
+    Sound_PlaySeIndex((Sound *)g_Sound, id, flag, 0, FULL_VOLUME, CENTER_PAN);
 }
 
 int Treasure_Open(int unused, int shapeId)

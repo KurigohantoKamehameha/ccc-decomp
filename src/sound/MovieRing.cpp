@@ -2,6 +2,7 @@
 #include "game/movie_funcs.h"
 #include "game/movie_ring_funcs.h"
 #include "game/movie_sync_funcs.h"
+#include "game/movie_sync.h"
 
 int MovieRing_Setup(MovieRing *movieRing, int ring, int sync)
 {
@@ -12,7 +13,7 @@ int MovieRing_Setup(MovieRing *movieRing, int ring, int sync)
 
 int MovieRing_SetFile(MovieRing *movieRing, int packetCount)
 {
-    movieRing->state = 0x1;
+    movieRing->state = MOVIE_RING_READING;
     movieRing->packetCount = packetCount;
     return 0;
 }
@@ -37,7 +38,7 @@ int MovieRing_IsReadEnd(MovieRing *movieRing)
 {
     int flags;
     MovieSync_GetFlags((MovieSync *)movieRing->sync, &flags);
-    return ((flags & 0x10) != 0);
+    return ((flags & MOVIE_FLAG_READ_END) != 0);
 }
 
 int MovieRing_IsFull(MovieRing *movieRing)
@@ -54,13 +55,13 @@ int MovieRing_IsFull(MovieRing *movieRing)
 
 int MovieRing_SetEndFlags(MovieRing *movieRing)
 {
-    MovieSync_SetFlag((MovieSync *)movieRing->sync, 0xC00);
+    MovieSync_SetFlag((MovieSync *)movieRing->sync, MOVIE_FLAG_READ_FAILED);
     return 0;
 }
 
 int MovieRing_SetReadEnd(MovieRing *movieRing)
 {
-    MovieSync_SetFlag((MovieSync *)movieRing->sync, 0x10);
+    MovieSync_SetFlag((MovieSync *)movieRing->sync, MOVIE_FLAG_READ_END);
     return 0;
 }
 
@@ -68,8 +69,8 @@ int MovieRing_UpdateState(MovieRing *movieRing)
 {
     int flags;
     MovieSync_GetFlags((MovieSync *)movieRing->sync, &flags);
-    if (!((flags & 0xFF) != 0xFF)) {
-        MovieRing_SetState(movieRing, 0x3);
+    if (!((flags & MOVIE_FLAG_STOP_ALL) != MOVIE_FLAG_STOP_ALL)) {
+        MovieRing_SetState(movieRing, MOVIE_RING_DONE);
     }
     return 0;
 }

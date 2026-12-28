@@ -49,6 +49,7 @@
 #include "game/game_camera.h"
 #include "game/actor_flags.h"
 #include "game/collision.h"
+#include "game/sound.h"
 
 using namespace vec_ops;
 
@@ -751,7 +752,7 @@ void FieldObj_CollidePairs(void)
                             effect->rotation = rot;
                         }
                         bool b = false;
-                        Sound_PlaySeIndex((Sound *)g_Sound, 0x60, b, 0, 0x7F, 0x40);
+                        Sound_PlaySeIndex((Sound *)g_Sound, 0x60, b, 0, FULL_VOLUME, CENTER_PAN);
                         first->flags |= FIELD_OBJ_HAS_HIT;
                         second->flags |= FIELD_OBJ_HAS_HIT;
                     }

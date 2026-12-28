@@ -8,13 +8,7 @@
 #include "game/sound_funcs.h"
 #include "game/sound_globals.h"
 #include "game/force_inline.h"
-
-enum {
-    CHANNEL_BGM = 0,
-    CHANNEL_VOICE = 1,
-    FULL_VOLUME = 0x7F,
-    CENTER_PAN = 0x40
-};
+#include "game/at3_globals.h"
 
 inline void PlayVoice(Sound *sound, int id, int ch, unsigned char resume, int fade, int volume)
 {
@@ -307,7 +301,7 @@ int *ScriptOp_Sound(Script *script)
         break;
     case 36: {
         int channel = CHANNEL_VOICE;
-        if (Sound_GetAt3State(channel) == 1)
+        if (Sound_GetAt3State(channel) == AT3_STARTED)
             return 0;
         script->pc += 1;
         break;

@@ -18,6 +18,7 @@
 #include "game/vec.h"
 #include "game/actor_flags.h"
 #include "game/field_status.h"
+#include "game/sound.h"
 
 int BgField_IsCurrentServantName(void)
 {
@@ -275,7 +276,7 @@ void BgField_DrawCurrentFrontModels(void)
 
 inline void Se(int id, bool f = false)
 {
-    Sound_PlaySeIndex((Sound *)g_Sound, id, f, 0, 0x7F, 0x40);
+    Sound_PlaySeIndex((Sound *)g_Sound, id, f, 0, FULL_VOLUME, CENTER_PAN);
 }
 
 void BgField_CheckTrapsAt(BgField *bgField, Actor *actor, float cellSize)

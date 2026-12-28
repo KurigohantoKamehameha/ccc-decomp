@@ -8,6 +8,7 @@
 #include "game/movie_time_funcs.h"
 #include "game/movie_video_funcs.h"
 #include "game/psp_funcs.h"
+#include "game/movie_sync.h"
 
 extern "C" {
 extern int sceKernelClearEventFlag(int, int);
@@ -42,7 +43,7 @@ int MovieVideo_Reset(MovieVideo *movieVideo)
     movieVideo->readIndex = 0;
     movieVideo->queued = 0;
     movieVideo->scale = 0x1;
-    MovieVideo_SetMode(movieVideo, 0x1);
+    MovieVideo_SetMode(movieVideo, MOVIE_VIDEO_IN_SYNC);
     sceKernelClearEventFlag(movieVideo->event, 0);
     return 0;
 }
@@ -154,10 +155,10 @@ int MovieVideo_IsEnd(MovieVideo *movieVideo)
 {
     int flags;
     MovieSync_GetFlags((MovieSync *)movieVideo->thread, &flags);
-    if ((flags & 0x20) == 0) {
+    if ((flags & MOVIE_FLAG_STREAM_END) == 0) {
         return 0;
     }
-    MovieVideo_SetMode(movieVideo, 0xFF);
+    MovieVideo_SetMode(movieVideo, MOVIE_VIDEO_DRAINING);
     return 0x1;
 }
 
@@ -232,7 +233,7 @@ int MovieVideo_ThreadMain(unsigned int argc, MovieTime **argv)
         }
         MovieVideo_SetMode(movieVideo, MovieTime_CompareAv(movieTime));
         if (MovieVideo_GetCount(movieVideo) > 0) {
-            if (MovieVideo_GetMode(movieVideo) != 4) {
+            if (MovieVideo_GetMode(movieVideo) != MOVIE_VIDEO_EARLY) {
                 MovieVideo_ShowFrame(movieVideo);
                 sceKernelWaitSema(movieVideo->sema, 1, 0);
                 movieVideo->queued--;
@@ -246,14 +247,15 @@ int MovieVideo_ThreadMain(unsigned int argc, MovieTime **argv)
     }
     MovieSync_WaitVblank((void *)movieVideo->thread);
     Gfx_SwapBuffers();
-    MovieSync_SetFlag((MovieSync *)movieVideo->thread, 0x40);
+    MovieSync_SetFlag((MovieSync *)movieVideo->thread, MOVIE_FLAG_VIDEO_END);
     sceKernelExitThread(0);
     return 0;
 }
 
 int MovieVideo_ShowFrame(MovieVideo *movieVideo)
 {
-    if (MovieVideo_GetMode(movieVideo) == 1 || MovieVideo_GetMode(movieVideo) == 0xFF) {
+    if (MovieVideo_GetMode(movieVideo) == MOVIE_VIDEO_IN_SYNC ||
+        MovieVideo_GetMode(movieVideo) == MOVIE_VIDEO_DRAINING) {
         Movie_ConvertFrame(movieVideo, (void *)(((int *)movieVideo->frames)[movieVideo->readIndex]));
         sceGuSync(0, 0);
         movieVideo->readIndex = (movieVideo->readIndex + 1) % movieVideo->frameCount;

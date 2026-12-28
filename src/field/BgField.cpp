@@ -63,6 +63,7 @@
 #include "game/force_inline.h"
 #include "game/render_queue.h"
 #include "game/field_scene.h"
+#include "game/sound.h"
 
 extern "C" {
 void *__vec_new(void *, int, int, void (*)(void *));
@@ -1193,7 +1194,7 @@ FORCE_INLINE void LoadTexture(char *name)
 
 FORCE_INLINE void LoadSoundBankFile(BgFieldView *bgField, char *name, int &i)
 {
-    for (i = 0; i < 0xF1; i++) {
+    for (i = 0; i < SOUND_BANK_COUNT; i++) {
         if (!strcmp(g_SoundBankFiles[i], name)) {
             Sound_LoadBank((Sound *)g_Sound, i);
             bgField->soundBanks.push_back(i);
@@ -1282,7 +1283,7 @@ void BgField_Load(BgFieldView *bgField, int id)
                     LoadTexture(name);
                 }
             } else if (strstr(name, "sound") && strstr(name, "se")) {
-                for (int j = 0; j < 0xF1; j++) {
+                for (int j = 0; j < SOUND_BANK_COUNT; j++) {
                     if (!strcmp(g_SoundBankFiles[j], name) && j >= 0) {
                         Sound_LoadBank((Sound *)g_Sound, j);
                         bgField->soundBanks.push_back(j);

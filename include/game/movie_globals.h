@@ -3,6 +3,13 @@
 
 #include "game/movie_playback.h"
 
+enum MovieInitFlag {
+    MOVIE_INIT_MPEG = 0x1,
+    MOVIE_INIT_RING = 0x2,
+    MOVIE_INIT_DECODER = 0x4,
+    MOVIE_INIT_FILE = 0x8
+};
+
 #ifdef __cplusplus
 extern "C" {
 #endif

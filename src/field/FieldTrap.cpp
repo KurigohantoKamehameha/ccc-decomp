@@ -18,6 +18,7 @@
 #include "game/game_camera.h"
 #include "game/battle_param.h"
 #include "game/actor_flags.h"
+#include "game/sound.h"
 
 void FieldTrap_ShowBlast(Actor *actor)
 {
@@ -38,7 +39,7 @@ void FieldTrap_ShowBlast(Actor *actor)
     }
     GameCamera_StartShakeEx(
         (GameCamera *)g_Camera, CAMERA_SHAKE_RANDOM_NO_RETURN, 30, 0.0f, 0.6f, 0.75f, 0.75f, 140.0f, 140.0f);
-    Sound_PlaySeIndex((Sound *)g_Sound, 0x4E, single = 0, 0, 0x7F, 0x40);
+    Sound_PlaySeIndex((Sound *)g_Sound, 0x4E, single = 0, 0, FULL_VOLUME, CENTER_PAN);
 }
 
 bool FieldTrap_IsPoisonOn(void)
@@ -205,7 +206,7 @@ void FieldTrap_SpawnStanTrap(Actor *actor)
 
 static inline void Se(int id, bool ch)
 {
-    Sound_PlaySeIndex((Sound *)g_Sound, id, ch, 0, 0x7F, 0x40);
+    Sound_PlaySeIndex((Sound *)g_Sound, id, ch, 0, FULL_VOLUME, CENTER_PAN);
 }
 
 void FieldTrap_ShowHit(Actor *actor)

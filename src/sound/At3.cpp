@@ -23,7 +23,7 @@ int At3_Init(void)
         g_At3Stopping[k] = 0;
         g_At3Volumes[k] = 0;
         g_At3Positions[k] = 0;
-        g_At3States[k] = 0;
+        g_At3States[k] = AT3_IDLE;
     }
     return 0;
 }

@@ -89,34 +89,34 @@ void MovieSync_GetFlags(MovieSync *movieSync, int *outFlags)
 
 void MovieSync_WaitAudioStart(MovieSync *movieSync)
 {
-    sceKernelWaitEventFlag(movieSync->flag, 0x8, 0x1, 0, 0);
+    sceKernelWaitEventFlag(movieSync->flag, MOVIE_FLAG_AUDIO_START, 0x1, 0, 0);
 }
 
 void MovieSync_StartAudio(MovieSync *movieSync)
 {
-    MovieSync_SetFlag(movieSync, 0x8);
-    sceKernelSetEventFlag(movieSync->flag, 0x8);
+    MovieSync_SetFlag(movieSync, MOVIE_FLAG_AUDIO_START);
+    sceKernelSetEventFlag(movieSync->flag, MOVIE_FLAG_AUDIO_START);
 }
 
 int MovieSync_WaitVideoStart(MovieSync *movieSync)
 {
     int result = 0x0;
-    sceKernelWaitEventFlag(movieSync->flag, 0x4, 0x1, 0, 0);
+    sceKernelWaitEventFlag(movieSync->flag, MOVIE_FLAG_VIDEO_START, 0x1, 0, 0);
     return result;
 }
 
 int MovieSync_StartVideo(MovieSync *movieSync)
 {
     int result = 0x0;
-    MovieSync_SetFlag(movieSync, 0x4);
-    sceKernelSetEventFlag(movieSync->flag, 0x4);
+    MovieSync_SetFlag(movieSync, MOVIE_FLAG_VIDEO_START);
+    sceKernelSetEventFlag(movieSync->flag, MOVIE_FLAG_VIDEO_START);
     return result;
 }
 
 int MovieSync_RaiseAll(MovieSync *movieSync)
 {
     int result = 0x0;
-    MovieSync_SetFlag(movieSync, 0xFF);
+    MovieSync_SetFlag(movieSync, MOVIE_FLAG_STOP_ALL);
     sceKernelSetEventFlag(movieSync->flag, 0xFFFF);
     return result;
 }

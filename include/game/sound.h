@@ -4,6 +4,42 @@
 #include "game/vec.h"
 #include "game/atrac.h"
 
+enum SoundChannel {
+    CHANNEL_BGM = 0,
+    CHANNEL_VOICE = 1
+};
+
+enum SoundLevel {
+    FULL_VOLUME = 0x7F,
+    CENTER_PAN = 0x40
+};
+
+enum SoundCount {
+    SE_COUNT = 849,
+    SOUND_BANK_COUNT = 241,
+    VOICE_COUNT = 13046
+};
+
+enum {
+    PLAY_VOICE_FAILED = 9999
+};
+
+enum SoundFadeMode {
+    SOUND_FADE_IN = 0,
+    SOUND_FADE_OUT = 1,
+    SOUND_FADE_NONE = 2,
+    SOUND_FADE_TO_TARGET = 3
+};
+
+// Upper half of SeVoice.fade; the lower half counts the frames left.
+enum SeFade {
+    SE_FADE_TO_TARGET = 1,
+    SE_FADE_IN = 2,
+    SE_FADE_OUT = 4,
+    SE_FADE_NONE = 8,
+    SE_FADE_SHIFT = 16
+};
+
 typedef struct SoundFade {
     int mode;
     float value;
@@ -15,9 +51,9 @@ typedef struct Sound {
     void *bankList;
     Atrac channels[2];
     SoundFade fades[2];
-    int banks[241];
-    int voiceIds[13046];
-    int voiceTimes[13046];
+    int banks[SOUND_BANK_COUNT];
+    int voiceIds[VOICE_COUNT];
+    int voiceTimes[VOICE_COUNT];
     char pad19C18[0x8];
     Mat44A listenerMatrix;
     unsigned char bgmVolume;

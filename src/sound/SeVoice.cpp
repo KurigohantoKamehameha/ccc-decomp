@@ -33,6 +33,10 @@ inline void *New(unsigned size, int align)
     return Heap_NewOrFail(Heap_Get(0), n, 2, align, HEAP_FILE, 0x9D);
 }
 
+enum {
+    VOICE_ENDED = 1
+};
+
 int SeVoice_Init(void)
 {
     int i, result;
@@ -138,7 +142,7 @@ void SeVoice_FadeVolume(int id, int volume, int frames)
     {
         SeVoices *seVoices = (SeVoices *)(((char *)g_SeVoices) + index);
         float inv = 1.0f / (float)frames;
-        seVoices->voices[0].fade = frames | 0x30000;
+        seVoices->voices[0].fade = frames | ((SE_FADE_TO_TARGET | SE_FADE_IN) << SE_FADE_SHIFT);
         seVoices->voices[0].current = 0.0f;
         seVoices->voices[0].step = inv;
         seVoices->voices[0].targetVolume = volume;
@@ -293,7 +297,7 @@ int SeVoice_Play(int bank, int program, int tone, int fade, int volume, int pan,
     seVoice->startVolume = fade > 0 ? 0 : (unsigned char)volume;
     seVoice->targetVolume = volume;
     seVoice->volume = fade > 0 ? 0 : (unsigned char)volume;
-    seVoice->fade = fade | (fade > 0 ? 0x20000 : 0x80000);
+    seVoice->fade = fade | (fade > 0 ? SE_FADE_IN << SE_FADE_SHIFT : SE_FADE_NONE << SE_FADE_SHIFT);
     seVoice->step = fade > 0 ? 1.0f / (float)fade : 0.0f;
     seVoice->current = 0.0f;
     seVoice->bank = bank;
@@ -315,7 +319,7 @@ void SeVoice_UpdateFinished(void)
     for (i = 0; i < 32; i++) {
         if (g_SeVoices->voices[i].used) {
             int status = sceSsVoiceGetStatus(g_SeVoices->voices[i].handle);
-            if (status < 0 || status == 1)
+            if (status < 0 || status == VOICE_ENDED)
                 g_SeVoices->voices[i].used = 0;
         }
     }
@@ -345,20 +349,20 @@ int SeVoice_ThreadMain(void)
             if (!g_SeVoices->voices[i].used)
                 continue;
             state = g_SeVoices->voices[i].fade;
-            flags = state >> 16;
+            flags = state >> SE_FADE_SHIFT;
             timer = state & 0xFFFF;
             changed = 0;
             volume = 0;
-            if (flags & 2) {
+            if (flags & SE_FADE_IN) {
                 volume = LerpU8(g_SeVoices->voices[i].startVolume, g_SeVoices->voices[i].targetVolume,
                     g_SeVoices->voices[i].current);
                 changed = 1;
-            } else if (flags & 4) {
+            } else if (flags & SE_FADE_OUT) {
                 volume = LerpU8(g_SeVoices->voices[i].startVolume, g_SeVoices->voices[i].targetVolume,
                     g_SeVoices->voices[i].current);
                 changed = 1;
             }
-            if (flags & 3) {
+            if (flags & (SE_FADE_TO_TARGET | SE_FADE_IN)) {
                 volume = LerpU8(g_SeVoices->voices[i].startVolume, g_SeVoices->voices[i].targetVolume,
                     g_SeVoices->voices[i].current);
                 changed = 1;
@@ -370,17 +374,17 @@ int SeVoice_ThreadMain(void)
             g_SeVoices->voices[i].current = ClampF(g_SeVoices->voices[i].current, 0.0f, 1.0f);
             SeVoice_SetVolume(g_SeVoices->voices[i].serial, volume);
             if (timer < 0) {
-                if (flags & 4) {
+                if (flags & SE_FADE_OUT) {
                     Sound_StopNote(g_SeVoices->voices[i].serial, 0);
                 }
-                flags = 8;
+                flags = SE_FADE_NONE;
             }
             {
                 int neg = timer < 0;
                 if (neg)
                     timer = 0;
             }
-            g_SeVoices->voices[i].fade = (flags << 16) | timer;
+            g_SeVoices->voices[i].fade = (flags << SE_FADE_SHIFT) | timer;
         }
     }
     sceKernelExitThread(0);

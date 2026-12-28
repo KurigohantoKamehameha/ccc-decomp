@@ -17,6 +17,8 @@
 #include "game/camera_globals.h"
 #include "game/force_inline.h"
 #include "game/game_camera.h"
+#include "game/at3_globals.h"
+#include "game/sound.h"
 
 #define F(k) (((float *)script->pc)[k])
 
@@ -224,13 +226,13 @@ int *ScriptOp_Battle(Script *script)
         break;
     case 35: {
         int one = 1;
-        if (Sound_GetAt3State(one) == 1)
+        if (Sound_GetAt3State(one) == AT3_STARTED)
             return 0;
         script->pc += 1;
         break;
     }
     case 36:
-        if (Sound_GetAt3State(1))
+        if (Sound_GetAt3State(CHANNEL_VOICE))
             return 0;
         script->pc += 1;
         break;

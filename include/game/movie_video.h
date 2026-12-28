@@ -3,6 +3,14 @@
 
 #include "game/vec.h"
 
+// Late frames are dropped and early ones wait for the audio.
+enum MovieVideoMode {
+    MOVIE_VIDEO_IN_SYNC = 1,
+    MOVIE_VIDEO_LATE = 2,
+    MOVIE_VIDEO_EARLY = 4,
+    MOVIE_VIDEO_DRAINING = 0xFF
+};
+
 typedef struct MovieVideo {
     int sema;
     int event;

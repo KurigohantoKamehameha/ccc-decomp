@@ -4,6 +4,7 @@
 #include "game/movie_globals.h"
 #include "game/movie_time_funcs.h"
 #include "game/movie_video_funcs.h"
+#include "game/movie_video.h"
 
 extern "C" {
 extern float sceDisplayGetFramePerSec(void);
@@ -92,11 +93,11 @@ inline int GetRange(int diff)
 {
     int result;
     if (diff >= -(g_MovieFrameTicks * 2) && diff <= g_MovieFrameTicks * 4)
-        result = 1;
+        result = MOVIE_VIDEO_IN_SYNC;
     else if (diff > g_MovieFrameTicks * 4)
-        result = 2;
+        result = MOVIE_VIDEO_LATE;
     else
-        result = 4;
+        result = MOVIE_VIDEO_EARLY;
     return result;
 }
 
@@ -104,10 +105,10 @@ int MovieTime_CompareAv(MovieTime *movieTime)
 {
     int audioTime, videoTime, result;
     if (!((void *)movieTime->audio))
-        result = 1;
+        result = MOVIE_VIDEO_IN_SYNC;
     else if (!MovieAudio_GetCount((MovieAudio *)movieTime->audio) ||
              !MovieVideo_GetCount((MovieVideo *)movieTime->video))
-        result = 1;
+        result = MOVIE_VIDEO_IN_SYNC;
     else {
         MovieAudio_GetTime((MovieAudio *)movieTime->audio, &audioTime);
         MovieVideo_GetTime((MovieVideo *)movieTime->video, &videoTime);

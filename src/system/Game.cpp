@@ -59,6 +59,7 @@
 #include "game/task_globals.h"
 #include "game/time_icon_funcs.h"
 #include "game/field_scene.h"
+#include "game/sound.h"
 
 extern "C" {
 extern char D_08A29678[1];
@@ -215,8 +216,10 @@ int Game_Exit(void)
     if (g_GameRunning) {
         if (g_Sound)
             Sound_SilenceStreams((Sound *)g_Sound);
-        if (Sound_IsStreamPlaying((Sound *)g_Sound, 0) || Sound_IsStreamPlaying((Sound *)g_Sound, 1)) {
-            while (Sound_IsStreamPlaying((Sound *)g_Sound, 0) || Sound_IsStreamPlaying((Sound *)g_Sound, 1))
+        if (Sound_IsStreamPlaying((Sound *)g_Sound, CHANNEL_BGM) ||
+            Sound_IsStreamPlaying((Sound *)g_Sound, CHANNEL_VOICE)) {
+            while (Sound_IsStreamPlaying((Sound *)g_Sound, CHANNEL_BGM) ||
+                   Sound_IsStreamPlaying((Sound *)g_Sound, CHANNEL_VOICE))
                 sceKernelDelayThread(10000);
         }
         FileTask_CloseLoader();

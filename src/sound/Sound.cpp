@@ -57,7 +57,7 @@ int Sound_PlayAt3(Atrac *atrac)
         g_At3Playing[atrac->channel] = 0;
         return -1;
     }
-    g_At3States[atrac->channel] = 1;
+    g_At3States[atrac->channel] = AT3_STARTED;
     return g_At3Threads[atrac->channel];
 }
 
@@ -73,7 +73,7 @@ void Sound_StopAt3(int channel)
 {
     if (At3_IsPlaying(channel)) {
         g_At3Stopping[channel] = 1;
-        g_At3States[channel] = 0;
+        g_At3States[channel] = AT3_IDLE;
     }
 }
 
@@ -90,7 +90,8 @@ void Sound_StopNote(int id, int fadeFrames)
     if (fadeFrames > 0) {
         seVoices->voices[0].targetVolume = 0;
         seVoices->voices[0].startVolume = seVoices->voices[0].volume;
-        seVoices->voices[0].fade = fadeFrames | (fadeFrames > 0 ? 0x40000 : 0x80000);
+        seVoices->voices[0].fade =
+            fadeFrames | (fadeFrames > 0 ? SE_FADE_OUT << SE_FADE_SHIFT : SE_FADE_NONE << SE_FADE_SHIFT);
         seVoices->voices[0].current = 0.0f;
         seVoices->voices[0].step = fadeFrames > 0 ? 1.0f / fadeFrames : 0.0f;
     } else {
@@ -185,7 +186,7 @@ template <class T> struct R {
 
 int Sound_LoadBank(Sound *sound, int id)
 {
-    if (id < 0 || id >= 0xF1)
+    if (id < 0 || id >= SOUND_BANK_COUNT)
         return 0;
     R<char> name(g_SoundBankFiles[id]);
     int result = 0;
@@ -199,7 +200,7 @@ int Sound_LoadBank(Sound *sound, int id)
 
 int Sound_FreeBank(Sound *sound, int id)
 {
-    if (id < 0 || id >= 0xF1)
+    if (id < 0 || id >= SOUND_BANK_COUNT)
         return 0;
     if (sound->banks[id] == -1)
         return 1;
@@ -212,7 +213,7 @@ int Sound_FreeBank(Sound *sound, int id)
 
 int Sound_PlaySeIndex(Sound *sound, int id, unsigned char single, int fade, int volume, int pan)
 {
-    if (id >= 0 && id < 0x351) {
+    if (id >= 0 && id < SE_COUNT) {
         SoundEffect se = g_SeTable[id];
         if (sound->banks[se.bank] != -1)
             return Sound_PlaySe(sound, se.bank, se.cue, se.priority, single, fade, volume, pan);
@@ -237,9 +238,9 @@ template <class T> inline T Clamp(const T &v, const T &lo, const T &hi)
 
 int Sound_PlaySe(Sound *sound, int bank, int program, int tone, unsigned char single, int fade, int volume, int pan)
 {
-    if (bank < 0 || bank >= 0xF1 || sound->banks[bank] == -1)
+    if (bank < 0 || bank >= SOUND_BANK_COUNT || sound->banks[bank] == -1)
         return 0;
-    volume = Clamp(volume, 0, 0x7F);
+    volume = Clamp<int>(volume, 0, FULL_VOLUME);
     volume = (int)((float)volume * ((float)sound->seVolume / 10.0f));
     pan = Clamp(pan, 0, 0x7F);
     return SeVoice_Play(sound->banks[bank], program, tone, fade, volume, pan, single);
@@ -247,7 +248,7 @@ int Sound_PlaySe(Sound *sound, int bank, int program, int tone, unsigned char si
 
 int Sound_PlaySeAtPos(int sound, int id, void *pos, float near, float far, float volNear, float volFar)
 {
-    int handle = Sound_PlaySeIndex((Sound *)sound, id, 0, 0, 0x7F, 0x40);
+    int handle = Sound_PlaySeIndex((Sound *)sound, id, 0, 0, FULL_VOLUME, CENTER_PAN);
     if (handle)
         Sound_UpdateSePos((Sound *)sound, handle, (const Vec3 *)pos, near, far, volNear, volFar);
     return handle;
@@ -331,8 +332,8 @@ void Sound_SetSeVolume(Sound *sound, void *handle, int volume)
         int clamped = 0;
         if (!neg) {
             clamped = scaled;
-            if ((0x7F < clamped) != 0)
-                clamped = 0x7F;
+            if ((FULL_VOLUME < clamped) != 0)
+                clamped = FULL_VOLUME;
         }
         SeVoice_SetVolume((int)handle, clamped);
     }
@@ -346,8 +347,8 @@ void Sound_FadeSeVolume(Sound *sound, void *handle, int volume, int frames)
         int clamped = 0;
         if (!neg) {
             clamped = scaled;
-            if ((0x7F < clamped) != 0)
-                clamped = 0x7F;
+            if ((FULL_VOLUME < clamped) != 0)
+                clamped = FULL_VOLUME;
         }
         SeVoice_FadeVolume((int)handle, clamped, frames);
     }
@@ -371,7 +372,7 @@ void Sound_SetSePan(Sound *sound, int handle, int pan)
 
 void Sound_StopBank(Sound *sound, int bank)
 {
-    if (bank < 0 || bank > 0xF0)
+    if (bank < 0 || bank >= SOUND_BANK_COUNT)
         return;
     if (sound->banks[bank] == -1)
         return;
@@ -385,8 +386,8 @@ void Sound_StopStream(Sound *sound)
     sound->queuedSe = -1;
     sound->queuedSingle = 0;
     sound->queuedFade = 0;
-    sound->queuedVolume = 0x7F;
-    sound->queuedPan = 0x40;
+    sound->queuedVolume = FULL_VOLUME;
+    sound->queuedPan = CENTER_PAN;
 }
 
 void Sound_StopVoiceById(int sound, int id, int fadeFrames)
@@ -403,7 +404,7 @@ void Sound_StopVoice(Sound *sound, int channel, int fadeFrames)
             Sound_StopAt3(channel);
             sound->channels[channel].voiceId = -1;
         } else {
-            sound->fades[channel].mode = 1;
+            sound->fades[channel].mode = SOUND_FADE_OUT;
             sound->fades[channel].value = 0.0f;
             sound->fades[channel].step = 1.0f / (float)fadeFrames;
         }
@@ -413,13 +414,13 @@ void Sound_StopVoice(Sound *sound, int channel, int fadeFrames)
 void Sound_SetStreamVolume(int soundArg, int channel, int fadeFrames, int volume)
 {
     Sound *sound = (Sound *)soundArg;
-    if (Sound_IsStreamPlaying(sound, channel) != 0 && sound->fades[channel].mode == 2) {
+    if (Sound_IsStreamPlaying(sound, channel) != 0 && sound->fades[channel].mode == SOUND_FADE_NONE) {
         if (1) {
         }
         if (fadeFrames == 0) {
             Sound_ApplyStreamVolume(sound, channel, volume);
         } else {
-            sound->fades[channel].mode = 3;
+            sound->fades[channel].mode = SOUND_FADE_TO_TARGET;
             sound->fades[channel].value = 0.0f;
             sound->fades[channel].step = 1.0f / (float)fadeFrames;
             sound->fades[channel].target = (int)((float)volume * 0.25f);
@@ -430,7 +431,7 @@ void Sound_SetStreamVolume(int soundArg, int channel, int fadeFrames, int volume
 int Sound_IsVoicePlaying(Sound *sound, int voiceId)
 {
     int channel;
-    if (voiceId < 0 || voiceId >= 0x32F6)
+    if (voiceId < 0 || voiceId >= VOICE_COUNT)
         return 0;
     channel = sound->voiceIds[voiceId];
     if (channel == -1)
@@ -462,7 +463,7 @@ void Sound_FadeOutStreams(Sound *sound, int frames)
             Sound_StopAt3(i);
             sound->channels[i].voiceId = -1;
         } else {
-            sound->fades[i].mode = 1;
+            sound->fades[i].mode = SOUND_FADE_OUT;
             sound->fades[i].value = 0.0f;
             sound->fades[i].step = 1.0f / (float)frames;
         }
@@ -480,7 +481,7 @@ int Sound_ReleaseAllBanks(Sound *sound)
     int result = 1;
     int i;
     Sound_SilenceStreams(sound);
-    for (i = 0; i < 0xF1; i++) {
+    for (i = 0; i < SOUND_BANK_COUNT; i++) {
         if (sound->banks[i] != -1)
             Sound_FreeBank(sound, i);
     }
@@ -523,8 +524,8 @@ void Sound_SetBgmLevel(Sound *sound, unsigned char level)
             clamped = value;
     }
     sound->bgmVolume = clamped;
-    if (At3_IsPlaying(0))
-        At3_SetVolume(0, (int)(sound->channels[0].volume * (sound->bgmVolume / 10.0f)));
+    if (At3_IsPlaying(CHANNEL_BGM))
+        At3_SetVolume(CHANNEL_BGM, (int)(sound->channels[CHANNEL_BGM].volume * (sound->bgmVolume / 10.0f)));
 }
 
 void Sound_SetVoiceLevel(Sound *sound, unsigned char level)
@@ -538,8 +539,8 @@ void Sound_SetVoiceLevel(Sound *sound, unsigned char level)
             clamped = value;
     }
     sound->seVolume = clamped;
-    if (At3_IsPlaying(1))
-        At3_SetVolume(1, (int)(sound->channels[1].volume * (sound->seVolume / 10.0f)));
+    if (At3_IsPlaying(CHANNEL_VOICE))
+        At3_SetVolume(CHANNEL_VOICE, (int)(sound->channels[CHANNEL_VOICE].volume * (sound->seVolume / 10.0f)));
 }
 
 void Sound_Init(Sound *sound)
@@ -552,13 +553,13 @@ void Sound_Init(Sound *sound)
         sound->channels[i].atracId = -1;
         sound->channels[i].voiceId = -1;
         g_SoundChannelStarted[i] = 0;
-        sound->fades[i].mode = 2;
+        sound->fades[i].mode = SOUND_FADE_NONE;
         sound->fades[i].value = 0.0f;
         sound->fades[i].step = 0.0f;
     }
-    for (int j = 0; j < 0xF1; j++)
+    for (int j = 0; j < SOUND_BANK_COUNT; j++)
         sound->banks[j] = -1;
-    for (int k = 0; k < 0x32F6; k++) {
+    for (int k = 0; k < VOICE_COUNT; k++) {
         sound->voiceIds[k] = -1;
         sound->voiceTimes[k] = 0;
     }
@@ -566,8 +567,8 @@ void Sound_Init(Sound *sound)
     sound->queuedSe = -1;
     sound->queuedSingle = 0;
     sound->queuedFade = 0;
-    sound->queuedVolume = 0x7F;
-    sound->queuedPan = 0x40;
+    sound->queuedVolume = FULL_VOLUME;
+    sound->queuedPan = CENTER_PAN;
 }
 
 void Sound_Shutdown(Sound *sound)
@@ -631,7 +632,7 @@ void Sound_UpdateQueuedSe(Sound *sound)
 
 inline unsigned char BaseVolume(Sound *sound, int ch)
 {
-    return ch == 0 ? sound->bgmVolume : sound->seVolume;
+    return ch == CHANNEL_BGM ? sound->bgmVolume : sound->seVolume;
 }
 
 inline void SetVolume(Sound *sound, int ch, int vol)
@@ -651,37 +652,37 @@ void Sound_Update(Sound *sound)
         view = *(Mat44A *)Camera_GetListenerMatrix(&g_Camera->camera);
     sound->listenerMatrix = view;
     int activeCount = 0;
-    for (int i = 0; i < 0x32F6; i++) {
+    for (int i = 0; i < VOICE_COUNT; i++) {
         int channel = sound->voiceIds[i];
         if (channel != -1) {
             if (!At3_IsPlaying(channel)) {
                 sound->voiceTimes[i] = Sound_GetStopTimeAt3(sound->voiceIds[i]);
                 sound->voiceIds[i] = -1;
             } else {
-                if (sound->fades[channel].mode == 0) {
+                if (sound->fades[channel].mode == SOUND_FADE_IN) {
                     if (At3_IsFinished(channel)) {
                         int volume = Lerp(0, sound->channels[channel].volume, sound->fades[channel].value);
                         SetVolume(sound, channel, volume);
                         sound->fades[channel].value += sound->fades[channel].step;
                         if (volume >= sound->channels[channel].volume)
-                            sound->fades[channel].mode = 2;
+                            sound->fades[channel].mode = SOUND_FADE_NONE;
                     }
-                } else if (sound->fades[channel].mode == 1) {
+                } else if (sound->fades[channel].mode == SOUND_FADE_OUT) {
                     int volume = Lerp(sound->channels[channel].volume, 0, sound->fades[channel].value);
                     SetVolume(sound, channel, volume);
                     sound->fades[channel].value += sound->fades[channel].step;
                     if (volume <= 0) {
-                        sound->fades[channel].mode = 2;
+                        sound->fades[channel].mode = SOUND_FADE_NONE;
                         Sound_StopAt3(channel);
                         sound->channels[channel].voiceId = -1;
                     }
-                } else if (sound->fades[channel].mode == 3) {
+                } else if (sound->fades[channel].mode == SOUND_FADE_TO_TARGET) {
                     int volume = Lerp(
                         sound->channels[channel].volume, sound->fades[channel].target, sound->fades[channel].value);
                     SetVolume(sound, channel, volume);
                     sound->fades[channel].value += sound->fades[channel].step;
                     if (sound->fades[channel].value > 1.0f) {
-                        sound->fades[channel].mode = 2;
+                        sound->fades[channel].mode = SOUND_FADE_NONE;
                         volume = sound->channels[channel].volume = sound->fades[channel].target;
                         SetVolume(sound, channel, volume);
                     }
@@ -701,7 +702,7 @@ void Sound_Update(Sound *sound)
             sound->fades[i] = g_NextFades[i];
             g_SoundChannelStarted[i] = 0;
             if (Sound_PlayAt3(&sound->channels[i]) >= 0) {
-                if (sound->fades[i].mode == 0)
+                if (sound->fades[i].mode == SOUND_FADE_IN)
                     At3_SetVolume(i, 0);
                 sound->voiceIds[g_NextVoiceIds[i]] = i;
             }
@@ -727,7 +728,7 @@ loop_1:
     if (strcmp((const char *)*filePtr, (const char *)name) != 0) {
         index += 1;
         filePtr += 1;
-        if (index >= 0xF1) {
+        if (index >= SOUND_BANK_COUNT) {
             return -1;
         }
         goto loop_1;
@@ -752,9 +753,9 @@ extern const struct VoiceEntry D_08A027DC[1];
 
 int Sound_PlayVoice(Sound *sound, int id, int channel, unsigned char resume, int fade, int volume)
 {
-    if (id < 0 || id >= 0x32F6)
-        return 0x270F;
-    if (channel == 0)
+    if (id < 0 || id >= VOICE_COUNT)
+        return PLAY_VOICE_FAILED;
+    if (channel == CHANNEL_BGM)
         volume = (int)((float)volume * ((float)sound->bgmVolume / 10.0f));
     else
         volume = (int)((float)volume * ((float)sound->seVolume / 10.0f));
@@ -779,11 +780,11 @@ int Sound_PlayVoice(Sound *sound, int id, int channel, unsigned char resume, int
     }
     SoundFade fadeState;
     if (fade > 0) {
-        fadeState.mode = 0;
+        fadeState.mode = SOUND_FADE_IN;
         fadeState.value = 0.0f;
         fadeState.step = 1.0f / (float)fade;
     } else {
-        fadeState.mode = 2;
+        fadeState.mode = SOUND_FADE_NONE;
     }
     if (!Sound_IsStreamPlaying(sound, channel)) {
         sound->channels[channel] = stream;
@@ -791,11 +792,11 @@ int Sound_PlayVoice(Sound *sound, int id, int channel, unsigned char resume, int
         if (Sound_PlayAt3(&sound->channels[channel]) < 0)
             goto fail;
         sound->voiceIds[id] = channel;
-        if (sound->fades[channel].mode == 0)
+        if (sound->fades[channel].mode == SOUND_FADE_IN)
             goto start;
         goto done;
     fail:
-        return 0x270F;
+        return PLAY_VOICE_FAILED;
     } else {
         Sound_StopAt3(channel);
         g_SoundChannelStarted[channel] = 1;

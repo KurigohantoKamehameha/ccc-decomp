@@ -7,6 +7,7 @@
 #include "game/movie_playback.h"
 #include "game/movie_sync_funcs.h"
 #include "game/movie_time.h"
+#include "game/movie_sync.h"
 
 extern "C" {
 int sceKernelDeleteSema(int);
@@ -117,7 +118,7 @@ int MovieAudio_IsEnd(MovieAudio *movieAudio)
 {
     int flags;
     MovieSync_GetFlags((MovieSync *)movieAudio->sync, &flags);
-    if ((flags & 0x20) == 0) {
+    if ((flags & MOVIE_FLAG_STREAM_END) == 0) {
         return 0;
     }
     return 0x1;
@@ -145,7 +146,7 @@ int MovieAudio_ThreadMain(unsigned int argc, void *argpArg)
     }
     while (func_0899A090(0))
         sceKernelDelayThread(1000);
-    MovieSync_SetFlag((MovieSync *)movieAudio->sync, 0x80);
+    MovieSync_SetFlag((MovieSync *)movieAudio->sync, MOVIE_FLAG_AUDIO_END);
     sceKernelExitThread(0);
     return 0;
 }

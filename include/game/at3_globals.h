@@ -1,6 +1,13 @@
 #ifndef GAME_AT3_GLOBALS_H
 #define GAME_AT3_GLOBALS_H
 
+enum At3State {
+    AT3_IDLE = 0,
+    AT3_STARTED = 1,
+    AT3_OPENED = 2,
+    AT3_DECODING = 3
+};
+
 #ifdef __cplusplus
 extern "C" {
 #endif

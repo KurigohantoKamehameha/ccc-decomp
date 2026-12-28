@@ -97,7 +97,7 @@ int Atrac_Open(Atrac *atrac, int arg1)
         Atrac_Close(atrac);
         return -1;
     }
-    g_At3States[atrac->channel] = 2;
+    g_At3States[atrac->channel] = AT3_OPENED;
     return 0;
 }
 
@@ -128,7 +128,7 @@ void Atrac_Close(Atrac *atrac)
     Atrac_CloseFile(atrac);
     g_At3Playing[atrac->channel] = 0;
     g_At3Stopping[atrac->channel] = 0;
-    g_At3States[atrac->channel] = 0;
+    g_At3States[atrac->channel] = AT3_IDLE;
 }
 
 void Atrac_GetStreamInfo(Atrac *atrac)
@@ -180,7 +180,7 @@ int Atrac_Decode(int size, Atrac *atrac)
         g_At3Threads[channel] = 0;
         g_At3Stopping[channel] = 0;
         g_At3Playing[channel] = 0;
-        g_At3States[channel] = 0;
+        g_At3States[channel] = AT3_IDLE;
         g_At3Finished[channel] = 0;
         sceKernelExitDeleteThread(0);
         return -1;
@@ -199,7 +199,7 @@ int Atrac_Decode(int size, Atrac *atrac)
     volume = 0x8000;
     while (g_At3Delays[channel] > 0)
         sceKernelDelayThread(10000);
-    g_At3States[channel] = 3;
+    g_At3States[channel] = AT3_DECODING;
     on = 1;
     do {
         int avail;
