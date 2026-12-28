@@ -3,6 +3,15 @@
 
 #include "game/vec.h"
 
+enum SurfaceFlag {
+    SURFACE_TILED = 1,
+    SURFACE_PLAIN = 2,
+    SURFACE_FLIP_HORIZONTAL = 4,
+    SURFACE_FLIP_VERTICAL = 8,
+    SURFACE_HIDDEN = 0x10,
+    SURFACE_ADDITIVE = 0x20
+};
+
 #if defined(__cplusplus) && (defined(__GNUC__) || !defined(__SNC__))
 #include "game/vec_copy.h"
 typedef Pos2W SurfacePos;

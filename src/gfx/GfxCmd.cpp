@@ -59,10 +59,10 @@ int GfxCmd_Init(int bufferSize, int layerCount, int priorityCount)
     }
     PrimFilter_InitBuffer();
     bankEntry = (TexBankEntry *)TexBank_New(1, 4);
-    ((TexRef *)bankEntry->textures)[0].flags = 2;
-    ((TexRef *)bankEntry->textures)[1].flags = 2;
-    ((TexRef *)bankEntry->textures)[2].flags = 2;
-    ((TexRef *)bankEntry->textures)[3].flags = 0x20;
+    ((TexRef *)bankEntry->textures)[0].flags = TEX_REF_SCREEN;
+    ((TexRef *)bankEntry->textures)[1].flags = TEX_REF_SCREEN;
+    ((TexRef *)bankEntry->textures)[2].flags = TEX_REF_SCREEN;
+    ((TexRef *)bankEntry->textures)[3].flags = TEX_REF_PRIM_FILTER;
     return 1;
 }
 
@@ -112,7 +112,7 @@ int GfxCmd_PushSprite(int color, int blend, int flip, int texture, int layer, in
     if (!cmd)
         return 0;
     GfxCmd_Push((GfxCmd *)cmd, layer, priority);
-    cmd->type = 1;
+    cmd->type = GFX_CMD_SPRITE;
     cmd->centerX = centerX;
     cmd->centerY = centerY;
     cmd->scaleX = scaleX;
@@ -139,7 +139,7 @@ int GfxCmd_PushScissor(Rect *rect, int layer, int priority, float dx, float dy)
     GfxRectCmd *cmd = (GfxRectCmd *)GfxCmd_New(0x18);
     if (cmd) {
         GfxCmd_Push((GfxCmd *)cmd, layer, priority);
-        cmd->type = 3;
+        cmd->type = GFX_CMD_SCISSOR;
         {
             int x0 = ((GfxBounds *)rect)->x0 + (int)dx, y0 = ((GfxBounds *)rect)->y0 + (int)dy,
                 x1 = ((GfxBounds *)rect)->x1 + (int)dx, y1 = ((GfxBounds *)rect)->y1 + (int)dy;
@@ -163,7 +163,7 @@ int GfxCmd_PushCallback(int value, int layer, int priority)
     if (!cmd)
         return 0;
     GfxCmd_Push(cmd, layer, priority);
-    cmd->type = 0xD;
+    cmd->type = GFX_CMD_CALLBACK;
     cmd->value = value;
     return 1;
 }
@@ -186,7 +186,7 @@ int GfxCmd_PushRecolor(int value, int layer, int priority)
     if (!cmd)
         return 0;
     GfxCmd_Push(cmd, layer, priority);
-    cmd->type = 0xE;
+    cmd->type = GFX_CMD_RECOLOR;
     cmd->value = value;
     return 1;
 }
@@ -257,17 +257,17 @@ int GfxCmd_RunPoly(GfxPolyCmd *gfxPolyCmd)
         sceGuDisable(GU_TEXTURE);
     }
     texId = gfxPolyCmd->texture;
-    if (texId == 0x10000) {
+    if (texId == GFX_TEXTURE_SCREEN) {
         sceGuTexFunc(GU_MODULATE, GU_RGB);
-    } else if (texId == 0x10003) {
+    } else if (texId == GFX_TEXTURE_PRIM_FILTER) {
         sceGuTexFilter(GU_LINEAR, GU_LINEAR);
         sceGuTexFunc(GU_MODULATE, GU_RGB);
     }
     sceGuDrawArray(GU_TRIANGLE_STRIP, (void *)GU_VERTEX_TEXTURED_SCREEN, 4, 0, gfxPolyCmd->vertices);
     texId2 = gfxPolyCmd->texture;
-    if (texId2 == 0x10000) {
+    if (texId2 == GFX_TEXTURE_SCREEN) {
         sceGuTexFunc(GU_MODULATE, GU_RGBA);
-    } else if (texId2 == 0x10003) {
+    } else if (texId2 == GFX_TEXTURE_PRIM_FILTER) {
         sceGuTexFilter(GU_NEAREST, GU_NEAREST);
         sceGuTexFunc(GU_MODULATE, GU_RGBA);
     }
@@ -388,12 +388,12 @@ int GfxCmd_RunTriangle(GfxPolyCmd *gfxPolyCmd)
     if (!(texRef != 0)) {
         sceGuDisable(GU_TEXTURE);
     }
-    if (!(gfxPolyCmd->texture != 0x10000)) {
+    if (!(gfxPolyCmd->texture != GFX_TEXTURE_SCREEN)) {
         sceGuTexFunc(GU_MODULATE, GU_RGB);
     }
     sceGuDrawArray(
         GU_TRIANGLE_STRIP, (void *)GU_VERTEX_TEXTURED_SCREEN, 0x3, 0, (const void *)(*(int *)&gfxPolyCmd->vertices));
-    if (!(gfxPolyCmd->texture != 0x10000)) {
+    if (!(gfxPolyCmd->texture != GFX_TEXTURE_SCREEN)) {
         sceGuTexFunc(GU_MODULATE, GU_RGBA);
     }
     if (!(texRef != 0)) {
@@ -418,7 +418,7 @@ typedef struct Vtx {
 FORCE_INLINE void FlipSprite(Vtx *vertex, int flip)
 {
     switch (flip) {
-    case 1: {
+    case GFX_FLIP_HORIZONTAL: {
         float u0 = vertex[0].u;
         float v0 = vertex[0].v;
         float u2;
@@ -435,7 +435,7 @@ FORCE_INLINE void FlipSprite(Vtx *vertex, int flip)
         vertex[3].v = v2;
         break;
     }
-    case 2: {
+    case GFX_FLIP_VERTICAL: {
         float u0 = vertex[0].u;
         float v0 = vertex[0].v;
         float u1;
@@ -452,7 +452,7 @@ FORCE_INLINE void FlipSprite(Vtx *vertex, int flip)
         vertex[3].v = v1;
         break;
     }
-    case 3: {
+    case GFX_FLIP_BOTH: {
         float u0 = vertex[0].u;
         float v0 = vertex[0].v;
         float u1;
@@ -629,9 +629,9 @@ inline void Normalize(Vec2WA &o, const Vec2WA &v)
 FORCE_INLINE int TileBytes(int format, int tileSize)
 {
     switch (format) {
-    case 4:
+    case GU_FORMAT_CLUT4:
         return (tileSize >> 1) * tileSize;
-    case 5:
+    case GU_FORMAT_CLUT8:
         return tileSize * tileSize;
     default:
         return tileSize * tileSize * 4;
@@ -715,7 +715,7 @@ int GfxCmd_RunTiledImage(GfxTiledImageCmd *layer)
     sceGuTexMode(texRef->texture->image->format, 0, 0, texRef->texture->image->swizzled);
     sceGuColor(layer->color);
     int flags = layer->flags;
-    if ((flags & 3) == 3) {
+    if ((flags & GFX_FLIP_BOTH) == GFX_FLIP_BOTH) {
         y = layer->a.y - (uy - fx * uy) - (dy - dy * fy) + layer->oy;
         int lastOff = -1;
         for (j = 0; j < map->h; j++) {
@@ -745,7 +745,7 @@ int GfxCmd_RunTiledImage(GfxTiledImageCmd *layer)
             }
             y += dy;
         }
-    } else if (flags & 1) {
+    } else if (flags & GFX_FLIP_HORIZONTAL) {
         int lastOff = -1;
         y = layer->a.y - (uy - fx * uy) + layer->oy;
         float xo = 0.0f;
@@ -780,7 +780,7 @@ int GfxCmd_RunTiledImage(GfxTiledImageCmd *layer)
             xo += vx;
             base += map->w;
         }
-    } else if (flags & 2) {
+    } else if (flags & GFX_FLIP_VERTICAL) {
         y = layer->a.y - (dy - dy * fy) + layer->oy;
         int lastOff = -1;
         for (j = 0; j < map->h; j++) {

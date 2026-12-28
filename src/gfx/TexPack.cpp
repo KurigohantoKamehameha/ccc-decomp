@@ -9,6 +9,7 @@
 #include "game/tex_ref.h"
 #include "game/tex_ref_funcs.h"
 #include "game/texture.h"
+#include "game/gu.h"
 
 extern "C" {
 void *func_0898854C(char *, int, int, TexRef *(*)(TexRef *), int);
@@ -68,7 +69,7 @@ void *TexPack_Load(const char *name, ActorTextures *actorTextures, unsigned char
                 palette[r].colors = (void *)cursor;
                 cursor += palette[r].size;
             }
-            if (texImage->flags & 1) {
+            if (texImage->flags & TEX_IMAGE_TILED) {
                 Pal *palette = (Pal *)cursor;
                 cursor += sizeof(Pal);
                 palette->data = cursor;
@@ -78,7 +79,7 @@ void *TexPack_Load(const char *name, ActorTextures *actorTextures, unsigned char
             short *c = 0;
             int count = 0;
             switch (palette->format) {
-            case 3: {
+            case GU_FORMAT_8888: {
                 unsigned char *d = (unsigned char *)((char *)palette->colors);
                 count = palette->count;
                 for (j = 0; j < count; j++, d += 4, count = palette->count) {
@@ -87,7 +88,7 @@ void *TexPack_Load(const char *name, ActorTextures *actorTextures, unsigned char
                 }
                 break;
             }
-            case 1:
+            case GU_FORMAT_5551:
                 c = (short *)((char *)palette->colors);
                 count = palette->count;
                 for (k = 0; k < count; c++, k++, count = palette->count) {
@@ -95,14 +96,14 @@ void *TexPack_Load(const char *name, ActorTextures *actorTextures, unsigned char
                         *c = 0;
                 }
                 break;
-            case 0:
+            case GU_FORMAT_565:
                 c = (short *)((char *)palette->colors);
                 for (k = 0; k < palette->count; c++, k++) {
                     if ((unsigned short)*c == 0x7E0)
                         *c = 0;
                 }
                 break;
-            case 2: {
+            case GU_FORMAT_4444: {
                 int q;
                 count = palette->count;
                 short *s = (short *)((char *)palette->colors);
@@ -120,7 +121,7 @@ void *TexPack_Load(const char *name, ActorTextures *actorTextures, unsigned char
             ((TexRef *)set->textures)[i].height = image->image->height;
             ((TexRef *)set->textures)[i].halfWidth = ((TexRef *)set->textures)[i].width >> 1;
             ((TexRef *)set->textures)[i].halfHeight = ((TexRef *)set->textures)[i].height >> 1;
-            ((TexRef *)set->textures)[i].flags = 4;
+            ((TexRef *)set->textures)[i].flags = TEX_REF_TEXTURE;
             ((TexRef *)set->textures)[i].texture = (Texture *)image;
         }
     }

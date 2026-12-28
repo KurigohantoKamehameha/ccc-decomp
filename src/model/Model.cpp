@@ -19,6 +19,7 @@
 #include "game/vec.h"
 #include "game/vec_copy.h"
 #include "game/vfpu_funcs.h"
+#include "game/render_queue.h"
 
 extern "C" {
 extern char D_08ADF190[];
@@ -312,7 +313,7 @@ void Model_SetBoneMatrices(void *model, unsigned char record, int *indices, int 
         float *m = ((Model *)model)->skinMatrices[indices[i]].m;
         if (record) {
             int *cmd = (int *)*g_RenderQueue;
-            cmd[0] = 0xB;
+            cmd[0] = QUEUE_BONE_MATRIX;
             cmd[1] = i;
             sceVfpuMemcpy((unsigned int *)(cmd + 4), (const unsigned int *)m, 0x40);
             *g_RenderQueue += 0x50;

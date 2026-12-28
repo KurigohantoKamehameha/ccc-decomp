@@ -22,6 +22,7 @@
 #include "game/vfpu_funcs.h"
 #include "game/gu.h"
 #include "game/vram.h"
+#include "game/gfx_cmd.h"
 
 extern "C" {
 extern int g_VblankCount;
@@ -299,12 +300,12 @@ void Gfx_RotatePoint(float *x, float *y, float angle)
 
 void Gfx_SetRecolorMode2(void)
 {
-    g_RecolorMode = 2;
+    g_RecolorMode = GFX_RECOLOR_SEPIA;
 }
 
 void Gfx_SetRecolorMode3(void)
 {
-    g_RecolorMode = 3;
+    g_RecolorMode = GFX_RECOLOR_GRAY;
 }
 
 void *Gfx_UseTexture(unsigned int id)
@@ -327,7 +328,7 @@ int Gfx_DrawPoly(TexColorVertex *src, float dx, float dy, int blend, int flip, i
     if (cmd) {
         int i;
         GfxCmd_Push((GfxCmd *)cmd, layer, priority);
-        cmd->type = 2;
+        cmd->type = GFX_CMD_POLY;
         cmd->vertices = sceGuGetMemory(0x60);
         memcpy(cmd->vertices, src, 0x60);
         for (i = 0; i < 4; i++) {
@@ -352,7 +353,7 @@ int Gfx_DrawCircle(float centerX, float centerY, float scaleX, float scaleY, flo
     if (!cmd)
         return 0;
     GfxCmd_Push((GfxCmd *)cmd, layer, priority);
-    cmd->type = 5;
+    cmd->type = GFX_CMD_CIRCLE;
     cmd->centerX = centerX;
     cmd->centerY = centerY;
     cmd->scaleX = scaleX;
@@ -373,7 +374,7 @@ int Gfx_DrawCircleGradient(float centerX, float centerY, float scaleX, float sca
     if (!cmd)
         return 0;
     GfxCmd_Push((GfxCmd *)cmd, layer, priority);
-    cmd->type = 5;
+    cmd->type = GFX_CMD_CIRCLE;
     cmd->centerX = centerX;
     cmd->centerY = centerY;
     cmd->scaleX = scaleX;
@@ -394,7 +395,7 @@ int Gfx_DrawRing(float centerX, float centerY, float scaleX, float scaleY, float
     if (!cmd)
         return 0;
     GfxCmd_Push((GfxCmd *)cmd, layer, priority);
-    cmd->type = 6;
+    cmd->type = GFX_CMD_RING;
     cmd->centerX = centerX;
     cmd->centerY = centerY;
     cmd->scaleX = scaleX;
@@ -416,7 +417,7 @@ int Gfx_DrawRingGradient(float centerX, float centerY, float scaleX, float scale
     if (!cmd)
         return 0;
     GfxCmd_Push((GfxCmd *)cmd, layer, priority);
-    cmd->type = 6;
+    cmd->type = GFX_CMD_RING;
     cmd->centerX = centerX;
     cmd->centerY = centerY;
     cmd->scaleX = scaleX;
@@ -438,7 +439,7 @@ int Gfx_DrawTriangle(
     if (cmd) {
         int i;
         GfxCmd_Push((GfxCmd *)cmd, layer, priority);
-        cmd->type = 0xA;
+        cmd->type = GFX_CMD_TRIANGLE;
         cmd->vertices = sceGuGetMemory(0x48);
         memcpy(cmd->vertices, src, 0x48);
         for (i = 0; i < 3; i++) {
@@ -469,7 +470,7 @@ int Gfx_DrawSprite(float x, float y, float scaleX, float scaleY, float rotation,
         float halfHeight;
         int i;
         GfxCmd_Push((GfxCmd *)cmd, layer, priority);
-        cmd->type = 0xB;
+        cmd->type = GFX_CMD_TILED_IMAGE;
         halfWidth = (float)texture->halfWidth * scaleX;
         halfHeight = (float)texture->halfHeight * scaleY;
         cmd->vertices[0].x = -halfWidth;
@@ -508,7 +509,7 @@ int Gfx_DrawTiledImage(float x, float y, TexColorVertex *src, int blend, int fli
     if (!cmd)
         return 0;
     GfxCmd_Push((GfxCmd *)cmd, layer, priority);
-    cmd->type = 0xB;
+    cmd->type = GFX_CMD_TILED_IMAGE;
     memcpy(&cmd->vertices, src, 0x60);
     cmd->offsetX = x;
     cmd->offsetY = y;
@@ -531,15 +532,15 @@ int Gfx_DrawTiledImage(float x, float y, TexColorVertex *src, int blend, int fli
 void Gfx_FlipQuad(TexColorVertex *texColorVertex, int mode)
 {
     switch (mode) {
-    case 1:
+    case GFX_FLIP_HORIZONTAL:
         SWAP(texColorVertex[0], texColorVertex[1]);
         SWAP(texColorVertex[2], texColorVertex[3]);
         break;
-    case 2:
+    case GFX_FLIP_VERTICAL:
         SWAP(texColorVertex[0], texColorVertex[2]);
         SWAP(texColorVertex[1], texColorVertex[3]);
         break;
-    case 3:
+    case GFX_FLIP_BOTH:
         SWAP(texColorVertex[0], texColorVertex[3]);
         SWAP(texColorVertex[1], texColorVertex[2]);
         break;
@@ -557,11 +558,11 @@ void Gfx_RecolorClut(void *tex, int mode, void *dst, void *src)
 {
     int r, g, b;
     switch (((Texture *)tex)->palette->format) {
-    case 3: {
+    case GU_FORMAT_8888: {
         Rgba *color = (Rgba *)src;
         Rgba *d = (Rgba *)dst;
         switch (g_RecolorMode) {
-        case 1:
+        case GFX_RECOLOR_FILL:
             for (int i = 0; i < ((Texture *)tex)->palette->count; i++) {
                 if (color[i].r == 0 && color[i].g == 0xFF && color[i].b == 0) {
                     ((int *)d)[i] = 0;
@@ -573,7 +574,7 @@ void Gfx_RecolorClut(void *tex, int mode, void *dst, void *src)
                 }
             }
             break;
-        case 2:
+        case GFX_RECOLOR_SEPIA:
             for (int i = 0; i < ((Texture *)tex)->palette->count; i++) {
                 r = color[i].r;
                 g = color[i].g;
@@ -592,7 +593,7 @@ void Gfx_RecolorClut(void *tex, int mode, void *dst, void *src)
                 }
             }
             break;
-        case 3: {
+        case GFX_RECOLOR_GRAY: {
             Rgba c;
             for (int i = 0; i < ((Texture *)tex)->palette->count; i++) {
                 r = color[i].r;
@@ -613,18 +614,18 @@ void Gfx_RecolorClut(void *tex, int mode, void *dst, void *src)
         }
         break;
     }
-    case 1: {
+    case GU_FORMAT_5551: {
         short *s = (short *)src;
         short *d = (short *)dst;
         switch (g_RecolorMode) {
-        case 1:
+        case GFX_RECOLOR_FILL:
             for (int i = 0; i < ((Texture *)tex)->palette->count; i++) {
                 d[i] = (s[i] == 0x83E0 || s[i] == 0x3E0)
                            ? 0
                            : P5551(g_RecolorColor.b, g_RecolorColor.g, g_RecolorColor.r, s[i] >> 15 & 1);
             }
             break;
-        case 2:
+        case GFX_RECOLOR_SEPIA:
             for (int i = 0; i < ((Texture *)tex)->palette->count; i++) {
                 if (s[i] == 0x83E0 || s[i] == 0x3E0) {
                     d[i] = 0;
@@ -643,7 +644,7 @@ void Gfx_RecolorClut(void *tex, int mode, void *dst, void *src)
                 }
             }
             break;
-        case 3:
+        case GFX_RECOLOR_GRAY:
             for (int i = 0; i < ((Texture *)tex)->palette->count; i++) {
                 if (s[i] == 0x83E0 || s[i] == 0x3E0) {
                     d[i] = 0;
@@ -659,16 +660,16 @@ void Gfx_RecolorClut(void *tex, int mode, void *dst, void *src)
         }
         break;
     }
-    case 0: {
+    case GU_FORMAT_565: {
         short *s = (short *)src;
         short *d = (short *)dst;
         switch (g_RecolorMode) {
-        case 1:
+        case GFX_RECOLOR_FILL:
             for (int i = 0; i < ((Texture *)tex)->palette->count; i++) {
                 d[i] = (s[i] == 0x7E0) ? 0 : P565(g_RecolorColor.b, g_RecolorColor.g, g_RecolorColor.r);
             }
             break;
-        case 2:
+        case GFX_RECOLOR_SEPIA:
             for (int i = 0; i < ((Texture *)tex)->palette->count; i++) {
                 if (s[i] == 0x7E0) {
                     d[i] = 0;
@@ -687,7 +688,7 @@ void Gfx_RecolorClut(void *tex, int mode, void *dst, void *src)
                 }
             }
             break;
-        case 3:
+        case GFX_RECOLOR_GRAY:
             for (int i = 0; i < ((Texture *)tex)->palette->count; i++) {
                 if (s[i] == 0x7E0) {
                     d[i] = 0;
@@ -703,18 +704,18 @@ void Gfx_RecolorClut(void *tex, int mode, void *dst, void *src)
         }
         break;
     }
-    case 2: {
+    case GU_FORMAT_4444: {
         unsigned short *s = (unsigned short *)src;
         unsigned short *d = (unsigned short *)dst;
         switch (g_RecolorMode) {
-        case 1:
+        case GFX_RECOLOR_FILL:
             for (int i = 0; i < ((Texture *)tex)->palette->count; i++) {
                 d[i] = (s[i] == 0xF0F0 || s[i] == 0xF0)
                            ? 0
                            : P4444(g_RecolorColor.r, g_RecolorColor.g, g_RecolorColor.b, (s[i] >> 12 & 0xF) << 4);
             }
             break;
-        case 2:
+        case GFX_RECOLOR_SEPIA:
             for (int i = 0; i < ((Texture *)tex)->palette->count; i++) {
                 if (s[i] == 0xF0F0 || s[i] == 0xF0) {
                     d[i] = 0;
@@ -733,7 +734,7 @@ void Gfx_RecolorClut(void *tex, int mode, void *dst, void *src)
                 }
             }
             break;
-        case 3:
+        case GFX_RECOLOR_GRAY:
             for (int i = 0; i < ((Texture *)tex)->palette->count; i++) {
                 if (s[i] == 0xF0F0 || s[i] == 0xF0) {
                     d[i] = 0;
@@ -764,12 +765,12 @@ void Gfx_SetNearestFilter(void)
 
 void Gfx_SetRecolorMode1(void)
 {
-    g_RecolorMode = 1;
+    g_RecolorMode = GFX_RECOLOR_FILL;
 }
 
 void Gfx_ClearRecolorMode(void)
 {
-    g_RecolorMode = -1;
+    g_RecolorMode = GFX_RECOLOR_OFF;
 }
 
 void Gfx_BindTexture(TexRef *texRef, int mode, int arg2)
@@ -777,11 +778,11 @@ void Gfx_BindTexture(TexRef *texRef, int mode, int arg2)
     int *cur = &g_CurrentBlend;
     int newBlend = mode & 0xFF00;
     if (texRef) {
-        if (texRef->flags & 4) {
-            if (g_RecolorMode != -1) {
+        if (texRef->flags & TEX_REF_TEXTURE) {
+            if (g_RecolorMode != GFX_RECOLOR_OFF) {
                 void *buffer = func_089966EC(0x10, TexRef_GetClutSize(texRef));
                 if (buffer) {
-                    if (texRef->flags & 4)
+                    if (texRef->flags & TEX_REF_TEXTURE)
                         Gfx_RecolorClut(texRef->texture, 0xFF, buffer, texRef->texture->palette->colors);
                     sceGuClutMode(texRef->texture->palette->format, 0, 0xFF, 0);
                     sceGuClutLoad(TexRef_GetClutBlocks(texRef), buffer);
@@ -790,8 +791,8 @@ void Gfx_BindTexture(TexRef *texRef, int mode, int arg2)
                 sceGuClutMode(texRef->texture->palette->format, 0, 0xFF, mode & 0xFF);
                 sceGuClutLoad(TexRef_GetClutBlocks(texRef), texRef->texture->palette->colors);
             }
-        } else if (!(texRef->flags & 2)) {
-            if (texRef->flags & 1) {
+        } else if (!(texRef->flags & TEX_REF_SCREEN)) {
+            if (texRef->flags & TEX_REF_FIXED_CLUT) {
                 sceGuClutMode(GU_FORMAT_4444, 0, 0xFF, 0);
                 sceGuClutLoad(1, D_08A29810);
             }
@@ -800,13 +801,13 @@ void Gfx_BindTexture(TexRef *texRef, int mode, int arg2)
     if (newBlend != g_CurrentBlend) {
         g_CurrentBlend = newBlend;
         switch (newBlend) {
-        case 0x100:
+        case GFX_BLEND_ADD:
             sceGuBlendFunc(GU_ADD, GU_SRC_ALPHA, GU_FIXED, 0, -1);
             break;
-        case 0x200:
+        case GFX_BLEND_SUBTRACT:
             sceGuBlendFunc(GU_REVERSE_SUBTRACT, GU_SRC_ALPHA, GU_FIXED, 0, -1);
             break;
-        case 0x300:
+        case GFX_BLEND_SUBTRACT_SCREEN:
             sceGuBlendFunc(GU_SUBTRACT, GU_SRC_ALPHA, GU_OTHER_COLOR, 0, 0);
             break;
         default:

@@ -20,6 +20,7 @@
 #include "game/system_dialog_funcs.h"
 #include "game/system_dialog_globals.h"
 #include "game/gu.h"
+#include "game/render_queue.h"
 
 void Frame_SetEffectsBeforeUi(unsigned char enabled)
 {
@@ -28,7 +29,7 @@ void Frame_SetEffectsBeforeUi(unsigned char enabled)
 
 void Frame_Begin(void)
 {
-    RenderQueue_Select(0);
+    RenderQueue_Select(RENDER_QUEUE_MAIN);
     Gfx_StartList();
     Gfx_ResetState();
     sceGuClear(GU_CLEAR_COLOR | GU_CLEAR_STENCIL | GU_CLEAR_DEPTH | GU_CLEAR_FAST);

@@ -8,6 +8,7 @@
 #include "game/tex_ref.h"
 #include "game/texture.h"
 #include "game/vec.h"
+#include "game/gfx_cmd.h"
 
 Surface *Surface_Ctor(Surface *surface)
 {
@@ -61,10 +62,10 @@ void Surface_SetResource(Surface *surface, int id)
     TexImage *tile = image->image;
     if (!tile)
         return;
-    if (tile->flags & 1u) {
-        surface->flags |= 1u;
+    if (tile->flags & TEX_IMAGE_TILED) {
+        surface->flags |= SURFACE_TILED;
     } else {
-        surface->flags |= 2u;
+        surface->flags |= SURFACE_PLAIN;
         return;
     }
 }
@@ -99,7 +100,7 @@ static inline bool HasFlag(int flags, int mask)
 
 void Surface_Draw(Surface *surface)
 {
-    if (HasFlag(surface->flags, 16))
+    if (HasFlag(surface->flags, SURFACE_HIDDEN))
         return;
 
     struct {
@@ -107,14 +108,14 @@ void Surface_Draw(Surface *surface)
         TexColorVertex vertices[4];
     } quad;
 
-    int mode = 0;
-    if (HasFlag(surface->flags, 32))
-        mode = 256;
+    int mode = GFX_BLEND_ALPHA;
+    if (HasFlag(surface->flags, SURFACE_ADDITIVE))
+        mode = GFX_BLEND_ADD;
     int flip = 0;
-    if (HasFlag(surface->flags, 4))
-        flip |= 1;
-    if (HasFlag(surface->flags, 8))
-        flip |= 2;
+    if (HasFlag(surface->flags, SURFACE_FLIP_HORIZONTAL))
+        flip |= GFX_FLIP_HORIZONTAL;
+    if (HasFlag(surface->flags, SURFACE_FLIP_VERTICAL))
+        flip |= GFX_FLIP_VERTICAL;
     float x = surface->pos.x;
     float y = surface->pos.y;
     int width = 0, height = 0;
@@ -142,9 +143,9 @@ void Surface_Draw(Surface *surface)
     quad.vertices[2].v = height;
     quad.vertices[3].u = width;
     quad.vertices[3].v = height;
-    if (HasFlag(surface->flags, 2))
+    if (HasFlag(surface->flags, SURFACE_PLAIN))
         Gfx_DrawPoly(quad.vertices, 0, 0, mode, flip, surface->image, surface->layer, surface->priority);
-    else if (surface->flags & 1)
+    else if (surface->flags & SURFACE_TILED)
         Gfx_DrawTiledImage(0, 0, quad.vertices, mode, flip, surface->image, surface->layer, surface->priority);
 }
 

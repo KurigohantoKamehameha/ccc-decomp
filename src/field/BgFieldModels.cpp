@@ -49,6 +49,7 @@
 #include "game/vfpu_funcs.h"
 #include "game/force_inline.h"
 #include "game/gu.h"
+#include "game/render_queue.h"
 
 using namespace vec_ops;
 
@@ -846,7 +847,7 @@ int BgField_GetModels(void)
 static inline void Call(void (*callback)(void), int arg)
 {
     int *cmd = (int *)*g_RenderQueue;
-    cmd[0] = 0x1B;
+    cmd[0] = QUEUE_CALLBACK;
     cmd[1] = (int)callback;
     cmd[2] = arg;
     *g_RenderQueue += 0xC;
@@ -937,7 +938,7 @@ void BgField_DrawDungeon(BgField *bgField)
             FieldAsset_RestorePropColors();
         }
         if (Field_HasFlag(0x200)) {
-            RenderQueue_Select(1);
+            RenderQueue_Select(RENDER_QUEUE_OVERLAY);
             Call(BgField_DrawBlobShadows, 0);
         } else
             ActorMgr_DrawBlobShadows();

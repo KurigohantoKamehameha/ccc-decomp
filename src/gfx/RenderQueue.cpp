@@ -4,6 +4,7 @@
 #include "game/render_queue_funcs.h"
 #include "game/render_queue_globals.h"
 #include "game/force_inline.h"
+#include "game/render_queue.h"
 
 extern "C" {
 extern char D_08ABF17F[];
@@ -46,10 +47,10 @@ MtxCmd *RenderQueue_RunMatrix(MtxCmd *cmd)
 
 void RenderQueue_Select(int which)
 {
-    if (which == 0) {
+    if (which == RENDER_QUEUE_MAIN) {
         g_RenderQueue = &g_MainDrawQueue;
         D_08B672D4 = D_08ABF17F;
-    } else if (which == 1) {
+    } else if (which == RENDER_QUEUE_OVERLAY) {
         g_RenderQueue = &g_OverlayDrawQueue;
         D_08B672D4 = D_08ADF17F;
     }
@@ -91,127 +92,127 @@ void RenderQueue_Run(int *cmd)
 {
     while (*cmd) {
         switch (*cmd) {
-        case 21:
+        case QUEUE_MATERIAL:
             sceGuMaterial(cmd[1], cmd[2]);
             cmd += 3;
             break;
-        case 22:
+        case QUEUE_TEX_MODE:
             sceGuTexMode(cmd[1], cmd[2], cmd[3], cmd[4]);
             cmd += 5;
             break;
-        case 23:
+        case QUEUE_TEX_IMAGE:
             sceGuTexImage(cmd[1], cmd[2], cmd[3], cmd[4], (const void *)cmd[5]);
             cmd += 6;
             break;
-        case 24:
+        case QUEUE_TEX_MAP_MODE:
             cmd = RenderQueue_RunTexMapMode(cmd);
             break;
-        case 25:
+        case QUEUE_TEX_PROJ_MAP_MODE:
             cmd = RenderQueue_RunTexProjMapMode(cmd);
             break;
-        case 26:
+        case QUEUE_SET_MATRIX:
             cmd = (int *)RenderQueue_RunMatrix((MtxCmd *)cmd);
             break;
-        case 29:
+        case QUEUE_DRAW_ARRAY:
             sceGuDrawArray(cmd[1], (void *)cmd[2], cmd[3], (const void *)cmd[4], (const void *)cmd[5]);
             cmd += 6;
             break;
-        case 20:
+        case QUEUE_WORLD_MATRIX:
             Gfx_SetWorldMatrix(cmd + 4);
             cmd += 20;
             break;
-        case 19:
+        case QUEUE_POP_MATRIX:
             Gfx_PopMatrix();
             cmd += 1;
             break;
-        case 18:
+        case QUEUE_PUSH_MATRIX:
             Gfx_PushMatrix((Mat4 *)(cmd + 4));
             cmd += 20;
             break;
-        case 17: {
+        case QUEUE_TEST_FUNC: {
             Fn *funcCmd = (Fn *)cmd;
             RunTestFunc(funcCmd);
             cmd += 5;
             break;
         }
-        case 16:
+        case QUEUE_BLEND_FUNC:
             sceGuBlendFunc(cmd[1], cmd[2], cmd[3], cmd[4], cmd[5]);
             cmd += 6;
             break;
-        case 15:
+        case QUEUE_DRAW_SPRITE:
             sceGuDrawSprite(cmd[1], cmd[2], cmd[3], cmd[4], cmd[5], cmd[6], cmd[7]);
             cmd += 8;
             break;
-        case 14:
+        case QUEUE_SPRITE_MODE:
             sceGuSpriteMode(cmd[1], cmd[2], cmd[3], cmd[4]);
             cmd += 5;
             break;
-        case 13:
+        case QUEUE_CLUT_MODE:
             sceGuClutMode(cmd[1], cmd[2], cmd[3], cmd[4]);
             cmd += 5;
             break;
-        case 12:
+        case QUEUE_CLUT_LOAD:
             sceGuClutLoad(cmd[1], (void *)cmd[2]);
             cmd += 3;
             break;
-        case 11:
+        case QUEUE_BONE_MATRIX:
             sceGuBoneMatrix(cmd[1], (const float *)(cmd + 4));
             cmd += 20;
             break;
-        case 10:
+        case QUEUE_STATUS:
             sceGuSetStatus(cmd[1], ((unsigned char *)cmd)[8]);
             cmd += 3;
             break;
-        case 9:
+        case QUEUE_TEX_WRAP:
             sceGuTexWrap(((unsigned char *)cmd)[4], ((unsigned char *)cmd)[5]);
             cmd += 2;
             break;
-        case 8:
+        case QUEUE_FRONT_FACE:
             sceGuFrontFace(((unsigned char *)cmd)[4]);
             cmd += 2;
             break;
-        case 7:
+        case QUEUE_TEX_OFFSET:
             sceGuTexOffset(((float *)cmd)[1], ((float *)cmd)[2]);
             cmd += 3;
             break;
-        case 6:
+        case QUEUE_TEX_FUNC:
             sceGuTexFunc(cmd[1], cmd[2]);
             cmd += 3;
             break;
-        case 5:
+        case QUEUE_MODEL_COLOR:
             sceGuModelColor(0, cmd[2], cmd[1], cmd[3]);
             cmd += 4;
             break;
-        case 4:
+        case QUEUE_FOG:
             sceGuFog(((float *)cmd)[2], ((float *)cmd)[3], cmd[1]);
             cmd += 4;
             break;
-        case 3:
+        case QUEUE_TEX_FILTER:
             sceGuTexFilter(cmd[1], cmd[2]);
             cmd += 3;
             break;
-        case 2:
+        case QUEUE_DEPTH_MASK:
             sceGuDepthMask(cmd[1]);
             cmd += 2;
             break;
-        case 1:
+        case QUEUE_COLOR_MATERIAL:
             sceGuColorMaterial(cmd[1]);
             cmd += 2;
             break;
-        case 27:
+        case QUEUE_CALLBACK:
             ((void (*)(int))cmd[1])(cmd[2]);
             cmd += 3;
             break;
-        case 28:
+        case QUEUE_AMBIENT:
             sceGuAmbient((int *)cmd[1]);
             cmd += 2;
             break;
-        case 30:
+        case QUEUE_CALL_LIST:
             sceGuCallMode(0);
             sceGuCallList((const void *)cmd[1]);
             cmd += 2;
             break;
-        case 31:
+        case QUEUE_CALLBACK_WITH_MATRIX:
             ((void (*)(int, void *, float))cmd[1])(cmd[2], cmd + 4, ((float *)cmd)[8]);
             cmd += 12;
             break;

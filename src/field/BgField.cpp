@@ -61,6 +61,7 @@
 #include "game/vec.h"
 #include "game/vec_copy.h"
 #include "game/force_inline.h"
+#include "game/render_queue.h"
 
 extern "C" {
 void *__vec_new(void *, int, int, void (*)(void *));
@@ -395,7 +396,7 @@ inline void Put(BgField *bgField)
     float y = bgField->fogFar;
     int a = bgField->fogColor;
     Cmd *cmd = (Cmd *)*g_RenderQueue;
-    cmd->op = 4;
+    cmd->op = QUEUE_FOG;
     cmd->a = a;
     cmd->x = x;
     cmd->y = y;
@@ -405,9 +406,9 @@ inline void Put(BgField *bgField)
 
 void BgField_ApplyFog(BgField *bgField)
 {
-    RenderQueue_Select(1);
+    RenderQueue_Select(RENDER_QUEUE_OVERLAY);
     Put(bgField);
-    RenderQueue_Select(0);
+    RenderQueue_Select(RENDER_QUEUE_MAIN);
     Put(bgField);
     RenderQueue_Flush();
 }

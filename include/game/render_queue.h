@@ -1,0 +1,46 @@
+#ifndef GAME_RENDER_QUEUE_H
+#define GAME_RENDER_QUEUE_H
+
+// What RenderQueue_Select takes; the overlay queue is drawn last and holds what is see-through.
+enum RenderQueueId {
+    RENDER_QUEUE_MAIN,
+    RENDER_QUEUE_OVERLAY
+};
+
+// First word of a queued command; its arguments follow. 0 ends the queue.
+enum RenderQueueOp {
+    QUEUE_END,
+    QUEUE_COLOR_MATERIAL,
+    QUEUE_DEPTH_MASK,
+    QUEUE_TEX_FILTER,
+    QUEUE_FOG,
+    QUEUE_MODEL_COLOR,
+    QUEUE_TEX_FUNC,
+    QUEUE_TEX_OFFSET,
+    QUEUE_FRONT_FACE,
+    QUEUE_TEX_WRAP,
+    QUEUE_STATUS,
+    QUEUE_BONE_MATRIX,
+    QUEUE_CLUT_LOAD,
+    QUEUE_CLUT_MODE,
+    QUEUE_SPRITE_MODE,
+    QUEUE_DRAW_SPRITE,
+    QUEUE_BLEND_FUNC,
+    QUEUE_TEST_FUNC,
+    QUEUE_PUSH_MATRIX,
+    QUEUE_POP_MATRIX,
+    QUEUE_WORLD_MATRIX,
+    QUEUE_MATERIAL,
+    QUEUE_TEX_MODE,
+    QUEUE_TEX_IMAGE,
+    QUEUE_TEX_MAP_MODE,
+    QUEUE_TEX_PROJ_MAP_MODE,
+    QUEUE_SET_MATRIX,
+    QUEUE_CALLBACK,
+    QUEUE_AMBIENT,
+    QUEUE_DRAW_ARRAY,
+    QUEUE_CALL_LIST,
+    QUEUE_CALLBACK_WITH_MATRIX
+};
+
+#endif

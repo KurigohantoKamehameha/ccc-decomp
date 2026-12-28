@@ -26,6 +26,7 @@
 #include "game/vec.h"
 #include "game/vec_ops.h"
 #include "game/force_inline.h"
+#include "game/render_queue.h"
 
 using namespace vec_ops;
 
@@ -503,9 +504,9 @@ struct Ge {
 
 template <class T> inline void QueueCallback(void (*fn)(T *), void *arg)
 {
-    RenderQueue_Select(1);
+    RenderQueue_Select(RENDER_QUEUE_OVERLAY);
     Cmd *cmd = ((Ge *)g_RenderQueue)->cur;
-    cmd->op = 0x1B;
+    cmd->op = QUEUE_CALLBACK;
     cmd->fn = (void *)fn;
     cmd->arg = arg;
     ((Ge *)g_RenderQueue)->cur++;

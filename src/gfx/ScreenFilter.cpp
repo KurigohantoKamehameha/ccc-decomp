@@ -5,6 +5,7 @@
 #include "game/screen_filter_globals.h"
 #include "game/vec.h"
 #include "game/gu.h"
+#include "game/gfx_cmd.h"
 
 void *ScreenFilter_Get(void)
 {
@@ -58,13 +59,13 @@ void ScreenFilter_Draw(ScreenFilter *screenFilter)
     sceGuShadeModel(1);
     sceGuTexWrap(GU_CLAMP, GU_CLAMP);
     switch (screenFilter->blend & 0xFF00) {
-    case 0x100:
+    case GFX_BLEND_ADD:
         sceGuBlendFunc(GU_ADD, GU_SRC_ALPHA, GU_FIXED, 0, 0xFFFFFFFF);
         break;
-    case 0x200:
+    case GFX_BLEND_SUBTRACT:
         sceGuBlendFunc(GU_REVERSE_SUBTRACT, GU_SRC_ALPHA, GU_FIXED, 0, 0xFFFFFFFF);
         break;
-    case 0x300:
+    case GFX_BLEND_SUBTRACT_SCREEN:
         sceGuBlendFunc(GU_SUBTRACT, GU_SRC_ALPHA, GU_OTHER_COLOR, 0, 0);
         break;
     default:

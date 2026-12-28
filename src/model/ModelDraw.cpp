@@ -25,6 +25,7 @@
 #include "game/vfpu_funcs.h"
 #include "game/force_inline.h"
 #include "game/gu.h"
+#include "game/render_queue.h"
 
 extern "C" {
 unsigned int *TexRef_WriteImageCmds(TexRef *, unsigned int *, int);
@@ -448,7 +449,7 @@ template <class T> static inline void Next(T *k)
 static inline void PutColor(int kind, unsigned int color)
 {
     ColorCmd *cmd = (ColorCmd *)*g_RenderQueue;
-    cmd->op = 0x15;
+    cmd->op = QUEUE_MATERIAL;
     cmd->color = color;
     cmd->kind = kind;
     Next(cmd);
@@ -457,7 +458,7 @@ static inline void PutColor(int kind, unsigned int color)
 static inline void PutAmbient(unsigned int color)
 {
     IntCmd *cmd = (IntCmd *)*g_RenderQueue;
-    cmd->op = 0x1C;
+    cmd->op = QUEUE_AMBIENT;
     cmd->v = color;
     Next(cmd);
 }
@@ -465,7 +466,7 @@ static inline void PutAmbient(unsigned int color)
 static inline void PutState(int state, unsigned char on)
 {
     StateCmd *cmd = (StateCmd *)*g_RenderQueue;
-    cmd->op = 0xA;
+    cmd->op = QUEUE_STATUS;
     cmd->state = state;
     cmd->on = on;
     Next(cmd);
@@ -474,16 +475,16 @@ static inline void PutState(int state, unsigned char on)
 static inline void PutWrap(int a, int b)
 {
     ByteCmd *cmd = (ByteCmd *)*g_RenderQueue;
-    cmd->op = 9;
+    cmd->op = QUEUE_TEX_WRAP;
     cmd->a = a;
     cmd->b = b;
     Next(cmd);
 }
 
-static inline void PutTexMode(unsigned int a)
+static inline void PutFrontFace(unsigned int a)
 {
     ByteCmd *cmd = (ByteCmd *)*g_RenderQueue;
-    cmd->op = 8;
+    cmd->op = QUEUE_FRONT_FACE;
     cmd->a = a;
     Next(cmd);
 }
@@ -491,7 +492,7 @@ static inline void PutTexMode(unsigned int a)
 static inline void PutUv(float u, float v)
 {
     UvCmd *cmd = (UvCmd *)*g_RenderQueue;
-    cmd->op = 7;
+    cmd->op = QUEUE_TEX_OFFSET;
     cmd->u = u;
     cmd->v = v;
     Next(cmd);
@@ -500,7 +501,7 @@ static inline void PutUv(float u, float v)
 static inline void PutBlend(int eq, int src, int dst, int fa, unsigned int fb)
 {
     BlendCmd *cmd = (BlendCmd *)*g_RenderQueue;
-    cmd->op = 0x10;
+    cmd->op = QUEUE_BLEND_FUNC;
     cmd->eq = eq;
     cmd->src = src;
     cmd->dst = dst;
@@ -512,7 +513,7 @@ static inline void PutBlend(int eq, int src, int dst, int fa, unsigned int fb)
 static inline void PutFilter(int a, int b)
 {
     FilterCmd *cmd = (FilterCmd *)*g_RenderQueue;
-    cmd->op = 3;
+    cmd->op = QUEUE_TEX_FILTER;
     cmd->a = a;
     cmd->b = b;
     Next(cmd);
@@ -521,7 +522,7 @@ static inline void PutFilter(int a, int b)
 static inline void PutDepth(int a)
 {
     IntCmd *cmd = (IntCmd *)*g_RenderQueue;
-    cmd->op = 2;
+    cmd->op = QUEUE_DEPTH_MASK;
     cmd->v = a;
     Next(cmd);
 }
@@ -536,14 +537,14 @@ int Model_EmitMaterial(Model *model, int idx)
     unsigned char hasAlpha = 0;
     ModelMaterial *mat = &((ModelData *)model->data)->materials[idx];
     model->alpha = 0xFF;
-    RenderQueue_Select(0);
+    RenderQueue_Select(RENDER_QUEUE_MAIN);
     if (model->colorAnim) {
         color = mat->diffuse;
         if (Alpha(color) < 0xFF) {
-            RenderQueue_Select(1);
+            RenderQueue_Select(RENDER_QUEUE_OVERLAY);
             hasAlpha = 1;
         } else if (!(((int)mat->flags) & 0x100))
-            RenderQueue_Select(0);
+            RenderQueue_Select(RENDER_QUEUE_MAIN);
         ColorAnim_WriteColor((ColorAnim *)model->colorAnim, idx, &color, model->colorTime);
         unsigned char a = color >> 24 & 0xFF;
         color = 0xFF000000 | (color >> 16 & 0xFF) << 16 | (color >> 8 & 0xFF) << 8 | (color & 0xFF);
@@ -553,9 +554,9 @@ int Model_EmitMaterial(Model *model, int idx)
     } else if (model->alpha == 0xFF) {
         if (Alpha(mat->diffuse) < 0xFF || Alpha(mat->specular) < 0xFF) {
             hasAlpha = 1;
-            RenderQueue_Select(1);
+            RenderQueue_Select(RENDER_QUEUE_OVERLAY);
         } else if (!(((int)mat->flags) & 0x100))
-            RenderQueue_Select(0);
+            RenderQueue_Select(RENDER_QUEUE_MAIN);
         PutColor(2, mat->diffuse);
         PutColor(1, mat->specular);
         PutAmbient(0xFF9B9B9B);
@@ -583,7 +584,7 @@ int Model_EmitMaterial(Model *model, int idx)
     } else {
         PutState(GU_TEXTURE, 0);
     }
-    PutTexMode(1);
+    PutFrontFace(1);
     PutState(GU_CULL_FACE, 1);
     if (model->uvAnim) {
         if (UvAnimData_GetMatrix((UvAnimData *)model->uvAnim, idx, &uvMat, model->uvTime))
@@ -649,7 +650,7 @@ typedef struct CallCmd {
 static inline void PutFog(float n, float f, int color)
 {
     FogCmd *cmd = (FogCmd *)*g_RenderQueue;
-    cmd->op = 4;
+    cmd->op = QUEUE_FOG;
     cmd->color = color;
     cmd->fogNear = n;
     cmd->fogFar = f;
@@ -660,7 +661,7 @@ static inline void PutFog(float n, float f, int color)
 static inline void PutCall(int list)
 {
     CallCmd *cmd = (CallCmd *)*g_RenderQueue;
-    cmd->op = 0x1E;
+    cmd->op = QUEUE_CALL_LIST;
     cmd->list = list;
     *g_RenderQueue += 8;
     *(int *)*g_RenderQueue = 0;
@@ -675,19 +676,19 @@ void Model_DrawSorted(Model *model)
         if (!(model->flags & 0x18)) {
             Model_QueueDraw(model);
         } else if (model->alpha != 0xFF) {
-            RenderQueue_Select(1);
+            RenderQueue_Select(RENDER_QUEUE_OVERLAY);
             if (model->flags & 0x10000) {
                 PutState(GU_FOG, 1);
                 PutFog(model->fogNear, model->fogFar, model->fogColor);
             }
             cmd = (int *)*g_RenderQueue;
-            cmd[0] = 0x12;
+            cmd[0] = QUEUE_PUSH_MATRIX;
             sceVfpuMemcpy((unsigned int *)(cmd + 4), (const unsigned int *)model->matrix.m, 0x40);
             *g_RenderQueue += 0x50;
             *(int *)*g_RenderQueue = 0;
             PutCall(((int)model->partBuffer));
             cmd = (int *)*g_RenderQueue;
-            cmd[0] = 0x13;
+            cmd[0] = QUEUE_POP_MATRIX;
             *g_RenderQueue += 4;
             *(int *)*g_RenderQueue = 0;
         } else {
@@ -702,9 +703,9 @@ void Model_QueueDraw(Model *model)
 {
     int i;
     unsigned int *p;
-    RenderQueue_Select(1);
+    RenderQueue_Select(RENDER_QUEUE_OVERLAY);
     p = *(unsigned int **)g_RenderQueue;
-    *p = 0x12;
+    *p = QUEUE_PUSH_MATRIX;
     sceVfpuMemcpy(p + 4, (const unsigned int *)model->matrix.m, 0x40);
     *(unsigned int **)g_RenderQueue += 0x14;
     **(unsigned int **)g_RenderQueue = 0;
@@ -725,7 +726,7 @@ void Model_QueueDraw(Model *model)
         cmdList = ((void *)((ModelPartCmds *)model->parts)[i].commands);
         if (flag) {
             unsigned int *q = *(unsigned int **)g_RenderQueue;
-            q[0] = 0x1E;
+            q[0] = QUEUE_CALL_LIST;
             q[1] = (unsigned int)cmdList;
             *(unsigned int **)g_RenderQueue += 2;
             **(unsigned int **)g_RenderQueue = 0;
@@ -733,7 +734,7 @@ void Model_QueueDraw(Model *model)
             sceGuCallList(cmdList);
         }
     }
-    **(unsigned int **)g_RenderQueue = 0x13;
+    **(unsigned int **)g_RenderQueue = QUEUE_POP_MATRIX;
     *(unsigned int **)g_RenderQueue += 1;
     **(unsigned int **)g_RenderQueue = 0;
 }

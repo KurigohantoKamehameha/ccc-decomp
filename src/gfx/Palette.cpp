@@ -4,6 +4,7 @@
 #include "game/color565_funcs.h"
 #include "game/libc_funcs.h"
 #include "game/palette_funcs.h"
+#include "game/gu.h"
 
 typedef unsigned short u16;
 
@@ -30,7 +31,7 @@ union Pixel {
 void Palette_ClearKeyColor(Palette *t, unsigned char r, unsigned char g, unsigned char b)
 {
     switch (t->format) {
-    case 3: {
+    case GU_FORMAT_8888: {
         Pixel *pixels = (Pixel *)((short *)t->colors);
         for (int i = 0; i < t->count; i++) {
             if (pixels[i].c.r == r && pixels[i].c.g == g && pixels[i].c.b == b)
@@ -38,13 +39,13 @@ void Palette_ClearKeyColor(Palette *t, unsigned char r, unsigned char g, unsigne
         }
         break;
     }
-    case 1:
+    case GU_FORMAT_5551:
         CLEAR_KEY(PACK5551)
         break;
-    case 0:
+    case GU_FORMAT_565:
         CLEAR_KEY(PACK565)
         break;
-    case 2:
+    case GU_FORMAT_4444:
         CLEAR_KEY(PACK4444)
         break;
     }
@@ -83,12 +84,12 @@ void Palette_Rotate(Palette *p, unsigned char row, unsigned char start, unsigned
         to = start + 1;
     }
     switch (p->format) {
-    case 3:
+    case GU_FORMAT_8888:
         ROTATE(u32)
         break;
-    case 0:
-    case 1:
-    case 2:
+    case GU_FORMAT_565:
+    case GU_FORMAT_5551:
+    case GU_FORMAT_4444:
         ROTATE(u16)
         break;
     }
@@ -100,24 +101,24 @@ int Palette_GetKind(Palette *palette)
     if (palette) {
         if (palette->count == 0x10) {
             switch (palette->format) {
-            case 0:
-            case 1:
-            case 2:
-                kind = 0;
+            case GU_FORMAT_565:
+            case GU_FORMAT_5551:
+            case GU_FORMAT_4444:
+                kind = PALETTE_16_COLORS_16BIT;
                 break;
-            case 3:
-                kind = 1;
+            case GU_FORMAT_8888:
+                kind = PALETTE_16_COLORS_32BIT;
                 break;
             }
         } else if (palette->count == 0x100) {
             switch (palette->format) {
-            case 0:
-            case 1:
-            case 2:
-                kind = 2;
+            case GU_FORMAT_565:
+            case GU_FORMAT_5551:
+            case GU_FORMAT_4444:
+                kind = PALETTE_256_COLORS_16BIT;
                 break;
-            case 3:
-                kind = 3;
+            case GU_FORMAT_8888:
+                kind = PALETTE_256_COLORS_32BIT;
                 break;
             }
         }
@@ -130,17 +131,17 @@ int Palette_GetFormat(Palette *palette)
     int format = -1;
     if (palette) {
         switch (palette->format) {
-        case 0:
-            format = 1;
+        case GU_FORMAT_565:
+            format = PALETTE_FORMAT_565;
             break;
-        case 1:
-            format = 0;
+        case GU_FORMAT_5551:
+            format = PALETTE_FORMAT_5551;
             break;
-        case 2:
-            format = 2;
+        case GU_FORMAT_4444:
+            format = PALETTE_FORMAT_4444;
             break;
-        case 3:
-            format = 3;
+        case GU_FORMAT_8888:
+            format = PALETTE_FORMAT_8888;
             break;
         }
     }
@@ -150,13 +151,13 @@ int Palette_GetFormat(Palette *palette)
 int Palette_GetColorCount(int kind)
 {
     switch (kind) {
-    case 0:
+    case PALETTE_16_COLORS_16BIT:
         return 0x10;
-    case 1:
+    case PALETTE_16_COLORS_32BIT:
         return 0x10;
-    case 2:
+    case PALETTE_256_COLORS_16BIT:
         return 0x100;
-    case 3:
+    case PALETTE_256_COLORS_32BIT:
         return 0x100;
     }
     return 0;
@@ -166,7 +167,7 @@ int Palette_Copy16x16(Palette *palette, void *dst)
 {
     if (!dst)
         return 0;
-    if (Palette_GetKind(palette) != 0)
+    if (Palette_GetKind(palette) != PALETTE_16_COLORS_16BIT)
         return 0;
     memcpy(dst, palette->colors, 0x20);
     return 1;
@@ -178,7 +179,7 @@ unsigned char Palette_Copy16x32(Palette *palette, int dst)
         return 0;
     }
     int kind = Palette_GetKind(palette);
-    if (kind != 0x1) {
+    if (kind != PALETTE_16_COLORS_32BIT) {
         return 0;
     }
     memcpy((void *)dst, palette->colors, 0x40);
@@ -189,7 +190,7 @@ int Palette_Copy256x16(Palette *palette, void *dst)
 {
     if (!dst)
         return 0;
-    if (Palette_GetKind(palette) != 2)
+    if (Palette_GetKind(palette) != PALETTE_256_COLORS_16BIT)
         return 0;
     memcpy(dst, palette->colors, 0x200);
     return 1;
@@ -199,7 +200,7 @@ int Palette_Copy256x32(Palette *palette, void *dst)
 {
     if (!dst)
         return 0;
-    if (Palette_GetKind(palette) != 3)
+    if (Palette_GetKind(palette) != PALETTE_256_COLORS_32BIT)
         return 0;
     memcpy(dst, palette->colors, 0x400);
     return 1;
@@ -209,7 +210,7 @@ int Palette_CopyIf16x32(void *dst, Palette *palette)
 {
     if (!palette)
         return 0;
-    if (Palette_GetKind(palette) != 1)
+    if (Palette_GetKind(palette) != PALETTE_16_COLORS_32BIT)
         return 0;
     return Palette_Copy16x32(palette, (int)dst);
 }
@@ -262,13 +263,13 @@ static __inline unsigned short X3(int r, int g, int b, int a)
 static __inline unsigned short Conv(unsigned short c, int fmt, int r, int g, int b, int a)
 {
     switch (fmt) {
-    case 0:
+    case PALETTE_FORMAT_5551:
         c = X1(r, g, b, a);
         break;
-    case 1:
+    case PALETTE_FORMAT_565:
         c = X2(r, g, b, a);
         break;
-    case 2:
+    case PALETTE_FORMAT_4444:
         c = X3(r, g, b, a);
         break;
     }
@@ -291,13 +292,13 @@ static __inline void Set(void *p, int n, int fmt, int i, int r, int g, int b, in
     if (i >= 0 && i < n) {
         unsigned short c = *(unsigned short *)p;
         switch (fmt) {
-        case 0:
+        case PALETTE_FORMAT_5551:
             c = X1(r, g, b, a);
             break;
-        case 1:
+        case PALETTE_FORMAT_565:
             c = X2(r, g, b, a);
             break;
-        case 2:
+        case PALETTE_FORMAT_4444:
             c = X3(r, g, b, a);
             break;
         }
@@ -309,45 +310,45 @@ void Palette_SetColor(int psm, int fmt, void *colors, int index, int r, int g, i
 {
     int count = Palette_GetColorCount(psm);
     switch (psm) {
-    case 0:
+    case PALETTE_16_COLORS_16BIT:
         if (index >= 0 && index < count) {
             unsigned short c = *(unsigned short *)colors;
             switch (fmt) {
-            case 0:
+            case PALETTE_FORMAT_5551:
                 c = X1(r, g, b, a);
                 break;
-            case 1:
+            case PALETTE_FORMAT_565:
                 c = X2(r, g, b, a);
                 break;
-            case 2:
+            case PALETTE_FORMAT_4444:
                 c = X3(r, g, b, a);
                 break;
             }
             W(colors, index, c);
         }
         break;
-    case 1:
+    case PALETTE_16_COLORS_32BIT:
         if (index >= 0 && index < count)
             ((unsigned *)colors)[index] = X4(r, g, b, a);
         break;
-    case 2:
+    case PALETTE_256_COLORS_16BIT:
         if (index >= 0 && index < count) {
             unsigned short c = *(unsigned short *)colors;
             switch (fmt) {
-            case 0:
+            case PALETTE_FORMAT_5551:
                 c = X1(r, g, b, a);
                 break;
-            case 1:
+            case PALETTE_FORMAT_565:
                 c = X2(r, g, b, a);
                 break;
-            case 2:
+            case PALETTE_FORMAT_4444:
                 c = X3(r, g, b, a);
                 break;
             }
             W(colors, index, c);
         }
         break;
-    case 3:
+    case PALETTE_256_COLORS_32BIT:
         if (index >= 0 && index < count)
             ((unsigned *)colors)[index] = X4(r, g, b, a);
         break;
@@ -366,25 +367,25 @@ void Palette_ColorToGray(int kind, int format, void *colors, int index)
 {
     int count = Palette_GetColorCount(kind);
     switch (kind) {
-    case 0:
+    case PALETTE_16_COLORS_16BIT:
         if (index >= 0 && index < count) {
             unsigned short *p = (unsigned short *)colors;
             unsigned short v = *p;
             switch (format) {
-            case 0:
+            case PALETTE_FORMAT_5551:
                 v = Color5551_ToGray(v);
                 break;
-            case 1:
+            case PALETTE_FORMAT_565:
                 v = Color565_ToGray(v);
                 break;
-            case 2:
+            case PALETTE_FORMAT_4444:
                 v = Color4444_ToGray(v);
                 break;
             }
             p[index] = v;
         }
         break;
-    case 1:
+    case PALETTE_16_COLORS_32BIT:
         if (index >= 0 && index < count) {
             struct Color *color = (struct Color *)colors;
             struct Color c = color[index];
@@ -392,25 +393,25 @@ void Palette_ColorToGray(int kind, int format, void *colors, int index)
             color[index] = c;
         }
         break;
-    case 2:
+    case PALETTE_256_COLORS_16BIT:
         if (index >= 0 && index < count) {
             unsigned short *p = (unsigned short *)colors;
             unsigned short v = *p;
             switch (format) {
-            case 0:
+            case PALETTE_FORMAT_5551:
                 v = Color5551_ToGray(v);
                 break;
-            case 1:
+            case PALETTE_FORMAT_565:
                 v = Color565_ToGray(v);
                 break;
-            case 2:
+            case PALETTE_FORMAT_4444:
                 v = Color4444_ToGray(v);
                 break;
             }
             p[index] = v;
         }
         break;
-    case 3:
+    case PALETTE_256_COLORS_32BIT:
         if (index >= 0 && index < count) {
             struct Color *color = (struct Color *)colors;
             struct Color c = color[index];
@@ -429,25 +430,25 @@ void Palette_ColorToSepia(int kind, int format, void *colors, int index)
 {
     int count = Palette_GetColorCount(kind);
     switch (kind) {
-    case 0:
+    case PALETTE_16_COLORS_16BIT:
         if (index >= 0 && index < count) {
             unsigned short *p = (unsigned short *)colors;
             unsigned short v = *p;
             switch (format) {
-            case 0:
+            case PALETTE_FORMAT_5551:
                 v = Color5551_ToSepia(v);
                 break;
-            case 1:
+            case PALETTE_FORMAT_565:
                 v = Color565_ToSepia(v);
                 break;
-            case 2:
+            case PALETTE_FORMAT_4444:
                 v = Color4444_ToSepia(v);
                 break;
             }
             p[index] = v;
         }
         break;
-    case 1:
+    case PALETTE_16_COLORS_32BIT:
         if (index >= 0 && index < count) {
             struct Color *color = (struct Color *)colors;
             struct Color c = color[index];
@@ -455,25 +456,25 @@ void Palette_ColorToSepia(int kind, int format, void *colors, int index)
             color[index] = c;
         }
         break;
-    case 2:
+    case PALETTE_256_COLORS_16BIT:
         if (index >= 0 && index < count) {
             unsigned short *p = (unsigned short *)colors;
             unsigned short v = *p;
             switch (format) {
-            case 0:
+            case PALETTE_FORMAT_5551:
                 v = Color5551_ToSepia(v);
                 break;
-            case 1:
+            case PALETTE_FORMAT_565:
                 v = Color565_ToSepia(v);
                 break;
-            case 2:
+            case PALETTE_FORMAT_4444:
                 v = Color4444_ToSepia(v);
                 break;
             }
             p[index] = v;
         }
         break;
-    case 3:
+    case PALETTE_256_COLORS_32BIT:
         if (index >= 0 && index < count) {
             struct Color *color = (struct Color *)colors;
             struct Color c = color[index];

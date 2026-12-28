@@ -2,6 +2,7 @@
 #include "game/psp_funcs.h"
 #include "game/render_queue_funcs.h"
 #include "game/vfpu_funcs.h"
+#include "game/render_queue.h"
 
 struct MaterialUpdate {
     int id;
@@ -98,7 +99,7 @@ static inline void PushTransform(int list, const Mat4 *matrix)
 {
     RenderQueue_Select(list);
     int *cmd = *g_RenderQueue;
-    cmd[0] = 0x12;
+    cmd[0] = QUEUE_PUSH_MATRIX;
     sceVfpuMemcpy((unsigned int *)(cmd + 4), (const unsigned int *)matrix, sizeof(Mat4));
     AdvanceCommand(20);
 }
@@ -106,7 +107,7 @@ static inline void PushTransform(int list, const Mat4 *matrix)
 static inline void PopTransform(int list)
 {
     RenderQueue_Select(list);
-    **g_RenderQueue = 0x13;
+    **g_RenderQueue = QUEUE_POP_MATRIX;
     AdvanceCommand(1);
 }
 
@@ -116,7 +117,7 @@ static inline void Draw(int queued, int primitive, int format, const DrawRange *
         int count = range->count;
         void *vertices = range->vertices;
         int *cmd = *g_RenderQueue;
-        cmd[0] = 0x1D;
+        cmd[0] = QUEUE_DRAW_ARRAY;
         cmd[1] = primitive;
         cmd[2] = format;
         cmd[3] = count;
@@ -135,9 +136,9 @@ extern "C" void Model_DrawMesh(ModelTransform *model, Mesh *mesh)
         return;
     if (model->alpha != 255) {
         queued = 1;
-        RenderQueue_Select(1);
+        RenderQueue_Select(RENDER_QUEUE_OVERLAY);
     } else {
-        RenderQueue_Select(0);
+        RenderQueue_Select(RENDER_QUEUE_MAIN);
     }
 
     Mat4 transform;

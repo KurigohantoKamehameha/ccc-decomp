@@ -11,6 +11,7 @@
 #include "game/palette_slot_funcs.h"
 #include "game/tex_ref.h"
 #include "game/texture.h"
+#include "game/palette.h"
 
 extern "C" {
 void __vec_delete(void *, int, int, void (*)(void *), int, int);
@@ -26,16 +27,16 @@ void PaletteList_Clear(PaletteList *paletteList)
         void *palette = ((PaletteListEntry *)paletteList->entries)[i].palette;
         if (palette) {
             switch (kind) {
-            case 0:
+            case PALETTE_16_COLORS_16BIT:
                 Palette16x16_Dtor((void *)palette, 3);
                 break;
-            case 1:
+            case PALETTE_16_COLORS_32BIT:
                 Palette16x32_Dtor((void *)palette, 3);
                 break;
-            case 2:
+            case PALETTE_256_COLORS_16BIT:
                 Palette256x16_Dtor((void *)palette, 3);
                 break;
-            case 3:
+            case PALETTE_256_COLORS_32BIT:
                 Palette256x32_Dtor((void *)palette, 3);
                 break;
             }
@@ -122,7 +123,7 @@ int PaletteList_CopyFromTextures(PaletteList *paletteList, void *entries, int co
         Palette *header = ((TexRef *)entries)[i].texture->palette;
         int kind = Palette_GetKind(header);
         switch (kind) {
-        case 0: {
+        case PALETTE_16_COLORS_16BIT: {
             P0 *palette;
             if (pooled)
                 palette = new (1) P0;
@@ -133,7 +134,7 @@ int PaletteList_CopyFromTextures(PaletteList *paletteList, void *entries, int co
             ((PaletteListEntry *)paletteList->entries)[i].kind = kind;
             break;
         }
-        case 1: {
+        case PALETTE_16_COLORS_32BIT: {
             P1 *palette;
             if (pooled)
                 palette = new (1) P1;
@@ -144,7 +145,7 @@ int PaletteList_CopyFromTextures(PaletteList *paletteList, void *entries, int co
             ((PaletteListEntry *)paletteList->entries)[i].kind = kind;
             break;
         }
-        case 2: {
+        case PALETTE_256_COLORS_16BIT: {
             P2 *palette;
             if (pooled)
                 palette = new (1) P2;
@@ -155,7 +156,7 @@ int PaletteList_CopyFromTextures(PaletteList *paletteList, void *entries, int co
             ((PaletteListEntry *)paletteList->entries)[i].kind = kind;
             break;
         }
-        case 3: {
+        case PALETTE_256_COLORS_32BIT: {
             P3 *palette;
             if (pooled)
                 palette = new (1) P3;

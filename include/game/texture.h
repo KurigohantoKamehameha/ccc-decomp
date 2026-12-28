@@ -5,6 +5,11 @@
 
 #include "game/palette.h"
 
+// The image is a set of tiles and a map of them.
+enum TexImageFlag {
+    TEX_IMAGE_TILED = 1
+};
+
 typedef struct Texture {
     int imageCount;
     int paletteCount;
