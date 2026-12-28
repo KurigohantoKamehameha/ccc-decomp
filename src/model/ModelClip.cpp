@@ -8,6 +8,7 @@
 #include "game/model_funcs.h"
 #include "game/psp_funcs.h"
 #include "game/vec.h"
+#include "game/gu.h"
 
 extern "C" {
 extern float sqrtf(float);
@@ -54,7 +55,7 @@ int ModelClip_DrawStrip(void *ctx, void *a, int b, int c, TexColorVertex *texCol
     unsigned int i;
     for (i = 0; i + 2 < n; i++, texColorVertex++) {
         if (ModelClip_ClipTriangle((int)ctx, (Plane *)a, b, texColorVertex) != 0)
-            sceGuDrawArray(4, vt, 3, 0, texColorVertex);
+            sceGuDrawArray(GU_TRIANGLE_STRIP, vt, 3, 0, texColorVertex);
     }
     return 0;
 }
@@ -70,7 +71,7 @@ int ModelClip_DrawTriangles(void *ctx, void *a, int b, int c, Tri *triangle, uns
     unsigned int i;
     for (i = 0; i < n; i += 3, triangle++) {
         if (ModelClip_ClipTriangle((int)ctx, (Plane *)a, b, (TexColorVertex *)triangle) != 0)
-            sceGuDrawArray(4, vt, 3, 0, triangle);
+            sceGuDrawArray(GU_TRIANGLE_STRIP, vt, 3, 0, triangle);
     }
     return 0;
 }
@@ -159,7 +160,7 @@ int ModelClip_ClipTriangle(int fmt, Plane *plane, int n, TexColorVertex *src)
                 unsigned int size = num * sizeof(TexColorVertex);
                 TexColorVertex *mem = (TexColorVertex *)sceGuGetMemory(size);
                 memcpy(mem, g_ClipVertices, size);
-                sceGuDrawArray(5, (void *)vtype, num, 0, mem);
+                sceGuDrawArray(GU_TRIANGLE_FAN, (void *)vtype, num, 0, mem);
                 return 0;
             }
             plane++;
@@ -210,7 +211,7 @@ int ModelClip_ClipTriangle(int fmt, Plane *plane, int n, TexColorVertex *src)
         unsigned int size = num * sizeof(TexColorVertex);
         TexColorVertex *mem = (TexColorVertex *)sceGuGetMemory(size);
         memcpy(mem, g_ClipVertices, size);
-        sceGuDrawArray(5, (void *)vtype, num, 0, mem);
+        sceGuDrawArray(GU_TRIANGLE_FAN, (void *)vtype, num, 0, mem);
         return 0;
     }
     return 1;

@@ -20,6 +20,8 @@
 #include "game/texture.h"
 #include "game/vec.h"
 #include "game/vfpu_funcs.h"
+#include "game/gu.h"
+#include "game/vram.h"
 
 extern "C" {
 extern int g_VblankCount;
@@ -101,16 +103,16 @@ void Gfx_Init(void)
     Gfx_InitMatrixStack();
     sceGuInit();
     sceGuStart(0, g_GuDisplayList, 0x80000);
-    sceGuDrawBuffer(1, 0, 0x200);
-    sceGuDispBuffer(0x1E0, 0x110, (void *)0x44000, 0x200);
-    sceGuDepthBuffer((void *)0x88000, 0x200);
+    sceGuDrawBuffer(GU_FORMAT_5551, 0, 0x200);
+    sceGuDispBuffer(0x1E0, 0x110, (void *)VRAM_FRAME1, 0x200);
+    sceGuDepthBuffer((void *)VRAM_DEPTH, 0x200);
     sceGuOffset(0x710, 0x778);
     sceGuViewport(0x800, 0x800, 0x1E0, 0x110);
     sceGuDepthRange(0xC350, 0x2710);
     sceGuScissor(0, 0, 0x1E0, 0x110);
-    sceGuEnable(2);
-    sceGuDepthFunc(7);
-    sceGuEnable(1);
+    sceGuEnable(GU_SCISSOR_TEST);
+    sceGuDepthFunc(GU_GREATER_EQUAL);
+    sceGuEnable(GU_DEPTH_TEST);
     Gfx_ResetState();
     light.index = 0;
     light.components = 2;
@@ -130,7 +132,7 @@ void Gfx_Init(void)
     Gfx_EnableLight(0xC, 0);
     Gfx_EnableLight(0xD, 0);
     Gfx_EnableLight(0xE, 0);
-    sceGuEnable(0xA);
+    sceGuEnable(GU_LIGHTING);
     sceGuFog(14.5f, 25.0f, 0xFFFFFF);
     sceGuAmbient((int *)0xFF9B9B9B);
     sceGuAmbientColor(0x808080);
@@ -195,19 +197,19 @@ void Gfx_SetClearValues(int color, int depth, int stencil)
 
 void Gfx_SetWorldMatrix(const void *matrix)
 {
-    sceGuSetMatrix(2, (const float *)matrix);
+    sceGuSetMatrix(GU_MATRIX_WORLD, (const float *)matrix);
 }
 
 void Gfx_SetProjectionMatrix(const float *matrix)
 {
     sceVfpuMemcpy((unsigned int *)g_ProjectionMatrix, (const unsigned int *)matrix, 0x40);
-    sceGuSetMatrix(0, matrix);
+    sceGuSetMatrix(GU_MATRIX_PROJECTION, matrix);
 }
 
 void Gfx_SetViewMatrix(const float *matrix)
 {
     sceVfpuMemcpy((unsigned int *)g_ViewMatrix, (const unsigned int *)matrix, 0x40);
-    sceGuSetMatrix(1, matrix);
+    sceGuSetMatrix(GU_MATRIX_VIEW, matrix);
 }
 
 void Gfx_InitMatrixStack(void)
@@ -752,12 +754,12 @@ void Gfx_RecolorClut(void *tex, int mode, void *dst, void *src)
 
 void Gfx_SetLinearFilter(void)
 {
-    sceGuTexFilter(1, 1);
+    sceGuTexFilter(GU_LINEAR, GU_LINEAR);
 }
 
 void Gfx_SetNearestFilter(void)
 {
-    sceGuTexFilter(0, 0);
+    sceGuTexFilter(GU_NEAREST, GU_NEAREST);
 }
 
 void Gfx_SetRecolorMode1(void)
@@ -790,7 +792,7 @@ void Gfx_BindTexture(TexRef *texRef, int mode, int arg2)
             }
         } else if (!(texRef->flags & 2)) {
             if (texRef->flags & 1) {
-                sceGuClutMode(2, 0, 0xFF, 0);
+                sceGuClutMode(GU_FORMAT_4444, 0, 0xFF, 0);
                 sceGuClutLoad(1, D_08A29810);
             }
         }
@@ -799,16 +801,16 @@ void Gfx_BindTexture(TexRef *texRef, int mode, int arg2)
         g_CurrentBlend = newBlend;
         switch (newBlend) {
         case 0x100:
-            sceGuBlendFunc(0, 2, 10, 0, -1);
+            sceGuBlendFunc(GU_ADD, GU_SRC_ALPHA, GU_FIXED, 0, -1);
             break;
         case 0x200:
-            sceGuBlendFunc(2, 2, 10, 0, -1);
+            sceGuBlendFunc(GU_REVERSE_SUBTRACT, GU_SRC_ALPHA, GU_FIXED, 0, -1);
             break;
         case 0x300:
-            sceGuBlendFunc(1, 2, 0, 0, 0);
+            sceGuBlendFunc(GU_SUBTRACT, GU_SRC_ALPHA, GU_OTHER_COLOR, 0, 0);
             break;
         default:
-            sceGuBlendFunc(0, 2, 3, 0, 0);
+            sceGuBlendFunc(GU_ADD, GU_SRC_ALPHA, GU_ONE_MINUS_SRC_ALPHA, 0, 0);
             break;
         }
     }
@@ -848,29 +850,29 @@ void Gfx_DrawDisc(
         vertex[i].v = 0.0f;
         theta = stepDeg + theta;
     }
-    sceGuDrawArray(5, (void *)0x19F, segments + 2, 0, vertex);
+    sceGuDrawArray(GU_TRIANGLE_FAN, (void *)GU_VERTEX_TEXTURED, segments + 2, 0, vertex);
 }
 
 void Gfx_ResetState(void)
 {
-    sceGuEnable(4);
+    sceGuEnable(GU_BLEND);
     sceGuScissor(0, 0, 480, 272);
-    sceGuSetStatus(2, 1);
-    sceGuEnable(9);
+    sceGuSetStatus(GU_SCISSOR_TEST, 1);
+    sceGuEnable(GU_TEXTURE);
     sceGuShadeModel(1);
     sceGuSetDither(D_089BE070);
-    sceGuEnable(6);
+    sceGuEnable(GU_DITHER);
     sceGuColorMaterial(0xB);
     sceGuFrontFace(1);
-    sceGuEnable(5);
-    sceGuTexMode(1, 1, 0, 0);
-    sceGuTexFilter(5, 1);
-    sceGuTexFunc(0, 1);
-    sceGuTexWrap(0, 0);
+    sceGuEnable(GU_CULL_FACE);
+    sceGuTexMode(GU_FORMAT_5551, 1, 0, 0);
+    sceGuTexFilter(GU_LINEAR_MIPMAP_NEAREST, GU_LINEAR);
+    sceGuTexFunc(GU_MODULATE, GU_RGBA);
+    sceGuTexWrap(GU_REPEAT, GU_REPEAT);
     sceGuTexMapMode(0, 0, 0);
-    sceGuBlendFunc(0, 2, 3, 0, 0);
-    sceGuSetStatus(0x15, 1);
-    sceGuAlphaFunc(6, 0, 0xFF);
-    sceGuEnable(0);
+    sceGuBlendFunc(GU_ADD, GU_SRC_ALPHA, GU_ONE_MINUS_SRC_ALPHA, 0, 0);
+    sceGuSetStatus(GU_FRAGMENT_2X, 1);
+    sceGuAlphaFunc(GU_GREATER, 0, 0xFF);
+    sceGuEnable(GU_ALPHA_TEST);
     sceGuTexOffset(0, 0);
 }

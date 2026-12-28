@@ -12,6 +12,8 @@
 #include "game/screen_fx_funcs.h"
 #include "game/vec.h"
 #include "game/vfpu_funcs.h"
+#include "game/gu.h"
+#include "game/vram.h"
 
 void ScreenBreak_FadeOut(void)
 {
@@ -178,17 +180,17 @@ void ScreenBreak_Start(int kind)
         char *vram = (char *)sceGeEdramGetAddr();
         int savedStatus = (int)sceGuGetAllStatus();
         Vtx *vertex;
-        sceGuDrawBufferList((void *)1, (int *)0xCC000, 0x100);
-        sceGuDisable(5);
-        sceGuTexFilter(1, 1);
-        sceGuTexFunc(0, 0);
+        sceGuDrawBufferList((void *)GU_FORMAT_5551, (int *)VRAM_WORK, 0x100);
+        sceGuDisable(GU_CULL_FACE);
+        sceGuTexFilter(GU_LINEAR, GU_LINEAR);
+        sceGuTexFunc(GU_MODULATE, GU_RGB);
         sceGuScissor(0, 0, 0x100, 0x80);
-        sceGuDisable(6);
-        sceGuTexMode(1, 0, 0, 0);
-        sceGuDisable(4);
-        sceGuDisable(1);
-        sceGuClear(1);
-        sceGuSetStatus(0x15, 0);
+        sceGuDisable(GU_DITHER);
+        sceGuTexMode(GU_FORMAT_5551, 0, 0, 0);
+        sceGuDisable(GU_BLEND);
+        sceGuDisable(GU_DEPTH_TEST);
+        sceGuClear(GU_CLEAR_COLOR);
+        sceGuSetStatus(GU_FRAGMENT_2X, 0);
         sceGuTexImage(0, 0x200, 0x200, 0x200, tex);
         vertex = (Vtx *)sceGuGetMemory(0xA0);
         Put(&vertex[0], 0, 0, 0, 0, 0);
@@ -207,13 +209,14 @@ void ScreenBreak_Start(int kind)
         Put(&vertex[13], 420, 272, 224, 128, 0);
         Put(&vertex[14], 420, 0, 224, 0, 0);
         Put(&vertex[15], 480, 272, 256, 128, 0);
-        sceGuEnable(9);
+        sceGuEnable(GU_TEXTURE);
         sceGuColor(-1);
-        sceGuDrawArrayN(6, (void *)0x800102, 2, 8, 0, vertex);
-        sceGuDrawBufferList((void *)1, (int *)(g_FrameIndex & 1 ? 0x44000 : 0), 0x200);
+        sceGuDrawArrayN(GU_SPRITES, (void *)(GU_VERTEX_SCREEN | GU_VERTEX_UV16 | GU_VERTEX_POS16), 2, 8, 0, vertex);
+        sceGuDrawBufferList((void *)GU_FORMAT_5551, (int *)(g_FrameIndex & 1 ? VRAM_FRAME1 : 0), 0x200);
         sceGuScissor(0, 0, 480, 272);
         snap->data = g_EffectWorkBuffer.buffer;
-        sceGuCopyImage(1, 0, 0, 0x100, 0x80, 0x100, (void *)((unsigned int)vram + 0xCC000u), 0, 0, 0x100, snap->data);
+        sceGuCopyImage(GU_FORMAT_5551, 0, 0, 0x100, 0x80, 0x100, (void *)((unsigned int)vram + VRAM_WORK), 0, 0, 0x100,
+            snap->data);
         sceGuTexSync();
         sceGuTexFlush();
         sceGuSetAllStatus((void *)savedStatus);
@@ -344,30 +347,30 @@ void ScreenBreak_DrawQuads(int arg0)
     up.z = 0.0f;
     up.w = 0;
     Vfpu_Mat4Identity(&m0);
-    sceGuSetMatrix(3, &m0);
+    sceGuSetMatrix(GU_MATRIX_TEXTURE, &m0);
     Vfpu_Mat4Identity(&m0);
     sceVfpuOrthoMatrix(&m0, 0.0f, 480.0f, 272.0f, 0.0f, 0.01f, 3000.0f);
-    sceGuSetMatrix(0, &m0);
+    sceGuSetMatrix(GU_MATRIX_PROJECTION, &m0);
     Vfpu_Mat4Identity(&m1);
     Vfpu_Mat4LookAt(&m1, &eye, &at, &up);
-    sceGuSetMatrix(1, &m1);
+    sceGuSetMatrix(GU_MATRIX_VIEW, &m1);
     Vfpu_Mat4Identity(&m2);
-    sceGuSetMatrix(2, &m2);
-    sceGuEnable(4);
-    sceGuBlendFunc(0, 2, 3, 0, 0);
+    sceGuSetMatrix(GU_MATRIX_WORLD, &m2);
+    sceGuEnable(GU_BLEND);
+    sceGuBlendFunc(GU_ADD, GU_SRC_ALPHA, GU_ONE_MINUS_SRC_ALPHA, 0, 0);
     sceGuTexOffset(0.0f, 0.0f);
-    sceGuTexWrap(0, 0);
-    sceGuTexFunc(0, 0);
-    sceGuTexFilter(1, 1);
-    sceGuTexMode(1, 0, 0, 0);
+    sceGuTexWrap(GU_REPEAT, GU_REPEAT);
+    sceGuTexFunc(GU_MODULATE, GU_RGB);
+    sceGuTexFilter(GU_LINEAR, GU_LINEAR);
+    sceGuTexMode(GU_FORMAT_5551, 0, 0, 0);
     sceGuTexImage(0, 0x100, 0x80, 0x100, g_ScreenBreak.texture);
     sceGuScissor(0, 0, 0x1E0, 0x110);
-    sceGuEnable(9);
+    sceGuEnable(GU_TEXTURE);
     sceKernelDcacheWritebackRange(g_ScreenBreak.work->quads, 0x2F40);
-    sceGuDrawArrayN(4, (void *)0x19F, 4, 0x7E, 0, g_ScreenBreak.work->quads);
-    sceGuDisable(9);
-    sceGuSetStatus(0x15, 1);
-    sceGuBlendFunc(0, 6, 0xA, 0, -1);
+    sceGuDrawArrayN(GU_TRIANGLE_STRIP, (void *)GU_VERTEX_TEXTURED, 4, 0x7E, 0, g_ScreenBreak.work->quads);
+    sceGuDisable(GU_TEXTURE);
+    sceGuSetStatus(GU_FRAGMENT_2X, 1);
+    sceGuBlendFunc(GU_ADD, GU_DOUBLE_SRC_ALPHA, GU_FIXED, 0, -1);
     if (!(g_ScreenBreak.flags & 8)) {
         struct ColorVertex *vertex = (struct ColorVertex *)sceGuGetMemory(0x2760);
         int count = 0;
@@ -402,11 +405,11 @@ void ScreenBreak_DrawQuads(int arg0)
             vertIndex++;
             count++;
         }
-        sceGuDrawArrayN(2, (void *)0x19C, 5, count, 0, vertex);
+        sceGuDrawArrayN(GU_LINE_STRIP, (void *)(GU_VERTEX_COLOR | GU_VERTEX_POS), 5, count, 0, vertex);
     }
     EffectCamera_GetProjection((Mat4 *)&m3);
-    sceGuSetMatrix(0, &m3);
-    sceGuSetMatrix(1, EffectCamera_GetView(&m4));
+    sceGuSetMatrix(GU_MATRIX_PROJECTION, &m3);
+    sceGuSetMatrix(GU_MATRIX_VIEW, EffectCamera_GetView(&m4));
     sceGuSetAllStatus((void *)savedStatus);
 }
 
@@ -594,30 +597,30 @@ void ScreenBreak_DrawShards(int arg0)
     up.z = 0.0f;
     up.w = 0;
     Vfpu_Mat4Identity(&m0);
-    sceGuSetMatrix(3, &m0);
+    sceGuSetMatrix(GU_MATRIX_TEXTURE, &m0);
     Vfpu_Mat4Identity(&m0);
     sceVfpuOrthoMatrix(&m0, 0.0f, 480.0f, 272.0f, 0.0f, 0.01f, 3000.0f);
-    sceGuSetMatrix(0, &m0);
+    sceGuSetMatrix(GU_MATRIX_PROJECTION, &m0);
     Vfpu_Mat4Identity(&m1);
     Vfpu_Mat4LookAt(&m1, &eye, &at, &up);
-    sceGuSetMatrix(1, &m1);
+    sceGuSetMatrix(GU_MATRIX_VIEW, &m1);
     Vfpu_Mat4Identity(&m2);
-    sceGuSetMatrix(2, &m2);
-    sceGuEnable(4);
-    sceGuBlendFunc(0, 2, 3, 0, 0);
+    sceGuSetMatrix(GU_MATRIX_WORLD, &m2);
+    sceGuEnable(GU_BLEND);
+    sceGuBlendFunc(GU_ADD, GU_SRC_ALPHA, GU_ONE_MINUS_SRC_ALPHA, 0, 0);
     sceGuTexOffset(0.0f, 0.0f);
-    sceGuTexWrap(0, 0);
-    sceGuTexFunc(0, 0);
-    sceGuTexFilter(1, 1);
-    sceGuTexMode(1, 0, 0, 0);
+    sceGuTexWrap(GU_REPEAT, GU_REPEAT);
+    sceGuTexFunc(GU_MODULATE, GU_RGB);
+    sceGuTexFilter(GU_LINEAR, GU_LINEAR);
+    sceGuTexMode(GU_FORMAT_5551, 0, 0, 0);
     sceGuTexImage(0, 0x100, 0x80, 0x100, g_ScreenBreak.texture);
     sceGuScissor(0, 0, 0x1E0, 0x110);
-    sceGuEnable(9);
+    sceGuEnable(GU_TEXTURE);
     sceKernelDcacheWritebackRange(g_ScreenBreak.work->shards, 0x4EC0);
-    sceGuDrawArrayN(5, (void *)0x19F, 8, 0x69, 0, g_ScreenBreak.work->shards);
-    sceGuDisable(9);
-    sceGuSetStatus(0x15, 1);
-    sceGuBlendFunc(0, 6, 0xA, 0, -1);
+    sceGuDrawArrayN(GU_TRIANGLE_FAN, (void *)GU_VERTEX_TEXTURED, 8, 0x69, 0, g_ScreenBreak.work->shards);
+    sceGuDisable(GU_TEXTURE);
+    sceGuSetStatus(GU_FRAGMENT_2X, 1);
+    sceGuBlendFunc(GU_ADD, GU_DOUBLE_SRC_ALPHA, GU_FIXED, 0, -1);
     if (!(g_ScreenBreak.flags & 8)) {
         struct ColorVertex *vertex = (struct ColorVertex *)sceGuGetMemory(0x2DF0);
         int count = 0;
@@ -661,11 +664,11 @@ void ScreenBreak_DrawShards(int arg0)
             vertIndex++;
             count++;
         }
-        sceGuDrawArrayN(2, (void *)0x19C, 7, count, 0, vertex);
+        sceGuDrawArrayN(GU_LINE_STRIP, (void *)(GU_VERTEX_COLOR | GU_VERTEX_POS), 7, count, 0, vertex);
     }
     EffectCamera_GetProjection((Mat4 *)&m3);
-    sceGuSetMatrix(0, &m3);
-    sceGuSetMatrix(1, EffectCamera_GetView(&m4));
+    sceGuSetMatrix(GU_MATRIX_PROJECTION, &m3);
+    sceGuSetMatrix(GU_MATRIX_VIEW, EffectCamera_GetView(&m4));
     EffectScreen_DrawNoise(g_ScreenBreak.noiseAlpha);
     sceGuSetAllStatus((void *)savedStatus);
 }

@@ -8,6 +8,7 @@
 #include "game/vec.h"
 #include "game/vec3_funcs.h"
 #include "game/vfpu_funcs.h"
+#include "game/gu.h"
 
 int Trail_CountActive(Trail *trail)
 {
@@ -195,9 +196,9 @@ void Trail_DrawStrip(Trail *trail, unsigned char type, unsigned char count, unsi
         return;
     TrailVertex *vertex = (TrailVertex *)EffectHeap_New(trail->count * 48);
     if (vertex) {
-        sceGuDisable(5);
+        sceGuDisable(GU_CULL_FACE);
         Vfpu_Mat4Identity(&identity);
-        sceGuSetMatrix(2, &identity);
+        sceGuSetMatrix(GU_MATRIX_WORLD, &identity);
         switch (type) {
         case 0: {
             int vertexCount = Trail_BuildVertices(trail, (TrailView *)vertex, (Rgba *)color, count);
@@ -207,7 +208,7 @@ void Trail_DrawStrip(Trail *trail, unsigned char type, unsigned char count, unsi
                 verts[i].color = Col(color);
                 *(Vec3 *)&verts[i].x = vertex[i].pos;
             }
-            sceGuDrawArray(4, (void *)0x19C, last, 0, verts);
+            sceGuDrawArray(GU_TRIANGLE_STRIP, (void *)(GU_VERTEX_COLOR | GU_VERTEX_POS), last, 0, verts);
             break;
         }
         case 1: {
@@ -220,7 +221,7 @@ void Trail_DrawStrip(Trail *trail, unsigned char type, unsigned char count, unsi
                 verts[i].color = Col2(color);
                 *(Vec3 *)&verts[i].x = vertex[i].pos;
             }
-            sceGuDrawArray(4, (void *)0x19F, last, 0, verts);
+            sceGuDrawArray(GU_TRIANGLE_STRIP, (void *)GU_VERTEX_TEXTURED, last, 0, verts);
             break;
         }
         case 2: {
@@ -232,7 +233,7 @@ void Trail_DrawStrip(Trail *trail, unsigned char type, unsigned char count, unsi
                 verts->color = Col(color);
                 *(Vec3 *)&verts->x = vertex->pos;
             }
-            sceGuDrawArray(4, (void *)0x19F, vertexCount, 0, verts);
+            sceGuDrawArray(GU_TRIANGLE_STRIP, (void *)GU_VERTEX_TEXTURED, vertexCount, 0, verts);
             break;
         }
         }

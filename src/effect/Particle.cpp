@@ -52,6 +52,7 @@
 #include "game/vfpu_funcs.h"
 #include "game/zoom_blur.h"
 #include "game/force_inline.h"
+#include "game/gu.h"
 
 extern "C" {
 extern Vec4 g_ParticleQuadCorners[4];
@@ -272,16 +273,16 @@ void Particle_DrawShape(Particle *particle, int mode, int node, void *matrix)
                     (((ParticleNode *)matrix)->color[3] << 24 | ((ParticleNode *)matrix)->color[2] << 16);
     sceGuColor(g_EffectColor);
     Vfpu_Mat4Identity(&identity);
-    sceGuSetMatrix(3, &identity);
+    sceGuSetMatrix(GU_MATRIX_TEXTURE, &identity);
     sceGuTexOffset(0.0f, 0.0f);
-    sceGuSetMatrix(2, &((ParticleNode *)matrix)->matrix);
+    sceGuSetMatrix(GU_MATRIX_WORLD, &((ParticleNode *)matrix)->matrix);
     switch (mode) {
     case 0: {
         Quad0 quad;
         memcpy(&quad, &D_08A1F7C8, sizeof(quad));
         verts = sceGuGetMemory(sizeof(quad));
         sceVfpuMemcpy((unsigned int *)verts, (const unsigned int *)&quad, sizeof(quad));
-        sceGuDrawArray(4, (void *)0x180, 4, 0, verts);
+        sceGuDrawArray(GU_TRIANGLE_STRIP, (void *)GU_VERTEX_POS, 4, 0, verts);
         break;
     }
     case 1: {
@@ -289,9 +290,9 @@ void Particle_DrawShape(Particle *particle, int mode, int node, void *matrix)
         memcpy(&quad, &D_08A1F7F8, sizeof(quad));
         verts = sceGuGetMemory(sizeof(quad));
         sceVfpuMemcpy((unsigned int *)verts, (const unsigned int *)&quad, sizeof(quad));
-        sceGuEnable(9);
-        sceGuDrawArray(4, (void *)0x183, 4, 0, verts);
-        sceGuDisable(9);
+        sceGuEnable(GU_TEXTURE);
+        sceGuDrawArray(GU_TRIANGLE_STRIP, (void *)(GU_VERTEX_UV | GU_VERTEX_POS), 4, 0, verts);
+        sceGuDisable(GU_TEXTURE);
         break;
     }
     }
@@ -304,12 +305,12 @@ void Particle_DrawPointShape(int particle, int mode, unsigned short node)
     case 0: {
         void *vertex = sceGuGetMemory(0xC);
         Vfpu_Vec3Set(vertex, matrix->matrix.m[12], matrix->matrix.m[13], matrix->matrix.m[14]);
-        sceGuDrawArray(0, (void *)0x180, 1, 0, vertex);
+        sceGuDrawArray(GU_POINTS, (void *)GU_VERTEX_POS, 1, 0, vertex);
     } break;
     case 1: {
         void *vertex = sceGuGetMemory(0xC);
         Vfpu_Vec3Set(vertex, matrix->matrix.m[12], matrix->matrix.m[13], matrix->matrix.m[14]);
-        sceGuDrawArray(0, (void *)0x180, 1, 0, vertex);
+        sceGuDrawArray(GU_POINTS, (void *)GU_VERTEX_POS, 1, 0, vertex);
     } break;
     }
 }
@@ -456,13 +457,13 @@ void Particle_DrawBlur(Particle *particle, Emitter *emitter, int arg2)
     }
     int mode = ColorKeys_GetBlend((void *)(*(int *)&emitter->colorKeys));
     if (mode == 0) {
-        sceGuBlendFunc(0, 2, 3, 0, 0);
+        sceGuBlendFunc(GU_ADD, GU_SRC_ALPHA, GU_ONE_MINUS_SRC_ALPHA, 0, 0);
     } else if (mode == 1) {
-        sceGuBlendFunc(0, 2, 10, 0, 0xFFFFFFFF);
+        sceGuBlendFunc(GU_ADD, GU_SRC_ALPHA, GU_FIXED, 0, 0xFFFFFFFF);
     } else if (mode == 2) {
-        sceGuBlendFunc(2, 2, 10, 0, 0xFFFFFFFF);
+        sceGuBlendFunc(GU_REVERSE_SUBTRACT, GU_SRC_ALPHA, GU_FIXED, 0, 0xFFFFFFFF);
     } else if (mode == 3) {
-        sceGuBlendFunc(0, 2, 1, 0, 0);
+        sceGuBlendFunc(GU_ADD, GU_SRC_ALPHA, GU_ONE_MINUS_OTHER_COLOR, 0, 0);
     }
     Vec2 v2 = (*(Vec2 *)&emitter->direction.spreadAngle);
     Vec2 *pv2 = &v2;
@@ -1441,24 +1442,24 @@ FORCE_INLINE void SetScreenMatrices(Mat44A &m1, Mat44A &m2, Mat44A &world, Vec3W
     Set(&up, 0.0f, 1.0f, 0.0f);
     Vfpu_Mat4Identity(&m2);
     sceVfpuOrthoMatrix(&m2, 0.0f, 480.0f, 272.0f, 0.0f, 0.01f, 3000.0f);
-    sceGuSetMatrix(0, &m2);
+    sceGuSetMatrix(GU_MATRIX_PROJECTION, &m2);
     Vfpu_Mat4Identity(&m1);
     Vfpu_Mat4LookAt(&m1, &eye, &at, &up);
-    sceGuSetMatrix(1, &m1);
+    sceGuSetMatrix(GU_MATRIX_VIEW, &m1);
     Vfpu_Mat4Identity(&world);
-    sceGuSetMatrix(2, &world);
+    sceGuSetMatrix(GU_MATRIX_WORLD, &world);
 }
 
 FORCE_INLINE void SetBurstBlend(int blend, int one, int two)
 {
     if (blend == 0)
-        sceGuBlendFunc(0, 2, 3, 0, 0);
+        sceGuBlendFunc(GU_ADD, GU_SRC_ALPHA, GU_ONE_MINUS_SRC_ALPHA, 0, 0);
     else if (blend == one)
-        sceGuBlendFunc(0, 2, 10, 0, -1);
+        sceGuBlendFunc(GU_ADD, GU_SRC_ALPHA, GU_FIXED, 0, -1);
     else if (blend == two)
-        sceGuBlendFunc(2, 2, 10, 0, -1);
+        sceGuBlendFunc(GU_REVERSE_SUBTRACT, GU_SRC_ALPHA, GU_FIXED, 0, -1);
     else if (blend == 3)
-        sceGuBlendFunc(0, 2, 1, 0, 0);
+        sceGuBlendFunc(GU_ADD, GU_SRC_ALPHA, GU_ONE_MINUS_OTHER_COLOR, 0, 0);
 }
 
 FORCE_INLINE void SetCenterVertex(TexColorVertex *cur, Vec3 &screenPos, float iu, float iv, float a, float b, float d,
@@ -1591,11 +1592,11 @@ void Particle_DrawBurst(Particle *particle, Emitter *emitter, int arg2)
     SetScreenMatrices(m1, m2, world, at, eye, up);
     blend = ColorKeys_GetBlend(emitter->colorKeys);
     SetBurstBlend(blend, one, two);
-    sceGuEnable(4);
+    sceGuEnable(GU_BLEND);
     sceGuTexOffset(0.0f, 0.0f);
-    sceGuTexWrap(0, 0);
-    sceGuEnable(9);
-    sceGuDrawArray(5, (void *)0x19F, vertexCount, 0, vertex);
+    sceGuTexWrap(GU_REPEAT, GU_REPEAT);
+    sceGuEnable(GU_TEXTURE);
+    sceGuDrawArray(GU_TRIANGLE_FAN, (void *)GU_VERTEX_TEXTURED, vertexCount, 0, vertex);
 }
 
 static inline Vec4 *DepthFade(const Emitter &emitter)
@@ -1646,13 +1647,13 @@ void Particle_DrawKind6(Particle *o, Emitter *emitter, int arg2)
         scr.y = 272.0f;
     int mode = ColorKeys_GetBlend((void *)emitter->colorKeys);
     if (mode == 0)
-        sceGuBlendFunc(0, 2, 3, 0, 0);
+        sceGuBlendFunc(GU_ADD, GU_SRC_ALPHA, GU_ONE_MINUS_SRC_ALPHA, 0, 0);
     else if (mode == 1)
-        sceGuBlendFunc(0, 2, 10, 0, -1);
+        sceGuBlendFunc(GU_ADD, GU_SRC_ALPHA, GU_FIXED, 0, -1);
     else if (mode == 2)
-        sceGuBlendFunc(2, 2, 10, 0, -1);
+        sceGuBlendFunc(GU_REVERSE_SUBTRACT, GU_SRC_ALPHA, GU_FIXED, 0, -1);
     else if (mode == 3)
-        sceGuBlendFunc(0, 2, 1, 0, 0);
+        sceGuBlendFunc(GU_ADD, GU_SRC_ALPHA, GU_ONE_MINUS_OTHER_COLOR, 0, 0);
     unsigned cc = node->color[1] << 8 | node->color[0];
     cc |= node->color[3] << 24;
     cc |= node->color[2] << 16;

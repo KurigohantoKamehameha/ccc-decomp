@@ -9,6 +9,7 @@
 #include "game/psp_funcs.h"
 #include "game/vec.h"
 #include "game/vfpu_funcs.h"
+#include "game/gu.h"
 
 Camera *Camera_Ctor(Camera *camera)
 {
@@ -256,7 +257,7 @@ void Camera_ApplyViewport(Camera *camera)
     camera->viewportWidth = (float)camera->width;
     camera->viewportHeight = (float)camera->height;
     if (camera->dirty & 8) {
-        sceGuClear(6);
+        sceGuClear(GU_CLEAR_STENCIL | GU_CLEAR_DEPTH);
     }
 }
 

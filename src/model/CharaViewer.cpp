@@ -10,6 +10,7 @@
 #include "game/task_globals.h"
 #include "game/vec.h"
 #include "game/vfpu_funcs.h"
+#include "game/gu.h"
 
 CharaViewer *CharaViewer_Ctor(CharaViewer *charaViewer)
 {
@@ -110,10 +111,10 @@ void CharaViewer_Draw(CharaViewer *charaViewer)
     up.w = 0;
     Vfpu_Mat4Identity(&proj);
     sceVfpuOrthoMatrix(&proj, 0.0f, 480.0f, 0.0f, 272.0f, -500.0f, 500.0f);
-    sceGuSetMatrix(0, &proj);
+    sceGuSetMatrix(GU_MATRIX_PROJECTION, &proj);
     Vfpu_Mat4Identity(&view);
     Vfpu_Mat4LookAt(&view, &eye, &at, &up);
-    sceGuSetMatrix(1, &view);
+    sceGuSetMatrix(GU_MATRIX_VIEW, &view);
     Vfpu_Mat4Identity(&world);
     Vfpu_Mat4Identity(&scale);
     scale.m[0][0] = charaViewer->scaleX;

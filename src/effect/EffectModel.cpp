@@ -14,6 +14,7 @@
 #include "game/uv_anim_data_funcs.h"
 #include "game/vec.h"
 #include "game/vfpu_funcs.h"
+#include "game/gu.h"
 
 struct Mat4V {
     Vec4 v[4];
@@ -348,12 +349,12 @@ void EffectModel_Draw(EffectModel *effectModel)
         int status = (int)sceGuGetAllStatus();
         float matrix[16];
         if (model->alpha / 255.0f == 1.0f) {
-            sceGuEnable(1);
+            sceGuEnable(GU_DEPTH_TEST);
             sceGuDepthMask(0);
         }
-        sceGuDisable(6);
-        sceGuDisable(7);
-        sceGuEnable(10);
+        sceGuDisable(GU_DITHER);
+        sceGuDisable(GU_FOG);
+        sceGuEnable(GU_LIGHTING);
         if (model->uvAnim) {
             if (UvAnimData_GetMatrix((UvAnimData *)model->uvAnim, 0, (Mat44 *)matrix, model->uvTime))
                 sceGuTexOffset(-matrix[12], matrix[13]);
@@ -362,9 +363,9 @@ void EffectModel_Draw(EffectModel *effectModel)
         } else {
             sceGuTexOffset(0.0f, 0.0f);
         }
-        sceGuTexFilter(1, 1);
+        sceGuTexFilter(GU_LINEAR, GU_LINEAR);
         Model_DrawLists(model);
-        sceGuDisable(10);
+        sceGuDisable(GU_LIGHTING);
         sceGuSetAllStatus((void *)status);
         sceGuDepthMask(1);
     }

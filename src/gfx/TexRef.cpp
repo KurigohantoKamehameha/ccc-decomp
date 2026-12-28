@@ -7,6 +7,8 @@
 #include "game/render_queue_globals.h"
 #include "game/tex_ref_funcs.h"
 #include "game/texture.h"
+#include "game/gu.h"
+#include "game/vram.h"
 
 TexRef *TexRef_Ctor(TexRef *texRef)
 {
@@ -115,12 +117,12 @@ void TexRef_BindImage(TexRef *texRef, int arg1)
         }
     } else if (texRef->flags & 2) {
         int vram = (int)sceGeEdramGetAddr();
-        int off = (((*(int *)&g_FrameIndex) % 2) ^ 1) * 0x44000;
+        int off = (((*(int *)&g_FrameIndex) % 2) ^ 1) * VRAM_FRAME1;
         int texturePtr = vram + off;
-        sceGuTexMode(1, 0, 0, 0);
+        sceGuTexMode(GU_FORMAT_5551, 0, 0, 0);
         sceGuTexImage(0, 0x200, 0x200, 0x200, (void *)texturePtr);
     } else if (texRef->flags & 0x20) {
-        sceGuTexMode(1, 0, 0, 0);
+        sceGuTexMode(GU_FORMAT_5551, 0, 0, 0);
         sceGuTexImage(0, 0x100, 0x80, 0x100, PrimFilter_GetBuffer());
     }
 }

@@ -23,6 +23,8 @@
 #include "game/sound_funcs.h"
 #include "game/sound_globals.h"
 #include "game/force_inline.h"
+#include "game/gu.h"
+#include "game/vram.h"
 
 extern "C" {
 long long func_0897EF9C(void *, long long, void *, long long);
@@ -691,26 +693,26 @@ int Movie_ConvertFrame(MovieVideo *movieVideo, void *src)
         ret = -1;
     } else {
         sceGuStart(0, g_MovieGeList, 0x10000);
-        sceGuClear(7);
-        sceGuEnable(9);
-        sceGuSetStatus(0x15, 0);
+        sceGuClear(GU_CLEAR_COLOR | GU_CLEAR_STENCIL | GU_CLEAR_DEPTH);
+        sceGuEnable(GU_TEXTURE);
+        sceGuSetStatus(GU_FRAGMENT_2X, 0);
         switch (movieVideo->pixelFormat) {
         case 0:
-            sceGuTexMode(0, 0, 0, 0);
+            sceGuTexMode(GU_FORMAT_565, 0, 0, 0);
             break;
         case 3:
-            sceGuTexMode(3, 0, 0, 0);
+            sceGuTexMode(GU_FORMAT_8888, 0, 0, 0);
             break;
         case 1:
-            sceGuTexMode(1, 0, 0, 0);
+            sceGuTexMode(GU_FORMAT_5551, 0, 0, 0);
             break;
         case 2:
-            sceGuTexMode(2, 0, 0, 0);
+            sceGuTexMode(GU_FORMAT_4444, 0, 0, 0);
             break;
         }
         sceGuTexImage(0, 0x200, 0x200, 0x200, buf);
-        sceGuBlendFunc(0, 10, 10, -1, 0);
-        sceGuEnable(4);
+        sceGuBlendFunc(GU_ADD, GU_FIXED, GU_FIXED, -1, 0);
+        sceGuEnable(GU_BLEND);
         sceGuColor(-1);
         int i = 0;
         do {
@@ -718,17 +720,17 @@ int Movie_ConvertFrame(MovieVideo *movieVideo, void *src)
             sceGuDrawSprite((int)(originX + (i * 0x200 / 4) * scale), originY, 0, i * 0x200 / 4, 0, 0, 0);
             i++;
         } while (i < 4);
-        sceGuSetStatus(0x15, 1);
+        sceGuSetStatus(GU_FRAGMENT_2X, 1);
         sceGuFinish();
         sceGuSync(0, 0);
         if ((*(bool *)&g_MoviePlayback.skipping)) {
             sceGuStart(0, g_MovieGeList, 0x10000);
-            sceGuBlendFunc(0, 2, 3, 0, 0);
-            sceGuEnable(4);
-            sceGuDisable(9);
+            sceGuBlendFunc(GU_ADD, GU_SRC_ALPHA, GU_ONE_MINUS_SRC_ALPHA, 0, 0);
+            sceGuEnable(GU_BLEND);
+            sceGuDisable(GU_TEXTURE);
             sceGuColor(ClampFloatToInt(Clamp(g_MoviePlayback.fadeFrame / 5.0f, 0.0f, 1.0f) * 255.0f, 0, 255) << 24);
-            sceGuDrawArray(6, (void *)0x800100, 2, 0, D_08A1D354);
-            sceGuEnable(9);
+            sceGuDrawArray(GU_SPRITES, (void *)(GU_VERTEX_SCREEN | GU_VERTEX_POS16), 2, 0, D_08A1D354);
+            sceGuEnable(GU_TEXTURE);
             sceGuFinish();
             sceGuSync(0, 0);
             g_MoviePlayback.fadeFrame++;
@@ -785,7 +787,7 @@ int Movie_InitFrameBuffer(MovieVideo *movieVideo, void *mpeg, int count, int for
     if (movieVideo->pixelFormat == 3)
         base += 0x154000;
     else
-        base += 0xCC000;
+        base += VRAM_WORK;
     movieVideo->frameBuffer = (void *)base;
     goto end;
 fail:

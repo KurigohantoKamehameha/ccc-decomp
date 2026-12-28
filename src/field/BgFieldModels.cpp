@@ -48,6 +48,7 @@
 #include "game/vec_ops.h"
 #include "game/vfpu_funcs.h"
 #include "game/force_inline.h"
+#include "game/gu.h"
 
 using namespace vec_ops;
 
@@ -158,16 +159,16 @@ void BgField_DrawOpaquePartList(BgField *bgField, void *arg1)
     if (!bgField->map)
         return;
     int status = (int)sceGuGetAllStatus();
-    sceGuBlendFunc(0, 2, 10, 0, -1);
-    sceGuSetStatus(5, 0);
-    sceGuSetStatus(1, 1);
-    sceGuSetStatus(9, 1);
-    sceGuSetStatus(7, 0);
+    sceGuBlendFunc(GU_ADD, GU_SRC_ALPHA, GU_FIXED, 0, -1);
+    sceGuSetStatus(GU_CULL_FACE, 0);
+    sceGuSetStatus(GU_DEPTH_TEST, 1);
+    sceGuSetStatus(GU_TEXTURE, 1);
+    sceGuSetStatus(GU_FOG, 0);
     sceGuDepthMask(1);
-    sceGuTexFilter(1, 1);
+    sceGuTexFilter(GU_LINEAR, GU_LINEAR);
     sceGuTexOffset(0.0f, 0.0f);
-    sceGuTexWrap(0, 0);
-    sceGuSetStatus(0x15, 1);
+    sceGuTexWrap(GU_REPEAT, GU_REPEAT);
+    sceGuSetStatus(GU_FRAGMENT_2X, 1);
     ModelClip_UpdatePlanes();
     BgPartEntry *it = (BgPartEntry *)BgField_PartsBegin(bgField);
     BgPartEntry *end = (BgPartEntry *)BgField_PartsEnd(bgField);
@@ -192,7 +193,7 @@ void BgField_DrawOpaquePartList(BgField *bgField, void *arg1)
         it++;
     }
     sceGuSetAllStatus((void *)status);
-    sceGuBlendFunc(0, 2, 3, 0, 0);
+    sceGuBlendFunc(GU_ADD, GU_SRC_ALPHA, GU_ONE_MINUS_SRC_ALPHA, 0, 0);
     sceGuDepthMask(0);
 }
 
@@ -205,16 +206,16 @@ void BgField_DrawFadedPartList(BgField *bgField, int arg1, float arg2)
     if (!bgField->map)
         return;
     int status = (int)sceGuGetAllStatus();
-    sceGuBlendFunc(0, 2, 10, 0, -1);
-    sceGuSetStatus(5, 0);
-    sceGuSetStatus(1, 1);
-    sceGuSetStatus(9, 1);
-    sceGuSetStatus(7, 0);
+    sceGuBlendFunc(GU_ADD, GU_SRC_ALPHA, GU_FIXED, 0, -1);
+    sceGuSetStatus(GU_CULL_FACE, 0);
+    sceGuSetStatus(GU_DEPTH_TEST, 1);
+    sceGuSetStatus(GU_TEXTURE, 1);
+    sceGuSetStatus(GU_FOG, 0);
     sceGuDepthMask(1);
-    sceGuTexFilter(1, 1);
+    sceGuTexFilter(GU_LINEAR, GU_LINEAR);
     sceGuTexOffset(0.0f, 0.0f);
-    sceGuTexWrap(0, 0);
-    sceGuSetStatus(0x15, 1);
+    sceGuTexWrap(GU_REPEAT, GU_REPEAT);
+    sceGuSetStatus(GU_FRAGMENT_2X, 1);
     ModelClip_UpdatePlanes();
     BgPartEntry *it = (BgPartEntry *)BgField_PartsBegin(bgField);
     BgPartEntry *end = (BgPartEntry *)BgField_PartsEnd(bgField);
@@ -880,7 +881,7 @@ static inline void Bar(float y0, float y1, int topColor, int bottomColor)
     SetUv(&vertex[1], 0.0f, 0.0f);
     SetUv(&vertex[2], 0.0f, 0.0f);
     SetUv(&vertex[3], 0.0f, 0.0f);
-    sceGuDrawArray(4, (void *)0x80019F, 4, 0, vertex);
+    sceGuDrawArray(GU_TRIANGLE_STRIP, (void *)GU_VERTEX_TEXTURED_SCREEN, 4, 0, vertex);
 }
 
 static inline int On(FieldModel *entry)
@@ -950,17 +951,17 @@ void BgField_DrawDungeon(BgField *bgField)
             if (mode != 5) {
                 int status = (int)sceGuGetAllStatus();
                 int w = -1;
-                sceGuBlendFunc(0, 2, 10, 0, -1);
-                sceGuDisable(1);
+                sceGuBlendFunc(GU_ADD, GU_SRC_ALPHA, GU_FIXED, 0, -1);
+                sceGuDisable(GU_DEPTH_TEST);
                 sceGuDepthMask(1);
-                sceGuDisable(6);
-                sceGuDisable(5);
-                sceGuTexFilter(0, 0);
-                sceGuTexFunc(0, 1);
+                sceGuDisable(GU_DITHER);
+                sceGuDisable(GU_CULL_FACE);
+                sceGuTexFilter(GU_NEAREST, GU_NEAREST);
+                sceGuTexFunc(GU_MODULATE, GU_RGBA);
                 sceGuShadeModel(1);
-                sceGuTexWrap(1, 1);
-                sceGuEnable(4);
-                sceGuSetStatus(0x15, 1);
+                sceGuTexWrap(GU_CLAMP, GU_CLAMP);
+                sceGuEnable(GU_BLEND);
+                sceGuSetStatus(GU_FRAGMENT_2X, 1);
                 Bar(264.0f, 272.0f, 0xFF00, w);
                 Bar(272.0f, 280.0f, w, 0xFF00);
                 sceGuSetAllStatus((void *)status);

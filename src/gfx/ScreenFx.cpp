@@ -7,6 +7,8 @@
 #include "game/screen_buffers.h"
 #include "game/screen_fx_funcs.h"
 #include "game/screen_fx_globals.h"
+#include "game/gu.h"
+#include "game/vram.h"
 
 typedef struct TexShortVertex {
     short u, v, x, y, z;
@@ -38,7 +40,7 @@ void ScreenFx_DrawToBuffer(void *buffer, int bufferWidth, int srcOffset, int siz
         vertex[1].x = at * bufferWidth / size + x;
         vertex[1].y = bufferWidth * 272 / 512 + y;
         vertex[1].z = 0;
-        sceGuDrawArray(6, (void *)0x800102, 2, 0, vertex);
+        sceGuDrawArray(GU_SPRITES, (void *)(GU_VERTEX_SCREEN | GU_VERTEX_UV16 | GU_VERTEX_POS16), 2, 0, vertex);
     }
 }
 
@@ -71,7 +73,7 @@ void ScreenFx_DrawRect(int buffer, int bufferWidth, int srcOffset, int size, Rec
         vertex[1].x = x + Conv(dst->x, bufferWidth);
         vertex[1].y = Conv(dst->h, bufferWidth);
         vertex[1].z = 0;
-        sceGuDrawArray(6, (void *)0x800102, 2, 0, vertex);
+        sceGuDrawArray(GU_SPRITES, (void *)(GU_VERTEX_SCREEN | GU_VERTEX_UV16 | GU_VERTEX_POS16), 2, 0, vertex);
     }
 }
 
@@ -117,7 +119,7 @@ void ScreenFx_BlurInto(void *dst, int stride, int src, int srcWidth, int offsetX
             vert[1].x = stride * 480 / 512 + xofs;
             vert[1].y = (v + n) * stride / srcWidth + yofs;
             vert[1].z = 0;
-            sceGuDrawArray(6, (void *)0x800102, 2, 0, vert);
+            sceGuDrawArray(GU_SPRITES, (void *)(GU_VERTEX_SCREEN | GU_VERTEX_UV16 | GU_VERTEX_POS16), 2, 0, vert);
         }
     }
     sceGuScissor(0, 0, 480, 272);
@@ -150,13 +152,13 @@ void ScreenFx_Smooth(int addr, int size, int count)
         vertex[1].y = h + i;
         vertex[1].z = 0;
         for (j = 0; j < count; j++)
-            sceGuDrawArray(6, (void *)0x800102, 2, 0, vertex);
+            sceGuDrawArray(GU_SPRITES, (void *)(GU_VERTEX_SCREEN | GU_VERTEX_UV16 | GU_VERTEX_POS16), 2, 0, vertex);
     }
 }
 
 ScreenBuffers *ScreenFx_Ctor(ScreenBuffers *screenBuffers)
 {
-    screenBuffers->work0 = (int)(0x88000);
+    screenBuffers->work0 = (int)(VRAM_DEPTH);
     screenBuffers->work1 = (int)(0xAA000);
     screenBuffers->work2 = (int)(0xCD000);
     return screenBuffers;
@@ -171,12 +173,12 @@ void ScreenFx_Begin(ScreenBuffers *screenBuffers)
     int frameParity = (g_FrameIndex & 1) ? 1 : 0;
     struct BeginVtx *vertex;
     screenBuffers->allStatus = sceGuGetAllStatus();
-    screenBuffers->shownOffset = frameParity ? 0 : 0x44000;
-    screenBuffers->frame = (void *)(frameParity ? 0x44000 : 0);
-    sceGuTexFilter(1, 1);
-    sceGuTexFunc(0, 0);
+    screenBuffers->shownOffset = frameParity ? 0 : VRAM_FRAME1;
+    screenBuffers->frame = (void *)(frameParity ? VRAM_FRAME1 : 0);
+    sceGuTexFilter(GU_LINEAR, GU_LINEAR);
+    sceGuTexFunc(GU_MODULATE, GU_RGB);
     sceGuTexMode(g_GuPixelFormat, 0, 0, 0);
-    sceGuTexWrap(1, 1);
+    sceGuTexWrap(GU_CLAMP, GU_CLAMP);
     sceGuDrawBufferList((void *)g_GuPixelFormat, (int *)screenBuffers->work2, 0x100);
     sceGuSetAllStatus((void *)0x40000);
     sceGuLogicalOp(0);
@@ -187,7 +189,7 @@ void ScreenFx_Begin(ScreenBuffers *screenBuffers)
     vertex[1].x = 0x100;
     vertex[1].y = 0x48;
     vertex[1].z = 0;
-    sceGuDrawArray(6, (void *)0x800100, 2, 0, vertex);
+    sceGuDrawArray(GU_SPRITES, (void *)(GU_VERTEX_SCREEN | GU_VERTEX_POS16), 2, 0, vertex);
     sceGuSetAllStatus(0);
 }
 
@@ -205,9 +207,9 @@ void ScreenFx_DrawZoom(ScreenBuffers *screenBuffers, int alpha, float scale)
     int clampedAlpha;
     float halfWidth;
     float halfHeight;
-    sceGuSetStatus(9, 1);
-    sceGuSetStatus(4, 1);
-    sceGuBlendFunc(0, 2, 3, 0, 0);
+    sceGuSetStatus(GU_TEXTURE, 1);
+    sceGuSetStatus(GU_BLEND, 1);
+    sceGuBlendFunc(GU_ADD, GU_SRC_ALPHA, GU_ONE_MINUS_SRC_ALPHA, 0, 0);
     clampedAlpha = alpha < 0 ? 0 : (alpha > 0xFF ? 0xFF : alpha);
     sceGuColor((clampedAlpha << 24) | 0xFFFFFF);
     halfWidth = scale * 240.0f;
@@ -221,45 +223,45 @@ void ScreenFx_DrawZoom(ScreenBuffers *screenBuffers, int alpha, float scale)
     to.w = halfWidth + 240.0f;
     to.h = halfHeight + 136.0f;
     ScreenFx_DrawRect((int)screenBuffers->frame, 0x200, screenBuffers->shownOffset, 0x200, &to, &from);
-    sceGuSetStatus(9, 0);
-    sceGuSetStatus(4, 0);
+    sceGuSetStatus(GU_TEXTURE, 0);
+    sceGuSetStatus(GU_BLEND, 0);
 }
 
 void ScreenFx_DrawBloom(ScreenBuffers *screenBuffers, unsigned int threshold, unsigned int passes, int intensity)
 {
-    sceGuSetStatus(9, 1);
+    sceGuSetStatus(GU_TEXTURE, 1);
     sceGuColor(threshold << 0x10 | threshold << 8 | threshold);
     ScreenFx_DrawToBuffer((void *)screenBuffers->work0, 0x100, (int)screenBuffers->frame, 0x200, 0, 0);
     sceGuColor(0xffffffff);
     ScreenFx_DrawToBuffer((void *)screenBuffers->work1, 0x80, screenBuffers->work0, 0x100, 0, 0);
-    sceGuSetStatus(4, 1);
-    sceGuBlendFunc(0, 0, 10, 0, 0);
+    sceGuSetStatus(GU_BLEND, 1);
+    sceGuBlendFunc(GU_ADD, GU_OTHER_COLOR, GU_FIXED, 0, 0);
     ScreenFx_Smooth(screenBuffers->work1, 0x80, passes);
-    sceGuSetStatus(4, 0);
+    sceGuSetStatus(GU_BLEND, 0);
     sceGuColor(intensity << 0x18 | 0xffffff);
     ScreenFx_DrawToBuffer((void *)screenBuffers->work2, 0x80, screenBuffers->work1, 0x80, 0, 0);
-    sceGuSetStatus(4, 1);
-    sceGuSetStatus(2, 1);
-    sceGuBlendFunc(0, 2, 10, 0, 0xffffffff);
+    sceGuSetStatus(GU_BLEND, 1);
+    sceGuSetStatus(GU_SCISSOR_TEST, 1);
+    sceGuBlendFunc(GU_ADD, GU_SRC_ALPHA, GU_FIXED, 0, 0xffffffff);
     ScreenFx_BlurInto((void *)screenBuffers->work2, 0x80, screenBuffers->work1, 0x80, 1, 2);
-    sceGuSetStatus(2, 0);
-    sceGuBlendFunc(0, 2, 10, 0, 0xffffffff);
+    sceGuSetStatus(GU_SCISSOR_TEST, 0);
+    sceGuBlendFunc(GU_ADD, GU_SRC_ALPHA, GU_FIXED, 0, 0xffffffff);
     sceGuColor(0xffffffff);
     ScreenFx_DrawToBuffer(screenBuffers->frame, 0x200, screenBuffers->work2, 0x80, 0, 0);
-    sceGuSetStatus(4, 0);
-    sceGuSetStatus(9, 0);
+    sceGuSetStatus(GU_BLEND, 0);
+    sceGuSetStatus(GU_TEXTURE, 0);
 }
 
 void ScreenFx_DrawShifted(ScreenBuffers *screenBuffers, int dx, int dy)
 {
     Rect from;
     Rect to;
-    sceGuSetStatus(9, 1);
-    sceGuBlendFunc(0, 2, 3, 0, 0);
+    sceGuSetStatus(GU_TEXTURE, 1);
+    sceGuBlendFunc(GU_ADD, GU_SRC_ALPHA, GU_ONE_MINUS_SRC_ALPHA, 0, 0);
     sceGuColor(-1);
     ScreenFx_DrawToBuffer((void *)screenBuffers->work0, 0x100, (int)screenBuffers->frame, 0x200, 0, 0);
     sceGuColor(0x80FFFFFF);
-    sceGuSetStatus(4, 1);
+    sceGuSetStatus(GU_BLEND, 1);
     from.x = 0;
     from.y = 0;
     from.w = 0x1E0;
@@ -285,8 +287,8 @@ void ScreenFx_DrawShifted(ScreenBuffers *screenBuffers, int dx, int dy)
     to.w = to.x + 0x1E0;
     to.h = to.y + 0x110;
     ScreenFx_DrawRect((int)screenBuffers->frame, 0x200, screenBuffers->work0, 0x100, &to, &from);
-    sceGuSetStatus(9, 0);
-    sceGuSetStatus(4, 0);
+    sceGuSetStatus(GU_TEXTURE, 0);
+    sceGuSetStatus(GU_BLEND, 0);
 }
 
 void ScreenFx_Stop(void)

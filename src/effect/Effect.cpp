@@ -18,6 +18,7 @@
 #include "game/script_context_globals.h"
 #include "game/vec.h"
 #include "game/vfpu_funcs.h"
+#include "game/gu.h"
 
 extern "C" {
 unsigned char func_089560A4(int);
@@ -332,22 +333,22 @@ void Effect_Draw(Effect *effect)
     if (ok && (effect->flags & EFFECT_VISIBLE) && effect->trackCount) {
         int i = 0;
         int status = (int)sceGuGetAllStatus();
-        sceGuSetStatus(0, 1);
-        sceGuAlphaFunc(7, 0, 0xFF);
-        sceGuSetStatus(1, 1);
-        sceGuSetStatus(2, 1);
-        sceGuSetStatus(3, 0);
-        sceGuSetStatus(4, 1);
-        sceGuSetStatus(5, 0);
-        sceGuSetStatus(6, 0);
-        sceGuSetStatus(7, 0);
-        sceGuSetStatus(9, 0);
-        sceGuSetStatus(10, 0);
-        sceGuSetStatus(11, 0);
-        sceGuSetStatus(12, 0);
-        sceGuSetStatus(13, 0);
-        sceGuSetStatus(14, 0);
-        sceGuSetStatus(21, 0);
+        sceGuSetStatus(GU_ALPHA_TEST, 1);
+        sceGuAlphaFunc(GU_GREATER_EQUAL, 0, 0xFF);
+        sceGuSetStatus(GU_DEPTH_TEST, 1);
+        sceGuSetStatus(GU_SCISSOR_TEST, 1);
+        sceGuSetStatus(GU_STENCIL_TEST, 0);
+        sceGuSetStatus(GU_BLEND, 1);
+        sceGuSetStatus(GU_CULL_FACE, 0);
+        sceGuSetStatus(GU_DITHER, 0);
+        sceGuSetStatus(GU_FOG, 0);
+        sceGuSetStatus(GU_TEXTURE, 0);
+        sceGuSetStatus(GU_LIGHTING, 0);
+        sceGuSetStatus(GU_LIGHT0, 0);
+        sceGuSetStatus(GU_LIGHT1, 0);
+        sceGuSetStatus(GU_LIGHT2, 0);
+        sceGuSetStatus(GU_LIGHT3, 0);
+        sceGuSetStatus(GU_FRAGMENT_2X, 0);
         sceGuDepthMask(1);
         sceGuShadeModel(1);
         EffectRender_ResetState();

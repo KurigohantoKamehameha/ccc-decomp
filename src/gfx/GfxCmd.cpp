@@ -17,6 +17,7 @@
 #include "game/vec.h"
 #include "game/vfpu_funcs.h"
 #include "game/force_inline.h"
+#include "game/gu.h"
 
 extern "C" {
 extern void (*g_GfxCmdHandlers[])(GfxCmd *);
@@ -198,18 +199,18 @@ int GfxCmd_RunRecolor(GfxCmd *gfxCmd)
 
 void GfxCmd_BeginState(void)
 {
-    sceGuDisable(3);
-    sceGuDisable(1);
+    sceGuDisable(GU_STENCIL_TEST);
+    sceGuDisable(GU_DEPTH_TEST);
     sceGuDepthMask(1);
-    sceGuDisable(6);
-    sceGuDisable(5);
-    sceGuTexFilter(0, 0);
-    sceGuTexFunc(0, 1);
+    sceGuDisable(GU_DITHER);
+    sceGuDisable(GU_CULL_FACE);
+    sceGuTexFilter(GU_NEAREST, GU_NEAREST);
+    sceGuTexFunc(GU_MODULATE, GU_RGBA);
     sceGuShadeModel(1);
-    sceGuTexWrap(1, 1);
-    sceGuBlendFunc(0, 2, 3, 0, 0);
-    sceGuEnable(4);
-    sceGuSetStatus(0x15, 0);
+    sceGuTexWrap(GU_CLAMP, GU_CLAMP);
+    sceGuBlendFunc(GU_ADD, GU_SRC_ALPHA, GU_ONE_MINUS_SRC_ALPHA, 0, 0);
+    sceGuEnable(GU_BLEND);
+    sceGuSetStatus(GU_FRAGMENT_2X, 0);
     Gfx_BindTexture(0, -1, -0x1);
     g_CurrentTextureId = 0xffffffff;
     g_CurrentTexture = 0;
@@ -253,25 +254,25 @@ int GfxCmd_RunPoly(GfxPolyCmd *gfxPolyCmd)
     texRef = (int)Gfx_UseTexture(gfxPolyCmd->texture);
     Gfx_BindTexture((TexRef *)texRef, gfxPolyCmd->blend, gfxPolyCmd->texture);
     if (texRef == 0) {
-        sceGuDisable(9);
+        sceGuDisable(GU_TEXTURE);
     }
     texId = gfxPolyCmd->texture;
     if (texId == 0x10000) {
-        sceGuTexFunc(0, 0);
+        sceGuTexFunc(GU_MODULATE, GU_RGB);
     } else if (texId == 0x10003) {
-        sceGuTexFilter(1, 1);
-        sceGuTexFunc(0, 0);
+        sceGuTexFilter(GU_LINEAR, GU_LINEAR);
+        sceGuTexFunc(GU_MODULATE, GU_RGB);
     }
-    sceGuDrawArray(4, (void *)0x80019F, 4, 0, gfxPolyCmd->vertices);
+    sceGuDrawArray(GU_TRIANGLE_STRIP, (void *)GU_VERTEX_TEXTURED_SCREEN, 4, 0, gfxPolyCmd->vertices);
     texId2 = gfxPolyCmd->texture;
     if (texId2 == 0x10000) {
-        sceGuTexFunc(0, 1);
+        sceGuTexFunc(GU_MODULATE, GU_RGBA);
     } else if (texId2 == 0x10003) {
-        sceGuTexFilter(0, 0);
-        sceGuTexFunc(0, 1);
+        sceGuTexFilter(GU_NEAREST, GU_NEAREST);
+        sceGuTexFunc(GU_MODULATE, GU_RGBA);
     }
     if (texRef == 0) {
-        sceGuEnable(9);
+        sceGuEnable(GU_TEXTURE);
     }
     return 1;
 }
@@ -293,7 +294,7 @@ int GfxCmd_RunCircle(GfxCircleCmd *gfxCircleCmd)
     texRef = (int)Gfx_UseTexture(gfxCircleCmd->texture);
     Gfx_BindTexture((TexRef *)texRef, gfxCircleCmd->blend, gfxCircleCmd->texture);
     if (!texRef)
-        sceGuDisable(9);
+        sceGuDisable(GU_TEXTURE);
     vertex[0].x = gfxCircleCmd->centerX;
     vertex[0].y = gfxCircleCmd->centerY;
     vertex[0].z = 0.0f;
@@ -308,9 +309,9 @@ int GfxCmd_RunCircle(GfxCircleCmd *gfxCircleCmd)
         vertex[i + 1].y += gfxCircleCmd->centerY;
         vertex[i + 1].color = gfxCircleCmd->edgeColor;
     }
-    sceGuDrawArray(5, (void *)0x80019F, gfxCircleCmd->segments + 2, 0, vertex);
+    sceGuDrawArray(GU_TRIANGLE_FAN, (void *)GU_VERTEX_TEXTURED_SCREEN, gfxCircleCmd->segments + 2, 0, vertex);
     if (!texRef)
-        sceGuEnable(9);
+        sceGuEnable(GU_TEXTURE);
     return 1;
 }
 
@@ -325,7 +326,7 @@ int GfxCmd_RunRectOutline(void *cmdArg)
     O *cmd = (O *)cmdArg;
     struct ColorVertex *vertex = (ColorVertex *)sceGuGetMemory(0x50);
     unsigned int color;
-    sceGuDisable(9);
+    sceGuDisable(GU_TEXTURE);
     Gfx_BindTexture(0, cmd->blend, -1);
     vertex[0].x = cmd->x0;
     vertex[0].y = cmd->y0;
@@ -343,8 +344,8 @@ int GfxCmd_RunRectOutline(void *cmdArg)
     vertex[2].color = color;
     vertex[3].color = color;
     vertex[4].color = color;
-    sceGuDrawArray(2, (void *)0x80019C, 5, 0, vertex);
-    sceGuEnable(9);
+    sceGuDrawArray(GU_LINE_STRIP, (void *)(GU_VERTEX_SCREEN | GU_VERTEX_COLOR | GU_VERTEX_POS), 5, 0, vertex);
+    sceGuEnable(GU_TEXTURE);
     return 1;
 }
 
@@ -361,7 +362,7 @@ int GfxCmd_RunLine(void *cmdArg)
     RunLineView *runLine = (RunLineView *)cmdArg;
     struct ColorVertex *vertex = (ColorVertex *)sceGuGetMemory(0x20);
     int r;
-    sceGuDisable(9);
+    sceGuDisable(GU_TEXTURE);
     Gfx_BindTexture(0, runLine->blend, -1);
     vertex[0].x = runLine->x0;
     vertex[0].y = runLine->y0;
@@ -370,8 +371,8 @@ int GfxCmd_RunLine(void *cmdArg)
     vertex[1].y = runLine->y1;
     vertex[1].color = runLine->color1;
     r = 1;
-    sceGuDrawArray(1, (void *)0x80019C, 2, 0, vertex);
-    sceGuEnable(9);
+    sceGuDrawArray(GU_LINES, (void *)(GU_VERTEX_SCREEN | GU_VERTEX_COLOR | GU_VERTEX_POS), 2, 0, vertex);
+    sceGuEnable(GU_TEXTURE);
     return r;
 }
 
@@ -385,17 +386,18 @@ int GfxCmd_RunTriangle(GfxPolyCmd *gfxPolyCmd)
     int texRef = (int)Gfx_UseTexture(gfxPolyCmd->texture);
     Gfx_BindTexture((TexRef *)texRef, gfxPolyCmd->blend, gfxPolyCmd->texture);
     if (!(texRef != 0)) {
-        sceGuDisable(0x9);
+        sceGuDisable(GU_TEXTURE);
     }
     if (!(gfxPolyCmd->texture != 0x10000)) {
-        sceGuTexFunc(0, 0);
+        sceGuTexFunc(GU_MODULATE, GU_RGB);
     }
-    sceGuDrawArray(0x4, (void *)0x80019F, 0x3, 0, (const void *)(*(int *)&gfxPolyCmd->vertices));
+    sceGuDrawArray(
+        GU_TRIANGLE_STRIP, (void *)GU_VERTEX_TEXTURED_SCREEN, 0x3, 0, (const void *)(*(int *)&gfxPolyCmd->vertices));
     if (!(gfxPolyCmd->texture != 0x10000)) {
-        sceGuTexFunc(0, 0x1);
+        sceGuTexFunc(GU_MODULATE, GU_RGBA);
     }
     if (!(texRef != 0)) {
-        sceGuEnable(0x9);
+        sceGuEnable(GU_TEXTURE);
     }
     return 0x1;
 }
@@ -532,7 +534,7 @@ int GfxCmd_RunSprite(GfxSpriteCmd *gfxSpriteCmd)
     vertex[3].v = tex->height;
     FlipSprite(vertex, gfxSpriteCmd->flip);
     sceGuColor(gfxSpriteCmd->color);
-    sceGuDrawArray(4, (void *)0x800182, 4, 0, vertex);
+    sceGuDrawArray(GU_TRIANGLE_STRIP, (void *)(GU_VERTEX_SCREEN | GU_VERTEX_UV16 | GU_VERTEX_POS), 4, 0, vertex);
     return 1;
 }
 
@@ -544,7 +546,7 @@ int GfxCmd_RunRing(GfxRingCmd *gfxRingCmd)
     float angle, add;
     texRef = Gfx_UseTexture(gfxRingCmd->texture);
     if (!texRef)
-        sceGuDisable(9);
+        sceGuDisable(GU_TEXTURE);
     vertex = (TexColorVertex *)sceGuGetMemory(sizeof(TexColorVertex) * (gfxRingCmd->segments * 4 + 1));
     Gfx_BindTexture((TexRef *)texRef, gfxRingCmd->blend, gfxRingCmd->texture);
     angle = 0.0f;
@@ -575,10 +577,10 @@ int GfxCmd_RunRing(GfxRingCmd *gfxRingCmd)
         vertex[i + 3].y += gfxRingCmd->centerY;
         vertex[i + 3].color = gfxRingCmd->color;
         angle += add;
-        sceGuDrawArray(4, (void *)0x80019F, 4, 0, &vertex[i]);
+        sceGuDrawArray(GU_TRIANGLE_STRIP, (void *)GU_VERTEX_TEXTURED_SCREEN, 4, 0, &vertex[i]);
     }
     if (!texRef)
-        sceGuEnable(9);
+        sceGuEnable(GU_TEXTURE);
     return 1;
 }
 
@@ -734,7 +736,8 @@ int GfxCmd_RunTiledImage(GfxTiledImageCmd *layer)
                         sceGuTexImage(0, map->size, map->size, map->size, data + tileOff);
                         lastOff = tileOff;
                     }
-                    sceGuDrawArray(4, (void *)0x800182, 4, 0, &verts[n]);
+                    sceGuDrawArray(GU_TRIANGLE_STRIP, (void *)(GU_VERTEX_SCREEN | GU_VERTEX_UV16 | GU_VERTEX_POS), 4, 0,
+                        &verts[n]);
                     n += 4;
                 }
                 px = nx;
@@ -766,7 +769,8 @@ int GfxCmd_RunTiledImage(GfxTiledImageCmd *layer)
                         sceGuTexImage(0, map->size, map->size, map->size, data + tileOff);
                         lastOff = tileOff;
                     }
-                    sceGuDrawArray(4, (void *)0x800182, 4, 0, &verts[n]);
+                    sceGuDrawArray(GU_TRIANGLE_STRIP, (void *)(GU_VERTEX_SCREEN | GU_VERTEX_UV16 | GU_VERTEX_POS), 4, 0,
+                        &verts[n]);
                     n += 4;
                 }
                 px = nx;
@@ -797,7 +801,8 @@ int GfxCmd_RunTiledImage(GfxTiledImageCmd *layer)
                         sceGuTexImage(0, map->size, map->size, map->size, data + tileOff);
                         lastOff = tileOff;
                     }
-                    sceGuDrawArray(4, (void *)0x800182, 4, 0, &verts[n]);
+                    sceGuDrawArray(GU_TRIANGLE_STRIP, (void *)(GU_VERTEX_SCREEN | GU_VERTEX_UV16 | GU_VERTEX_POS), 4, 0,
+                        &verts[n]);
                     n += 4;
                 }
                 px = nx;
@@ -830,7 +835,8 @@ int GfxCmd_RunTiledImage(GfxTiledImageCmd *layer)
                         sceGuTexImage(0, map->size, map->size, map->size, data + tileOff);
                         lastOff = tileOff;
                     }
-                    sceGuDrawArray(4, (void *)0x800182, 4, 0, &verts[n]);
+                    sceGuDrawArray(GU_TRIANGLE_STRIP, (void *)(GU_VERTEX_SCREEN | GU_VERTEX_UV16 | GU_VERTEX_POS), 4, 0,
+                        &verts[n]);
                     n += 4;
                 }
                 px = nx;

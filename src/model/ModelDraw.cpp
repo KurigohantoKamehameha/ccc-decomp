@@ -24,6 +24,7 @@
 #include "game/vec_copy.h"
 #include "game/vfpu_funcs.h"
 #include "game/force_inline.h"
+#include "game/gu.h"
 
 extern "C" {
 unsigned int *TexRef_WriteImageCmds(TexRef *, unsigned int *, int);
@@ -578,12 +579,12 @@ int Model_EmitMaterial(Model *model, int idx)
         if (((int)mat->flags) & 0x800)
             v = 1;
         PutWrap(u, v);
-        PutState(9, 1);
+        PutState(GU_TEXTURE, 1);
     } else {
-        PutState(9, 0);
+        PutState(GU_TEXTURE, 0);
     }
     PutTexMode(1);
-    PutState(5, 1);
+    PutState(GU_CULL_FACE, 1);
     if (model->uvAnim) {
         if (UvAnimData_GetMatrix((UvAnimData *)model->uvAnim, idx, &uvMat, model->uvTime))
             PutUv(-uvMat.m[3][0], uvMat.m[3][1]);
@@ -593,15 +594,15 @@ int Model_EmitMaterial(Model *model, int idx)
         PutUv(0.0f, 0.0f);
     }
     if (((int)mat->flags) & 1)
-        PutState(5, 0);
+        PutState(GU_CULL_FACE, 0);
     else
-        PutState(5, 1);
+        PutState(GU_CULL_FACE, 1);
     if (((int)mat->flags) & 8)
-        PutBlend(0, 2, 10, 0, -1);
+        PutBlend(GU_ADD, GU_SRC_ALPHA, GU_FIXED, 0, -1);
     else if (((int)mat->flags) & 0x10)
-        PutBlend(2, 2, 10, 0, -1);
+        PutBlend(GU_REVERSE_SUBTRACT, GU_SRC_ALPHA, GU_FIXED, 0, -1);
     else
-        PutBlend(0, 2, 3, 0, 0);
+        PutBlend(GU_ADD, GU_SRC_ALPHA, GU_ONE_MINUS_SRC_ALPHA, 0, 0);
     {
         int f = ((int)mat->flags) & 0x20, g = ((int)mat->flags) & 0x40;
         int a = 1, b = 1;
@@ -619,7 +620,7 @@ int Model_EmitMaterial(Model *model, int idx)
         unsigned char a = 1;
         if (((int)mat->flags) & 0x200)
             a = 0;
-        PutState(7, a);
+        PutState(GU_FOG, a);
     }
     return hasAlpha;
 }
@@ -676,7 +677,7 @@ void Model_DrawSorted(Model *model)
         } else if (model->alpha != 0xFF) {
             RenderQueue_Select(1);
             if (model->flags & 0x10000) {
-                PutState(7, 1);
+                PutState(GU_FOG, 1);
                 PutFog(model->fogNear, model->fogFar, model->fogColor);
             }
             cmd = (int *)*g_RenderQueue;
@@ -690,7 +691,7 @@ void Model_DrawSorted(Model *model)
             *g_RenderQueue += 4;
             *(int *)*g_RenderQueue = 0;
         } else {
-            sceGuSetMatrix(2, model->matrix.m);
+            sceGuSetMatrix(GU_MATRIX_WORLD, model->matrix.m);
             sceGuCallMode(0);
             sceGuCallList(model->partBuffer);
         }
@@ -707,7 +708,7 @@ void Model_QueueDraw(Model *model)
     sceVfpuMemcpy(p + 4, (const unsigned int *)model->matrix.m, 0x40);
     *(unsigned int **)g_RenderQueue += 0x14;
     **(unsigned int **)g_RenderQueue = 0;
-    sceGuSetMatrix(2, model->matrix.m);
+    sceGuSetMatrix(GU_MATRIX_WORLD, model->matrix.m);
     sceGuCallMode(0);
     for (i = 0; i < ((ModelData *)model->data)->meshCount; i++) {
         struct ModelMesh *sub = &((ModelData *)model->data)->meshes[i];
@@ -752,7 +753,7 @@ void Model_DrawLists(Model *model)
             sceGuCallList(((ModelPartCmds *)model->parts)[i].commands);
         }
     } else {
-        sceGuSetMatrix(2, model->matrix.m);
+        sceGuSetMatrix(GU_MATRIX_WORLD, model->matrix.m);
         sceGuCallList(model->partBuffer);
     }
 }

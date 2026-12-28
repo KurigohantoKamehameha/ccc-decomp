@@ -42,6 +42,7 @@
 #include "game/vec.h"
 #include "game/vfpu_funcs.h"
 #include "game/force_inline.h"
+#include "game/gu.h"
 
 extern "C" {
 extern Mat4A g_EmitterRotation;
@@ -261,13 +262,13 @@ void Emitter_SetBlend(Emitter *emitter)
     blend = ColorKeys_GetBlend(emitter->colorKeys);
     if (blend != g_EffectLastBlend) {
         if (blend == 0) {
-            sceGuBlendFunc(0, 2, 3, 0, 0);
+            sceGuBlendFunc(GU_ADD, GU_SRC_ALPHA, GU_ONE_MINUS_SRC_ALPHA, 0, 0);
         } else if (blend == one) {
-            sceGuBlendFunc(0, 2, 10, 0, -1);
+            sceGuBlendFunc(GU_ADD, GU_SRC_ALPHA, GU_FIXED, 0, -1);
         } else if (blend == 2) {
-            sceGuBlendFunc(2, 2, 10, 0, -1);
+            sceGuBlendFunc(GU_REVERSE_SUBTRACT, GU_SRC_ALPHA, GU_FIXED, 0, -1);
         } else if (blend == 3) {
-            sceGuBlendFunc(1, 2, 0, 0, 0);
+            sceGuBlendFunc(GU_SUBTRACT, GU_SRC_ALPHA, GU_OTHER_COLOR, 0, 0);
         }
         g_EffectLastBlend = blend;
     }
@@ -284,7 +285,7 @@ void Emitter_Draw(Emitter *emitter, int pack)
     else
         EffectRender_Begin3D();
     if (PositionKeys_GetAttachKind((char *)emitter->positionKeys) == 0x12)
-        sceGuSetStatus(1, 0);
+        sceGuSetStatus(GU_DEPTH_TEST, 0);
     if (emitter->kind) {
         void *particle;
         for (particle = ParticleList_First(&emitter->particles); particle;
@@ -910,7 +911,7 @@ void Emitter_DrawBatch(Emitter *emitter, void *pack)
     quadCount = emitter->quadCount;
     sceGuTexOffset(0.0f, 0.0f);
     Vfpu_Mat4Identity(&m);
-    sceGuSetMatrix(2, &m);
+    sceGuSetMatrix(GU_MATRIX_WORLD, &m);
     size = quadCount * 0x60;
     if (particle->texture >= 0)
         EffectPack_BindTexture((EffectPack *)pack, particle->texture, 0, emitter->textureWrap);
@@ -918,13 +919,13 @@ void Emitter_DrawBatch(Emitter *emitter, void *pack)
     if (particle->texture >= 0) {
         verts = sceGuGetMemory(size);
         sceVfpuMemcpy((unsigned int *)verts, (const unsigned int *)emitter->quads, size);
-        sceGuEnable(9);
-        sceGuDrawArrayN(4, (void *)0x19F, 4, quadCount, 0, verts);
-        sceGuDisable(9);
+        sceGuEnable(GU_TEXTURE);
+        sceGuDrawArrayN(GU_TRIANGLE_STRIP, (void *)GU_VERTEX_TEXTURED, 4, quadCount, 0, verts);
+        sceGuDisable(GU_TEXTURE);
     } else {
         verts = sceGuGetMemory(size);
         sceVfpuMemcpy((unsigned int *)verts, (const unsigned int *)emitter->quads, size);
-        sceGuDrawArrayN(4, (void *)0x19F, 4, quadCount, 0, verts);
+        sceGuDrawArrayN(GU_TRIANGLE_STRIP, (void *)GU_VERTEX_TEXTURED, 4, quadCount, 0, verts);
     }
     for (particle = ParticleList_First((ParticleList *)((int *)&emitter->particles)); particle;
         particle = ParticleList_Next((ParticleList *)((int *)&emitter->particles)))
@@ -973,20 +974,20 @@ void Emitter_DrawFlares(Emitter *emitter, void *pack)
         up.w = 0;
         Vfpu_Mat4Identity(&proj);
         sceVfpuOrthoMatrix(&proj, 0.0f, 480.0f, 272.0f, 0.0f, 0.01f, 3000.0f);
-        sceGuSetMatrix(0, &proj);
+        sceGuSetMatrix(GU_MATRIX_PROJECTION, &proj);
         Vfpu_Mat4Identity(&view);
         Vfpu_Mat4LookAt(&view, &eye, &at, &up);
-        sceGuSetMatrix(1, &view);
-        sceGuEnable(9);
+        sceGuSetMatrix(GU_MATRIX_VIEW, &view);
+        sceGuEnable(GU_TEXTURE);
         sceGuDepthMask(1);
-        sceGuDisable(1);
+        sceGuDisable(GU_DEPTH_TEST);
         for (i = 0; i < g_EffectWorkBuffer.count; i++) {
             short *q = (short *)KeyAnim_GetKey((int)emitter->textureKeys, 0xC, i);
             EffectPack_BindTexture((EffectPack *)pack, q[4], 0, (int)((void *)emitter->textureWrap));
             sceGuColor(g_EffectWorkBuffer.colors[i]);
-            sceGuDrawArray(4, (void *)vtype, 4, 0, &g_EffectWorkBuffer.quads[i]);
+            sceGuDrawArray(GU_TRIANGLE_STRIP, (void *)vtype, 4, 0, &g_EffectWorkBuffer.quads[i]);
         }
-        sceGuDisable(9);
+        sceGuDisable(GU_TEXTURE);
         sceGuDepthMask(0);
     }
 }

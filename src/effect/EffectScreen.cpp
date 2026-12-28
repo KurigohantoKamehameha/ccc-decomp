@@ -12,6 +12,8 @@
 #include "game/vfpu_funcs.h"
 #include "game/zoom_blur.h"
 #include "game/force_inline.h"
+#include "game/gu.h"
+#include "game/vram.h"
 
 extern "C" {
 extern int g_NoiseGlyphColors[4][256];
@@ -21,7 +23,7 @@ char *EffectScreen_GetDrawBuffer(void)
 {
     char *buffer = (char *)sceGeEdramGetAddr();
     if (!(g_FrameIndex & 1))
-        buffer += 0x44000;
+        buffer += VRAM_FRAME1;
     return buffer;
 }
 
@@ -29,7 +31,7 @@ char *EffectScreen_GetShownBuffer(void)
 {
     char *buffer = (char *)sceGeEdramGetAddr();
     if (g_FrameIndex & 1)
-        buffer += 0x44000;
+        buffer += VRAM_FRAME1;
     return buffer;
 }
 
@@ -57,7 +59,8 @@ void EffectScreen_DrawNoise(unsigned char alpha)
                     count++;
                 }
             }
-            sceGuDrawArrayN(0, (void *)0x80011C, 1, 0x10, 0, vertex);
+            sceGuDrawArrayN(
+                GU_POINTS, (void *)(GU_VERTEX_SCREEN | GU_VERTEX_COLOR | GU_VERTEX_POS16), 1, 0x10, 0, vertex);
         }
     }
 }
@@ -84,9 +87,9 @@ void EffectScreen_UseDrawBuffer(void)
 void EffectScreen_SetDrawTexture(int width, int height, int stride)
 {
     int buffer = (int)EffectScreen_GetDrawBuffer();
-    sceGuTexFunc(0, 0);
-    sceGuTexFilter(0x1, 0x1);
-    sceGuTexMode(0x1, 0, 0, 0);
+    sceGuTexFunc(GU_MODULATE, GU_RGB);
+    sceGuTexFilter(GU_LINEAR, GU_LINEAR);
+    sceGuTexMode(GU_FORMAT_5551, 0, 0, 0);
     sceGuTexImage(0, width, height, stride, (const void *)buffer);
     sceGuScissor(0, 0, 0x1E0, 0x110);
 }
@@ -99,9 +102,9 @@ void EffectScreen_UseShownBuffer(void)
 void EffectScreen_SetShownTexture(int width, int height, int stride)
 {
     int buffer = (int)EffectScreen_GetShownBuffer();
-    sceGuTexFunc(0, 0);
-    sceGuTexFilter(0x1, 0x1);
-    sceGuTexMode(0x1, 0, 0, 0);
+    sceGuTexFunc(GU_MODULATE, GU_RGB);
+    sceGuTexFilter(GU_LINEAR, GU_LINEAR);
+    sceGuTexMode(GU_FORMAT_5551, 0, 0, 0);
     sceGuTexImage(0, width, height, stride, (const void *)buffer);
     sceGuScissor(0, 0, 0x1E0, 0x110);
 }
@@ -133,12 +136,12 @@ static inline void Setup(void)
     Set(&up, 0.0f, 1.0f, 0.0f);
     Vfpu_Mat4Identity(&proj);
     sceVfpuOrthoMatrix(&proj, 0.0f, 480.0f, 272.0f, 0.0f, 0.01f, 3000.0f);
-    sceGuSetMatrix(0, &proj);
+    sceGuSetMatrix(GU_MATRIX_PROJECTION, &proj);
     Vfpu_Mat4Identity(&view);
     Vfpu_Mat4LookAt(&view, &eye, &at, &up);
-    sceGuSetMatrix(1, &view);
+    sceGuSetMatrix(GU_MATRIX_VIEW, &view);
     Vfpu_Mat4Identity(&world);
-    sceGuSetMatrix(2, &world);
+    sceGuSetMatrix(GU_MATRIX_WORLD, &world);
 }
 
 #define VTX(q, a, b, c, d)                                                                                             \
@@ -215,11 +218,11 @@ void EffectScreen_DrawDistortion(Vec3 origin, Vec3 scale, int color, int arg3)
     q->y = vertex[1].y;
     q->z = vertex[1].z;
     n++;
-    sceGuTexWrap(1, 1);
-    sceGuEnable(4);
-    sceGuEnable(9);
+    sceGuTexWrap(GU_CLAMP, GU_CLAMP);
+    sceGuEnable(GU_BLEND);
+    sceGuEnable(GU_TEXTURE);
     sceGuColor(color);
-    sceGuDrawArray(5, (void *)0x183, n, 0, vertex);
+    sceGuDrawArray(GU_TRIANGLE_FAN, (void *)(GU_VERTEX_UV | GU_VERTEX_POS), n, 0, vertex);
 }
 
 typedef struct Arg {
@@ -280,15 +283,15 @@ FORCE_INLINE void ClampStartScale(ZoomBlur *zoomBlur)
 
 FORCE_INLINE void SetBlurState(ZoomBlur *zoomBlur)
 {
-    sceGuEnable(4);
-    sceGuDisable(1);
+    sceGuEnable(GU_BLEND);
+    sceGuDisable(GU_DEPTH_TEST);
     sceGuTexScale(zoomBlur->textureScale, zoomBlur->textureScale);
     sceGuTexOffset(0.0f, 0.0f);
-    sceGuTexFunc(0, 0);
-    sceGuTexFilter(1, 1);
-    sceGuTexMode(1, 0, 0, 0);
+    sceGuTexFunc(GU_MODULATE, GU_RGB);
+    sceGuTexFilter(GU_LINEAR, GU_LINEAR);
+    sceGuTexMode(GU_FORMAT_5551, 0, 0, 0);
     sceGuScissor(0, 0, 480, 272);
-    sceGuEnable(9);
+    sceGuEnable(GU_TEXTURE);
     sceGuDepthMask(1);
     EffectScreen_SetWorkTexture(0x100, 0x80);
 }
@@ -300,12 +303,12 @@ FORCE_INLINE void SetScreenMatrices(Mat44A &proj, Mat44A &view, Mat44A &world, V
     SetVec3(&up, 0.0f, 1.0f, 0.0f);
     Vfpu_Mat4Identity(&proj);
     sceVfpuOrthoMatrix(&proj, 0.0f, 480.0f, 272.0f, 0.0f, 0.01f, 3000.0f);
-    sceGuSetMatrix(0, &proj);
+    sceGuSetMatrix(GU_MATRIX_PROJECTION, &proj);
     Vfpu_Mat4Identity(&view);
     Vfpu_Mat4LookAt(&view, &eye, &at, &up);
-    sceGuSetMatrix(1, &view);
+    sceGuSetMatrix(GU_MATRIX_VIEW, &view);
     Vfpu_Mat4Identity(&world);
-    sceGuSetMatrix(2, &world);
+    sceGuSetMatrix(GU_MATRIX_WORLD, &world);
 }
 
 void EffectScreen_DrawZoomBlur(ZoomBlur *zoomBlur)
@@ -366,7 +369,7 @@ void EffectScreen_DrawZoomBlur(ZoomBlur *zoomBlur)
                 SetVertexPos(second, x1, y1, 0.0f);
                 SetVertexUv(second, 256.0f, 128.0f);
                 second->color = COL;
-                sceGuDrawArray(6, (void *)0x80019F, 2, 0, vertex);
+                sceGuDrawArray(GU_SPRITES, (void *)GU_VERTEX_TEXTURED_SCREEN, 2, 0, vertex);
             } else {
                 float du, dw;
                 vertex = (TexColorVertex *)sceGuGetMemory(n * sizeof(TexColorVertex));
@@ -388,14 +391,14 @@ void EffectScreen_DrawZoomBlur(ZoomBlur *zoomBlur)
                     SetVertexUv(&q3[0], du * (j + 1), 128.0f);
                     q3[0].color = COL;
                 }
-                sceGuDrawArrayN(6, (void *)0x80019F, 4, stripCount, 0, vertex);
+                sceGuDrawArrayN(GU_SPRITES, (void *)GU_VERTEX_TEXTURED_SCREEN, 4, stripCount, 0, vertex);
             }
         }
     }
     sceGuSetAllStatus(status);
     sceGuTexScale(1.0f, 1.0f);
-    sceGuTexFunc(0, 1);
-    sceGuTexFilter(0, 0);
+    sceGuTexFunc(GU_MODULATE, GU_RGBA);
+    sceGuTexFilter(GU_NEAREST, GU_NEAREST);
 }
 
 void EffectScreen_DrawKind9(void *arg)
@@ -411,20 +414,20 @@ void EffectScreen_DrawKind9(void *arg)
     Set(&up, 0.0f, 1.0f, 0.0f);
     Vfpu_Mat4Identity(&proj);
     sceVfpuOrthoMatrix(&proj, 0.0f, 480.0f, 272.0f, 0.0f, 0.01f, 3000.0f);
-    sceGuSetMatrix(0, &proj);
+    sceGuSetMatrix(GU_MATRIX_PROJECTION, &proj);
     Vfpu_Mat4Identity(&view);
     Vfpu_Mat4LookAt(&view, &eye, &at, &up);
-    sceGuSetMatrix(1, &view);
+    sceGuSetMatrix(GU_MATRIX_VIEW, &view);
     Vfpu_Mat4Identity(&world);
-    sceGuSetMatrix(2, &world);
-    sceGuEnable(4);
-    sceGuDisable(1);
+    sceGuSetMatrix(GU_MATRIX_WORLD, &world);
+    sceGuEnable(GU_BLEND);
+    sceGuDisable(GU_DEPTH_TEST);
     sceGuTexOffset(0.0f, 0.0f);
-    sceGuTexFunc(0, 0);
-    sceGuTexFilter(1, 1);
-    sceGuTexMode(1, 0, 0, 0);
+    sceGuTexFunc(GU_MODULATE, GU_RGB);
+    sceGuTexFilter(GU_LINEAR, GU_LINEAR);
+    sceGuTexMode(GU_FORMAT_5551, 0, 0, 0);
     sceGuScissor(0, 0, 480, 272);
-    sceGuEnable(9);
+    sceGuEnable(GU_TEXTURE);
     sceGuDepthMask(1);
     EffectScreen_UseShownBuffer();
     w = 512.0f;
@@ -487,14 +490,14 @@ void EffectScreen_DrawKind9(void *arg)
     q->z = vertex[1].z;
     q->color = vertex[1].color;
     n++;
-    sceGuTexWrap(1, 1);
-    sceGuEnable(4);
-    sceGuEnable(9);
-    sceGuDrawArray(5, (void *)0x19F, n, 0, vertex);
+    sceGuTexWrap(GU_CLAMP, GU_CLAMP);
+    sceGuEnable(GU_BLEND);
+    sceGuEnable(GU_TEXTURE);
+    sceGuDrawArray(GU_TRIANGLE_FAN, (void *)GU_VERTEX_TEXTURED, n, 0, vertex);
     sceGuSetAllStatus((void *)status);
     sceGuTexScale(1.0f, 1.0f);
-    sceGuTexFunc(0, 1);
-    sceGuTexFilter(0, 0);
+    sceGuTexFunc(GU_MODULATE, GU_RGBA);
+    sceGuTexFilter(GU_NEAREST, GU_NEAREST);
 }
 
 typedef struct CopyToWorkVtx {
@@ -516,16 +519,16 @@ FORCE_INLINE void SetWorkVertex(CopyToWorkVtx *vertex, int u, int v, int x, int 
 
 FORCE_INLINE void SetCopyState()
 {
-    sceGuDisable(5);
-    sceGuTexFilter(1, 1);
-    sceGuTexFunc(0, 0);
+    sceGuDisable(GU_CULL_FACE);
+    sceGuTexFilter(GU_LINEAR, GU_LINEAR);
+    sceGuTexFunc(GU_MODULATE, GU_RGB);
     sceGuScissor(0, 0, 0x100, 0x80);
-    sceGuDisable(6);
-    sceGuTexMode(1, 0, 0, 0);
-    sceGuDisable(4);
-    sceGuDisable(1);
-    sceGuClear(1);
-    sceGuSetStatus(0x15, 0);
+    sceGuDisable(GU_DITHER);
+    sceGuTexMode(GU_FORMAT_5551, 0, 0, 0);
+    sceGuDisable(GU_BLEND);
+    sceGuDisable(GU_DEPTH_TEST);
+    sceGuClear(GU_CLEAR_COLOR);
+    sceGuSetStatus(GU_FRAGMENT_2X, 0);
 }
 
 void EffectScreen_CopyToWork(int color)
@@ -535,7 +538,7 @@ void EffectScreen_CopyToWork(int color)
     void *workBuffer = g_EffectWorkBuffer.buffer;
     if (workBuffer) {
         CopyToWorkVtx *vertex;
-        sceGuDrawBufferList((void *)1, (int *)workBuffer, 0x100);
+        sceGuDrawBufferList((void *)GU_FORMAT_5551, (int *)workBuffer, 0x100);
         SetCopyState();
         sceGuTexImage(0, 0x200, 0x200, 0x200, shownBuffer);
         vertex = (CopyToWorkVtx *)sceGuGetMemory(0xA0);
@@ -555,21 +558,21 @@ void EffectScreen_CopyToWork(int color)
         SetWorkVertex(&vertex[13], 0x1A4, 0x110, 0xE0, 0x80);
         SetWorkVertex(&vertex[14], 0x1A4, 0, 0xE0, 0);
         SetWorkVertex(&vertex[15], 0x1E0, 0x110, 0x100, 0x80);
-        sceGuEnable(9);
+        sceGuEnable(GU_TEXTURE);
         sceGuColor(color);
-        sceGuDrawArray(6, (void *)0x800102, 0x10, 0, vertex);
+        sceGuDrawArray(GU_SPRITES, (void *)(GU_VERTEX_SCREEN | GU_VERTEX_UV16 | GU_VERTEX_POS16), 0x10, 0, vertex);
     }
     sceGuSetAllStatus((void *)state);
-    sceGuDrawBufferList((void *)1, (int *)((g_FrameIndex & 1) ? (void *)0x44000 : (void *)0), 0x200);
+    sceGuDrawBufferList((void *)GU_FORMAT_5551, (int *)((g_FrameIndex & 1) ? (void *)VRAM_FRAME1 : (void *)0), 0x200);
     sceGuScissor(0, 0, 0x1E0, 0x110);
 }
 
 void EffectScreen_SetWorkTexture(unsigned int width, unsigned int height)
 {
     if (g_EffectWorkBuffer.buffer) {
-        sceGuTexFunc(0, 0);
-        sceGuTexFilter(1, 1);
-        sceGuTexMode(1, 0, 0, 0);
+        sceGuTexFunc(GU_MODULATE, GU_RGB);
+        sceGuTexFilter(GU_LINEAR, GU_LINEAR);
+        sceGuTexMode(GU_FORMAT_5551, 0, 0, 0);
         sceGuTexImage(0, width, height, width, g_EffectWorkBuffer.buffer);
         sceGuScissor(0, 0, 480, 272);
     }

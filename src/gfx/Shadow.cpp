@@ -21,6 +21,8 @@
 #include "game/vec.h"
 #include "game/vec_ops.h"
 #include "game/vfpu_funcs.h"
+#include "game/gu.h"
+#include "game/vram.h"
 
 using namespace vec_ops;
 
@@ -44,7 +46,7 @@ void Shadow_DrawTriangle(Vec4 *points, int a, unsigned int color)
     vertex[1].v = 0.0f;
     vertex[2].u = 1.0f;
     vertex[2].v = 1.0f;
-    sceGuDrawArray(4, (void *)0x19F, 3, 0, vertex);
+    sceGuDrawArray(GU_TRIANGLE_STRIP, (void *)GU_VERTEX_TEXTURED, 3, 0, vertex);
 }
 
 unsigned int *Shadow_WriteAddress(unsigned int *cursor, int a, int b, unsigned int c, unsigned int d)
@@ -106,14 +108,14 @@ void Shadow_Delete(Shadow *shadow)
 void Shadow_BeginPass(void)
 {
     g_ShadowSavedState = (int)sceGuGetAllStatus();
-    sceGuDrawBufferList((void *)1, (int *)0xCC000, 0x80);
+    sceGuDrawBufferList((void *)GU_FORMAT_5551, (int *)VRAM_WORK, 0x80);
     sceGuScissor(0, 0, 0x80, 0x40);
     sceGuClearColor(0);
-    sceGuDisable(1);
-    sceGuDisable(4);
-    sceGuDisable(6);
-    sceGuDisable(0);
-    sceGuDisable(7);
+    sceGuDisable(GU_DEPTH_TEST);
+    sceGuDisable(GU_BLEND);
+    sceGuDisable(GU_DITHER);
+    sceGuDisable(GU_ALPHA_TEST);
+    sceGuDisable(GU_FOG);
     sceGuAmbient((int *)0xFF9B9B9B);
 }
 
@@ -125,11 +127,11 @@ void Shadow_EndPass(void)
         second = 1;
     buf = 0;
     if (second)
-        buf = (void *)0x44000;
-    sceGuDrawBufferList((void *)1, (int *)buf, 0x200);
+        buf = (void *)VRAM_FRAME1;
+    sceGuDrawBufferList((void *)GU_FORMAT_5551, (int *)buf, 0x200);
     sceGuScissor(0, 0, 0x1E0, 0x110);
     sceGuViewport(0x620, 0x6F0, 0x1E0, 0x110);
-    sceGuDepthBuffer((void *)0x88000, 0x200);
+    sceGuDepthBuffer((void *)VRAM_DEPTH, 0x200);
     sceGuClearColor(0);
     sceGuOffset(0x710, 0x778);
     Gfx_ResetState();
@@ -139,19 +141,19 @@ void Shadow_EndPass(void)
 void Shadow_BeginDraw(void *arg)
 {
     g_ShadowSavedState = (int)sceGuGetAllStatus();
-    sceGuEnable(1);
-    sceGuTexFilter(1, 1);
+    sceGuEnable(GU_DEPTH_TEST);
+    sceGuTexFilter(GU_LINEAR, GU_LINEAR);
     sceGuShadeModel(0);
-    sceGuTexWrap(1, 1);
-    sceGuEnable(0);
-    sceGuEnable(4);
-    sceGuDisable(5);
-    sceGuDisable(6);
-    sceGuDisable(7);
+    sceGuTexWrap(GU_CLAMP, GU_CLAMP);
+    sceGuEnable(GU_ALPHA_TEST);
+    sceGuEnable(GU_BLEND);
+    sceGuDisable(GU_CULL_FACE);
+    sceGuDisable(GU_DITHER);
+    sceGuDisable(GU_FOG);
     sceGuDepthMask(1);
-    sceGuBlendFunc(2, 2, 10, 0, 0xffffffff);
-    sceGuTexFunc(0, 0);
-    sceGuTexMode(1, 0, 0, 0);
+    sceGuBlendFunc(GU_REVERSE_SUBTRACT, GU_SRC_ALPHA, GU_FIXED, 0, 0xffffffff);
+    sceGuTexFunc(GU_MODULATE, GU_RGB);
+    sceGuTexMode(GU_FORMAT_5551, 0, 0, 0);
     sceGuTexMapMode(1, 0, 0);
     sceGuTexProjMapMode(0);
     sceGuAmbient((int *)0xff9b9b9b);
@@ -239,20 +241,20 @@ void Shadow_RenderModel(Shadow *shadow, ShadowView *actor, unsigned int color)
     Camera_SetFar(&shadow->camera, zFar);
     Camera_ApplyViewport(&shadow->camera);
     sceGuViewport(0x750, 0x798, 0x80, 0x40);
-    sceGuClear(1);
+    sceGuClear(GU_CLEAR_COLOR);
     void *model = shadow->model;
     if (model)
         Model_DrawMesh(model, shadow->mesh);
     sceGuCallMode(0);
     sceGuCallList(shadow->copyList);
-    sceGuEnable(4);
-    sceGuDrawBufferList((void *)1, (int *)0xD6000, 0x40);
+    sceGuEnable(GU_BLEND);
+    sceGuDrawBufferList((void *)GU_FORMAT_5551, (int *)0xD6000, 0x40);
     sceGuViewport(0x7A8, 0x7CC, 0x40, 0x20);
     sceGuScissor(0, 0, 0x40, 0x20);
     sceGuTexImage(0, 0x40, 0x20, 0x40, (char *)((unsigned)edram + 0xD4000u));
-    sceGuBlendFunc(0, 2, 3, 0, 0);
+    sceGuBlendFunc(GU_ADD, GU_SRC_ALPHA, GU_ONE_MINUS_SRC_ALPHA, 0, 0);
     sceGuClearColor(0);
-    sceGuClear(1);
+    sceGuClear(GU_CLEAR_COLOR);
     for (int i = 0; i < 4; i++) {
         TexColorVertex *vertex = (TexColorVertex *)sceGuGetMemory(0x60);
         Vec2 offsets[4];
@@ -271,13 +273,14 @@ void Shadow_RenderModel(Shadow *shadow, ShadowView *actor, unsigned int color)
             vertex[j].color = color;
         }
         SetUv(vertex, 64.0f, 32.0f);
-        sceGuDrawArray(4, (void *)0x80019F, 4, 0, vertex);
+        sceGuDrawArray(GU_TRIANGLE_STRIP, (void *)GU_VERTEX_TEXTURED_SCREEN, 4, 0, vertex);
     }
-    sceGuCopyImage(1, 0, 0, 0x40, 0x20, 0x40, (char *)((unsigned)edram + 0xD6000u), 0, 0, 0x40, shadow->texture);
+    sceGuCopyImage(
+        GU_FORMAT_5551, 0, 0, 0x40, 0x20, 0x40, (char *)((unsigned)edram + 0xD6000u), 0, 0, 0x40, shadow->texture);
     sceGuTexFlush();
     sceGuTexSync();
-    sceGuDrawBufferList((void *)1, (int *)0xCC000, 0x80);
-    sceGuBlendFunc(0, 2, 3, 0, 0);
+    sceGuDrawBufferList((void *)GU_FORMAT_5551, (int *)VRAM_WORK, 0x80);
+    sceGuBlendFunc(GU_ADD, GU_SRC_ALPHA, GU_ONE_MINUS_SRC_ALPHA, 0, 0);
     sceGuScissor(0, 0, 0x80, 0x40);
     shadow->flags |= 1;
     Shadow_RenderModelStub(&shadow->camera);
@@ -320,9 +323,9 @@ void Shadow_DrawOnGround(Shadow *shadow, CollisionMesh *collisionMesh, int *seen
         Mat4A *view = (Mat4A *)Camera_GetView(&shadow->camera);
         Vfpu_Mat4Mul(&matrix, proj, view);
         Vfpu_Mat4Mul(&matrix, &bias, &matrix);
-        sceGuSetMatrix(3, &matrix);
+        sceGuSetMatrix(GU_MATRIX_TEXTURE, &matrix);
         Vfpu_Mat4Identity(&matrix);
-        sceGuSetMatrix(2, &matrix);
+        sceGuSetMatrix(GU_MATRIX_WORLD, &matrix);
         sceGuTexImage(0, 0x40, 0x20, 0x40, shadow->texture);
         int px = (int)((Act *)actor)->x;
         int pz = (int)((Act *)actor)->z;
@@ -406,7 +409,7 @@ void *Shadow_BuildCopyList(int arg0)
     *cursor++ = 0x1E000001;
     int logWidth = ilog2(0x80);
     int logHeight = ilog2(0x40);
-    cursor = Shadow_WriteAddress(cursor, 0xA8, 0xA0, 0x80, edram + 0xCC000);
+    cursor = Shadow_WriteAddress(cursor, 0xA8, 0xA0, 0x80, edram + VRAM_WORK);
     *cursor++ = 0xB8000000 | (logHeight << 8) | logWidth;
     *cursor++ = 0x1280019F;
     cursor = Shadow_WriteAddress(cursor, 0x10, 1, 0, (unsigned int)vtx);

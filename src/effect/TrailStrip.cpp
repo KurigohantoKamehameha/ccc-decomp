@@ -9,6 +9,7 @@
 #include "game/vec_copy.h"
 #include "game/vec_ops.h"
 #include "game/vfpu_funcs.h"
+#include "game/gu.h"
 
 using namespace vec_ops_plain;
 
@@ -55,19 +56,19 @@ void TrailStrip_AddPoint(TrailStrip *trailStrip, const Vec3W *point)
 void TrailStrip_Draw(TrailStrip *trailStrip)
 {
     struct Mat4 identity;
-    sceGuSetStatus(1, 0);
-    sceGuSetStatus(7, 0);
-    sceGuSetStatus(9, 0);
-    sceGuSetStatus(5, 0);
+    sceGuSetStatus(GU_DEPTH_TEST, 0);
+    sceGuSetStatus(GU_FOG, 0);
+    sceGuSetStatus(GU_TEXTURE, 0);
+    sceGuSetStatus(GU_CULL_FACE, 0);
     sceGuDepthMask(0);
-    sceGuBlendFunc(0, 2, 10, 0, -1);
+    sceGuBlendFunc(GU_ADD, GU_SRC_ALPHA, GU_FIXED, 0, -1);
     Vfpu_Mat4Identity(&identity);
-    sceGuSetMatrix(2, &identity);
+    sceGuSetMatrix(GU_MATRIX_WORLD, &identity);
     TrailStrip_DrawQuads((const Vec3WA *)trailStrip, trailStrip->count, trailStrip->index, 0x20, trailStrip->texture,
         trailStrip->color, trailStrip->width);
-    sceGuSetStatus(9, 1);
-    sceGuSetStatus(5, 1);
-    sceGuSetStatus(1, 1);
+    sceGuSetStatus(GU_TEXTURE, 1);
+    sceGuSetStatus(GU_CULL_FACE, 1);
+    sceGuSetStatus(GU_DEPTH_TEST, 1);
 }
 
 void TrailStrip_DrawNow(void *trailStrip)
@@ -132,7 +133,7 @@ void TrailStrip_DrawQuads(const Vec3WA *points, int count, int index, int mask, 
     }
     int nv = vertexCount;
     int ty = 4;
-    sceGuDrawArray(ty, (void *)0x19F, nv, 0, verts);
+    sceGuDrawArray(ty, (void *)GU_VERTEX_TEXTURED, nv, 0, verts);
     verts = (TexColorVertex *)sceGuGetMemory(vertexCount * sizeof(TexColorVertex));
     vertex = verts;
     for (i = 0; i < count; i++) {
@@ -164,5 +165,5 @@ void TrailStrip_DrawQuads(const Vec3WA *points, int count, int index, int mask, 
         vertex++;
         width -= step;
     }
-    sceGuDrawArray(4, (void *)0x19F, vertexCount, 0, verts);
+    sceGuDrawArray(GU_TRIANGLE_STRIP, (void *)GU_VERTEX_TEXTURED, vertexCount, 0, verts);
 }

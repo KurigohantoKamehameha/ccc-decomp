@@ -8,6 +8,7 @@
 #include "game/psp_funcs.h"
 #include "game/slot_funcs.h"
 #include "game/vfpu_funcs.h"
+#include "game/gu.h"
 
 extern "C" {
 extern char D_08A1FA28[];
@@ -118,10 +119,10 @@ void EffectPack_BindTexture(EffectPack *effectPack, int id, int unused, int wrap
         return;
     for (i = 0; i < effectPack->textureCount; i++) {
         if (EffectTexture_GetId(effectPack->textures[i]) == id) {
-            sceGuTexFunc(0, 1);
+            sceGuTexFunc(GU_MODULATE, GU_RGBA);
             sceGuTexMapMode(0, 0, 0);
             sceGuTexWrap(wrap, wrap);
-            sceGuTexFilter(1, 1);
+            sceGuTexFilter(GU_LINEAR, GU_LINEAR);
             sceGuMaterial(1, -1);
             EffectTexture_Bind(effectPack->textures[i], id);
             cache->pack = effectPack;

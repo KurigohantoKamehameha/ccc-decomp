@@ -20,6 +20,8 @@
 #include "game/script_state.h"
 #include "game/vfpu_funcs.h"
 #include "game/force_inline.h"
+#include "game/gu.h"
+#include "game/vram.h"
 
 void FieldScreen_ResetState(void)
 {
@@ -182,7 +184,7 @@ static inline int Off(int i)
 {
     int offset = 0;
     if (i)
-        offset = 0x44000;
+        offset = VRAM_FRAME1;
     return offset;
 }
 
@@ -242,17 +244,17 @@ void FieldScreen_SaveOrRestore(unsigned char restore)
 
 FORCE_INLINE void SetCopyState()
 {
-    sceGuDisable(5);
-    sceGuTexFilter(1, 1);
-    sceGuTexFunc(0, 0);
+    sceGuDisable(GU_CULL_FACE);
+    sceGuTexFilter(GU_LINEAR, GU_LINEAR);
+    sceGuTexFunc(GU_MODULATE, GU_RGB);
     sceGuScissor(0, 0, 0x100, 0x100);
-    sceGuEnable(9);
-    sceGuDisable(6);
-    sceGuTexMode(1, 0, 0, 0);
-    sceGuDisable(4);
-    sceGuDisable(1);
-    sceGuClear(1);
-    sceGuSetStatus(0x15, 0);
+    sceGuEnable(GU_TEXTURE);
+    sceGuDisable(GU_DITHER);
+    sceGuTexMode(GU_FORMAT_5551, 0, 0, 0);
+    sceGuDisable(GU_BLEND);
+    sceGuDisable(GU_DEPTH_TEST);
+    sceGuClear(GU_CLEAR_COLOR);
+    sceGuSetStatus(GU_FRAGMENT_2X, 0);
 }
 
 FORCE_INLINE void DrawScreenCopy()
@@ -265,13 +267,13 @@ FORCE_INLINE void DrawScreenCopy()
     SetUv(&vertex[1], 480.0f, 0.0f);
     SetUv(&vertex[2], 0.0f, 272.0f);
     SetUv(&vertex[3], 480.0f, 272.0f);
-    sceGuDrawArray(4, (void *)0x80019F, 4, 0, vertex);
+    sceGuDrawArray(GU_TRIANGLE_STRIP, (void *)GU_VERTEX_TEXTURED_SCREEN, 4, 0, vertex);
 }
 
 FORCE_INLINE void DrawFlash()
 {
-    sceGuDisable(9);
-    sceGuBlendFunc(1, 2, 0, 0, 0);
+    sceGuDisable(GU_TEXTURE);
+    sceGuBlendFunc(GU_SUBTRACT, GU_SRC_ALPHA, GU_OTHER_COLOR, 0, 0);
     TexColorVertex *vertex = (TexColorVertex *)sceGuGetMemory(0x60);
     Rect(vertex, 0.0f, 0.0f, 480.0f, 272.0f);
     for (int i = 0; i < 4; i++) {
@@ -279,22 +281,22 @@ FORCE_INLINE void DrawFlash()
         vertex[i].v = 0.0f;
         vertex[i].color = -1;
     }
-    sceGuDrawArray(4, (void *)0x80019F, 4, 0, vertex);
-    sceGuEnable(9);
+    sceGuDrawArray(GU_TRIANGLE_STRIP, (void *)GU_VERTEX_TEXTURED_SCREEN, 4, 0, vertex);
+    sceGuEnable(GU_TEXTURE);
 }
 
 FORCE_INLINE void SetWaveState()
 {
-    sceGuTexImage(0, 0x100, 0x100, 0x100, (void *)((unsigned int)sceGeEdramGetAddr() + 0xCC000u));
-    sceGuBlendFunc(0, 2, 3, 0, 0);
-    sceGuTexFilter(1, 1);
-    sceGuTexFunc(0, 0);
-    sceGuEnable(9);
-    sceGuEnable(4);
-    sceGuDisable(1);
-    sceGuDisable(5);
-    sceGuSetStatus(0x15, 1);
-    sceGuEnable(6);
+    sceGuTexImage(0, 0x100, 0x100, 0x100, (void *)((unsigned int)sceGeEdramGetAddr() + VRAM_WORK));
+    sceGuBlendFunc(GU_ADD, GU_SRC_ALPHA, GU_ONE_MINUS_SRC_ALPHA, 0, 0);
+    sceGuTexFilter(GU_LINEAR, GU_LINEAR);
+    sceGuTexFunc(GU_MODULATE, GU_RGB);
+    sceGuEnable(GU_TEXTURE);
+    sceGuEnable(GU_BLEND);
+    sceGuDisable(GU_DEPTH_TEST);
+    sceGuDisable(GU_CULL_FACE);
+    sceGuSetStatus(GU_FRAGMENT_2X, 1);
+    sceGuEnable(GU_DITHER);
     sceGuDepthMask(1);
 }
 
@@ -313,7 +315,7 @@ void FieldScreen_DrawWave(void)
     float cur, prev, ampStep, y, base;
     if (!fieldWave->on)
         return;
-    sceGuDrawBufferList((void *)1, (int *)0xCC000, 0x100);
+    sceGuDrawBufferList((void *)GU_FORMAT_5551, (int *)VRAM_WORK, 0x100);
     SetCopyState();
     char *vram = (char *)sceGeEdramGetAddr();
     int back = Back();
@@ -322,16 +324,16 @@ void FieldScreen_DrawWave(void)
         DrawScreenCopy();
     }
     scroll = Back();
-    sceGuDrawBufferList((void *)1, (int *)scroll, 0x200);
+    sceGuDrawBufferList((void *)GU_FORMAT_5551, (int *)scroll, 0x200);
     sceGuScissor(0, 0, 480, 272);
-    sceGuDepthBuffer((void *)0x88000, 0x200);
+    sceGuDepthBuffer((void *)VRAM_DEPTH, 0x200);
     sceGuClearColor(0);
     sceGuOffset(0x710, 0x778);
     Gfx_ResetState();
     status = (int)sceGuGetAllStatus();
     GameCamera_ApplyViewport((GameCamera *)g_Camera, 0);
-    sceGuDisable(5);
-    sceGuTexMode(1, 0, 0, 0);
+    sceGuDisable(GU_CULL_FACE);
+    sceGuTexMode(GU_FORMAT_5551, 0, 0, 0);
     SetWaveState();
     phase = fieldWave->phase;
     scroll = 0;
@@ -369,7 +371,7 @@ void FieldScreen_DrawWave(void)
         if (fieldWave->amplitude < cur)
             cur = fieldWave->amplitude;
         cur *= fieldWave->fade;
-        sceGuDrawArray(4, (void *)0x80019F, 32, 0, vertex);
+        sceGuDrawArray(GU_TRIANGLE_STRIP, (void *)GU_VERTEX_TEXTURED_SCREEN, 32, 0, vertex);
         y += 32.0f;
         scroll = (int)(row * fieldWave->speed);
     }
@@ -378,5 +380,5 @@ void FieldScreen_DrawWave(void)
     }
     sceGuDepthMask(0);
     sceGuSetAllStatus((void *)status);
-    sceGuEnable(1);
+    sceGuEnable(GU_DEPTH_TEST);
 }

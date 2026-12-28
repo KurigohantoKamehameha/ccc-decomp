@@ -8,6 +8,7 @@
 #include "game/psp_funcs.h"
 #include "game/vec.h"
 #include "game/vfpu_funcs.h"
+#include "game/gu.h"
 
 void EffectRender_ResetState(void)
 {
@@ -64,8 +65,8 @@ void EffectRender_SetProjection(int mode)
     if (mode == 0) {
         Mat4A proj, view;
         EffectCamera_GetProjection((Mat4 *)&proj);
-        sceGuSetMatrix(0, &proj);
-        sceGuSetMatrix(1, EffectCamera_GetView(&view));
+        sceGuSetMatrix(GU_MATRIX_PROJECTION, &proj);
+        sceGuSetMatrix(GU_MATRIX_VIEW, EffectCamera_GetView(&view));
     } else if (mode == 1) {
         Mat4A proj;
         float nearPlane = 0.0f, farPlane = 0.0f;
@@ -75,7 +76,7 @@ void EffectRender_SetProjection(int mode)
         EffectCamera_LoadNear(&nearPlane);
         EffectCamera_LoadFar(&farPlane);
         sceVfpuOrthoMatrix(&proj, 0.0f, 480.0f, 0.0f, 272.0f, nearPlane + -500.0f, farPlane + 500.0f);
-        sceGuSetMatrix(0, &proj);
+        sceGuSetMatrix(GU_MATRIX_PROJECTION, &proj);
         Vfpu_Mat4Identity(&view);
         eye.x = 0.0f;
         eye.y = 0.0f;
@@ -90,7 +91,7 @@ void EffectRender_SetProjection(int mode)
         up.z = 0.0f;
         up.w = 0;
         Vfpu_Mat4LookAt(&view, &at, &eye, &up);
-        sceGuSetMatrix(1, &view);
+        sceGuSetMatrix(GU_MATRIX_VIEW, &view);
     }
 }
 
@@ -99,22 +100,22 @@ void EffectRender_Begin(void)
 {
     EffectContext_ClearCounters();
     g_EffectSavedGuState = (int)sceGuGetAllStatus();
-    sceGuSetStatus(0, 1);
-    sceGuAlphaFunc(7, 0, 0xff);
-    sceGuSetStatus(1, 1);
-    sceGuSetStatus(2, 1);
-    sceGuSetStatus(3, 0);
-    sceGuSetStatus(4, 1);
-    sceGuSetStatus(5, 0);
-    sceGuSetStatus(6, 0);
-    sceGuSetStatus(7, 0);
-    sceGuSetStatus(9, 0);
-    sceGuSetStatus(10, 0);
-    sceGuSetStatus(0xb, 0);
-    sceGuSetStatus(0xc, 0);
-    sceGuSetStatus(0xd, 0);
-    sceGuSetStatus(0xe, 0);
-    sceGuSetStatus(0x15, 0);
+    sceGuSetStatus(GU_ALPHA_TEST, 1);
+    sceGuAlphaFunc(GU_GREATER_EQUAL, 0, 0xff);
+    sceGuSetStatus(GU_DEPTH_TEST, 1);
+    sceGuSetStatus(GU_SCISSOR_TEST, 1);
+    sceGuSetStatus(GU_STENCIL_TEST, 0);
+    sceGuSetStatus(GU_BLEND, 1);
+    sceGuSetStatus(GU_CULL_FACE, 0);
+    sceGuSetStatus(GU_DITHER, 0);
+    sceGuSetStatus(GU_FOG, 0);
+    sceGuSetStatus(GU_TEXTURE, 0);
+    sceGuSetStatus(GU_LIGHTING, 0);
+    sceGuSetStatus(GU_LIGHT0, 0);
+    sceGuSetStatus(GU_LIGHT1, 0);
+    sceGuSetStatus(GU_LIGHT2, 0);
+    sceGuSetStatus(GU_LIGHT3, 0);
+    sceGuSetStatus(GU_FRAGMENT_2X, 0);
     sceGuDepthMask(1);
     sceGuShadeModel(1);
     sceGuTexOffset(0, 0);
@@ -130,9 +131,9 @@ void EffectRender_End(void)
     unsigned char viewBuf[64];
 
     EffectCamera_GetProjection((Mat4 *)((unsigned int *)proj));
-    sceGuSetMatrix(0, proj);
+    sceGuSetMatrix(GU_MATRIX_PROJECTION, proj);
     view = (unsigned int)EffectCamera_GetView((unsigned int *)viewBuf);
-    sceGuSetMatrix(1, (const void *)view);
+    sceGuSetMatrix(GU_MATRIX_VIEW, (const void *)view);
     g_EffectSystem = g_EffectSystem & 0xfffffffd;
     sceGuSetAllStatus((void *)g_EffectSavedGuState);
 }
@@ -141,9 +142,9 @@ void EffectRender_SetDepthTest(Particle *particle, unsigned int depthTest)
 {
     if (depthTest != g_EffectLastDepthTest) {
         if (depthTest)
-            sceGuDepthFunc(1);
+            sceGuDepthFunc(GU_ALWAYS);
         else
-            sceGuDepthFunc(7);
+            sceGuDepthFunc(GU_GREATER_EQUAL);
         g_EffectLastDepthTest = depthTest;
     }
 }

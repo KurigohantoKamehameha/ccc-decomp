@@ -4,6 +4,7 @@
 #include "game/screen_filter_funcs.h"
 #include "game/screen_filter_globals.h"
 #include "game/vec.h"
+#include "game/gu.h"
 
 void *ScreenFilter_Get(void)
 {
@@ -47,32 +48,32 @@ void ScreenFilter_Draw(ScreenFilter *screenFilter)
         return;
     }
     int savedStatus = (int)sceGuGetAllStatus();
-    sceGuEnable(6);
-    sceGuDisable(3);
-    sceGuDisable(1);
+    sceGuEnable(GU_DITHER);
+    sceGuDisable(GU_STENCIL_TEST);
+    sceGuDisable(GU_DEPTH_TEST);
     sceGuDepthMask(1);
-    sceGuDisable(5);
-    sceGuTexFilter(0, 0);
-    sceGuTexFunc(0, 1);
+    sceGuDisable(GU_CULL_FACE);
+    sceGuTexFilter(GU_NEAREST, GU_NEAREST);
+    sceGuTexFunc(GU_MODULATE, GU_RGBA);
     sceGuShadeModel(1);
-    sceGuTexWrap(1, 1);
+    sceGuTexWrap(GU_CLAMP, GU_CLAMP);
     switch (screenFilter->blend & 0xFF00) {
     case 0x100:
-        sceGuBlendFunc(0, 2, 10, 0, 0xFFFFFFFF);
+        sceGuBlendFunc(GU_ADD, GU_SRC_ALPHA, GU_FIXED, 0, 0xFFFFFFFF);
         break;
     case 0x200:
-        sceGuBlendFunc(2, 2, 10, 0, 0xFFFFFFFF);
+        sceGuBlendFunc(GU_REVERSE_SUBTRACT, GU_SRC_ALPHA, GU_FIXED, 0, 0xFFFFFFFF);
         break;
     case 0x300:
-        sceGuBlendFunc(1, 2, 0, 0, 0);
+        sceGuBlendFunc(GU_SUBTRACT, GU_SRC_ALPHA, GU_OTHER_COLOR, 0, 0);
         break;
     default:
-        sceGuBlendFunc(0, 2, 3, 0, 0);
+        sceGuBlendFunc(GU_ADD, GU_SRC_ALPHA, GU_ONE_MINUS_SRC_ALPHA, 0, 0);
         break;
     }
-    sceGuEnable(4);
-    sceGuSetStatus(0x15, 0);
-    sceGuDisable(9);
+    sceGuEnable(GU_BLEND);
+    sceGuSetStatus(GU_FRAGMENT_2X, 0);
+    sceGuDisable(GU_TEXTURE);
     for (int i = 0; i < 6; i++) {
         TexColorVertex *vertex = (TexColorVertex *)sceGuGetMemory(0x60);
         vertex[0].x = points[i].x;
@@ -98,8 +99,8 @@ void ScreenFilter_Draw(ScreenFilter *screenFilter)
         for (int j = 0; j < 4; j++) {
             vertex[j].color = screenFilter->colors[(i / 3 + j / 2) * 4 + i % 3 + j % 2];
         }
-        sceGuDrawArray(4, (void *)0x80019F, 4, 0, vertex);
+        sceGuDrawArray(GU_TRIANGLE_STRIP, (void *)GU_VERTEX_TEXTURED_SCREEN, 4, 0, vertex);
     }
-    sceGuEnable(9);
+    sceGuEnable(GU_TEXTURE);
     sceGuSetAllStatus((void *)savedStatus);
 }

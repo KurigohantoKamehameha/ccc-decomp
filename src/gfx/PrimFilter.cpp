@@ -9,6 +9,8 @@
 #include "game/prim_filter_globals.h"
 #include "game/psp_funcs.h"
 #include "game/vec.h"
+#include "game/gu.h"
+#include "game/vram.h"
 
 void *PrimFilter_GetBuffer(void)
 {
@@ -37,7 +39,7 @@ inline char *Back(void)
         second = 1;
     char *offset = 0;
     if (second)
-        offset = (char *)0x44000;
+        offset = (char *)VRAM_FRAME1;
     return offset;
 }
 
@@ -85,35 +87,35 @@ void PrimFilter_Capture(void)
     g_PrimFilterFlags &= ~(PRIM_FILTER_BLUR_ONCE | PRIM_FILTER_COPY_ONCE);
     if (!g_PrimFilterBuffer)
         return;
-    sceGuDrawBufferList((void *)1, (int *)0xCC000, 0x100);
-    sceGuDisable(5);
-    sceGuTexFilter(1, 1);
-    sceGuTexFunc(0, 0);
+    sceGuDrawBufferList((void *)GU_FORMAT_5551, (int *)VRAM_WORK, 0x100);
+    sceGuDisable(GU_CULL_FACE);
+    sceGuTexFilter(GU_LINEAR, GU_LINEAR);
+    sceGuTexFunc(GU_MODULATE, GU_RGB);
     sceGuScissor(0, 0, 0x100, 0x80);
-    sceGuEnable(9);
-    sceGuDisable(6);
-    sceGuTexMode(1, 0, 0, 0);
-    sceGuDisable(4);
-    sceGuDisable(1);
-    sceGuClear(1);
-    sceGuSetStatus(0x15, 0);
+    sceGuEnable(GU_TEXTURE);
+    sceGuDisable(GU_DITHER);
+    sceGuTexMode(GU_FORMAT_5551, 0, 0, 0);
+    sceGuDisable(GU_BLEND);
+    sceGuDisable(GU_DEPTH_TEST);
+    sceGuClear(GU_CLEAR_COLOR);
+    sceGuSetStatus(GU_FRAGMENT_2X, 0);
     char *edram = (char *)sceGeEdramGetAddr();
     sceGuTexImage(0, 0x200, 0x200, 0x200, Back() + (int)edram);
     TexColorVertex *vertex = (TexColorVertex *)sceGuGetMemory(0x60);
     SetPos(vertex, 256.0f, 128.0f);
     Col(vertex, 0xFFFFFFFF);
     SetUv(vertex, 480.0f, 272.0f);
-    sceGuDrawArray(4, (void *)0x80019F, 4, 0, vertex);
+    sceGuDrawArray(GU_TRIANGLE_STRIP, (void *)GU_VERTEX_TEXTURED_SCREEN, 4, 0, vertex);
     sceGuClearColor(0);
-    sceGuEnable(4);
-    sceGuDrawBufferList((void *)1, (int *)0xDC000, 0x100);
+    sceGuEnable(GU_BLEND);
+    sceGuDrawBufferList((void *)GU_FORMAT_5551, (int *)0xDC000, 0x100);
     sceGuScissor(0, 0, 0x100, 0x80);
-    sceGuTexImage(0, 0x100, 0x80, 0x100, (char *)((unsigned)edram + 0xCC000u));
-    sceGuBlendFunc(0, 2, 10, 0, 0xFFFFFFFF);
+    sceGuTexImage(0, 0x100, 0x80, 0x100, (char *)((unsigned)edram + VRAM_WORK));
+    sceGuBlendFunc(GU_ADD, GU_SRC_ALPHA, GU_FIXED, 0, 0xFFFFFFFF);
     sceGuClearColor(0);
-    sceGuClear(1);
+    sceGuClear(GU_CLEAR_COLOR);
     if (blur)
-        sceGuEnable(6);
+        sceGuEnable(GU_DITHER);
     int passes = 1;
     if (blur)
         passes = 4;
@@ -139,17 +141,18 @@ void PrimFilter_Capture(void)
             }
         }
         SetUv(vertex, 256.0f, 128.0f);
-        sceGuDrawArray(4, (void *)0x80019F, 4, 0, vertex);
+        sceGuDrawArray(GU_TRIANGLE_STRIP, (void *)GU_VERTEX_TEXTURED_SCREEN, 4, 0, vertex);
     }
-    sceGuCopyImage(1, 0, 0, 0x100, 0x80, 0x100, (char *)((unsigned)edram + 0xDC000u), 0, 0, 0x100, g_PrimFilterBuffer);
+    sceGuCopyImage(GU_FORMAT_5551, 0, 0, 0x100, 0x80, 0x100, (char *)((unsigned)edram + 0xDC000u), 0, 0, 0x100,
+        g_PrimFilterBuffer);
     sceGuTexFlush();
     sceGuTexSync();
-    sceGuDrawBufferList((void *)1, (int *)Back(), 0x200);
+    sceGuDrawBufferList((void *)GU_FORMAT_5551, (int *)Back(), 0x200);
     sceGuScissor(0, 0, 0x1E0, 0x110);
-    sceGuDepthBuffer((void *)0x88000, 0x200);
+    sceGuDepthBuffer((void *)VRAM_DEPTH, 0x200);
     sceGuClearColor(0);
     sceGuOffset(0x710, 0x778);
     Gfx_ResetState();
-    sceGuEnable(1);
+    sceGuEnable(GU_DEPTH_TEST);
     GameCamera_ApplyViewport((GameCamera *)g_Camera, 0);
 }
