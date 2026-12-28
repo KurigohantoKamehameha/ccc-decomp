@@ -69,6 +69,7 @@
 #include "game/treasure_funcs.h"
 #include "game/ui_funcs.h"
 #include "game/vec.h"
+#include "game/force_inline.h"
 
 extern "C" {
 extern void *__vec_new(void *, int, int, void *);
@@ -460,6 +461,77 @@ void FieldScene_Init(Task *task)
     Task_SetPriority(task, 3);
 }
 
+FORCE_INLINE void OpenMainMenu()
+{
+    if (!(g_GameState.flags & 0x4000)) {
+        Actor *actor = Actor_FindByKind(0);
+        if (actor && !(actor->stateFlags & 2)) {
+            if (Flag_Get(0x1E)) {
+                Field_HideObjective();
+                SaveMenu_Open(4, -1, -1);
+            } else if (!Flag_Get(FLAG_MAIN_MENU_LOCKED)) {
+                Field_HideObjective();
+                MainMenu_RequestEquip((MainMenu *)MainMenu_GetInstance());
+                GameState_Set(1);
+            }
+        }
+    }
+}
+
+FORCE_INLINE void OpenFieldMenu()
+{
+    if (g_GameState.flags & GAME_DUNGEON) {
+        if (!Flag_Get(FLAG_DUNGEON_MENU_LOCKED)) {
+            Field_HideObjective();
+            if (!(g_GameState.flags & 0x8000)) {
+                Actor *actor = Actor_FindByKind(0);
+                if (actor && !(actor->stateFlags & 2) && DungeonMenu_Show())
+                    GameState_Set(1);
+            }
+        }
+    } else if (!Flag_Get(FLAG_SELECT_LOCKED)) {
+        Field_HideObjective();
+        if (Select_Show())
+            GameState_Set(1);
+    }
+}
+
+FORCE_INLINE void OpenBacklog(FieldScene *field)
+{
+    if (PadPressed(11) & !HasFlag80(field)) {
+        unsigned int flags = g_GameState.flags;
+        if (!(flags & 0x100000) && !(flags & 0x40200))
+            Backlog_OpenCurrent();
+    }
+}
+
+FORCE_INLINE void EnterBattle(FieldScene *field, unsigned int flags)
+{
+    int deleteFlags;
+    g_GameState.pauseMode = 0;
+    g_GameState.flags = flags & ~4;
+    deleteFlags = 0;
+    if (field->enemyKind == 2 || field->enemyKind == 3)
+        deleteFlags = 0x20000000;
+    FieldObj_DeleteByFlags(deleteFlags);
+    DungeonHud_ClearLog();
+    DungeonNext_Hide((DungeonNext *)DungeonNext_Get());
+    Battle_New(&field->battle);
+    FieldScene_SetEnabled(field, 0, 1);
+}
+
+FORCE_INLINE void UpdateFieldScript(FieldScene *field, unsigned int flags)
+{
+    if (!(field->flags & 0x80) && !(flags & 0x20000000)) {
+        FieldScene_UpdatePadToggle((Field *)field);
+        if (!Event_Get()) {
+            if (g_GameState.pauseMode == 0)
+                Script_Update(&field->script, 0);
+            RenderTask_UpdateAll((MobLayout *)&field->script);
+        }
+    }
+}
+
 void FieldScene_Update(Field *fieldArg)
 {
     FieldScene *field = (FieldScene *)fieldArg;
@@ -512,36 +584,11 @@ void FieldScene_Update(Field *fieldArg)
                 if (!(g_GameState.flags & GAME_BATTLE_PENDING) && PadPressed(8)) {
                     if (!(field->flags & 1))
                         return;
-                    if (!(g_GameState.flags & 0x4000)) {
-                        Actor *actor = Actor_FindByKind(0);
-                        if (actor && !(actor->stateFlags & 2)) {
-                            if (Flag_Get(0x1E)) {
-                                Field_HideObjective();
-                                SaveMenu_Open(4, -1, -1);
-                            } else if (!Flag_Get(FLAG_MAIN_MENU_LOCKED)) {
-                                Field_HideObjective();
-                                MainMenu_RequestEquip((MainMenu *)MainMenu_GetInstance());
-                                GameState_Set(1);
-                            }
-                        }
-                    }
+                    OpenMainMenu();
                 } else if (!(g_GameState.flags & GAME_BATTLE_PENDING) && PadPressed(11)) {
                     if (!(field->flags & 1))
                         return;
-                    if (g_GameState.flags & GAME_DUNGEON) {
-                        if (!Flag_Get(FLAG_DUNGEON_MENU_LOCKED)) {
-                            Field_HideObjective();
-                            if (!(g_GameState.flags & 0x8000)) {
-                                Actor *actor = Actor_FindByKind(0);
-                                if (actor && !(actor->stateFlags & 2) && DungeonMenu_Show())
-                                    GameState_Set(1);
-                            }
-                        }
-                    } else if (!Flag_Get(FLAG_SELECT_LOCKED)) {
-                        Field_HideObjective();
-                        if (Select_Show())
-                            GameState_Set(1);
-                    }
+                    OpenFieldMenu();
                 } else if (!(g_GameState.flags & GAME_BATTLE_PENDING) && PadPressed(1)) {
                     if (!(field->flags & 1))
                         return;
@@ -551,36 +598,15 @@ void FieldScene_Update(Field *fieldArg)
         } else {
             if (g_GameState.pauseMode)
                 return;
-            if (PadPressed(11) & !HasFlag80(field)) {
-                unsigned int flags = g_GameState.flags;
-                if (!(flags & 0x100000) && !(flags & 0x40200))
-                    Backlog_OpenCurrent();
-            }
+            OpenBacklog(field);
         }
         {
             unsigned int flags = g_GameState.flags;
             if (flags & 4) {
-                int deleteFlags;
-                g_GameState.pauseMode = 0;
-                g_GameState.flags = flags & ~4;
-                deleteFlags = 0;
-                if (field->enemyKind == 2 || field->enemyKind == 3)
-                    deleteFlags = 0x20000000;
-                FieldObj_DeleteByFlags(deleteFlags);
-                DungeonHud_ClearLog();
-                DungeonNext_Hide((DungeonNext *)DungeonNext_Get());
-                Battle_New(&field->battle);
-                FieldScene_SetEnabled(field, 0, 1);
+                EnterBattle(field, flags);
                 return;
             }
-            if (!(field->flags & 0x80) && !(flags & 0x20000000)) {
-                FieldScene_UpdatePadToggle((Field *)field);
-                if (!Event_Get()) {
-                    if (g_GameState.pauseMode == 0)
-                        Script_Update(&field->script, 0);
-                    RenderTask_UpdateAll((MobLayout *)&field->script);
-                }
-            }
+            UpdateFieldScript(field, flags);
         }
         MainMenu_UpdateDigits((unsigned char *)MainMenu_GetInstance());
         if (g_GameState.pauseMode == 0 && !Event_IsActive())
@@ -617,6 +643,49 @@ void FieldScene_Update(Field *fieldArg)
         Event_Update((Event *)Event_Get());
 }
 
+FORCE_INLINE void SetEnemyUnit(FieldScene *fieldScene, Actor *enemy)
+{
+    fieldScene->battle.unitParams[1] = (*(int *)&enemy->data);
+    fieldScene->battle.modelVariants[1] = enemy->modelVariant;
+    fieldScene->battle.costumes[1] = enemy->variant;
+    if (enemy->battleEnemyId != -1) {
+        int r = CharaParam_FindIndex(enemy->battleEnemyId);
+        enemy->charaId = r;
+        Chara_InitParams(enemy, 1, 0, 0);
+        int m = (*(int *)&enemy->data);
+        fieldScene->battle.paramIds[1] = r;
+        fieldScene->battle.unitParams[1] = m;
+        fieldScene->battle.slotIds[1] = enemy->battleEnemyId;
+    } else {
+        fieldScene->battle.paramIds[1] = enemy->charaId;
+        fieldScene->battle.slotIds[1] = enemy->id;
+    }
+}
+
+FORCE_INLINE void ClearBattleUnit(FieldScene *fieldScene, int slot)
+{
+    fieldScene->battle.unitParams[slot] = 0;
+    fieldScene->battle.paramIds[slot] = -1;
+    fieldScene->battle.modelVariants[slot] = 1;
+    fieldScene->battle.costumes[slot] = -1;
+}
+
+FORCE_INLINE void SetLinkedUnit(FieldScene *fieldScene, int slot, Actor *&actor)
+{
+    fieldScene->battle.unitParams[slot] = (*(int *)&actor->data);
+    fieldScene->battle.paramIds[slot] = actor->charaId;
+    fieldScene->battle.modelVariants[slot] = actor->modelVariant;
+    fieldScene->battle.costumes[slot] = actor->variant;
+}
+
+FORCE_INLINE void SetBattleUnit(FieldScene *fieldScene, int slot, Actor *actor)
+{
+    fieldScene->battle.unitParams[slot] = (*(int *)&actor->data);
+    fieldScene->battle.paramIds[slot] = actor->charaId;
+    fieldScene->battle.modelVariants[slot] = actor->modelVariant;
+    fieldScene->battle.costumes[slot] = actor->variant;
+}
+
 void FieldScene_StartBattle(FieldScene *fieldScene, Actor *player, Actor *enemy, int flags, int isEvent, float arg5)
 {
     if (fieldScene->flags & 0x400) {
@@ -650,65 +719,27 @@ void FieldScene_StartBattle(FieldScene *fieldScene, Actor *player, Actor *enemy,
     }
     fieldScene->battle.battleId = -1;
     if (player->partner) {
-        fieldScene->battle.unitParams[0] = (*(int *)&player->partner->data);
-        fieldScene->battle.paramIds[0] = player->partner->charaId;
-        fieldScene->battle.modelVariants[0] = player->partner->modelVariant;
-        fieldScene->battle.costumes[0] = player->partner->variant;
+        SetLinkedUnit(fieldScene, 0, player->partner);
         fieldScene->battle.slotIds[0] = player->partner->id;
     }
     if (enemy->partner) {
-        fieldScene->battle.unitParams[1] = (*(int *)&enemy->partner->data);
-        fieldScene->battle.paramIds[1] = enemy->partner->charaId;
-        fieldScene->battle.modelVariants[1] = enemy->partner->modelVariant;
-        fieldScene->battle.costumes[1] = enemy->partner->variant;
+        SetLinkedUnit(fieldScene, 1, enemy->partner);
     } else {
-        fieldScene->battle.unitParams[1] = (*(int *)&enemy->data);
-        fieldScene->battle.modelVariants[1] = enemy->modelVariant;
-        fieldScene->battle.costumes[1] = enemy->variant;
-        if (enemy->battleEnemyId != -1) {
-            int r = CharaParam_FindIndex(enemy->battleEnemyId);
-            enemy->charaId = r;
-            Chara_InitParams(enemy, 1, 0, 0);
-            int m = (*(int *)&enemy->data);
-            fieldScene->battle.paramIds[1] = r;
-            fieldScene->battle.unitParams[1] = m;
-            fieldScene->battle.slotIds[1] = enemy->battleEnemyId;
-        } else {
-            fieldScene->battle.paramIds[1] = enemy->charaId;
-            fieldScene->battle.slotIds[1] = enemy->id;
-        }
+        SetEnemyUnit(fieldScene, enemy);
     }
     if (player->leader) {
-        fieldScene->battle.unitParams[2] = (*(int *)&player->leader->data);
-        fieldScene->battle.paramIds[2] = player->leader->charaId;
-        fieldScene->battle.modelVariants[2] = player->leader->modelVariant;
-        fieldScene->battle.costumes[2] = player->leader->variant;
+        SetLinkedUnit(fieldScene, 2, player->leader);
     } else if (player->partner) {
-        fieldScene->battle.unitParams[2] = (*(int *)&player->data);
-        fieldScene->battle.paramIds[2] = player->charaId;
-        fieldScene->battle.modelVariants[2] = player->modelVariant;
-        fieldScene->battle.costumes[2] = player->variant;
+        SetBattleUnit(fieldScene, 2, player);
     } else {
-        fieldScene->battle.unitParams[2] = 0;
-        fieldScene->battle.paramIds[2] = -1;
-        fieldScene->battle.modelVariants[2] = 1;
-        fieldScene->battle.costumes[2] = -1;
+        ClearBattleUnit(fieldScene, 2);
     }
     if (enemy->leader) {
-        fieldScene->battle.unitParams[3] = (*(int *)&enemy->leader->data);
-        fieldScene->battle.paramIds[3] = enemy->leader->charaId;
-        fieldScene->battle.modelVariants[3] = enemy->leader->modelVariant;
-        fieldScene->battle.costumes[3] = enemy->leader->variant;
+        SetLinkedUnit(fieldScene, 3, enemy->leader);
     } else if (enemy->partner) {
-        fieldScene->battle.unitParams[3] = (*(int *)&enemy->data);
-        fieldScene->battle.paramIds[3] = enemy->charaId;
-        fieldScene->battle.modelVariants[3] = enemy->modelVariant;
-        fieldScene->battle.costumes[3] = enemy->variant;
+        SetBattleUnit(fieldScene, 3, enemy);
     } else {
-        fieldScene->battle.unitParams[3] = 0;
-        fieldScene->battle.paramIds[3] = -1;
-        fieldScene->battle.modelVariants[3] = 1;
-        fieldScene->battle.costumes[3] = -1;
+        ClearBattleUnit(fieldScene, 3);
     }
     if (isEvent) {
         void *event = (void *)(Event_Get());
@@ -783,167 +814,177 @@ struct Iter {
     bool operator!=(const Iter &b) const { return n != b.n; }
 };
 
-void FieldScene_SetEnabled(FieldScene *fieldScene, unsigned char enabled, int skip)
+FORCE_INLINE void ResetBattleCamera()
 {
-    Task_SetEnabled((Task *)fieldScene, enabled);
-    Iter it;
-    for (it = Iter(((Node *)fieldScene->children)->next); it != Iter(((Node *)fieldScene->children)); ++it) {
-        if (it->obj)
-            Task_SetEnabled((Task *)it->obj, enabled);
+    if (g_Camera) {
+        g_Camera->flags |= 2;
+        GameCamera_SetRoll(g_Camera, 0.0f);
+        GameCamera_SetFov(g_Camera, 0.7853982f);
+        g_Camera->flags |= 0x10;
+        g_Camera->approachFrames = 5;
+        g_Camera->prevMode = g_Camera->mode;
+        g_Camera->mode = 1;
+        GameCamera_HaltShake(g_Camera);
     }
-    Chara_SetTaskEnabled(enabled);
-    ScreenFx_SaveOrRestore(enabled);
-    if (skip) {
-        if (enabled == 0) {
-            GameState *gameState = &g_GameState;
-            (*(u32 *)&gameState->flags) &= ~0x10;
-            (*(u32 *)&gameState->flags) |= 8;
-            Event_SetActive(1);
-            if ((*(u32 *)&gameState->flags) & 0x2000)
-                ScreenFx_StartFade(0, 0xFF000000, 1, 0);
-        }
-        return;
+}
+
+FORCE_INLINE void DefeatEnemy(FieldScene *fieldScene, Actor *actor)
+{
+    int id;
+    if (actor->assetFlags & 1) {
+        actor->stateFlags |= 0x200;
+        Actor_SetAction(actor, 0x17, 0);
+    } else {
+        actor->flags |= 0x80;
+        Actor_SetAction(actor, ACTION_DEFEATED, 0);
     }
-    if (enabled == 0) {
-        (*(u32 *)&g_GameState.flags) &= ~GAME_FIELD_ACTIVE;
-        (*(u32 *)&g_GameState.flags) |= GAME_FIELD_SUSPENDED;
-        Event_SetActive(1);
-        if ((*(u32 *)&g_GameState.flags) & GAME_BATTLE_FADE)
-            ScreenFx_StartFade(0, 0xFF000000, 1, 0);
-        return;
+    id = fieldScene->enemyRank;
+    if (id != EnemyId_GetRank(actor->charaId, actor->id)) {
+        Actor *actor = Actor_FindByKind(0);
+        if (actor)
+            actor->aiEvents |= 0x4000;
     }
-    {
-        Actor *player = Actor_FindByKind(0);
-        if (player) {
-            int anim = 0;
-            if (fieldScene->battle.outcome == 1) {
-                if ((*(u32 *)&g_GameState.flags) & GAME_BATTLE_FADE) {
-                    if (g_Save.servantHp <= 0)
-                        g_Save.servantHp = 1;
-                } else {
-                    player->blinkTime = 150;
-                    anim = 0x11;
-                    FieldStatus_Remove(3);
-                }
-            } else if (fieldScene->battle.outcome == 2) {
-                Actor *actor;
-                player->blinkTime = 150;
-                if (!((*(u32 *)&g_GameState.flags) & GAME_BATTLE_FADE))
-                    player->aiEvents |= 0x40000000;
-                actor = Actor_FindByKind(fieldScene->enemyKind);
-                if (actor) {
-                    actor->blinkTime = 150;
-                    Actor_ResetAiDash(actor);
-                }
-            } else {
-                int kind = fieldScene->enemyKind;
-                if (kind != 2 && kind != 3) {
-                    Actor *actor = Actor_FindByKind(kind);
-                    if (actor) {
-                        Actor *target;
-                        int hit;
-                        player->autoWinCount++;
-                        if (!player->partner)
-                            target = player;
-                        else
-                            target = player->partner;
-                        hit = 0;
-                        if (strcmp(actor->name, s_shab_pay_01) == 0) {
-                            player->aiEvents |= 0x10000000;
-                            hit = 1;
-                        } else if (strcmp(actor->name, s_E_RED_01) == 0) {
-                            fieldScene->redEnemyWins++;
-                            player->aiEvents |= 0x20000000;
-                            hit = 1;
-                        } else if (strcmp(actor->name, s_E_RED_02) == 0) {
-                            fieldScene->redEnemyWins++;
-                            player->aiEvents |= 0x20000000;
-                            hit = 1;
-                        } else if (strcmp(actor->name, "E_RED_03") == 0) {
-                            fieldScene->redEnemyWins++;
-                            player->aiEvents |= 0x20000000;
-                            hit = 1;
-                        }
-                        if (!hit) {
-                            if (fieldScene->battle.flags & 0x8000) {
-                                fieldScene->battle.flags &= ~0x8000;
-                                player->aiEvents |= 0x4000000;
-                            } else {
-                                if (!Actor_CompareLevel(target, actor))
-                                    player->aiEvents |= 4;
-                                else
-                                    player->aiEvents |= 1;
-                            }
-                            if (fieldScene->battle.flags & 0x200000) {
-                                fieldScene->battle.flags &= ~0x200000;
-                                player->aiEvents |= 0x8000000;
-                            }
-                        }
-                    }
-                } else {
-                    player->aiEvents |= 0x10;
-                }
-            }
-            player->flags |= 2;
-            player->primaryAction = anim;
-            player->footprintDelay = 4;
-            if (player->partner) {
-                player->partner->flags |= 2;
-                player->partner->primaryAction = anim;
-                player->partner->footprintDelay = 4;
-            }
-            player->autoBattleTimer += 3;
+}
+
+FORCE_INLINE void ResumeEnemy(FieldScene *fieldScene, Actor *actor)
+{
+    if (actor) {
+        if (fieldScene->battle.outcome)
+            actor->safeTime = 0;
+        if (!(actor->flags & 0x20000000) && !fieldScene->battle.outcome) {
+            DefeatEnemy(fieldScene, actor);
         }
     }
-    {
-        int kind = fieldScene->enemyKind;
-        if (kind == 2 || kind == 3) {
-            int anim = 0;
-            int blinkTime = 0;
-            Actor *actor = Actor_FindByKind(2);
-            if (actor) {
-                if (!fieldScene->battle.outcome) {
-                    anim = 0x11;
-                    if (!((*(u32 *)&g_GameState.flags) & GAME_BATTLE_FADE))
-                        blinkTime = 150;
-                } else {
-                    actor->aiEvents |= 0x10;
-                }
-                if (blinkTime)
-                    actor->blinkTime = blinkTime;
-                actor->flags |= 2;
-                actor->primaryAction = anim;
-                if (actor->partner) {
-                    if (blinkTime)
-                        actor->partner->blinkTime = blinkTime;
-                    actor->partner->flags |= 2;
-                    actor->partner->primaryAction = anim;
-                }
-            }
+}
+
+FORCE_INLINE void ResumeChaser(FieldScene *fieldScene)
+{
+    int anim = 0;
+    int blinkTime = 0;
+    Actor *actor = Actor_FindByKind(2);
+    if (actor) {
+        if (!fieldScene->battle.outcome) {
+            anim = 0x11;
+            if (!((*(u32 *)&g_GameState.flags) & GAME_BATTLE_FADE))
+                blinkTime = 150;
         } else {
+            actor->aiEvents |= 0x10;
+        }
+        if (blinkTime)
+            actor->blinkTime = blinkTime;
+        actor->flags |= 2;
+        actor->primaryAction = anim;
+        if (actor->partner) {
+            if (blinkTime)
+                actor->partner->blinkTime = blinkTime;
+            actor->partner->flags |= 2;
+            actor->partner->primaryAction = anim;
+        }
+    }
+}
+
+FORCE_INLINE void RewardPlayer(FieldScene *fieldScene, Actor *player, Actor *actor, Actor *target)
+{
+    int isSpecial = 0;
+    if (strcmp(actor->name, s_shab_pay_01) == 0) {
+        player->aiEvents |= 0x10000000;
+        isSpecial = 1;
+    } else if (strcmp(actor->name, s_E_RED_01) == 0) {
+        fieldScene->redEnemyWins++;
+        player->aiEvents |= 0x20000000;
+        isSpecial = 1;
+    } else if (strcmp(actor->name, s_E_RED_02) == 0) {
+        fieldScene->redEnemyWins++;
+        player->aiEvents |= 0x20000000;
+        isSpecial = 1;
+    } else if (strcmp(actor->name, "E_RED_03") == 0) {
+        fieldScene->redEnemyWins++;
+        player->aiEvents |= 0x20000000;
+        isSpecial = 1;
+    }
+    if (!isSpecial) {
+        if (fieldScene->battle.flags & 0x8000) {
+            fieldScene->battle.flags &= ~0x8000;
+            player->aiEvents |= 0x4000000;
+        } else {
+            if (!Actor_CompareLevel(target, actor))
+                player->aiEvents |= 4;
+            else
+                player->aiEvents |= 1;
+        }
+        if (fieldScene->battle.flags & 0x200000) {
+            fieldScene->battle.flags &= ~0x200000;
+            player->aiEvents |= 0x8000000;
+        }
+    }
+}
+
+FORCE_INLINE void WinFieldBattle(FieldScene *fieldScene, Actor *player, Actor *actor)
+{
+    Actor *target;
+    player->autoWinCount++;
+    if (!player->partner)
+        target = player;
+    else
+        target = player->partner;
+    RewardPlayer(fieldScene, player, actor, target);
+}
+
+FORCE_INLINE void ResumePlayer(FieldScene *fieldScene, Actor *player)
+{
+    int anim = 0;
+    if (fieldScene->battle.outcome == 1) {
+        if ((*(u32 *)&g_GameState.flags) & GAME_BATTLE_FADE) {
+            if (g_Save.servantHp <= 0)
+                g_Save.servantHp = 1;
+        } else {
+            player->blinkTime = 150;
+            anim = 0x11;
+            FieldStatus_Remove(3);
+        }
+    } else if (fieldScene->battle.outcome == 2) {
+        Actor *actor;
+        player->blinkTime = 150;
+        if (!((*(u32 *)&g_GameState.flags) & GAME_BATTLE_FADE))
+            player->aiEvents |= 0x40000000;
+        actor = Actor_FindByKind(fieldScene->enemyKind);
+        if (actor) {
+            actor->blinkTime = 150;
+            Actor_ResetAiDash(actor);
+        }
+    } else {
+        int kind = fieldScene->enemyKind;
+        if (kind != 2 && kind != 3) {
             Actor *actor = Actor_FindByKind(kind);
             if (actor) {
-                if (fieldScene->battle.outcome)
-                    actor->safeTime = 0;
-                if (!(actor->flags & 0x20000000) && !fieldScene->battle.outcome) {
-                    int id;
-                    if (actor->assetFlags & 1) {
-                        actor->stateFlags |= 0x200;
-                        Actor_SetAction(actor, 0x17, 0);
-                    } else {
-                        actor->flags |= 0x80;
-                        Actor_SetAction(actor, ACTION_DEFEATED, 0);
-                    }
-                    id = fieldScene->enemyRank;
-                    if (id != EnemyId_GetRank(actor->charaId, actor->id)) {
-                        Actor *actor = Actor_FindByKind(0);
-                        if (actor)
-                            actor->aiEvents |= 0x4000;
-                    }
-                }
+                WinFieldBattle(fieldScene, player, actor);
             }
+        } else {
+            player->aiEvents |= 0x10;
         }
     }
+    player->flags |= 2;
+    player->primaryAction = anim;
+    player->footprintDelay = 4;
+    if (player->partner) {
+        player->partner->flags |= 2;
+        player->partner->primaryAction = anim;
+        player->partner->footprintDelay = 4;
+    }
+    player->autoBattleTimer += 3;
+}
+
+FORCE_INLINE void SuspendField()
+{
+    (*(u32 *)&g_GameState.flags) &= ~GAME_FIELD_ACTIVE;
+    (*(u32 *)&g_GameState.flags) |= GAME_FIELD_SUSPENDED;
+    Event_SetActive(1);
+    if ((*(u32 *)&g_GameState.flags) & GAME_BATTLE_FADE)
+        ScreenFx_StartFade(0, 0xFF000000, 1, 0);
+}
+
+FORCE_INLINE void ResumeField()
+{
     (*(u32 *)&g_GameState.flags) &= ~GAME_FIELD_SUSPENDED;
     (*(u32 *)&g_GameState.flags) &= ~GAME_BATTLE_PENDING;
     if ((*(u32 *)&g_GameState.flags) & GAME_BATTLE_FADE) {
@@ -957,16 +998,37 @@ void FieldScene_SetEnabled(FieldScene *fieldScene, unsigned char enabled, int sk
     } else {
         (*(u32 *)&g_GameState.flags) |= 0x30;
     }
-    if (g_Camera) {
-        g_Camera->flags |= 2;
-        GameCamera_SetRoll(g_Camera, 0.0f);
-        GameCamera_SetFov(g_Camera, 0.7853982f);
-        g_Camera->flags |= 0x10;
-        g_Camera->approachFrames = 5;
-        g_Camera->prevMode = g_Camera->mode;
-        g_Camera->mode = 1;
-        GameCamera_HaltShake(g_Camera);
+}
+
+void FieldScene_SetEnabled(FieldScene *fieldScene, unsigned char enabled, int skip)
+{
+    Task_SetEnabled((Task *)fieldScene, enabled);
+    Iter it;
+    for (it = Iter(((Node *)fieldScene->children)->next); it != Iter(((Node *)fieldScene->children)); ++it) {
+        if (it->obj)
+            Task_SetEnabled((Task *)it->obj, enabled);
     }
+    Chara_SetTaskEnabled(enabled);
+    ScreenFx_SaveOrRestore(enabled);
+    if (skip) {
+        if (enabled == 0)
+            SuspendField();
+        return;
+    }
+    if (enabled == 0) {
+        SuspendField();
+        return;
+    }
+    Actor *player = Actor_FindByKind(0);
+    if (player)
+        ResumePlayer(fieldScene, player);
+    int kind = fieldScene->enemyKind;
+    if (kind == 2 || kind == 3)
+        ResumeChaser(fieldScene);
+    else
+        ResumeEnemy(fieldScene, Actor_FindByKind(kind));
+    ResumeField();
+    ResetBattleCamera();
     ActorMgr_ExpireTimers();
     if (!FieldTrap_IsPoisonOn())
         FieldStatus_Remove(3);

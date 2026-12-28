@@ -51,6 +51,7 @@
 #include "game/vec.h"
 #include "game/vfpu_funcs.h"
 #include "game/zoom_blur.h"
+#include "game/force_inline.h"
 
 extern "C" {
 extern Vec4 g_ParticleQuadCorners[4];
@@ -1310,6 +1311,61 @@ static inline void SetPos(TexColorVertex *vertex, float x, float y, float z)
     vertex->z = z;
 }
 
+FORCE_INLINE void SetScreenMatrices(Mat44A &m1, Mat44A &m2, Mat44A &world, Vec3WA &at, Vec3WA &eye, Vec3WA &up)
+{
+    Set(&at, 0.0f, 0.0f, 0.0f);
+    Set(&eye, 0.0f, 0.0f, 1.0f);
+    Set(&up, 0.0f, 1.0f, 0.0f);
+    Vfpu_Mat4Identity(&m2);
+    sceVfpuOrthoMatrix(&m2, 0.0f, 480.0f, 272.0f, 0.0f, 0.01f, 3000.0f);
+    sceGuSetMatrix(0, &m2);
+    Vfpu_Mat4Identity(&m1);
+    Vfpu_Mat4LookAt(&m1, &eye, &at, &up);
+    sceGuSetMatrix(1, &m1);
+    Vfpu_Mat4Identity(&world);
+    sceGuSetMatrix(2, &world);
+}
+
+FORCE_INLINE void SetBurstBlend(int blend, int one, int two)
+{
+    if (blend == 0)
+        sceGuBlendFunc(0, 2, 3, 0, 0);
+    else if (blend == one)
+        sceGuBlendFunc(0, 2, 10, 0, -1);
+    else if (blend == two)
+        sceGuBlendFunc(2, 2, 10, 0, -1);
+    else if (blend == 3)
+        sceGuBlendFunc(0, 2, 1, 0, 0);
+}
+
+FORCE_INLINE void SetCenterVertex(TexColorVertex *cur, Vec3 &screenPos, float iu, float iv, float a, float b, float d,
+    float rx, float ry, unsigned char *c, unsigned int color)
+{
+    cur->x = screenPos.x;
+    cur->y = screenPos.y;
+    cur->z = 0.0f;
+    cur->u = cur->x * iu;
+    cur->v = cur->y * iv;
+    cur->u += Vfpu_Sinf(Math_DegToRad(a)) * rx * b;
+    cur->v += Vfpu_Cosf(Math_DegToRad(a)) * ry * d;
+    color = c[1] << 8 | c[0];
+    color |= c[3] << 24;
+    color |= c[2] << 16;
+    cur->color = color;
+    cur->u *= 0.9375f;
+    cur->v *= 0.53125f;
+}
+
+FORCE_INLINE void CloseBurst(TexColorVertex *cur, TexColorVertex *vertex)
+{
+    cur->x = vertex[1].x;
+    cur->y = vertex[1].y;
+    cur->z = 0.0f;
+    cur->u = vertex[1].u;
+    cur->v = vertex[1].v;
+    cur->color = vertex[1].color;
+}
+
 void Particle_DrawBurst(Particle *particle, Emitter *emitter, int arg2)
 {
     Mat44A m0, m1, m2, world;
@@ -1393,26 +1449,9 @@ void Particle_DrawBurst(Particle *particle, Emitter *emitter, int arg2)
     cur = vertex;
     for (i = 0, cur = vertex; i < vertexCount; i++, cur++) {
         if (i == 0) {
-            cur->x = screenPos.x;
-            cur->y = screenPos.y;
-            cur->z = 0.0f;
-            cur->u = cur->x * iu;
-            cur->v = cur->y * iv;
-            cur->u += Vfpu_Sinf(Math_DegToRad(a)) * rx * b;
-            cur->v += Vfpu_Cosf(Math_DegToRad(a)) * ry * d;
-            color = c[1] << 8 | c[0];
-            color |= c[3] << 24;
-            color |= c[2] << 16;
-            cur->color = color;
-            cur->u *= 0.9375f;
-            cur->v *= 0.53125f;
+            SetCenterVertex(cur, screenPos, iu, iv, a, b, d, rx, ry, c, color);
         } else if (i == vertexCount - 1) {
-            cur->x = vertex[1].x;
-            cur->y = vertex[1].y;
-            cur->z = 0.0f;
-            cur->u = vertex[1].u;
-            cur->v = vertex[1].v;
-            cur->color = vertex[1].color;
+            CloseBurst(cur, vertex);
         } else {
             float s, k;
             s = Vfpu_Sinf(Math_DegToRad(angle));
@@ -1426,26 +1465,9 @@ void Particle_DrawBurst(Particle *particle, Emitter *emitter, int arg2)
             cur->v *= 0.53125f;
         }
     }
-    Set(&at, 0.0f, 0.0f, 0.0f);
-    Set(&eye, 0.0f, 0.0f, 1.0f);
-    Set(&up, 0.0f, 1.0f, 0.0f);
-    Vfpu_Mat4Identity(&m2);
-    sceVfpuOrthoMatrix(&m2, 0.0f, 480.0f, 272.0f, 0.0f, 0.01f, 3000.0f);
-    sceGuSetMatrix(0, &m2);
-    Vfpu_Mat4Identity(&m1);
-    Vfpu_Mat4LookAt(&m1, &eye, &at, &up);
-    sceGuSetMatrix(1, &m1);
-    Vfpu_Mat4Identity(&world);
-    sceGuSetMatrix(2, &world);
+    SetScreenMatrices(m1, m2, world, at, eye, up);
     blend = ColorKeys_GetBlend(emitter->colorKeys);
-    if (blend == 0)
-        sceGuBlendFunc(0, 2, 3, 0, 0);
-    else if (blend == one)
-        sceGuBlendFunc(0, 2, 10, 0, -1);
-    else if (blend == two)
-        sceGuBlendFunc(2, 2, 10, 0, -1);
-    else if (blend == 3)
-        sceGuBlendFunc(0, 2, 1, 0, 0);
+    SetBurstBlend(blend, one, two);
     sceGuEnable(4);
     sceGuTexOffset(0.0f, 0.0f);
     sceGuTexWrap(0, 0);

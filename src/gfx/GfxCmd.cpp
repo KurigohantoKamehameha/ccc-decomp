@@ -16,6 +16,7 @@
 #include "game/texture.h"
 #include "game/vec.h"
 #include "game/vfpu_funcs.h"
+#include "game/force_inline.h"
 
 extern "C" {
 extern void (*g_GfxCmdHandlers[])(GfxCmd *);
@@ -412,52 +413,9 @@ typedef struct Vtx {
     float z;
 } Vtx;
 
-int GfxCmd_RunSprite(GfxSpriteCmd *gfxSpriteCmd)
+FORCE_INLINE void FlipSprite(Vtx *vertex, int flip)
 {
-    Vtx *vertex = (Vtx *)sceGuGetMemory(0x40);
-    TexRef *tex = (TexRef *)Gfx_UseTexture(gfxSpriteCmd->texture);
-    float width, height;
-    if (!tex) {
-        return 1;
-    }
-    Gfx_BindTexture(tex, gfxSpriteCmd->blend, gfxSpriteCmd->texture);
-    width = (float)tex->halfWidth * gfxSpriteCmd->scaleX;
-    height = (float)tex->halfHeight * gfxSpriteCmd->scaleY;
-    vertex[0].x = -width;
-    vertex[0].y = -height;
-    vertex[0].z = 0.0f;
-    vertex[1].x = width;
-    vertex[1].y = -height;
-    vertex[1].z = 0.0f;
-    vertex[2].x = -width;
-    vertex[2].y = height;
-    vertex[2].z = 0.0f;
-    vertex[3].x = width;
-    vertex[3].y = height;
-    vertex[3].z = 0.0f;
-    if (gfxSpriteCmd->rotation != 0.0f) {
-        Gfx_RotatePoint(&vertex[0].x, &vertex[0].y, gfxSpriteCmd->rotation);
-        Gfx_RotatePoint(&vertex[1].x, &vertex[1].y, gfxSpriteCmd->rotation);
-        Gfx_RotatePoint(&vertex[2].x, &vertex[2].y, gfxSpriteCmd->rotation);
-        Gfx_RotatePoint(&vertex[3].x, &vertex[3].y, gfxSpriteCmd->rotation);
-    }
-    vertex[0].x += gfxSpriteCmd->centerX;
-    vertex[0].y += gfxSpriteCmd->centerY;
-    vertex[1].x += gfxSpriteCmd->centerX;
-    vertex[1].y += gfxSpriteCmd->centerY;
-    vertex[2].x += gfxSpriteCmd->centerX;
-    vertex[2].y += gfxSpriteCmd->centerY;
-    vertex[3].x += gfxSpriteCmd->centerX;
-    vertex[3].y += gfxSpriteCmd->centerY;
-    vertex[0].u = 0;
-    vertex[0].v = 0;
-    vertex[1].u = tex->width;
-    vertex[1].v = 0;
-    vertex[2].u = 0;
-    vertex[2].v = tex->height;
-    vertex[3].u = tex->width;
-    vertex[3].v = tex->height;
-    switch (gfxSpriteCmd->flip) {
+    switch (flip) {
     case 1: {
         float u0 = vertex[0].u;
         float v0 = vertex[0].v;
@@ -510,6 +468,69 @@ int GfxCmd_RunSprite(GfxSpriteCmd *gfxSpriteCmd)
         break;
     }
     }
+}
+
+FORCE_INLINE void MoveSprite(Vtx *vertex, GfxSpriteCmd *gfxSpriteCmd)
+{
+    vertex[0].x += gfxSpriteCmd->centerX;
+    vertex[0].y += gfxSpriteCmd->centerY;
+    vertex[1].x += gfxSpriteCmd->centerX;
+    vertex[1].y += gfxSpriteCmd->centerY;
+    vertex[2].x += gfxSpriteCmd->centerX;
+    vertex[2].y += gfxSpriteCmd->centerY;
+    vertex[3].x += gfxSpriteCmd->centerX;
+    vertex[3].y += gfxSpriteCmd->centerY;
+}
+
+FORCE_INLINE void SetCorners(Vtx *vertex, float width, float height)
+{
+    vertex[0].x = -width;
+    vertex[0].y = -height;
+    vertex[0].z = 0.0f;
+    vertex[1].x = width;
+    vertex[1].y = -height;
+    vertex[1].z = 0.0f;
+    vertex[2].x = -width;
+    vertex[2].y = height;
+    vertex[2].z = 0.0f;
+    vertex[3].x = width;
+    vertex[3].y = height;
+    vertex[3].z = 0.0f;
+}
+
+FORCE_INLINE void RotateSprite(Vtx *vertex, GfxSpriteCmd *gfxSpriteCmd)
+{
+    Gfx_RotatePoint(&vertex[0].x, &vertex[0].y, gfxSpriteCmd->rotation);
+    Gfx_RotatePoint(&vertex[1].x, &vertex[1].y, gfxSpriteCmd->rotation);
+    Gfx_RotatePoint(&vertex[2].x, &vertex[2].y, gfxSpriteCmd->rotation);
+    Gfx_RotatePoint(&vertex[3].x, &vertex[3].y, gfxSpriteCmd->rotation);
+}
+
+int GfxCmd_RunSprite(GfxSpriteCmd *gfxSpriteCmd)
+{
+    Vtx *vertex = (Vtx *)sceGuGetMemory(0x40);
+    TexRef *tex = (TexRef *)Gfx_UseTexture(gfxSpriteCmd->texture);
+    float width, height;
+    if (!tex) {
+        return 1;
+    }
+    Gfx_BindTexture(tex, gfxSpriteCmd->blend, gfxSpriteCmd->texture);
+    width = (float)tex->halfWidth * gfxSpriteCmd->scaleX;
+    height = (float)tex->halfHeight * gfxSpriteCmd->scaleY;
+    SetCorners(vertex, width, height);
+    if (gfxSpriteCmd->rotation != 0.0f) {
+        RotateSprite(vertex, gfxSpriteCmd);
+    }
+    MoveSprite(vertex, gfxSpriteCmd);
+    vertex[0].u = 0;
+    vertex[0].v = 0;
+    vertex[1].u = tex->width;
+    vertex[1].v = 0;
+    vertex[2].u = 0;
+    vertex[2].v = tex->height;
+    vertex[3].u = tex->width;
+    vertex[3].v = tex->height;
+    FlipSprite(vertex, gfxSpriteCmd->flip);
     sceGuColor(gfxSpriteCmd->color);
     sceGuDrawArray(4, (void *)0x800182, 4, 0, vertex);
     return 1;
@@ -603,6 +624,39 @@ inline void Normalize(Vec2WA &o, const Vec2WA &v)
     Normalize(t, v);                                                                                                   \
     v = t;
 
+FORCE_INLINE int TileBytes(int format, int tileSize)
+{
+    switch (format) {
+    case 4:
+        return (tileSize >> 1) * tileSize;
+    case 5:
+        return tileSize * tileSize;
+    default:
+        return tileSize * tileSize * 4;
+    }
+}
+
+FORCE_INLINE void PlaceTile(RunTiledImageVtx *verts, int n, int i1, int i2, int i3, float px, float py, float nx,
+    float ux, float uy, float vx, float dy)
+{
+    verts[n].x = px;
+    verts[n].y = py;
+    verts[i1].x = nx;
+    verts[i1].y = verts[n].y + uy;
+    verts[i2].x = px + vx;
+    verts[i2].y = verts[n].y + dy;
+    verts[i3].x = verts[i1].x + vx;
+    verts[i3].y = verts[i2].y + uy;
+}
+
+FORCE_INLINE void FlattenTile(RunTiledImageVtx *verts, int n, int i1, int i2, int i3)
+{
+    verts[n].z = 0.0f;
+    verts[i1].z = 0.0f;
+    verts[i2].z = 0.0f;
+    verts[i3].z = 0.0f;
+}
+
 int GfxCmd_RunTiledImage(GfxTiledImageCmd *layer)
 {
     Vec2 d;
@@ -630,17 +684,7 @@ int GfxCmd_RunTiledImage(GfxTiledImageCmd *layer)
     RunTiledImageVtx *verts = (RunTiledImageVtx *)sceGuGetMemory(map->count * 64);
     int bytes;
     int tileSize = map->size;
-    switch (texRef->texture->image->format) {
-    case 4:
-        bytes = (tileSize >> 1) * tileSize;
-        break;
-    case 5:
-        bytes = tileSize * tileSize;
-        break;
-    default:
-        bytes = tileSize * tileSize * 4;
-        break;
-    }
+    bytes = TileBytes(texRef->texture->image->format, tileSize);
     Gfx_BindTexture(texRef, layer->pal, layer->id);
     d.x = layer->b.x - layer->a.x;
     d.y = layer->b.y - layer->a.y;
@@ -681,20 +725,10 @@ int GfxCmd_RunTiledImage(GfxTiledImageCmd *layer)
                 float nx = px + ux;
                 if (tile != -1) {
                     int i1 = n + 1, i2 = n + 2, i3 = n + 3;
-                    verts[n].z = 0.0f;
-                    verts[i1].z = 0.0f;
-                    verts[i2].z = 0.0f;
-                    verts[i3].z = 0.0f;
+                    FlattenTile(verts, n, i1, i2, i3);
                     verts[i1].v = verts[n].v = verts[i2].u = verts[n].u = map->size;
                     verts[i3].v = verts[i2].v = verts[i3].u = verts[i1].u = 0;
-                    verts[n].x = px;
-                    verts[n].y = py;
-                    verts[i1].x = nx;
-                    verts[i1].y = verts[n].y + uy;
-                    verts[i2].x = px + vx;
-                    verts[i2].y = verts[n].y + dy;
-                    verts[i3].x = verts[i1].x + vx;
-                    verts[i3].y = verts[i2].y + uy;
+                    PlaceTile(verts, n, i1, i2, i3, px, py, nx, ux, uy, vx, dy);
                     int tileOff = bytes * tile;
                     if (lastOff != tileOff) {
                         sceGuTexImage(0, map->size, map->size, map->size, data + tileOff);

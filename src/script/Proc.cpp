@@ -25,6 +25,7 @@
 #include "game/shadow_funcs.h"
 #include "game/vec.h"
 #include "game/vec_ops.h"
+#include "game/force_inline.h"
 
 using namespace vec_ops;
 
@@ -99,6 +100,83 @@ void Proc_UpdatePositions(void)
     }
 }
 
+FORCE_INLINE void DespawnIfDone(Actor *actor)
+{
+    bool despawn = false;
+    if ((actor->flags & ACTOR_DESPAWN_WHEN_CULLED) && (actor->respawnTime == 60 || Event_IsActive()))
+        despawn = true;
+    if (actor->flags & ACTOR_DESPAWN)
+        despawn = true;
+    if (despawn) {
+        Actor_DeleteEffect(actor);
+        actor->respawnTime = actor->respawnEvent;
+        actor->flags |= ACTOR_WAITING_RESPAWN;
+        actor->flags &= ~ACTOR_DESPAWN;
+        ActorMgr_Unlink(actor);
+    }
+}
+
+FORCE_INLINE void CullByCamera(Actor *actor, Camera *camera, Vec4A &sphere)
+{
+    Model_GetBoundSphere(&actor->model, (Vec3 *)&sphere, &sphere.w);
+    sphere.w *= actor->settings->modelScale;
+    sphere.x *= actor->settings->modelScale;
+    sphere.y *= actor->settings->modelScale;
+    sphere.z *= actor->settings->modelScale;
+    sphere.x += actor->position.x;
+    sphere.y += actor->position.y;
+    sphere.z += actor->position.z;
+    if (!Camera_TestSphere(camera, &sphere, sphere.w))
+        actor->flags |= ACTOR_CULLED;
+}
+
+FORCE_INLINE void CullActor(Actor *actor, Vec3A &eye)
+{
+    if (!(actor->flags & ACTOR_DEFEATED) && !actor->safeTime) {
+        if (actor->fadeStep == 5 && (!(Field_GetFlags() & 0x800000) || !Event_IsActive()))
+            actor->flags |= ACTOR_CULLED;
+        else if (!(actor->stateFlags & ACTOR_STATE_NO_CULLING)) {
+            Camera *camera = &g_Camera->camera;
+            bool testCamera = true;
+            if (g_GameState.flags & GAME_DUNGEON) {
+                Vec3A offset;
+                Sub(offset, eye, *(Vec3A *)&actor->position);
+                if (LengthSquared(offset) < 36.0f || (actor->aiFlags & 1))
+                    testCamera = false;
+            }
+            if (testCamera) {
+                Vec4A sphere;
+                CullByCamera(actor, camera, sphere);
+            }
+        }
+    }
+}
+
+FORCE_INLINE void CountCulledFrames(Actor *actor)
+{
+    if (actor->flags & ACTOR_DESPAWN_WHEN_CULLED) {
+        if ((actor->flags & ACTOR_CULLED) || actor->fadeStep == 5)
+            actor->respawnTime++;
+        else
+            actor->respawnTime = 0;
+    }
+}
+
+FORCE_INLINE void GetCameraTarget(Vec3A &eye)
+{
+    Actor *target = Actor_FindByKind(g_Camera->actorKind);
+    if (target)
+        Actor_GetPos(target, &eye);
+    else {
+        Vec3A targetPos;
+        Vec3A *pt = &targetPos;
+        targetPos.x = g_Camera->target.x;
+        targetPos.y = g_Camera->target.y;
+        targetPos.z = g_Camera->target.z;
+        eye = targetPos;
+    }
+}
+
 void Proc_UpdateInput(void)
 {
     ActorLink *head;
@@ -126,32 +204,11 @@ void Proc_UpdateInput(void)
             node = node->next;
             if (actor->stateFlags & ACTOR_STATE_DISABLED)
                 continue;
-            bool despawn = false;
-            if ((actor->flags & ACTOR_DESPAWN_WHEN_CULLED) && (actor->respawnTime == 60 || Event_IsActive()))
-                despawn = true;
-            if (actor->flags & ACTOR_DESPAWN)
-                despawn = true;
-            if (despawn) {
-                Actor_DeleteEffect(actor);
-                actor->respawnTime = actor->respawnEvent;
-                actor->flags |= ACTOR_WAITING_RESPAWN;
-                actor->flags &= ~ACTOR_DESPAWN;
-                ActorMgr_Unlink(actor);
-            }
+            DespawnIfDone(actor);
         }
     }
     Vec3A eye;
-    Actor *target = Actor_FindByKind(g_Camera->actorKind);
-    if (target)
-        Actor_GetPos(target, &eye);
-    else {
-        Vec3A targetPos;
-        Vec3A *pt = &targetPos;
-        targetPos.x = g_Camera->target.x;
-        targetPos.y = g_Camera->target.y;
-        targetPos.z = g_Camera->target.z;
-        eye = targetPos;
-    }
+    GetCameraTarget(eye);
     for (i = 0; i < 4; i++) {
         ActorLink *head = &g_ActorMgr[i].node;
         for (node = head->next; node != head; node = node->next) {
@@ -171,41 +228,10 @@ void Proc_UpdateInput(void)
                 actor->nextHidden = 0;
             }
             actor->stateFlags &= ~ACTOR_STATE_JUST_VISIBLE;
-            if (!(actor->flags & ACTOR_DEFEATED) && !actor->safeTime) {
-                if (actor->fadeStep == 5 && (!(Field_GetFlags() & 0x800000) || !Event_IsActive()))
-                    actor->flags |= ACTOR_CULLED;
-                else if (!(actor->stateFlags & ACTOR_STATE_NO_CULLING)) {
-                    Camera *camera = &g_Camera->camera;
-                    bool testCamera = true;
-                    if (g_GameState.flags & GAME_DUNGEON) {
-                        Vec3A offset;
-                        Sub(offset, eye, *(Vec3A *)&actor->position);
-                        if (LengthSquared(offset) < 36.0f || (actor->aiFlags & 1))
-                            testCamera = false;
-                    }
-                    if (testCamera) {
-                        Vec4A sphere;
-                        Model_GetBoundSphere(&actor->model, (Vec3 *)&sphere, &sphere.w);
-                        sphere.w *= actor->settings->modelScale;
-                        sphere.x *= actor->settings->modelScale;
-                        sphere.y *= actor->settings->modelScale;
-                        sphere.z *= actor->settings->modelScale;
-                        sphere.x += actor->position.x;
-                        sphere.y += actor->position.y;
-                        sphere.z += actor->position.z;
-                        if (!Camera_TestSphere(camera, &sphere, sphere.w))
-                            actor->flags |= ACTOR_CULLED;
-                    }
-                }
-            }
+            CullActor(actor, eye);
             if ((oldFlags & ACTOR_CULLED) && !(actor->flags & ACTOR_CULLED))
                 actor->stateFlags |= ACTOR_STATE_JUST_VISIBLE;
-            if (actor->flags & ACTOR_DESPAWN_WHEN_CULLED) {
-                if ((actor->flags & ACTOR_CULLED) || actor->fadeStep == 5)
-                    actor->respawnTime++;
-                else
-                    actor->respawnTime = 0;
-            }
+            CountCulledFrames(actor);
             if (!g_GameState.pauseMode)
                 Actor_UpdateButtons(actor);
             actor->prevPosition = actor->position;
@@ -228,6 +254,79 @@ inline void SetAlpha(Actor *actor, float alpha)
 {
     actor->model.flags |= 0x40;
     actor->model.alpha = (int)(alpha * 255.0f);
+}
+
+FORCE_INLINE void CountDownTimers(Actor *actor)
+{
+    if (!actor->hidden) {
+        if (actor->blinkTime && !(actor->options & 0x580))
+            actor->blinkTime--;
+        if (actor->firstLock && !(actor->options & 0x40))
+            actor->firstLock--;
+        if (actor->secondLock && !(actor->options & 0x2000))
+            actor->secondLock--;
+        if ((actor->stateFlags & ACTOR_STATE_INVISIBLE) && actor->reappearDelay) {
+            actor->reappearDelay--;
+            if (!actor->reappearDelay)
+                Actor_Reappear(actor);
+        }
+        if ((actor->options & 0x8000) && actor->safeTime)
+            actor->safeTime--;
+        if (actor->frameCounter < 18000)
+            actor->frameCounter++;
+    }
+}
+
+FORCE_INLINE void UpdateShadow(Actor *actor)
+{
+    if ((g_GameState.flags & GAME_DUNGEON) && !(g_GameState.flags & 0x80))
+        return;
+    if (actor->flags & ACTOR_NO_SHADOW)
+        return;
+    if (actor->fadeStep == 5)
+        return;
+    if (!BgField_GetShadowCollision())
+        return;
+    if (!actor->effect)
+        return;
+    bool draw = false;
+    if (actor->kind == 0)
+        draw = true;
+    else if (((*(int *)&g_FrameIndex) + actor->kind) % 10 == 0 || !(*(int *)actor->effect & 1))
+        draw = true;
+    else if ((actor->moveFlags & (ACTOR_MOVE_POSITION | ACTOR_MOVE_TURN)) ||
+             (actor->flags & ACTOR_PLAYING_FIXED_MOTION) || actor->action)
+        draw = true;
+    if (!draw && !(actor->flags & ACTOR_REDRAW_SHADOW))
+        return;
+    float alpha = actor->model.alpha / 255.0f;
+    actor->flags &= ~ACTOR_REDRAW_SHADOW;
+    actor->model.alpha = 255;
+    actor->model.flags |= 0x40;
+    {
+        unsigned color = 0x20FFFFFF;
+        Shadow_RenderModel((Shadow *)actor->effect, (ShadowView *)&actor->right, color);
+    }
+    SetAlpha(actor, alpha);
+}
+
+FORCE_INLINE void RevealMinimap()
+{
+    if (g_GameState.flags & GAME_DUNGEON) {
+        Actor *player = Actor_FindByKind(0);
+        if (player)
+            Minimap_RevealAround((Minimap *)BgField_GetMap(), (Vec3 *)&player->position, g_GameState.area);
+    }
+}
+
+FORCE_INLINE float NearDistance(Actor *actor)
+{
+    ActorSettings *settings = actor->settings;
+    float radius = settings->radius;
+    float nearDistance = radius / 0.35;
+    if (nearDistance > radius * 2.0f)
+        nearDistance = radius * 2.0f;
+    return nearDistance;
 }
 
 void Proc_UpdateCollisions(void)
@@ -285,23 +384,7 @@ void Proc_UpdateCollisions(void)
         head = &g_ActorMgr[i].node;
         for (node = head->next; node != head; node = node->next) {
             actor = node->actor;
-            if (!actor->hidden) {
-                if (actor->blinkTime && !(actor->options & 0x580))
-                    actor->blinkTime--;
-                if (actor->firstLock && !(actor->options & 0x40))
-                    actor->firstLock--;
-                if (actor->secondLock && !(actor->options & 0x2000))
-                    actor->secondLock--;
-                if ((actor->stateFlags & ACTOR_STATE_INVISIBLE) && actor->reappearDelay) {
-                    actor->reappearDelay--;
-                    if (!actor->reappearDelay)
-                        Actor_Reappear(actor);
-                }
-                if ((actor->options & 0x8000) && actor->safeTime)
-                    actor->safeTime--;
-                if (actor->frameCounter < 18000)
-                    actor->frameCounter++;
-            }
+            CountDownTimers(actor);
             if (actor->stateFlags & ACTOR_STATE_DISABLED)
                 continue;
             bool hide = false;
@@ -315,11 +398,7 @@ void Proc_UpdateCollisions(void)
             }
             bool fade = false;
             if (!Event_Get()) {
-                ActorSettings *settings = actor->settings;
-                float radius = settings->radius;
-                float nearDistance = radius / 0.35;
-                if (nearDistance > radius * 2.0f)
-                    nearDistance = radius * 2.0f;
+                float nearDistance = NearDistance(actor);
                 if (LengthSquared(pos) < nearDistance * nearDistance) {
                     actor->stateFlags |= ACTOR_STATE_NEAR_CAMERA;
                     hide = true;
@@ -383,35 +462,7 @@ void Proc_UpdateCollisions(void)
             Actor_UpdateBlink(actor);
             for (int slot = 0; slot < 4; slot++)
                 PaletteAnim_Update(&actor->paletteAnims[slot]);
-            if ((g_GameState.flags & GAME_DUNGEON) && !(g_GameState.flags & 0x80))
-                continue;
-            if (actor->flags & ACTOR_NO_SHADOW)
-                continue;
-            if (actor->fadeStep == 5)
-                continue;
-            if (!BgField_GetShadowCollision())
-                continue;
-            if (!actor->effect)
-                continue;
-            bool draw = false;
-            if (actor->kind == 0)
-                draw = true;
-            else if (((*(int *)&g_FrameIndex) + actor->kind) % 10 == 0 || !(*(int *)actor->effect & 1))
-                draw = true;
-            else if ((actor->moveFlags & (ACTOR_MOVE_POSITION | ACTOR_MOVE_TURN)) ||
-                     (actor->flags & ACTOR_PLAYING_FIXED_MOTION) || actor->action)
-                draw = true;
-            if (!draw && !(actor->flags & ACTOR_REDRAW_SHADOW))
-                continue;
-            float alpha = actor->model.alpha / 255.0f;
-            actor->flags &= ~ACTOR_REDRAW_SHADOW;
-            actor->model.alpha = 255;
-            actor->model.flags |= 0x40;
-            {
-                unsigned color = 0x20FFFFFF;
-                Shadow_RenderModel((Shadow *)actor->effect, (ShadowView *)&actor->right, color);
-            }
-            SetAlpha(actor, alpha);
+            UpdateShadow(actor);
         }
     }
     GameCamera_ApplyViewport(g_Camera, 0);
@@ -431,11 +482,7 @@ void Proc_UpdateCollisions(void)
                 actor->footprintDelay--;
         }
     }
-    if (g_GameState.flags & GAME_DUNGEON) {
-        Actor *player = Actor_FindByKind(0);
-        if (player)
-            Minimap_RevealAround((Minimap *)BgField_GetMap(), (Vec3 *)&player->position, g_GameState.area);
-    }
+    RevealMinimap();
 }
 
 struct ActorView {

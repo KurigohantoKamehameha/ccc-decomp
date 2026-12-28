@@ -23,6 +23,7 @@
 #include "game/vec.h"
 #include "game/vec_copy.h"
 #include "game/vfpu_funcs.h"
+#include "game/force_inline.h"
 
 extern "C" {
 unsigned int *TexRef_WriteImageCmds(TexRef *, unsigned int *, int);
@@ -1104,6 +1105,17 @@ union Bits {
     }
 #define CALL(p, a) PUTADR(p, 0xA, a)
 
+FORCE_INLINE void NewBoneBuffers(Model *model)
+{
+    if (model->useTaggedHeap) {
+        model->bones = (void *)((ModelBoneCmds *)Heap3_NewArrayTagged(model->boneCount * sizeof(ModelBoneCmds), 1));
+        model->boneBuffer = (void *)((u32 *)Heap3_NewArrayTagged(model->boneBufferSize, 1));
+    } else {
+        model->bones = (void *)((ModelBoneCmds *)Mem_NewArray(model->boneCount * sizeof(ModelBoneCmds)));
+        model->boneBuffer = (void *)((u32 *)Mem_NewArray(model->boneBufferSize));
+    }
+}
+
 int Model_BuildDrawLists(Model *model)
 {
     ModelDrawPack *pack = ((ModelData *)model->data)->drawPack;
@@ -1158,13 +1170,7 @@ int Model_BuildDrawLists(Model *model)
     if (model->boneCount) {
         Mat44A m;
         Vfpu_Mat4Identity(&m);
-        if (model->useTaggedHeap) {
-            model->bones = (void *)((ModelBoneCmds *)Heap3_NewArrayTagged(model->boneCount * sizeof(ModelBoneCmds), 1));
-            model->boneBuffer = (void *)((u32 *)Heap3_NewArrayTagged(model->boneBufferSize, 1));
-        } else {
-            model->bones = (void *)((ModelBoneCmds *)Mem_NewArray(model->boneCount * sizeof(ModelBoneCmds)));
-            model->boneBuffer = (void *)((u32 *)Mem_NewArray(model->boneBufferSize));
-        }
+        NewBoneBuffers(model);
         for (i = 0; i < pack->numSets; i++)
             ((ModelBoneCmds *)model->bones)[i].type = 0;
         for (; i < model->boneCount; i++)
@@ -1329,6 +1335,110 @@ inline void Scale(Mat44A *d, const Vec4A &s)
     Vfpu_Mat4Mul(d, d, &m);
 }
 
+FORCE_INLINE void ApplyBoneTweens(Model *model, ModelMesh *mesh, BoneTweens *track, Vec4A &v)
+{
+    Vfpu_Mat4Identity(&(*(Mat44A **)&model->boneMatrices)[mesh->bone]);
+    v.x = track->scale.current.x;
+    v.y = track->scale.current.y;
+    v.z = track->scale.current.z;
+    v.w = 1.0f;
+    Scale(&(*(Mat44A **)&model->boneMatrices)[mesh->bone], v);
+    v.x = track->rotation.current.x * 0.017453292f;
+    v.y = track->rotation.current.y * 0.017453292f;
+    v.z = track->rotation.current.z * 0.017453292f;
+    v.w = 1.0f;
+    sceVfpuMatrix4Rot(
+        &(*(Mat44A **)&model->boneMatrices)[mesh->bone], &(*(Mat44A **)&model->boneMatrices)[mesh->bone], &v);
+    v.x = track->position.current.x;
+    v.y = track->position.current.y;
+    v.z = track->position.current.z;
+    v.w = 1.0f;
+    Vfpu_Mat4Translate(
+        &(*(Mat44A **)&model->boneMatrices)[mesh->bone], &(*(Mat44A **)&model->boneMatrices)[mesh->bone], &v);
+    Vfpu_Mat4Mul(&(*(Mat44A **)&model->boneMatrices)[mesh->bone], &(*(Mat44A **)&model->boneMatrices)[mesh->bone],
+        &(*(Mat44A **)&model->skinMatrices)[mesh->bone]);
+}
+
+FORCE_INLINE void LoopBoneTween(BoneTween *tween)
+{
+    AddTo(((Vec3WA *)&tween->current), (*(Vec3WA *)&tween->step));
+    if (tween->current.x <= tween->from.x)
+        tween->current.x += tween->to.x - tween->from.x;
+    if (tween->current.x > tween->to.x)
+        tween->current.x += tween->from.x - tween->to.x;
+    if (tween->current.y <= tween->from.y)
+        tween->current.y += tween->to.y - tween->from.y;
+    if (tween->current.y > tween->to.y)
+        tween->current.y += tween->from.y - tween->to.y;
+    if (tween->current.z <= tween->from.z)
+        tween->current.z += tween->to.z - tween->from.z;
+    if (tween->current.z > tween->to.z)
+        tween->current.z += tween->from.z - tween->to.z;
+}
+
+FORCE_INLINE void MoveLinear(BoneTween *tween, Vec3WA &r, Vec3WA &a, Vec3WA &b, Vec3WA &c)
+{
+    Vec3WA *pr = &r;
+    Sub(c, (*(Vec3WA *)&tween->to), (*(Vec3WA *)&tween->from));
+    Mul(b, c, 1.0f / (float)tween->duration);
+    Mul(a, b, (float)tween->time);
+    Add(r, (*(Vec3WA *)&tween->from), a);
+    (*(Vec3WA *)&tween->current) = r;
+}
+
+FORCE_INLINE void EaseIn(BoneTween *tween, Vec3WA &r, Vec3WA &a, Vec3WA &b, Vec3WA &c, int t, int d)
+{
+    Vec3WA *pr = &r;
+    t *= t;
+    d *= d;
+    while (t > 0x40000) {
+        t /= 2;
+        d /= 2;
+    }
+    Sub(c, (*(Vec3WA *)&tween->to), (*(Vec3WA *)&tween->from));
+    Mul(b, c, (float)t);
+    Mul(a, b, 1.0f / (float)d);
+    Add(r, (*(Vec3WA *)&tween->from), a);
+    (*(Vec3WA *)&tween->current) = r;
+}
+
+FORCE_INLINE void EaseOut(BoneTween *tween, Vec3WA &r, Vec3WA &a, Vec3WA &b, Vec3WA &c, int t, int d)
+{
+    Vec3WA *pr = &r;
+    t = d - t;
+    t *= t;
+    d *= d;
+    while (t > 0x40000) {
+        t /= 2;
+        d /= 2;
+    }
+    Sub(c, (*(Vec3WA *)&tween->from), (*(Vec3WA *)&tween->to));
+    Mul(b, c, (float)t);
+    Mul(a, b, 1.0f / (float)d);
+    Add(r, (*(Vec3WA *)&tween->to), a);
+    (*(Vec3WA *)&tween->current) = r;
+}
+
+FORCE_INLINE void MoveForward(BoneTween *tween, Vec3WA &r, Vec3WA &a, Vec3WA &b, Vec3WA &c)
+{
+    Vec3WA *pr = &r;
+    Sub(c, (*(Vec3WA *)&tween->to), (*(Vec3WA *)&tween->from));
+    Mul(b, c, 1.0f / (float)tween->duration);
+    Mul(a, b, (float)tween->time);
+    Add(r, (*(Vec3WA *)&tween->from), a);
+    (*(Vec3WA *)&tween->current) = r;
+}
+
+FORCE_INLINE void MoveBack(BoneTween *tween, Vec3WA &r, Vec3WA &a, Vec3WA &b, Vec3WA &c)
+{
+    Vec3WA *pr = &r;
+    Sub(c, (*(Vec3WA *)&tween->from), (*(Vec3WA *)&tween->to));
+    Mul(b, c, 1.0f / (float)tween->duration);
+    Mul(a, b, (float)tween->time);
+    Add(r, (*(Vec3WA *)&tween->to), a);
+    (*(Vec3WA *)&tween->current) = r;
+}
+
 void Model_UpdateBoneTweens(Model *model)
 {
     BoneTween *tween = 0;
@@ -1360,12 +1470,7 @@ void Model_UpdateBoneTweens(Model *model)
                         (*(Vec3WA *)&tween->current) = (*(Vec3WA *)&tween->to);
                     else {
                         Vec3WA r, a, b, c;
-                        Vec3WA *pr = &r;
-                        Sub(c, (*(Vec3WA *)&tween->to), (*(Vec3WA *)&tween->from));
-                        Mul(b, c, 1.0f / (float)tween->duration);
-                        Mul(a, b, (float)tween->time);
-                        Add(r, (*(Vec3WA *)&tween->from), a);
-                        (*(Vec3WA *)&tween->current) = r;
+                        MoveLinear(tween, r, a, b, c);
                     }
                     active = 1;
                     break;
@@ -1376,18 +1481,7 @@ void Model_UpdateBoneTweens(Model *model)
                         (*(Vec3WA *)&tween->current) = (*(Vec3WA *)&tween->to);
                     else {
                         Vec3WA r, a, b, c;
-                        Vec3WA *pr = &r;
-                        t *= t;
-                        d *= d;
-                        while (t > 0x40000) {
-                            t /= 2;
-                            d /= 2;
-                        }
-                        Sub(c, (*(Vec3WA *)&tween->to), (*(Vec3WA *)&tween->from));
-                        Mul(b, c, (float)t);
-                        Mul(a, b, 1.0f / (float)d);
-                        Add(r, (*(Vec3WA *)&tween->from), a);
-                        (*(Vec3WA *)&tween->current) = r;
+                        EaseIn(tween, r, a, b, c, t, d);
                     }
                     active = 1;
                     break;
@@ -1398,37 +1492,13 @@ void Model_UpdateBoneTweens(Model *model)
                         (*(Vec3WA *)&tween->current) = (*(Vec3WA *)&tween->to);
                     else {
                         Vec3WA r, a, b, c;
-                        Vec3WA *pr = &r;
-                        t = d - t;
-                        t *= t;
-                        d *= d;
-                        while (t > 0x40000) {
-                            t /= 2;
-                            d /= 2;
-                        }
-                        Sub(c, (*(Vec3WA *)&tween->from), (*(Vec3WA *)&tween->to));
-                        Mul(b, c, (float)t);
-                        Mul(a, b, 1.0f / (float)d);
-                        Add(r, (*(Vec3WA *)&tween->to), a);
-                        (*(Vec3WA *)&tween->current) = r;
+                        EaseOut(tween, r, a, b, c, t, d);
                     }
                     active = 1;
                     break;
                 }
                 case 4:
-                    AddTo(((Vec3WA *)&tween->current), (*(Vec3WA *)&tween->step));
-                    if (tween->current.x <= tween->from.x)
-                        tween->current.x += tween->to.x - tween->from.x;
-                    if (tween->current.x > tween->to.x)
-                        tween->current.x += tween->from.x - tween->to.x;
-                    if (tween->current.y <= tween->from.y)
-                        tween->current.y += tween->to.y - tween->from.y;
-                    if (tween->current.y > tween->to.y)
-                        tween->current.y += tween->from.y - tween->to.y;
-                    if (tween->current.z <= tween->from.z)
-                        tween->current.z += tween->to.z - tween->from.z;
-                    if (tween->current.z > tween->to.z)
-                        tween->current.z += tween->from.z - tween->to.z;
+                    LoopBoneTween(tween);
                     active = 1;
                     break;
                 case 5:
@@ -1439,12 +1509,7 @@ void Model_UpdateBoneTweens(Model *model)
                     tween->time++;
                     if (tween->time < tween->duration) {
                         Vec3WA r, a, b, c;
-                        Vec3WA *pr = &r;
-                        Sub(c, (*(Vec3WA *)&tween->to), (*(Vec3WA *)&tween->from));
-                        Mul(b, c, 1.0f / (float)tween->duration);
-                        Mul(a, b, (float)tween->time);
-                        Add(r, (*(Vec3WA *)&tween->from), a);
-                        (*(Vec3WA *)&tween->current) = r;
+                        MoveForward(tween, r, a, b, c);
                     } else {
                         tween->time = 0;
                         (*(Vec3WA *)&tween->current) = (*(Vec3WA *)&tween->to);
@@ -1457,12 +1522,7 @@ void Model_UpdateBoneTweens(Model *model)
                     tween->time++;
                     if (tween->time < tween->duration) {
                         Vec3WA r, a, b, c;
-                        Vec3WA *pr = &r;
-                        Sub(c, (*(Vec3WA *)&tween->from), (*(Vec3WA *)&tween->to));
-                        Mul(b, c, 1.0f / (float)tween->duration);
-                        Mul(a, b, (float)tween->time);
-                        Add(r, (*(Vec3WA *)&tween->to), a);
-                        (*(Vec3WA *)&tween->current) = r;
+                        MoveBack(tween, r, a, b, c);
                     } else {
                         tween->time = 0;
                         (*(Vec3WA *)&tween->current) = (*(Vec3WA *)&tween->from);
@@ -1475,26 +1535,7 @@ void Model_UpdateBoneTweens(Model *model)
         }
         if (active) {
             Vec4A v;
-            Vfpu_Mat4Identity(&(*(Mat44A **)&model->boneMatrices)[mesh->bone]);
-            v.x = track->scale.current.x;
-            v.y = track->scale.current.y;
-            v.z = track->scale.current.z;
-            v.w = 1.0f;
-            Scale(&(*(Mat44A **)&model->boneMatrices)[mesh->bone], v);
-            v.x = track->rotation.current.x * 0.017453292f;
-            v.y = track->rotation.current.y * 0.017453292f;
-            v.z = track->rotation.current.z * 0.017453292f;
-            v.w = 1.0f;
-            sceVfpuMatrix4Rot(
-                &(*(Mat44A **)&model->boneMatrices)[mesh->bone], &(*(Mat44A **)&model->boneMatrices)[mesh->bone], &v);
-            v.x = track->position.current.x;
-            v.y = track->position.current.y;
-            v.z = track->position.current.z;
-            v.w = 1.0f;
-            Vfpu_Mat4Translate(
-                &(*(Mat44A **)&model->boneMatrices)[mesh->bone], &(*(Mat44A **)&model->boneMatrices)[mesh->bone], &v);
-            Vfpu_Mat4Mul(&(*(Mat44A **)&model->boneMatrices)[mesh->bone],
-                &(*(Mat44A **)&model->boneMatrices)[mesh->bone], &(*(Mat44A **)&model->skinMatrices)[mesh->bone]);
+            ApplyBoneTweens(model, mesh, track, v);
         }
     }
 }
