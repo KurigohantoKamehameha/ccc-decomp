@@ -17,15 +17,15 @@
 
 void ScreenBreak_FadeOut(void)
 {
-    if ((g_ScreenBreak.flags & 0x1) == 0) {
+    if ((g_ScreenBreak.flags & SCREEN_BREAK_ACTIVE) == 0) {
         return;
     }
-    g_ScreenBreak.flags = (g_ScreenBreak.flags | 0x8);
+    g_ScreenBreak.flags = (g_ScreenBreak.flags | SCREEN_BREAK_FADING);
 }
 
 int ScreenBreak_IsDone(void)
 {
-    return ((unsigned int)(g_ScreenBreak.flags & 0x10) >> 4);
+    return ((unsigned int)(g_ScreenBreak.flags & SCREEN_BREAK_DONE) >> 4);
 }
 
 void ScreenBreak_UpdateMatrices(void)
@@ -47,24 +47,24 @@ void ScreenBreak_Update(void)
 {
     ScreenBreak *screenBreak = &g_ScreenBreak;
     signed char flags = screenBreak->flags;
-    if (!(flags & 1) || !g_ScreenBreak.work)
+    if (!(flags & SCREEN_BREAK_ACTIVE) || !g_ScreenBreak.work)
         return;
     screenBreak->frame++;
     screenBreak->totalFrames++;
-    if (screenBreak->duration < screenBreak->frame || (flags & 0x10)) {
+    if (screenBreak->duration < screenBreak->frame || (flags & SCREEN_BREAK_DONE)) {
         ScreenFx_Stop();
         return;
     }
     if (screenBreak->holdFrames < screenBreak->frame) {
-        screenBreak->flags = flags | 4;
-        if (!(screenBreak->flags & 8))
+        screenBreak->flags = flags | SCREEN_BREAK_MOVING;
+        if (!(screenBreak->flags & SCREEN_BREAK_FADING))
             screenBreak->frame--;
     }
     switch (screenBreak->kind) {
-    case 0:
+    case SCREEN_BREAK_QUADS:
         ScreenBreak_UpdateQuads();
         break;
-    case 1:
+    case SCREEN_BREAK_SHARDS:
         ScreenBreak_UpdateShards();
         break;
     }
@@ -91,7 +91,7 @@ void ScreenBreak_UpdateQuads(void)
     int i;
     int n;
     int alpha;
-    if (!(g_ScreenBreak.flags & 8)) {
+    if (!(g_ScreenBreak.flags & SCREEN_BREAK_FADING)) {
         g_ScreenBreak.noiseAlpha = Random_Next() & 0xFF;
     } else {
         n = 20 - g_ScreenBreak.frame;
@@ -155,10 +155,10 @@ static inline void Put(Vtx *vertex, int u, int v, int x, int y, int z)
 static inline void Step(int kind)
 {
     switch (kind) {
-    case 0:
+    case SCREEN_BREAK_QUADS:
         ScreenBreak_InitQuads();
         break;
-    case 1:
+    case SCREEN_BREAK_SHARDS:
         ScreenBreak_InitShards();
         break;
     }
@@ -167,7 +167,7 @@ static inline void Step(int kind)
 void ScreenBreak_Start(int kind)
 {
     Snap *snap = (Snap *)&g_ScreenBreak;
-    if ((snap->flags & 1) || !g_EffectWorkBuffer.buffer)
+    if ((snap->flags & SCREEN_BREAK_ACTIVE) || !g_EffectWorkBuffer.buffer)
         return;
     ScreenFx_Stop();
     Random_Seed(0);
@@ -330,7 +330,8 @@ void ScreenBreak_DrawQuads(int arg0)
     struct Mat44A m0, m1, m2;
     struct Vec3WA at, eye, up;
     struct Mat44A m3, m4;
-    if (!(g_ScreenBreak.flags & 1) || !(g_ScreenBreak.flags & 2) || !g_ScreenBreak.work)
+    if (!(g_ScreenBreak.flags & SCREEN_BREAK_ACTIVE) || !(g_ScreenBreak.flags & SCREEN_BREAK_READY) ||
+        !g_ScreenBreak.work)
         return;
     savedStatus = (int)sceGuGetAllStatus();
     sceGuSetAllStatus(0);
@@ -371,7 +372,7 @@ void ScreenBreak_DrawQuads(int arg0)
     sceGuDisable(GU_TEXTURE);
     sceGuSetStatus(GU_FRAGMENT_2X, 1);
     sceGuBlendFunc(GU_ADD, GU_DOUBLE_SRC_ALPHA, GU_FIXED, 0, -1);
-    if (!(g_ScreenBreak.flags & 8)) {
+    if (!(g_ScreenBreak.flags & SCREEN_BREAK_FADING)) {
         struct ColorVertex *vertex = (struct ColorVertex *)sceGuGetMemory(0x2760);
         int count = 0;
         int i;
@@ -536,7 +537,7 @@ void ScreenBreak_UpdateShards(void)
     int i;
     int n;
     int alpha;
-    if (!(g_ScreenBreak.flags & 8)) {
+    if (!(g_ScreenBreak.flags & SCREEN_BREAK_FADING)) {
         g_ScreenBreak.noiseAlpha = Random_Next() & 0xFF;
     } else {
         n = 20 - g_ScreenBreak.frame;
@@ -580,7 +581,8 @@ void ScreenBreak_DrawShards(int arg0)
     struct Mat44A m0, m1, m2;
     struct Vec3WA at, eye, up;
     struct Mat44A m3, m4;
-    if (!(g_ScreenBreak.flags & 1) || !(g_ScreenBreak.flags & 2) || !g_ScreenBreak.work)
+    if (!(g_ScreenBreak.flags & SCREEN_BREAK_ACTIVE) || !(g_ScreenBreak.flags & SCREEN_BREAK_READY) ||
+        !g_ScreenBreak.work)
         return;
     savedStatus = (int)sceGuGetAllStatus();
     sceGuSetAllStatus(0);
@@ -621,7 +623,7 @@ void ScreenBreak_DrawShards(int arg0)
     sceGuDisable(GU_TEXTURE);
     sceGuSetStatus(GU_FRAGMENT_2X, 1);
     sceGuBlendFunc(GU_ADD, GU_DOUBLE_SRC_ALPHA, GU_FIXED, 0, -1);
-    if (!(g_ScreenBreak.flags & 8)) {
+    if (!(g_ScreenBreak.flags & SCREEN_BREAK_FADING)) {
         struct ColorVertex *vertex = (struct ColorVertex *)sceGuGetMemory(0x2DF0);
         int count = 0;
         int i;

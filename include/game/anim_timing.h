@@ -2,6 +2,10 @@
 #define GAME_ANIM_TIMING_H
 
 
+enum AnimTimingFlag {
+    ANIM_TIMING_RELOCATED = 1
+};
+
 typedef struct AnimTiming {
     float frameCount;
     float frameTime;

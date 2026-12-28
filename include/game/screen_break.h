@@ -3,6 +3,19 @@
 
 #include "game/gfx_vertex.h"
 
+enum ScreenBreakFlag {
+    SCREEN_BREAK_ACTIVE = 1,
+    SCREEN_BREAK_READY = 2,
+    SCREEN_BREAK_MOVING = 4,
+    SCREEN_BREAK_FADING = 8,
+    SCREEN_BREAK_DONE = 0x10
+};
+
+enum ScreenBreakKind {
+    SCREEN_BREAK_QUADS,
+    SCREEN_BREAK_SHARDS
+};
+
 typedef struct ScreenBreakShard {
     TexColorVertex v[8];
 } ScreenBreakShard;

@@ -10,7 +10,8 @@ void TextureAnim_Init(TextureKeyAnim *textureKeyAnim, int keys)
         TextureKey *key = (TextureKey *)KeyAnim_GetKey(keys, 0xC, 0);
         textureKeyAnim->texture = key->texture;
         textureKeyAnim->previousTexture = key->previousTexture;
-        textureKeyAnim->flags = ((textureKeyAnim->flags & -5) | (((key->flags & 0xFF) & 0x1) << 2));
+        textureKeyAnim->flags =
+            ((textureKeyAnim->flags & ~TEXTURE_ANIM_DEPTH_TEST) | (((key->flags & 0xFF) & 0x1) << 2));
         KeyAnim_CheckKeys((KeyAnim *)textureKeyAnim, keys, 0xC);
     }
 }
@@ -27,6 +28,7 @@ void TextureAnim_Update(TextureKeyAnim *textureKeyAnim, int keys)
             textureKeyAnim->previousTexture = key->previousTexture;
         } else {
         }
-        textureKeyAnim->flags = ((textureKeyAnim->flags & -5) | (((key->flags & 0xFF) & 0x1) << 2));
+        textureKeyAnim->flags =
+            ((textureKeyAnim->flags & ~TEXTURE_ANIM_DEPTH_TEST) | (((key->flags & 0xFF) & 0x1) << 2));
     }
 }

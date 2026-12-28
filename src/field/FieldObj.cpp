@@ -1184,7 +1184,7 @@ void FieldObj_UpdateFade(FieldObj *fieldObj)
     if (!model)
         return;
     alpha255 = fieldObj->alpha * 255.0f;
-    model->flags |= 0x40;
+    model->flags |= MODEL_ALPHA_SET;
     model->alpha = (int)alpha255;
 }
 
@@ -1238,7 +1238,7 @@ void FieldObj_SetModelColor(FieldObj *fieldObj, int color)
     if (fieldObj->vars && *fieldObj->vars) {
         Model *model = *fieldObj->vars;
         model->color = color;
-        model->flags |= 0x80;
+        model->flags |= MODEL_COLOR_SET;
     }
 }
 

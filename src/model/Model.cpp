@@ -104,7 +104,7 @@ void Model_ResetPlayback(void *modelArg)
         model->color = 0xFF9B9B9B;
         new_var = 0xFF;
         model->alpha = new_var;
-        model->flags |= 0x40;
+        model->flags |= MODEL_ALPHA_SET;
         Model_SetMeshVisible(model, 0, 1);
         Model_BuildBindPose(model);
     }
@@ -117,7 +117,7 @@ void Model_Load(unsigned int *model, unsigned int path, unsigned int flags, unsi
     unsigned int size;
     unsigned int new_var;
     loadMode = 0;
-    if (((flags ^ 0) & 0x4000) != 0) {
+    if (((flags ^ 0) & MODEL_LOAD_MODE_4) != 0) {
         loadMode = 4;
     }
     uVar1 = (unsigned int)File_Load((const char *)path, loadMode, (int *)&size, 0xffffffff, 0, 0);
@@ -126,7 +126,7 @@ void Model_Load(unsigned int *model, unsigned int path, unsigned int flags, unsi
     ((Model *)model)->flags = new_var | flags;
     ((Model *)model)->useTaggedHeap = tagged;
     Model_Relocate((Model *)model);
-    if ((((Model *)model)->flags & 2) != 0) {
+    if ((((Model *)model)->flags & MODEL_OWN_TEXTURES) != 0) {
         Model_CreateTextures((Model *)model);
     }
     Model_CreateInstanceData((Model *)model, tagged);
@@ -224,7 +224,7 @@ void Model_PlayMotion(Model *model, int kind, int key, unsigned char loop, unsig
     if (motion) {
         if (fade == 1 && model->motion && model->nextMotion != model->motion && model->motion != motion) {
             model->nextMotion = model->motion;
-            if (model->flags & 1) {
+            if (model->flags & MODEL_KEEPS_OLD_MOTION) {
                 model->blendTime = model->frame;
                 if (model->blendTime > Motion_GetLength((Motion *)model->nextMotion))
                     model->blendTime = Motion_GetLength((Motion *)model->nextMotion);
@@ -510,7 +510,7 @@ void Model_ShowMesh(Model *model, const char *name, unsigned char show)
     int i;
     if (((struct ModelData *)model->data) == 0)
         return;
-    if (model->flags & 0x20) {
+    if (model->flags & MODEL_HAS_DRAW_LISTS) {
         Model_SetPartVisibleByName(model, name, show);
         return;
     }
@@ -518,9 +518,9 @@ void Model_ShowMesh(Model *model, const char *name, unsigned char show)
         mesh = &((struct ModelData *)model->data)->meshes[i];
         if (!name || strcmp(mesh->name, name) == 0) {
             if (!show)
-                mesh->flags |= 1;
+                mesh->flags |= MESH_HIDDEN;
             else
-                mesh->flags &= ~1;
+                mesh->flags &= ~MESH_HIDDEN;
         }
     }
 }
@@ -530,14 +530,14 @@ void Model_SetMeshVisible(Model *model, int i, unsigned char on)
     struct ModelData *data = (ModelData *)model->data;
     if (!data || i >= data->meshCount || i < 0)
         return;
-    if (model->flags & 0x20) {
+    if (model->flags & MODEL_HAS_DRAW_LISTS) {
         Model_SetPartVisible(model, i, on);
         return;
     }
     if (!on)
-        ((struct ModelMesh *)data->meshes)[i].flags |= 1;
+        ((struct ModelMesh *)data->meshes)[i].flags |= MESH_HIDDEN;
     else
-        ((struct ModelMesh *)data->meshes)[i].flags &= ~1;
+        ((struct ModelMesh *)data->meshes)[i].flags &= ~MESH_HIDDEN;
 }
 
 void Model_SetFlags(Model *model, unsigned int mask)
@@ -872,7 +872,7 @@ void Model_CreateInstanceData(Model *model, unsigned char tagged)
     else
         model->textures = __vec_new(
             0, ((ModelData *)model->data)->textureCount, sizeof(struct TexRef), (void *(*)(void *))TexRef_Ctor);
-    if (!(((ModelData *)model->data)->flags & 4)) {
+    if (!(((ModelData *)model->data)->flags & MODEL_DATA_OWN_TEXTURES)) {
         for (int i = 0; i < ((ModelData *)model->data)->textureCount; i++) {
             void *t = ((ModelData *)model->data)->textures[i].texture;
             if (t)
@@ -890,7 +890,7 @@ void Model_CreateInstanceData(Model *model, unsigned char tagged)
         }
     }
     Model_BuildBindPose(model);
-    if (((ModelData *)model->data)->flags & 1)
+    if (((ModelData *)model->data)->flags & MODEL_DATA_HAS_DRAW_PACK)
         Model_BuildDrawLists(model);
 }
 
@@ -903,7 +903,7 @@ struct BoneHitList {
 
 void Model_Relocate(Model *model)
 {
-    if (((ModelData *)model->data)->flags & 2)
+    if (((ModelData *)model->data)->flags & MODEL_DATA_RELOCATED)
         return;
     ((ModelData *)model->data)->materials =
         (ModelMaterial *)Rel((int)((ModelData *)model->data)->materials, (int *)&((ModelData *)model->data)->materials);
@@ -939,7 +939,7 @@ void Model_Relocate(Model *model)
             }
         }
     }
-    if (((ModelData *)model->data)->flags & 1) {
+    if (((ModelData *)model->data)->flags & MODEL_DATA_HAS_DRAW_PACK) {
         ((ModelData *)model->data)->drawPack = (ModelDrawPack *)Rel(
             (int)((ModelData *)model->data)->drawPack, (int *)&((ModelData *)model->data)->drawPack);
         Model_RelocateMorph(model);
@@ -965,7 +965,7 @@ void Model_Relocate(Model *model)
                 list.hits[j].bone->nextSibling = list.hits[j + 1].index;
         }
     }
-    ((ModelData *)model->data)->flags |= 2;
+    ((ModelData *)model->data)->flags |= MODEL_DATA_RELOCATED;
 }
 
 void Model_SetPartVisibleByName(Model *model, const char *name, unsigned char on)
@@ -977,18 +977,18 @@ void Model_SetPartVisibleByName(Model *model, const char *name, unsigned char on
             unsigned int *cmd = ((ModelPartCmds *)model->parts)[i].commands;
             unsigned int flags = ((ModelPartCmds *)model->parts)[i].flags;
             if (!on) {
-                if (!(flags & 1)) {
+                if (!(flags & MESH_HIDDEN)) {
                     *cmd++ = 0x10000000 | ((((unsigned int)((ModelPartCmds *)model->parts)[i].end) >> 24) & 0xF) << 16;
                     *cmd = 0x08000000 | (((unsigned int)((ModelPartCmds *)model->parts)[i].end) & 0xFFFFFF);
                     sceKernelDcacheWritebackRange(((ModelPartCmds *)model->parts)[i].commands, 8);
-                    ((ModelPartCmds *)model->parts)[i].flags |= 1;
+                    ((ModelPartCmds *)model->parts)[i].flags |= MESH_HIDDEN;
                 }
             } else {
-                if (flags & 1) {
+                if (flags & MESH_HIDDEN) {
                     *cmd++ = 0x10000000 | ((((unsigned int)cmd + 8) >> 24) & 0xF) << 16;
                     *cmd = 0x08000000 | (((unsigned int)((ModelPartCmds *)model->parts)[i].commands + 8) & 0xFFFFFF);
                     sceKernelDcacheWritebackRange(((ModelPartCmds *)model->parts)[i].commands, 8);
-                    ((ModelPartCmds *)model->parts)[i].flags &= ~1;
+                    ((ModelPartCmds *)model->parts)[i].flags &= ~MESH_HIDDEN;
                 }
             }
         }
@@ -1007,18 +1007,18 @@ void Model_SetPartVisible(Model *model, int i, unsigned char on)
     unsigned int *cmd = ((ModelPartCmds *)model->parts)[i].commands;
     unsigned int flags = ((ModelPartCmds *)model->parts)[i].flags;
     if (!on) {
-        if (!(flags & 1)) {
+        if (!(flags & MESH_HIDDEN)) {
             *cmd++ = 0x10000000 | ((((unsigned int)((ModelPartCmds *)model->parts)[i].end) >> 24) & 0xF) << 16;
             *cmd = 0x08000000 | (((unsigned int)((ModelPartCmds *)model->parts)[i].end) & 0xFFFFFF);
             sceKernelDcacheWritebackRange(((ModelPartCmds *)model->parts)[i].commands, 8);
-            ((ModelPartCmds *)model->parts)[i].flags |= 1;
+            ((ModelPartCmds *)model->parts)[i].flags |= MESH_HIDDEN;
         }
     } else {
-        if (flags & 1) {
+        if (flags & MESH_HIDDEN) {
             *cmd++ = 0x10000000 | ((((unsigned int)cmd + 8) >> 24) & 0xF) << 16;
             *cmd = 0x08000000 | (((unsigned int)((ModelPartCmds *)model->parts)[i].commands + 8) & 0xFFFFFF);
             sceKernelDcacheWritebackRange(((ModelPartCmds *)model->parts)[i].commands, 8);
-            ((ModelPartCmds *)model->parts)[i].flags &= ~1;
+            ((ModelPartCmds *)model->parts)[i].flags &= ~MESH_HIDDEN;
         }
     }
 }

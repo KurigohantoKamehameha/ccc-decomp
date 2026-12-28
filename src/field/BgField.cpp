@@ -1125,9 +1125,9 @@ FORCE_INLINE void LoadFieldModel(BgFieldView *bgField, char *file, int modelCoun
 {
     BgFieldModel *models = &bgField->models[modelCount];
     if (modelCount == 0)
-        Model_Load((unsigned int *)(&models->model), (unsigned int)file, 0x12, 0);
+        Model_Load((unsigned int *)(&models->model), (unsigned int)file, MODEL_OWN_TEXTURES | MODEL_ONE_LIST_FIELD, 0);
     else
-        Model_Load((unsigned int *)(&models->model), (unsigned int)file, 2, 0);
+        Model_Load((unsigned int *)(&models->model), (unsigned int)file, MODEL_OWN_TEXTURES, 0);
     Model_SetScale(&models->model, 0.1f);
     models->flags |= 1;
     models->color = models->model.color;

@@ -146,7 +146,7 @@ int UvAnimData_GetMatrix(UvAnimData *uvAnimData, int id, Mat44 *out, float time)
 
 void UvAnimData_Relocate(UvAnimData *uvAnimData)
 {
-    if (!(((AnimTiming *)uvAnimData->data)->flags & 1)) {
+    if (!(((AnimTiming *)uvAnimData->data)->flags & ANIM_TIMING_RELOCATED)) {
         UvAnimTrack *entry;
         int i;
         int p = 0;
@@ -160,7 +160,7 @@ void UvAnimData_Relocate(UvAnimData *uvAnimData)
                 q = (int)entry[i].keys + (int)&entry[i].keys;
             entry[i].keys = (UvAnimKey *)q;
         }
-        ((AnimTiming *)uvAnimData->data)->flags |= 1;
+        ((AnimTiming *)uvAnimData->data)->flags |= ANIM_TIMING_RELOCATED;
     }
 }
 

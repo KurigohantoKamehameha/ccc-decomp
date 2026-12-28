@@ -3,6 +3,15 @@
 
 #include "game/vec.h"
 
+// What OPTION turns on depends on the kind of animation, see the names in value_anims.h.
+enum KeyAnimFlag {
+    KEY_ANIM_ACTIVE = 1,
+    KEY_ANIM_NEW_KEY = 2,
+    KEY_ANIM_OPTION = 4,
+    KEY_ANIM_RANDOM = 8,
+    KEY_ANIM_CONSTANT = 0x10
+};
+
 typedef struct KeyAnim {
     float time;
     signed char flags;

@@ -79,7 +79,7 @@ EffectModel *EffectModel_New(EffectModel *effectModel, void *data, int size, int
     else
         model = NewModel();
     if (model) {
-        model->flags |= 0x800;
+        model->flags |= MODEL_NO_PACK_MATERIALS;
         model->data = data;
         Model_Relocate((Model *)model);
         Model_CreateInstanceData((Model *)model, tagged);
@@ -385,7 +385,7 @@ void EffectModel_SetAlpha(EffectModel *effectModel, float alpha)
 {
     if (effectModel) {
         struct Model *model = ((struct Model *)effectModel->model);
-        model->flags |= 0x40;
+        model->flags |= MODEL_ALPHA_SET;
         model->alpha = (int)(alpha * 255.0f);
     }
 }
@@ -395,7 +395,7 @@ void EffectModel_SetColor(EffectModel *effectModel, int color)
     if (effectModel) {
         struct Model *model = ((struct Model *)effectModel->model);
         model->color = color;
-        model->flags |= 0x80;
+        model->flags |= MODEL_COLOR_SET;
     }
 }
 

@@ -17,7 +17,7 @@ void CamAnim_Relocate(CamAnim *camAnim)
     int i;
     if (camAnim == 0)
         return;
-    if (camAnim->flags & 1)
+    if (camAnim->flags & CAM_ANIM_RELOCATED)
         return;
     for (i = 0; i < 3; i++) {
         RELOCATE(camAnim->position[i].keys);
@@ -26,7 +26,7 @@ void CamAnim_Relocate(CamAnim *camAnim)
     }
     RELOCATE(camAnim->fov.keys);
     RELOCATE(camAnim->roll.keys);
-    camAnim->flags |= 1;
+    camAnim->flags |= CAM_ANIM_RELOCATED;
 }
 
 void CamAnim_SamplePosition(Vec3 *out, CamTrack *camTrack, float t)
@@ -170,7 +170,7 @@ void CamAnim_Apply(CamAnim *anim, Camera *view, float *time, Vec3WA *origin, boo
     Scale(s, *pn, Length(rel));
     Add(d, *origin, s);
     *(Vec3WA *)&view->eye = d;
-    if (anim->flags & 2) {
+    if (anim->flags & CAM_ANIM_HAS_ANGLES) {
         Vec3WA q, u, angles;
         Mat44A matrix;
         Vec4A transformed, f;
@@ -221,7 +221,7 @@ void CamAnim_Apply(CamAnim *anim, Camera *view, float *time, Vec3WA *origin, boo
         focalLength = atanf(35.991871f / (focalLength * 2.0f)) * 2.0f;
         view->fov = atanf(tanf(focalLength * 0.5f) / aspect) * 2.0f;
     }
-    if (anim->flags & 2) {
+    if (anim->flags & CAM_ANIM_HAS_ANGLES) {
         Vec3WA angles;
         CamAnim_SampleAngles((Vec3 *)&angles, anim->rotation, *time);
         view->roll = -angles.z;

@@ -6,6 +6,7 @@
 #include "game/material_key.h"
 #include "game/model_data.h"
 #include "game/tex_data_funcs.h"
+#include "game/anim_timing.h"
 
 MaterialAnim *MaterialAnim_Ctor(MaterialAnim *materialAnim)
 {
@@ -139,7 +140,7 @@ int MaterialAnim_HasFlag(MaterialAnim *materialAnim, unsigned int mask)
 void MaterialAnim_Relocate(MaterialAnim *anim)
 {
     MaterialAnimData **header = (MaterialAnimData **)&anim->data;
-    if (!((*header)->flags & 1)) {
+    if (!((*header)->flags & ANIM_TIMING_RELOCATED)) {
         ModelTexture *textures;
         MaterialTrack *tracks;
         int i;
@@ -151,6 +152,6 @@ void MaterialAnim_Relocate(MaterialAnim *anim)
             FIX(MaterialKey *, tracks[i].keys);
         for (i = 0; i < (*header)->textureCount; i++)
             TexData_Relocate(&textures[i]);
-        (*header)->flags |= 1;
+        (*header)->flags |= ANIM_TIMING_RELOCATED;
     }
 }

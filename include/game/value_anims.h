@@ -5,6 +5,12 @@
 
 #include "game/key_anim.h"
 
+enum KeyAnimOption {
+    TEXTURE_ANIM_DEPTH_TEST = KEY_ANIM_OPTION,
+    SCALE_ANIM_SCALED = KEY_ANIM_OPTION,
+    FORCE_ANIM_ACCELERATES = KEY_ANIM_OPTION
+};
+
 typedef struct TextureKeyAnim {
     float time;
     signed char flags;

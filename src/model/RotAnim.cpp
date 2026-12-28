@@ -30,7 +30,7 @@ void RotAnim_Update(RotKeyAnim *rotKeyAnim, int keys)
     if (ratio == 0.0f)
         return;
     RotAnim_Interpolate(rotKeyAnim, &rotKeyAnim->angles, (void *)keys, 0x14, key, ratio);
-    if (rotKeyAnim->flags & 8)
+    if (rotKeyAnim->flags & KEY_ANIM_RANDOM)
         Vfpu_Vec3Add(&rotKeyAnim->angles, &rotKeyAnim->angles, &rotKeyAnim->velocity);
     if (rotKeyAnim->scale != 0.0f)
         Vfpu_Vec3Scale(&rotKeyAnim->angles, &rotKeyAnim->angles, rotKeyAnim->scale);
@@ -63,7 +63,7 @@ void RotAnim_Init(RotKeyAnim *rotKeyAnim, int keys)
     rotKeyAnim->angles = firstKey->value;
     if (rotKeyAnim->velocity.x != 0.0f || rotKeyAnim->velocity.y != 0.0f || rotKeyAnim->velocity.z != 0.0f) {
         Vfpu_Vec3Add(&rotKeyAnim->angles, &rotKeyAnim->angles, &rotKeyAnim->velocity);
-        rotKeyAnim->flags |= 8;
+        rotKeyAnim->flags |= KEY_ANIM_RANDOM;
     }
     if (RotationKeys_HasRandomScale((char *)keys)) {
         rotKeyAnim->scale = Random_FloatSigned();

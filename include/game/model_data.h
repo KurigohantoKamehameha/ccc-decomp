@@ -3,6 +3,29 @@
 
 #include "game/vec.h"
 
+enum ModelDataFlag {
+    MODEL_DATA_HAS_DRAW_PACK = 1,
+    MODEL_DATA_RELOCATED = 2,
+    MODEL_DATA_OWN_TEXTURES = 4
+};
+
+enum MeshFlag {
+    MESH_HIDDEN = 1
+};
+
+enum MaterialFlag {
+    MATERIAL_TWO_SIDED = 1,
+    MATERIAL_ADDITIVE = 8,
+    MATERIAL_SUBTRACTIVE = 0x10,
+    MATERIAL_NEAREST_MIN = 0x20,
+    MATERIAL_NEAREST_MAG = 0x40,
+    MATERIAL_NO_DEPTH_WRITE = 0x80,
+    MATERIAL_TRANSPARENT = 0x100,
+    MATERIAL_NO_FOG = 0x200,
+    MATERIAL_CLAMP_U = 0x400,
+    MATERIAL_CLAMP_V = 0x800
+};
+
 typedef struct DrawRange {
     signed char strip;
     char pad1[0x3];

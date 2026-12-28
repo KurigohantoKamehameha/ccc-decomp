@@ -22,10 +22,11 @@ void ForceAnim_Init(void *anim, void *keys)
         {
             unsigned char b = ForceKeys_IsAccelerating((char *)keys);
             b &= 1;
-            ((ForceKeyAnim *)anim)->flags = (((ForceKeyAnim *)anim)->flags & ~4) | (b << 2);
+            ((ForceKeyAnim *)anim)->flags = (((ForceKeyAnim *)anim)->flags & ~FORCE_ANIM_ACCELERATES) | (b << 2);
         }
         ((ForceKeyAnim *)anim)->force = key->force;
-        ((ForceKeyAnim *)anim)->strength = (((ForceKeyAnim *)anim)->flags & 4) ? 0.0f : key->strength;
+        ((ForceKeyAnim *)anim)->strength =
+            (((ForceKeyAnim *)anim)->flags & FORCE_ANIM_ACCELERATES) ? 0.0f : key->strength;
         KeyAnim_CheckKeys((KeyAnim *)((ForceKeyAnim *)anim), (int)keys, 0x18);
         if (ForceKeys_GetKind((char *)keys) == 2) {
             ((ForceKeyAnim *)anim)->angle = Random_Float01() * D_08A1F750 * 2.0f;
@@ -34,7 +35,7 @@ void ForceAnim_Init(void *anim, void *keys)
         random = ForceKeys_GetRandom((char *)keys);
         if (random != 0.0f) {
             float k = 1.0f - Random_FloatHalf() * random;
-            ((ForceKeyAnim *)anim)->flags |= 8;
+            ((ForceKeyAnim *)anim)->flags |= KEY_ANIM_RANDOM;
             ((ForceKeyAnim *)anim)->strengthScale = k;
             ((ForceKeyAnim *)anim)->strength *= k;
         }
@@ -75,12 +76,12 @@ void ForceAnim_Update(ForceKeyAnim *forceKeyAnim, char *keys)
         f = KeyAnim_GetRatio((KeyAnim *)forceKeyAnim, keys, 0x18);
         if (f != 0.0f)
             ForceAnim_Interpolate(forceKeyAnim, ((char *)&forceKeyAnim->force), keys, 0x18, key, f);
-        if (!(forceKeyAnim->flags & 4))
+        if (!(forceKeyAnim->flags & FORCE_ANIM_ACCELERATES))
             forceKeyAnim->strength = Lerp(key->strength, key[1].strength, f);
         if (ForceKeys_GetKind(keys) == 2 && KeyAnim_IsFlag2((KeyAnim *)forceKeyAnim))
             forceKeyAnim->angle = Random_FloatHalf() * D_08A1F750 * 2.0f;
     }
-    if (forceKeyAnim->flags & 4) {
+    if (forceKeyAnim->flags & FORCE_ANIM_ACCELERATES) {
         f = forceKeyAnim->time - g_ParticleStep;
         if (f != forceKeyAnim->time) {
             if (!key)

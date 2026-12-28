@@ -89,7 +89,7 @@ void *ColorAnim_FindKeys(ColorAnim *colorAnim, int id, void *prev, void *next, f
 
 void ColorAnim_Relocate(ColorAnim *colorAnim)
 {
-    if (!(((AnimTiming *)colorAnim->data)->flags & 1)) {
+    if (!(((AnimTiming *)colorAnim->data)->flags & ANIM_TIMING_RELOCATED)) {
         ColorAnimTrack *entry;
         int i;
         int tracks = 0;
@@ -103,7 +103,7 @@ void ColorAnim_Relocate(ColorAnim *colorAnim)
                 keys = (int)entry[i].keys + (int)&entry[i].keys;
             entry[i].keys = (ColorAnimKey *)keys;
         }
-        ((AnimTiming *)colorAnim->data)->flags |= 1;
+        ((AnimTiming *)colorAnim->data)->flags |= ANIM_TIMING_RELOCATED;
     }
 }
 
@@ -138,7 +138,7 @@ void ColorAnim_Init(ColorKeyAnim *colorKeyAnim, void *keys)
                 colorKeyAnim->b = 1.0f - Random_FloatHalf() * b;
             }
             colorKeyAnim->a = 1.0f - Random_FloatHalf() * a;
-            colorKeyAnim->flags |= 8;
+            colorKeyAnim->flags |= KEY_ANIM_RANDOM;
         } else {
             colorKeyAnim->r = colorKeyAnim->g = colorKeyAnim->b = colorKeyAnim->a = 1.0f;
         }

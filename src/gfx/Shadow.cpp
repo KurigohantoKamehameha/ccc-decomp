@@ -78,7 +78,7 @@ void *Shadow_Create(Model *owner)
         fitsInEdram = 1;
     if (fitsInEdram == 1 &&
         (shadow->texture = Edram_New(0x4000, "p:/Game2/Fate/Fate/IePSPlib/Graphic/3D/ie3d_shadow.cpp", 0xB2)) != 0)
-        shadow->flags |= 2;
+        shadow->flags |= SHADOW_TEXTURE_IN_EDRAM;
     else
         shadow->texture = Mem_NewArray(0x4000);
     shadow->camera.left = 0;
@@ -92,7 +92,7 @@ void *Shadow_Create(Model *owner)
 void Shadow_Delete(Shadow *shadow)
 {
     if (shadow->texture) {
-        if (shadow->flags & 2)
+        if (shadow->flags & SHADOW_TEXTURE_IN_EDRAM)
             Edram_Delete(shadow->texture);
         else
             Mem_FreeHeap3(shadow->texture);
@@ -282,7 +282,7 @@ void Shadow_RenderModel(Shadow *shadow, ShadowView *actor, unsigned int color)
     sceGuDrawBufferList((void *)GU_FORMAT_5551, (int *)VRAM_WORK, 0x80);
     sceGuBlendFunc(GU_ADD, GU_SRC_ALPHA, GU_ONE_MINUS_SRC_ALPHA, 0, 0);
     sceGuScissor(0, 0, 0x80, 0x40);
-    shadow->flags |= 1;
+    shadow->flags |= SHADOW_RENDERED;
     Shadow_RenderModelStub(&shadow->camera);
 }
 

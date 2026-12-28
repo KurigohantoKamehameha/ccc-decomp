@@ -3,6 +3,28 @@
 
 #include "game/vec.h"
 
+enum MaterialCmdsFlag {
+    MATERIAL_CMDS_FADED = 1,
+    MATERIAL_CMDS_TRANSPARENT = 2,
+    MATERIAL_CMDS_TEXTURE_REPLACED = 4
+};
+
+enum ModelBoneCmdsType {
+    BONE_CMDS_SKIN_MATRICES,
+    BONE_CMDS_WORLD_MATRIX
+};
+
+enum ModelTweenMode {
+    MODEL_TWEEN_OFF,
+    MODEL_TWEEN_LINEAR,
+    MODEL_TWEEN_EASE_IN,
+    MODEL_TWEEN_EASE_OUT,
+    MODEL_TWEEN_LOOP,
+    MODEL_TWEEN_SLIDE,
+    MODEL_TWEEN_PULSE_TO_END,
+    MODEL_TWEEN_PULSE_TO_START
+};
+
 typedef struct ModelBoneCmds {
     int type;
     unsigned int *commands;

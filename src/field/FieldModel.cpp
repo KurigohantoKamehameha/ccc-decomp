@@ -13,6 +13,7 @@
 #include "game/palette_anim_funcs.h"
 #include "game/path_funcs.h"
 #include "game/uv_anim_data_funcs.h"
+#include "game/model.h"
 
 extern "C" {
 void func_08988788(void *, int, int, void *, void *, int);
@@ -107,7 +108,7 @@ void FieldModel_SetPaletteAnim(FieldModel *fieldModel, int texId, int r, int g, 
     PaletteAnim_SetParams(&fieldModel->paletteAnim, r, g, b, a, speed);
     PaletteAnim_SetTexture(&fieldModel->paletteAnim, (Texture *)texture);
     for (i = 0; i < fieldModel->modelCount; i++)
-        Model_SetFlags(&fieldModel->models[i].model, 0x1000);
+        Model_SetFlags(&fieldModel->models[i].model, MODEL_TEXTURES_CHANGE);
 }
 
 struct UvAnimDataInit {
@@ -159,10 +160,10 @@ char *FieldModel_New(char *name, int n, short flags, unsigned int fl, float f)
     fieldModel->models = (FieldModelInstance *)__vec_new(0, n, 0x240, (void (*)())FieldModelInstance_Ctor);
     fieldModel->materialAnim.w[3] = 0;
     if (flags & 0x10)
-        fl |= 0x10;
+        fl |= MODEL_ONE_LIST_FIELD;
     if (flags & 0x20)
-        fl |= 8;
-    Model_Load((unsigned int *)fieldModel->models, (unsigned int)name, fl | 2, 0);
+        fl |= MODEL_ONE_LIST_CHARA;
+    Model_Load((unsigned int *)fieldModel->models, (unsigned int)name, fl | MODEL_OWN_TEXTURES, 0);
     Model_SetScale(&fieldModel->models->model, f);
     fieldModel->models->used = 0;
     Model_ShowMesh(&fieldModel->models->model, "brectShape", 0);

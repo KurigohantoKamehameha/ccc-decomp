@@ -81,7 +81,7 @@ void Model_UpdateAnims(Model *model)
 
 void Model_UpdateTweens(Model *model)
 {
-    if (model->flags & 0x20) {
+    if (model->flags & MODEL_HAS_DRAW_LISTS) {
         Model_UpdateBoneTweens(model);
         Model_UpdateMaterialTweens(model);
     }
@@ -103,7 +103,7 @@ void Model_UpdateMaterialAnim(Model *model)
 
 void Model_Draw(Model *model)
 {
-    if (model->flags & 0x20)
+    if (model->flags & MODEL_HAS_DRAW_LISTS)
         Model_DrawSorted(model);
     else
         Model_DrawMeshes(model);
@@ -189,7 +189,7 @@ void Model_ReplaceTexture(Model *model, char *name, TexRef *texRef)
                 TexRef_SetTexture((TexRef *)(((char *)model->textures) + i * 0x18), texRef->texture);
                 for (j = 0; j < ((ModelData *)model->data)->materialCount; j++) {
                     if (((struct ModelMaterial *)((ModelData *)model->data)->materials)[j].texture == i)
-                        ((ModelMaterialCmds *)model->materials)[j].flags |= 4;
+                        ((ModelMaterialCmds *)model->materials)[j].flags |= MATERIAL_CMDS_TEXTURE_REPLACED;
                 }
             }
         }
@@ -203,7 +203,7 @@ void Model_RestoreTexture(Model *model, char *name)
         for (i = 0; i < ((ModelData *)model->data)->textureCount; i++) {
             if (strstr(((struct ModelTexture *)((ModelData *)model->data)->textures)[i].name, name) &&
                 ((struct ModelTexture *)((ModelData *)model->data)->textures)[i].texture) {
-                if ((((ModelData *)model->data)->flags & 4) == 0) {
+                if ((((ModelData *)model->data)->flags & MODEL_DATA_OWN_TEXTURES) == 0) {
                     TexRef_SetTexture((TexRef *)(((char *)model->textures) + i * 0x18),
                         ((struct ModelTexture *)((ModelData *)model->data)->textures)[i].texture);
                 } else {
@@ -216,7 +216,7 @@ void Model_RestoreTexture(Model *model, char *name)
                 }
                 for (j = 0; j < ((ModelData *)model->data)->materialCount; j++) {
                     if (((struct ModelMaterial *)((ModelData *)model->data)->materials)[j].texture == i)
-                        ((ModelMaterialCmds *)model->materials)[j].flags |= 4;
+                        ((ModelMaterialCmds *)model->materials)[j].flags |= MATERIAL_CMDS_TEXTURE_REPLACED;
                 }
             }
         }
@@ -315,7 +315,7 @@ void Model_CreateTextures(Model *model)
                 c += 4;
             } while (i < data->textureCount);
         }
-        data->flags |= 4;
+        data->flags |= MODEL_DATA_OWN_TEXTURES;
     }
 }
 
@@ -332,7 +332,7 @@ void Model_DeleteTextures(Model *model)
         }
         Model_FreeMemory(model, ((ModelData *)model->data)->textureResources);
         ((ModelData *)model->data)->textureResources = 0;
-        ((ModelData *)model->data)->flags &= ~4;
+        ((ModelData *)model->data)->flags &= ~MODEL_DATA_OWN_TEXTURES;
     }
 }
 
@@ -543,7 +543,7 @@ int Model_EmitMaterial(Model *model, int idx)
         if (Alpha(color) < 0xFF) {
             RenderQueue_Select(RENDER_QUEUE_OVERLAY);
             hasAlpha = 1;
-        } else if (!(((int)mat->flags) & 0x100))
+        } else if (!(((int)mat->flags) & MATERIAL_TRANSPARENT))
             RenderQueue_Select(RENDER_QUEUE_MAIN);
         ColorAnim_WriteColor((ColorAnim *)model->colorAnim, idx, &color, model->colorTime);
         unsigned char a = color >> 24 & 0xFF;
@@ -555,7 +555,7 @@ int Model_EmitMaterial(Model *model, int idx)
         if (Alpha(mat->diffuse) < 0xFF || Alpha(mat->specular) < 0xFF) {
             hasAlpha = 1;
             RenderQueue_Select(RENDER_QUEUE_OVERLAY);
-        } else if (!(((int)mat->flags) & 0x100))
+        } else if (!(((int)mat->flags) & MATERIAL_TRANSPARENT))
             RenderQueue_Select(RENDER_QUEUE_MAIN);
         PutColor(2, mat->diffuse);
         PutColor(1, mat->specular);
@@ -575,9 +575,9 @@ int Model_EmitMaterial(Model *model, int idx)
         TexRef_QueueImage(&((TexRef *)model->textures)[mat->texture], 0);
         TexRef_QueueClut(&((TexRef *)model->textures)[mat->texture]);
         int u = 0, v = 0;
-        if (((int)mat->flags) & 0x400)
+        if (((int)mat->flags) & MATERIAL_CLAMP_U)
             u = 1;
-        if (((int)mat->flags) & 0x800)
+        if (((int)mat->flags) & MATERIAL_CLAMP_V)
             v = 1;
         PutWrap(u, v);
         PutState(GU_TEXTURE, 1);
@@ -594,18 +594,18 @@ int Model_EmitMaterial(Model *model, int idx)
     } else {
         PutUv(0.0f, 0.0f);
     }
-    if (((int)mat->flags) & 1)
+    if (((int)mat->flags) & MATERIAL_TWO_SIDED)
         PutState(GU_CULL_FACE, 0);
     else
         PutState(GU_CULL_FACE, 1);
-    if (((int)mat->flags) & 8)
+    if (((int)mat->flags) & MATERIAL_ADDITIVE)
         PutBlend(GU_ADD, GU_SRC_ALPHA, GU_FIXED, 0, -1);
-    else if (((int)mat->flags) & 0x10)
+    else if (((int)mat->flags) & MATERIAL_SUBTRACTIVE)
         PutBlend(GU_REVERSE_SUBTRACT, GU_SRC_ALPHA, GU_FIXED, 0, -1);
     else
         PutBlend(GU_ADD, GU_SRC_ALPHA, GU_ONE_MINUS_SRC_ALPHA, 0, 0);
     {
-        int f = ((int)mat->flags) & 0x20, g = ((int)mat->flags) & 0x40;
+        int f = ((int)mat->flags) & MATERIAL_NEAREST_MIN, g = ((int)mat->flags) & MATERIAL_NEAREST_MAG;
         int a = 1, b = 1;
         if (f)
             a = 0;
@@ -613,13 +613,13 @@ int Model_EmitMaterial(Model *model, int idx)
             b = 0;
         PutFilter(a, b);
     }
-    if (((int)mat->flags) & 0x80)
+    if (((int)mat->flags) & MATERIAL_NO_DEPTH_WRITE)
         PutDepth(1);
     else
         PutDepth(0);
-    if (model->flags & 4) {
+    if (model->flags & MODEL_FOG) {
         unsigned char a = 1;
-        if (((int)mat->flags) & 0x200)
+        if (((int)mat->flags) & MATERIAL_NO_FOG)
             a = 0;
         PutState(GU_FOG, a);
     }
@@ -670,14 +670,14 @@ static inline void PutCall(int list)
 void Model_DrawSorted(Model *model)
 {
     int *cmd;
-    if (!(model->flags & 0x8000) || !ModelClip_Draw(model)) {
-        if (!(model->flags & 0x100))
+    if (!(model->flags & MODEL_CLIP) || !ModelClip_Draw(model)) {
+        if (!(model->flags & MODEL_TEXTURES_ONLY))
             Model_UpdateDrawLists(model);
-        if (!(model->flags & 0x18)) {
+        if (!(model->flags & MODEL_ONE_LIST)) {
             Model_QueueDraw(model);
         } else if (model->alpha != 0xFF) {
             RenderQueue_Select(RENDER_QUEUE_OVERLAY);
-            if (model->flags & 0x10000) {
+            if (model->flags & MODEL_OWN_FOG) {
                 PutState(GU_FOG, 1);
                 PutFog(model->fogNear, model->fogFar, model->fogColor);
             }
@@ -718,7 +718,8 @@ void Model_QueueDraw(Model *model)
         void *cmdList;
         for (j = 0; j < sub->count; j++) {
             struct MeshGroup *group = &sub->groups[j];
-            if (group->material != -1 && (((ModelMaterialCmds *)model->materials)[group->material].flags & 3)) {
+            if (group->material != -1 && (((ModelMaterialCmds *)model->materials)[group->material].flags &
+                                             (MATERIAL_CMDS_FADED | MATERIAL_CMDS_TRANSPARENT))) {
                 flag = 1;
                 break;
             }
@@ -742,14 +743,14 @@ void Model_QueueDraw(Model *model)
 void Model_DrawLists(Model *model)
 {
     int i;
-    if (model->flags & 0x8000) {
+    if (model->flags & MODEL_CLIP) {
         if (ModelClip_Draw(model))
             return;
     }
-    if (!(model->flags & 0x100))
+    if (!(model->flags & MODEL_TEXTURES_ONLY))
         Model_UpdateDrawLists(model);
     sceGuCallMode(0);
-    if (!(model->flags & 0x18)) {
+    if (!(model->flags & MODEL_ONE_LIST)) {
         for (i = 0; i < ((ModelData *)model->data)->meshCount; i++) {
             sceGuCallList(((ModelPartCmds *)model->parts)[i].commands);
         }
@@ -790,9 +791,9 @@ static inline unsigned int Fix(float f)
 static inline void SetBlend(Model *model, int idx, int a)
 {
     if (a != 0xFF) {
-        ((ModelMaterialCmds *)model->materials)[idx].flags |= 1;
+        ((ModelMaterialCmds *)model->materials)[idx].flags |= MATERIAL_CMDS_FADED;
     } else {
-        ((ModelMaterialCmds *)model->materials)[idx].flags &= ~1;
+        ((ModelMaterialCmds *)model->materials)[idx].flags &= ~MATERIAL_CMDS_FADED;
     }
 }
 
@@ -833,7 +834,7 @@ int Model_PatchMaterialCmd(Model *o, unsigned int *cmd, int idx, unsigned char *
             *cmd++ = GEI(0x5D, a);
             SetBlend(o, idx, a);
             ret = 1;
-        } else if (o->flags & 0xC0) {
+        } else if (o->flags & (MODEL_ALPHA_SET | MODEL_COLOR_SET)) {
             float f = o->alpha / 255.0f;
             if (fade) {
                 f *= *fade / 255.0f;
@@ -880,7 +881,8 @@ int Model_PatchMaterialCmd(Model *o, unsigned int *cmd, int idx, unsigned char *
                     TexRef_WriteClutCmds(&((TexRef *)o->textures)[material->texture], cmd);
                     ret = 1;
                 }
-            } else if (o->flags & 0x1000 || ((int)((ModelMaterialCmds *)o->materials)[idx].flags) & 4) {
+            } else if (o->flags & MODEL_TEXTURES_CHANGE ||
+                       ((int)((ModelMaterialCmds *)o->materials)[idx].flags) & MATERIAL_CMDS_TEXTURE_REPLACED) {
                 cmd = TexRef_WriteImageCmds(&((TexRef *)o->textures)[tex], cmd, 0);
                 TexRef_WriteClutCmds(&((TexRef *)o->textures)[material->texture], cmd);
                 ret = 1;
@@ -918,7 +920,7 @@ void Model_ReleaseDrawLists(Model *model)
         Mem_FreeHeap3(model->parts);
         model->parts = (void *)0;
     }
-    model->flags = (model->flags & -33);
+    model->flags = (model->flags & ~MODEL_HAS_DRAW_LISTS);
 }
 
 void Model_FreeBoneTweens(Model *model)
@@ -932,7 +934,7 @@ void Model_FreeBoneTweens(Model *model)
                 }
             }
         }
-        model->flags &= ~0x200;
+        model->flags &= ~MODEL_BONE_TWEENS;
     }
 }
 
@@ -947,7 +949,7 @@ void Model_FreeMaterialTweens(Model *model)
                 }
             }
         }
-        model->flags &= ~0x400;
+        model->flags &= ~MODEL_MATERIAL_TWEENS;
     }
 }
 
@@ -986,11 +988,11 @@ BoneTweens *Model_GetBoneTween(Model *model, const char *name)
         res = ((ModelPartCmds *)model->parts)[i].tweens;
         res->f0 = 0;
         *(Pos3W *)&res->position.current = Pos3W(0.0f, 0.0f, 0.0f);
-        res->position.mode = 0;
+        res->position.mode = MODEL_TWEEN_OFF;
         *(Pos3W *)&res->rotation.current = Pos3W(0.0f, 0.0f, 0.0f);
-        res->rotation.mode = 0;
+        res->rotation.mode = MODEL_TWEEN_OFF;
         *(Pos3W *)&res->scale.current = Pos3W(1.0f, 1.0f, 1.0f);
-        res->scale.mode = 0;
+        res->scale.mode = MODEL_TWEEN_OFF;
     }
     return res;
 }
@@ -1022,7 +1024,7 @@ void Model_StartBoneTween(Model *model, int name, int idx, int mode, int duratio
     slot->to = *v2;
     slot->step = *v3;
     slot->current = slot->from;
-    model->flags |= 0x200;
+    model->flags |= MODEL_BONE_TWEENS;
 }
 
 void Model_StartUvTween(int model, int name, int mode, int duration, Vec2W *from, Vec2W *to, Vec2W *step,
@@ -1074,7 +1076,7 @@ void Model_EnableMaterialTween(Model *model, const char *name)
         }
     }
     if (v)
-        model->flags |= 0x400;
+        model->flags |= MODEL_MATERIAL_TWEENS;
 }
 
 typedef unsigned int u32;
@@ -1126,10 +1128,10 @@ int Model_BuildDrawLists(Model *model)
     MeshGroup *sub;
     MeshBatch *prim = 0;
     u32 *cmd;
-    model->flags |= 0x20;
+    model->flags |= MODEL_HAS_DRAW_LISTS;
     if (((ModelData *)model->data)->materialCount) {
         cmdSize = 0;
-        if (((int)model->flags) & 0x100) {
+        if (((int)model->flags) & MODEL_TEXTURES_ONLY) {
             for (i = 0; i < ((ModelData *)model->data)->materialCount; i++)
                 cmdSize += Model_GetTexCmdCount(model, i);
         } else {
@@ -1152,8 +1154,8 @@ int Model_BuildDrawLists(Model *model)
             ((ModelMaterialCmds *)model->materials)[i].commands = cmd;
             ((ModelMaterialCmds *)model->materials)[i].tween = (MaterialTween *)0;
             ((ModelMaterialCmds *)model->materials)[i].flags =
-                (((ModelData *)model->data)->materials[i].flags & 0x100) ? 2 : 0;
-            if (((int)model->flags) & 0x100)
+                (((ModelData *)model->data)->materials[i].flags & MATERIAL_TRANSPARENT) ? MATERIAL_CMDS_TRANSPARENT : 0;
+            if (((int)model->flags) & MODEL_TEXTURES_ONLY)
                 cmd = Model_EmitTextureImage(model, cmd, i);
             else
                 cmd = Model_BuildMaterialCmd(model, cmd, i);
@@ -1164,7 +1166,7 @@ int Model_BuildDrawLists(Model *model)
     }
     model->boneCount = pack->numSets;
     model->boneBufferSize = pack->size;
-    if (!(((int)model->flags) & 0x18)) {
+    if (!(((int)model->flags) & MODEL_ONE_LIST)) {
         model->boneCount += ((ModelData *)model->data)->meshCount;
         model->boneBufferSize +=
             (((ModelData *)model->data)->meshCount * 15 - ((ModelData *)model->data)->meshCount) * 4;
@@ -1174,22 +1176,22 @@ int Model_BuildDrawLists(Model *model)
         Vfpu_Mat4Identity(&m);
         NewBoneBuffers(model);
         for (i = 0; i < pack->numSets; i++)
-            ((ModelBoneCmds *)model->bones)[i].type = 0;
+            ((ModelBoneCmds *)model->bones)[i].type = BONE_CMDS_SKIN_MATRICES;
         for (; i < model->boneCount; i++)
-            ((ModelBoneCmds *)model->bones)[i].type = 1;
+            ((ModelBoneCmds *)model->bones)[i].type = BONE_CMDS_WORLD_MATRIX;
         u32 *cmd = ((u32 *)model->boneBuffer);
         for (i = 0; i < model->boneCount; i++) {
             ModelBoneCmds *bone = &((ModelBoneCmds *)model->bones)[i];
             bone->commands = cmd;
             switch (bone->type) {
-            case 0:
+            case BONE_CMDS_SKIN_MATRICES:
                 for (j = 0; j < pack->sets[i].count; j++) {
                     *cmd++ = 0xFF000000;
                     *cmd++ = 0x2A000000 | j * 12;
                     PUTM(cmd, 0x2B)
                 }
                 break;
-            case 1:
+            case BONE_CMDS_WORLD_MATRIX:
                 *cmd++ = 0x3A000000;
                 PUTM(cmd, 0x3B)
                 break;
@@ -1202,14 +1204,14 @@ int Model_BuildDrawLists(Model *model)
     for (i = 0; i < ((ModelData *)model->data)->meshCount; i++) {
         ModelMesh *part = &((ModelData *)model->data)->meshes[i];
         size += 2;
-        if (!(((int)model->flags) & 0x18))
+        if (!(((int)model->flags) & MODEL_ONE_LIST))
             size += 2;
         for (j = 0; j < part->count; j++) {
             sub = &part->groups[j];
             if (sub->material != -1) {
-                if (((int)model->flags) & 0x100)
+                if (((int)model->flags) & MODEL_TEXTURES_ONLY)
                     size += 2;
-                else if (((int)model->flags) & 0x800)
+                else if (((int)model->flags) & MODEL_NO_PACK_MATERIALS)
                     size += 2;
                 else {
                     size += 2;
@@ -1223,10 +1225,10 @@ int Model_BuildDrawLists(Model *model)
                 size += 2;
             }
         }
-        if (!(((int)model->flags) & 0x18))
+        if (!(((int)model->flags) & MODEL_ONE_LIST))
             size++;
     }
-    if (((int)model->flags) & 0x18)
+    if (((int)model->flags) & MODEL_ONE_LIST)
         size++;
     size = size * 4;
     model->partBufferSize = size;
@@ -1246,14 +1248,14 @@ int Model_BuildDrawLists(Model *model)
         ((ModelPartCmds *)model->parts)[i].flags = 0;
         ((ModelPartCmds *)model->parts)[i].tweens = (BoneTweens *)0;
         PUTADR(cmd, 8, ((ModelPartCmds *)model->parts)[i].commands + 2)
-        if (!(((int)model->flags) & 0x18))
+        if (!(((int)model->flags) & MODEL_ONE_LIST))
             CALL(cmd, ((ModelBoneCmds *)model->bones)[i + pack->numSets].commands)
         for (j = 0; j < part->count; j++) {
             sub = &part->groups[j];
             if (sub->material != -1) {
-                if (((int)model->flags) & 0x100)
+                if (((int)model->flags) & MODEL_TEXTURES_ONLY)
                     CALL(cmd, ((ModelMaterialCmds *)model->materials)[sub->material].commands)
-                else if (((int)model->flags) & 0x800)
+                else if (((int)model->flags) & MODEL_NO_PACK_MATERIALS)
                     CALL(cmd, ((ModelMaterialCmds *)model->materials)[sub->material].commands)
                 else {
                     CALL(cmd, ((ModelMaterialCmds *)model->materials)[sub->material].commands)
@@ -1281,10 +1283,10 @@ int Model_BuildDrawLists(Model *model)
             }
         }
         ((ModelPartCmds *)model->parts)[i].end = cmd;
-        if (!(((int)model->flags) & 0x18))
+        if (!(((int)model->flags) & MODEL_ONE_LIST))
             *cmd++ = CMD(0xB, 0);
     }
-    if (((int)model->flags) & 0x18)
+    if (((int)model->flags) & MODEL_ONE_LIST)
         *cmd++ = CMD(0xB, 0);
     sceKernelDcacheWritebackRange(((u32 *)model->partBuffer), model->partBufferSize);
     return 1;
@@ -1444,7 +1446,7 @@ FORCE_INLINE void MoveBack(BoneTween *tween, Vec3WA &r, Vec3WA &a, Vec3WA &b, Ve
 void Model_UpdateBoneTweens(Model *model)
 {
     BoneTween *tween = 0;
-    if (!(((int)model->flags) & 0x200))
+    if (!(((int)model->flags) & MODEL_BONE_TWEENS))
         return;
     for (int i = 0; i < ((ModelData *)model->data)->meshCount; i++) {
         ModelMesh *mesh = &((ModelData *)model->data)->meshes[i];
@@ -1466,7 +1468,7 @@ void Model_UpdateBoneTweens(Model *model)
             }
             if (tween->mode)
                 switch (tween->mode) {
-                case 1: {
+                case MODEL_TWEEN_LINEAR: {
                     tween->time++;
                     if (tween->time >= tween->duration)
                         (*(Vec3WA *)&tween->current) = (*(Vec3WA *)&tween->to);
@@ -1477,7 +1479,7 @@ void Model_UpdateBoneTweens(Model *model)
                     active = 1;
                     break;
                 }
-                case 2: {
+                case MODEL_TWEEN_EASE_IN: {
                     int t = ++tween->time, d = tween->duration;
                     if (t >= d)
                         (*(Vec3WA *)&tween->current) = (*(Vec3WA *)&tween->to);
@@ -1488,7 +1490,7 @@ void Model_UpdateBoneTweens(Model *model)
                     active = 1;
                     break;
                 }
-                case 3: {
+                case MODEL_TWEEN_EASE_OUT: {
                     int t = ++tween->time, d = tween->duration;
                     if (t >= d)
                         (*(Vec3WA *)&tween->current) = (*(Vec3WA *)&tween->to);
@@ -1499,15 +1501,15 @@ void Model_UpdateBoneTweens(Model *model)
                     active = 1;
                     break;
                 }
-                case 4:
+                case MODEL_TWEEN_LOOP:
                     LoopBoneTween(tween);
                     active = 1;
                     break;
-                case 5:
+                case MODEL_TWEEN_SLIDE:
                     AddTo(((Vec3WA *)&tween->current), (*(Vec3WA *)&tween->step));
                     active = 1;
                     break;
-                case 6: {
+                case MODEL_TWEEN_PULSE_TO_END: {
                     tween->time++;
                     if (tween->time < tween->duration) {
                         Vec3WA r, a, b, c;
@@ -1515,12 +1517,12 @@ void Model_UpdateBoneTweens(Model *model)
                     } else {
                         tween->time = 0;
                         (*(Vec3WA *)&tween->current) = (*(Vec3WA *)&tween->to);
-                        tween->mode = 7;
+                        tween->mode = MODEL_TWEEN_PULSE_TO_START;
                     }
                     active = 1;
                     break;
                 }
-                case 7: {
+                case MODEL_TWEEN_PULSE_TO_START: {
                     tween->time++;
                     if (tween->time < tween->duration) {
                         Vec3WA r, a, b, c;
@@ -1528,7 +1530,7 @@ void Model_UpdateBoneTweens(Model *model)
                     } else {
                         tween->time = 0;
                         (*(Vec3WA *)&tween->current) = (*(Vec3WA *)&tween->from);
-                        tween->mode = 6;
+                        tween->mode = MODEL_TWEEN_PULSE_TO_END;
                     }
                     active = 1;
                     break;
@@ -1620,7 +1622,7 @@ FORCE_INLINE void EaseColorIn(ColorTween *c)
     int t = ++c->time, d = c->dur;
     if (t >= d) {
         c->cur = c->to;
-        c->mode = 0;
+        c->mode = MODEL_TWEEN_OFF;
     } else {
         t *= t;
         d *= d;
@@ -1637,7 +1639,7 @@ FORCE_INLINE void EaseColorOut(ColorTween *c)
     int t = ++c->time, d = c->dur;
     if (t >= d) {
         c->cur = c->to;
-        c->mode = 0;
+        c->mode = MODEL_TWEEN_OFF;
     } else {
         t = d - t;
         t *= t;
@@ -1658,7 +1660,7 @@ FORCE_INLINE void PulseToEnd(ColorTween *c)
     } else {
         c->time = 0;
         c->cur.word = c->to.word;
-        c->mode = 7;
+        c->mode = MODEL_TWEEN_PULSE_TO_START;
     }
 }
 
@@ -1670,7 +1672,7 @@ FORCE_INLINE void PulseToStart(ColorTween *c)
     } else {
         c->time = 0;
         c->cur.word = c->from.word;
-        c->mode = 6;
+        c->mode = MODEL_TWEEN_PULSE_TO_END;
     }
 }
 
@@ -1679,7 +1681,7 @@ FORCE_INLINE void MoveColorLinear(ColorTween *c)
     c->time++;
     if (c->time >= c->dur) {
         c->cur = c->to;
-        c->mode = 0;
+        c->mode = MODEL_TWEEN_OFF;
     } else {
         LERP(from, to)
     }
@@ -1696,7 +1698,7 @@ FORCE_INLINE void ScrollUv(UvTween *tween)
 
 void Model_UpdateMaterialTweens(Model *model)
 {
-    if (!(model->flags & 0x400))
+    if (!(model->flags & MODEL_MATERIAL_TWEENS))
         return;
     for (int i = 0; i < ((ModelData *)model->data)->materialCount; i++) {
         MaterialTween *anim = ((ModelMaterialCmds *)model->materials)[i].tween;
@@ -1706,7 +1708,7 @@ void Model_UpdateMaterialTweens(Model *model)
         if (tween->mode) {
             int active = 0;
             switch (tween->mode) {
-            case 1:
+            case MODEL_TWEEN_LINEAR:
                 tween->time++;
                 if (tween->time >= tween->duration) {
                     tween->current = tween->to;
@@ -1720,7 +1722,7 @@ void Model_UpdateMaterialTweens(Model *model)
                 }
                 active = 1;
                 break;
-            case 2: {
+            case MODEL_TWEEN_EASE_IN: {
                 int t = ++tween->time, d = tween->duration;
                 if (t >= d) {
                     tween->current = tween->to;
@@ -1739,7 +1741,7 @@ void Model_UpdateMaterialTweens(Model *model)
                 active = 1;
                 break;
             }
-            case 3: {
+            case MODEL_TWEEN_EASE_OUT: {
                 int t = ++tween->time, d = tween->duration;
                 if (t >= d) {
                     tween->current = tween->to;
@@ -1759,11 +1761,11 @@ void Model_UpdateMaterialTweens(Model *model)
                 active = 1;
                 break;
             }
-            case 4:
+            case MODEL_TWEEN_LOOP:
                 ScrollUv(tween);
                 active = 1;
                 break;
-            case 5:
+            case MODEL_TWEEN_SLIDE:
                 *(Vec2WA *)&tween->current += *(Vec2WA *)&tween->step;
                 tween->angle += tween->angleStep;
                 active = 1;
@@ -1778,28 +1780,28 @@ void Model_UpdateMaterialTweens(Model *model)
         ColorTween *c = ((ColorTween *)&anim->color);
         if (c->mode)
             switch (c->mode) {
-            case 1:
+            case MODEL_TWEEN_LINEAR:
                 MoveColorLinear(c);
                 break;
-            case 2: {
+            case MODEL_TWEEN_EASE_IN: {
                 EaseColorIn(c);
                 break;
             }
-            case 3: {
+            case MODEL_TWEEN_EASE_OUT: {
                 EaseColorOut(c);
                 break;
             }
-            case 4:
+            case MODEL_TWEEN_LOOP:
                 EACH(STEP)
                 EACH(WRAPC)
                 break;
-            case 5:
+            case MODEL_TWEEN_SLIDE:
                 EACH(STEP)
                 break;
-            case 6:
+            case MODEL_TWEEN_PULSE_TO_END:
                 PulseToEnd(c);
                 break;
-            case 7:
+            case MODEL_TWEEN_PULSE_TO_START:
                 PulseToStart(c);
                 break;
             }
@@ -1808,7 +1810,7 @@ void Model_UpdateMaterialTweens(Model *model)
 
 int Model_EnableClip(Model *model)
 {
-    model->flags |= 0x8000;
+    model->flags |= MODEL_CLIP;
     return 0;
 }
 
@@ -1846,11 +1848,11 @@ MaterialTween *Model_GetMaterialTween(Model *model, const char *name)
         }
         res = ((ModelMaterialCmds *)model->materials)[i].tween;
         res->f0 = 0;
-        res->uv.mode = 0;
+        res->uv.mode = MODEL_TWEEN_OFF;
         *(Pos2W *)&res->uv.current = Pos2W(0.0f, 0.0f);
         *(Pos2W *)&res->offset = Pos2W(0.0f, 0.0f);
         res->uv.angle = 0.0f;
-        res->color.mode = 0;
+        res->color.mode = MODEL_TWEEN_OFF;
         res->color.current = 0xFF9B9B9B;
     }
     return res;
@@ -1898,14 +1900,14 @@ unsigned int *Model_BuildMaterialCmd(Model *model, unsigned int *cmd, int idx)
     if (material->texture != -1) {
         cmd = TexRef_WriteImageCmds(&((TexRef *)model->textures)[material->texture], cmd, 0);
         cmd = TexRef_WriteClutCmds(&((TexRef *)model->textures)[material->texture], cmd);
-        if (model->flags & 0x2000) {
+        if (model->flags & MODEL_CLAMP_TEXTURES) {
             *cmd++ = 0xC7000101;
         } else {
             int s = 0;
             int t = 0;
-            if (material->flags & 0x400)
+            if (material->flags & MATERIAL_CLAMP_U)
                 s = 1;
-            if (material->flags & 0x800)
+            if (material->flags & MATERIAL_CLAMP_V)
                 t = 1;
             *cmd++ = 0xC7000000 | t << 8 | s;
         }

@@ -179,7 +179,7 @@ void FieldMap_SetColor(FieldMap *map, int color)
             if (entry->flags & 1) {
                 Model *model = &entry->model;
                 model->color = color;
-                model->flags |= 0x80;
+                model->flags |= MODEL_COLOR_SET;
             }
         }
     }
@@ -351,9 +351,10 @@ FORCE_INLINE void LoadFieldModel(FieldMap *map, char *filePath, int idValue, int
 {
     BgFieldModel *model = &map->models[modelCount];
     if (modelCount == 0)
-        Model_Load((unsigned int *)(&model->model), (unsigned int)filePath, 0x12, 0);
+        Model_Load(
+            (unsigned int *)(&model->model), (unsigned int)filePath, MODEL_OWN_TEXTURES | MODEL_ONE_LIST_FIELD, 0);
     else
-        Model_Load((unsigned int *)(&model->model), (unsigned int)filePath, 2, 0);
+        Model_Load((unsigned int *)(&model->model), (unsigned int)filePath, MODEL_OWN_TEXTURES, 0);
     if (idValue == 0xAC && i == 0)
         Model_ShowMesh(&model->model, s_floor00Shape, 0);
     Model_SetScale(&model->model, 0.1f);

@@ -66,7 +66,7 @@ int IfModel_IsMotionDone(void)
     if (g_IfModel->state != 0xA) {
         return 0;
     }
-    if ((((Mob *)g_IfModel->mob)->flags & 2) == 0) {
+    if ((((Mob *)g_IfModel->mob)->flags & MOB_ENDED) == 0) {
         return 0;
     }
     return 1;
@@ -160,7 +160,7 @@ void IfModel_LoadAssets(IfModel *model)
     model->mob = (int)mob;
     *mob->packs = 0x1C;
     if (sValue->hidden != 0)
-        ((Mob *)model->mob)->flags |= 1;
+        ((Mob *)model->mob)->flags |= MOB_LOOPS;
     Mob_Play(((Mob *)model->mob), -1, 0, 0);
 }
 

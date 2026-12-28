@@ -3,6 +3,28 @@
 
 #include "game/vec.h"
 
+// With either ONE_LIST flag the whole model is one draw list with one matrix.
+enum ModelFlag {
+    MODEL_KEEPS_OLD_MOTION = 1,
+    MODEL_OWN_TEXTURES = 2,
+    MODEL_FOG = 4,
+    MODEL_ONE_LIST_CHARA = 8,
+    MODEL_ONE_LIST_FIELD = 0x10,
+    MODEL_ONE_LIST = 0x18,
+    MODEL_HAS_DRAW_LISTS = 0x20,
+    MODEL_ALPHA_SET = 0x40,
+    MODEL_COLOR_SET = 0x80,
+    MODEL_TEXTURES_ONLY = 0x100,
+    MODEL_BONE_TWEENS = 0x200,
+    MODEL_MATERIAL_TWEENS = 0x400,
+    MODEL_NO_PACK_MATERIALS = 0x800,
+    MODEL_TEXTURES_CHANGE = 0x1000,
+    MODEL_CLAMP_TEXTURES = 0x2000,
+    MODEL_LOAD_MODE_4 = 0x4000,
+    MODEL_CLIP = 0x8000,
+    MODEL_OWN_FOG = 0x10000
+};
+
 typedef struct Model {
     unsigned int flags;
     void *data;

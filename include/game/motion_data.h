@@ -3,6 +3,11 @@
 
 #include "game/vec.h"
 
+enum MotionDataFlag {
+    MOTION_DATA_FOUR_TRACKS = 4,
+    MOTION_DATA_RELOCATED = 8
+};
+
 typedef struct MotionPart {
     char pad00[0x28];
     short id;

@@ -294,7 +294,7 @@ void ScreenFx_DrawShifted(ScreenBuffers *screenBuffers, int dx, int dy)
 void ScreenFx_Stop(void)
 {
     g_ScreenBreak.flags = 0;
-    g_ScreenBreak.flags |= 0x10;
+    g_ScreenBreak.flags |= SCREEN_BREAK_DONE;
 }
 
 void ScreenFx_Reset(void)

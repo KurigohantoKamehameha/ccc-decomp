@@ -91,7 +91,7 @@ void KeyAnim_GetSplineKeys(int keyAnim, unsigned int keys, unsigned char stride,
 FloatKey *KeyAnim_Advance(KeyAnim *keyAnim, void *keys, unsigned char stride, float dt)
 {
     struct FloatKey *ret = 0;
-    if ((keyAnim->flags & 1) && !(keyAnim->flags & 0x10) && keyAnim->time < 16384.0f) {
+    if ((keyAnim->flags & KEY_ANIM_ACTIVE) && !(keyAnim->flags & KEY_ANIM_CONSTANT) && keyAnim->time < 16384.0f) {
         struct FloatKey *key = (FloatKey *)KeyAnim_GetKey((int)keys, stride, keyAnim->key + 1);
         float t;
         if (!(keyAnim->time < (float)key->frame)) {
@@ -104,12 +104,12 @@ FloatKey *KeyAnim_Advance(KeyAnim *keyAnim, void *keys, unsigned char stride, fl
                 t = keyAnim->time + dt;
                 keyAnim->key++;
             }
-            keyAnim->flags |= 2;
+            keyAnim->flags |= KEY_ANIM_NEW_KEY;
         } else {
             t = keyAnim->time + dt;
-            keyAnim->flags &= ~2;
+            keyAnim->flags &= ~KEY_ANIM_NEW_KEY;
             if (key->frame == 0x4000) {
-                keyAnim->flags |= 0x10;
+                keyAnim->flags |= KEY_ANIM_CONSTANT;
             }
         }
         keyAnim->time = t;
@@ -121,7 +121,7 @@ FloatKey *KeyAnim_Advance(KeyAnim *keyAnim, void *keys, unsigned char stride, fl
 FloatKey *KeyAnim_AdvanceStep(KeyAnim *keyAnim, void *keys, unsigned char stride, float dt)
 {
     struct FloatKey *ret = 0;
-    if ((keyAnim->flags & 1) && !(keyAnim->flags & 0x10) && keyAnim->time < 16384.0f) {
+    if ((keyAnim->flags & KEY_ANIM_ACTIVE) && !(keyAnim->flags & KEY_ANIM_CONSTANT) && keyAnim->time < 16384.0f) {
         struct FloatKey *key = (FloatKey *)KeyAnim_GetKey((int)keys, stride, keyAnim->key + 1);
         if (!(keyAnim->time < (float)key->frame)) {
             struct FloatKey *kcur = (FloatKey *)KeyAnim_GetKey((int)keys, stride, keyAnim->key);
@@ -132,11 +132,11 @@ FloatKey *KeyAnim_AdvanceStep(KeyAnim *keyAnim, void *keys, unsigned char stride
             } else {
                 keyAnim->key++;
             }
-            keyAnim->flags |= 2;
+            keyAnim->flags |= KEY_ANIM_NEW_KEY;
         } else {
-            keyAnim->flags &= ~2;
+            keyAnim->flags &= ~KEY_ANIM_NEW_KEY;
             if (key->frame == 0x4000) {
-                keyAnim->flags |= 0x10;
+                keyAnim->flags |= KEY_ANIM_CONSTANT;
             }
         }
         keyAnim->time += dt;
@@ -147,28 +147,28 @@ FloatKey *KeyAnim_AdvanceStep(KeyAnim *keyAnim, void *keys, unsigned char stride
 
 int KeyAnim_IsActive(KeyAnim *keyAnim)
 {
-    return (keyAnim->flags & 0x1);
+    return (keyAnim->flags & KEY_ANIM_ACTIVE);
 }
 
 int KeyAnim_IsFlag2(KeyAnim *keyAnim)
 {
-    return ((unsigned int)(keyAnim->flags & 0x2) >> 1);
+    return ((unsigned int)(keyAnim->flags & KEY_ANIM_NEW_KEY) >> 1);
 }
 
 int KeyAnim_IsFlag4(KeyAnim *keyAnim)
 {
-    return ((unsigned int)(keyAnim->flags & 0x4) >> 2);
+    return ((unsigned int)(keyAnim->flags & KEY_ANIM_OPTION) >> 2);
 }
 
 int KeyAnim_IsConstant(KeyAnim *keyAnim)
 {
-    return ((unsigned int)(keyAnim->flags & 0x10) >> 4);
+    return ((unsigned int)(keyAnim->flags & KEY_ANIM_CONSTANT) >> 4);
 }
 
 void KeyAnim_CheckKeys(KeyAnim *keyAnim, int keys, unsigned char stride)
 {
     if (*(unsigned short *)KeyAnim_GetKey(keys, stride, 1) != 0x4000)
-        keyAnim->flags |= 1;
+        keyAnim->flags |= KEY_ANIM_ACTIVE;
     else
-        keyAnim->flags |= 0x10;
+        keyAnim->flags |= KEY_ANIM_CONSTANT;
 }

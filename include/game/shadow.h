@@ -5,6 +5,11 @@
 
 #include "game/camera.h"
 
+enum ShadowFlag {
+    SHADOW_RENDERED = 1,
+    SHADOW_TEXTURE_IN_EDRAM = 2
+};
+
 typedef struct Shadow {
     unsigned int flags;
     void *model;

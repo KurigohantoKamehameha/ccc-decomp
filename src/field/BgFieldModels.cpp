@@ -314,7 +314,7 @@ void BgField_StartModelFade(BgField *bgField, int index, int duration, float sta
         entry->fadeTime = 0;
         entry->fadeDuration = duration;
         entry->model.alpha = (int)(start * 255.0f);
-        entry->model.flags |= 0x40;
+        entry->model.flags |= MODEL_ALPHA_SET;
     }
 }
 
@@ -533,7 +533,7 @@ void BgField_SetModelsColor(BgField *bgField, int color)
             BgFieldModel *model = &((BgFieldModel *)bgField->models)[index];
             if (model->flags & 1) {
                 model->model.color = color;
-                model->model.flags |= 0x80;
+                model->model.flags |= MODEL_COLOR_SET;
             }
         }
     }
@@ -619,7 +619,7 @@ void BgField_UpdateDungeonModels(BgField *bgField)
         int j;
         for (j = 0; j < count; j++) {
             FieldModel *model = models[j];
-            if (model && model->models && (model->models->model.flags & 0x1000))
+            if (model && model->models && (model->models->model.flags & MODEL_TEXTURES_CHANGE))
                 PaletteAnim_Update(&model->paletteAnim);
         }
     }
@@ -636,7 +636,7 @@ void BgField_UpdateDungeonModels(BgField *bgField)
                 alpha = bgField->models[i].fadeTo;
             {
                 Model *model = &bgField->models[i].model;
-                model->flags |= 0x40;
+                model->flags |= MODEL_ALPHA_SET;
                 model->alpha = alpha * 255.0f;
             }
         }
@@ -887,7 +887,7 @@ static inline void Bar(float y0, float y1, int topColor, int bottomColor)
 
 static inline int On(FieldModel *entry)
 {
-    return entry && entry->models && (entry->models->model.flags & 0x1000);
+    return entry && entry->models && (entry->models->model.flags & MODEL_TEXTURES_CHANGE);
 }
 
 void BgField_DrawDungeon(BgField *bgField)
@@ -1012,7 +1012,7 @@ void BgField_StartPaletteAnim(BgField *bgField, int index, int texId, int r, int
         return;
     PaletteAnim_SetParams((&((BgFieldModel *)bgField->models)[index].paletteAnim), r, g, b, a, speed);
     PaletteAnim_SetTexture((&((BgFieldModel *)bgField->models)[index].paletteAnim), (Texture *)texture);
-    Model_SetFlags((Model *)((char *)&((BgFieldModel *)bgField->models)[index].model), 0x1000);
+    Model_SetFlags((Model *)((char *)&((BgFieldModel *)bgField->models)[index].model), MODEL_TEXTURES_CHANGE);
 }
 
 #define MIN(a, b) ((a) <= (b) ? (a) : (b))

@@ -23,7 +23,7 @@ void ScaleAnim_Init(ScaleKeyAnim *scaleKeyAnim, int keys, int each)
                 scaleKeyAnim->scale.y = s;
                 scaleKeyAnim->scale.x = s;
                 Vfpu_Vec3Mul(&scaleKeyAnim->baseScale, &scaleKeyAnim->baseScale, &scaleKeyAnim->scale);
-                scaleKeyAnim->flags |= 8;
+                scaleKeyAnim->flags |= KEY_ANIM_RANDOM;
             }
         } else if (ScaleKeys_GetRandomX((void *)keys) != 0.0f || ScaleKeys_GetRandomY((char *)keys) != 0.0f ||
                    ScaleKeys_GetRandomZ((void *)keys) != 0.0f) {
@@ -31,12 +31,12 @@ void ScaleAnim_Init(ScaleKeyAnim *scaleKeyAnim, int keys, int each)
             scaleKeyAnim->scale.y = 1.0f - Random_FloatHalf() * ScaleKeys_GetRandomY((char *)keys);
             scaleKeyAnim->scale.z = 1.0f - Random_FloatHalf() * ScaleKeys_GetRandomZ((void *)keys);
             Vfpu_Vec3Mul(&scaleKeyAnim->baseScale, &scaleKeyAnim->baseScale, &scaleKeyAnim->scale);
-            scaleKeyAnim->flags |= 8;
+            scaleKeyAnim->flags |= KEY_ANIM_RANDOM;
         }
     }
     if (ScaleKeys_GetScale((char *)keys) != 1.0f) {
         Vfpu_Vec3Scale(&scaleKeyAnim->baseScale, &scaleKeyAnim->baseScale, ScaleKeys_GetScale((char *)keys));
-        scaleKeyAnim->flags |= 4;
+        scaleKeyAnim->flags |= SCALE_ANIM_SCALED;
     }
     KeyAnim_CheckKeys((KeyAnim *)scaleKeyAnim, keys, 0x14);
 }
@@ -65,8 +65,8 @@ void ScaleAnim_Update(ScaleKeyAnim *scaleKeyAnim, int keys)
     if (ratio == 0.0f)
         return;
     ScaleAnim_Interpolate(scaleKeyAnim, &scaleKeyAnim->baseScale, (void *)keys, 0x14, key, ratio);
-    if (scaleKeyAnim->flags & 8)
+    if (scaleKeyAnim->flags & KEY_ANIM_RANDOM)
         Vfpu_Vec3Mul(&scaleKeyAnim->baseScale, &scaleKeyAnim->baseScale, &scaleKeyAnim->scale);
-    if (scaleKeyAnim->flags & 4)
+    if (scaleKeyAnim->flags & SCALE_ANIM_SCALED)
         Vfpu_Vec3Scale(&scaleKeyAnim->baseScale, &scaleKeyAnim->baseScale, ScaleKeys_GetScale((char *)keys));
 }
