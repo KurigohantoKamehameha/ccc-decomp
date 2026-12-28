@@ -43,6 +43,7 @@
 #include "game/vec.h"
 #include "game/vec_copy.h"
 #include "game/vfpu_funcs.h"
+#include "game/game_camera.h"
 
 extern "C" {
 extern const char *D_08A2B584[0x1A];
@@ -1286,6 +1287,6 @@ void Field_PlayEncounterEffect(Actor *actor, Actor *actor2)
     rot.z = 0.0f;
     if (FieldObj_FindScriptEntry(-1, "encounter", &i, &j))
         FieldObj_New(g_FieldObjLists[2], i, j, (Vec3WA *)&pos, &scale, &rot, 0, 0);
-    GameCamera_StartShakeEx(g_Camera, 4, 0x5A, 0.0f, 1.25f, 0.875f, 0.875f, 100.0f, 100.0f);
+    GameCamera_StartShakeEx(g_Camera, CAMERA_SHAKE_RANDOM_NO_RETURN, 0x5A, 0.0f, 1.25f, 0.875f, 0.875f, 100.0f, 100.0f);
     Field_PlayEncounterEffectStub((X *)actor2, 0);
 }

@@ -16,6 +16,7 @@
 #include "game/sound_funcs.h"
 #include "game/camera_globals.h"
 #include "game/force_inline.h"
+#include "game/game_camera.h"
 
 #define F(k) (((float *)script->pc)[k])
 
@@ -38,7 +39,7 @@ FORCE_INLINE void StartCameraShot(Script *script, int *&shot)
 {
     script->pc = Script_ReadOpOperand(script, script->pc, &shot);
     if (*shot >= 0) {
-        GameCamera_SetMode((GameCamera *)g_Camera, 7, 0);
+        GameCamera_SetMode((GameCamera *)g_Camera, CAMERA_MODE_SHOT, 0);
         GameCamera_StartShot((GameCamera *)g_Camera, *shot);
     }
 }

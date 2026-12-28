@@ -46,6 +46,7 @@
 #include "game/vec_ops.h"
 #include "game/vfpu_funcs.h"
 #include "game/force_inline.h"
+#include "game/game_camera.h"
 
 using namespace vec_ops;
 
@@ -1708,7 +1709,8 @@ void FieldObj_HitActor(FieldObj *fieldObj, Actor *actor)
             TellAiOfHit(actor);
         }
         if (fieldObj->flags & 0x400000) {
-            GameCamera_StartShakeEx((GameCamera *)((int)g_Camera), 4, 0x1E, 0.0f, 1.25f, 0.75f, 0.75f, 100.0f, 100.0f);
+            GameCamera_StartShakeEx((GameCamera *)((int)g_Camera), CAMERA_SHAKE_RANDOM_NO_RETURN, 0x1E, 0.0f, 1.25f,
+                0.75f, 0.75f, 100.0f, 100.0f);
         } else if (actor->kind) {
             Actor *player = Actor_FindByKind(0);
             if (player) {

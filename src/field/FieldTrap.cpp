@@ -15,6 +15,7 @@
 #include "game/sound_funcs.h"
 #include "game/sound_globals.h"
 #include "game/vec.h"
+#include "game/game_camera.h"
 
 void FieldTrap_ShowBlast(Actor *actor)
 {
@@ -33,7 +34,8 @@ void FieldTrap_ShowBlast(Actor *actor)
         effect->position = pos;
         effect->scale = scale;
     }
-    GameCamera_StartShakeEx((GameCamera *)g_Camera, 4, 30, 0.0f, 0.6f, 0.75f, 0.75f, 140.0f, 140.0f);
+    GameCamera_StartShakeEx(
+        (GameCamera *)g_Camera, CAMERA_SHAKE_RANDOM_NO_RETURN, 30, 0.0f, 0.6f, 0.75f, 0.75f, 140.0f, 140.0f);
     Sound_PlaySeIndex((Sound *)g_Sound, 0x4E, single = 0, 0, 0x7F, 0x40);
 }
 
@@ -221,6 +223,7 @@ void FieldTrap_ShowHit(Actor *actor)
         vec.z = 0.0f;
         effect->rotation = vec;
     }
-    GameCamera_StartShakeEx((GameCamera *)((int)g_Camera), 4, 0x1E, 0.0f, 0.25f, 0.75f, 0.75f, 140.0f, 140.0f);
+    GameCamera_StartShakeEx(
+        (GameCamera *)((int)g_Camera), CAMERA_SHAKE_RANDOM_NO_RETURN, 0x1E, 0.0f, 0.25f, 0.75f, 0.75f, 140.0f, 140.0f);
     Se(0x5E, false);
 }

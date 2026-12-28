@@ -166,7 +166,7 @@ FORCE_INLINE void SwitchMode(Script *script, int *&operand)
 {
     script->pc = Script_ReadOpOperand(script, script->pc, &operand);
     int mode = *operand;
-    if (mode == 13 || mode == 1) {
+    if (mode == CAMERA_MODE_FOLLOW_ON_PATH || mode == CAMERA_MODE_FOLLOW) {
         g_Camera->flags |= CAMERA_APPROACHING;
         g_Camera->approachFrames = 5;
     }
@@ -246,7 +246,7 @@ FORCE_INLINE void PlaceEyeNearActor(Script *script, Vec3WA &point)
     Actor *actor = Actor_FindByName((const char *)(script->pc + 4));
     if (actor) {
         FindPointNear(point, actor, x, y, z);
-        GameCamera_SetMode(g_Camera, 5, 0);
+        GameCamera_SetMode(g_Camera, CAMERA_MODE_STILL, 0);
         g_Camera->eye = point;
     }
     script->pc += 4;
@@ -473,7 +473,8 @@ int *ScriptOp_Params(Script *script)
         break;
     }
     case 36:
-        GameCamera_StartShakeEx(g_Camera, 4, script->pc[1], F(2), F(3), F(4), F(5), F(6), F(7));
+        GameCamera_StartShakeEx(
+            g_Camera, CAMERA_SHAKE_RANDOM_NO_RETURN, script->pc[1], F(2), F(3), F(4), F(5), F(6), F(7));
         script->pc += 8;
         break;
     case 37: {

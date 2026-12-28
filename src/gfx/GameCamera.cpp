@@ -97,11 +97,11 @@ void GameCamera_Reset(void *cameraPtr)
     camPtr->smoothYawGoal = 0;
     camPtr->angles.y = 3.14159274f;
     camPtr->shakeFrame = -1;
-    GameCamera_SetMode(camPtr, 1, 0);
-    camPtr->battleMode = 0;
+    GameCamera_SetMode(camPtr, CAMERA_MODE_FOLLOW, 0);
+    camPtr->battleMode = CAMERA_BATTLE_RESET;
     camPtr->shotId = -1;
     camPtr->shotPriority = -1;
-    camPtr->moveEase = 0;
+    camPtr->moveEase = CAMERA_EASE_LINEAR;
     camPtr->actorKind = 0;
     *(Pos3W *)&camPtr->eyeOffset = Pos3W(0, 0, 0);
     camPtr->pathId = 0;
@@ -155,42 +155,42 @@ void GameCamera_Update(GameCamera *cam)
     Pos3W t, u;
     Pos3W *pt = &t, *pu = &u;
     switch (cam->mode) {
-    case 1:
-    case 15:
+    case CAMERA_MODE_FOLLOW:
+    case CAMERA_MODE_FOLLOW_NO_TURNING:
         if (!g_GameState.pauseMode)
             GameCamera_UpdateFollow(cam);
         break;
-    case 2:
+    case CAMERA_MODE_BATTLE:
         GameCamera_UpdateBattle(cam);
         updated = 1;
         break;
-    case 3:
+    case CAMERA_MODE_FIXED:
         if (!g_GameState.pauseMode)
             GameCamera_UpdateFixed(cam);
         break;
-    case 4:
+    case CAMERA_MODE_MOVE:
         if (g_GameState.pauseMode)
             break;
         GameCamera_UpdateMove(cam);
         updated = 1;
-    case 5:
+    case CAMERA_MODE_STILL:
         break;
-    case 6:
-    case 9:
+    case CAMERA_MODE_PATH:
+    case CAMERA_MODE_PATH_OFFSET:
         GameCamera_UpdateOnPath(cam);
         break;
-    case 7:
+    case CAMERA_MODE_SHOT:
         GameCamera_UpdateShot(cam);
         updated = 1;
         break;
-    case 8:
+    case CAMERA_MODE_ORBIT:
         if (!g_GameState.pauseMode)
             GameCamera_UpdateOrbit(cam);
         break;
-    case 11:
+    case CAMERA_MODE_KEY_MOVE:
         GameCamera_UpdateKeyMove((CamN *)cam);
         break;
-    case 12: {
+    case CAMERA_MODE_ANIM: {
         if (cam->camAnim && !cam->camAnimPaused) {
             cam->camAnimTime += cam->moveScale;
             CamAnim_Apply((void *)cam->camAnim, (char *)&cam->camera, &cam->camAnimTime, (char *)&cam->moveTarget,
@@ -202,13 +202,13 @@ void GameCamera_Update(GameCamera *cam)
         GameCamera_SetRoll(g_Camera, cam->camera.roll);
         break;
     }
-    case 13:
+    case CAMERA_MODE_FOLLOW_ON_PATH:
         GameCamera_UpdateFollow(cam);
         break;
-    case 14:
+    case CAMERA_MODE_BATTLE_KEY:
         GameCamera_UpdateBattleKey((GameCameraView *)cam);
         break;
-    case 10:
+    case CAMERA_MODE_VIEWPORT:
         GameCamera_ApplyViewport(cam, 0);
         break;
     }
@@ -225,7 +225,7 @@ void GameCamera_Update(GameCamera *cam)
     GameCamera_StepFov(cam);
     GameCamera_ApplyToCamera(cam);
     if (++cam->modeFrames >= 4)
-        cam->flags &= ~0x100;
+        cam->flags &= ~CAMERA_MODE_JUST_SET;
 }
 }
 
@@ -275,7 +275,7 @@ void GameCamera_StartFovStep(GameCamera *camera, int fovFrames, float fovStep)
 {
     camera->fovStep = fovStep;
     camera->fovFrames = fovFrames;
-    camera->flags = (camera->flags | 0x20);
+    camera->flags = (camera->flags | CAMERA_DIRTY);
 }
 
 void GameCamera_SmoothYaw(GameCamera *motion)
@@ -283,11 +283,11 @@ void GameCamera_SmoothYaw(GameCamera *motion)
     if (Event_IsActive() || !(g_GameState.flags & GAME_FIELD_ACTIVE))
         return;
     switch (motion->mode) {
-    case 3:
-    case 5:
-    case 6:
-    case 9:
-    case 15: {
+    case CAMERA_MODE_FIXED:
+    case CAMERA_MODE_STILL:
+    case CAMERA_MODE_PATH:
+    case CAMERA_MODE_PATH_OFFSET:
+    case CAMERA_MODE_FOLLOW_NO_TURNING: {
         float target = Camera_GetYaw(&motion->camera);
         if (motion->flags & CAMERA_RESTART_SMOOTH_YAW) {
             motion->smoothYaw = motion->smoothYawGoal = Camera_GetYaw(&motion->camera);
@@ -364,7 +364,7 @@ void GameCamera_FaceTarget(GameCamera *controller)
     } else {
         GameCamera_SetFov(g_Camera, g_CameraParams->fieldFov * degreesToRadians);
     }
-    controller->flags |= 0x22;
+    controller->flags |= CAMERA_JUMP | CAMERA_DIRTY;
 }
 
 void GameCamera_OrbitX(GameCamera *orbit, float angle)
@@ -476,19 +476,19 @@ int GameCamera_EvalMove(GameCamera *camera, int mode, int n, Pos3W *eye, Pos3W *
     if (c < camera->moveFrame)
         return 1;
     switch (mode) {
-    case 0:
+    case CAMERA_EASE_LINEAR:
         Ease0(t, *(const Pos3W *)&camera->moveFromEye, *(const Pos3W *)&camera->moveToEye, camera, c);
         *eye = t;
         Ease0(t, *(const Pos3W *)&camera->moveFromTarget, *(const Pos3W *)&camera->moveToTarget, camera, c);
         *at = t;
         break;
-    case 1:
+    case CAMERA_EASE_OUT:
         Ease1(t, *(const Pos3W *)&camera->moveFromEye, *(const Pos3W *)&camera->moveToEye, camera, c);
         *eye = t;
         Ease1(t, *(const Pos3W *)&camera->moveFromTarget, *(const Pos3W *)&camera->moveToTarget, camera, c);
         *at = t;
         break;
-    case 2:
+    case CAMERA_EASE_IN:
         Ease2(t, *(const Pos3W *)&camera->moveFromEye, *(const Pos3W *)&camera->moveToEye, camera, c);
         *eye = t;
         Ease2(t, *(const Pos3W *)&camera->moveFromTarget, *(const Pos3W *)&camera->moveToTarget, camera, c);
@@ -521,15 +521,15 @@ void GameCamera_SetBattleMode(GameCamera *camera, int mode)
         camera->prevBattleMode = camera->battleMode;
         camera->battleMode = mode;
         switch (camera->battleMode) {
-        case 0:
+        case CAMERA_BATTLE_RESET:
             break;
-        case 1:
+        case CAMERA_BATTLE_HELD:
             break;
-        case 2:
+        case CAMERA_BATTLE_JUMP:
             break;
-        case 3:
+        case CAMERA_BATTLE_SMOOTH:
             break;
-        case 4:
+        case CAMERA_BATTLE_DIRECT:
             break;
         }
     }
@@ -580,7 +580,7 @@ void GameCamera_StartShot(GameCamera *camera, int id)
         unsigned int flags = camera->flags;
         BattleCameraShot local;
         camera->shotId = id;
-        camera->flags = flags | 0x20;
+        camera->flags = flags | CAMERA_DIRTY;
         camera->shotFrame = 0;
         battle = Battle_Get();
         if (battle) {
@@ -756,7 +756,7 @@ void GameCamera_StartKeyShot(GameCameraView *view, int kind)
         key = ((Battle *)battle)->camera->keys[0];
     Vec3WA eye, at;
     unitIndex = key.unit;
-    GameCamera_SetMode(view, 5, 0);
+    GameCamera_SetMode(view, CAMERA_MODE_STILL, 0);
     BattleUnit *unit = ((UnitList *)((Battle *)battle)->units)->Get(unitIndex);
     if (!unit)
         return;
@@ -816,7 +816,7 @@ void GameCamera_StartShakeEx(
 
 void GameCamera_HaltShake(GameCamera *camera)
 {
-    if (camera->shakeFrame != -1 && camera->shakeMode != 4) {
+    if (camera->shakeFrame != -1 && camera->shakeMode != CAMERA_SHAKE_RANDOM_NO_RETURN) {
         camera->eye = camera->shakeEye;
         camera->target = camera->shakeTarget;
     }
@@ -824,7 +824,7 @@ void GameCamera_HaltShake(GameCamera *camera)
     camera->shakeFrame = -1;
     camera->shakeFrames = -1;
     ((volatile GameCamera *)camera)->shakeForever = 0;
-    camera->flags = flags | 0x20;
+    camera->flags = flags | CAMERA_DIRTY;
 }
 
 unsigned int GameCamera_IsShaking(GameCamera *camera)
@@ -897,7 +897,7 @@ void GameCamera_StartRollStep(GameCamera *camera, int rollFrames, float rollStep
 {
     camera->rollStep = rollStep;
     camera->rollFrames = rollFrames;
-    camera->flags = (camera->flags | 0x20);
+    camera->flags = (camera->flags | CAMERA_DIRTY);
 }
 
 struct B {
@@ -1021,7 +1021,7 @@ void GameCamera_UpdateOnPath(GameCamera *camera)
             n = 1;
         }
     }
-    if (camera->mode == 9) {
+    if (camera->mode == CAMERA_MODE_PATH_OFFSET) {
         Add(n2, pos, (*(Vec3WA *)&camera->eyeOffset));
         eye = n2;
         Add(n2, p, camera->pathTargetOffset);
@@ -1295,46 +1295,46 @@ void GameCamera_AddShotOffset(GameCamera *camera, int target, Vec3W *out, float 
 
     switch (target) {
     case 0:
-        GameCamera_GetUnitPoint(camera, firstId, 0, (Vec3A *)out, x, y, z);
+        GameCamera_GetUnitPoint(camera, firstId, CAMERA_POINT_POSITION, (Vec3A *)out, x, y, z);
         break;
     case 1:
-        GameCamera_GetUnitPoint(camera, firstId, 1, (Vec3A *)out, x, y, z);
+        GameCamera_GetUnitPoint(camera, firstId, CAMERA_POINT_HEAD, (Vec3A *)out, x, y, z);
         break;
     case 2:
-        GameCamera_GetUnitPoint(camera, firstId, 2, (Vec3A *)out, x, y, z);
+        GameCamera_GetUnitPoint(camera, firstId, CAMERA_POINT_ROOT_BONE, (Vec3A *)out, x, y, z);
         break;
     case 3:
-        GameCamera_GetUnitPoint(camera, secondId, 0, (Vec3A *)out, x, y, z);
+        GameCamera_GetUnitPoint(camera, secondId, CAMERA_POINT_POSITION, (Vec3A *)out, x, y, z);
         break;
     case 4:
-        GameCamera_GetUnitPoint(camera, secondId, 1, (Vec3A *)out, x, y, z);
+        GameCamera_GetUnitPoint(camera, secondId, CAMERA_POINT_HEAD, (Vec3A *)out, x, y, z);
         break;
     case 5:
-        GameCamera_GetUnitPoint(camera, secondId, 2, (Vec3A *)out, x, y, z);
+        GameCamera_GetUnitPoint(camera, secondId, CAMERA_POINT_ROOT_BONE, (Vec3A *)out, x, y, z);
         break;
     case 6:
         if (leftValue != -1)
-            GameCamera_GetUnitPoint(camera, leftId, 0, (Vec3A *)out, x, y, z);
+            GameCamera_GetUnitPoint(camera, leftId, CAMERA_POINT_POSITION, (Vec3A *)out, x, y, z);
         break;
     case 7:
         if (leftValue != -1)
-            GameCamera_GetUnitPoint(camera, leftId, 1, (Vec3A *)out, x, y, z);
+            GameCamera_GetUnitPoint(camera, leftId, CAMERA_POINT_HEAD, (Vec3A *)out, x, y, z);
         break;
     case 8:
         if (leftValue != -1)
-            GameCamera_GetUnitPoint(camera, leftId, 2, (Vec3A *)out, x, y, z);
+            GameCamera_GetUnitPoint(camera, leftId, CAMERA_POINT_ROOT_BONE, (Vec3A *)out, x, y, z);
         break;
     case 9:
         if (rightValue != -1)
-            GameCamera_GetUnitPoint(camera, rightId, 0, (Vec3A *)out, x, y, z);
+            GameCamera_GetUnitPoint(camera, rightId, CAMERA_POINT_POSITION, (Vec3A *)out, x, y, z);
         break;
     case 10:
         if (rightValue != -1)
-            GameCamera_GetUnitPoint(camera, rightId, 1, (Vec3A *)out, x, y, z);
+            GameCamera_GetUnitPoint(camera, rightId, CAMERA_POINT_HEAD, (Vec3A *)out, x, y, z);
         break;
     case 11:
         if (rightValue != -1)
-            GameCamera_GetUnitPoint(camera, rightId, 2, (Vec3A *)out, x, y, z);
+            GameCamera_GetUnitPoint(camera, rightId, CAMERA_POINT_ROOT_BONE, (Vec3A *)out, x, y, z);
         break;
     }
 }
@@ -1378,8 +1378,8 @@ void GameCamera_SetMode(GameCamera *camera, int mode, bool force)
     camera->prevMode = camera->mode;
     camera->mode = mode;
     camera->modeFrames = 0;
-    camera->flags |= 0x100;
-    camera->flags &= ~0x200;
+    camera->flags |= CAMERA_MODE_JUST_SET;
+    camera->flags &= ~CAMERA_TURNED_BY_PLAYER;
     if (!camera->shakeForever)
         GameCamera_HaltShake(camera);
     else {
@@ -1397,36 +1397,36 @@ void GameCamera_SetMode(GameCamera *camera, int mode, bool force)
     camera->camAnim = 0;
     camera->flags |= CAMERA_DIRTY;
     switch (camera->mode) {
-    case 0:
+    case CAMERA_MODE_NONE:
         break;
-    case 13:
+    case CAMERA_MODE_FOLLOW_ON_PATH:
         camera->pathId = 0;
-    case 1: {
+    case CAMERA_MODE_FOLLOW: {
         Actor *actor = Actor_FindByKind(camera->actorKind);
         if (actor)
             camera->angles.y = Actor_GetYaw(actor) + 3.1415927f;
-        camera->flags = 2;
+        camera->flags = CAMERA_JUMP;
         break;
     }
-    case 15:
-        camera->flags = 2;
+    case CAMERA_MODE_FOLLOW_NO_TURNING:
+        camera->flags = CAMERA_JUMP;
         break;
-    case 6:
-    case 9:
+    case CAMERA_MODE_PATH:
+    case CAMERA_MODE_PATH_OFFSET:
         camera->pathId = 0;
         break;
-    case 2:
-        if (camera->prevMode != 7) {
-            GameCamera_SetBattleMode(camera, 0);
+    case CAMERA_MODE_BATTLE:
+        if (camera->prevMode != CAMERA_MODE_SHOT) {
+            GameCamera_SetBattleMode(camera, CAMERA_BATTLE_RESET);
         }
         camera->shotPriority = -1;
-        camera->viewKind = 0;
+        camera->viewKind = CAMERA_VIEW_NORMAL;
         break;
-    case 7:
-    case 11:
-    case 14:
+    case CAMERA_MODE_SHOT:
+    case CAMERA_MODE_KEY_MOVE:
+    case CAMERA_MODE_BATTLE_KEY:
         camera->shotFrame = 0;
-        if (camera->mode == 11) {
+        if (camera->mode == CAMERA_MODE_KEY_MOVE) {
             int nextShot = -1;
             Battle *battle = Battle_Get();
             if (battle)
@@ -1511,65 +1511,65 @@ void GameCamera_GetUnitPoint(GameCamera *camera, int who, int kind, Vec3A *out, 
     out->x = out->y = out->z = 0.0f;
     Vec3A *pt;
     switch (kind) {
-    case 0: {
+    case CAMERA_POINT_POSITION: {
         pt = &t;
         PutPos(unit, &t);
         *out = t;
     } break;
-    case 1: {
+    case CAMERA_POINT_HEAD: {
         pt = &t;
         GetHeadMatrix(unit, &m);
         SetV(*out, t, m.r.px, m.r.py, m.r.pz);
         RaiseForKind(unit, out);
     } break;
-    case 2: {
+    case CAMERA_POINT_ROOT_BONE: {
         pt = &t;
         Model_GetWorldMatrixById(&unit->actor->model, 0, &m);
         SetV(*out, t, m.r.px, m.r.py, m.r.pz);
     } break;
-    case 3: {
+    case CAMERA_POINT_BATTLE_AXIS: {
         pt = &t;
         {
             Battle_GetAxis(battle, (Pos3W *)pt, (Pos3W *)out);
             n = t;
         }
     } break;
-    case 4: {
+    case CAMERA_POINT_BONE_CD: {
         pt = &t;
         Model_GetWorldMatrixById(&unit->actor->model, 0xcd, &m);
         SetV(*out, t, m.r.px, m.r.py, m.r.pz);
     } break;
-    case 5: {
+    case CAMERA_POINT_BONE_CE: {
         pt = &t;
         Model_GetWorldMatrixById(&unit->actor->model, 0xce, &m);
         SetV(*out, t, m.r.px, m.r.py, m.r.pz);
     } break;
-    case 6: {
+    case CAMERA_POINT_BONE_CF: {
         pt = &t;
         Model_GetWorldMatrixById(&unit->actor->model, 0xcf, &m);
         SetV(*out, t, m.r.px, m.r.py, m.r.pz);
     } break;
-    case 7: {
+    case CAMERA_POINT_BONE_D0: {
         pt = &t;
         Model_GetWorldMatrixById(&unit->actor->model, 0xd0, &m);
         SetV(*out, t, m.r.px, m.r.py, m.r.pz);
     } break;
-    case 8: {
+    case CAMERA_POINT_BONE_D1: {
         pt = &t;
         Model_GetWorldMatrixById(&unit->actor->model, 0xd1, &m);
         SetV(*out, t, m.r.px, m.r.py, m.r.pz);
     } break;
-    case 9: {
+    case CAMERA_POINT_BONE_D2: {
         pt = &t;
         Model_GetWorldMatrixById(&unit->actor->model, 0xd2, &m);
         SetV(*out, t, m.r.px, m.r.py, m.r.pz);
     } break;
-    case 10: {
+    case CAMERA_POINT_BONE_D3: {
         pt = &t;
         Model_GetWorldMatrixById(&unit->actor->model, 0xd3, &m);
         SetV(*out, t, m.r.px, m.r.py, m.r.pz);
     } break;
-    case 11: {
+    case CAMERA_POINT_HEAD_NO_DEPTH: {
         pt = &t;
         if (Chara_GetKind(unit->actor) != 2)
             Model_GetWorldMatrixById(&unit->actor->model, 4, &m);
@@ -1616,37 +1616,37 @@ struct KeyMoveSetters : KeyMoveCamera {
     void SetEase(int v)
     {
         moveEase = v;
-        flags |= 0x20;
+        flags |= CAMERA_DIRTY;
     }
 
     void SetFrames(int v)
     {
         moveFrames = v;
-        flags |= 0x20;
+        flags |= CAMERA_DIRTY;
     }
 
     void SetFromEye(const Pos3W &v)
     {
         moveFromEye = v;
-        flags |= 0x20;
+        flags |= CAMERA_DIRTY;
     }
 
     void SetFromTarget(const Pos3W &v)
     {
         moveFromTarget = v;
-        flags |= 0x20;
+        flags |= CAMERA_DIRTY;
     }
 
     void SetToEye(const Pos3W &v)
     {
         moveToEye = v;
-        flags |= 0x20;
+        flags |= CAMERA_DIRTY;
     }
 
     void SetToTarget(const Pos3W &v)
     {
         moveToTarget = v;
-        flags |= 0x20;
+        flags |= CAMERA_DIRTY;
     }
 };
 
@@ -1728,8 +1728,10 @@ void GameCamera_StartKeyMove(CamN *cam, int alt)
         eye = ea;
         at = eb;
         if (move.frames > 0) {
-            int mode = move.mode == 0 ? 0 : move.mode == 1 ? 1 : 2;
-            GameCamera_SetMode((GameCamera *)cam, 4, 0);
+            int mode = move.mode == CAMERA_EASE_LINEAR ? CAMERA_EASE_LINEAR
+                       : move.mode == CAMERA_EASE_OUT  ? CAMERA_EASE_OUT
+                                                       : CAMERA_EASE_IN;
+            GameCamera_SetMode((GameCamera *)cam, CAMERA_MODE_MOVE, 0);
             cam->SetEase(mode);
             cam->SetFrames(move.frames);
             cam->SetFromEye(eye);
@@ -1827,26 +1829,26 @@ void GameCamera_UpdateBattle(GameCamera *cam)
     at = t;
     int active = 1;
     switch (cam->battleMode) {
-    case 0:
+    case CAMERA_BATTLE_RESET:
         cam->aroundAngle = 90.0f;
         GameCamera_GetBattleView(cam, (Vec3WA *)&eye, (Vec3WA *)&at, cam->viewKind);
-        GameCamera_SetBattleMode(cam, 3);
+        GameCamera_SetBattleMode(cam, CAMERA_BATTLE_SMOOTH);
         break;
-    case 1:
+    case CAMERA_BATTLE_HELD:
         active = 0;
         break;
-    case 2:
+    case CAMERA_BATTLE_JUMP:
         GameCamera_GetBattleView(cam, (Vec3WA *)&eye, (Vec3WA *)&at, cam->viewKind);
-        GameCamera_SetBattleMode(cam, 3);
+        GameCamera_SetBattleMode(cam, CAMERA_BATTLE_SMOOTH);
         break;
-    case 3:
+    case CAMERA_BATTLE_SMOOTH:
         GameCamera_GetBattleView(cam, (Vec3WA *)&eye, (Vec3WA *)&at, cam->viewKind);
         Add(n, Pos(cam->camera.eye), (eye - Pos(cam->camera.eye)) * 0.25f);
         eye = n;
         Add(n, Pos(cam->camera.target), (at - Pos(cam->camera.target)) * 0.25f);
         at = n;
         break;
-    case 4:
+    case CAMERA_BATTLE_DIRECT:
         GameCamera_GetBattleView(cam, (Vec3WA *)&eye, (Vec3WA *)&at, cam->viewKind);
         break;
     }
@@ -1891,7 +1893,7 @@ FORCE_INLINE void CountShakeFrame(GameCamera *camera)
 FORCE_INLINE void EndShake(GameCamera *camera, Vec3A &eye, Vec3A &target)
 {
     if (++camera->shakeFrame == camera->shakeFrames) {
-        if (camera->shakeMode != 4) {
+        if (camera->shakeMode != CAMERA_SHAKE_RANDOM_NO_RETURN) {
             eye = (*(Vec3A *)&camera->shakeEye);
             target = (*(Vec3A *)&camera->shakeTarget);
         } else
@@ -1923,18 +1925,18 @@ void GameCamera_UpdateShake(GameCamera *camera)
     int *pn = &n;
     int alt = 1;
     switch (camera->shakeMode) {
-    case 1:
+    case CAMERA_SHAKE_FADE_OUT:
         float t = (float)camera->shakeFrame / (float)camera->shakeFrames;
         shakeX = Lerp(camera->shakeX, zero, t);
         shakeY = Lerp(camera->shakeY, zero, t);
         break;
-    case 2: {
+    case CAMERA_SHAKE_FADE_IN: {
         float t = (float)camera->shakeFrame / (float)camera->shakeFrames;
         shakeX = Lerp(zero, camera->shakeX, t);
         shakeY = Lerp(zero, camera->shakeY, t);
         break;
     }
-    case 3:
+    case CAMERA_SHAKE_DAMPED:
         alt = 0;
         shakeX = camera->shakeX * sinf(g_CameraShakePhaseX * 0.017453292f);
         shakeY = camera->shakeY * sinf(g_CameraShakePhaseY * 0.017453292f);
@@ -1949,8 +1951,8 @@ void GameCamera_UpdateShake(GameCamera *camera)
         eye.y += shakeY;
         target.y += shakeY;
         break;
-    case 0:
-    case 4:
+    case CAMERA_SHAKE_RANDOM:
+    case CAMERA_SHAKE_RANDOM_NO_RETURN:
         int event = Event_Get();
         alt = 0;
         eye = (*(Vec3A *)&camera->eye);
@@ -2061,22 +2063,22 @@ FORCE_INLINE void TurnByPad(GameCamera *cam, float yaw, int dir)
 {
     if (Off(g_Pad.btn[7].pressed) && Off(g_Pad.btn[6].pressed)) {
         cam->goalYaw = yaw + 3.1415927f;
-        cam->flags |= 4;
-        cam->flags |= 0x200;
+        cam->flags |= CAMERA_TURNING_BEHIND_ACTOR;
+        cam->flags |= CAMERA_TURNED_BY_PLAYER;
     } else {
         if (Off(g_Pad.btn[7].pressed)) {
             cam->angles.y -= g_CameraParams->fieldTurnSpeed * 0.017453292f * (float)dir;
             if (cam->angles.y <= -6.2831855f)
                 cam->angles.y += 6.2831855f;
-            cam->flags &= ~4;
-            cam->flags |= 0x200;
+            cam->flags &= ~CAMERA_TURNING_BEHIND_ACTOR;
+            cam->flags |= CAMERA_TURNED_BY_PLAYER;
         }
         if (Off(g_Pad.btn[6].pressed)) {
             cam->angles.y += g_CameraParams->fieldTurnSpeed * 0.017453292f * (float)dir;
             if (cam->angles.y >= 6.2831855f)
                 cam->angles.y -= 6.2831855f;
-            cam->flags &= ~4;
-            cam->flags |= 0x200;
+            cam->flags &= ~CAMERA_TURNING_BEHIND_ACTOR;
+            cam->flags |= CAMERA_TURNED_BY_PLAYER;
         }
     }
 }
@@ -2112,7 +2114,7 @@ FORCE_INLINE void RaiseBlockedCamera(GameCamera *cam, Pos3W &df, Pos3W &eye, Pos
     float t = 1.0f - Length(df) / cam->smoothDistance;
     if (t < z)
         t = z;
-    if (cam->mode != 0xD) {
+    if (cam->mode != CAMERA_MODE_FOLLOW_ON_PATH) {
         float u = t * 0.3f;
         eye.y += u;
         at.y += u;
@@ -2132,7 +2134,7 @@ void GameCamera_UpdateFollow(GameCamera *cam)
         Pos3W pos, best, from, pts[2], hit;
         int cnt;
         Pos3W eye, at;
-        if (cam->mode != 0xD)
+        if (cam->mode != CAMERA_MODE_FOLLOW_ON_PATH)
             Actor_GetPos(a, &pos);
         else {
             Actor_GetPos(a, &from);
@@ -2167,24 +2169,24 @@ void GameCamera_UpdateFollow(GameCamera *cam)
             ((Fv *)&pos)->v[1] = from.y;
         }
         float yaw = Actor_GetYaw(a);
-        if (cam->mode != 0xF && !(Event_IsActive() | g_GameState.pauseMode)) {
+        if (cam->mode != CAMERA_MODE_FOLLOW_NO_TURNING && !(Event_IsActive() | g_GameState.pauseMode)) {
             int dir = 1;
             if (g_Save.config.cameraReversed)
                 dir = -1;
             TurnByPad(cam, yaw, dir);
         }
         SnapBehind(cam, yaw);
-        if (cam->flags & 8) {
+        if (cam->flags & CAMERA_EASING_DISTANCE) {
             if (cam->distance != cam->smoothDistance) {
                 cam->smoothDistance += 0.1f;
                 if (cam->distance < cam->smoothDistance) {
                     cam->smoothDistance = cam->distance;
-                    cam->flags &= ~8;
+                    cam->flags &= ~CAMERA_EASING_DISTANCE;
                 } else
                     k = 1.0f;
             }
         }
-        if (cam->flags & 4) {
+        if (cam->flags & CAMERA_TURNING_BEHIND_ACTOR) {
             float d = Angle_AbsDiffRad(cam->goalYaw, cam->angles.y) * 57.29578f;
             k = 1.0f;
             if (d > 15.0f)
@@ -2193,11 +2195,11 @@ void GameCamera_UpdateFollow(GameCamera *cam)
                 cam->angles.y -= 0.2617994f;
             else {
                 cam->angles.y = cam->goalYaw;
-                cam->flags &= ~4;
+                cam->flags &= ~CAMERA_TURNING_BEHIND_ACTOR;
             }
         }
-        if (cam->flags & 2) {
-            cam->flags &= ~2;
+        if (cam->flags & CAMERA_JUMP) {
+            cam->flags &= ~CAMERA_JUMP;
             k = 1.0f;
         } else if (cam->flags & CAMERA_APPROACHING) {
             cam->approachFrames--;
@@ -2271,7 +2273,7 @@ void GameCamera_GetBattleView(GameCamera *camera, Vec3WA *at, Vec3WA *eye, int m
         BattleCameraView *evenView = &st->evenView, *finishView = &st->finishView;
         roll = 0;
         switch (mode) {
-        case 0:
+        case CAMERA_VIEW_NORMAL:
             minDist = data->minDist;
             maxDist = data->maxDist;
             angle0 = data->angles[0];
@@ -2282,7 +2284,7 @@ void GameCamera_GetBattleView(GameCamera *camera, Vec3WA *at, Vec3WA *eye, int m
             roll = data->roll;
             camera->aroundAngle = 90.0f;
             break;
-        case 1:
+        case CAMERA_VIEW_EVEN:
             minDist = evenView->minDist;
             maxDist = evenView->maxDist;
             angle0 = evenView->angles[0];
@@ -2293,7 +2295,7 @@ void GameCamera_GetBattleView(GameCamera *camera, Vec3WA *at, Vec3WA *eye, int m
             roll = evenView->roll;
             camera->aroundAngle = 90.0f;
             break;
-        case 2:
+        case CAMERA_VIEW_FINISH:
             minDist = finishView->minDist;
             maxDist = finishView->maxDist;
             angle0 = finishView->angles[0];
@@ -2380,21 +2382,21 @@ inline void EaseA(float &r, const int &mode, int d, int tot, const float &a, con
         r = a + b;
     else
         switch (mode) {
-        case 0:
+        case CAMERA_EASE_LINEAR:
             if (d > 0) {
                 r = a + (a + b - a) * (float)d / (float)tot;
                 break;
             }
             r = a;
             break;
-        case 1:
+        case CAMERA_EASE_OUT:
             if (d > 0) {
                 r = a + (a + b - a) * (float)((tot * 2 - d + 1) * d / 2) / (float)((tot + 1) * tot / 2);
                 break;
             }
             r = a;
             break;
-        case 2:
+        case CAMERA_EASE_IN:
             if (d > 0) {
                 r = a + (a + b - a) * (float)((d - 1) * d / 2) / (float)((tot - 1) * tot / 2);
                 break;
@@ -2410,13 +2412,13 @@ inline void EaseB(float &r, const int &mode, int d, int tot, float a, const floa
         r = b;
     else
         switch (mode) {
-        case 0:
+        case CAMERA_EASE_LINEAR:
             r = a + (b - a) * (float)d / (float)tot;
             break;
-        case 1:
+        case CAMERA_EASE_OUT:
             r = a + (b - a) * (float)((tot * 2 - d + 1) * d / 2) / (float)((tot + 1) * tot / 2);
             break;
-        case 2:
+        case CAMERA_EASE_IN:
             r = a + (b - a) * (float)((d - 1) * d / 2) / (float)((tot - 1) * tot / 2);
             break;
         }
@@ -2480,19 +2482,19 @@ void GameCamera_UpdateShot(GameCamera *cam)
     UpdateShotPutAt(cam, &t);
     q = t;
     int wp = 1, wq = 1;
-    if (e.kind == 0 && cam->shotFrame > 0) {
+    if (e.kind == CAMERA_SHOT_STILL && cam->shotFrame > 0) {
         wq = 0;
         wp = 0;
     } else {
         float k = GetBlendRate(cam, id);
         int go = 1;
-        if (e.kind == 2 && cam->shotFrame > 0)
+        if (e.kind == CAMERA_SHOT_LOOK_AFTER && cam->shotFrame > 0)
             wp = 0;
-        else if (e.kind == 3 && cam->shotFrame > 0) {
+        else if (e.kind == CAMERA_SHOT_BLEND_THEN_STILL && cam->shotFrame > 0) {
             go = 0;
             wp = 0;
             wq = 0;
-        } else if (e.kind == 4 && e.frames < cam->shotFrame) {
+        } else if (e.kind == CAMERA_SHOT_FOLLOW_FOR_FRAMES && e.frames < cam->shotFrame) {
             go = 0;
             wp = 0;
             wq = 0;
@@ -2500,7 +2502,8 @@ void GameCamera_UpdateShot(GameCamera *cam)
         if (go && GameCamera_PlaceForShot(cam, &p, (Vec3W *)&q, e)) {
             Pos(cam->shotEye) = p;
             Pos(cam->shotTarget) = q;
-            if (e.kind != 0 && e.kind != 2 && e.kind != 4) {
+            if (e.kind != CAMERA_SHOT_STILL && e.kind != CAMERA_SHOT_LOOK_AFTER &&
+                e.kind != CAMERA_SHOT_FOLLOW_FOR_FRAMES) {
                 if (go) {
                     Add3(n, Pos(cam->camera.eye), (p - Pos(cam->camera.eye)) * k);
                     p = n;
@@ -2617,8 +2620,10 @@ void GameCamera_UpdateKeyMove(CamN *camera)
         eye = ea;
         at = eb;
         if (move.frames > 0) {
-            int mode = move.mode == 0 ? 0 : move.mode == 1 ? 1 : 2;
-            GameCamera_SetMode((GameCamera *)camera, 4, 0);
+            int mode = move.mode == CAMERA_EASE_LINEAR ? CAMERA_EASE_LINEAR
+                       : move.mode == CAMERA_EASE_OUT  ? CAMERA_EASE_OUT
+                                                       : CAMERA_EASE_IN;
+            GameCamera_SetMode((GameCamera *)camera, CAMERA_MODE_MOVE, 0);
             camera->SetEase(mode);
             camera->SetFrames(move.frames);
             camera->SetFromEye(eye);

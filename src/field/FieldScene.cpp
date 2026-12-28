@@ -285,17 +285,17 @@ void FieldScene_ResetCamera(FieldScene *fieldScene)
         GameCamera_SetFov(g_Camera, g_CameraParams->fieldFov * 0.017453292f);
     }
     g_Camera->actorKind = 0;
-    g_Camera->flags |= 0x20;
+    g_Camera->flags |= CAMERA_DIRTY;
     g_Camera->yawMin = 0.0f;
     g_Camera->yawMax = 360.0f;
-    g_Camera->flags |= 0x20;
+    g_Camera->flags |= CAMERA_DIRTY;
     actor = Actor_FindByKind(0);
     if (actor) {
         rot.y = Actor_GetYaw((Actor *)actor) + 3.1415927f;
     }
     g_Camera->angles = rot;
     GameCamera_SetRoll(g_Camera, 0.0f);
-    g_Camera->flags = 2;
+    g_Camera->flags = CAMERA_JUMP;
     ((int *)fieldScene)[0x6C / 4] = 0;
 }
 
@@ -817,13 +817,13 @@ struct Iter {
 FORCE_INLINE void ResetBattleCamera()
 {
     if (g_Camera) {
-        g_Camera->flags |= 2;
+        g_Camera->flags |= CAMERA_JUMP;
         GameCamera_SetRoll(g_Camera, 0.0f);
         GameCamera_SetFov(g_Camera, 0.7853982f);
-        g_Camera->flags |= 0x10;
+        g_Camera->flags |= CAMERA_APPROACHING;
         g_Camera->approachFrames = 5;
         g_Camera->prevMode = g_Camera->mode;
-        g_Camera->mode = 1;
+        g_Camera->mode = CAMERA_MODE_FOLLOW;
         GameCamera_HaltShake(g_Camera);
     }
 }
