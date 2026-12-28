@@ -36,7 +36,7 @@ void ParticleList_Spawn(void *particleList, ParticleSpawn *particleSpawn)
     }
     ((ParticleList *)particleList)->count++;
     if (particleSpawn->emitter) {
-        particleSpawn->emitter->flags2 |= 0x20;
+        particleSpawn->emitter->flags2 |= EMITTER_HAS_SPAWNED;
     }
 }
 

@@ -139,21 +139,21 @@ void Trail_Delete(Trail *trail)
 
 int Trail_IsDone(Trail *trail)
 {
-    return ((unsigned int)(trail->flags & 0x2) >> 1);
+    return ((unsigned int)(trail->flags & TRAIL_DONE) >> 1);
 }
 
 void Trail_MarkDirty(Trail *trail)
 {
-    trail->flags = (trail->flags | 0x1);
+    trail->flags = (trail->flags | TRAIL_MOVED);
 }
 
 void Trail_DropOldest(Trail *trail, float arg1)
 {
     unsigned int i;
-    if (!(trail->flags & 4))
-        trail->flags |= 4;
+    if (!(trail->flags & TRAIL_SHRINKING))
+        trail->flags |= TRAIL_SHRINKING;
     if (Trail_CountActive(trail) < 2) {
-        trail->flags |= 2;
+        trail->flags |= TRAIL_DONE;
         return;
     }
     for (i = 0; i < trail->count; i++) {
@@ -247,13 +247,13 @@ void Trail_AddPoint(Trail *trail, float *matrix, float width, float maxLen)
     Vec3 dir = {0.0f, 1.0f, 0.0f};
     int last = 0;
     int i;
-    if (trail->flags & 1) {
+    if (trail->flags & TRAIL_MOVED) {
         Vec3 pos;
         pos.x = matrix[12];
         pos.y = matrix[13];
         pos.z = matrix[14];
         float *mat = matrix;
-        trail->flags &= ~1;
+        trail->flags &= ~TRAIL_MOVED;
         int activeCount = Trail_CountActive(trail);
         if (activeCount != 0) {
             for (i = trail->count - 1; i >= 0; i--) {

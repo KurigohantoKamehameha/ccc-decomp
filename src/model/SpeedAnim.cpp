@@ -5,6 +5,7 @@
 #include "game/speed_anim_funcs.h"
 #include "game/speed_keys_funcs.h"
 #include "game/value_anims.h"
+#include "game/key_anim.h"
 
 void SpeedAnim_Init(SpeedKeyAnim *speedKeyAnim, int keys)
 {
@@ -22,11 +23,11 @@ void SpeedAnim_Init(SpeedKeyAnim *speedKeyAnim, int keys)
 void SpeedAnim_Interpolate(
     SpeedKeyAnim *speedKeyAnim, float *out, void *keys, unsigned char stride, void *key, float ratio)
 {
-    int curve = ((FloatKey *)key)->curve & 0x10;
+    int curve = ((FloatKey *)key)->curve & KEY_CURVE_SPLINE;
     if (curve == 0) {
         float a = ((FloatKey *)key)[0].value;
         *out = (((FloatKey *)key)[1].value - a) * ratio + a;
-    } else if (curve == 0x10) {
+    } else if (curve == KEY_CURVE_SPLINE) {
         FloatKey *k0, *k1, *k2, *k3;
         KeyAnim_GetSplineKeys((int)((void *)speedKeyAnim), (unsigned int)keys, stride, (unsigned int *)&k0,
             (unsigned int *)&k1, (unsigned int *)&k2, (unsigned int *)&k3);

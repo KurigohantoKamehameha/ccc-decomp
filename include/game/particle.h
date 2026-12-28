@@ -3,6 +3,23 @@
 
 #include "game/vec.h"
 
+enum ParticleState {
+    PARTICLE_ENDLESS = 1,
+    PARTICLE_DEAD = 2,
+    PARTICLE_IS_MODEL = 4,
+    PARTICLE_IS_TRAIL = 8,
+    PARTICLE_SPAWNS_CHILDREN = 0x40
+};
+
+enum ParticleFlag {
+    PARTICLE_BLEND_MASK = 3,
+    PARTICLE_FROZEN = 4,
+    PARTICLE_VISIBLE = 8,
+    PARTICLE_NEW = 0x10,
+    PARTICLE_FIXED_MATRIX = 0x20,
+    PARTICLE_ATTACHED = 0x40
+};
+
 typedef struct ParticleNode {
     Mat4 matrix;
     unsigned char color[4];
@@ -65,7 +82,7 @@ typedef struct Particle {
                 struct {
                     unsigned char blendMode : 3;
                     unsigned char visible : 1;
-                    unsigned char hidden : 1;
+                    unsigned char isNew : 1;
                     unsigned char : 3;
                 };
             };

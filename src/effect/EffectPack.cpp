@@ -79,7 +79,7 @@ void EffectPack_Release(EffectPack *effectPack)
 
 void EffectPack_ReleaseIfUnused(EffectPack *effectPack)
 {
-    if ((effectPack->flags & 0x1) == 0) {
+    if ((effectPack->flags & EFFECT_PACK_FREED_WHEN_UNUSED) == 0) {
         return;
     }
     if (effectPack->refCount > 0) {
@@ -184,7 +184,7 @@ static inline EffectPackChunk *AddAll(EffectPack *pack, EffectModel *model, Effe
 {
     if (!node)
         return node;
-    while (node->type == 3) {
+    while (node->type == EFFECT_CHUNK_MOTION) {
         AddData(model, node, tagged);
         node = NextChunk(node);
     }
@@ -215,20 +215,20 @@ int EffectPack_Load(EffectPack *effectPack, void *data, unsigned int b1, unsigne
             chunk = (EffectPackChunk *)((char *)data + 0x10);
             while (type = chunk->type) {
                 switch (type) {
-                case 1:
+                case EFFECT_CHUNK_EFFECT:
                     effectPack->effects[effectPack->effectCount].name = chunk->name;
                     effectPack->effects[effectPack->effectCount].data = chunk->data;
                     chunk = NextChunk(chunk);
                     effectPack->effectCount++;
                     break;
-                case 4:
+                case EFFECT_CHUNK_TEXTURE:
                     effectPack->textures[effectPack->textureCount] = (EffectTexture *)EffectTexture_New(
                         (int)effectPack->textures[effectPack->textureCount], index, (Texture *)chunk->data);
                     index++;
                     effectPack->textureCount++;
                     chunk = NextChunk(chunk);
                     break;
-                case 2: {
+                case EFFECT_CHUNK_MODEL: {
                     EffectModel *obj = 0;
                     obj = EffectModel_New(obj, chunk->data, chunk->size - 0x20, tagged);
                     effectPack->models[effectPack->modelCount] = obj;
@@ -236,7 +236,7 @@ int EffectPack_Load(EffectPack *effectPack, void *data, unsigned int b1, unsigne
                     chunk = AddAll(effectPack, obj, chunk, tagged);
                     break;
                 }
-                case 3:
+                case EFFECT_CHUNK_MOTION:
                     chunk = NextChunk(chunk);
                     break;
                 default:
@@ -251,9 +251,9 @@ int EffectPack_Load(EffectPack *effectPack, void *data, unsigned int b1, unsigne
         }
         effectPack->id = (int)data;
         effectPack->f14 = 0;
-        effectPack->flags &= ~1;
+        effectPack->flags &= ~EFFECT_PACK_FREED_WHEN_UNUSED;
         effectPack->flags = (effectPack->flags & ~2) | ((b1 & 1) << 1);
-        effectPack->flags = (effectPack->flags & ~4) | ((b2 & 1) << 2);
+        effectPack->flags = (effectPack->flags & ~EFFECT_PACK_BATTLE) | ((b2 & 1) << 2);
         return 1;
     }
     return 0;

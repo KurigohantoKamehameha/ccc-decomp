@@ -45,10 +45,10 @@ struct E {
 
 void EmitterDirAnim_Interpolate(void *anim, void *out, void *keys, unsigned char stride, void *current, float ratio)
 {
-    int isSpline = ((K *)current)->flags & 0x10;
+    int isSpline = ((K *)current)->flags & KEY_CURVE_SPLINE;
     if (isSpline == 0) {
         Vfpu_Vec3Lerp((Vec3 *)out, (Vec3 *)(&((K *)current)->a), (Vec3 *)(&((K *)current)->b), ratio);
-    } else if (isSpline == 0x10) {
+    } else if (isSpline == KEY_CURVE_SPLINE) {
         E *e0, *e1, *e2, *e3;
         KeyAnim_GetSplineKeys((int)anim, (unsigned int)keys, stride, (unsigned int *)&e0, (unsigned int *)&e1,
             (unsigned int *)&e2, (unsigned int *)&e3);

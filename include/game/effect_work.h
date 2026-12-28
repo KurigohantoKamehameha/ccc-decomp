@@ -4,6 +4,10 @@
 #include "game/gfx_vertex.h"
 #include "game/vec.h"
 
+enum EffectWorkFlag {
+    EFFECT_WORK_FLARE_VISIBLE = 1
+};
+
 typedef struct LensFlareQuad {
     TexVertex v[4];
 } LensFlareQuad;

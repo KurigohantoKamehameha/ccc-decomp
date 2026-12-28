@@ -75,12 +75,12 @@ Effect *EffectSlots_Attach(Actor *actor, int id, int bone, int mode, float range
         effect->bone = bone;
         effect->target = actor;
         switch (mode) {
-        case 2:
+        case EFFECT_ATTACH_MOVE_PARTICLES:
             effect->callbackFlags |= g_EffectCallbackAfterFlag;
             effect->updateCallback = (void *)EffectBone_MoveParticles;
             effect->updateArg = 0;
             break;
-        case 3:
+        case EFFECT_ATTACH_FOLLOW_ACTOR:
             if (slot) {
                 effect->updateCallback = (void *)FieldEffect_UpdateMode3;
                 effect->updateArg = &slot->time;
@@ -89,7 +89,7 @@ Effect *EffectSlots_Attach(Actor *actor, int id, int bone, int mode, float range
                 effect->updateArg = 0;
             }
             break;
-        case 4:
+        case EFFECT_ATTACH_FOLLOW_BONE:
             if (slot) {
                 effect->updateCallback = (void *)FieldEffect_UpdateMode4;
                 effect->updateArg = &slot->time;
@@ -98,7 +98,7 @@ Effect *EffectSlots_Attach(Actor *actor, int id, int bone, int mode, float range
                 effect->updateArg = 0;
             }
             break;
-        case 5:
+        case EFFECT_ATTACH_PLACE_ONCE:
             if (slot) {
                 effect->updateCallback = (void *)FieldEffect_UpdateMode5;
                 effect->updateArg = &slot->time;
@@ -107,7 +107,7 @@ Effect *EffectSlots_Attach(Actor *actor, int id, int bone, int mode, float range
                 effect->updateArg = 0;
             }
             break;
-        case 6:
+        case EFFECT_ATTACH_FOLLOW_BONE_FIELD:
             if (slot) {
                 effect->updateCallback = (void *)FieldEffect_UpdateMode6;
                 effect->updateArg = &slot->time;
@@ -116,7 +116,7 @@ Effect *EffectSlots_Attach(Actor *actor, int id, int bone, int mode, float range
                 effect->updateArg = 0;
             }
             break;
-        case 7:
+        case EFFECT_ATTACH_MOVE_PARTICLES_FIELD:
             effect->callbackFlags |= g_EffectCallbackAfterFlag;
             if (slot) {
                 effect->updateCallback = (void *)FieldEffect_UpdateMode7;

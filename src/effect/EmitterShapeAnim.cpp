@@ -35,11 +35,11 @@ struct E {
 void EmitterShapeAnim_Interpolate(ShapeKeyAnim *shapeKeyAnim, void *outSize, void *outRotation, void *keys,
     unsigned char stride, void *current, float ratio)
 {
-    int isSpline = ((K *)current)->flags & 0x10;
+    int isSpline = ((K *)current)->flags & KEY_CURVE_SPLINE;
     if (isSpline == 0) {
         Vfpu_Vec3Lerp((Vec3 *)outSize, &((K *)current)->a0, &((K *)current)->b0, ratio);
         Vfpu_Vec3Lerp((Vec3 *)outRotation, &((K *)current)->a1, &((K *)current)->b1, ratio);
-    } else if (isSpline == 0x10) {
+    } else if (isSpline == KEY_CURVE_SPLINE) {
         E *e0, *e1, *e2, *e3;
         KeyAnim_GetSplineKeys((int)((void *)shapeKeyAnim), (unsigned int)keys, stride, (unsigned int *)&e0,
             (unsigned int *)&e1, (unsigned int *)&e2, (unsigned int *)&e3);

@@ -3,6 +3,19 @@
 
 #include "game/vec.h"
 
+enum EffectPackFlag {
+    EFFECT_PACK_FREED_WHEN_UNUSED = 1,
+    EFFECT_PACK_BATTLE = 4
+};
+
+enum EffectPackChunkType {
+    EFFECT_CHUNK_END,
+    EFFECT_CHUNK_EFFECT,
+    EFFECT_CHUNK_MODEL,
+    EFFECT_CHUNK_MOTION,
+    EFFECT_CHUNK_TEXTURE
+};
+
 typedef struct EffectTexture EffectTexture;
 typedef struct EffectModel EffectModel;
 

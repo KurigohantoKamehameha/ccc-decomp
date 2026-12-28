@@ -3,6 +3,39 @@
 
 #include "game/vec.h"
 
+enum EffectFlag {
+    EFFECT_HAS_POSITION = 1,
+    EFFECT_HAS_ROTATION = 2,
+    EFFECT_HAS_SCALE = 4,
+    EFFECT_TINTED = 0x10,
+    EFFECT_HAS_MATRIX = 0x20,
+    EFFECT_KEEPS_MATRIX = 0x40,
+    EFFECT_DELETED_AT_END = 0x100,
+    EFFECT_ENDING = 0x200,
+    EFFECT_VISIBLE = 0x400,
+    EFFECT_PAUSED = 0x2000,
+    EFFECT_DRAWN_BACK = 0x4000,
+    EFFECT_DRAWN_OVERLAY = 0x8000
+};
+
+enum EffectCallbackFlag {
+    EFFECT_CALLBACK_AFTER_UPDATE = 1
+};
+
+enum EffectBoneFlag {
+    EFFECT_PLACED_ON_BONE = 1
+};
+
+// The FIELD modes do nearly the same as the ones without it, with code of their own.
+enum EffectAttachMode {
+    EFFECT_ATTACH_MOVE_PARTICLES = 2,
+    EFFECT_ATTACH_FOLLOW_ACTOR,
+    EFFECT_ATTACH_FOLLOW_BONE,
+    EFFECT_ATTACH_PLACE_ONCE,
+    EFFECT_ATTACH_FOLLOW_BONE_FIELD,
+    EFFECT_ATTACH_MOVE_PARTICLES_FIELD
+};
+
 typedef struct EffectLight {
     Vec3 position;
     Vec3 color;
@@ -21,8 +54,6 @@ typedef struct EffectTrackEntry {
     unsigned short f2;
     unsigned short hasLight;
 } EffectTrackEntry;
-
-enum { EFFECT_VISIBLE = 0x400, EFFECT_PAUSED = 0x2000 };
 
 typedef struct Effect {
     void *data;
@@ -43,7 +74,7 @@ typedef struct Effect {
     int drawArg;
     int bone;
     void *target;
-    unsigned short fF4;
+    unsigned short boneFlags;
     unsigned short callbackFlags;
     int skeleton;
     int fFC;

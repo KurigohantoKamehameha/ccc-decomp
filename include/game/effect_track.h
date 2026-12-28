@@ -3,6 +3,12 @@
 
 #include "game/vec.h"
 
+enum EffectTrackFlag {
+    EFFECT_TRACK_STARTED = 1,
+    EFFECT_TRACK_LIT = 2,
+    EFFECT_TRACK_ENDING = 4
+};
+
 typedef struct EffectTrack {
     int data;
     short flags;

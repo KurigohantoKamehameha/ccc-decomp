@@ -59,13 +59,13 @@ int EffectFollow_Update(void *effect)
             int movedCount = 0;
             for (Particle *particle = ParticleList_First(&emitter->particles); particle;
                 particle = ParticleList_Next(&emitter->particles)) {
-                if (particle->state & 2)
+                if (particle->state & PARTICLE_DEAD)
                     continue;
-                if (particle->flags & 0x10) {
-                    particle->flags |= 0x40;
+                if (particle->flags & PARTICLE_NEW) {
+                    particle->flags |= PARTICLE_ATTACHED;
                     particle->attachMatrix = matrix;
                 }
-                if (!(particle->flags & 0x40))
+                if (!(particle->flags & PARTICLE_ATTACHED))
                     continue;
                 Mat44A world;
                 Vfpu_Mat4Copy(&world, &particle->attachMatrix);

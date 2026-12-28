@@ -19,6 +19,7 @@
 #include "game/vec.h"
 #include "game/vfpu_funcs.h"
 #include "game/gu.h"
+#include "game/key_anim.h"
 
 extern "C" {
 unsigned char func_089560A4(int);
@@ -63,7 +64,7 @@ void Effect_ApplySpawnParams(Effect *effect)
     }
     if (g_ScriptContext.effectFlags & NEXT_EFFECT_OPTIONS) {
         if (g_ScriptContext.effectOptions & 1) {
-            effect->flags |= 0x4000;
+            effect->flags |= EFFECT_DRAWN_BACK;
         }
         g_ScriptContext.effectOptions = 0;
         g_ScriptContext.effectFlags &= ~NEXT_EFFECT_OPTIONS;
@@ -93,26 +94,26 @@ Effect *Effect_CreateWithRange(int kind, int mode, Vec2 *range)
 
 void Effect_UpdateFlags(Effect *effect)
 {
-    if (!(effect->flags & 0x20)) {
+    if (!(effect->flags & EFFECT_HAS_MATRIX)) {
         unsigned short flag;
         flag = ((-0.00001f < effect->position.x < 0.00001f) && (-0.00001f < effect->position.y < 0.00001f) &&
                    (-0.00001f < effect->position.z < 0.00001f))
                    ? 0
                    : 1;
         flag &= 1;
-        effect->flags = (effect->flags & ~1) | flag;
+        effect->flags = (effect->flags & ~EFFECT_HAS_POSITION) | flag;
         flag = ((-0.00001f < effect->rotation.x < 0.00001f) && (-0.00001f < effect->rotation.y < 0.00001f) &&
                    (-0.00001f < effect->rotation.z < 0.00001f))
                    ? 0
                    : 1;
         flag &= 1;
-        effect->flags = (effect->flags & ~2) | (flag << 1);
+        effect->flags = (effect->flags & ~EFFECT_HAS_ROTATION) | (flag << 1);
         flag = ((-0.00001f < effect->scale.x < 0.00001f) && (-0.00001f < effect->scale.y < 0.00001f) &&
                    (-0.00001f < effect->scale.z < 0.00001f))
                    ? 0
                    : 1;
         flag &= 1;
-        effect->flags = (effect->flags & ~4) | (flag << 2);
+        effect->flags = (effect->flags & ~EFFECT_HAS_SCALE) | (flag << 2);
     }
     {
         unsigned short flag =
@@ -120,7 +121,7 @@ void Effect_UpdateFlags(Effect *effect)
                 ? 0
                 : 1;
         flag &= 1;
-        effect->flags = (effect->flags & ~0x10) | (flag << 4);
+        effect->flags = (effect->flags & ~EFFECT_TINTED) | (flag << 4);
     }
 }
 
@@ -128,11 +129,12 @@ void Effect_UpdateMatrix(Effect *effect)
 {
     Mat4 rot, scale, combined, unused;
     Vec4 position;
-    if (effect->flags & 0x20)
+    if (effect->flags & EFFECT_HAS_MATRIX)
         return;
-    if (effect->flags & 0x40)
+    if (effect->flags & EFFECT_KEEPS_MATRIX)
         return;
-    if ((effect->flags & 1) || (effect->flags & 2) || (effect->flags & 4)) {
+    if ((effect->flags & EFFECT_HAS_POSITION) || (effect->flags & EFFECT_HAS_ROTATION) ||
+        (effect->flags & EFFECT_HAS_SCALE)) {
         Vfpu_Mat4Identity(&rot);
         Vfpu_Mat4Identity(&scale);
         Vfpu_Mat4Identity(&combined);
@@ -285,7 +287,7 @@ int Effect_Setup(Effect *effect, int data, int list, int id, int flag)
 
 void Effect_Update(Effect *effect, float dt)
 {
-    if (effect->updateCallback && !(effect->callbackFlags & 1)) {
+    if (effect->updateCallback && !(effect->callbackFlags & EFFECT_CALLBACK_AFTER_UPDATE)) {
         if (!(*(int (**)(Effect *, void *))&effect->updateCallback)(effect, effect->updateArg))
             return;
     }
@@ -303,8 +305,8 @@ void Effect_Update(Effect *effect, float dt)
         for (i = 0; i < 0x20; i++) {
             struct EffectTrack *track = (EffectTrack *)EffectTrackPool_Get(effect->trackIds[i]);
             if (track) {
-                if (effect->flags & 0x200) {
-                    track->flags |= 4;
+                if (effect->flags & EFFECT_ENDING) {
+                    track->flags |= EFFECT_TRACK_ENDING;
                 }
                 if (EffectTrack_Update((EffectTrackView *)track, (unsigned int)effect->time, (int)effect->data, dt)) {
                     active++;
@@ -312,7 +314,7 @@ void Effect_Update(Effect *effect, float dt)
             }
         }
         if (!active) {
-            if (effect->flags & 0x100) {
+            if (effect->flags & EFFECT_DELETED_AT_END) {
                 Effect_Delete(effect);
                 return;
             }
@@ -320,7 +322,7 @@ void Effect_Update(Effect *effect, float dt)
         }
         effect->time += dt;
     }
-    if (effect->updateCallback && (effect->callbackFlags & 1)) {
+    if (effect->updateCallback && (effect->callbackFlags & EFFECT_CALLBACK_AFTER_UPDATE)) {
         (*(int (**)(Effect *, void *))&effect->updateCallback)(effect, effect->updateArg);
     }
 }
@@ -388,7 +390,7 @@ void Effect_Delete(Effect *effect)
         effect->drawArg = 0;
         effect->bone = 0;
         effect->target = 0;
-        effect->fF4 = 0;
+        effect->boneFlags = 0;
         effect->callbackFlags = 0;
     }
     EffectLists_Delete();
@@ -401,7 +403,7 @@ void Effect_RequestEnd(Effect *effect)
 
 void Effect_SetMatrix(Effect *effect, void *matrix)
 {
-    effect->flags = (effect->flags | 0x20);
+    effect->flags = (effect->flags | EFFECT_HAS_MATRIX);
     Vfpu_Mat4Copy((Mat44A *)&effect->world, (const Mat44A *)matrix);
     Vfpu_Mat4Copy((Mat44A *)&effect->local, (const Mat44A *)matrix);
 }
@@ -417,7 +419,7 @@ void Effect_CreateTracks(Effect *effect)
         lightPos = (float *)((char *)effect->data + EffectList_GetLightOffset(list));
     hasLight = 0;
     i = 0;
-    while (entry->id != 0x4000) {
+    while (entry->id != KEY_FRAME_END) {
         if (i < 0x20) {
             int trackId = EffectTrackPool_New((int)effect->data, (int)entry);
             if (trackId >= 0) {

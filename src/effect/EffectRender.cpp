@@ -60,14 +60,14 @@ void EffectRender_Begin3D(void)
     EffectRender_SetProjection(0);
 }
 
-void EffectRender_SetProjection(int mode)
+void EffectRender_SetProjection(int onScreen)
 {
-    if (mode == 0) {
+    if (onScreen == 0) {
         Mat4A proj, view;
         EffectCamera_GetProjection((Mat4 *)&proj);
         sceGuSetMatrix(GU_MATRIX_PROJECTION, &proj);
         sceGuSetMatrix(GU_MATRIX_VIEW, EffectCamera_GetView(&view));
-    } else if (mode == 1) {
+    } else if (onScreen == 1) {
         Mat4A proj;
         float nearPlane = 0.0f, farPlane = 0.0f;
         Mat4A view;
@@ -134,7 +134,7 @@ void EffectRender_End(void)
     sceGuSetMatrix(GU_MATRIX_PROJECTION, proj);
     view = (unsigned int)EffectCamera_GetView((unsigned int *)viewBuf);
     sceGuSetMatrix(GU_MATRIX_VIEW, (const void *)view);
-    g_EffectSystem = g_EffectSystem & 0xfffffffd;
+    g_EffectSystem = g_EffectSystem & ~EFFECT_SYSTEM_RENDERING;
     sceGuSetAllStatus((void *)g_EffectSavedGuState);
 }
 

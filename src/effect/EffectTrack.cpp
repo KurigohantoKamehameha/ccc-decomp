@@ -20,19 +20,20 @@ void EffectTrack_CreateEmitters(EffectTrack *effectTrack, int data)
     int i = 0;
     EmitterEntry *entry = ((struct EmitterEntry *)effectTrack->data);
     if (entry) {
-        while (entry->startTime < 0x4000) {
+        while (entry->startTime < KEY_FRAME_END) {
             if (entry) {
                 short parentId = Get(effectTrack, entry);
                 short parent = parentId;
-                int emitterId = EmitterPool_New(data, entry, parent, i, (unsigned int)(effectTrack->flags & 2) >> 1);
+                int emitterId =
+                    EmitterPool_New(data, entry, parent, i, (unsigned int)(effectTrack->flags & EFFECT_TRACK_LIT) >> 1);
                 if (emitterId >= 0) {
                     effectTrack->emitterIds[i] = emitterId;
                     effectTrack->liveCount++;
                     effectTrack->emitterCount++;
-                    if (entry->hidesParent && parentId >= 0) {
+                    if (entry->followMode && parentId >= 0) {
                         Emitter *emitter = (Emitter *)EmitterPool_Get(parent);
                         if (emitter)
-                            emitter->flags |= 8;
+                            emitter->flags |= EMITTER_FOLLOWED;
                     }
                 }
             }
@@ -40,7 +41,7 @@ void EffectTrack_CreateEmitters(EffectTrack *effectTrack, int data)
             i++;
         }
     }
-    effectTrack->flags |= 1;
+    effectTrack->flags |= EFFECT_TRACK_STARTED;
 }
 
 void EffectTrack_FreeEmitter(EffectTrack *effectTrack, int idx)
@@ -73,13 +74,13 @@ void EffectTrack_UpdateEmitters(EffectTrack *effectTrack, float dt)
         Emitter *emitter = (Emitter *)EmitterPool_Get(effectTrack->emitterIds[i]);
         if (emitter == 0)
             continue;
-        if ((effectTrack->flags & 4) && emitter->parentEmitter < 0) {
-            emitter->flags &= ~2;
+        if ((effectTrack->flags & EFFECT_TRACK_ENDING) && emitter->parentEmitter < 0) {
+            emitter->flags &= ~EMITTER_ENDLESS;
             emitter->endTime = emitter->time;
-            emitter->flags &= ~1;
+            emitter->flags &= ~EMITTER_FIRST_UPDATE;
         }
         Emitter_Update(emitter, dt);
-        if (emitter->flags & 4)
+        if (emitter->flags & EMITTER_FINISHED)
             EffectTrack_FreeEmitter(effectTrack, i);
     }
 }
@@ -102,7 +103,7 @@ void EffectTrack_Setup(EffectTrack *effectTrack, int base, unsigned short *entry
     if (entry[1])
         data = base + entry[1];
     effectTrack->data = data;
-    effectTrack->flags = (effectTrack->flags & ~2) | ((entry[2] & 1) << 1);
+    effectTrack->flags = (effectTrack->flags & ~EFFECT_TRACK_LIT) | ((entry[2] & 1) << 1);
 }
 
 struct EffectTrackView {
@@ -116,7 +117,7 @@ struct EffectTrackView {
 int EffectTrack_Update(EffectTrackView *effectTrack, unsigned int frame, int data, float dt)
 {
     if (frame >= effectTrack->startFrame) {
-        if (!(effectTrack->flags & 1)) {
+        if (!(effectTrack->flags & EFFECT_TRACK_STARTED)) {
             int j = 0;
             int i;
             int best;
@@ -158,9 +159,9 @@ void EffectTrack_Draw(EffectTrack *effectTrack, Effect *effect)
             continue;
         if (emitter->particles.count == 0)
             continue;
-        if (emitter->kind == 3)
+        if (emitter->kind == EMITTER_LIGHTS)
             continue;
-        if (effect->color.w == 0.0f && emitter->kind != 5)
+        if (effect->color.w == 0.0f && emitter->kind != EMITTER_TRAILS)
             continue;
         Emitter_Draw(emitter, (int)effect->pack);
     }

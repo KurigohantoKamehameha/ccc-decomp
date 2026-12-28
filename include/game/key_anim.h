@@ -12,6 +12,19 @@ enum KeyAnimFlag {
     KEY_ANIM_CONSTANT = 0x10
 };
 
+enum AnimKeyCurve {
+    KEY_CURVE_LINEAR,
+    KEY_CURVE_EASE_IN_OUT,
+    KEY_CURVE_EASE_IN,
+    KEY_CURVE_EASE_OUT,
+    KEY_CURVE_EASE_MASK = 0xF,
+    KEY_CURVE_SPLINE = 0x10
+};
+
+enum AnimKeyFrame {
+    KEY_FRAME_END = 0x4000
+};
+
 typedef struct KeyAnim {
     float time;
     signed char flags;

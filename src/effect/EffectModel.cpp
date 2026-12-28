@@ -34,7 +34,7 @@ struct EffectModelObj : ModelBase {
     Vec3 v280;
     int size;
 
-    EffectModelObj() : v230(), m240(), v280() { flags |= 0x800; }
+    EffectModelObj() : v230(), m240(), v280() { flags |= MODEL_NO_PACK_MATERIALS; }
 };
 
 inline void *operator new(unsigned int, void *p)
@@ -223,7 +223,7 @@ struct CloneModel : ModelBase {
     Vec3 v280;
     int size;
 
-    CloneModel() : v230(), m240(), v280() { flags |= 0x800; }
+    CloneModel() : v230(), m240(), v280() { flags |= MODEL_NO_PACK_MATERIALS; }
 };
 
 struct CloneAnim {

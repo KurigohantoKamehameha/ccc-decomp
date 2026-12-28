@@ -93,7 +93,7 @@ void Particle_CheckVisibleStub(Particle *particle, unsigned char *arg1, float ar
 
 unsigned char Particle_CheckVisibleModel(Particle *particle, Emitter *emitter, Mat4 *matrix)
 {
-    if ((emitter->flags & 0x40) || (emitter->flags & 0x80)) {
+    if ((emitter->flags & EMITTER_FADES_IN) || (emitter->flags & EMITTER_FADES_OUT)) {
         unsigned char *color = (unsigned char *)ParticlePool_GetColor(particle->node);
         Mat4 worldView, view;
         Vfpu_Mat4Mul(&worldView, EffectCamera_GetView(&view), matrix);
@@ -105,7 +105,7 @@ unsigned char Particle_CheckVisibleModel(Particle *particle, Emitter *emitter, M
         }
     }
     if (particle->model)
-        EffectModel_SetVisible((EffectModel *)particle->model, (unsigned int)(particle->flags & 8) >> 3);
+        EffectModel_SetVisible((EffectModel *)particle->model, (unsigned int)(particle->flags & PARTICLE_VISIBLE) >> 3);
     return 1;
 }
 
@@ -116,10 +116,10 @@ struct ParticleView {
 
 unsigned char Particle_CheckVisibleScreen(Particle *particle, Emitter *emitter, ParticleView *matrix)
 {
-    if (emitter->flags2 & 1)
+    if (emitter->flags2 & EMITTER_LIT)
         Particle_CheckVisibleStub(particle, (unsigned char *)ParticlePool_GetColor(particle->node), matrix->pos.x,
             matrix->pos.y, matrix->pos.z);
-    if (PositionKeys_GetAttachKind(((char *)emitter->positionKeys)) == 0xC) {
+    if (PositionKeys_GetAttachKind(((char *)emitter->positionKeys)) == ATTACH_PROJECTED) {
         Vec3 projected, pos;
         float x = matrix->pos.x, y = matrix->pos.y, z = matrix->pos.z;
         Vfpu_Vec3Set(&pos, x, y, z);
@@ -135,7 +135,7 @@ extern "C" {
 unsigned char Particle_CheckVisibleTrail(Particle *particle, Emitter *emitter, ParticleNode *matrix, float *outDepth)
 {
     Mat4 viewMatrix;
-    if ((emitter->flags & 0x40) || (emitter->flags & 0x80)) {
+    if ((emitter->flags & EMITTER_FADES_IN) || (emitter->flags & EMITTER_FADES_OUT)) {
         unsigned char *color = (unsigned char *)ParticlePool_GetColor(particle->node);
         Vec3 viewPos;
         viewPos.x = matrix->matrix.m[12];
@@ -244,7 +244,7 @@ void Particle_DrawTrail(Particle *particle, Emitter *emitter, void *pack)
         g_EffectTexCount = texCount;
     scale = particle->scale;
     matrix = (ParticleNode *)ParticlePool_GetMatrix(particle->node);
-    int zoom = (unsigned int)(((Effect *)EffectContext_GetEffect())->flags & 4) >> 2;
+    int zoom = (unsigned int)(((Effect *)EffectContext_GetEffect())->flags & EFFECT_HAS_SCALE) >> 2;
     if (zoom) {
         scale.x *= ((Effect *)EffectContext_GetEffect())->scale.x;
         scale.y *= ((Effect *)EffectContext_GetEffect())->scale.y;
@@ -329,7 +329,7 @@ void Particle_InitTrail(int particle, void *arg1)
     int maxPoints;
     unsigned char pos[12];
     maxPoints = 0x1E;
-    ((Particle *)particle)->state |= 8;
+    ((Particle *)particle)->state |= PARTICLE_IS_TRAIL;
     sceVfpuMemcpy((unsigned int *)pos, (const unsigned int *)&((Particle *)particle)->velocity, 0xC);
     trail = (unsigned int)Trail_New(maxPoints, (const Vec3 *)pos);
     ((Particle *)particle)->model = (void *)trail;
@@ -401,28 +401,28 @@ void Particle_Clear(Particle *particle)
 
 void Particle_Draw(Particle *particle, Emitter *emitter, int pack)
 {
-    if (particle->flags & 8) {
+    if (particle->flags & PARTICLE_VISIBLE) {
         switch (emitter->kind) {
-        case 0:
+        case EMITTER_QUADS:
             Particle_DrawQuad(particle, emitter, (void *)pack);
             break;
-        case 1:
+        case EMITTER_POINTS:
             Particle_DrawPoint(particle, (int)emitter, pack);
             break;
-        case 2:
+        case EMITTER_MODELS:
             Particle_DrawModel(particle, emitter, pack);
             break;
-        case 5:
+        case EMITTER_TRAILS:
             Particle_DrawTrail(particle, emitter, (void *)pack);
             break;
-        case 3:
-        case 4:
-        case 6:
-        case 7:
+        case EMITTER_LIGHTS:
+        case EMITTER_BURST:
+        case EMITTER_DISTORTION:
+        case EMITTER_FLARES:
             break;
         }
     }
-    particle->flags &= ~0x10;
+    particle->flags &= ~PARTICLE_NEW;
 }
 
 void Particle_BuildQuad(Particle *particle, Emitter *emitter, unsigned int vertexIndex)
@@ -456,13 +456,13 @@ void Particle_DrawBlur(Particle *particle, Emitter *emitter, int arg2)
         return;
     }
     int mode = ColorKeys_GetBlend((void *)(*(int *)&emitter->colorKeys));
-    if (mode == 0) {
+    if (mode == EFFECT_BLEND_ALPHA) {
         sceGuBlendFunc(GU_ADD, GU_SRC_ALPHA, GU_ONE_MINUS_SRC_ALPHA, 0, 0);
-    } else if (mode == 1) {
+    } else if (mode == EFFECT_BLEND_ADD) {
         sceGuBlendFunc(GU_ADD, GU_SRC_ALPHA, GU_FIXED, 0, 0xFFFFFFFF);
-    } else if (mode == 2) {
+    } else if (mode == EFFECT_BLEND_SUBTRACT) {
         sceGuBlendFunc(GU_REVERSE_SUBTRACT, GU_SRC_ALPHA, GU_FIXED, 0, 0xFFFFFFFF);
-    } else if (mode == 3) {
+    } else if (mode == EFFECT_BLEND_BY_COLOR) {
         sceGuBlendFunc(GU_ADD, GU_SRC_ALPHA, GU_ONE_MINUS_OTHER_COLOR, 0, 0);
     }
     Vec2 v2 = (*(Vec2 *)&emitter->direction.spreadAngle);
@@ -517,7 +517,7 @@ void Particle_DrawKind9(Particle *particle, Emitter *emitter, int arg2)
     float x = 0.0f, y = x, z = y;
     if (particle && emitter) {
         ParticleNode *node = (ParticleNode *)ParticlePool_GetMatrix(particle->node);
-        if (!(emitter->flags & 0x10)) {
+        if (!(emitter->flags & EMITTER_ON_SCREEN)) {
             Mat44A a, m, b;
             Vec3 pos;
             float invNegZ;
@@ -565,16 +565,16 @@ void Particle_DrawKind9(Particle *particle, Emitter *emitter, int arg2)
 void Particle_DrawScreen(void *particle, Emitter *emitter, int pack)
 {
     switch (emitter->kind) {
-    case 4:
+    case EMITTER_BURST:
         Particle_DrawBurst((Particle *)particle, emitter, pack);
         break;
-    case 6:
+    case EMITTER_DISTORTION:
         Particle_DrawKind6((Particle *)particle, emitter, pack);
         break;
-    case 8:
+    case EMITTER_BLUR:
         Particle_DrawBlur((Particle *)particle, emitter, pack);
         break;
-    case 9:
+    case EMITTER_ZOOM:
         Particle_DrawKind9((Particle *)particle, emitter, pack);
         break;
     }
@@ -582,7 +582,7 @@ void Particle_DrawScreen(void *particle, Emitter *emitter, int pack)
 
 static __inline int Flip(Emitter *emitter)
 {
-    return ((unsigned)(emitter->flags & 0x10)) >> 4;
+    return ((unsigned)(emitter->flags & EMITTER_ON_SCREEN)) >> 4;
 }
 
 void Particle_UpdateMove(void *particle, Emitter *emitter)
@@ -591,8 +591,8 @@ void Particle_UpdateMove(void *particle, Emitter *emitter)
     Vec3 force;
     float dt = EffectTime_GetParticleStep();
     int flip = Flip(emitter);
-    if (((Particle *)particle)->flags & 4) {
-        ((Particle *)particle)->state &= ~0x40;
+    if (((Particle *)particle)->flags & PARTICLE_FROZEN) {
+        ((Particle *)particle)->state &= ~PARTICLE_SPAWNS_CHILDREN;
         return;
     }
     {
@@ -615,13 +615,13 @@ void Particle_UpdateMove(void *particle, Emitter *emitter)
             sceVfpuMemset((unsigned char *)&move, 0, sizeof(Vec3));
         if (r != 0.0f) {
             switch (ForceKeys_GetKind((char *)emitter->forceKeys)) {
-            case 0:
+            case PARTICLE_FORCE_WORLD:
                 Particle_GetForceWorld((int)particle, &force, r);
                 break;
-            case 1:
+            case PARTICLE_FORCE_LOCAL:
                 Particle_GetForceLocal((Particle *)particle, &force, r);
                 break;
-            case 2:
+            case PARTICLE_FORCE_ROTATED:
                 Particle_GetForceRotated((Particle *)particle, &force, r);
                 break;
             }
@@ -679,16 +679,16 @@ static inline void Rot3(Particle *particle, float x, float y, float z)
 static inline void Sw(Particle *particle, Mat44A *rotX, Mat44A *rotZ, int mode)
 {
     switch (mode) {
-    case 0:
-    case 1:
+    case ROTATION_FACE_CAMERA:
+    case ROTATION_FACE_CAMERA_OFFSET:
         if (KeyAnim_IsFlag4((KeyAnim *)particle->offsetAnim))
             Mat4_RotateYXZ((Mat4 *)((Mat44A *)&particle->matrix), (Mat4 *)((Mat44A *)&particle->matrix),
                 particle->rotation.x, particle->rotation.y, particle->rotation.z);
         else
             sceVfpuMatrix4RotZ(((Mat44A *)&particle->matrix), ((Mat44A *)&particle->matrix), particle->rotation.z);
         break;
-    case 2:
-    case 3:
+    case ROTATION_UPRIGHT:
+    case ROTATION_UPRIGHT_OFFSET:
         if (KeyAnim_IsFlag4((KeyAnim *)particle->offsetAnim))
             Mat4_RotateYXZ((Mat4 *)((Mat44A *)&particle->matrix), (Mat4 *)((Mat44A *)&particle->matrix),
                 particle->rotation.x, particle->rotation.y, particle->rotation.z);
@@ -698,9 +698,9 @@ static inline void Sw(Particle *particle, Mat44A *rotX, Mat44A *rotZ, int mode)
             Vfpu_Mat4Mul(((Mat44A *)&particle->matrix), rotX, rotZ);
         }
         break;
-    case 4:
-    case 5:
-    case 6:
+    case ROTATION_FREE:
+    case ROTATION_FREE_FLAT:
+    case ROTATION_FREE_SIDEWAYS:
         Rot3(particle, particle->rotation.x, particle->rotation.y, particle->rotation.z);
         break;
     }
@@ -718,9 +718,9 @@ static inline void Rot(Particle *particle, int mode)
 
 void Particle_UpdateRotation(Particle *particle, int mode, int arg2)
 {
-    if (particle->flags & 0x20)
+    if (particle->flags & PARTICLE_FIXED_MATRIX)
         return;
-    if (mode == 7) {
+    if (mode == ROTATION_ALONG_MOTION) {
         Vec4A dir, axis;
         Mat44A a, b;
         dir.x = 0.0f;
@@ -735,7 +735,7 @@ void Particle_UpdateRotation(Particle *particle, int mode, int arg2)
         Vfpu_Mat4Identity(((Mat44A *)&particle->matrix));
         Vfpu_Vec3Sub(&dir, ((float *)&particle->position), ((float *)&particle->previousPosition));
         Vfpu_Vec3Normalize(&dir, &dir);
-        if (particle->state & 4) {
+        if (particle->state & PARTICLE_IS_MODEL) {
             Align(&a, &D_08A1F7BC, &dir, &axis, &a.m[2][2]);
         } else {
             Align(&a, &D_08A1F7B0, &dir, &axis, &a.m[1][1]);
@@ -750,28 +750,30 @@ void Particle_UpdateRotation(Particle *particle, int mode, int arg2)
 static __inline void DispatchParticleUpdate(Particle *particle, Emitter *emitter, int kind)
 {
     switch (kind) {
-    case 2:
+    case EMITTER_MODELS:
         Particle_UpdateModelSpeed(particle, emitter);
         break;
-    case 3:
+    case EMITTER_LIGHTS:
         Particle_AddLight(particle, emitter);
         break;
-    case 4:
+    case EMITTER_BURST:
         Particle_UpdateSpin(particle, emitter);
         break;
-    case 5:
+    case EMITTER_TRAILS:
         Particle_MarkTrailDirty(particle, emitter);
         break;
-    case 7:
+    case EMITTER_FLARES:
         Particle_BuildFlare(particle, emitter);
         break;
-    case 8:
+    case EMITTER_BLUR:
         Particle_UpdateBlur(particle, emitter);
         break;
     }
 }
 
-#define MOVING() ((effect->flags & 1) || (effect->flags & 2) || (effect->flags & 4) || (effect->flags & 0x20))
+#define MOVING()                                                                                                       \
+    ((effect->flags & EFFECT_HAS_POSITION) || (effect->flags & EFFECT_HAS_ROTATION) ||                                 \
+        (effect->flags & EFFECT_HAS_SCALE) || (effect->flags & EFFECT_HAS_MATRIX))
 #define APPLY(M)                                                                                                       \
     if (cam)                                                                                                           \
         Vfpu_Mat4TransformVec4(out->m[3], M, out->m[3]);                                                               \
@@ -820,7 +822,7 @@ FORCE_INLINE void PauseModel(Particle *particle)
 
 FORCE_INLINE void AddBonePos(Effect *effect, Vec3 &pos, Vec4A &t)
 {
-    Bone_LoadPositionOrZero(&t, effect->skeleton, g_EffectRenderContext.kind - 26);
+    Bone_LoadPositionOrZero(&t, effect->skeleton, g_EffectRenderContext.kind - ATTACH_BONE_FIRST);
     Vfpu_Vec3Add(&pos, (Vec3 *)&t, &pos);
 }
 
@@ -896,7 +898,7 @@ FORCE_INLINE void MulPost(Particle *particle, Mat44A *out, Mat44A &m, Mat44A &n,
     if (post) {
         Vfpu_Mat4Mul(&n, ((Mat44A *)&particle->matrix), post);
         Vfpu_Mat4Mul(out, &n, &m);
-    } else if (particle->model && g_EffectRenderContext.mode == 2) {
+    } else if (particle->model && g_EffectRenderContext.mode == EMITTER_MODELS) {
         Vfpu_Mat4Copy(out, ((Mat44A *)&particle->matrix));
     } else {
         Vfpu_Mat4Mul(out, ((Mat44A *)&particle->matrix), &m);
@@ -924,7 +926,7 @@ FORCE_INLINE void PlaceMatrix(Effect *effect, Mat44A *out, Mat44A *cam, Mat44A *
     out->m[3][0] += pos.x;
     out->m[3][1] += pos.y;
     out->m[3][2] += pos.z;
-    if (g_EffectRenderContext.kind != 11 && MOVING() && !linked && !g_EffectRenderContext.noScale) {
+    if (g_EffectRenderContext.kind != ATTACH_SCREEN_CENTER && MOVING() && !linked && !g_EffectRenderContext.noScale) {
         if (rel) {
             APPLY(&effect->local);
         } else {
@@ -958,7 +960,7 @@ FORCE_INLINE Mat44A *TurnByModel(Effect *effect, Vec3 &pos, Mat44A *a, Mat44A &t
 
 FORCE_INLINE Mat44A *TurnByBone(Effect *effect, Vec3 &pos, Mat44A *a, Mat44A &t)
 {
-    Bone_LoadRotation(&t, effect->skeleton, g_EffectRenderContext.kind - 26);
+    Bone_LoadRotation(&t, effect->skeleton, g_EffectRenderContext.kind - ATTACH_BONE_FIRST);
     Mat4_TransformPoint((float *)&pos, (float *)&pos, (float *)&t);
     return UseMatrix(a, &t);
 }
@@ -1005,7 +1007,7 @@ FORCE_INLINE void SetTranslation(Mat44A &n, Vec3 &offset)
 float Particle_BuildMatrix(Particle *particle, Mat44A *out, int arg2)
 {
     float radius = 0.0f;
-    if (!(particle->flags & 0x20)) {
+    if (!(particle->flags & PARTICLE_FIXED_MATRIX)) {
         Mat44A m, n;
         Vec3 pos, scl, offset;
         Mat44A a;
@@ -1033,7 +1035,7 @@ float Particle_BuildMatrix(Particle *particle, Mat44A *out, int arg2)
             if (!g_EffectRenderContext.noScale)
                 Vfpu_Vec3Mul(&pos, &pos, &effect->scale);
             switch (g_EffectRenderContext.kind) {
-            case 6: {
+            case ATTACH_PARENT_PARTICLE: {
                 Particle *parent = (Particle *)ParticlePool_Get(particle->parent);
                 if (parent) {
                     int id = parent->node;
@@ -1041,7 +1043,7 @@ float Particle_BuildMatrix(Particle *particle, Mat44A *out, int arg2)
                         ParticleNode *node = (ParticleNode *)ParticlePool_GetMatrixOrNull(id);
                         Vec3 t;
                         AddNodePos(node, pos, t);
-                        if (g_EffectRenderContext.follow == 2 && space != 7) {
+                        if (g_EffectRenderContext.follow == FOLLOW_ROTATION && space != ROTATION_ALONG_MOTION) {
                             par = TurnByNode(node, &a);
                         }
                         linked = 1;
@@ -1049,33 +1051,33 @@ float Particle_BuildMatrix(Particle *particle, Mat44A *out, int arg2)
                 }
                 break;
             }
-            case 17:
-            case 18:
-                if (g_EffectRenderContext.follow == 1) {
+            case ATTACH_CAMERA:
+            case ATTACH_CAMERA_ON_TOP:
+                if (g_EffectRenderContext.follow == FOLLOW_POSITION) {
                     Vec3 t;
                     AddEyePos(pos, t);
-                } else if (g_EffectRenderContext.follow == 2) {
+                } else if (g_EffectRenderContext.follow == FOLLOW_ROTATION) {
                     Mat44A t;
                     par = TurnByCamera(pos, &a, t);
                 }
                 break;
-            case 21:
+            case ATTACH_MODEL:
                 if (effect->skeleton) {
-                    if (g_EffectRenderContext.follow == 1) {
+                    if (g_EffectRenderContext.follow == FOLLOW_POSITION) {
                         Vec4A t;
                         AddModelPos(effect, pos, t);
-                    } else if (g_EffectRenderContext.follow == 2) {
+                    } else if (g_EffectRenderContext.follow == FOLLOW_ROTATION) {
                         Mat44A t;
                         par = TurnByModel(effect, pos, &a, t);
                     }
                 }
                 break;
-            case 22:
+            case ATTACH_MODEL_XZ:
                 if (effect->skeleton) {
-                    if (g_EffectRenderContext.follow == 1) {
+                    if (g_EffectRenderContext.follow == FOLLOW_POSITION) {
                         Vec4A t;
                         AddModelPosXz(effect, pos, t);
-                    } else if (g_EffectRenderContext.follow == 2) {
+                    } else if (g_EffectRenderContext.follow == FOLLOW_ROTATION) {
                         Mat44A t;
                         Model_GetRotation((char **)effect->skeleton, &t);
                         Vfpu_Mat4Copy(&a, &t);
@@ -1086,12 +1088,13 @@ float Particle_BuildMatrix(Particle *particle, Mat44A *out, int arg2)
                 }
                 break;
             default:
-                if ((unsigned)g_EffectRenderContext.kind >= 26 && (unsigned)g_EffectRenderContext.kind < 1026) {
+                if ((unsigned)g_EffectRenderContext.kind >= ATTACH_BONE_FIRST &&
+                    (unsigned)g_EffectRenderContext.kind < ATTACH_BONE_END) {
                     if (effect->skeleton) {
-                        if (g_EffectRenderContext.follow == 1) {
+                        if (g_EffectRenderContext.follow == FOLLOW_POSITION) {
                             Vec4A t;
                             AddBonePos(effect, pos, t);
-                        } else if (g_EffectRenderContext.follow == 2) {
+                        } else if (g_EffectRenderContext.follow == FOLLOW_ROTATION) {
                             Mat44A t;
                             par = TurnByBone(effect, pos, &a, t);
                         }
@@ -1106,10 +1109,10 @@ float Particle_BuildMatrix(Particle *particle, Mat44A *out, int arg2)
             ScaleFromOrigin(effect, pos, org, t);
         }
         switch (g_EffectRenderContext.mode) {
-        case 0: {
+        case EMITTER_QUADS: {
             int id = particle->texture;
             GetTextureSize(id, w, h);
-            if (!g_EffectRenderContext.useScale) {
+            if (!g_EffectRenderContext.onScreen) {
                 scl.x = scale->x;
                 scl.y = scale->y;
                 scl.z = scale->z;
@@ -1117,70 +1120,70 @@ float Particle_BuildMatrix(Particle *particle, Mat44A *out, int arg2)
                 scl.x = scale->x;
                 scl.y = scale->y;
                 scl.z = scale->z;
-                space = 4;
+                space = ROTATION_FREE;
             }
             break;
         }
-        case 2:
+        case EMITTER_MODELS:
             scl.x = 1.0f;
             scl.y = 1.0f;
             scl.z = 1.0f;
-            if (g_EffectRenderContext.useScale)
-                space = 4;
+            if (g_EffectRenderContext.onScreen)
+                space = ROTATION_FREE;
             break;
-        case 1:
+        case EMITTER_POINTS:
             MovePosWithEffect(effect, pos, linked, rel);
             Vfpu_Mat4Translate(out, out, &pos);
             return radius;
-        case 4:
-        case 6:
+        case EMITTER_BURST:
+        case EMITTER_DISTORTION:
             scl = *scale;
             {
-                int v = 4;
-                if (!g_EffectRenderContext.useScale)
-                    v = 0;
+                int v = ROTATION_FREE;
+                if (!g_EffectRenderContext.onScreen)
+                    v = ROTATION_FACE_CAMERA;
                 space = v;
             }
             break;
-        case 5:
+        case EMITTER_TRAILS:
             scl.x = 1.0f;
             scl.y = 1.0f;
             scl.z = 1.0f;
             ofsScale = 0;
             break;
-        case 7:
+        case EMITTER_FLARES:
             scl.x = 1.0f;
             scl.y = 1.0f;
             break;
         }
         switch (space) {
-        case 0:
-        case 1:
+        case ROTATION_FACE_CAMERA:
+        case ROTATION_FACE_CAMERA_OFFSET:
             cam = (Mat44A *)EffectContext_GetInverseView();
             break;
-        case 2:
-        case 3:
+        case ROTATION_UPRIGHT:
+        case ROTATION_UPRIGHT_OFFSET:
             cam = (Mat44A *)EffectContext_GetWorldView();
             break;
-        case 4:
+        case ROTATION_FREE:
             ScaleByEffect(effect, scl, rel);
             break;
-        case 5:
+        case ROTATION_FREE_FLAT:
             post = (Mat44A *)EffectContext_GetRotX();
             ScaleByEffect(effect, scl, rel);
             break;
-        case 6:
+        case ROTATION_FREE_SIDEWAYS:
             post = (Mat44A *)EffectContext_GetRotY();
             ScaleByEffect(effect, scl, rel);
             break;
-        case 7:
+        case ROTATION_ALONG_MOTION:
             break;
         }
         if (cam) {
-            if ((effect->flags & 4) && !g_EffectRenderContext.noScale)
+            if ((effect->flags & EFFECT_HAS_SCALE) && !g_EffectRenderContext.noScale)
                 Vfpu_Vec3Mul(&scl, &scl, &effect->scale);
-            if (space == 0 || space == 2) {
-                if ((effect->flags & 4) && !rel && !g_EffectRenderContext.noScale)
+            if (space == ROTATION_FACE_CAMERA || space == ROTATION_UPRIGHT) {
+                if ((effect->flags & EFFECT_HAS_SCALE) && !rel && !g_EffectRenderContext.noScale)
                     Vfpu_Vec3Mul(&pos, &pos, &effect->scale);
                 if (hasOfs) {
                     if (ofsScale) {
@@ -1257,13 +1260,13 @@ float Particle_BuildMatrix(Particle *particle, Mat44A *out, int arg2)
             }
             PlaceMatrix(effect, out, cam, par, pos, linked, rel);
         }
-        if (g_EffectRenderContext.emitter->flags & 0x10)
+        if (g_EffectRenderContext.emitter->flags & EMITTER_ON_SCREEN)
             out->m[3][2] = 0.0f;
         radius = GetRadius(scl);
     }
-    if ((particle->flags & 0x20) && out)
+    if ((particle->flags & PARTICLE_FIXED_MATRIX) && out)
         CopyMat(out, ((Mat44A *)&particle->matrix));
-    if (particle->model && g_EffectRenderContext.mode == 2) {
+    if (particle->model && g_EffectRenderContext.mode == EMITTER_MODELS) {
         PauseModel(particle);
         Mat44A work[14];
         Vec3 last;
@@ -1287,12 +1290,12 @@ bool Particle_Setup(Particle *particle, ParticleSpawn *particleSpawn)
         particle->life = emitter->particleLife;
     } else {
         particle->life = 0.0f;
-        particle->state |= 1;
+        particle->state |= PARTICLE_ENDLESS;
     }
-    bool b = !(emitter->flags2 & 6) && !(emitter->fC0 < 0.0f);
+    bool b = !(emitter->flags2 & EMITTER_FOLLOW_MASK) && !(emitter->fC0 < 0.0f);
     particle->state = (particle->state & ~16) | ((b & 1) << 4);
-    unsigned t = ((unsigned)(emitter->flags2 & 0x18) >> 3) & 3;
-    particle->flags = (particle->flags & ~3) | t;
+    unsigned t = ((unsigned)(emitter->flags2 & EMITTER_BLEND_MASK) >> 3) & 3;
+    particle->flags = (particle->flags & ~PARTICLE_BLEND_MASK) | t;
     particle->timeScale = 1.0f;
     if (emitter->timeScaleRandom)
         particle->timeScale += Random_FloatSigned() * 0.01f * emitter->timeScaleRandom;
@@ -1303,9 +1306,9 @@ bool Particle_Setup(Particle *particle, ParticleSpawn *particleSpawn)
     particle->parent = particleSpawn->parent;
     sceVfpuMemset((unsigned char *)particle->spawnTimes, 0, 0x80);
     particle->spawnTimes[particleSpawn->index] = particleSpawn->time;
-    particle->flags |= 0x10;
+    particle->flags |= PARTICLE_NEW;
     int each = 1;
-    if (emitter->kind == 8)
+    if (emitter->kind == EMITTER_BLUR)
         each = 0;
     TextureAnim_Init((TextureKeyAnim *)particle->textureAnim, (int)emitter->textureKeys);
     ScaleAnim_Init((ScaleKeyAnim *)particle->scaleAnim, (int)emitter->scaleKeys, each);
@@ -1315,18 +1318,18 @@ bool Particle_Setup(Particle *particle, ParticleSpawn *particleSpawn)
     RotAnim_Init((RotKeyAnim *)particle->rotationAnim, (int)emitter->rotationKeys);
     OffsetAnim_Init(particle->offsetAnim, (int)emitter->offsetKeys);
     switch (emitter->kind) {
-    case 2:
+    case EMITTER_MODELS:
         Particle_InitModel(particle, emitter);
         break;
-    case 4:
+    case EMITTER_BURST:
         Particle_InitBurst(particle, emitter);
         break;
-    case 5:
+    case EMITTER_TRAILS:
         Particle_InitTrail((int)particle, emitter);
         break;
-    case 3:
-    case 6:
-    case 7:
+    case EMITTER_LIGHTS:
+    case EMITTER_DISTORTION:
+    case EMITTER_FLARES:
         break;
     case -100:
         break;
@@ -1336,7 +1339,7 @@ bool Particle_Setup(Particle *particle, ParticleSpawn *particleSpawn)
     sceVfpuMatrix4RotY(&m, &m, particle->velocity.y);
     sceVfpuMatrix4RotZ(&m, &m, particle->velocity.z);
     sceVfpuQuaternionFromMatrix(&particle->quaternion, &m);
-    int n = emitter->kind == 1 ? 4 : RotationKeys_GetMode((char *)emitter->rotationKeys);
+    int n = emitter->kind == EMITTER_POINTS ? ROTATION_FREE : RotationKeys_GetMode((char *)emitter->rotationKeys);
     int r = func_08956138((char *)emitter->rotationKeys);
     particle->f244 = r;
     Particle_UpdateRotation(particle, n, r);
@@ -1346,7 +1349,7 @@ bool Particle_Setup(Particle *particle, ParticleSpawn *particleSpawn)
 void Particle_Update(void *particle, Emitter *emitter)
 {
     int kind;
-    if (!(((Particle *)particle)->state & 2)) {
+    if (!(((Particle *)particle)->state & PARTICLE_DEAD)) {
         Particle *parent = (Particle *)ParticlePool_Get(((Particle *)particle)->parent);
         if (parent && parent->node < 0)
             ((Particle *)particle)->parent = -1;
@@ -1354,23 +1357,24 @@ void Particle_Update(void *particle, Emitter *emitter)
         EffectTime_SetParticleStep(EffectTime_GetStep() * ((Particle *)particle)->timeScale);
         if (EffectTime_GetTag() && KeyAnim_IsConstant((KeyAnim *)(((Particle *)particle)->colorAnim)) &&
             !((Particle *)particle)->alpha)
-            ((Particle *)particle)->state &= ~1;
-        if (emitter->flags2 & 6 && PositionKeys_GetAttachKind((char *)emitter->positionKeys) == 6) {
+            ((Particle *)particle)->state &= ~PARTICLE_ENDLESS;
+        if (emitter->flags2 & EMITTER_FOLLOW_MASK &&
+            PositionKeys_GetAttachKind((char *)emitter->positionKeys) == ATTACH_PARENT_PARTICLE) {
             void *parentEmitter = (void *)EmitterPool_Get(emitter->parentEmitter);
             if (!parentEmitter || !Emitter_HasParticle((int)parentEmitter, ((Particle *)particle)->parent)) {
-                ((Particle *)particle)->state &= ~1;
+                ((Particle *)particle)->state &= ~PARTICLE_ENDLESS;
                 ((Particle *)particle)->life = 0.0f;
             }
         }
-        if (!(((Particle *)particle)->state & 1)) {
+        if (!(((Particle *)particle)->state & PARTICLE_ENDLESS)) {
             ((Particle *)particle)->life -= EffectTime_GetParticleStep();
             if (((Particle *)particle)->life < 0.0f && ((Particle *)particle)->time != 0.0f) {
-                if (kind == 5 && ((Particle *)particle)->alpha &&
+                if (kind == EMITTER_TRAILS && ((Particle *)particle)->alpha &&
                     !Trail_IsDone((Trail *)(((Particle *)particle)->model))) {
                     Trail_DropOldest((Trail *)(((Particle *)particle)->model), 1.0f);
                     goto end;
                 }
-                ((Particle *)particle)->state |= 2;
+                ((Particle *)particle)->state |= PARTICLE_DEAD;
                 goto end;
             }
         }
@@ -1399,15 +1403,15 @@ void Particle_Update(void *particle, Emitter *emitter)
             int k = kind;
             DispatchParticleUpdate((Particle *)particle, emitter, k);
         }
-        int n = 4;
+        int n = ROTATION_FREE;
         int k, m;
-        if (emitter->kind != 1)
+        if (emitter->kind != EMITTER_POINTS)
             n = RotationKeys_GetMode((char *)emitter->rotationKeys);
         k = n;
         m = func_08956138((char *)emitter->rotationKeys);
         if (((Particle *)particle)->time == 0.0f) {
             Particle_UpdateRotation((Particle *)particle, k, m);
-        } else if (n == 7) {
+        } else if (n == ROTATION_ALONG_MOTION) {
             if (((Particle *)particle)->position.x != ((Particle *)particle)->previousPosition.x ||
                 ((Particle *)particle)->position.y != ((Particle *)particle)->previousPosition.y ||
                 ((Particle *)particle)->position.z != ((Particle *)particle)->previousPosition.z)
@@ -1452,13 +1456,13 @@ FORCE_INLINE void SetScreenMatrices(Mat44A &m1, Mat44A &m2, Mat44A &world, Vec3W
 
 FORCE_INLINE void SetBurstBlend(int blend, int one, int two)
 {
-    if (blend == 0)
+    if (blend == EFFECT_BLEND_ALPHA)
         sceGuBlendFunc(GU_ADD, GU_SRC_ALPHA, GU_ONE_MINUS_SRC_ALPHA, 0, 0);
     else if (blend == one)
         sceGuBlendFunc(GU_ADD, GU_SRC_ALPHA, GU_FIXED, 0, -1);
     else if (blend == two)
         sceGuBlendFunc(GU_REVERSE_SUBTRACT, GU_SRC_ALPHA, GU_FIXED, 0, -1);
-    else if (blend == 3)
+    else if (blend == EFFECT_BLEND_BY_COLOR)
         sceGuBlendFunc(GU_ADD, GU_SRC_ALPHA, GU_ONE_MINUS_OTHER_COLOR, 0, 0);
 }
 
@@ -1522,7 +1526,7 @@ void Particle_DrawBurst(Particle *particle, Emitter *emitter, int arg2)
         d = P13C * 57.29578f;
     node = (ParticleNode *)ParticlePool_GetMatrix(particle->node);
     c = node->color;
-    if (!(emitter->flags & 0x10)) {
+    if (!(emitter->flags & EMITTER_ON_SCREEN)) {
         Vfpu_Mat4Identity(&m2);
         Vfpu_Mat4Identity(&m1);
         Vfpu_Mat4Identity(&m0);
@@ -1611,7 +1615,7 @@ void Particle_DrawKind6(Particle *o, Emitter *emitter, int arg2)
     if ((int)size.x == 0)
         return;
     ParticleNode *node = (ParticleNode *)ParticlePool_GetMatrix(o->node);
-    if (!(emitter->flags & 0x10)) {
+    if (!(emitter->flags & EMITTER_ON_SCREEN)) {
         Mat4A m3, m1, m2;
         Vec3 p;
         Vfpu_Mat4Identity(&m1);
@@ -1646,13 +1650,13 @@ void Particle_DrawKind6(Particle *o, Emitter *emitter, int arg2)
     else if (scr.y > 272.0f)
         scr.y = 272.0f;
     int mode = ColorKeys_GetBlend((void *)emitter->colorKeys);
-    if (mode == 0)
+    if (mode == EFFECT_BLEND_ALPHA)
         sceGuBlendFunc(GU_ADD, GU_SRC_ALPHA, GU_ONE_MINUS_SRC_ALPHA, 0, 0);
-    else if (mode == 1)
+    else if (mode == EFFECT_BLEND_ADD)
         sceGuBlendFunc(GU_ADD, GU_SRC_ALPHA, GU_FIXED, 0, -1);
-    else if (mode == 2)
+    else if (mode == EFFECT_BLEND_SUBTRACT)
         sceGuBlendFunc(GU_REVERSE_SUBTRACT, GU_SRC_ALPHA, GU_FIXED, 0, -1);
-    else if (mode == 3)
+    else if (mode == EFFECT_BLEND_BY_COLOR)
         sceGuBlendFunc(GU_ADD, GU_SRC_ALPHA, GU_ONE_MINUS_OTHER_COLOR, 0, 0);
     unsigned cc = node->color[1] << 8 | node->color[0];
     cc |= node->color[3] << 24;
@@ -1683,7 +1687,8 @@ void Particle_GetWorldPos(Particle *particle, Vec3 *out)
     }
     flags = ((Effect *)EffectContext_GetEffect())->flags;
     hasOffset = 0;
-    if ((flags & 1) || (flags & 2) || (flags & 4) || (flags & 0x20))
+    if ((flags & EFFECT_HAS_POSITION) || (flags & EFFECT_HAS_ROTATION) || (flags & EFFECT_HAS_SCALE) ||
+        (flags & EFFECT_HAS_MATRIX))
         hasOffset = 1;
     if (hasOffset)
         Mat4_TransformPoint(
@@ -1699,30 +1704,30 @@ unsigned char Particle_CheckVisible(Particle *particle, Emitter *emitter, float 
 {
     ParticleNode *matrix = (ParticleNode *)ParticlePool_GetMatrixOrNull(particle->node);
     unsigned char visible = 0;
-    if (!(emitter->flags & 1)) {
+    if (!(emitter->flags & EMITTER_FIRST_UPDATE)) {
         switch (emitter->kind) {
-        case 0:
-        case 4:
-        case 6:
-            if (!(emitter->flags & 0x10))
+        case EMITTER_QUADS:
+        case EMITTER_BURST:
+        case EMITTER_DISTORTION:
+            if (!(emitter->flags & EMITTER_ON_SCREEN))
                 visible = Particle_CheckVisibleBillboard(particle, emitter, (ParticleMtx4 *)matrix, outDepth);
             else
                 visible = Particle_CheckVisibleScreen(particle, emitter, (ParticleView *)matrix);
             break;
-        case 2:
-            if (!(emitter->flags & 0x10))
+        case EMITTER_MODELS:
+            if (!(emitter->flags & EMITTER_ON_SCREEN))
                 visible = Particle_CheckVisibleModel(particle, emitter, &matrix->matrix);
             else
                 visible = Particle_CheckVisibleScreen(particle, emitter, (ParticleView *)matrix);
             break;
-        case 1:
+        case EMITTER_POINTS:
             visible = Particle_CheckVisibleTrail(particle, emitter, matrix, outDepth);
             break;
-        case 5:
+        case EMITTER_TRAILS:
             visible = Particle_GetDepth((int)particle, emitter, (int *)matrix, outDepth);
             break;
-        case 3:
-        case 7:
+        case EMITTER_LIGHTS:
+        case EMITTER_FLARES:
             break;
         }
         particle->visible = visible & 0xFF;
@@ -1750,7 +1755,7 @@ unsigned char Particle_CheckVisibleBillboard(
     viewMatrix.t[1] = matrix->t[1];
     viewMatrix.t[2] = matrix->t[2];
     Vfpu_Mat4Mul(&viewMatrix, EffectCamera_GetView(&tmp), &viewMatrix);
-    if ((emitter->flags & 0x40) || (emitter->flags & 0x80)) {
+    if ((emitter->flags & EMITTER_FADES_IN) || (emitter->flags & EMITTER_FADES_OUT)) {
         Emitter_ApplyDepthFade(emitter, matrix->t[2], &ctx->color[3]);
         if (ctx->color[3] == 0) {
             return 0;
@@ -1759,7 +1764,7 @@ unsigned char Particle_CheckVisibleBillboard(
     if (EffectContext_IsOutsideView(viewMatrix.t[0], viewMatrix.t[1], viewMatrix.t[2], ctx->radius)) {
         return 0;
     }
-    if (emitter->flags2 & 1) {
+    if (emitter->flags2 & EMITTER_LIT) {
         float x = pos.x;
         float y = pos.y;
         float z = pos.z;
@@ -1775,7 +1780,7 @@ void Particle_InitModel(Particle *particle, void *arg1)
 {
     int pack;
     void *model;
-    particle->state |= 4;
+    particle->state |= PARTICLE_IS_MODEL;
     pack = (int)(((Effect *)EffectContext_GetEffect())->pack);
     model = particle->model = (void *)EffectPack_CloneModel(pack, particle->texture);
     if (model) {
@@ -1790,10 +1795,10 @@ void Particle_PrepareDraw(Particle *particle)
     ParticleNode *matrix = (ParticleNode *)ParticlePool_GetMatrix(particle->node);
     *(Rgba *)matrix->color = ColorAnim_GetColor(particle->colorAnim, (Vec4View *)g_EffectRenderContext.color);
     particle->visible = matrix->color[3] != 0;
-    if (g_EffectRenderContext.forceVisible || particle->visible)
+    if (g_EffectRenderContext.needsMatrix || particle->visible)
         matrix->radius = Particle_BuildMatrix(particle, (Mat44A *)matrix, 0);
-    if (g_EffectRenderContext.mode == 2 && particle->model) {
-        if (!particle->hidden)
+    if (g_EffectRenderContext.mode == EMITTER_MODELS && particle->model) {
+        if (!particle->isNew)
             EffectModel_SetVisible((EffectModel *)particle->model, particle->visible);
         else
             EffectModel_SetVisible((EffectModel *)particle->model, 0);
@@ -1802,7 +1807,7 @@ void Particle_PrepareDraw(Particle *particle)
 
 void Particle_GetAttachPos(Particle *particle, Vec3 *out, Emitter *emitter, int unused, Model *model)
 {
-    unsigned char mode = (unsigned int)(emitter->flags2 & 6) >> 1;
+    unsigned char mode = (unsigned int)(emitter->flags2 & EMITTER_FOLLOW_MASK) >> 1;
     Effect *effect;
     Vec3 pos;
     int skeleton;
@@ -1817,7 +1822,7 @@ void Particle_GetAttachPos(Particle *particle, Vec3 *out, Emitter *emitter, int 
     pos = model ? particle->previousPosition : particle->position;
     attachKind = PositionKeys_GetAttachKind((char *)emitter->positionKeys);
     switch (attachKind) {
-    case 6: {
+    case ATTACH_PARENT_PARTICLE: {
         Particle *parent = (Particle *)ParticlePool_Get(particle->parent);
         if (parent) {
             ParticleNode *node = (ParticleNode *)ParticlePool_GetMatrixOrNull(parent->node);
@@ -1828,14 +1833,14 @@ void Particle_GetAttachPos(Particle *particle, Vec3 *out, Emitter *emitter, int 
         }
         break;
     }
-    case 21:
+    case ATTACH_MODEL:
         skeleton = effect->skeleton;
         if (skeleton) {
-            if (mode == 1) {
+            if (mode == FOLLOW_POSITION) {
                 Vec3 tmp;
                 Model_GetPosition((Model *)skeleton, &tmp);
                 Vfpu_Vec3Add(&pos, &tmp, &pos);
-            } else if (mode == 2) {
+            } else if (mode == FOLLOW_ROTATION) {
                 Mat4A tmp;
                 Model_GetRotation((char **)skeleton, &tmp);
                 Mat4_TransformPoint((float *)&pos, (const float *)&pos, (const float *)&tmp);
@@ -1843,16 +1848,16 @@ void Particle_GetAttachPos(Particle *particle, Vec3 *out, Emitter *emitter, int 
         }
         break;
     default:
-        if ((unsigned)attachKind >= 0x1A && (unsigned)attachKind < 0x402) {
+        if ((unsigned)attachKind >= ATTACH_BONE_FIRST && (unsigned)attachKind < ATTACH_BONE_END) {
             skeleton = effect->skeleton;
             if (skeleton) {
-                if (mode == 1) {
+                if (mode == FOLLOW_POSITION) {
                     Vec3A tmp;
-                    Bone_LoadPositionOrZero(&tmp, skeleton, attachKind - 0x1A);
+                    Bone_LoadPositionOrZero(&tmp, skeleton, attachKind - ATTACH_BONE_FIRST);
                     Vfpu_Vec3Add(&pos, (Vec3 *)&tmp, &pos);
-                } else if (mode == 2) {
+                } else if (mode == FOLLOW_ROTATION) {
                     Mat4A tmp;
-                    Bone_LoadRotation(&tmp, skeleton, attachKind - 0x1A);
+                    Bone_LoadRotation(&tmp, skeleton, attachKind - ATTACH_BONE_FIRST);
                     Mat4_TransformPoint((float *)&pos, (const float *)&pos, (const float *)&tmp);
                 }
             }

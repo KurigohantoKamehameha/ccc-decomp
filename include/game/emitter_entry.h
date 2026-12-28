@@ -7,12 +7,12 @@ typedef struct EmitterEntry {
     unsigned short endTime;
     unsigned short dataOffset;
     signed char parentIndex;
-    signed char hidesParent;
+    signed char followMode;
     signed char priority;
     signed char f9;
     unsigned short depthFadeOffset;
     signed char fC;
-    signed char fD;
+    signed char blendMode;
 } EmitterEntry;
 
 #endif

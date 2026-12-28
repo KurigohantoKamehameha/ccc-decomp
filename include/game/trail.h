@@ -3,6 +3,12 @@
 
 #include "game/vec.h"
 
+enum TrailFlag {
+    TRAIL_MOVED = 1,
+    TRAIL_DONE = 2,
+    TRAIL_SHRINKING = 4
+};
+
 typedef struct TrailSegment {
     Vec3 a;
     Vec3 b;

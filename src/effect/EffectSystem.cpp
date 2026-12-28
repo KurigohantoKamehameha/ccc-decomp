@@ -49,9 +49,9 @@ char *EffectSystem_Init(int arg0, int arg1)
 
 void EffectSystem_Open(void)
 {
-    if (g_EffectSystem & 1) {
+    if (g_EffectSystem & EFFECT_SYSTEM_READY) {
         EffectSystem_Close();
-        g_EffectSystem |= 4;
+        g_EffectSystem |= EFFECT_SYSTEM_FIELD_OPEN;
         EffectLists_Create(0);
         Slot_StopById(0);
     }
@@ -60,10 +60,10 @@ void EffectSystem_Open(void)
 
 int EffectSystem_IsOpen(void)
 {
-    if ((g_EffectSystem & 0x1) == 0) {
+    if ((g_EffectSystem & EFFECT_SYSTEM_READY) == 0) {
         return 0;
     }
-    if ((g_EffectSystem & 0x4) == 0) {
+    if ((g_EffectSystem & EFFECT_SYSTEM_FIELD_OPEN) == 0) {
         return 0;
     }
     return 0x1;
@@ -71,39 +71,39 @@ int EffectSystem_IsOpen(void)
 
 void EffectSystem_Close(void)
 {
-    if (g_EffectSystem & 4) {
+    if (g_EffectSystem & EFFECT_SYSTEM_FIELD_OPEN) {
         EffectLists_Destroy(0);
         Slot_StopById(0);
-        g_EffectSystem &= ~4;
+        g_EffectSystem &= ~EFFECT_SYSTEM_FIELD_OPEN;
     }
     EffectSystem_InitStub();
 }
 
 void EffectSystem_OpenBattle(int arg0)
 {
-    if (g_EffectSystem & 1) {
+    if (g_EffectSystem & EFFECT_SYSTEM_READY) {
         EffectSystem_CloseBattle();
-        g_EffectSystem |= 8;
+        g_EffectSystem |= EFFECT_SYSTEM_BATTLE_OPEN;
         EffectLists_Create(1);
         Slot_StopById(0);
-        g_EffectSystem &= ~0x40;
+        g_EffectSystem &= ~EFFECT_SYSTEM_PAUSED;
     }
     EffectSystem_InitStub();
 }
 
 void EffectSystem_CloseBattle(void)
 {
-    if (g_EffectSystem & 8) {
+    if (g_EffectSystem & EFFECT_SYSTEM_BATTLE_OPEN) {
         EffectLists_Destroy(1);
         Slot_StopById(0);
-        g_EffectSystem &= ~8;
+        g_EffectSystem &= ~EFFECT_SYSTEM_BATTLE_OPEN;
     }
     EffectSystem_InitStub();
 }
 
 int EffectSystem_AddPack(int data, int b1, int tagged)
 {
-    if ((g_EffectSystem & 1) && (data != 0)) {
+    if ((g_EffectSystem & EFFECT_SYSTEM_READY) && (data != 0)) {
         if (EffectPackPool_Contains(data) != 0) {
             return 1;
         }
@@ -114,7 +114,7 @@ int EffectSystem_AddPack(int data, int b1, int tagged)
 
 void EffectSystem_RemovePack(int pack)
 {
-    if ((g_EffectSystem & 0x1) == 0) {
+    if ((g_EffectSystem & EFFECT_SYSTEM_READY) == 0) {
         return;
     }
     if (pack == 0) {
@@ -198,8 +198,10 @@ void EffectSystem_Update(float dt)
     int battleFlag;
     int fieldFlag;
 
-    if (!(g_EffectSystem & 0x40) &&
-        ((fieldFlag = g_EffectSystem & 4, battleFlag = g_EffectSystem & 8, (fieldFlag != 0)) || (battleFlag != 0)) &&
+    if (!(g_EffectSystem & EFFECT_SYSTEM_PAUSED) &&
+        ((fieldFlag = g_EffectSystem & EFFECT_SYSTEM_FIELD_OPEN,
+             battleFlag = g_EffectSystem & EFFECT_SYSTEM_BATTLE_OPEN, (fieldFlag != 0)) ||
+            (battleFlag != 0)) &&
         (EffectLists_GetCount(battleFlag, fieldFlag) != 0)) {
         EffectLists_Update(dt);
     }
@@ -208,18 +210,18 @@ void EffectSystem_Update(float dt)
 
 void EffectSystem_SetPaused(int paused)
 {
-    g_EffectSystem = ((g_EffectSystem & -65) | ((paused & 0x1) << 6));
+    g_EffectSystem = ((g_EffectSystem & ~EFFECT_SYSTEM_PAUSED) | ((paused & 0x1) << 6));
 }
 
 int EffectSystem_IsPaused(void)
 {
-    return ((unsigned int)(g_EffectSystem & 0x40) >> 6);
+    return ((unsigned int)(g_EffectSystem & EFFECT_SYSTEM_PAUSED) >> 6);
 }
 
 void EffectSystem_DrawFront(void)
 {
     EffectRender_Begin();
-    if (g_EffectSystem & 8) {
+    if (g_EffectSystem & EFFECT_SYSTEM_BATTLE_OPEN) {
         EffectLists_DrawFront(1);
     } else {
         EffectLists_DrawFront(0);
@@ -230,7 +232,7 @@ void EffectSystem_DrawFront(void)
 void EffectSystem_DrawBack(void)
 {
     EffectRender_Begin();
-    if (g_EffectSystem & 8) {
+    if (g_EffectSystem & EFFECT_SYSTEM_BATTLE_OPEN) {
         EffectLists_DrawBack(1);
     } else {
         EffectLists_DrawBack(0);
@@ -241,7 +243,7 @@ void EffectSystem_DrawBack(void)
 void EffectSystem_DrawOverlay(void)
 {
     EffectRender_Begin();
-    if (g_EffectSystem & 8) {
+    if (g_EffectSystem & EFFECT_SYSTEM_BATTLE_OPEN) {
         EffectLists_DrawOverlay(1);
     } else {
         EffectLists_DrawOverlay(0);
@@ -261,17 +263,17 @@ void EffectSystem_PrepareModels(void)
 
 int EffectSystem_IsBattle(void)
 {
-    return ((unsigned int)(g_EffectSystem & 0x8) >> 3);
+    return ((unsigned int)(g_EffectSystem & EFFECT_SYSTEM_BATTLE_OPEN) >> 3);
 }
 
 int EffectSystem_IsFieldOpen(void)
 {
-    return ((unsigned int)(g_EffectSystem & 0x4) >> 2);
+    return ((unsigned int)(g_EffectSystem & EFFECT_SYSTEM_FIELD_OPEN) >> 2);
 }
 
 void EffectSystem_SetWorkBuffer(int buffer)
 {
-    if (g_EffectSystem & 1) {
+    if (g_EffectSystem & EFFECT_SYSTEM_READY) {
         ((int *)&g_EffectSystem)[1] = buffer;
         EffectScreen_SetWorkBuffer(buffer);
     }

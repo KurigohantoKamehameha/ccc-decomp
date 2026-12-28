@@ -4,6 +4,7 @@
 #include "game/value_anims.h"
 #include "game/vec.h"
 #include "game/vfpu_funcs.h"
+#include "game/key_anim.h"
 
 struct OffsetKeyAnim {
     int time;
@@ -28,10 +29,10 @@ void OffsetAnim_Init(void *anim, int keys)
 
 void OffsetAnim_Interpolate(void *anim, float *out, void *keys, unsigned char stride, void *key, float ratio)
 {
-    int curve = ((VecKey *)key)->curve & 0x10;
+    int curve = ((VecKey *)key)->curve & KEY_CURVE_SPLINE;
     if (curve == 0) {
         Vfpu_Vec3Lerp((Vec3 *)out, &((VecKey *)key)[0].value, &((VecKey *)key)[1].value, ratio);
-    } else if (curve == 0x10) {
+    } else if (curve == KEY_CURVE_SPLINE) {
         VecKey *k0, *k1, *k2, *k3;
         KeyAnim_GetSplineKeys((int)anim, (unsigned int)keys, stride, (unsigned int *)&k0, (unsigned int *)&k1,
             (unsigned int *)&k2, (unsigned int *)&k3);

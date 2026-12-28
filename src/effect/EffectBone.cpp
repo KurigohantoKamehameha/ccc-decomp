@@ -107,15 +107,15 @@ int EffectBone_Follow(void *target)
 int EffectBone_Place(Target *target)
 {
     int one = 1;
-    if (target && !(((Effect *)target)->fF4 & 1)) {
+    if (target && !(((Effect *)target)->boneFlags & EFFECT_PLACED_ON_BONE)) {
         Mat4 copy;
         copy = EffectBone_GetTranslation((BoneModel *)target);
         Effect_SetMatrix((Effect *)target, &copy);
 
         short state = ((Effect *)target)->flags;
-        ((Effect *)target)->flags = state | 0x40;
-        unsigned short flags = ((Effect *)target)->fF4;
-        ((Effect *)target)->fF4 = flags | 1;
+        ((Effect *)target)->flags = state | EFFECT_KEEPS_MATRIX;
+        unsigned short flags = ((Effect *)target)->boneFlags;
+        ((Effect *)target)->boneFlags = flags | EFFECT_PLACED_ON_BONE;
     }
     return one;
 }
@@ -137,13 +137,13 @@ int EffectBone_MoveParticles(void *effect)
                 int movedCount = 0;
                 for (Particle *particle = ParticleList_First(&emitter->particles); particle;
                     particle = ParticleList_Next(&emitter->particles)) {
-                    if (particle->state & 2)
+                    if (particle->state & PARTICLE_DEAD)
                         continue;
-                    if (particle->flags & 0x10) {
-                        particle->flags |= 0x40;
+                    if (particle->flags & PARTICLE_NEW) {
+                        particle->flags |= PARTICLE_ATTACHED;
                         *(Mat4 *)&particle->attachMatrix = translation;
                     }
-                    if (particle->flags & 0x40) {
+                    if (particle->flags & PARTICLE_ATTACHED) {
                         Mat44A world;
                         Vfpu_Mat4Copy(&world, &particle->attachMatrix);
                         ParticleNode *matrix = (ParticleNode *)ParticlePool_GetMatrix(particle->node);

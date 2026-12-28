@@ -8,6 +8,7 @@
 #include "game/value_anims.h"
 #include "game/vec.h"
 #include "game/vfpu_funcs.h"
+#include "game/key_anim.h"
 
 extern "C" {
 double func_089948A0(double, double);
@@ -52,10 +53,10 @@ void ForceAnim_Init(void *anim, void *keys)
 void ForceAnim_Interpolate(
     ForceKeyAnim *forceKeyAnim, void *out, void *keys, unsigned char stride, ForceKey *forceKey, float ratio)
 {
-    int curve = forceKey->curve & 0x10;
+    int curve = forceKey->curve & KEY_CURVE_SPLINE;
     if (curve == 0) {
         Vfpu_Vec3Lerp((Vec3 *)out, &forceKey[0].force, &forceKey[1].force, ratio);
-    } else if (curve == 0x10) {
+    } else if (curve == KEY_CURVE_SPLINE) {
         ForceKey *k0, *k1, *k2, *k3;
         KeyAnim_GetSplineKeys((int)((void *)forceKeyAnim), (unsigned int)keys, stride, (unsigned int *)&k0,
             (unsigned int *)&k1, (unsigned int *)&k2, (unsigned int *)&k3);
@@ -86,7 +87,7 @@ void ForceAnim_Update(ForceKeyAnim *forceKeyAnim, char *keys)
         if (f != forceKeyAnim->time) {
             if (!key)
                 key = (ForceKey *)KeyAnim_GetKey((int)keys, 0x18, forceKeyAnim->key);
-            if (key[1].frame < 0x4000) {
+            if (key[1].frame < KEY_FRAME_END) {
                 float g = KeyAnim_GetRatio((KeyAnim *)forceKeyAnim, keys, 0x18);
                 float v = Lerp(key->strength, key[1].strength, g);
                 forceKeyAnim->strength = func_089948A0(forceKeyAnim->strength, v * fabs(forceKeyAnim->time - f));

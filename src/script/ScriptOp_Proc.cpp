@@ -21,6 +21,7 @@
 #include "game/vec_ops.h"
 #include "game/force_inline.h"
 #include "game/motion_set.h"
+#include "game/effect.h"
 
 using namespace vec_ops;
 
@@ -323,7 +324,7 @@ FORCE_INLINE void AttachCharaEffect(Script *script)
             int id = -1;
             id = GetCharaEffect(CharaId_GetBase(actor->id));
             if (id != -1)
-                actor->fx = FieldEffect_Attach(actor, id, 0x385, 3, -1.0f);
+                actor->fx = FieldEffect_Attach(actor, id, 0x385, EFFECT_ATTACH_FOLLOW_ACTOR, -1.0f);
         }
     }
     script->pc += 1;

@@ -39,7 +39,7 @@ void *EffectTexture_New(int a, signed char id, Texture *textureArg)
         palette[i].colors = cursor;
         cursor += palette[i].size;
     }
-    if (image->flags & 1) {
+    if (image->flags & TEX_IMAGE_TILED) {
         struct Mip *mip = (struct Mip *)cursor;
         cursor += 0x14;
         mip->data = cursor;

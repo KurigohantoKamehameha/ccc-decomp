@@ -15,8 +15,8 @@ typedef struct EffectRenderContext {
     char pad15[0x3];
     int noScale;
     int ofsScale;
-    int useScale;
-    int forceVisible;
+    int onScreen;
+    int needsMatrix;
     void *color;
 } EffectRenderContext;
 

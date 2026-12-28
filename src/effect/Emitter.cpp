@@ -73,32 +73,32 @@ Mat4A *Emitter_BuildRotation(Emitter *emitter, void *rotation)
         y = emitter->shape.rotation.y;
         z = emitter->shape.rotation.z;
         switch (emitter->rotationOrder) {
-        case 0: {
+        case ROTATION_ORDER_XYZ: {
             Mat4A temp;
             Mat4_RotateLocalXYZ((Mat4 *)&temp, (Mat4 *)&g_EmitterRotation, x, y, z);
             break;
         }
-        case 1: {
+        case ROTATION_ORDER_XZY: {
             Mat4A temp;
             Mat4_RotateLocalXZY((Mat4 *)&temp, (Mat4 *)&g_EmitterRotation, x, y, z);
             break;
         }
-        case 2: {
+        case ROTATION_ORDER_YXZ: {
             Mat4A temp;
             Mat4_RotateLocalYXZ((Mat4 *)&temp, (Mat4 *)&g_EmitterRotation, x, y, z);
             break;
         }
-        case 3: {
+        case ROTATION_ORDER_YZX: {
             Mat4A temp;
             Mat4_RotateLocalYZX((Mat4 *)&temp, (Mat4 *)&g_EmitterRotation, x, y, z);
             break;
         }
-        case 4: {
+        case ROTATION_ORDER_ZXY: {
             Mat4A temp;
             Mat4_RotateLocalZXY((Mat4 *)&temp, (Mat4 *)&g_EmitterRotation, x, y, z);
             break;
         }
-        case 5: {
+        case ROTATION_ORDER_ZYX: {
             Mat4A temp;
             Mat4_RotateLocalZYX((Mat4 *)&temp, (Mat4 *)&g_EmitterRotation, x, y, z);
             break;
@@ -111,7 +111,7 @@ Mat4A *Emitter_BuildRotation(Emitter *emitter, void *rotation)
 void Emitter_UpdateSpawn(Emitter *emitter)
 {
     if (KeyAnim_IsConstant((KeyAnim *)&emitter->rate) && emitter->rate.count == 0) {
-        emitter->flags &= ~2;
+        emitter->flags &= ~EMITTER_ENDLESS;
     } else if (emitter->parentEmitter >= 0) {
         Emitter_SpawnFromParent(emitter);
     } else {
@@ -128,7 +128,7 @@ void Emitter_UpdateParticles(Emitter *emitter)
     if (particle != 0) {
         do {
             Particle_Update(particle, emitter);
-            if (particle->state & 2) {
+            if (particle->state & PARTICLE_DEAD) {
                 ParticleList_RemoveCurrent((ParticleListView *)list);
             }
             particle = ParticleList_Next(list);
@@ -139,19 +139,19 @@ void Emitter_UpdateParticles(Emitter *emitter)
 void Emitter_DrawByKind(Emitter *emitter, int pack)
 {
     switch (emitter->kind) {
-    case 4:
+    case EMITTER_BURST:
         Emitter_DrawKind4((int)emitter, pack);
         break;
-    case 6:
+    case EMITTER_DISTORTION:
         Emitter_DrawKind6((int)emitter, pack);
         break;
-    case 7:
+    case EMITTER_FLARES:
         Emitter_DrawFlares(emitter, (void *)pack);
         break;
-    case 8:
+    case EMITTER_BLUR:
         Emitter_DrawBlur((int)emitter, pack);
         break;
-    case 9:
+    case EMITTER_ZOOM:
         Emitter_DrawKind9((int)emitter, pack);
         break;
     }
@@ -168,7 +168,7 @@ void Emitter_BuildQuads(Emitter *emitter)
     emitter->quads = EffectHeap_New(emitter->quadCount * 0x60);
     for (particle = ParticleList_First(&emitter->particles); particle;
         particle = ParticleList_Next(&emitter->particles)) {
-        if (particle->flags & 8) {
+        if (particle->flags & PARTICLE_VISIBLE) {
             Particle_BuildQuad(particle, emitter, i * 4);
             i++;
         }
@@ -180,7 +180,7 @@ void Emitter_Clear(Emitter *emitter)
     sceVfpuMemset((unsigned char *)emitter, 0, sizeof(Emitter));
     emitter->id = -1;
     emitter->parentEmitter = -1;
-    emitter->rotationOrder = 2;
+    emitter->rotationOrder = ROTATION_ORDER_YXZ;
     emitter->textureWrap = 1;
     emitter->textureWrap2 = 1;
     ParticleList_Init(&emitter->particles);
@@ -231,14 +231,15 @@ void Emitter_Update(Emitter *emitter, float dt)
             EffectTime_SetStep(dt);
             EffectTime_SetKind(emitter->kind);
             EffectTime_SetTag(effect->tag);
-            if (emitter->parentEmitter >= 0 || (emitter->flags & 2) || (emitter->flags & 1) ||
-                emitter->time < emitter->endTime || !(emitter->flags2 & 0x20)) {
+            if (emitter->parentEmitter >= 0 || (emitter->flags & EMITTER_ENDLESS) ||
+                (emitter->flags & EMITTER_FIRST_UPDATE) || emitter->time < emitter->endTime ||
+                !(emitter->flags2 & EMITTER_HAS_SPAWNED)) {
                 Emitter_UpdateSpawn(emitter);
                 Emitter_UpdateParticles(emitter);
                 Emitter_PrepareDraw(emitter, effect->pack);
                 Emitter_BuildQuads(emitter);
             } else if (emitter->particles.count == 0) {
-                emitter->flags |= 4;
+                emitter->flags |= EMITTER_FINISHED;
             } else {
                 Emitter_UpdateParticles(emitter);
                 Emitter_PrepareDraw(emitter, effect->pack);
@@ -261,13 +262,13 @@ void Emitter_SetBlend(Emitter *emitter)
     }
     blend = ColorKeys_GetBlend(emitter->colorKeys);
     if (blend != g_EffectLastBlend) {
-        if (blend == 0) {
+        if (blend == EFFECT_BLEND_ALPHA) {
             sceGuBlendFunc(GU_ADD, GU_SRC_ALPHA, GU_ONE_MINUS_SRC_ALPHA, 0, 0);
         } else if (blend == one) {
             sceGuBlendFunc(GU_ADD, GU_SRC_ALPHA, GU_FIXED, 0, -1);
-        } else if (blend == 2) {
+        } else if (blend == EFFECT_BLEND_SUBTRACT) {
             sceGuBlendFunc(GU_REVERSE_SUBTRACT, GU_SRC_ALPHA, GU_FIXED, 0, -1);
-        } else if (blend == 3) {
+        } else if (blend == EFFECT_BLEND_BY_COLOR) {
             sceGuBlendFunc(GU_SUBTRACT, GU_SRC_ALPHA, GU_OTHER_COLOR, 0, 0);
         }
         g_EffectLastBlend = blend;
@@ -280,11 +281,11 @@ void Emitter_SetBlend(Emitter *emitter)
 void Emitter_Draw(Emitter *emitter, int pack)
 {
     Emitter_SetBlend(emitter);
-    if (emitter->flags & 0x10)
+    if (emitter->flags & EMITTER_ON_SCREEN)
         EffectRender_Begin2D();
     else
         EffectRender_Begin3D();
-    if (PositionKeys_GetAttachKind((char *)emitter->positionKeys) == 0x12)
+    if (PositionKeys_GetAttachKind((char *)emitter->positionKeys) == ATTACH_CAMERA_ON_TOP)
         sceGuSetStatus(GU_DEPTH_TEST, 0);
     if (emitter->kind) {
         void *particle;
@@ -328,7 +329,7 @@ float Emitter_GetMaxLife(Emitter *emitter)
 
 static __inline unsigned char Mode(Emitter *emitter)
 {
-    return ((unsigned)(emitter->flags2 & 6)) >> 1;
+    return ((unsigned)(emitter->flags2 & EMITTER_FOLLOW_MASK)) >> 1;
 }
 
 FORCE_INLINE void SetSpawnOrigin(Vec3 *out, Vec3 *outOrigin, Vec3 *basePos)
@@ -343,10 +344,10 @@ FORCE_INLINE void SetSpawnOrigin(Vec3 *out, Vec3 *outOrigin, Vec3 *basePos)
 
 FORCE_INLINE void AttachToBone(Effect *effect, Emitter *emitter, Vec3 *out, Vec3 *basePos, unsigned attachKind)
 {
-    if (attachKind >= 0x1A && attachKind < 0x402) {
-        if (BoneRef_IsValid((void *)effect->skeleton) && !(emitter->flags2 & 6)) {
+    if (attachKind >= ATTACH_BONE_FIRST && attachKind < ATTACH_BONE_END) {
+        if (BoneRef_IsValid((void *)effect->skeleton) && !(emitter->flags2 & EMITTER_FOLLOW_MASK)) {
             Vec3 tmp;
-            Bone_LoadPositionOrZero(&tmp, (int)((void *)effect->skeleton), attachKind - 0x1A);
+            Bone_LoadPositionOrZero(&tmp, (int)((void *)effect->skeleton), attachKind - ATTACH_BONE_FIRST);
             Vfpu_Vec3Add(out, &tmp, basePos);
         } else {
             *out = *basePos;
@@ -360,7 +361,7 @@ FORCE_INLINE void AttachToBone(Effect *effect, Emitter *emitter, Vec3 *out, Vec3
 
 FORCE_INLINE void AttachToModelXz(Effect *effect, Emitter *emitter, Vec3 *out, Vec3 *basePos)
 {
-    if (effect->skeleton && !(emitter->flags2 & 6)) {
+    if (effect->skeleton && !(emitter->flags2 & EMITTER_FOLLOW_MASK)) {
         Vec3 tmp;
         Model_GetPosition((Model *)effect->skeleton, &tmp);
         out->x = basePos->x + tmp.x;
@@ -373,7 +374,7 @@ FORCE_INLINE void AttachToModelXz(Effect *effect, Emitter *emitter, Vec3 *out, V
 
 FORCE_INLINE void AttachToModel(Effect *effect, Emitter *emitter, Vec3 *out, Vec3 *basePos)
 {
-    if (effect->skeleton && !(emitter->flags2 & 6)) {
+    if (effect->skeleton && !(emitter->flags2 & EMITTER_FOLLOW_MASK)) {
         Vec3 tmp;
         Model_GetPosition((Model *)effect->skeleton, &tmp);
         Vfpu_Vec3Add(out, &tmp, basePos);
@@ -384,7 +385,7 @@ FORCE_INLINE void AttachToModel(Effect *effect, Emitter *emitter, Vec3 *out, Vec
 
 FORCE_INLINE void AttachToCamera(Emitter *emitter, Vec3 *out, Vec3 *basePos)
 {
-    int k = emitter->flags2 & 6;
+    int k = emitter->flags2 & EMITTER_FOLLOW_MASK;
     if (k == 0) {
         Mat4A a, b, c;
         Vec3 v;
@@ -396,7 +397,7 @@ FORCE_INLINE void AttachToCamera(Emitter *emitter, Vec3 *out, Vec3 *basePos)
         Vfpu_Mat4Mul(&c, &a, &b);
         Mat4_TransformDir((float *)out, (const float *)basePos, (const float *)&c);
         Vfpu_Vec3Add(out, &v, out);
-    } else if (k == 2) {
+    } else if (k == EMITTER_FOLLOWS_POSITION) {
         Mat4A a, b, c;
         Vfpu_Mat4Identity(&b);
         Vfpu_Mat4Identity(&a);
@@ -429,12 +430,12 @@ void Emitter_GetSpawnBase(Emitter *emitter, Vec3 *out, Vec3 *outOrigin, Particle
     Effect *effect = (Effect *)EffectContext_GetEffect();
     unsigned attachKind = PositionKeys_GetAttachKind((char *)emitter->positionKeys);
     switch (attachKind) {
-    case 0:
-    case 12:
+    case ATTACH_WORLD:
+    case ATTACH_PROJECTED:
         *out = *basePos;
         break;
-    case 6:
-        if (particle && !(emitter->flags2 & 6)) {
+    case ATTACH_PARENT_PARTICLE:
+        if (particle && !(emitter->flags2 & EMITTER_FOLLOW_MASK)) {
             Vec3 tmp;
             if (Mode((Emitter *)EmitterPool_GetParent(emitter->id))) {
                 Particle_GetAttachPos(
@@ -448,23 +449,23 @@ void Emitter_GetSpawnBase(Emitter *emitter, Vec3 *out, Vec3 *outOrigin, Particle
             *out = *basePos;
         }
         break;
-    case 11:
+    case ATTACH_SCREEN_CENTER:
         out->x = basePos->x + 240.0f;
         out->y = basePos->y + 136.0f;
         out->z = basePos->z;
         break;
-    case 16: {
+    case ATTACH_CAMERA_XZ: {
         AttachToCameraXz(out, basePos);
         break;
     }
-    case 17:
-    case 18: {
+    case ATTACH_CAMERA:
+    case ATTACH_CAMERA_ON_TOP: {
         AttachToCamera(emitter, out, basePos);
     } break;
-    case 21:
+    case ATTACH_MODEL:
         AttachToModel(effect, emitter, out, basePos);
         break;
-    case 22:
+    case ATTACH_MODEL_XZ:
         AttachToModelXz(effect, emitter, out, basePos);
         break;
     default:
@@ -479,40 +480,41 @@ void Emitter_GetSpawnOffset(Emitter *emitter, Mat4A *out, Particle *particle, Ve
     Effect *effect = (Effect *)EffectContext_GetEffect();
     int attachKind;
     switch (ShapeKeys_GetShape((char *)emitter->shapeKeys)) {
-    case 0:
+    case EMITTER_SHAPE_BALL:
         Random_VecOnSphere(out, Random_Float01() * *((float *)size));
         break;
-    case 1:
+    case EMITTER_SHAPE_SPHERE:
         Random_VecOnSphere(out, *((float *)size));
         break;
-    case 2:
+    case EMITTER_SHAPE_BOX:
         Random_VecInBox(out, (Vec3 *)((float *)size));
         break;
-    case 3:
+    case EMITTER_SHAPE_CIRCLE:
         Random_VecOnCircle((Vec3 *)out, (float *)size);
         break;
-    case 4:
+    case EMITTER_SHAPE_ELLIPSOID:
         Random_VecInSphere((Vec3 *)out, (float *)size);
         break;
     }
     if (ShapeKeys_IsAttachRotated((char *)emitter->shapeKeys)) {
         attachKind = PositionKeys_GetAttachKind((char *)emitter->positionKeys);
         switch (attachKind) {
-        case 6:
+        case ATTACH_PARENT_PARTICLE:
             if (particle) {
                 sceVfpuMatrix4Rot(rotation, rotation, &particle->rotation);
                 Mat4_TransformDir((float *)out, (const float *)out, (const float *)rotation);
             }
             break;
-        case 0x15:
-        case 0x16:
+        case ATTACH_MODEL:
+        case ATTACH_MODEL_XZ:
             if (effect->skeleton)
                 Mat4_TransformDir((float *)out, (const float *)out, (const float *)rotation);
             break;
         default:
-            if ((unsigned int)attachKind >= 0x1A && (unsigned int)attachKind < 0x402 && effect->skeleton) {
+            if ((unsigned int)attachKind >= ATTACH_BONE_FIRST && (unsigned int)attachKind < ATTACH_BONE_END &&
+                effect->skeleton) {
                 Mat4A t;
-                Bone_LoadRotation(&t, (int)((void *)effect->skeleton), attachKind - 0x1A);
+                Bone_LoadRotation(&t, (int)((void *)effect->skeleton), attachKind - ATTACH_BONE_FIRST);
                 Mat4_TransformDir((float *)out, (const float *)out, (const float *)&t);
             }
             break;
@@ -531,22 +533,22 @@ void Emitter_GetSpawnDirection(Emitter *emitter, Vec3 *out, Mat4A *rotation, Vec
     int mode = DirectionKeys_GetMode((char *)emitter->directionKeys);
     Vfpu_Mat4Identity(&t);
     switch (kind) {
-    case 0:
-    case 11:
-    case 12:
+    case ATTACH_WORLD:
+    case ATTACH_SCREEN_CENTER:
+    case ATTACH_PROJECTED:
         *out = *dir;
         break;
-    case 6:
-        if (rotation && (emitter->flags2 & 6) == 4) {
+    case ATTACH_PARENT_PARTICLE:
+        if (rotation && (emitter->flags2 & EMITTER_FOLLOW_MASK) == EMITTER_FOLLOWS_ROTATION) {
             Mat4_TransformDir((float *)out, (const float *)dir, (const float *)rotation);
         } else {
             *out = *dir;
         }
         break;
-    case 21:
-    case 22: {
+    case ATTACH_MODEL:
+    case ATTACH_MODEL_XZ: {
         void *skeleton = (void *)effect->skeleton;
-        if (skeleton && (emitter->flags2 & 6) != 4) {
+        if (skeleton && (emitter->flags2 & EMITTER_FOLLOW_MASK) != EMITTER_FOLLOWS_ROTATION) {
             Mat4A u;
             Model_GetRotation((char **)skeleton, &u);
             Mat4_TransformDir((float *)out, (const float *)dir, (const float *)&u);
@@ -555,8 +557,8 @@ void Emitter_GetSpawnDirection(Emitter *emitter, Vec3 *out, Mat4A *rotation, Vec
         }
         break;
     }
-    case 17:
-    case 18: {
+    case ATTACH_CAMERA:
+    case ATTACH_CAMERA_ON_TOP: {
         Mat4A u;
         EffectCamera_GetView(&u);
         Vfpu_Mat4InverseRigid(&u, &u);
@@ -564,11 +566,11 @@ void Emitter_GetSpawnDirection(Emitter *emitter, Vec3 *out, Mat4A *rotation, Vec
         break;
     }
     default:
-        if ((unsigned int)kind >= 0x1A && (unsigned int)kind < 0x402) {
+        if ((unsigned int)kind >= ATTACH_BONE_FIRST && (unsigned int)kind < ATTACH_BONE_END) {
             void *skeleton = (void *)effect->skeleton;
-            if (skeleton && (emitter->flags2 & 6) != 4) {
+            if (skeleton && (emitter->flags2 & EMITTER_FOLLOW_MASK) != EMITTER_FOLLOWS_ROTATION) {
                 Mat4A u;
-                Bone_LoadRotation(&u, (int)skeleton, kind - 0x1A);
+                Bone_LoadRotation(&u, (int)skeleton, kind - ATTACH_BONE_FIRST);
                 Mat4_TransformDir((float *)out, (const float *)dir, (const float *)&u);
             } else {
                 *out = *dir;
@@ -580,13 +582,13 @@ void Emitter_GetSpawnDirection(Emitter *emitter, Vec3 *out, Mat4A *rotation, Vec
         }
         break;
     }
-    if (mode == 0) {
-    } else if (mode == 1) {
+    if (mode == EMITTER_DIRECTION_FIXED) {
+    } else if (mode == EMITTER_DIRECTION_INWARD) {
         out->x = origin->x - pos->x;
         out->y = origin->y - pos->y;
         out->z = origin->z - pos->z;
         Vfpu_Vec3Normalize(out, out);
-    } else if (mode == 2) {
+    } else if (mode == EMITTER_DIRECTION_OUTWARD) {
         out->x = pos->x - origin->x;
         out->y = pos->y - origin->y;
         out->z = pos->z - origin->z;
@@ -629,9 +631,9 @@ void Emitter_SpawnParticles(Emitter *emitter)
     if (!emitter)
         return;
     dt = emitter->time - emitter->lastSpawnTime;
-    isFirst = emitter->flags & 1;
+    isFirst = emitter->flags & EMITTER_FIRST_UPDATE;
     if (isFirst) {
-        emitter->flags &= ~1;
+        emitter->flags &= ~EMITTER_FIRST_UPDATE;
     } else {
         EmitterPosAnim_Update(&emitter->position, emitter->positionKeys);
         EmitterShapeAnim_Update(&emitter->shape, emitter->shapeKeys);
@@ -660,10 +662,11 @@ void Emitter_SpawnParticles(Emitter *emitter)
         f1 = emitter->direction.spreadRandom;
         for (elapsed = 0.0f; elapsed < timeStep; elapsed += interval) {
             if (!isFirst) {
-                if (!(emitter->flags & 2) && !(emitter->time + elapsed < emitter->endTime))
+                if (!(emitter->flags & EMITTER_ENDLESS) && !(emitter->time + elapsed < emitter->endTime))
                     break;
             } else {
-                if (!(emitter->flags & 2) && !(emitter->time + elapsed < emitter->endTime) && elapsed != 0.0f)
+                if (!(emitter->flags & EMITTER_ENDLESS) && !(emitter->time + elapsed < emitter->endTime) &&
+                    elapsed != 0.0f)
                     break;
             }
             if (isFirst)
@@ -674,7 +677,7 @@ void Emitter_SpawnParticles(Emitter *emitter)
                 Emitter_GetSpawnOffset(emitter, (Mat4A *)&c, 0, &a, (Mat4A *)m);
                 Vfpu_Vec3Add(&spawn.position, &basePos, &c);
                 Emitter_GetSpawnDirection(emitter, &spawn.velocity, 0, &b, &spawn.position, &pos, f0, f1);
-                if (emitter->flags & 0x10) {
+                if (emitter->flags & EMITTER_ON_SCREEN) {
                     spawn.origin.z = 0.0f;
                     spawn.position.z = 0.0f;
                     spawn.velocity.z = 0.0f;
@@ -727,8 +730,8 @@ void Emitter_SpawnFromParent(Emitter *emitter)
         float last = Get(particle, parent->index);
         va = parent->time - timeStep;
         c2 = va - last;
-        if (c2 < emitter->startTime || (!(c2 < emitter->endTime) && !((unsigned)emitter->flags & 2))) {
-            if (c2 < emitter->startTime || (emitter->flags2 & 0x20))
+        if (c2 < emitter->startTime || (!(c2 < emitter->endTime) && !((unsigned)emitter->flags & EMITTER_ENDLESS))) {
+            if (c2 < emitter->startTime || (emitter->flags2 & EMITTER_HAS_SPAWNED))
                 continue;
         }
         if (emitter->rate.interval > 0.0f) {
@@ -747,8 +750,8 @@ void Emitter_SpawnFromParent(Emitter *emitter)
             spawn.parent = particle->node;
             Emitter_GetSpawnBase(emitter, &pos, &spawn.origin, particle, &emitter->position.position);
             for (ax = 0.0f; ax < timeStep; ax += interval) {
-                if (!(emitter->flags & 2) && !(emitter->time + ax < emitter->endTime) && ax != 0.0f) {
-                    if (emitter->flags2 & 0x20)
+                if (!(emitter->flags & EMITTER_ENDLESS) && !(emitter->time + ax < emitter->endTime) && ax != 0.0f) {
+                    if (emitter->flags2 & EMITTER_HAS_SPAWNED)
                         break;
                 }
                 for (index = 0; index < emitter->rate.count; index = index + 1) {
@@ -757,7 +760,7 @@ void Emitter_SpawnFromParent(Emitter *emitter)
                     Emitter_GetSpawnDirection(emitter, &spawn.velocity, (Mat4A *)particle,
                         &emitter->direction.direction, &spawn.position, &spawn.position, emitter->direction.spreadAngle,
                         emitter->direction.spreadRandom);
-                    if (emitter->flags & 0x10) {
+                    if (emitter->flags & EMITTER_ON_SCREEN) {
                         spawn.origin.z = 0.0f;
                         spawn.position.z = 0.0f;
                         spawn.velocity.z = 0.0f;
@@ -766,7 +769,7 @@ void Emitter_SpawnFromParent(Emitter *emitter)
                 }
             }
             Set(particle, emitter->index, va);
-        } else if (0x40 & particle->state) {
+        } else if (PARTICLE_SPAWNS_CHILDREN & particle->state) {
             spawn.parent = particle->node;
             Vec3 pos;
             Emitter_GetSpawnBase(emitter, &pos, &spawn.origin, particle, &emitter->position.position);
@@ -776,7 +779,7 @@ void Emitter_SpawnFromParent(Emitter *emitter)
                 Vfpu_Vec3Add(&spawn.position, &pos, &rel);
                 Emitter_GetSpawnDirection(emitter, &spawn.velocity, (Mat4A *)particle, &emitter->direction.direction,
                     &spawn.position, &spawn.position, emitter->direction.spreadAngle, emitter->direction.spreadRandom);
-                if (emitter->flags & 0x10) {
+                if (emitter->flags & EMITTER_ON_SCREEN) {
                     spawn.origin.z = 0.0f;
                     spawn.position.z = 0.0f;
                     spawn.velocity.z = 0.0f;
@@ -804,8 +807,8 @@ static __inline char *OffsetOrNull(char *b, int o)
 
 static __inline unsigned char IsAttachedToScreen(Emitter *emitter)
 {
-    return PositionKeys_GetAttachKind((char *)emitter->positionKeys) >= 0xBu &&
-           PositionKeys_GetAttachKind((char *)emitter->positionKeys) < 0x10u;
+    return (unsigned)PositionKeys_GetAttachKind((char *)emitter->positionKeys) >= ATTACH_SCREEN_CENTER &&
+           (unsigned)PositionKeys_GetAttachKind((char *)emitter->positionKeys) < ATTACH_CAMERA_XZ;
 }
 
 int Emitter_Setup(Emitter *emitter, char *base, EmitterEntry *entry, short parentEmitter, unsigned char index, int flag)
@@ -815,7 +818,7 @@ int Emitter_Setup(Emitter *emitter, char *base, EmitterEntry *entry, short paren
     int ret = 1;
     if (entry->dataOffset) {
         data = (EmitterData *)(base + entry->dataOffset);
-        if (data->kind != 3 || ((Effect *)EffectContext_GetEffect())->lights) {
+        if (data->kind != EMITTER_LIGHTS || ((Effect *)EffectContext_GetEffect())->lights) {
             emitter->startTime = entry->startTime;
             emitter->endTime = entry->endTime;
             emitter->lastSpawnTime = 0.0f;
@@ -849,7 +852,7 @@ int Emitter_Setup(Emitter *emitter, char *base, EmitterEntry *entry, short paren
             emitter->colorKeys = p;
             p = data->forceOffset ? base + data->forceOffset : 0;
             emitter->forceKeys = p;
-            if (emitter->kind != 1) {
+            if (emitter->kind != EMITTER_POINTS) {
                 emitter->rotationKeys = OffsetOrNull(base, data->rotationOffset);
                 emitter->offsetKeys = OffsetOrNull(base, data->offsetOffset);
                 if (emitter->textureKeys) {
@@ -874,7 +877,7 @@ int Emitter_Setup(Emitter *emitter, char *base, EmitterEntry *entry, short paren
             EmitterDirAnim_Init(&emitter->direction, emitter->directionKeys);
             EmitterRateAnim_Init(&emitter->rate, emitter->rateKeys);
             emitter->depthFade = (Vec4 *)(entry->depthFadeOffset ? base + entry->depthFadeOffset : 0);
-            if (emitter->depthFade && emitter->kind != 6) {
+            if (emitter->depthFade && emitter->kind != EMITTER_DISTORTION) {
                 emitter->fadeInStart = emitter->depthFade->x;
                 emitter->fadeInRate = emitter->depthFade->y;
                 emitter->fadeOutEnd = emitter->depthFade->z;
@@ -890,9 +893,9 @@ int Emitter_Setup(Emitter *emitter, char *base, EmitterEntry *entry, short paren
             emitter->flag5 = (unsigned char)entry->f9;
             emitter->fadesIn = (unsigned char)(emitter->fadeInRate <= 0.0f ? 0 : 1);
             emitter->fadesOut = (unsigned char)(emitter->fadeOutRate <= 0.0f ? 0 : 1);
-            emitter->scripted = flag;
-            emitter->hidesParent = (unsigned char)entry->hidesParent;
-            emitter->blendMode = (unsigned char)entry->fD;
+            emitter->lit = flag;
+            emitter->followMode = (unsigned char)entry->followMode;
+            emitter->blendMode = (unsigned char)entry->blendMode;
             if (emitter->onScreen)
                 emitter->gravity = -emitter->gravity;
             return ret;
@@ -929,7 +932,7 @@ void Emitter_DrawBatch(Emitter *emitter, void *pack)
     }
     for (particle = ParticleList_First((ParticleList *)((int *)&emitter->particles)); particle;
         particle = ParticleList_Next((ParticleList *)((int *)&emitter->particles)))
-        particle->flags &= ~0x10;
+        particle->flags &= ~PARTICLE_NEW;
 }
 
 void Emitter_DrawKind4(int emitter, int pack)
@@ -950,15 +953,15 @@ void Emitter_DrawFlares(Emitter *emitter, void *pack)
     int v = (edram + (int)g_EffectWorkBuffer.screenY + (int)g_EffectWorkBuffer.screenX + 0x883C0) & 0xFFFF;
     unsigned short *p = (unsigned short *)KeyAnim_GetKey((int)((void *)emitter->directionKeys), 0x1C, 0);
     if (*p != 0 && v >= *p) {
-        g_EffectWorkBuffer.flags &= ~1;
+        g_EffectWorkBuffer.flags &= ~EFFECT_WORK_FLARE_VISIBLE;
     }
-    if (g_EffectWorkBuffer.flags & 1) {
+    if (g_EffectWorkBuffer.flags & EFFECT_WORK_FLARE_VISIBLE) {
         Mat44A proj;
         Mat44A view;
         Vec3WA at;
         Vec3WA eye;
         Vec3WA up;
-        int vtype = 0x183;
+        int vtype = GU_VERTEX_UV | GU_VERTEX_POS;
         int i;
         at.x = 0.0f;
         at.y = 0.0f;
@@ -1020,23 +1023,23 @@ void Emitter_PrepareDraw(Emitter *emitter, void *pack)
     effectRenderContext->pack = (EffectPack *)pack;
     effectRenderContext->mode = emitter->kind;
     effectRenderContext->kind = PositionKeys_GetAttachKind((char *)emitter->positionKeys);
-    if (emitter->kind == 1) {
-        effectRenderContext->space = 4;
+    if (emitter->kind == EMITTER_POINTS) {
+        effectRenderContext->space = ROTATION_FREE;
     } else {
         effectRenderContext->space = RotationKeys_GetMode((char *)emitter->rotationKeys);
     }
-    effectRenderContext->follow = ((unsigned int)emitter->flags2 & 6) >> 1;
-    effectRenderContext->noScale = (PositionKeys_GetAttachKind((char *)emitter->positionKeys) == 0x10 ||
-                                       PositionKeys_GetAttachKind((char *)emitter->positionKeys) == 0x11)
+    effectRenderContext->follow = ((unsigned int)emitter->flags2 & EMITTER_FOLLOW_MASK) >> 1;
+    effectRenderContext->noScale = (PositionKeys_GetAttachKind((char *)emitter->positionKeys) == ATTACH_CAMERA_XZ ||
+                                       PositionKeys_GetAttachKind((char *)emitter->positionKeys) == ATTACH_CAMERA)
                                        ? 1
                                        : 0;
-    effectRenderContext->useScale = ((unsigned int)emitter->flags & 0x10) >> 4;
+    effectRenderContext->onScreen = ((unsigned int)emitter->flags & EMITTER_ON_SCREEN) >> 4;
     if (emitter->offsetKeys) {
         effectRenderContext->ofsScale = OffsetKeys_IsScaled((char *)emitter->offsetKeys);
     } else {
         effectRenderContext->ofsScale = 0;
     }
-    effectRenderContext->forceVisible = ((emitter->flags & 8) || emitter->kind == 5) ? 1 : 0;
+    effectRenderContext->needsMatrix = ((emitter->flags & EMITTER_FOLLOWED) || emitter->kind == EMITTER_TRAILS) ? 1 : 0;
     effectRenderContext->color =
         HasFlag((Effect *)EffectContext_GetEffect()) ? &((Effect *)EffectContext_GetEffect())->color : 0;
     emitter->quadCount = 0;
@@ -1044,7 +1047,7 @@ void Emitter_PrepareDraw(Emitter *emitter, void *pack)
     while (particle) {
         Particle_PrepareDraw(particle);
         Particle_CheckVisible(particle, emitter, 0);
-        if (particle->flags & 8) {
+        if (particle->flags & PARTICLE_VISIBLE) {
             emitter->quadCount++;
         }
         particle = ParticleList_Next(&emitter->particles);
