@@ -119,7 +119,7 @@ By folder, so nobody has to look up addresses. The two halves add up to 6,361 an
    | `Debug_CallPrintHook`, `Debug_SetPrintHook`, `g_DebugPrintHook` | the callback for power events |
    | `UvAnimData_LoadFileMode4` | loads at the end of the heap (`UvAnimData_LoadAtHeapEnd`) |
    | `D_08B29654` | the Y position to resume at |
-   | `D_089BE5A8` | set when a material animation must not loop |
+   | `D_089BE5A8` | the flag bit of a material animation that must not loop |
    | `slot` of `Mob_Play` in `layout_funcs.h` | the animation id |
 
 ### When a module is done
