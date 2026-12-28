@@ -27,7 +27,7 @@ void UvAnimData_Dtor(UvAnimData *uvAnimData, int flag)
         UvAnimData_Release(uvAnimData);
         FileBuffer_Dtor((FileBuffer *)uvAnimData, 0);
         if (flag & 1)
-            Heap_FreeOrFail(Heap_Get(3), uvAnimData);
+            Heap_FreeOrFail(Heap_Get(HEAP_GAME), uvAnimData);
     }
 }
 
@@ -47,7 +47,7 @@ void UvAnimData_LoadFile(UvAnimData *uvAnimData, char *src)
 
 void UvAnimData_LoadFileMode4(UvAnimData *uvAnimData, char *src)
 {
-    uvAnimData->data = (void *)(File_Load(src, 4, 0, -1, 0, 0));
+    uvAnimData->data = (void *)(File_Load(src, FILE_AT_HEAP_END, 0, -1, 0, 0));
     UvAnimData_Relocate(uvAnimData);
 }
 

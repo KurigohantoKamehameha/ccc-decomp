@@ -30,7 +30,7 @@ unsigned char *Lz_Decode(unsigned char *src, int size, int *outSize, void *(*cre
         out = (unsigned char *)create(total, 0x10);
     else
         out = (unsigned char *)Heap_NewOrFail(
-            Heap_Get(3), total, 3, 0x10, "p:/Game2/Fate/Fate/IePSPlib/System/ielib_cmpd.cpp", 0x3D);
+            Heap_Get(HEAP_GAME), total, 3, 0x10, "p:/Game2/Fate/Fate/IePSPlib/System/ielib_cmpd.cpp", 0x3D);
     dst = out;
     for (i = 0; i < 0xFEE; i++)
         g_LzWindow[i] = 0;

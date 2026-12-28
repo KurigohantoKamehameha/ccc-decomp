@@ -58,16 +58,16 @@ void LoadScreen_LoadAssets(void)
 void LoadScreen_SetMode(int mode)
 {
     if (g_LoadScreen != 0) {
-        if (mode != 0) {
-            g_LoadScreen->flags |= 1;
-            if (mode == 2) {
-                g_LoadScreen->flags |= 2;
+        if (mode != LOAD_SCREEN_DELAYED) {
+            g_LoadScreen->flags |= LOAD_SCREEN_NO_DELAY;
+            if (mode == LOAD_SCREEN_ALWAYS) {
+                g_LoadScreen->flags |= LOAD_SCREEN_FORCED;
             }
         } else {
-            g_LoadScreen->flags &= ~2;
+            g_LoadScreen->flags &= ~LOAD_SCREEN_FORCED;
             if (mode) {
             }
-            g_LoadScreen->flags &= ~1;
+            g_LoadScreen->flags &= ~LOAD_SCREEN_NO_DELAY;
         }
         g_LoadScreen->ticks = 0;
     }
@@ -100,13 +100,13 @@ void LoadScreen_AddTask(int screen)
 
 void LoadScreen_Update(LoadScreen *screen)
 {
-    if (!(screen->flags & 2)) {
+    if (!(screen->flags & LOAD_SCREEN_FORCED)) {
         int ticks;
         if (!Pak_PendingCount())
             return;
         ticks = ++screen->ticks;
-        screen->ticks = ticks <= 150 ? ticks : 150;
-        if (!(screen->flags & 1) && screen->ticks < 150)
+        screen->ticks = ticks <= LOAD_SCREEN_DELAY ? ticks : LOAD_SCREEN_DELAY;
+        if (!(screen->flags & LOAD_SCREEN_NO_DELAY) && screen->ticks < LOAD_SCREEN_DELAY)
             return;
     }
     Mob_Update((Mob *)screen->mob);
@@ -115,10 +115,10 @@ void LoadScreen_Update(LoadScreen *screen)
 
 void LoadScreen_Draw(LoadScreen *screen)
 {
-    if (!(screen->flags & 2)) {
+    if (!(screen->flags & LOAD_SCREEN_FORCED)) {
         if (!Pak_PendingCount())
             return;
-        if (!(screen->flags & 1) && screen->ticks < 150)
+        if (!(screen->flags & LOAD_SCREEN_NO_DELAY) && screen->ticks < LOAD_SCREEN_DELAY)
             return;
     }
     Mob_Draw(((Mob *)screen->mob)->layout, 0.0f, 0.0f, 0);

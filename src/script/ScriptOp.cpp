@@ -28,6 +28,7 @@
 #include "game/system_dialog_funcs.h"
 #include "game/system_dialog_globals.h"
 #include "game/vec_ops.h"
+#include "game/save_dialog.h"
 
 using namespace vec_ops;
 
@@ -463,7 +464,7 @@ int *ScriptOp_Pad(Script *script)
         script->pc = Script_ReadOpOperand(script, script->pc, &a);
         state = g_Pad.btn[*a].pressed;
         result = 0;
-        if (state == 0 || state == 1)
+        if (state == PAD_PRESSED || state == PAD_HELD)
             result = 1;
         result = (unsigned char)result;
         script->res = result;
@@ -473,7 +474,7 @@ int *ScriptOp_Pad(Script *script)
     case 1: {
         int result;
         script->pc = Script_ReadOpOperand(script, script->pc, &a);
-        result = (unsigned char)(g_Pad.btn[*a].pressed == 0);
+        result = (unsigned char)(g_Pad.btn[*a].pressed == PAD_PRESSED);
         script->res = result;
         script->res2 = result;
         break;
@@ -483,7 +484,7 @@ int *ScriptOp_Pad(Script *script)
         script->pc = Script_ReadOpOperand(script, script->pc, &a);
         state = g_Pad.btn[*a].pressed;
         result = 0;
-        if (state == 2 || state == 3)
+        if (state == PAD_RELEASED || state == PAD_IDLE)
             result = 1;
         result = (unsigned char)result;
         script->res = result;
@@ -493,7 +494,7 @@ int *ScriptOp_Pad(Script *script)
     case 3: {
         int result;
         script->pc = Script_ReadOpOperand(script, script->pc, &a);
-        result = (unsigned char)(g_Pad.btn[*a].pressed == 2);
+        result = (unsigned char)(g_Pad.btn[*a].pressed == PAD_RELEASED);
         script->res = result;
         script->res2 = result;
         break;
@@ -616,11 +617,11 @@ int *ScriptOp_SaveDialog(Script *script)
 {
     switch ((script->pc[0] >> 8) & 0xFF) {
     case 0:
-        SaveDialogTask_Request(((SaveDialogTask *)g_SystemDialog->saveDialog), 1);
+        SaveDialogTask_Request(((SaveDialogTask *)g_SystemDialog->saveDialog), SAVE_DIALOG_LOAD);
         script->pc++;
         break;
     case 1:
-        SaveDialogTask_Request(((SaveDialogTask *)g_SystemDialog->saveDialog), 0);
+        SaveDialogTask_Request(((SaveDialogTask *)g_SystemDialog->saveDialog), SAVE_DIALOG_SAVE);
         script->pc++;
         break;
     case 2: {

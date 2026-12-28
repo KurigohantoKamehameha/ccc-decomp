@@ -28,13 +28,13 @@ struct P2 {
 
 inline void P2::operator delete(void *p)
 {
-    Heap_FreeOrFail(Heap_Get(3), p);
+    Heap_FreeOrFail(Heap_Get(HEAP_GAME), p);
 }
 
 struct T {
     void *vt;
 
-    static void operator delete(void *p) { Heap_FreeOrFail(Heap_Get(3), p); }
+    static void operator delete(void *p) { Heap_FreeOrFail(Heap_Get(HEAP_GAME), p); }
 };
 
 void DemoState_Dtor(void *stateArg, int flag)
@@ -44,7 +44,7 @@ void DemoState_Dtor(void *stateArg, int flag)
         state->vt = FlowState_vtable;
         if (flag & 1) {
             R<T> r(state);
-            Heap_FreeOrFail(Heap_Get(3), r.p);
+            Heap_FreeOrFail(Heap_Get(HEAP_GAME), r.p);
         }
     }
 }
@@ -107,7 +107,7 @@ void *DemoState_New(void)
     g_GameState.nextState = 0;
     A *z = 0;
     NewR r(z);
-    void *mem = Heap_NewTaggedOrFail(Heap_Get(3), 8, 2, 0x10, HEAP_FILE, 0x9E);
+    void *mem = Heap_NewTaggedOrFail(Heap_Get(HEAP_GAME), 8, 2, 0x10, HEAP_FILE, 0x9E);
     A *state = r.p;
     if (mem)
         state = new (mem) A;

@@ -9,7 +9,7 @@
 void Checkpoint_Create(int arg0)
 {
     int *checkpoint;
-    Save_SetResumePoint(0, -1, -1);
+    Save_SetResumePoint(RESUME_AT_AREA, -1, -1);
     checkpoint = &g_Checkpoint;
     memcpy(checkpoint, (((unsigned char *)&g_Save)) + 0x5C, 0x339D8);
 }

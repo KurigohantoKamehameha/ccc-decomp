@@ -1,6 +1,23 @@
 #ifndef GAME_FILE_FUNCS_H
 #define GAME_FILE_FUNCS_H
 
+// The other bits only group files for ObjFile_ReleaseByFlags.
+enum FileFlag {
+    FILE_IS_PACK = 0x1,
+    FILE_PRELOAD = 0x2,
+    FILE_AT_HEAP_END = 0x4,
+    FILE_COMPRESSED = 0x10,
+    FILE_EXACT_NAME = 0x40,
+    FILE_ADD_PAK_EXT = 0x80,
+    FILE_CUSTOM_MEMORY = 0x20000
+};
+
+enum CriLoaderStatus {
+    CRI_LOADER_STOPPED = 0,
+    CRI_LOADER_COMPLETE = 2,
+    CRI_LOADER_ERROR = 3
+};
+
 typedef struct FileBuffer FileBuffer;
 
 #ifdef __cplusplus

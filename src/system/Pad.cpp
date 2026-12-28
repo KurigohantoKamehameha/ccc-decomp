@@ -35,8 +35,8 @@ void Pad_Dtor(void *pad, int flag)
 void Pad_Clear(PadRepeat *padRepeat)
 {
     int i;
-    for (i = 0; i < 16; i++) {
-        padRepeat->buttons[i].state = 3;
+    for (i = 0; i < PAD_BUTTON_COUNT; i++) {
+        padRepeat->buttons[i].state = PAD_IDLE;
         padRepeat->buttons[i].time = 0;
     }
     padRepeat->masked = 0xFFFF;
@@ -96,6 +96,11 @@ struct __attribute__((aligned(16))) V {
     }
 };
 
+enum {
+    CTRL_HOME = 0x10000,
+    CTRL_HOLD = 0x20000
+};
+
 struct Ctrl {
     unsigned int time;
     unsigned int buttons;
@@ -107,7 +112,7 @@ struct UpdatePad {
     unsigned char enabled;
     int buttons;
     int masked;
-    PadRepeatButton e[16];
+    PadRepeatButton e[PAD_BUTTON_COUNT];
     int f8C;
     float x, y;
     V stick;
@@ -121,12 +126,12 @@ int sceCtrlReadBufferPositive(Ctrl *, int);
 
 static inline bool IsDown(UpdatePad *pad, int i)
 {
-    return pad->e[i].state == 0 || pad->e[i].state == 1;
+    return pad->e[i].state == PAD_PRESSED || pad->e[i].state == PAD_HELD;
 }
 
 static inline bool IsUp(UpdatePad *pad, int i)
 {
-    return pad->e[i].state == 2 || pad->e[i].state == 3;
+    return pad->e[i].state == PAD_RELEASED || pad->e[i].state == PAD_IDLE;
 }
 
 static inline int Abs(int v)
@@ -175,7 +180,7 @@ void Pad_Update(Pad *padArg)
     V *pu2 = &unused2;
     pad->prev = pad->cur;
     sceCtrlReadBufferPositive(&pad->cur, 1);
-    if ((pad->cur.buttons & 0x20000) || (pad->cur.buttons & 0x10000)) {
+    if ((pad->cur.buttons & CTRL_HOLD) || (pad->cur.buttons & CTRL_HOME)) {
         Pad_Clear((PadRepeat *)pad);
         pad->x = 0.0f;
         pad->y = 0.0f;
@@ -236,12 +241,12 @@ void Pad_Update(Pad *padArg)
             }
         }
         pad->buttons = buttons;
-        for (int i = 0; i < 16; i++) {
+        for (int i = 0; i < PAD_BUTTON_COUNT; i++) {
             if (buttons & D_089BE7A8[i]) {
-                pad->e[i].state = IsDown(pad, i) ? 1 : 0;
+                pad->e[i].state = IsDown(pad, i) ? PAD_HELD : PAD_PRESSED;
                 pad->e[i].time++;
             } else {
-                pad->e[i].state = IsUp(pad, i) ? 3 : 2;
+                pad->e[i].state = IsUp(pad, i) ? PAD_IDLE : PAD_RELEASED;
                 pad->e[i].time = 0;
             }
         }

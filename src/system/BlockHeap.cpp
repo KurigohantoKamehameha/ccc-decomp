@@ -18,7 +18,7 @@ int BlockHeap_Create(BlockHeap *blockHeap, int size, int isExternal)
         blockHeap->freeSize = size;
         blockHeap->head.size = 0x54;
         blockHeap->head.magic = 0xB3;
-        blockHeap->head.flags = 1;
+        blockHeap->head.flags = BLOCK_USED;
         blockHeap->head.prev = block;
         blockHeap->head.next = block;
         blockHeap->current = &blockHeap->head;
@@ -48,7 +48,7 @@ void *BlockHeap_NewFront(BlockHeap *blockHeap, int size0, int unit, const char *
     int alignedSize = (int)Al((char *)size0, unit);
     BlockHeapBlock *block = blockHeap->current;
     do {
-        if (!(block->flags & 1) && block->size >= alignedSize) {
+        if (!(block->flags & BLOCK_USED) && block->size >= alignedSize) {
             unsigned int remaining = block->size - alignedSize;
             if (remaining >= 0x69) {
                 BlockHeapBlock *nextBlock = (BlockHeapBlock *)((char *)block + alignedSize);
@@ -64,9 +64,9 @@ void *BlockHeap_NewFront(BlockHeap *blockHeap, int size0, int unit, const char *
                 block->next = nextBlock;
                 nextBlock->prev = block;
                 block->size = alignedSize;
-                block->flags = 1;
+                block->flags = BLOCK_USED;
             } else {
-                block->flags = 1;
+                block->flags = BLOCK_USED;
             }
             block->owner = blockHeap;
             int len = strlen(file);
@@ -103,11 +103,11 @@ void *BlockHeap_NewBack(BlockHeap *blockHeap, int size0, int unit, const char *f
     BlockHeapBlock *end = ((BlockHeapBlock *)&blockHeap->head);
     BlockHeapBlock *block = end->prev;
     while (block != end) {
-        if (!(block->flags & 1) && block->size >= alignedSize) {
+        if (!(block->flags & BLOCK_USED) && block->size >= alignedSize) {
             unsigned int remaining = block->size - alignedSize;
             if (remaining >= 0x69) {
                 BlockHeapBlock *newBlock = (BlockHeapBlock *)((char *)block + block->size - alignedSize);
-                Init(newBlock, alignedSize, 3);
+                Init(newBlock, alignedSize, BLOCK_USED | BLOCK_FROM_END);
                 block->next->prev = newBlock;
                 newBlock->next = block->next;
                 block->next = newBlock;
@@ -115,7 +115,7 @@ void *BlockHeap_NewBack(BlockHeap *blockHeap, int size0, int unit, const char *f
                 block->size -= alignedSize;
                 block = newBlock;
             } else {
-                block->flags = 3;
+                block->flags = BLOCK_USED | BLOCK_FROM_END;
             }
             block->owner = blockHeap;
             int len = strlen(file);
@@ -155,7 +155,7 @@ int BlockHeap_Init(BlockHeap *blockHeap, BlockHeapBlock *blockHeapBlock, int siz
     blockHeap->isExternal = isExternal;
     blockHeap->head.size = 0x54;
     blockHeap->head.magic = 0xB3;
-    blockHeap->head.flags = 1;
+    blockHeap->head.flags = BLOCK_USED;
     blockHeap->head.prev = block;
     blockHeap->head.next = block;
     blockHeap->current = (BlockHeapBlock *)&blockHeap->head.guard[0];
@@ -189,7 +189,7 @@ void BlockHeap_Free(void *heap, void *ptr)
     }
     next = block->prev;
     prev = block->next;
-    if (!(next->flags & 1)) {
+    if (!(next->flags & BLOCK_USED)) {
         prev->prev = next;
         next->next = block->next;
         temp = block->prev;
@@ -197,12 +197,12 @@ void BlockHeap_Free(void *heap, void *ptr)
         block = block->prev;
         prev = block->next;
     }
-    if (!(prev->flags & 1)) {
+    if (!(prev->flags & BLOCK_USED)) {
         prev->next->prev = block;
         block->size += block->next->size;
         block->next = block->next->next;
     }
-    if (!(block->flags & 2)) {
+    if (!(block->flags & BLOCK_FROM_END)) {
         ((BlockHeap *)heap)->current = block->prev;
     }
     block->flags = 0;

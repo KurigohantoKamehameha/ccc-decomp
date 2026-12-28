@@ -13,6 +13,7 @@
 #include "game/system_dialog.h"
 #include "game/system_dialog_funcs.h"
 #include "game/system_dialog_globals.h"
+#include "game/utility_status.h"
 
 extern "C" {
 extern int func_08970620(int, int, const char *, int, int, int *);
@@ -44,7 +45,7 @@ int Install_SetMessage(int name, unsigned char off)
             p.hasSound = 1;
             p.isNormal = 0;
             p.canCancel = 0;
-            p.buttonType = 2;
+            p.buttonType = MSG_BUTTONS_OK;
             p.defaultButton = 0;
             if (msgDialog && name) {
                 FileBuf_Load(&c, (int)"interface/cmn/install.bin");
@@ -68,7 +69,7 @@ int Install_OpenDiscDns(void)
     Binder *binder = Binder_Get();
     const char *name = "disc0:/PSP_GAME/INSDIR/GAME.DNS";
     int result = -1;
-    if (binder->bindState != 1)
+    if (binder->bindState != BINDER_DISC)
         result = func_08970620(binder->binder, 0, name, binder->work, binder->workSize, &binder->bindId);
     return result;
 }
@@ -81,7 +82,7 @@ int Install_OpenSavedDns(void)
     int z0 = 0;
     int z1 = 0;
     int result = -1;
-    if (binder->bindState != 2)
+    if (binder->bindState != BINDER_SAVED_DATA)
         result = func_08970A00(binder->binder, z0, path, z1, name, binder->work, binder->workSize, &binder->bindId);
     return result;
 }
@@ -145,12 +146,12 @@ void Install_GetStatus(Install *install)
     if (install->active == 0)
         return;
     switch (status) {
-    case 1:
+    case UTILITY_STARTING:
         break;
-    case 0:
-    case 2:
-    case 3:
-    case 4:
+    case UTILITY_NONE:
+    case UTILITY_RUNNING:
+    case UTILITY_QUIT:
+    case UTILITY_FINISHED:
         return;
     }
 }
@@ -165,15 +166,15 @@ void Install_Update(Install *install)
     if (install->active == 0)
         return;
     switch (status) {
-    case 1:
+    case UTILITY_STARTING:
         break;
-    case 3:
+    case UTILITY_QUIT:
         sceUtilityGamedataInstallShutdownStart();
         break;
-    case 0:
-    case 4:
+    case UTILITY_NONE:
+    case UTILITY_FINISHED:
         break;
-    case 2:
+    case UTILITY_RUNNING:
         sceUtilityGamedataInstallUpdate(2);
         break;
     }

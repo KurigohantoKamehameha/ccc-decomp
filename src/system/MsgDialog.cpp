@@ -5,6 +5,7 @@
 #include "game/msg_dialog_globals.h"
 #include "game/save_data_funcs.h"
 #include "game/system_dialog_globals.h"
+#include "game/utility_status.h"
 
 extern "C" {
 int sceUtilityMsgDialogGetStatus(void);
@@ -35,18 +36,18 @@ void MsgDialog_Finish(MsgDialog *msgDialog)
     if (!msgDialog->active)
         return;
     switch (sceUtilityMsgDialogGetStatus()) {
-    case 1:
+    case UTILITY_STARTING:
         break;
-    case 2:
+    case UTILITY_RUNNING:
         msgDialog->finished = 1;
         break;
-    case 3:
+    case UTILITY_QUIT:
         msgDialog->finished = 0;
         sceUtilityMsgDialogShutdownStart();
         break;
-    case 4:
+    case UTILITY_FINISHED:
         break;
-    case 0:
+    case UTILITY_NONE:
         msgDialog->active = 0;
         break;
     }
@@ -70,10 +71,10 @@ void MsgDialog_SetupParams(MsgDialog *unused, MsgDialogParam *param, MsgDialogIn
     SaveData_SetSystemParams((int)g_SystemDialog, (Param *)param);
     param->size = size;
     if (info.hasMessage == 0) {
-        param->mode = 0;
+        param->mode = MSG_DIALOG_ERROR;
         param->err = info.error;
     } else {
-        param->mode = 1;
+        param->mode = MSG_DIALOG_TEXT;
         strcpy(param->msg, info.message);
         if (param->left[0])
             strcpy(param->left, info.left);
@@ -88,28 +89,28 @@ void MsgDialog_SetupParams(MsgDialog *unused, MsgDialogParam *param, MsgDialogIn
     unsigned char canCancel = info.canCancel;
     int defaultButton = info.defaultButton;
     if (isNormal) {
-        flags |= 1;
+        flags |= MSG_DIALOG_NORMAL;
         paramPtr->flags = flags;
     }
     if (!hasSound) {
-        flags |= 2;
+        flags |= MSG_DIALOG_NO_SOUND;
         paramPtr->flags = flags;
     }
     if (buttonType) {
-        if (buttonType == 1)
-            flags |= 0x10;
+        if (buttonType == MSG_BUTTONS_YES_NO)
+            flags |= MSG_DIALOG_YES_NO;
         else
-            flags |= 0x20;
+            flags |= MSG_DIALOG_OK;
         paramPtr->flags = flags;
     }
     if (!canCancel) {
-        flags |= 0x80;
+        flags |= MSG_DIALOG_NO_CANCEL;
         paramPtr->flags = flags;
     }
     if (defaultButton == 0) {
     } else if (defaultButton == 1) {
     } else if (defaultButton == 2) {
-        flags |= 0x100;
+        flags |= MSG_DIALOG_DEFAULT_NO;
         paramPtr->flags = flags;
     }
 }

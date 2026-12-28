@@ -132,7 +132,7 @@ void Save_Reset(void)
     g_Save.nextExp = Level_GetNextExp(1);
     g_Save.playerId = defaultId;
     g_Save.playerOutfit = defaultId;
-    g_Save.servantId = 0x11;
+    g_Save.servantId = CHARA_SABER;
     g_Save.servantCostume = defaultId;
     g_Save.chosenServantId = 0x11;
     g_Save.chosenServantCostume = defaultId;
@@ -170,11 +170,11 @@ inline void SetB(void *s, unsigned char v)
 void Save_ApplyLoaded(void)
 {
     g_GameState.flags = 0;
-    if (g_Save.startFlags & 4) {
-        g_Save.startFlags &= ~4;
+    if (g_Save.startFlags & SAVE_START_NEW_GAME_PLUS) {
+        g_Save.startFlags &= ~SAVE_START_NEW_GAME_PLUS;
         Save_StartNewGamePlus();
         g_GameState.nextArea = 0x47;
-    } else if (2 & g_Save.startFlags) {
+    } else if (SAVE_START_AT_AREA & g_Save.startFlags) {
         g_GameState.nextArea = g_Save.resumeArea;
         g_GameState.entryPoint = g_Save.resumeEntryPoint;
     } else
@@ -182,9 +182,9 @@ void Save_ApplyLoaded(void)
     g_GameState.fC = -1;
     SetA(g_Sound, (unsigned char)g_Save.config.bgmVolume);
     SetB(g_Sound, g_Save.config.voiceVolume);
-    if (g_Save.startFlags & 1)
+    if (g_Save.startFlags & SAVE_START_AT_POSITION)
         g_GameState.flags |= GAME_RESUME_POSITION;
-    g_Save.startFlags &= ~3;
+    g_Save.startFlags &= ~(SAVE_START_AT_POSITION | SAVE_START_AT_AREA);
     Binder_UseSavedData(g_Save.config.useSavedData != 0);
 }
 
@@ -222,11 +222,11 @@ inline int Clamp(const int &v, const int &lo, const int &hi)
 
 void Save_SetResumePoint(int mode, int area, int entryPoint)
 {
-    g_Save.startFlags &= ~7;
+    g_Save.startFlags &= ~(SAVE_START_AT_POSITION | SAVE_START_AT_AREA | SAVE_START_NEW_GAME_PLUS);
     g_Save.resumeArea = Fix(area);
     g_Save.resumeEntryPoint = Fix(entryPoint);
     switch (mode) {
-    case 0:
+    case RESUME_AT_AREA:
         g_Save.resumeX = 0;
         g_Save.resumeY = 0;
         g_Save.resumeZ = 0;
@@ -235,9 +235,9 @@ void Save_SetResumePoint(int mode, int area, int entryPoint)
         D_08B29654 = 0;
         g_ResumePosZ = 0;
         g_HasResumePoint = 0;
-        g_Save.startFlags |= 2;
+        g_Save.startFlags |= SAVE_START_AT_AREA;
         break;
-    case 1:
+    case RESUME_AT_POSITION:
         Actor *actor = Actor_FindByKind(0);
         Actor *partner = Actor_FindByKind(1);
         if (actor) {
@@ -245,7 +245,7 @@ void Save_SetResumePoint(int mode, int area, int entryPoint)
             g_Save.resumeY = actor->position.y;
             g_Save.resumeZ = actor->position.z;
             g_Save.resumeYaw = Actor_GetYaw(actor);
-            g_Save.startFlags |= 1;
+            g_Save.startFlags |= SAVE_START_AT_POSITION;
         }
         if (partner) {
             g_ResumePosX = partner->position.x;
@@ -254,10 +254,10 @@ void Save_SetResumePoint(int mode, int area, int entryPoint)
             g_HasResumePoint = 1;
         }
         break;
-    case 2:
+    case RESUME_CLEARED:
         g_Save.clearCount++;
         g_Save.clearCount = Clamp(g_Save.clearCount, 0, 9999);
-        g_Save.startFlags |= 4;
+        g_Save.startFlags |= SAVE_START_NEW_GAME_PLUS;
         Flag_Set(FLAG_GAME_CLEARED, 1);
         Flag_Set(0x7F, 1);
         switch (*((short *)&g_Save.servantParam)) {
@@ -416,19 +416,19 @@ void MessageSpeed_GetRates(int *outFirst, int *outSecond)
 {
     int first = 4, second = 2;
     switch (g_Save.config.messageSpeed) {
-    case 0:
+    case MESSAGE_SLOW:
         first = 8;
         second = 4;
         break;
-    case 1:
+    case MESSAGE_NORMAL:
         first = 4;
         second = 2;
         break;
-    case 2:
+    case MESSAGE_FAST:
         first = 2;
         second = 1;
         break;
-    case 3:
+    case MESSAGE_INSTANT:
         first = 0;
         second = 0;
         break;
@@ -454,7 +454,7 @@ void SaveConfig_SetDefaults(SaveConfig *saveConfig)
     new_var2 = 10;
     new_var3 = 1;
     new_var = new_var3;
-    saveConfig->messageSpeed = 2;
+    saveConfig->messageSpeed = MESSAGE_FAST;
     saveConfig->voiceEnabled = new_var3;
     saveConfig->bgmVolume = 7;
     saveConfig->voiceVolume = new_var2;
@@ -476,7 +476,7 @@ void Save_InitNew(void)
     Save_SetPlayer(-1);
     g_Save.playerId = 1;
     g_Save.playerOutfit = 0;
-    g_Save.servantId = 0x11;
+    g_Save.servantId = CHARA_SABER;
     g_Save.servantCostume = 0;
     {
         unsigned int paramIndex = CharaParam_FindIndex(g_Save.servantId);

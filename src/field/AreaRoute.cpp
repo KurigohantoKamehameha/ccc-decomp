@@ -12,6 +12,7 @@
 #include "game/task_funcs.h"
 #include "game/task_globals.h"
 #include "game/tex_bank_funcs.h"
+#include "game/load_screen.h"
 
 void AreaRoute_Open(void)
 {
@@ -74,7 +75,7 @@ void AreaRoute_RequestPack(AreaRoute *areaRoute)
 {
     areaRoute->state = AREA_ROUTE_LOADING;
     areaRoute->step = AREA_ROUTE_START_INTRO;
-    LoadScreen_SetMode(0);
+    LoadScreen_SetMode(LOAD_SCREEN_DELAYED);
     Pak_Request("pack/arearoute", 0, -1, 0, 0);
 }
 

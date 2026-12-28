@@ -305,7 +305,7 @@ void FieldScene_ResetCamera(FieldScene *fieldScene)
 void FieldScene_UpdatePadToggle(Field *fieldScene)
 {
     if (Ui_AreAllDone() != 0) {
-        if ((g_Pad.btn[1].pressed == 0) & 0xFF) {
+        if ((g_Pad.btn[PAD_START].pressed == PAD_PRESSED) & 0xFF) {
             ((FieldScene *)fieldScene)->padToggle = (((FieldScene *)fieldScene)->padToggle == 0);
         }
     } else {
@@ -433,7 +433,7 @@ int FieldScene_IsClosed(int arg0)
 
 static inline bool PadPressed(int index)
 {
-    return g_Pad.btn[index].pressed == 0;
+    return g_Pad.btn[index].pressed == PAD_PRESSED;
 }
 
 static inline bool HasFlag80(FieldScene *field)
@@ -501,7 +501,7 @@ FORCE_INLINE void OpenFieldMenu()
 
 FORCE_INLINE void OpenBacklog(FieldScene *field)
 {
-    if (PadPressed(11) & !HasFlag80(field)) {
+    if (PadPressed(PAD_SQUARE) & !HasFlag80(field)) {
         unsigned int flags = g_GameState.flags;
         if (!(flags & GAME_SCREEN_OPEN) && !(flags & (GAME_TITLE | GAME_AREA_CHANGE)))
             Backlog_OpenCurrent();
@@ -584,15 +584,15 @@ void FieldScene_Update(Field *fieldArg)
         if (!Event_IsActive()) {
             if (ScreenFx_IsFadeDone() && ScreenFx_IsFieldFadeDone() && g_GameState.pauseMode == 0 && !Event_Get()) {
                 Field_UpdateObjectiveTimer();
-                if (!(g_GameState.flags & GAME_BATTLE_PENDING) && PadPressed(8)) {
+                if (!(g_GameState.flags & GAME_BATTLE_PENDING) && PadPressed(PAD_TRIANGLE)) {
                     if (!(field->flags & FIELD_CONTROLS_ENABLED))
                         return;
                     OpenMainMenu();
-                } else if (!(g_GameState.flags & GAME_BATTLE_PENDING) && PadPressed(11)) {
+                } else if (!(g_GameState.flags & GAME_BATTLE_PENDING) && PadPressed(PAD_SQUARE)) {
                     if (!(field->flags & FIELD_CONTROLS_ENABLED))
                         return;
                     OpenFieldMenu();
-                } else if (!(g_GameState.flags & GAME_BATTLE_PENDING) && PadPressed(1)) {
+                } else if (!(g_GameState.flags & GAME_BATTLE_PENDING) && PadPressed(PAD_START)) {
                     if (!(field->flags & FIELD_CONTROLS_ENABLED))
                         return;
                     Field_ShowObjective();

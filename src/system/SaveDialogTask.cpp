@@ -22,7 +22,7 @@ void *SaveDialogTask_Ctor(void *taskPtr)
     task->vtable = &SaveDialogTask_vtable;
     SaveDialog_Ctor(&task->dialog);
     task->locked = 0;
-    task->mode = -1;
+    task->mode = SAVE_DIALOG_NONE;
     return task;
 }
 
@@ -58,10 +58,10 @@ void SaveDialogTask_Request(SaveDialogTask *saveDialogTask, int mode)
         !SystemDialog_IsBusy((SystemDialog *)g_SystemDialog)) {
         int ok;
         switch (mode) {
-        case 0:
-        case 1:
-        case 2:
-        case 3:
+        case SAVE_DIALOG_SAVE:
+        case SAVE_DIALOG_LOAD:
+        case SAVE_DIALOG_DELETE:
+        case SAVE_DIALOG_LOAD_EXTRA:
             ok = 1;
             break;
         default:

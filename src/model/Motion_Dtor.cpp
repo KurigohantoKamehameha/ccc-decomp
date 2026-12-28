@@ -6,6 +6,6 @@ void Motion_Dtor(void *motion, int flag)
     if (motion) {
         Motion_Release((Motion *)motion);
         if (flag & 1)
-            Heap_FreeOrFail(Heap_Get(3), motion);
+            Heap_FreeOrFail(Heap_Get(HEAP_GAME), motion);
     }
 }

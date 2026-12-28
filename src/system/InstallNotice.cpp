@@ -81,24 +81,24 @@ int InstallNotice_Get(void)
 
 inline bool Idle()
 {
-    return g_Pad.btn[9].pressed == 0;
+    return g_Pad.btn[PAD_CIRCLE].pressed == PAD_PRESSED;
 }
 
 void InstallNotice_Update(InstallNotice *installNotice)
 {
     switch (installNotice->state) {
-    case 0:
+    case INSTALL_NOTICE_CLOSED:
         break;
-    case 1:
-        installNotice->state = 2;
+    case INSTALL_NOTICE_OPENING:
+        installNotice->state = INSTALL_NOTICE_OPEN;
         break;
-    case 2:
+    case INSTALL_NOTICE_OPEN:
         if (Idle()) {
             Se_Play(SE_CONFIRM);
-            installNotice->state = 3;
+            installNotice->state = INSTALL_NOTICE_CLOSING;
         }
         break;
-    case 3:
+    case INSTALL_NOTICE_CLOSING:
         InstallNotice_Close(installNotice);
         break;
     }
@@ -114,7 +114,7 @@ void InstallNotice_Open(InstallNotice *installNotice, int skip)
 {
     if (!skip)
         Surface_SetResource(&installNotice->surface, 0x1340059);
-    installNotice->state = 1;
+    installNotice->state = INSTALL_NOTICE_OPENING;
     Game_SetSuspended(1);
     Se_Play(SE_REFUSED);
 }
@@ -126,15 +126,15 @@ int InstallNotice_IsOpen(InstallNotice *installNotice)
     result = 0;
     new_var = installNotice->state;
     switch (new_var) {
-    case 0:
+    case INSTALL_NOTICE_CLOSED:
         new_var = result;
         return new_var;
 
-    case 1:
+    case INSTALL_NOTICE_OPENING:
 
-    case 2:
+    case INSTALL_NOTICE_OPEN:
 
-    case 3:
+    case INSTALL_NOTICE_CLOSING:
         result = 1 ^ result;
         break;
 
@@ -147,6 +147,6 @@ int InstallNotice_IsOpen(InstallNotice *installNotice)
 
 void InstallNotice_Close(InstallNotice *installNotice)
 {
-    installNotice->state = 0;
+    installNotice->state = INSTALL_NOTICE_CLOSED;
     Game_SetSuspended(0);
 }

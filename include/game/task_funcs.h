@@ -3,6 +3,11 @@
 
 #include "game/screen_state.h"
 
+enum TaskSlotId {
+    TASK_UPDATE = 0,
+    TASK_DRAW = 1
+};
+
 typedef struct Task Task;
 
 #ifdef __cplusplus

@@ -5,6 +5,6 @@
 
 void Motion_LoadFileMode4(Motion *motion, char *src)
 {
-    motion->data = File_Load(src, 4, 0, -1, 0, 0);
+    motion->data = File_Load(src, FILE_AT_HEAP_END, 0, -1, 0, 0);
     Motion_Relocate(motion);
 }

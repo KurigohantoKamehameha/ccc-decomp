@@ -15,6 +15,7 @@
 #include "game/task_globals.h"
 #include "game/tex_bank_funcs.h"
 #include "game/vec.h"
+#include "game/load_screen.h"
 
 extern "C" {
 extern char s_pack_s[1], s_pack_s_pak[1];
@@ -127,7 +128,7 @@ void IfModel_BeginLoad(IfModel *menu, int index)
     char path[256];
     menu->state = 0;
     menu->modelId = index;
-    LoadScreen_SetMode(0);
+    LoadScreen_SetMode(LOAD_SCREEN_DELAYED);
     sprintf(path, s_pack_s, g_IfModelNames[index]);
     Pak_Request(path, 0, -1, 0, 0);
 }

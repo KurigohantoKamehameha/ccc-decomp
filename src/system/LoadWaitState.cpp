@@ -29,7 +29,8 @@ void *LoadWaitState_New(void)
 {
     A *z = 0;
     R r(z);
-    void *mem = Heap_NewTaggedOrFail(Heap_Get(3), 4, 2, 0x10, s_p_Game2_Fate_Fate_IePSPlib_System_IePSPMemory_h, 0x9E);
+    void *mem =
+        Heap_NewTaggedOrFail(Heap_Get(HEAP_GAME), 4, 2, 0x10, s_p_Game2_Fate_Fate_IePSPlib_System_IePSPMemory_h, 0x9E);
     A *state = r.p;
     if (mem)
         state = new (mem) A;
@@ -55,7 +56,7 @@ void LoadWaitState_Dtor(unsigned int *state, unsigned int flag)
         LoadWait_Destroy();
         *state = (unsigned int)&FlowState_vtable;
         if ((flag & 1) != 0) {
-            heap = (unsigned int)Heap_Get(3);
+            heap = (unsigned int)Heap_Get(HEAP_GAME);
             Heap_FreeOrFail((void *)heap, state);
         }
     }

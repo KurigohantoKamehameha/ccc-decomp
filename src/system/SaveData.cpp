@@ -11,6 +11,7 @@
 #include "game/system_dialog_globals.h"
 #include "game/var_funcs.h"
 #include "game/vfpu_funcs.h"
+#include "game/chara_ids.h"
 
 extern "C" {
 extern char g_SaveIconPaths[1];
@@ -136,19 +137,20 @@ void SaveData_FormatDetail(void *self, char *out, Save *save)
         sprintf(text, mid, title, save->givenName, sexes[save->playerProfile], save->nickName, hours, mins);
     } else {
         int servantId = save->servantId;
-        if (servantId == 0x11 || servantId == 0x12 || servantId == 0x13 || servantId == 0x14 || servantId == 0x26) {
+        if (servantId == CHARA_SABER || servantId == CHARA_ARCHER || servantId == CHARA_CASTER ||
+            servantId == CHARA_GILGAMESH || servantId == CHARA_ELIZABETH_PARTNER) {
             int nameIndex = 0;
             switch (servantId) {
-            case 0x12:
+            case CHARA_ARCHER:
                 nameIndex = 1;
                 break;
-            case 0x13:
+            case CHARA_CASTER:
                 nameIndex = 2;
                 break;
-            case 0x14:
+            case CHARA_GILGAMESH:
                 nameIndex = 3;
                 break;
-            case 0x26:
+            case CHARA_ELIZABETH_PARTNER:
                 nameIndex = 4;
                 break;
             }
@@ -241,18 +243,18 @@ void SaveData_FormatTitle(int unused, char *out, void *save)
             chapter = 5;
         else if (chapter != 7)
             chapter++;
-        if (((Save *)save)->startFlags & 4)
+        if (((Save *)save)->startFlags & SAVE_START_NEW_GAME_PLUS)
             sprintf(buf, fd, names[chapter]);
         else
             sprintf(buf, fc, names[chapter]);
     } else {
         if (found) {
-            if (((Save *)save)->startFlags & 4)
+            if (((Save *)save)->startFlags & SAVE_START_NEW_GAME_PLUS)
                 sprintf(buf, fb, names[chapter], name);
             else
                 sprintf(buf, fa, names[chapter], name);
         } else {
-            if (((Save *)save)->startFlags & 4)
+            if (((Save *)save)->startFlags & SAVE_START_NEW_GAME_PLUS)
                 sprintf(buf, fd, names[chapter]);
             else
                 sprintf(buf, fc, names[chapter]);
@@ -298,7 +300,7 @@ void SaveData_InitParams(SaveDialog *saveDialog, SaveDataParams *params)
     params->parentalLevel = 8;
     memcpy(params->key, g_SaveKey, 0x10);
     params->secureVersion = 0;
-    params->focus = 3;
+    params->focus = SAVE_DATA_FOCUS_LATEST;
 }
 
 // NPJH50247 is Fate/Extra: the first game's save is read for its clear bonus.
@@ -316,5 +318,5 @@ void SaveData_InitExtraParams(SaveDialog *saveDialog, SaveDataParams *params, in
     params->parentalLevel = 5;
     memcpy(params->key, g_ExtraSaveKey, 0x10);
     params->secureVersion = 0;
-    params->focus = 3;
+    params->focus = SAVE_DATA_FOCUS_LATEST;
 }

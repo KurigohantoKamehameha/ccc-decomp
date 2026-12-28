@@ -30,7 +30,7 @@ void sceKernelExitThread(int);
 inline void *New(unsigned size, int align)
 {
     unsigned n = size;
-    return Heap_NewOrFail(Heap_Get(0), n, 2, align, HEAP_FILE, 0x9D);
+    return Heap_NewOrFail(Heap_Get(HEAP_SOUND), n, 2, align, HEAP_FILE, 0x9D);
 }
 
 enum {
@@ -94,7 +94,7 @@ int SeVoice_Shutdown(void)
     do {
         if (*bufferPtr) {
             Holder h(i);
-            Heap_FreeOrFail(Heap_Get(0), *bufferPtr);
+            Heap_FreeOrFail(Heap_Get(HEAP_SOUND), *bufferPtr);
             *bufferPtr = 0;
             i = h.i;
         }

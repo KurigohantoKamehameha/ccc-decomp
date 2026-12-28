@@ -16,7 +16,7 @@ struct FieldState {
     void *vt;
     unsigned char skipNext;
 
-    static void operator delete(void *p) { Heap_FreeOrFail(Heap_Get(3), p); }
+    static void operator delete(void *p) { Heap_FreeOrFail(Heap_Get(HEAP_GAME), p); }
 };
 
 void *FieldState_Ctor(void *state, int skipNext)
@@ -39,7 +39,7 @@ void FieldState_Dtor(void *stateArg, int flags)
         state->vt = FlowState_vtable;
         if (flags & 1) {
             R<FieldState> holder(state);
-            Heap_FreeOrFail(Heap_Get(3), holder.p);
+            Heap_FreeOrFail(Heap_Get(HEAP_GAME), holder.p);
         }
     }
 }
@@ -111,7 +111,7 @@ template <class T> inline T *Make(NewNextStateR<T> &r)
 {
     T *z = 0;
     r.p = z;
-    void *m = Heap_NewTaggedOrFail(Heap_Get(3), sizeof(T), 2, 16, HEAP_FILE, 0x9E);
+    void *m = Heap_NewTaggedOrFail(Heap_Get(HEAP_GAME), sizeof(T), 2, 16, HEAP_FILE, 0x9E);
     T *res = r.p;
     if (m)
         res = new (m) T;

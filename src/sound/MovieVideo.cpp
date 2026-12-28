@@ -76,7 +76,7 @@ int MovieVideo_Release(MovieVideo *movieVideo)
             do {
                 if (At(((void **)movieVideo->frames), off)) {
                     Holder h(off, i);
-                    Heap_FreeOrFail(Heap_Get(3), At(((void **)movieVideo->frames), h.off));
+                    Heap_FreeOrFail(Heap_Get(HEAP_GAME), At(((void **)movieVideo->frames), h.off));
                     void **frames = ((void **)movieVideo->frames);
                     int offset = h.off;
                     i = h.i;
@@ -87,11 +87,11 @@ int MovieVideo_Release(MovieVideo *movieVideo)
                 off += 4;
             } while (i < movieVideo->frameCount);
         }
-        Heap_FreeOrFail(Heap_Get(3), ((void **)movieVideo->frames));
+        Heap_FreeOrFail(Heap_Get(HEAP_GAME), ((void **)movieVideo->frames));
         movieVideo->frames = (void *)0;
     }
     if (((void *)movieVideo->times)) {
-        Heap_FreeOrFail(Heap_Get(3), ((void *)movieVideo->times));
+        Heap_FreeOrFail(Heap_Get(HEAP_GAME), ((void *)movieVideo->times));
         movieVideo->times = (void *)0;
     }
     return 0;

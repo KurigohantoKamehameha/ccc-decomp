@@ -90,7 +90,7 @@ void FileSys_Init(void)
     config.maxPath = 0x80;
     func_0896DDD4(&config, &size);
     g_FileSysWork =
-        Heap_NewOrFail(Heap_Get(3), size, 3, 0x10, "p:/Game2/Fate/Fate/IePSPlib/System/ielib_objf.cpp", 0x6C);
+        Heap_NewOrFail(Heap_Get(HEAP_GAME), size, 3, 0x10, "p:/Game2/Fate/Fate/IePSPlib/System/ielib_objf.cpp", 0x6C);
     func_0896DF80(&config, g_FileSysWork, size);
     g_PowerCallbackId = scePowerRegisterCallback(-1, func_08979D34());
     Binder_Init();
@@ -117,9 +117,9 @@ void *File_LoadDirect(const char *path, int flags, int *outSize, int heap, void 
     if (Binder_GetFileSize((int)buf, (int)&size)) {
         return 0;
     }
-    if ((flags & 0x20000) && get && put)
+    if ((flags & FILE_CUSTOM_MEMORY) && get && put)
         buffer = get((unsigned int)size, 0x10);
-    else if (flags & 4)
+    else if (flags & FILE_AT_HEAP_END)
         buffer = Heap_NewTaggedOrFail(
             Heap_Get(heap), (unsigned int)size, 3, 0x10, "p:/Game2/Fate/Fate/IePSPlib/System/ielib_objf.cpp", 0xFF);
     else
@@ -128,9 +128,9 @@ void *File_LoadDirect(const char *path, int flags, int *outSize, int heap, void 
     Binder_LoadFile((void *)g_FileLoader, (int)buf, 0, size, (int)buffer, size);
     for (;;) {
         func_0897C300((void *)g_FileLoader, &state);
-        if (state == 2)
+        if (state == CRI_LOADER_COMPLETE)
             break;
-        if (state == 3) {
+        if (state == CRI_LOADER_ERROR) {
             return 0;
         }
         func_0896E640();
@@ -169,7 +169,7 @@ int File_Free(void *ptr)
 {
     ObjFileEntry *entry = g_ObjFileList.first;
     while (entry) {
-        if (entry->flags & 1) {
+        if (entry->flags & FILE_IS_PACK) {
             int i;
             for (i = 0; i < entry->pack.count; i++) {
                 if (ptr == PackFile_GetData(&entry->pack, i)) {
@@ -185,7 +185,7 @@ int File_Free(void *ptr)
                 Heap_FreeOrFail(Heap_Get(entry->heap), ptr);
                 ListLink_Remove((ListLink *)entry);
                 ListLink_Dtor(entry, 0);
-                Heap_FreeOrFail(Heap_Get(3), entry);
+                Heap_FreeOrFail(Heap_Get(HEAP_GAME), entry);
             ret0:
                 return 0;
             }
@@ -213,7 +213,7 @@ int File_ReadAsync(int fd, const char *name, int buffer, int offset, unsigned in
         return 1;
     for (;;) {
         func_0897C300((void *)fd, &state);
-        if (state == 2)
+        if (state == CRI_LOADER_COMPLETE)
             break;
         func_0896E640();
         sceKernelDelayThread(10000);
@@ -227,7 +227,7 @@ int File_GetReadSize(int loader)
     long long readSize;
     int state;
     func_0897C300((void *)loader, &state);
-    if (state == 2) {
+    if (state == CRI_LOADER_COMPLETE) {
         func_0897C370(loader, &readSize);
         return (int)readSize;
     }
@@ -240,7 +240,7 @@ void File_WaitClose(int loader)
     for (;;) {
         int state;
         func_0897C300((void *)loader, &state);
-        if (!state)
+        if (state == CRI_LOADER_STOPPED)
             break;
         func_0896E640();
         sceKernelDelayThread(10000);
@@ -252,7 +252,7 @@ typedef int (*Fn)(int);
 int File_PickHeap(int heap, int path)
 {
     if (heap == -1) {
-        heap = 3;
+        heap = HEAP_GAME;
         if ((*(Fn *)&g_FileHeapPicker))
             heap = (*(Fn *)&g_FileHeapPicker)(path);
     }

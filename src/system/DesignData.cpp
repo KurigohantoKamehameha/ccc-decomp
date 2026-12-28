@@ -80,7 +80,7 @@ DesignMarker *DesignData_FindStartMarker(DesignData *designData, int id)
 {
     int i;
     for (i = 0; i < designData->markerCount; i++) {
-        if ((designData->markers[i].flags & 0x40) && designData->markers[i].id == id)
+        if ((designData->markers[i].flags & DESIGN_MARKER_START) && designData->markers[i].id == id)
             return &designData->markers[i];
     }
     return 0;
@@ -90,7 +90,7 @@ DesignMarker *DesignData_FindMarker(DesignData *designData, int id)
 {
     int i;
     for (i = 0; i < designData->markerCount; i++) {
-        if (!(designData->markers[i].flags & 0x40) && (short)(designData->markers[i].id & 0xFFFF) == id)
+        if (!(designData->markers[i].flags & DESIGN_MARKER_START) && (short)(designData->markers[i].id & 0xFFFF) == id)
             return &designData->markers[i];
     }
     return 0;
@@ -100,7 +100,7 @@ DesignMarker *DesignData_FindScriptMarker(DesignData *designData, int id)
 {
     int i;
     for (i = 0; i < designData->markerCount; i++) {
-        if (designData->markers[i].script != -1 && !(designData->markers[i].flags & 0x40) &&
+        if (designData->markers[i].script != -1 && !(designData->markers[i].flags & DESIGN_MARKER_START) &&
             id == (short)(designData->markers[i].script & 0xFFFF))
             return &designData->markers[i];
     }
@@ -111,7 +111,7 @@ DesignMarker *DesignData_FindMarkerByData(DesignData *designData, int id)
 {
     int i;
     for (i = 0; i < designData->markerCount; i++) {
-        if (!(designData->markers[i].flags & 0x40) && (designData->markers[i].id >> 16) == id)
+        if (!(designData->markers[i].flags & DESIGN_MARKER_START) && (designData->markers[i].id >> 16) == id)
             return &designData->markers[i];
     }
     return 0;

@@ -8,6 +8,7 @@
 #include "game/save_data_params.h"
 #include "game/save_dialog_funcs.h"
 #include "game/vfpu_funcs.h"
+#include "game/utility_status.h"
 
 extern "C" {
 int sceUtilitySavedataGetStatus(void);
@@ -18,9 +19,9 @@ extern int sceUtilitySavedataUpdate(int);
 
 SaveDialog *SaveDialog_Ctor(SaveDialog *saveDialog)
 {
-    saveDialog->info = Heap_NewOrFail(Heap_Get(3), 0x67418, 2, 4, HEAP_FILE, 0x9D);
+    saveDialog->info = Heap_NewOrFail(Heap_Get(HEAP_GAME), 0x67418, 2, 4, HEAP_FILE, 0x9D);
     memset(saveDialog->info, 0, 0x67418);
-    saveDialog->mode = -1;
+    saveDialog->mode = SAVE_DIALOG_NONE;
     saveDialog->active = 0;
     saveDialog->done = 0;
     saveDialog->icon0Buffer = 0;
@@ -52,7 +53,7 @@ void SaveDialog_Dtor(SaveDialog *self, int flags)
     SaveDialog *dialog = self;
     if (dialog) {
         Holder holder(dialog, g);
-        void *heap = Heap_Get(3);
+        void *heap = Heap_Get(HEAP_GAME);
         dialog = holder.self;
         Heap_FreeOrFail(heap, dialog->info);
         SaveDialog_FreeIcons(holder.self);
@@ -67,22 +68,22 @@ void SaveDialog_Finish(SaveDialog *saveDialog)
 {
     if (!saveDialog->active)
         return;
-    if (saveDialog->mode == -1 || saveDialog->mode == 4)
+    if (saveDialog->mode == SAVE_DIALOG_NONE || saveDialog->mode == 4)
         return;
     switch (sceUtilitySavedataGetStatus()) {
-    case 1:
+    case UTILITY_STARTING:
         break;
-    case 2:
+    case UTILITY_RUNNING:
         saveDialog->done = 1;
         break;
-    case 3:
+    case UTILITY_QUIT:
         saveDialog->done = 0;
         sceUtilitySavedataShutdownStart();
         break;
-    case 4:
+    case UTILITY_FINISHED:
         break;
-    case 0:
-        saveDialog->mode = -1;
+    case UTILITY_NONE:
+        saveDialog->mode = SAVE_DIALOG_NONE;
         saveDialog->active = 0;
         SaveDialog_FreeIcons(saveDialog);
         break;
@@ -94,23 +95,23 @@ int SaveDialog_Start(SaveDialog *saveDialog, int mode)
     saveDialog->mode = mode;
     if (saveDialog->active)
         return 0;
-    if (saveDialog->mode == -1 || saveDialog->mode == 4)
+    if (saveDialog->mode == SAVE_DIALOG_NONE || saveDialog->mode == 4)
         return 0;
-    if (mode == 3)
+    if (mode == SAVE_DIALOG_LOAD_EXTRA)
         SaveData_InitExtraParams(saveDialog, (SaveDataParams *)saveDialog->params, mode);
     else
         SaveData_InitParams(saveDialog, (SaveDataParams *)saveDialog->params);
     switch (mode) {
-    case 0:
+    case SAVE_DIALOG_SAVE:
         SaveDialog_SetupSave(saveDialog, (SaveDataParams *)saveDialog->params);
         break;
-    case 1:
+    case SAVE_DIALOG_LOAD:
         SaveDialog_SetupLoad(saveDialog, saveDialog->params);
         break;
-    case 2:
+    case SAVE_DIALOG_DELETE:
         SaveDialog_SetupDelete(saveDialog, saveDialog->params);
         break;
-    case 3:
+    case SAVE_DIALOG_LOAD_EXTRA:
         SaveDialog_SetupLoad(saveDialog, saveDialog->params);
         break;
     default:
@@ -150,7 +151,7 @@ struct SaveFile {
 
 void SaveDialog_SetupSave(SaveDialog *saveDialog, SaveDataParams *params)
 {
-    params->mode = 5;
+    params->mode = SAVE_DATA_LIST_SAVE;
     sceVfpuMemcpy((unsigned int *)&((SaveFile *)saveDialog->info)->save, (const unsigned int *)&g_Save, 0x67418);
     SaveData_FormatSfo((int *)saveDialog, (int)params);
     sceVfpuMemset((unsigned char *)&saveDialog->dataBuffer, 0, 0x14);
@@ -184,14 +185,14 @@ void SaveDialog_SetupLoad(SaveDialog *saveDialog, void *paramsArg)
 {
     int unused = (int)saveDialog;
     SaveDataParams *params = (SaveDataParams *)paramsArg;
-    params->mode = 0x4;
+    params->mode = SAVE_DATA_LIST_LOAD;
 }
 
 void SaveDialog_SetupDelete(SaveDialog *saveDialog, void *paramsArg)
 {
     int unused = (int)saveDialog;
     SaveDataParams *params = (SaveDataParams *)paramsArg;
-    params->mode = 0x7;
+    params->mode = SAVE_DATA_LIST_DELETE;
 }
 
 void SaveDialog_FreeIcons(SaveDialog *saveDialog)

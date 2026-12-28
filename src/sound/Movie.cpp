@@ -121,36 +121,36 @@ int Movie_Shutdown(void)
     sceKernelDeleteThread(g_MovieReadThread);
     if (g_MovieRing) {
         MovieRing_Release(g_MovieRing);
-        Heap_FreeOrFail(Heap_Get(3), g_MovieRing);
+        Heap_FreeOrFail(Heap_Get(HEAP_GAME), g_MovieRing);
         g_MovieRing = 0;
     }
     if (g_MovieTime) {
         MovieTime_Release(g_MovieTime);
-        Heap_FreeOrFail(Heap_Get(3), g_MovieTime);
+        Heap_FreeOrFail(Heap_Get(HEAP_GAME), g_MovieTime);
         g_MovieTime = 0;
     }
     if (g_MovieAudio) {
         MovieAudio_Release((MovieAudio *)g_MovieAudio);
-        Heap_FreeOrFail(Heap_Get(3), g_MovieAudio);
+        Heap_FreeOrFail(Heap_Get(HEAP_GAME), g_MovieAudio);
         g_MovieAudio = 0;
     }
     if (g_MovieVideo) {
         MovieVideo_Release((MovieVideo *)g_MovieVideo);
-        Heap_FreeOrFail(Heap_Get(3), g_MovieVideo);
+        Heap_FreeOrFail(Heap_Get(HEAP_GAME), g_MovieVideo);
         g_MovieVideo = 0;
     }
     if (g_MovieSync) {
         MovieSync_Release((Sync *)g_MovieSync);
-        Heap_FreeOrFail(Heap_Get(3), g_MovieSync);
+        Heap_FreeOrFail(Heap_Get(HEAP_GAME), g_MovieSync);
         g_MovieSync = 0;
     }
     if (g_MovieAccessUnits) {
-        Heap_FreeOrFail(Heap_Get(3), g_MovieAccessUnits);
+        Heap_FreeOrFail(Heap_Get(HEAP_GAME), g_MovieAccessUnits);
         g_MovieAccessUnits = 0;
     }
     if (g_MovieHasAudio == 1) {
         if (g_MovieAtracEsBuffer) {
-            Heap_FreeOrFail(Heap_Get(3), g_MovieAtracEsBuffer);
+            Heap_FreeOrFail(Heap_Get(HEAP_GAME), g_MovieAtracEsBuffer);
             g_MovieAtracEsBuffer = 0;
         }
     }
@@ -176,11 +176,11 @@ int Movie_Shutdown(void)
         sceMpegFinish();
     }
     if (g_MovieMpegWork) {
-        Heap_FreeOrFail(Heap_Get(3), g_MovieMpegWork);
+        Heap_FreeOrFail(Heap_Get(HEAP_GAME), g_MovieMpegWork);
         g_MovieMpegWork = 0;
     }
     if (g_MovieRingBuffer) {
-        Heap_FreeOrFail(Heap_Get(3), g_MovieRingBuffer);
+        Heap_FreeOrFail(Heap_Get(HEAP_GAME), g_MovieRingBuffer);
         g_MovieRingBuffer = 0;
     }
     Movie_UnloadModules();
@@ -451,9 +451,9 @@ int Movie_Init(const char *name)
     memSize = sceMpegQueryMemSize(0);
     if (memSize < 0)
         goto fail;
-    if (!(g_MovieRingBuffer = Heap_NewOrFail(Heap_Get(3), ringSize, 2, 0x10, HEAP_FILE, 0x9D)))
+    if (!(g_MovieRingBuffer = Heap_NewOrFail(Heap_Get(HEAP_GAME), ringSize, 2, 0x10, HEAP_FILE, 0x9D)))
         goto fail;
-    if (!(g_MovieMpegWork = Heap_NewOrFail(Heap_Get(3), memSize, 2, 0x10, HEAP_FILE, 0x9D)))
+    if (!(g_MovieMpegWork = Heap_NewOrFail(Heap_Get(HEAP_GAME), memSize, 2, 0x10, HEAP_FILE, 0x9D)))
         goto fail;
     if (sceMpegRingbufferConstruct(
             &g_MovieMpegRing, RING_PACKETS, g_MovieRingBuffer, ringSize, (void *)Movie_ReadSectors, &D_08ADFD40))
@@ -483,40 +483,40 @@ int Movie_Init(const char *name)
     if (g_MovieHasAudio == 1) {
         if (sceMpegQueryAtracEsSize(&g_MovieMpeg, &esSize, &outSize))
             goto fail;
-        g_MovieAtracEsBuffer = Heap_NewOrFail(Heap_Get(3), esSize, 2, 0x40, HEAP_FILE, 0x9D);
+        g_MovieAtracEsBuffer = Heap_NewOrFail(Heap_Get(HEAP_GAME), esSize, 2, 0x40, HEAP_FILE, 0x9D);
         if (!g_MovieAtracEsBuffer)
             goto fail;
         if (sceMpegInitAu(&g_MovieMpeg, g_MovieAtracEsBuffer, &g_MovieAtracAu))
             goto fail;
     }
-    accessUnits = g_MovieAccessUnits = Heap_NewOrFail(Heap_Get(3), 0x10, 2, 0x10, HEAP_FILE, 0x9D);
+    accessUnits = g_MovieAccessUnits = Heap_NewOrFail(Heap_Get(HEAP_GAME), 0x10, 2, 0x10, HEAP_FILE, 0x9D);
     if (!accessUnits)
         goto fail;
     MovieVideo_SetSize((MovieVideo *)accessUnits, (int)g_MovieStreams[0], (int)&g_MovieAvcAu, (int)g_MovieStreams[1],
         (int)&g_MovieAtracAu);
-    sync = g_MovieSync = (MovieSync *)Heap_NewOrFail(Heap_Get(3), 8, 2, 0x10, HEAP_FILE, 0x9D);
+    sync = g_MovieSync = (MovieSync *)Heap_NewOrFail(Heap_Get(HEAP_GAME), 8, 2, 0x10, HEAP_FILE, 0x9D);
     if (!sync)
         goto fail;
     MovieSync_Init((MovieSync *)sync);
-    movieVideo = g_MovieVideo = (MovieVideo *)Heap_NewOrFail(Heap_Get(3), 0x40, 2, 0x10, HEAP_FILE, 0x9D);
+    movieVideo = g_MovieVideo = (MovieVideo *)Heap_NewOrFail(Heap_Get(HEAP_GAME), 0x40, 2, 0x10, HEAP_FILE, 0x9D);
     if (!movieVideo)
         goto fail;
     if (Movie_InitFrameBuffer((MovieVideo *)movieVideo, &g_MovieMpeg, 4, g_MovieAvcMode.pixelMode, (int)g_MovieSync) <
         0)
         goto fail;
     if (g_MovieHasAudio == 1) {
-        audio = g_MovieAudio = (MovieAudio *)Heap_NewOrFail(Heap_Get(3), 0x28, 2, 0x10, HEAP_FILE, 0x9D);
+        audio = g_MovieAudio = (MovieAudio *)Heap_NewOrFail(Heap_Get(HEAP_GAME), 0x28, 2, 0x10, HEAP_FILE, 0x9D);
         if (!audio)
             goto fail;
         if (MovieAudio_Init((MovieAudio *)audio, outSize, 4, (int)g_MovieSync) < 0)
             goto fail;
     }
-    ring = g_MovieRing = (MovieRing *)Heap_NewOrFail(Heap_Get(3), 0x10, 2, 0x10, HEAP_FILE, 0x9D);
+    ring = g_MovieRing = (MovieRing *)Heap_NewOrFail(Heap_Get(HEAP_GAME), 0x10, 2, 0x10, HEAP_FILE, 0x9D);
     if (!ring)
         goto fail;
     if (MovieRing_Setup((MovieRing *)ring, (int)&g_MovieMpegRing, (int)g_MovieSync) < 0)
         goto fail;
-    movieTime = g_MovieTime = (MovieTime *)Heap_NewOrFail(Heap_Get(3), 0x20, 2, 0x10, HEAP_FILE, 0x9D);
+    movieTime = g_MovieTime = (MovieTime *)Heap_NewOrFail(Heap_Get(HEAP_GAME), 0x20, 2, 0x10, HEAP_FILE, 0x9D);
     if (!movieTime)
         goto fail;
     if (MovieTime_Init((MovieTime *)movieTime, (int)g_MovieVideo, (int)g_MovieAudio, 6) < 0)
@@ -759,7 +759,7 @@ int Movie_InitFrameBuffer(MovieVideo *movieVideo, void *mpeg, int count, int for
     movieVideo->sema = sceKernelCreateSema("lockSema", 0, 1, 1, 0);
     movieVideo->event = sceKernelCreateEventFlag("display_delay_flag", 0x200, 0, 0);
     movieVideo->frames =
-        (void *)((void **)Heap_NewOrFail(Heap_Get(3), movieVideo->frameCount * 4, 2, 0x10, HEAP_FILE, 0x9D));
+        (void *)((void **)Heap_NewOrFail(Heap_Get(HEAP_GAME), movieVideo->frameCount * 4, 2, 0x10, HEAP_FILE, 0x9D));
     if (!((void **)movieVideo->frames)) {
         ret = -1;
         goto fail;
@@ -770,7 +770,7 @@ int Movie_InitFrameBuffer(MovieVideo *movieVideo, void *mpeg, int count, int for
     if (ret)
         goto fail;
     for (i = 0; i < movieVideo->frameCount; i++) {
-        ((void **)movieVideo->frames)[i] = Heap_NewOrFail(Heap_Get(3), size, 2, 0x40, HEAP_FILE, 0x9D);
+        ((void **)movieVideo->frames)[i] = Heap_NewOrFail(Heap_Get(HEAP_GAME), size, 2, 0x40, HEAP_FILE, 0x9D);
         if (!((void **)movieVideo->frames)[i]) {
             ret = -1;
             goto fail;
@@ -781,7 +781,8 @@ int Movie_InitFrameBuffer(MovieVideo *movieVideo, void *mpeg, int count, int for
         if (ret)
             goto fail;
     }
-    movieVideo->times = (void *)(Heap_NewOrFail(Heap_Get(3), movieVideo->frameCount * 4, 2, 0x10, HEAP_FILE, 0x9D));
+    movieVideo->times =
+        (void *)(Heap_NewOrFail(Heap_Get(HEAP_GAME), movieVideo->frameCount * 4, 2, 0x10, HEAP_FILE, 0x9D));
     if (!((void *)movieVideo->times)) {
         ret = -1;
         goto fail;
@@ -802,15 +803,15 @@ fail:
     if (((void **)movieVideo->frames)) {
         for (i = 0; i < movieVideo->frameCount; i++) {
             if (((void **)movieVideo->frames)[i]) {
-                Heap_FreeOrFail(Heap_Get(3), ((void **)movieVideo->frames)[i]);
+                Heap_FreeOrFail(Heap_Get(HEAP_GAME), ((void **)movieVideo->frames)[i]);
                 ((void **)movieVideo->frames)[i] = 0;
             }
         }
-        Heap_FreeOrFail(Heap_Get(3), ((void **)movieVideo->frames));
+        Heap_FreeOrFail(Heap_Get(HEAP_GAME), ((void **)movieVideo->frames));
         movieVideo->frames = (void *)0;
     }
     if (((void *)movieVideo->times)) {
-        Heap_FreeOrFail(Heap_Get(3), ((void *)movieVideo->times));
+        Heap_FreeOrFail(Heap_Get(HEAP_GAME), ((void *)movieVideo->times));
         movieVideo->times = (void *)0;
     }
 end:

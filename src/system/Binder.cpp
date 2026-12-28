@@ -59,16 +59,16 @@ void Binder_Init(void)
     char *name2 = "disc0:/PSP_GAME/INSDIR/GAME.DNS";
     func_0897A1B0(Dns_SetKey, ".DNS");
     func_089701E4(a, name1, c, name2, &size);
-    work =
-        Heap_NewTaggedOrFail(Heap_Get(3), size, 2, 0x10, "p:/Game2/Fate/Fate/IePSPlib/System/ielib_binder.cpp", 0xB0);
+    work = Heap_NewTaggedOrFail(
+        Heap_Get(HEAP_GAME), size, 2, 0x10, "p:/Game2/Fate/Fate/IePSPlib/System/ielib_binder.cpp", 0xB0);
     for (;;) {
         if (!func_08973ADC(a, name1, c, name2, work, size, &need))
             break;
     }
-    Heap_FreeOrFail(Heap_Get(3), work);
+    Heap_FreeOrFail(Heap_Get(HEAP_GAME), work);
     size = need;
-    binder->work =
-        (int)Heap_NewOrFail(Heap_Get(6), size, 3, 0x10, "p:/Game2/Fate/Fate/IePSPlib/System/ielib_binder.cpp", 0xC7);
+    binder->work = (int)Heap_NewOrFail(
+        Heap_Get(HEAP_CRI), size, 3, 0x10, "p:/Game2/Fate/Fate/IePSPlib/System/ielib_binder.cpp", 0xC7);
     binder->workSize = size;
     func_0896F974(binder, size);
 }
@@ -117,7 +117,7 @@ int Binder_LoadFile(void *x, int a, long long b, long long c, int d, long long e
 int Binder_IsDiscReady(void)
 {
     int status = sceUmdGetDriveStat();
-    if ((status & 0x20) && !(status & 5))
+    if ((status & UMD_READY) && !(status & (UMD_CHANGED | UMD_NOT_PRESENT)))
         return 1;
     return 0;
 }
@@ -131,9 +131,9 @@ int Binder_CheckLoader(void)
     int busy;
     binder->errorKind = 0;
     func_089717E4(binder->bindId, &status);
-    if (status == 6)
+    if (status == CRI_BINDER_ERROR)
         binder->errorKind = 2;
-    else if (binder->bindState == 2) {
+    else if (binder->bindState == BINDER_SAVED_DATA) {
         func_08973B44(binder->bindId, &busy);
         if (busy == 0) {
             func_08971000(binder->bindId, &v);
@@ -192,7 +192,7 @@ int Binder_Unbind(void)
         result = criFsBinder_Unbind(binder->bindId);
         if (!result) {
             binder->bindId = 0;
-            binder->bindState = 0;
+            binder->bindState = BINDER_NONE;
             binder->usesSaved = 0;
         }
     }
@@ -203,16 +203,16 @@ void Binder_RequestSwitch(unsigned char flag)
 {
     Binder *binder = Binder_Get();
     if (flag) {
-        if (binder->bindState != 2) {
-            binder->switching = 2;
-            binder->bindState = 0;
-            binder->switchState = binder->usesSaved ? 2 : 1;
+        if (binder->bindState != BINDER_SAVED_DATA) {
+            binder->switching = BINDER_SAVED_DATA;
+            binder->bindState = BINDER_NONE;
+            binder->switchState = binder->usesSaved ? BINDER_SWITCH_REOPEN : BINDER_SWITCH_OPEN;
         }
     } else {
-        if (binder->bindState != 1) {
-            binder->switching = 1;
-            binder->bindState = 0;
-            binder->switchState = binder->usesSaved ? 2 : 1;
+        if (binder->bindState != BINDER_DISC) {
+            binder->switching = BINDER_DISC;
+            binder->bindState = BINDER_NONE;
+            binder->switchState = binder->usesSaved ? BINDER_SWITCH_REOPEN : BINDER_SWITCH_OPEN;
         }
     }
     Binder_WaitSwitch();
@@ -224,46 +224,46 @@ void Binder_UpdateSwitch(void)
     if (!binder->switching)
         return;
     switch (binder->switchState) {
-    case 0:
+    case BINDER_SWITCH_IDLE:
         break;
-    case 1:
+    case BINDER_SWITCH_OPEN:
         if (Binder_Unbind() == 0) {
             int result;
-            if (binder->switching != 2)
+            if (binder->switching != BINDER_SAVED_DATA)
                 result = Install_OpenDiscDns();
             else
                 result = Install_OpenSavedDns();
             if (result == 0) {
                 binder->errorShown = 0;
-                binder->switchState = 3;
+                binder->switchState = BINDER_SWITCH_WAIT;
             }
         }
         break;
-    case 2:
-        if (binder->switching != 2)
+    case BINDER_SWITCH_REOPEN:
+        if (binder->switching != BINDER_SAVED_DATA)
             func_08970EB4((void *)binder->bindId, 2);
         else
             func_08970BF0((void *)binder->bindId);
         binder->errorShown = 0;
-        binder->switchState = 3;
+        binder->switchState = BINDER_SWITCH_WAIT;
         break;
-    case 3:
-        if (binder->bindState == 0) {
+    case BINDER_SWITCH_WAIT:
+        if (binder->bindState == BINDER_NONE) {
             int status;
             func_089717E4((int)((void *)binder->bindId), &status);
-            if (status == 2) {
-                if (binder->switching == 1) {
-                    binder->bindState = 1;
-                } else if (binder->switching == 2) {
+            if (status == CRI_BINDER_COMPLETE) {
+                if (binder->switching == BINDER_DISC) {
+                    binder->bindState = BINDER_DISC;
+                } else if (binder->switching == BINDER_SAVED_DATA) {
                     int tmp;
                     func_08973B44((int)((void *)binder->bindId), &tmp);
-                    binder->bindState = 2;
-                    binder->switchState = 0;
+                    binder->bindState = BINDER_SAVED_DATA;
+                    binder->switchState = BINDER_SWITCH_IDLE;
                 }
-                binder->switching = 0;
+                binder->switching = BINDER_NONE;
                 binder->usesSaved = 1;
-            } else if (status == 6) {
-                binder->switchState = !binder->usesSaved ? 1 : 2;
+            } else if (status == CRI_BINDER_ERROR) {
+                binder->switchState = !binder->usesSaved ? BINDER_SWITCH_OPEN : BINDER_SWITCH_REOPEN;
             }
         }
         break;
@@ -277,9 +277,9 @@ void Binder_InitGlobal(void)
     g_Binder.workSize = 0;
     g_Binder.bindId = 0;
     g_Binder.f10 = 0;
-    g_Binder.bindState = 0;
-    g_Binder.switching = 0;
-    g_Binder.switchState = 0;
+    g_Binder.bindState = BINDER_NONE;
+    g_Binder.switching = BINDER_NONE;
+    g_Binder.switchState = BINDER_SWITCH_IDLE;
     g_Binder.usesSaved = 0;
     g_Binder.errorKind = 0;
     g_Binder.errorShown = 0;

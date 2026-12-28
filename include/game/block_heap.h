@@ -3,6 +3,11 @@
 
 #include "game/vec.h"
 
+enum BlockFlag {
+    BLOCK_USED = 0x1,
+    BLOCK_FROM_END = 0x2
+};
+
 typedef struct BlockHeapBlock {
     unsigned int guard[4];
     int size;

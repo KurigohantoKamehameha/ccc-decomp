@@ -2,6 +2,22 @@
 #define GAME_LOAD_SCREEN_H
 
 
+// By default the icon only appears after LOAD_SCREEN_DELAY frames of loading.
+enum LoadScreenMode {
+    LOAD_SCREEN_DELAYED = 0,
+    LOAD_SCREEN_AT_ONCE = 1,
+    LOAD_SCREEN_ALWAYS = 2
+};
+
+enum LoadScreenFlag {
+    LOAD_SCREEN_NO_DELAY = 0x1,
+    LOAD_SCREEN_FORCED = 0x2
+};
+
+enum LoadScreenDelay {
+    LOAD_SCREEN_DELAY = 150
+};
+
 typedef struct LoadScreen {
     char pad0[0x34];
     unsigned char done;

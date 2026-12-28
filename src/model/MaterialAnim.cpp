@@ -21,7 +21,7 @@ void MaterialAnim_Dtor(void *anim, int flag)
     if (anim) {
         MaterialAnim_Release((MaterialAnim *)anim);
         if (flag & 1)
-            Heap_FreeOrFail(Heap_Get(3), anim);
+            Heap_FreeOrFail(Heap_Get(HEAP_GAME), anim);
     }
 }
 
@@ -41,7 +41,7 @@ void MaterialAnim_LoadFile(MaterialAnim *materialAnim, char *src)
 
 void MaterialAnim_LoadFileMode4(MaterialAnim *materialAnim, char *src)
 {
-    materialAnim->data = File_Load(src, 4, 0, -1, 0, 0);
+    materialAnim->data = File_Load(src, FILE_AT_HEAP_END, 0, -1, 0, 0);
     MaterialAnim_Relocate(materialAnim);
 }
 

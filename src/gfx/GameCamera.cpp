@@ -2062,19 +2062,19 @@ inline unsigned char Off(int v)
 
 FORCE_INLINE void TurnByPad(GameCamera *cam, float yaw, int dir)
 {
-    if (Off(g_Pad.btn[7].pressed) && Off(g_Pad.btn[6].pressed)) {
+    if (Off(g_Pad.btn[PAD_R].pressed) && Off(g_Pad.btn[PAD_L].pressed)) {
         cam->goalYaw = yaw + 3.1415927f;
         cam->flags |= CAMERA_TURNING_BEHIND_ACTOR;
         cam->flags |= CAMERA_TURNED_BY_PLAYER;
     } else {
-        if (Off(g_Pad.btn[7].pressed)) {
+        if (Off(g_Pad.btn[PAD_R].pressed)) {
             cam->angles.y -= g_CameraParams->fieldTurnSpeed * 0.017453292f * (float)dir;
             if (cam->angles.y <= -6.2831855f)
                 cam->angles.y += 6.2831855f;
             cam->flags &= ~CAMERA_TURNING_BEHIND_ACTOR;
             cam->flags |= CAMERA_TURNED_BY_PLAYER;
         }
-        if (Off(g_Pad.btn[6].pressed)) {
+        if (Off(g_Pad.btn[PAD_L].pressed)) {
             cam->angles.y += g_CameraParams->fieldTurnSpeed * 0.017453292f * (float)dir;
             if (cam->angles.y >= 6.2831855f)
                 cam->angles.y -= 6.2831855f;

@@ -36,19 +36,19 @@ void Heap_InitAll(
 void *Heap_Get(int index)
 {
     void *heap = 0;
-    if (index == 0)
+    if (index == HEAP_SOUND)
         heap = g_HeapSound;
-    if (index == 1)
+    if (index == HEAP_NEW_WORK)
         heap = g_HeapNewWork;
-    if (index == 2)
+    if (index == HEAP_SYSTEM)
         heap = g_HeapSystem;
-    if (index == 3)
+    if (index == HEAP_GAME)
         heap = g_HeapGame;
-    if (index == 4)
+    if (index == HEAP_MASTER)
         heap = g_HeapMaster;
-    if (index == 5)
+    if (index == HEAP_SERVANT)
         heap = g_HeapServant;
-    if (index == 6)
+    if (index == HEAP_CRI)
         heap = g_HeapCri;
     return heap;
 }

@@ -60,6 +60,7 @@
 #include "game/time_icon_funcs.h"
 #include "game/field_scene.h"
 #include "game/sound.h"
+#include "game/heap_funcs.h"
 
 extern "C" {
 extern char D_08A29678[1];
@@ -140,12 +141,17 @@ void Game_ReleaseAll(void)
     Field_ReleaseLists();
 }
 
+enum {
+    POWER_SUSPENDING = 0x10000,
+    POWER_RESUMED = 0x40000
+};
+
 unsigned int Game_OnPowerEvent(unsigned int arg, unsigned int flags)
 {
-    if ((flags & 0x10000) != 0) {
+    if ((flags & POWER_SUSPENDING) != 0) {
         Battle_RequestSuspend();
     }
-    if ((flags & 0x40000) != 0) {
+    if ((flags & POWER_RESUMED) != 0) {
         Battle_RequestResume();
     }
     return 0;
@@ -161,32 +167,32 @@ int Game_PickFileHeap(void *name)
     switch (g_Save.playerId) {
     case 0:
         if (HasFlag(name, D_08A29678, 4))
-            return 4;
+            return HEAP_MASTER;
         break;
     case 1:
         if (HasFlag(name, D_08A29688, 4))
-            return 4;
+            return HEAP_MASTER;
         break;
     }
     switch (g_Save.servantId) {
     case CHARA_SABER:
         if (HasFlag(name, D_08A29698, 5))
-            return 5;
+            return HEAP_SERVANT;
         break;
     case CHARA_ARCHER:
         if (HasFlag(name, D_08A296AC, 5))
-            return 5;
+            return HEAP_SERVANT;
         break;
     case CHARA_CASTER:
         if (HasFlag(name, D_08A296C0, 5))
-            return 5;
+            return HEAP_SERVANT;
         break;
     case CHARA_GILGAMESH:
         if (HasFlag(name, D_08A296D4, 4))
-            return 5;
+            return HEAP_SERVANT;
         break;
     }
-    return 3;
+    return HEAP_GAME;
 }
 
 void Game_LoadInitDataStub(void)
@@ -309,7 +315,7 @@ void Game_Frame(void)
         Pad_Update(&g_Pad);
         Game_SetCatchUpStep(0);
         CharaPack_UpdateAll();
-        Task_RunAll(g_RootTask, 0);
+        Task_RunAll(g_RootTask, TASK_UPDATE);
         EffectSystem_Update(1.0f);
     } else {
         int i;
@@ -318,14 +324,14 @@ void Game_Frame(void)
             Game_SetCatchUpStep(1 - i);
             GfxCmd_ResetLists();
             CharaPack_UpdateAll();
-            Task_RunAll(g_RootTask, 0);
+            Task_RunAll(g_RootTask, TASK_UPDATE);
         }
         EffectSystem_Update(2.0f);
         Gfx_ClearLostFrames();
     }
     if (g_Camera)
         GameCamera_ApplyViewport(g_Camera, 0);
-    Task_RunAll(g_RootTask, 1);
+    Task_RunAll(g_RootTask, TASK_DRAW);
     Game_FrameStub();
     Frame_End();
 }
@@ -334,7 +340,7 @@ void Game_Main(void)
 {
     func_08988230();
     Game_InitSystem();
-    Pak_Request("pack/PRELOAD", 2, -1, 0, 0);
+    Pak_Request("pack/PRELOAD", FILE_PRELOAD, -1, 0, 0);
     while (Pak_PendingCount()) {
         FileTask_Update();
         sceKernelDelayThread(10000);

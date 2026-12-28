@@ -3,6 +3,15 @@
 
 #include "game/vec.h"
 
+// LOAD_EXTRA reads the first game's save for its clear bonus.
+enum SaveDialogMode {
+    SAVE_DIALOG_NONE = -1,
+    SAVE_DIALOG_SAVE = 0,
+    SAVE_DIALOG_LOAD = 1,
+    SAVE_DIALOG_DELETE = 2,
+    SAVE_DIALOG_LOAD_EXTRA = 3
+};
+
 typedef struct SaveDialog {
     void *info;
     int mode;

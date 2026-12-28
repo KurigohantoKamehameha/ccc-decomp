@@ -28,7 +28,7 @@ int MovieSync_Init(MovieSync *movieSync)
 {
     int result;
     movieSync->buffer = 0;
-    movieSync->buffer = new (3) MovieFlags;
+    movieSync->buffer = new (HEAP_GAME) MovieFlags;
     if (!((MovieFlags *)movieSync->buffer))
         result = -1;
     else {
@@ -41,7 +41,7 @@ int MovieSync_Init(MovieSync *movieSync)
     sceKernelDeleteEventFlag(movieSync->flag);
     if (((MovieFlags *)movieSync->buffer)) {
         MovieFlags_Release(((MovieFlags *)movieSync->buffer));
-        Heap_FreeOrFail(Heap_Get(3), ((MovieFlags *)movieSync->buffer));
+        Heap_FreeOrFail(Heap_Get(HEAP_GAME), ((MovieFlags *)movieSync->buffer));
         movieSync->buffer = 0;
     }
 done:
@@ -61,7 +61,7 @@ int MovieSync_Release(Sync *syncArg)
     if (buf != 0) {
         R<MovieSync> holder((MovieSync *)syncArg);
         MovieFlags_Release((MovieFlags *)buf);
-        Heap_FreeOrFail(Heap_Get(3), holder.p->buffer);
+        Heap_FreeOrFail(Heap_Get(HEAP_GAME), holder.p->buffer);
         syncArg = (Sync *)holder.p;
         ((MovieSync *)syncArg)->buffer = 0;
     }

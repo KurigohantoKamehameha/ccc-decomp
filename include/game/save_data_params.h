@@ -1,6 +1,14 @@
 #ifndef GAME_SAVE_DATA_PARAMS_H
 #define GAME_SAVE_DATA_PARAMS_H
 
+// Values of the PSP's save data dialog
+enum SaveDataMode {
+    SAVE_DATA_LIST_LOAD = 4,
+    SAVE_DATA_LIST_SAVE = 5,
+    SAVE_DATA_LIST_DELETE = 7,
+    SAVE_DATA_FOCUS_LATEST = 3
+};
+
 typedef struct SaveDataFile {
     void *buffer;
     int bufferSize;

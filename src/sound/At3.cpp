@@ -9,7 +9,7 @@ int sceKernelWaitThreadEnd(int, int);
 inline void *New(unsigned size, int align)
 {
     unsigned n = size;
-    return Heap_NewOrFail(Heap_Get(0), n, 2, align, HEAP_FILE, 0x9D);
+    return Heap_NewOrFail(Heap_Get(HEAP_SOUND), n, 2, align, HEAP_FILE, 0x9D);
 }
 
 int At3_Init(void)
@@ -36,11 +36,11 @@ int At3_Shutdown(void)
             sceKernelWaitThreadEnd(g_At3Threads[index], 0);
         }
         if (g_At3StreamBuffers[index] != 0) {
-            Heap_FreeOrFail(Heap_Get(0), g_At3StreamBuffers[index]);
+            Heap_FreeOrFail(Heap_Get(HEAP_SOUND), g_At3StreamBuffers[index]);
             g_At3StreamBuffers[index] = 0;
         }
         if (g_At3OutputBuffers[index] != 0) {
-            Heap_FreeOrFail(Heap_Get(0), g_At3OutputBuffers[index]);
+            Heap_FreeOrFail(Heap_Get(HEAP_SOUND), g_At3OutputBuffers[index]);
             g_At3OutputBuffers[index] = 0;
         }
         index += 1;

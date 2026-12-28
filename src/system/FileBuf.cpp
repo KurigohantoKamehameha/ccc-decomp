@@ -28,7 +28,7 @@ void FileBuf_Load(FileRef *ref, int name)
 {
     if (!(ref->data != 0)) {
         FileRef_Load(name, ref, (int)((char *)&ref->size));
-        ref->flags = (ref->flags | 1);
+        ref->flags = (ref->flags | FILE_REF_OWNS_DATA);
     }
 }
 
@@ -36,8 +36,8 @@ void FileBuf_Release(FileBuffer *buf)
 {
     if (buf->data != 0) {
         int flags = buf->flags;
-        if (flags & 1) {
-            buf->flags = flags & ~1;
+        if (flags & FILE_REF_OWNS_DATA) {
+            buf->flags = flags & ~FILE_REF_OWNS_DATA;
             FileRef_Free((FileRef *)buf);
         }
     }

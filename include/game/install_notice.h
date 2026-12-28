@@ -5,6 +5,13 @@
 
 #include "game/panel_surface.h"
 
+enum InstallNoticeState {
+    INSTALL_NOTICE_CLOSED = 0,
+    INSTALL_NOTICE_OPENING = 1,
+    INSTALL_NOTICE_OPEN = 2,
+    INSTALL_NOTICE_CLOSING = 3
+};
+
 typedef struct InstallNotice {
     char pad0[0x34];
     unsigned char done;

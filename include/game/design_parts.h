@@ -3,6 +3,10 @@
 
 #include "game/vec.h"
 
+enum DesignMarkerFlag {
+    DESIGN_MARKER_START = 0x40
+};
+
 typedef struct DesignModel {
     int w[7];
     short instances;

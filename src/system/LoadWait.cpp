@@ -8,6 +8,7 @@
 #include "game/task.h"
 #include "game/task_funcs.h"
 #include "game/task_globals.h"
+#include "game/load_screen.h"
 
 bool LoadWait_Create(int *arg0)
 {
@@ -78,10 +79,10 @@ void LoadWait_Dtor(LoadWait *loadWait, int flag)
 
 void LoadWait_ShowScreen(void *loadWait)
 {
-    LoadScreen_SetMode(1);
+    LoadScreen_SetMode(LOAD_SCREEN_AT_ONCE);
 }
 
 void LoadWait_HideScreen(void *loadWait)
 {
-    LoadScreen_SetMode(0);
+    LoadScreen_SetMode(LOAD_SCREEN_DELAYED);
 }

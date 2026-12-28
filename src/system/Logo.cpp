@@ -48,7 +48,7 @@ int Logo_IsDone(void)
     if (g_Logo == 0) {
         return 0;
     }
-    return (g_Logo->flags & 1);
+    return (g_Logo->flags & LOGO_DONE);
 }
 
 Logo *Logo_Update(Logo *logo)
@@ -57,7 +57,7 @@ Logo *Logo_Update(Logo *logo)
     logo->vtable = Logo_vtable;
     Surface *surface = &logo->surface;
     Surface_Ctor(surface);
-    logo->step = 0;
+    logo->step = LOGO_START;
     logo->fadeFrom = 0;
     logo->fadeTo = 0;
     logo->timer = 0;
@@ -101,26 +101,26 @@ static inline bool FadeDone(const Logo *show)
 }
 
 extern "C" {
-extern const Timing g_LogoFrames[5];
+extern const Timing g_LogoFrames[LOGO_COUNT];
 }
 
 void Logo_UpdateTask(Logo *show)
 {
     switch (show->step) {
-    case 0:
-        show->step = 10;
+    case LOGO_START:
+        show->step = LOGO_FADE_IN;
         break;
-    case 10:
+    case LOGO_FADE_IN:
         Logo_StartFade(show, 0, 255, 15);
         ++show->step;
         break;
-    case 11:
+    case LOGO_WAIT_FADE_IN:
         if (FadeDone(show)) {
             show->timer = 0;
             ++show->step;
         }
         break;
-    case 12: {
+    case LOGO_SHOW: {
         const Timing &timing = g_LogoFrames[show->index];
         int wait = timing.wait;
         int hold = timing.hold;
@@ -128,22 +128,22 @@ void Logo_UpdateTask(Logo *show)
             ++show->step;
         break;
     }
-    case 13:
+    case LOGO_FADE_OUT:
         Logo_StartFade(show, 255, 0, 15);
         ++show->step;
         break;
-    case 14:
+    case LOGO_WAIT_FADE_OUT:
         if (FadeDone(show)) {
-            if (++show->index == 5) {
-                show->step = 20;
+            if (++show->index == LOGO_COUNT) {
+                show->step = LOGO_END;
             } else {
                 Surface_SetResource(&show->surface, g_LogoImages[show->index]);
-                show->step = 10;
+                show->step = LOGO_FADE_IN;
             }
         }
         break;
-    case 20:
-        show->flags |= 1;
+    case LOGO_END:
+        show->flags |= LOGO_DONE;
         break;
     }
     if (show->fadeTime < show->fadeLength) {
@@ -154,16 +154,16 @@ void Logo_UpdateTask(Logo *show)
         show->surface.color = (((unsigned int)opacity & 255) << 24) | (((color >> 16) & 255) << 16) |
                               (((color >> 8) & 255) << 8) | (color & 255);
     }
-    if (show->step == 12) {
+    if (show->step == LOGO_SHOW) {
         int wait = g_LogoFrames[show->index].wait;
         if ((!wait || show->timer >= wait) && Logo_IsSkipPressed())
-            show->step = 13;
+            show->step = LOGO_FADE_OUT;
     }
 }
 
 void Logo_Draw(Logo *logo)
 {
-    if (!((logo->flags & 1) != 0)) {
+    if (!((logo->flags & LOGO_DONE) != 0)) {
         Surface_Draw(&logo->surface);
     }
 }
@@ -181,7 +181,8 @@ void Logo_StartFade(Logo *logo, int fadeFrom, int fadeTo, int fadeLength)
 
 int Logo_IsSkipPressed(void)
 {
-    if (((g_Pad.btn[9].pressed == 0) & 0xFF) || ((g_Pad.btn[1].pressed == 0) & 0xFF)) {
+    if (((g_Pad.btn[PAD_CIRCLE].pressed == PAD_PRESSED) & 0xFF) ||
+        ((g_Pad.btn[PAD_START].pressed == PAD_PRESSED) & 0xFF)) {
         return 1;
     }
     return 0;

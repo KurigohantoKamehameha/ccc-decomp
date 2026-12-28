@@ -46,13 +46,13 @@ void GameFlow_SetOnOpened(GameFlow *gameFlow, int callback)
 
 void GameFlow_RequestNext(GameFlow *gameFlow)
 {
-    if (gameFlow->phase == 0x3) {
+    if (gameFlow->phase == SCENE_CLOSE) {
         return;
     }
-    if (gameFlow->phase == 0x4) {
+    if (gameFlow->phase == SCENE_CLOSING) {
         return;
     }
-    gameFlow->phase = 0x3;
+    gameFlow->phase = SCENE_CLOSE;
 }
 
 void GameFlow_SetLoadState(ScreenState *screenState, int (*fn)(void))
@@ -63,23 +63,23 @@ void GameFlow_SetLoadState(ScreenState *screenState, int (*fn)(void))
 
 void GameFlow_CloseLoadState(GameFlow *gameFlow)
 {
-    if (gameFlow->loadPhase == 0x3) {
+    if (gameFlow->loadPhase == SCENE_CLOSE) {
         return;
     }
-    if (gameFlow->loadPhase == 0x4) {
+    if (gameFlow->loadPhase == SCENE_CLOSING) {
         return;
     }
-    gameFlow->loadPhase = 0x3;
+    gameFlow->loadPhase = SCENE_CLOSE;
 }
 
 GameFlow *GameFlow_Ctor(GameFlow *gameFlow)
 {
     gameFlow->scene = 0;
-    gameFlow->phase = 0;
+    gameFlow->phase = SCENE_OPEN;
     gameFlow->onClose = 0;
     gameFlow->onOpened = 0;
     gameFlow->loadScene = 0;
-    gameFlow->loadPhase = 0;
+    gameFlow->loadPhase = SCENE_OPEN;
     return gameFlow;
 }
 
@@ -112,63 +112,63 @@ void GameFlow_Update(SceneMgr *sceneMgr)
 {
     if (sceneMgr->loadScene) {
         switch (sceneMgr->loadPhase) {
-        case 2:
+        case SCENE_RUNNING:
             sceneMgr->loadScene->Update();
             break;
-        case 0:
+        case SCENE_OPEN:
             if (sceneMgr->loadScene->Open()) {
                 sceneMgr->loadPhase++;
             }
             break;
-        case 1:
+        case SCENE_OPENING:
             if (sceneMgr->loadScene->UpdateOpen()) {
-                sceneMgr->loadPhase = 2;
+                sceneMgr->loadPhase = SCENE_RUNNING;
             }
             break;
-        case 3:
+        case SCENE_CLOSE:
             sceneMgr->loadScene->Close();
             sceneMgr->loadPhase++;
             break;
-        case 4:
+        case SCENE_CLOSING:
             if (sceneMgr->loadScene->UpdateClose()) {
                 if (sceneMgr->loadScene) {
                     delete sceneMgr->loadScene;
                     sceneMgr->loadScene = 0;
                 }
-                sceneMgr->loadPhase = 0;
+                sceneMgr->loadPhase = SCENE_OPEN;
             }
             break;
         }
     } else if (sceneMgr->scene) {
         switch (sceneMgr->phase) {
-        case 2:
+        case SCENE_RUNNING:
             sceneMgr->scene->Update();
             break;
-        case 0:
+        case SCENE_OPEN:
             if (sceneMgr->scene->Open()) {
                 sceneMgr->phase++;
             }
             break;
-        case 1:
+        case SCENE_OPENING:
             if (sceneMgr->scene->UpdateOpen()) {
                 if (sceneMgr->onOpened) {
                     sceneMgr->onOpened();
                 }
-                sceneMgr->phase = 2;
+                sceneMgr->phase = SCENE_RUNNING;
             }
             break;
-        case 3:
+        case SCENE_CLOSE:
             if (sceneMgr->onClose) {
                 sceneMgr->onClose();
             }
             sceneMgr->scene->Close();
             sceneMgr->phase++;
             break;
-        case 4:
+        case SCENE_CLOSING:
             if (sceneMgr->scene->UpdateClose()) {
                 Scene *next = sceneMgr->scene->NewNextState();
                 if (next) {
-                    sceneMgr->phase = 0;
+                    sceneMgr->phase = SCENE_OPEN;
                     if (sceneMgr->scene) {
                         delete sceneMgr->scene;
                         sceneMgr->scene = 0;
@@ -208,7 +208,7 @@ void *GameFlow_New(void)
 {
     A *z = 0;
     R r(z);
-    void *mem = Heap_NewTaggedOrFail(Heap_Get(3), 4, 2, 16, HEAP_FILE, 0x9E);
+    void *mem = Heap_NewTaggedOrFail(Heap_Get(HEAP_GAME), 4, 2, 16, HEAP_FILE, 0x9E);
     A *state = r.p;
     if (mem)
         state = new (mem) A;

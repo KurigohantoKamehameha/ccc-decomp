@@ -248,12 +248,12 @@ void Task_RunPriority(Task *task, int slot, int priority)
     if (task->flags[priority].enabled && task->slots[slot].enabled) {
         if (task->slots[slot].active && task->slots[slot].priority == priority) {
             switch (slot) {
-            case 0:
+            case TASK_UPDATE:
                 if (!task->done)
                     ((TaskObject *)task)->Update();
                 task->updated = 1;
                 break;
-            case 1:
+            case TASK_DRAW:
                 if (task->updated && !task->done)
                     ((TaskObject *)task)->Draw();
                 break;

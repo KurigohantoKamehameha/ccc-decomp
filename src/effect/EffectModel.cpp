@@ -45,7 +45,7 @@ inline void *operator new(unsigned int, void *p)
 inline EffectModelObj *NewModel()
 {
     EffectModelObj *model = 0;
-    void *mem = Heap_NewOrFail(Heap_Get(3), sizeof(EffectModelObj), 0x23, 0x10,
+    void *mem = Heap_NewOrFail(Heap_Get(HEAP_GAME), sizeof(EffectModelObj), 0x23, 0x10,
         "p:/Game2/Fate/Fate//IePSPlib/Graphic/3D/../../System/../System/IePSPMemory.h", 0x9D);
     if (mem)
         model = new (mem) EffectModelObj;
@@ -55,7 +55,7 @@ inline EffectModelObj *NewModel()
 inline EffectModelObj *NewTaggedModel()
 {
     EffectModelObj *model = 0;
-    void *mem = Heap_NewTaggedOrFail(Heap_Get(3), sizeof(EffectModelObj), 0x23, 0x10,
+    void *mem = Heap_NewTaggedOrFail(Heap_Get(HEAP_GAME), sizeof(EffectModelObj), 0x23, 0x10,
         "p:/Game2/Fate/Fate//IePSPlib/Graphic/3D/../../System/../System/IePSPMemory.h", 0x9E);
     if (mem)
         model = new (mem) EffectModelObj;
@@ -101,20 +101,20 @@ void EffectModel_Delete(EffectModel *effectModel)
                 uvAnimData->flags = 0;
             }
             UvAnimData_Dtor(uvAnimData, 0);
-            Heap_FreeOrFail(Heap_Get(3), uvAnimData);
+            Heap_FreeOrFail(Heap_Get(HEAP_GAME), uvAnimData);
         }
         if (((struct Motion *)effectModel->motion)) {
             struct Motion *motion = ((struct Motion *)effectModel->motion);
             if (motion->data)
                 motion->data = 0;
             Motion_Dtor(motion, 0);
-            Heap_FreeOrFail(Heap_Get(3), motion);
+            Heap_FreeOrFail(Heap_Get(HEAP_GAME), motion);
         }
         struct Model *model = ((struct Model *)effectModel->model);
         if (model) {
             model->data = 0;
             Model_Dtor(model, 0);
-            Heap_FreeOrFail(Heap_Get(3), model);
+            Heap_FreeOrFail(Heap_Get(HEAP_GAME), model);
         }
         EffectHeap_Free(effectModel);
     }
@@ -142,7 +142,7 @@ int EffectModel_AddMotion(EffectModel *effectModel, void *data, int unused, int 
 {
     Anim *initial = 0;
     R<Anim> holder(initial);
-    Anim *anim = (Anim *)Heap_NewOrFail(Heap_Get(3), 0x10, 0x24, 0x10,
+    Anim *anim = (Anim *)Heap_NewOrFail(Heap_Get(HEAP_GAME), 0x10, 0x24, 0x10,
         "p:/Game2/Fate/Fate//IePSPlib/Graphic/3D/../../System/../System/IePSPMemory.h", 0x9D);
     {
         Anim *result = holder.p;
@@ -189,7 +189,7 @@ bool EffectModel_AddTexAnim(EffectModel *effectModel, int id, int unused, int *o
     if (tagged) {
         T *z = 0;
         rb.p = z;
-        void *mem = Heap_NewTaggedOrFail(Heap_Get(3), 0x30, 0x25, 16,
+        void *mem = Heap_NewTaggedOrFail(Heap_Get(HEAP_GAME), 0x30, 0x25, 16,
             "p:/Game2/Fate/Fate//IePSPlib/Graphic/3D/../../System/../System/IePSPMemory.h", 0x9E);
         T *texAnim = rb.p;
         if (mem)
@@ -198,7 +198,7 @@ bool EffectModel_AddTexAnim(EffectModel *effectModel, int id, int unused, int *o
     } else {
         T *z = 0;
         ra.p = z;
-        void *mem = Heap_NewOrFail(Heap_Get(3), 0x30, 0x25, 16,
+        void *mem = Heap_NewOrFail(Heap_Get(HEAP_GAME), 0x30, 0x25, 16,
             "p:/Game2/Fate/Fate//IePSPlib/Graphic/3D/../../System/../System/IePSPMemory.h", 0x9D);
         T *texAnim = ra.p;
         if (mem)
@@ -246,7 +246,7 @@ struct Mot {
 template <class T> inline T *New(int tag)
 {
     T *r = 0;
-    void *p = Heap_NewOrFail(Heap_Get(3), sizeof(T), tag, 0x10,
+    void *p = Heap_NewOrFail(Heap_Get(HEAP_GAME), sizeof(T), tag, 0x10,
         "p:/Game2/Fate/Fate//IePSPlib/Graphic/3D/../../System/../System/IePSPMemory.h", 0x9D);
     if (p)
         r = new (p) T;

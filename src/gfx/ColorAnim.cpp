@@ -24,7 +24,7 @@ void ColorAnim_Dtor(ColorAnim *colorAnim, int flag)
     if (colorAnim) {
         ColorAnim_Unload(colorAnim);
         if (flag & 1)
-            Heap_FreeOrFail(Heap_Get(3), colorAnim);
+            Heap_FreeOrFail(Heap_Get(HEAP_GAME), colorAnim);
     }
 }
 
@@ -44,7 +44,7 @@ void ColorAnim_Load(ColorAnim *colorAnim, char *src)
 
 void ColorAnim_LoadMode4(ColorAnim *colorAnim, char *src)
 {
-    colorAnim->data = File_Load(src, 4, 0, -1, 0, 0);
+    colorAnim->data = File_Load(src, FILE_AT_HEAP_END, 0, -1, 0, 0);
     ColorAnim_Relocate(colorAnim);
 }
 

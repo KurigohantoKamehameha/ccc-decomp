@@ -30,7 +30,7 @@ int MovieTime_Init(MovieTime *movieTime, int video, int audio, int capacity)
     movieTime->video = video;
     movieTime->audio = audio;
     movieTime->buffer = (int *)0;
-    buf = Heap_NewOrFail(Heap_Get(3), hn.v * 4, 2, 0x10, HEAP_FILE, 0x9D);
+    buf = Heap_NewOrFail(Heap_Get(HEAP_GAME), hn.v * 4, 2, 0x10, HEAP_FILE, 0x9D);
     movieTime = hs.p;
     movieTime->buffer = (int *)buf;
     capacity = hn.v;
@@ -53,7 +53,7 @@ int MovieTime_Release(void *movieTimeArg)
     MovieTime *movieTime = (MovieTime *)movieTimeArg;
     if (movieTime->buffer) {
         R<MovieTime> r(movieTime);
-        Heap_FreeOrFail(Heap_Get(3), r.p->buffer);
+        Heap_FreeOrFail(Heap_Get(HEAP_GAME), r.p->buffer);
         r.p->buffer = 0;
     }
     return 0;

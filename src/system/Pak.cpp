@@ -35,7 +35,7 @@ void Pak_Release(int name)
             ObjFile_FreeBuffers(entry);
             ListLink_Remove((ListLink *)entry);
             ListLink_Dtor(entry, 0);
-            Heap_FreeOrFail(Heap_Get(3), entry);
+            Heap_FreeOrFail(Heap_Get(HEAP_GAME), entry);
             break;
         }
         entry = entry->next;
@@ -67,7 +67,7 @@ int Pak_Request(const char *name, unsigned int flags, int heap, void *(*create)(
         data = Lz_Decode((unsigned char *)node->source.data, node->info.size, &size, create, (int)release);
         sprintf(path, "%s.pak", name);
         if (create && release)
-            flags |= 0x20000;
+            flags |= FILE_CUSTOM_MEMORY;
         h = File_PickHeap(heap, (int)path);
         ObjFile_CreatePackEntry(path, data, flags, size, h, create, release);
         return 1;
@@ -76,7 +76,7 @@ int Pak_Request(const char *name, unsigned int flags, int heap, void *(*create)(
     if (task) {
         DList_Init(&task->link);
         task->flags = 0;
-        task->state = 0;
+        task->state = FILE_TASK_NEW;
         task->size = D_089BE708;
         task->data = 0;
         task->heap = -1;
@@ -84,21 +84,21 @@ int Pak_Request(const char *name, unsigned int flags, int heap, void *(*create)(
         task->release = 0;
         task->link.data = task;
         task->flags = flags;
-        task->state = 0;
+        task->state = FILE_TASK_NEW;
         task->data = 0;
         if (create && release) {
             task->create = create;
             task->release = release;
-            task->flags |= 0x20000;
+            task->flags |= FILE_CUSTOM_MEMORY;
         }
-        if (flags & 0x40)
+        if (flags & FILE_EXACT_NAME)
             strcpy(task->name, name);
-        else if (flags & 0x10) {
-            task->flags |= 4;
+        else if (flags & FILE_COMPRESSED) {
+            task->flags |= FILE_AT_HEAP_END;
             sprintf(task->name, "%s.cmp", name);
         } else {
             sprintf(task->name, "%s.pak", name);
-            task->flags |= 0x80;
+            task->flags |= FILE_ADD_PAK_EXT;
         }
         task->heap = File_PickHeap(heap, (int)task->name);
         DList_InsertBefore(&g_FileTaskList, &task->link);
@@ -122,7 +122,7 @@ int Pak_Open(const char *name, unsigned int flags, int heap, int create, int rel
             (unsigned char *)entry->source.data, entry->info.size, &size, (void *(*)(int, int))create, release);
         sprintf(path, "%s.pak", name);
         if (create && release)
-            flags |= 0x20000;
+            flags |= FILE_CUSTOM_MEMORY;
         entry = (ObjFileEntry *)ObjFile_FindEntry(path);
         heapUsed = File_PickHeap(heap, (int)path);
         if (entry)
@@ -146,7 +146,7 @@ void PakListGlobal_Dtor(int entry, int flag)
     if (entry != 0) {
         ListLink_Dtor((ObjFileEntry *)entry, 0);
         if (flag & 1) {
-            Heap_FreeOrFail(Heap_Get(3), (void *)entry);
+            Heap_FreeOrFail(Heap_Get(HEAP_GAME), (void *)entry);
         }
     }
 }

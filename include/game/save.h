@@ -1,6 +1,25 @@
 #ifndef GAME_SAVE_H
 #define GAME_SAVE_H
 
+enum SaveStartFlag {
+    SAVE_START_AT_POSITION = 0x1,
+    SAVE_START_AT_AREA = 0x2,
+    SAVE_START_NEW_GAME_PLUS = 0x4
+};
+
+enum ResumeMode {
+    RESUME_AT_AREA = 0,
+    RESUME_AT_POSITION = 1,
+    RESUME_CLEARED = 2
+};
+
+enum MessageSpeed {
+    MESSAGE_SLOW = 0,
+    MESSAGE_NORMAL = 1,
+    MESSAGE_FAST = 2,
+    MESSAGE_INSTANT = 3
+};
+
 typedef struct SaveConfig {
     int messageSpeed;
     int voiceEnabled;

@@ -50,7 +50,7 @@ void Model_Dtor(Model *model, int flag)
     if (model) {
         Model_Unload(model);
         if (flag & 1)
-            Heap_FreeOrFail(Heap_Get(3), model);
+            Heap_FreeOrFail(Heap_Get(HEAP_GAME), model);
     }
 }
 
@@ -118,7 +118,7 @@ void Model_Load(unsigned int *model, unsigned int path, unsigned int flags, unsi
     unsigned int new_var;
     loadMode = 0;
     if (((flags ^ 0) & MODEL_LOAD_MODE_4) != 0) {
-        loadMode = 4;
+        loadMode = FILE_AT_HEAP_END;
     }
     uVar1 = (unsigned int)File_Load((const char *)path, loadMode, (int *)&size, 0xffffffff, 0, 0);
     ((Model *)model)->data = (void *)uVar1;
@@ -151,19 +151,19 @@ void Model_ClearMotions(Model *model)
 void *Model_NewMemoryOrFail(Model *model, unsigned int size)
 {
     return Heap_NewOrFail(
-        Heap_Get(3), size, 0x23, 0x10, "p:/Game2/Fate/Fate/IePSPlib/Graphic/3D/IePSPModel.cpp", 0x382);
+        Heap_Get(HEAP_GAME), size, 0x23, 0x10, "p:/Game2/Fate/Fate/IePSPlib/Graphic/3D/IePSPModel.cpp", 0x382);
 }
 
 void *Model_NewTaggedMemoryOrFail(Model *model, unsigned int size)
 {
     return Heap_NewTaggedOrFail(
-        Heap_Get(3), size, 0x23, 0x10, "p:/Game2/Fate/Fate/IePSPlib/Graphic/3D/IePSPModel.cpp", 0x38F);
+        Heap_Get(HEAP_GAME), size, 0x23, 0x10, "p:/Game2/Fate/Fate/IePSPlib/Graphic/3D/IePSPModel.cpp", 0x38F);
 }
 
 void Model_FreeMemory(Model *unused, void *ptr)
 {
     if (ptr)
-        Heap_FreeOrFail(Heap_Get(3), ptr);
+        Heap_FreeOrFail(Heap_Get(HEAP_GAME), ptr);
 }
 
 void Model_AddMotion(Model *model, Motion *motion)
