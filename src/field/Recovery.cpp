@@ -44,22 +44,23 @@ void Recovery_Apply(Actor *source, Actor *target, Recovery *amount, int mode, in
 {
     unsigned char kind = 0;
     switch (mode) {
-    case 0:
-    case 2:
-    case 4:
-        if (mode == 0 || mode == 4)
+    case RECOVERY_HP:
+    case RECOVERY_MP:
+    case RECOVERY_BOTH:
+        if (mode == RECOVERY_HP || mode == RECOVERY_BOTH)
             amount->first = Recovery_HealHp(source, target, value, kind);
-        if (mode == 2 || mode == 4)
+        if (mode == RECOVERY_MP || mode == RECOVERY_BOTH)
             amount->second = Recovery_HealMp(source, target, value, extra, kind);
         break;
-    case 1:
-    case 3:
-    case 5:
-    case 7:
-    case 8:
-        if (mode == 1 || mode == 5 || mode == 7 || mode == 8)
+    case RECOVERY_HP_PERCENT:
+    case RECOVERY_MP_PERCENT:
+    case RECOVERY_BOTH_PERCENT:
+    case RECOVERY_HP_PERCENT_2:
+    case RECOVERY_BOTH_PERCENT_2:
+        if (mode == RECOVERY_HP_PERCENT || mode == RECOVERY_BOTH_PERCENT || mode == RECOVERY_HP_PERCENT_2 ||
+            mode == RECOVERY_BOTH_PERCENT_2)
             amount->first = Recovery_HealHpPercent(source, target, value, kind);
-        if (mode == 3 || mode == 5 || mode == 8)
+        if (mode == RECOVERY_MP_PERCENT || mode == RECOVERY_BOTH_PERCENT || mode == RECOVERY_BOTH_PERCENT_2)
             amount->second = Recovery_HealMpPercent(source, target, value, kind);
         break;
     }
@@ -74,22 +75,23 @@ static inline int Percentage(int maximum, int percent)
 void Recovery_ApplyExact(Actor *actor, Recovery *amount, int mode, int value)
 {
     switch (mode) {
-    case 0:
-    case 2:
-    case 4:
-        if (mode == 0 || mode == 4)
+    case RECOVERY_HP:
+    case RECOVERY_MP:
+    case RECOVERY_BOTH:
+        if (mode == RECOVERY_HP || mode == RECOVERY_BOTH)
             amount->first = value;
-        if (mode == 2 || mode == 4)
+        if (mode == RECOVERY_MP || mode == RECOVERY_BOTH)
             amount->second = value;
         break;
-    case 1:
-    case 3:
-    case 5:
-    case 7:
-    case 8:
-        if (mode == 1 || mode == 5 || mode == 7 || mode == 8)
+    case RECOVERY_HP_PERCENT:
+    case RECOVERY_MP_PERCENT:
+    case RECOVERY_BOTH_PERCENT:
+    case RECOVERY_HP_PERCENT_2:
+    case RECOVERY_BOTH_PERCENT_2:
+        if (mode == RECOVERY_HP_PERCENT || mode == RECOVERY_BOTH_PERCENT || mode == RECOVERY_HP_PERCENT_2 ||
+            mode == RECOVERY_BOTH_PERCENT_2)
             amount->first = Percentage(Chara_GetMaxHp(actor), value);
-        if (mode == 3 || mode == 5 || mode == 8)
+        if (mode == RECOVERY_MP_PERCENT || mode == RECOVERY_BOTH_PERCENT || mode == RECOVERY_BOTH_PERCENT_2)
             amount->second = Percentage(Chara_GetMaxMp(actor), value);
         break;
     }

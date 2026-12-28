@@ -9,6 +9,7 @@
 #include "game/task_funcs.h"
 #include "game/task_globals.h"
 #include "game/text_funcs.h"
+#include "game/game_flags.h"
 
 bool FieldDialog_Create(void)
 {
@@ -54,7 +55,7 @@ void FieldDialog_Open(FieldDialog *fieldDialog, int text, int noPause, int mode)
     PopupDialog_SetText((PopupDialog *)fieldDialog->popup, (const char *)text, 0);
     fieldDialog->itemIcon = -1;
     fieldDialog->f16C = -1;
-    g_GameState.flags = (g_GameState.flags | 0x100000);
+    g_GameState.flags = (g_GameState.flags | GAME_SCREEN_OPEN);
 }
 
 void FieldDialog_OpenItem(void *dialog, int text, int noPause, int mode)
@@ -69,7 +70,7 @@ void FieldDialog_OpenItem(void *dialog, int text, int noPause, int mode)
     itemType = Text_GetNumberVar(0);
     ((FieldDialog *)dialog)->itemIcon = Item_GetIconImage(itemType, Text_GetNumberVar(1));
     ((FieldDialog *)dialog)->f16C = -1;
-    g_GameState.flags = (int)(g_GameState.flags | 0x100000);
+    g_GameState.flags = (int)(g_GameState.flags | GAME_SCREEN_OPEN);
 }
 
 void FieldDialog_OpenMode3(int dialog, int text)
@@ -77,7 +78,7 @@ void FieldDialog_OpenMode3(int dialog, int text)
     PopupDialog_SetNoPause((PopupDialog *)((FieldDialog *)dialog)->popup, 0);
     PopupDialog_SetMode((PopupDialog *)((FieldDialog *)dialog)->popup, 0x3);
     PopupDialog_SetText((PopupDialog *)((FieldDialog *)dialog)->popup, (const char *)text, 0);
-    g_GameState.flags = (g_GameState.flags | 0x100000);
+    g_GameState.flags = (g_GameState.flags | GAME_SCREEN_OPEN);
 }
 
 void FieldDialog_OpenMode4(int dialog, int text)
@@ -85,7 +86,7 @@ void FieldDialog_OpenMode4(int dialog, int text)
     PopupDialog_SetNoPause((PopupDialog *)((FieldDialog *)dialog)->popup, 0);
     PopupDialog_SetMode((PopupDialog *)((FieldDialog *)dialog)->popup, 0x4);
     PopupDialog_SetText((PopupDialog *)((FieldDialog *)dialog)->popup, (const char *)text, 0);
-    g_GameState.flags = (g_GameState.flags | 0x100000);
+    g_GameState.flags = (g_GameState.flags | GAME_SCREEN_OPEN);
 }
 
 void FieldDialog_OpenMode5(int dialog, int text1, int text2)
@@ -94,7 +95,7 @@ void FieldDialog_OpenMode5(int dialog, int text1, int text2)
     PopupDialog_SetMode((PopupDialog *)((FieldDialog *)dialog)->popup, 0x5);
     PopupDialog_SetText((PopupDialog *)((FieldDialog *)dialog)->popup, (const char *)text1, 0);
     PopupDialog_SetText((PopupDialog *)((FieldDialog *)dialog)->popup, (const char *)text2, 0x1);
-    g_GameState.flags = (g_GameState.flags | 0x100000);
+    g_GameState.flags = (g_GameState.flags | GAME_SCREEN_OPEN);
 }
 
 void FieldDialog_OpenMode6(int dialog, int text1, int text2)
@@ -103,7 +104,7 @@ void FieldDialog_OpenMode6(int dialog, int text1, int text2)
     PopupDialog_SetMode((PopupDialog *)((FieldDialog *)dialog)->popup, 0x6);
     PopupDialog_SetText((PopupDialog *)((FieldDialog *)dialog)->popup, (const char *)text1, 0);
     PopupDialog_SetText((PopupDialog *)((FieldDialog *)dialog)->popup, (const char *)text2, 0x1);
-    g_GameState.flags = (g_GameState.flags | 0x100000);
+    g_GameState.flags = (g_GameState.flags | GAME_SCREEN_OPEN);
 }
 
 int FieldDialog_IsYes(FieldDialog *fieldDialog)

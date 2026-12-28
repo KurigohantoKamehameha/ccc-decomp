@@ -6,6 +6,11 @@
 
 #include "game/model.h"
 
+enum BgFieldModelFlag {
+    BG_MODEL_SHOWN = 1,
+    BG_MODEL_HIDDEN = 0x20
+};
+
 typedef struct BgFieldModel {
     unsigned int flags;
     char pad4[0xC];

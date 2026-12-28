@@ -58,6 +58,7 @@
 #include "game/task_funcs.h"
 #include "game/task_globals.h"
 #include "game/time_icon_funcs.h"
+#include "game/field_scene.h"
 
 extern "C" {
 extern char D_08A29678[1];
@@ -88,7 +89,7 @@ int func_08806D18(void)
     if (Field_HasFlag(0x400) || Field_HasFlag(0x40000))
         result = 1;
     if (Party_IsDown()) {
-        Field_SetFlag(0x4000);
+        Field_SetFlag(FIELD_PARTY_DOWN);
         result = 1;
     }
     return result;

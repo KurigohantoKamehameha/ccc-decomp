@@ -41,10 +41,10 @@ void *CollisionGroup_Add(int data, char *list, int useGrid, void *matrix)
         DList_Init(&collision->node);
         collision->data = (void *)data;
         collision->useGrid = (void *)useGrid;
-        collision->flags = 2;
+        collision->flags = COLLISION_ENABLED;
         if (matrix) {
             memcpy(&collision->matrix, matrix, 0x40);
-            collision->flags |= 1;
+            collision->flags |= COLLISION_HAS_MATRIX;
         } else
             Vfpu_Mat4Identity(&collision->matrix);
         collision->node.data = collision;
@@ -63,8 +63,8 @@ int CollisionGroup_RayCast(
     best.w = -999999.9f;
     for (DListNode *it = collisionGroup->list.next; it != &collisionGroup->list; it = it->next) {
         Collision *collision = (Collision *)it->data;
-        if (collision->flags & 2) {
-            if (collision->flags & 1) {
+        if (collision->flags & COLLISION_ENABLED) {
+            if (collision->flags & COLLISION_HAS_MATRIX) {
                 int hitTri = (int)CollisionData_RayCast((CollisionMesh *)collision->data, a, b, mask,
                     (int)collision->useGrid, &hit, &normal, (int *)attr, &collision->matrix);
                 if (hitTri && best.w <= hit.w) {
@@ -100,8 +100,8 @@ int CollisionGroup_SphereCast(CollisionGroup *collisionGroup, Vec3WA *a, float r
     best.w = -999999.9f;
     for (DListNode *it = collisionGroup->list.next; it != &collisionGroup->list; it = it->next) {
         Collision *collision = (Collision *)it->data;
-        if (collision->flags & 2) {
-            if (collision->flags & 1) {
+        if (collision->flags & COLLISION_ENABLED) {
+            if (collision->flags & COLLISION_HAS_MATRIX) {
                 int hitTri = (int)CollisionData_SphereCast((CollisionMesh *)collision->data, a, mask,
                     (int)collision->useGrid, &hit, &normal, (int *)count, &collision->matrix, radius);
                 if (hitTri && best.w <= hit.w) {

@@ -84,7 +84,7 @@ void Hunting_LoadAssets2(HuntingGet *huntingGet)
         TexBank_Load("interface/hunting/hunting_title.txb", 0x101, 0);
         LayoutRes_Load("interface/hunting/hunting_title_all.dat", 0x4C, (void *)1);
         ResTable_Add("interface/hunting/hunting_title.mob", 0x23);
-        huntingGet->flags |= 1;
+        huntingGet->flags |= HUNTING_GET_IS_TITLE;
         break;
     }
     Mob_MoveRootParts(LayoutRes_Get(0x4C, 1), (const Vec3A *)pos);

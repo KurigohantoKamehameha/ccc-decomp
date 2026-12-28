@@ -3,6 +3,19 @@
 
 #include "game/vec.h"
 
+enum AreaRouteState {
+    AREA_ROUTE_LOADING,
+    AREA_ROUTE_SHOWN = 10,
+    AREA_ROUTE_CLOSED = 20
+};
+
+enum AreaRouteStep {
+    AREA_ROUTE_START_INTRO = 10,
+    AREA_ROUTE_WAITING,
+    AREA_ROUTE_START_OUTRO,
+    AREA_ROUTE_OUTRO
+};
+
 typedef struct AreaRoute {
     char pad0[0x34];
     unsigned char done;

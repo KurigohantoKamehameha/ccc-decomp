@@ -38,6 +38,7 @@
 #include "game/vec_ops.h"
 #include "game/vfpu_funcs.h"
 #include "game/force_inline.h"
+#include "game/collision.h"
 
 extern "C" {
 void CamAnim_Apply(void *, char *, float *, char *, float, unsigned char);
@@ -2100,8 +2101,8 @@ FORCE_INLINE void StayAboveGround(Pos3W &eye, Pos3W &ra, Pos3W &rb, Pos3W &hit)
     rb.x = eye.x;
     rb.y = eye.y - 100.0f;
     rb.z = eye.z;
-    if (CollisionData_RayCast(
-            (CollisionMesh *)BgField_GetCollision(), (Vec3WA *)&ra, (Vec3WA *)&rb, 1, 1, (Vec4A *)&hit, 0, 0, 0)) {
+    if (CollisionData_RayCast((CollisionMesh *)BgField_GetCollision(), (Vec3WA *)&ra, (Vec3WA *)&rb, COLLISION_FLOOR, 1,
+            (Vec4A *)&hit, 0, 0, 0)) {
         float y = hit.y;
         if (fabs(eye.y - y) < D_089B0360)
             eye.y = y;
@@ -2225,8 +2226,8 @@ void GameCamera_UpdateFollow(GameCamera *cam)
         eye = n;
         if (BgField_GetCollision() && ((*(int *)&g_GameState.flags) & GAME_DUNGEON)) {
             Pos3W o2, o1;
-            if (CollisionGroup_RayCast((CollisionGroup *)BgField_GetCollisionList(), (Vec3WA *)&at, (Vec3WA *)&eye, 4,
-                    (Vec4A *)&o1, (Vec3WA *)&o2, 0) ||
+            if (CollisionGroup_RayCast((CollisionGroup *)BgField_GetCollisionList(), (Vec3WA *)&at, (Vec3WA *)&eye,
+                    COLLISION_CAMERA, (Vec4A *)&o1, (Vec3WA *)&o2, 0) ||
                 FieldObj_RayCast(&at, &eye, &o1, &o2)) {
                 Copy(eye, o1);
                 k = 1.0f;

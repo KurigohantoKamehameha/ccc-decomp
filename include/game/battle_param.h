@@ -1,6 +1,22 @@
 #ifndef GAME_BATTLE_PARAM_H
 #define GAME_BATTLE_PARAM_H
 
+enum BattleOutcome {
+    BATTLE_WON,
+    BATTLE_LOST,
+    BATTLE_ESCAPED
+};
+
+enum BattleParamFlag {
+    BATTLE_ENEMY_STUNNED = 0x200,
+    BATTLE_ENEMY_STUNNED_LONGER = 0x4000,
+    BATTLE_FROM_FIELD = 0x10000,
+    BATTLE_FROM_EVENT = 0x20000,
+    BATTLE_POISON_TRAP_ON = 0x40000,
+    BATTLE_STUN_TRAP_ON = 0x80000,
+    BATTLE_ZONE_TRAP_ON = 0x100000
+};
+
 typedef struct BattleParam {
     int battleId;
     unsigned int flags;

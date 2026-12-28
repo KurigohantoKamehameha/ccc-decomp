@@ -98,7 +98,7 @@ void FieldAsset_UpdatePropColors(void)
 {
     for (int i = 0; i < g_PropCount; i++) {
         FieldModel *fieldModel = (FieldModel *)PropTable_Get(i);
-        if (fieldModel && (fieldModel->models->model.flags & 0x1000))
+        if (fieldModel && (fieldModel->models->model.flags & MODEL_TEXTURES_CHANGE))
             PaletteAnim_Update(&fieldModel->paletteAnim);
     }
 }
@@ -107,7 +107,7 @@ void FieldAsset_ApplyPropColors(DungeonMap *dungeonMap)
 {
     for (int i = 0; i < g_PropCount; i++) {
         FieldModel *fieldModel = (FieldModel *)PropTable_Get(i);
-        if (fieldModel && (fieldModel->models->model.flags & 0x1000))
+        if (fieldModel && (fieldModel->models->model.flags & MODEL_TEXTURES_CHANGE))
             PaletteAnim_Apply(&fieldModel->paletteAnim);
     }
 }
@@ -116,7 +116,7 @@ void FieldAsset_RestorePropColors(void)
 {
     for (int i = 0; i < g_PropCount; i++) {
         FieldModel *fieldModel = (FieldModel *)PropTable_Get(i);
-        if (fieldModel && (fieldModel->models->model.flags & 0x1000))
+        if (fieldModel && (fieldModel->models->model.flags & MODEL_TEXTURES_CHANGE))
             PaletteAnim_Restore(&fieldModel->paletteAnim);
     }
 }

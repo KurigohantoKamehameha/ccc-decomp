@@ -59,8 +59,8 @@ By folder, so nobody has to look up addresses. The two halves add up to 6,361 an
 
 | Folder | Main modules | Files | Functions | Alone | types | protos | raw | unnamed | short | long | Status |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| `effect` | `Effect`, `Emitter`, `Particle`, `Trail` | 73 | 354 | 39 | 168 | 58 | 261 | 136 | 244 | 9 | two passes done; what is left mostly breaks the match or has no proven name; 1 function left alone (empty, compiled with other flags) |
-| `field` | `BgField`, `Field`, `FieldObj`, `Collision`, `Treasure` | 87 | 601 | 47 | 223 | 107 | 477 | 400 | 300 | 4 | two passes done; what is left mostly breaks the match or has no proven name; 1 left alone (empty, compiled with other flags) |
+| `effect` | `Effect`, `Emitter`, `Particle`, `Trail` | 73 | 354 | 39 | 168 | 58 | 261 | 136 | 244 | 9 | two passes done, flags and modes named; what is left mostly breaks the match or has no proven name; 1 function left alone (empty, compiled with other flags) |
+| `field` | `BgField`, `Field`, `FieldObj`, `Collision`, `Treasure` | 87 | 601 | 47 | 223 | 107 | 477 | 400 | 300 | 4 | two passes done, flags and modes named; what is left mostly breaks the match or has no proven name; 1 left alone (empty, compiled with other flags) |
 | `gfx` | `GameCamera`, `Camera`, `Gfx`, `TexBank`, `Palette`, `Shadow` | 64 | 397 | 29 | 156 | 54 | 154 | 118 | 242 | 12 | two passes done, flags and modes named; what is left mostly breaks the match or has no proven name; none left alone |
 | `model` | `Model`, `Motion`, `Mob`, `MaterialAnim` | 79 | 298 | 55 | 141 | 28 | 51 | 59 | 276 | 4 | two passes done, flags and modes named; what is left mostly breaks the match or has no proven name; 7 left alone: 6 of `Motion` and one empty function, all compiled with other flags |
 | `script` | `Script`, `ScriptOp`, `ScriptTask` | 21 | 94 | 15 | 69 | 519 | 99 | 59 | 356 | 3 | first pass done; a few fields and globals still have no proven name; 23 `ScriptOp_*` functions have their own file because of their length |
@@ -96,9 +96,11 @@ By folder, so nobody has to look up addresses. The two halves add up to 6,361 an
    In `script`, `model`, `gfx`, `field`, `effect` and `sound` every other function over 100 lines has been tried too. Still long because
    most of their blocks only match in place: `Particle_BuildMatrix`, `Gfx_RecolorClut`, `GfxCmd_RunTiledImage`, `Model_BuildDrawLists`,
    `Proc_UpdateCollisions` and `GameCamera_UpdateFollow`. `RenderQueue_Run`, `ScriptContext_GetVarPtr` and four in `Area.cpp` are plain switches.
-7. **Name the module's own flags, modes and states** in its header. Done: `gfx` and `model`, together with every place in the
+7. **Name the module's own flags, modes and states** in its header. Done: `gfx`, `model`, `effect` and `field`, together with every place in the
    second half that uses their numbers. The numbers of the graphics library are in `gu.h`, video memory offsets in `vram.h`. Read the
    diff after a replacement: a wrong name with the right value compiles to the same bytes, so the checks cannot see it.
+   The first half can use `field_obj.h`, `field_scene.h`, `collision.h`, `battle_param.h` and `game_flags.h` for the same numbers. Bare on
+   purpose, because nothing proves a meaning: field flags `0x400` and `0x40000`, battle flags `0x8000` and `0x200000`, and area numbers.
 8. **Read it once more from top to bottom**, format, check, push, and update the Status column.
 
 ### When a module is done

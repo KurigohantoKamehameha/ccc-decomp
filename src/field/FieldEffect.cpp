@@ -27,6 +27,7 @@
 #include "game/save.h"
 #include "game/vec.h"
 #include "game/vfpu_funcs.h"
+#include "game/actor_flags.h"
 
 extern "C" {
 extern int EffectBone_FollowActor(int, int);
@@ -310,15 +311,15 @@ int FieldEffect_IsVisible(void)
 static inline int check_flags(struct Effect *a0, struct Actor *p1)
 {
     int flag = 1;
-    if (a0->key != 0x022C5000 && (p1->flags & 0x20))
+    if (a0->key != 0x022C5000 && (p1->flags & ACTOR_UNLINKED))
         flag = 0;
-    if (p1->stateFlags & 0x4000)
+    if (p1->stateFlags & ACTOR_STATE_DISABLED)
         flag = 0;
     if (!(g_GameState.flags & GAME_DUNGEON)) {
-        if (!(p1->flags & 0x1000) && (p1->flags & 4) && !Event_IsActive())
+        if (!(p1->flags & ACTOR_ALWAYS_ACTIVE) && (p1->flags & ACTOR_CULLED) && !Event_IsActive())
             flag = 0;
     } else {
-        if (!(p1->flags & 0x1000) && (p1->flags & 4))
+        if (!(p1->flags & ACTOR_ALWAYS_ACTIVE) && (p1->flags & ACTOR_CULLED))
             flag = 0;
     }
     return flag;
@@ -362,13 +363,13 @@ int FieldEffect_FollowActor(Effect *effect, Actor *actor)
 static inline int check_flags(struct Actor *p1)
 {
     int flag = 1;
-    if (p1->stateFlags & 0x02000000)
+    if (p1->stateFlags & ACTOR_STATE_NO_FOLLOW_EFFECT)
         flag = 0;
-    if (p1->flags & 0x20)
+    if (p1->flags & ACTOR_UNLINKED)
         flag = 0;
     if (Event_IsActive())
         flag = 0;
-    if (!(p1->flags & 0x1000) && (p1->flags & 4) && !Event_IsActive())
+    if (!(p1->flags & ACTOR_ALWAYS_ACTIVE) && (p1->flags & ACTOR_CULLED) && !Event_IsActive())
         flag = 0;
     return flag;
 }
@@ -471,7 +472,7 @@ int FieldEffect_FollowObj(Effect *effect, void *objArg)
     effect->position = *(Vec3 *)&obj->position;
     effect->rotation = *(Vec3 *)&obj->rotation;
     SetWhite(&effect->color, obj);
-    if (obj->flags & 0x10000) {
+    if (obj->flags & FIELD_OBJ_DISABLED) {
         effect->drawCallback = (void *)FieldEffect_IsVisible;
         return 0;
     }

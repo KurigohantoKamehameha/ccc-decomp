@@ -31,6 +31,7 @@
 #include "game/treasure_funcs.h"
 #include "game/vec_ops.h"
 #include "game/force_inline.h"
+#include "game/battle_param.h"
 
 using namespace vec_ops;
 
@@ -406,13 +407,13 @@ int *ScriptOp_FieldScene(Script *script)
             BattleParam *battle = &scene->battle;
             if (battle) {
                 switch (battle->outcome) {
-                case 0:
+                case BATTLE_WON:
                     SetResult(script, 1);
                     break;
-                case 1:
+                case BATTLE_LOST:
                     SetResult(script, 0);
                     break;
-                case 2:
+                case BATTLE_ESCAPED:
                     SetResult(script, -1);
                     break;
                 }

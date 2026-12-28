@@ -44,6 +44,7 @@
 #include "game/vec_copy.h"
 #include "game/vfpu_funcs.h"
 #include "game/game_camera.h"
+#include "game/game_flags.h"
 
 extern "C" {
 extern const char *D_08A2B584[0x1A];
@@ -579,7 +580,7 @@ int Field_RequestResidentPak(int areaId)
     if (Area_IsDungeon(areaId) != 0 || Area_UsesDungeonPaks(areaId) != 0) {
         bgField = (BgField *)BgField_Get();
         if (bgField != 0) {
-            kind = 1;
+            kind = BG_RESIDENT_DUNGEON;
             if (bgField->residentKind == kind)
                 return 0;
             bgField->residentKind = kind;
@@ -589,7 +590,7 @@ int Field_RequestResidentPak(int areaId)
     } else {
         bgField = (BgField *)BgField_Get();
         if (bgField != 0) {
-            kind = 2;
+            kind = BG_RESIDENT_SCHOOL;
             if (bgField->residentKind == kind)
                 return 0;
             bgField->residentKind = kind;
@@ -618,7 +619,7 @@ void Field_ReleaseResidentPak(void)
 
     bgField = (BgField *)BgField_Get();
     if (bgField != 0) {
-        if (bgField->residentKind == 1) {
+        if (bgField->residentKind == BG_RESIDENT_DUNGEON) {
             sprintf((char *)path, "pack/dungeon_resident.pak");
         } else {
             sprintf((char *)path, "pack/school_resident.pak");
@@ -636,11 +637,11 @@ void Field_ReleaseResidentIfChanged(void)
     areaId = ((FieldScene *)Field_Get())->areaId;
     bgField = (BgField *)BgField_Get();
     if ((Area_IsDungeon(areaId) != 0) || (Area_UsesDungeonPaks(areaId) != 0)) {
-        if ((bgField != 0) && (bgField->residentKind != 1)) {
+        if ((bgField != 0) && (bgField->residentKind != BG_RESIDENT_DUNGEON)) {
             Field_ReleaseResidentData();
             Field_ReleaseResidentPak();
         }
-    } else if ((bgField != 0) && (bgField->residentKind == 1)) {
+    } else if ((bgField != 0) && (bgField->residentKind == BG_RESIDENT_DUNGEON)) {
         Field_ReleaseResidentData();
         Field_ReleaseResidentPak();
     }
@@ -740,7 +741,7 @@ void Field_LoadResident(void)
     char path[0x100];
     int kind = bgField->residentKind;
     memset(path, 0, 0xFF);
-    if (kind == 1) {
+    if (kind == BG_RESIDENT_DUNGEON) {
         sprintf(path, "field_new/cmn/dungeon_resident.bin");
     } else {
         sprintf(path, "field_new/cmn/school_resident.bin");
@@ -957,7 +958,7 @@ void Field_SetArea(int areaId)
             } else {
                 TexBank_SetUseEdram(1);
             }
-            scene->state = 1;
+            scene->state = FIELD_STATE_REQUEST_RESIDENT;
         }
     }
 }
@@ -1000,7 +1001,7 @@ void Field_CopyScript(Script *script)
 
 void Field_RequestArea(int areaId, int entryPoint)
 {
-    g_GameState.flags = (g_GameState.flags | 0x40000);
+    g_GameState.flags = (g_GameState.flags | GAME_AREA_CHANGE);
     g_GameState.nextArea = areaId;
     g_GameState.entryPoint = entryPoint;
 }
@@ -1020,9 +1021,9 @@ void Field_ChangeArea(int areaId)
             ScreenFx_StartFieldFade(0, 0xFF000000, scene->fadeOutFrames);
         else
             ScreenFx_StartFieldFade(0xFFFFFF, 0xFFFFFFFF, scene->fadeOutFrames);
-        scene->state = 13;
+        scene->state = FIELD_STATE_FADE_OUT;
     } else
-        scene->state = 8;
+        scene->state = FIELD_STATE_UNLOAD;
 }
 
 void Field_SetScriptTable(int table)
@@ -1188,7 +1189,7 @@ int Field_GetScriptFlag(void)
 
 void Field_UpdateObjectiveTimer(void)
 {
-    int hasFlag = Field_HasFlag(0x1);
+    int hasFlag = Field_HasFlag(FIELD_CONTROLS_ENABLED);
     if (hasFlag == 0) {
         return;
     }
@@ -1200,10 +1201,11 @@ void Field_ShowObjective(void)
     int dungeonNext;
 
     dungeonNext = DungeonNext_Get();
-    if ((dungeonNext != 0) && (g_ObjectiveTimerState != 3) && (DungeonNext_IsShown((DungeonNext *)dungeonNext) == 0)) {
+    if ((dungeonNext != 0) && (g_ObjectiveTimerState != OBJECTIVE_TIMER_SHOWN) &&
+        (DungeonNext_IsShown((DungeonNext *)dungeonNext) == 0)) {
         g_ObjectiveTimerCount = 0;
         g_ObjectiveTimerLimit = 0;
-        g_ObjectiveTimerState = 3;
+        g_ObjectiveTimerState = OBJECTIVE_TIMER_SHOWN;
         DungeonNext_Show((DungeonNext *)DungeonNext_Get());
     }
 }
@@ -1212,7 +1214,7 @@ void Field_HideObjective(void)
 {
     g_ObjectiveTimerCount = 0;
     g_ObjectiveTimerLimit = 0;
-    g_ObjectiveTimerState = 0;
+    g_ObjectiveTimerState = OBJECTIVE_TIMER_IDLE;
     DungeonNext_Hide((DungeonNext *)DungeonNext_Get());
 }
 
@@ -1221,10 +1223,11 @@ void Field_ShowObjectiveBriefly(void)
     int dungeonNext;
 
     dungeonNext = DungeonNext_Get();
-    if ((dungeonNext != 0) && (g_ObjectiveTimerState != 6) && (DungeonNext_IsShown((DungeonNext *)dungeonNext) == 0)) {
+    if ((dungeonNext != 0) && (g_ObjectiveTimerState != OBJECTIVE_TIMER_START_BRIEF) &&
+        (DungeonNext_IsShown((DungeonNext *)dungeonNext) == 0)) {
         g_ObjectiveTimerCount = 0;
         g_ObjectiveTimerLimit = 0;
-        g_ObjectiveTimerState = 6;
+        g_ObjectiveTimerState = OBJECTIVE_TIMER_START_BRIEF;
         DungeonNext_Show((DungeonNext *)DungeonNext_Get());
     }
 }
@@ -1234,7 +1237,7 @@ int Field_EscapedLastBattle(void)
     FieldScene *scene = (FieldScene *)Field_Get();
     if (scene) {
         BattleParam *param = &scene->battle;
-        return param->outcome == 2;
+        return param->outcome == BATTLE_ESCAPED;
     }
     return 0;
 }

@@ -47,6 +47,8 @@
 #include "game/vfpu_funcs.h"
 #include "game/force_inline.h"
 #include "game/game_camera.h"
+#include "game/actor_flags.h"
+#include "game/collision.h"
 
 using namespace vec_ops;
 
@@ -286,9 +288,9 @@ void FieldObj_SetDisabled(const char *name, int id, int on)
             FieldObj *fieldObj = node->obj;
             if (strcmp(fieldObj->name, name) == 0 && id == fieldObj->id) {
                 if (on == 1)
-                    fieldObj->flags |= 0x10000;
+                    fieldObj->flags |= FIELD_OBJ_DISABLED;
                 else
-                    fieldObj->flags &= ~0x10000;
+                    fieldObj->flags &= ~FIELD_OBJ_DISABLED;
                 FieldObj_Update(fieldObj);
                 return;
             }
@@ -312,10 +314,10 @@ void FieldObj_SetDoor(int id, int on)
                     Actor *actor = Actor_FindByKind(1);
                     if (actor)
                         actor->aiEvents |= 0x2000;
-                    fieldObj->flags |= 0x20;
+                    fieldObj->flags |= FIELD_OBJ_USED;
                     Flag_SetDoor(fieldObj->id, 1);
                 } else {
-                    fieldObj->flags &= ~0x20;
+                    fieldObj->flags &= ~FIELD_OBJ_USED;
                     Flag_SetDoor(fieldObj->id, 0);
                 }
             }
@@ -331,9 +333,9 @@ void FieldObj_SetDoor(int id, int on)
                     strcmp(fieldObj->name, "switchdoor_w_01") == 0) &&
                 id == fieldObj->id) {
                 if (on)
-                    fieldObj->flags |= 0x20;
+                    fieldObj->flags |= FIELD_OBJ_USED;
                 else
-                    fieldObj->flags &= ~0x20;
+                    fieldObj->flags &= ~FIELD_OBJ_USED;
             }
         }
     }
@@ -349,10 +351,10 @@ void FieldObj_ToggleShieldLv1(int id, int on)
             FieldObj *fieldObj = node->obj;
             if (strcmp(fieldObj->name, "shield_lv1") == 0 && id == fieldObj->id) {
                 if (on) {
-                    fieldObj->flags |= 0x20;
+                    fieldObj->flags |= FIELD_OBJ_USED;
                     Flag_SetShieldLv1(fieldObj->id, 1);
                 } else {
-                    fieldObj->flags &= ~0x20;
+                    fieldObj->flags &= ~FIELD_OBJ_USED;
                     Flag_SetShieldLv1(fieldObj->id, 0);
                 }
             }
@@ -370,10 +372,10 @@ void FieldObj_ToggleShieldLv2(int id, int on)
             FieldObj *fieldObj = node->obj;
             if (strcmp(fieldObj->name, "shield_lv2") == 0 && id == fieldObj->id) {
                 if (on) {
-                    fieldObj->flags |= 0x20;
+                    fieldObj->flags |= FIELD_OBJ_USED;
                     Flag_SetShieldLv2(fieldObj->id, 1);
                 } else {
-                    fieldObj->flags &= ~0x20;
+                    fieldObj->flags &= ~FIELD_OBJ_USED;
                     Flag_SetShieldLv2(fieldObj->id, 0);
                 }
             }
@@ -391,10 +393,10 @@ void FieldObj_ToggleShieldLv3(int id, int on)
             FieldObj *fieldObj = node->obj;
             if (strcmp(fieldObj->name, "shield_lv3") == 0 && id == fieldObj->id) {
                 if (on) {
-                    fieldObj->flags |= 0x20;
+                    fieldObj->flags |= FIELD_OBJ_USED;
                     Flag_SetShieldLv3(fieldObj->id, 1);
                 } else {
-                    fieldObj->flags &= ~0x20;
+                    fieldObj->flags &= ~FIELD_OBJ_USED;
                     Flag_SetShieldLv3(fieldObj->id, 0);
                 }
             }
@@ -412,10 +414,10 @@ void FieldObj_ToggleShield(int id, int on)
             FieldObj *fieldObj = node->obj;
             if (strcmp(fieldObj->name, "shield") == 0 && id == fieldObj->id) {
                 if (on) {
-                    fieldObj->flags |= 0x20;
+                    fieldObj->flags |= FIELD_OBJ_USED;
                     Flag_SetShield(fieldObj->id, 1);
                 } else {
-                    fieldObj->flags &= ~0x20;
+                    fieldObj->flags &= ~FIELD_OBJ_USED;
                     Flag_SetShield(fieldObj->id, 0);
                 }
             }
@@ -434,10 +436,10 @@ void FieldObj_ToggleRaniDoor(int id, int on)
             fieldObj = node->obj;
             if (strcmp(fieldObj->name, "door_rani") == 0 && id == fieldObj->id) {
                 if (on) {
-                    fieldObj->flags |= 0x20;
+                    fieldObj->flags |= FIELD_OBJ_USED;
                     Flag_SetFloorObject(id, 1);
                 } else {
-                    fieldObj->flags &= ~0x20;
+                    fieldObj->flags &= ~FIELD_OBJ_USED;
                     Flag_SetFloorObject(id, 0);
                 }
             }
@@ -456,10 +458,10 @@ void FieldObj_ToggleJinakoDoor(int id, int on)
             fieldObj = head->obj;
             if (strcmp(fieldObj->name, "door_jinako") == 0 && id == fieldObj->id) {
                 if (on) {
-                    fieldObj->flags |= 0x20;
+                    fieldObj->flags |= FIELD_OBJ_USED;
                     Flag_SetJinakoDoor(id, 1);
                 } else {
-                    fieldObj->flags &= ~0x20;
+                    fieldObj->flags &= ~FIELD_OBJ_USED;
                     Flag_SetJinakoDoor(id, 0);
                 }
             }
@@ -478,9 +480,9 @@ void FieldObj_SetCheckpointActive(int id, int on)
             fieldObj = node->obj;
             if (strcmp(fieldObj->name, ("checkpoint")) == 0) {
                 if (on)
-                    fieldObj->flags |= 0x20;
+                    fieldObj->flags |= FIELD_OBJ_USED;
                 else
-                    fieldObj->flags &= ~0x20;
+                    fieldObj->flags &= ~FIELD_OBJ_USED;
             }
         }
     }
@@ -497,9 +499,9 @@ void FieldObj_SetHiddenById(int id, int on)
             fieldObj = node->obj;
             if (fieldObj && id == fieldObj->id) {
                 if (on)
-                    fieldObj->drawFlags |= 1;
+                    fieldObj->drawFlags |= FIELD_OBJ_HIDDEN;
                 else
-                    fieldObj->drawFlags &= ~1;
+                    fieldObj->drawFlags &= ~FIELD_OBJ_HIDDEN;
             }
         }
     }
@@ -547,10 +549,10 @@ void FieldObj_SetSwitch(int id, int on)
                     strcmp(fieldObj->name, "switch_y") == 0 || strcmp(fieldObj->name, "switch_b") == 0) &&
                 id == fieldObj->id) {
                 if (on) {
-                    fieldObj->flags |= 0x20;
+                    fieldObj->flags |= FIELD_OBJ_USED;
                     Flag_SetSwitch(fieldObj->id, 1);
                 } else {
-                    fieldObj->flags &= ~0x20;
+                    fieldObj->flags &= ~FIELD_OBJ_USED;
                     Flag_SetSwitch(fieldObj->id, 0);
                 }
             }
@@ -566,8 +568,9 @@ void FieldObj_UpdateAll(void)
         while (node != &g_FieldObjLists[i]->head) {
             FieldObj *obj = node->obj;
             node = node->next;
-            if (!(obj->flags & 0x8000) && (!(obj->flags & 0x100000) || !g_GameState.pauseMode) &&
-                !(obj->flags & 0x10000)) {
+            if (!(obj->flags & FIELD_OBJ_UPDATED_LATE) &&
+                (!(obj->flags & FIELD_OBJ_STOPS_WHEN_PAUSED) || !g_GameState.pauseMode) &&
+                !(obj->flags & FIELD_OBJ_DISABLED)) {
                 FieldObj_UpdateMove(obj);
                 if (!FieldObj_Update(obj))
                     FieldObj_Delete(obj);
@@ -584,8 +587,9 @@ void FieldObj_UpdateManual(void)
         while (node != &g_FieldObjLists[i]->head) {
             FieldObj *obj = node->obj;
             node = node->next;
-            if ((obj->flags & 0x8000) && (!(obj->flags & 0x100000) || !g_GameState.pauseMode) &&
-                !(obj->flags & 0x10000)) {
+            if ((obj->flags & FIELD_OBJ_UPDATED_LATE) &&
+                (!(obj->flags & FIELD_OBJ_STOPS_WHEN_PAUSED) || !g_GameState.pauseMode) &&
+                !(obj->flags & FIELD_OBJ_DISABLED)) {
                 if (!FieldObj_Update(obj))
                     FieldObj_Delete(obj);
             }
@@ -622,9 +626,9 @@ void FieldObj_CollideActors(void)
         struct ANode *an;
         for (an = node->next; an != node; an = an->next) {
             struct Actor *actor = an->a;
-            if (actor->stateFlags & 0x4000)
+            if (actor->stateFlags & ACTOR_STATE_DISABLED)
                 continue;
-            if (!(actor->flags & 0x1000) && actor->fadeStep == 5)
+            if (!(actor->flags & ACTOR_ALWAYS_ACTIVE) && actor->fadeStep == 5)
                 continue;
             for (j = 0; j < 4; j++) {
                 FieldObjNode *node;
@@ -633,26 +637,26 @@ void FieldObj_CollideActors(void)
                 for (node = ((FieldObjNode *)(((char **)g_FieldObjLists)[j] + 0x230))->next;
                     node != (FieldObjNode *)(((char **)g_FieldObjLists)[j] + 0x230); node = node->next) {
                     FieldObj *fieldObj = node->obj;
-                    if (fieldObj->flags & 0x10200)
+                    if (fieldObj->flags & (FIELD_OBJ_HAS_HIT | FIELD_OBJ_DISABLED))
                         continue;
-                    if (fieldObj->flags & 0x80000000) {
+                    if (fieldObj->flags & FIELD_OBJ_WORKS_IN_EVENTS) {
                         if (actor->kind)
                             continue;
                     } else if (Event_IsActive())
                         continue;
-                    if ((fieldObj->flags & 0x400000) && !(actor->flags & 0x4000))
+                    if ((fieldObj->flags & FIELD_OBJ_HITS_PLAYER_ONLY) && !(actor->flags & ACTOR_IS_MASTER))
                         continue;
-                    if (!(fieldObj->flags & 0x140))
+                    if (!(fieldObj->flags & (FIELD_OBJ_TRIGGER | FIELD_OBJ_HITS)))
                         continue;
                     if (!FieldObj_IsActorInside(fieldObj, actor))
                         continue;
                     if (!actor->group)
-                        fieldObj->flags |= 0x400;
+                        fieldObj->flags |= FIELD_OBJ_TOUCHED_BY_PLAYER;
                     else
-                        fieldObj->flags |= 0x800;
-                    if (fieldObj->flags & 0x40)
-                        fieldObj->flags |= 0x80;
-                    if (fieldObj->flags & 0x100)
+                        fieldObj->flags |= FIELD_OBJ_TOUCHED_BY_ENEMY;
+                    if (fieldObj->flags & FIELD_OBJ_TRIGGER)
+                        fieldObj->flags |= FIELD_OBJ_TRIGGERED;
+                    if (fieldObj->flags & FIELD_OBJ_HITS)
                         FieldObj_HitActor(fieldObj, actor);
                 }
             }
@@ -713,7 +717,8 @@ void FieldObj_CollidePairs(void)
         for (Node *it1 = ((FieldList **)g_FieldObjLists)[i]->list.begin();
             it1 != ((FieldList **)g_FieldObjLists)[i]->list.end(); it1 = it1->next) {
             FieldObj *first = it1->val;
-            if ((first->flags & 0x410200) || !(first->flags & 0x100)) {
+            if ((first->flags & (FIELD_OBJ_HAS_HIT | FIELD_OBJ_DISABLED | FIELD_OBJ_HITS_PLAYER_ONLY)) ||
+                !(first->flags & FIELD_OBJ_HITS)) {
                 continue;
             }
             for (int j = 0; j < 4; j++) {
@@ -723,7 +728,8 @@ void FieldObj_CollidePairs(void)
                 for (Node *it2 = ((FieldList **)g_FieldObjLists)[j]->list.begin();
                     it2 != ((FieldList **)g_FieldObjLists)[j]->list.end(); it2 = it2->next) {
                     FieldObj *second = it2->val;
-                    if ((second->flags & 0x410200) || !(second->flags & 0x100)) {
+                    if ((second->flags & (FIELD_OBJ_HAS_HIT | FIELD_OBJ_DISABLED | FIELD_OBJ_HITS_PLAYER_ONLY)) ||
+                        !(second->flags & FIELD_OBJ_HITS)) {
                         continue;
                     }
                     if (FieldObj_IsTouching(first, second)) {
@@ -746,8 +752,8 @@ void FieldObj_CollidePairs(void)
                         }
                         bool b = false;
                         Sound_PlaySeIndex((Sound *)g_Sound, 0x60, b, 0, 0x7F, 0x40);
-                        first->flags |= 0x200;
-                        second->flags |= 0x200;
+                        first->flags |= FIELD_OBJ_HAS_HIT;
+                        second->flags |= FIELD_OBJ_HAS_HIT;
                     }
                 }
             }
@@ -758,7 +764,7 @@ void FieldObj_CollidePairs(void)
 void FieldObj_DrawFirst(void)
 {
     int i, j, k;
-    if (Field_HasFlag(0x1100)) {
+    if (Field_HasFlag(FIELD_WITHOUT_FLOORS | FIELD_OBJECTS_HIDDEN)) {
         return;
     }
     if ((g_GameState.flags & GAME_FIELD_ACTIVE) == 0) {
@@ -777,8 +783,9 @@ void FieldObj_DrawFirst(void)
         for (node = head->next; node != (struct FieldObjNode *)(((char **)g_FieldObjLists)[j] + 0x230);
             node = node->next) {
             struct FieldObj *fieldObj = node->obj;
-            if ((fieldObj->flags & 0x10000) == 0) {
-                if ((fieldObj->drawFlags & 1) == 0 && (fieldObj->drawFlags & 4) != 0) {
+            if ((fieldObj->flags & FIELD_OBJ_DISABLED) == 0) {
+                if ((fieldObj->drawFlags & FIELD_OBJ_HIDDEN) == 0 &&
+                    (fieldObj->drawFlags & FIELD_OBJ_DRAWN_FIRST) != 0) {
                     FieldObj_Draw(fieldObj);
                 }
             }
@@ -796,7 +803,7 @@ void FieldObj_DrawFirst(void)
 void FieldObj_DrawNormal(void)
 {
     int i, j, k;
-    if (Field_HasFlag(0x1100)) {
+    if (Field_HasFlag(FIELD_WITHOUT_FLOORS | FIELD_OBJECTS_HIDDEN)) {
         return;
     }
     if ((g_GameState.flags & GAME_FIELD_ACTIVE) == 0) {
@@ -815,9 +822,10 @@ void FieldObj_DrawNormal(void)
         for (node = head->next; node != (struct FieldObjNode *)(((char **)g_FieldObjLists)[j] + 0x230);
             node = node->next) {
             struct FieldObj *fieldObj = node->obj;
-            if ((fieldObj->flags & 0x10000) == 0) {
-                if ((fieldObj->drawFlags & 1) == 0 && (fieldObj->drawFlags & 4) == 0 &&
-                    (fieldObj->drawFlags & 8) == 0) {
+            if ((fieldObj->flags & FIELD_OBJ_DISABLED) == 0) {
+                if ((fieldObj->drawFlags & FIELD_OBJ_HIDDEN) == 0 &&
+                    (fieldObj->drawFlags & FIELD_OBJ_DRAWN_FIRST) == 0 &&
+                    (fieldObj->drawFlags & FIELD_OBJ_DRAWN_LAST) == 0) {
                     FieldObj_Draw(fieldObj);
                 }
             }
@@ -915,9 +923,10 @@ int FieldObj_RayCast(Pos3W *from, Pos3W *to, Pos3W *outHit, Pos3W *outNormal)
         FieldObjNode *node;
         for (node = head->next; node != (FieldObjNode *)(((char **)g_FieldObjLists)[i] + 0x230); node = node->next) {
             FieldObj *fieldObj = node->obj;
-            if (fieldObj && !(fieldObj->flags & 0x10008) && fieldObj->collisionData && fieldObj->collision &&
-                Collision_RayCast(
-                    fieldObj->collision, (Vec3WA *)from, (Vec3WA *)to, 4, (Vec4A *)outHit, (Vec3WA *)outNormal, 0))
+            if (fieldObj && !(fieldObj->flags & (FIELD_OBJ_NO_COLLISION | FIELD_OBJ_DISABLED)) &&
+                fieldObj->collisionData && fieldObj->collision &&
+                Collision_RayCast(fieldObj->collision, (Vec3WA *)from, (Vec3WA *)to, COLLISION_CAMERA, (Vec4A *)outHit,
+                    (Vec3WA *)outNormal, 0))
                 return 1;
         }
     }
@@ -965,7 +974,7 @@ int FieldObj_IsEnabledId(int id)
         FieldObjNode *node;
         for (node = head->next; node != head; node = node->next) {
             FieldObj *item = node->obj;
-            if (id == item->id && !(item->flags & 0x10000))
+            if (id == item->id && !(item->flags & FIELD_OBJ_DISABLED))
                 return 1;
         }
     }
@@ -1126,7 +1135,7 @@ void FieldObj_Delete(FieldObj *fieldObj)
 {
     g_ScriptContext.object = fieldObj;
     Script_Run((Script *)fieldObj);
-    if (!(fieldObj->flags & 2)) {
+    if (!(fieldObj->flags & FIELD_OBJ_UNLISTED)) {
         DList_Remove(&fieldObj->node);
     }
     FixedPool_Return((char *)g_FieldObjPool, (FileTask *)fieldObj);
@@ -1135,7 +1144,7 @@ void FieldObj_Delete(FieldObj *fieldObj)
 int FieldObj_Update(FieldObj *fieldObj)
 {
     int result;
-    if ((fieldObj->flags & 0x10) && !(g_GameState.flags & GAME_FIELD_ACTIVE)) {
+    if ((fieldObj->flags & FIELD_OBJ_NEEDS_ACTIVE_FIELD) && !(g_GameState.flags & GAME_FIELD_ACTIVE)) {
         return 1;
     }
     g_ScriptContext.object = fieldObj;
@@ -1376,7 +1385,7 @@ void FieldObj_CollideActor(Actor *actor)
 {
     if (Field_HasFlag(FIELD_NO_OBJECT_COLLISION))
         return;
-    if ((*(int *)&actor->flags) & 0x100)
+    if ((*(int *)&actor->flags) & ACTOR_NO_FIELD_COLLISION)
         return;
     for (int k = 0; k < 4; k++) {
         for (DListNode *nd = (*(List *)&g_FieldObjLists[k]->head).Begin();
@@ -1384,7 +1393,7 @@ void FieldObj_CollideActor(Actor *actor)
             FieldObj *fieldObj = (FieldObj *)nd->data;
             if (!fieldObj)
                 continue;
-            if ((*(int *)&fieldObj->flags) & 0x10008)
+            if ((*(int *)&fieldObj->flags) & (FIELD_OBJ_NO_COLLISION | FIELD_OBJ_DISABLED))
                 continue;
             if (!fieldObj->collisionData)
                 continue;
@@ -1398,26 +1407,26 @@ void FieldObj_CollideActor(Actor *actor)
             from.y = actor->pos.y + 100.0f;
             from.z = actor->pos.z;
             Set(to, actor->pos.x, actor->pos.y - 100.0f, actor->pos.z);
-            actor->stateFlags &= ~0x100;
+            actor->stateFlags &= ~ACTOR_STATE_TOUCHING_WALL;
             int moved = 0;
-            if ((actor->options & 0x40) || (actor->stateFlags & 0x1000000)) {
+            if ((actor->options & 0x40) || (actor->stateFlags & ACTOR_STATE_PUSHED)) {
                 from.x = actor->pos.x;
                 from.y = actor->prevPosition.y;
                 from.z = actor->pos.z;
                 to = (*(Vec3A *)&actor->prevPosition);
                 from.y += 0.5f;
                 to.y += 0.5f;
-                if (Collision_RayCast(
-                        fieldObj->collision, (Vec3WA *)&from, (Vec3WA *)&to, 2, &hit, (Vec3WA *)&normal, 0)) {
+                if (Collision_RayCast(fieldObj->collision, (Vec3WA *)&from, (Vec3WA *)&to, COLLISION_WALL, &hit,
+                        (Vec3WA *)&normal, 0)) {
                     actor->pos.x = hit.x + normal.x * actor->settings->width;
                     actor->pos.z = hit.z + normal.z * actor->settings->width;
                     from.x = actor->pos.x;
                     from.y = actor->pos.y + 100.0f;
                     from.z = actor->pos.z;
                     Set(to, actor->pos.x, actor->pos.y - 100.0f, actor->pos.z);
-                    actor->onGround =
-                        (int)CollisionData_RayCast((CollisionMesh *)fieldObj->collisionData, (Vec3WA *)&from,
-                            (Vec3WA *)&to, 1, 1, &hit, (Vec3WA *)&actor->groundNormal, &actor->groundAttr, 0);
+                    actor->onGround = (int)CollisionData_RayCast((CollisionMesh *)fieldObj->collisionData,
+                        (Vec3WA *)&from, (Vec3WA *)&to, COLLISION_FLOOR, 1, &hit, (Vec3WA *)&actor->groundNormal,
+                        &actor->groundAttr, 0);
                     if (actor->onGround)
                         actor->pos.y = hit.y;
                 }
@@ -1428,13 +1437,13 @@ void FieldObj_CollideActor(Actor *actor)
             for (int i = 0; i < 2; i++) {
                 count = 0;
                 hit.w = -99999.9f;
-                if (Collision_SphereCast(fieldObj->collision, (Vec3WA *)&from, 2, 1, &hit, (Vec3WA *)&normal,
-                        (int)&count, actor->settings->width)) {
+                if (Collision_SphereCast(fieldObj->collision, (Vec3WA *)&from, COLLISION_WALL, 1, &hit,
+                        (Vec3WA *)&normal, (int)&count, actor->settings->width)) {
                     normal *= hit.w;
                     from.x += normal.x;
                     from.z += normal.z;
                     moved = 1;
-                    actor->stateFlags |= 0x100;
+                    actor->stateFlags |= ACTOR_STATE_TOUCHING_WALL;
                 }
                 if (count < 2)
                     break;
@@ -1467,7 +1476,7 @@ void FieldObj_UpdateSinking(FieldObj *fieldObj)
     Vec3 a, b;
     int effectId, boneCount;
     int *boneIds;
-    if (mdl && !Field_HasFlag(0x100)) {
+    if (mdl && !Field_HasFlag(FIELD_WITHOUT_FLOORS)) {
         Vfpu_Mat4Identity(&m);
         switch (fieldObj->kind) {
         case 0x17:
@@ -1582,7 +1591,7 @@ FieldObj *FieldObj_New(FieldObjList *list, int scriptId, int kind, const Vec3WA 
         fieldObj->varCount = 8;
         fieldObj->vars = vars;
         Script_PrepareSub((Script *)fieldObj, (int)((void **)(fieldObj->scriptBase + 0xC))[kind]);
-        if (!(flags & 2)) {
+        if (!(flags & FIELD_OBJ_UNLISTED)) {
             fieldObj->node.data = fieldObj;
             DList_InsertBefore((DListNode *)&list->head, &fieldObj->node);
         }
@@ -1594,7 +1603,7 @@ FORCE_INLINE void ApplyHitEffect(FieldObj *fieldObj, Actor *actor)
 {
     int damage = Actor_ApplyHpMpEffect(actor, fieldObj->effectKind, fieldObj->effectAmount, fieldObj->effectParam);
     DungeonDamage_Show(&actor->position, damage, -1, 0, 0);
-    if ((((int)actor->flags) & 0x4000) && actor->partner) {
+    if ((((int)actor->flags) & ACTOR_IS_MASTER) && actor->partner) {
         damage =
             Actor_ApplyHpMpEffect(actor->partner, fieldObj->effectKind, fieldObj->effectAmount, fieldObj->effectParam);
         DungeonDamage_Show(&actor->partner->position, damage, -1, 0, 0);
@@ -1615,14 +1624,14 @@ FORCE_INLINE void DrainMp(Actor *actor)
 FORCE_INLINE void StartBlink(Actor *actor)
 {
     actor->blinkTime = 0x96;
-    if ((((int)actor->flags) & 0x4000) && actor->partner)
+    if ((((int)actor->flags) & ACTOR_IS_MASTER) && actor->partner)
         actor->partner->blinkTime = 0x96;
 }
 
 FORCE_INLINE void TellAiOfHit(Actor *actor)
 {
-    if (((int)actor->stateFlags) & 0x30000) {
-        if (((int)actor->flags) & 0x10000) {
+    if (((int)actor->stateFlags) & (ACTOR_STATE_INVISIBLE | ACTOR_STATE_UNTARGETABLE)) {
+        if (((int)actor->flags) & ACTOR_IS_PARTNER) {
             if (actor->leader)
                 actor->leader->aiEvents |= 0x200;
         } else {
@@ -1635,7 +1644,7 @@ FORCE_INLINE void SetReactions(Actor *actor, int stateFlags, int reactions)
 {
     actor->stateFlags |= stateFlags;
     actor->reactions = reactions;
-    if ((((int)actor->flags) & 0x4000) && actor->partner) {
+    if ((((int)actor->flags) & ACTOR_IS_MASTER) && actor->partner) {
         actor->partner->stateFlags |= stateFlags;
         actor->partner->reactions = reactions;
     }
@@ -1643,14 +1652,14 @@ FORCE_INLINE void SetReactions(Actor *actor, int stateFlags, int reactions)
 
 FORCE_INLINE void KeepPartnerAlive(Actor *actor)
 {
-    if ((((int)actor->flags) & 0x4000) && actor->partner && Chara_GetHp(actor->partner) <= 0)
+    if ((((int)actor->flags) & ACTOR_IS_MASTER) && actor->partner && Chara_GetHp(actor->partner) <= 0)
         Chara_SetHp(actor->partner, 1);
 }
 
 void FieldObj_HitActor(FieldObj *fieldObj, Actor *actor)
 {
     int reactions = 0, stateFlags = 0;
-    if (((int)actor->flags) & 0x10000)
+    if (((int)actor->flags) & ACTOR_IS_PARTNER)
         return;
     if (Actor_HasHitId(actor, fieldObj->serial))
         return;
@@ -1658,9 +1667,9 @@ void FieldObj_HitActor(FieldObj *fieldObj, Actor *actor)
         return;
     if (strstr(actor->name, "E_RED_"))
         return;
-    if ((fieldObj->flags & 0x400000) && actor->group)
+    if ((fieldObj->flags & FIELD_OBJ_HITS_PLAYER_ONLY) && actor->group)
         return;
-    if (!(fieldObj->flags & 0x4000000)) {
+    if (!(fieldObj->flags & FIELD_OBJ_HITS_UNTARGETABLE)) {
         if (!Actor_IsTargetable(actor, 1))
             return;
         if (actor->id == 0x72)
@@ -1678,18 +1687,18 @@ void FieldObj_HitActor(FieldObj *fieldObj, Actor *actor)
                 }
                 FieldTrap_ShowBlast(actor);
                 reactions = 9;
-                stateFlags = 0x20;
+                stateFlags = ACTOR_STATE_HAS_REACTION;
             } else {
                 Actor_SwapWithPartner(((char *)&fieldObj->position), ((char *)&fieldObj->actor->position), actor);
                 FieldTrap_ShowHit(actor);
-                stateFlags = 0x8000;
+                stateFlags = ACTOR_STATE_HAS_FORCED_ACTION;
             }
             ActorMgr_RequestHidden(0, 0xF, 0);
         }
         break;
     case 0x1D:
         reactions = 1;
-        stateFlags = 0x20;
+        stateFlags = ACTOR_STATE_HAS_REACTION;
         switch (fieldObj->hitKind) {
         case 0:
             reactions = 0x11;
@@ -1702,13 +1711,13 @@ void FieldObj_HitActor(FieldObj *fieldObj, Actor *actor)
         break;
     }
     if (stateFlags) {
-        if (!(stateFlags & 0x8000)) {
-            if (((int)actor->flags) & 0x14000) {
+        if (!(stateFlags & ACTOR_STATE_HAS_FORCED_ACTION)) {
+            if (((int)actor->flags) & (ACTOR_IS_MASTER | ACTOR_IS_PARTNER)) {
                 StartBlink(actor);
             }
             TellAiOfHit(actor);
         }
-        if (fieldObj->flags & 0x400000) {
+        if (fieldObj->flags & FIELD_OBJ_HITS_PLAYER_ONLY) {
             GameCamera_StartShakeEx((GameCamera *)((int)g_Camera), CAMERA_SHAKE_RANDOM_NO_RETURN, 0x1E, 0.0f, 1.25f,
                 0.75f, 0.75f, 100.0f, 100.0f);
         } else if (actor->kind) {
@@ -1716,7 +1725,7 @@ void FieldObj_HitActor(FieldObj *fieldObj, Actor *actor)
             if (player) {
                 if (Chara_GetLevel(player) - Chara_GetLevel(actor) >= 5) {
                     if (!(*((int *)actor->settings) & 0x8000)) {
-                        actor->flags |= 0x80;
+                        actor->flags |= ACTOR_DEFEATED;
                         Actor_SetAction(actor, 17, 0);
                     }
                     goto end;
@@ -1728,7 +1737,7 @@ void FieldObj_HitActor(FieldObj *fieldObj, Actor *actor)
                     actor->safeTime = 0x96;
                     FieldTrap_SpawnStan(actor);
                 }
-                if ((((int)actor->flags) & 0x4000) && actor->partner) {
+                if ((((int)actor->flags) & ACTOR_IS_MASTER) && actor->partner) {
                     actor->partner->safeTime = actor->safeTime;
                     FieldTrap_SpawnStan(actor->partner);
                 }
@@ -1738,11 +1747,11 @@ void FieldObj_HitActor(FieldObj *fieldObj, Actor *actor)
         SetReactions(actor, stateFlags, reactions);
         KeepPartnerAlive(actor);
     }
-    if (fieldObj->flags & 0x4000000)
+    if (fieldObj->flags & FIELD_OBJ_HITS_UNTARGETABLE)
         actor->aiEvents |= 0x80;
-    else if (fieldObj->flags & 0x400000)
+    else if (fieldObj->flags & FIELD_OBJ_HITS_PLAYER_ONLY)
         actor->aiEvents |= 0x40;
-    fieldObj->flags |= 0x200;
+    fieldObj->flags |= FIELD_OBJ_HAS_HIT;
     Actor_AddHitId(actor, fieldObj->serial);
 }
 
@@ -1770,10 +1779,10 @@ void FieldObj_ToggleChocolate(int id, int on)
             FieldObj *fieldObj = node->obj;
             if (strcmp(fieldObj->name, "chocolat_00") == 0 && id == fieldObj->id) {
                 if (on) {
-                    fieldObj->flags |= 0x20;
+                    fieldObj->flags |= FIELD_OBJ_USED;
                     Flag_SetObject((void *)fieldObj->id, 1);
                 } else {
-                    fieldObj->flags &= ~0x20;
+                    fieldObj->flags &= ~FIELD_OBJ_USED;
                     Flag_SetObject((void *)fieldObj->id, 0);
                 }
             }
@@ -1806,16 +1815,16 @@ void FieldObj_DrawLast(void)
     FieldObj *fieldObj;
     FieldObjNode *node;
 
-    if ((Field_HasFlag(0x1100) == 0) && (g_GameState.flags & GAME_FIELD_ACTIVE)) {
+    if ((Field_HasFlag(FIELD_WITHOUT_FLOORS | FIELD_OBJECTS_HIDDEN) == 0) && (g_GameState.flags & GAME_FIELD_ACTIVE)) {
         for (index = 0; index < 4; index++) {
             head = &g_FieldObjLists[index]->head;
             node = head->next;
             if (node != head) {
                 do {
                     fieldObj = node->obj;
-                    if (!(fieldObj->flags & 0x10000)) {
+                    if (!(fieldObj->flags & FIELD_OBJ_DISABLED)) {
                         drawFlags = fieldObj->drawFlags;
-                        if (!(drawFlags & 1) && (drawFlags & 8)) {
+                        if (!(drawFlags & FIELD_OBJ_HIDDEN) && (drawFlags & FIELD_OBJ_DRAWN_LAST)) {
                             FieldObj_Draw(fieldObj);
                         }
                     }

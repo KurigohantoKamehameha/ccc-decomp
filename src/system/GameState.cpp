@@ -2,6 +2,7 @@
 #include "game/game_state_funcs.h"
 #include "game/libc_funcs.h"
 #include "game/save.h"
+#include "game/game_flags.h"
 
 void GameState_Set(int pauseMode)
 {
@@ -46,5 +47,5 @@ void GameState_SetLoadFlag(void)
 
 void GameState_SetTitleFlag(void)
 {
-    g_GameState.flags = (g_GameState.flags | 0x200);
+    g_GameState.flags = (g_GameState.flags | GAME_TITLE);
 }

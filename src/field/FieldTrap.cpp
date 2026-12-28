@@ -16,6 +16,8 @@
 #include "game/sound_globals.h"
 #include "game/vec.h"
 #include "game/game_camera.h"
+#include "game/battle_param.h"
+#include "game/actor_flags.h"
 
 void FieldTrap_ShowBlast(Actor *actor)
 {
@@ -45,7 +47,7 @@ bool FieldTrap_IsPoisonOn(void)
     if (scene) {
         BattleParam *param = &scene->battle;
         if (param)
-            return (param->flags & 0x40000) != 0;
+            return (param->flags & BATTLE_POISON_TRAP_ON) != 0;
     }
     return false;
 }
@@ -56,7 +58,7 @@ void FieldTrap_SetPoisonOn(void)
     if (scene) {
         BattleParam *param = &scene->battle;
         if (param)
-            param->flags |= 0x40000;
+            param->flags |= BATTLE_POISON_TRAP_ON;
     }
 }
 
@@ -66,7 +68,7 @@ void FieldTrap_ClearPoisonOn(void)
     if (scene) {
         BattleParam *param = &scene->battle;
         if (param)
-            param->flags &= ~0x40000;
+            param->flags &= ~BATTLE_POISON_TRAP_ON;
     }
 }
 
@@ -76,7 +78,7 @@ bool FieldTrap_IsStanOn(void)
     if (scene) {
         BattleParam *param = &scene->battle;
         if (param)
-            return (param->flags & 0x80000) != 0;
+            return (param->flags & BATTLE_STUN_TRAP_ON) != 0;
     }
     return false;
 }
@@ -87,7 +89,7 @@ void FieldTrap_SetStanOn(void)
     if (scene) {
         BattleParam *param = &scene->battle;
         if (param)
-            param->flags |= 0x80000;
+            param->flags |= BATTLE_STUN_TRAP_ON;
     }
 }
 
@@ -97,7 +99,7 @@ void FieldTrap_ClearStanOn(void)
     if (scene) {
         BattleParam *param = &scene->battle;
         if (param)
-            param->flags &= ~0x80000;
+            param->flags &= ~BATTLE_STUN_TRAP_ON;
     }
 }
 
@@ -107,7 +109,7 @@ bool FieldTrap_IsZoneOn(void)
     if (scene) {
         BattleParam *param = &scene->battle;
         if (param)
-            return (param->flags & 0x100000) != 0;
+            return (param->flags & BATTLE_ZONE_TRAP_ON) != 0;
     }
     return false;
 }
@@ -118,7 +120,7 @@ void FieldTrap_SetZoneOn(void)
     if (scene) {
         BattleParam *param = &scene->battle;
         if (param)
-            param->flags |= 0x100000;
+            param->flags |= BATTLE_ZONE_TRAP_ON;
     }
 }
 
@@ -128,7 +130,7 @@ void FieldTrap_ClearZoneOn(void)
     if (scene) {
         BattleParam *param = &scene->battle;
         if (param)
-            param->flags &= ~0x100000;
+            param->flags &= ~BATTLE_ZONE_TRAP_ON;
     }
 }
 
@@ -219,7 +221,7 @@ void FieldTrap_ShowHit(Actor *actor)
         vec.y += 0.75f;
         effect->position = vec;
         vec.x = 0.0f;
-        vec.y = (actor->flags & 0x4000) ? Actor_GetYaw(actor->partner) : Actor_GetYaw(actor);
+        vec.y = (actor->flags & ACTOR_IS_MASTER) ? Actor_GetYaw(actor->partner) : Actor_GetYaw(actor);
         vec.z = 0.0f;
         effect->rotation = vec;
     }

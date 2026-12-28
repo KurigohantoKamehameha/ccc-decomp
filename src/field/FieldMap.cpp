@@ -127,7 +127,7 @@ void FieldMap_Draw(FieldMap *map)
             BgField_ApplyCurrentFog();
         for (i = 0; i < 5; i++) {
             BgFieldModel *entry = &map->models[i];
-            if (entry->flags & 1)
+            if (entry->flags & BG_MODEL_SHOWN)
                 Model_Draw(&entry->model);
         }
         if (!map->hideEffects)
@@ -176,7 +176,7 @@ void FieldMap_SetColor(FieldMap *map, int color)
     if (map->script) {
         for (int i = 0; i < 5; i++) {
             BgFieldModel *entry = &map->models[i];
-            if (entry->flags & 1) {
+            if (entry->flags & BG_MODEL_SHOWN) {
                 Model *model = &entry->model;
                 model->color = color;
                 model->flags |= MODEL_COLOR_SET;
@@ -247,7 +247,7 @@ void FieldMap_Update(FieldMapView *map)
     if (map->script) {
         Script_Update((Script *)map->script, 0);
         for (int i = 0; i < 5; i++)
-            if (((Slot *)map->models)[i].flags & 1)
+            if (((Slot *)map->models)[i].flags & BG_MODEL_SHOWN)
                 Model_Update((Model *)(((Slot *)map->models)[i].body));
         if (map->fadeLength >= 0) {
             if (map->fadeLength != map->fadeTime)
@@ -306,7 +306,7 @@ FORCE_INLINE void CopyLoadedModels(FieldMap *map)
     BgFieldModel *models = (BgFieldModel *)BgField_GetModels();
     for (int i = 0; i < 5; i++) {
         BgFieldModel *model = &map->models[i];
-        if (model && models && (models[i].flags & 1)) {
+        if (model && models && (models[i].flags & BG_MODEL_SHOWN)) {
             model->flags = models[i].flags;
             Model_InitFrom(&model->model, &models[i].model, ModelFlagsPtr(&models[i].model)[0], 0);
             Model_CopyAnims(&model->model, &models[i].model);
@@ -358,7 +358,7 @@ FORCE_INLINE void LoadFieldModel(FieldMap *map, char *filePath, int idValue, int
     if (idValue == 0xAC && i == 0)
         Model_ShowMesh(&model->model, s_floor00Shape, 0);
     Model_SetScale(&model->model, 0.1f);
-    model->flags |= 1;
+    model->flags |= BG_MODEL_SHOWN;
     map->modelColors[i] = model->model.color;
 }
 
@@ -444,7 +444,7 @@ void FieldMap_Load(void *mapArg, int id, int arg2, int arg3)
         HideWaterMeshes(map);
     }
     if (idValue == 0x9E || idValue == 0x9F || idValue == 0xA0 || idValue == 0xA1)
-        map->models[1].flags &= ~1;
+        map->models[1].flags &= ~BG_MODEL_SHOWN;
     FieldMap_Update((FieldMapView *)map);
     FieldMap_SaveBloom(map);
     FieldDirectory_Dtor(&dir, 2);

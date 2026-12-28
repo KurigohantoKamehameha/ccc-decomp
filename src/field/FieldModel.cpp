@@ -159,9 +159,9 @@ char *FieldModel_New(char *name, int n, short flags, unsigned int fl, float f)
     FieldModelInit *fieldModel = new FieldModelInit;
     fieldModel->models = (FieldModelInstance *)__vec_new(0, n, 0x240, (void (*)())FieldModelInstance_Ctor);
     fieldModel->materialAnim.w[3] = 0;
-    if (flags & 0x10)
+    if (flags & FIELD_MODEL_LOAD_ONE_LIST_FIELD)
         fl |= MODEL_ONE_LIST_FIELD;
-    if (flags & 0x20)
+    if (flags & FIELD_MODEL_LOAD_ONE_LIST_CHARA)
         fl |= MODEL_ONE_LIST_CHARA;
     Model_Load((unsigned int *)fieldModel->models, (unsigned int)name, fl | MODEL_OWN_TEXTURES, 0);
     Model_SetScale(&fieldModel->models->model, f);
@@ -180,19 +180,19 @@ char *FieldModel_New(char *name, int n, short flags, unsigned int fl, float f)
         char base[32];
         char path[32];
         Path_StripExt(name, base);
-        if (flags & 1) {
+        if (flags & FIELD_MODEL_LOAD_UV_ANIM) {
             sprintf(path, "%s.Imta", base);
             UvAnimData_LoadFile((UvAnimData *)&fieldModel->uvAnim, path);
             for (int i = 0; i < n; i++)
                 Model_SetUvAnim(&fieldModel->models[i].model, (int *)(&fieldModel->uvAnim));
         }
-        if (flags & 2) {
+        if (flags & FIELD_MODEL_LOAD_MATERIAL_ANIM) {
             sprintf(path, "%s.Impt", base);
             MaterialAnim_LoadFile((MaterialAnim *)&fieldModel->materialAnim, path);
             for (int i = 0; i < n; i++)
                 Model_SetMaterialAnim(&fieldModel->models[i].model, (MaterialAnim *)&fieldModel->materialAnim);
         }
-        if (flags & 4) {
+        if (flags & FIELD_MODEL_LOAD_MOTION) {
             sprintf(path, "%s.Imm", base);
             Motion_LoadFile((Motion *)&fieldModel->motion, path);
             fieldModel->motion.w[1] = 0;
@@ -201,7 +201,7 @@ char *FieldModel_New(char *name, int n, short flags, unsigned int fl, float f)
                 Model_PlayMotion(&fieldModel->models[i].model, 0, 0, 1, 0, 0.0f);
             }
         }
-        if (flags & 8) {
+        if (flags & FIELD_MODEL_LOAD_COLOR_ANIM) {
             sprintf(path, "%s.Imma", base);
             ColorAnim_Load((ColorAnim *)&fieldModel->colorAnim, path);
             for (int i = 0; i < n; i++)

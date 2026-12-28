@@ -21,6 +21,7 @@
 #include "game/script_task_funcs.h"
 #include "game/var_funcs.h"
 #include "game/force_inline.h"
+#include "game/field_obj.h"
 
 int func_08806800();
 
@@ -147,7 +148,7 @@ int *ScriptOp_Save(Script *script)
     switch ((script->pc[0] >> 8) & 0xFF) {
     case 0:
         Event_SetActive(1);
-        FieldObj_DeleteByFlags(0x20000000);
+        FieldObj_DeleteByFlags(FIELD_OBJ_SPAWNED_BY_ACTOR);
         script->pc += 1;
         break;
     case 1:

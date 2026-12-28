@@ -1,5 +1,6 @@
 #include "game/field_status_funcs.h"
 #include "game/status_list_funcs.h"
+#include "game/field_status.h"
 
 void FieldStatus_Init(void)
 {
@@ -14,10 +15,10 @@ void FieldStatus_Exit(void)
 void FieldStatus_Add(int owner, int type, int a2, int a3)
 {
     switch (type) {
-    case 3:
+    case FIELD_STATUS_POISON:
         StatusList_Add(owner, type, 0x12C, 0x1000);
         break;
-    case 4:
+    case FIELD_STATUS_STUN:
         StatusList_Add(owner, type, 0x12C, 0x2000);
         break;
     case 0x64:
@@ -72,7 +73,7 @@ void *FieldStatus_GetDuration(void *p, int arg1, int arg2)
 int FieldStatus_IsKnownType(int type)
 {
     switch (type) {
-    case 3:
+    case FIELD_STATUS_POISON:
     case 100:
     case 101:
     case 102:

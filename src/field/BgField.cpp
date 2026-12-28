@@ -62,6 +62,7 @@
 #include "game/vec_copy.h"
 #include "game/force_inline.h"
 #include "game/render_queue.h"
+#include "game/field_scene.h"
 
 extern "C" {
 void *__vec_new(void *, int, int, void (*)(void *));
@@ -215,13 +216,13 @@ void BgField_Update(BgField *bgField)
         count = DesignData_GetModelCount((DesignData *)(((struct DungeonMap *)bgField->map)->design));
         for (i = 0; i < count; i++) {
             struct FieldModel *model = ((struct FieldModel **)((struct DungeonMap *)bgField->map)->models)[i];
-            if (model && (model->flags & 2)) {
+            if (model && (model->flags & FIELD_MODEL_MATERIAL_ANIM)) {
                 Model_UpdateMaterialAnim((Model *)model->models);
             }
         }
     }
     FieldObj_UpdateIfRunning();
-    if (((int)bgField->flags) & 1) {
+    if (((int)bgField->flags) & BG_FIELD_HAS_MAP) {
         if (g_GameState.flags & GAME_DUNGEON) {
             BgField_UpdateDungeonModels(bgField);
         } else {
@@ -237,7 +238,7 @@ void BgField_Update(BgField *bgField)
 void BgField_Draw(BgField *bgField)
 {
     GameCamera_ApplyViewport((GameCamera *)g_Camera, 0);
-    if (!(bgField->flags & 1))
+    if (!(bgField->flags & BG_FIELD_HAS_MAP))
         BgField_DrawModels(bgField);
     else if (g_GameState.flags & GAME_DUNGEON)
         BgField_DrawDungeon(bgField);
@@ -295,7 +296,7 @@ void BgField_DrawAnimatedPass(BgField *bgField)
     if (bgField->map == 0) {
         return;
     }
-    int r1 = Field_HasFlag(0x8000);
+    int r1 = Field_HasFlag(FIELD_MAP_HIDDEN);
     if (r1 != 0) {
         return;
     }
@@ -308,7 +309,7 @@ void BgField_DrawOpaquePass(BgField *bgField)
         return;
     if (!bgField->map)
         return;
-    if (Field_HasFlag(0x8000))
+    if (Field_HasFlag(FIELD_MAP_HIDDEN))
         return;
     Vec3WA pos;
     pos.x = 0.0f;
@@ -430,16 +431,16 @@ void BgField_SetVisible(BgField *bgField, int visible)
     } while (index < 5);
     flags = bgField->flags;
     if (visible != 0) {
-        nextFlags = flags & ~2;
+        nextFlags = flags & ~BG_FIELD_HIDDEN;
     } else {
-        nextFlags = flags | 2;
+        nextFlags = flags | BG_FIELD_HIDDEN;
     }
     bgField->flags = nextFlags;
 }
 
 int BgField_IsHidden(BgField *bgField)
 {
-    return ((bgField->flags & 0x2) != 0);
+    return ((bgField->flags & BG_FIELD_HIDDEN) != 0);
 }
 
 void BgField_SetTrapEnterSub(BgField *bgField, int sub)
@@ -455,10 +456,10 @@ void BgField_SetTrapLeaveSub(BgField *bgField, int sub)
 void BgField_SetTrapsEnabled(BgField *bgField, int enabled)
 {
     if (!((enabled & 0xFF) == 0)) {
-        bgField->flags = (bgField->flags | 0x4);
+        bgField->flags = (bgField->flags | BG_FIELD_TRAPS_ENABLED);
         return;
     }
-    bgField->flags = (bgField->flags & -5);
+    bgField->flags = (bgField->flags & ~BG_FIELD_TRAPS_ENABLED);
 }
 
 struct CtorObj {
@@ -1129,7 +1130,7 @@ FORCE_INLINE void LoadFieldModel(BgFieldView *bgField, char *file, int modelCoun
     else
         Model_Load((unsigned int *)(&models->model), (unsigned int)file, MODEL_OWN_TEXTURES, 0);
     Model_SetScale(&models->model, 0.1f);
-    models->flags |= 1;
+    models->flags |= BG_MODEL_SHOWN;
     models->color = models->model.color;
 }
 
@@ -1149,11 +1150,11 @@ FORCE_INLINE void LoadMap(BgFieldView *bgField, char *file)
 {
     bgField->map = (DungeonMap *)DungeonMap_Load(file);
     bgField->map->design = bgField->design;
-    if (Field_HasFlag(0x100))
+    if (Field_HasFlag(FIELD_WITHOUT_FLOORS))
         bgField->map->flags &= ~2;
     else
         bgField->map->flags |= 2;
-    bgField->flags |= 1;
+    bgField->flags |= BG_FIELD_HAS_MAP;
 }
 
 FORCE_INLINE void LoadTexture(char *name)
@@ -1292,7 +1293,7 @@ void BgField_Load(BgFieldView *bgField, int id)
         }
     }
     BgField_ApplyParam((BgField *)bgField, id);
-    if ((bgField->flags & 1) && bgField->map)
+    if ((bgField->flags & BG_FIELD_HAS_MAP) && bgField->map)
         BgField_LoadParts((BgField *)bgField, base, id);
     for (i = 0; i < 5; i++) {
         switch (id) {
@@ -1324,7 +1325,7 @@ void *__vec_new(void *, int, int, void (*)(void *));
 inline void Setup(Model *model, int v)
 {
     model->alpha = v;
-    model->flags |= 0x40;
+    model->flags |= MODEL_ALPHA_SET;
 }
 
 void BgField_LoadParts(BgField *bgField, const char *dir, int arg2)
@@ -1352,10 +1353,11 @@ void BgField_LoadParts(BgField *bgField, const char *dir, int arg2)
             if (strstr(name, "flor")) {
                 int add = 0;
                 if (strstr(name, "flor_corner_01")) {
-                    flags |= 2;
-                    add = 2;
+                    flags |= FIELD_MODEL_LOAD_MATERIAL_ANIM;
+                    add = FIELD_MODEL_MATERIAL_ANIM;
                 }
-                models[i] = (FieldModel *)FieldModel_New(path, instances, flags, 0x110, 0.1f);
+                models[i] = (FieldModel *)FieldModel_New(
+                    path, instances, flags, MODEL_TEXTURES_ONLY | MODEL_ONE_LIST_FIELD, 0.1f);
                 Setup(&models[i]->models->model, 0x19);
                 Model_EnableClip(&models[i]->models->model);
                 models[i]->flags |= add;
@@ -1395,9 +1397,9 @@ void BgField_LoadParts(BgField *bgField, const char *dir, int arg2)
                     }
                 }
             } else if (strstr(name, "stairs")) {
-                models[i] = (FieldModel *)FieldModel_New(path, instances, flags, 0x10, 0.1f);
+                models[i] = (FieldModel *)FieldModel_New(path, instances, flags, MODEL_ONE_LIST_FIELD, 0.1f);
                 Setup(&models[i]->models->model, 0xFF);
-                models[i]->flags |= 1;
+                models[i]->flags |= FIELD_MODEL_ANIMATED_PARTS;
                 models[i]->category = 2;
                 strcpy(models[i]->name, name);
             } else {

@@ -3,6 +3,10 @@
 
 #include "game/vec.h"
 
+enum HuntingGetFlag {
+    HUNTING_GET_IS_TITLE = 1
+};
+
 typedef struct HuntingGet {
     char pad0[0x34];
     unsigned char done;

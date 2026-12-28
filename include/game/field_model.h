@@ -5,6 +5,20 @@
 #include "game/palette_anim.h"
 #include "game/vec.h"
 
+enum FieldModelFlag {
+    FIELD_MODEL_ANIMATED_PARTS = 1,
+    FIELD_MODEL_MATERIAL_ANIM = 2
+};
+
+enum FieldModelLoadFlag {
+    FIELD_MODEL_LOAD_UV_ANIM = 1,
+    FIELD_MODEL_LOAD_MATERIAL_ANIM = 2,
+    FIELD_MODEL_LOAD_MOTION = 4,
+    FIELD_MODEL_LOAD_COLOR_ANIM = 8,
+    FIELD_MODEL_LOAD_ONE_LIST_FIELD = 0x10,
+    FIELD_MODEL_LOAD_ONE_LIST_CHARA = 0x20
+};
+
 typedef struct FieldModelInstance {
     Model model;
     char used;

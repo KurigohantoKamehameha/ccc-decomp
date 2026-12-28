@@ -22,6 +22,7 @@
 #include "game/force_inline.h"
 #include "game/motion_set.h"
 #include "game/effect.h"
+#include "game/collision.h"
 
 using namespace vec_ops;
 
@@ -257,8 +258,8 @@ FORCE_INLINE void CheckWallToPartner(Script *script, Vec3WA &from, Vec3WA &to, V
             GetPointAt(SELF->partner, 3, to, F(1), 0.0f, 0.0f);
             from.y += 0.5f;
             to.y += 0.5f;
-            SetResult(script, CollisionGroup_RayCast((CollisionGroup *)BgField_GetCollisionList(), &from, &to, 2,
-                                  (Vec4A *)&hit, &normal, 0));
+            SetResult(script, CollisionGroup_RayCast((CollisionGroup *)BgField_GetCollisionList(), &from, &to,
+                                  COLLISION_WALL, (Vec4A *)&hit, &normal, 0));
         } else {
             SetResult(script, 0);
         }
@@ -278,7 +279,8 @@ FORCE_INLINE void StartAutoBattle(Script *script, int &result)
 FORCE_INLINE void OpenNearbyTreasure(Script *script, int &opened)
 {
     if (SELF) {
-        FieldObj *fieldObj = FieldObj_FindNearest(&SELF->position, 0x1000, 0x10020, 0);
+        FieldObj *fieldObj =
+            FieldObj_FindNearest(&SELF->position, FIELD_OBJ_TREASURE, FIELD_OBJ_USED | FIELD_OBJ_DISABLED, 0);
         if (fieldObj) {
             opened = AreaShape_RemoveGroup((void *)fieldObj->id, 1);
             SetResult(script, opened);

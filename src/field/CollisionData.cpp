@@ -218,7 +218,7 @@ CollisionTriangle *CollisionData_SphereCast(CollisionMesh *collisionMesh, Vec3WA
     Vec4A hit;
     Vec3WA tri[3];
     int j;
-    int mode = 2;
+    int mode = SPHERE_HIT_EDGE;
     Vec3WA *verts = ((Vec3WA *)collisionMesh->vertices);
     CollisionTriangle *result = 0;
     out->w = -99999.9f;
@@ -246,9 +246,9 @@ CollisionTriangle *CollisionData_SphereCast(CollisionMesh *collisionMesh, Vec3WA
                         hitMode = Geom_SphereVsPolygon(&hit, a, tri, &n, 3, prevMode = mode, radius);
                         if (hitMode) {
                             int best = 0;
-                            if (hitMode == 2 && prevMode == 1)
+                            if (hitMode == SPHERE_HIT_EDGE && prevMode == SPHERE_HIT_FACE)
                                 continue;
-                            if (hitMode == 1 && prevMode == 2)
+                            if (hitMode == SPHERE_HIT_FACE && prevMode == SPHERE_HIT_EDGE)
                                 best = 1;
                             else if (hit.w > out->w)
                                 best = 1;
@@ -283,10 +283,10 @@ CollisionTriangle *CollisionData_SphereCast(CollisionMesh *collisionMesh, Vec3WA
                 if (!hitMode)
                     continue;
                 int best = 0;
-                if (hitMode == 2 && prevMode == 1)
+                if (hitMode == SPHERE_HIT_EDGE && prevMode == SPHERE_HIT_FACE)
                     continue;
                 {
-                    if (hitMode == 1 && prevMode == 2)
+                    if (hitMode == SPHERE_HIT_FACE && prevMode == SPHERE_HIT_EDGE)
                         best = 1;
                     else if (hit.w > out->w)
                         best = 1;

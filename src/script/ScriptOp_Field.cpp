@@ -359,11 +359,11 @@ int *ScriptOp_Field(Script *script)
         script->pc += 7;
         break;
     case 30:
-        Field_SetFlag(1);
+        Field_SetFlag(FIELD_CONTROLS_ENABLED);
         script->pc += 1;
         break;
     case 31:
-        SetResult(script, Field_HasFlag(1));
+        SetResult(script, Field_HasFlag(FIELD_CONTROLS_ENABLED));
         script->pc += 1;
         break;
     case 32:

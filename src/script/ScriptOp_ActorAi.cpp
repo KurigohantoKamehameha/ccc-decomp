@@ -23,6 +23,7 @@
 #include "game/script_context_globals.h"
 #include "game/actor_flag_groups.h"
 #include "game/force_inline.h"
+#include "game/collision.h"
 
 extern "C" int NavGrid_GetDistance(void *, Vec3WA *, Vec3WA *);
 extern "C" int NavGrid_GetDirection(void *, Vec3WA *, Vec3WA *);
@@ -261,7 +262,7 @@ FORCE_INLINE void ChooseNextPoint(
             to = target;
             from.y = 0.6f + from.y;
             to.y += 0.6f;
-            if (!CollisionGroup_RayCast((CollisionGroup *)walls, &from, &to, 2, 0, 0, 0))
+            if (!CollisionGroup_RayCast((CollisionGroup *)walls, &from, &to, COLLISION_WALL, 0, 0, 0))
                 straight = 1;
         }
         if (straight) {
@@ -537,7 +538,7 @@ FORCE_INLINE void TargetNearestEnemyActor(
 
 FORCE_INLINE void TargetNearestTreasure(Script *script, Actor *pl, Vec3WA &none)
 {
-    FieldObj *fieldObj = FieldObj_FindNearest(&A->position, 0x1000, 0x10020, 0);
+    FieldObj *fieldObj = FieldObj_FindNearest(&A->position, FIELD_OBJ_TREASURE, FIELD_OBJ_USED | FIELD_OBJ_DISABLED, 0);
     if (fieldObj) {
         pl->aiPos = fieldObj->position;
         script->res2 = script->res = 1;
@@ -613,13 +614,13 @@ FORCE_INLINE void TargetActorByName(
 FORCE_INLINE void KeepOutOfWalls(
     Actor *pl, CollisionGroup *walls, float reach, Vec3WA &from, Vec3WA &to, Vec3WA &hit, Vec3WA &normal)
 {
-    if (CollisionGroup_SphereCast(walls, &from, reach, 2, 1, (Vec4A *)&hit, &normal, 0)) {
+    if (CollisionGroup_SphereCast(walls, &from, reach, COLLISION_WALL, 1, (Vec4A *)&hit, &normal, 0)) {
         pl->aiPos.x = hit.x + normal.x * reach;
         pl->aiPos.z = hit.z + normal.z * reach;
-    } else if (CollisionGroup_RayCast(walls, &from, &to, 2, (Vec4A *)&hit, &normal, 0)) {
+    } else if (CollisionGroup_RayCast(walls, &from, &to, COLLISION_WALL, (Vec4A *)&hit, &normal, 0)) {
         pl->aiPos.x = from.x = hit.x + normal.x * reach;
         from.z = pl->aiPos.z = hit.z + normal.z * reach;
-    } else if (CollisionGroup_SphereCast(walls, &to, reach, 2, 1, (Vec4A *)&hit, &normal, 0)) {
+    } else if (CollisionGroup_SphereCast(walls, &to, reach, COLLISION_WALL, 1, (Vec4A *)&hit, &normal, 0)) {
         pl->aiPos.x = hit.x + normal.x * reach;
         pl->aiPos.z = hit.z + normal.z * reach;
     }
@@ -796,7 +797,7 @@ int *ScriptOp_ActorAi(Script *script)
             pl->aiSavedPos = pl->aiPos;
             SetFloorProbe(pl, p, delta);
             if (CollisionData_RayCast(
-                    (CollisionMesh *)BgField_GetCollision(), &p, &delta, 1, 1, (Vec4A *)&hit, 0, 0, 0)) {
+                    (CollisionMesh *)BgField_GetCollision(), &p, &delta, COLLISION_FLOOR, 1, (Vec4A *)&hit, 0, 0, 0)) {
                 pl->aiSavedPos.y = hit.y;
                 pl->aiPos.y = hit.y;
             }
@@ -912,7 +913,8 @@ int *ScriptOp_ActorAi(Script *script)
             reach = 0.1f + pl->settings->width;
             KeepOutOfWalls(pl, walls, reach, from, p, hit, normal);
             SetFloorProbe(pl, p, from);
-            if (CollisionData_RayCast((CollisionMesh *)BgField_GetCollision(), &p, &from, 1, 1, (Vec4A *)&hit, 0, 0, 0))
+            if (CollisionData_RayCast(
+                    (CollisionMesh *)BgField_GetCollision(), &p, &from, COLLISION_FLOOR, 1, (Vec4A *)&hit, 0, 0, 0))
                 pl->aiPos.y = hit.y;
             break;
         }

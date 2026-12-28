@@ -34,7 +34,7 @@ int AreaRoute_IsFinished(void)
 {
     if (g_AreaRoute == 0)
         return 1;
-    if (g_AreaRoute->step >= 11)
+    if (g_AreaRoute->step >= AREA_ROUTE_WAITING)
         return 1;
     return 0;
 }
@@ -44,7 +44,7 @@ void AreaRoute_Close(void)
     if (g_AreaRoute == 0) {
         return;
     }
-    g_AreaRoute->step = 0xC;
+    g_AreaRoute->step = AREA_ROUTE_START_OUTRO;
 }
 
 void *AreaRoute_Ctor(AreaRoute *route)
@@ -72,8 +72,8 @@ void AreaRoute_Dtor(void *route, int flags)
 
 void AreaRoute_RequestPack(AreaRoute *areaRoute)
 {
-    areaRoute->state = 0;
-    areaRoute->step = 10;
+    areaRoute->state = AREA_ROUTE_LOADING;
+    areaRoute->step = AREA_ROUTE_START_INTRO;
     LoadScreen_SetMode(0);
     Pak_Request("pack/arearoute", 0, -1, 0, 0);
 }
@@ -114,41 +114,41 @@ void AreaRoute_UpdateStub(AreaRoute *areaRoute)
 
 void AreaRoute_Draw(AreaRoute *areaRoute)
 {
-    if (areaRoute->state == 10)
+    if (areaRoute->state == AREA_ROUTE_SHOWN)
         Mob_Draw(((struct Mob *)areaRoute->mob)->layout, 0.0f, 0.0f, 0);
 }
 
 void AreaRoute_Update(AreaRoute *areaRoute)
 {
     switch (areaRoute->state) {
-    case 0:
+    case AREA_ROUTE_LOADING:
         if (Pak_PendingCount())
             return;
         AreaRoute_LoadAssets(areaRoute);
-        areaRoute->state = 10;
-    case 10:
+        areaRoute->state = AREA_ROUTE_SHOWN;
+    case AREA_ROUTE_SHOWN:
         switch (areaRoute->step) {
-        case 10:
+        case AREA_ROUTE_START_INTRO:
             Mob_Play(((Mob *)areaRoute->mob), -1, 0, 0);
-            areaRoute->step = 11;
+            areaRoute->step = AREA_ROUTE_WAITING;
             break;
-        case 11:
+        case AREA_ROUTE_WAITING:
             break;
-        case 12:
+        case AREA_ROUTE_START_OUTRO:
             Mob_Play(((Mob *)areaRoute->mob), -1, 1, 0);
-            areaRoute->step = 13;
+            areaRoute->step = AREA_ROUTE_OUTRO;
             break;
-        case 13:
+        case AREA_ROUTE_OUTRO:
             if (((Mob *)areaRoute->mob)->flags & MOB_ENDED) {
                 areaRoute->done = 1;
-                areaRoute->state = 20;
+                areaRoute->state = AREA_ROUTE_CLOSED;
                 return;
             }
             break;
         }
         Mob_Update(((Mob *)areaRoute->mob));
         Mob_UpdateParts((MobLayout *)(((Mob *)areaRoute->mob)->layout), 0, 0, 0);
-        if (areaRoute->step == 11)
+        if (areaRoute->step == AREA_ROUTE_WAITING)
             AreaRoute_UpdateStub(areaRoute);
         break;
     }

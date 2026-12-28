@@ -4,6 +4,25 @@
 #include "game/model.h"
 #include "game/vec.h"
 
+enum BgFieldFlag {
+    BG_FIELD_HAS_MAP = 1,
+    BG_FIELD_HIDDEN = 2,
+    BG_FIELD_TRAPS_ENABLED = 4
+};
+
+enum BgPartFlag {
+    BG_PART_HIDDEN = 0x2000,
+    BG_PART_REMOVED = 0x10000,
+    BG_PART_POISON_TRAP = 0x1000000,
+    BG_PART_STUN_TRAP = 0x2000000,
+    BG_PART_ZONE_TRAP = 0x4000000
+};
+
+enum BgResidentKind {
+    BG_RESIDENT_DUNGEON = 1,
+    BG_RESIDENT_SCHOOL
+};
+
 struct BgFieldModel;
 struct DungeonMap;
 struct FieldModel;

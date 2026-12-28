@@ -148,7 +148,7 @@ int Treasure_Open(int unused, int shapeId)
         Flag_SetTreasure(treasure->flagId);
     }
     Treasure_SetTextVars(treasure->itemKind, treasure->itemId, treasure->amount);
-    areaShape->fieldObj->flags |= 0x40020;
+    areaShape->fieldObj->flags |= FIELD_OBJ_USED | FIELD_OBJ_OPENED;
     AreaShape_Delete(areaShape);
     Actor *player = Actor_FindByKind(0);
     equip = Equip_Find(treasure->itemKind, treasure->itemId);

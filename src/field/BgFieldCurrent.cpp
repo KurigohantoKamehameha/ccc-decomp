@@ -16,6 +16,8 @@
 #include "game/sound_funcs.h"
 #include "game/sound_globals.h"
 #include "game/vec.h"
+#include "game/actor_flags.h"
+#include "game/field_status.h"
 
 int BgField_IsCurrentServantName(void)
 {
@@ -278,7 +280,8 @@ inline void Se(int id, bool f = false)
 
 void BgField_CheckTrapsAt(BgField *bgField, Actor *actor, float cellSize)
 {
-    if (!(bgField->flags & 4) || !(((int)g_GameState.flags) & GAME_DUNGEON) || !(bgField->flags & 1) || !bgField->map)
+    if (!(bgField->flags & BG_FIELD_TRAPS_ENABLED) || !(((int)g_GameState.flags) & GAME_DUNGEON) ||
+        !(bgField->flags & BG_FIELD_HAS_MAP) || !bgField->map)
         return;
     if (!(Field_Get() + 0x160))
         return;
@@ -299,19 +302,19 @@ void BgField_CheckTrapsAt(BgField *bgField, Actor *actor, float cellSize)
     int k = c0 * cellZ + cellX;
     for (int i = 0; i < 1; i++) {
         int flags = ents[cells[k].indices[i]].part->flags;
-        if (flags & 0x1000000) {
+        if (flags & BG_PART_POISON_TRAP) {
             if (FieldTrap_IsPoisonOn())
                 continue;
             int effectId = 0x22C3000;
             Se(0x20F);
             FieldEffect_SpawnAt(effectId, &actor->position);
             FieldEffect_SpawnAt(0x2000050, &actor->position);
-            FieldStatus_Add(-1, 3, 0, 0);
+            FieldStatus_Add(-1, FIELD_STATUS_POISON, 0, 0);
             FieldTrap_SpawnPoison(actor);
             FieldTrap_SetPoisonOn();
-            actor->stateFlags |= 0x20;
-            actor->reactions |= 0x80;
-        } else if (flags & 0x2000000) {
+            actor->stateFlags |= ACTOR_STATE_HAS_REACTION;
+            actor->reactions |= ACTOR_REACTION_POISONED;
+        } else if (flags & BG_PART_STUN_TRAP) {
             if (FieldTrap_IsStanOn())
                 continue;
             int effectId = 0x22C3000;
@@ -320,11 +323,11 @@ void BgField_CheckTrapsAt(BgField *bgField, Actor *actor, float cellSize)
             FieldEffect_SpawnAt(0x200005A, &actor->position);
             actor->safeTime = 0x3C;
             FieldTrap_SpawnStanTrap(actor);
-            actor->stateFlags |= 0x20;
-            actor->reactions |= 0x100;
+            actor->stateFlags |= ACTOR_STATE_HAS_REACTION;
+            actor->reactions |= ACTOR_REACTION_STUNNED;
             FieldTrap_SetStanOn();
-            FieldStatus_Add(-1, 4, 0, 0);
-        } else if (flags & 0x4000000) {
+            FieldStatus_Add(-1, FIELD_STATUS_STUN, 0, 0);
+        } else if (flags & BG_PART_ZONE_TRAP) {
             if (FieldTrap_IsZoneOn())
                 continue;
             int effectId = 0x22C300A;
@@ -332,7 +335,7 @@ void BgField_CheckTrapsAt(BgField *bgField, Actor *actor, float cellSize)
             FieldEffect_SpawnAt(effectId, &actor->position);
             BgField_SpawnGroundEffect(bgField);
             FieldTrap_SetZoneOn();
-            FieldStatus_Add(-1, 0x2E, 0, 0);
+            FieldStatus_Add(-1, FIELD_STATUS_ZONE, 0, 0);
         } else {
             if (!FieldTrap_IsZoneOn())
                 continue;
@@ -359,8 +362,9 @@ int BgField_CheckWalkable(BgField *bgField, Vec3 *pos, float radius)
                     pos->z >= prop->position.z - radius && pos->z < prop->position.z + radius) {
                     if (!strstr(prop->model->name, "flor_05_a_")) {
                         int flags = prop->flags;
-                        if ((flags & 0x2000) && !(flags & 0x10000) && !(flags & 0x40000) && !(flags & 0x80000) &&
-                            !(flags & 0x100000) && !(flags & 0x200000) && !(flags & 0x400000) && !(flags & 0x800000))
+                        if ((flags & BG_PART_HIDDEN) && !(flags & BG_PART_REMOVED) && !(flags & 0x40000) &&
+                            !(flags & 0x80000) && !(flags & 0x100000) && !(flags & 0x200000) && !(flags & 0x400000) &&
+                            !(flags & 0x800000))
                             return 0;
                     }
                 }
@@ -419,9 +423,9 @@ int BgField_CheckWalkable(BgField *bgField, Vec3 *pos, float radius)
                 }
             }
             if (pos->x >= minX && pos->x < maxX && pos->z >= minZ && pos->z < maxZ) {
-                if (res && res->models && (res->flags & 1))
+                if (res && res->models && (res->flags & FIELD_MODEL_ANIMATED_PARTS))
                     return 0;
-                if ((door->flags & 0x2000) && !(door->flags & 0x10000))
+                if ((door->flags & BG_PART_HIDDEN) && !(door->flags & BG_PART_REMOVED))
                     return 0;
             }
         }

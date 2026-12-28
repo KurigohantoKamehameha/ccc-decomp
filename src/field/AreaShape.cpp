@@ -110,9 +110,9 @@ void AreaShape_SetActive(unsigned int id, int active)
     shape = (unsigned int *)AreaShape_FindById(id);
     if (shape != (unsigned int *)0x0) {
         if (!(active == 0)) {
-            flags = (*shape) & 0xfffffffe;
+            flags = (*shape) & ~AREA_SHAPE_DISABLED;
         } else {
-            flags = (*shape) | 1;
+            flags = (*shape) | AREA_SHAPE_DISABLED;
         }
         *shape = flags;
     }
@@ -150,7 +150,7 @@ AreaShape *AreaShape_FindByGroup(int id)
         while (node != &g_FieldObjLists[i]->head) {
             FieldObj *fieldObj = node->obj;
             node = node->next;
-            if (fieldObj->flags & 0x1000) {
+            if (fieldObj->flags & FIELD_OBJ_TREASURE) {
                 area = AreaShape_FindByFieldObj(fieldObj);
                 if (area && (area->shape->id >> 16) == id)
                     return area;
@@ -165,9 +165,9 @@ int AreaShape_RemoveGroup(void *groupId, int flag)
     AreaShape *area = AreaShape_FindByGroup((int)groupId);
     if (area) {
         if (flag)
-            ((FieldObj *)area->fieldObj)->flags |= 0x40020;
+            ((FieldObj *)area->fieldObj)->flags |= FIELD_OBJ_USED | FIELD_OBJ_OPENED;
         else
-            ((FieldObj *)area->fieldObj)->flags |= 0x200020;
+            ((FieldObj *)area->fieldObj)->flags |= FIELD_OBJ_USED | FIELD_OBJ_REMOVED;
         AreaShape_Delete(area);
         return 1;
     }

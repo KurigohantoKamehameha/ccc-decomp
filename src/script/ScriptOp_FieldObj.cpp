@@ -339,7 +339,7 @@ FORCE_INLINE void SpawnFromActor(Script *script, int *&entry, Vec3WA &position, 
             g_ScriptContext.actor->scriptSlot + 10, *entry, &position, inMemory, &rotation, 0, 0);
         if (fieldObj) {
             fieldObj->actor = g_ScriptContext.actor;
-            fieldObj->flags |= 0x20000000;
+            fieldObj->flags |= FIELD_OBJ_SPAWNED_BY_ACTOR;
         }
         script->res2 = script->res = (int)fieldObj;
     } else {
@@ -588,9 +588,9 @@ FORCE_INLINE void SetDrawn(Script *script)
     FieldObj *fieldObj = FieldObj_FindByName((char *)(script->pc + 3), id);
     if (fieldObj) {
         if (drawn)
-            fieldObj->drawFlags &= ~1;
+            fieldObj->drawFlags &= ~FIELD_OBJ_HIDDEN;
         else
-            fieldObj->drawFlags |= 1;
+            fieldObj->drawFlags |= FIELD_OBJ_HIDDEN;
     }
     script->pc += 3;
     int size;
@@ -604,12 +604,12 @@ FORCE_INLINE void StartObjectFade(FieldObj *fieldObj, int frames, float from, fl
     fieldObj->alpha = from;
     fieldObj->alphaFrom = from;
     fieldObj->alphaTo = to;
-    if (fieldObj->drawFlags & 4)
-        fieldObj->drawFlags &= ~4;
+    if (fieldObj->drawFlags & FIELD_OBJ_DRAWN_FIRST)
+        fieldObj->drawFlags &= ~FIELD_OBJ_DRAWN_FIRST;
     if (to == 0.0f)
-        fieldObj->drawFlags |= 8;
+        fieldObj->drawFlags |= FIELD_OBJ_DRAWN_LAST;
     else
-        fieldObj->drawFlags &= ~8;
+        fieldObj->drawFlags &= ~FIELD_OBJ_DRAWN_LAST;
 }
 
 FORCE_INLINE void StartFadeByName(Script *script)
@@ -679,12 +679,12 @@ FORCE_INLINE void StartFade(Script *script)
         fieldObj->alpha = from;
         fieldObj->alphaFrom = from;
         fieldObj->alphaTo = to;
-        if (fieldObj->drawFlags & 4)
-            fieldObj->drawFlags &= ~4;
+        if (fieldObj->drawFlags & FIELD_OBJ_DRAWN_FIRST)
+            fieldObj->drawFlags &= ~FIELD_OBJ_DRAWN_FIRST;
         if (to == 0.0f)
-            fieldObj->drawFlags |= 8;
+            fieldObj->drawFlags |= FIELD_OBJ_DRAWN_LAST;
         else
-            fieldObj->drawFlags &= ~8;
+            fieldObj->drawFlags &= ~FIELD_OBJ_DRAWN_LAST;
     }
     script->pc += 4;
 }

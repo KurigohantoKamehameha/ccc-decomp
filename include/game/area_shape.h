@@ -7,6 +7,10 @@
 struct DesignMarker;
 struct FieldObj;
 
+enum AreaShapeFlag {
+    AREA_SHAPE_DISABLED = 1
+};
+
 typedef struct AreaShape {
     int flags;
     struct DesignMarker *shape;

@@ -5,6 +5,36 @@
 #include "game/script_state.h"
 #include "game/vec.h"
 
+// USED: a switch that is on, an open door, a taken treasure.
+enum FieldObjFlag {
+    FIELD_OBJ_UNLISTED = 2,
+    FIELD_OBJ_NO_COLLISION = 8,
+    FIELD_OBJ_NEEDS_ACTIVE_FIELD = 0x10,
+    FIELD_OBJ_USED = 0x20,
+    FIELD_OBJ_TRIGGER = 0x40,
+    FIELD_OBJ_TRIGGERED = 0x80,
+    FIELD_OBJ_HITS = 0x100,
+    FIELD_OBJ_HAS_HIT = 0x200,
+    FIELD_OBJ_TOUCHED_BY_PLAYER = 0x400,
+    FIELD_OBJ_TOUCHED_BY_ENEMY = 0x800,
+    FIELD_OBJ_TREASURE = 0x1000,
+    FIELD_OBJ_UPDATED_LATE = 0x8000,
+    FIELD_OBJ_DISABLED = 0x10000,
+    FIELD_OBJ_OPENED = 0x40000,
+    FIELD_OBJ_STOPS_WHEN_PAUSED = 0x100000,
+    FIELD_OBJ_REMOVED = 0x200000,
+    FIELD_OBJ_HITS_PLAYER_ONLY = 0x400000,
+    FIELD_OBJ_HITS_UNTARGETABLE = 0x4000000,
+    FIELD_OBJ_SPAWNED_BY_ACTOR = 0x20000000,
+    FIELD_OBJ_WORKS_IN_EVENTS = 0x80000000
+};
+
+enum FieldObjDrawFlag {
+    FIELD_OBJ_HIDDEN = 1,
+    FIELD_OBJ_DRAWN_FIRST = 4,
+    FIELD_OBJ_DRAWN_LAST = 8
+};
+
 struct Actor;
 struct Collision;
 struct Model;

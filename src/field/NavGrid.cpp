@@ -21,14 +21,14 @@ void *NavGrid_Load(char *name)
     NavGrid *grid = (NavGrid *)File_Load(name, 0, 0, -1, 0, 0);
     if (!grid)
         return 0;
-    if (!(grid->flags & 1)) {
+    if (!(grid->flags & NAV_GRID_RELOCATED)) {
         int i;
         grid->cells = grid->cells ? (int *)((char *)grid->cells + (int)&grid->cells) : 0;
         grid->routes = grid->routes ? (short **)((char *)grid->routes + (int)&grid->routes) : 0;
         for (i = 0; i < grid->cellCount; i++) {
             grid->routes[i] = grid->routes[i] ? (short *)((char *)grid->routes[i] + (int)&grid->routes[i]) : 0;
         }
-        grid->flags |= 1;
+        grid->flags |= NAV_GRID_RELOCATED;
     }
     return grid;
 }

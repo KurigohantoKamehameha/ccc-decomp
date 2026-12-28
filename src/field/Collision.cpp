@@ -11,9 +11,9 @@ void Collision_SetEnabled(Collision *collision, unsigned char on)
 {
     if (collision) {
         if (on)
-            collision->flags |= 2;
+            collision->flags |= COLLISION_ENABLED;
         else
-            collision->flags &= ~2;
+            collision->flags &= ~COLLISION_ENABLED;
     }
 }
 
@@ -32,9 +32,9 @@ void *Collision_RayCast(Collision *collision, Vec3WA *a, Vec3WA *b, int mask, Ve
     void *hitTri = 0;
     best.w = -999999.9f;
     Collision *shape = collision;
-    if (!(shape->flags & 2))
+    if (!(shape->flags & COLLISION_ENABLED))
         return 0;
-    if (shape->flags & 1) {
+    if (shape->flags & COLLISION_HAS_MATRIX) {
         hitTri = CollisionData_RayCast((CollisionMesh *)shape->data, a, b, mask, (int)shape->useGrid, &hit, &normal,
             (int *)attr, (Mat4 *)((int *)&shape->matrix));
         if (hitTri) {
@@ -72,9 +72,9 @@ void *Collision_SphereCast(
     Vec4A best;
     best.w = -999999.9f;
     Collision *shape = collision;
-    if (!shape || !(shape->flags & 2))
+    if (!shape || !(shape->flags & COLLISION_ENABLED))
         return 0;
-    if (shape->flags & 1) {
+    if (shape->flags & COLLISION_HAS_MATRIX) {
         hitTri = CollisionData_SphereCast((CollisionMesh *)shape->data, a, mask, (int)shape->useGrid, &hit, &normal,
             (int *)count, (Mat4 *)((int *)&shape->matrix), radius);
         if (hitTri) {

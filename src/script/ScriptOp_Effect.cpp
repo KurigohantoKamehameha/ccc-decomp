@@ -21,6 +21,7 @@
 #include "game/libc_funcs.h"
 #include "game/vec_ops.h"
 #include "game/force_inline.h"
+#include "game/collision.h"
 
 using namespace vec_ops;
 
@@ -197,7 +198,8 @@ FORCE_INLINE void SetEffectPositionOnFloor(Script *script, Vec3WA &top, Vec3WA &
         bottom.x = g_ScriptContext.effectPosition.x;
         bottom.y = g_ScriptContext.effectPosition.y - 100.0f;
         bottom.z = g_ScriptContext.effectPosition.z;
-        if (CollisionData_RayCast((CollisionMesh *)BgField_GetCollision(), &top, &bottom, 1, 1, (Vec4A *)&hit, 0, 0, 0))
+        if (CollisionData_RayCast(
+                (CollisionMesh *)BgField_GetCollision(), &top, &bottom, COLLISION_FLOOR, 1, (Vec4A *)&hit, 0, 0, 0))
             g_ScriptContext.effectPosition.y = hit.y;
     } else {
         SetZero(g_ScriptContext.effectPosition, zero);

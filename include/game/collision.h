@@ -4,6 +4,24 @@
 #include "game/vec.h"
 #include "game/dlist.h"
 
+enum CollisionFlag {
+    COLLISION_HAS_MATRIX = 1,
+    COLLISION_ENABLED = 2
+};
+
+// What a triangle stops; the casts only test triangles that have every bit of their mask.
+enum CollisionAttribute {
+    COLLISION_FLOOR = 1,
+    COLLISION_WALL = 2,
+    COLLISION_CAMERA = 4
+};
+
+enum SphereHit {
+    SPHERE_HIT_NONE,
+    SPHERE_HIT_FACE,
+    SPHERE_HIT_EDGE
+};
+
 typedef struct Collision {
     void *data;
     unsigned int flags;

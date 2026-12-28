@@ -70,6 +70,9 @@
 #include "game/ui_funcs.h"
 #include "game/vec.h"
 #include "game/force_inline.h"
+#include "game/actor_flags.h"
+#include "game/field_obj.h"
+#include "game/field_status.h"
 
 extern "C" {
 extern void *__vec_new(void *, int, int, void *);
@@ -367,7 +370,7 @@ FieldScene *FieldScene_Ctor(FieldScene *fieldScene, unsigned char skipNext)
     Task_Ctor((Task *)fieldScene, 0);
     fieldScene->vtable = FieldScene_vtable;
     fieldScene->flags = 0;
-    fieldScene->state = 0;
+    fieldScene->state = FIELD_STATE_IDLE;
     fieldScene->areaId = -1;
     fieldScene->pointTable = 0;
     fieldScene->pointNames = 0;
@@ -435,7 +438,7 @@ static inline bool PadPressed(int index)
 
 static inline bool HasFlag80(FieldScene *field)
 {
-    return (field->flags & 0x80) != 0;
+    return (field->flags & FIELD_BACKLOG_OPEN) != 0;
 }
 
 void FieldScene_Init(Task *task)
@@ -463,9 +466,9 @@ void FieldScene_Init(Task *task)
 
 FORCE_INLINE void OpenMainMenu()
 {
-    if (!(g_GameState.flags & 0x4000)) {
+    if (!(g_GameState.flags & GAME_MAIN_MENU_LOCKED)) {
         Actor *actor = Actor_FindByKind(0);
-        if (actor && !(actor->stateFlags & 2)) {
+        if (actor && !(actor->stateFlags & ACTOR_STATE_BUSY)) {
             if (Flag_Get(0x1E)) {
                 Field_HideObjective();
                 SaveMenu_Open(4, -1, -1);
@@ -483,9 +486,9 @@ FORCE_INLINE void OpenFieldMenu()
     if (g_GameState.flags & GAME_DUNGEON) {
         if (!Flag_Get(FLAG_DUNGEON_MENU_LOCKED)) {
             Field_HideObjective();
-            if (!(g_GameState.flags & 0x8000)) {
+            if (!(g_GameState.flags & GAME_DUNGEON_MENU_LOCKED)) {
                 Actor *actor = Actor_FindByKind(0);
-                if (actor && !(actor->stateFlags & 2) && DungeonMenu_Show())
+                if (actor && !(actor->stateFlags & ACTOR_STATE_BUSY) && DungeonMenu_Show())
                     GameState_Set(1);
             }
         }
@@ -500,7 +503,7 @@ FORCE_INLINE void OpenBacklog(FieldScene *field)
 {
     if (PadPressed(11) & !HasFlag80(field)) {
         unsigned int flags = g_GameState.flags;
-        if (!(flags & 0x100000) && !(flags & 0x40200))
+        if (!(flags & GAME_SCREEN_OPEN) && !(flags & (GAME_TITLE | GAME_AREA_CHANGE)))
             Backlog_OpenCurrent();
     }
 }
@@ -509,10 +512,10 @@ FORCE_INLINE void EnterBattle(FieldScene *field, unsigned int flags)
 {
     int deleteFlags;
     g_GameState.pauseMode = 0;
-    g_GameState.flags = flags & ~4;
+    g_GameState.flags = flags & ~GAME_BATTLE_START;
     deleteFlags = 0;
     if (field->enemyKind == 2 || field->enemyKind == 3)
-        deleteFlags = 0x20000000;
+        deleteFlags = FIELD_OBJ_SPAWNED_BY_ACTOR;
     FieldObj_DeleteByFlags(deleteFlags);
     DungeonHud_ClearLog();
     DungeonNext_Hide((DungeonNext *)DungeonNext_Get());
@@ -522,7 +525,7 @@ FORCE_INLINE void EnterBattle(FieldScene *field, unsigned int flags)
 
 FORCE_INLINE void UpdateFieldScript(FieldScene *field, unsigned int flags)
 {
-    if (!(field->flags & 0x80) && !(flags & 0x20000000)) {
+    if (!(field->flags & FIELD_BACKLOG_OPEN) && !(flags & 0x20000000)) {
         FieldScene_UpdatePadToggle((Field *)field);
         if (!Event_Get()) {
             if (g_GameState.pauseMode == 0)
@@ -536,61 +539,61 @@ void FieldScene_Update(Field *fieldArg)
 {
     FieldScene *field = (FieldScene *)fieldArg;
     switch (field->state) {
-    case 0:
+    case FIELD_STATE_IDLE:
         break;
-    case 1: {
-        int nextState = 3;
+    case FIELD_STATE_REQUEST_RESIDENT: {
+        int nextState = FIELD_STATE_REQUEST_LEVEL;
         if (Field_RequestResidentPak(field->areaId))
-            nextState = 2;
+            nextState = FIELD_STATE_LOAD_RESIDENT;
         field->state = nextState;
         break;
     }
-    case 2:
+    case FIELD_STATE_LOAD_RESIDENT:
         if (Field_IsResidentPakReady()) {
             Field_LoadResident();
-            field->state = 3;
+            field->state = FIELD_STATE_REQUEST_LEVEL;
         }
         break;
-    case 3: {
-        int nextState = 5;
+    case FIELD_STATE_REQUEST_LEVEL: {
+        int nextState = FIELD_STATE_REQUEST_MAP;
         if (Field_RequestLevelPak(field->areaId))
-            nextState = 4;
+            nextState = FIELD_STATE_LOAD_LEVEL;
         field->state = nextState;
         break;
     }
-    case 4:
+    case FIELD_STATE_LOAD_LEVEL:
         if (Field_IsLevelPakReady()) {
             Field_LoadLevelData();
-            field->state = 5;
+            field->state = FIELD_STATE_REQUEST_MAP;
         }
         break;
-    case 5:
+    case FIELD_STATE_REQUEST_MAP:
         BgField_RequestMapPak(field->areaId);
         Field_RequestSubMapPak(field->areaId, -1, -1);
-        field->state = 6;
+        field->state = FIELD_STATE_LOAD_MAP;
         break;
-    case 6:
+    case FIELD_STATE_LOAD_MAP:
         if (Field_IsMapPakReady() && Field_IsSubMapPakReady()) {
             FieldScene_Load((Scene *)field, field->areaId);
-            field->state = 7;
+            field->state = FIELD_STATE_RUNNING;
         }
         break;
-    case 7:
+    case FIELD_STATE_RUNNING:
         BgField_UpdateCurrent();
         FieldEffect_RemoveFinished();
         if (!Event_IsActive()) {
             if (ScreenFx_IsFadeDone() && ScreenFx_IsFieldFadeDone() && g_GameState.pauseMode == 0 && !Event_Get()) {
                 Field_UpdateObjectiveTimer();
                 if (!(g_GameState.flags & GAME_BATTLE_PENDING) && PadPressed(8)) {
-                    if (!(field->flags & 1))
+                    if (!(field->flags & FIELD_CONTROLS_ENABLED))
                         return;
                     OpenMainMenu();
                 } else if (!(g_GameState.flags & GAME_BATTLE_PENDING) && PadPressed(11)) {
-                    if (!(field->flags & 1))
+                    if (!(field->flags & FIELD_CONTROLS_ENABLED))
                         return;
                     OpenFieldMenu();
                 } else if (!(g_GameState.flags & GAME_BATTLE_PENDING) && PadPressed(1)) {
-                    if (!(field->flags & 1))
+                    if (!(field->flags & FIELD_CONTROLS_ENABLED))
                         return;
                     Field_ShowObjective();
                 }
@@ -602,7 +605,7 @@ void FieldScene_Update(Field *fieldArg)
         }
         {
             unsigned int flags = g_GameState.flags;
-            if (flags & 4) {
+            if (flags & GAME_BATTLE_START) {
                 EnterBattle(field, flags);
                 return;
             }
@@ -612,29 +615,29 @@ void FieldScene_Update(Field *fieldArg)
         if (g_GameState.pauseMode == 0 && !Event_IsActive())
             FieldStatus_Update();
         break;
-    case 8:
+    case FIELD_STATE_UNLOAD:
         if (!Event_Get()) {
             FieldScene_Unload(field);
             Field_ReleaseSubMapPak();
             BgField_ReleaseMapPak();
-            field->state = 9;
+            field->state = FIELD_STATE_RELEASE_LEVEL;
         }
         break;
-    case 9:
+    case FIELD_STATE_RELEASE_LEVEL:
         Field_ReleaseLevelIfChanged();
-        field->state = 10;
+        field->state = FIELD_STATE_RELEASE_RESIDENT;
         break;
-    case 10:
+    case FIELD_STATE_RELEASE_RESIDENT:
         Field_ReleaseResidentIfChanged();
-        field->state = 1;
+        field->state = FIELD_STATE_REQUEST_RESIDENT;
         break;
     case 11:
     case 12:
         break;
-    case 13:
+    case FIELD_STATE_FADE_OUT:
         BgField_UpdateCurrent();
         if (ScreenFx_IsFieldFadeDone()) {
-            field->state = 8;
+            field->state = FIELD_STATE_UNLOAD;
             field->fadeOutFrames = 0;
         }
         break;
@@ -697,24 +700,24 @@ void FieldScene_StartBattle(FieldScene *fieldScene, Actor *player, Actor *enemy,
         FieldEffect_Delete((int)enemy->fx);
         enemy->fx = 0;
     }
-    fieldScene->battle.flags &= ~0x4200;
+    fieldScene->battle.flags &= ~(BATTLE_ENEMY_STUNNED | BATTLE_ENEMY_STUNNED_LONGER);
     fieldScene->battle.turnLimit = 0;
     fieldScene->battle.flags = flags | fieldScene->battle.flags;
     g_GameState.flags &= ~(GAME_BATTLE_PENDING | GAME_BATTLE_FADE);
-    fieldScene->battle.flags &= ~0x30000;
+    fieldScene->battle.flags &= ~(BATTLE_FROM_FIELD | BATTLE_FROM_EVENT);
     if (!isEvent) {
         g_GameState.flags |= GAME_BATTLE_PENDING;
-        fieldScene->battle.flags |= 0x10000;
+        fieldScene->battle.flags |= BATTLE_FROM_FIELD;
     } else {
         g_GameState.flags |= GAME_BATTLE_FADE;
-        fieldScene->battle.flags |= 0x20000;
+        fieldScene->battle.flags |= BATTLE_FROM_EVENT;
     }
     FieldScene_ClearPadToggle(fieldScene);
     if (enemy->safeTime) {
         if ((*(int *)&enemy->reactions) & 0x40) {
-            fieldScene->battle.flags |= 0x4000;
+            fieldScene->battle.flags |= BATTLE_ENEMY_STUNNED_LONGER;
         } else {
-            fieldScene->battle.flags |= 0x200;
+            fieldScene->battle.flags |= BATTLE_ENEMY_STUNNED;
         }
     }
     fieldScene->battle.battleId = -1;
@@ -835,7 +838,7 @@ FORCE_INLINE void DefeatEnemy(FieldScene *fieldScene, Actor *actor)
         actor->stateFlags |= 0x200;
         Actor_SetAction(actor, 0x17, 0);
     } else {
-        actor->flags |= 0x80;
+        actor->flags |= ACTOR_DEFEATED;
         Actor_SetAction(actor, ACTION_DEFEATED, 0);
     }
     id = fieldScene->enemyRank;
@@ -849,9 +852,9 @@ FORCE_INLINE void DefeatEnemy(FieldScene *fieldScene, Actor *actor)
 FORCE_INLINE void ResumeEnemy(FieldScene *fieldScene, Actor *actor)
 {
     if (actor) {
-        if (fieldScene->battle.outcome)
+        if (fieldScene->battle.outcome != BATTLE_WON)
             actor->safeTime = 0;
-        if (!(actor->flags & 0x20000000) && !fieldScene->battle.outcome) {
+        if (!(actor->flags & 0x20000000) && fieldScene->battle.outcome == BATTLE_WON) {
             DefeatEnemy(fieldScene, actor);
         }
     }
@@ -863,7 +866,7 @@ FORCE_INLINE void ResumeChaser(FieldScene *fieldScene)
     int blinkTime = 0;
     Actor *actor = Actor_FindByKind(2);
     if (actor) {
-        if (!fieldScene->battle.outcome) {
+        if (fieldScene->battle.outcome == BATTLE_WON) {
             anim = 0x11;
             if (!((*(u32 *)&g_GameState.flags) & GAME_BATTLE_FADE))
                 blinkTime = 150;
@@ -872,12 +875,12 @@ FORCE_INLINE void ResumeChaser(FieldScene *fieldScene)
         }
         if (blinkTime)
             actor->blinkTime = blinkTime;
-        actor->flags |= 2;
+        actor->flags |= ACTOR_HAS_PRIMARY_ACTION;
         actor->primaryAction = anim;
         if (actor->partner) {
             if (blinkTime)
                 actor->partner->blinkTime = blinkTime;
-            actor->partner->flags |= 2;
+            actor->partner->flags |= ACTOR_HAS_PRIMARY_ACTION;
             actor->partner->primaryAction = anim;
         }
     }
@@ -933,16 +936,16 @@ FORCE_INLINE void WinFieldBattle(FieldScene *fieldScene, Actor *player, Actor *a
 FORCE_INLINE void ResumePlayer(FieldScene *fieldScene, Actor *player)
 {
     int anim = 0;
-    if (fieldScene->battle.outcome == 1) {
+    if (fieldScene->battle.outcome == BATTLE_LOST) {
         if ((*(u32 *)&g_GameState.flags) & GAME_BATTLE_FADE) {
             if (g_Save.servantHp <= 0)
                 g_Save.servantHp = 1;
         } else {
             player->blinkTime = 150;
             anim = 0x11;
-            FieldStatus_Remove(3);
+            FieldStatus_Remove(FIELD_STATUS_POISON);
         }
-    } else if (fieldScene->battle.outcome == 2) {
+    } else if (fieldScene->battle.outcome == BATTLE_ESCAPED) {
         Actor *actor;
         player->blinkTime = 150;
         if (!((*(u32 *)&g_GameState.flags) & GAME_BATTLE_FADE))
@@ -963,11 +966,11 @@ FORCE_INLINE void ResumePlayer(FieldScene *fieldScene, Actor *player)
             player->aiEvents |= 0x10;
         }
     }
-    player->flags |= 2;
+    player->flags |= ACTOR_HAS_PRIMARY_ACTION;
     player->primaryAction = anim;
     player->footprintDelay = 4;
     if (player->partner) {
-        player->partner->flags |= 2;
+        player->partner->flags |= ACTOR_HAS_PRIMARY_ACTION;
         player->partner->primaryAction = anim;
         player->partner->footprintDelay = 4;
     }
@@ -1031,7 +1034,7 @@ void FieldScene_SetEnabled(FieldScene *fieldScene, unsigned char enabled, int sk
     ResetBattleCamera();
     ActorMgr_ExpireTimers();
     if (!FieldTrap_IsPoisonOn())
-        FieldStatus_Remove(3);
+        FieldStatus_Remove(FIELD_STATUS_POISON);
     if (!FieldTrap_IsZoneOn()) {
         int bgField = BgField_Get();
         if (bgField)
@@ -1091,7 +1094,7 @@ void FieldScene_Load(Scene *scene, int id)
     Field_LoadMapTextures(id);
     if (g_GameState.flags & GAME_DUNGEON) {
         if (!Area_GetStartFloor(g_GameState.area)) {
-            scene->flags |= 0x100;
+            scene->flags |= FIELD_WITHOUT_FLOORS;
         }
         Field_ResetSceneFlags();
         FieldStatus_Init();

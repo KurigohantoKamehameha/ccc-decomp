@@ -3,6 +3,10 @@
 
 #include "game/vec.h"
 
+enum NavGridFlag {
+    NAV_GRID_RELOCATED = 1
+};
+
 typedef struct NavGrid {
     unsigned int flags;
     int cellCount;
