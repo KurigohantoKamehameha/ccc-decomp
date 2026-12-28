@@ -48,9 +48,9 @@ void Recovery_Apply(Actor *source, Actor *target, Recovery *amount, int mode, in
     case RECOVERY_MP:
     case RECOVERY_BOTH:
         if (mode == RECOVERY_HP || mode == RECOVERY_BOTH)
-            amount->first = Recovery_HealHp(source, target, value, kind);
+            amount->hp = Recovery_HealHp(source, target, value, kind);
         if (mode == RECOVERY_MP || mode == RECOVERY_BOTH)
-            amount->second = Recovery_HealMp(source, target, value, extra, kind);
+            amount->mp = Recovery_HealMp(source, target, value, extra, kind);
         break;
     case RECOVERY_HP_PERCENT:
     case RECOVERY_MP_PERCENT:
@@ -59,9 +59,9 @@ void Recovery_Apply(Actor *source, Actor *target, Recovery *amount, int mode, in
     case RECOVERY_BOTH_PERCENT_2:
         if (mode == RECOVERY_HP_PERCENT || mode == RECOVERY_BOTH_PERCENT || mode == RECOVERY_HP_PERCENT_2 ||
             mode == RECOVERY_BOTH_PERCENT_2)
-            amount->first = Recovery_HealHpPercent(source, target, value, kind);
+            amount->hp = Recovery_HealHpPercent(source, target, value, kind);
         if (mode == RECOVERY_MP_PERCENT || mode == RECOVERY_BOTH_PERCENT || mode == RECOVERY_BOTH_PERCENT_2)
-            amount->second = Recovery_HealMpPercent(source, target, value, kind);
+            amount->mp = Recovery_HealMpPercent(source, target, value, kind);
         break;
     }
 }
@@ -79,9 +79,9 @@ void Recovery_ApplyExact(Actor *actor, Recovery *amount, int mode, int value)
     case RECOVERY_MP:
     case RECOVERY_BOTH:
         if (mode == RECOVERY_HP || mode == RECOVERY_BOTH)
-            amount->first = value;
+            amount->hp = value;
         if (mode == RECOVERY_MP || mode == RECOVERY_BOTH)
-            amount->second = value;
+            amount->mp = value;
         break;
     case RECOVERY_HP_PERCENT:
     case RECOVERY_MP_PERCENT:
@@ -90,15 +90,15 @@ void Recovery_ApplyExact(Actor *actor, Recovery *amount, int mode, int value)
     case RECOVERY_BOTH_PERCENT_2:
         if (mode == RECOVERY_HP_PERCENT || mode == RECOVERY_BOTH_PERCENT || mode == RECOVERY_HP_PERCENT_2 ||
             mode == RECOVERY_BOTH_PERCENT_2)
-            amount->first = Percentage(Chara_GetMaxHp(actor), value);
+            amount->hp = Percentage(Chara_GetMaxHp(actor), value);
         if (mode == RECOVERY_MP_PERCENT || mode == RECOVERY_BOTH_PERCENT || mode == RECOVERY_BOTH_PERCENT_2)
-            amount->second = Percentage(Chara_GetMaxMp(actor), value);
+            amount->mp = Percentage(Chara_GetMaxMp(actor), value);
         break;
     }
-    int first = amount->first;
-    if (first > 0)
-        Chara_AddHp(actor, first);
-    int second = amount->second;
-    if (second > 0)
-        Chara_AddMp(actor, second);
+    int hp = amount->hp;
+    if (hp > 0)
+        Chara_AddHp(actor, hp);
+    int mp = amount->mp;
+    if (mp > 0)
+        Chara_AddMp(actor, mp);
 }

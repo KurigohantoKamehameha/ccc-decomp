@@ -15,7 +15,7 @@ enum RecoveryMode {
 
 typedef struct Recovery {
     char pad00[0x14];
-    int first;
-    int second;
+    int hp;
+    int mp;
 } Recovery;
 #endif

@@ -123,7 +123,6 @@ By folder, so nobody has to look up addresses. The two halves add up to 6,361 an
    | `Gfx_SetRecolorMode1`, `2`, `3` | recolor by filling, sepia and gray |
    | `FieldTrap_*Stan*` | the stun trap |
    | `FieldObj_IsEnemyFlag` | gives the id of the enemy flag, or -1 |
-   | `Recovery.first`, `Recovery.second` | HP and MP given back |
    | `slot` of `Mob_Play` in `layout_funcs.h` | the animation id |
 
 ### When a module is done
