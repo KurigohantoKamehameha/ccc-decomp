@@ -43,6 +43,12 @@ typedef struct TaskColor {
     int duration;
 } TaskColor;
 
+enum RenderTaskFlag {
+    RENDER_TASK_SHOWN = 1,
+    RENDER_TASK_MOVED = 2,
+    RENDER_TASK_LINKED_FRAME = 0x400
+};
+
 typedef struct RenderTask {
     unsigned int flags;
     int frame;

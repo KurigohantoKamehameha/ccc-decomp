@@ -23,6 +23,11 @@ typedef struct MobKey {
     int flags;
 } MobKey;
 
+enum MobFlag {
+    MOB_LOOPS = 1,
+    MOB_ENDED = 2
+};
+
 typedef struct Mob {
     unsigned int flags;
     struct Script *layout;

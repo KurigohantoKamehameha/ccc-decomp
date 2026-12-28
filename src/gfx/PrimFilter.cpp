@@ -4,6 +4,7 @@
 #include "game/game_camera_funcs.h"
 #include "game/gfx_funcs.h"
 #include "game/gfx_vertex.h"
+#include "game/prim_filter.h"
 #include "game/prim_filter_funcs.h"
 #include "game/prim_filter_globals.h"
 #include "game/psp_funcs.h"
@@ -76,12 +77,12 @@ inline void Col(TexColorVertex *vertex, unsigned color)
 
 void PrimFilter_Capture(void)
 {
-    if (!(g_PrimFilterFlags & 7))
+    if (!(g_PrimFilterFlags & (PRIM_FILTER_BLUR_ONCE | PRIM_FILTER_COPY_ONCE | PRIM_FILTER_BLUR)))
         return;
     int blur = 0;
-    if (g_PrimFilterFlags & 5)
+    if (g_PrimFilterFlags & (PRIM_FILTER_BLUR_ONCE | PRIM_FILTER_BLUR))
         blur = 1;
-    g_PrimFilterFlags &= ~3;
+    g_PrimFilterFlags &= ~(PRIM_FILTER_BLUR_ONCE | PRIM_FILTER_COPY_ONCE);
     if (!g_PrimFilterBuffer)
         return;
     sceGuDrawBufferList((void *)1, (int *)0xCC000, 0x100);

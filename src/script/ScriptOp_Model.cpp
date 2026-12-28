@@ -8,10 +8,142 @@
 #include "game/script_funcs.h"
 #include "game/script_strings.h"
 #include "game/script_op_funcs.h"
+#include "game/force_inline.h"
+
+#define DEG_TO_RAD 0.017453292f
 
 inline void SetF9(Model *model, bool on)
 {
     model->f9 = on;
+}
+
+FORCE_INLINE void DeleteModel(Script *script, int *&a)
+{
+    script->pc = Script_ReadOpOperand(script, script->pc, &a);
+    Model_Dtor((Model *)*a, 3);
+}
+
+FORCE_INLINE void UpdateModel(Script *script, int *&a)
+{
+    script->pc = Script_ReadOpOperand(script, script->pc, &a);
+    Model_Update((Model *)*a);
+}
+
+FORCE_INLINE void DrawModel(Script *script, int *&a)
+{
+    script->pc = Script_ReadOpOperand(script, script->pc, &a);
+    Model_DrawLists((Model *)*a);
+}
+
+FORCE_INLINE void SetModelF9(Script *script, int *&a, int *&b)
+{
+    script->pc = Script_ReadOpOperands2(script, script->pc, &a, &b);
+    SetF9((Model *)*a, *b != 0);
+}
+
+FORCE_INLINE void StartBoneTween(Script *script, int *&a, Vec3A &from, Vec3A &to, Vec3A &step)
+{
+    script->pc = Script_ReadOpOperand(script, script->pc, &a);
+    int model = *a;
+    int *name = script->pc;
+    SkipStringReread(script);
+    int *p = script->pc;
+    float *values = (float *)p;
+    from.x = values[3];
+    from.y = values[4];
+    from.z = values[5];
+    to.x = values[6];
+    to.y = values[7];
+    to.z = values[8];
+    step.x = values[9];
+    step.y = values[10];
+    step.z = values[11];
+    Model_StartBoneTween((Model *)model, (int)name, p[0], p[1], p[2], (Vec3W *)&from, (Vec3W *)&to, (Vec3W *)&step);
+    script->pc += 12;
+}
+
+FORCE_INLINE void StartUvTween(Script *script, int *&a, Vec2A &from, Vec2A &to, Vec2A &step)
+{
+    script->pc = Script_ReadOpOperand(script, script->pc, &a);
+    int model = *a;
+    int *name = script->pc;
+    SkipStringReread(script);
+    int *p = script->pc;
+    float *values = (float *)p;
+    from.x = values[2];
+    from.y = values[3];
+    to.x = values[4];
+    to.y = values[5];
+    step.x = values[6];
+    step.y = values[7];
+    Model_StartUvTween(model, (int)name, p[0], p[1], (Vec2W *)&from, (Vec2W *)&to, (Vec2W *)&step,
+        values[8] * DEG_TO_RAD, values[9] * DEG_TO_RAD, values[10] * DEG_TO_RAD);
+    script->pc += 11;
+}
+
+FORCE_INLINE void StartColorTween(Script *script, int *&a)
+{
+    script->pc = Script_ReadOpOperand(script, script->pc, &a);
+    int model = *a;
+    int *name = script->pc;
+    SkipStringReread(script);
+    int *p = script->pc;
+    Model_StartColorTween(model, (int)name, p[0], p[1], p[2], p[3], p[4]);
+    script->pc += 5;
+}
+
+FORCE_INLINE void PauseMotion(Script *script, int *&a, int *&b)
+{
+    script->pc = Script_ReadOpOperands2(script, script->pc, &a, &b);
+    SetMotionPaused((Model *)*a, *b != 0);
+}
+
+FORCE_INLINE void PauseUv(Script *script, int *&a, int *&b)
+{
+    script->pc = Script_ReadOpOperands2(script, script->pc, &a, &b);
+    SetUvPaused((Model *)*a, *b != 0);
+}
+
+FORCE_INLINE void PauseColor(Script *script, int *&a, int *&b)
+{
+    script->pc = Script_ReadOpOperands2(script, script->pc, &a, &b);
+    SetColorPaused((Model *)*a, *b != 0);
+}
+
+FORCE_INLINE void PauseMaterial(Script *script, int *&a, int *&b)
+{
+    script->pc = Script_ReadOpOperands2(script, script->pc, &a, &b);
+    SetMaterialPaused((Model *)*a, *b != 0);
+}
+
+FORCE_INLINE void SetModelLoop(Script *script, int *&a, int *&b)
+{
+    script->pc = Script_ReadOpOperands2(script, script->pc, &a, &b);
+    Model *model = (Model *)*a;
+    model->loop = *b != 0;
+}
+
+FORCE_INLINE void ShowMesh(Script *script, int *&a, int *&b)
+{
+    script->pc = Script_ReadOpOperands2(script, script->pc, &a, &b);
+    Model_ShowMesh((Model *)*a, (const char *)script->pc, *b != 0);
+    SkipStringReread(script);
+}
+
+FORCE_INLINE void SkipModelString(Script *script, int *&a)
+{
+    script->pc = Script_ReadOpOperand(script, script->pc, &a);
+    SkipString(script);
+}
+
+FORCE_INLINE void EnableMaterialTween(Script *script, int *&a)
+{
+    script->pc = Script_ReadOpOperand(script, script->pc, &a);
+    int *name = script->pc;
+    Model_EnableMaterialTween((Model *)*a, (const char *)name);
+    int *pc = script->pc;
+    int size = strlen((const char *)name) + 1;
+    script->pc = pc + STRING_WORDS(size);
 }
 
 int *ScriptOp_Model(Script *script)
@@ -24,140 +156,60 @@ int *ScriptOp_Model(Script *script)
     case 0:
         break;
     case 1:
-        script->pc = Script_ReadOpOperand(script, script->pc, &a);
-        Model_Dtor((Model *)*a, 3);
+        DeleteModel(script, a);
         break;
     case 2:
-        script->pc = Script_ReadOpOperand(script, script->pc, &a);
-        Model_Update((Model *)*a);
+        UpdateModel(script, a);
         break;
     case 3:
-        script->pc = Script_ReadOpOperand(script, script->pc, &a);
-        Model_DrawLists((Model *)*a);
+        DrawModel(script, a);
         break;
     case 4:
-        script->pc = Script_ReadOpOperands2(script, script->pc, &a, &b);
-        SetF9((Model *)*a, *b != 0);
+        SetModelF9(script, a, b);
         break;
-    case 5: {
-        int o;
-        int *name;
-        int *p;
-        script->pc = Script_ReadOpOperand(script, script->pc, &a);
-        o = *a;
-        name = script->pc;
-        SkipStringReread(script);
-        p = script->pc;
-        v1.x = ((float *)p)[3];
-        v1.y = ((float *)p)[4];
-        v1.z = ((float *)p)[5];
-        v2.x = ((float *)p)[6];
-        v2.y = ((float *)p)[7];
-        v2.z = ((float *)p)[8];
-        v3.x = ((float *)p)[9];
-        v3.y = ((float *)p)[10];
-        v3.z = ((float *)p)[11];
-        Model_StartBoneTween((Model *)o, (int)name, p[0], p[1], p[2], (Vec3W *)&v1, (Vec3W *)&v2, (Vec3W *)&v3);
-        script->pc += 12;
+    case 5:
+        StartBoneTween(script, a, v1, v2, v3);
         break;
-    }
-    case 6: {
-        int o;
-        int *name;
-        int *p;
-        script->pc = Script_ReadOpOperand(script, script->pc, &a);
-        o = *a;
-        name = script->pc;
-        SkipStringReread(script);
-        p = script->pc;
-        u1.x = ((float *)p)[2];
-        u1.y = ((float *)p)[3];
-        u2.x = ((float *)p)[4];
-        u2.y = ((float *)p)[5];
-        u3.x = ((float *)p)[6];
-        u3.y = ((float *)p)[7];
-        Model_StartUvTween(o, (int)name, p[0], p[1], (Vec2W *)&u1, (Vec2W *)&u2, (Vec2W *)&u3,
-            ((float *)p)[8] * 0.017453292f, ((float *)p)[9] * 0.017453292f, ((float *)p)[10] * 0.017453292f);
-        script->pc += 11;
+    case 6:
+        StartUvTween(script, a, u1, u2, u3);
         break;
-    }
-    case 7: {
-        int o;
-        int *name;
-        int *p;
-        script->pc = Script_ReadOpOperand(script, script->pc, &a);
-        o = *a;
-        name = script->pc;
-        SkipStringReread(script);
-        p = script->pc;
-        Model_StartColorTween(o, (int)name, p[0], p[1], p[2], p[3], p[4]);
-        script->pc += 5;
+    case 7:
+        StartColorTween(script, a);
         break;
-    }
     case 8:
-        script->pc = Script_ReadOpOperands2(script, script->pc, &a, &b);
-        SetMotionPaused((Model *)*a, *b != 0);
+        PauseMotion(script, a, b);
         break;
     case 9:
-        script->pc = Script_ReadOpOperands2(script, script->pc, &a, &b);
-        SetUvPaused((Model *)*a, *b != 0);
+        PauseUv(script, a, b);
         break;
     case 10:
-        script->pc = Script_ReadOpOperands2(script, script->pc, &a, &b);
-        SetColorPaused((Model *)*a, *b != 0);
+        PauseColor(script, a, b);
         break;
     case 11:
-        script->pc = Script_ReadOpOperands2(script, script->pc, &a, &b);
-        SetMaterialPaused((Model *)*a, *b != 0);
+        PauseMaterial(script, a, b);
         break;
     case 12:
-        script->pc = Script_ReadOpOperands2(script, script->pc, &a, &b);
-        {
-            Model *model = (Model *)*a;
-            model->loop = *b != 0;
-        }
+        SetModelLoop(script, a, b);
         break;
     case 13:
-        script->pc = Script_ReadOpOperands2(script, script->pc, &a, &b);
-        Model_ShowMesh((Model *)*a, (const char *)script->pc, *b != 0);
-        SkipStringReread(script);
+        ShowMesh(script, a, b);
         break;
     case 14: {
-        Model *model;
-        int v;
         script->pc = Script_ReadOpOperands2(script, script->pc, &a, &b);
-        model = (Model *)*a;
-        v = *b;
-        {
-            float frame = (float)v;
-            if (frame < Motion_GetLength((Motion *)model->motion))
-                model->frame = frame;
-            else
-                model->frame = Motion_GetLength((Motion *)model->motion);
-        }
+        Model *model = (Model *)*a;
+        float frame = (float)*b;
+        if (frame < Motion_GetLength((Motion *)model->motion))
+            model->frame = frame;
+        else
+            model->frame = Motion_GetLength((Motion *)model->motion);
         break;
     }
-    case 15: {
-        int *p;
-        int len;
-        script->pc = Script_ReadOpOperand(script, script->pc, &a);
-        p = script->pc;
-        len = strlen((const char *)p) + 1;
-        script->pc = p + STRING_WORDS(len);
+    case 15:
+        SkipModelString(script, a);
         break;
-    }
-    case 16: {
-        int *p;
-        int *q;
-        int len;
-        script->pc = Script_ReadOpOperand(script, script->pc, &a);
-        p = script->pc;
-        Model_EnableMaterialTween((Model *)*a, (const char *)p);
-        q = script->pc;
-        len = strlen((const char *)p) + 1;
-        script->pc = q + STRING_WORDS(len);
+    case 16:
+        EnableMaterialTween(script, a);
         break;
-    }
     }
     return script->pc;
 }
