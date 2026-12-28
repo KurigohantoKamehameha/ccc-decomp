@@ -18,6 +18,7 @@
 #include "game/vec_ops.h"
 #include "game/event.h"
 #include "game/force_inline.h"
+#include "game/actor_flags.h"
 
 using namespace vec_ops;
 
@@ -143,7 +144,7 @@ FORCE_INLINE void SetActorAssetFlag8(Script *script)
         ActorLink *head = &g_ActorMgr[i].link;
         for (ActorLink *node = head->next; node != head; node = node->next) {
             if (node->actor)
-                node->actor->assetFlags |= 8;
+                node->actor->assetFlags |= ACTOR_ASSET_KEEP_EVENT_MOTION;
         }
     }
     script->pc += 1;

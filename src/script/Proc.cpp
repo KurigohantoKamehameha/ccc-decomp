@@ -27,6 +27,11 @@
 #include "game/vec_ops.h"
 #include "game/force_inline.h"
 #include "game/render_queue.h"
+#include "game/actor_kinds.h"
+#include "game/field_scene.h"
+#include "game/model.h"
+#include "game/ai_events.h"
+#include "game/actor_fade.h"
 
 using namespace vec_ops;
 
@@ -134,7 +139,7 @@ FORCE_INLINE void CullByCamera(Actor *actor, Camera *camera, Vec4A &sphere)
 FORCE_INLINE void CullActor(Actor *actor, Vec3A &eye)
 {
     if (!(actor->flags & ACTOR_DEFEATED) && !actor->safeTime) {
-        if (actor->fadeStep == 5 && (!(Field_GetFlags() & 0x800000) || !Event_IsActive()))
+        if (actor->fadeStep == ACTOR_FADE_STEPS && (!(Field_GetFlags() & 0x800000) || !Event_IsActive()))
             actor->flags |= ACTOR_CULLED;
         else if (!(actor->stateFlags & ACTOR_STATE_NO_CULLING)) {
             Camera *camera = &g_Camera->camera;
@@ -156,7 +161,7 @@ FORCE_INLINE void CullActor(Actor *actor, Vec3A &eye)
 FORCE_INLINE void CountCulledFrames(Actor *actor)
 {
     if (actor->flags & ACTOR_DESPAWN_WHEN_CULLED) {
-        if ((actor->flags & ACTOR_CULLED) || actor->fadeStep == 5)
+        if ((actor->flags & ACTOR_CULLED) || actor->fadeStep == ACTOR_FADE_STEPS)
             actor->respawnTime++;
         else
             actor->respawnTime = 0;
@@ -243,17 +248,17 @@ void Proc_UpdateInput(void)
     for (i = 0; i < 4; i++) {
         head = &g_ActorMgr[i].node;
         for (node = head->next; node != head; node = node->next) {
-            if (node->actor->kind == 0)
-                node->actor->aiEvents &= 0x40000;
+            if (node->actor->kind == ACTOR_KIND_PLAYER)
+                node->actor->aiEvents &= AI_EVENT_ENEMY_NEAR;
             else
-                node->actor->aiEvents &= 0x40008;
+                node->actor->aiEvents &= AI_EVENT_ENEMY_NEAR | AI_EVENT_OPENED_TREASURE;
         }
     }
 }
 
 inline void SetAlpha(Actor *actor, float alpha)
 {
-    actor->model.flags |= 0x40;
+    actor->model.flags |= MODEL_ALPHA_SET;
     actor->model.alpha = (int)(alpha * 255.0f);
 }
 
@@ -280,20 +285,20 @@ FORCE_INLINE void CountDownTimers(Actor *actor)
 
 FORCE_INLINE void UpdateShadow(Actor *actor)
 {
-    if ((g_GameState.flags & GAME_DUNGEON) && !(g_GameState.flags & 0x80))
+    if ((g_GameState.flags & GAME_DUNGEON) && !(g_GameState.flags & GAME_DUNGEON_SHADOWS))
         return;
     if (actor->flags & ACTOR_NO_SHADOW)
         return;
-    if (actor->fadeStep == 5)
+    if (actor->fadeStep == ACTOR_FADE_STEPS)
         return;
     if (!BgField_GetShadowCollision())
         return;
     if (!actor->effect)
         return;
     bool draw = false;
-    if (actor->kind == 0)
+    if (actor->kind == ACTOR_KIND_PLAYER)
         draw = true;
-    else if (((*(int *)&g_FrameIndex) + actor->kind) % 10 == 0 || !(*(int *)actor->effect & 1))
+    else if (((*(int *)&g_FrameIndex) + actor->kind) % 10 == 0 || !(*(int *)actor->effect & SHADOW_RENDERED))
         draw = true;
     else if ((actor->moveFlags & (ACTOR_MOVE_POSITION | ACTOR_MOVE_TURN)) ||
              (actor->flags & ACTOR_PLAYING_FIXED_MOTION) || actor->action)
@@ -303,7 +308,7 @@ FORCE_INLINE void UpdateShadow(Actor *actor)
     float alpha = actor->model.alpha / 255.0f;
     actor->flags &= ~ACTOR_REDRAW_SHADOW;
     actor->model.alpha = 255;
-    actor->model.flags |= 0x40;
+    actor->model.flags |= MODEL_ALPHA_SET;
     {
         unsigned color = 0x20FFFFFF;
         Shadow_RenderModel((Shadow *)actor->effect, (ShadowView *)&actor->right, color);
@@ -314,7 +319,7 @@ FORCE_INLINE void UpdateShadow(Actor *actor)
 FORCE_INLINE void RevealMinimap()
 {
     if (g_GameState.flags & GAME_DUNGEON) {
-        Actor *player = Actor_FindByKind(0);
+        Actor *player = Actor_FindByKind(ACTOR_KIND_PLAYER);
         if (player)
             Minimap_RevealAround((Minimap *)BgField_GetMap(), (Vec3 *)&player->position, g_GameState.area);
     }
@@ -351,7 +356,7 @@ void Proc_UpdateCollisions(void)
                     continue;
             } else if (!(actor->flags & ACTOR_ALWAYS_ACTIVE) && (actor->flags & ACTOR_CULLED))
                 continue;
-            if (!(actor->flags & ACTOR_ALWAYS_ACTIVE) && actor->fadeStep == 5)
+            if (!(actor->flags & ACTOR_ALWAYS_ACTIVE) && actor->fadeStep == ACTOR_FADE_STEPS)
                 continue;
             Actor_UpdateGround(actor);
             FieldObj_CollideActor(actor);
@@ -379,7 +384,7 @@ void Proc_UpdateCollisions(void)
         temp.z = g_Camera->target.z;
         center = temp;
     }
-    if (!(g_GameState.flags & GAME_DUNGEON) || (g_GameState.flags & 0x80))
+    if (!(g_GameState.flags & GAME_DUNGEON) || (g_GameState.flags & GAME_DUNGEON_SHADOWS))
         Shadow_BeginPass();
     for (i = 0; i < 4; i++) {
         head = &g_ActorMgr[i].node;
@@ -406,7 +411,7 @@ void Proc_UpdateCollisions(void)
                 } else
                     actor->stateFlags &= ~ACTOR_STATE_NEAR_CAMERA;
             }
-            if (actor->kind != 0 && !(g_GameState.flags & 0x1000000)) {
+            if (actor->kind != ACTOR_KIND_PLAYER && !(g_GameState.flags & GAME_NO_DISTANCE_FADE)) {
                 Vec3WA offset;
                 Vec3WA *ps = &offset;
                 Sub(offset, actor->position, center);
@@ -418,7 +423,7 @@ void Proc_UpdateCollisions(void)
                 hide = false;
             if (hide) {
                 if (actor->flags & ACTOR_DISTANCE_FADING) {
-                    if (actor->fadeStep < 5)
+                    if (actor->fadeStep < ACTOR_FADE_STEPS)
                         actor->fadeStep++;
                 } else {
                     actor->flags |= ACTOR_DISTANCE_FADING;
@@ -434,7 +439,7 @@ void Proc_UpdateCollisions(void)
                 }
             }
             if (fade && !(actor->flags & ACTOR_DEFEATED)) {
-                float alpha = (1.0f - actor->fadeStep / 5.0f) * Actor_GetFadeRate(actor);
+                float alpha = (1.0f - actor->fadeStep / (float)ACTOR_FADE_STEPS) * Actor_GetFadeRate(actor);
                 SetAlpha(actor, alpha);
             }
             if (!(g_GameState.flags & GAME_DUNGEON)) {
@@ -443,7 +448,7 @@ void Proc_UpdateCollisions(void)
             } else if (!(actor->flags & ACTOR_ALWAYS_ACTIVE) && (actor->flags & ACTOR_CULLED))
                 continue;
             bool fadedOut = false;
-            if (!(actor->flags & ACTOR_DISTANCE_FADING) && actor->fadeStep == 5)
+            if (!(actor->flags & ACTOR_DISTANCE_FADING) && actor->fadeStep == ACTOR_FADE_STEPS)
                 fadedOut = true;
             if (!actor->hidden)
                 MotionSet_Update(actor->motionSet, (actor->flags & ACTOR_CULLED) | fadedOut);
@@ -456,7 +461,7 @@ void Proc_UpdateCollisions(void)
                 Actor_UpdateLookPose(actor, 1);
             else if (!actor->hidden && !((actor->flags & ACTOR_CULLED) | fadedOut))
                 Actor_UpdateLookPose(actor, 0);
-            if (!fadedOut && !Field_HasFlag(0x4000000))
+            if (!fadedOut && !Field_HasFlag(FIELD_NO_FOOTSTEPS))
                 Actor_UpdateFootsteps(actor, 0);
             if (actor->flags & ACTOR_CULLED)
                 continue;
@@ -467,7 +472,7 @@ void Proc_UpdateCollisions(void)
         }
     }
     GameCamera_ApplyViewport(g_Camera, 0);
-    if (!(g_GameState.flags & GAME_DUNGEON) || (g_GameState.flags & 0x80))
+    if (!(g_GameState.flags & GAME_DUNGEON) || (g_GameState.flags & GAME_DUNGEON_SHADOWS))
         Shadow_EndPass();
     for (i = 0; i < 4; i++) {
         head = &g_ActorMgr[i].node;
@@ -519,7 +524,8 @@ void Proc_Render3D(void)
     ActorLink *node;
     if (!CharaRes_AllReady())
         return;
-    if ((!(g_GameState.flags & GAME_DUNGEON) || (g_GameState.flags & 0x80)) && BgField_GetShadowCollision()) {
+    if ((!(g_GameState.flags & GAME_DUNGEON) || (g_GameState.flags & GAME_DUNGEON_SHADOWS)) &&
+        BgField_GetShadowCollision()) {
         QueueCallback(ActorMgr_BeginShadows, 0);
         for (i = 0; i < 4; i++) {
             ActorLink *head = &g_ActorMgr[i].node;
@@ -531,9 +537,9 @@ void Proc_Render3D(void)
                     continue;
                 if (actor->flags & (ACTOR_CULLED | ACTOR_NO_SHADOW))
                     continue;
-                if (actor->fadeStep == 5)
+                if (actor->fadeStep == ACTOR_FADE_STEPS)
                     continue;
-                if (!(((Shadow *)actor->effect)->flags & 1))
+                if (!(((Shadow *)actor->effect)->flags & SHADOW_RENDERED))
                     continue;
                 QueueCallback(Actor_DrawShadow, actor);
             }
@@ -554,7 +560,7 @@ void Proc_Render3D(void)
                 if (actor->blinkTime % 8 < 3)
                     continue;
             }
-            if (actor->fadeStep == 5)
+            if (actor->fadeStep == ACTOR_FADE_STEPS)
                 continue;
             Actor_ApplyOverlay(actor);
             Actor_UpdateLightTint(actor);
@@ -566,13 +572,13 @@ void Proc_Render3D(void)
                 continue;
             if (i == 0)
                 continue;
-            if (actor->kind == 2 || actor->kind == 3)
+            if (actor->kind == ACTOR_KIND_RIVAL_MASTER || actor->kind == ACTOR_KIND_RIVAL_SERVANT)
                 continue;
             if (Event_IsActive())
                 continue;
             DungeonHud_DrawNumberAt((Vec4 *)&actor->position, actor->settings->radius, Chara_GetHp(actor),
                 Chara_GetMaxHp(actor), Chara_GetMp(actor), Chara_GetMaxMp(actor), Chara_GetLevel(actor),
-                (int)(255.0f - actor->fadeStep / 5.0f * 255.0f));
+                (int)(255.0f - actor->fadeStep / (float)ACTOR_FADE_STEPS * 255.0f));
         }
     }
     BgField_RunAnimatedPass();

@@ -34,7 +34,7 @@ FORCE_INLINE void SetResult(Script *script, int value)
 FORCE_INLINE void EndEvent(Script *script)
 {
     unsigned int flags = g_GameState.flags;
-    if (!(flags & 0x40200) && (flags & 0x100)) {
+    if (!(flags & (GAME_AREA_CHANGE | GAME_TITLE)) && (flags & 0x100)) {
         if (flags & GAME_DUNGEON)
             ActorMgr_DisableLookAt(1);
         Event_SetActive(0);

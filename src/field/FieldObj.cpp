@@ -50,6 +50,9 @@
 #include "game/actor_flags.h"
 #include "game/collision.h"
 #include "game/sound.h"
+#include "game/actor_kinds.h"
+#include "game/actor_fade.h"
+#include "game/ai_events.h"
 
 using namespace vec_ops;
 
@@ -312,9 +315,9 @@ void FieldObj_SetDoor(int id, int on)
                     strcmp(fieldObj->name, "switchdoor_w_00") == 0) &&
                 id == fieldObj->id) {
                 if (on) {
-                    Actor *actor = Actor_FindByKind(1);
+                    Actor *actor = Actor_FindByKind(ACTOR_KIND_SERVANT);
                     if (actor)
-                        actor->aiEvents |= 0x2000;
+                        actor->aiEvents |= AI_EVENT_DOOR_OPENED;
                     fieldObj->flags |= FIELD_OBJ_USED;
                     Flag_SetDoor(fieldObj->id, 1);
                 } else {
@@ -629,7 +632,7 @@ void FieldObj_CollideActors(void)
             struct Actor *actor = an->a;
             if (actor->stateFlags & ACTOR_STATE_DISABLED)
                 continue;
-            if (!(actor->flags & ACTOR_ALWAYS_ACTIVE) && actor->fadeStep == 5)
+            if (!(actor->flags & ACTOR_ALWAYS_ACTIVE) && actor->fadeStep == ACTOR_FADE_STEPS)
                 continue;
             for (j = 0; j < 4; j++) {
                 FieldObjNode *node;
@@ -1634,9 +1637,9 @@ FORCE_INLINE void TellAiOfHit(Actor *actor)
     if (((int)actor->stateFlags) & (ACTOR_STATE_INVISIBLE | ACTOR_STATE_UNTARGETABLE)) {
         if (((int)actor->flags) & ACTOR_IS_PARTNER) {
             if (actor->leader)
-                actor->leader->aiEvents |= 0x200;
+                actor->leader->aiEvents |= AI_EVENT_HIT_WHILE_UNTARGETABLE;
         } else {
-            actor->aiEvents |= 0x200;
+            actor->aiEvents |= AI_EVENT_HIT_WHILE_UNTARGETABLE;
         }
     }
 }
@@ -1683,7 +1686,7 @@ void FieldObj_HitActor(FieldObj *fieldObj, Actor *actor)
     case -1:
         if (fieldObj->actor) {
             if (!Actor_RollPartnerGuard(actor)) {
-                if (!actor->kind) {
+                if (actor->kind == ACTOR_KIND_PLAYER) {
                     DrainMp(actor);
                 }
                 FieldTrap_ShowBlast(actor);
@@ -1722,7 +1725,7 @@ void FieldObj_HitActor(FieldObj *fieldObj, Actor *actor)
             GameCamera_StartShakeEx((GameCamera *)((int)g_Camera), CAMERA_SHAKE_RANDOM_NO_RETURN, 0x1E, 0.0f, 1.25f,
                 0.75f, 0.75f, 100.0f, 100.0f);
         } else if (actor->kind) {
-            Actor *player = Actor_FindByKind(0);
+            Actor *player = Actor_FindByKind(ACTOR_KIND_PLAYER);
             if (player) {
                 if (Chara_GetLevel(player) - Chara_GetLevel(actor) >= 5) {
                     if (!(*((int *)actor->settings) & 0x8000)) {
@@ -1749,9 +1752,9 @@ void FieldObj_HitActor(FieldObj *fieldObj, Actor *actor)
         KeepPartnerAlive(actor);
     }
     if (fieldObj->flags & FIELD_OBJ_HITS_UNTARGETABLE)
-        actor->aiEvents |= 0x80;
+        actor->aiEvents |= AI_EVENT_HIT_UNTARGETABLE;
     else if (fieldObj->flags & FIELD_OBJ_HITS_PLAYER_ONLY)
-        actor->aiEvents |= 0x40;
+        actor->aiEvents |= AI_EVENT_HIT_PLAYER_ONLY;
     fieldObj->flags |= FIELD_OBJ_HAS_HIT;
     Actor_AddHitId(actor, fieldObj->serial);
 }

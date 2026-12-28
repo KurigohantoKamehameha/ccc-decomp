@@ -49,6 +49,9 @@
 #include "game/effect.h"
 #include "game/field_obj.h"
 #include "game/story_vars.h"
+#include "game/actor_kinds.h"
+#include "game/ai_events.h"
+#include "game/actor_fade.h"
 
 extern "C" {
 
@@ -182,7 +185,7 @@ FORCE_INLINE void SpawnNpcModel(Script *script, int *pc, int *&kind, int *&slot,
             1, *kind, charaId, *slot, CharaParam_FindIndex(charaId), 1, 0, option, 0, -1, 1, 0, 0, 0, 0);
         if (actor) {
             actor->flags |= ACTOR_USES_AI | ACTOR_NO_FIELD_COLLISION | ACTOR_IMMOVABLE | 1;
-            if (g_GameState.flags & 0x40) {
+            if (g_GameState.flags & GAME_DUNGEON) {
                 actor->flags &= ~ACTOR_NO_FIELD_COLLISION;
                 if (CharaId_IsNpc(actor->id))
                     actor->flags |= 0x10000000;
@@ -503,8 +506,8 @@ FORCE_INLINE void ResumeAllActors(Script *script)
         ActorLink *list = &g_ActorMgr[i].node;
         for (node = (ActorLink *)ListLink_GetNext(list); node != list; node = (ActorLink *)ListLink_GetNext(node)) {
             Actor *actor = node->actor;
-            if (actor->flags & 0x80008) {
-                actor->flags &= ~0x80008;
+            if (actor->flags & (0x80000 | ACTOR_PLAYING_FIXED_MOTION)) {
+                actor->flags &= ~(0x80000 | ACTOR_PLAYING_FIXED_MOTION);
                 actor->primaryAction = ACTION_IDLE;
                 actor->flags |= ACTOR_HAS_PRIMARY_ACTION;
                 actor->motionSet->flags &= ~MOTION_SET_LOOP;
@@ -927,7 +930,7 @@ FORCE_INLINE void SendAiEvent(Script *script, int *pc, int *&eventId)
     script->pc = Script_ReadOpOperand(script, pc, &eventId);
     Actor *actor = ReadActor(script);
     if (actor) {
-        actor->aiEvents |= 0x800000;
+        actor->aiEvents |= AI_EVENT_FROM_SCRIPT;
         actor->aiEventId = *eventId;
     }
 }
@@ -1055,14 +1058,14 @@ FORCE_INLINE void SpawnPartyPacks(Script *script, int *pc)
     int playerId = pc[6];
     int givenServantId = pc[8];
     int givenOutfit = pc[10];
-    int servantMode;
+    int servantSlot;
     int servantId, outfit, costume;
     int givenCostume = pc[12];
     script->pc += 13;
     void *playerParam = 0;
     int async = 0;
     void *servantParam = 0;
-    int playerMode;
+    int playerSlot;
     if (!side) {
         playerId = g_Save.playerId;
         servantId = g_Save.servantId;
@@ -1070,15 +1073,15 @@ FORCE_INLINE void SpawnPartyPacks(Script *script, int *pc)
         servantParam = &g_Save.servantParam;
         outfit = g_Save.playerOutfit;
         costume = g_Save.servantCostume;
-        playerMode = 0;
+        playerSlot = 0;
         int second = 1;
-        servantMode = second;
+        servantSlot = second;
     } else {
         servantId = givenServantId;
         costume = givenCostume;
         outfit = givenOutfit;
-        servantMode = 3;
-        playerMode = 2;
+        servantSlot = 3;
+        playerSlot = 2;
         if (playerId != -1)
             g_ScriptPlayerId = playerId;
         if (servantId != -1)
@@ -1090,18 +1093,18 @@ FORCE_INLINE void SpawnPartyPacks(Script *script, int *pc)
     if (playerId != -1) {
         FieldScene *fieldScene = (FieldScene *)Field_Get();
         if (!fieldScene) {
-            CharaPack_Spawn(side, side * 2, playerId, playerMode, -1, playerIndex, 1, playerParam, 1, 1, outfit, 1,
+            CharaPack_Spawn(side, side * 2, playerId, playerSlot, -1, playerIndex, 1, playerParam, 1, 1, outfit, 1,
                 markerId, 0, 0, 0, 0, 0, async);
         } else if (FieldScene_GetAreaId(fieldScene) == 0x45) {
-            CharaPack_Spawn(side, 2 * side, playerId, playerMode, -1, playerIndex, 1, playerParam, 1, 1, outfit, 2,
+            CharaPack_Spawn(side, 2 * side, playerId, playerSlot, -1, playerIndex, 1, playerParam, 1, 1, outfit, 2,
                 markerId, 0, 0, 0, 0, 0, async);
         } else {
-            CharaPack_Spawn(side, 2 * side, playerId, playerMode, -1, playerIndex, 1, playerParam, 1, 1, outfit, 1,
+            CharaPack_Spawn(side, 2 * side, playerId, playerSlot, -1, playerIndex, 1, playerParam, 1, 1, outfit, 1,
                 markerId, 0, 0, 0, 0, 0, async);
         }
     }
     if (servantId != -1) {
-        CharaPack_Spawn(side, side * 2 + 1, servantId, servantMode, -1, servantIndex, 1, servantParam, 1, 1, costume, 1,
+        CharaPack_Spawn(side, side * 2 + 1, servantId, servantSlot, -1, servantIndex, 1, servantParam, 1, 1, costume, 1,
             -1, 0, 0, 0, 0, 0, async);
     }
 }
@@ -1201,19 +1204,19 @@ FORCE_INLINE void ChangeOutfit(Script *script, int *pc)
         Vec3_CopyIfSet(&rotation, Actor_GetRotation(actor));
         Chara_ReleaseResources(actor, 1);
         FreeCharaData(charaId);
-        if (!kind) {
+        if (kind == ACTOR_KIND_PLAYER) {
             param = &g_Save.masterId;
             g_Save.playerOutfit = outfit;
             slot = 0;
-        } else if (kind == 1) {
+        } else if (kind == ACTOR_KIND_SERVANT) {
             param = g_Save.servantParam;
             g_Save.servantCostume = outfit;
             slot = 1;
-        } else if (kind == 2) {
+        } else if (kind == ACTOR_KIND_RIVAL_MASTER) {
             slot = 2;
-        } else if (kind == 3) {
+        } else if (kind == ACTOR_KIND_RIVAL_SERVANT) {
             slot = 3;
-        } else if (kind > 3) {
+        } else if (kind >= ACTOR_KIND_OTHER) {
             slot = 4;
         }
         CharaPack_ReleaseByCharaId(charaId);
@@ -1420,9 +1423,9 @@ FORCE_INLINE void ReplaceActor(Script *script, int *pc)
         oldVariant = Actor_GetVariant(actor);
         Chara_ReleaseResources(actor, 1);
         FreeCharaData(charaId);
-        int servantKind = 1;
+        int servantKind = ACTOR_KIND_SERVANT;
         int actorKind = kind;
-        if (!kind) {
+        if (kind == ACTOR_KIND_PLAYER) {
             param = &g_Save.masterId;
             Var_Set(VAR_PLAYER_OUTFIT, costume);
             slot = 0;
@@ -1430,11 +1433,11 @@ FORCE_INLINE void ReplaceActor(Script *script, int *pc)
             param = g_Save.servantParam;
             Var_Set(VAR_SERVANT_COSTUME, costume);
             slot = 1;
-        } else if (kind == 2) {
+        } else if (kind == ACTOR_KIND_RIVAL_MASTER) {
             slot = 2;
-        } else if (kind == 3) {
+        } else if (kind == ACTOR_KIND_RIVAL_SERVANT) {
             slot = 3;
-        } else if (kind > 3)
+        } else if (kind >= ACTOR_KIND_OTHER)
             slot = 4;
         if (variant < 1)
             variant = 1;
@@ -1613,7 +1616,7 @@ FORCE_INLINE void RespawnEnemy(Script *script, int *pc)
         Actor_SetAction(actor, ACTION_IDLE, 0);
         Chara_SetHp(actor, Chara_GetMaxHp(actor));
         Chara_SetMp(actor, Chara_GetMaxMp(actor));
-        actor->fadeStep = 5;
+        actor->fadeStep = ACTOR_FADE_STEPS;
         actor->safeTime = 0;
         actor->flags |= ACTOR_DISTANCE_FADING;
         actor->motionSet->flags &= ~MOTION_SET_FADE;
@@ -2040,7 +2043,7 @@ FORCE_INLINE void PlaceSpawnedPlayer(Actor *player, int *&side, int *&entryPoint
     player->flags |= ACTOR_ALWAYS_ACTIVE | ACTOR_IS_MASTER;
     if (*side == 1)
         player->flags |= ACTOR_USES_AI;
-    if (*side == 0 && (g_GameState.flags & 0x800)) {
+    if (*side == 0 && (g_GameState.flags & GAME_RESUME_POSITION)) {
         Pos3W resume;
         resume.x = g_Save.resumeX;
         resume.y = g_Save.resumeY;

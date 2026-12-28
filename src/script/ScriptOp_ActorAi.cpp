@@ -24,6 +24,7 @@
 #include "game/actor_flag_groups.h"
 #include "game/force_inline.h"
 #include "game/collision.h"
+#include "game/actor_kinds.h"
 
 extern "C" int NavGrid_GetDistance(void *, Vec3WA *, Vec3WA *);
 extern "C" int NavGrid_GetDirection(void *, Vec3WA *, Vec3WA *);
@@ -517,9 +518,9 @@ FORCE_INLINE void TargetNearestEnemyActor(
     for (; node != head; node = node->next) {
         Actor *actor = node->actor;
         float distance;
-        if (actor->kind == 2)
+        if (actor->kind == ACTOR_KIND_RIVAL_MASTER)
             continue;
-        if (actor->kind == 3 || !Actor_IsTargetable(actor, 0))
+        if (actor->kind == ACTOR_KIND_RIVAL_SERVANT || !Actor_IsTargetable(actor, 0))
             continue;
         Actor_GetPos(actor, &otherPos);
         distance = GetWalkDistance(&position, &otherPos, delta, line);
@@ -905,7 +906,7 @@ int *ScriptOp_ActorAi(Script *script)
             Vec3WA hit;
             Vec3WA normal;
             Vec3WA *inMemory = &step;
-            Actor *player = Actor_FindByKind(0);
+            Actor *player = Actor_FindByKind(ACTOR_KIND_PLAYER);
             vec_ops_a::Sub(away, pl->position, player->position);
             PickPointThatWay(pl, p, away);
             CollisionGroup *walls = (CollisionGroup *)BgField_GetCollisionList();

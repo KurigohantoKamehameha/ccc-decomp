@@ -73,6 +73,8 @@
 #include "game/actor_flags.h"
 #include "game/field_obj.h"
 #include "game/field_status.h"
+#include "game/actor_kinds.h"
+#include "game/ai_events.h"
 
 extern "C" {
 extern void *__vec_new(void *, int, int, void *);
@@ -287,12 +289,12 @@ void FieldScene_ResetCamera(FieldScene *fieldScene)
         g_Camera->targetHeight = g_CameraParams->fieldTargetHeight;
         GameCamera_SetFov(g_Camera, g_CameraParams->fieldFov * 0.017453292f);
     }
-    g_Camera->actorKind = 0;
+    g_Camera->actorKind = ACTOR_KIND_PLAYER;
     g_Camera->flags |= CAMERA_DIRTY;
     g_Camera->yawMin = 0.0f;
     g_Camera->yawMax = 360.0f;
     g_Camera->flags |= CAMERA_DIRTY;
-    actor = Actor_FindByKind(0);
+    actor = Actor_FindByKind(ACTOR_KIND_PLAYER);
     if (actor) {
         rot.y = Actor_GetYaw((Actor *)actor) + 3.1415927f;
     }
@@ -467,7 +469,7 @@ void FieldScene_Init(Task *task)
 FORCE_INLINE void OpenMainMenu()
 {
     if (!(g_GameState.flags & GAME_MAIN_MENU_LOCKED)) {
-        Actor *actor = Actor_FindByKind(0);
+        Actor *actor = Actor_FindByKind(ACTOR_KIND_PLAYER);
         if (actor && !(actor->stateFlags & ACTOR_STATE_BUSY)) {
             if (Flag_Get(0x1E)) {
                 Field_HideObjective();
@@ -487,7 +489,7 @@ FORCE_INLINE void OpenFieldMenu()
         if (!Flag_Get(FLAG_DUNGEON_MENU_LOCKED)) {
             Field_HideObjective();
             if (!(g_GameState.flags & GAME_DUNGEON_MENU_LOCKED)) {
-                Actor *actor = Actor_FindByKind(0);
+                Actor *actor = Actor_FindByKind(ACTOR_KIND_PLAYER);
                 if (actor && !(actor->stateFlags & ACTOR_STATE_BUSY) && DungeonMenu_Show())
                     GameState_Set(1);
             }
@@ -753,7 +755,7 @@ void FieldScene_StartBattle(FieldScene *fieldScene, Actor *player, Actor *enemy,
     fieldScene->battle.battleId = -1;
     fieldScene->enemyRank = EnemyId_GetRank(enemy->charaId, enemy->id);
     fieldScene->enemyKind = enemy->kind;
-    if (player->kind == 0 || player->kind == 1) {
+    if (player->kind == ACTOR_KIND_PLAYER || player->kind == ACTOR_KIND_SERVANT) {
         g_Save.battleCount++;
         g_Save.battleCount = g_Save.battleCount > 999999 ? 999999 : g_Save.battleCount;
     }
@@ -843,9 +845,9 @@ FORCE_INLINE void DefeatEnemy(FieldScene *fieldScene, Actor *actor)
     }
     id = fieldScene->enemyRank;
     if (id != EnemyId_GetRank(actor->charaId, actor->id)) {
-        Actor *actor = Actor_FindByKind(0);
+        Actor *actor = Actor_FindByKind(ACTOR_KIND_PLAYER);
         if (actor)
-            actor->aiEvents |= 0x4000;
+            actor->aiEvents |= AI_EVENT_ENEMY_RANK_CHANGED;
     }
 }
 
@@ -864,14 +866,14 @@ FORCE_INLINE void ResumeChaser(FieldScene *fieldScene)
 {
     int anim = 0;
     int blinkTime = 0;
-    Actor *actor = Actor_FindByKind(2);
+    Actor *actor = Actor_FindByKind(ACTOR_KIND_RIVAL_MASTER);
     if (actor) {
         if (fieldScene->battle.outcome == BATTLE_WON) {
-            anim = 0x11;
+            anim = ACTION_DEFEATED;
             if (!((*(u32 *)&g_GameState.flags) & GAME_BATTLE_FADE))
                 blinkTime = 150;
         } else {
-            actor->aiEvents |= 0x10;
+            actor->aiEvents |= AI_EVENT_RIVAL_BATTLE_OVER;
         }
         if (blinkTime)
             actor->blinkTime = blinkTime;
@@ -890,19 +892,19 @@ FORCE_INLINE void RewardPlayer(FieldScene *fieldScene, Actor *player, Actor *act
 {
     int isSpecial = 0;
     if (strcmp(actor->name, s_shab_pay_01) == 0) {
-        player->aiEvents |= 0x10000000;
+        player->aiEvents |= AI_EVENT_BEAT_SHAB_PAY;
         isSpecial = 1;
     } else if (strcmp(actor->name, s_E_RED_01) == 0) {
         fieldScene->redEnemyWins++;
-        player->aiEvents |= 0x20000000;
+        player->aiEvents |= AI_EVENT_BEAT_RED_ENEMY;
         isSpecial = 1;
     } else if (strcmp(actor->name, s_E_RED_02) == 0) {
         fieldScene->redEnemyWins++;
-        player->aiEvents |= 0x20000000;
+        player->aiEvents |= AI_EVENT_BEAT_RED_ENEMY;
         isSpecial = 1;
     } else if (strcmp(actor->name, "E_RED_03") == 0) {
         fieldScene->redEnemyWins++;
-        player->aiEvents |= 0x20000000;
+        player->aiEvents |= AI_EVENT_BEAT_RED_ENEMY;
         isSpecial = 1;
     }
     if (!isSpecial) {
@@ -911,9 +913,9 @@ FORCE_INLINE void RewardPlayer(FieldScene *fieldScene, Actor *player, Actor *act
             player->aiEvents |= 0x4000000;
         } else {
             if (!Actor_CompareLevel(target, actor))
-                player->aiEvents |= 4;
+                player->aiEvents |= AI_EVENT_BEAT_STRONGER_ENEMY;
             else
-                player->aiEvents |= 1;
+                player->aiEvents |= AI_EVENT_WON_BATTLE;
         }
         if (fieldScene->battle.flags & 0x200000) {
             fieldScene->battle.flags &= ~0x200000;
@@ -942,14 +944,14 @@ FORCE_INLINE void ResumePlayer(FieldScene *fieldScene, Actor *player)
                 g_Save.servantHp = 1;
         } else {
             player->blinkTime = 150;
-            anim = 0x11;
+            anim = ACTION_DEFEATED;
             FieldStatus_Remove(FIELD_STATUS_POISON);
         }
     } else if (fieldScene->battle.outcome == BATTLE_ESCAPED) {
         Actor *actor;
         player->blinkTime = 150;
         if (!((*(u32 *)&g_GameState.flags) & GAME_BATTLE_FADE))
-            player->aiEvents |= 0x40000000;
+            player->aiEvents |= AI_EVENT_ESCAPED;
         actor = Actor_FindByKind(fieldScene->enemyKind);
         if (actor) {
             actor->blinkTime = 150;
@@ -957,13 +959,13 @@ FORCE_INLINE void ResumePlayer(FieldScene *fieldScene, Actor *player)
         }
     } else {
         int kind = fieldScene->enemyKind;
-        if (kind != 2 && kind != 3) {
+        if (kind != ACTOR_KIND_RIVAL_MASTER && kind != ACTOR_KIND_RIVAL_SERVANT) {
             Actor *actor = Actor_FindByKind(kind);
             if (actor) {
                 WinFieldBattle(fieldScene, player, actor);
             }
         } else {
-            player->aiEvents |= 0x10;
+            player->aiEvents |= AI_EVENT_RIVAL_BATTLE_OVER;
         }
     }
     player->flags |= ACTOR_HAS_PRIMARY_ACTION;
@@ -1022,11 +1024,11 @@ void FieldScene_SetEnabled(FieldScene *fieldScene, unsigned char enabled, int sk
         SuspendField();
         return;
     }
-    Actor *player = Actor_FindByKind(0);
+    Actor *player = Actor_FindByKind(ACTOR_KIND_PLAYER);
     if (player)
         ResumePlayer(fieldScene, player);
     int kind = fieldScene->enemyKind;
-    if (kind == 2 || kind == 3)
+    if (kind == ACTOR_KIND_RIVAL_MASTER || kind == ACTOR_KIND_RIVAL_SERVANT)
         ResumeChaser(fieldScene);
     else
         ResumeEnemy(fieldScene, Actor_FindByKind(kind));

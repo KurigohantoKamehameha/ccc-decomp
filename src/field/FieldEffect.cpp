@@ -28,6 +28,7 @@
 #include "game/vec.h"
 #include "game/vfpu_funcs.h"
 #include "game/actor_flags.h"
+#include "game/actor_fade.h"
 
 extern "C" {
 extern int EffectBone_FollowActor(int, int);
@@ -334,7 +335,7 @@ int FieldEffect_FollowActor(Effect *effect, Actor *actor)
     color.x = 1.0f;
     color.y = 1.0f;
     color.z = 1.0f;
-    color.w = 1.0f - (float)target->fadeStep / 5.0f;
+    color.w = 1.0f - (float)target->fadeStep / (float)ACTOR_FADE_STEPS;
     (*(Vec4A *)&effect->color) = color;
     if (effect->flags & EFFECT_HAS_MATRIX) {
         struct Mat44A matrix;
@@ -344,7 +345,7 @@ int FieldEffect_FollowActor(Effect *effect, Actor *actor)
         matrix.m[3][2] += effect->position.z;
         Effect_SetMatrix(effect, &matrix);
     }
-    if (!flag || target->fadeStep == 5) {
+    if (!flag || target->fadeStep == ACTOR_FADE_STEPS) {
         effect->drawCallback = FieldEffect_IsVisible;
         switch (target->hidden) {
         case 0:
@@ -383,7 +384,7 @@ int FieldEffect_FollowActorAlways(Effect *effect, Actor *actor)
     color.x = 1.0f;
     color.y = 1.0f;
     color.z = 1.0f;
-    color.w = 1.0f - (float)target->fadeStep / 5.0f;
+    color.w = 1.0f - (float)target->fadeStep / (float)ACTOR_FADE_STEPS;
     (*(Vec4A *)&effect->color) = color;
     if (effect->flags & EFFECT_HAS_MATRIX) {
         struct Mat44A matrix;
@@ -393,7 +394,7 @@ int FieldEffect_FollowActorAlways(Effect *effect, Actor *actor)
         matrix.m[3][2] += effect->position.z;
         Effect_SetMatrix(effect, &matrix);
     }
-    if (!flag || target->fadeStep == 5) {
+    if (!flag || target->fadeStep == ACTOR_FADE_STEPS) {
         effect->drawCallback = FieldEffect_IsVisible;
         switch (target->hidden) {
         case 0:

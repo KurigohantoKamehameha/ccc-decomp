@@ -29,6 +29,7 @@
 #include "game/script_context_globals.h"
 #include "game/sound_globals.h"
 #include "game/force_inline.h"
+#include "game/actor_kinds.h"
 
 #define F(k) (((float *)script->pc)[k])
 
@@ -131,9 +132,9 @@ FORCE_INLINE void SetSceneFlag4000000(Script *script)
     FieldScene *scene = (FieldScene *)Field_Get();
     if (scene) {
         if (on)
-            scene->flags |= 0x4000000;
+            scene->flags |= FIELD_NO_FOOTSTEPS;
         else
-            *(unsigned int *)((char *)scene + 0x48) = scene->flags & ~0x4000000;
+            *(unsigned int *)((char *)scene + 0x48) = scene->flags & ~FIELD_NO_FOOTSTEPS;
     }
     script->pc += 2;
 }
@@ -241,7 +242,7 @@ int *ScriptOp_Field(Script *script)
         script->pc += 1;
         break;
     case 6: {
-        Actor *player = Actor_FindByKind(0);
+        Actor *player = Actor_FindByKind(ACTOR_KIND_PLAYER);
         if (player)
             Actor_EnterTriggerZone(player);
         script->pc += 1;
@@ -430,7 +431,7 @@ int *ScriptOp_Field(Script *script)
         DarkenMap(script);
         break;
     case 46:
-        SetFieldFlag(script, 0x8000000);
+        SetFieldFlag(script, FIELD_NO_TOUCH_BATTLES);
         break;
     case 47:
         SetFieldFlag(script, FIELD_NO_OBJECT_COLLISION);

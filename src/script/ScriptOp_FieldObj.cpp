@@ -41,6 +41,8 @@
 #include "game/vec_copy.h"
 #include "game/vec_ops.h"
 #include "game/force_inline.h"
+#include "game/actor_kinds.h"
+#include "game/model.h"
 
 using namespace vec_ops;
 
@@ -77,7 +79,7 @@ inline void SetRot(Model *model, const float *rotation)
 
 inline void SetAlpha(Model *model, float alpha)
 {
-    model->flags |= 0x40;
+    model->flags |= MODEL_ALPHA_SET;
     model->alpha = (int)(alpha * 255.0f);
 }
 
@@ -118,10 +120,10 @@ FORCE_INLINE void AimAhead(float *&distance, float *&height)
 FORCE_INLINE void AimAtFoundActor(float *&sideways, float *&height)
 {
     Actor *actor = 0;
-    if (SELF->flags & 0x400)
-        actor = Actor_FindByKind(0);
-    else if (SELF->flags & 0x800)
-        actor = Actor_FindByKind(2);
+    if (SELF->flags & FIELD_OBJ_TOUCHED_BY_PLAYER)
+        actor = Actor_FindByKind(ACTOR_KIND_PLAYER);
+    else if (SELF->flags & FIELD_OBJ_TOUCHED_BY_ENEMY)
+        actor = Actor_FindByKind(ACTOR_KIND_RIVAL_MASTER);
     if (actor) {
         SELF->moveTarget = actor->position;
         SELF->moveTarget.x += *sideways;
@@ -274,12 +276,12 @@ FORCE_INLINE void UpdateModel(Script *script, int *&address, Mat4A &turn)
     Model *model = (Model *)*address;
     Model_UpdateAnims(model);
     Model_UpdateTweens(model);
-    if (SELF->flags & 0x2000) {
+    if (SELF->flags & FIELD_OBJ_FACES_CAMERA) {
         Mat4A *matrix = ((Mat4A *)&model->matrix);
         Mat4A *camera = (Mat4A *)GameCamera_GetInverseRotation(g_Camera);
         Model_BuildMatrix(model);
         Vfpu_Mat4Mul(matrix, matrix, camera);
-    } else if (SELF->flags & 0x4000) {
+    } else if (SELF->flags & FIELD_OBJ_TURNS_TO_CAMERA) {
         Mat4A *matrix = ((Mat4A *)&model->matrix);
         Vfpu_Mat4Identity(&turn);
         sceVfpuMatrix4RotY(&turn, &turn, -GameCamera_GetYaw(g_Camera));
@@ -450,10 +452,10 @@ FORCE_INLINE void FollowTargetActor(Script *script, int *&address)
     void *actor;
     script->pc = Script_ReadOpOperand(script, script->pc, &address);
     int model = *address;
-    if (SELF->flags & 0x400)
-        actor = Actor_FindByKind(0);
+    if (SELF->flags & FIELD_OBJ_TOUCHED_BY_PLAYER)
+        actor = Actor_FindByKind(ACTOR_KIND_PLAYER);
     else
-        actor = Actor_FindByKind(2);
+        actor = Actor_FindByKind(ACTOR_KIND_RIVAL_MASTER);
     SELF->position = ((Actor *)actor)->position;
     SetPos((Model *)model, &SELF->position);
 }

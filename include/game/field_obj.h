@@ -6,6 +6,7 @@
 #include "game/vec.h"
 
 // USED: a switch that is on, an open door, a taken treasure.
+// FACES_CAMERA copies the whole camera rotation, TURNS_TO_CAMERA only its yaw.
 enum FieldObjFlag {
     FIELD_OBJ_UNLISTED = 2,
     FIELD_OBJ_NO_COLLISION = 8,
@@ -18,6 +19,8 @@ enum FieldObjFlag {
     FIELD_OBJ_TOUCHED_BY_PLAYER = 0x400,
     FIELD_OBJ_TOUCHED_BY_ENEMY = 0x800,
     FIELD_OBJ_TREASURE = 0x1000,
+    FIELD_OBJ_FACES_CAMERA = 0x2000,
+    FIELD_OBJ_TURNS_TO_CAMERA = 0x4000,
     FIELD_OBJ_UPDATED_LATE = 0x8000,
     FIELD_OBJ_DISABLED = 0x10000,
     FIELD_OBJ_OPENED = 0x40000,

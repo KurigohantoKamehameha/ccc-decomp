@@ -20,6 +20,8 @@
 #include "game/treasure_globals.h"
 #include "game/var_funcs.h"
 #include "game/sound.h"
+#include "game/actor_kinds.h"
+#include "game/ai_events.h"
 
 void Treasure_SetTextVars(int itemKind, int itemId, int amount)
 {
@@ -151,7 +153,7 @@ int Treasure_Open(int unused, int shapeId)
     Treasure_SetTextVars(treasure->itemKind, treasure->itemId, treasure->amount);
     areaShape->fieldObj->flags |= FIELD_OBJ_USED | FIELD_OBJ_OPENED;
     AreaShape_Delete(areaShape);
-    Actor *player = Actor_FindByKind(0);
+    Actor *player = Actor_FindByKind(ACTOR_KIND_PLAYER);
     equip = Equip_Find(treasure->itemKind, treasure->itemId);
     if (!treasure->silent) {
         ItemParam *item = Item_Find(treasure->itemKind, treasure->itemId);
@@ -167,15 +169,15 @@ int Treasure_Open(int unused, int shapeId)
             value = treasure->amount;
         }
         if (FieldObj_IsRareTreasure(fieldObj) && equip)
-            player->aiEvents |= 0x200000;
+            player->aiEvents |= AI_EVENT_RARE_EQUIPMENT;
         else if (FieldObj_IsRareTreasure(fieldObj))
-            player->aiEvents |= 0x1000;
+            player->aiEvents |= AI_EVENT_RARE_ITEM;
         else if (value < 100)
-            player->aiEvents |= 0x100000;
+            player->aiEvents |= AI_EVENT_CHEAP_TREASURE;
         else if (((treasure->itemKind << 16) | treasure->itemId) == 0xC0005)
             player->aiEvents |= 0x2000000;
         else
-            player->aiEvents |= 8;
+            player->aiEvents |= AI_EVENT_OPENED_TREASURE;
         player->treasureCount++;
     }
     PlaySe(0x40);

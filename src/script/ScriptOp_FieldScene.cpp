@@ -32,6 +32,7 @@
 #include "game/vec_ops.h"
 #include "game/force_inline.h"
 #include "game/battle_param.h"
+#include "game/actor_kinds.h"
 
 using namespace vec_ops;
 
@@ -103,7 +104,7 @@ FORCE_INLINE void PauseMapMotion(Script *script, int *&paused)
     BgFieldModel *models = (BgFieldModel *)BgField_GetModels();
     if (models) {
         for (int i = 0; i < 2; i++) {
-            if (models[i].flags & 1)
+            if (models[i].flags & BG_MODEL_SHOWN)
                 SetMotionPaused(&models[i].model, *paused != 0);
         }
     }
@@ -114,7 +115,7 @@ FORCE_INLINE void PauseMapUvAnim(Script *script, int *&paused)
     script->pc = Script_ReadOpOperand(script, script->pc, &paused);
     BgFieldModel *models = (BgFieldModel *)BgField_GetModels();
     for (int i = 0; i < 2; i++) {
-        if (models[i].flags & 1)
+        if (models[i].flags & BG_MODEL_SHOWN)
             SetUvPaused(&models[i].model, *paused != 0);
     }
 }
@@ -124,7 +125,7 @@ FORCE_INLINE void PauseMapColorAnim(Script *script, int *&paused)
     script->pc = Script_ReadOpOperand(script, script->pc, &paused);
     BgFieldModel *models = (BgFieldModel *)BgField_GetModels();
     for (int i = 0; i < 2; i++) {
-        if (models[i].flags & 1)
+        if (models[i].flags & BG_MODEL_SHOWN)
             SetColorPaused(&models[i].model, *paused != 0);
     }
 }
@@ -134,7 +135,7 @@ FORCE_INLINE void PauseMapMaterialAnim(Script *script, int *&paused)
     script->pc = Script_ReadOpOperand(script, script->pc, &paused);
     BgFieldModel *models = (BgFieldModel *)BgField_GetModels();
     for (int i = 0; i < 2; i++) {
-        if (models[i].flags & 1)
+        if (models[i].flags & BG_MODEL_SHOWN)
             SetMaterialPaused(&models[i].model, *paused != 0);
     }
 }
@@ -190,7 +191,7 @@ FORCE_INLINE void SetPropLoop(Script *script)
 
 FORCE_INLINE void IsPlayerWalking(Script *script)
 {
-    Actor *actor = Actor_FindByKind(0);
+    Actor *actor = Actor_FindByKind(ACTOR_KIND_PLAYER);
     SetResult(script, 0);
     if (actor && g_GameState.pauseMode == 0 && (actor->action == ACTION_WALK || actor->action == ACTION_RUN))
         SetResult(script, 1);
@@ -249,7 +250,7 @@ FORCE_INLINE void StartBattleWithNamed(Script *script)
     int param = script->pc[4];
     int *name = script->pc + 5;
     script->pc = name;
-    Actor *player = Actor_FindByKind(0);
+    Actor *player = Actor_FindByKind(ACTOR_KIND_PLAYER);
     Battle_StartFromField(player, Actor_FindByName((const char *)name), advantage, 1, flags, param, angle);
     SkipNameAt(script, name, 0);
 }
@@ -275,7 +276,8 @@ FORCE_INLINE void StartBattleWithKind(Script *script)
     int flags = script->pc[4];
     int param = script->pc[5];
     script->pc += 6;
-    Battle_StartFromField(Actor_FindByKind(0), Actor_FindByKind(kind), advantage, 1, flags, param, angle);
+    Battle_StartFromField(
+        Actor_FindByKind(ACTOR_KIND_PLAYER), Actor_FindByKind(kind), advantage, 1, flags, param, angle);
 }
 
 // Operands and vectors stay in the case: as locals of the helpers they change the stack order.

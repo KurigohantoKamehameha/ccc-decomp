@@ -29,6 +29,8 @@
 #include "game/system_dialog_globals.h"
 #include "game/vec_ops.h"
 #include "game/save_dialog.h"
+#include "game/actor_flags.h"
+#include "game/motion_set.h"
 
 using namespace vec_ops;
 
@@ -690,13 +692,13 @@ void ScriptOp_PlayMotionOf(Script *script, int on, int keep, int two)
         script->pc = (int *)p + STRING_WORDS(n);
     }
     if (act) {
-        act->flags |= 8;
+        act->flags |= ACTOR_PLAYING_FIXED_MOTION;
         if (on)
-            *((unsigned int *)act->motionSet) |= 1;
+            *((unsigned int *)act->motionSet) |= MOTION_SET_LOOP;
         else
-            *((unsigned int *)act->motionSet) &= ~1;
+            *((unsigned int *)act->motionSet) &= ~MOTION_SET_LOOP;
         if (!keep)
-            *((unsigned int *)act->motionSet) &= ~4;
+            *((unsigned int *)act->motionSet) &= ~MOTION_SET_FADE;
         Actor_PlayMotionOf(act, tgt, *a, *b, 0.0f);
         *((unsigned int *)act->motionSet) |= 4;
         act->scriptMotion = *b;

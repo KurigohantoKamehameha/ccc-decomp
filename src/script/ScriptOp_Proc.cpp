@@ -23,6 +23,8 @@
 #include "game/motion_set.h"
 #include "game/effect.h"
 #include "game/collision.h"
+#include "game/actor_flags.h"
+#include "game/ai_events.h"
 
 using namespace vec_ops;
 
@@ -58,7 +60,7 @@ FORCE_INLINE void SetPrimaryAction(Script *script, int *&action)
     script->pc = Script_ReadOpOperand(script, script->pc, &action);
     if (SELF) {
         SELF->primaryAction = *action;
-        SELF->flags |= 2;
+        SELF->flags |= ACTOR_HAS_PRIMARY_ACTION;
     }
 }
 
@@ -67,7 +69,7 @@ FORCE_INLINE void SetSecondaryAction(Script *script, int *&action)
     script->pc = Script_ReadOpOperand(script, script->pc, &action);
     if (SELF) {
         SELF->secondaryAction = *action;
-        SELF->flags |= 0x200;
+        SELF->flags |= ACTOR_HAS_SECONDARY_ACTION;
     }
 }
 
@@ -98,7 +100,7 @@ FORCE_INLINE void StartOverlay(Script *script, int *&mode, int *&to, int *&lengt
 FORCE_INLINE void DisappearForAWhile(Script *script)
 {
     if (SELF) {
-        SELF->stateFlags |= 0x10000;
+        SELF->stateFlags |= ACTOR_STATE_INVISIBLE;
         Actor_StartFade(SELF, 1, 0xFFFFFF, 0x10);
         SELF->reappearDelay = 0x96;
     }
@@ -161,7 +163,7 @@ FORCE_INLINE void SetFollowerAction(Script *script, int *&action)
     script->pc = Script_ReadOpOperand(script, script->pc, &action);
     if (SELF && (follower = Actor_FindByLeader(SELF))) {
         follower->secondaryAction = *action;
-        follower->flags |= 0x200;
+        follower->flags |= ACTOR_HAS_SECONDARY_ACTION;
     }
 }
 
@@ -286,7 +288,7 @@ FORCE_INLINE void OpenNearbyTreasure(Script *script, int &opened)
             SetResult(script, opened);
             if (opened) {
                 SELF->treasureCount++;
-                SELF->aiEvents |= 8;
+                SELF->aiEvents |= AI_EVENT_OPENED_TREASURE;
             }
         }
     }
@@ -404,7 +406,7 @@ int *ScriptOp_Proc(Script *script)
         if (SELF) {
             SELF->action = *a;
             SELF->currentAction = ACTION_NONE;
-            SELF->flags |= 0x100000;
+            SELF->flags |= ACTOR_RERUN_SCRIPT;
         }
         return 0;
     case 12:
@@ -483,12 +485,12 @@ int *ScriptOp_Proc(Script *script)
     case 51:
         if (!SELF)
             return 0;
-        if (!(SELF->motionSet->flags & 2))
+        if (!(SELF->motionSet->flags & MOTION_SET_DONE))
             return 0;
         script->pc += 1;
         break;
     case 52:
-        script->res2 = SELF ? (script->res = SELF->motionSet->flags & 2) : (script->res = 0);
+        script->res2 = SELF ? (script->res = SELF->motionSet->flags & MOTION_SET_DONE) : (script->res = 0);
         script->pc += 1;
         break;
     case 53:

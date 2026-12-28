@@ -29,6 +29,7 @@
 #include "game/system_dialog_globals.h"
 #include "game/var_funcs.h"
 #include "game/vec.h"
+#include "game/actor_kinds.h"
 
 extern "C" {
 extern int g_SnapshotMasterParams;
@@ -238,8 +239,8 @@ void Save_SetResumePoint(int mode, int area, int entryPoint)
         g_Save.startFlags |= SAVE_START_AT_AREA;
         break;
     case RESUME_AT_POSITION:
-        Actor *actor = Actor_FindByKind(0);
-        Actor *partner = Actor_FindByKind(1);
+        Actor *actor = Actor_FindByKind(ACTOR_KIND_PLAYER);
+        Actor *partner = Actor_FindByKind(ACTOR_KIND_SERVANT);
         if (actor) {
             g_Save.resumeX = actor->position.x;
             g_Save.resumeY = actor->position.y;

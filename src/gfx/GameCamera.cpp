@@ -39,6 +39,7 @@
 #include "game/vfpu_funcs.h"
 #include "game/force_inline.h"
 #include "game/collision.h"
+#include "game/actor_kinds.h"
 
 extern "C" {
 void CamAnim_Apply(void *, char *, float *, char *, float, unsigned char);
@@ -103,7 +104,7 @@ void GameCamera_Reset(void *cameraPtr)
     camPtr->shotId = -1;
     camPtr->shotPriority = -1;
     camPtr->moveEase = CAMERA_EASE_LINEAR;
-    camPtr->actorKind = 0;
+    camPtr->actorKind = ACTOR_KIND_PLAYER;
     *(Pos3W *)&camPtr->eyeOffset = Pos3W(0, 0, 0);
     camPtr->pathId = 0;
     camPtr->viewMode = 0;
