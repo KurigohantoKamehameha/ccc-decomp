@@ -1,3 +1,4 @@
+#include "game/libc_funcs.h"
 #include "game/character_data.h"
 #include "game/chara_table_funcs.h"
 #include "game/file_funcs.h"
@@ -5,8 +6,6 @@
 
 extern "C" {
 extern char s_cmn_chr_tbl_dat[1];
-int memset(...);
-int strcpy(...);
 
 void CharaTable_Load(void)
 {

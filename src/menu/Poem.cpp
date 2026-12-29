@@ -149,7 +149,7 @@ void Poem_Unload(Poem *poem)
         File_Free(poem->effectPacks[i]);
         poem->effectPacks[i] = 0;
     }
-    Sound_FreeBank((Sound *)g_Sound, 0xB);
+    Sound_FreeBank(g_Sound, 0xB);
 }
 
 void Poem_Draw(int p0)
@@ -248,13 +248,13 @@ void Poem_LoadAssets2(PoemTask *poemTask)
     if (poemTask->step == 0) {
         g_PoemPos.data = 0;
         g_PoemPos.size = 0;
-        if (!LayoutRes_Load("interface/poem/poem_ex.dat", 0x410, (void *)1) ||
+        if (!LayoutRes_Load("interface/poem/poem_ex.dat", 0x410, (int)1) ||
             !ResTable_Add("interface/poem/poem_ex.mob", 0x41A) ||
             !TexBank_Load("interface/poem/poem_ex_tex.txb", 399, 0)) {
             PoemTask_SetState((ScreenState *)poemTask->state, PoemTask_Unload_method, 0);
         } else {
             poemTask->effectPack = (int)File_Load("effect/field/ef200050.efc", 0, 0, -1, 0, 0);
-            EffectSystem_AddPack((int)((void *)poemTask->effectPack), 1, 0);
+            EffectSystem_AddPack((int)poemTask->effectPack, 1, 0);
             if (!EffectSystem_IsOpen()) {
                 EffectSystem_Open();
                 poemTask->ownsEffects = 1;

@@ -4,9 +4,9 @@
 extern "C" {
 void Model_PlayMotion(void *, int, int, int, int, float);
 
-void BattleProp_PlayNextMotion(BattleProp *prop, int motion, unsigned char loop)
+void BattleProp_PlayNextMotion(BattleProp *prop, int motion, bool loop)
 {
     if (prop->model && prop->model->models)
-        Model_PlayMotion(prop->model->models, 0, motion, loop != 0, 1, 0.0f);
+        Model_PlayMotion((Model *)prop->model->models, 0, motion, loop != 0, 1, 0.0f);
 }
 }

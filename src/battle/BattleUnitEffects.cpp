@@ -45,26 +45,12 @@ void BattleUnit_DeleteAllEffects(BattleUnit *unit)
     }
 }
 
-struct S1 {
-    char pad0[0x8];
-    int sound;
-    int bone;
-    int effect;
-    char pad14[0x4];
-    int action;
-    char pad1C[0x15];
-    unsigned char mode;
-};
-
-void BattleUnit_StartHitEffect(BattleUnit *battleUnit, void *p1Arg)
+void BattleUnit_StartHitEffect(BattleUnit *unit, HitEffectParams params)
 {
-    int state = (int)battleUnit;
-    S1 *p1 = (S1 *)p1Arg;
-    BattleUnit_CreateEffect((BattleUnit *)state, p1->effect, p1->bone, p1->sound, p1->mode, 0);
-    if (p1->action == -1) {
+    BattleUnit_CreateEffect(unit, params.effect, params.bone, params.sound, params.mode, 0);
+    if (params.action == -1)
         return;
-    }
-    BattleUnit_StartAction((BattleUnit *)state, p1->action);
+    BattleUnit_StartAction(unit, params.action);
 }
 
 void BattleUnit_UpdateEffects(BattleUnit *unit)

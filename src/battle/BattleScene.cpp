@@ -43,9 +43,9 @@ extern int g_BattleStartVoices[1][2];
 int CharaId_IsSilentServant(int);
 }
 
-void Battle_DrawPhase4(int a, int b)
+void Battle_DrawPhase4(Battle *battle)
 {
-    Battle_HasFoeCharaFlag((Battle *)a);
+    Battle_HasFoeCharaFlag(battle);
 }
 
 void Battle_TickEffects(Battle *battle)
@@ -409,7 +409,7 @@ void Battle_StartBgm(Battle *battle)
         first = firstUnit->kind;
     }
 
-    int track = BattleBgm_Find((int)((void *)battle->battleArea), second, first);
+    int track = BattleBgm_Find((int)battle->battleArea, second, first);
     if (battle->savedTrack != track) {
         int pan = 0;
         Sound_PlayVoice(g_Sound, (int)((char *)track), 0, pan, 0, 0x7F);
@@ -425,27 +425,27 @@ void Battle_DrawVs(Battle *battle)
     BattleHud_DrawVs(battle->hud);
 }
 
-void Battle_DrawPhase3(Battle *arg0)
+void Battle_DrawPhase3(Battle *battle)
 {
 }
 
-void Battle_DrawPhase5(Battle *arg0)
+void Battle_DrawPhase5(Battle *battle)
 {
 }
 
-void Battle_DrawPhase6(Battle *arg0)
+void Battle_DrawPhase6(Battle *battle)
 {
 }
 
-void Battle_DrawPhase7(Battle *arg0)
+void Battle_DrawPhase7(Battle *battle)
 {
 }
 
-void Battle_DrawPhase8(Battle *arg0)
+void Battle_DrawPhase8(Battle *battle)
 {
 }
 
-void Battle_DrawPhase9(Battle *arg0)
+void Battle_DrawPhase9(Battle *battle)
 {
 }
 

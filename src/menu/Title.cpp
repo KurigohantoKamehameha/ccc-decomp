@@ -82,17 +82,17 @@ inline unsigned char Bg()
 
 inline void Se(Sound *self, unsigned char v)
 {
-    Sound_SetBgmLevel((Sound *)self, v);
+    Sound_SetBgmLevel(self, v);
 }
 
 inline void Bg(Sound *self, unsigned char v)
 {
-    Sound_SetVoiceLevel((Sound *)self, v);
+    Sound_SetVoiceLevel(self, v);
 }
 
 inline Sound *g_Snd()
 {
-    return (Sound *)g_Sound;
+    return g_Sound;
 }
 
 void Title_LoadAssets(void)
@@ -102,8 +102,8 @@ void Title_LoadAssets(void)
     pos.y = 136.0f;
     pos.z = 0.0f;
     if (!g_Title) {
-        LayoutRes_Load(s_interface_title_title_main_dat, 0x43, (void *)1);
-        LayoutRes_Load(s_interface_title_title_bg_dat, 0x42, (void *)1);
+        LayoutRes_Load(s_interface_title_title_main_dat, 0x43, (int)1);
+        LayoutRes_Load(s_interface_title_title_bg_dat, 0x42, (int)1);
         TexBank_Load(s_interface_title_0000_txb, 0x10E, 0);
         ResTable_Add(s_interface_title_0001_mob, 0x1B);
         Mob_MoveRootParts(LayoutRes_Get(0x43, 1), (const Vec3A *)&pos);
@@ -160,7 +160,7 @@ void Title_Close(void)
     v.y = 10000.0f;
     v.z = 0.0f;
     (*(Vec3W *)&g_Camera->target) = v;
-    Sound_StopStream((Sound *)g_Sound);
+    Sound_StopStream(g_Sound);
     if (EffectSystem_IsOpen())
         EffectSystem_Close();
     if (g_TitleEffectPack) {
@@ -253,7 +253,7 @@ void Title_CreateMobs(Title *title)
     iVar2 = (int)Mob_CreateOrFail(1, (Script *)uVar1, 0xffffffff, 0, 0);
     title->menuMob = (Mob *)iVar2;
     **(unsigned int **)(iVar2 + 0x1c) = 0x1b;
-    Task_AddChild((Task *)g_RootTask, (Task *)title);
+    Task_AddChild(g_RootTask, (Task *)title);
     Task_SetPriority((Task *)title, 2);
 }
 
@@ -267,7 +267,7 @@ void Title_UpdateLoadSave(Title *shop)
     switch (shop->installState) {
     case 0:
         Mob_Play(shop->mob, -1, 0, 0);
-        SaveDialogTask_Request((SaveDialogTask *)((SaveMenu *)g_SystemDialog)->slot, 1);
+        SaveDialogTask_Request(((SaveMenu *)g_SystemDialog)->slot, 1);
         shop->installState = 10;
         break;
     case 10:
@@ -362,19 +362,19 @@ void Title_DrawPressStart(Title *title)
         alpha = 0.4f * (frame - 20) / 20.0f + 0.6f;
     }
     {
-        int part = Mob_FindPart((Script *)(((Mob *)title->mob)->layout), s_list_add);
+        int part = Mob_FindPart((title->mob->layout), s_list_add);
         if (part) {
-            color = Mob_GetPartColor((Script *)(((Mob *)title->mob)->layout), part);
+            color = Mob_GetPartColor((title->mob->layout), part);
             color.rgba[3] = (unsigned char)(int)(color.rgba[3] * alpha);
-            Mob_SetPartColor((Script *)(((Mob *)title->mob)->layout), part, color);
+            Mob_SetPartColor((title->mob->layout), part, color);
         }
     }
     {
-        int part = Mob_FindPart((Script *)(((Mob *)title->mob)->layout), s_press);
+        int part = Mob_FindPart((title->mob->layout), s_press);
         if (part) {
-            color = Mob_GetPartColor((Script *)(((Mob *)title->mob)->layout), part);
+            color = Mob_GetPartColor((title->mob->layout), part);
             color.rgba[3] = (unsigned char)(int)(color.rgba[3] * alpha);
-            Mob_SetPartColor((Script *)(((Mob *)title->mob)->layout), part, color);
+            Mob_SetPartColor((title->mob->layout), part, color);
         }
     }
 }
@@ -438,7 +438,7 @@ inline bool Hit(int i)
 
 inline void Play(int id, bool ch)
 {
-    Sound_PlaySeIndex((Sound *)g_Sound, id, ch, 0, 0x7F, 0x40);
+    Sound_PlaySeIndex(g_Sound, id, ch, 0, 0x7F, 0x40);
 }
 
 void Title_UpdateMenu(void *titleArg)
@@ -482,7 +482,7 @@ void Title_UpdateMenu(void *titleArg)
                 Save_InitNew();
                 title->step = 50;
                 Play(3, false);
-                Title_StartFade((Title *)title, 0, 0xFF, 30);
+                Title_StartFade(title, 0, 0xFF, 30);
                 Sound_StopVoiceById((int)g_Sound, 0, 30);
                 int bgm = title->bgm;
                 Sound_ReleaseSe((int)g_Sound, bgm, 0x1A);
@@ -511,7 +511,7 @@ void Title_UpdateMenu(void *titleArg)
         }
         if (moved) {
             Play(2, true);
-            Title_PlayCursorMotion((Title *)title, prev, title->cursor);
+            Title_PlayCursorMotion(title, prev, title->cursor);
         }
         break;
     }
@@ -596,7 +596,7 @@ void Title_CheckInstall(Title *title)
         break;
     }
     case 80:
-        if (!SystemDialog_IsBusy((SystemDialog *)g_SystemDialog))
+        if (!SystemDialog_IsBusy(g_SystemDialog))
             self->installState = 10;
         break;
     case 50:

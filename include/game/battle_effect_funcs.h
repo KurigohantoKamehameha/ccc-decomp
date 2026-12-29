@@ -1,6 +1,8 @@
 #ifndef GAME_BATTLE_EFFECT_FUNCS_H
 #define GAME_BATTLE_EFFECT_FUNCS_H
 
+#include "game/bool.h"
+
 typedef struct BattleEffects BattleEffects;
 typedef struct Config Config;
 typedef struct Owner Owner;

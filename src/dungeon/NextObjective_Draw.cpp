@@ -12,11 +12,11 @@
 
 extern "C" {
 extern const char s_next_03[1], s_font_01[1];
-void Layout_DrawTextNamed(Layout *, const char *, const Vec2WA *, const char *, const Vec2WA *, int, unsigned int,
-    unsigned int, unsigned char);
+void Layout_DrawTextNamed(
+    Layout *, const char *, const Pos2W *, const char *, const Pos2W *, int, unsigned int, unsigned int, unsigned char);
 }
 
-inline Vec2WA Mul2(const Vec2WA &a, float k)
+inline Pos2W Mul2(const Pos2W &a, float k)
 {
     return Vfpu_Vec2Scale(&a, k);
 }
@@ -43,8 +43,8 @@ void NextObjective_Draw(char *s)
             }
             Layout_Draw(lay);
             const char *nm = s_font_01;
-            Vec2WA at = Mul2(*(((Vec2WA *)&g_LayoutTextScale)), 0.5f);
-            Layout_DrawTextNamed(lay, nm, ((Vec2WA *)&g_LayoutTextScale), text, &at, 0, 3, -1, 0);
+            Pos2W at = Mul2(*(((Pos2W *)&g_LayoutTextScale)), 0.5f);
+            Layout_DrawTextNamed(lay, nm, ((Pos2W *)&g_LayoutTextScale), text, &at, 0, 3, -1, 0);
         }
     }
 }

@@ -1,6 +1,8 @@
 #ifndef GAME_FIELD_SCENE_FUNCS_H
 #define GAME_FIELD_SCENE_FUNCS_H
 
+#include "game/bool.h"
+
 typedef struct Actor Actor;
 typedef struct BattleParam BattleParam;
 typedef struct Field Field;

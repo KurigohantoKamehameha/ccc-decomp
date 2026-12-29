@@ -1,12 +1,14 @@
 #ifndef GAME_ASSET_SELECTION_H
 #define GAME_ASSET_SELECTION_H
 
+#include "game/bool.h"
+
 typedef struct AssetSelection {
     int group;
     int level;
     int value;
-    unsigned char unlocked;
-    unsigned char cleared;
+    bool unlocked;
+    bool cleared;
 } AssetSelection;
 
 #endif

@@ -7,13 +7,13 @@ extern "C" {
 extern int g_EffectTimeKind;
 }
 
-int EffectType_TicksInPhase(int type, unsigned char phase)
+bool EffectType_TicksInPhase(int type, bool phase)
 {
-    int result = 0;
+    bool result = false;
     if ((type == 3 || type == 0) && phase)
-        result = 1;
+        result = true;
     else if ((type == 1 || type == 2) && !phase)
-        result = 1;
+        result = true;
     return result;
 }
 

@@ -1,6 +1,7 @@
 #ifndef GAME_CHARA_PACK_FUNCS_H
 #define GAME_CHARA_PACK_FUNCS_H
 
+#include "game/bool.h"
 typedef union CharaPackEntry CharaPackEntry;
 typedef struct CharaPackInfo CharaPackInfo;
 typedef struct CharaPackVector CharaPackVector;
@@ -11,7 +12,7 @@ extern "C" {
 #endif
 void CharaPack_CreateEntries(void);
 CharaPackEntry *CharaPack_FindByCharaId(int id);
-unsigned char CharaPack_GetAltData(int id);
+bool CharaPack_GetAltData(int id);
 int CharaPack_HasCharaId(int id);
 int CharaPack_IsRequestComplete(CharaPackInfo *charaPackInfo);
 void CharaPack_Release(CharaPackView *e);
@@ -31,7 +32,7 @@ void CharaPack_SetBattleEnemyId(int id, int value);
 void CharaPack_SetPosition(int id, const CharaPackVector *value);
 void CharaPack_SetRotation(int id, const CharaPackVector *value);
 void CharaPack_SetScriptMarker(int id, int value);
-void CharaPack_Spawn(int a, int b, int character, int kind, int f, int g, unsigned char h, int i, int j, int k, int variant, int m, int spawn, unsigned char o, unsigned char p, unsigned char immediate, unsigned char skipPack, unsigned char s, unsigned char t);
+void CharaPack_Spawn(int a, int b, int character, int kind, int f, int g, bool h, int i, int j, int k, int variant, int m, int spawn, bool o, bool p, bool immediate, bool skipPack, bool s, bool t);
 void CharaPack_UnloadByCharaId(int id);
 void CharaPack_UpdateAll(void);
 #ifdef __cplusplus

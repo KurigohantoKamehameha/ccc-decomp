@@ -1,7 +1,6 @@
-#define LAYOUT_BOOL
 #include "game/layout_funcs.h"
 
-extern "C" bool Layout_ShowPartImage(Layout *layout, int part, unsigned char show)
+extern "C" bool Layout_ShowPartImage(Layout *layout, int part, bool show)
 {
     LayoutPart *p = Layout_GetPartInfo(layout, part);
     if (!p)

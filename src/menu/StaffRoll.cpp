@@ -187,8 +187,8 @@ void StaffRoll_LoadAssets(StaffRoll *roll)
     switch (roll->state.phase) {
     case 0:
         g_StaffRollEffectPack = 0;
-        if (!LayoutRes_Load(s_interface_staffroll_staffroll_dat, 0x446, (void *)1) ||
-            !LayoutRes_Load(s_interface_staffroll_staffroll_font_dat, 0x449, (void *)1)) {
+        if (!LayoutRes_Load(s_interface_staffroll_staffroll_dat, 0x446, (int)1) ||
+            !LayoutRes_Load(s_interface_staffroll_staffroll_font_dat, 0x449, (int)1)) {
             StaffRoll_SetState(&roll->state, StaffRoll_Unload_method, 0);
             return;
         }

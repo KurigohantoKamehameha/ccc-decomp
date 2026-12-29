@@ -1,6 +1,8 @@
 #ifndef GAME_FIELD_TRAP_FUNCS_H
 #define GAME_FIELD_TRAP_FUNCS_H
 
+#include "game/bool.h"
+
 typedef struct Actor Actor;
 
 #ifdef __cplusplus

@@ -1,6 +1,7 @@
 #ifndef GAME_NAME_ENTRY_FUNCS_H
 #define GAME_NAME_ENTRY_FUNCS_H
 
+#include "game/bool.h"
 #include "game/screen_state.h"
 
 typedef struct NameEntryView NameEntryView;

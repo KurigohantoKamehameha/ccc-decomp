@@ -1,15 +1,7 @@
+#include "game/battle_funcs.h"
 #include "game/battle.h"
 
 extern "C" {
-extern void Battle_DrawVs(Battle *);
-extern void Battle_DrawPhase2(Battle *);
-extern void Battle_DrawPhase3(Battle *);
-extern void Battle_DrawPhase4(Battle *);
-extern void Battle_DrawPhase5(Battle *);
-extern void Battle_DrawPhase6(Battle *);
-extern void Battle_DrawPhase7(Battle *);
-extern void Battle_DrawPhase8(Battle *);
-extern void Battle_DrawPhase9(Battle *);
 
 void Battle_DrawPhase(Battle *battle)
 {

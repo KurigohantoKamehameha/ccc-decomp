@@ -1,6 +1,7 @@
 #ifndef GAME_MY_ROOM_FUNCS_H
 #define GAME_MY_ROOM_FUNCS_H
 
+#include "game/bool.h"
 #include "game/screen_state.h"
 
 typedef struct Menu Menu;
@@ -63,7 +64,7 @@ void MyRoom_OpenPage1Alt(MyRoom *myRoom);
 void MyRoom_OpenPage2(MyRoom *myRoom);
 void MyRoom_OpenPage4(MyRoom *myRoom);
 void MyRoom_OpenPage5(MyRoom *myRoom);
-void MyRoom_PlayMotion(MyRoom *myRoom, int id, unsigned char rev, unsigned char loop);
+void MyRoom_PlayMotion(MyRoom *myRoom, int id, bool rev, bool loop);
 void MyRoom_ReturnToPage4(MyRoom *myRoom);
 void MyRoom_ReturnToPage4Alt(MyRoom *myRoom);
 void MyRoom_SetIconVisible(MyRoom *myRoom, unsigned char x);

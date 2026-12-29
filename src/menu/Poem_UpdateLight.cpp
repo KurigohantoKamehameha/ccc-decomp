@@ -1,3 +1,4 @@
+#include "game/layout_funcs.h"
 #include "game/effect.h"
 #include "game/poem.h"
 #include "game/layout.h"
@@ -12,21 +13,14 @@ extern "C" char EffectFollow_Init[];
 extern "C" char EffectFollow_Update[];
 
 extern "C" {
-struct R {
-    char a, b, c;
-    unsigned char ok;
-};
-
-int Layout_GetFrame(Layout *);
-struct R Layout_GetPartColorNamed(Layout *, char *);
 
 void Poem_UpdateLight(Poem *poem)
 {
     if (Layout_GetFrame(&poem->poem) % 5 == 0) {
-        struct R r;
+        LayoutColor r;
         Effect *effect;
         r = Layout_GetPartColorNamed(&poem->poem, "light");
-        if (r.ok && (effect = EffectSystem_Create(0x2032230, 1))) {
+        if (r.a && (effect = EffectSystem_Create(0x2032230, 1))) {
             effect->flags |= 0x4000;
             effect->updateCallback = EffectFollow_Update;
             effect->updateArg = poem;

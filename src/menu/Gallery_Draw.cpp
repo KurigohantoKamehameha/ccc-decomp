@@ -1,3 +1,5 @@
+#include "game/layout_funcs.h"
+#include "game/mob.h"
 #include "game/screen_state.h"
 #include "game/layout.h"
 #include "game/gallery_screen.h"
@@ -8,14 +10,6 @@
 #include "game/gallery_funcs.h"
 #include "game/layout_globals.h"
 #include "game/gallery_globals.h"
-
-union Un {
-    struct {
-        unsigned char r, g, b, a;
-    };
-
-    unsigned int v;
-};
 
 struct Info {
     int a, b, c, d, e, f, g;
@@ -41,9 +35,6 @@ extern const ScreenStateFunc Gallery_UpdateMovie_method;
 extern const ScreenStateFunc Gallery_UpdateClose_method;
 extern const char *const g_GallerySampleParts[6];
 extern const char *g_GalleryHelp00Part, *g_GalleryHelp01Part;
-void Layout_SetPartAlphaNamed(Layout *, const char *, unsigned int);
-void Layout_Draw(Layout *);
-void Layout_ShowPartNamed(Layout *, const char *, unsigned char);
 void Layout_DrawTextNamed(
     Layout *, const char *, const Pos2 *, const char *, const Pos2 *, int, unsigned int, unsigned int, unsigned char);
 }
@@ -63,17 +54,17 @@ void Gallery_Draw(GalleryScreen *screen)
             id = info.Index();
             for (unsigned int i = 0; i < 6; i++) {
                 const char *n = g_GallerySampleParts[i];
-                Un c;
+                LayoutColor c;
                 c.a = 0x80;
                 if (i == id)
                     c.a = 0xFF;
-                Layout_SetPartAlphaNamed(&screen->layout, n, c.v);
+                Layout_SetPartAlphaNamed(&screen->layout, n, c);
             }
         } else {
             for (unsigned int j = 0; j < 6; j++) {
-                Un c;
+                LayoutColor c;
                 c.a = 0x80;
-                Layout_SetPartAlphaNamed(&screen->layout, g_GallerySampleParts[j], c.v);
+                Layout_SetPartAlphaNamed(&screen->layout, g_GallerySampleParts[j], c);
             }
         }
         Layout_Draw(&screen->layout);

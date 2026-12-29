@@ -24,7 +24,7 @@ void DayResult_LoadAssets(void)
     local_20[1] = 136.0;
     local_20[2] = 0.0;
     TexBank_Load("interface/dayresult/day_result00.txb", 0x11b, 0);
-    LayoutRes_Load("interface/dayresult/dayresult.dat", 0x36, (void *)0x1);
+    LayoutRes_Load("interface/dayresult/dayresult.dat", 0x36, 0x1);
     ResTable_Add("interface/dayresult/0000.mob", 0x17);
     iVar1 = LayoutRes_Get(0x36, 1);
     Mob_MoveRootParts(iVar1, local_20);

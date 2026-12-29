@@ -1,6 +1,8 @@
 #ifndef GAME_NUMBER_FUNCS_H
 #define GAME_NUMBER_FUNCS_H
 
+#include "game/bool.h"
+
 typedef struct Vec2A Vec2A;
 
 #ifdef __cplusplus

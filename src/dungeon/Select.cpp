@@ -40,7 +40,7 @@ void Select_LoadAssets(void)
     position[1] = 136.0f;
     position[2] = 0.0f;
     g_SelectText = StringList_Load("interface/select/i_move.bin");
-    LayoutRes_Load("interface/select/i_move.dat", 0x33, (void *)1);
+    LayoutRes_Load("interface/select/i_move.dat", 0x33, (int)1);
     Mob_MoveRootParts((Script *)(void *)LayoutRes_Get(0x33, 1), (const Vec3A *)position);
     Mob_SetFrame((Script *)(void *)LayoutRes_Get(0x33, 1), 0x112);
     Mob_SetPriority((Script *)(void *)LayoutRes_Get(0x33, 1), 0);
@@ -128,7 +128,7 @@ void Select_CreateMob(int param_1)
     Layout_SetPriority((Layout *)iVar2,
         *((unsigned int *)((*((int *)((*((int *)((*((int *)(param_1 + 0x4c))) + 4))) + 0x88))) + 0x10)));
     Layout_SetLayer((Layout *)iVar2, *((unsigned int *)((*((int *)((*((int *)(param_1 + 0x4c))) + 4))) + 0xd0)));
-    Task_AddChild((Task *)g_RootTask, (Task *)param_1);
+    Task_AddChild(g_RootTask, (Task *)param_1);
     Task_SetPriority((Task *)param_1, 4);
     Task_SetEnabled((Task *)param_1, 0);
 }
@@ -208,16 +208,16 @@ void Select_PositionCursor(Select *screen, int play)
     Vec4 position;
     int part;
     if (play)
-        Mob_Play(((Mob *)screen->mob), -1, 0, 0);
-    part = Mob_FindPart(((Mob *)screen->mob)->layout, "list_add");
+        Mob_Play((screen->mob), -1, 0, 0);
+    part = Mob_FindPart(screen->mob->layout, "list_add");
     position.x = 0.0f;
     position.y = (float)screen->row * 21.0f;
     position.z = 0.0f;
     if (part != -1)
-        Mob_SetPartOffset(((Mob *)screen->mob)->layout, part, &position);
-    part = Mob_FindPart(((Mob *)screen->mob)->layout, "cursor");
+        Mob_SetPartOffset(screen->mob->layout, part, &position);
+    part = Mob_FindPart(screen->mob->layout, "cursor");
     if (part != -1)
-        Mob_SetPartOffset(((Mob *)screen->mob)->layout, part, &position);
+        Mob_SetPartOffset(screen->mob->layout, part, &position);
 }
 
 int Select_GetItemColor(Select *select, int id)
@@ -235,7 +235,7 @@ void Select_DrawTextAtPart(Select *select, Mob *mob, int x, int y, const char *n
     if (i == -1)
         return;
     {
-        MobPart *part = &((MobPart *)((MobLayout *)mob->layout)->parts)[i];
+        MobPart *part = &(((MobLayout *)mob->layout)->parts)[i];
         float px = part->mtx[12];
         float py = part->mtx[13];
         int c = (part->color.rgba[3] << 24) | (((rgb >> 16) & 0xFF) << 16) | (((rgb >> 8) & 0xFF) << 8) | (rgb & 0xFF);
@@ -246,20 +246,20 @@ void Select_DrawTextAtPart(Select *select, Mob *mob, int x, int y, const char *n
 
 static inline void play_se(int id, unsigned char bank)
 {
-    Sound_PlaySeIndex((Sound *)g_Sound, id, bank, 0, 0x7F, 0x40);
+    Sound_PlaySeIndex(g_Sound, id, bank, 0, 0x7F, 0x40);
 }
 
 void Select_Update(Select *select)
 {
     switch (select->step) {
     case 0:
-        ((Mob *)select->mob)->flags &= ~1;
-        Mob_Play((Mob *)(int)((Mob *)select->mob), -1, 1, 0);
+        select->mob->flags &= ~1;
+        Mob_Play((Mob *)(int)(select->mob), -1, 1, 0);
         select->step = 1;
         play_se(0, 0);
         break;
     case 1:
-        if (((Mob *)select->mob)->flags & 2) {
+        if (select->mob->flags & 2) {
             select->step = 0xA;
         }
         break;
@@ -277,13 +277,13 @@ void Select_Update(Select *select)
             }
         } else if ((unsigned char)(g_Pad.buttons[10].state == 0)) {
             play_se(5, 0);
-            Mob_Play((Mob *)(int)((Mob *)select->mob), -1, 2, 0);
+            Mob_Play((Mob *)(int)(select->mob), -1, 2, 0);
             select->step = 0x1E;
-        } else if (Pad_IsMenuRepeat((PadRepeat *)&g_Pad, 2)) {
+        } else if (Pad_IsMenuRepeat(&g_Pad, 2)) {
             select->previousRow = select->row;
             select->row--;
             moved = 1;
-        } else if (Pad_IsMenuRepeat((PadRepeat *)&g_Pad, 4)) {
+        } else if (Pad_IsMenuRepeat(&g_Pad, 4)) {
             select->previousRow = select->row;
             select->row++;
             moved = 1;
@@ -306,16 +306,16 @@ void Select_Update(Select *select)
         }
         break;
     case 0x1E:
-        if (((Mob *)select->mob)->flags & 2) {
+        if (select->mob->flags & 2) {
             GameState_Set(0);
             FieldUi_Enable();
             Task_SetEnabled((Task *)select, 0);
         }
         break;
     }
-    Mob_Update(((Mob *)select->mob));
-    RenderTask_UpdateAll((MobLayout *)(((Mob *)select->mob)->layout));
-    Mob_UpdateParts((MobLayout *)(((Mob *)select->mob)->layout), 0, 0, 0);
+    Mob_Update((select->mob));
+    RenderTask_UpdateAll((MobLayout *)(select->mob->layout));
+    Mob_UpdateParts((MobLayout *)(select->mob->layout), 0, 0, 0);
     MenuIndicator_Update((Layout *)select->indicator);
     Select_UpdateLayout(select);
 }
@@ -341,18 +341,18 @@ void Select_UpdateItemColors(Select *select)
         LayoutColor c;
         LayoutColor t;
         c.word = col[j];
-        t = LayoutMob_GetPartColorNamed(((Mob *)select->mob), (const char *)g_SelectNameParts[j]);
+        t = LayoutMob_GetPartColorNamed((select->mob), (const char *)g_SelectNameParts[j]);
         c.rgba[3] = t.rgba[3];
         if (c.rgba[0] == 0xFF && c.rgba[1] == 0xFF && c.rgba[2] == 0xFF) {
             c.rgba[0] = t.rgba[0];
             c.rgba[1] = t.rgba[1];
             c.rgba[2] = t.rgba[2];
         }
-        LayoutMob_SetPartColorNamed(((Mob *)select->mob), (const char *)g_SelectNameParts[j], c);
+        LayoutMob_SetPartColorNamed((select->mob), (const char *)g_SelectNameParts[j], c);
     }
-    Mob_Draw(((Mob *)select->mob)->layout, 0, 0.0f, 0.0f);
+    Mob_Draw(select->mob->layout, 0, 0.0f, 0.0f);
     for (k = 0; k < 5; k++)
-        Select_DrawTextAtPart(select, ((Mob *)select->mob), 0, 0, (const char *)g_SelectFontParts[k],
+        Select_DrawTextAtPart(select, select->mob, 0, 0, (const char *)g_SelectFontParts[k],
             (const char *)(int)StringList_Get((StringList *)g_SelectText, k), col[k]);
     MenuIndicator_Draw((Layout *)((char *)select + 0x50));
 }

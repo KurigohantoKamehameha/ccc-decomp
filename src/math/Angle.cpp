@@ -6,7 +6,6 @@
 
 extern "C" {
 extern float func_089896DC(float, float);
-extern float sqrtf(float);
 extern struct Vec3 g_AngleAxis;
 extern char g_AngleAxisDtorNode[1];
 extern void __record_needed_destruction(void *);

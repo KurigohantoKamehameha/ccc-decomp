@@ -18,7 +18,7 @@ void NameEntry_LoadAssets(NameEntry *entry)
     NameEntryRes_Clear(&entry->files);
     entry->files = StringList_Load((char *)&s_interface_nameentry_msg_bin);
     if (FileRef_Load((int)&s_interface_nameentry_kanji_bin, (FileRef *)&entry->kanji, (int)&entry->kanji.size) &&
-        LayoutRes_Load((const char *)&s_interface_nameentry_ne_all_dat, 0x401, (void *)1) &&
+        LayoutRes_Load((const char *)&s_interface_nameentry_ne_all_dat, 0x401, (int)1) &&
         ResTable_Add((const char *)&s_interface_nameentry_0000_mob, 0x401))
         TexBank_Load((char *)&s_interface_nameentry_0000_txb, 0x12D, 0);
 }

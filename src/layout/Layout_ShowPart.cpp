@@ -1,4 +1,3 @@
-#define LAYOUT_BOOL
 #include "game/layout_funcs.h"
 
 extern "C" bool Layout_ShowPart(Layout *layout, int part, bool show)

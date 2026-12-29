@@ -1,6 +1,8 @@
 #ifndef GAME_LOAD_WAIT_FUNCS_H
 #define GAME_LOAD_WAIT_FUNCS_H
 
+#include "game/bool.h"
+
 typedef struct LoadWait LoadWait;
 
 #ifdef __cplusplus

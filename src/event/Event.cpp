@@ -1188,7 +1188,7 @@ void Event_RestoreActors(Event *event)
             Vec3WA *rotation = (Vec3WA *)Actor_GetRotation(actor);
             if (rotation)
                 rot = *rotation;
-            unsigned char b = actor->async;
+            bool b = actor->async;
             int x = -1;
             char *w = 0;
             Chara_ReleaseResources(actor, 1);
@@ -1213,7 +1213,7 @@ void Event_RestoreActors(Event *event)
                 lv = 1;
             else if (lv >= 5)
                 lv = 4;
-            unsigned char g = CharaPack_GetAltData(id);
+            bool g = CharaPack_GetAltData(id);
             CharaPack_ResetBySecondaryId(id);
             CharaPack_Spawn(f18, k, id, x, f24, n, 1, (int)w, m, 0, who, lv, -1, 0, 0, g, 0, 0, b);
             actor = Actor_FindById(((Q *)event)->e[i].id);

@@ -1,6 +1,7 @@
 #ifndef GAME_OSIOKI_FUNCS_H
 #define GAME_OSIOKI_FUNCS_H
 
+#include "game/bool.h"
 #include "game/screen_state.h"
 
 typedef struct Osioki Osioki;

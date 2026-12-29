@@ -1,4 +1,3 @@
-#define LAYOUT_BOOL
 #include "game/layout_funcs.h"
 #include "game/mob_funcs.h"
 

@@ -1,6 +1,8 @@
 #ifndef GAME_SG_ASSET_FUNCS_H
 #define GAME_SG_ASSET_FUNCS_H
 
+#include "game/bool.h"
+
 typedef struct SgAsset SgAsset;
 
 #ifdef __cplusplus

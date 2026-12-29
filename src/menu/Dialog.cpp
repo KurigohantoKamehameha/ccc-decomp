@@ -26,7 +26,7 @@ struct Obj2 {
 
 inline SystemDialog *Mgr()
 {
-    return (SystemDialog *)g_SystemDialog;
+    return g_SystemDialog;
 }
 
 inline Obj2 *Cur()
@@ -38,7 +38,7 @@ inline Obj2 *Cur()
 
 int Dialog_LoadAssets(void)
 {
-    int r0 = (int)LayoutRes_Load((const char *)(&s_interface_dialog_0000_dat), 0x41E, (void *)g_DialogMotionCount);
+    int r0 = (int)LayoutRes_Load((const char *)(&s_interface_dialog_0000_dat), 0x41E, (int)g_DialogMotionCount);
     if (r0 == 0) {
         return 0;
     }

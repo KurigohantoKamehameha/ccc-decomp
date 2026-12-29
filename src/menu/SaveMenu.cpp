@@ -117,7 +117,7 @@ SaveMenu *SaveMenu_Ctor(SaveMenu *screen, int kind, int first, int second)
     screen->finished = 0;
     screen->resetsState = 1;
     GameFlagGuard_Ctor((GameFlagGuard *)screen->flagGuard);
-    Task_AddChild((Task *)g_RootTask, (Task *)screen);
+    Task_AddChild(g_RootTask, (Task *)screen);
     Task_SetPriority((Task *)screen, 7);
     PopupDialog_SetNoPause(&screen->dialog, 1);
     PopupDialog_SetMode(&screen->dialog, 4);
@@ -204,7 +204,7 @@ void SaveMenu_LoadAssets(SaveMenu *menu)
             textures = g_SaveMenuFiles1.textures;
             menu->entryCount = 1;
         }
-        if (!LayoutRes_Load(layout, 0x405, (void *)1) || !ResTable_Add(motion, 0x405) ||
+        if (!LayoutRes_Load(layout, 0x405, (int)1) || !ResTable_Add(motion, 0x405) ||
             !TexBank_Load((char *)textures, 0x133, 0)) {
             SaveMenu_SetState(&menu->state, SaveMenu_Unload_method, 0);
         } else {
@@ -549,7 +549,7 @@ void SaveMenu_UpdateMain(SaveMenu *menu)
         if (!SystemDialog_IsBusy((SystemDialog *)((Menu *)g_SystemDialog))) {
             if (!SaveDialog_GetResult((SaveDialog *)(((Menu *)g_SystemDialog)->saveTask + 0x48), 0)) {
                 ScreenFx_StartFade(0, 0xFF000000, 0x10, 0);
-                Sound_FadeOutStreams((Sound *)g_Sound, 0x10);
+                Sound_FadeOutStreams(g_Sound, 0x10);
                 SaveMenu_SetPhase(&menu->state, 6);
             } else {
                 Play(menu, SaveMenu_GetDecideMotion(menu), 1);
@@ -563,7 +563,7 @@ void SaveMenu_UpdateMain(SaveMenu *menu)
         break;
     case 6:
         if (ScreenFx_IsFadeDone()) {
-            Sound_StopStream((Sound *)g_Sound);
+            Sound_StopStream(g_Sound);
             MainMenu_ResetAndReleaseEquip();
             Save_LoadFromDialog();
             Field_RequestArea(g_GameState.nextArea, g_GameState.entryPoint);
@@ -609,12 +609,12 @@ void SaveMenu_UpdateMain(SaveMenu *menu)
     case 12:
         menu->resetsState = 0;
         ScreenFx_StartFade(0, 0xFF000000, 0x10, Layout_GetLayer(&menu->layout));
-        Sound_FadeOutStreams((Sound *)g_Sound, 0x10);
+        Sound_FadeOutStreams(g_Sound, 0x10);
         SaveMenu_SetPhase(&menu->state, 13);
         break;
     case 13:
         if (ScreenFx_IsFadeDone()) {
-            Sound_StopStream((Sound *)g_Sound);
+            Sound_StopStream(g_Sound);
             MainMenu_ResetAndReleaseEquip();
             GameFlow_RequestNext((GameFlow *)GameFlow_Get());
             bool ok = false;
@@ -727,7 +727,7 @@ void SaveMenu_UpdateTwoEntryMain(SaveMenu *saveMenu)
         break;
     }
     case 2:
-        if (!SystemDialog_IsBusy((SystemDialog *)g_SystemDialog)) {
+        if (!SystemDialog_IsBusy(g_SystemDialog)) {
             int z_m3 = SaveMenu_GetDecideMotion(saveMenu);
             Layout_PlayMotion(&saveMenu->layout, z_m3, 1, 1);
             SaveMenu_SetPhase(&saveMenu->state, 3);
@@ -739,7 +739,7 @@ void SaveMenu_UpdateTwoEntryMain(SaveMenu *saveMenu)
             SaveMenu_SetPhase(&saveMenu->state, 1);
     } break;
     case 4:
-        if (!SystemDialog_IsBusy((SystemDialog *)g_SystemDialog)) {
+        if (!SystemDialog_IsBusy(g_SystemDialog)) {
             int m4 = SaveMenu_GetDecideMotion(saveMenu);
             Layout_PlayMotion(&saveMenu->layout, m4, 1, 1);
             SaveMenu_SetPhase(&saveMenu->state, 5);

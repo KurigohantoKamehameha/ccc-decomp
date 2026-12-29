@@ -39,7 +39,7 @@ TriggerGet *TriggerGet_Ctor(TriggerGet *triggerGet)
     Task_Ctor((Task *)triggerGet, 0);
     triggerGet->vtable = TriggerGet_vtable;
     triggerGet->mob = 0;
-    Task_AddChild((Task *)g_RootTask, (Task *)triggerGet);
+    Task_AddChild(g_RootTask, (Task *)triggerGet);
     TriggerGet_RequestPack(triggerGet);
     g_TriggerGet = triggerGet;
     return triggerGet;
@@ -73,22 +73,22 @@ void TriggerGet_LoadAssets(TriggerGet *triggerGet)
     v[1] = 136.0f;
     v[2] = 0.0f;
     TexBank_Load("interface/triggerget/trigger_00.txb", 0x108, 0);
-    LayoutRes_Load("interface/triggerget/trigger_get_all.dat", 0x47, (void *)1);
+    LayoutRes_Load("interface/triggerget/trigger_get_all.dat", 0x47, (int)1);
     ResTable_Add("interface/triggerget/0000.mob", 0x1F);
     Mob_MoveRootParts(LayoutRes_Get(0x47, 1), (const Vec3A *)v);
     Mob_SetFrame(LayoutRes_Get(0x47, 1), 0x108);
     Mob_SetPriority(LayoutRes_Get(0x47, 1), 0xB);
     triggerGet->mob = Mob_CreateOrFail(1, LayoutRes_Get(0x47, 1), -1, 0, 0);
-    *((struct Mob *)triggerGet->mob)->packs = 0x1F;
-    k = Mob_FindPart(((struct Mob *)triggerGet->mob)->layout, "shar_32x32_00");
+    *triggerGet->mob->packs = 0x1F;
+    k = Mob_FindPart(triggerGet->mob->layout, "shar_32x32_00");
     if (k != -1) {
-        Mob_SetPartFrame(((struct Mob *)triggerGet->mob)->layout, k, 0x134);
-        Mob_SetPartImage(((struct Mob *)triggerGet->mob)->layout, k, 0, 0x134000C);
+        Mob_SetPartFrame(triggerGet->mob->layout, k, 0x134);
+        Mob_SetPartImage(triggerGet->mob->layout, k, 0, 0x134000C);
     }
-    k = Mob_FindPart(((struct Mob *)triggerGet->mob)->layout, "shar_32x32_01");
+    k = Mob_FindPart(triggerGet->mob->layout, "shar_32x32_01");
     if (k != -1) {
-        Mob_SetPartFrame(((struct Mob *)triggerGet->mob)->layout, k, 0x134);
-        Mob_SetPartImage(((struct Mob *)triggerGet->mob)->layout, k, 0, 0x134000C);
+        Mob_SetPartFrame(triggerGet->mob->layout, k, 0x134);
+        Mob_SetPartImage(triggerGet->mob->layout, k, 0, 0x134000C);
     }
 }
 
@@ -98,7 +98,7 @@ void TriggerGet_ReleasePack(TriggerGet *triggerGet)
     TexBank_Free(0x108);
     ResTable_Remove(0x1F);
     if (!(((int)triggerGet->mob) == 0)) {
-        Mob_Delete((Mob *)triggerGet->mob);
+        Mob_Delete(triggerGet->mob);
     }
     Pak_Release((int)("pack/triggerget.pak"));
 }
@@ -143,7 +143,7 @@ void TriggerGet_PlaySe(TriggerGet *triggerGet)
         }
 
         if (iVar2 != (-1)) {
-            Sound_PlaySeIndex((Sound *)g_Sound, iVar2, uVar1 = '\0', 0, 0x7f, 0x40);
+            Sound_PlaySeIndex(g_Sound, iVar2, uVar1 = '\0', 0, 0x7f, 0x40);
         }
     }
 }
@@ -151,7 +151,7 @@ void TriggerGet_PlaySe(TriggerGet *triggerGet)
 void TriggerGet_Draw(TriggerGet *triggerGet)
 {
     if (triggerGet->state == 10)
-        Mob_Draw(((struct Mob *)triggerGet->mob)->layout, 0.0f, 0.0f, 0);
+        Mob_Draw(triggerGet->mob->layout, 0.0f, 0.0f, 0);
 }
 
 inline bool Idle()
@@ -170,29 +170,29 @@ void TriggerGet_Update(TriggerGet *triggerGet)
     case 10:
         switch (triggerGet->step) {
         case 10:
-            Mob_Play(((Mob *)triggerGet->mob), -1, 0, 0);
+            Mob_Play((triggerGet->mob), -1, 0, 0);
             triggerGet->step = 11;
             break;
         case 11:
-            if (((Mob *)triggerGet->mob)->flags & 2)
+            if (triggerGet->mob->flags & 2)
                 triggerGet->step = 12;
             break;
         case 12:
             if (Idle()) {
-                Mob_Play(((Mob *)triggerGet->mob), -1, 1, 0);
+                Mob_Play((triggerGet->mob), -1, 1, 0);
                 triggerGet->step = 13;
             }
             break;
         case 13:
-            if (((Mob *)triggerGet->mob)->flags & 2) {
+            if (triggerGet->mob->flags & 2) {
                 triggerGet->done = 1;
                 triggerGet->state = 20;
                 return;
             }
             break;
         }
-        Mob_Update(((Mob *)triggerGet->mob));
-        Mob_UpdateParts((MobLayout *)(((Mob *)triggerGet->mob)->layout), 0, 0, 0);
+        Mob_Update((triggerGet->mob));
+        Mob_UpdateParts((MobLayout *)(triggerGet->mob->layout), 0, 0, 0);
         if (triggerGet->step == 11)
             TriggerGet_PlaySe(triggerGet);
         break;

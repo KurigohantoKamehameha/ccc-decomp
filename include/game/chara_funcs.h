@@ -1,6 +1,8 @@
 #ifndef GAME_CHARA_FUNCS_H
 #define GAME_CHARA_FUNCS_H
 
+#include "game/bool.h"
+
 typedef struct Actor Actor;
 typedef struct AttackOwner AttackOwner;
 typedef struct BattleUnit BattleUnit;

@@ -1,6 +1,8 @@
 #ifndef GAME_EFFECT_MODEL_FUNCS_H
 #define GAME_EFFECT_MODEL_FUNCS_H
 
+#include "game/bool.h"
+
 typedef struct EffectModel EffectModel;
 typedef struct Mat44A Mat44A;
 typedef struct Vec3 Vec3;

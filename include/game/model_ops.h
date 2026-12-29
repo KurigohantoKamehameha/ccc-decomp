@@ -1,6 +1,7 @@
 #ifndef GAME_MODEL_OPS_H
 #define GAME_MODEL_OPS_H
 
+#include "game/bool.h"
 #include "game/model.h"
 
 // The bool parameter keeps the original's 0/1 conversion.

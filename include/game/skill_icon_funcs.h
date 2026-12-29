@@ -1,6 +1,7 @@
 #ifndef GAME_SKILL_ICON_FUNCS_H
 #define GAME_SKILL_ICON_FUNCS_H
 
+#include "game/bool.h"
 #include "game/screen_state.h"
 
 typedef struct SkillIcon SkillIcon;

@@ -1,6 +1,7 @@
 #ifndef GAME_POEM_TASK_FUNCS_H
 #define GAME_POEM_TASK_FUNCS_H
 
+#include "game/bool.h"
 #include "game/screen_state.h"
 
 typedef struct PoemTask PoemTask;

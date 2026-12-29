@@ -1,6 +1,8 @@
 #ifndef GAME_SG_PACK_FUNCS_H
 #define GAME_SG_PACK_FUNCS_H
 
+#include "game/bool.h"
+
 typedef struct SgPack SgPack;
 
 #ifdef __cplusplus

@@ -13,7 +13,7 @@ void Var_Set(int id, unsigned int value)
     ((SaveVars *)&g_Save)->vars[id] = value;
 }
 
-unsigned int Var_Get(int id)
+int Var_Get(int id)
 {
     return ((SaveVars *)&g_Save)->vars[id];
 }

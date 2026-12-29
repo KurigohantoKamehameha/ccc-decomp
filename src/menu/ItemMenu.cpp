@@ -113,7 +113,7 @@ void ItemMenu_Dtor(ItemMenu *menu, int f)
         menu->vtable = (void *)ItemMenu_vtable;
         ItemMenuState_Dtor(((char *)&menu->state), 2);
         FileBuf_Dtor((int)((char *)&menu->text), 2);
-        ScrollBar_Dtor((ScrollBar *)&menu->scrollBar, 2);
+        ScrollBar_Dtor(&menu->scrollBar, 2);
         ListCursor_Dtor(((char *)&menu->equipCursor), 2);
         ListCursor_Dtor(((char *)&menu->itemCursor), 2);
         Layout_Dtor(&menu->indicator, 2);
@@ -147,7 +147,7 @@ void ItemMenu_LoadAssets(ItemMenu *menu)
     case 0:
         g_ItemMenuText.data = 0;
         g_ItemMenuText.size = 0;
-        if (!LayoutRes_Load(s_interface_item_item_all_00_dat, 0x406, (void *)1) ||
+        if (!LayoutRes_Load(s_interface_item_item_all_00_dat, 0x406, (int)1) ||
             !ResTable_Add(s_interface_item_0000_mob, 0x406) || !TexBank_Load(s_interface_item_item_00_txb, 0x135, 0)) {
             ItemMenu_SetState(&menu->state, ItemMenu_Unload_method, 0);
         } else {
@@ -182,7 +182,7 @@ void ItemMenu_UpdateClose(void *sArg)
 
 void ItemMenu_Unload(ItemMenu *menu)
 {
-    ScrollBar_Release((ScrollBar *)&menu->scrollBar);
+    ScrollBar_Release(&menu->scrollBar);
     MenuIndicator_Release(&menu->indicator);
     Layout_Release((Layout *)(void *)(((char *)&menu->layout)));
     FileRef_Free((FileRef *)(&g_ItemMenuText));
@@ -259,7 +259,7 @@ struct UpdateOpenView {
 
 inline void I13(Surface *surface, int id)
 {
-    Surface_SetResource((Surface *)surface, id);
+    Surface_SetResource(surface, id);
     surface->enabled = 1;
     surface->priority = 13;
     Dark(surface);
@@ -267,7 +267,7 @@ inline void I13(Surface *surface, int id)
 
 inline void I14(Surface *surface, int id)
 {
-    Surface_SetResource((Surface *)surface, id);
+    Surface_SetResource(surface, id);
     surface->enabled = 1;
     surface->priority = 14;
     Dark(surface);
@@ -280,7 +280,7 @@ inline void Kd(Surface *surface, int k)
 
 inline void Rs(Surface *surface, int id)
 {
-    Surface_SetResource((Surface *)surface, id);
+    Surface_SetResource(surface, id);
     surface->enabled = 1;
 }
 
@@ -294,7 +294,7 @@ inline void K2(Surface *surface, int id, int k)
 inline void Kl(Surface *surface, int id)
 {
     int k = 13;
-    Surface_SetResource((Surface *)surface, id);
+    Surface_SetResource(surface, id);
     surface->enabled = 1;
     surface->priority = k;
     Dark(surface);

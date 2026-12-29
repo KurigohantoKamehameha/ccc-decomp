@@ -1,6 +1,7 @@
 #ifndef GAME_ACTOR_H
 #define GAME_ACTOR_H
 
+#include "game/bool.h"
 #include "game/vec.h"
 #include "game/script_state.h"
 #include "game/actor_flags.h"
@@ -262,7 +263,7 @@ typedef struct Actor {
     float baseSpeedScale;
     float speedScale;
     unsigned short cooldown;
-    unsigned char async;
+    bool async;
     char pad1BE3[0x1];
     ActorEffect *effects[8];
     void *vtable;

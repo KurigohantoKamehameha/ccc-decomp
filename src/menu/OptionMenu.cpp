@@ -83,7 +83,7 @@ OptionMenu *OptionMenu_Ctor(OptionMenu *menu, int k)
     menu->cursor = 0;
     menu->helpChars = 0;
     menu->layer = k;
-    Task_AddChild((Task *)g_RootTask, (Task *)menu);
+    Task_AddChild(g_RootTask, (Task *)menu);
     Task_SetPriority((Task *)menu, 7);
     OptionMenu_SetState(&menu->state, OptionMenu_LoadPack_method, 0);
     return menu;
@@ -163,8 +163,8 @@ void OptionMenu_LoadAssets(OptionMenu *menu)
     case 0:
         g_OptionMenuText.data = 0;
         g_OptionMenuText.size = 0;
-        if (!LayoutRes_Load(s_interface_option_0000_dat, 0x415, (void *)1) ||
-            !LayoutRes_Load(s_interface_option_0001_dat, 0x416, (void *)1) ||
+        if (!LayoutRes_Load(s_interface_option_0000_dat, 0x415, (int)1) ||
+            !LayoutRes_Load(s_interface_option_0001_dat, 0x416, (int)1) ||
             !ResTable_Add(s_interface_option_0000_mob, 0x415) || !ResTable_Add(s_interface_option_0001_mob, 0x416) ||
             !TexBank_Load(s_interface_option_option_00_txb, 0x13B, 0)) {
             OptionMenu_SetState(&menu->state, OptionMenu_Unload_method, 0);
@@ -240,9 +240,9 @@ void OptionMenu_SetStageParts(OptionMenu *optionMenu)
 void OptionMenu_ApplyVolume(OptionMenu *optionMenu, SaveConfig *saveConfig)
 {
     int p0 = (int)optionMenu;
-    SaveConfig *p1 = (SaveConfig *)saveConfig;
-    Sound_SetBgmLevel((Sound *)g_Sound, ((p1->bgmVolume & 0xFF) & 0xFF));
-    Sound_SetVoiceLevel((Sound *)g_Sound, ((p1->voiceVolume & 0xFF) & 0xFF));
+    SaveConfig *p1 = saveConfig;
+    Sound_SetBgmLevel(g_Sound, ((p1->bgmVolume & 0xFF) & 0xFF));
+    Sound_SetVoiceLevel(g_Sound, ((p1->voiceVolume & 0xFF) & 0xFF));
 }
 
 void OptionMenu_UpdateOpen(OptionMenu *screen)
@@ -259,7 +259,7 @@ void OptionMenu_UpdateOpen(OptionMenu *screen)
         Layout_Setup(layout, 0x415, 0x415, 0x13B, 1, 1);
         Layout_SetFlags(layout, g_LayoutUseKeyOffsets);
         Layout_SetLayer(layout, screen->layer);
-        Layout *layoutB0 = (Layout *)&screen->layoutB0;
+        Layout *layoutB0 = &screen->layoutB0;
         Layout_Setup(layoutB0, 0x416, 0x416, 0x13B, 1, 1);
         MenuIndicator_Init(&screen->indicator);
         PartId names[3] = {{s_shar_32x32_00_4, 0x134000C}, {s_shar_32x32_01_3, 0x134000C}, {s_shar_icon_00, 0x1340011}};

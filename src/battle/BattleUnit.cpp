@@ -134,7 +134,7 @@ int BattleUnit_UpdateHouguLoad(BattleUnit *unit)
             EffectSystem_AddPack((int)p, 0, 0);
         if (unit->kind == CHARA_ARCHER || unit->kind == CHARA_ARCHER_3) {
             sprintf(buf, s_battle_interface_s_hougu_dat, Chara_GetSlot(id));
-            LayoutRes_Load(buf, 0x7D9, (void *)1);
+            LayoutRes_Load(buf, 0x7D9, (int)1);
             sprintf(buf, s_battle_interface_s_hougu_mob, Chara_GetSlot(id));
             ResTable_Add(buf, 0x7D1);
             sprintf(buf, s_battle_interface_s_0001_txb, Chara_GetSlot(id));
@@ -159,7 +159,7 @@ void BattleUnit_ReleaseHougu(BattleUnit *unit)
     }
     if (unit->houguPack) {
         BattleUnit_DeleteEffects(unit, 1);
-        EffectSystem_RemovePack((int)((void *)unit->houguPack));
+        EffectSystem_RemovePack((int)unit->houguPack);
         File_Free((void *)unit->houguPack);
         unit->houguPack = 0;
     }
@@ -430,7 +430,7 @@ int BattleUnit_IsMotionDone(BattleUnit *unit)
 {
     int done = 1;
     if (unit->actor)
-        done = Model_IsMotionDone((Model *)&((Actor *)unit->actor)->model);
+        done = Model_IsMotionDone(&unit->actor->model);
     return done;
 }
 
@@ -940,7 +940,7 @@ void BattleUnit_ClearEvents(BattleUnit *action, int arg1)
     action->fadeFlags = 0;
     display->alpha = 0xFF;
     display->flags |= 0x40;
-    BattleUnit_MoveTo((BattleUnit *)action, 1, 0, 0, 0.0f, 0.0f, 0.0f);
+    BattleUnit_MoveTo(action, 1, 0, 0, 0.0f, 0.0f, 0.0f);
     BattleUnit_StartAction(action, 0);
     Script_Update((Script *)action->script, 1);
 }
@@ -1096,7 +1096,7 @@ void BattleUnit_Reset(BattleUnit *unit, int side)
 
 void BattleUnit_FreeCamBank(BattleUnit *unit)
 {
-    ((GameCamera *)g_Camera)->camAnim = 0;
+    g_Camera->camAnim = 0;
     CamBank_Delete((CamBank *)unit->camBank);
 }
 

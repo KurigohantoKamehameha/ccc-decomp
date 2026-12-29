@@ -207,7 +207,7 @@ void MyRoom_SetIconVisible(MyRoom *myRoom, unsigned char x)
     myRoom->iconVisible = x;
 }
 
-void MyRoom_PlayMotion(MyRoom *myRoom, int id, unsigned char rev, unsigned char loop)
+void MyRoom_PlayMotion(MyRoom *myRoom, int id, bool rev, bool loop)
 {
     int on = 0;
     switch (id) {
@@ -290,8 +290,8 @@ void MyRoom_LoadAssets2(MyRoom *myRoom)
             MyRoom_SetState((ScreenState *)myRoom->state, MyRoom_Unload_method, 0);
             return;
         }
-        if (LayoutRes_Load("interface/myroom/myroom_all.dat", 0x442, (void *)1) == 0 ||
-            LayoutRes_Load("interface/myroom/myroom_curtain.dat", 0x445, (void *)1) == 0 ||
+        if (LayoutRes_Load("interface/myroom/myroom_all.dat", 0x442, 1) == 0 ||
+            LayoutRes_Load("interface/myroom/myroom_curtain.dat", 0x445, 1) == 0 ||
             ResTable_Add("interface/myroom/myroom_mot.mob", 0x442) == 0 ||
             TexBank_Load("interface/myroom/myroom.txb", 0x299, 0) == 0) {
             MyRoom_SetState((ScreenState *)myRoom->state, MyRoom_Unload_method, 0);
@@ -1090,7 +1090,7 @@ struct MyRoomView {
     int f3E4;
     int count;
     char p3EC[0x5E5 - 0x3EC];
-    unsigned char glassPickerActive, legPickerActive, viewerActive, ready, iconVisible;
+    bool glassPickerActive, legPickerActive, viewerActive, ready, iconVisible;
 };
 
 static inline void SetColor(DrawInd *drawInd, LayoutColor c)
@@ -1291,7 +1291,7 @@ typedef struct Menu {
     unsigned char legPickerActive;
     unsigned char viewerActive;
     unsigned char ready;
-    unsigned char iconVisible;
+    bool iconVisible;
 } Menu;
 
 #define CLEAR_ITEMS(arr, n)                                                                                            \

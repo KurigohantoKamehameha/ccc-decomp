@@ -110,7 +110,7 @@ DungeonSelect *DungeonSelect_Ctor(DungeonSelect *dungeonSelect)
     FieldUi_Disable(0);
     Field_RunScript(2);
     GameState_Set(1);
-    Task_AddChild((Task *)g_RootTask, (Task *)dungeonSelect);
+    Task_AddChild(g_RootTask, (Task *)dungeonSelect);
     Task_SetPriority((Task *)dungeonSelect, 7);
     DungeonSelect_SetState((ScreenState *)dungeonSelect->state, DungeonSelect_LoadPack_method, 0);
     return dungeonSelect;
@@ -158,15 +158,15 @@ void DungeonSelect_LoadAssets(DungeonSelect *dungeonSelect)
 {
     switch (dungeonSelect->step) {
     case 0:
-        if (LayoutRes_Load("interface/dungeonselect/dun_sel_00.dat", 0x42E, (void *)1) == 0 ||
-            LayoutRes_Load("interface/dungeonselect/dun_sel_01.dat", 0x42F, (void *)1) == 0 ||
+        if (LayoutRes_Load("interface/dungeonselect/dun_sel_00.dat", 0x42E, (int)1) == 0 ||
+            LayoutRes_Load("interface/dungeonselect/dun_sel_01.dat", 0x42F, (int)1) == 0 ||
             ResTable_Add("interface/dungeonselect/dun_sel_mot.mob", 0x42E) == 0 ||
             TexBank_Load("interface/dungeonselect/dungeon_select.txb", 0x26C, 0) == 0) {
             DungeonSelect_SetState((ScreenState *)dungeonSelect->state, DungeonSelect_Unload_method, 0);
             break;
         }
         if (LayoutRes_CenterScripts(0x42E) != 0 && LayoutRes_CenterScripts(0x42F) != 0) {
-            Sound_LoadBank((Sound *)g_Sound, 0xA);
+            Sound_LoadBank(g_Sound, 0xA);
             DungeonSelect_SetPhase((DungeonSelect *)dungeonSelect->state, 1);
             break;
         }
@@ -213,7 +213,7 @@ void DungeonSelect_Unload(DungeonSelect *dungeonSelect)
     Layout_Release(&dungeonSelect->main);
     Layout_Release(&dungeonSelect->background);
     File_Free(dungeonSelect->data);
-    Sound_FreeBank((Sound *)g_Sound, 0xA);
+    Sound_FreeBank(g_Sound, 0xA);
     TexBank_Free(0x26C);
     ResTable_Remove(0x42E);
     LayoutRes_Unload(0x42F);
@@ -281,7 +281,7 @@ void DungeonSelect_RefreshFloors(char *o, int sel)
 void DungeonSelect_ShowChapterParts(DungeonSelect *dungeonSelect, int chapter)
 {
     if (chapter >= 0 && (unsigned int)chapter < 7) {
-        int maxChapter = DungeonSelect_GetMaxChapter((DungeonSelect *)dungeonSelect);
+        int maxChapter = DungeonSelect_GetMaxChapter(dungeonSelect);
         for (int i = 0; (unsigned int)i < 7; i++) {
             Layout_ClearPartImageNamed(&dungeonSelect->background, g_DungeonSelectChapterParts[i]);
             int image = g_DungeonSelectLockedImages[i];
@@ -378,7 +378,7 @@ struct UpdateIntroEnt {
 inline void SetC(Layout *self, LayoutColor c)
 {
     for (int i = 0; i < self->partCount; i++)
-        Layout_OverridePartColor((Layout *)self, i, c);
+        Layout_OverridePartColor(self, i, c);
 }
 
 inline void Fill(Layout *self, LayoutColor c)
@@ -443,14 +443,14 @@ void DungeonSelect_UpdateIntro(C *c)
                 Layout_SetPartOffsetNamed(&c->a, "img_00", (const Vec2 *)&c->scrollX);
             }
         }
-        MenuIndicator_Init((Layout *)&c->ind);
+        MenuIndicator_Init(&c->ind);
         k.word = 0;
         SetC(&c->ind, k);
         p.x = 0.0f;
         p.y = 0.0f;
-        Layout_SetAllPartOffsets((Layout *)&c->ind, (const Vec2 *)&p);
-        Layout_SetLayer((Layout *)&c->ind, 1);
-        Layout_SetPriority((Layout *)&c->ind, 0xE);
+        Layout_SetAllPartOffsets(&c->ind, (const Vec2 *)&p);
+        Layout_SetLayer(&c->ind, 1);
+        Layout_SetPriority(&c->ind, 0xE);
         DungeonSelect_SetPhase((DungeonSelect *)&c->sm, 1);
         break;
     }

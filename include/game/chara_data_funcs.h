@@ -1,6 +1,8 @@
 #ifndef GAME_CHARA_DATA_FUNCS_H
 #define GAME_CHARA_DATA_FUNCS_H
 
+#include "game/bool.h"
+
 typedef struct Actor Actor;
 typedef struct ActorSettings ActorSettings;
 typedef struct CharacterData CharacterData;
@@ -15,7 +17,7 @@ void CharaData_Free(CharacterData *data);
 void CharaData_FreeAll(void);
 int CharaData_GetModel(CharacterData *data, Model *model, int path, int tagged);
 int CharaData_GetModelFlags(ActorSettings *actorSettings, int arg1);
-int CharaData_GetMotionPak(CharacterData *data, int i, int *out, int name, unsigned char flag, unsigned char pooled);
+int CharaData_GetMotionPak(CharacterData *data, int i, int *out, int name, bool flag, bool pooled);
 unsigned int CharaData_GetScript(CharacterData *data, unsigned int *param_2, unsigned int path);
 int CharaData_GetUvAnimPak(CharacterData *data, int *out, int name, unsigned char flag);
 void CharaData_InitList(void);

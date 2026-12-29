@@ -13,6 +13,12 @@ typedef struct Vec4 Vec4;
 typedef struct Vec4A Vec4A;
 
 #ifdef __cplusplus
+#include "game/vec_copy.h"
+typedef Pos2W Vec2Result;
+#else
+typedef Vec2WA Vec2Result;
+#endif
+#ifdef __cplusplus
 extern "C" {
 #endif
 float Vfpu_Cosf(float);
@@ -36,11 +42,11 @@ void Vfpu_QuatToMat4(Mat4 *, Vec4 *);
 float Vfpu_Sinf(float);
 float Vfpu_Sqrtf(float value);
 float Vfpu_Tanf(float);
-Vec2WA Vfpu_Vec2Add(const void *, const void *);
+Vec2Result Vfpu_Vec2Add(const void *, const void *);
 void Vfpu_Vec2Lerp(Vec3 *, void *, void *, float);
 void Vfpu_Vec2Normalize(Vec2WA *, const Vec2WA *);
-Vec2WA Vfpu_Vec2Scale(const void *, float);
-Vec2WA Vfpu_Vec2Sub(const void *, const void *);
+Vec2Result Vfpu_Vec2Scale(const void *, float);
+Vec2Result Vfpu_Vec2Sub(const void *, const void *);
 void Vfpu_Vec3Add(void *out, const void *a, const void *b);
 void Vfpu_Vec3Copy(Vec3 *, const Vec3 *);
 void Vfpu_Vec3Cross(void *, const void *, const void *);

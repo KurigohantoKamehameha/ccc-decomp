@@ -1,6 +1,7 @@
 #ifndef GAME_EQUIP_MENU_FUNCS_H
 #define GAME_EQUIP_MENU_FUNCS_H
 
+#include "game/bool.h"
 #include "game/screen_state.h"
 
 typedef struct EquipMenu EquipMenu;
@@ -11,7 +12,7 @@ typedef struct Vec2 Vec2;
 #ifdef __cplusplus
 extern "C" {
 #endif
-void EquipMenu_BindMotionParts(char *s);
+void EquipMenu_BindMotionParts(EquipMenu *menu);
 void EquipMenu_CallState(const void *f, void *o);
 void EquipMenu_Close(void);
 int EquipMenu_Ctor(EquipMenu *menu, unsigned int savedScroll, unsigned int savedRow);

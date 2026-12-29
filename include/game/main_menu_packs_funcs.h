@@ -1,6 +1,8 @@
 #ifndef GAME_MAIN_MENU_PACKS_FUNCS_H
 #define GAME_MAIN_MENU_PACKS_FUNCS_H
 
+#include "game/bool.h"
+
 typedef struct CharacterAssets CharacterAssets;
 
 #ifdef __cplusplus

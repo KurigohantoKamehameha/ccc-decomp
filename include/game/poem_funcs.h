@@ -1,6 +1,8 @@
 #ifndef GAME_POEM_FUNCS_H
 #define GAME_POEM_FUNCS_H
 
+#include "game/bool.h"
+
 typedef struct Poem Poem;
 typedef struct PoemTask PoemTask;
 typedef struct Vec2W Vec2W;

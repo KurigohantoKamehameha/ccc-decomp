@@ -80,7 +80,7 @@ void SvtSelect_Draw(SvtSelect *dialog)
         SvtSelect_IsState(state, SvtSelect_UpdateClose_method)) {
         Layout_Draw(&dialog->layout);
         PopupDialog_Draw(&dialog->dialog);
-        SvtSelectParams *ref = ((SvtSelectParams *)&dialog->params);
+        SvtSelectParams *ref = (&dialog->params);
         const char *text = (const char *)(Chunk_Find((int *)(((char *)&dialog->text)), ref->cursor));
         if (text) {
             LayoutColor color = Layout_GetPartColorNamed(&dialog->layout, g_SvtSelectHelpPart);
@@ -101,7 +101,7 @@ SvtSelect *SvtSelect_Ctor(SvtSelect *select)
     SvtSelectState_Ctor((StateOf<SvtSelectParams> *)&select->state);
     FileBuf_Ctor(&select->text);
     PopupDialog_Ctor(&select->dialog);
-    Task_AddChild((Task *)g_RootTask, (Task *)select);
+    Task_AddChild(g_RootTask, (Task *)select);
     Task_SetPriority((Task *)select, 7);
     SvtSelect_SetState(&select->state, SvtSelect_LoadAssets_method, 0);
     g_GameState.flags |= GAME_SCREEN_OPEN;
@@ -130,7 +130,7 @@ void SvtSelect_LoadAssets(SvtSelect *menu)
     case 0:
         g_SvtSelectText.data = 0;
         g_SvtSelectText.size = 0;
-        if (!LayoutRes_Load(s_interface_svtselect_svt_select_dat, 0x402, (void *)1) ||
+        if (!LayoutRes_Load(s_interface_svtselect_svt_select_dat, 0x402, (int)1) ||
             !ResTable_Add(s_interface_svtselect_svt_select_mob, 0x400) ||
             !TexBank_Load(s_interface_svtselect_svt_select_txb, 0x296, 0)) {
             SvtSelect_SetState(&menu->state, SvtSelect_Unload_method, 0);
@@ -195,7 +195,7 @@ void SvtSelect_Unload(SvtSelect *svtSelect)
     FileRef_Free((FileRef *)&g_SvtSelectText);
     g_SvtSelectText.data = 0;
     g_SvtSelectText.size = 0;
-    SvtSelect_SetState((ScreenState *)&svtSelect->state, SvtSelect_Finish_method, 0);
+    SvtSelect_SetState(&svtSelect->state, SvtSelect_Finish_method, 0);
 }
 
 void SvtSelect_Finish(SvtSelect *select)

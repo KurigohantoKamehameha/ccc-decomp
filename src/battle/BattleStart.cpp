@@ -1,16 +1,10 @@
+#include "game/field_funcs.h"
 #include "game/battle_param.h"
 #include "game/battle_start_funcs.h"
 
-extern "C" {
-void Field_GetBattleParam(BattleParam *);
-void Field_SetBattleParam(BattleParam *);
-}
-
 void BattleStart_SetFlags(int a)
 {
-    BattleParam t, u;
-    Field_GetBattleParam(&u);
-    t = u;
+    BattleParam t = Field_GetBattleParam();
     switch (a) {
     case 1:
         t.flags |= 8;
@@ -27,9 +21,7 @@ void BattleStart_SetFlags(int a)
 
 void BattleStart_SetParam(int a)
 {
-    BattleParam t, u;
-    Field_GetBattleParam(&u);
-    t = u;
+    BattleParam t = Field_GetBattleParam();
     t.turnLimit = a;
     Field_SetBattleParam(&t);
 }

@@ -1,36 +1,38 @@
 #ifndef GAME_MENU_INPUT_FUNCS_H
 #define GAME_MENU_INPUT_FUNCS_H
 
+#include "game/bool.h"
+
 typedef struct Selection Selection;
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 bool MenuInput_IsCirclePressed(int se);
-int MenuInput_IsCrossPressed(int playSound);
-int MenuInput_IsDownPressed(int playSe);
-unsigned char MenuInput_IsDownRepeat(unsigned char flag);
-int MenuInput_IsLHeld(void);
-int MenuInput_IsLPressed(int playSe);
-int MenuInput_IsLeftPressed(int playSe);
-unsigned char MenuInput_IsLeftRepeat(unsigned char flag);
-int MenuInput_IsLeftRightPressed(int repeat);
-unsigned char MenuInput_IsLeftRightShoulderPressed(unsigned char param_1);
-int MenuInput_IsRHeld(void);
-int MenuInput_IsRPressed(int playSe);
-int MenuInput_IsRightPressed(int playSe);
-unsigned char MenuInput_IsRightRepeat(unsigned char flag);
-int MenuInput_IsSelectPressed(int playSound);
-int MenuInput_IsSquarePressed(int playSound);
-int MenuInput_IsTrianglePressed(int playSound);
-int MenuInput_IsUpDownPressed(void);
-int MenuInput_IsUpPressed(int playSe);
-unsigned char MenuInput_IsUpRepeat(unsigned char flag);
+bool MenuInput_IsCrossPressed(int playSe);
+bool MenuInput_IsDownPressed(bool playSe);
+bool MenuInput_IsDownRepeat(bool playSe);
+bool MenuInput_IsLHeld(void);
+bool MenuInput_IsLPressed(bool playSe);
+bool MenuInput_IsLeftPressed(bool playSe);
+bool MenuInput_IsLeftRepeat(bool playSe);
+bool MenuInput_IsLeftRightPressed(bool playSe);
+bool MenuInput_IsLeftRightShoulderPressed(bool playSe);
+bool MenuInput_IsRHeld(void);
+bool MenuInput_IsRPressed(bool playSe);
+bool MenuInput_IsRightPressed(bool playSe);
+bool MenuInput_IsRightRepeat(bool playSe);
+bool MenuInput_IsSelectPressed(bool playSe);
+bool MenuInput_IsSquarePressed(bool playSe);
+bool MenuInput_IsTrianglePressed(bool playSe);
+bool MenuInput_IsUpDownPressed(void);
+bool MenuInput_IsUpPressed(bool playSe);
+bool MenuInput_IsUpRepeat(bool playSe);
 int MenuInput_ScrollList(int *top, int *cursor, int count, int rows);
-int MenuInput_SelectLeftRight(int *cur, int max, int min, unsigned char wrap, unsigned char sound);
-int MenuInput_SelectLeftRightRepeat(int *cur, int max, int min, unsigned char sound);
-int MenuInput_SelectLeftRightShoulder(int *cur, int max, int min, unsigned char wrap, unsigned char sound);
-int MenuInput_SelectUpDown(int *cur, int max, int min, unsigned char wrap);
+int MenuInput_SelectLeftRight(int *cur, int max, int min, bool wrap, bool playSe);
+int MenuInput_SelectLeftRightRepeat(int *cur, int max, int min, bool playSe);
+int MenuInput_SelectLeftRightShoulder(int *cur, int max, int min, bool wrap, bool playSe);
+int MenuInput_SelectUpDown(int *cur, int max, int min, bool wrap);
 int MenuInput_SelectUpDownWrap(Selection *position, int max, int min);
 #ifdef __cplusplus
 }

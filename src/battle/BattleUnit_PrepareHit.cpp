@@ -100,7 +100,7 @@ inline int Scale(int a, int b, int c, bool d)
     return Param_AddPercent(a, b, c, d);
 }
 
-void BattleUnit_PrepareHit(BattleUnit *unit, int unused, unsigned char flag, int slot, int kind)
+void BattleUnit_PrepareHit(BattleUnit *unit, int unused, bool flag, int slot, int kind)
 {
     PendingEntry e;
     Res r;

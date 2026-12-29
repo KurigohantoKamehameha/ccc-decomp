@@ -1,6 +1,7 @@
 #ifndef GAME_DAY_END_FUNCS_H
 #define GAME_DAY_END_FUNCS_H
 
+#include "game/bool.h"
 #include "game/screen_state.h"
 
 typedef struct DayEnd DayEnd;
@@ -9,7 +10,7 @@ typedef struct DayEnd DayEnd;
 extern "C" {
 #endif
 void DayEnd_CallState(const void *f, DayEnd *dayEnd);
-int DayEnd_Ctor(DayEnd *dayEnd);
+DayEnd *DayEnd_Ctor(DayEnd *dayEnd);
 void DayEnd_Detach(void);
 void DayEnd_Draw(DayEnd *dayEnd);
 void DayEnd_Dtor(DayEnd *dayEnd, int f);

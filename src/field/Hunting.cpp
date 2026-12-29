@@ -76,13 +76,13 @@ void Hunting_LoadAssets2(HuntingGet *huntingGet)
     case 0:
     case 1:
         TexBank_Load("interface/hunting/hunting_get.txb", 0x101, 0);
-        LayoutRes_Load("interface/hunting/hunting_get_all.dat", 0x4C, (void *)1);
+        LayoutRes_Load("interface/hunting/hunting_get_all.dat", 0x4C, (int)1);
         ResTable_Add("interface/hunting/hunting_get.mob", 0x23);
         break;
     case 2:
     case 3:
         TexBank_Load("interface/hunting/hunting_title.txb", 0x101, 0);
-        LayoutRes_Load("interface/hunting/hunting_title_all.dat", 0x4C, (void *)1);
+        LayoutRes_Load("interface/hunting/hunting_title_all.dat", 0x4C, (int)1);
         ResTable_Add("interface/hunting/hunting_title.mob", 0x23);
         huntingGet->flags |= HUNTING_GET_IS_TITLE;
         break;

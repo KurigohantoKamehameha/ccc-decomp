@@ -180,7 +180,7 @@ struct MotionListener {
     virtual void OnMotion(Model *, Motion *, int, int);
 };
 
-void Model_PlayMotion(Model *model, int kind, int key, unsigned char loop, unsigned char fade, float time)
+void Model_PlayMotion(Model *model, int kind, int key, bool loop, bool fade, float time)
 {
     Motion *motion = 0;
     model->loop = loop;
@@ -228,8 +228,8 @@ void Model_PlayMotion(Model *model, int kind, int key, unsigned char loop, unsig
         ((MotionListener *)model->boneListener)->OnMotion(model, (Motion *)model->motion, kind, idx);
 }
 
-void Model_PlayMotionRange(Model *model, int kind, int key, unsigned char loop, unsigned char fade, float start,
-    float end, float speed, float blend)
+void Model_PlayMotionRange(
+    Model *model, int kind, int key, bool loop, bool fade, float start, float end, float speed, float blend)
 {
     Model_PlayMotion(model, kind, key, loop, fade, start);
     model->speedScale = speed;

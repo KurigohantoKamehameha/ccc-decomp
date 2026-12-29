@@ -40,26 +40,26 @@ void EventUI_Open(int p0, int p1)
     if (g_EventUI == 0) {
         return;
     }
-    EventUI_StartOpen((EventUI *)g_EventUI, p0, p1, p1);
+    EventUI_StartOpen(g_EventUI, p0, p1, p1);
 }
 
 void EventUI_Close(void)
 {
     if (g_EventUI)
-        EventUI_StartClose((EventUI *)g_EventUI);
+        EventUI_StartClose(g_EventUI);
 }
 
 int EventUI_IsFinished(void)
 {
     if (g_EventUI)
-        return EventUI_GetFinished((EventUI *)g_EventUI);
+        return EventUI_GetFinished(g_EventUI);
     return 0;
 }
 
 int EventUI_IsReady(void)
 {
     if (g_EventUI)
-        return EventUI_GetReady((EventUI *)g_EventUI);
+        return EventUI_GetReady(g_EventUI);
     return 0;
 }
 
@@ -104,7 +104,7 @@ void *EventUI_Ctor(EventUI *event)
     event->motion = 0;
     event->partImage = 0;
     event->keepMotion = 0;
-    Task_AddChild((Task *)g_RootTask, (Task *)event);
+    Task_AddChild(g_RootTask, (Task *)event);
     Task_SetPriority((Task *)event, 7);
     return event;
 }
@@ -130,7 +130,7 @@ void EventUI_UpdateLoading(EventUI *event)
 {
     switch (event->state.phase) {
     case 0: {
-        int loaded = (int)LayoutRes_Load(s_interface_event_event_01_dat, 0x438, (void *)1);
+        int loaded = (int)LayoutRes_Load(s_interface_event_event_01_dat, 0x438, (int)1);
         void *seq = ((char *)&event->state);
         if (!loaded || !ResTable_Add(s_interface_event_event01_mob, 0x438)) {
             EventUI_SetState((ScreenState *)seq, EventUI_Unload_method, 0);

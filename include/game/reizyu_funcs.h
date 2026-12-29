@@ -1,6 +1,8 @@
 #ifndef GAME_REIZYU_FUNCS_H
 #define GAME_REIZYU_FUNCS_H
 
+#include "game/bool.h"
+
 typedef struct Reizyu Reizyu;
 
 #ifdef __cplusplus

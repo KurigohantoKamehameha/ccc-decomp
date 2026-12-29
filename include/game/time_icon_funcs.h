@@ -1,6 +1,8 @@
 #ifndef GAME_TIME_ICON_FUNCS_H
 #define GAME_TIME_ICON_FUNCS_H
 
+#include "game/bool.h"
+
 typedef struct TimeIcon TimeIcon;
 
 #ifdef __cplusplus

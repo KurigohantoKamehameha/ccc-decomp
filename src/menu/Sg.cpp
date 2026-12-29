@@ -192,7 +192,7 @@ void Sg_Dtor(Sg *sg, int f)
         IntRing_Dtor(&sg->rings[1], 2);
         IntRing_Dtor((IntRing *)&sg->rings, 2);
         SgList_Dtor(((char *)&sg->list), 2);
-        ScrollBar_Dtor((ScrollBar *)&sg->scrollBar, 2);
+        ScrollBar_Dtor(&sg->scrollBar, 2);
         FadeRect_Dtor(((char *)&sg->fade), 2);
         SgScreen_Dtor(((char *)&sg->asset), 2);
         Layout_Dtor(&sg->indicator, 2);
@@ -254,7 +254,7 @@ void Sg_UpdateClose(void *oArg)
 
 void Sg_Unload(Sg *sg)
 {
-    ScrollBar_Release((ScrollBar *)&sg->scrollBar);
+    ScrollBar_Release(&sg->scrollBar);
     IntRing_Clear(((char *)&sg->rings[3]));
     IntRing_Clear(((char *)&sg->rings[2]));
     IntRing_Clear(((char *)&sg->rings));
@@ -1229,10 +1229,10 @@ void Sg_LoadAssets(Sg *menu)
         for (unsigned int index = 0; index < 5; ++index) {
             g_SgFiles.size[index] = 0;
         }
-        if (!LayoutRes_Load(s_interface_sg_sgselect_dat, 0x429, (void *)(1)) ||
-            !LayoutRes_Load(s_interface_sg_sg_prof_dat, 0x42A, (void *)(1)) ||
-            !LayoutRes_Load(s_interface_sg_sg_details_dat, 0x42B, (void *)(1)) ||
-            !LayoutRes_Load(s_interface_sg_sg_cursol_dat, 0x42D, (void *)(1)) ||
+        if (!LayoutRes_Load(s_interface_sg_sgselect_dat, 0x429, (int)1) ||
+            !LayoutRes_Load(s_interface_sg_sg_prof_dat, 0x42A, (int)1) ||
+            !LayoutRes_Load(s_interface_sg_sg_details_dat, 0x42B, (int)1) ||
+            !LayoutRes_Load(s_interface_sg_sg_cursol_dat, 0x42D, (int)1) ||
             !ResTable_Add(s_interface_sg_sgselect_mob, 0x429) || !ResTable_Add(s_interface_sg_sg_prof_mob, 0x42A) ||
             !ResTable_Add(s_interface_sg_sg_details_mob, 0x42B) || !ResTable_Add(s_interface_sg_sg_mot_mob_2, 0x42D) ||
             !TexBank_Load((char *)s_interface_sg_sgselect_tex_txb, 0x258, 0)) {
@@ -1409,7 +1409,7 @@ bool Sg_LoadChara(Sg *sg, int id)
         sgFiles->text[4] = 0;
         sgFiles->size[4] = 0;
     }
-    if (LayoutRes_Load(dat, 0x42C, (void *)1) && ResTable_Add(mob, 0x42C) && TexBank_Load((char *)txb, 0x265, 0) &&
+    if (LayoutRes_Load(dat, 0x42C, (int)1) && ResTable_Add(mob, 0x42C) && TexBank_Load((char *)txb, 0x265, 0) &&
         sgFiles->lines.data && sgFiles->lines.size == 0x580 && sgFiles->text[0] && sgFiles->size[0] == 0x800 &&
         sgFiles->text[1] && sgFiles->size[1] == 0x800 && sgFiles->text[2] && sgFiles->size[2] == 0x800 &&
         sgFiles->text[3] && sgFiles->size[3] == 0x800 && LayoutRes_CenterScripts(0x42C)) {

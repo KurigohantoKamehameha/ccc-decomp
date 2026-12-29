@@ -127,9 +127,9 @@ SkillIcon *SkillIcon_Ctor(SkillIcon *icon)
     Layout_Init(&icon->layout);
     SkillIconState_Ctor(((char *)&icon->state));
     icon->flags = 0;
-    Task_AddChild((Task *)g_RootTask, (Task *)icon);
+    Task_AddChild(g_RootTask, (Task *)icon);
     Task_SetPriority((Task *)icon, 7);
-    LayoutRes_Load(s_interface_cmn_i_con_ski_dat, 0x22, (void *)1);
+    LayoutRes_Load(s_interface_cmn_i_con_ski_dat, 0x22, (int)1);
     Layout_Setup(&icon->layout, 0x22, 0, 0x10, 1, 1);
     Layout_SetFlags(&icon->layout, g_LayoutHidden);
     v[0] = 0.0f;

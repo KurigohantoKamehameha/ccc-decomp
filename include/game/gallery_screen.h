@@ -1,6 +1,7 @@
 #ifndef GAME_GALLERY_SCREEN_H
 #define GAME_GALLERY_SCREEN_H
 
+#include "game/bool.h"
 #include "game/byte_flag.h"
 #include "game/layout.h"
 #include "game/state_prop.h"

@@ -61,7 +61,7 @@ int LayoutRes_InitTable(void)
     return 1;
 }
 
-void *LayoutRes_Load(const char *a, int id, void *b)
+void *LayoutRes_Load(const char *a, int id, int b)
 {
     int i;
     LayoutResEntry *entry;

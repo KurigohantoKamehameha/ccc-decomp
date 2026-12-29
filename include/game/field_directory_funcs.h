@@ -1,6 +1,8 @@
 #ifndef GAME_FIELD_DIRECTORY_FUNCS_H
 #define GAME_FIELD_DIRECTORY_FUNCS_H
 
+#include "game/bool.h"
+
 typedef struct FieldDirectory FieldDirectory;
 
 #ifdef __cplusplus

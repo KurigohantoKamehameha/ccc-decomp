@@ -1,6 +1,8 @@
 #ifndef GAME_BATTLE_PROP_FUNCS_H
 #define GAME_BATTLE_PROP_FUNCS_H
 
+#include "game/bool.h"
+
 typedef struct BattleProp BattleProp;
 
 #ifdef __cplusplus
@@ -15,8 +17,8 @@ int BattleProp_IsMotionDone(BattleProp *prop);
 int BattleProp_LoadModel(BattleProp *prop, int name, float speed);
 int BattleProp_LoadMotions(BattleProp *prop, int file);
 int BattleProp_LoadUvAnim(BattleProp *prop, int file);
-void BattleProp_PlayMotion(BattleProp *prop, int motion, unsigned char loop);
-void BattleProp_PlayNextMotion(BattleProp *prop, int motion, unsigned char loop);
+void BattleProp_PlayMotion(BattleProp *prop, int motion, bool loop);
+void BattleProp_PlayNextMotion(BattleProp *prop, int motion, bool loop);
 void BattleProp_ResetMotion(BattleProp **battleProp);
 void BattleProp_SetMotionFlag(BattleProp *prop, unsigned char paused);
 void BattleProp_SetVisible(BattleProp *prop, unsigned char visible);

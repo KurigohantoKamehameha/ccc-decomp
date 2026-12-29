@@ -39,7 +39,7 @@ Beginning *Beginning_Ctor(Beginning *beginning)
     Task_Ctor((Task *)beginning, 0);
     beginning->vtable = Beginning_vtable;
     beginning->mob = 0;
-    Task_AddChild((Task *)g_RootTask, (Task *)beginning);
+    Task_AddChild(g_RootTask, (Task *)beginning);
     Beginning_RequestPack(beginning);
     g_Beginning = beginning;
     return beginning;
@@ -73,24 +73,22 @@ void Beginning_LoadAssets(Beginning *beginning)
     v[1] = 136.0f;
     v[2] = 0.0f;
     TexBank_Load("interface/beginning/0000.txb", 0x10B, 0);
-    LayoutRes_Load("interface/beginning/beg_all.dat", 0x45, (void *)1);
+    LayoutRes_Load("interface/beginning/beg_all.dat", 0x45, (int)1);
     ResTable_Add("interface/beginning/0000.mob", 0x1D);
     Mob_MoveRootParts(LayoutRes_Get(0x45, 1), (const Vec3A *)v);
     Mob_SetFrame(LayoutRes_Get(0x45, 1), 0x10B);
     Mob_SetPriority(LayoutRes_Get(0x45, 1), 0xB);
-    Sound_LoadBank((Sound *)g_Sound, 0x91);
-    Sound_LoadBank((Sound *)g_Sound, 0xA9);
+    Sound_LoadBank(g_Sound, 0x91);
+    Sound_LoadBank(g_Sound, 0xA9);
     beginning->mob = Mob_CreateOrFail(1, LayoutRes_Get(0x45, 1), -1, 0, 0);
-    *((struct Mob *)beginning->mob)->packs = 0x1D;
+    *beginning->mob->packs = 0x1D;
     Hud_SetRemainingDigits(beginning, Beginning_GetRemainingCount(beginning, Day_GetRound() - 1));
-    k = Mob_FindPart(((struct Mob *)beginning->mob)->layout, "before_tex");
+    k = Mob_FindPart(beginning->mob->layout, "before_tex");
     if (k != -1)
-        Mob_SetPartImage(
-            ((struct Mob *)beginning->mob)->layout, k, 0, Beginning_GetRoundImage(beginning, Day_GetRound() - 1));
-    k = Mob_FindPart(((struct Mob *)beginning->mob)->layout, "after_tex");
+        Mob_SetPartImage(beginning->mob->layout, k, 0, Beginning_GetRoundImage(beginning, Day_GetRound() - 1));
+    k = Mob_FindPart(beginning->mob->layout, "after_tex");
     if (k != -1)
-        Mob_SetPartImage(
-            ((struct Mob *)beginning->mob)->layout, k, 0, Beginning_GetRoundImage(beginning, Day_GetRound()));
+        Mob_SetPartImage(beginning->mob->layout, k, 0, Beginning_GetRoundImage(beginning, Day_GetRound()));
 }
 
 void Beginning_ReleasePack(Beginning *p0)
@@ -98,10 +96,10 @@ void Beginning_ReleasePack(Beginning *p0)
     LayoutRes_Unload(0x45);
     TexBank_Free(0x10B);
     ResTable_Remove(0x1D);
-    Sound_FreeBank((Sound *)g_Sound, 0x91);
-    Sound_FreeBank((Sound *)g_Sound, 0xA9);
+    Sound_FreeBank(g_Sound, 0x91);
+    Sound_FreeBank(g_Sound, 0xA9);
     if (!(((int)p0->mob) == 0)) {
-        Mob_Delete((Mob *)p0->mob);
+        Mob_Delete(p0->mob);
     }
     Pak_Release((int)("pack/beginning.pak"));
 }
@@ -109,7 +107,7 @@ void Beginning_ReleasePack(Beginning *p0)
 void Beginning_Draw(Beginning *beginning)
 {
     if (beginning->state == 10)
-        Mob_Draw(((struct Mob *)beginning->mob)->layout, 0.0f, 0.0f, 0);
+        Mob_Draw(beginning->mob->layout, 0.0f, 0.0f, 0);
 }
 
 typedef struct T {
@@ -169,7 +167,7 @@ int Beginning_GetRemainingCount(Beginning *self, int i)
 
 static inline void PlaySeB(int id, bool b)
 {
-    Sound_PlaySeIndex((Sound *)g_Sound, id, b ? 1 : 0, 0, 0x7F, 0x40);
+    Sound_PlaySeIndex(g_Sound, id, b ? 1 : 0, 0, 0x7F, 0x40);
 }
 
 void Beginning_Update(Beginning *a0)
@@ -208,48 +206,48 @@ void Beginning_Update(Beginning *a0)
                 s1 = 6;
                 break;
             }
-            Mob_Play(((Mob *)a0->mob), -1, s1, 0);
+            Mob_Play((a0->mob), -1, s1, 0);
             PlaySeB(0x1CF, false);
             a0->step = 11;
             break;
         }
         case 11:
-            if (((Mob *)a0->mob)->flags & 2) {
-                Mob_Play(((Mob *)a0->mob), -1, 7, 0);
+            if (a0->mob->flags & 2) {
+                Mob_Play((a0->mob), -1, 7, 0);
                 a0->step = 12;
             }
             break;
         case 12:
-            if (((Mob *)a0->mob)->flags & 2) {
-                Mob_Play(((Mob *)a0->mob), -1, 9, 0);
+            if (a0->mob->flags & 2) {
+                Mob_Play((a0->mob), -1, 9, 0);
                 a0->step = 13;
                 PlaySeB(0x1BA, false);
             }
             break;
         case 13: {
-            int s1 = Mob_GetLength(((Mob *)a0->mob));
+            int s1 = Mob_GetLength((a0->mob));
             if (s1 != 0) {
-                int s2 = ((Mob *)a0->mob)->time / 256;
+                int s2 = a0->mob->time / 256;
                 int s3 = Beginning_GetRemainingCount(a0, Day_GetRound() - 1);
                 int d = Beginning_GetRemainingCount(a0, Day_GetRound()) - s3;
                 Hud_SetRemainingDigits(a0, (int)((float)s3 + ((float)d / (float)s1) * (float)s2));
             }
-            if (((Mob *)a0->mob)->flags & 2) {
-                Mob_Play(((Mob *)a0->mob), -1, 8, 0);
+            if (a0->mob->flags & 2) {
+                Mob_Play((a0->mob), -1, 8, 0);
                 a0->step = 14;
             }
             break;
         }
         case 14:
-            if (((Mob *)a0->mob)->flags & 2) {
+            if (a0->mob->flags & 2) {
                 a0->done = 1;
                 a0->state = 20;
                 return;
             }
             break;
         }
-        Mob_Update(((Mob *)a0->mob));
-        Mob_UpdateParts((MobLayout *)(((Mob *)a0->mob)->layout), 0, 0, 0);
+        Mob_Update((a0->mob));
+        Mob_UpdateParts((MobLayout *)(a0->mob->layout), 0, 0, 0);
         break;
     }
 }

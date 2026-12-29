@@ -1,6 +1,8 @@
 #ifndef GAME_INFO_MATRIX_EX_FUNCS_H
 #define GAME_INFO_MATRIX_EX_FUNCS_H
 
+#include "game/bool.h"
+
 typedef struct InfoMatrix InfoMatrix;
 typedef struct MenuGroups MenuGroups;
 

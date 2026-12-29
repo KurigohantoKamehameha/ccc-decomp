@@ -105,7 +105,7 @@ void *IfModel_Ctor(IfModel *model, int index, int loop, int priority)
     model->mob = 0;
     model->loop = loop;
     model->priority = priority;
-    Task_AddChild((Task *)g_RootTask, (Task *)model);
+    Task_AddChild(g_RootTask, (Task *)model);
     IfModel_BeginLoad(model, index);
     g_IfModel = model;
     return model;
@@ -148,7 +148,7 @@ void IfModel_LoadAssets(IfModel *model)
     sprintf(path, s_interface_ifmodel_s_txb, g_IfModelNames[kindValue]);
     TexBank_Load(path, 0x10C, 0);
     sprintf(path, s_interface_ifmodel_s_dat, ifModel->modelId[g_IfModelNames]);
-    LayoutRes_Load(path, 0x44, (void *)1);
+    LayoutRes_Load(path, 0x44, (int)1);
     sprintf(path, s_interface_ifmodel_s_mob, ifModel->modelId[g_IfModelNames]);
     ResTable_Add(path, 0x1C);
     Vec4 *posPtr = &pos;
@@ -202,7 +202,7 @@ void IfModel_Update(void *modelArg)
 void IfModel_Draw(IfModel *model)
 {
     if (model->state == 10)
-        Mob_Draw((Script *)((Mob *)model->mob)->layout, 0.0f, 0.0f, 0);
+        Mob_Draw(((Mob *)model->mob)->layout, 0.0f, 0.0f, 0);
 }
 
 struct IfModel2 {
@@ -234,7 +234,7 @@ void IfModel_LoadAssets2(void *model)
     TexBank_Load(path, o->bank, 0);
     memset(path, 0, 0xFF);
     sprintf(path, "interface/ifmodel/%s.dat", name);
-    LayoutRes_Load(path, o->layoutId, (void *)1);
+    LayoutRes_Load(path, o->layoutId, (int)1);
     memset(path, 0, 0xFF);
     sprintf(path, "interface/ifmodel/%s.mob", name);
     ResTable_Add(path, o->resId);

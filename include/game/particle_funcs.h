@@ -1,6 +1,8 @@
 #ifndef GAME_PARTICLE_FUNCS_H
 #define GAME_PARTICLE_FUNCS_H
 
+#include "game/bool.h"
+
 typedef struct Emitter Emitter;
 typedef struct Mat4 Mat4;
 typedef struct Mat44A Mat44A;

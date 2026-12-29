@@ -1,6 +1,7 @@
 #ifndef GAME_OPTION_MENU_H
 #define GAME_OPTION_MENU_H
 
+#include "game/bool.h"
 #include "game/byte_flag.h"
 #include "game/layout.h"
 #include "game/state_prop.h"

@@ -1,6 +1,8 @@
 #ifndef GAME_TEXT_FUNCS_H
 #define GAME_TEXT_FUNCS_H
 
+#include "game/bool.h"
+
 typedef struct Font Font;
 typedef struct GfxTextCmd GfxTextCmd;
 typedef struct Vec2 Vec2;

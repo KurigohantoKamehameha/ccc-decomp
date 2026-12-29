@@ -1,3 +1,4 @@
+#include "game/libc_funcs.h"
 #include "game/actor_params.h"
 #include "game/chara_id_funcs.h"
 #include "game/equip_funcs.h"
@@ -6,12 +7,11 @@
 #include "game/master_param_globals.h"
 
 extern "C" {
-int memcpy(void *, int, int);
 }
 
 int MasterParam_Copy(MasterParam *param, int index)
 {
-    memcpy(param, (int)(g_MasterParamTbl + index * 0x12), 0x12);
+    memcpy(param, (const void *)(g_MasterParamTbl + index * 0x12), 0x12);
     param->maxMp = param->mp = param->baseMp;
     return 1;
 }

@@ -1,6 +1,8 @@
 #ifndef GAME_LOOK_TURN_FUNCS_H
 #define GAME_LOOK_TURN_FUNCS_H
 
+#include "game/bool.h"
+
 typedef struct MotionAxis MotionAxis;
 
 #ifdef __cplusplus

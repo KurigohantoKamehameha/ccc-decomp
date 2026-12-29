@@ -1,6 +1,8 @@
 #ifndef GAME_FIELD_DIALOG_FUNCS_H
 #define GAME_FIELD_DIALOG_FUNCS_H
 
+#include "game/bool.h"
+
 typedef struct FieldDialog FieldDialog;
 
 #ifdef __cplusplus

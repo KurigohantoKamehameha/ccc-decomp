@@ -1,6 +1,8 @@
 #ifndef GAME_BG_FIELD_FUNCS_H
 #define GAME_BG_FIELD_FUNCS_H
 
+#include "game/bool.h"
+
 typedef struct FieldObj FieldObj;
 typedef struct Actor Actor;
 typedef struct BgField BgField;

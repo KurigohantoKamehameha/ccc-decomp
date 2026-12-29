@@ -1,9 +1,8 @@
-extern "C" {
-int ScrollBar_GetLayer(void *);
-int ScrollBar_GetPriority(void *);
-void ScrollBar_SetupEx(void *, float, float, int, float, int, int, int);
+#include "game/scroll_bar_funcs.h"
 
-void ScrollBar_Setup(void *bar, float x, float y, float z, int b, int c)
+extern "C" {
+
+void ScrollBar_Setup(ScrollBar *bar, float x, float y, float z, int b, int c)
 {
     int r1 = ScrollBar_GetLayer(bar);
     int r2 = ScrollBar_GetPriority(bar);

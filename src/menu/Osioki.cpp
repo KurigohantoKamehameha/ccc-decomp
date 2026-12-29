@@ -86,7 +86,7 @@ void Osioki_Close(int arg0, int arg1, int arg2, int arg3)
 void Osioki_Start(void)
 {
     if (g_Osioki)
-        Osioki_StartClose((Osioki *)g_Osioki);
+        Osioki_StartClose(g_Osioki);
 }
 
 int Osioki_IsModeDone(void)
@@ -108,7 +108,7 @@ void Osioki_SetMode(int kind, int p1, int p2, int p3)
     if (g_Osioki == 0) {
         return;
     }
-    Osioki_StartMode((Osioki *)g_Osioki, kind, p1, p2, p3, p2, p3);
+    Osioki_StartMode(g_Osioki, kind, p1, p2, p3, p2, p3);
 }
 
 int Osioki_IsValidStage(int k)
@@ -143,13 +143,13 @@ int Osioki_GetHp(void)
 void Osioki_StartMotion12(void)
 {
     if (g_Osioki)
-        Osioki_PlayMotion12((Osioki *)g_Osioki);
+        Osioki_PlayMotion12(g_Osioki);
 }
 
 void Osioki_StartMotion14(void)
 {
     if (g_Osioki)
-        Osioki_PlayMotion14((Osioki *)g_Osioki);
+        Osioki_PlayMotion14(g_Osioki);
 }
 
 int Osioki_IsMotionDone(void)
@@ -166,7 +166,7 @@ void Osioki_Damage(int p0)
     if (g_Osioki == 0) {
         return;
     }
-    Osioki_ApplyDamage((Osioki *)g_Osioki, p0, p0);
+    Osioki_ApplyDamage(g_Osioki, p0, p0);
 }
 
 int Osioki_IsDamageDone(void)
@@ -181,7 +181,7 @@ int Osioki_IsDamageDone(void)
 void Osioki_ShowLayouts(bool show)
 {
     if (g_Osioki)
-        Osioki_ToggleLayoutFlags((Osioki *)g_Osioki, show);
+        Osioki_ToggleLayoutFlags(g_Osioki, show);
 }
 
 void Osioki_PlayEffect(int kind)
@@ -189,13 +189,13 @@ void Osioki_PlayEffect(int kind)
     if (g_Osioki == 0) {
         return;
     }
-    Osioki_CreateEffect((Osioki *)g_Osioki, kind, kind);
+    Osioki_CreateEffect(g_Osioki, kind, kind);
 }
 
 void Osioki_EndEffect(void)
 {
     if (g_Osioki)
-        Osioki_DeleteEffect((Osioki *)g_Osioki);
+        Osioki_DeleteEffect(g_Osioki);
 }
 
 int Osioki_IsBusy(void)
@@ -237,7 +237,7 @@ void *Osioki_Ctor(void *oArg, int k)
     osioki->f928 = 6;
     osioki->effect = 0;
     osioki->openedEffects = 0;
-    Task_AddChild((Task *)g_RootTask, (Task *)osioki);
+    Task_AddChild(g_RootTask, (Task *)osioki);
     Task_SetPriority((Task *)osioki, 7);
     Osioki_SetState((ScreenState *)((char *)&osioki->state), Osioki_LoadPack_method, 0);
     g_OsiokiHp = osioki->hp;
@@ -810,7 +810,7 @@ void Osioki_CreateEffect(Osioki *osioki, int kind, int arg2)
     }
     if (id != -1) {
         Osioki_DeleteEffect(osioki);
-        effect = (Effect *)EffectSystem_Create(id, 1);
+        effect = EffectSystem_Create(id, 1);
         if (effect) {
             effect->flags |= 0x4000;
             if (id == 4)
@@ -821,7 +821,7 @@ void Osioki_CreateEffect(Osioki *osioki, int kind, int arg2)
 
 void Osioki_DeleteEffect(Osioki *osioki)
 {
-    Osioki *p0 = (Osioki *)osioki;
+    Osioki *p0 = osioki;
     if (p0->effect == 0) {
         return;
     }
@@ -993,13 +993,13 @@ void Osioki_LoadAssets(Osioki *osioki)
     case 0:
         g_OsiokiText.data = 0;
         g_OsiokiText.size = 0;
-        if (!LayoutRes_Load(s_interface_osioki_os_start_dat, 0x432, (void *)1) ||
-            !LayoutRes_Load(s_interface_osioki_os_select_dat, 0x433, (void *)1) ||
-            !LayoutRes_Load(s_interface_osioki_os_cur_dat, 0x434, (void *)1) ||
-            !LayoutRes_Load(s_interface_osioki_os_filter_dat, 0x435, (void *)1) ||
-            !LayoutRes_Load(s_interface_osioki_os_hp_all_dat, 0x437, (void *)1) ||
-            !LayoutRes_Load((const char *)Osioki_MakeDatPath(osioki, osioki->charaId), 0x436, (void *)1) ||
-            !LayoutRes_Load((const char *)Sg_MakeDatPath(osioki, osioki->charaId), 0x42C, (void *)1) ||
+        if (!LayoutRes_Load(s_interface_osioki_os_start_dat, 0x432, (int)1) ||
+            !LayoutRes_Load(s_interface_osioki_os_select_dat, 0x433, (int)1) ||
+            !LayoutRes_Load(s_interface_osioki_os_cur_dat, 0x434, (int)1) ||
+            !LayoutRes_Load(s_interface_osioki_os_filter_dat, 0x435, (int)1) ||
+            !LayoutRes_Load(s_interface_osioki_os_hp_all_dat, 0x437, (int)1) ||
+            !LayoutRes_Load((const char *)Osioki_MakeDatPath(osioki, osioki->charaId), 0x436, (int)1) ||
+            !LayoutRes_Load((const char *)Sg_MakeDatPath(osioki, osioki->charaId), 0x42C, (int)1) ||
             !ResTable_Add(s_interface_osioki_os_mot_mob, 0x433) || !ResTable_Add(s_interface_sg_sg_mot_mob, 0x42C) ||
             !TexBank_Load(s_interface_osioki_os_select_txb, 0x294, 0) ||
             !TexBank_Load((char *)Osioki_MakeTxbPath(osioki, osioki->charaId), 0x295, 0) ||
@@ -1018,7 +1018,7 @@ void Osioki_LoadAssets(Osioki *osioki)
     case 1:
         FileRef_Load((int)s_interface_osioki_msg_bin, (FileRef *)&g_OsiokiText.data, (int)&g_OsiokiText.size);
         FileRef_Set((PopupDialog *)&osioki->text, (int)g_OsiokiText.data, g_OsiokiText.size);
-        Sound_LoadBank((Sound *)g_Sound, 14);
+        Sound_LoadBank(g_Sound, 14);
         osioki->effectPack = File_Load(s_effect_field_ef_evt_Punish_efp, 0, 0, -1, 0, 0);
         EffectSystem_AddPack((int)osioki->effectPack, 1, 0);
         if (!EffectSystem_IsOpen()) {

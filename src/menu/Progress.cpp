@@ -63,7 +63,7 @@ void Progress_Update(Progress *progress)
     if (Progress_IsState((ScreenState *)state, Progress_UpdateMain_method) != 0) {
         Layout_Update(&progress->layout);
     }
-    ProgressParams *progressParams = ((ProgressParams *)&progress->params);
+    ProgressParams *progressParams = (&progress->params);
     if (progressParams->finished.v == 1)
         Progress_Close();
 }
@@ -74,7 +74,7 @@ void Progress_Draw(Progress *progress)
     if (result == 0) {
         return;
     }
-    Layout_Draw((Layout *)&progress->layout);
+    Layout_Draw(&progress->layout);
 }
 
 extern const ScreenStateFunc Progress_LoadPack_method;
@@ -84,7 +84,7 @@ int Progress_Ctor(Progress *progress, unsigned int kind)
 {
     Task_Ctor((Task *)progress, 0);
     progress->vtable = &Progress_vtable;
-    Layout_Init((Layout *)&progress->layout);
+    Layout_Init(&progress->layout);
     ProgressState_Ctor((StateOf<ProgressParams> *)&progress->state);
     progress->kind = kind;
     Task_AddChild(g_RootTask, (Task *)progress);
@@ -163,7 +163,7 @@ void Progress_LoadAssets(Progress *menu)
     case 0: {
         g_ProgressText.data = 0;
         g_ProgressText.size = 0;
-        if (!LayoutRes_Load(s_interface_progress_pro_all_dat, 0x443, (void *)1)) {
+        if (!LayoutRes_Load(s_interface_progress_pro_all_dat, 0x443, (int)1)) {
             Progress_SetState(&menu->state, Progress_Unload_method, 0);
         }
         if (!ResTable_Add(s_interface_progress_pgst_mot_mob, 0x443)) {

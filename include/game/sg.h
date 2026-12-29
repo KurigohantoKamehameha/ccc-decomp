@@ -1,6 +1,7 @@
 #ifndef GAME_SG_H
 #define GAME_SG_H
 
+#include "game/bool.h"
 #include "game/layout.h"
 #include "game/state_prop.h"
 #include "game/fade_rect.h"

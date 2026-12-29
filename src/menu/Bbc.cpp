@@ -23,7 +23,7 @@ void Bbc_LoadAssets(Advice *menu)
 {
     switch (menu->state.phase) {
     case 0: {
-        if (!LayoutRes_Load(s_interface_bbc_bbc_dat, 0x444, (void *)1)) {
+        if (!LayoutRes_Load(s_interface_bbc_bbc_dat, 0x444, (int)1)) {
             Advice_SetState(&menu->state, Bbc_Unload_method, 0);
             return;
         }

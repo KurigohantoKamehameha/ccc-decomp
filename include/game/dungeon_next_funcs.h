@@ -1,6 +1,8 @@
 #ifndef GAME_DUNGEON_NEXT_FUNCS_H
 #define GAME_DUNGEON_NEXT_FUNCS_H
 
+#include "game/bool.h"
+
 typedef struct DungeonNext DungeonNext;
 
 #ifdef __cplusplus

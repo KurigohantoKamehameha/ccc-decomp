@@ -1,6 +1,8 @@
 #ifndef GAME_SAVE_DIALOG_FUNCS_H
 #define GAME_SAVE_DIALOG_FUNCS_H
 
+#include "game/bool.h"
+
 typedef struct SaveDataParams SaveDataParams;
 typedef struct SaveDialog SaveDialog;
 

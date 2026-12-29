@@ -1,6 +1,7 @@
 #ifndef GAME_DEAD_END_H
 #define GAME_DEAD_END_H
 
+#include "game/bool.h"
 #include "game/byte_flag.h"
 #include "game/panel_surface.h"
 #include "game/state_prop.h"

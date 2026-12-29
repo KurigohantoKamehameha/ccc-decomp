@@ -1,6 +1,8 @@
 #ifndef GAME_BACKLOG_FUNCS_H
 #define GAME_BACKLOG_FUNCS_H
 
+#include "game/bool.h"
+
 typedef struct Backlog Backlog;
 
 #ifdef __cplusplus

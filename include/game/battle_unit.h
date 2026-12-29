@@ -1,6 +1,7 @@
 #ifndef GAME_BATTLE_UNIT_H
 #define GAME_BATTLE_UNIT_H
 
+#include "game/bool.h"
 #include "game/action.h"
 #include "game/flag_funcs.h"
 #include "game/vec.h"

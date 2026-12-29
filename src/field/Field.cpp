@@ -1049,7 +1049,7 @@ void Field_StartBattle(int player, int enemy, int p2, int p3, float angle)
     FieldScene_StartBattle((FieldScene *)scene, (Actor *)player, (Actor *)enemy, p2, p3, angle);
 }
 
-BattleParam Field_GetBattleParam(BattleParam *battleParam)
+BattleParam Field_GetBattleParam(void)
 {
     BattleParam param;
     int scene = Field_Get();

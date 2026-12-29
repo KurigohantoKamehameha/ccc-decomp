@@ -1,6 +1,8 @@
 #ifndef GAME_AREA_TITLE_FUNCS_H
 #define GAME_AREA_TITLE_FUNCS_H
 
+#include "game/bool.h"
+
 typedef struct AreaTitle AreaTitle;
 
 #ifdef __cplusplus

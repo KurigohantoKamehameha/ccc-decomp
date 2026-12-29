@@ -479,7 +479,7 @@ void BattleHud_DrawSevenDigits(int value, int origin, int y, unsigned int color,
     }
 }
 
-void BattleHud_OpenCmdPanel(BattleHud *hud, int kind, unsigned char restart, unsigned char skip, unsigned char on)
+void BattleHud_OpenCmdPanel(BattleHud *hud, int kind, bool restart, bool skip, bool on)
 {
     Battle *battle = Battle_Get();
     if (battle) {
@@ -1036,7 +1036,7 @@ void BattleHud_DrawDamage(BattleHud *hud)
 void BattleHud_LoadResult(BattleHud *hud)
 {
     TexBank_Load((char *)s_battle_interface_result_00_txb, 0x1F5, 0);
-    LayoutRes_Load(s_battle_interface_result_all_00_dat, 0x7D4, (void *)1);
+    LayoutRes_Load(s_battle_interface_result_all_00_dat, 0x7D4, (int)1);
     Layout_Setup(&hud->resultLayout, 0x7D4, 0x7D0, 0x1F5, 1, 1);
     int i;
     for (i = 0; i < 36; i++)
@@ -1921,7 +1921,7 @@ bool BattleHud_LoadVs(BattleHud *hud)
         return false;
     char path[256];
     sprintf(path, s_battle_interface_vs_btl_vs_dat);
-    LayoutRes_Load(path, 0x7DA, (void *)1);
+    LayoutRes_Load(path, 0x7DA, (int)1);
     sprintf(path, s_battle_interface_vs_btl_vs_mob);
     ResTable_Add(path, 0x7D2);
     sprintf(path, s_battle_interface_vs_btl_vs_txb);

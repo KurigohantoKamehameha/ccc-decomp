@@ -1,6 +1,7 @@
 #ifndef GAME_MAIN_MENU_H
 #define GAME_MAIN_MENU_H
 
+#include "game/bool.h"
 #include "game/layout.h"
 #include "game/state_prop.h"
 #include "game/panel_surface.h"

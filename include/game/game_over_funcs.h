@@ -1,6 +1,8 @@
 #ifndef GAME_GAME_OVER_FUNCS_H
 #define GAME_GAME_OVER_FUNCS_H
 
+#include "game/bool.h"
+
 typedef struct GameOver GameOver;
 
 #ifdef __cplusplus

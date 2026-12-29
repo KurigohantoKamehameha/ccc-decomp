@@ -1,6 +1,7 @@
 #ifndef GAME_LAYOUT_FUNCS_H
 #define GAME_LAYOUT_FUNCS_H
 
+#include "game/bool.h"
 #include "game/layout.h"
 #include "game/script_state.h"
 #include "game/mob_part.h"
@@ -21,18 +22,10 @@ typedef struct LayoutRes {
 extern "C" {
 #endif
 
-#ifdef LAYOUT_BOOL
 bool Layout_ShowPart(Layout *l, int part, bool show);
-bool Layout_ShowPartImage(Layout *l, int part, unsigned char show);
+bool Layout_ShowPartImage(Layout *l, int part, bool show);
 bool Layout_CreateMob(Layout *l, int id, int packId);
 bool Layout_CreateMobFromScript(Layout *l, Script *script, int packId);
-#else
-unsigned char Layout_ShowPart(Layout *l, int part, unsigned char show);
-unsigned char Layout_ShowPartImage(Layout *l, int part, unsigned char show);
-unsigned char Layout_CreateMob(Layout *l, int id, int packId);
-unsigned char Layout_CreateMobFromScript(Layout *l, Script *script, int packId);
-#endif
-
 int Mob_GetFlags(Mob *mob);
 void Mob_Delete(Mob *mob);
 void Mob_SetTime(Mob *mob, int time);
@@ -77,11 +70,11 @@ void Layout_Draw(Layout *l);
 void Layout_Update(Layout *l);
 void Layout_Setup(Layout *l, int id, int packId, int bank, unsigned char reset, unsigned char shared);
 void Layout_DrawText(Layout *l, const Vec2 *pos, const Vec2 *size, const char *text, unsigned int color, int limit, unsigned int priority);
-void Layout_PlayMotion(Layout *l, int motion, unsigned char restart, unsigned char loop);
-void Layout_TryPlayMotion(Layout *l, int motion, unsigned char restart, unsigned char loop);
-int Layout_IsMotionStop(Layout *l);
-int Layout_IsMotionStopAt(Layout *l, int motion);
-void Layout_ShowPartNamed(Layout *l, const char *name, unsigned char show);
+void Layout_PlayMotion(Layout *l, int motion, bool restart, bool loop);
+void Layout_TryPlayMotion(Layout *l, int motion, bool restart, bool loop);
+bool Layout_IsMotionStop(Layout *l);
+bool Layout_IsMotionStopAt(Layout *l, int motion);
+void Layout_ShowPartNamed(Layout *l, const char *name, bool show);
 int Layout_SetPart(Layout *l, int part, int image);
 int Layout_SetPartNamed(Layout *l, const char *name, int image);
 void Layout_GetPartPos(Layout *l, int part, Vec2 *pos);
@@ -104,7 +97,7 @@ void Layout_SkipToEnd(Layout *l);
 void Layout_ReverseMotion(Layout *l);
 void Layout_SetStep(Layout *l, int step);
 void Layout_ResetStep(Layout *l);
-void Layout_ShowPartImageNamed(Layout *l, const char *name, unsigned char show);
+void Layout_ShowPartImageNamed(Layout *l, const char *name, bool show);
 int Layout_SetPartSlot(Layout *l, int part, int image, int index);
 int Layout_SetPartSlotNamed(Layout *l, const char *name, int image, int index);
 int Layout_ClearPartImage(Layout *l, int part);

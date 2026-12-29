@@ -26,7 +26,7 @@ extern char s_dungeon_damage_dat[];
 
 void DungeonDamage_Open(void)
 {
-    LayoutRes_Load(s_dungeon_damage_dat, 0x3F, (void *)5);
+    LayoutRes_Load(s_dungeon_damage_dat, 0x3F, (int)5);
     Mob_SetFrame(LayoutRes_Get(0x3F, 1), 0x19);
     DungeonDamage *damage = 0;
     DungeonDamage *memory = (DungeonDamage *)Mem_New(sizeof(DungeonDamage));
@@ -68,7 +68,7 @@ void DungeonDamage_Show(Vec3WA *p0, int p1, int p2, int p3, int p4)
     if (g_DungeonDamage == 0) {
         return;
     }
-    DungeonDamage_Add((DungeonDamage *)g_DungeonDamage, p0, p1, p2, p3, p4, p2, p3);
+    DungeonDamage_Add(g_DungeonDamage, p0, p1, p2, p3, p4, p2, p3);
 }
 
 void DungeonDamage_Dtor(DungeonDamage *dungeonDamage, int f)
@@ -98,7 +98,7 @@ void DungeonDamage_LoadAssets(DungeonDamage *dungeonDamage)
         *dungeonDamage->slots[i].mob->packs = 0x14;
         Mob_SetPriority(dungeonDamage->slots[i].mob->layout, 0);
     }
-    Task_AddChild((Task *)g_RootTask, (Task *)dungeonDamage);
+    Task_AddChild(g_RootTask, (Task *)dungeonDamage);
     Task_SetPriority((Task *)dungeonDamage, 7);
 }
 
@@ -182,7 +182,7 @@ void DungeonDamage_Draw(DungeonDamage *dungeonDamage)
             len = 4;
         j = 0;
         for (idx = 4 - len; idx < 4; idx++) {
-            MobPart *part = &((MobPart *)((MobLayout *)dungeonDamage->slots[i].mob->layout)->parts)[idx];
+            MobPart *part = &(((MobLayout *)dungeonDamage->slots[i].mob->layout)->parts)[idx];
             float x = dungeonDamage->slots[i].x + part->mtx[12] + 16.0f;
             float y = dungeonDamage->slots[i].y + part->mtx[13] + 16.0f - 32.0f;
             unsigned int col = (part->color.rgba[3] << 24) | (((dungeonDamage->slots[i].color >> 16) & 0xFF) << 16) |

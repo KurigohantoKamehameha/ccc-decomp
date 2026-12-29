@@ -45,7 +45,7 @@ void AreaTitle_Update(AreaTitle *areaTitle)
     switch (areaTitle->state) {
     case 0:
         sprintf(areaTitle->name, "%sloca_%02d.txb", "interface/dungeon/", areaTitle->index + 1);
-        if (!LayoutRes_Load("interface/dungeon/are_title.dat", 0x3C, (void *)1) ||
+        if (!LayoutRes_Load("interface/dungeon/are_title.dat", 0x3C, (int)1) ||
             !ResTable_Add("interface/dungeon/location.mob", 0x15) || !TexBank_Load(areaTitle->name, 0x115, 0)) {
             areaTitle->state = 2;
             break;
@@ -78,7 +78,7 @@ AreaTitle *AreaTitle_Ctor(AreaTitle *title, int index)
     title->state = 0;
     title->index = index;
     memset(title->name, 0, sizeof(title->name));
-    Task_AddChild((Task *)g_RootTask, (Task *)title);
+    Task_AddChild(g_RootTask, (Task *)title);
     Task_SetPriority((Task *)title, 7);
     return title;
 }

@@ -39,7 +39,7 @@ void Poem_LoadAssets(Poem *poem)
     int k;
     int on;
     FadeRect_FadeIn((FadeRect *)poem->fade);
-    Sound_LoadBank((Sound *)g_Sound, 0xB);
+    Sound_LoadBank(g_Sound, 0xB);
     poem->effectPacks[0] = File_Load("effect/field/ef050060.efc", 0, 0, -1, 0, 0);
     on = 1;
     EffectSystem_AddPack((int)poem->effectPacks[0], 1, 0);
@@ -53,7 +53,7 @@ void Poem_LoadAssets(Poem *poem)
     anm = (char *)Poem_MakeMobPath(poem);
     tex = (char *)Poem_MakeTxbPath(poem);
     texid = Poem_GetTextId(poem);
-    if (!LayoutRes_Load("interface/poem/cpt_title.dat", 0x40E, (void *)1) || !LayoutRes_Load(lay, 0x40F, (void *)1) ||
+    if (!LayoutRes_Load("interface/poem/cpt_title.dat", 0x40E, (int)1) || !LayoutRes_Load(lay, 0x40F, (int)1) ||
         !ResTable_Add("interface/poem/cpt_title.mob", 0x418) || !ResTable_Add(anm, 0x419) ||
         !TexBank_Load(tex, texid, 0))
         return;
@@ -74,7 +74,7 @@ void Poem_LoadAssets(Poem *poem)
         poem->step = 0;
         poem->finished = on;
     }
-    Task_AddChild((Task *)g_RootTask, (Task *)poem);
+    Task_AddChild(g_RootTask, (Task *)poem);
     Task_SetPriority((Task *)poem, 7);
 }
 }

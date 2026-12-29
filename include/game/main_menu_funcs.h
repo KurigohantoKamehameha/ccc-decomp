@@ -1,6 +1,7 @@
 #ifndef GAME_MAIN_MENU_FUNCS_H
 #define GAME_MAIN_MENU_FUNCS_H
 
+#include "game/bool.h"
 #include "game/screen_state.h"
 
 typedef struct MainMenuView MainMenuView;
@@ -30,7 +31,7 @@ void MainMenu_InitWidgets(Layout *widgets);
 int MainMenu_IsLeaveDone(MainMenu *menu);
 int MainMenu_IsReturnDone(MainMenu *menu);
 unsigned char MainMenu_IsSaveFinished(void);
-int MainMenu_LoadAssets(void);
+bool MainMenu_LoadAssets(void);
 char *MainMenu_MakeSgPakName(AssetSelection *assetSelection);
 char *MainMenu_MakeSgTxbPath(AssetSelection *assetSelection);
 void MainMenu_PlayLeave(Layout *set);

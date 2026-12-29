@@ -1,6 +1,8 @@
 #ifndef GAME_DEMO_SCENE_FUNCS_H
 #define GAME_DEMO_SCENE_FUNCS_H
 
+#include "game/bool.h"
+
 typedef struct DemoScene DemoScene;
 
 #ifdef __cplusplus

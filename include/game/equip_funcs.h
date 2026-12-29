@@ -1,6 +1,8 @@
 #ifndef GAME_EQUIP_FUNCS_H
 #define GAME_EQUIP_FUNCS_H
 
+#include "game/bool.h"
+
 typedef struct EquipEntry EquipEntry;
 typedef struct EquipMenu EquipMenu;
 typedef struct EquipParam EquipParam;
@@ -41,7 +43,7 @@ void Equip_LoadAssets(EquipMenu *menu);
 void Equip_ReleasePack(void);
 void Equip_RequestPack(void);
 int Equip_SetSlot0(int equip0Category, int equip0Id);
-int Equip_SetSlot1(int equip1Category, int equip1Id);
+bool Equip_SetSlot1(int equip1Category, int equip1Id);
 int Equip_TrySetSlot0(EquipParam *equip);
 int Equip_TrySetSlot1(EquipParam *equip);
 void Equip_Unload(EquipMenu *menu);

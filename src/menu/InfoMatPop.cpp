@@ -50,10 +50,10 @@ extern const ScreenStateFunc InfoMatPop_UpdateOpen_method;
 
 unsigned char InfoMatPop_LoadAssets(void)
 {
-    AssetBuffer *assets = ((AssetBuffer *)&g_InfoMatPopText);
-    ((AssetBuffer *)&g_InfoMatPopText)->data = 0;
+    AssetBuffer *assets = (&g_InfoMatPopText);
+    (&g_InfoMatPopText)->data = 0;
     assets->size = 0;
-    if (!LayoutRes_Load(s_interface_infomatpop_0000_dat, 0x412, (void *)1))
+    if (!LayoutRes_Load(s_interface_infomatpop_0000_dat, 0x412, (int)1))
         return 0;
     LayoutRes_CenterScripts(0x412);
     if (!ResTable_Add(s_interface_infomatpop_0000_mob, 0x412))
@@ -248,7 +248,7 @@ InfoMatPop *InfoMatPop_Ctor(InfoMatPop *menu, int kind, int selection, int arg)
         }
     }
 
-    Task_AddChild((Task *)g_RootTask, (Task *)menu);
+    Task_AddChild(g_RootTask, (Task *)menu);
     Task_SetPriority((Task *)menu, 7);
     InfoMatPop_SetState((ScreenState *)sequence, InfoMatPop_UpdateOpen_method, 0);
     return menu;
@@ -627,9 +627,9 @@ void InfoMatPop_Update(InfoMatPop *infoMatPop)
     LayoutColor b = Layout_GetPartColorNamed(lay, s_mtx_lv_01);
     for (int i = 0; i < infoMatPop->iconCount; i++) {
         if (i == infoMatPop->iconCount - 1)
-            SetAlpha((Surface *)&infoMatPop->icons[i], b.word);
+            SetAlpha(&infoMatPop->icons[i], b.word);
         else
-            SetAlpha((Surface *)&infoMatPop->icons[i], a.word);
+            SetAlpha(&infoMatPop->icons[i], a.word);
         (*(Vec2WA *)&infoMatPop->icons[i]) = pos;
         pos.x += 14.0f;
     }

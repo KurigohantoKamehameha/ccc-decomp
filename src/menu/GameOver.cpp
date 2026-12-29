@@ -37,8 +37,8 @@ void GameOver_LoadAssets(void)
     position[2] = 0.0f;
 
     TexBank_Load(s_interface_gameover_gov_00_txb, 0x114, 0);
-    LayoutRes_Load(s_interface_gameover_gov_00_dat, 0x3D, (void *)1);
-    LayoutRes_Load(s_interface_gameover_gov_loop_00_dat, 0x3E, (void *)1);
+    LayoutRes_Load(s_interface_gameover_gov_00_dat, 0x3D, (int)1);
+    LayoutRes_Load(s_interface_gameover_gov_loop_00_dat, 0x3E, (int)1);
     ResTable_Add(s_interface_gameover_gov_mot_mob, 0x1A);
 
     layout = (void *)LayoutRes_Get(0x3D, 1);
@@ -142,22 +142,22 @@ void GameOver_Dtor(GameOver *over, int f)
 void GameOver_SetupLayout(GameOver *gameOver)
 {
     FileBuf_Load(&gameOver->text, (int)s_interface_gameover_gov_bin);
-    gameOver->mob = Mob_CreateOrFail(1, (Script *)LayoutRes_Get(0x3D, 1), -1, 0, 0);
+    gameOver->mob = Mob_CreateOrFail(1, LayoutRes_Get(0x3D, 1), -1, 0, 0);
     gameOver->mob->packs[0] = 0x1A;
-    int part = Mob_FindPart((Script *)gameOver->mob->layout, s_cgr_01);
-    Mob_SetPartPriority((Script *)gameOver->mob->layout, part, 0xE);
-    part = Mob_FindPart((Script *)gameOver->mob->layout, s_cgr_02);
-    Mob_SetPartPriority((Script *)gameOver->mob->layout, part, 0xE);
-    gameOver->loadMob = Mob_CreateOrFail(1, (Script *)LayoutRes_Get(0x3E, 1), -1, 0, 0);
+    int part = Mob_FindPart(gameOver->mob->layout, s_cgr_01);
+    Mob_SetPartPriority(gameOver->mob->layout, part, 0xE);
+    part = Mob_FindPart(gameOver->mob->layout, s_cgr_02);
+    Mob_SetPartPriority(gameOver->mob->layout, part, 0xE);
+    gameOver->loadMob = Mob_CreateOrFail(1, LayoutRes_Get(0x3E, 1), -1, 0, 0);
     gameOver->loadMob->packs[0] = 0x1A;
     gameOver->step = 0;
     gameOver->state = 0;
-    part = Mob_FindPart((Script *)gameOver->loadMob->layout, s_csr_00);
+    part = Mob_FindPart(gameOver->loadMob->layout, s_csr_00);
     if (part != -1) {
-        Mob_SetPartFrame((Script *)gameOver->loadMob->layout, part, 0x134);
-        Mob_SetPartImage((Script *)gameOver->loadMob->layout, part, 0, 0x134000F);
+        Mob_SetPartFrame(gameOver->loadMob->layout, part, 0x134);
+        Mob_SetPartImage(gameOver->loadMob->layout, part, 0, 0x134000F);
     }
-    Task_AddChild((Task *)g_RootTask, (Task *)gameOver);
+    Task_AddChild(g_RootTask, (Task *)gameOver);
     Task_SetPriority((Task *)gameOver, 7);
 }
 

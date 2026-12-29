@@ -1,6 +1,7 @@
 #ifndef GAME_TASK_FUNCS_H
 #define GAME_TASK_FUNCS_H
 
+#include "game/bool.h"
 #include "game/screen_state.h"
 
 enum TaskSlotId {

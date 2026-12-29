@@ -188,7 +188,7 @@ void Layout_Draw(Layout *layout)
         LayoutMob_Draw(layout->mob, layout->pos.x, layout->pos.y);
 }
 
-void Layout_PlayMotion(Layout *layout, int motion, unsigned char restart, unsigned char loop)
+void Layout_PlayMotion(Layout *layout, int motion, bool restart, bool loop)
 {
     Mob *mob = layout->mob;
     if (mob) {
@@ -205,7 +205,7 @@ void Layout_PlayMotion(Layout *layout, int motion, unsigned char restart, unsign
     }
 }
 
-void Layout_TryPlayMotion(Layout *layout, int motion, unsigned char restart, unsigned char loop)
+void Layout_TryPlayMotion(Layout *layout, int motion, bool restart, bool loop)
 {
     if (layout->mob) {
         Layout_PlayMotion(layout, motion, restart, loop);
@@ -229,7 +229,7 @@ int Layout_IsPlayingMotion(Layout *layout, int motion)
     return 0;
 }
 
-int Layout_IsMotionStop(Layout *layout)
+bool Layout_IsMotionStop(Layout *layout)
 {
     if (!layout->mob)
         return 0;
@@ -238,7 +238,7 @@ int Layout_IsMotionStop(Layout *layout)
     return 1;
 }
 
-int Layout_IsMotionStopAt(Layout *layout, int motion)
+bool Layout_IsMotionStopAt(Layout *layout, int motion)
 {
     if (motion == layout->motion)
         return Layout_IsMotionStop(layout);
@@ -283,12 +283,12 @@ void Layout_ResetStep(Layout *layout)
     layout->mob->step = layout->step;
 }
 
-void Layout_ShowPartImageNamed(Layout *layout, const char *name, unsigned char show)
+void Layout_ShowPartImageNamed(Layout *layout, const char *name, bool show)
 {
     Layout_ShowPartImage(layout, Layout_FindPart(layout, name), show);
 }
 
-void Layout_ShowPartNamed(Layout *layout, const char *name, unsigned char show)
+void Layout_ShowPartNamed(Layout *layout, const char *name, bool show)
 {
     Layout_ShowPart(layout, Layout_FindPart(layout, name), show);
 }
@@ -1104,7 +1104,7 @@ void Layout_Update(Layout *layout)
     }
 }
 
-unsigned char Layout_CreateMob(Layout *layout, int id, int packId)
+bool Layout_CreateMob(Layout *layout, int id, int packId)
 {
     Script *script = LayoutRes_Get(id, 1);
     if (!script)

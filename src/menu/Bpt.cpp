@@ -1,3 +1,5 @@
+#include "game/tex_ref.h"
+#include "game/tex_bank_funcs.h"
 #include "game/bpt.h"
 #include "game/actor_funcs.h"
 #include "game/bpt_funcs.h"
@@ -138,7 +140,6 @@ struct Image {
 };
 
 extern "C" {
-Image *TexBank_GetImage(int);
 }
 
 inline void Draw(Bpt *s, int tex, float x, float y)
@@ -160,21 +161,21 @@ void Bpt_Draw(Bpt *bpt)
 
     int w = TexBank_GetImage(0x1210000)->width - 5;
     w += TexBank_GetImage(0x1210001)->width * bpt->tileCount;
-    Image *center = TexBank_GetImage(0x1210002);
+    Image *center = (Image *)TexBank_GetImage(0x1210002);
     w += center->width;
     w -= 5;
     w /= 2;
     float x = (float)(center->halfWidth - w + 240);
     float y = (float)(center->halfHeight + 192);
-    Image *image = TexBank_GetImage(0x1210000);
+    Image *image = (Image *)TexBank_GetImage(0x1210000);
     Draw(bpt, 0x1210000, x, y);
     int off = (int)((float)image->width * 0.75f - 2.0f);
-    im = TexBank_GetImage(0x1210001);
+    im = (Image *)TexBank_GetImage(0x1210001);
     for (int i = 0; i < bpt->tileCount; i++) {
         Draw(bpt, 0x1210001, x + (float)off, y);
         off += im->width;
     }
-    Image *right = TexBank_GetImage(0x1210002);
+    Image *right = (Image *)TexBank_GetImage(0x1210002);
     Draw(bpt, 0x1210002, (float)(off - w + right->halfWidth + 240), (float)(right->halfHeight + 192));
     Text_Draw(x + 20.0f, y + 5.0f, 1.0f, 1.0f, -1, -1, ((const char *)bpt->text), 0, (bpt->alpha << 24) | 0xD9FDFF, 0,
         0x200000, 0, 0, 0, 0);

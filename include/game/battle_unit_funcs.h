@@ -1,6 +1,8 @@
 #ifndef GAME_BATTLE_UNIT_FUNCS_H
 #define GAME_BATTLE_UNIT_FUNCS_H
 
+#include "game/bool.h"
+
 typedef struct Actor Actor;
 typedef struct Action Action;
 typedef struct Effect Effect;
@@ -11,6 +13,7 @@ typedef struct UnitPattern UnitPattern;
 typedef struct Vec3 Vec3;
 
 #ifdef __cplusplus
+#include "game/hit_effect_params.h"
 extern "C" {
 #endif
 int BattleUnit_ActionVoiceIf(BattleUnit *unit, int mode, int p2);
@@ -85,7 +88,7 @@ void BattleUnit_PlayHitEffect(BattleUnit *state);
 void BattleUnit_PlayMotion(BattleUnit *unit, int id, int mode);
 int BattleUnit_PlayStateMotion(BattleUnit *unit, unsigned int k);
 int BattleUnit_PlayVoice(BattleUnit *unit, int kind, int x);
-void BattleUnit_PrepareHit(BattleUnit *unit, int unused, unsigned char flag, int slot, int kind);
+void BattleUnit_PrepareHit(BattleUnit *unit, int unused, bool flag, int slot, int kind);
 void BattleUnit_QueueActionVoice(BattleUnit *unit, int frame, int b, int cond);
 void BattleUnit_QueueBlink(BattleUnit *unit, int a, int b, int c);
 void BattleUnit_QueueBloom(BattleUnit *unit, int frame, int b, int c, int d, int e, int cond);
@@ -181,7 +184,9 @@ void BattleUnit_StartFadeOnDeath(BattleUnit *battleUnit, unsigned char on, int v
 int BattleUnit_StartFieldFade(BattleUnit *unit, int a, int b, int c);
 unsigned int BattleUnit_StartFov(BattleUnit *unit, float fov, int fovFrames, int param_4);
 int BattleUnit_StartFreeze(BattleUnit *unit, int freezeFrames, int p2);
-void BattleUnit_StartHitEffect(BattleUnit *battleUnit, void *p1Arg);
+#ifdef __cplusplus
+void BattleUnit_StartHitEffect(BattleUnit *unit, HitEffectParams params);
+#endif
 void BattleUnit_StartMotionCamera(BattleUnit *unit, int arg1);
 int BattleUnit_StartRoll(BattleUnit *unit, float roll, int rollFrames, int param_4);
 int BattleUnit_StartScreenFade(BattleUnit *unit, int a, int b, int c, int mode, int k);
@@ -195,8 +200,8 @@ int BattleUnit_StepMove(BattleUnit *unit, int mode, int n);
 void BattleUnit_SuspendStub(BattleUnit *battleUnit);
 int BattleUnit_TakeHit(BattleUnit *owner);
 int BattleUnit_TakeSkillHit(BattleUnit *unit);
-void BattleUnit_TickEffects(BattleUnit *unit, int p1);
-void BattleUnit_TickSeals(BattleUnit *unit, unsigned char phase);
+void BattleUnit_TickEffects(BattleUnit *unit, bool side);
+void BattleUnit_TickSeals(BattleUnit *unit, bool phase);
 void BattleUnit_TickStun(BattleUnit *unit, unsigned char all);
 void BattleUnit_Update(BattleUnit *unit);
 void BattleUnit_UpdateEffects(BattleUnit *unit);

@@ -1,6 +1,7 @@
 #ifndef GAME_SKILL_SET_H
 #define GAME_SKILL_SET_H
 
+#include "game/bool.h"
 #include "game/save.h"
 
 static inline bool UsesSkillSet(int character)

@@ -1,6 +1,8 @@
 #ifndef GAME_LAYOUT_MOB_FUNCS_H
 #define GAME_LAYOUT_MOB_FUNCS_H
 
+#include "game/bool.h"
+
 typedef struct Mob Mob;
 typedef struct Vec4 Vec4;
 

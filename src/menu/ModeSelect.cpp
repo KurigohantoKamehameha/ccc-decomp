@@ -56,7 +56,7 @@ int ModeSelect_Ctor(int menu)
     PopupDialog_CtorEx(menu + 0xc0, 2, 1);
     *(unsigned int *)(menu + 0x48) = 0;
     *(unsigned int *)(menu + 500) = 1;
-    Task_AddChild((Task *)g_RootTask, (Task *)menu);
+    Task_AddChild(g_RootTask, (Task *)menu);
     ModeSelect_LoadAssets((ModeSelect *)menu);
     g_ModeSelect = (ModeSelect *)menu;
     return menu;
@@ -72,7 +72,7 @@ void ModeSelect_LoadAssets(ModeSelect *menu)
 
     FileBuf_Load(&menu->text, (int)s_interface_modeselect_modeselect_bin);
     TexBank_Load((char *)s_interface_modeselect_modeselect_txb, 0x105, 0);
-    LayoutRes_Load(s_interface_modeselect_modeselect_00_dat, 0x4B, (void *)1);
+    LayoutRes_Load(s_interface_modeselect_modeselect_00_dat, 0x4B, (int)1);
     int motion = 0x22;
     ResTable_Add(s_interface_modeselect_0000_mob, 0x22);
     Mob_MoveRootParts(LayoutRes_Get(0x4B, 1), (const Vec3A *)position);
@@ -81,27 +81,27 @@ void ModeSelect_LoadAssets(ModeSelect *menu)
     Mob_SetPartFlags(LayoutRes_Get(0x4B, 1), 0x200);
     void *layout = LayoutRes_Get(0x4B, 1);
     menu->mob = Mob_CreateOrFail(1, (Script *)layout, -1, 0, 0);
-    *((Mob *)menu->mob)->packs = motion;
+    *menu->mob->packs = motion;
 
     Layout *scene = &menu->indicator;
     MenuIndicator_Init(scene);
     Layout_SetPriority(scene, 0xB);
     Layout_SetLayer(scene, 0);
 
-    int part = Mob_FindPart((Script *)(((Mob *)menu->mob)->layout), s_shar_32x32);
+    int part = Mob_FindPart((menu->mob->layout), s_shar_32x32);
     if (part != -1) {
-        Mob_SetPartFrame((Script *)(((Mob *)menu->mob)->layout), part, 0x134);
-        Mob_SetPartImage((Script *)(((Mob *)menu->mob)->layout), part, 0, 0x134000C);
+        Mob_SetPartFrame((menu->mob->layout), part, 0x134);
+        Mob_SetPartImage((menu->mob->layout), part, 0, 0x134000C);
     }
-    part = Mob_FindPart((Script *)(((Mob *)menu->mob)->layout), s_mode_ttl02);
+    part = Mob_FindPart((menu->mob->layout), s_mode_ttl02);
     if (part != -1) {
-        Mob_SetPartFrame((Script *)(((Mob *)menu->mob)->layout), part, 0x134);
-        Mob_SetPartImage((Script *)(((Mob *)menu->mob)->layout), part, 0, 0x134000C);
+        Mob_SetPartFrame((menu->mob->layout), part, 0x134);
+        Mob_SetPartImage((menu->mob->layout), part, 0, 0x134000C);
     }
-    part = Mob_FindPart((Script *)(((Mob *)menu->mob)->layout), s_shar_icon);
+    part = Mob_FindPart((menu->mob->layout), s_shar_icon);
     if (part != -1) {
-        Mob_SetPartFrame((Script *)(((Mob *)menu->mob)->layout), part, 0x134);
-        Mob_SetPartImage((Script *)(((Mob *)menu->mob)->layout), part, 0, 0x1340011);
+        Mob_SetPartFrame((menu->mob->layout), part, 0x134);
+        Mob_SetPartImage((menu->mob->layout), part, 0, 0x1340011);
     }
 }
 
@@ -139,17 +139,17 @@ void ModeSelect_Draw(ModeSelect *select)
         }
         if (tbl) {
             for (i = 0; i < n; i++) {
-                int part = Mob_FindPart((Script *)(((Mob *)select->mob)->layout), (const char *)tbl[i]);
+                int part = Mob_FindPart((select->mob->layout), (const char *)tbl[i]);
                 if (part != -1) {
-                    xc = LayoutColor(Mob_GetPartColor((Script *)(((Mob *)select->mob)->layout), part));
+                    xc = LayoutColor(Mob_GetPartColor((select->mob->layout), part));
                     xc.rgba[0] = 0xD;
                     xc.rgba[1] = 0x30;
                     xc.rgba[2] = 0x48;
-                    Mob_SetPartColor((Script *)(((Mob *)select->mob)->layout), part, xc);
+                    Mob_SetPartColor((select->mob->layout), part, xc);
                 }
             }
         }
-        Mob_Draw((Script *)(((Mob *)select->mob)->layout), 0, 0, 0);
+        Mob_Draw((select->mob->layout), 0, 0, 0);
         MenuIndicator_Draw(&select->indicator);
         PopupDialog_Draw(((char *)&select->dialog));
         ModeSelect_DrawText(select);
@@ -165,18 +165,17 @@ inline void tint(ModeSelect *self, LayoutColor c)
 
 void ModeSelect_DrawText(ModeSelect *card)
 {
-    int part = Mob_FindPart(((ModeSelect *)card)->mob->layout, s_font_00_3);
+    int part = Mob_FindPart(card->mob->layout, s_font_00_3);
     if (part == -1) {
         return;
     }
-    LayoutColor color = Mob_GetPartColor(((ModeSelect *)card)->mob->layout, part);
-    tint((ModeSelect *)card, color);
+    LayoutColor color = Mob_GetPartColor(card->mob->layout, part);
+    tint(card, color);
     Vec2A pos;
-    Mob_GetPartPos(((ModeSelect *)card)->mob->layout, part, &pos);
+    Mob_GetPartPos(card->mob->layout, part, &pos);
     float x = pos.x;
     float y = pos.y;
     const float scale = 1.0f;
-    Text_Draw(x, y, scale, scale, 15, 0x12,
-        (const char *)Chunk_Find((char *)&((ModeSelect *)card)->text, ((ModeSelect *)card)->difficulty), 0, color.word,
-        0, 0x200000, 0, 0xB, 0, 0);
+    Text_Draw(x, y, scale, scale, 15, 0x12, (const char *)Chunk_Find((char *)&card->text, card->difficulty), 0,
+        color.word, 0, 0x200000, 0, 0xB, 0, 0);
 }

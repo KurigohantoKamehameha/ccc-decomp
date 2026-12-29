@@ -363,8 +363,6 @@ void Actor_SetRotationVec(Actor *actor, const AnyVec3 *rotation)
     Actor_SetRotY(actor, vector->y);
 }
 
-extern void *memcpy(void *, const void *, unsigned int);
-
 void Actor_SetRotation(Actor *actor, const AnyVec3 *rotation)
 {
     const Vec4 *angle = (const Vec4 *)rotation;
@@ -753,7 +751,7 @@ void Actor_AddHitId(Actor *actor, int v)
 
 void Actor_SetPosByName(Actor *self, const char *name, float speed, int flags)
 {
-    int id = Field_FindPoint((int)((void *)name));
+    int id = Field_FindPoint((int)name);
     int scratch;
 
     if (id != -1) {

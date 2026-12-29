@@ -1,3 +1,4 @@
+#include "game/mob.h"
 #include "game/gfx_funcs.h"
 #include "game/array_funcs.h"
 #include "game/actor.h"
@@ -989,14 +990,6 @@ void Actor_ApplyCostumeTextures(Actor *actor)
     }
 }
 
-union Out {
-    struct {
-        unsigned char r, g, b, a;
-    };
-
-    int v;
-};
-
 inline void Set(Actor *actor, int v)
 {
     actor->model.flags |= 0x80;
@@ -1009,7 +1002,7 @@ void Actor_UpdateTint(Actor *actor)
         int cur = ++actor->tintTime;
         int total = actor->tintLength;
         if (cur < total) {
-            Out c;
+            LayoutColor c;
             c.r = (unsigned)(actor->tintFrom >> 0 & 0xFF) +
                   (int)((actor->tintTo >> 0 & 0xFF) - (unsigned)(actor->tintFrom >> 0 & 0xFF)) / (float)total * cur;
             c.g = (unsigned)(actor->tintFrom >> 8 & 0xFF) +
@@ -1018,7 +1011,7 @@ void Actor_UpdateTint(Actor *actor)
                   (int)((actor->tintTo >> 16 & 0xFF) - (unsigned)(actor->tintFrom >> 16 & 0xFF)) / (float)total * cur;
             c.a = (unsigned)(actor->tintFrom >> 24 & 0xFF) +
                   (int)((actor->tintTo >> 24 & 0xFF) - (unsigned)(actor->tintFrom >> 24 & 0xFF)) / (float)total * cur;
-            Set(actor, c.v);
+            Set(actor, c.word);
         } else {
             if (actor->tintMode == 2)
                 actor->tintMode = 0;

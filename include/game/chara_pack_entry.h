@@ -1,6 +1,8 @@
 #ifndef GAME_CHARA_PACK_ENTRY_H
 #define GAME_CHARA_PACK_ENTRY_H
 
+#include "game/bool.h"
+
 typedef struct CharaPackVector {
     float x, y, z;
     int w;
@@ -33,16 +35,16 @@ typedef struct CharaPackInfo {
     int battleEnemyId;
     int scriptMarker;
     int params;
-    unsigned char player;
-    unsigned char quiet;
-    unsigned char force;
+    bool player;
+    bool quiet;
+    bool force;
     unsigned char ready;
     unsigned char positionDirty;
     unsigned char rotationDirty;
     unsigned char immediate;
     unsigned char fAF;
-    unsigned char altData;
-    unsigned char async;
+    bool altData;
+    bool async;
     char padB2[0xE];
 } CharaPackInfo;
 

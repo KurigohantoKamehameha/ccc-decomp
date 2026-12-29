@@ -61,8 +61,8 @@
 #include "game/vec_copy.h"
 
 extern "C" {
-extern void *g_MainMenuMotionCount;
-extern void *g_MainMenuSubMotionCount;
+extern int g_MainMenuMotionCount;
+extern int g_MainMenuSubMotionCount;
 extern const char *const g_MainMenuGaugeImages[3];
 extern const PartId g_MainMenuParts[11];
 extern const int g_Round1Triggers[2];
@@ -107,11 +107,11 @@ extern const char s_shar_no_01_00[1], s_shar_no_00_00[1], s_shar_no_00_02[1], s_
     s_main_trigger[1], s_main_sgno[1], s_main_sg1[1], s_main_sg2[1], s_main_sg3[1], s_main_cgr_01[1];
 }
 
-int MainMenu_LoadAssets(void)
+bool MainMenu_LoadAssets(void)
 {
     MainMenu_Unload();
-    if (LayoutRes_Load(s_interface_mainmenu_0000_dat, 0x41C, (void *)1) &&
-        LayoutRes_Load(s_interface_mainmenu_0001_dat, 0x41D, (void *)1) &&
+    if (LayoutRes_Load(s_interface_mainmenu_0000_dat, 0x41C, 1) &&
+        LayoutRes_Load(s_interface_mainmenu_0001_dat, 0x41D, 1) &&
         LayoutRes_Load(s_interface_mainmenu_i_cur_dat, 0x40A, g_MainMenuMotionCount) &&
         LayoutRes_Load(s_interface_mainmenu_i_back_dat, 0x40B, g_MainMenuSubMotionCount) &&
         ResTable_Add(s_interface_mainmenu_0000_mob, 0x41C) && ResTable_Add(s_interface_mainmenu_0001_mob, 0x41D) &&
@@ -1231,10 +1231,10 @@ void MainMenu_UpdateWidgets(Layout *widgets)
             Vec2A *point = &position;
             position.x = x;
             position.y = y;
-            unsigned char loop = 0;
+            bool loop = false;
             widget->pos = position;
             if (!(point->y < 120.0f))
-                loop = 1;
+                loop = true;
             Layout_PlayMotion(widget, 0, 1, loop);
         }
         ++index;

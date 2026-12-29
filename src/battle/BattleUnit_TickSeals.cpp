@@ -7,7 +7,7 @@ inline bool IsSealed(const BattleUnit *unit, int status)
     return (unit->statusMask & (1u << status)) != 0;
 }
 
-void BattleUnit_TickSeals(BattleUnit *unit, unsigned char phase)
+void BattleUnit_TickSeals(BattleUnit *unit, bool phase)
 {
     if (!unit->statusMask)
         return;

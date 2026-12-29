@@ -1,6 +1,7 @@
 #ifndef GAME_TASK_INTERNAL_H
 #define GAME_TASK_INTERNAL_H
 
+#include "game/bool.h"
 #include "game/mem_funcs.h"
 #include "game/stl.h"
 

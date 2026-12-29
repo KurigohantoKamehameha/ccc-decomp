@@ -1,6 +1,8 @@
 #ifndef GAME_TITLE_SCENE_FUNCS_H
 #define GAME_TITLE_SCENE_FUNCS_H
 
+#include "game/bool.h"
+
 typedef struct TitleScene TitleScene;
 
 #ifdef __cplusplus

@@ -1,3 +1,4 @@
+#include "game/vfpu_funcs.h"
 #include "game/panel_surface.h"
 #include "game/option_menu.h"
 #include "game/layout.h"
@@ -14,7 +15,6 @@ extern "C" {
 
 extern const char *g_OptionBgParts[8], *g_OptionMenuShar32x3201Part;
 extern const char s_shar_csr_00_3[1], s_opt_csr_l[1];
-Pos2W Vfpu_Vec2Add(const Pos2W *, const Pos2W *);
 }
 
 inline void Tint(Layout *layout, LayoutColor c)

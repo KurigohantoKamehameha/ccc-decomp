@@ -1,35 +1,19 @@
 #include "game/array_funcs.h"
 #include "game/mem_funcs.h"
 #include "game/sg_entry_funcs.h"
+#include "game/sg_list.h"
 #include "game/sg_list_funcs.h"
 
-extern "C" {
-}
-
-struct GalleryList;
-
-struct E {
-    char pad[0x10];
-};
-
-struct S {
-    E e[9];
-    int f90[9];
-    int fB4[9];
-    void *fD8[9];
-    int fFC;
-};
-
-GalleryList *SgList_Ctor(void *s)
+GalleryList *SgList_Ctor(GalleryList *list)
 {
-    __vec_new((S *)s, 9, 0x10, SgEntry_Ctor);
-    ((S *)s)->fFC = 0;
+    __vec_new(list, 9, 0x10, SgEntry_Ctor);
+    list->count = 0;
     for (int i = 0; i < 9; i++) {
-        ((S *)s)->f90[i] = 9;
-        ((S *)s)->fB4[i] = 0xC;
-        ((S *)s)->fD8[i] = (void *)0x2580001;
+        list->ids[i] = 9;
+        list->variants[i] = 0xC;
+        list->images[i] = 0x2580001;
     }
-    return (GalleryList *)((S *)s);
+    return list;
 }
 
 void SgList_Dtor(void *p, int flag)

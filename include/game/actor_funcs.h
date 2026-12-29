@@ -1,6 +1,7 @@
 #ifndef GAME_ACTOR_FUNCS_H
 #define GAME_ACTOR_FUNCS_H
 
+#include "game/bool.h"
 #include "game/actor.h"
 #include "game/color.h"
 #include "game/mat4_axes.h"

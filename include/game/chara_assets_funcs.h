@@ -1,6 +1,8 @@
 #ifndef GAME_CHARA_ASSETS_FUNCS_H
 #define GAME_CHARA_ASSETS_FUNCS_H
 
+#include "game/bool.h"
+
 typedef struct CharacterAssets CharacterAssets;
 
 #ifdef __cplusplus

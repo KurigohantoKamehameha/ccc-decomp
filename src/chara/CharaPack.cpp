@@ -182,9 +182,8 @@ void CharaPack_UpdateAll(void)
     }
 }
 
-void CharaPack_Spawn(int a, int b, int character, int kind, int f, int g, unsigned char h, int i, int j, int k,
-    int variant, int m, int spawn, unsigned char o, unsigned char p, unsigned char immediate, unsigned char skipPack,
-    unsigned char s, unsigned char t)
+void CharaPack_Spawn(int a, int b, int character, int kind, int f, int g, bool h, int i, int j, int k, int variant,
+    int m, int spawn, bool o, bool p, bool immediate, bool skipPack, bool s, bool t)
 {
     for (int x = 0; x < 50; x++) {
         CharaPackEntry *entry = (CharaPackEntry *)&g_CharaPackEntries[x];
@@ -434,16 +433,16 @@ void CharaPack_SetScriptMarker(int id, int value)
     } while (i < 50);
 }
 
-unsigned char CharaPack_GetAltData(int id)
+bool CharaPack_GetAltData(int id)
 {
-    unsigned char result = 0;
+    bool result = 0;
     CharaPackEntry *entry = 0;
     int i = 0;
     CharaPackEntry *cursor = (CharaPackEntry *)(g_CharaPackEntries + i);
     do {
         entry = cursor;
         if (entry->fields.data && entry->fields.secondaryId == id) {
-            result = entry->fields.immediate;
+            result = *(bool *)&entry->fields.immediate;
             break;
         }
         ++i;

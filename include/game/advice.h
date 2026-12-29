@@ -1,6 +1,7 @@
 #ifndef GAME_ADVICE_H
 #define GAME_ADVICE_H
 
+#include "game/bool.h"
 #include "game/byte_flag.h"
 #include "game/layout.h"
 #include "game/state_prop.h"

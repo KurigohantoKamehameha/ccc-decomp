@@ -23,12 +23,12 @@ void SgDir_LoadAssets(SgDir *dir)
     if (dir->state.phase == 0) {
         g_SgDirText[0] = 0;
         g_SgDirText[1] = 0;
-        iVar1 = (int)LayoutRes_Load(s_interface_sg_dir_sg_dir_all_dat, 0x428, (void *)1);
+        iVar1 = (int)LayoutRes_Load(s_interface_sg_dir_sg_dir_all_dat, 0x428, (int)1);
         if (((iVar1 == 0) || (iVar1 = (int)ResTable_Add(s_interface_sg_dir_sg_dir_mot_mob, 0x428), iVar1 == 0)) ||
             (iVar1 = TexBank_Load(s_interface_sg_dir_sg_dir_txb, 0x266, 0), iVar1 == 0)) {
             SgDir_SetState(&dir->state, SgDir_Unload_method, 0);
         } else {
-            Sound_LoadBank((Sound *)g_Sound, 0xd);
+            Sound_LoadBank(g_Sound, 0xd);
             SgDir_SetState(&dir->state, SgDir_UpdateOpen_method, 0);
         }
     }

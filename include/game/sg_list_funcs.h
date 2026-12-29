@@ -7,9 +7,9 @@ typedef struct GalleryList GalleryList;
 #ifdef __cplusplus
 extern "C" {
 #endif
-GalleryList *SgList_Ctor(void *s);
+GalleryList *SgList_Ctor(GalleryList *list);
 void SgList_Dtor(void *p, int flag);
-void SgList_Get(GalleryList *out);
+GalleryList SgList_Get(void);
 AssetSelection SgList_GetCurrent(void);
 #ifdef __cplusplus
 }

@@ -118,7 +118,7 @@ void Equip_LoadAssets(EquipMenu *menu)
     case 0: {
         g_EquipText.data = 0;
         g_EquipText.size = 0;
-        if (!LayoutRes_Load(s_interface_equip_equip_all_00_dat, 0x413, (void *)1)) {
+        if (!LayoutRes_Load(s_interface_equip_equip_all_00_dat, 0x413, (int)1)) {
             Task_SetState(&menu->state, Equip_Unload_method, 0);
         }
         if (!ResTable_Add(s_interface_equip_0000_mob, 0x413)) {
@@ -176,7 +176,7 @@ int Equip_CountOwnedValid(void)
 
 int Equip_ListOwned(EquipEntry *out, int max, int skip)
 {
-    if (!((EquipEntry *)out) || max <= 0)
+    if (!(out) || max <= 0)
         return 0;
     int n = 0;
     int count = Equip_CountOwned();
@@ -186,8 +186,8 @@ int Equip_ListOwned(EquipEntry *out, int max, int skip)
             continue;
         if (--skip >= 0)
             continue;
-        ((EquipEntry *)out)[n].param = *equip;
-        ((EquipEntry *)out)[n].count = Equip_GetOwnedCount((EquipParam *)equip);
+        out[n].param = *equip;
+        out[n].count = Equip_GetOwnedCount(equip);
         if (++n >= max)
             break;
     }

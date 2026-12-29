@@ -32,13 +32,13 @@ void Advice_LoadAssets(Advice *advice)
     pos[1] = 136.0f;
     pos[2] = 0.0f;
     TexBank_Load(s_interface_advice_0000_txb, 0x10A, 0);
-    LayoutRes_Load(s_interface_advice_adv_all_dat, 0x46, (void *)1);
+    LayoutRes_Load(s_interface_advice_adv_all_dat, 0x46, (int)1);
     mode = 0x1E;
     ResTable_Add(s_interface_advice_0000_mob, 0x1E);
     Mob_MoveRootParts((Script *)(void *)LayoutRes_Get(0x46, 1), (const Vec3A *)pos);
     Mob_SetFrame((Script *)(void *)LayoutRes_Get(0x46, 1), 0x10A);
     Mob_SetPriority((Script *)(void *)LayoutRes_Get(0x46, 1), 11);
-    Mob *task = (Mob *)Mob_CreateOrFail(1, (Script *)(void *)LayoutRes_Get(0x46, 1), -1, 0, 0);
+    Mob *task = Mob_CreateOrFail(1, (Script *)(void *)LayoutRes_Get(0x46, 1), -1, 0, 0);
     advice->mob = task;
     *task->packs = mode;
 }
@@ -91,7 +91,7 @@ void Advice_Update(Advice *advice)
     if (Advice_IsState((ScreenState *)state, Advice_UpdateMotion_method) != 0) {
         Layout_Update(&advice->layout);
     }
-    AdviceParams *adviceParams = ((AdviceParams *)&advice->params);
+    AdviceParams *adviceParams = (&advice->params);
     if (adviceParams->finished.v == 1)
         Advice_Close();
 }
@@ -102,7 +102,7 @@ void Advice_Draw(Advice *advice)
     if (result == 0) {
         return;
     }
-    Layout_Draw((Layout *)&advice->layout);
+    Layout_Draw(&advice->layout);
 }
 
 extern const ScreenStateFunc Advice_LoadPack_method;
@@ -112,7 +112,7 @@ int Advice_Ctor(Advice *advice)
 {
     Task_Ctor((Task *)advice, 0);
     advice->vtable = &Advice_vtable;
-    Layout_Init((Layout *)&advice->layout);
+    Layout_Init(&advice->layout);
     AdviceState_Ctor((StateOf<AdviceParams> *)&advice->state);
     Task_AddChild(g_RootTask, (Task *)advice);
     Task_SetPriority((Task *)advice, 7);

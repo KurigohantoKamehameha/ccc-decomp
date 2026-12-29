@@ -30,7 +30,7 @@ void LoadScreen_LoadAssets(void)
     position[1] = 136.0;
     position[2] = 0.0;
     TexBank_Load(s_interface_cmn_i_load_txb, 0x14, 0);
-    LayoutRes_Load(s_interface_cmn_i_load_dat, 0x26, (void *)0x1);
+    LayoutRes_Load(s_interface_cmn_i_load_dat, 0x26, (int)0x1);
     ResTable_Add(s_interface_cmn_i_load_mob, 0x11);
     layoutId = (int)LayoutRes_Get(0x26, 1);
     Mob_MoveRootParts((Script *)layoutId, (const Vec3A *)position);
@@ -49,10 +49,10 @@ void LoadScreen_LoadAssets(void)
     layoutIdForMob = (unsigned int)LayoutRes_Get(0x26, 1);
     mob = Mob_CreateOrFail(1, (Script *)layoutIdForMob, -1, 0, 0);
     g_LoadScreen->mob = mob;
-    *((Mob *)g_LoadScreen->mob)->packs = 0x11;
-    ((Mob *)g_LoadScreen->mob)->flags |= MOB_LOOPS;
-    Mob_Play((Mob *)g_LoadScreen->mob, -1, 0, 0);
-    LayoutMob_SetLayer((Mob *)g_LoadScreen->mob, 4);
+    *g_LoadScreen->mob->packs = 0x11;
+    g_LoadScreen->mob->flags |= MOB_LOOPS;
+    Mob_Play(g_LoadScreen->mob, -1, 0, 0);
+    LayoutMob_SetLayer(g_LoadScreen->mob, 4);
 }
 
 void LoadScreen_SetMode(int mode)
@@ -94,7 +94,7 @@ void LoadScreen_Dtor(LoadScreen *screen, int flag)
 
 void LoadScreen_AddTask(int screen)
 {
-    Task_AddChild((Task *)g_RootTask, (Task *)screen);
+    Task_AddChild(g_RootTask, (Task *)screen);
     Task_SetPriority((Task *)screen, 7);
 }
 
@@ -109,8 +109,8 @@ void LoadScreen_Update(LoadScreen *screen)
         if (!(screen->flags & LOAD_SCREEN_NO_DELAY) && screen->ticks < LOAD_SCREEN_DELAY)
             return;
     }
-    Mob_Update((Mob *)screen->mob);
-    Mob_UpdateParts((MobLayout *)((Mob *)screen->mob)->layout, 0, 0, 0);
+    Mob_Update(screen->mob);
+    Mob_UpdateParts((MobLayout *)(screen->mob)->layout, 0, 0, 0);
 }
 
 void LoadScreen_Draw(LoadScreen *screen)
@@ -121,5 +121,5 @@ void LoadScreen_Draw(LoadScreen *screen)
         if (!(screen->flags & LOAD_SCREEN_NO_DELAY) && screen->ticks < LOAD_SCREEN_DELAY)
             return;
     }
-    Mob_Draw(((Mob *)screen->mob)->layout, 0.0f, 0.0f, 0);
+    Mob_Draw(screen->mob->layout, 0.0f, 0.0f, 0);
 }

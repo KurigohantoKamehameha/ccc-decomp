@@ -1,6 +1,8 @@
 #ifndef GAME_MODEL_FUNCS_H
 #define GAME_MODEL_FUNCS_H
 
+#include "game/bool.h"
+
 typedef struct BoneTweens BoneTweens;
 typedef struct MaterialAnim MaterialAnim;
 typedef struct MaterialTween MaterialTween;
@@ -87,8 +89,8 @@ void Model_MakePaletteSepia(Model *model, int i);
 void *Model_NewMemoryOrFail(Model *model, unsigned int size);
 void *Model_NewTaggedMemoryOrFail(Model *model, unsigned int size);
 int Model_PatchMaterialCmd(Model *o, unsigned int *cmd, int idx, unsigned char *fade);
-void Model_PlayMotion(Model *model, int kind, int key, unsigned char loop, unsigned char fade, float time);
-void Model_PlayMotionRange(Model *model, int kind, int key, unsigned char loop, unsigned char fade, float start, float end, float speed, float blend);
+void Model_PlayMotion(Model *model, int kind, int key, bool loop, bool fade, float time);
+void Model_PlayMotionRange(Model *model, int kind, int key, bool loop, bool fade, float start, float end, float speed, float blend);
 void Model_QueueDraw(Model *model);
 void Model_RebuildBone(void *, int);
 void Model_RebuildBoneTreePruned(Model *model, int id, int *skipIds, int count);

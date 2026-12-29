@@ -1550,31 +1550,31 @@ struct __attribute__((aligned(16))) M2 {
     float m[2][2];
 };
 
-inline Vec2WA Add(const Vec2WA &a, const Vec2WA &b)
+inline Pos2W Add(const Pos2W &a, const Pos2W &b)
 {
-    Vec2WA r = Vfpu_Vec2Add(&a, &b);
+    Pos2W r = Vfpu_Vec2Add(&a, &b);
     return r;
 }
 
-inline Vec2WA Sub(const Vec2WA &a, const Vec2WA &b)
+inline Pos2W Sub(const Pos2W &a, const Pos2W &b)
 {
-    Vec2WA r = Vfpu_Vec2Sub(&a, &b);
+    Pos2W r = Vfpu_Vec2Sub(&a, &b);
     return r;
 }
 
-inline Vec2WA Scale(const Vec2WA &a, float k)
+inline Pos2W Scale(const Pos2W &a, float k)
 {
-    Vec2WA r = Vfpu_Vec2Scale(&a, k);
+    Pos2W r = Vfpu_Vec2Scale(&a, k);
     return r;
 }
 
-inline Vec2WA Div(const Vec2WA &a, float k)
+inline Pos2W Div(const Pos2W &a, float k)
 {
-    Vec2WA r = Scale(a, 1.0f / k);
+    Pos2W r = Scale(a, 1.0f / k);
     return r;
 }
 
-inline Vec2WA &operator+=(Vec2WA &a, const Vec2WA &b)
+inline Pos2W &operator+=(Pos2W &a, const Pos2W &b)
 {
     a = Add(a, b);
     return a;
@@ -1691,7 +1691,7 @@ FORCE_INLINE void MoveColorLinear(ColorTween *c)
 
 FORCE_INLINE void ScrollUv(UvTween *tween)
 {
-    *(Vec2WA *)&tween->current += *(Vec2WA *)&tween->step;
+    *(Pos2W *)&tween->current += *(Pos2W *)&tween->step;
     WRAPF(tween->current.x, tween->from.x, tween->to.x)
     WRAPF(tween->current.y, tween->from.y, tween->to.y)
     tween->angle += tween->angleStep;
@@ -1716,8 +1716,8 @@ void Model_UpdateMaterialTweens(Model *model)
                     tween->current = tween->to;
                     tween->angle = tween->angleTo;
                 } else {
-                    *(Vec2WA *)&tween->current = Add(*(Vec2WA *)&tween->from,
-                        Scale(Div(Sub(*(Vec2WA *)&tween->to, *(Vec2WA *)&tween->from), (float)tween->duration),
+                    *(Pos2W *)&tween->current = Add(*(Pos2W *)&tween->from,
+                        Scale(Div(Sub(*(Pos2W *)&tween->to, *(Pos2W *)&tween->from), (float)tween->duration),
                             (float)tween->time));
                     tween->angle = tween->angleFrom +
                                    (tween->angleTo - tween->angleFrom) / (float)tween->duration * (float)tween->time;
@@ -1736,8 +1736,8 @@ void Model_UpdateMaterialTweens(Model *model)
                         t /= 2;
                         d /= 2;
                     }
-                    *(Vec2WA *)&tween->current = Add(*(Vec2WA *)&tween->from,
-                        Div(Scale(Sub(*(Vec2WA *)&tween->to, *(Vec2WA *)&tween->from), (float)t), (float)d));
+                    *(Pos2W *)&tween->current = Add(*(Pos2W *)&tween->from,
+                        Div(Scale(Sub(*(Pos2W *)&tween->to, *(Pos2W *)&tween->from), (float)t), (float)d));
                     tween->angle = tween->angleFrom + (tween->angleTo - tween->angleFrom) * (float)t / (float)d;
                 }
                 active = 1;
@@ -1756,8 +1756,8 @@ void Model_UpdateMaterialTweens(Model *model)
                         t /= 2;
                         d /= 2;
                     }
-                    *(Vec2WA *)&tween->current = Add(*(Vec2WA *)&tween->to,
-                        Div(Scale(Sub(*(Vec2WA *)&tween->from, *(Vec2WA *)&tween->to), (float)t), (float)d));
+                    *(Pos2W *)&tween->current = Add(*(Pos2W *)&tween->to,
+                        Div(Scale(Sub(*(Pos2W *)&tween->from, *(Pos2W *)&tween->to), (float)t), (float)d));
                     tween->angle = tween->angleTo + (tween->angleFrom - tween->angleTo) * (float)t / (float)d;
                 }
                 active = 1;
@@ -1768,7 +1768,7 @@ void Model_UpdateMaterialTweens(Model *model)
                 active = 1;
                 break;
             case MODEL_TWEEN_SLIDE:
-                *(Vec2WA *)&tween->current += *(Vec2WA *)&tween->step;
+                *(Pos2W *)&tween->current += *(Pos2W *)&tween->step;
                 tween->angle += tween->angleStep;
                 active = 1;
                 break;

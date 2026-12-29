@@ -1,6 +1,8 @@
 #ifndef GAME_LOOK_POSE_FUNCS_H
 #define GAME_LOOK_POSE_FUNCS_H
 
+#include "game/bool.h"
+
 typedef struct LookPose LookPose;
 typedef struct Mat4 Mat4;
 

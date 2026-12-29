@@ -1,6 +1,8 @@
 #ifndef GAME_BATTLE_SKILLS_H
 #define GAME_BATTLE_SKILLS_H
 
+#include "game/bool.h"
+
 extern "C" {
 #include "game/actor.h"
 #include "game/battle_unit.h"

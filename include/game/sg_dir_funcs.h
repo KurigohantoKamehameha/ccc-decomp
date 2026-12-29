@@ -1,6 +1,7 @@
 #ifndef GAME_SG_DIR_FUNCS_H
 #define GAME_SG_DIR_FUNCS_H
 
+#include "game/bool.h"
 #include "game/screen_state.h"
 
 typedef struct SgDir SgDir;

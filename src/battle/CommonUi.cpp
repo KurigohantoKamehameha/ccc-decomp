@@ -32,7 +32,7 @@ int CommonUi_GetMotionPak(int i)
     return g_CommonMotionPaks[i];
 }
 
-void CommonUi_ShowNoise(unsigned char c)
+void CommonUi_ShowNoise(bool c)
 {
     LayoutScript_ShowPartNamed((Layout *)LayoutRes_Get(0x20, 1), (int)s_noiz, c);
 }
@@ -51,12 +51,12 @@ void CommonUi_Load(void)
     TexBank_Load((char *)s_interface_cmn_i_bpt_txb, 0x121, 0);
     TexBank_Load((char *)s_interface_cmn_i_log_txb, 0x10D, 0);
     TexBank_Load((char *)s_interface_cmn_i_con_name_txb, 0x1C2, 0);
-    LayoutRes_Load(s_interface_cmn_i_con_win_dat, 0x20, (void *)1);
-    LayoutRes_Load(s_interface_cmn_i_con_sen_dat, 0x23, (void *)1);
-    LayoutRes_Load(s_interface_cmn_i_con_pla_dat, 0x24, (void *)1);
-    LayoutRes_Load(s_interface_cmn_i_log_dat, 0x25, (void *)1);
-    LayoutRes_Load(s_interface_cmn_arrow_dat, 0x34, (void *)1);
-    LayoutRes_Load(s_interface_cmn_arrow2_dat, 0x35, (void *)1);
+    LayoutRes_Load(s_interface_cmn_i_con_win_dat, 0x20, 1);
+    LayoutRes_Load(s_interface_cmn_i_con_sen_dat, 0x23, 1);
+    LayoutRes_Load(s_interface_cmn_i_con_pla_dat, 0x24, 1);
+    LayoutRes_Load(s_interface_cmn_i_log_dat, 0x25, 1);
+    LayoutRes_Load(s_interface_cmn_arrow_dat, 0x34, 1);
+    LayoutRes_Load(s_interface_cmn_arrow2_dat, 0x35, 1);
     Mob_MoveRootParts((Script *)LayoutRes_Get(0x20, 1), pv);
     Mob_MoveRootParts((Script *)LayoutRes_Get(0x23, 1), pv);
     Mob_MoveRootParts((Script *)LayoutRes_Get(0x24, 1), pv);

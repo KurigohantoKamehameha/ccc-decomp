@@ -1,6 +1,8 @@
 #ifndef GAME_GAME_CAMERA_FUNCS_H
 #define GAME_GAME_CAMERA_FUNCS_H
 
+#include "game/bool.h"
+
 typedef struct CamN CamN;
 typedef struct Camera Camera;
 typedef struct GameCamera GameCamera;

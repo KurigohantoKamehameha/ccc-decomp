@@ -1,6 +1,7 @@
 #ifndef GAME_STL_H
 #define GAME_STL_H
 
+#include "game/bool.h"
 #include "game/mem_funcs.h"
 
 inline void *operator new(unsigned int, void *p) { return p; }

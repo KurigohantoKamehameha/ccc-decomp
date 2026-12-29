@@ -1,6 +1,8 @@
 #ifndef GAME_BATTLE_HUD_FUNCS_H
 #define GAME_BATTLE_HUD_FUNCS_H
 
+#include "game/bool.h"
+
 typedef struct Actor Actor;
 typedef struct BattleHud BattleHud;
 typedef struct BattleUnit BattleUnit;
@@ -53,7 +55,7 @@ unsigned char BattleHud_IsCmdPanelReady(BattleHud *hud);
 int BattleHud_IsVsDone(BattleHud *hud);
 void BattleHud_LoadFiles(BattleHud *hud);
 void BattleHud_LoadResult(BattleHud *hud);
-void BattleHud_OpenCmdPanel(BattleHud *hud, int kind, unsigned char restart, unsigned char skip, unsigned char on);
+void BattleHud_OpenCmdPanel(BattleHud *hud, int kind, bool restart, bool skip, bool on);
 void BattleHud_OpenDialog(BattleHud *hud);
 void BattleHud_PlayVs(BattleHud *hud, int vsStep);
 void BattleHud_ProjectBone(int unused, BattleUnit *battleUnit, int kind, int x, int y, Vec3W *out);

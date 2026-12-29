@@ -81,7 +81,7 @@ int DungeonNext_Ctor(DungeonNext *dungeonNext)
     dungeonNext->textSize = 0;
     FileBuf_Ctor(&dungeonNext->text);
     dungeonNext->visible = 0;
-    if (!LayoutRes_Load(s_interface_dungeon_i_dun_next_dat, 0x4E, (void *)1) ||
+    if (!LayoutRes_Load(s_interface_dungeon_i_dun_next_dat, 0x4E, (int)1) ||
         !FileRef_Load((int)s_interface_dungeon_msg_bin, (FileRef *)&dungeonNext->textData, (int)&dungeonNext->textSize))
         return (int)dungeonNext;
     FileRef_Set((PopupDialog *)&dungeonNext->text, (int)dungeonNext->textData, dungeonNext->textSize);
@@ -89,7 +89,7 @@ int DungeonNext_Ctor(DungeonNext *dungeonNext)
     for (unsigned int i = 0; i < 2; i++)
         Layout_SetPartNamed(layout, g_DungeonNextParts[i].part, g_DungeonNextParts[i].image);
     Layout_SetFlags(layout, g_LayoutHidden);
-    Task_AddChild((Task *)g_RootTask, (Task *)dungeonNext);
+    Task_AddChild(g_RootTask, (Task *)dungeonNext);
     Task_SetPriority((Task *)dungeonNext, 7);
     return (int)dungeonNext;
 }

@@ -1,5 +1,6 @@
 #include "game/asset_selection.h"
 #include "game/chara_ids.h"
+#include "game/chara_funcs.h"
 #include "game/flag_funcs.h"
 #include "game/mem_funcs.h"
 #include "game/save.h"
@@ -7,7 +8,6 @@
 #include "game/story_flags.h"
 
 extern "C" {
-extern const char *Chara_GetSlot(int chapter);
 extern int g_SgFlag71Entries[1];
 extern const int g_SgLevelFlags0[3];
 extern const int g_SgLevelFlags1[3];
@@ -40,7 +40,7 @@ void SgEntry_Dtor(AssetSelection *assetSelection, int flag)
         Mem_Free(assetSelection);
 }
 
-void SgEntry_Get(AssetSelection *out, int id)
+AssetSelection SgEntry_Get(int id)
 {
     int i = 0;
     AssetSelection data;
@@ -65,16 +65,14 @@ void SgEntry_Get(AssetSelection *out, int id)
     data.group = id;
     data.level = aqcount;
     data.value -= aOffset;
-    *out = data;
+    return data;
 }
 
-#define false 0
-
-unsigned char SgEntry_IsCleared(unsigned int param_1)
+bool SgEntry_IsCleared(unsigned int id)
 {
     int iVar1;
 
-    switch (param_1) {
+    switch (id) {
     case 0:
         iVar1 = Flag_Get(FLAG_SG_CLEARED_RIN);
         return iVar1 != 0;
@@ -186,7 +184,7 @@ const char *SgEntry_GetCharaCode(int selection)
         chapter = 0x28;
         break;
     }
-    return Chara_GetSlot(chapter);
+    return (const char *)Chara_GetSlot(chapter);
 }
 
 int SgEntry_GetNameImage(int id)
@@ -330,7 +328,7 @@ const int *SgEntry_GetLevelFlags(int id)
     return none;
 }
 
-int SgEntry_IsUnlocked(int k)
+bool SgEntry_IsUnlocked(int k)
 {
     switch (k) {
     case 0:

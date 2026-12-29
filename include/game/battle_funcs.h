@@ -1,6 +1,8 @@
 #ifndef GAME_BATTLE_FUNCS_H
 #define GAME_BATTLE_FUNCS_H
 
+#include "game/bool.h"
+
 typedef struct Actor Actor;
 typedef struct Battle Battle;
 typedef struct ActionSource ActionSource;
@@ -24,7 +26,7 @@ void Battle_BindFieldTint(Battle *battle);
 int Battle_CanUnitUseHougu(int index);
 int Battle_CheckUnitDown(Battle *battle, int i, unsigned char quick);
 void Battle_Cleanup(Battle *battle);
-void Battle_CleanupStub(Battle *arg0);
+void Battle_CleanupStub(Battle *battle);
 void Battle_ClearExtraSkillAt(Battle *battle, int p1);
 void Battle_ClearGlobal(void);
 void Battle_ClearGlobalStub(void);
@@ -34,14 +36,14 @@ Battle *Battle_Ctor(Battle *battle, int arg);
 void Battle_DecideResult(Battle *battle);
 void Battle_Draw(Battle *battle);
 void Battle_DrawPhase(Battle *battle);
-void Battle_DrawPhase2(int p0);
-void Battle_DrawPhase3(Battle *arg0);
-void Battle_DrawPhase4(int a, int b);
-void Battle_DrawPhase5(Battle *arg0);
-void Battle_DrawPhase6(Battle *arg0);
-void Battle_DrawPhase7(Battle *arg0);
-void Battle_DrawPhase8(Battle *arg0);
-void Battle_DrawPhase9(Battle *arg0);
+void Battle_DrawPhase2(Battle *battle);
+void Battle_DrawPhase3(Battle *battle);
+void Battle_DrawPhase4(Battle *battle);
+void Battle_DrawPhase5(Battle *battle);
+void Battle_DrawPhase6(Battle *battle);
+void Battle_DrawPhase7(Battle *battle);
+void Battle_DrawPhase8(Battle *battle);
+void Battle_DrawPhase9(Battle *battle);
 void Battle_DrawTask(Battle *battle);
 void Battle_DrawVs(Battle *battle);
 void Battle_EndHouguField(Battle *battle);
@@ -97,7 +99,7 @@ int Battle_JudgeCmds(Battle *battle, int *c);
 void Battle_JudgeNextCmds(Battle *battle);
 int Battle_JudgeSkills(Battle *battle, int *act, int slot, unsigned char *out);
 int Battle_Load(Battle *view);
-void Battle_LoadStub(Battle *arg0);
+void Battle_LoadStub(Battle *battle);
 void Battle_LockMemory(void);
 void Battle_NewStub(void);
 int Battle_NextAction(Battle *battle);
@@ -124,7 +126,7 @@ void Battle_RequestSuspend(void);
 void Battle_RequestVsPack(int p0);
 void Battle_ResetCmds(Battle *battle);
 void Battle_ResetToStart(Battle *battle);
-void Battle_ResetTurn(Battle *arg0);
+void Battle_ResetTurn(Battle *battle);
 void Battle_ResolveAction(Battle *battle);
 void Battle_ResolveFoeCmd(Battle *, int *foe, BattleCmds *cmds, int i);
 void Battle_ResolveRandomCmds(Battle *battle, int idx);

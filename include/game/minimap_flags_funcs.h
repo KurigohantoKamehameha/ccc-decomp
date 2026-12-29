@@ -1,6 +1,8 @@
 #ifndef GAME_MINIMAP_FLAGS_FUNCS_H
 #define GAME_MINIMAP_FLAGS_FUNCS_H
 
+#include "game/bool.h"
+
 typedef struct EnemyFlag EnemyFlag;
 
 #ifdef __cplusplus

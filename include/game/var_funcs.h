@@ -6,7 +6,7 @@ extern "C" {
 #endif
 int Var_AddClamp(int id, int add, int lo, int hi);
 void Var_CountItemUse(int add);
-unsigned int Var_Get(int id);
+int Var_Get(int id);
 void Var_Set(int id, unsigned int value);
 #ifdef __cplusplus
 }

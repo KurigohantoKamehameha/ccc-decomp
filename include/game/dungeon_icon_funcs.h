@@ -1,6 +1,8 @@
 #ifndef GAME_DUNGEON_ICON_FUNCS_H
 #define GAME_DUNGEON_ICON_FUNCS_H
 
+#include "game/bool.h"
+
 #ifdef __cplusplus
 extern "C" {
 #endif

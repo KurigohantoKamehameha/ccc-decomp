@@ -16,7 +16,7 @@ void MoveSelect_LoadAssets(void)
     local_20[0] = 240.0;
     local_20[1] = 136.0;
     local_20[2] = 0.0;
-    LayoutRes_Load("interface/select/i_select.dat", 0x41, (void *)0x1);
+    LayoutRes_Load("interface/select/i_select.dat", 0x41, (int)0x1);
     TexBank_Load("interface/select/i_select.txb", 0x112, 0);
     ResTable_Add("interface/select/i_select.mob", 0x18);
     iVar1 = (int)LayoutRes_Get(0x41, 1);

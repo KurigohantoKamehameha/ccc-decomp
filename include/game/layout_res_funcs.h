@@ -8,7 +8,7 @@ extern "C" {
 #endif
 void LayoutRes_FreeSlot(int i);
 int LayoutRes_InitTable(void);
-void *LayoutRes_Load(const char *a, int id, void *b);
+void *LayoutRes_Load(const char *a, int id, int b);
 int LayoutRes_LoadScripts(void *file, LayoutResEntry *mgr, int a2, int n);
 void LayoutRes_Unload(int id);
 #ifdef __cplusplus

@@ -22,7 +22,7 @@ void Field_Exit(void);
 int Field_FindParam(int id, FieldView *out);
 int Field_FindPoint(int name);
 int Field_Get(void);
-BattleParam Field_GetBattleParam(BattleParam *battleParam);
+BattleParam Field_GetBattleParam(void);
 int Field_GetEnemyKind(void);
 int Field_GetFlags(void);
 int Field_GetInfo(void);

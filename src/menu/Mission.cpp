@@ -86,11 +86,11 @@ void Mission_LoadAssets(Mission *mission)
     char *request;
     if (mission->state.phase)
         return;
-    assets = ((AssetBuffer *)&g_MissionText);
-    ((AssetBuffer *)&g_MissionText)->data = 0;
+    assets = (&g_MissionText);
+    (&g_MissionText)->data = 0;
     assets->size = 0;
 
-    int loaded = (int)LayoutRes_Load(s_interface_mission_mission_dat, 0x43E, (void *)1);
+    int loaded = (int)LayoutRes_Load(s_interface_mission_mission_dat, 0x43E, (int)1);
     request = ((char *)&mission->state);
     if (loaded) {
         if (!ResTable_Add(s_interface_mission_mission_mot_mob, 0x43E))

@@ -1,6 +1,7 @@
 #ifndef GAME_BATTLE_HUD_H
 #define GAME_BATTLE_HUD_H
 
+#include "game/bool.h"
 #include "game/layout.h"
 #include "game/panel_surface.h"
 #include "game/scroll_bar.h"

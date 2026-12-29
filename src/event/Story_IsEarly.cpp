@@ -6,11 +6,11 @@
 extern "C" {
 #endif
 
-int Story_IsEarly(void)
+bool Story_IsEarly(void)
 {
-    int early = 1;
-    if ((int)Var_Get(VAR_STORY_PROGRESS) >= 0x11DA)
-        early = 0;
+    bool early = true;
+    if (Var_Get(VAR_STORY_PROGRESS) >= 0x11DA)
+        early = false;
     return early;
 }
 

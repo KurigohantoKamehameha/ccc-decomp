@@ -1,6 +1,7 @@
 #ifndef GAME_EVENT_UI_FUNCS_H
 #define GAME_EVENT_UI_FUNCS_H
 
+#include "game/bool.h"
 #include "game/screen_state.h"
 
 typedef struct EventUI EventUI;
