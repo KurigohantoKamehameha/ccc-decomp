@@ -481,14 +481,14 @@ int Battle_UpdateExtraSkill(Battle *battle)
 
 struct Turns {
     HudTurn v[2];
-
-    int At(int i) const
-    {
-        if (i < 0 || (unsigned int)i >= 2)
-            return 0;
-        return v[i].id;
-    }
 };
+
+inline int At(const Turns *self, int i)
+{
+    if (i < 0 || (unsigned int)i >= 2)
+        return 0;
+    return self->v[i].id;
+}
 
 struct ResolveActionBattleHudView : BattleHud {
     const HudSlot &Ge(int i) const { return logSlots[i]; }
@@ -501,7 +501,7 @@ struct ResolveActionBattleHudView : BattleHud {
         return p.id;
     }
 
-    int Gw(int i) const { return ((const Turns *)logTurns)->At(i); }
+    int Gw(int i) const { return At((const Turns *)logTurns, i); }
 
     int Gx(int i) const { return i < 0 || (unsigned int)i >= 2 ? 0 : logTurns[i].id; }
 
@@ -1970,40 +1970,35 @@ struct Side2 {
     }
 };
 
-struct Bat {
-    char p[0x104];
-    Side2 side[2];
-};
-
 void Battle_SelectUnitAction(Battle *battle, int i, unsigned char c, unsigned char d)
 {
     int o = 0;
     int turn, cmd;
     if (d) {
         Battle_SetChain(battle, 0);
-        turn = ((Bat *)battle)->side[i].chainCount;
-        cmd = ((Bat *)battle)->side[i].cmd[battle->actionIdx];
+        turn = ((Battle *)battle)->side[i].chainCount;
+        cmd = ((Battle *)battle)->side[i].cmd[battle->actionIdx];
     } else {
         Battle_IncChain(battle);
-        turn = ((Bat *)battle)->side[i].chainCount;
-        cmd = ((Bat *)battle)->side[i].cmd[battle->actionIdx];
+        turn = ((Battle *)battle)->side[i].chainCount;
+        cmd = ((Battle *)battle)->side[i].cmd[battle->actionIdx];
     }
     o = i == 0;
-    ((Bat *)battle)->side[i].action = Battle_GetUnitActionForCmd(battle, i, cmd, turn % 3);
+    ((Battle *)battle)->side[i].action = Battle_GetUnitActionForCmd(battle, i, cmd, turn % 3);
     BattleUnit *unit = Battle_UnitAt(battle->units, i);
     if (unit)
         unit->condFlags |= 0x10;
     if (c) {
-        ((Bat *)battle)->side[o].action =
-            Battle_GetUnitActionForCmd(battle, o, ((Bat *)battle)->side[o].cmd[battle->actionIdx], 0);
+        ((Battle *)battle)->side[o].action =
+            Battle_GetUnitActionForCmd(battle, o, ((Battle *)battle)->side[o].cmd[battle->actionIdx], 0);
     } else {
-        int r = Battle_GetUnitActionForCmd(battle, o, ((Bat *)battle)->side[o].cmd[battle->actionIdx], 0);
-        if (((Bat *)battle)->side[i].action == 8) {
+        int r = Battle_GetUnitActionForCmd(battle, o, ((Battle *)battle)->side[o].cmd[battle->actionIdx], 0);
+        if (((Battle *)battle)->side[i].action == 8) {
             if (r == 8) {
                 battle->unitFlags[o] |= 2;
                 battle->unitFlags[o] |= 4;
             } else {
-                ((Bat *)battle)->side[o].action = r;
+                ((Battle *)battle)->side[o].action = r;
                 BattleUnit *unit = Battle_UnitAt(battle->units, o);
                 unit->condFlags |= 0x10;
                 unit->condFlags |= 0x80;

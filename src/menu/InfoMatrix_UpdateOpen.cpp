@@ -1,3 +1,4 @@
+#include "game/panel_surface.h"
 #include "game/menu_groups.h"
 #include "game/screen_state.h"
 #include "game/layout.h"
@@ -22,35 +23,31 @@ union Color {
     Color(int c) { v = c; }
 };
 
-struct Surface {
-    char p[0x20];
-    Color col;
-    int layer, priority, image, f30, flags, enabled;
-    char q[0x14];
+inline void SetRes(Surface *surface, int r)
+{
+    Surface_SetResource(surface, r);
+}
 
-    void SetRes(int r) { Surface_SetResource(this, r); }
+inline void SetFirst(Surface *surface, int i)
+{
+    if (i == 0)
+        Surface_SetResource(surface, 0x13D006F);
+    else
+        Surface_SetResource(surface, 0x13D0070);
+}
 
-    void SetFirst(int i)
-    {
-        if (i == 0)
-            Surface_SetResource(this, 0x13D006F);
-        else
-            Surface_SetResource(this, 0x13D0070);
-    }
+inline void Init(Surface *surface)
+{
+    surface->priority = 14;
+    surface->enabled = 1;
+    surface->flags |= g_SurfaceHidden;
+}
 
-    void Init()
-    {
-        priority = 14;
-        enabled = 1;
-        flags |= g_SurfaceHidden;
-    }
-
-    void SetAlphaI(int a)
-    {
-        int v = col.v;
-        col.v = ((a & 0xFF) << 24) | (((v >> 16) & 0xFF) << 16) | (((v >> 8) & 0xFF) << 8) | (v & 0xFF);
-    }
-};
+inline void SetAlphaI(Surface *surface, int a)
+{
+    int v = surface->color;
+    surface->color = ((a & 0xFF) << 24) | (((v >> 16) & 0xFF) << 16) | (((v >> 8) & 0xFF) << 8) | (v & 0xFF);
+}
 
 struct Sel {
     int a, b, c;
@@ -152,11 +149,11 @@ void InfoMatrix_UpdateOpen(InfoMatrixView *matrix)
     p.y = 0.0f;
     Layout_SetAllPartOffsets(&matrix->i12A0, &p);
     for (int i = 0; i < 8; i++) {
-        matrix->s1D0[i].Init();
+        Init(&matrix->s1D0[i]);
         if (i == 0)
-            matrix->s1D0[i].SetRes(0x13D006F);
+            SetRes(&matrix->s1D0[i], 0x13D006F);
         else
-            matrix->s1D0[i].SetRes(0x13D0070);
+            SetRes(&matrix->s1D0[i], 0x13D0070);
     }
     for (int i = 0; i < 8; i++) {
         Surface *surface = &matrix->s450[i];
@@ -204,14 +201,14 @@ void InfoMatrix_UpdateOpen(InfoMatrixView *matrix)
     matrix->s10D0.priority = 14;
     matrix->s10D0.enabled = 1;
     Surface_SetResource(&matrix->s10D0, 0x13D0019);
-    matrix->s10D0.SetAlphaI(0);
+    SetAlphaI(&matrix->s10D0, 0);
     matrix->s10D0.flags &= ~g_SurfaceHidden;
     for (int i = 0; i < 3; i++) {
         Surface *surface = &matrix->s1120[i];
         surface->priority = 13;
         surface->enabled = 1;
         Surface_SetResource(surface, -1);
-        surface->SetAlphaI(0);
+        SetAlphaI(surface, 0);
     }
     if (matrix->openedFromGame == 0) {
         matrix->openStep = 1;

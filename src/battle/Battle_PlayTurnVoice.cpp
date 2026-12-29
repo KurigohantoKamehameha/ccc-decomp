@@ -1,3 +1,4 @@
+#include "game/battle_movement.h"
 #include "game/battle.h"
 #include "game/actor_funcs.h"
 #include "game/rng.h"
@@ -13,12 +14,6 @@
 
 struct W4 {
     int v;
-};
-
-struct Bt {
-    char pad0[0xA8];
-    W4 costumes;
-    char padAC[0x4];
 };
 
 extern "C" {
@@ -121,10 +116,10 @@ void Battle_PlayTurnVoice(Battle *battle)
             int k = 0;
             if (unit)
                 k = Actor_CompareLevel(unit->actor, l.u[1]->actor);
-            Bt *b = (Bt *)Battle_Get();
+            Battle *b = (Battle *)Battle_Get();
             int mode = 0;
             if (b) {
-                W4 *costumes = &b->costumes;
+                W4 *costumes = (W4 *)&b->costumes;
                 mode = costumes->v;
             }
             if (unit) {

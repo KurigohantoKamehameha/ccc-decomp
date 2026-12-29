@@ -48,9 +48,6 @@
 #include "game/var_funcs.h"
 #include "game/vec.h"
 
-extern "C" {
-}
-
 EventRes *EventRes_Ctor(EventRes *eventRes)
 {
     __vec_new(eventRes->files, 0xF, 0x88, EventPakRequest_Ctor);
@@ -411,29 +408,22 @@ typedef struct Slot {
     char pad1[0xC];
 } Slot;
 
-typedef struct O {
-    char pad[0x2140];
-    Slot slots[10];
-    char pad2[0x2CDC - 0x2140 - 10 * 0x70];
-    int count;
-} O;
-
 void EventRes_AddPicture(EventRes *eventRes, char *path, int x)
 {
-    if (((O *)eventRes)->count < 10) {
+    if (((EventRes *)eventRes)->pictureCount < 10) {
         int i, j = 0;
         int id;
         Spr *s;
         Vec2A v;
         for (i = 0; i < 10; i++) {
-            if (((O *)eventRes)->slots[i].id < 0)
+            if (((EventRes *)eventRes)->pictures[i].bank < 0)
                 break;
             j++;
         }
-        id = ((O *)eventRes)->count + 1000;
-        ((O *)eventRes)->slots[j].id = id;
-        ((O *)eventRes)->slots[j].x = x;
-        s = &((O *)eventRes)->slots[j].spr;
+        id = ((EventRes *)eventRes)->pictureCount + 1000;
+        ((EventRes *)eventRes)->pictures[j].bank = id;
+        ((EventRes *)eventRes)->pictures[j].id = x;
+        s = &(*(Spr *)&((EventRes *)eventRes)->pictures[j].surface);
         TexBank_Load(path, id, 0);
         v.x = 0.0f;
         v.y = 0.0f;
@@ -443,7 +433,7 @@ void EventRes_AddPicture(EventRes *eventRes, char *path, int x)
         s->priority = 0;
         s->enabled = 1;
         s->flags |= g_SurfaceHidden;
-        ((O *)eventRes)->count++;
+        ((EventRes *)eventRes)->pictureCount++;
     }
 }
 

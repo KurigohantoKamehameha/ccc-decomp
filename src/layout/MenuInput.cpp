@@ -303,16 +303,12 @@ struct Slot {
     int a, n;
 };
 
-struct S {
-    char pad[0x8];
-    struct Slot slot[8];
-};
-
 unsigned char MenuInput_IsUpRepeat(unsigned char flag)
 {
-    unsigned char r =
-        ((unsigned char)(((S *)&g_Pad)->slot[2].n == 0) || Pad_IsFastRepeat((PadRepeat *)((S *)&g_Pad), 2) != 0) ? 1
-                                                                                                                 : 0;
+    unsigned char r = ((unsigned char)(((Pad *)&g_Pad)->btn[2].pressed == 0) ||
+                          Pad_IsFastRepeat((PadRepeat *)((Pad *)&g_Pad), 2) != 0)
+                          ? 1
+                          : 0;
     if (r && flag)
         Se_Play(SE_CURSOR);
     return r;
@@ -320,9 +316,10 @@ unsigned char MenuInput_IsUpRepeat(unsigned char flag)
 
 unsigned char MenuInput_IsDownRepeat(unsigned char flag)
 {
-    unsigned char r =
-        ((unsigned char)(((S *)&g_Pad)->slot[4].n == 0) || Pad_IsFastRepeat((PadRepeat *)((S *)&g_Pad), 4) != 0) ? 1
-                                                                                                                 : 0;
+    unsigned char r = ((unsigned char)(((Pad *)&g_Pad)->btn[4].pressed == 0) ||
+                          Pad_IsFastRepeat((PadRepeat *)((Pad *)&g_Pad), 4) != 0)
+                          ? 1
+                          : 0;
     if (r && flag)
         Se_Play(SE_CURSOR);
     return r;
@@ -330,9 +327,10 @@ unsigned char MenuInput_IsDownRepeat(unsigned char flag)
 
 unsigned char MenuInput_IsLeftRepeat(unsigned char flag)
 {
-    unsigned char r =
-        ((unsigned char)(((S *)&g_Pad)->slot[5].n == 0) || Pad_IsFastRepeat((PadRepeat *)((S *)&g_Pad), 5) != 0) ? 1
-                                                                                                                 : 0;
+    unsigned char r = ((unsigned char)(((Pad *)&g_Pad)->btn[5].pressed == 0) ||
+                          Pad_IsFastRepeat((PadRepeat *)((Pad *)&g_Pad), 5) != 0)
+                          ? 1
+                          : 0;
     if (r && flag)
         Se_Play(SE_CURSOR);
     return r;
@@ -340,9 +338,10 @@ unsigned char MenuInput_IsLeftRepeat(unsigned char flag)
 
 unsigned char MenuInput_IsRightRepeat(unsigned char flag)
 {
-    unsigned char r =
-        ((unsigned char)(((S *)&g_Pad)->slot[3].n == 0) || Pad_IsFastRepeat((PadRepeat *)((S *)&g_Pad), 3) != 0) ? 1
-                                                                                                                 : 0;
+    unsigned char r = ((unsigned char)(((Pad *)&g_Pad)->btn[3].pressed == 0) ||
+                          Pad_IsFastRepeat((PadRepeat *)((Pad *)&g_Pad), 3) != 0)
+                          ? 1
+                          : 0;
     if (r && flag)
         Se_Play(SE_CURSOR);
     return r;

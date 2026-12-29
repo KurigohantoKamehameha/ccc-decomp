@@ -1,3 +1,4 @@
+#include "game/battle_movement.h"
 #include "game/battle_funcs.h"
 #include "game/battle_side_funcs.h"
 
@@ -9,30 +10,25 @@ struct Side {
     ~Side() { BattleSide_Dtor(this, 2); }
 };
 
-struct Battle {
-    char p[0x104];
-    Side side[2];
+inline Side *Ptr(Battle *battle, int i)
+{
+    Side *s = ((Side *)&battle->side);
+    return s + i;
+}
 
-    Side *Ptr(int i)
-    {
-        Side *s = side;
-        return s + i;
-    }
-
-    Side GetSide(int i)
-    {
-        if (i >= 0 && i < 2)
-            return *Ptr(i);
-        Side t;
-        return t;
-    }
-};
+inline Side GetSide(Battle *battle, int i)
+{
+    if (i >= 0 && i < 2)
+        return *Ptr(battle, i);
+    Side t;
+    return t;
+}
 
 extern "C" Side Battle_GetSide(int i)
 {
     Battle *b = Battle_Get();
     if (b)
-        return b->GetSide(i);
+        return GetSide(b, i);
     Side t;
     return t;
 }

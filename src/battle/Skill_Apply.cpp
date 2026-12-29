@@ -1,3 +1,4 @@
+#include "game/battle_unit.h"
 #include "game/skill_data_funcs.h"
 #include "game/damage_funcs.h"
 #include "game/enemy_id_funcs.h"
@@ -39,18 +40,6 @@ struct Hit {
     }
 };
 
-struct SkillParams {
-    unsigned char preview;
-    int skill;
-    unsigned char crit;
-    int hp, mp, reduction;
-    char p18[8];
-    float attackMod, defenseMod, critMod;
-    int f2C_;
-    float multiplier;
-    int damageCut, startHp;
-};
-
 inline int RF14(SkillParams *skillParams)
 {
     return skillParams->reduction;
@@ -88,7 +77,7 @@ inline void Hit::Fill(SkillParams *skillParams)
     critMod = skillParams->critMod;
     multiplier = skillParams->multiplier;
     damageCut = skillParams->damageCut;
-    skill = SkillData_Get10(skillParams->skill);
+    skill = SkillData_Get10(skillParams->id);
 }
 
 inline void Set(Hit &h, int v, SkillParams *skillParams, int t, void *c)
@@ -110,7 +99,7 @@ int Skill_Apply(void *self, void *actor, SkillParams *zzr, int *type)
 {
     int ret = 0;
     int d;
-    int t = SkillData_Get0E(zzr->skill);
+    int t = SkillData_Get0E(zzr->id);
     *type = t;
     switch (t) {
     case 13:
@@ -123,7 +112,7 @@ int Skill_Apply(void *self, void *actor, SkillParams *zzr, int *type)
         int want = 0x21;
         Hit h;
         int *tp = type;
-        h.skill = SkillData_Get10(zzr->skill);
+        h.skill = SkillData_Get10(zzr->id);
         int fl = zzr->reduction;
         unsigned char f0 = zzr->preview;
         int kind = *tp;
@@ -170,8 +159,8 @@ int Skill_Apply(void *self, void *actor, SkillParams *zzr, int *type)
         ret = Damage_CalcMagic((Actor *)self, (Actor *)actor, (SkillDamage *)zzr, 0);
         break;
     case 20: {
-        float atk = (float)(zzr->startHp * SkillData_Get10(zzr->skill)) / 100.0f;
-        float eva = -*(float *)&zzr->f2C_;
+        float atk = (float)(zzr->startHp * SkillData_Get10(zzr->id)) / 100.0f;
+        float eva = -*(float *)(int *)&zzr->targetCritMod;
         int lo = ClampR((int)(256.0f - (float)Chara_GetLuck((Actor *)actor) * 0.5f + eva), 0, 256);
         int span = 257 - lo;
         Rng g;
@@ -190,10 +179,10 @@ int Skill_Apply(void *self, void *actor, SkillParams *zzr, int *type)
         float zero = 0.0f;
         int k = 0x23;
         float hund = 100.0f;
-        float x = (float)(Chara_GetHp((Actor *)actor) * SkillData_Get10(zzr->skill)) / hund;
+        float x = (float)(Chara_GetHp((Actor *)actor) * SkillData_Get10(zzr->id)) / hund;
         float y = zero;
         if (*type == k)
-            y = (float)(Chara_GetMp((Actor *)actor) * SkillData_Get10(zzr->skill)) / hund;
+            y = (float)(Chara_GetMp((Actor *)actor) * SkillData_Get10(zzr->id)) / hund;
         float z = (256 - zzr->damageCut) * 0.00390625f;
         int a = AtLeast((int)(x * z), 0);
         int b = AtLeast((int)(y * z), 0);
@@ -213,7 +202,7 @@ int Skill_Apply(void *self, void *actor, SkillParams *zzr, int *type)
     }
     case 22:
     case 38: {
-        float x = (float)(Chara_GetMaxHp((Actor *)actor) * SkillData_Get10(zzr->skill)) / 100.0f;
+        float x = (float)(Chara_GetMaxHp((Actor *)actor) * SkillData_Get10(zzr->id)) / 100.0f;
         float z = (256 - zzr->damageCut) * 0.00390625f;
         float k = zzr->reduction ? 0.5f : 1.0f;
         int a = AtLeast((int)(x * z * k), 0);

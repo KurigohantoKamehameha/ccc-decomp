@@ -292,26 +292,18 @@ void Sg_ReleasePack(Sg *sg)
     Sg_SetState(&sg->state, Sg_Finish_method, 0);
 }
 
-struct P {
-    int a[5];
-    unsigned char b;
-    unsigned char on;
-    unsigned char c;
-    unsigned char d;
-};
-
 void Sg_Finish(Sg *sg)
 {
-    struct P p;
-    p.a[0] = sg->params.entry;
-    p.a[1] = sg->params.menuRow;
-    p.a[2] = sg->params.voiceRow;
-    p.a[3] = sg->params.scroll;
-    p.a[4] = sg->params.textPage;
-    p.b = sg->params.started;
-    p.c = sg->params.f16;
-    p.d = sg->params.imageShown;
-    p.on = 1;
+    struct SgParams p;
+    p.entry = sg->params.entry;
+    p.menuRow = sg->params.menuRow;
+    p.voiceRow = sg->params.voiceRow;
+    p.scroll = sg->params.scroll;
+    p.textPage = sg->params.textPage;
+    p.started = sg->params.started;
+    p.f16 = sg->params.f16;
+    p.imageShown = sg->params.imageShown;
+    p.finished = 1;
     Sg_SetParam(((char *)&sg->state), (const SgParams *)&p);
 }
 

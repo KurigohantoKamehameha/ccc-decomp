@@ -741,19 +741,11 @@ struct T {
     int slot;
 };
 
-struct S {
-    char pad[0x1224];
-    T t;
-    char p[0x1304 - 0x1224 - sizeof(T)];
-    int tab;
-    int viewMode;
-};
-
 int InfoMatrix_GetCurrentText(void *sArg)
 {
-    S *s = (S *)sArg;
+    InfoMatrix *s = (InfoMatrix *)sArg;
     if (s->viewMode == 1) {
-        T *t = &s->t;
+        T *t = (T *)&s->params;
         return (int)InfoMatrix_GetText((InfoMatrix *)s, t->chara, s->tab, t->slot);
     }
     return 0;

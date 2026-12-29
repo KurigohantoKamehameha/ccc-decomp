@@ -25,15 +25,11 @@
 #include "game/sound_globals.h"
 #include "game/layout_funcs.h"
 
-struct Units {
-    BattleUnit *u[4];
-
-    BattleUnit *At(int i)
-    {
-        BattleUnit **p = u;
-        return p[i];
-    }
-};
+inline BattleUnit *At(BattleUnit *battleUnit, int i)
+{
+    BattleUnit **p = ((BattleUnit **)&battleUnit->actor);
+    return p[i];
+}
 
 struct Stat {
     int a, b;
@@ -240,7 +236,7 @@ void BattleHud_DrawResult(BattleHud *hud)
         {
             Battle *battle = Battle_Get();
             if (battle)
-                st.b = Chara_GetMaxMp(((Units *)battle->units)->At(2)->actor);
+                st.b = Chara_GetMaxMp(At((BattleUnit *)battle->units, 2)->actor);
         }
         BattleHud_DrawResultRow(hud, (int *)&st, 0);
         st.a = hud->prevMaxHp;
@@ -248,7 +244,7 @@ void BattleHud_DrawResult(BattleHud *hud)
         {
             Battle *battle = Battle_Get();
             if (battle)
-                st.b = Chara_GetMaxHp(((Units *)battle->units)->At(0)->actor);
+                st.b = Chara_GetMaxHp(At((BattleUnit *)battle->units, 0)->actor);
         }
         BattleHud_DrawResultRow(hud, (int *)&st, 1);
         st.a = hud->prevMaxMp;
@@ -256,7 +252,7 @@ void BattleHud_DrawResult(BattleHud *hud)
         {
             Battle *battle = Battle_Get();
             if (battle)
-                st.b = Chara_GetMaxMp(((Units *)battle->units)->At(0)->actor);
+                st.b = Chara_GetMaxMp(At((BattleUnit *)battle->units, 0)->actor);
         }
         BattleHud_DrawResultRow(hud, (int *)&st, 2);
         st.a = hud->oldParamPoints;

@@ -1,3 +1,4 @@
+#include "game/panel_surface.h"
 #include "game/dead_end.h"
 #include "game/dead_end_funcs.h"
 #include "game/dead_end_global_funcs.h"
@@ -120,19 +121,9 @@ void DeadEnd_LoadPack(DeadEnd *end)
     DeadEnd_SetState(&end->state, DeadEnd_LoadAssets_method, 0);
 }
 
-typedef struct LoadAssetsSurface {
-    Vec2A position;
-    char pad10[0x10];
-    unsigned int color;
-    int visible;
-    char pad28[0x10];
-    int enabled;
-    char pad3C[0x14];
-} LoadAssetsSurface;
-
 typedef struct Menu {
     char pad00[0x50];
-    LoadAssetsSurface surface;
+    Surface surface;
     ScreenState sequence;
     unsigned char waiting;
     char padB5[3];
@@ -163,12 +154,12 @@ void DeadEnd_LoadAssets(Menu *menu)
         Vec2A origin;
         origin.x = 0.0f;
         origin.y = 0.0f;
-        menu->surface.position = origin;
+        (*(Vec2A *)&menu->surface.pos) = origin;
         Surface_SetResource((Surface *)&menu->surface, 0x1930000);
         menu->surface.color = 0xFFFFFFFFu;
         menu->surface.color &= 0x00FFFFFFu;
         menu->surface.enabled = 1;
-        menu->surface.visible = 1;
+        menu->surface.layer = 1;
         DeadEnd_SetState((ScreenState *)&menu->sequence, DeadEnd_UpdateMain_method, 0);
         break;
     }

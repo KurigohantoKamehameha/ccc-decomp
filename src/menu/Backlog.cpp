@@ -1,3 +1,4 @@
+#include "game/pad.h"
 #include "game/field_scene.h"
 #include "game/backlog.h"
 #include "game/backlog_buffer.h"
@@ -255,15 +256,6 @@ struct Btn {
     int held;
     int pressed;
 };
-
-struct Pad {
-    int f0, f4;
-    Btn btn[12];
-};
-
-extern "C" {
-extern Pad g_Pad;
-}
 
 inline void PlaySe(int id, bool b, int c, int d, int e)
 {

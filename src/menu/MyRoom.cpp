@@ -361,21 +361,16 @@ void MyRoom_Unload(MyRoom *myRoom)
     MyRoom_SetState((ScreenState *)((char *)myRoom + 0x110), D_089BCDC0, 0);
 }
 
-struct P {
-    int a[6];
-    unsigned char on;
-};
-
 void MyRoom_CommitParam(MyRoom *myRoom)
 {
-    struct P p;
-    p.a[0] = myRoom->param[0];
-    p.a[1] = myRoom->param[1];
-    p.a[2] = myRoom->param[2];
-    p.a[3] = myRoom->param[3];
-    p.a[4] = myRoom->param[4];
-    p.a[5] = myRoom->param[5];
-    p.on = 1;
+    struct MyRoomParam p;
+    p.cursor = myRoom->param[0];
+    p.nextCursor = myRoom->param[1];
+    p.glassColumn = myRoom->param[2];
+    p.glassRow = myRoom->param[3];
+    p.legColumn = myRoom->param[4];
+    p.legRow = myRoom->param[5];
+    p.finished = 1;
     MyRoom_SetParam(myRoom->state, (const MyRoomParam *)&p);
 }
 
@@ -1362,27 +1357,17 @@ Menu *MyRoom_Ctor(MyRoom *myRoom)
     return menu;
 }
 
-struct Ind;
+inline void SetC(Layout *self, LayoutColor c)
+{
+    for (int i = 0; i < self->partCount; i++)
+        Layout_OverridePartColor((Layout *)self, i, c);
+}
 
-struct Ind {
-    char p[0x24];
-    int n;
-    char q[0x18];
-    Vec2A f40;
-    char r[0x10];
-
-    void SetC(LayoutColor c)
-    {
-        for (int i = 0; i < n; i++)
-            Layout_OverridePartColor((Layout *)this, i, c);
-    }
-
-    void SetD(LayoutColor c)
-    {
-        for (int i = 0; i < n; i++)
-            Layout_SetPartColor((Layout *)this, i, c);
-    }
-};
+inline void SetD(Layout *self, LayoutColor c)
+{
+    for (int i = 0; i < self->partCount; i++)
+        Layout_SetPartColor((Layout *)self, i, c);
+}
 
 struct Obj {
     char p[0x80];
@@ -1409,7 +1394,7 @@ struct C {
     char p[80];
     Layout a, b;
     SM sm;
-    Ind ind;
+    Layout ind;
     char q[0xC];
     Obj *view;
     char r[0x438];
@@ -1463,7 +1448,7 @@ void MyRoom_UpdateOpen(C *c)
         MenuIndicator_Init((Layout *)&c->ind);
         LayoutColor k;
         k.word = 0;
-        c->ind.SetC(k);
+        SetC(&c->ind, k);
         p.x = 0.0f;
         p.y = 0.0f;
         Layout_SetAllPartOffsets((Layout *)&c->ind, (const Vec2 *)&p);

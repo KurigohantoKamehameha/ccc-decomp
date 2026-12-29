@@ -1,3 +1,4 @@
+#include "game/info_mat_pop.h"
 #include "game/vec.h"
 #include "game/layout.h"
 #include "game/info_mat_pop_funcs.h"
@@ -11,14 +12,6 @@ struct Surf {
     char q[0x2C];
 };
 
-struct InfoMatPop {
-    char p[0x50];
-    Layout lay;
-    Surf surf[4];
-    char state[0x2C];
-    int n;
-};
-
 extern const char *g_InfoMatPopSharMtxIcon00Part;
 extern const char s_mtx_lv_01[1];
 
@@ -30,8 +23,8 @@ inline void SetAlpha(Surf *surf, int a)
 
 void InfoMatPop_Update(InfoMatPop *infoMatPop)
 {
-    InfoMatPop_CallState(infoMatPop->state, infoMatPop);
-    Layout *lay = &infoMatPop->lay;
+    InfoMatPop_CallState(((char *)&infoMatPop->state), infoMatPop);
+    Layout *lay = &infoMatPop->layout;
     Layout_Update(lay);
     const char *name = g_InfoMatPopSharMtxIcon00Part;
     Vec2WA pos;
@@ -42,12 +35,12 @@ void InfoMatPop_Update(InfoMatPop *infoMatPop)
     pos.y -= 8.0f;
     LayoutColor a = Layout_GetPartColorNamed(lay, name);
     LayoutColor b = Layout_GetPartColorNamed(lay, s_mtx_lv_01);
-    for (int i = 0; i < infoMatPop->n; i++) {
-        if (i == infoMatPop->n - 1)
-            SetAlpha(&infoMatPop->surf[i], b.word);
+    for (int i = 0; i < infoMatPop->iconCount; i++) {
+        if (i == infoMatPop->iconCount - 1)
+            SetAlpha((Surf *)&infoMatPop->icons[i], b.word);
         else
-            SetAlpha(&infoMatPop->surf[i], a.word);
-        infoMatPop->surf[i].pos = pos;
+            SetAlpha((Surf *)&infoMatPop->icons[i], a.word);
+        (*(Vec2WA *)&infoMatPop->icons[i]) = pos;
         pos.x += 14.0f;
     }
 }

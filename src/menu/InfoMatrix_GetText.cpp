@@ -1,14 +1,10 @@
 #include "game/info_matrix.h"
 
-struct Cur {
-    int id;
-
-    int Id() const
-    {
-        const Cur *t = this;
-        return t->id;
-    }
-};
+inline int Id(const InfoMatrixParams *self)
+{
+    const InfoMatrixParams *t = self;
+    return t->chara;
+}
 
 extern "C" bool InfoMatrix_CheckRule(void *, int, int);
 
@@ -20,7 +16,7 @@ extern "C" char *InfoMatrix_GetText(InfoMatrix *matrix, int i, int n, int m)
         if (!p)
             return 0;
         if (m == 0) {
-            int id = (*(Cur *)&matrix->params).Id();
+            int id = Id(&(*(InfoMatrixParams *)&matrix->params));
             bool a = InfoMatrix_CheckRule(((char *)&matrix->rules), 6, id);
             bool b = InfoMatrix_CheckRule(((char *)&matrix->rules), 7, id);
             if (a)
@@ -37,7 +33,7 @@ extern "C" char *InfoMatrix_GetText(InfoMatrix *matrix, int i, int n, int m)
         char **p = ((char **)&matrix->texts);
         if (!p)
             return 0;
-        int id = (*(Cur *)&matrix->params).Id();
+        int id = Id(&(*(InfoMatrixParams *)&matrix->params));
         if (m == 0) {
             bool a = InfoMatrix_CheckRule(((char *)&matrix->rules), 21, id);
             bool b = InfoMatrix_CheckRule(((char *)&matrix->rules), 22, id);
@@ -68,7 +64,7 @@ extern "C" char *InfoMatrix_GetText(InfoMatrix *matrix, int i, int n, int m)
         char **p = ((char **)&matrix->texts);
         if (!p)
             return 0;
-        int id = (*(Cur *)&matrix->params).Id();
+        int id = Id(&(*(InfoMatrixParams *)&matrix->params));
         if (m == 0) {
             bool a = InfoMatrix_CheckRule(((char *)&matrix->rules), 12, id);
             bool b = InfoMatrix_CheckRule(((char *)&matrix->rules), 13, id);

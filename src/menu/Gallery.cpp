@@ -1,3 +1,4 @@
+#include "game/gallery_tex_list.h"
 #include "game/atrac.h"
 #include "game/sg_dir_state_funcs.h"
 #include "game/asset_buffer.h"
@@ -274,24 +275,18 @@ void Gallery_ReleasePack(GalleryScreen *screen)
     Gallery_SetState(&screen->state, Gallery_Finish_method, 0);
 }
 
-struct P {
-    int a[7];
-    unsigned char c;
-    unsigned char on;
-};
-
 void Gallery_Finish(GalleryScreen *screen)
 {
-    struct P p;
-    p.a[0] = screen->params.column;
-    p.a[1] = screen->params.row;
-    p.a[2] = screen->params.image;
-    p.a[3] = screen->params.motion;
-    p.a[4] = screen->params.option;
-    p.a[5] = screen->params.index;
-    p.a[6] = screen->params.voice;
-    p.c = screen->params.active;
-    p.on = 1;
+    struct GalleryScreenParams p;
+    p.column = screen->params.column;
+    p.row = screen->params.row;
+    p.image = screen->params.image;
+    p.motion = screen->params.motion;
+    p.option = screen->params.option;
+    p.index = screen->params.index;
+    p.voice = screen->params.voice;
+    p.active = screen->params.active;
+    p.variant.v = 1;
     Gallery_SetParam((ScreenState *)&screen->state, (const GalleryScreenParams *)&p);
 }
 
@@ -422,7 +417,7 @@ void Gallery_UpdateMovie(Gallery *gallery)
         break;
     case 1:
         if (--gallery->delay <= 0) {
-            Atrac *bank = &(*(Atrac *)&g_Sound->channels);
+            Atrac *bank = (Atrac *)&g_Sound->channels;
             gallery->voiceId = bank->voiceId;
             Sound_StopVoice((Sound *)g_Sound, 0, 0);
             Gallery_SetPhase((ScreenState *)&gallery->sequence, 2);
@@ -464,7 +459,7 @@ void Gallery_SetPage(GalleryScreen *gallery, int page)
         int found = 0;
         int j;
         for (j = 0; j < part->count; ++j) {
-            GalleryChoice *choice =(GalleryChoice *)&part->choices[j];
+            GalleryChoice *choice = (GalleryChoice *)&part->choices[j];
             int resource = choice->resource;
             if (choice->flag >= 0 && Flag_Get(choice->flag)) {
                 Layout_SetPartImageNamed(layout, (const char *)name, resource);
@@ -614,20 +609,13 @@ struct Rec {
     int count;
 };
 
-struct Tex {
-    int id[4];
-    unsigned char kind[4];
-    int n, cur;
-    bool f1C;
-
-    void Next()
-    {
-        int k = n;
-        if (++cur >= k)
-            cur = 0;
-        f1C = false;
-    }
-};
+inline void Next(GalleryTexList *self)
+{
+    int k = self->count;
+    if (++self->current >= k)
+        self->current = 0;
+    self->f1C = false;
+}
 
 struct S {
     char p[0x50];
@@ -637,7 +625,7 @@ struct S {
     int f110;
     Info info;
     char q[0x70];
-    Tex tex;
+    GalleryTexList tex;
 };
 
 void Gallery_UpdateView(void *s)
@@ -677,8 +665,8 @@ void Gallery_UpdateView(void *s)
         if (MenuInput_IsCrossPressed(1))
             Gallery_SetPhase((ScreenState *)(((S *)s)->state), 3);
         else if (MenuInput_IsCirclePressed(-1)) {
-            if (((S *)s)->tex.n >= 2) {
-                ((S *)s)->tex.Next();
+            if (((S *)s)->tex.count >= 2) {
+                Next(&((S *)s)->tex);
                 Se_Play(6);
                 Surface_SetResource(
                     (Surface *)(&((S *)s)->sB0), GalleryTexList_GetCurrent((GalleryTexList *)(&((S *)s)->tex)));

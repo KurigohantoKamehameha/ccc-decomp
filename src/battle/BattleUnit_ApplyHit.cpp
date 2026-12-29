@@ -1,3 +1,4 @@
+#include "game/battle_movement.h"
 #include "game/vec_copy.h"
 #include "game/atk_data_funcs.h"
 #include "game/battle_hud_funcs.h"
@@ -10,11 +11,11 @@
 struct Group {
     unsigned int flags[3];
 };
-struct BattleUnit;
+struct BattleUnitView;
 
 struct Res {
     int dmg, action;
-    BattleUnit *src;
+    BattleUnitView *src;
     unsigned sound;
     int bone, effect, slot, extra;
 };
@@ -132,7 +133,7 @@ struct Contrib {
 };
 
 struct Args {
-    BattleUnit *src, *dst;
+    BattleUnitView *src, *dst;
     int slot;
     Contrib c0, c1, c2, c3, c4, c5, c6;
 };
@@ -142,9 +143,9 @@ inline int Clamp(const int &v, const int &lo, const int &hi)
     return v < lo ? lo : hi < v ? hi : v;
 }
 
-struct BattleUnit {
+struct BattleUnitView {
     void *actor;
-    BattleUnit *foe;
+    BattleUnitView *foe;
     char p8[0xC];
     int side, kind;
     char q[0x120];
@@ -160,100 +161,115 @@ struct BattleUnit {
     int chargeLevel;
     char q6[0x108];
     int damageTotal, hitFlags;
-
-    void Add(int n)
-    {
-        if (chargeLevel < 10) {
-            chargeLevel += n;
-            chargeLevel = Clamp(chargeLevel, 0, 6);
-        }
-    }
-
-    bool Has(unsigned int m) const { return (condFlags.v & m) != 0; }
-
-    int N1144() const { return chargeLevel; }
-
-    void SetF(int m) { condFlags.v |= m; }
-
-    void ClF(int m) { condFlags.v &= ~m; }
-
-    void Drop(int m)
-    {
-        if (Has(m))
-            ClF(m);
-    }
-
-    void Mv(int k)
-    {
-        if (k == 1) {
-            SetF(1);
-            if (Has(2))
-                ClF(2);
-        } else {
-            if (Has(0x40))
-                ClF(0x40);
-            SetF(2);
-        }
-    }
-
-    void Mw(int k)
-    {
-        SetF(k);
-        switch (k) {
-        case 1:
-            if (Has(2))
-                ClF(2);
-            break;
-        case 2:
-            break;
-        }
-    }
-
-    void Dr2(int m)
-    {
-        if (!Has(m))
-            return;
-        ClF(m);
-    }
-
-    bool Hq(unsigned int m) const
-    {
-        if (condFlags.v & m)
-            return true;
-        return false;
-    }
-
-    void Dr3(int m)
-    {
-        if (Has(m)) {
-            ClF(m);
-            return;
-        }
-    }
-
-    void St(int m, bool on)
-    {
-        if (on)
-            SetF(m);
-        else
-            ClF(m);
-    }
-
-    void Sx(int m)
-    {
-        if (m)
-            SetF(m);
-    }
-
-    void Sy(int m)
-    {
-        if (m == 0)
-            return;
-        SetF(m);
-    }
-
-    bool HasC(unsigned int m) const { return (reactFlags.v & m) != 0; }
 };
+
+inline void Add(BattleUnitView *self, int n)
+{
+    if (self->chargeLevel < 10) {
+        self->chargeLevel += n;
+        self->chargeLevel = Clamp(self->chargeLevel, 0, 6);
+    }
+}
+
+inline bool Has(const BattleUnitView *self, unsigned int m)
+{
+    return (self->condFlags.v & m) != 0;
+}
+
+inline int N1144(const BattleUnitView *self)
+{
+    return self->chargeLevel;
+}
+
+inline void SetF(BattleUnitView *self, int m)
+{
+    self->condFlags.v |= m;
+}
+
+inline void ClF(BattleUnitView *self, int m)
+{
+    self->condFlags.v &= ~m;
+}
+
+inline void Drop(BattleUnitView *self, int m)
+{
+    if (Has(self, m))
+        ClF(self, m);
+}
+
+inline void Mv(BattleUnitView *self, int k)
+{
+    if (k == 1) {
+        SetF(self, 1);
+        if (Has(self, 2))
+            ClF(self, 2);
+    } else {
+        if (Has(self, 0x40))
+            ClF(self, 0x40);
+        SetF(self, 2);
+    }
+}
+
+inline void Mw(BattleUnitView *self, int k)
+{
+    SetF(self, k);
+    switch (k) {
+    case 1:
+        if (Has(self, 2))
+            ClF(self, 2);
+        break;
+    case 2:
+        break;
+    }
+}
+
+inline void Dr2(BattleUnitView *self, int m)
+{
+    if (!Has(self, m))
+        return;
+    ClF(self, m);
+}
+
+inline bool Hq(const BattleUnitView *self, unsigned int m)
+{
+    if (self->condFlags.v & m)
+        return true;
+    return false;
+}
+
+inline void Dr3(BattleUnitView *self, int m)
+{
+    if (Has(self, m)) {
+        ClF(self, m);
+        return;
+    }
+}
+
+inline void St(BattleUnitView *self, int m, bool on)
+{
+    if (on)
+        SetF(self, m);
+    else
+        ClF(self, m);
+}
+
+inline void Sx(BattleUnitView *self, int m)
+{
+    if (m)
+        SetF(self, m);
+}
+
+inline void Sy(BattleUnitView *self, int m)
+{
+    if (m == 0)
+        return;
+    SetF(self, m);
+}
+
+inline bool HasC(const BattleUnitView *self, unsigned int m)
+{
+    return (self->reactFlags.v & m) != 0;
+}
 
 struct CmdRow {
     int v[67];
@@ -269,21 +285,11 @@ struct Cmds {
     }
 };
 
-struct Battle {
-    char p[0xF4];
-    BattleUnit *u[4];
-    Cmds cmds;
-    char q[8];
-    int actionIdx;
-    char r[0xB8];
-    void *hud;
-};
-
 extern "C" {
-int BattleUnit_TryAddEffect(BattleUnit *, int, int, int, int, int, int, int, bool);
-void BattleUnit_ApplyHpMpLoss(BattleUnit *, int, int);
-void BattleUnit_PlayHitEffect(BattleUnit *);
-void BattleUnit_StartHitEffect(BattleUnit *, A);
+int BattleUnit_TryAddEffect(BattleUnitView *, int, int, int, int, int, int, int, bool);
+void BattleUnit_ApplyHpMpLoss(BattleUnitView *, int, int);
+void BattleUnit_PlayHitEffect(BattleUnitView *);
+void BattleUnit_StartHitEffect(BattleUnitView *, A);
 }
 
 inline bool HasAt(Group *group, int i, int j)
@@ -302,7 +308,7 @@ inline bool AnyAt(Group *group, int j)
     return n > 0;
 }
 
-extern "C" int BattleUnit_ApplyHit(BattleUnit *unit, Res src, bool cmp)
+extern "C" int BattleUnit_ApplyHit(BattleUnitView *unit, Res src, bool cmp)
 {
     int res = src.action;
     if (cmp) {
@@ -329,7 +335,7 @@ extern "C" int BattleUnit_ApplyHit(BattleUnit *unit, Res src, bool cmp)
     }
     if (a.c4.count > 0) {
         if (src.src) {
-            src.src->Add(a.c4.turns[0] + a.c4.turns[1]);
+            Add(src.src, a.c4.turns[0] + a.c4.turns[1]);
         }
     }
     if (a.c5.count > 0) {
@@ -365,7 +371,7 @@ extern "C" int BattleUnit_ApplyHit(BattleUnit *unit, Res src, bool cmp)
             id = src.src->actionAtk;
         int e1 = AtkData_Get02(id), e2 = AtkData_Get04(id), e3 = AtkData_Get06(id), e4 = AtkData_Get08(id),
             e5 = AtkData_Get0A(id), e6 = AtkData_Get0C(id);
-        int k = BattleCmd_GetHitKind(b->cmds.Get(unit->side, b->actionIdx));
+        int k = BattleCmd_GetHitKind((*(Cmds *)&b->side).Get(unit->side, b->actionIdx));
         bool ok = false;
         if (e3 == 1 && k == 2)
             ok = true;
@@ -392,16 +398,16 @@ extern "C" int BattleUnit_ApplyHit(BattleUnit *unit, Res src, bool cmp)
     if (Chara_GetHp((Actor *)unit->actor) <= 0)
         unit->reactFlags.v = 0;
     else if (src.src) {
-        src.src->SetF(1);
-        if (src.src->Has(2)) {
-            src.src->ClF(2);
+        SetF(src.src, 1);
+        if (Has(src.src, 2)) {
+            ClF(src.src, 2);
         }
-        if (src.src->Has(64)) {
-            src.src->ClF(64);
-            src.src->SetF(2);
+        if (Has(src.src, 64)) {
+            ClF(src.src, 64);
+            SetF(src.src, 2);
         }
         if (b && Battle_GetChain(b) > 0)
-            src.src->SetF(4);
+            SetF(src.src, 4);
     }
     bool any = AnyAt(unit->groups, 0x16);
     if (res != -1) {

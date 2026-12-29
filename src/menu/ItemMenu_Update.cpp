@@ -1,3 +1,4 @@
+#include "game/panel_surface.h"
 #include "game/screen_state.h"
 #include "game/layout.h"
 #include "game/vec_copy.h"
@@ -8,19 +9,11 @@
 #include "game/menu_indicator_funcs.h"
 #include "game/layout_funcs.h"
 
-struct Surface {
-    Pos2 pos;
-    char p[0x10];
-    int col;
-    int layer, priority, image, f30, flags, enabled;
-    char q[0x14];
-
-    void SetAlpha(int c)
-    {
-        int v = col;
-        col = (((c >> 24) & 0xFF) << 24) | (((v >> 16) & 0xFF) << 16) | (((v >> 8) & 0xFF) << 8) | (v & 0xFF);
-    }
-};
+inline void SetAlpha(Surface *surface, int c)
+{
+    int v = surface->color;
+    surface->color = (((c >> 24) & 0xFF) << 24) | (((v >> 16) & 0xFF) << 16) | (((v >> 8) & 0xFF) << 8) | (v & 0xFF);
+}
 
 struct Data {
     int a, b, c, d, e, f;
@@ -109,12 +102,12 @@ void ItemMenu_Update(ItemMenu *itemMenu)
         (Layout *)itemMenu->l50, Layout_FindPart(itemMenu->l50, (int)g_ItemMenuSharColonPart), (Vec2 *)&p2);
     LayoutColor c2 = Layout_GetPartColorNamed((Layout *)itemMenu->l50, g_ItemMenuSharColonPart);
     for (int i = 0; i < 2; i++) {
-        itemMenu->pair[i].a.pos = p1;
+        (*(Pos2 *)&itemMenu->pair[i].a.pos) = p1;
         p1.y += 21.0f;
-        itemMenu->pair[i].a.SetAlpha(c1.word);
-        itemMenu->pair[i].b.pos = p2;
+        SetAlpha(&itemMenu->pair[i].a, c1.word);
+        (*(Pos2 *)&itemMenu->pair[i].b.pos) = p2;
         p2.y += 21.0f;
-        itemMenu->pair[i].b.SetAlpha(c2.word);
+        SetAlpha(&itemMenu->pair[i].b, c2.word);
     }
     LayoutColor c3 = Layout_GetPartColorNamed((Layout *)itemMenu->l50, g_ItemMenuShar32x3206Part);
     ScrollBar_SetAlphaFromColor((ScrollBar *)itemMenu->scrollBar, c3.word);

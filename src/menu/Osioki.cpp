@@ -202,57 +202,31 @@ int Osioki_IsBusy(void)
     return ((unsigned int)result < 1);
 }
 
-struct O {
-    char p[0x44];
-    void *vt;
-    char q[0x50 - 0x48];
-    char l[7][0x60];
-    char text[0xC];
-    char state[0x20];
-    int mode;
-    int modeStep;
-    int charaId;
-    char r[0x330 - 0x328];
-    float offsetX;
-    float offsetY;
-    char s[0x340 - 0x338];
-    int f340;
-    int hpAnim;
-    int hp;
-    int damage;
-    char hearts[0x5D0];
-    int effectPack;
-    int f924;
-    int f928;
-    int effect;
-    unsigned char openedEffects;
-};
-
 void *Osioki_Ctor(void *oArg, int k)
 {
-    O *o = (O *)oArg;
+    Osioki *o = (Osioki *)oArg;
     int i;
     Task_Ctor((Task *)o, 0);
-    o->vt = Osioki_vtable;
-    Layout_Init((Layout *)o->l[0]);
-    Layout_Init((Layout *)o->l[1]);
-    Layout_Init((Layout *)o->l[2]);
-    Layout_Init((Layout *)o->l[3]);
-    Layout_Init((Layout *)o->l[4]);
-    Layout_Init((Layout *)o->l[5]);
-    Layout_Init((Layout *)o->l[6]);
-    FileBuf_Ctor((FileRef *)o->text);
-    OsiokiState_Ctor((StateOf<OsiokiParams> *)o->state);
+    o->vtable = Osioki_vtable;
+    Layout_Init((Layout *)((char *)&o->startLayout));
+    Layout_Init((Layout *)((char *)&o->selectLayout));
+    Layout_Init((Layout *)((char *)&o->cursorLayout));
+    Layout_Init((Layout *)((char *)&o->filterLayout));
+    Layout_Init((Layout *)((char *)&o->charaLayout));
+    Layout_Init((Layout *)((char *)&o->sgLayout));
+    Layout_Init((Layout *)((char *)&o->hpLayout));
+    FileBuf_Ctor((FileRef *)((char *)&o->text));
+    OsiokiState_Ctor((StateOf<OsiokiParams> *)((char *)&o->state));
     o->mode = -1;
     o->modeStep = 0;
     o->charaId = k;
-    o->offsetX = 0.0f;
-    o->offsetY = 0.0f;
+    o->offset.x = 0.0f;
+    o->offset.y = 0.0f;
     o->f340 = 0;
     o->hpAnim = -1;
     o->hp = 3;
     o->damage = 0;
-    __vec_new(o->hearts, 3, 0x1F0, OsiokiPaths_Ctor);
+    __vec_new(((char *)&o->hearts), 3, 0x1F0, OsiokiPaths_Ctor);
     o->effectPack = 0;
     o->f924 = 6;
     o->f928 = 6;
@@ -260,7 +234,7 @@ void *Osioki_Ctor(void *oArg, int k)
     o->openedEffects = 0;
     Task_AddChild((Task *)g_RootTask, (Task *)o);
     Task_SetPriority((Task *)o, 7);
-    Osioki_SetState((ScreenState *)o->state, Osioki_LoadPack_method, 0);
+    Osioki_SetState((ScreenState *)((char *)&o->state), Osioki_LoadPack_method, 0);
     g_OsiokiHp = o->hp;
     return o;
 }
@@ -1168,13 +1142,12 @@ void OsiokiState_Dtor(void *p, int flag)
         Mem_Free(p);
 }
 
-struct O;
-typedef void (O::*Fn)();
+typedef void (Osioki::*Fn)();
 
 void Osioki_CallState(const void *f, void *o)
 {
     if (*((const Fn *)f))
-        (((O *)o)->**((const Fn *)f))();
+        (((Osioki *)o)->**((const Fn *)f))();
 }
 
 void Osioki_SetStateRef(ScreenState *state, const ScreenStateFunc *method, bool force)

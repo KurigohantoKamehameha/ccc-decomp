@@ -1,3 +1,4 @@
+#include "game/panel_surface.h"
 #include "game/array_funcs.h"
 #include "game/layout.h"
 #include "game/vec.h"
@@ -11,22 +12,13 @@
 #include "game/layout_globals.h"
 
 extern "C" {
-typedef struct Icon {
-    Vec2A pos;
-    char gap[0x18];
-    int layer;
-    char gap2[8];
-    unsigned flags;
-    int enabled;
-    char pad[0x14];
-} Icon;
 
 typedef struct Menu {
     char pad[0x44];
     const void *type;
     char gap[8];
     Layout layout;
-    Icon icons[3];
+    Surface icons[3];
 } Menu;
 
 extern const char s_interface_cmn_i_con_tim_dat[1];
@@ -38,7 +30,7 @@ Menu *TimeIcon_Ctor(TimeIcon *menu)
     ((Menu *)menu)->type = TimeIcon_vtable;
     Layout *layout = &((Menu *)menu)->layout;
     Layout_Init(layout);
-    __vec_new(((Menu *)menu)->icons, 3, sizeof(Icon), Surface_Ctor);
+    __vec_new(((Menu *)menu)->icons, 3, sizeof(Surface), Surface_Ctor);
     if (!LayoutRes_Load(s_interface_cmn_i_con_tim_dat, 33, 1))
         return ((Menu *)menu);
     Layout_Setup(layout, 33, 0, 16, 1, 1);
@@ -46,12 +38,12 @@ Menu *TimeIcon_Ctor(TimeIcon *menu)
     Layout_SetFlags(layout, g_LayoutHidden);
     unsigned i;
     for (i = 0; i < 3; ++i) {
-        Icon *icon = &((Menu *)menu)->icons[i];
+        Surface *icon = &((Menu *)menu)->icons[i];
         Vec2A origin;
         origin.x = 0.0f;
         origin.y = 0.0f;
-        icon->pos = origin;
-        icon->layer = 7;
+        (*(Vec2A *)&icon->pos) = origin;
+        icon->priority = 7;
         icon->flags |= g_SurfaceHidden;
         Surface_SetResource((Surface *)icon, 0x100014);
         icon->enabled = 1;

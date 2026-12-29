@@ -138,7 +138,7 @@ void EquipMenu_Dtor(EquipMenu *menu, int f)
     if (menu) {
         menu->vtable = (void *)EquipMenu_vtable;
         PopupDialog_Dtor(&menu->dialog, 2);
-        ScrollBar_Dtor((ScrollBar *)((char *)&menu->scrollBar), 2);
+        ScrollBar_Dtor((ScrollBar *)&menu->scrollBar, 2);
         FileBuf_Dtor((int)((char *)&menu->text), 2);
         EquipMenuState_Dtor(((char *)&menu->state), 2);
         ListCursor_Dtor(((char *)&menu->cursor), 2);
@@ -256,26 +256,31 @@ inline unsigned int Rgba(int r, int g, int b, int a)
     return (a << 24) | (b << 16) | (g << 8) | r;
 }
 
-struct UpdateMainSurface {
-    Pos2 pos;
-    char p10[0x10];
-    int c;
-    int layer, priority;
-    char p2C[8];
-    unsigned int flags;
-    int enabled;
-    char p3C[0x14];
+inline void SetPos(Surface *surface, const Pos2 &p)
+{
+    (*(Pos2 *)&surface->pos) = p;
+}
 
-    void SetPos(const Pos2 &p) { pos = p; }
+inline void SetF28(Surface *surface, int a)
+{
+    surface->priority = a;
+}
 
-    void SetF28(int a) { priority = a; }
+inline void On(Surface *surface)
+{
+    surface->enabled = 1;
+}
 
-    void On() { enabled = 1; }
+inline void Or(Surface *surface, unsigned int m)
+{
+    surface->flags |= m;
+}
 
-    void Or(unsigned int m) { flags |= m; }
-
-    void Alpha(int a) { c = (a << 24) | (((c >> 16) & 0xFF) << 16) | (((c >> 8) & 0xFF) << 8) | (c & 0xFF); }
-};
+inline void Alpha(Surface *surface, int a)
+{
+    surface->color = (a << 24) | (((surface->color >> 16) & 0xFF) << 16) | (((surface->color >> 8) & 0xFF) << 8) |
+                     (surface->color & 0xFF);
+}
 
 struct Args {
     int page, cur;
@@ -305,7 +310,7 @@ struct Chunk {
 struct EquipMenuView {
     char p[0x50];
     Layout l50;
-    UpdateMainSurface sB0[5], s240[2], s2E0[2], s380[2], s420[6], s600[6], s7E0[2];
+    Surface sB0[5], s240[2], s2E0[2], s380[2], s420[6], s600[6], s7E0[2];
     char indicator[0x60];
     ListCursor cursor;
     Phase t;
@@ -339,55 +344,55 @@ void EquipMenu_UpdateMain(EquipMenuView *menu)
             for (int i = 0; i < 5; i++) {
                 Pos2 p0;
                 p0.y = p0.x = 0.0f;
-                menu->sB0[i].pos = p0;
-                menu->sB0[i].SetF28(14);
-                menu->sB0[i].Or(g_SurfaceHidden);
+                (*(Pos2 *)&menu->sB0[i].pos) = p0;
+                SetF28(&menu->sB0[i], 14);
+                Or(&menu->sB0[i], g_SurfaceHidden);
                 Surface_SetResource((Surface *)&menu->sB0[i], 0x1340044);
-                menu->sB0[i].On();
+                On(&menu->sB0[i]);
             }
             for (int i = 0; i < 2; i++) {
                 Pos2 p1;
                 p1.y = p1.x = 0.0f;
-                menu->s240[i].pos = p1;
-                menu->s240[i].SetF28(14);
+                (*(Pos2 *)&menu->s240[i].pos) = p1;
+                SetF28(&menu->s240[i], 14);
                 Surface_SetResource((Surface *)&menu->s240[i], 0x1340005);
-                menu->s240[i].On();
-                menu->s2E0[i].pos = p1;
-                menu->s2E0[i].SetF28(15);
+                On(&menu->s240[i]);
+                (*(Pos2 *)&menu->s2E0[i].pos) = p1;
+                SetF28(&menu->s2E0[i], 15);
                 Surface_SetResource((Surface *)&menu->s2E0[i], 0x1340004);
-                menu->s2E0[i].On();
+                On(&menu->s2E0[i]);
             }
             for (int i = 0; i < 2; i++) {
-                UpdateMainSurface &f = menu->s380[i];
+                Surface &f = menu->s380[i];
                 Pos2 p2;
                 p2.y = p2.x = 0.0f;
-                f.pos = p2;
-                f.SetF28(14);
+                (*(Pos2 *)&f.pos) = p2;
+                SetF28(&f, 14);
                 Surface_SetResource((Surface *)&menu->s380[i], 0x1340000);
-                menu->s380[i].On();
+                On(&menu->s380[i]);
             }
             for (int i = 0; i < 2; i++) {
                 Pos2 p3;
                 p3.y = p3.x = 0.0f;
-                menu->s7E0[i].pos = p3;
-                menu->s7E0[i].SetF28(14);
-                menu->s7E0[i].Alpha(0);
+                (*(Pos2 *)&menu->s7E0[i].pos) = p3;
+                SetF28(&menu->s7E0[i], 14);
+                Alpha(&menu->s7E0[i], 0);
                 Surface_SetResource((Surface *)&menu->s7E0[i], 0x134000E);
-                menu->s7E0[i].On();
+                On(&menu->s7E0[i]);
             }
             for (int i = 0; i < 6; i++) {
                 Pos2 p4;
                 p4.y = p4.x = 0.0f;
-                menu->s420[i].pos = p4;
-                menu->s420[i].SetF28(14);
-                menu->s420[i].Or(g_SurfaceHidden);
+                (*(Pos2 *)&menu->s420[i].pos) = p4;
+                SetF28(&menu->s420[i], 14);
+                Or(&menu->s420[i], g_SurfaceHidden);
                 Surface_SetResource((Surface *)&menu->s420[i], 0x1340005);
-                menu->s420[i].On();
-                menu->s600[i].pos = p4;
-                menu->s600[i].SetF28(14);
-                menu->s600[i].Or(g_SurfaceHidden);
+                On(&menu->s420[i]);
+                (*(Pos2 *)&menu->s600[i].pos) = p4;
+                SetF28(&menu->s600[i], 14);
+                Or(&menu->s600[i], g_SurfaceHidden);
                 Surface_SetResource((Surface *)&menu->s600[i], 0x1340004);
-                menu->s600[i].On();
+                On(&menu->s600[i]);
             }
             ScrollBar_SetAdditive(&menu->scrollBar);
             EquipMenu_UpdateTab((EquipMenu *)menu);
@@ -617,17 +622,16 @@ struct Texts {
     }
 };
 
-struct Cur {
-    int id;
+inline int Id(const EquipMenuParams *self)
+{
+    const EquipMenuParams *t = self;
+    return t->scroll;
+}
 
-    int Id() const
-    {
-        const Cur *t = this;
-        return t->id;
-    }
-
-    Cur Cp() const { return *this; }
-};
+inline EquipMenuParams Cp(const EquipMenuParams *self)
+{
+    return *self;
+}
 
 extern "C" {
 void Layout_DrawTextNamed(void *, const char *, P2 *, const char *, P2 *, int, int, int, bool);
@@ -639,7 +643,7 @@ void EquipMenu_DrawDetail(EquipMenu *equipMenu, EquipParam *equipParam)
     if (!equipParam)
         ok = 0;
     EquipEntry slots[5];
-    int n = Equip_ListOwned(slots, 5, ((Cur *)&equipMenu->params)[0].Id());
+    int n = Equip_ListOwned(slots, 5, Id(&((EquipMenuParams *)&equipMenu->params)[0]));
     const char *text = (const char *)Equip_GetSkillName(equipParam);
     const char *mp = (const char *)Command_FormatBoostMp(equipParam);
     if (n <= 0 || (!text && !mp && equipMenu->helpTab == 0))

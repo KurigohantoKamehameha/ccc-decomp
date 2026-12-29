@@ -182,13 +182,13 @@ struct Menu {
     char gapD1E[0x12];
     char label[0x90];
     const char *part;
-
-    void tint(LayoutColor color)
-    {
-        for (int i = 0; i < icons.partCount; ++i)
-            Layout_SetPartColor(&icons, i, color);
-    }
 };
+
+inline void tint(Menu *self, LayoutColor color)
+{
+    for (int i = 0; i < self->icons.partCount; ++i)
+        Layout_SetPartColor(&self->icons, i, color);
+}
 
 void Shop_Update(Menu *menu)
 {
@@ -219,7 +219,7 @@ void Shop_Update(Menu *menu)
     }
     Layout_SetAllPartOffsets(&menu->icons, (const Vec2 *)&pos);
     MenuIndicator_Update(&menu->icons);
-    menu->tint(color);
+    tint(menu, color);
     Menu::Control *control = &menu->control;
     if (control->active == 1)
         Shop_Close();
@@ -662,16 +662,10 @@ void Shop_DrawConfirm(Shop *shop)
     }
 }
 
-struct ShopItem {
-    int id, kind;
-    char name[0x54];
-    int buyPrice, sellPrice;
-};
-
 void Shop_DrawItemConfirm(ShopMenu *menu)
 {
     ShopRequest request = menu->request;
-    ShopItem *entry = 0;
+    ItemParam *entry = 0;
     int count = 0;
     Item_FindOwned(request.item, request.kind, (const ItemParam **)&entry, &count);
     if (entry) {
@@ -679,7 +673,7 @@ void Shop_DrawItemConfirm(ShopMenu *menu)
         int balance = 0;
         int message = 0;
         if (request.selling == 0) {
-            total = entry->buyPrice * request.quantity;
+            total = entry->price * request.quantity;
             balance = g_Save.money - total;
             message = 5;
         } else {
@@ -691,16 +685,10 @@ void Shop_DrawItemConfirm(ShopMenu *menu)
     }
 }
 
-struct ShopEquipment {
-    int id, kind;
-    char name[0x48];
-    int buyPrice, sellPrice;
-};
-
 void Shop_DrawEquipConfirm(ShopMenu *menu)
 {
     ShopRequest request = menu->request;
-    ShopEquipment *entry = 0;
+    EquipParam *entry = 0;
     int count = 0;
     Equip_FindOwned(request.item, request.kind, (const EquipParam **)&entry, &count);
     if (entry) {
@@ -710,7 +698,7 @@ void Shop_DrawEquipConfirm(ShopMenu *menu)
         int balance = 0;
         int message = 0;
         if (request.selling == 0) {
-            total = entry->buyPrice * request.quantity;
+            total = entry->price * request.quantity;
             balance = g_Save.money - total;
             message = 5;
         } else {
@@ -820,22 +808,25 @@ struct S {
     char bar[0x90];
     int cursorPart, shopkeeper, fDC8, helpTab, repeatDelay;
     unsigned char fDD4, fDD5, itemListReady, equipListReady, confirmOpen, limitBuzzed;
-
-    void Init(int m, unsigned char a = 1, unsigned char b = 1)
-    {
-        repeatDelay = m;
-        fDD4 = a;
-        fDD5 = b;
-    }
-
-    void Mode(int m) { repeatDelay = m; }
-
-    void Flags(bool a, bool b)
-    {
-        fDD4 = a;
-        fDD5 = b;
-    }
 };
+
+inline void Init(S *self, int m, unsigned char a = 1, unsigned char b = 1)
+{
+    self->repeatDelay = m;
+    self->fDD4 = a;
+    self->fDD5 = b;
+}
+
+inline void Mode(S *self, int m)
+{
+    self->repeatDelay = m;
+}
+
+inline void Flags(S *self, bool a, bool b)
+{
+    self->fDD4 = a;
+    self->fDD5 = b;
+}
 
 inline int NoAlpha(int c)
 {
@@ -908,7 +899,7 @@ void *Shop_LoadAssets(void *menuArg)
     if (!TexBank_Load((char *)s_interface_shop_shop_00_txb, 0x130, 0))
         return menu;
     if (!FileRef_Load(
-            (int)s_interface_shop_msg_bin, (FileRef *)&(*(int *)&g_ShopFiles.text.data), (int)&g_ShopFiles.text.size))
+            (int)s_interface_shop_msg_bin, (FileRef *)(int *)&g_ShopFiles.text.data, (int)&g_ShopFiles.text.size))
         return menu;
     Sound_LoadBank(g_Sound, 6);
     unsigned int size = 0;
@@ -1476,12 +1467,6 @@ void Shop_DrawItemList(Shop *shop)
     }
 }
 
-struct DrawEquipListItem {
-    int a, b;
-    char name[0x48];
-    int buyPrice, sellPrice, f58, f5C, f60;
-};
-
 inline Pos2W DrawEquipListDigitSize()
 {
     Pos2W r(g_SmallDigitWidth, D_089B85DC);
@@ -1541,7 +1526,7 @@ void Shop_DrawEquipList(Shop *shop)
                 "-NO DATA-", ec.word, 16, 3);
         } else {
             for (int i = 0; i < n; i++) {
-                DrawEquipListItem *it = (DrawEquipListItem *)Shop_GetEquipAt(shop, shopParams->scroll + i);
+                EquipParam *it = (EquipParam *)Shop_GetEquipAt(shop, shopParams->scroll + i);
                 if (it) {
                     Pos2W to;
                     Pos2W size;
@@ -1587,7 +1572,7 @@ void Shop_DrawEquipList(Shop *shop)
                     np.y += i * 19.0f;
                     size = DrawEquipListDigitSize();
                     Number_DrawEx(
-                        g_ShopDigitImages, (Vec2A *)&size, (Vec2A *)&np, it->buyPrice, 6, 1, c2.word, 1, 15, 0, 0);
+                        g_ShopDigitImages, (Vec2A *)&size, (Vec2A *)&np, it->price, 6, 1, c2.word, 1, 15, 0, 0);
                     Off(&shop->countMarks[i]);
                     Off(&shop->listIcons[i]);
                     Off(&shop->rowBacks[i]);
@@ -1622,7 +1607,7 @@ void Shop_DrawEquipList(Shop *shop)
                 "-NO DATA-", ec.word, 16, 3);
         } else {
             for (int i = 0; i < n; i++) {
-                DrawEquipListItem *it = 0;
+                EquipParam *it = 0;
                 int qty = 0;
                 if (Equip_GetOwned(shopParams->scroll + i, (const EquipParam **)&it, (int)&qty)) {
                     Pos2W to;

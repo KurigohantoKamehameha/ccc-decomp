@@ -146,7 +146,7 @@ void Minimap_SetEnemyFlag(int a, int b, unsigned char v)
 {
     MinimapMark *e;
     if (!g_MinimapLoaded) {
-        MinimapFlags_Add((EnemyFlag *)((char *)&g_EnemyFlags), b, v);
+        MinimapFlags_Add((EnemyFlag *)&g_EnemyFlags, b, v);
     } else {
         e = (MinimapMark *)Minimap_FindEnemyFlag((MinimapMarks *)a, b);
         if (e)
@@ -154,21 +154,19 @@ void Minimap_SetEnemyFlag(int a, int b, unsigned char v)
     }
 }
 
-struct Node {
-    FieldObj *o;
-    Node *next;
-
-    Node *Next() { return next; }
-};
+inline FieldObjNode *Next(FieldObjNode *self)
+{
+    return self->next;
+}
 
 int Minimap_Load(MinimapMarks *minimapMarks)
 {
     TreasureEntry *tb = (TreasureEntry *)Treasure_GetTable();
     int n = 0;
     for (int i = 0; i < 4; i++) {
-        for (Node *node = (*(Node *)&g_FieldObjLists[i]->head).Next(); node != ((Node *)&g_FieldObjLists[i]->head);
-            node = node->next) {
-            if (FieldObj_IsMinimapIcon(node->o))
+        for (FieldObjNode *node = Next(&(*(FieldObjNode *)&g_FieldObjLists[i]->head));
+            node != ((FieldObjNode *)&g_FieldObjLists[i]->head); node = node->next) {
+            if (FieldObj_IsMinimapIcon(node->obj))
                 n++;
         }
     }
@@ -176,9 +174,9 @@ int Minimap_Load(MinimapMarks *minimapMarks)
     memset(minimapMarks->marks, 0, n * sizeof(MinimapMark));
     int k = 0;
     for (int i = 0; i < 4; i++) {
-        for (Node *node = (*(Node *)&g_FieldObjLists[i]->head).Next(); node != ((Node *)&g_FieldObjLists[i]->head);
-            node = node->next) {
-            FieldObj *fieldObj = node->o;
+        for (FieldObjNode *node = Next(&(*(FieldObjNode *)&g_FieldObjLists[i]->head));
+            node != ((FieldObjNode *)&g_FieldObjLists[i]->head); node = node->next) {
+            FieldObj *fieldObj = node->obj;
             int ok = 0;
             int en = 0;
             if (FieldObj_IsTrap(fieldObj)) {

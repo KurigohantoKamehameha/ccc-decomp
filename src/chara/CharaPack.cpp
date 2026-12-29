@@ -98,17 +98,22 @@ void CharaPack_Release2(CharaPackEntry *charaPackEntry)
     if (((CharaPackEntry *)charaPackEntry)->fields.costume != -1) {
         sprintf(name, s_pack_chara_pack_s_1d_pak, ((CharaPackEntry *)charaPackEntry)->fields.secondaryId[g_CharaNames],
             ((CharaPackEntry *)charaPackEntry)->fields.costume);
-        if (((CharaPackEntry *)charaPackEntry)->fields.secondaryId == 0 || ((CharaPackEntry *)charaPackEntry)->fields.secondaryId == 1) {
+        if (((CharaPackEntry *)charaPackEntry)->fields.secondaryId == 0 ||
+            ((CharaPackEntry *)charaPackEntry)->fields.secondaryId == 1) {
             if (((CharaPackEntry *)charaPackEntry)->fields.variant != 1)
-                sprintf(extra, s_pack_chara_pack_s_1d_1d_pak, ((CharaPackEntry *)charaPackEntry)->fields.secondaryId[g_CharaNames],
-                    ((CharaPackEntry *)charaPackEntry)->fields.costume, ((CharaPackEntry *)charaPackEntry)->fields.variant);
+                sprintf(extra, s_pack_chara_pack_s_1d_1d_pak,
+                    ((CharaPackEntry *)charaPackEntry)->fields.secondaryId[g_CharaNames],
+                    ((CharaPackEntry *)charaPackEntry)->fields.costume,
+                    ((CharaPackEntry *)charaPackEntry)->fields.variant);
         }
     } else if (((CharaPackEntry *)charaPackEntry)->fields.secondaryId == CHARA_ROBIN) {
         if (((CharaPackEntry *)charaPackEntry)->fields.variant != 1)
-            sprintf(name, s_pack_chara_pack_s_d_pak, ((CharaPackEntry *)charaPackEntry)->fields.secondaryId[g_CharaNames],
+            sprintf(name, s_pack_chara_pack_s_d_pak,
+                ((CharaPackEntry *)charaPackEntry)->fields.secondaryId[g_CharaNames],
                 ((CharaPackEntry *)charaPackEntry)->fields.variant);
         else
-            sprintf(name, s_pack_chara_pack_s_pak, ((CharaPackEntry *)charaPackEntry)->fields.secondaryId[g_CharaNames]);
+            sprintf(
+                name, s_pack_chara_pack_s_pak, ((CharaPackEntry *)charaPackEntry)->fields.secondaryId[g_CharaNames]);
     } else if (((CharaPackEntry *)charaPackEntry)->fields.secondaryId == 0x2A) {
         sprintf(name, s_pack_chara_pack_ner_2_pak);
     } else if (((CharaPackEntry *)charaPackEntry)->fields.secondaryId == CHARA_ARCHER_2) {
@@ -129,10 +134,12 @@ void CharaPack_Release2(CharaPackEntry *charaPackEntry)
         sprintf(name, s_pack_chara_pack_rob_2_pak);
     } else {
         if (((CharaPackEntry *)charaPackEntry)->fields.variant != 1)
-            sprintf(name, s_pack_chara_pack_s_d_pak_2, ((CharaPackEntry *)charaPackEntry)->fields.secondaryId[g_CharaNames],
+            sprintf(name, s_pack_chara_pack_s_d_pak_2,
+                ((CharaPackEntry *)charaPackEntry)->fields.secondaryId[g_CharaNames],
                 ((CharaPackEntry *)charaPackEntry)->fields.variant);
         else
-            sprintf(name, s_pack_chara_pack_s_pak, ((CharaPackEntry *)charaPackEntry)->fields.secondaryId[g_CharaNames]);
+            sprintf(
+                name, s_pack_chara_pack_s_pak, ((CharaPackEntry *)charaPackEntry)->fields.secondaryId[g_CharaNames]);
     }
     Pak_ReleaseByName((int)name);
     Pak_Release((int)name);
@@ -210,24 +217,14 @@ typedef struct Block {
     int words[2];
 } Block;
 
-typedef union Release2ByCharaIdEntry {
-    struct {
-        void *data;
-        char pad[0x74];
-        int id1, id2;
-    } fields;
-
-    Block blocks[24];
-} Release2ByCharaIdEntry;
-
 void CharaPack_Release2ByCharaId(int id)
 {
-    Release2ByCharaIdEntry tmp;
+    CharaPackEntry tmp;
     int i = 0;
-    Release2ByCharaIdEntry *entry = (Release2ByCharaIdEntry *)(g_CharaPackEntries + i);
+    CharaPackEntry *entry = (CharaPackEntry *)(g_CharaPackEntries + i);
     do {
-        Release2ByCharaIdEntry *current = entry;
-        if (current->fields.id2 == id && current->fields.data) {
+        CharaPackEntry *current = entry;
+        if (current->fields.secondaryId == id && current->fields.data) {
             CharaPack_Release2((CharaPackEntry *)current);
             CharaPackEntry_Ctor((CharaPackInfo *)&tmp);
             *entry = tmp;
@@ -258,24 +255,14 @@ void CharaPack_ResetBySecondaryId(int id)
     } while (i < 50);
 }
 
-typedef union ReleaseByCharaIdEntry {
-    struct {
-        void *data;
-        char pad[0x74];
-        int id1, id2;
-    } fields;
-
-    Block blocks[24];
-} ReleaseByCharaIdEntry;
-
 void CharaPack_ReleaseByCharaId(int id)
 {
-    ReleaseByCharaIdEntry tmp;
+    CharaPackInfo tmp;
     int i = 0;
-    ReleaseByCharaIdEntry *entry = (ReleaseByCharaIdEntry *)(g_CharaPackEntries + i);
+    CharaPackInfo *entry = (CharaPackInfo *)(g_CharaPackEntries + i);
     do {
-        ReleaseByCharaIdEntry *current = entry;
-        if (current && current->fields.id2 == id && current->fields.data) {
+        CharaPackInfo *current = entry;
+        if (current && current->secondaryId == id && current->data) {
             CharaPack_Release((CharaPackView *)current);
             CharaPackEntry_Ctor((CharaPackInfo *)&tmp);
             *entry = tmp;
@@ -286,25 +273,15 @@ void CharaPack_ReleaseByCharaId(int id)
         ++entry;
     } while (i < 50);
 }
-
-typedef union ReleaseByKindEntry {
-    struct {
-        void *data;
-        char pad[0x74];
-        int id1, id2;
-    } fields;
-
-    Block blocks[24];
-} ReleaseByKindEntry;
 
 void CharaPack_ReleaseByKind(int id)
 {
-    ReleaseByKindEntry tmp;
+    CharaPackInfo tmp;
     int i = 0;
-    ReleaseByKindEntry *entry = (ReleaseByKindEntry *)(g_CharaPackEntries + i);
+    CharaPackInfo *entry = (CharaPackInfo *)(g_CharaPackEntries + i);
     do {
-        ReleaseByKindEntry *current = entry;
-        if (current->fields.data && current->fields.id1 == id) {
+        CharaPackInfo *current = entry;
+        if (current->data && current->id == id) {
             CharaPack_Release((CharaPackView *)current);
             CharaPackEntry_Ctor((CharaPackInfo *)&tmp);
             *entry = tmp;
@@ -315,20 +292,13 @@ void CharaPack_ReleaseByKind(int id)
         ++entry;
     } while (i < 50);
 }
-
-struct UnloadByCharaIdE {
-    int data;
-    char p[0x78];
-    int id;
-    char q[0xC0 - 0x80];
-};
 
 void CharaPack_UnloadByCharaId(int id)
 {
     int i;
     for (i = 0; i < 50; i++) {
-        struct UnloadByCharaIdE *e = &((UnloadByCharaIdE *)g_CharaPackEntries)[i];
-        if (e->data && e->id == id)
+        struct CharaPackInfo *e = &((CharaPackInfo *)g_CharaPackEntries)[i];
+        if (e->data && e->secondaryId == id)
             CharaPack_Release((CharaPackView *)e);
     }
 }
@@ -537,7 +507,8 @@ void CharaPack_Request(CharaPackInfo *info)
     memset(name, 0, 0xFF);
     memset(extra, 0, 0x80);
     if (((CharaPackInfo *)info)->costume != -1) {
-        sprintf(name, s_pack_chara_pack_s_1d, ((CharaPackInfo *)info)->secondaryId[g_CharaNames], ((CharaPackInfo *)info)->costume);
+        sprintf(name, s_pack_chara_pack_s_1d, ((CharaPackInfo *)info)->secondaryId[g_CharaNames],
+            ((CharaPackInfo *)info)->costume);
         if (((CharaPackInfo *)info)->secondaryId == 0 || ((CharaPackInfo *)info)->secondaryId == 1) {
             if (((CharaPackInfo *)info)->variant != 1)
                 sprintf(extra, s_pack_chara_pack_s_1d_1d, ((CharaPackInfo *)info)->secondaryId[g_CharaNames],
@@ -563,14 +534,14 @@ void CharaPack_Request(CharaPackInfo *info)
         sprintf(name, s_pack_chara_pack_rob_2);
     } else if (((CharaPackInfo *)info)->secondaryId == CHARA_ROBIN) {
         if (((CharaPackInfo *)info)->variant != 1)
-            sprintf(
-                name, s_pack_chara_pack_s_d, ((CharaPackInfo *)info)->secondaryId[g_CharaNames], ((CharaPackInfo *)info)->variant);
+            sprintf(name, s_pack_chara_pack_s_d, ((CharaPackInfo *)info)->secondaryId[g_CharaNames],
+                ((CharaPackInfo *)info)->variant);
         else
             sprintf(name, s_pack_chara_pack_s, ((CharaPackInfo *)info)->secondaryId[g_CharaNames]);
     } else {
         if (((CharaPackInfo *)info)->variant != 1)
-            sprintf(
-                name, s_pack_chara_pack_s_d_2, ((CharaPackInfo *)info)->secondaryId[g_CharaNames], ((CharaPackInfo *)info)->variant);
+            sprintf(name, s_pack_chara_pack_s_d_2, ((CharaPackInfo *)info)->secondaryId[g_CharaNames],
+                ((CharaPackInfo *)info)->variant);
         else
             sprintf(name, s_pack_chara_pack_s, ((CharaPackInfo *)info)->secondaryId[g_CharaNames]);
     }

@@ -1,3 +1,4 @@
+#include "game/servant_skill.h"
 #include "game/skill_entry_funcs.h"
 #include "game/skill_set.h"
 extern "C" {
@@ -7,11 +8,7 @@ extern "C" {
 #include "game/story_flags.h"
 }
 
-struct SkillEntry {
-    short id, requirement, first, second, third;
-};
-
-struct SkillTable {
+struct SkillTableView {
     SkillEntry primary[10];
     SkillEntry secondary[6];
     int reserved;

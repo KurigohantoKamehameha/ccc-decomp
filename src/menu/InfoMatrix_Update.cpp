@@ -1,3 +1,4 @@
+#include "game/panel_surface.h"
 #include "game/text_funcs.h"
 #include "game/screen_state.h"
 #include "game/layout.h"
@@ -24,25 +25,26 @@ extern "C" {
 void Layout_OverridePartColor(Layout *, int, int);
 }
 
-struct Surface {
-    Pos2 pos;
-    char p10[0x10];
-    Color col;
-    int layer, priority, image, f30, flags, enabled;
-    char q[0x14];
+inline void Show(Surface *surface)
+{
+    surface->flags &= ~g_SurfaceHidden;
+}
 
-    void Show() { flags &= ~g_SurfaceHidden; }
+inline void Hide(Surface *surface)
+{
+    surface->flags |= g_SurfaceHidden;
+}
 
-    void Hide() { flags |= g_SurfaceHidden; }
+inline void SetCol(Surface *surface, int c)
+{
+    surface->color = c;
+}
 
-    void SetCol(int c) { col.v = c; }
-
-    void SetAlpha(const Color &c)
-    {
-        col.v = (((c.v >> 24) & 0xFF) << 24) | (((col.v >> 16) & 0xFF) << 16) | (((col.v >> 8) & 0xFF) << 8) |
-                (col.v & 0xFF);
-    }
-};
+inline void SetAlpha(Surface *surface, const Color &c)
+{
+    surface->color = (((c.v >> 24) & 0xFF) << 24) | (((surface->color >> 16) & 0xFF) << 16) |
+                     (((surface->color >> 8) & 0xFF) << 8) | (surface->color & 0xFF);
+}
 
 struct Sel {
     int id, f4, slot;
@@ -171,7 +173,7 @@ void InfoMatrix_Update(InfoMatrixView *infoMatrix)
         InfoMatrix_IsState((ScreenState *)infoMatrix->seq, InfoMatrix_UpdateMain_method) ||
         InfoMatrix_IsState((ScreenState *)infoMatrix->seq, InfoMatrix_UpdateClose_method)) {
         for (int i = 0; i < 8; i++)
-            infoMatrix->s860[i].Hide();
+            Hide(&infoMatrix->s860[i]);
         if (infoMatrix->f1300 == 1) {
             int part = Layout_FindPart(&infoMatrix->lB0, (int)s_font_00);
             Color c = Layout_GetPartColor(&infoMatrix->lB0, part);
@@ -189,9 +191,9 @@ void InfoMatrix_Update(InfoMatrixView *infoMatrix)
                     Color d = e;
                     if (d.a >= 0xFF)
                         d.a = (int)infoMatrix->current.pulse;
-                    infoMatrix->s860[i].Show();
-                    infoMatrix->s860[i].pos = q;
-                    infoMatrix->s860[i].SetAlpha(d);
+                    Show(&infoMatrix->s860[i]);
+                    (*(Pos2 *)&infoMatrix->s860[i].pos) = q;
+                    SetAlpha(&infoMatrix->s860[i], d);
                 }
                 int col = c.v;
                 if (i == sb->id)
@@ -275,18 +277,18 @@ void InfoMatrix_Update(InfoMatrixView *infoMatrix)
         Pos2 p(0.0f, 0.0f);
         Layout_GetPartPos(&infoMatrix->lB0, part, &p);
         for (int i = 0; i < 8; i++)
-            infoMatrix->s1D0[i].Hide();
+            Hide(&infoMatrix->s1D0[i]);
         for (int i = 0; i < 8; i++) {
             if (InfoMatrix_IsCharaKnown((InfoMatrix *)infoMatrix, i) == 1)
                 Surface_SetResource(&infoMatrix->s1D0[i], g_InfoMatrixCharaImages[i]);
             else
                 Surface_SetResource(&infoMatrix->s1D0[i], 0x13D0071);
-            infoMatrix->s1D0[i].Show();
+            Show(&infoMatrix->s1D0[i]);
             int col = c.v;
             if (i == sb->id)
                 col = Rgba(0x0D, 0x30, 0x48, c.a);
-            infoMatrix->s1D0[i].SetCol(col);
-            infoMatrix->s1D0[i].pos = p;
+            SetCol(&infoMatrix->s1D0[i], col);
+            (*(Pos2 *)&infoMatrix->s1D0[i].pos) = p;
             p.y += 21.0f;
         }
     }
@@ -296,14 +298,14 @@ void InfoMatrix_Update(InfoMatrixView *infoMatrix)
         Pos2 p(0.0f, 0.0f);
         Layout_GetPartPos(&infoMatrix->lB0, part, &p);
         for (int i = 0; i < 8; i++)
-            infoMatrix->s450[i].Hide();
+            Hide(&infoMatrix->s450[i]);
         for (int i = 0; i < 8; i++) {
-            infoMatrix->s450[i].Show();
+            Show(&infoMatrix->s450[i]);
             int col = c.v;
             if (i == sb->id)
                 col = Rgba(0x0D, 0x30, 0x48, c.a);
-            infoMatrix->s450[i].SetCol(col);
-            infoMatrix->s450[i].pos = p;
+            SetCol(&infoMatrix->s450[i], col);
+            (*(Pos2 *)&infoMatrix->s450[i].pos) = p;
             p.y += 21.0f;
         }
     }
@@ -312,8 +314,8 @@ void InfoMatrix_Update(InfoMatrixView *infoMatrix)
         Pos2 p(0.0f, 0.0f);
         Layout_GetPartPos(&infoMatrix->lB0, Layout_FindPart(&infoMatrix->lB0, (int)g_InfoMatrixMtxRank00Part), &p);
         for (int i = 0; i < 5; i++) {
-            infoMatrix->s6D0[i].pos = p;
-            infoMatrix->s6D0[i].SetAlpha(c);
+            (*(Pos2 *)&infoMatrix->s6D0[i].pos) = p;
+            SetAlpha(&infoMatrix->s6D0[i], c);
             p.x += 59.0f;
         }
     }
@@ -321,11 +323,11 @@ void InfoMatrix_Update(InfoMatrixView *infoMatrix)
         Color c = Layout_GetPartColorNamed(&infoMatrix->lB0, g_InfoMatrixMtxCls00Part);
         Pos2 p(0.0f, 0.0f);
         Layout_GetPartPos(&infoMatrix->lB0, Layout_FindPart(&infoMatrix->lB0, (int)g_InfoMatrixMtxCls00Part), &p);
-        infoMatrix->s10D0.pos = p;
-        infoMatrix->s10D0.SetAlpha(c);
+        (*(Pos2 *)&infoMatrix->s10D0.pos) = p;
+        SetAlpha(&infoMatrix->s10D0, c);
     }
     for (int i = 0; i < 13; i++)
-        infoMatrix->sAE0[i].Hide();
+        Hide(&infoMatrix->sAE0[i]);
     if (infoMatrix->f1300 == 2 && infoMatrix->tab == 0) {
         Color c;
         if (InfoMatrixEx_SelectAvailableGroup((MenuGroups *)&infoMatrix->current, 4, sb->id) ||
@@ -336,9 +338,9 @@ void InfoMatrix_Update(InfoMatrixView *infoMatrix)
             Color d = Layout_GetPartColor(&infoMatrix->lB0, 0x15);
             if (d.a >= 0xFF)
                 d.a = (int)infoMatrix->current.pulse;
-            infoMatrix->sAE0[0].Show();
-            infoMatrix->sAE0[0].pos = p;
-            infoMatrix->sAE0[0].SetAlpha(d);
+            Show(&infoMatrix->sAE0[0]);
+            (*(Pos2 *)&infoMatrix->sAE0[0].pos) = p;
+            SetAlpha(&infoMatrix->sAE0[0], d);
         }
         c = Layout_GetPartColorNamed(&infoMatrix->lB0, g_InfoMatrixMtxWiseup01Part);
         if (InfoMatrixEx_SelectAvailableGroup((MenuGroups *)&infoMatrix->current, 0, sb->id) ||
@@ -347,24 +349,24 @@ void InfoMatrix_Update(InfoMatrixView *infoMatrix)
             Layout_GetPartPos(
                 &infoMatrix->lB0, Layout_FindPart(&infoMatrix->lB0, (int)g_InfoMatrixMtxWiseup01Part), &p);
             p.y += 22.0f;
-            infoMatrix->sAE0[1].Show();
-            infoMatrix->sAE0[1].pos = p;
+            Show(&infoMatrix->sAE0[1]);
+            (*(Pos2 *)&infoMatrix->sAE0[1].pos) = p;
             Color d = c;
             if (d.a >= 0xFF)
                 d.a = (int)infoMatrix->current.pulse;
-            infoMatrix->sAE0[1].SetAlpha(d);
+            SetAlpha(&infoMatrix->sAE0[1], d);
         }
         if (InfoMatrixEx_SelectAvailableGroup((MenuGroups *)&infoMatrix->current, 2, sb->id) ||
             InfoMatrixEx_SelectAvailableGroup((MenuGroups *)&infoMatrix->current, 3, sb->id)) {
             Pos2 p(0.0f, 0.0f);
             Layout_GetPartPos(
                 &infoMatrix->lB0, Layout_FindPart(&infoMatrix->lB0, (int)g_InfoMatrixMtxWiseup01Part), &p);
-            infoMatrix->sAE0[2].Show();
-            infoMatrix->sAE0[2].pos = p;
+            Show(&infoMatrix->sAE0[2]);
+            (*(Pos2 *)&infoMatrix->sAE0[2].pos) = p;
             Color d = c;
             if (d.a >= 0xFF)
                 d.a = (int)infoMatrix->current.pulse;
-            infoMatrix->sAE0[2].SetAlpha(d);
+            SetAlpha(&infoMatrix->sAE0[2], d);
         }
         if (InfoMatrixEx_SelectAvailableGroup((MenuGroups *)&infoMatrix->current, 6, sb->id) ||
             InfoMatrixEx_SelectAvailableGroup((MenuGroups *)&infoMatrix->current, 7, sb->id)) {
@@ -372,12 +374,12 @@ void InfoMatrix_Update(InfoMatrixView *infoMatrix)
             Layout_GetPartPos(
                 &infoMatrix->lB0, Layout_FindPart(&infoMatrix->lB0, (int)g_InfoMatrixMtxWiseup01Part), &p);
             p.y += 49.0f;
-            infoMatrix->sAE0[3].Show();
-            infoMatrix->sAE0[3].pos = p;
+            Show(&infoMatrix->sAE0[3]);
+            (*(Pos2 *)&infoMatrix->sAE0[3].pos) = p;
             Color d = c;
             if (d.a >= 0xFF)
                 d.a = (int)infoMatrix->current.pulse;
-            infoMatrix->sAE0[3].SetAlpha(d);
+            SetAlpha(&infoMatrix->sAE0[3], d);
         }
         if (InfoMatrixEx_SelectAvailableGroup((MenuGroups *)&infoMatrix->current, 8, sb->id) ||
             InfoMatrixEx_SelectAvailableGroup((MenuGroups *)&infoMatrix->current, 9, sb->id) ||
@@ -387,12 +389,12 @@ void InfoMatrix_Update(InfoMatrixView *infoMatrix)
             Layout_GetPartPos(
                 &infoMatrix->lB0, Layout_FindPart(&infoMatrix->lB0, (int)g_InfoMatrixMtxWiseup01Part), &p);
             p.y += 80.0f;
-            infoMatrix->sAE0[4].Show();
-            infoMatrix->sAE0[4].pos = p;
+            Show(&infoMatrix->sAE0[4]);
+            (*(Pos2 *)&infoMatrix->sAE0[4].pos) = p;
             Color d = c;
             if (d.a >= 0xFF)
                 d.a = (int)infoMatrix->current.pulse;
-            infoMatrix->sAE0[4].SetAlpha(d);
+            SetAlpha(&infoMatrix->sAE0[4], d);
         }
         Pos2 off(-2.0f, 1.0f);
         Pos2 arr[3];
@@ -401,60 +403,60 @@ void InfoMatrix_Update(InfoMatrixView *infoMatrix)
             Pos2 p(0.0f, 0.0f);
             Layout_GetPartPos(&infoMatrix->lB0, 0x1A, &p);
             p += off;
-            infoMatrix->sAE0[5].Show();
-            infoMatrix->sAE0[5].pos = p;
+            Show(&infoMatrix->sAE0[5]);
+            (*(Pos2 *)&infoMatrix->sAE0[5].pos) = p;
             Color d = c;
             if (d.a >= 0xFF)
                 d.a = (int)infoMatrix->current.pulse;
-            infoMatrix->sAE0[5].SetAlpha(d);
+            SetAlpha(&infoMatrix->sAE0[5], d);
         }
         if (InfoMatrixEx_SelectAvailableGroup((MenuGroups *)&infoMatrix->current, 17, sb->id)) {
             Pos2 p(0.0f, 0.0f);
             Layout_GetPartPos(&infoMatrix->lB0, 0x1A, &p);
             p.x += 57.0f;
             p += off;
-            infoMatrix->sAE0[6].Show();
-            infoMatrix->sAE0[6].pos = p;
+            Show(&infoMatrix->sAE0[6]);
+            (*(Pos2 *)&infoMatrix->sAE0[6].pos) = p;
             Color d = c;
             if (d.a >= 0xFF)
                 d.a = (int)infoMatrix->current.pulse;
-            infoMatrix->sAE0[6].SetAlpha(d);
+            SetAlpha(&infoMatrix->sAE0[6], d);
         }
         if (InfoMatrixEx_SelectAvailableGroup((MenuGroups *)&infoMatrix->current, 18, sb->id)) {
             Pos2 p(0.0f, 0.0f);
             Layout_GetPartPos(&infoMatrix->lB0, 0x1A, &p);
             p.x += 114.0f;
             p += off;
-            infoMatrix->sAE0[7].Show();
-            infoMatrix->sAE0[7].pos = p;
+            Show(&infoMatrix->sAE0[7]);
+            (*(Pos2 *)&infoMatrix->sAE0[7].pos) = p;
             Color d = c;
             if (d.a >= 0xFF)
                 d.a = (int)infoMatrix->current.pulse;
-            infoMatrix->sAE0[7].SetAlpha(d);
+            SetAlpha(&infoMatrix->sAE0[7], d);
         }
         if (InfoMatrixEx_SelectAvailableGroup((MenuGroups *)&infoMatrix->current, 19, sb->id)) {
             Pos2 p(0.0f, 0.0f);
             Layout_GetPartPos(&infoMatrix->lB0, 0x1A, &p);
             p.x += 171.0f;
             p += off;
-            infoMatrix->sAE0[8].Show();
-            infoMatrix->sAE0[8].pos = p;
+            Show(&infoMatrix->sAE0[8]);
+            (*(Pos2 *)&infoMatrix->sAE0[8].pos) = p;
             Color d = c;
             if (d.a >= 0xFF)
                 d.a = (int)infoMatrix->current.pulse;
-            infoMatrix->sAE0[8].SetAlpha(d);
+            SetAlpha(&infoMatrix->sAE0[8], d);
         }
         if (InfoMatrixEx_SelectAvailableGroup((MenuGroups *)&infoMatrix->current, 20, sb->id)) {
             Pos2 p(0.0f, 0.0f);
             Layout_GetPartPos(&infoMatrix->lB0, 0x1A, &p);
             p.x += 228.0f;
             p += off;
-            infoMatrix->sAE0[9].Show();
-            infoMatrix->sAE0[9].pos = p;
+            Show(&infoMatrix->sAE0[9]);
+            (*(Pos2 *)&infoMatrix->sAE0[9].pos) = p;
             Color d = c;
             if (d.a >= 0xFF)
                 d.a = (int)infoMatrix->current.pulse;
-            infoMatrix->sAE0[9].SetAlpha(d);
+            SetAlpha(&infoMatrix->sAE0[9], d);
         }
         for (int i = 0; i < 3; i++) {
             arr[i].x = arr[i].y = 0.0f;
@@ -473,60 +475,60 @@ void InfoMatrix_Update(InfoMatrixView *infoMatrix)
         c = Layout_GetPartColorNamed(&infoMatrix->lB0, g_InfoMatrixMtxSkill00Part);
         if (InfoMatrixEx_SelectAvailableGroup((MenuGroups *)&infoMatrix->current, 21, sb->id)) {
             Pos2 p(pos);
-            infoMatrix->sAE0[10].Show();
-            infoMatrix->sAE0[10].pos = p;
+            Show(&infoMatrix->sAE0[10]);
+            (*(Pos2 *)&infoMatrix->sAE0[10].pos) = p;
             Color d = c;
             if (d.a >= 0xFF)
                 d.a = (int)infoMatrix->current.pulse;
-            infoMatrix->sAE0[10].SetAlpha(d);
+            SetAlpha(&infoMatrix->sAE0[10], d);
         } else if (InfoMatrixEx_SelectAvailableGroup((MenuGroups *)&infoMatrix->current, 22, sb->id)) {
             Pos2 p(pos);
-            infoMatrix->sAE0[10].Show();
-            infoMatrix->sAE0[10].pos = p;
+            Show(&infoMatrix->sAE0[10]);
+            (*(Pos2 *)&infoMatrix->sAE0[10].pos) = p;
             Color d = c;
             if (d.a >= 0xFF)
                 d.a = (int)infoMatrix->current.pulse;
-            infoMatrix->sAE0[10].SetAlpha(d);
+            SetAlpha(&infoMatrix->sAE0[10], d);
         }
         if (InfoMatrixEx_SelectAvailableGroup((MenuGroups *)&infoMatrix->current, 23, sb->id)) {
             Pos2 p(pos);
             p += arr[0];
-            infoMatrix->sAE0[11].Show();
-            infoMatrix->sAE0[11].pos = p;
+            Show(&infoMatrix->sAE0[11]);
+            (*(Pos2 *)&infoMatrix->sAE0[11].pos) = p;
             Color d = c;
             if (d.a >= 0xFF)
                 d.a = (int)infoMatrix->current.pulse;
-            infoMatrix->sAE0[11].SetAlpha(d);
+            SetAlpha(&infoMatrix->sAE0[11], d);
         } else if (InfoMatrixEx_SelectAvailableGroup((MenuGroups *)&infoMatrix->current, 24, sb->id)) {
             Pos2 p(pos);
             p += arr[0];
-            infoMatrix->sAE0[11].Show();
-            infoMatrix->sAE0[11].pos = p;
+            Show(&infoMatrix->sAE0[11]);
+            (*(Pos2 *)&infoMatrix->sAE0[11].pos) = p;
             Color d = c;
             if (d.a >= 0xFF)
                 d.a = (int)infoMatrix->current.pulse;
-            infoMatrix->sAE0[11].SetAlpha(d);
+            SetAlpha(&infoMatrix->sAE0[11], d);
         }
         if (InfoMatrixEx_SelectAvailableGroup((MenuGroups *)&infoMatrix->current, 25, sb->id)) {
             Pos2 p(pos);
             p += arr[0];
             p += arr[1];
-            infoMatrix->sAE0[12].Show();
-            infoMatrix->sAE0[12].pos = p;
+            Show(&infoMatrix->sAE0[12]);
+            (*(Pos2 *)&infoMatrix->sAE0[12].pos) = p;
             Color d = c;
             if (d.a >= 0xFF)
                 d.a = (int)infoMatrix->current.pulse;
-            infoMatrix->sAE0[12].SetAlpha(d);
+            SetAlpha(&infoMatrix->sAE0[12], d);
         } else if (InfoMatrixEx_SelectAvailableGroup((MenuGroups *)&infoMatrix->current, 26, sb->id)) {
             Pos2 p(pos);
             p += arr[0];
             p += arr[1];
-            infoMatrix->sAE0[12].Show();
-            infoMatrix->sAE0[12].pos = p;
+            Show(&infoMatrix->sAE0[12]);
+            (*(Pos2 *)&infoMatrix->sAE0[12].pos) = p;
             Color d = c;
             if (d.a >= 0xFF)
                 d.a = (int)infoMatrix->current.pulse;
-            infoMatrix->sAE0[12].SetAlpha(d);
+            SetAlpha(&infoMatrix->sAE0[12], d);
         }
     }
     if (InfoMatrix_IsState((ScreenState *)infoMatrix->seq, InfoMatrix_UpdateOpen_method) ||
@@ -546,36 +548,36 @@ void InfoMatrix_Update(InfoMatrixView *infoMatrix)
         if (b1) {
             Layout_GetPartPos(&infoMatrix->lB0, Layout_FindPart(&infoMatrix->lB0, (int)n1), &p);
             c = Layout_GetPartColorNamed(&infoMatrix->lB0, n1);
-            infoMatrix->sFE0[0].Show();
-            infoMatrix->sFE0[0].pos = p;
+            Show(&infoMatrix->sFE0[0]);
+            (*(Pos2 *)&infoMatrix->sFE0[0].pos) = p;
             Color d = c;
             if (d.a >= 0xFF)
                 d.a = (int)infoMatrix->current.pulse;
-            infoMatrix->sFE0[0].SetAlpha(d);
+            SetAlpha(&infoMatrix->sFE0[0], d);
         } else
-            infoMatrix->sFE0[0].Hide();
+            Hide(&infoMatrix->sFE0[0]);
         if (b2) {
             Layout_GetPartPos(&infoMatrix->lB0, Layout_FindPart(&infoMatrix->lB0, (int)n2), &p);
             c = Layout_GetPartColorNamed(&infoMatrix->lB0, n2);
-            infoMatrix->sFE0[1].Show();
-            infoMatrix->sFE0[1].pos = p;
+            Show(&infoMatrix->sFE0[1]);
+            (*(Pos2 *)&infoMatrix->sFE0[1].pos) = p;
             Color d = c;
             if (d.a >= 0xFF)
                 d.a = (int)infoMatrix->current.pulse;
-            infoMatrix->sFE0[1].SetAlpha(d);
+            SetAlpha(&infoMatrix->sFE0[1], d);
         } else
-            infoMatrix->sFE0[1].Hide();
+            Hide(&infoMatrix->sFE0[1]);
         if (b3) {
             Layout_GetPartPos(&infoMatrix->lB0, Layout_FindPart(&infoMatrix->lB0, (int)n3), &p);
             c = Layout_GetPartColorNamed(&infoMatrix->lB0, n3);
-            infoMatrix->sFE0[2].Show();
-            infoMatrix->sFE0[2].pos = p;
+            Show(&infoMatrix->sFE0[2]);
+            (*(Pos2 *)&infoMatrix->sFE0[2].pos) = p;
             Color d = c;
             if (d.a >= 0xFF)
                 d.a = (int)infoMatrix->current.pulse;
-            infoMatrix->sFE0[2].SetAlpha(d);
+            SetAlpha(&infoMatrix->sFE0[2], d);
         } else
-            infoMatrix->sFE0[2].Hide();
+            Hide(&infoMatrix->sFE0[2]);
     }
     if (InfoMatrix_IsState((ScreenState *)infoMatrix->seq, InfoMatrix_UpdateOpen_method) ||
         InfoMatrix_IsState((ScreenState *)infoMatrix->seq, InfoMatrix_UpdateMain_method) ||
@@ -594,13 +596,13 @@ void InfoMatrix_Update(InfoMatrixView *infoMatrix)
             int a = -1;
             int b = 0;
             if (InfoMatrix_GetNameImage((int)infoMatrix, n, &a, &b)) {
-                infoMatrix->s1120[i].pos = p;
+                (*(Pos2 *)&infoMatrix->s1120[i].pos) = p;
                 Surface_SetResource(&infoMatrix->s1120[i], a);
-                infoMatrix->s1120[i].SetAlpha(c);
-                infoMatrix->s1120[i].Show();
+                SetAlpha(&infoMatrix->s1120[i], c);
+                Show(&infoMatrix->s1120[i]);
                 p.x += (float)b;
             } else
-                infoMatrix->s1120[i].Hide();
+                Hide(&infoMatrix->s1120[i]);
         }
     }
     MenuIndicator_Update(&infoMatrix->i1240);

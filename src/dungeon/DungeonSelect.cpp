@@ -421,27 +421,22 @@ struct UpdateIntroEnt {
     int seenFlag;
 };
 
-struct Ind;
+inline void SetC(Layout *self, LayoutColor c)
+{
+    for (int i = 0; i < self->partCount; i++)
+        Layout_OverridePartColor((Layout *)self, i, c);
+}
 
-struct Ind {
-    char p[0x24];
-    int n;
-    char q[0x38];
-
-    void SetC(LayoutColor c)
-    {
-        for (int i = 0; i < n; i++)
-            Layout_OverridePartColor((Layout *)this, i, c);
-    }
-
-    void Fill(LayoutColor c) { SetC(c); }
-};
+inline void Fill(Layout *self, LayoutColor c)
+{
+    SetC(self, c);
+}
 
 struct C {
     char p[80];
     Layout a, b;
     SM sm;
-    Ind ind;
+    Layout ind;
     char d190[256];
     int dialogState;
     char q[0x2C];
@@ -496,7 +491,7 @@ void DungeonSelect_UpdateIntro(C *c)
         }
         MenuIndicator_Init((Layout *)&c->ind);
         k.word = 0;
-        c->ind.SetC(k);
+        SetC(&c->ind, k);
         p.x = 0.0f;
         p.y = 0.0f;
         Layout_SetAllPartOffsets((Layout *)&c->ind, (const Vec2 *)&p);

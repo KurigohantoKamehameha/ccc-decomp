@@ -1,3 +1,4 @@
+#include "game/save.h"
 #include "game/pak_funcs.h"
 #include "game/title_funcs.h"
 #include "game/asset_buffer.h"
@@ -414,16 +415,14 @@ unsigned int InfoMatPop_GetFlagTables(unsigned int param_1, unsigned int *param_
     return 4 * 0;
 }
 
-struct GameState {
-    int f0, f4;
+inline void On(GameState *self, int f)
+{
+    self->flags |= f;
+}
 
-    void On(int f) { f4 |= f; }
-
-    void Off(int f) { f4 &= ~f; }
-};
-
-extern "C" {
-extern GameState g_GameState;
+inline void Off(GameState *self, int f)
+{
+    self->flags &= ~f;
 }
 
 inline void Init(Surface *surface, int pri)
@@ -505,7 +504,7 @@ void InfoMatPop_UpdateOpen(InfoMatPop *pop)
         }
         FileRef_Set((PopupDialog *)&pop->text, (*(int *)&g_InfoMatPopText.data), g_InfoMatPopText.size);
         GameState_Set(1);
-        g_GameState.On(0x20000000);
+        On(&g_GameState, 0x20000000);
         InfoMatPop_SetPhase((ScreenState *)((State *)&pop->state), 3);
         break;
     }
@@ -532,7 +531,7 @@ void InfoMatPop_UpdateOpen(InfoMatPop *pop)
         break;
     case 5:
         if (Layout_IsMotionStop(&pop->layout) == 1) {
-            g_GameState.Off(0x20000000);
+            Off(&g_GameState, 0x20000000);
             GameState_Set(0);
             Layout_Release(&pop->layout);
             InfoMatPop_SetPhase((ScreenState *)((State *)&pop->state), 6);

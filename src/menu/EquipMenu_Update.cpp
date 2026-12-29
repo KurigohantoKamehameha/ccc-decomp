@@ -1,3 +1,4 @@
+#include "game/panel_surface.h"
 #include "game/layout.h"
 #include "game/item_param.h"
 #include "game/vec_copy.h"
@@ -21,120 +22,122 @@ inline int Pack(int r, int g, int b, int a)
     return (a << 24) | (r << 16) | (g << 8) | b;
 }
 
-struct Surface {
-    Pos2 pos;
-    char p[0x10];
-    Color col;
-    int layer, priority, image, f30, flags, enabled;
-    char q[0x14];
+inline void SetAlpha(Surface *surface, const Color &c)
+{
+    int v = surface->color;
+    surface->color = (((c.v >> 24) & 0xFF) << 24) | (((v >> 16) & 0xFF) << 16) | (((v >> 8) & 0xFF) << 8) | (v & 0xFF);
+}
 
-    void SetAlpha(const Color &c)
-    {
-        int v = col.v;
-        col.v = (((c.v >> 24) & 0xFF) << 24) | (((v >> 16) & 0xFF) << 16) | (((v >> 8) & 0xFF) << 8) | (v & 0xFF);
-    }
+inline void SetA(Surface *surface, int a)
+{
+    surface->color = Pack((surface->color >> 16) & 0xFF, (surface->color >> 8) & 0xFF, surface->color & 0xFF, a);
+}
 
-    void SetA(int a) { col.v = Pack((col.v >> 16) & 0xFF, (col.v >> 8) & 0xFF, col.v & 0xFF, a); }
-
-    void SetIf(int on, const Color &c)
-    {
-        int v = col.v;
-        int r = ((v >> 16) & 0xFF) << 16, g = ((v >> 8) & 0xFF) << 8, b = v & 0xFF;
-        if (on) {
-            int a = ((c.v >> 24) & 0xFF) << 24;
-            a |= r;
-            a |= g;
-            a |= b;
-            col.v = a;
-        } else {
-            int a = 0;
-            a |= r;
-            a |= g;
-            a |= b;
-            col.v = a;
-        }
-    }
-
-    void SetIf2(bool on, const Color &c)
-    {
-        int v = col.v;
-        int a = 0;
-        if (on)
-            a = (c.v >> 24) & 0xFF;
-        col.v = (a << 24) | (((v >> 16) & 0xFF) << 16) | (((v >> 8) & 0xFF) << 8) | (v & 0xFF);
-    }
-
-    void SetB(int c)
-    {
-        int v = col.v;
-        int a = ((c >> 24) & 0xFF) << 24;
-        a |= ((v >> 16) & 0xFF) << 16;
-        a |= ((v >> 8) & 0xFF) << 8;
-        a |= v & 0xFF;
-        col.v = a;
-    }
-
-    void SetC(Color c)
-    {
-        int v = col.v;
+inline void SetIf(Surface *surface, int on, const Color &c)
+{
+    int v = surface->color;
+    int r = ((v >> 16) & 0xFF) << 16, g = ((v >> 8) & 0xFF) << 8, b = v & 0xFF;
+    if (on) {
         int a = ((c.v >> 24) & 0xFF) << 24;
-        a |= ((v >> 16) & 0xFF) << 16;
-        a |= ((v >> 8) & 0xFF) << 8;
-        a |= v & 0xFF;
-        col.v = a;
+        a |= r;
+        a |= g;
+        a |= b;
+        surface->color = a;
+    } else {
+        int a = 0;
+        a |= r;
+        a |= g;
+        a |= b;
+        surface->color = a;
     }
+}
 
-    void D1(const Color &c)
-    {
-        int a = (c.v >> 24) & 0xFF;
-        int v = col.v;
-        col.v = (a << 24) | (((v >> 16) & 0xFF) << 16) | (((v >> 8) & 0xFF) << 8) | (v & 0xFF);
-    }
+inline void SetIf2(Surface *surface, bool on, const Color &c)
+{
+    int v = surface->color;
+    int a = 0;
+    if (on)
+        a = (c.v >> 24) & 0xFF;
+    surface->color = (a << 24) | (((v >> 16) & 0xFF) << 16) | (((v >> 8) & 0xFF) << 8) | (v & 0xFF);
+}
 
-    void D2(Color c)
-    {
-        int v = col.v;
-        col.v = (((c.v >> 24) & 0xFF) << 24) | (((v >> 16) & 0xFF) << 16) | (((v >> 8) & 0xFF) << 8) | (v & 0xFF);
-    }
+inline void SetB(Surface *surface, int c)
+{
+    int v = surface->color;
+    int a = ((c >> 24) & 0xFF) << 24;
+    a |= ((v >> 16) & 0xFF) << 16;
+    a |= ((v >> 8) & 0xFF) << 8;
+    a |= v & 0xFF;
+    surface->color = a;
+}
 
-    void D3(int c)
-    {
-        int v = col.v;
-        col.v = (((c >> 24) & 0xFF) << 24) | (((v >> 16) & 0xFF) << 16) | (((v >> 8) & 0xFF) << 8) | (v & 0xFF);
-    }
+inline void SetC(Surface *surface, Color c)
+{
+    int v = surface->color;
+    int a = ((c.v >> 24) & 0xFF) << 24;
+    a |= ((v >> 16) & 0xFF) << 16;
+    a |= ((v >> 8) & 0xFF) << 8;
+    a |= v & 0xFF;
+    surface->color = a;
+}
 
-    void D4(int a)
-    {
-        int v = col.v;
-        int r = ((a & 0xFF) << 24);
-        r |= ((v >> 16) & 0xFF) << 16;
-        r |= ((v >> 8) & 0xFF) << 8;
-        r |= v & 0xFF;
-        col.v = r;
-    }
+inline void D1(Surface *surface, const Color &c)
+{
+    int a = (c.v >> 24) & 0xFF;
+    int v = surface->color;
+    surface->color = (a << 24) | (((v >> 16) & 0xFF) << 16) | (((v >> 8) & 0xFF) << 8) | (v & 0xFF);
+}
 
-    void D5(int a)
-    {
-        col.v = ((a & 0xFF) << 24) | (((col.v >> 16) & 0xFF) << 16) | (((col.v >> 8) & 0xFF) << 8) | (col.v & 0xFF);
-    }
+inline void D2(Surface *surface, Color c)
+{
+    int v = surface->color;
+    surface->color = (((c.v >> 24) & 0xFF) << 24) | (((v >> 16) & 0xFF) << 16) | (((v >> 8) & 0xFF) << 8) | (v & 0xFF);
+}
 
-    void D6(const Color &c) { D4(c.v >> 24); }
+inline void D3(Surface *surface, int c)
+{
+    int v = surface->color;
+    surface->color = (((c >> 24) & 0xFF) << 24) | (((v >> 16) & 0xFF) << 16) | (((v >> 8) & 0xFF) << 8) | (v & 0xFF);
+}
 
-    void D7(const Color &c) { D5(c.v >> 24); }
+inline void D4(Surface *surface, int a)
+{
+    int v = surface->color;
+    int r = ((a & 0xFF) << 24);
+    r |= ((v >> 16) & 0xFF) << 16;
+    r |= ((v >> 8) & 0xFF) << 8;
+    r |= v & 0xFF;
+    surface->color = r;
+}
 
-    void D8(const Color &c)
-    {
-        int v = col.v;
-        Color t = c;
-        col.v = (((t.v >> 24) & 0xFF) << 24) | (((v >> 16) & 0xFF) << 16) | (((v >> 8) & 0xFF) << 8) | (v & 0xFF);
-    }
+inline void D5(Surface *surface, int a)
+{
+    surface->color = ((a & 0xFF) << 24) | (((surface->color >> 16) & 0xFF) << 16) |
+                     (((surface->color >> 8) & 0xFF) << 8) | (surface->color & 0xFF);
+}
 
-    void SetAlphaI(int a)
-    {
-        int v = col.v;
-        col.v = ((a & 0xFF) << 24) | (((v >> 16) & 0xFF) << 16) | (((v >> 8) & 0xFF) << 8) | (v & 0xFF);
-    }
-};
+inline void D6(Surface *surface, const Color &c)
+{
+    D4(surface, c.v >> 24);
+}
+
+inline void D7(Surface *surface, const Color &c)
+{
+    D5(surface, c.v >> 24);
+}
+
+inline void D8(Surface *surface, const Color &c)
+{
+    int v = surface->color;
+    Color t = c;
+    surface->color = (((t.v >> 24) & 0xFF) << 24) | (((v >> 16) & 0xFF) << 16) | (((v >> 8) & 0xFF) << 8) | (v & 0xFF);
+}
+
+inline void SetAlphaI(Surface *surface, int a)
+{
+    int v = surface->color;
+    surface->color = ((a & 0xFF) << 24) | (((v >> 16) & 0xFF) << 16) | (((v >> 8) & 0xFF) << 8) | (v & 0xFF);
+}
 
 struct Cur {
     int scroll, row, startScroll, startRow, slot;
@@ -185,47 +188,47 @@ void EquipMenu_Update(EquipMenuView *menu)
     {
         Pos2 p(0.0f, 0.0f);
         Layout_GetPartPos(menu->l50, Layout_FindPart((Layout *)menu->l50, g_EquipMenuEquipIcon01Part), &p);
-        menu->surf[5].pos = p;
-        menu->surf[7].pos = p;
+        (*(Pos2 *)&menu->surf[5].pos) = p;
+        (*(Pos2 *)&menu->surf[7].pos) = p;
         Color c = Layout_GetPartColorNamed(menu->l50, g_EquipMenuEquipIcon01Part);
-        menu->surf[5].SetAlpha(c);
-        menu->surf[7].SetIf(Equip_GetSlot0(), c);
+        SetAlpha(&menu->surf[5], c);
+        SetIf(&menu->surf[7], Equip_GetSlot0(), c);
     }
     {
         Pos2 p(0.0f, 0.0f);
         Layout_GetPartPos(menu->l50, Layout_FindPart((Layout *)menu->l50, g_EquipMenuEquipIcon02Part), &p);
-        menu->surf[6].pos = p;
-        menu->surf[8].pos = p;
+        (*(Pos2 *)&menu->surf[6].pos) = p;
+        (*(Pos2 *)&menu->surf[8].pos) = p;
         Color c = Layout_GetPartColorNamed(menu->l50, g_EquipMenuEquipIcon02Part);
-        menu->surf[6].SetAlpha(c);
-        menu->surf[8].SetIf(Equip_GetSlot1(), c);
+        SetAlpha(&menu->surf[6], c);
+        SetIf(&menu->surf[8], Equip_GetSlot1(), c);
     }
     {
         Pos2 p(0.0f, 0.0f);
         Layout_GetPartPos(menu->l50, Layout_FindPart((Layout *)menu->l50, g_EquipMenuCodeIcon00Part), &p);
-        menu->surf[9].pos = p;
+        (*(Pos2 *)&menu->surf[9].pos) = p;
         Color c = Layout_GetPartColorNamed(menu->l50, g_EquipMenuCodeIcon00Part);
-        menu->surf[9].SetAlpha(c);
+        SetAlpha(&menu->surf[9], c);
         Pos2 q(p.x, p.y + 20.0f);
-        menu->surf[10].pos = q;
+        (*(Pos2 *)&menu->surf[10].pos) = q;
         Color d = c;
-        menu->surf[10].SetAlpha(d);
+        SetAlpha(&menu->surf[10], d);
     }
     {
         Color c = Layout_GetPartColorNamed(menu->l50, g_EquipMenuEqpColonPart);
-        menu->surf[23].SetB(c.v);
-        menu->surf[24].D5(c.v >> 24);
+        SetB(&menu->surf[23], c.v);
+        D5(&menu->surf[24], c.v >> 24);
         Pos2 p(0.0f, 0.0f);
         Layout_GetPartPos(menu->l50, Layout_FindPart((Layout *)menu->l50, g_EquipMenuEqpColonPart), &p);
-        menu->surf[23].pos = p;
+        (*(Pos2 *)&menu->surf[23].pos) = p;
         p.y += 23.0f;
-        menu->surf[24].pos = p;
+        (*(Pos2 *)&menu->surf[24].pos) = p;
     }
     {
         Color c = Layout_GetPartColorNamed(menu->l50, g_EquipMenuSharX00Part);
         int i = 0;
         while (i <= 4) {
-            menu->surf[i].SetAlpha(c);
+            SetAlpha(&menu->surf[i], c);
             i++;
         }
     }

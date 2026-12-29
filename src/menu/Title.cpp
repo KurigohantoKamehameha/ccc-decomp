@@ -79,15 +79,19 @@ inline unsigned char Bg()
     return g_Save.config.voiceVolume;
 }
 
-struct Snd {
-    void Se(unsigned char v) { Sound_SetBgmLevel((Sound *)this, v); }
-
-    void Bg(unsigned char v) { Sound_SetVoiceLevel((Sound *)this, v); }
-};
-
-inline Snd *g_Snd()
+inline void Se(Sound *self, unsigned char v)
 {
-    return (Snd *)g_Sound;
+    Sound_SetBgmLevel((Sound *)self, v);
+}
+
+inline void Bg(Sound *self, unsigned char v)
+{
+    Sound_SetVoiceLevel((Sound *)self, v);
+}
+
+inline Sound *g_Snd()
+{
+    return (Sound *)g_Sound;
 }
 
 void Title_LoadAssets(void)
@@ -135,8 +139,8 @@ void Title_LoadAssets(void)
         g_Title = (Title *)r;
         Title_CreateMobs((Title *)r);
         Save_Reset();
-        g_Snd()->Se(g_Save.config.bgmVolume);
-        g_Snd()->Bg(g_Save.config.voiceVolume);
+        Se(g_Snd(), g_Save.config.bgmVolume);
+        Bg(g_Snd(), g_Save.config.voiceVolume);
         Frame_SetEffectsBeforeUi(1);
     }
 }

@@ -1272,15 +1272,6 @@ struct UpdateFinishH {
     UpdateFinishH(Layout *q) : p(q) {}
 };
 
-struct S {
-    char p[0x60];
-    Layout lay;
-    char padC0[0x1E8];
-    char seq[0x10];
-    int state;
-    NameRequest req;
-};
-
 inline void Trim(char *s)
 {
     int i = strlen(s) - 2;
@@ -1303,27 +1294,27 @@ inline void Trim(char *s)
 
 void NameEntry_UpdateFinish(void *sArg)
 {
-    S *s = (S *)sArg;
+    NameEntry *s = (NameEntry *)sArg;
     NameRequest r;
-    switch (s->state) {
+    switch (s->state.phase) {
     case 0:
-        Layout_PlayMotion(&s->lay, 6, 0, 0);
-        NameEntry_SetPhase((ScreenState *)s->seq, 1);
+        Layout_PlayMotion(&s->layout, 6, 0, 0);
+        NameEntry_SetPhase((ScreenState *)((char *)&s->state), 1);
         break;
     case 1:
         UpdateFinishH l;
-        l.p = &s->lay;
+        l.p = &s->layout;
         int e = Layout_IsMotionStop((Layout *)l.p);
         Layout *layout = (Layout *)l.p;
         if (e == 1) {
             Layout_SetFlags(layout, g_LayoutHidden);
-            NameEntry_SetPhase((ScreenState *)s->seq, 2);
+            NameEntry_SetPhase((ScreenState *)((char *)&s->state), 2);
         }
         break;
     case 2:
-        r = s->req;
+        r = (*(NameRequest *)&s->params);
         r.y = 1;
-        NameEntry_SetParam((NameEntryView *)s->seq, &r);
+        NameEntry_SetParam((NameEntryView *)((char *)&s->state), &r);
         Save *sv = &g_Save;
         Names *nm = (Names *)sv->familyName;
         Save_SetPlayer(r.index);

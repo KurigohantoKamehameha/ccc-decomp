@@ -16,7 +16,9 @@ import sys
 from concurrent.futures import ProcessPoolExecutor
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import chains
 import cparse
+import free_methods
 import tweak
 import use_headers
 from cparse import K, T, RECORDS, record_name, size_of
@@ -252,6 +254,65 @@ def plan(src, first, second, soft):
     return re.sub(r'\n{3,}', '\n\n', text), done
 
 
+def name_self(text, s):
+    """Call the self of free_methods.py after its type."""
+    var = s[0].lower() + s[1:]
+
+    def one(m):
+        return m[0] if re.search(r'\b%s\b' % var, m[0]) else re.sub(r'\bself\b', var, m[0])
+    return re.sub(r'(?ms)^inline [^\n]*\b%s \*self\b.*?^ *\}$' % s, one, text)
+
+
+def loose(src, p, s):
+    """Like plan for one struct, with casts where the members are of another type."""
+    if p not in src.recs or s not in RECS or src.recs[p]['methods'] or src.recs[p]['base']:
+        raise Fail('%s has methods or a base' % p)
+    text = src.text
+    if p != s:
+        for q in src.recs:
+            if q == s:
+                text = re.sub(r'\b%s\b' % q, q + 'View', text)
+        src = Source(src.path, text)
+    try:
+        text = chains.Chains(src.path, text, p, s, RECS, {}, fits).text()
+    except chains.Fail as e:
+        raise Fail('%s: %s' % (p, e))
+    new = Source(src.path, text)
+    if p not in new.span:
+        raise Fail('lost ' + p)
+    raw = text.encode()
+    a, b = new.span[p]
+    while raw[b:b + 1] != b';':
+        b += 1
+    text = (raw[:a] + raw[b + 1:]).decode()
+    text = re.sub(r'(?m)^(?:typedef )?struct (%s|%s)(?: \1)?;[ \t]*\n' % (p, s), '', text)
+    if p != s:
+        text = re.sub(r'(?<![.>\w])%s\b' % p, s, text)
+    text = name_self(text, s)
+    for g in src.externs:
+        want = GLOBS[g][1]
+        while want[0] == 'a':
+            want = want[2]
+        if len(want) > 1 and want[1] == s:
+            text = re.sub(r'(?m)^[ \t]*extern (?:"C" )?(?:struct )?%s \*?%s(?:\[\w*\])*;[ \t]*\n' % (s, g), '', text)
+            text = tweak.include(text, GLOBS[g][0])
+    text = tweak.include(text, RECS[s]['header'])
+    text = re.sub(r'\((\w+) \*\)\(\(\1 \*\)', r'((\1 *)', text)
+    text = re.sub(r'extern "C" \{\s*\}\n*', '', text)
+    return re.sub(r'\n{3,}', '\n\n', text), {p: s}
+
+
+def settle(path, text, flags):
+    """use_headers.settle, moving private structs out of the way of a shared one with the same name."""
+    for _ in range(6):
+        new, err = use_headers.settle(path, text, flags)
+        m = re.match(r'invalid redeclaration of type name "(\w+)"', err or '')
+        if new or not m or m[1] not in RECS or re.search(r'\b%sView\b' % m[1], text):
+            return new, err
+        text = re.sub(r'(?<![.>\w])%s\b' % m[1], m[1] + 'View', text)
+    return new, err
+
+
 def candidates(src, p):
     out = [s for s, _ in src.votes[p].most_common() if s in RECS and s != p]
     # a vote through another private struct
@@ -276,14 +337,18 @@ def work(job):
             tried.add(p)
             why = []
             hit = None
+            if src.recs[p]['methods'] and candidates(src, p):
+                flat = free_methods.free(path, text, p)
+                if flat and tweak.good(path, flat, flags) and not Source(path, flat).recs[p]['methods']:
+                    src = Source(path, flat)
             for s in candidates(src, p):
-                for soft in (True, False):
+                for how in (lambda: plan(src, p, s, True), lambda: plan(src, p, s, False), lambda: loose(src, p, s)):
                     try:
-                        new, done = plan(src, p, s, soft)
+                        new, done = how()
                     except Fail as e:
                         why.append('%s: %s' % (s, e))
                         continue
-                    new, err = use_headers.settle(path, new, flags)
+                    new, err = settle(path, new, flags)
                     if new:
                         hit = new, done
                         break

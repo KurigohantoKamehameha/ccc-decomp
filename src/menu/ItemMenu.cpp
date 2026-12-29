@@ -1,3 +1,4 @@
+#include "game/panel_surface.h"
 #include "game/array_funcs.h"
 #include "game/item_menu.h"
 #include "game/day_result_globals.h"
@@ -55,23 +56,18 @@ void ItemMenu_Close(void)
     }
 }
 
-struct P {
-    int a[6];
-    unsigned char on;
-};
-
 void ItemMenu_Start(void)
 {
     struct ItemMenu *itemMenu = g_ItemMenu;
     if (itemMenu) {
-        struct P p;
-        p.a[0] = itemMenu->params.itemScroll;
-        p.a[1] = itemMenu->params.itemRow;
-        p.a[2] = itemMenu->params.equipScroll;
-        p.a[3] = itemMenu->params.equipRow;
-        p.a[4] = itemMenu->params.f10;
-        p.a[5] = itemMenu->params.f14;
-        p.on = 1;
+        struct ItemMenuParams p;
+        p.itemScroll = itemMenu->params.itemScroll;
+        p.itemRow = itemMenu->params.itemRow;
+        p.equipScroll = itemMenu->params.equipScroll;
+        p.equipRow = itemMenu->params.equipRow;
+        p.f10 = itemMenu->params.f10;
+        p.f14 = itemMenu->params.f14;
+        p.started.v = 1;
         ItemMenu_SetParam(((char *)&itemMenu->state), (const ItemMenuParams *)&p);
     }
 }
@@ -119,7 +115,7 @@ void ItemMenu_Dtor(ItemMenu *menu, int f)
         menu->vtable = (void *)ItemMenu_vtable;
         ItemMenuState_Dtor(((char *)&menu->state), 2);
         FileBuf_Dtor((int)((char *)&menu->text), 2);
-        ScrollBar_Dtor((ScrollBar *)((char *)&menu->scrollBar), 2);
+        ScrollBar_Dtor((ScrollBar *)&menu->scrollBar, 2);
         ListCursor_Dtor(((char *)&menu->equipCursor), 2);
         ListCursor_Dtor(((char *)&menu->itemCursor), 2);
         Layout_Dtor(&menu->indicator, 2);
@@ -188,7 +184,7 @@ void ItemMenu_UpdateClose(void *sArg)
 
 void ItemMenu_Unload(ItemMenu *menu)
 {
-    ScrollBar_Release((ScrollBar *)((char *)&menu->scrollBar));
+    ScrollBar_Release((ScrollBar *)&menu->scrollBar);
     MenuIndicator_Release(&menu->indicator);
     Layout_Release((Layout *)(void *)(((char *)&menu->layout)));
     FileRef_Free((FileRef *)(&g_ItemMenuText));
@@ -231,25 +227,18 @@ int ItemMenu_GetEquipAt(int p0, int p1, int count)
     return result;
 }
 
-struct UpdateOpenSurface {
-    char p[0x20];
-    int color;
-    int layer, priority, image, f30, flags, enabled;
-    char q[0x14];
-
-    void Dark()
-    {
-        int c = color;
-        color = (((c >> 16) & 0xFF) << 16) | (((c >> 8) & 0xFF) << 8) | (c & 0xFF);
-    }
-};
+inline void Dark(Surface *self)
+{
+    int c = self->color;
+    self->color = (((c >> 16) & 0xFF) << 16) | (((c >> 8) & 0xFF) << 8) | (c & 0xFF);
+}
 
 struct Row {
-    UpdateOpenSurface a, b, c, d;
+    Surface a, b, c, d;
 };
 
 struct Pair {
-    UpdateOpenSurface a, b;
+    Surface a, b;
 };
 
 struct Data {
@@ -270,50 +259,50 @@ struct UpdateOpenView {
     int tab;
 };
 
-inline void I13(UpdateOpenSurface *surface, int id)
+inline void I13(Surface *surface, int id)
 {
     Surface_SetResource((Surface *)surface, id);
     surface->enabled = 1;
     surface->priority = 13;
-    surface->Dark();
+    Dark(surface);
 }
 
-inline void I14(UpdateOpenSurface *surface, int id)
+inline void I14(Surface *surface, int id)
 {
     Surface_SetResource((Surface *)surface, id);
     surface->enabled = 1;
     surface->priority = 14;
-    surface->Dark();
+    Dark(surface);
 }
 
-inline void Kd(UpdateOpenSurface *surface, int k)
+inline void Kd(Surface *surface, int k)
 {
     surface->priority = k;
 }
 
-inline void Rs(UpdateOpenSurface *surface, int id)
+inline void Rs(Surface *surface, int id)
 {
     Surface_SetResource((Surface *)surface, id);
     surface->enabled = 1;
 }
 
-inline void K2(UpdateOpenSurface *surface, int id, int k)
+inline void K2(Surface *surface, int id, int k)
 {
     Rs(surface, id);
     Kd(surface, k);
-    surface->Dark();
+    Dark(surface);
 }
 
-inline void Kl(UpdateOpenSurface *surface, int id)
+inline void Kl(Surface *surface, int id)
 {
     int k = 13;
     Surface_SetResource((Surface *)surface, id);
     surface->enabled = 1;
     surface->priority = k;
-    surface->Dark();
+    Dark(surface);
 }
 
-inline void Fl(UpdateOpenSurface *surface, int k)
+inline void Fl(Surface *surface, int k)
 {
     surface->flags |= k;
 }

@@ -1,3 +1,4 @@
+#include "game/dungeon_select.h"
 #include "game/color.h"
 #include "game/screen_state.h"
 #include "game/vec.h"
@@ -29,21 +30,6 @@ struct Item {
     int count;
 };
 
-struct DungeonSelect {
-    char p0[0x50];
-    Layout bg;
-    Layout main;
-    char state[0x14];
-    Sel sel;
-    char p130[0x24];
-    int n;
-    char p158[0x18];
-    Vec2WA pos;
-    char p180[0x10];
-    char popup[0x130];
-    char anim[1];
-};
-
 extern const ScreenStateFunc DungeonSelect_UpdateIntro_method;
 extern const ScreenStateFunc DungeonSelect_UpdateSelect_method;
 extern const ScreenStateFunc DungeonSelect_UpdateOpen_method;
@@ -73,11 +59,11 @@ void DungeonSelect_Draw(DungeonSelect *dungeonSelect)
         DungeonSelect_IsState((ScreenState *)dungeonSelect->state, DungeonSelect_UpdateOpen_method)) {
         Sel sel;
         Sel *ps = &sel;
-        sel.a = dungeonSelect->sel.a;
-        sel.b = dungeonSelect->sel.b;
-        sel.c = dungeonSelect->sel.c;
-        FadeRect_Draw((FadeRect *)dungeonSelect->anim);
-        PopupDialog_Draw((PopupDialog *)dungeonSelect->popup);
+        sel.a = dungeonSelect->cursor;
+        sel.b = dungeonSelect->choice;
+        sel.c = dungeonSelect->finished;
+        FadeRect_Draw((FadeRect *)dungeonSelect->fade);
+        PopupDialog_Draw((PopupDialog *)dungeonSelect->dialog);
         V2 pos;
         V2 *pp = &pos;
         pos.x = pos.y = 0.0f;
@@ -127,7 +113,7 @@ void DungeonSelect_Draw(DungeonSelect *dungeonSelect)
         }
         Layout_ShowPartNamed(&dungeonSelect->main, "sentinel", show);
         Layout_ShowPartNamed(&dungeonSelect->main, "sent_font", show);
-        Layout_Draw(&dungeonSelect->bg);
+        Layout_Draw(&dungeonSelect->background);
         Layout_Draw(&dungeonSelect->main);
         {
             int id = Layout_FindPart(&dungeonSelect->main, (int)"point_select01");
@@ -140,13 +126,13 @@ void DungeonSelect_Draw(DungeonSelect *dungeonSelect)
             c.b = 0xFF;
             c.g = 0xFF;
             c.r = 0xFF;
-            dungeonSelect->pos = q;
+            (*(Vec2WA *)&dungeonSelect->popup.pos) = q;
             Rgba e = c;
             U d;
             d.c = e;
-            for (int i = 0; i < dungeonSelect->n; i++)
-                Layout_SetPartColor(dungeonSelect->p130, i, d.u);
+            for (int i = 0; i < dungeonSelect->popup.partCount; i++)
+                Layout_SetPartColor(((char *)&dungeonSelect->popup), i, d.u);
         }
-        MenuIndicator_Draw((Layout *)dungeonSelect->p130);
+        MenuIndicator_Draw((Layout *)((char *)&dungeonSelect->popup));
     }
 }

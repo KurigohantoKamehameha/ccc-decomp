@@ -6,12 +6,11 @@
 #include "game/pad.h"
 #include "game/se_ids.h"
 extern "C" {
-struct Pad2 {
-    char p[0x14];
-    int pressed1;
 
-    bool Off() { return pressed1 == 0; }
-};
+inline bool Off(Pad *self)
+{
+    return self->btn[1].pressed == 0;
+}
 
 int MenuInput_IsCrossPressed(bool);
 bool MenuInput_IsCirclePressed(int);
@@ -25,7 +24,7 @@ int NameEntry_UpdateButtons(NameEntry *entry, int locked, int se)
         } else
             return -1;
     }
-    if (((Pad2 *)&g_Pad)->Off() == 1) {
+    if (Off((Pad *)&g_Pad) == 1) {
         entry->column = 0;
         entry->tab = 4;
         Se_Play(se);

@@ -601,18 +601,14 @@ unsigned char Battle_IsKind27LastTurn(Battle *battle)
     return a->k->t == CHARA_BB && battle->turn == 10;
 }
 
-typedef struct Side {
-    void *u[2];
-} Side;
-
 void Battle_ResetToStart(Battle *battle)
 {
-    Side *side = ((Side *)battle->units);
-    BattleUnit_SetState((BattleUnit *)side->u[0], 0, 0);
-    BattleUnit_SetState((BattleUnit *)side->u[1], 0, 0);
-    BattleUnit_Show((BattleUnit *)side->u[0], 0, 3, 0);
-    BattleUnit_Show((BattleUnit *)side->u[0], 1, 2, 0);
-    BattleUnit_Show((BattleUnit *)side->u[0], 0, 0, 0);
+    BattleUnit *side = ((BattleUnit *)battle->units);
+    BattleUnit_SetState((BattleUnit *)side->actor, 0, 0);
+    BattleUnit_SetState((BattleUnit *)side->foe, 0, 0);
+    BattleUnit_Show((BattleUnit *)side->actor, 0, 3, 0);
+    BattleUnit_Show((BattleUnit *)side->actor, 1, 2, 0);
+    BattleUnit_Show((BattleUnit *)side->actor, 0, 0, 0);
     Battle_GetBasePositions(battle, 2, &g_BattleBasePositions[0], &g_BattleBasePositions[1]);
     Battle_PlaceUnits(battle, 2);
 }

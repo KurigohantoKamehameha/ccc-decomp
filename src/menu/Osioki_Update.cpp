@@ -1,3 +1,4 @@
+#include "game/mob_part.h"
 #include "game/vec.h"
 #include "game/layout.h"
 #include "game/vec_copy.h"
@@ -28,16 +29,8 @@ struct Key {
     int f, g, h;
 };
 
-struct Part {
-    int flags;
-    char p[0x30];
-    Key k[3];
-    char q[0x13C];
-    Vec4 v;
-};
-
 struct Slot {
-    Part part;
+    MobPart part;
     unsigned char used, done;
     char p[0xE];
 };
@@ -63,13 +56,13 @@ int printf(const char *, ...);
 inline void Apply(void *h, Slot *slot, const char *&name)
 {
     if (slot->used) {
-        Part *part = (Part *)LayoutMob_GetPartNamed((Mob *)h, name);
+        MobPart *part = (MobPart *)LayoutMob_GetPartNamed((Mob *)h, name);
         if (part) {
             slot->part.flags &= ~4;
-            slot->part.k[0] = part->k[0];
-            slot->part.k[1] = part->k[1];
-            slot->part.k[2] = part->k[2];
-            slot->part.v = part->v;
+            (*(Key *)&slot->part.x) = (*(Key *)&part->x);
+            (*(Key *)&slot->part.y) = (*(Key *)&part->y);
+            (*(Key *)&slot->part.z) = (*(Key *)&part->z);
+            (*(Vec4 *)&slot->part.mtx[12]) = (*(Vec4 *)&part->mtx[12]);
             LayoutMob_SetPartNamed((Mob *)h, name, (const MobPart *)slot);
         }
     }
@@ -89,7 +82,7 @@ void Osioki_Update(Osioki *osioki)
     if (osioki->hpAnim == 0) {
         void *h = Layout_GetMob((Layout *)osioki->l290);
         if (h) {
-            Part *part = (Part *)LayoutMob_GetPartNamed((Mob *)h, s_os_hp_00);
+            MobPart *part = (MobPart *)LayoutMob_GetPartNamed((Mob *)h, s_os_hp_00);
             if (part) {
                 int n = 0;
                 unsigned int i = 0;

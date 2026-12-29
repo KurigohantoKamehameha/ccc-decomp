@@ -187,15 +187,10 @@ void BattleUnit_UpdateScript(BattleUnit *unit)
     BattleUnit_ApplyFieldTint(unit);
 }
 
-typedef struct P {
-    char pad[0x430];
-    Mat4 m;
-} P;
-
 void BattleUnit_GetForward(BattleUnit *battleUnit, Vec3 *out)
 {
-    P **pp = (P **)battleUnit;
-    Mat4 m = (*pp)->m;
+    BattleUnit **pp = (BattleUnit **)battleUnit;
+    Mat4 m = (*(Mat4 *)&(*pp)->effectIds[4][11]);
     float x = m.m[8], y = m.m[9], z = m.m[10];
     out->x = x;
     out->y = y;
@@ -1390,11 +1385,11 @@ inline void Mul(Pos3W &o, const Pos3W &a, float k)
     Copy(o, r);
 }
 
-inline void PutPos(const BattleUnit *self, Pos3W *r)
+inline void PutPos(const BattleUnit *battleUnit, Pos3W *r)
 {
-    r->x = self->position.x;
-    r->y = self->position.y;
-    r->z = self->position.z;
+    r->x = battleUnit->position.x;
+    r->y = battleUnit->position.y;
+    r->z = battleUnit->position.z;
 }
 
 inline bool Bt(const int (*f)[3], int i, int n)

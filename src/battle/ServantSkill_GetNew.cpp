@@ -1,13 +1,10 @@
+#include "game/servant_skill.h"
 #include "game/skill_set.h"
 #include "game/chara_param_funcs.h"
 #include "game/servant_skill_funcs.h"
 #include "game/servant_skill_globals.h"
 
-struct SkillEntry {
-    short id, requirement, first, second, third;
-};
-
-struct SkillTable {
+struct SkillTableView {
     SkillEntry primary[10];
     SkillEntry secondary[6];
     int reserved;
