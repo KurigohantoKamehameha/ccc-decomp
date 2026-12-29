@@ -1,3 +1,4 @@
+#include "game/sg_list_funcs.h"
 #include "game/asset_selection.h"
 #include "game/array_funcs.h"
 #include "game/time_icon.h"
@@ -87,10 +88,6 @@ struct S {
 };
 
 struct Info;
-
-extern "C" {
-extern AssetSelection SgList_GetCurrent(void);
-}
 
 struct Info {
     int a, n, c;

@@ -1,3 +1,4 @@
+#include "game/string_list_funcs.h"
 #include "game/name_entry.h"
 #include "game/name_entry_res_funcs.h"
 #include "game/file_ref_funcs.h"
@@ -11,12 +12,11 @@ extern "C" char s_interface_nameentry_kanji_bin[1];
 extern "C" char s_interface_nameentry_ne_all_dat[1];
 extern "C" char s_interface_nameentry_0000_mob[1];
 extern "C" char s_interface_nameentry_0000_txb[1];
-extern "C" int StringList_Load(void *);
 
 void NameEntry_LoadAssets(NameEntry *entry)
 {
     NameEntryRes_Clear(((char *)&entry->files));
-    int r1 = StringList_Load((&s_interface_nameentry_msg_bin));
+    int r1 = StringList_Load((char *)&s_interface_nameentry_msg_bin);
     entry->files = r1;
     int r2 = FileRef_Load(
         (int)(&s_interface_nameentry_kanji_bin), (FileRef *)((char *)entry + 76), (int)((char *)entry + 80));

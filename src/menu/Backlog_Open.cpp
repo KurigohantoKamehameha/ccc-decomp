@@ -1,3 +1,4 @@
+#include "game/scroll_bar_funcs.h"
 #include "game/field_scene.h"
 #include "game/vec.h"
 #include "game/backlog.h"
@@ -27,11 +28,6 @@ struct Lo {
     unsigned int f00;
     Lay *lay;
 };
-
-void ScrollBar_Setup(void *, float, float, float, unsigned int, unsigned int);
-void ScrollBar_SetPriority(void *, int);
-void ScrollBar_SetPos(void *, Vec4 *);
-void ScrollBar_ToEnd(void *);
 }
 
 static inline void PlaySe(int id, bool ch)
@@ -112,11 +108,11 @@ void Backlog_Open(Backlog *backlog)
     Vec4 p;
     p.x = 468.0f;
     p.y = 28.0f;
-    ScrollBar_Setup(backlog->bar, 216.0f, t * 24.0f, u, 0xFF7BA100, 0xFF2C3312);
+    ScrollBar_Setup((ScrollBar *)backlog->bar, 216.0f, t * 24.0f, u, 0xFF7BA100, 0xFF2C3312);
     Vec4 *pp = &p;
-    ScrollBar_SetPriority(backlog->bar, 0xD);
-    ScrollBar_SetPos(backlog->bar, pp);
-    ScrollBar_ToEnd(backlog->bar);
+    ScrollBar_SetPriority((ScrollBar *)backlog->bar, 0xD);
+    ScrollBar_SetPos((ScrollBar *)backlog->bar, pp);
+    ScrollBar_ToEnd((ScrollBar *)backlog->bar);
     backlog->scrollMax *= 24.0f;
     backlog->scroll = h;
     backlog->lineHeight = 16.0f;

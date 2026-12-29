@@ -1,3 +1,4 @@
+#include "game/sg_list_funcs.h"
 #include "game/asset_selection.h"
 #include "game/vec_copy.h"
 #include "game/surface_funcs.h"
@@ -30,7 +31,6 @@ struct DungeonHud {
 
 extern "C" {
 extern const char *D_08A29414;
-AssetSelection SgList_GetCurrent(void);
 }
 
 extern "C" void DungeonHud_DrawSgIcons(DungeonHud *dungeonHud)

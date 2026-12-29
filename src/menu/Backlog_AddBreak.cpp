@@ -1,6 +1,5 @@
+#include "game/backlog_funcs.h"
 #include "game/backlog.h"
-
-extern "C" int Backlog_Push(Backlog *, int, int);
 
 extern "C" int Backlog_AddBreak(Backlog *p0, int p1)
 {

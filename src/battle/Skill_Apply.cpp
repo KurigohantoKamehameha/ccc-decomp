@@ -1,3 +1,4 @@
+#include "game/skill_data_funcs.h"
 #include "game/damage_funcs.h"
 #include "game/enemy_id_funcs.h"
 #include "game/libc_funcs.h"
@@ -53,11 +54,6 @@ struct SkillParams {
 inline int RF14(SkillParams *skillParams)
 {
     return skillParams->reduction;
-}
-
-extern "C" {
-short SkillData_Get0E(int);
-int SkillData_Get10(int);
 }
 
 struct Rng {

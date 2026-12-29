@@ -24,7 +24,7 @@ extern const char *g_ShopShar32x3203Part, *g_ShopSharCsr01Part, *g_ShopEquipList
     *g_ShopEquipListShar32x3200Part2;
 extern const ScreenStateFunc Shop_UpdateCategoryMenu_method;
 int MenuInput_IsUpDownPressed(void);
-int MenuInput_IsCirclePressed(int);
+bool MenuInput_IsCirclePressed(int);
 int MenuInput_IsCrossPressed(unsigned char);
 int MenuInput_IsSquarePressed(unsigned char);
 int MenuInput_ScrollList(int *, int *, int, int);

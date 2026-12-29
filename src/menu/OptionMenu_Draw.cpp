@@ -1,3 +1,4 @@
+#include "game/number_funcs.h"
 #include "game/screen_state.h"
 #include "game/layout.h"
 #include "game/vec_copy.h"
@@ -49,13 +50,11 @@ extern const char *g_OptionMenuSharNo0101Part, *g_OptionMenuSharNo0100Part, *g_O
     *g_OptionMenuOptStg03Part, *g_OptionMenuOptCgr02Part, *g_OptionMenuOptStg01Part, *g_OptionMenuOptCgr03Part,
     *g_OptionMenuOptStg02Part, *g_OptionMenuOptCgr04Part, *g_OptionMenuOptStg05Part, *g_OptionMenuOptCgr05Part,
     *g_OptionMenuOptStg06Part, *g_OptionMenuOptCgr07Part, *g_OptionMenuOptStg07Part, *g_OptionMenuOptCgr06Part;
-int Number_CountDigits(int);
 void Layout_GetPartPos(void *, int, Pos2W *);
 Color Layout_GetPartColorNamed(void *, const char *);
 void Layout_SetPartColorNamed(void *, const char *, Color);
 Pos2W Vfpu_Vec2Add(const Pos2W *, const Pos2W *);
 Pos2W Vfpu_Vec2Scale(const Pos2W *, float);
-void Number_DrawEx(int *, Pos2W *, Pos2W *, int, int, int, int, int, int, bool, int);
 void Layout_DrawWrappedText(void *, Pos2W *, Pos2W *, const char *, int, int, int, int, int, int, int);
 void Layout_ShowPartNamed(void *, const char *, unsigned char);
 void Layout_Draw(void *);
@@ -162,7 +161,8 @@ void OptionMenu_Draw(OptionMenu *optionMenu)
                 k.word = c1.word;
                 if (optionMenu->cursor == 2)
                     SetRgb(k, 13, 48, 72);
-                Number_DrawEx(g_OptionDigitImages, &(z = DigitSize()), &p1, v1, d1 - 1, 1, k.word, 1, 15, 0, 0);
+                Number_DrawEx(g_OptionDigitImages, (Vec2A *)(&(z = DigitSize())), (Vec2A *)&p1, v1, d1 - 1, 1, k.word,
+                    1, 15, 0, 0);
                 optionMenu->s750[0].flags |= g_SurfaceHidden;
             } else {
                 optionMenu->s750[0].flags &= ~g_SurfaceHidden;
@@ -200,7 +200,8 @@ void OptionMenu_Draw(OptionMenu *optionMenu)
                 k.word = c2.word;
                 if (optionMenu->cursor == 3)
                     SetRgb(k, 13, 48, 72);
-                Number_DrawEx(g_OptionDigitImages, &(z = DigitSize()), &p2, v2, d2 - 1, 1, k.word, 1, 15, 0, 0);
+                Number_DrawEx(g_OptionDigitImages, (Vec2A *)(&(z = DigitSize())), (Vec2A *)&p2, v2, d2 - 1, 1, k.word,
+                    1, 15, 0, 0);
                 optionMenu->s750[1].flags |= g_SurfaceHidden;
             } else {
                 optionMenu->s750[1].flags &= ~g_SurfaceHidden;

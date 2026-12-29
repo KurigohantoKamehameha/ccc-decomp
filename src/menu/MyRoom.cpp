@@ -54,7 +54,7 @@ extern const char *D_08A29618;
 extern const ScreenStateFunc D_089BCDB0;
 extern StateOf<MyRoomParam> *MyRoomState_Ctor(StateOf<MyRoomParam> *s);
 int MenuInput_IsCrossPressed(unsigned char);
-int MenuInput_IsCirclePressed(int);
+bool MenuInput_IsCirclePressed(int);
 int MenuInput_SelectUpDownWrap(int *, int, int);
 int MenuInput_SelectLeftRightRepeat(int *, int, int, unsigned char);
 extern const char *D_08A295B8[12];

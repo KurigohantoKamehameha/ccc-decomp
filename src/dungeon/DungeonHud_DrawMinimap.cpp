@@ -1,3 +1,4 @@
+#include "game/minimap_funcs.h"
 #include "game/actor_kinds.h"
 #include "game/mob.h"
 #include "game/mob_layout.h"
@@ -12,8 +13,6 @@
 #include "game/dungeon_hud_globals.h"
 extern "C" {
 void GfxCmd_PushScissor(float x, float y, struct Rect *r, int a, int b);
-void Minimap_Draw(void *map, void *marks, float x, float y, struct Vec3A *c, int field, float scale, int radius,
-    int alpha, int pri, int mode);
 
 void DungeonHud_DrawMinimap(DungeonHud *dungeonHud)
 {
@@ -34,8 +33,8 @@ void DungeonHud_DrawMinimap(DungeonHud *dungeonHud)
         r.w = (int)(sub->mtx[12] + 65.0f);
         r.h = (int)(sub->mtx[13] + 65.0f);
         GfxCmd_PushScissor(0.0f, 0.0f, &r, 0, 6);
-        Minimap_Draw((void *)BgField_GetMap(), &g_DungeonHud->minimapFlags, sub->mtx[12] + 35.0f, sub->mtx[13] + 35.0f,
-            &pos, g_GameState.area, 4.0f, 5, alpha, 6, 0);
+        Minimap_Draw((Minimap *)((void *)BgField_GetMap()), (Marks *)&g_DungeonHud->minimapFlags, sub->mtx[12] + 35.0f,
+            sub->mtx[13] + 35.0f, (Vec3 *)&pos, g_GameState.area, 4.0f, 5, alpha, 6, 0);
         r.x = 0;
         r.y = 0;
         r.w = 480;

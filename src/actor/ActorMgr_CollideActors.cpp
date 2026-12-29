@@ -1,3 +1,4 @@
+#include "game/sphere_funcs.h"
 #include "game/actor_fade.h"
 #include "game/actor_kinds.h"
 #include "game/field_scene.h"
@@ -17,10 +18,6 @@
 struct __attribute__((aligned(16))) Mat {
     Vec3WA x, y, z, w;
 };
-
-extern "C" {
-int Sphere_GetOverlap(Vec3WA *, Vec3WA *, float, float, float *);
-}
 
 inline void Copy(Vec3WA &o, const Vec3WA &r)
 {
@@ -133,7 +130,7 @@ void ActorMgr_CollideActors(void)
                         ra = first->settings->radius;
                         rb = second->settings->radius;
                     }
-                    if (!Sphere_GetOverlap(&pa, &pb, ra, rb, &pen))
+                    if (!Sphere_GetOverlap((const Vec3Copy *)&pa, (const Vec3Copy *)&pb, ra, rb, &pen))
                         continue;
                     if (Actor_IsTargetable(first, 0) && Actor_IsTargetable(second, 0) &&
                         ((*(int *)&g_GameState.flags) & 1) && !((*(int *)&g_GameState.flags) & GAME_BATTLE_PENDING) &&

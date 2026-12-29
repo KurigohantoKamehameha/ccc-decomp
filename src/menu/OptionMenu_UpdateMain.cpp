@@ -18,7 +18,7 @@ int MenuInput_SelectLeftRight(int *, int, int, unsigned char, unsigned char);
 int MenuInput_SelectLeftRightRepeat(int *, int, int, unsigned char);
 int MenuInput_IsLeftPressed(int);
 int MenuInput_IsRightPressed(int);
-int MenuInput_IsCirclePressed(int);
+bool MenuInput_IsCirclePressed(int);
 }
 
 inline void Toggle(OptionMenu *optionMenu, unsigned char &v)

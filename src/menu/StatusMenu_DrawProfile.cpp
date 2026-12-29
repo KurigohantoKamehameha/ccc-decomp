@@ -1,3 +1,4 @@
+#include "game/number_funcs.h"
 #include "game/panel_surface.h"
 #include "game/layout.h"
 #include "game/item_param.h"
@@ -59,9 +60,6 @@ void Layout_GetPartPos(void *, int, Pos2W *);
 Color Layout_GetPartColorNamed(void *, const char *);
 void Layout_DrawText(void *, Pos2W *, Pos2W *, const char *, int, int, int);
 void Layout_DrawTextNamed(void *, const char *, Pos2W *, const char *, Pos2W *, int, int, int, int);
-int Number_CountDigits(int);
-void Number_Draw(Pos2W *, int, int, int, int, int, int);
-void Number_DrawEx(int *, Pos2W *, Pos2W *, int, int, int, int, int, int, bool, int);
 Pos2W Vfpu_Vec2Add(const Pos2W *, const Pos2W *);
 }
 
@@ -182,7 +180,7 @@ extern "C" void StatusMenu_DrawProfile(StatusMenu *statusMenu)
         p2.x += 8.0f;
         p2.y -= 2.0f;
         z = DigitSize();
-        Number_DrawEx(g_StatusProfileDigitImages, &z, &p2, n2, 6, 0, c2.word, 1, 15, 0, 0);
+        Number_DrawEx(g_StatusProfileDigitImages, (Vec2A *)&z, (Vec2A *)&p2, n2, 6, 0, c2.word, 1, 15, 0, 0);
         Pos2W p3(0.0f, 0.0f);
         Layout_GetPartPos(statusMenu->lay, Layout_FindPart(statusMenu->lay, (int)g_StatusMenuSharNo0102Part), &p3);
         Color c3 = Layout_GetPartColorNamed(statusMenu->lay, g_StatusMenuSharNo0102Part);
@@ -191,7 +189,7 @@ extern "C" void StatusMenu_DrawProfile(StatusMenu *statusMenu)
         p3.x += 8.0f;
         p3.y -= 2.0f;
         z = DigitSize();
-        Number_DrawEx(g_StatusProfileDigitImages, &z, &p3, n3, 4, 0, c3.word, 1, 15, 0, 0);
+        Number_DrawEx(g_StatusProfileDigitImages, (Vec2A *)&z, (Vec2A *)&p3, n3, 4, 0, c3.word, 1, 15, 0, 0);
     }
     {
         if (!D_08A2E268) {
@@ -210,7 +208,7 @@ extern "C" void StatusMenu_DrawProfile(StatusMenu *statusMenu)
         Color c = Layout_GetPartColorNamed(statusMenu->lay, g_StatusMenuSharNo0005Part);
         z.x = 12.0f;
         z.y = 12.0f;
-        Number_DrawEx(g_StatusDigitImages, &z, &p, n, 3, 0, c.word, 1, 15, 1, Shade(c));
+        Number_DrawEx(g_StatusDigitImages, (Vec2A *)&z, (Vec2A *)&p, n, 3, 0, c.word, 1, 15, 1, Shade(c));
         {
             Pos2W z;
             Pos2W p(0.0f, 0.0f);
@@ -222,7 +220,7 @@ extern "C" void StatusMenu_DrawProfile(StatusMenu *statusMenu)
             Color c = Layout_GetPartColorNamed(statusMenu->lay, g_StatusMenuProfileSharNo0004Part);
             z.x = 12.0f;
             z.y = 12.0f;
-            Number_DrawEx(g_StatusDigitImages, &z, &p, m, 3, 1, c.word, 1, 15, 1, Shade(c));
+            Number_DrawEx(g_StatusDigitImages, (Vec2A *)&z, (Vec2A *)&p, m, 3, 1, c.word, 1, 15, 1, Shade(c));
         }
     }
     int col;
@@ -312,7 +310,7 @@ extern "C" void StatusMenu_DrawProfile(StatusMenu *statusMenu)
         z.x = 13.0f;
         z.y = D_089B85DC;
         int cc = c.word;
-        Number_DrawEx(g_StatusProfileDigitImages2, &z, &p, v, 1, 1, cc, 1, 15, 0, 0);
+        Number_DrawEx(g_StatusProfileDigitImages2, (Vec2A *)&z, (Vec2A *)&p, v, 1, 1, cc, 1, 15, 0, 0);
     } else {
         statusMenu->sED0.flags |= g_SurfaceHidden;
     }

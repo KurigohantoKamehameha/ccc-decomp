@@ -20,7 +20,7 @@
 extern "C" {
 
 extern const ScreenStateFunc Shop_UpdateCategoryMenu_method;
-int MenuInput_IsCirclePressed(int);
+bool MenuInput_IsCirclePressed(int);
 int MenuInput_IsCrossPressed(unsigned char);
 int MenuInput_IsSquarePressed(unsigned char);
 int MenuInput_ScrollList(int *, int *, int, int);

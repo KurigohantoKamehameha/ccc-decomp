@@ -45,7 +45,7 @@ void Layout_ResetStep(Layout *);
 void Layout_SetStep(Layout *, int);
 int Layout_SetPartOffsetNamed(Layout *, const char *, float *);
 int MenuInput_IsCrossPressed(unsigned int);
-int MenuInput_IsCirclePressed(int);
+bool MenuInput_IsCirclePressed(int);
 int MenuInput_SelectUpDown(int *, int, int, unsigned char);
 Ent *DungeonSelect_GetFloor(C *, int);
 }

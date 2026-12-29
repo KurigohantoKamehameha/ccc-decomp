@@ -61,13 +61,6 @@ void TextTask_SetSize(RenderTask *renderTask, int a, int b)
     }
 }
 
-typedef struct Item {
-    char pad0[0x1C];
-    char *text;
-    char pad20[4];
-    TextScroll *scroll;
-} Item;
-
 typedef struct Clock {
     int f0;
     int speed;
@@ -80,7 +73,7 @@ typedef struct View {
 
 int TextTask_Update(MobLayout *mobLayout, RenderTask *renderTask)
 {
-    TextScroll *sc = ((Item *)renderTask)->scroll;
+    TextScroll *sc = (TextScroll *)(((RenderTask *)renderTask)->param);
     int r = 1;
     int m;
     int n;
@@ -89,8 +82,8 @@ int TextTask_Update(MobLayout *mobLayout, RenderTask *renderTask)
     if (sc == 0 || sc->position == -1)
         return r;
     sc->position += ((View *)mobLayout)->owner->speed;
-    n = Text_Parse(((Item *)renderTask)->text, sc->width, sc->height, -1, -1, 0, 0, 0, 0, &n, 10);
-    text = ((Item *)renderTask)->text;
+    n = Text_Parse((const char *)(((RenderTask *)renderTask)->data), sc->width, sc->height, -1, -1, 0, 0, 0, 0, &n, 10);
+    text = (char *)(((RenderTask *)renderTask)->data);
     buf = TextBuf_Reserve(n + 1);
     buf = Text_Expand(text, buf, n + 1);
     Text_Parse(buf, sc->width, sc->height, -1, -1, 0, 0, sc->charDelay, &m, 0, 10);

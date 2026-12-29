@@ -14,7 +14,7 @@ struct Pad2 {
 };
 
 int MenuInput_IsCrossPressed(bool);
-int MenuInput_IsCirclePressed(int);
+bool MenuInput_IsCirclePressed(int);
 
 int NameEntry_UpdateButtons(NameEntry *entry, int locked, int se)
 {

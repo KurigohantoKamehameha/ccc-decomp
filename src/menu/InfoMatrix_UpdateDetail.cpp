@@ -39,7 +39,7 @@ extern const char *g_InfoMatrixDetailSharCsr01Part, *g_InfoMatrixDetailSharCsr02
 extern const char s_mtx_b01[1];
 void InfoMatrix_SetPhase(State *, int);
 void InfoMatrix_SetParam(State *, const Sel *);
-int MenuInput_IsCirclePressed(int);
+bool MenuInput_IsCirclePressed(int);
 int MenuInput_IsCrossPressed(bool);
 int InfoMatrix_CheckRule(void *, int, int);
 int MenuInput_SelectLeftRightShoulder(int *, int, int, unsigned char, unsigned char);

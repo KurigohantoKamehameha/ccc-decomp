@@ -1,3 +1,4 @@
+#include "game/mob.h"
 #include "game/advice.h"
 #include "game/advice_funcs.h"
 #include "game/advice_global_funcs.h"
@@ -23,11 +24,6 @@ extern char s_interface_advice_0000_txb[1], s_interface_advice_adv_all_dat[1], s
 extern const ScreenStateFunc Advice_UpdateMotion_method, Bbc_Unload_method, Bbc_LoadAssets_method, Advice_Finish_method;
 }
 
-typedef struct Task {
-    char pad[0x1C];
-    int *mode;
-} Task;
-
 void Advice_LoadAssets(Advice *advice)
 {
     float pos[4];
@@ -42,9 +38,9 @@ void Advice_LoadAssets(Advice *advice)
     Mob_MoveRootParts((Script *)(void *)LayoutRes_Get(0x46, 1), (const Vec3A *)pos);
     Mob_SetFrame((Script *)(void *)LayoutRes_Get(0x46, 1), 0x10A);
     Mob_SetPriority((Script *)(void *)LayoutRes_Get(0x46, 1), 11);
-    Task *task = (Task *)Mob_CreateOrFail(1, (Script *)(void *)LayoutRes_Get(0x46, 1), -1, 0, 0);
+    Mob *task = (Mob *)Mob_CreateOrFail(1, (Script *)(void *)LayoutRes_Get(0x46, 1), -1, 0, 0);
     advice->mob = task;
-    *task->mode = mode;
+    *task->packs = mode;
 }
 
 void Advice_Unload(Advice *advice)
@@ -110,7 +106,7 @@ void Advice_Draw(Advice *advice)
     if (result == 0) {
         return;
     }
-    Layout_Draw((Layout *)((char *)&advice->layout));
+    Layout_Draw((Layout *)&advice->layout);
 }
 
 extern const ScreenStateFunc Advice_LoadPack_method;
@@ -120,7 +116,7 @@ int Advice_Ctor(Advice *advice)
 {
     Task_Ctor((Task *)advice, 0);
     advice->vtable = &Advice_vtable;
-    Layout_Init((Layout *)((char *)&advice->layout));
+    Layout_Init((Layout *)&advice->layout);
     AdviceState_Ctor((StateOf<AdviceParams> *)&advice->state);
     Task_AddChild(g_RootTask, (Task *)advice);
     Task_SetPriority((Task *)advice, 7);

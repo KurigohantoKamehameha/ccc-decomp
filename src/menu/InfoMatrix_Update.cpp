@@ -1,3 +1,4 @@
+#include "game/text_funcs.h"
 #include "game/screen_state.h"
 #include "game/layout.h"
 #include "game/vec_copy.h"
@@ -100,7 +101,6 @@ Color Layout_GetPartColorNamed(Layout *, const char *);
 void Layout_SetAllPartOffsets(Layout *, const Pos2 *);
 void Layout_DrawText(Layout *, const Pos2 *, const Pos2 *, const char *, int, int, int);
 void Layout_DrawTextNamed(Layout *, const char *, const Pos2 *, const char *, const Pos2 *, int, int, int, bool);
-bool Text_HasRuby(const char *);
 void Layout_DrawFormattedText(Layout *, const Pos2 *, const Pos2 *, const char *, int, int, int, int);
 Pos2 Vfpu_Vec2Add(const Pos2 &, const Pos2 &);
 }
@@ -224,7 +224,7 @@ void InfoMatrix_Update(InfoMatrixView *infoMatrix)
                     infoMatrix->head[3], &v, 0, 3, c2.a << 24 | 0xF0F0F0, true);
             if (InfoMatrix_CheckRule((MenuGroupData *)infoMatrix->rules, 6, id)) {
                 const char *t = infoMatrix->text[0];
-                bool ruby = Text_HasRuby(t);
+                bool ruby = Text_HasRuby((char *)t);
                 const char *nm = ruby ? g_InfoMatrixFont06Part : g_InfoMatrixFont03Part;
                 Pos2 p(0.0f, 0.0f);
                 Layout_GetPartPos(&infoMatrix->lB0, Layout_FindPart(&infoMatrix->lB0, (int)nm), &p);
@@ -236,7 +236,7 @@ void InfoMatrix_Update(InfoMatrixView *infoMatrix)
                 Layout_DrawFormattedText(&infoMatrix->lB0, &p, &g_InfoMatrixTextSize, t, 0x100, c.v, 0, 3);
             } else if (InfoMatrix_CheckRule((MenuGroupData *)infoMatrix->rules, 7, id)) {
                 const char *t = infoMatrix->text[1];
-                bool ruby = Text_HasRuby(t);
+                bool ruby = Text_HasRuby((char *)t);
                 const char *nm = ruby ? g_InfoMatrixFont06Part : g_InfoMatrixFont03Part;
                 Pos2 p(0.0f, 0.0f);
                 Layout_GetPartPos(&infoMatrix->lB0, Layout_FindPart(&infoMatrix->lB0, (int)nm), &p);

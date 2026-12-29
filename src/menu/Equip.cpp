@@ -1,3 +1,4 @@
+#include "game/number_funcs.h"
 #include "game/shop_funcs.h"
 #include "game/actor_funcs.h"
 #include "game/actor_kinds.h"
@@ -34,7 +35,6 @@ extern char g_EquipEffectDigits[8];
 extern char g_EquipEffectWideDigits[8];
 extern const char D_089BB90C[1];
 extern short *g_FullWidthDigits;
-int Number_CountDigits(int);
 extern char s_pack_equip[], s_pack_equip_pak[];
 extern const char s_interface_equip_msg_bin[1], s_interface_equip_equip_all_00_dat[1], s_interface_equip_0000_mob[1],
     s_interface_equip_equip_00_txb[1], s_fmt_02d_4[1], s_fmt_03d[1];

@@ -1,3 +1,4 @@
+#include "game/sphere_funcs.h"
 #include "game/actor_fade.h"
 #include "game/actor_flag_groups.h"
 #include "game/actor_funcs.h"
@@ -30,7 +31,6 @@
 using namespace vec_ops;
 
 extern "C" {
-int Sphere_GetOverlap(const Pos3W *, const Pos3W *, float, float, float *);
 void __record_needed_destruction(int *);
 extern Vec3 D_08A28310;
 extern int D_08A28324;
@@ -112,7 +112,8 @@ void ActorMgr_CollideFieldObjs(void)
                     q = *(Pos3W *)&fieldObj->position;
                     q.y = 0.0f;
                     pos.y = 0.0f;
-                    if (Sphere_GetOverlap(&pos, &q, actor->settings->radius, fieldObj->radius, &push)) {
+                    if (Sphere_GetOverlap((const Vec3Copy *)&pos, (const Vec3Copy *)&q, actor->settings->radius,
+                            fieldObj->radius, &push)) {
                         Sub(n, pos, q);
                         dir = n;
                         Normalize(n, dir);

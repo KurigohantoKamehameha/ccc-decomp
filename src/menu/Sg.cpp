@@ -65,7 +65,7 @@ void Layout_DrawTextNamed(void *, const char *, Pos2W *, const char *, Pos2W *, 
 void Gfx_PushScissorRect(float, float, float, float, int, int);
 void Gfx_PushScreenScissor(int, int);
 int MenuInput_IsCrossPressed(unsigned int);
-int MenuInput_IsCirclePressed(int);
+bool MenuInput_IsCirclePressed(int);
 int MenuInput_SelectUpDownWrap(SgParams *, int, int);
 extern int g_SgTextSize;
 extern ScreenStateFunc D_089B9B44;

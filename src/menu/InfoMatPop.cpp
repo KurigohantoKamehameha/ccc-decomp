@@ -1,3 +1,4 @@
+#include "game/pak_funcs.h"
 #include "game/title_funcs.h"
 #include "game/asset_buffer.h"
 #include "game/array_funcs.h"
@@ -32,9 +33,6 @@
 
 extern "C" {
 extern const PartId D_089B7264[5];
-void Pak_Request(const char *, int, int, int, int);
-int Pak_PendingCount(void);
-void Pak_Release(const char *);
 int __record_needed_destruction(int *, int *);
 extern int g_InfoMatPopGlobalDtorNode;
 extern ScreenStateFunc D_089B71F0;
@@ -542,7 +540,7 @@ void InfoMatPop_UpdateOpen(InfoMatPop *pop)
         break;
     case 6:
         InfoMatPop_Unload();
-        Pak_Release(s_pack_infomatrix_pop_pak);
+        Pak_Release((int)s_pack_infomatrix_pop_pak);
         InfoMatPop_SetPhase((ScreenState *)((State *)&pop->state), 7);
         break;
     case 7:

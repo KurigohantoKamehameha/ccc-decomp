@@ -1,3 +1,6 @@
+#include "game/sg_list_funcs.h"
+#include "game/menu_input_funcs.h"
+#include "game/number_funcs.h"
 #include "game/asset_selection.h"
 #include "game/array_funcs.h"
 #include "game/main_menu.h"
@@ -82,11 +85,7 @@ extern const char *g_MainMenuSharNo0002Part2;
 extern const char *g_MainMenuMainMpGage01Part;
 extern int D_089B7B00[1];
 extern int D_089B7B30[1];
-int Number_CountDigits(int);
 extern const char *g_MainMenuTriggerParts[4];
-bool MenuInput_IsCirclePressed(int);
-int MenuInput_IsCrossPressed(int);
-int MenuInput_SelectUpDownWrap(int *, int, int);
 extern char g_MainMenuDtorNode[];
 extern int __record_needed_destruction(void *);
 extern char g_MainMenuSgPakName[1];
@@ -766,9 +765,7 @@ struct Save {
 };
 
 extern "C" {
-AssetSelection SgList_GetCurrent(void);
 extern Save g_Save;
-void Number_DrawEx(int *, Pos *, Pos *, int, int, int, int, int, int, bool, int);
 }
 
 struct Info : AssetSelection {
@@ -917,7 +914,7 @@ void MainMenu_Draw(MainMenuView *menu)
             Pos p(0.0f, 0.0f);
             Layout_GetPartPos(l2, Layout_FindPart(l2, (int)g_MainMenuSharNo0100Part), (Vec2 *)&p);
             p.x -= (float)n * size.x - size.y;
-            Number_DrawEx(D_089B7B00, &size, &p, val, n - 1, 0, c.word, 1, 15, false, 0);
+            Number_DrawEx(D_089B7B00, (Vec2A *)&size, (Vec2A *)&p, val, n - 1, 0, c.word, 1, 15, false, 0);
             Pos q((float)-n * 11.0f + 6.0f, 0.0f);
             Layout_SetPartOffsetNamed(l2, g_MainMenuMainMoneyPart, (const Vec2 *)&q);
         }
@@ -952,12 +949,12 @@ void MainMenu_Draw(MainMenuView *menu)
             a.y += 2.0f;
             t.x = 12.0f;
             t.y = 12.0f;
-            Number_DrawEx(D_089B7B30, &t, &a, v1, 3, 0, c.word, 1, 15, true, Shade(c));
+            Number_DrawEx(D_089B7B30, (Vec2A *)&t, (Vec2A *)&a, v1, 3, 0, c.word, 1, 15, true, Shade(c));
             b.x -= 82.0f;
             b.y += 2.0f;
             t.x = 12.0f;
             t.y = 12.0f;
-            Number_DrawEx(D_089B7B30, &t, &b, v2, 3, 0, c.word, 1, 15, true, Shade(c));
+            Number_DrawEx(D_089B7B30, (Vec2A *)&t, (Vec2A *)&b, v2, 3, 0, c.word, 1, 15, true, Shade(c));
             Layout_ShowPartNamed(l2, g_MainMenuMainHpGatePart, false);
             Pos p(0.0f, 0.0f);
             Layout_GetPartPos(l2, Layout_FindPart(l2, (int)g_MainMenuMainHpGatePart), (Vec2 *)&p);
@@ -984,12 +981,12 @@ void MainMenu_Draw(MainMenuView *menu)
             a.y += 2.0f;
             t.x = 12.0f;
             t.y = 12.0f;
-            Number_DrawEx(D_089B7B30, &t, &a, v1, 3, 0, c.word, 1, 15, true, Shade(c));
+            Number_DrawEx(D_089B7B30, (Vec2A *)&t, (Vec2A *)&a, v1, 3, 0, c.word, 1, 15, true, Shade(c));
             b.x -= 82.0f;
             b.y += 2.0f;
             t.x = 12.0f;
             t.y = 12.0f;
-            Number_DrawEx(D_089B7B30, &t, &b, v2, 3, 0, c.word, 1, 15, true, Shade(c));
+            Number_DrawEx(D_089B7B30, (Vec2A *)&t, (Vec2A *)&b, v2, 3, 0, c.word, 1, 15, true, Shade(c));
             Layout_ShowPartNamed(l2, g_MainMenuMainMpGage00Part, false);
             Pos p(0.0f, 0.0f);
             Layout_GetPartPos(l2, Layout_FindPart(l2, (int)g_MainMenuMainMpGage00Part), (Vec2 *)&p);
@@ -1017,13 +1014,13 @@ void MainMenu_Draw(MainMenuView *menu)
             a.y += 2.0f;
             t.x = 12.0f;
             t.y = 12.0f;
-            Number_DrawEx(D_089B7B30, &t, &a, v1, 3, 0, c.word, 1, 15, true, Shade(c));
+            Number_DrawEx(D_089B7B30, (Vec2A *)&t, (Vec2A *)&a, v1, 3, 0, c.word, 1, 15, true, Shade(c));
             Number_CountDigits(v2);
             b.x -= 82.0f;
             b.y += 2.0f;
             t.x = 12.0f;
             t.y = 12.0f;
-            Number_DrawEx(D_089B7B30, &t, &b, v2, 3, 0, c.word, 1, 15, true, Shade(c));
+            Number_DrawEx(D_089B7B30, (Vec2A *)&t, (Vec2A *)&b, v2, 3, 0, c.word, 1, 15, true, Shade(c));
             Layout_ShowPartNamed(l2, g_MainMenuMainMpGage01Part, false);
             Pos p(0.0f, 0.0f);
             Layout_GetPartPos(l2, Layout_FindPart(l2, (int)g_MainMenuMainMpGage01Part), (Vec2 *)&p);
@@ -1160,7 +1157,7 @@ void MainMenu_UpdateMain(void *menu)
             Se_Play(SE_CANCEL);
         } else {
             int sel = ((S *)menu)->selection;
-            int r = MenuInput_SelectUpDownWrap(&sel, 4, 0);
+            int r = MenuInput_SelectUpDownWrap((Selection *)&sel, 4, 0);
             if (sel != ((S *)menu)->selection) {
                 unsigned int limit = 1;
                 int dir = -1, m = -1;

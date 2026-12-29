@@ -1,3 +1,4 @@
+#include "game/skill_entry_funcs.h"
 #include "game/skill_set.h"
 extern "C" {
 #include "game/servant_skill_funcs.h"
@@ -17,8 +18,6 @@ struct SkillTable {
     short special;
 };
 
-extern "C" int SkillEntry_GetIfUnlocked(const SkillEntry *, int, unsigned char);
-
 int ServantSkill_Get(int character, int set, int group, int index, unsigned char unlock)
 {
     int result = -1;
@@ -30,13 +29,13 @@ int ServantSkill_Get(int character, int set, int group, int index, unsigned char
     case 0:
         if (index < 10) {
             SkillEntry entry = g_ServantSkillTables[row]->primary[index];
-            result = SkillEntry_GetIfUnlocked(&entry, servant, unlock);
+            result = SkillEntry_GetIfUnlocked((Item *)&entry, servant, unlock);
         }
         break;
     case 1:
         if (index < 6) {
             SkillEntry entry = g_ServantSkillTables[row]->secondary[index];
-            result = SkillEntry_GetIfUnlocked(&entry, servant, unlock);
+            result = SkillEntry_GetIfUnlocked((Item *)&entry, servant, unlock);
         }
         break;
     case 5: {

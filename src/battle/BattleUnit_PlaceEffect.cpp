@@ -16,12 +16,6 @@ struct __attribute__((aligned(16))) Mat {
 
 typedef Mat Mi;
 
-struct Out {
-    char pad0[0x108];
-    Vec3 position;
-    Vec3 rotation;
-};
-
 extern "C" {
 Mi BattleUnit_GetEffectMatrix(BattleUnit *, int, int);
 }
@@ -42,13 +36,13 @@ inline int Se(int id)
     return Sound_PlaySeIndex((Sound *)g_Sound, id, a, 0, 0x7F, 0x40);
 }
 
-inline void SetPos(Out *o, const Vec3 &p)
+inline void SetPos(Effect *o, const Vec3 &p)
 {
     if (o)
         o->position = p;
 }
 
-inline void Ang(Out *o, const Vec3 &p)
+inline void Ang(Effect *o, const Vec3 &p)
 {
     if (o)
         o->rotation = p;
@@ -91,7 +85,7 @@ int BattleUnit_PlaceEffect(BattleUnit *unit, Effect *battleObject, int st, int s
         t.d = pos;
         Mi c = t;
         if (battleObject)
-            Effect_SetMatrix((Effect *)((Out *)battleObject), &c);
+            Effect_SetMatrix(((Effect *)battleObject), &c);
     } else if (p) {
         Pos3W rot, pos;
         Pos3W *pp = &pos, *pr = &rot;
@@ -130,9 +124,9 @@ int BattleUnit_PlaceEffect(BattleUnit *unit, Effect *battleObject, int st, int s
             }
         }
         Vec3 a = *(Vec3 *)pp;
-        SetPos((Out *)battleObject, a);
+        SetPos((Effect *)battleObject, a);
         Vec3 b = *(Vec3 *)pr;
-        Ang((Out *)battleObject, b);
+        Ang((Effect *)battleObject, b);
     }
     int v = mask;
     v &= snd;

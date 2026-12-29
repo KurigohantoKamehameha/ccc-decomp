@@ -1,3 +1,4 @@
+#include "game/string_list_funcs.h"
 #include "game/pad_repeat.h"
 #include "game/text_funcs.h"
 #include "game/select.h"
@@ -25,10 +26,6 @@
 #include "game/task_funcs.h"
 #include "game/task_globals.h"
 #include "game/types.h"
-
-extern "C" {
-extern int StringList_Load(char *path);
-}
 
 void Select_LoadAssets(void)
 {
