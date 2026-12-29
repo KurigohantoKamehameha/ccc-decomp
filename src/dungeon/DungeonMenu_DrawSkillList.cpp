@@ -1,3 +1,4 @@
+#include "game/dungeon_menu_funcs.h"
 #include "game/actor_kinds.h"
 #include "game/tex_ref.h"
 #include "game/vec.h"
@@ -16,8 +17,6 @@
 #include "game/dungeon_menu_globals.h"
 #include "game/gfx_funcs.h"
 extern "C" {
-int DungeonMenu_CanUseSkill(DungeonMenu *, int);
-void DungeonMenu_DrawTextAtPart(DungeonMenu *, Mob *, float, float, int, int, const char *, int, int);
 
 void DungeonMenu_DrawSkillList(DungeonMenu *dungeonMenu)
 {

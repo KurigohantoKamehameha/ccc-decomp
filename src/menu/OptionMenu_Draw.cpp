@@ -57,7 +57,7 @@ Pos2W Vfpu_Vec2Add(const Pos2W *, const Pos2W *);
 Pos2W Vfpu_Vec2Scale(const Pos2W *, float);
 void Number_DrawEx(int *, Pos2W *, Pos2W *, int, int, int, int, int, int, bool, int);
 void Layout_DrawWrappedText(void *, Pos2W *, Pos2W *, const char *, int, int, int, int, int, int, int);
-void Layout_ShowPartNamed(void *, const char *, int);
+void Layout_ShowPartNamed(void *, const char *, unsigned char);
 void Layout_Draw(void *);
 }
 

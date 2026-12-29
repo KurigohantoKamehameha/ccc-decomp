@@ -180,7 +180,7 @@ int MenuInput_ScrollList(int *top, int *cursor, int count, int rows)
     return result;
 }
 
-int MenuInput_IsCirclePressed(int se)
+bool MenuInput_IsCirclePressed(int se)
 {
     if ((((unsigned int)g_Pad.btn[PAD_CIRCLE].pressed < 1) & 0xFF) == 0) {
         return 0;

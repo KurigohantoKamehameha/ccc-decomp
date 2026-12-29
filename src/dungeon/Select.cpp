@@ -1,3 +1,4 @@
+#include "game/text_funcs.h"
 #include "game/select.h"
 #include "game/field_funcs.h"
 #include "game/field_ui_funcs.h"
@@ -26,7 +27,6 @@
 
 extern "C" {
 extern int StringList_Load(char *path);
-int Text_Draw(float, float, float, float, int, int, const char *, int, int, int, int, int, int, int, int);
 }
 
 void Select_LoadAssets(void)

@@ -1,3 +1,4 @@
+#include "game/gfx_funcs.h"
 #include "game/layout.h"
 #include "game/gfx_vertex.h"
 #include "game/selection_parts.h"
@@ -77,10 +78,8 @@ extern const TexColorVertex g_DialogDimQuad[4];
 extern const char *g_PopupDialogFont00Part, *g_PopupDialogFont01Part, *g_PopupDialogFont02Part,
     *g_PopupDialogFont03Part, *g_PopupDialogFont04Part, *g_PopupDialogFont05Part, *g_PopupDialogFont03Part2,
     *g_PopupDialogFont04Part2, *g_PopupDialogFont05Part2;
-int Gfx_DrawPoly(TexColorVertex *, float, float, int, int, int, int, int);
 void Layout_DrawTextNamed(
     Layout *, const char *, const Point *, const char *, const Point *, int, int, unsigned int, bool);
-int Gfx_DrawSprite(float, float, float, float, float, unsigned int, int, int, int, int, int);
 }
 
 inline void LayoutView::SetC(LayoutColor c)

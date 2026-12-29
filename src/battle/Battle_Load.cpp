@@ -29,7 +29,7 @@ struct Gs {
 };
 
 extern "C" {
-void Chara_FillMp(Actor *, int, int);
+void Chara_FillMp(Actor *, unsigned char, int);
 int Chara_GetExtraSkill(Actor *, int, int);
 int Chara_GetMaxHp(Actor *);
 int Chara_GetMaxMp(Actor *);

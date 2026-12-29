@@ -27,7 +27,7 @@ int Backlog_IsShown(int arg0);
 void Backlog_LoadMob(Backlog *o);
 void Backlog_Open(Backlog *s);
 void Backlog_OpenCurrent(void);
-void Backlog_Push(Backlog *o, int a, int b);
+int Backlog_Push(Backlog *o, int a, int b);
 void Backlog_SetBuffer(Backlog *p0, int p1);
 void Backlog_SetCurrentBuffer(int a);
 void Backlog_Update(Backlog *s);

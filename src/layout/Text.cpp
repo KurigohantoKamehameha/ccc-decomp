@@ -77,7 +77,7 @@ void Text_DrawFormattedVec(const Vec2 *origin, const Vec2 *scale, const Vec2 *cl
 
 #define false 0
 
-unsigned char Text_HasRuby(char *param_1)
+bool Text_HasRuby(char *param_1)
 {
     char *pcVar1;
 

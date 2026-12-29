@@ -18,7 +18,7 @@ int Text_DrawTwoColor(float x, float y, float sx, float sy, int w, int h, const 
 void Text_DrawVec(const Vec2 *origin, const Vec2 *scale, const Vec2 *clip, const char *text, unsigned int color, int font, int style, int align);
 char *Text_Expand(const char *src, char *out, int size);
 int Text_GetNumberVar(int i);
-unsigned char Text_HasRuby(char *param_1);
+bool Text_HasRuby(char *param_1);
 int Text_Measure(const char *str, int a, int maxLine);
 int Text_MeasureExpanded(unsigned char *src, int maxLine);
 int Text_Parse(const char *src, int w, int h, int wrap, int maxLine, int *width, int *lines, int adv, int *time, int *length, int space);

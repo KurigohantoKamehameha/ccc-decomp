@@ -6,7 +6,7 @@ extern "C" {
 #include "game/chara_ids.h"
 
 void Actor_ShowWeapon(Actor *, int, int);
-void Actor_SetHands(Actor *, int, int, int);
+void Actor_SetHands(Actor *, int, int, unsigned char);
 void Actor_SelectFace(Actor *, int);
 
 void BattleUnit_ResetWeapons(BattleUnit *unit, int arg1)

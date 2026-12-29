@@ -1,7 +1,7 @@
 struct BattleUnit;
 extern "C" int BattleUnit_TickAilment(int, int);
-extern "C" int BattleUnit_TickSeals(int, int);
-extern "C" int BattleUnit_TickStun(int, int);
+extern "C" void BattleUnit_TickSeals(int, unsigned char);
+extern "C" void BattleUnit_TickStun(int, unsigned char);
 extern "C" int BattleUnit_TickBuffs(int, int);
 
 extern "C" void BattleUnit_TickEffects(BattleUnit *unit, int p1)

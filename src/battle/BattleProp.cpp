@@ -7,7 +7,7 @@
 #include "game/uv_anim_data_funcs.h"
 
 extern "C" {
-MotionPak *MotionPak_Load(int, char);
+MotionPak *MotionPak_Load(int, unsigned char);
 }
 
 BattleProp *BattleProp_Ctor(BattleProp *prop)

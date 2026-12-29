@@ -43,7 +43,7 @@ extern const char *const g_GallerySampleParts[6];
 extern const char *g_GalleryHelp00Part, *g_GalleryHelp01Part;
 void Layout_SetPartAlphaNamed(Layout *, const char *, unsigned int);
 void Layout_Draw(Layout *);
-void Layout_ShowPartNamed(Layout *, const char *, bool);
+void Layout_ShowPartNamed(Layout *, const char *, unsigned char);
 void Layout_DrawTextNamed(
     Layout *, const char *, const Pos2 *, const char *, const Pos2 *, int, unsigned int, unsigned int, unsigned char);
 }

@@ -1,3 +1,4 @@
+#include "game/pak_funcs.h"
 #include "game/screen_state.h"
 #include "game/byte_flag.h"
 #include "game/layout.h"
@@ -38,8 +39,6 @@ extern const ScreenStateFunc Sg_UpdateMain_method;
 extern const ScreenStateFunc Sg_Unload_method;
 T SgList_Get(void);
 void SgList_Dtor(T *, int);
-void Pak_Request(const char *, int, int, int, int);
-int Pak_PendingCount(void);
 }
 
 inline void Tint3(SgView *s, Layout *layout, LayoutColor c)

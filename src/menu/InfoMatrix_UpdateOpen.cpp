@@ -65,14 +65,14 @@ struct State {
 };
 
 extern "C" {
-void Layout_Setup(Layout *, int, int, int, int, bool);
+void Layout_Setup(Layout *, int, int, int, unsigned char, unsigned char);
 void Layout_SetFlags(Layout *, int);
 extern const PartId D_089B6C50[1], D_089B6C80[4], D_089B6CAC[1], D_089B6D94[16];
 extern const char *g_InfoMatrixOpenParts[6];
 extern const int g_InfoMatrixNumberImages[8];
 extern const ScreenStateFunc InfoMatrix_UpdateMain_method;
-void Layout_SetPartNamed(Layout *, const char *, int);
-void Layout_ClearPartImageNamed(Layout *, const char *);
+int Layout_SetPartNamed(Layout *, const char *, int);
+int Layout_ClearPartImageNamed(Layout *, const char *);
 void Layout_SetLayer(Layout *, int);
 void Layout_OverridePartColor(Layout *, int, int);
 void Layout_SetAllPartOffsets(Layout *, const Pos2 *);

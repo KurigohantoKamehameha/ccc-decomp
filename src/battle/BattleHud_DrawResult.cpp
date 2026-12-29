@@ -1,3 +1,4 @@
+#include "game/text_funcs.h"
 #include "game/vec.h"
 #include "game/battle_unit.h"
 #include "game/battle.h"
@@ -61,8 +62,6 @@ struct Named {
 
 extern "C" {
 extern const char s_fmt_s_s_2[1], s_fmt_s_2[1], D_089B204C[1];
-void Text_Draw(
-    float, float, float, float, int, int, const char *, int, unsigned int, int, unsigned int, int, int, int, int);
 void Layout_DrawTextNamed(
     Layout *, const char *, const Vec2 *, const char *, const Pos2 *, int, unsigned int, unsigned int, unsigned int);
 }

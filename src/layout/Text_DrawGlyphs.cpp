@@ -1,3 +1,4 @@
+#include "game/text_funcs.h"
 #include "game/tex_ref.h"
 #include "game/gfx_vertex.h"
 #include "game/tex_bank.h"
@@ -15,9 +16,6 @@ struct Font {
 };
 
 extern int D_08A29794;
-int Text_Parse(const char *, int, int, int, int, int *, int *, int, int *, int *, int);
-int Text_DrawFontGlyphs(
-    struct GfxTextCmd *, struct Font *, int, int, int, const char *, const char *, int, float, float, int, int);
 #define SJIS(c) (((c) >= 0x81 && (c) < 0xA0) || ((c) >= 0xE0 && (c) < 0xFD))
 #define CENTER(line)                                                                                                   \
     if (o->align & 2) {                                                                                                \

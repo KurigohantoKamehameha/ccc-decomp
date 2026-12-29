@@ -105,9 +105,9 @@ extern int g_CmdPanelPriority;
 void Layout_ReadPartPosColor(void *, int, Pos3 *, LayoutColor *);
 Battle *Battle_Get(void);
 Unit *Battle_GetPlayerUnit(int);
-int BattleHud_DrawSprite(float, float, float, float, float, unsigned int, int, int, int, int, int, bool, bool);
+int BattleHud_DrawSprite(float, float, float, float, float, unsigned int, int, int, int, int, int, unsigned char, unsigned char);
 bool Battle_HasExtraSkillAt(Battle *, int);
-bool BattleHud_IsCmdPanelReady(void *);
+unsigned char BattleHud_IsCmdPanelReady(void *);
 int Battle_JudgeCmds(Battle *, int *);
 LayoutColor BattleHud_GetCmdColor(void *, int, int);
 }

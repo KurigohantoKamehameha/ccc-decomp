@@ -165,7 +165,7 @@ void Backlog_LoadMob(Backlog *backlog)
     f->frame = -1;
 }
 
-void Backlog_Push(Backlog *backlog, int a, int b)
+int Backlog_Push(Backlog *backlog, int a, int b)
 {
     BacklogBuffer *buffer = (BacklogBuffer *)backlog->log;
     int *d = (int *)buffer->lines;

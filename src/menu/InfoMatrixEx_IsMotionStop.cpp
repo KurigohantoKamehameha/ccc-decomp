@@ -5,7 +5,7 @@
 extern "C" {
 bool Layout_IsMotionStop(Layout *);
 void Layout_ClearFlags(Layout *, int);
-void Layout_PlayMotion(Layout *, int, int, int);
+void Layout_PlayMotion(Layout *, int, unsigned char, unsigned char);
 bool Layout_IsMotionStopAt(Layout *, int);
 }
 

@@ -54,7 +54,7 @@ extern StateOf<MyRoomParam> *MyRoomState_Ctor(StateOf<MyRoomParam> *s);
 int MenuInput_IsCrossPressed(unsigned char);
 int MenuInput_IsCirclePressed(int);
 int MenuInput_SelectUpDownWrap(int *, int, int);
-int MenuInput_SelectLeftRightRepeat(int *, int, int, int);
+int MenuInput_SelectLeftRightRepeat(int *, int, int, unsigned char);
 extern const char *D_08A295B8[12];
 extern int D_08A295E8[12];
 extern struct Vec2 D_08A29590;

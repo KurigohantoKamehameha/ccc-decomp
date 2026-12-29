@@ -38,7 +38,7 @@ struct C {
 extern "C" {
 extern const ScreenStateFunc DungeonSelect_UpdateOpen_method;
 int Layout_PlayMotion(Layout *, int, int, int);
-int Layout_TryPlayMotion(Layout *, int, int, int);
+void Layout_TryPlayMotion(Layout *, int, unsigned char, unsigned char);
 int Layout_IsMotionStop(Layout *);
 int Layout_IsMotionStopAt(Layout *, int);
 void Layout_ResetStep(Layout *);
@@ -46,7 +46,7 @@ void Layout_SetStep(Layout *, int);
 int Layout_SetPartOffsetNamed(Layout *, const char *, float *);
 int MenuInput_IsCrossPressed(unsigned int);
 int MenuInput_IsCirclePressed(int);
-int MenuInput_SelectUpDown(int *, int, int, bool);
+int MenuInput_SelectUpDown(int *, int, int, unsigned char);
 Ent *DungeonSelect_GetFloor(C *, int);
 }
 

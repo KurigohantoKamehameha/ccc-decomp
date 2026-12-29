@@ -1,3 +1,4 @@
+#include "game/text_funcs.h"
 #include "game/cha_data_funcs.h"
 #include "game/chunk_funcs.h"
 #include "game/dungeon_hud.h"
@@ -19,8 +20,6 @@
 #include "game/var_funcs.h"
 
 extern "C" {
-void Text_Draw(
-    float, float, float, float, int, int, const char *, int, unsigned int, int, unsigned int, int, int, int, int);
 extern char D_089BBD50[];
 }
 

@@ -6,7 +6,7 @@ typedef struct Vec2A Vec2A;
 #ifdef __cplusplus
 extern "C" {
 #endif
-void Number_CountDigits(int a);
+int Number_CountDigits(int a);
 void *Number_Ctor(void *p);
 void Number_Delete(void);
 void Number_Draw(void *pos, int value, int width, unsigned int align, int color, int layer, int prio);

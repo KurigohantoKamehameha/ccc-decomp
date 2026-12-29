@@ -1,3 +1,4 @@
+#include "game/array_funcs.h"
 #include "game/battle_hud.h"
 #include "game/scroll_bar_funcs.h"
 #include "game/battle_hud_funcs.h"
@@ -11,7 +12,6 @@
 
 int Layout_Ctor();
 int Layout_Init();
-int __vec_new();
 
 BattleHud *BattleHud_Init(BattleHud *hud)
 

@@ -83,7 +83,7 @@ int SgEntry_IsUnlockedByFlag71(int);
 void Layout_ShowPartNamed(Layout *, const char *, int);
 void Layout_PlayMotion(Layout *, int, unsigned char, unsigned char);
 int Layout_IsMotionStop(Layout *);
-void Layout_Release(Layout *);
+int Layout_Release(Layout *);
 void Layout_SetFlags(Layout *, const char *);
 void Layout_ClearFlags(Layout *, const char *);
 void SgEntry_Dtor(G *, int);

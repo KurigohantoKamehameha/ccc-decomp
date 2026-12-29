@@ -24,14 +24,14 @@ extern "C" {
 extern const PartId D_089B90B8[4], D_089B90D8[3];
 extern const char s_stm_cgr_00_00[1], s_stm_cgr_01_00[1];
 extern const ScreenStateFunc SaveMenu_Update_method;
-void Layout_Setup(Layout *, int, int, int, int, int);
+void Layout_Setup(Layout *, int, int, int, unsigned char, unsigned char);
 void Layout_SetFlags(Layout *, const char *);
 void Layout_SetPartPriorityNamed(Layout *, const char *, int);
-void Layout_SetPartNamed(Layout *, const char *, int);
+int Layout_SetPartNamed(Layout *, const char *, int);
 void Layout_SetLayer(Layout *, int);
 int Layout_GetLayer(Layout *);
 void Layout_OverridePartRgb(Layout *, int, int);
-void Layout_PlayMotion(Layout *, int, int, int);
+void Layout_PlayMotion(Layout *, int, unsigned char, unsigned char);
 void Layout_SetPriority(Layout *, int);
 int Layout_IsMotionStop(Layout *);
 

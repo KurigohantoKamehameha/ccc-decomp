@@ -28,9 +28,9 @@ extern "C" {
 float BattleUnit_GetMagicDefenseMod(BattleUnit *);
 int BattleUnit_GetDamageCut(BattleUnit *);
 int BattleUnit_ApplyCure(BattleUnit *, int, int);
-int BattleUnit_TryAddEffect(BattleUnit *, int, int, int, int, int, int, int, int);
+int BattleUnit_TryAddEffect(BattleUnit *, int, int, int, int, int, int, int, bool);
 int BattleUnit_IsServant(BattleUnit *);
-void BattleUnit_PlayVoice(BattleUnit *, int, int);
+int BattleUnit_PlayVoice(BattleUnit *, int, int);
 void BattleUnit_RefreshIdle(BattleUnit *);
 void BattleUnit_PlayHitEffect(BattleUnit *);
 void BattleUnit_StartHitEffect(BattleUnit *, R);

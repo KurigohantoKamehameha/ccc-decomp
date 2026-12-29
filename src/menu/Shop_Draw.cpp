@@ -58,7 +58,7 @@ extern "C" {
 extern const char *g_ShopMpNoPart;
 extern char g_ShopNumberText[0x40];
 extern const char s_fmt_02d_3[1];
-void Layout_ShowPart(void *, int, int);
+bool Layout_ShowPart(void *, int, bool);
 void Layout_GetPartPos(void *, int, Vec2A *);
 int Layout_GetPartColorNamed(void *, const char *);
 void Layout_DrawText(void *, Vec2A *, Size2 *, char *, int, int, int);

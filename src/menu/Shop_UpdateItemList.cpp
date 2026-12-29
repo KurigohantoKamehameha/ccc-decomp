@@ -27,7 +27,7 @@ extern const ScreenStateFunc Shop_UpdateCategoryMenu_method;
 int MenuInput_IsCirclePressed(int);
 int MenuInput_IsCrossPressed(unsigned char);
 int MenuInput_IsSquarePressed(unsigned char);
-void MenuInput_ScrollList(int *, int *, int, int);
+int MenuInput_ScrollList(int *, int *, int, int);
 void PopupDialog_SetSelection(void *, int);
 }
 

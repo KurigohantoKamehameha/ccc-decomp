@@ -7,7 +7,7 @@
 extern "C" {
 struct Hud;
 
-void BattleUnit_PlayVoice(BattleUnit *, int, int);
+int BattleUnit_PlayVoice(BattleUnit *, int, int);
 void BattleUnit_StartAction(BattleUnit *, int);
 }
 

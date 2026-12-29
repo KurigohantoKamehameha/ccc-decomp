@@ -55,7 +55,6 @@ struct Marks {
     struct Arr *ofs;
 };
 
-int Gfx_DrawPoly(PO(TexColorVertex *, int, int, int, int, int, float, float));
 int GfxCmd_PushSprite(float, float, float, float, float, int, int, int, int, int, int);
 int GfxCmd_PushCallback(void (*)(void), int, int);
 extern const int D_089BC354[2], D_089BC35C[2], D_089BC364[2], D_089BC36C[2], D_089BC374[2], D_089BC37C[2],

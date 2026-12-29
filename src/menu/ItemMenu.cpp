@@ -34,12 +34,12 @@ extern "C" {
 extern const PartId D_089B757C[7];
 extern const char *g_ItemMenuOpenParts[4];
 bool MenuInput_IsCrossPressed(bool);
-bool MenuInput_IsLeftRightShoulderPressed(int);
-bool MenuInput_IsSquarePressed(int);
+unsigned char MenuInput_IsLeftRightShoulderPressed(unsigned char);
+int MenuInput_IsSquarePressed(int);
 extern const char *g_ItemMenuShar32x32CsrPart;
 extern const char *g_ItemMenuItemTab00Part;
 extern const char *g_ItemMenuItemTtl02Part;
-void MenuInput_ScrollList(int *, int *, int, int);
+int MenuInput_ScrollList(int *, int *, int, int);
 extern ScreenStateFunc D_089B74FC;
 extern const ScreenStateFunc ItemMenu_UpdateOpen_method, ItemMenu_LoadAssets_method, ItemMenu_Unload_method,
     ItemMenu_ReleasePack_method, ItemMenu_Finish_method, ItemMenu_UpdateMain_method, ItemMenu_UpdateClose_method;

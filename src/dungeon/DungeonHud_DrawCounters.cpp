@@ -41,7 +41,7 @@ struct Layout {
 
 extern const double D_089BBE38;
 extern const char *D_08A29418[3];
-void LayoutMob_ShowPartNamed(Layout *, const char *, int);
+bool LayoutMob_ShowPartNamed(Layout *, const char *, bool);
 Part *LayoutMob_GetPartNamed(Layout *, const char *);
 }
 

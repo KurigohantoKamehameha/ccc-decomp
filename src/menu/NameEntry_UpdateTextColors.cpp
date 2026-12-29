@@ -23,8 +23,8 @@ extern Vec2 g_NameEntryColorPos0, g_NameEntryColorPos1, g_NameEntryColorPos2;
 extern const char *g_NameEntryHelp00Part;
 LayoutColor Layout_GetPartColor(Layout *, int);
 void Layout_GetPartPos(Layout *, int, Vec2Zero *);
-void Layout_SetPartOffsetNamed(Layout *, const char *, Vec2Zero *);
-void Layout_ShowPartNamed(Layout *, const char *, int);
+int Layout_SetPartOffsetNamed(Layout *, const char *, Vec2Zero *);
+void Layout_ShowPartNamed(Layout *, const char *, unsigned char);
 void Layout_DrawText(Layout *, Vec2Zero *, Vec2 *, char *, int, int, int);
 
 inline int At(NameEntry *entry)

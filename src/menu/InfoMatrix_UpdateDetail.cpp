@@ -42,8 +42,8 @@ void InfoMatrix_SetParam(State *, const Sel *);
 int MenuInput_IsCirclePressed(int);
 int MenuInput_IsCrossPressed(bool);
 int InfoMatrix_CheckRule(void *, int, int);
-int MenuInput_SelectLeftRightShoulder(int *, int, int, int, int);
-int MenuInput_SelectUpDown(int *, int, int, bool);
+int MenuInput_SelectLeftRightShoulder(int *, int, int, unsigned char, unsigned char);
+int MenuInput_SelectUpDown(int *, int, int, unsigned char);
 }
 
 struct Ind : Layout {

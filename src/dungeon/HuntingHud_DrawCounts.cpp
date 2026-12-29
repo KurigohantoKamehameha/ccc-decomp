@@ -1,3 +1,4 @@
+#include "game/gfx_funcs.h"
 #include "game/field_obj.h"
 #include "game/tex_ref.h"
 #include "game/save.h"
@@ -13,7 +14,6 @@
 
 extern "C" {
 #define SP(c, u, v, id, l, p, x, y, sx, sy, r) x, y, sx, sy, r, c, u, v, id, l, p
-void Gfx_DrawSprite(SP(int, int, int, int, int, int, float, float, float, float, float));
 #define PT(c, u, v, id, l, p, x, y, sx, sy, r) x, y, sx, sy, r, c, u, v, id, l, p
 int GfxCmd_PushSprite(PT(int, int, int, int, int, int, float, float, float, float, float));
 int Var_Get(int);

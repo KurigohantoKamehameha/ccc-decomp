@@ -56,7 +56,7 @@ inline int RF14(SkillParams *skillParams)
 }
 
 extern "C" {
-int SkillData_Get0E(int);
+short SkillData_Get0E(int);
 int SkillData_Get10(int);
 }
 

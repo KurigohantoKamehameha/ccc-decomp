@@ -10,7 +10,7 @@ short SkillData_Get08(int i);
 short SkillData_Get0A(int i);
 short SkillData_Get0C(int i);
 short SkillData_Get0E(int i);
-short SkillData_Get10(int i);
+int SkillData_Get10(int i);
 short SkillData_Get12(int i);
 short SkillData_Get14(int i);
 short SkillData_Get16(int i);

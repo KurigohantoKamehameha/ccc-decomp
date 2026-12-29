@@ -9,7 +9,7 @@ extern "C" {
 const char *StringList_Find(void *l, int k);
 void StringList_Free(int ptr);
 char *StringList_Get(StringList *list, int index);
-void StringList_Load(char *name);
+int StringList_Load(char *name);
 #ifdef __cplusplus
 }
 #endif

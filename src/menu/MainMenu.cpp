@@ -84,7 +84,7 @@ extern int D_089B7B30[1];
 int Number_CountDigits(int);
 extern const char *g_MainMenuTriggerParts[4];
 bool MenuInput_IsCirclePressed(int);
-bool MenuInput_IsCrossPressed(int);
+int MenuInput_IsCrossPressed(int);
 int MenuInput_SelectUpDownWrap(int *, int, int);
 extern char g_MainMenuDtorNode[];
 extern int __record_needed_destruction(void *);

@@ -1,3 +1,4 @@
+#include "game/array_funcs.h"
 #include "game/screen_state.h"
 #include "game/layout.h"
 #include "game/item_menu.h"
@@ -13,7 +14,6 @@
 #include "game/item_menu_globals.h"
 
 extern const ScreenStateFunc ItemMenu_LoadPack_method;
-int __vec_new();
 int ItemMenuState_Ctor();
 
 int ItemMenu_Ctor(ItemMenu *menu)

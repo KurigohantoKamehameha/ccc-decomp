@@ -22,7 +22,7 @@ struct A {
 };
 
 extern "C" void BattleUnit_StartHitEffect(int, A);
-extern "C" void BattleUnit_PlayActionVoice(int, int);
+extern "C" int BattleUnit_PlayActionVoice(int, int);
 
 extern "C" void BattleUnit_ReactToHit(BattleUnit *state)
 {

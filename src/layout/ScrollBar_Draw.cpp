@@ -1,7 +1,7 @@
+#include "game/scroll_bar_funcs.h"
 #include "game/scroll_bar.h"
 
 extern "C" {
-void ScrollBar_DrawRect(struct ScrollBar *, float, float, float, float, int);
 
 void ScrollBar_Draw(ScrollBar *bar)
 {

@@ -13,11 +13,11 @@ int MenuInput_IsCrossPressed(unsigned char);
 int MenuInput_IsSquarePressed(unsigned char);
 void OptionConfig_Set(OptionConfig *, int, int, int, int, int, int, int);
 SaveConfig OptionConfig_ToSaveConfig(OptionConfig *);
-int MenuInput_SelectUpDown(int *, int, int, T);
-int MenuInput_SelectLeftRight(int *, int, int, T, T);
-int MenuInput_SelectLeftRightRepeat(int *, int, int, T);
-int MenuInput_IsLeftPressed(unsigned char);
-int MenuInput_IsRightPressed(unsigned char);
+int MenuInput_SelectUpDown(int *, int, int, unsigned char);
+int MenuInput_SelectLeftRight(int *, int, int, unsigned char, unsigned char);
+int MenuInput_SelectLeftRightRepeat(int *, int, int, unsigned char);
+int MenuInput_IsLeftPressed(int);
+int MenuInput_IsRightPressed(int);
 int MenuInput_IsCirclePressed(int);
 }
 

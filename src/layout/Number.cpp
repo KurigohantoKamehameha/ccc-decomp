@@ -58,7 +58,7 @@ void Number_Draw(void *pos, int value, int width, unsigned int align, int color,
         layer, prio, 0, 0);
 }
 
-void Number_CountDigits(int a)
+int Number_CountDigits(int a)
 {
     char buf[32];
     sprintf(buf, s_fmt_d_2, a);

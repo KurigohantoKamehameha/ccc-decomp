@@ -1,3 +1,4 @@
+#include "game/array_funcs.h"
 #include "game/screen_state.h"
 #include "game/layout.h"
 #include "game/sg.h"
@@ -18,7 +19,6 @@
 #include "game/sg_globals.h"
 
 extern const ScreenStateFunc Sg_LoadPack_method;
-int __vec_new();
 int SgState_Ctor();
 
 int Sg_Ctor(Sg *sg, unsigned int param_2, unsigned int param_3)

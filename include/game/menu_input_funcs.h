@@ -6,7 +6,7 @@ typedef struct Selection Selection;
 #ifdef __cplusplus
 extern "C" {
 #endif
-int MenuInput_IsCirclePressed(int se);
+bool MenuInput_IsCirclePressed(int se);
 int MenuInput_IsCrossPressed(int arg0);
 int MenuInput_IsDownPressed(int playSe);
 unsigned char MenuInput_IsDownRepeat(unsigned char flag);

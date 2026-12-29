@@ -97,7 +97,7 @@ short SkillData_Get0E(int i)
     return (short)u.s;
 }
 
-short SkillData_Get10(int i)
+int SkillData_Get10(int i)
 {
     if (i < 0 || i >= 0x212)
         return -1;

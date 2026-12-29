@@ -1,3 +1,4 @@
+#include "game/gfx_funcs.h"
 #include "game/battle_digits.h"
 #include "game/battle_hud_funcs.h"
 #include "game/tex_bank_funcs.h"
@@ -8,7 +9,6 @@ struct SpriteInfo {
     int x, y;
 };
 
-int Gfx_DrawSprite(float, float, float, float, float, unsigned, int, int, int, int, int);
 
 int BattleHud_DrawSprite(float x, float y, float sx, float sy, float angle, unsigned color, int a, int b, int id,
     int layer, int priority, unsigned char right, unsigned char down)

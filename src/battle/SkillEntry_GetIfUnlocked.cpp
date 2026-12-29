@@ -10,7 +10,7 @@ struct Rec {
     short w[3];
 };
 
-int SkillEntry_GetIfUnlocked(Item *item, int n, bool any)
+int SkillEntry_GetIfUnlocked(Item *item, int n, unsigned char any)
 {
     Rec it;
     short a = item->id, b = item->count;

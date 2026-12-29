@@ -1,3 +1,4 @@
+#include "game/scroll_bar_funcs.h"
 #include "game/screen_state.h"
 #include "game/vec.h"
 #include "game/layout.h"
@@ -32,7 +33,6 @@ extern const char s_tab_add[1];
 extern const ScreenStateFunc NameEntry_UpdateMessage_method;
 extern int g_NameEntryCursorReady;
 extern Vec2 g_NameEntryCursorStep;
-void ScrollBar_Setup(void *, float, float, float, int, int);
 
 inline void Show(NameEntryView *entry, float x, float y, float z)
 {
