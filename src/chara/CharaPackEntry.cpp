@@ -109,13 +109,13 @@ void CharaPackEntry_SaveTransform(CharaPackInfo *info)
 {
     if (info->obj) {
         Vec3W copy;
-        Vec3W *v = (Vec3W *)Actor_BackupPos((Actor *)info->obj);
-        if (v)
-            copy = *v;
+        Vec3W *vector = (Vec3W *)Actor_BackupPos((Actor *)info->obj);
+        if (vector)
+            copy = *vector;
         *(Vec3W *)&info->position = copy;
-        v = (Vec3W *)Actor_GetRotation((Actor *)info->obj);
-        if (v)
-            copy = *v;
+        vector = (Vec3W *)Actor_GetRotation((Actor *)info->obj);
+        if (vector)
+            copy = *vector;
         *(Vec3W *)&info->rotation = copy;
     }
 }

@@ -59,7 +59,8 @@ struct State {
 extern "C" {
 void Layout_Setup(Layout *, int, int, int, unsigned char, unsigned char);
 void Layout_SetFlags(Layout *, int);
-extern const PartId D_089B6C50[1], D_089B6C80[4], D_089B6CAC[1], D_089B6D94[16];
+extern const PartId g_InfoMatrixParts[1], g_InfoMatrixTabBarParts[4], g_InfoMatrixMainParts[1],
+    g_InfoMatrix170Parts[16];
 extern const char *g_InfoMatrixOpenParts[6];
 extern const int g_InfoMatrixNumberImages[8];
 extern const ScreenStateFunc InfoMatrix_UpdateMain_method;
@@ -112,23 +113,23 @@ void InfoMatrix_UpdateOpen(InfoMatrixView *matrix)
 {
     Layout_Setup(&matrix->l50, 0x41F, 0x420, 0x13D, 0, true);
     Layout_SetFlags(&matrix->l50, g_LayoutHidden);
-    for (int i = 0; i < sizeof(D_089B6C50) / sizeof(D_089B6C50[0]); i++)
-        Layout_SetPartNamed(&matrix->l50, D_089B6C50[i].name, D_089B6C50[i].id);
+    for (int i = 0; i < sizeof(g_InfoMatrixParts) / sizeof(g_InfoMatrixParts[0]); i++)
+        Layout_SetPartNamed(&matrix->l50, g_InfoMatrixParts[i].name, g_InfoMatrixParts[i].id);
     Layout_Setup(&matrix->lB0, 0x420, 0x421, 0x13D, 0, true);
     Layout_SetFlags(&matrix->lB0, g_LayoutHidden);
-    for (int i = 0; i < sizeof(D_089B6C80) / sizeof(D_089B6C80[0]); i++)
-        Layout_SetPartNamed(&matrix->lB0, D_089B6C80[i].name, D_089B6C80[i].id);
+    for (int i = 0; i < sizeof(g_InfoMatrixTabBarParts) / sizeof(g_InfoMatrixTabBarParts[0]); i++)
+        Layout_SetPartNamed(&matrix->lB0, g_InfoMatrixTabBarParts[i].name, g_InfoMatrixTabBarParts[i].id);
     for (int i = 0; i < sizeof(g_InfoMatrixOpenParts) / sizeof(g_InfoMatrixOpenParts[0]); i++)
         Layout_ClearPartImageNamed(&matrix->lB0, g_InfoMatrixOpenParts[i]);
     Layout_Setup(&matrix->l110, 0x421, 0x422, 0x13D, 0, true);
     Layout_SetFlags(&matrix->l110, g_LayoutHidden);
-    for (int i = 0; i < sizeof(D_089B6CAC) / sizeof(D_089B6CAC[0]); i++)
-        Layout_SetPartNamed(&matrix->l110, D_089B6CAC[i].name, D_089B6CAC[i].id);
+    for (int i = 0; i < sizeof(g_InfoMatrixMainParts) / sizeof(g_InfoMatrixMainParts[0]); i++)
+        Layout_SetPartNamed(&matrix->l110, g_InfoMatrixMainParts[i].name, g_InfoMatrixMainParts[i].id);
     Layout_Setup(&matrix->l170, 0x422, 0x423, 0x13D, 0, true);
     Layout_SetFlags(&matrix->l170, g_LayoutHidden);
     Layout_SetLayer(&matrix->l170, 1);
-    for (int i = 0; i < sizeof(D_089B6D94) / sizeof(D_089B6D94[0]); i++)
-        Layout_SetPartNamed(&matrix->l170, D_089B6D94[i].name, D_089B6D94[i].id);
+    for (int i = 0; i < sizeof(g_InfoMatrix170Parts) / sizeof(g_InfoMatrix170Parts[0]); i++)
+        Layout_SetPartNamed(&matrix->l170, g_InfoMatrix170Parts[i].name, g_InfoMatrix170Parts[i].id);
     Pos2 p;
     Color c;
     MenuIndicator_Init(&matrix->i1240);

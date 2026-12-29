@@ -39,7 +39,7 @@ extern float D_089A8530;
 extern float D_089A8534;
 extern float D_08A282D0;
 extern float D_08A282D4;
-extern const double D_089A8560;
+extern const double g_LookAtMinDistance;
 }
 
 struct LookDirection {
@@ -74,11 +74,11 @@ inline void Set(Vec4 &v, float x, float y, float z, float w)
 
 inline void SetNext(LookDirection &entry, float x, float y, float z, float w)
 {
-    Vec4 *v = &entry.direction;
-    v->x = x;
-    v->y = y;
-    v->z = z;
-    v->w = w;
+    Vec4 *direction = &entry.direction;
+    direction->x = x;
+    direction->y = y;
+    direction->z = z;
+    direction->w = w;
 }
 
 void LookAt_StaticInitTables(void)
@@ -197,11 +197,11 @@ void LookAt_StaticInitTables(void)
     SetNext(g_LookDirections14[2], 1.0f, 0.0f, 0.0f, 3.14f);
 }
 
-static inline void ClearXYZ(Vec4 *v)
+static inline void ClearXYZ(Vec4 *vector)
 {
-    v->x = 0.0f;
-    v->y = 0.0f;
-    v->z = 0.0f;
+    vector->x = 0.0f;
+    vector->y = 0.0f;
+    vector->z = 0.0f;
 }
 
 ActorMotion *LookAt_Ctor(ActorMotion *motion)
@@ -269,11 +269,11 @@ void LookAt_Release(ActorMotion *motion)
 {
 }
 
-static inline void SetForward(Vec4 *v)
+static inline void SetForward(Vec4 *vector)
 {
-    v->x = 0.0f;
-    v->y = 0.0f;
-    v->z = 1.0f;
+    vector->x = 0.0f;
+    vector->y = 0.0f;
+    vector->z = 1.0f;
 }
 
 static inline void RotateForward(Vec4 *direction, const Vec4 *rotation)
@@ -725,14 +725,14 @@ int LookAt_IsActive(ActorMotion *motion)
     return active & 0xFF;
 }
 
-void LookAt_GetAngle(int mode, const Vec3 *a, const Vec3 *b, const void *unused, float *out)
+void LookAt_GetAngle(int mode, const Vec3 *from, const Vec3 *to, const void *unused, float *out)
 {
     switch (mode) {
     case 0:
-        *out = Angle_GetPitch(a->x - b->x, a->y - b->y, a->z - b->z);
+        *out = Angle_GetPitch(from->x - to->x, from->y - to->y, from->z - to->z);
         break;
     case 1:
-        *out = Angle_FromXZ(a->x - b->x, a->y - b->y, a->z - b->z);
+        *out = Angle_FromXZ(from->x - to->x, from->y - to->y, from->z - to->z);
         break;
     }
 }
@@ -1080,7 +1080,7 @@ void LookAt_Update(ActorMotion *motion, const Vec3WA *pos, const Vec3WA *rot, fl
     bool returnAtLimit = !(motion->flags & LOOK_AT_HOLD);
     float distance = Angle_Diff(Angle_Wrap360(motion->pitch.origin + motion->pitch.current), motion->pitch.goal);
     if (motion->state != LOOK_AT_ANGLES) {
-        if (fabs(distance) > D_089A8560 || !pitchInRange) {
+        if (fabs(distance) > g_LookAtMinDistance || !pitchInRange) {
             bool negative = distance < 0.0f;
             LookTurn_StepPitch(&motion->pitch, !negative, pitchInRange, returnAtLimit);
         }

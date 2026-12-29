@@ -12,7 +12,7 @@ struct Color {
     int c;
 };
 
-extern int D_08A294C4;
+extern int g_DayResultCharaPart;
 Color LayoutMob_GetPartColorNamed(Mob *, int);
 void Mob_Draw(void *, float, float, int);
 
@@ -21,10 +21,10 @@ void DayResult_Draw(void *o)
     if (SgPack_IsLoaded()) {
         Surface_SetResource((Surface *)(&(*(Surface *)&((DayResult *)o)->surface)), SgPack_GetImage());
         Vec2W v;
-        LayoutMob_GetPartPosNamed(((DayResult *)o)->mob, D_08A294C4, (Vec4 *)&v);
+        LayoutMob_GetPartPosNamed(((DayResult *)o)->mob, g_DayResultCharaPart, (Vec4 *)&v);
         v.x -= 136.0f;
         (*(Vec2W *)&((DayResult *)o)->surface) = v;
-        Color c = LayoutMob_GetPartColorNamed(((DayResult *)o)->mob, D_08A294C4);
+        Color c = LayoutMob_GetPartColorNamed(((DayResult *)o)->mob, g_DayResultCharaPart);
         int cur = ((DayResult *)o)->surface.color;
         ((DayResult *)o)->surface.color =
             (((c.c >> 24) & 0xFF) << 24) | (((cur >> 16) & 0xFF) << 16) | (((cur >> 8) & 0xFF) << 8) | (cur & 0xFF);

@@ -47,27 +47,27 @@ inline int Level(int r)
 
 void SvtSelect_UpdateClose(void *sArg)
 {
-    SvtSelect *s = (SvtSelect *)sArg;
+    SvtSelect *svtSelect = (SvtSelect *)sArg;
     T t;
-    switch (s->state.phase) {
+    switch (svtSelect->state.phase) {
     case 0:
         int r = -1;
-        int *psel = &s->params.cursor;
+        int *psel = &svtSelect->params.cursor;
         switch (*psel) {
         case 0:
-            Layout_PlayMotion(&s->layout, 9, 1, 0);
+            Layout_PlayMotion(&svtSelect->layout, 9, 1, 0);
             r = 0x11;
             break;
         case 1:
-            Layout_PlayMotion(&s->layout, 10, 1, 0);
+            Layout_PlayMotion(&svtSelect->layout, 10, 1, 0);
             r = 0x12;
             break;
         case 2:
-            Layout_PlayMotion(&s->layout, 11, 1, 0);
+            Layout_PlayMotion(&svtSelect->layout, 11, 1, 0);
             r = 0x13;
             break;
         case 3:
-            Layout_PlayMotion(&s->layout, 12, 1, 0);
+            Layout_PlayMotion(&svtSelect->layout, 12, 1, 0);
             r = 0x14;
             break;
         }
@@ -113,17 +113,17 @@ void SvtSelect_UpdateClose(void *sArg)
                     }
                 }
             }
-            SvtSelect_SetPhase((ScreenState *)&s->state, 1);
+            SvtSelect_SetPhase((ScreenState *)&svtSelect->state, 1);
         } else {
-            SvtSelect_SetState((ScreenState *)&s->state, SvtSelect_UpdateMain_method, 0);
+            SvtSelect_SetState((ScreenState *)&svtSelect->state, SvtSelect_UpdateMain_method, 0);
         }
         break;
     case 1:
-        H h(s);
+        H h(svtSelect);
         int e = Layout_IsMotionStop(&h.p->layout);
-        SvtSelect *q = h.p;
+        SvtSelect *svtSelect = h.p;
         if (e)
-            SvtSelect_SetState((ScreenState *)&q->state, SvtSelect_Unload_method, 0);
+            SvtSelect_SetState((ScreenState *)&svtSelect->state, SvtSelect_Unload_method, 0);
         break;
     }
 }

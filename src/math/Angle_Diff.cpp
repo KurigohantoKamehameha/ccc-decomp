@@ -3,17 +3,17 @@
 
 extern "C" float __builtin_allegrex_abs_s(float);
 
-float Angle_Diff(float a0, float a1)
+float Angle_Diff(float to, float from)
 {
-    float d = (a0 + D_08A29A58) - (a1 + D_08A29A58);
-    float d2 = d + 360.0f;
-    float d3 = d - 360.0f;
-    float a = __builtin_allegrex_abs_s(d);
-    float b = __builtin_allegrex_abs_s(d2);
-    float c = __builtin_allegrex_abs_s(d3);
-    if (a < b && a < c)
-        return d;
-    if (b < c)
-        return d2;
-    return d3;
+    float diff = (to + AngleHalfCircle) - (from + AngleHalfCircle);
+    float diffAbove = diff + 360.0f;
+    float diffBelow = diff - 360.0f;
+    float size = __builtin_allegrex_abs_s(diff);
+    float sizeAbove = __builtin_allegrex_abs_s(diffAbove);
+    float sizeBelow = __builtin_allegrex_abs_s(diffBelow);
+    if (size < sizeAbove && size < sizeBelow)
+        return diff;
+    if (sizeAbove < sizeBelow)
+        return diffAbove;
+    return diffBelow;
 }

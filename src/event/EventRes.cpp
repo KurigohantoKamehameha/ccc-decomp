@@ -1,7 +1,7 @@
-#include "game/battle_skills.h"
-#include "game/array_funcs.h"
 #include "game/event_res.h"
 #include "game/actor_funcs.h"
+#include "game/array_funcs.h"
+#include "game/battle_skills.h"
 #include "game/bust_tex_funcs.h"
 #include "game/cam_bank_funcs.h"
 #include "game/camera_globals.h"
@@ -28,6 +28,7 @@
 #include "game/event_res_globals.h"
 #include "game/event_sound_bank_funcs.h"
 #include "game/event_texture_funcs.h"
+#include "game/field_effect_funcs.h"
 #include "game/file_funcs.h"
 #include "game/game_camera.h"
 #include "game/libc_funcs.h"
@@ -414,7 +415,7 @@ void EventRes_AddPicture(EventRes *eventRes, char *path, int x)
     if (((EventRes *)eventRes)->pictureCount < 10) {
         int i, j = 0;
         int id;
-        Spr *s;
+        Spr *sprite;
         Vec2A v;
         for (i = 0; i < 10; i++) {
             if (((EventRes *)eventRes)->pictures[i].bank < 0)
@@ -424,16 +425,16 @@ void EventRes_AddPicture(EventRes *eventRes, char *path, int x)
         id = ((EventRes *)eventRes)->pictureCount + 1000;
         ((EventRes *)eventRes)->pictures[j].bank = id;
         ((EventRes *)eventRes)->pictures[j].id = x;
-        s = &(*(Spr *)&((EventRes *)eventRes)->pictures[j].surface);
+        sprite = &(*(Spr *)&((EventRes *)eventRes)->pictures[j].surface);
         TexBank_Load(path, id, 0);
         v.x = 0.0f;
         v.y = 0.0f;
-        s->pos = v;
-        s->u.k.c = 0xFFFFFF;
-        s->u.color = -1;
-        s->priority = 0;
-        s->enabled = 1;
-        s->flags |= g_SurfaceHidden;
+        sprite->pos = v;
+        sprite->u.k.c = 0xFFFFFF;
+        sprite->u.color = -1;
+        sprite->priority = 0;
+        sprite->enabled = 1;
+        sprite->flags |= g_SurfaceHidden;
         ((EventRes *)eventRes)->pictureCount++;
     }
 }
@@ -808,10 +809,10 @@ void EventRes_AddMotionStart(EventRes *res, int actorId, int slot, int motionId,
     }
 }
 
-inline int Mid(Actor *a)
+inline int Mid(Actor *actor)
 {
-    if (a->model.motion)
-        return a->model.motion->id;
+    if (actor->model.motion)
+        return actor->model.motion->id;
     return -1;
 }
 
@@ -864,19 +865,19 @@ void EventRes_ReleaseAll(EventRes *eventRes, unsigned char ev)
         for (int i = 0; i < 15; i++) {
             int n = eventRes->motions[i].actorId;
             if (n >= 0) {
-                Actor *a = (Actor *)Actor_FindById(n);
-                if (a && CharaData_Find(a->id)) {
+                Actor *actor = (Actor *)Actor_FindById(n);
+                if (actor && CharaData_Find(actor->id)) {
                     int k = eventRes->motions[i].slot;
                     if (ev) {
-                        for (int j = 0; j < ((MotionPak *)a->motionSet->paks[k])->count; j++) {
-                            if (Mid(a) == ((Motion *)((MotionPak *)a->motionSet->paks[k])->motions)[j].id) {
-                                EventRes_AddMotionStart(eventRes, a->id, k, Mid(a), a->model.loop != 0);
-                                Model_RemoveMotion((Model *)&a->model, a->model.motion);
+                        for (int j = 0; j < ((MotionPak *)actor->motionSet->paks[k])->count; j++) {
+                            if (Mid(actor) == ((Motion *)((MotionPak *)actor->motionSet->paks[k])->motions)[j].id) {
+                                EventRes_AddMotionStart(eventRes, actor->id, k, Mid(actor), actor->model.loop != 0);
+                                Model_RemoveMotion((Model *)&actor->model, actor->model.motion);
                             }
                         }
                     }
-                    MotionPak_Release((MotionPak *)a->motionSet->paks[k]);
-                    a->motionSet->paks[k] = 0;
+                    MotionPak_Release((MotionPak *)actor->motionSet->paks[k]);
+                    actor->motionSet->paks[k] = 0;
                 }
             }
             eventRes->motions[i].actorId = -1;
@@ -918,9 +919,9 @@ void EventRes_ReleaseAll(EventRes *eventRes, unsigned char ev)
     if (eventRes->actorCount > 0) {
         for (int i = 0; i < 7; i++) {
             if (eventRes->actors[i].handle >= 0) {
-                Actor *a = (Actor *)Actor_FindById(eventRes->actors[i].handle);
-                if (a)
-                    Chara_ReleaseResources((Actor *)a, 1);
+                Actor *actor = (Actor *)Actor_FindById(eventRes->actors[i].handle);
+                if (actor)
+                    Chara_ReleaseResources((Actor *)actor, 1);
                 void *d = CharaData_Find(eventRes->actors[i].handle);
                 if (d)
                     CharaData_Free((CharacterData *)d);
@@ -979,19 +980,19 @@ void EventRes_ReleaseById(EventRes *eventRes, int id, unsigned char ev)
         for (int i = 0; i < 15; i++) {
             int n = eventRes->motions[i].actorId;
             if (n >= 0 && eventRes->motions[i].id == id) {
-                Actor *a = (Actor *)Actor_FindById(n);
-                if (a && CharaData_Find(a->id)) {
+                Actor *actor = (Actor *)Actor_FindById(n);
+                if (actor && CharaData_Find(actor->id)) {
                     int k = eventRes->motions[i].slot;
                     if (ev) {
-                        for (int j = 0; j < ((MotionPak *)a->motionSet->paks[k])->count; j++) {
-                            if (Mid(a) == ((Motion *)((MotionPak *)a->motionSet->paks[k])->motions)[j].id) {
-                                EventRes_AddMotionStart(eventRes, a->id, k, Mid(a), a->model.loop != 0);
-                                Model_RemoveMotion((Model *)&a->model, a->model.motion);
+                        for (int j = 0; j < ((MotionPak *)actor->motionSet->paks[k])->count; j++) {
+                            if (Mid(actor) == ((Motion *)((MotionPak *)actor->motionSet->paks[k])->motions)[j].id) {
+                                EventRes_AddMotionStart(eventRes, actor->id, k, Mid(actor), actor->model.loop != 0);
+                                Model_RemoveMotion((Model *)&actor->model, actor->model.motion);
                             }
                         }
                     }
-                    MotionPak_Release((MotionPak *)a->motionSet->paks[k]);
-                    a->motionSet->paks[k] = 0;
+                    MotionPak_Release((MotionPak *)actor->motionSet->paks[k]);
+                    actor->motionSet->paks[k] = 0;
                 }
                 eventRes->motions[i].actorId = -1;
                 eventRes->motions[i].slot = -1;
@@ -1033,9 +1034,9 @@ void EventRes_ReleaseById(EventRes *eventRes, int id, unsigned char ev)
     if (eventRes->actorCount > 0) {
         for (int i = 0; i < 7; i++) {
             if (eventRes->actors[i].handle >= 0 && eventRes->actors[i].id == id) {
-                Actor *a = (Actor *)Actor_FindById(eventRes->actors[i].handle);
-                if (a)
-                    Chara_ReleaseResources((Actor *)a, 1);
+                Actor *actor = (Actor *)Actor_FindById(eventRes->actors[i].handle);
+                if (actor)
+                    Chara_ReleaseResources((Actor *)actor, 1);
                 void *d = CharaData_Find(eventRes->actors[i].handle);
                 if (d)
                     CharaData_Free((CharacterData *)d);
@@ -1058,5 +1059,15 @@ void EventRes_ReleaseById(EventRes *eventRes, int id, unsigned char ev)
             memset(eventRes->pakNames[i].name, 0, 0x80);
             eventRes->pakNames[i].id = -1;
         }
+    }
+}
+
+void EventRes_ReleaseActors(EventRes *res)
+{
+    int i;
+    for (i = 0; i < 10; i++) {
+        int id = res->actors[i].handle;
+        if (id >= 0)
+            FieldEffect_DeleteByTarget((int)Actor_FindById(id));
     }
 }

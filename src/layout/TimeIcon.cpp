@@ -1,14 +1,15 @@
-#include "game/sg_list_funcs.h"
-#include "game/asset_selection.h"
-#include "game/array_funcs.h"
 #include "game/time_icon.h"
+#include "game/array_funcs.h"
+#include "game/asset_selection.h"
 #include "game/layout.h"
 #include "game/layout_funcs.h"
 #include "game/layout_globals.h"
 #include "game/layout_res_funcs.h"
 #include "game/mem_funcs.h"
+#include "game/panel_surface.h"
 #include "game/selection_parts.h"
 #include "game/sg_entry_funcs.h"
+#include "game/sg_list_funcs.h"
 #include "game/surface_funcs.h"
 #include "game/surface_globals.h"
 #include "game/task_funcs.h"
@@ -24,10 +25,10 @@ bool TimeIcon_Create(void)
 {
     if (!g_TimeIcon) {
         struct TimeIcon *timeIcon = 0;
-        struct TimeIcon *p = (struct TimeIcon *)Mem_New(0x1A0);
-        if (p) {
-            TimeIcon_Ctor(p);
-            timeIcon = p;
+        struct TimeIcon *created = (struct TimeIcon *)Mem_New(0x1A0);
+        if (created) {
+            TimeIcon_Ctor(created);
+            timeIcon = created;
         }
         g_TimeIcon = timeIcon;
     }
@@ -137,4 +138,25 @@ void TimeIcon_Dtor(TimeIcon *icon, int f)
         if (f & 1)
             Mem_Free(icon);
     }
+}
+
+void TimeIcon_Show(TimeIcon *icon)
+{
+    unsigned int i;
+    Surface *digit;
+    Layout_ClearFlags(&icon->layout, g_LayoutHidden);
+    Layout_PlayMotion(&icon->layout, 0xC, 1, 0);
+    for (i = 0, digit = icon->digits; i < 3; i++) {
+        digit->flags &= ~g_SurfaceHidden;
+        digit++;
+    }
+}
+
+void TimeIcon_HideNow(TimeIcon *icon)
+{
+    unsigned int i;
+    Surface *digit;
+    Layout_SetFlags(&icon->layout, g_LayoutHidden);
+    for (i = 0, digit = icon->digits; i < 3; i++, digit++)
+        digit->flags |= g_SurfaceHidden;
 }

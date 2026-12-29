@@ -26,8 +26,8 @@ struct Ent {
     int c;
 };
 
-extern struct Pair D_089BD54C[1];
-extern struct Ent D_089BD460[9];
+extern struct Pair g_PoemTitleParts[1];
+extern struct Ent g_PoemSequences[9];
 
 void Poem_LoadAssets(Poem *poem)
 {
@@ -60,7 +60,7 @@ void Poem_LoadAssets(Poem *poem)
     Layout_Setup(&poem->title, 0x40E, 0x418, texid, 1, 1);
     Layout_SetLayer(&poem->title, 1);
     for (i = 0; i < 1; i++)
-        Layout_SetPartNamed(&poem->title, (const char *)D_089BD54C[i].a, D_089BD54C[i].b);
+        Layout_SetPartNamed(&poem->title, (const char *)g_PoemTitleParts[i].a, g_PoemTitleParts[i].b);
     Layout_SetFlags(&poem->title, g_LayoutHidden);
     Layout_Setup(&poem->poem, 0x40F, 0x419, texid, 1, 1);
     Layout_SetLayer(&poem->poem, 1);
@@ -68,7 +68,7 @@ void Poem_LoadAssets(Poem *poem)
     Layout_ShowPartNamed(&poem->poem, "light", 0);
     k = poem->kind;
     if (k >= 0 && (unsigned int)k < 9) {
-        poem->count = D_089BD460[k].b;
+        poem->count = g_PoemSequences[k].b;
     } else {
         poem->count = 0;
         poem->step = 0;

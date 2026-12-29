@@ -16,7 +16,7 @@ struct T {
 void MyRoomTask_Dtor(MyRoom *room, int flags)
 {
     if (room) {
-        room->vtable = D_08A2CEF0;
+        room->vtable = MyRoom_vtable;
         FileBuf_Dtor((int)&room->file, 2);
         Layout_Dtor(&room->popup, 2);
         MyRoomState_Dtor(room->state, 2);

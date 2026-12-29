@@ -37,12 +37,12 @@ void Gauge_Dtor(int p0, int p1)
     Mem_Free((void *)(p0));
 }
 
-void Gauge_Setup(Gauge *gauge, const Vec2W *v, Vec2A *src, int a, int layer, int priority, float f)
+void Gauge_Setup(Gauge *gauge, const Vec2W *vector, Vec2A *src, int a, int layer, int priority, float f)
 {
     Gauge_SetImage(gauge, a);
     Gauge_SetRate(gauge, f);
     Gauge_SetPos(gauge, (const Pos2W *)src);
-    (*(Vec2W *)&gauge->width) = *v;
+    (*(Vec2W *)&gauge->width) = *vector;
     gauge->layer = layer;
     gauge->priority = priority;
 }
@@ -58,9 +58,9 @@ void Gauge_SetImage(Gauge *gauge, int image)
 
 void Gauge_SetPos(Gauge *gauge, const Pos2W *pos2W)
 {
-    Pos2W *d = (Pos2W *)gauge;
+    Pos2W *delta = (Pos2W *)gauge;
     const Pos2W *s = (const Pos2W *)pos2W;
-    *d = *s;
+    *delta = *s;
 }
 
 void Gauge_SetColor(Gauge *gauge, int color)

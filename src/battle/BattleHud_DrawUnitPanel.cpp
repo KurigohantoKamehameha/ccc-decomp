@@ -1,3 +1,4 @@
+#include "game/layout_funcs.h"
 #include "game/mob.h"
 #include "game/battle.h"
 #include "game/vec.h"
@@ -57,8 +58,6 @@ struct S {
 };
 
 extern "C" {
-void Layout_GetPartPos3(Layout *, int, Vec4 *);
-LayoutColor Layout_GetPartColorNamed(Layout *, const char *);
 void BattleHud_DrawPercentBar(int origin, int y, unsigned int color, int texture, int right, int mode, int priority,
     unsigned int overlay, float percent, float change);
 int BattleHud_DrawSprite(float x, float y, float sx, float sy, float angle, unsigned int color, int a, int b, int id,
@@ -67,7 +66,6 @@ void BattleHud_DrawStatusIcons(BattleHud *hud, int who);
 void BattleHud_DrawUnitName(BattleUnit *view, int which, int pri);
 void BattleHud_DrawUnitPanel(void *sArg, int side);
 void BattleHud_DrawNumber4(int, int, int, unsigned int, int, int, int);
-int Layout_SetPartNamed(Layout *, const char *, int);
 extern const char s_hp_no_pc[12], s_hp_no_enm[12], s_hp_gage_pc[12], s_hp_gage_enm[12], s_mp_no_pc[12],
     s_mp_gage_pc[12], s_extra_00[12], s_houg_icon_00[12], s_extra_01[12], s_houg_icon_01[12];
 }
@@ -98,9 +96,9 @@ inline bool Any(const BattleUnit *self, int k)
     return Cnt(self, k) > 0;
 }
 
-inline void Part(Layout *layout, const char *n, Vec4 *p, LayoutColor *tint)
+inline void Part(Layout *layout, const char *n, Vec4 *position, LayoutColor *tint)
 {
-    Layout_GetPartPos3(layout, Layout_FindPart(layout, (int)n), p);
+    Layout_GetPartPos3(layout, Layout_FindPart(layout, (int)n), position);
     *tint = Layout_GetPartColorNamed(layout, n);
 }
 
@@ -152,13 +150,13 @@ void BattleHud_DrawUnitPanel(void *sArg, int side)
     if (!battle)
         return;
     BattleUnit *unit = battle->unitArray.At(side);
-    BattleUnit *v = unit;
+    BattleUnit *owner = unit;
     Actor *act = 0;
-    if (v)
-        act = v->actor;
+    if (owner)
+        act = owner->actor;
     int z = PZ(s);
     if (unit)
-        BattleHud_DrawUnitName(v, side, z);
+        BattleHud_DrawUnitName(owner, side, z);
     Vec4 pos;
     LayoutColor c;
     pos.x = 0.0f;
@@ -198,7 +196,7 @@ void BattleHud_DrawUnitPanel(void *sArg, int side)
     float sub = 0.0f;
     unsigned int glow = 0;
     if (alpha >= 0xFF) {
-        if (unit && v->ailmentFlags != 0) {
+        if (unit && owner->ailmentFlags != 0) {
             sub = pct;
             glow = Rgb(s->blinkTimer4.Val(s->blinkOn4, 128.0f, 255.0f) & 0xFF, 0xF868CB);
         } else if (pct <= 30.0f) {
@@ -264,8 +262,8 @@ void BattleHud_DrawUnitPanel(void *sArg, int side)
     }
     BattleHud_DrawStatusIcons((BattleHud *)s, side);
     int fade = s->Fade(alpha);
-    if (unit && (v->kind == CHARA_ARCHER || v->kind == CHARA_ARCHER_3)) {
-        int n = v->chargeLevel;
+    if (unit && (owner->kind == CHARA_ARCHER || owner->kind == CHARA_ARCHER_3)) {
+        int n = owner->chargeLevel;
         if (n > 0) {
             int px = Px(side);
             int al = n < 6 ? alpha : fade;
@@ -280,12 +278,12 @@ void BattleHud_DrawUnitPanel(void *sArg, int side)
                 Ic(px, 2, Rgb(al, 0xFFFFFF), 0x1F4008B, z);
         }
     }
-    if (unit && v->kind == CHARA_SABER && v->foe && Any(v->foe, 0x19))
+    if (unit && owner->kind == CHARA_SABER && owner->foe && Any(owner->foe, 0x19))
         Icon(side, fade, 0x1F400A6, z);
-    if (unit && (v->kind == CHARA_CASTER || v->kind == CHARA_CASTER_3) && Any(v, 0x1B))
+    if (unit && (owner->kind == CHARA_CASTER || owner->kind == CHARA_CASTER_3) && Any(owner, 0x1B))
         Icon(side, fade, 0x1F400A9, z);
-    if (unit && v->foe && v->foe->HasAilment(4) && v->foe->ailmentStacks >= 2)
+    if (unit && owner->foe && owner->foe->HasAilment(4) && owner->foe->ailmentStacks >= 2)
         Icon(side, fade, 0x1F400AA, z);
-    if (unit && v->foe && Any(v->foe, 0x20))
+    if (unit && owner->foe && Any(owner->foe, 0x20))
         Icon(side, fade, 0x1F400D2, z);
 }

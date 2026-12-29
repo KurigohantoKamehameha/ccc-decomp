@@ -16,10 +16,10 @@ bool TitleScene_Create(void)
 {
     if (!g_TitleScene) {
         struct TitleScene *titleScene = 0;
-        struct TitleScene *p = (struct TitleScene *)Mem_New(0x4C);
-        if (p) {
-            TitleScene_Ctor(p);
-            titleScene = p;
+        struct TitleScene *created = (struct TitleScene *)Mem_New(0x4C);
+        if (created) {
+            TitleScene_Ctor(created);
+            titleScene = created;
         }
         g_TitleScene = titleScene;
     }

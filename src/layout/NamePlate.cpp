@@ -7,7 +7,7 @@
 #include "game/named_id.h"
 
 extern "C" {
-extern NamedId D_08A1F504[0x26];
+extern NamedId g_NamePlateIcons[0x26];
 }
 
 void NamePlate_SetLayer(int layer)
@@ -41,8 +41,8 @@ int NamePlate_FindIconId(const char *name)
     int r = -1;
     unsigned int i;
     for (i = 0; i < 0x26; i++) {
-        if (strcmp(D_08A1F504[i].name, name) == 0) {
-            r = D_08A1F504[i].id;
+        if (strcmp(g_NamePlateIcons[i].name, name) == 0) {
+            r = g_NamePlateIcons[i].id;
             break;
         }
     }

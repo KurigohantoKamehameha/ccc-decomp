@@ -67,8 +67,8 @@ struct Sg {
 extern const char s_sg01_b[1], s_sg02_b[1], s_sg03_b[1], s_sg04_a[1], s_sg04_b[1], s_point4[1], s_help[1],
     s_fmt_s_s_3[1], s_pak_2[1];
 extern const ScreenStateFunc Sg_UpdateClose_method;
-extern unsigned int D_08A2E0A0, D_08A2E0C0, D_08A2E0E0, D_08A2E100;
-extern Pos2W D_08A2E0B0, D_08A2E0D0, D_08A2E0F0, D_08A2E110;
+extern unsigned int g_SgPage1TextSizeReady, g_SgPage2TextSizeReady, g_SgPage3TextSizeReady, g_SgPage4TextSizeReady;
+extern Pos2W g_SgPage1TextSize, g_SgPage2TextSize, g_SgPage3TextSize, g_SgPage4TextSize;
 G SgEntry_Get(int);
 int SgEntry_IsUnlockedByFlag71(int);
 void Layout_ShowPartNamed(Layout *, const char *, int);
@@ -80,13 +80,13 @@ void Layout_ClearFlags(Layout *, const char *);
 void SgEntry_Dtor(G *, int);
 }
 
-inline int Current(Sg *s)
+inline int Current(Sg *sg)
 {
     int r = 9;
-    Q *q = &s->q;
+    Q *q = &sg->q;
     int i = q->a;
-    if (i >= 0 && i < s->entryCount)
-        r = s->entryIds[i];
+    if (i >= 0 && i < sg->entryCount)
+        r = sg->entryIds[i];
     return r;
 }
 
@@ -157,16 +157,16 @@ void Sg_UpdateProfile(Sg *sg, int arg1)
                 Sg_SetPhase((ScreenState *)sg->seq, 3);
                 break;
             case 1: {
-                if (!D_08A2E0A0) {
+                if (!g_SgPage1TextSizeReady) {
                     float w = g_DefaultTextSize;
                     float h = w + 12.0f;
-                    D_08A2E0A0 = 1;
-                    D_08A2E0B0.x = w;
-                    D_08A2E0B0.y = h;
+                    g_SgPage1TextSizeReady = 1;
+                    g_SgPage1TextSize.x = w;
+                    g_SgPage1TextSize.y = h;
                 }
                 int n = TextField_CalcHeight((int)sg->text0, 0x1C);
                 ScrollBar_SetupEx(
-                    (ScrollBar *)sg->scrollBar, 177.0f, n * D_08A2E0B0.y, 0xFFBEB450, n - 7, 0xFF323232, 1, 8);
+                    (ScrollBar *)sg->scrollBar, 177.0f, n * g_SgPage1TextSize.y, 0xFFBEB450, n - 7, 0xFF323232, 1, 8);
                 Pos2W o;
                 o.x = 452.0f;
                 o.y = 58.0f;
@@ -177,16 +177,16 @@ void Sg_UpdateProfile(Sg *sg, int arg1)
                 break;
             }
             case 2: {
-                if (!D_08A2E0C0) {
+                if (!g_SgPage2TextSizeReady) {
                     float w = g_DefaultTextSize;
                     float h = w + 12.0f;
-                    D_08A2E0C0 = 1;
-                    D_08A2E0D0.x = w;
-                    D_08A2E0D0.y = h;
+                    g_SgPage2TextSizeReady = 1;
+                    g_SgPage2TextSize.x = w;
+                    g_SgPage2TextSize.y = h;
                 }
                 int n = TextField_CalcHeight((int)sg->text1, 0x1C);
                 ScrollBar_SetupEx(
-                    (ScrollBar *)sg->scrollBar, 177.0f, n * D_08A2E0D0.y, 0xFFBEB450, n - 7, 0xFF323232, 1, 8);
+                    (ScrollBar *)sg->scrollBar, 177.0f, n * g_SgPage2TextSize.y, 0xFFBEB450, n - 7, 0xFF323232, 1, 8);
                 Pos2W o;
                 o.x = 452.0f;
                 o.y = 58.0f;
@@ -197,16 +197,16 @@ void Sg_UpdateProfile(Sg *sg, int arg1)
                 break;
             }
             case 3: {
-                if (!D_08A2E0E0) {
+                if (!g_SgPage3TextSizeReady) {
                     float w = g_DefaultTextSize;
                     float h = w + 12.0f;
-                    D_08A2E0E0 = 1;
-                    D_08A2E0F0.x = w;
-                    D_08A2E0F0.y = h;
+                    g_SgPage3TextSizeReady = 1;
+                    g_SgPage3TextSize.x = w;
+                    g_SgPage3TextSize.y = h;
                 }
                 int n = TextField_CalcHeight((int)sg->text2, 0x1C);
                 ScrollBar_SetupEx(
-                    (ScrollBar *)sg->scrollBar, 177.0f, n * D_08A2E0F0.y, 0xFFBEB450, n - 7, 0xFF323232, 1, 8);
+                    (ScrollBar *)sg->scrollBar, 177.0f, n * g_SgPage3TextSize.y, 0xFFBEB450, n - 7, 0xFF323232, 1, 8);
                 Pos2W o;
                 o.x = 452.0f;
                 o.y = 58.0f;
@@ -217,16 +217,16 @@ void Sg_UpdateProfile(Sg *sg, int arg1)
                 break;
             }
             case 4: {
-                if (!D_08A2E100) {
+                if (!g_SgPage4TextSizeReady) {
                     float w = g_DefaultTextSize;
                     float h = w + 12.0f;
-                    D_08A2E100 = 1;
-                    D_08A2E110.x = w;
-                    D_08A2E110.y = h;
+                    g_SgPage4TextSizeReady = 1;
+                    g_SgPage4TextSize.x = w;
+                    g_SgPage4TextSize.y = h;
                 }
                 int n = TextField_CalcHeight((int)sg->text3, 0x1C);
                 ScrollBar_SetupEx(
-                    (ScrollBar *)sg->scrollBar, 177.0f, n * D_08A2E110.y, 0xFFBEB450, n - 7, 0xFF323232, 1, 8);
+                    (ScrollBar *)sg->scrollBar, 177.0f, n * g_SgPage4TextSize.y, 0xFFBEB450, n - 7, 0xFF323232, 1, 8);
                 Pos2W o;
                 o.x = 452.0f;
                 o.y = 58.0f;
@@ -285,8 +285,8 @@ void Sg_UpdateProfile(Sg *sg, int arg1)
         FadeRect_FadeIn((FadeRect *)sg->fade);
         Sg_SetPhase((ScreenState *)sg->seq, 4);
         {
-            Atrac *v = &(*(Atrac *)&g_Sound->channels);
-            sg->savedVoice = v->voiceId;
+            Atrac *atrac = &(*(Atrac *)&g_Sound->channels);
+            sg->savedVoice = atrac->voiceId;
         }
         Sound_StopVoice(g_Sound, 0, 0x1E);
         break;

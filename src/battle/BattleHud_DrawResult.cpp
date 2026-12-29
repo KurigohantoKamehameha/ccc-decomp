@@ -52,7 +52,7 @@ inline int Bgr(LayoutColor c)
 }
 
 extern "C" {
-extern const char s_fmt_s_s_2[1], s_fmt_s_2[1], D_089B204C[1];
+extern const char s_fmt_s_s_2[1], s_fmt_s_2[1], s_not_an_item[1];
 void Layout_DrawTextNamed(
     Layout *, const char *, const Vec2 *, const char *, const Pos2 *, int, unsigned int, unsigned int, unsigned int);
 }
@@ -171,7 +171,7 @@ void BattleHud_DrawResult(BattleHud *hud)
             if (named)
                 sprintf(buf, s_fmt_s_2, named->name);
             else
-                sprintf(buf, D_089B204C);
+                sprintf(buf, s_not_an_item);
         }
         Layout_ShowPart(layout, g_ResultParts[11], true);
         Layout_ShowPart(layout, 0x18, true);

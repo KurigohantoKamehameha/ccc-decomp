@@ -47,11 +47,11 @@ inline Vec3WA Vz(float x, float y, float z)
     return t;
 }
 
-inline void Vs(Vec3WA *q)
+inline void Vs(Vec3WA *result)
 {
     Vec3WA t;
     t.x = t.y = t.z = 0.0f;
-    *q = t;
+    *result = t;
 }
 
 inline void Vr(Vec3WA &q)

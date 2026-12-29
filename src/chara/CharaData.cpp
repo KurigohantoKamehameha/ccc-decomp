@@ -12,8 +12,8 @@
 #include "game/portrait_funcs.h"
 #include "game/script.h"
 #include "game/script_funcs.h"
-#include "game/uv_anim_pak_funcs.h"
 #include "game/tex_bank_funcs.h"
+#include "game/uv_anim_pak_funcs.h"
 
 int CharaData_GetModelFlags(ActorSettings *actorSettings, int unused)
 {
@@ -146,4 +146,26 @@ void CharaData_ReleaseMotionPak(CharacterData *characterData, int a, int arg2)
 void CharaData_ReleaseUvAnimPak(CharacterData *characterData, int a)
 {
     UvAnimPak_Release((UvAnimPak *)a);
+}
+
+void CharaData_FreeAll(void)
+{
+    DListNode *node;
+    for (node = g_CharaDataList.next; node != &g_CharaDataList;) {
+        CharacterData *data = (CharacterData *)node->data;
+        DListNode *next = data->node.next;
+        CharaData_Free(data);
+        node = next;
+    }
+}
+
+int CharaData_GetModel(CharacterData *data, Model *model, int path, int tagged)
+{
+    unsigned char tag = tagged;
+    if (data) {
+        Model_InitFrom(model, (Model *)data->resource, 8, tag);
+        return 1;
+    }
+    Model_Load((unsigned int *)model, path, 0, tag);
+    return 1;
 }

@@ -1,9 +1,8 @@
-#include "game/array_funcs.h"
-#include "game/actor_flags.h"
-#include "game/field_scene.h"
 #include "game/event.h"
 #include "game/actor.h"
+#include "game/actor_flags.h"
 #include "game/actor_funcs.h"
+#include "game/array_funcs.h"
 #include "game/bg_field_funcs.h"
 #include "game/cam_bank_funcs.h"
 #include "game/camera_globals.h"
@@ -11,6 +10,7 @@
 #include "game/chara_funcs.h"
 #include "game/chara_id_funcs.h"
 #include "game/chara_ids.h"
+#include "game/chara_pack_entry.h"
 #include "game/chara_pack_funcs.h"
 #include "game/chara_param_funcs.h"
 #include "game/event_file.h"
@@ -22,6 +22,7 @@
 #include "game/event_res_globals.h"
 #include "game/field_effect_funcs.h"
 #include "game/field_funcs.h"
+#include "game/field_scene.h"
 #include "game/file_funcs.h"
 #include "game/game_camera.h"
 #include "game/game_camera_funcs.h"
@@ -365,12 +366,12 @@ void Event_ReloadServant(Event *event, int kind)
         int n84 = Actor_GetModelVariant(actor);
         int n80 = CharaParam_FindIndex(id);
         int m = Chara_GetLevel(actor);
-        Vec3WA *p = Actor_BackupPos(actor);
-        if (p)
-            pos = *p;
-        Vec3WA *q = (Vec3WA *)Actor_GetRotation(actor);
-        if (q)
-            rot = *q;
+        Vec3WA *position = Actor_BackupPos(actor);
+        if (position)
+            pos = *position;
+        Vec3WA *result = (Vec3WA *)Actor_GetRotation(actor);
+        if (result)
+            rot = *result;
         int x = -1;
         char *w = 0;
         Chara_ReleaseResources(actor, 1);
@@ -423,12 +424,12 @@ void Event_ReloadServantEx(Event *event, int kind)
         int n2 = CharaParam_FindIndex(id);
         int m = Chara_GetLevel(actor);
         int f20 = actor->assetFlags;
-        Vec3WA *p = Actor_BackupPos(actor);
-        if (p)
-            pos = *p;
-        Vec3WA *q = (Vec3WA *)Actor_GetRotation(actor);
-        if (q)
-            rot = *q;
+        Vec3WA *position = Actor_BackupPos(actor);
+        if (position)
+            pos = *position;
+        Vec3WA *result = (Vec3WA *)Actor_GetRotation(actor);
+        if (result)
+            rot = *result;
         int x = -1;
         char *w = 0;
         Chara_ReleaseResources(actor, 1);
@@ -1149,4 +1150,89 @@ void Event_RequestCharaPak(Event *a0, int a1, unsigned char a2, int a3, unsigned
             a0->state = 1;
         }
     }
+}
+
+struct E {
+    int id, lv, who;
+
+    E() {}
+
+    E(int a, int b, int c) : id(a), lv(b), who(c) {}
+};
+
+struct Q {
+    char p[8];
+    E e[10];
+    int n;
+    unsigned char keepActorsVisible;
+};
+
+void Event_RestoreActors(Event *event)
+{
+    for (int i = 0; i < ((Q *)event)->n; i++) {
+        int who = ((Q *)event)->e[i].who;
+        int lv = ((Q *)event)->e[i].lv;
+        Actor *actor = Actor_FindById(((Q *)event)->e[i].id);
+        if (actor) {
+            Vec3WA pos, rot;
+            int s = actor->scriptEntry;
+            int f18 = actor->group;
+            int k = actor->kind;
+            int id = actor->id;
+            int f24 = actor->linkId;
+            int n = CharaParam_FindIndex(id);
+            int m = Chara_GetLevel(actor);
+            Vec3WA *position = Actor_BackupPos(actor);
+            if (position)
+                pos = *position;
+            Vec3WA *rotation = (Vec3WA *)Actor_GetRotation(actor);
+            if (rotation)
+                rot = *rotation;
+            unsigned char b = actor->async;
+            int x = -1;
+            char *w = 0;
+            Chara_ReleaseResources(actor, 1);
+            int h = (int)CharaData_Find(id);
+            if (h)
+                CharaData_Free((CharacterData *)h);
+            if (k == 0) {
+                w = ((char *)&g_Save.masterId);
+                Var_Set(VAR_PLAYER_OUTFIT, who);
+                x = 0;
+            } else if (k == 1) {
+                w = ((char *)&g_Save.servantParam);
+                Var_Set(VAR_SERVANT_COSTUME, who);
+                x = 1;
+            } else if (k == 2)
+                x = 2;
+            else if (k == 3)
+                x = 3;
+            else if (k >= 4)
+                x = 4;
+            if (lv < 1)
+                lv = 1;
+            else if (lv >= 5)
+                lv = 4;
+            unsigned char g = CharaPack_GetAltData(id);
+            CharaPack_ResetBySecondaryId(id);
+            CharaPack_Spawn(f18, k, id, x, f24, n, 1, (int)w, m, 0, who, lv, -1, 0, 0, g, 0, 0, b);
+            actor = Actor_FindById(((Q *)event)->e[i].id);
+            if (actor) {
+                actor->scriptEntry = s;
+                Actor_SetPosVec(actor, &pos);
+                Actor_SetRotationVec(actor, &rot);
+                if (!((Q *)event)->keepActorsVisible)
+                    Actor_ShowByName((const char *)Chara_GetSlot(((Q *)event)->e[i].id), 0);
+            }
+        } else {
+            CharaPackInfo *info = (CharaPackInfo *)CharaPack_FindByCharaId(((Q *)event)->e[i].id);
+            if (info) {
+                info->costume = who;
+                info->variant = lv;
+                CharaPack_Release2ByCharaId(((Q *)event)->e[i].id);
+            }
+        }
+        ((Q *)event)->e[i] = E(-1, 0, -1);
+    }
+    ((Q *)event)->n = 0;
 }

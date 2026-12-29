@@ -30,10 +30,10 @@ void SgScreen_Dtor(void *screen, int flags)
         TexBank_Free(0x259 + i);
     }
     for (int i = 7; i >= 0; --i) {
-        ReleasePak(D_089B9460[i].name);
+        ReleasePak(g_SgSpecialPaks[i].name);
     }
     for (int i = 3; i >= 0; --i) {
-        ReleasePak(D_089B92E0[i].name);
+        ReleasePak(g_SgServantPaks[i].name);
     }
     if (flags & 1)
         Mem_Free(screen);

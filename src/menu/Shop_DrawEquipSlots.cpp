@@ -132,16 +132,16 @@ void Shop_DrawEquipSlots(Shop *shop)
     Layout_GetPartPos(&shop->listLayout, Layout_FindPart(&shop->listLayout, (int)g_ShopSharNo0601Part), (Vec2 *)&t);
     t.x -= 12.0f;
     LayoutColor ct = Layout_GetPartColorNamed(&shop->listLayout, g_ShopSharNo0601Part);
-    EquipParam *e = 0;
+    EquipParam *equipParam = 0;
     int qty = 0;
-    Equip_FindOwned(sel->itemCategory, sel->itemId, (const EquipParam **)&e, &qty);
-    if (e) {
+    Equip_FindOwned(sel->itemCategory, sel->itemId, (const EquipParam **)&equipParam, &qty);
+    if (equipParam) {
         int n;
         if (sel->fC == 0)
-            n = Equip_GetBoostedMpSlot0((EquipEntry *)e);
+            n = Equip_GetBoostedMpSlot0((EquipEntry *)equipParam);
         else
-            n = Equip_GetBoostedMpSlot1((EquipEntry *)e);
-        if (!Equip_IsEquipped((EquipEntry *)e)) {
+            n = Equip_GetBoostedMpSlot1((EquipEntry *)equipParam);
+        if (!Equip_IsEquipped((EquipEntry *)equipParam)) {
             if (n < hp)
                 Rgb(ct, (*(unsigned int *)&g_StatUpColor));
             else if (hp < n)
@@ -150,12 +150,12 @@ void Shop_DrawEquipSlots(Shop *shop)
         Shop_DrawCounter(shop, (const Vec2 *)&t, n, ct.word);
     }
     {
-        EquipParam *f = 0;
+        EquipParam *equipParam = 0;
         int qty2 = 0;
-        if (Equip_FindOwned(sel->itemCategory, sel->itemId, (const EquipParam **)&f, &qty2)) {
+        if (Equip_FindOwned(sel->itemCategory, sel->itemId, (const EquipParam **)&equipParam, &qty2)) {
             VN u(-8.0f, 0.0f);
-            Layout_DrawTextNamed(
-                &shop->listLayout, g_ShopEquipSlotsFont00Part, (Vec2WA *)&g_LayoutTextScale, f->name, &u, 0, 3, -1, 0);
+            Layout_DrawTextNamed(&shop->listLayout, g_ShopEquipSlotsFont00Part, (Vec2WA *)&g_LayoutTextScale,
+                equipParam->name, &u, 0, 3, -1, 0);
             VZ w;
             Layout_GetPartPos(
                 &shop->listLayout, Layout_FindPart(&shop->listLayout, (int)g_ShopItemIcon01Part), (Vec2 *)&w);

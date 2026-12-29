@@ -23,10 +23,10 @@
 #include "game/vec.h"
 
 extern "C" {
-extern const char *D_08A2956C[6];
+extern const char *g_ChoiceFontParts[6];
 void Text_DrawFormatted(
     float, float, float, float, int, int, int, int, int, int, char *, int, unsigned int, int, int, int, int, int, int);
-extern const char *D_08A29554[1];
+extern const char *g_ChoiceBaseParts[1];
 }
 
 struct T;
@@ -193,7 +193,7 @@ struct Lay {
 void Choice_Draw(Choice *choice, int i)
 {
     if (i >= 0 && (unsigned int)i < 6) {
-        int n = Mob_FindPart((Script *)(((Lay *)choice->mob)->mob), D_08A2956C[i]);
+        int n = Mob_FindPart((Script *)(((Lay *)choice->mob)->mob), g_ChoiceFontParts[i]);
         if (n >= 0) {
             MobPart *part = &((MobPart *)((Lay *)choice->mob)->mob->parts)[n];
             float x = part->mtx[12], y = part->mtx[13];
@@ -212,14 +212,14 @@ void Choice_Draw(Choice *choice, int i)
 void Choice_SetupParts(Choice *s0, int s1, int arg2)
 {
     for (int zi = 0; zi < s0->rowCount; zi++) {
-        int idx = Mob_FindPart((Script *)((MobLayout *)((Mob *)s0->mob)->layout), D_08A29554[zi]);
+        int idx = Mob_FindPart((Script *)((MobLayout *)((Mob *)s0->mob)->layout), g_ChoiceBaseParts[zi]);
         if (idx >= 0) {
             ((MobPart *)((MobLayout *)((Mob *)s0->mob)->layout)->parts)[idx].flags =
                 ((MobPart *)((MobLayout *)((Mob *)s0->mob)->layout)->parts)[idx].flags & ~4;
         }
     }
     for (int zi = s0->rowCount; zi < 6; zi++) {
-        int idx = Mob_FindPart((Script *)((MobLayout *)((Mob *)s0->mob)->layout), D_08A29554[zi]);
+        int idx = Mob_FindPart((Script *)((MobLayout *)((Mob *)s0->mob)->layout), g_ChoiceBaseParts[zi]);
         if (idx >= 0) {
             ((MobPart *)((MobLayout *)((Mob *)s0->mob)->layout)->parts)[idx].flags |= 4;
         }
@@ -267,9 +267,9 @@ extern "C" {
 extern PadRepeat g_Pad;
 }
 
-static inline bool Pad_Check(PadRepeat *p)
+static inline bool Pad_Check(PadRepeat *padRepeat)
 {
-    return p->buttons[9].state == 0;
+    return padRepeat->buttons[9].state == 0;
 }
 
 static inline void PlaySe(int id, int b)

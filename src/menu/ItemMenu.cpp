@@ -32,7 +32,7 @@
 #include "game/vec_copy.h"
 
 extern "C" {
-extern const PartId D_089B757C[7];
+extern const PartId g_ItemMenuParts[7];
 extern const char *g_ItemMenuOpenParts[4];
 bool MenuInput_IsCrossPressed(bool);
 unsigned char MenuInput_IsLeftRightShoulderPressed(unsigned char);
@@ -41,7 +41,7 @@ extern const char *g_ItemMenuShar32x32CsrPart;
 extern const char *g_ItemMenuItemTab00Part;
 extern const char *g_ItemMenuItemTtl02Part;
 int MenuInput_ScrollList(int *, int *, int, int);
-extern ScreenStateFunc D_089B74FC;
+extern ScreenStateFunc ItemMenu_NoState_method;
 extern const ScreenStateFunc ItemMenu_UpdateOpen_method, ItemMenu_LoadAssets_method, ItemMenu_Unload_method,
     ItemMenu_ReleasePack_method, ItemMenu_Finish_method, ItemMenu_UpdateMain_method, ItemMenu_UpdateClose_method;
 extern char s_pack_itemmenu[1], s_interface_item_msg_bin[1], s_interface_item_item_all_00_dat[1],
@@ -167,15 +167,15 @@ void ItemMenu_LoadAssets(ItemMenu *menu)
 
 void ItemMenu_UpdateClose(void *sArg)
 {
-    ItemMenu *s = (ItemMenu *)sArg;
-    switch (s->state.phase) {
+    ItemMenu *itemMenu = (ItemMenu *)sArg;
+    switch (itemMenu->state.phase) {
     case 0:
-        Layout_PlayMotion(&s->layout, 1, 1, 0);
-        ItemMenu_SetPhase(&s->state, 1);
+        Layout_PlayMotion(&itemMenu->layout, 1, 1, 0);
+        ItemMenu_SetPhase(&itemMenu->state, 1);
         break;
     case 1:
-        if (Layout_IsMotionStop(&s->layout))
-            ItemMenu_SetState(&s->state, ItemMenu_Unload_method, false);
+        if (Layout_IsMotionStop(&itemMenu->layout))
+            ItemMenu_SetState(&itemMenu->state, ItemMenu_Unload_method, false);
         break;
     }
 }
@@ -323,13 +323,13 @@ void ItemMenu_UpdateOpen(void *sArg)
     case 1: {
         Layout_Setup((Layout *)menu->l50, 0x406, 0x406, 0x135, true, true);
         for (unsigned int i = 0; i < 7; i++)
-            Layout_SetPartNamed((Layout *)menu->l50, D_089B757C[i].name, D_089B757C[i].id);
+            Layout_SetPartNamed((Layout *)menu->l50, g_ItemMenuParts[i].name, g_ItemMenuParts[i].id);
         for (unsigned int i = 0; i < 4; i++)
             Layout_ShowPartNamed((Layout *)menu->l50, g_ItemMenuOpenParts[i], false);
         Layout_PlayMotion((Layout *)menu->l50, 0, 0, 0);
         for (int i = 0; i < 6; i++) {
             K2(&menu->row[i].a, 0x1350015, 13);
-            Fl(&menu->row[i].a, D_089BB8A8);
+            Fl(&menu->row[i].a, g_SurfaceAdditive);
             I13(&menu->row[i].b, 0x1340005);
             I13(&menu->row[i].c, 0x1340004);
             Kl(&menu->row[i].d, 0x1340044);
@@ -450,8 +450,8 @@ void ItemMenu_StaticInit(void)
 extern "C" {
 StateOf<ItemMenuParams> *ItemMenuState_Ctor(StateOf<ItemMenuParams> *s)
 {
-    s->state.current = D_089B74FC;
-    s->state.previous = D_089B74FC;
+    s->state.current = ItemMenu_NoState_method;
+    s->state.previous = ItemMenu_NoState_method;
     s->state.phase = 0;
     s->params.itemScroll = 0;
     s->params.itemRow = 0;

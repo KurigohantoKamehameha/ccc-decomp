@@ -68,7 +68,7 @@ extern "C" {
 extern char *g_ArrayHeaderSize;
 int Area_GetFloor(int);
 int Area_UsesMotionPak4(void);
-int func_08821E40(int);
+int CharaId_IsSilentServant(int);
 int Area_UsesSecondAnkle(void);
 int Actor_OnLoadedStub(Actor *);
 extern int EnemyId_GetGroupRank(int);
@@ -102,7 +102,7 @@ void Chara_SetMaterialAnimById(Actor *owner, Model *model, void *request)
     anim = CharaAnimPaks_Find(&owner->animPaks, ((MaterialAnimRequest *)request)->id);
     if (anim) {
         loop = model->loop != 0;
-        mask = (unsigned int)D_089BE5A8;
+        mask = (unsigned int)g_MaterialAnimEnabled;
         if (loop & 0xFF)
             MaterialAnim_ClearFlag(anim, mask);
         else
@@ -221,12 +221,12 @@ struct R {
 
 void Chara_ReleaseMotion(Actor *actor)
 {
-    struct CharacterData *x;
+    struct CharacterData *characterData;
     if (!actor)
         return;
-    x = CharaData_Find(actor->id);
-    if (x && (x->flags & 0x200))
-        CharaId_FreeSoundBank(x->id);
+    characterData = CharaData_Find(actor->id);
+    if (characterData && (characterData->flags & 0x200))
+        CharaId_FreeSoundBank(characterData->id);
     {
         int *q = &((struct R *)actor->motionSet)->f8->f4;
         MotionPak_Release((MotionPak *)*q);
@@ -445,14 +445,14 @@ Actor *Chara_LoadModel(int side, int kind, int id, int slot, int charaId, bool p
     if (player) {
         Actor_ClearButtons(actor);
         ActorLink *link = &g_ActorMgr[side].node;
-        Actor *b = link->next->actor;
-        actor->owner = b;
+        Actor *leader = link->next->actor;
+        actor->owner = leader;
         actor->nearestTarget = 0;
         Actor_CreateLookPose(actor);
-        if (!func_08821E40(id))
+        if (!CharaId_IsSilentServant(id))
             Actor_InitLookAt(actor);
     } else if (!quiet) {
-        if (LookAtNpc_HasParams(id) == 1 && !func_08821E40(id))
+        if (LookAtNpc_HasParams(id) == 1 && !CharaId_IsSilentServant(id))
             Actor_InitLookAtNpc(actor, id);
     }
     if (actor->settings->hasHands) {
@@ -522,8 +522,9 @@ Actor *Chara_LoadModel(int side, int kind, int id, int slot, int charaId, bool p
         if (tab[i]->texture != -1) {
             int key = Model_GetTexture(&actor->model, tab[i]->texture);
             if (key) {
-                Eq *e = tab[i];
-                PaletteAnim_SetParams(actor->paletteAnims + i, e->row, e->start, e->backwards, e->count, e->speed);
+                Eq *palette = tab[i];
+                PaletteAnim_SetParams(actor->paletteAnims + i, palette->row, palette->start, palette->backwards,
+                    palette->count, palette->speed);
                 PaletteAnim_SetTexture(&actor->paletteAnims[i], (Texture *)key);
                 Model_SetFlags(&actor->model, 0x1000);
             }

@@ -28,7 +28,7 @@
 #include "game/vec.h"
 
 extern "C" {
-extern const char *D_08A294B4[2];
+extern const char *g_DayResultCompleteParts[2];
 }
 
 struct C : Task {
@@ -81,7 +81,7 @@ DayResult *DayResult_Ctor(DayResult *result)
     result->surface.layer = 1;
     result->surface.priority = 0xE;
     result->surface.enabled = 1;
-    result->surface.flags |= D_089BB8A8;
+    result->surface.flags |= g_SurfaceAdditive;
     return result;
 }
 
@@ -272,12 +272,12 @@ void DayResult_SetCharaFaces(DayResult *dayResult)
     int p;
     DayResult_GetCharaFaces(dayResult, (unsigned int *)&a, (unsigned int *)&b);
     if (a != -1) {
-        p = Mob_FindPart((Script *)(int)(dayResult->mob->layout), D_08A294BC[1]);
+        p = Mob_FindPart((Script *)(int)(dayResult->mob->layout), g_DayResultFaceParts[1]);
         if (p != -1)
             Mob_SetPartImage((Script *)(int)(dayResult->mob->layout), p, 0, a);
     }
     if (b != -1) {
-        p = Mob_FindPart((Script *)(int)(dayResult->mob->layout), D_08A294BC[0]);
+        p = Mob_FindPart((Script *)(int)(dayResult->mob->layout), g_DayResultFaceParts[0]);
         if (p != -1)
             Mob_SetPartImage((Script *)(int)(dayResult->mob->layout), p, 0, b);
     }
@@ -316,7 +316,7 @@ void DayResult_SetupMob(DayResult *dayResult)
         Mob_SetPartImage(dayResult->mob->layout, p, 0, 0x134000C);
     }
     for (i = 0; i < 2; i++) {
-        p = Mob_FindPart(dayResult->mob->layout, D_08A294BC[i]);
+        p = Mob_FindPart(dayResult->mob->layout, g_DayResultFaceParts[i]);
         if (p != -1)
             Mob_SetPartImage(dayResult->mob->layout, p, 0, -1);
     }
@@ -507,7 +507,7 @@ void DayResult_Update(DayResult *dayResult)
     Mob_Update((dayResult->mob));
     Mob_UpdateParts((MobLayout *)(dayResult->mob->layout), 0, 0, 0);
     for (int i = 0; i < 2; i++) {
-        int p = Mob_FindPart((Script *)(MobLayout *)(dayResult->mob->layout), D_08A294B4[i]);
+        int p = Mob_FindPart((Script *)(MobLayout *)(dayResult->mob->layout), g_DayResultCompleteParts[i]);
         if (p != -1) {
             LayoutColor c;
             c = Mob_GetPartColor(dayResult->mob->layout, p);
@@ -572,7 +572,7 @@ void DayResult_Update(DayResult *dayResult)
         }
     }
     if (DayResult_GetCharaFaces(dayResult, 0, 0)) {
-        int p = Mob_FindPart((Script *)(MobLayout *)(dayResult->mob->layout), (*(const char **)D_08A294BC));
+        int p = Mob_FindPart((Script *)(MobLayout *)(dayResult->mob->layout), (*(const char **)g_DayResultFaceParts));
         if (p != -1) {
             LayoutColor c;
             c = Mob_GetPartColor(dayResult->mob->layout, p);

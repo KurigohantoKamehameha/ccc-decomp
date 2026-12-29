@@ -58,10 +58,10 @@ bool Advice_Open(void)
 {
     if (!g_Advice) {
         struct Advice *advice = 0;
-        struct Advice *p = (struct Advice *)Mem_New(0xD0);
-        if (p) {
-            Advice_Ctor(p);
-            advice = p;
+        struct Advice *created = (struct Advice *)Mem_New(0xD0);
+        if (created) {
+            Advice_Ctor(created);
+            advice = created;
         }
         g_Advice = advice;
     }
@@ -86,13 +86,13 @@ int Advice_IsDone(void)
 
 void Advice_Update(Advice *advice)
 {
-    Advice *m = ((Advice *)&advice->state);
-    Advice_CallState(m, advice);
-    if (Advice_IsState((ScreenState *)m, Advice_UpdateMotion_method) != 0) {
+    Advice *state = ((Advice *)&advice->state);
+    Advice_CallState(state, advice);
+    if (Advice_IsState((ScreenState *)state, Advice_UpdateMotion_method) != 0) {
         Layout_Update(&advice->layout);
     }
-    AdviceParams *c = ((AdviceParams *)&advice->params);
-    if (c->finished.v == 1)
+    AdviceParams *adviceParams = ((AdviceParams *)&advice->params);
+    if (adviceParams->finished.v == 1)
         Advice_Close();
 }
 

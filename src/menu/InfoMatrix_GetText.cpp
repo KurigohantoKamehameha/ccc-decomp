@@ -2,8 +2,8 @@
 
 inline int Id(const InfoMatrixParams *self)
 {
-    const InfoMatrixParams *t = self;
-    return t->chara;
+    const InfoMatrixParams *infoMatrixParams = self;
+    return infoMatrixParams->chara;
 }
 
 extern "C" bool InfoMatrix_CheckRule(void *, int, int);

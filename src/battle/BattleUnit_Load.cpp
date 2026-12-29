@@ -185,9 +185,9 @@ void BattleUnit_Load(BattleUnit *unit, int id, int a2, int a3, int a4, int a5, i
         Battle *bt = Battle_Get();
         if (bt) {
             float *pos = 0;
-            Bg *g = (Bg *)BgField_Get();
-            if (g)
-                pos = g->f104;
+            Bg *field = (Bg *)BgField_Get();
+            if (field)
+                pos = field->f104;
             if (pos) {
                 int x = (int)pos[0], y = (int)pos[1], z = (int)pos[2];
                 if (bt->flags & 0x40000) {

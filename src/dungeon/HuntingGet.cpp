@@ -18,8 +18,8 @@
 #include "game/tex_bank_funcs.h"
 
 extern "C" {
-extern int D_089BC058;
-extern int D_089BC070;
+extern int s_pack_hunting_get_pak;
+extern int s_pack_hunting_title_pak;
 }
 
 struct T;
@@ -105,11 +105,11 @@ void HuntingGet_Unload(HuntingGet *huntingGet)
     switch (huntingGet->state) {
     case 0:
     case 1:
-        Pak_Release((int)&D_089BC058);
+        Pak_Release((int)&s_pack_hunting_get_pak);
         break;
     case 2:
     case 3:
-        Pak_Release((int)&D_089BC070);
+        Pak_Release((int)&s_pack_hunting_title_pak);
         break;
     }
 }

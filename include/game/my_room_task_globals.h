@@ -4,7 +4,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern char D_08A2CEF0[];
+extern char MyRoom_vtable[];
 #ifdef __cplusplus
 }
 #endif

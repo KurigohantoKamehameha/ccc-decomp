@@ -259,9 +259,9 @@ M Actor_GetHeadMatrix(Actor *);
 
 void Actor_GetHeadPos(Actor *actor, AnyVec3 *out)
 {
-    Vec3A *p = (Vec3A *)Actor_BackupPos(actor);
-    if (p) {
-        *(Vec3A *)out = *p;
+    Vec3A *position = (Vec3A *)Actor_BackupPos(actor);
+    if (position) {
+        *(Vec3A *)out = *position;
     }
     Vec3A v;
     M t;

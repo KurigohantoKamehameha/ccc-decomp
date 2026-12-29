@@ -12,7 +12,7 @@ extern "C" {
 extern PoemTask *g_Poem;
 extern Poem *g_PoemCurrent;
 extern AssetBuffer g_PoemPos;
-extern char D_089BD460[];
+extern char g_PoemSequences[];
 extern char D_089BD554[];
 extern char D_089BD56C[];
 extern char Poem_ifaceVtable[];

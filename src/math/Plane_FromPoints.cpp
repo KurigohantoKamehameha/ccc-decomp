@@ -17,18 +17,18 @@ inline void Sub(Vec3Copy &o, const Vec3Copy &a, const Vec3Copy &b)
     o = r;
 }
 
-Plane *Plane_FromPoints(Plane *pl, const Vec3Copy *a, const Vec3Copy *b, const Vec3Copy *c)
+Plane *Plane_FromPoints(Plane *pl, const Vec3Copy *from, const Vec3Copy *to, const Vec3Copy *center)
 {
     Vec3W n;
     Vec3Copy e1, e2;
     Vec3W q;
-    Sub(e1, *a, *b);
-    Sub(e2, *a, *c);
+    Sub(e1, *from, *to);
+    Sub(e2, *from, *center);
     Vfpu_Vec3Cross(&n, &e1, &e2);
     q = n;
     Normalize(n, q);
     q = n;
-    float d = q.x * a->x + q.y * a->y + q.z * a->z;
+    float d = q.x * from->x + q.y * from->y + q.z * from->z;
     pl->x = q.x;
     pl->y = q.y;
     pl->z = q.z;

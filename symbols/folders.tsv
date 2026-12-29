@@ -56,10 +56,10 @@ BgField_(?:\w*(?:Model|Part|Palette|Dungeon|Fade|Darken|Brighten|GroundEffect|Sh
 (?:Save(?!Menu)\w*|SystemDialog|MsgDialog\w*|Install\w*|Pak|PakListGlobal|PackFile|File\w*|ObjFile\w*|Chunk|Lz|MemFile|ResTable|Binder|AssetTable|Dns|LoadScreen|LoadWait\w*) system
 (?:Mem|Heap|Heap3|FixedPool|BlockHeap|Task|TaskList|Mutex|Pad|Debug|IntRing|List|ListLink|DList|Game|GameFlow|GameState|GameFlagGuard|GameUi|Config|PlayTime|MessageSpeed|Logo|Inventory|Item|ItemParam|Money|UseScope|DemoScene|DemoState|Frame|Slot|Size|CharTable|DesignData) system
 (?:Mat4|Math|Vec3|Angle|Plane|Sphere|Segment|Box|Geom|Shape|Random) math
-func_08806800 dungeon Day
+Day_RequestReload dungeon Day
 func_08806D18|func_0896C9EC system Game
 LookParams actor LookPose
-func_08821E40 chara CharaId
+CharaId_IsSilentServant chara CharaId
 func_089560A4 effect EffectLists
 func_08956138 model AnimKeys
 Crt system

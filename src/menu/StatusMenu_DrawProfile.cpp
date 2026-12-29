@@ -39,7 +39,7 @@ struct Para {
     int totalExp, nextExp;
 };
 
-extern int D_08A2E260, D_08A2E268;
+extern int g_StatusProfileLineHeightReady, D_08A2E268;
 extern float D_08A2E264;
 extern Pos2W D_08A2E270;
 extern int g_StatusProfileDigitImages[1], g_StatusProfileDigitImages2[1];
@@ -89,8 +89,8 @@ inline void SetFade(Surface &s, int k)
 
 extern "C" void StatusMenu_DrawProfile(StatusMenu *statusMenu)
 {
-    if (!D_08A2E260) {
-        D_08A2E260 = 1;
+    if (!g_StatusProfileLineHeightReady) {
+        g_StatusProfileLineHeightReady = 1;
         D_08A2E264 = g_DefaultTextSize - 6.0f;
     }
     Name *nm = (Name *)&g_Save.familyName;

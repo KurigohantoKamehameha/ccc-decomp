@@ -14,10 +14,10 @@ bool DayEnd_Open(void)
         g_DayEndPos.a = 0;
         g_DayEndPos.b = 0;
         struct DayEnd *dayEnd = 0;
-        struct DayEnd *p = (struct DayEnd *)Mem_New(0xD0);
-        if (p) {
-            DayEnd_Ctor(p);
-            dayEnd = p;
+        struct DayEnd *created = (struct DayEnd *)Mem_New(0xD0);
+        if (created) {
+            DayEnd_Ctor(created);
+            dayEnd = created;
         }
         g_DayEnd = dayEnd;
     }

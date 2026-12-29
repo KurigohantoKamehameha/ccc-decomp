@@ -86,26 +86,26 @@ struct G {
     }
 };
 
-void InfoMatrixGroups_Setup(MenuGroups *g, int *a, int *b, int id)
+void InfoMatrixGroups_Setup(MenuGroups *groups, int *a, int *b, int id)
 {
-    ((G *)g)->f8C = 0;
+    ((G *)groups)->f8C = 0;
     for (int i = 0; i < 6; i++)
-        ((G *)g)->f0[i] = a[i];
-    ((G *)g)->Add(0, b);
-    ((G *)g)->Add(1, b);
-    ((G *)g)->Add(2, b);
-    ((G *)g)->Add(3, b);
-    ((G *)g)->Add(4, b);
-    ((G *)g)->Add(5, b);
-    ((G *)g)->flagCount = 0;
-    ((G *)g)->lastFlag = -1;
-    if (InfoMatPop_GetLastFlag(InfoMatPop_IndexToId(id), (unsigned int *)(&((G *)g)->lastFlag)) &&
-        !Flag_Get(((G *)g)->lastFlag)) {
-        ((G *)g)->Copy(0, &((G *)g)->flagCount);
-        ((G *)g)->Copy(1, &((G *)g)->flagCount);
-        ((G *)g)->Copy(2, &((G *)g)->flagCount);
-        ((G *)g)->Copy(3, &((G *)g)->flagCount);
-        ((G *)g)->Copy(4, &((G *)g)->flagCount);
-        ((G *)g)->Copy(5, &((G *)g)->flagCount);
+        ((G *)groups)->f0[i] = a[i];
+    ((G *)groups)->Add(0, b);
+    ((G *)groups)->Add(1, b);
+    ((G *)groups)->Add(2, b);
+    ((G *)groups)->Add(3, b);
+    ((G *)groups)->Add(4, b);
+    ((G *)groups)->Add(5, b);
+    ((G *)groups)->flagCount = 0;
+    ((G *)groups)->lastFlag = -1;
+    if (InfoMatPop_GetLastFlag(InfoMatPop_IndexToId(id), (unsigned int *)(&((G *)groups)->lastFlag)) &&
+        !Flag_Get(((G *)groups)->lastFlag)) {
+        ((G *)groups)->Copy(0, &((G *)groups)->flagCount);
+        ((G *)groups)->Copy(1, &((G *)groups)->flagCount);
+        ((G *)groups)->Copy(2, &((G *)groups)->flagCount);
+        ((G *)groups)->Copy(3, &((G *)groups)->flagCount);
+        ((G *)groups)->Copy(4, &((G *)groups)->flagCount);
+        ((G *)groups)->Copy(5, &((G *)groups)->flagCount);
     }
 }

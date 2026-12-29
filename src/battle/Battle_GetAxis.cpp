@@ -31,16 +31,16 @@ inline void Mul(Pos3W &o, const Pos3W &a, float k)
 
 inline void Div(Pos3W &o, const Pos3W &a, float k)
 {
-    const Pos3W *q = &a;
+    const Pos3W *result = &a;
     Pos3W r;
-    Vfpu_Vec3Scale(&r, q, 1.0f / k);
+    Vfpu_Vec3Scale(&r, result, 1.0f / k);
     Copy(o, r);
 }
 
 inline void AddEq(Pos3W &a, const Pos3W &b)
 {
     Pos3W n;
-    Pos3W *p = &n;
+    Pos3W *position = &n;
     Add(n, a, b);
     a = n;
 }
@@ -102,18 +102,18 @@ inline float Sq(float x)
     return x * x;
 }
 
-inline void SubP(Pos3W *o, const Pos3W &a, const Pos3W &b)
+inline void SubP(Pos3W *out, const Pos3W &a, const Pos3W &b)
 {
     Pos3W r;
     Vfpu_Vec3Sub(&r, &a, &b);
-    o->x = r.x;
-    o->y = r.y;
-    o->z = r.z;
+    out->x = r.x;
+    out->y = r.y;
+    out->z = r.z;
 }
 
-inline float LenA(const Pos3W *v)
+inline float LenA(const Pos3W *vector)
 {
-    float x = v->x, y = v->y, z = v->z;
+    float x = vector->x, y = vector->y, z = vector->z;
     return Vfpu_Sqrtf(x * x + y * y + z * z);
 }
 
@@ -138,12 +138,12 @@ inline void Bone(Unit *unit, Mtx &m)
         Model_GetWorldMatrixById(&unit->actor->model, 0, &m);
 }
 
-inline void Bn2(Unit *unit, Mtx *m)
+inline void Bn2(Unit *unit, Mtx *matrix)
 {
     if (!unit) {
-        m->pos.x = m->pos.y = m->pos.z = 0.0f;
+        matrix->pos.x = matrix->pos.y = matrix->pos.z = 0.0f;
     } else
-        Model_GetWorldMatrixById(&unit->actor->model, 0, m);
+        Model_GetWorldMatrixById(&unit->actor->model, 0, matrix);
 }
 
 inline Unit *At(Unit **u, int i)
@@ -236,9 +236,9 @@ inline Unit *Ubp(Battle *battle, int i)
     return battle->units.u[i];
 }
 
-inline Unit *Uls(Ls *b, int i)
+inline Unit *Uls(Ls *units, int i)
 {
-    return b->u[i];
+    return units->u[i];
 }
 
 inline Unit *Uls2(Unit **b, int i)

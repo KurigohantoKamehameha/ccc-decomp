@@ -17,7 +17,7 @@ struct PartImage {
     int image;
 };
 
-extern PartImage D_089B8530[2];
+extern PartImage g_DungeonNextParts[2];
 extern char s_interface_dungeon_i_dun_next_dat[1], s_interface_dungeon_msg_bin[1];
 }
 
@@ -25,10 +25,10 @@ bool DungeonNext_Create(void)
 {
     if (!g_DungeonNext) {
         struct DungeonNext *dungeonNext = 0;
-        struct DungeonNext *p = (struct DungeonNext *)Mem_New(0xD0);
-        if (p) {
-            DungeonNext_Ctor(p);
-            dungeonNext = p;
+        struct DungeonNext *created = (struct DungeonNext *)Mem_New(0xD0);
+        if (created) {
+            DungeonNext_Ctor(created);
+            dungeonNext = created;
         }
         g_DungeonNext = dungeonNext;
     }
@@ -87,7 +87,7 @@ int DungeonNext_Ctor(DungeonNext *dungeonNext)
     FileRef_Set((PopupDialog *)&dungeonNext->text, (int)dungeonNext->textData, dungeonNext->textSize);
     Layout_Setup(layout, 0x4E, 0, 0x10, 1, 1);
     for (unsigned int i = 0; i < 2; i++)
-        Layout_SetPartNamed(layout, D_089B8530[i].part, D_089B8530[i].image);
+        Layout_SetPartNamed(layout, g_DungeonNextParts[i].part, g_DungeonNextParts[i].image);
     Layout_SetFlags(layout, g_LayoutHidden);
     Task_AddChild((Task *)g_RootTask, (Task *)dungeonNext);
     Task_SetPriority((Task *)dungeonNext, 7);

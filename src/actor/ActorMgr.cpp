@@ -32,8 +32,8 @@ using namespace vec_ops;
 
 extern "C" {
 void __record_needed_destruction(int *);
-extern Vec3 D_08A28310;
-extern int D_08A28324;
+extern Vec3 g_ActorMgrUnusedPos;
+extern int g_ActorMgrGlobalDtorNode;
 extern int g_CommonModelADtorNode;
 extern int g_CommonModelBDtorNode;
 }
@@ -311,12 +311,13 @@ void ActorMgr_DeleteStepEffects(void)
 void ActorMgr_InitGlobal(void)
 {
     __vec_new(g_ActorMgr, 4, sizeof(Actor), Actor_Ctor);
-    __record_needed_destruction(&D_08A28324);
+    __record_needed_destruction(&g_ActorMgrGlobalDtorNode);
     Model_Ctor(&g_CommonModelA);
     __record_needed_destruction(&g_CommonModelADtorNode);
     Model_Ctor(&g_CommonModelB);
     __record_needed_destruction(&g_CommonModelBDtorNode);
-    D_08A28310.z = D_08A28310.y = D_08A28310.x = g_SavedPlayerPos.z = g_SavedPlayerPos.y = g_SavedPlayerPos.x = 0.0f;
+    g_ActorMgrUnusedPos.z = g_ActorMgrUnusedPos.y = g_ActorMgrUnusedPos.x = g_SavedPlayerPos.z = g_SavedPlayerPos.y =
+        g_SavedPlayerPos.x = 0.0f;
 }
 
 void ActorMgr_DisableLookAt(int on)
@@ -324,12 +325,12 @@ void ActorMgr_DisableLookAt(int on)
     int i;
     for (i = 0; i < 4; i++) {
         ActorLink *link = &g_ActorMgr[i].node;
-        ActorLink *n;
-        for (n = link->next; n != link; n = n->next) {
+        ActorLink *node;
+        for (node = link->next; node != link; node = node->next) {
             if (on)
-                Actor_DisableLookAt(n->actor);
+                Actor_DisableLookAt(node->actor);
             else
-                Actor_EnableLookAt(n->actor);
+                Actor_EnableLookAt(node->actor);
         }
     }
 }
@@ -488,9 +489,9 @@ void ActorMgr_SetNoCollideEnemies(int on)
     int i;
     for (i = 0; i < 4; i++) {
         ActorLink *link = &g_ActorMgr[i].node;
-        ActorLink *n;
-        for (n = link->next; n != link; n = n->next) {
-            Actor *actor = n->actor;
+        ActorLink *node;
+        for (node = link->next; node != link; node = node->next) {
+            Actor *actor = node->actor;
             if (actor->id >= 0x39 && actor->id < 0x98 && !actor->name[0]) {
                 if (on)
                     actor->stateFlags |= ACTOR_STATE_DISABLED;
@@ -507,9 +508,9 @@ int ActorMgr_CountByName(const char *name)
     int i;
     for (i = 0; i < 4; i++) {
         ActorLink *link = &g_ActorMgr[i].node;
-        ActorLink *p;
-        for (p = link->next; p != link; p = p->next) {
-            if (strcmp(p->actor->name, name) == 0)
+        ActorLink *node;
+        for (node = link->next; node != link; node = node->next) {
+            if (strcmp(node->actor->name, name) == 0)
                 n++;
         }
     }
@@ -521,9 +522,9 @@ void ActorMgr_ClearInvisible(void)
     int i;
     for (i = 0; i < 4; i++) {
         ActorLink *link = &g_ActorMgr[i].node;
-        ActorLink *n;
-        for (n = link->next; n != link; n = n->next)
-            Actor_ClearInvisible(n->actor);
+        ActorLink *node;
+        for (node = link->next; node != link; node = node->next)
+            Actor_ClearInvisible(node->actor);
     }
 }
 
@@ -552,9 +553,9 @@ void ActorMgr_ExpireTimers(void)
     int i;
     for (i = 0; i < 4; i++) {
         ActorLink *link = &g_ActorMgr[i].node;
-        ActorLink *n;
-        for (n = link->next; n != link; n = n->next) {
-            Actor *actor = n->actor;
+        ActorLink *node;
+        for (node = link->next; node != link; node = node->next) {
+            Actor *actor = node->actor;
             if ((actor->flags & ACTOR_IN_AUTO_BATTLE) && actor->timer)
                 actor->timer = 1;
         }

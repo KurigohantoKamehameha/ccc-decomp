@@ -2,12 +2,12 @@
 #include "game/state_of.h"
 #include "game/libc_funcs.h"
 
-extern "C" ScreenStateFunc D_089BA590;
+extern "C" ScreenStateFunc Shop_NoState_method;
 
 extern "C" StateOf<ShopParams> *ShopState_Ctor(StateOf<ShopParams> *s)
 {
-    s->state.current = D_089BA590;
-    s->state.previous = D_089BA590;
+    s->state.current = Shop_NoState_method;
+    s->state.previous = Shop_NoState_method;
     s->state.phase = 0;
     s->params.selling = 0;
     s->params.menuRow = 0;

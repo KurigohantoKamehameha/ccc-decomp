@@ -62,8 +62,8 @@ extern int g_TitleInstallSizeText;
 extern int g_TitleGameId;
 extern int g_TitleUserIdKey;
 extern int g_TitleGameName;
-extern int D_08A2970C;
-extern int D_08A29710;
+extern int g_TitleInstallText1;
+extern int g_TitleInstallText2;
 extern int TitleState_vtable;
 extern char s_interface_title_title_main_dat[1], s_interface_title_title_bg_dat[1], s_interface_title_0000_txb[1],
     s_interface_title_0001_mob[1], s_interface_title_msg_bin[1], s_effect_field_ef_title_efp[1], s_GAME_DNS[1];
@@ -546,7 +546,8 @@ void Title_CheckInstall(Title *title)
         } else if (Hit(9)) {
             Buf b;
             InstallEntry_Ctor(&b, s_GAME_DNS, 1);
-            InstallTask_Create(0, 0, g_TitleGameId, g_TitleUserIdKey, g_TitleGameName, D_08A2970C, D_08A29710, 8);
+            InstallTask_Create(
+                0, 0, g_TitleGameId, g_TitleUserIdKey, g_TitleGameName, g_TitleInstallText1, g_TitleInstallText2, 8);
             void *p;
             p = InstallTask_Get();
             if (p)

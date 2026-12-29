@@ -366,6 +366,7 @@ src/battle/Battle.cpp	0884BA5C	SNC 1.2.7503.0	-O2 CPP
 src/battle/Battle.cpp	0884BAA8	SNC 1.2.7503.0	-O2 CPP
 src/battle/Battle.cpp	0884BFF0	SNC 1.2.7503.0	-O2 CPP
 src/battle/Battle.cpp	0884C310	SNC 1.2.7503.0	-O2 CPP
+src/battle/Battle.cpp	0884C44C	SNC 1.2.7503.0	-O2 CPP
 src/battle/Battle.cpp	0884C644	SNC 1.2.7503.0	-O2 CPP
 src/battle/Battle.cpp	0884C694	SNC 1.2.7503.0	-O2 CPP
 src/battle/Battle.cpp	0884C6D0	SNC 1.2.7503.0	-O2 CPP
@@ -538,6 +539,8 @@ src/battle/BattleEffectLoader.cpp	0883D604	SNC 1.2.7503.0	-O2 CPP
 src/battle/BattleEffectLoader.cpp	0883D628	SNC 1.2.7503.0	-O2 CPP
 src/battle/BattleEffectLoader.cpp	0883D65C	SNC 1.2.7503.0	-O2 CPP
 src/battle/BattleEffectLoader.cpp	0883D6DC	SNC 1.2.7503.0	-O2 CPP
+src/battle/BattleEffectLoader.cpp	0883D704	SNC 1.2.7503.0	-O2 CPP
+src/battle/BattleEffectLoader.cpp	0883D754	SNC 1.2.7503.0	-O2 CPP
 src/battle/BattleEffectLoader.cpp	0883D790	SNC 1.2.7503.0	-O2 CPP
 src/battle/BattleEffectLoader.cpp	0883D7B4	SNC 1.2.7503.0	-O2 CPP
 src/battle/BattleEffectLoader.cpp	0883D83C	SNC 1.2.7503.0	-O2 CPP
@@ -547,8 +550,6 @@ src/battle/BattleEffectLoader.cpp	0883D854	SNC 1.2.7503.0	-O2 CPP
 src/battle/BattleEffectLoader.cpp	0883D85C	SNC 1.2.7503.0	-O2 CPP
 src/battle/BattleEffectLoader.cpp	0883D8A0	SNC 1.2.7503.0	-O2 CPP
 src/battle/BattleEffectLoader.cpp	0883D9C8	SNC 1.2.7503.0	-O2 CPP
-src/battle/BattleEffectLoader_ReleaseHouguFields.cpp	0883D704	SNC 1.2.7503.0	-O2
-src/battle/BattleEffectLoader_RestoreFieldBloom.cpp	0883D754	SNC 1.2.7503.0	-O2 CPP
 src/battle/BattleEffectLoader_StartLoad.c	0883D104	SNC 1.2.7503.0	-O2
 src/battle/BattleEffectPath.cpp	0883C604	SNC 1.2.7503.0	-O2 CPP
 src/battle/BattleEffectPath.cpp	0883C62C	SNC 1.2.7503.0	-O2 CPP
@@ -755,6 +756,7 @@ src/battle/BattleUnit.cpp	08844188	SNC 1.2.7503.0	-O2 CPP
 src/battle/BattleUnit.cpp	088441B0	SNC 1.2.7503.0	-O2 CPP
 src/battle/BattleUnit.cpp	088442A4	SNC 1.2.7503.0	-O2 CPP
 src/battle/BattleUnit.cpp	08844358	SNC 1.2.7503.0	-O2 CPP
+src/battle/BattleUnit.cpp	088443F0	SNC 1.2.7503.0	-O2 CPP
 src/battle/BattleUnit.cpp	08844504	SNC 1.2.7503.0	-O2 CPP
 src/battle/BattleUnit.cpp	088445A4	SNC 1.2.7503.0	-O2 CPP
 src/battle/BattleUnit.cpp	08844738	SNC 1.2.7503.0	-O2 CPP
@@ -920,12 +922,10 @@ src/battle/BattleUnit_TickBuffs.cpp	0886D1D0	SNC 1.2.7503.0	-O2 CPP
 src/battle/BattleUnit_TickEffects.cpp	0886CBCC	SNC 1.2.7503.0	-O2 CPP
 src/battle/BattleUnit_TickSeals.cpp	0886D08C	SNC 1.2.7503.0	-O2 CPP
 src/battle/BattleUnit_Update.cpp	08845964	SNC 1.2.7503.0	-O2 CPP
-src/battle/BattleUnit_UpdateTurn.cpp	088443F0	SNC 1.2.7503.0	-O2 CPP
 src/battle/Battle_DrawPhase.cpp	0884EC6C	SNC 1.2.7503.0	-O2 CPP
 src/battle/Battle_DrawPhase2.cpp	0884ED8C	SNC 1.2.7503.0	-O2 CPP
 src/battle/Battle_GetAxis.cpp	0884D960	SNC 1.2.7503.0	-O2 CPP
 src/battle/Battle_GetDistanceBand.c	0884D778	SNC 1.2.7503.0	-O2
-src/battle/Battle_GetSide.cpp	0884C44C	SNC 1.2.7503.0	-O2 CPP
 src/battle/Battle_HasFoeCharaFlag.c	088501A4	SNC 1.2.7503.0	-O2
 src/battle/Battle_JudgeSkills.cpp	0885204C	SNC 1.2.7503.0	-O2 CPP
 src/battle/Battle_Load.cpp	088508B8	SNC 1.2.7503.0	-O2 CPP
@@ -959,16 +959,17 @@ src/battle/HitEffects_Collect.cpp	0886300C	SNC 1.2.7503.0	-O2 CPP
 src/battle/HouguField_ShowShape.cpp	0884A95C	SNC 1.2.7503.0	-O2 CPP
 src/battle/Power_RegisterCallback.cpp	0890E530	SNC 1.2.7503.0	-O2 CPP
 src/battle/ServantAtk_Get.cpp	08824564	SNC 1.2.7503.0	-O2 CPP
+src/battle/ServantSkill.cpp	0882546C	SNC 1.2.7503.0	-O2 CPP
 src/battle/ServantSkill.cpp	088256C0	SNC 1.2.7503.0	-O2 CPP
+src/battle/ServantSkill.cpp	08825808	SNC 1.2.7503.0	-O2 CPP
 src/battle/ServantSkill.cpp	08825954	SNC 1.2.7503.0	-O2 CPP
 src/battle/ServantSkill.cpp	08825AE0	SNC 1.2.7503.0	-O2 CPP
-src/battle/ServantSkill_Get.cpp	0882546C	SNC 1.2.7503.0	-O2 CPP
-src/battle/ServantSkill_GetNew.cpp	08825808	SNC 1.2.7503.0	-O2 CPP
 src/battle/Skill.cpp	08806C18	SNC 1.2.7503.0	-O2 CPP
 src/battle/Skill.cpp	088251EC	SNC 1.2.7503.0	-O2 CPP
 src/battle/Skill.cpp	08825358	SNC 1.2.7503.0	-O2 CPP
 src/battle/Skill.cpp	08825BF4	SNC 1.2.7503.0	-O2 CPP
 src/battle/Skill.cpp	0882688C	SNC 1.2.7503.0	-O2 CPP
+src/battle/Skill.cpp	088287B8	SNC 1.2.7503.0	-O2 CPP
 src/battle/SkillData.cpp	08824778	SNC 1.2.7503.0	-O2 CPP
 src/battle/SkillData.cpp	088247D4	SNC 1.2.7503.0	-O2 CPP
 src/battle/SkillData.cpp	08824830	SNC 1.2.7503.0	-O2 CPP
@@ -990,7 +991,6 @@ src/battle/SkillData.cpp	08824D94	SNC 1.2.7503.0	-O2 CPP
 src/battle/SkillData.cpp	08824DF0	SNC 1.2.7503.0	-O2 CPP
 src/battle/SkillEntry_GetIfUnlocked.cpp	08825410	SNC 1.2.7503.0	-O2 CPP
 src/battle/SkillMotion_ToAction.cpp	08840180	SNC 1.2.7503.0	-O2 CPP
-src/battle/Skill_Apply.cpp	088287B8	SNC 1.2.7503.0	-O2 CPP
 src/battle/UnitPattern.cpp	08861A78	SNC 1.2.7503.0	-O2 CPP
 src/battle/UnitPattern.cpp	08861A80	SNC 1.2.7503.0	-O2 CPP
 src/battle/UnitPattern.cpp	08861BF8	SNC 1.2.7503.0	-O2 CPP
@@ -1075,13 +1075,13 @@ src/chara/Chara.cpp	08844134	SNC 1.2.7503.0	-O2 CPP
 src/chara/Chara.cpp	08855320	SNC 1.2.7503.0	-O2 CPP
 src/chara/CharaAnimPaks.cpp	0880F4A4	SNC 1.2.7503.0	-O2 CPP
 src/chara/CharaAnimPaks.cpp	0880F4B8	SNC 1.2.7503.0	-O2 CPP
+src/chara/CharaAnimPaks.cpp	0880F504	SNC 1.2.7503.0	-O2 CPP
 src/chara/CharaAnimPaks.cpp	0880F730	SNC 1.2.7503.0	-O2 CPP
 src/chara/CharaAnimPaks.cpp	0880F78C	SNC 1.2.7503.0	-O2 CPP
 src/chara/CharaAnimPaks.cpp	0880F794	SNC 1.2.7503.0	-O2 CPP
 src/chara/CharaAnimPaks.cpp	0880F94C	SNC 1.2.7503.0	-O2 CPP
 src/chara/CharaAnimPaks.cpp	0899FCE0	SNC 1.2.7503.0	-O2 CPP
 src/chara/CharaAnimPaks.cpp	0899FD28	SNC 1.2.7503.0	-O2 CPP
-src/chara/CharaAnimPaks_Load.cpp	0880F504	SNC 1.2.7503.0	-O2 CPP
 src/chara/CharaAnimPaks_Trap.cpp	0880F784	SNC 1.2.7503.0	-O0 -Xc=cp
 src/chara/CharaAssets.cpp	08872B88	SNC 1.2.7503.0	-O2 CPP
 src/chara/CharaAssets.cpp	08872BF0	SNC 1.2.7503.0	-O2 CPP
@@ -1101,17 +1101,17 @@ src/chara/CharaAssets.cpp	088730A4	SNC 1.2.7503.0	-O2 CPP
 src/chara/CharaAssets.cpp	088730AC	SNC 1.2.7503.0	-O2 CPP
 src/chara/CharaData.cpp	08817568	SNC 1.2.7503.0	-O2 CPP
 src/chara/CharaData.cpp	0881E150	SNC 1.2.7503.0	-O2 CPP
+src/chara/CharaData.cpp	0881E170	SNC 1.2.7503.0	-O2 CPP
 src/chara/CharaData.cpp	0881E1C0	SNC 1.2.7503.0	-O2 CPP
 src/chara/CharaData.cpp	0881E868	SNC 1.2.7503.0	-O2 CPP
 src/chara/CharaData.cpp	0881E8A8	SNC 1.2.7503.0	-O2 CPP
 src/chara/CharaData.cpp	0881E900	SNC 1.2.7503.0	-O2 CPP
+src/chara/CharaData.cpp	0881E978	SNC 1.2.7503.0	-O2 CPP
 src/chara/CharaData.cpp	0881E9E8	SNC 1.2.7503.0	-O2 CPP
 src/chara/CharaData.cpp	0881EA74	SNC 1.2.7503.0	-O2 CPP
 src/chara/CharaData.cpp	0881EAF8	SNC 1.2.7503.0	-O2 CPP
 src/chara/CharaData.cpp	0881EB14	SNC 1.2.7503.0	-O2 CPP
 src/chara/CharaData.cpp	0881EB30	SNC 1.2.7503.0	-O2 CPP
-src/chara/CharaData_FreeAll.cpp	0881E170	SNC 1.2.7503.0	-O2
-src/chara/CharaData_GetModel.cpp	0881E978	SNC 1.2.7503.0	-O2 CPP
 src/chara/CharaFlag_Find.cpp	0882397C	SNC 1.2.7503.0	-O2 CPP
 src/chara/CharaId.cpp	08821DB8	SNC 1.2.7503.0	-O2 CPP
 src/chara/CharaId.cpp	08821DD8	SNC 1.2.7503.0	-O2 CPP
@@ -1925,6 +1925,8 @@ src/dungeon/Day.cpp	08805870	SNC 1.2.7503.0	-O2 CPP
 src/dungeon/Day.cpp	08805944	SNC 1.2.7503.0	-O2 CPP
 src/dungeon/Day.cpp	08805A34	SNC 1.2.7503.0	-O2 CPP
 src/dungeon/Day.cpp	08805AD8	SNC 1.2.7503.0	-O2 CPP
+src/dungeon/Day.cpp	08806790	SNC 1.2.7503.0	-O2 CPP
+src/dungeon/Day.cpp	088067CC	SNC 1.2.7503.0	-O2 CPP
 src/dungeon/Day.cpp	08806800	SNC 1.2.7503.0	-O2 CPP
 src/dungeon/Day.cpp	0880682C	SNC 1.2.7503.0	-O2 CPP
 src/dungeon/DayEnd.cpp	088BFE98	SNC 1.2.7503.0	-O2 CPP
@@ -1968,8 +1970,6 @@ src/dungeon/DayResult.cpp	088C939C	SNC 1.2.7503.0	-O2 CPP
 src/dungeon/DayResult.cpp	088C99B0	SNC 1.2.7503.0	-O2 CPP
 src/dungeon/DayResult_Draw.cpp	088C8B00	SNC 1.2.7503.0	-O2 CPP
 src/dungeon/DayResult_LoadAssets.c	088C8798	SNC 1.2.7503.0	-O2
-src/dungeon/Day_Advance.cpp	08806790	SNC 1.2.7503.0	-O2 CPP
-src/dungeon/Day_Set.cpp	088067CC	SNC 1.2.7503.0	-O2 CPP
 src/dungeon/DungeonDamage.cpp	088C02F8	SNC 1.2.7503.0	-O2 CPP
 src/dungeon/DungeonDamage.cpp	088C03FC	SNC 1.2.7503.0	-O2 CPP
 src/dungeon/DungeonDamage.cpp	088C049C	SNC 1.2.7503.0	-O2 CPP
@@ -2009,13 +2009,13 @@ src/dungeon/DungeonHud.cpp	088C1C90	SNC 1.2.7503.0	-O2 CPP
 src/dungeon/DungeonHud.cpp	088C1D98	SNC 1.2.7503.0	-O2 CPP
 src/dungeon/DungeonHud.cpp	088C1DD4	SNC 1.2.7503.0	-O2 CPP
 src/dungeon/DungeonHud.cpp	088C1E30	SNC 1.2.7503.0	-O2 CPP
+src/dungeon/DungeonHud.cpp	088C1E50	SNC 1.2.7503.0	-O2 CPP
 src/dungeon/DungeonHud.cpp	088C2004	SNC 1.2.7503.0	-O2 CPP
 src/dungeon/DungeonHud.cpp	088C211C	SNC 1.2.7503.0	-O2 CPP
 src/dungeon/DungeonHud.cpp	088C246C	SNC 1.2.7503.0	-O2 CPP
 src/dungeon/DungeonHud.cpp	088C2848	SNC 1.2.7503.0	-O2 CPP
 src/dungeon/DungeonHud_Draw.cpp	088C1610	SNC 1.2.7503.0	-O2 CPP
 src/dungeon/DungeonHud_DrawCounters.cpp	088C294C	SNC 1.2.7503.0	-O2 CPP
-src/dungeon/DungeonHud_DrawMinimap.cpp	088C1E50	SNC 1.2.7503.0	-O2 CPP
 src/dungeon/DungeonHud_DrawSgIcons.cpp	088C226C	SNC 1.2.7503.0	-O2 CPP
 src/dungeon/DungeonHud_DrawWorldNumber.cpp	088C3678	SNC 1.2.7503.0	-O2 CPP
 src/dungeon/DungeonIcon.cpp	08872898	SNC 1.2.7503.0	-O2 CPP
@@ -2055,9 +2055,9 @@ src/dungeon/DungeonMenu.cpp	088BE758	SNC 1.2.7503.0	-O2 CPP
 src/dungeon/DungeonMenu.cpp	088BE7DC	SNC 1.2.7503.0	-O2 CPP
 src/dungeon/DungeonMenu.cpp	088BEB44	SNC 1.2.7503.0	-O2 CPP
 src/dungeon/DungeonMenu.cpp	088BEFD8	SNC 1.2.7503.0	-O2 CPP
+src/dungeon/DungeonMenu.cpp	088BF34C	SNC 1.2.7503.0	-O2 CPP
 src/dungeon/DungeonMenu.cpp	088BF7C4	SNC 1.2.7503.0	-O2 CPP
 src/dungeon/DungeonMenu.cpp	088BFC2C	SNC 1.2.7503.0	-O2 CPP
-src/dungeon/DungeonMenu_DrawSkillList.cpp	088BF34C	SNC 1.2.7503.0	-O2 CPP
 src/dungeon/DungeonNext.cpp	08893940	SNC 1.2.7503.0	-O2 CPP
 src/dungeon/DungeonNext.cpp	088939A8	SNC 1.2.7503.0	-O2 CPP
 src/dungeon/DungeonNext.cpp	088939B4	SNC 1.2.7503.0	-O2 CPP
@@ -2081,6 +2081,8 @@ src/dungeon/DungeonSelect.cpp	088CA4DC	SNC 1.2.7503.0	-O2 CPP
 src/dungeon/DungeonSelect.cpp	088CA514	SNC 1.2.7503.0	-O2 CPP
 src/dungeon/DungeonSelect.cpp	088CA65C	SNC 1.2.7503.0	-O2 CPP
 src/dungeon/DungeonSelect.cpp	088CA724	SNC 1.2.7503.0	-O2 CPP
+src/dungeon/DungeonSelect.cpp	088CA794	SNC 1.2.7503.0	-O2 CPP
+src/dungeon/DungeonSelect.cpp	088CA810	SNC 1.2.7503.0	-O2 CPP
 src/dungeon/DungeonSelect.cpp	088CA878	SNC 1.2.7503.0	-O2 CPP
 src/dungeon/DungeonSelect.cpp	088CA8D0	SNC 1.2.7503.0	-O2 CPP
 src/dungeon/DungeonSelect.cpp	088CA968	SNC 1.2.7503.0	-O2 CPP
@@ -2096,8 +2098,6 @@ src/dungeon/DungeonSelect.cpp	089A45DC	SNC 1.2.7503.0	-O2 CPP
 src/dungeon/DungeonSelect.cpp	089A4648	SNC 1.2.7503.0	-O2 CPP
 src/dungeon/DungeonSelect.cpp	089A4684	SNC 1.2.7503.0	-O2 CPP
 src/dungeon/DungeonSelect_Draw.cpp	088CAA50	SNC 1.2.7503.0	-O2 CPP
-src/dungeon/DungeonSelect_GetFloor.c	088CA794	SNC 1.2.7503.0	-O2
-src/dungeon/DungeonSelect_IsFloorCleared.cpp	088CA810	SNC 1.2.7503.0	-O2 CPP
 src/dungeon/DungeonSelect_UpdateSelect.cpp	088CB318	SNC 1.2.7503.0	-O2 CPP
 src/dungeon/HuntingGet.cpp	088C47CC	SNC 1.2.7503.0	-O2 CPP
 src/dungeon/HuntingGet.cpp	088C4814	SNC 1.2.7503.0	-O2 CPP
@@ -2140,6 +2140,7 @@ src/dungeon/Select.cpp	088CB7E8	SNC 1.2.7503.0	-O2 CPP
 src/dungeon/Select.cpp	088CB838	SNC 1.2.7503.0	-O2 CPP
 src/dungeon/Select.cpp	088CB8CC	SNC 1.2.7503.0	-O2 CPP
 src/dungeon/Select.cpp	088CB924	SNC 1.2.7503.0	-O2 CPP
+src/dungeon/Select.cpp	088CB960	SNC 1.2.7503.0	-O2 CPP
 src/dungeon/Select.cpp	088CBAF4	SNC 1.2.7503.0	-O2 CPP
 src/dungeon/Select.cpp	088CBBB0	SNC 1.2.7503.0	-O2 CPP
 src/dungeon/Select.cpp	088CBC14	SNC 1.2.7503.0	-O2 CPP
@@ -2150,7 +2151,6 @@ src/dungeon/Select.cpp	088CBED8	SNC 1.2.7503.0	-O2 CPP
 src/dungeon/Select.cpp	088CBF64	SNC 1.2.7503.0	-O2 CPP
 src/dungeon/Select.cpp	088CC084	SNC 1.2.7503.0	-O2 CPP
 src/dungeon/Select.cpp	089A46C0	SNC 1.2.7503.0	-O2 CPP
-src/dungeon/Select_UpdateItemColors.cpp	088CB960	SNC 1.2.7503.0	-O2 CPP
 src/dungeon/Select_UpdateLayout.cpp	088CC39C	SNC 1.2.7503.0	-O2 CPP
 src/dungeon/TriggerGet.cpp	088C5104	SNC 1.2.7503.0	-O2 CPP
 src/dungeon/TriggerGet.cpp	088C5144	SNC 1.2.7503.0	-O2 CPP
@@ -2567,6 +2567,7 @@ src/event/Event.cpp	088D92C0	SNC 1.2.7503.0	-O2 CPP
 src/event/Event.cpp	088D92F4	SNC 1.2.7503.0	-O2 CPP
 src/event/Event.cpp	088D9304	SNC 1.2.7503.0	-O2 CPP
 src/event/Event.cpp	088D9388	SNC 1.2.7503.0	-O2 CPP
+src/event/Event.cpp	088D93D0	SNC 1.2.7503.0	-O2 CPP
 src/event/Event.cpp	088D973C	SNC 1.2.7503.0	-O2 CPP
 src/event/Event.cpp	088D9800	SNC 1.2.7503.0	-O2 CPP
 src/event/Event.cpp	088D98B8	SNC 1.2.7503.0	-O2 CPP
@@ -2625,6 +2626,7 @@ src/event/EventRes.cpp	088D6800	SNC 1.2.7503.0	-O2 CPP
 src/event/EventRes.cpp	088D6820	SNC 1.2.7503.0	-O2 CPP
 src/event/EventRes.cpp	088D6848	SNC 1.2.7503.0	-O2 CPP
 src/event/EventRes.cpp	088D68A8	SNC 1.2.7503.0	-O2 CPP
+src/event/EventRes.cpp	088D68B0	SNC 1.2.7503.0	-O2 CPP
 src/event/EventRes.cpp	088D6908	SNC 1.2.7503.0	-O2 CPP
 src/event/EventRes.cpp	088D6AF0	SNC 1.2.7503.0	-O2 CPP
 src/event/EventRes.cpp	088D6E70	SNC 1.2.7503.0	-O2 CPP
@@ -2649,12 +2651,10 @@ src/event/EventRes.cpp	088DAA68	SNC 1.2.7503.0	-O2 CPP
 src/event/EventRes_AddModel.cpp	088D6D7C	SNC 1.2.7503.0	-O2 CPP
 src/event/EventRes_AddMotion.cpp	088D6B38	SNC 1.2.7503.0	-O2 CPP
 src/event/EventRes_AttachMotions.cpp	088D759C	SNC 1.2.7503.0	-O2 CPP
-src/event/EventRes_ReleaseActors.cpp	088D68B0	SNC 1.2.7503.0	-O2
 src/event/EventRes_ReleaseAllTrap.cpp	088DAA60	SNC 1.2.7503.0	-O0 -Xc=cp
 src/event/EventRes_ReleaseByIdTrap.cpp	088DAF94	SNC 1.2.7503.0	-O0 -Xc=cp
 src/event/EventSoundBank_Ctor.cpp	089A4DA4	SNC 1.2.7503.0	-O2 CPP
 src/event/EventTexture_Ctor.cpp	089A4D90	SNC 1.2.7503.0	-O2 CPP
-src/event/Event_RestoreActors.cpp	088D93D0	SNC 1.2.7503.0	-O2 CPP
 src/event/Flag.cpp	08805734	SNC 1.2.7503.0	-O2 CPP
 src/event/Flag.cpp	088057A0	SNC 1.2.7503.0	-O2 CPP
 src/event/Flag.cpp	08805CC0	SNC 1.2.7503.0	-O2 CPP
@@ -2664,6 +2664,7 @@ src/event/Flag.cpp	08805DB4	SNC 1.2.7503.0	-O2 CPP
 src/event/Flag.cpp	08805E14	SNC 1.2.7503.0	-O2 CPP
 src/event/Flag.cpp	08805E58	SNC 1.2.7503.0	-O2 CPP
 src/event/Flag.cpp	08805EC8	SNC 1.2.7503.0	-O2 CPP
+src/event/Flag.cpp	08805F28	SNC 1.2.7503.0	-O2 CPP
 src/event/Flag.cpp	08805F44	SNC 1.2.7503.0	-O2 CPP
 src/event/Flag.cpp	08805F60	SNC 1.2.7503.0	-O2 CPP
 src/event/Flag.cpp	08805FB8	SNC 1.2.7503.0	-O2 CPP
@@ -2685,7 +2686,6 @@ src/event/Flag.cpp	088063B0	SNC 1.2.7503.0	-O2 CPP
 src/event/Flag.cpp	088063FC	SNC 1.2.7503.0	-O2 CPP
 src/event/Flag.cpp	0880646C	SNC 1.2.7503.0	-O2 CPP
 src/event/Flag.cpp	0883FE80	SNC 1.2.7503.0	-O2 CPP
-src/event/Flag_SetObject.cpp	08805F28	SNC 1.2.7503.0	-O2 CPP
 src/event/MinimapFlags.cpp	088C5FF0	SNC 1.2.7503.0	-O2 CPP
 src/event/MinimapFlags.cpp	088C6018	SNC 1.2.7503.0	-O2 CPP
 src/event/MinimapFlags.cpp	088C6044	SNC 1.2.7503.0	-O2 CPP
@@ -4021,17 +4021,18 @@ src/layout/NamePlate.cpp	0893F2C0	SNC 1.2.7503.0	-O2 CPP
 src/layout/Number.cpp	08894244	SNC 1.2.7503.0	-O2 CPP
 src/layout/Number.cpp	088942AC	SNC 1.2.7503.0	-O2 CPP
 src/layout/Number.cpp	088942EC	SNC 1.2.7503.0	-O2 CPP
+src/layout/Number.cpp	08894350	SNC 1.2.7503.0	-O2 CPP
 src/layout/Number.cpp	088946E0	SNC 1.2.7503.0	-O2 CPP
 src/layout/Number.cpp	08894708	SNC 1.2.7503.0	-O2 CPP
 src/layout/Number.cpp	08894710	SNC 1.2.7503.0	-O2 CPP
 src/layout/Number.cpp	0889473C	SNC 1.2.7503.0	-O2 CPP
-src/layout/Number_DrawEx.cpp	08894350	SNC 1.2.7503.0	-O2 CPP
 src/layout/Number_Trap.cpp	088942E4	SNC 1.2.7503.0	-O0 -Xc=cp
 src/layout/ScrollBar.cpp	0889C9AC	SNC 1.2.7503.0	-O2 CPP
 src/layout/ScrollBar.cpp	0889C9E0	SNC 1.2.7503.0	-O2 CPP
 src/layout/ScrollBar.cpp	0889CAA4	SNC 1.2.7503.0	-O2 CPP
 src/layout/ScrollBar.cpp	0889CBF8	SNC 1.2.7503.0	-O2 CPP
 src/layout/ScrollBar.cpp	0889CC00	SNC 1.2.7503.0	-O2 CPP
+src/layout/ScrollBar.cpp	0889CC08	SNC 1.2.7503.0	-O2 CPP
 src/layout/ScrollBar.cpp	0889CCA4	SNC 1.2.7503.0	-O2 CPP
 src/layout/ScrollBar.cpp	0889CCB0	SNC 1.2.7503.0	-O2 CPP
 src/layout/ScrollBar.cpp	0889CCBC	SNC 1.2.7503.0	-O2 CPP
@@ -4052,7 +4053,6 @@ src/layout/ScrollBarState.cpp	0889C924	SNC 1.2.7503.0	-O2 CPP
 src/layout/ScrollBarState.cpp	0889C980	SNC 1.2.7503.0	-O2 CPP
 src/layout/ScrollBarState.cpp	0889CDE4	SNC 1.2.7503.0	-O2 CPP
 src/layout/ScrollBarState.cpp	0889CE90	SNC 1.2.7503.0	-O2 CPP
-src/layout/ScrollBar_Draw.cpp	0889CC08	SNC 1.2.7503.0	-O2 CPP
 src/layout/ScrollBar_Setup.cpp	0889CA0C	SNC 1.2.7503.0	-O2 CPP
 src/layout/SkillIcon.cpp	0888E758	SNC 1.2.7503.0	-O2 CPP
 src/layout/SkillIcon.cpp	0888E764	SNC 1.2.7503.0	-O2 CPP
@@ -4097,6 +4097,7 @@ src/layout/Text.cpp	088E9CA8	SNC 1.2.7503.0	-O2 CPP
 src/layout/Text.cpp	088EAA18	SNC 1.2.7503.0	-O2 CPP
 src/layout/Text.cpp	088EBBD4	SNC 1.2.7503.0	-O2 CPP
 src/layout/Text.cpp	088EC3C8	SNC 1.2.7503.0	-O2 CPP
+src/layout/Text.cpp	088EC8B8	SNC 1.2.7503.0	-O2 CPP
 src/layout/TextBuf_Reserve.cpp	088E7408	SNC 1.2.7503.0	-O2 CPP
 src/layout/TextField_CalcHeight.cpp	088BA5CC	SNC 1.2.7503.0	-O2 CPP
 src/layout/TextTask.cpp	0893B884	SNC 1.2.7503.0	-O2 CPP
@@ -4107,16 +4108,15 @@ src/layout/TextTask.cpp	0893B8DC	SNC 1.2.7503.0	-O2 CPP
 src/layout/TextTask.cpp	0893B8F0	SNC 1.2.7503.0	-O2 CPP
 src/layout/TextTask.cpp	0893B904	SNC 1.2.7503.0	-O2 CPP
 src/layout/TextTask.cpp	0893B920	SNC 1.2.7503.0	-O2 CPP
-src/layout/Text_DrawGlyphs.cpp	088EC8B8	SNC 1.2.7503.0	-O2 CPP
 src/layout/TimeIcon.cpp	088A2F64	SNC 1.2.7503.0	-O2 CPP
 src/layout/TimeIcon.cpp	088A2FCC	SNC 1.2.7503.0	-O2 CPP
+src/layout/TimeIcon.cpp	088A2FD8	SNC 1.2.7503.0	-O2 CPP
 src/layout/TimeIcon.cpp	088A3058	SNC 1.2.7503.0	-O2 CPP
+src/layout/TimeIcon.cpp	088A30A0	SNC 1.2.7503.0	-O2 CPP
 src/layout/TimeIcon.cpp	088A30FC	SNC 1.2.7503.0	-O2 CPP
 src/layout/TimeIcon.cpp	088A31A8	SNC 1.2.7503.0	-O2 CPP
 src/layout/TimeIcon.cpp	088A35C8	SNC 1.2.7503.0	-O2 CPP
 src/layout/TimeIcon_Ctor.cpp	088A33F0	SNC 1.2.7503.0	-O2 CPP
-src/layout/TimeIcon_HideNow.cpp	088A30A0	SNC 1.2.7503.0	-O2
-src/layout/TimeIcon_Show.cpp	088A2FD8	SNC 1.2.7503.0	-O2
 src/layout/Ui_AreAllDone.cpp	088D9C48	SNC 1.2.7503.0	-O2 CPP
 src/libc/Crt_Sbrk.c	0896DC04	GCC 3.3.3 PSP build (tools/gcc33)	-O3 -G0 -mabi=eabi -mlong32 -mgp32 -mno-abicalls -mips2 -mgas -msplit-addresses -mtune=r4000 -msingle-float
 src/libc/Crt_Start.c	0896D6E4	GCC 3.3.3 PSP build (tools/gcc33)	-O3 -G0 -mabi=eabi -mlong32 -mgp32 -mno-abicalls -mips2 -mgas -msplit-addresses -mtune=r4000 -msingle-float
@@ -4760,6 +4760,7 @@ src/menu/InfoMatPop.cpp	088860C0	SNC 1.2.7503.0	-O2 CPP
 src/menu/InfoMatPop.cpp	08886130	SNC 1.2.7503.0	-O2 CPP
 src/menu/InfoMatPop.cpp	0888619C	SNC 1.2.7503.0	-O2 CPP
 src/menu/InfoMatPop.cpp	088861B8	SNC 1.2.7503.0	-O2 CPP
+src/menu/InfoMatPop.cpp	08886218	SNC 1.2.7503.0	-O2 CPP
 src/menu/InfoMatPop.cpp	088863E4	SNC 1.2.7503.0	-O2 CPP
 src/menu/InfoMatPop.cpp	088864D8	SNC 1.2.7503.0	-O2 CPP
 src/menu/InfoMatPop.cpp	08886654	SNC 1.2.7503.0	-O2 CPP
@@ -4773,7 +4774,6 @@ src/menu/InfoMatPop.cpp	089A1190	SNC 1.2.7503.0	-O2 CPP
 src/menu/InfoMatPop.cpp	089A11F8	SNC 1.2.7503.0	-O2 CPP
 src/menu/InfoMatPop.cpp	089A1278	SNC 1.2.7503.0	-O2 CPP
 src/menu/InfoMatPop.cpp	089A12B8	SNC 1.2.7503.0	-O2 CPP
-src/menu/InfoMatPop_Update.cpp	08886218	SNC 1.2.7503.0	-O2 CPP
 src/menu/InfoMatrix.cpp	0887BDEC	SNC 1.2.7503.0	-O2 CPP
 src/menu/InfoMatrix.cpp	0887C0B8	SNC 1.2.7503.0	-O2 CPP
 src/menu/InfoMatrix.cpp	0887C13C	SNC 1.2.7503.0	-O2 CPP
@@ -4887,6 +4887,7 @@ src/menu/MainMenu.cpp	08889D80	SNC 1.2.7503.0	-O2 CPP
 src/menu/MainMenu.cpp	08889F3C	SNC 1.2.7503.0	-O2 CPP
 src/menu/MainMenu.cpp	08889F84	SNC 1.2.7503.0	-O2 CPP
 src/menu/MainMenu.cpp	08889FA0	SNC 1.2.7503.0	-O2 CPP
+src/menu/MainMenu.cpp	08889FBC	SNC 1.2.7503.0	-O2 CPP
 src/menu/MainMenu.cpp	0888A0D0	SNC 1.2.7503.0	-O2 CPP
 src/menu/MainMenu.cpp	0888A1C8	SNC 1.2.7503.0	-O2 CPP
 src/menu/MainMenu.cpp	0888A518	SNC 1.2.7503.0	-O2 CPP
@@ -4953,7 +4954,6 @@ src/menu/MainMenuSgPage.cpp	0888B3B8	SNC 1.2.7503.0	-O2 CPP
 src/menu/MainMenuStatusPage.cpp	0888B378	SNC 1.2.7503.0	-O2 CPP
 src/menu/MainMenuStatusPage.cpp	0888B380	SNC 1.2.7503.0	-O2 CPP
 src/menu/MainMenuStatusPage.cpp	0888B388	SNC 1.2.7503.0	-O2 CPP
-src/menu/MainMenu_Ctor.cpp	08889FBC	SNC 1.2.7503.0	-O2 CPP
 src/menu/MainMenu_UpdateDigits.cpp	08889DEC	SNC 1.2.7503.0	-O2 CPP
 src/menu/Mission.cpp	0888D6A0	SNC 1.2.7503.0	-O2 CPP
 src/menu/Mission.cpp	0888D6C0	SNC 1.2.7503.0	-O2 CPP
@@ -5181,6 +5181,7 @@ src/menu/Osioki.cpp	08897D00	SNC 1.2.7503.0	-O2 CPP
 src/menu/Osioki.cpp	08897DB0	SNC 1.2.7503.0	-O2 CPP
 src/menu/Osioki.cpp	08897EA8	SNC 1.2.7503.0	-O2 CPP
 src/menu/Osioki.cpp	08897F64	SNC 1.2.7503.0	-O2 CPP
+src/menu/Osioki.cpp	088980A4	SNC 1.2.7503.0	-O2 CPP
 src/menu/Osioki.cpp	08898118	SNC 1.2.7503.0	-O2 CPP
 src/menu/Osioki.cpp	08898134	SNC 1.2.7503.0	-O2 CPP
 src/menu/Osioki.cpp	088981A8	SNC 1.2.7503.0	-O2 CPP
@@ -5209,6 +5210,7 @@ src/menu/Osioki.cpp	08898A0C	SNC 1.2.7503.0	-O2 CPP
 src/menu/Osioki.cpp	08898ABC	SNC 1.2.7503.0	-O2 CPP
 src/menu/Osioki.cpp	08898BC4	SNC 1.2.7503.0	-O2 CPP
 src/menu/Osioki.cpp	08898CCC	SNC 1.2.7503.0	-O2 CPP
+src/menu/Osioki.cpp	088994A0	SNC 1.2.7503.0	-O2 CPP
 src/menu/Osioki.cpp	08899ABC	SNC 1.2.7503.0	-O2 CPP
 src/menu/Osioki.cpp	08899DFC	SNC 1.2.7503.0	-O2 CPP
 src/menu/Osioki.cpp	0889A0BC	SNC 1.2.7503.0	-O2 CPP
@@ -5224,8 +5226,6 @@ src/menu/Osioki.cpp	089A2B90	SNC 1.2.7503.0	-O2 CPP
 src/menu/Osioki.cpp	089A2BFC	SNC 1.2.7503.0	-O2 CPP
 src/menu/Osioki.cpp	089A2C38	SNC 1.2.7503.0	-O2 CPP
 src/menu/OsiokiPaths_Ctor.cpp	08897ACC	SNC 1.2.7503.0	-O2 CPP
-src/menu/Osioki_Draw.cpp	088994A0	SNC 1.2.7503.0	-O2 CPP
-src/menu/Osioki_ReleasePack.c	088980A4	SNC 1.2.7503.0	-O2
 src/menu/Osioki_Update.cpp	08898CE8	SNC 1.2.7503.0	-O2 CPP
 src/menu/Poem.cpp	088D4594	SNC 1.2.7503.0	-O2 CPP
 src/menu/Poem.cpp	088D460C	SNC 1.2.7503.0	-O2 CPP
@@ -5242,6 +5242,7 @@ src/menu/Poem.cpp	088D4DE8	SNC 1.2.7503.0	-O2 CPP
 src/menu/Poem.cpp	088D4E70	SNC 1.2.7503.0	-O2 CPP
 src/menu/Poem.cpp	088D524C	SNC 1.2.7503.0	-O2 CPP
 src/menu/Poem.cpp	088D526C	SNC 1.2.7503.0	-O2 CPP
+src/menu/Poem.cpp	088D54C0	SNC 1.2.7503.0	-O2 CPP
 src/menu/Poem.cpp	088D5814	SNC 1.2.7503.0	-O2 CPP
 src/menu/Poem.cpp	089A4A80	SNC 1.2.7503.0	-O2 CPP
 src/menu/Poem.cpp	089A4AAC	SNC 1.2.7503.0	-O2 CPP
@@ -5263,7 +5264,6 @@ src/menu/PoemTask.cpp	089A4C40	SNC 1.2.7503.0	-O2 CPP
 src/menu/PoemTask.cpp	089A4C7C	SNC 1.2.7503.0	-O2 CPP
 src/menu/PoemTask_SpawnLight.cpp	088D574C	SNC 1.2.7503.0	-O2 CPP
 src/menu/Poem_LoadAssets.cpp	088D47B8	SNC 1.2.7503.0	-O2 CPP
-src/menu/Poem_LoadAssets2.cpp	088D54C0	SNC 1.2.7503.0	-O2 CPP
 src/menu/Poem_Open.cpp	088D51D4	SNC 1.2.7503.0	-O2 CPP
 src/menu/Poem_Update.cpp	088D4E94	SNC 1.2.7503.0	-O2 CPP
 src/menu/Poem_UpdateLight.cpp	088D4C14	SNC 1.2.7503.0	-O2 CPP
@@ -5456,8 +5456,8 @@ src/menu/SgEntry.cpp	088A490C	SNC 1.2.7503.0	-O2 CPP
 src/menu/SgItem_Ctor.cpp	0889D268	SNC 1.2.7503.0	-O2 CPP
 src/menu/SgLine.cpp	0889D2B4	SNC 1.2.7503.0	-O2 CPP
 src/menu/SgLine.cpp	0889D2DC	SNC 1.2.7503.0	-O2 CPP
-src/menu/SgLines_Clear.cpp	0889D348	SNC 1.2.7503.0	-O2 CPP
-src/menu/SgLines_Ctor.cpp	0889D308	SNC 1.2.7503.0	-O2 CPP
+src/menu/SgLines.cpp	0889D308	SNC 1.2.7503.0	-O2 CPP
+src/menu/SgLines.cpp	0889D348	SNC 1.2.7503.0	-O2 CPP
 src/menu/SgList.cpp	088A3D70	SNC 1.2.7503.0	-O2 CPP
 src/menu/SgList.cpp	088A3DE8	SNC 1.2.7503.0	-O2 CPP
 src/menu/SgList_Get.cpp	088A46D8	SNC 1.2.7503.0	-O3 CPP

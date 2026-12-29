@@ -46,7 +46,7 @@ static inline void Scale(Vec3WA *o, const Vec3WA *a, float k)
     o->z = w.z;
 }
 
-int Segment_ClosestPoint(Vec3WA *out, const Vec3WA *a, const Vec3WA *b, const Vec3WA *p)
+int Segment_ClosestPoint(Vec3WA *out, const Vec3WA *from, const Vec3WA *to, const Vec3WA *position)
 {
     Vec3WA s;
     float m, lo, hi;
@@ -56,8 +56,8 @@ int Segment_ClosestPoint(Vec3WA *out, const Vec3WA *a, const Vec3WA *b, const Ve
     Vec3WA g;
     Vec3WA *ps = &s, *pg = &g;
     float k, l;
-    Sub(&d, p, a, &s);
-    Sub(&q, b, a, &s);
+    Sub(&d, position, from, &s);
+    Sub(&q, to, from, &s);
     k = Vfpu_Vec3Dot(&d, &q);
     l = Vfpu_Vec3Dot(&q, &q);
     if (l == 0.0f)
@@ -69,9 +69,9 @@ int Segment_ClosestPoint(Vec3WA *out, const Vec3WA *a, const Vec3WA *b, const Ve
     Scale(&u, &q, k);
     {
         const Vec3WA *pu = &u;
-        Add(&d, a, pu, &s);
+        Add(&d, from, pu, &s);
     }
-    Sub(&q, &d, p, &s);
+    Sub(&q, &d, position, &s);
     out->x = d.x;
     out->y = d.y;
     out->z = d.z;

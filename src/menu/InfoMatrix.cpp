@@ -51,23 +51,23 @@ extern int g_InfoMatrixMtxCgr00Part;
 extern const char *g_InfoMatrixDataPaths[8];
 extern const char *g_InfoMatrixTextPaths[8];
 extern const char *g_InfoMatrixTexPaths[8];
-extern int D_08A2D960;
-extern int D_08A2D964;
-extern int D_08A2D968;
-extern int D_08A2D96C;
-extern int D_08A2D970;
-extern Pos2 D_08A2D980;
-extern Pos2 D_08A2D990;
-extern Pos2 D_08A2D9A0;
-extern Pos2 D_08A2D9B0;
-extern Pos2 D_08A2D9C0;
+extern int g_InfoMatrixEntryScaleReady;
+extern int g_InfoMatrixEntrySmallScaleReady;
+extern int g_InfoMatrixEntryTextSizeReady;
+extern int g_InfoMatrixEntryTextSize2Ready;
+extern int g_InfoMatrixEntryTextSize3Ready;
+extern Pos2 g_InfoMatrixEntryScale;
+extern Pos2 g_InfoMatrixEntrySmallScale;
+extern Pos2 g_InfoMatrixEntryTextSize;
+extern Pos2 g_InfoMatrixEntryTextSize2;
+extern Pos2 g_InfoMatrixEntryTextSize3;
 extern Pos2 Vfpu_Vec2Add(const Pos2 &, const Pos2 &);
 extern char *g_InfoMatrixTabParts[6];
 extern const int g_InfoMatrixRuleIds[27];
-extern const int D_089B6EF0[6];
-extern const int D_089B6F08[6];
-extern const int D_089B6F20[4];
-extern ScreenStateFunc D_089B6A24;
+extern const int g_InfoMatrixTabGroups1[6];
+extern const int g_InfoMatrixTabGroups2[6];
+extern const int g_InfoMatrixTabGroups3[4];
+extern ScreenStateFunc InfoMatrix_NoState_method;
 extern const ScreenStateFunc InfoMatrix_LoadPack_method, InfoMatrix_LoadAssets_method, InfoMatrix_Unload_method,
     InfoMatrix_ReleasePack_method, InfoMatrix_Finish_method, InfoMatrix_UpdateOpen_method,
     InfoMatrix_UpdateClose_method;
@@ -122,13 +122,13 @@ int InfoMatrix_CheckRule(MenuGroupData *data, int id, int selection)
 bool InfoMatrix_Open(int a, int b)
 {
     if (!g_InfoMatrix) {
-        struct InfoMatrixParams *r = 0;
-        struct InfoMatrixParams *p = (struct InfoMatrixParams *)Mem_New(0x6260);
-        if (p) {
-            InfoMatrix_Init((InfoMatrix *)p, a, b);
-            r = p;
+        struct InfoMatrixParams *infoMatrixParams = 0;
+        struct InfoMatrixParams *created = (struct InfoMatrixParams *)Mem_New(0x6260);
+        if (created) {
+            InfoMatrix_Init((InfoMatrix *)created, a, b);
+            infoMatrixParams = created;
         }
-        g_InfoMatrix = (InfoMatrix *)r;
+        g_InfoMatrix = (InfoMatrix *)infoMatrixParams;
     }
     return g_InfoMatrix != 0;
 }
@@ -705,10 +705,11 @@ int InfoMatrix_GetEntryState(InfoMatrix *matrix, int sub)
 
 int InfoMatrix_GetCurrentText(void *sArg)
 {
-    InfoMatrix *s = (InfoMatrix *)sArg;
-    if (s->viewMode == 1) {
-        InfoMatrixParams *t = (InfoMatrixParams *)&s->params;
-        return (int)InfoMatrix_GetText((InfoMatrix *)s, t->chara, s->tab, t->slot);
+    InfoMatrix *infoMatrix = (InfoMatrix *)sArg;
+    if (infoMatrix->viewMode == 1) {
+        InfoMatrixParams *infoMatrixParams = (InfoMatrixParams *)&infoMatrix->params;
+        return (int)InfoMatrix_GetText(
+            (InfoMatrix *)infoMatrix, infoMatrixParams->chara, infoMatrix->tab, infoMatrixParams->slot);
     }
     return 0;
 }
@@ -1116,36 +1117,36 @@ void InfoMatrix_DrawEntry(void *s, const char *text1, const char *text2, const c
     bool sel)
 {
     DrawEntrySurface *surf = (DrawEntrySurface *)surfArg;
-    if (!D_08A2D960) {
-        D_08A2D960 = 1;
-        D_08A2D980.x = 1.0f;
-        D_08A2D980.y = 1.0f;
+    if (!g_InfoMatrixEntryScaleReady) {
+        g_InfoMatrixEntryScaleReady = 1;
+        g_InfoMatrixEntryScale.x = 1.0f;
+        g_InfoMatrixEntryScale.y = 1.0f;
     }
-    if (!D_08A2D964) {
-        D_08A2D964 = 1;
-        D_08A2D990.x = 0.9f;
-        D_08A2D990.y = 0.9f;
+    if (!g_InfoMatrixEntrySmallScaleReady) {
+        g_InfoMatrixEntrySmallScaleReady = 1;
+        g_InfoMatrixEntrySmallScale.x = 0.9f;
+        g_InfoMatrixEntrySmallScale.y = 0.9f;
     }
-    if (!D_08A2D968) {
-        D_08A2D968 = 1;
+    if (!g_InfoMatrixEntryTextSizeReady) {
+        g_InfoMatrixEntryTextSizeReady = 1;
         float w = g_DefaultTextSize;
         float h = 4.0f + w;
-        D_08A2D9A0.x = w;
-        D_08A2D9A0.y = h;
+        g_InfoMatrixEntryTextSize.x = w;
+        g_InfoMatrixEntryTextSize.y = h;
     }
-    if (!D_08A2D96C) {
-        D_08A2D96C = 1;
-        float w = D_08A2D9A0.x * D_08A2D990.x;
-        float h = D_08A2D9A0.y - 3.0f;
-        D_08A2D9B0.x = w;
-        D_08A2D9B0.y = h;
+    if (!g_InfoMatrixEntryTextSize2Ready) {
+        g_InfoMatrixEntryTextSize2Ready = 1;
+        float w = g_InfoMatrixEntryTextSize.x * g_InfoMatrixEntrySmallScale.x;
+        float h = g_InfoMatrixEntryTextSize.y - 3.0f;
+        g_InfoMatrixEntryTextSize2.x = w;
+        g_InfoMatrixEntryTextSize2.y = h;
     }
-    if (!D_08A2D970) {
-        D_08A2D970 = 1;
+    if (!g_InfoMatrixEntryTextSize3Ready) {
+        g_InfoMatrixEntryTextSize3Ready = 1;
         float w = g_DefaultTextSize;
         float h = 12.0f + w;
-        D_08A2D9C0.x = w;
-        D_08A2D9C0.y = h;
+        g_InfoMatrixEntryTextSize3.x = w;
+        g_InfoMatrixEntryTextSize3.y = h;
     }
     if (text1 && text2 && part1 && part2 && part3) {
         Pos2 pos(0.0f, 0.0f);
@@ -1165,8 +1166,8 @@ void InfoMatrix_DrawEntry(void *s, const char *text1, const char *text2, const c
             c.g = 240;
             c.b = 240;
         }
-        Text_DrawFormattedVec(
-            (const Vec2 *)&pos, (const Vec2 *)&D_08A2D980, (const Vec2 *)&D_08A2D9A0, text1, 28, c.word, 1, 14, 0);
+        Text_DrawFormattedVec((const Vec2 *)&pos, (const Vec2 *)&g_InfoMatrixEntryScale,
+            (const Vec2 *)&g_InfoMatrixEntryTextSize, text1, 28, c.word, 1, 14, 0);
         if (icon) {
             Layout_GetPartPos(&((InfoMatrix *)s)->tabLayout, Layout_FindPart(&((InfoMatrix *)s)->tabLayout, (int)part3),
                 (Vec2 *)&pos);
@@ -1193,8 +1194,8 @@ void InfoMatrix_DrawEntry(void *s, const char *text1, const char *text2, const c
             c.b = 240;
         }
         if ((char *)&((InfoMatrix *)s)->texts)
-            Text_DrawFormattedVec(
-                (const Vec2 *)&pos, (const Vec2 *)&D_08A2D990, (const Vec2 *)&D_08A2D9B0, text2, 16, c.word, 1, 14, 0);
+            Text_DrawFormattedVec((const Vec2 *)&pos, (const Vec2 *)&g_InfoMatrixEntrySmallScale,
+                (const Vec2 *)&g_InfoMatrixEntryTextSize2, text2, 16, c.word, 1, 14, 0);
     }
 }
 
@@ -1211,9 +1212,9 @@ void InfoMatrix_PlayPanelMotion(InfoMatrix *matrix, int step)
         Layout_SetFlags(&matrix->tabLayout, g_LayoutHidden);
         Layout_SetFlags(&matrix->layout, g_LayoutHidden);
         Layout_SetPartNamed(&matrix->mainLayout, s_main_bg, 0x134000B);
-        InfoMatrixParams *b = (&matrix->params);
+        InfoMatrixParams *infoMatrixParams = (&matrix->params);
         int img = -1;
-        InfoMatrix_GetCharaTexture(matrix, b->chara, &img);
+        InfoMatrix_GetCharaTexture(matrix, infoMatrixParams->chara, &img);
         InfoMatrixEx_SetCharacterImage(matrix, img);
         matrix->charaPanelState = 3;
         InfoMatrix_UpdateCharaPanel(matrix);
@@ -1231,8 +1232,8 @@ void InfoMatrix_PlayPanelMotion(InfoMatrix *matrix, int step)
         break;
     }
     case 2: {
-        InfoMatrixParams *b = (&matrix->params);
-        int id = b->chara;
+        InfoMatrixParams *infoMatrixParams = (&matrix->params);
+        int id = infoMatrixParams->chara;
         int img = -1;
         InfoMatrix_GetCharaTexture(matrix, id, &img);
         if (!InfoMatrix_IsCharaKnown(matrix, id))
@@ -1307,19 +1308,19 @@ void InfoMatrix_GetTabNames(
         }
     bool a = false;
     for (i = 0; i < 6; i++)
-        if (InfoMatrixEx_SelectAvailableGroup((MenuGroups *)((Groups *)groups), D_089B6EF0[i], idx)) {
+        if (InfoMatrixEx_SelectAvailableGroup((MenuGroups *)((Groups *)groups), g_InfoMatrixTabGroups1[i], idx)) {
             a = true;
             break;
         }
     bool b = false;
     for (i = 0; i < 6; i++)
-        if (InfoMatrixEx_SelectAvailableGroup((MenuGroups *)((Groups *)groups), D_089B6F08[i], idx)) {
+        if (InfoMatrixEx_SelectAvailableGroup((MenuGroups *)((Groups *)groups), g_InfoMatrixTabGroups2[i], idx)) {
             b = true;
             break;
         }
     bool c = false;
     for (i = 0; i < 4; i++)
-        if (InfoMatrixEx_SelectAvailableGroup((MenuGroups *)((Groups *)groups), D_089B6F20[i], idx)) {
+        if (InfoMatrixEx_SelectAvailableGroup((MenuGroups *)((Groups *)groups), g_InfoMatrixTabGroups3[i], idx)) {
             c = true;
             break;
         }
@@ -1382,8 +1383,8 @@ void InfoMatrix_StaticInit(void)
 extern "C" {
 StateOf<InfoMatrixParams> *InfoMatrixState_Ctor(StateOf<InfoMatrixParams> *s)
 {
-    s->state.current = D_089B6A24;
-    s->state.previous = D_089B6A24;
+    s->state.current = InfoMatrix_NoState_method;
+    s->state.previous = InfoMatrix_NoState_method;
     s->state.phase = 0;
     s->params.chara = 0;
     s->params.scroll = 0;

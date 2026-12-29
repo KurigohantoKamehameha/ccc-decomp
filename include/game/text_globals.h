@@ -12,7 +12,7 @@ extern int g_TextNumberVars[256];
 extern char D_089BE170[4];
 extern char D_089BE174[4];
 extern char D_089BE178[4];
-extern int D_08A29798;
+extern int g_TextTagColor;
 #ifdef __cplusplus
 }
 #endif

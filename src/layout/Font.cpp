@@ -40,18 +40,18 @@ struct T {
 };
 
 extern "C" {
-extern T D_08A297E0;
-extern T D_08A297EC;
-extern T D_08A297F8;
+extern T g_GlyphMap0DtorNode;
+extern T g_GlyphMap1DtorNode;
+extern T g_GlyphMap2DtorNode;
 extern void __record_needed_destruction(T *);
 }
 
 void Font_InitStatic(void)
 {
     GlyphMap_Ctor(&g_GlyphMap0);
-    __record_needed_destruction(&D_08A297E0);
+    __record_needed_destruction(&g_GlyphMap0DtorNode);
     GlyphMap_Ctor(&g_GlyphMap1);
-    __record_needed_destruction(&D_08A297EC);
+    __record_needed_destruction(&g_GlyphMap1DtorNode);
     GlyphMap_Ctor(&g_GlyphMap2);
-    __record_needed_destruction(&D_08A297F8);
+    __record_needed_destruction(&g_GlyphMap2DtorNode);
 }

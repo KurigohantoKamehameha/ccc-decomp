@@ -40,7 +40,7 @@ extern char *g_BattleVoiceBases[1];
 void ScreenFx_SetFilterOn(bool);
 void BattleEvent_UpdateDisplay(BattleUnit *, int);
 extern int g_BattleStartVoices[1][2];
-int func_08821E40(int);
+int CharaId_IsSilentServant(int);
 }
 
 void Battle_DrawPhase4(int a, int b)
@@ -660,15 +660,15 @@ int Battle_GetStoryVoice(Battle *battle)
     int r = -1;
     int f = 1;
     for (int i = 0; i < 2; i++) {
-        Ut *a = (*(Ls *)&battle->units).At(i);
-        k[i] = a->kind;
-        a = (*(Ls *)&battle->units).At(i);
-        w[i] = a->actor->charaId;
+        Ut *unit = (*(Ls *)&battle->units).At(i);
+        k[i] = unit->kind;
+        unit = (*(Ls *)&battle->units).At(i);
+        w[i] = unit->actor->charaId;
         if (i == 0) {
-            a = (*(Ls *)&battle->units).At(i);
-            if (a->master) {
-                a = (*(Ls *)&battle->units).At(i);
-                if (a->master->kind == 1)
+            unit = (*(Ls *)&battle->units).At(i);
+            if (unit->master) {
+                unit = (*(Ls *)&battle->units).At(i);
+                if (unit->master->kind == 1)
                     f = 0;
             }
         }
@@ -887,7 +887,7 @@ void Battle_PlayStartVoice(Battle *battle, int who)
                         line = Pick(r, a, 3);
                     }
                 }
-            } else if (t.type[1] == 1 && !func_08821E40(t.kind[1])) {
+            } else if (t.type[1] == 1 && !CharaId_IsSilentServant(t.kind[1])) {
                 line = 0x6A;
                 if (battle->flags & 8)
                     tgt = us[1];

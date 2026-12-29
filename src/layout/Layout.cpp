@@ -25,7 +25,7 @@
 extern "C" {
 extern void Text_DrawFormatted(float, float, int, int, int, int, int, int, const char *, int, unsigned int, int, float,
     float, unsigned int, int, unsigned int, int, int);
-extern unsigned int D_08A2935C;
+extern unsigned int g_PartHasKeyOffset;
 extern unsigned int g_PartResetMatrix;
 int Gfx_DrawPoly(TexColorVertex *, float, float, int, int, int, int, int);
 int Gfx_DrawTriangle(float, float, TexColorVertex *, int, int, int, int, int);
@@ -797,14 +797,14 @@ void Layout_DrawWrappedText(Layout *layout, const Vec2 *pos, const Vec2 *size, c
 void Layout_SetFlags(Layout *layout, unsigned int flags)
 {
     layout->flags |= flags;
-    if (flags & D_08A2933C)
+    if (flags & g_LayoutUseKeyOffsets)
         Mob_SetPartFlags(layout->mob->layout, 0x200);
 }
 
 void Layout_ClearFlags(Layout *layout, unsigned int flags)
 {
     layout->flags &= ~flags;
-    if (flags & D_08A2933C)
+    if (flags & g_LayoutUseKeyOffsets)
         Mob_ClearPartFlags(layout->mob->layout, 0x200);
 }
 
@@ -1023,9 +1023,9 @@ void Layout_Update(Layout *layout)
         MobKey *key = (MobKey *)data;
         for (i = 0; i < layout->partCount; i++, key++) {
             if (key->flags & 0x10000)
-                Layout_SetPartFlags(layout, i, D_08A2935C);
+                Layout_SetPartFlags(layout, i, g_PartHasKeyOffset);
             else {
-                Layout_ClearPartFlags(layout, i, D_08A2935C);
+                Layout_ClearPartFlags(layout, i, g_PartHasKeyOffset);
                 if (Layout_HasPartFlags(layout, i, g_PartOffset) == 1)
                     key->flags |= 0x10000;
             }
@@ -1235,7 +1235,7 @@ int Layout_DrawFrame(MobLayout *mobLayout, MobPart *mobPart, int a2, int a3, flo
 
 int Layout_GetPartOffset(MobLayout *mobLayout, int a1, RenderTask *renderTask, float *a3, float *t0, float *t1)
 {
-    float *t2 =(float *)(((RenderTask *)renderTask)->data);
+    float *t2 = (float *)(((RenderTask *)renderTask)->data);
     struct MobKey *f50 = ((struct MobKey *)mobLayout->keys);
     int flag = 0;
     if (((RenderTask *)renderTask)->parent != -1) {

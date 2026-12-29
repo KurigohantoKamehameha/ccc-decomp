@@ -28,11 +28,11 @@ struct Hunt {
 static inline int Kind(void)
 {
     int i, j;
-    for (i = 0; i < sizeof(((int *)D_089BBFF0)) / sizeof(((int *)D_089BBFF0)[0]); i++)
-        if (((int *)D_089BBFF0)[i] != -1 && ((int *)D_089BBFF0)[i] == g_GameState.area)
+    for (i = 0; i < sizeof(((int *)g_HuntingAreas)) / sizeof(((int *)g_HuntingAreas)[0]); i++)
+        if (((int *)g_HuntingAreas)[i] != -1 && ((int *)g_HuntingAreas)[i] == g_GameState.area)
             return 1;
-    for (j = 0; j < sizeof(((int *)D_089BBFF4)) / sizeof(((int *)D_089BBFF4)[0]); j++)
-        if (((int *)D_089BBFF4)[j] != -1 && ((int *)D_089BBFF4)[j] == g_GameState.area)
+    for (j = 0; j < sizeof(((int *)g_HuntingAreas2)) / sizeof(((int *)g_HuntingAreas2)[0]); j++)
+        if (((int *)g_HuntingAreas2)[j] != -1 && ((int *)g_HuntingAreas2)[j] == g_GameState.area)
             return 2;
     return 0;
 }

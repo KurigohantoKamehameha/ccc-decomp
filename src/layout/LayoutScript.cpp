@@ -27,13 +27,13 @@ MobPart *LayoutScript_GetPart(Script *script, int part)
 
 bool LayoutScript_ShowPart(void *script, void *part, bool on)
 {
-    struct MobPart *u = (MobPart *)LayoutScript_GetPart((Script *)script, (int)part);
-    if (!u)
+    struct MobPart *mobPart = (MobPart *)LayoutScript_GetPart((Script *)script, (int)part);
+    if (!mobPart)
         return false;
     if (on == true)
-        u->flags &= ~4;
+        mobPart->flags &= ~4;
     else
-        u->flags |= 4;
+        mobPart->flags |= 4;
     return true;
 }
 

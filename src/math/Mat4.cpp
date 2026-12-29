@@ -134,19 +134,19 @@ float *Mat4_Set(Mat4A *mArg, float a, float b, float c, float d, float e, float 
     return m;
 }
 
-float Mat4_Determinant(Mat4 *m)
+float Mat4_Determinant(Mat4 *matrix)
 {
-    return Vfpu_Mat4Determinant(m);
+    return Vfpu_Mat4Determinant(matrix);
 }
 
-Mat4 Mat4_Inverse(Mat4 *m)
+Mat4 Mat4_Inverse(Mat4 *matrix)
 {
     Vec4 det;
     Mat4 r;
-    det.x = Mat4_Determinant(m);
+    det.x = Mat4_Determinant(matrix);
     if (det.x == 0.0f)
         return g_IdentityMatrix;
-    sceVfpuMatrix4Inverse2(&r, &det.x, m);
+    sceVfpuMatrix4Inverse2(&r, &det.x, matrix);
     return r;
 }
 
@@ -176,9 +176,9 @@ void Mat4_InitGlobalIdentity(void)
         0.0f, 0.0f, 0.0f, 0.0f, 1.0f);
 }
 
-void Mat4_Identity(Mat4 *a)
+void Mat4_Identity(Mat4 *matrix)
 {
-    Vfpu_Mat4Identity(a);
+    Vfpu_Mat4Identity(matrix);
 }
 
 float *Mat4_TransformPoint(float *out, const float *in, const float *m)
@@ -201,9 +201,9 @@ float *Mat4_TransformDir(float *out, const float *in, const float *m)
     return out;
 }
 
-Mat4 *Mat4_FromAxisAngle(Mat4 *out, const void *unused, Vec4 *q, float a)
+Mat4 *Mat4_FromAxisAngle(Mat4 *out, const void *unused, Vec4 *result, float a)
 {
-    struct Vec4 t = *q;
+    struct Vec4 t = *result;
     struct Vec4 u, w;
     struct Mat4 m;
     Vfpu_Vec4Normalize(&u, &t);
@@ -225,70 +225,70 @@ Mat4 *Mat4_RotateYXZ(Mat4 *out, Mat4 *in, float x, float y, float z)
     return out;
 }
 
-void Mat4_RotateLocalXYZ(Mat4 *out, Mat4 *b, float x, float y, float z)
+void Mat4_RotateLocalXYZ(Mat4 *out, Mat4 *matrix, float x, float y, float z)
 {
     Mat4 r;
     Vfpu_Mat4Identity(&r);
     sceVfpuMatrix4RotX(&r, &r, x);
     sceVfpuMatrix4RotY(&r, &r, y);
     sceVfpuMatrix4RotZ(&r, &r, z);
-    Vfpu_Mat4Mul(b, b, &r);
-    *out = *b;
+    Vfpu_Mat4Mul(matrix, matrix, &r);
+    *out = *matrix;
 }
 
-void Mat4_RotateLocalXZY(Mat4 *out, Mat4 *b, float x, float y, float z)
+void Mat4_RotateLocalXZY(Mat4 *out, Mat4 *matrix, float x, float y, float z)
 {
     Mat4 r;
     Vfpu_Mat4Identity(&r);
     sceVfpuMatrix4RotX(&r, &r, x);
     sceVfpuMatrix4RotZ(&r, &r, z);
     sceVfpuMatrix4RotY(&r, &r, y);
-    Vfpu_Mat4Mul(b, b, &r);
-    *out = *b;
+    Vfpu_Mat4Mul(matrix, matrix, &r);
+    *out = *matrix;
 }
 
-void Mat4_RotateLocalYXZ(Mat4 *out, Mat4 *b, float x, float y, float z)
+void Mat4_RotateLocalYXZ(Mat4 *out, Mat4 *matrix, float x, float y, float z)
 {
     Mat4 r;
     Vfpu_Mat4Identity(&r);
     sceVfpuMatrix4RotY(&r, &r, y);
     sceVfpuMatrix4RotX(&r, &r, x);
     sceVfpuMatrix4RotZ(&r, &r, z);
-    Vfpu_Mat4Mul(b, b, &r);
-    *out = *b;
+    Vfpu_Mat4Mul(matrix, matrix, &r);
+    *out = *matrix;
 }
 
-void Mat4_RotateLocalYZX(Mat4 *out, Mat4 *b, float x, float y, float z)
+void Mat4_RotateLocalYZX(Mat4 *out, Mat4 *matrix, float x, float y, float z)
 {
     Mat4 r;
     Vfpu_Mat4Identity(&r);
     sceVfpuMatrix4RotY(&r, &r, y);
     sceVfpuMatrix4RotZ(&r, &r, z);
     sceVfpuMatrix4RotX(&r, &r, x);
-    Vfpu_Mat4Mul(b, b, &r);
-    *out = *b;
+    Vfpu_Mat4Mul(matrix, matrix, &r);
+    *out = *matrix;
 }
 
-void Mat4_RotateLocalZXY(Mat4 *out, Mat4 *b, float x, float y, float z)
+void Mat4_RotateLocalZXY(Mat4 *out, Mat4 *matrix, float x, float y, float z)
 {
     Mat4 r;
     Vfpu_Mat4Identity(&r);
     sceVfpuMatrix4RotZ(&r, &r, z);
     sceVfpuMatrix4RotX(&r, &r, x);
     sceVfpuMatrix4RotY(&r, &r, y);
-    Vfpu_Mat4Mul(b, b, &r);
-    *out = *b;
+    Vfpu_Mat4Mul(matrix, matrix, &r);
+    *out = *matrix;
 }
 
-void Mat4_RotateLocalZYX(Mat4 *out, Mat4 *b, float x, float y, float z)
+void Mat4_RotateLocalZYX(Mat4 *out, Mat4 *matrix, float x, float y, float z)
 {
     Mat4 r;
     Vfpu_Mat4Identity(&r);
     sceVfpuMatrix4RotZ(&r, &r, z);
     sceVfpuMatrix4RotY(&r, &r, y);
     sceVfpuMatrix4RotX(&r, &r, x);
-    Vfpu_Mat4Mul(b, b, &r);
-    *out = *b;
+    Vfpu_Mat4Mul(matrix, matrix, &r);
+    *out = *matrix;
 }
 
 Mat4 *Mat4_ScaleRow0(Mat4 *p0, const void *p1Arg, float x0)

@@ -59,7 +59,7 @@ Vec2A BattleHud_GetMarkerPos(BattleHud *, HudMarker *);
 extern int g_BattleHelpValue;
 void Layout_ReadPartPosColor(void *, int, Pos3W *, Color *);
 extern const int g_BattleHudDigitImages[10];
-extern int D_08A286AC;
+extern int g_CmdPanelFrame;
 extern const int g_BattleLogAlpha[5];
 extern const float g_BattleLogScale[5];
 extern const int g_StatusIconEffects[20];
@@ -205,9 +205,9 @@ int BattleHud_GetHelpKind(void)
     return 7;
 }
 
-inline bool Held(Pad *p, int i)
+inline bool Held(Pad *pad, int i)
 {
-    return p->btn[i].pressed == 0 || p->btn[i].pressed == 1;
+    return pad->btn[i].pressed == 0 || pad->btn[i].pressed == 1;
 }
 
 inline int Min(int a, int b)
@@ -721,8 +721,8 @@ inline bool IsZero(int v)
 int BattleHud_UpdateResultEnd(BattleHud *hud)
 {
     if (hud->resultState == 4) {
-        Pad *g = (&g_Pad);
-        if (IsZero(g->btn[9].pressed) || IsZero(g->btn[10].pressed)) {
+        Pad *pad = (&g_Pad);
+        if (IsZero(pad->btn[9].pressed) || IsZero(pad->btn[10].pressed)) {
             int on = 1;
             Sound_PlaySeIndex(g_Sound, 4, on, 0, 0x7F, 0x40);
             return 1;
@@ -2100,15 +2100,15 @@ void BattleHud_UpdateCmdPanel(BattleHud *hud)
                     }
                     if (m >= 0) {
                         Layout_PlayMotion(&hud->l3C0, m, 1, 0);
-                        D_08A286AC = 0;
+                        g_CmdPanelFrame = 0;
                     } else
                         hud->cmdPanelFlags = 0;
                 } else if (hud->cmdPanelFlags & 2) {
-                    if (D_08A286AC == 0x62)
+                    if (g_CmdPanelFrame == 0x62)
                         Play(0x77, false);
                     if (Layout_IsMotionStop(&hud->l3C0))
                         hud->cmdPanelFlags = 0;
-                    D_08A286AC++;
+                    g_CmdPanelFrame++;
                 } else {
                     if (!hud->cmdPanelShown) {
                         hud->cmdPanelShown = true;

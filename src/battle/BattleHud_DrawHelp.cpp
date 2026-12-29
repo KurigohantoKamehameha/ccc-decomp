@@ -57,16 +57,16 @@ void BattleHud_DrawHelp(void)
     battle = Battle_Get();
     if (!battle)
         return;
-    Hud *s = ((Hud *)battle->hud);
-    if (!s)
+    Hud *hud = ((Hud *)battle->hud);
+    if (!hud)
         return;
-    Layout *l480 = (Layout *)s->l480;
+    Layout *l480 = (Layout *)hud->l480;
     LayoutColor c = Layout_GetPartColorNamed(l480, s_dmg_no);
     Pos3 at(240.0f, 248.0f, 0.0f);
     Layout *l60;
     const char *nm;
     bool on = g_BattleHelpVisible;
-    l60 = (Layout *)s->l60;
+    l60 = (Layout *)hud->l60;
     nm = s_help_icon;
     if (g_BattleHelpVisible && !(g_BattleHelpMode & 2) && (g_BattleHelpMode & 8)) {
         int n = Digits(g_BattleHelpValue);
@@ -114,30 +114,30 @@ void BattleHud_DrawHelp(void)
                 c.a = 255;
         }
         int z = g_BattleHelpSide;
-        LocalSurface *surface = &s->surf[z];
+        LocalSurface *surface = &hud->surf[z];
         surface->col.word = c.word;
-        s->surf[z].Draw();
+        hud->surf[z].Draw();
     }
-    switch (s->msg.frame) {
+    switch (hud->msg.frame) {
     case 0:
         Layout_ClearFlags(l480, g_LayoutHidden);
         Layout_PlayMotion(l480, 0x11, 1, 0);
-        s->msg.frame++;
+        hud->msg.frame++;
         break;
     case 1:
         if (Layout_IsMotionStop(l480))
-            s->msg.frame++;
+            hud->msg.frame++;
         break;
     case 2:
-        HudHelp_Clear((HudHelp *)&s->msg);
+        HudHelp_Clear((HudHelp *)&hud->msg);
         Layout_SetFlags(l480, g_LayoutHidden);
         break;
     }
-    if (s->msg.frame >= 0 && s->msg.kind != 2) {
-        int part = Layout_FindPart(l480, (const char *)(int)(s->msg.side == 0 ? s_skl_font_pc : s_skl_font_enm));
+    if (hud->msg.frame >= 0 && hud->msg.kind != 2) {
+        int part = Layout_FindPart(l480, (const char *)(int)(hud->msg.side == 0 ? s_skl_font_pc : s_skl_font_enm));
         Pos2 p(0.0f, 0.0f);
         Layout_GetPartPos(l480, part, (Vec2 *)&p);
-        if (s->msg.side == 1) {
+        if (hud->msg.side == 1) {
             int tw = Text_Measure(g_BattleHelpText, 15, -1);
             p.x -= (float)tw;
             p.x += 15.0f;

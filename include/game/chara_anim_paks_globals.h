@@ -5,7 +5,7 @@
 extern "C" {
 #endif
 extern const char D_089A84C8[];
-extern const char *D_089BE5A8;
+extern const char *g_MaterialAnimEnabled;
 #ifdef __cplusplus
 }
 #endif

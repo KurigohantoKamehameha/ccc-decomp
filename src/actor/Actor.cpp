@@ -320,8 +320,8 @@ void Actor_Draw(Actor *actor)
 
 void Actor_SetPosVec(Actor *actor, const AnyVec3 *position)
 {
-    const Vec3 *p = (const Vec3 *)position;
-    Actor_SetPos(actor, p->x, p->y, p->z);
+    const Vec3 *point = (const Vec3 *)position;
+    Actor_SetPos(actor, point->x, point->y, point->z);
 }
 
 void Actor_SetPos(Actor *actor, float x, float y, float z)
@@ -351,16 +351,16 @@ float Actor_GetYaw(Actor *actor)
 
 void Actor_SetRotationVec(Actor *actor, const AnyVec3 *rotation)
 {
-    const Vec3 *v = (const Vec3 *)rotation;
-    Vec3 *r;
-    actor->rot.x = v->x;
-    actor->rot.y = v->y;
-    actor->rot.z = v->z;
-    r = ((Vec3 *)&actor->rot);
-    actor->model.rotation.x = r->x;
-    actor->model.rotation.y = r->y;
-    actor->model.rotation.z = r->z;
-    Actor_SetRotY(actor, v->y);
+    const Vec3 *vector = (const Vec3 *)rotation;
+    Vec3 *result;
+    actor->rot.x = vector->x;
+    actor->rot.y = vector->y;
+    actor->rot.z = vector->z;
+    result = ((Vec3 *)&actor->rot);
+    actor->model.rotation.x = result->x;
+    actor->model.rotation.y = result->y;
+    actor->model.rotation.z = result->z;
+    Actor_SetRotY(actor, vector->y);
 }
 
 extern void *memcpy(void *, const void *, unsigned int);
@@ -501,9 +501,9 @@ inline Vec3WA operator*(const Vec3WA &a, float k)
 
 inline void MoveToScale(Vec3WA &o, const Vec3WA &a, float k)
 {
-    const Vec3WA *p = &a;
+    const Vec3WA *position = &a;
     Vec3WA r;
-    Vfpu_Vec3Scale(&r, p, k);
+    Vfpu_Vec3Scale(&r, position, k);
     MoveToCopy(o, r);
 }
 
@@ -856,8 +856,8 @@ inline bool Live7(ActorEffect *actorEffect)
 inline float Time5(ActorEffect *actorEffect)
 {
     float f = 0.0f;
-    ActorEffect *u = actorEffect;
-    bool r = u->data && u->list && u->pack;
+    ActorEffect *effect = actorEffect;
+    bool r = effect->data && effect->list && effect->pack;
     if (r)
         f = Effect_GetMaxLife((Effect *)actorEffect);
     return f;

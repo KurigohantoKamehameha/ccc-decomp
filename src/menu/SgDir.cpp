@@ -24,7 +24,7 @@
 extern "C" {
 int __record_needed_destruction(int *, int *);
 extern int g_SgDirGlobalDtorNode;
-extern ScreenStateFunc D_089B9FA4;
+extern ScreenStateFunc SgDir_NoState_method;
 extern const ScreenStateFunc SgDir_UpdateOpen_method, SgDir_UpdateMain_method, SgDir_UpdateClose_method,
     SgDir_LoadAssets_method, SgDir_Unload_method, SgDir_Finish_method;
 extern const char s_shar_32x32_01_4[1], s_shar_32x32_02_3[1], s_shar_32x32_03_2[1], s_sg_lv_00[1], s_sg_lv_01[1];
@@ -183,8 +183,8 @@ void SgDirGlobal_Dtor(void *p, int flag)
 
 ScreenState *SgDirState_Ctor(ScreenState *screenState)
 {
-    screenState->current = D_089B9FA4;
-    screenState->previous = D_089B9FA4;
+    screenState->current = SgDir_NoState_method;
+    screenState->previous = SgDir_NoState_method;
     screenState->phase = 0;
     return screenState;
 }

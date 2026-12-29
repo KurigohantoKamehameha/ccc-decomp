@@ -165,10 +165,10 @@ bool GameOver_Create(void)
 {
     if (!g_GameOver) {
         struct GameOverScene *gameOver = 0;
-        struct GameOverScene *p = (struct GameOverScene *)Mem_New(0x48);
-        if (p) {
-            GameOverScene_Ctor(p);
-            gameOver = p;
+        struct GameOverScene *gameOverScene = (struct GameOverScene *)Mem_New(0x48);
+        if (gameOverScene) {
+            GameOverScene_Ctor(gameOverScene);
+            gameOver = gameOverScene;
         }
         g_GameOver = gameOver;
     }

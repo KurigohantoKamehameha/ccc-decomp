@@ -1,11 +1,6 @@
-#include "game/gauge.h"
-#include "game/save.h"
-#include "game/sg_list_funcs.h"
-#include "game/menu_input_funcs.h"
-#include "game/number_funcs.h"
-#include "game/asset_selection.h"
-#include "game/array_funcs.h"
 #include "game/main_menu.h"
+#include "game/array_funcs.h"
+#include "game/asset_selection.h"
 #include "game/chara_assets_funcs.h"
 #include "game/chara_ids.h"
 #include "game/chunk_funcs.h"
@@ -17,6 +12,7 @@
 #include "game/file_buf_funcs.h"
 #include "game/flag_funcs.h"
 #include "game/game_state_funcs.h"
+#include "game/gauge.h"
 #include "game/gauge_funcs.h"
 #include "game/item_funcs.h"
 #include "game/item_menu_funcs.h"
@@ -38,8 +34,11 @@
 #include "game/main_menu_state_funcs.h"
 #include "game/main_menu_status_page_funcs.h"
 #include "game/mem_funcs.h"
+#include "game/menu_input_funcs.h"
+#include "game/number_funcs.h"
 #include "game/part_id.h"
 #include "game/res_table_funcs.h"
+#include "game/save.h"
 #include "game/save_menu_funcs.h"
 #include "game/screen_state.h"
 #include "game/se_funcs.h"
@@ -47,6 +46,7 @@
 #include "game/selection_parts.h"
 #include "game/sg_entry_funcs.h"
 #include "game/sg_funcs.h"
+#include "game/sg_list_funcs.h"
 #include "game/sg_pack_funcs.h"
 #include "game/state_of.h"
 #include "game/state_prop.h"
@@ -64,7 +64,7 @@ extern "C" {
 extern void *g_MainMenuMotionCount;
 extern void *g_MainMenuSubMotionCount;
 extern const char *const g_MainMenuGaugeImages[3];
-extern const PartId D_089B793C[11];
+extern const PartId g_MainMenuParts[11];
 extern const int g_Round1Triggers[2];
 extern const int g_Round2Triggers[2];
 extern const int g_Round3Triggers[2];
@@ -85,14 +85,15 @@ extern const char *g_MainMenuSharNo0001Part2;
 extern const char *g_MainMenuMainMpGage00Part;
 extern const char *g_MainMenuSharNo0002Part2;
 extern const char *g_MainMenuMainMpGage01Part;
-extern int D_089B7B00[1];
-extern int D_089B7B30[1];
+extern int g_MainMenuDigits[1];
+extern int g_MainMenuSmallDigits[1];
 extern const char *g_MainMenuTriggerParts[4];
 extern char g_MainMenuDtorNode[];
 extern int __record_needed_destruction(void *);
 extern char g_MainMenuSgPakName[1];
 extern char g_MainMenuSgTxbPath[1];
-extern ScreenStateFunc D_089B7A74;
+extern StateOf<MainMenuParams> *MainMenuState_Ctor(StateOf<MainMenuParams> *s);
+extern ScreenStateFunc MainMenu_NoState_method;
 extern char s_interface_mainmenu_0000_dat[1], s_interface_mainmenu_0001_dat[1], s_interface_mainmenu_i_cur_dat[1],
     s_interface_mainmenu_i_back_dat[1], s_interface_mainmenu_0000_mob[1], s_interface_mainmenu_0001_mob[1],
     s_interface_mainmenu_i_cur_mob[1], s_interface_mainmenu_i_back_mob[1], s_interface_mainmenu_0000_txb[1],
@@ -249,7 +250,7 @@ void MainMenu_SetupLayouts(MainMenu *menu)
     Layout_Setup(&menu->mainLayout, 0x41C, 0x41C, 0x12C, 1, 1);
     Layout_SetVar(&menu->mainLayout, 0, (int)MainMenu_DrawCallback);
     Layout_SetPart(&menu->mainLayout, 0, 0x134000B);
-    Layout_SetFlags(&menu->mainLayout, (unsigned int)D_08A2933C);
+    Layout_SetFlags(&menu->mainLayout, (unsigned int)g_LayoutUseKeyOffsets);
     Vec2A a, b;
     a.x = 86.0f;
     a.y = 5.0f;
@@ -262,17 +263,17 @@ void MainMenu_SetupLayouts(MainMenu *menu)
     Init(&menu->partnerImage, -1);
     Init(&menu->playerImage, -1);
     Init(&menu->sgImage, -1);
-    menu->sgImage.flags |= D_089BB8A8;
+    menu->sgImage.flags |= g_SurfaceAdditive;
     for (int i = 0; i < 3; i++)
         Init(&menu->slashes[i], 0x1340020);
     PartId parts[11];
-    memcpy(parts, D_089B793C, sizeof(parts));
+    memcpy(parts, g_MainMenuParts, sizeof(parts));
     for (unsigned int i = 0; i < 11; i++)
         Layout_SetPartNamed(&menu->mainLayout, parts[i].name, parts[i].id);
     const char *hide[4] = {s_shar_no_01_00, s_shar_no_00_00, s_shar_no_00_02, s_shar_no_00_01};
     for (unsigned int i = 0; i < 4; i++)
         Layout_ShowPartNamed(&menu->mainLayout, hide[i], false);
-    Layout_SetFlags(&menu->mainLayout, (unsigned int)D_08A29364);
+    Layout_SetFlags(&menu->mainLayout, (unsigned int)g_PartUseKeyOffsets);
     MainMenu_InitWidgets((Layout *)menu);
     FileBuf_Load(&menu->text, (int)s_interface_mainmenu_help_bin);
     const char *names[10] = {s_main_hp, s_main_mp_00, s_main_mp_01, s_main_hp_gate, s_main_master_lv, s_main_no_00_00,
@@ -895,7 +896,7 @@ void MainMenu_Draw(MainMenuView *menu)
             Pos p(0.0f, 0.0f);
             Layout_GetPartPos(l2, Layout_FindPart(l2, (int)g_MainMenuSharNo0100Part), (Vec2 *)&p);
             p.x -= (float)n * size.x - size.y;
-            Number_DrawEx(D_089B7B00, (Vec2A *)&size, (Vec2A *)&p, val, n - 1, 0, c.word, 1, 15, false, 0);
+            Number_DrawEx(g_MainMenuDigits, (Vec2A *)&size, (Vec2A *)&p, val, n - 1, 0, c.word, 1, 15, false, 0);
             Pos q((float)-n * 11.0f + 6.0f, 0.0f);
             Layout_SetPartOffsetNamed(l2, g_MainMenuMainMoneyPart, (const Vec2 *)&q);
         }
@@ -930,12 +931,12 @@ void MainMenu_Draw(MainMenuView *menu)
             a.y += 2.0f;
             t.x = 12.0f;
             t.y = 12.0f;
-            Number_DrawEx(D_089B7B30, (Vec2A *)&t, (Vec2A *)&a, v1, 3, 0, c.word, 1, 15, true, Shade(c));
+            Number_DrawEx(g_MainMenuSmallDigits, (Vec2A *)&t, (Vec2A *)&a, v1, 3, 0, c.word, 1, 15, true, Shade(c));
             b.x -= 82.0f;
             b.y += 2.0f;
             t.x = 12.0f;
             t.y = 12.0f;
-            Number_DrawEx(D_089B7B30, (Vec2A *)&t, (Vec2A *)&b, v2, 3, 0, c.word, 1, 15, true, Shade(c));
+            Number_DrawEx(g_MainMenuSmallDigits, (Vec2A *)&t, (Vec2A *)&b, v2, 3, 0, c.word, 1, 15, true, Shade(c));
             Layout_ShowPartNamed(l2, g_MainMenuMainHpGatePart, false);
             Pos p(0.0f, 0.0f);
             Layout_GetPartPos(l2, Layout_FindPart(l2, (int)g_MainMenuMainHpGatePart), (Vec2 *)&p);
@@ -962,12 +963,12 @@ void MainMenu_Draw(MainMenuView *menu)
             a.y += 2.0f;
             t.x = 12.0f;
             t.y = 12.0f;
-            Number_DrawEx(D_089B7B30, (Vec2A *)&t, (Vec2A *)&a, v1, 3, 0, c.word, 1, 15, true, Shade(c));
+            Number_DrawEx(g_MainMenuSmallDigits, (Vec2A *)&t, (Vec2A *)&a, v1, 3, 0, c.word, 1, 15, true, Shade(c));
             b.x -= 82.0f;
             b.y += 2.0f;
             t.x = 12.0f;
             t.y = 12.0f;
-            Number_DrawEx(D_089B7B30, (Vec2A *)&t, (Vec2A *)&b, v2, 3, 0, c.word, 1, 15, true, Shade(c));
+            Number_DrawEx(g_MainMenuSmallDigits, (Vec2A *)&t, (Vec2A *)&b, v2, 3, 0, c.word, 1, 15, true, Shade(c));
             Layout_ShowPartNamed(l2, g_MainMenuMainMpGage00Part, false);
             Pos p(0.0f, 0.0f);
             Layout_GetPartPos(l2, Layout_FindPart(l2, (int)g_MainMenuMainMpGage00Part), (Vec2 *)&p);
@@ -995,13 +996,13 @@ void MainMenu_Draw(MainMenuView *menu)
             a.y += 2.0f;
             t.x = 12.0f;
             t.y = 12.0f;
-            Number_DrawEx(D_089B7B30, (Vec2A *)&t, (Vec2A *)&a, v1, 3, 0, c.word, 1, 15, true, Shade(c));
+            Number_DrawEx(g_MainMenuSmallDigits, (Vec2A *)&t, (Vec2A *)&a, v1, 3, 0, c.word, 1, 15, true, Shade(c));
             Number_CountDigits(v2);
             b.x -= 82.0f;
             b.y += 2.0f;
             t.x = 12.0f;
             t.y = 12.0f;
-            Number_DrawEx(D_089B7B30, (Vec2A *)&t, (Vec2A *)&b, v2, 3, 0, c.word, 1, 15, true, Shade(c));
+            Number_DrawEx(g_MainMenuSmallDigits, (Vec2A *)&t, (Vec2A *)&b, v2, 3, 0, c.word, 1, 15, true, Shade(c));
             Layout_ShowPartNamed(l2, g_MainMenuMainMpGage01Part, false);
             Pos p(0.0f, 0.0f);
             Layout_GetPartPos(l2, Layout_FindPart(l2, (int)g_MainMenuMainMpGage01Part), (Vec2 *)&p);
@@ -1256,10 +1257,10 @@ void MainMenu_PollPacks(void)
 
 char *MainMenu_MakeSgPakName(AssetSelection *assetSelection)
 {
-    AssetSelection *q = (AssetSelection *)assetSelection;
-    int v = (int)SgEntry_GetCharaCode(q->group);
+    AssetSelection *selection = (AssetSelection *)assetSelection;
+    int v = (int)SgEntry_GetCharaCode(selection->group);
     if (v) {
-        int b = q->level;
+        int b = selection->level;
         if (b >= 0 && b < 4) {
             memset(g_MainMenuSgPakName, 0, 0x80);
             sprintf(g_MainMenuSgPakName, s_pack_mainmenu_sg_s_02d, v, b);
@@ -1271,10 +1272,10 @@ char *MainMenu_MakeSgPakName(AssetSelection *assetSelection)
 
 char *MainMenu_MakeSgTxbPath(AssetSelection *assetSelection)
 {
-    AssetSelection *q = (AssetSelection *)assetSelection;
-    int v = (int)SgEntry_GetCharaCode(q->group);
+    AssetSelection *selection = (AssetSelection *)assetSelection;
+    int v = (int)SgEntry_GetCharaCode(selection->group);
     if (v) {
-        int b = q->level;
+        int b = selection->level;
         if (b >= 0 && b < 4) {
             memset(g_MainMenuSgTxbPath, 0, 0x80);
             sprintf(g_MainMenuSgTxbPath, s_interface_mainmenu_main_sg_s_02d_txb, v, b);
@@ -1287,8 +1288,8 @@ char *MainMenu_MakeSgTxbPath(AssetSelection *assetSelection)
 extern "C" {
 StateOf<MainMenuParams> *MainMenuState_Ctor(StateOf<MainMenuParams> *s)
 {
-    s->state.current = D_089B7A74;
-    s->state.previous = D_089B7A74;
+    s->state.current = MainMenu_NoState_method;
+    s->state.previous = MainMenu_NoState_method;
     s->state.phase = 0;
     s->params.page = -1;
     s->params.f4 = 0.0f;
@@ -1342,4 +1343,43 @@ void MainMenu_SetParam(void *state, const MainMenuParams *mainMenuParams)
         MainMenuParams *params = &((StateOf<MainMenuParams> *)state)->params;
         *params = *mainMenuParams;
     }
+}
+
+struct CtorView {
+    int a, b;
+};
+
+extern "C" {
+extern struct CtorView MainMenu_UpdateMain_method2;
+}
+
+MainMenu *MainMenu_Ctor(MainMenu *menu)
+{
+    struct CtorView t, u;
+    LayoutSet_Ctor((Layout *)menu);
+    Layout_Init(&menu->mainLayout);
+    Layout_Init(&menu->textLayout);
+    __vec_new(((char *)&menu->slashes), 3, 0x50, Surface_Ctor);
+    Surface_Ctor(&menu->partnerImage);
+    Surface_Ctor(&menu->playerImage);
+    Surface_Ctor(&menu->sgImage);
+    __vec_new(((char *)&menu->gauges), 3, 0x40, Gauge_Ctor);
+    FileBuf_Ctor(&menu->text);
+    menu->selection = 0;
+    menu->f490 = 0;
+    menu->moveDir = -1;
+    menu->f498 = -1;
+    menu->equipRequested = 0;
+    MainMenuItemPage_Ctor(menu->itemPage);
+    MainMenuSavePage_Ctor(menu->savePage);
+    MainMenuStatusPage_Ctor(menu->statusPage);
+    MainMenuEquipPage_Ctor(&menu->equipPage);
+    MainMenuSgPage_Ctor(&menu->sgPage);
+    MainMenuState_Ctor((StateOf<MainMenuParams> *)&menu->state);
+    menu->saveFinished = 0;
+    menu->f4D1 = 0;
+    u = MainMenu_UpdateMain_method2;
+    t = u;
+    MainMenu_SetStateRef((ScreenState *)&menu->state, (const ScreenStateFunc *)&t, 0);
+    return menu;
 }

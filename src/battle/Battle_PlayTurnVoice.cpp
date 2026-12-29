@@ -18,7 +18,7 @@ struct W4 {
 
 extern "C" {
 unsigned char Story_IsEarly(void);
-int func_08821E40(int);
+int CharaId_IsSilentServant(int);
 }
 
 inline int Is4(int id)
@@ -116,10 +116,10 @@ void Battle_PlayTurnVoice(Battle *battle)
             int k = 0;
             if (unit)
                 k = Actor_CompareLevel(unit->actor, l.u[1]->actor);
-            Battle *b = (Battle *)Battle_Get();
+            Battle *battle = (Battle *)Battle_Get();
             int mode = 0;
-            if (b) {
-                W4 *costumes = (W4 *)&b->costumes;
+            if (battle) {
+                W4 *costumes = (W4 *)&battle->costumes;
                 mode = costumes->v;
             }
             if (unit) {
@@ -134,7 +134,7 @@ void Battle_PlayTurnVoice(Battle *battle)
                             r = 0x2E32;
                         vo = r;
                     } else {
-                        int e[2], a[2], b[3];
+                        int e[2], a[2], battle[3];
                         e[0] = -1;
                         e[1] = -1;
                         int n = 0;
@@ -164,16 +164,16 @@ void Battle_PlayTurnVoice(Battle *battle)
                                 r = a[i];
                             vo = r;
                         } else {
-                            b[0] = 0x2E2E;
-                            b[1] = 0x2E2F;
-                            b[2] = 0x2E30;
+                            battle[0] = 0x2E2E;
+                            battle[1] = 0x2E2F;
+                            battle[2] = 0x2E30;
                             int i = g.Next() % (n + 3);
                             int r;
                             if (i >= 3) {
                                 i -= 3;
                                 r = e[i];
                             } else
-                                r = b[i];
+                                r = battle[i];
                             vo = r;
                         }
                     }
@@ -186,7 +186,7 @@ void Battle_PlayTurnVoice(Battle *battle)
                             r = 0x2F14;
                         vo = r;
                     } else {
-                        int e[2], a[2], b[3];
+                        int e[2], a[2], battle[3];
                         e[0] = -1;
                         e[1] = -1;
                         int n = 0;
@@ -215,16 +215,16 @@ void Battle_PlayTurnVoice(Battle *battle)
                                 r = a[i];
                             vo = r;
                         } else {
-                            b[0] = 0x2F10;
-                            b[1] = 0x2F11;
-                            b[2] = 0x2F12;
+                            battle[0] = 0x2F10;
+                            battle[1] = 0x2F11;
+                            battle[2] = 0x2F12;
                             int i = g.Next() % (n + 3);
                             int r;
                             if (i >= 3) {
                                 i -= 3;
                                 r = e[i];
                             } else
-                                r = b[i];
+                                r = battle[i];
                             vo = r;
                         }
                     }
@@ -237,7 +237,7 @@ void Battle_PlayTurnVoice(Battle *battle)
                             r = 0x2FEC;
                         vo = r;
                     } else {
-                        int e[2], a[4], b[4];
+                        int e[2], a[4], battle[4];
                         e[0] = -1;
                         e[1] = -1;
                         int n = 0;
@@ -270,17 +270,17 @@ void Battle_PlayTurnVoice(Battle *battle)
                                 r = a[i];
                             vo = r;
                         } else {
-                            b[0] = 0x2FE7;
-                            b[1] = 0x2FE8;
-                            b[2] = 0x2FE9;
-                            b[3] = 0x2FEA;
+                            battle[0] = 0x2FE7;
+                            battle[1] = 0x2FE8;
+                            battle[2] = 0x2FE9;
+                            battle[3] = 0x2FEA;
                             int i = g.Next() % (n + 4);
                             int r;
                             if (i >= 4) {
                                 i -= 4;
                                 r = e[i];
                             } else
-                                r = b[i];
+                                r = battle[i];
                             vo = r;
                         }
                     }
@@ -293,7 +293,7 @@ void Battle_PlayTurnVoice(Battle *battle)
                             r = 0x3088;
                         vo = r;
                     } else {
-                        int e[2], a[2], b[2];
+                        int e[2], a[2], battle[2];
                         e[0] = -1;
                         e[1] = -1;
                         int n = 0;
@@ -322,15 +322,15 @@ void Battle_PlayTurnVoice(Battle *battle)
                                 r = a[i];
                             vo = r;
                         } else {
-                            b[0] = 0x3085;
-                            b[1] = 0x3086;
+                            battle[0] = 0x3085;
+                            battle[1] = 0x3086;
                             int i = g.Next() % (n + 2);
                             int r;
                             if (i >= 2) {
                                 i -= 2;
                                 r = e[i];
                             } else
-                                r = b[i];
+                                r = battle[i];
                             vo = r;
                         }
                     }
@@ -341,7 +341,7 @@ void Battle_PlayTurnVoice(Battle *battle)
             }
         }
         return;
-    } else if (kd[1] == 1 && !func_08821E40(ids[1])) {
+    } else if (kd[1] == 1 && !CharaId_IsSilentServant(ids[1])) {
         int w = -1;
         if (8 & battle->flags) {
             if (low[1] && !(battle->voiceFlags & 1)) {

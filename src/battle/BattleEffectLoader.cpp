@@ -1,4 +1,3 @@
-#include "game/field_map.h"
 #include "game/battle.h"
 #include "game/battle_effect_funcs.h"
 #include "game/battle_effect_loader_funcs.h"
@@ -6,6 +5,7 @@
 #include "game/battle_effect_paths_funcs.h"
 #include "game/battle_funcs.h"
 #include "game/battle_mem_funcs.h"
+#include "game/field_map.h"
 #include "game/field_map_funcs.h"
 #include "game/pak_funcs.h"
 
@@ -287,4 +287,22 @@ short BattleEffectLoader_FindHouguFieldId(int unused, int slot)
         }
     }
     return -1;
+}
+
+void BattleEffectLoader_ReleaseHouguFields(BattleEffectLoader *loader)
+{
+    int i;
+    for (i = 1; i < 3; i++) {
+        if (loader->fields[i])
+            FieldMap_ReleasePak(loader->fields[i]);
+    }
+}
+
+void BattleEffectLoader_RestoreFieldBloom(BattleEffectLoader *loader, int slot, int unused)
+{
+    if (slot >= 0 && slot < 3) {
+        FieldMap *field = loader->fields[slot];
+        if (field)
+            FieldMap_RestoreBloom(field);
+    }
 }

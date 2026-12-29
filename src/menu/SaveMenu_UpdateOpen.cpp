@@ -21,7 +21,7 @@ struct Color {
 };
 
 extern "C" {
-extern const PartId D_089B90B8[4], D_089B90D8[3];
+extern const PartId g_SaveMenuTwoEntryParts[4], g_SaveMenuPartImages[3];
 extern const char s_stm_cgr_00_00[1], s_stm_cgr_01_00[1];
 extern const ScreenStateFunc SaveMenu_Update_method;
 void Layout_Setup(Layout *, int, int, int, unsigned char, unsigned char);
@@ -46,14 +46,14 @@ void SaveMenu_UpdateOpen(SaveMenu *menu)
         break;
     case 1:
         Layout_Setup(&menu->layout, 0x405, 0x405, 0x133, 1, 1);
-        Layout_SetFlags(&menu->layout, (const char *)D_08A2933C);
+        Layout_SetFlags(&menu->layout, (const char *)g_LayoutUseKeyOffsets);
         Layout_SetPartPriorityNamed(&menu->layout, g_MenuCursorPart, 0xE);
         if (SaveMenu_HasTwoEntries(menu)) {
             for (unsigned int i = 0; i < 4; i++)
-                Layout_SetPartNamed(&menu->layout, D_089B90B8[i].name, D_089B90B8[i].id);
+                Layout_SetPartNamed(&menu->layout, g_SaveMenuTwoEntryParts[i].name, g_SaveMenuTwoEntryParts[i].id);
         } else {
             for (unsigned int i = 0; i < 3; i++)
-                Layout_SetPartNamed(&menu->layout, D_089B90D8[i].name, D_089B90D8[i].id);
+                Layout_SetPartNamed(&menu->layout, g_SaveMenuPartImages[i].name, g_SaveMenuPartImages[i].id);
         }
         if (menu->mode == 2 || menu->mode == 3 || menu->mode == 4)
             Layout_SetLayer(&menu->layout, 1);

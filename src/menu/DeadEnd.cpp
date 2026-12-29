@@ -21,7 +21,7 @@
 extern "C" {
 extern char g_DeadEndGlobalDtorNode[];
 extern int __record_needed_destruction(void *);
-extern ScreenStateFunc D_089B4D8C;
+extern ScreenStateFunc DeadEnd_NoState_method;
 extern const ScreenStateFunc DeadEnd_UpdateMain_method, DeadEnd_LoadAssets_method, DeadEnd_Unload_method,
     DeadEnd_ReleasePack_method, DeadEnd_Finish_method;
 extern const char s_interface_deadend_deadend_txb[1], s_interface_deadend_badend_txb[1],
@@ -276,8 +276,8 @@ void DeadEndGlobal_Dtor(void *p, int flag)
 extern "C" {
 StateOf<DeadEndParams> *DeadEndState_Ctor(StateOf<DeadEndParams> *s)
 {
-    s->state.current = D_089B4D8C;
-    s->state.previous = D_089B4D8C;
+    s->state.current = DeadEnd_NoState_method;
+    s->state.previous = DeadEnd_NoState_method;
     s->state.phase = 0;
     s->params.busy = 1;
     s->params.finished = 0;

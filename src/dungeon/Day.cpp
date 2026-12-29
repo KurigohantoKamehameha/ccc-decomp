@@ -193,7 +193,7 @@ int Day_GetNumberInRound(int day)
 }
 
 extern "C" {
-void func_08806800(int p0)
+void Day_RequestReload(int p0)
 {
     ((Save *)&g_Save)->f7C = p0;
     ((GameState *)&g_GameState)->nextArea = -1;
@@ -218,4 +218,18 @@ void Day_RequestNext(void)
     *((int *)(((signed char *)(&g_GameState)) + 0xC)) = 6;
     *((int *)(((signed char *)(&g_GameState)) + 4)) = (int)((*((int *)(((signed char *)(&g_GameState)) + 4))) | 0x400);
     Field_RequestArea(0x16, 0);
+}
+
+void Day_Advance(void)
+{
+    g_Save.chapter++;
+    g_GameState.nextArea = -1;
+    g_GameState.flags |= 0x4000200;
+}
+
+void Day_Set(int day)
+{
+    g_Save.chapter = day;
+    g_GameState.nextArea = -1;
+    g_GameState.flags |= 0x4000200;
 }

@@ -5,8 +5,8 @@
 extern "C" {
 #endif
 extern char D_089BCB64[];
-extern int D_08A29520;
-extern void *D_08A29524;
+extern int g_SelectText;
+extern void *g_Select;
 extern char Select_vtable[];
 #ifdef __cplusplus
 }

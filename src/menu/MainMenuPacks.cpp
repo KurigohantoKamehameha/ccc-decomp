@@ -22,10 +22,10 @@ bool MainMenuPacks_Create(void)
 {
     if (!g_MainMenuPacks) {
         struct CharacterAssets *assets = 0;
-        struct CharacterAssets *p = (struct CharacterAssets *)Mem_New(0x20C);
-        if (p) {
-            MainMenuPacks_Ctor(p);
-            assets = p;
+        struct CharacterAssets *characterAssets = (struct CharacterAssets *)Mem_New(0x20C);
+        if (characterAssets) {
+            MainMenuPacks_Ctor(characterAssets);
+            assets = characterAssets;
         }
         g_MainMenuPacks = assets;
     }

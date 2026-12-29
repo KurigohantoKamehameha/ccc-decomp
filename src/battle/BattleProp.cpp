@@ -97,12 +97,12 @@ void BattleProp_SetMotionFlag(BattleProp *prop, unsigned char paused)
 
 void BattleProp_ResetMotion(BattleProp **battleProp)
 {
-    struct BattleProp *z = *battleProp;
-    if (z) {
-        struct FieldModel *y = ((struct FieldModel *)z->model);
-        if (y) {
-            y->paletteAnim.colors[4] = 0;
-            y->paletteAnim.colors[5] = 0;
+    struct BattleProp *prop = *battleProp;
+    if (prop) {
+        struct FieldModel *model = ((struct FieldModel *)prop->model);
+        if (model) {
+            model->paletteAnim.colors[4] = 0;
+            model->paletteAnim.colors[5] = 0;
         }
     }
 }
@@ -189,9 +189,9 @@ void BattleProp_Draw(BattleProp *prop)
     int i;
     if (((FieldModel *)prop->model) && prop->visible) {
         for (i = 0; i < ((FieldModel *)prop->model)->modelCount; i++) {
-            FieldModelInstance *e =(FieldModelInstance *)(&((FieldModel *)prop->model)->models[i]);
-            if (e)
-                Model_Draw((Model *)e);
+            FieldModelInstance *fieldModelInstance = (FieldModelInstance *)(&((FieldModel *)prop->model)->models[i]);
+            if (fieldModelInstance)
+                Model_Draw((Model *)fieldModelInstance);
         }
         prop->updated = 0;
     }

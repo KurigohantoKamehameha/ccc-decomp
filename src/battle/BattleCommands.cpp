@@ -461,9 +461,9 @@ int Battle_UpdateCmdSelect(Battle *battle)
                     battle->side[0].houguCount--;
             }
             v = Battle_GetCmdMpCost(battle, v, *c);
-            Battle *b = Battle_Get();
-            if (b)
-                Ad(b->side[0].mpUsed, -v);
+            Battle *current = Battle_Get();
+            if (current)
+                Ad(current->side[0].mpUsed, -v);
             battle->side[0].cmd[*c] = 0;
             if (battle->side[0].supportAction == *c)
                 ((Iv *)battle)->v[0x7F] = -1;

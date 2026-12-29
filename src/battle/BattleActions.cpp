@@ -44,7 +44,7 @@
 using namespace vec_ops;
 
 extern "C" {
-int func_08821E40(int);
+int CharaId_IsSilentServant(int);
 extern const char s_skl_name_pc_2[1], s_skl_name_enm_2[1];
 }
 
@@ -102,7 +102,7 @@ void Battle_PlayExtraAttackTalk(int act, int who, BattleUnit *self, BattleUnit *
         w2->type[o] = Chara_GetKind(other->actor);
         BattleUnit *tgt = 0;
         int msg = -1;
-        if (z_t.type[0] == 1 && !func_08821E40(z_t.kind[0])) {
+        if (z_t.type[0] == 1 && !CharaId_IsSilentServant(z_t.kind[0])) {
             Rng er;
             if (who == 0) {
                 int sel = -1;
@@ -1465,71 +1465,71 @@ void Battle_ApplySkillHit(Battle *battle, BattleUnit *battleUnit)
         Action_GetTargets(rq.b.source, &kind, &sub);
         break;
     }
-    BattleUnit *t = 0;
+    BattleUnit *target = 0;
     switch (kind) {
     case 0:
-        t = unit;
+        target = unit;
         break;
     case 1:
-        t = unit->foe;
+        target = unit->foe;
         break;
     case 2:
-        t = unit;
+        target = unit;
         break;
     }
-    if (!t)
+    if (!target)
         return;
     for (int i = 0; i < 4; i++) {
         if (!Has(battle->units, i))
             continue;
-        BattleUnit *g = 0;
+        BattleUnit *partner = 0;
         bool done = false;
         if (sub == 0) {
-            g = (BattleUnit *)BattleUnit_GetMasterOrServant(t, 0);
+            partner = (BattleUnit *)BattleUnit_GetMasterOrServant(target, 0);
             if (kind == 2 && i == 0)
-                t = unit->foe;
+                target = unit->foe;
             else
                 done = true;
         } else if (sub == 1) {
-            g = (BattleUnit *)BattleUnit_GetMasterOrServant(t, 1);
+            partner = (BattleUnit *)BattleUnit_GetMasterOrServant(target, 1);
             if (kind == 2 && i == 0)
-                t = unit->foe;
+                target = unit->foe;
             else
                 done = true;
         } else if (sub == 2) {
             if (i == 0 || i == 2)
-                g = (BattleUnit *)BattleUnit_GetMasterOrServant(t, 0);
+                partner = (BattleUnit *)BattleUnit_GetMasterOrServant(target, 0);
             else if (i == 1 || i == 3) {
-                g = (BattleUnit *)BattleUnit_GetMasterOrServant(t, 1);
+                partner = (BattleUnit *)BattleUnit_GetMasterOrServant(target, 1);
                 if (kind == 2 && i == 1)
-                    t = unit->foe;
+                    target = unit->foe;
                 else
                     done = true;
             }
         } else {
             if (i == 0)
-                g = (BattleUnit *)BattleUnit_GetMasterOrServant(t, 0);
+                partner = (BattleUnit *)BattleUnit_GetMasterOrServant(target, 0);
             else if (i == 1) {
-                g = (BattleUnit *)BattleUnit_GetMasterOrServant(t, 1);
-                t = unit->foe;
+                partner = (BattleUnit *)BattleUnit_GetMasterOrServant(target, 1);
+                target = unit->foe;
             } else if (i == 2)
-                g = (BattleUnit *)BattleUnit_GetMasterOrServant(t, 0);
+                partner = (BattleUnit *)BattleUnit_GetMasterOrServant(target, 0);
             else if (i == 3) {
-                g = (BattleUnit *)BattleUnit_GetMasterOrServant(t, 1);
+                partner = (BattleUnit *)BattleUnit_GetMasterOrServant(target, 1);
                 done = true;
             }
         }
-        if (g) {
-            if (Any(g)) {
+        if (partner) {
+            if (Any(partner)) {
                 rq.b.preview = 1;
                 rq.a.preview = 1;
             }
             if (mode == 1)
-                BattleUnit_ApplySkill(unit, g, r, &rq.a);
+                BattleUnit_ApplySkill(unit, partner, r, &rq.a);
             else {
                 R x, y;
                 R *px = &x, *py = &y;
-                BattleUnit_ApplySupport(unit, g, r, &rq.b);
+                BattleUnit_ApplySupport(unit, partner, r, &rq.b);
             }
         }
         if (done)
@@ -1578,7 +1578,7 @@ int Battle_IsExtraAttackFor(int who)
 inline int CanUse(BattleUnit *unit)
 {
     int ok = 0;
-    if (Chara_GetKind(unit->actor) == 1 && !func_08821E40(unit->kind))
+    if (Chara_GetKind(unit->actor) == 1 && !CharaId_IsSilentServant(unit->kind))
         ok = UnitPattern_CheckConds(unit, unit->houguCond1, unit->houguJoin1, unit->houguCond2, unit->houguJoin2,
             unit->houguCond3, unit->houguValue1, unit->houguValue2, unit->houguValue3);
     return ok & 0xFF;
@@ -2004,25 +2004,25 @@ void Battle_SelectUnitAction(Battle *battle, int i, unsigned char c, unsigned ch
 
 inline void Mul(Pos3W &o, const Pos3W &a, float k)
 {
-    const Pos3W *q = &a;
+    const Pos3W *result = &a;
     Pos3W r;
-    Vfpu_Vec3Scale(&r, q, k);
+    Vfpu_Vec3Scale(&r, result, k);
     Copy(o, r);
 }
 
 inline void AddTo(Pos3W &a, const Pos3W &b)
 {
     Pos3W n;
-    Pos3W *p = &n;
+    Pos3W *position = &n;
     Add(n, a, b);
     a = n;
 }
 
 inline void Rot(Pos3W &q, const Pos3W &a, float k, Pos3W &n)
 {
-    Pos3W *w = &q;
+    Pos3W *work = &q;
     Normalize(n, a);
-    Vec3_RotateY((Vec3 *)w, (Vec3 *)&n, k);
+    Vec3_RotateY((Vec3 *)work, (Vec3 *)&n, k);
 }
 
 void Battle_OffsetSupportPos(Battle *battle, Pos3W *dir, Pos3W *pos, bool side, int flag)
@@ -2095,30 +2095,30 @@ bool Battle_CanUseHougu(int i)
             int busy = (i + sd)->houguCount != 0;
             bool idle = !(unit->houguUses | busy);
             BattleUnitArray &l = battle->unitArray;
-            BattleUnit *e = l.u[1];
+            BattleUnit *enemy = l.u[1];
 
             switch (unit->kind) {
             case 0x11:
-                if (e->kind == 0x97)
+                if (enemy->kind == 0x97)
                     r = idle;
                 else
                     r = (turn > 3 && idle) ? !lock : 0;
                 break;
             case 0x12:
-                if (e->kind == 0x97)
+                if (enemy->kind == 0x97)
                     r = idle;
                 else
                     r = (unit->chargeLevel > 5 && unit->chargeLevel != 10 && !busy && idle) ? !lock : 0;
                 break;
             case 0x13:
-                if (e->kind == 0x97)
+                if (enemy->kind == 0x97)
                     r = idle;
                 else
                     r = ((int)unit->uses > 8 && !busy && idle) ? !lock : 0;
                 break;
             case 0x14:
                 bool q = idle;
-                if (e->kind != 0x97) {
+                if (enemy->kind != 0x97) {
                     int low =
                         (turn > 4 && ((int *)unit->foe) && Chara_GetHpPercent((Actor *)(*((int *)unit->foe))) < 30.0f)
                             ? 1

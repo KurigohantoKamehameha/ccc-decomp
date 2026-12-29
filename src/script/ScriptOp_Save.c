@@ -23,7 +23,7 @@
 #include "game/force_inline.h"
 #include "game/field_obj.h"
 
-int func_08806800();
+int Day_RequestReload();
 
 FORCE_INLINE void SetResult(Script *script, int value)
 {
@@ -257,7 +257,7 @@ int *ScriptOp_Save(Script *script)
         break;
     case 29:
         script->pc = Script_ReadOpOperand(script, script->pc, &a);
-        func_08806800(*a);
+        Day_RequestReload(*a);
         break;
     case 30:
         script->pc = Script_ReadOpOperands2(script, script->pc, &a, &b);

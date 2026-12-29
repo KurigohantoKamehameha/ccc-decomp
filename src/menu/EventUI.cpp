@@ -16,7 +16,7 @@
 extern "C" {
 extern StateOf<EventUIParams> *EventUIState_Ctor(StateOf<EventUIParams> *s);
 extern Vec2 g_EventUITextSize;
-extern ScreenStateFunc D_089B533C;
+extern ScreenStateFunc EventUI_NoState_method;
 extern const ScreenStateFunc EventUI_UpdateOpen_method, EventUI_UpdateMain_method, EventUI_UpdateClose_method,
     EventUI_Unload_method, EventUI_Finish_method, EventUI_UpdateLoading_method;
 }
@@ -24,13 +24,13 @@ extern const ScreenStateFunc EventUI_UpdateOpen_method, EventUI_UpdateMain_metho
 bool EventUI_Create(void)
 {
     if (!g_EventUI) {
-        struct EventUI *r = 0;
-        struct EventUI *p = (struct EventUI *)Mem_New(0xE0);
-        if (p) {
-            EventUI_Ctor(p);
-            r = p;
+        struct EventUI *ui = 0;
+        struct EventUI *created = (struct EventUI *)Mem_New(0xE0);
+        if (created) {
+            EventUI_Ctor(created);
+            ui = created;
         }
-        g_EventUI = r;
+        g_EventUI = ui;
     }
     return g_EventUI != 0;
 }
@@ -229,8 +229,8 @@ void EventUI_StaticInit(void)
 extern "C" {
 StateOf<EventUIParams> *EventUIState_Ctor(StateOf<EventUIParams> *s)
 {
-    s->state.current = D_089B533C;
-    s->state.previous = D_089B533C;
+    s->state.current = EventUI_NoState_method;
+    s->state.previous = EventUI_NoState_method;
     s->state.phase = 0;
     s->params.finished = 0;
     s->params.shown = 0;

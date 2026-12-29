@@ -1,11 +1,8 @@
-#include "game/mob_layout.h"
-#include "game/shop.h"
-#include "game/mob_part.h"
-#include "game/array_funcs.h"
-#include "game/actor_kinds.h"
 #include "game/dungeon_hud.h"
 #include "game/actor_funcs.h"
+#include "game/actor_kinds.h"
 #include "game/area_funcs.h"
+#include "game/array_funcs.h"
 #include "game/bg_field_funcs.h"
 #include "game/chara_globals.h"
 #include "game/chara_ids.h"
@@ -25,11 +22,15 @@
 #include "game/minimap_funcs.h"
 #include "game/mob.h"
 #include "game/mob_funcs.h"
+#include "game/mob_layout.h"
+#include "game/mob_part.h"
 #include "game/pad.h"
 #include "game/panel_surface.h"
 #include "game/popup_dialog_funcs.h"
+#include "game/rect.h"
 #include "game/res_table_funcs.h"
 #include "game/save.h"
+#include "game/shop.h"
 #include "game/sound_funcs.h"
 #include "game/sound_globals.h"
 #include "game/surface_funcs.h"
@@ -42,10 +43,11 @@
 
 extern "C" {
 extern int Number_CountDigits(int);
-extern const char *D_08A2940C;
-extern const char *D_08A29410;
-extern const int D_089BBD58[10];
+extern const char *g_DungeonHudFloorDigitPart;
+extern const char *g_DungeonHudFloorPart;
+extern const int g_DungeonFloorDigits[10];
 extern void Number_DrawEx(const int *, const Pos2 *, const Pos2 *, int, int, int, int, int, int, int, int);
+void GfxCmd_PushScissor(float x, float y, struct Rect *r, int a, int b);
 }
 
 void DungeonHud_Open(void)
@@ -559,12 +561,12 @@ void DungeonHud_DrawOverlay(DungeonHud *dungeonHud)
 
 void DungeonHud_DrawFloorNumber(DungeonHud *dungeonHud)
 {
-    MobPart *part = (MobPart *)LayoutMob_GetPartNamed((Mob *)dungeonHud->statusMob, D_08A2940C);
+    MobPart *part = (MobPart *)LayoutMob_GetPartNamed((Mob *)dungeonHud->statusMob, g_DungeonHudFloorDigitPart);
     if (part) {
-        LayoutMob_ShowPartNamed((Mob *)dungeonHud->statusMob, (int)D_08A29410, 0);
+        LayoutMob_ShowPartNamed((Mob *)dungeonHud->statusMob, (int)g_DungeonHudFloorPart, 0);
         int n = g_GameState.area;
         if (n != 0x3B) {
-            LayoutMob_ShowPartNamed((Mob *)dungeonHud->statusMob, (int)D_08A29410, 1);
+            LayoutMob_ShowPartNamed((Mob *)dungeonHud->statusMob, (int)g_DungeonHudFloorPart, 1);
             LayoutColor c = part->color;
             int v;
             if (n == 0x70 || n == 0x6E || n == 0x49)
@@ -576,7 +578,7 @@ void DungeonHud_DrawFloorNumber(DungeonHud *dungeonHud)
             Pos2 pos(part->x, part->y);
             pos.x += size.x * 0.5f + 4.0f;
             int z = d < 2;
-            Number_DrawEx(D_089BBD58, &size, &pos, n, d, 0, c.word, 0, 5, z, c.word);
+            Number_DrawEx(g_DungeonFloorDigits, &size, &pos, n, d, 0, c.word, 0, 5, z, c.word);
         }
     }
 }
@@ -674,5 +676,34 @@ void DungeonHud_UpdateGauges(DungeonHud *dungeonHud)
         float masterRate = Rate(g_Save.masterMp, g_Save.masterMaxMp);
         ((MobLayout *)dungeonHud->statusMob->layout)->parts[10].scaleX = masterRate * 100.0f;
         keys[10].scaleX *= masterRate;
+    }
+}
+
+void DungeonHud_DrawMinimap(DungeonHud *dungeonHud)
+{
+    if (BgField_GetMap()) {
+        void *actor = Actor_FindByKind(ACTOR_KIND_PLAYER);
+        MobPart *sub = &((MobPart *)((MobLayout *)((Mob *)dungeonHud->statusMob)->layout)->parts)[11];
+        struct Vec3A pos;
+        struct Rect r;
+        pos.x = 0.0f;
+        pos.y = 0.0f;
+        pos.z = 0.0f;
+        if (actor)
+            Actor_GetPos((Actor *)actor, &pos);
+        float fade = sub->color.rgba[3] * 255.0f / 128.0f;
+        r.x = (int)(sub->mtx[12] + 4.0f);
+        r.y = (int)(sub->mtx[13] + 4.0f);
+        int alpha = (int)fade;
+        r.w = (int)(sub->mtx[12] + 65.0f);
+        r.h = (int)(sub->mtx[13] + 65.0f);
+        GfxCmd_PushScissor(0.0f, 0.0f, &r, 0, 6);
+        Minimap_Draw((Minimap *)((void *)BgField_GetMap()), (Marks *)&g_DungeonHud->minimapFlags, sub->mtx[12] + 35.0f,
+            sub->mtx[13] + 35.0f, (Vec3 *)&pos, g_GameState.area, 4.0f, 5, alpha, 6, 0);
+        r.x = 0;
+        r.y = 0;
+        r.w = 480;
+        r.h = 272;
+        GfxCmd_PushScissor(0.0f, 0.0f, &r, 0, 6);
     }
 }

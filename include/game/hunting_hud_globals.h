@@ -7,8 +7,8 @@ typedef struct HuntingHud HuntingHud;
 extern "C" {
 #endif
 extern HuntingHud *g_HuntingHud;
-extern int D_089BBFF0[];
-extern int D_089BBFF4[];
+extern int g_HuntingAreas[];
+extern int g_HuntingAreas2[];
 extern char HuntingHud_vtable[];
 #ifdef __cplusplus
 }

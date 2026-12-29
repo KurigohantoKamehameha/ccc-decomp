@@ -90,10 +90,10 @@ struct EE {
 
 void Backlog_ClearLines(Backlog *backlog)
 {
-    struct EE *e = ((struct EE *)backlog->log);
-    if (e) {
-        e->a = 0;
-        e->c = 0;
+    struct EE *log = ((struct EE *)backlog->log);
+    if (log) {
+        log->a = 0;
+        log->c = 0;
     }
     backlog->state = 0;
     backlog->lastLineKind = -1;

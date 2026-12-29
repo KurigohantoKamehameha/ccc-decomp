@@ -67,9 +67,9 @@ extern const ScreenStateFunc MyRoom_StartOpen_method;
 inline void HideAll(MyRoom *myRoom)
 {
     for (unsigned int i = 0; i < 6; i++) {
-        Layout_ShowPartNamed((Layout *)myRoom->layout, (const char *)(((MyRoomPartNames *)D_089BCF78)[i].part), 0);
-        Layout_ShowPartNamed((Layout *)myRoom->layout, (const char *)(((MyRoomPartNames *)D_089BCF78)[i].part2), 0);
-        Layout_ShowPartNamed((Layout *)myRoom->layout, (const char *)(((MyRoomPartNames *)D_089BCF78)[i].part3), 0);
+        Layout_ShowPartNamed((Layout *)myRoom->layout, (const char *)(((MyRoomPartNames *)g_MyRoomRows)[i].part), 0);
+        Layout_ShowPartNamed((Layout *)myRoom->layout, (const char *)(((MyRoomPartNames *)g_MyRoomRows)[i].part2), 0);
+        Layout_ShowPartNamed((Layout *)myRoom->layout, (const char *)(((MyRoomPartNames *)g_MyRoomRows)[i].part3), 0);
     }
 }
 
@@ -99,7 +99,7 @@ void MyRoom_Update(MyRoom *myRoom)
     if (!Backlog_IsOpen())
         MyRoom_CallState(myRoom->seq, myRoom);
     Off off = myRoom->off;
-    if (MyRoom_IsState((ScreenState *)myRoom->seq, (*(const ScreenStateFunc *)&D_089BCD98)) ||
+    if (MyRoom_IsState((ScreenState *)myRoom->seq, (*(const ScreenStateFunc *)&MyRoom_UpdateOpen_method)) ||
         MyRoom_IsState((ScreenState *)myRoom->seq, MyRoom_UpdateSelect_method) ||
         MyRoom_IsState((ScreenState *)myRoom->seq, MyRoom_StartOpen_method)) {
         if (myRoom->glassPickerActive == 1) {
@@ -113,15 +113,18 @@ void MyRoom_Update(MyRoom *myRoom)
             Layout_SetPartOffsetNamed((Layout *)myRoom->layout, ("list_add"), (const Vec2 *)&p);
         }
         for (unsigned int i = 0; i < 6; i++) {
-            Layout_ShowPartNamed((Layout *)myRoom->layout, (const char *)(((MyRoomPartNames *)D_089BCF78)[i].part), 1);
+            Layout_ShowPartNamed(
+                (Layout *)myRoom->layout, (const char *)(((MyRoomPartNames *)g_MyRoomRows)[i].part), 1);
             Layout_ResetPartOffsetNamed(
-                (Layout *)myRoom->layout, (const char *)(((MyRoomPartNames *)D_089BCF78)[i].part));
-            Layout_ShowPartNamed((Layout *)myRoom->layout, (const char *)(((MyRoomPartNames *)D_089BCF78)[i].part2), 1);
+                (Layout *)myRoom->layout, (const char *)(((MyRoomPartNames *)g_MyRoomRows)[i].part));
+            Layout_ShowPartNamed(
+                (Layout *)myRoom->layout, (const char *)(((MyRoomPartNames *)g_MyRoomRows)[i].part2), 1);
             Layout_ResetPartOffsetNamed(
-                (Layout *)myRoom->layout, (const char *)(((MyRoomPartNames *)D_089BCF78)[i].part2));
-            Layout_ShowPartNamed((Layout *)myRoom->layout, (const char *)(((MyRoomPartNames *)D_089BCF78)[i].part3), 1);
+                (Layout *)myRoom->layout, (const char *)(((MyRoomPartNames *)g_MyRoomRows)[i].part2));
+            Layout_ShowPartNamed(
+                (Layout *)myRoom->layout, (const char *)(((MyRoomPartNames *)g_MyRoomRows)[i].part3), 1);
             Layout_ResetPartOffsetNamed(
-                (Layout *)myRoom->layout, (const char *)(((MyRoomPartNames *)D_089BCF78)[i].part3));
+                (Layout *)myRoom->layout, (const char *)(((MyRoomPartNames *)g_MyRoomRows)[i].part3));
         }
         switch (myRoom->mode) {
         case 0:

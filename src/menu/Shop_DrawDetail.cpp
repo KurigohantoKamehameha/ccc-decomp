@@ -29,66 +29,66 @@ inline int Fade(int c, int k)
 void Shop_DrawDetail(Shop *shop)
 {
     for (int i = 0; i < 2; i++) {
-        Surface *u = &shop->effectIcons[i];
-        Surface *v = &shop->skillIcons[i];
-        u->color = NoAlpha(u->color);
-        v->color = NoAlpha(v->color);
+        Surface *icon = &shop->effectIcons[i];
+        Surface *mark = &shop->skillIcons[i];
+        icon->color = NoAlpha(icon->color);
+        mark->color = NoAlpha(mark->color);
     }
     if (!Shop_IsState(&shop->state, Shop_UpdateItemList_method) &&
         !Shop_IsState(&shop->state, Shop_UpdateEquipList_method))
         return;
-    ShopParams *r = &shop->params;
-    int idx = r->row + r->scroll;
+    ShopParams *params = &shop->params;
+    int idx = params->row + params->scroll;
     Pos2W o(-8.0f, 0.0f);
-    if (r->menuRow == 0) {
+    if (params->menuRow == 0) {
         char *e = 0;
         int n;
-        if (r->selling == 0) {
+        if (params->selling == 0) {
             e = (char *)Shop_GetItemAt(shop, idx);
-        } else if (r->selling == 1) {
+        } else if (params->selling == 1) {
             n = 0;
-            Item_GetOwned(r->scroll + r->row, (const ItemParam **)&e, &n);
+            Item_GetOwned(params->scroll + params->row, (const ItemParam **)&e, &n);
         }
         if (!e)
             return;
         Pos2W p(0.0f, 0.0f);
-        Layout *l = (Layout *)((char *)&shop->listLayout);
-        Layout_GetPartPos(l, Layout_FindPart(l, g_ShopItemIcon04Part), (Vec2 *)&p);
-        LayoutColor c = Layout_GetPartColorNamed(l, g_ShopItemIcon04Part);
+        Layout *layout = (Layout *)((char *)&shop->listLayout);
+        Layout_GetPartPos(layout, Layout_FindPart(layout, g_ShopItemIcon04Part), (Vec2 *)&p);
+        LayoutColor c = Layout_GetPartColorNamed(layout, g_ShopItemIcon04Part);
         for (int i = 0; i < 1; i++) {
             int id = -1;
             if (shop->helpTab == 0)
                 id = 0x1340011;
             else if (shop->helpTab == 1)
                 id = 0x1340012;
-            Surface *v = &shop->effectIcons[i];
-            Surface_SetResource(v, id);
-            v->color = Fade(v->color, c.word);
-            v->pos = p;
+            Surface *mark = &shop->effectIcons[i];
+            Surface_SetResource(mark, id);
+            mark->color = Fade(mark->color, c.word);
+            mark->pos = p;
             p.y += 19.0f;
         }
         if (shop->helpTab == 0) {
-            Layout_DrawTextNamed(l, g_ShopFont08Part, (Pos2W *)&g_LayoutTextScale, e + 0x64, &o, 16, 3, -1, 0);
+            Layout_DrawTextNamed(layout, g_ShopFont08Part, (Pos2W *)&g_LayoutTextScale, e + 0x64, &o, 16, 3, -1, 0);
         } else if (shop->helpTab == 1) {
             const char *a = e + 0x94;
             const char *b = e + 0xC4;
-            Layout_DrawTextNamed(l, g_ShopFont08Part, (Pos2W *)&g_LayoutTextScale, a, &o, 16, 3, -1, 0);
+            Layout_DrawTextNamed(layout, g_ShopFont08Part, (Pos2W *)&g_LayoutTextScale, a, &o, 16, 3, -1, 0);
             o.y += 20.0f;
-            Layout_DrawTextNamed(l, g_ShopFont08Part, (Pos2W *)&g_LayoutTextScale, b, &o, 16, 3, -1, 0);
+            Layout_DrawTextNamed(layout, g_ShopFont08Part, (Pos2W *)&g_LayoutTextScale, b, &o, 16, 3, -1, 0);
         }
-    } else if (r->menuRow == 1) {
+    } else if (params->menuRow == 1) {
         char *e = 0;
         int n;
-        if (r->f5A) {
-            if (r->fC == 0)
+        if (params->f5A) {
+            if (params->fC == 0)
                 e = (char *)Equip_GetSlot0();
-            else if (r->fC == 1)
+            else if (params->fC == 1)
                 e = (char *)Equip_GetSlot1();
-        } else if (r->selling == 0) {
+        } else if (params->selling == 0) {
             e = (char *)Shop_GetEquipAt(shop, idx);
-        } else if (r->selling == 1) {
+        } else if (params->selling == 1) {
             n = 0;
-            Equip_GetOwned(r->scroll + r->row, (const EquipParam **)&e, (int)&n);
+            Equip_GetOwned(params->scroll + params->row, (const EquipParam **)&e, (int)&n);
         }
         if (!e)
             return;
@@ -113,44 +113,44 @@ void Shop_DrawDetail(Shop *shop)
             const char *y = 0;
             const char *z = 0;
             Equip_FormatEffectText((EquipParam *)e, (char **)&x, &y, &z);
-            Layout *l = (Layout *)((char *)&shop->listLayout);
-            Layout_DrawTextNamed(l, g_ShopFont08Part, (Pos2W *)&g_LayoutTextScale, t, &o, 16, 3, -1, 0);
-            Layout_DrawTextNamed(l, g_ShopFont09Part, (Pos2W *)&g_LayoutTextScale, x, &o, 16, 3, -1, 0);
+            Layout *layout = (Layout *)((char *)&shop->listLayout);
+            Layout_DrawTextNamed(layout, g_ShopFont08Part, (Pos2W *)&g_LayoutTextScale, t, &o, 16, 3, -1, 0);
+            Layout_DrawTextNamed(layout, g_ShopFont09Part, (Pos2W *)&g_LayoutTextScale, x, &o, 16, 3, -1, 0);
             o.y = 20.0f;
             t = (const char *)Equip_GetSkillName((EquipParam *)e);
             Equip_GetSkillTexts((EquipParam *)e, &x, &y, &z);
-            Layout_DrawTextNamed(l, g_ShopFont08Part, (Pos2W *)&g_LayoutTextScale, t, &o, 16, 3, -1, 0);
-            Layout_DrawTextNamed(l, g_ShopFont09Part, (Pos2W *)&g_LayoutTextScale, x, &o, 16, 3, -1, 0);
+            Layout_DrawTextNamed(layout, g_ShopFont08Part, (Pos2W *)&g_LayoutTextScale, t, &o, 16, 3, -1, 0);
+            Layout_DrawTextNamed(layout, g_ShopFont09Part, (Pos2W *)&g_LayoutTextScale, x, &o, 16, 3, -1, 0);
             Pos2W p(0.0f, 0.0f);
-            Layout_GetPartPos(l, Layout_FindPart(l, g_ShopItemIcon04Part), (Vec2 *)&p);
-            LayoutColor c1 = Layout_GetPartColorNamed(l, g_ShopItemIcon04Part);
+            Layout_GetPartPos(layout, Layout_FindPart(layout, g_ShopItemIcon04Part), (Vec2 *)&p);
+            LayoutColor c1 = Layout_GetPartColorNamed(layout, g_ShopItemIcon04Part);
             Pos2W q(0.0f, 0.0f);
-            Layout_GetPartPos(l, Layout_FindPart(l, g_ShopEqpColonPart), (Vec2 *)&q);
-            LayoutColor c2 = Layout_GetPartColorNamed(l, g_ShopEqpColonPart);
+            Layout_GetPartPos(layout, Layout_FindPart(layout, g_ShopEqpColonPart), (Vec2 *)&q);
+            LayoutColor c2 = Layout_GetPartColorNamed(layout, g_ShopEqpColonPart);
             for (int i = 0; i < 2; i++) {
-                Surface *u = &shop->skillIcons[i];
-                u->color = Fade(u->color, c2.word);
-                u->pos = q;
+                Surface *icon = &shop->skillIcons[i];
+                icon->color = Fade(icon->color, c2.word);
+                icon->pos = q;
                 q.y += 20.0f;
-                Surface *v = &shop->effectIcons[i];
-                v->color = Fade(v->color, c1.word);
-                v->pos = p;
+                Surface *mark = &shop->effectIcons[i];
+                mark->color = Fade(mark->color, c1.word);
+                mark->pos = p;
                 p.y += 20.0f;
             }
         } else if (shop->helpTab == 1) {
             const char *a = e + 0x58;
             const char *b = e + 0x88;
-            Layout *l = (Layout *)((char *)&shop->listLayout);
-            Layout_DrawTextNamed(l, g_ShopFont08Part, (Pos2W *)&g_LayoutTextScale, a, &o, 16, 3, -1, 0);
+            Layout *layout = (Layout *)((char *)&shop->listLayout);
+            Layout_DrawTextNamed(layout, g_ShopFont08Part, (Pos2W *)&g_LayoutTextScale, a, &o, 16, 3, -1, 0);
             o.y += 20.0f;
-            Layout_DrawTextNamed(l, g_ShopFont08Part, (Pos2W *)&g_LayoutTextScale, b, &o, 16, 3, -1, 0);
+            Layout_DrawTextNamed(layout, g_ShopFont08Part, (Pos2W *)&g_LayoutTextScale, b, &o, 16, 3, -1, 0);
             Pos2W p(0.0f, 0.0f);
-            Layout_GetPartPos(l, Layout_FindPart(l, g_ShopItemIcon04Part), (Vec2 *)&p);
-            LayoutColor c1 = Layout_GetPartColorNamed(l, g_ShopItemIcon04Part);
+            Layout_GetPartPos(layout, Layout_FindPart(layout, g_ShopItemIcon04Part), (Vec2 *)&p);
+            LayoutColor c1 = Layout_GetPartColorNamed(layout, g_ShopItemIcon04Part);
             for (int i = 0; i < 1; i++) {
-                Surface *v = &shop->effectIcons[i];
-                v->color = Fade(v->color, c1.word);
-                v->pos = p;
+                Surface *mark = &shop->effectIcons[i];
+                mark->color = Fade(mark->color, c1.word);
+                mark->pos = p;
                 p.y += 19.0f;
             }
         }

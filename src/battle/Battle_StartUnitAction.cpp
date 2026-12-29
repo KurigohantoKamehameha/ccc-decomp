@@ -32,7 +32,7 @@ int Battle_StartUnitAction(Battle *view, int idx, int arg)
 {
     BattleUnit *unit = At(view->units, idx);
     int res = 0;
-    BattleUnit *t;
+    BattleUnit *target;
     view->skillSide = -1;
     view->f458 = 0;
     if (BattleAction_IsSkill(view->side[idx].action) || view->side[idx].action == 0x1F) {
@@ -82,8 +82,8 @@ int Battle_StartUnitAction(Battle *view, int idx, int arg)
             if (x && y && cmd == 8) {
                 int e = idx == 0;
                 int ck = view->side[e].action;
-                t = At(view->units, e);
-                int v = Battle_GetActionTime(ck, (unsigned int *)t->actionTimes);
+                target = At(view->units, e);
+                int v = Battle_GetActionTime(ck, (unsigned int *)target->actionTimes);
                 switch ((view->side[idx].chainPos - 1) % 3) {
                 case 1:
                     view->unitFlags[idx] |= 0x20;

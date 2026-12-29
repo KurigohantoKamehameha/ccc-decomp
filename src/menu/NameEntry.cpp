@@ -43,10 +43,10 @@ extern const char *g_NameEntryFont02Part;
 extern const char *g_NameEntryFont03Part;
 extern const char *g_NameEntryFont01Part;
 extern char g_NameEntryTableChar[3];
-extern const char D_089B847C[1];
-extern const char D_089B8488[1];
-extern const char D_089B8494[1];
-extern const char D_089B84A0[1];
+extern const char s_default_family_name[1];
+extern const char s_default_given_name[1];
+extern const char s_default_nick_man[1];
+extern const char s_default_nick_woman[1];
 extern StateOf<NameEntryParams> *NameEntryState_Ctor(StateOf<NameEntryParams> *s);
 extern int g_NameEntryTableReady0;
 extern int g_NameEntryTableReady1;
@@ -55,7 +55,7 @@ extern Pos2W g_NameEntryTablePos0;
 extern Pos2W g_NameEntryTablePos1;
 extern Pos2W g_NameEntryTablePos2;
 void Vfpu_Vec2Add(Pos2W *, const Pos2W *, const Pos2W *);
-extern ScreenStateFunc D_089B84C0;
+extern ScreenStateFunc NameEntry_NoState_method;
 extern const char s_select_base_add[1], s_enter_chara[1], s_font_00_4[1];
 extern const ScreenStateFunc NameEntry_UpdateGender_method, NameEntry_UpdateName_method, NameEntry_UpdateNick_method,
     NameEntry_UpdateConfirm_method, NameEntry_UpdateOpen_method, NameEntry_UpdateMessage_method,
@@ -774,12 +774,12 @@ void NameEntry_SetDefaultNames(NameScreen *screen)
             request.nick[i] = screen->request.nick[i];
         request.x = screen->request.x;
         request.y = screen->request.y;
-        sprintf(request.last, D_089B847C);
-        sprintf(request.first, D_089B8488);
+        sprintf(request.last, s_default_family_name);
+        sprintf(request.first, s_default_given_name);
         if (request.index == 0)
-            sprintf(request.nick, D_089B8494);
+            sprintf(request.nick, s_default_nick_man);
         else
-            sprintf(request.nick, D_089B84A0);
+            sprintf(request.nick, s_default_nick_woman);
         NameEntry_SetParam((NameEntry *)screen->state, &request);
         NameEntry_SetState((ScreenState *)screen->state, NameEntry_UpdateConfirm_method, 0);
     }
@@ -843,63 +843,63 @@ enum {
     OK
 };
 
-NameEntryView *NameEntry_Init(NameEntryView *s)
+NameEntryView *NameEntry_Init(NameEntryView *nameEntry)
 {
-    Task_Ctor((Task *)s, 0);
-    s->vt = NameEntry_vtable;
-    NameEntryRes_Ctor(s->files);
-    Layout_Init((Layout *)s->lay);
-    PopupDialog_Ctor((PopupDialog *)s->dialog);
-    ScrollBar_Ctor((ScrollBar *)s->scrollBar);
-    FileBuf_Ctor((FileRef *)s->text);
-    CharTable_Ctor(s->kanjiTable);
-    s->kanjiRow = -1;
-    s->kanjiScroll = 0;
-    s->kanjiKey = 0;
-    s->strings = 0;
-    NameEntryState_Ctor((StateOf<NameEntryParams> *)s->seq);
-    Set(&s->cursorOffset, 0.0f, 0.0f);
-    Set(&s->f300, 0.0f, 0.0f);
+    Task_Ctor((Task *)nameEntry, 0);
+    nameEntry->vt = NameEntry_vtable;
+    NameEntryRes_Ctor(nameEntry->files);
+    Layout_Init((Layout *)nameEntry->lay);
+    PopupDialog_Ctor((PopupDialog *)nameEntry->dialog);
+    ScrollBar_Ctor((ScrollBar *)nameEntry->scrollBar);
+    FileBuf_Ctor((FileRef *)nameEntry->text);
+    CharTable_Ctor(nameEntry->kanjiTable);
+    nameEntry->kanjiRow = -1;
+    nameEntry->kanjiScroll = 0;
+    nameEntry->kanjiKey = 0;
+    nameEntry->strings = 0;
+    NameEntryState_Ctor((StateOf<NameEntryParams> *)nameEntry->seq);
+    Set(&nameEntry->cursorOffset, 0.0f, 0.0f);
+    Set(&nameEntry->f300, 0.0f, 0.0f);
     P2 z0, z1, z2;
     P2 *q0 = &z0, *q1 = &z1, *q2 = &z2;
     {
         int a = 0;
         int b = 0;
-        s->cursor.x = a;
-        s->cursor.y = b;
+        nameEntry->cursor.x = a;
+        nameEntry->cursor.y = b;
     }
     {
         int a = 0;
         int b = 0;
-        s->prevCursor.x = a;
-        s->prevCursor.y = b;
+        nameEntry->prevCursor.x = a;
+        nameEntry->prevCursor.y = b;
     }
     {
         int a = 0;
         int b = 0;
-        s->savedCursor.x = a;
-        s->savedCursor.y = b;
+        nameEntry->savedCursor.x = a;
+        nameEntry->savedCursor.y = b;
     }
-    s->familyCursor = 0;
-    s->givenCursor = 0;
-    s->nickCursor = 0;
-    s->error = 0;
-    s->f338 = 0;
-    s->tableMode = 0;
-    s->edited = 0;
-    s->tableOpen = 0;
-    s->scrollLocked = 0;
-    NameEntry_LoadAssets((NameEntry *)s);
-    Task_AddChild(g_RootTask, (Task *)s);
-    Task_SetPriority((Task *)s, 7);
-    Layout_Setup((Layout *)s->lay, 0x401, 0x401, 0x12D, 1, 1);
-    Layout_SetPartFlagsNamed((Layout *)s->lay, s_select_base_add, g_PartPulse);
-    Layout_SetPartPulseStepNamed((Layout *)s->lay, s_select_base_add, 0x20);
-    s->strings = s->files[0];
-    FileRef_Set((PopupDialog *)s->text, s->files[1], s->files[2]);
-    CharTable_Init((CharTable *)s->kanjiTable, 70);
+    nameEntry->familyCursor = 0;
+    nameEntry->givenCursor = 0;
+    nameEntry->nickCursor = 0;
+    nameEntry->error = 0;
+    nameEntry->f338 = 0;
+    nameEntry->tableMode = 0;
+    nameEntry->edited = 0;
+    nameEntry->tableOpen = 0;
+    nameEntry->scrollLocked = 0;
+    NameEntry_LoadAssets((NameEntry *)nameEntry);
+    Task_AddChild(g_RootTask, (Task *)nameEntry);
+    Task_SetPriority((Task *)nameEntry, 7);
+    Layout_Setup((Layout *)nameEntry->lay, 0x401, 0x401, 0x12D, 1, 1);
+    Layout_SetPartFlagsNamed((Layout *)nameEntry->lay, s_select_base_add, g_PartPulse);
+    Layout_SetPartPulseStepNamed((Layout *)nameEntry->lay, s_select_base_add, 0x20);
+    nameEntry->strings = nameEntry->files[0];
+    FileRef_Set((PopupDialog *)nameEntry->text, nameEntry->files[1], nameEntry->files[2]);
+    CharTable_Init((CharTable *)nameEntry->kanjiTable, 70);
     for (unsigned int i = 0; i < 70; i++) {
-        char *text = (char *)Chunk_Find(s->text, g_NameEntryTable[i].id);
+        char *text = (char *)Chunk_Find(nameEntry->text, g_NameEntryTable[i].id);
         if (text) {
             int len = strlen(text);
             if (len >= 3) {
@@ -912,11 +912,11 @@ NameEntryView *NameEntry_Init(NameEntryView *s)
                     p += k;
                     count++;
                 }
-                if (Table_NewRowOrFail((int *)s->kanjiTable, i, count) == 1) {
+                if (Table_NewRowOrFail((int *)nameEntry->kanjiTable, i, count) == 1) {
                     char *q = text;
                     for (int j = 0; j < count; j++) {
                         int k = Length(*q);
-                        CharTable_Set((int)s->kanjiTable, &q, i, j);
+                        CharTable_Set((int)nameEntry->kanjiTable, &q, i, j);
                         q += k;
                     }
                 }
@@ -925,26 +925,26 @@ NameEntryView *NameEntry_Init(NameEntryView *s)
     }
     NameRequest r;
     int i;
-    r.index = s->req.index;
+    r.index = nameEntry->req.index;
     for (i = 0; i < 12; ++i)
-        r.last[i] = s->req.last[i];
+        r.last[i] = nameEntry->req.last[i];
     for (i = 0; i < 12; ++i)
-        r.first[i] = s->req.first[i];
+        r.first[i] = nameEntry->req.first[i];
     for (i = 0; i < 12; ++i)
-        r.nick[i] = s->req.nick[i];
-    r.x = s->req.x;
-    r.y = s->req.y;
+        r.nick[i] = nameEntry->req.nick[i];
+    r.x = nameEntry->req.x;
+    r.y = nameEntry->req.y;
     for (i = 0; i < 4; i++) {
         memcpy(&r.first[i * 2], g_NameEntryBlankChar, 2);
         memcpy(&r.last[i * 2], g_NameEntryBlankChar, 2);
         memcpy(&r.nick[i * 2], g_NameEntryBlankChar, 2);
     }
-    NameEntry_SetParam((NameEntry *)s->seq, &r);
-    ScrollBar_SetupEx((ScrollBar *)s->scrollBar, 101.0f, 0.0f, 0xFFB2E463, 0.0f, 0xFF323800, 0, 8);
-    ScrollBar_SetPos((ScrollBar *)s->scrollBar, g_NameEntryScrollBarPos);
-    ScrollBar_SetAdditive((ScrollBar *)s->scrollBar);
-    NameEntry_SetState((ScreenState *)s->seq, NameEntry_UpdateOpen_method, 0);
-    return s;
+    NameEntry_SetParam((NameEntry *)nameEntry->seq, &r);
+    ScrollBar_SetupEx((ScrollBar *)nameEntry->scrollBar, 101.0f, 0.0f, 0xFFB2E463, 0.0f, 0xFF323800, 0, 8);
+    ScrollBar_SetPos((ScrollBar *)nameEntry->scrollBar, g_NameEntryScrollBarPos);
+    ScrollBar_SetAdditive((ScrollBar *)nameEntry->scrollBar);
+    NameEntry_SetState((ScreenState *)nameEntry->seq, NameEntry_UpdateOpen_method, 0);
+    return nameEntry;
 }
 
 inline bool Hit(int i)
@@ -1258,27 +1258,27 @@ inline void Trim(char *s)
 
 void NameEntry_UpdateFinish(void *sArg)
 {
-    NameEntry *s = (NameEntry *)sArg;
+    NameEntry *entry = (NameEntry *)sArg;
     NameRequest r;
-    switch (s->state.phase) {
+    switch (entry->state.phase) {
     case 0:
-        Layout_PlayMotion(&s->layout, 6, 0, 0);
-        NameEntry_SetPhase((ScreenState *)&s->state, 1);
+        Layout_PlayMotion(&entry->layout, 6, 0, 0);
+        NameEntry_SetPhase((ScreenState *)&entry->state, 1);
         break;
     case 1:
         UpdateFinishH l;
-        l.p = &s->layout;
+        l.p = &entry->layout;
         int e = Layout_IsMotionStop((Layout *)l.p);
         Layout *layout = (Layout *)l.p;
         if (e == 1) {
             Layout_SetFlags(layout, g_LayoutHidden);
-            NameEntry_SetPhase((ScreenState *)&s->state, 2);
+            NameEntry_SetPhase((ScreenState *)&entry->state, 2);
         }
         break;
     case 2:
-        r = (*(NameRequest *)&s->params);
+        r = (*(NameRequest *)&entry->params);
         r.y = 1;
-        NameEntry_SetParam((NameEntry *)&s->state, &r);
+        NameEntry_SetParam((NameEntry *)&entry->state, &r);
         Save *sv = &g_Save;
         Names *nm = (Names *)sv->familyName;
         Save_SetPlayer(r.index);
@@ -1328,9 +1328,9 @@ inline void SetRgb(LayoutColor &c, int r, int g, int b)
     c.rgba[2] = b;
 }
 
-inline void AddP(Pos2W *d, const Pos2W *b)
+inline void AddP(Pos2W *delta, const Pos2W *source)
 {
-    *d = Add(*d, *b);
+    *delta = Add(*delta, *source);
 }
 
 void NameEntry_DrawTable(NameEntry *entry, bool a, void *b)
@@ -1468,8 +1468,8 @@ void NameEntry_StaticInit(void)
 extern "C" {
 StateOf<NameEntryParams> *NameEntryState_Ctor(StateOf<NameEntryParams> *s)
 {
-    s->state.current = D_089B84C0;
-    s->state.previous = D_089B84C0;
+    s->state.current = NameEntry_NoState_method;
+    s->state.previous = NameEntry_NoState_method;
     s->state.phase = 0;
     s->params.index = 0;
     memset(s->params.givenName, 0, sizeof(s->params.givenName));

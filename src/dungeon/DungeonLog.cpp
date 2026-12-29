@@ -20,7 +20,7 @@
 #include "game/var_funcs.h"
 
 extern "C" {
-extern char D_089BBD50[];
+extern char s_dungeon_log_fmt[];
 }
 
 void DungeonLog_Push(DungeonHud *dungeonHud, int p1, const char *p2, int z3, int a4, int p5, int arg6, int arg7)
@@ -116,12 +116,12 @@ typedef struct Log {
 
 void DungeonLog_PushCharaMsg(void *lArg, int id, int arg2)
 {
-    Log *l = (Log *)lArg;
-    sprintf(l->msg[l->head], D_089BBD50, ChaData_Text0(id), Chunk_Find((int *)l->chunk, 0));
-    l->ids[l->head] = Skill_GetIcon(id);
-    l->head++;
-    l->count++;
-    l->head &= 0x1F;
+    Log *log = (Log *)lArg;
+    sprintf(log->msg[log->head], s_dungeon_log_fmt, ChaData_Text0(id), Chunk_Find((int *)log->chunk, 0));
+    log->ids[log->head] = Skill_GetIcon(id);
+    log->head++;
+    log->count++;
+    log->head &= 0x1F;
 }
 
 static inline void PlayVoice(int id, bool k)

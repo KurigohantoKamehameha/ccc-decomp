@@ -33,8 +33,8 @@ struct State {
 };
 
 extern "C" {
-extern int D_08A2D920, D_08A2D940;
-extern Pos2 D_08A2D930, D_08A2D950;
+extern int g_InfoMatrixDetailTextSizeReady, g_InfoMatrixDetailTextSize2Ready;
+extern Pos2 g_InfoMatrixDetailTextSize, g_InfoMatrixDetailTextSize2;
 extern const char *g_InfoMatrixDetailSharCsr01Part, *g_InfoMatrixDetailSharCsr02Part;
 extern const char s_mtx_b01[1];
 void InfoMatrix_SetPhase(State *, int);
@@ -82,9 +82,9 @@ void InfoMatrix_SetTabImages(InfoMatrixView *);
 int InfoMatrix_GetCurrentText(InfoMatrixView *);
 }
 
-inline int Txt(InfoMatrixView *infoMatrix, int k, const Sel *t)
+inline int Txt(InfoMatrixView *infoMatrix, int k, const Sel *selection)
 {
-    return InfoMatrix_GetText(infoMatrix, k, infoMatrix->tab, t->c);
+    return InfoMatrix_GetText(infoMatrix, k, infoMatrix->tab, selection->c);
 }
 
 inline int InfoMatrixView::Txt(int k, const Sel *t)
@@ -202,14 +202,14 @@ extern "C" void InfoMatrix_UpdateDetail(InfoMatrixView *matrix)
                             InfoMatrix_SetPhase(&matrix->st, 5);
                             se = 0x2C;
                             const Sel *t = g;
-                            if (!D_08A2D920) {
-                                D_08A2D920 = 1;
-                                D_08A2D930.x = g_DefaultTextSize;
-                                D_08A2D930.y = g_DefaultTextSize + 12.0f;
+                            if (!g_InfoMatrixDetailTextSizeReady) {
+                                g_InfoMatrixDetailTextSizeReady = 1;
+                                g_InfoMatrixDetailTextSize.x = g_DefaultTextSize;
+                                g_InfoMatrixDetailTextSize.y = g_DefaultTextSize + 12.0f;
                             }
                             int h1 = TextField_CalcHeight(InfoMatrix_GetText(matrix, k, matrix->tab, t->c), 28);
-                            ScrollBar_SetupEx((ScrollBar *)&matrix->scrollBar, 177.0f, h1 * D_08A2D930.y, 0xFFBEB450,
-                                h1 - 7, 0xFF323232, 1, 8);
+                            ScrollBar_SetupEx((ScrollBar *)&matrix->scrollBar, 177.0f,
+                                h1 * g_InfoMatrixDetailTextSize.y, 0xFFBEB450, h1 - 7, 0xFF323232, 1, 8);
                             Pos2 pos(452.0f, 58.0f);
                             ScrollBar_SetPos((ScrollBar *)&matrix->scrollBar, &pos);
                             ScrollBar_SetAdditive((ScrollBar *)&matrix->scrollBar);
@@ -257,14 +257,14 @@ extern "C" void InfoMatrix_UpdateDetail(InfoMatrixView *matrix)
                         }
                         Sel h = matrix->st.sel;
                         if (MenuInput_SelectUpDown(&h.c, cnt, 0, true)) {
-                            if (!D_08A2D940) {
-                                D_08A2D940 = 1;
-                                D_08A2D950.x = g_DefaultTextSize;
-                                D_08A2D950.y = g_DefaultTextSize + 12.0f;
+                            if (!g_InfoMatrixDetailTextSize2Ready) {
+                                g_InfoMatrixDetailTextSize2Ready = 1;
+                                g_InfoMatrixDetailTextSize2.x = g_DefaultTextSize;
+                                g_InfoMatrixDetailTextSize2.y = g_DefaultTextSize + 12.0f;
                             }
                             int h1 = TextField_CalcHeight(InfoMatrix_GetText(matrix, h.a, matrix->tab, h.c), 28);
-                            ScrollBar_SetupEx((ScrollBar *)&matrix->scrollBar, 177.0f, h1 * D_08A2D950.y, 0xFFBEB450,
-                                h1 - 7, 0xFF323232, 1, 8);
+                            ScrollBar_SetupEx((ScrollBar *)&matrix->scrollBar, 177.0f,
+                                h1 * g_InfoMatrixDetailTextSize2.y, 0xFFBEB450, h1 - 7, 0xFF323232, 1, 8);
                             Pos2 pos(452.0f, 58.0f);
                             ScrollBar_SetPos((ScrollBar *)&matrix->scrollBar, &pos);
                             ScrollBar_SetAdditive((ScrollBar *)&matrix->scrollBar);

@@ -19,9 +19,9 @@ extern unsigned int g_PartOverrideColor;
 extern unsigned int g_PartOverrideRgb;
 extern unsigned int g_PartPulse;
 extern Vec3A g_ScreenCenter;
-extern unsigned int D_08A2933C;
-extern const char *D_08A29364;
-extern unsigned int D_08A29368;
+extern unsigned int g_LayoutUseKeyOffsets;
+extern const char *g_PartUseKeyOffsets;
+extern unsigned int g_PartBlendOverride;
 #ifdef __cplusplus
 }
 #endif

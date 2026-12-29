@@ -1,11 +1,15 @@
-#include "game/gfx_vertex.h"
 #include "game/scroll_bar.h"
 #include "game/gfx_funcs.h"
+#include "game/gfx_vertex.h"
 #include "game/libc_funcs.h"
 #include "game/mem_funcs.h"
 #include "game/scroll_bar_funcs.h"
 #include "game/scroll_bar_state_funcs.h"
 #include "game/types.h"
+
+extern "C" {
+extern TexColorVertex g_ScrollBarQuad[4];
+}
 
 ScrollBar *ScrollBar_Ctor(ScrollBar *bar)
 {
@@ -160,10 +164,6 @@ void ScrollBar_SwapState(ScrollBar *state)
     state->saved = previous;
 }
 
-extern "C" {
-extern TexColorVertex g_ScrollBarQuad[4];
-}
-
 void ScrollBar_DrawRect(ScrollBar *bar, float x, float y, float dx, float dy, int color)
 {
     float base = x;
@@ -190,4 +190,13 @@ void ScrollBar_DrawRect(ScrollBar *bar, float x, float y, float dx, float dy, in
     vertices[3].y = top;
     Gfx_DrawPoly(
         (TexColorVertex *)vertices, 0.0f, 0.0f, (int)texture, 0, -1, state->current.layer, state->current.priority);
+}
+
+void ScrollBar_Draw(ScrollBar *bar)
+{
+    if (!bar->current.visible)
+        return;
+    ScrollBar_DrawRect(bar, bar->current.x, bar->current.y, 4.0f, bar->current.height, bar->current.trackColor);
+    ScrollBar_DrawRect(bar, bar->current.x + 1.0f, bar->current.y + 1.0f + bar->current.offset, 2.0f,
+        (float)(int)((bar->current.height - 2.0f) * bar->current.ratio), bar->current.barColor);
 }

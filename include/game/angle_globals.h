@@ -4,7 +4,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern float D_08A29A58;
+extern float AngleHalfCircle;
 #ifdef __cplusplus
 }
 #endif

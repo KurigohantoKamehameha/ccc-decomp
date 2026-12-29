@@ -28,7 +28,7 @@
 extern "C" {
 extern const char *g_SvtSelectHelpPart;
 extern StateOf<SvtSelectParams> *SvtSelectState_Ctor(StateOf<SvtSelectParams> *s);
-extern ScreenStateFunc D_089BA37C;
+extern ScreenStateFunc SvtSelect_NoState_method;
 extern const ScreenStateFunc SvtSelect_UpdateOpen_method, SvtSelect_UpdateMain_method, SvtSelect_UpdateClose_method,
     SvtSelect_LoadAssets_method, SvtSelect_Unload_method, SvtSelect_Finish_method;
 extern char s_interface_svtselect_msg_bin[1], s_interface_svtselect_svt_select_dat[1],
@@ -39,10 +39,10 @@ bool SvtSelect_Open(void)
 {
     if (!g_SvtSelect) {
         struct SvtSelect *svtSelect = 0;
-        struct SvtSelect *p = (struct SvtSelect *)Mem_New(0x210);
-        if (p) {
-            SvtSelect_Ctor(p);
-            svtSelect = p;
+        struct SvtSelect *created = (struct SvtSelect *)Mem_New(0x210);
+        if (created) {
+            SvtSelect_Ctor(created);
+            svtSelect = created;
         }
         g_SvtSelect = svtSelect;
     }
@@ -159,7 +159,7 @@ typedef struct Pair {
 } Pair;
 
 extern "C" {
-extern Pair D_089BA344[7];
+extern Pair g_SvtSelectParts[7];
 }
 
 void SvtSelect_UpdateOpen(SvtSelect *svtSelect)
@@ -169,7 +169,7 @@ void SvtSelect_UpdateOpen(SvtSelect *svtSelect)
         Layout *layout = &svtSelect->layout;
         Layout_Setup(layout, 0x402, 0x400, 0x296, 0, 1);
         unsigned int i = 0;
-        Pair *entry = D_089BA344;
+        Pair *entry = g_SvtSelectParts;
         do {
             Layout_SetPartNamed(layout, (const char *)entry->a, entry->b);
             ++i;
@@ -298,8 +298,8 @@ void SvtSelect_StaticInit(void)
 extern "C" {
 StateOf<SvtSelectParams> *SvtSelectState_Ctor(StateOf<SvtSelectParams> *s)
 {
-    s->state.current = D_089BA37C;
-    s->state.previous = D_089BA37C;
+    s->state.current = SvtSelect_NoState_method;
+    s->state.previous = SvtSelect_NoState_method;
     s->state.phase = 0;
     s->params.cursor = 0;
     s->params.finished = 0;

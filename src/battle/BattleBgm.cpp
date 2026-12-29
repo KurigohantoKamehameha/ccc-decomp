@@ -33,13 +33,13 @@ inline int E2(int a, int b)
 
 int BattleBgm_Find(int pa, int pb, int pc)
 {
-    BattleBgmEntry *e = (BattleBgmEntry *)g_BattleBgmTable;
-    if (!e)
+    BattleBgmEntry *entry = (BattleBgmEntry *)g_BattleBgmTable;
+    if (!entry)
         return -1;
     int x = 1, y = 1, z = 1;
     long long n = g_BattleBgmTableSize;
     if (n > 0) {
-        int h1 = e->a, h2 = e->b, h3 = e->c;
+        int h1 = entry->a, h2 = entry->b, h3 = entry->c;
         for (;;) {
             x = 1;
             if (h1 >= 0)
@@ -51,14 +51,14 @@ int BattleBgm_Find(int pa, int pb, int pc)
             if (h3 >= 0)
                 z = E2(h3, pc);
             if (x && y && z)
-                return e->value;
+                return entry->value;
             n -= 16;
             if (n < 16)
                 break;
-            e++;
-            h1 = e->a;
-            h2 = e->b;
-            h3 = e->c;
+            entry++;
+            h1 = entry->a;
+            h2 = entry->b;
+            h3 = entry->c;
         }
         return -1;
     }

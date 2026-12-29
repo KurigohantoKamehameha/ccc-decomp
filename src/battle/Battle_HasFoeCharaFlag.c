@@ -14,11 +14,11 @@ struct Y {
 
 int Battle_HasFoeCharaFlag(struct Battle *battle)
 {
-    struct BattleUnit *s = ((struct BattleUnit *)&battle->units);
+    struct BattleUnit *unit = ((struct BattleUnit *)&battle->units);
     struct X *x;
-    if (!s->foe)
+    if (!unit->foe)
         return 0;
-    x = CharaFlag_Find(s->foe->kind);
+    x = CharaFlag_Find(unit->foe->kind);
     if (!x)
         return 0;
     if (x->flags & 1)

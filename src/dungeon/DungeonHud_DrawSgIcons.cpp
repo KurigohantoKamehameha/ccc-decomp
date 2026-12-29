@@ -30,7 +30,7 @@ struct DungeonHud {
 };
 
 extern "C" {
-extern const char *D_08A29414;
+extern const char *g_DungeonHudSgIconPart;
 }
 
 extern "C" void DungeonHud_DrawSgIcons(DungeonHud *dungeonHud)
@@ -47,8 +47,8 @@ extern "C" void DungeonHud_DrawSgIcons(DungeonHud *dungeonHud)
     }
     int n = s.level;
     Pos2W p(0.0f, 0.0f);
-    LayoutMob_GetPartPosNamed((Mob *)dungeonHud->statusMob, (int)D_08A29414, (Vec4 *)&p);
-    LayoutColor c = LayoutMob_GetPartColorNamed((Mob *)dungeonHud->statusMob, D_08A29414);
+    LayoutMob_GetPartPosNamed((Mob *)dungeonHud->statusMob, (int)g_DungeonHudSgIconPart, (Vec4 *)&p);
+    LayoutColor c = LayoutMob_GetPartColorNamed((Mob *)dungeonHud->statusMob, g_DungeonHudSgIconPart);
 
     for (int i = 0; i < sizeof(dungeonHud->items) / sizeof(dungeonHud->items[0]); i++) {
         if (i < n)

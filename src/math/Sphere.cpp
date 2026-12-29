@@ -12,10 +12,10 @@ inline void Sub(Vec3W &o, const Vec3Copy &a, const Vec3Copy &b)
     o.z = r.z;
 }
 
-int Sphere_GetOverlap(const Vec3Copy *a, const Vec3Copy *b, float r0, float r1, float *out)
+int Sphere_GetOverlap(const Vec3Copy *from, const Vec3Copy *to, float r0, float r1, float *out)
 {
     Vec3W d, q;
-    Sub(d, *a, *b);
+    Sub(d, *from, *to);
     q = d;
     float l = Vfpu_Sqrtf(q.x * q.x + q.y * q.y + q.z * q.z);
     if (r0 + r1 < l)
@@ -24,10 +24,10 @@ int Sphere_GetOverlap(const Vec3Copy *a, const Vec3Copy *b, float r0, float r1, 
     return 1;
 }
 
-int Sphere_Overlaps(const Vec3Copy *a, const Vec3Copy *b, float r0, float r1)
+int Sphere_Overlaps(const Vec3Copy *from, const Vec3Copy *to, float r0, float r1)
 {
     Vec3W d, q;
-    Sub(d, *a, *b);
+    Sub(d, *from, *to);
     q = d;
     float l = q.x * q.x + q.y * q.y + q.z * q.z;
     if (r0 * r0 + r1 * r1 < l)

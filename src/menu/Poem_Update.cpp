@@ -22,7 +22,7 @@ typedef struct Seq {
     int delay;
 } Seq;
 
-extern Seq D_089BD460[1];
+extern Seq g_PoemSequences[1];
 
 static inline void PlayVoice(int id)
 {
@@ -69,7 +69,7 @@ void Poem_Update(Poem *poem)
         poem->phase++;
         break;
     case 5: {
-        Seq *seq = &D_089BD460[poem->kind];
+        Seq *seq = &g_PoemSequences[poem->kind];
         Step *st = &seq->steps[poem->step];
         int voice = st->voice;
         int motion = st->motion;

@@ -20,9 +20,9 @@ void Mob_SetPartColor(void *, int, int);
 void Mob_Draw(void *, float, float, int);
 void Mob_GetPartPos(void *, int, Vec3Copy *);
 
-inline void GetPos(Mob *mob, Vec3Copy *p, int part)
+inline void GetPos(Mob *mob, Vec3Copy *position, int part)
 {
-    Mob_GetPartPos(mob->layout, part, p);
+    Mob_GetPartPos(mob->layout, part, position);
 }
 
 void GameOverMenu_Draw(GameOver *gameOver)
@@ -51,9 +51,9 @@ void GameOverMenu_Draw(GameOver *gameOver)
         p.x = 0;
         p.y = 0;
         p.z = 0;
-        Vec3Copy *q = &p;
+        Vec3Copy *result = &p;
         if (id != -1)
-            GetPos(gameOver->mob, q, id);
+            GetPos(gameOver->mob, result, id);
         Mob_Draw(gameOver->loadMob->layout, p.x, p.y + gameOver->choice * 20, 0);
     }
     if (gameOver->state >= 1 && gameOver->state == 2)

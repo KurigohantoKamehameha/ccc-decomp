@@ -398,22 +398,22 @@ inline int Bn(int n)
     return n + 0xCD;
 }
 
-inline void Rp(Pos3W *o, const Pos3W &a, const Pos3W &ax, float g)
+inline void Rp(Pos3W *out, const Pos3W &a, const Pos3W &ax, float g)
 {
-    Vec3_RotateAxis((Vec3W *)o, (Vec3W *)&a, (Vec3W *)&ax, g);
+    Vec3_RotateAxis((Vec3W *)out, (Vec3W *)&a, (Vec3W *)&ax, g);
 }
 
-inline void Bone(BattleUnit *unit, int b, M4 *m)
+inline void Bone(BattleUnit *unit, int b, M4 *matrix)
 {
-    Model_GetWorldMatrixById((Model *)(((char *)unit->actor) + 0x3F0), b, m);
+    Model_GetWorldMatrixById((Model *)(((char *)unit->actor) + 0x3F0), b, matrix);
 }
 
 inline void Mh2(Pos3W &o, const Pos3W &a, float k)
 {
     Pos3W r;
-    const Pos3W *q = &a;
+    const Pos3W *result = &a;
     k = k * 0.5f;
-    Vfpu_Vec3Scale(&r, q, k);
+    Vfpu_Vec3Scale(&r, result, k);
     Copy(o, r);
 }
 
@@ -934,7 +934,7 @@ int BattleUnit_TryAddEffect(
         Battle *battle = Battle_Get();
         if (battle && Chara_GetKind(unit->actor)) {
             int pct = 0, grp = 0, res = 0, stat = 0;
-            BattleUnit *t = AtP((*(Units *)battle->units).u, side);
+            BattleUnit *target = AtP((*(Units *)battle->units).u, side);
             bool immune = false;
             switch (kind) {
             case 0x34:
@@ -1057,12 +1057,12 @@ int BattleUnit_TryAddEffect(
             }
             if (pct > 0 && !immune && Has0((unit->effects), 0x1F)) {
                 res = 0;
-                t->hitFlags |= 0x8000;
+                target->hitFlags |= 0x8000;
             } else if (pct > 0 && !immune) {
                 int lv = Resist(unit, grp);
                 if (lv >= 255) {
                     res = 0;
-                    t->hitFlags |= 0x10000;
+                    target->hitFlags |= 0x10000;
                 } else if (lv <= 0 || pct >= 255)
                     res = 1;
                 else {
@@ -1077,9 +1077,9 @@ int BattleUnit_TryAddEffect(
                             rate = (int)((float)rate * k);
                         }
                     }
-                    if (t->kind == CHARA_ARCHER) {
+                    if (target->kind == CHARA_ARCHER) {
                         float f = (float)rate;
-                        float k = Boost(t->chargeLevel);
+                        float k = Boost(target->chargeLevel);
                         rate = (int)(f * k);
                     };
                     Rng g;
@@ -1094,37 +1094,37 @@ int BattleUnit_TryAddEffect(
                     case 0x34:
                         break;
                     case 1:
-                        t->hitFlags |= 0x100;
+                        target->hitFlags |= 0x100;
                         play = true;
                         break;
                     case 2:
-                        t->hitFlags |= 8;
+                        target->hitFlags |= 8;
                         play = true;
                         break;
                     case 0x2F:
                         play = true;
                         break;
                     case 3:
-                        t->hitFlags |= 0x80;
+                        target->hitFlags |= 0x80;
                         play = true;
                         break;
                     case 4:
-                        t->hitFlags |= 0x40;
+                        target->hitFlags |= 0x40;
                         play = true;
                         break;
                     case 5:
                     case 6:
                     case 7:
                     case 8:
-                        t->hitFlags |= 0x200;
+                        target->hitFlags |= 0x200;
                         play = true;
                         break;
                     case 9:
-                        t->hitFlags |= 0x400;
+                        target->hitFlags |= 0x400;
                         play = true;
                         break;
                     case 0xA:
-                        t->hitFlags |= 0x10;
+                        target->hitFlags |= 0x10;
                         break;
                     case 0xB:
                     case 0xC:
@@ -1134,14 +1134,14 @@ int BattleUnit_TryAddEffect(
                     case 0x14:
                     case 0x15:
                     case 0x1C:
-                        t->hitFlags |= 0x800;
+                        target->hitFlags |= 0x800;
                         break;
                     case 0x10:
                     case 0x11:
                     case 0x12:
                     case 0x13:
                     case 0x16:
-                        t->hitFlags |= 0x20;
+                        target->hitFlags |= 0x20;
                         play = true;
                         break;
                     case 0x17:
@@ -1157,7 +1157,7 @@ int BattleUnit_TryAddEffect(
                     case 0x31:
                     case 0x32:
                     case 0x33:
-                        t->hitFlags |= 0x1000;
+                        target->hitFlags |= 0x1000;
                         break;
                     }
                     if (play) {

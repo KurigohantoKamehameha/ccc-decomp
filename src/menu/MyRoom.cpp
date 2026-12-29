@@ -49,18 +49,18 @@
 #include "game/vec_copy.h"
 
 extern "C" {
-extern const ScreenStateFunc D_089BCDC0;
-extern const char *D_08A29618;
-extern const ScreenStateFunc D_089BCDB0;
+extern const ScreenStateFunc MyRoom_CommitParam_method;
+extern const char *g_MyRoomCharaPart;
+extern const ScreenStateFunc MyRoom_LoadAssets2_method;
 extern StateOf<MyRoomParam> *MyRoomState_Ctor(StateOf<MyRoomParam> *s);
 int MenuInput_IsCrossPressed(unsigned char);
 bool MenuInput_IsCirclePressed(int);
 int MenuInput_SelectUpDownWrap(int *, int, int);
 int MenuInput_SelectLeftRightRepeat(int *, int, int, unsigned char);
-extern const char *D_08A295B8[12];
-extern int D_08A295E8[12];
-extern struct Vec2 D_08A29590;
-extern ScreenStateFunc D_089BD0B8;
+extern const char *g_MyRoomPickerFontParts[12];
+extern int g_MyRoomPickerColorParts[12];
+extern struct Vec2 g_MyRoomTextSize;
+extern ScreenStateFunc MyRoom_NoState_method;
 extern const ScreenStateFunc MyRoom_UpdateSelect_method, MyRoom_StartOpen_method;
 }
 
@@ -142,10 +142,10 @@ bool MyRoom_Open(void)
 {
     if (!g_MyRoom) {
         struct MyRoom *myRoom = 0;
-        struct MyRoom *p = (struct MyRoom *)Mem_New(0x5F0);
-        if (p) {
-            MyRoom_Ctor(p);
-            myRoom = p;
+        struct MyRoom *created = (struct MyRoom *)Mem_New(0x5F0);
+        if (created) {
+            MyRoom_Ctor(created);
+            myRoom = created;
         }
         g_MyRoom = myRoom;
     }
@@ -287,14 +287,14 @@ void MyRoom_LoadAssets2(MyRoom *myRoom)
         g_MyRoomPos.data = 0;
         g_MyRoomPos.size = 0;
         if (MyRoom_LoadAssets(myRoom) == 0) {
-            MyRoom_SetState((ScreenState *)myRoom->state, D_089BCDB8, 0);
+            MyRoom_SetState((ScreenState *)myRoom->state, MyRoom_Unload_method, 0);
             return;
         }
         if (LayoutRes_Load("interface/myroom/myroom_all.dat", 0x442, (void *)1) == 0 ||
             LayoutRes_Load("interface/myroom/myroom_curtain.dat", 0x445, (void *)1) == 0 ||
             ResTable_Add("interface/myroom/myroom_mot.mob", 0x442) == 0 ||
             TexBank_Load("interface/myroom/myroom.txb", 0x299, 0) == 0) {
-            MyRoom_SetState((ScreenState *)myRoom->state, D_089BCDB8, 0);
+            MyRoom_SetState((ScreenState *)myRoom->state, MyRoom_Unload_method, 0);
             break;
         }
         if (LayoutRes_CenterScripts(0x442) != 0 && LayoutRes_CenterScripts(0x445) != 0) {
@@ -303,15 +303,15 @@ void MyRoom_LoadAssets2(MyRoom *myRoom)
             MyRoom_SetPhase((MyRoom *)myRoom->state, 1);
             break;
         }
-        MyRoom_SetState((ScreenState *)myRoom->state, D_089BCDB8, 0);
+        MyRoom_SetState((ScreenState *)myRoom->state, MyRoom_Unload_method, 0);
         return;
     case 1:
         if (FileRef_Load((int)"interface/myroom/msg.bin", (FileRef *)&g_MyRoomPos.data, (int)&g_MyRoomPos.size) == 0) {
-            MyRoom_SetState((ScreenState *)myRoom->state, D_089BCDB8, 0);
+            MyRoom_SetState((ScreenState *)myRoom->state, MyRoom_Unload_method, 0);
             break;
         }
         FileRef_Set((PopupDialog *)myRoom->file, (int)g_MyRoomPos.data, g_MyRoomPos.size);
-        MyRoom_SetState((ScreenState *)myRoom->state, D_089BCD98, 0);
+        MyRoom_SetState((ScreenState *)myRoom->state, MyRoom_UpdateOpen_method, 0);
         return;
     }
 }
@@ -319,7 +319,7 @@ void MyRoom_LoadAssets2(MyRoom *myRoom)
 void MyRoom_StartOpen(MyRoom *myRoom)
 {
     if (myRoom->step == 0)
-        MyRoom_SetState((ScreenState *)myRoom->state, D_089BCDB8, 0);
+        MyRoom_SetState((ScreenState *)myRoom->state, MyRoom_Unload_method, 0);
 }
 
 struct B {
@@ -353,7 +353,7 @@ void MyRoom_Unload(MyRoom *myRoom)
     ResTable_Remove(0x442);
     LayoutRes_Unload(0x445);
     LayoutRes_Unload(0x442);
-    MyRoom_SetState((ScreenState *)myRoom->state, D_089BCDC0, 0);
+    MyRoom_SetState((ScreenState *)myRoom->state, MyRoom_CommitParam_method, 0);
 }
 
 void MyRoom_CommitParam(MyRoom *myRoom)
@@ -688,9 +688,10 @@ void MyRoom_DrawPage1(MyRoom *myRoom)
         if (txt) {
             Vec2Zero pos;
             LayoutColor col;
-            Layout_GetPartPos(&myRoom->background, Layout_FindPart(&myRoom->background, (D_08A295A0[i])), (Vec2 *)&pos);
+            Layout_GetPartPos(
+                &myRoom->background, Layout_FindPart(&myRoom->background, (g_MyRoomFontParts[i])), (Vec2 *)&pos);
             pos.y += g_LayoutTextScale.y * 0.5f;
-            col = Layout_GetPartColorNamed(&myRoom->background, D_08A295A0[i]);
+            col = Layout_GetPartColorNamed(&myRoom->background, g_MyRoomFontParts[i]);
             if (*p124 == i) {
                 col.r = 0xD;
                 col.g = 0x30;
@@ -706,7 +707,7 @@ void MyRoom_DrawPage1(MyRoom *myRoom)
                     Layout_DrawText(&myRoom->background, (const Vec2 *)&pos2,
                         (const Vec2 *)((Vec2Zero *)&g_LayoutTextScale), txt2, col2.word, 0x10, 3);
                 }
-                MyRoom_HighlightPart(myRoom, (const char *)D_089BCF78[i].part, false);
+                MyRoom_HighlightPart(myRoom, (const char *)g_MyRoomRows[i].part, false);
             }
             Layout_DrawText(&myRoom->background, (const Vec2 *)&pos, (const Vec2 *)((Vec2Zero *)&g_LayoutTextScale),
                 txt, col.word, 0x10, 3);
@@ -764,9 +765,10 @@ void MyRoom_DrawPage5(MyRoom *myRoom)
         if (txt) {
             Vec2Zero pos;
             LayoutColor col;
-            Layout_GetPartPos(&myRoom->background, Layout_FindPart(&myRoom->background, (D_08A295A0[i])), (Vec2 *)&pos);
+            Layout_GetPartPos(
+                &myRoom->background, Layout_FindPart(&myRoom->background, (g_MyRoomFontParts[i])), (Vec2 *)&pos);
             pos.y += g_LayoutTextScale.y * 0.5f;
-            col = Layout_GetPartColorNamed(&myRoom->background, D_08A295A0[i]);
+            col = Layout_GetPartColorNamed(&myRoom->background, g_MyRoomFontParts[i]);
             if (*p124 == i) {
                 col.r = 0xD;
                 col.g = 0x30;
@@ -782,7 +784,7 @@ void MyRoom_DrawPage5(MyRoom *myRoom)
                     Layout_DrawText(&myRoom->background, (const Vec2 *)&pos2,
                         (const Vec2 *)((Vec2Zero *)&g_LayoutTextScale), txt2, col2.word, 0x10, 3);
                 }
-                MyRoom_HighlightPart(myRoom, (const char *)D_089BCF78[i].part, false);
+                MyRoom_HighlightPart(myRoom, (const char *)g_MyRoomRows[i].part, false);
             }
             if (!MyRoom_HasAccessory(myRoom) && i == 2) {
                 col.r = 0x96;
@@ -1134,7 +1136,7 @@ void MyRoom_Draw(MyRoomView *o)
 {
     Off off = o->off;
     const char *name = o->name;
-    if (!MyRoom_IsState((ScreenState *)name, D_089BCD98) &&
+    if (!MyRoom_IsState((ScreenState *)name, MyRoom_UpdateOpen_method) &&
         !MyRoom_IsState((ScreenState *)name, MyRoom_UpdateSelect_method) &&
         !MyRoom_IsState((ScreenState *)name, MyRoom_StartOpen_method))
         return;
@@ -1179,11 +1181,11 @@ void MyRoom_Draw(MyRoomView *o)
     }
     if (!TexBank_Get(bank))
         part = -1;
-    Layout_SetPartNamed((Layout *)o->layout, D_08A29618, part);
+    Layout_SetPartNamed((Layout *)o->layout, g_MyRoomCharaPart, part);
     if (o->mode == 3)
-        Layout_ShowPartNamed((Layout *)o->layout, D_08A29618, 1);
+        Layout_ShowPartNamed((Layout *)o->layout, g_MyRoomCharaPart, 1);
     else
-        Layout_ShowPartNamed((Layout *)o->layout, D_08A29618, 0);
+        Layout_ShowPartNamed((Layout *)o->layout, g_MyRoomCharaPart, 0);
     Pos2W pos(0.0f, 0.0f);
     Layout_GetPartPos((Layout *)o->layout, Layout_FindPart((Layout *)o->layout, "cursor"), (Vec2 *)&pos);
     if (o->glassPickerActive == 1) {
@@ -1301,7 +1303,7 @@ Menu *MyRoom_Ctor(MyRoom *myRoom)
 {
     Menu *menu = (Menu *)myRoom;
     Task_Ctor((Task *)menu, 0);
-    menu->vtable = D_08A2CEF0;
+    menu->vtable = MyRoom_vtable;
     Layout_Init((Layout *)menu->background);
     Layout_Init((Layout *)menu->main);
     void *p110 = menu->state;
@@ -1348,7 +1350,7 @@ Menu *MyRoom_Ctor(MyRoom *myRoom)
     MyRoom_BuildItemsFemale((MyRoom *)menu);
     Task_AddChild((Task *)g_RootTask, (Task *)menu);
     Task_SetPriority((Task *)menu, 2);
-    MyRoom_SetState((ScreenState *)p110, D_089BCDB0, 0);
+    MyRoom_SetState((ScreenState *)p110, MyRoom_LoadAssets2_method, 0);
     return menu;
 }
 
@@ -2178,20 +2180,20 @@ void MyRoom_BuildTopItems(MyRoom *myRoom)
     n = 0;
     myRoom->topItems[n].textId = 0;
     myRoom->topItems[n].helpTextId = 0x3E8;
-    myRoom->topItems[n].name = D_08A295A0[0];
-    myRoom->topItems[n].part = D_089BCF78[0].part;
-    myRoom->topItems[n].part2 = D_089BCF78[0].part2;
-    myRoom->topItems[n].part3 = D_089BCF78[0].part3;
+    myRoom->topItems[n].name = g_MyRoomFontParts[0];
+    myRoom->topItems[n].part = g_MyRoomRows[0].part;
+    myRoom->topItems[n].part2 = g_MyRoomRows[0].part2;
+    myRoom->topItems[n].part3 = g_MyRoomRows[0].part3;
     myRoom->topItems[n].offsetY = y;
     myRoom->topItems[n].costumeId = 0;
     n++;
     if (MyRoom_HasFlag4A(myRoom)) {
         myRoom->topItems[n].textId = 1;
         myRoom->topItems[n].helpTextId = 0x3E9;
-        myRoom->topItems[n].name = D_08A295A0[1];
-        myRoom->topItems[n].part = D_089BCF78[1].part;
-        myRoom->topItems[n].part2 = D_089BCF78[1].part2;
-        myRoom->topItems[n].part3 = D_089BCF78[1].part3;
+        myRoom->topItems[n].name = g_MyRoomFontParts[1];
+        myRoom->topItems[n].part = g_MyRoomRows[1].part;
+        myRoom->topItems[n].part2 = g_MyRoomRows[1].part2;
+        myRoom->topItems[n].part3 = g_MyRoomRows[1].part3;
         myRoom->topItems[n].offsetY = y;
         myRoom->topItems[n].costumeId = 1;
         n++;
@@ -2201,10 +2203,10 @@ void MyRoom_BuildTopItems(MyRoom *myRoom)
     if (MyRoom_HasFlag4B(myRoom)) {
         myRoom->topItems[n].textId = 2;
         myRoom->topItems[n].helpTextId = 0x3EA;
-        myRoom->topItems[n].name = D_08A295A0[2];
-        myRoom->topItems[n].part = D_089BCF78[2].part;
-        myRoom->topItems[n].part2 = D_089BCF78[2].part2;
-        myRoom->topItems[n].part3 = D_089BCF78[2].part3;
+        myRoom->topItems[n].name = g_MyRoomFontParts[2];
+        myRoom->topItems[n].part = g_MyRoomRows[2].part;
+        myRoom->topItems[n].part2 = g_MyRoomRows[2].part2;
+        myRoom->topItems[n].part3 = g_MyRoomRows[2].part3;
         myRoom->topItems[n].offsetY = y;
         myRoom->topItems[n].costumeId = 2;
         n++;
@@ -2214,10 +2216,10 @@ void MyRoom_BuildTopItems(MyRoom *myRoom)
     if (MyRoom_HasFlag7D(myRoom)) {
         myRoom->topItems[n].textId = 3;
         myRoom->topItems[n].helpTextId = 0x3EB;
-        myRoom->topItems[n].name = D_08A295A0[3];
-        myRoom->topItems[n].part = D_089BCF78[3].part;
-        myRoom->topItems[n].part2 = D_089BCF78[3].part2;
-        myRoom->topItems[n].part3 = D_089BCF78[3].part3;
+        myRoom->topItems[n].name = g_MyRoomFontParts[3];
+        myRoom->topItems[n].part = g_MyRoomRows[3].part;
+        myRoom->topItems[n].part2 = g_MyRoomRows[3].part2;
+        myRoom->topItems[n].part3 = g_MyRoomRows[3].part3;
         myRoom->topItems[n].offsetY = y;
         myRoom->topItems[n].costumeId = 3;
         n++;
@@ -2231,10 +2233,10 @@ void MyRoom_BuildTopItems(MyRoom *myRoom)
     int f2 = flag & 0xFF;
     myRoom->topItems[n].textId = f2 ? 5 : 4;
     myRoom->topItems[n].helpTextId = f2 ? 0x3ED : 0x3EC;
-    myRoom->topItems[n].name = D_08A295A0[4];
-    myRoom->topItems[n].part = D_089BCF78[4].part;
-    myRoom->topItems[n].part2 = D_089BCF78[4].part2;
-    myRoom->topItems[n].part3 = D_089BCF78[4].part3;
+    myRoom->topItems[n].name = g_MyRoomFontParts[4];
+    myRoom->topItems[n].part = g_MyRoomRows[4].part;
+    myRoom->topItems[n].part2 = g_MyRoomRows[4].part2;
+    myRoom->topItems[n].part3 = g_MyRoomRows[4].part3;
     myRoom->topItems[n].offsetY = y;
     myRoom->topItems[n].costumeId = 4;
     n++;
@@ -2268,10 +2270,10 @@ void MyRoom_BuildPlayerCostumes(MyRoom *myRoom)
     if (Item_IsOwned(kind, 0)) {
         myRoom->playerCostumes[n].textId = id1;
         myRoom->playerCostumes[n].helpTextId = id2;
-        myRoom->playerCostumes[n].name = D_08A295A0[0];
-        myRoom->playerCostumes[n].part = D_089BCF78[0].part;
-        myRoom->playerCostumes[n].part2 = D_089BCF78[0].part2;
-        myRoom->playerCostumes[n].part3 = D_089BCF78[0].part3;
+        myRoom->playerCostumes[n].name = g_MyRoomFontParts[0];
+        myRoom->playerCostumes[n].part = g_MyRoomRows[0].part;
+        myRoom->playerCostumes[n].part2 = g_MyRoomRows[0].part2;
+        myRoom->playerCostumes[n].part3 = g_MyRoomRows[0].part3;
         myRoom->playerCostumes[n].offsetY = y;
         myRoom->playerCostumes[n].costumeId = 8;
         n++;
@@ -2283,10 +2285,10 @@ void MyRoom_BuildPlayerCostumes(MyRoom *myRoom)
     if (Item_IsOwned(kind, 1)) {
         myRoom->playerCostumes[n].textId = id1;
         myRoom->playerCostumes[n].helpTextId = id2;
-        myRoom->playerCostumes[n].name = D_08A295A0[1];
-        myRoom->playerCostumes[n].part = D_089BCF78[1].part;
-        myRoom->playerCostumes[n].part2 = D_089BCF78[1].part2;
-        myRoom->playerCostumes[n].part3 = D_089BCF78[1].part3;
+        myRoom->playerCostumes[n].name = g_MyRoomFontParts[1];
+        myRoom->playerCostumes[n].part = g_MyRoomRows[1].part;
+        myRoom->playerCostumes[n].part2 = g_MyRoomRows[1].part2;
+        myRoom->playerCostumes[n].part3 = g_MyRoomRows[1].part3;
         myRoom->playerCostumes[n].offsetY = y;
         myRoom->playerCostumes[n].costumeId = 9;
         n++;
@@ -2298,10 +2300,10 @@ void MyRoom_BuildPlayerCostumes(MyRoom *myRoom)
     if (Item_IsOwned(kind, 2)) {
         myRoom->playerCostumes[n].textId = id1;
         myRoom->playerCostumes[n].helpTextId = id2;
-        myRoom->playerCostumes[n].name = D_08A295A0[2];
-        myRoom->playerCostumes[n].part = D_089BCF78[2].part;
-        myRoom->playerCostumes[n].part2 = D_089BCF78[2].part2;
-        myRoom->playerCostumes[n].part3 = D_089BCF78[2].part3;
+        myRoom->playerCostumes[n].name = g_MyRoomFontParts[2];
+        myRoom->playerCostumes[n].part = g_MyRoomRows[2].part;
+        myRoom->playerCostumes[n].part2 = g_MyRoomRows[2].part2;
+        myRoom->playerCostumes[n].part3 = g_MyRoomRows[2].part3;
         myRoom->playerCostumes[n].offsetY = y;
         myRoom->playerCostumes[n].costumeId = 0xA;
         n++;
@@ -2313,10 +2315,10 @@ void MyRoom_BuildPlayerCostumes(MyRoom *myRoom)
     if (Item_IsOwned(kind, 3)) {
         myRoom->playerCostumes[n].textId = id1;
         myRoom->playerCostumes[n].helpTextId = id2;
-        myRoom->playerCostumes[n].name = D_08A295A0[3];
-        myRoom->playerCostumes[n].part = D_089BCF78[3].part;
-        myRoom->playerCostumes[n].part2 = D_089BCF78[3].part2;
-        myRoom->playerCostumes[n].part3 = D_089BCF78[3].part3;
+        myRoom->playerCostumes[n].name = g_MyRoomFontParts[3];
+        myRoom->playerCostumes[n].part = g_MyRoomRows[3].part;
+        myRoom->playerCostumes[n].part2 = g_MyRoomRows[3].part2;
+        myRoom->playerCostumes[n].part3 = g_MyRoomRows[3].part3;
         myRoom->playerCostumes[n].offsetY = y;
         myRoom->playerCostumes[n].costumeId = 0xB;
         n++;
@@ -2330,10 +2332,10 @@ void MyRoom_BuildPlayerCostumes(MyRoom *myRoom)
         if (MyRoom_CountOwnedCostumes(g_Save.playerId) > 0) {
             myRoom->playerCostumes[n].textId = id1;
             myRoom->playerCostumes[n].helpTextId = id2;
-            myRoom->playerCostumes[n].name = D_08A295A0[4];
-            myRoom->playerCostumes[n].part = D_089BCF78[4].part;
-            myRoom->playerCostumes[n].part2 = D_089BCF78[4].part2;
-            myRoom->playerCostumes[n].part3 = D_089BCF78[4].part3;
+            myRoom->playerCostumes[n].name = g_MyRoomFontParts[4];
+            myRoom->playerCostumes[n].part = g_MyRoomRows[4].part;
+            myRoom->playerCostumes[n].part2 = g_MyRoomRows[4].part2;
+            myRoom->playerCostumes[n].part3 = g_MyRoomRows[4].part3;
             myRoom->playerCostumes[n].offsetY = y;
             myRoom->playerCostumes[n].costumeId = 0xC;
             n++;
@@ -2347,10 +2349,10 @@ void MyRoom_BuildPlayerCostumes(MyRoom *myRoom)
         if (MyRoom_CountOwnedCostumes(g_Save.playerId) > 0) {
             myRoom->playerCostumes[n].textId = id1;
             myRoom->playerCostumes[n].helpTextId = id2;
-            myRoom->playerCostumes[n].name = D_08A295A0[4];
-            myRoom->playerCostumes[n].part = D_089BCF78[4].part;
-            myRoom->playerCostumes[n].part2 = D_089BCF78[4].part2;
-            myRoom->playerCostumes[n].part3 = D_089BCF78[4].part3;
+            myRoom->playerCostumes[n].name = g_MyRoomFontParts[4];
+            myRoom->playerCostumes[n].part = g_MyRoomRows[4].part;
+            myRoom->playerCostumes[n].part2 = g_MyRoomRows[4].part2;
+            myRoom->playerCostumes[n].part3 = g_MyRoomRows[4].part3;
             myRoom->playerCostumes[n].offsetY = y;
             myRoom->playerCostumes[n].costumeId = 0xC;
             n++;
@@ -2363,10 +2365,10 @@ void MyRoom_BuildPlayerCostumes(MyRoom *myRoom)
     }
     myRoom->playerCostumes[n].textId = id1;
     myRoom->playerCostumes[n].helpTextId = id2;
-    myRoom->playerCostumes[n].name = D_08A295A0[5];
-    myRoom->playerCostumes[n].part = D_089BCF78[5].part;
-    myRoom->playerCostumes[n].part2 = D_089BCF78[5].part2;
-    myRoom->playerCostumes[n].part3 = D_089BCF78[5].part3;
+    myRoom->playerCostumes[n].name = g_MyRoomFontParts[5];
+    myRoom->playerCostumes[n].part = g_MyRoomRows[5].part;
+    myRoom->playerCostumes[n].part2 = g_MyRoomRows[5].part2;
+    myRoom->playerCostumes[n].part3 = g_MyRoomRows[5].part3;
     myRoom->playerCostumes[n].offsetY = y;
     myRoom->playerCostumes[n].costumeId = 0xD;
     n++;
@@ -2410,10 +2412,10 @@ void MyRoom_BuildServantCostumes(MyRoom *myRoom)
     if (Item_IsOwned(kind, 0)) {
         myRoom->servantCostumes[n].textId = id1;
         myRoom->servantCostumes[n].helpTextId = id2;
-        myRoom->servantCostumes[n].name = D_08A295A0[0];
-        myRoom->servantCostumes[n].part = D_089BCF78[0].part;
-        myRoom->servantCostumes[n].part2 = D_089BCF78[0].part2;
-        myRoom->servantCostumes[n].part3 = D_089BCF78[0].part3;
+        myRoom->servantCostumes[n].name = g_MyRoomFontParts[0];
+        myRoom->servantCostumes[n].part = g_MyRoomRows[0].part;
+        myRoom->servantCostumes[n].part2 = g_MyRoomRows[0].part2;
+        myRoom->servantCostumes[n].part3 = g_MyRoomRows[0].part3;
         myRoom->servantCostumes[n].offsetY = y;
         myRoom->servantCostumes[n].costumeId = 0xE;
         n++;
@@ -2425,10 +2427,10 @@ void MyRoom_BuildServantCostumes(MyRoom *myRoom)
     if (Item_IsOwned(kind, 1) && g_Save.servantId != CHARA_GILGAMESH) {
         myRoom->servantCostumes[n].textId = id1;
         myRoom->servantCostumes[n].helpTextId = id2;
-        myRoom->servantCostumes[n].name = D_08A295A0[1];
-        myRoom->servantCostumes[n].part = D_089BCF78[1].part;
-        myRoom->servantCostumes[n].part2 = D_089BCF78[1].part2;
-        myRoom->servantCostumes[n].part3 = D_089BCF78[1].part3;
+        myRoom->servantCostumes[n].name = g_MyRoomFontParts[1];
+        myRoom->servantCostumes[n].part = g_MyRoomRows[1].part;
+        myRoom->servantCostumes[n].part2 = g_MyRoomRows[1].part2;
+        myRoom->servantCostumes[n].part3 = g_MyRoomRows[1].part3;
         myRoom->servantCostumes[n].offsetY = y;
         myRoom->servantCostumes[n].costumeId = 0xF;
         n++;
@@ -2440,10 +2442,10 @@ void MyRoom_BuildServantCostumes(MyRoom *myRoom)
     if (Item_IsOwned(kind, 2)) {
         myRoom->servantCostumes[n].textId = id1;
         myRoom->servantCostumes[n].helpTextId = id2;
-        myRoom->servantCostumes[n].name = D_08A295A0[2];
-        myRoom->servantCostumes[n].part = D_089BCF78[2].part;
-        myRoom->servantCostumes[n].part2 = D_089BCF78[2].part2;
-        myRoom->servantCostumes[n].part3 = D_089BCF78[2].part3;
+        myRoom->servantCostumes[n].name = g_MyRoomFontParts[2];
+        myRoom->servantCostumes[n].part = g_MyRoomRows[2].part;
+        myRoom->servantCostumes[n].part2 = g_MyRoomRows[2].part2;
+        myRoom->servantCostumes[n].part3 = g_MyRoomRows[2].part3;
         myRoom->servantCostumes[n].offsetY = y;
         myRoom->servantCostumes[n].costumeId = 0x10;
         n++;
@@ -2455,10 +2457,10 @@ void MyRoom_BuildServantCostumes(MyRoom *myRoom)
     if (Item_IsOwned(kind, 3)) {
         myRoom->servantCostumes[n].textId = id1;
         myRoom->servantCostumes[n].helpTextId = id2;
-        myRoom->servantCostumes[n].name = D_08A295A0[3];
-        myRoom->servantCostumes[n].part = D_089BCF78[3].part;
-        myRoom->servantCostumes[n].part2 = D_089BCF78[3].part2;
-        myRoom->servantCostumes[n].part3 = D_089BCF78[3].part3;
+        myRoom->servantCostumes[n].name = g_MyRoomFontParts[3];
+        myRoom->servantCostumes[n].part = g_MyRoomRows[3].part;
+        myRoom->servantCostumes[n].part2 = g_MyRoomRows[3].part2;
+        myRoom->servantCostumes[n].part3 = g_MyRoomRows[3].part3;
         myRoom->servantCostumes[n].offsetY = y;
         myRoom->servantCostumes[n].costumeId = 0x11;
         n++;
@@ -2470,10 +2472,10 @@ void MyRoom_BuildServantCostumes(MyRoom *myRoom)
     if (Item_IsOwned(kind, 4)) {
         myRoom->servantCostumes[n].textId = id1;
         myRoom->servantCostumes[n].helpTextId = id2;
-        myRoom->servantCostumes[n].name = D_08A295A0[4];
-        myRoom->servantCostumes[n].part = D_089BCF78[4].part;
-        myRoom->servantCostumes[n].part2 = D_089BCF78[4].part2;
-        myRoom->servantCostumes[n].part3 = D_089BCF78[4].part3;
+        myRoom->servantCostumes[n].name = g_MyRoomFontParts[4];
+        myRoom->servantCostumes[n].part = g_MyRoomRows[4].part;
+        myRoom->servantCostumes[n].part2 = g_MyRoomRows[4].part2;
+        myRoom->servantCostumes[n].part3 = g_MyRoomRows[4].part3;
         myRoom->servantCostumes[n].offsetY = y;
         myRoom->servantCostumes[n].costumeId = 0x12;
         n++;
@@ -2484,10 +2486,10 @@ void MyRoom_BuildServantCostumes(MyRoom *myRoom)
     id2++;
     myRoom->servantCostumes[n].textId = id1;
     myRoom->servantCostumes[n].helpTextId = id2;
-    myRoom->servantCostumes[n].name = D_08A295A0[5];
-    myRoom->servantCostumes[n].part = D_089BCF78[5].part;
-    myRoom->servantCostumes[n].part2 = D_089BCF78[5].part2;
-    myRoom->servantCostumes[n].part3 = D_089BCF78[5].part3;
+    myRoom->servantCostumes[n].name = g_MyRoomFontParts[5];
+    myRoom->servantCostumes[n].part = g_MyRoomRows[5].part;
+    myRoom->servantCostumes[n].part2 = g_MyRoomRows[5].part2;
+    myRoom->servantCostumes[n].part3 = g_MyRoomRows[5].part3;
     myRoom->servantCostumes[n].offsetY = y;
     myRoom->servantCostumes[n].costumeId = 0x13;
     n++;
@@ -2507,10 +2509,10 @@ void MyRoom_BuildItems3(MyRoom *myRoom)
         if (MyRoom_CountExtraItems(0)) {
             myRoom->items3[0].textId = 0x46;
             myRoom->items3[0].helpTextId = 0x42E;
-            myRoom->items3[0].name = D_08A295A0[0];
-            myRoom->items3[0].part = D_089BCF78[0].part;
-            myRoom->items3[0].part2 = D_089BCF78[0].part2;
-            myRoom->items3[0].part3 = D_089BCF78[0].part3;
+            myRoom->items3[0].name = g_MyRoomFontParts[0];
+            myRoom->items3[0].part = g_MyRoomRows[0].part;
+            myRoom->items3[0].part2 = g_MyRoomRows[0].part2;
+            myRoom->items3[0].part3 = g_MyRoomRows[0].part3;
             myRoom->items3[0].offsetY = y;
             myRoom->items3[0].costumeId = 0x14;
             n = 1;
@@ -2520,10 +2522,10 @@ void MyRoom_BuildItems3(MyRoom *myRoom)
         if (MyRoom_CountOwnedCostumes(0)) {
             myRoom->items3[n].textId = 0x47;
             myRoom->items3[n].helpTextId = 0x42F;
-            myRoom->items3[n].name = D_08A295A0[1];
-            myRoom->items3[n].part = D_089BCF78[1].part;
-            myRoom->items3[n].part2 = D_089BCF78[1].part2;
-            myRoom->items3[n].part3 = D_089BCF78[1].part3;
+            myRoom->items3[n].name = g_MyRoomFontParts[1];
+            myRoom->items3[n].part = g_MyRoomRows[1].part;
+            myRoom->items3[n].part2 = g_MyRoomRows[1].part2;
+            myRoom->items3[n].part3 = g_MyRoomRows[1].part3;
             myRoom->items3[n].offsetY = y;
             myRoom->items3[n].costumeId = 0x15;
             n++;
@@ -2533,10 +2535,10 @@ void MyRoom_BuildItems3(MyRoom *myRoom)
         if (MyRoom_CountExtraItems(1)) {
             myRoom->items3[0].textId = 0x46;
             myRoom->items3[0].helpTextId = 0x42E;
-            myRoom->items3[0].name = D_08A295A0[0];
-            myRoom->items3[0].part = D_089BCF78[0].part;
-            myRoom->items3[0].part2 = D_089BCF78[0].part2;
-            myRoom->items3[0].part3 = D_089BCF78[0].part3;
+            myRoom->items3[0].name = g_MyRoomFontParts[0];
+            myRoom->items3[0].part = g_MyRoomRows[0].part;
+            myRoom->items3[0].part2 = g_MyRoomRows[0].part2;
+            myRoom->items3[0].part3 = g_MyRoomRows[0].part3;
             myRoom->items3[0].offsetY = y;
             myRoom->items3[0].costumeId = 0x14;
             n = 1;
@@ -2546,10 +2548,10 @@ void MyRoom_BuildItems3(MyRoom *myRoom)
         if (MyRoom_CountOwnedCostumes(1)) {
             myRoom->items3[n].textId = 0x48;
             myRoom->items3[n].helpTextId = 0x430;
-            myRoom->items3[n].name = D_08A295A0[1];
-            myRoom->items3[n].part = D_089BCF78[1].part;
-            myRoom->items3[n].part2 = D_089BCF78[1].part2;
-            myRoom->items3[n].part3 = D_089BCF78[1].part3;
+            myRoom->items3[n].name = g_MyRoomFontParts[1];
+            myRoom->items3[n].part = g_MyRoomRows[1].part;
+            myRoom->items3[n].part2 = g_MyRoomRows[1].part2;
+            myRoom->items3[n].part3 = g_MyRoomRows[1].part3;
             myRoom->items3[n].offsetY = y;
             myRoom->items3[n].costumeId = 0x16;
             n++;
@@ -2574,10 +2576,10 @@ void MyRoom_BuildItemsMale(MyRoom *myRoom)
         if (Item_IsOwned(0x1D, 0)) {
             myRoom->maleItems[idx].textId = id1;
             myRoom->maleItems[idx].helpTextId = id2;
-            myRoom->maleItems[idx].name = D_08A295A0[0];
-            myRoom->maleItems[idx].part = D_089BCF78[0].part;
-            myRoom->maleItems[idx].part2 = D_089BCF78[0].part2;
-            myRoom->maleItems[idx].part3 = D_089BCF78[0].part3;
+            myRoom->maleItems[idx].name = g_MyRoomFontParts[0];
+            myRoom->maleItems[idx].part = g_MyRoomRows[0].part;
+            myRoom->maleItems[idx].part2 = g_MyRoomRows[0].part2;
+            myRoom->maleItems[idx].part3 = g_MyRoomRows[0].part3;
             myRoom->maleItems[idx].offsetY = y;
             myRoom->maleItems[idx].costumeId = 0x1A;
             idx++;
@@ -2589,10 +2591,10 @@ void MyRoom_BuildItemsMale(MyRoom *myRoom)
         if (Item_IsOwned(0x1D, 1)) {
             myRoom->maleItems[idx].textId = id1;
             myRoom->maleItems[idx].helpTextId = id2;
-            myRoom->maleItems[idx].name = D_08A295A0[1];
-            myRoom->maleItems[idx].part = D_089BCF78[1].part;
-            myRoom->maleItems[idx].part2 = D_089BCF78[1].part2;
-            myRoom->maleItems[idx].part3 = D_089BCF78[1].part3;
+            myRoom->maleItems[idx].name = g_MyRoomFontParts[1];
+            myRoom->maleItems[idx].part = g_MyRoomRows[1].part;
+            myRoom->maleItems[idx].part2 = g_MyRoomRows[1].part2;
+            myRoom->maleItems[idx].part3 = g_MyRoomRows[1].part3;
             myRoom->maleItems[idx].offsetY = y;
             myRoom->maleItems[idx].costumeId = 0x1B;
             idx++;
@@ -2604,10 +2606,10 @@ void MyRoom_BuildItemsMale(MyRoom *myRoom)
         if (Item_IsOwned(0x1D, 2)) {
             myRoom->maleItems[idx].textId = id1;
             myRoom->maleItems[idx].helpTextId = id2;
-            myRoom->maleItems[idx].name = D_08A295A0[2];
-            myRoom->maleItems[idx].part = D_089BCF78[2].part;
-            myRoom->maleItems[idx].part2 = D_089BCF78[2].part2;
-            myRoom->maleItems[idx].part3 = D_089BCF78[2].part3;
+            myRoom->maleItems[idx].name = g_MyRoomFontParts[2];
+            myRoom->maleItems[idx].part = g_MyRoomRows[2].part;
+            myRoom->maleItems[idx].part2 = g_MyRoomRows[2].part2;
+            myRoom->maleItems[idx].part3 = g_MyRoomRows[2].part3;
             myRoom->maleItems[idx].offsetY = y;
             myRoom->maleItems[idx].costumeId = 0x1C;
             idx++;
@@ -2619,10 +2621,10 @@ void MyRoom_BuildItemsMale(MyRoom *myRoom)
         if (Item_IsOwned(0x1D, 3)) {
             myRoom->maleItems[idx].textId = id1;
             myRoom->maleItems[idx].helpTextId = id2;
-            myRoom->maleItems[idx].name = D_08A295A0[3];
-            myRoom->maleItems[idx].part = D_089BCF78[3].part;
-            myRoom->maleItems[idx].part2 = D_089BCF78[3].part2;
-            myRoom->maleItems[idx].part3 = D_089BCF78[3].part3;
+            myRoom->maleItems[idx].name = g_MyRoomFontParts[3];
+            myRoom->maleItems[idx].part = g_MyRoomRows[3].part;
+            myRoom->maleItems[idx].part2 = g_MyRoomRows[3].part2;
+            myRoom->maleItems[idx].part3 = g_MyRoomRows[3].part3;
             myRoom->maleItems[idx].offsetY = y;
             myRoom->maleItems[idx].costumeId = 0x1D;
             idx++;
@@ -2634,10 +2636,10 @@ void MyRoom_BuildItemsMale(MyRoom *myRoom)
         if (Item_IsOwned(0x1D, 4)) {
             myRoom->maleItems[idx].textId = id1;
             myRoom->maleItems[idx].helpTextId = id2;
-            myRoom->maleItems[idx].name = D_08A295A0[4];
-            myRoom->maleItems[idx].part = D_089BCF78[4].part;
-            myRoom->maleItems[idx].part2 = D_089BCF78[4].part2;
-            myRoom->maleItems[idx].part3 = D_089BCF78[4].part3;
+            myRoom->maleItems[idx].name = g_MyRoomFontParts[4];
+            myRoom->maleItems[idx].part = g_MyRoomRows[4].part;
+            myRoom->maleItems[idx].part2 = g_MyRoomRows[4].part2;
+            myRoom->maleItems[idx].part3 = g_MyRoomRows[4].part3;
             myRoom->maleItems[idx].offsetY = y;
             myRoom->maleItems[idx].costumeId = 0x1E;
             idx++;
@@ -2647,10 +2649,10 @@ void MyRoom_BuildItemsMale(MyRoom *myRoom)
     }
     myRoom->maleItems[idx].textId = 0x5F;
     myRoom->maleItems[idx].helpTextId = 0x447;
-    myRoom->maleItems[idx].name = D_08A295A0[5];
-    myRoom->maleItems[idx].part = D_089BCF78[5].part;
-    myRoom->maleItems[idx].part2 = D_089BCF78[5].part2;
-    myRoom->maleItems[idx].part3 = D_089BCF78[5].part3;
+    myRoom->maleItems[idx].name = g_MyRoomFontParts[5];
+    myRoom->maleItems[idx].part = g_MyRoomRows[5].part;
+    myRoom->maleItems[idx].part2 = g_MyRoomRows[5].part2;
+    myRoom->maleItems[idx].part3 = g_MyRoomRows[5].part3;
     myRoom->maleItems[idx].offsetY = y;
     myRoom->maleItems[idx].costumeId = 0x1F;
     myRoom->maleItemCount = idx + 1;
@@ -2671,10 +2673,10 @@ void MyRoom_BuildItemsFemale(MyRoom *myRoom)
         if (Item_IsOwned(0x1E, 0)) {
             myRoom->femaleItems[idx].textId = id1;
             myRoom->femaleItems[idx].helpTextId = id2;
-            myRoom->femaleItems[idx].name = D_08A295A0[0];
-            myRoom->femaleItems[idx].part = D_089BCF78[0].part;
-            myRoom->femaleItems[idx].part2 = D_089BCF78[0].part2;
-            myRoom->femaleItems[idx].part3 = D_089BCF78[0].part3;
+            myRoom->femaleItems[idx].name = g_MyRoomFontParts[0];
+            myRoom->femaleItems[idx].part = g_MyRoomRows[0].part;
+            myRoom->femaleItems[idx].part2 = g_MyRoomRows[0].part2;
+            myRoom->femaleItems[idx].part3 = g_MyRoomRows[0].part3;
             myRoom->femaleItems[idx].offsetY = y;
             myRoom->femaleItems[idx].costumeId = 0x20;
             idx++;
@@ -2686,10 +2688,10 @@ void MyRoom_BuildItemsFemale(MyRoom *myRoom)
         if (Item_IsOwned(0x1E, 1)) {
             myRoom->femaleItems[idx].textId = id1;
             myRoom->femaleItems[idx].helpTextId = id2;
-            myRoom->femaleItems[idx].name = D_08A295A0[1];
-            myRoom->femaleItems[idx].part = D_089BCF78[1].part;
-            myRoom->femaleItems[idx].part2 = D_089BCF78[1].part2;
-            myRoom->femaleItems[idx].part3 = D_089BCF78[1].part3;
+            myRoom->femaleItems[idx].name = g_MyRoomFontParts[1];
+            myRoom->femaleItems[idx].part = g_MyRoomRows[1].part;
+            myRoom->femaleItems[idx].part2 = g_MyRoomRows[1].part2;
+            myRoom->femaleItems[idx].part3 = g_MyRoomRows[1].part3;
             myRoom->femaleItems[idx].offsetY = y;
             myRoom->femaleItems[idx].costumeId = 0x21;
             idx++;
@@ -2701,10 +2703,10 @@ void MyRoom_BuildItemsFemale(MyRoom *myRoom)
         if (Item_IsOwned(0x1E, 2)) {
             myRoom->femaleItems[idx].textId = id1;
             myRoom->femaleItems[idx].helpTextId = id2;
-            myRoom->femaleItems[idx].name = D_08A295A0[2];
-            myRoom->femaleItems[idx].part = D_089BCF78[2].part;
-            myRoom->femaleItems[idx].part2 = D_089BCF78[2].part2;
-            myRoom->femaleItems[idx].part3 = D_089BCF78[2].part3;
+            myRoom->femaleItems[idx].name = g_MyRoomFontParts[2];
+            myRoom->femaleItems[idx].part = g_MyRoomRows[2].part;
+            myRoom->femaleItems[idx].part2 = g_MyRoomRows[2].part2;
+            myRoom->femaleItems[idx].part3 = g_MyRoomRows[2].part3;
             myRoom->femaleItems[idx].offsetY = y;
             myRoom->femaleItems[idx].costumeId = 0x22;
             idx++;
@@ -2716,10 +2718,10 @@ void MyRoom_BuildItemsFemale(MyRoom *myRoom)
         if (Item_IsOwned(0x1E, 3)) {
             myRoom->femaleItems[idx].textId = id1;
             myRoom->femaleItems[idx].helpTextId = id2;
-            myRoom->femaleItems[idx].name = D_08A295A0[3];
-            myRoom->femaleItems[idx].part = D_089BCF78[3].part;
-            myRoom->femaleItems[idx].part2 = D_089BCF78[3].part2;
-            myRoom->femaleItems[idx].part3 = D_089BCF78[3].part3;
+            myRoom->femaleItems[idx].name = g_MyRoomFontParts[3];
+            myRoom->femaleItems[idx].part = g_MyRoomRows[3].part;
+            myRoom->femaleItems[idx].part2 = g_MyRoomRows[3].part2;
+            myRoom->femaleItems[idx].part3 = g_MyRoomRows[3].part3;
             myRoom->femaleItems[idx].offsetY = y;
             myRoom->femaleItems[idx].costumeId = 0x23;
             idx++;
@@ -2731,10 +2733,10 @@ void MyRoom_BuildItemsFemale(MyRoom *myRoom)
         if (Item_IsOwned(0x1E, 4)) {
             myRoom->femaleItems[idx].textId = id1;
             myRoom->femaleItems[idx].helpTextId = id2;
-            myRoom->femaleItems[idx].name = D_08A295A0[4];
-            myRoom->femaleItems[idx].part = D_089BCF78[4].part;
-            myRoom->femaleItems[idx].part2 = D_089BCF78[4].part2;
-            myRoom->femaleItems[idx].part3 = D_089BCF78[4].part3;
+            myRoom->femaleItems[idx].name = g_MyRoomFontParts[4];
+            myRoom->femaleItems[idx].part = g_MyRoomRows[4].part;
+            myRoom->femaleItems[idx].part2 = g_MyRoomRows[4].part2;
+            myRoom->femaleItems[idx].part3 = g_MyRoomRows[4].part3;
             myRoom->femaleItems[idx].offsetY = y;
             myRoom->femaleItems[idx].costumeId = 0x24;
             idx++;
@@ -2746,10 +2748,10 @@ void MyRoom_BuildItemsFemale(MyRoom *myRoom)
     }
     myRoom->femaleItems[idx].textId = id1;
     myRoom->femaleItems[idx].helpTextId = id2;
-    myRoom->femaleItems[idx].name = D_08A295A0[5];
-    myRoom->femaleItems[idx].part = D_089BCF78[5].part;
-    myRoom->femaleItems[idx].part2 = D_089BCF78[5].part2;
-    myRoom->femaleItems[idx].part3 = D_089BCF78[5].part3;
+    myRoom->femaleItems[idx].name = g_MyRoomFontParts[5];
+    myRoom->femaleItems[idx].part = g_MyRoomRows[5].part;
+    myRoom->femaleItems[idx].part2 = g_MyRoomRows[5].part2;
+    myRoom->femaleItems[idx].part3 = g_MyRoomRows[5].part3;
     myRoom->femaleItems[idx].offsetY = y;
     myRoom->femaleItems[idx].costumeId = 0x25;
     myRoom->femaleItemCount = idx + 1;
@@ -2761,20 +2763,21 @@ struct Cur {
 
 void MyRoom_DrawPage10(MyRoom *myRoom)
 {
-    Cur *c = ((Cur *)&myRoom->param);
+    Cur *cursor = ((Cur *)&myRoom->param);
     for (unsigned i = 0; i < 12; i++) {
         const char *txt = (const char *)Chunk_Find((int *)&myRoom->file, i + 110);
         if (txt) {
             Vec2Zero pos;
             LayoutColor col;
-            Layout_GetPartPos(&myRoom->background, Layout_FindPart(&myRoom->background, D_08A295B8[i]), (Vec2 *)&pos);
+            Layout_GetPartPos(
+                &myRoom->background, Layout_FindPart(&myRoom->background, g_MyRoomPickerFontParts[i]), (Vec2 *)&pos);
             pos.y += g_LayoutTextScale.y * 0.5f;
-            col = Layout_GetPartColorNamed(&myRoom->background, D_08A295B8[i]);
+            col = Layout_GetPartColorNamed(&myRoom->background, g_MyRoomPickerFontParts[i]);
             int sel = 0;
             if (myRoom->glassPickerActive)
-                sel = c->glassColumn * 6 + c->glassRow;
+                sel = cursor->glassColumn * 6 + cursor->glassRow;
             else if (myRoom->legPickerActive)
-                sel = c->legColumn * 6 + c->legRow;
+                sel = cursor->legColumn * 6 + cursor->legRow;
             bool off = false;
             int r = (int)Actor_FindById(g_Save.playerId);
             if (r) {
@@ -2798,7 +2801,7 @@ void MyRoom_DrawPage10(MyRoom *myRoom)
                 col.r = 0xD;
                 col.g = 0x30;
                 col.b = 0x48;
-                MyRoom_HighlightPart(myRoom, (const char *)D_08A295E8[i], false);
+                MyRoom_HighlightPart(myRoom, (const char *)g_MyRoomPickerColorParts[i], false);
             }
             if (i == sel) {
                 const char *txt2 = (const char *)Chunk_Find((int *)&myRoom->file, i + 1110);
@@ -2823,15 +2826,15 @@ void MyRoom_InitGlobal(void)
 {
     g_MyRoomPos.data = 0;
     g_MyRoomPos.size = 0;
-    D_08A29590.x = g_DefaultTextSize;
-    D_08A29590.y = g_DefaultTextSize;
+    g_MyRoomTextSize.x = g_DefaultTextSize;
+    g_MyRoomTextSize.y = g_DefaultTextSize;
 }
 
 extern "C" {
 StateOf<MyRoomParam> *MyRoomState_Ctor(StateOf<MyRoomParam> *s)
 {
-    s->state.current = D_089BD0B8;
-    s->state.previous = D_089BD0B8;
+    s->state.current = MyRoom_NoState_method;
+    s->state.previous = MyRoom_NoState_method;
     s->state.phase = 0;
     s->params.cursor = 0;
     s->params.nextCursor = 0;

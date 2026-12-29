@@ -18,10 +18,10 @@ bool SgPack_Create(void)
 {
     if (!g_SgPack) {
         struct SgPack *sgPack = 0;
-        struct SgPack *p = (struct SgPack *)Mem_New(0x108);
-        if (p) {
-            SgPack_Ctor(p);
-            sgPack = p;
+        struct SgPack *created = (struct SgPack *)Mem_New(0x108);
+        if (created) {
+            SgPack_Ctor(created);
+            sgPack = created;
         }
         g_SgPack = sgPack;
     }

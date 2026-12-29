@@ -39,13 +39,13 @@ void Battle_PickCmds(Battle *battle, int idx)
     battle->side[idx].pattern =
         BattleUnit_PickPattern(At(us = battle->units, idx), &battle->side[idx], &cmd, &v1, &rate, &v3);
     battle->side[idx].cmdCount = 6;
-    BattleUnit *u = At(us, idx);
-    if (u)
-        u->patternIndex = v3;
+    BattleUnit *unit = At(us, idx);
+    if (unit)
+        unit->patternIndex = v3;
     if (!Battle_IsAutoBattle())
         Battle_RollHiddenCmds(battle, idx);
-    BattleUnit *t = idx == 0 ? us[2] : us[3];
-    if (cmd && t) {
+    BattleUnit *partner = idx == 0 ? us[2] : us[3];
+    if (cmd && partner) {
         int slot = -1;
         bool hit;
         if (rate <= 0)
@@ -63,7 +63,7 @@ void Battle_PickCmds(Battle *battle, int idx)
                     a[i] = -1;
                 int n = 0;
                 for (int k = 0; k < 4; k++) {
-                    int m = Master_GetEquipSkillAt(t->actor, k, 2);
+                    int m = Master_GetEquipSkillAt(partner->actor, k, 2);
                     if (m != -1)
                         a[n++] = m;
                 }
@@ -72,7 +72,7 @@ void Battle_PickCmds(Battle *battle, int idx)
                     slot = a[g.Next() % n];
                 }
             } else
-                slot = Master_GetEquipSkillAt(t->actor, cmd - 1, 2);
+                slot = Master_GetEquipSkillAt(partner->actor, cmd - 1, 2);
         }
         if (slot != -1) {
             battle->side[idx].support.kind = 1;

@@ -28,7 +28,8 @@ union U {
 extern const ScreenStateFunc DungeonSelect_UpdateIntro_method;
 extern const ScreenStateFunc DungeonSelect_UpdateSelect_method;
 extern const ScreenStateFunc DungeonSelect_UpdateOpen_method;
-extern const char *D_08A29504, *D_08A29508, *D_08A2950C, *D_08A29510[3];
+extern const char *g_DungeonSelectCursorPart, *g_DungeonSelectStartPart, *g_DungeonSelectGoalPart,
+    *g_DungeonSelectGoalParts[3];
 int Layout_SetPartOffsetNamed(void *, const char *, void *);
 void Layout_SetPartRgbNamed(void *, const char *, unsigned int);
 void Layout_ShowPartNamed(void *, const char *, int);
@@ -62,13 +63,13 @@ void DungeonSelect_Draw(DungeonSelect *dungeonSelect)
         V2 *pp = &pos;
         pos.x = pos.y = 0.0f;
         pos.y += sel.b * 19.0f;
-        Layout_SetPartOffsetNamed(&dungeonSelect->main, D_08A29504, &pos);
+        Layout_SetPartOffsetNamed(&dungeonSelect->main, g_DungeonSelectCursorPart, &pos);
         unsigned int ca = 0xFFD1DB29, cb = 0xFF4C4C06;
-        Layout_SetPartRgbNamed(&dungeonSelect->main, D_08A29508, *(sel.b ? &ca : &cb));
-        Layout_SetPartRgbNamed(&dungeonSelect->main, D_08A2950C, *(sel.b == 0 ? &ca : &cb));
+        Layout_SetPartRgbNamed(&dungeonSelect->main, g_DungeonSelectStartPart, *(sel.b ? &ca : &cb));
+        Layout_SetPartRgbNamed(&dungeonSelect->main, g_DungeonSelectGoalPart, *(sel.b == 0 ? &ca : &cb));
         int on = DungeonSelect_IsFloorCleared(dungeonSelect, sel.a);
         for (unsigned int i = 0; i < 3; i++)
-            Layout_ShowPartNamed(&dungeonSelect->main, D_08A29510[i], on);
+            Layout_ShowPartNamed(&dungeonSelect->main, g_DungeonSelectGoalParts[i], on);
         DungeonFloor *it = DungeonSelect_GetFloor(dungeonSelect, sel.a);
         if (it) {
             int n = it->fanCount;
@@ -116,7 +117,7 @@ void DungeonSelect_Draw(DungeonSelect *dungeonSelect)
             q.y = 0.0f;
             Layout_GetPartPos(&dungeonSelect->main, id, &q);
             q.y += sel.b * 19.0f;
-            Rgba c = Layout_GetPartColorNamed(&dungeonSelect->main, D_08A29504).c;
+            Rgba c = Layout_GetPartColorNamed(&dungeonSelect->main, g_DungeonSelectCursorPart).c;
             c.b = 0xFF;
             c.g = 0xFF;
             c.r = 0xFF;

@@ -26,25 +26,25 @@ inline void Copy(Vec3WA &o, const Vec3WA &r)
     o.z = r.z;
 }
 
-inline void Sub(Vec3WA &o, const Vec3WA &a, const Vec3WA &b)
+inline void Sub(Vec3WA &out, const Vec3WA &from, const Vec3WA &to)
 {
     Vec3WA r;
-    Vfpu_Vec3Sub(&r, &a, &b);
-    Copy(o, r);
+    Vfpu_Vec3Sub(&r, &from, &to);
+    Copy(out, r);
 }
 
-inline void Add(Vec3WA &o, const Vec3WA &a, const Vec3WA &b)
+inline void Add(Vec3WA &out, const Vec3WA &from, const Vec3WA &to)
 {
     Vec3WA r;
-    Vfpu_Vec3Add(&r, &a, &b);
-    Copy(o, r);
+    Vfpu_Vec3Add(&r, &from, &to);
+    Copy(out, r);
 }
 
-inline void Scale(Vec3WA &o, const Vec3WA &a, float k)
+inline void Scale(Vec3WA &out, const Vec3WA &source, float k)
 {
     Vec3WA r;
-    Vfpu_Vec3Scale(&r, &a, k);
-    Copy(o, r);
+    Vfpu_Vec3Scale(&r, &source, k);
+    Copy(out, r);
 }
 
 inline void Normalize(Vec3WA &o, const Vec3WA &a)
@@ -69,16 +69,16 @@ void ActorMgr_CollideActors(void)
     if (Event_IsActive())
         return;
     ActorLink *link;
-    ActorLink *h;
+    ActorLink *head;
     int i;
     for (i = 0; i < 4; i++) {
-        h = &g_ActorMgr[i].node;
-        for (link = h->next; link != h; link = link->next)
+        head = &g_ActorMgr[i].node;
+        for (link = head->next; link != head; link = link->next)
             link->actor->stateFlags &= ~ACTOR_STATE_PUSHED;
     }
     for (i = 0; i < 4; i++) {
-        h = &g_ActorMgr[i].node;
-        for (link = h->next; link != h; link = link->next) {
+        head = &g_ActorMgr[i].node;
+        for (link = head->next; link != head; link = link->next) {
             Actor *first = link->actor;
             if (!(first->stateFlags & ACTOR_STATE_NEAR_CAMERA) && !(first->flags & ACTOR_ALWAYS_ACTIVE) &&
                 first->fadeStep == ACTOR_FADE_STEPS)
@@ -168,7 +168,7 @@ void ActorMgr_CollideActors(void)
                         if (second->flags & (ACTOR_IMMOVABLE | ACTOR_IN_AUTO_BATTLE)) {
                             Actor_GetPos(first, &pa);
                             Vec3WA u;
-                            Vec3WA *q = &u;
+                            Vec3WA *result = &u;
                             Scale(u, dir, pen);
                             pa += u;
                             pa.y = first->pos.y;
@@ -180,9 +180,9 @@ void ActorMgr_CollideActors(void)
                             Vec3WA u;
                             Scale(u, dir, pen * wb / sum);
                             pa += u;
-                            Vec3WA q;
-                            Scale(q, dir, pen * wa / sum);
-                            Scale(u, q, -1.0f);
+                            Vec3WA result;
+                            Scale(result, dir, pen * wa / sum);
+                            Scale(u, result, -1.0f);
                             pb += u;
                             pa.y = first->pos.y;
                             Actor_SetPosVec(first, &pa);

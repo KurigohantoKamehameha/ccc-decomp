@@ -18,10 +18,10 @@ bool BattleEffect_Open(int config)
 {
     if (!g_BattleEffectLoader) {
         BattleEffectLoader *loader = 0;
-        BattleEffectLoader *p = (BattleEffectLoader *)Mem_New(944);
-        if (p) {
-            BattleEffect_Ctor((Owner *)p, (Config *)config);
-            loader = p;
+        BattleEffectLoader *battleEffectLoader = (BattleEffectLoader *)Mem_New(944);
+        if (battleEffectLoader) {
+            BattleEffect_Ctor((Owner *)battleEffectLoader, (Config *)config);
+            loader = battleEffectLoader;
         }
         g_BattleEffectLoader = loader;
     }

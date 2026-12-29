@@ -65,11 +65,11 @@ typedef struct Grid {
             r = c->v[i];                                                                                               \
     }
 
-int DungeonMap_IsBetween(void *o, Vec3 *p, Vec3 *a, Vec3 *b)
+int DungeonMap_IsBetween(void *o, Vec3 *position, Vec3 *from, Vec3 *to)
 {
     if (!(((int)g_GameState.flags) & GAME_DUNGEON))
         return 0;
-    Grid *grid =(Grid *)(((DungeonMap *)o)->flags);
+    Grid *grid = (Grid *)(((DungeonMap *)o)->flags);
     if (!grid)
         return 0;
     CollisionMesh *map = grid->map;
@@ -78,7 +78,7 @@ int DungeonMap_IsBetween(void *o, Vec3 *p, Vec3 *a, Vec3 *b)
     float ox = map->originX, oz = map->originZ;
     int w = map->width, h = map->depth;
     int x, z;
-    CELL(p)
+    CELL(position)
     Cell *cells = grid->cells;
     int r0 = -1, r1 = -1, r2 = -1;
     if (!grid->count)
@@ -86,11 +86,11 @@ int DungeonMap_IsBetween(void *o, Vec3 *p, Vec3 *a, Vec3 *b)
     LAST(r0)
     {
         int x, z;
-        CELL(a) LAST(r1)
+        CELL(from) LAST(r1)
     }
     {
         int x, z;
-        CELL(b) LAST(r2)
+        CELL(to) LAST(r2)
     }
     if (r2 < r1) {
         int t = r1;

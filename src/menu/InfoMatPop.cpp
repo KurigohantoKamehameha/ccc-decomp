@@ -1,10 +1,6 @@
-#include "game/vec_copy.h"
-#include "game/save.h"
-#include "game/pak_funcs.h"
-#include "game/title_funcs.h"
-#include "game/asset_buffer.h"
-#include "game/array_funcs.h"
 #include "game/info_mat_pop.h"
+#include "game/array_funcs.h"
+#include "game/asset_buffer.h"
 #include "game/chunk_funcs.h"
 #include "game/file_buf_funcs.h"
 #include "game/file_ref_funcs.h"
@@ -21,9 +17,11 @@
 #include "game/layout_res_funcs.h"
 #include "game/mem_funcs.h"
 #include "game/menu_input_funcs.h"
+#include "game/pak_funcs.h"
 #include "game/panel_surface.h"
 #include "game/part_id.h"
 #include "game/res_table_funcs.h"
+#include "game/save.h"
 #include "game/screen_state.h"
 #include "game/se_funcs.h"
 #include "game/se_ids.h"
@@ -32,12 +30,17 @@
 #include "game/task_funcs.h"
 #include "game/task_globals.h"
 #include "game/tex_bank_funcs.h"
+#include "game/title_funcs.h"
+#include "game/vec.h"
+#include "game/vec_copy.h"
 
 extern "C" {
-extern const PartId D_089B7264[5];
+extern const PartId g_InfoMatPopParts[5];
 int __record_needed_destruction(int *, int *);
 extern int g_InfoMatPopGlobalDtorNode;
-extern ScreenStateFunc D_089B71F0;
+extern void Layout_DrawTextNamed(void *, char *, float *, unsigned char *, Pos2 *, int, int, int, int);
+extern const char *g_InfoMatPopSharMtxIcon00Part;
+extern ScreenStateFunc InfoMatPop_NoState_method;
 extern const char s_interface_infomatpop_0000_dat[1], s_interface_infomatpop_0000_mob[1],
     s_interface_infomatpop_0000_txb[1], s_interface_infomatpop_msg_bin[1], s_pack_infomatrix_pop[1],
     s_shar_mtx_icon_00[1], s_shar_mtx_icon_01[1], s_mtx_lv_00[1], s_mtx_lv_01[1], s_pack_infomatrix_pop_pak[1];
@@ -202,10 +205,6 @@ struct O {
     char text[0x14];
     int iconCount;
 };
-
-extern "C" {
-extern void Layout_DrawTextNamed(void *, char *, float *, unsigned char *, Pos2 *, int, int, int, int);
-}
 
 void InfoMatPop_Draw(void *o)
 {
@@ -454,7 +453,7 @@ void InfoMatPop_UpdateOpen(InfoMatPop *pop)
     case 2: {
         Layout_Setup(&pop->layout, 0x412, 0x412, 0x139, false, true);
         for (unsigned int i = 0; i < 5; i++)
-            Layout_SetPartNamed(&pop->layout, D_089B7264[i].name, D_089B7264[i].id);
+            Layout_SetPartNamed(&pop->layout, g_InfoMatPopParts[i].name, g_InfoMatPopParts[i].id);
         if (pop->kind == 0)
             Layout_SetPart(&pop->layout, 9, 0x1390010);
         else
@@ -559,8 +558,8 @@ void InfoMatPopGlobal_Dtor(void *p, int flag)
 
 ScreenState *InfoMatPopState_Ctor(ScreenState *screenState)
 {
-    screenState->current = D_089B71F0;
-    screenState->previous = D_089B71F0;
+    screenState->current = InfoMatPop_NoState_method;
+    screenState->previous = InfoMatPop_NoState_method;
     screenState->phase = 0;
     return screenState;
 }
@@ -604,4 +603,34 @@ void InfoMatPop_SetState(ScreenState *state, ScreenStateFunc method, bool force)
 void InfoMatPop_SetPhase(ScreenState *screenState, int x)
 {
     screenState->phase = x;
+}
+
+inline void SetAlpha(Surface *surf, int a)
+{
+    int c = surf->color;
+    surf->color = (((a >> 24) & 0xFF) << 24) | (((c >> 16) & 0xFF) << 16) | (((c >> 8) & 0xFF) << 8) | (c & 0xFF);
+}
+
+void InfoMatPop_Update(InfoMatPop *infoMatPop)
+{
+    InfoMatPop_CallState(((char *)&infoMatPop->state), infoMatPop);
+    Layout *lay = &infoMatPop->layout;
+    Layout_Update(lay);
+    const char *name = g_InfoMatPopSharMtxIcon00Part;
+    Vec2WA pos;
+    pos.x = 0;
+    pos.y = 0;
+    Layout_GetPartPos(lay, (int)(void *)Layout_FindPart(lay, name), (Vec2 *)&pos);
+    pos.x -= 8.0f;
+    pos.y -= 8.0f;
+    LayoutColor a = Layout_GetPartColorNamed(lay, name);
+    LayoutColor b = Layout_GetPartColorNamed(lay, s_mtx_lv_01);
+    for (int i = 0; i < infoMatPop->iconCount; i++) {
+        if (i == infoMatPop->iconCount - 1)
+            SetAlpha((Surface *)&infoMatPop->icons[i], b.word);
+        else
+            SetAlpha((Surface *)&infoMatPop->icons[i], a.word);
+        (*(Vec2WA *)&infoMatPop->icons[i]) = pos;
+        pos.x += 14.0f;
+    }
 }

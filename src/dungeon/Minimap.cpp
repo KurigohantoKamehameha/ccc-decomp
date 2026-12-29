@@ -21,7 +21,7 @@
 #include "game/vec.h"
 
 extern "C" {
-extern char D_08A2949C[];
+extern char g_MinimapGlobalDtorNode[];
 extern int __record_needed_destruction(void *);
 }
 
@@ -63,14 +63,14 @@ typedef struct Cell {
 } Cell;
 
 extern "C" {
-extern Off D_08A29454[9];
+extern Off g_MinimapRevealOffsets[9];
 }
 
 void Minimap_RevealAround(Minimap *minimap, Vec3 *pos, int area)
 {
     Off offs[9];
     int bits;
-    memcpy(offs, D_08A29454, 0x48);
+    memcpy(offs, g_MinimapRevealOffsets, 0x48);
     bits = Area_GetSaveIndex(area);
     if (bits != -1 && minimap != 0) {
         int cx = (pos->x - ((DungeonMapGrid *)minimap->grid)->originX) * 0.25f;
@@ -125,13 +125,13 @@ MinimapMark *Minimap_FindEnemyFlag(MinimapMarks *minimapMarks, int key)
 
 void Minimap_SetEnemyFlag(int a, int b, unsigned char v)
 {
-    MinimapMark *e;
+    MinimapMark *minimapMark;
     if (!g_MinimapLoaded) {
         MinimapFlags_Add((EnemyFlag *)&g_EnemyFlags, b, v);
     } else {
-        e = (MinimapMark *)Minimap_FindEnemyFlag((MinimapMarks *)a, b);
-        if (e)
-            e->on = v;
+        minimapMark = (MinimapMark *)Minimap_FindEnemyFlag((MinimapMarks *)a, b);
+        if (minimapMark)
+            minimapMark->on = v;
     }
 }
 
@@ -236,5 +236,5 @@ int Minimap_Load(MinimapMarks *minimapMarks)
 void Minimap_InitGlobal(void)
 {
     MinimapFlags_Ctor((&g_EnemyFlags));
-    __record_needed_destruction((&D_08A2949C));
+    __record_needed_destruction((&g_MinimapGlobalDtorNode));
 }

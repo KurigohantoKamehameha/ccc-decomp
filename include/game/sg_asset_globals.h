@@ -6,8 +6,8 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern PartId D_089B92E0[4];
-extern PartId D_089B9460[8];
+extern PartId g_SgServantPaks[4];
+extern PartId g_SgSpecialPaks[8];
 #ifdef __cplusplus
 }
 #endif

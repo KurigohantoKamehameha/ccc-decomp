@@ -1,9 +1,8 @@
-#include "game/actor_params.h"
-#include "game/battle_hud.h"
-#include "game/array_funcs.h"
 #include "game/battle.h"
 #include "game/actor.h"
 #include "game/actor_funcs.h"
+#include "game/actor_params.h"
+#include "game/array_funcs.h"
 #include "game/battle_camera.h"
 #include "game/battle_cmd_funcs.h"
 #include "game/battle_effect_funcs.h"
@@ -12,6 +11,7 @@
 #include "game/battle_fade_globals.h"
 #include "game/battle_funcs.h"
 #include "game/battle_globals.h"
+#include "game/battle_hud.h"
 #include "game/battle_hud_funcs.h"
 #include "game/battle_mem_funcs.h"
 #include "game/battle_menu_funcs.h"
@@ -47,7 +47,7 @@
 #include "game/task_globals.h"
 
 extern "C" {
-void func_08821E40(int);
+void CharaId_IsSilentServant(int);
 extern int g_FoeFlagMask;
 extern char s_pack_0000_btl_vs[], s_battle_Script_camSp_dat[1], s_battle_Script_battleSeq_dat[1];
 }
@@ -92,7 +92,7 @@ void Battle_SetupTurn(Battle *view)
         if (!view->turn) {
             BattleHud_OpenCmdPanel((BattleHud *)((Hud *)view->hud), 0, 1, 0, 1);
             if (1 == Chara_GetKind(At(view->units, 1)->actor))
-                func_08821E40(At(view->units, 1)->kind);
+                CharaId_IsSilentServant(At(view->units, 1)->kind);
         } else
             BattleHud_OpenCmdPanel((BattleHud *)((Hud *)view->hud), 1, 1, 0, 1);
         for (int i = 0; i < 4; i++) {
@@ -580,8 +580,8 @@ struct KS {
 
 unsigned char Battle_IsKind27LastTurn(Battle *battle)
 {
-    struct KS *a = ((struct KS *)&battle->units);
-    return a->k->t == CHARA_BB && battle->turn == 10;
+    struct KS *units = ((struct KS *)&battle->units);
+    return units->k->t == CHARA_BB && battle->turn == 10;
 }
 
 void Battle_ResetToStart(Battle *battle)
@@ -1358,4 +1358,35 @@ void Battle_Update(Battle *battle)
         break;
     }
     }
+}
+
+struct Side {
+    int w[67];
+
+    Side() { BattleSide_Ctor((BattleSide *)this); }
+
+    ~Side() { BattleSide_Dtor((BattleSide *)this, 2); }
+};
+
+inline Side *Ptr(Battle *battle, int i)
+{
+    Side *side = ((Side *)&battle->side);
+    return side + i;
+}
+
+inline Side GetSide(Battle *battle, int i)
+{
+    if (i >= 0 && i < 2)
+        return *Ptr(battle, i);
+    Side t;
+    return t;
+}
+
+extern Side Battle_GetSide(int i)
+{
+    Battle *b = Battle_Get();
+    if (b)
+        return GetSide(b, i);
+    Side t;
+    return t;
 }

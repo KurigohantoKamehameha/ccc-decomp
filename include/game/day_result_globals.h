@@ -7,8 +7,8 @@ typedef struct DayResult DayResult;
 extern "C" {
 #endif
 extern DayResult *g_DayResult;
-extern int D_089BB8A8;
-extern const char *D_08A294BC[2];
+extern int g_SurfaceAdditive;
+extern const char *g_DayResultFaceParts[2];
 extern char DayResult_vtable[];
 #ifdef __cplusplus
 }

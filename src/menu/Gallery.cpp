@@ -38,12 +38,12 @@
 extern "C" {
 extern int g_GallerySelectPart;
 extern int g_GalleryPage01Part;
-extern int D_089B5C74[1];
-extern int D_089B5D7C[1];
-extern int D_089B5E84[1];
-extern int D_089B5F8C[1];
-extern int D_089B607C[1];
-extern int D_089B60F4[1];
+extern int g_GalleryPage1[1];
+extern int g_GalleryPage2[1];
+extern int g_GalleryPage3[1];
+extern int g_GalleryPage4[1];
+extern int g_GalleryPage5[1];
+extern int g_GalleryMovies[1];
 extern char s_pack_gallery[1], s_pack_gallery_pak[];
 extern const ScreenStateFunc Gallery_LoadAssets_method, Gallery_UpdateSelect_method, Gallery_Unload_method,
     Gallery_ReleasePack_method, Gallery_Finish_method;
@@ -54,10 +54,10 @@ bool Gallery_Open(void)
 {
     if (!g_Gallery) {
         struct GalleryScreen *gallery = 0;
-        struct GalleryScreen *p = (struct GalleryScreen *)Mem_New(0x1E0);
-        if (p) {
-            Gallery_Ctor(p);
-            gallery = p;
+        struct GalleryScreen *galleryScreen = (struct GalleryScreen *)Mem_New(0x1E0);
+        if (galleryScreen) {
+            Gallery_Ctor(galleryScreen);
+            gallery = galleryScreen;
         }
         g_Gallery = gallery;
     }
@@ -183,7 +183,7 @@ typedef struct Pair {
 } Pair;
 
 extern "C" {
-extern Pair D_089B6240[5];
+extern Pair g_GalleryParts[5];
 }
 
 void Gallery_UpdateOpen(GalleryScreen *gallery)
@@ -210,7 +210,7 @@ void Gallery_UpdateOpen(GalleryScreen *gallery)
         gallery->image.flags |= g_SurfaceHidden;
         Layout_Setup(&gallery->layout, 0x448, 0x447, 0x2EE, 1, 1);
         unsigned int i = 0;
-        Pair *entry = D_089B6240;
+        Pair *entry = g_GalleryParts;
         do {
             Layout_SetPartNamed(&gallery->layout, (const char *)entry->a, entry->b);
             i++;
@@ -468,27 +468,27 @@ int Gallery_GetPageTable(GalleryScreen *gallery, int kind, GalleryPart **list, i
 {
     switch (kind) {
     case 0:
-        *list = (GalleryPart *)D_089B5C74;
+        *list = (GalleryPart *)g_GalleryPage1;
         *count = 6;
         return 1;
     case 1:
-        *list = (GalleryPart *)D_089B5D7C;
+        *list = (GalleryPart *)g_GalleryPage2;
         *count = 6;
         return 1;
     case 2:
-        *list = (GalleryPart *)D_089B5E84;
+        *list = (GalleryPart *)g_GalleryPage3;
         *count = 6;
         return 1;
     case 3:
-        *list = (GalleryPart *)D_089B5F8C;
+        *list = (GalleryPart *)g_GalleryPage4;
         *count = 6;
         return 1;
     case 4:
-        *list = (GalleryPart *)D_089B607C;
+        *list = (GalleryPart *)g_GalleryPage5;
         *count = 6;
         return 1;
     case 5:
-        *list = (GalleryPart *)D_089B60F4;
+        *list = (GalleryPart *)g_GalleryMovies;
         *count = 6;
         return 1;
     }

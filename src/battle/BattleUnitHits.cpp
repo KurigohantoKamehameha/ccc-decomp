@@ -855,9 +855,9 @@ void BattleUnit_GetTargets(BattleUnit *unit, int kind, BattleUnit **out)
             BattleUnit **p = out;
             out = battle->units;
             for (; i < 4; i++, out++) {
-                BattleUnit *u = V(out, i);
-                if (u && i != unit->side) {
-                    p[n] = u;
+                BattleUnit *candidate = V(out, i);
+                if (candidate && i != unit->side) {
+                    p[n] = candidate;
                     n++;
                 }
             }

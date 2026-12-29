@@ -21,15 +21,15 @@
 #include "game/vec.h"
 
 extern "C" {
-extern const ScreenStateFunc D_089BD5D0;
-extern const ScreenStateFunc D_089BD5E0;
+extern const ScreenStateFunc Poem_LoadAssets2_method;
+extern const ScreenStateFunc PoemTask_SetDone_method;
 }
 
 void PoemTask_Update(PoemTask *poemTask)
 {
-    ScreenState *m = ((ScreenState *)&poemTask->state);
-    PoemTask_CallState(m, poemTask);
-    if (PoemTask_IsState((ScreenState *)m, D_089BD5C8))
+    ScreenState *screenState = ((ScreenState *)&poemTask->state);
+    PoemTask_CallState(screenState, poemTask);
+    if (PoemTask_IsState((ScreenState *)screenState, PoemTask_UpdateOpen_method))
         Layout_Update(&poemTask->layout);
     if (poemTask->finished == 1)
         Poem_Close();
@@ -64,7 +64,7 @@ int PoemTask_Ctor(PoemTask *poemTask)
     poemTask->effectPack = 0;
     Task_AddChild((Task *)g_RootTask, (Task *)poemTask);
     Task_SetPriority((Task *)poemTask, 7);
-    PoemTask_SetState(state, D_089BD5D0, 0);
+    PoemTask_SetState(state, Poem_LoadAssets2_method, 0);
     return (int)poemTask;
 }
 
@@ -117,7 +117,7 @@ void PoemTask_UpdateOpen(PoemTask *poemTask)
         break;
     case 2:
         EffectFollow_ClearTarget();
-        PoemTask_SetState((ScreenState *)poemTask->state, D_089BD5D8, 0);
+        PoemTask_SetState((ScreenState *)poemTask->state, PoemTask_Unload_method, 0);
         break;
     }
 }
@@ -135,7 +135,7 @@ void PoemTask_Unload(PoemTask *poemTask)
     TexBank_Free(0x18F);
     ResTable_Remove(0x41A);
     LayoutRes_Unload(0x410);
-    PoemTask_SetState((ScreenState *)poemTask->state, D_089BD5E0, 0);
+    PoemTask_SetState((ScreenState *)poemTask->state, PoemTask_SetDone_method, 0);
 }
 
 void PoemTask_SetDone(PoemTask *poemTask)

@@ -15,10 +15,10 @@ bool Poem_Open(void)
         g_PoemPos.a = 0;
         g_PoemPos.b = 0;
         struct PoemTask *poemTask = 0;
-        struct PoemTask *p = (struct PoemTask *)Mem_New(0xE0);
-        if (p) {
-            PoemTask_Ctor(p);
-            poemTask = p;
+        struct PoemTask *created = (struct PoemTask *)Mem_New(0xE0);
+        if (created) {
+            PoemTask_Ctor(created);
+            poemTask = created;
         }
         g_Poem = poemTask;
     }

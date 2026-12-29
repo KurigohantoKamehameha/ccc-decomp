@@ -61,10 +61,10 @@ void CharaPackEntry_SetupMaster(CharaPackInfo *info)
         int id = g_GameState.entryPoint;
         if (info->spawn != -1)
             id = info->spawn;
-        DesignMarker *q = (DesignMarker *)DesignData_FindStartMarker((DesignData *)m, id);
-        if (q) {
-            Actor_SetPosVec((Actor *)info->obj, q);
-            Actor_SetRotY((Actor *)info->obj, q->rotation.y);
+        DesignMarker *marker = (DesignMarker *)DesignData_FindStartMarker((DesignData *)m, id);
+        if (marker) {
+            Actor_SetPosVec((Actor *)info->obj, marker);
+            Actor_SetRotY((Actor *)info->obj, marker->rotation.y);
         } else {
             Pos3W z(0, 0, 0);
             Actor_SetPosVec((Actor *)info->obj, &z);

@@ -58,7 +58,7 @@
 using namespace vec_ops;
 
 extern "C" {
-extern const double D_089AF428;
+extern const double g_TurnActionAngle;
 int Var_Get(int);
 extern const char s_hunt_e[1], s_mll[1];
 }
@@ -334,7 +334,7 @@ int Actor_GetMoveAction(Actor *actor)
             if (GetTimeLeft(actor) <= 22.0f)
                 done = true;
             if ((actor->buttons[0] & 0xF) || actor->stickX != 0.0f || actor->stickY != 0.0f) {
-                if (fabs(Actor_GetStickTurn(actor, 0) * RAD_TO_DEG) > D_089AF428 &&
+                if (fabs(Actor_GetStickTurn(actor, 0) * RAD_TO_DEG) > g_TurnActionAngle &&
                     !(actor->stateFlags & ACTOR_STATE_NO_STEERING) && g_Camera->modeFrames >= 4) {
                     actor->stateFlags |= ACTOR_STATE_BUSY;
                     actor->stateFlags &= ~ACTOR_STATE_FREE;
@@ -343,7 +343,7 @@ int Actor_GetMoveAction(Actor *actor)
                     action = GetWalkOrRun(actor);
             }
         } else if ((actor->buttons[0] & 0xF) || actor->stickX != 0.0f || actor->stickY != 0.0f) {
-            if (fabs(Actor_GetStickTurn(actor, 0) * RAD_TO_DEG) > D_089AF428 &&
+            if (fabs(Actor_GetStickTurn(actor, 0) * RAD_TO_DEG) > g_TurnActionAngle &&
                 !(actor->stateFlags & ACTOR_STATE_NO_STEERING)) {
                 if (g_Camera->modeFrames >= 4) {
                     action = ACTION_TURN;
@@ -355,7 +355,7 @@ int Actor_GetMoveAction(Actor *actor)
         } else
             action = ACTION_IDLE;
     } else if ((actor->buttons[0] & 0xF) || actor->stickX != 0.0f || actor->stickY != 0.0f) {
-        if (fabs(Actor_GetStickTurn(actor, 0) * RAD_TO_DEG) > D_089AF428 &&
+        if (fabs(Actor_GetStickTurn(actor, 0) * RAD_TO_DEG) > g_TurnActionAngle &&
             !(actor->stateFlags & ACTOR_STATE_NO_STEERING)) {
             if (g_Camera->modeFrames >= 4) {
                 action = ACTION_TURN;
@@ -2022,10 +2022,10 @@ int Actor_IsWithinFacingArc(Actor *actor, float arc)
     return 0;
 }
 
-static inline void SubThrough(Vec3WA *out, Vec3WA *a, Vec3WA *b, Vec3WA *temp)
+static inline void SubThrough(Vec3WA *out, Vec3WA *from, Vec3WA *to, Vec3WA *temp)
 {
     Vec3WA r;
-    Vfpu_Vec3Sub(&r, a, b);
+    Vfpu_Vec3Sub(&r, from, to);
     temp->x = r.x;
     temp->y = r.y;
     temp->z = r.z;

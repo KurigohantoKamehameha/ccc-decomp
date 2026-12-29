@@ -11,8 +11,8 @@
 extern "C" {
 inline int Cc(BattleHud *self, int i)
 {
-    HudSlot *p = self->logSlots;
-    return p[i].state;
+    HudSlot *hudSlot = self->logSlots;
+    return hudSlot[i].state;
 }
 
 extern char s_skl_name_pc[1], s_skl_name_enm[1];

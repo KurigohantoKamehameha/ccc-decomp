@@ -1,6 +1,3 @@
-#include "game/string_list_funcs.h"
-#include "game/pad_repeat.h"
-#include "game/text_funcs.h"
 #include "game/select.h"
 #include "game/field_funcs.h"
 #include "game/field_ui_funcs.h"
@@ -16,6 +13,7 @@
 #include "game/mob_layout.h"
 #include "game/mob_part.h"
 #include "game/pad_funcs.h"
+#include "game/pad_repeat.h"
 #include "game/render_task_funcs.h"
 #include "game/save.h"
 #include "game/screen_fx_funcs.h"
@@ -23,9 +21,17 @@
 #include "game/select_globals.h"
 #include "game/sound_funcs.h"
 #include "game/sound_globals.h"
+#include "game/string_list_funcs.h"
 #include "game/task_funcs.h"
 #include "game/task_globals.h"
+#include "game/text_funcs.h"
 #include "game/types.h"
+
+extern "C" {
+extern PadRepeat g_Pad;
+extern int g_SelectNameParts[5];
+extern int g_SelectFontParts[5];
+}
 
 void Select_LoadAssets(void)
 {
@@ -33,7 +39,7 @@ void Select_LoadAssets(void)
     position[0] = 240.0f;
     position[1] = 136.0f;
     position[2] = 0.0f;
-    D_08A29520 = StringList_Load("interface/select/i_move.bin");
+    g_SelectText = StringList_Load("interface/select/i_move.bin");
     LayoutRes_Load("interface/select/i_move.dat", 0x33, (void *)1);
     Mob_MoveRootParts((Script *)(void *)LayoutRes_Get(0x33, 1), (const Vec3A *)position);
     Mob_SetFrame((Script *)(void *)LayoutRes_Get(0x33, 1), 0x112);
@@ -49,7 +55,7 @@ void Select_Open(void)
         Select_Ctor(memory);
         select = memory;
     }
-    D_08A29524 = select;
+    g_Select = select;
     Select_CreateMob((int)select);
 }
 
@@ -64,26 +70,26 @@ struct S1 {
 
 void Select_Close(void)
 {
-    if (!(((S1 *)D_08A29524) == 0)) {
-        Mob_Delete((Mob *)((S1 *)D_08A29524)->mob);
-        MenuIndicator_Release((Layout *)((char *)((S1 *)D_08A29524) + 80));
-        ((S1 *)D_08A29524)->done = 0x1;
-        D_08A29524 = 0;
+    if (!(((S1 *)g_Select) == 0)) {
+        Mob_Delete((Mob *)((S1 *)g_Select)->mob);
+        MenuIndicator_Release((Layout *)((char *)((S1 *)g_Select) + 80));
+        ((S1 *)g_Select)->done = 0x1;
+        g_Select = 0;
     }
 }
 
 int Select_Show(void)
 {
-    if (!D_08A29524)
+    if (!g_Select)
         return 0;
     FieldUi_Disable(0);
     Field_RunScript(2);
-    Task_SetEnabled((Task *)D_08A29524, 1);
-    ((Select *)D_08A29524)->step = 0;
-    ((Select *)D_08A29524)->targetRow = (int)Select_GetCurrentArea((Select *)D_08A29524);
-    ((Select *)D_08A29524)->row = 0;
-    ((Select *)D_08A29524)->previousRow = 0;
-    Select_PositionCursor((Select *)D_08A29524, 0);
+    Task_SetEnabled((Task *)g_Select, 1);
+    ((Select *)g_Select)->step = 0;
+    ((Select *)g_Select)->targetRow = (int)Select_GetCurrentArea((Select *)g_Select);
+    ((Select *)g_Select)->row = 0;
+    ((Select *)g_Select)->previousRow = 0;
+    Select_PositionCursor((Select *)g_Select, 0);
     return 1;
 }
 
@@ -238,10 +244,6 @@ void Select_DrawTextAtPart(Select *select, Mob *mob, int x, int y, const char *n
     }
 }
 
-extern "C" {
-extern PadRepeat g_Pad;
-}
-
 static inline void play_se(int id, unsigned char bank)
 {
     Sound_PlaySeIndex((Sound *)g_Sound, id, bank, 0, 0x7F, 0x40);
@@ -327,4 +329,30 @@ void Select_Dtor(Select *select, int f)
         if (f & 1)
             Mem_Free(select);
     }
+}
+
+void Select_UpdateItemColors(Select *select)
+{
+    unsigned int col[5];
+    unsigned int i, j, k;
+    for (i = 0; i < 5; i++)
+        col[i] = Select_GetItemColor(select, i);
+    for (j = 0; j < 5; j++) {
+        LayoutColor c;
+        LayoutColor t;
+        c.word = col[j];
+        t = LayoutMob_GetPartColorNamed(((Mob *)select->mob), (const char *)g_SelectNameParts[j]);
+        c.rgba[3] = t.rgba[3];
+        if (c.rgba[0] == 0xFF && c.rgba[1] == 0xFF && c.rgba[2] == 0xFF) {
+            c.rgba[0] = t.rgba[0];
+            c.rgba[1] = t.rgba[1];
+            c.rgba[2] = t.rgba[2];
+        }
+        LayoutMob_SetPartColorNamed(((Mob *)select->mob), (const char *)g_SelectNameParts[j], c);
+    }
+    Mob_Draw(((Mob *)select->mob)->layout, 0, 0.0f, 0.0f);
+    for (k = 0; k < 5; k++)
+        Select_DrawTextAtPart(select, ((Mob *)select->mob), 0, 0, (const char *)g_SelectFontParts[k],
+            (const char *)(int)StringList_Get((StringList *)g_SelectText, k), col[k]);
+    MenuIndicator_Draw((Layout *)((char *)select + 0x50));
 }

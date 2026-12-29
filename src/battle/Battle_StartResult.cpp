@@ -39,7 +39,7 @@ int Chara_GetDropKind(int, int);
 int Chara_GetDropId(int, int);
 float Chara_GetHpPercent(int);
 int Chara_GetKind(int);
-int func_08821E40(int);
+int CharaId_IsSilentServant(int);
 void BattleHud_StartResult(struct BattleHud *, Rs *);
 }
 
@@ -254,7 +254,7 @@ void Battle_StartResult(Battle *battle)
             Var_AddClamp(0x2A, 1, 0, 9999999);
         Var_AddClamp(0x28, l.u[0]->totalDamage, 0, 9999999);
         Var_AddClamp(0x2E, l.u[1]->totalDamage, 0, 9999999);
-        if (Chara_GetKind(((int)l.u[1]->actor)) != 1 || func_08821E40(l.u[1]->kind)) {
+        if (Chara_GetKind(((int)l.u[1]->actor)) != 1 || CharaId_IsSilentServant(l.u[1]->kind)) {
             if (k == 0)
                 BattleUnit_PlayVoice(l.u[0], 0x19, 0);
             else if (k == 1)

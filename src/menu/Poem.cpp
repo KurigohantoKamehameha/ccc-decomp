@@ -1,4 +1,5 @@
 #include "game/poem.h"
+#include "game/asset_buffer.h"
 #include "game/effect_system_funcs.h"
 #include "game/event_funcs.h"
 #include "game/fade_rect_funcs.h"
@@ -13,6 +14,7 @@
 #include "game/poem_global_funcs.h"
 #include "game/poem_globals.h"
 #include "game/poem_task.h"
+#include "game/poem_task_funcs.h"
 #include "game/poem_task_globals.h"
 #include "game/poem_task_state_funcs.h"
 #include "game/res_table_funcs.h"
@@ -24,12 +26,12 @@
 #include "game/vec.h"
 
 extern "C" {
-extern char D_08A2E4B0[];
-extern char D_08A2E530[];
-extern char D_08A2E5B0[];
+extern char g_PoemDatPath[];
+extern char g_PoemMobPath[];
+extern char g_PoemTxbPath[];
 int __record_needed_destruction(int *, int *);
-extern int D_08A2962C;
-extern ScreenStateFunc D_089BD664;
+extern int g_PoemGlobalDtorNode;
+extern ScreenStateFunc PoemTask_NoState_method;
 }
 
 struct T;
@@ -189,9 +191,9 @@ void *Poem_MakeDatPath(Poem *p0)
     if ((p0->kind < 9) == 0) {
         return 0;
     }
-    memset((&D_08A2E4B0), 0, 0x80);
-    sprintf((char *)(&D_08A2E4B0), (const char *)("%spoem_%02d.dat"), ("interface/poem/"), p0->kind);
-    return (&D_08A2E4B0);
+    memset((&g_PoemDatPath), 0, 0x80);
+    sprintf((char *)(&g_PoemDatPath), (const char *)("%spoem_%02d.dat"), ("interface/poem/"), p0->kind);
+    return (&g_PoemDatPath);
 }
 
 void *Poem_MakeMobPath(Poem *p0)
@@ -202,9 +204,9 @@ void *Poem_MakeMobPath(Poem *p0)
     if ((p0->kind < 9) == 0) {
         return 0;
     }
-    memset((&D_08A2E530), 0, 0x80);
-    sprintf((char *)(&D_08A2E530), (const char *)("%spoem_%02d.mob"), ("interface/poem/"), p0->kind);
-    return (&D_08A2E530);
+    memset((&g_PoemMobPath), 0, 0x80);
+    sprintf((char *)(&g_PoemMobPath), (const char *)("%spoem_%02d.mob"), ("interface/poem/"), p0->kind);
+    return (&g_PoemMobPath);
 }
 
 void *Poem_MakeTxbPath(Poem *p0)
@@ -215,9 +217,9 @@ void *Poem_MakeTxbPath(Poem *p0)
     if ((p0->kind < 9) == 0) {
         return 0;
     }
-    memset((&D_08A2E5B0), 0, 0x80);
-    sprintf((char *)(&D_08A2E5B0), (const char *)("%scpt_%02d.txb"), ("interface/poem/"), p0->kind);
-    return (&D_08A2E5B0);
+    memset((&g_PoemTxbPath), 0, 0x80);
+    sprintf((char *)(&g_PoemTxbPath), (const char *)("%scpt_%02d.txb"), ("interface/poem/"), p0->kind);
+    return (&g_PoemTxbPath);
 }
 
 int Poem_GetTextId(Poem *poem)
@@ -241,11 +243,32 @@ int Poem_IsDone(void)
     return (*(unsigned int *)&g_Poem) < 1;
 }
 
+void Poem_LoadAssets2(PoemTask *poemTask)
+{
+    if (poemTask->step == 0) {
+        g_PoemPos.data = 0;
+        g_PoemPos.size = 0;
+        if (!LayoutRes_Load("interface/poem/poem_ex.dat", 0x410, (void *)1) ||
+            !ResTable_Add("interface/poem/poem_ex.mob", 0x41A) ||
+            !TexBank_Load("interface/poem/poem_ex_tex.txb", 399, 0)) {
+            PoemTask_SetState((ScreenState *)poemTask->state, PoemTask_Unload_method, 0);
+        } else {
+            poemTask->effectPack = (int)File_Load("effect/field/ef200050.efc", 0, 0, -1, 0, 0);
+            EffectSystem_AddPack((int)((void *)poemTask->effectPack), 1, 0);
+            if (!EffectSystem_IsOpen()) {
+                EffectSystem_Open();
+                poemTask->ownsEffects = 1;
+            }
+            PoemTask_SetState((ScreenState *)poemTask->state, PoemTask_UpdateOpen_method, 0);
+        }
+    }
+}
+
 void Poem_InitGlobal(void)
 {
     g_PoemPos.data = 0;
     g_PoemPos.size = 0;
-    __record_needed_destruction(&D_08A2962C, (int *)&g_PoemPos);
+    __record_needed_destruction(&g_PoemGlobalDtorNode, (int *)&g_PoemPos);
 }
 
 void PoemGlobal_Dtor(void *p, int flag)
@@ -256,8 +279,8 @@ void PoemGlobal_Dtor(void *p, int flag)
 
 ScreenState *PoemTaskState_Ctor(ScreenState *screenState)
 {
-    screenState->current = D_089BD664;
-    screenState->previous = D_089BD664;
+    screenState->current = PoemTask_NoState_method;
+    screenState->previous = PoemTask_NoState_method;
     screenState->phase = 0;
     return screenState;
 }

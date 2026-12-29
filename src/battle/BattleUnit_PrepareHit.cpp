@@ -78,21 +78,21 @@ inline bool AnyAt(EffectGroup *group, int j)
     return n > 0;
 }
 
-inline int Rate(Tab *t, int k)
+inline int Rate(Tab *table, int k)
 {
     if (k == 1)
-        return t->r[1];
+        return table->r[1];
     if (k == 2)
-        return t->r[2];
+        return table->r[2];
     if (k == 3)
-        return t->r[3];
+        return table->r[3];
     if (k == 4)
-        return t->r[4];
+        return table->r[4];
     if (k == 5)
-        return t->r[5];
+        return table->r[5];
     if (k == 6)
-        return t->r[6];
-    return t->r[0];
+        return table->r[6];
+    return table->r[0];
 }
 
 inline int Scale(int a, int b, int c, bool d)

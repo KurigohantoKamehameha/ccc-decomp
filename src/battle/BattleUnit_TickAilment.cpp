@@ -36,8 +36,8 @@ void BattleUnit_TickAilment(BattleUnit *unit, bool side)
                 loss = -1;
                 Battle *battle = Battle_Get();
                 if (battle) {
-                    BattleUnit *u = At(battle->units, unit->ailmentSource);
-                    loss = Chara_GetMagic(u->actor);
+                    BattleUnit *source = At(battle->units, unit->ailmentSource);
+                    loss = Chara_GetMagic(source->actor);
                 }
                 int v = loss == -1 ? unit->ailmentValue : (int)((float)(loss * unit->ailmentValue) * 0.0625f);
                 loss = v;

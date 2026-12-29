@@ -91,16 +91,16 @@ struct Ent {
     const char *tex;
 };
 
-inline void Set(SgAsset *self, const Ent *e, int id)
+inline void Set(SgAsset *self, const Ent *entry, int id)
 {
-    self->pakName = (int)e->pak;
-    self->txbName = (int)e->tex;
+    self->pakName = (int)entry->pak;
+    self->txbName = (int)entry->tex;
     self->bank = id;
 }
 
 extern "C" {
-extern const Ent D_089B9460[8];
-extern const Ent D_089B92E0[4];
+extern const Ent g_SgSpecialPaks[8];
+extern const Ent g_SgServantPaks[4];
 }
 
 bool SgAsset_Request(void *assetArg, int kind, int who)
@@ -116,67 +116,67 @@ bool SgAsset_Request(void *assetArg, int kind, int who)
     asset->kind = kind;
     switch (who) {
     case 0:
-        asset->pakName = (int)(D_089B9460[0].pak);
-        asset->txbName = (int)(D_089B9460[0].tex);
+        asset->pakName = (int)(g_SgSpecialPaks[0].pak);
+        asset->txbName = (int)(g_SgSpecialPaks[0].tex);
         asset->bank = 0x262;
         break;
     case 1:
-        asset->pakName = (int)(D_089B9460[1].pak);
-        asset->txbName = (int)(D_089B9460[1].tex);
+        asset->pakName = (int)(g_SgSpecialPaks[1].pak);
+        asset->txbName = (int)(g_SgSpecialPaks[1].tex);
         asset->bank = 0x261;
         break;
     case 2:
-        asset->pakName = (int)(D_089B9460[2].pak);
-        asset->txbName = (int)(D_089B9460[2].tex);
+        asset->pakName = (int)(g_SgSpecialPaks[2].pak);
+        asset->txbName = (int)(g_SgSpecialPaks[2].tex);
         asset->bank = 0x260;
         break;
     case 3:
-        asset->pakName = (int)(D_089B9460[3].pak);
-        asset->txbName = (int)(D_089B9460[3].tex);
+        asset->pakName = (int)(g_SgSpecialPaks[3].pak);
+        asset->txbName = (int)(g_SgSpecialPaks[3].tex);
         asset->bank = 0x264;
         break;
     case 4:
-        asset->pakName = (int)(D_089B9460[4].pak);
-        asset->txbName = (int)(D_089B9460[4].tex);
+        asset->pakName = (int)(g_SgSpecialPaks[4].pak);
+        asset->txbName = (int)(g_SgSpecialPaks[4].tex);
         asset->bank = 0x259;
         break;
     case 5:
-        asset->pakName = (int)(D_089B9460[5].pak);
-        asset->txbName = (int)(D_089B9460[5].tex);
+        asset->pakName = (int)(g_SgSpecialPaks[5].pak);
+        asset->txbName = (int)(g_SgSpecialPaks[5].tex);
         asset->bank = 0x25E;
         break;
     case 6:
         switch (g_Save.chosenServantId) {
         case CHARA_SABER:
-            asset->pakName = (int)(D_089B92E0[0].pak);
-            asset->txbName = (int)(D_089B92E0[0].tex);
+            asset->pakName = (int)(g_SgServantPaks[0].pak);
+            asset->txbName = (int)(g_SgServantPaks[0].tex);
             asset->bank = 0x25F;
             break;
         case CHARA_GILGAMESH:
-            asset->pakName = (int)(D_089B92E0[3].pak);
-            asset->txbName = (int)(D_089B92E0[3].tex);
+            asset->pakName = (int)(g_SgServantPaks[3].pak);
+            asset->txbName = (int)(g_SgServantPaks[3].tex);
             asset->bank = 0x25B;
             break;
         case CHARA_ARCHER:
-            asset->pakName = (int)(D_089B92E0[1].pak);
-            asset->txbName = (int)(D_089B92E0[1].tex);
+            asset->pakName = (int)(g_SgServantPaks[1].pak);
+            asset->txbName = (int)(g_SgServantPaks[1].tex);
             asset->bank = 0x25A;
             break;
         case CHARA_CASTER:
-            asset->pakName = (int)(D_089B92E0[2].pak);
-            asset->txbName = (int)(D_089B92E0[2].tex);
+            asset->pakName = (int)(g_SgServantPaks[2].pak);
+            asset->txbName = (int)(g_SgServantPaks[2].tex);
             asset->bank = 0x263;
             break;
         }
         break;
     case 7:
-        asset->pakName = (int)(D_089B9460[6].pak);
-        asset->txbName = (int)(D_089B9460[6].tex);
+        asset->pakName = (int)(g_SgSpecialPaks[6].pak);
+        asset->txbName = (int)(g_SgSpecialPaks[6].tex);
         asset->bank = 0x25D;
         break;
     case 8:
-        asset->pakName = (int)(D_089B9460[7].pak);
-        asset->txbName = (int)(D_089B9460[7].tex);
+        asset->pakName = (int)(g_SgSpecialPaks[7].pak);
+        asset->txbName = (int)(g_SgSpecialPaks[7].tex);
         asset->bank = 0x25C;
         break;
     }

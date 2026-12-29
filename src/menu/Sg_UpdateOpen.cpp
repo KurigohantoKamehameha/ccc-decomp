@@ -37,9 +37,9 @@ T SgList_Get(void);
 void SgList_Dtor(T *, int);
 }
 
-inline void Tint3(SgView *s, Layout *layout, LayoutColor c)
+inline void Tint3(SgView *sg, Layout *layout, LayoutColor c)
 {
-    for (int i = 0; i < s->ind.partCount; i++)
+    for (int i = 0; i < sg->ind.partCount; i++)
         Layout_OverridePartColor(layout, i, c);
 }
 

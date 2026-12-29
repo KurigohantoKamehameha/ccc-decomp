@@ -8,8 +8,8 @@
 #include "game/vfpu_funcs.h"
 
 extern "C" {
-extern unsigned int D_08A2A3A0;
-extern unsigned int D_08A2A3A4[2];
+extern unsigned int g_RandomSeed;
+extern unsigned int g_RandomTwist[2];
 }
 
 inline int Roll(int lo, int n)
@@ -90,35 +90,35 @@ void Random_Seed(int seed)
 {
     unsigned int s = seed;
     if (!s)
-        s = D_08A2A3A0 + 0x1571;
-    D_08A2A3A0 = s;
-    D_08AEFEE4[0] = s;
-    for (D_08AF08A4 = 1; D_08AF08A4 < 624; D_08AF08A4++)
-        D_08AEFEE4[D_08AF08A4] =
-            1812433253 * (D_08AEFEE4[D_08AF08A4 - 1] ^ (D_08AEFEE4[D_08AF08A4 - 1] >> 30)) + D_08AF08A4;
+        s = g_RandomSeed + 0x1571;
+    g_RandomSeed = s;
+    g_RandomState[0] = s;
+    for (g_RandomIndex = 1; g_RandomIndex < 624; g_RandomIndex++)
+        g_RandomState[g_RandomIndex] =
+            1812433253 * (g_RandomState[g_RandomIndex - 1] ^ (g_RandomState[g_RandomIndex - 1] >> 30)) + g_RandomIndex;
 }
 
 unsigned int Random_Next(void)
 {
     unsigned int y;
-    if (D_08AF08A4 >= 624) {
+    if (g_RandomIndex >= 624) {
         int k;
-        if (D_08AF08A4 == 625)
+        if (g_RandomIndex == 625)
             Random_Seed(0);
         for (k = 0; k < 227; k++) {
-            y = (D_08AEFEE4[k] & 0x80000000) | (D_08AEFEE4[k + 1] & 0x7FFFFFFF);
-            D_08AEFEE4[k] = D_08AEFEE4[k + 397] ^ (y >> 1) ^ D_08A2A3A4[y & 1];
+            y = (g_RandomState[k] & 0x80000000) | (g_RandomState[k + 1] & 0x7FFFFFFF);
+            g_RandomState[k] = g_RandomState[k + 397] ^ (y >> 1) ^ g_RandomTwist[y & 1];
         }
         for (; k < 623; k++) {
-            y = (D_08AEFEE4[k] & 0x80000000) | (D_08AEFEE4[k + 1] & 0x7FFFFFFF);
-            D_08AEFEE4[k] = D_08AEFEE4[k - 227] ^ (y >> 1) ^ D_08A2A3A4[y & 1];
+            y = (g_RandomState[k] & 0x80000000) | (g_RandomState[k + 1] & 0x7FFFFFFF);
+            g_RandomState[k] = g_RandomState[k - 227] ^ (y >> 1) ^ g_RandomTwist[y & 1];
         }
-        y = (D_08AEFEE4[623] & 0x80000000) | (D_08AEFEE4[0] & 0x7FFFFFFF);
-        D_08AEFEE4[623] = D_08AEFEE4[396] ^ (y >> 1) ^ D_08A2A3A4[y & 1];
-        D_08AF08A4 = 0;
+        y = (g_RandomState[623] & 0x80000000) | (g_RandomState[0] & 0x7FFFFFFF);
+        g_RandomState[623] = g_RandomState[396] ^ (y >> 1) ^ g_RandomTwist[y & 1];
+        g_RandomIndex = 0;
     }
-    y = D_08AEFEE4[D_08AF08A4];
-    D_08AF08A4 = D_08AF08A4 + 1;
+    y = g_RandomState[g_RandomIndex];
+    g_RandomIndex = g_RandomIndex + 1;
     y ^= y >> 11;
     y ^= (y << 7) & 0x9D2C5680;
     y ^= (y << 15) & 0xEFC60000;
@@ -152,9 +152,9 @@ float Random_Sign(void)
 
 void *Random_VecHalf(void *out)
 {
-    Vec3 *v = (Vec3 *)out;
-    v->x = Random_FloatHalf();
-    v->y = Random_FloatHalf();
-    v->z = Random_FloatHalf();
-    return v;
+    Vec3 *vector = (Vec3 *)out;
+    vector->x = Random_FloatHalf();
+    vector->y = Random_FloatHalf();
+    vector->z = Random_FloatHalf();
+    return vector;
 }

@@ -43,7 +43,7 @@ struct Out {
 
 void OptionConfig_ToSaveConfig(OptionConfig *optionConfig, void *inArg)
 {
-    Out *o = (Out *)optionConfig;
+    Out *out = (Out *)optionConfig;
     In *in = (In *)inArg;
     int a = in->messageSpeed;
     int b = in->voiceEnabled != 0;
@@ -52,11 +52,11 @@ void OptionConfig_ToSaveConfig(OptionConfig *optionConfig, void *inArg)
     int e = in->cameraReversed != 0;
     int f = in->difficulty;
     int g = in->useSavedData != 0;
-    o->messageSpeed = a;
-    o->voiceEnabled = b;
-    o->bgmVolume = c;
-    o->voiceVolume = d;
-    o->cameraReversed = e;
-    o->difficulty = f;
-    o->useSavedData = g;
+    out->messageSpeed = a;
+    out->voiceEnabled = b;
+    out->bgmVolume = c;
+    out->voiceVolume = d;
+    out->cameraReversed = e;
+    out->difficulty = f;
+    out->useSavedData = g;
 }

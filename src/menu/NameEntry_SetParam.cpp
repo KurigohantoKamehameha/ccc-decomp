@@ -10,9 +10,9 @@ inline bool Same(const NameRequest *nameRequest, const NameRequest *b)
     return nameRequest == b;
 }
 
-inline bool Diff(const NameRequest *nameRequest, const NameRequest *b)
+inline bool Diff(const NameRequest *nameRequest, const NameRequest *other)
 {
-    return !Same(nameRequest, b);
+    return !Same(nameRequest, other);
 }
 
 extern "C" void NameEntry_SetParam(NameEntryView *o, NameRequest *v)

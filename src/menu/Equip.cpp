@@ -33,7 +33,7 @@ extern "C" {
 extern char g_EquipEffectText[0x100];
 extern char g_EquipEffectDigits[8];
 extern char g_EquipEffectWideDigits[8];
-extern const char D_089BB90C[1];
+extern const char s_master_mp_up_fmt[1];
 extern short *g_FullWidthDigits;
 extern char s_pack_equip[], s_pack_equip_pak[];
 extern const char s_interface_equip_msg_bin[1], s_interface_equip_equip_all_00_dat[1], s_interface_equip_0000_mob[1],
@@ -367,7 +367,7 @@ void Equip_FormatEffectText(EquipParam *equipParam, char **number, const char **
             memmove(g_EquipEffectWideDigits + 2, d1, 2);
             memmove(g_EquipEffectWideDigits + 4, d2, 2);
         }
-        sprintf(g_EquipEffectText, D_089BB90C, g_EquipEffectWideDigits);
+        sprintf(g_EquipEffectText, s_master_mp_up_fmt, g_EquipEffectWideDigits);
         *number = g_EquipEffectText;
         *a = ChaData_Text3(equipParam->skill2);
         *b = ChaData_Text4(equipParam->skill2);

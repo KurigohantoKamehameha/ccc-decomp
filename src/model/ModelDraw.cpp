@@ -94,7 +94,7 @@ void Model_UpdateMaterialAnim(Model *model)
         model->materialTime += model->materialSpeed * model->materialSpeedScale;
         len = MaterialAnim_GetLength((MaterialAnim *)model->materialAnim);
         if (len < model->materialTime) {
-            if (!MaterialAnim_HasFlag((MaterialAnim *)model->materialAnim, (unsigned int)D_089BE5A8))
+            if (!MaterialAnim_HasFlag((MaterialAnim *)model->materialAnim, (unsigned int)g_MaterialAnimEnabled))
                 len = 0.0f;
             model->materialTime = len;
         }

@@ -16,11 +16,11 @@
 #include "game/tex_bank_funcs.h"
 
 extern "C" {
-extern const ScreenStateFunc D_089BBBC8;
-extern const ScreenStateFunc D_089BBBE8;
+extern const ScreenStateFunc DayEnd_OpenedStub_method;
+extern const ScreenStateFunc DayEnd_SetDone_method;
 int __record_needed_destruction(int *, int *);
-extern int D_08A293F4;
-extern ScreenStateFunc D_089BBC50;
+extern int g_DayEndGlobalDtorNode;
+extern ScreenStateFunc DayEnd_NoState_method;
 }
 
 void DayEnd_Detach(void)
@@ -46,8 +46,9 @@ void DayEnd_Update(DayEnd *dayEnd)
 {
     M *m = ((M *)&dayEnd->state);
     DayEnd_CallState(m, dayEnd);
-    if (DayEnd_IsState((ScreenState *)m, D_089BBBC0) || DayEnd_IsState((ScreenState *)m, D_089BBBC8) ||
-        DayEnd_IsState((ScreenState *)m, D_089BBBD0))
+    if (DayEnd_IsState((ScreenState *)m, DayEnd_UpdateOpen_method) ||
+        DayEnd_IsState((ScreenState *)m, DayEnd_OpenedStub_method) ||
+        DayEnd_IsState((ScreenState *)m, DayEnd_StartOpen_method))
         Layout_Update(&dayEnd->layout);
     if (dayEnd->finished == 1)
         DayEnd_Detach();
@@ -82,7 +83,7 @@ void DayEnd_UpdateOpen(DayEnd *dayEnd)
         break;
     case 1:
         if (Layout_IsMotionStop(&dayEnd->layout) == 1 && !Se_IsPlaying(dayEnd->seHandle))
-            DayEnd_SetState((ScreenState *)dayEnd->state, D_089BBBD0, 0);
+            DayEnd_SetState((ScreenState *)dayEnd->state, DayEnd_StartOpen_method, 0);
         break;
     }
 }
@@ -94,7 +95,7 @@ void DayEnd_OpenedStub(void)
 void DayEnd_StartOpen(DayEnd *dayEnd)
 {
     if (dayEnd->step == 0)
-        DayEnd_SetState((ScreenState *)&dayEnd->state, D_089BBBE0, 0);
+        DayEnd_SetState((ScreenState *)&dayEnd->state, DayEnd_Unload_method, 0);
 }
 
 void DayEnd_Unload(int p0)
@@ -104,7 +105,7 @@ void DayEnd_Unload(int p0)
     TexBank_Free(0x271);
     ResTable_Remove(0x43D);
     LayoutRes_Unload(0x43D);
-    DayEnd_SetState((ScreenState *)(p0 + 176), D_089BBBE8, 0);
+    DayEnd_SetState((ScreenState *)(p0 + 176), DayEnd_SetDone_method, 0);
 }
 
 void DayEnd_SetDone(DayEnd *dayEnd)
@@ -118,7 +119,7 @@ void DayEnd_InitGlobal(void)
     new_var = (int *)&g_DayEndPos;
     *((int *)(((signed char *)(&g_DayEndPos)) - -0)) = 0;
     *((int *)(((signed char *)new_var) + 4)) = 0;
-    __record_needed_destruction(&D_08A293F4, (int *)&g_DayEndPos);
+    __record_needed_destruction(&g_DayEndGlobalDtorNode, (int *)&g_DayEndPos);
 }
 
 void DayEndGlobal_Dtor(void *p, int flag)
@@ -129,8 +130,8 @@ void DayEndGlobal_Dtor(void *p, int flag)
 
 ScreenState *DayEndState_Ctor(ScreenState *screenState)
 {
-    screenState->current = D_089BBC50;
-    screenState->previous = D_089BBC50;
+    screenState->current = DayEnd_NoState_method;
+    screenState->previous = DayEnd_NoState_method;
     screenState->phase = 0;
     return screenState;
 }

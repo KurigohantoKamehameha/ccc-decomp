@@ -138,21 +138,21 @@ void BattleHud_UpdateSupport(BattleHud *battleHud)
                 if (BattleHud_CountSupport(battleHud->supportKind) > 0) {
                     bool done = false;
                     if (battleHud->supportKind == 0) {
-                        Battle *b = Battle_Get();
-                        if (b) {
-                            BattleUnit *u = At(b->units, 0);
-                            int id = Chara_GetSkill(u->actor, battleHud->supportSkillSlot, 1, 0);
+                        Battle *battle = Battle_Get();
+                        if (battle) {
+                            BattleUnit *unit = At(battle->units, 0);
+                            int id = Chara_GetSkill(unit->actor, battleHud->supportSkillSlot, 1, 0);
                             if (battleHud->supportCursor[battleHud->supportKind] != -1 && id != -1) {
                                 bool over = false;
-                                int cost = Skill_GetMpCost(id, u->actor, false);
+                                int cost = Skill_GetMpCost(id, unit->actor, false);
                                 int can = 1;
                                 if (SkillData_Get04(id) == 3)
                                     can = Battle_CanUseHougu(0);
                                 if (can) {
-                                    SpendMp(b, -Battle_GetCmdMpCost(b, 0, b->actionIdx));
-                                    if (BattleCmd_IsHougu(AtI(b->side[0].cmd, b->actionIdx)) &&
-                                        b->side[0].houguCount > 0)
-                                        b->side[0].houguCount--;
+                                    SpendMp(battle, -Battle_GetCmdMpCost(battle, 0, battle->actionIdx));
+                                    if (BattleCmd_IsHougu(AtI(battle->side[0].cmd, battle->actionIdx)) &&
+                                        battle->side[0].houguCount > 0)
+                                        battle->side[0].houguCount--;
                                 }
                                 if (BattleUnit_Mp(0) - cost < 0) {
                                     cost = 0;
@@ -162,27 +162,27 @@ void BattleHud_UpdateSupport(BattleHud *battleHud)
                                     int kind = 0x20;
                                     if (SkillData_Get04(id) != 3)
                                         kind = (int)BattleCmd_FromSkillSlot((void *)battleHud->supportSkillSlot);
-                                    PickCmd(b, kind, over);
+                                    PickCmd(battle, kind, over);
                                     done = true;
-                                    SpendMp(b, cost);
+                                    SpendMp(battle, cost);
                                     g_SupportOpenHeld = 1;
                                     ok = true;
                                     if (SkillData_Get04(id) == 3)
-                                        b->side[0].houguCount++;
+                                        battle->side[0].houguCount++;
                                 } else {
                                     err = true;
                                 }
                             }
                         }
                     } else if (battleHud->supportKind == 1) {
-                        Battle *b = Battle_Get();
-                        if (b) {
-                            BattleUnit *u = At(b->units, 2);
-                            if (u) {
-                                int id =
-                                    Master_GetEquipSkill(u->actor, battleHud->supportCursor[battleHud->supportKind], 0);
-                                if (id != -1 && Skill_TryPayMp(id, u->actor, false) && !Skill_IsBlocked(id)) {
-                                    UseSupport(b, 1, -1, -1, id);
+                        Battle *battle = Battle_Get();
+                        if (battle) {
+                            BattleUnit *unit = At(battle->units, 2);
+                            if (unit) {
+                                int id = Master_GetEquipSkill(
+                                    unit->actor, battleHud->supportCursor[battleHud->supportKind], 0);
+                                if (id != -1 && Skill_TryPayMp(id, unit->actor, false) && !Skill_IsBlocked(id)) {
+                                    UseSupport(battle, 1, -1, -1, id);
                                     done = true;
                                     ok = true;
                                 } else {
@@ -197,9 +197,9 @@ void BattleHud_UpdateSupport(BattleHud *battleHud)
                             ItemParam *it = (ItemParam *)Item_GetOwnedInCategory(
                                 battleHud->supportCursor[battleHud->supportKind], 0, 0);
                             if (it) {
-                                Battle *b = Battle_Get();
-                                if (b)
-                                    UseSupport(b, 0, it->category, it->id, -1);
+                                Battle *battle = Battle_Get();
+                                if (battle)
+                                    UseSupport(battle, 0, it->category, it->id, -1);
                                 done = true;
                                 ok = true;
                             }
@@ -223,11 +223,11 @@ void BattleHud_UpdateSupport(BattleHud *battleHud)
                 if (battleHud->supportKind == 0) {
                     int rows = Clamp(Battle_CountUnitSkills(0), 0, 6);
                     unsigned int bj = 0;
-                    BattleUnit *u = 0;
-                    Battle *b = Battle_Get();
-                    if (b)
-                        u = At(b->units, 0);
-                    const int act = u ? (int)u->actor : 0;
+                    BattleUnit *unit = 0;
+                    Battle *battle = Battle_Get();
+                    if (battle)
+                        unit = At(battle->units, 0);
+                    const int act = unit ? (int)unit->actor : 0;
                     for (int i = 0; i < rows; bj++) {
                         int top = battleHud->supportCursor[battleHud->supportKind] -
                                   battleHud->supportRow[battleHud->supportKind];

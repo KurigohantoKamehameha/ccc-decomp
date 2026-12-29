@@ -55,11 +55,11 @@ inline void Show(Surf *surf)
     surf->flags &= ~g_SurfaceHidden;
 }
 
-inline void Place(Surf *surf, Pos2W *p)
+inline void Place(Surf *surf, Pos2W *position)
 {
     surf->flags |= g_SurfaceHidden;
-    surf->pos = *p;
-    p->y += 21.0f;
+    surf->pos = *position;
+    position->y += 21.0f;
 }
 
 void StatusMenu_DrawExtraProfile(StatusMenu *statusMenu)

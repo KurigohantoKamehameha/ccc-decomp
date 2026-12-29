@@ -12,13 +12,13 @@ extern "C" {
 #endif
 extern MyRoom *g_MyRoom;
 extern AssetBuffer g_MyRoomPos;
-extern ScreenStateFunc D_089BCD98;
-extern ScreenStateFunc D_089BCDB8;
-extern MyRoomPartNames D_089BCF78[6];
+extern ScreenStateFunc MyRoom_UpdateOpen_method;
+extern ScreenStateFunc MyRoom_Unload_method;
+extern MyRoomPartNames g_MyRoomRows[6];
 extern const char D_089BD0A8[];
 extern const char D_089BD0B0[];
 extern const char D_089BD0C8[];
-extern const char *D_08A295A0[6];
+extern const char *g_MyRoomFontParts[6];
 #ifdef __cplusplus
 }
 #endif

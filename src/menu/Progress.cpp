@@ -58,13 +58,13 @@ int Progress_IsDone(void)
 
 void Progress_Update(Progress *progress)
 {
-    Progress *m = ((Progress *)&progress->state);
-    Progress_CallState(m, progress);
-    if (Progress_IsState((ScreenState *)m, Progress_UpdateMain_method) != 0) {
+    Progress *state = ((Progress *)&progress->state);
+    Progress_CallState(state, progress);
+    if (Progress_IsState((ScreenState *)state, Progress_UpdateMain_method) != 0) {
         Layout_Update(&progress->layout);
     }
-    ProgressParams *c = ((ProgressParams *)&progress->params);
-    if (c->finished.v == 1)
+    ProgressParams *progressParams = ((ProgressParams *)&progress->params);
+    if (progressParams->finished.v == 1)
         Progress_Close();
 }
 

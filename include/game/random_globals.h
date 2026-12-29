@@ -4,8 +4,8 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern unsigned int D_08AEFEE4[624];
-extern int D_08AF08A4;
+extern unsigned int g_RandomState[624];
+extern int g_RandomIndex;
 #ifdef __cplusplus
 }
 #endif

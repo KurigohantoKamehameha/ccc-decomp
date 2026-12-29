@@ -18,10 +18,10 @@ bool CharaAssets_Create(void)
 {
     if (!g_CharaAssets) {
         struct CharacterAssets *assets = 0;
-        struct CharacterAssets *p = (struct CharacterAssets *)Mem_New(0x20C);
-        if (p) {
-            CharaAssets_Ctor(p);
-            assets = p;
+        struct CharacterAssets *characterAssets = (struct CharacterAssets *)Mem_New(0x20C);
+        if (characterAssets) {
+            CharaAssets_Ctor(characterAssets);
+            assets = characterAssets;
         }
         g_CharaAssets = assets;
     }

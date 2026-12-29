@@ -1,4 +1,3 @@
-#include "game/model.h"
 #include "game/battle_unit.h"
 #include "game/actor.h"
 #include "game/actor_funcs.h"
@@ -33,11 +32,13 @@
 #include "game/list_funcs.h"
 #include "game/look_at_funcs.h"
 #include "game/mem_funcs.h"
+#include "game/model.h"
 #include "game/model_funcs.h"
 #include "game/motion_pak_funcs.h"
 #include "game/motion_set.h"
 #include "game/motion_set_funcs.h"
 #include "game/obj_file_funcs.h"
+#include "game/pak_funcs.h"
 #include "game/res_table_funcs.h"
 #include "game/rng.h"
 #include "game/script.h"
@@ -56,13 +57,12 @@
 #include "game/vec3_funcs.h"
 #include "game/vec_ops.h"
 #include "game/vfpu_funcs.h"
-#include "game/pak_funcs.h"
 
 using namespace vec_ops;
 
 extern "C" {
 extern void BattleUnit_GetEffectMatrix(Mat4 *m, void *a);
-extern int func_08821E40(int);
+extern int CharaId_IsSilentServant(int);
 extern const char s_chr_s_0004_mob[1], s_chr_s_0004_1d_mob[1], s_effect_battle_eb_sp_s_efp[1],
     s_battle_interface_s_hougu_dat[1], s_battle_interface_s_hougu_mob[1], s_battle_interface_s_0001_txb[1];
 }
@@ -705,11 +705,11 @@ int BattleUnit_GetTurnTargetPos(BattleUnit *unit, int k, void *o)
         r = 1;
         break;
     case 4: {
-        BattleUnit *w = unit;
+        BattleUnit *self = unit;
         V *q = (V *)Actor_BackupPos(unit->actor);
         V a(*q);
         pa = &a;
-        V b(w->position);
+        V b(self->position);
         V *pb = &b;
         if (!(a.x == b.x && a.y == b.y && a.z == b.z)) {
             *((V *)o) = b;
@@ -1102,14 +1102,14 @@ void BattleUnit_FreeCamBank(BattleUnit *unit)
 
 void BattleUnit_UpdateTransform(BattleUnit *unit)
 {
-    Vec3W *a = ((Vec3W *)&unit->position), *b = ((Vec3W *)&unit->rotation);
+    Vec3W *from = ((Vec3W *)&unit->position), *b = ((Vec3W *)&unit->rotation);
     if (!unit->ready) {
-        (*(Vec3W *)&unit->actor->prevPosition) = *a;
+        (*(Vec3W *)&unit->actor->prevPosition) = *from;
         (*(Vec3W *)&unit->actor->prevRot) = *b;
     }
     BattleUnit_UpdateMove(unit);
     BattleUnit_UpdateTurn(unit);
-    Actor_SetPosVec(unit->actor, a);
+    Actor_SetPosVec(unit->actor, from);
     Actor_SetRotationVec(unit->actor, b);
     if (unit->ready) {
         unit->ready = 0;
@@ -1363,11 +1363,11 @@ inline void Mul(Pos3W &o, const Pos3W &a, float k)
     Copy(o, r);
 }
 
-inline void PutPos(const BattleUnit *battleUnit, Pos3W *r)
+inline void PutPos(const BattleUnit *battleUnit, Pos3W *rotation)
 {
-    r->x = battleUnit->position.x;
-    r->y = battleUnit->position.y;
-    r->z = battleUnit->position.z;
+    rotation->x = battleUnit->position.x;
+    rotation->y = battleUnit->position.y;
+    rotation->z = battleUnit->position.z;
 }
 
 inline bool Bt(const int (*f)[3], int i, int n)
@@ -1527,8 +1527,8 @@ void BattleUnit_SetState(BattleUnit *unit, int st, int arg)
         if (unit->state == 1) {
             if (!CharaId_HasAdvanceCam(unit->kind)) {
                 Pos3W p, h, n, d;
-                Pos3W *w = &d, *pp = &p;
-                BattleUnit_GetForward(unit, (Vec3 *)w);
+                Pos3W *work = &d, *pp = &p;
+                BattleUnit_GetForward(unit, (Vec3 *)work);
                 Normalize(n, d);
                 Mul(h, n, unit->speed);
                 Add(p, (*(Pos3W *)&unit->position), h);
@@ -1537,8 +1537,8 @@ void BattleUnit_SetState(BattleUnit *unit, int st, int arg)
                 BattleUnit_StartMotionCamera(unit, 0x3EB);
         } else if (!CharaId_HasReturnCam(unit->kind)) {
             Pos3W p, h, m, n, d;
-            Pos3W *w = &d, *pp = &p;
-            BattleUnit_GetForward(unit, (Vec3 *)w);
+            Pos3W *work = &d, *pp = &p;
+            BattleUnit_GetForward(unit, (Vec3 *)work);
             Normalize(n, d);
             m.x = -n.x;
             m.y = -n.y;
@@ -1714,8 +1714,8 @@ inline int Is4(int id)
 inline int Fv(BattleUnit *unit)
 {
     int v = 0x48;
-    BattleUnit *t;
-    if (unit->kind == CHARA_GAWAIN_2 && (t = unit->foe) && t->master && t->GetMaster()->kind == 1)
+    BattleUnit *foe;
+    if (unit->kind == CHARA_GAWAIN_2 && (foe = unit->foe) && foe->master && foe->GetMaster()->kind == 1)
         v = 0x49;
     return v;
 }
@@ -2065,19 +2065,19 @@ inline void Mul(Vec3WA &o, const Vec3WA &a, float k)
 
 inline void HalfD(Vec3WA &o, const Vec3WA &a, int m)
 {
-    const Vec3WA *q = &a;
+    const Vec3WA *result = &a;
     Vec3WA r;
     float k = (float)(m / 2);
-    Vfpu_Vec3Scale(&r, q, 1.0f / k);
+    Vfpu_Vec3Scale(&r, result, 1.0f / k);
     Copy(o, r);
 }
 
 inline void Half(Vec3WA &o, const Vec3WA &a, int m)
 {
-    const Vec3WA *q = &a;
+    const Vec3WA *result = &a;
     Vec3WA r;
     m /= 2;
-    Vfpu_Vec3Scale(&r, q, (float)m);
+    Vfpu_Vec3Scale(&r, result, (float)m);
     Copy(o, r);
 }
 
@@ -2140,7 +2140,7 @@ int BattleUnit_IsServant(BattleUnit *unit)
     int type = Chara_GetKind(unit->actor);
     int kind = unit->kind;
     unsigned char result = 0;
-    if (type == 1 && !func_08821E40(kind)) {
+    if (type == 1 && !CharaId_IsSilentServant(kind)) {
         result = 1;
     }
     return result & 0xFF;
@@ -2168,4 +2168,38 @@ int BattleUnit_GetCharaKind(BattleUnit *unit)
 int BattleUnit_GetCharaId(BattleUnit *unit)
 {
     return unit->charaId;
+}
+
+void BattleUnit_UpdateTurn(BattleUnit *state)
+{
+    if (state->turnMode == 0 || state->turnMode == 1) {
+        Vec3WA target;
+        target.x = 0.0f;
+        target.y = 0.0f;
+        target.z = 0.0f;
+        if (BattleUnit_GetTurnTargetPos(state, state->turnTarget, &target)) {
+            Vec3WA direction, delta;
+            Vec3WA origin, difference;
+            Vec3WA *input = &origin;
+            state->GetPosition(&origin);
+            Vfpu_Vec3Sub(&difference, &target, input);
+            delta.x = difference.x;
+            delta.y = difference.y;
+            delta.z = difference.z;
+            Vec3_NormalizeXZ(&delta, &direction);
+            state->rotation.y = Vec3_GetYaw((Vec3 *)&direction);
+        }
+        if (!state->turnMode)
+            state->turnTarget = 0;
+    } else {
+        state->rotation.y += state->turnStep;
+        if (--state->moveLength <= 0) {
+            if (state->turnMode == 2) {
+                state->turnMode = 0;
+                state->turnTarget = 0;
+            } else if (state->turnMode == 3) {
+                state->turnMode = 1;
+            }
+        }
+    }
 }

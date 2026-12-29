@@ -4,16 +4,16 @@
 
 extern "C" int sceKernelCreateCallback(const char *, int (*)(int, int, void *), void *);
 extern "C" int scePowerRegisterCallback(int, int);
-extern "C" int D_08A29A18;
-extern "C" int D_08A29A1C;
+extern "C" int g_PowerCallback;
+extern "C" int g_PowerCallbackSlot;
 
 int Power_RegisterCallback(void)
 {
-    D_08A29A18 = sceKernelCreateCallback("powerProc", Debug_CallPrintHook, 0);
-    if (D_08A29A18 <= 0)
+    g_PowerCallback = sceKernelCreateCallback("powerProc", Debug_CallPrintHook, 0);
+    if (g_PowerCallback <= 0)
         return 0;
-    D_08A29A1C = scePowerRegisterCallback(-1, D_08A29A18);
-    if (D_08A29A1C < 0)
+    g_PowerCallbackSlot = scePowerRegisterCallback(-1, g_PowerCallback);
+    if (g_PowerCallbackSlot < 0)
         return 0;
     g_DebugPrintHook = 0;
     return 1;

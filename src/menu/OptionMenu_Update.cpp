@@ -17,10 +17,10 @@ extern const char s_shar_csr_00_3[1], s_opt_csr_l[1];
 Pos2W Vfpu_Vec2Add(const Pos2W *, const Pos2W *);
 }
 
-inline void Tint(Layout *d, LayoutColor c)
+inline void Tint(Layout *layout, LayoutColor c)
 {
-    for (int i = 0; i < d->partCount; i++)
-        Layout_SetPartAlpha((Layout *)d, i, c);
+    for (int i = 0; i < layout->partCount; i++)
+        Layout_SetPartAlpha((Layout *)layout, i, c);
 }
 
 inline int Min(int a, int b)

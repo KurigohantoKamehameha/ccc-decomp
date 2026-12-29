@@ -21,12 +21,12 @@
 #include "game/vec.h"
 
 extern "C" {
-extern char D_089BBC60[];
+extern char s_dungeon_damage_dat[];
 }
 
 void DungeonDamage_Open(void)
 {
-    LayoutRes_Load(D_089BBC60, 0x3F, (void *)5);
+    LayoutRes_Load(s_dungeon_damage_dat, 0x3F, (void *)5);
     Mob_SetFrame(LayoutRes_Get(0x3F, 1), 0x19);
     DungeonDamage *damage = 0;
     DungeonDamage *memory = (DungeonDamage *)Mem_New(sizeof(DungeonDamage));

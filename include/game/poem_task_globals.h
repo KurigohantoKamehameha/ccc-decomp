@@ -6,8 +6,8 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern ScreenStateFunc D_089BD5C8;
-extern ScreenStateFunc D_089BD5D8;
+extern ScreenStateFunc PoemTask_UpdateOpen_method;
+extern ScreenStateFunc PoemTask_Unload_method;
 extern const char D_089BD5E8[];
 extern char PoemTask_ifaceVtable[];
 extern char PoemTask_vtable[];

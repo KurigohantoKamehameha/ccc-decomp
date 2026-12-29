@@ -57,8 +57,9 @@ struct Marks {
 
 int GfxCmd_PushSprite(float, float, float, float, float, int, int, int, int, int, int);
 int GfxCmd_PushCallback(void (*)(void), int, int);
-extern const int D_089BC354[2], D_089BC35C[2], D_089BC364[2], D_089BC36C[2], D_089BC374[2], D_089BC37C[2],
-    D_089BC384[2], D_089BC38C[2], D_089BC394[2], D_089BC39C[2], D_089BC3A4[2], D_089BC3AC[2];
+extern const int g_MinimapKind0Images[2], g_MinimapKind1Images[2], g_MinimapKind4Images[2], g_MinimapDoorImages[2],
+    g_MinimapKind6Images[2], g_MinimapKind7Images[2], g_MinimapKind8Images[2], g_MinimapReliefImages[2],
+    g_MinimapRoadblockImages[2], g_MinimapGateImages[2], g_MinimapPlayerImages[2], g_MinimapEdgePlayerImages[2];
 }
 
 static inline void Sub(Vec3WA &r, const Vec3 &a, const Vec3WA &b)
@@ -104,8 +105,8 @@ static inline void SetColor(TexColorVertex *vertex, int color)
 #define SY(v) ((v) - pz + Y - fz)
 #define MARK(tbl, x, y, ang) PUSH(col, 0, 0, tbl[mode], 0, pri, x, y, 1.0f, 1.0f, ang)
 
-void Minimap_Draw(Minimap *map, Marks *marks, float X, float Y, Vec3 *c, int field, float scale, int radius, int alpha,
-    int pri, int mode)
+void Minimap_Draw(Minimap *map, Marks *marks, float X, float Y, Vec3 *center, int field, float scale, int radius,
+    int alpha, int pri, int mode)
 {
     if (!map)
         return;
@@ -113,8 +114,8 @@ void Minimap_Draw(Minimap *map, Marks *marks, float X, float Y, Vec3 *c, int fie
     Cell *cells = ((Cell *)map->cells);
     float ox = grid->originX, oz = grid->originZ;
     int w = grid->width, h = grid->height;
-    int cx = (int)((c->x - ox) / scale);
-    int cz = (int)((c->z - oz) / scale);
+    int cx = (int)((center->x - ox) / scale);
+    int cz = (int)((center->z - oz) / scale);
     int area = Area_GetSaveIndex(field);
     if (area == -1)
         return;
@@ -153,8 +154,8 @@ void Minimap_Draw(Minimap *map, Marks *marks, float X, float Y, Vec3 *c, int fie
     float cell = ftile * 0.25f;
     int ix, iz;
     if (mode == 0) {
-        ix = (int)((c->x - ox) * cell) % tile;
-        iz = (int)((c->z - oz) * cell) % tile;
+        ix = (int)((center->x - ox) * cell) % tile;
+        iz = (int)((center->z - oz) * cell) % tile;
     } else {
         cx = 0;
         cz = 0;
@@ -276,7 +277,7 @@ void Minimap_Draw(Minimap *map, Marks *marks, float X, float Y, Vec3 *c, int fie
             Vec3WA *pu = &u;
             Vec3WA *pp = &p;
             Actor_GetPos(actor, pp);
-            Sub(u, *c, *pp);
+            Sub(u, *center, *pp);
             d = u;
             float dist = Length(d);
             int kind = actor->kind;
@@ -323,7 +324,7 @@ void Minimap_Draw(Minimap *map, Marks *marks, float X, float Y, Vec3 *c, int fie
                         dy = SY(dy);
                         if (!state)
                             col = colB;
-                        MARK(D_089BC354, dx, dy, 0.0f);
+                        MARK(g_MinimapKind0Images, dx, dy, 0.0f);
                     }
                 }
                 break;
@@ -337,7 +338,7 @@ void Minimap_Draw(Minimap *map, Marks *marks, float X, float Y, Vec3 *c, int fie
                         float sy = SY(dy);
                         if (!state)
                             col = colB;
-                        MARK(D_089BC35C, sx, sy, 0.0f);
+                        MARK(g_MinimapKind1Images, sx, sy, 0.0f);
                     }
                 }
                 break;
@@ -348,27 +349,27 @@ void Minimap_Draw(Minimap *map, Marks *marks, float X, float Y, Vec3 *c, int fie
             case 4: {
                 int gx = (int)((mark->x - ox) / scale), gz = (int)((mark->z - oz) / scale);
                 if (show || SaveBit_Get(area, gx, gz))
-                    MARK(D_089BC364, SX(dx), SY(dy), 0.0f);
+                    MARK(g_MinimapKind4Images, SX(dx), SY(dy), 0.0f);
                 break;
             }
             case 5: {
                 int gx = (int)((mark->x - ox) / scale), gz = (int)((mark->z - oz) / scale);
                 if (!Flag_GetDoor(mark->id) && (show || SaveBit_Get(area, gx, gz)))
-                    MARK(D_089BC36C, SX(dx), SY(dy), marks->e[i].angle);
+                    MARK(g_MinimapDoorImages, SX(dx), SY(dy), marks->e[i].angle);
                 break;
             }
             case 6:
-                MARK(D_089BC374, SX(dx), SY(dy), 0.0f);
+                MARK(g_MinimapKind6Images, SX(dx), SY(dy), 0.0f);
                 break;
             case 7: {
                 int gx = (int)((mark->x - ox) / scale), gz = (int)((mark->z - oz) / scale);
                 if (show || SaveBit_Get(area, gx, gz))
-                    MARK(D_089BC37C, SX(dx), SY(dy), 0.0f);
+                    MARK(g_MinimapKind7Images, SX(dx), SY(dy), 0.0f);
                 break;
             }
             case 8:
                 if (mark->on)
-                    MARK(D_089BC384, SX(dx), SY(dy), 0.0f);
+                    MARK(g_MinimapKind8Images, SX(dx), SY(dy), 0.0f);
                 break;
             case 9: {
                 int gx = (int)((mark->x - ox) / scale), gz = (int)((mark->z - oz) / scale);
@@ -379,20 +380,20 @@ void Minimap_Draw(Minimap *map, Marks *marks, float X, float Y, Vec3 *c, int fie
                         int ang = (int)(marks->e[i].angle * RAD_TO_DEG);
                         for (int k = -2; k < 3; k++) {
                             if (ang == 0 || ang == 180)
-                                MARK(D_089BC38C, dx + (float)(k * tile), dy, marks->e[i].angle);
+                                MARK(g_MinimapReliefImages, dx + (float)(k * tile), dy, marks->e[i].angle);
                             if (ang == 90 || ang == 270)
-                                MARK(D_089BC38C, dx, dy + (float)(k * tile), marks->e[i].angle);
+                                MARK(g_MinimapReliefImages, dx, dy + (float)(k * tile), marks->e[i].angle);
                         }
                     } else if (FieldObj_IsShinjiWallOrRoadblock(marks->e[i].objId)) {
                         int ang = (int)(marks->e[i].angle * RAD_TO_DEG);
                         for (int k = -1; k < 2; k++) {
                             if (ang == 0 || ang == 180)
-                                MARK(D_089BC394, dx + (float)(k * tile), dy, marks->e[i].angle);
+                                MARK(g_MinimapRoadblockImages, dx + (float)(k * tile), dy, marks->e[i].angle);
                             if (ang == 90 || ang == 270)
-                                MARK(D_089BC394, dx, dy + (float)(k * tile), marks->e[i].angle);
+                                MARK(g_MinimapRoadblockImages, dx, dy + (float)(k * tile), marks->e[i].angle);
                         }
                     } else {
-                        MARK(D_089BC39C, dx, dy, marks->e[i].angle);
+                        MARK(g_MinimapGateImages, dx, dy, marks->e[i].angle);
                     }
                 }
                 break;
@@ -405,14 +406,14 @@ void Minimap_Draw(Minimap *map, Marks *marks, float X, float Y, Vec3 *c, int fie
         GfxCmd_PushCallback(Gfx_SetLinearFilter, 0, pri);
         if (mode == 0) {
             float ang = 3.1415927f - Actor_GetYaw(pl);
-            PUSH(colA, 0, 0, D_089BC3A4[mode], 0, pri, X, Y, 1.0f, 1.0f, ang);
+            PUSH(colA, 0, 0, g_MinimapPlayerImages[mode], 0, pri, X, Y, 1.0f, 1.0f, ang);
         } else {
-            float dx = (c->x - ox) * cell;
-            float dy = (c->z - oz) * cell;
+            float dx = (center->x - ox) * cell;
+            float dy = (center->z - oz) * cell;
             dx = SX(dx);
             dy = SY(dy);
             float ang = 3.1415927f - Actor_GetYaw(pl);
-            PUSH(colA, 0, 0, D_089BC3AC[mode], 0, pri, dx, dy, 1.0f, 1.0f, ang);
+            PUSH(colA, 0, 0, g_MinimapEdgePlayerImages[mode], 0, pri, dx, dy, 1.0f, 1.0f, ang);
         }
         GfxCmd_PushCallback(Gfx_SetNearestFilter, 0, pri);
     }

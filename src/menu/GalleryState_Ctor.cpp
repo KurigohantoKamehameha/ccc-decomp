@@ -1,12 +1,12 @@
 #include "game/gallery_screen.h"
 #include "game/state_of.h"
 
-extern "C" ScreenStateFunc D_089B6298;
+extern "C" ScreenStateFunc Gallery_NoState_method;
 
 extern "C" StateOf<GalleryScreenParams> *GalleryState_Ctor(StateOf<GalleryScreenParams> *s)
 {
-    s->state.current = D_089B6298;
-    s->state.previous = D_089B6298;
+    s->state.current = Gallery_NoState_method;
+    s->state.previous = Gallery_NoState_method;
     s->state.phase = 0;
     s->params.column = 0;
     s->params.row = 0;

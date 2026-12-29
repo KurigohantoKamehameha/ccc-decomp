@@ -69,12 +69,12 @@ typedef struct Tbl {
 
 void GlyphMap_GetUtf8(int a, short id, char *out, int *len)
 {
-    Tbl *t = (Tbl *)GlyphMap_GetTable((GlyphMap *)a);
+    Tbl *table = (Tbl *)GlyphMap_GetTable((GlyphMap *)a);
     int n = 0;
-    if (t) {
-        Ent *entry = t->e;
+    if (table) {
+        Ent *entry = table->e;
         short i;
-        for (i = 0; i < t->n; i++) {
+        for (i = 0; i < table->n; i++) {
             if (entry[i].id == id) {
                 signed char c = entry[i].s[0];
                 if (((c & 0xF0) ^ 0xF0) == 0)

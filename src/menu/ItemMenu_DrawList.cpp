@@ -62,9 +62,9 @@ void Layout_DrawText(void *, const Pos2 *, const Vec2 *, const char *, unsigned 
 extern const char g_ItemDigitImages[1];
 }
 
-inline int Count(ItemMenu *s)
+inline int Count(ItemMenu *itemMenu)
 {
-    return s->tab == 0 ? ItemMenu_CountItems((ItemMenu *)s) : ItemMenu_CountEquips((ItemMenu *)s);
+    return itemMenu->tab == 0 ? ItemMenu_CountItems((ItemMenu *)itemMenu) : ItemMenu_CountEquips((ItemMenu *)itemMenu);
 }
 
 inline Pos2 Scale()

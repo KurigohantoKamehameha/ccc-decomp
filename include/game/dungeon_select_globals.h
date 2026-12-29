@@ -9,7 +9,7 @@ typedef struct DungeonSelect DungeonSelect;
 extern "C" {
 #endif
 extern DungeonSelect *g_DungeonSelect;
-extern ScreenStateFunc D_089BC788;
+extern ScreenStateFunc DungeonSelect_Unload_method;
 extern char DungeonSelect_vtable[];
 #ifdef __cplusplus
 }

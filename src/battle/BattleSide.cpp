@@ -8,42 +8,43 @@ void BattleSide_Dtor(BattleSide *side, int flag)
         Mem_Free(side);
 }
 
-BattleSide *BattleSide_Ctor(BattleSide *a)
+BattleSide *BattleSide_Ctor(BattleSide *battleSide)
 {
-    a->pickedCmd = 0;
-    a->cmdCount = 0;
-    a->mpUsed = 0;
-    a->pattern.cond.a = a->pattern.cond.b = a->pattern.cond.c = a->pattern.cond.d = a->pattern.cond.e =
-        a->pattern.cond.f = a->pattern.cond.g = a->pattern.cond.h = 0;
-    a->pattern.supportCmd = 0;
-    a->pattern.supportAction = a->pattern.supportRate = 0;
-    a->pattern.priority = 0;
+    battleSide->pickedCmd = 0;
+    battleSide->cmdCount = 0;
+    battleSide->mpUsed = 0;
+    battleSide->pattern.cond.a = battleSide->pattern.cond.b = battleSide->pattern.cond.c = battleSide->pattern.cond.d =
+        battleSide->pattern.cond.e = battleSide->pattern.cond.f = battleSide->pattern.cond.g =
+            battleSide->pattern.cond.h = 0;
+    battleSide->pattern.supportCmd = 0;
+    battleSide->pattern.supportAction = battleSide->pattern.supportRate = 0;
+    battleSide->pattern.priority = 0;
     int i = 0;
-    a->pattern.weight = 0;
+    battleSide->pattern.weight = 0;
     for (; i < 6; i++) {
-        a->pattern.commands[i] = 0;
-        a->pattern.rates[i] = 0;
+        battleSide->pattern.commands[i] = 0;
+        battleSide->pattern.rates[i] = 0;
     }
-    a->houguCount = 0;
-    a->action = -1;
-    a->acting = 0;
-    a->chainCount = 0;
-    a->chainPos = 0;
-    a->extraAttackCount = 0;
-    a->startHp = 0;
-    a->supportAction = 0;
-    a->support.kind = -1;
-    a->support.category = a->support.item = a->support.skill = -1;
+    battleSide->houguCount = 0;
+    battleSide->action = -1;
+    battleSide->acting = 0;
+    battleSide->chainCount = 0;
+    battleSide->chainPos = 0;
+    battleSide->extraAttackCount = 0;
+    battleSide->startHp = 0;
+    battleSide->supportAction = 0;
+    battleSide->support.kind = -1;
+    battleSide->support.category = battleSide->support.item = battleSide->support.skill = -1;
     for (i = 0; i <= 5; i++) {
-        a->cmd[i] = 0;
-        a->lastCmds[i] = 0;
-        a->used[i] = 0;
-        a->hiddenRolls[i] = 0;
-        a->paralyzed[i] = 0;
-        a->freeCmds[i] = 0;
-        a->skillUsed[i] = 0;
-        a->prevSkillUsed[i] = 0;
-        a->results[i] = 0;
+        battleSide->cmd[i] = 0;
+        battleSide->lastCmds[i] = 0;
+        battleSide->used[i] = 0;
+        battleSide->hiddenRolls[i] = 0;
+        battleSide->paralyzed[i] = 0;
+        battleSide->freeCmds[i] = 0;
+        battleSide->skillUsed[i] = 0;
+        battleSide->prevSkillUsed[i] = 0;
+        battleSide->results[i] = 0;
     }
-    return a;
+    return battleSide;
 }

@@ -36,7 +36,7 @@ extern "C" {
 extern StateOf<OptionMenuParams> *OptionMenuState_Ctor(StateOf<OptionMenuParams> *s);
 extern int g_OptionStageImages[1];
 extern int g_OptionDifficultyImages[1];
-extern ScreenStateFunc D_089B8860;
+extern ScreenStateFunc OptionMenu_NoState_method;
 extern const ScreenStateFunc OptionMenu_UpdateOpen_method, OptionMenu_LoadPack_method, OptionMenu_LoadAssets_method,
     OptionMenu_Unload_method, OptionMenu_ReleasePack_method, OptionMenu_Finish_method, OptionMenu_UpdateMain_method;
 extern char s_pack_optionmenu[1], s_interface_option_msg_bin[1], s_interface_option_0000_dat[1],
@@ -257,7 +257,7 @@ void OptionMenu_UpdateOpen(OptionMenu *screen)
         OptionMenu_LoadConfig(screen);
         Layout *layout = &screen->layout;
         Layout_Setup(layout, 0x415, 0x415, 0x13B, 1, 1);
-        Layout_SetFlags(layout, D_08A2933C);
+        Layout_SetFlags(layout, g_LayoutUseKeyOffsets);
         Layout_SetLayer(layout, screen->layer);
         Layout *layoutB0 = (Layout *)&screen->layoutB0;
         Layout_Setup(layoutB0, 0x416, 0x416, 0x13B, 1, 1);
@@ -301,8 +301,8 @@ void OptionMenu_StaticInit(void)
 extern "C" {
 StateOf<OptionMenuParams> *OptionMenuState_Ctor(StateOf<OptionMenuParams> *s)
 {
-    s->state.current = D_089B8860;
-    s->state.previous = D_089B8860;
+    s->state.current = OptionMenu_NoState_method;
+    s->state.previous = OptionMenu_NoState_method;
     s->state.phase = 0;
     s->params.started = 0;
     s->params.finished = 0;

@@ -39,8 +39,8 @@ struct Layout {
     int animIndex;
 };
 
-extern const double D_089BBE38;
-extern const char *D_08A29418[3];
+extern const double g_RatioOrigin;
+extern const char *g_DungeonHudCounterParts[3];
 bool LayoutMob_ShowPartNamed(Layout *, const char *, bool);
 Part *LayoutMob_GetPartNamed(Layout *, const char *);
 }
@@ -58,7 +58,7 @@ static inline float Clamp01(float x)
 
 static inline float Ratio(float x, float n)
 {
-    return fabs(x - D_089BBE38) / n;
+    return fabs(x - g_RatioOrigin) / n;
 }
 
 #define SHOW(v)                                                                                                        \
@@ -119,13 +119,13 @@ void DungeonHud_DrawCounters(DungeonHud *o)
             unsigned int color = 0;
             if (d)
                 any = 1;
-            const char *nm = D_08A29418[k];
-            Part *t = LayoutMob_GetPartNamed(((Layout *)o->statusMob), nm);
-            if (t) {
+            const char *nm = g_DungeonHudCounterParts[k];
+            Part *named = LayoutMob_GetPartNamed(((Layout *)o->statusMob), nm);
+            if (named) {
                 if (!(any | d) && i != 3) {
                     Rgba c;
-                    int a = (int)(t->color.a / 255.0f * 150.0f);
-                    Rgba *q = &t->color;
+                    int a = (int)(named->color.a / 255.0f * 150.0f);
+                    Rgba *q = &named->color;
                     {
                         signed char x = q->r, y = q->g, z = q->b;
                         c.r = x;
@@ -135,7 +135,7 @@ void DungeonHud_DrawCounters(DungeonHud *o)
                     c.a = a;
                     color = *(unsigned int *)&c;
                 } else {
-                    color = t->rgba;
+                    color = named->rgba;
                 }
             }
             Gfx_DrawSprite(

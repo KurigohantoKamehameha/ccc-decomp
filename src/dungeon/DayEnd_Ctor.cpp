@@ -6,7 +6,7 @@
 struct DayEnd;
 
 extern "C" {
-extern int D_089BBBD8;
+extern int DayEnd_LoadAssets_method;
 void DayEnd_SetState(unsigned int param_1, unsigned int *param_2, unsigned char param_3);
 
 int DayEnd_Ctor(DayEnd *dayEnd)
@@ -20,7 +20,7 @@ int DayEnd_Ctor(DayEnd *dayEnd)
     *(unsigned char *)(param_1 + 0xcc) = 0;
     Task_AddChild((Task *)g_RootTask, (Task *)param_1);
     Task_SetPriority((Task *)param_1, 7);
-    DayEnd_SetState(param_1 + 0xb0, (unsigned int *)&D_089BBBD8, 0);
+    DayEnd_SetState(param_1 + 0xb0, (unsigned int *)&DayEnd_LoadAssets_method, 0);
     return param_1;
 }
 }

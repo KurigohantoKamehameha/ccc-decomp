@@ -17,7 +17,7 @@
 extern "C" {
 int __record_needed_destruction(int *, int *);
 extern int g_MissionGlobalDtorNode;
-extern ScreenStateFunc D_089B7DB4;
+extern ScreenStateFunc Mission_NoState_method;
 extern const ScreenStateFunc Mission_UpdateMotion_method, Mission_Unload_method, Mission_Finish_method;
 extern const char s_interface_mission_mission_dat[1], s_interface_mission_mission_mot_mob[1],
     s_interface_mission_mission_txb[1], s_bg01[1], s_font01[1];
@@ -38,9 +38,9 @@ int Mission_IsDone(void)
 
 void Mission_Update(Mission *mission)
 {
-    Mission *m = ((Mission *)&mission->state);
-    Mission_CallState(m, mission);
-    if (Mission_IsState((ScreenState *)m, Mission_UpdateMotion_method))
+    Mission *state = ((Mission *)&mission->state);
+    Mission_CallState(state, mission);
+    if (Mission_IsState((ScreenState *)state, Mission_UpdateMotion_method))
         Layout_Update(&mission->layout);
     if (mission->finished == 1)
         Mission_Close();
@@ -161,8 +161,8 @@ void MissionGlobal_Dtor(void *p, int flag)
 
 ScreenState *MissionState_Ctor(ScreenState *screenState)
 {
-    screenState->current = D_089B7DB4;
-    screenState->previous = D_089B7DB4;
+    screenState->current = Mission_NoState_method;
+    screenState->previous = Mission_NoState_method;
     screenState->phase = 0;
     return screenState;
 }

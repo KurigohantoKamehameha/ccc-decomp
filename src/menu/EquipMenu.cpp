@@ -41,13 +41,13 @@ extern "C" {
 extern StateOf<EquipMenuParams> *EquipMenuState_Ctor(StateOf<EquipMenuParams> *s);
 extern int g_EquipMenuEqpHelp02Part;
 extern const char *g_EquipFontParts[13];
-extern const PartId D_089B51E4[13];
+extern const PartId g_EquipMenuParts[13];
 extern int g_EquipMenuPartsReady;
 extern const char *g_EquipMenuFont04Part;
 extern const char *g_EquipMenuFont05Part;
 extern const char *g_EquipMenuMpNoPart;
 extern char g_EquipDetailMpText[64];
-extern ScreenStateFunc D_089B50FC;
+extern ScreenStateFunc EquipMenu_NoState_method;
 extern const ScreenStateFunc EquipMenu_UpdateMain_method, EquipMenu_LoadPack_method, Equip_LoadAssets_method,
     EquipMenu_Finish_method, Equip_Unload_method;
 extern char s_pack_equip[1];
@@ -58,10 +58,10 @@ bool EquipMenu_Open(int a, int b)
 {
     if (!g_EquipMenu) {
         struct EquipMenu *equipMenu = 0;
-        struct EquipMenu *p = (struct EquipMenu *)Mem_New(2832);
-        if (p) {
-            EquipMenu_Ctor(p, a, b);
-            equipMenu = p;
+        struct EquipMenu *created = (struct EquipMenu *)Mem_New(2832);
+        if (created) {
+            EquipMenu_Ctor(created, a, b);
+            equipMenu = created;
         }
         g_EquipMenu = equipMenu;
     }
@@ -289,11 +289,11 @@ void EquipMenu_UpdateMain(EquipMenu *menu)
         p.startRow = menu->savedRow;
         if (!p.initialized.v) {
             Layout_Setup(&menu->layout, 0x413, 0x413, 0x132, 1, 1);
-            Layout_SetFlags(&menu->layout, (unsigned int)D_08A29364);
+            Layout_SetFlags(&menu->layout, (unsigned int)g_PartUseKeyOffsets);
             Pos2 v(0.0f, -2.0f);
             Layout_SetPartOffset(&menu->layout, 0x2A, (const Vec2 *)&v);
             for (unsigned int i = 0; i < 13; i++)
-                Layout_SetPartNamed(&menu->layout, D_089B51E4[i].name, D_089B51E4[i].id);
+                Layout_SetPartNamed(&menu->layout, g_EquipMenuParts[i].name, g_EquipMenuParts[i].id);
             if (g_EquipMenuPartsReady == 0) {
                 g_EquipMenuPartsReady = 1;
                 g_EquipFontParts[12] = g_EquipMenuEqpColonPart;
@@ -584,8 +584,8 @@ struct Texts {
 
 inline int Id(const EquipMenuParams *equipMenuParams)
 {
-    const EquipMenuParams *t = equipMenuParams;
-    return t->scroll;
+    const EquipMenuParams *params = equipMenuParams;
+    return params->scroll;
 }
 
 inline EquipMenuParams Cp(const EquipMenuParams *equipMenuParams)
@@ -676,8 +676,8 @@ void EquipMenu_DrawDetail(EquipMenu *equipMenu, EquipParam *equipParam)
 extern "C" {
 StateOf<EquipMenuParams> *EquipMenuState_Ctor(StateOf<EquipMenuParams> *s)
 {
-    s->state.current = D_089B50FC;
-    s->state.previous = D_089B50FC;
+    s->state.current = EquipMenu_NoState_method;
+    s->state.previous = EquipMenu_NoState_method;
     s->state.phase = 0;
     s->params.scroll = 0;
     s->params.row = 0;

@@ -48,7 +48,7 @@
 
 extern "C" {
 extern StateOf<SaveMenuParams> *SaveMenuState_Ctor(StateOf<SaveMenuParams> *s);
-extern ScreenStateFunc D_089B9070;
+extern ScreenStateFunc SaveMenu_NoState_method;
 extern const ScreenStateFunc SaveMenu_UpdateOpen_method, SaveMenu_Update_method, SaveMenu_LoadPack_method,
     SaveMenu_LoadAssets_method, SaveMenu_Unload_method, SaveMenu_ReleasePack_method, SaveMenu_Finish_method,
     SaveMenu_UpdateClose_method;
@@ -60,10 +60,10 @@ bool SaveMenu_Open(int kind, int first, int second)
 {
     if (!g_SaveMenu) {
         SaveMenu *saveMenu = 0;
-        SaveMenu *p = (SaveMenu *)Mem_New(0x2C0);
-        if (p) {
-            SaveMenu_Ctor(p, kind, first, second);
-            saveMenu = p;
+        SaveMenu *created = (SaveMenu *)Mem_New(0x2C0);
+        if (created) {
+            SaveMenu_Ctor(created, kind, first, second);
+            saveMenu = created;
         }
         g_SaveMenu = saveMenu;
         g_SaveMenuText.data = 0;
@@ -765,8 +765,8 @@ void SaveMenu_StaticInit(void)
 extern "C" {
 StateOf<SaveMenuParams> *SaveMenuState_Ctor(StateOf<SaveMenuParams> *s)
 {
-    s->state.current = D_089B9070;
-    s->state.previous = D_089B9070;
+    s->state.current = SaveMenu_NoState_method;
+    s->state.previous = SaveMenu_NoState_method;
     s->state.phase = 0;
     s->params.cursor = 0;
     s->params.f4 = 0;

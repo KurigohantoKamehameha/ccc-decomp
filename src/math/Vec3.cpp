@@ -7,21 +7,21 @@
 
 using namespace vec_ops_copy;
 
-void Vec3_RotateX(Vec3 *o, Vec3 *v, float a)
+void Vec3_RotateX(Vec3 *out, Vec3 *vector, float a)
 {
-    o->x = v->x;
-    o->y = v->y * Vfpu_Cosf(a) - v->z * Vfpu_Sinf(a);
-    o->z = v->y * Vfpu_Sinf(a) + v->z * Vfpu_Cosf(a);
+    out->x = vector->x;
+    out->y = vector->y * Vfpu_Cosf(a) - vector->z * Vfpu_Sinf(a);
+    out->z = vector->y * Vfpu_Sinf(a) + vector->z * Vfpu_Cosf(a);
 }
 
-void Vec3_RotateY(Vec3 *o, Vec3 *v, float a)
+void Vec3_RotateY(Vec3 *out, Vec3 *vector, float a)
 {
-    o->x = v->x * Vfpu_Cosf(a) + v->z * Vfpu_Sinf(a);
-    o->y = v->y;
-    o->z = v->z * Vfpu_Cosf(a) - v->x * Vfpu_Sinf(a);
+    out->x = vector->x * Vfpu_Cosf(a) + vector->z * Vfpu_Sinf(a);
+    out->y = vector->y;
+    out->z = vector->z * Vfpu_Cosf(a) - vector->x * Vfpu_Sinf(a);
 }
 
-void Vec3_RotateAxis(Vec3W *out, Vec3W *v, Vec3W *axis, float angle)
+void Vec3_RotateAxis(Vec3W *out, Vec3W *vector, Vec3W *axis, float angle)
 {
     Vec4 a;
     Vec4 rot;
@@ -35,8 +35,8 @@ void Vec3_RotateAxis(Vec3W *out, Vec3W *v, Vec3W *axis, float angle)
     a.z = axis->z;
     Vfpu_QuatFromAxisAngle(&rot, &a, angle);
     Vfpu_QuatConjugate(&inv, &rot);
-    len = Vfpu_Sqrtf(v->x * v->x + v->y * v->y + v->z * v->z);
-    Normalize(n, *v);
+    len = Vfpu_Sqrtf(vector->x * vector->x + vector->y * vector->y + vector->z * vector->z);
+    Normalize(n, *vector);
     t.x = n.x;
     t.y = n.y;
     t.z = n.z;
@@ -48,20 +48,20 @@ void Vec3_RotateAxis(Vec3W *out, Vec3W *v, Vec3W *axis, float angle)
     out->z = t.z * len;
 }
 
-float Vec3_GetPitch(Vec3 *v)
+float Vec3_GetPitch(Vec3 *vector)
 {
-    return sceVfpuScalarAtan2(-v->y, Vfpu_Sqrtf(v->x * v->x + v->z * v->z));
+    return sceVfpuScalarAtan2(-vector->y, Vfpu_Sqrtf(vector->x * vector->x + vector->z * vector->z));
 }
 
-float Vec3_GetYaw(Vec3 *v)
+float Vec3_GetYaw(Vec3 *vector)
 {
-    return sceVfpuScalarAtan2(v->x, v->z);
+    return sceVfpuScalarAtan2(vector->x, vector->z);
 }
 
-float Vec3_PitchDiff(Vec3WA *a, Vec3WA *b)
+float Vec3_PitchDiff(Vec3WA *from, Vec3WA *to)
 {
-    float x = Vec3_GetPitch((Vec3 *)a);
-    return Angle_AbsDiffRad(x, Vec3_GetPitch((Vec3 *)b));
+    float x = Vec3_GetPitch((Vec3 *)from);
+    return Angle_AbsDiffRad(x, Vec3_GetPitch((Vec3 *)to));
 }
 
 float Vec3_YawDiff(const void *a, const void *b)
@@ -72,12 +72,12 @@ float Vec3_YawDiff(const void *a, const void *b)
 
 void Vec3_NormalizeXZ(const void *in, void *out)
 {
-    const Vec3 *v = (const Vec3 *)in;
-    float scale = Vfpu_Sqrtf(v->x * v->x + v->z * v->z);
+    const Vec3 *vector = (const Vec3 *)in;
+    float scale = Vfpu_Sqrtf(vector->x * vector->x + vector->z * vector->z);
     if (scale != 0.0f)
         scale = 1.0f / scale;
-    float x = v->x * scale;
-    float z = v->z * scale;
+    float x = vector->x * scale;
+    float z = vector->z * scale;
     ((Vec3 *)out)->y = 0.0f;
     ((Vec3 *)out)->x = x;
     ((Vec3 *)out)->z = z;
@@ -103,24 +103,24 @@ void Vec3_GetNormalizedXZ(void *outArg, const void *inArg)
     *out = V(in->x * s, 0.0f, in->z * s, 0.0f);
 }
 
-Vec3 *Vec3_Transform(Vec3 *o, Mat4 *m, Vec3 *v)
+Vec3 *Vec3_Transform(Vec3 *out, Mat4 *matrix, Vec3 *vector)
 {
     struct Vec4 r, t;
-    t.x = v->x;
-    t.y = v->y;
-    t.z = v->z;
+    t.x = vector->x;
+    t.y = vector->y;
+    t.z = vector->z;
     t.w = 1.0f;
-    Vfpu_Mat4TransformVec4(&r, m, &t);
+    Vfpu_Mat4TransformVec4(&r, matrix, &t);
     if (r.w != 0.0f) {
-        o->x = r.x / r.w;
-        o->y = r.y / r.w;
-        o->z = r.z / r.w;
+        out->x = r.x / r.w;
+        out->y = r.y / r.w;
+        out->z = r.z / r.w;
     } else {
-        o->x = r.x;
-        o->y = r.y;
-        o->z = r.z;
+        out->x = r.x;
+        out->y = r.y;
+        out->z = r.z;
     }
-    return o;
+    return out;
 }
 
 float Vec3_LengthSq(Vec3 *p0)
@@ -128,26 +128,26 @@ float Vec3_LengthSq(Vec3 *p0)
     return (((p0->x * p0->x) + (p0->y * p0->y)) + (p0->z * p0->z));
 }
 
-float Vec3_Distance(Vec3 *a, Vec3 *b)
+float Vec3_Distance(Vec3 *from, Vec3 *to)
 {
-    return Vfpu_Sqrtf(Vec3_DistanceSq(a, b));
+    return Vfpu_Sqrtf(Vec3_DistanceSq(from, to));
 }
 
-float Vec3_DistanceSq(Vec3 *a, Vec3 *b)
+float Vec3_DistanceSq(Vec3 *from, Vec3 *to)
 {
     struct Vec3 d;
-    d.x = b->x - a->x;
-    d.y = b->y - a->y;
-    d.z = b->z - a->z;
+    d.x = to->x - from->x;
+    d.y = to->y - from->y;
+    d.z = to->z - from->z;
     return Vec3_LengthSq(&d);
 }
 
-Vec3 *Vec3_Set(Vec3 *v, float x, float y, float z)
+Vec3 *Vec3_Set(Vec3 *vector, float x, float y, float z)
 {
-    v->x = x;
-    v->y = y;
-    v->z = z;
-    return v;
+    vector->x = x;
+    vector->y = y;
+    vector->z = z;
+    return vector;
 }
 
 void *Vec3_Copy(void *out, void *in)
@@ -172,65 +172,65 @@ void *Vec3_CopyIfSet(void *d, const void *s)
     return ((T *)d);
 }
 
-void Vec3_Scale(int a, Vec3 *o, float arg2)
+void Vec3_Scale(int a, Vec3 *out, float arg2)
 {
     struct Vec4 t;
     struct Vec3 *new_var;
     struct Vec4 *new_var2;
     Vfpu_Vec3Scale(&t, (const void *)a, arg2);
     new_var2 = &t;
-    new_var = o;
+    new_var = out;
     new_var->x = t.x;
-    o->y = (*new_var2).y;
-    o->z = (*new_var2).z;
+    out->y = (*new_var2).y;
+    out->z = (*new_var2).z;
 }
 
-void Vec3_Add(int a, Vec3 *o, void *arg2)
+void Vec3_Add(int a, Vec3 *out, void *arg2)
 {
     struct Vec4 t;
     struct Vec3 *new_var;
     struct Vec4 *new_var2;
     Vfpu_Vec3Add(&t, (const void *)a, arg2);
     new_var2 = &t;
-    new_var = o;
+    new_var = out;
     new_var->x = t.x;
-    o->y = (*new_var2).y;
-    o->z = (*new_var2).z;
+    out->y = (*new_var2).y;
+    out->z = (*new_var2).z;
 }
 
-void Vec3_Sub(int a, Vec3 *o, void *arg2)
+void Vec3_Sub(int a, Vec3 *out, void *arg2)
 {
     struct Vec4 t;
     struct Vec3 *new_var;
     struct Vec4 *new_var2;
     Vfpu_Vec3Sub(&t, (const void *)a, arg2);
     new_var2 = &t;
-    new_var = o;
+    new_var = out;
     new_var->x = t.x;
-    o->y = (*new_var2).y;
-    o->z = (*new_var2).z;
+    out->y = (*new_var2).y;
+    out->z = (*new_var2).z;
 }
 
-Vec3W *Vec3_AddTo(Vec3W *a, Vec3W *b)
+Vec3W *Vec3_AddTo(Vec3W *from, Vec3W *to)
 {
     struct Vec3W r, t;
-    Vfpu_Vec3Add(&t, a, b);
+    Vfpu_Vec3Add(&t, from, to);
     r.x = t.x;
     r.y = t.y;
     r.z = t.z;
-    *a = r;
-    return a;
+    *from = r;
+    return from;
 }
 
-void Vec3_Normalize(int a, Vec3 *o)
+void Vec3_Normalize(int a, Vec3 *out)
 {
     struct Vec4 t;
     struct Vec3 *new_var;
     struct Vec4 *new_var2;
     Vfpu_Vec3Normalize(&t, (const void *)a);
     new_var2 = &t;
-    new_var = o;
+    new_var = out;
     new_var->x = t.x;
-    o->y = (*new_var2).y;
-    o->z = (*new_var2).z;
+    out->y = (*new_var2).y;
+    out->z = (*new_var2).z;
 }

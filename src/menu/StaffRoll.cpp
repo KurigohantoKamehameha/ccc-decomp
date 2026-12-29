@@ -34,10 +34,10 @@ bool StaffRoll_Open(void)
 {
     if (!g_StaffRoll) {
         struct StaffRoll *staffRoll = 0;
-        struct StaffRoll *p = (struct StaffRoll *)Mem_New(0x150);
-        if (p) {
-            StaffRoll_Ctor(p);
-            staffRoll = p;
+        struct StaffRoll *created = (struct StaffRoll *)Mem_New(0x150);
+        if (created) {
+            StaffRoll_Ctor(created);
+            staffRoll = created;
         }
         g_StaffRoll = staffRoll;
     }
@@ -210,12 +210,12 @@ void StaffRoll_LoadAssets(StaffRoll *roll)
         StaffRoll_SetPhase(&roll->state, 1);
         break;
     case 1:
-        Layout *l = &roll->layout;
-        Layout_Setup(l, 0x446, 0x445, 0x196, 1, 1);
-        Layout_PlayMotion(l, roll->page[g_StaffRollMotionsA], 1, 0);
-        Layout *m = &roll->layoutB0;
-        Layout_Setup(m, 0x449, 0x445, 0x196, 1, 1);
-        Layout_PlayMotion(m, roll->page[g_StaffRollMotionsB], 1, 0);
+        Layout *pageLayout = &roll->layout;
+        Layout_Setup(pageLayout, 0x446, 0x445, 0x196, 1, 1);
+        Layout_PlayMotion(pageLayout, roll->page[g_StaffRollMotionsA], 1, 0);
+        Layout *rollLayout = &roll->layoutB0;
+        Layout_Setup(rollLayout, 0x449, 0x445, 0x196, 1, 1);
+        Layout_PlayMotion(rollLayout, roll->page[g_StaffRollMotionsB], 1, 0);
         for (unsigned int i = 0; i < 7; i++) {
             if (roll->frame == g_StaffRollEffects[i].frame && !roll->effectCount[roll->effects]) {
                 roll->effectCount[roll->effects] = EffectSystem_Create(g_StaffRollEffects[i].id, 1);

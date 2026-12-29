@@ -89,7 +89,7 @@
 08806764	Level_GetNextExp	chara
 08806790	Day_Advance	chara
 088067CC	Day_Set	chara
-08806800	func_08806800	chara
+08806800	Day_RequestReload	chara
 0880682C	Day_RequestNext	chara
 088068B4	Save_SnapshotParams	chara
 08806928	MessageSpeed_GetRates	chara
@@ -548,7 +548,7 @@
 08821DB8	CharaId_IsMaster	?
 08821DD8	CharaId_IsNpc	?
 08821E1C	CharaId_IsServantModel	?
-08821E40	func_08821E40	?
+08821E40	CharaId_IsSilentServant	?
 08821E64	CharaId_IsEnemy	?
 08821E98	Party_IsDown	?
 08821F2C	CharaId_GetBase	?

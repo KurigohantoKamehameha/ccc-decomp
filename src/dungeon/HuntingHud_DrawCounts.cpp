@@ -22,10 +22,10 @@ int Var_Get(int);
 static inline int Kind()
 {
     for (unsigned int i = 0; i < 1; i++)
-        if (D_089BBFF0[i] != -1 && D_089BBFF0[i] == g_GameState.area)
+        if (g_HuntingAreas[i] != -1 && g_HuntingAreas[i] == g_GameState.area)
             return 1;
     for (unsigned int k = 0; k < 1; k++)
-        if (D_089BBFF4[k] != -1 && D_089BBFF4[k] == g_GameState.area)
+        if (g_HuntingAreas2[k] != -1 && g_HuntingAreas2[k] == g_GameState.area)
             return 2;
     return 0;
 }

@@ -7,8 +7,8 @@
 extern "C" {
 extern float func_089896DC(float, float);
 extern float sqrtf(float);
-extern struct Vec3 D_08B6C478;
-extern char D_08A29A60[1];
+extern struct Vec3 g_AngleAxis;
+extern char g_AngleAxisDtorNode[1];
 extern void __record_needed_destruction(void *);
 }
 
@@ -54,7 +54,7 @@ float Angle_GetPitch(float x, float y, float z)
 
 void Angle_InitGlobal(void)
 {
-    D_08A29A58 = 180.0f;
+    AngleHalfCircle = 180.0f;
 }
 
 float Angle_GetLength(float x, float y, float z)
@@ -65,10 +65,10 @@ float Angle_GetLength(float x, float y, float z)
 void Angle_InitGlobalAxis(void)
 {
     float z = -1.0f;
-    D_08B6C478.x = 0.0f;
-    D_08B6C478.y = 0.0f;
-    D_08B6C478.z = z;
-    __record_needed_destruction(D_08A29A60);
+    g_AngleAxis.x = 0.0f;
+    g_AngleAxis.y = 0.0f;
+    g_AngleAxis.z = z;
+    __record_needed_destruction(g_AngleAxisDtorNode);
 }
 
 float Angle_AbsDiffRad(float a, float b)

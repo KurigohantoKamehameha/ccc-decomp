@@ -8,8 +8,8 @@
 #include "game/sound_globals.h"
 
 extern "C" {
-extern const ScreenStateFunc D_089BBBC0;
-extern const ScreenStateFunc D_089BBBE0;
+extern const ScreenStateFunc DayEnd_UpdateOpen_method;
+extern const ScreenStateFunc DayEnd_Unload_method;
 
 extern int g_DayEndPos[2];
 
@@ -21,10 +21,10 @@ void DayEnd_LoadAssets(DayEnd *dayEnd)
         if (LayoutRes_Load("interface/dayend/dayend.dat", 0x43D, (void *)1) == 0 ||
             ResTable_Add("interface/dayend/dayend_mot.mob", 0x43D) == 0 ||
             TexBank_Load("interface/dayend/dayend.txb", 0x271, 0) == 0) {
-            DayEnd_SetState((ScreenState *)&dayEnd->state, D_089BBBE0, 0);
+            DayEnd_SetState((ScreenState *)&dayEnd->state, DayEnd_Unload_method, 0);
         } else {
             Sound_LoadBank((Sound *)g_Sound, 7);
-            DayEnd_SetState((ScreenState *)&dayEnd->state, D_089BBBC0, 0);
+            DayEnd_SetState((ScreenState *)&dayEnd->state, DayEnd_UpdateOpen_method, 0);
         }
     }
 }

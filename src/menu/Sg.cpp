@@ -46,7 +46,7 @@
 extern "C" {
 extern char g_SgDatPath[];
 extern char g_SgTxbPath[];
-extern const char D_089B9BF4[1];
+extern const char s_sg_unknown_name[1];
 extern const char *g_SgSelect00Part;
 extern const char *g_SgCursol00Part;
 extern const char *g_SgFont00Part;
@@ -55,10 +55,10 @@ extern const char *g_SgProfileParts[10];
 extern const char *g_SgProfileFontParts[11];
 extern const char *g_SgProfileUnderParts[11];
 extern const char *g_SgProfileTitleParts[11];
-extern int D_08A2E070;
-extern int D_08A2E074;
-extern Pos2W D_08A2E080;
-extern Pos2W D_08A2E090;
+extern int g_SgProfileScaleReady;
+extern int g_SgProfileTextSizeReady;
+extern Pos2W g_SgProfileScale;
+extern Pos2W g_SgProfileTextSize;
 Pos2W Vfpu_Vec2Add(const Pos2W *, const Pos2W *);
 Pos2W Vfpu_Vec2Sub(const Pos2W *, const Pos2W *);
 void Layout_DrawTextNamed(void *, const char *, Pos2W *, const char *, Pos2W *, int, int, int, int);
@@ -68,7 +68,7 @@ int MenuInput_IsCrossPressed(unsigned int);
 bool MenuInput_IsCirclePressed(int);
 int MenuInput_SelectUpDownWrap(SgParams *, int, int);
 extern Vec2 g_SgTextSize;
-extern ScreenStateFunc D_089B9B44;
+extern ScreenStateFunc Sg_NoState_method;
 extern char s_ssg_s_dat[], s_interface_sg[], s_ssg_s_txb[], s_pack_sg[1], s_pack_sg_pak[], s_profile[1], s_sg01_a[1],
     s_sg02_a[1], s_sg03_a[1], s_sg04_a[1], s_pack_sg_chr_kia[1], s_pack_sg_chr_ksk[1], s_pack_sg_chr_ner[1],
     s_pack_sg_chr_emi[1], s_pack_sg_chr_tam[1], s_pack_sg_chr_gil[1], s_pack_sg_chr_mll[1], s_pack_sg_chr_eli[1],
@@ -167,18 +167,18 @@ void Sg_Start(void)
 {
     if (g_Sg) {
         SgParams p;
-        struct Sg *o = g_Sg;
-        p.entry = o->params.entry;
-        p.menuRow = o->params.menuRow;
-        p.voiceRow = o->params.voiceRow;
-        p.scroll = o->params.scroll;
-        p.textPage = o->params.textPage;
-        p.started = o->params.started;
-        p.finished = o->params.finished;
-        p.f16 = o->params.f16;
-        p.imageShown = o->params.imageShown;
+        struct Sg *sg = g_Sg;
+        p.entry = sg->params.entry;
+        p.menuRow = sg->params.menuRow;
+        p.voiceRow = sg->params.voiceRow;
+        p.scroll = sg->params.scroll;
+        p.textPage = sg->params.textPage;
+        p.started = sg->params.started;
+        p.finished = sg->params.finished;
+        p.f16 = sg->params.f16;
+        p.imageShown = sg->params.imageShown;
         p.started = 1;
-        Sg_SetParam(((char *)&o->state), &p);
+        Sg_SetParam(((char *)&sg->state), &p);
     }
 }
 
@@ -239,15 +239,15 @@ void Sg_UpdateMain(Sg *sg)
 
 void Sg_UpdateClose(void *oArg)
 {
-    Sg *o = (Sg *)oArg;
-    switch (o->state.phase) {
+    Sg *sg = (Sg *)oArg;
+    switch (sg->state.phase) {
     case 0:
-        Layout_PlayMotion(&o->layout, 5, 0, 0);
-        Sg_SetPhase(&o->state, 1);
+        Layout_PlayMotion(&sg->layout, 5, 0, 0);
+        Sg_SetPhase(&sg->state, 1);
         break;
     case 1:
-        if (Layout_IsMotionStop(&o->layout))
-            Sg_SetState(&o->state, Sg_Unload_method, 0);
+        if (Layout_IsMotionStop(&sg->layout))
+            Sg_SetState(&sg->state, Sg_Unload_method, 0);
         break;
     }
 }
@@ -312,14 +312,14 @@ struct Entry {
     int x;
 };
 
-inline int ItemAt(Sg *s, int j)
+inline int ItemAt(Sg *sg, int j)
 {
-    return ((int *)&s->entryImages)[j];
+    return ((int *)&sg->entryImages)[j];
 }
 
-inline int ItemC(const Sg *s, int j)
+inline int ItemC(const Sg *sg, int j)
 {
-    return ((int *)&s->entryImages)[j];
+    return ((int *)&sg->entryImages)[j];
 }
 
 inline int &ItemR(Sg *s, int j)
@@ -327,16 +327,16 @@ inline int &ItemR(Sg *s, int j)
     return ((int *)&s->entryImages)[j];
 }
 
-inline int ItemU(Sg *s, unsigned int j)
+inline int ItemU(Sg *sg, unsigned int j)
 {
-    return ((int *)&s->entryImages)[j];
+    return ((int *)&sg->entryImages)[j];
 }
 
 void Sg_SetupListParts(Sg *sg)
 {
     const int last = 8;
     for (unsigned int i = 0; i < 10; i++)
-        Layout_SetPartNamed(&sg->layout, ((const Entry *)D_089B9518)[i].name, 0x2580001);
+        Layout_SetPartNamed(&sg->layout, ((const Entry *)g_SgListParts)[i].name, 0x2580001);
     {
         int k = 0;
         int j = 0;
@@ -349,7 +349,7 @@ void Sg_SetupListParts(Sg *sg)
                 int q = j;
                 int v = ((int *)&sg->entryImages)[q];
                 if (v != 0x2580018) {
-                    Layout_SetPartNamed(&sg->layout, ((const Entry *)D_089B9518)[last - k].name, v);
+                    Layout_SetPartNamed(&sg->layout, ((const Entry *)g_SgListParts)[last - k].name, v);
                     k++;
                 }
                 j++;
@@ -359,7 +359,7 @@ void Sg_SetupListParts(Sg *sg)
     IntRing_NewOrFail(&sg->rings[2], 10);
     for (unsigned int i = 0; i < 10; i++) {
         int v = -1;
-        Layout_GetPartImageNamed(&sg->layout, ((const Entry *)D_089B9518)[i].name, &v);
+        Layout_GetPartImageNamed(&sg->layout, ((const Entry *)g_SgListParts)[i].name, &v);
         IntRing_Set(&sg->rings[2], &v, i);
     }
     IntRing_NewOrFail(&sg->rings[3], 9);
@@ -389,7 +389,7 @@ void Sg_RefreshListParts(Sg *sg)
     for (i = 0; i < 10; i++) {
         int v = -1;
         if (IntRing_Get(&sg->rings[2], &v, i)) {
-            new_var = ((RefreshListPartsView *)D_089B9518)[i].a;
+            new_var = ((RefreshListPartsView *)g_SgListParts)[i].a;
             Layout_SetPartNamed(&sg->layout, (const char *)new_var, v);
         }
     }
@@ -416,7 +416,7 @@ void Sg_RefreshUnlockedList(Sg *screen)
     for (i = 0; i < 8; ++i) {
         int id = 0;
         if (IntRing_Get(&screen->rings[3], &id, i + 1)) {
-            const char *part = D_089B9518[i + 1][0];
+            const char *part = g_SgListParts[i + 1][0];
             int value = Sg_GetEntryImage(screen, id);
             Layout_SetPartNamed(&screen->layout, part, value);
         }
@@ -469,7 +469,7 @@ void Sg_RotateListForward(Sg *sg)
     IntRing_RotateForward((IntRing *)((int *)sg->rings));
     IntRing_RotateForward((IntRing *)((int *)&sg->rings[1]));
     iVar2 = 0;
-    ppuVar1 = (unsigned char **)&D_089B9518;
+    ppuVar1 = (unsigned char **)&g_SgListParts;
     do {
         puVar3 = *ppuVar1;
         local_20 = 0xffffffff;
@@ -490,7 +490,7 @@ void Sg_RotateListBack(Sg *sg)
     IntRing_RotateBack((IntRing *)((int *)sg->rings));
     IntRing_RotateBack((IntRing *)((int *)&sg->rings[1]));
     iVar2 = 0;
-    ppuVar1 = (unsigned char **)&D_089B9518;
+    ppuVar1 = (unsigned char **)&g_SgListParts;
     do {
         puVar3 = *ppuVar1;
         local_20 = 0xffffffff;
@@ -704,8 +704,8 @@ int Sg_GetEntryImage(Sg *sg, int k)
 
 int Sg_GetSelectedUnlockedIndex(Sg *sg)
 {
-    SgParams *p = (&sg->params);
-    unsigned k = p->entry;
+    SgParams *sgParams = (&sg->params);
+    unsigned k = sgParams->entry;
     if ((int)k < 0)
         return 9;
     unsigned n = 0;
@@ -721,8 +721,8 @@ int Sg_GetSelectedUnlockedIndex(Sg *sg)
 
 int Sg_GetSelectedEntry(Sg *sg)
 {
-    SgParams *p = (&sg->params);
-    unsigned k = p->entry;
+    SgParams *sgParams = (&sg->params);
+    unsigned k = sgParams->entry;
     if ((int)k < 0)
         return 9;
     unsigned n = 0;
@@ -988,15 +988,15 @@ inline Pos2W Sub(const Pos2W &a, const Pos2W &b)
     return r;
 }
 
-inline Info GetInfo(SgView *s)
+inline Info GetInfo(SgView *sg)
 {
-    return s->info;
+    return sg->info;
 }
 
-inline void SetCol(Ind *d, LayoutColor c)
+inline void SetCol(Ind *indicator, LayoutColor c)
 {
-    for (int i = 0; i < d->count; i++)
-        Layout_SetPartColor((Layout *)d, i, c);
+    for (int i = 0; i < indicator->count; i++)
+        Layout_SetPartColor((Layout *)indicator, i, c);
 }
 
 inline void SetPos(Ind *d, const Pos2W &v)
@@ -1115,7 +1115,7 @@ void Sg_DrawProfile(SgView *screen)
             if (cur.c == i)
                 col = 0xFF001D47;
             const char *nm = g_SgProfileFontParts[i];
-            const char *t = D_089B9BF4;
+            const char *t = s_sg_unknown_name;
             const char *g = (const char *)Sg_FindEntryText((int)screen, i);
             if (g)
                 t = g;
@@ -1126,15 +1126,15 @@ void Sg_DrawProfile(SgView *screen)
             Layout_DrawTextNamed(&screen->l1, nm, &size, t, &p, 16, 3, col, 1);
         }
         Info *in = &screen->info;
-        if (!D_08A2E070) {
-            D_08A2E070 = 1;
-            D_08A2E080.x = 1.0f;
-            D_08A2E080.y = 1.0f;
+        if (!g_SgProfileScaleReady) {
+            g_SgProfileScaleReady = 1;
+            g_SgProfileScale.x = 1.0f;
+            g_SgProfileScale.y = 1.0f;
         }
-        if (!D_08A2E074) {
-            D_08A2E074 = 1;
-            D_08A2E090.x = g_DefaultTextSize;
-            D_08A2E090.y = g_DefaultTextSize;
+        if (!g_SgProfileTextSizeReady) {
+            g_SgProfileTextSizeReady = 1;
+            g_SgProfileTextSize.x = g_DefaultTextSize;
+            g_SgProfileTextSize.y = g_DefaultTextSize;
         }
         const char *n1 = s_font_00_7;
         const char *n2 = s_font_01_2;
@@ -1146,10 +1146,10 @@ void Sg_DrawProfile(SgView *screen)
             const char *body = screen->texts[0].body;
             Pos2W p(0.0f, 0.0f);
             Layout_GetPartPos(&screen->l2, Layout_FindPart(&screen->l2, (int)n2), (Vec2 *)&p);
-            p.y -= in->d * D_08A2E090.y;
+            p.y -= in->d * g_SgProfileTextSize.y;
             LayoutColor k = Layout_GetPartColorNamed(&screen->l2, n2);
-            Text_DrawFormattedVec(
-                (const Vec2 *)&p, (const Vec2 *)&D_08A2E080, (const Vec2 *)&D_08A2E090, body, 28, k.word, 1, 14, 0);
+            Text_DrawFormattedVec((const Vec2 *)&p, (const Vec2 *)&g_SgProfileScale, (const Vec2 *)&g_SgProfileTextSize,
+                body, 28, k.word, 1, 14, 0);
             ScrollBar_SetBarColor((ScrollBar *)screen->scrollBar, k.word);
             ScrollBar_Draw((ScrollBar *)screen->scrollBar);
             Gfx_PushScreenScissor(1, 14);
@@ -1160,10 +1160,10 @@ void Sg_DrawProfile(SgView *screen)
             const char *body = screen->texts[1].body;
             Pos2W p(0.0f, 0.0f);
             Layout_GetPartPos(&screen->l2, Layout_FindPart(&screen->l2, (int)n2), (Vec2 *)&p);
-            p.y -= in->d * D_08A2E090.y;
+            p.y -= in->d * g_SgProfileTextSize.y;
             LayoutColor k = Layout_GetPartColorNamed(&screen->l2, n2);
-            Text_DrawFormattedVec(
-                (const Vec2 *)&p, (const Vec2 *)&D_08A2E080, (const Vec2 *)&D_08A2E090, body, 28, k.word, 1, 14, 0);
+            Text_DrawFormattedVec((const Vec2 *)&p, (const Vec2 *)&g_SgProfileScale, (const Vec2 *)&g_SgProfileTextSize,
+                body, 28, k.word, 1, 14, 0);
             ScrollBar_SetBarColor((ScrollBar *)screen->scrollBar, k.word);
             ScrollBar_Draw((ScrollBar *)screen->scrollBar);
             Gfx_PushScreenScissor(1, 14);
@@ -1175,10 +1175,10 @@ void Sg_DrawProfile(SgView *screen)
             const char *body = screen->texts[2].body;
             Pos2W p(0.0f, 0.0f);
             Layout_GetPartPos(&screen->l2, Layout_FindPart(&screen->l2, (int)n2), (Vec2 *)&p);
-            p.y -= in->d * D_08A2E090.y;
+            p.y -= in->d * g_SgProfileTextSize.y;
             LayoutColor k = Layout_GetPartColorNamed(&screen->l2, n2);
-            Text_DrawFormattedVec(
-                (const Vec2 *)&p, (const Vec2 *)&D_08A2E080, (const Vec2 *)&D_08A2E090, body, 28, k.word, 1, 14, 0);
+            Text_DrawFormattedVec((const Vec2 *)&p, (const Vec2 *)&g_SgProfileScale, (const Vec2 *)&g_SgProfileTextSize,
+                body, 28, k.word, 1, 14, 0);
             ScrollBar_SetBarColor((ScrollBar *)screen->scrollBar, k.word);
             ScrollBar_Draw((ScrollBar *)screen->scrollBar);
             Gfx_PushScreenScissor(1, 14);
@@ -1190,10 +1190,10 @@ void Sg_DrawProfile(SgView *screen)
             const char *body = screen->texts[3].body;
             Pos2W p(0.0f, 0.0f);
             Layout_GetPartPos(&screen->l2, Layout_FindPart(&screen->l2, (int)n2), (Vec2 *)&p);
-            p.y -= in->d * D_08A2E090.y;
+            p.y -= in->d * g_SgProfileTextSize.y;
             LayoutColor k = Layout_GetPartColorNamed(&screen->l2, n2);
-            Text_DrawFormattedVec(
-                (const Vec2 *)&p, (const Vec2 *)&D_08A2E080, (const Vec2 *)&D_08A2E090, body, 28, k.word, 1, 14, 0);
+            Text_DrawFormattedVec((const Vec2 *)&p, (const Vec2 *)&g_SgProfileScale, (const Vec2 *)&g_SgProfileTextSize,
+                body, 28, k.word, 1, 14, 0);
             ScrollBar_SetBarColor((ScrollBar *)screen->scrollBar, k.word);
             ScrollBar_Draw((ScrollBar *)screen->scrollBar);
             Gfx_PushScreenScissor(1, 14);
@@ -1274,11 +1274,11 @@ void Sg_LoadAssets(Sg *menu)
     }
 }
 
-inline void Finish(Sg *s, SgParams *cur, void *asset)
+inline void Finish(Sg *sg, SgParams *cur, void *asset)
 {
-    if (SgAsset_IsLoaded(&s->asset)) {
+    if (SgAsset_IsLoaded(&sg->asset)) {
         if (!cur->imageShown) {
-            Layout_SetPartNamed(&s->layout, s_chr_img, s->asset.bank << 16);
+            Layout_SetPartNamed(&sg->layout, s_chr_img, sg->asset.bank << 16);
             cur->imageShown = 1;
         }
     } else {
@@ -1460,8 +1460,8 @@ void Sg_StaticInit(void)
 extern "C" {
 StateOf<SgParams> *SgState_Ctor(StateOf<SgParams> *s)
 {
-    s->state.current = D_089B9B44;
-    s->state.previous = D_089B9B44;
+    s->state.current = Sg_NoState_method;
+    s->state.previous = Sg_NoState_method;
     s->state.phase = 0;
     s->params.entry = 0;
     s->params.menuRow = 0;

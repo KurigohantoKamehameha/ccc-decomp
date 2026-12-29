@@ -187,10 +187,10 @@ void CharaPack_Spawn(int a, int b, int character, int kind, int f, int g, unsign
     unsigned char s, unsigned char t)
 {
     for (int x = 0; x < 50; x++) {
-        CharaPackEntry *e = (CharaPackEntry *)&g_CharaPackEntries[x];
-        if (e->fields.data == 0) {
-            CharaPackEntry_Setup((CharaPackInfo *)e, a, b, character, kind, f, g, h, i, j, k, variant, m, spawn, o, p,
-                immediate, skipPack, s, t);
+        CharaPackEntry *entry = (CharaPackEntry *)&g_CharaPackEntries[x];
+        if (entry->fields.data == 0) {
+            CharaPackEntry_Setup((CharaPackInfo *)entry, a, b, character, kind, f, g, h, i, j, k, variant, m, spawn, o,
+                p, immediate, skipPack, s, t);
             break;
         }
     }
@@ -295,9 +295,9 @@ void CharaPack_UnloadByCharaId(int id)
 {
     int i;
     for (i = 0; i < 50; i++) {
-        struct CharaPackInfo *e = &((CharaPackInfo *)g_CharaPackEntries)[i];
-        if (e->data && e->secondaryId == id)
-            CharaPack_Release((CharaPackView *)e);
+        struct CharaPackInfo *charaPackInfo = &((CharaPackInfo *)g_CharaPackEntries)[i];
+        if (charaPackInfo->data && charaPackInfo->secondaryId == id)
+            CharaPack_Release((CharaPackView *)charaPackInfo);
     }
 }
 
@@ -354,9 +354,9 @@ struct SetAliasByIdE {
 void CharaPack_SetAliasById(int id, int *a)
 {
     for (int i = 0; i < 50; i++) {
-        struct SetAliasByIdE *e = (SetAliasByIdE *)&g_CharaPackEntries[i];
-        if (e->used && (e->id == id)) {
-            CharaPackEntry_SetAlias((CharaPackInfo *)e, (const char *)a);
+        struct SetAliasByIdE *entry = (SetAliasByIdE *)&g_CharaPackEntries[i];
+        if (entry->used && (entry->id == id)) {
+            CharaPackEntry_SetAlias((CharaPackInfo *)entry, (const char *)a);
             do {
             } while (0);
             return;

@@ -33,14 +33,12 @@
 #include "game/vec.h"
 
 extern "C" {
-extern const ScreenStateFunc D_089BC778;
-extern const ScreenStateFunc D_089BC790;
-extern const ScreenStateFunc D_089BC798;
-extern int D_08A294CC[7];
-extern int D_089BC9C8[7];
-extern int D_089BC9E4[7];
-extern const char *D_08A294E8[7];
-extern const ScreenStateFunc DungeonSelect_LoadAssets_method, DungeonSelect_UpdateIntro_method,
+extern int g_DungeonSelectFloorParts[7];
+extern int g_DungeonSelectOpenImages[7];
+extern int g_DungeonSelectLockedImages[7];
+extern const char *g_DungeonSelectChapterParts[7];
+extern const ScreenStateFunc DungeonSelect_LoadPack_method, DungeonSelect_ReleasePack_method,
+    DungeonSelect_CommitSelection_method, DungeonSelect_LoadAssets_method, DungeonSelect_UpdateIntro_method,
     DungeonSelect_UpdateSelect_method;
 }
 
@@ -48,10 +46,10 @@ bool DungeonSelect_Open(void)
 {
     if (!g_DungeonSelect) {
         struct DungeonSelect *dungeonSelect = 0;
-        struct DungeonSelect *p = (struct DungeonSelect *)Mem_New(0x320);
-        if (p) {
-            DungeonSelect_Ctor(p);
-            dungeonSelect = p;
+        struct DungeonSelect *created = (struct DungeonSelect *)Mem_New(0x320);
+        if (created) {
+            DungeonSelect_Ctor(created);
+            dungeonSelect = created;
         }
         g_DungeonSelect = dungeonSelect;
     }
@@ -114,7 +112,7 @@ DungeonSelect *DungeonSelect_Ctor(DungeonSelect *dungeonSelect)
     GameState_Set(1);
     Task_AddChild((Task *)g_RootTask, (Task *)dungeonSelect);
     Task_SetPriority((Task *)dungeonSelect, 7);
-    DungeonSelect_SetState((ScreenState *)dungeonSelect->state, D_089BC778, 0);
+    DungeonSelect_SetState((ScreenState *)dungeonSelect->state, DungeonSelect_LoadPack_method, 0);
     return dungeonSelect;
 }
 
@@ -164,7 +162,7 @@ void DungeonSelect_LoadAssets(DungeonSelect *dungeonSelect)
             LayoutRes_Load("interface/dungeonselect/dun_sel_01.dat", 0x42F, (void *)1) == 0 ||
             ResTable_Add("interface/dungeonselect/dun_sel_mot.mob", 0x42E) == 0 ||
             TexBank_Load("interface/dungeonselect/dungeon_select.txb", 0x26C, 0) == 0) {
-            DungeonSelect_SetState((ScreenState *)dungeonSelect->state, D_089BC788, 0);
+            DungeonSelect_SetState((ScreenState *)dungeonSelect->state, DungeonSelect_Unload_method, 0);
             break;
         }
         if (LayoutRes_CenterScripts(0x42E) != 0 && LayoutRes_CenterScripts(0x42F) != 0) {
@@ -172,7 +170,7 @@ void DungeonSelect_LoadAssets(DungeonSelect *dungeonSelect)
             DungeonSelect_SetPhase((DungeonSelect *)dungeonSelect->state, 1);
             break;
         }
-        DungeonSelect_SetState((ScreenState *)dungeonSelect->state, D_089BC788, 0);
+        DungeonSelect_SetState((ScreenState *)dungeonSelect->state, DungeonSelect_Unload_method, 0);
         return;
     case 1: {
         unsigned int size = 0;
@@ -183,7 +181,7 @@ void DungeonSelect_LoadAssets(DungeonSelect *dungeonSelect)
             dungeonSelect->entryCount = size / 0x90;
             DungeonSelect_SetState((ScreenState *)dungeonSelect->state, DungeonSelect_UpdateIntro_method, 0);
         } else {
-            DungeonSelect_SetState((ScreenState *)dungeonSelect->state, D_089BC788, 0);
+            DungeonSelect_SetState((ScreenState *)dungeonSelect->state, DungeonSelect_Unload_method, 0);
         }
         break;
     }
@@ -205,7 +203,7 @@ void DungeonSelect_UpdateOpen(DungeonSelect *menu)
         break;
     case 1:
         if (Layout_IsMotionStop(&menu->background) && Layout_IsMotionStop(&menu->main))
-            DungeonSelect_SetState((ScreenState *)menu->state, D_089BC788, 0);
+            DungeonSelect_SetState((ScreenState *)menu->state, DungeonSelect_Unload_method, 0);
         break;
     }
 }
@@ -220,13 +218,13 @@ void DungeonSelect_Unload(DungeonSelect *dungeonSelect)
     ResTable_Remove(0x42E);
     LayoutRes_Unload(0x42F);
     LayoutRes_Unload(0x42E);
-    DungeonSelect_SetState((ScreenState *)dungeonSelect->state, D_089BC790, 0);
+    DungeonSelect_SetState((ScreenState *)dungeonSelect->state, DungeonSelect_ReleasePack_method, 0);
 }
 
 void DungeonSelect_ReleasePack(int p0)
 {
     Pak_Release((int)(("pack/dungeon_select.pak")));
-    DungeonSelect_SetState((ScreenState *)(p0 + 272), D_089BC798, 0);
+    DungeonSelect_SetState((ScreenState *)(p0 + 272), DungeonSelect_CommitSelection_method, 0);
 }
 
 struct V {
@@ -250,7 +248,7 @@ typedef struct Ent {
 } Ent;
 
 extern "C" {
-extern Ent D_089BC828[1];
+extern Ent g_DungeonSelectFloorImages[1];
 }
 
 void DungeonSelect_RefreshFloors(char *o, int sel)
@@ -265,15 +263,15 @@ void DungeonSelect_RefreshFloors(char *o, int sel)
         start = -pad;
         pad = 0;
     }
-    Layout_SetPartNamed((Layout *)(o + 0xB0), "floor_name", D_089BC828[sel].b);
+    Layout_SetPartNamed((Layout *)(o + 0xB0), "floor_name", g_DungeonSelectFloorImages[sel].b);
     for (i = 0; i < 7; i++) {
-        int w = D_08A294CC[i];
+        int w = g_DungeonSelectFloorParts[i];
         if (!DungeonSelect_GetFloor((DungeonSelect *)o, start))
             Layout_ClearPartImageNamed((Layout *)(o + 0xB0), (const char *)w);
         else if ((int)i < pad)
             Layout_ClearPartImageNamed((Layout *)(o + 0xB0), (const char *)w);
         else if ((unsigned int)start < 20) {
-            Layout_SetPartNamed((Layout *)(o + 0xB0), (const char *)w, D_089BC828[start].a);
+            Layout_SetPartNamed((Layout *)(o + 0xB0), (const char *)w, g_DungeonSelectFloorImages[start].a);
             start++;
         } else
             Layout_ClearPartImageNamed((Layout *)(o + 0xB0), (const char *)w);
@@ -285,11 +283,11 @@ void DungeonSelect_ShowChapterParts(DungeonSelect *dungeonSelect, int chapter)
     if (chapter >= 0 && (unsigned int)chapter < 7) {
         int maxChapter = DungeonSelect_GetMaxChapter((DungeonSelect *)dungeonSelect);
         for (int i = 0; (unsigned int)i < 7; i++) {
-            Layout_ClearPartImageNamed(&dungeonSelect->background, D_08A294E8[i]);
-            int image = D_089BC9E4[i];
+            Layout_ClearPartImageNamed(&dungeonSelect->background, g_DungeonSelectChapterParts[i]);
+            int image = g_DungeonSelectLockedImages[i];
             if (i <= maxChapter)
-                image = D_089BC9C8[i];
-            Layout_SetPartNamed(&dungeonSelect->background, D_08A294E8[i], image);
+                image = g_DungeonSelectOpenImages[i];
+            Layout_SetPartNamed(&dungeonSelect->background, g_DungeonSelectChapterParts[i], image);
         }
     }
 }
@@ -414,7 +412,7 @@ void DungeonSelect_UpdateIntro(C *c)
     case 0: {
         Vec2A p;
         Layout_Setup(&c->a, 0x42E, 0x42E, 0x26C, 0, true);
-        Layout_SetFlags(&c->a, D_08A2933C);
+        Layout_SetFlags(&c->a, g_LayoutUseKeyOffsets);
         Layout_PlayMotion(&c->a, 0, 0, 0);
         Layout_Setup(&c->b, 0x42F, 0x42E, 0x26C, 0, true);
         Layout_PlayMotion(&c->b, 3, 0, 0);
@@ -500,14 +498,14 @@ struct O {
 };
 
 extern "C" {
-extern struct PMF D_089BCA00;
+extern struct PMF DungeonSelect_NoState_method;
 }
 
 void *DungeonSelectState_Ctor(void *sArg)
 {
     O *s = (O *)sArg;
-    s->current = D_089BCA00;
-    s->previous = D_089BCA00;
+    s->current = DungeonSelect_NoState_method;
+    s->previous = DungeonSelect_NoState_method;
     s->phase = 0;
     s->cursor = 0;
     s->choice = 0;
@@ -594,4 +592,28 @@ bool DungeonSelect_IsState(ScreenState *state, ScreenStateFunc method)
     unused = method;
     copy = method;
     return DungeonSelect_StateRefEquals(state, &copy);
+}
+
+DungeonFloor *DungeonSelect_GetFloor(DungeonSelect *dungeonSelect, int index)
+{
+    int openFlag;
+    DungeonFloor *floor;
+    if (index < 0 || index >= dungeonSelect->entryCount ||
+        (floor = &dungeonSelect->entries[index], openFlag = floor->openFlag,
+            openFlag >= 0 && Flag_Get(openFlag) == 0)) {
+        return 0;
+    }
+    return floor;
+}
+
+unsigned int DungeonSelect_IsFloorCleared(DungeonSelect *dungeonSelect, int index)
+{
+    DungeonFloor *floor = DungeonSelect_GetFloor(dungeonSelect, index);
+    if (floor) {
+        if (floor->clearFlag < 0)
+            return 1;
+        if (Flag_Get(floor->clearFlag))
+            return 1;
+    }
+    return 0;
 }

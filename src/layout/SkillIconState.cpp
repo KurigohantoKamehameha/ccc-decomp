@@ -4,14 +4,14 @@
 #include "game/state_of.h"
 
 extern "C" {
-extern ScreenStateFunc D_089B7F94;
+extern ScreenStateFunc SkillIcon_NoState_method;
 }
 
 extern "C" {
 StateOf<SkillIconParams> *SkillIconState_Ctor(StateOf<SkillIconParams> *s)
 {
-    s->state.current = D_089B7F94;
-    s->state.previous = D_089B7F94;
+    s->state.current = SkillIcon_NoState_method;
+    s->state.previous = SkillIcon_NoState_method;
     s->state.phase = 0;
     s->params.f0 = 0;
     return s;

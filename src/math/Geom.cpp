@@ -7,23 +7,24 @@
 
 using namespace vec_ops;
 
-int Geom_SegmentVsPolygon(Vec3Copy *out, const Vec3WA *a, const Vec3WA *b, const Vec3WA *tri, const Vec3WA *n, int cnt)
+int Geom_SegmentVsPolygon(
+    Vec3Copy *out, const Vec3WA *from, const Vec3WA *to, const Vec3WA *tri, const Vec3WA *normal, int cnt)
 {
     Vec3WA ac, pt, ab, dir, hit, c, e, f;
     Vec3WA *pp = &pt;
-    Sub(ab, *b, *a);
-    float d = Vfpu_Vec3Dot(n, &ab);
+    Sub(ab, *to, *from);
+    float d = Vfpu_Vec3Dot(normal, &ab);
     if (d == 0.0f)
         return 0;
-    Sub(ac, tri[0], *a);
-    Scale(pt, ab, Vfpu_Vec3Dot(n, &ac) / d);
+    Sub(ac, tri[0], *from);
+    Scale(pt, ab, Vfpu_Vec3Dot(normal, &ac) / d);
     dir = pt;
     if (Vfpu_Vec3Dot(&ab, &dir) < 0.0f)
         return 0;
     float l = Length(dir);
     if (Length(ab) < l)
         return 0;
-    Add(pt, *a, dir);
+    Add(pt, *from, dir);
     hit = pt;
     for (int i = 0; i < cnt; i++) {
         int j = 0;
@@ -35,7 +36,7 @@ int Geom_SegmentVsPolygon(Vec3Copy *out, const Vec3WA *a, const Vec3WA *b, const
         Vec3WA *pf = &f;
         Vfpu_Vec3Cross(&c, pe, &f);
         dir = c;
-        if (Vfpu_Vec3Dot(n, &dir) < -0.0001f)
+        if (Vfpu_Vec3Dot(normal, &dir) < -0.0001f)
             return 0;
     }
     out->x = hit.x;
@@ -52,38 +53,38 @@ static inline float Clamp(const float *v, const float *lo, const float *hi)
     return r;
 }
 
-static inline void SphereVsSegmentSub(Vec3WA *o, const Vec3WA *a, const Vec3WA *b, Vec3WA *s)
+static inline void SphereVsSegmentSub(Vec3WA *out, const Vec3WA *from, const Vec3WA *to, Vec3WA *delta)
 {
     Vec3WA w;
     Vec3WA *pw = &w;
-    Vfpu_Vec3Sub(&w, a, b);
-    s->x = w.x;
-    s->y = w.y;
-    s->z = w.z;
-    *o = *s;
+    Vfpu_Vec3Sub(&w, from, to);
+    delta->x = w.x;
+    delta->y = w.y;
+    delta->z = w.z;
+    *out = *delta;
 }
 
-static inline void SphereVsSegmentAdd(Vec3WA *o, const Vec3WA *a, const Vec3WA *b, Vec3WA *s)
+static inline void SphereVsSegmentAdd(Vec3WA *out, const Vec3WA *from, const Vec3WA *to, Vec3WA *delta)
 {
     Vec3WA w;
     Vec3WA *pw = &w;
-    Vfpu_Vec3Add(&w, a, b);
-    s->x = w.x;
-    s->y = w.y;
-    s->z = w.z;
-    *o = *s;
+    Vfpu_Vec3Add(&w, from, to);
+    delta->x = w.x;
+    delta->y = w.y;
+    delta->z = w.z;
+    *out = *delta;
 }
 
-static inline void SphereVsSegmentScale(Vec3WA *o, const Vec3WA *a, float k)
+static inline void SphereVsSegmentScale(Vec3WA *out, const Vec3WA *source, float k)
 {
     Vec3WA w;
-    Vfpu_Vec3Scale(&w, a, k);
-    o->x = w.x;
-    o->y = w.y;
-    o->z = w.z;
+    Vfpu_Vec3Scale(&w, source, k);
+    out->x = w.x;
+    out->y = w.y;
+    out->z = w.z;
 }
 
-int Geom_SphereVsSegment(Vec4 *out, const Vec3WA *a, const Vec3WA *b, const Vec3WA *p, float r0, float r1)
+int Geom_SphereVsSegment(Vec4 *out, const Vec3WA *from, const Vec3WA *to, const Vec3WA *position, float r0, float r1)
 {
     Vec3WA s;
     float m, lo, hi;
@@ -93,8 +94,8 @@ int Geom_SphereVsSegment(Vec4 *out, const Vec3WA *a, const Vec3WA *b, const Vec3
     Vec3WA g;
     Vec3WA *ps = &s, *pg = &g;
     float k, l, r;
-    SphereVsSegmentSub(&d, p, a, &s);
-    SphereVsSegmentSub(&q, b, a, &s);
+    SphereVsSegmentSub(&d, position, from, &s);
+    SphereVsSegmentSub(&q, to, from, &s);
     k = Vfpu_Vec3Dot(&d, &q);
     l = Vfpu_Vec3Dot(&q, &q);
     if (l == 0.0f)
@@ -107,9 +108,9 @@ int Geom_SphereVsSegment(Vec4 *out, const Vec3WA *a, const Vec3WA *b, const Vec3
     SphereVsSegmentScale(&u, &q, k);
     {
         const Vec3WA *pu = &u;
-        SphereVsSegmentAdd(&d, a, pu, &s);
+        SphereVsSegmentAdd(&d, from, pu, &s);
     }
-    SphereVsSegmentSub(&q, &d, p, &s);
+    SphereVsSegmentSub(&q, &d, position, &s);
     l = Vfpu_Sqrtf(q.x * q.x + q.y * q.y + q.z * q.z);
     if (l <= r) {
         out->x = d.x;
@@ -128,20 +129,21 @@ inline Vec4A Neg(const Vec4A &a)
     return r;
 }
 
-inline void NegS(Vec4A *o)
+inline void NegS(Vec4A *out)
 {
-    *o = Neg(*o);
+    *out = Neg(*out);
 }
 
-int Geom_SphereVsPolygon(Vec4A *out, const Vec3WA *c, const Vec3WA *tri, Vec3WA *n, int num, int flag, float rad)
+int Geom_SphereVsPolygon(
+    Vec4A *out, const Vec3WA *center, const Vec3WA *tri, Vec3WA *normal, int num, int flag, float rad)
 {
     Vec3WA dir, hit, pt, t, cr, e, f, nn;
     Vec3WA *pp = &pt;
-    float d = -Dot(*n, tri[0]);
-    d = Dot(*n, *c) + d;
+    float d = -Dot(*normal, tri[0]);
+    d = Dot(*normal, *center) + d;
     if (fabs((double)d) < rad) {
-        Scale(t, *n, -d);
-        Add(pt, *c, t);
+        Scale(t, *normal, -d);
+        Add(pt, *center, t);
         hit = pt;
         int i;
         for (i = 0; i < num; i++) {
@@ -154,7 +156,7 @@ int Geom_SphereVsPolygon(Vec4A *out, const Vec3WA *c, const Vec3WA *tri, Vec3WA 
             Vec3WA *pf = &f;
             Vfpu_Vec3Cross(&cr, pe, &f);
             dir = cr;
-            if (Vfpu_Vec3Dot(n, &dir) < 0.0f)
+            if (Vfpu_Vec3Dot(normal, &dir) < 0.0f)
                 break;
         }
         if (i == num) {
@@ -173,13 +175,13 @@ int Geom_SphereVsPolygon(Vec4A *out, const Vec3WA *c, const Vec3WA *tri, Vec3WA 
                 int j = 0;
                 if (i != num - 1)
                     j = i + 1;
-                if (Geom_SphereVsSegment((Vec4 *)out, &tri[i], &tri[j], c, 0.0f, rad)) {
-                    n->x = c->x - out->x;
-                    n->y = c->y - out->y;
-                    n->z = c->z - out->z;
+                if (Geom_SphereVsSegment((Vec4 *)out, &tri[i], &tri[j], center, 0.0f, rad)) {
+                    normal->x = center->x - out->x;
+                    normal->y = center->y - out->y;
+                    normal->z = center->z - out->z;
                     Vec3WA *pn = &nn;
-                    Normalize(nn, *n);
-                    *n = nn;
+                    Normalize(nn, *normal);
+                    *normal = nn;
                     return 2;
                 }
             }
@@ -188,17 +190,18 @@ int Geom_SphereVsPolygon(Vec4A *out, const Vec3WA *c, const Vec3WA *tri, Vec3WA 
     return 0;
 }
 
-int Geom_SphereVsFrustumFace(Vec3Copy *out, const Vec3WA *a, const Vec3WA *tri, Vec3WA *n, float radius, int num)
+int Geom_SphereVsFrustumFace(
+    Vec3Copy *out, const Vec3WA *source, const Vec3WA *tri, Vec3WA *normal, float radius, int num)
 {
     Vec3WA dir, hit, pt, st, c, e, f, q;
-    float d = -(n->x * tri->x + n->y * tri->y + n->z * tri->z);
-    d = n->x * a->x + n->y * a->y + n->z * a->z + d;
+    float d = -(normal->x * tri->x + normal->y * tri->y + normal->z * tri->z);
+    d = normal->x * source->x + normal->y * source->y + normal->z * source->z + d;
     if (!(fabs(d) < radius))
         return 0;
     int i;
-    Scale(st, *n, -d);
+    Scale(st, *normal, -d);
     Vec3WA *ps = &st;
-    Add(pt, *a, st);
+    Add(pt, *source, st);
     hit = pt;
     for (i = 0; i < num; i++) {
         int j = 0;
@@ -210,7 +213,7 @@ int Geom_SphereVsFrustumFace(Vec3Copy *out, const Vec3WA *a, const Vec3WA *tri, 
         Vec3WA *pf = &f;
         Vfpu_Vec3Cross(&c, pe, &f);
         dir = c;
-        if (Vfpu_Vec3Dot(n, &dir) < 0.0f)
+        if (Vfpu_Vec3Dot(normal, &dir) < 0.0f)
             break;
     }
     if (i == num) {
@@ -224,13 +227,13 @@ int Geom_SphereVsFrustumFace(Vec3Copy *out, const Vec3WA *a, const Vec3WA *tri, 
         int j = 0;
         if (i != num - 1)
             j = i + 1;
-        if (Geom_SphereVsSegment((Vec4 *)out, &tri[i], &tri[j], a, 0.0f, radius)) {
-            n->x = a->x - out->x;
-            n->y = a->y - out->y;
-            n->z = a->z - out->z;
+        if (Geom_SphereVsSegment((Vec4 *)out, &tri[i], &tri[j], source, 0.0f, radius)) {
+            normal->x = source->x - out->x;
+            normal->y = source->y - out->y;
+            normal->z = source->z - out->z;
             Vec3WA *pq = &q;
-            Normalize(q, *n);
-            *n = q;
+            Normalize(q, *normal);
+            *normal = q;
             return 2;
         }
     }

@@ -11,9 +11,9 @@ extern "C" {
 #endif
 extern DayEnd *g_DayEnd;
 extern AssetBuffer g_DayEndPos;
-extern ScreenStateFunc D_089BBBC0;
-extern ScreenStateFunc D_089BBBD0;
-extern ScreenStateFunc D_089BBBE0;
+extern ScreenStateFunc DayEnd_UpdateOpen_method;
+extern ScreenStateFunc DayEnd_StartOpen_method;
+extern ScreenStateFunc DayEnd_Unload_method;
 extern char DayEnd_vtable[];
 #ifdef __cplusplus
 }

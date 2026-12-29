@@ -191,3 +191,8 @@ void Flag_Split(unsigned int id, int *index, int *bit)
     *index = quotient;
     *bit = remainder;
 }
+
+void Flag_SetObject(int index, int enabled)
+{
+    Flag_Set(index + FLAGS_OBJECT, enabled);
+}

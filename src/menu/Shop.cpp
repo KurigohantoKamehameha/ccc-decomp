@@ -77,8 +77,8 @@ extern void Layout_DrawTextNamed(
 extern const char *g_ShopSharNo0107Part;
 extern const char *g_ShopSharNo0106Part;
 extern const char *g_ShopEqpHelp01Part;
-extern PartId D_089BA690[2];
-extern PartId D_089BA818[29];
+extern PartId g_ShopParts[2];
+extern PartId g_ShopListParts[29];
 extern const char *g_ShopCursorPart[1];
 extern const char *g_ShopHiddenParts[16];
 void *ShopState_Ctor(void *);
@@ -363,12 +363,12 @@ int Shop_IsEntryAvailable(void *self, int index)
     IsEntryAvailableE *stock = (IsEntryAvailableE *)g_ShopFiles.stock;
     if (index < 0 || index >= count)
         return 0;
-    IsEntryAvailableE *p = &stock[index];
+    IsEntryAvailableE *entry = &stock[index];
     int total = 0;
     int on = 0;
     for (unsigned int i = 0; i < 2; i++) {
-        if (p->yes[i] >= 0) {
-            if (Flag_Get(p->yes[i]))
+        if (entry->yes[i] >= 0) {
+            if (Flag_Get(entry->yes[i]))
                 on++;
             total++;
         }
@@ -377,16 +377,16 @@ int Shop_IsEntryAvailable(void *self, int index)
         if (on == total)
             return 0;
     }
-    if (p->var >= 0) {
-        if (Var_Get(p->var) != p->value)
+    if (entry->var >= 0) {
+        if (Var_Get(entry->var) != entry->value)
             return 0;
     }
     {
         total = 0;
         int on = 0;
         for (unsigned int i = 0; i < 2; i++) {
-            if (p->no[i] >= 0) {
-                if (Flag_Get(p->no[i]))
+            if (entry->no[i] >= 0) {
+                if (Flag_Get(entry->no[i]))
                     on++;
                 total++;
             }
@@ -437,8 +437,8 @@ void Shop_SetupItemList(Shop *shop, int motion)
     Vec2A p;
     p.y = st.row * 19.0f;
     p.x = 0;
-    Vec2A *w = &p;
-    Layout_SetPartOffsetNamed(&shop->listLayout, g_ShopShar32x3212Part, (const Vec2 *)w);
+    Vec2A *work = &p;
+    Layout_SetPartOffsetNamed(&shop->listLayout, g_ShopShar32x3212Part, (const Vec2 *)work);
     shop->cursorPart = g_ShopItemListSharCsr03Part;
     Layout_SetPartOffsetNamed(&shop->listLayout, g_ShopItemListSharCsr03Part, (const Vec2 *)&p);
     if (st.selling == 0) {
@@ -471,8 +471,8 @@ void Shop_SetupEquipList(Shop *shop, int motion)
     Vec2A p;
     p.y = st.row * 19.0f;
     p.x = 0;
-    Vec2A *w = &p;
-    Layout_SetPartOffsetNamed(&shop->listLayout, g_ShopShar32x3212Part, (const Vec2 *)w);
+    Vec2A *work = &p;
+    Layout_SetPartOffsetNamed(&shop->listLayout, g_ShopShar32x3212Part, (const Vec2 *)work);
     shop->cursorPart = g_ShopItemListSharCsr03Part;
     Layout_SetPartOffsetNamed(&shop->listLayout, g_ShopItemListSharCsr03Part, (const Vec2 *)&p);
     if (*(int *)&st == 0) {
@@ -910,15 +910,15 @@ void *Shop_LoadAssets(void *menuArg)
     Layout_Setup((Layout *)menu->l240, 0x403, 0x402, 0x130, 0, 1);
     Layout_Setup((Layout *)menu->l2A0, 0x404, 0x403, 0x130, 0, 1);
     for (unsigned int i = 0; i < 2; i++)
-        Layout_SetPartNamed((Layout *)menu->l240, D_089BA690[i].name, D_089BA690[i].id);
+        Layout_SetPartNamed((Layout *)menu->l240, g_ShopParts[i].name, g_ShopParts[i].id);
     for (unsigned int i = 0; i < 29; i++)
-        Layout_SetPartNamed((Layout *)menu->l2A0, D_089BA818[i].name, D_089BA818[i].id);
+        Layout_SetPartNamed((Layout *)menu->l2A0, g_ShopListParts[i].name, g_ShopListParts[i].id);
     for (unsigned int i = 0; i < 1; i++)
         Layout_ShowPartImageNamed((Layout *)menu->l240, g_ShopCursorPart[i], 0);
     for (unsigned int i = 0; i < 16; i++)
         Layout_ShowPartImageNamed((Layout *)menu->l2A0, g_ShopHiddenParts[i], 0);
     Layout_SetFlags((Layout *)menu->l240, g_LayoutHidden);
-    Layout_SetFlags((Layout *)menu->l240, D_08A2933C);
+    Layout_SetFlags((Layout *)menu->l240, g_LayoutUseKeyOffsets);
     Layout_SetFlags((Layout *)menu->l2A0, g_LayoutHidden);
     Shop_SetModeImage((Shop *)menu);
     for (int i = 0; i < 3; i++)
@@ -930,7 +930,7 @@ void *Shop_LoadAssets(void *menuArg)
         Setup(&menu->a6C0[i], 0x1340006, 14);
         Surface *surface = &menu->a8F0[i];
         SetupB(surface, 0x1340058, 13);
-        surface->flags |= D_089BB8A8;
+        surface->flags |= g_SurfaceAdditive;
     }
     for (int i = 0; i < 2; i++) {
         Setup(&menu->aB20[i], 0x1340006, 14);
@@ -1322,9 +1322,9 @@ void Shop_DrawItemList(Shop *shop)
             Layout_DrawText(&shop->listLayout, (const Vec2 *)&e, (const Vec2 *)((Pos2W *)&g_LayoutTextScale),
                 "-NO DATA-", ec.word, 16, 3);
         } else {
-            ShopParams *r = shopParams;
+            ShopParams *params = shopParams;
             for (int i = 0; i < n; i++) {
-                ItemParam *it = (ItemParam *)Shop_GetItemAt(shop, r->scroll + i);
+                ItemParam *it = (ItemParam *)Shop_GetItemAt(shop, params->scroll + i);
                 if (it) {
                     Pos2W x_to;
                     Pos2W size;
@@ -1333,7 +1333,7 @@ void Shop_DrawItemList(Shop *shop)
                         Layout_FindPart(((char *)&shop->listLayout), (int)g_ShopItemListFont06Part), (Vec2 *)&tp);
                     LayoutColor c = Layout_GetPartColorNamed(&shop->listLayout, g_ShopItemListFont06Part);
                     LayoutColor c2 = cn;
-                    if (!Shop_CanBuyItem(it, r->quantity, 0) || Shop_IsItemEntryKind2(shop, it) == 1) {
+                    if (!Shop_CanBuyItem(it, params->quantity, 0) || Shop_IsItemEntryKind2(shop, it) == 1) {
                         unsigned int k = g_ShopDisabledColor;
                         Rgbu(c, k);
                         Rgbu(c2, k);
@@ -1343,7 +1343,7 @@ void Shop_DrawItemList(Shop *shop)
                     } else {
                         Col(&shop->listIcons[i], c.word);
                         Col(&shop->rowBacks[i], c.word);
-                        if (i == r->row) {
+                        if (i == params->row) {
                             c2.rgba[0] = 13;
                             c.rgba[0] = 13;
                             c2.rgba[1] = 48;
@@ -1862,21 +1862,21 @@ struct O {
     ShopParams cur;
 };
 
-inline bool Same(const ShopParams *a, const ShopParams *b)
+inline bool Same(const ShopParams *shopParams, const ShopParams *b)
 {
-    return a == b;
+    return shopParams == b;
 }
 
-inline bool Diff(const ShopParams *a, const ShopParams *b)
+inline bool Diff(const ShopParams *shopParams, const ShopParams *b)
 {
-    return !Same(a, b);
+    return !Same(shopParams, b);
 }
 
 void Shop_SetParam(void *o, const ShopParams *shopParams)
 {
-    ShopParams *c = &((O *)o)->cur;
-    if (Diff(shopParams, c))
-        *c = *(shopParams);
+    ShopParams *current = &((O *)o)->cur;
+    if (Diff(shopParams, current))
+        *current = *(shopParams);
 }
 
 bool Shop_StateRefEquals(const ScreenState *state, const ScreenStateFunc *method)

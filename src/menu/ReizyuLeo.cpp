@@ -19,10 +19,10 @@ bool ReizyuLeo_Open(void)
 {
     if (!g_ReizyuLeo) {
         struct ReizyuLeo *reizyuLeo = 0;
-        struct ReizyuLeo *p = (struct ReizyuLeo *)Mem_New(0xB0);
-        if (p) {
-            ReizyuLeo_LoadAssets((int)p);
-            reizyuLeo = p;
+        struct ReizyuLeo *created = (struct ReizyuLeo *)Mem_New(0xB0);
+        if (created) {
+            ReizyuLeo_LoadAssets((int)created);
+            reizyuLeo = created;
         }
         g_ReizyuLeo = reizyuLeo;
     }

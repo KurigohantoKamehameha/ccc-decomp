@@ -61,8 +61,8 @@ char *BattleEffectPaths_GetUnit(BattleEffectPaths *paths, int index)
 
 const char *BattleEffectPaths_GetCommonPak(void *sArg)
 {
-    BattleEffectPaths *s = (BattleEffectPaths *)sArg;
-    return s->first.path;
+    BattleEffectPaths *battleEffectPaths = (BattleEffectPaths *)sArg;
+    return battleEffectPaths->first.path;
 }
 
 void *BattleEffectPaths_GetVsPak(void *sArg)

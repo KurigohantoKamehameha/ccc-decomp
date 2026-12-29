@@ -36,16 +36,16 @@ inline int Se(int id)
     return Sound_PlaySeIndex((Sound *)g_Sound, id, a, 0, 0x7F, 0x40);
 }
 
-inline void SetPos(Effect *o, const Vec3 &p)
+inline void SetPos(Effect *effect, const Vec3 &p)
 {
-    if (o)
-        o->position = p;
+    if (effect)
+        effect->position = p;
 }
 
-inline void Ang(Effect *o, const Vec3 &p)
+inline void Ang(Effect *effect, const Vec3 &p)
 {
-    if (o)
-        o->rotation = p;
+    if (effect)
+        effect->rotation = p;
 }
 
 int BattleUnit_PlaceEffect(BattleUnit *unit, Effect *battleObject, int st, int snd, int mask)
