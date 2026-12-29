@@ -284,7 +284,7 @@
 08810220	LookTurn_IsInRange	chara
 0881026C	LookTurn_IsDone	chara
 08810280	LookTurn_Ease	chara
-0881037C	func_0881037C	chara
+0881037C	LookParams_Ctor	chara
 088103AC	LookPose_Ctor	chara
 08810448	LookPose_Dtor	chara
 08810474	LookPose_Set	chara
@@ -488,7 +488,7 @@
 0881F5D4	Player_UseItem	chara
 0881F6C4	Player_UseSkill	chara
 0881F790	Player_GetSkillCount	chara
-0881F7B8	func_0881F7B8	chara
+0881F7B8	Actor_OnLoadedStub	chara
 0881F7C0	Actor_GetFieldSpeed	chara
 0881F828	ActorMgr_DisableLookAt	chara
 0881F8C0	ActorMgr_ResetLookAt	chara

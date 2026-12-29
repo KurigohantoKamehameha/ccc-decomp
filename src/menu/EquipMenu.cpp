@@ -1,3 +1,4 @@
+#include "game/array_funcs.h"
 #include "game/equip_menu.h"
 #include "game/chunk_funcs.h"
 #include "game/command_funcs.h"
@@ -35,9 +36,7 @@
 #include "game/vec_copy.h"
 
 extern "C" {
-int __vec_new(...);
 extern StateOf<EquipMenuParams> *EquipMenuState_Ctor(StateOf<EquipMenuParams> *s);
-extern void __vec_delete(void *, int, int, void *, int, int);
 extern int g_EquipMenuEqpHelp02Part;
 extern const char *g_EquipFontParts[13];
 extern const PartId D_089B51E4[13];
@@ -104,13 +103,13 @@ int EquipMenu_Ctor(EquipMenu *equipMenu, unsigned int param_2, unsigned int para
     Task_Ctor((Task *)param_1, 0);
     *(unsigned char **)(param_1 + 0x44) = (unsigned char *)&EquipMenu_vtable;
     Layout_Init((Layout *)(param_1 + 0x50));
-    __vec_new(param_1 + 0xb0, 5, 0x50, Surface_Ctor);
-    __vec_new(param_1 + 0x240, 2, 0x50, Surface_Ctor);
-    __vec_new(param_1 + 0x2e0, 2, 0x50, Surface_Ctor);
-    __vec_new(param_1 + 0x380, 2, 0x50, Surface_Ctor);
-    __vec_new(param_1 + 0x420, 6, 0x50, Surface_Ctor);
-    __vec_new(param_1 + 0x600, 6, 0x50, Surface_Ctor);
-    __vec_new(param_1 + 0x7e0, 2, 0x50, Surface_Ctor);
+    __vec_new((void *)(param_1 + 0xb0), 5, 0x50, Surface_Ctor);
+    __vec_new((void *)(param_1 + 0x240), 2, 0x50, Surface_Ctor);
+    __vec_new((void *)(param_1 + 0x2e0), 2, 0x50, Surface_Ctor);
+    __vec_new((void *)(param_1 + 0x380), 2, 0x50, Surface_Ctor);
+    __vec_new((void *)(param_1 + 0x420), 6, 0x50, Surface_Ctor);
+    __vec_new((void *)(param_1 + 0x600), 6, 0x50, Surface_Ctor);
+    __vec_new((void *)(param_1 + 0x7e0), 2, 0x50, Surface_Ctor);
     Layout_Ctor((Layout *)(param_1 + 0x880));
     ListCursor_Ctor((void *)(param_1 + 0x8e0));
     EquipMenuState_Ctor((StateOf<EquipMenuParams> *)(param_1 + 0x8ec));

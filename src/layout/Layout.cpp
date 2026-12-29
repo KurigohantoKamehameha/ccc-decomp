@@ -1,3 +1,4 @@
+#include "game/array_funcs.h"
 #include "game/layout.h"
 #include "game/gfx_cmd_funcs.h"
 #include "game/gfx_vertex.h"
@@ -20,8 +21,6 @@
 #include "game/vfpu_funcs.h"
 
 extern "C" {
-void *__vec_new(void *, int, int, void *);
-extern void __vec_delete(void *, int, int, void *, int, int);
 extern void Text_DrawFormatted(float, float, int, int, int, int, int, int, const char *, int, unsigned int, int, float,
     float, unsigned int, int, unsigned int, int, int);
 extern unsigned int D_08A2935C;
@@ -116,7 +115,7 @@ void Layout_Setup(Layout *layout, int id, int packId, int bank, unsigned char re
     layout->partCount = Mob_GetPartCount(layout->mob->layout);
     if (layout->partCount <= 0)
         return;
-    layout->parts = (LayoutPart *)__vec_new(0, layout->partCount, sizeof(LayoutPart), (void *)LayoutPart_Ctor);
+    layout->parts = (LayoutPart *)__vec_new(0, layout->partCount, sizeof(LayoutPart), LayoutPart_Ctor);
     if (layout->parts) {
         for (int i = 0; i < layout->partCount; i++) {
             layout->parts[i].alphaStep = 0x20;
@@ -128,7 +127,7 @@ void Layout_Setup(Layout *layout, int id, int packId, int bank, unsigned char re
             layout->parts[i].minAlpha = 0;
         }
     }
-    layout->binds = (LayoutBind *)__vec_new(0, layout->partCount, sizeof(LayoutBind), (void *)LayoutBind_Ctor);
+    layout->binds = (LayoutBind *)__vec_new(0, layout->partCount, sizeof(LayoutBind), LayoutBind_Ctor);
     if (layout->binds) {
         for (int i = 0; layout->partCount > i; ++i) {
             LayoutBind *layoutBind = layout->binds + i;

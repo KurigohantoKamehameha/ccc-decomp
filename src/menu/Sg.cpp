@@ -1,3 +1,4 @@
+#include "game/sg_lines_funcs.h"
 #include "game/sg.h"
 #include "game/chara_ids.h"
 #include "game/event_funcs.h"
@@ -64,7 +65,6 @@ void Gfx_PushScreenScissor(int, int);
 int MenuInput_IsCrossPressed(unsigned int);
 int MenuInput_IsCirclePressed(int);
 int MenuInput_SelectUpDownWrap(SgParams *, int, int);
-void SgLines_Clear(void *);
 extern int g_SgTextSize;
 extern ScreenStateFunc D_089B9B44;
 extern char s_ssg_s_dat[], s_interface_sg[], s_ssg_s_txb[], s_pack_sg[1], s_pack_sg_pak[], s_profile[1], s_sg01_a[1],
@@ -1480,7 +1480,7 @@ bool Sg_LoadChara(Sg *sg, int id)
         Layout_SetAllPartOffsets(layout, (const Vec2 *)&pos);
         Layout_SetFlags(layout, g_LayoutHidden);
         Layout_TryPlayMotion(layout, 6, 1, 0);
-        SgLines_Clear(((char *)&sg->lines));
+        SgLines_Clear((SgLine(*)[2])sg->lines);
         memcpy(((char *)&sg->lines), sgFiles->lines.data, sgFiles->lines.size);
         memcpy(((char *)&sg->texts), sgFiles->text[0], sgFiles->size[0]);
         memcpy(((char *)&sg->texts[1]), sgFiles->text[1], sgFiles->size[1]);

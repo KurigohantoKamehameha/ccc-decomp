@@ -1,6 +1,6 @@
-#include "game/actor_kinds.h"
 #include "game/actor_flag_groups.h"
 #include "game/actor_funcs.h"
+#include "game/actor_kinds.h"
 #include "game/area_shape_funcs.h"
 #include "game/bg_field_funcs.h"
 #include "game/chara_funcs.h"
@@ -284,41 +284,41 @@ int Actor_CompareLevel(Actor *actor, Actor *other)
     return result;
 }
 
-Actor *Actor_FindNearestByLevel(Actor *self, float *out, int team, const char *name)
+Actor *Actor_FindNearestByLevel(Actor *self, float *distanceOut, int levelClass, const char *name)
 {
     Actor *best = 0;
-    float bestDist = 99999.9f;
-    Vec3WA pos, p, d;
-    Actor_GetPos(self, &pos);
+    float bestDistance = 99999.9f;
+    Vec3WA position, otherPosition, offset;
+    Actor_GetPos(self, &position);
     for (ActorLink *link = g_ActorMgr[1].node.next; link != &g_ActorMgr[1].node; link = link->next) {
-        Actor *b_a = link->actor;
-        if (self->group == 1 && (b_a->kind == ACTOR_KIND_RIVAL_MASTER || b_a->kind == ACTOR_KIND_RIVAL_SERVANT))
+        Actor *other = link->actor;
+        if (self->group == 1 && (other->kind == ACTOR_KIND_RIVAL_MASTER || other->kind == ACTOR_KIND_RIVAL_SERVANT))
             continue;
-        if (name && strcmp(b_a->name, name))
+        if (name && strcmp(other->name, name))
             continue;
-        float dist;
-        if (!Actor_IsTargetable(b_a, 0))
+        float distance;
+        if (!Actor_IsTargetable(other, 0))
             continue;
-        if (!CharaId_IsEnemy(b_a->id))
+        if (!CharaId_IsEnemy(other->id))
             continue;
-        if (team != -1 && Actor_CompareLevel(self, b_a) != team)
+        if (levelClass != -1 && Actor_CompareLevel(self, other) != levelClass)
             continue;
-        Actor_GetPos(b_a, &p);
-        int c = NavGrid_GetDistance((NavGrid *)BgField_GetNavigation(), &pos, &p);
-        if (c == -1 || c < 4) {
+        Actor_GetPos(other, &otherPosition);
+        int cells = NavGrid_GetDistance((NavGrid *)BgField_GetNavigation(), &position, &otherPosition);
+        if (cells == -1 || cells < 4) {
             Vec3WA u;
             Vec3WA *pu = &u;
-            Sub(u, pos, p);
-            d = u;
-            dist = Vfpu_Sqrtf(d.x * d.x + d.y * d.y + d.z * d.z);
+            Sub(u, position, otherPosition);
+            offset = u;
+            distance = Vfpu_Sqrtf(offset.x * offset.x + offset.y * offset.y + offset.z * offset.z);
         } else
-            dist = c * 4;
-        if (dist > bestDist)
+            distance = cells * 4;
+        if (distance > bestDistance)
             continue;
-        best = b_a;
-        bestDist = dist;
+        best = other;
+        bestDistance = distance;
     }
-    if (out)
-        *out = bestDist;
+    if (distanceOut)
+        *distanceOut = bestDistance;
     return best;
 }

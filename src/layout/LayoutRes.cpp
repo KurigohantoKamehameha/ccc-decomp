@@ -1,3 +1,4 @@
+#include "game/array_funcs.h"
 #include "game/layout_res.h"
 #include "game/field_obj_globals.h"
 #include "game/layout_funcs.h"
@@ -10,7 +11,6 @@
 
 extern "C" {
 extern char Script_Dtor[];
-void __vec_delete(void *, int, int, void *, int, int);
 }
 
 int LayoutRes_CenterScripts(int id)

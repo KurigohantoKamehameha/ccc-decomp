@@ -1,3 +1,4 @@
+#include "game/array_funcs.h"
 #include "game/anim_arc_funcs.h"
 #include "game/anim_arc_header_funcs.h"
 #include "game/chara_anim_paks_funcs.h"
@@ -10,7 +11,6 @@ struct Arc {
     int a, b, c;
 };
 
-extern "C" Arc *func_0898854C(char *, int, int, void (*)(void *), int);
 extern "C" Arc *func_089884F8(int, int, void (*)(void *), int, void *(*)(unsigned int), int, int);
 
 inline void *New(unsigned int z)
@@ -24,7 +24,7 @@ inline Arc *NewRows(int m)
     int n = m;
     char *A = (char *)New(n * 0xC + g_ArrayHeaderSize);
     if (A)
-        r = func_0898854C(A + g_ArrayHeaderSize, n, 0xC, (void (*)(void *))MaterialAnim_Ctor, 0);
+        r = (Arc *)func_0898854C(A + g_ArrayHeaderSize, n, 0xC, MaterialAnim_Ctor, 0);
     return r;
 }
 

@@ -37,7 +37,7 @@ def expand(text):
 
 def replaced(old, name, text):
     """old with the function called name replaced by text; helpers that text brings replace those of the same name."""
-    for helper in re.findall(r'(?m)^(?:static )?inline [^;{}()]*?(\w+)\([^;{}]*\)\n?\{', text):
+    for helper in re.findall(r'(?m)^(?:(?:static )?inline|FORCE_INLINE) [^;{}()]*?(\w+)\([^;{}]*\)\n?\{', text):
         m = re.search(mh.HEAD % re.escape(helper) + r'(?=\{)', old)
         if m:
             old = old[:m.start()].rstrip('\n') + '\n\n' + old[mh.body_of(old, m.start())[1]:].lstrip('\n')

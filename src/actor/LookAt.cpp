@@ -1,13 +1,14 @@
 #include "game/actor.h"
 #include "game/actor_funcs.h"
-#include "game/chara_ids.h"
 #include "game/actor_motion.h"
 #include "game/angle.h"
 #include "game/angle_funcs.h"
 #include "game/area_shape.h"
 #include "game/area_shape_funcs.h"
+#include "game/chara_ids.h"
 #include "game/field_funcs.h"
 #include "game/field_trigger_funcs.h"
+#include "game/game_flags.h"
 #include "game/libc_funcs.h"
 #include "game/look_at_funcs.h"
 #include "game/look_at_globals.h"
@@ -24,7 +25,7 @@
 using namespace vec_ops;
 
 extern "C" {
-void *func_0881037C(void *);
+void *LookParams_Ctor(void *);
 extern char D_08A2D478[1];
 double func_089952BC(double);
 extern const int g_HeadSkipBonesSakura[1];
@@ -37,6 +38,7 @@ extern float D_089A8530;
 extern float D_089A8534;
 extern float D_08A282D0;
 extern float D_08A282D4;
+extern const double D_089A8560;
 }
 
 struct LookDirection {
@@ -244,7 +246,7 @@ ActorMotion *LookAt_Ctor(ActorMotion *motion)
     motion->f258 = 0.0f;
     motion->f25C = 0.0f;
     motion->f260 = 0.0f;
-    func_0881037C(motion->f264);
+    LookParams_Ctor(motion->f264);
     motion->motionId = -1;
     motion->pendingFlags = 0;
     MotionKeys_Ctor((MotionKeys *)motion->motionKeys);
@@ -518,7 +520,9 @@ struct MatrixWords {
     int m[16];
 };
 
-extern "C" MatrixWords Actor_GetHeadMatrix(Actor *);
+extern "C" {
+extern MatrixWords Actor_GetHeadMatrix(Actor *);
+}
 
 inline void CopyRows(Mat4Rows *out, const Mat4Rows *matrix)
 {
@@ -908,4 +912,207 @@ void LookAt_StaticInit(void)
 {
     D_08A282D0 = D_089A8530 * 0.125f;
     D_08A282D4 = D_089A8534 / 3.0f;
+}
+
+void LookAt_Init(ActorMotion *motion, float range, Model *model, Actor *actor, int charaId)
+{
+    motion->model = model;
+    motion->actor = actor;
+    LookAt_ReadHeadPose(motion, model);
+    float pitch = motion->headAngles.x;
+    float yaw = motion->headAngles.y;
+    motion->pitch.origin = pitch;
+    motion->pitch.goal = pitch;
+    motion->pitch.current = 0.0f;
+    motion->yaw.origin = yaw;
+    motion->yaw.goal = yaw;
+    motion->yaw.current = 0.0f;
+    LookAt_SetRange(motion, range);
+    LookAt_SetMode(motion, LOOK_AT_NONE);
+    motion->charaId = charaId;
+}
+
+void LookAt_UpdateBones(ActorMotion *motion, Model *model)
+{
+    LookAt_ApplyPendingSync(motion);
+    if (model) {
+        if (model->motion)
+            motion->motionId = ((int *)model->motion)[1];
+        void *head = Model_GetBoneMatrix(model, Model_FindBone(model, LOOK_AT_BONE_HEAD));
+        void *body = Model_GetBoneMatrix(model, Model_FindBone(model, LOOK_AT_BONE_BODY));
+        void *bone3 = Model_GetBoneMatrix(model, Model_FindBone(model, 3));
+        if (head && body && bone3) {
+            memcpy(&motion->headBone, head, sizeof(Mat4));
+            memcpy(&motion->bodyBone, body, sizeof(Mat4));
+            memcpy(&motion->bone3, bone3, sizeof(Mat4));
+        }
+    }
+    if (!(g_GameState.flags & GAME_FIELD_SUSPENDED)) {
+        if (!LookAt_IsActive(motion))
+            LookAt_SyncBody(motion);
+        else
+            LookAt_ApplyBones(motion, model);
+    } else {
+        LookAt_SkipBonesStubA(motion, model);
+        LookAt_SkipBonesStubB(motion, model);
+    }
+}
+
+void LookAt_Resume(ActorMotion *motion)
+{
+    if (motion->suspended) {
+        motion->active = 0;
+        motion->disabled = motion->savedDisabled;
+        LookAt_SetRange(motion, 3.0f);
+        LookAt_SyncToPose(motion);
+        LookAt_ClearHold(motion);
+        LookAt_EnablePitch(motion);
+        LookAt_EnableYaw(motion);
+        LookAt_EnableBody(motion);
+        int state = motion->savedState;
+        float rangeSq = motion->savedRangeSq;
+        motion->state = state;
+        motion->rangeSq = rangeSq;
+        motion->ignoreRange = 0;
+        motion->suspended = 0;
+        LookAt_ReadHeadPose(motion, motion->model);
+    }
+}
+
+struct __attribute__((aligned(16))) UpdateMatrixWords {
+    int m[16];
+};
+
+extern "C" {
+UpdateMatrixWords Actor_GetBodyMatrix(Actor *);
+}
+
+inline void SetForward(Vec3WA &v)
+{
+    v.x = 0.0f;
+    v.y = 0.0f;
+    v.z = 1.0f;
+}
+
+void LookAt_Update(ActorMotion *motion, const Vec3WA *pos, const Vec3WA *rot, float range)
+{
+    if (motion->charaId < 0)
+        return;
+    Vec3WA angles;
+    angles.x = 0.0f;
+    angles.y = 0.0f;
+    angles.z = 0.0f;
+    Vec3WA forward;
+    float pitch, yaw;
+    UpdateMatrixWords matrix;
+    UpdateMatrixWords actorMatrix;
+    if (motion->model) {
+        if (motion->actor && !(motion->flags & LOOK_AT_HOLD)) {
+            actorMatrix = Actor_GetBodyMatrix(motion->actor);
+            const UpdateMatrixWords &words = actorMatrix;
+            matrix = words;
+        } else {
+            Model_GetWorldMatrixById(motion->model, LOOK_AT_BONE_BODY, &matrix);
+        }
+        angles.x = Mat4_GetPitch((const Mat4 *)&matrix);
+        angles.y = Mat4_GetYaw(&matrix);
+    }
+    LookAt_UpdateTarget(motion, (const Pos3W *)pos, (const Pos3W *)&angles);
+    LookAt_SetRange(motion, range);
+    Vec3WA *unused = &forward;
+    SetForward(forward);
+    {
+        Vec4A direction;
+        Mat4Rows rotation;
+        direction.x = 0.0f;
+        direction.y = 0.0f;
+        direction.z = 1.0f;
+        direction.w = 1.0f;
+        Vec4A *vector = &direction;
+        Vfpu_Mat4Identity(&rotation);
+        sceVfpuMatrix4RotY(&rotation, &rotation, rot->y);
+        Vfpu_Mat4TransformVec4(vector, &rotation, vector);
+        forward.x = direction.x;
+        forward.z = direction.z;
+    }
+    pitch = 0.0f;
+    if (motion->state == LOOK_AT_ANGLES)
+        pitch = motion->headAngles.x + motion->targetAngles.x;
+    else
+        LookAt_GetAngle(0, (const Vec3 *)&motion->position, (const Vec3 *)pos, rot, &pitch);
+    bool pitchInRange = false, yawInRange;
+    if (motion->state != LOOK_AT_ANGLES) {
+        if (Angle_AbsDiff(motion->headAngles.x, pitch) < 60.0f)
+            pitchInRange = true;
+        else if (motion->flags & LOOK_AT_HOLD)
+            pitchInRange = true;
+    } else {
+        pitchInRange = true;
+    }
+    yawInRange = true;
+    yaw = 0.0f;
+    if (motion->state == LOOK_AT_ANGLES) {
+        yaw = motion->headAngles.y + motion->targetAngles.y;
+    } else {
+        LookAt_GetAngle(1, (const Vec3 *)&motion->position, (const Vec3 *)pos, rot, &yaw);
+        yaw = Angle_Wrap360(yaw);
+    }
+    if (motion->state != LOOK_AT_ANGLES) {
+        Vec3WA offset;
+        float x = motion->position.x - pos->x, z = motion->position.z - pos->z;
+        offset.x = x;
+        offset.y = 0.0f;
+        offset.z = z;
+        float offsetSq = LengthSquared(offset);
+        float limitSq = motion->ignoreRange && motion->active ? 1000000.0f : motion->rangeSq;
+        if (offsetSq > limitSq || !motion->hasTarget) {
+            pitchInRange = false;
+            yawInRange = false;
+        }
+        if (!LookTurn_IsInRange(&motion->yaw) && !motion->ignoreRange) {
+            pitchInRange = false;
+            yawInRange = false;
+        }
+    }
+    if (motion->state != LOOK_AT_ANGLES) {
+        if (Angle_IsFar(motion->pitch.goal, pitch, 1.0f) && pitchInRange)
+            motion->pitch.goal = pitch;
+    } else {
+        motion->pitch.goal = pitch;
+    }
+    bool returnAtLimit = !(motion->flags & LOOK_AT_HOLD);
+    float distance = Angle_Diff(Angle_Wrap360(motion->pitch.origin + motion->pitch.current), motion->pitch.goal);
+    if (motion->state != LOOK_AT_ANGLES) {
+        if (fabs(distance) > D_089A8560 || !pitchInRange) {
+            bool negative = distance < 0.0f;
+            LookTurn_StepPitch(&motion->pitch, !negative, pitchInRange, returnAtLimit);
+        }
+    } else {
+        bool rising = motion->pitch.start > motion->pitch.target;
+        LookTurn_EasePitch(&motion->pitch, !rising, pitchInRange);
+    }
+    motion->yaw.goal = yaw;
+    {
+        Vec3 facing, wanted;
+        facing.x = 0.0f;
+        facing.y = 0.0f;
+        facing.z = -1.0f;
+        if (motion->state == LOOK_AT_ANGLES) {
+            facing = Angle_RotateY(&facing, motion->yaw.base);
+            wanted = Angle_RotateY(&facing, Angle_Diff(motion->yaw.goal, motion->yaw.base));
+        } else {
+            facing = Angle_RotateY(&facing, motion->ownerRot.y);
+            wanted.x = motion->position.x - motion->ownerPos.x;
+            wanted.y = motion->position.y - motion->ownerPos.y;
+            wanted.z = motion->position.z - motion->ownerPos.z;
+        }
+        bool returnAtLimit = !(motion->flags & LOOK_AT_HOLD);
+        int dir = TURN_DIR_POSITIVE;
+        if (!((facing.z * wanted.x - facing.x * wanted.z) < 0.0f))
+            dir = TURN_DIR_NEGATIVE;
+        if (motion->state == LOOK_AT_ANGLES)
+            LookTurn_EaseYaw(&motion->yaw, dir, yawInRange);
+        else
+            LookTurn_StepYaw(&motion->yaw, dir, yawInRange, returnAtLimit);
+    }
 }

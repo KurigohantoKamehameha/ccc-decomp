@@ -1,9 +1,9 @@
+#include "game/array_funcs.h"
 #include "game/mem_funcs.h"
 #include "game/sg_entry_funcs.h"
 #include "game/sg_list_funcs.h"
 
 extern "C" {
-extern void __vec_new(void *, int, int, void (*)(void *));
 }
 
 struct GalleryList;
@@ -22,7 +22,7 @@ struct S {
 
 GalleryList *SgList_Ctor(void *s)
 {
-    __vec_new((S *)s, 9, 0x10, (void (*)(void *))SgEntry_Ctor);
+    __vec_new((S *)s, 9, 0x10, SgEntry_Ctor);
     ((S *)s)->fFC = 0;
     for (int i = 0; i < 9; i++) {
         ((S *)s)->f90[i] = 9;

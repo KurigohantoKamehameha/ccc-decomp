@@ -7,9 +7,9 @@ typedef struct Palette Palette;
 #ifdef __cplusplus
 extern "C" {
 #endif
-void CostumePalettes_Copy(CostumePalettes *param_1, Palette *palette, Palette *palette2, Palette *palette22);
-int CostumePalettes_Ctor(int p0);
-void CostumePalettes_Dtor(int p0, int p1);
+void CostumePalettes_Copy(CostumePalettes *costume, Palette *first, Palette *second, Palette *third);
+CostumePalettes *CostumePalettes_Ctor(CostumePalettes *costume);
+void CostumePalettes_Dtor(CostumePalettes *costume, int flags);
 #ifdef __cplusplus
 }
 #endif

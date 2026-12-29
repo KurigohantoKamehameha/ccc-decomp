@@ -1,3 +1,4 @@
+#include "game/array_funcs.h"
 #include "game/minimap.h"
 #include "game/area_funcs.h"
 #include "game/bg_field_funcs.h"
@@ -19,16 +20,14 @@
 #include "game/vec.h"
 
 extern "C" {
-extern int __vec_delete(int, int, int, int, int, int);
-void *__vec_new(void *, int, int, void *);
 extern char D_08A2949C[];
 extern int __record_needed_destruction(void *);
 }
 
 void Minimap_Release(MinimapMarks *minimapMarks)
 {
-    if (!(((int)minimapMarks->marks) == 0)) {
-        __vec_delete(((int)minimapMarks->marks), -1, 0x30, 0, 0x1, 0);
+    if (minimapMarks->marks) {
+        __vec_delete(minimapMarks->marks, -1, sizeof(MinimapMark), 0, 1, 0);
         minimapMarks->marks = 0;
     }
     File_Free(minimapMarks->offsets);

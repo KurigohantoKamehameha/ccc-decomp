@@ -1,3 +1,4 @@
+#include "game/array_funcs.h"
 #include "game/actor_flags.h"
 #include "game/my_room.h"
 #include "game/actor_funcs.h"
@@ -50,7 +51,6 @@ extern const ScreenStateFunc D_089BCDC0;
 extern const char *D_08A29618;
 extern const ScreenStateFunc D_089BCDB0;
 extern StateOf<MyRoomParam> *MyRoomState_Ctor(StateOf<MyRoomParam> *s);
-extern void *__vec_new(void *, int, int, void *);
 int MenuInput_IsCrossPressed(unsigned char);
 int MenuInput_IsCirclePressed(int);
 int MenuInput_SelectUpDownWrap(int *, int, int);
@@ -1336,17 +1336,17 @@ Menu *MyRoom_Ctor(MyRoom *myRoom)
     menu->page = 0;
     menu->pendingResult = -1;
     menu->result = -1;
-    __vec_new(menu->topItems, 5, 0x20, (void *)MyRoomItem_Ctor);
+    __vec_new(menu->topItems, 5, 0x20, MyRoomItem_Ctor);
     menu->topCount = 0;
-    __vec_new(menu->playerCostumes, 6, 0x20, (void *)MyRoomItem_Ctor);
+    __vec_new(menu->playerCostumes, 6, 0x20, MyRoomItem_Ctor);
     menu->playerCostumeCount = 0;
-    __vec_new(menu->servantCostumes, 6, 0x20, (void *)MyRoomItem_Ctor);
+    __vec_new(menu->servantCostumes, 6, 0x20, MyRoomItem_Ctor);
     menu->servantCostumeCount = 0;
-    __vec_new(menu->items3, 2, 0x20, (void *)MyRoomItem_Ctor);
+    __vec_new(menu->items3, 2, 0x20, MyRoomItem_Ctor);
     menu->items3Count = 0;
-    __vec_new(menu->maleItems, 6, 0x20, (void *)MyRoomItem_Ctor);
+    __vec_new(menu->maleItems, 6, 0x20, MyRoomItem_Ctor);
     menu->maleItemCount = 0;
-    __vec_new(menu->femaleItems, 6, 0x20, (void *)MyRoomItem_Ctor);
+    __vec_new(menu->femaleItems, 6, 0x20, MyRoomItem_Ctor);
     menu->femaleItemCount = 0;
     menu->changed = 0;
     menu->glassPickerActive = 0;

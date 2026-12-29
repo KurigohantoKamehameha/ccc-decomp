@@ -1,3 +1,4 @@
+#include "game/array_funcs.h"
 #include "game/actor_kinds.h"
 #include "game/dungeon_hud.h"
 #include "game/actor_funcs.h"
@@ -37,8 +38,6 @@
 #include "game/vec_copy.h"
 
 extern "C" {
-void __vec_new(void *, int, int, void (*)(void *));
-extern void __vec_delete(void *, int, int, void *, int, int);
 extern int Number_CountDigits(int);
 extern const char *D_08A2940C;
 extern const char *D_08A29410;
@@ -359,7 +358,7 @@ void *DungeonHud_Ctor(void *o)
     unsigned int i;
     Task_Ctor((Task *)((Obj *)o), 0);
     ((Obj *)o)->vptr = DungeonHud_vtable;
-    __vec_new(((Obj *)o)->items, 3, 0x50, (void (*)(void *))Surface_Ctor);
+    __vec_new(((Obj *)o)->items, 3, 0x50, Surface_Ctor);
     FileBuf_Ctor((FileRef *)(((Obj *)o)->file));
     PopupDialog_CtorEx((PopupDialog *)(((Obj *)o)->messagePopup), 0, 1);
     memset(((Obj *)o)->minimapFlags, 0, 0xC);
@@ -442,7 +441,7 @@ struct Holder {
 
 static inline bool Pad_NoPress()
 {
-    return g_Pad.btn[0].pressed == 0;
+    return g_Pad.btn[PAD_SELECT].pressed == PAD_PRESSED;
 }
 
 void DungeonHud_Update(DungeonHud *dungeonHud)

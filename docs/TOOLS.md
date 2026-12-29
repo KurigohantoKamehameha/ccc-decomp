@@ -53,6 +53,7 @@ None of these are distributed here.
 | `readability.py` | Count what still makes the sources hard to read, per folder or with `--by file` per file |
 | `draft_funcs.py X --base game/x.h` | Draft the shared function header of a module, with the versions its callers declare |
 | `rewrite.py DRAFTS` | Replace functions by new versions (`//== FunctionName`, with `<<<a\|\|\|b>>>` variants), only where they still match |
+| `tryfn.py DRAFTS` | Try new versions of single functions and judge each alone (`//== FunctionName`, choices as `{{name:a\|b}}`, `{{name}}` repeats one); `--diff N` shows what differs, `--keep` writes the closest |
 | `join_module.py --again MODULE` | Add functions that have their own file to the file of their module, where they match there; folders and file names are in `symbols/folders.tsv` |
 | `insdiff.py NAME FILE C\|CPP` | Like `sdiff.py`, but aligned: shows only the instructions that really differ |
 | `verify_headers.py game/X.h` | Recompile every source that includes a header |

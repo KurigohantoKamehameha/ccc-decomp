@@ -1,3 +1,4 @@
+#include "game/array_funcs.h"
 #include "game/info_mat_pop.h"
 #include "game/chunk_funcs.h"
 #include "game/file_buf_funcs.h"
@@ -28,8 +29,6 @@
 #include "game/tex_bank_funcs.h"
 
 extern "C" {
-extern void __vec_new(Surface *, int, unsigned int, void (*)(Surface *));
-extern void __vec_delete(void *, int, int, void *, int, int);
 extern const PartId D_089B7264[5];
 void Pak_Request(const char *, int, int, int, int);
 int Pak_PendingCount(void);
@@ -236,7 +235,7 @@ InfoMatPop *InfoMatPop_Ctor(InfoMatPop *menu, int kind, int selection, int arg)
     Task_Ctor((Task *)menu, 0);
     menu->vtable = (void *)InfoMatPop_vtable;
     Layout_Init(&menu->layout);
-    __vec_new(menu->icons, 4, sizeof(Surface), (void (*)(Surface *))Surface_Ctor);
+    __vec_new(menu->icons, 4, sizeof(Surface), Surface_Ctor);
     void *sequence = ((char *)&menu->state);
     InfoMatPopState_Ctor((ScreenState *)sequence);
     FileBuf_Ctor(&menu->text);

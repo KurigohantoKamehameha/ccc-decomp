@@ -1,3 +1,4 @@
+#include "game/array_funcs.h"
 #include "game/event_res.h"
 #include "game/actor_funcs.h"
 #include "game/bust_tex_funcs.h"
@@ -48,26 +49,24 @@
 #include "game/vec.h"
 
 extern "C" {
-extern void *__vec_new(void *, int, int, void *);
-extern int __vec_delete(int, int, int, void *, int, int);
 }
 
 EventRes *EventRes_Ctor(EventRes *eventRes)
 {
-    __vec_new(eventRes->files, 0xF, 0x88, (void *)EventPakRequest_Ctor);
-    __vec_new(eventRes->files2, 0xF, 0x88, (void *)EventPakRequest_Ctor);
-    __vec_new(eventRes->files3, 0xF, 0x88, (void *)EventPakRequest_Ctor);
-    __vec_new(eventRes->pakNames, 0xF, 0x84, (void *)EventPakName_Ctor);
-    __vec_new(eventRes->paks, 0xF, 0x8, (void *)EventPak_Ctor);
-    __vec_new(((char *)&eventRes->soundBanks), 0x14, 0x8, (void *)EventSoundBank_Ctor);
-    __vec_new(((char *)&eventRes->textures), 0xF, 0x8, (void *)EventTexture_Ctor);
-    __vec_new(((char *)&eventRes->pictures), 0xA, 0x70, (void *)EventPicture_Ctor);
-    __vec_new(((char *)&eventRes->effectFiles), 0xF, 0xC, (void *)EventEffectFile_Ctor);
-    __vec_new(((char *)&eventRes->models), 0xA, 0xC, (void *)EventModelSlot_Ctor);
-    __vec_new(((char *)&eventRes->motions), 0xF, 0x4C, (void *)EventMotion_Ctor);
-    __vec_new(((char *)&eventRes->camBanks), 0xA, 0x8, (void *)EventCamBank_Ctor);
-    __vec_new(((char *)&eventRes->actors), 0xA, 0x8, (void *)EventActor_Ctor);
-    __vec_new(eventRes->motionStarts, 0xF, 0x10, (void *)EventMotionStart_Ctor);
+    __vec_new(eventRes->files, 0xF, 0x88, EventPakRequest_Ctor);
+    __vec_new(eventRes->files2, 0xF, 0x88, EventPakRequest_Ctor);
+    __vec_new(eventRes->files3, 0xF, 0x88, EventPakRequest_Ctor);
+    __vec_new(eventRes->pakNames, 0xF, 0x84, EventPakName_Ctor);
+    __vec_new(eventRes->paks, 0xF, 0x8, EventPak_Ctor);
+    __vec_new(((char *)&eventRes->soundBanks), 0x14, 0x8, EventSoundBank_Ctor);
+    __vec_new(((char *)&eventRes->textures), 0xF, 0x8, EventTexture_Ctor);
+    __vec_new(((char *)&eventRes->pictures), 0xA, 0x70, EventPicture_Ctor);
+    __vec_new(((char *)&eventRes->effectFiles), 0xF, 0xC, EventEffectFile_Ctor);
+    __vec_new(((char *)&eventRes->models), 0xA, 0xC, EventModelSlot_Ctor);
+    __vec_new(((char *)&eventRes->motions), 0xF, 0x4C, EventMotion_Ctor);
+    __vec_new(((char *)&eventRes->camBanks), 0xA, 0x8, EventCamBank_Ctor);
+    __vec_new(((char *)&eventRes->actors), 0xA, 0x8, EventActor_Ctor);
+    __vec_new(eventRes->motionStarts, 0xF, 0x10, EventMotionStart_Ctor);
     eventRes->pakCount = 0;
     eventRes->soundBankCount = 0;
     eventRes->textureCount = 0;
@@ -94,16 +93,14 @@ EventRes *EventRes_Ctor(EventRes *eventRes)
     return eventRes;
 }
 
-void EventRes_Dtor(int p0, int p1)
+void EventRes_Dtor(EventRes *eventRes, int flags)
 {
-    if (p0 == 0) {
+    if (!eventRes)
         return;
-    }
-    __vec_delete((p0 + 8512), 0xA, 0x70, (&EventPicture_Dtor), 0, 0);
-    if ((p1 & 0x1) == 0) {
+    __vec_delete(eventRes->pictures, 10, sizeof(EventPicture), EventPicture_Dtor, 0, 0);
+    if (!(flags & 1))
         return;
-    }
-    Mem_Free((void *)(p0));
+    Mem_Free(eventRes);
 }
 
 void EventRes_RequestPak(EventRes *eventRes, const char *name, int value, unsigned char type, unsigned char load)

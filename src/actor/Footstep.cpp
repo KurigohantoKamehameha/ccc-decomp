@@ -69,141 +69,65 @@ int Footstep_GetEffectId(void)
     return resource;
 }
 
-void Footstep_PlaySe(void *self, int k, int mask, const Vec3WA *pos)
+// Not an inline function: SNC then keeps id on the stack.
+#define PICK_SE(first, second)                                                                                         \
+    {                                                                                                                  \
+        switch (kind) {                                                                                                \
+        case 0:                                                                                                        \
+            id = first;                                                                                                \
+            break;                                                                                                     \
+        case 1:                                                                                                        \
+            id = second;                                                                                               \
+            break;                                                                                                     \
+        }                                                                                                              \
+    }
+
+void Footstep_PlaySe(void *self, int kind, int ground, const Vec3WA *pos)
 {
     int id = -1;
-    if ((*(int *)&g_GameState.flags) & 0x80000000)
+    if ((int)g_GameState.flags & 0x80000000)
         return;
-    if ((*(int *)&g_GameState.flags) & GAME_DUNGEON) {
+    if (g_GameState.flags & GAME_DUNGEON) {
         if (Footstep_GetEffectId() == 0x222600D) {
-            switch (k) {
-            case 0:
-                id = 0x8B;
-                break;
-            case 1:
-                id = 0x8B;
-                break;
-            }
-        } else if (g_GameState.area == 0x6C)
+            PICK_SE(0x8B, 0x8B);
+        } else if (g_GameState.area == 0x6C) {
             id = 0x213;
-        else if (!BgField_CheckCurrentWalkable(pos)) {
-            switch (k) {
-            case 0:
-                id = 0x1C;
-                break;
-            case 1:
-                id = 0x1D;
-                break;
-            }
+        } else if (!BgField_CheckCurrentWalkable(pos)) {
+            PICK_SE(0x1C, 0x1D);
         } else {
-            switch (k) {
-            case 0:
-                id = 0x10;
-                break;
-            case 1:
-                id = 0x24;
-                break;
-            }
+            PICK_SE(0x10, 0x24);
         }
     } else {
         int scene = g_GameState.area;
         if (scene == 2 || scene == 0x18 || scene == 0x22) {
-            if (mask & 0x8) {
-                {
-                    switch (k) {
-                    case 0:
-                        id = 0x10;
-                        break;
-                    case 1:
-                        id = 0x24;
-                        break;
-                    }
-                }
-            } else if (mask & 0x10) {
-                {
-                    switch (k) {
-                    case 0:
-                        id = 0x11;
-                        break;
-                    case 1:
-                        id = 0x25;
-                        break;
-                    }
-                }
-            } else if (mask & 0x20) {
-                {
-                    switch (k) {
-                    case 0:
-                        id = 0x12;
-                        break;
-                    case 1:
-                        id = 0x26;
-                        break;
-                    }
-                }
-            } else if (mask & 0x40) {
-                {
-                    switch (k) {
-                    case 0:
-                        id = 0x13;
-                        break;
-                    case 1:
-                        id = 0x27;
-                        break;
-                    }
-                }
-            } else if (mask & 0x80) {
-                {
-                    switch (k) {
-                    case 0:
-                        id = 0x14;
-                        break;
-                    case 1:
-                        id = 0x28;
-                        break;
-                    }
-                }
-            } else if (mask & 0x100) {
-                {
-                    switch (k) {
-                    case 0:
-                        id = 0x15;
-                        break;
-                    case 1:
-                        id = 0x29;
-                        break;
-                    }
-                }
+            if (ground & 0x8) {
+                PICK_SE(0x10, 0x24);
+            } else if (ground & 0x10) {
+                PICK_SE(0x11, 0x25);
+            } else if (ground & 0x20) {
+                PICK_SE(0x12, 0x26);
+            } else if (ground & 0x40) {
+                PICK_SE(0x13, 0x27);
+            } else if (ground & 0x80) {
+                PICK_SE(0x14, 0x28);
+            } else if (ground & 0x100) {
+                PICK_SE(0x15, 0x29);
             }
         } else {
             switch (scene) {
             case 25:
-            case 26: {
-                switch (k) {
-                case 0:
-                    id = 0x216;
-                    break;
-                case 1:
-                    id = 0x217;
-                    break;
-                }
-            } break;
+            case 26:
+                PICK_SE(0x216, 0x217);
+                break;
             case 9:
             case 27:
             case 28:
             case 30:
             case 31:
             case 35:
-            case 37: {
-                switch (k) {
-                case 0:
-                    id = 0x218;
-                    break;
-                case 1:
-                    id = 0x219;
-                    break;
-                }
-            } break;
+            case 37:
+                PICK_SE(0x218, 0x219);
+                break;
             case 1:
             case 3:
             case 4:
@@ -217,26 +141,12 @@ void Footstep_PlaySe(void *self, int k, int mask, const Vec3WA *pos)
             case 23:
             case 29:
             case 32:
-            case 33: {
-                switch (k) {
-                case 0:
-                    id = 0x10;
-                    break;
-                case 1:
-                    id = 0x24;
-                    break;
-                }
-            } break;
-            case 6: {
-                switch (k) {
-                case 0:
-                    id = 0x11;
-                    break;
-                case 1:
-                    id = 0x25;
-                    break;
-                }
-            } break;
+            case 33:
+                PICK_SE(0x10, 0x24);
+                break;
+            case 6:
+                PICK_SE(0x11, 0x25);
+                break;
             }
         }
     }

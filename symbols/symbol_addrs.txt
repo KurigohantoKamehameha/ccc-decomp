@@ -8245,3 +8245,5 @@ g_HeadSkipBones6And25 = 0x089A85B4;
 g_HeadSkipBones23And27 = 0x089A85CC;
 g_LookAtNpcParams1 = 0x089AC860;
 g_LookAtNpcParams2 = 0x089AC944;
+LookParams_Ctor = 0x0881037C; // type:func
+Actor_OnLoadedStub = 0x0881F7B8; // type:func

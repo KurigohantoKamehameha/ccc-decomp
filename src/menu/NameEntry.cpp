@@ -445,7 +445,7 @@ char *NameEntry_GetPressedKanji(NameEntry *menu)
     if (index < 0) {
         return 0;
     }
-    if ((unsigned char)(g_Pad.btn[9].pressed == 0) != 1) {
+    if ((unsigned char)(g_Pad.btn[PAD_CIRCLE].pressed == PAD_PRESSED) != 1) {
         return 0;
     }
 
@@ -1012,7 +1012,7 @@ struct UpdateNameView {
 
 inline bool Hit(int i)
 {
-    return g_Pad.btn[i].pressed == 0;
+    return g_Pad.btn[i].pressed == PAD_PRESSED;
 }
 
 inline void Edit(UpdateNameView *menu, bool &first)

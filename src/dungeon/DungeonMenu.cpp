@@ -397,7 +397,7 @@ int DungeonMenu_IsItemBlocked(DungeonMenu *dungeonMenu, int a, int b)
 
 inline bool Hit(int i)
 {
-    return g_Pad.btn[i].pressed == 0;
+    return g_Pad.btn[i].pressed == PAD_PRESSED;
 }
 
 inline void Play_(int id, bool c)
@@ -503,7 +503,7 @@ struct Item {
 
 inline bool Held(int i)
 {
-    return g_Pad.btn[i].pressed == 0 || g_Pad.btn[i].pressed == 1;
+    return g_Pad.btn[i].pressed == PAD_PRESSED || g_Pad.btn[i].pressed == PAD_HELD;
 }
 
 inline void Play(int id, bool ch)

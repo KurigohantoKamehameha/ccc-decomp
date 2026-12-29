@@ -1,3 +1,4 @@
+#include "game/array_funcs.h"
 #include "game/layout.h"
 #include "game/vec.h"
 #include "game/time_icon_funcs.h"
@@ -29,7 +30,6 @@ typedef struct Menu {
 } Menu;
 
 extern const char s_interface_cmn_i_con_tim_dat[1];
-extern void __vec_new(Icon *, int, unsigned int, void (*)(Icon *));
 extern int LayoutRes_Load(const char *, int, int);
 
 Menu *TimeIcon_Ctor(TimeIcon *menu)
@@ -38,7 +38,7 @@ Menu *TimeIcon_Ctor(TimeIcon *menu)
     ((Menu *)menu)->type = TimeIcon_vtable;
     Layout *layout = &((Menu *)menu)->layout;
     Layout_Init(layout);
-    __vec_new(((Menu *)menu)->icons, 3, sizeof(Icon), (void (*)(Icon *))Surface_Ctor);
+    __vec_new(((Menu *)menu)->icons, 3, sizeof(Icon), Surface_Ctor);
     if (!LayoutRes_Load(s_interface_cmn_i_con_tim_dat, 33, 1))
         return ((Menu *)menu);
     Layout_Setup(layout, 33, 0, 16, 1, 1);

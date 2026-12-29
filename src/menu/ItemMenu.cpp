@@ -1,3 +1,4 @@
+#include "game/array_funcs.h"
 #include "game/item_menu.h"
 #include "game/day_result_globals.h"
 #include "game/equip_funcs.h"
@@ -30,7 +31,6 @@
 #include "game/vec_copy.h"
 
 extern "C" {
-extern void __vec_delete(void *, int, int, void *, int, int);
 extern const PartId D_089B757C[7];
 extern const char *g_ItemMenuOpenParts[4];
 bool MenuInput_IsCrossPressed(bool);

@@ -1,3 +1,4 @@
+#include "game/array_funcs.h"
 #include "game/info_matrix.h"
 #include "game/asset_selection.h"
 #include "game/chunk_funcs.h"
@@ -42,9 +43,7 @@
 #include "game/text_funcs.h"
 
 extern "C" {
-int __vec_new(void *, int, int, int (*)(void *));
 extern StateOf<InfoMatrixParams> *InfoMatrixState_Ctor(StateOf<InfoMatrixParams> *s);
-int __vec_delete(...);
 extern const char *g_InfoMatrixPanelParts[2];
 extern const char *g_InfoMatrixPanelLevelParts[4];
 extern int g_InfoMatrixMtxTab00Part;
@@ -425,15 +424,15 @@ void *InfoMatrix_Init(InfoMatrix *matrix, int openedFromGame, int arg2)
     Layout_Init(&matrix->tabLayout);
     Layout_Init(&matrix->mainLayout);
     Layout_Init(&matrix->layout170);
-    __vec_new(((char *)&matrix->charaIcons), 8, 0x50, (int (*)(void *))Surface_Ctor);
-    __vec_new(((char *)&matrix->numbers), 8, 0x50, (int (*)(void *))Surface_Ctor);
-    __vec_new(((char *)&matrix->icons), 5, 0x50, (int (*)(void *))Surface_Ctor);
-    __vec_new(((char *)&matrix->surfaces860), 8, 0x50, (int (*)(void *))Surface_Ctor);
-    __vec_new(((char *)&matrix->surfacesAE0), 0xD, 0x50, (int (*)(void *))Surface_Ctor);
-    __vec_new(((char *)&matrix->surfacesEF0), 3, 0x50, (int (*)(void *))Surface_Ctor);
-    __vec_new(((char *)&matrix->surfacesFE0), 3, 0x50, (int (*)(void *))Surface_Ctor);
+    __vec_new(((char *)&matrix->charaIcons), 8, 0x50, Surface_Ctor);
+    __vec_new(((char *)&matrix->numbers), 8, 0x50, Surface_Ctor);
+    __vec_new(((char *)&matrix->icons), 5, 0x50, Surface_Ctor);
+    __vec_new(((char *)&matrix->surfaces860), 8, 0x50, Surface_Ctor);
+    __vec_new(((char *)&matrix->surfacesAE0), 0xD, 0x50, Surface_Ctor);
+    __vec_new(((char *)&matrix->surfacesEF0), 3, 0x50, Surface_Ctor);
+    __vec_new(((char *)&matrix->surfacesFE0), 3, 0x50, Surface_Ctor);
     Surface_Ctor(&matrix->matrixIcon);
-    __vec_new(((char *)&matrix->surfaces1120), 3, 0x50, (int (*)(void *))Surface_Ctor);
+    __vec_new(((char *)&matrix->surfaces1120), 3, 0x50, Surface_Ctor);
     temp_s2 = ((char *)&matrix->state);
     InfoMatrixState_Ctor((StateOf<InfoMatrixParams> *)temp_s2);
     Layout_Ctor(&matrix->indicator1240);
@@ -446,7 +445,7 @@ void *InfoMatrix_Init(InfoMatrix *matrix, int openedFromGame, int arg2)
     FileBuf_Ctor(&matrix->text);
     InfoMatrixRules_Ctor(matrix->rules);
     InfoMatrixGroups_Ctor(((char *)&matrix->current));
-    __vec_new(((char *)&matrix->groups), 8, 0x810, (int (*)(void *))InfoMatrixGroups_Ctor);
+    __vec_new(((char *)&matrix->groups), 8, 0x810, InfoMatrixGroups_Ctor);
     ScrollBar_Ctor(&matrix->scrollBar);
     matrix->level = 0;
     matrix->startChara = arg2;

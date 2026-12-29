@@ -182,7 +182,7 @@ int MenuInput_ScrollList(int *top, int *cursor, int count, int rows)
 
 int MenuInput_IsCirclePressed(int se)
 {
-    if ((((unsigned int)g_Pad.btn[9].pressed < 1) & 0xFF) == 0) {
+    if ((((unsigned int)g_Pad.btn[PAD_CIRCLE].pressed < 1) & 0xFF) == 0) {
         return 0;
     }
     Se_Play(se);
@@ -193,7 +193,7 @@ int MenuInput_IsCrossPressed(int arg0)
 {
     int temp_a1;
 
-    temp_a1 = (g_Pad.btn[10].pressed == 0) & 0xFF;
+    temp_a1 = (g_Pad.btn[PAD_CROSS].pressed == PAD_PRESSED) & 0xFF;
     if (temp_a1 != 0) {
         if (arg0 & 0xFF) {
             Se_Play(SE_CANCEL);
@@ -207,7 +207,7 @@ int MenuInput_IsTrianglePressed(int arg0)
 {
     int temp_a1;
 
-    temp_a1 = (g_Pad.btn[8].pressed == 0) & 0xFF;
+    temp_a1 = (g_Pad.btn[PAD_TRIANGLE].pressed == PAD_PRESSED) & 0xFF;
     if (temp_a1 != 0) {
         if (arg0 & 0xFF) {
             Se_Play(6);
@@ -221,7 +221,7 @@ int MenuInput_IsSquarePressed(int arg0)
 {
     int temp_a1;
 
-    temp_a1 = (g_Pad.btn[11].pressed == 0) & 0xFF;
+    temp_a1 = (g_Pad.btn[PAD_SQUARE].pressed == PAD_PRESSED) & 0xFF;
     if (temp_a1 != 0) {
         if (arg0 & 0xFF) {
             Se_Play(6);
@@ -235,7 +235,7 @@ int MenuInput_IsSelectPressed(int arg0)
 {
     int temp_a1;
 
-    temp_a1 = (g_Pad.btn[0].pressed == 0) & 0xFF;
+    temp_a1 = (g_Pad.btn[PAD_SELECT].pressed == PAD_PRESSED) & 0xFF;
     if (temp_a1 != 0) {
         if (arg0 & 0xFF) {
             Se_Play(6);
@@ -247,7 +247,7 @@ int MenuInput_IsSelectPressed(int arg0)
 
 int MenuInput_IsUpPressed(int playSe)
 {
-    int pressed = g_Pad.btn[2].pressed == 0;
+    int pressed = g_Pad.btn[PAD_UP].pressed == PAD_PRESSED;
     if (pressed != 0 && (playSe & 0xFF)) {
         Se_Play(SE_CURSOR);
     }
@@ -256,7 +256,7 @@ int MenuInput_IsUpPressed(int playSe)
 
 int MenuInput_IsDownPressed(int playSe)
 {
-    int pressed = g_Pad.btn[4].pressed == 0;
+    int pressed = g_Pad.btn[PAD_DOWN].pressed == PAD_PRESSED;
     if (pressed != 0 && (playSe & 0xFF)) {
         Se_Play(SE_CURSOR);
     }
@@ -265,7 +265,7 @@ int MenuInput_IsDownPressed(int playSe)
 
 int MenuInput_IsLeftPressed(int playSe)
 {
-    int pressed = g_Pad.btn[5].pressed == 0;
+    int pressed = g_Pad.btn[PAD_LEFT].pressed == PAD_PRESSED;
     if (pressed != 0 && (playSe & 0xFF)) {
         Se_Play(SE_CURSOR);
     }
@@ -274,7 +274,7 @@ int MenuInput_IsLeftPressed(int playSe)
 
 int MenuInput_IsRightPressed(int playSe)
 {
-    int pressed = g_Pad.btn[3].pressed == 0;
+    int pressed = g_Pad.btn[PAD_RIGHT].pressed == PAD_PRESSED;
     if (pressed != 0 && (playSe & 0xFF)) {
         Se_Play(SE_CURSOR);
     }
@@ -283,7 +283,7 @@ int MenuInput_IsRightPressed(int playSe)
 
 int MenuInput_IsLPressed(int playSe)
 {
-    int pressed = g_Pad.btn[6].pressed == 0;
+    int pressed = g_Pad.btn[PAD_L].pressed == PAD_PRESSED;
     if (pressed != 0 && (playSe & 0xFF)) {
         Se_Play(6);
     }
@@ -292,7 +292,7 @@ int MenuInput_IsLPressed(int playSe)
 
 int MenuInput_IsRPressed(int playSe)
 {
-    int pressed = g_Pad.btn[7].pressed == 0;
+    int pressed = g_Pad.btn[PAD_R].pressed == PAD_PRESSED;
     if (pressed != 0 && (playSe & 0xFF)) {
         Se_Play(6);
     }
@@ -353,7 +353,7 @@ int MenuInput_IsLHeld(void)
     int var_a1;
 
     var_a1 = 0;
-    if ((g_Pad.btn[6].pressed == 0) || (g_Pad.btn[6].pressed == 1)) {
+    if ((g_Pad.btn[PAD_L].pressed == PAD_PRESSED) || (g_Pad.btn[PAD_L].pressed == PAD_HELD)) {
         var_a1 = 1;
     }
     return var_a1 & 0xFF;
@@ -364,7 +364,7 @@ int MenuInput_IsRHeld(void)
     int var_a1;
 
     var_a1 = 0;
-    if ((g_Pad.btn[7].pressed == 0) || (g_Pad.btn[7].pressed == 1)) {
+    if ((g_Pad.btn[PAD_R].pressed == PAD_PRESSED) || (g_Pad.btn[PAD_R].pressed == PAD_HELD)) {
         var_a1 = 1;
     }
     return var_a1 & 0xFF;

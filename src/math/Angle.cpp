@@ -12,47 +12,44 @@ extern char D_08A29A60[1];
 extern void __record_needed_destruction(void *);
 }
 
-float Angle_ToRad(float x)
+float Angle_ToRad(float degrees)
 {
-    return x * DEG_TO_RAD;
+    return degrees * DEG_TO_RAD;
 }
 
-float Angle_ToDeg(float x)
+float Angle_ToDeg(float radians)
 {
-    return x * RAD_TO_DEG;
+    return radians * RAD_TO_DEG;
 }
 
-float Angle_Wrap360(float a0)
+float Angle_Wrap360(float degrees)
 {
-    if (a0 >= 0.0f && a0 < 360.0f) {
-        return a0;
-    } else {
-        float v = (float)fmod((double)a0, 360.0);
-        if (v < 0.0f) {
-            v += 360.0f;
-        } else if (v > 360.0f) {
-            v -= 360.0f;
-        }
-        return v;
-    }
+    if (degrees >= 0.0f && degrees < 360.0f)
+        return degrees;
+    float wrapped = (float)fmod((double)degrees, 360.0);
+    if (wrapped < 0.0f)
+        wrapped += 360.0f;
+    else if (wrapped > 360.0f)
+        wrapped -= 360.0f;
+    return wrapped;
 }
 
-float Angle_FromXZ(float a, float b, float c)
+float Angle_FromXZ(float x, float y, float z)
 {
-    return Angle_ToDeg(func_089896DC(a, c));
+    return Angle_ToDeg(func_089896DC(x, z));
 }
 
 float Angle_GetPitch(float x, float y, float z)
 {
-    float l = Angle_GetLength(x, y, z);
-    if (l == 0.0f)
+    float length = Angle_GetLength(x, y, z);
+    if (length == 0.0f)
         return 0.0f;
-    float c = y / l;
-    if (c >= 1.0f)
-        c = 1.0f;
-    else if (c <= -1.0f)
-        c = -1.0f;
-    return Angle_ToDeg(asinf(-c));
+    float sine = y / length;
+    if (sine >= 1.0f)
+        sine = 1.0f;
+    else if (sine <= -1.0f)
+        sine = -1.0f;
+    return Angle_ToDeg(asinf(-sine));
 }
 
 void Angle_InitGlobal(void)
@@ -67,41 +64,45 @@ float Angle_GetLength(float x, float y, float z)
 
 void Angle_InitGlobalAxis(void)
 {
-    float new_var;
-    new_var = -1.0f;
+    float z = -1.0f;
     D_08B6C478.x = 0.0f;
     D_08B6C478.y = 0.0f;
-    D_08B6C478.z = new_var;
+    D_08B6C478.z = z;
     __record_needed_destruction(D_08A29A60);
 }
 
-float Angle_AbsDiffRad(float arg0, float arg1)
+float Angle_AbsDiffRad(float a, float b)
 {
-    float temp_f0;
-    float temp_f14;
-    float temp_f15;
-    float new_var[2];
-    float var_f16;
-    temp_f15 = (arg0 + 3.1415927f) - (arg1 + 3.1415927f);
-    temp_f14 = temp_f15 + 6.2831855f;
-    new_var[0] = temp_f15;
-    temp_f0 = temp_f15 - 6.2831855f;
-    if (new_var[0] < 0.0f) {
-        new_var[0] = -temp_f15;
-    }
-    var_f16 = temp_f14;
-    if (var_f16 < 0.0f) {
-        var_f16 = -temp_f14;
-    }
-    new_var[1] = temp_f0;
-    if (new_var[1] < 0.0f) {
-        new_var[1] = -temp_f0;
-    }
-    if ((!(new_var[0] < var_f16)) || (!(new_var[0] < new_var[1]))) {
-        if (var_f16 < new_var[1]) {
-            return temp_f14;
-        }
-        return temp_f0;
-    }
-    return temp_f15;
+    float difference = (a + 3.1415927f) - (b + 3.1415927f);
+    float above = difference + 6.2831855f;
+    float below = difference - 6.2831855f;
+    float size = difference < 0.0f ? -difference : difference;
+    float sizeAbove = above < 0.0f ? -above : above;
+    float sizeBelow = below < 0.0f ? -below : below;
+    if (size < sizeAbove && size < sizeBelow)
+        return difference;
+    if (sizeAbove < sizeBelow)
+        return above;
+    return below;
+}
+
+unsigned char Angle_IsNear(float a, float b, float tolerance)
+{
+    float difference = Angle_AbsDiff(a, b);
+    return difference <= tolerance;
+}
+
+unsigned char Angle_IsFar(float a, float b, float tolerance)
+{
+    return !Angle_IsNear(a, b, tolerance);
+}
+
+Vec3 Angle_RotateY(const Vec3 *vector, float degrees)
+{
+    Vec3 rotated;
+    float angle = Angle_ToRad(degrees);
+    rotated.x = vector->x * cosf(angle) + vector->z * sinf(angle);
+    rotated.y = vector->y;
+    rotated.z = vector->z * cosf(angle) - vector->x * sinf(angle);
+    return rotated;
 }

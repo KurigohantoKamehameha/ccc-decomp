@@ -1,3 +1,4 @@
+#include "game/array_funcs.h"
 #include "game/option_menu.h"
 #include "game/binder_funcs.h"
 #include "game/file_buf_funcs.h"
@@ -32,9 +33,7 @@
 #include "game/tex_bank_funcs.h"
 
 extern "C" {
-void __vec_new(void *, int, int, void *);
 extern StateOf<OptionMenuParams> *OptionMenuState_Ctor(StateOf<OptionMenuParams> *s);
-extern void __vec_delete(void *, int, int, void *, int, int);
 extern int g_OptionStageImages[1];
 extern int g_OptionDifficultyImages[1];
 extern ScreenStateFunc D_089B8860;

@@ -46,7 +46,7 @@ By folder, so nobody has to look up addresses. The two halves add up to 6,361 an
 
 | Folder | Main modules | Files | Functions | Alone | types | protos | raw | unnamed | short | long | Status |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| `actor` | `Actor`, `ActorAi`, `ActorAppearance`, `LookAt`, `Player` | 35 | 345 | 20 | 36 | 49 | 90 | 207 | 192 | 3 | open |
+| `actor` | `Actor`, `ActorAi`, `ActorAppearance`, `LookAt`, `Player` | 35 | 345 | 20 | 36 | 49 | 90 | 207 | 192 | 3 | types, flags, actor kinds and the AI script named; `LookAt`, `LookTurn`, `Angle` rewritten; 8 left alone; `Actor` and `ActorAppearance` still to be read through |
 | `battle` | `Battle`, `BattleUnit`, `BattleHud`, `BattleActions`, `Skill` | 126 | 651 | 96 | 333 | 185 | 202 | 59 | 420 | 18 | open |
 | `chara` | `Chara`, `CharaPack`, `CharaData`, parameter tables | 39 | 221 | 19 | 72 | 15 | 124 | 40 | 43 | 1 | open |
 | `dungeon` | `DungeonHud`, `DungeonSelect`, `Minimap`, `DayResult` | 43 | 269 | 23 | 94 | 65 | 257 | 411 | 70 | 5 | open |
@@ -72,7 +72,7 @@ By folder, so nobody has to look up addresses. The two halves add up to 6,361 an
   decompiler names. **unnamed**: `func_...`, `D_...` and fields like `f1C`. **short**: one-letter pointer names. **long**: lines over 120
   characters.
 - A header belongs to whoever owns the folder of its module.
-- `Actor` had its first pass and shows the style. Its two big AI functions, the bare AI conditions and some short names are still open.
+- `Actor` had its first pass and shows the style. The commands of the AI script are in `ai_script.h`.
 
 ### Order
 
@@ -102,7 +102,7 @@ By folder, so nobody has to look up addresses. The two halves add up to 6,361 an
    For every folder: heap numbers (`Heap_Get(HEAP_GAME)`) are in `heap_funcs.h`, pad buttons and their states in `pad.h`, file load flags in
    `file_funcs.h`, and the volume, pan and channel numbers of `Sound_*` calls in `sound.h`.
    Who an actor is (`Actor_FindByKind(ACTOR_KIND_PLAYER)`) is in `actor_kinds.h`, the bits of `aiEvents` in `ai_events.h` and the last fade step
-   in `actor_fade.h`; the first half still has the bare numbers.
+   in `actor_fade.h`; done in both halves.
    The first half can use `field_obj.h`, `field_scene.h`, `collision.h`, `battle_param.h` and `game_flags.h` for the same numbers. Bare on
    purpose, because nothing proves a meaning: field flags `0x400` and `0x40000`, battle flags `0x8000` and `0x200000`,
    game flags `0x100` and `0x280000`, actor flags `0x1`, `0x10`, `0x400`, `0x80000` and `0x10000000`, actor options, script operation numbers,

@@ -1,16 +1,17 @@
 #include "game/actor_fade.h"
-#include "game/actor_kinds.h"
-#include "game/field_obj.h"
-#include "game/field_scene.h"
 #include "game/actor_flag_groups.h"
 #include "game/actor_funcs.h"
 #include "game/actor_globals.h"
+#include "game/actor_kinds.h"
+#include "game/array_funcs.h"
 #include "game/chara_funcs.h"
 #include "game/chara_globals.h"
 #include "game/d_list_funcs.h"
 #include "game/field_funcs.h"
+#include "game/field_obj.h"
 #include "game/field_obj_globals.h"
 #include "game/field_obj_list.h"
+#include "game/field_scene.h"
 #include "game/hidden_request.h"
 #include "game/libc_funcs.h"
 #include "game/mem_funcs.h"
@@ -30,7 +31,6 @@ using namespace vec_ops;
 
 extern "C" {
 int Sphere_GetOverlap(const Pos3W *, const Pos3W *, float, float, float *);
-void __vec_new(void *, int, int, Actor *(*)(Actor *));
 void __record_needed_destruction(int *);
 extern Vec3 D_08A28310;
 extern int D_08A28324;
@@ -558,4 +558,9 @@ void ActorMgr_ExpireTimers(void)
                 actor->timer = 1;
         }
     }
+}
+
+void ActorMgr_DestroyActors(void)
+{
+    __vec_delete(g_ActorMgr, 4, sizeof(Actor), Actor_Dtor, 0, 0);
 }

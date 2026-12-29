@@ -1,6 +1,3 @@
-#include "game/field_scene.h"
-#include "game/angle.h"
-#include "game/actor_kinds.h"
 #include "game/actor.h"
 #include "game/action_funcs.h"
 #include "game/actor_actions.h"
@@ -8,11 +5,16 @@
 #include "game/actor_flag_groups.h"
 #include "game/actor_funcs.h"
 #include "game/actor_globals.h"
+#include "game/actor_kinds.h"
 #include "game/actor_ref_funcs.h"
 #include "game/actor_textures_funcs.h"
+#include "game/angle.h"
+#include "game/angle_funcs.h"
 #include "game/area_shape.h"
 #include "game/area_shape_funcs.h"
+#include "game/array_funcs.h"
 #include "game/bg_field_funcs.h"
+#include "game/camera_funcs.h"
 #include "game/camera_globals.h"
 #include "game/chara_anim_paks_funcs.h"
 #include "game/chara_funcs.h"
@@ -20,6 +22,7 @@
 #include "game/chara_ids.h"
 #include "game/chara_rotation_list_funcs.h"
 #include "game/chara_sound_funcs.h"
+#include "game/collision_group_funcs.h"
 #include "game/d_list_funcs.h"
 #include "game/design_data_funcs.h"
 #include "game/design_parts.h"
@@ -29,6 +32,7 @@
 #include "game/event_funcs.h"
 #include "game/field_effect_funcs.h"
 #include "game/field_funcs.h"
+#include "game/field_scene.h"
 #include "game/field_status_funcs.h"
 #include "game/flag_funcs.h"
 #include "game/footstep_funcs.h"
@@ -54,18 +58,15 @@
 #include "game/vec3_funcs.h"
 #include "game/vec_ops.h"
 #include "game/vfpu_funcs.h"
-#include "game/angle_funcs.h"
-#include "game/camera_funcs.h"
 
 using namespace vec_ops;
 
 extern "C" {
-void *__vec_new(void *, int, int, void *);
-void __vec_delete(void *, int, int, void (*)(PaletteAnim *), int, int);
 extern Mat4 Actor_GetWorldMatrix(Actor *);
 extern const char *g_AnkleShapeName[1];
 extern const char *g_AnkleShapeNames[2];
 extern const double g_PathTurnEpsilon;
+int CollisionData_RayCast(void *, Pos3W *, Pos3W *, int, int, Vec4A *, Pos3W *, int *, int);
 }
 
 void Actor_MakePartner(const char *name)
@@ -141,12 +142,12 @@ Actor *Actor_Ctor(Actor *actor)
     ActorTextures_Ctor(&actor->costumeTextures);
     actor->modelVariant = 1;
     actor->variant = -1;
-    __vec_new(actor->paletteAnims, 4, sizeof(PaletteAnim), (void *)PaletteAnim_Ctor);
+    __vec_new(actor->paletteAnims, 4, sizeof(PaletteAnim), PaletteAnim_Ctor);
     actor->data = 0;
     actor->skillTable = 0;
     actor->f1B98 = 0;
     actor->fx = 0;
-    __vec_new(actor->effects, 8, sizeof(ActorEffect *), (void *)ActorRef_Ctor);
+    __vec_new(actor->effects, 8, sizeof(ActorEffect *), ActorRef_Ctor);
     DList_Init((DListNode *)&actor->node);
     actor->node.actor = actor;
     DList_Init((DListNode *)&actor->link);
@@ -172,7 +173,7 @@ void Actor_Dtor(Actor *actor, unsigned int mode)
             actor->fx = 0;
         }
         Actor_FreePartFades(actor);
-        __vec_delete(actor->paletteAnims, 4, sizeof(PaletteAnim), (void (*)(PaletteAnim *))PaletteAnim_Dtor, 0, 0);
+        __vec_delete(actor->paletteAnims, 4, sizeof(PaletteAnim), PaletteAnim_Dtor, 0, 0);
         CharaAnimPaks_Dtor(&actor->animPaks, 2);
         ActorCallback_Dtor(&actor->materialAnimCallback, 2);
         LookAt_Dtor(&actor->motion, 2);
@@ -1699,4 +1700,94 @@ void Actor_UpdateButtons(Actor *actor)
 int Actor_GetHpMpChange(Actor *actor, int kind, int parameter, int amount, int current, int maximum)
 {
     return amount;
+}
+
+inline void Set(Pos3W &v, float x, float y, float z)
+{
+    v.x = x;
+    v.y = y;
+    v.z = z;
+}
+
+void Actor_UpdateGround(Actor *actor)
+{
+    void *mesh = (void *)BgField_GetCollision();
+    void *group = BgField_GetCollisionList();
+    if (Field_HasFlag(FIELD_NO_OBJECT_COLLISION))
+        return;
+    if (actor->flags & ACTOR_NO_FIELD_COLLISION)
+        return;
+    if (!mesh)
+        return;
+    if (!group)
+        return;
+    Pos3W from, to, normal;
+    Vec4A hit;
+    int count;
+    float yaw = sceVfpuScalarAtan2(actor->forward.x, actor->forward.z);
+    from.x = actor->pos.x;
+    from.y = actor->pos.y + 100.0f;
+    from.z = actor->pos.z;
+    Set(to, actor->pos.x, actor->pos.y - 100.0f, actor->pos.z);
+    actor->onGround =
+        CollisionData_RayCast(mesh, &from, &to, 1, 1, &hit, (Pos3W *)&actor->groundNormal, &actor->groundAttr, 0);
+    if (actor->onGround) {
+        if (!Event_Get() && (g_GameState.area != 0x20 || g_GameState.area != 0x21))
+            actor->pos.y = hit.y;
+    }
+    actor->stateFlags &= ~ACTOR_STATE_TOUCHING_WALL;
+    int moved = 0;
+    if ((actor->options & 0x40) || (actor->stateFlags & ACTOR_STATE_PUSHED)) {
+        from.x = actor->pos.x;
+        from.y = actor->prevPosition.y;
+        from.z = actor->pos.z;
+        to = *(Pos3W *)&actor->prevPosition;
+        from.y += 0.5f;
+        to.y += 0.5f;
+        if (CollisionGroup_RayCast(
+                (CollisionGroup *)group, (Vec3WA *)&from, (Vec3WA *)&to, 2, &hit, (Vec3WA *)&normal, 0)) {
+            actor->pos.x = hit.x + normal.x * actor->settings->width;
+            actor->pos.z = hit.z + normal.z * actor->settings->width;
+            from.x = actor->pos.x;
+            from.y = actor->pos.y + 100.0f;
+            from.z = actor->pos.z;
+            Set(to, actor->pos.x, actor->pos.y - 100.0f, actor->pos.z);
+            actor->onGround = CollisionData_RayCast(
+                mesh, &from, &to, 1, 1, &hit, (Pos3W *)&actor->groundNormal, &actor->groundAttr, 0);
+            if (actor->onGround)
+                actor->pos.y = hit.y;
+        }
+    }
+    from.x = actor->pos.x;
+    from.y = actor->pos.y + 0.6f;
+    from.z = actor->pos.z;
+    for (int i = 0; i < 2; i++) {
+        count = 0;
+        hit.w = -99999.9f;
+        if (CollisionGroup_SphereCast((CollisionGroup *)group, (Vec3WA *)&from, actor->settings->width, 2, 1, &hit,
+                (Vec3WA *)&normal, (Vec3WA *)&count)) {
+            normal *= hit.w;
+            from.x += normal.x;
+            from.z += normal.z;
+            moved = 1;
+            actor->stateFlags |= ACTOR_STATE_TOUCHING_WALL;
+        }
+        if (count < 2)
+            break;
+    }
+    if (moved) {
+        Vec4A position;
+        position.x = from.x;
+        position.y = actor->pos.y;
+        position.z = from.z;
+        position.w = 1.0f;
+        Mat4Axes matrix;
+        Vfpu_Mat4Identity(&matrix);
+        sceVfpuMatrix4RotY(&matrix, &matrix, yaw);
+        Vfpu_Mat4Translate(&matrix, &matrix, &position);
+        memcpy(&actor->right, &matrix, 0x40);
+        actor->position.x = actor->pos.x;
+        actor->position.y = actor->pos.y;
+        actor->position.z = actor->pos.z;
+    }
 }

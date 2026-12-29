@@ -1,3 +1,4 @@
+#include "game/array_funcs.h"
 #include "game/shop.h"
 #include "game/byte_flag.h"
 #include "game/chara_ids.h"
@@ -80,7 +81,6 @@ extern PartId D_089BA690[2];
 extern PartId D_089BA818[29];
 extern const char *g_ShopCursorPart[1];
 extern const char *g_ShopHiddenParts[16];
-void *__vec_new(void *, int, int, void *(*)(void *));
 void *ShopState_Ctor(void *);
 int LayoutRes_Load(const char *, int, int);
 extern const char *g_ShopShopTtl00Part;
@@ -899,13 +899,13 @@ void *Shop_LoadAssets(void *menuArg)
     ShopSlot_Init((ShopSlot *)menu->slot);
     Layout_Init((Layout *)menu->l240);
     Layout_Init((Layout *)menu->l2A0);
-    __vec_new(menu->a300, 3, 0x50, (void *(*)(void *))Surface_Ctor);
-    __vec_new(menu->a3F0, 2, 0x50, (void *(*)(void *))Surface_Ctor);
-    __vec_new(menu->a490, 7, 0x50, (void *(*)(void *))Surface_Ctor);
-    __vec_new(menu->a6C0, 7, 0x50, (void *(*)(void *))Surface_Ctor);
-    __vec_new(menu->a8F0, 7, 0x50, (void *(*)(void *))Surface_Ctor);
-    __vec_new(menu->aB20, 2, 0x50, (void *(*)(void *))Surface_Ctor);
-    __vec_new(menu->aBC0, 2, 0x50, (void *(*)(void *))Surface_Ctor);
+    __vec_new(menu->a300, 3, 0x50, Surface_Ctor);
+    __vec_new(menu->a3F0, 2, 0x50, Surface_Ctor);
+    __vec_new(menu->a490, 7, 0x50, Surface_Ctor);
+    __vec_new(menu->a6C0, 7, 0x50, Surface_Ctor);
+    __vec_new(menu->a8F0, 7, 0x50, Surface_Ctor);
+    __vec_new(menu->aB20, 2, 0x50, Surface_Ctor);
+    __vec_new(menu->aBC0, 2, 0x50, Surface_Ctor);
     Surface_Ctor(&menu->aC60);
     ShopState_Ctor(menu->seq);
     FileBuf_Ctor((FileRef *)menu->text);

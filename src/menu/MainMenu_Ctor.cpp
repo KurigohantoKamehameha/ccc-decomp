@@ -1,3 +1,4 @@
+#include "game/array_funcs.h"
 #include "game/layout.h"
 #include "game/main_menu.h"
 #include "game/main_menu_equip_page_funcs.h"
@@ -18,7 +19,6 @@ struct P {
 };
 
 extern struct P MainMenu_UpdateMain_method2;
-void __vec_new(void *, int, int, void *);
 void MainMenuState_Ctor(void *);
 
 MainMenu *MainMenu_Ctor(MainMenu *menu)
@@ -27,11 +27,11 @@ MainMenu *MainMenu_Ctor(MainMenu *menu)
     LayoutSet_Ctor((Layout *)menu);
     Layout_Init(&menu->mainLayout);
     Layout_Init(&menu->textLayout);
-    __vec_new(((char *)&menu->slashes), 3, 0x50, (void *)Surface_Ctor);
+    __vec_new(((char *)&menu->slashes), 3, 0x50, Surface_Ctor);
     Surface_Ctor(&menu->partnerImage);
     Surface_Ctor(&menu->playerImage);
     Surface_Ctor(&menu->sgImage);
-    __vec_new(((char *)&menu->gauges), 3, 0x40, (void *)Gauge_Ctor);
+    __vec_new(((char *)&menu->gauges), 3, 0x40, Gauge_Ctor);
     FileBuf_Ctor(&menu->text);
     menu->selection = 0;
     menu->f490 = 0;

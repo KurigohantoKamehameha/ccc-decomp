@@ -9,7 +9,7 @@ typedef struct CharaPackView CharaPackView;
 #ifdef __cplusplus
 extern "C" {
 #endif
-int CharaPack_CreateEntries(void);
+void CharaPack_CreateEntries(void);
 CharaPackEntry *CharaPack_FindByCharaId(int id);
 unsigned char CharaPack_GetAltData(int id);
 int CharaPack_HasCharaId(int id);

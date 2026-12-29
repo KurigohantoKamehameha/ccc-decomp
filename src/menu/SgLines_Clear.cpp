@@ -1,15 +1,11 @@
+#include "game/sg.h"
 #include "game/sg_line_funcs.h"
+#include "game/sg_lines_funcs.h"
 
-extern "C" {
-typedef struct E {
-    char d[0x40];
-} E;
-
-void SgLines_Clear(E (*a)[2])
+void SgLines_Clear(SgLine (*rows)[2])
 {
     int i, j;
     for (i = 0; i < 11; i++)
         for (j = 0; j < 2; j++)
-            SgLine_Clear(&a[i][j]);
-}
+            SgLine_Clear(&rows[i][j]);
 }

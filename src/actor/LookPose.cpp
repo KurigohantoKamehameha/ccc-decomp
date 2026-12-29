@@ -15,7 +15,7 @@ struct LookParams {
     int fC, f10;
 };
 
-extern "C" LookParams *func_0881037C(LookParams *params)
+extern "C" LookParams *LookParams_Ctor(LookParams *params)
 {
     params->f0 = 0.0f;
     params->f4 = 0.3f;

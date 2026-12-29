@@ -42,7 +42,7 @@ inline void Ind::Tint(LayoutColor c)
 
 inline bool Hit(int i)
 {
-    return g_Pad.btn[i].pressed == 0;
+    return g_Pad.btn[i].pressed == PAD_PRESSED;
 }
 
 inline void Play(int id, bool ch)

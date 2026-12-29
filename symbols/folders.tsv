@@ -58,8 +58,7 @@ BgField_(?:\w*(?:Model|Part|Palette|Dungeon|Fade|Darken|Brighten|GroundEffect|Sh
 (?:Mat4|Math|Vec3|Angle|Plane|Sphere|Segment|Box|Geom|Shape|Random) math
 func_08806800 dungeon Day
 func_08806D18|func_0896C9EC system Game
-func_0881037C actor LookPose
-func_0881F7B8 actor Player
+LookParams actor LookPose
 func_08821E40 chara CharaId
 func_089560A4 effect EffectLists
 func_08956138 model AnimKeys

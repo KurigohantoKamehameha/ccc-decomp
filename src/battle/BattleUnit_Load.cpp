@@ -1,3 +1,4 @@
+#include "game/array_funcs.h"
 #include "game/unit_events.h"
 #include "game/battle.h"
 #include "game/actor_funcs.h"
@@ -16,7 +17,6 @@
 #include "game/chara_ids.h"
 #include "game/effect_system_funcs.h"
 extern "C" {
-void *__vec_new(void *, int, int, Script *(*)(Script *));
 }
 
 struct Hd {

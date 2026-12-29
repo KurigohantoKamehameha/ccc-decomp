@@ -1,3 +1,4 @@
+#include "game/array_funcs.h"
 #include "game/time_icon.h"
 #include "game/layout.h"
 #include "game/layout_funcs.h"
@@ -14,7 +15,6 @@
 #include "game/vec_copy.h"
 
 extern "C" {
-extern void __vec_delete(void *, int, int, void *, int, int);
 extern const char s_0[1], s_day_no[1];
 }
 

@@ -1,3 +1,4 @@
+#include "game/array_funcs.h"
 #include "game/main_menu.h"
 #include "game/chara_assets_funcs.h"
 #include "game/chara_ids.h"
@@ -56,7 +57,6 @@
 extern "C" {
 extern void *g_MainMenuMotionCount;
 extern void *g_MainMenuSubMotionCount;
-extern void __vec_delete(void *, int, int, void (*)(void *, int), int, int);
 extern const char *const g_MainMenuGaugeImages[3];
 extern const PartId D_089B793C[11];
 extern const int g_Round1Triggers[2];
@@ -226,15 +226,15 @@ void MainMenu_Dtor(char *s, int flags)
         Layout *base = (Layout *)(s + 0x120);
         if (base) {
             FileBuf_Dtor((int)(s + 0x480), 2);
-            __vec_delete(s + 0x3C0, 3, 0x40, (void (*)(void *, int))Gauge_Dtor, 0, 0);
+            __vec_delete(s + 0x3C0, 3, 0x40, Gauge_Dtor, 0, 0);
             Surface_Dtor((Surface *)(s + 0x370), 2);
             Surface_Dtor((Surface *)(s + 0x320), 2);
             Surface_Dtor((Surface *)(s + 0x2D0), 2);
-            __vec_delete(s + 0x1E0, 3, 0x50, (void (*)(void *, int))Surface_Dtor, 0, 0);
+            __vec_delete(s + 0x1E0, 3, 0x50, Surface_Dtor, 0, 0);
             Layout_Delete((Layout *)(s + 0x180), 2);
             Layout_Delete(base, 2);
         }
-        LayoutSet_Dtor((int)s, 2);
+        LayoutSet_Dtor((Layout *)s, 2);
         if (flags & 1)
             Mem_Free(s);
     }

@@ -1,3 +1,4 @@
+#include "game/array_funcs.h"
 #include "game/actor_funcs.h"
 #include "game/script.h"
 #include "game/bg_field_funcs.h"
@@ -8,8 +9,6 @@
 
 extern "C" {
 Script *Field_GetScript(void);
-Script *__vec_new(int, int, int, Script *(*)(Script *));
-Script *func_0898854C(char *, int, int, Script *(*)(Script *), int);
 }
 
 inline Script *NewSubScripts(Actor *actor)
@@ -19,7 +18,7 @@ inline Script *NewSubScripts(Actor *actor)
     int block = (int)Heap3_NewArrayTagged(count * sizeof(Script) + g_ArrayHeaderSize, 1);
     if (block) {
         int header = g_ArrayHeaderSize;
-        subs = func_0898854C((char *)(block + header), count, sizeof(Script), Script_Init, 0);
+        subs = (Script *)func_0898854C((void *)(block + header), count, sizeof(Script), Script_Init, 0);
     }
     return subs;
 }
@@ -47,7 +46,7 @@ void Actor_InitAiScript(Actor *actor)
     if (actor->async)
         actor->script2.subs = NewSubScripts(actor);
     else
-        actor->script2.subs = __vec_new(0, actor->script2.subCount, sizeof(Script), Script_Init);
+        actor->script2.subs = (Script *)__vec_new(0, actor->script2.subCount, sizeof(Script), Script_Init);
     for (int i = 0; i < actor->script2.subCount; i++) {
         actor->script2.subs[i].owner = script;
         actor->script2.subs[i].base = actor->script2.base;

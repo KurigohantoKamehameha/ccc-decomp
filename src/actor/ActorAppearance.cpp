@@ -1,3 +1,4 @@
+#include "game/array_funcs.h"
 #include "game/actor.h"
 #include "game/actor_funcs.h"
 #include "game/area_funcs.h"
@@ -10,6 +11,7 @@
 #include "game/chara_funcs.h"
 #include "game/costume.h"
 #include "game/costume_color_funcs.h"
+#include "game/costume_palettes.h"
 #include "game/costume_palettes_funcs.h"
 #include "game/event_funcs.h"
 #include "game/field_funcs.h"
@@ -34,7 +36,6 @@ extern const double D_089A8078;
 void Gfx_DrawDisc(int, Vec3WA *, int, int, int, float);
 extern int g_FaceShapeNames[4];
 extern int g_FacePartsShapeNames[4];
-extern int __vec_delete(void *, int, int, void *, int, int);
 extern float g_BlinkLeftAngle;
 extern float g_BlinkRightAngle;
 extern const ColorPair g_GlassColors[1];
@@ -67,10 +68,8 @@ inline void *operator new(unsigned int size)
     return Mem_New(size);
 }
 
-struct CostumePalettes {
-    char palettes[3][0x40];
-
-    CostumePalettes() { CostumePalettes_Ctor((int)this); }
+struct NewCostumePalettes : CostumePalettes {
+    NewCostumePalettes() { CostumePalettes_Ctor(this); }
 };
 
 void Actor_InitCostume(Actor *actor, int mode, int ankle, int second, int pants, int glassColor, int legColor,
@@ -78,7 +77,7 @@ void Actor_InitCostume(Actor *actor, int mode, int ankle, int second, int pants,
 {
     switch (mode) {
     case 0:
-        actor->costumePack = new CostumePalettes;
+        actor->costumePack = new NewCostumePalettes;
         Actor_SetCostumeTextures(actor, ankle, second);
         Actor_SetColorIds(actor, glassColor, legColor);
         Actor_SetAccessoryFlags(actor, accessory, accessoryArg);
@@ -86,7 +85,7 @@ void Actor_InitCostume(Actor *actor, int mode, int ankle, int second, int pants,
         Actor_ApplyLegColor(legColor, actor);
         break;
     case 1:
-        actor->costumePack = new CostumePalettes;
+        actor->costumePack = new NewCostumePalettes;
         Actor_SetCostumeTextures3(actor, ankle, second, pants);
         Actor_SetColorIds(actor, glassColor, legColor);
         Actor_SetAccessoryFlags(actor, accessory, accessoryArg);
@@ -104,7 +103,7 @@ void Actor_FreeCostumePalettes(Actor *actor, int mode)
     case 0:
     case 1:
         if (actor->costumePack) {
-            CostumePalettes_Dtor((int)actor->costumePack, 3);
+            CostumePalettes_Dtor(actor->costumePack, 3);
             actor->costumePack = 0;
         }
         break;

@@ -1,3 +1,4 @@
+#include "game/array_funcs.h"
 #include "game/layout_res.h"
 #include "game/script.h"
 #include "game/render_task.h"
@@ -11,7 +12,6 @@ extern "C" struct {
     LayoutResEntry *extData;
 } g_ScriptContext;
 
-extern "C" void *__vec_new(void *, int, int, void *);
 
 int LayoutRes_LoadScripts(void *file, LayoutResEntry *mgr, int a2, int n)
 {
@@ -19,7 +19,7 @@ int LayoutRes_LoadScripts(void *file, LayoutResEntry *mgr, int a2, int n)
     void *buf;
     int i;
     g_ScriptContext.extData = mgr;
-    script = (Script *)__vec_new(0, n, sizeof(Script), (void *)Script_Init);
+    script = (Script *)__vec_new(0, n, sizeof(Script), Script_Init);
     buf = Mem_NewArray(n * 4);
     memset(buf, 0, n * 4);
     mgr->partNames = 0;

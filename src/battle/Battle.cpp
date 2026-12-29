@@ -1,3 +1,4 @@
+#include "game/array_funcs.h"
 #include "game/battle.h"
 #include "game/actor.h"
 #include "game/actor_funcs.h"
@@ -46,7 +47,6 @@
 extern "C" {
 void func_08821E40(int);
 extern int g_FoeFlagMask;
-void __vec_new(void *, int, int, void *(*)(void *));
 extern char s_pack_0000_btl_vs[], s_battle_Script_camSp_dat[1], s_battle_Script_battleSeq_dat[1];
 }
 
@@ -964,7 +964,7 @@ Battle *Battle_Ctor(Battle *battle, int arg)
     battle->loadState = 0;
     battle->turn = 0;
     battle->resultFlags = 0;
-    __vec_new(battle->side, 2, 0x10C, (void *(*)(void *))BattleSide_Ctor);
+    __vec_new(battle->side, 2, 0x10C, BattleSide_Ctor);
     battle->savedTrack = -1;
     battle->track = -1;
     battle->voiceFlags = 0;

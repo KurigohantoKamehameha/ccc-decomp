@@ -1,3 +1,4 @@
+#include "game/array_funcs.h"
 #include "game/actor_kinds.h"
 #include "game/actor.h"
 #include "game/actor_callback_funcs.h"
@@ -63,13 +64,11 @@
 
 extern "C" {
 extern char *g_ArrayHeaderSize;
-Script *func_0898854C(void *, int, int, Script *(*)(Script *), int);
-Script *__vec_new(void *, int, int, Script *(*)(Script *));
 int Area_GetFloor(int);
 int Area_UsesMotionPak4(void);
 int func_08821E40(int);
 int Area_UsesSecondAnkle(void);
-void func_0881F7B8(Actor *);
+int Actor_OnLoadedStub(Actor *);
 extern int EnemyId_GetGroupRank(int);
 extern int EnemyId_GetRank(int);
 extern char s_chr_cmn_proc_dat_2[1], s_chr_cmn_base00_psp_Im_2[1], s_chr_cmn_base01_psp_Im_2[1], s_chr_s_0003_d_mob[1],
@@ -280,7 +279,7 @@ inline Script *Scripts(int n)
     int k = n;
     int off = (int)Heap3_NewArrayTagged((int)(g_ArrayHeaderSize + 0x1C0), 1);
     if (off)
-        script = func_0898854C((char *)(off + (int)g_ArrayHeaderSize), k, 0xE0, Script_Init, 0);
+        script = (Script *)func_0898854C((char *)(off + (int)g_ArrayHeaderSize), k, 0xE0, Script_Init, 0);
     return script;
 }
 
@@ -332,7 +331,7 @@ Actor *Chara_LoadModel(int side, int kind, int id, int slot, int charaId, bool p
     if (async) {
         actor->script.subs = Scripts(actor->script.subCount);
     } else
-        actor->script.subs = __vec_new(0, actor->script.subCount, 0xE0, Script_Init);
+        actor->script.subs = (Script *)__vec_new(0, actor->script.subCount, 0xE0, Script_Init);
     for (int i = 0; i < actor->script.subCount; i++) {
         actor->script.subs[i].owner = &actor->script;
         actor->script.subs[i].base = (char *)actor->script.base;
@@ -535,7 +534,7 @@ Actor *Chara_LoadModel(int side, int kind, int id, int slot, int charaId, bool p
         }
     }
     if (player)
-        func_0881F7B8(actor);
+        Actor_OnLoadedStub(actor);
     if (actor->settings->flags & 0x100) {
         char buf[0x80];
         memset(buf, 0, 0x80);

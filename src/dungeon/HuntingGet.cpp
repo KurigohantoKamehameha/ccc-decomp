@@ -144,7 +144,7 @@ void HuntingGet_Draw(HuntingGet *huntingGet)
 
 inline bool Idle()
 {
-    return g_Pad.btn[9].pressed == 0;
+    return g_Pad.btn[PAD_CIRCLE].pressed == PAD_PRESSED;
 }
 
 void HuntingGet_Update(HuntingGet *huntingGet)

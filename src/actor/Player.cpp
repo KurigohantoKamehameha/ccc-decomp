@@ -1,6 +1,6 @@
-#include "game/actor_kinds.h"
 #include "game/action.h"
 #include "game/actor_funcs.h"
+#include "game/actor_kinds.h"
 #include "game/chara_funcs.h"
 #include "game/field_status_funcs.h"
 #include "game/item_funcs.h"
@@ -112,7 +112,7 @@ int Player_GetSkillCount(void)
 }
 
 extern "C" {
-int func_0881F7B8(void)
+int Actor_OnLoadedStub(void)
 {
     return 1;
 }

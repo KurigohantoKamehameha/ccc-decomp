@@ -7,7 +7,7 @@ typedef struct Vec3WA Vec3WA;
 extern "C" {
 #endif
 int Footstep_GetEffectId(void);
-void Footstep_PlaySe(void *self, int k, int mask, const Vec3WA *pos);
+void Footstep_PlaySe(void *self, int kind, int ground, const Vec3WA *pos);
 #ifdef __cplusplus
 }
 #endif

@@ -156,7 +156,7 @@ void TriggerGet_Draw(TriggerGet *triggerGet)
 
 inline bool Idle()
 {
-    return g_Pad.btn[9].pressed == 0;
+    return g_Pad.btn[PAD_CIRCLE].pressed == PAD_PRESSED;
 }
 
 void TriggerGet_Update(TriggerGet *triggerGet)

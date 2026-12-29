@@ -1,3 +1,4 @@
+#include "game/array_funcs.h"
 #include "game/sg_dir.h"
 #include "game/file_buf_funcs.h"
 #include "game/layout.h"
@@ -21,8 +22,6 @@
 #include "game/tex_bank_funcs.h"
 
 extern "C" {
-extern void __vec_new(Surface *, int, unsigned int, void (*)(Surface *));
-extern void __vec_delete(void *, int, int, void *, int, int);
 int __record_needed_destruction(int *, int *);
 extern int g_SgDirGlobalDtorNode;
 extern ScreenStateFunc D_089B9FA4;
@@ -66,7 +65,7 @@ SgDir *SgDir_Ctor(SgDir *menu, int selection)
     Task_Ctor((Task *)menu, 0);
     menu->vtable = (void *)SgDir_vtable;
     Layout_Init(&menu->layout);
-    __vec_new(menu->icons, 4, sizeof(Surface), (void (*)(Surface *))Surface_Ctor);
+    __vec_new(menu->icons, 4, sizeof(Surface), Surface_Ctor);
     void *sequence = ((char *)&menu->state);
     SgDirState_Ctor((ScreenState *)sequence);
     FileBuf_Ctor(&menu->text);

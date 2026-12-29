@@ -30,7 +30,7 @@ int EventRes_ClearName(EventRes *eventRes, EventFile *eventFile);
 int EventRes_CopyName(EventRes *eventRes, EventFile *eventFile, EventFile *eventFile2);
 EventRes *EventRes_Ctor(EventRes *eventRes);
 void EventRes_DisableActors(EventRes *eventRes);
-void EventRes_Dtor(int p0, int p1);
+void EventRes_Dtor(EventRes *eventRes, int flags);
 EventHandle *EventRes_GetCamBank(EventRes *res, int index);
 int EventRes_GetCount(EventRes *eventRes, unsigned int kind);
 EventEffectFile *EventRes_GetEffectFile(EventRes *res, int index);

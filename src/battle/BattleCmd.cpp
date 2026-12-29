@@ -101,13 +101,13 @@ unsigned char BattleCmd_IsPressed(int k)
     unsigned char r = 0;
     switch (k) {
     case 1:
-        r = Pressed(g_Pad.btn[5].pressed);
+        r = Pressed(g_Pad.btn[PAD_LEFT].pressed);
         break;
     case 2:
-        r = Pressed(g_Pad.btn[2].pressed);
+        r = Pressed(g_Pad.btn[PAD_UP].pressed);
         break;
     case 3:
-        r = Pressed(g_Pad.btn[3].pressed);
+        r = Pressed(g_Pad.btn[PAD_RIGHT].pressed);
         break;
     }
     return r;

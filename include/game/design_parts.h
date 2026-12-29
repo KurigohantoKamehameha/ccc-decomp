@@ -3,8 +3,13 @@
 
 #include "game/vec.h"
 
+// TOUCH fires on entering, BUTTON only with circle; ZONE has a script for as long as the player is inside.
 enum DesignMarkerFlag {
-    DESIGN_MARKER_START = 0x40
+    DESIGN_MARKER_BUTTON = 2,
+    DESIGN_MARKER_TOUCH = 4,
+    DESIGN_MARKER_START = 0x40,
+    DESIGN_MARKER_ZONE = 0x80,
+    DESIGN_MARKER_FOR_AI = 0x8000
 };
 
 typedef struct DesignModel {

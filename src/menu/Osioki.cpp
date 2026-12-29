@@ -1,3 +1,4 @@
+#include "game/array_funcs.h"
 #include "game/osioki.h"
 #include "game/effect_funcs.h"
 #include "game/effect_system_funcs.h"
@@ -34,7 +35,6 @@
 
 extern "C" {
 extern int g_OsiokiStages[1];
-void __vec_new(void *, int, int, void *);
 extern StateOf<OsiokiParams> *OsiokiState_Ctor(StateOf<OsiokiParams> *s);
 extern char g_OsiokiPakPath[64];
 extern char g_OsiokiDatPath[];

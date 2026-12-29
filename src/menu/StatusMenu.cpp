@@ -1,3 +1,4 @@
+#include "game/array_funcs.h"
 #include "game/status_menu.h"
 #include "game/chara_assets_funcs.h"
 #include "game/chara_ids.h"
@@ -43,9 +44,7 @@ extern const char *g_StatusMenuStaChaS02Part;
 extern const char *g_StatusMenuSharCsr00Part;
 extern const char *g_StatusMenuShar32x3201Part;
 void Vfpu_Vec2Add(Vec2WA *, Vec2WA *, Vec2WA *);
-void *__vec_new(void *, int, int, void *(*)(void *));
 extern StateOf<StatusMenuParams> *StatusMenuState_Ctor(StateOf<StatusMenuParams> *s);
-int __vec_delete(...);
 extern const char *g_StatusMenuParts[24];
 extern const char *g_StatusMenuStCls00Part;
 extern const char *g_StatusMenuStPointPart;
@@ -187,21 +186,21 @@ char *StatusMenu_Ctor(char *s)
     Task_Ctor((Task *)s, 0);
     ((T *)s)->v44 = StatusMenu_vtable;
     Layout_Init((Layout *)(0x50 + s));
-    __vec_new(s + 0xB0, 2, 0x50, (void *(*)(void *))Surface_Ctor);
+    __vec_new(s + 0xB0, 2, 0x50, Surface_Ctor);
     Surface_Ctor((Surface *)(0x150 + s));
-    __vec_new(s + 0x1A0, 2, 0x50, (void *(*)(void *))Surface_Ctor);
-    __vec_new(s + 0x240, 2, 0x50, (void *(*)(void *))Surface_Ctor);
+    __vec_new(s + 0x1A0, 2, 0x50, Surface_Ctor);
+    __vec_new(s + 0x240, 2, 0x50, Surface_Ctor);
     Gauge_Ctor((Gauge *)(0x2E0 + s));
     Gauge_Ctor((Gauge *)(0x320 + s));
-    __vec_new(0x360 + s, 5, 0x50, (void *(*)(void *))Surface_Ctor);
-    __vec_new(0x4F0 + s, 5, 0x50, (void *(*)(void *))Surface_Ctor);
-    __vec_new(s + 0x680, 5, 0x50, (void *(*)(void *))Surface_Ctor);
-    __vec_new(0x810 + s, 5, 0x50, (void *(*)(void *))Surface_Ctor);
-    __vec_new(s + 0x9A0, 2, 0x50, (void *(*)(void *))Surface_Ctor);
+    __vec_new(0x360 + s, 5, 0x50, Surface_Ctor);
+    __vec_new(0x4F0 + s, 5, 0x50, Surface_Ctor);
+    __vec_new(s + 0x680, 5, 0x50, Surface_Ctor);
+    __vec_new(0x810 + s, 5, 0x50, Surface_Ctor);
+    __vec_new(s + 0x9A0, 2, 0x50, Surface_Ctor);
     Surface_Ctor((Surface *)(0xA40 + s));
     Gauge_Ctor((Gauge *)(0xA90 + s));
     Gauge_Ctor((Gauge *)(s + 0xAD0));
-    __vec_new(s + 0xB10, 10, 0x50, (void *(*)(void *))Surface_Ctor);
+    __vec_new(s + 0xB10, 10, 0x50, Surface_Ctor);
     Surface_Ctor((Surface *)(s + 0xE30));
     Surface_Ctor((Surface *)(0xE80 + s));
     Surface_Ctor((Surface *)(0xED0 + s));
@@ -234,25 +233,25 @@ void StatusMenu_Dtor(int param_1, unsigned int param_2)
             Surface_Dtor((Surface *)(void *)(param_1 + 0xed0), 2);
             Surface_Dtor((Surface *)(void *)(param_1 + 0xe80), 2);
             Surface_Dtor((Surface *)(void *)(param_1 + 0xe30), 2);
-            __vec_delete(param_1 + 0xb10, 10, 0x50, Surface_Dtor, 0, 0);
+            __vec_delete((void *)(param_1 + 0xb10), 10, 0x50, Surface_Dtor, 0, 0);
         }
         if (param_1 + 0x360 != 0) {
             Gauge_Dtor(param_1 + 0xad0, 2);
             Gauge_Dtor(param_1 + 0xa90, 2);
             Surface_Dtor((Surface *)(void *)(param_1 + 0xa40), 2);
-            __vec_delete(param_1 + 0x9a0, 2, 0x50, Surface_Dtor, 0, 0);
-            __vec_delete(param_1 + 0x810, 5, 0x50, Surface_Dtor, 0, 0);
-            __vec_delete(param_1 + 0x680, 5, 0x50, Surface_Dtor, 0, 0);
-            __vec_delete(param_1 + 0x4f0, 5, 0x50, Surface_Dtor, 0, 0);
-            __vec_delete(param_1 + 0x360, 5, 0x50, Surface_Dtor, 0, 0);
+            __vec_delete((void *)(param_1 + 0x9a0), 2, 0x50, Surface_Dtor, 0, 0);
+            __vec_delete((void *)(param_1 + 0x810), 5, 0x50, Surface_Dtor, 0, 0);
+            __vec_delete((void *)(param_1 + 0x680), 5, 0x50, Surface_Dtor, 0, 0);
+            __vec_delete((void *)(param_1 + 0x4f0), 5, 0x50, Surface_Dtor, 0, 0);
+            __vec_delete((void *)(param_1 + 0x360), 5, 0x50, Surface_Dtor, 0, 0);
         }
         if (param_1 + 0xb0 != 0) {
             Gauge_Dtor(param_1 + 800, 2);
             Gauge_Dtor(param_1 + 0x2e0, 2);
-            __vec_delete(param_1 + 0x240, 2, 0x50, Surface_Dtor, 0, 0);
-            __vec_delete(param_1 + 0x1a0, 2, 0x50, Surface_Dtor, 0, 0);
+            __vec_delete((void *)(param_1 + 0x240), 2, 0x50, Surface_Dtor, 0, 0);
+            __vec_delete((void *)(param_1 + 0x1a0), 2, 0x50, Surface_Dtor, 0, 0);
             Surface_Dtor((Surface *)(void *)(param_1 + 0x150), 2);
-            __vec_delete(param_1 + 0xb0, 2, 0x50, Surface_Dtor, 0, 0);
+            __vec_delete((void *)(param_1 + 0xb0), 2, 0x50, Surface_Dtor, 0, 0);
         }
         Layout_Delete((Layout *)(int)(Layout *)(param_1 + 0x50), 2);
         Task_Dtor((Task *)param_1, 0);

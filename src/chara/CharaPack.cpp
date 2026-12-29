@@ -1,3 +1,4 @@
+#include "game/array_funcs.h"
 #include "game/actor_funcs.h"
 #include "game/chara_ids.h"
 #include "game/chara_pack_entry.h"
@@ -9,7 +10,6 @@
 #include "game/vec.h"
 
 extern "C" {
-extern int __vec_new(int, int, int, void *);
 extern const char s_pack_chara_pack_s_1d_pak[1], s_pack_chara_pack_s_1d_1d_pak[1], s_pack_chara_pack_s_d_pak[1],
     s_pack_chara_pack_s_pak[1], s_pack_chara_pack_s_d_pak_2[1], s_pack_chara_pack_ner_2_pak[1],
     s_pack_chara_pack_emi_2_pak[1], s_pack_chara_pack_emi_3_pak[1], s_pack_chara_pack_tam_2_pak[1],
@@ -167,11 +167,9 @@ void CharaPack_RequestByName(int param_1, int param_2, int param_3)
     *((unsigned int *)(param_1 + 0x70)) = 2;
 }
 
-int CharaPack_CreateEntries(void)
+void CharaPack_CreateEntries(void)
 {
-    int result = __vec_new(0, 0x32, 0xC0, (&CharaPackEntry_Ctor));
-    g_CharaPackEntries = (CharaPackEntry *)result;
-    return result;
+    g_CharaPackEntries = (CharaPackEntry *)__vec_new(0, 50, sizeof(CharaPackEntry), CharaPackEntry_Ctor);
 }
 
 struct E {

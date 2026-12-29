@@ -9,6 +9,14 @@
 #include "game/motion_set.h"
 #include "game/vec.h"
 
+void Actor_InitLookAtNpc(Actor *actor, int charaId)
+{
+    ActorMotion *motion = &actor->motion;
+    actor->model.shapeMotion = motion;
+    LookAt_Init(motion, 10.0f, &actor->model, actor, charaId);
+    LookAt_SetPendingFlag1(motion);
+}
+
 void Actor_ReleaseLookAtNpc(Actor *actor)
 {
     LookAt_Release(&actor->motion);
@@ -267,4 +275,10 @@ void Actor_GetHeadPos(Actor *actor, AnyVec3 *out)
     v.y = y;
     v.z = z;
     *(Vec3A *)out = v;
+}
+
+void Actor_InitLookAt(Actor *actor)
+{
+    actor->model.shapeMotion = &actor->motion;
+    LookAt_Init(&actor->motion, 3.0f, &actor->model, actor, actor->id);
 }

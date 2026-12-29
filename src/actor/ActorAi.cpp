@@ -1,11 +1,13 @@
-#include "game/actor_fade.h"
-#include "game/ai_events.h"
-#include "game/angle.h"
-#include "game/actor_kinds.h"
 #include "game/actor.h"
 #include "game/actor_actions.h"
+#include "game/actor_fade.h"
 #include "game/actor_funcs.h"
+#include "game/actor_kinds.h"
 #include "game/ai_conditions.h"
+#include "game/ai_events.h"
+#include "game/ai_script.h"
+#include "game/angle.h"
+#include "game/angle_funcs.h"
 #include "game/area_funcs.h"
 #include "game/area_shape.h"
 #include "game/area_shape_funcs.h"
@@ -52,7 +54,8 @@
 #include "game/vec_copy.h"
 #include "game/vec_ops.h"
 #include "game/vfpu_funcs.h"
-#include "game/angle_funcs.h"
+
+using namespace vec_ops;
 
 extern "C" {
 extern const double D_089AF428;
@@ -155,7 +158,7 @@ int Actor_GetRuleAction(Actor *actor)
             if (!(FieldStatus_GetFlags() & 0x1C0))
                 return ACTION_NONE;
             DesignMarker *trigger = (DesignMarker *)FieldTrigger_GetCurrentAndScript(0);
-            if (trigger && (trigger->flags & 2))
+            if (trigger && (trigger->flags & DESIGN_MARKER_BUTTON))
                 return ACTION_NONE;
         }
         if ((actor->options & 0x20) || (actor->stateFlags & 4))
@@ -190,7 +193,7 @@ int Actor_ApplyAction(Actor *actor)
         actor->maxTurn = 35.0f;
         if (!(actor->stateFlags & ACTOR_STATE_CUSTOM_BLEND))
             actor->model.blendStep = 0.25f;
-        actor->stateFlags &= ~0x20021010u;
+        actor->stateFlags &= ~(ACTOR_STATE_CUSTOM_BLEND | ACTOR_STATE_UNTARGETABLE | 0x1010);
         actor->actionFlags = 0;
         actor->motionSet->flags |= 4;
         Script_PrepareSub(&actor->script, actor->actions[actor->action]);
@@ -288,7 +291,7 @@ inline float GetTimeLeft(const Actor *actor)
 
 inline bool IsPressed(const PadButton &button)
 {
-    return button.pressed == 0;
+    return button.pressed == PAD_PRESSED;
 }
 
 inline void PlaySe(int id, bool ch)
@@ -312,14 +315,14 @@ int Actor_GetMoveAction(Actor *actor)
     int action = ACTION_NONE;
     if (!(actor->stateFlags & ACTOR_STATE_FREE))
         return ACTION_NONE;
-    if (actor->stateFlags & 6)
+    if (actor->stateFlags & (ACTOR_STATE_BUSY | 4))
         return ACTION_NONE;
     if (actor->flags & ACTOR_DEFEATED)
         return ACTION_DEFEATED;
     if (Event_IsActive())
         return ACTION_IDLE;
     if (actor->kind == ACTOR_KIND_PLAYER) {
-        if (IsPressed(g_Pad.btn[10])) {
+        if (IsPressed(g_Pad.btn[PAD_CROSS])) {
             if (!Flag_Get(0x60) && !Flag_Get(0x62) && !Flag_Get(0x7E) && !Flag_Get(0x45)) {
                 actor->stateFlags |= ACTOR_STATE_BUSY;
                 action = ACTION_PLAYER_BUTTON;
@@ -366,71 +369,71 @@ int Actor_GetMoveAction(Actor *actor)
     return action;
 }
 
-void Actor_ResetAiScript(Actor *table, const int *offsets)
+void Actor_ResetAiScript(Actor *actor, const int *offsets)
 {
     while (*offsets != -1) {
         int running = 1;
-        unsigned char *cursor = (unsigned char *)(table->script.base + *offsets);
+        unsigned char *cursor = (unsigned char *)(actor->script.base + *offsets);
         do {
             unsigned int size;
             switch (((unsigned int *)cursor)[0]) {
-            case 0:
+            case AI_COMMAND_IF:
                 cursor += 12;
                 break;
-            case 1:
+            case AI_COMMAND_SET:
                 cursor += 16;
                 break;
-            case 3:
+            case AI_COMMAND_END:
                 running = 0;
                 break;
-            case 4:
+            case AI_COMMAND_SET_FLAG:
                 cursor += 12;
                 break;
-            case 8:
+            case AI_COMMAND_SAY_RANDOM:
                 size = 8 + ((unsigned int *)cursor)[1] * 16;
                 cursor += size;
                 break;
-            case 9:
+            case AI_COMMAND_SAY_RANDOM_ONCE:
                 ((unsigned int *)cursor)[2] = 0;
                 size = 12 + ((unsigned int *)cursor)[1] * 16;
                 cursor += size;
                 break;
-            case 10:
+            case AI_COMMAND_CLEAR_LOG:
                 cursor += 4;
                 break;
-            case 11:
+            case AI_COMMAND_SET_TIMER:
                 cursor += 8;
                 break;
-            case 12:
+            case AI_COMMAND_SET_RANDOM_TIMER:
                 cursor += 12;
                 break;
-            case 13:
+            case AI_COMMAND_SAY_RANDOM_PAIR:
                 size = 8 + ((unsigned int *)cursor)[1] * 32;
                 cursor += size;
                 break;
-            case 14:
+            case AI_COMMAND_SAY_BY_SERVANT_ONCE:
                 cursor += 56;
                 break;
-            case 15:
+            case AI_COMMAND_SAY_BY_SERVANT:
                 cursor += 52;
                 break;
-            case 16:
+            case AI_COMMAND_JUMP_IF:
                 cursor += 16;
                 break;
-            case 17:
+            case AI_COMMAND_SAY_RANDOM_ONCE_IF:
                 size = 20 + ((unsigned int *)cursor)[3] * 16;
                 cursor += size;
                 break;
-            case 18:
+            case AI_COMMAND_RUN_SUB_SCRIPT:
                 cursor += 4;
                 break;
-            case 19:
+            case AI_COMMAND_SAY_ALL_ONCE:
                 cursor += 8;
                 break;
-            case 20:
+            case AI_COMMAND_CHASE_FOE_ONCE:
                 cursor += 16;
                 break;
-            case 21:
+            case AI_COMMAND_SET_GOAL:
                 cursor += 8;
                 break;
             }
@@ -441,10 +444,10 @@ void Actor_ResetAiScript(Actor *table, const int *offsets)
 
 int Actor_CheckMasterMpHalf(Actor *actor)
 {
-    void *a;
-    if (actor->cooldown <= 0 && (a = Actor_FindByKind(ACTOR_KIND_PLAYER)) != 0) {
-        float x = (float)Chara_GetMp((Actor *)a);
-        if (x / (float)Chara_GetMaxMp((Actor *)a) >= 0.5f) {
+    Actor *player;
+    if (actor->cooldown <= 0 && (player = Actor_FindByKind(ACTOR_KIND_PLAYER)) != 0) {
+        float mp = (float)Chara_GetMp(player);
+        if (mp / (float)Chara_GetMaxMp(player) >= 0.5f) {
             actor->cooldown = 300;
             return 1;
         }
@@ -454,13 +457,11 @@ int Actor_CheckMasterMpHalf(Actor *actor)
 
 void Actor_TickCooldown(Actor *actor)
 {
-    if (actor->cooldown <= 0) {
+    if (actor->cooldown <= 0)
         return;
-    }
-    actor->cooldown = (actor->cooldown - 1);
-    if (actor->cooldown > 0) {
+    actor->cooldown--;
+    if (actor->cooldown > 0)
         return;
-    }
     actor->cooldown = 0;
 }
 
@@ -469,40 +470,53 @@ inline Actor *Foe(Actor *actor)
     return Actor_FindByKind((actor->group ^ 1) * 2);
 }
 
-void Actor_RunAiScript(Actor *actor, int *prog, int hold)
+// Not inline functions: SNC then loads the arguments in another order.
+#define SAY_LINE_TEXT(lines, index)                                                                                    \
+    {                                                                                                                  \
+        int voice = (lines + AI_LINE_VOICE)[index];                                                                    \
+        int *voiceId = (int *)((int)actor->script.base + voice);                                                       \
+        DungeonHud_PushLog((lines + AI_LINE_SPEAKER)[index], (int)actor->script.base + (lines + AI_LINE_TEXT)[index],  \
+            *voiceId, (lines + AI_LINE_TIME)[index], 0);                                                               \
+    }
+#define SAY_LINE(lines, index)                                                                                         \
+    if ((lines)[index] != -1) {                                                                                        \
+        SAY_LINE_TEXT((lines), index);                                                                                 \
+    }
+
+void Actor_RunAiScript(Actor *actor, int *program, int hold)
 {
     int done = 0;
-    for (; *prog != -1; prog++) {
-        int *p = (int *)((int)actor->script.base + *prog);
+    for (; *program != -1; program++) {
+        int *command = (int *)((int)actor->script.base + *program);
         int run = 1;
         while (run) {
             Actor *subject = actor;
-            switch ((unsigned)*p) {
-            case 0: {
-                int n = p[1];
-                if (n >= 200) {
+            switch ((unsigned)*command) {
+            case AI_COMMAND_IF: {
+                int n = command[1];
+                if (n >= AICOND_ON_FOE) {
                     subject = Foe(actor);
-                    n -= 200;
+                    n -= AICOND_ON_FOE;
                 }
-                run = Actor_CheckAiCondition(subject, n, p[2]);
-                p += 3;
+                run = Actor_CheckAiCondition(subject, n, command[2]);
+                command += 3;
                 break;
             }
-            case 1:
-                switch (p[1]) {
+            case AI_COMMAND_SET:
+                switch (command[1]) {
                 case 0:
-                    switch (p[2]) {
+                    switch (command[2]) {
                     case 0:
                     case 16:
                         if (ActorMgr_CountEnemies()) {
-                            actor->aiGoal = p[2];
+                            actor->aiGoal = command[2];
                             done = 1;
                         } else
                             run = 0;
                         break;
                     case 1:
                         if (FieldObj_CountByFlags(FIELD_OBJ_TREASURE, FIELD_OBJ_USED | FIELD_OBJ_DISABLED)) {
-                            actor->aiGoal = p[2];
+                            actor->aiGoal = command[2];
                             done = 1;
                         } else
                             run = 0;
@@ -514,7 +528,7 @@ void Actor_RunAiScript(Actor *actor, int *prog, int hold)
                     case 6:
                     case 7:
                         if (Actor_IsTargetable(Foe(actor), 0)) {
-                            actor->aiGoal = p[2];
+                            actor->aiGoal = command[2];
                             done = 1;
                         } else
                             run = 0;
@@ -527,245 +541,205 @@ void Actor_RunAiScript(Actor *actor, int *prog, int hold)
                     case 13:
                     case 14:
                     case 15:
-                        actor->aiGoal = p[2];
+                        actor->aiGoal = command[2];
                         done = 1;
                         break;
                     case -1: {
                         Actor *subject = Foe(actor);
-                        int k = 0;
-                        if (!Actor_CheckAiCondition(subject, 0x23, 0)) {
-                            k = 1;
-                            if (!Actor_CheckAiCondition(subject, 0x28, 0))
-                                k = Actor_IsTargetable(subject, 0) ? 2 : -1;
+                        int index = AI_GOAL_HUNT_ENEMIES;
+                        if (!Actor_CheckAiCondition(subject, AICOND_ENEMIES_GT, 0)) {
+                            index = AI_GOAL_COLLECT_TREASURE;
+                            if (!Actor_CheckAiCondition(subject, AICOND_OBJECTS_GT, 0))
+                                index = Actor_IsTargetable(subject, 0) ? 2 : -1;
                         }
-                        actor->aiGoal = k;
+                        actor->aiGoal = index;
                         done = 1;
                         break;
                     }
                     }
                     break;
                 case 1:
-                    if (p[3] == 0 && actor->pendingTrigger == -1) {
-                        actor->pendingTrigger = p[2];
+                    if (command[3] == 0 && actor->pendingTrigger == -1) {
+                        actor->pendingTrigger = command[2];
                         done = 1;
-                        p[3] = 1;
+                        command[3] = 1;
                     } else
                         run = 0;
                     break;
                 }
-                p += 4;
+                command += 4;
                 break;
-            case 3:
+            case AI_COMMAND_END:
                 run = 0;
                 break;
-            case 4:
-                Flag_Set(p[1], p[2]);
-                p += 3;
+            case AI_COMMAND_SET_FLAG:
+                Flag_Set(command[1], command[2]);
+                command += 3;
                 break;
-            case 8: {
-                int n = p[1];
+            case AI_COMMAND_SAY_RANDOM: {
+                int n = command[1];
                 if (!Flag_Get(FLAG_AI_MOTIONS_OFF)) {
-                    int *m = p + 2;
-                    Rng r;
-                    int k = r.Next() % n;
-                    if (m[k * 4] != -1) {
-                        int txt = (m + 3)[k * 4];
-                        int *q = (int *)((int)actor->script.base + txt);
-                        DungeonHud_PushLog(
-                            (m + 0)[k * 4], (int)actor->script.base + (m + 1)[k * 4], *q, (m + 2)[k * 4], 0);
-                    }
+                    int *lines = command + 2;
+                    Rng rng;
+                    int index = rng.Next() % n;
+                    SAY_LINE(lines, index * AI_LINE_SIZE);
                 }
-                p += n * 4 + 2;
+                command += n * AI_LINE_SIZE + 2;
                 break;
             }
-            case 9: {
-                int n = p[1];
-                if (!Flag_Get(FLAG_AI_MOTIONS_OFF) && !p[2]) {
-                    int *m = p + 3;
-                    Rng r;
-                    int k = r.Next() % n;
-                    if (m[k * 4] != -1) {
-                        int txt = (m + 3)[k * 4];
-                        int *q = (int *)((int)actor->script.base + txt);
-                        DungeonHud_PushLog(
-                            (m + 0)[k * 4], (int)actor->script.base + (m + 1)[k * 4], *q, (m + 2)[k * 4], 0);
-                    }
-                    p[2] = 1;
+            case AI_COMMAND_SAY_RANDOM_ONCE: {
+                int n = command[1];
+                if (!Flag_Get(FLAG_AI_MOTIONS_OFF) && !command[2]) {
+                    int *lines = command + 3;
+                    Rng rng;
+                    int index = rng.Next() % n;
+                    SAY_LINE(lines, index * AI_LINE_SIZE);
+                    command[2] = 1;
                 }
-                p += n * 4 + 3;
+                command += n * AI_LINE_SIZE + 3;
                 break;
             }
-            case 10:
+            case AI_COMMAND_CLEAR_LOG:
                 DungeonHud_ClearLog();
-                p++;
+                command++;
                 break;
-            case 11:
-                actor->aiTimer = p[1];
-                p += 2;
+            case AI_COMMAND_SET_TIMER:
+                actor->aiTimer = command[1];
+                command += 2;
                 break;
-            case 12: {
-                int lo = p[1];
-                Rng r;
-                actor->aiRandomTimer = lo + r.Next() % (p[2] - p[1]);
-                p += 3;
+            case AI_COMMAND_SET_RANDOM_TIMER: {
+                int low = command[1];
+                Rng rng;
+                actor->aiRandomTimer = low + rng.Next() % (command[2] - command[1]);
+                command += 3;
                 break;
             }
-            case 13: {
-                int n = p[1];
+            case AI_COMMAND_SAY_RANDOM_PAIR: {
+                int n = command[1];
                 if (!Flag_Get(FLAG_AI_MOTIONS_OFF)) {
-                    int *m = p + 2;
-                    Rng r;
-                    int k = r.Next() % n;
-                    if (m[k * 8] != -1) {
-                        {
-                            int txt = (m + 3)[k * 8];
-                            int *q = (int *)((int)actor->script.base + txt);
-                            DungeonHud_PushLog(
-                                (m + 0)[k * 8], (int)actor->script.base + (m + 1)[k * 8], *q, (m + 2)[k * 8], 0);
-                        }
-                        if ((m + 4)[k * 8] != -1) {
-                            int txt = (m + 7)[k * 8];
-                            int *q = (int *)((int)actor->script.base + txt);
-                            DungeonHud_PushLog(
-                                (m + 4)[k * 8], (int)actor->script.base + (m + 5)[k * 8], *q, (m + 6)[k * 8], 0);
-                        }
+                    int *lines = command + 2;
+                    Rng rng;
+                    int index = rng.Next() % n;
+                    if (lines[index * (2 * AI_LINE_SIZE)] != -1) {
+                        SAY_LINE_TEXT(lines, index * (2 * AI_LINE_SIZE));
+                        SAY_LINE(lines + AI_LINE_SIZE, index * (2 * AI_LINE_SIZE));
                     }
                 }
-                p += n * 8 + 2;
+                command += n * (2 * AI_LINE_SIZE) + 2;
                 break;
             }
-            case 14: {
-                int *m = p + 2;
-                if (!Flag_Get(FLAG_AI_MOTIONS_OFF) && !p[1]) {
-                    int k = 0;
+            case AI_COMMAND_SAY_BY_SERVANT_ONCE: {
+                int *lines = command + 2;
+                if (!Flag_Get(FLAG_AI_MOTIONS_OFF) && !command[1]) {
+                    int index = 0;
                     switch (g_Save.servantId) {
                     case CHARA_SABER:
-                        k = 0;
+                        index = 0;
                         break;
                     case CHARA_ARCHER:
-                        k = 1;
+                        index = 1;
                         break;
                     case CHARA_CASTER:
-                        k = 2;
+                        index = 2;
                         break;
                     default:
-                        k = 0;
+                        index = 0;
                         break;
                     }
-                    if (m[k * 4] != -1) {
-                        int txt = (m + 3)[k * 4];
-                        int *q = (int *)((int)actor->script.base + txt);
-                        DungeonHud_PushLog(
-                            (m + 0)[k * 4], (int)actor->script.base + (m + 1)[k * 4], *q, (m + 2)[k * 4], 0);
-                    }
-                    p[1] = 1;
+                    SAY_LINE(lines, index * AI_LINE_SIZE);
+                    command[1] = 1;
                 }
-                p += 14;
+                command += 14;
                 break;
             }
-            case 15: {
-                int *m = p + 1;
+            case AI_COMMAND_SAY_BY_SERVANT: {
+                int *lines = command + 1;
                 if (!Flag_Get(FLAG_AI_MOTIONS_OFF)) {
-                    int k = 0;
+                    int index = 0;
                     switch (g_Save.servantId) {
                     case CHARA_SABER:
-                        k = 0;
+                        index = 0;
                         break;
                     case CHARA_ARCHER:
-                        k = 1;
+                        index = 1;
                         break;
                     case CHARA_CASTER:
-                        k = 2;
+                        index = 2;
                         break;
                     case CHARA_GILGAMESH:
-                        k = 3;
+                        index = 3;
                         break;
                     default:
-                        k = 0;
+                        index = 0;
                         break;
                     }
-                    if (m[k * 4] != -1) {
-                        int txt = (m + 3)[k * 4];
-                        int *q = (int *)((int)actor->script.base + txt);
-                        DungeonHud_PushLog(
-                            (m + 0)[k * 4], (int)actor->script.base + (m + 1)[k * 4], *q, (m + 2)[k * 4], 0);
-                    }
+                    SAY_LINE(lines, index * AI_LINE_SIZE);
                 }
-                p += 13;
+                command += 13;
                 break;
             }
-            case 16: {
-                int n = p[1];
-                if (n >= 200) {
+            case AI_COMMAND_JUMP_IF: {
+                int n = command[1];
+                if (n >= AICOND_ON_FOE) {
                     subject = Foe(actor);
-                    n -= 200;
+                    n -= AICOND_ON_FOE;
                 }
                 run = 1;
-                if (Actor_CheckAiCondition(subject, n, p[2])) {
-                    int o = p[3];
-                    p = (int *)((int)actor->script.base + o);
+                if (Actor_CheckAiCondition(subject, n, command[2])) {
+                    int offset = command[3];
+                    command = (int *)((int)actor->script.base + offset);
                 } else
-                    p += 4;
+                    command += 4;
                 break;
             }
-            case 17: {
-                int n = p[1], v = p[2], cnt = p[3], once = p[4];
-                if (n >= 200) {
+            case AI_COMMAND_SAY_RANDOM_ONCE_IF: {
+                int n = command[1], value = command[2], count = command[3], once = command[4];
+                if (n >= AICOND_ON_FOE) {
                     subject = Foe(actor);
-                    n -= 200;
+                    n -= AICOND_ON_FOE;
                 }
-                run = Actor_CheckAiCondition(subject, n, v);
+                run = Actor_CheckAiCondition(subject, n, value);
                 if (run && !Flag_Get(FLAG_AI_MOTIONS_OFF) && !once) {
-                    int *m = p + 5;
-                    Rng r;
-                    int k = r.Next() % cnt;
-                    if (m[k * 4] != -1) {
-                        int txt = (m + 3)[k * 4];
-                        int *q = (int *)((int)actor->script.base + txt);
-                        DungeonHud_PushLog(
-                            (m + 0)[k * 4], (int)actor->script.base + (m + 1)[k * 4], *q, (m + 2)[k * 4], 0);
-                    }
-                    p[4] = 1;
+                    int *lines = command + 5;
+                    Rng rng;
+                    int index = rng.Next() % count;
+                    SAY_LINE(lines, index * AI_LINE_SIZE);
+                    command[4] = 1;
                 }
-                p += cnt * 4 + 5;
+                command += count * AI_LINE_SIZE + 5;
                 break;
             }
-            case 18: {
-                int f = Field_Get();
-                if (f)
-                    FieldScene_RunSubScript((FieldScene *)f);
-                p++;
+            case AI_COMMAND_RUN_SUB_SCRIPT: {
+                FieldScene *scene = (FieldScene *)Field_Get();
+                if (scene)
+                    FieldScene_RunSubScript(scene);
+                command++;
                 break;
             }
-            case 19: {
-                int n = p[1];
-                if (!Flag_Get(FLAG_AI_MOTIONS_OFF) && !p[2]) {
-                    int *m = p + 3;
+            case AI_COMMAND_SAY_ALL_ONCE: {
+                int n = command[1];
+                if (!Flag_Get(FLAG_AI_MOTIONS_OFF) && !command[2]) {
+                    int *lines = command + 3;
                     for (int i = 0; i < n; i++)
-                        if (m[i * 4] != -1) {
-                            int txt = (m + 3)[i * 4];
-                            int *q = (int *)((int)actor->script.base + txt);
-                            DungeonHud_PushLog(
-                                (m + 0)[i * 4], (int)actor->script.base + (m + 1)[i * 4], *q, (m + 2)[i * 4], 0);
-                        }
-                    p[2] = 1;
+                        SAY_LINE(lines, i * AI_LINE_SIZE);
+                    command[2] = 1;
                 }
-                p += n * 4 + 3;
+                command += n * AI_LINE_SIZE + 3;
                 break;
             }
-            case 20:
-                if (p[1] == 0 && p[2] == 3 && p[3] == 0) {
+            case AI_COMMAND_CHASE_FOE_ONCE:
+                if (command[1] == 0 && command[2] == AI_GOAL_CHASE_FOE && command[3] == 0) {
                     if (Actor_IsTargetable(Foe(actor), 0)) {
-                        actor->aiGoal = 3;
-                        p[3] = 1;
+                        actor->aiGoal = AI_GOAL_CHASE_FOE;
+                        command[3] = 1;
                     } else
                         run = 0;
                 }
-                p += 4;
+                command += 4;
                 break;
-            case 21:
-                actor->aiGoal = p[1];
-                p += 2;
+            case AI_COMMAND_SET_GOAL:
+                actor->aiGoal = command[1];
+                command += 2;
                 break;
             }
         }
@@ -776,115 +750,115 @@ void Actor_RunAiScript(Actor *actor, int *prog, int hold)
         actor->aiEvents &= ~AI_EVENT_OPENED_TREASURE;
 }
 
-int Actor_CheckAiCondition(Actor *actor, int op, int id)
+int Actor_CheckAiCondition(Actor *actor, int condition, int value)
 {
     using namespace vec_ops;
-    switch (op) {
+    switch (condition) {
     case AICOND_AUTO_WINS_GT:
-        if (actor->autoWinCount > id)
+        if (actor->autoWinCount > value)
             return 1;
         break;
     case AICOND_AUTO_WINS_LT:
-        if (actor->autoWinCount < id)
+        if (actor->autoWinCount < value)
             return 1;
         break;
     case AICOND_AUTO_WINS_GE:
-        if (actor->autoWinCount >= id)
+        if (actor->autoWinCount >= value)
             return 1;
         break;
     case AICOND_AUTO_WINS_LE:
-        if (actor->autoWinCount <= id)
+        if (actor->autoWinCount <= value)
             return 1;
         break;
     case AICOND_AUTO_WINS_EQ:
-        if (actor->autoWinCount == id)
+        if (actor->autoWinCount == value)
             return 1;
         break;
     case AICOND_TREASURES_GT:
-        if (actor->treasureCount > id)
+        if (actor->treasureCount > value)
             return 1;
         break;
     case AICOND_TREASURES_LT:
-        if (actor->treasureCount < id)
+        if (actor->treasureCount < value)
             return 1;
         break;
     case AICOND_TREASURES_GE:
-        if (actor->treasureCount >= id)
+        if (actor->treasureCount >= value)
             return 1;
         break;
     case AICOND_TREASURES_LE:
-        if (actor->treasureCount <= id)
+        if (actor->treasureCount <= value)
             return 1;
         break;
     case AICOND_TREASURES_EQ:
-        if (actor->treasureCount == id)
+        if (actor->treasureCount == value)
             return 1;
         break;
     case AICOND_AI_VALUE_GT:
-        if (g_GameState.aiValue > id)
+        if (g_GameState.aiValue > value)
             return 1;
         break;
     case AICOND_AI_VALUE_LT:
-        if (g_GameState.aiValue < id)
+        if (g_GameState.aiValue < value)
             return 1;
         break;
     case AICOND_AI_VALUE_GE:
-        if (g_GameState.aiValue >= id)
+        if (g_GameState.aiValue >= value)
             return 1;
         break;
     case AICOND_AI_VALUE_LE:
-        if (g_GameState.aiValue <= id)
+        if (g_GameState.aiValue <= value)
             return 1;
         break;
     case AICOND_AI_VALUE_EQ:
-        if (g_GameState.aiValue == id)
+        if (g_GameState.aiValue == value)
             return 1;
         break;
     case AICOND_HP_GT:
-        if (Chara_GetHpPercent(actor) > id)
+        if (Chara_GetHpPercent(actor) > value)
             return 1;
         break;
     case AICOND_HP_LT:
-        if (Chara_GetHpPercent(actor) < id)
+        if (Chara_GetHpPercent(actor) < value)
             return 1;
         break;
     case AICOND_HP_GE:
-        if (Chara_GetHpPercent(actor) >= id)
+        if (Chara_GetHpPercent(actor) >= value)
             return 1;
         break;
     case AICOND_HP_LE:
-        if (Chara_GetHpPercent(actor) <= id)
+        if (Chara_GetHpPercent(actor) <= value)
             return 1;
         break;
     case AICOND_HP_EQ:
-        if (Chara_GetHpPercent(actor) == id)
+        if (Chara_GetHpPercent(actor) == value)
             return 1;
         break;
     case AICOND_MP_GT:
-        if (Chara_GetMpPercent(actor) > id)
+        if (Chara_GetMpPercent(actor) > value)
             return 1;
         break;
     case AICOND_MP_LT:
-        if (Chara_GetMpPercent(actor) < id)
+        if (Chara_GetMpPercent(actor) < value)
             return 1;
         break;
     case AICOND_MP_GE:
-        if (Chara_GetMpPercent(actor) >= id)
+        if (Chara_GetMpPercent(actor) >= value)
             return 1;
         break;
     case AICOND_MP_LE:
-        if (Chara_GetMpPercent(actor) <= id)
+        if (Chara_GetMpPercent(actor) <= value)
             return 1;
         break;
     case AICOND_MP_EQ:
-        if (Chara_GetMpPercent(actor) == id)
+        if (Chara_GetMpPercent(actor) == value)
             return 1;
         break;
     case AICOND_PARTNER_HP_GT: {
         Actor *other = Actor_GetPartnerOrLeader(actor);
         if (!other)
             break;
-        if (Chara_GetHpPercent(other) > id)
+        if (Chara_GetHpPercent(other) > value)
             return 1;
         break;
     }
@@ -892,7 +866,7 @@ int Actor_CheckAiCondition(Actor *actor, int op, int id)
         Actor *other = Actor_GetPartnerOrLeader(actor);
         if (!other)
             break;
-        if (Chara_GetHpPercent(other) < id)
+        if (Chara_GetHpPercent(other) < value)
             return 1;
         break;
     }
@@ -900,7 +874,7 @@ int Actor_CheckAiCondition(Actor *actor, int op, int id)
         Actor *other = Actor_GetPartnerOrLeader(actor);
         if (!other)
             break;
-        if (Chara_GetHpPercent(other) >= id)
+        if (Chara_GetHpPercent(other) >= value)
             return 1;
         break;
     }
@@ -908,7 +882,7 @@ int Actor_CheckAiCondition(Actor *actor, int op, int id)
         Actor *other = Actor_GetPartnerOrLeader(actor);
         if (!other)
             break;
-        if (Chara_GetHpPercent(other) <= id)
+        if (Chara_GetHpPercent(other) <= value)
             return 1;
         break;
     }
@@ -916,7 +890,7 @@ int Actor_CheckAiCondition(Actor *actor, int op, int id)
         Actor *other = Actor_GetPartnerOrLeader(actor);
         if (!other)
             break;
-        if (Chara_GetHpPercent(other) == id)
+        if (Chara_GetHpPercent(other) == value)
             return 1;
         break;
     }
@@ -924,7 +898,7 @@ int Actor_CheckAiCondition(Actor *actor, int op, int id)
         Actor *other = Actor_GetPartnerOrLeader(actor);
         if (!other)
             break;
-        if (Chara_GetMpPercent(other) > id)
+        if (Chara_GetMpPercent(other) > value)
             return 1;
         break;
     }
@@ -932,7 +906,7 @@ int Actor_CheckAiCondition(Actor *actor, int op, int id)
         Actor *other = Actor_GetPartnerOrLeader(actor);
         if (!other)
             break;
-        if (Chara_GetMpPercent(other) < id)
+        if (Chara_GetMpPercent(other) < value)
             return 1;
         break;
     }
@@ -940,7 +914,7 @@ int Actor_CheckAiCondition(Actor *actor, int op, int id)
         Actor *other = Actor_GetPartnerOrLeader(actor);
         if (!other)
             break;
-        if (Chara_GetMpPercent(other) >= id)
+        if (Chara_GetMpPercent(other) >= value)
             return 1;
         break;
     }
@@ -948,7 +922,7 @@ int Actor_CheckAiCondition(Actor *actor, int op, int id)
         Actor *other = Actor_GetPartnerOrLeader(actor);
         if (!other)
             break;
-        if (Chara_GetMpPercent(other) <= id)
+        if (Chara_GetMpPercent(other) <= value)
             return 1;
         break;
     }
@@ -956,56 +930,56 @@ int Actor_CheckAiCondition(Actor *actor, int op, int id)
         Actor *other = Actor_GetPartnerOrLeader(actor);
         if (!other)
             break;
-        if (Chara_GetMpPercent(other) == id)
+        if (Chara_GetMpPercent(other) == value)
             return 1;
         break;
     }
     case AICOND_ENEMIES_GT:
-        if (ActorMgr_CountEnemies() > id)
+        if (ActorMgr_CountEnemies() > value)
             return 1;
         break;
     case AICOND_ENEMIES_LT:
-        if (ActorMgr_CountEnemies() < id)
+        if (ActorMgr_CountEnemies() < value)
             return 1;
         break;
     case AICOND_ENEMIES_GE:
-        if (ActorMgr_CountEnemies() >= id)
+        if (ActorMgr_CountEnemies() >= value)
             return 1;
         break;
     case AICOND_ENEMIES_LE:
-        if (ActorMgr_CountEnemies() <= id)
+        if (ActorMgr_CountEnemies() <= value)
             return 1;
         break;
     case AICOND_ENEMIES_EQ:
-        if (ActorMgr_CountEnemies() == id)
+        if (ActorMgr_CountEnemies() == value)
             return 1;
         break;
     case AICOND_OBJECTS_GT:
-        if (FieldObj_CountByFlags(FIELD_OBJ_TREASURE, FIELD_OBJ_USED | FIELD_OBJ_DISABLED) > id)
+        if (FieldObj_CountByFlags(FIELD_OBJ_TREASURE, FIELD_OBJ_USED | FIELD_OBJ_DISABLED) > value)
             return 1;
         break;
     case AICOND_OBJECTS_LT:
-        if (FieldObj_CountByFlags(FIELD_OBJ_TREASURE, FIELD_OBJ_USED | FIELD_OBJ_DISABLED) < id)
+        if (FieldObj_CountByFlags(FIELD_OBJ_TREASURE, FIELD_OBJ_USED | FIELD_OBJ_DISABLED) < value)
             return 1;
         break;
     case AICOND_OBJECTS_GE:
-        if (FieldObj_CountByFlags(FIELD_OBJ_TREASURE, FIELD_OBJ_USED | FIELD_OBJ_DISABLED) >= id)
+        if (FieldObj_CountByFlags(FIELD_OBJ_TREASURE, FIELD_OBJ_USED | FIELD_OBJ_DISABLED) >= value)
             return 1;
         break;
     case AICOND_OBJECTS_LE:
-        if (FieldObj_CountByFlags(FIELD_OBJ_TREASURE, FIELD_OBJ_USED | FIELD_OBJ_DISABLED) <= id)
+        if (FieldObj_CountByFlags(FIELD_OBJ_TREASURE, FIELD_OBJ_USED | FIELD_OBJ_DISABLED) <= value)
             return 1;
         break;
     case AICOND_OBJECTS_EQ:
-        if (FieldObj_CountByFlags(FIELD_OBJ_TREASURE, FIELD_OBJ_USED | FIELD_OBJ_DISABLED) == id)
+        if (FieldObj_CountByFlags(FIELD_OBJ_TREASURE, FIELD_OBJ_USED | FIELD_OBJ_DISABLED) == value)
             return 1;
         break;
     case AICOND_FLAG_ON:
-        if (Flag_Get(id))
+        if (Flag_Get(value))
             return 1;
         break;
     case AICOND_FLAG_OFF:
-        if (!Flag_Get(id))
+        if (!Flag_Get(value))
             return 1;
         break;
     case AICOND_FOE_DISTANCE_GE: {
@@ -1018,9 +992,9 @@ int Actor_CheckAiCondition(Actor *actor, int op, int id)
             Vec3WA u;
             Sub(u, other->position, actor->position);
             d = u;
-            if (Vfpu_Sqrtf(d.x * d.x + d.y * d.y + d.z * d.z) >= id)
+            if (Vfpu_Sqrtf(d.x * d.x + d.y * d.y + d.z * d.z) >= value)
                 return 1;
-        } else if (c * 4 >= id)
+        } else if (c * 4 >= value)
             return 1;
         break;
     }
@@ -1034,9 +1008,9 @@ int Actor_CheckAiCondition(Actor *actor, int op, int id)
             Vec3WA u;
             Sub(u, other->position, actor->position);
             d = u;
-            if (Vfpu_Sqrtf(d.x * d.x + d.y * d.y + d.z * d.z) <= id)
+            if (Vfpu_Sqrtf(d.x * d.x + d.y * d.y + d.z * d.z) <= value)
                 return 1;
-        } else if (c * 4 <= id)
+        } else if (c * 4 <= value)
             return 1;
         break;
     }
@@ -1044,7 +1018,7 @@ int Actor_CheckAiCondition(Actor *actor, int op, int id)
         Actor *other = Foe(actor);
         if (!other)
             break;
-        if (actor->autoWinCount - other->autoWinCount > id)
+        if (actor->autoWinCount - other->autoWinCount > value)
             return 1;
         break;
     }
@@ -1052,7 +1026,7 @@ int Actor_CheckAiCondition(Actor *actor, int op, int id)
         Actor *other = Foe(actor);
         if (!other)
             break;
-        if (actor->autoWinCount - other->autoWinCount < id)
+        if (actor->autoWinCount - other->autoWinCount < value)
             return 1;
         break;
     }
@@ -1060,7 +1034,7 @@ int Actor_CheckAiCondition(Actor *actor, int op, int id)
         Actor *other = Foe(actor);
         if (!other)
             break;
-        if (actor->autoWinCount - other->autoWinCount >= id)
+        if (actor->autoWinCount - other->autoWinCount >= value)
             return 1;
         break;
     }
@@ -1068,7 +1042,7 @@ int Actor_CheckAiCondition(Actor *actor, int op, int id)
         Actor *other = Foe(actor);
         if (!other)
             break;
-        if (actor->autoWinCount - other->autoWinCount <= id)
+        if (actor->autoWinCount - other->autoWinCount <= value)
             return 1;
         break;
     }
@@ -1076,7 +1050,7 @@ int Actor_CheckAiCondition(Actor *actor, int op, int id)
         Actor *other = Foe(actor);
         if (!other)
             break;
-        if (actor->autoWinCount - other->autoWinCount == id)
+        if (actor->autoWinCount - other->autoWinCount == value)
             return 1;
         break;
     }
@@ -1084,7 +1058,7 @@ int Actor_CheckAiCondition(Actor *actor, int op, int id)
         Actor *other = Foe(actor);
         if (!other)
             break;
-        if (actor->treasureCount - other->treasureCount > id)
+        if (actor->treasureCount - other->treasureCount > value)
             return 1;
         break;
     }
@@ -1092,7 +1066,7 @@ int Actor_CheckAiCondition(Actor *actor, int op, int id)
         Actor *other = Foe(actor);
         if (!other)
             break;
-        if (actor->treasureCount - other->treasureCount < id)
+        if (actor->treasureCount - other->treasureCount < value)
             return 1;
         break;
     }
@@ -1100,7 +1074,7 @@ int Actor_CheckAiCondition(Actor *actor, int op, int id)
         Actor *other = Foe(actor);
         if (!other)
             break;
-        if (actor->treasureCount - other->treasureCount >= id)
+        if (actor->treasureCount - other->treasureCount >= value)
             return 1;
         break;
     }
@@ -1108,7 +1082,7 @@ int Actor_CheckAiCondition(Actor *actor, int op, int id)
         Actor *other = Foe(actor);
         if (!other)
             break;
-        if (actor->treasureCount - other->treasureCount <= id)
+        if (actor->treasureCount - other->treasureCount <= value)
             return 1;
         break;
     }
@@ -1116,39 +1090,39 @@ int Actor_CheckAiCondition(Actor *actor, int op, int id)
         Actor *other = Foe(actor);
         if (!other)
             break;
-        if (actor->treasureCount - other->treasureCount == id)
+        if (actor->treasureCount - other->treasureCount == value)
             return 1;
         break;
     }
     case AICOND_NEAREST_ENEMY_GE: {
-        float d;
-        if (!Actor_FindNearestByLevel(actor, &d, -1, 0))
+        float distance;
+        if (!Actor_FindNearestByLevel(actor, &distance, -1, 0))
             break;
-        if (d >= id)
+        if (distance >= value)
             return 1;
         break;
     }
     case AICOND_NEAREST_ENEMY_LE: {
-        float d;
-        if (!Actor_FindNearestByLevel(actor, &d, -1, 0))
+        float distance;
+        if (!Actor_FindNearestByLevel(actor, &distance, -1, 0))
             break;
-        if (d <= id)
+        if (distance <= value)
             return 1;
         break;
     }
     case AICOND_NEAREST_OBJECT_GE: {
-        float d;
-        if (!FieldObj_FindNearest(&actor->position, FIELD_OBJ_TREASURE, FIELD_OBJ_USED | FIELD_OBJ_DISABLED, &d))
+        float distance;
+        if (!FieldObj_FindNearest(&actor->position, FIELD_OBJ_TREASURE, FIELD_OBJ_USED | FIELD_OBJ_DISABLED, &distance))
             break;
-        if (d >= id)
+        if (distance >= value)
             return 1;
         break;
     }
     case AICOND_NEAREST_OBJECT_LE: {
-        float d;
-        if (!FieldObj_FindNearest(&actor->position, FIELD_OBJ_TREASURE, FIELD_OBJ_USED | FIELD_OBJ_DISABLED, &d))
+        float distance;
+        if (!FieldObj_FindNearest(&actor->position, FIELD_OBJ_TREASURE, FIELD_OBJ_USED | FIELD_OBJ_DISABLED, &distance))
             break;
-        if (d <= id)
+        if (distance <= value)
             return 1;
         break;
     }
@@ -1157,39 +1131,39 @@ int Actor_CheckAiCondition(Actor *actor, int op, int id)
             return 1;
         break;
     case AICOND_EVENT:
-        if (actor->aiEvents & id)
+        if (actor->aiEvents & value)
             return 1;
         break;
     case AICOND_PARTNER_EVENT: {
         Actor *other = actor->partner;
         if (!other)
             break;
-        if (other->aiEvents & id)
+        if (other->aiEvents & value)
             return 1;
         break;
     }
     case AICOND_FRAME_GE:
-        if (actor->frameCounter >= id)
+        if (actor->frameCounter >= value)
             return 1;
         break;
     case AICOND_FRAME_LE:
-        if (actor->frameCounter <= id)
+        if (actor->frameCounter <= value)
             return 1;
         break;
     case AICOND_LEADER_EVENT: {
         Actor *other = actor->leader;
         if (!other)
             break;
-        if (other->aiEvents & id)
+        if (other->aiEvents & value)
             return 1;
         break;
     }
     case AICOND_STATE_ON:
-        if (actor->stateFlags & id)
+        if (actor->stateFlags & value)
             return 1;
         break;
     case AICOND_STATE_OFF:
-        if (!(actor->stateFlags & id))
+        if (!(actor->stateFlags & value))
             return 1;
         break;
     case AICOND_SECOND_LOCK_OFF:
@@ -1197,15 +1171,15 @@ int Actor_CheckAiCondition(Actor *actor, int op, int id)
             return 1;
         break;
     case 0x4B:
-        if (actor->f3C8 >= id)
+        if (actor->f3C8 >= value)
             return 1;
         break;
     case 0x4C:
-        if (actor->f3C8 <= id)
+        if (actor->f3C8 <= value)
             return 1;
         break;
     case 0x4D:
-        if (actor->f3C8 == id)
+        if (actor->f3C8 == value)
             return 1;
         break;
     case AICOND_FOE_TARGETABLE: {
@@ -1224,27 +1198,27 @@ int Actor_CheckAiCondition(Actor *actor, int op, int id)
     case 0x50:
         break;
     case AICOND_ROUND:
-        if (Day_GetRound() == id)
+        if (Day_GetRound() == value)
             return 1;
         break;
     case AICOND_CHAPTER:
-        if (g_Save.chapter == id)
+        if (g_Save.chapter == value)
             return 1;
         break;
     case 0x53:
-        if (FieldObj_CountByFlags(FIELD_OBJ_TREASURE, 0x1010020) == id)
+        if (FieldObj_CountByFlags(FIELD_OBJ_TREASURE, 0x1010020) == value)
             return 1;
         break;
     case AICOND_BATTLE_COUNT:
-        if (g_Save.battleCount == id)
+        if (g_Save.battleCount == value)
             return 1;
         break;
     case AICOND_ENEMY_NEAR: {
-        float d;
-        Actor *other = Actor_FindNearestByLevel(actor, &d, 0, 0);
+        float distance;
+        Actor *other = Actor_FindNearestByLevel(actor, &distance, 0, 0);
         if (!other || (other->stateFlags & ACTOR_STATE_DISABLED) || (other->flags & ACTOR_UNLINKED))
             break;
-        if (d < 12.0f) {
+        if (distance < 12.0f) {
             if (actor->aiEvents & AI_EVENT_ENEMY_NEAR)
                 break;
             actor->aiEvents |= AI_EVENT_ENEMY_NEAR;
@@ -1257,12 +1231,12 @@ int Actor_CheckAiCondition(Actor *actor, int op, int id)
         Actor *other = actor->leader;
         if (!other)
             break;
-        if (other->id == id)
+        if (other->id == value)
             return 1;
         break;
     }
     case AICOND_EVENT_ID:
-        if (actor->aiEventId == id)
+        if (actor->aiEventId == value)
             return 1;
         break;
     case AICOND_NOT_TALKING:
@@ -1270,11 +1244,11 @@ int Actor_CheckAiCondition(Actor *actor, int op, int id)
             return 1;
         break;
     case AICOND_GOAL_NOT:
-        if (actor->aiGoal != id)
+        if (actor->aiGoal != value)
             return 1;
         break;
     case AICOND_PLAYER_ID:
-        if (g_Save.playerId == id)
+        if (g_Save.playerId == value)
             return 1;
         break;
     case AICOND_TIMER_OVER:
@@ -1286,10 +1260,10 @@ int Actor_CheckAiCondition(Actor *actor, int op, int id)
             return 1;
         break;
     case AICOND_HUNTED_NEAR: {
-        float d;
-        if (!Actor_FindNearestByLevel(actor, &d, -1, s_hunt_e))
+        float distance;
+        if (!Actor_FindNearestByLevel(actor, &distance, -1, s_hunt_e))
             break;
-        if (d <= id)
+        if (distance <= value)
             return 1;
         break;
     }
@@ -1297,42 +1271,42 @@ int Actor_CheckAiCondition(Actor *actor, int op, int id)
         switch (g_Save.servantId) {
         case CHARA_SABER:
             if (Flag_Get(0x8B5))
-                return id;
+                return value;
             break;
         case CHARA_ARCHER:
             if (Flag_Get(0x8BD))
-                return id;
+                return value;
             break;
         case CHARA_CASTER:
             if (Flag_Get(0x8C5))
-                return id;
+                return value;
             break;
         }
-        return id ^ 1;
+        return value ^ 1;
     }
     case 0x5F:
         break;
     case AICOND_AREA_NOT:
-        if (g_GameState.area != id)
+        if (g_GameState.area != value)
             return 1;
         break;
     case AICOND_SAME_FLOOR:
-        if (Area_GetFloor(g_GameState.area) == Area_GetFloor(id))
+        if (Area_GetFloor(g_GameState.area) == Area_GetFloor(value))
             return 1;
         break;
     case AICOND_FIELD_FLAG_ON:
-        if (Field_GetFlags() & id)
+        if (Field_GetFlags() & value)
             return 1;
         break;
     case AICOND_FIELD_FLAG_OFF:
-        if (!(Field_GetFlags() & id))
+        if (!(Field_GetFlags() & value))
             return 1;
         break;
     case AICOND_FOE_EVENT: {
         Actor *other = Foe(actor);
         if (!other)
             break;
-        if (other->aiEvents & id)
+        if (other->aiEvents & value)
             return 1;
         break;
     }
@@ -1343,7 +1317,7 @@ int Actor_CheckAiCondition(Actor *actor, int op, int id)
         }
         return 1;
     case AICOND_STORY_IS:
-        if (Var_Get(VAR_STORY_PROGRESS) != id) {
+        if (Var_Get(VAR_STORY_PROGRESS) != value) {
             actor->aiGoal = 2;
             break;
         }
@@ -1357,19 +1331,19 @@ int Actor_CheckAiCondition(Actor *actor, int op, int id)
             return 1;
         break;
     case AICOND_FLAG_ON_2:
-        if (Flag_Get(id))
+        if (Flag_Get(value))
             return 1;
         break;
     case AICOND_FLAG_OFF_2:
-        if (!Flag_Get(id))
+        if (!Flag_Get(value))
             return 1;
         break;
     case AICOND_STORY_GE:
-        if (Var_Get(VAR_STORY_PROGRESS) >= id)
+        if (Var_Get(VAR_STORY_PROGRESS) >= value)
             return 1;
         break;
     case AICOND_STORY_LE:
-        if (Var_Get(VAR_STORY_PROGRESS) <= id)
+        if (Var_Get(VAR_STORY_PROGRESS) <= value)
             return 1;
         break;
     case AICOND_MELTLILITH_NEAR: {
@@ -1384,9 +1358,9 @@ int Actor_CheckAiCondition(Actor *actor, int op, int id)
             Vec3WA u;
             Sub(u, other->position, actor->position);
             d = u;
-            if (Vfpu_Sqrtf(d.x * d.x + d.y * d.y + d.z * d.z) <= id)
+            if (Vfpu_Sqrtf(d.x * d.x + d.y * d.y + d.z * d.z) <= value)
                 return 1;
-        } else if (c * 4 <= id)
+        } else if (c * 4 <= value)
             return 1;
         break;
     }
@@ -1394,20 +1368,20 @@ int Actor_CheckAiCondition(Actor *actor, int op, int id)
         Actor *other = (Actor *)Field_Get();
         if (!other)
             break;
-        if (other->respawnTime == id)
+        if (other->respawnTime == value)
             return 1;
         break;
     }
     case AICOND_PLAYING_ACTION:
-        if (((int *)actor->motionSet) && actor->action == id && !(*((int *)actor->motionSet) & 2))
+        if (((int *)actor->motionSet) && actor->action == value && !(*((int *)actor->motionSet) & 2))
             return 1;
         break;
     case 0x70:
-        if (Var_Get(0x64) == id)
+        if (Var_Get(0x64) == value)
             return 1;
         break;
     case AICOND_AREA:
-        if (g_GameState.area == id)
+        if (g_GameState.area == value)
             return 1;
         break;
     case 0x72:
@@ -1636,7 +1610,7 @@ void Actor_SetPath(Actor *actor, const char *name)
     actor->pathFrom = 0;
     actor->pathTo = -1;
     actor->pathId = Field_FindPoint((int)name);
-    actor->aiFlags = actor->aiFlags & ~4;
+    actor->aiFlags = actor->aiFlags & ~ACTOR_AI_PATH_DONE;
 }
 
 static inline void SetPoint(Vec3A &v, const Vec3 *points, int i)
@@ -1683,7 +1657,7 @@ void Actor_UpdateAi(Actor *actor)
         return;
     if (!(actor->flags & ACTOR_ALWAYS_ACTIVE) && (actor->fadeStep == ACTOR_FADE_STEPS || (actor->flags & ACTOR_CULLED)))
         return;
-    if (actor->flags & 0x90000000)
+    if (actor->flags & (ACTOR_IN_AUTO_BATTLE | 0x10000000))
         return;
     if (Party_IsDown())
         return;
@@ -1742,10 +1716,10 @@ int Actor_RollPartnerGuard(Actor *actor)
         return 0;
     }
     unsigned int flags = actor->flags;
-    if (!(flags & 0x14000)) {
+    if (!(flags & (ACTOR_IS_MASTER | ACTOR_IS_PARTNER))) {
         return 0;
     }
-    if ((flags & 0x4000) && !actor->partner) {
+    if ((flags & ACTOR_IS_MASTER) && !actor->partner) {
         return 0;
     }
     if (FieldStatus_GetFlags() & 0x20) {
@@ -1769,9 +1743,9 @@ inline int IsInside(AreaShape *area, TriggerZone *zone, const Vec3WA *point)
     return Shape_ContainsPoint((const Vec4A *)center, (const Shape *)zone, (const Vec4A *)point);
 }
 
-inline int UpdateTriggerZoneIsPressed(const PadButton &button)
+inline int IsPressedByte(const PadButton &button)
 {
-    return (unsigned char)(button.pressed == 0);
+    return (unsigned char)(button.pressed == PAD_PRESSED);
 }
 
 inline void ClearPadToggle()
@@ -1843,7 +1817,7 @@ void Actor_UpdateTriggerZone(Actor *actor, int force)
     for (AreaShapeNode *node = (*(AreaShapeNode *)&g_AreaShapeList).next; node != ((AreaShapeNode *)&g_AreaShapeList);
         node = node->next) {
         AreaShape *area = node->shape;
-        if (area->flags & 1)
+        if (area->flags & AREA_SHAPE_DISABLED)
             continue;
         if (!area->shape && !area->fieldObj && !area->owner)
             continue;
@@ -1852,19 +1826,19 @@ void Actor_UpdateTriggerZone(Actor *actor, int force)
         short id = zone->Id();
         if (id == -1)
             continue;
-        if ((actor->flags & ACTOR_USES_AI) && !(zone->flags & 0x8000))
+        if ((actor->flags & ACTOR_USES_AI) && !(zone->flags & DESIGN_MARKER_FOR_AI))
             continue;
-        if (!(actor->flags & ACTOR_USES_AI) && (zone->flags & 0x8000))
+        if (!(actor->flags & ACTOR_USES_AI) && (zone->flags & DESIGN_MARKER_FOR_AI))
             continue;
         if (area->fieldObj && (area->fieldObj->flags & FIELD_OBJ_DISABLED))
             continue;
-        if (!(0x80 & zone->flags)) {
+        if (!(DESIGN_MARKER_ZONE & zone->flags)) {
             if (!Sphere_Overlaps((const Vec3Copy *)&position, (const Vec3Copy *)center, 0.0f, 15.0f))
                 continue;
         }
         if (!Shape_ContainsPoint((const Vec4A *)center, (const Shape *)zone, (const Vec4A *)&position))
             continue;
-        if (zone->flags & 0x80) {
+        if (zone->flags & DESIGN_MARKER_ZONE) {
             TriggerZone *current = (TriggerZone *)FieldTrigger_GetZone();
             if (zone == current)
                 continue;
@@ -1883,21 +1857,21 @@ void Actor_UpdateTriggerZone(Actor *actor, int force)
         }
         if (force)
             continue;
-        if (zone->flags & 2) {
-            if (!UpdateTriggerZoneIsPressed(g_Pad.btn[9])) {
-                if (!(zone->flags & 4))
+        if (zone->flags & DESIGN_MARKER_BUTTON) {
+            if (!IsPressedByte(g_Pad.btn[PAD_CIRCLE])) {
+                if (!(zone->flags & DESIGN_MARKER_TOUCH))
                     continue;
             } else
                 FieldTrigger_SetLastId(-1);
-        } else if (!(zone->flags & 4))
+        } else if (!(zone->flags & DESIGN_MARKER_TOUCH))
             continue;
         float priority = 0.0f;
         if (best) {
-            int bestKind = best->flags & 6;
-            int kind = zone->flags & 6;
-            if (bestKind == 6 && kind == 4)
+            int bestKind = best->flags & (DESIGN_MARKER_BUTTON | DESIGN_MARKER_TOUCH);
+            int kind = zone->flags & (DESIGN_MARKER_BUTTON | DESIGN_MARKER_TOUCH);
+            if (bestKind == (DESIGN_MARKER_BUTTON | DESIGN_MARKER_TOUCH) && kind == DESIGN_MARKER_TOUCH)
                 continue;
-            if (kind == 6 && bestKind == 4)
+            if (kind == (DESIGN_MARKER_BUTTON | DESIGN_MARKER_TOUCH) && bestKind == DESIGN_MARKER_TOUCH)
                 priority = 1.0f;
         }
         Vec3WA delta;
@@ -1966,7 +1940,7 @@ void Actor_EnterTriggerZone(Actor *actor)
     for (AreaShapeNode *node = (*(AreaShapeNode *)&g_AreaShapeList).next; node != ((AreaShapeNode *)&g_AreaShapeList);
         node = node->next) {
         AreaShape *area = node->shape;
-        if (area->flags & 1)
+        if (area->flags & AREA_SHAPE_DISABLED)
             continue;
         if (!area->shape && !area->fieldObj && !area->owner)
             continue;
@@ -1975,19 +1949,19 @@ void Actor_EnterTriggerZone(Actor *actor)
         short id = zone->Id();
         if (id == -1)
             continue;
-        if ((actor->flags & ACTOR_USES_AI) && !(zone->flags & 0x8000))
+        if ((actor->flags & ACTOR_USES_AI) && !(zone->flags & DESIGN_MARKER_FOR_AI))
             continue;
-        if (!(actor->flags & ACTOR_USES_AI) && (zone->flags & 0x8000))
+        if (!(actor->flags & ACTOR_USES_AI) && (zone->flags & DESIGN_MARKER_FOR_AI))
             continue;
         if (area->fieldObj && (area->fieldObj->flags & FIELD_OBJ_DISABLED))
             continue;
-        if (!(0x80 & zone->flags)) {
+        if (!(DESIGN_MARKER_ZONE & zone->flags)) {
             if (!Sphere_Overlaps((const Vec3Copy *)&position, (const Vec3Copy *)center, 0.0f, 15.0f))
                 continue;
         }
         if (!Shape_ContainsPoint((const Vec4A *)center, (const Shape *)zone, (const Vec4A *)&position))
             continue;
-        if (zone->flags & 0x80) {
+        if (zone->flags & DESIGN_MARKER_ZONE) {
             TriggerZone *current = (TriggerZone *)FieldTrigger_GetZone();
             if (zone == current)
                 continue;
@@ -2033,83 +2007,82 @@ int Actor_IsWithinFacingArc(Actor *actor, float arc)
 {
     using namespace vec_ops_copy;
     Vec3W t;
-    Vec3W p;
-    Actor_GetPos(actor, &p);
-    Vec3W q = (*(Vec3W *)&actor->aiPos);
-    Sub(t, q, p);
-    p = t;
-    Normalize(t, p);
-    p = t;
-    float dir = sceVfpuScalarAtan2(p.x, p.z);
-    float d = Angle_AbsDiffRad(Actor_GetYaw(actor), dir);
-    float h = arc * 0.5f;
-    if (fabs(d * RAD_TO_DEG) < h)
+    Vec3W offset;
+    Actor_GetPos(actor, &offset);
+    Vec3W goal = *(Vec3W *)&actor->aiPos;
+    Sub(t, goal, offset);
+    offset = t;
+    Normalize(t, offset);
+    offset = t;
+    float direction = sceVfpuScalarAtan2(offset.x, offset.z);
+    float turn = Angle_AbsDiffRad(Actor_GetYaw(actor), direction);
+    float half = arc * 0.5f;
+    if (fabs(turn * RAD_TO_DEG) < half)
         return 1;
     return 0;
 }
 
-static inline void vsub(Vec3WA *dst, Vec3WA *actor, Vec3WA *b, Vec3WA *t)
+static inline void SubThrough(Vec3WA *out, Vec3WA *a, Vec3WA *b, Vec3WA *temp)
 {
     Vec3WA r;
-    Vfpu_Vec3Sub(&r, actor, b);
-    t->x = r.x;
-    t->y = r.y;
-    t->z = r.z;
-    *dst = *t;
+    Vfpu_Vec3Sub(&r, a, b);
+    temp->x = r.x;
+    temp->y = r.y;
+    temp->z = r.z;
+    *out = *temp;
 }
 
-static inline void vnorm(Vec3WA *dst, Vec3WA *actor, Vec3WA *t)
+static inline void NormalizeThrough(Vec3WA *out, Vec3WA *in, Vec3WA *temp)
 {
     Vec3WA r;
-    Vfpu_Vec3Normalize(&r, actor);
-    t->x = r.x;
-    t->y = r.y;
-    t->z = r.z;
-    *dst = *t;
+    Vfpu_Vec3Normalize(&r, in);
+    temp->x = r.x;
+    temp->y = r.y;
+    temp->z = r.z;
+    *out = *temp;
 }
 
-static inline void xform(Vec3WA *v, Mat44A *m)
+static inline void TransformPoint(Vec3WA *point, Mat44A *matrix)
 {
     Vec4A out, in;
-    in.x = v->x;
-    in.y = v->y;
-    in.z = v->z;
+    in.x = point->x;
+    in.y = point->y;
+    in.z = point->z;
     in.w = 1.0f;
-    Vfpu_Mat4TransformVec4(&out, m, &in);
+    Vfpu_Mat4TransformVec4(&out, matrix, &in);
     if (out.w != 0.0f) {
-        v->x = out.x / out.w;
-        v->y = out.y / out.w;
-        v->z = out.z / out.w;
+        point->x = out.x / out.w;
+        point->y = out.y / out.w;
+        point->z = out.z / out.w;
     } else {
-        v->x = out.x;
-        v->y = out.y;
-        v->z = out.z;
+        point->x = out.x;
+        point->y = out.y;
+        point->z = out.z;
     }
 }
 
 int Actor_IsTargetInView(Actor *actor, float fov)
 {
-    Vec3WA t0;
-    Mat44A m;
-    Vec3WA v50;
-    Vec3WA v60;
-    Actor_GetPos(actor, &v50);
-    v60 = (*(Vec3WA *)&actor->aiPos);
-    v60.y += 2.0f;
-    vsub(&v60, &v60, &v50, &t0);
-    vnorm(&v60, &v60, &t0);
-    v50.x = 0.0f;
-    v50.y = 0.0f;
-    v50.z = 1.0f;
-    Vfpu_Mat4Identity(&m);
-    sceVfpuMatrix4RotY(&m, &m, Actor_GetYaw(actor));
-    xform(&v50, &m);
-    vnorm(&v50, &v50, &t0);
-    float ang = Vec3_PitchDiff(&v50, &v60);
+    Vec3WA temp;
+    Mat44A rotation;
+    Vec3WA forward;
+    Vec3WA toGoal;
+    Actor_GetPos(actor, &forward);
+    toGoal = *(Vec3WA *)&actor->aiPos;
+    toGoal.y += 2.0f;
+    SubThrough(&toGoal, &toGoal, &forward, &temp);
+    NormalizeThrough(&toGoal, &toGoal, &temp);
+    forward.x = 0.0f;
+    forward.y = 0.0f;
+    forward.z = 1.0f;
+    Vfpu_Mat4Identity(&rotation);
+    sceVfpuMatrix4RotY(&rotation, &rotation, Actor_GetYaw(actor));
+    TransformPoint(&forward, &rotation);
+    NormalizeThrough(&forward, &forward, &temp);
+    float angle = Vec3_PitchDiff(&forward, &toGoal);
     float half = fov * 0.5f;
-    if (ang * RAD_TO_DEG < half) {
+    if (angle * RAD_TO_DEG < half)
         return 1;
-    }
     return 0;
 }
 
@@ -2145,4 +2118,53 @@ float Actor_GetPathDistance(Actor *actor, float r)
 void Actor_SetScriptEntry(Actor *actor, int entry)
 {
     actor->scriptEntry = entry;
+}
+
+inline void Set(Pos3W &v, const Vec3 &p)
+{
+    v.x = p.x;
+    v.y = p.y;
+    v.z = p.z;
+}
+
+void Actor_FollowPath(Actor *actor)
+{
+    Pos3W position, goal, offset;
+    int count;
+    short direction = 0;
+    if (actor->pathId != -1) {
+        const Vec3 *points = (const Vec3 *)Field_GetPoint(actor->pathId, (int)&count);
+        if (points) {
+            float reach = actor->speed + 0.1f;
+            if (actor->pathTo == -1)
+                Set(goal, points[actor->pathFrom]);
+            else
+                Set(goal, points[actor->pathTo]);
+            Actor_GetPos(actor, &position);
+            offset = position - goal;
+            offset.y = 0.0f;
+            int cells = NavGrid_GetDistance((NavGrid *)BgField_GetNavigation(), &position, &goal);
+            if (cells >= 4)
+                direction = NavGrid_GetDirection((NavGrid *)BgField_GetNavigation(), &position, &goal);
+            if (Length(offset) <= reach || (cells >= 4 && !direction)) {
+                if (actor->pathTo != -1)
+                    actor->pathFrom = actor->pathTo;
+                else
+                    actor->pathTo = actor->pathFrom;
+                actor->pathTo++;
+                if (actor->pathTo >= count) {
+                    actor->pathTo = 0;
+                    actor->aiFlags |= ACTOR_AI_PATH_DONE;
+                }
+            } else if (actor->pathTo == -1 && cells >= 4 && direction) {
+                Pos3W step, cell;
+                NavGrid_DirToVec((Vec3 *)&step, direction);
+                goal = step;
+                goal *= 4.0f;
+                NavGrid_GetCellCenter((NavGrid *)BgField_GetNavigation(), (Vec3 *)&position, (Vec3 *)&cell);
+                goal += cell;
+            }
+            *(Pos3W *)&actor->pathGoal = goal;
+        }
+    }
 }

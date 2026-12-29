@@ -1,3 +1,4 @@
+#include "game/array_funcs.h"
 #include "game/layout.h"
 #include "game/shop.h"
 #include "game/fade_rect_funcs.h"
@@ -27,7 +28,6 @@ typedef struct ScreenResources {
     int file;
 } ScreenResources;
 
-extern void __vec_delete(void *, int, int, void (*)(void *, int), int, int);
 
 void ShopScreen_Dtor(Shop *screen, int flags)
 {
@@ -54,13 +54,13 @@ void ShopScreen_Dtor(Shop *screen, int flags)
     FileBuf_Dtor((int)((char *)&screen->text), 2);
     ShopState_Dtor(((char *)&screen->state), 2);
     Surface_Dtor(&screen->confirmIcon, 2);
-    __vec_delete(screen->skillIcons, 2, sizeof(Surface), (void (*)(void *, int))Surface_Dtor, 0, 0);
-    __vec_delete(screen->effectIcons, 2, sizeof(Surface), (void (*)(void *, int))Surface_Dtor, 0, 0);
-    __vec_delete(screen->rowBacks, 7, sizeof(Surface), (void (*)(void *, int))Surface_Dtor, 0, 0);
-    __vec_delete(screen->listIcons, 7, sizeof(Surface), (void (*)(void *, int))Surface_Dtor, 0, 0);
-    __vec_delete(screen->countMarks, 7, sizeof(Surface), (void (*)(void *, int))Surface_Dtor, 0, 0);
-    __vec_delete(screen->equippedMarks, 2, sizeof(Surface), (void (*)(void *, int))Surface_Dtor, 0, 0);
-    __vec_delete(screen->equipIcons, 3, sizeof(Surface), (void (*)(void *, int))Surface_Dtor, 0, 0);
+    __vec_delete(screen->skillIcons, 2, sizeof(Surface), Surface_Dtor, 0, 0);
+    __vec_delete(screen->effectIcons, 2, sizeof(Surface), Surface_Dtor, 0, 0);
+    __vec_delete(screen->rowBacks, 7, sizeof(Surface), Surface_Dtor, 0, 0);
+    __vec_delete(screen->listIcons, 7, sizeof(Surface), Surface_Dtor, 0, 0);
+    __vec_delete(screen->countMarks, 7, sizeof(Surface), Surface_Dtor, 0, 0);
+    __vec_delete(screen->equippedMarks, 2, sizeof(Surface), Surface_Dtor, 0, 0);
+    __vec_delete(screen->equipIcons, 3, sizeof(Surface), Surface_Dtor, 0, 0);
     Layout_Delete(&screen->listLayout, 2);
     Layout_Delete(&screen->layout, 2);
     ListCursor_Dtor(((char *)&screen->cursor2), 2);

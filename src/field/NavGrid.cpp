@@ -38,7 +38,7 @@ void NavGrid_Free(int navGrid)
     File_Free((void *)navGrid);
 }
 
-int NavGrid_GetDirection(NavGrid *navGrid, const void *from, const void *to)
+short NavGrid_GetDirection(NavGrid *navGrid, const void *from, const void *to)
 {
     int x0, z0, x1, z1, c0, c1;
     if (navGrid) {

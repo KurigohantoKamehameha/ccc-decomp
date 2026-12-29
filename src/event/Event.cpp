@@ -1,3 +1,4 @@
+#include "game/array_funcs.h"
 #include "game/actor_flags.h"
 #include "game/field_scene.h"
 #include "game/event.h"
@@ -43,7 +44,6 @@
 extern "C" {
 extern char EventActorRestore_Ctor[];
 extern char EventHiddenActor_Ctor[];
-extern void __vec_new(void *, int, int, void *);
 }
 
 void Event_SetActive(int p0)
@@ -81,17 +81,17 @@ void Event_Open(int a)
 
 void Event_Close(void)
 {
-    if ((*(int *)&g_Event) != 0) {
+    if (g_Event) {
         FieldEffect_DeleteEventEffects();
-        EventRes_ReleaseAll((EventRes *)(*(unsigned int *)((*(int *)&g_Event) + 0x1c0)), 0);
-        EventRes_ReleaseAllPaks((EventRes *)(char *)(*(unsigned int *)((*(int *)&g_Event) + 0x1c0)));
-        if (*(int *)((*(int *)&g_Event) + 0x1c0) != 0) {
-            EventRes_Dtor(*(int *)((*(int *)&g_Event) + 0x1c0), 3);
-            *(unsigned int *)((*(int *)&g_Event) + 0x1c0) = 0;
+        EventRes_ReleaseAll(g_Event->res, 0);
+        EventRes_ReleaseAllPaks(g_Event->res);
+        if (g_Event->res) {
+            EventRes_Dtor(g_Event->res, 3);
+            g_Event->res = 0;
         }
-        Script_Release((Script *)(unsigned int *)((*(int *)&g_Event) + 0xe0));
-        Event_Dtor((*(int *)&g_Event), 3);
-        (*(int *)&g_Event) = 0;
+        Script_Release(&g_Event->script);
+        Event_Dtor((int)g_Event, 3);
+        g_Event = 0;
     }
 }
 
