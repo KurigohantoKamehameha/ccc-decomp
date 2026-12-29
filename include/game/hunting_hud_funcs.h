@@ -8,7 +8,7 @@ extern "C" {
 #endif
 void HuntingHud_ClearHidden(void);
 void HuntingHud_Close(void);
-void *HuntingHud_Ctor(void *arg0);
+HuntingHud *HuntingHud_Ctor(HuntingHud *huntingHud);
 void HuntingHud_Draw(int a, int b, int c, int d);
 void HuntingHud_DrawCounts(HuntingHud *huntingHud, int arg1, int arg2, int arg3);
 void HuntingHud_Dtor(HuntingHud *huntingHud, int f);

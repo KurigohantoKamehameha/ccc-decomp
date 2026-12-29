@@ -23,7 +23,7 @@ void StaffRoll_SetParam(void *state, const StaffRollParams *staffRollParams);
 void StaffRoll_SetPhase(ScreenState *screenState, int x);
 void StaffRoll_StaticInit(void);
 void StaffRoll_Unload(StaffRoll *roll);
-void StaffRoll_Update(int arg0);
+void StaffRoll_Update(StaffRoll *roll);
 void StaffRoll_UpdateMain(StaffRoll *roll);
 #ifdef __cplusplus
 bool StaffRoll_Open(void);

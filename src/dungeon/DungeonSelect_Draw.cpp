@@ -25,18 +25,12 @@ union U {
     unsigned int u;
 };
 
-struct Item {
-    char p0[0x88];
-    int count;
-};
-
 extern const ScreenStateFunc DungeonSelect_UpdateIntro_method;
 extern const ScreenStateFunc DungeonSelect_UpdateSelect_method;
 extern const ScreenStateFunc DungeonSelect_UpdateOpen_method;
 extern const char *D_08A29504, *D_08A29508, *D_08A2950C, *D_08A29510[3];
 int Layout_SetPartOffsetNamed(void *, const char *, void *);
 void Layout_SetPartRgbNamed(void *, const char *, unsigned int);
-Item *DungeonSelect_GetFloor(DungeonSelect *, int);
 void Layout_ShowPartNamed(void *, const char *, int);
 int Layout_SetPartNamed(void *, const char *, int);
 int Var_Get(int);
@@ -75,9 +69,9 @@ void DungeonSelect_Draw(DungeonSelect *dungeonSelect)
         int on = DungeonSelect_IsFloorCleared(dungeonSelect, sel.a);
         for (unsigned int i = 0; i < 3; i++)
             Layout_ShowPartNamed(&dungeonSelect->main, D_08A29510[i], on);
-        Item *it = DungeonSelect_GetFloor(dungeonSelect, sel.a);
+        DungeonFloor *it = DungeonSelect_GetFloor(dungeonSelect, sel.a);
         if (it) {
-            int n = it->count;
+            int n = it->fanCount;
             if (n >= 100)
                 n = 99;
             Digit(&dungeonSelect->main, "dun_lv01", n / 10);

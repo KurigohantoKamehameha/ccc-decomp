@@ -36,7 +36,7 @@ char *MainMenu_MakeSgTxbPath(AssetSelection *assetSelection);
 void MainMenu_PlayLeave(Layout *set);
 void MainMenu_PlayReturn(MainMenu *menu);
 void MainMenu_PollPacks(void);
-void MainMenu_Release(int *menu);
+void MainMenu_Release(MainMenu *menu);
 void MainMenu_RequestEquip(MainMenu *menu);
 void MainMenu_ResetAndReleaseEquip(void);
 void MainMenu_ResetSelection(void *p0Arg);

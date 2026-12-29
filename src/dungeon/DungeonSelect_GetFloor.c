@@ -1,3 +1,4 @@
+#include "game/dungeon_select_funcs.h"
 #include "game/dungeon_select.h"
 #include "game/flag_funcs.h"
 
@@ -6,7 +7,7 @@ struct S0 {
     int openFlag;
 };
 
-int DungeonSelect_GetFloor(DungeonSelect *dungeonSelect, int index)
+DungeonFloor *DungeonSelect_GetFloor(DungeonSelect *dungeonSelect, int index)
 {
     int openFlag;
     DungeonFloor *floor;
@@ -15,5 +16,5 @@ int DungeonSelect_GetFloor(DungeonSelect *dungeonSelect, int index)
             openFlag >= 0 && Flag_Get(openFlag) == 0)) {
         return 0;
     }
-    return (int)floor;
+    return floor;
 }

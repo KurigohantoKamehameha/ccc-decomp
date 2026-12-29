@@ -7,7 +7,7 @@ typedef struct Selection Selection;
 extern "C" {
 #endif
 bool MenuInput_IsCirclePressed(int se);
-int MenuInput_IsCrossPressed(int arg0);
+int MenuInput_IsCrossPressed(int playSound);
 int MenuInput_IsDownPressed(int playSe);
 unsigned char MenuInput_IsDownRepeat(unsigned char flag);
 int MenuInput_IsLHeld(void);
@@ -20,9 +20,9 @@ int MenuInput_IsRHeld(void);
 int MenuInput_IsRPressed(int playSe);
 int MenuInput_IsRightPressed(int playSe);
 unsigned char MenuInput_IsRightRepeat(unsigned char flag);
-int MenuInput_IsSelectPressed(int arg0);
-int MenuInput_IsSquarePressed(int arg0);
-int MenuInput_IsTrianglePressed(int arg0);
+int MenuInput_IsSelectPressed(int playSound);
+int MenuInput_IsSquarePressed(int playSound);
+int MenuInput_IsTrianglePressed(int playSound);
 int MenuInput_IsUpDownPressed(void);
 int MenuInput_IsUpPressed(int playSe);
 unsigned char MenuInput_IsUpRepeat(unsigned char flag);

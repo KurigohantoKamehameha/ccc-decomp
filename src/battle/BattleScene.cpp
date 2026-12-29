@@ -1,3 +1,4 @@
+#include "game/bg_field.h"
 #include "game/atrac.h"
 #include "game/actor_funcs.h"
 #include "game/battle.h"
@@ -350,15 +351,15 @@ struct Src {
 
 void Battle_BindFieldTint(Battle *battle)
 {
-    int m = BattleEffect_GetFieldSlot();
-    if (m != 3) {
-        Src *source = (Src *)BattleEffect_GetField(m);
-        if (source) {
+    int slot = BattleEffect_GetFieldSlot();
+    if (slot != 3) {
+        BgField *field = (BgField *)BattleEffect_GetField(slot);
+        if (field) {
             for (int i = 0; i < 4; ++i) {
                 int has = Battle_UnitAt(battle->units, i) != 0;
                 if (has) {
                     BattleUnit *unit = Battle_UnitAt(battle->units, i);
-                    *(int *)((char *)unit + 0x1380) = source->link;
+                    unit->fieldLink = ((Src *)field)->link;
                 }
             }
         }
@@ -581,9 +582,9 @@ void Battle_PlaceUnits(Battle *battle, int mode)
         if (unit) {
             Unit_Position(unit) = positions[i];
             BattleUnit_SetTurnTarget(unit, 1, 1);
-            int actor = (int)unit->actor;
+            Actor *actor = (Actor *)unit->actor;
             if (actor) {
-                LookAt_ClearPendingFlag1((ActorMotion *)((char *)actor + 0x630));
+                LookAt_ClearPendingFlag1(&actor->motion);
                 unit->ready = 1;
             }
         }

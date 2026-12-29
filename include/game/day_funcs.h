@@ -10,7 +10,7 @@ int Day_GetNearestRound(void);
 int Day_GetNumberInRound(int day);
 int Day_GetRound(void);
 void Day_RequestNext(void);
-void Day_Set(int arg0);
+void Day_Set(int day);
 #ifdef __cplusplus
 }
 #endif

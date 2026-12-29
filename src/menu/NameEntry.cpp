@@ -97,9 +97,9 @@ void NameEntry_Unload(NameEntry *entry)
     TexBank_Free(0x12D);
     ResTable_Remove(0x401);
     LayoutRes_Unload(0x401);
-    FileRef_Free((FileRef *)((char *)entry + 76));
+    FileRef_Free((FileRef *)&entry->kanji);
     StringList_Free(entry->files);
-    NameEntryRes_Release(((char *)&entry->files));
+    NameEntryRes_Release(&entry->files);
 }
 
 struct Scr {
@@ -1461,8 +1461,8 @@ void NameEntry_DrawTable(NameEntry *entry, bool a, void *b)
 
 void NameEntry_StaticInit(void)
 {
-    (*(float *)((char *)(&g_NameEntryScrollBarPos) + 0)) = 471.0f;
-    (*(float *)((char *)(&g_NameEntryScrollBarPos) + 4)) = 124.0f;
+    ((Vec2 *)&g_NameEntryScrollBarPos)->x = 471.0f;
+    ((Vec2 *)&g_NameEntryScrollBarPos)->y = 124.0f;
 }
 
 extern "C" {

@@ -189,57 +189,45 @@ bool MenuInput_IsCirclePressed(int se)
     return 1;
 }
 
-int MenuInput_IsCrossPressed(int arg0)
+int MenuInput_IsCrossPressed(int playSound)
 {
-    int temp_a1;
-
-    temp_a1 = (g_Pad.btn[PAD_CROSS].pressed == PAD_PRESSED) & 0xFF;
-    if (temp_a1 != 0) {
-        if (arg0 & 0xFF) {
+    int pressed = (g_Pad.btn[PAD_CROSS].pressed == PAD_PRESSED) & 0xFF;
+    if (pressed) {
+        if (playSound & 0xFF)
             Se_Play(SE_CANCEL);
-        }
         return 1;
     }
     return 0;
 }
 
-int MenuInput_IsTrianglePressed(int arg0)
+int MenuInput_IsTrianglePressed(int playSound)
 {
-    int temp_a1;
-
-    temp_a1 = (g_Pad.btn[PAD_TRIANGLE].pressed == PAD_PRESSED) & 0xFF;
-    if (temp_a1 != 0) {
-        if (arg0 & 0xFF) {
+    int pressed = (g_Pad.btn[PAD_TRIANGLE].pressed == PAD_PRESSED) & 0xFF;
+    if (pressed) {
+        if (playSound & 0xFF)
             Se_Play(6);
-        }
         return 1;
     }
     return 0;
 }
 
-int MenuInput_IsSquarePressed(int arg0)
+int MenuInput_IsSquarePressed(int playSound)
 {
-    int temp_a1;
-
-    temp_a1 = (g_Pad.btn[PAD_SQUARE].pressed == PAD_PRESSED) & 0xFF;
-    if (temp_a1 != 0) {
-        if (arg0 & 0xFF) {
+    int pressed = (g_Pad.btn[PAD_SQUARE].pressed == PAD_PRESSED) & 0xFF;
+    if (pressed) {
+        if (playSound & 0xFF)
             Se_Play(6);
-        }
         return 1;
     }
     return 0;
 }
 
-int MenuInput_IsSelectPressed(int arg0)
+int MenuInput_IsSelectPressed(int playSound)
 {
-    int temp_a1;
-
-    temp_a1 = (g_Pad.btn[PAD_SELECT].pressed == PAD_PRESSED) & 0xFF;
-    if (temp_a1 != 0) {
-        if (arg0 & 0xFF) {
+    int pressed = (g_Pad.btn[PAD_SELECT].pressed == PAD_PRESSED) & 0xFF;
+    if (pressed) {
+        if (playSound & 0xFF)
             Se_Play(6);
-        }
         return 1;
     }
     return 0;

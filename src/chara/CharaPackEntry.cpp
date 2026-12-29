@@ -98,12 +98,11 @@ void CharaPackEntry_Reload(CharaPackInfo *info)
     info->state = 2;
 }
 
-void CharaPackEntry_SetAlias(CharaPackInfo *info, int p1)
+void CharaPackEntry_SetAlias(CharaPackInfo *info, const char *alias)
 {
-    strcpy(((char *)&info->alias), (const char *)p1);
-    if (!(info->obj == 0)) {
-        strcpy(((char *)info->obj + 2448), (const char *)(int)((char *)&info->alias));
-    }
+    strcpy(info->alias, alias);
+    if (info->obj)
+        strcpy(((Actor *)info->obj)->name, info->alias);
 }
 
 void CharaPackEntry_SaveTransform(CharaPackInfo *info)
@@ -240,7 +239,8 @@ struct Eq;
 
 void CharaPackEntry_SetupServant(CharaPackInfo *info)
 {
-    if ((((GameState *)&g_GameState)->flags & GAME_DUNGEON) || Area_UsesDungeonPaks(((GameState *)&g_GameState)->area)) {
+    if ((((GameState *)&g_GameState)->flags & GAME_DUNGEON) ||
+        Area_UsesDungeonPaks(((GameState *)&g_GameState)->area)) {
         if ((Actor *)info->obj) {
             Actor *actor = 0;
             if (info->role == 1)
@@ -250,7 +250,8 @@ void CharaPackEntry_SetupServant(CharaPackInfo *info)
             if (actor) {
                 Vec3WA p;
                 float yaw = Actor_GetYaw(actor);
-                if (info->role == 1 && (((GameState *)&g_GameState)->flags & GAME_RESUME_POSITION) && g_HasResumePoint) {
+                if (info->role == 1 && (((GameState *)&g_GameState)->flags & GAME_RESUME_POSITION) &&
+                    g_HasResumePoint) {
                     p.x = g_ResumePosX;
                     p.y = D_08B29654;
                     p.z = g_ResumePosZ;

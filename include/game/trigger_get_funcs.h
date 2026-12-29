@@ -6,7 +6,7 @@ typedef struct TriggerGet TriggerGet;
 #ifdef __cplusplus
 extern "C" {
 #endif
-void *TriggerGet_Ctor(void *arg0);
+TriggerGet *TriggerGet_Ctor(TriggerGet *triggerGet);
 void TriggerGet_Draw(TriggerGet *triggerGet);
 void TriggerGet_Dtor(TriggerGet *triggerGet, int f);
 int TriggerGet_IsOpen(void);

@@ -847,13 +847,7 @@ void BattleHud_DrawVs(BattleHud *hud)
 
 int BattleHud_IsVsDone(BattleHud *hud)
 {
-    int var_v0;
-
-    var_v0 = 1;
-    if (hud->vsStep != -1) {
-        var_v0 = Layout_IsMotionStop((Layout *)(void *)&hud->vsLayout) != 0;
-    }
-    return var_v0;
+    return hud->vsStep != -1 ? Layout_IsMotionStop(&hud->vsLayout) != 0 : 1;
 }
 
 void BattleHud_PlayVs(BattleHud *hud, int vsStep)
@@ -942,25 +936,17 @@ void BattleHud_HideLog(BattleHud *hud)
     Layout_SetFlags(&hud->helpLayout, g_LayoutHidden);
 }
 
-void BattleHud_OpenDialog(int dialog)
+void BattleHud_OpenDialog(BattleHud *hud)
 {
-    int new_var;
-    int iVar1;
-    new_var = 1;
-    if (new_var) {
-    }
-    if (1) {
-    }
-    if (new_var) {
-    }
-    iVar1 = (int)Chunk_Find((int *)(dialog + 0x710), 4);
-    dialog = dialog + 0x5e0;
-    if (iVar1 != 0) {
-        PopupDialog_SetNoPause((PopupDialog *)dialog, 1);
-        PopupDialog_SetMode((PopupDialog *)dialog, 4);
-        PopupDialog_SetText((PopupDialog *)dialog, (const char *)iVar1, 0);
+    int volume = 1;
+    const char *text = (const char *)Chunk_Find((int *)&hud->text, 4);
+    PopupDialog *dialog = (PopupDialog *)&hud->dialog;
+    if (text) {
+        PopupDialog_SetNoPause(dialog, 1);
+        PopupDialog_SetMode(dialog, 4);
+        PopupDialog_SetText(dialog, text, 0);
         PopupDialog_Update((SvtSelect *)dialog);
-        Sound_PlaySeIndex(g_Sound, 0x1e, new_var, 0, 0x7f, 0x40);
+        Sound_PlaySeIndex(g_Sound, 0x1E, volume, 0, 0x7F, 0x40);
     }
 }
 

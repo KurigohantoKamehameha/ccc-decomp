@@ -26,7 +26,7 @@ void TriggerGet_Open(void)
     if (r0 == 0) {
         return;
     }
-    TriggerGet_Ctor((void *)r0);
+    TriggerGet_Ctor((TriggerGet *)r0);
 }
 
 int TriggerGet_IsOpen(void)
@@ -34,15 +34,15 @@ int TriggerGet_IsOpen(void)
     return g_TriggerGet != 0;
 }
 
-void *TriggerGet_Ctor(void *arg0)
+TriggerGet *TriggerGet_Ctor(TriggerGet *triggerGet)
 {
-    Task_Ctor((Task *)arg0, 0);
-    (*(int **)((char *)arg0 + 0x44)) = (int *)&TriggerGet_vtable;
-    (*(int *)((char *)arg0 + 0x48)) = 0;
-    Task_AddChild((Task *)g_RootTask, (Task *)arg0);
-    TriggerGet_RequestPack((TriggerGet *)arg0);
-    g_TriggerGet = (TriggerGet *)arg0;
-    return arg0;
+    Task_Ctor((Task *)triggerGet, 0);
+    triggerGet->vtable = TriggerGet_vtable;
+    triggerGet->mob = 0;
+    Task_AddChild((Task *)g_RootTask, (Task *)triggerGet);
+    TriggerGet_RequestPack(triggerGet);
+    g_TriggerGet = triggerGet;
+    return triggerGet;
 }
 
 void TriggerGet_Dtor(TriggerGet *triggerGet, int f)

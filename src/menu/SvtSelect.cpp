@@ -186,16 +186,16 @@ void SvtSelect_UpdateOpen(SvtSelect *svtSelect)
     }
 }
 
-void SvtSelect_Unload(int arg0)
+void SvtSelect_Unload(SvtSelect *svtSelect)
 {
-    Layout_Release((Layout *)(void *)(arg0 + 0x50));
+    Layout_Release(&svtSelect->layout);
     TexBank_Free(0x296);
     ResTable_Remove(0x400);
     LayoutRes_Unload(0x402);
     FileRef_Free((FileRef *)&g_SvtSelectText);
-    (*(int *)((char *)(&g_SvtSelectText) + 0)) = 0;
-    (*(int *)((char *)(&g_SvtSelectText) + 4)) = 0;
-    SvtSelect_SetState((ScreenState *)(arg0 + 0xB0), SvtSelect_Finish_method, 0);
+    g_SvtSelectText.data = 0;
+    g_SvtSelectText.size = 0;
+    SvtSelect_SetState((ScreenState *)&svtSelect->state, SvtSelect_Finish_method, 0);
 }
 
 void SvtSelect_Finish(SvtSelect *select)
@@ -291,7 +291,8 @@ void SvtSelect_UpdateMain(SvtSelect *svtSelect)
 
 void SvtSelect_StaticInit(void)
 {
-    *((int *)(((signed char *)(&g_SvtSelectText)) + 4)) = (*((int *)(((signed char *)(&g_SvtSelectText)) + 0)) = 0);
+    g_SvtSelectText.data = 0;
+    g_SvtSelectText.size = 0;
 }
 
 extern "C" {

@@ -1,6 +1,7 @@
 #ifndef GAME_NAME_ENTRY_H
 #define GAME_NAME_ENTRY_H
 
+#include "game/asset_buffer.h"
 #include "game/layout.h"
 #include "game/state_prop.h"
 #include "game/popup_dialog.h"
@@ -25,7 +26,8 @@ typedef struct NameEntry {
     char pad35[0xF];
     void *vtable;
     int files;
-    char pad4C[0x14];
+    AssetBuffer kanji;
+    char pad54[0xC];
     Layout layout;
     PopupDialog dialog;
     ScrollBar scrollBar;

@@ -1,13 +1,16 @@
+#include "game/event_file.h"
 #include "game/event_texture_funcs.h"
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-void *EventTexture_Ctor(void *arg0)
+
+void *EventTexture_Ctor(void *memory)
 {
-    (*(int *)((char *)arg0 + 0)) = -1;
-    (*(int *)((char *)arg0 + 4)) = -1;
-    return arg0;
+    EventHandle *texture = (EventHandle *)memory;
+    texture->handle = -1;
+    texture->id = -1;
+    return texture;
 }
 
 #ifdef __cplusplus

@@ -85,10 +85,9 @@ void StatusMenu_Close(void)
 
 void StatusMenu_Start(void)
 {
-    unsigned char l0;
-    if (g_StatusMenu != 0) {
-        l0 = 1;
-        StatusMenu_SetParam(((char *)g_StatusMenu + 3980), (&l0));
+    if (g_StatusMenu) {
+        unsigned char started = 1;
+        StatusMenu_SetParam((char *)&g_StatusMenu->state, &started);
     }
 }
 
@@ -99,11 +98,9 @@ int StatusMenu_IsDone(void)
 
 int StatusMenu_IsReady(void)
 {
-    if ((*(int *)&g_StatusMenu) == 0) {
+    if (g_StatusMenu == 0)
         return 0;
-    }
-    int result = StatusMenu_IsState((ScreenState *)((*(int *)&g_StatusMenu) + 3980), StatusMenu_UpdateOpen_method);
-    return result;
+    return StatusMenu_IsState(&g_StatusMenu->state, StatusMenu_UpdateOpen_method);
 }
 
 inline Vec2WA Add(Vec2WA &a, Vec2WA &b)
@@ -979,7 +976,8 @@ int StatusMenu_GetServantTextId(void *self, int kind, int level)
 
 void StatusMenu_StaticInit(void)
 {
-    *((int *)(((signed char *)(&g_StatusMenuText)) + 4)) = (*((int *)(((signed char *)(&g_StatusMenuText)) + 0)) = 0);
+    g_StatusMenuText.data = 0;
+    g_StatusMenuText.size = 0;
 }
 
 extern "C" {

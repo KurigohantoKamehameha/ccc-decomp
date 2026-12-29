@@ -29,7 +29,7 @@ void HuntingGet_Open(int a)
     if (!g_HuntingGet) {
         struct T *p = (struct T *)Mem_New(0x5C);
         if (p) {
-            HuntingGet_Ctor(p, a);
+            HuntingGet_Ctor((HuntingGet *)p, a);
         }
     }
 }
@@ -58,17 +58,17 @@ void HuntingGet_SetFlag2(void)
     g_HuntingGet->flags = (g_HuntingGet->flags | 0x2);
 }
 
-void *HuntingGet_Ctor(void *arg0, int arg1)
+HuntingGet *HuntingGet_Ctor(HuntingGet *huntingGet, int state)
 {
-    Task_Ctor((Task *)arg0, 0);
-    (*(int **)((char *)arg0 + 0x44)) = (int *)&HuntingGet_vtable;
-    (*(int *)((char *)arg0 + 0x4C)) = 0;
-    (*(int *)((char *)arg0 + 0x50)) = arg1;
-    (*(int *)((char *)arg0 + 0x48)) = 0;
-    Task_AddChild((Task *)g_RootTask, (Task *)arg0);
-    HuntingGet_RequestPack((HuntingGet *)arg0);
-    g_HuntingGet = (HuntingGet *)arg0;
-    return arg0;
+    Task_Ctor((Task *)huntingGet, 0);
+    huntingGet->vtable = HuntingGet_vtable;
+    huntingGet->flags = 0;
+    huntingGet->state = state;
+    huntingGet->mob = 0;
+    Task_AddChild((Task *)g_RootTask, (Task *)huntingGet);
+    HuntingGet_RequestPack(huntingGet);
+    g_HuntingGet = huntingGet;
+    return huntingGet;
 }
 
 void HuntingGet_Dtor(HuntingGet *huntingGet, int f)

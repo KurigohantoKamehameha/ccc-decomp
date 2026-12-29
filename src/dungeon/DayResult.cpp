@@ -50,11 +50,10 @@ void DayResult_Unload(void)
 
 void DayResult_Finish(void)
 {
-    if ((*(int *)&g_DayResult) != 0) {
-        Task_SetEnabled((Task *)(*(int *)&g_DayResult), 1);
-        DayResult_SetState((DayResult *)(*(int *)&g_DayResult), 1);
-        *(unsigned int *)((*(int *)&g_DayResult) + 0xa0) =
-            *(unsigned int *)((*(int *)&g_DayResult) + 0xa0) & 0xfffffffc;
+    if (g_DayResult) {
+        Task_SetEnabled((Task *)g_DayResult, 1);
+        DayResult_SetState(g_DayResult, 1);
+        g_DayResult->animFlags &= ~3;
     }
 }
 

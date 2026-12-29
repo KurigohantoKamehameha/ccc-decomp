@@ -41,7 +41,7 @@ void Choice_Open(void)
             r = p;
         }
         g_Choice = (Choice *)r;
-        Choice_LoadAssets((int)r);
+        Choice_LoadAssets((Choice *)r);
     }
 }
 
@@ -55,11 +55,11 @@ void Choice_Close(void)
     g_Choice = 0;
 }
 
-void Choice_SetItem(int param_1, char *param_2, unsigned char param_3)
+void Choice_SetItem(int row, char *text, unsigned char disabled)
 {
-    if ((*(int *)&g_Choice) != 0) {
-        strcpy((char *)((*(int *)&g_Choice) + param_1 * 0x40 + 0xc0), param_2);
-        *(unsigned char *)((*(int *)&g_Choice) + param_1 + 0x280) = param_3;
+    if (g_Choice) {
+        strcpy(g_Choice->text[row], text);
+        g_Choice->disabled[row] = disabled;
     }
 }
 
@@ -128,18 +128,14 @@ void Choice_Dtor(Choice *choice, int f)
     }
 }
 
-void Choice_LoadAssets(int param_1)
+void Choice_LoadAssets(Choice *choice)
 {
-    unsigned int uVar1;
-    int iVar2;
-
-    uVar1 = (unsigned int)LayoutRes_Get(0x41, 1);
-    iVar2 = (int)Mob_CreateOrFail(1, (Script *)uVar1, 0xffffffff, 0, 0);
-    *(int *)(param_1 + 0x48) = iVar2;
-    **(unsigned int **)(iVar2 + 0x1c) = 0x18;
-    Task_AddChild(g_RootTask, (Task *)param_1);
-    Task_SetPriority((Task *)param_1, 4);
-    Task_SetEnabled((Task *)param_1, 0);
+    Mob *mob = Mob_CreateOrFail(1, (Script *)LayoutRes_Get(0x41, 1), -1, 0, 0);
+    choice->mob = mob;
+    mob->packs[0] = 0x18;
+    Task_AddChild(g_RootTask, (Task *)choice);
+    Task_SetPriority((Task *)choice, 4);
+    Task_SetEnabled((Task *)choice, 0);
 }
 
 void Choice_DrawAll(Choice *choice, int arg1, int arg2, int arg3)

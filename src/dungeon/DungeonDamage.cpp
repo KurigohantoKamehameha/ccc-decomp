@@ -81,11 +81,11 @@ void DungeonDamage_Dtor(DungeonDamage *dungeonDamage, int f)
     }
 }
 
-void *DungeonDamage_Ctor(void *arg0)
+DungeonDamage *DungeonDamage_Ctor(DungeonDamage *damage)
 {
-    Task_Ctor((Task *)arg0, 0);
-    (*(int **)((char *)arg0 + 0x44)) = (int *)&DungeonDamage_vtable;
-    return arg0;
+    Task_Ctor((Task *)damage, 0);
+    damage->vtable = DungeonDamage_vtable;
+    return damage;
 }
 
 void DungeonDamage_LoadAssets(DungeonDamage *dungeonDamage)

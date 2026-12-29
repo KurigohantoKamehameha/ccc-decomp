@@ -124,11 +124,10 @@ void PoemTask_UpdateOpen(PoemTask *poemTask)
 
 void PoemTask_Unload(PoemTask *poemTask)
 {
-    Layout_Release((Layout *)((char *)poemTask + 80));
-    if (!(poemTask->ownsEffects == 0)) {
+    Layout_Release(&poemTask->layout);
+    if (poemTask->ownsEffects)
         EffectSystem_Close();
-    }
-    if (!(poemTask->effectPack == 0)) {
+    if (poemTask->effectPack) {
         EffectSystem_RemovePack(poemTask->effectPack);
         File_Free((void *)poemTask->effectPack);
         poemTask->effectPack = 0;
@@ -136,7 +135,7 @@ void PoemTask_Unload(PoemTask *poemTask)
     TexBank_Free(0x18F);
     ResTable_Remove(0x41A);
     LayoutRes_Unload(0x410);
-    PoemTask_SetState((ScreenState *)((char *)poemTask + 176), D_089BD5E0, 0);
+    PoemTask_SetState((ScreenState *)poemTask->state, D_089BD5E0, 0);
 }
 
 void PoemTask_SetDone(PoemTask *poemTask)

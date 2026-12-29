@@ -546,10 +546,8 @@ void InfoMatPop_UpdateOpen(InfoMatPop *pop)
 
 void InfoMatPop_StaticInit(void)
 {
-    int *new_var;
-    new_var = (int *)&g_InfoMatPopText;
-    *((int *)(((signed char *)(&g_InfoMatPopText)) + 0)) = 0;
-    *((int *)(((signed char *)new_var) + 4)) = 0;
+    g_InfoMatPopText.data = 0;
+    g_InfoMatPopText.size = 0;
     __record_needed_destruction(&g_InfoMatPopGlobalDtorNode, (int *)&g_InfoMatPopText);
 }
 

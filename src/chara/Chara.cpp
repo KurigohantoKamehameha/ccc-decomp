@@ -224,7 +224,7 @@ void Chara_ReleaseMotion(Actor *actor)
     struct CharacterData *x;
     if (!actor)
         return;
-    x = (CharacterData *)CharaData_Find(actor->id);
+    x = CharaData_Find(actor->id);
     if (x && (x->flags & 0x200))
         CharaId_FreeSoundBank(x->id);
     {
@@ -378,7 +378,7 @@ Actor *Chara_LoadModel(int side, int kind, int id, int slot, int charaId, bool p
             sprintf(path, s_chr_s_04d_1d_1d_psp_Im, name, variant, data->scriptSlot, 0);
     } else
         sprintf(path, s_chr_s_04d_psp_Im, name, variant);
-    CharaData_GetModel(data, &actor->model, (int)path, async);
+    CharaData_GetModel((CharacterData *)data, &actor->model, (int)path, async);
     actor->modelVariant = variant;
     if (player)
         Model_SetScale(&actor->model, actor->settings->modelScale);
@@ -649,8 +649,8 @@ void Chara_ReleaseResources(Actor *actor, unsigned char full)
     if (actor->textures)
         Chara_FreeTextures((CharaTextures *)actor->textures);
     MotionSet_SetPak(actor->motionSet, 2, 0);
-    for (i = 0; i < ((MotionSet *)actor->motionSet)->count; ++i) {
-        void *pak = ((MotionSet *)actor->motionSet)->paks[i];
+    for (i = 0; i < actor->motionSet->count; ++i) {
+        void *pak = actor->motionSet->paks[i];
         if (pak)
             CharaData_ReleaseMotionPak(entry, (int)pak, i);
     }
@@ -722,7 +722,7 @@ void Chara_LoadDungeonIcon(int key, int alt, unsigned char c, unsigned char d)
 void Chara_FreeDungeonIcon(int key, int alt, unsigned char c)
 {
     struct DungeonIcon r;
-    DungeonIcon_Find((DungeonIcon *)&r, key, alt, c);
+    DungeonIcon_Find(&r, key, alt, c);
     if (r.filename)
         TexBank_Free(r.id);
 }
@@ -816,19 +816,19 @@ void Chara_SetDeathTextures(void *set, int index)
                     switch (part) {
                     case 0:
                         Model_ReplaceTexture((Model *)(((DeathTextures *)set)->model), s_death_arm,
-                            (TexRef *)(&((TexRef *)((DeathTextures *)set)->bank.textures)[i]));
+                            (&((TexRef *)((DeathTextures *)set)->bank.textures)[i]));
                         break;
                     case 1:
                         Model_ReplaceTexture((Model *)(((DeathTextures *)set)->model), s_death_body,
-                            (TexRef *)(&((TexRef *)((DeathTextures *)set)->bank.textures)[i]));
+                            (&((TexRef *)((DeathTextures *)set)->bank.textures)[i]));
                         break;
                     case 2:
                         Model_ReplaceTexture((Model *)(((DeathTextures *)set)->model), s_death_face,
-                            (TexRef *)(&((TexRef *)((DeathTextures *)set)->bank.textures)[i]));
+                            (&((TexRef *)((DeathTextures *)set)->bank.textures)[i]));
                         break;
                     case 3:
                         Model_ReplaceTexture((Model *)(((DeathTextures *)set)->model), s_death_leg,
-                            (TexRef *)(&((TexRef *)((DeathTextures *)set)->bank.textures)[i]));
+                            (&((TexRef *)((DeathTextures *)set)->bank.textures)[i]));
                         break;
                     }
                     break;
@@ -841,7 +841,7 @@ void Chara_SetDeathTextures(void *set, int index)
         for (i = 0; i < ((DeathTextures *)set)->bank.count; ++i) {
             if (strstr(PackFile_GetName((ObjFilePack *)(((DeathTextures *)set)->bank.file), i), name)) {
                 Model_ReplaceTexture((Model *)(((DeathTextures *)set)->model), s_heart,
-                    (TexRef *)(&((TexRef *)((DeathTextures *)set)->bank.textures)[i]));
+                    (&((TexRef *)((DeathTextures *)set)->bank.textures)[i]));
                 break;
             }
         }

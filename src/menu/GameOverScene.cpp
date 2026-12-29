@@ -5,13 +5,13 @@
 #include "game/task_funcs.h"
 #include "game/task_globals.h"
 
-void *GameOverScene_Ctor(GameOverScene *gameOverScene)
+void *GameOverScene_Ctor(GameOverScene *scene)
 {
-    Task_Ctor((Task *)gameOverScene, 0);
-    (*(int **)((char *)gameOverScene + 0x44)) = (int *)&GameOverScene_vtable;
-    Task_AddChild((Task *)g_RootTask, (Task *)gameOverScene);
-    Task_SetPriority((Task *)gameOverScene, 7);
-    return gameOverScene;
+    Task_Ctor((Task *)scene, 0);
+    scene->vtable = GameOverScene_vtable;
+    Task_AddChild((Task *)g_RootTask, (Task *)scene);
+    Task_SetPriority((Task *)scene, 7);
+    return scene;
 }
 
 void GameOverScene_Dtor(GameOverScene *gameOverScene, int f)

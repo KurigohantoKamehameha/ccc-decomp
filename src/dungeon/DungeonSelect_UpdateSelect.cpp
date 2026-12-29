@@ -1,3 +1,4 @@
+#include "game/dungeon_select.h"
 #include "game/screen_state.h"
 #include "game/layout.h"
 #include "game/dungeon_select_funcs.h"
@@ -16,13 +17,6 @@ struct SM {
     char p[16];
     int v;
     Msg m;
-};
-
-struct Ent {
-    char p[96];
-    int chapter, area, clearedArea, altArea, altClearedArea, entry, clearedEntry;
-    char q[16];
-    int altFlag;
 };
 
 struct C {
@@ -47,7 +41,6 @@ int Layout_SetPartOffsetNamed(Layout *, const char *, float *);
 int MenuInput_IsCrossPressed(unsigned int);
 bool MenuInput_IsCirclePressed(int);
 int MenuInput_SelectUpDown(int *, int, int, unsigned char);
-Ent *DungeonSelect_GetFloor(C *, int);
 }
 
 extern "C" void DungeonSelect_UpdateSelect(C *c)
@@ -66,7 +59,7 @@ extern "C" void DungeonSelect_UpdateSelect(C *c)
             if (m < 0)
                 m = 0;
             if (MenuInput_SelectUpDown(&g.a, m, 0, 1)) {
-                Ent *e = DungeonSelect_GetFloor(c, g.a);
+                DungeonFloor *e = DungeonSelect_GetFloor((DungeonSelect *)c, g.a);
                 if (e) {
                     DungeonSelect_RefreshFloors((char *)c, g.a);
                     if (c->chapter != e->chapter) {
@@ -104,7 +97,7 @@ extern "C" void DungeonSelect_UpdateSelect(C *c)
             Layout_PlayMotion(&c->b, 4, 1, 1);
             DungeonSelect_SetPhase((DungeonSelect *)&c->sm, 3);
         } else if (MenuInput_IsCirclePressed(3)) {
-            Ent *e = DungeonSelect_GetFloor(c, g.a);
+            DungeonFloor *e = DungeonSelect_GetFloor((DungeonSelect *)c, g.a);
             if (e) {
                 int v = g.b == 0 ? e->area : e->clearedArea;
                 if (Flag_Get(e->altFlag))
@@ -114,7 +107,7 @@ extern "C" void DungeonSelect_UpdateSelect(C *c)
                 DungeonSelect_SetState((ScreenState *)&c->sm, DungeonSelect_UpdateOpen_method, 0);
             }
             DungeonSelect_SetState((ScreenState *)&c->sm, DungeonSelect_UpdateOpen_method, 0);
-        } else if (DungeonSelect_IsFloorCleared(c, g.a)) {
+        } else if (DungeonSelect_IsFloorCleared((DungeonSelect *)c, g.a)) {
             MenuInput_SelectUpDown(&g.b, 1, 0, 1);
         }
         break;

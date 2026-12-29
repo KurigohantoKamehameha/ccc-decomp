@@ -16,7 +16,7 @@ MinimapMark *Minimap_FindEnemyFlag(MinimapMarks *minimapMarks, int key);
 void Minimap_InitGlobal(void);
 int Minimap_Load(MinimapMarks *minimapMarks);
 void Minimap_Release(MinimapMarks *minimapMarks);
-void Minimap_RevealAll(int param_1, unsigned int param_2);
+void Minimap_RevealAll(Minimap *minimap, unsigned int area);
 void Minimap_RevealAround(Minimap *m, Vec3 *pos, int area);
 void Minimap_SetEnemyFlag(int a, int b, unsigned char v);
 #ifdef __cplusplus

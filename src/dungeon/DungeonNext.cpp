@@ -59,19 +59,15 @@ unsigned char DungeonNext_IsShown(DungeonNext *next)
     return next->visible;
 }
 
-void DungeonNext_Update(int param_1)
+void DungeonNext_Update(DungeonNext *dungeonNext)
 {
-    int iVar1;
-    int iVar2;
-
-    iVar2 = param_1 + 0x50;
-    iVar1 = Layout_HasFlags((Layout *)iVar2, g_LayoutHidden);
-    if (iVar1 == 0) {
-        if ((*(int *)(param_1 + 0x58) == 0x13) && (iVar1 = Layout_IsMotionStop((Layout *)iVar2), iVar1 != 0)) {
-            Layout_SetFlags((Layout *)iVar2, g_LayoutHidden);
+    Layout *layout = &dungeonNext->layout;
+    if (!Layout_HasFlags(layout, g_LayoutHidden)) {
+        if (dungeonNext->layout.motion == 0x13 && Layout_IsMotionStop(layout)) {
+            Layout_SetFlags(layout, g_LayoutHidden);
             return;
         }
-        Layout_Update((Layout *)iVar2);
+        Layout_Update(layout);
     }
 }
 

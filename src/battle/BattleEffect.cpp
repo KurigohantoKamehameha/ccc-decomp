@@ -148,7 +148,7 @@ void BattleEffect_SetHouguFieldIds(int p0, int p1)
     if (g_BattleEffectLoader == 0) {
         return;
     }
-    BattleEffectLoader_SetHouguFieldIds((int)g_BattleEffectLoader, (unsigned int *)p0, p1, p1);
+    BattleEffectLoader_SetHouguFieldIds(g_BattleEffectLoader, (int *)p0, p1, p1);
 }
 
 void BattleEffect_LoadHouguFields(void)
@@ -160,7 +160,7 @@ void BattleEffect_LoadHouguFields(void)
 int BattleEffect_GetFieldId(void)
 {
     if (g_BattleEffectLoader)
-        return BattleEffectLoader_GetFieldId((int)g_BattleEffectLoader);
+        return BattleEffectLoader_GetFieldId(g_BattleEffectLoader);
     return -1;
 }
 

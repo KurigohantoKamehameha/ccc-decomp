@@ -23,15 +23,12 @@ void BattleUnit_ClearHits(BattleUnit *unit)
     List_ClearNoFail_0899FA78((ListHead *)&unit->messages);
 }
 
-int BattleUnit_HasAtk(BattleUnit *battleUnit, int arg1)
+int BattleUnit_HasAtk(BattleUnit *unit, int slot)
 {
-    int var_s0;
-
-    var_s0 = 0;
-    if (BattleUnit_GetAtkId(battleUnit, arg1) != -1) {
-        var_s0 = 1;
-    }
-    return var_s0;
+    int has = 0;
+    if (BattleUnit_GetAtkId(unit, slot) != -1)
+        has = 1;
+    return has;
 }
 
 typedef struct BattleScript BattleScript;

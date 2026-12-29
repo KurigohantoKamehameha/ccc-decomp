@@ -35,7 +35,7 @@ extern "C" void EventRes_AddModel(EventRes *eventRes, int a, int b)
         }
         W *w = new W(0x10C, 0x44, 0x1C, 1);
         eventRes->s[idx].w = w;
-        EventModel_SetPath(w, a);
+        EventModel_SetPath((EventModel *)w, (const char *)a);
         eventRes->s[idx].v = b;
         eventRes->n++;
     }

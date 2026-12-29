@@ -1,16 +1,15 @@
+#include "game/save.h"
 #include "game/day_funcs.h"
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern int g_Save;
-extern int g_GameState;
 
-void Day_Set(int arg0)
+void Day_Set(int day)
 {
-    (*(int *)((char *)(&g_Save) + 0x68)) = arg0;
-    (*(int *)((char *)(&g_GameState) + 8)) = -1;
-    (*(int *)((char *)(&g_GameState) + 4)) = (int)((*(int *)((char *)(&g_GameState) + 4)) | 0x4000200);
+    g_Save.chapter = day;
+    g_GameState.nextArea = -1;
+    g_GameState.flags |= 0x4000200;
 }
 
 #ifdef __cplusplus

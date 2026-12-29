@@ -20,7 +20,7 @@ void SvtSelect_LoadAssets(SvtSelect *menu);
 void SvtSelect_SetParam(void *state, const SvtSelectParams *svtSelectParams);
 void SvtSelect_SetPhase(ScreenState *screenState, int x);
 void SvtSelect_StaticInit(void);
-void SvtSelect_Unload(int arg0);
+void SvtSelect_Unload(SvtSelect *svtSelect);
 void SvtSelect_Update(SvtSelect *select);
 void SvtSelect_UpdateClose(void *sArg);
 void SvtSelect_UpdateMain(SvtSelect *svtSelect);

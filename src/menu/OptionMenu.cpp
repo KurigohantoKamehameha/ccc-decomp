@@ -62,11 +62,9 @@ int OptionMenu_IsDone(void)
 
 int OptionMenu_IsReady(void)
 {
-    if ((*(int *)&g_OptionMenu) == 0) {
+    if (g_OptionMenu == 0)
         return 0;
-    }
-    int result = OptionMenu_IsState((ScreenState *)((*(int *)&g_OptionMenu) + 2140), OptionMenu_UpdateOpen_method);
-    return result;
+    return OptionMenu_IsState(&g_OptionMenu->state, OptionMenu_UpdateOpen_method);
 }
 
 OptionMenu *OptionMenu_Ctor(OptionMenu *menu, int k)
@@ -188,19 +186,15 @@ void OptionMenu_LoadAssets(OptionMenu *menu)
 
 void OptionMenu_UpdateClose(OptionMenu *menu)
 {
-    int temp_a0;
-
-    temp_a0 = menu->state.phase;
-    switch (temp_a0) {
+    switch (menu->state.phase) {
     case 0:
-        Layout_PlayMotion((Layout *)(void *)((char *)&menu->layout), 1, 1, 0);
-        OptionMenu_SetPhase((ScreenState *)(void *)((char *)&menu->state), 1);
+        Layout_PlayMotion(&menu->layout, 1, 1, 0);
+        OptionMenu_SetPhase(&menu->state, 1);
         Binder_UseSavedData((g_Save.config.useSavedData != 0) & 0xFF);
         break;
     case 1:
-        if ((Layout_IsMotionStop((Layout *)(void *)((char *)&menu->layout)) != 0) && (Binder_IsSwitching() == 0)) {
-            OptionMenu_SetState((ScreenState *)(void *)((char *)&menu->state), OptionMenu_Unload_method, 0);
-        }
+        if (Layout_IsMotionStop(&menu->layout) && !Binder_IsSwitching())
+            OptionMenu_SetState(&menu->state, OptionMenu_Unload_method, 0);
         break;
     }
     OptionMenu_SetStageParts(menu);
@@ -300,10 +294,8 @@ void OptionMenu_UpdateOpen(OptionMenu *screen)
 
 void OptionMenu_StaticInit(void)
 {
-    int *new_var;
-    new_var = (int *)&g_OptionMenuText;
-    *((int *)(((signed char *)(&g_OptionMenuText)) + 0)) = 0;
-    *((int *)(((signed char *)new_var) + 4)) = 0;
+    g_OptionMenuText.data = 0;
+    g_OptionMenuText.size = 0;
 }
 
 extern "C" {

@@ -158,7 +158,7 @@ void Battle_StartFoeHougu(Battle *battle);
 void Battle_StartFoeSkill10(Battle *battle);
 void Battle_StartFromField(Actor *actor, Actor *actor2, int a2, int a3, int a4, int a5, float arg6);
 void Battle_StartHouguFieldEnd(Battle *battle);
-void Battle_StartPlayerHougu(signed char *battle);
+void Battle_StartPlayerHougu(Battle *battle);
 void Battle_StartResult(Battle *battle);
 void Battle_StartReturn(Battle *battle);
 void Battle_StartRevive(Battle *battle);

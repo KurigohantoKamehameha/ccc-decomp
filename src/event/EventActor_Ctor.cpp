@@ -1,13 +1,16 @@
+#include "game/event_file.h"
 #include "game/event_actor_funcs.h"
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-void *EventActor_Ctor(void *arg0)
+
+void *EventActor_Ctor(void *memory)
 {
-    (*(int *)((char *)arg0 + 0)) = -1;
-    (*(int *)((char *)arg0 + 4)) = -1;
-    return arg0;
+    EventHandle *actor = (EventHandle *)memory;
+    actor->handle = -1;
+    actor->id = -1;
+    return actor;
 }
 
 #ifdef __cplusplus

@@ -6,7 +6,7 @@ typedef struct TriggerUse TriggerUse;
 #ifdef __cplusplus
 extern "C" {
 #endif
-void *TriggerUse_Ctor(void *arg0);
+TriggerUse *TriggerUse_Ctor(TriggerUse *triggerUse);
 void TriggerUse_Draw(TriggerUse *triggerUse);
 void TriggerUse_Dtor(TriggerUse *triggerUse, int f);
 int TriggerUse_IsOpen(void);

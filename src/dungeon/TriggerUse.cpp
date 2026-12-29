@@ -26,7 +26,7 @@ void TriggerUse_Open(void)
     if (r0 == 0) {
         return;
     }
-    TriggerUse_Ctor((void *)r0);
+    TriggerUse_Ctor((TriggerUse *)r0);
 }
 
 int TriggerUse_IsOpen(void)
@@ -34,16 +34,16 @@ int TriggerUse_IsOpen(void)
     return g_TriggerUse != 0;
 }
 
-void *TriggerUse_Ctor(void *arg0)
+TriggerUse *TriggerUse_Ctor(TriggerUse *triggerUse)
 {
-    Task_Ctor((Task *)arg0, 0);
-    (*(int **)((char *)arg0 + 0x44)) = (int *)&TriggerUse_vtable;
-    (*(int *)((char *)arg0 + 0x48)) = 0;
-    Task_AddChild((Task *)g_RootTask, (Task *)arg0);
-    TriggerUse_RequestPack((TriggerUse *)arg0);
-    g_TriggerUse = (TriggerUse *)arg0;
-    g_GameState.flags = (int)(g_GameState.flags | 0x100000);
-    return arg0;
+    Task_Ctor((Task *)triggerUse, 0);
+    triggerUse->vtable = TriggerUse_vtable;
+    triggerUse->mob = 0;
+    Task_AddChild((Task *)g_RootTask, (Task *)triggerUse);
+    TriggerUse_RequestPack(triggerUse);
+    g_TriggerUse = triggerUse;
+    g_GameState.flags |= 0x100000;
+    return triggerUse;
 }
 
 void TriggerUse_Dtor(TriggerUse *triggerUse, int f)

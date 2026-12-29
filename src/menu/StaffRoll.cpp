@@ -60,16 +60,14 @@ int StaffRoll_IsDone(void)
     return 1;
 }
 
-void StaffRoll_Update(int arg0)
+void StaffRoll_Update(StaffRoll *roll)
 {
-    int new_var;
-    StaffRoll_CallState((void *)(arg0 + 0x110), (void *)arg0);
-    Layout_Update((Layout *)(arg0 + 0x50));
-    new_var = 0x124;
-    Layout_Update((Layout *)(arg0 + 0xB0));
-    if ((*((unsigned char *)(((signed char *)(arg0 + new_var)) + 1))) == 1) {
+    StaffRoll_CallState(&roll->state, roll);
+    Layout_Update(&roll->layout);
+    Layout_Update(&roll->layoutB0);
+    StaffRollParams *params = &roll->params;
+    if (params->finished == 1)
         StaffRoll_Close();
-    }
 }
 
 void StaffRoll_Draw(StaffRoll *roll)
@@ -85,24 +83,16 @@ extern StateOf<StaffRollParams> *StaffRollState_Ctor(StateOf<StaffRollParams> *s
 
 int StaffRoll_Ctor(StaffRoll *roll)
 {
-    int iVar1;
-    unsigned int uVar2;
-
     Task_Ctor((Task *)roll, 0);
     roll->vtable = &StaffRoll_vtable;
-    Layout_Init((Layout *)((char *)&roll->layout));
-    Layout_Init((Layout *)((char *)&roll->layoutB0));
+    Layout_Init(&roll->layout);
+    Layout_Init(&roll->layoutB0);
     StaffRollState_Ctor((StateOf<StaffRollParams> *)&roll->state);
     roll->page = 0;
     roll->frame = 0;
     roll->effectCount = 0;
-    uVar2 = 0;
-    iVar1 = (int)roll;
-    do {
-        *(unsigned int *)(iVar1 + 0x130) = 0;
-        uVar2 = uVar2 + 1;
-        iVar1 = iVar1 + 4;
-    } while (uVar2 < 7);
+    for (unsigned int i = 0; i < 7; i++)
+        roll->effects[i] = 0;
     Task_AddChild(g_RootTask, (Task *)roll);
     Task_SetPriority((Task *)roll, 2);
     StaffRoll_SetState(&roll->state, StaffRoll_LoadPack_method, 0);

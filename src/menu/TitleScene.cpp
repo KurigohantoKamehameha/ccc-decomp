@@ -108,14 +108,14 @@ void TitleScene_Draw(void)
 {
 }
 
-void *TitleScene_Ctor(TitleScene *titleScene)
+void *TitleScene_Ctor(TitleScene *scene)
 {
-    Task_Ctor((Task *)titleScene, 0);
-    (*(int **)((char *)titleScene + 0x44)) = (int *)&TitleScene_vtable;
-    (*(int *)((char *)titleScene + 0x48)) = -1;
-    Task_AddChild((Task *)g_RootTask, (Task *)titleScene);
-    Task_SetPriority((Task *)titleScene, 7);
-    return titleScene;
+    Task_Ctor((Task *)scene, 0);
+    scene->vtable = TitleScene_vtable;
+    scene->step = -1;
+    Task_AddChild((Task *)g_RootTask, (Task *)scene);
+    Task_SetPriority((Task *)scene, 7);
+    return scene;
 }
 
 void TitleScene_Dtor(TitleScene *titleScene, int f)

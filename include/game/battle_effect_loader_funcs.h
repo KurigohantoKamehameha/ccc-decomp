@@ -9,7 +9,7 @@ extern "C" {
 short BattleEffectLoader_FindHouguFieldId(int unused, int slot);
 int BattleEffectLoader_GetBaseFieldSlot(void *sArg);
 int BattleEffectLoader_GetField(void *p0Arg, int p1, int arg2);
-unsigned int BattleEffectLoader_GetFieldId(int unused);
+unsigned int BattleEffectLoader_GetFieldId(BattleEffectLoader *loader);
 int BattleEffectLoader_GetFieldSlot(void *sArg);
 unsigned char BattleEffectLoader_IsCommonLoaded(void *sArg);
 int BattleEffectLoader_IsUnitPacksLoaded(BattleEffectLoader *loader);
@@ -25,7 +25,7 @@ void BattleEffectLoader_RequestHouguFields(void *loader);
 void BattleEffectLoader_RestoreFieldBloom(BattleEffectLoader *loader, int slot, int unused);
 void BattleEffectLoader_SetBaseFieldSlot(void *sArg, int x, int arg2);
 void BattleEffectLoader_SetFieldSlot(void *sArg, int x, int arg2);
-void BattleEffectLoader_SetHouguFieldIds(int param_1, unsigned int *param_2, unsigned int param_3, int arg3);
+void BattleEffectLoader_SetHouguFieldIds(BattleEffectLoader *loader, int *ids, unsigned int count, int unused);
 void BattleEffectLoader_StartLoad(BattleEffectLoader *loader);
 void BattleEffectLoader_UpdateUnitPacks(BattleEffectLoader *loader);
 #ifdef __cplusplus

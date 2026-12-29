@@ -6,7 +6,7 @@ typedef struct Beginning Beginning;
 #ifdef __cplusplus
 extern "C" {
 #endif
-void *Beginning_Ctor(void *arg0);
+Beginning *Beginning_Ctor(Beginning *beginning);
 void Beginning_Draw(Beginning *s);
 void Beginning_Dtor(Beginning *t, int f);
 int Beginning_GetRemainingCount(Beginning *self, int i);

@@ -15,18 +15,10 @@ extern "C" char s_interface_nameentry_0000_txb[1];
 
 void NameEntry_LoadAssets(NameEntry *entry)
 {
-    NameEntryRes_Clear(((char *)&entry->files));
-    int r1 = StringList_Load((char *)&s_interface_nameentry_msg_bin);
-    entry->files = r1;
-    int r2 = FileRef_Load(
-        (int)(&s_interface_nameentry_kanji_bin), (FileRef *)((char *)entry + 76), (int)((char *)entry + 80));
-    if (r2 != 0) {
-        int r3 = (int)LayoutRes_Load((const char *)(&s_interface_nameentry_ne_all_dat), 0x401, (void *)1);
-        if (r3 != 0) {
-            int r4 = (int)ResTable_Add((const char *)(&s_interface_nameentry_0000_mob), 0x401);
-            if (r4 != 0) {
-                TexBank_Load((char *)(&s_interface_nameentry_0000_txb), 0x12D, 0);
-            }
-        }
-    }
+    NameEntryRes_Clear(&entry->files);
+    entry->files = StringList_Load((char *)&s_interface_nameentry_msg_bin);
+    if (FileRef_Load((int)&s_interface_nameentry_kanji_bin, (FileRef *)&entry->kanji, (int)&entry->kanji.size) &&
+        LayoutRes_Load((const char *)&s_interface_nameentry_ne_all_dat, 0x401, (void *)1) &&
+        ResTable_Add((const char *)&s_interface_nameentry_0000_mob, 0x401))
+        TexBank_Load((char *)&s_interface_nameentry_0000_txb, 0x12D, 0);
 }

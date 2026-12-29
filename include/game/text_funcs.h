@@ -20,7 +20,7 @@ char *Text_Expand(const char *src, char *out, int size);
 int Text_GetNumberVar(int i);
 bool Text_HasRuby(char *param_1);
 int Text_Measure(const char *str, int a, int maxLine);
-int Text_MeasureExpanded(unsigned char *src, int maxLine);
+int Text_MeasureExpanded(unsigned char *text, int maxLine);
 int Text_Parse(const char *src, int w, int h, int wrap, int maxLine, int *width, int *lines, int adv, int *time, int *length, int space);
 void Text_SetNumberVar(int i, int v);
 #ifdef __cplusplus

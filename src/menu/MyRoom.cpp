@@ -318,9 +318,8 @@ void MyRoom_LoadAssets2(MyRoom *myRoom)
 
 void MyRoom_StartOpen(MyRoom *myRoom)
 {
-    if (!(myRoom->step != 0)) {
-        MyRoom_SetState((ScreenState *)((char *)myRoom + 272), D_089BCDB8, 0);
-    }
+    if (myRoom->step == 0)
+        MyRoom_SetState((ScreenState *)myRoom->state, D_089BCDB8, 0);
 }
 
 struct B {
@@ -332,20 +331,21 @@ struct B {
 
 void MyRoom_Unload(MyRoom *myRoom)
 {
-    if (((B *)myRoom->view))
-        ((B *)myRoom->view)->done = 1;
-    if (((B *)myRoom->view)) {
-        delete ((B *)myRoom->view);
+    B *view = (B *)myRoom->view;
+    if (view)
+        view->done = 1;
+    if (myRoom->view) {
+        delete (B *)myRoom->view;
         myRoom->view = 0;
     }
     Player_ReleaseModel();
     NpcPack_Release();
-    Layout_Release((Layout *)((char *)myRoom + 0xB0));
-    Layout_Release((Layout *)((char *)myRoom + 0x50));
-    FileRef_Free((FileRef *)((AssetBuffer *)&g_MyRoomPos));
-    ((AssetBuffer *)&g_MyRoomPos)->data = 0;
-    ((AssetBuffer *)&g_MyRoomPos)->size = 0;
-    FileRef_Free((FileRef *)((AssetBuffer *)&g_MyRoomPos));
+    Layout_Release(&myRoom->main);
+    Layout_Release(&myRoom->background);
+    FileRef_Free((FileRef *)&g_MyRoomPos);
+    g_MyRoomPos.data = 0;
+    g_MyRoomPos.size = 0;
+    FileRef_Free((FileRef *)&g_MyRoomPos);
     Sound_FreeBank((Sound *)g_Sound, 4);
     Sound_FreeBank((Sound *)g_Sound, 0x58);
     MyRoom_FreeTexBank(myRoom);
@@ -353,7 +353,7 @@ void MyRoom_Unload(MyRoom *myRoom)
     ResTable_Remove(0x442);
     LayoutRes_Unload(0x445);
     LayoutRes_Unload(0x442);
-    MyRoom_SetState((ScreenState *)((char *)myRoom + 0x110), D_089BCDC0, 0);
+    MyRoom_SetState((ScreenState *)myRoom->state, D_089BCDC0, 0);
 }
 
 void MyRoom_CommitParam(MyRoom *myRoom)

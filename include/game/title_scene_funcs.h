@@ -7,7 +7,7 @@ typedef struct TitleScene TitleScene;
 extern "C" {
 #endif
 void TitleScene_Close(int arg0, int arg1, int arg2, int arg3);
-void *TitleScene_Ctor(TitleScene *titleScene);
+void *TitleScene_Ctor(TitleScene *scene);
 void TitleScene_Destroy(void);
 void TitleScene_DestroyTrap(void);
 void TitleScene_Draw(void);

@@ -26,7 +26,7 @@ void Beginning_Open(void)
     if (r0 == 0) {
         return;
     }
-    Beginning_Ctor((void *)r0);
+    Beginning_Ctor((Beginning *)r0);
 }
 
 int Beginning_IsOpen(void)
@@ -34,15 +34,15 @@ int Beginning_IsOpen(void)
     return g_Beginning != 0;
 }
 
-void *Beginning_Ctor(void *arg0)
+Beginning *Beginning_Ctor(Beginning *beginning)
 {
-    Task_Ctor((Task *)arg0, 0);
-    (*(int **)((char *)arg0 + 0x44)) = (int *)&Beginning_vtable;
-    (*(int *)((char *)arg0 + 0x48)) = 0;
-    Task_AddChild((Task *)g_RootTask, (Task *)arg0);
-    Beginning_RequestPack((Beginning *)arg0);
-    g_Beginning = (Beginning *)arg0;
-    return arg0;
+    Task_Ctor((Task *)beginning, 0);
+    beginning->vtable = Beginning_vtable;
+    beginning->mob = 0;
+    Task_AddChild((Task *)g_RootTask, (Task *)beginning);
+    Beginning_RequestPack(beginning);
+    g_Beginning = beginning;
+    return beginning;
 }
 
 void Beginning_Dtor(Beginning *beginning, int f)

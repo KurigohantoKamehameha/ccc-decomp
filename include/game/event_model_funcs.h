@@ -16,7 +16,7 @@ int EventModel_Play(EventModel *eventModel);
 void EventModel_Release(EventModel *eventModel);
 void EventModel_ReleasePak(EventModel *eventModel);
 void EventModel_RequestPak(EventModel *eventModel);
-void EventModel_SetPath(void *arg0, int arg1);
+void EventModel_SetPath(EventModel *model, const char *path);
 void EventModel_Update(EventModel *eventModel);
 #ifdef __cplusplus
 }

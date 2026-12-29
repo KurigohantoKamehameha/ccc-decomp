@@ -244,16 +244,16 @@ void Gallery_UpdateClose(GalleryScreen *screen)
     }
 }
 
-void Gallery_Unload(int arg0)
+void Gallery_Unload(GalleryScreen *gallery)
 {
-    Layout_Release((Layout *)(void *)(arg0 + 0x50));
+    Layout_Release(&gallery->layout);
     FileRef_Free((FileRef *)&g_GalleryText);
-    (*(int *)((char *)(&g_GalleryText) + 0)) = 0;
-    (*(int *)((char *)(&g_GalleryText) + 4)) = 0;
+    g_GalleryText.data = 0;
+    g_GalleryText.size = 0;
     TexBank_Free(0x2EE);
     ResTable_Remove(0x447);
     LayoutRes_Unload(0x448);
-    Gallery_SetState((ScreenState *)(arg0 + 0x100), Gallery_ReleasePack_method, 0);
+    Gallery_SetState(&gallery->state, Gallery_ReleasePack_method, 0);
 }
 
 void Gallery_ReleasePack(GalleryScreen *screen)
@@ -547,14 +547,11 @@ unsigned int Gallery_CheckEntryFlags(unsigned int unused, int entry)
     return 0;
 }
 
-unsigned int Gallery_IsEntryAlwaysShown(GalleryScreen *gallery, int arg1, int arg2)
+unsigned int Gallery_IsEntryAlwaysShown(GalleryScreen *gallery, int kind, int index)
 {
-    int iVar1;
-
-    iVar1 = Gallery_GetEntry((int)gallery, arg1, arg2);
-    if (((iVar1 == 0) || (*(int *)(iVar1 + 8) == 0)) || (*(int *)(*(int *)(iVar1 + 8) + 4) != 0x2ee002b)) {
+    GalleryPart *entry = (GalleryPart *)Gallery_GetEntry((int)gallery, kind, index);
+    if (entry == 0 || entry->choices == 0 || entry->choices->resource != 0x2EE002B)
         return 0;
-    }
     return 1;
 }
 
@@ -674,7 +671,8 @@ void Gallery_UpdateView(void *s)
 
 void Gallery_StaticInit(void)
 {
-    *((int *)(((signed char *)(&g_GalleryText)) + 4)) = (*((int *)(((signed char *)(&g_GalleryText)) + 0)) = 0);
+    g_GalleryText.data = 0;
+    g_GalleryText.size = 0;
 }
 
 void GalleryState_Dtor(void *p, int flag)

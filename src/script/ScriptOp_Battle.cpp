@@ -41,8 +41,8 @@ FORCE_INLINE void StartCameraShot(Script *script, int *&shot)
 {
     script->pc = Script_ReadOpOperand(script, script->pc, &shot);
     if (*shot >= 0) {
-        GameCamera_SetMode((GameCamera *)g_Camera, CAMERA_MODE_SHOT, 0);
-        GameCamera_StartShot((GameCamera *)g_Camera, *shot);
+        GameCamera_SetMode(g_Camera, CAMERA_MODE_SHOT, 0);
+        GameCamera_StartShot(g_Camera, *shot);
     }
 }
 
@@ -61,7 +61,7 @@ inline BattleUnit *UnitAt(Battle *battle, int i)
 {
     if (i < 0 || i > 3)
         return 0;
-    BattleUnit **units = ((BattleUnit **)battle->units);
+    BattleUnit **units = battle->units;
     units += i;
     return *units;
 }
@@ -102,7 +102,7 @@ int *ScriptOp_Battle(Script *script)
         return script->pc;
     switch ((script->pc[0] >> 8) & 0xFF) {
     case 0:
-        SetResult(script, Battle_Load((Battle *)battle));
+        SetResult(script, Battle_Load(battle));
         script->pc += 1;
         break;
     case 1:
@@ -130,7 +130,7 @@ int *ScriptOp_Battle(Script *script)
         script->pc += 1;
         break;
     case 10:
-        Battle_SetupTurn((Battle *)battle);
+        Battle_SetupTurn(battle);
         script->pc += 1;
         break;
     case 11:
@@ -254,7 +254,7 @@ int *ScriptOp_Battle(Script *script)
         script->pc += 1;
         break;
     case 41:
-        Battle_StartPlayerHougu((signed char *)battle);
+        Battle_StartPlayerHougu((Battle *)((signed char *)battle));
         script->pc += 1;
         break;
     case 42:

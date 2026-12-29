@@ -91,11 +91,9 @@ int Osioki_IsModeDone(void)
 
 int Osioki_IsReady(void)
 {
-    if ((*(int *)&g_Osioki) == 0) {
+    if (g_Osioki == 0)
         return 0;
-    }
-    int result = Osioki_IsState((ScreenState *)((*(int *)&g_Osioki) + 764), Osioki_UpdateMain_method);
-    return result;
+    return Osioki_IsState(&g_Osioki->state, Osioki_UpdateMain_method);
 }
 
 void Osioki_SetMode(int kind, int p1, int p2, int p3)

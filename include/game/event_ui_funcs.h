@@ -17,7 +17,7 @@ void EventUI_Dtor(EventUI *event, int f);
 void EventUI_Finish(EventUI *event);
 int EventUI_Get(void);
 int EventUI_GetFinished(EventUI *event);
-int EventUI_GetReady(int arg0);
+int EventUI_GetReady(EventUI *ui);
 int EventUI_IsFinished(void);
 int EventUI_IsMotionDone(EventUI *event);
 int EventUI_IsReady(void);

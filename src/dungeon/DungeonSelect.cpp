@@ -37,7 +37,6 @@ extern const ScreenStateFunc D_089BC778;
 extern const ScreenStateFunc D_089BC790;
 extern const ScreenStateFunc D_089BC798;
 extern int D_08A294CC[7];
-extern int DungeonSelect_GetFloor(DungeonSelect *p0, int p1);
 extern int D_089BC9C8[7];
 extern int D_089BC9E4[7];
 extern const char *D_08A294E8[7];
@@ -72,10 +71,11 @@ int DungeonSelect_Get(void)
     return (int)g_DungeonSelect;
 }
 
-typedef struct Sub {
-    char p[8];
-    unsigned char on;
-} Sub;
+typedef struct DungeonSelectParams {
+    int cursor;
+    int choice;
+    unsigned char finished;
+} DungeonSelectParams;
 
 void DungeonSelect_Update(DungeonSelect *dungeonSelect)
 {
@@ -85,7 +85,8 @@ void DungeonSelect_Update(DungeonSelect *dungeonSelect)
     Layout_Update(&dungeonSelect->background);
     Layout_Update(&dungeonSelect->main);
     MenuIndicator_Update(&dungeonSelect->popup);
-    if (((unsigned char *)&dungeonSelect->cursor)[8] == 1)
+    DungeonSelectParams *params = (DungeonSelectParams *)&dungeonSelect->cursor;
+    if (params->finished == 1)
         DungeonSelect_Detach();
 }
 
@@ -209,17 +210,17 @@ void DungeonSelect_UpdateOpen(DungeonSelect *menu)
     }
 }
 
-void DungeonSelect_Unload(void *arg0)
+void DungeonSelect_Unload(DungeonSelect *dungeonSelect)
 {
-    Layout_Release((Layout *)(void *)((signed char *)arg0 + 0xB0));
-    Layout_Release((Layout *)(void *)((signed char *)arg0 + 0x50));
-    File_Free((void *)(*(int *)((char *)arg0 + 0x300)));
+    Layout_Release(&dungeonSelect->main);
+    Layout_Release(&dungeonSelect->background);
+    File_Free(dungeonSelect->data);
     Sound_FreeBank((Sound *)g_Sound, 0xA);
     TexBank_Free(0x26C);
     ResTable_Remove(0x42E);
     LayoutRes_Unload(0x42F);
     LayoutRes_Unload(0x42E);
-    DungeonSelect_SetState((ScreenState *)(void *)((signed char *)arg0 + 0x110), D_089BC790, 0);
+    DungeonSelect_SetState((ScreenState *)dungeonSelect->state, D_089BC790, 0);
 }
 
 void DungeonSelect_ReleasePack(int p0)
@@ -303,17 +304,14 @@ int DungeonSelect_CountOpenFloors(DungeonSelect *dungeonSelect)
     return count;
 }
 
-int DungeonSelect_GetFloorName(void *arg0, int arg1)
+int DungeonSelect_GetFloorName(DungeonSelect *dungeonSelect, int index)
 {
-    int r0 = DungeonSelect_GetFloor((DungeonSelect *)arg0, arg1);
-    if (r0 == 0) {
+    DungeonFloor *floor = DungeonSelect_GetFloor(dungeonSelect, index);
+    if (floor == 0)
         return 0;
-    }
-    int r1 = strlen((const char *)r0);
-    if (r1 <= 0) {
+    if ((int)strlen(floor->name) <= 0)
         return 0;
-    }
-    return r0;
+    return (int)floor;
 }
 
 int DungeonSelect_GetMaxChapter(DungeonSelect *dungeonSelect)
@@ -321,7 +319,7 @@ int DungeonSelect_GetMaxChapter(DungeonSelect *dungeonSelect)
     int maxChapter = -1;
     int count = DungeonSelect_CountOpenFloors(dungeonSelect);
     for (int i = 0; i < count; i++) {
-        DungeonFloor *floor = (DungeonFloor *)DungeonSelect_GetFloor(dungeonSelect, i);
+        DungeonFloor *floor = DungeonSelect_GetFloor(dungeonSelect, i);
         if (floor)
             maxChapter = maxChapter < floor->chapter ? floor->chapter : maxChapter;
     }

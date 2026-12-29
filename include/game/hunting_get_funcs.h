@@ -6,7 +6,7 @@ typedef struct HuntingGet HuntingGet;
 #ifdef __cplusplus
 extern "C" {
 #endif
-void *HuntingGet_Ctor(void *arg0, int arg1);
+HuntingGet *HuntingGet_Ctor(HuntingGet *huntingGet, int state);
 void HuntingGet_Draw(HuntingGet *huntingGet);
 void HuntingGet_Dtor(HuntingGet *huntingGet, int f);
 int HuntingGet_GetMotion(HuntingGet *huntingGet, int k);

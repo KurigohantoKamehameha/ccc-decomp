@@ -150,10 +150,11 @@ float Random_Sign(void)
     return -1.0f;
 }
 
-void *Random_VecHalf(void *arg0)
+void *Random_VecHalf(void *out)
 {
-    (*(float *)((char *)arg0 + 0)) = Random_FloatHalf();
-    (*(float *)((char *)arg0 + 4)) = Random_FloatHalf();
-    (*(float *)((char *)arg0 + 8)) = Random_FloatHalf();
-    return arg0;
+    Vec3 *v = (Vec3 *)out;
+    v->x = Random_FloatHalf();
+    v->y = Random_FloatHalf();
+    v->z = Random_FloatHalf();
+    return v;
 }

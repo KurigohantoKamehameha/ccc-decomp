@@ -16,7 +16,7 @@ int Random_Range(int a, int lo, int hi);
 void Random_Seed(int seed);
 void Random_ShuffleInts(int *values, int count);
 float Random_Sign(void);
-void *Random_VecHalf(void *arg0);
+void *Random_VecHalf(void *out);
 void Random_VecInBox(void *p0, Vec3 *p1);
 void Random_VecInSphere(Vec3 *out, float *in);
 void Random_VecOnCircle(Vec3 *out, float *len);

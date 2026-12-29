@@ -8,7 +8,7 @@ extern "C" {
 #endif
 void Backlog_Add(int p0, int p1, int p2);
 int Backlog_AddBreak(Backlog *p0, int p1);
-void Backlog_AddLine(void *arg0, int arg1, int arg2, int arg3);
+void Backlog_AddLine(Backlog *backlog, int text, int voice, int kind);
 void Backlog_Clear(void);
 void Backlog_ClearCurrent(void);
 void Backlog_ClearFlag(Backlog *s);
@@ -24,7 +24,7 @@ void Backlog_EndBlock(int a);
 int Backlog_Get(void);
 int Backlog_IsOpen(void);
 int Backlog_IsShown(int arg0);
-void Backlog_LoadMob(Backlog *o);
+void Backlog_LoadMob(Backlog *backlog);
 void Backlog_Open(Backlog *s);
 void Backlog_OpenCurrent(void);
 int Backlog_Push(Backlog *o, int a, int b);

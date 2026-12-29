@@ -13,7 +13,7 @@ CharacterData *CharaData_Find(int k);
 void *CharaData_FindExact(int arg0, int arg1, int arg2);
 void CharaData_Free(CharacterData *data);
 void CharaData_FreeAll(void);
-int CharaData_GetModel(Actor *actor, Model *model, int arg2, int arg3);
+int CharaData_GetModel(CharacterData *data, Model *model, int path, int tagged);
 int CharaData_GetModelFlags(ActorSettings *actorSettings, int arg1);
 int CharaData_GetMotionPak(CharacterData *data, int i, int *out, int name, unsigned char flag, unsigned char pooled);
 unsigned int CharaData_GetScript(CharacterData *data, unsigned int *param_2, unsigned int path);

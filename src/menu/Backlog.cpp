@@ -74,15 +74,12 @@ void Backlog_SetBuffer(Backlog *p0, int p1)
     Backlog_ClearLines(p0);
 }
 
-void Backlog_AddLine(void *arg0, int arg1, int arg2, int arg3)
+void Backlog_AddLine(Backlog *backlog, int text, int voice, int kind)
 {
-    if ((*(int *)((char *)arg0 + 0xEC)) == 0) {
-        if (arg3 == 1) {
-            Backlog_Push((Backlog *)arg0, 0, 0);
-        }
-    }
-    Backlog_Push((Backlog *)arg0, arg1, arg2);
-    (*(int *)((char *)arg0 + 0xEC)) = arg3;
+    if (backlog->lastLineKind == 0 && kind == 1)
+        Backlog_Push(backlog, 0, 0);
+    Backlog_Push(backlog, text, voice);
+    backlog->lastLineKind = kind;
 }
 
 struct EE {
@@ -154,16 +151,14 @@ struct F {
 
 void Backlog_LoadMob(Backlog *backlog)
 {
-    struct MobLayout *layout = (MobLayout *)LayoutRes_Get(0x25, 1);
-    struct Mob *mob;
-    struct F *f;
+    MobLayout *layout = (MobLayout *)LayoutRes_Get(0x25, 1);
     Mob_SetPriority((Script *)layout, 0xD);
-    mob = Mob_CreateOrFail(1, (Script *)layout, -1, 0, 0);
+    Mob *mob = Mob_CreateOrFail(1, (Script *)layout, -1, 0, 0);
     backlog->mob = mob;
-    *mob->packs = 0x10;
-    f = (struct F *)(((char *)layout->parts) + 0x5A0);
-    f->flags |= 0x400;
-    f->frame = -1;
+    mob->packs[0] = 0x10;
+    MobPart *part = &layout->parts[3];
+    part->flags |= 0x400;
+    part->frame = -1;
 }
 
 int Backlog_Push(Backlog *backlog, int a, int b)
@@ -204,7 +199,7 @@ void Backlog_Add(int p0, int p1, int p2)
     if (r0 == 0) {
         return;
     }
-    Backlog_AddLine((void *)r0, p0, p1, p2);
+    Backlog_AddLine((Backlog *)r0, p0, p1, p2);
 }
 
 void Backlog_EndBlock(int a)

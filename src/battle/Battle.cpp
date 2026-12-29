@@ -518,19 +518,13 @@ int Battle_BeginPhase7(Battle *battle)
 
 unsigned int Battle_UpdateResultPhase(Battle *battle)
 {
-    int iVar1;
-    unsigned int uVar2;
-    uVar2 = 0;
-    *((unsigned int *)((int)battle + 0xdc)) = 8 & 0xFFFFu;
-    if (!((*((int *)((int)battle + 0xc0))) == 0)) {
-        uVar2 = 1;
-    } else {
-        iVar1 = BattleHud_UpdateResultEnd((BattleHud *)(*((unsigned int *)((int)battle + 0x3e0))));
-        if (iVar1 != 0) {
-            uVar2 = 1;
-        }
-    }
-    return uVar2;
+    unsigned int done = 0;
+    battle->phase = 8;
+    if (battle->outcome)
+        done = 1;
+    else if (BattleHud_UpdateResultEnd(battle->hud))
+        done = 1;
+    return done;
 }
 
 static inline int IsFoeKind(int kind)
@@ -621,11 +615,9 @@ void Battle_Finish(int p0)
 
 int Battle_TakeNextShot(Battle *battle)
 {
-    int temp_v0;
-
-    temp_v0 = battle->forcedShot;
+    int shot = battle->forcedShot;
     battle->forcedShot = -1;
-    return temp_v0;
+    return shot;
 }
 
 struct T {

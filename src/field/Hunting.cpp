@@ -22,7 +22,7 @@ inline void *operator new(unsigned int size)
 struct Hunt {
     char d[0x4C];
 
-    Hunt() { HuntingHud_Ctor(this); }
+    Hunt() { HuntingHud_Ctor((HuntingHud *)this); }
 };
 
 static inline int Kind(void)
@@ -91,27 +91,27 @@ void Hunting_LoadAssets2(HuntingGet *huntingGet)
     Mob_SetFrame(LayoutRes_Get(0x4C, 1), 0x101);
     Mob_SetPriority(LayoutRes_Get(0x4C, 1), 0xB);
     huntingGet->mob = Mob_CreateOrFail(1, LayoutRes_Get(0x4C, 1), -1, 0, 0);
-    *((Mob *)huntingGet->mob)->packs = 0x23;
+    *huntingGet->mob->packs = 0x23;
     switch (huntingGet->state) {
     case 0:
     case 1:
-        part = Mob_FindPart(((Mob *)huntingGet->mob)->layout, "shar_32x32_00");
+        part = Mob_FindPart(huntingGet->mob->layout, "shar_32x32_00");
         if (part != -1) {
-            Mob_SetPartFrame(((Mob *)huntingGet->mob)->layout, part, 0x134);
-            Mob_SetPartImage(((Mob *)huntingGet->mob)->layout, part, 0, 0x134000C);
+            Mob_SetPartFrame(huntingGet->mob->layout, part, 0x134);
+            Mob_SetPartImage(huntingGet->mob->layout, part, 0, 0x134000C);
         }
-        part = Mob_FindPart(((Mob *)huntingGet->mob)->layout, "shar_32x32_01");
+        part = Mob_FindPart(huntingGet->mob->layout, "shar_32x32_01");
         if (part != -1) {
-            Mob_SetPartFrame(((Mob *)huntingGet->mob)->layout, part, 0x134);
-            Mob_SetPartImage(((Mob *)huntingGet->mob)->layout, part, 0, 0x134000C);
+            Mob_SetPartFrame(huntingGet->mob->layout, part, 0x134);
+            Mob_SetPartImage(huntingGet->mob->layout, part, 0, 0x134000C);
         }
         break;
     case 2:
     case 3: {
-        int part = Mob_FindPart(((Mob *)huntingGet->mob)->layout, "shar_32x32");
+        int part = Mob_FindPart(huntingGet->mob->layout, "shar_32x32");
         if (part != -1) {
-            Mob_SetPartFrame(((Mob *)huntingGet->mob)->layout, part, 0x134);
-            Mob_SetPartImage(((Mob *)huntingGet->mob)->layout, part, 0, 0x134000C);
+            Mob_SetPartFrame(huntingGet->mob->layout, part, 0x134);
+            Mob_SetPartImage(huntingGet->mob->layout, part, 0, 0x134000C);
         }
         break;
     }

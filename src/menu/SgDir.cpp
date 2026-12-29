@@ -170,12 +170,9 @@ void SgDir_UpdateOpen(SgDir *menu)
 
 void SgDir_StaticInit(void)
 {
-    int *new_var;
-    new_var = (int *)&g_SgDirText;
-    *((int *)(((signed char *)(&g_SgDirText)) + 0)) = 0;
-    *((int *)(((signed char *)new_var) + 4)) = 0;
-    new_var = &g_SgDirGlobalDtorNode;
-    __record_needed_destruction(new_var, (int *)&g_SgDirText);
+    g_SgDirText.data = 0;
+    g_SgDirText.size = 0;
+    __record_needed_destruction(&g_SgDirGlobalDtorNode, (int *)&g_SgDirText);
 }
 
 void SgDirGlobal_Dtor(void *p, int flag)

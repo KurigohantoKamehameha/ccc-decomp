@@ -4,7 +4,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-void SgLine_Clear(void *p0Arg);
+void SgLine_Clear(void *memory);
 void *SgLine_Ctor(void *p, int b, int c, int d);
 #ifdef __cplusplus
 }

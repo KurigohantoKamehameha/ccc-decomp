@@ -54,7 +54,7 @@ int BattleHud_IsVsDone(BattleHud *hud);
 void BattleHud_LoadFiles(BattleHud *hud);
 void BattleHud_LoadResult(BattleHud *hud);
 void BattleHud_OpenCmdPanel(BattleHud *hud, int kind, unsigned char restart, unsigned char skip, unsigned char on);
-void BattleHud_OpenDialog(int dialog);
+void BattleHud_OpenDialog(BattleHud *hud);
 void BattleHud_PlayVs(BattleHud *hud, int vsStep);
 void BattleHud_ProjectBone(int unused, BattleUnit *battleUnit, int kind, int x, int y, Vec3W *out);
 void BattleHud_ReleaseVs(BattleHud *hud);

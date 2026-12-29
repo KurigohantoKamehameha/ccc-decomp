@@ -428,12 +428,10 @@ void BattleUnit_PlayMotion(BattleUnit *unit, int id, int mode)
 
 int BattleUnit_IsMotionDone(BattleUnit *unit)
 {
-    int ret = 1;
-    if (!(unit->actor == 0)) {
-        int r0 = Model_IsMotionDone((Model *)((char *)unit->actor + 1008));
-        ret = r0;
-    }
-    return ret;
+    int done = 1;
+    if (unit->actor)
+        done = Model_IsMotionDone((Model *)&((Actor *)unit->actor)->model);
+    return done;
 }
 
 void BattleUnit_StartAction(BattleUnit *unit, int act)
@@ -1096,10 +1094,10 @@ void BattleUnit_Reset(BattleUnit *unit, int side)
     g_UnitVoicesPlayed = 0;
 }
 
-void BattleUnit_FreeCamBank(BattleUnit *battleUnit)
+void BattleUnit_FreeCamBank(BattleUnit *unit)
 {
-    (*(int *)((char *)g_Camera + 0x55C)) = 0;
-    CamBank_Delete((CamBank *)(*(void **)((char *)battleUnit + 0x12EC)));
+    ((GameCamera *)g_Camera)->camAnim = 0;
+    CamBank_Delete((CamBank *)unit->camBank);
 }
 
 void BattleUnit_UpdateTransform(BattleUnit *unit)

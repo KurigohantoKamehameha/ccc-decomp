@@ -52,12 +52,12 @@ void HuntingHud_SetHidden(void)
     g_HuntingHud->flags = (g_HuntingHud->flags | 0x4);
 }
 
-void *HuntingHud_Ctor(void *arg0)
+HuntingHud *HuntingHud_Ctor(HuntingHud *huntingHud)
 {
-    Task_Ctor((Task *)arg0, 0);
-    (*(int **)((char *)arg0 + 0x44)) = (int *)&HuntingHud_vtable;
-    (*(int *)((char *)arg0 + 0x48)) = 0;
-    return arg0;
+    Task_Ctor((Task *)huntingHud, 0);
+    huntingHud->vtable = HuntingHud_vtable;
+    huntingHud->flags = 0;
+    return huntingHud;
 }
 
 void HuntingHud_Dtor(HuntingHud *huntingHud, int f)

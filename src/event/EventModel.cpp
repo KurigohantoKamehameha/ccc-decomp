@@ -75,10 +75,10 @@ void EventModel_Draw(EventModel *eventModel)
         Mob_Draw((Script *)(((struct B *)eventModel->obj)->p), 0.0f, 0.0f, 0);
 }
 
-void EventModel_SetPath(void *arg0, int arg1)
+void EventModel_SetPath(EventModel *model, const char *path)
 {
-    memcpy((void *)(int)(void *)((signed char *)arg0 + 0x6C), (const void *)arg1, strlen((const char *)arg1));
-    (*(int *)((char *)arg0 + 0x4C)) = 1;
+    memcpy(model->path, path, strlen(path));
+    model->state = 1;
 }
 
 int EventModel_Play(EventModel *eventModel)

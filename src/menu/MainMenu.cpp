@@ -130,7 +130,7 @@ void MainMenu_Unload(void)
     SgPack_Delete();
     CharaAssets_Delete();
     MainMenuPacks_Delete();
-    MainMenu_Release((int *)&g_MainMenu);
+    MainMenu_Release((MainMenu *)&g_MainMenu);
     ResTable_Remove(0x40B);
     ResTable_Remove(0x40A);
     ResTable_Remove(0x41D);
@@ -289,15 +289,14 @@ struct Sub {
     struct Gauge l[3];
 };
 
-void MainMenu_Release(int *menu)
+void MainMenu_Release(MainMenu *menu)
 {
-    int i;
-    FileBuf_Release((FileBuffer *)((char *)((MainMenu *)menu) + 0x480));
-    LayoutSet_Release((Layout *)((MainMenu *)menu));
-    for (i = 2; i >= 0; i--)
-        Gauge_Release(&(*(Gauge *)&((MainMenu *)menu)->gauges[i]));
-    Layout_Release((Layout *)&(*(char *)&((MainMenu *)menu)->textLayout));
-    Layout_Release((Layout *)&(*(char *)&((MainMenu *)menu)->mainLayout));
+    FileBuf_Release((FileBuffer *)&menu->text);
+    LayoutSet_Release((Layout *)menu);
+    for (int i = 2; i >= 0; i--)
+        Gauge_Release((Gauge *)&menu->gauges[i]);
+    Layout_Release((Layout *)&menu->textLayout);
+    Layout_Release((Layout *)&menu->mainLayout);
 }
 
 void MainMenu_UpdateItem(MainMenu *menu)

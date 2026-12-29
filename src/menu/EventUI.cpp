@@ -15,7 +15,7 @@
 
 extern "C" {
 extern StateOf<EventUIParams> *EventUIState_Ctor(StateOf<EventUIParams> *s);
-extern int g_EventUITextSize;
+extern Vec2 g_EventUITextSize;
 extern ScreenStateFunc D_089B533C;
 extern const ScreenStateFunc EventUI_UpdateOpen_method, EventUI_UpdateMain_method, EventUI_UpdateClose_method,
     EventUI_Unload_method, EventUI_Finish_method, EventUI_UpdateLoading_method;
@@ -59,7 +59,7 @@ int EventUI_IsFinished(void)
 int EventUI_IsReady(void)
 {
     if (g_EventUI)
-        return EventUI_GetReady((int)g_EventUI);
+        return EventUI_GetReady((EventUI *)g_EventUI);
     return 0;
 }
 
@@ -205,11 +205,10 @@ int EventUI_GetFinished(EventUI *event)
     return (int)(*new_var);
 }
 
-int EventUI_GetReady(int arg0)
+int EventUI_GetReady(EventUI *ui)
 {
-    int new_var;
-    new_var = arg0 + 0xC4;
-    return (int)(*((unsigned char *)(((signed char *)new_var) + 1)));
+    EventUIParams *params = &ui->params;
+    return ((unsigned char *)params)[1];
 }
 
 void EventUI_PlayMotion(EventUI *event)
@@ -223,10 +222,8 @@ void EventUI_PlayMotion(EventUI *event)
 
 void EventUI_StaticInit(void)
 {
-    int *new_var;
-    new_var = &g_EventUITextSize;
-    *((float *)(((signed char *)(&g_EventUITextSize)) + 0)) = (float)g_DefaultTextSize;
-    *((float *)(((signed char *)new_var) + 4)) = (float)g_DefaultTextSize;
+    g_EventUITextSize.x = g_DefaultTextSize;
+    g_EventUITextSize.y = g_DefaultTextSize;
 }
 
 extern "C" {

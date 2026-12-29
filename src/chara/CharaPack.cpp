@@ -149,20 +149,18 @@ void CharaPack_Release2(CharaPackEntry *charaPackEntry)
     }
 }
 
-void CharaPack_RequestByName(int param_1, int param_2, int param_3)
+void CharaPack_RequestByName(CharaPackInfo *info, int id, int variant)
 {
-    unsigned char auStack_110[256];
-    memset(auStack_110, 0, 0xff);
-    if (!(param_3 == (-1))) {
-        sprintf((char *)auStack_110, s_pack_chara_pack_s_1d, (param_2 * 5) + 0x8b64458,
-            *((unsigned int *)(param_1 + 0x88)));
-    } else {
-        sprintf((char *)auStack_110, s_pack_chara_pack_s, ((*((int *)(param_1 + 0x7c))) * 5) + 0x8b64458);
-    }
-    *((int *)(param_1 + 0x7c)) = param_2;
-    *((unsigned char *)(param_1 + 0xaf)) = 1;
-    CharaPack_Request((CharaPackInfo *)param_1);
-    *((unsigned int *)(param_1 + 0x70)) = 2;
+    char path[256];
+    memset(path, 0, 0xFF);
+    if (variant != -1)
+        sprintf(path, s_pack_chara_pack_s_1d, g_CharaNames[id], info->costume);
+    else
+        sprintf(path, s_pack_chara_pack_s, g_CharaNames[info->secondaryId]);
+    info->secondaryId = id;
+    info->fAF = 1;
+    CharaPack_Request(info);
+    info->state = 2;
 }
 
 void CharaPack_CreateEntries(void)
@@ -358,7 +356,7 @@ void CharaPack_SetAliasById(int id, int *a)
     for (int i = 0; i < 50; i++) {
         struct SetAliasByIdE *e = (SetAliasByIdE *)&g_CharaPackEntries[i];
         if (e->used && (e->id == id)) {
-            CharaPackEntry_SetAlias((CharaPackInfo *)e, (int)a);
+            CharaPackEntry_SetAlias((CharaPackInfo *)e, (const char *)a);
             do {
             } while (0);
             return;
@@ -460,7 +458,7 @@ void CharaPack_RequestNew(const char *name, int a)
         CharaPackEntry *entry = (CharaPackEntry *)&g_CharaPackEntries[i];
         if (!entry->fields.data) {
             entry->fields.data = (void *)1;
-            CharaPack_RequestByName((int)entry, (int)name, a);
+            CharaPack_RequestByName((CharaPackInfo *)entry, (int)name, a);
             do {
             } while (0);
             return;

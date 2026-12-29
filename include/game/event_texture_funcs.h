@@ -4,7 +4,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-void *EventTexture_Ctor(void *arg0);
+void *EventTexture_Ctor(void *memory);
 #ifdef __cplusplus
 }
 #endif

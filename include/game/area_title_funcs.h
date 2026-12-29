@@ -9,7 +9,7 @@ extern "C" {
 void AreaTitle_Close(void);
 AreaTitle *AreaTitle_Ctor(AreaTitle *title, int index);
 void AreaTitle_Draw(AreaTitle *areaTitle);
-void AreaTitle_Dtor(AreaTitle *areaTitle, int f);
+void AreaTitle_Dtor(AreaTitle *areaTitle, int flags);
 int AreaTitle_Get(void);
 void AreaTitle_Update(AreaTitle *areaTitle);
 #ifdef __cplusplus

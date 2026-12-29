@@ -148,7 +148,8 @@ void Mission_Finish(Mission *mission)
 
 void Mission_StaticInit(void)
 {
-    *((int *)(((signed char *)(&g_MissionText)) + 4)) = (*((int *)(((signed char *)(&g_MissionText)) + 0)) = 0);
+    g_MissionText.data = 0;
+    g_MissionText.size = 0;
     __record_needed_destruction(&g_MissionGlobalDtorNode, (int *)&g_MissionText);
 }
 

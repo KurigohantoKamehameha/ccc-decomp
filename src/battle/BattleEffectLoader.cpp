@@ -1,3 +1,4 @@
+#include "game/field_map.h"
 #include "game/battle.h"
 #include "game/battle_effect_funcs.h"
 #include "game/battle_effect_loader_funcs.h"
@@ -152,27 +153,19 @@ int BattleEffectLoader_GetField(void *p0Arg, int p1, int arg2)
     return p0->fields[p1];
 }
 
-unsigned int BattleEffectLoader_GetFieldId(int unused)
+unsigned int BattleEffectLoader_GetFieldId(BattleEffectLoader *loader)
 {
-    unsigned int uVar1;
-    int iVar2;
-
-    iVar2 = *(int *)(unused + 0x39c);
-    if (iVar2 == 0) {
-        if (*(int *)(unused + 0x390) == 0) {
-            return 0xffffffff;
-        }
-        return *(unsigned int *)(*(int *)(unused + 0x390) + 0x78);
+    int slot = loader->fieldSlot;
+    if (slot == 0) {
+        if (loader->fields[0] == 0)
+            return -1;
+        return loader->fields[0]->mapId;
     }
-    if (iVar2 == 1) {
-        uVar1 = BattleEffectLoader_FindHouguFieldId(unused, 0);
-        return uVar1;
-    }
-    if (iVar2 == 2) {
-        uVar1 = BattleEffectLoader_FindHouguFieldId(unused, 1);
-        return uVar1;
-    }
-    return 0xffffffff;
+    if (slot == 1)
+        return BattleEffectLoader_FindHouguFieldId((int)loader, 0);
+    if (slot == 2)
+        return BattleEffectLoader_FindHouguFieldId((int)loader, 1);
+    return -1;
 }
 
 struct GetFieldSlotView {
@@ -219,23 +212,13 @@ void BattleEffectLoader_SetBaseFieldSlot(void *sArg, int x, int arg2)
     loader->v = x;
 }
 
-void BattleEffectLoader_SetHouguFieldIds(int param_1, unsigned int *param_2, unsigned int param_3, int arg3)
+void BattleEffectLoader_SetHouguFieldIds(BattleEffectLoader *loader, int *ids, unsigned int count, int unused)
 {
-    int iVar1;
-
-    if (param_2 != (unsigned int *)0x0) {
-        if (2 < param_3) {
-            param_3 = 2;
-        }
-        iVar1 = 0;
-        if (iVar1 < (int)param_3) {
-            do {
-                iVar1 = iVar1 + 1;
-                *(unsigned int *)(param_1 + 0x3a4) = *param_2;
-                param_2 = param_2 + 1;
-                param_1 = param_1 + 4;
-            } while (iVar1 < (int)param_3);
-        }
+    if (ids) {
+        if (count > 2)
+            count = 2;
+        for (int i = 0; i < (int)count; i++)
+            loader->houguFieldIds[i] = ids[i];
     }
 }
 

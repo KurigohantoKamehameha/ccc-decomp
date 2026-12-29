@@ -406,7 +406,7 @@ int Battle_UpdateCmdSelect(Battle *battle)
             if (battle->actionIdx >= 6)
                 Se(7);
             else if (Battle_IsFoeFlagged() == 1 && !On(battle->hud)) {
-                BattleHud_OpenDialog((int)(battle->hud));
+                BattleHud_OpenDialog((BattleHud *)battle->hud);
                 battle->cmdSelectStep++;
                 return res;
             } else if (!Battle_IsFoeFlagged() && !On(battle->hud))
@@ -652,11 +652,8 @@ void Battle_StartCmdRollTimer(Battle *battle, int cmdRollFrames)
 
 int Battle_StepCmdRollTimer(Battle *battle)
 {
-    int temp_a1;
-
-    temp_a1 = battle->cmdRollFrame + 1;
-    battle->cmdRollFrame = temp_a1;
-    if (temp_a1 >= battle->cmdRollFrames) {
+    battle->cmdRollFrame++;
+    if (battle->cmdRollFrame >= battle->cmdRollFrames) {
         battle->cmdRollFrame = 0;
         return 1;
     }

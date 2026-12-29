@@ -15,7 +15,7 @@ void DayEnd_Draw(DayEnd *dayEnd);
 void DayEnd_Dtor(DayEnd *dayEnd, int f);
 void DayEnd_InitGlobal(void);
 int DayEnd_IsDone(void);
-void DayEnd_LoadAssets(int param_1);
+void DayEnd_LoadAssets(DayEnd *dayEnd);
 void DayEnd_OpenedStub(void);
 void DayEnd_SetDone(DayEnd *dayEnd);
 void DayEnd_SetPhase(DayEnd *dayEnd, int x);

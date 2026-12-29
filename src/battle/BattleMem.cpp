@@ -64,8 +64,9 @@ void BattleMem_Free(void *arg0)
 
 void BattleMem_StaticInit(void)
 {
-    *((int *)(((signed char *)(&g_BattleMem)) + 0xC)) =
-        (*((int *)(((signed char *)(&g_BattleMem)) + 8)) = (*((int *)(((signed char *)(&g_BattleMem)) + 4)) =
-                                                                (*((int *)(((signed char *)(&g_BattleMem)) + 0)) = 0)));
+    g_BattleMem.data = 0;
+    g_BattleMem.size = 0;
+    g_BattleMem.used = 0;
+    g_BattleMem.flags = 0;
     __record_needed_destruction(&g_BattleGlobalsDtorNode, (int *)&g_BattleMem);
 }

@@ -9,7 +9,7 @@ extern "C" {
 #endif
 int DungeonDamage_Add(DungeonDamage *dungeonDamage, void *p1, int p2, int p3, int p4, int p5, int arg6, int arg7);
 void DungeonDamage_Close(void);
-void *DungeonDamage_Ctor(void *arg0);
+DungeonDamage *DungeonDamage_Ctor(DungeonDamage *damage);
 void DungeonDamage_Draw(DungeonDamage *dungeonDamage);
 void DungeonDamage_Dtor(DungeonDamage *dungeonDamage, int f);
 void DungeonDamage_LoadAssets(DungeonDamage *dungeonDamage);

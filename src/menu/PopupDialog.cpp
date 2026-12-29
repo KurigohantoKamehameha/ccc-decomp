@@ -23,70 +23,56 @@ extern const char s_shar_32x32_00_2[1], s_shar_32x32_01_2[1], s_shar_32x32_02_2[
     s_shar_32x32_04[1], s_shar_32x32_05[1], s_shar_csr_00[1];
 }
 
-PopupDialog *PopupDialog_Ctor(PopupDialog *self)
+PopupDialog *PopupDialog_Ctor(PopupDialog *dialog)
 {
-    int i;
-    PopupDialog *popupDialog;
-    FileBuf_Ctor((FileRef *)self);
-    Layout_Init(&self->layout);
-    Layout_Ctor(&self->indicator);
-    self->offset.x = 0;
-    self->offset.y = 0;
-    self->noPause = 0;
-    self->mode = -1;
-    self->state = 0;
-    self->choice = -1;
-    self->yesSound = 3;
-    self->noSound = -1;
-    self->fade = 0;
-    self->layer = 1;
-    self->icon1 = -1;
-    self->icon2 = -1;
-    self->hideDim = 0;
-    self->motionStarted = 0;
-    i = 0;
-    popupDialog = self;
-    do {
-        popupDialog->messages[0] = 0;
-        ++i;
-        popupDialog = (PopupDialog *)((char *)popupDialog + 4);
-    } while (i < 6);
-    FileRef_Set(self, (*(int *)g_DialogText), (*(int *)g_DialogTextSize));
-    return self;
+    FileBuf_Ctor((FileRef *)dialog);
+    Layout_Init(&dialog->layout);
+    Layout_Ctor(&dialog->indicator);
+    dialog->offset.x = 0;
+    dialog->offset.y = 0;
+    dialog->noPause = 0;
+    dialog->mode = -1;
+    dialog->state = 0;
+    dialog->choice = -1;
+    dialog->yesSound = 3;
+    dialog->noSound = -1;
+    dialog->fade = 0;
+    dialog->layer = 1;
+    dialog->icon1 = -1;
+    dialog->icon2 = -1;
+    dialog->hideDim = 0;
+    dialog->motionStarted = 0;
+    for (int i = 0; i < 6; i++)
+        dialog->messages[i] = 0;
+    FileRef_Set(dialog, *(int *)g_DialogText, *(int *)g_DialogTextSize);
+    return dialog;
 }
 
-PopupDialog *PopupDialog_CtorEx(PopupDialog *self, int mode, int arg)
+PopupDialog *PopupDialog_CtorEx(PopupDialog *dialog, int mode, int noPause)
 {
-    int i;
-    PopupDialog *popupDialog;
-    FileBuf_Ctor((FileRef *)self);
-    Layout_Init(&self->layout);
-    Layout_Ctor(&self->indicator);
-    self->offset.x = 0;
-    self->offset.y = 0;
-    self->noPause = 0;
-    self->mode = -1;
-    self->state = 0;
-    self->choice = -1;
-    self->yesSound = 3;
-    self->noSound = -1;
-    self->fade = 0;
-    self->layer = 1;
-    self->icon1 = -1;
-    self->icon2 = -1;
-    self->hideDim = 0;
-    self->motionStarted = 0;
-    i = 0;
-    popupDialog = self;
-    do {
-        popupDialog->messages[0] = 0;
-        ++i;
-        popupDialog = (PopupDialog *)((char *)popupDialog + 4);
-    } while (i < 6);
-    FileRef_Set(self, (*(int *)g_DialogText), (*(int *)g_DialogTextSize));
-    PopupDialog_SetNoPause(self, arg);
-    PopupDialog_SetMode(self, mode);
-    return self;
+    FileBuf_Ctor((FileRef *)dialog);
+    Layout_Init(&dialog->layout);
+    Layout_Ctor(&dialog->indicator);
+    dialog->offset.x = 0;
+    dialog->offset.y = 0;
+    dialog->noPause = 0;
+    dialog->mode = -1;
+    dialog->state = 0;
+    dialog->choice = -1;
+    dialog->yesSound = 3;
+    dialog->noSound = -1;
+    dialog->fade = 0;
+    dialog->layer = 1;
+    dialog->icon1 = -1;
+    dialog->icon2 = -1;
+    dialog->hideDim = 0;
+    dialog->motionStarted = 0;
+    for (int i = 0; i < 6; i++)
+        dialog->messages[i] = 0;
+    FileRef_Set(dialog, *(int *)g_DialogText, *(int *)g_DialogTextSize);
+    PopupDialog_SetNoPause(dialog, noPause);
+    PopupDialog_SetMode(dialog, mode);
+    return dialog;
 }
 
 void PopupDialog_Dtor(PopupDialog *dialog, int flags)

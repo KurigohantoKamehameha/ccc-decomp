@@ -8,8 +8,8 @@ typedef struct SvtSelect SvtSelect;
 extern "C" {
 #endif
 int PopupDialog_Close(PopupDialog *dialog);
-PopupDialog *PopupDialog_Ctor(PopupDialog *self);
-PopupDialog *PopupDialog_CtorEx(PopupDialog *self, int mode, int arg);
+PopupDialog *PopupDialog_Ctor(PopupDialog *dialog);
+PopupDialog *PopupDialog_CtorEx(PopupDialog *dialog, int mode, int noPause);
 void PopupDialog_Draw(PopupDialog *popupDialog);
 void PopupDialog_Dtor(PopupDialog *dialog, int flags);
 int PopupDialog_IsOpen(PopupDialog *dialog);

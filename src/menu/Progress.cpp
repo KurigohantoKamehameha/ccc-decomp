@@ -256,7 +256,8 @@ unsigned int Progress_GetNextMotion(Progress *progress)
 
 void Progress_StaticInit(void)
 {
-    *((int *)(((signed char *)(&g_ProgressText)) + 4)) = (*((int *)(((signed char *)(&g_ProgressText)) + 0)) = 0);
+    g_ProgressText.data = 0;
+    g_ProgressText.size = 0;
     __record_needed_destruction(&g_OptionMenuGlobalDtorNode, (int *)&g_ProgressText);
 }
 

@@ -21,22 +21,16 @@ extern "C" {
 extern char s_RUBS[1];
 }
 
-int Text_MeasureExpanded(unsigned char *src, int maxLine)
+int Text_MeasureExpanded(unsigned char *text, int maxLine)
 {
-    unsigned char *pbVar1;
-    int iVar2;
-    int local_20;
-
-    if (src == (unsigned char *)0x0) {
+    int length;
+    char *expanded;
+    if (text == 0)
         return 0;
-    }
-    local_20 = Text_Parse(
-        (char *)src, -1, 0xffffffff, -1, -1, (int *)0x0, (int)((int *)0x0), 0, (int)((int *)0x0), &local_20, 10);
-    pbVar1 = (unsigned char *)TextBuf_Reserve(local_20 + 1);
-    pbVar1 = (unsigned char *)Text_Expand((char *)src, (char *)pbVar1, local_20 + 1);
-    iVar2 = Text_Parse((char *)pbVar1, -1, 0xffffffff, -1, maxLine, (int *)0x0, (int)((int *)0x0), 0, (int)((int *)0x0),
-        (int *)0x0, 10);
-    return iVar2;
+    length = Text_Parse((char *)text, -1, -1, -1, -1, 0, 0, 0, 0, &length, 10);
+    expanded = (char *)TextBuf_Reserve(length + 1);
+    expanded = (char *)Text_Expand((char *)text, expanded, length + 1);
+    return Text_Parse(expanded, -1, -1, -1, maxLine, 0, 0, 0, 0, 0, 10);
 }
 
 int Text_Measure(const char *str, int a, int maxLine)

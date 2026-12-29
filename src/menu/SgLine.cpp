@@ -8,9 +8,9 @@ void *SgLine_Ctor(void *p, int b, int c, int d)
     return p;
 }
 
-void SgLine_Clear(void *p0Arg)
+void SgLine_Clear(void *memory)
 {
-    SgLine *p0 = (SgLine *)p0Arg;
-    p0->flag = -1;
-    memset(((char *)p0 + 4), 0, 0x3C);
+    SgLine *line = (SgLine *)memory;
+    line->flag = -1;
+    memset(&line->flag + 1, 0, 0x3C);
 }

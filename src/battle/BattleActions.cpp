@@ -399,13 +399,10 @@ void Battle_EndHouguField(Battle *battle)
 
 int Battle_HasRevive(Battle *battle)
 {
-    int var_a1;
-
-    var_a1 = 0;
-    if ((battle->revived[0] != 0) || (battle->revived[1] != 0)) {
-        var_a1 = 1;
-    }
-    return var_a1 & 0xFF;
+    int revive = 0;
+    if (battle->revived[0] || battle->revived[1])
+        revive = 1;
+    return revive & 0xFF;
 }
 
 int Battle_HasFoeSkill10(void *arg0)
@@ -1825,10 +1822,10 @@ int Battle_UpdateReturn(Battle *battle)
     return ++g_BattleReturnFrames >= 10;
 }
 
-void Battle_StartPlayerHougu(signed char *battle)
+void Battle_StartPlayerHougu(Battle *battle)
 {
     Var_AddClamp(VAR_HOUGU_USED, 1, 0, 0x98967F);
-    Battle_StartSkill((Battle *)battle, 0, Chara_GetSkill((Actor *)(*(*(int **)((char *)battle + 0xF4))), 0xA, 1, 0));
+    Battle_StartSkill(battle, 0, Chara_GetSkill((Actor *)SideUnits(battle)[0]->actor, 0xA, 1, 0));
 }
 
 inline void Bar(BattleHud *battleHud, bool k, int i, int p)

@@ -196,10 +196,8 @@ void DungeonHud_HideStatus(void)
 
 void DungeonHud_LoadMinimap(void)
 {
-    if ((*(int *)&g_DungeonHud) == 0) {
-        return;
-    }
-    Minimap_Load((MinimapMarks *)((*(int *)&g_DungeonHud) + 336));
+    if (g_DungeonHud)
+        Minimap_Load((MinimapMarks *)&g_DungeonHud->minimapFlags);
 }
 
 void DungeonHud_ShowCounters(void)
@@ -244,9 +242,9 @@ void DungeonHud_ClearLog(void)
 
 void DungeonHud_PlayMotion2(void)
 {
-    if ((*(int *)&g_DungeonHud) != 0) {
-        Mob_Play((Mob *)(*(unsigned int *)((*(int *)&g_DungeonHud) + 0x48)), 0xffffffff, 2, 0);
-        Task_SetEnabled((Task *)(*(int *)&g_DungeonHud), 1);
+    if (g_DungeonHud) {
+        Mob_Play(g_DungeonHud->statusMob, -1, 2, 0);
+        Task_SetEnabled((Task *)g_DungeonHud, 1);
     }
 }
 
@@ -524,10 +522,8 @@ void DungeonHud_ClearMessages(DungeonHud *dungeonHud)
 
 void DungeonHud_DrawMessage(DungeonHud *dungeonHud)
 {
-    if ((g_GameState.flags & GAME_FIELD_ACTIVE) && ((*(int *)((char *)dungeonHud + 0x26A4)) != 0) &&
-        (Event_IsActive() == 0)) {
-        PopupDialog_Draw((PopupDialog *)(void *)((signed char *)dungeonHud + 0x14C0));
-    }
+    if ((g_GameState.flags & GAME_FIELD_ACTIVE) && dungeonHud->state && !Event_IsActive())
+        PopupDialog_Draw((PopupDialog *)dungeonHud->messagePopup);
 }
 
 void DungeonHud_SetMinimapEnemyFlag(DungeonHud *dungeonHud, int a, unsigned char b)

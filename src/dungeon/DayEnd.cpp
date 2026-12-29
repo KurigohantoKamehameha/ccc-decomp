@@ -93,9 +93,8 @@ void DayEnd_OpenedStub(void)
 
 void DayEnd_StartOpen(DayEnd *dayEnd)
 {
-    if (!(dayEnd->step != 0)) {
-        DayEnd_SetState((ScreenState *)((char *)dayEnd + 176), D_089BBBE0, 0);
-    }
+    if (dayEnd->step == 0)
+        DayEnd_SetState((ScreenState *)&dayEnd->state, D_089BBBE0, 0);
 }
 
 void DayEnd_Unload(int p0)

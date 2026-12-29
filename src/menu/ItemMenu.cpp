@@ -79,11 +79,9 @@ int ItemMenu_IsDone(void)
 
 int ItemMenu_IsReady(void)
 {
-    if ((*(int *)&g_ItemMenu) == 0) {
+    if (g_ItemMenu == 0)
         return 0;
-    }
-    int result = ItemMenu_IsState((ScreenState *)((*(int *)&g_ItemMenu) + 2700), ItemMenu_UpdateOpen_method);
-    return result;
+    return ItemMenu_IsState(&g_ItemMenu->state, ItemMenu_UpdateOpen_method);
 }
 
 void ItemMenu_Draw(ItemMenu *itemMenu)
@@ -445,7 +443,8 @@ void ItemMenu_UpdateMain(ItemMenu *menu)
 
 void ItemMenu_StaticInit(void)
 {
-    *((int *)(((signed char *)(&g_ItemMenuText)) + 4)) = (*((int *)(((signed char *)(&g_ItemMenuText)) + 0)) = 0);
+    g_ItemMenuText.data = 0;
+    g_ItemMenuText.size = 0;
 }
 
 extern "C" {

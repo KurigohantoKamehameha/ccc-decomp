@@ -83,17 +83,17 @@ AreaTitle *AreaTitle_Ctor(AreaTitle *title, int index)
     return title;
 }
 
-void AreaTitle_Dtor(AreaTitle *areaTitle, int f)
+void AreaTitle_Dtor(AreaTitle *areaTitle, int flags)
 {
     if (areaTitle) {
-        areaTitle->vtable = (void *)AreaTitle_vtable;
-        Layout_Release((Layout *)((char *)areaTitle + 0x50));
+        areaTitle->vtable = AreaTitle_vtable;
+        Layout_Release(&areaTitle->layout);
         TexBank_Free(0x115);
         ResTable_Remove(0x15);
         LayoutRes_Unload(0x3C);
-        Layout_Delete((Layout *)((char *)areaTitle + 0x50), 2);
+        Layout_Delete(&areaTitle->layout, 2);
         Task_Dtor((Task *)areaTitle, 0);
-        if (f & 1)
+        if (flags & 1)
             Mem_Free(areaTitle);
     }
 }

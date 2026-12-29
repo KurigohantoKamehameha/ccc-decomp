@@ -21,7 +21,7 @@ void CharaPack_ReleaseByCharaId(int id);
 void CharaPack_ReleaseByKind(int id);
 void CharaPack_ReloadByName(const char *name);
 void CharaPack_Request(CharaPackInfo *charaPackInfo);
-void CharaPack_RequestByName(int param_1, int param_2, int param_3);
+void CharaPack_RequestByName(CharaPackInfo *info, int id, int variant);
 void CharaPack_RequestNew(const char *name, int a);
 void CharaPack_ResetAll(void);
 void CharaPack_ResetBySecondaryId(int id);

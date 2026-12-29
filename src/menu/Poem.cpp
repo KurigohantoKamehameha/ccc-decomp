@@ -243,7 +243,8 @@ int Poem_IsDone(void)
 
 void Poem_InitGlobal(void)
 {
-    *((int *)(((signed char *)(&g_PoemPos)) + 4)) = (*((int *)(((signed char *)(&g_PoemPos)) + 0)) = 0);
+    g_PoemPos.data = 0;
+    g_PoemPos.size = 0;
     __record_needed_destruction(&D_08A2962C, (int *)&g_PoemPos);
 }
 

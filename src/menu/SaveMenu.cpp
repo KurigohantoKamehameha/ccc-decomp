@@ -82,14 +82,8 @@ void SaveMenu_Close(void)
 
 void SaveMenu_Start(void)
 {
-    if (g_SaveMenu != 0) {
-        int result = SaveMenu_IsState((ScreenState *)((char *)g_SaveMenu + 332), SaveMenu_UpdateOpen_method);
-        if (result != 0) {
-            if (!(g_SaveMenu->state.phase != 0)) {
-                SaveMenu_SetPhase((ScreenState *)((char *)g_SaveMenu + 332), 1);
-            }
-        }
-    }
+    if (g_SaveMenu && SaveMenu_IsState(&g_SaveMenu->state, SaveMenu_UpdateOpen_method) && g_SaveMenu->state.phase == 0)
+        SaveMenu_SetPhase(&g_SaveMenu->state, 1);
 }
 
 int SaveMenu_IsDone(void)
@@ -99,11 +93,9 @@ int SaveMenu_IsDone(void)
 
 int SaveMenu_IsReady(void)
 {
-    if ((*(int *)&g_SaveMenu) == 0) {
+    if (g_SaveMenu == 0)
         return 0;
-    }
-    int result = SaveMenu_IsState((ScreenState *)((*(int *)&g_SaveMenu) + 332), SaveMenu_UpdateOpen_method);
-    return result;
+    return SaveMenu_IsState(&g_SaveMenu->state, SaveMenu_UpdateOpen_method);
 }
 
 SaveMenu *SaveMenu_Ctor(SaveMenu *screen, int kind, int first, int second)
@@ -148,26 +140,25 @@ SaveMenu *SaveMenu_Ctor(SaveMenu *screen, int kind, int first, int second)
 
 typedef int code();
 
-void SaveMenu_Dtor(int param_1, unsigned int param_2)
+void SaveMenu_Dtor(SaveMenu *menu, int flags)
 {
-    if (param_1 != 0) {
-        *(unsigned char **)(param_1 + 0x44) = (unsigned char *)&SaveMenu_vtable;
-        GameFlagGuard_Restore((unsigned char *)(char *)(param_1 + 0x2ba));
-        if (*(code **)(param_1 + 0x2ac) != (code *)0x0) {
-            (**(code **)(param_1 + 0x2ac))();
-            *(unsigned int *)(param_1 + 0x2ac) = 0;
+    if (menu) {
+        menu->vtable = SaveMenu_vtable;
+        GameFlagGuard_Restore((unsigned char *)menu->flagGuard);
+        if (menu->finishCallback) {
+            menu->finishCallback();
+            menu->finishCallback = 0;
         }
-        GameFlagGuard_Dtor((void *)(param_1 + 0x2ba), 2);
-        PopupDialog_Dtor((PopupDialog *)(param_1 + 0x170), 2);
-        SaveMenuState_Dtor((void *)(param_1 + 0x14c), 2);
-        FileBuf_Dtor(param_1 + 0x140, 2);
-        FadeRect_Dtor((void *)(param_1 + 0x110), 2);
-        Layout_Dtor((Layout *)(int)(Layout *)(param_1 + 0xb0), 2);
-        Layout_Delete((Layout *)(int)(Layout *)(param_1 + 0x50), 2);
-        Task_Dtor((Task *)param_1, 0);
-        if ((param_2 & 1) != 0) {
-            Mem_Free((void *)param_1);
-        }
+        GameFlagGuard_Dtor(menu->flagGuard, 2);
+        PopupDialog_Dtor(&menu->dialog, 2);
+        SaveMenuState_Dtor(&menu->state, 2);
+        FileBuf_Dtor((int)&menu->text, 2);
+        FadeRect_Dtor(&menu->fade, 2);
+        Layout_Dtor(&menu->indicator, 2);
+        Layout_Delete(&menu->layout, 2);
+        Task_Dtor((Task *)menu, 0);
+        if (flags & 1)
+            Mem_Free(menu);
     }
 }
 
@@ -767,10 +758,8 @@ void SaveMenu_UpdateTwoEntryMain(SaveMenu *saveMenu)
 
 void SaveMenu_StaticInit(void)
 {
-    int *new_var;
-    new_var = (int *)&g_SaveMenuText;
-    *((int *)(((signed char *)(&g_SaveMenuText)) + 0)) = 0;
-    *((int *)(((signed char *)new_var) + 4)) = 0;
+    g_SaveMenuText.data = 0;
+    g_SaveMenuText.size = 0;
 }
 
 extern "C" {

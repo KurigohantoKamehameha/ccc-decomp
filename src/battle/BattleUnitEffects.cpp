@@ -1172,31 +1172,26 @@ int BattleUnit_TryAddEffect(
     return 0;
 }
 
-int BattleUnit_StartEffect(BattleUnit *unit, int id, int slot, int target, int mode, int p5)
+int BattleUnit_StartEffect(BattleUnit *unit, int id, int slot, int target, int mode, int cond)
 {
-    if (slot < 0) {
+    if (slot < 0)
         return 0;
-    }
-    int r0 = BattleUnit_CheckCond(unit, p5);
-    if (r0 != 0) {
+    int result = BattleUnit_CheckCond(unit, cond);
+    if (result) {
         BattleUnit_CreateEffect(unit, id, slot, target, mode, 0);
-        int r2 = Effect_NeedsUnitMatrix(id, unit->kind);
-        if (r2 == 0) {
-            return r0;
-        }
-        Model_GetWorldMatrixById((Model *)((char *)unit->actor + 1008), 0, ((char *)&unit->effectMatrix));
-        return r0;
+        if (Effect_NeedsUnitMatrix(id, unit->kind))
+            Model_GetWorldMatrixById((Model *)&((Actor *)unit->actor)->model, 0, unit->effectMatrix);
     }
-    return r0;
+    return result;
 }
 
-int BattleUnit_StartEffectAt(BattleUnit *unit, int id, int b, int c, float x, float y, float z)
+int BattleUnit_StartEffectAt(BattleUnit *unit, int id, int slot, int cond, float x, float y, float z)
 {
-    int result = BattleUnit_CheckCond(unit, c);
+    int result = BattleUnit_CheckCond(unit, cond);
     if (result) {
-        BattleUnit_CreateEffectAt(unit, id, b, 0, x, y, z);
+        BattleUnit_CreateEffectAt(unit, id, slot, 0, x, y, z);
         if (Effect_NeedsUnitMatrix(id, unit->kind))
-            Model_GetWorldMatrixById((Model *)(((char *)unit->actor) + 0x3F0), 0, unit->effectMatrix);
+            Model_GetWorldMatrixById((Model *)&((Actor *)unit->actor)->model, 0, unit->effectMatrix);
     }
     return result;
 }

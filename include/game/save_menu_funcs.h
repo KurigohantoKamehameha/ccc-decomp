@@ -14,7 +14,7 @@ int SaveMenu_CanSaveHere(SaveMenu *menu);
 void SaveMenu_Close(void);
 SaveMenu *SaveMenu_Ctor(SaveMenu *screen, int kind, int first, int second);
 void SaveMenu_Draw(SaveMenu *menu);
-void SaveMenu_Dtor(int param_1, unsigned int param_2);
+void SaveMenu_Dtor(SaveMenu *menu, int flags);
 void SaveMenu_Finish(SaveMenu *menu);
 int SaveMenu_GetDecideMotion(SaveMenu *saveMenu);
 int SaveMenu_HasTwoEntries(SaveMenu *menu);

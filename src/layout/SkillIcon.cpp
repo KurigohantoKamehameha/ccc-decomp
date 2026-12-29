@@ -160,10 +160,8 @@ void SkillIcon_StateNone(void)
 
 void SkillIcon_StaticInit(void)
 {
-    int *new_var;
-    new_var = (int *)(((signed char *)(&g_SkillIconText)) + 0);
-    *((int *)(((signed char *)(&g_SkillIconText)) + 0)) = 0;
-    *((int *)(((signed char *)(&g_SkillIconText)) + 4)) = 0;
+    g_SkillIconText.data = 0;
+    g_SkillIconText.size = 0;
 }
 
 struct O;

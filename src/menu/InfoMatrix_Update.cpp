@@ -193,7 +193,7 @@ void InfoMatrix_Update(InfoMatrix *infoMatrix)
                 int col = c.v;
                 if (i == sb->id)
                     col = Rgba(0x0D, 0x30, 0x48, c.a);
-                const char *t = (const char *)InfoMatrix_GetCharaName((InfoMatrix *)infoMatrix, k);
+                const char *t = (const char *)InfoMatrix_GetCharaName(infoMatrix, k);
                 if (!t)
                     t = (const char *)Chunk_Find(infoMatrix->textRef, 0);
                 Layout_DrawText(&infoMatrix->lB0, &p, &g_InfoMatrixTextSize, t, col, 0, 3);
@@ -274,7 +274,7 @@ void InfoMatrix_Update(InfoMatrix *infoMatrix)
         for (int i = 0; i < 8; i++)
             Hide(&infoMatrix->s1D0[i]);
         for (int i = 0; i < 8; i++) {
-            if (InfoMatrix_IsCharaKnown((InfoMatrix *)infoMatrix, i) == 1)
+            if (InfoMatrix_IsCharaKnown(infoMatrix, i) == 1)
                 Surface_SetResource(&infoMatrix->s1D0[i], g_InfoMatrixCharaImages[i]);
             else
                 Surface_SetResource(&infoMatrix->s1D0[i], 0x13D0071);
@@ -325,8 +325,8 @@ void InfoMatrix_Update(InfoMatrix *infoMatrix)
         Hide(&infoMatrix->sAE0[i]);
     if (infoMatrix->f1300 == 2 && infoMatrix->tab == 0) {
         Color c;
-        if (InfoMatrixEx_SelectAvailableGroup((MenuGroups *)&infoMatrix->current, 4, sb->id) ||
-            InfoMatrixEx_SelectAvailableGroup((MenuGroups *)&infoMatrix->current, 5, sb->id)) {
+        if (InfoMatrixEx_SelectAvailableGroup(&infoMatrix->current, 4, sb->id) ||
+            InfoMatrixEx_SelectAvailableGroup(&infoMatrix->current, 5, sb->id)) {
             Pos2 p(0.0f, 0.0f);
             Layout_GetPartPos(&infoMatrix->lB0, 0x15, &p);
             p.x -= 2.0f;
@@ -338,8 +338,8 @@ void InfoMatrix_Update(InfoMatrix *infoMatrix)
             SetAlpha(&infoMatrix->sAE0[0], d);
         }
         c = Layout_GetPartColorNamed(&infoMatrix->lB0, g_InfoMatrixMtxWiseup01Part);
-        if (InfoMatrixEx_SelectAvailableGroup((MenuGroups *)&infoMatrix->current, 0, sb->id) ||
-            InfoMatrixEx_SelectAvailableGroup((MenuGroups *)&infoMatrix->current, 1, sb->id)) {
+        if (InfoMatrixEx_SelectAvailableGroup(&infoMatrix->current, 0, sb->id) ||
+            InfoMatrixEx_SelectAvailableGroup(&infoMatrix->current, 1, sb->id)) {
             Pos2 p(0.0f, 0.0f);
             Layout_GetPartPos(
                 &infoMatrix->lB0, Layout_FindPart(&infoMatrix->lB0, (int)g_InfoMatrixMtxWiseup01Part), &p);
@@ -351,8 +351,8 @@ void InfoMatrix_Update(InfoMatrix *infoMatrix)
                 d.a = (int)infoMatrix->current.pulse;
             SetAlpha(&infoMatrix->sAE0[1], d);
         }
-        if (InfoMatrixEx_SelectAvailableGroup((MenuGroups *)&infoMatrix->current, 2, sb->id) ||
-            InfoMatrixEx_SelectAvailableGroup((MenuGroups *)&infoMatrix->current, 3, sb->id)) {
+        if (InfoMatrixEx_SelectAvailableGroup(&infoMatrix->current, 2, sb->id) ||
+            InfoMatrixEx_SelectAvailableGroup(&infoMatrix->current, 3, sb->id)) {
             Pos2 p(0.0f, 0.0f);
             Layout_GetPartPos(
                 &infoMatrix->lB0, Layout_FindPart(&infoMatrix->lB0, (int)g_InfoMatrixMtxWiseup01Part), &p);
@@ -363,8 +363,8 @@ void InfoMatrix_Update(InfoMatrix *infoMatrix)
                 d.a = (int)infoMatrix->current.pulse;
             SetAlpha(&infoMatrix->sAE0[2], d);
         }
-        if (InfoMatrixEx_SelectAvailableGroup((MenuGroups *)&infoMatrix->current, 6, sb->id) ||
-            InfoMatrixEx_SelectAvailableGroup((MenuGroups *)&infoMatrix->current, 7, sb->id)) {
+        if (InfoMatrixEx_SelectAvailableGroup(&infoMatrix->current, 6, sb->id) ||
+            InfoMatrixEx_SelectAvailableGroup(&infoMatrix->current, 7, sb->id)) {
             Pos2 p(0.0f, 0.0f);
             Layout_GetPartPos(
                 &infoMatrix->lB0, Layout_FindPart(&infoMatrix->lB0, (int)g_InfoMatrixMtxWiseup01Part), &p);
@@ -376,10 +376,10 @@ void InfoMatrix_Update(InfoMatrix *infoMatrix)
                 d.a = (int)infoMatrix->current.pulse;
             SetAlpha(&infoMatrix->sAE0[3], d);
         }
-        if (InfoMatrixEx_SelectAvailableGroup((MenuGroups *)&infoMatrix->current, 8, sb->id) ||
-            InfoMatrixEx_SelectAvailableGroup((MenuGroups *)&infoMatrix->current, 9, sb->id) ||
-            InfoMatrixEx_SelectAvailableGroup((MenuGroups *)&infoMatrix->current, 10, sb->id) ||
-            InfoMatrixEx_SelectAvailableGroup((MenuGroups *)&infoMatrix->current, 11, sb->id)) {
+        if (InfoMatrixEx_SelectAvailableGroup(&infoMatrix->current, 8, sb->id) ||
+            InfoMatrixEx_SelectAvailableGroup(&infoMatrix->current, 9, sb->id) ||
+            InfoMatrixEx_SelectAvailableGroup(&infoMatrix->current, 10, sb->id) ||
+            InfoMatrixEx_SelectAvailableGroup(&infoMatrix->current, 11, sb->id)) {
             Pos2 p(0.0f, 0.0f);
             Layout_GetPartPos(
                 &infoMatrix->lB0, Layout_FindPart(&infoMatrix->lB0, (int)g_InfoMatrixMtxWiseup01Part), &p);
@@ -394,7 +394,7 @@ void InfoMatrix_Update(InfoMatrix *infoMatrix)
         Pos2 off(-2.0f, 1.0f);
         Pos2 arr[3];
         c = Layout_GetPartColor(&infoMatrix->lB0, 0x1A);
-        if (InfoMatrixEx_SelectAvailableGroup((MenuGroups *)&infoMatrix->current, 16, sb->id)) {
+        if (InfoMatrixEx_SelectAvailableGroup(&infoMatrix->current, 16, sb->id)) {
             Pos2 p(0.0f, 0.0f);
             Layout_GetPartPos(&infoMatrix->lB0, 0x1A, &p);
             p += off;
@@ -405,7 +405,7 @@ void InfoMatrix_Update(InfoMatrix *infoMatrix)
                 d.a = (int)infoMatrix->current.pulse;
             SetAlpha(&infoMatrix->sAE0[5], d);
         }
-        if (InfoMatrixEx_SelectAvailableGroup((MenuGroups *)&infoMatrix->current, 17, sb->id)) {
+        if (InfoMatrixEx_SelectAvailableGroup(&infoMatrix->current, 17, sb->id)) {
             Pos2 p(0.0f, 0.0f);
             Layout_GetPartPos(&infoMatrix->lB0, 0x1A, &p);
             p.x += 57.0f;
@@ -417,7 +417,7 @@ void InfoMatrix_Update(InfoMatrix *infoMatrix)
                 d.a = (int)infoMatrix->current.pulse;
             SetAlpha(&infoMatrix->sAE0[6], d);
         }
-        if (InfoMatrixEx_SelectAvailableGroup((MenuGroups *)&infoMatrix->current, 18, sb->id)) {
+        if (InfoMatrixEx_SelectAvailableGroup(&infoMatrix->current, 18, sb->id)) {
             Pos2 p(0.0f, 0.0f);
             Layout_GetPartPos(&infoMatrix->lB0, 0x1A, &p);
             p.x += 114.0f;
@@ -429,7 +429,7 @@ void InfoMatrix_Update(InfoMatrix *infoMatrix)
                 d.a = (int)infoMatrix->current.pulse;
             SetAlpha(&infoMatrix->sAE0[7], d);
         }
-        if (InfoMatrixEx_SelectAvailableGroup((MenuGroups *)&infoMatrix->current, 19, sb->id)) {
+        if (InfoMatrixEx_SelectAvailableGroup(&infoMatrix->current, 19, sb->id)) {
             Pos2 p(0.0f, 0.0f);
             Layout_GetPartPos(&infoMatrix->lB0, 0x1A, &p);
             p.x += 171.0f;
@@ -441,7 +441,7 @@ void InfoMatrix_Update(InfoMatrix *infoMatrix)
                 d.a = (int)infoMatrix->current.pulse;
             SetAlpha(&infoMatrix->sAE0[8], d);
         }
-        if (InfoMatrixEx_SelectAvailableGroup((MenuGroups *)&infoMatrix->current, 20, sb->id)) {
+        if (InfoMatrixEx_SelectAvailableGroup(&infoMatrix->current, 20, sb->id)) {
             Pos2 p(0.0f, 0.0f);
             Layout_GetPartPos(&infoMatrix->lB0, 0x1A, &p);
             p.x += 228.0f;
@@ -457,9 +457,9 @@ void InfoMatrix_Update(InfoMatrix *infoMatrix)
             arr[i].x = arr[i].y = 0.0f;
             int n = 0x30;
             if (InfoMatrix_CheckRule((MenuGroupData *)infoMatrix->rules, 0x15 + i * 2, sb->id) == 1)
-                n = InfoMatrix_GetEntryState((signed char *)infoMatrix, i);
+                n = InfoMatrix_GetEntryState((InfoMatrix *)((signed char *)infoMatrix), i);
             else if (InfoMatrix_CheckRule((MenuGroupData *)infoMatrix->rules, 0x16 + i * 2, sb->id) == 1)
-                n = InfoMatrix_GetEntryState((signed char *)infoMatrix, i);
+                n = InfoMatrix_GetEntryState((InfoMatrix *)((signed char *)infoMatrix), i);
             int a = -1;
             int b = 0;
             if (InfoMatrix_GetNameImage((int)infoMatrix, n, &a, &b))
@@ -468,7 +468,7 @@ void InfoMatrix_Update(InfoMatrix *infoMatrix)
         Pos2 pos(0.0f, 0.0f);
         Layout_GetPartPos(&infoMatrix->lB0, Layout_FindPart(&infoMatrix->lB0, (int)g_InfoMatrixMtxSkill00Part), &pos);
         c = Layout_GetPartColorNamed(&infoMatrix->lB0, g_InfoMatrixMtxSkill00Part);
-        if (InfoMatrixEx_SelectAvailableGroup((MenuGroups *)&infoMatrix->current, 21, sb->id)) {
+        if (InfoMatrixEx_SelectAvailableGroup(&infoMatrix->current, 21, sb->id)) {
             Pos2 p(pos);
             Show(&infoMatrix->sAE0[10]);
             (*(Pos2 *)&infoMatrix->sAE0[10].pos) = p;
@@ -476,7 +476,7 @@ void InfoMatrix_Update(InfoMatrix *infoMatrix)
             if (d.a >= 0xFF)
                 d.a = (int)infoMatrix->current.pulse;
             SetAlpha(&infoMatrix->sAE0[10], d);
-        } else if (InfoMatrixEx_SelectAvailableGroup((MenuGroups *)&infoMatrix->current, 22, sb->id)) {
+        } else if (InfoMatrixEx_SelectAvailableGroup(&infoMatrix->current, 22, sb->id)) {
             Pos2 p(pos);
             Show(&infoMatrix->sAE0[10]);
             (*(Pos2 *)&infoMatrix->sAE0[10].pos) = p;
@@ -485,7 +485,7 @@ void InfoMatrix_Update(InfoMatrix *infoMatrix)
                 d.a = (int)infoMatrix->current.pulse;
             SetAlpha(&infoMatrix->sAE0[10], d);
         }
-        if (InfoMatrixEx_SelectAvailableGroup((MenuGroups *)&infoMatrix->current, 23, sb->id)) {
+        if (InfoMatrixEx_SelectAvailableGroup(&infoMatrix->current, 23, sb->id)) {
             Pos2 p(pos);
             p += arr[0];
             Show(&infoMatrix->sAE0[11]);
@@ -494,7 +494,7 @@ void InfoMatrix_Update(InfoMatrix *infoMatrix)
             if (d.a >= 0xFF)
                 d.a = (int)infoMatrix->current.pulse;
             SetAlpha(&infoMatrix->sAE0[11], d);
-        } else if (InfoMatrixEx_SelectAvailableGroup((MenuGroups *)&infoMatrix->current, 24, sb->id)) {
+        } else if (InfoMatrixEx_SelectAvailableGroup(&infoMatrix->current, 24, sb->id)) {
             Pos2 p(pos);
             p += arr[0];
             Show(&infoMatrix->sAE0[11]);
@@ -504,7 +504,7 @@ void InfoMatrix_Update(InfoMatrix *infoMatrix)
                 d.a = (int)infoMatrix->current.pulse;
             SetAlpha(&infoMatrix->sAE0[11], d);
         }
-        if (InfoMatrixEx_SelectAvailableGroup((MenuGroups *)&infoMatrix->current, 25, sb->id)) {
+        if (InfoMatrixEx_SelectAvailableGroup(&infoMatrix->current, 25, sb->id)) {
             Pos2 p(pos);
             p += arr[0];
             p += arr[1];
@@ -514,7 +514,7 @@ void InfoMatrix_Update(InfoMatrix *infoMatrix)
             if (d.a >= 0xFF)
                 d.a = (int)infoMatrix->current.pulse;
             SetAlpha(&infoMatrix->sAE0[12], d);
-        } else if (InfoMatrixEx_SelectAvailableGroup((MenuGroups *)&infoMatrix->current, 26, sb->id)) {
+        } else if (InfoMatrixEx_SelectAvailableGroup(&infoMatrix->current, 26, sb->id)) {
             Pos2 p(pos);
             p += arr[0];
             p += arr[1];
@@ -585,9 +585,9 @@ void InfoMatrix_Update(InfoMatrix *infoMatrix)
         for (int i = 0; i < 3; i++) {
             int n = 0x30;
             if (InfoMatrix_CheckRule((MenuGroupData *)infoMatrix->rules, 0x15 + i * 2, sc->id) == 1)
-                n = InfoMatrix_GetEntryState((signed char *)infoMatrix, i);
+                n = InfoMatrix_GetEntryState((InfoMatrix *)((signed char *)infoMatrix), i);
             else if (InfoMatrix_CheckRule((MenuGroupData *)infoMatrix->rules, 0x16 + i * 2, sc->id) == 1)
-                n = InfoMatrix_GetEntryState((signed char *)infoMatrix, i);
+                n = InfoMatrix_GetEntryState((InfoMatrix *)((signed char *)infoMatrix), i);
             int a = -1;
             int b = 0;
             if (InfoMatrix_GetNameImage((int)infoMatrix, n, &a, &b)) {

@@ -1,14 +1,16 @@
+#include "game/event_file.h"
 #include "game/event_picture_funcs.h"
 #include "game/mem_funcs.h"
 #include "game/surface_funcs.h"
 
-void *EventPicture_Ctor(void *arg0)
+void *EventPicture_Ctor(void *memory)
 {
-    (*(int *)((char *)arg0 + 0)) = -1;
-    Surface_Ctor((Surface *)(void *)((signed char *)arg0 + 0x10));
-    (*(int *)((char *)arg0 + 0x60)) = -1;
-    (*(signed char *)((char *)arg0 + 0x64)) = 0;
-    return arg0;
+    EventPicture *picture = (EventPicture *)memory;
+    picture->bank = -1;
+    Surface_Ctor(&picture->surface);
+    picture->id = -1;
+    picture->negatePriority = 0;
+    return picture;
 }
 
 void EventPicture_Dtor(int arg0, int arg1)

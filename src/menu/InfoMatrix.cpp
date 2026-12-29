@@ -639,35 +639,27 @@ void InfoMatrix_SetTabImages(InfoMatrix *matrix)
     }
 }
 
-unsigned int InfoMatrix_IsCharaKnown(InfoMatrix *infoMatrix, unsigned int param_2)
+unsigned int InfoMatrix_IsCharaKnown(InfoMatrix *matrix, unsigned int chara)
 {
-    int iVar1;
-    int iVar2;
-    int local_40[12];
-
-    local_40[0] = -1;
-    local_40[1] = 0xffffffff;
-    local_40[2] = 0xffffffff;
-    local_40[3] = 0xffffffff;
-    local_40[4] = 0xffffffff;
-    local_40[5] = 0xffffffff;
-    local_40[6] = 0xffffffff;
-    local_40[7] = 0xffffffff;
-    local_40[8] = 0xffffffff;
-    local_40[9] = 0xffffffff;
-    local_40[10] = 0xffffffff;
-    local_40[0xb] = 0xffffffff;
-    iVar1 = InfoMatPop_GetFlagTables(param_2, (unsigned int *)local_40, (unsigned int *)(local_40 + 6));
-    if (iVar1 != 0) {
-        iVar2 = local_40[0] + -1;
-        iVar1 = Flag_Get(local_40[0]);
-        if (iVar1 != 0) {
+    int flags[12];
+    flags[0] = -1;
+    flags[1] = -1;
+    flags[2] = -1;
+    flags[3] = -1;
+    flags[4] = -1;
+    flags[5] = -1;
+    flags[6] = -1;
+    flags[7] = -1;
+    flags[8] = -1;
+    flags[9] = -1;
+    flags[10] = -1;
+    flags[11] = -1;
+    if (InfoMatPop_GetFlagTables(chara, (unsigned int *)flags, (unsigned int *)&flags[6])) {
+        int hiddenFlag = flags[0] - 1;
+        if (Flag_Get(flags[0]))
             return 1;
-        }
-        iVar1 = Flag_Get(iVar2);
-        if (iVar1 != 0) {
+        if (Flag_Get(hiddenFlag))
             return 1;
-        }
     }
     return 0;
 }
@@ -677,48 +669,38 @@ int InfoMatrix_GetRulesId(InfoMatrix *infoMatrix, int p1)
     return p1;
 }
 
-unsigned int InfoMatrix_GetCharaName(InfoMatrix *matrix, int param_2)
+unsigned int InfoMatrix_GetCharaName(InfoMatrix *matrix, int chara)
 {
-    int iVar1;
-    int iVar2;
-    unsigned int uVar3;
-    int local_50[12];
-    local_50[0] = -1;
-    local_50[1] = 0xffffffff;
-    local_50[2] = 0xffffffff;
-    local_50[3] = 0xffffffff;
-    local_50[4] = 0xffffffff;
-    local_50[5] = 0xffffffff;
-    local_50[6] = 0xffffffff;
-    local_50[7] = 0xffffffff;
-    local_50[8] = 0xffffffff;
-    local_50[9] = 0xffffffff;
-    local_50[10] = 0xffffffff;
-    local_50[0xb] = 0xffffffff;
-    uVar3 = 0;
-    iVar1 = InfoMatPop_GetFlagTables(param_2, (unsigned int *)local_50, (unsigned int *)(local_50 + 6));
-    if (iVar1 != 0) {
-        iVar2 = local_50[0] + (-1);
-        iVar1 = Flag_Get(local_50[0]);
-        if (!(iVar1 == 0)) {
-            uVar3 = (unsigned int)Chunk_Find((int *)&matrix->text, (param_2 * 2) + 1);
-        } else {
-            iVar1 = Flag_Get(iVar2);
-            if (iVar1 != 0) {
-                uVar3 = (unsigned int)Chunk_Find((int *)&matrix->text, param_2 * 2);
-            }
-        }
+    int flags[12];
+    flags[0] = -1;
+    flags[1] = -1;
+    flags[2] = -1;
+    flags[3] = -1;
+    flags[4] = -1;
+    flags[5] = -1;
+    flags[6] = -1;
+    flags[7] = -1;
+    flags[8] = -1;
+    flags[9] = -1;
+    flags[10] = -1;
+    flags[11] = -1;
+    unsigned int name = 0;
+    if (InfoMatPop_GetFlagTables(chara, (unsigned int *)flags, (unsigned int *)&flags[6])) {
+        int hiddenFlag = flags[0] - 1;
+        if (Flag_Get(flags[0]))
+            name = (unsigned int)Chunk_Find((int *)&matrix->text, chara * 2 + 1);
+        else if (Flag_Get(hiddenFlag))
+            name = (unsigned int)Chunk_Find((int *)&matrix->text, chara * 2);
     }
-    return uVar3;
+    return name;
 }
 
-int InfoMatrix_GetEntryState(signed char *matrix, int sub)
+int InfoMatrix_GetEntryState(InfoMatrix *matrix, int sub)
 {
-    if ((sub < 0) || (sub >= 3)) {
+    if (sub < 0 || sub >= 3)
         return 0x30;
-    }
-    return InfoMatrix_GetIdEntryState(
-        (InfoMatrix *)matrix, InfoMatPop_IndexToId((*(int *)((char *)matrix + 0x1224))), sub);
+    InfoMatrixParams *params = &matrix->params;
+    return InfoMatrix_GetIdEntryState(matrix, InfoMatPop_IndexToId(*(int *)params), sub);
 }
 
 int InfoMatrix_GetCurrentText(void *sArg)
