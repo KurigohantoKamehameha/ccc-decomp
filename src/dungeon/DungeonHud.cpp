@@ -1,3 +1,4 @@
+#include "game/mob_layout.h"
 #include "game/shop.h"
 #include "game/mob_part.h"
 #include "game/array_funcs.h"
@@ -406,17 +407,17 @@ void *DungeonHud_Ctor(void *o)
     return ((Obj *)o);
 }
 
-void DungeonHud_Dtor(DungeonHud *dungeonHud, int f)
+void DungeonHud_Dtor(DungeonHud *dungeonHud, int flags)
 {
     if (dungeonHud) {
-        dungeonHud->vtable = (void *)DungeonHud_vtable;
-        FileBuf_Release((FileBuffer *)((char *)dungeonHud + 0x164));
-        Minimap_Release((MinimapMarks *)((char *)dungeonHud + 0x150));
-        PopupDialog_Dtor((PopupDialog *)((char *)dungeonHud + 0x14C0), 2);
-        FileBuf_Dtor((int)((char *)dungeonHud + 0x164), 2);
-        __vec_delete(((char *)dungeonHud + 0x60), 3, 0x50, Surface_Dtor, 0, 0);
+        dungeonHud->vtable = DungeonHud_vtable;
+        FileBuf_Release((FileBuffer *)&dungeonHud->text);
+        Minimap_Release((MinimapMarks *)&dungeonHud->minimapFlags);
+        PopupDialog_Dtor((PopupDialog *)dungeonHud->messagePopup, 2);
+        FileBuf_Dtor((int)&dungeonHud->text, 2);
+        __vec_delete(dungeonHud->items, 3, sizeof(Surface), (void *)Surface_Dtor, 0, 0);
         Task_Dtor((Task *)dungeonHud, 0);
-        if (f & 1)
+        if (flags & 1)
             Mem_Free(dungeonHud);
     }
 }
@@ -509,16 +510,16 @@ void DungeonHud_UpdateMessage(DungeonHud *dungeonHud)
         PopupDialog_Update((SvtSelect *)dungeonHud->messagePopup);
 }
 
-void DungeonHud_ClearMessages(void *arg0)
+void DungeonHud_ClearMessages(DungeonHud *dungeonHud)
 {
-    (*(int *)((char *)arg0 + 0x2694)) = 0;
-    (*(int *)((char *)arg0 + 0x2698)) = 0;
-    (*(int *)((char *)arg0 + 0x26A4)) = 0;
-    (*(int *)((char *)arg0 + 0x269C)) = 0;
-    (*(int *)((char *)arg0 + 0x26A8)) = 0;
-    (*(int *)((char *)arg0 + 0x26AC)) = 0;
-    (*(int *)((char *)arg0 + 0x2690)) = -1;
-    PopupDialog_Close((PopupDialog *)(void *)((signed char *)arg0 + 0x14C0));
+    dungeonHud->messageWrite = 0;
+    dungeonHud->messageTimer = 0;
+    dungeonHud->state = 0;
+    dungeonHud->messageCount = 0;
+    dungeonHud->f26A8 = 0;
+    dungeonHud->messageSide = 0;
+    dungeonHud->currentMessageId = -1;
+    PopupDialog_Close((PopupDialog *)dungeonHud->messagePopup);
 }
 
 void DungeonHud_DrawMessage(DungeonHud *dungeonHud)
@@ -659,58 +660,23 @@ void DungeonHud_SetupLayout(void *s)
     Task_SetEnabled((Task *)((DungeonHud *)s), 0);
 }
 
+#define Rate(value, max) (max <= 0 ? 0.0f : (float)value / (float)max)
+
 void DungeonHud_UpdateGauges(DungeonHud *dungeonHud)
 {
-    float var_f13;
-    float var_f13_2;
-    float var_f13_3;
-    void *temp_a1;
-    void *temp_a3;
-    temp_a1 = *((void **)(((signed char *)(*((void **)(((signed char *)dungeonHud) + 0x48)))) + 4));
-    temp_a3 = *((void **)(((signed char *)temp_a1) + 0x50));
-    if ((*((int *)(((signed char *)(&g_Save)) + 0xEF8))) <= 0) {
-        var_f13 = 0.0f;
-    } else {
-        var_f13 = ((float)(*((int *)(((signed char *)(&g_Save)) + 0xF00)))) /
-                  ((float)(*((int *)(((signed char *)(&g_Save)) + 0xEF8))));
+    MobKey *keys = (MobKey *)((MobLayout *)dungeonHud->statusMob->layout)->keys;
+    float rate;
+    rate = Rate(g_Save.servantHp, g_Save.servantMaxHp);
+    ((MobLayout *)dungeonHud->statusMob->layout)->parts[8].scaleX = rate * 100.0f;
+    keys[8].scaleX = keys[8].scaleX * rate;
+    if (g_Save.servantMaxMp != 0) {
+        float mpRate = Rate(g_Save.servantMp, g_Save.servantMaxMp);
+        ((MobLayout *)dungeonHud->statusMob->layout)->parts[9].scaleX = mpRate * 100.0f;
+        keys[9].scaleX *= mpRate;
     }
-    *((float *)(((signed char *)(*(
-                    (void **)(((signed char *)(*((
-                                  void **)(((signed char *)(*((void **)(((signed char *)dungeonHud) + 0x48)))) + 4)))) +
-                              0x88)))) +
-                0xF94)) = (float)(var_f13 * 100.0f);
-    *((float *)(((signed char *)temp_a3) + 0x1AC)) =
-        (float)((*((float *)(((signed char *)temp_a3) + 0x1AC))) * var_f13);
-    if ((*((int *)(((signed char *)(&g_Save)) + 0xEFC))) != 0) {
-        if ((*((int *)(((signed char *)(&g_Save)) + 0xEFC))) <= 0) {
-            var_f13_2 = 0.0f;
-        } else {
-            var_f13_2 = ((float)(*((int *)(((signed char *)(&g_Save)) + 0xF04)))) /
-                        ((float)(*((int *)(((signed char *)(&g_Save)) + 0xEFC))));
-        }
-        *((float *)(((signed char *)(*(
-                        (void **)(((signed char *)(*(
-                                      (void **)(((signed char *)(*((void **)(((signed char *)dungeonHud) + 0x48)))) +
-                                                4)))) +
-                                  0x88)))) +
-                    0x1174)) = (float)(var_f13_2 * 100.0f);
-        *((float *)(((signed char *)temp_a3) + 0x1E0)) =
-            (float)((*((float *)(((signed char *)temp_a3) + 0x1E0))) * var_f13_2);
-    }
-    if ((*((short *)(((signed char *)(&g_Save)) + 0xCD6))) != 0) {
-        if ((*((short *)(((signed char *)(&g_Save)) + 0xCD6))) <= 0) {
-            var_f13_3 = 0.0f;
-        } else {
-            var_f13_3 = ((float)(*((short *)(((signed char *)(&g_Save)) + 0xCD8)))) /
-                        ((float)(*((short *)(((signed char *)(&g_Save)) + 0xCD6))));
-        }
-        *((float *)(((signed char *)(*(
-                        (void **)(((signed char *)(*(
-                                      (void **)(((signed char *)(*((void **)(((signed char *)dungeonHud) + 0x48)))) +
-                                                4)))) +
-                                  0x88)))) +
-                    0x1354)) = (float)(var_f13_3 * 100.0f);
-        *((float *)(((signed char *)temp_a3) + 0x214)) =
-            (float)((*((float *)(((signed char *)temp_a3) + 0x214))) * var_f13_3);
+    if (g_Save.masterMaxMp != 0) {
+        float masterRate = Rate(g_Save.masterMp, g_Save.masterMaxMp);
+        ((MobLayout *)dungeonHud->statusMob->layout)->parts[10].scaleX = masterRate * 100.0f;
+        keys[10].scaleX *= masterRate;
     }
 }

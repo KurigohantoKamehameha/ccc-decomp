@@ -1,3 +1,4 @@
+#include "game/mob_layout.h"
 #include "game/dialog_box_funcs.h"
 #include "game/dialog_globals.h"
 #include "game/layout_funcs.h"
@@ -68,28 +69,24 @@ void DialogBox_SetOutline(int x)
     g_DialogOutline = x;
 }
 
-void DialogBox_SetFrameLayer(int param_1)
+void DialogBox_SetFrameLayer(int layer)
 {
-    int iVar1;
-    g_DialogWindowLayer = param_1;
-    if (param_1 <= (1 - 1)) {
-        iVar1 = (int)LayoutRes_Get(0x34, 0);
-        if (iVar1 != 0) {
-            *((unsigned int *)(iVar1 + 0xd0)) = 0;
-        }
-        iVar1 = (int)LayoutRes_Get(0x35, 0);
-        if (iVar1 != 0) {
-            *((unsigned int *)(iVar1 + 0xd0)) = 0;
-        }
+    MobLayout *layout;
+    g_DialogWindowLayer = layer;
+    if (layer <= 0) {
+        layout = (MobLayout *)LayoutRes_Get(0x34, 0);
+        if (layout)
+            layout->layer = 0;
+        layout = (MobLayout *)LayoutRes_Get(0x35, 0);
+        if (layout)
+            layout->layer = 0;
     } else {
-        iVar1 = (int)LayoutRes_Get(0x34, 1);
-        if (iVar1 != 0) {
-            *((int *)(iVar1 + 0xd0)) = param_1;
-        }
-        iVar1 = (int)LayoutRes_Get(0x35, 1);
-        if (iVar1 != 0) {
-            *((int *)(iVar1 + 0xd0)) = param_1;
-        }
+        layout = (MobLayout *)LayoutRes_Get(0x34, 1);
+        if (layout)
+            layout->layer = layer;
+        layout = (MobLayout *)LayoutRes_Get(0x35, 1);
+        if (layout)
+            layout->layer = layer;
     }
 }
 

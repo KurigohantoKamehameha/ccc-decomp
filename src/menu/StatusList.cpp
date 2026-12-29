@@ -46,22 +46,15 @@ void StatusList_Remove(int p0)
     FixedPool_Return((char *)g_StatusPool, (FileTask *)p0);
 }
 
-void StatusList_RemoveByKey(int arg0)
+void StatusList_RemoveByKey(int kind)
 {
-    int *temp_a0;
-    void *var_s1;
-
-    if (g_StatusPool != 0) {
-        var_s1 = (*(void **)((char *)(&g_StatusList) + 4));
-        if (var_s1 != &g_StatusList) {
-            do {
-                temp_a0 = (*(int **)((char *)var_s1 + 0));
-                var_s1 = (*(void **)((char *)var_s1 + 4));
-                if (*temp_a0 == arg0) {
-                    StatusList_Remove((int)temp_a0);
-                }
-            } while (var_s1 != &g_StatusList);
-        }
+    if (g_StatusPool == 0)
+        return;
+    for (DListNode *node = g_StatusList.next; node != &g_StatusList;) {
+        FieldStatus *status = (FieldStatus *)node->data;
+        node = node->next;
+        if (status->kind == kind)
+            StatusList_Remove((int)status);
     }
 }
 
@@ -102,52 +95,33 @@ inline void *inline_fn()
 
 int StatusList_GetFlags(void)
 {
-    int temp_s0;
-    int temp_v0;
-    int var_s1;
-    int var_s2;
-    void *temp_a2;
-    void *var_a0;
-    var_s1 = 0;
-    if ((*((int *)(((signed char *)(&g_GameState)) + 4))) & 0x40) {
-        temp_s0 = (int)Actor_GetAt(0);
-        if (g_StatusPool != 0) {
-            var_a0 = inline_fn();
-            if (var_a0 != (&g_StatusList)) {
-                do {
-                    temp_a2 = *((void **)(((signed char *)var_a0) + 0));
-                    var_a0 = *((void **)(((signed char *)var_a0) + 4));
-                    var_s1 |= *((int *)(((signed char *)temp_a2) + 0xC));
-                } while (var_a0 != (&g_StatusList));
+    int flags = 0;
+    if (g_GameState.flags & 0x40) {
+        Actor *master = Actor_GetAt(0);
+        if (g_StatusPool) {
+            for (DListNode *node = g_StatusList.next; node != &g_StatusList;) {
+                FieldStatus *status = (FieldStatus *)node->data;
+                node = node->next;
+                flags |= status->flags;
             }
         }
-        var_s2 = 0;
-        if (temp_s0 != 0) {
-            do {
-                temp_v0 = SkillData_Get12(Master_GetEquipSkill((Actor *)temp_s0, var_s2, 2));
-                switch (temp_v0) {
-                    // The dead checks in this switch are needed for the match
-                    if (1) {
-                    case 0x6A:
-                        var_s1 |= 0x40;
-                        break;
-
-                        if (var_s2) {
-                        }
-                    case 0x6C:
-                        var_s1 |= 0x100;
-                        break;
-                    }
+        if (master) {
+            for (int i = 0; i < 2; i++) {
+                switch (SkillData_Get12(Master_GetEquipSkill(master, i, 2))) {
+                case 0x6A:
+                    flags |= 0x40;
+                    break;
                 case 0x6B:
-                    var_s1 |= 0x80;
+                    flags |= 0x80;
+                    break;
+                case 0x6C:
+                    flags |= 0x100;
                     break;
                 }
-
-                var_s2 += 1;
-            } while (var_s2 < 2);
+            }
         }
     }
-    return var_s1;
+    return flags;
 }
 
 inline void Se(int id, bool f = false)

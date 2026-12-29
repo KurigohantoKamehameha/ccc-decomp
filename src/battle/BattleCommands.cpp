@@ -22,17 +22,14 @@
 
 int Battle_UpdateCmdInput(Battle *battle)
 {
-    int var_s1;
-
     battle->phase = 4;
-    var_s1 = 0;
-    if (BattleHud_IsCmdPanelReady(battle->hud) != 0) {
-        var_s1 = Battle_UpdateCmdSelect(battle);
-        if ((var_s1 != 0) && (BattleEffect_IsCommonLoaded() == 0)) {
-            var_s1 = 0;
-        }
+    int done = 0;
+    if (BattleHud_IsCmdPanelReady(battle->hud)) {
+        done = Battle_UpdateCmdSelect(battle);
+        if (done && !BattleEffect_IsCommonLoaded())
+            done = 0;
     }
-    return var_s1;
+    return done;
 }
 
 int Battle_GetCmdMpCost(Battle *battle, int side, int slot)
@@ -554,16 +551,13 @@ void Battle_ResolveFoeCmd(Battle *, int *foe, BattleCmds *cmds, int i)
     }
 }
 
-int Battle_IsThirdInChain(int arg0, int arg1)
+int Battle_IsThirdInChain(Battle *battle, int side)
 {
-    int new_var;
-    int var_a0;
-    var_a0 = (*((int *)(((signed char *)(arg0 + (arg1 * 0x10C))) + 0x1D4))) - 1;
-    new_var = 0;
-    if (var_a0 < new_var) {
-        var_a0 = new_var;
-    }
-    return (var_a0 % 3) >= 2;
+    int index = battle->side[side].chainCount - 1;
+    int first = 0;
+    if (index < first)
+        index = first;
+    return index % 3 >= 2;
 }
 
 int Battle_HasHouguCmd(int index, unsigned char includeUsed)
@@ -770,7 +764,7 @@ void Battle_JudgeNextCmds(Battle *battle)
     int i = 0;
     int *cmds = battle->actions;
     for (; i < 2; i += 1) {
-        if (Battle_IsThirdInChain((int)battle, i))
+        if (Battle_IsThirdInChain((Battle *)battle, i))
             return;
         if (At2(cmds, battle->actionIdx) == 7)
             return;

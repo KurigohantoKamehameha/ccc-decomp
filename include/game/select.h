@@ -14,6 +14,7 @@ typedef struct Select {
     int targetRow;
     int row;
     int previousRow;
+    char padBC[0x4];
 } Select;
 
 #endif

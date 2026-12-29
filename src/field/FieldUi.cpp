@@ -20,7 +20,7 @@ void FieldUi_Show(void)
         } else {
             DungeonHud_Hide();
             if (timeIcon != 0) {
-                TimeIcon_Show(timeIcon);
+                TimeIcon_Show((TimeIcon *)timeIcon);
             }
         }
     }
@@ -35,7 +35,7 @@ void FieldUi_Enable(void)
         } else {
             void *timeIcon = (void *)TimeIcon_Get();
             if (timeIcon)
-                TimeIcon_Show((int)timeIcon);
+                TimeIcon_Show((TimeIcon *)timeIcon);
         }
     }
 }
@@ -50,7 +50,7 @@ void FieldUi_Disable(unsigned char immediate)
             void *timeIcon = (void *)TimeIcon_Get();
             if (timeIcon) {
                 if (immediate)
-                    TimeIcon_HideNow((int)timeIcon);
+                    TimeIcon_HideNow((TimeIcon *)timeIcon);
                 else
                     TimeIcon_Hide((TimeIcon *)timeIcon);
             }

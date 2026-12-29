@@ -51,7 +51,9 @@ typedef struct EquipMenu {
     int savedRow;
     int repeatDelay;
     unsigned char finished;
-    char padB01[0xF];
+    char padB01[0x3];
+    int fB04;
+    char padB08[0x8];
 } EquipMenu;
 
 #endif

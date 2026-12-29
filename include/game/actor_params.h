@@ -7,7 +7,8 @@ typedef struct EquipSlot {
 
 typedef struct MasterParam {
     short id, level;
-    char pad4[0x6];
+    short baseMp;
+    char pad6[0x4];
     EquipSlot equips[2];
     short maxMp, mp;
 } MasterParam;

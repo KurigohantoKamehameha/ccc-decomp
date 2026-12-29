@@ -1,3 +1,4 @@
+#include "game/field_scene.h"
 #include "game/skill_icon.h"
 #include "game/field_funcs.h"
 #include "game/game_ui_funcs.h"
@@ -62,29 +63,23 @@ void SkillIcon_RequestFromDialog(SkillIcon *icon)
 
 void SkillIcon_Update(SkillIcon *icon)
 {
-    unsigned int temp_a0;
-    int temp_v0;
-    Layout *temp_s1;
-    SkillIcon_CallState((void *)((char *)&icon->state), icon);
-    temp_s1 = (Layout *)((char *)&icon->layout);
-    if (Layout_IsMotionStopAt(temp_s1, 9) != 0) {
-        Layout_TryPlayMotion(temp_s1, 0xB, 0, 0);
-    }
-    temp_v0 = Field_Get();
-    if (temp_v0 != 0) {
-        if ((*((unsigned char *)(((signed char *)temp_v0) + 0x1F1))) != 0) {
+    SkillIcon_CallState(&icon->state, icon);
+    Layout *layout = &icon->layout;
+    if (Layout_IsMotionStopAt(layout, 9))
+        Layout_TryPlayMotion(layout, 0xB, 0, 0);
+    FieldScene *field = (FieldScene *)Field_Get();
+    if (field) {
+        if (field->padToggle)
             SkillIcon_FieldShow(icon);
-        } else {
+        else
             SkillIcon_FieldHide(icon);
-        }
     }
-    temp_a0 = icon->flags;
-    if ((temp_a0 & 0x20) || (temp_a0 & 8)) {
+    unsigned int flags = icon->flags;
+    if ((flags & 0x20) || (flags & 8))
         SkillIcon_PlayIn(icon);
-    } else if ((temp_a0 & 0x10) || (temp_a0 & 0x40)) {
+    else if ((flags & 0x10) || (flags & 0x40))
         SkillIcon_PlayOut(icon);
-    }
-    Layout_Update(temp_s1);
+    Layout_Update(layout);
 }
 
 void SkillIcon_Draw(SkillIcon *icon)
@@ -110,32 +105,18 @@ void SkillIcon_Draw(SkillIcon *icon)
     icon->flags &= 8;
 }
 
-void SkillIcon_PlayIn(void *arg0)
+void SkillIcon_PlayIn(SkillIcon *icon)
 {
-    int temp_a1;
-    signed char *new_var2;
-    int new_var;
-    void *temp_s0;
-    temp_a1 = *((int *)(((signed char *)arg0) - -0x58));
-    new_var = temp_a1;
-    if (new_var != 9) {
-        new_var2 = (signed char *)arg0;
-        ;
-        if (new_var != 0xB) {
-            Layout_ClearFlags((Layout *)(void *)(new_var2 + 0x50), g_LayoutHidden);
-            Layout_PlayMotion((Layout *)(void *)(new_var2 + 0x50), 9, 1, 0);
-        }
+    if (icon->layout.motion != 9 && icon->layout.motion != 0xB) {
+        Layout_ClearFlags(&icon->layout, g_LayoutHidden);
+        Layout_PlayMotion(&icon->layout, 9, 1, 0);
     }
 }
 
 void SkillIcon_PlayOut(SkillIcon *icon)
 {
-    int temp_a1;
-
-    temp_a1 = icon->layout.motion;
-    if ((temp_a1 == 9) || (temp_a1 == 0xB)) {
-        Layout_PlayMotion((Layout *)(void *)((char *)&icon->layout), 0xA, 1, 0);
-    }
+    if (icon->layout.motion == 9 || icon->layout.motion == 0xB)
+        Layout_PlayMotion(&icon->layout, 0xA, 1, 0);
 }
 
 SkillIcon *SkillIcon_Ctor(SkillIcon *icon)

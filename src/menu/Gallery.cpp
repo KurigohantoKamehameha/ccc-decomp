@@ -508,15 +508,12 @@ int Gallery_GetEntry(int a, unsigned int kind, int idx)
     return r[0] + idx * 20;
 }
 
-int Gallery_GetEntryMovie(int arg0, int arg1, int arg2)
+int Gallery_GetEntryMovie(int gallery, int kind, int index)
 {
-    void *temp_v0;
-
-    temp_v0 = (void *)Gallery_GetEntry(arg0, arg1, arg2);
-    if (Gallery_CheckEntryFlags(arg0, (int)temp_v0) == 0) {
+    GalleryPart *entry = (GalleryPart *)Gallery_GetEntry(gallery, kind, index);
+    if (!Gallery_CheckEntryFlags(gallery, (int)entry))
         return -1;
-    }
-    return (*(int *)((char *)temp_v0 + 0x10));
+    return entry->movie;
 }
 
 struct S1 {
@@ -539,24 +536,12 @@ int Gallery_IsEntryUnlocked(GalleryScreen *gallery, int b, int idx)
     return Gallery_CheckEntryFlags((unsigned int)gallery, Gallery_GetEntry((int)gallery, b, idx));
 }
 
-unsigned int Gallery_CheckEntryFlags(unsigned int param_1, int param_2)
+unsigned int Gallery_CheckEntryFlags(unsigned int unused, int entry)
 {
-    int iVar1;
-    int iVar2;
-    int iVar3;
-
-    if (param_2 != 0) {
-        iVar3 = 0;
-        iVar2 = 0;
-        if (iVar3 < *(int *)(param_2 + 0xc)) {
-            do {
-                iVar1 = Flag_Get(*(unsigned int *)(*(int *)(param_2 + 8) + iVar2));
-                if (iVar1 != 0) {
-                    return 1;
-                }
-                iVar3 = iVar3 + 1;
-                iVar2 = iVar2 + 0x14;
-            } while (iVar3 < *(int *)(param_2 + 0xc));
+    if (entry) {
+        for (int i = 0; i < ((GalleryPart *)entry)->count; i++) {
+            if (Flag_Get(((GalleryPart *)entry)->choices[i].flag))
+                return 1;
         }
     }
     return 0;

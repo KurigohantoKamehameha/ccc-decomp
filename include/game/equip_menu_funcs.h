@@ -14,7 +14,7 @@ extern "C" {
 void EquipMenu_BindMotionParts(char *s);
 void EquipMenu_CallState(const void *f, void *o);
 void EquipMenu_Close(void);
-int EquipMenu_Ctor(EquipMenu *equipMenu, unsigned int param_2, unsigned int param_3);
+int EquipMenu_Ctor(EquipMenu *menu, unsigned int savedScroll, unsigned int savedRow);
 void EquipMenu_Draw(EquipMenu *menu);
 void EquipMenu_DrawDetail(EquipMenu *equipMenu, EquipParam *equipParam);
 void EquipMenu_DrawNumber(void *, const Vec2 *position, int number, int layer);

@@ -66,27 +66,24 @@ int DayResult_GetState(void)
     return (g_DayResult->animFlags & 0x3);
 }
 
-void *DayResult_Ctor(void *arg0)
+DayResult *DayResult_Ctor(DayResult *result)
 {
-    void *temp_s1;
-
-    Task_Ctor((Task *)arg0, 0);
-    (*(int **)((char *)arg0 + 0x44)) = (int *)&DayResult_vtable;
-    temp_s1 = ((void *)((signed char *)arg0 + 0x50));
-    Surface_Ctor((Surface *)temp_s1);
-    FileBuf_Ctor((FileRef *)(void *)((signed char *)arg0 + 0xB8));
-    (*(int *)((char *)arg0 + 0xA0)) = 0;
-    (*(int *)((char *)arg0 + 0xA4)) = 0;
-    (*(int *)((char *)arg0 + 0xAC)) = 0;
-    (*(int *)((char *)arg0 + 0xB4)) = 0;
-    (*(int *)((char *)arg0 + 0xA8)) = -1;
-    (*(int *)((char *)arg0 + 0xB0)) = 0;
-    Surface_SetResource((Surface *)temp_s1, -1);
-    (*(int *)((char *)arg0 + 0x74)) = 1;
-    (*(int *)((char *)arg0 + 0x78)) = 0xE;
-    (*(int *)((char *)arg0 + 0x88)) = 1;
-    (*(int *)((char *)arg0 + 0x84)) = (int)((*(int *)((char *)arg0 + 0x84)) | D_089BB8A8);
-    return arg0;
+    Task_Ctor((Task *)result, 0);
+    result->vtable = DayResult_vtable;
+    Surface_Ctor(&result->surface);
+    FileBuf_Ctor((FileRef *)&result->file);
+    result->animFlags = 0;
+    result->activeState = 0;
+    result->state = 0;
+    result->fB4 = 0;
+    result->nextState = -1;
+    result->step = 0;
+    Surface_SetResource(&result->surface, -1);
+    result->surface.layer = 1;
+    result->surface.priority = 0xE;
+    result->surface.enabled = 1;
+    result->surface.flags |= D_089BB8A8;
+    return result;
 }
 
 void DayResult_Dtor(DayResult *dayResult, int f)
@@ -149,17 +146,14 @@ void DayResult_DrawStats(DayResult *dayResult)
 
 void DayResult_UpdateClose(DayResult *dayResult)
 {
-    int temp_a0;
-    temp_a0 = *((int *)(((signed char *)dayResult) + 0xAC));
-    switch (temp_a0) {
+    switch (dayResult->state) {
     case 0:
-        *((int *)(((signed char *)dayResult) + 0xAC)) = 0xA;
-        return;
-        return;
-
+        dayResult->state = 10;
+        break;
     case 10:
         Task_SetEnabled((Task *)dayResult, 0);
-        *((int *)(((signed char *)dayResult) + 0xA0)) = (int)((*((int *)(((signed char *)dayResult) + 0xA0))) | 1);
+        dayResult->animFlags |= 1;
+        break;
     }
 }
 

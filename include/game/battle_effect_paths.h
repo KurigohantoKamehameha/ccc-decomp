@@ -21,6 +21,8 @@ typedef struct BattleEffectLoader {
     char pad6C[0x20];
     BattleEffectPaths paths;
     int state;
+    struct FieldMap *fields[3];
+    int houguFieldIds[2];
 } BattleEffectLoader;
 
 #endif

@@ -159,15 +159,9 @@ void PopupDialog_SetMode(PopupDialog *menu, int mode)
     }
 }
 
-void PopupDialog_SetLayer(PopupDialog *dialog, int arg1)
+void PopupDialog_SetLayer(PopupDialog *dialog, int layer)
 {
-    int var_a1;
-
-    var_a1 = arg1;
-    if (var_a1 < 0) {
-        var_a1 = 0;
-    }
-    dialog->layer = var_a1;
+    dialog->layer = layer < 0 ? 0 : layer;
 }
 
 void PopupDialog_SetHideDim(PopupDialog *dialog, unsigned char hideDim)

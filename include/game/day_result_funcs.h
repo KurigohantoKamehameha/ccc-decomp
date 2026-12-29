@@ -6,7 +6,7 @@ typedef struct DayResult DayResult;
 #ifdef __cplusplus
 extern "C" {
 #endif
-void *DayResult_Ctor(void *arg0);
+DayResult *DayResult_Ctor(DayResult *result);
 void DayResult_Draw(void *o);
 void DayResult_DrawStats(DayResult *dayResult);
 void DayResult_DrawTextAtPart(DayResult *dayResult, void *oArg, int x, int y, const char *name, int s, int c);

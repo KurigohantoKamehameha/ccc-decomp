@@ -6,7 +6,7 @@ extern "C" {
 #endif
 int NamePlate_FindIconId(const char *name);
 int NamePlate_GetLayer(void);
-void NamePlate_SetLayer(int param_1);
+void NamePlate_SetLayer(int layer);
 #ifdef __cplusplus
 }
 #endif

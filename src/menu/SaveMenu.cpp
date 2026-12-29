@@ -448,11 +448,10 @@ int SaveMenu_CanSaveHere(SaveMenu *menu)
 
 int SaveMenu_HasTwoEntries(SaveMenu *menu)
 {
-    int temp_a0;
-    temp_a0 = menu->mode;
-    if ((((temp_a0 == 1) || (temp_a0 == 2)) || (temp_a0 == 3)) || (temp_a0 == 5)) {
-        temp_a0 = 1;
-        return temp_a0;
+    int two = menu->mode;
+    if (two == 1 || two == 2 || two == 3 || two == 5) {
+        two = 1;
+        return two;
     }
     return 0;
 }

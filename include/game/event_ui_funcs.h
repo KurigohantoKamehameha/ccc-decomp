@@ -12,7 +12,7 @@ extern "C" {
 void EventUI_CallState(const void *f, void *o);
 void EventUI_Close(void);
 void *EventUI_Ctor(EventUI *event);
-void EventUI_Draw(int arg0);
+void EventUI_Draw(EventUI *ui);
 void EventUI_Dtor(EventUI *event, int f);
 void EventUI_Finish(EventUI *event);
 int EventUI_Get(void);

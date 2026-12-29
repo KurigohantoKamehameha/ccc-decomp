@@ -404,30 +404,25 @@ bool InfoMatrix_GetNameImage(int a, int i, int *part, int *w)
     return 0;
 }
 
-void *InfoMatrix_Init(InfoMatrix *matrix, int openedFromGame, int arg2)
+InfoMatrix *InfoMatrix_Init(InfoMatrix *matrix, int openedFromGame, int startChara)
 {
-    int temp_a2;
-    int var_a1;
-    void *temp_s2;
-    struct InfoMatrix *var_a0;
-
     Task_Ctor((Task *)matrix, 0);
     matrix->vtable = &InfoMatrix_vtable;
     Layout_Init(&matrix->layout);
     Layout_Init(&matrix->tabLayout);
     Layout_Init(&matrix->mainLayout);
     Layout_Init(&matrix->layout170);
-    __vec_new(((char *)&matrix->charaIcons), 8, 0x50, Surface_Ctor);
-    __vec_new(((char *)&matrix->numbers), 8, 0x50, Surface_Ctor);
-    __vec_new(((char *)&matrix->icons), 5, 0x50, Surface_Ctor);
-    __vec_new(((char *)&matrix->surfaces860), 8, 0x50, Surface_Ctor);
-    __vec_new(((char *)&matrix->surfacesAE0), 0xD, 0x50, Surface_Ctor);
-    __vec_new(((char *)&matrix->surfacesEF0), 3, 0x50, Surface_Ctor);
-    __vec_new(((char *)&matrix->surfacesFE0), 3, 0x50, Surface_Ctor);
+    __vec_new(matrix->charaIcons, 8, sizeof(Surface), Surface_Ctor);
+    __vec_new(matrix->numbers, 8, sizeof(Surface), Surface_Ctor);
+    __vec_new(matrix->icons, 5, sizeof(Surface), Surface_Ctor);
+    __vec_new(matrix->surfaces860, 8, sizeof(Surface), Surface_Ctor);
+    __vec_new(matrix->surfacesAE0, 13, sizeof(Surface), Surface_Ctor);
+    __vec_new(matrix->surfacesEF0, 3, sizeof(Surface), Surface_Ctor);
+    __vec_new(matrix->surfacesFE0, 3, sizeof(Surface), Surface_Ctor);
     Surface_Ctor(&matrix->matrixIcon);
-    __vec_new(((char *)&matrix->surfaces1120), 3, 0x50, Surface_Ctor);
-    temp_s2 = ((char *)&matrix->state);
-    InfoMatrixState_Ctor((StateOf<InfoMatrixParams> *)temp_s2);
+    __vec_new(matrix->surfaces1120, 3, sizeof(Surface), Surface_Ctor);
+    ScreenState *state = (ScreenState *)&matrix->state;
+    InfoMatrixState_Ctor((StateOf<InfoMatrixParams> *)state);
     Layout_Ctor(&matrix->indicator1240);
     Layout_Ctor(&matrix->indicator12A0);
     matrix->openStep = 0;
@@ -437,27 +432,20 @@ void *InfoMatrix_Init(InfoMatrix *matrix, int openedFromGame, int arg2)
     matrix->openedFromGame = openedFromGame;
     FileBuf_Ctor(&matrix->text);
     InfoMatrixRules_Ctor(matrix->rules);
-    InfoMatrixGroups_Ctor(((char *)&matrix->current));
-    __vec_new(((char *)&matrix->groups), 8, 0x810, InfoMatrixGroups_Ctor);
+    InfoMatrixGroups_Ctor(&matrix->current);
+    __vec_new(matrix->groups, 8, sizeof(MenuGroups), InfoMatrixGroups_Ctor);
     ScrollBar_Ctor(&matrix->scrollBar);
     matrix->level = 0;
-    matrix->startChara = arg2;
+    matrix->startChara = startChara;
     matrix->tabMoving = 0;
-    var_a1 = 0;
-    var_a0 = matrix;
-    do {
-        var_a0->texts[0] = 0;
-        var_a1 += 1;
-        temp_a2 = var_a1 < 8;
-        var_a0 = (InfoMatrix *)(void *)((signed char *)var_a0 + 4);
-    } while (temp_a2 != 0);
+    for (int i = 0; i < 8; i++)
+        matrix->texts[i] = 0;
     Task_AddChild(g_RootTask, (Task *)matrix);
     Task_SetPriority((Task *)matrix, 7);
-    InfoMatrix_SetState((ScreenState *)temp_s2, InfoMatrix_LoadPack_method, 0);
+    InfoMatrix_SetState(state, InfoMatrix_LoadPack_method, 0);
     LoadScreen_SetMode(0);
-    if (matrix->openedFromGame == 1) {
+    if (matrix->openedFromGame == 1)
         GameState_Set(1);
-    }
     return matrix;
 }
 

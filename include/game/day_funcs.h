@@ -7,7 +7,7 @@ extern "C" {
 void Day_Advance(void);
 int Day_GetIndexInRound(int chapter);
 int Day_GetNearestRound(void);
-int Day_GetNumberInRound(int arg0);
+int Day_GetNumberInRound(int day);
 int Day_GetRound(void);
 void Day_RequestNext(void);
 void Day_Set(int arg0);

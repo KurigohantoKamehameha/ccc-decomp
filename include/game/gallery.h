@@ -38,7 +38,7 @@ typedef struct GalleryPart {
     int f4;
     GalleryChoice *choices;
     int count;
-    int f10;
+    int movie;
 } GalleryPart;
 
 #endif

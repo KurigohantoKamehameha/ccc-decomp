@@ -275,15 +275,15 @@ int Equip_IsNotEquipped(EquipEntry *equipEntry)
     return 1;
 }
 
-int Equip_IsEquipped(EquipEntry *equipEntry)
+int Equip_IsEquipped(EquipEntry *entry)
 {
-    int temp_s1;
-    int temp_s2;
-
-    if ((equipEntry != 0) && ((temp_s2 = Equip_GetSlot0(), temp_s1 = Equip_GetSlot1(),
-                                  (Equip_IsSame((EquipParam *)temp_s2, (int *)equipEntry) != 0)) ||
-                                 (Equip_IsSame((EquipParam *)temp_s1, (int *)equipEntry) != 0))) {
-        return 1;
+    EquipParam *slot0;
+    EquipParam *slot1;
+    if (entry) {
+        slot0 = (EquipParam *)Equip_GetSlot0();
+        slot1 = (EquipParam *)Equip_GetSlot1();
+        if (Equip_IsSame(slot0, (int *)entry) || Equip_IsSame(slot1, (int *)entry))
+            return 1;
     }
     return 0;
 }

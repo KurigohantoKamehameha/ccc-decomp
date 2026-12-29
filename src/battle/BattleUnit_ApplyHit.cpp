@@ -322,7 +322,7 @@ extern "C" int BattleUnit_ApplyHit(BattleUnitView *unit, Res src, bool cmp)
     a.src = src.src;
     a.dst = unit;
     a.slot = src.slot;
-    HitEffects_Collect(&a);
+    HitEffects_Collect((HitEffects *)&a);
     if (a.c2.count > 0) {
         int pow = a.c2.vals[0] + a.c2.vals[1];
         int kind = 9, cmd = 0, who = 1, ex = 0;
@@ -348,7 +348,7 @@ extern "C" int BattleUnit_ApplyHit(BattleUnitView *unit, Res src, bool cmp)
         Chara_AddHp((Actor *)src.src->actor, n);
         Battle *b = Battle_Get();
         if (b)
-            BattleHud_ShowRecovery((BattleHud *)b->hud, src.src->side, n, -1, 12, 0, 0, 0);
+            BattleHud_ShowRecovery(b->hud, src.src->side, n, -1, 12, 0, 0, 0);
     }
     int mp = 0;
     if (a.c1.count > 0) {
@@ -357,7 +357,7 @@ extern "C" int BattleUnit_ApplyHit(BattleUnitView *unit, Res src, bool cmp)
         mp = n;
         Battle *b = Battle_Get();
         if (b)
-            BattleHud_ShowRecovery((BattleHud *)b->hud, src.src->side, -1, n, 12, 0, 0, 0);
+            BattleHud_ShowRecovery(b->hud, src.src->side, -1, n, 12, 0, 0, 0);
     }
     if (a.c6.count > 0) {
         int pow = a.c6.vals[0] + a.c6.vals[1];

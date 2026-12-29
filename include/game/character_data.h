@@ -13,6 +13,8 @@ extern char g_CharaNames[256][5];
 }
 #endif
 
+#include "game/dlist.h"
+
 struct CharacterData {
     int id, group;
     unsigned flags;
@@ -22,8 +24,8 @@ struct CharacterData {
     char resource[0x230];
     void *motionPaks[8];
     int uvAnimPak, texBank;
-    CharacterData *owner;
-    char pad27C[0x14];
+    DListNode node;
+    char pad284[0xC];
 
 #ifdef __cplusplus
     CharacterData() { Model_Ctor(resource); }

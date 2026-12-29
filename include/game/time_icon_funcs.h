@@ -11,9 +11,9 @@ void TimeIcon_Draw(void *sArg);
 void TimeIcon_Dtor(TimeIcon *icon, int f);
 int TimeIcon_Get(void);
 void TimeIcon_Hide(TimeIcon *icon);
-void TimeIcon_HideNow(int arg0);
-void TimeIcon_Show(int arg0);
-void TimeIcon_Update(void *arg0);
+void TimeIcon_HideNow(TimeIcon *icon);
+void TimeIcon_Show(TimeIcon *icon);
+void TimeIcon_Update(TimeIcon *icon);
 #ifdef __cplusplus
 bool TimeIcon_Create(void);
 }

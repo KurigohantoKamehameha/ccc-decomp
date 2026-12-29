@@ -1,3 +1,4 @@
+#include "game/actor_params.h"
 #include "game/chara_id_funcs.h"
 #include "game/equip_funcs.h"
 #include "game/item_param.h"
@@ -8,16 +9,10 @@ extern "C" {
 int memcpy(void *, int, int);
 }
 
-int MasterParam_Copy(void *arg0, int arg1)
+int MasterParam_Copy(MasterParam *param, int index)
 {
-    void *new_var;
-    int new_var2;
-    short temp_a0;
-    memcpy(arg0, (new_var2 = (int)g_MasterParamTbl) + (arg1 * 0x12), 0x12);
-    temp_a0 = *((short *)(((signed char *)arg0) + 4));
-    new_var = arg0;
-    *((short *)(((signed char *)new_var) + 0x14)) = temp_a0;
-    *((short *)(((signed char *)arg0) + 0x12)) = temp_a0;
+    memcpy(param, (int)(g_MasterParamTbl + index * 0x12), 0x12);
+    param->maxMp = param->mp = param->baseMp;
     return 1;
 }
 

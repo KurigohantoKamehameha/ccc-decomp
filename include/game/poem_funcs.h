@@ -25,7 +25,7 @@ void *Poem_MakeDatPath(Poem *p0);
 void *Poem_MakeMobPath(Poem *p0);
 void *Poem_MakeTxbPath(Poem *p0);
 void Poem_Start(int a);
-void Poem_Unload(void *arg0);
+void Poem_Unload(Poem *poem);
 void Poem_Update(Poem *o);
 void Poem_UpdateLight(Poem *o);
 #ifdef __cplusplus

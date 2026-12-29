@@ -6,7 +6,7 @@ typedef struct CharaParamView CharaParamView;
 #ifdef __cplusplus
 extern "C" {
 #endif
-int CharaParam_FindIndex(int arg0);
+int CharaParam_FindIndex(int id);
 int CharaParam_GetId(int id);
 void CharaParam_SetLevel(int level, int b, CharaParamView *s);
 #ifdef __cplusplus

@@ -19,7 +19,7 @@ int CharaParam_GetId(int id)
     int result = -1;
     switch (CharaId_Kind(id)) {
     case 0:
-        if (MasterParam_Copy(&first, id))
+        if (MasterParam_Copy((MasterParam *)&first, id))
             result = first.id;
         break;
     case 1:
@@ -35,23 +35,16 @@ int CharaParam_GetId(int id)
     return result;
 }
 
-int CharaParam_FindIndex(int arg0)
+int CharaParam_FindIndex(int id)
 {
-    int var_s1;
-    int var_s2;
-    var_s2 = -(1 & 0xFFFFFFFFFFFFFFFF);
-    var_s1 = 0;
-loop_1:
-    if (!(CharaParam_GetId(var_s1) != arg0)) {
-        var_s2 = var_s1;
-    } else {
-        var_s1 += 1;
-        if (var_s1 < 0x100) {
-            goto loop_1;
+    int found = -1;
+    for (int i = 0; i < 0x100; i++) {
+        if (CharaParam_GetId(i) == id) {
+            found = i;
+            break;
         }
     }
-
-    return var_s2;
+    return found;
 }
 
 typedef struct CharaParamView {

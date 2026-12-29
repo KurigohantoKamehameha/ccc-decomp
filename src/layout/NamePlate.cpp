@@ -10,24 +10,20 @@ extern "C" {
 extern NamedId D_08A1F504[0x26];
 }
 
-void NamePlate_SetLayer(int param_1)
+void NamePlate_SetLayer(int layer)
 {
-    int iVar1;
-    g_NamePlateLayer = param_1;
-    if (param_1 <= (1 - 1)) {
-        iVar1 = (int)LayoutRes_Get(0x20, 1);
-        *((unsigned int *)(iVar1 + 0xd0)) = 0;
-        iVar1 = (int)LayoutRes_Get(0x23, 0);
-        if (iVar1 != 0) {
-            *((unsigned int *)(iVar1 + 0xd0)) = 0;
-        }
+    MobLayout *layout;
+    g_NamePlateLayer = layer;
+    if (layer <= 0) {
+        ((MobLayout *)LayoutRes_Get(0x20, 1))->layer = 0;
+        layout = (MobLayout *)LayoutRes_Get(0x23, 0);
+        if (layout)
+            layout->layer = 0;
     } else {
-        iVar1 = (int)LayoutRes_Get(0x20, 1);
-        *((int *)(iVar1 + 0xd0)) = param_1;
-        iVar1 = (int)LayoutRes_Get(0x23, 1);
-        if (iVar1 != 0) {
-            *((int *)(iVar1 + 0xd0)) = param_1;
-        }
+        ((MobLayout *)LayoutRes_Get(0x20, 1))->layer = layer;
+        layout = (MobLayout *)LayoutRes_Get(0x23, 1);
+        if (layout)
+            layout->layer = layer;
     }
 }
 

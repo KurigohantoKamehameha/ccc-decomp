@@ -19,7 +19,7 @@ bool AreaTitle_Open(int a)
         T *r = 0;
         T *p = (T *)Mem_New(0x100);
         if (p) {
-            AreaTitle_Ctor(p, a);
+            AreaTitle_Ctor((AreaTitle *)p, a);
             r = p;
         }
         g_AreaTitle = (AreaTitle *)r;
@@ -70,17 +70,17 @@ void AreaTitle_Draw(AreaTitle *areaTitle)
     Layout_Draw(&areaTitle->layout);
 }
 
-void *AreaTitle_Ctor(void *arg0, int arg1)
+AreaTitle *AreaTitle_Ctor(AreaTitle *title, int index)
 {
-    Task_Ctor((Task *)arg0, 0);
-    (*(int **)((char *)arg0 + 0x44)) = (int *)&AreaTitle_vtable;
-    Layout_Init((Layout *)(void *)((signed char *)arg0 + 0x50));
-    (*(int *)((char *)arg0 + 0xB0)) = 0;
-    (*(int *)((char *)arg0 + 0xB4)) = arg1;
-    memset(((void *)((signed char *)arg0 + 0xB8)), 0, 0x40);
-    Task_AddChild((Task *)g_RootTask, (Task *)arg0);
-    Task_SetPriority((Task *)arg0, 7);
-    return arg0;
+    Task_Ctor((Task *)title, 0);
+    title->vtable = AreaTitle_vtable;
+    Layout_Init(&title->layout);
+    title->state = 0;
+    title->index = index;
+    memset(title->name, 0, sizeof(title->name));
+    Task_AddChild((Task *)g_RootTask, (Task *)title);
+    Task_SetPriority((Task *)title, 7);
+    return title;
 }
 
 void AreaTitle_Dtor(AreaTitle *areaTitle, int f)

@@ -11,7 +11,7 @@ typedef struct Vec3W Vec3W;
 extern "C" {
 #endif
 void Event_AddActor(Event *p0, int p1, int p2);
-void Event_AddActorRestore(int param_1, int param_2, unsigned int param_3, unsigned int param_4);
+void Event_AddActorRestore(Event *event, int actorId, int level, int who);
 void Event_AddHiddenActor(Event *p0, Actor *p1);
 int Event_AreModelsDone(Event *event);
 void Event_AttachMotions(Event *s, Actor *actor);
@@ -28,7 +28,7 @@ EventPicture *Event_FindPicture(Event *event, int id);
 void Event_FormatPakName(Event *e, int kind);
 int Event_Get(void);
 int Event_HasEffectFile(Event *o, int id);
-void Event_HideActors(int arg0);
+void Event_HideActors(Event *event);
 void Event_HidePicture(Event *e, int id);
 unsigned char Event_IsActive(void);
 int Event_IsCurrentNotLoading(void);

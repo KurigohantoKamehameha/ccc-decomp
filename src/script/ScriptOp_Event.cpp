@@ -420,7 +420,7 @@ int *ScriptOp_Event(Script *script)
             if (v == 0)
                 Event_ShowActors((int *)event);
             else
-                Event_HideActors((int)event);
+                Event_HideActors(event);
         }
         script->pc += 2;
         break;

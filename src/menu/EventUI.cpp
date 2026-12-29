@@ -74,16 +74,12 @@ void EventUI_Update(int p0)
     Layout_Update((Layout *)(p0 + 80));
 }
 
-void EventUI_Draw(int arg0)
+void EventUI_Draw(EventUI *ui)
 {
-    int temp_s1;
-
-    temp_s1 = arg0 + 0xB0;
-    if ((EventUI_IsState((ScreenState *)temp_s1, EventUI_UpdateOpen_method) != 0) ||
-        (EventUI_IsState((ScreenState *)temp_s1, EventUI_UpdateMain_method) != 0) ||
-        (EventUI_IsState((ScreenState *)temp_s1, EventUI_UpdateClose_method) != 0)) {
-        Layout_Draw((Layout *)(arg0 + 0x50));
-    }
+    ScreenState *state = &ui->state;
+    if (EventUI_IsState(state, EventUI_UpdateOpen_method) || EventUI_IsState(state, EventUI_UpdateMain_method) ||
+        EventUI_IsState(state, EventUI_UpdateClose_method))
+        Layout_Draw(&ui->layout);
 }
 
 void EventUI_SetMotion(EventUI *event, int motion, int p2)

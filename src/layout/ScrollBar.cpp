@@ -69,29 +69,18 @@ void ScrollBar_ToEnd(ScrollBar *bar)
     bar->current.offset = bar->current.maxOffset;
 }
 
-void ScrollBar_ScrollUp(ScrollBar *bar, int arg1)
+void ScrollBar_ScrollUp(ScrollBar *bar, int steps)
 {
-    float temp_f13;
-
-    temp_f13 = bar->current.offset - ((float)arg1 * bar->current.step);
-    bar->current.offset = temp_f13;
-    if (temp_f13 < 0.0f) {
+    bar->current.offset -= (float)steps * bar->current.step;
+    if (bar->current.offset < 0.0f)
         bar->current.offset = 0.0f;
-    }
 }
 
-void ScrollBar_ScrollDown(ScrollBar *bar, int arg1)
+void ScrollBar_ScrollDown(ScrollBar *bar, int steps)
 {
-    float temp_f12;
-    float new_var;
-    float temp_f13;
-    temp_f12 = bar->current.maxOffset;
-    temp_f13 = bar->current.offset + (((float)arg1) * bar->current.step);
-    bar->current.offset = temp_f13;
-    new_var = temp_f13;
-    if (!(new_var <= temp_f12)) {
-        bar->current.offset = temp_f12;
-    }
+    bar->current.offset += (float)steps * bar->current.step;
+    if (bar->current.offset > bar->current.maxOffset)
+        bar->current.offset = bar->current.maxOffset;
 }
 
 void ScrollBar_SetPos(ScrollBar *bar, const void *pos)

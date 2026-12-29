@@ -65,20 +65,15 @@ extern char s_tab_font00[1], s_tab_font01[1], s_tab_font02[1], s_tab_font03[1], 
 
 int NameEntry_Open(void)
 {
-    int temp_a1;
-    int temp_v0;
-    int var_s1;
-
     if (g_NameEntry == 0) {
-        temp_a1 = g_GameState.flags | 0x100000;
-        g_GameState.flags = temp_a1;
-        var_s1 = 0;
-        temp_v0 = (int)Mem_New(0x350);
-        if (temp_v0 != 0) {
-            NameEntry_Init((NameEntryView *)temp_v0);
-            var_s1 = temp_v0;
+        g_GameState.flags |= 0x100000;
+        NameEntry *entry = 0;
+        NameEntry *memory = (NameEntry *)Mem_New(sizeof(NameEntry));
+        if (memory) {
+            NameEntry_Init((NameEntryView *)memory);
+            entry = memory;
         }
-        g_NameEntry = (NameEntry *)var_s1;
+        g_NameEntry = entry;
     }
     return g_NameEntry != 0;
 }
@@ -693,15 +688,10 @@ void NameEntry_MoveNickCursorRight(NameEntry *screen)
 
 void NameEntry_MoveFamilyNameCursorLeft(NameEntry *entry)
 {
-    int temp_a0;
-
     if (entry->familyCursor >= 0) {
         Se_Play(0xA);
-        temp_a0 = entry->familyCursor - 1;
-        entry->familyCursor = temp_a0;
-        if (temp_a0 < 0) {
+        if (--entry->familyCursor < 0)
             entry->familyCursor = 0;
-        }
     }
 }
 
@@ -726,15 +716,10 @@ void NameEntry_MoveGivenNameCursorLeft(NameEntry *entry)
 
 void NameEntry_MoveNickCursorLeft(NameEntry *entry)
 {
-    int temp_a0;
-
     if (entry->nickCursor >= 0) {
         Se_Play(0xA);
-        temp_a0 = entry->nickCursor - 1;
-        entry->nickCursor = temp_a0;
-        if (temp_a0 < 0) {
+        if (--entry->nickCursor < 0)
             entry->nickCursor = 0;
-        }
     }
 }
 
@@ -1319,7 +1304,7 @@ void NameEntry_UpdateFinish(void *sArg)
             break;
         }
         int t = CharaParam_FindIndex(idx);
-        MasterParam_Copy(&sv->masterId, t);
+        MasterParam_Copy((MasterParam *)&sv->masterId, t);
         break;
     }
 }

@@ -15,7 +15,7 @@ typedef struct EventRes EventRes;
 extern "C" {
 #endif
 void EventRes_AddActor(EventRes *eventRes, int kind, int a2, int a3);
-void EventRes_AddCamBank(EventRes *eventRes, int param_2, unsigned int param_3);
+void EventRes_AddCamBank(EventRes *eventRes, int path, int id);
 void EventRes_AddEffectFile(EventRes *eventRes, char *name, int x);
 void EventRes_AddModel(EventRes *eventRes, int a, int b);
 int EventRes_AddMotion(EventRes *eventRes, const char *name, int arg);
@@ -23,7 +23,7 @@ void EventRes_AddMotionStart(EventRes *res, int actorId, int slot, int motionId,
 void EventRes_AddPak(EventRes *eventRes, EventLoadList *eventLoadList, int b);
 void EventRes_AddPicture(EventRes *eventRes, char *path, int x);
 void EventRes_AddSoundBank(EventRes *eventRes, int id, int tag);
-void EventRes_AddTexture(EventRes *eventRes, unsigned int param_2, unsigned int param_3);
+void EventRes_AddTexture(EventRes *eventRes, const char *path, int id);
 void EventRes_AttachMotions(EventRes *eventRes, Actor *a);
 void EventRes_ClearMotionStarts(EventRes *eventRes);
 int EventRes_ClearName(EventRes *eventRes, EventFile *eventFile);
@@ -45,7 +45,7 @@ int EventRes_HasPakId(EventRes *eventRes, int v);
 int EventRes_IsCharaId(EventRes *eventRes, int x);
 void EventRes_LoadPendingMotions(EventRes *eventRes);
 int EventRes_RefreshCharaPaks(EventRes *eventRes, int arg);
-void EventRes_ReleaseActors(void *arg0);
+void EventRes_ReleaseActors(EventRes *res);
 void EventRes_ReleaseAll(EventRes *eventRes, unsigned char ev);
 void EventRes_ReleaseAllPaks(EventRes *eventRes);
 void EventRes_ReleaseAllTrap(void);

@@ -19,7 +19,7 @@ void MyRoom_BuildPlayerCostumes(MyRoom *myRoom);
 void MyRoom_BuildServantCostumes(MyRoom *myRoom);
 void MyRoom_BuildTopItems(MyRoom *myRoom);
 void MyRoom_CallState(const void *f, void *o);
-void MyRoom_CheckMotionStop(int arg0);
+void MyRoom_CheckMotionStop(MyRoom *room);
 void MyRoom_ClearChanged(MyRoom *myRoom);
 void MyRoom_Close(void);
 void MyRoom_CommitParam(MyRoom *myRoom);

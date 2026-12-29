@@ -9,7 +9,7 @@ extern "C" {
 int Choice_ClearBg(void);
 void Choice_Close(void);
 void Choice_Commit(int p0);
-int Choice_Ctor(int param_1);
+Choice *Choice_Ctor(Choice *choice);
 void Choice_Draw(Choice *s, int i);
 void Choice_DrawAll(Choice *o, int arg1, int arg2, int arg3);
 void Choice_DrawTask(int a, int b, int c, int d);

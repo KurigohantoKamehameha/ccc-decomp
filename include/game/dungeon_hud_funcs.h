@@ -10,7 +10,7 @@ extern "C" {
 #endif
 void DungeonHud_ClearAllMessages(void);
 void DungeonHud_ClearLog(void);
-void DungeonHud_ClearMessages(void *arg0);
+void DungeonHud_ClearMessages(DungeonHud *dungeonHud);
 void DungeonHud_Close(void);
 void *DungeonHud_Ctor(void *o);
 void DungeonHud_Disable(void);
@@ -23,7 +23,7 @@ void DungeonHud_DrawNumberAt(float param_1, Vec4 *param_2, unsigned int param_3,
 void DungeonHud_DrawOverlay(DungeonHud *dungeonHud);
 void DungeonHud_DrawSgIcons(DungeonHud *dungeonHud);
 void DungeonHud_DrawWorldNumber(int a, Vec3WA *pos, int c, int d, int e, int f, int num, int alpha, float range);
-void DungeonHud_Dtor(DungeonHud *dungeonHud, int f);
+void DungeonHud_Dtor(DungeonHud *dungeonHud, int flags);
 void DungeonHud_Enable(void);
 void DungeonHud_Hide(void);
 void DungeonHud_HideCounters(void);

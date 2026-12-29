@@ -49,7 +49,7 @@ typedef struct DungeonHud {
     int messageCount;
     int messageTime;
     int state;
-    char pad26A8[0x4];
+    int f26A8;
     int messageSide;
     char currentMessage[129];
     char pad2731[0x7];

@@ -625,31 +625,18 @@ void Event_AttachMotions(Event *event, Actor *actor)
     EventRes_AttachMotions(event->res, actor);
 }
 
-void Event_AddActorRestore(int param_1, int param_2, unsigned int param_3, unsigned int param_4)
+void Event_AddActorRestore(Event *event, int actorId, int level, int who)
 {
-    int iVar1;
-    int new_var;
-    int iVar2;
-    int iVar3;
-    iVar3 = *((int *)(param_1 + 0x80));
-    iVar2 = 0;
-    if (iVar3 < 10) {
-        if (iVar2 < iVar3) {
-            iVar1 = param_1;
-            do {
-                iVar2 = iVar2 + 1;
-                if ((*((int *)(iVar1 + 8))) == param_2) {
-                    return;
-                }
-                iVar1 = iVar1 + 0xc;
-            } while (iVar2 < iVar3);
+    int count = event->restoreCount;
+    if (count < 10) {
+        for (int i = 0; i < count; i++) {
+            if (event->restores[i].actorId == actorId)
+                return;
         }
-        iVar2 = param_1 + (iVar3 * 0xc);
-        *((int *)(iVar2 + 8)) = param_2;
-        *((unsigned int *)(iVar2 + 0xc)) = param_3;
-        new_var = iVar3 + 1;
-        *((unsigned int *)(iVar2 + 0x10)) = param_4;
-        *((int *)(param_1 + 0x80)) = new_var;
+        event->restores[count].actorId = actorId;
+        event->restores[count].level = level;
+        event->restores[count].who = who;
+        event->restoreCount = count + 1;
     }
 }
 
@@ -660,25 +647,14 @@ void Event_SetKeepActorsVisible(Event *event, unsigned char x)
 
 #define NULL 0
 
-void Event_HideActors(int arg0)
+void Event_HideActors(Event *event)
 {
-    int temp_a0;
-    int var_s2;
-    void *temp_v0;
-
-    var_s2 = 0;
-loop_1:
-    if (var_s2 < ActorMgr_Count(-1)) {
-        temp_v0 = Actor_GetAt(var_s2);
-        if ((temp_v0 != NULL) && (CharaId_IsEnemy((*(int *)((char *)temp_v0 + 0x14))) != 0)) {
-            temp_a0 = (*(int *)((char *)temp_v0 + 0x40));
-            if (!(temp_a0 & 0x4000)) {
-                (*(int *)((char *)temp_v0 + 0x40)) = (int)(temp_a0 | 0x4000);
-                Event_AddHiddenActor((Event *)arg0, (Actor *)temp_v0);
-            }
+    for (int i = 0; i < ActorMgr_Count(-1); i++) {
+        Actor *actor = Actor_GetAt(i);
+        if (actor && CharaId_IsEnemy(actor->id) && !(actor->stateFlags & 0x4000)) {
+            actor->stateFlags |= 0x4000;
+            Event_AddHiddenActor(event, actor);
         }
-        var_s2 += 1;
-        goto loop_1;
     }
 }
 
@@ -890,15 +866,8 @@ void Event_RefreshCurrentPaks(int a)
 
 int Event_IsCurrentNotLoading(void)
 {
-    int temp_v0;
-    int var_v0;
-
-    temp_v0 = Event_Get();
-    var_v0 = 1;
-    if (temp_v0 != 0) {
-        var_v0 = Event_IsNotLoading((Event *)temp_v0);
-    }
-    return var_v0;
+    Event *event = (Event *)Event_Get();
+    return event ? Event_IsNotLoading(event) : 1;
 }
 
 void Event_SetCurrentBusy(void)
@@ -961,7 +930,7 @@ void Event_LoadFiles(EventRes *eventRes)
                 EventRes_AddPicture(eventRes, cmd->data, key);
                 break;
             case 1:
-                EventRes_AddTexture(eventRes, (unsigned int)cmd->data, key);
+                EventRes_AddTexture(eventRes, (const char *)cmd->data, key);
                 break;
             case 3:
                 EventRes_AddMotion(eventRes, cmd->data, key);
@@ -1033,7 +1002,7 @@ void Event_LoadFiles2(EventRes *eventRes)
                 EventRes_AddPicture(eventRes, cmd->data, key);
                 break;
             case 1:
-                EventRes_AddTexture(eventRes, (unsigned int)cmd->data, key);
+                EventRes_AddTexture(eventRes, (const char *)cmd->data, key);
                 break;
             case 3:
                 EventRes_AddMotion(eventRes, cmd->data, key);
@@ -1095,7 +1064,7 @@ void Event_LoadFilesById(EventRes *eventRes, int id)
                 EventRes_AddPicture(eventRes, cmd->data, key);
                 break;
             case 1:
-                EventRes_AddTexture(eventRes, (unsigned int)cmd->data, key);
+                EventRes_AddTexture(eventRes, (const char *)cmd->data, key);
                 break;
             case 3:
                 EventRes_AddMotion(eventRes, cmd->data, key);

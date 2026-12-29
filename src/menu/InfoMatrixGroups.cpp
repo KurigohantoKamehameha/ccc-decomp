@@ -1,3 +1,4 @@
+#include "game/menu_groups.h"
 #include "game/flag_funcs.h"
 #include "game/info_mat_pop_funcs.h"
 #include "game/info_matrix_groups_funcs.h"
@@ -5,24 +6,24 @@
 #include "game/libc_funcs.h"
 #include "game/mem_funcs.h"
 
-void *InfoMatrixGroups_Ctor(void *arg0)
+void *InfoMatrixGroups_Ctor(void *memory)
 {
-    float new_var;
-    *((int *)(((signed char *)arg0) + 0x8C)) = 0;
-    *((int *)(((signed char *)arg0) + 0x210)) = 0;
-    *((float *)(((signed char *)arg0) + 0x214)) = 0.0f;
-    *((float *)(((signed char *)arg0) + 0x218)) = 0.0f;
-    InfoMatrixRules_Ctor((void *)(((signed char *)arg0) + 0x224));
-    memset(arg0, -1, 0x18);
-    memset((void *)(((signed char *)arg0) + 0x18), -1, 0x18);
-    memset((void *)(((signed char *)arg0) + 0x30), -1, 0x18);
-    memset((void *)(((signed char *)arg0) - -0x4C), -1, 0x40);
-    memset((void *)(((signed char *)arg0) + 0x90), -1, 0x180);
-    new_var = 12.75f;
-    *((int *)(((signed char *)arg0) + 0x48)) = -1;
-    *((float *)(((signed char *)arg0) + 0x214)) = 255.0f;
-    *((float *)(((signed char *)arg0) + 0x218)) = (float)(-new_var);
-    return arg0;
+    MenuGroups *groups = (MenuGroups *)memory;
+    groups->f8C = 0;
+    groups->flagCount = 0;
+    groups->pulse = 0.0f;
+    groups->pulseStep = 0.0f;
+    InfoMatrixRules_Ctor(&groups->data);
+    memset(groups->enabled, -1, sizeof(groups->enabled));
+    memset(groups->related, -1, sizeof(groups->related));
+    memset(groups->blocked, -1, sizeof(groups->blocked));
+    memset(groups->slots, -1, sizeof(groups->slots));
+    memset(groups->flags, -1, sizeof(groups->flags));
+    groups->f48 = -1;
+    float step = 12.75f;
+    groups->pulse = 255.0f;
+    groups->pulseStep = -step;
+    return memory;
 }
 
 void InfoMatrixGroups_Dtor(int p0, int p1)
@@ -39,33 +40,20 @@ void InfoMatrixGroups_Dtor(int p0, int p1)
 
 void InfoMatrixGroups_MarkSeen(MenuGroups *menuGroups)
 {
-    int var_a0;
-    int var_s2;
-    unsigned char *var_a1;
-    unsigned char *var_s1;
-
-    var_s2 = 0;
-    var_s1 = (unsigned char *)menuGroups;
-    do {
-        if (Flag_Get((*(int *)((char *)var_s1 + 0))) != 0) {
-            Flag_Set((*(int *)((char *)var_s1 + 0x18)), 1);
-        }
-        var_s2 += 1;
-        var_s1 = (unsigned char *)(signed char *)((signed char *)var_s1 + 4);
-    } while (var_s2 < 5);
-    if ((*(unsigned char *)((char *)((unsigned char *)menuGroups) + 0x221)) != 0) {
-        Flag_Set((*(int *)((char *)((unsigned char *)menuGroups) + 0x48)), 1);
+    int i;
+    for (i = 0; i < 5; i++) {
+        if (Flag_Get(menuGroups->enabled[i]))
+            Flag_Set(menuGroups->related[i], 1);
     }
-    (*(int *)((char *)((unsigned char *)menuGroups) + 0x48)) = -1;
-    memset(((signed char *)((signed char *)((unsigned char *)menuGroups) + 0x90)), -1, 0x180);
-    (*(int *)((char *)((unsigned char *)menuGroups) + 0x210)) = 0;
-    var_a0 = 0;
-    var_a1 = (unsigned char *)menuGroups;
+    if (menuGroups->selected[5])
+        Flag_Set(menuGroups->f48, 1);
+    menuGroups->f48 = -1;
+    memset(menuGroups->flags, -1, sizeof(menuGroups->flags));
+    menuGroups->flagCount = 0;
+    int j = 0;
     do {
-        var_a1 = ((unsigned char *)menuGroups) + var_a0;
-        var_a0 += 1;
-        (*(signed char *)((char *)var_a1 + 0x21C)) = 0;
-    } while (var_a0 < 6);
+        menuGroups->selected[j++] = 0;
+    } while (j < 6);
 }
 
 struct G {

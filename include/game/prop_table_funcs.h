@@ -4,7 +4,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-int PropTable_Create(int arg0);
+int PropTable_Create(int count);
 void PropTable_Destroy(void);
 int PropTable_Get(int p0);
 int PropTable_Load(int id, int slot, int a, int b);

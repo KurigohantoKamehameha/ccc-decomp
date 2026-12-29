@@ -154,21 +154,19 @@ void StatusMenu_Update(StatusMenu *menu)
         StatusMenu_Close();
 }
 
-void StatusMenu_Draw(int menu)
+void StatusMenu_Draw(StatusMenu *menu)
 {
-    int temp_s1;
-
-    Layout_Draw((Layout *)(menu + 0x50));
-    temp_s1 = menu + 0xF8C;
-    if ((StatusMenu_IsState((ScreenState *)temp_s1, StatusMenu_UpdateOpen_method) != 0) ||
-        (StatusMenu_IsState((ScreenState *)temp_s1, StatusMenu_UpdateMain_method) != 0) ||
-        (StatusMenu_IsState((ScreenState *)temp_s1, StatusMenu_UpdateClose_method) != 0)) {
-        StatusMenu_DrawProfile((StatusMenu *)menu);
-        StatusMenu_DrawServantProfile((void *)menu);
-        StatusMenu_DrawExtraProfile((StatusMenu *)menu);
-        StatusMenu_DrawPlayerPanel((StatusMenuPanel *)(menu + 0xB0));
-        StatusMenu_DrawServantPanel((Board *)(menu + 0x360));
-        StatusMenu_DrawExtraPanel((void *)(menu + 0xB10));
+    Layout_Draw(&menu->layout);
+    ScreenState *state = &menu->state;
+    if (StatusMenu_IsState(state, StatusMenu_UpdateOpen_method) ||
+        StatusMenu_IsState(state, StatusMenu_UpdateMain_method) ||
+        StatusMenu_IsState(state, StatusMenu_UpdateClose_method)) {
+        StatusMenu_DrawProfile(menu);
+        StatusMenu_DrawServantProfile(menu);
+        StatusMenu_DrawExtraProfile(menu);
+        StatusMenu_DrawPlayerPanel((StatusMenuPanel *)&menu->player);
+        StatusMenu_DrawServantPanel((Board *)&menu->servant);
+        StatusMenu_DrawExtraPanel(&menu->extra);
     }
 }
 

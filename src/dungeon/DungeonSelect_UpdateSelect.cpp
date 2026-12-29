@@ -62,7 +62,7 @@ extern "C" void DungeonSelect_UpdateSelect(C *c)
             Layout_PlayMotion(&c->b, 4, 1, 0);
             DungeonSelect_SetPhase((DungeonSelect *)&c->sm, 1);
         } else {
-            int m = DungeonSelect_CountOpenFloors((int)c) - 1;
+            int m = DungeonSelect_CountOpenFloors((DungeonSelect *)c) - 1;
             if (m < 0)
                 m = 0;
             if (MenuInput_SelectUpDown(&g.a, m, 0, 1)) {

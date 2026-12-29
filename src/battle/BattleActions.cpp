@@ -1,3 +1,4 @@
+#include "game/battle_fade.h"
 #include "game/action_funcs.h"
 #include "game/battle.h"
 #include "game/battle_action_funcs.h"
@@ -364,41 +365,35 @@ int Battle_UpdateSupportAction(Battle *battle)
 
 int Battle_IsHouguFieldOver(Battle *battle)
 {
-    int temp_v0;
-    int var_a0;
+    int slot = BattleEffect_GetFieldSlot();
+    bool over = (slot == 1 || slot == 2) && battle->houguFieldTurns <= 0;
+    return over;
+}
 
-    temp_v0 = BattleEffect_GetFieldSlot();
-    var_a0 = 0;
-    if (((temp_v0 == 1) || (temp_v0 == 2)) && (battle->houguFieldTurns <= 0)) {
-        var_a0 = 1;
-    }
-    return var_a0 & 0xFF;
+inline BattleUnit **SideUnits(Battle *battle)
+{
+    return battle->units;
 }
 
 void Battle_EndHouguField(Battle *battle)
 {
-    int new_var;
-    int temp_v0;
     if (battle->freezeFrames == 5) {
-        temp_v0 = BattleEffect_GetFieldSlot();
-        new_var = 0xF4;
-        if (temp_v0 == 1) {
-            *((int *)(((signed char *)(*((void **)(((signed char *)battle) + new_var)))) + 0x1144)) = 0;
-        } else if (temp_v0 == 2) {
-            *((int *)(((signed char *)(*(
-                          (void **)(((signed char *)((void *)(((signed char *)battle) + new_var))) + 4)))) +
-                      0x1144)) = 0;
-            battle->timeFlags = (int)(battle->timeFlags | 0x10);
+        int slot = BattleEffect_GetFieldSlot();
+        if (slot == 1) {
+            SideUnits(battle)[0]->chargeLevel = 0;
+        } else if (slot == 2) {
+            SideUnits(battle)[1]->chargeLevel = 0;
+            battle->timeFlags |= 0x10;
         }
         BattleEffect_SetFieldSlot(0);
         BattleEffect_SetBaseFieldSlot(0);
         BattleEffect_RestoreFieldBloom(0);
         Battle_BindFieldTint(battle);
-        *((int *)(((signed char *)g_BattleFadeEffect) + 4)) = 0;
-        *((int *)(((signed char *)g_BattleFadeEffect) + 0)) = 5;
-        *((int *)(((signed char *)g_BattleFadeEffect) + 8)) = -1;
-        *((int **)(((signed char *)g_BattleFadeEffect) + 0xC)) = (int *)0xFFFFFF;
-        *((int *)(((signed char *)g_BattleFadeEffect) + 0x14)) = -1;
+        ((BattleFade *)g_BattleFadeEffect)->time = 0;
+        ((BattleFade *)g_BattleFadeEffect)->length = 5;
+        ((BattleFade *)g_BattleFadeEffect)->from = -1;
+        ((BattleFade *)g_BattleFadeEffect)->to = 0xFFFFFF;
+        ((BattleFade *)g_BattleFadeEffect)->blend = -1;
     }
 }
 
@@ -1246,7 +1241,7 @@ int Battle_UpdateUnitActions(Battle *battle)
             battle->stateFlags &= ~2;
             battle->extraAttacker = -1;
             for (int j = 0; j < 2; j++)
-                if (Battle_IsThirdInChain((int)battle, j)) {
+                if (Battle_IsThirdInChain((Battle *)battle, j)) {
                     battle->extraAttacker = j;
                     break;
                 }

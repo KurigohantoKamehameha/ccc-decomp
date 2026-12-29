@@ -4,7 +4,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-void *MyRoomItem_Ctor(void *arg0);
+void *MyRoomItem_Ctor(void *memory);
 #ifdef __cplusplus
 }
 #endif

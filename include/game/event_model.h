@@ -13,6 +13,9 @@ typedef struct EventModel {
     int texBank;
     int layoutRes;
     int resTable;
+    char pad5C[0xC];
+    int motion;
+    char path[0xFF];
 } EventModel;
 
 #endif

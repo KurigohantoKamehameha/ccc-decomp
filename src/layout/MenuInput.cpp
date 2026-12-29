@@ -349,37 +349,25 @@ unsigned char MenuInput_IsRightRepeat(unsigned char flag)
 
 int MenuInput_IsLHeld(void)
 {
-    int var_a1;
-
-    var_a1 = 0;
-    if ((g_Pad.btn[PAD_L].pressed == PAD_PRESSED) || (g_Pad.btn[PAD_L].pressed == PAD_HELD)) {
-        var_a1 = 1;
-    }
-    return var_a1 & 0xFF;
+    bool held = g_Pad.btn[PAD_L].pressed == PAD_PRESSED || g_Pad.btn[PAD_L].pressed == PAD_HELD;
+    return held;
 }
 
 int MenuInput_IsRHeld(void)
 {
-    int var_a1;
-
-    var_a1 = 0;
-    if ((g_Pad.btn[PAD_R].pressed == PAD_PRESSED) || (g_Pad.btn[PAD_R].pressed == PAD_HELD)) {
-        var_a1 = 1;
-    }
-    return var_a1 & 0xFF;
+    bool held = g_Pad.btn[PAD_R].pressed == PAD_PRESSED || g_Pad.btn[PAD_R].pressed == PAD_HELD;
+    return held;
 }
 
-int MenuInput_IsLeftRightPressed(int arg0)
+int MenuInput_IsLeftRightPressed(int repeat)
 {
-    char new_var;
-    int temp_s0;
-    temp_s0 = 0xFF;
-    temp_s0 = arg0 & temp_s0;
-    if (MenuInput_IsLeftPressed(temp_s0) == 1) {
-        new_var = 1;
-        return new_var;
+    int pressed = 0xFF;
+    pressed = repeat & pressed;
+    if (MenuInput_IsLeftPressed(pressed) == 1) {
+        char left = 1;
+        return left;
     }
-    return MenuInput_IsRightPressed(temp_s0);
+    return MenuInput_IsRightPressed(pressed);
 }
 
 #define true 1

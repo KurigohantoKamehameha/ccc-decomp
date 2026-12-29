@@ -1,3 +1,4 @@
+#include "game/event_res.h"
 #include "game/actor_funcs.h"
 #include "game/field_effect_funcs.h"
 
@@ -5,22 +6,14 @@
 extern "C" {
 #endif
 
-void EventRes_ReleaseActors(void *arg0)
+void EventRes_ReleaseActors(EventRes *res)
 {
-    int temp_a0;
-    int var_s1;
-    void *var_s0;
-
-    var_s1 = 0;
-    var_s0 = arg0;
-    do {
-        temp_a0 = (*(int *)((char *)var_s0 + 0x2B90));
-        if (temp_a0 >= 0) {
-            FieldEffect_DeleteByTarget(Actor_FindById(temp_a0));
-        }
-        var_s1 += 1;
-        var_s0 += 8;
-    } while (var_s1 < 0xA);
+    int i;
+    for (i = 0; i < 10; i++) {
+        int id = res->actors[i].handle;
+        if (id >= 0)
+            FieldEffect_DeleteByTarget((int)Actor_FindById(id));
+    }
 }
 
 #ifdef __cplusplus

@@ -5,6 +5,22 @@
 
 #include "game/layout.h"
 
+typedef struct DungeonFloor {
+    char name[96];
+    int chapter;
+    int area;
+    int clearedArea;
+    int altArea;
+    int altClearedArea;
+    int entry;
+    int clearedEntry;
+    int openFlag;
+    int clearFlag;
+    int seenFlag;
+    int fanCount;
+    int altFlag;
+} DungeonFloor;
+
 typedef struct DungeonSelect {
     char pad0[0x10];
     int phase;
@@ -30,7 +46,7 @@ typedef struct DungeonSelect {
     float scrollY;
     char pad2F8[0x8];
     void *data;
-    void *entries;
+    DungeonFloor *entries;
     int entryCount;
     int requestArea;
     int requestEntry;

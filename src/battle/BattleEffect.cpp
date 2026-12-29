@@ -40,26 +40,26 @@ void BattleEffect_Close(void)
 void BattleEffect_StartLoad(void)
 {
     if (g_BattleEffectLoader)
-        BattleEffectLoader_StartLoad((BattleEffectLoader *)g_BattleEffectLoader);
+        BattleEffectLoader_StartLoad(g_BattleEffectLoader);
 }
 
 void BattleEffect_UpdateUnitPacks(void)
 {
     if (g_BattleEffectLoader)
-        BattleEffectLoader_UpdateUnitPacks((BattleEffectLoader *)g_BattleEffectLoader);
+        BattleEffectLoader_UpdateUnitPacks(g_BattleEffectLoader);
 }
 
 int BattleEffect_IsUnitPacksLoaded(void)
 {
     if (g_BattleEffectLoader)
-        return BattleEffectLoader_IsUnitPacksLoaded((BattleEffectLoader *)g_BattleEffectLoader);
+        return BattleEffectLoader_IsUnitPacksLoaded(g_BattleEffectLoader);
     return 0;
 }
 
 void BattleEffect_RequestCommon(void)
 {
     if (g_BattleEffectLoader)
-        BattleEffectLoader_RequestCommon((BattleEffectLoader *)g_BattleEffectLoader);
+        BattleEffectLoader_RequestCommon(g_BattleEffectLoader);
 }
 
 void BattleEffect_UpdateCurrentLoad(void)
@@ -78,7 +78,7 @@ int BattleEffect_IsCommonLoaded(void)
 void BattleEffect_ReopenPacks(void)
 {
     if (g_BattleEffectLoader)
-        BattleEffectLoader_ReopenPacks((BattleEffectLoader *)g_BattleEffectLoader);
+        BattleEffectLoader_ReopenPacks(g_BattleEffectLoader);
 }
 
 void BattleEffect_RequestVs(void)
@@ -97,7 +97,7 @@ int BattleEffect_IsVsLoaded(void)
 void BattleEffect_ReleaseVs(void)
 {
     if (g_BattleEffectLoader)
-        BattleEffectLoader_ReleaseVs((BattleEffectLoader *)g_BattleEffectLoader);
+        BattleEffectLoader_ReleaseVs(g_BattleEffectLoader);
 }
 
 void BattleEffect_RequestField(int map)
@@ -123,7 +123,7 @@ void BattleEffect_ReleaseField(void)
 void BattleEffect_ReleaseHouguFields(void)
 {
     if (g_BattleEffectLoader)
-        BattleEffectLoader_ReleaseHouguFields((int)g_BattleEffectLoader);
+        BattleEffectLoader_ReleaseHouguFields(g_BattleEffectLoader);
 }
 
 void BattleEffect_RestoreFieldBloom(int p0)
@@ -131,7 +131,7 @@ void BattleEffect_RestoreFieldBloom(int p0)
     if (g_BattleEffectLoader == 0) {
         return;
     }
-    BattleEffectLoader_RestoreFieldBloom((int)g_BattleEffectLoader, p0, p0);
+    BattleEffectLoader_RestoreFieldBloom(g_BattleEffectLoader, p0, p0);
 }
 
 int BattleEffect_GetField(int p0)

@@ -16,7 +16,7 @@ extern "C" {
 void Sg_BuildRings(Sg *sg);
 void Sg_CallState(const void *f, Sg *sg);
 void Sg_Close(void);
-int Sg_CountUnlocked(Sg *state);
+int Sg_CountUnlocked(Sg *sg);
 int Sg_Ctor(Sg *sg, unsigned int param_2, unsigned int param_3);
 void Sg_DrawProfile(SgView *screen);
 void Sg_Dtor(Sg *sg, int f);

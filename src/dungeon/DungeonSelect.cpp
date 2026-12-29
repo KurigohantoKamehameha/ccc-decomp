@@ -38,9 +38,9 @@ extern const ScreenStateFunc D_089BC790;
 extern const ScreenStateFunc D_089BC798;
 extern int D_08A294CC[7];
 extern int DungeonSelect_GetFloor(DungeonSelect *p0, int p1);
-extern int D_089BC9C8;
-extern int D_089BC9E4;
-extern int D_08A294E8;
+extern int D_089BC9C8[7];
+extern int D_089BC9E4[7];
+extern const char *D_08A294E8[7];
 extern const ScreenStateFunc DungeonSelect_LoadAssets_method, DungeonSelect_UpdateIntro_method,
     DungeonSelect_UpdateSelect_method;
 }
@@ -79,15 +79,13 @@ typedef struct Sub {
 
 void DungeonSelect_Update(DungeonSelect *dungeonSelect)
 {
-    Sub *s;
-    DungeonSelect_CallState((char *)dungeonSelect + 0x110, dungeonSelect);
-    FadeRect_Update((Rect *)((char *)dungeonSelect + 0x2C0));
-    PopupDialog_Update((SvtSelect *)((char *)dungeonSelect + 0x190));
-    Layout_Update((Layout *)((char *)dungeonSelect + 0x50));
-    Layout_Update((Layout *)((char *)dungeonSelect + 0xB0));
-    MenuIndicator_Update((Layout *)((char *)dungeonSelect + 0x130));
-    s = ((Sub *)&dungeonSelect->cursor);
-    if (s->on == 1)
+    DungeonSelect_CallState(dungeonSelect->state, dungeonSelect);
+    FadeRect_Update((Rect *)dungeonSelect->fade);
+    PopupDialog_Update((SvtSelect *)dungeonSelect->dialog);
+    Layout_Update(&dungeonSelect->background);
+    Layout_Update(&dungeonSelect->main);
+    MenuIndicator_Update(&dungeonSelect->popup);
+    if (((unsigned char *)&dungeonSelect->cursor)[8] == 1)
         DungeonSelect_Detach();
 }
 
@@ -180,7 +178,7 @@ void DungeonSelect_LoadAssets(DungeonSelect *dungeonSelect)
         void *p;
         p = dungeonSelect->data = File_Load("interface/dungeonselect/0000.bin", 0, (int *)&size, -1, 0, 0);
         if (p != 0) {
-            dungeonSelect->entries = p;
+            dungeonSelect->entries = (DungeonFloor *)p;
             dungeonSelect->entryCount = size / 0x90;
             DungeonSelect_SetState((ScreenState *)dungeonSelect->state, DungeonSelect_UpdateIntro_method, 0);
         } else {
@@ -281,56 +279,28 @@ void DungeonSelect_RefreshFloors(char *o, int sel)
     }
 }
 
-void DungeonSelect_ShowChapterParts(int arg0, int arg1)
+void DungeonSelect_ShowChapterParts(DungeonSelect *dungeonSelect, int chapter)
 {
-    int *var_s0;
-    int *var_s1;
-    int *var_s2;
-    int temp_s3;
-    int temp_s5;
-    int var_a0;
-    int var_s4;
-
-    if ((arg1 >= 0) && ((unsigned int)arg1 < 7U)) {
-        temp_s5 = DungeonSelect_GetMaxChapter(arg0);
-        var_s4 = 0;
-        temp_s3 = arg0 + 0x50;
-        var_s2 = &D_08A294E8;
-        var_s1 = &D_089BC9E4;
-        var_s0 = &D_089BC9C8;
-        do {
-            Layout_ClearPartImageNamed((Layout *)temp_s3, (const char *)*var_s2);
-            var_a0 = *var_s1;
-            if (temp_s5 >= var_s4) {
-                var_a0 = *var_s0;
-            }
-            Layout_SetPartNamed((Layout *)temp_s3, (const char *)*var_s2, var_a0);
-            var_s4 += 1;
-            var_s2 = (int *)((signed char *)var_s2 + 4);
-            var_s1 = (int *)((signed char *)var_s1 + 4);
-            var_s0 = (int *)((signed char *)var_s0 + 4);
-        } while ((unsigned int)var_s4 < 7U);
+    if (chapter >= 0 && (unsigned int)chapter < 7) {
+        int maxChapter = DungeonSelect_GetMaxChapter((DungeonSelect *)dungeonSelect);
+        for (int i = 0; (unsigned int)i < 7; i++) {
+            Layout_ClearPartImageNamed(&dungeonSelect->background, D_08A294E8[i]);
+            int image = D_089BC9E4[i];
+            if (i <= maxChapter)
+                image = D_089BC9C8[i];
+            Layout_SetPartNamed(&dungeonSelect->background, D_08A294E8[i], image);
+        }
     }
 }
 
-int DungeonSelect_CountOpenFloors(int param_1)
+int DungeonSelect_CountOpenFloors(DungeonSelect *dungeonSelect)
 {
-    int iVar3;
-    int iVar1;
-    int iVar2;
-
-    iVar3 = 0;
-    iVar2 = 0;
-    if (iVar2 < *(int *)(param_1 + 0x308)) {
-        do {
-            iVar1 = DungeonSelect_GetFloor((DungeonSelect *)param_1, iVar2);
-            if (iVar1 != 0) {
-                iVar3 = iVar3 + 1;
-            }
-            iVar2 = iVar2 + 1;
-        } while (iVar2 < *(int *)(param_1 + 0x308));
+    int count = 0;
+    for (int i = 0; i < dungeonSelect->entryCount; i++) {
+        if (DungeonSelect_GetFloor(dungeonSelect, i))
+            count++;
     }
-    return iVar3;
+    return count;
 }
 
 int DungeonSelect_GetFloorName(void *arg0, int arg1)
@@ -346,28 +316,16 @@ int DungeonSelect_GetFloorName(void *arg0, int arg1)
     return r0;
 }
 
-int DungeonSelect_GetMaxChapter(int param_1)
+int DungeonSelect_GetMaxChapter(DungeonSelect *dungeonSelect)
 {
-    int iVar1;
-    int iVar2;
-    int iVar3;
-    int iVar4;
-
-    iVar4 = -1;
-    iVar1 = DungeonSelect_CountOpenFloors(param_1);
-    iVar3 = 0;
-    if (iVar3 < iVar1) {
-        do {
-            iVar2 = DungeonSelect_GetFloor((DungeonSelect *)param_1, iVar3);
-            if (iVar2 != 0) {
-                if (iVar4 < *(int *)(iVar2 + 0x60)) {
-                    iVar4 = *(int *)(iVar2 + 0x60);
-                }
-            }
-            iVar3 = iVar3 + 1;
-        } while (iVar3 < iVar1);
+    int maxChapter = -1;
+    int count = DungeonSelect_CountOpenFloors(dungeonSelect);
+    for (int i = 0; i < count; i++) {
+        DungeonFloor *floor = (DungeonFloor *)DungeonSelect_GetFloor(dungeonSelect, i);
+        if (floor)
+            maxChapter = maxChapter < floor->chapter ? floor->chapter : maxChapter;
     }
-    return iVar4;
+    return maxChapter;
 }
 
 typedef struct E {
@@ -471,19 +429,19 @@ void DungeonSelect_UpdateIntro(C *c)
         Bump(&c->b, "point_goal_02", 1);
         DungeonSelect_RefreshFloors((char *)c, 0);
         int n = 0;
-        DungeonSelect_ShowChapterParts((int)c, n);
+        DungeonSelect_ShowChapterParts((DungeonSelect *)c, n);
         c->chapter = n;
         FadeRect_FadeIn((FadeRect *)c->fade);
         LayoutColor k;
-        int m = DungeonSelect_CountOpenFloors((int)c) - 1;
+        int m = DungeonSelect_CountOpenFloors((DungeonSelect *)c) - 1;
         if (m >= 0) {
             Msg g = c->sm.m;
             g.a = m;
             DungeonSelect_SetParam(&c->sm, &g);
             if (DungeonSelect_GetFloor((DungeonSelect *)c, g.a)) {
                 DungeonSelect_RefreshFloors((char *)c, g.a);
-                int r = DungeonSelect_GetMaxChapter((int)c);
-                DungeonSelect_ShowChapterParts((int)c, r);
+                int r = DungeonSelect_GetMaxChapter((DungeonSelect *)c);
+                DungeonSelect_ShowChapterParts((DungeonSelect *)c, r);
                 c->chapter = r;
                 c->scrollY = r * -40.0f;
                 Layout_SetPartOffsetNamed(&c->a, "img_00", (const Vec2 *)&c->scrollX);

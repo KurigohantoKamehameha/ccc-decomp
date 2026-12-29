@@ -62,7 +62,7 @@ void GameOver_LoadAssets(void)
         state = memory;
     }
     g_GameOverScreen = (GameOver *)state;
-    GameOver_SetupLayout((int)state);
+    GameOver_SetupLayout((GameOver *)state);
     g_GameOverResult = 1;
 }
 
@@ -139,34 +139,26 @@ void GameOver_Dtor(GameOver *over, int f)
     }
 }
 
-void GameOver_SetupLayout(int param_1)
+void GameOver_SetupLayout(GameOver *gameOver)
 {
-    unsigned int uVar1;
-    unsigned int *puVar2;
-    int iVar3;
-
-    FileBuf_Load((FileRef *)(void *)(param_1 + 0x1a0), (int)s_interface_gameover_gov_bin);
-    uVar1 = (unsigned int)LayoutRes_Get(0x3d, 1);
-    puVar2 = (unsigned int *)Mob_CreateOrFail(1, (Script *)uVar1, -1, 0, 0);
-    *(unsigned int **)(param_1 + 0x48) = puVar2;
-    *(unsigned int *)puVar2[7] = 0x1a;
-    iVar3 = Mob_FindPart((Script *)(*(int *)(*(int *)(param_1 + 0x48) + 4)), s_cgr_01);
-    Mob_SetPartPriority((Script *)(*(void **)(*(int *)(param_1 + 0x48) + 4)), iVar3, 0xe);
-    iVar3 = Mob_FindPart((Script *)(*(int *)(*(int *)(param_1 + 0x48) + 4)), s_cgr_02);
-    Mob_SetPartPriority((Script *)(*(void **)(*(int *)(param_1 + 0x48) + 4)), iVar3, 0xe);
-    uVar1 = (unsigned int)LayoutRes_Get(0x3e, 1);
-    puVar2 = (unsigned int *)Mob_CreateOrFail(1, (Script *)uVar1, -1, 0, 0);
-    *(unsigned int **)(param_1 + 0x4c) = puVar2;
-    *(unsigned int *)puVar2[7] = 0x1a;
-    *(unsigned int *)(param_1 + 0x54) = 0;
-    *(unsigned int *)(param_1 + 0x5c) = 0;
-    iVar3 = Mob_FindPart((Script *)(*(int *)(*(int *)(param_1 + 0x4c) + 4)), s_csr_00);
-    if (iVar3 != -1) {
-        Mob_SetPartFrame((Script *)(*(void **)(*(int *)(param_1 + 0x4c) + 4)), iVar3, 0x134);
-        Mob_SetPartImage((Script *)(*(void **)(*(int *)(param_1 + 0x4c) + 4)), iVar3, 0, 0x134000f);
+    FileBuf_Load(&gameOver->text, (int)s_interface_gameover_gov_bin);
+    gameOver->mob = Mob_CreateOrFail(1, (Script *)LayoutRes_Get(0x3D, 1), -1, 0, 0);
+    gameOver->mob->packs[0] = 0x1A;
+    int part = Mob_FindPart((Script *)gameOver->mob->layout, s_cgr_01);
+    Mob_SetPartPriority((Script *)gameOver->mob->layout, part, 0xE);
+    part = Mob_FindPart((Script *)gameOver->mob->layout, s_cgr_02);
+    Mob_SetPartPriority((Script *)gameOver->mob->layout, part, 0xE);
+    gameOver->loadMob = Mob_CreateOrFail(1, (Script *)LayoutRes_Get(0x3E, 1), -1, 0, 0);
+    gameOver->loadMob->packs[0] = 0x1A;
+    gameOver->step = 0;
+    gameOver->state = 0;
+    part = Mob_FindPart((Script *)gameOver->loadMob->layout, s_csr_00);
+    if (part != -1) {
+        Mob_SetPartFrame((Script *)gameOver->loadMob->layout, part, 0x134);
+        Mob_SetPartImage((Script *)gameOver->loadMob->layout, part, 0, 0x134000F);
     }
-    Task_AddChild((Task *)g_RootTask, (Task *)param_1);
-    Task_SetPriority((Task *)param_1, 7);
+    Task_AddChild((Task *)g_RootTask, (Task *)gameOver);
+    Task_SetPriority((Task *)gameOver, 7);
 }
 
 bool GameOver_Create(void)

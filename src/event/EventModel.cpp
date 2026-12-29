@@ -15,19 +15,19 @@
 #include "game/task_globals.h"
 #include "game/tex_bank_funcs.h"
 
-int EventModel_Ctor(int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4, unsigned int param_5)
+EventModel *EventModel_Ctor(EventModel *model, int texBank, int layoutRes, int resTable, int motion)
 {
-    Task_Ctor((Task *)param_1, 0);
-    *(unsigned char **)(param_1 + 0x44) = (unsigned char *)&EventModel_vtable;
-    *(unsigned int *)(param_1 + 0x48) = 0;
-    *(unsigned int *)(param_1 + 0x4c) = 0;
-    *(unsigned int *)(param_1 + 0x50) = param_2;
-    *(unsigned int *)(param_1 + 0x54) = param_3;
-    *(unsigned int *)(param_1 + 0x58) = param_4;
-    *(unsigned int *)(param_1 + 0x68) = param_5;
-    memset((unsigned int *)(param_1 + 0x6c), 0, 0xff);
-    Task_AddChild((Task *)g_RootTask, (Task *)param_1);
-    return param_1;
+    Task_Ctor((Task *)model, 0);
+    model->vtable = EventModel_vtable;
+    model->obj = 0;
+    model->state = 0;
+    model->texBank = texBank;
+    model->layoutRes = layoutRes;
+    model->resTable = resTable;
+    model->motion = motion;
+    memset(model->path, 0, sizeof(model->path));
+    Task_AddChild((Task *)g_RootTask, (Task *)model);
+    return model;
 }
 
 void EventModel_Dtor(EventModel *eventModel, int f)

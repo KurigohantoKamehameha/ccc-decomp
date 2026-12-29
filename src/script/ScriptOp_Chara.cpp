@@ -1467,7 +1467,7 @@ FORCE_INLINE void ReplaceActor(Script *script, int *pc)
             void *event = (void *)Event_Get();
             if (event) {
                 if (!hasAltData)
-                    Event_AddActorRestore((int)event, charaId, modelVariant, oldVariant);
+                    Event_AddActorRestore((Event *)event, charaId, modelVariant, oldVariant);
                 Event_AttachMotions((Event *)event, replacement);
             }
         }

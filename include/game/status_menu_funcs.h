@@ -16,7 +16,7 @@ extern "C" {
 void StatusMenu_CallState(const void *f, StatusMenu *statusMenu);
 void StatusMenu_Close(void);
 char *StatusMenu_Ctor(char *s);
-void StatusMenu_Draw(int menu);
+void StatusMenu_Draw(StatusMenu *menu);
 void StatusMenu_DrawExtraPanel(void *oArg);
 void StatusMenu_DrawExtraProfile(StatusMenu *statusMenu);
 void StatusMenu_DrawPlayerPanel(StatusMenuPanel *panel);

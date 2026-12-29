@@ -183,20 +183,13 @@ int Day_GetNearestRound(void)
     return 0;
 }
 
-int Day_GetNumberInRound(int arg0)
+int Day_GetNumberInRound(int day)
 {
-    int var_a0;
-    int var_a1;
-    var_a0 = arg0;
-    var_a1 = var_a0 < 0xA;
-    if (var_a0 == (-1)) {
-        var_a0 = *((int *)(((signed char *)(&g_Save)) + 0x68));
-        ;
-    }
-    if ((var_a0 < 0xA) == 0) {
-        return Day_GetIndexInRound(var_a0) + 1;
-    }
-    return 0;
+    if (day == -1)
+        day = g_Save.chapter;
+    if (day < 0xA)
+        return 0;
+    return Day_GetIndexInRound(day) + 1;
 }
 
 extern "C" {

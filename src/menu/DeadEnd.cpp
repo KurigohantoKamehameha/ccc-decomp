@@ -28,22 +28,17 @@ extern const char s_interface_deadend_deadend_txb[1], s_interface_deadend_badend
     s_interface_deadend_neverend_txb[1], s_interface_deadend_fin_txb[1], s_interface_deadend_continued_txb[1];
 }
 
-int DeadEnd_Open(int arg0, int kind)
+int DeadEnd_Open(int fadeFrames, int kind)
 {
-    int temp_a1;
-    int temp_v0;
-    int var_s3;
-
     if (g_DeadEnd == 0) {
-        temp_a1 = g_GameState.flags | 0x100000;
-        g_GameState.flags = temp_a1;
-        var_s3 = 0;
-        temp_v0 = (int)Mem_New(0xD0);
-        if (temp_v0 != 0) {
-            DeadEnd_Ctor((DeadEnd *)temp_v0, arg0, kind);
-            var_s3 = temp_v0;
+        g_GameState.flags |= 0x100000;
+        DeadEnd *deadEnd = 0;
+        DeadEnd *memory = (DeadEnd *)Mem_New(sizeof(DeadEnd));
+        if (memory) {
+            DeadEnd_Ctor(memory, fadeFrames, kind);
+            deadEnd = memory;
         }
-        g_DeadEnd = (DeadEnd *)var_s3;
+        g_DeadEnd = deadEnd;
     }
     return g_DeadEnd != 0;
 }

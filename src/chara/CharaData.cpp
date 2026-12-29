@@ -1,3 +1,4 @@
+#include "game/actor.h"
 #include "game/area_funcs.h"
 #include "game/chara_data_funcs.h"
 #include "game/chara_data_globals.h"
@@ -14,42 +15,25 @@
 #include "game/uv_anim_pak_funcs.h"
 #include "game/tex_bank_funcs.h"
 
-int CharaData_GetModelFlags(ActorSettings *actorSettings, int arg1)
+int CharaData_GetModelFlags(ActorSettings *actorSettings, int unused)
 {
-    int *arg0 = (int *)actorSettings;
-    int temp_a0;
-    int temp_a0_2;
-    int temp_a1;
-    int var_s1;
-    int var_s1_2;
-
-    temp_a0 = *arg0;
-    var_s1_2 = 0;
-    if (temp_a0 & 1) {
-        var_s1_2 = 1;
-    }
-    if (temp_a0 & 4) {
-        var_s1_2 |= 8;
-    }
-    if (temp_a0 & 0x10) {
-        var_s1_2 |= 0x10;
-    }
-    if (temp_a0 & 0x20) {
-        var_s1_2 |= 0x20;
-    }
-    temp_a1 = temp_a0 & 0x200;
-    if (temp_a1 != 0) {
-        var_s1_2 |= 0x400;
-    }
-    temp_a0_2 = temp_a0 & 0x400;
-    if (temp_a0_2 != 0) {
-        var_s1_2 |= 0x800;
-    }
-    var_s1 = var_s1_2 | 0x200;
-    if ((Area_UsesMotionPak4() != 0) && (*arg0 & 0x80)) {
-        var_s1 |= 0x100;
-    }
-    return var_s1;
+    int flags = 0;
+    if (actorSettings->flags & 1)
+        flags = 1;
+    if (actorSettings->flags & 4)
+        flags |= 8;
+    if (actorSettings->flags & 0x10)
+        flags |= 0x10;
+    if (actorSettings->flags & 0x20)
+        flags |= 0x20;
+    if (actorSettings->flags & 0x200)
+        flags |= 0x400;
+    if (actorSettings->flags & 0x400)
+        flags |= 0x800;
+    flags |= 0x200;
+    if (Area_UsesMotionPak4() && (actorSettings->flags & 0x80))
+        flags |= 0x100;
+    return flags;
 }
 
 void CharaData_InitList(void)
@@ -81,7 +65,7 @@ void CharaData_Free(CharacterData *data)
     }
     if (data->flags & 0x80)
         Portrait_Free((*(void **)&data->id));
-    DList_Remove((DListNode *)&data->owner);
+    DList_Remove(&data->node);
     if (data) {
         Model_Dtor((Model *)&data->resource, 2);
         Mem_Free(data);
@@ -102,26 +86,14 @@ CharacterData *CharaData_Find(int k)
 
 #define NULL 0
 
-void *CharaData_FindExact(int arg0, int arg1, int arg2)
+void *CharaData_FindExact(int id, int costume, int variant)
 {
-    void *temp_v0;
-    void *var_a3;
-
-    var_a3 = (*(void **)((char *)(&g_CharaDataList) + 4));
-    if (var_a3 != &g_CharaDataList) {
-    loop_1:
-        temp_v0 = (*(void **)((char *)var_a3 + 0));
-        if (((*(int *)((char *)temp_v0 + 0)) != arg0) || ((*(int *)((char *)temp_v0 + 0xC)) != arg2) ||
-            ((*(int *)((char *)temp_v0 + 0x10)) != arg1)) {
-            var_a3 = (*(void **)((char *)var_a3 + 4));
-            if (var_a3 == &g_CharaDataList) {
-                return NULL;
-            }
-            goto loop_1;
-        }
-        return temp_v0;
+    for (DListNode *node = g_CharaDataList.next; node != &g_CharaDataList; node = node->next) {
+        CharacterData *data = (CharacterData *)node->data;
+        if (data->id == id && data->variant == variant && data->costume == costume)
+            return data;
     }
-    return NULL;
+    return 0;
 }
 
 unsigned int CharaData_GetScript(CharacterData *data, unsigned int *param_2, unsigned int path)

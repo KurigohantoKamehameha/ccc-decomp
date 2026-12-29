@@ -97,23 +97,20 @@ void HuntingGet_RequestPack(HuntingGet *huntingGet)
 
 void HuntingGet_Unload(HuntingGet *huntingGet)
 {
-    int temp_a0;
-    int temp_s0;
-
     LayoutRes_Unload(0x4C);
     TexBank_Free(0x101);
     ResTable_Remove(0x23);
-    temp_a0 = (*(int *)((char *)huntingGet + 0x48));
-    if (temp_a0 != 0) {
-        Mob_Delete((Mob *)temp_a0);
-    }
-    temp_s0 = (*(int *)((char *)huntingGet + 0x50));
-    if (temp_s0 < 2) {
-        if (temp_s0 >= 0) {
-            Pak_Release((int)(&D_089BC058));
-        }
-    } else if (temp_s0 < 4) {
-        Pak_Release((int)(&D_089BC070));
+    if (huntingGet->mob)
+        Mob_Delete(huntingGet->mob);
+    switch (huntingGet->state) {
+    case 0:
+    case 1:
+        Pak_Release((int)&D_089BC058);
+        break;
+    case 2:
+    case 3:
+        Pak_Release((int)&D_089BC070);
+        break;
     }
 }
 

@@ -11,7 +11,7 @@ extern "C" {
 #endif
 void Vec3_Add(int a, Vec3 *o, void *arg2);
 Vec3W *Vec3_AddTo(Vec3W *a, Vec3W *b);
-void *Vec3_Copy(void *arg0, void *arg1);
+void *Vec3_Copy(void *out, void *in);
 void *Vec3_CopyIfSet(void *d, const void *s);
 float Vec3_Distance(Vec3 *a, Vec3 *b);
 float Vec3_DistanceSq(Vec3 *a, Vec3 *b);

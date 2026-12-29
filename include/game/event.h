@@ -17,10 +17,16 @@ enum {
     EVENT_DONE = 6
 };
 
+typedef struct ActorRestore {
+    int actorId;
+    int level;
+    int who;
+} ActorRestore;
+
 typedef struct Event {
     int state;
     int scriptOffset;
-    char pad8[0x78];
+    ActorRestore restores[10];
     int restoreCount;
     unsigned char keepActorsVisible;
     char pad85[0x3];

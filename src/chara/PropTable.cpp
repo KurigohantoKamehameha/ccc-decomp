@@ -19,25 +19,16 @@ int PropTable_Get(int p0)
     return ((S1 *)g_PropModels)->props[p0];
 }
 
-int PropTable_Create(int arg0)
+int PropTable_Create(int count)
 {
-    int temp_s1;
-    int new_var2;
-    unsigned char new_var;
-    int temp_v0;
-    new_var = 4;
-    if (arg0 != 0) {
-        temp_s1 = arg0 * new_var;
-        temp_v0 = (int)(Mem_NewArray(temp_s1));
-        g_PropModels = (char **)temp_v0;
-        new_var2 = temp_v0;
-        if (new_var2 != 0) {
-            memset((void *)new_var2, 0, temp_s1);
-            g_PropCount = arg0;
-            return 1;
-        }
+    if (count == 0)
+        return 1;
+    int size = count * sizeof(char *);
+    g_PropModels = (char **)Mem_NewArray(size);
+    if (g_PropModels == 0)
         return 0;
-    }
+    memset(g_PropModels, 0, size);
+    g_PropCount = count;
     return 1;
 }
 

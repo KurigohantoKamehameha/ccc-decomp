@@ -12,14 +12,14 @@ typedef struct GalleryScreenParams GalleryScreenParams;
 extern "C" {
 #endif
 void Gallery_CallState(const void *f, GalleryScreen *galleryScreen);
-unsigned int Gallery_CheckEntryFlags(unsigned int param_1, int param_2);
+unsigned int Gallery_CheckEntryFlags(unsigned int unused, int entry);
 void Gallery_Close(void);
 int Gallery_Ctor(GalleryScreen *screen);
 void Gallery_Draw(GalleryScreen *screen);
 void Gallery_Dtor(GalleryScreen *screen, int f);
 void Gallery_Finish(GalleryScreen *screen);
 int Gallery_GetEntry(int a, unsigned int kind, int idx);
-int Gallery_GetEntryMovie(int arg0, int arg1, int arg2);
+int Gallery_GetEntryMovie(int gallery, int kind, int index);
 int Gallery_GetEntryPath(int p0, int arg1, int arg2);
 int Gallery_GetPageTable(GalleryScreen *galleryScreen, int kind, GalleryPart **list, int *count);
 int Gallery_IsDone(void);

@@ -43,17 +43,14 @@ void Select_LoadAssets(void)
 
 void Select_Open(void)
 {
-    int temp_v0;
-    int var_s1;
-
-    var_s1 = 0;
-    temp_v0 = (int)(Mem_New(0xC0));
-    if (temp_v0 != 0) {
-        Select_Ctor(temp_v0);
-        var_s1 = temp_v0;
+    Select *select = 0;
+    Select *memory = (Select *)Mem_New(sizeof(Select));
+    if (memory) {
+        Select_Ctor(memory);
+        select = memory;
     }
-    D_08A29524 = (void *)var_s1;
-    Select_CreateMob(var_s1);
+    D_08A29524 = select;
+    Select_CreateMob((int)select);
 }
 
 struct S1;
@@ -90,17 +87,17 @@ int Select_Show(void)
     return 1;
 }
 
-int Select_Ctor(int param_1)
+Select *Select_Ctor(Select *select)
 {
-    Task_Ctor((Task *)param_1, 0);
-    *(unsigned char **)(param_1 + 0x44) = (unsigned char *)&Select_vtable;
-    Layout_Ctor((Layout *)(param_1 + 0x50));
-    *(unsigned int *)(param_1 + 0x4c) = 0;
-    *(unsigned int *)(param_1 + 0xb0) = 0xffffffff;
-    *(unsigned int *)(param_1 + 0xb4) = 0;
-    *(unsigned int *)(param_1 + 0xb8) = 0;
-    *(unsigned int *)(param_1 + 0x48) = 0;
-    return param_1;
+    Task_Ctor((Task *)select, 0);
+    select->vtable = Select_vtable;
+    Layout_Ctor((Layout *)select->indicator);
+    select->mob = 0;
+    select->targetRow = -1;
+    select->row = 0;
+    select->previousRow = 0;
+    select->step = 0;
+    return select;
 }
 
 void Select_JumpToArea(Select *select)

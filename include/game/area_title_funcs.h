@@ -7,7 +7,7 @@ typedef struct AreaTitle AreaTitle;
 extern "C" {
 #endif
 void AreaTitle_Close(void);
-void *AreaTitle_Ctor(void *arg0, int arg1);
+AreaTitle *AreaTitle_Ctor(AreaTitle *title, int index);
 void AreaTitle_Draw(AreaTitle *areaTitle);
 void AreaTitle_Dtor(AreaTitle *areaTitle, int f);
 int AreaTitle_Get(void);

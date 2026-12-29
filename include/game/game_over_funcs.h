@@ -20,7 +20,7 @@ int GameOver_LoadIfReady(void *arg0);
 void GameOver_Open(void);
 void GameOver_ReleasePack(void);
 void GameOver_RequestPack(void);
-void GameOver_SetupLayout(int param_1);
+void GameOver_SetupLayout(GameOver *gameOver);
 void GameOver_Unload(void);
 void GameOver_Update(void);
 int GameOver_UpdateClose(void);

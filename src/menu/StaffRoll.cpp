@@ -148,27 +148,17 @@ void StaffRoll_LoadPack(StaffRoll *roll)
 
 void StaffRoll_Unload(StaffRoll *roll)
 {
-    int temp_a0;
-    unsigned int var_s3;
-    void *var_s2;
-
-    Layout_Release((Layout *)(void *)((char *)&roll->layoutB0));
-    Layout_Release((Layout *)(void *)((char *)&roll->layout));
-    if (EffectSystem_IsOpen() != 0) {
+    Layout_Release(&roll->layoutB0);
+    Layout_Release(&roll->layout);
+    if (EffectSystem_IsOpen())
         EffectSystem_Close();
-    }
-    var_s3 = 0;
-    var_s2 = roll;
-    do {
-        temp_a0 = (*(int *)((char *)var_s2 + 0x130));
-        if (temp_a0 != 0) {
-            Effect_Delete((Effect *)temp_a0);
-            (*(int *)((char *)var_s2 + 0x130)) = 0;
+    for (unsigned int i = 0; i < 7; i++) {
+        if (roll->effects[i]) {
+            Effect_Delete((Effect *)roll->effects[i]);
+            roll->effects[i] = 0;
         }
-        var_s3 += 1;
-        var_s2 = (void *)((signed char *)var_s2 + 4);
-    } while (var_s3 < 7U);
-    if (g_StaffRollEffectPack != 0) {
+    }
+    if (g_StaffRollEffectPack) {
         EffectSystem_RemovePack(g_StaffRollEffectPack);
         File_Free((void *)g_StaffRollEffectPack);
     }
@@ -178,7 +168,7 @@ void StaffRoll_Unload(StaffRoll *roll)
     ResTable_Remove(0x445);
     LayoutRes_Unload(0x449);
     LayoutRes_Unload(0x446);
-    StaffRoll_SetState((ScreenState *)(void *)((char *)&roll->state), StaffRoll_ReleasePack_method, 0);
+    StaffRoll_SetState(&roll->state, StaffRoll_ReleasePack_method, 0);
 }
 
 void StaffRoll_ReleasePack(StaffRoll *roll)

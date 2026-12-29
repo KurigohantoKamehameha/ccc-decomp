@@ -16,7 +16,8 @@ typedef struct PoemTask {
     Layout layout;
     char state[0x10];
     int step;
-    char padC4[0x8];
+    char padC4[0x4];
+    int fC8;
     unsigned char finished;
     unsigned char ownsEffects;
     char padCE[0x2];

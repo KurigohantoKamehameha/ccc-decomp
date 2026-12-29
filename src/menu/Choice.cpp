@@ -37,7 +37,7 @@ void Choice_Open(void)
         T *r = 0;
         T *p = (T *)Mem_New(0x290);
         if (p) {
-            Choice_Ctor((int)p);
+            Choice_Ctor((Choice *)p);
             r = p;
         }
         g_Choice = (Choice *)r;
@@ -103,18 +103,18 @@ int Choice_IsActive(void)
     return ((unsigned int)(g_Choice->step ^ 0xA) < 1);
 }
 
-int Choice_Ctor(int param_1)
+Choice *Choice_Ctor(Choice *choice)
 {
-    Task_Ctor((Task *)param_1, 0);
-    *(unsigned char **)(param_1 + 0x44) = (unsigned char *)&Choice_vtable;
-    Layout_Ctor((Layout *)(param_1 + 0x50));
-    *(unsigned int *)(param_1 + 0xb0) = 0;
-    *(unsigned int *)(param_1 + 0xb4) = 0;
-    *(unsigned int *)(param_1 + 0xb8) = 0;
-    *(unsigned int *)(param_1 + 0xbc) = 6;
-    memset((unsigned int *)(param_1 + 0xc0), 0, 0x1c0);
-    memset((unsigned int *)(param_1 + 0x280), 0, 7);
-    return param_1;
+    Task_Ctor((Task *)choice, 0);
+    choice->vtable = Choice_vtable;
+    Layout_Ctor(&choice->surface);
+    choice->step = 0;
+    choice->flags = 0;
+    choice->row = 0;
+    choice->rowCount = 6;
+    memset(choice->text, 0, sizeof(choice->text));
+    memset(choice->disabled, 0, sizeof(choice->disabled));
+    return choice;
 }
 
 void Choice_Dtor(Choice *choice, int f)

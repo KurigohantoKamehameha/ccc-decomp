@@ -6,7 +6,7 @@ typedef struct EventModel EventModel;
 #ifdef __cplusplus
 extern "C" {
 #endif
-int EventModel_Ctor(int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4, unsigned int param_5);
+EventModel *EventModel_Ctor(EventModel *model, int texBank, int layoutRes, int resTable, int motion);
 void EventModel_Draw(EventModel *eventModel);
 void EventModel_Dtor(EventModel *eventModel, int f);
 void EventModel_FreePak(EventModel *eventModel);

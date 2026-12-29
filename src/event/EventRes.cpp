@@ -438,30 +438,20 @@ void EventRes_AddPicture(EventRes *eventRes, char *path, int x)
     }
 }
 
-void EventRes_AddTexture(EventRes *eventRes, unsigned int param_2, unsigned int param_3)
+void EventRes_AddTexture(EventRes *eventRes, const char *path, int id)
 {
-    unsigned int uVar1;
-    int iVar2;
-    int iVar3;
-    int iVar4;
-
-    if (*(int *)(((int)eventRes) + 0x2cd8) < 0xf) {
-        iVar4 = 0;
-        iVar3 = 0;
-        iVar2 = (int)eventRes;
-        do {
-            iVar3 = iVar3 + 1;
-            if (*(int *)(iVar2 + 0x20bc) < 0)
+    if (eventRes->textureCount < 15) {
+        int slot = 0;
+        for (int i = 0; i < 15; i++) {
+            if (eventRes->textures[i].handle < 0)
                 break;
-            iVar4 = iVar4 + 1;
-            iVar2 = iVar2 + 8;
-        } while (iVar3 < 0xf);
-        uVar1 = BustTex_FindIdByPath((const char *)param_2);
-        iVar2 = ((int)eventRes) + iVar4 * 8;
-        *(unsigned int *)(iVar2 + 0x20bc) = uVar1;
-        *(unsigned int *)(iVar2 + 0x20c0) = param_3;
-        TexBank_Load((char *)param_2, uVar1, 0);
-        *(int *)(((int)eventRes) + 0x2cd8) = *(int *)(((int)eventRes) + 0x2cd8) + 1;
+            slot++;
+        }
+        int texture = BustTex_FindIdByPath(path);
+        eventRes->textures[slot].handle = texture;
+        eventRes->textures[slot].id = id;
+        TexBank_Load((char *)path, texture, 0);
+        eventRes->textureCount++;
     }
 }
 
@@ -521,31 +511,19 @@ void EventRes_AddSoundBank(EventRes *eventRes, int id, int tag)
     }
 }
 
-void EventRes_AddCamBank(EventRes *eventRes, int param_2, unsigned int param_3)
+void EventRes_AddCamBank(EventRes *eventRes, int path, int id)
 {
-    void *pvVar1;
-    int iVar2;
-    int iVar3;
-    if ((*((int *)(((int)eventRes) + 0x2cec))) < 10) {
-        iVar2 = 0;
-        iVar3 = (int)eventRes;
-        do {
-            iVar2 = iVar2 + 1;
-            if ((*((int *)(iVar3 + 0x2b40))) == 0) {
-                pvVar1 = (void *)CamBank_Load(param_2);
-                *((void **)(iVar3 + 0x2b40)) = pvVar1;
-                if (pvVar1 == (void *)0x0) {
-                    return;
-                }
-                iVar2 = *((int *)(((int)eventRes) + 0x2cec));
-                *((unsigned int *)(iVar3 + 0x2b44)) = param_3;
-                *((int *)(((int)eventRes) + 0x2cec)) = iVar2 + 1;
-                if ((param_2 && param_2) && param_2) {
+    if (eventRes->camBankCount < 10) {
+        for (int i = 0; i < 10; i++) {
+            if (eventRes->camBanks[i].handle == 0) {
+                eventRes->camBanks[i].handle = (int)CamBank_Load(path);
+                if (eventRes->camBanks[i].handle) {
+                    eventRes->camBanks[i].id = id;
+                    eventRes->camBankCount++;
                 }
                 return;
             }
-            iVar3 = iVar3 + 8;
-        } while (iVar2 < 10);
+        }
     }
 }
 

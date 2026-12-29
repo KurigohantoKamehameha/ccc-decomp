@@ -9,7 +9,7 @@ extern "C" {
 #endif
 void Select_Close(void);
 void Select_CreateMob(int param_1);
-int Select_Ctor(int param_1);
+Select *Select_Ctor(Select *select);
 void Select_DrawTextAtPart(Select *select, Mob *o, int x, int y, const char *name, const char *text, int rgb);
 void Select_Dtor(Select *t, int f);
 int Select_GetAreaId(Select *select, int p1);

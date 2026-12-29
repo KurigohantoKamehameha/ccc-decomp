@@ -52,20 +52,20 @@ void PoemTask_GetLightPos(Vec2W *out, char *obj)
 
 int PoemTask_Ctor(PoemTask *poemTask)
 {
-    int param_1 = (int)poemTask;
-    Task_Ctor((Task *)param_1, 0);
-    *(unsigned char **)(param_1 + 0x44) = (unsigned char *)&PoemTask_vtable;
-    *(unsigned char **)(param_1 + 0x48) = (unsigned char *)&PoemTask_ifaceVtable;
-    Layout_Init((Layout *)(void *)(param_1 + 0x50));
-    PoemTaskState_Ctor((ScreenState *)(unsigned int *)(param_1 + 0xb0));
-    *(unsigned int *)(param_1 + 200) = 0;
-    *(unsigned char *)(param_1 + 0xcc) = 0;
-    *(unsigned char *)(param_1 + 0xcd) = 0;
-    *(unsigned int *)(param_1 + 0xd0) = 0;
-    Task_AddChild((Task *)g_RootTask, (Task *)param_1);
-    Task_SetPriority((Task *)param_1, 7);
-    PoemTask_SetState((ScreenState *)(param_1 + 0xb0), D_089BD5D0, 0);
-    return param_1;
+    Task_Ctor((Task *)poemTask, 0);
+    poemTask->vtable = PoemTask_vtable;
+    ((void **)poemTask)[18] = PoemTask_ifaceVtable;
+    Layout_Init(&poemTask->layout);
+    ScreenState *state = (ScreenState *)poemTask->state;
+    PoemTaskState_Ctor(state);
+    poemTask->fC8 = 0;
+    poemTask->finished = 0;
+    poemTask->ownsEffects = 0;
+    poemTask->effectPack = 0;
+    Task_AddChild((Task *)g_RootTask, (Task *)poemTask);
+    Task_SetPriority((Task *)poemTask, 7);
+    PoemTask_SetState(state, D_089BD5D0, 0);
+    return (int)poemTask;
 }
 
 typedef struct Iface {

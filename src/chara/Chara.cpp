@@ -524,7 +524,7 @@ Actor *Chara_LoadModel(int side, int kind, int id, int slot, int charaId, bool p
             if (key) {
                 Eq *e = tab[i];
                 PaletteAnim_SetParams(actor->paletteAnims + i, e->row, e->start, e->backwards, e->count, e->speed);
-                PaletteAnim_SetTexture(&actor->paletteAnims[i],(Texture *)key);
+                PaletteAnim_SetTexture(&actor->paletteAnims[i], (Texture *)key);
                 Model_SetFlags(&actor->model, 0x1000);
             }
         }
@@ -684,8 +684,8 @@ CharacterData *Chara_LoadData(int id, unsigned int flags, int arg10, int arg0C, 
     else
         entry = new CharacterData;
 
-    DList_Init((DListNode *)&entry->owner);
-    entry->owner = entry;
+    DList_Init(&entry->node);
+    entry->node.data = entry;
     entry->id = id;
     entry->flags = flags;
     entry->costume = arg10;
@@ -698,7 +698,7 @@ CharacterData *Chara_LoadData(int id, unsigned int flags, int arg10, int arg0C, 
     entry->f18 = 0;
     entry->effectPack = 0;
     entry->group = CharaId_GetBase(id);
-    DList_InsertBefore((DListNode *)((char *)&g_CharaDataList), (DListNode *)&entry->owner);
+    DList_InsertBefore((DListNode *)((char *)&g_CharaDataList), &entry->node);
     if (entry->flags & 0x1000)
         sprintf(path, s_chr_s_0000_ex_dat_2, g_CharaNames[CharaId_GetBase(id)]);
     else
@@ -1773,7 +1773,7 @@ inline void Set0(Actor *actor, int id, void *data, int own)
             data = actor->data;
         } else
             actor->data = data;
-        MasterParam_Copy(data, (int)((void *)actor->charaId));
+        MasterParam_Copy((MasterParam *)data, (int)((void *)actor->charaId));
     }
 }
 
@@ -2034,16 +2034,10 @@ void Chara_LoadCamBank(BattleUnit *unit)
 
 int Chara_CountSkills(int actor)
 {
-    int var_s2;
-    int var_s3;
-
-    var_s3 = 0;
-    var_s2 = 0;
-    do {
-        if (Chara_GetSkill((Actor *)actor, var_s2, 1, 0) != -1) {
-            var_s3 += 1;
-        }
-        var_s2 += 1;
-    } while (var_s2 < 0xB);
-    return var_s3;
+    int count = 0;
+    for (int i = 0; i < 0xB; i++) {
+        if (Chara_GetSkill((Actor *)actor, i, 1, 0) != -1)
+            count++;
+    }
+    return count;
 }

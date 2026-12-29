@@ -36,7 +36,7 @@ void BattleHud_DrawStatusIcons(BattleHud *hud, int who);
 void BattleHud_DrawSupport(BattleHud *battleHud);
 void BattleHud_DrawUnitName(BattleUnit *view, int which, int pri);
 void BattleHud_DrawUnitPanel(void *sArg, int side);
-void BattleHud_DrawUnitPanels(BattleHud *battleHud);
+void BattleHud_DrawUnitPanels(BattleHud *hud);
 void BattleHud_DrawVs(BattleHud *hud);
 void BattleHud_EndLevelUp(BattleHud *hud);
 void BattleHud_FillRect(unsigned int color, int texture, int mode, int priority, float x, float y, float width, float height);

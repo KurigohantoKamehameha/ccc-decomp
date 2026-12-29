@@ -234,17 +234,12 @@ void MyRoom_PlayMotion(MyRoom *myRoom, int id, unsigned char rev, unsigned char 
     }
 }
 
-void MyRoom_CheckMotionStop(int arg0)
+void MyRoom_CheckMotionStop(MyRoom *room)
 {
-    Layout *temp_s1;
-    temp_s1 = (Layout *)(arg0 + 0xB0);
-    if (Layout_HasFlags(temp_s1, g_LayoutHidden) != 0) {
-        do {
-            Layout_IsMotionStop((Layout *)(void *)(arg0 + 0x50));
-        } while (0);
-        return;
-    }
-    Layout_IsMotionStop(temp_s1);
+    if (Layout_HasFlags(&room->main, g_LayoutHidden))
+        Layout_IsMotionStop(&room->background);
+    else
+        Layout_IsMotionStop(&room->main);
 }
 
 int MyRoom_LoadAssets(MyRoom *myRoom)

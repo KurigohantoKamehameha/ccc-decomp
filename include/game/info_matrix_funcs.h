@@ -35,7 +35,7 @@ int InfoMatrix_GetRulesById(int arg0);
 int InfoMatrix_GetRulesId(InfoMatrix *infoMatrix, int p1);
 char *InfoMatrix_GetText(InfoMatrix *matrix, int i, int n, int m);
 unsigned int InfoMatrix_HasAnyGroup(unsigned int groups, unsigned int index);
-void *InfoMatrix_Init(InfoMatrix *matrix, int openedFromGame, int arg2);
+InfoMatrix *InfoMatrix_Init(InfoMatrix *matrix, int openedFromGame, int startChara);
 void InfoMatrix_InitGroups(MenuGroups *groups, int id, const MenuGroupData *data);
 unsigned int InfoMatrix_IsCharaKnown(InfoMatrix *infoMatrix, unsigned int param_2);
 void InfoMatrix_LoadAssets(InfoMatrix *menu);

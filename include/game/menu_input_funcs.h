@@ -14,7 +14,7 @@ int MenuInput_IsLHeld(void);
 int MenuInput_IsLPressed(int playSe);
 int MenuInput_IsLeftPressed(int playSe);
 unsigned char MenuInput_IsLeftRepeat(unsigned char flag);
-int MenuInput_IsLeftRightPressed(int arg0);
+int MenuInput_IsLeftRightPressed(int repeat);
 unsigned char MenuInput_IsLeftRightShoulderPressed(unsigned char param_1);
 int MenuInput_IsRHeld(void);
 int MenuInput_IsRPressed(int playSe);

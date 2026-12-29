@@ -67,7 +67,7 @@ void Gfx_PushScreenScissor(int, int);
 int MenuInput_IsCrossPressed(unsigned int);
 bool MenuInput_IsCirclePressed(int);
 int MenuInput_SelectUpDownWrap(SgParams *, int, int);
-extern int g_SgTextSize;
+extern Vec2 g_SgTextSize;
 extern ScreenStateFunc D_089B9B44;
 extern char s_ssg_s_dat[], s_interface_sg[], s_ssg_s_txb[], s_pack_sg[1], s_pack_sg_pak[], s_profile[1], s_sg01_a[1],
     s_sg02_a[1], s_sg03_a[1], s_sg04_a[1], s_pack_sg_chr_kia[1], s_pack_sg_chr_ksk[1], s_pack_sg_chr_ner[1],
@@ -501,20 +501,14 @@ void Sg_RotateListBack(Sg *sg)
     } while (iVar2 < 9);
 }
 
-int Sg_CountUnlocked(Sg *state)
+int Sg_CountUnlocked(Sg *sg)
 {
-    int var_s1;
-    int var_s2;
-
-    var_s2 = 0;
-    var_s1 = 0;
-    do {
-        if (Sg_IsUnlocked((int)state, var_s1) != 0) {
-            var_s2 += 1;
-        }
-        var_s1 += 1;
-    } while (var_s1 < 9);
-    return var_s2;
+    int count = 0;
+    for (int i = 0; i < 9; i++) {
+        if (Sg_IsUnlocked((int)sg, i))
+            count++;
+    }
+    return count;
 }
 
 int Sg_IsUnlocked(int state, int id)
@@ -1449,34 +1443,18 @@ bool Sg_LoadChara(Sg *sg, int id)
 
 void Sg_StaticInit(void)
 {
-    int *new_var;
-    int *var_a0;
-    int *var_a1;
-    unsigned int var_a1_2;
-    unsigned int var_a2;
-    var_a0 = (int *)&g_SgFiles;
-    *((int *)(((signed char *)(&g_SgFiles)) + 0)) = 0;
-    *((int *)(((signed char *)(&g_SgFiles)) + 4)) = 0;
-    *((int *)(((signed char *)(&g_SgFiles)) + 8)) = 0;
-    *((int *)(((signed char *)(&g_SgFiles)) + 0xC)) = 0;
-    *((int *)(((signed char *)(&g_SgFiles)) + 0x10)) = 0;
-    *((int *)(((signed char *)(&g_SgFiles)) + 0x14)) = 0;
-    var_a2 = 0;
-    var_a1 = (int *)&g_SgFiles;
-    do {
-        *((int *)(((signed char *)var_a1) + 0x18)) = 0;
-        var_a2 += 1;
-        var_a1 = (int *)(((signed char *)var_a1) + 4);
-    } while (var_a2 < 5U);
-    var_a1_2 = 0;
-    do {
-        *((int *)(((signed char *)var_a0) + 0x2C)) = 0;
-        var_a1_2 += 1;
-        var_a0 = (int *)(((signed char *)var_a0) + 4);
-    } while (var_a1_2 < 5U);
-    new_var = &g_SgTextSize;
-    *((float *)(((signed char *)(&g_SgTextSize)) + 0)) = (float)g_DefaultTextSize;
-    *((float *)(((signed char *)new_var) + 4)) = (float)g_DefaultTextSize;
+    g_SgFiles.general.data = 0;
+    g_SgFiles.general.size = 0;
+    g_SgFiles.records.data = 0;
+    g_SgFiles.records.size = 0;
+    g_SgFiles.lines.data = 0;
+    g_SgFiles.lines.size = 0;
+    for (unsigned int i = 0; i < 5; i++)
+        g_SgFiles.text[i] = 0;
+    for (unsigned int i = 0; i < 5; i++)
+        g_SgFiles.size[i] = 0;
+    g_SgTextSize.x = g_DefaultTextSize;
+    g_SgTextSize.y = g_DefaultTextSize;
 }
 
 extern "C" {

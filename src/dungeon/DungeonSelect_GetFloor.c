@@ -6,15 +6,14 @@ struct S0 {
     int openFlag;
 };
 
-int DungeonSelect_GetFloor(DungeonSelect *p0, int p1)
+int DungeonSelect_GetFloor(DungeonSelect *dungeonSelect, int index)
 {
-    int temp_a0;
-    struct S0 *temp_s0;
-
-    if ((p1 < 0) || (p1 >= p0->entryCount) ||
-        ((temp_s0 = ((int)p0->entries) + (p1 * 0x90), temp_a0 = temp_s0->openFlag, (temp_a0 >= 0)) &&
-            (Flag_Get(temp_a0) == 0))) {
+    int openFlag;
+    DungeonFloor *floor;
+    if (index < 0 || index >= dungeonSelect->entryCount ||
+        (floor = &dungeonSelect->entries[index], openFlag = floor->openFlag,
+            openFlag >= 0 && Flag_Get(openFlag) == 0)) {
         return 0;
     }
-    return (int)temp_s0;
+    return (int)floor;
 }

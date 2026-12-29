@@ -15,7 +15,7 @@ void PopupDialog_Dtor(PopupDialog *dialog, int flags);
 int PopupDialog_IsOpen(PopupDialog *dialog);
 void PopupDialog_PositionIcons(PopupDialog *panel);
 void PopupDialog_SetHideDim(PopupDialog *dialog, unsigned char hideDim);
-void PopupDialog_SetLayer(PopupDialog *dialog, int arg1);
+void PopupDialog_SetLayer(PopupDialog *dialog, int layer);
 void PopupDialog_SetMode(PopupDialog *menu, int mode);
 void PopupDialog_SetNoPause(PopupDialog *dialog, int noPause);
 void PopupDialog_SetState(PopupDialog *dialog, int state);

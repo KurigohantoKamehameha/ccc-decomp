@@ -735,15 +735,7 @@ int BattleUnit_GetTurnTargetPos(BattleUnit *unit, int k, void *o)
 
 int BattleUnit_IsTurning(BattleUnit *unit)
 {
-    int temp_a1;
-    int var_v0;
-
-    temp_a1 = unit->turnMode;
-    var_v0 = 0;
-    if (((temp_a1 == 2) || (temp_a1 == 3)) && (unit->moveLength > 0)) {
-        var_v0 = 1;
-    }
-    return var_v0;
+    return (unit->turnMode == 2 || unit->turnMode == 3) && unit->moveLength > 0;
 }
 
 int BattleUnit_IsActionDone(BattleUnit *unit)
@@ -857,35 +849,32 @@ void BattleUnit_SuspendStub(BattleUnit *battleUnit)
 
 unsigned int BattleUnit_IsAtNextCmdFrame(BattleUnit *unit)
 {
-    unsigned int uVar1;
-    int iVar2;
-
-    uVar1 = 0;
-    iVar2 = 0;
+    bool hit = 0;
+    int frame = 0;
     switch (unit->state) {
     case 9:
-        iVar2 = *(int *)(unit->actionTimes + 0x2c);
+        frame = ((int *)unit->actionTimes)[11];
         break;
     case 10:
-        iVar2 = *(int *)(unit->actionTimes + 0x30);
+        frame = ((int *)unit->actionTimes)[12];
         break;
-    case 0xc:
-        iVar2 = *(int *)(unit->actionTimes + 0x38);
+    case 12:
+        frame = ((int *)unit->actionTimes)[14];
         break;
-    case 0xd:
-        iVar2 = *(int *)(unit->actionTimes + 0x3c);
+    case 13:
+        frame = ((int *)unit->actionTimes)[15];
         break;
-    case 0xf:
-        iVar2 = *(int *)(unit->actionTimes + 0x44);
+    case 15:
+        frame = ((int *)unit->actionTimes)[17];
         break;
-    case 0x10:
-        iVar2 = *(int *)(unit->actionTimes + 0x48);
+    case 16:
+        frame = ((int *)unit->actionTimes)[18];
+        break;
     }
-    iVar2--;
-    if ((iVar2 > 0) && (iVar2 == unit->frame)) {
-        uVar1 = 1;
-    }
-    return uVar1;
+    frame--;
+    if (frame > 0 && frame == unit->frame)
+        hit = 1;
+    return hit;
 }
 
 void BattleUnit_GetBonePos(BattleUnit *unit, Vec3 *out, int arg2, void *arg3)
@@ -1149,23 +1138,14 @@ int BattleUnit_IsMoveDone(BattleUnit *unit)
 
 void BattleUnit_UpdateMove(BattleUnit *unit)
 {
-    long long new_var;
-    int temp_a0;
-    temp_a0 = *((int *)(((signed char *)unit) + 0x50));
-    switch (temp_a0) {
+    switch (unit->state) {
     case 1:
-        if (CharaId_HasAdvanceCam(*((int *)(((signed char *)unit) + 0x18))) == 0) {
-            BattleUnit_StepMove(unit, 0, *((int *)(((signed char *)unit) + 0xC4)));
-            return;
-        }
-        new_var = *((int *)(((signed char *)unit) + 0x50));
-        return;
-        temp_a0 = new_var;
-
+        if (!CharaId_HasAdvanceCam(unit->kind))
+            BattleUnit_StepMove(unit, 0, unit->moveLength);
+        break;
     case 2:
-        if (CharaId_HasReturnCam(*((int *)(((signed char *)unit) + 0x18))) == 0) {
-            BattleUnit_StepMove(unit, 0, *((int *)(((signed char *)unit) + 0xC4)));
-        }
+        if (!CharaId_HasReturnCam(unit->kind))
+            BattleUnit_StepMove(unit, 0, unit->moveLength);
         break;
     }
 }

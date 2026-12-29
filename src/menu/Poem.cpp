@@ -118,7 +118,7 @@ void Poem_Dtor(void *s, unsigned int flags)
     if ((S *)s) {
         ((S *)s)->vt = Poem_vtable;
         ((S *)s)->i.vt = Poem_ifaceVtable;
-        Poem_Unload((S *)s);
+        Poem_Unload((Poem *)s);
         g_PoemCurrent = 0;
         Event_ClearCurrentBusy();
         FadeRect_Dtor(((S *)s)->m110, 2);
@@ -131,33 +131,22 @@ void Poem_Dtor(void *s, unsigned int flags)
     }
 }
 
-void Poem_Unload(void *arg0)
+void Poem_Unload(Poem *poem)
 {
-    int var_s1;
-    unsigned char temp_a0;
-    void *var_s0;
-
-    Layout_Release((Layout *)(void *)((signed char *)arg0 + 0xB0));
-    Layout_Release((Layout *)(void *)((signed char *)arg0 + 0x50));
-    TexBank_Free(Poem_GetTextId((Poem *)arg0));
+    Layout_Release(&poem->poem);
+    Layout_Release(&poem->title);
+    TexBank_Free(Poem_GetTextId(poem));
     ResTable_Remove(0x419);
     ResTable_Remove(0x418);
     LayoutRes_Unload(0x40F);
     LayoutRes_Unload(0x40E);
-    temp_a0 = (*(unsigned char *)((char *)arg0 + 0x169));
-    var_s1 = 1;
-    if (temp_a0 != 0) {
+    if (poem->ownsEffects)
         EffectSystem_Close();
-        var_s1 = 1;
+    for (int i = 1; i >= 0; i--) {
+        EffectSystem_RemovePack((int)poem->effectPacks[i]);
+        File_Free(poem->effectPacks[i]);
+        poem->effectPacks[i] = 0;
     }
-    var_s0 = ((void *)((signed char *)arg0 + 4));
-    do {
-        EffectSystem_RemovePack((*(int *)((char *)var_s0 + 0x148)));
-        File_Free((void *)(*(int *)((char *)var_s0 + 0x148)));
-        (*(int *)((char *)var_s0 + 0x148)) = 0;
-        var_s1 -= 1;
-        var_s0 = (void *)((signed char *)var_s0 - 4);
-    } while (var_s1 >= 0);
     Sound_FreeBank((Sound *)g_Sound, 0xB);
 }
 
@@ -233,12 +222,9 @@ void *Poem_MakeTxbPath(Poem *p0)
 
 int Poem_GetTextId(Poem *poem)
 {
-    int temp_a0;
-
-    temp_a0 = (*(int *)((char *)poem + 0x144));
-    if ((temp_a0 >= 0) && (temp_a0 < 9)) {
-        return temp_a0 + 0x186;
-    }
+    int index = poem->kind;
+    if (index >= 0 && index < 9)
+        return index + 0x186;
     return -1;
 }
 

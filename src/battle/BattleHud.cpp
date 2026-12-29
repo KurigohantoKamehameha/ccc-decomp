@@ -858,16 +858,12 @@ int BattleHud_IsVsDone(BattleHud *hud)
 
 void BattleHud_PlayVs(BattleHud *hud, int vsStep)
 {
-    int temp_a0;
-    int temp_v0;
-
-    temp_v0 = (int)Battle_Get();
-    if ((temp_v0 != 0) && ((temp_a0 = (*(int *)((char *)temp_v0 + 0x400)), (temp_a0 == 0)) || (temp_a0 == 4) ||
-                              (temp_a0 == 5) || (temp_a0 == 7) || (temp_a0 == 8) || (temp_a0 == 0xA))) {
+    Battle *battle = Battle_Get();
+    if (battle && (battle->vsType == 0 || battle->vsType == 4 || battle->vsType == 5 || battle->vsType == 7 ||
+                      battle->vsType == 8 || battle->vsType == 0xA)) {
         hud->vsStep = vsStep;
-        if (vsStep != -1) {
-            Layout_PlayMotion((Layout *)(void *)&hud->vsLayout, vsStep, 1, 0);
-        }
+        if (vsStep != -1)
+            Layout_PlayMotion(&hud->vsLayout, vsStep, 1, 0);
     }
 }
 
@@ -999,15 +995,10 @@ void BattleHud_HideTurnCount(BattleHud *hud)
     hud->turnCountVisible = 0;
 }
 
-void BattleHud_DrawUnitPanels(BattleHud *battleHud)
+void BattleHud_DrawUnitPanels(BattleHud *hud)
 {
-    int var_s1;
-
-    var_s1 = 0;
-    do {
-        BattleHud_DrawUnitPanel(battleHud, var_s1);
-        var_s1 += 1;
-    } while (var_s1 < 2);
+    for (int i = 0; i < 2; i++)
+        BattleHud_DrawUnitPanel(hud, i);
 }
 
 void BattleHud_DrawItemList(BattleHud *hud)

@@ -8,27 +8,16 @@
 #include "game/use_scope_funcs.h"
 
 extern "C" {
-extern int g_BlockedSkills;
+extern int g_BlockedSkills[6];
 }
 
-int Skill_IsBlocked(int arg0)
+int Skill_IsBlocked(int skillId)
 {
-    int *var_a0;
-    unsigned int var_a1;
-
-    if (Flag_Get(FLAG_SKILLS_BLOCKED) != 0) {
-        var_a1 = 0;
-        var_a0 = &g_BlockedSkills;
-    loop_2:
-        var_a1 += 1;
-        if (arg0 != *var_a0) {
-            var_a0 += 1;
-            if (var_a1 >= 6U) {
-                return 0;
-            }
-            goto loop_2;
+    if (Flag_Get(FLAG_SKILLS_BLOCKED)) {
+        for (unsigned int i = 0; i < 6; i++) {
+            if (skillId == g_BlockedSkills[i])
+                return 1;
         }
-        return 1;
     }
     return 0;
 }

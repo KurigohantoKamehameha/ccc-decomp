@@ -18,7 +18,7 @@ typedef struct DayResult {
     int nextState;
     int state;
     int step;
-    char padB4[0x4];
+    int fB4;
     int file;
     char padBC[0x4];
 } DayResult;

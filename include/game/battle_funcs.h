@@ -90,7 +90,7 @@ int Battle_IsKind2FPair(void);
 int Battle_IsMainPair(Battle *battle);
 int Battle_IsPlayerHouguDone(Battle *battle);
 int Battle_IsStartVoicePlaying(Battle *battle);
-int Battle_IsThirdInChain(int arg0, int arg1);
+int Battle_IsThirdInChain(Battle *battle, int side);
 int Battle_IsUnitUp(Battle *battle, int index, int arg2);
 int Battle_IsVoicePlaying(Battle *battle);
 int Battle_JudgeCmds(Battle *battle, int *c);

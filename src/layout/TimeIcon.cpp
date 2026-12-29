@@ -48,25 +48,20 @@ void TimeIcon_Hide(TimeIcon *icon)
     Layout_PlayMotion((Layout *)((char *)&icon->layout), 0xD, 1, 0);
 }
 
-void TimeIcon_Update(void *arg0)
+void TimeIcon_Update(TimeIcon *icon)
 {
-    unsigned int var_a0;
-    void *temp_s2;
-    temp_s2 = (void *)(((signed char *)arg0) + 0x50);
-    if (Layout_HasFlags((Layout *)temp_s2, g_LayoutHidden) == 0) {
-        if (((((Layout *)(((signed char *)arg0) + 0x50))->motion) == 0xD) &&
-            (Layout_IsMotionStop((Layout *)temp_s2) != 0)) {
-            Layout_SetFlags((Layout *)temp_s2, g_LayoutHidden);
-            var_a0 = 0;
-            arg0 = (void *)(((signed char *)arg0) + 0xB0);
-            do {
-                var_a0 += 1;
-                *((int *)(((signed char *)arg0) + 0x34)) =
-                    (int)((*((int *)(((signed char *)arg0) + 0x34))) | g_SurfaceHidden);
-                arg0 = (void *)(((signed char *)arg0) + 0x50);
-            } while (var_a0 < 3U);
+    Layout *layout = &icon->layout;
+    if (!Layout_HasFlags(layout, g_LayoutHidden)) {
+        if (icon->layout.motion == 0xD && Layout_IsMotionStop(layout)) {
+            Layout_SetFlags(layout, g_LayoutHidden);
+            unsigned int i = 0;
+            icon = (TimeIcon *)icon->digits;
+            for (; i < 3; icon = (TimeIcon *)((Surface *)icon + 1)) {
+                i++;
+                ((Surface *)icon)->flags |= g_SurfaceHidden;
+            }
         }
-        Layout_Update((Layout *)temp_s2);
+        Layout_Update(layout);
     }
 }
 

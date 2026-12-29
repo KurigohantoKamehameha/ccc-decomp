@@ -15,7 +15,7 @@ void SkillIcon_Dtor(SkillIcon *icon, int f);
 void SkillIcon_FieldHide(SkillIcon *icon);
 void SkillIcon_FieldShow(SkillIcon *icon);
 int SkillIcon_Get(void);
-void SkillIcon_PlayIn(void *arg0);
+void SkillIcon_PlayIn(SkillIcon *icon);
 void SkillIcon_PlayOut(SkillIcon *icon);
 void SkillIcon_RequestFromDialog(SkillIcon *icon);
 void SkillIcon_RequestFromFrame(SkillIcon *icon);

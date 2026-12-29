@@ -12,7 +12,7 @@ int DialogBox_DrawFullScreenArrow(void *script, Item *renderTask, float *x, floa
 int DialogBox_DrawText(MobLayout *mobLayout, Sub1 *a1);
 int DialogBox_GetFrameLayer(void);
 int DialogBox_GetTextLayer(void);
-void DialogBox_SetFrameLayer(int param_1);
+void DialogBox_SetFrameLayer(int layer);
 void DialogBox_SetOutline(int x);
 void DialogBox_SetTextLayer(int x);
 #ifdef __cplusplus

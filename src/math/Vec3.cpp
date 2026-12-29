@@ -70,24 +70,17 @@ float Vec3_YawDiff(const void *a, const void *b)
     return Angle_AbsDiffRad(x, Vec3_GetYaw((Vec3 *)b));
 }
 
-void Vec3_NormalizeXZ(const void *arg0, void *arg1)
+void Vec3_NormalizeXZ(const void *in, void *out)
 {
-    float new_var2;
-    float temp_f12;
-    float new_var;
-    float temp_f13;
-    float var_f13;
-    temp_f12 = *((float *)(((signed char *)arg0) + 0));
-    temp_f13 = *((float *)(((signed char *)arg0) + 8));
-    var_f13 = Vfpu_Sqrtf((temp_f12 * temp_f12) + (temp_f13 * temp_f13));
-    if (var_f13 != 0.0f) {
-        var_f13 = 1.0f / var_f13;
-    }
-    new_var2 = (float)((*((float *)(((signed char *)arg0) + 0))) * var_f13);
-    new_var = (float)((*((float *)(((signed char *)arg0) + 8))) * var_f13);
-    *((float *)(((signed char *)arg1) + 4)) = 0.0f;
-    *((float *)(((signed char *)arg1) + 0)) = new_var2;
-    *((float *)(((signed char *)arg1) + 8)) = new_var;
+    const Vec3 *v = (const Vec3 *)in;
+    float scale = Vfpu_Sqrtf(v->x * v->x + v->z * v->z);
+    if (scale != 0.0f)
+        scale = 1.0f / scale;
+    float x = v->x * scale;
+    float z = v->z * scale;
+    ((Vec3 *)out)->y = 0.0f;
+    ((Vec3 *)out)->x = x;
+    ((Vec3 *)out)->z = z;
 }
 
 struct V {
@@ -157,12 +150,14 @@ Vec3 *Vec3_Set(Vec3 *v, float x, float y, float z)
     return v;
 }
 
-void *Vec3_Copy(void *arg0, void *arg1)
+void *Vec3_Copy(void *out, void *in)
 {
-    (*(float *)((char *)arg0 + 0)) = (float)(*(float *)((char *)arg1 + 0));
-    (*(float *)((char *)arg0 + 4)) = (float)(*(float *)((char *)arg1 + 4));
-    (*(float *)((char *)arg0 + 8)) = (float)(*(float *)((char *)arg1 + 8));
-    return arg0;
+    Vec3 *to = (Vec3 *)out;
+    Vec3 *from = (Vec3 *)in;
+    to->x = from->x;
+    to->y = from->y;
+    to->z = from->z;
+    return to;
 }
 
 struct T {

@@ -128,41 +128,17 @@ unsigned int Random_Next(void)
 
 float Random_Float01(void)
 {
-    float var_f12;
-    int temp_v0;
-
-    temp_v0 = Random_Next();
-    var_f12 = (float)temp_v0;
-    if (temp_v0 < 0) {
-        var_f12 += 4294967296.0f;
-    }
-    return var_f12 * 2.3283064e-10f;
+    return (float)Random_Next() * 2.3283064e-10f;
 }
 
 float Random_FloatSigned(void)
 {
-    float var_f12;
-    int temp_v0;
-
-    temp_v0 = Random_Next();
-    var_f12 = (float)temp_v0;
-    if (temp_v0 < 0) {
-        var_f12 += 4294967296.0f;
-    }
-    return (var_f12 * 4.656613e-10f) - 1.0f;
+    return (float)Random_Next() * 4.656613e-10f - 1.0f;
 }
 
 float Random_FloatHalf(void)
 {
-    float var_f12;
-    int temp_v0;
-
-    temp_v0 = Random_Next();
-    var_f12 = (float)temp_v0;
-    if (temp_v0 < 0) {
-        var_f12 += 4294967296.0f;
-    }
-    return (var_f12 * 2.3283064e-10f) - 0.5f;
+    return (float)Random_Next() * 2.3283064e-10f - 0.5f;
 }
 
 float Random_Sign(void)

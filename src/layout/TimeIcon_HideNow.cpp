@@ -1,3 +1,5 @@
+#include "game/panel_surface.h"
+#include "game/time_icon.h"
 #include "game/layout.h"
 #include "game/layout_funcs.h"
 #include "game/layout_globals.h"
@@ -7,19 +9,13 @@
 extern "C" {
 #endif
 
-void TimeIcon_HideNow(int arg0)
+void TimeIcon_HideNow(TimeIcon *icon)
 {
-    unsigned int var_a2;
-    void *var_a1;
-
-    Layout_SetFlags((Layout *)(arg0 + 0x50), g_LayoutHidden);
-    var_a2 = 0;
-    var_a1 = arg0 + 0xB0;
-    do {
-        var_a2 += 1;
-        (*(int *)((char *)var_a1 + 0x34)) = (int)((*(int *)((char *)var_a1 + 0x34)) | g_SurfaceHidden);
-        var_a1 += 0x50;
-    } while (var_a2 < 3U);
+    unsigned int i;
+    Surface *digit;
+    Layout_SetFlags(&icon->layout, g_LayoutHidden);
+    for (i = 0, digit = icon->digits; i < 3; i++, digit++)
+        digit->flags |= g_SurfaceHidden;
 }
 
 #ifdef __cplusplus

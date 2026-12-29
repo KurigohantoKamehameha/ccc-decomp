@@ -1,3 +1,4 @@
+#include "game/field_dialog.h"
 #include "game/dialog_funcs.h"
 #include "game/file_ref_funcs.h"
 #include "game/layout_res_funcs.h"
@@ -151,26 +152,12 @@ void Dialog_OpenMode2(int p0, int p1, int p2)
 
 int Dialog_GetYesNoResult(void)
 {
-    int temp_v0;
-    int var_v0;
-
-    temp_v0 = FieldDialog_Get();
-    var_v0 = 0;
-    if (temp_v0 != 0) {
-        var_v0 = FieldDialog_IsYes((FieldDialog *)temp_v0);
-    }
-    return var_v0;
+    FieldDialog *dialog = (FieldDialog *)FieldDialog_Get();
+    return dialog ? FieldDialog_IsYes(dialog) : 0;
 }
 
 int Dialog_StopScript(void)
 {
-    int temp_v0;
-    int var_v0;
-
-    temp_v0 = FieldDialog_Get();
-    var_v0 = 0;
-    if (temp_v0 != 0) {
-        var_v0 = PopupDialog_IsOpen((PopupDialog *)(temp_v0 + 0x50));
-    }
-    return var_v0;
+    FieldDialog *dialog = (FieldDialog *)FieldDialog_Get();
+    return dialog ? PopupDialog_IsOpen((PopupDialog *)&dialog->popup) : 0;
 }

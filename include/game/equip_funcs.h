@@ -31,7 +31,7 @@ int Equip_GetSkillName(EquipParam *equip);
 void Equip_GetSkillTexts(EquipParam *equip, const char **p1, const void *p2, const void *p3);
 int Equip_GetSlot0(void);
 int Equip_GetSlot1(void);
-int Equip_IsEquipped(EquipEntry *equipEntry);
+int Equip_IsEquipped(EquipEntry *entry);
 int Equip_IsNotEquipped(EquipEntry *equipEntry);
 unsigned char Equip_IsSame(EquipParam *equip, int *param_2);
 int Equip_IsSlot0Locked(void);
