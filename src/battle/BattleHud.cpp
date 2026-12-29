@@ -101,7 +101,7 @@ void BattleHud_DrawImageRect(unsigned int color, int texture, int, int mode, int
     quad[3].v = v + height;
     for (int i = 0; i < 4; ++i)
         quad[i].color = color;
-    Gfx_DrawPoly((TexColorVertex *)quad, 0.0f, 0.0f, 0, mode, texture, 0, priority);
+    Gfx_DrawPoly(quad, 0.0f, 0.0f, 0, mode, texture, 0, priority);
 }
 
 void BattleHud_DrawNumber4(int value, int origin, int y, LayoutColor input, int priority, int base, int spacing)
@@ -223,7 +223,7 @@ inline void Touch()
 
 inline void Play2(int id, bool ch)
 {
-    Sound_PlaySeIndex((Sound *)g_Sound, id, ch, 0, 0x7F, 0x40);
+    Sound_PlaySeIndex(g_Sound, id, ch, 0, 0x7F, 0x40);
 }
 
 void BattleHud_UpdateListCursor(void *s, int *cur, int *top)
@@ -479,17 +479,6 @@ void BattleHud_DrawSevenDigits(int value, int origin, int y, unsigned int color,
     }
 }
 
-struct BattleSideView : BattleSide {
-    int Count() const
-    {
-        int n = 0;
-        for (int i = 0; i < 6; i++)
-            if (!used[i])
-                n++;
-        return n;
-    }
-};
-
 void BattleHud_OpenCmdPanel(BattleHud *hud, int kind, unsigned char restart, unsigned char skip, unsigned char on)
 {
     Battle *battle = Battle_Get();
@@ -497,8 +486,8 @@ void BattleHud_OpenCmdPanel(BattleHud *hud, int kind, unsigned char restart, uns
         hud->helpVisible = 0;
         hud->cmdPanelShown = !on;
         if (kind == 0 || kind == 1 || kind == 4) {
-            BattleSideView *sd = (BattleSideView *)battle->side;
-            hud->foeCmdCount = sd[1].Count();
+            BattleSide *sd = battle->side;
+            hud->foeCmdCount = sd[1].CountUnused();
             hud->revealIndex = -1;
             for (int i = 0; i < 6; i++)
                 hud->revealFrames[i] = 0;
@@ -573,7 +562,7 @@ inline int inline_fn(S1 *arg0)
     return arg0->cmdPanelKind;
 }
 
-int BattleHud_IsCmdPanelDone(BattleHudView *p0)
+int BattleHud_IsCmdPanelDone(BattleHud *p0)
 {
     int new_var;
     volatile char pad;
@@ -588,32 +577,9 @@ int BattleHud_IsCmdPanelDone(BattleHudView *p0)
     return 0x1;
 }
 
-struct BarData {
-    int a, b, c, d;
-    float e, f, g, h, i, j;
-    int k, l, m, n, o, p;
-};
-
-struct Bar;
-
-struct Bar : BarData {
-    ~Bar() { ScrollBarState_Dtor(this, 2); }
-
-    Bar() {}
-
-    void Set(const BarData *p)
-    {
-        BarData r;
-        ScrollBarState_Assign(&r, p);
-        *(BarData *)this = r;
-    }
-
-    Bar(const BarData &o) { *(BarData *)this = o; }
-};
-
 inline void Play(int id, bool ch)
 {
-    Sound_PlaySeIndex((Sound *)g_Sound, id, ch, 0, 0x7F, 0x40);
+    Sound_PlaySeIndex(g_Sound, id, ch, 0, 0x7F, 0x40);
 }
 
 void BattleHud_OpenSupport(BattleHud *hud, bool on)
@@ -623,11 +589,11 @@ void BattleHud_OpenSupport(BattleHud *hud, bool on)
         hud->supportFlags |= 1;
         Play(0x1E, 1);
         int n = BattleHud_CountSupport(0);
-        ScrollBar_SetupEx((ScrollBar *)((BarData *)hud->scrollBar), 126.0f, n * 21, 0xFF92C928, n, 0xFF293E00, 0, 14);
-        BarData t, r;
-        ScrollBarState_Assign(&r, (BarData *)hud->scrollBar);
+        ScrollBar_SetupEx(&hud->scrollBar, 126.0f, n * 21, 0xFF92C928, n, 0xFF293E00, 0, 14);
+        ScrollBarState t, r;
+        ScrollBarState_Assign(&r, &hud->scrollBar.current);
         t = r;
-        *(BarData *)hud->scrollStates = t;
+        hud->scrollStates[0] = t;
         ScrollBarState_Dtor(&t, 2);
         hud->supportKind = 0;
     } else {
@@ -755,10 +721,10 @@ inline bool IsZero(int v)
 int BattleHud_UpdateResultEnd(BattleHud *hud)
 {
     if (hud->resultState == 4) {
-        Pad *g = ((Pad *)&g_Pad);
+        Pad *g = (&g_Pad);
         if (IsZero(g->btn[9].pressed) || IsZero(g->btn[10].pressed)) {
             int on = 1;
-            Sound_PlaySeIndex((Sound *)g_Sound, 4, on, 0, 0x7F, 0x40);
+            Sound_PlaySeIndex(g_Sound, 4, on, 0, 0x7F, 0x40);
             return 1;
         }
     } else if (hud->resultState == 5 && hud->resultPage != 1) {
@@ -998,7 +964,7 @@ void BattleHud_OpenDialog(int dialog)
         PopupDialog_SetMode((PopupDialog *)dialog, 4);
         PopupDialog_SetText((PopupDialog *)dialog, (const char *)iVar1, 0);
         PopupDialog_Update((SvtSelect *)dialog);
-        Sound_PlaySeIndex((Sound *)g_Sound, 0x1e, new_var, 0, 0x7f, 0x40);
+        Sound_PlaySeIndex(g_Sound, 0x1e, new_var, 0, 0x7f, 0x40);
     }
 }
 
@@ -1008,7 +974,7 @@ struct GetDialogResultView {
     int dialogChoice;
 };
 
-int BattleHud_GetDialogResult(BattleHudView *battleHudView)
+int BattleHud_GetDialogResult(BattleHud *battleHudView)
 {
     GetDialogResultView *p0 = (GetDialogResultView *)battleHudView;
     if (!(p0->dialogState != 0)) {
@@ -1199,12 +1165,12 @@ void BattleHud_SetTwoDigits(BattleHud *counter, int value, const char *tens, con
 
 void BattleHud_HideLogParts(BattleHud *hud)
 {
-    Layout_ShowPartNamed((Layout *)&hud->helpLayout, (const char *)(&s_damage_pc), 0);
-    Layout_ShowPartNamed((Layout *)&hud->helpLayout, (const char *)(&s_damage_enm), 0);
-    Layout_ShowPartNamed((Layout *)&hud->helpLayout, (const char *)(&s_log_pc_bg), 0);
-    Layout_ShowPartNamed((Layout *)&hud->helpLayout, (const char *)(&s_log_enm_bg), 0);
-    Layout_ShowPartNamed((Layout *)&hud->helpLayout, (const char *)(&s_cmd_pc_00), 0);
-    Layout_ShowPartNamed((Layout *)&hud->helpLayout, (const char *)(&s_cmd_enm_00), 0);
+    Layout_ShowPartNamed(&hud->helpLayout, (const char *)(&s_damage_pc), 0);
+    Layout_ShowPartNamed(&hud->helpLayout, (const char *)(&s_damage_enm), 0);
+    Layout_ShowPartNamed(&hud->helpLayout, (const char *)(&s_log_pc_bg), 0);
+    Layout_ShowPartNamed(&hud->helpLayout, (const char *)(&s_log_enm_bg), 0);
+    Layout_ShowPartNamed(&hud->helpLayout, (const char *)(&s_cmd_pc_00), 0);
+    Layout_ShowPartNamed(&hud->helpLayout, (const char *)(&s_cmd_enm_00), 0);
 }
 
 void BattleHud_EndLevelUp(BattleHud *hud)
@@ -1215,7 +1181,7 @@ void BattleHud_EndLevelUp(BattleHud *hud)
     hud->resultState = 3;
     {
         int on = 1;
-        Sound_PlaySeIndex((Sound *)g_Sound, 0x20, on, 0, 0x7F, 0x40);
+        Sound_PlaySeIndex(g_Sound, 0x20, on, 0, 0x7F, 0x40);
     }
     changed = 0;
     v = ServantSkill_Count(0, 0);
@@ -1334,13 +1300,7 @@ void BattleHud_GetHouguImages(
     }
 }
 
-struct BattleUnitView : BattleUnit {
-    int Id() const { return kind; }
-
-    Actor *Act() const { return actor; }
-};
-
-void BattleHud_DrawUnitName(BattleUnitView *view, int which, int pri)
+void BattleHud_DrawUnitName(BattleUnit *view, int which, int pri)
 {
     Pos3 pos;
     LayoutColor c;
@@ -1759,17 +1719,9 @@ void BattleHud_DrawUnitName(BattleUnitView *view, int which, int pri)
     }
 }
 
-struct BattleView : Battle {
-    BattleSide *Ptr(int i)
-    {
-        BattleSide *s = side;
-        return s + i;
-    }
-};
-
 inline void Se(int id, bool ch)
 {
-    Sound_PlaySeIndex((Sound *)g_Sound, id, ch, 0, 0x7F, 0x40);
+    Sound_PlaySeIndex(g_Sound, id, ch, 0, 0x7F, 0x40);
 }
 
 void BattleHud_Update(BattleHud *hud)
@@ -1777,7 +1729,7 @@ void BattleHud_Update(BattleHud *hud)
     g_HudMpDrain = 0.0f;
     if (hud->cmdPanelKind != -1) {
         if (Battle_ShowsTurnLimit()) {
-            BattleView *battle = (BattleView *)Battle_Get();
+            Battle *battle = Battle_Get();
             if (hud->cmdPanelKind == 3 && hud->cmdLayout.motion == 3 && Layout_IsMotionStop(&hud->cmdLayout) &&
                 hud->cmdPanelFlags == 0 && hud->cmdPanelOpen)
                 hud->cmdPanelOpen = false;
@@ -1826,9 +1778,9 @@ void BattleHud_Update(BattleHud *hud)
         hud->blinkTimer[4] = 0.0f;
     }
     if (hud->supportFlags & 1)
-        BattleHud_UpdateSupport((BattleHudView *)hud);
-    BattleView *battle = (BattleView *)Battle_Get();
-    if (battle && battle->Ptr(0)->mpUsed > 0 && hud->cmdPanelKind != 3) {
+        BattleHud_UpdateSupport(hud);
+    Battle *battle = Battle_Get();
+    if (battle && battle->GetSide(0)->mpUsed > 0 && hud->cmdPanelKind != 3) {
         g_HudMpDrain += (Chara_GetMpPercent((*battle->units)->actor)) - BattleUnit_MpPercent(0);
     }
     if (hud->cmdPanelFlags & 2)
@@ -1931,7 +1883,7 @@ void BattleHud_Draw(BattleHud *hud)
         if (hud->helpVisible)
             BattleHud_DrawHelp();
         if (hud->supportFlags & 1)
-            BattleHud_DrawSupport((BattleHudView *)hud);
+            BattleHud_DrawSupport(hud);
         if (hud->cmdPanelFlags & 2)
             Layout_Draw(&hud->l3C0);
         Layout_Draw(&hud->l420);
@@ -2007,7 +1959,7 @@ bool BattleHud_LoadVs(BattleHud *hud)
     int id = -1;
     BattleUnit *u0 = At(battle->units, 0);
     Actor *ch;
-    if (u0 && (ch = ((Actor *)u0->actor)))
+    if (u0 && (ch = u0->actor))
         id = ch->id;
     CharaId_GetVsImage(id, ids);
     if (ids[0] != -1)
@@ -2015,15 +1967,15 @@ bool BattleHud_LoadVs(BattleHud *hud)
     BattleUnit *u3 = At(battle->units, 3);
     int a = -1, as = -1;
 
-    if (u3 && ((Actor *)u3->actor)) {
-        a = ((Actor *)u3->actor)->id;
-        as = ((Actor *)u3->actor)->charaId;
+    if (u3 && (u3->actor)) {
+        a = u3->actor->id;
+        as = u3->actor->charaId;
     }
     BattleUnit *u1 = At(battle->units, 1);
     int c = -1, cs = -1;
-    if (u1 && ((Actor *)u1->actor)) {
-        c = ((Actor *)u1->actor)->id;
-        cs = ((Actor *)u1->actor)->charaId;
+    if (u1 && (u1->actor)) {
+        c = u1->actor->id;
+        cs = u1->actor->charaId;
     }
     int o1 = -1, o2 = -1, o3 = -1;
     const char *n = 0;
@@ -2297,24 +2249,7 @@ void BattleHud_DrawLog(BattleHud *hud)
     }
 }
 
-struct DrawStatusIconsBattleUnitView : BattleUnit {
-    bool Has(int m) const { return (ailmentFlags & m) != 0; }
-
-    bool Any() const
-    {
-        for (int i = 0; i < 7; i++)
-            for (int j = 0; j < 3; j++)
-                if (effects[i].flags[j])
-                    return true;
-        return false;
-    }
-
-    int F140() const { return ailmentFlags; }
-
-    int F158() const { return statusMask; }
-};
-
-inline bool AnyN(DrawStatusIconsBattleUnitView *unit)
+inline bool AnyN(BattleUnit *unit)
 {
     for (int i = 0; i < 7; i++)
         for (int j = 0; j < 3; j++)
@@ -2328,29 +2263,19 @@ inline bool Get(const EffectGroup *group, int q, int r)
     return (group->flags[q] & (1 << r)) != 0;
 }
 
-inline bool K1(const DrawStatusIconsBattleUnitView *unit, int n, int k)
+inline bool K1(const BattleUnit *unit, int n, int k)
 {
     int q, r;
     Flag_Split(k, &q, &r);
     return Get(&unit->effects[n], q, r);
 }
 
-struct DrawStatusIconsBattleView : Battle {
-    BattleUnit *Get(int i)
-    {
-        if (i < 0 || i >= 4)
-            return 0;
-        BattleUnit **t = units;
-        return t[i];
-    }
-};
-
 void BattleHud_DrawStatusIcons(BattleHud *hud, int who)
 {
-    DrawStatusIconsBattleView *battle = (DrawStatusIconsBattleView *)Battle_Get();
+    Battle *battle = Battle_Get();
     if (!battle)
         return;
-    DrawStatusIconsBattleUnitView *unit = (DrawStatusIconsBattleUnitView *)battle->Get(who);
+    BattleUnit *unit = battle->GetUnit(who);
     Pos3 pos;
     LayoutColor c;
     pos.x = 0.0f;
@@ -2377,17 +2302,17 @@ void BattleHud_DrawStatusIcons(BattleHud *hud, int who)
     int cx = x;
     if (!unit)
         return;
-    if (unit->F140()) {
+    if (unit->GetAilmentFlags()) {
         int tex = -1;
-        if (unit->Has(1))
+        if (unit->HasAilment(1))
             tex = 0x1F4000D;
-        else if (unit->Has(2))
+        else if (unit->HasAilment(2))
             tex = 0x1F4000E;
-        else if (unit->Has(4))
+        else if (unit->HasAilment(4))
             tex = 0x1F40004;
-        else if (unit->Has(8))
+        else if (unit->HasAilment(8))
             tex = 0x1F40005;
-        else if (unit->Has(0x20))
+        else if (unit->HasAilment(0x20))
             tex = 0x1F400CF;
         if (tex != -1) {
             BattleHud_DrawSprite(
@@ -2471,7 +2396,7 @@ void BattleHud_DrawSkillList(BattleHud *hud)
     if (!battle)
         return;
     BattleUnit *sd = ((BattleUnit *)battle->units);
-    BattleUnit *hand =(BattleUnit *)sd->master;
+    BattleUnit *hand = sd->master;
     if (!hand)
         return;
     Vec3A v;

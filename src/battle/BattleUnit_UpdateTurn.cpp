@@ -3,24 +3,8 @@
 #include "game/battle_unit_funcs.h"
 #include "game/vec3_funcs.h"
 
-struct BattleUnitView : BattleUnit {
-    void Get(Vec3WA *r) const
-    {
-        r->x = position.x;
-        r->y = position.y;
-        r->z = position.z;
-    }
-
-    void Get2(Vec3WA &r) const
-    {
-        r.x = position.x;
-        r.y = position.y;
-        r.z = position.z;
-    }
-};
-
 extern "C" {
-void BattleUnit_UpdateTurn(BattleUnitView *state)
+void BattleUnit_UpdateTurn(BattleUnit *state)
 {
     if (state->turnMode == 0 || state->turnMode == 1) {
         Vec3WA target;
@@ -31,7 +15,7 @@ void BattleUnit_UpdateTurn(BattleUnitView *state)
             Vec3WA direction, delta;
             Vec3WA origin, difference;
             Vec3WA *input = &origin;
-            state->Get(&origin);
+            state->GetPosition(&origin);
             Vfpu_Vec3Sub(&difference, &target, input);
             delta.x = difference.x;
             delta.y = difference.y;

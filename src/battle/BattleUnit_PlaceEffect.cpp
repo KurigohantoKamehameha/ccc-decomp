@@ -1,3 +1,4 @@
+#include "game/effect.h"
 #include "game/battle.h"
 #include "game/vec.h"
 #include "game/vec_copy.h"
@@ -53,7 +54,7 @@ inline void Ang(Out *o, const Vec3 &p)
         o->rotation = p;
 }
 
-int BattleUnit_PlaceEffect(BattleUnit *unit, BattleObject *battleObject, int st, int snd, int mask)
+int BattleUnit_PlaceEffect(BattleUnit *unit, Effect *battleObject, int st, int snd, int mask)
 {
     int ret = -1;
     if (st == 0x21)

@@ -3,6 +3,7 @@
 
 #include "game/layout.h"
 #include "game/panel_surface.h"
+#include "game/scroll_bar.h"
 
 typedef struct HudMarker {
     unsigned char on;
@@ -15,13 +16,24 @@ typedef struct HudMarker {
     int digits;
 } HudMarker;
 
+// The chain number next to a unit's name; state is one of HUD_CHAIN_*.
 typedef struct HudSlot {
-    int a;
-    int b;
-    int c;
-    int d;
-    int e;
+    int chain;
+    int kind;
+    int time;
+    int state;
+    int once;
 } HudSlot;
+
+enum {
+    HUD_CHAIN_HIDDEN = -1,
+    HUD_CHAIN_SHOW = 0,
+    HUD_CHAIN_SHOW_NEXT = 1,
+    HUD_CHAIN_CLOSE = 2,
+    HUD_CHAIN_SHOWN = 3,
+    HUD_CHAIN_OPENING = 4,
+    HUD_CHAIN_CLOSING = 5
+};
 
 typedef struct HudMark {
     unsigned char on;
@@ -113,14 +125,81 @@ typedef struct BattleHud {
     unsigned char vsLoaded;
     char pad911[0xF];
     Layout indicator;
-    char scrollBar[0x90];
-    char scrollStates[0xC0];
+    ScrollBar scrollBar;
+    ScrollBarState scrollStates[3];
     int cmdPanelRequest;
     int logFadeFrame;
     int logFadeState;
     unsigned char turnCountVisible;
     int resultTimer;
     char padAE4[0xC];
+#ifdef __cplusplus
+    void ShowTurn(int turn, int frame, int visible)
+    {
+        logLevel = turn;
+        logFrame = frame;
+        logId = visible;
+    }
+
+    void ShowNotice(int side, int notice)
+    {
+        logTurns[side].id = notice;
+        logTurns[side].state = 0;
+        logTurns[side].time = 0;
+    }
+
+    void CloseChain(int side)
+    {
+        logSlots[side].kind = -1;
+        logSlots[side].time = 0;
+        logSlots[side].state = HUD_CHAIN_CLOSE;
+    }
+
+    void CloseChain(int side, int chain)
+    {
+        logSlots[side].chain = chain;
+        CloseChain(side);
+    }
+
+    void ShowChain(int side, int chain)
+    {
+        logSlots[side].chain = chain;
+        logSlots[side].kind = -1;
+        logSlots[side].time = 0;
+        logSlots[side].state = HUD_CHAIN_SHOW;
+        logSlots[side].once = 0;
+    }
+
+    void ShowChainOnce(int side, int chain)
+    {
+        if (logSlots[side].once == 0) {
+            logSlots[side].chain = chain;
+            logSlots[side].kind = -1;
+            logSlots[side].time = 0;
+            logSlots[side].state = HUD_CHAIN_SHOW;
+            logSlots[side].once = 1;
+        }
+    }
+
+    void ShowNextChain(int side, int chain, int kind)
+    {
+        logSlots[side].chain = chain;
+        logSlots[side].kind = kind;
+        logSlots[side].time = 0;
+        logSlots[side].state = HUD_CHAIN_SHOW_NEXT;
+    }
+
+    bool HasChain(int side) const { return logSlots[side].state != HUD_CHAIN_HIDDEN && logSlots[side].chain != -1; }
+
+    HudSlot *GetSlot(int side)
+    {
+        HudSlot *slot = logSlots;
+        slot += side;
+        return slot;
+    }
+
+    const HudSlot &GetSlot(int side) const { return logSlots[side]; }
+#endif
 } BattleHud;
 
 #endif

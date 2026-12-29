@@ -207,7 +207,7 @@ void BattleUnit_Load(BattleUnit *unit, int id, int a2, int a3, int a4, int a5, i
             BattleUnit_LoadProp(unit, (int)s_chr_kia_kia_skull_psp_Im, (int)s_chr_kia_kia_skull_mob, 0.1f);
             BattleProp_LoadUvAnim((BattleProp *)unit->prop, (int)s_chr_kia_kia_skull_Imta);
             BattleProp_PlayMotion((BattleProp *)unit->prop, 0, 1);
-            BattleUnit_CreateEffect((EventState *)unit, 0x335200F, 999, -1, 4, 0x100);
+            BattleUnit_CreateEffect(unit, 0x335200F, 999, -1, 4, 0x100);
         }
         if (a6 == 2 && unit->kind == CHARA_ROBIN)
             Chara_SetDeathTextures(actor->textures, 1);

@@ -14,7 +14,7 @@ struct Tab {
 
 struct Res {
     int dmg, action;
-    BattleUnitView *src;
+    BattleUnit *src;
     int sound, bone, effect, slot, extra;
 
     Res()
@@ -57,17 +57,10 @@ struct Info {
     }
 };
 
-struct BattleUnitView : BattleUnit {
-    BattleUnitView *Foe() const { return ((BattleUnitView *)foe); }
-
-    int F1124() const { return actionAtk; }
-
-    int F18() const { return kind; }
-
-    Tab *T() const { return ((Tab *)actionTimes); }
-
-    void *F0() const { return actor; }
-};
+inline int F1124(const BattleUnit *self)
+{
+    return self->actionAtk;
+}
 
 inline bool HasAt(EffectGroup *group, int i, int j)
 {
@@ -107,7 +100,7 @@ inline int Scale(int a, int b, int c, bool d)
     return Param_AddPercent(a, b, c, d);
 }
 
-void BattleUnit_PrepareHit(BattleUnitView *unit, int unused, unsigned char flag, int slot, int kind)
+void BattleUnit_PrepareHit(BattleUnit *unit, int unused, unsigned char flag, int slot, int kind)
 {
     PendingEntry e;
     Res r;
@@ -116,21 +109,21 @@ void BattleUnit_PrepareHit(BattleUnitView *unit, int unused, unsigned char flag,
         return;
     }
     r.src = unit;
-    BattleUnitView *foe = unit->Foe();
+    BattleUnit *foe = unit->GetFoe();
     if (!foe) {
         (*(Res *)&unit->hitDamage) = r;
         return;
     }
     Info info;
-    info.power = AtkData_Get00(unit->F1124());
+    info.power = AtkData_Get00(F1124(unit));
     info.reduction = flag != 0;
-    if (AnyAt(((EffectGroup *)foe->effects), 0x18))
+    if (AnyAt((foe->effects), 0x18))
         info.crit = true;
     info.critMod = BattleUnit_GetCritMod((Actor *)unit);
     info.attackMod = BattleUnit_GetAttackMod(unit, slot);
     info.defenseMod = BattleUnit_GetDefenseMod(foe);
     info.damageCut = BattleUnit_GetDamageCut((Actor *)foe);
-    if (unit->F18() == 0x6F) {
+    if (unit->GetKind() == 0x6F) {
         int m = Chara_GetMaxHp(unit->actor);
         int lost = m - Chara_GetHp(unit->actor);
         info.multiplier = ((float)info.power + (float)(info.power * lost) / (float)m) / 100.0f;
@@ -141,7 +134,7 @@ void BattleUnit_PrepareHit(BattleUnitView *unit, int unused, unsigned char flag,
     int f4 = 4;
     if (flag)
         f4 = -1;
-    Tab *TValue = unit->T();
+    Tab *TValue = ((Tab *)unit->actionTimes);
     if (hit) {
         unit->condFlags |= 0x40;
         r.sound = e.first[1];

@@ -4,14 +4,6 @@
 #include "game/chara_funcs.h"
 #include "game/battle_unit_funcs.h"
 
-struct BattleUnitView : BattleUnit {
-    bool Is(int k) const { return side == k; }
-
-    int Side() const { return side; }
-
-    bool Has(int m) const { return (ailmentFlags & m) != 0; }
-};
-
 extern "C" {
 bool EffectType_TicksInPhase(int, bool);
 }
@@ -23,7 +15,7 @@ inline BattleUnit *At(BattleUnit **u, int i)
     return u[i];
 }
 
-void BattleUnit_TickAilment(BattleUnitView *unit, bool side)
+void BattleUnit_TickAilment(BattleUnit *unit, bool side)
 {
     if (unit->ailmentFlags) {
         bool act = EffectType_TicksInPhase(unit->ailmentKind, side);
@@ -31,25 +23,25 @@ void BattleUnit_TickAilment(BattleUnitView *unit, bool side)
         if (act) {
             int loss = 0;
             int mp = 0;
-            if (unit->Has(1)) {
+            if (unit->HasAilment(1)) {
                 loss = (int)((float)(Chara_GetMaxHp(unit->actor) * unit->ailmentValue) / 100.0f);
                 if (Chara_GetHp(unit->actor) - loss <= 0)
                     loss = Chara_GetHp(unit->actor) - 1;
                 mp = loss;
-            } else if (unit->Has(2)) {
+            } else if (unit->HasAilment(2)) {
                 loss = (int)((float)(unit->turnDamage * unit->ailmentValue) / 100.0f);
                 if (Chara_GetHp(unit->actor) - loss <= 0)
                     loss = Chara_GetHp(unit->actor) - 1;
-            } else if (unit->Has(4) || unit->Has(0x20)) {
+            } else if (unit->HasAilment(4) || unit->HasAilment(0x20)) {
                 loss = -1;
                 Battle *battle = Battle_Get();
                 if (battle) {
-                    BattleUnitView *u = (BattleUnitView *)At(battle->units, unit->ailmentSource);
+                    BattleUnit *u = At(battle->units, unit->ailmentSource);
                     loss = Chara_GetMagic(u->actor);
                 }
                 int v = loss == -1 ? unit->ailmentValue : (int)((float)(loss * unit->ailmentValue) * 0.0625f);
                 loss = v;
-                if (unit->Has(4) && unit->ailmentStacks > 0)
+                if (unit->HasAilment(4) && unit->ailmentStacks > 0)
                     loss = v * unit->ailmentStacks;
                 if (Chara_GetHp(unit->actor) - loss <= 0)
                     loss = Chara_GetHp(unit->actor) - 1;
@@ -71,7 +63,7 @@ void BattleUnit_TickAilment(BattleUnitView *unit, bool side)
             if (mp > 0) {
                 Chara_AddHp(unit->foe->actor, mp);
                 int show = 1;
-                if (side && ((BattleUnitView *)unit->foe)->Side() && ((BattleUnitView *)unit->foe)->Side() != 2)
+                if (side && unit->foe->GetSide() && unit->foe->GetSide() != 2)
                     show = 0;
                 if (show) {
                     unit->foe->hasTickResult = true;

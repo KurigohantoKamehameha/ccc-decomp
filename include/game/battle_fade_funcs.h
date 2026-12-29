@@ -2,7 +2,6 @@
 #define GAME_BATTLE_FADE_FUNCS_H
 
 typedef struct BattleFade BattleFade;
-typedef struct BattleFadeView BattleFadeView;
 
 #ifdef __cplusplus
 extern "C" {
@@ -10,7 +9,7 @@ extern "C" {
 void *BattleFade_Ctor(BattleFade *fade);
 void BattleFade_Draw(BattleFade *fade);
 void BattleFade_Dtor(int arg0, int arg1);
-void BattleFade_Update(BattleFadeView *view);
+void BattleFade_Update(BattleFade *view);
 #ifdef __cplusplus
 }
 #endif

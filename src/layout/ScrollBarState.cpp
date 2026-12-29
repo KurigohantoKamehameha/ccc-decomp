@@ -28,18 +28,12 @@ void ScrollBarState_Dtor(void *p, int flag)
         Mem_Free(p);
 }
 
-struct V {
-    int a, b, c, d;
-    float e, f, g, h, i, j;
-    int k, l, m, n, o, p;
-};
-
-void ScrollBarState_Copy(BarData *barData, const BarData *s)
+void ScrollBarState_Copy(ScrollBarState *out, const ScrollBarState *state)
 {
-    *((V *)barData) = *((const V *)s);
+    *out = *state;
 }
 
-void ScrollBarState_Assign(BarData *barData, const BarData *s)
+void ScrollBarState_Assign(ScrollBarState *out, const ScrollBarState *state)
 {
-    *((V *)barData) = *((const V *)s);
+    *out = *state;
 }

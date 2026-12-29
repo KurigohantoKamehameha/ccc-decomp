@@ -37,6 +37,16 @@ typedef struct BattleSide {
     int startHp;
     int supportAction;
     ActionSource support;
+#ifdef __cplusplus
+    int CountUnused() const
+    {
+        int count = 0;
+        for (int i = 0; i < 6; i++)
+            if (!used[i])
+                count++;
+        return count;
+    }
+#endif
 } BattleSide;
 
 typedef struct BattleLogRequest {
@@ -153,6 +163,48 @@ typedef TASK_BEGIN(Battle)
     int skillSide;
     unsigned char f458;
     char pad459[0x3];
+#ifdef __cplusplus
+    BattleUnit *GetUnit(int i)
+    {
+        if (i < 0 || i >= 4)
+            return 0;
+        BattleUnit **list = units;
+        return list[i];
+    }
+
+    BattleSide *GetSide(int i)
+    {
+        BattleSide *list = side;
+        return list + i;
+    }
+
+    const BattleSide &Side(int i) const
+    {
+        const BattleSide *list = side;
+        return list[i];
+    }
+
+    int GetAction(int i)
+    {
+        int *list = actions;
+        return list[i];
+    }
+
+    int GetSkillSide() const { return skillSide; }
+
+    bool HasFlags(int mask) const { return (flags & mask) != 0; }
+
+    bool HasState(int mask) const { return (stateFlags & mask) != 0; }
+
+    void ClearState(unsigned int mask) { stateFlags &= ~mask; }
+
+    void SetNextShot(int delay, int shot, int unit)
+    {
+        nextShotDelay = delay;
+        nextShotId = shot;
+        nextShotUnit = unit;
+    }
+#endif
 } Battle;
 
 #ifdef __cplusplus

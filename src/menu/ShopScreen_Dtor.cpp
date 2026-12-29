@@ -31,22 +31,22 @@ void ShopScreen_Dtor(Shop *screen, int flags)
         return;
     screen->vtable = Shop_vtable;
     MenuIndicator_Release(&screen->indicator);
-    ScrollBar_Release(((char *)&screen->scrollBar));
+    ScrollBar_Release((ScrollBar *)((char *)&screen->scrollBar));
     Layout_Release(&screen->listLayout);
     Layout_Release(&screen->layout);
-    ShopFiles *resources = (ShopFiles *)&g_ShopFiles;
+    ShopFiles *resources = &g_ShopFiles;
     if (resources->stockFile) {
         File_Free((void *)resources->stockFile);
         resources->stockFile = 0;
     }
-    Sound_FreeBank((Sound *)g_Sound, 6);
+    Sound_FreeBank(g_Sound, 6);
     FileRef_Free((FileRef *)resources);
     TexBank_Free(0x130);
     ResTable_Remove(0x403);
     ResTable_Remove(0x402);
     LayoutRes_Unload(0x404);
     LayoutRes_Unload(0x403);
-    ScrollBar_Dtor(((char *)&screen->scrollBar), 2);
+    ScrollBar_Dtor((ScrollBar *)((char *)&screen->scrollBar), 2);
     FileBuf_Dtor((int)((char *)&screen->text), 2);
     ShopState_Dtor(((char *)&screen->state), 2);
     Surface_Dtor(&screen->confirmIcon, 2);

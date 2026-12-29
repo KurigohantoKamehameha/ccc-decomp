@@ -353,7 +353,7 @@ int *ScriptOp_BattleUnit(Script *script)
     }
     case 1:
         script->pc = Script_ReadOpOperand(script, script->pc, &a);
-        BattleUnit_SetState((BattleUnitView *)unit, *a, 0);
+        BattleUnit_SetState((BattleUnit *)unit, *a, 0);
         break;
     case 2:
         if (!BattleUnit_IsStateDone(unit))
@@ -688,7 +688,7 @@ int *ScriptOp_BattleUnit(Script *script)
     }
     case 151:
         script->pc = Script_ReadOpOperands2(script, script->pc, &a, &b);
-        BattleUnit_SetState((BattleUnitView *)unit, *a, *b);
+        BattleUnit_SetState((BattleUnit *)unit, *a, *b);
         break;
     case 152:
         LoadPropPair(script, unit);

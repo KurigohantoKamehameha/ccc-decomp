@@ -42,7 +42,7 @@ BattleHud *BattleHud_Init(BattleHud *hud)
     hud->dropItem = -1;
     hud->dropCategory = -1;
     Layout_Ctor(&hud->indicator);
-    ScrollBar_Ctor(hud->scrollBar);
+    ScrollBar_Ctor(&hud->scrollBar);
     __vec_new(hud->scrollStates, 3, 0x40, ScrollBarState_Init);
     BattleHud_LoadFiles(hud);
     return hud;

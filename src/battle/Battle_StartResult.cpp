@@ -14,19 +14,6 @@
 #include "game/chara_ids.h"
 #include "game/story_vars.h"
 
-struct BattleUnitView : BattleUnit {
-    void Ad(int n) { totalDamage += n; }
-
-    bool Save() const
-    {
-        return Id() == CHARA_SABER || Id() == CHARA_CASTER || Id() == CHARA_ARCHER || Id() == CHARA_GILGAMESH;
-    }
-
-    int Id() const { return kind; }
-
-    bool Is(int k) const { return kind == k; }
-};
-
 template <class T> inline const T &ClT(const T &v, const T &lo, const T &hi)
 {
     return v < lo ? lo : hi < v ? hi : v;
@@ -96,15 +83,16 @@ inline void Inc(int &r, int a, int lo, int hi)
     r = ClT(r, lo, hi);
 }
 
-inline bool Sv5(const BattleUnitView &u)
+inline bool Sv5(const BattleUnit &u)
 {
-    return u.Id() == CHARA_SABER || u.Id() == CHARA_CASTER || u.Id() == CHARA_ARCHER || u.Id() == CHARA_GILGAMESH;
+    return u.GetKind() == CHARA_SABER || u.GetKind() == CHARA_CASTER || u.GetKind() == CHARA_ARCHER ||
+           u.GetKind() == CHARA_GILGAMESH;
 }
 
-inline bool Sv4(BattleUnitView *unit)
+inline bool Sv4(BattleUnit *unit)
 {
-    return unit->Id() == CHARA_SABER || unit->Id() == CHARA_CASTER || unit->Id() == CHARA_ARCHER ||
-           unit->Id() == CHARA_GILGAMESH;
+    return unit->GetKind() == CHARA_SABER || unit->GetKind() == CHARA_CASTER || unit->GetKind() == CHARA_ARCHER ||
+           unit->GetKind() == CHARA_GILGAMESH;
 }
 
 inline int Clamp(const int &v, const int &lo, const int &hi)
@@ -112,18 +100,18 @@ inline int Clamp(const int &v, const int &lo, const int &hi)
     return v < lo ? lo : hi < v ? hi : v;
 }
 
-inline int Kx(BattleUnitView *unit)
+inline int Kx(BattleUnit *unit)
 {
-    if (unit->Id() == CHARA_SABER)
+    if (unit->GetKind() == CHARA_SABER)
         return 0;
-    if (unit->Id() == CHARA_ARCHER)
+    if (unit->GetKind() == CHARA_ARCHER)
         return 1;
-    if (unit->Id() == CHARA_CASTER)
+    if (unit->GetKind() == CHARA_CASTER)
         return 2;
     return 3;
 }
 
-inline int Kp(Battle *battle, BattleUnitView *unit)
+inline int Kp(Battle *battle, BattleUnit *unit)
 {
     return Chara_GetHpPercent(((int)unit->actor)) <= 30.0f ? 2 : 1;
 }
@@ -141,8 +129,8 @@ void Battle_StartResult(Battle *battle)
         aa = 0;
         zz = 0;
         BattleUnitArray &l = battle->unitArray;
-        if (((BattleUnitView *)l.u[0])->Id() == CHARA_SABER || ((BattleUnitView *)l.u[0])->Id() == CHARA_CASTER ||
-            ((BattleUnitView *)l.u[0])->Id() == CHARA_ARCHER || ((BattleUnitView *)l.u[0])->Id() == CHARA_GILGAMESH) {
+        if (l.u[0]->GetKind() == CHARA_SABER || l.u[0]->GetKind() == CHARA_CASTER ||
+            l.u[0]->GetKind() == CHARA_ARCHER || l.u[0]->GetKind() == CHARA_GILGAMESH) {
             int z0 = 0;
             for (int j = 0; j < 6; j++) {
                 int sk = Chara_GetExtraSkill(((int)l.u[0]->actor), j, z0);
@@ -181,15 +169,15 @@ void Battle_StartResult(Battle *battle)
             one = l.u[2]->kind == 1;
         }
         int kd = 0;
-        if (((BattleUnitView *)l.u[0])->Id() == CHARA_SABER)
+        if (l.u[0]->GetKind() == CHARA_SABER)
             kd = 0;
-        else if (((BattleUnitView *)l.u[0])->Id() == CHARA_ARCHER)
+        else if (l.u[0]->GetKind() == CHARA_ARCHER)
             kd = 1;
-        else if (((BattleUnitView *)l.u[0])->Id() == CHARA_CASTER)
+        else if (l.u[0]->GetKind() == CHARA_CASTER)
             kd = 2;
         else
             kd = 3;
-        BattleUnitView *foe = (BattleUnitView *)l.u[1];
+        BattleUnit *foe = l.u[1];
         int ex = Chara_GetExp(((int)foe->actor));
         int v = 0;
         if (l1 < 0x63) {
@@ -245,9 +233,9 @@ void Battle_StartResult(Battle *battle)
             ((int *)&g_Save.enemyKills)[m1] = Clamp(((int *)&g_Save.enemyKills)[m1], 0, 255);
         }
         for (int i = 0; i < 4; i++) {
-            BattleUnitView *unit = (BattleUnitView *)l.At(i);
+            BattleUnit *unit = l.At(i);
             if (unit)
-                unit->Ad(unit->turnDamage);
+                unit->AddDamage(unit->turnDamage);
         }
         int k;
         if (battle->perfectFlags & 1) {
@@ -260,7 +248,7 @@ void Battle_StartResult(Battle *battle)
             else
                 k = 1;
         }
-        if (EnemyId_IsGroup6FMember(((BattleUnitView *)l.u[1])->Id()))
+        if (EnemyId_IsGroup6FMember(l.u[1]->GetKind()))
             Var_AddClamp(0x26, 1, 0, 9999999);
         if (m1 != -1)
             Var_AddClamp(0x2A, 1, 0, 9999999);
@@ -268,11 +256,11 @@ void Battle_StartResult(Battle *battle)
         Var_AddClamp(0x2E, l.u[1]->totalDamage, 0, 9999999);
         if (Chara_GetKind(((int)l.u[1]->actor)) != 1 || func_08821E40(l.u[1]->kind)) {
             if (k == 0)
-                BattleUnit_PlayVoice((BattleUnitView *)l.u[0], 0x19, 0);
+                BattleUnit_PlayVoice(l.u[0], 0x19, 0);
             else if (k == 1)
-                BattleUnit_PlayVoice((BattleUnitView *)l.u[0], 0x1A, 0);
+                BattleUnit_PlayVoice(l.u[0], 0x1A, 0);
             else if (k == 2)
-                BattleUnit_PlayVoice((BattleUnitView *)l.u[0], 0x1B, 0);
+                BattleUnit_PlayVoice(l.u[0], 0x1B, 0);
         }
         z.a = l1;
         z.b = battle->rewardExp;

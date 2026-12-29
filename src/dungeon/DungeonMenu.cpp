@@ -142,7 +142,7 @@ void DungeonMenu_Dtor(DungeonMenu *dungeonMenu, int f)
 {
     if (dungeonMenu) {
         dungeonMenu->vtable = DungeonMenu_vtable;
-        ScrollBar_Dtor(dungeonMenu->scrollBar, 2);
+        ScrollBar_Dtor((ScrollBar *)dungeonMenu->scrollBar, 2);
         Layout_Dtor((Layout *)dungeonMenu->indicator, 2);
         Task_Dtor((Task *)dungeonMenu, 0);
         if (f & 1)
@@ -175,7 +175,7 @@ void DungeonMenu_SetupMob(DungeonMenu *dungeonMenu)
     LayoutMob_ShowPartNamed((Mob *)((DungeonMenuMob *)dungeonMenu->mob), (int)"mp", 0);
     LayoutMob_ShowPartNamed((Mob *)((DungeonMenuMob *)dungeonMenu->mob), (int)"stock", 0);
     LayoutMob_ShowPartNamed((Mob *)((DungeonMenuMob *)dungeonMenu->mob), (int)"list_no_00", 0);
-    Task_AddChild((Task *)g_RootTask, (Task *)dungeonMenu);
+    Task_AddChild(g_RootTask, (Task *)dungeonMenu);
     Task_SetPriority((Task *)dungeonMenu, 7);
     Task_SetEnabled((Task *)dungeonMenu, 0);
 }
@@ -184,7 +184,7 @@ void DungeonMenu_Close(DungeonMenu *dungeonMenu)
 {
     int p0 = (int)dungeonMenu;
     MenuIndicator_Release((Layout *)(p0 + 80));
-    ScrollBar_Release((void *)(p0 + 256));
+    ScrollBar_Release((ScrollBar *)(p0 + 256));
     Task_SetEnabled((Task *)p0, 0);
     GameState_Set(0);
 }
@@ -226,7 +226,7 @@ void DungeonMenu_Update(Card *card)
     DungeonMenu_UpdateOpen((DungeonMenu *)card);
     MenuIndicator_Update((Layout *)&card->layout);
     int part;
-    if ((part = Mob_FindPart((Script *)card->frame.data->layout, "csr")) != -1) {
+    if ((part = Mob_FindPart(card->frame.data->layout, "csr")) != -1) {
         int row = 0;
         switch (card->mode) {
         case 1:
@@ -236,26 +236,26 @@ void DungeonMenu_Update(Card *card)
             row = card->second;
             break;
         }
-        LayoutColor color = Mob_GetPartColor((Script *)card->frame.data->layout, part);
+        LayoutColor color = Mob_GetPartColor(card->frame.data->layout, part);
         card->tint(color);
         Vec2A pos, at;
-        Mob_GetPartPos((Script *)card->frame.data->layout, part, &pos);
+        Mob_GetPartPos(card->frame.data->layout, part, &pos);
         at.x = pos.x;
         at.y = pos.y + 21 * row;
         card->pos = at;
     }
-    Mob_Update((Mob *)card->frame.data);
+    Mob_Update(card->frame.data);
     Mob_UpdateParts((MobLayout *)card->frame.data->layout, 0, 0, 0);
-    ScrollBar_Update((BarData *)card->label);
-    part = Mob_FindPart((Script *)card->frame.data->layout, "list_base");
+    ScrollBar_Update((ScrollBar *)card->label);
+    part = Mob_FindPart(card->frame.data->layout, "list_base");
     if (part != -1) {
         Vec2A pos, at;
-        LayoutColor labelColor = Mob_GetPartColor((Script *)card->frame.data->layout, part);
-        Mob_GetPartPos((Script *)card->frame.data->layout, part, &pos);
+        LayoutColor labelColor = Mob_GetPartColor(card->frame.data->layout, part);
+        Mob_GetPartPos(card->frame.data->layout, part, &pos);
         ScrollBar_SetAlpha((ScrollBar *)card->label, labelColor.rgba[3]);
         at.x = pos.x + 353.0f;
         at.y = pos.y + 1.0f;
-        ScrollBar_SetPos(card->label, &at);
+        ScrollBar_SetPos((ScrollBar *)card->label, &at);
     }
 }
 
@@ -397,7 +397,7 @@ inline bool Hit(int i)
 
 inline void Play_(int id, bool c)
 {
-    Sound_PlaySeIndex((Sound *)g_Sound, id, c, 0, 0x7F, 0x40);
+    Sound_PlaySeIndex(g_Sound, id, c, 0, 0x7F, 0x40);
 }
 
 inline void Play(int id)
@@ -431,7 +431,7 @@ void DungeonMenu_UpdateOpen(DungeonMenu *dungeonMenu)
         n = dungeonMenu->itemCount;
         dungeonMenu->visibleItems = Min(n, 6);
         float w = 126.0f, h = n * 21;
-        ScrollBar_Setup(dungeonMenu->scrollBar, w, h, n, 0xFF92C928, 0xFF293E00);
+        ScrollBar_Setup((ScrollBar *)dungeonMenu->scrollBar, w, h, n, 0xFF92C928, 0xFF293E00);
         ScrollBar_SetLayer((ScrollBar *)dungeonMenu->scrollBar, 1);
         ScrollBar_SetPriority((ScrollBar *)dungeonMenu->scrollBar, 5);
         ScrollBar_SetAdditive((ScrollBar *)dungeonMenu->scrollBar);
@@ -503,7 +503,7 @@ inline bool Held(int i)
 
 inline void Play(int id, bool ch)
 {
-    Sound_PlaySeIndex((Sound *)g_Sound, id, ch, 0, 0x7F, 0x40);
+    Sound_PlaySeIndex(g_Sound, id, ch, 0, 0x7F, 0x40);
 }
 
 inline void Blink(DungeonMenu *dungeonMenu, int dir)

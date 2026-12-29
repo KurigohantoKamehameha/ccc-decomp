@@ -38,7 +38,7 @@ void NameEntry_Update(NameEntry *entry)
     Layout_ShowPartNamed(((char *)&entry->layout), s_select_base_add, show);
     Layout_Update(((char *)&entry->layout));
     PopupDialog_Update((SvtSelect *)&entry->dialog);
-    ScrollBar_Update((BarData *)&entry->scrollBar);
+    ScrollBar_Update((ScrollBar *)&entry->scrollBar);
     F *f = ((F *)&entry->params);
     if (f->done)
         NameEntry_Close();

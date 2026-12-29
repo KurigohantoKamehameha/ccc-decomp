@@ -23,32 +23,12 @@ struct Flags {
     unsigned int w[3];
 };
 
-struct BattleUnitView : BattleUnit {
-    bool Any(int k) const { return Cnt(k) > 0; }
-
-    bool Is(unsigned int m) const { return (ailmentFlags & m) != 0; }
-
-    int Cnt(int k) const;
-};
-
 struct Hid {
     unsigned char v[4];
 
     const unsigned char &Rf(int i) const { return v[i]; }
 
     unsigned char At(int i) const { return v[i]; }
-};
-
-struct BattleView : Battle {
-    const unsigned char *Hd(int i) const { return &(*(Hid *)undying).v[i]; }
-
-    const BattleSide &At(int i) const
-    {
-        const BattleSide *p = side;
-        return p[i];
-    }
-
-    BattleUnitView *Get(int i) const { return (i < 0 || i >= 4) ? 0 : (BattleUnitView *)units[i]; }
 };
 
 struct Osc {
@@ -88,7 +68,7 @@ void BattleHud_DrawPercentBar(int origin, int y, unsigned int color, int texture
 int BattleHud_DrawSprite(float x, float y, float sx, float sy, float angle, unsigned int color, int a, int b, int id,
     int layer, int priority, unsigned char right, unsigned char down);
 void BattleHud_DrawStatusIcons(BattleHud *hud, int who);
-void BattleHud_DrawUnitName(BattleUnitView *view, int which, int pri);
+void BattleHud_DrawUnitName(BattleUnit *view, int which, int pri);
 void BattleHud_DrawUnitPanel(void *sArg, int side);
 void BattleHud_DrawNumber4(int, int, int, unsigned int, int, int, int);
 int Layout_SetPartNamed(Layout *, const char *, int);
@@ -101,20 +81,25 @@ inline bool Get(const Flags *flags, int q, int r)
     return (flags->w[q] & (1 << r)) != 0;
 }
 
-inline bool K1(const BattleUnitView *unit, int n, int k)
+inline bool K1(const BattleUnit *unit, int n, int k)
 {
     int q, r;
     Flag_Split(k, &q, &r);
     return Get(&((Flags *)unit->effects)[n], q, r);
 }
 
-inline int BattleUnitView::Cnt(int k) const
+inline int Cnt(const BattleUnit *self, int k)
 {
     int n = 0;
     for (int i = 0; i < 7; i++)
-        if (K1(this, i, k))
+        if (K1(self, i, k))
             n++;
     return n;
+}
+
+inline bool Any(const BattleUnit *self, int k)
+{
+    return Cnt(self, k) > 0;
 }
 
 inline void Part(Layout *layout, const char *n, Vec4 *p, Tint *tint)
@@ -167,11 +152,11 @@ inline void Icon(int side, int a, int tex, int z)
 void BattleHud_DrawUnitPanel(void *sArg, int side)
 {
     S *s = (S *)sArg;
-    BattleView *battle = ((BattleView *)Battle_Get());
+    Battle *battle = (Battle_Get());
     if (!battle)
         return;
-    BattleUnitView *unit = battle->Get(side);
-    BattleUnitView *v = unit;
+    BattleUnit *unit = battle->unitArray.At(side);
+    BattleUnit *v = unit;
     Actor *act = 0;
     if (v)
         act = v->actor;
@@ -249,7 +234,7 @@ void BattleHud_DrawUnitPanel(void *sArg, int side)
         x = (int)pos.x;
         y = (int)pos.y;
         float gz = g_HudMpDrain;
-        if (gz != 0.0f && battle->At(0).mpUsed > 0)
+        if (gz != 0.0f && battle->Side(0).mpUsed > 0)
             BattleHud_DrawNumber4(hp, x, y, *(unsigned int *)&c, z, 0x1340016, 12);
         else
             BattleHud_DrawNumber4(hp, x, y, *(unsigned int *)&c, z, 0x1340016, 12);
@@ -299,12 +284,12 @@ void BattleHud_DrawUnitPanel(void *sArg, int side)
                 Ic(px, 2, Rgb(al, 0xFFFFFF), 0x1F4008B, z);
         }
     }
-    if (unit && v->kind == CHARA_SABER && v->foe && ((BattleUnitView *)v->foe)->Any(0x19))
+    if (unit && v->kind == CHARA_SABER && v->foe && Any(v->foe, 0x19))
         Icon(side, fade, 0x1F400A6, z);
-    if (unit && (v->kind == CHARA_CASTER || v->kind == CHARA_CASTER_3) && v->Any(0x1B))
+    if (unit && (v->kind == CHARA_CASTER || v->kind == CHARA_CASTER_3) && Any(v, 0x1B))
         Icon(side, fade, 0x1F400A9, z);
-    if (unit && v->foe && ((BattleUnitView *)v->foe)->Is(4) && v->foe->ailmentStacks >= 2)
+    if (unit && v->foe && v->foe->HasAilment(4) && v->foe->ailmentStacks >= 2)
         Icon(side, fade, 0x1F400AA, z);
-    if (unit && v->foe && ((BattleUnitView *)v->foe)->Any(0x20))
+    if (unit && v->foe && Any(v->foe, 0x20))
         Icon(side, fade, 0x1F400D2, z);
 }

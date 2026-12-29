@@ -1,9 +1,9 @@
+#include "game/effect.h"
 #include "game/unit_events.h"
 #include "game/battle_unit_funcs.h"
 #include "game/effect_funcs.h"
 #include "game/effect_system_funcs.h"
 #include "game/list_funcs.h"
-#include "game/battle_events.h"
 #include "game/battle.h"
 #include "game/battle_funcs.h"
 #include "game/effect_bone_funcs.h"
@@ -38,8 +38,8 @@ void BattleUnit_DeleteAllEffects(BattleUnit *unit)
         List<UnitEffectHandle>::iterator it;
         for (it = unit->effectHandles.begin(); it != unit->effectHandles.end(); it++) {
             UnitEffectHandle e = *it;
-            if (EffectSystem_IsAlive((int)((BattleObject *)e.effect)))
-                Effect_Delete((Effect *)e.effect);
+            if (EffectSystem_IsAlive((int)(e.effect)))
+                Effect_Delete(e.effect);
         }
         List_ClearNoFail_0899FEF8((ListHead *)&unit->effectHandles);
     }
@@ -60,7 +60,7 @@ void BattleUnit_StartHitEffect(BattleUnit *battleUnit, void *p1Arg)
 {
     int state = (int)battleUnit;
     S1 *p1 = (S1 *)p1Arg;
-    BattleUnit_CreateEffect((EventState *)state, p1->effect, p1->bone, p1->sound, p1->mode, 0);
+    BattleUnit_CreateEffect((BattleUnit *)state, p1->effect, p1->bone, p1->sound, p1->mode, 0);
     if (p1->action == -1) {
         return;
     }
@@ -74,8 +74,8 @@ void BattleUnit_UpdateEffects(BattleUnit *unit)
         while (it != unit->effectHandles.end()) {
             UnitEffectHandle e = *it;
             if ((unsigned int)e.flags & 2)
-                BattleUnit_PlaceEffect(unit, (BattleObject *)e.effect, e.c, -1, e.b);
-            if (!EffectSystem_IsAlive((int)((BattleObject *)e.effect)))
+                BattleUnit_PlaceEffect(unit, e.effect, e.bone, -1, e.sound);
+            if (!EffectSystem_IsAlive((int)(e.effect)))
                 it = unit->effectHandles.erase(it);
             else
                 ++it;
@@ -83,122 +83,122 @@ void BattleUnit_UpdateEffects(BattleUnit *unit)
     }
 }
 
-void BattleUnit_CreateEffect(EventState *state, int id, int slot, int target, int mode, int flags)
+void BattleUnit_CreateEffect(BattleUnit *unit, int id, int slot, int target, int mode, int flags)
 {
-    if (state->events.size() >= 20 && id != -1) {
-        List<BattleEvent>::iterator it = state->events.begin();
-        BattleEvent oldest = *it;
-        Effect_Delete((Effect *)oldest.object);
-        state->events.erase(it);
+    if (unit->effectHandles.size() >= 20 && id != -1) {
+        List<UnitEffectHandle>::iterator it = unit->effectHandles.begin();
+        UnitEffectHandle oldest = *it;
+        Effect_Delete(oldest.effect);
+        unit->effectHandles.erase(it);
     }
-    BattleObject *object = 0;
+    Effect *object = 0;
     if (id != -1)
-        object = (BattleObject *)EffectSystem_Create(id, 1);
+        object = (Effect *)EffectSystem_Create(id, 1);
     if (object) {
         object->bone = slot;
-        object->target = state->id;
-        BattleEvent event;
-        event.object = object;
+        object->target = unit->actor;
+        UnitEffectHandle event;
+        event.effect = object;
         event.bone = slot;
-        event.owner = state;
-        if (state->kind == 31 || state->kind == 32)
+        event.owner = unit;
+        if (unit->state == 31 || unit->state == 32)
             event.flags |= 1;
         if (mode == 1) {
             event.flags |= 2;
         } else if (mode == 2) {
             event.flags |= 0x10;
             object->callbackFlags |= g_EffectCallbackAfterFlag;
-            object->callback = EffectBone_MoveParticles;
+            object->updateCallback = (void *)EffectBone_MoveParticles;
             object->updateArg = 0;
         } else if (mode == 3) {
             event.flags |= 0x20;
-            object->callback = (int (*)(void *))EffectBone_FollowActor;
+            object->updateCallback = (void *)EffectBone_FollowActor;
             object->updateArg = 0;
         } else if (mode == 4) {
             event.flags |= 0x40;
-            object->callback = EffectBone_Follow;
+            object->updateCallback = (void *)EffectBone_Follow;
             object->updateArg = 0;
         } else if (mode == 5) {
             event.flags |= 0x80;
-            object->callback = (int (*)(void *))EffectBone_Place;
+            object->updateCallback = (void *)EffectBone_Place;
             object->updateArg = 0;
         }
         Battle *battle = Battle_Get();
-        object = event.object;
+        object = event.effect;
         if (battle) {
             int *actions = battle->actions;
             int action = actions[battle->actionIdx];
             if (action == 9 || action == 10) {
-                if ((action == 9 && state->side != 0) || (action == 10 && state->side != 1))
+                if ((action == 9 && unit->side != 0) || (action == 10 && unit->side != 1))
                     event.flags |= 8;
             }
         }
         event.flags |= flags;
-        event.soundHandle = BattleUnit_PlaceEffect((BattleUnit *)state, object, slot, target, -1);
-        state->events.push_back(event);
+        event.sound = BattleUnit_PlaceEffect(unit, object, slot, target, -1);
+        unit->effectHandles.push_back(event);
     } else if (target != -1) {
-        BattleUnit_PlaceEffect((BattleUnit *)state, 0, slot, target, -1);
+        BattleUnit_PlaceEffect(unit, 0, slot, target, -1);
     }
 }
 
-void BattleUnit_CreateEffectAt(EventState *state, int id, int, int flags, float x, float y, float z)
+void BattleUnit_CreateEffectAt(BattleUnit *unit, int id, int, int flags, float x, float y, float z)
 {
-    if (state->events.size() >= 20 && id != -1) {
-        List<BattleEvent>::iterator it = state->events.begin();
-        BattleEvent oldest = *it;
-        Effect_Delete((Effect *)oldest.object);
-        state->events.erase(it);
+    if (unit->effectHandles.size() >= 20 && id != -1) {
+        List<UnitEffectHandle>::iterator it = unit->effectHandles.begin();
+        UnitEffectHandle oldest = *it;
+        Effect_Delete(oldest.effect);
+        unit->effectHandles.erase(it);
     }
-    BattleObject *object = 0;
+    Effect *object = 0;
     if (id != -1)
-        object = (BattleObject *)EffectSystem_Create(id, 1);
+        object = (Effect *)EffectSystem_Create(id, 1);
     if (object) {
         object->bone = -1;
         object->target = 0;
-        object->x = x;
-        object->y = y;
-        object->z = z;
-        BattleEvent event;
-        event.object = object;
-        event.owner = state;
-        if (state->kind == 31 || state->kind == 32)
+        object->position.x = x;
+        object->position.y = y;
+        object->position.z = z;
+        UnitEffectHandle event;
+        event.effect = object;
+        event.owner = unit;
+        if (unit->state == 31 || unit->state == 32)
             event.flags |= 1;
         Battle *battle = Battle_Get();
         if (battle) {
             int *actions = battle->actions;
             int action = actions[battle->actionIdx];
             if (action == 9 || action == 10) {
-                if ((action == 9 && state->side != 0) || (action == 10 && state->side != 1))
+                if ((action == 9 && unit->side != 0) || (action == 10 && unit->side != 1))
                     event.flags |= 8;
             }
         }
         event.flags |= flags;
-        event.soundHandle = -1;
-        state->events.push_back(event);
+        event.sound = -1;
+        unit->effectHandles.push_back(event);
     }
 }
 
-void BattleUnit_DeleteEffects(EventState *state, int mask)
+void BattleUnit_DeleteEffects(BattleUnit *unit, int mask)
 {
-    if (state->events.size()) {
+    if (unit->effectHandles.size()) {
         if (!mask) {
-            BattleUnit_DeleteAllEffects((BattleUnit *)state);
+            BattleUnit_DeleteAllEffects(unit);
         } else {
-            List<BattleEvent>::iterator it = state->events.begin();
-            while (it != state->events.end()) {
-                BattleEvent event = *it;
+            List<UnitEffectHandle>::iterator it = unit->effectHandles.begin();
+            while (it != unit->effectHandles.end()) {
+                UnitEffectHandle event = *it;
                 int remove = 0;
-                if ((mask & 1) && (event.flags & 1) && EffectSystem_IsAlive((int)event.object))
+                if ((mask & 1) && (event.flags & 1) && EffectSystem_IsAlive((int)event.effect))
                     remove = 1;
-                if ((mask & 4) && (event.flags & 4) && EffectSystem_IsAlive((int)event.object))
+                if ((mask & 4) && (event.flags & 4) && EffectSystem_IsAlive((int)event.effect))
                     remove = 1;
-                if ((mask & 8) && (event.flags & 8) && EffectSystem_IsAlive((int)event.object))
+                if ((mask & 8) && (event.flags & 8) && EffectSystem_IsAlive((int)event.effect))
                     remove = 1;
-                if ((mask & 0x100) && (event.flags & 0x100) && EffectSystem_IsAlive((int)event.object))
+                if ((mask & 0x100) && (event.flags & 0x100) && EffectSystem_IsAlive((int)event.effect))
                     remove = 1;
                 if (remove) {
-                    Effect_Delete((Effect *)event.object);
-                    it = state->events.erase(it);
+                    Effect_Delete(event.effect);
+                    it = unit->effectHandles.erase(it);
                 } else {
                     it++;
                 }
@@ -207,27 +207,32 @@ void BattleUnit_DeleteEffects(EventState *state, int mask)
     }
 }
 
-void BattleUnit_ShowEffects(EventState *state, int mask, int on)
+inline void SetVisible(Effect *effect, bool on)
 {
-    if (state->events.size()) {
-        List<BattleEvent>::iterator it = state->events.begin();
-        while (it != state->events.end()) {
-            BattleEvent event = *it;
+    effect->flags = (effect->flags & ~EFFECT_VISIBLE) | ((on & 1) << 10);
+}
+
+void BattleUnit_ShowEffects(BattleUnit *unit, int mask, int on)
+{
+    if (unit->effectHandles.size()) {
+        List<UnitEffectHandle>::iterator it = unit->effectHandles.begin();
+        while (it != unit->effectHandles.end()) {
+            UnitEffectHandle event = *it;
             int selected = 0;
             if (!mask) {
                 selected = 1;
             } else {
-                if ((mask & 1) && (event.flags & 1) && EffectSystem_IsAlive((int)event.object))
+                if ((mask & 1) && (event.flags & 1) && EffectSystem_IsAlive((int)event.effect))
                     selected = 1;
-                if ((mask & 4) && (event.flags & 4) && EffectSystem_IsAlive((int)event.object))
+                if ((mask & 4) && (event.flags & 4) && EffectSystem_IsAlive((int)event.effect))
                     selected = 1;
-                if ((mask & 8) && (event.flags & 8) && EffectSystem_IsAlive((int)event.object))
+                if ((mask & 8) && (event.flags & 8) && EffectSystem_IsAlive((int)event.effect))
                     selected = 1;
-                if ((mask & 0x100) && (event.flags & 0x100) && EffectSystem_IsAlive((int)event.object))
+                if ((mask & 0x100) && (event.flags & 0x100) && EffectSystem_IsAlive((int)event.effect))
                     selected = 1;
             }
             if (selected)
-                event.object->SetFlag10(on);
+                SetVisible(event.effect, on);
             ++it;
         }
     }
@@ -249,11 +254,10 @@ struct __attribute__((aligned(16))) M4 {
     }
 };
 
-struct GetEffectMatrixBattleUnitView : BattleUnit {
-    char *Md() const { return ((char *)actor) + 0x3F0; }
-
-    int Id() const { return kind; }
-};
+inline char *Md(const BattleUnit *self)
+{
+    return ((char *)self->actor) + 0x3F0;
+}
 
 extern "C" {
 extern const M4 g_IdentityMatrix;
@@ -399,7 +403,7 @@ inline void Rp(Pos3W *o, const Pos3W &a, const Pos3W &ax, float g)
     Vec3_RotateAxis((Vec3W *)o, (Vec3W *)&a, (Vec3W *)&ax, g);
 }
 
-inline void Bone(GetEffectMatrixBattleUnitView *unit, int b, M4 *m)
+inline void Bone(BattleUnit *unit, int b, M4 *m)
 {
     Model_GetWorldMatrixById((Model *)(((char *)unit->actor) + 0x3F0), b, m);
 }
@@ -414,7 +418,7 @@ inline void Mh2(Pos3W &o, const Pos3W &a, float k)
 }
 
 extern "C" {
-M4 BattleUnit_GetEffectMatrix(GetEffectMatrixBattleUnitView *unit, int kind, Pos3W *out)
+M4 BattleUnit_GetEffectMatrix(BattleUnit *unit, int kind, Pos3W *out)
 {
     M4 m = g_IdentityMatrix;
     if (out) {
@@ -458,7 +462,7 @@ M4 BattleUnit_GetEffectMatrix(GetEffectMatrixBattleUnitView *unit, int kind, Pos
             Bone(unit, 2, &m);
         else
             Bone(unit, 0x384, &m);
-        int k = unit->Id();
+        int k = unit->GetKind();
         if (k == 0x57 || k == 0x58 || k == 0x59 || k == 0x5A || k == 0x5B)
             m.w.y += 0.5f;
         Pos3W *pp = &p, *rp = &r;
@@ -494,9 +498,9 @@ M4 BattleUnit_GetEffectMatrix(GetEffectMatrixBattleUnitView *unit, int kind, Pos
             Pos3W *pp = &p;
             Wx(p, m);
             m.w.x = m.w.y = m.w.z = 0.0f;
-            if (unit->Id() == 9)
+            if (unit->GetKind() == 9)
                 m = M4(sceVfpuMatrix4RotY(&m, &m, 1.57079637f));
-            else if (unit->Id() == 0xC)
+            else if (unit->GetKind() == 0xC)
                 m = M4(sceVfpuMatrix4RotY(&m, &m, 1.57079637f));
             else
                 m = M4(sceVfpuMatrix4RotX(&m, &m, 1.57079637f));
@@ -529,12 +533,13 @@ M4 BattleUnit_GetEffectMatrix(GetEffectMatrixBattleUnitView *unit, int kind, Pos
             Bone(unit, 2, &m);
         else
             Bone(unit, 0x384, &m);
-        if (unit->Id() == 0x57 || unit->Id() == 0x58 || unit->Id() == 0x59 || unit->Id() == 0x5A || unit->Id() == 0x5B)
+        if (unit->GetKind() == 0x57 || unit->GetKind() == 0x58 || unit->GetKind() == 0x59 || unit->GetKind() == 0x5A ||
+            unit->GetKind() == 0x5B)
             m.w.y += 0.5f;
-        float len = unit->Id() == 0x72 ? 2.0f : 1.0f;
-        if (unit->Id() == 0x70 || unit->Id() == 0x71 || unit->Id() == 0x72 || unit->Id() == 0x73 ||
-            unit->Id() == 0x74 || unit->Id() == 0x5C || unit->Id() == 0x5D || unit->Id() == 0x5E ||
-            unit->Id() == 0x5F || unit->Id() == 0x60)
+        float len = unit->GetKind() == 0x72 ? 2.0f : 1.0f;
+        if (unit->GetKind() == 0x70 || unit->GetKind() == 0x71 || unit->GetKind() == 0x72 || unit->GetKind() == 0x73 ||
+            unit->GetKind() == 0x74 || unit->GetKind() == 0x5C || unit->GetKind() == 0x5D || unit->GetKind() == 0x5E ||
+            unit->GetKind() == 0x5F || unit->GetKind() == 0x60)
             len = 2.0f;
         Pos3W p(m.w.x, m.w.y, m.w.z);
         Vec3_NormalizeXZ(dp, &n);
@@ -550,11 +555,11 @@ M4 BattleUnit_GetEffectMatrix(GetEffectMatrixBattleUnitView *unit, int kind, Pos
             Bone(unit, 0x384, &m);
         Pos3W c, f, q;
         M4 m2 = g_IdentityMatrix;
-        GetEffectMatrixBattleUnitView *getEffectMatrixBattleUnit = (GetEffectMatrixBattleUnitView *)unit->foe;
+        BattleUnit *getEffectMatrixBattleUnit = unit->foe;
         if (Chara_GetKind(getEffectMatrixBattleUnit->actor) != 2)
-            Bone((GetEffectMatrixBattleUnitView *)unit->foe, 2, &m2);
+            Bone(unit->foe, 2, &m2);
         else
-            Bone((GetEffectMatrixBattleUnitView *)unit->foe, 0x384, &m2);
+            Bone(unit->foe, 0x384, &m2);
         Pos3W a, b, d;
         Wx(a, m);
         Wx(b, m2);
@@ -725,7 +730,7 @@ M4 BattleUnit_GetEffectMatrix(GetEffectMatrixBattleUnitView *unit, int kind, Pos
         Pos3W t, n, d;
         Bone(unit, 0, &m);
         Zx(d, m);
-        Model_GetWorldMatrixById((Model *)unit->Md(), Bn(kind - 0x1A), &m);
+        Model_GetWorldMatrixById((Model *)Md(unit), Bn(kind - 0x1A), &m);
         fl = 1;
         Pos3W p(m.w.x, m.w.y, m.w.z);
         Vec3_NormalizeXZ(&d, &n);
@@ -770,20 +775,6 @@ M4 BattleUnit_GetEffectMatrix(GetEffectMatrixBattleUnitView *unit, int kind, Pos
 }
 }
 
-struct BattleUnitView : BattleUnit {
-    int Turn(int g, int j)
-    {
-        int *v = effectTurns[0];
-        return v[g * 35 + j];
-    }
-
-    int Val(int g, int j)
-    {
-        int *v = effectIds[0];
-        return v[g * 35 + j];
-    }
-};
-
 inline bool Has(EffectGroup *group, int i, int id)
 {
     int word, bit;
@@ -798,24 +789,24 @@ int BattleUnit_GetEffects(BattleUnit *unit, int *turns, int *vals, int mode, int
         vals[i] = 0;
         turns[i] = 0;
     }
-    if (Has(((EffectGroup *)((BattleUnitView *)unit)->effects), 0, id)) {
-        turns[0] = ((BattleUnitView *)unit)->Turn(0, id);
-        vals[0] = ((BattleUnitView *)unit)->Val(0, id);
+    if (Has((unit->effects), 0, id)) {
+        turns[0] = unit->GetEffectTurns(0, id);
+        vals[0] = unit->GetEffectId(0, id);
         n = 1;
     }
-    if ((mode == 1 || mode == -1) && Has(((EffectGroup *)((BattleUnitView *)unit)->effects), 2, id)) {
-        turns[n] = ((BattleUnitView *)unit)->Turn(2, id);
-        vals[n] = ((BattleUnitView *)unit)->Val(2, id);
+    if ((mode == 1 || mode == -1) && Has((unit->effects), 2, id)) {
+        turns[n] = unit->GetEffectTurns(2, id);
+        vals[n] = unit->GetEffectId(2, id);
         n++;
     }
-    if ((mode == 2 || mode == -1) && Has(((EffectGroup *)((BattleUnitView *)unit)->effects), 1, id)) {
-        turns[n] = ((BattleUnitView *)unit)->Turn(1, id);
-        vals[n] = ((BattleUnitView *)unit)->Val(1, id);
+    if ((mode == 2 || mode == -1) && Has((unit->effects), 1, id)) {
+        turns[n] = unit->GetEffectTurns(1, id);
+        vals[n] = unit->GetEffectId(1, id);
         n++;
     }
-    if ((mode == 3 || mode == -1) && Has(((EffectGroup *)((BattleUnitView *)unit)->effects), 3, id)) {
-        turns[n] = ((BattleUnitView *)unit)->Turn(3, id);
-        vals[n] = ((BattleUnitView *)unit)->Val(3, id);
+    if ((mode == 3 || mode == -1) && Has((unit->effects), 3, id)) {
+        turns[n] = unit->GetEffectTurns(3, id);
+        vals[n] = unit->GetEffectId(3, id);
         n++;
     }
     return n;
@@ -1064,7 +1055,7 @@ int BattleUnit_TryAddEffect(
                     immune = true;
                 break;
             }
-            if (pct > 0 && !immune && Has0(((EffectGroup *)unit->effects), 0x1F)) {
+            if (pct > 0 && !immune && Has0((unit->effects), 0x1F)) {
                 res = 0;
                 t->hitFlags |= 0x8000;
             } else if (pct > 0 && !immune) {
@@ -1081,7 +1072,7 @@ int BattleUnit_TryAddEffect(
                     if (stat) {
                         if (unit->state == 8)
                             rate = (int)((float)pct * 0.5f);
-                        if (AnyAt(((EffectGroup *)unit->effects), 0x16) || AnyAt(((EffectGroup *)unit->effects), 0x17)) {
+                        if (AnyAt((unit->effects), 0x16) || AnyAt((unit->effects), 0x17)) {
                             float k = (256.0f - (float)BattleUnit_GetDamageCut((Actor *)unit)) / 256.0f;
                             rate = (int)((float)rate * k);
                         }
@@ -1171,7 +1162,7 @@ int BattleUnit_TryAddEffect(
                     }
                     if (play) {
                         int p = 0;
-                        Sound_PlaySeIndex((Sound *)g_Sound, 0x23, p, 0, 0x7F, 0x40);
+                        Sound_PlaySeIndex(g_Sound, 0x23, p, 0, 0x7F, 0x40);
                     }
                 }
                 return r;
@@ -1188,7 +1179,7 @@ int BattleUnit_StartEffect(BattleUnit *unit, int id, int slot, int target, int m
     }
     int r0 = BattleUnit_CheckCond(unit, p5);
     if (r0 != 0) {
-        BattleUnit_CreateEffect((EventState *)unit, id, slot, target, mode, 0);
+        BattleUnit_CreateEffect(unit, id, slot, target, mode, 0);
         int r2 = Effect_NeedsUnitMatrix(id, unit->kind);
         if (r2 == 0) {
             return r0;
@@ -1203,7 +1194,7 @@ int BattleUnit_StartEffectAt(BattleUnit *unit, int id, int b, int c, float x, fl
 {
     int result = BattleUnit_CheckCond(unit, c);
     if (result) {
-        BattleUnit_CreateEffectAt((EventState *)unit, id, b, 0, x, y, z);
+        BattleUnit_CreateEffectAt(unit, id, b, 0, x, y, z);
         if (Effect_NeedsUnitMatrix(id, unit->kind))
             Model_GetWorldMatrixById((Model *)(((char *)unit->actor) + 0x3F0), 0, unit->effectMatrix);
     }
@@ -1222,79 +1213,51 @@ void BattleUnit_ClearAilment(BattleUnit *unit)
         if (battle) {
             int n = unit->side;
             for (int i = 0; i < 6; i++)
-                battle->side[n].prevSkillUsed[i - 0x8B] = 0;
+                battle->side[n].paralyzed[i] = 0;
             if (unit->side == 0)
                 battle->extraSkillFlags = 0;
         }
     }
 }
 
-struct Bits {
-    unsigned v;
-
-    void Clear(int i) { v &= ~(1u << i); }
-
-    void Clear2(int i)
-    {
-        unsigned b = 1u << i;
-        v &= ~b;
-    }
-};
-
-struct Unit {
-    char pad[0x140];
-    int active, type;
-    char gap[0x10];
-
-    union {
-        unsigned mask;
-        Bits bits;
-    };
-
-    int kinds[4], values[4];
-    int pending;
-    Effects effects;
-    int ids[7][35], types[7][35], amounts[7][35], times[7][35];
-};
-
-static inline int AnyEffects(Unit *unit)
+static inline int AnyEffects(BattleUnit *unit)
 {
     for (int i = 0; i < 7; ++i)
         for (int j = 0; j < 3; ++j)
-            if (unit->effects.groups[i].flags[j])
+            if (unit->effects[i].flags[j])
                 return 1;
     return 0;
 }
 
-void BattleUnit_ClearTurnEffects(Unit *unit)
+void BattleUnit_ClearTurnEffects(BattleUnit *unit)
 {
-    if (unit->active && (unit->type == 1 || unit->type == 2)) {
-        BattleUnit_ClearAilment((BattleUnit *)unit);
+    if (unit->ailmentFlags && (unit->ailmentKind == 1 || unit->ailmentKind == 2)) {
+        BattleUnit_ClearAilment(unit);
     }
-    if (unit->mask) {
+    if (unit->statusMask) {
         int i = 0;
         for (; i < 4; ++i) {
-            if (unit->kinds[i] == 1 || unit->kinds[i] == 2) {
-                unit->bits.Clear(i);
-                unit->values[i] = 0;
-                unit->kinds[i] = 0;
+            if (unit->statusTypes[i] == 1 || unit->statusTypes[i] == 2) {
+                unit->status.Clear(i);
+                unit->statusValues[i] = 0;
+                unit->statusTypes[i] = 0;
             }
         }
     }
-    unit->pending = 0;
-    BattleUnit_DeleteEffects((EventState *)unit, 4);
+    unit->stunTurns = 0;
+    BattleUnit_DeleteEffects(unit, 4);
     if (AnyEffects(unit)) {
         int i = 0;
         while (i < 7) {
             for (int j = 0; j < 35; ++j) {
-                if (unit->types[i][j] == 1 || unit->types[i][j] == 2) {
+                if (unit->effectTypes[i][j] == 1 || unit->effectTypes[i][j] == 2) {
                     int word, bit;
                     Flag_Split(j, &word, &bit);
-                    unit->effects.groups[i].flags[word] &= ~(1u << bit);
-                    unit->times[i][j] = 0;
-                    unit->amounts[i][j] = 0;
-                    unit->types[i][j] = 0;
-                    unit->ids[i][j] = 0;
+                    unit->effects[i].flags[word] &= ~(1u << bit);
+                    unit->effectTurns[i][j] = 0;
+                    unit->effectAmounts[i][j] = 0;
+                    unit->effectTypes[i][j] = 0;
+                    unit->effectIds[i][j] = 0;
                 }
             }
             ++i;
@@ -1341,28 +1304,40 @@ void BattleUnit_ShowTickResult(BattleUnit *update)
         changed = 1;
     }
     if (changed) {
-        BattleUnit_CreateEffect((EventState *)update, 0x119000A, 0, 105, 0, 0);
+        BattleUnit_CreateEffect((BattleUnit *)update, 0x119000A, 0, 105, 0, 0);
     }
 }
 
-struct S {
-    char p[0x17C];
+inline bool IsStunned(const BattleUnit *unit)
+{
+    return unit->stunTurns > 0;
+}
 
-    union {
-        int n;
-        unsigned int u;
-    };
-};
+inline void TakeTurn(BattleUnit *unit)
+{
+    unit->stunTurns--;
+}
 
-void BattleUnit_TickStun(void *unit, unsigned char all)
+inline void Decrement(int &value)
+{
+    value--;
+}
+
+inline void Decrement(unsigned int &value)
+{
+    value--;
+}
+
+void BattleUnit_TickStun(BattleUnit *unit, unsigned char all)
 {
     int r = 0;
-    if (((S *)unit)->n > 0) {
+    const BattleUnit *view = unit;
+    if (view->stunTurns > 0) {
         r = 1;
-        ((S *)unit)->u--;
+        unit->stunTurns--;
         if (all)
-            ((S *)unit)->n = 0;
+            unit->stunTurns = 0;
     }
-    if (r && ((S *)unit)->n == 0)
-        BattleUnit_DeleteEffects((EventState *)((S *)unit), 4);
+    if (r && unit->stunTurns == 0)
+        BattleUnit_DeleteEffects(unit, 4);
 }

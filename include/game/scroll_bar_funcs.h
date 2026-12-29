@@ -1,19 +1,18 @@
 #ifndef GAME_SCROLL_BAR_FUNCS_H
 #define GAME_SCROLL_BAR_FUNCS_H
 
-typedef struct BarData BarData;
 typedef struct ScrollBar ScrollBar;
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-void *ScrollBar_Ctor(ScrollBar *bar);
+ScrollBar *ScrollBar_Ctor(ScrollBar *bar);
 void ScrollBar_Draw(ScrollBar *bar);
 void ScrollBar_DrawRect(ScrollBar *bar, float x, float y, float dx, float dy, int color);
-void ScrollBar_Dtor(void *p, int flag);
+void ScrollBar_Dtor(ScrollBar *bar, int flag);
 int ScrollBar_GetLayer(ScrollBar *bar);
 int ScrollBar_GetPriority(ScrollBar *bar);
-void ScrollBar_Release(void *arg0);
+void ScrollBar_Release(ScrollBar *bar);
 void ScrollBar_SaveState(ScrollBar *state);
 void ScrollBar_ScrollDown(ScrollBar *bar, int arg1);
 void ScrollBar_ScrollUp(ScrollBar *bar, int arg1);
@@ -22,14 +21,14 @@ void ScrollBar_SetAlpha(ScrollBar *bar, unsigned char a);
 void ScrollBar_SetAlphaFromColor(ScrollBar *bar, int col);
 void ScrollBar_SetBarColor(ScrollBar *bar, int barColor);
 void ScrollBar_SetLayer(ScrollBar *bar, int layer);
-void ScrollBar_SetPos(void *dArg, const void *sArg);
+void ScrollBar_SetPos(ScrollBar *bar, const void *pos);
 void ScrollBar_SetPriority(ScrollBar *bar, int priority);
-void ScrollBar_Setup(void *bar, float x, float y, float z, int b, int c);
+void ScrollBar_Setup(ScrollBar *bar, float x, float y, float z, int b, int c);
 void ScrollBar_SetupEx(ScrollBar *bar, float height, float contentHeight, int barColor, float t, int trackColor, int e, int f);
 void ScrollBar_SwapState(ScrollBar *state);
 void ScrollBar_ToEnd(ScrollBar *bar);
 void ScrollBar_ToTop(ScrollBar *bar);
-void ScrollBar_Update(BarData *arg0);
+void ScrollBar_Update(ScrollBar *bar);
 #ifdef __cplusplus
 }
 #endif

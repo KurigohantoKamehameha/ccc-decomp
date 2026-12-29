@@ -112,7 +112,7 @@ void BattleUnit_Update(BattleUnit *unit)
     if (unit->kind == CHARA_ARCHER && unit->state == 0x1C) {
         if (unit->frame == 0x89 || unit->frame == 0x8B || unit->frame == 0x8D) {
             if (Battle_IsSkillClashFor(unit->side, 0) || Battle_IsExtraAttackFor(unit->side))
-                BattleUnit_CreateEffect((EventState *)unit, 0x1002000, 0x19, -1, 0, 0);
+                BattleUnit_CreateEffect(unit, 0x1002000, 0x19, -1, 0, 0);
         }
         if (unit->frame == 0x88 && Battle_IsSkillClashFor(unit->side, (int)((void *)1)))
             BattleUnit_Show(unit, 1, 0, 0);

@@ -7,18 +7,18 @@
 #include "game/scroll_bar_state_funcs.h"
 #include "game/types.h"
 
-void *ScrollBar_Ctor(ScrollBar *bar)
+ScrollBar *ScrollBar_Ctor(ScrollBar *bar)
 {
-    ScrollBarState_Init((ScrollBarState *)bar);
-    ScrollBarState_Init((ScrollBarState *)(ScrollBar *)((char *)&bar->saved));
+    ScrollBarState_Init(&bar->current);
+    ScrollBarState_Init(&bar->saved);
     bar->hasSaved = 0;
     return bar;
 }
 
-void ScrollBar_Dtor(void *p, int flag)
+void ScrollBar_Dtor(ScrollBar *bar, int flag)
 {
-    if (p && (flag & 1))
-        Mem_Free(p);
+    if (bar && (flag & 1))
+        Mem_Free(bar);
 }
 
 void ScrollBar_SetupEx(
@@ -51,11 +51,11 @@ void ScrollBar_SetupEx(
     ScrollBar_SetPriority(bar, f);
 }
 
-void ScrollBar_Release(void *arg0)
+void ScrollBar_Release(ScrollBar *bar)
 {
 }
 
-void ScrollBar_Update(BarData *arg0)
+void ScrollBar_Update(ScrollBar *bar)
 {
 }
 
@@ -94,16 +94,9 @@ void ScrollBar_ScrollDown(ScrollBar *bar, int arg1)
     }
 }
 
-struct T {
-    float x, y;
-    int a, b;
-};
-
-void ScrollBar_SetPos(void *dArg, const void *sArg)
+void ScrollBar_SetPos(ScrollBar *bar, const void *pos)
 {
-    T *d = (T *)dArg;
-    const T *s = (const T *)sArg;
-    *d = *s;
+    *(Vec2W *)&bar->current = *(const Vec2W *)pos;
 }
 
 void ScrollBar_SetBarColor(ScrollBar *bar, int barColor)
@@ -165,36 +158,17 @@ void ScrollBar_SetAdditive(ScrollBar *bar)
     bar->current.drawMode |= 0x100;
 }
 
-struct Snapshot {
-    int word00;
-    int word04;
-    int word08;
-    int word0C;
-    float value10;
-    float value14;
-    float value18;
-    float value1C;
-    float value20;
-    float value24;
-    int word28;
-    int word2C;
-    int word30;
-    int word34;
-    int word38;
-    int word3C;
-};
-
 void ScrollBar_SaveState(ScrollBar *state)
 {
-    (*(Snapshot *)&state->saved) = (*(Snapshot *)&state->current);
+    state->saved = state->current;
     state->hasSaved = 1;
 }
 
 void ScrollBar_SwapState(ScrollBar *state)
 {
-    Snapshot previous = (*(Snapshot *)&state->current);
-    (*(Snapshot *)&state->current) = (*(Snapshot *)&state->saved);
-    (*(Snapshot *)&state->saved) = previous;
+    ScrollBarState previous = state->current;
+    state->current = state->saved;
+    state->saved = previous;
 }
 
 extern "C" {

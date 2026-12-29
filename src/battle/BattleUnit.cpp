@@ -104,25 +104,21 @@ int BattleUnit_HasShadow(int arg0, int arg1)
     return 0;
 }
 
-struct UpdateHouguLoadBattleUnitView : BattleUnit {
-    int Id() const { return kind; }
-};
-
 int BattleUnit_UpdateHouguLoad(BattleUnit *unit)
 {
     char buf[0x100];
-    if (((UpdateHouguLoadBattleUnitView *)unit)->active)
+    if (unit->active)
         return Sound_GetAt3State(1) != 1;
     if (!Pak_PendingCount()) {
         BattleEffect_LoadHouguFields();
         int n = -1;
-        if (((Actor *)((UpdateHouguLoadBattleUnitView *)unit)->actor))
-            n = Actor_GetVariant(((Actor *)((UpdateHouguLoadBattleUnitView *)unit)->actor));
-        int id = ((UpdateHouguLoadBattleUnitView *)unit)->Id();
-        if (((UpdateHouguLoadBattleUnitView *)unit)->kind == CHARA_CASTER_3) {
+        if (unit->actor)
+            n = Actor_GetVariant((unit->actor));
+        int id = unit->GetKind();
+        if (unit->kind == CHARA_CASTER_3) {
             id = 0x13;
             n = 1;
-        } else if (((UpdateHouguLoadBattleUnitView *)unit)->kind == CHARA_ARCHER_3) {
+        } else if (unit->kind == CHARA_ARCHER_3) {
             id = 0x12;
             n = 1;
         }
@@ -131,40 +127,38 @@ int BattleUnit_UpdateHouguLoad(BattleUnit *unit)
         else
             sprintf(buf, s_chr_s_0004_1d_mob, Chara_GetSlot(id), n);
         int h = (int)MotionPak_Load(buf, 0);
-        MotionSet_SetPak(
-            (MotionSet *)(((Actor *)((UpdateHouguLoadBattleUnitView *)unit)->actor)->motionSet), 3, h);
+        MotionSet_SetPak((unit->actor->motionSet), 3, h);
         sprintf(buf, s_effect_battle_eb_sp_s_efp, Chara_GetSlot(id));
-        void *p = (void *)(((UpdateHouguLoadBattleUnitView *)unit)->houguPack = (int)ObjFile_FindDataByName(buf, 0, 0));
+        void *p = (void *)(unit->houguPack = (int)ObjFile_FindDataByName(buf, 0, 0));
         if (p)
             EffectSystem_AddPack((int)p, 0, 0);
-        if (((UpdateHouguLoadBattleUnitView *)unit)->kind == CHARA_ARCHER ||
-            ((UpdateHouguLoadBattleUnitView *)unit)->kind == CHARA_ARCHER_3) {
+        if (unit->kind == CHARA_ARCHER || unit->kind == CHARA_ARCHER_3) {
             sprintf(buf, s_battle_interface_s_hougu_dat, Chara_GetSlot(id));
             LayoutRes_Load(buf, 0x7D9, (void *)1);
             sprintf(buf, s_battle_interface_s_hougu_mob, Chara_GetSlot(id));
             ResTable_Add(buf, 0x7D1);
             sprintf(buf, s_battle_interface_s_0001_txb, Chara_GetSlot(id));
             TexBank_Load(buf, 0x1F7, 0);
-            Layout_Setup((Layout *)(((UpdateHouguLoadBattleUnitView *)unit)->layout), 0x7D9, 0x7D1, 0x1F7, 1, 1);
+            Layout_Setup((Layout *)(unit->layout), 0x7D9, 0x7D1, 0x1F7, 1, 1);
         }
-        int k = CharaId_GetHouguMotion(((UpdateHouguLoadBattleUnitView *)unit)->kind);
+        int k = CharaId_GetHouguMotion(unit->kind);
         if (k == -1)
             return 1;
-        BattleUnit_PlayVoice((UpdateHouguLoadBattleUnitView *)unit, k, 0);
-        ((UpdateHouguLoadBattleUnitView *)unit)->active = 1;
+        BattleUnit_PlayVoice(unit, k, 0);
+        unit->active = 1;
     }
     return 0;
 }
 
 void BattleUnit_ReleaseHougu(BattleUnit *unit)
 {
-    if (((MotionSet *)unit->actor->motionSet)->paks[3]) {
-        MotionPak_Release((MotionPak *)(((MotionSet *)unit->actor->motionSet)->paks[3]));
-        MotionSet_SetPak(((MotionSet *)unit->actor->motionSet), 3, 0);
-        ((MotionSet *)unit->actor->motionSet)->paks[3] = 0;
+    if (unit->actor->motionSet->paks[3]) {
+        MotionPak_Release((MotionPak *)(unit->actor->motionSet->paks[3]));
+        MotionSet_SetPak((unit->actor->motionSet), 3, 0);
+        unit->actor->motionSet->paks[3] = 0;
     }
     if (unit->houguPack) {
-        BattleUnit_DeleteEffects((EventState *)unit, 1);
+        BattleUnit_DeleteEffects(unit, 1);
         EffectSystem_RemovePack((int)((void *)unit->houguPack));
         File_Free((void *)unit->houguPack);
         unit->houguPack = 0;
@@ -174,7 +168,7 @@ void BattleUnit_ReleaseHougu(BattleUnit *unit)
         TexBank_Free(0x1F7);
         ResTable_Remove(0x7D1);
         LayoutRes_Unload(0x7D9);
-        Sound_StopVoice((Sound *)g_Sound, 1, 0);
+        Sound_StopVoice(g_Sound, 1, 0);
     }
     ObjFile_ReleaseByFlags(0x200, 0);
     Actor *actor = unit->actor;
@@ -273,15 +267,15 @@ int BattleUnit_LoadPropPair(BattleUnit *unit, int modelFile, int motionFile)
 {
     if (!modelFile || !motionFile)
         return 0;
-    ((BattleUnit *)unit)->prop = (int)(new X);
-    if (!((BattleUnit *)unit)->prop)
+    unit->prop = (int)(new X);
+    if (!unit->prop)
         return 0;
-    if (!BattleProp_LoadModel((BattleProp *)(((BattleUnit *)unit)->prop), modelFile, 0.01f)) {
-        BattleUnit_DeleteProp(((BattleUnit *)unit));
+    if (!BattleProp_LoadModel((BattleProp *)(unit->prop), modelFile, 0.01f)) {
+        BattleUnit_DeleteProp((unit));
         return 0;
     }
-    if (!BattleProp_LoadMotions((BattleProp *)(((BattleUnit *)unit)->prop), motionFile)) {
-        BattleUnit_DeleteProp(((BattleUnit *)unit));
+    if (!BattleProp_LoadMotions((BattleProp *)(unit->prop), motionFile)) {
+        BattleUnit_DeleteProp((unit));
         return 0;
     }
     return 1;
@@ -311,16 +305,16 @@ int BattleUnit_LoadProp(BattleUnit *state, int first, int second, float speed)
     }
 
     Data *data = new Data;
-    ((BattleUnit *)state)->prop = (int)data;
+    state->prop = (int)data;
     if (!data) {
         return 0;
     }
     if (!BattleProp_LoadModel((BattleProp *)data, first, speed)) {
-        BattleUnit_DeleteProp(((BattleUnit *)state));
+        BattleUnit_DeleteProp((state));
         return 0;
     }
-    if (second && !BattleProp_LoadMotions((BattleProp *)(((BattleUnit *)state)->prop), second)) {
-        BattleUnit_DeleteProp(((BattleUnit *)state));
+    if (second && !BattleProp_LoadMotions((BattleProp *)(state->prop), second)) {
+        BattleUnit_DeleteProp((state));
         return 0;
     }
     return 1;
@@ -377,7 +371,7 @@ void BattleUnit_StartFadeOnDeath(BattleUnit *battleUnit, unsigned char on, int v
 
 void BattleUnit_EndTurn(BattleUnit *unit)
 {
-    BattleUnit_ClearTurnEffects((Unit *)unit);
+    BattleUnit_ClearTurnEffects(unit);
 }
 
 struct A {
@@ -543,7 +537,7 @@ int BattleUnit_IsStateDone(BattleUnit *unit)
         } else if (BattleUnit_IsMoveDone(unit))
             r = 0;
         if (r) {
-            BattleUnit_SetState((BattleUnitView *)unit, 3, 0);
+            BattleUnit_SetState(unit, 3, 0);
             r = 0;
         }
         break;
@@ -942,7 +936,7 @@ void BattleUnit_ClearEvents(BattleUnit *action, int arg1)
     List_ClearNoFail_0899F9B8((ListHead *)&action->textEvents);
     List_ClearNoFail_0899FA18((ListHead *)&action->events1244);
     BattleUnit_DeleteAllEffects(action);
-    GameCamera_HaltShake((GameCamera *)g_Camera);
+    GameCamera_HaltShake(g_Camera);
     BattleUnit_Show(action, 1, 0, 0);
     BattleUnit_Show(action, 1, 1, 0);
 
@@ -960,7 +954,7 @@ void BattleUnit_ClearEvents(BattleUnit *action, int arg1)
     BattleUnit_Hold(action, 0, 0, 0);
     BattleUnit_Hold(action, 0, 1, 0);
     BattleUnit_StartFieldFade(action, 1, 0, 0);
-    Model *display = &((Actor *)action->actor)->model;
+    Model *display = &action->actor->model;
     action->fadeFlags = 0;
     display->alpha = 0xFF;
     display->flags |= 0x40;
@@ -1132,7 +1126,7 @@ void BattleUnit_UpdateTransform(BattleUnit *unit)
         (*(Vec3W *)&unit->actor->prevRot) = *b;
     }
     BattleUnit_UpdateMove(unit);
-    BattleUnit_UpdateTurn((BattleUnitView *)unit);
+    BattleUnit_UpdateTurn(unit);
     Actor_SetPosVec(unit->actor, a);
     Actor_SetRotationVec(unit->actor, b);
     if (unit->ready) {
@@ -1185,7 +1179,7 @@ void BattleUnit_UpdateIdleMotion(BattleUnit *unit)
 {
     int current = unit->motionId;
     int motion = current;
-    if (BattleMotion_IsLoop(motion) == 0 && Model_IsMotionDone(&((Actor *)unit->actor)->model) != 0) {
+    if (BattleMotion_IsLoop(motion) == 0 && Model_IsMotionDone(&unit->actor->model) != 0) {
         switch (unit->state) {
         case 6:
             motion = 0x3F0;
@@ -1396,20 +1390,12 @@ inline void Mul(Pos3W &o, const Pos3W &a, float k)
     Copy(o, r);
 }
 
-struct BattleUnitView : BattleUnit {
-    void Up()
-    {
-        int *p = &houguUses;
-        *p = *p + 1;
-    }
-
-    void PutPos(Pos3W *r) const
-    {
-        r->x = position.x;
-        r->y = position.y;
-        r->z = position.z;
-    }
-};
+inline void PutPos(const BattleUnit *self, Pos3W *r)
+{
+    r->x = self->position.x;
+    r->y = self->position.y;
+    r->z = self->position.z;
+}
 
 inline bool Bt(const int (*f)[3], int i, int n)
 {
@@ -1422,7 +1408,7 @@ inline bool Any(BattleUnit *unit)
 {
     int n = 0;
     for (int i = 0; i < 7; i++)
-        if (Bt((const int (*)[3])((EffectGroup *)unit->effects), i, 0x18))
+        if (Bt((const int (*)[3])(unit->effects), i, 0x18))
             n++;
     return n > 0;
 }
@@ -1439,7 +1425,7 @@ inline void Vis(Actor *actor, unsigned char v)
     actor->model.motionPaused = v;
 }
 
-void BattleUnit_SetState(BattleUnitView *unit, int st, int arg)
+void BattleUnit_SetState(BattleUnit *unit, int st, int arg)
 {
     if (st < 0 || st >= 0x29)
         return;
@@ -1447,7 +1433,7 @@ void BattleUnit_SetState(BattleUnitView *unit, int st, int arg)
         return;
 
     if (unit->kind == 0x19 && unit->master && unit->master->kind == 6 && unit->state == 0x1F)
-        BattleUnit_Show((BattleUnitView *)unit->master, 0, 0, 0);
+        BattleUnit_Show(unit->master, 0, 0, 0);
     if (unit->kind == CHARA_CU_CHULAINN && unit->state == 0x1F && unit->foe)
         BattleUnit_ClearEvents(unit->foe, 0);
     if (unit->positionSaved && unit->state != st && Battle_Get()) {
@@ -1502,7 +1488,7 @@ void BattleUnit_SetState(BattleUnitView *unit, int st, int arg)
         Pos3W t, z;
         Pos3W *pt = &t, *pz = &z;
         unit->positionSaved = 1;
-        unit->PutPos(&t);
+        PutPos(unit, &t);
         (*(Pos3W *)&unit->savedPosition) = t;
         z.x = 0.0f;
         z.y = 0.0f;
@@ -1511,7 +1497,7 @@ void BattleUnit_SetState(BattleUnitView *unit, int st, int arg)
         t.x = 0.0f;
         t.y = 0.0f;
         t.z = 0.0f;
-        (*(Pos3W *)(Pos3W *)&unit->rotation) = t;
+        (*(Pos3W *)&unit->rotation) = t;
         Actor_SetRotationVec(unit->actor, (Pos3W *)&unit->rotation);
         BattleUnit_SetTurnTarget(unit, 0, 0);
         BattleUnit_Update(unit);
@@ -1591,11 +1577,11 @@ void BattleUnit_SetState(BattleUnitView *unit, int st, int arg)
     case 3:
         break;
     case 6:
-        BattleUnit_DeleteEffects((EventState *)unit, 4);
+        BattleUnit_DeleteEffects(unit, 4);
         break;
     case 8:
         if (unit->kind == CHARA_KARNA)
-            BattleUnit_CreateEffect((EventState *)unit, 0x336601E, 0, -1, 1, 4);
+            BattleUnit_CreateEffect(unit, 0x336601E, 0, -1, 1, 4);
         break;
     }
     int ac = arg;
@@ -1606,7 +1592,7 @@ void BattleUnit_SetState(BattleUnitView *unit, int st, int arg)
     Vis(unit->actor, 0);
     if (unit->state >= 0x24 && unit->state < 0x29)
         BattleUnit_Update(unit);
-    if (unit->state == 4 && BattleUnit_IsServant(unit) && !Any((BattleUnit *)unit))
+    if (unit->state == 4 && BattleUnit_IsServant(unit) && !Any(unit))
         BattleUnit_PlayActionVoice(unit, 7);
     else if (unit->state == 7 && BattleUnit_IsServant(unit))
         BattleUnit_PlayVoice(unit, 0x15, 0);
@@ -1734,10 +1720,6 @@ int BattleUnit_PlayActionVoice(BattleUnit *unit, int mode)
     return res;
 }
 
-struct PlayVoiceBattleUnitView : BattleUnit {
-    PlayVoiceBattleUnitView *Sub() const { return (PlayVoiceBattleUnitView *)master; }
-};
-
 inline int Cn(Rng &g, int a, int b)
 {
     int i = g.Next() % 2;
@@ -1756,11 +1738,11 @@ inline int Is4(int id)
     return 0;
 }
 
-inline int Fv(PlayVoiceBattleUnitView *unit)
+inline int Fv(BattleUnit *unit)
 {
     int v = 0x48;
-    PlayVoiceBattleUnitView *t;
-    if (unit->kind == CHARA_GAWAIN_2 && (t = (PlayVoiceBattleUnitView *)unit->foe) && t->master && t->Sub()->kind == 1)
+    BattleUnit *t;
+    if (unit->kind == CHARA_GAWAIN_2 && (t = unit->foe) && t->master && t->GetMaster()->kind == 1)
         v = 0x49;
     return v;
 }
@@ -1909,7 +1891,7 @@ int BattleUnit_PlayVoice(BattleUnit *unit, int kind, int x)
                     v = a[g.Next() % n];
                 }
             } else {
-                v = Fv((PlayVoiceBattleUnitView *)unit);
+                v = Fv(unit);
             }
             break;
         case 0xF:
@@ -1938,7 +1920,7 @@ int BattleUnit_PlayVoice(BattleUnit *unit, int kind, int x)
                     n = 3;
                     v = a[g.Next() % n];
                 }
-            } else if (((Actor *)unit->actor)->charaId == 0x67) {
+            } else if (unit->actor->charaId == 0x67) {
                 if (!g_UnitVoicesPlayed) {
                     int a[2];
                     a[0] = 0x57;
@@ -1961,10 +1943,10 @@ int BattleUnit_PlayVoice(BattleUnit *unit, int kind, int x)
                 v = 0x4E;
             break;
         case 0x1D:
-            v = ((Actor *)unit->actor)->charaId == 0x44 ? 0x9A : 0x60;
+            v = unit->actor->charaId == 0x44 ? 0x9A : 0x60;
             break;
         case 0x1E:
-            v = ((Actor *)unit->actor)->charaId == 0x44 ? 0x9B : 0x61;
+            v = unit->actor->charaId == 0x44 ? 0x9B : 0x61;
             break;
         case 0x10:
             v = 0x54;
@@ -1973,10 +1955,10 @@ int BattleUnit_PlayVoice(BattleUnit *unit, int kind, int x)
             v = g.Next() % 2 == 0 ? 0x55 : 0x56;
             break;
         case 0x1F:
-            v = ((Actor *)unit->actor)->charaId == 0x44 ? 0x9D : 0x63;
+            v = unit->actor->charaId == 0x44 ? 0x9D : 0x63;
             break;
         case 0x20:
-            v = ((Actor *)unit->actor)->charaId == 0x44 ? 0x9C : 0x62;
+            v = unit->actor->charaId == 0x44 ? 0x9C : 0x62;
             break;
         case 0x13:
             if (p) {

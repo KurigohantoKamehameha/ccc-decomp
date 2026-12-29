@@ -28,7 +28,7 @@ void BattleMenu_Dtor(struct BattleHud *screen, unsigned int flags)
     if (screen != (void *)0x0) {
         BattleMenu_Unload(screen);
         __vec_delete(screen->scrollStates, 3, 0x40, ScrollBarState_Dtor, 0, 0);
-        ScrollBar_Dtor(screen->scrollBar, 2);
+        ScrollBar_Dtor(&screen->scrollBar, 2);
         Layout_Dtor(&screen->indicator, 2);
         FileBuf_Dtor((int)screen->text, 2);
         PopupDialog_Dtor((PopupDialog *)screen->dialog, 2);
@@ -57,7 +57,7 @@ void BattleMenu_Unload(BattleHud *hud)
     int i;
     Battle *battle;
     MenuIndicator_Release(&hud->indicator);
-    ScrollBar_Release(hud->scrollBar);
+    ScrollBar_Release(&hud->scrollBar);
     BattleHud_SetHelpText(hud, 0, 0);
     Layout_Release(((Layout *)&(*(Layout *)&hud->helpLayout)));
     Layout_Release(((Layout *)&(*(Layout *)&hud->l420)));

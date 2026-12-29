@@ -11,10 +11,6 @@
 #include "game/chara_ids.h"
 #include "game/story_flags.h"
 
-struct BattleUnitView : BattleUnit {
-    BattleUnitView *Sub() const { return (BattleUnitView *)master; }
-};
-
 struct W4 {
     int v;
 };
@@ -57,7 +53,7 @@ void Battle_PlayTurnVoice(Battle *battle)
     unsigned char low[2];
     int kd[2];
     int v = -1;
-    BattleUnitView *who = (BattleUnitView *)0;
+    BattleUnit *who = 0;
     BattleUnitArray &l = battle->unitArray;
     int arg = 0;
     for (int i = 0; i < 2; i++) {
@@ -65,7 +61,7 @@ void Battle_PlayTurnVoice(Battle *battle)
         x[i] = -1;
         low[i] = 0;
         kd[i] = -1;
-        BattleUnitView *unit = (BattleUnitView *)l.At(i);
+        BattleUnit *unit = l.At(i);
         if (unit) {
             ids[i] = unit->kind;
             x[i] = unit->actor->charaId;
@@ -89,38 +85,38 @@ void Battle_PlayTurnVoice(Battle *battle)
         half = g.Next() % 2 == 0;
     char z = 0;
     if (x[1] == 0xFB && !battle->turn) {
-        who = (BattleUnitView *)l.u[0];
+        who = l.u[0];
         v = 0x2F;
     } else if (x[1] == 0x43 && !battle->turn) {
-        who = (BattleUnitView *)l.u[0];
+        who = l.u[0];
         v = 0x30;
     } else if ((x[1] == 0xF8 || x[1] == 0xFA) && !battle->turn) {
-        who = (BattleUnitView *)l.u[0];
+        who = l.u[0];
         v = 0x31;
-    } else if (x[1] == 0xC2 && !battle->turn && ((BattleUnitView *)l.u[1])->Sub()) {
-        who = (BattleUnitView *)((BattleUnitView *)l.u[1])->Sub();
+    } else if (x[1] == 0xC2 && !battle->turn && l.u[1]->GetMaster()) {
+        who = l.u[1]->GetMaster();
         v = 0x34;
     } else if (half) {
-        who = (BattleUnitView *)l.u[0];
+        who = l.u[0];
         v = 0x33;
     } else if (Battle_IsHouguComing()) {
-        who = (BattleUnitView *)l.u[1];
+        who = l.u[1];
         v = 0x20;
     } else if (Battle_HadHouguCmd(1)) {
-        who = (BattleUnitView *)l.u[1];
+        who = l.u[1];
         v = 0x1F;
         battle->voiceFlags |= 0x10;
     } else if (Battle_IsHouguForeseen() && !(battle->voiceFlags & 4)) {
-        who = (BattleUnitView *)l.u[0];
+        who = l.u[0];
         v = 0x10;
         battle->voiceFlags |= 4;
     } else if (Battle_CanUnitUseHougu(0) && !(battle->voiceFlags & 8)) {
-        who = (BattleUnitView *)l.u[0];
+        who = l.u[0];
         v = 0x11;
         battle->voiceFlags |= 8;
     } else if (!battle->turn) {
         if (g.Next() % 3 != 0) {
-            BattleUnitView *unit = (BattleUnitView *)l.u[0];
+            BattleUnit *unit = l.u[0];
             int vo = -1;
             int k = 0;
             if (unit)
@@ -363,23 +359,23 @@ void Battle_PlayTurnVoice(Battle *battle)
             }
         }
         if (w != -1) {
-            who = (BattleUnitView *)l.u[1];
+            who = l.u[1];
             if (w == 0)
                 v = 0x1D;
             else if (w == 1)
                 v = 0x1E;
         } else if (g.Next() % 2 == 0) {
-            who = (BattleUnitView *)l.u[0];
+            who = l.u[0];
             v = Lv(Battle_GetInfoRank(battle, 1, 3, 1), low[0]);
         } else {
             v = low[1] ? 0xE : 0xF;
             if (has) {
                 if ((g.Next() % 2) == 0)
-                    who = (BattleUnitView *)l.u[1];
+                    who = l.u[1];
                 else
-                    who = (BattleUnitView *)l.u[1]->master;
+                    who = l.u[1]->master;
             } else
-                who = (BattleUnitView *)l.u[1];
+                who = l.u[1];
         }
     } else {
         int self = 1;
@@ -391,13 +387,13 @@ void Battle_PlayTurnVoice(Battle *battle)
                 int t = 0xF;
                 if (low[1])
                     t = 0xE;
-                BattleUnitView *unit = (BattleUnitView *)l.u[1];
-                who = (BattleUnitView *)unit->master;
+                BattleUnit *unit = l.u[1];
+                who = unit->master;
                 v = t;
             }
         }
         if (self) {
-            who = (BattleUnitView *)l.u[0];
+            who = l.u[0];
             v = low[0] ? 0xE : 0xF;
         }
     }

@@ -1,4 +1,4 @@
-#include "game/battle_events.h"
+#include "game/unit_events.h"
 #include "game/layout.h"
 
 struct EventActor {
@@ -24,14 +24,14 @@ extern "C" {
 #include "game/render_queue_globals.h"
 #include "game/chara_ids.h"
 
-void BattleEvent_UpdateDisplay(EventState *state, unsigned char submit)
+void BattleEvent_UpdateDisplay(BattleUnit *unit, unsigned char submit)
 {
-    if (state->id && state->active) {
-        BattleUnit_ShowEffects(state, 4, 1);
-        ((EventActor *)state->id)->Draw();
-        if (submit && BattleUnit_HasShadow(state->kind, state->unitKind)) {
+    if (unit->actor && unit->visible) {
+        BattleUnit_ShowEffects(unit, 4, 1);
+        ((EventActor *)unit->actor)->Draw();
+        if (submit && BattleUnit_HasShadow(unit->state, unit->kind)) {
             RenderQueue_Select(1);
-            int actor = state->id;
+            int actor = (int)unit->actor;
             DrawCommand *cmd = (DrawCommand *)*g_RenderQueue;
             cmd->op = 27;
             cmd->callback = BattleUnit_DrawShadow;
@@ -39,23 +39,23 @@ void BattleEvent_UpdateDisplay(EventState *state, unsigned char submit)
             *g_RenderQueue += sizeof(DrawCommand);
             *(int *)*g_RenderQueue = 0;
         }
-    } else if (!state->active) {
-        BattleUnit_ShowEffects(state, 4, 0);
+    } else if (!unit->visible) {
+        BattleUnit_ShowEffects(unit, 4, 0);
     }
-    if ((state->unitKind == CHARA_ARCHER || state->unitKind == CHARA_ARCHER_3) && state->kind == 31) {
+    if ((unit->kind == CHARA_ARCHER || unit->kind == CHARA_ARCHER_3) && unit->state == 31) {
         Battle *battle = Battle_Get();
         if (!battle || ((unsigned char *)battle)[0x48])
-            Layout_Draw((Layout *)state->effect);
+            Layout_Draw((Layout *)unit->layout);
     }
-    if (state->secondary) {
+    if (unit->prop) {
         int enabled = 1;
-        if (state->unitKind == CHARA_KIARA && (!state->active || !state->secondaryActive))
+        if (unit->kind == CHARA_KIARA && (!unit->visible || !unit->propVisible))
             enabled = 0;
         if (enabled) {
-            BattleUnit_ShowEffects(state, 0x100, 1);
-            BattleProp_Draw((BattleProp *)state->secondary);
+            BattleUnit_ShowEffects(unit, 0x100, 1);
+            BattleProp_Draw((BattleProp *)unit->prop);
         } else {
-            BattleUnit_ShowEffects(state, 0x100, 0);
+            BattleUnit_ShowEffects(unit, 0x100, 0);
         }
     }
 }

@@ -6,28 +6,6 @@
 
 struct Chara;
 
-struct BattleUnitView : BattleUnit {
-    bool Any() const
-    {
-        for (int i = 0; i < 7; i++)
-            for (int j = 0; j < 3; j++)
-                if (effects[i].flags[j])
-                    return true;
-        return false;
-    }
-
-    void Clear(int i, int j)
-    {
-        int word, bit;
-        Flag_Split(j, &word, &bit);
-        effects[i].flags[word] &= ~(1 << bit);
-        effectTurns[i][j] = 0;
-        effectAmounts[i][j] = 0;
-        effectTypes[i][j] = 0;
-        effectIds[i][j] = 0;
-    }
-};
-
 inline bool HasAt(EffectGroup *group, int i, int j)
 {
     int word, bit;
@@ -44,7 +22,7 @@ inline bool AnyAt(EffectGroup *group, int j)
     return n > 0;
 }
 
-bool BattleUnit_RemoveBuffs(BattleUnitView *unit, int mode)
+bool BattleUnit_RemoveBuffs(BattleUnit *unit, int mode)
 {
     bool r = false;
     if (mode == 1) {
@@ -59,7 +37,7 @@ bool BattleUnit_RemoveBuffs(BattleUnitView *unit, int mode)
             for (int i = 0; i < 7; i++) {
                 if (HasAt(unit->effects, i, ids[x]))
                     r = true;
-                unit->Clear(i, ids[x]);
+                unit->ClearEffect(i, ids[x]);
             }
         }
     } else if (mode == 2) {
@@ -67,7 +45,7 @@ bool BattleUnit_RemoveBuffs(BattleUnitView *unit, int mode)
             for (int i = 0; i < 7; i++) {
                 if (HasAt(unit->effects, i, g_BuffEffects[k]))
                     r = true;
-                unit->Clear(i, g_BuffEffects[k]);
+                unit->ClearEffect(i, g_BuffEffects[k]);
             }
     }
     return r;

@@ -211,17 +211,6 @@ int Battle_TryChangeCmd(Battle *owner, int action, int *values, int index)
     return changed;
 }
 
-struct BattleUnitView : BattleUnit {
-    bool Has(unsigned int m) const { return (ailmentFlags & m) != 0; }
-
-    void Fold()
-    {
-        int d = turnDamage;
-        turnDamage = 0;
-        totalDamage += d;
-    }
-};
-
 void Battle_ResetCmds(Battle *battle)
 {
     BattleUnitArray &l = battle->unitArray;
@@ -241,7 +230,7 @@ void Battle_ResetCmds(Battle *battle)
         int n = 0;
         int has = l.At(i) != 0;
         if (has) {
-            BattleUnitView *unit = (BattleUnitView *)l.At(i);
+            BattleUnit *unit = l.At(i);
             n = Chara_GetHp(unit->actor);
         }
         battle->side[i].startHp = n;
@@ -256,16 +245,16 @@ void Battle_ResetCmds(Battle *battle)
         battle->side[i].supportAction = -1;
     }
     for (int i = 0; i < 4; i++) {
-        BattleUnitView *unit = (BattleUnitView *)l.At(i);
+        BattleUnit *unit = l.At(i);
         if (unit) {
-            unit->Fold();
+            unit->AddTurnDamage();
             memset((&unit->hasTickResult), 0, 0x10);
-            if (i < 2 && unit->Has(8)) {
+            if (i < 2 && unit->HasAilment(8)) {
                 int p = unit->ailmentValue;
                 Rng g;
                 for (int j = 0; j < 6; j++)
                     battle->side[i].paralyzed[j] = g.Next() % 100 <= p;
-            } else if (i == 0 && unit->Has(0x40))
+            } else if (i == 0 && unit->HasAilment(0x40))
                 Battle_RollExtraSkills(battle, unit->ailmentValue);
         }
     }
@@ -365,15 +354,16 @@ struct Iv {
     int v[256];
 };
 
-struct BattleHudView : BattleHud {
-    void Clr(int i)
-    {
-        supportMarks[i].on = 0;
-        supportMarks[i].time = 0;
-    }
+inline void Clr(BattleHud *self, int i)
+{
+    self->supportMarks[i].on = 0;
+    self->supportMarks[i].time = 0;
+}
 
-    bool On() const { return supportFlags & 1; }
-};
+inline bool On(const BattleHud *self)
+{
+    return self->supportFlags & 1;
+}
 
 inline bool P3C(const Pd &p)
 {
@@ -387,7 +377,7 @@ inline bool P54(const Pd &p)
 
 inline void Se(int n, bool c = true)
 {
-    Sound_PlaySeIndex((Sound *)g_Sound, n, c, 0, 0x7F, 0x40);
+    Sound_PlaySeIndex(g_Sound, n, c, 0, 0x7F, 0x40);
 }
 
 inline void Ad(int &a, int v)
@@ -407,27 +397,27 @@ inline int Low(int v)
 int Battle_UpdateCmdSelect(Battle *battle)
 {
     int res = 0;
-    if (!((BattleHudView *)battle->hud))
+    if (!(battle->hud))
         return res;
-    if (BattleHud_IsCmdPanelDone((BattleHudView *)battle->hud))
+    if (BattleHud_IsCmdPanelDone(battle->hud))
         return 1;
-    if (((BattleHudView *)battle->hud)->cmdPanelKind == 3)
+    if (battle->hud->cmdPanelKind == 3)
         return res;
     switch (battle->cmdSelectStep) {
     case 0:
         if (P3C((*(Pd *)&g_Pad))) {
             if (battle->actionIdx >= 6)
                 Se(7);
-            else if (Battle_IsFoeFlagged() == 1 && !((BattleHudView *)battle->hud)->On()) {
-                BattleHud_OpenDialog((int)((BattleHudView *)battle->hud));
+            else if (Battle_IsFoeFlagged() == 1 && !On(battle->hud)) {
+                BattleHud_OpenDialog((int)(battle->hud));
                 battle->cmdSelectStep++;
                 return res;
-            } else if (!Battle_IsFoeFlagged() && !((BattleHudView *)battle->hud)->On())
+            } else if (!Battle_IsFoeFlagged() && !On(battle->hud))
                 Se(7);
         }
         break;
     case 1:
-        int r = BattleHud_GetDialogResult((BattleHudView *)battle->hud);
+        int r = BattleHud_GetDialogResult(battle->hud);
         if (r > 0) {
             battle->resultFlags |= 4;
             Battle_Finish((int)battle);
@@ -442,8 +432,8 @@ int Battle_UpdateCmdSelect(Battle *battle)
     bool top = false;
     int v = 0;
     if (*c >= 6) {
-        if (P54((*(Pd *)&g_Pad)) && !((BattleHudView *)battle->hud)->On()) {
-            BattleHud_OpenCmdPanel(((BattleHudView *)battle->hud), 3, 1, 0, 1);
+        if (P54((*(Pd *)&g_Pad)) && !On(battle->hud)) {
+            BattleHud_OpenCmdPanel((battle->hud), 3, 1, 0, 1);
             for (int i = 0; i < 6; i++)
                 Battle_ResolveFoeCmd(battle, ((int *)&battle->side), (BattleCmds *)&battle->side[1].cmd[0], i);
             Se(4);
@@ -451,7 +441,7 @@ int Battle_UpdateCmdSelect(Battle *battle)
             ok = 1;
     } else {
         int d = 0;
-        if (!((BattleHudView *)battle->hud)->On())
+        if (!On(battle->hud))
             d = Battle_TryChangeCmd(battle, v, ((int *)&battle->side), *c);
         if (d)
             *c += d;
@@ -459,10 +449,10 @@ int Battle_UpdateCmdSelect(Battle *battle)
             ok = 1;
         if (*c >= 6) {
             top = 1;
-            BattleHud_OpenCmdPanel(((BattleHudView *)battle->hud), 2, 1, 0, 1);
+            BattleHud_OpenCmdPanel((battle->hud), 2, 1, 0, 1);
         }
     }
-    if (ok && Pad_IsFastRepeat((PadRepeat *)((Pd *)&g_Pad), 0xA) && !((BattleHudView *)battle->hud)->On()) {
+    if (ok && Pad_IsFastRepeat((PadRepeat *)((Pd *)&g_Pad), 0xA) && !On(battle->hud)) {
         if (*c < 6) {
             if (*c == 0 && ((Iv *)&((Iv *)battle)->v[*c])->v[0x41] == 0) {
                 if (battle->side[0].supportAction == *c && ((Iv *)battle)->v[0x7F] != -1)
@@ -480,12 +470,12 @@ int Battle_UpdateCmdSelect(Battle *battle)
             battle->side[0].cmd[*c] = 0;
             if (battle->side[0].supportAction == *c)
                 ((Iv *)battle)->v[0x7F] = -1;
-            ((BattleHudView *)battle->hud)->Clr(*c);
+            Clr(battle->hud, *c);
         }
         *c = *c - 1;
         *c = Low(*c);
         if (*c == 5) {
-            BattleHud_OpenCmdPanel(((BattleHudView *)battle->hud), 2, 1, 1, 1);
+            BattleHud_OpenCmdPanel((battle->hud), 2, 1, 1, 1);
             Se(5);
         }
     }
@@ -526,40 +516,40 @@ inline int Pick3(int id, BattleCmds *battleCmds, int i)
 
 void Battle_ResolveFoeCmd(Battle *, int *foe, BattleCmds *cmds, int i)
 {
-    if (At(i, (BattleCmds *)cmds)->used[0]) {
+    if (At(i, cmds)->used[0]) {
         int flags = 0;
         int again = 0;
-        if (BattleCmd_IsReadWinOrLose(((BattleCmds *)cmds)->cmd[i])) {
-            flags = Pick3(foe[i], (BattleCmds *)cmds, i);
-        } else if (BattleCmd_IsReadWin(((BattleCmds *)cmds)->cmd[i])) {
+        if (BattleCmd_IsReadWinOrLose(cmds->cmd[i])) {
+            flags = Pick3(foe[i], cmds, i);
+        } else if (BattleCmd_IsReadWin(cmds->cmd[i])) {
             flags = Pick(foe[i], 2);
-        } else if (BattleCmd_IsReadEven(((BattleCmds *)cmds)->cmd[i])) {
+        } else if (BattleCmd_IsReadEven(cmds->cmd[i])) {
             flags = Pick(foe[i], 8);
-        } else if (BattleCmd_IsRandom(((BattleCmds *)cmds)->cmd[i])) {
+        } else if (BattleCmd_IsRandom(cmds->cmd[i])) {
             again = 1;
-        } else if (BattleCmd_IsRandomAfterPrev(((BattleCmds *)cmds)->cmd[i])) {
-            if (i == 0 || BattleCmd_IsSkill(((BattleCmds *)cmds)->cmd[i - 1]))
+        } else if (BattleCmd_IsRandomAfterPrev(cmds->cmd[i])) {
+            if (i == 0 || BattleCmd_IsSkill(cmds->cmd[i - 1]))
                 again = 1;
             else
-                ((BattleCmds *)cmds)->cmd[i] = BattleCmd_PickRandom(1, ((BattleCmds *)cmds)->cmd[i - 1]);
+                cmds->cmd[i] = BattleCmd_PickRandom(1, cmds->cmd[i - 1]);
         }
         if (again)
-            ((BattleCmds *)cmds)->cmd[i] = BattleCmd_PickRandom(0, 0);
+            cmds->cmd[i] = BattleCmd_PickRandom(0, 0);
         if (flags & 1) {
             int kind = 1;
-            if (BattleCmd_IsReadWinOrLose(((BattleCmds *)cmds)->cmd[i]))
+            if (BattleCmd_IsReadWinOrLose(cmds->cmd[i]))
                 kind = 1;
-            else if (BattleCmd_IsReadWin(((BattleCmds *)cmds)->cmd[i]))
+            else if (BattleCmd_IsReadWin(cmds->cmd[i]))
                 kind = 2;
-            else if (BattleCmd_IsReadEven(((BattleCmds *)cmds)->cmd[i]))
+            else if (BattleCmd_IsReadEven(cmds->cmd[i]))
                 kind = 3;
-            ((BattleCmds *)cmds)->cmd[i] -= kind * 3;
+            cmds->cmd[i] -= kind * 3;
         } else if (flags & 2) {
-            ((BattleCmds *)cmds)->cmd[i] = BattleCmd_GetMatchup(foe[i], 0);
+            cmds->cmd[i] = BattleCmd_GetMatchup(foe[i], 0);
         } else if (flags & 4) {
-            ((BattleCmds *)cmds)->cmd[i] = BattleCmd_GetMatchup(foe[i], 1);
+            cmds->cmd[i] = BattleCmd_GetMatchup(foe[i], 1);
         } else if (flags & 8) {
-            ((BattleCmds *)cmds)->cmd[i] = BattleCmd_GetMatchup(foe[i], 2);
+            cmds->cmd[i] = BattleCmd_GetMatchup(foe[i], 2);
         }
     }
 }
@@ -689,7 +679,7 @@ inline bool Bt(const int (*f)[3], int i, int n)
 inline bool Any(BattleUnit *unit)
 {
     int n = 0;
-    const int (*f)[3] = (const int (*)[3])((EffectGroup *)unit->effects);
+    const int (*f)[3] = (const int (*)[3])(unit->effects);
     for (int i = 0; i < 7; i++)
         if (Bt(f, i, 0x15))
             n++;
@@ -763,17 +753,6 @@ int Battle_JudgeCmds(Battle *battle, int *c)
     return Judge(c);
 }
 
-struct JudgeNextCmdsBattleUnitView : BattleUnit {
-    bool Has() { return (condFlags & 0x10) != 0; }
-};
-
-inline JudgeNextCmdsBattleUnitView *At(JudgeNextCmdsBattleUnitView **u, int i)
-{
-    if (i < 0 || i >= 4)
-        return 0;
-    return u[i];
-}
-
 inline int At2(int *c, int i)
 {
     return c[i];
@@ -782,7 +761,7 @@ inline int At2(int *c, int i)
 void Battle_JudgeNextCmds(Battle *battle)
 {
     int next = battle->actionIdx + 1;
-    JudgeNextCmdsBattleUnitView *m_u;
+    BattleUnit *m_u;
     int c[2];
     int last = next >= 6;
     if (!(battle->stateFlags & 2) || last)
@@ -799,12 +778,12 @@ void Battle_JudgeNextCmds(Battle *battle)
             return;
         if (BattleCmd_IsSkill(battle->side[i].cmd[battle->actionIdx]))
             return;
-        m_u = At((JudgeNextCmdsBattleUnitView **)battle->units, i);
-        if (m_u->Has() && BattleUnit_IsAtNextCmdFrame(m_u)) {
+        m_u = At(battle->units, i);
+        if (m_u->HasCond(0x10) && BattleUnit_IsAtNextCmdFrame(m_u)) {
             int o = i == 0;
             if (battle->unitFlags[o] & 0x20)
                 return;
-            if (!BattleUnit_IsAlive(At((JudgeNextCmdsBattleUnitView **)battle->units, o)))
+            if (!BattleUnit_IsAlive(At(battle->units, o)))
                 return;
             c[i] = battle->side[i].cmd[next];
             c[o] = battle->side[o].cmd[next];

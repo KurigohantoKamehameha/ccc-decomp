@@ -124,7 +124,7 @@ int EquipMenu_Ctor(EquipMenu *equipMenu, unsigned int param_2, unsigned int para
     *(unsigned int *)(param_1 + 0xafc) = 4;
     *(unsigned char *)(param_1 + 0xb00) = 0;
     *(unsigned int *)(param_1 + 0xb04) = 0;
-    Task_AddChild((Task *)g_RootTask, (Task *)param_1);
+    Task_AddChild(g_RootTask, (Task *)param_1);
     Task_SetPriority((Task *)param_1, 7);
     PopupDialog_SetNoPause((PopupDialog *)iVar1, 1);
     PopupDialog_SetMode((PopupDialog *)iVar1, 1);
@@ -138,7 +138,7 @@ void EquipMenu_Dtor(EquipMenu *menu, int f)
     if (menu) {
         menu->vtable = (void *)EquipMenu_vtable;
         PopupDialog_Dtor(&menu->dialog, 2);
-        ScrollBar_Dtor(((char *)&menu->scrollBar), 2);
+        ScrollBar_Dtor((ScrollBar *)((char *)&menu->scrollBar), 2);
         FileBuf_Dtor((int)((char *)&menu->text), 2);
         EquipMenuState_Dtor(((char *)&menu->state), 2);
         ListCursor_Dtor(((char *)&menu->cursor), 2);
@@ -389,7 +389,7 @@ void EquipMenu_UpdateMain(EquipMenuView *menu)
                 Surface_SetResource((Surface *)&menu->s600[i], 0x1340004);
                 menu->s600[i].On();
             }
-            ScrollBar_SetAdditive((ScrollBar *)&menu->scrollBar);
+            ScrollBar_SetAdditive(&menu->scrollBar);
             EquipMenu_UpdateTab((EquipMenu *)menu);
         }
         Layout_PlayMotion(&menu->l50, 0, 1, 0);
@@ -408,7 +408,7 @@ void EquipMenu_UpdateMain(EquipMenuView *menu)
             p.page = 0;
             p.cur = 0;
             EquipMenu_SetParam((ScreenState *)&menu->t, (const EquipMenuParams *)&p);
-            ListCursor_Reset((ListCursor *)&menu->cursor);
+            ListCursor_Reset(&menu->cursor);
             Task_SetPhase((ScreenState *)&menu->t, 5);
         } else if (MenuInput_IsTrianglePressed(0)) {
             int se = 7;
@@ -483,7 +483,7 @@ void EquipMenu_UpdateMain(EquipMenuView *menu)
         Task_SetPhase((ScreenState *)&menu->t, 10);
         EquipMenu_HideIcons(menu);
         float n = Equip_CountOwnedValid();
-        ScrollBar_SetupEx((ScrollBar *)&menu->scrollBar, 105.0f, n * 23.0f, 0xFFBA8914, n, 0xFF252117, 1, 14);
+        ScrollBar_SetupEx(&menu->scrollBar, 105.0f, n * 23.0f, 0xFFBA8914, n, 0xFF252117, 1, 14);
         break;
     }
     case 10:
@@ -557,20 +557,20 @@ void EquipMenu_UpdateMain(EquipMenuView *menu)
                     MenuInput_ScrollList(&p.page, &p.cur, n, m);
                 } else {
                     bool wrap = false;
-                    int r = ListCursor_Update((ListCursor *)&menu->cursor, n, m, (unsigned char *)&wrap);
+                    int r = ListCursor_Update(&menu->cursor, n, m, (unsigned char *)&wrap);
                     if (r) {
                         p.page = menu->cursor.index - menu->cursor.row;
                         p.cur = menu->cursor.row;
                         if (r == 2) {
                             if (wrap)
-                                ScrollBar_ToTop((ScrollBar *)&menu->scrollBar);
+                                ScrollBar_ToTop(&menu->scrollBar);
                             else
-                                ScrollBar_ScrollDown((ScrollBar *)&menu->scrollBar, 1);
+                                ScrollBar_ScrollDown(&menu->scrollBar, 1);
                         } else if (r == 1) {
                             if (wrap)
-                                ScrollBar_ToEnd((ScrollBar *)&menu->scrollBar);
+                                ScrollBar_ToEnd(&menu->scrollBar);
                             else
-                                ScrollBar_ScrollUp((ScrollBar *)&menu->scrollBar, 1);
+                                ScrollBar_ScrollUp(&menu->scrollBar, 1);
                         }
                     }
                 }

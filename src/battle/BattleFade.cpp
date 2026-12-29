@@ -25,11 +25,10 @@ void BattleFade_Dtor(int arg0, int arg1)
     }
 }
 
-struct BattleFadeView : BattleFade {
-    bool Run() const { return length >= 0; }
-
-    bool Going() const { return length != time; }
-};
+inline bool Going(const BattleFade *self)
+{
+    return self->length != self->time;
+}
 
 template <class T> inline T Clamp(const T &v, const T &lo, const T &hi)
 {
@@ -45,10 +44,10 @@ inline int Lerp(const int &from, const int &to, const int &n, const int &t)
     return (a2 << 24 | b2 << 16) | (g2 << 8 | r2);
 }
 
-void BattleFade_Update(BattleFadeView *view)
+void BattleFade_Update(BattleFade *view)
 {
     if (view->length > -1) {
-        if (view->Going()) {
+        if (Going(view)) {
             int to = view->to;
             view->color = Lerp(view->from, to, view->length, view->time);
         } else

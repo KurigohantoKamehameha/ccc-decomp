@@ -102,7 +102,7 @@ int *ScriptOp_Battle(Script *script)
         return script->pc;
     switch ((script->pc[0] >> 8) & 0xFF) {
     case 0:
-        SetResult(script, Battle_Load((BattleView *)battle));
+        SetResult(script, Battle_Load((Battle *)battle));
         script->pc += 1;
         break;
     case 1:
@@ -130,7 +130,7 @@ int *ScriptOp_Battle(Script *script)
         script->pc += 1;
         break;
     case 10:
-        Battle_SetupTurn((BattleView *)battle);
+        Battle_SetupTurn((Battle *)battle);
         script->pc += 1;
         break;
     case 11:

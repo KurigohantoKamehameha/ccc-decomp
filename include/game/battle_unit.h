@@ -2,6 +2,7 @@
 #define GAME_BATTLE_UNIT_H
 
 #include "game/action.h"
+#include "game/flag_funcs.h"
 #include "game/vec.h"
 
 #ifndef UNIT_LIST
@@ -41,6 +42,20 @@ typedef struct SkillParams {
     int damageCut;
     int startHp;
 } SkillParams;
+
+#ifdef __cplusplus
+struct StatusMask {
+    unsigned int bits;
+
+    void Clear(int status) { bits &= ~(1u << status); }
+};
+
+struct BattleUnit;
+extern "C" {
+void BattleUnit_ClearAilment(struct BattleUnit *unit);
+void BattleUnit_DeleteEffects(struct BattleUnit *unit, int mask);
+}
+#endif
 
 typedef struct BattleUnit {
     struct Actor *actor;
@@ -99,7 +114,14 @@ typedef struct BattleUnit {
     int ailmentValue;
     int ailmentStacks;
     int ailmentSource;
+#ifdef __cplusplus
+    union {
+        unsigned int statusMask;
+        StatusMask status;
+    };
+#else
     unsigned int statusMask;
+#endif
     int statusTypes[4];
     int statusValues[4];
     int stunTurns;
@@ -203,6 +225,168 @@ typedef struct BattleUnit {
     int fieldLink;
     int patternIndex;
     char pad1388[0x8];
+#ifdef __cplusplus
+    struct Actor *GetActor() const { return actor; }
+
+    BattleUnit *GetFoe() const { return foe; }
+
+    BattleUnit *GetMaster() const { return master; }
+
+    int GetKind() const { return kind; }
+
+    int GetSide() const { return side; }
+
+    bool IsKind(int other) const { return kind == other; }
+
+    bool IsOnSide(int other) const { return side == other; }
+
+    int GetAilmentFlags() const { return ailmentFlags; }
+
+    unsigned int GetStatusMask() const { return statusMask; }
+
+    void AddDamage(int damage) { totalDamage += damage; }
+
+    int GetEffectId(int group, int effect)
+    {
+        int *ids = effectIds[0];
+        return ids[group * 35 + effect];
+    }
+
+    int GetEffectTurns(int group, int effect)
+    {
+        int *turns = effectTurns[0];
+        return turns[group * 35 + effect];
+    }
+
+    bool HasCond(int flags) const { return (condFlags & flags) != 0; }
+
+    bool HasAilment(int flags) const { return (ailmentFlags & flags) != 0; }
+
+    bool HasStatus(int status) const { return (statusMask & (1 << status)) != 0; }
+
+    int GetStatusType(int status) const
+    {
+        const int *types = statusTypes;
+        return types[status];
+    }
+
+    bool HasAnyEffect() const
+    {
+        for (int i = 0; i < 7; i++)
+            for (int j = 0; j < 3; j++)
+                if (effects[i].flags[j])
+                    return true;
+        return false;
+    }
+
+    void GetPosition(Vec3WA *out) const
+    {
+        out->x = position.x;
+        out->y = position.y;
+        out->z = position.z;
+    }
+
+    void AddTurnDamage()
+    {
+        int damage = turnDamage;
+        turnDamage = 0;
+        totalDamage += damage;
+    }
+
+    void SetStatus(int status, int type, int value)
+    {
+        statusMask |= 1 << status;
+        statusTypes[status] = type;
+        statusValues[status] = value;
+    }
+
+    void ClearStatus(int status)
+    {
+        statusMask &= ~(1 << status);
+        statusValues[status] = 0;
+        statusTypes[status] = 0;
+    }
+
+    void CountHit()
+    {
+        int count = ++hitCount;
+        int limited = 0;
+        bool negative = count < limited;
+        if (!negative) {
+            limited = 99;
+            if (!(limited < count))
+                limited = count;
+        }
+        hitCount = limited;
+    }
+
+    bool HasEffect(int group, int effect) const
+    {
+        int word, bit;
+        Flag_Split(effect, &word, &bit);
+        const EffectGroup *groups = effects;
+        return (groups[group].flags[word] & (1 << bit)) != 0;
+    }
+
+    void ClearEffectFlags(int group)
+    {
+        for (int i = 0; i < 3; i++)
+            effects[group].flags[i] = 0;
+    }
+
+    void SetEffect(int group, int effect, int id, int type, int amount, int turns)
+    {
+        int word, bit;
+        if (group != 0 && group != 5)
+            ClearEffectFlags(group);
+        Flag_Split(effect, &word, &bit);
+        effects[group].flags[word] |= 1 << bit;
+        effectIds[group][effect] = id;
+        effectTypes[group][effect] = type;
+        effectAmounts[group][effect] = amount;
+        effectTurns[group][effect] = turns;
+    }
+
+    void ClearEffect(int group, int effect)
+    {
+        int word, bit;
+        Flag_Split(effect, &word, &bit);
+        effects[group].flags[word] &= ~(1 << bit);
+        effectTurns[group][effect] = 0;
+        effectAmounts[group][effect] = 0;
+        effectTypes[group][effect] = 0;
+        effectIds[group][effect] = 0;
+    }
+
+    void SetAilment(int flag, int kind, int turns, int value, int source)
+    {
+        int stacks = ailmentStacks;
+        BattleUnit_ClearAilment(this);
+        ailmentStacks = stacks;
+        ailmentFlags |= flag;
+        ailmentKind = kind;
+        ailmentTurns = turns;
+        ailmentValue = value;
+        ailmentSource = source;
+    }
+
+    void ClearStun()
+    {
+        stunTurns = 0;
+        BattleUnit_DeleteEffects(this, 4);
+    }
+
+    int CountEffect(int effect) const
+    {
+        int count = 0;
+        for (int i = 0; i < 7; i++)
+            if (HasEffect(i, effect))
+                count++;
+        return count;
+    }
+
+    bool HasEffectInAnyGroup(int effect) const { return CountEffect(effect) > 0; }
+#endif
 } BattleUnit;
 
 #endif

@@ -4,9 +4,14 @@
 #include "game/vec.h"
 
 typedef struct ScrollBarState {
-    float x;
-    float y;
-    char pad8[0x8];
+    // The words make a copy of the struct move these as integers, as the original does.
+    union {
+        struct {
+            float x;
+            float y;
+        };
+        int posWords[4];
+    };
     float height;
     float contentHeight;
     float step;
@@ -18,9 +23,13 @@ typedef struct ScrollBarState {
     int drawMode;
     int layer;
     int priority;
-    unsigned char visible;
-    unsigned char enabled;
-    char pad3E[0x2];
+    union {
+        int stateWord;
+        struct {
+            unsigned char visible;
+            unsigned char enabled;
+        };
+    };
 } ScrollBarState;
 
 typedef struct ScrollBar {

@@ -78,7 +78,7 @@ void Battle_PlaceForTurn(Battle *battle)
     BattleUnit **units = battle->units;
     BattleUnit *first = units[0];
     if (first) {
-        BattleUnit_SetState((BattleUnitView *)first, 0, 0);
+        BattleUnit_SetState(first, 0, 0);
         BattleUnit_Show(first, 1, 3, 0);
         BattleUnit_Show(first, 0, 4, 0);
         first->speed = 2.0f;
@@ -165,7 +165,7 @@ void Battle_PlaceCamera(Battle *setup)
     Pos3W relative;
     Pos3W pivot;
 
-    Battle_GetAxis(setup, (Pos3W *)&pivot, (Pos3W *)&relative);
+    Battle_GetAxis(setup, &pivot, &relative);
     GameCamera_GetUnitPoint((GameCamera *)((Camera *)g_Camera), setup->cameraUnit, setup->cameraPoint,
         (Vec3A *)&position, setup->cameraX, setup->cameraY, setup->cameraZ);
     GameCamera_PlaceAround(((Camera *)g_Camera), (Vec3WA *)&focus, (const Vec3WA *)&position, (const Vec3WA *)&pivot,
@@ -183,7 +183,7 @@ void Battle_PlaceNextCamera(Battle *setup)
     Pos3W relative;
     Pos3W pivot;
 
-    Battle_GetAxis(setup, (Pos3W *)&pivot, (Pos3W *)&relative);
+    Battle_GetAxis(setup, &pivot, &relative);
     GameCamera_GetUnitPoint((GameCamera *)((Camera *)g_Camera), setup->cameraUnit, setup->cameraPoint,
         (Vec3A *)&position, setup->cameraX, setup->cameraY, setup->cameraZ);
     GameCamera_PlaceAround(((Camera *)g_Camera), (Vec3WA *)&focus, (const Vec3WA *)&position, (const Vec3WA *)&pivot,
@@ -225,7 +225,7 @@ void Battle_PlayVoice(Battle *battle, int arg1, int arg2)
 int Battle_IsVoicePlaying(Battle *battle)
 {
     if (!(battle->startVoice == -1)) {
-        int result = Sound_IsStreamPlaying((Sound *)g_Sound, 1);
+        int result = Sound_IsStreamPlaying(g_Sound, 1);
         if (result != 0) {
             return 1;
         }
@@ -274,7 +274,7 @@ int Battle_GetPairVoice(Battle *battle, int arg1)
 int Battle_IsStartVoicePlaying(Battle *battle)
 {
     if (!(battle->startVoice == -1)) {
-        int result = Sound_IsStreamPlaying((Sound *)g_Sound, 1);
+        int result = Sound_IsStreamPlaying(g_Sound, 1);
         if (result != 0) {
             return 1;
         }
@@ -286,9 +286,9 @@ int Battle_IsStartVoicePlaying(Battle *battle)
 
 void Battle_StopVoice(Battle *battle)
 {
-    int result = Sound_IsStreamPlaying((Sound *)g_Sound, 1);
+    int result = Sound_IsStreamPlaying(g_Sound, 1);
     if (result != 0) {
-        Sound_StopVoice((Sound *)g_Sound, 1, 0);
+        Sound_StopVoice(g_Sound, 1, 0);
     }
     battle->startVoice = -1;
 }
@@ -451,37 +451,18 @@ void Battle_DrawPhase9(Battle *arg0)
 int Battle_IsUnitUp(Battle *battle, int index, int arg2)
 {
     int result = 1;
-    BattleUnit *unit = (BattleUnit *)Battle_UnitAt(battle->units, index);
+    BattleUnit *unit = Battle_UnitAt(battle->units, index);
     if (unit->state == 6)
         result = 0;
     return result;
 }
-
-struct BattleUnitView : BattleUnit {
-    void Clear(int j)
-    {
-        int word, bit;
-        Flag_Split(j, &word, &bit);
-        effects[0].flags[word] &= ~(1 << bit);
-        effectTurns[0][j] = 0;
-        effectAmounts[0][j] = 0;
-        effectTypes[0][j] = 0;
-        effectIds[0][j] = 0;
-    }
-
-    int Value(int j)
-    {
-        int *v = effectTurns[0];
-        return v[j];
-    }
-};
 
 static inline bool HasFlag(EffectGroup *group, int word, int bit)
 {
     return (group->flags[word] & (1u << bit)) != 0;
 }
 
-static inline bool HasEffect(BattleUnitView *unit, unsigned flag)
+static inline bool HasEffect(BattleUnit *unit, unsigned flag)
 {
     int count = 0;
     int i = 0;
@@ -497,7 +478,7 @@ static inline bool HasEffect(BattleUnitView *unit, unsigned flag)
     return count > 0;
 }
 
-inline BattleUnitView *At(BattleUnitView **u, int i)
+inline BattleUnit *At(BattleUnit **u, int i)
 {
     if (i < 0 || i >= 4)
         return 0;
@@ -517,16 +498,16 @@ int Battle_CheckUnitDown(Battle *battle, int i, unsigned char quick)
     bool r = 0;
     int pad[2];
     int *w = pad;
-    BattleUnitView *unit = At((BattleUnitView **)battle->units, i);
+    BattleUnit *unit = At(battle->units, i);
     int locked = Locked(battle, i);
     if (BattleUnit_IsDead(unit) && !locked) {
         if (quick)
             r = 1;
         else if (unit->state != 6 && HasEffect(unit, 0x14)) {
             battle->revived[i] = 1;
-            int n = unit->Value(0x14);
+            int n = unit->GetEffectTurns(0, 0x14);
             battle->reviveHpPercent[i] = n < 1 ? 1 : n;
-            unit->Clear(0x14);
+            unit->ClearEffect(0, 0x14);
         } else {
             if (unit->state != 6)
                 BattleUnit_StartAction(unit, 6);
@@ -580,7 +561,7 @@ void Battle_RunUnitEvents(Battle *battle)
             BattleUnit_RunShiftEvents((&saved)->unit);
             BattleUnit_RunBloomEvents(saved.unit);
             UnitStep *savedPtr = &saved;
-            BattleUnit_RunTextEvents((savedPtr)->unit);
+            BattleUnit_RunTextEvents(savedPtr->unit);
             BattleUnit_RunPropShowEvents((&saved)->unit);
             slots = saved.slots;
             index = (&saved)->index;
@@ -614,13 +595,6 @@ void Battle_PlaceUnits(Battle *battle, int mode)
     }
 }
 
-inline BattleUnit *At(BattleUnit **u, int i)
-{
-    if (i < 0 || i >= 4)
-        return 0;
-    return u[i];
-}
-
 void Battle_Draw(Battle *battle)
 {
     int z = 0;
@@ -628,7 +602,7 @@ void Battle_Draw(Battle *battle)
         BattleHud_Draw(battle->hud);
         Battle_DrawPhase(battle);
         RenderTask_DrawAll(battle->script);
-        GameCamera_ApplyViewport((GameCamera *)g_Camera, 0);
+        GameCamera_ApplyViewport(g_Camera, 0);
         ScreenFx_SetFilterOn(BattleEffect_GetFieldSlot() == 0);
         int i = 0;
         for (; i < 4; i++) {
@@ -644,7 +618,7 @@ void Battle_Draw(Battle *battle)
         if (!battle->endFadeStarted && !(battle->flags & 0x2000)) {
             ScreenBreak_FadeOut();
             battle->endFadeStarted = 1;
-            Sound_PlaySeIndex((Sound *)g_Sound, 0x34, z, 0, 0x7F, 0x40);
+            Sound_PlaySeIndex(g_Sound, 0x34, z, 0, 0x7F, 0x40);
         }
         BattleFade_Draw((BattleFade *)g_BattleFadeEffect);
     }

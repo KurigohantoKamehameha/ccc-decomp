@@ -36,7 +36,7 @@ extern Vec2 g_NameEntryCursorStep;
 
 inline void Show(NameEntryView *entry, float x, float y, float z)
 {
-    ScrollBar_Setup(entry->scrollBar, x, y, z, 0xFFB2E463, 0xFF323800);
+    ScrollBar_Setup((ScrollBar *)entry->scrollBar, x, y, z, 0xFFB2E463, 0xFF323800);
 }
 
 bool NameEntry_UpdateCursor(NameEntryView *entry)

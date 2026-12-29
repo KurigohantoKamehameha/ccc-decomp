@@ -122,7 +122,7 @@ Backlog *Backlog_Ctor(Backlog *backlog)
     backlog->scrollOffset = 0.0f;
     backlog->state = 0;
     backlog->lastLineKind = -1;
-    Task_AddChild((Task *)g_RootTask, (Task *)backlog);
+    Task_AddChild(g_RootTask, (Task *)backlog);
     Task_SetPriority((Task *)backlog, 4);
     return backlog;
 }
@@ -138,7 +138,7 @@ void Backlog_Dtor(int param_1, unsigned int param_2)
         if (*(int *)(param_1 + 0x48) != 0) {
             Mob_Delete();
         }
-        ScrollBar_Dtor((void *)(param_1 + 0x50), 2);
+        ScrollBar_Dtor((ScrollBar *)(param_1 + 0x50), 2);
         Task_Dtor((Task *)param_1, 0);
         if ((param_2 & 1) != 0) {
             Mem_Free((void *)param_1);
@@ -267,7 +267,7 @@ extern Pad g_Pad;
 
 inline void PlaySe(int id, bool b, int c, int d, int e)
 {
-    Sound_PlaySeIndex((Sound *)g_Sound, id, b, c, d, e);
+    Sound_PlaySeIndex(g_Sound, id, b, c, d, e);
 }
 
 inline unsigned char Released(Pad *pad, int i)
@@ -348,7 +348,7 @@ void Backlog_Update(Backlog *backlog)
     }
     Mob_Update((Mob *)backlog->mob);
     Mob_UpdateParts(((MobLayout *)((Mob *)backlog->mob)->layout), 0, 0, 0);
-    ScrollBar_Update((BarData *)backlog->bar);
+    ScrollBar_Update((ScrollBar *)backlog->bar);
     It *it = &((It *)((MobLayout *)((Mob *)backlog->mob)->layout)->parts)[3];
     if (it)
         ScrollBar_SetAlpha((ScrollBar *)backlog->bar, it->alpha);

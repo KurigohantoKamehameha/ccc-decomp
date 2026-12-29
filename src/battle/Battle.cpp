@@ -51,10 +51,6 @@ extern int g_FoeFlagMask;
 extern char s_pack_0000_btl_vs[], s_battle_Script_camSp_dat[1], s_battle_Script_battleSeq_dat[1];
 }
 
-struct BattleView : Battle {
-    void Show(int k);
-};
-
 struct Hud;
 
 inline BattleUnit *At(BattleUnit **u, int i)
@@ -64,13 +60,7 @@ inline BattleUnit *At(BattleUnit **u, int i)
     return u[i];
 }
 
-inline void BattleView::Show(int k)
-{
-    Hud *h = (Hud *)hud;
-    BattleHud_OpenCmdPanel((BattleHud *)h, k, 1, 0, 1);
-}
-
-void Battle_SetupTurn(BattleView *view)
+void Battle_SetupTurn(Battle *view)
 {
     Battle_ResetTurn(view);
     Battle_PickCmds(view, 1);
@@ -96,7 +86,7 @@ void Battle_SetupTurn(BattleView *view)
         }
     } else {
         Battle_PlaceUnits(view, 2);
-        GameCamera_SetMode((GameCamera *)g_Camera, 0xB, 0);
+        GameCamera_SetMode(g_Camera, 0xB, 0);
         BattleUnit_Show(*view->units, 1, 4, 0);
         if (!view->turn) {
             BattleHud_OpenCmdPanel((BattleHud *)((Hud *)view->hud), 0, 1, 0, 1);
@@ -375,7 +365,7 @@ struct Battle;
 
 Battle *Battle_Get(void)
 {
-    return (Battle *)g_Battle;
+    return g_Battle;
 }
 
 void Battle_UpdateTask(Battle *battle)
@@ -618,13 +608,12 @@ typedef struct Side {
 void Battle_ResetToStart(Battle *battle)
 {
     Side *side = ((Side *)battle->units);
-    BattleUnit_SetState((BattleUnitView *)side->u[0], 0, 0);
-    BattleUnit_SetState((BattleUnitView *)side->u[1], 0, 0);
+    BattleUnit_SetState((BattleUnit *)side->u[0], 0, 0);
+    BattleUnit_SetState((BattleUnit *)side->u[1], 0, 0);
     BattleUnit_Show((BattleUnit *)side->u[0], 0, 3, 0);
     BattleUnit_Show((BattleUnit *)side->u[0], 1, 2, 0);
     BattleUnit_Show((BattleUnit *)side->u[0], 0, 0, 0);
-    Battle_GetBasePositions(
-        battle, 2, (UnitPosition *)&g_BattleBasePositions[0], (UnitPosition *)&g_BattleBasePositions[1]);
+    Battle_GetBasePositions(battle, 2, &g_BattleBasePositions[0], &g_BattleBasePositions[1]);
     Battle_PlaceUnits(battle, 2);
 }
 
@@ -676,11 +665,11 @@ void Battle_Exit(void *battle, int f)
 void Battle_Init(Battle *battle, BattleParam *arg)
 {
     Field_SetEnabled(0, 1);
-    Task_AddChild((Task *)g_RootTask, battle);
-    Task_SetPriority((Task *)battle, 2);
-    GameCamera_SetFov((GameCamera *)g_Camera, 0.785398185f);
-    GameCamera_SetRoll((GameCamera *)g_Camera, 0.0f);
-    GameCamera_HaltShake((GameCamera *)g_Camera);
+    Task_AddChild(g_RootTask, battle);
+    Task_SetPriority(battle, 2);
+    GameCamera_SetFov(g_Camera, 0.785398185f);
+    GameCamera_SetRoll(g_Camera, 0.0f);
+    GameCamera_HaltShake(g_Camera);
     Battle_OpenEffects((int)battle);
     g_Battle = battle;
     for (int i = 0; i < 4; i++) {
@@ -728,7 +717,7 @@ void Battle_Cleanup(Battle *battle)
         battle->hud = 0;
     }
     if (battle->savedTrack != -1)
-        Sound_StopVoice((Sound *)g_Sound, 0, 0);
+        Sound_StopVoice(g_Sound, 0, 0);
     for (int i = 0; i < 4; ++i) {
         if (battle->units[i]) {
             BattleUnit_Dtor(battle->units[i], 3);
@@ -745,20 +734,20 @@ void Battle_Cleanup(Battle *battle)
     Field_SetBattleParam((BattleParam *)&battle->battleId);
     Field_RecordPerfectBattle(&battle->outcome);
     Field_SetEnabled(1, 0);
-    GameCamera_SetRoll((GameCamera *)g_Camera, 0.0f);
-    GameCamera_StartRollStep((GameCamera *)g_Camera, 0, 0.0f);
+    GameCamera_SetRoll(g_Camera, 0.0f);
+    GameCamera_StartRollStep(g_Camera, 0, 0.0f);
     if (!(battle->flags & 4)) {
         if (battle->savedTrack != -1) {
             int play = 1;
             Sound_PlayVoice(g_Sound, (int)(char *)(battle->savedTrack), 0, play, (int)(void *)(30), 127);
         }
     } else {
-        Sound_StopVoice((Sound *)g_Sound, 0, 0);
+        Sound_StopVoice(g_Sound, 0, 0);
         CharaData_FreeAll();
     }
 }
 
-void Battle_LoadStub(BattleView *arg0)
+void Battle_LoadStub(Battle *arg0)
 {
 }
 
@@ -766,17 +755,17 @@ void Battle_CleanupStub(Battle *arg0)
 {
 }
 
-void Battle_ResetTurn(BattleView *arg0)
+void Battle_ResetTurn(Battle *arg0)
 {
-    Battle_ResetCmds((Battle *)arg0);
-    BattleHud *result = (BattleHud *)Battle_GetHud();
+    Battle_ResetCmds(arg0);
+    BattleHud *result = Battle_GetHud();
     if (result == 0) {
         return;
     }
     result->logLevel = 1;
     result->logFrame = 0;
     result->logId = 0;
-    BattleHud_ShowTurnCount((BattleHud *)result);
+    BattleHud_ShowTurnCount(result);
     result->logLevel = -1;
     result->logFrame = 0;
     result->logId = -1;
@@ -795,7 +784,7 @@ struct Units {
 
 inline void Se(int id, bool ch)
 {
-    Sound_PlaySeIndex((Sound *)g_Sound, id, ch, 0, 0x7F, 0x40);
+    Sound_PlaySeIndex(g_Sound, id, ch, 0, 0x7F, 0x40);
 }
 
 bool Battle_CheckDown(Battle *battle, bool quick)
@@ -1262,7 +1251,7 @@ void Battle_Update(Battle *battle)
     case 5: {
         if (!BattleEffect_IsCommonLoaded())
             BattleEffect_UpdateCurrentLoad();
-        if (battle->trackPending && !Sound_IsStreamPlaying((Sound *)g_Sound, 0)) {
+        if (battle->trackPending && !Sound_IsStreamPlaying(g_Sound, 0)) {
             int id = battle->track;
             unsigned char play = 1;
             Sound_PlayVoice(g_Sound, id, 0, play, 0xF, 0x7F);
@@ -1271,9 +1260,9 @@ void Battle_Update(Battle *battle)
         BattleHud_Update(battle->hud);
         if (battle->nextShotId != -1) {
             if (--battle->nextShotDelay < 0) {
-                GameCamera_SetMode((GameCamera *)g_Camera, 7, 0);
+                GameCamera_SetMode(g_Camera, 7, 0);
                 battle->shotUnit = battle->unitArray.At(battle->nextShotUnit);
-                GameCamera_StartShot((GameCamera *)g_Camera, battle->nextShotId);
+                GameCamera_StartShot(g_Camera, battle->nextShotId);
                 battle->nextShotId = -1;
                 battle->nextShotUnit = 0;
             }
@@ -1294,7 +1283,7 @@ void Battle_Update(Battle *battle)
         }
         if (battle->stateFlags & 0x10)
             Battle_EndHouguField(battle);
-        BattleFade_Update((BattleFadeView *)g_BattleFadeEffect);
+        BattleFade_Update((BattleFade *)g_BattleFadeEffect);
         int v = BattleEffect_GetFieldSlot();
         if (stop) {
             if (!((unsigned char *)battle)[0x34] && v != 3 && !Game_IsCatchUpStep()) {

@@ -446,14 +446,14 @@ void *InfoMatrix_Init(InfoMatrix *matrix, int openedFromGame, int arg2)
     matrix->startChara = arg2;
     matrix->tabMoving = 0;
     var_a1 = 0;
-    var_a0 = (InfoMatrix *)matrix;
+    var_a0 = matrix;
     do {
         var_a0->texts[0] = 0;
         var_a1 += 1;
         temp_a2 = var_a1 < 8;
         var_a0 = (InfoMatrix *)(void *)((signed char *)var_a0 + 4);
     } while (temp_a2 != 0);
-    Task_AddChild((Task *)g_RootTask, (Task *)matrix);
+    Task_AddChild(g_RootTask, (Task *)matrix);
     Task_SetPriority((Task *)matrix, 7);
     InfoMatrix_SetState((ScreenState *)temp_s2, InfoMatrix_LoadPack_method, 0);
     LoadScreen_SetMode(0);
@@ -467,7 +467,7 @@ void InfoMatrix_Dispose(InfoMatrix *matrix, unsigned int param_2)
 {
     if (matrix != 0) {
         matrix->vtable = &InfoMatrix_vtable;
-        ScrollBar_Dtor((char *)&matrix->scrollBar, 2);
+        ScrollBar_Dtor(&matrix->scrollBar, 2);
         __vec_delete((char *)matrix->groups, 8, 0x810, InfoMatrixGroups_Dtor, 0, 0);
         InfoMatrixGroups_Dtor((int)((char *)&matrix->current), 2);
         InfoMatrixRules_Dtor((char *)matrix->rules, 2);
@@ -534,7 +534,7 @@ void InfoMatrix_Unload(InfoMatrix *matrix)
     int i, j;
     if (matrix->openedFromGame == 1)
         GameState_Set(0);
-    ScrollBar_Release(((char *)&matrix->scrollBar));
+    ScrollBar_Release((ScrollBar *)((char *)&matrix->scrollBar));
     MenuIndicator_Release(&matrix->indicator12A0);
     MenuIndicator_Release(&matrix->indicator1240);
     Layout_Release(&matrix->layout170);
@@ -1283,7 +1283,7 @@ void InfoMatrix_PlayPanelMotion(InfoMatrix *matrix, int step)
         Layout_SetFlags(&matrix->tabLayout, g_LayoutHidden);
         Layout_SetFlags(&matrix->layout, g_LayoutHidden);
         Layout_SetPartNamed(&matrix->mainLayout, s_main_bg, 0x134000B);
-        InfoMatrixParams *b = ((InfoMatrixParams *)&matrix->params);
+        InfoMatrixParams *b = (&matrix->params);
         int img = -1;
         InfoMatrix_GetCharaTexture(matrix, b->chara, &img);
         InfoMatrixEx_SetCharacterImage(matrix, img);
@@ -1303,7 +1303,7 @@ void InfoMatrix_PlayPanelMotion(InfoMatrix *matrix, int step)
         break;
     }
     case 2: {
-        InfoMatrixParams *b = ((InfoMatrixParams *)&matrix->params);
+        InfoMatrixParams *b = (&matrix->params);
         int id = b->chara;
         int img = -1;
         InfoMatrix_GetCharaTexture(matrix, id, &img);

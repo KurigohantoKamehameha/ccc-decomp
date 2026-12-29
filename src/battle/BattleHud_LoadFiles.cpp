@@ -144,11 +144,11 @@ void BattleHud_LoadFiles(BattleHud *hud)
     for (int xi = 0; xi < 2; xi++) {
         memset(&hud->damageMarkers[xi], 0, 32);
         memset(&hud->recoveryMarkers[xi], 0, 32);
-        hud->logSlots[xi].b = -1;
-        hud->logSlots[xi].a = -1;
-        hud->logSlots[xi].c = 0;
-        hud->logSlots[xi].d = -1;
-        hud->logSlots[xi].e = 0;
+        hud->logSlots[xi].kind = -1;
+        hud->logSlots[xi].chain = -1;
+        hud->logSlots[xi].time = 0;
+        hud->logSlots[xi].state = -1;
+        hud->logSlots[xi].once = 0;
         hud->logTurns[xi].id = -1;
         hud->logTurns[xi].state = 0;
         hud->logTurns[xi].time = 0;

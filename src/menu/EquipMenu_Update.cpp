@@ -232,7 +232,7 @@ void EquipMenu_Update(EquipMenuView *menu)
     {
         Pos2 p(0.0f, 0.0f);
         Layout_GetPartPos(menu->l50, Layout_FindPart((Layout *)menu->l50, g_EquipMenuScrollbarPart), &p);
-        ScrollBar_SetPos(menu->scrollBar, &p);
+        ScrollBar_SetPos((ScrollBar *)menu->scrollBar, &p);
     }
     if (menu->finished == 1)
         EquipMenu_Close();

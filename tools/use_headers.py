@@ -78,7 +78,7 @@ def repair(text, errs):
     for line, col, msg in errs:
         if line < 1 or line >= len(starts):
             return None, msg
-        at = starts[line - 1] + col - 1
+        at = starts[line - 1] + col
         m = re.match(r'argument of type ".*" is incompatible with parameter \(\d+ of \w+\) of type "(.*)"$', msg)
         n = re.match(r'a value of type ".*" cannot be (used to initialize|assigned to) an entity of type "(.*)"$', msg)
         if m:

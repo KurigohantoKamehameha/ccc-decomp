@@ -116,27 +116,6 @@ int BattleUnit_RunShotEvents(BattleUnit *unit)
     return 0;
 }
 
-struct BattleUnitView : BattleUnit {
-    int Model() const { return camBank; }
-
-    int Mot(int k) { return (int)CamBank_Find((CamBank *)camBank, k); }
-};
-
-struct BattleView : Battle {
-    void Mark(int a, int b, int c)
-    {
-        nextShotDelay = a;
-        nextShotId = b;
-        nextShotUnit = c;
-    }
-
-    int Kind(int i)
-    {
-        int *p = actions;
-        return p[i];
-    }
-};
-
 struct StartShotCamera {
     char p[0x48];
     int flags;
@@ -166,14 +145,14 @@ struct StartShotCamera {
 
 int BattleUnit_StartShot(BattleUnit *unit, int id, int pri, int c, int d)
 {
-    BattleView *battle = ((BattleView *)Battle_Get());
+    Battle *battle = (Battle_Get());
     if (battle) {
-        int k = battle->Kind(battle->actionIdx);
+        int k = battle->GetAction(battle->actionIdx);
         if ((k == 0xB || k == 0xC) && ((k == 0xB && unit->side == 0) || (k == 0xC && unit->side == 1)))
             return 0;
     }
     int cur = ((StartShotCamera *)g_Camera)->shotPriority;
-    int r = BattleUnit_CheckCond((BattleUnitView *)unit, c);
+    int r = BattleUnit_CheckCond(unit, c);
     if (cur == -1 || cur >= pri) {
         if (r) {
             ((StartShotCamera *)g_Camera)->shotPriority = pri;
@@ -182,12 +161,12 @@ int BattleUnit_StartShot(BattleUnit *unit, int id, int pri, int c, int d)
                 Pos3 v(0.0f, 0.0f, 1.0f);
                 StartShotCamera *cam = ((StartShotCamera *)g_Camera);
                 int n = (int)CamBank_Find((CamBank *)unit->camBank, id);
-                BattleUnit_GetForward((BattleUnitView *)unit, (Vec3 *)&dir);
+                BattleUnit_GetForward(unit, (Vec3 *)&dir);
                 cam->Set(n, false, *(Vec3W *)&unit->position, Vec3_YawDiff(&v, &dir));
                 if (unit->side >= 2)
-                    BattleUnit_SetTurnTarget((BattleUnitView *)unit, 0, 0);
+                    BattleUnit_SetTurnTarget(unit, 0, 0);
             } else {
-                BattleView *battle = ((BattleView *)Battle_Get());
+                Battle *battle = (Battle_Get());
                 if (battle) {
                     if (id != -1) {
                         BattleCameraShot rec = battle->camera->shots[id];
@@ -552,9 +531,9 @@ int BattleUnit_StartRoll(BattleUnit *unit, float roll, int rollFrames, int param
     iVar1 = BattleUnit_CheckCond(unit, param_4);
     if (iVar1 != 0) {
         if (rollFrames == 0) {
-            GameCamera_SetRoll((GameCamera *)g_Camera, roll);
+            GameCamera_SetRoll(g_Camera, roll);
         } else {
-            GameCamera_StartRollStep((GameCamera *)g_Camera, rollFrames, roll);
+            GameCamera_StartRollStep(g_Camera, rollFrames, roll);
         }
     }
     return iVar1;
@@ -602,9 +581,9 @@ unsigned int BattleUnit_StartFov(BattleUnit *unit, float fov, int fovFrames, int
     iVar1 = BattleUnit_CheckCond(unit, param_4);
     if (iVar1 != 0) {
         if (fovFrames == 0) {
-            GameCamera_SetFov((GameCamera *)g_Camera, fov);
+            GameCamera_SetFov(g_Camera, fov);
         } else {
-            GameCamera_StartFovStep((GameCamera *)g_Camera, fovFrames, fov);
+            GameCamera_StartFovStep(g_Camera, fovFrames, fov);
         }
     }
     return new_var;
@@ -934,41 +913,9 @@ int BattleUnit_RunFieldEvents(BattleUnit *unit)
     return 0;
 }
 
-struct ChangeFieldBattleUnitView : BattleUnit {
-    int K() const { return kind; }
-
-    bool Has(int i, int j)
-    {
-        int word, bit;
-        Flag_Split(j, &word, &bit);
-        EffectGroup *g = effects;
-        return (g[i].flags[word] & (1 << bit)) != 0;
-    }
-
-    bool Any() const
-    {
-        for (int i = 0; i < 7; i++)
-            for (int j = 0; j < 3; j++)
-                if (effects[i].flags[j])
-                    return true;
-        return false;
-    }
-
-    void Clear(int i, int j)
-    {
-        int word, bit;
-        Flag_Split(j, &word, &bit);
-        effects[i].flags[word] &= ~(1 << bit);
-        effectTurns[i][j] = 0;
-        effectAmounts[i][j] = 0;
-        effectTypes[i][j] = 0;
-        effectIds[i][j] = 0;
-    }
-};
-
 int BattleUnit_ChangeField(BattleUnit *unit, int a, int b)
 {
-    if (BattleUnit_CheckCond((ChangeFieldBattleUnitView *)unit, b)) {
+    if (BattleUnit_CheckCond(unit, b)) {
         Battle *bt = Battle_Get();
         if (bt) {
             int cur = BattleEffect_GetBaseFieldSlot();
@@ -981,33 +928,30 @@ int BattleUnit_ChangeField(BattleUnit *unit, int a, int b)
             if (BattleEffect_GetFieldSlot() != 3) {
                 if ((k == 1 || k == 2) && a != -1) {
                     int v = 3;
-                    if (((ChangeFieldBattleUnitView *)unit)->kind == CHARA_CASTER ||
-                        ((ChangeFieldBattleUnitView *)unit)->kind == CHARA_CASTER_3)
+                    if (unit->kind == CHARA_CASTER || unit->kind == CHARA_CASTER_3)
                         v = 1;
                     bt->houguFieldTurns = v;
-                    if (((ChangeFieldBattleUnitView *)unit)->kind == CHARA_ARCHER ||
-                        ((ChangeFieldBattleUnitView *)unit)->kind == CHARA_ARCHER_3) {
-                        ((ChangeFieldBattleUnitView *)unit)->chargeLevel = 10;
-                        if (((ChangeFieldBattleUnitView *)unit)->K() == CHARA_ARCHER_3 &&
-                            ((ChangeFieldBattleUnitView *)unit)->side == 1) {
+                    if (unit->kind == CHARA_ARCHER || unit->kind == CHARA_ARCHER_3) {
+                        unit->chargeLevel = 10;
+                        if (unit->GetKind() == CHARA_ARCHER_3 && unit->side == 1) {
                             Battle *battle = Battle_Get();
                             if (battle)
                                 battle->timeFlags |= 8;
                         }
                     }
-                    if (((ChangeFieldBattleUnitView *)unit)->Has(0, 0x19))
-                        ((ChangeFieldBattleUnitView *)unit)->Clear(0, 0x19);
-                    if (((ChangeFieldBattleUnitView *)unit)->foe) {
-                        if (((ChangeFieldBattleUnitView *)unit)->foe->chargeLevel >= 10) {
-                            ((ChangeFieldBattleUnitView *)unit)->foe->chargeLevel = 0;
-                            if (((ChangeFieldBattleUnitView *)unit)->side == 0) {
+                    if (unit->HasEffect(0, 0x19))
+                        unit->ClearEffect(0, 0x19);
+                    if (unit->foe) {
+                        if (unit->foe->chargeLevel >= 10) {
+                            unit->foe->chargeLevel = 0;
+                            if (unit->side == 0) {
                                 Battle *battle = Battle_Get();
                                 if (battle)
                                     battle->timeFlags |= 0x10;
                             }
                         }
-                        if (((ChangeFieldBattleUnitView *)((ChangeFieldBattleUnitView *)unit)->foe)->Has(0, 0x1B))
-                            ((ChangeFieldBattleUnitView *)((ChangeFieldBattleUnitView *)unit)->foe)->Clear(0, 0x1B);
+                        if ((unit->foe)->HasEffect(0, 0x1B))
+                            (unit->foe)->ClearEffect(0, 0x1B);
                     }
                 }
                 void *p = (void *)BattleEffect_GetField(kk);
@@ -1015,9 +959,9 @@ int BattleUnit_ChangeField(BattleUnit *unit, int a, int b)
                     FieldMap_RestoreBloom((FieldMap *)p);
                 Battle_BindFieldTint(bt);
                 if (a != -1) {
-                    if (((ChangeFieldBattleUnitView *)unit)->side == 0 && k == 1)
+                    if (unit->side == 0 && k == 1)
                         BattleEffect_SetBaseFieldSlot(0);
-                    else if (((ChangeFieldBattleUnitView *)unit)->side == 1 && k == 2)
+                    else if (unit->side == 1 && k == 2)
                         BattleEffect_SetBaseFieldSlot(0);
                 }
             } else

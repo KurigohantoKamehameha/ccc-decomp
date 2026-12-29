@@ -14,9 +14,10 @@
 #include "game/chara_ids.h"
 #include "game/story_flags.h"
 
-struct BattleView : Battle {
-    bool Has(int m) const { return (flags & m) != 0; }
-};
+inline bool Has(const Battle *self, int m)
+{
+    return (self->flags & m) != 0;
+}
 
 struct H {
     char pad0[0x74];
@@ -56,11 +57,11 @@ inline void Heal(Actor *actor)
     Chara_SetMp(actor, Chara_GetMaxMp(actor));
 }
 
-int Battle_Load(BattleView *view)
+int Battle_Load(Battle *view)
 {
     int res = 0;
-    ((GameState *)&g_GameState)->flags |= GAME_DUNGEON;
-    bool q = view->Has(0x10), p = (view->flags & 8) != 0;
+    (&g_GameState)->flags |= GAME_DUNGEON;
+    bool q = Has(view, 0x10), p = (view->flags & 8) != 0;
     BattleEffect_SetFieldSlot(0);
     BattleEffect_SetBaseFieldSlot(0);
     H *h = (H *)BattleEffect_GetField(0);

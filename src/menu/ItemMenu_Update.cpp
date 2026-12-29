@@ -121,8 +121,8 @@ void ItemMenu_Update(ItemMenu *itemMenu)
     Pos2 p3(0.0f, 0.0f);
     Layout_GetPartPos(
         (Layout *)itemMenu->l50, Layout_FindPart(itemMenu->l50, (int)g_ItemMenuShar32x3206Part), (Vec2 *)&p3);
-    ScrollBar_SetPos(itemMenu->scrollBar, &p3);
-    ScrollBar_Update((BarData *)itemMenu->scrollBar);
+    ScrollBar_SetPos((ScrollBar *)itemMenu->scrollBar, &p3);
+    ScrollBar_Update((ScrollBar *)itemMenu->scrollBar);
     if (itemMenu->finished == 1)
         ItemMenu_Close();
 }

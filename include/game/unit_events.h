@@ -252,11 +252,18 @@ struct UnitPattern {
 };
 
 struct UnitEffectHandle {
-    struct EffectInstance *effect;
+    struct Effect *effect;
     int flags;
-    int b;
-    int c;
-    int d;
+    int sound;
+    int bone;
+    BattleUnit *owner;
+
+    UnitEffectHandle()
+    {
+        flags = 0;
+        bone = -1;
+        sound = -1;
+    }
 };
 
 struct __attribute__((aligned(16))) UnitMessageVec {

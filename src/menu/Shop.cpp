@@ -201,8 +201,8 @@ void Shop_Update(Menu *menu)
     ScrollBar_SetAlphaFromColor((ScrollBar *)menu->label, label.word);
     Pos2 anchor(0.0f, 0.0f);
     Layout_GetPartPos(&menu->second, Layout_FindPart(&menu->second, g_ShopShar32x3214Part), (Vec2 *)&anchor);
-    ScrollBar_SetPos(menu->label, &anchor);
-    ScrollBar_Update((BarData *)menu->label);
+    ScrollBar_SetPos((ScrollBar *)menu->label, &anchor);
+    ScrollBar_Update((ScrollBar *)menu->label);
 
     Pos2 pos(0.0f, 0.0f);
     LayoutColor color;
@@ -235,7 +235,7 @@ static inline void SelectNextBindPart(Shop *shop, const int *ids, int slot, int 
 
 void Shop_SelectNext(Shop *shop)
 {
-    ShopParams *selection = ((ShopParams *)&shop->params);
+    ShopParams *selection = (&shop->params);
     int current = selection->selling;
     int candidate = current + 1;
     int next = 0;
@@ -265,7 +265,7 @@ static inline void SelectPrevBindPart(Shop *shop, const int *ids, int slot, int 
 
 void Shop_SelectPrev(Shop *shop)
 {
-    ShopParams *selection = ((ShopParams *)&shop->params);
+    ShopParams *selection = (&shop->params);
     int current = selection->selling;
     int candidate = current - 1;
     int next = 2;
@@ -630,13 +630,13 @@ void Shop_DrawCounter(void *, const Vec2 *position, int number, int layer)
 {
     if (number >= 0) {
         Vec2A size = CounterDigitSize();
-        Number_DrawEx((int *)g_ShopDigitImages, (Vec2A *)&size, (Vec2A *)position, number, 3, 1, layer, 1, 15, 1, 0);
+        Number_DrawEx((int *)g_ShopDigitImages, &size, (Vec2A *)position, number, 3, 1, layer, 1, 15, 1, 0);
     }
 }
 
 void Shop_DrawCenteredText(Shop *shop)
 {
-    ShopParams *pick = ((ShopParams *)&shop->params);
+    ShopParams *pick = (&shop->params);
     Pos2 offset(0.0f, 0.0f);
     const char *text = (const char *)(Chunk_Find((int *)(((char *)&shop->text)), 7));
     offset.x = -(Text_MeasureExpanded((unsigned char *)text, -1) * g_LayoutTextOffsetY);
@@ -752,7 +752,7 @@ inline Pos2W DrawOwnedCountSize()
 void Shop_DrawOwnedCount(Shop *shop)
 {
     Pos2W size;
-    ShopParams *st = ((ShopParams *)&shop->params);
+    ShopParams *st = (&shop->params);
     int idx = st->scroll + st->row;
     int number = 0;
     int a = Shop_IsState(&shop->state, Shop_UpdateItemList_method);
@@ -910,7 +910,7 @@ void *Shop_LoadAssets(void *menuArg)
     if (!FileRef_Load(
             (int)s_interface_shop_msg_bin, (FileRef *)&(*(int *)&g_ShopFiles.text.data), (int)&g_ShopFiles.text.size))
         return menu;
-    Sound_LoadBank((Sound *)g_Sound, 6);
+    Sound_LoadBank(g_Sound, 6);
     unsigned int size = 0;
     void *buf = File_Load(s_interface_shop_shopList_bin, 0, (int *)&size, -1, 0, 0);
     if (buf) {
@@ -918,7 +918,7 @@ void *Shop_LoadAssets(void *menuArg)
         g_ShopFiles.stock = (ShopStock *)buf;
         g_ShopFiles.stockCount = size / 0x1C;
     }
-    Task_AddChild((Task *)g_RootTask, (Task *)menu);
+    Task_AddChild(g_RootTask, (Task *)menu);
     Task_SetPriority((Task *)menu, 7);
     FileRef_Set((PopupDialog *)menu->text, (*(int *)&g_ShopFiles.text.data), g_ShopFiles.text.size);
     Layout_Setup((Layout *)menu->l240, 0x403, 0x402, 0x130, 0, 1);
@@ -1895,8 +1895,8 @@ inline bool Diff(const ShopParams *a, const ShopParams *b)
 void Shop_SetParam(void *o, const ShopParams *shopParams)
 {
     ShopParams *c = &((O *)o)->cur;
-    if (Diff((const ShopParams *)shopParams, c))
-        *c = *((const ShopParams *)shopParams);
+    if (Diff(shopParams, c))
+        *c = *(shopParams);
 }
 
 bool Shop_StateRefEquals(const ScreenState *state, const ScreenStateFunc *method)

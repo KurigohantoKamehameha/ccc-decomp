@@ -38,9 +38,9 @@ void BattleHud_UpdateLog(BattleHud *hud)
     Layout_ShowPartNamed(&hud->helpLayout, s_cmd_enm_00, true);
     Layout_ShowPartNamed(&hud->helpLayout, s_cmd_enm_01, true);
     for (int i = 0; i < 2; i++) {
-        if (hud->logSlots[i].d != -1) {
+        if (hud->logSlots[i].state != -1) {
             Layout_ClearFlags(&hud->helpLayout, g_LayoutHidden);
-            int id = hud->logSlots[i].a + 0x1F4005C;
+            int id = hud->logSlots[i].chain + 0x1F4005C;
             if (i == 0)
                 Layout_SetPartNamed(&hud->helpLayout, s_chain_no_pc, id);
             else if (i == 1)
@@ -48,24 +48,24 @@ void BattleHud_UpdateLog(BattleHud *hud)
             Battle_GetActionIdx();
             Side a = Battle_GetSide(0);
             Side b = Battle_GetSide(1);
-            if (hud->logSlots[i].d == 0) {
+            if (hud->logSlots[i].state == 0) {
                 Layout_PlayMotion(&hud->helpLayout, 0x10, 1, 0);
-                hud->logSlots[i].d = 4;
-            } else if (hud->logSlots[i].d == 1) {
+                hud->logSlots[i].state = 4;
+            } else if (hud->logSlots[i].state == 1) {
                 if (!Layout_IsPlayingMotion(&hud->helpLayout, 0x11))
                     Layout_PlayMotion(&hud->helpLayout, 0x10, 1, 0);
-                hud->logSlots[i].d = 4;
-            } else if (hud->logSlots[i].d == 2) {
+                hud->logSlots[i].state = 4;
+            } else if (hud->logSlots[i].state == 2) {
                 if (!Layout_IsPlayingMotion(&hud->helpLayout, 0x11))
                     Layout_PlayMotion(&hud->helpLayout, 0x10, 1, 1);
-                hud->logSlots[i].d = 5;
-            } else if (hud->logSlots[i].d == 3) {
-            } else if (hud->logSlots[i].d == 4) {
+                hud->logSlots[i].state = 5;
+            } else if (hud->logSlots[i].state == 3) {
+            } else if (hud->logSlots[i].state == 4) {
                 if (Layout_IsMotionStop(&hud->helpLayout))
-                    hud->logSlots[i].d = 3;
-            } else if (hud->logSlots[i].d == 5) {
+                    hud->logSlots[i].state = 3;
+            } else if (hud->logSlots[i].state == 5) {
                 if (Layout_IsMotionStop(&hud->helpLayout))
-                    hud->logSlots[i].d = -1;
+                    hud->logSlots[i].state = -1;
             }
         }
         if (hud->logTurns[i].id != -1) {

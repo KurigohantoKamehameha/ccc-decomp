@@ -1,12 +1,12 @@
 #ifndef GAME_BATTLE_EVENT_FUNCS_H
 #define GAME_BATTLE_EVENT_FUNCS_H
 
-typedef struct EventState EventState;
+typedef struct BattleUnit BattleUnit;
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-void BattleEvent_UpdateDisplay(EventState *state, unsigned char submit);
+void BattleEvent_UpdateDisplay(BattleUnit *unit, unsigned char submit);
 #ifdef __cplusplus
 }
 #endif

@@ -106,7 +106,7 @@ inline void FreePool(SgFiles *pool)
 
 inline void Voice(Sound *sound, int v, int a, bool b, int c, int d)
 {
-    Sound_PlayVoice((Sound *)sound, v, a, b, c, d);
+    Sound_PlayVoice(sound, v, a, b, c, d);
 }
 
 inline void Help(Q &q, signed char n)
@@ -170,7 +170,7 @@ void Sg_UpdateProfile(Sg *sg, int arg1)
                 Pos2W o;
                 o.x = 452.0f;
                 o.y = 58.0f;
-                ScrollBar_SetPos(sg->scrollBar, &o);
+                ScrollBar_SetPos((ScrollBar *)sg->scrollBar, &o);
                 ScrollBar_SetAdditive((ScrollBar *)sg->scrollBar);
                 q.d = 0;
                 Sg_SetPhase((ScreenState *)sg->seq, 8);
@@ -190,7 +190,7 @@ void Sg_UpdateProfile(Sg *sg, int arg1)
                 Pos2W o;
                 o.x = 452.0f;
                 o.y = 58.0f;
-                ScrollBar_SetPos(sg->scrollBar, &o);
+                ScrollBar_SetPos((ScrollBar *)sg->scrollBar, &o);
                 ScrollBar_SetAdditive((ScrollBar *)sg->scrollBar);
                 Sg_SetPhase((ScreenState *)sg->seq, 13);
                 q.d = 0;
@@ -210,7 +210,7 @@ void Sg_UpdateProfile(Sg *sg, int arg1)
                 Pos2W o;
                 o.x = 452.0f;
                 o.y = 58.0f;
-                ScrollBar_SetPos(sg->scrollBar, &o);
+                ScrollBar_SetPos((ScrollBar *)sg->scrollBar, &o);
                 ScrollBar_SetAdditive((ScrollBar *)sg->scrollBar);
                 Sg_SetPhase((ScreenState *)sg->seq, 18);
                 q.d = 0;
@@ -230,7 +230,7 @@ void Sg_UpdateProfile(Sg *sg, int arg1)
                 Pos2W o;
                 o.x = 452.0f;
                 o.y = 58.0f;
-                ScrollBar_SetPos(sg->scrollBar, &o);
+                ScrollBar_SetPos((ScrollBar *)sg->scrollBar, &o);
                 ScrollBar_SetAdditive((ScrollBar *)sg->scrollBar);
                 Sg_SetPhase((ScreenState *)sg->seq, 23);
                 q.d = 0;
@@ -257,7 +257,7 @@ void Sg_UpdateProfile(Sg *sg, int arg1)
             }
             Layout_Release(&sg->profileBarLayout);
             Layout_Release(&sg->profileLayout);
-            FreePool((SgFiles *)&g_SgFiles);
+            FreePool(&g_SgFiles);
             TexBank_Free(0x265);
             ResTable_Remove(0x42C);
             LayoutRes_Unload(0x42C);
@@ -288,7 +288,7 @@ void Sg_UpdateProfile(Sg *sg, int arg1)
             Atrac *v = &(*(Atrac *)&g_Sound->channels);
             sg->savedVoice = v->voiceId;
         }
-        Sound_StopVoice((Sound *)g_Sound, 0, 0x1E);
+        Sound_StopVoice(g_Sound, 0, 0x1E);
         break;
     case 4:
         if (Layout_IsMotionStop(&sg->layoutB0))
