@@ -4,9 +4,9 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-int LookAtNpc_FindInTable1(int k, int *x, int *y);
-int LookAtNpc_FindInTable2(int arg0, int *arg1, int *arg2);
-unsigned int LookAtNpc_HasParams(int id);
+int LookAtNpc_FindInTable1(int charaId, int *ids, int *count);
+int LookAtNpc_FindInTable2(int charaId, int *ids, int *count);
+unsigned int LookAtNpc_HasParams(int charaId);
 #ifdef __cplusplus
 }
 #endif

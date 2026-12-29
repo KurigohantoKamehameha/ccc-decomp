@@ -1786,10 +1786,10 @@ void FieldObj_ToggleChocolate(int id, int on)
             if (strcmp(fieldObj->name, "chocolat_00") == 0 && id == fieldObj->id) {
                 if (on) {
                     fieldObj->flags |= FIELD_OBJ_USED;
-                    Flag_SetObject((void *)fieldObj->id, 1);
+                    Flag_SetObject(fieldObj->id, 1);
                 } else {
                     fieldObj->flags &= ~FIELD_OBJ_USED;
-                    Flag_SetObject((void *)fieldObj->id, 0);
+                    Flag_SetObject(fieldObj->id, 0);
                 }
             }
         }

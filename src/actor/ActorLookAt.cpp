@@ -47,7 +47,7 @@ void Actor_StartLookAtMode(Actor *actor, int mode)
     Vec4 head;
     ActorMotion *lookAt = &actor->motion;
     Actor_GetHeadPos(actor, &head);
-    LookAt_StartMode(&actor->motion, mode, (const Vec3W *)&head, (const Vec3W *)(Vec4 *)Actor_GetRotation(actor));
+    LookAt_StartMode(&actor->motion, mode, (const Vec3W *)&head, (const Vec3W *)Actor_GetRotation(actor));
 }
 
 void Actor_LookAtActor(Actor *actor, const AnyVec3 *position, int actorId)
@@ -74,7 +74,7 @@ void Actor_LookAtPoint(Actor *actor, float x, float y, float z)
     v.x = x;
     v.y = y;
     v.z = z;
-    LookAt_SetPointTarget((ActorMotion *)&actor->motion.vtable, (Vec3W *)&v);
+    LookAt_SetPointTarget(&actor->motion, (const Vec3W *)&v);
 }
 
 void Actor_SetLookAtAngles(Actor *actor, int time, int mode, float x, float y, float z)
@@ -173,7 +173,7 @@ void Actor_CreateLookPose(Actor *actor)
                 actor->lookPose = pose;
             }
             if (pose)
-                LookPose_Set(pose, (int)first, (int)second, (int)third);
+                LookPose_Set(pose, (Mat4 *)first, (Mat4 *)second, (Mat4 *)third);
         }
     }
 }
@@ -203,9 +203,9 @@ inline Mat4Words GetHeadBone(const Actor *actor)
     return *(const Mat4Words *)&actor->motion.headBone;
 }
 
-inline Mat4Words GetBone2(const Actor *actor)
+inline Mat4Words GetBodyBone(const Actor *actor)
 {
-    return *(const Mat4Words *)&actor->motion.bone2;
+    return *(const Mat4Words *)&actor->motion.bodyBone;
 }
 
 inline Mat4Words GetBone3(const Actor *actor)
@@ -234,11 +234,11 @@ void Actor_UpdateLookPose(Actor *actor, unsigned char force)
         } else
             LookAt_UseActorMatrix(&actor->motion);
         if (actor->lookPose) {
-            Mat4Words head, bone2, bone3;
+            Mat4Words head, body, bone3;
             head = GetHeadBone(actor);
-            bone2 = GetBone2(actor);
+            body = GetBodyBone(actor);
             LookPose_Update(
-                actor->lookPose, (Mat4 *)&head, (Mat4 *)&bone2, (Mat4 *)(&(bone3 = GetBone3(actor))), motionId, force);
+                actor->lookPose, (Mat4 *)&head, (Mat4 *)&body, (Mat4 *)(&(bone3 = GetBone3(actor))), motionId, force);
         }
     }
 }

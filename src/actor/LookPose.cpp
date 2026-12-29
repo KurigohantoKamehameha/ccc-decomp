@@ -10,158 +10,137 @@ extern int g_LookPoseIdsA[1];
 extern int g_LookPoseIdsB[1];
 }
 
-struct S1 {
-    float binder;
-    float work;
-    float workSize;
-    int bindId;
-    int f10;
+struct LookParams {
+    float f0, f4, f8;
+    int fC, f10;
 };
 
-extern "C" {
-S1 *func_0881037C(S1 *p0)
+extern "C" LookParams *func_0881037C(LookParams *params)
 {
-    p0->binder = 0.0f;
-    p0->work = 0.30000001192092896f;
-    p0->workSize = 0.0f;
-    p0->bindId = 0;
-    p0->f10 = 1;
-    return p0;
-}
+    params->f0 = 0.0f;
+    params->f4 = 0.3f;
+    params->f8 = 0.0f;
+    params->fC = 0;
+    params->f10 = 1;
+    return params;
 }
 
-LookPose *LookPose_Ctor(LookPose *state)
+LookPose *LookPose_Ctor(LookPose *pose)
 {
-    state->id = -1;
-
-    Mat44 *b = ((Mat44 *)&state->current[1]);
-    Mat44 *c = ((Mat44 *)&state->current[2]);
-    Mat44 *d = ((Mat44 *)&state->base);
-    Mat44 *e = ((Mat44 *)&state->base[1]);
-    Mat44 *f = ((Mat44 *)&state->base[2]);
-    state->active = 0;
-    Vfpu_Mat4Identity(((Mat44 *)&state->current));
-    Vfpu_Mat4Identity(b);
-    Vfpu_Mat4Identity(c);
-    Vfpu_Mat4Identity(d);
-    Vfpu_Mat4Identity(e);
-    Vfpu_Mat4Identity(f);
-    return state;
+    pose->id = -1;
+    Mat4 *current1 = &pose->current[1];
+    Mat4 *current2 = &pose->current[2];
+    Mat4 *base0 = &pose->base[0];
+    Mat4 *base1 = &pose->base[1];
+    Mat4 *base2 = &pose->base[2];
+    pose->active = 0;
+    Vfpu_Mat4Identity(&pose->current[0]);
+    Vfpu_Mat4Identity(current1);
+    Vfpu_Mat4Identity(current2);
+    Vfpu_Mat4Identity(base0);
+    Vfpu_Mat4Identity(base1);
+    Vfpu_Mat4Identity(base2);
+    return pose;
 }
 
-void LookPose_Dtor(void *p, int flag)
+void LookPose_Dtor(LookPose *pose, int flags)
 {
-    if (p && (flag & 1))
-        Mem_Free(p);
+    if (pose && (flags & 1))
+        Mem_Free(pose);
 }
 
-int LookPose_Set(LookPose *pose, int p1, int p2, int p3)
+void LookPose_Set(LookPose *pose, const Mat4 *first, const Mat4 *second, const Mat4 *third)
 {
-    memcpy(((char *)&pose->base), (const void *)p1, 0x40);
-    memcpy(((char *)&pose->base[1]), (const void *)p2, 0x40);
-    memcpy(((char *)&pose->base[2]), (const void *)p3, 0x40);
-    memcpy((void *)pose, (const void *)p1, 0x40);
-    memcpy(((char *)&pose->current[1]), (const void *)p2, 0x40);
-    int result = (int)memcpy(((char *)&pose->current[2]), (const void *)p3, 0x40);
+    memcpy(&pose->base[0], first, sizeof(Mat4));
+    memcpy(&pose->base[1], second, sizeof(Mat4));
+    memcpy(&pose->base[2], third, sizeof(Mat4));
+    memcpy(&pose->current[0], first, sizeof(Mat4));
+    memcpy(&pose->current[1], second, sizeof(Mat4));
+    memcpy(&pose->current[2], third, sizeof(Mat4));
     pose->active = 1;
-    return result;
 }
 
-bool LookPose_Update(LookPose *pose, Mat4 *a, Mat4 *b, Mat4 *c, int id, unsigned char force)
+inline void SetCurrent(LookPose *pose, const Mat4 *first, const Mat4 *second, const Mat4 *third)
+{
+    memcpy(&pose->current[0], first, sizeof(Mat4));
+    memcpy(&pose->current[1], second, sizeof(Mat4));
+    memcpy(&pose->current[2], third, sizeof(Mat4));
+}
+
+inline void SetBase(LookPose *pose, const Mat4 *first, const Mat4 *second, const Mat4 *third)
+{
+    memcpy(&pose->base[0], first, sizeof(Mat4));
+    memcpy(&pose->base[1], second, sizeof(Mat4));
+    memcpy(&pose->base[2], third, sizeof(Mat4));
+}
+
+inline int IsPlainMotion(int id)
+{
+    int plain = 1;
+    for (unsigned int i = 0; i < 6; i++)
+        if (g_LookPoseIdsA[i] == id) {
+            plain = 0;
+            break;
+        }
+    for (unsigned int i = 0; i < 3; i++)
+        if (g_LookPoseIdsB[i] == id) {
+            plain = 0;
+            break;
+        }
+    return plain;
+}
+
+inline void FindId(const int *ids, unsigned int count, int id, int &found)
+{
+    for (unsigned int i = 0; i < count; i++)
+        if (id == ids[i]) {
+            found = 1;
+            break;
+        }
+}
+
+bool LookPose_Update(
+    LookPose *pose, const Mat4 *first, const Mat4 *second, const Mat4 *third, int id, unsigned char force)
 {
     if (id < 0)
         return 0;
     if (force) {
-        int ok = 1;
-        for (unsigned int i = 0; i < 6; i++)
-            if (g_LookPoseIdsA[i] == id) {
-                ok = 0;
-                break;
-            }
-        for (unsigned int i = 0; i < 3; i++)
-            if (g_LookPoseIdsB[i] == id) {
-                ok = 0;
-                break;
-            }
-        if (ok == 1) {
-            memcpy(&pose->current[0], a, 0x40);
-            memcpy(&pose->current[1], b, 0x40);
-            memcpy(&pose->current[2], c, 0x40);
-            memcpy(&pose->current[3], a, 0x40);
-            memcpy(&pose->current[4], b, 0x40);
-            memcpy(&pose->current[5], c, 0x40);
+        if (IsPlainMotion(id) == 1) {
+            SetCurrent(pose, first, second, third);
+            SetBase(pose, first, second, third);
         }
     }
-    int cur = pose->id;
-    if (cur < 0) {
-        int ok = 1;
-        for (unsigned int i = 0; i < 6; i++)
-            if (g_LookPoseIdsA[i] == id) {
-                ok = 0;
-                break;
-            }
-        for (unsigned int i = 0; i < 3; i++)
-            if (g_LookPoseIdsB[i] == id) {
-                ok = 0;
-                break;
-            }
-        if (ok != 1)
+    int previous = pose->id;
+    if (previous < 0) {
+        if (IsPlainMotion(id) != 1)
             return 0;
-        memcpy(&pose->current[0], a, 0x40);
-        memcpy(&pose->current[1], b, 0x40);
-        memcpy(&pose->current[2], c, 0x40);
-        memcpy(&pose->current[3], a, 0x40);
-        memcpy(&pose->current[4], b, 0x40);
-        memcpy(&pose->current[5], c, 0x40);
+        SetCurrent(pose, first, second, third);
+        SetBase(pose, first, second, third);
         pose->id = id;
         return 1;
     }
-    int hit = 0, old = 0;
-    for (unsigned int i = 0; i < 6; i++)
-        if (id == g_LookPoseIdsA[i]) {
-            hit = 1;
-            break;
-        }
-    for (unsigned int i = 0; i < 6; i++)
-        if (cur == g_LookPoseIdsA[i]) {
-            old = 1;
-            break;
-        }
-    if (hit == 1 && old == 0) {
-        memcpy(&pose->current[0], a, 0x40);
-        memcpy(&pose->current[1], b, 0x40);
-        memcpy(&pose->current[2], c, 0x40);
+    int isA = 0, wasA = 0;
+    FindId(g_LookPoseIdsA, 6, id, isA);
+    FindId(g_LookPoseIdsA, 6, previous, wasA);
+    if (isA == 1 && wasA == 0) {
+        SetCurrent(pose, first, second, third);
         pose->id = id;
         return 1;
     }
-    if (hit == 0 && old == 1) {
-        memcpy(&pose->current[0], &pose->current[3], 0x40);
-        memcpy(&pose->current[1], &pose->current[4], 0x40);
-        memcpy(&pose->current[2], &pose->current[5], 0x40);
+    if (isA == 0 && wasA == 1) {
+        SetCurrent(pose, &pose->base[0], &pose->base[1], &pose->base[2]);
         return 1;
     }
-    int hit2 = 0, old2 = 0;
-    for (unsigned int i = 0; i < 3; i++)
-        if (id == g_LookPoseIdsB[i]) {
-            hit2 = 1;
-            break;
-        }
-    for (unsigned int i = 0; i < 3; i++)
-        if (cur == g_LookPoseIdsB[i]) {
-            old2 = 1;
-            break;
-        }
-    if (hit2 == 1 && old2 == 0) {
-        memcpy(&pose->current[0], a, 0x40);
-        memcpy(&pose->current[1], b, 0x40);
-        memcpy(&pose->current[2], c, 0x40);
+    int isB = 0, wasB = 0;
+    FindId(g_LookPoseIdsB, 3, id, isB);
+    FindId(g_LookPoseIdsB, 3, previous, wasB);
+    if (isB == 1 && wasB == 0) {
+        SetCurrent(pose, first, second, third);
         pose->id = id;
         return 1;
     }
-    if (hit2 == 0 && old2 == 1) {
-        memcpy(&pose->current[0], &pose->current[3], 0x40);
-        memcpy(&pose->current[1], &pose->current[4], 0x40);
-        memcpy(&pose->current[2], &pose->current[5], 0x40);
+    if (isB == 0 && wasB == 1) {
+        SetCurrent(pose, &pose->base[0], &pose->base[1], &pose->base[2]);
         return 1;
     }
     return 0;

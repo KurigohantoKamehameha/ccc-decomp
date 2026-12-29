@@ -1,49 +1,37 @@
 #include "game/look_at_npc_funcs.h"
 
-extern "C" {
-extern int D_089AC944;
-}
-
-struct R {
-    int x;
-    int y;
-    int z;
-    int key;
+struct LookAtNpcParams {
+    const int *ids;
+    int count;
+    int f8;
+    int charaId;
 };
 
 extern "C" {
-extern R D_089AC860[1];
+extern LookAtNpcParams g_LookAtNpcParams1[7];
+extern LookAtNpcParams g_LookAtNpcParams2[6];
 }
 
-int LookAtNpc_FindInTable1(int k, int *x, int *y)
+int LookAtNpc_FindInTable1(int charaId, int *ids, int *count)
 {
-    for (unsigned i = 0; i < 7; i++) {
-        if (k == D_089AC860[i].key) {
-            *x = D_089AC860[i].x;
-            *y = D_089AC860[i].y;
+    for (unsigned int i = 0; i < 7; i++) {
+        if (charaId == g_LookAtNpcParams1[i].charaId) {
+            *ids = (int)g_LookAtNpcParams1[i].ids;
+            *count = g_LookAtNpcParams1[i].count;
             return 1;
         }
     }
     return 0;
 }
 
-int LookAtNpc_FindInTable2(int arg0, int *arg1, int *arg2)
+int LookAtNpc_FindInTable2(int charaId, int *ids, int *count)
 {
-    int *var_a3;
-    unsigned int var_t0;
-
-    var_t0 = 0;
-    var_a3 = &D_089AC944;
-loop_1:
-    var_t0 += 1;
-    if (arg0 != (*(int *)((char *)var_a3 + 0xC))) {
-        var_a3 += 4;
-        if (var_t0 >= 6U) {
-            return 0;
+    for (unsigned int i = 0; i < 6; i++) {
+        if (charaId == g_LookAtNpcParams2[i].charaId) {
+            *ids = (int)g_LookAtNpcParams2[i].ids;
+            *count = g_LookAtNpcParams2[i].count;
+            return 1;
         }
-        goto loop_1;
     }
-    *arg1 = (*(int *)((char *)var_a3 + 0));
-    *arg2 = (*(int *)((char *)var_a3 + 4));
-    return 1;
+    return 0;
 }

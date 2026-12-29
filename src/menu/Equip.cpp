@@ -1,4 +1,5 @@
 #include "game/actor_funcs.h"
+#include "game/actor_kinds.h"
 #include "game/cha_data_funcs.h"
 #include "game/chara_funcs.h"
 #include "game/equip_funcs.h"
@@ -238,22 +239,18 @@ void Equip_ClearSlot0(void)
 {
     g_Save.equip0Category = -1;
     g_Save.equip0Id = -1;
-    int result = (int)Actor_FindByKind(0);
-    if (result == 0) {
-        return;
-    }
-    Master_ClearEquip(result, 0, ((((*(int *)&g_GameState.flags) & GAME_DUNGEON) != 0) & 0xFF));
+    Actor *player = Actor_FindByKind(ACTOR_KIND_PLAYER);
+    if (player)
+        Master_ClearEquip(player, 0, (g_GameState.flags & GAME_DUNGEON) != 0);
 }
 
 void Equip_ClearSlot1(void)
 {
     g_Save.equip1Category = -1;
     g_Save.equip1Id = -1;
-    int result = (int)Actor_FindByKind(0);
-    if (result == 0) {
-        return;
-    }
-    Master_ClearEquip(result, 1, ((((*(int *)&g_GameState.flags) & GAME_DUNGEON) != 0) & 0xFF));
+    Actor *player = Actor_FindByKind(ACTOR_KIND_PLAYER);
+    if (player)
+        Master_ClearEquip(player, 1, (g_GameState.flags & GAME_DUNGEON) != 0);
 }
 
 int Equip_GetSlot0(void)

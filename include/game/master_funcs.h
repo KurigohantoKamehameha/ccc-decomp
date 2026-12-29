@@ -6,13 +6,13 @@ typedef struct Actor Actor;
 #ifdef __cplusplus
 extern "C" {
 #endif
-void Master_ClearEquip(int p0, int slot, int p2);
-int Master_CountEquipSkills(Actor *actor, int kind);
-void Master_GetEquipMpEffects(Actor *actor, int *arg1, int *arg2, int arg3);
-int Master_GetEquipSkill(Actor *actor, int n, int kind);
-int Master_GetEquipSkillAt(Actor *actor, int i, int kind);
-int Master_ScaleMpCost(int value, Actor *actor);
-void Master_SetEquip(Actor *actor, int slot, int a, int b, unsigned char keep);
+void Master_ClearEquip(Actor *actor, int slot, unsigned char keepMp);
+int Master_CountEquipSkills(Actor *actor, int scope);
+void Master_GetEquipMpEffects(Actor *actor, int *first, int *second, int unused);
+int Master_GetEquipSkill(Actor *actor, int index, int scope);
+int Master_GetEquipSkillAt(Actor *actor, int index, int scope);
+int Master_ScaleMpCost(int cost, Actor *actor);
+void Master_SetEquip(Actor *actor, int slot, int category, int id, unsigned char keepMp);
 #ifdef __cplusplus
 }
 #endif

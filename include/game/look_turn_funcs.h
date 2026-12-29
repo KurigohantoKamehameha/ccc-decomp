@@ -8,14 +8,14 @@ extern "C" {
 #endif
 MotionAxis *LookTurn_Ctor(MotionAxis *axis);
 float LookTurn_Ease(MotionAxis *axis);
-void LookTurn_EasePitch(MotionAxis *object, int mode, unsigned char enabled);
-void LookTurn_EaseYaw(MotionAxis *object, int mode, unsigned char enabled);
+void LookTurn_EasePitch(MotionAxis *axis, int dir, unsigned char enabled);
+void LookTurn_EaseYaw(MotionAxis *axis, int dir, unsigned char enabled);
 int LookTurn_IsDone(MotionAxis *axis);
-unsigned int LookTurn_IsInRange(MotionAxis *axis);
+unsigned char LookTurn_IsInRange(MotionAxis *axis);
 void LookTurn_Return(MotionAxis *axis);
-void LookTurn_StepYaw(MotionAxis *axis, int mode, unsigned char b, unsigned char c);
+void LookTurn_StepYaw(MotionAxis *axis, int dir, unsigned char inRange, unsigned char returnAtLimit);
 #ifdef __cplusplus
-void LookTurn_StepPitch(MotionAxis *axis, int dir, bool wrap, bool keep);
+void LookTurn_StepPitch(MotionAxis *axis, int dir, bool inRange, bool returnAtLimit);
 }
 #endif
 

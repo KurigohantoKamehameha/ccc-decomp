@@ -1,29 +1,20 @@
-struct ActorMotion;
-struct Actor;
-extern "C" {
-#define F(T, o) (*(T *)((char *)p + (o)))
-void LookAt_ReadHeadPose(void *);
-void LookAt_SetRange(void *, float);
-void LookAt_SetMode(void *, int);
+#include "game/actor_motion.h"
+#include "game/look_at_funcs.h"
 
-void LookAt_Init(ActorMotion *actorMotion, float f, Actor *actor, Actor *bArg, int c)
+void LookAt_Init(ActorMotion *motion, float range, Model *model, Actor *actor, int charaId)
 {
-    void *p = (void *)actorMotion;
-    int b = (int)bArg;
-    float x, y;
-    F(int, 4) = (int)actor;
-    F(int, 8) = b;
-    LookAt_ReadHeadPose(p);
-    x = F(float, 0x1D0);
-    y = F(float, 0x1D4);
-    F(float, 0xC) = x;
-    F(float, 0x18) = x;
-    F(float, 0x10) = 0.0f;
-    F(float, 0x3C) = y;
-    F(float, 0x48) = y;
-    F(float, 0x40) = 0.0f;
-    LookAt_SetRange(p, f);
-    LookAt_SetMode(p, -1);
-    F(int, 0x278) = c;
-}
+    motion->model = model;
+    motion->actor = actor;
+    LookAt_ReadHeadPose(motion, model);
+    float pitch = motion->headAngles.x;
+    float yaw = motion->headAngles.y;
+    motion->pitch.origin = pitch;
+    motion->pitch.goal = pitch;
+    motion->pitch.current = 0.0f;
+    motion->yaw.origin = yaw;
+    motion->yaw.goal = yaw;
+    motion->yaw.current = 0.0f;
+    LookAt_SetRange(motion, range);
+    LookAt_SetMode(motion, LOOK_AT_NONE);
+    motion->charaId = charaId;
 }

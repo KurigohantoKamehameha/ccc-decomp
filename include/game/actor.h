@@ -155,7 +155,6 @@ typedef struct Actor {
     Model model;
     char rotations[0x10];
     ActorMotion motion;
-    char pad8BC[0x4];
     ActorCallback materialAnimCallback;
     LookPose *lookPose;
     CharaAnimPaks animPaks;

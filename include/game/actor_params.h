@@ -1,9 +1,14 @@
 #ifndef GAME_ACTOR_PARAMS_H
 #define GAME_ACTOR_PARAMS_H
 
+typedef struct EquipSlot {
+    short category, id;
+} EquipSlot;
+
 typedef struct MasterParam {
     short id, level;
-    char pad4[0xE];
+    char pad4[0x6];
+    EquipSlot equips[2];
     short maxMp, mp;
 } MasterParam;
 

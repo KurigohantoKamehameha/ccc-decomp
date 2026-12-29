@@ -1,12 +1,7 @@
-struct S {
-    char pad[0x14B7];
-    char v[4];
-};
+#include "game/flag_funcs.h"
+#include "game/flag_ranges.h"
 
-extern "C" void Flag_Set(void *);
-
-extern "C" void Flag_SetObject(void *sArg, int enabled)
+void Flag_SetObject(int index, int enabled)
 {
-    S *s = (S *)sArg;
-    Flag_Set(s->v);
+    Flag_Set(index + FLAGS_OBJECT, enabled);
 }

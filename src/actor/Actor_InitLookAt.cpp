@@ -1,9 +1,8 @@
 #include "game/actor_funcs.h"
-
-extern "C" void LookAt_Init(void *, float, void *, struct Actor *, int);
+#include "game/look_at_funcs.h"
 
 void Actor_InitLookAt(Actor *actor)
 {
-    actor->model.shapeMotion = &actor->motion.vtable;
-    LookAt_Init(&actor->motion.vtable, 3.0f, &actor->model.flags, actor, actor->id);
+    actor->model.shapeMotion = &actor->motion;
+    LookAt_Init(&actor->motion, 3.0f, &actor->model, actor, actor->id);
 }

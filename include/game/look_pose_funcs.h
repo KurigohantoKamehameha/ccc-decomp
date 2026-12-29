@@ -7,11 +7,12 @@ typedef struct Mat4 Mat4;
 #ifdef __cplusplus
 extern "C" {
 #endif
-LookPose *LookPose_Ctor(LookPose *state);
-void LookPose_Dtor(void *p, int flag);
-int LookPose_Set(LookPose *pose, int p1, int p2, int p3);
+LookPose *LookPose_Ctor(LookPose *pose);
+void LookPose_Dtor(LookPose *pose, int flags);
+void LookPose_Set(LookPose *pose, const Mat4 *first, const Mat4 *second, const Mat4 *third);
 #ifdef __cplusplus
-bool LookPose_Update(LookPose *pose, Mat4 *a, Mat4 *b, Mat4 *c, int id, unsigned char force);
+bool LookPose_Update(
+    LookPose *pose, const Mat4 *first, const Mat4 *second, const Mat4 *third, int id, unsigned char force);
 }
 #endif
 
