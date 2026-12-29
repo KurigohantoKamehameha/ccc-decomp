@@ -188,13 +188,13 @@ struct P {
 
 int MainMenu_DrawCallback(int z, void *p)
 {
-    MainMenu *g;
+    MainMenu *mainMenu;
     if (!((P *)p))
         return -1;
-    g = &g_MainMenu;
-    if (g->equipRequested == 1) {
-        LayoutSet_SetPriority((Layout *)g, ((P *)p)->priority);
-        MainMenu_DrawWidgets((Layout *)g);
+    mainMenu = &g_MainMenu;
+    if (mainMenu->equipRequested == 1) {
+        LayoutSet_SetPriority((Layout *)mainMenu, ((P *)p)->priority);
+        MainMenu_DrawWidgets((Layout *)mainMenu);
     }
     return 0;
 }
@@ -240,11 +240,11 @@ void MainMenu_Dtor(char *s, int flags)
     }
 }
 
-inline void Init(Surface *f, int id)
+inline void Init(Surface *surface, int id)
 {
-    Surface_SetResource(f, id);
-    f->priority = 14;
-    f->enabled = 1;
+    Surface_SetResource(surface, id);
+    surface->priority = 14;
+    surface->enabled = 1;
 }
 
 void MainMenu_SetupLayouts(MainMenu *menu)

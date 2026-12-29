@@ -71,12 +71,12 @@ inline int Res(int m)
 
 void ItemMenu_DrawDetail(ItemMenu *itemMenu)
 {
-    Data *d = &itemMenu->d;
+    Data *data = &itemMenu->d;
     Pos2 pos;
     Pos2 *pp = &pos;
     int x, y;
-    x = itemMenu->tab == 0 ? d->a : d->c;
-    y = itemMenu->tab == 0 ? d->b : d->d;
+    x = itemMenu->tab == 0 ? data->a : data->c;
+    y = itemMenu->tab == 0 ? data->b : data->d;
     int idx = x + y;
     if (itemMenu->tab == 0) {
         for (int i = 0; i < 2; i++)
@@ -152,7 +152,7 @@ void ItemMenu_DrawDetail(ItemMenu *itemMenu)
                 itemMenu->pr[i].frame.SetRes(Res(itemMenu->helpTab));
         }
         if (itemMenu->tab == 1) {
-            int j = d->c + d->d;
+            int j = data->c + data->d;
             int e = 0;
             char *h = (char *)ItemMenu_GetEquipAt((int)itemMenu, j, (int)&e);
             int a = -1, b = -1;

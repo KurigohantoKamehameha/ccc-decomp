@@ -275,12 +275,12 @@ struct ActorC : Actor {
 
 inline Script *Scripts(int n)
 {
-    Script *s = 0;
+    Script *script = 0;
     int k = n;
     int off = (int)Heap3_NewArrayTagged((int)(g_ArrayHeaderSize + 0x1C0), 1);
     if (off)
-        s = func_0898854C((char *)(off + (int)g_ArrayHeaderSize), k, 0xE0, Script_Init, 0);
-    return s;
+        script = func_0898854C((char *)(off + (int)g_ArrayHeaderSize), k, 0xE0, Script_Init, 0);
+    return script;
 }
 
 Actor *Chara_LoadModel(int side, int kind, int id, int slot, int charaId, bool player, int arg6, int arg7, int arg8,
@@ -297,105 +297,105 @@ Actor *Chara_LoadModel(int side, int kind, int id, int slot, int charaId, bool p
         mode = 0x1000;
     }
     Actor *data = (Actor *)Chara_LoadData(id, mode, num, variant, async);
-    Actor *a;
+    Actor *actor;
     if (async)
-        a = new (1) ActorC;
+        actor = new (1) ActorC;
     else
-        a = new ActorC;
-    if (a)
-        a->async = async;
+        actor = new ActorC;
+    if (actor)
+        actor->async = async;
     if (player) {
-        DList_InsertBefore((DListNode *)&g_ActorMgr[side].node, (DListNode *)&a->node);
-        DList_InsertBefore((DListNode *)&g_ActorMgr[side].link, (DListNode *)&a->link);
-        a->owner = &g_ActorMgr[side];
+        DList_InsertBefore((DListNode *)&g_ActorMgr[side].node, (DListNode *)&actor->node);
+        DList_InsertBefore((DListNode *)&g_ActorMgr[side].link, (DListNode *)&actor->link);
+        actor->owner = &g_ActorMgr[side];
     }
-    a->id = id;
-    a->kind = kind;
-    a->scriptSlot = kind;
-    a->group = side;
-    a->flags = 0;
-    a->assetFlags = 0;
-    a->linkId = slot;
-    a->assetFlags |= flags;
+    actor->id = id;
+    actor->kind = kind;
+    actor->scriptSlot = kind;
+    actor->group = side;
+    actor->flags = 0;
+    actor->assetFlags = 0;
+    actor->linkId = slot;
+    actor->assetFlags |= flags;
     if ((*(int *)&g_GameState.flags) & GAME_DUNGEON)
-        Actor_SetDrawDistance(a, 23.0f);
+        Actor_SetDrawDistance(actor, 23.0f);
     else
-        Actor_SetDrawDistance(a, 16.0f);
-    memset(a->name, 0, 0x10);
-    if (a->assetFlags & 2)
+        Actor_SetDrawDistance(actor, 16.0f);
+    memset(actor->name, 0, 0x10);
+    if (actor->assetFlags & 2)
         sprintf(path, s_chr_s_0000_ex_dat, name);
     else
         sprintf(path, s_chr_s_0000_dat, name);
-    CharaData_GetScript((CharacterData *)data, (unsigned int *)&a->script, (unsigned int)path);
-    a->script.subCount = 2;
+    CharaData_GetScript((CharacterData *)data, (unsigned int *)&actor->script, (unsigned int)path);
+    actor->script.subCount = 2;
     if (async) {
-        a->script.subs = Scripts(a->script.subCount);
+        actor->script.subs = Scripts(actor->script.subCount);
     } else
-        a->script.subs = __vec_new(0, a->script.subCount, 0xE0, Script_Init);
-    for (int i = 0; i < a->script.subCount; i++) {
-        a->script.subs[i].owner = &a->script;
-        a->script.subs[i].base = (char *)a->script.base;
+        actor->script.subs = __vec_new(0, actor->script.subCount, 0xE0, Script_Init);
+    for (int i = 0; i < actor->script.subCount; i++) {
+        actor->script.subs[i].owner = &actor->script;
+        actor->script.subs[i].base = (char *)actor->script.base;
     }
-    a->script.exitCode = 0;
-    a->actions = (int *)(a->script.base + ((int *)a->script.base)[0]);
-    a->aiStates = (int)a->script.base + ((int *)a->script.base)[1];
-    a->rules = (ActorRule *)(a->script.base + ((int *)a->script.base)[2]);
-    a->altRules = (ActorRule *)(a->script.base + ((int *)a->script.base)[3]);
-    a->settings = (ActorSettings *)((int)a->script.base + ((int *)a->script.base)[4]);
-    a->aiParams = (ActorAiParams *)((int)a->script.base + ((int *)a->script.base)[5]);
-    tab[0] = (Eq *)((int)a->script.base + ((int *)a->script.base)[6]);
-    tab[1] = (Eq *)((int)a->script.base + ((int *)a->script.base)[7]);
-    tab[2] = (Eq *)((int)a->script.base + ((int *)a->script.base)[8]);
-    tab[3] = (Eq *)((int)a->script.base + ((int *)a->script.base)[9]);
+    actor->script.exitCode = 0;
+    actor->actions = (int *)(actor->script.base + ((int *)actor->script.base)[0]);
+    actor->aiStates = (int)actor->script.base + ((int *)actor->script.base)[1];
+    actor->rules = (ActorRule *)(actor->script.base + ((int *)actor->script.base)[2]);
+    actor->altRules = (ActorRule *)(actor->script.base + ((int *)actor->script.base)[3]);
+    actor->settings = (ActorSettings *)((int)actor->script.base + ((int *)actor->script.base)[4]);
+    actor->aiParams = (ActorAiParams *)((int)actor->script.base + ((int *)actor->script.base)[5]);
+    tab[0] = (Eq *)((int)actor->script.base + ((int *)actor->script.base)[6]);
+    tab[1] = (Eq *)((int)actor->script.base + ((int *)actor->script.base)[7]);
+    tab[2] = (Eq *)((int)actor->script.base + ((int *)actor->script.base)[8]);
+    tab[3] = (Eq *)((int)actor->script.base + ((int *)actor->script.base)[9]);
     int st = Area_GetFloor(g_GameState.area);
     {
-        int *h = (int *)a->script.base;
+        int *h = (int *)actor->script.base;
         if (!st) {
-            a->floorScript = (int)h + h[11];
-            h = (int *)a->script.base;
+            actor->floorScript = (int)h + h[11];
+            h = (int *)actor->script.base;
         } else {
-            a->floorScript = (int)h + h[12];
-            h = (int *)a->script.base;
+            actor->floorScript = (int)h + h[12];
+            h = (int *)actor->script.base;
         }
         int p = h[13];
-        a->aiScript = (int)h + p;
+        actor->aiScript = (int)h + p;
     }
-    a->f1BA4 = (int)a->script.base + ((int *)a->script.base)[14];
+    actor->f1BA4 = (int)actor->script.base + ((int *)actor->script.base)[14];
     if (player) {
-        Actor_ResetAiScript(a, (const int *)a->floorScript);
-        Actor_ResetAiScript(a, (const int *)a->aiScript);
+        Actor_ResetAiScript(actor, (const int *)actor->floorScript);
+        Actor_ResetAiScript(actor, (const int *)actor->aiScript);
     }
-    a->respawnTime = 0;
-    a->respawnEvent = -1;
-    a->leader = 0;
-    a->partner = 0;
-    a->charaId = charaId;
-    a->data = (void *)arg6;
-    Chara_InitParams(a, arg7, (void *)arg6, 0);
+    actor->respawnTime = 0;
+    actor->respawnEvent = -1;
+    actor->leader = 0;
+    actor->partner = 0;
+    actor->charaId = charaId;
+    actor->data = (void *)arg6;
+    Chara_InitParams(actor, arg7, (void *)arg6, 0);
     if (player && kind != 0 && kind != 1)
-        Chara_InitMp(a);
-    Chara_LoadModelFiles((Model *)data, CharaData_GetModelFlags(a->settings, id), 0, player, async);
+        Chara_InitMp(actor);
+    Chara_LoadModelFiles((Model *)data, CharaData_GetModelFlags(actor->settings, id), 0, player, async);
     if (data->scriptSlot >= 0) {
-        if (a->assetFlags & 2)
+        if (actor->assetFlags & 2)
             sprintf(path, s_chr_s_04d_1d_1d_psp_ex_Im, name, variant, data->scriptSlot, 0);
         else
             sprintf(path, s_chr_s_04d_1d_1d_psp_Im, name, variant, data->scriptSlot, 0);
     } else
         sprintf(path, s_chr_s_04d_psp_Im, name, variant);
-    CharaData_GetModel(data, &a->model, (int)path, async);
-    a->modelVariant = variant;
+    CharaData_GetModel(data, &actor->model, (int)path, async);
+    actor->modelVariant = variant;
     if (player)
-        Model_SetScale(&a->model, a->settings->modelScale);
+        Model_SetScale(&actor->model, actor->settings->modelScale);
     else {
-        Actor_SetScale(a, a->settings->scale);
-        Model_SetScale(&a->model, a->settings->scale);
+        Actor_SetScale(actor, actor->settings->scale);
+        Model_SetScale(&actor->model, actor->settings->scale);
     }
-    Model_SetFlags(&a->model, 1);
-    a->motionSet = MotionSet_New(&a->model, 8, async);
+    Model_SetFlags(&actor->model, 1);
+    actor->motionSet = MotionSet_New(&actor->model, 8, async);
     if (player)
-        a->motionSet->flags |= 4;
+        actor->motionSet->flags |= 4;
     if (data->scriptSlot >= 0) {
-        if (a->assetFlags & 2)
+        if (actor->assetFlags & 2)
             sprintf(path, s_chr_s_0002_d_ex_mob, name, data->scriptSlot);
         else
             sprintf(path, s_chr_s_0002_d_mob, name, data->scriptSlot);
@@ -403,16 +403,16 @@ Actor *Chara_LoadModel(int side, int kind, int id, int slot, int charaId, bool p
         sprintf(path, s_chr_s_0002_mob, name);
     int out;
     CharaData_GetMotionPak((CharacterData *)data, 0, &out, (int)path, 0, async);
-    MotionSet_SetPak(a->motionSet, 0, out);
-    if (a->settings->baseModel == 0)
-        MotionSet_SetPak(a->motionSet, 2, CommonUi_GetMotionPak(0));
-    else if (a->settings->baseModel == 1)
-        MotionSet_SetPak(a->motionSet, 2, CommonUi_GetMotionPak(1));
+    MotionSet_SetPak(actor->motionSet, 0, out);
+    if (actor->settings->baseModel == 0)
+        MotionSet_SetPak(actor->motionSet, 2, CommonUi_GetMotionPak(0));
+    else if (actor->settings->baseModel == 1)
+        MotionSet_SetPak(actor->motionSet, 2, CommonUi_GetMotionPak(1));
     bool second = false;
     if (force) {
-        if (a->settings->flags & 0x80)
+        if (actor->settings->flags & 0x80)
             second = true;
-    } else if ((a->settings->flags & 0x80) && Area_UsesMotionPak4())
+    } else if ((actor->settings->flags & 0x80) && Area_UsesMotionPak4())
         second = true;
     if (second) {
         if (data->scriptSlot >= 0)
@@ -420,62 +420,62 @@ Actor *Chara_LoadModel(int side, int kind, int id, int slot, int charaId, bool p
         else
             sprintf(path, s_chr_s_0005_mob, name);
         CharaData_GetMotionPak((CharacterData *)data, 4, &out, (int)path, 0, async);
-        MotionSet_SetPak(a->motionSet, 4, out);
+        MotionSet_SetPak(actor->motionSet, 4, out);
     }
-    a->variant = num;
-    if ((a->settings->flags & 2) && player && a->scriptSlot + 10 < 32) {
+    actor->variant = num;
+    if ((actor->settings->flags & 2) && player && actor->scriptSlot + 10 < 32) {
         if (alt)
             sprintf(path, s_chr_s_obj_ex_dat, name);
         else
             sprintf(path, s_chr_s_obj_dat, name);
-        FieldObj_LoadScript(path, a->scriptSlot + 10);
+        FieldObj_LoadScript(path, actor->scriptSlot + 10);
     }
-    if (a->settings->flags & 4) {
+    if (actor->settings->flags & 4) {
         sprintf(path, s_chr_s_0004_tab, name);
-        CharaData_GetUvAnimPak((CharacterData *)data, (int *)&a->attachment, (int)path, 0);
-        MotionSet_SetUvAnims(a->motionSet, (int)a->attachment);
+        CharaData_GetUvAnimPak((CharacterData *)data, (int *)&actor->attachment, (int)path, 0);
+        MotionSet_SetUvAnims(actor->motionSet, (int)actor->attachment);
     }
     if (variant == 2 || variant == 3)
-        a->textures = (void *)Chara_LoadTextures(id, num, variant, &a->model, async);
+        actor->textures = (void *)Chara_LoadTextures(id, num, variant, &actor->model, async);
     if (!((*(int *)&g_GameState.flags) & GAME_DUNGEON) || ((*(int *)&g_GameState.flags) & 0x80))
-        a->effect = (void *)Shadow_Create(&a->model);
-    a->model.position.x = 0.0f;
-    a->model.position.y = 0.0f;
-    a->model.position.z = 0.0f;
+        actor->effect = (void *)Shadow_Create(&actor->model);
+    actor->model.position.x = 0.0f;
+    actor->model.position.y = 0.0f;
+    actor->model.position.z = 0.0f;
     Mat m;
     Vfpu_Mat4Identity(&m);
-    memcpy((Mat *)&a->right, &m, 0x40);
-    Model_Update(&a->model);
+    memcpy((Mat *)&actor->right, &m, 0x40);
+    Model_Update(&actor->model);
     if (player) {
-        Actor_ClearButtons(a);
-        ActorLink *h = &g_ActorMgr[side].node;
-        Actor *b = h->next->actor;
-        a->owner = b;
-        a->nearestTarget = 0;
-        Actor_CreateLookPose(a);
+        Actor_ClearButtons(actor);
+        ActorLink *link = &g_ActorMgr[side].node;
+        Actor *b = link->next->actor;
+        actor->owner = b;
+        actor->nearestTarget = 0;
+        Actor_CreateLookPose(actor);
         if (!func_08821E40(id))
-            Actor_InitLookAt(a);
+            Actor_InitLookAt(actor);
     } else if (!quiet) {
         if (LookAtNpc_HasParams(id) == 1 && !func_08821E40(id))
-            Actor_InitLookAtNpc(a, id);
+            Actor_InitLookAtNpc(actor, id);
     }
-    if (a->settings->hasHands) {
-        Actor_SetHands(a, 0, 0, 0);
-        Actor_SetHands(a, 1, 0, 0);
+    if (actor->settings->hasHands) {
+        Actor_SetHands(actor, 0, 0, 0);
+        Actor_SetHands(actor, 1, 0, 0);
     }
-    Model_ShowMesh(&a->model, s_shadowShape, 0);
-    Model_ShowMesh(&a->model, s_peafowl_bShape, 0);
-    Actor_ShowWeapon(a, 0, 0);
-    Actor_ShowWeapon(a, 1, 0);
-    Actor_ShowWeapon(a, 2, 0);
-    Actor_ShowWeapon(a, 3, 0);
-    Actor_ShowWeapon(a, 4, 0);
-    Actor_ShowWeapon(a, 5, 0);
-    Actor_ShowWeapon(a, 6, 0);
+    Model_ShowMesh(&actor->model, s_shadowShape, 0);
+    Model_ShowMesh(&actor->model, s_peafowl_bShape, 0);
+    Actor_ShowWeapon(actor, 0, 0);
+    Actor_ShowWeapon(actor, 1, 0);
+    Actor_ShowWeapon(actor, 2, 0);
+    Actor_ShowWeapon(actor, 3, 0);
+    Actor_ShowWeapon(actor, 4, 0);
+    Actor_ShowWeapon(actor, 5, 0);
+    Actor_ShowWeapon(actor, 6, 0);
     switch (id) {
     case 0:
     case 1:
-        Actor_ShowGlasses(a, 0);
+        Actor_ShowGlasses(actor, 0);
         break;
     }
     if (player) {
@@ -490,52 +490,52 @@ Actor *Chara_LoadModel(int side, int kind, int id, int slot, int charaId, bool p
         case 28:
         case 29:
         case 30:
-            Actor_SetHands(a, 0, 1, 0);
-            Actor_SetHands(a, 1, 1, 0);
+            Actor_SetHands(actor, 0, 1, 0);
+            Actor_SetHands(actor, 1, 1, 0);
             break;
         }
     }
-    Actor_SelectFace(a, 0);
-    a->textureSet = (void *)data->script2.frameCode;
-    Actor_SetBlinkMode(a, 0);
-    Model_GetWorldMatrixById(&a->model, 0x10, &m);
-    a->footRestHeight = m.w.y;
-    Actor_ShowCheek(a, 0);
+    Actor_SelectFace(actor, 0);
+    actor->textureSet = (void *)data->script2.frameCode;
+    Actor_SetBlinkMode(actor, 0);
+    Model_GetWorldMatrixById(&actor->model, 0x10, &m);
+    actor->footRestHeight = m.w.y;
+    Actor_ShowCheek(actor, 0);
     int scene = g_GameState.area;
-    if (a->id == 15) {
+    if (actor->id == 15) {
         if (scene == 0x1F)
-            Actor_SelectAnkle(a, 1);
+            Actor_SelectAnkle(actor, 1);
         else
-            Actor_SelectAnkle(a, 0);
+            Actor_SelectAnkle(actor, 0);
     } else if (Area_UsesSecondAnkle())
-        Actor_SelectAnkle(a, 1);
+        Actor_SelectAnkle(actor, 1);
     else
-        Actor_SelectAnkle(a, 0);
-    switch (a->settings->baseModel) {
+        Actor_SelectAnkle(actor, 0);
+    switch (actor->settings->baseModel) {
     case 0:
-        Model_SetBaseModel(&a->model, (Model *)((char *)&g_CommonModelA));
+        Model_SetBaseModel(&actor->model, (Model *)((char *)&g_CommonModelA));
         break;
     case 1:
-        Model_SetBaseModel(&a->model, (Model *)((char *)&g_CommonModelB));
+        Model_SetBaseModel(&actor->model, (Model *)((char *)&g_CommonModelB));
         break;
     }
-    a->groundNormal.x = 0.0f;
-    a->groundNormal.y = 1.0f;
-    a->groundNormal.z = 0.0f;
+    actor->groundNormal.x = 0.0f;
+    actor->groundNormal.y = 1.0f;
+    actor->groundNormal.z = 0.0f;
     for (int i = 0; i < 4; i++) {
         if (tab[i]->texture != -1) {
-            int key = Model_GetTexture(&a->model, tab[i]->texture);
+            int key = Model_GetTexture(&actor->model, tab[i]->texture);
             if (key) {
                 Eq *e = tab[i];
-                PaletteAnim_SetParams(a->paletteAnims + i, e->row, e->start, e->backwards, e->count, e->speed);
-                PaletteAnim_SetTexture(&a->paletteAnims[i], (Texture *)key);
-                Model_SetFlags(&a->model, 0x1000);
+                PaletteAnim_SetParams(actor->paletteAnims + i, e->row, e->start, e->backwards, e->count, e->speed);
+                PaletteAnim_SetTexture(&actor->paletteAnims[i], (Texture *)key);
+                Model_SetFlags(&actor->model, 0x1000);
             }
         }
     }
     if (player)
-        func_0881F7B8(a);
-    if (a->settings->flags & 0x100) {
+        func_0881F7B8(actor);
+    if (actor->settings->flags & 0x100) {
         char buf[0x80];
         memset(buf, 0, 0x80);
         if (data->scriptSlot >= 0)
@@ -544,55 +544,55 @@ Actor *Chara_LoadModel(int side, int kind, int id, int slot, int charaId, bool p
             sprintf(buf, s_chr_s_0000_fcb, Chara_GetSlot(id));
         int file = (int)File_Load(buf, 0, 0, -1, 0, 0);
         if (file) {
-            a->file = file;
-            CharaAnimPaks_Load(&a->animPaks, (void *)file, 0);
-            ActorCallback_Set(&a->materialAnimCallback, a, (int)Chara_SetMaterialAnimById);
-            a->model.boneListener = &a->materialAnimCallback;
+            actor->file = file;
+            CharaAnimPaks_Load(&actor->animPaks, (void *)file, 0);
+            ActorCallback_Set(&actor->materialAnimCallback, actor, (int)Chara_SetMaterialAnimById);
+            actor->model.boneListener = &actor->materialAnimCallback;
         }
     }
-    if (a->settings->flags & 0x200) {
+    if (actor->settings->flags & 0x200) {
         char buf[0x80];
         memset(buf, 0, 0x80);
         if (data->scriptSlot >= 0)
             sprintf(buf, s_chr_s_0002_d_txb, Chara_GetSlot(id), data->scriptSlot);
         else
             sprintf(buf, s_chr_s_0002_txb, Chara_GetSlot(id));
-        ActorTextures_Load(&a->eyeTextures, buf);
+        ActorTextures_Load(&actor->eyeTextures, buf);
     }
-    if (a->settings->flags & 0x400) {
+    if (actor->settings->flags & 0x400) {
         char buf[0x80];
         memset(buf, 0, 0x80);
         if (data->scriptSlot >= 0)
             sprintf(buf, s_chr_s_0003_d_txb, Chara_GetSlot(id), data->scriptSlot);
         else
             sprintf(buf, s_chr_s_0003_txb, Chara_GetSlot(id));
-        ActorTextures_Load(&a->mouthTextures, buf);
+        ActorTextures_Load(&actor->mouthTextures, buf);
     }
-    if (a->settings->flags & 0x800) {
+    if (actor->settings->flags & 0x800) {
         char buf[0x80];
         memset(buf, 0, 0x80);
         if (data->scriptSlot >= 0)
             sprintf(buf, s_chr_s_0010_d_txb, Chara_GetSlot(id), data->scriptSlot);
         else
             sprintf(buf, s_chr_s_0010_txb, Chara_GetSlot(id));
-        ActorTextures_Load(&a->costumeTextures, buf);
-        a->costumeTextures.mode = 0;
-    } else if (a->settings->flags & 0x1000) {
+        ActorTextures_Load(&actor->costumeTextures, buf);
+        actor->costumeTextures.mode = 0;
+    } else if (actor->settings->flags & 0x1000) {
         char buf[0x80];
         memset(buf, 0, 0x80);
         if (data->scriptSlot >= 0)
             sprintf(buf, s_chr_s_0011_d_txb, Chara_GetSlot(id), data->scriptSlot);
         else
             sprintf(buf, s_chr_s_0011_txb, Chara_GetSlot(id));
-        ActorTextures_Load(&a->costumeTextures, buf);
-        a->costumeTextures.mode = (void *)1;
+        ActorTextures_Load(&actor->costumeTextures, buf);
+        actor->costumeTextures.mode = (void *)1;
     }
-    if (player && (a->settings->flags & 0x2000))
-        Chara_LoadDungeonIcon(a->id, a->variant, (a->assetFlags & 2) != 0, async);
-    Actor_InitCostume(a, id, g_Save.costumePart0, g_Save.costumePart1, g_Save.costumePart2, g_Save.glassColor,
+    if (player && (actor->settings->flags & 0x2000))
+        Chara_LoadDungeonIcon(actor->id, actor->variant, (actor->assetFlags & 2) != 0, async);
+    Actor_InitCostume(actor, id, g_Save.costumePart0, g_Save.costumePart1, g_Save.costumePart2, g_Save.glassColor,
         g_Save.legColor, g_Save.accessoryFlags, g_Save.accessoryFlags2);
-    Actor_AttachDefaultEffect(a, id, num);
-    return a;
+    Actor_AttachDefaultEffect(actor, id, num);
+    return actor;
 }
 
 typedef struct AreaShapeOwner {
@@ -1275,24 +1275,24 @@ float Chara_GetMpPercent(Actor *actor)
     if (actor->data)
         switch (Chara_GetKind(actor)) {
         case 0: {
-            Param *p = (Param *)actor->data;
-            int max = p->smallMax;
+            Param *param = (Param *)actor->data;
+            int max = param->smallMax;
             if (max)
-                result = ((float)p->small / (float)max) * 100.0f;
+                result = ((float)param->small / (float)max) * 100.0f;
             break;
         }
         case 1: {
-            Param *p = (Param *)actor->data;
-            int max = p->max;
+            Param *param = (Param *)actor->data;
+            int max = param->max;
             if (max)
-                result = ((float)p->current / (float)max) * 100.0f;
+                result = ((float)param->current / (float)max) * 100.0f;
             break;
         }
         case 2: {
-            Param *p = (Param *)actor->data;
-            int max = p->max;
+            Param *param = (Param *)actor->data;
+            int max = param->max;
             if (max)
-                result = ((float)p->current / (float)max) * 100.0f;
+                result = ((float)param->current / (float)max) * 100.0f;
             break;
         }
         }
@@ -1476,10 +1476,10 @@ int Chara_GetScaledMaxHp(Actor *actor, int arg1)
     if (actor->data) {
         switch (Chara_GetKind(actor)) {
         case 1: {
-            ServantParam *p = (ServantParam *)actor->data;
-            result = p->maxHp;
-            if (Save_GetDifficulty() == 2 && !(p->flags & 1)) {
-                p->flags |= 1;
+            ServantParam *servantParam = (ServantParam *)actor->data;
+            result = servantParam->maxHp;
+            if (Save_GetDifficulty() == 2 && !(servantParam->flags & 1)) {
+                servantParam->flags |= 1;
                 result = (int)((float)result * 1.25f);
             }
             break;
@@ -1783,59 +1783,59 @@ struct InitParamsParam {
     InitParamsParam() { ServantParam_Ctor((ServantParam *)this); }
 };
 
-inline void Set0(Actor *s, int id, void *data, int own)
+inline void Set0(Actor *actor, int id, void *data, int own)
 {
     if (data && !own)
-        s->data = data;
+        actor->data = data;
     else {
         if (!own || !data) {
-            if (s->async)
-                s->data = Heap3_NewTagged(0x16, 1);
+            if (actor->async)
+                actor->data = Heap3_NewTagged(0x16, 1);
             else
-                s->data = Mem_New(0x16);
-            s->flags |= ACTOR_OWNS_DATA;
-            data = s->data;
+                actor->data = Mem_New(0x16);
+            actor->flags |= ACTOR_OWNS_DATA;
+            data = actor->data;
         } else
-            s->data = data;
-        MasterParam_Copy(data, (int)((void *)s->charaId));
+            actor->data = data;
+        MasterParam_Copy(data, (int)((void *)actor->charaId));
     }
 }
 
-inline void Set1(Actor *s, int id, void *data, int own)
+inline void Set1(Actor *actor, int id, void *data, int own)
 {
     if (data && !own)
-        s->data = data;
+        actor->data = data;
     else {
         if (!own || !data) {
-            if (s->async)
-                s->data = new (1) InitParamsParam;
+            if (actor->async)
+                actor->data = new (1) InitParamsParam;
             else
-                s->data = new InitParamsParam;
-            s->flags |= ACTOR_OWNS_DATA;
+                actor->data = new InitParamsParam;
+            actor->flags |= ACTOR_OWNS_DATA;
         } else
-            s->data = data;
-        ServantParam_Copy((ServantParam *)s->data, (unsigned int)((void *)s->charaId), g_Save.servantLevel);
+            actor->data = data;
+        ServantParam_Copy((ServantParam *)actor->data, (unsigned int)((void *)actor->charaId), g_Save.servantLevel);
     }
 }
 
-inline void Set2(Actor *s, int id, void *data, int own)
+inline void Set2(Actor *actor, int id, void *data, int own)
 {
     if (data && !own)
-        s->data = data;
+        actor->data = data;
     else {
         if (!own || !data) {
-            if (s->data) {
-                Mem_Free(s->data);
-                s->data = 0;
+            if (actor->data) {
+                Mem_Free(actor->data);
+                actor->data = 0;
             }
-            if (s->async)
-                s->data = Heap3_NewTagged(0x58, 1);
+            if (actor->async)
+                actor->data = Heap3_NewTagged(0x58, 1);
             else
-                s->data = Mem_New(0x58);
-            s->flags |= ACTOR_OWNS_DATA;
+                actor->data = Mem_New(0x58);
+            actor->flags |= ACTOR_OWNS_DATA;
         } else
-            s->data = data;
-        EnemyParam_Copy((EnemyParam *)s->data, (int)((void *)s->charaId), id);
+            actor->data = data;
+        EnemyParam_Copy((EnemyParam *)actor->data, (int)((void *)actor->charaId), id);
     }
 }
 

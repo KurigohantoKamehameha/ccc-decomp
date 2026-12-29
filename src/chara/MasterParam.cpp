@@ -30,23 +30,23 @@ struct State {
     int id;
 };
 
-void MasterParam_CalcMaxMp(State *s, int arg1)
+void MasterParam_CalcMaxMp(State *state, int arg1)
 {
     State unused;
     State *pu = &unused;
-    State local = *s;
-    Param *p = local.p;
-    if (p && !CharaId_Kind(local.id)) {
-        p->result = (int)(p->b + (p->a * p->c) / 100.0f);
-        if (p->d != -1 && p->e != -1) {
-            EquipParam *e = Equip_Find(p->d, p->e);
-            if (e)
-                p->result += e->maxMp != -1 ? e->maxMp : 0;
+    State local = *state;
+    Param *param = local.p;
+    if (param && !CharaId_Kind(local.id)) {
+        param->result = (int)(param->b + (param->a * param->c) / 100.0f);
+        if (param->d != -1 && param->e != -1) {
+            EquipParam *equipParam = Equip_Find(param->d, param->e);
+            if (equipParam)
+                param->result += equipParam->maxMp != -1 ? equipParam->maxMp : 0;
         }
-        if (p->f != -1 && p->g != -1) {
-            EquipParam *e = Equip_Find(p->f, p->g);
-            if (e)
-                p->result += e->maxMp != -1 ? e->maxMp : 0;
+        if (param->f != -1 && param->g != -1) {
+            EquipParam *equipParam = Equip_Find(param->f, param->g);
+            if (equipParam)
+                param->result += equipParam->maxMp != -1 ? equipParam->maxMp : 0;
         }
     }
 }

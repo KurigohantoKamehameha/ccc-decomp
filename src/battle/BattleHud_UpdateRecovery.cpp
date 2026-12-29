@@ -12,10 +12,10 @@ template <class T> inline T Cl(const T &v, const T &lo, const T &hi)
 extern "C" {
 Vec2WA BattleHud_GetMarkerPos(BattleHud *, HudMarker *);
 
-inline void SetPos(Layout *l, const Vec2WA &v)
+inline void SetPos(Layout *layout, const Vec2WA &v)
 {
-    Vec2WA *d = (Vec2WA *)&l->pos;
-    *d = v;
+    Vec2WA *pos = (Vec2WA *)&layout->pos;
+    *pos = v;
 }
 
 void BattleHud_UpdateRecovery(BattleHud *hud)

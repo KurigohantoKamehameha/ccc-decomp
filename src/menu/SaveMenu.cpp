@@ -59,13 +59,13 @@ extern const char s_interface_save_msg_bin[1];
 bool SaveMenu_Open(int kind, int first, int second)
 {
     if (!g_SaveMenu) {
-        SaveMenu *r = 0;
+        SaveMenu *saveMenu = 0;
         SaveMenu *p = (SaveMenu *)Mem_New(0x2C0);
         if (p) {
             SaveMenu_Ctor(p, kind, first, second);
-            r = p;
+            saveMenu = p;
         }
-        g_SaveMenu = r;
+        g_SaveMenu = saveMenu;
         g_SaveMenuText.data = 0;
         g_SaveMenuText.size = 0;
     }
@@ -467,14 +467,14 @@ struct Menu {
     char *saveTask;
 };
 
-inline void Play(SaveMenu *s, int m, int k)
+inline void Play(SaveMenu *saveMenu, int m, int k)
 {
-    Layout_PlayMotion(&s->layout, m, 1, k);
+    Layout_PlayMotion(&saveMenu->layout, m, 1, k);
 }
 
-inline int Test(SaveMenu *s, int m)
+inline int Test(SaveMenu *saveMenu, int m)
 {
-    return Layout_IsMotionStopAt(&s->layout, m);
+    return Layout_IsMotionStopAt(&saveMenu->layout, m);
 }
 
 void SaveMenu_UpdateMain(SaveMenu *menu)
@@ -802,10 +802,10 @@ void SaveMenuState_Dtor(void *p, int flag)
 struct O;
 typedef void (O::*Fn)();
 
-void SaveMenu_CallState(const void *f, SaveMenu *o)
+void SaveMenu_CallState(const void *f, SaveMenu *saveMenu)
 {
     if (*((const Fn *)f))
-        (((O *)o)->**((const Fn *)f))();
+        (((O *)saveMenu)->**((const Fn *)f))();
 }
 
 void SaveMenu_SetStateRef(ScreenState *state, const ScreenStateFunc *method, bool force)

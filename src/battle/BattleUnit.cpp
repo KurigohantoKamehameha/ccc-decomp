@@ -532,9 +532,9 @@ inline int Busy1(char *a)
     return Model_IsMotionDone((Model *)(a + 0x3F0));
 }
 
-inline int Busy(BattleUnit *u)
+inline int Busy(BattleUnit *unit)
 {
-    return Busy1(((char *)u->actor));
+    return Busy1(((char *)unit->actor));
 }
 
 int BattleUnit_IsStateDone(BattleUnit *unit)
@@ -614,19 +614,19 @@ void BattleUnit_StartMotionCamera(BattleUnit *unit, int arg1)
         to.z = one;
         BattleUnit_GetForward(unit, (Vec3 *)&from);
         float yaw = Vec3_YawDiff(&to, &from);
-        GameCamera *c = g_Camera;
+        GameCamera *camera = g_Camera;
         int flag = 0;
-        GameCamera_SetMode(c, 12, 0);
-        c->camAnim = target;
-        c->camAnimTime = zero;
-        c->camAnimPaused = 0;
-        c->camAnimLoop = flag;
-        c->moveTarget = (*(Vec3W *)&unit->position);
-        unsigned int flags = c->flags;
-        c->moveYaw = yaw;
-        c->moveScale = one;
+        GameCamera_SetMode(camera, 12, 0);
+        camera->camAnim = target;
+        camera->camAnimTime = zero;
+        camera->camAnimPaused = 0;
+        camera->camAnimLoop = flag;
+        camera->moveTarget = (*(Vec3W *)&unit->position);
+        unsigned int flags = camera->flags;
+        camera->moveYaw = yaw;
+        camera->moveScale = one;
         flags |= 0x20;
-        c->flags = c->flags | 0x20;
+        camera->flags = camera->flags | 0x20;
     }
 }
 
@@ -696,9 +696,9 @@ int BattleUnit_GetTurnTargetPos(BattleUnit *unit, int k, void *o)
     case 0:
         break;
     case 1: {
-        BattleUnit *u = unit->foe;
-        if (u) {
-            V t(u->position);
+        BattleUnit *foe = unit->foe;
+        if (foe) {
+            V t(foe->position);
             *((V *)o) = t;
             r = 1;
         }
@@ -706,22 +706,22 @@ int BattleUnit_GetTurnTargetPos(BattleUnit *unit, int k, void *o)
     }
     case 2: {
         int j = -1;
-        Battle *b = Battle_Get();
-        if (b) {
+        Battle *battle = Battle_Get();
+        if (battle) {
             int e = unit->side;
-            if (e == 0 && b->unitArray.At(2))
+            if (e == 0 && battle->unitArray.At(2))
                 j = 2;
-            else if (e == 1 && b->unitArray.At(3))
+            else if (e == 1 && battle->unitArray.At(3))
                 j = 3;
-            else if (2 == e && b->unitArray.At(0))
+            else if (2 == e && battle->unitArray.At(0))
                 j = 0;
-            else if (e == 3 && b->unitArray.At(1))
+            else if (e == 3 && battle->unitArray.At(1))
                 j = 1;
         }
         if (j != -1) {
-            BattleUnit *u;
-            u = b->unitArray.At(j);
-            V t(u->position);
+            BattleUnit *partner;
+            partner = battle->unitArray.At(j);
+            V t(partner->position);
             *((V *)o) = t;
             r = 1;
         }
@@ -1452,25 +1452,25 @@ inline bool Bt(const int (*f)[3], int i, int n)
     return (f[i][w] & (1 << k)) != 0;
 }
 
-inline bool Any(BattleUnit *u)
+inline bool Any(BattleUnit *unit)
 {
     int n = 0;
     for (int i = 0; i < 7; i++)
-        if (Bt((const int (*)[3])((Fl *)u->effects), i, 0x18))
+        if (Bt((const int (*)[3])((Fl *)unit->effects), i, 0x18))
             n++;
     return n > 0;
 }
 
-inline int Cmd(Battle *b, int i)
+inline int Cmd(Battle *battle, int i)
 {
-    int *p = b->actions;
+    int *p = battle->actions;
     p += i;
     return *p;
 }
 
-inline void Vis(Actor *a, unsigned char v)
+inline void Vis(Actor *actor, unsigned char v)
 {
-    a->model.motionPaused = v;
+    actor->model.motionPaused = v;
 }
 
 void BattleUnit_SetState(BattleUnitView *unit, int st, int arg)
@@ -1551,9 +1551,9 @@ void BattleUnit_SetState(BattleUnitView *unit, int st, int arg)
         BattleUnit_Update(unit);
     }
     if (unit->kind == CHARA_ARCHER && st == 0x1C) {
-        Battle *b = Battle_Get();
-        if (b) {
-            int c = Cmd(b, b->actionIdx);
+        Battle *battle = Battle_Get();
+        if (battle) {
+            int c = Cmd(battle, battle->actionIdx);
             if (c != 11 && c != 12)
                 BattleUnit_Show(unit, 0, 1, 0);
         }
@@ -1656,10 +1656,10 @@ void BattleUnit_SetState(BattleUnitView *unit, int st, int arg)
     }
 }
 
-inline BattleSide *Sd(Battle *b, int i)
+inline BattleSide *Sd(Battle *battle, int i)
 {
-    BattleSide *p = b->side;
-    return &p[i];
+    BattleSide *battleSide = battle->side;
+    return &battleSide[i];
 }
 
 int BattleUnit_PlayActionVoice(BattleUnit *unit, int mode)
@@ -1733,10 +1733,10 @@ int BattleUnit_PlayActionVoice(BattleUnit *unit, int mode)
         break;
     case 7: {
         bool low = false;
-        Battle *b = Battle_Get();
-        if (b && unit->side < 2) {
+        Battle *battle = Battle_Get();
+        if (battle && unit->side < 2) {
             if (unit->side < 2) {
-                int hp = Sd(b, unit->side)->startHp;
+                int hp = Sd(battle, unit->side)->startHp;
                 int cur = Chara_GetHp(unit->actor);
                 if (cur < hp) {
                     int max = Chara_GetMaxHp(unit->actor);
@@ -1796,11 +1796,11 @@ inline int Is4(int id)
     return 0;
 }
 
-inline int Fv(PlayVoiceBattleUnitView *u)
+inline int Fv(PlayVoiceBattleUnitView *unit)
 {
     int v = 0x48;
     PlayVoiceBattleUnitView *t;
-    if (u->kind == CHARA_GAWAIN_2 && (t = (PlayVoiceBattleUnitView *)u->foe) && t->master && t->Sub()->kind == 1)
+    if (unit->kind == CHARA_GAWAIN_2 && (t = (PlayVoiceBattleUnitView *)unit->foe) && t->master && t->Sub()->kind == 1)
         v = 0x49;
     return v;
 }

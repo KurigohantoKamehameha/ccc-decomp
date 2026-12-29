@@ -78,8 +78,8 @@ void LookAt_ApplyBody(Bone *bone)
         Model_GetBoneWorldMatrix((Model *)bone->model, node, &m);
     else if (bone->actor && !(bone->flags & 4)) {
         t.i = Actor_GetBodyMatrix(bone->actor);
-        IMat *p = &t.i;
-        m.i = *p;
+        IMat *iMat = &t.i;
+        m.i = *iMat;
     } else
         Model_GetBoneWorldMatrix((Model *)bone->model, node, &m);
     float cur = LookAt_GetMatrixYawDeg(bone, (int)&m);

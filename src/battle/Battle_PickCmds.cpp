@@ -13,14 +13,14 @@ inline BattleUnit *At(BattleUnit **u, int i)
     return u[i];
 }
 
-inline int Pick(BattleUnit *t)
+inline int Pick(BattleUnit *unit)
 {
     int a[4] = {-1, -1, -1, -1};
     for (int i = 0; i < 4; i++)
         a[i] = -1;
     int n = 0;
     for (int k = 0; k < 4; k++) {
-        int m = Master_GetEquipSkillAt(t->actor, k, 2);
+        int m = Master_GetEquipSkillAt(unit->actor, k, 2);
         if (m != -1)
             a[n++] = m;
     }

@@ -14,13 +14,13 @@ bool Poem_Open(void)
     if (!g_Poem) {
         g_PoemPos.a = 0;
         g_PoemPos.b = 0;
-        struct PoemTask *r = 0;
+        struct PoemTask *poemTask = 0;
         struct PoemTask *p = (struct PoemTask *)Mem_New(0xE0);
         if (p) {
             PoemTask_Ctor(p);
-            r = p;
+            poemTask = p;
         }
-        g_Poem = r;
+        g_Poem = poemTask;
     }
     return g_Poem != 0;
 }

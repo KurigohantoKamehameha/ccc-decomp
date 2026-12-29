@@ -112,40 +112,40 @@ int Text_Draw(float x, float y, int w, int h, const char *str, int align, unsign
     int blend, unsigned int f1C, int a7, int s5, int s4, int s3)
 {
     if (str) {
-        struct GfxTextCmd *o = (GfxTextCmd *)GfxCmd_New(0x58);
-        if (o) {
+        struct GfxTextCmd *cmd = (GfxTextCmd *)GfxCmd_New(0x58);
+        if (cmd) {
             int len;
             int i;
-            GfxCmd_Push((GfxCmd *)o, a7, s5);
-            o->type = 4;
-            o->scaleX = sx;
-            o->scaleY = sy;
-            o->x = (float)(int)x;
-            o->y = (float)(int)y;
-            o->align = align;
-            o->blend = blend;
-            o->image = f1C;
-            o->wrap = -1;
-            o->fadeSpan = 0;
-            o->charDelay = 0;
-            o->time = -1;
-            o->color = color;
-            o->charTimes = 0;
-            o->font = (Font *)s4;
-            o->rubyFont = (Font *)s3;
+            GfxCmd_Push((GfxCmd *)cmd, a7, s5);
+            cmd->type = 4;
+            cmd->scaleX = sx;
+            cmd->scaleY = sy;
+            cmd->x = (float)(int)x;
+            cmd->y = (float)(int)y;
+            cmd->align = align;
+            cmd->blend = blend;
+            cmd->image = f1C;
+            cmd->wrap = -1;
+            cmd->fadeSpan = 0;
+            cmd->charDelay = 0;
+            cmd->time = -1;
+            cmd->color = color;
+            cmd->charTimes = 0;
+            cmd->font = (Font *)s4;
+            cmd->rubyFont = (Font *)s3;
             if (w == -1)
-                o->charWidth = 0x10;
+                cmd->charWidth = 0x10;
             else
-                o->charWidth = w;
+                cmd->charWidth = w;
             if (h == -1)
-                o->charHeight = 0x18;
+                cmd->charHeight = 0x18;
             else
-                o->charHeight = h;
-            o->glyphCount = Text_Parse((char *)str, o->charWidth, o->charHeight, -1, -1, 0, 0, 0, 0, &len, 10);
-            o->text = Text_Expand((char *)str, 0, len + 1);
-            o->vertices = sceGuGetMemory(o->glyphCount * 0x60);
-            for (i = 0; i < o->glyphCount * 4; i++) {
-                ((struct TexColorVertex *)o->vertices)[i].color = color;
+                cmd->charHeight = h;
+            cmd->glyphCount = Text_Parse((char *)str, cmd->charWidth, cmd->charHeight, -1, -1, 0, 0, 0, 0, &len, 10);
+            cmd->text = Text_Expand((char *)str, 0, len + 1);
+            cmd->vertices = sceGuGetMemory(cmd->glyphCount * 0x60);
+            for (i = 0; i < cmd->glyphCount * 4; i++) {
+                ((struct TexColorVertex *)cmd->vertices)[i].color = color;
             }
             return 1;
         }
@@ -156,45 +156,45 @@ int Text_Draw(float x, float y, int w, int h, const char *str, int align, unsign
 int Text_DrawTwoColor(float x, float y, int w, int h, const char *str, int align, unsigned int col1, unsigned int col2,
     float sx, float sy, int blend, unsigned int f1C, int s7, int s6, int s5, int s4)
 {
-    struct GfxTextCmd *o = (GfxTextCmd *)GfxCmd_New(0x58);
-    if (o) {
+    struct GfxTextCmd *cmd = (GfxTextCmd *)GfxCmd_New(0x58);
+    if (cmd) {
         int len;
         int i;
-        GfxCmd_Push((GfxCmd *)o, s7, s6);
-        o->type = 4;
+        GfxCmd_Push((GfxCmd *)cmd, s7, s6);
+        cmd->type = 4;
         {
-            o->x = (float)(int)x;
-            o->y = (float)(int)y;
-            o->scaleX = sx;
-            o->scaleY = sy;
-            o->blend = blend;
-            o->image = f1C;
+            cmd->x = (float)(int)x;
+            cmd->y = (float)(int)y;
+            cmd->scaleX = sx;
+            cmd->scaleY = sy;
+            cmd->blend = blend;
+            cmd->image = f1C;
         }
-        o->align = align;
-        o->wrap = -1;
-        o->fadeSpan = 0;
-        o->charDelay = 0;
-        o->time = -1;
-        o->color = col1;
-        o->charTimes = 0;
-        o->font = (Font *)s5;
-        o->rubyFont = (Font *)s4;
+        cmd->align = align;
+        cmd->wrap = -1;
+        cmd->fadeSpan = 0;
+        cmd->charDelay = 0;
+        cmd->time = -1;
+        cmd->color = col1;
+        cmd->charTimes = 0;
+        cmd->font = (Font *)s5;
+        cmd->rubyFont = (Font *)s4;
         if (w == -1)
-            o->charWidth = 0x10;
+            cmd->charWidth = 0x10;
         else
-            o->charWidth = w;
+            cmd->charWidth = w;
         if (h == -1)
-            o->charHeight = 0x18;
+            cmd->charHeight = 0x18;
         else
-            o->charHeight = h;
-        o->glyphCount = Text_Parse((char *)str, 0x10, 0x18, -1, -1, 0, 0, 0, 0, &len, 10);
-        o->text = Text_Expand((char *)str, 0, len + 1);
-        o->vertices = sceGuGetMemory(o->glyphCount * 0x60);
-        for (i = 0; i < o->glyphCount * 4; i += 4) {
-            o->vertices[i].color = col1;
-            o->vertices[i + 1].color = col1;
-            o->vertices[i + 2].color = col2;
-            o->vertices[i + 3].color = col2;
+            cmd->charHeight = h;
+        cmd->glyphCount = Text_Parse((char *)str, 0x10, 0x18, -1, -1, 0, 0, 0, 0, &len, 10);
+        cmd->text = Text_Expand((char *)str, 0, len + 1);
+        cmd->vertices = sceGuGetMemory(cmd->glyphCount * 0x60);
+        for (i = 0; i < cmd->glyphCount * 4; i += 4) {
+            cmd->vertices[i].color = col1;
+            cmd->vertices[i + 1].color = col1;
+            cmd->vertices[i + 2].color = col2;
+            cmd->vertices[i + 3].color = col2;
         }
         return 1;
     }
@@ -319,7 +319,7 @@ char *Text_Expand(const char *src, char *out, int size)
                 continue;
             }
             if (p[1] == 'S' && p[2] == 'V' && p[3] == 'T' && p[4] == '[') {
-                const char *end = strstr(p, D_089BE170);
+                const char *end = strstr(p, "]#");
                 if (end) {
                     const char *q;
                     switch (g_Save.chosenServantId) {
@@ -327,16 +327,16 @@ char *Text_Expand(const char *src, char *out, int size)
                         q = p + 5;
                         break;
                     case CHARA_ARCHER:
-                        q = strstr(p, D_089BE174) + 2;
+                        q = strstr(p, "][") + 2;
                         break;
                     case CHARA_CASTER:
-                        q = strstr(p, D_089BE174) + 2;
-                        q = strstr(q, D_089BE174) + 2;
+                        q = strstr(p, "][") + 2;
+                        q = strstr(q, "][") + 2;
                         break;
                     default:
-                        q = strstr(p, D_089BE174) + 2;
-                        q = strstr(q, D_089BE174) + 2;
-                        q = strstr(q, D_089BE174) + 2;
+                        q = strstr(p, "][") + 2;
+                        q = strstr(q, "][") + 2;
+                        q = strstr(q, "][") + 2;
                         break;
                     }
                     for (;;) {
@@ -384,7 +384,7 @@ char *Text_Expand(const char *src, char *out, int size)
                 num[0] = p[5];
                 num[1] = p[6];
                 num[2] = 0;
-                sprintf(num, D_089BE178, g_TextNumberVars[atoi(num)]);
+                sprintf(num, "%d", g_TextNumberVars[atoi(num)]);
                 PUT(num);
                 SKIP(ValueTag);
                 continue;
@@ -467,7 +467,7 @@ char *Text_Expand(const char *src, char *out, int size)
                 num[1] = p[5];
                 num[2] = p[6];
                 num[3] = 0;
-                sprintf(num, D_089BE178, VARS[atoi(num)]);
+                sprintf(num, "%d", VARS[atoi(num)]);
                 PUT(num);
                 SKIP(VarTag);
                 continue;
@@ -478,18 +478,18 @@ char *Text_Expand(const char *src, char *out, int size)
                 num[2] = p[6];
                 num[3] = p[7];
                 num[4] = 0;
-                sprintf(num, D_089BE178, Flag_Get(atoi(num)));
+                sprintf(num, "%d", Flag_Get(atoi(num)));
                 PUT(num);
                 SKIP(FlagTag);
                 continue;
             } else if (p[1] == '[') {
-                const char *end = strstr(p, D_089BE170);
+                const char *end = strstr(p, "]#");
                 if (end) {
                     const char *q;
                     if (g_Save.playerProfile == 0)
                         q = p + 2;
                     else
-                        q = strstr(p, D_089BE174) + 2;
+                        q = strstr(p, "][") + 2;
                     for (;;) {
                         if (SJIS(*q)) {
                             *dst = *q;
@@ -627,7 +627,7 @@ int Text_Parse(const char *src, int w, int h, int wrap, int maxLine, int *width,
                 continue;
             }
             if (p[1] == 'S' && p[2] == 'V' && p[3] == 'T' && p[4] == '[') {
-                const char *end = strstr(p, D_089BE170);
+                const char *end = strstr(p, "]#");
                 if (end) {
                     const char *q;
                     switch (g_Save.chosenServantId) {
@@ -635,16 +635,16 @@ int Text_Parse(const char *src, int w, int h, int wrap, int maxLine, int *width,
                         q = p + 5;
                         break;
                     case CHARA_ARCHER:
-                        q = strstr(p, D_089BE174) + 2;
+                        q = strstr(p, "][") + 2;
                         break;
                     case CHARA_CASTER:
-                        q = strstr(p, D_089BE174) + 2;
-                        q = strstr(q, D_089BE174) + 2;
+                        q = strstr(p, "][") + 2;
+                        q = strstr(q, "][") + 2;
                         break;
                     default:
-                        q = strstr(p, D_089BE174) + 2;
-                        q = strstr(q, D_089BE174) + 2;
-                        q = strstr(q, D_089BE174) + 2;
+                        q = strstr(p, "][") + 2;
+                        q = strstr(q, "][") + 2;
+                        q = strstr(q, "][") + 2;
                         break;
                     }
                     for (;;) {
@@ -738,7 +738,7 @@ int Text_Parse(const char *src, int w, int h, int wrap, int maxLine, int *width,
                 num[0] = p[5];
                 num[1] = p[6];
                 num[2] = 0;
-                sprintf(num, D_089BE178, g_TextNumberVars[atoi(num)]);
+                sprintf(num, "%d", g_TextNumberVars[atoi(num)]);
                 amount = strlen(num);
                 n += amount;
                 count += amount;
@@ -864,7 +864,7 @@ int Text_Parse(const char *src, int w, int h, int wrap, int maxLine, int *width,
                 num[1] = p[5];
                 num[2] = p[6];
                 num[3] = 0;
-                sprintf(num, D_089BE178, VARS[atoi(num)]);
+                sprintf(num, "%d", VARS[atoi(num)]);
                 amount = strlen(num);
                 n += amount;
                 count += amount;
@@ -879,20 +879,20 @@ int Text_Parse(const char *src, int w, int h, int wrap, int maxLine, int *width,
                 num[2] = p[6];
                 num[3] = p[7];
                 num[4] = 0;
-                sprintf(num, D_089BE178, Flag_Get(atoi(num)));
+                sprintf(num, "%d", Flag_Get(atoi(num)));
                 n += strlen(num);
                 p += 8;
                 GROW(cw);
                 WAIT(ca);
                 continue;
             } else if (p[1] == '[') {
-                const char *end = strstr(p, D_089BE170);
+                const char *end = strstr(p, "]#");
                 if (end) {
                     const char *q;
                     if (g_Save.playerProfile == 0)
                         q = p + 2;
                     else
-                        q = strstr(p, D_089BE174) + 2;
+                        q = strstr(p, "][") + 2;
                     for (;;) {
                         if (SJIS(*q)) {
                             n++;
@@ -983,43 +983,43 @@ int Text_DrawFormatted(float x, float y, int w, int h, int speed, int adv, int t
 {
     int skip = 0;
     if (str) {
-        struct GfxTextCmd *o = (struct GfxTextCmd *)GfxCmd_New(0x58);
-        if (o) {
+        struct GfxTextCmd *cmd = (struct GfxTextCmd *)GfxCmd_New(0x58);
+        if (cmd) {
             int len;
             char buf[4];
             const char *p;
-            GfxCmd_Push((GfxCmd *)o, a7, s5);
-            o->type = 4;
-            o->x = (float)(int)x;
-            o->y = (float)(int)y;
-            o->scaleX = sx;
-            o->scaleY = sy;
-            o->align = align;
-            o->blend = blend;
-            o->image = f1C;
-            o->wrap = f24;
-            o->fadeSpan = speed;
-            o->charDelay = adv;
-            o->time = time;
-            o->color = color;
-            o->font = (Font *)s4;
-            o->rubyFont = (Font *)s3;
+            GfxCmd_Push((GfxCmd *)cmd, a7, s5);
+            cmd->type = 4;
+            cmd->x = (float)(int)x;
+            cmd->y = (float)(int)y;
+            cmd->scaleX = sx;
+            cmd->scaleY = sy;
+            cmd->align = align;
+            cmd->blend = blend;
+            cmd->image = f1C;
+            cmd->wrap = f24;
+            cmd->fadeSpan = speed;
+            cmd->charDelay = adv;
+            cmd->time = time;
+            cmd->color = color;
+            cmd->font = (Font *)s4;
+            cmd->rubyFont = (Font *)s3;
             if (w == -1)
-                o->charWidth = 0x10;
+                cmd->charWidth = 0x10;
             else
-                o->charWidth = w;
+                cmd->charWidth = w;
             if (h == -1)
-                o->charHeight = 0x18;
+                cmd->charHeight = 0x18;
             else
-                o->charHeight = h;
-            o->glyphCount = Text_Parse(str, o->charWidth, o->charHeight, f24, -1, 0, 0, 0, 0, &len, 10);
-            o->text = Text_Expand(str, 0, len + 1);
-            o->vertices = sceGuGetMemory(o->glyphCount * 0x60);
-            o->charTimes = (int *)GfxCmd_New(o->glyphCount * 4);
-            p = o->text;
+                cmd->charHeight = h;
+            cmd->glyphCount = Text_Parse(str, cmd->charWidth, cmd->charHeight, f24, -1, 0, 0, 0, 0, &len, 10);
+            cmd->text = Text_Expand(str, 0, len + 1);
+            cmd->vertices = sceGuGetMemory(cmd->glyphCount * 0x60);
+            cmd->charTimes = (int *)GfxCmd_New(cmd->glyphCount * 4);
+            p = cmd->text;
             {
                 int col = color;
-                int n = o->glyphCount;
+                int n = cmd->glyphCount;
                 int i = 0;
                 float ratio = (float)(unsigned int)((color >> 24) & 0xFF) / 255.0f;
                 int cur = (color >> 24) & 0xFF;
@@ -1027,11 +1027,11 @@ int Text_DrawFormatted(float x, float y, int w, int h, int speed, int adv, int t
                 int span = speed;
                 int wait = adv;
                 int at = 0;
-                for (i = 0; i < o->glyphCount * 4;) {
+                for (i = 0; i < cmd->glyphCount * 4;) {
                     char c;
                     if (time != -1) {
                         cur = (time - at) * 255 / span;
-                        o->charTimes[count] = at;
+                        cmd->charTimes[count] = at;
                         if (time >= at + span)
                             cur = 255;
                         else if (cur < 0)
@@ -1054,7 +1054,7 @@ int Text_DrawFormatted(float x, float y, int w, int h, int speed, int adv, int t
                                     p += 5;
                                     continue;
                                 }
-                                if (!(o->align & 0x20)) {
+                                if (!(cmd->align & 0x20)) {
                                     int r, g, b;
                                     buf[0] = p[2];
                                     buf[1] = p[3];
@@ -1172,16 +1172,16 @@ int Text_DrawFormatted(float x, float y, int w, int h, int speed, int adv, int t
                     {
                         unsigned int k = ((int)(cur * ratio) & 0xFF) << 24 | (col >> 16 & 0xFF) << 16 |
                                          (col >> 8 & 0xFF) << 8 | (col & 0xFF);
-                        o->vertices[i].color = k;
-                        o->vertices[i + 1].color = k;
-                        o->vertices[i + 2].color = k;
-                        o->vertices[i + 3].color = k;
+                        cmd->vertices[i].color = k;
+                        cmd->vertices[i + 1].color = k;
+                        cmd->vertices[i + 2].color = k;
+                        cmd->vertices[i + 3].color = k;
                     }
                     at += wait;
                     i += 4;
                     count++;
                 }
-                o->glyphCount = count;
+                cmd->glyphCount = count;
             }
             return 1;
         }
@@ -1249,8 +1249,8 @@ int Text_DrawFontGlyphs(GfxTextCmd *gfxTextCmd, Font *font, int perRow, int unus
         if (g != -1) {
             unsigned int color;
             int index, col, row, u, w;
-            TexColorVertex *v = sceGuGetMemory(4 * sizeof(TexColorVertex));
-            if (!v)
+            TexColorVertex *vertex = sceGuGetMemory(4 * sizeof(TexColorVertex));
+            if (!vertex)
                 break;
             Gfx_UseTexture(((gfxTextCmd->image >> 16) + 1) << 16 | g / perPage);
             index = g % perPage;
@@ -1258,38 +1258,38 @@ int Text_DrawFontGlyphs(GfxTextCmd *gfxTextCmd, Font *font, int perRow, int unus
             row = index / perRow;
             u = col * font->w;
             w = row * font->h;
-            v[0].x = 0.0f;
-            v[0].y = 0.0f;
-            v[0].z = 0.0f;
-            v[0].x += x;
-            v[0].y += y;
-            v[1].x = 8.0f;
-            v[1].y = 0.0f;
-            v[1].z = 0.0f;
-            v[1].x += x;
-            v[1].y += y;
-            v[2].x = 0.0f;
-            v[2].y = 8.0f;
-            v[2].z = 0.0f;
-            v[2].x += x;
-            v[2].y += y;
-            v[3].x = 8.0f;
-            v[3].y = 8.0f;
-            v[3].z = 0.0f;
-            v[3].x += x;
-            v[3].y += y;
+            vertex[0].x = 0.0f;
+            vertex[0].y = 0.0f;
+            vertex[0].z = 0.0f;
+            vertex[0].x += x;
+            vertex[0].y += y;
+            vertex[1].x = 8.0f;
+            vertex[1].y = 0.0f;
+            vertex[1].z = 0.0f;
+            vertex[1].x += x;
+            vertex[1].y += y;
+            vertex[2].x = 0.0f;
+            vertex[2].y = 8.0f;
+            vertex[2].z = 0.0f;
+            vertex[2].x += x;
+            vertex[2].y += y;
+            vertex[3].x = 8.0f;
+            vertex[3].y = 8.0f;
+            vertex[3].z = 0.0f;
+            vertex[3].x += x;
+            vertex[3].y += y;
             color = a << 24 | (D_08A29798 >> 16 & 0xFF) << 16 | (D_08A29798 >> 8 & 0xFF) << 8 | (D_08A29798 & 0xFF);
-            v[0].color = v[1].color = v[2].color = v[3].color = color;
-            v[0].u = (float)u;
-            v[0].v = (float)w;
-            v[1].u = (float)(u + font->w - 1);
-            v[1].v = (float)w;
-            v[2].u = (float)u;
-            v[2].v = (float)(w + font->h - 1);
-            v[3].u = (float)(u + font->w - 1);
-            v[3].v = (float)(w + font->h - 1);
-            sceKernelDcacheWritebackRange(v, 4 * sizeof(TexColorVertex));
-            sceGuDrawArray(4, (void *)0x80019F, 4, 0, v);
+            vertex[0].color = vertex[1].color = vertex[2].color = vertex[3].color = color;
+            vertex[0].u = (float)u;
+            vertex[0].v = (float)w;
+            vertex[1].u = (float)(u + font->w - 1);
+            vertex[1].v = (float)w;
+            vertex[2].u = (float)u;
+            vertex[2].v = (float)(w + font->h - 1);
+            vertex[3].u = (float)(u + font->w - 1);
+            vertex[3].v = (float)(w + font->h - 1);
+            sceKernelDcacheWritebackRange(vertex, 4 * sizeof(TexColorVertex));
+            sceGuDrawArray(4, (void *)0x80019F, 4, 0, vertex);
         }
         x += (float)step;
         pos += rate;

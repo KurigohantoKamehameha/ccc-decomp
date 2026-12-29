@@ -437,11 +437,11 @@ extern "C" {
 extern GameState g_GameState;
 }
 
-inline void Init(Surface *f, int pri)
+inline void Init(Surface *surface, int pri)
 {
-    f->priority = pri;
-    f->enabled = 1;
-    Surface_SetResource(f, -1);
+    surface->priority = pri;
+    surface->enabled = 1;
+    Surface_SetResource(surface, -1);
 }
 
 inline int Cap(int n)

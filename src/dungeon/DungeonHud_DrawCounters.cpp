@@ -38,8 +38,6 @@ struct Layout {
     int animIndex;
 };
 
-extern const char D_089BBE40[1], D_089BBE4C[1], D_089BBE58[1], D_089BBE64[1], D_089BBE70[1], D_089BBE7C[1],
-    D_089BBE88[1];
 extern const double D_089BBE38;
 extern const char *D_08A29418[3];
 void LayoutMob_ShowPartNamed(Layout *, const char *, int);
@@ -64,19 +62,19 @@ static inline float Ratio(float x, float n)
 }
 
 #define SHOW(v)                                                                                                        \
-    LayoutMob_ShowPartNamed(((Layout *)o->statusMob), D_089BBDBC, v);                                                  \
-    LayoutMob_ShowPartNamed(((Layout *)o->statusMob), D_089BBDCC, v);                                                  \
-    LayoutMob_ShowPartNamed(((Layout *)o->statusMob), D_089BBE40, v);                                                  \
-    LayoutMob_ShowPartNamed(((Layout *)o->statusMob), D_089BBE4C, v);                                                  \
-    LayoutMob_ShowPartNamed(((Layout *)o->statusMob), D_089BBE58, v);                                                  \
-    LayoutMob_ShowPartNamed(((Layout *)o->statusMob), D_089BBDDC, v);                                                  \
-    LayoutMob_ShowPartNamed(((Layout *)o->statusMob), D_089BBDEC, v);                                                  \
-    LayoutMob_ShowPartNamed(((Layout *)o->statusMob), D_089BBDFC, v);                                                  \
-    LayoutMob_ShowPartNamed(((Layout *)o->statusMob), D_089BBE64, v);                                                  \
-    LayoutMob_ShowPartNamed(((Layout *)o->statusMob), D_089BBE70, v);                                                  \
-    LayoutMob_ShowPartNamed(((Layout *)o->statusMob), D_089BBE7C, v);                                                  \
-    LayoutMob_ShowPartNamed(((Layout *)o->statusMob), D_089BBE0C, v);                                                  \
-    LayoutMob_ShowPartNamed(((Layout *)o->statusMob), D_089BBE18, v);
+    LayoutMob_ShowPartNamed(((Layout *)o->statusMob), "sta_base_svt", v);                                              \
+    LayoutMob_ShowPartNamed(((Layout *)o->statusMob), "sta_base_mst", v);                                              \
+    LayoutMob_ShowPartNamed(((Layout *)o->statusMob), "no_svt_hp", v);                                                 \
+    LayoutMob_ShowPartNamed(((Layout *)o->statusMob), "no_svt_mp", v);                                                 \
+    LayoutMob_ShowPartNamed(((Layout *)o->statusMob), "no_mst_mp", v);                                                 \
+    LayoutMob_ShowPartNamed(((Layout *)o->statusMob), "gauge_base00", v);                                              \
+    LayoutMob_ShowPartNamed(((Layout *)o->statusMob), "gauge_base01", v);                                              \
+    LayoutMob_ShowPartNamed(((Layout *)o->statusMob), "gauge_base02", v);                                              \
+    LayoutMob_ShowPartNamed(((Layout *)o->statusMob), "gauge_00", v);                                                  \
+    LayoutMob_ShowPartNamed(((Layout *)o->statusMob), "gauge_01", v);                                                  \
+    LayoutMob_ShowPartNamed(((Layout *)o->statusMob), "gauge_02", v);                                                  \
+    LayoutMob_ShowPartNamed(((Layout *)o->statusMob), "svt_name", v);                                                  \
+    LayoutMob_ShowPartNamed(((Layout *)o->statusMob), "mst_name", v);
 
 void DungeonHud_DrawCounters(DungeonHud *o)
 {
@@ -85,7 +83,7 @@ void DungeonHud_DrawCounters(DungeonHud *o)
         return;
     }
     SHOW(1)
-    Part *e = ((Layout *)o->statusMob)->mdl->f50;
+    Part *part = ((Layout *)o->statusMob)->mdl->f50;
     int parts[3], ids[11], vals[3];
     char buf[0x28];
     float scale;
@@ -105,17 +103,17 @@ void DungeonHud_DrawCounters(DungeonHud *o)
     scale = 1.0f;
     if (((Layout *)o->statusMob)->animIndex == 2 && !(((Layout *)o->statusMob)->flags & 2)) {
         float n = 16.0f;
-        scale = Clamp01(Ratio(e->f1AC, n));
+        scale = Clamp01(Ratio(part->f1AC, n));
     }
     vals[0] = (int)(g_Save.servantHp * scale);
     vals[1] = (int)(g_Save.servantMp * scale);
     vals[2] = (int)(g_Save.masterMp * scale);
     memset(buf, 0, 0x20);
     for (unsigned int k = 0; k < 3; k++) {
-        Part *p = &((Layout *)o->statusMob)->mdl->parts[parts[k]];
+        Part *part = &((Layout *)o->statusMob)->mdl->parts[parts[k]];
         int any = 0;
         int v = vals[k];
-        sprintf(buf, D_089BBE88, v);
+        sprintf(buf, "%04d", v);
         for (int i = 0; i < 4; i++) {
             int d = buf[i] - '0';
             unsigned int color = 0;
@@ -140,7 +138,8 @@ void DungeonHud_DrawCounters(DungeonHud *o)
                     color = t->rgba;
                 }
             }
-            Gfx_DrawSprite(p->x + 8.0f + i * 12, p->y + 8.0f, 1.0f, 1.0f, 0.0f, color, 0, 0, ids[d], 0, p->priority);
+            Gfx_DrawSprite(
+                part->x + 8.0f + i * 12, part->y + 8.0f, 1.0f, 1.0f, 0.0f, color, 0, 0, ids[d], 0, part->priority);
         }
     }
 }

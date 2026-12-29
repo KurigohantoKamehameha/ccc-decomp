@@ -36,12 +36,6 @@
 #include "game/vec_copy.h"
 
 extern "C" {
-extern char D_089BBC88[1];
-extern char D_089BBCA4[1];
-extern char D_089BBCC4[1];
-extern char D_089BBCE4[1];
-extern char D_089BBD08[1];
-extern char D_089BBD2C[1];
 void __vec_new(void *, int, int, void (*)(void *));
 extern void __vec_delete(void *, int, int, void *, int, int);
 extern int Number_CountDigits(int);
@@ -49,8 +43,6 @@ extern const char *D_08A2940C;
 extern const char *D_08A29410;
 extern const int D_089BBD58[10];
 extern void Number_DrawEx(const int *, const Pos2 *, const Pos2 *, int, int, int, int, int, int, int, int);
-extern char D_089BBD98[1];
-extern char D_089BBE24[1];
 }
 
 void DungeonHud_Open(void)
@@ -64,12 +56,12 @@ void DungeonHud_Open(void)
     position[1] = 136.0f;
     position[2] = 0.0f;
 
-    TexBank_Load(D_089BBC88, 0x19, 0);
-    TexBank_Load(D_089BBCA4, 0x1C, 0);
-    TexBank_Load(D_089BBCC4, 0x116, 0);
-    LayoutRes_Load(D_089BBCE4, 0x29, (void *)1);
-    LayoutRes_Load(D_089BBD08, 0x2A, (void *)1);
-    ResTable_Add(D_089BBD2C, 0x14);
+    TexBank_Load("interface/dungeon/i_dun.txb", 0x19, 0);
+    TexBank_Load("interface/dungeon/i_chr_dun.txb", 0x1C, 0);
+    TexBank_Load("interface/dungeon/dun_flor.txb", 0x116, 0);
+    LayoutRes_Load("interface/dungeon/i_dun_main.dat", 0x29, (void *)1);
+    LayoutRes_Load("interface/dungeon/i_dun_mass.dat", 0x2A, (void *)1);
+    ResTable_Add("interface/dungeon/i_dun.mob", 0x14);
 
     layout = (void *)LayoutRes_Get(0x29, 1);
     Mob_MoveRootParts((Script *)layout, (const Vec3A *)position);
@@ -582,13 +574,13 @@ struct Part {
 
 void DungeonHud_DrawFloorNumber(DungeonHud *dungeonHud)
 {
-    Part *p = (Part *)LayoutMob_GetPartNamed((Mob *)dungeonHud->statusMob, D_08A2940C);
-    if (p) {
+    Part *part = (Part *)LayoutMob_GetPartNamed((Mob *)dungeonHud->statusMob, D_08A2940C);
+    if (part) {
         LayoutMob_ShowPartNamed((Mob *)dungeonHud->statusMob, (int)D_08A29410, 0);
         int n = g_GameState.area;
         if (n != 0x3B) {
             LayoutMob_ShowPartNamed((Mob *)dungeonHud->statusMob, (int)D_08A29410, 1);
-            LayoutColor c = p->col;
+            LayoutColor c = part->col;
             int v;
             if (n == 0x70 || n == 0x6E || n == 0x49)
                 n = 0;
@@ -596,7 +588,7 @@ void DungeonHud_DrawFloorNumber(DungeonHud *dungeonHud)
                 n = Area_GetFloor(n);
             int d = Number_CountDigits(n);
             Pos2 size(19.0f, 19.0f);
-            Pos2 pos(p->x, p->y);
+            Pos2 pos(part->x, part->y);
             pos.x += size.x * 0.5f + 4.0f;
             int z = d < 2;
             Number_DrawEx(D_089BBD58, &size, &pos, n, d, 0, c.word, 0, 5, z, c.word);
@@ -616,35 +608,35 @@ void DungeonHud_SetupLayout(void *s)
 {
     int p;
     int texId;
-    FileBuf_Load((FileRef *)(((SetupLayoutObj *)s)->file), (int)D_089BBD98);
+    FileBuf_Load((FileRef *)(((SetupLayoutObj *)s)->file), (int)"interface/dungeon/i_dun_sysmsg.bin");
     ((SetupLayoutObj *)s)->statusMob = Mob_CreateOrFail(1, LayoutRes_Get(0x29, 1), -1, 0, 0);
     *((SetupLayoutObj *)s)->statusMob->packs = 0x14;
-    p = Mob_FindPart(((SetupLayoutObj *)s)->statusMob->layout, D_089BBDBC);
+    p = Mob_FindPart(((SetupLayoutObj *)s)->statusMob->layout, "sta_base_svt");
     if (p != -1) {
         Mob_SetPartFrame(((SetupLayoutObj *)s)->statusMob->layout, p, 0x134);
         Mob_SetPartImage(((SetupLayoutObj *)s)->statusMob->layout, p, 0, 0x134000C);
     }
-    p = Mob_FindPart(((SetupLayoutObj *)s)->statusMob->layout, D_089BBDCC);
+    p = Mob_FindPart(((SetupLayoutObj *)s)->statusMob->layout, "sta_base_mst");
     if (p != -1) {
         Mob_SetPartFrame(((SetupLayoutObj *)s)->statusMob->layout, p, 0x134);
         Mob_SetPartImage(((SetupLayoutObj *)s)->statusMob->layout, p, 0, 0x134000C);
     }
-    p = Mob_FindPart(((SetupLayoutObj *)s)->statusMob->layout, D_089BBDDC);
+    p = Mob_FindPart(((SetupLayoutObj *)s)->statusMob->layout, "gauge_base00");
     if (p != -1) {
         Mob_SetPartFrame(((SetupLayoutObj *)s)->statusMob->layout, p, 0x134);
         Mob_SetPartImage(((SetupLayoutObj *)s)->statusMob->layout, p, 0, 0x134000C);
     }
-    p = Mob_FindPart(((SetupLayoutObj *)s)->statusMob->layout, D_089BBDEC);
+    p = Mob_FindPart(((SetupLayoutObj *)s)->statusMob->layout, "gauge_base01");
     if (p != -1) {
         Mob_SetPartFrame(((SetupLayoutObj *)s)->statusMob->layout, p, 0x134);
         Mob_SetPartImage(((SetupLayoutObj *)s)->statusMob->layout, p, 0, 0x134000C);
     }
-    p = Mob_FindPart(((SetupLayoutObj *)s)->statusMob->layout, D_089BBDFC);
+    p = Mob_FindPart(((SetupLayoutObj *)s)->statusMob->layout, "gauge_base02");
     if (p != -1) {
         Mob_SetPartFrame(((SetupLayoutObj *)s)->statusMob->layout, p, 0x134);
         Mob_SetPartImage(((SetupLayoutObj *)s)->statusMob->layout, p, 0, 0x134000C);
     }
-    p = Mob_FindPart(((SetupLayoutObj *)s)->statusMob->layout, D_089BBD48);
+    p = Mob_FindPart(((SetupLayoutObj *)s)->statusMob->layout, "sg_bg");
     if (p != -1) {
         Mob_SetPartFrame(((SetupLayoutObj *)s)->statusMob->layout, p, 0x10);
         Mob_SetPartImage(((SetupLayoutObj *)s)->statusMob->layout, p, 0, 0x10001E);
@@ -667,17 +659,17 @@ void DungeonHud_SetupLayout(void *s)
         texId = 0x1900AE;
         break;
     }
-    p = Mob_FindPart(((SetupLayoutObj *)s)->statusMob->layout, D_089BBE0C);
+    p = Mob_FindPart(((SetupLayoutObj *)s)->statusMob->layout, "svt_name");
     if (texId != -1 && p != -1) {
         Mob_SetPartImage(((SetupLayoutObj *)s)->statusMob->layout, p, 0, texId);
     }
-    p = Mob_FindPart(((SetupLayoutObj *)s)->statusMob->layout, D_089BBE18);
+    p = Mob_FindPart(((SetupLayoutObj *)s)->statusMob->layout, "mst_name");
     if (p != -1) {
         Mob_SetPartImage(((SetupLayoutObj *)s)->statusMob->layout, p, 0, 0x190094);
     }
     ((SetupLayoutObj *)s)->logMob = Mob_CreateOrFail(1, LayoutRes_Get(0x2A, 1), -1, 0, 0);
     *((SetupLayoutObj *)s)->logMob->packs = 0x14;
-    p = Mob_FindPart(((SetupLayoutObj *)s)->logMob->layout, D_089BBE24);
+    p = Mob_FindPart(((SetupLayoutObj *)s)->logMob->layout, "mass_bg");
     if (p != -1) {
         Mob_SetPartFrame(((SetupLayoutObj *)s)->logMob->layout, p, 0x134);
         Mob_SetPartImage(((SetupLayoutObj *)s)->logMob->layout, p, 0, 0x134000C);

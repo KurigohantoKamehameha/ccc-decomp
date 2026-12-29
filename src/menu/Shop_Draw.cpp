@@ -69,17 +69,17 @@ extern "C" int Layout_FindPart(Layout *layout, const char *name);
 void Shop_Draw(void *shopArg)
 {
     S *shop = (S *)shopArg;
-    Layout *l = (Layout *)shop->listLayout;
-    Layout_ShowPart(l, 0x55, 0);
+    Layout *layout = (Layout *)shop->listLayout;
+    Layout_ShowPart(layout, 0x55, 0);
     if (!shop->helpTab) {
         int item = 0;
-        Sub *q = &shop->sub;
-        if (q->cur == 1) {
-            int idx = q->scroll + q->row;
-            if (q->kind == 0) {
-                if (q->f5A == 1) {
+        Sub *sub = &shop->sub;
+        if (sub->cur == 1) {
+            int idx = sub->scroll + sub->row;
+            if (sub->kind == 0) {
+                if (sub->f5A == 1) {
                     int t;
-                    if (q->fC == 0)
+                    if (sub->fC == 0)
                         t = Equip_GetSlot0();
                     else
                         t = Equip_GetSlot1();
@@ -87,27 +87,27 @@ void Shop_Draw(void *shopArg)
                 } else {
                     item = (int)Shop_GetEquipAt((Shop *)shop, idx);
                 }
-            } else if (q->kind == 1) {
+            } else if (sub->kind == 1) {
                 int n = 0;
                 Equip_GetOwned(idx, (const EquipParam **)&item, (int)&n);
             }
             if (Equip_GetSkillName((EquipParam *)item)) {
-                Layout_ShowPart(l, 0x55, 1);
+                Layout_ShowPart(layout, 0x55, 1);
                 const char *name = (const char *)Equip_GetSkillData08((EquipParam *)item);
                 Vec2A pos;
                 pos.x = 0.0f;
                 pos.y = 0.0f;
                 Vec2A *pp = &pos;
-                Layout_GetPartPos(l, Layout_FindPart(l, g_ShopMpNoPart), pp);
+                Layout_GetPartPos(layout, Layout_FindPart(layout, g_ShopMpNoPart), pp);
                 pos.x -= (*(Size2 *)&g_LayoutTextScale).w * 0.5f;
                 pos.y += (*(Size2 *)&g_LayoutTextScale).h * 0.75f;
                 Color c;
-                Color t(Layout_GetPartColorNamed(l, g_ShopMpNoPart));
+                Color t(Layout_GetPartColorNamed(layout, g_ShopMpNoPart));
                 c = t;
                 int v = t.V();
                 memset(g_ShopNumberText, 0, 0x40);
                 sprintf(g_ShopNumberText, s_fmt_02d_3, name);
-                Layout_DrawText(l, &pos, ((Size2 *)&g_LayoutTextScale), g_ShopNumberText, v, 16, 3);
+                Layout_DrawText(layout, &pos, ((Size2 *)&g_LayoutTextScale), g_ShopNumberText, v, 16, 3);
             }
         }
     }
@@ -122,7 +122,7 @@ void Shop_Draw(void *shopArg)
     Shop_DrawConfirm((Shop *)shop);
     FadeRect_Draw((FadeRect *)shop->fade);
     Layout_Draw(shop->layout);
-    Layout_Draw(l);
+    Layout_Draw(layout);
     PopupDialog_Draw((PopupDialog *)shop->dialog);
     ScrollBar_Draw((ScrollBar *)shop->scrollBar);
     MenuIndicator_Draw((Layout *)shop->indicator);

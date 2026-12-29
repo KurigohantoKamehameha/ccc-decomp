@@ -11,13 +11,6 @@
 #include "game/task_globals.h"
 #include "game/tex_bank_funcs.h"
 
-extern "C" {
-extern const char D_089BBF88[1];
-extern const char D_089BBF98[1];
-extern const char D_089BBFAC[1];
-extern const char D_089BBFCC[1];
-}
-
 struct T;
 
 bool AreaTitle_Open(int a)
@@ -51,9 +44,9 @@ void AreaTitle_Update(AreaTitle *areaTitle)
 {
     switch (areaTitle->state) {
     case 0:
-        sprintf(areaTitle->name, D_089BBF88, D_089BBF98, areaTitle->index + 1);
-        if (!LayoutRes_Load(D_089BBFAC, 0x3C, (void *)1) || !ResTable_Add(D_089BBFCC, 0x15) ||
-            !TexBank_Load(areaTitle->name, 0x115, 0)) {
+        sprintf(areaTitle->name, "%sloca_%02d.txb", "interface/dungeon/", areaTitle->index + 1);
+        if (!LayoutRes_Load("interface/dungeon/are_title.dat", 0x3C, (void *)1) ||
+            !ResTable_Add("interface/dungeon/location.mob", 0x15) || !TexBank_Load(areaTitle->name, 0x115, 0)) {
             areaTitle->state = 2;
             break;
         }

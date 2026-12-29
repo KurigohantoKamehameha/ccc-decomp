@@ -27,10 +27,10 @@ void DungeonMenu_DrawSkillList(DungeonMenu *dungeonMenu)
     int first = dungeonMenu->skillRow - dungeonMenu->skillCursor;
     if (dungeonMenu->skillCount != 0) {
         int n = dungeonMenu->skillCount < 7 ? dungeonMenu->skillCount : 7;
-        part = Mob_FindPart(((Mob *)dungeonMenu->mob)->layout, D_089BBAD4);
+        part = Mob_FindPart(((Mob *)dungeonMenu->mob)->layout, "list_no_00");
         if (part == -1)
             return;
-        text = Mob_FindPart(((Mob *)dungeonMenu->mob)->layout, D_089BBB04);
+        text = Mob_FindPart(((Mob *)dungeonMenu->mob)->layout, "icon");
         if (text == -1)
             return;
         c = Mob_GetPartColor(((Mob *)dungeonMenu->mob)->layout, text);
@@ -38,7 +38,7 @@ void DungeonMenu_DrawSkillList(DungeonMenu *dungeonMenu)
         q.x = t.x;
         q.y = t.y;
         int layer = Mob_GetPartPriority(((Mob *)dungeonMenu->mob)->layout, text);
-        text = Mob_FindPart(((Mob *)dungeonMenu->mob)->layout, D_089BBB0C);
+        text = Mob_FindPart(((Mob *)dungeonMenu->mob)->layout, "list_font");
         if (text == -1)
             return;
         Mob_GetPartPos(((Mob *)dungeonMenu->mob)->layout, part, &t);
@@ -47,7 +47,7 @@ void DungeonMenu_DrawSkillList(DungeonMenu *dungeonMenu)
         Vec2A off;
         off.x = 0.0f;
         off.y = 0.0f;
-        LayoutMob_GetPartPosNamed(((Mob *)dungeonMenu->mob), (int)D_089BBAE0, (Vec4 *)&off);
+        LayoutMob_GetPartPosNamed(((Mob *)dungeonMenu->mob), (int)"mp", (Vec4 *)&off);
         for (int i = 0; i < n; i++) {
             int col, col2;
             int idx = first + i;
@@ -86,10 +86,10 @@ void DungeonMenu_DrawSkillList(DungeonMenu *dungeonMenu)
             p.y += 21.0f;
         }
     } else {
-        int e = Mob_FindPart(((Mob *)dungeonMenu->mob)->layout, D_089BBB0C);
+        int e = Mob_FindPart(((Mob *)dungeonMenu->mob)->layout, "list_font");
         if (e != -1)
             DungeonMenu_DrawTextAtPart(
-                dungeonMenu, ((Mob *)dungeonMenu->mob), 0.0f, 0.0f, 15, e, D_089A7898, 0xFFF0F0F0, 16);
+                dungeonMenu, ((Mob *)dungeonMenu->mob), 0.0f, 0.0f, 15, e, "-NO DATA-", 0xFFF0F0F0, 16);
     }
 }
 }

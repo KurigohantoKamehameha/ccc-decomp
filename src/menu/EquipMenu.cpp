@@ -56,13 +56,13 @@ extern const char s_fmt_02d[1];
 bool EquipMenu_Open(int a, int b)
 {
     if (!g_EquipMenu) {
-        struct EquipMenu *r = 0;
+        struct EquipMenu *equipMenu = 0;
         struct EquipMenu *p = (struct EquipMenu *)Mem_New(2832);
         if (p) {
             EquipMenu_Ctor(p, a, b);
-            r = p;
+            equipMenu = p;
         }
-        g_EquipMenu = r;
+        g_EquipMenu = equipMenu;
     }
     return g_EquipMenu != 0;
 }
@@ -85,12 +85,13 @@ int EquipMenu_IsDone(void)
 
 unsigned char EquipMenu_IsReady(void)
 {
-    EquipMenu *t = g_EquipMenu;
-    if (!t)
+    EquipMenu *equipMenu = g_EquipMenu;
+    if (!equipMenu)
         return 0;
-    EquipMenuParams *q = &t->params;
+    EquipMenuParams *params = &equipMenu->params;
     int r = 0;
-    if (EquipMenu_IsState((ScreenState *)((int *)&t->state), EquipMenu_UpdateMain_method) != 0 && q->started == 0)
+    if (EquipMenu_IsState((ScreenState *)((int *)&equipMenu->state), EquipMenu_UpdateMain_method) != 0 &&
+        params->started == 0)
         r = 1;
     return r;
 }
@@ -419,11 +420,11 @@ void EquipMenu_UpdateMain(EquipMenuView *menu)
             Task_SetPhase((ScreenState *)&menu->t, 5);
         } else if (MenuInput_IsTrianglePressed(0)) {
             int se = 7;
-            const Args *a = &menu->t.args;
-            if (a->tab == 0 && Equip_GetSlot0()) {
+            const Args *args = &menu->t.args;
+            if (args->tab == 0 && Equip_GetSlot0()) {
                 Equip_ClearSlot0();
                 se = 5;
-            } else if (a->tab == 1 && Equip_GetSlot1()) {
+            } else if (args->tab == 1 && Equip_GetSlot1()) {
                 Equip_ClearSlot1();
                 se = 5;
             }
@@ -500,14 +501,14 @@ void EquipMenu_UpdateMain(EquipMenuView *menu)
     case 11:
         if (!PopupDialog_IsOpen((PopupDialog *)menu->dialog)) {
             if (MenuInput_IsCirclePressed(-1) == 1) {
-                const Args *a = &menu->t.args;
+                const Args *args = &menu->t.args;
                 EquipEntry items[5];
-                int n = Equip_ListOwned(items, 5, a->page);
+                int n = Equip_ListOwned(items, 5, args->page);
                 int se = 7;
-                if (n > 0 && a->cur < n) {
-                    EquipEntry *it = &items[a->cur];
+                if (n > 0 && args->cur < n) {
+                    EquipEntry *it = &items[args->cur];
                     if (!Equip_IsEquipped(it)) {
-                        if (a->tab == 0) {
+                        if (args->tab == 0) {
                             if (Equip_IsSlot0Locked()) {
                                 void *c = (void *)Chunk_Find(&menu->text, 10);
                                 if (c)
@@ -516,7 +517,7 @@ void EquipMenu_UpdateMain(EquipMenuView *menu)
                                 se = 24;
                                 Task_SetPhase((ScreenState *)&menu->t, 12);
                             }
-                        } else if (a->tab == 1) {
+                        } else if (args->tab == 1) {
                             if (Equip_IsSlot1Locked()) {
                                 void *c = (void *)Chunk_Find(&menu->text, 11);
                                 if (c)
@@ -531,11 +532,11 @@ void EquipMenu_UpdateMain(EquipMenuView *menu)
                 Se_Play(se);
             } else if (MenuInput_IsTrianglePressed(0)) {
                 int se = 7;
-                const Args *a = &menu->t.args;
+                const Args *args = &menu->t.args;
                 EquipEntry items[5];
-                int n = Equip_ListOwned(items, 5, a->page);
-                if (n > 0 && a->cur < n) {
-                    EquipEntry *it = &items[a->cur];
+                int n = Equip_ListOwned(items, 5, args->page);
+                if (n > 0 && args->cur < n) {
+                    EquipEntry *it = &items[args->cur];
                     int e0 = Equip_GetSlot0();
                     int e1 = Equip_GetSlot1();
                     if (Equip_IsSame((EquipParam *)it, (int *)e0)) {
@@ -657,8 +658,8 @@ void EquipMenu_DrawDetail(EquipMenu *equipMenu, EquipParam *equipParam)
     Surface_SetResource(&equipMenu->skillIcons[1], b);
     if (ok) {
         for (int i = 0; i < 2; i++) {
-            Surface *p = &equipMenu->effectIcons[i];
-            p->flags &= ~g_SurfaceHidden;
+            Surface *surface = &equipMenu->effectIcons[i];
+            surface->flags &= ~g_SurfaceHidden;
         }
         int c = -1, d = -1;
         Equip_GetEffectIcons(equipParam, equipMenu->helpTab, &c, &d);
@@ -709,8 +710,8 @@ void EquipMenu_DrawDetail(EquipMenu *equipMenu, EquipParam *equipParam)
             Layout_ShowPart(&equipMenu->layout, 0x2A, false);
     } else {
         for (int i = 0; i < 2; i++) {
-            Surface *p = &equipMenu->effectIcons[i];
-            p->flags |= g_SurfaceHidden;
+            Surface *surface = &equipMenu->effectIcons[i];
+            surface->flags |= g_SurfaceHidden;
         }
         Layout_ShowPart(&equipMenu->layout, 0x2A, false);
     }

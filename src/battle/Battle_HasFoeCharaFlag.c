@@ -17,9 +17,9 @@ struct Sub {
 
 struct X *CharaFlag_Find(int);
 
-int Battle_HasFoeCharaFlag(struct Battle *o)
+int Battle_HasFoeCharaFlag(struct Battle *battle)
 {
-    struct Sub *s = ((struct Sub *)&o->units);
+    struct Sub *s = ((struct Sub *)&battle->units);
     struct X *x;
     if (!s->foe)
         return 0;

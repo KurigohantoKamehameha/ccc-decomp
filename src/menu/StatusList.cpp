@@ -68,32 +68,32 @@ void StatusList_RemoveByKey(int arg0)
 
 FieldStatus *StatusList_Add(int a, int id, int c, int d)
 {
-    FieldStatus *e = 0;
-    DListNode *n;
-    for (n = g_StatusList.next; n != &g_StatusList; n = n->next) {
-        if (!n)
+    FieldStatus *fieldStatus = 0;
+    DListNode *node;
+    for (node = g_StatusList.next; node != &g_StatusList; node = node->next) {
+        if (!node)
             break;
-        if (((FieldStatus *)n->data)->kind == id) {
-            e = (FieldStatus *)n->data;
+        if (((FieldStatus *)node->data)->kind == id) {
+            fieldStatus = (FieldStatus *)node->data;
             break;
         }
     }
-    if (!e) {
-        e = (FieldStatus *)FixedPool_Take((void *)g_StatusPool);
-        if (e) {
-            DList_Init(&e->node);
-            e->node.data = e;
-            DList_InsertBefore(&g_StatusList, &e->node);
+    if (!fieldStatus) {
+        fieldStatus = (FieldStatus *)FixedPool_Take((void *)g_StatusPool);
+        if (fieldStatus) {
+            DList_Init(&fieldStatus->node);
+            fieldStatus->node.data = fieldStatus;
+            DList_InsertBefore(&g_StatusList, &fieldStatus->node);
         }
     }
-    if (e) {
-        e->kind = id;
-        e->flags = d;
-        e->count = c;
-        e->timer = 0;
-        e->charaMsg = a;
+    if (fieldStatus) {
+        fieldStatus->kind = id;
+        fieldStatus->flags = d;
+        fieldStatus->count = c;
+        fieldStatus->timer = 0;
+        fieldStatus->charaMsg = a;
     }
-    return e;
+    return fieldStatus;
 }
 
 inline void *inline_fn()
@@ -158,24 +158,24 @@ inline void Se(int id, bool f = false)
 
 inline void HitB(int dmg, int col)
 {
-    Actor *b = Actor_FindByKind(1);
-    if (b) {
-        Chara_AddHp(b, -dmg);
-        if (Chara_GetHp(b) <= 0)
-            Chara_SetHp(b, 1);
-        Chara_AddMp(b, -dmg);
-        Actor_StartTint(b, 2, col, 0xFF969696, 0x18);
+    Actor *actor = Actor_FindByKind(1);
+    if (actor) {
+        Chara_AddHp(actor, -dmg);
+        if (Chara_GetHp(actor) <= 0)
+            Chara_SetHp(actor, 1);
+        Chara_AddMp(actor, -dmg);
+        Actor_StartTint(actor, 2, col, 0xFF969696, 0x18);
     }
 }
 
-inline void HitA(Actor *a, int dmg, int col)
+inline void HitA(Actor *actor, int dmg, int col)
 {
-    Chara_AddMp(a, -dmg);
-    Vec3WA p = a->position;
+    Chara_AddMp(actor, -dmg);
+    Vec3WA p = actor->position;
     p.y += 0.35;
-    DungeonDamage_Show(&a->position, -dmg, -1, 0, 0);
+    DungeonDamage_Show(&actor->position, -dmg, -1, 0, 0);
     Se(0x50);
-    Actor_StartTint(a, 2, col, 0xFF969696, 0x18);
+    Actor_StartTint(actor, 2, col, 0xFF969696, 0x18);
 }
 
 void StatusList_Update(void)
@@ -184,74 +184,74 @@ void StatusList_Update(void)
         return;
     DListNode *next;
     for (DListNode *it = g_StatusList.next; it != &g_StatusList; it = next) {
-        FieldStatus *t = (FieldStatus *)it->data;
+        FieldStatus *fieldStatus = (FieldStatus *)it->data;
         next = it->next;
-        switch (t->kind) {
+        switch (fieldStatus->kind) {
         case 3:
         case 110:
         case 111:
         case 112:
-            if (++t->timer == 120) {
+            if (++fieldStatus->timer == 120) {
                 int dmg = 0;
                 int col = 0;
-                Actor *a = Actor_FindByKind(0);
-                if (t->kind == 3) {
+                Actor *actor = Actor_FindByKind(0);
+                if (fieldStatus->kind == 3) {
                     float *x = (float *)BgField_GetPoisonRate();
                     if (x) {
-                        if (a) {
-                            dmg = (int)((float)Chara_GetMaxMp(a) * (*x / 100.0f));
+                        if (actor) {
+                            dmg = (int)((float)Chara_GetMaxMp(actor) * (*x / 100.0f));
                             col = 0xFF2020FF;
-                            HitA(a, dmg, col);
+                            HitA(actor, dmg, col);
                         }
                         HitB(dmg, col);
-                        t->timer = 0;
+                        fieldStatus->timer = 0;
                         break;
                     }
-                } else if (t->kind == 111) {
+                } else if (fieldStatus->kind == 111) {
                     dmg = 1;
                     col = 0xFF2020FF;
-                } else if (t->kind == 110) {
+                } else if (fieldStatus->kind == 110) {
                     dmg = 1;
                     col = 0xFFFFFF20;
-                } else if (t->kind == 112) {
+                } else if (fieldStatus->kind == 112) {
                     dmg = 10;
                     col = 0xFF2020FF;
                 }
-                if (a)
-                    HitA(a, dmg, col);
+                if (actor)
+                    HitA(actor, dmg, col);
                 HitB(dmg, col);
-                t->timer = 0;
+                fieldStatus->timer = 0;
             }
-            if (t->count != -1 && --t->count <= 0) {
+            if (fieldStatus->count != -1 && --fieldStatus->count <= 0) {
                 FieldTrap_ClearPoisonOn();
-                StatusList_Remove((int)t);
+                StatusList_Remove((int)fieldStatus);
             }
             break;
         case 4:
-            if (++t->timer == 120) {
-                Actor *a = Actor_FindByKind(0);
-                if (a) {
+            if (++fieldStatus->timer == 120) {
+                Actor *actor = Actor_FindByKind(0);
+                if (actor) {
                     int id = 0x22C3000;
                     Se(0x210);
-                    Vec3WA *q = &a->position;
-                    FieldEffect_SpawnAt(id, q);
-                    FieldEffect_SpawnAt(0x200005A, q);
-                    a->safeTime = 0x3C;
-                    a->stateFlags |= 0x20;
-                    a->reactions |= 0x400;
-                    t->timer = 0;
+                    Vec3WA *position = &actor->position;
+                    FieldEffect_SpawnAt(id, position);
+                    FieldEffect_SpawnAt(0x200005A, position);
+                    actor->safeTime = 0x3C;
+                    actor->stateFlags |= 0x20;
+                    actor->reactions |= 0x400;
+                    fieldStatus->timer = 0;
                 }
             }
-            if (t->count != -1 && --t->count <= 0) {
+            if (fieldStatus->count != -1 && --fieldStatus->count <= 0) {
                 FieldTrap_ClearStanOn();
-                StatusList_Remove((int)t);
+                StatusList_Remove((int)fieldStatus);
             }
             break;
         default:
-            if (t->count != -1 && --t->count <= 0) {
+            if (fieldStatus->count != -1 && --fieldStatus->count <= 0) {
                 Se(0x6D);
-                DungeonHud_PushCharaMsg(t->charaMsg);
-                StatusList_Remove((int)t);
+                DungeonHud_PushCharaMsg(fieldStatus->charaMsg);
+                StatusList_Remove((int)fieldStatus);
             }
             break;
         }

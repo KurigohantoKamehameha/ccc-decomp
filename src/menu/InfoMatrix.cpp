@@ -1278,9 +1278,9 @@ struct Sub {
     int chara;
 };
 
-inline void Play(Layout *l, int m)
+inline void Play(Layout *layout, int m)
 {
-    Layout_PlayMotion(l, m, 1, 0);
+    Layout_PlayMotion(layout, m, 1, 0);
 }
 
 void InfoMatrix_PlayPanelMotion(InfoMatrix *matrix, int step)
@@ -1367,10 +1367,10 @@ void InfoMatrix_PlayPanelMotion(InfoMatrix *matrix, int step)
 
 struct Groups;
 
-inline bool Any(Groups *g, const int *t, int n, int idx)
+inline bool Any(Groups *groups, const int *t, int n, int idx)
 {
     for (int i = 0; i < n; i++)
-        if (InfoMatrixEx_SelectAvailableGroup((MenuGroups *)g, t[i], idx))
+        if (InfoMatrixEx_SelectAvailableGroup((MenuGroups *)groups, t[i], idx))
             return true;
     return false;
 }

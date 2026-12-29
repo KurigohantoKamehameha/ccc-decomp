@@ -68,18 +68,18 @@ void ActorMgr_CollideActors(void)
         return;
     if (Event_IsActive())
         return;
-    ActorLink *n;
+    ActorLink *link;
     ActorLink *h;
     int i;
     for (i = 0; i < 4; i++) {
         h = &g_ActorMgr[i].node;
-        for (n = h->next; n != h; n = n->next)
-            n->actor->stateFlags &= ~ACTOR_STATE_PUSHED;
+        for (link = h->next; link != h; link = link->next)
+            link->actor->stateFlags &= ~ACTOR_STATE_PUSHED;
     }
     for (i = 0; i < 4; i++) {
         h = &g_ActorMgr[i].node;
-        for (n = h->next; n != h; n = n->next) {
-            Actor *first = n->actor;
+        for (link = h->next; link != h; link = link->next) {
+            Actor *first = link->actor;
             if (!(first->stateFlags & ACTOR_STATE_NEAR_CAMERA) && !(first->flags & ACTOR_ALWAYS_ACTIVE) &&
                 first->fadeStep == 5)
                 continue;
@@ -92,9 +92,9 @@ void ActorMgr_CollideActors(void)
             if (first->nextHidden)
                 continue;
             for (int j = i; j < 4; j++) {
-                ActorLink *k = &g_ActorMgr[j].node;
-                for (ActorLink *m = k->next; m != k; m = m->next) {
-                    Actor *second = m->actor;
+                ActorLink *link = &g_ActorMgr[j].node;
+                for (ActorLink *next = link->next; next != link; next = next->next) {
+                    Actor *second = next->actor;
                     if (first == second)
                         continue;
                     if (second->stateFlags & (ACTOR_STATE_DISABLED | ACTOR_STATE_INVISIBLE))
@@ -151,10 +151,10 @@ void ActorMgr_CollideActors(void)
                     if (second->actionFlags & 8)
                         continue;
                     if (second->scriptEntry != -1 && first->kind == 0) {
-                        Script *s = (Script *)Field_GetScript();
-                        if (s) {
-                            Script_PrepareSub(s, second->scriptEntry);
-                            Script_RunAt(s, s->pc);
+                        Script *script = (Script *)Field_GetScript();
+                        if (script) {
+                            Script_PrepareSub(script, second->scriptEntry);
+                            Script_RunAt(script, script->pc);
                         }
                     }
                     float wa = first->settings->pushWeight, wb = second->settings->pushWeight;

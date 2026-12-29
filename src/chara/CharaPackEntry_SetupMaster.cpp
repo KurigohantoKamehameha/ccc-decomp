@@ -20,9 +20,9 @@ struct Pt {
 
 void *Chara_GetSlot(int);
 
-inline void *Slot(CharaPackInfo *s)
+inline void *Slot(CharaPackInfo *info)
 {
-    return Chara_GetSlot(s->secondaryId);
+    return Chara_GetSlot(info->secondaryId);
 }
 
 inline void Set(Pos3W *p, float x, float y, float z)
@@ -39,9 +39,9 @@ inline void Set2(Pos3W &p, const float &x, const float &y, const float &z)
     p.z = z;
 }
 
-inline void CopySlot(CharaPackInfo *s, void *d)
+inline void CopySlot(CharaPackInfo *info, void *d)
 {
-    void *q = Chara_GetSlot(s->secondaryId);
+    void *q = Chara_GetSlot(info->secondaryId);
     memcpy(d, q, 0x20);
 }
 
@@ -82,18 +82,18 @@ void CharaPackEntry_SetupMaster(CharaPackInfo *info)
     if (info->rotationDirty)
         Actor_SetRotationVec((Actor *)info->obj, (Vec3W *)&info->rotation);
     if (info->role == 0) {
-        Actor *o = Actor_FindByKind(1);
-        if (o) {
-            o->leader = ((Actor *)info->obj);
-            ((Actor *)info->obj)->partner = o;
-            o->flags |= ACTOR_IS_PARTNER;
+        Actor *actor = Actor_FindByKind(1);
+        if (actor) {
+            actor->leader = ((Actor *)info->obj);
+            ((Actor *)info->obj)->partner = actor;
+            actor->flags |= ACTOR_IS_PARTNER;
         }
     } else if (info->role == 2) {
-        Actor *o = Actor_FindByKind(3);
-        if (o) {
-            o->leader = ((Actor *)info->obj);
-            ((Actor *)info->obj)->partner = o;
-            o->flags |= ACTOR_IS_PARTNER;
+        Actor *actor = Actor_FindByKind(3);
+        if (actor) {
+            actor->leader = ((Actor *)info->obj);
+            ((Actor *)info->obj)->partner = actor;
+            actor->flags |= ACTOR_IS_PARTNER;
         }
     }
     Actor_SyncLookAt((Actor *)info->obj);

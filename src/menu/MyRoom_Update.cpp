@@ -67,33 +67,33 @@ extern const ScreenStateFunc MyRoom_UpdateSelect_method;
 extern const ScreenStateFunc MyRoom_StartOpen_method;
 }
 
-inline void HideAll(MyRoom *o)
+inline void HideAll(MyRoom *myRoom)
 {
     for (unsigned int i = 0; i < 6; i++) {
-        Layout_ShowPartNamed((Layout *)o->layout, ((Names *)D_089BCF78)[i].n[0], 0);
-        Layout_ShowPartNamed((Layout *)o->layout, ((Names *)D_089BCF78)[i].n[1], 0);
-        Layout_ShowPartNamed((Layout *)o->layout, ((Names *)D_089BCF78)[i].n[2], 0);
+        Layout_ShowPartNamed((Layout *)myRoom->layout, ((Names *)D_089BCF78)[i].n[0], 0);
+        Layout_ShowPartNamed((Layout *)myRoom->layout, ((Names *)D_089BCF78)[i].n[1], 0);
+        Layout_ShowPartNamed((Layout *)myRoom->layout, ((Names *)D_089BCF78)[i].n[2], 0);
     }
 }
 
-inline void Show(MyRoom *o, const char *n, const Vec2WAView &p)
+inline void Show(MyRoom *myRoom, const char *n, const Vec2WAView &p)
 {
-    Layout_ShowPartNamed((Layout *)o->layout, n, 1);
-    Layout_SetPartOffsetNamed((Layout *)o->layout, n, (const Vec2 *)&p);
+    Layout_ShowPartNamed((Layout *)myRoom->layout, n, 1);
+    Layout_SetPartOffsetNamed((Layout *)myRoom->layout, n, (const Vec2 *)&p);
 }
 
-template <int N> inline void ShowList(MyRoom *o, List<N> &l)
+template <int N> inline void ShowList(MyRoom *myRoom, List<N> &l)
 {
-    Item *b = l.items;
+    Item *item = l.items;
     for (int i = 0; i < l.count; i++) {
-        Item *it = &b[i];
+        Item *it = &item[i];
         Vec2WAView p(0.0f, it->offsetY);
-        Layout_ShowPartNamed((Layout *)o->layout, it->name[0], 1);
-        Layout_SetPartOffsetNamed((Layout *)o->layout, it->name[0], (const Vec2 *)&p);
-        Layout_ShowPartNamed((Layout *)o->layout, it->name[1], 1);
-        Layout_SetPartOffsetNamed((Layout *)o->layout, it->name[1], (const Vec2 *)&p);
-        Layout_ShowPartNamed((Layout *)o->layout, it->name[2], 1);
-        Layout_SetPartOffsetNamed((Layout *)o->layout, it->name[2], (const Vec2 *)&p);
+        Layout_ShowPartNamed((Layout *)myRoom->layout, it->name[0], 1);
+        Layout_SetPartOffsetNamed((Layout *)myRoom->layout, it->name[0], (const Vec2 *)&p);
+        Layout_ShowPartNamed((Layout *)myRoom->layout, it->name[1], 1);
+        Layout_SetPartOffsetNamed((Layout *)myRoom->layout, it->name[1], (const Vec2 *)&p);
+        Layout_ShowPartNamed((Layout *)myRoom->layout, it->name[2], 1);
+        Layout_SetPartOffsetNamed((Layout *)myRoom->layout, it->name[2], (const Vec2 *)&p);
     }
 }
 
@@ -107,13 +107,13 @@ void MyRoom_Update(MyRoom *myRoom)
         MyRoom_IsState((ScreenState *)myRoom->seq, MyRoom_StartOpen_method)) {
         if (myRoom->glassPickerActive == 1) {
             Vec2WAView p(off.c * 145.0f, off.d * 21.0f);
-            Layout_SetPartOffsetNamed((Layout *)myRoom->layout, ((const char *)D_089BD0C8), (const Vec2 *)&p);
+            Layout_SetPartOffsetNamed((Layout *)myRoom->layout, ("list_add"), (const Vec2 *)&p);
         } else if (myRoom->legPickerActive == 1) {
             Vec2WAView p(off.e * 145.0f, off.f * 21.0f);
-            Layout_SetPartOffsetNamed((Layout *)myRoom->layout, ((const char *)D_089BD0C8), (const Vec2 *)&p);
+            Layout_SetPartOffsetNamed((Layout *)myRoom->layout, ("list_add"), (const Vec2 *)&p);
         } else {
             Vec2WAView p(0.0f, off.a * 21.0f);
-            Layout_SetPartOffsetNamed((Layout *)myRoom->layout, ((const char *)D_089BD0C8), (const Vec2 *)&p);
+            Layout_SetPartOffsetNamed((Layout *)myRoom->layout, ("list_add"), (const Vec2 *)&p);
         }
         for (unsigned int i = 0; i < 6; i++) {
             Layout_ShowPartNamed((Layout *)myRoom->layout, ((Names *)D_089BCF78)[i].n[0], 1);

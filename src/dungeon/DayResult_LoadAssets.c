@@ -10,9 +10,6 @@
 #include "game/tex_bank_funcs.h"
 #include "game/day_result_globals.h"
 
-extern char D_089BC508[1];
-extern char D_089BC530[1];
-extern char D_089BC554[1];
 int LayoutScript_SetLayer();
 
 void DayResult_LoadAssets(void)
@@ -26,9 +23,9 @@ void DayResult_LoadAssets(void)
     local_20[0] = 240.0;
     local_20[1] = 136.0;
     local_20[2] = 0.0;
-    TexBank_Load(D_089BC508, 0x11b, 0);
-    LayoutRes_Load(D_089BC530, 0x36, (void *)0x1);
-    ResTable_Add(D_089BC554, 0x17);
+    TexBank_Load("interface/dayresult/day_result00.txb", 0x11b, 0);
+    LayoutRes_Load("interface/dayresult/dayresult.dat", 0x36, (void *)0x1);
+    ResTable_Add("interface/dayresult/0000.mob", 0x17);
     iVar1 = LayoutRes_Get(0x36, 1);
     Mob_MoveRootParts(iVar1, local_20);
     pvVar2 = (void *)LayoutRes_Get(0x36, 1);

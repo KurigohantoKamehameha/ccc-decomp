@@ -27,18 +27,18 @@ void Layout_SetPartOffsetNamed(Layout *, const char *, Vec2Zero *);
 void Layout_ShowPartNamed(Layout *, const char *, int);
 void Layout_DrawText(Layout *, Vec2Zero *, Vec2 *, char *, int, int, int);
 
-inline int At(NameEntry *s)
+inline int At(NameEntry *entry)
 {
-    int x = s->column;
-    int y = s->tab;
-    return y * 20 + x + s->kanjiScroll * 20;
+    int x = entry->column;
+    int y = entry->tab;
+    return y * 20 + x + entry->kanjiScroll * 20;
 }
 
-inline int Sel(NameEntry *s)
+inline int Sel(NameEntry *entry)
 {
     int n = -1;
-    if (s->column > 0)
-        n = At(s);
+    if (entry->column > 0)
+        n = At(entry);
     return n;
 }
 

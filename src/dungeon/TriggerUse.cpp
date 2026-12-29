@@ -17,16 +17,6 @@
 #include "game/trigger_use_funcs.h"
 #include "game/trigger_use_globals.h"
 
-extern "C" {
-extern char D_089BC270[1];
-extern char D_089BC280[1];
-extern char D_089BC2A8[1];
-extern char D_089BC2D0[1];
-extern char D_089BC2F0[1];
-extern char D_089BC300[1];
-extern char D_089BC310[];
-}
-
 void TriggerUse_Open(void)
 {
     if (g_TriggerUse != 0) {
@@ -74,7 +64,7 @@ void TriggerUse_RequestPack(TriggerUse *triggerUse)
     triggerUse->state = 0;
     triggerUse->step = 10;
     LoadScreen_SetMode(0);
-    Pak_Request(D_089BC270, 0, -1, 0, 0);
+    Pak_Request("pack/triggeruse", 0, -1, 0, 0);
 }
 
 void TriggerUse_LoadAssets(TriggerUse *triggerUse)
@@ -84,21 +74,21 @@ void TriggerUse_LoadAssets(TriggerUse *triggerUse)
     v[0] = 240.0f;
     v[1] = 136.0f;
     v[2] = 0.0f;
-    TexBank_Load(D_089BC280, 0x107, 0);
-    LayoutRes_Load(D_089BC2A8, 0x48, (void *)1);
-    ResTable_Add(D_089BC2D0, 0x20);
+    TexBank_Load("interface/triggeruse/trigger_use.txb", 0x107, 0);
+    LayoutRes_Load("interface/triggeruse/trigger_all_00.dat", 0x48, (void *)1);
+    ResTable_Add("interface/triggeruse/0000.mob", 0x20);
     Sound_LoadBank((Sound *)g_Sound, 0xD4);
     Mob_MoveRootParts(LayoutRes_Get(0x48, 1), (const Vec3A *)v);
     Mob_SetFrame(LayoutRes_Get(0x48, 1), 0x107);
     Mob_SetPriority(LayoutRes_Get(0x48, 1), 0xB);
     triggerUse->mob = Mob_CreateOrFail(1, LayoutRes_Get(0x48, 1), -1, 0, 0);
     *((struct Mob *)triggerUse->mob)->packs = 0x20;
-    k = Mob_FindPart(((struct Mob *)triggerUse->mob)->layout, D_089BC2F0);
+    k = Mob_FindPart(((struct Mob *)triggerUse->mob)->layout, "shar_32x32_00");
     if (k != -1) {
         Mob_SetPartFrame(((struct Mob *)triggerUse->mob)->layout, k, 0x134);
         Mob_SetPartImage(((struct Mob *)triggerUse->mob)->layout, k, 0, 0x134000C);
     }
-    k = Mob_FindPart(((struct Mob *)triggerUse->mob)->layout, D_089BC300);
+    k = Mob_FindPart(((struct Mob *)triggerUse->mob)->layout, "shar_32x32_01");
     if (k != -1) {
         Mob_SetPartFrame(((struct Mob *)triggerUse->mob)->layout, k, 0x134);
         Mob_SetPartImage(((struct Mob *)triggerUse->mob)->layout, k, 0, 0x134000C);
@@ -115,7 +105,7 @@ void TriggerUse_ReleasePack(TriggerUse *triggerUse)
     if (!(((int)triggerUse->mob) == 0)) {
         Mob_Delete((Mob *)triggerUse->mob);
     }
-    Pak_Release((int)(&D_089BC310));
+    Pak_Release((int)("pack/triggeruse.pak"));
 }
 
 void TriggerUse_Update(TriggerUse *triggerUse)

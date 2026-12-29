@@ -30,80 +30,80 @@ static inline void PlayVoice(int id)
     Sound_PlayVoice(g_Sound, id, 1, z, 0, 0x7F);
 }
 
-void Poem_Update(Poem *o)
+void Poem_Update(Poem *poem)
 {
-    switch (o->phase) {
+    switch (poem->phase) {
     case 0:
-        o->startEffect = EffectSystem_Create(0x203203C, 1);
-        if (((Effect *)o->startEffect)) {
-            ((Effect *)o->startEffect)->flags |= 0x4000;
+        poem->startEffect = EffectSystem_Create(0x203203C, 1);
+        if (((Effect *)poem->startEffect)) {
+            ((Effect *)poem->startEffect)->flags |= 0x4000;
         }
         Se_Play(0x21F);
-        o->phase++;
+        poem->phase++;
         break;
     case 1:
-        if (((Effect *)o->startEffect)) {
-            if (!EffectSystem_IsAlive((int)((Effect *)o->startEffect))) {
-                o->startEffect = 0;
-                o->phase++;
+        if (((Effect *)poem->startEffect)) {
+            if (!EffectSystem_IsAlive((int)((Effect *)poem->startEffect))) {
+                poem->startEffect = 0;
+                poem->phase++;
             }
         } else {
-            o->phase++;
+            poem->phase++;
         }
         break;
     case 2:
-        Layout_PlayMotion(&o->title, 0, 1, 0);
-        Layout_ClearFlags(&o->title, g_LayoutHidden);
-        o->phase++;
+        Layout_PlayMotion(&poem->title, 0, 1, 0);
+        Layout_ClearFlags(&poem->title, g_LayoutHidden);
+        poem->phase++;
         break;
     case 3:
-        if (Layout_IsMotionStop(&o->title)) {
-            Layout_SetFlags(&o->title, g_LayoutHidden);
-            o->phase++;
+        if (Layout_IsMotionStop(&poem->title)) {
+            Layout_SetFlags(&poem->title, g_LayoutHidden);
+            poem->phase++;
         }
         break;
     case 4:
-        Layout_PlayMotion(&o->poem, 0, 1, 0);
-        Layout_ClearFlags(&o->poem, g_LayoutHidden);
-        EffectFollow_SetTarget((int)o->lightSource);
-        o->phase++;
+        Layout_PlayMotion(&poem->poem, 0, 1, 0);
+        Layout_ClearFlags(&poem->poem, g_LayoutHidden);
+        EffectFollow_SetTarget((int)poem->lightSource);
+        poem->phase++;
         break;
     case 5: {
-        Seq *seq = &D_089BD460[o->kind];
-        Step *st = &seq->steps[o->step];
+        Seq *seq = &D_089BD460[poem->kind];
+        Step *st = &seq->steps[poem->step];
         int voice = st->voice;
         int motion = st->motion;
         int delay = seq->delay;
         if (voice < 0) {
-            Layout_PlayMotion(&o->poem, motion, 1, 0);
-            o->phase = 7;
-        } else if (o->step < o->count) {
-            o->voice = voice;
-            o->delay = delay;
-            if (o->delay <= 0)
+            Layout_PlayMotion(&poem->poem, motion, 1, 0);
+            poem->phase = 7;
+        } else if (poem->step < poem->count) {
+            poem->voice = voice;
+            poem->delay = delay;
+            if (poem->delay <= 0)
                 PlayVoice(voice);
-            Layout_PlayMotion(&o->poem, motion, 1, 0);
-            o->step++;
-            o->phase = 6;
+            Layout_PlayMotion(&poem->poem, motion, 1, 0);
+            poem->step++;
+            poem->phase = 6;
         }
-        Poem_UpdateLight(o);
+        Poem_UpdateLight(poem);
         break;
     }
     case 6:
-        if (--o->delay == 0) {
-            o->delay = -1;
-            PlayVoice(o->voice);
-        } else if (!Sound_IsStreamPlaying((Sound *)g_Sound, 1) && Layout_IsMotionStop(&o->poem)) {
-            o->phase = 5;
+        if (--poem->delay == 0) {
+            poem->delay = -1;
+            PlayVoice(poem->voice);
+        } else if (!Sound_IsStreamPlaying((Sound *)g_Sound, 1) && Layout_IsMotionStop(&poem->poem)) {
+            poem->phase = 5;
         }
-        Poem_UpdateLight(o);
+        Poem_UpdateLight(poem);
         break;
     case 7:
-        if (Layout_IsMotionStop(&o->poem)) {
-            Layout_SetFlags(&o->poem, g_LayoutHidden);
-            o->phase = 8;
+        if (Layout_IsMotionStop(&poem->poem)) {
+            Layout_SetFlags(&poem->poem, g_LayoutHidden);
+            poem->phase = 8;
         } else {
-            Poem_UpdateLight(o);
+            Poem_UpdateLight(poem);
         }
         break;
     case 8:
@@ -111,8 +111,8 @@ void Poem_Update(Poem *o)
         Poem_Detach();
         return;
     }
-    FadeRect_Update((Rect *)o->fade);
-    Layout_Update(&o->title);
-    Layout_Update(&o->poem);
+    FadeRect_Update((Rect *)poem->fade);
+    Layout_Update(&poem->title);
+    Layout_Update(&poem->poem);
 }
 }

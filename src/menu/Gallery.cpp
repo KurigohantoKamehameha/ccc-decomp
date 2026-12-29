@@ -49,13 +49,13 @@ extern const char s_movie_demo_02d_pmf[1], s_s_pak[1];
 bool Gallery_Open(void)
 {
     if (!g_Gallery) {
-        struct GalleryScreen *r = 0;
+        struct GalleryScreen *gallery = 0;
         struct GalleryScreen *p = (struct GalleryScreen *)Mem_New(0x1E0);
         if (p) {
             Gallery_Ctor(p);
-            r = p;
+            gallery = p;
         }
-        g_Gallery = r;
+        g_Gallery = gallery;
     }
     return g_Gallery != 0;
 }
@@ -159,17 +159,17 @@ extern const ScreenStateFunc Gallery_UpdateOpen_method;
 
 void Gallery_LoadAssets(char *s)
 {
-    Assets *a = ((Assets *)&g_GalleryText);
+    Assets *assets = ((Assets *)&g_GalleryText);
     ((Assets *)&g_GalleryText)->a = 0;
-    a->b = 0;
+    assets->b = 0;
     int loaded = (int)LayoutRes_Load(s_interface_gallery_gallery_data_dat, 0x448, (void *)1);
     void *task = s + 0x100;
     if (!loaded || !ResTable_Add(s_interface_gallery_gallery_mot_mob, 0x447) ||
         !TexBank_Load(s_interface_gallery_gallery_tex_txb, 0x2EE, 0))
         Gallery_SetState((ScreenState *)task, Gallery_Unload_method, 0);
-    if (!FileRef_Load((int)s_interface_gallery_msg_bin, (FileRef *)&a->a, (int)&a->b))
+    if (!FileRef_Load((int)s_interface_gallery_msg_bin, (FileRef *)&assets->a, (int)&assets->b))
         Gallery_SetState((ScreenState *)task, Gallery_Unload_method, 0);
-    FileRef_Set((PopupDialog *)(s + 0x1C4), (int)(((Assets *)&g_GalleryText)->a), (int)a->b);
+    FileRef_Set((PopupDialog *)(s + 0x1C4), (int)(((Assets *)&g_GalleryText)->a), (int)assets->b);
     Gallery_SetState((ScreenState *)task, Gallery_UpdateOpen_method, 0);
 }
 
@@ -508,7 +508,7 @@ void Gallery_SetPage(GalleryScreen *gallery, int page)
     }
 }
 
-int Gallery_GetPageTable(GalleryScreen *galleryScreen, int kind, GalleryPart **list, int *count)
+int Gallery_GetPageTable(GalleryScreen *gallery, int kind, GalleryPart **list, int *count)
 {
     switch (kind) {
     case 0:
@@ -578,9 +578,9 @@ int Gallery_GetEntryPath(int p0, int arg1, int arg2)
     return r0->path;
 }
 
-int Gallery_IsEntryUnlocked(GalleryScreen *galleryScreen, int b, int idx)
+int Gallery_IsEntryUnlocked(GalleryScreen *gallery, int b, int idx)
 {
-    return Gallery_CheckEntryFlags((unsigned int)galleryScreen, Gallery_GetEntry((int)galleryScreen, b, idx));
+    return Gallery_CheckEntryFlags((unsigned int)gallery, Gallery_GetEntry((int)gallery, b, idx));
 }
 
 unsigned int Gallery_CheckEntryFlags(unsigned int param_1, int param_2)
@@ -606,11 +606,11 @@ unsigned int Gallery_CheckEntryFlags(unsigned int param_1, int param_2)
     return 0;
 }
 
-unsigned int Gallery_IsEntryAlwaysShown(GalleryScreen *galleryScreen, int arg1, int arg2)
+unsigned int Gallery_IsEntryAlwaysShown(GalleryScreen *gallery, int arg1, int arg2)
 {
     int iVar1;
 
-    iVar1 = Gallery_GetEntry((int)galleryScreen, arg1, arg2);
+    iVar1 = Gallery_GetEntry((int)gallery, arg1, arg2);
     if (((iVar1 == 0) || (*(int *)(iVar1 + 8) == 0)) || (*(int *)(*(int *)(iVar1 + 8) + 4) != 0x2ee002b)) {
         return 0;
     }
@@ -685,15 +685,15 @@ void Gallery_UpdateView(void *s)
         break;
     case 1:
         if (Layout_IsMotionStop((Layout *)(((S *)s)->l50)) && Pak_PendingCount() == 0) {
-            Rec *r = (Rec *)Gallery_GetEntry((int)((S *)s), cur->e, cur->a * 2 + cur->b);
-            if (r) {
-                for (int i = 0; i < r->count; i++) {
-                    const char *path = r->list[i].path;
-                    if (path && Flag_Get(r->list[i].flag)) {
-                        int tex = r->list[i].tex;
+            Rec *record = (Rec *)Gallery_GetEntry((int)((S *)s), cur->e, cur->a * 2 + cur->b);
+            if (record) {
+                for (int i = 0; i < record->count; i++) {
+                    const char *path = record->list[i].path;
+                    if (path && Flag_Get(record->list[i].flag)) {
+                        int tex = record->list[i].tex;
                         if (TexBank_Load((char *)path, tex, 0)) {
                             tex <<= 16;
-                            GalleryTexList_Add((GalleryTexList *)(&((S *)s)->tex), tex, r->list[i].kind);
+                            GalleryTexList_Add((GalleryTexList *)(&((S *)s)->tex), tex, record->list[i].kind);
                             if (((S *)s)->sB0.image < 0) {
                                 Surface_SetResource((Surface *)(&((S *)s)->sB0), tex);
                                 ((S *)s)->sB0.flags &= ~g_SurfaceHidden;
@@ -726,10 +726,10 @@ void Gallery_UpdateView(void *s)
     case 4:
         if (Layout_IsMotionStop((Layout *)(((S *)s)->l50))) {
             int e = cur->e, idx = cur->a * 2 + cur->b;
-            Rec *r = (Rec *)Gallery_GetEntry((int)((S *)s), e, idx);
-            if (r)
-                for (int i = 0; i < r->count; i++)
-                    TexBank_Free(r->list[i].tex);
+            Rec *record = (Rec *)Gallery_GetEntry((int)((S *)s), e, idx);
+            if (record)
+                for (int i = 0; i < record->count; i++)
+                    TexBank_Free(record->list[i].tex);
             const char *path = (const char *)Gallery_GetEntryPath((int)((S *)s), e, idx);
             if (path) {
                 char buf[128];
@@ -758,10 +758,10 @@ void GalleryState_Dtor(void *p, int flag)
 struct O;
 typedef void (O::*Fn)();
 
-void Gallery_CallState(const void *f, GalleryScreen *galleryScreen)
+void Gallery_CallState(const void *f, GalleryScreen *gallery)
 {
     if (*((const Fn *)f))
-        (((O *)galleryScreen)->**((const Fn *)f))();
+        (((O *)gallery)->**((const Fn *)f))();
 }
 
 void Gallery_SetStateRef(ScreenState *state, const ScreenStateFunc *method, bool force)

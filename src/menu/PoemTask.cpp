@@ -46,10 +46,10 @@ void PoemTask_Draw(PoemTask *poemTask)
 void PoemTask_GetLightPos(Vec2W *out, char *obj)
 {
     Vec2W pos;
-    Layout *l = (Layout *)(obj + 0x50);
+    Layout *layout = (Layout *)(obj + 0x50);
     pos.x = 0.0f;
     pos.y = 0.0f;
-    Layout_GetPartPos(l, Layout_FindPart(l, D_089BD5E8), (Vec2 *)&pos);
+    Layout_GetPartPos(layout, Layout_FindPart(layout, "light"), (Vec2 *)&pos);
     *out = pos;
 }
 
@@ -75,10 +75,10 @@ typedef struct Iface {
     void *vt;
 } Iface;
 
-inline void Iface_Dtor(Iface *i)
+inline void Iface_Dtor(Iface *iface)
 {
-    if (i)
-        i->vt = D_08A2D498;
+    if (iface)
+        iface->vt = D_08A2D498;
 }
 
 typedef struct T {

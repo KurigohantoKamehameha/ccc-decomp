@@ -126,10 +126,10 @@ inline void Play(int id, bool ch)
     Sound_PlaySeIndex((Sound *)g_Sound, id, ch, 0, 0x7F, 0x40);
 }
 
-inline void Start(Mob *m, int k)
+inline void Start(Mob *mob, int k)
 {
-    m->flags |= 1;
-    Mob_Play(m, -1, k, 0);
+    mob->flags |= 1;
+    Mob_Play(mob, -1, k, 0);
 }
 
 void GameOverMenu_UpdateMain(GameOver *gameOver)

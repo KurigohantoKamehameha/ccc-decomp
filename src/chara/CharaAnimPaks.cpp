@@ -21,16 +21,16 @@ CharaAnimPaks *CharaAnimPaks_Ctor(CharaAnimPaks *paks)
     return paks;
 }
 
-void CharaAnimPaks_Dtor(CharaAnimPaks *charaAnimPaks, int p1)
+void CharaAnimPaks_Dtor(CharaAnimPaks *paks, int p1)
 {
-    if (charaAnimPaks == 0) {
+    if (paks == 0) {
         return;
     }
-    CharaAnimPaks_Release(charaAnimPaks);
+    CharaAnimPaks_Release(paks);
     if ((p1 & 1) == 0) {
         return;
     }
-    Mem_Free((void *)(charaAnimPaks));
+    Mem_Free((void *)(paks));
 }
 
 struct E {
@@ -40,10 +40,10 @@ struct E {
     void operator delete[](void *p) { CharaAnimPaks_Delete(p); }
 };
 
-inline E *Data(CharaAnimPaks *s)
+inline E *Data(CharaAnimPaks *paks)
 {
-    if (((E *)s->anims))
-        return ((E *)s->anims);
+    if (((E *)paks->anims))
+        return ((E *)paks->anims);
     return 0;
 }
 
@@ -57,7 +57,7 @@ void CharaAnimPaks_Release(CharaAnimPaks *paks)
     paks->file = 0;
 }
 
-void CharaAnimPaks_UpdateStub(CharaAnimPaks *charaAnimPaks)
+void CharaAnimPaks_UpdateStub(CharaAnimPaks *paks)
 {
 }
 
@@ -130,7 +130,8 @@ int CharaAnimPaks_GetCount(CharaAnimPaks *paks)
 int CharaAnimPaks_New(int p0)
 {
     int r0 = (int)Heap_Get(0x3);
-    int r1 = (int)Heap_NewOrFail((void *)r0, p0, 0x25, 0x10, (const char *)(&D_089A84C8), 0x9D);
+    int r1 = (int)Heap_NewOrFail(
+        (void *)r0, p0, 0x25, 0x10, (const char *)("p:/Game2/Fate/Fate//IePSPlib/System/IePSPMemory.h"), 0x9D);
     return r1;
 }
 

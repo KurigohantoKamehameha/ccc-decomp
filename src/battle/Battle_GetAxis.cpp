@@ -130,20 +130,20 @@ inline float Len2(float x, float y, float z)
     return Vfpu_Sqrtf(x * x + y * y + z * z);
 }
 
-inline void Bone(Unit *u, Mtx &m)
+inline void Bone(Unit *unit, Mtx &m)
 {
-    if (!u) {
+    if (!unit) {
         m.pos.x = m.pos.y = m.pos.z = 0.0f;
     } else
-        Model_GetWorldMatrixById(&u->actor->model, 0, &m);
+        Model_GetWorldMatrixById(&unit->actor->model, 0, &m);
 }
 
-inline void Bn2(Unit *u, Mtx *m)
+inline void Bn2(Unit *unit, Mtx *m)
 {
-    if (!u) {
+    if (!unit) {
         m->pos.x = m->pos.y = m->pos.z = 0.0f;
     } else
-        Model_GetWorldMatrixById(&u->actor->model, 0, m);
+        Model_GetWorldMatrixById(&unit->actor->model, 0, m);
 }
 
 inline Unit *At(Unit **u, int i)
@@ -153,32 +153,32 @@ inline Unit *At(Unit **u, int i)
 
 inline void Gb(Unit **us, int i, Mtx &m)
 {
-    Unit *u = us[i];
-    if (!u) {
+    Unit *unit = us[i];
+    if (!unit) {
         m.pos.x = m.pos.y = m.pos.z = 0.0f;
     } else
-        Model_GetWorldMatrixById(&u->actor->model, 0, &m);
+        Model_GetWorldMatrixById(&unit->actor->model, 0, &m);
 }
 
-inline void Mtx::Bn(Unit *u)
+inline void Mtx::Bn(Unit *unit)
 {
-    if (!u) {
+    if (!unit) {
         pos.x = pos.y = pos.z = 0.0f;
     } else
-        Model_GetWorldMatrixById(&u->actor->model, 0, this);
+        Model_GetWorldMatrixById(&unit->actor->model, 0, this);
 }
 
-inline bool Kd(Unit *u)
+inline bool Kd(Unit *unit)
 {
-    int k = u->kind;
+    int k = unit->kind;
     if (k == 0x70 || k == 0x71 || k == 0x72 || k == 0x73 || k == 0x74)
         return true;
     return false;
 }
 
-inline Pos3W &Bo(Unit *u, Mtx &m)
+inline Pos3W &Bo(Unit *unit, Mtx &m)
 {
-    Bone(u, m);
+    Bone(unit, m);
     return m.pos;
 }
 
@@ -204,36 +204,36 @@ inline float LenC(const Pos3W &d)
     return Vfpu_Sqrtf(x + y + z);
 }
 
-inline void Get(Pos3W &o, Unit *u, Mtx &m)
+inline void Get(Pos3W &o, Unit *unit, Mtx &m)
 {
-    Bone(u, m);
+    Bone(unit, m);
     Copy(o, m.pos);
 }
 
-inline void GetB(Pos3W &o, Battle *b, int i, Mtx &m)
+inline void GetB(Pos3W &o, Battle *battle, int i, Mtx &m)
 {
-    Unit *u = b->units.u[i];
-    Bone(u, m);
+    Unit *unit = battle->units.u[i];
+    Bone(unit, m);
     Copy(o, m.pos);
 }
 
 inline void GetL(Pos3W &o, Ls &b, int i, Mtx &m)
 {
-    Unit *u = b.u[i];
-    Bone(u, m);
+    Unit *unit = b.u[i];
+    Bone(unit, m);
     Copy(o, m.pos);
 }
 
 inline void GetU(Pos3W &o, Unit **b, int i, Mtx &m)
 {
-    Unit *u = b[i];
-    Bone(u, m);
+    Unit *unit = b[i];
+    Bone(unit, m);
     Copy(o, m.pos);
 }
 
-inline Unit *Ubp(Battle *b, int i)
+inline Unit *Ubp(Battle *battle, int i)
 {
-    return b->units.u[i];
+    return battle->units.u[i];
 }
 
 inline Unit *Uls(Ls *b, int i)

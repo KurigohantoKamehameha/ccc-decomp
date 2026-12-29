@@ -460,9 +460,9 @@ void Actor_TickCooldown(Actor *actor)
     actor->cooldown = 0;
 }
 
-inline Actor *Foe(Actor *s)
+inline Actor *Foe(Actor *actor)
 {
-    return Actor_FindByKind((s->group ^ 1) * 2);
+    return Actor_FindByKind((actor->group ^ 1) * 2);
 }
 
 void Actor_RunAiScript(Actor *actor, int *prog, int hold)

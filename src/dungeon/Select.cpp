@@ -25,10 +25,7 @@
 #include "game/types.h"
 
 extern "C" {
-extern char D_089BCAA8[1];
-extern char D_089BCAC4[1];
 extern int StringList_Load(char *path);
-extern char D_089BCB58[1];
 int Text_Draw(float, float, float, float, int, int, const char *, int, int, int, int, int, int, int, int);
 }
 
@@ -38,8 +35,8 @@ void Select_LoadAssets(void)
     position[0] = 240.0f;
     position[1] = 136.0f;
     position[2] = 0.0f;
-    D_08A29520 = StringList_Load(D_089BCAA8);
-    LayoutRes_Load(D_089BCAC4, 0x33, (void *)1);
+    D_08A29520 = StringList_Load("interface/select/i_move.bin");
+    LayoutRes_Load("interface/select/i_move.dat", 0x33, (void *)1);
     Mob_MoveRootParts((Script *)(void *)LayoutRes_Get(0x33, 1), (const Vec3A *)position);
     Mob_SetFrame((Script *)(void *)LayoutRes_Get(0x33, 1), 0x112);
     Mob_SetPriority((Script *)(void *)LayoutRes_Get(0x33, 1), 0);
@@ -188,9 +185,9 @@ int Select_GetSelectedAreaId(Select *p0)
     return r0;
 }
 
-int Select_GetEntryPoint(Select *o)
+int Select_GetEntryPoint(Select *select)
 {
-    switch (o->row) {
+    switch (select->row) {
     case 0:
         return 4;
     case 1:
@@ -211,38 +208,38 @@ void Select_PositionCursor(Select *screen, int play)
     int part;
     if (play)
         Mob_Play(((Mob *)screen->mob), -1, 0, 0);
-    part = Mob_FindPart(((Mob *)screen->mob)->layout, D_089BCB58);
+    part = Mob_FindPart(((Mob *)screen->mob)->layout, "list_add");
     position.x = 0.0f;
     position.y = (float)screen->row * 21.0f;
     position.z = 0.0f;
     if (part != -1)
         Mob_SetPartOffset(((Mob *)screen->mob)->layout, part, &position);
-    part = Mob_FindPart(((Mob *)screen->mob)->layout, D_089BCB64);
+    part = Mob_FindPart(((Mob *)screen->mob)->layout, "cursor");
     if (part != -1)
         Mob_SetPartOffset(((Mob *)screen->mob)->layout, part, &position);
 }
 
-int Select_GetItemColor(Select *p, int id)
+int Select_GetItemColor(Select *select, int id)
 {
-    if (Select_GetCurrentArea(p) == id || Select_GetAreaId(p, id) < 0)
+    if (Select_GetCurrentArea(select) == id || Select_GetAreaId(select, id) < 0)
         return 0xFF808080;
-    if (p->row == id)
+    if (select->row == id)
         return 0xFF48300D;
     return -1;
 }
 
-void Select_DrawTextAtPart(Select *select, Mob *o, int x, int y, const char *name, const char *text, int rgb)
+void Select_DrawTextAtPart(Select *select, Mob *mob, int x, int y, const char *name, const char *text, int rgb)
 {
-    int i = Mob_FindPart((Script *)((MobLayout *)o->layout), name);
+    int i = Mob_FindPart((Script *)((MobLayout *)mob->layout), name);
     if (i == -1)
         return;
     {
-        MobPart *p = &((MobPart *)((MobLayout *)o->layout)->parts)[i];
-        float px = p->mtx[12];
-        float py = p->mtx[13];
-        int c = (p->color.rgba[3] << 24) | (((rgb >> 16) & 0xFF) << 16) | (((rgb >> 8) & 0xFF) << 8) | (rgb & 0xFF);
-        Text_Draw(p->mtx[12] + x, p->mtx[13] + 8.0f + y + 1.0f, 1.0f, 1.0f, 0xF, -1, text, 0, c, 0, 0x200000, 0,
-            p->priority, 0, 0);
+        MobPart *part = &((MobPart *)((MobLayout *)mob->layout)->parts)[i];
+        float px = part->mtx[12];
+        float py = part->mtx[13];
+        int c = (part->color.rgba[3] << 24) | (((rgb >> 16) & 0xFF) << 16) | (((rgb >> 8) & 0xFF) << 8) | (rgb & 0xFF);
+        Text_Draw(part->mtx[12] + x, part->mtx[13] + 8.0f + y + 1.0f, 1.0f, 1.0f, 0xF, -1, text, 0, c, 0, 0x200000, 0,
+            part->priority, 0, 0);
     }
 }
 
@@ -262,26 +259,26 @@ static inline void play_se(int id, unsigned char bank)
     Sound_PlaySeIndex((Sound *)g_Sound, id, bank, 0, 0x7F, 0x40);
 }
 
-void Select_Update(Select *s)
+void Select_Update(Select *select)
 {
-    switch (s->step) {
+    switch (select->step) {
     case 0:
-        ((Mob *)s->mob)->flags &= ~1;
-        Mob_Play((Mob *)(int)((Mob *)s->mob), -1, 1, 0);
-        s->step = 1;
+        ((Mob *)select->mob)->flags &= ~1;
+        Mob_Play((Mob *)(int)((Mob *)select->mob), -1, 1, 0);
+        select->step = 1;
         play_se(0, 0);
         break;
     case 1:
-        if (((Mob *)s->mob)->flags & 2) {
-            s->step = 0xA;
+        if (((Mob *)select->mob)->flags & 2) {
+            select->step = 0xA;
         }
         break;
     case 0xA: {
         int moved = 0;
         if ((unsigned char)(g_Pad.circlePressed == 0)) {
-            int r = Select_GetSelectedAreaId(s);
-            if (s->targetRow != s->row && r >= 0) {
-                s->step = 0x14;
+            int r = Select_GetSelectedAreaId(select);
+            if (select->targetRow != select->row && r >= 0) {
+                select->step = 0x14;
                 ScreenFx_StartFade(0, 0xFF000000U, 0x10, 0);
                 Sound_SetStreamVolume((int)g_Sound, 0, 0x10, 0x2A);
                 play_se(3, 0);
@@ -290,56 +287,56 @@ void Select_Update(Select *s)
             }
         } else if ((unsigned char)(g_Pad.crossPressed == 0)) {
             play_se(5, 0);
-            Mob_Play((Mob *)(int)((Mob *)s->mob), -1, 2, 0);
-            s->step = 0x1E;
+            Mob_Play((Mob *)(int)((Mob *)select->mob), -1, 2, 0);
+            select->step = 0x1E;
         } else if (Pad_IsMenuRepeat((PadRepeat *)&g_Pad, 2)) {
-            s->previousRow = s->row;
-            s->row--;
+            select->previousRow = select->row;
+            select->row--;
             moved = 1;
         } else if (Pad_IsMenuRepeat((PadRepeat *)&g_Pad, 4)) {
-            s->previousRow = s->row;
-            s->row++;
+            select->previousRow = select->row;
+            select->row++;
             moved = 1;
         }
         if (moved) {
             play_se(2, 1);
-            if (s->row >= 5) {
-                s->row = 0;
-            } else if (s->row < 0) {
-                s->row = 4;
+            if (select->row >= 5) {
+                select->row = 0;
+            } else if (select->row < 0) {
+                select->row = 4;
             }
-            Select_PositionCursor(s, 1);
+            Select_PositionCursor(select, 1);
         }
         break;
     }
     case 0x14:
         if (ScreenFx_IsFadeDone()) {
-            Select_JumpToArea(s);
-            Task_SetEnabled((Task *)s, 0);
+            Select_JumpToArea(select);
+            Task_SetEnabled((Task *)select, 0);
         }
         break;
     case 0x1E:
-        if (((Mob *)s->mob)->flags & 2) {
+        if (((Mob *)select->mob)->flags & 2) {
             GameState_Set(0);
             FieldUi_Enable();
-            Task_SetEnabled((Task *)s, 0);
+            Task_SetEnabled((Task *)select, 0);
         }
         break;
     }
-    Mob_Update(((Mob *)s->mob));
-    RenderTask_UpdateAll((MobLayout *)(((Mob *)s->mob)->layout));
-    Mob_UpdateParts((MobLayout *)(((Mob *)s->mob)->layout), 0, 0, 0);
-    MenuIndicator_Update((Layout *)s->indicator);
-    Select_UpdateLayout(s);
+    Mob_Update(((Mob *)select->mob));
+    RenderTask_UpdateAll((MobLayout *)(((Mob *)select->mob)->layout));
+    Mob_UpdateParts((MobLayout *)(((Mob *)select->mob)->layout), 0, 0, 0);
+    MenuIndicator_Update((Layout *)select->indicator);
+    Select_UpdateLayout(select);
 }
 
-void Select_Dtor(Select *t, int f)
+void Select_Dtor(Select *select, int f)
 {
-    if (t) {
-        t->vtable = Select_vtable;
-        Layout_Dtor((Layout *)t->indicator, 2);
-        Task_Dtor((Task *)t, 0);
+    if (select) {
+        select->vtable = Select_vtable;
+        Layout_Dtor((Layout *)select->indicator, 2);
+        Task_Dtor((Task *)select, 0);
         if (f & 1)
-            Mem_Free(t);
+            Mem_Free(select);
     }
 }

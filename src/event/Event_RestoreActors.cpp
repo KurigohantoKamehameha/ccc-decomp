@@ -38,26 +38,26 @@ void Event_RestoreActors(Event *event)
     for (int i = 0; i < ((Q *)event)->n; i++) {
         int who = ((Q *)event)->e[i].who;
         int lv = ((Q *)event)->e[i].lv;
-        Actor *a = Actor_FindById(((Q *)event)->e[i].id);
-        if (a) {
+        Actor *actor = Actor_FindById(((Q *)event)->e[i].id);
+        if (actor) {
             Vec3WA pos, rot;
-            int s = a->scriptEntry;
-            int f18 = a->group;
-            int k = a->kind;
-            int id = a->id;
-            int f24 = a->linkId;
+            int s = actor->scriptEntry;
+            int f18 = actor->group;
+            int k = actor->kind;
+            int id = actor->id;
+            int f24 = actor->linkId;
             int n = CharaParam_FindIndex(id);
-            int m = Chara_GetLevel(a);
-            Vec3WA *p = Actor_BackupPos(a);
+            int m = Chara_GetLevel(actor);
+            Vec3WA *p = Actor_BackupPos(actor);
             if (p)
                 pos = *p;
-            Vec3WA *r = (Vec3WA *)Actor_GetRotation(a);
+            Vec3WA *r = (Vec3WA *)Actor_GetRotation(actor);
             if (r)
                 rot = *r;
-            unsigned char b = a->async;
+            unsigned char b = actor->async;
             int x = -1;
             char *w = 0;
-            Chara_ReleaseResources(a, 1);
+            Chara_ReleaseResources(actor, 1);
             int h = (int)CharaData_Find(id);
             if (h)
                 CharaData_Free((CharacterData *)h);
@@ -82,19 +82,19 @@ void Event_RestoreActors(Event *event)
             unsigned char g = CharaPack_GetAltData(id);
             CharaPack_ResetBySecondaryId(id);
             CharaPack_Spawn(f18, k, id, x, f24, n, 1, w, m, 0, who, lv, -1, 0, 0, g, 0, 0, b);
-            a = Actor_FindById(((Q *)event)->e[i].id);
-            if (a) {
-                a->scriptEntry = s;
-                Actor_SetPosVec(a, &pos);
-                Actor_SetRotationVec(a, &rot);
+            actor = Actor_FindById(((Q *)event)->e[i].id);
+            if (actor) {
+                actor->scriptEntry = s;
+                Actor_SetPosVec(actor, &pos);
+                Actor_SetRotationVec(actor, &rot);
                 if (!((Q *)event)->keepActorsVisible)
                     Actor_ShowByName((const char *)Chara_GetSlot(((Q *)event)->e[i].id), 0);
             }
         } else {
-            CharaPackInfo *t = CharaPack_FindByCharaId(((Q *)event)->e[i].id);
-            if (t) {
-                t->costume = who;
-                t->variant = lv;
+            CharaPackInfo *info = CharaPack_FindByCharaId(((Q *)event)->e[i].id);
+            if (info) {
+                info->costume = who;
+                info->variant = lv;
                 CharaPack_Release2ByCharaId(((Q *)event)->e[i].id);
             }
         }

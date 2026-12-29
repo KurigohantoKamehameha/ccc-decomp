@@ -23,7 +23,7 @@ void DungeonHud_Draw(DungeonHud *dungeonHud)
     if (dungeonHud->flags & 0x20)
         return;
     if (!(dungeonHud->flags & 4)) {
-        int idx = LayoutMob_FindPart(((Mob *)dungeonHud->statusMob), D_089BBD48);
+        int idx = LayoutMob_FindPart(((Mob *)dungeonHud->statusMob), "sg_bg");
         AssetSelection sel;
         sel = SgList_GetCurrent();
         LayoutMob_ShowPart(((Mob *)dungeonHud->statusMob), idx, sel.unlocked);

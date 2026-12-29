@@ -11,7 +11,6 @@
 #include "game/hunting_hud_globals.h"
 
 extern "C" {
-extern const char D_089BC01C[1], D_089BC024[1];
 #define SP(c, u, v, id, l, p, x, y, sx, sy, r) x, y, sx, sy, r, c, u, v, id, l, p
 void Gfx_DrawSprite(SP(int, int, int, int, int, int, float, float, float, float, float));
 #define PT(c, u, v, id, l, p, x, y, sx, sy, r) x, y, sx, sy, r, c, u, v, id, l, p
@@ -32,16 +31,16 @@ static inline int Kind()
 
 static inline int Hp(int kind)
 {
-    Actor *a = Actor_FindByKind(kind);
+    Actor *actor = Actor_FindByKind(kind);
     int hp = 0;
-    if (a)
-        hp = a->treasureCount;
+    if (actor)
+        hp = actor->treasureCount;
     return hp;
 }
 
 static inline void Digits(TexRef *im, char *buf, int x, int y, int color, int n)
 {
-    sprintf(buf, D_089BC024, n);
+    sprintf(buf, "%02d", n);
     GfxCmd_PushSprite(
         PT(color, 0, 0, 0x1000002 + (buf[0] - '0'), 0, 0, im->halfWidth + x, im->halfHeight + y, 1.0f, 1.0f, 0.0f));
     GfxCmd_PushSprite(PT(
@@ -51,7 +50,7 @@ static inline void Digits(TexRef *im, char *buf, int x, int y, int color, int n)
 static inline int Num0()
 {
     if (Kind() == 2)
-        return ActorMgr_CountByName(D_089BC01C);
+        return ActorMgr_CountByName("hunt_e");
     return FieldObj_CountByFlags(0x1000, 0x1010020);
 }
 

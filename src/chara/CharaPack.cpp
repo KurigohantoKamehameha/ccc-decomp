@@ -21,7 +21,7 @@ extern const char s_pack_chara_pack_s_1d_pak[1], s_pack_chara_pack_s_1d_1d_pak[1
 extern char s_pack_chara_pack_s_1d[1], s_pack_chara_pack_s[1];
 }
 
-int CharaPack_IsRequestComplete(CharaPackInfo *charaPackInfo)
+int CharaPack_IsRequestComplete(CharaPackInfo *info)
 {
     if (!Pak_PendingCount())
         return 1;
@@ -37,48 +37,49 @@ struct CharaPackView {
     unsigned char busy;
 };
 
-void CharaPack_Release(CharaPackView *e)
+void CharaPack_Release(CharaPackView *charaPack)
 {
     char name[0x100];
     char extra[0x80];
     memset(name, 0, 0xFF);
     memset(extra, 0, 0x80);
-    if (e->id != -1) {
-        sprintf(name, s_pack_chara_pack_s_1d_pak, e->kind[g_CharaNames], e->id);
-        if (e->kind == 0 || e->kind == 1) {
-            if (e->sub != 1)
-                sprintf(extra, s_pack_chara_pack_s_1d_1d_pak, e->kind[g_CharaNames], e->id, e->sub);
+    if (charaPack->id != -1) {
+        sprintf(name, s_pack_chara_pack_s_1d_pak, charaPack->kind[g_CharaNames], charaPack->id);
+        if (charaPack->kind == 0 || charaPack->kind == 1) {
+            if (charaPack->sub != 1)
+                sprintf(
+                    extra, s_pack_chara_pack_s_1d_1d_pak, charaPack->kind[g_CharaNames], charaPack->id, charaPack->sub);
         }
-    } else if (e->kind == CHARA_ROBIN) {
-        if (e->sub != 1)
-            sprintf(name, s_pack_chara_pack_s_d_pak, e->kind[g_CharaNames], e->sub);
+    } else if (charaPack->kind == CHARA_ROBIN) {
+        if (charaPack->sub != 1)
+            sprintf(name, s_pack_chara_pack_s_d_pak, charaPack->kind[g_CharaNames], charaPack->sub);
         else
-            sprintf(name, s_pack_chara_pack_s_pak, e->kind[g_CharaNames]);
-    } else if (e->kind == 0x2A) {
+            sprintf(name, s_pack_chara_pack_s_pak, charaPack->kind[g_CharaNames]);
+    } else if (charaPack->kind == 0x2A) {
         sprintf(name, s_pack_chara_pack_ner_2_pak);
-    } else if (e->kind == CHARA_ARCHER_2) {
+    } else if (charaPack->kind == CHARA_ARCHER_2) {
         sprintf(name, s_pack_chara_pack_emi_2_pak);
-    } else if (e->kind == CHARA_ARCHER_3) {
+    } else if (charaPack->kind == CHARA_ARCHER_3) {
         sprintf(name, s_pack_chara_pack_emi_3_pak);
-    } else if (e->kind == CHARA_CASTER_2) {
+    } else if (charaPack->kind == CHARA_CASTER_2) {
         sprintf(name, s_pack_chara_pack_tam_2_pak);
-    } else if (e->kind == CHARA_CASTER_3) {
+    } else if (charaPack->kind == CHARA_CASTER_3) {
         sprintf(name, s_pack_chara_pack_tam_3_pak);
-    } else if (e->kind == 0xA) {
+    } else if (charaPack->kind == 0xA) {
         sprintf(name, s_pack_chara_pack_rin_2_pak);
-    } else if (e->kind == CHARA_GILGAMESH_2) {
+    } else if (charaPack->kind == CHARA_GILGAMESH_2) {
         sprintf(name, s_pack_chara_pack_gil_2_pak);
-    } else if (e->kind == CHARA_GAWAIN_2) {
+    } else if (charaPack->kind == CHARA_GAWAIN_2) {
         sprintf(name, s_pack_chara_pack_gaw_2_pak);
-    } else if (e->kind == CHARA_ROBIN_2) {
+    } else if (charaPack->kind == CHARA_ROBIN_2) {
         sprintf(name, s_pack_chara_pack_rob_2_pak);
     } else {
-        if (e->sub != 1)
-            sprintf(name, s_pack_chara_pack_s_d_pak_2, e->kind[g_CharaNames], e->sub);
+        if (charaPack->sub != 1)
+            sprintf(name, s_pack_chara_pack_s_d_pak_2, charaPack->kind[g_CharaNames], charaPack->sub);
         else
-            sprintf(name, s_pack_chara_pack_s_pak, e->kind[g_CharaNames]);
+            sprintf(name, s_pack_chara_pack_s_pak, charaPack->kind[g_CharaNames]);
     }
-    if (!e->busy) {
+    if (!charaPack->busy) {
         Pak_ReleaseByName((int)name);
         Pak_Release((int)name);
         if (strlen(extra) != 0) {
@@ -546,10 +547,10 @@ struct RequestNewEntry {
 void CharaPack_RequestNew(const char *name, int a)
 {
     for (int i = 0; i < 50; i++) {
-        RequestNewEntry *e = (RequestNewEntry *)&g_CharaPackEntries[i];
-        if (!e->used) {
-            e->used = 1;
-            CharaPack_RequestByName((int)e, (int)name, a);
+        RequestNewEntry *entry = (RequestNewEntry *)&g_CharaPackEntries[i];
+        if (!entry->used) {
+            entry->used = 1;
+            CharaPack_RequestByName((int)entry, (int)name, a);
             do {
             } while (0);
             return;
@@ -608,57 +609,55 @@ struct RequestEntry {
     unsigned char async;
 };
 
-void CharaPack_Request(CharaPackInfo *charaPackInfo)
+void CharaPack_Request(CharaPackInfo *info)
 {
     char name[0x100];
     char extra[0x80];
     memset(name, 0, 0xFF);
     memset(extra, 0, 0x80);
-    if (((RequestEntry *)charaPackInfo)->id != -1) {
-        sprintf(name, s_pack_chara_pack_s_1d, ((RequestEntry *)charaPackInfo)->kind[g_CharaNames],
-            ((RequestEntry *)charaPackInfo)->id);
-        if (((RequestEntry *)charaPackInfo)->kind == 0 || ((RequestEntry *)charaPackInfo)->kind == 1) {
-            if (((RequestEntry *)charaPackInfo)->sub != 1)
-                sprintf(extra, s_pack_chara_pack_s_1d_1d, ((RequestEntry *)charaPackInfo)->kind[g_CharaNames],
-                    ((RequestEntry *)charaPackInfo)->id, ((RequestEntry *)charaPackInfo)->sub);
+    if (((RequestEntry *)info)->id != -1) {
+        sprintf(name, s_pack_chara_pack_s_1d, ((RequestEntry *)info)->kind[g_CharaNames], ((RequestEntry *)info)->id);
+        if (((RequestEntry *)info)->kind == 0 || ((RequestEntry *)info)->kind == 1) {
+            if (((RequestEntry *)info)->sub != 1)
+                sprintf(extra, s_pack_chara_pack_s_1d_1d, ((RequestEntry *)info)->kind[g_CharaNames],
+                    ((RequestEntry *)info)->id, ((RequestEntry *)info)->sub);
         }
-    } else if (((RequestEntry *)charaPackInfo)->kind == 0x2A) {
+    } else if (((RequestEntry *)info)->kind == 0x2A) {
         sprintf(name, s_pack_chara_pack_ner_2);
-    } else if (((RequestEntry *)charaPackInfo)->kind == CHARA_ARCHER_2) {
+    } else if (((RequestEntry *)info)->kind == CHARA_ARCHER_2) {
         sprintf(name, s_pack_chara_pack_emi_2);
-    } else if (((RequestEntry *)charaPackInfo)->kind == CHARA_ARCHER_3) {
+    } else if (((RequestEntry *)info)->kind == CHARA_ARCHER_3) {
         sprintf(name, s_pack_chara_pack_emi_3);
-    } else if (((RequestEntry *)charaPackInfo)->kind == CHARA_CASTER_2) {
+    } else if (((RequestEntry *)info)->kind == CHARA_CASTER_2) {
         sprintf(name, s_pack_chara_pack_tam_2);
-    } else if (((RequestEntry *)charaPackInfo)->kind == CHARA_CASTER_3) {
+    } else if (((RequestEntry *)info)->kind == CHARA_CASTER_3) {
         sprintf(name, s_pack_chara_pack_tam_3);
-    } else if (((RequestEntry *)charaPackInfo)->kind == 0xA) {
+    } else if (((RequestEntry *)info)->kind == 0xA) {
         sprintf(name, s_pack_chara_pack_rin_2);
-    } else if (((RequestEntry *)charaPackInfo)->kind == CHARA_GILGAMESH_2) {
+    } else if (((RequestEntry *)info)->kind == CHARA_GILGAMESH_2) {
         sprintf(name, s_pack_chara_pack_gil_2);
-    } else if (((RequestEntry *)charaPackInfo)->kind == CHARA_GAWAIN_2) {
+    } else if (((RequestEntry *)info)->kind == CHARA_GAWAIN_2) {
         sprintf(name, s_pack_chara_pack_gaw_2);
-    } else if (((RequestEntry *)charaPackInfo)->kind == CHARA_ROBIN_2) {
+    } else if (((RequestEntry *)info)->kind == CHARA_ROBIN_2) {
         sprintf(name, s_pack_chara_pack_rob_2);
-    } else if (((RequestEntry *)charaPackInfo)->kind == CHARA_ROBIN) {
-        if (((RequestEntry *)charaPackInfo)->sub != 1)
-            sprintf(name, s_pack_chara_pack_s_d, ((RequestEntry *)charaPackInfo)->kind[g_CharaNames],
-                ((RequestEntry *)charaPackInfo)->sub);
+    } else if (((RequestEntry *)info)->kind == CHARA_ROBIN) {
+        if (((RequestEntry *)info)->sub != 1)
+            sprintf(
+                name, s_pack_chara_pack_s_d, ((RequestEntry *)info)->kind[g_CharaNames], ((RequestEntry *)info)->sub);
         else
-            sprintf(name, s_pack_chara_pack_s, ((RequestEntry *)charaPackInfo)->kind[g_CharaNames]);
+            sprintf(name, s_pack_chara_pack_s, ((RequestEntry *)info)->kind[g_CharaNames]);
     } else {
-        if (((RequestEntry *)charaPackInfo)->sub != 1)
-            sprintf(name, s_pack_chara_pack_s_d_2, ((RequestEntry *)charaPackInfo)->kind[g_CharaNames],
-                ((RequestEntry *)charaPackInfo)->sub);
+        if (((RequestEntry *)info)->sub != 1)
+            sprintf(
+                name, s_pack_chara_pack_s_d_2, ((RequestEntry *)info)->kind[g_CharaNames], ((RequestEntry *)info)->sub);
         else
-            sprintf(name, s_pack_chara_pack_s, ((RequestEntry *)charaPackInfo)->kind[g_CharaNames]);
+            sprintf(name, s_pack_chara_pack_s, ((RequestEntry *)info)->kind[g_CharaNames]);
     }
-    if (((RequestEntry *)charaPackInfo)->kind == 1 || ((RequestEntry *)charaPackInfo)->kind == 0 ||
-        ((RequestEntry *)charaPackInfo)->kind == CHARA_SABER || ((RequestEntry *)charaPackInfo)->kind == CHARA_ARCHER ||
-        ((RequestEntry *)charaPackInfo)->kind == CHARA_CASTER ||
-        ((RequestEntry *)charaPackInfo)->kind == CHARA_GILGAMESH)
+    if (((RequestEntry *)info)->kind == 1 || ((RequestEntry *)info)->kind == 0 ||
+        ((RequestEntry *)info)->kind == CHARA_SABER || ((RequestEntry *)info)->kind == CHARA_ARCHER ||
+        ((RequestEntry *)info)->kind == CHARA_CASTER || ((RequestEntry *)info)->kind == CHARA_GILGAMESH)
         Pak_Request(name, 0, -1, 0, 0);
-    else if (((RequestEntry *)charaPackInfo)->async)
+    else if (((RequestEntry *)info)->async)
         Pak_Request(name, 4, -1, 0, 0);
     else
         Pak_Request(name, 0, -1, 0, 0);

@@ -32,9 +32,9 @@ struct BattleUnitView : BattleUnit {
     }
 };
 
-inline bool Get(const EffectGroup *f, int q, int r)
+inline bool Get(const EffectGroup *group, int q, int r)
 {
-    return (f->flags[q] & (1 << r)) != 0;
+    return (group->flags[q] & (1 << r)) != 0;
 }
 
 inline int GetI(const int *p, int k)
@@ -42,16 +42,16 @@ inline int GetI(const int *p, int k)
     return p[k];
 }
 
-inline bool K1(const BattleUnitView *u, int n, int k)
+inline bool K1(const BattleUnitView *unit, int n, int k)
 {
     int q, r;
     Flag_Split(k, &q, &r);
-    return Get(&u->effects[n], q, r);
+    return Get(&unit->effects[n], q, r);
 }
 
-inline int T1(const BattleUnitView *u, int n, int k)
+inline int T1(const BattleUnitView *unit, int n, int k)
 {
-    return GetI(u->effectTypes[n], k);
+    return GetI(unit->effectTypes[n], k);
 }
 
 bool BattleUnit_CureAilments(BattleUnitView *unit, int kind)

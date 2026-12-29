@@ -22,10 +22,10 @@ struct InfoMatPop {
 extern const char *g_InfoMatPopSharMtxIcon00Part;
 extern const char s_mtx_lv_01[1];
 
-inline void SetAlpha(Surf *s, int a)
+inline void SetAlpha(Surf *surf, int a)
 {
-    int c = s->color;
-    s->color = (((a >> 24) & 0xFF) << 24) | (((c >> 16) & 0xFF) << 16) | (((c >> 8) & 0xFF) << 8) | (c & 0xFF);
+    int c = surf->color;
+    surf->color = (((a >> 24) & 0xFF) << 24) | (((c >> 16) & 0xFF) << 16) | (((c >> 8) & 0xFF) << 8) | (c & 0xFF);
 }
 
 void InfoMatPop_Update(InfoMatPop *infoMatPop)

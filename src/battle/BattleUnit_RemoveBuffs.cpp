@@ -28,18 +28,18 @@ struct BattleUnitView : BattleUnit {
     }
 };
 
-inline bool HasAt(EffectGroup *g, int i, int j)
+inline bool HasAt(EffectGroup *group, int i, int j)
 {
     int word, bit;
     Flag_Split(j, &word, &bit);
-    return (g[i].flags[word] & (1 << bit)) != 0;
+    return (group[i].flags[word] & (1 << bit)) != 0;
 }
 
-inline bool AnyAt(EffectGroup *g, int j)
+inline bool AnyAt(EffectGroup *group, int j)
 {
     int n = 0;
     for (int i = 0; i < 7; i++)
-        if (HasAt(g, i, j))
+        if (HasAt(group, i, j))
             n++;
     return n > 0;
 }

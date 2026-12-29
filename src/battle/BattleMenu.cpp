@@ -59,7 +59,7 @@ typedef struct L {
 void BattleMenu_Unload(BattleHud *hud)
 {
     int i;
-    Battle *b;
+    Battle *battle;
     MenuIndicator_Release(&hud->indicator);
     ScrollBar_Release(hud->scrollBar);
     BattleHud_SetHelpText(hud, 0, 0);
@@ -76,8 +76,8 @@ void BattleMenu_Unload(BattleHud *hud)
     Layout_Release((Layout *)((L *)&(*(L *)&hud->turnLimitLayout)));
     Layout_Release((Layout *)((L *)&(*(L *)&hud->l3C0)));
     FileBuf_Release((FileBuffer *)hud->text);
-    b = Battle_Get();
-    if (b && b->turnLimit > 0)
+    battle = Battle_Get();
+    if (battle && battle->turnLimit > 0)
         TexBank_Free(0x1F6);
     TexBank_Free(0x1F5);
     TexBank_Free(0x1F4);
@@ -94,7 +94,7 @@ void BattleMenu_Unload(BattleHud *hud)
     LayoutRes_Unload(0x7D6);
     LayoutRes_Unload(0x7D7);
     LayoutRes_Unload(0x7DB);
-    if (b && b->turnLimit > 0)
+    if (battle && battle->turnLimit > 0)
         LayoutRes_Unload(0x7D8);
     BattleHud_ReleaseVs(hud);
     if (g_ResultSe != -1)

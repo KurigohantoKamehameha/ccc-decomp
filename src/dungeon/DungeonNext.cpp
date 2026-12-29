@@ -19,13 +19,13 @@ extern char s_interface_dungeon_i_dun_next_dat[1], s_interface_dungeon_msg_bin[1
 bool DungeonNext_Create(void)
 {
     if (!g_DungeonNext) {
-        struct DungeonNext *r = 0;
+        struct DungeonNext *dungeonNext = 0;
         struct DungeonNext *p = (struct DungeonNext *)Mem_New(0xD0);
         if (p) {
             DungeonNext_Ctor(p);
-            r = p;
+            dungeonNext = p;
         }
-        g_DungeonNext = r;
+        g_DungeonNext = dungeonNext;
     }
     return g_DungeonNext != 0;
 }

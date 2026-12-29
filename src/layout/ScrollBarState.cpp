@@ -34,12 +34,12 @@ struct V {
     int k, l, m, n, o, p;
 };
 
-void ScrollBarState_Copy(BarData *d, const BarData *s)
+void ScrollBarState_Copy(BarData *barData, const BarData *s)
 {
-    *((V *)d) = *((const V *)s);
+    *((V *)barData) = *((const V *)s);
 }
 
-void ScrollBarState_Assign(BarData *d, const BarData *s)
+void ScrollBarState_Assign(BarData *barData, const BarData *s)
 {
-    *((V *)d) = *((const V *)s);
+    *((V *)barData) = *((const V *)s);
 }

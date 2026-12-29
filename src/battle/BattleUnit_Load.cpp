@@ -39,30 +39,30 @@ extern const char s_battle_Script_chr_s_chrAct_dat[1], s_effect_battle_eb_s_efp[
     s_chr_kia_kia_skull_mob[1], s_chr_kia_kia_skull_Imta[1];
 }
 
-inline void SetHd(BattleUnit *s, const Hd *p)
+inline void SetHd(BattleUnit *unit, const Hd *header)
 {
-    s->infoRank = p->a;
-    s->houguCond1 = p->b;
-    s->houguJoin1 = p->c;
-    s->houguCond2 = p->d;
-    s->houguJoin2 = p->e;
-    s->houguCond3 = p->f;
-    s->houguValue1 = p->g;
-    s->houguValue2 = p->h;
-    s->houguValue3 = p->i;
+    unit->infoRank = header->a;
+    unit->houguCond1 = header->b;
+    unit->houguJoin1 = header->c;
+    unit->houguCond2 = header->d;
+    unit->houguJoin2 = header->e;
+    unit->houguCond3 = header->f;
+    unit->houguValue1 = header->g;
+    unit->houguValue2 = header->h;
+    unit->houguValue3 = header->i;
 }
 
-inline void Mv(BattleUnit *s, int bit, int v)
+inline void Mv(BattleUnit *unit, int bit, int v)
 {
-    int k = s->side;
-    int o = s->ailmentStacks;
-    BattleUnit_ClearAilment(s);
-    s->ailmentStacks = o;
-    s->ailmentFlags |= bit;
-    s->ailmentKind = 3;
-    s->ailmentTurns = -1;
-    s->ailmentValue = v;
-    s->ailmentSource = k;
+    int k = unit->side;
+    int o = unit->ailmentStacks;
+    BattleUnit_ClearAilment(unit);
+    unit->ailmentStacks = o;
+    unit->ailmentFlags |= bit;
+    unit->ailmentKind = 3;
+    unit->ailmentTurns = -1;
+    unit->ailmentValue = v;
+    unit->ailmentSource = k;
 }
 
 inline const int &Rf(const int &x)
@@ -85,10 +85,10 @@ void BattleUnit_Load(BattleUnit *unit, int id, int a2, int a3, int a4, int a5, i
         kd = 3;
     else
         kd = 4;
-    Actor *m = Chara_LoadModel(0, kd, Rf(unit->kind), -1, Rf(unit->charaId), 0, a3, a4, 0, a5, a6, 0, 0, 0, 0);
-    if (m) {
-        unit->actor = m;
-        Chara_LoadAtk((AttackOwner *)m);
+    Actor *actor = Chara_LoadModel(0, kd, Rf(unit->kind), -1, Rf(unit->charaId), 0, a3, a4, 0, a5, a6, 0, 0, 0, 0);
+    if (actor) {
+        unit->actor = actor;
+        Chara_LoadAtk((AttackOwner *)actor);
         Chara_LoadMotion(unit->actor);
         if (unit->side < 2)
             unit->role = unit->kind < 0x2F ? 1 : 3;
@@ -210,6 +210,6 @@ void BattleUnit_Load(BattleUnit *unit, int id, int a2, int a3, int a4, int a5, i
             BattleUnit_CreateEffect((EventState *)unit, 0x335200F, 999, -1, 4, 0x100);
         }
         if (a6 == 2 && unit->kind == CHARA_ROBIN)
-            Chara_SetDeathTextures(m->textures, 1);
+            Chara_SetDeathTextures(actor->textures, 1);
     }
 }

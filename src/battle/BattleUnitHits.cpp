@@ -110,9 +110,9 @@ void BattleUnit_RelocateModels(BattleUnit *unit)
         Model_Relocate((Model *)(*(void **)((Record *)unit->prop)->model));
         if (unit->kind == CHARA_KIARA)
             UvAnimData_Relocate((UvAnimData *)((char *)((Record *)unit->prop)->model + 0x24));
-        Record *r = (Record *)unit->prop;
-        if (*(unsigned int *)((char *)r + 4))
-            MotionPak_Relocate((MotionPak *)r->resource);
+        Record *record = (Record *)unit->prop;
+        if (*(unsigned int *)((char *)record + 4))
+            MotionPak_Relocate((MotionPak *)record->resource);
     }
 }
 
@@ -224,11 +224,11 @@ int BattleUnit_Mp(int index)
 
 float BattleUnit_MpPercent(int index)
 {
-    Battle *b = Battle_Get();
-    if (b) {
-        BattleUnit *u = Battle_UnitAt(b->units, index);
-        if (u) {
-            int id = (int)u->actor;
+    Battle *battle = Battle_Get();
+    if (battle) {
+        BattleUnit *unit = Battle_UnitAt(battle->units, index);
+        if (unit) {
+            int id = (int)unit->actor;
             int hp = BattleUnit_Mp(index);
             if (hp <= 0 || Chara_GetMaxMp((Actor *)id) <= 0)
                 return 0.0f;
@@ -285,26 +285,26 @@ struct BattleView : Battle {
     bool Is(int m) const { return (flags & m) != 0; }
 };
 
-inline bool HasA(const Flags *f, int n, int k)
+inline bool HasA(const Flags *flags, int n, int k)
 {
     int q, r;
     Flag_Split(k, &q, &r);
-    return (f[n].w[q] & (1 << r)) != 0;
+    return (flags[n].w[q] & (1 << r)) != 0;
 }
 
-inline bool Has(const Flags *f, int k)
+inline bool Has(const Flags *flags, int k)
 {
     int q, r;
     Flag_Split(k, &q, &r);
-    return (f->w[q] & (1 << r)) != 0;
+    return (flags->w[q] & (1 << r)) != 0;
 }
 
 inline bool BattleUnitView::HasF(int n, int k) const
 {
-    const Flags *f = ((Flags *)effects);
+    const Flags *flags = ((Flags *)effects);
     int q, r;
     Flag_Split(k, &q, &r);
-    return (f[n].w[q] & (1 << r)) != 0;
+    return (flags[n].w[q] & (1 << r)) != 0;
 }
 
 inline bool BattleUnitView::AnyF(int i) const
@@ -318,29 +318,29 @@ inline bool BattleUnitView::AnyF(int i) const
 
 inline bool BattleUnitView::AnyG(int i) const
 {
-    const Flags *p = ((Flags *)effects);
+    const Flags *flags = ((Flags *)effects);
     for (int k = 0; k < 7; k++) {
-        if (Has(p + k, i))
+        if (Has(flags + k, i))
             return true;
     }
     return false;
 }
 
-inline bool Get(const Flags *f, int q, int r)
+inline bool Get(const Flags *flags, int q, int r)
 {
-    return (f->w[q] & (1 << r)) != 0;
+    return (flags->w[q] & (1 << r)) != 0;
 }
 
-inline const Flags *At(const Flags *f, int n)
+inline const Flags *At(const Flags *flags, int n)
 {
-    return f + n;
+    return flags + n;
 }
 
-inline bool K1(const BattleUnitView *u, int n, int k)
+inline bool K1(const BattleUnitView *unit, int n, int k)
 {
     int q, r;
     Flag_Split(k, &q, &r);
-    return Get(&((Flags *)u->effects)[n], q, r);
+    return Get(&((Flags *)unit->effects)[n], q, r);
 }
 
 inline int BattleUnitView::CntA() const
@@ -361,9 +361,9 @@ inline int BattleUnitView::CntB() const
 {
     int c = 0;
     for (int i = 0; i < 35; i++) {
-        const Flags *p = ((Flags *)effects);
-        for (int k = 0; k < 7; k++, p++) {
-            if (Has(p, i)) {
+        const Flags *flags = ((Flags *)effects);
+        for (int k = 0; k < 7; k++, flags++) {
+            if (Has(flags, i)) {
                 c++;
                 break;
             }
@@ -374,11 +374,11 @@ inline int BattleUnitView::CntB() const
 
 inline int BattleUnitView::CntC() const
 {
-    const Flags *f = ((Flags *)effects);
+    const Flags *flags = ((Flags *)effects);
     int c = 0;
     for (int i = 0; i < 35; i++) {
         for (int k = 0; k < 7; k++) {
-            if (Has(&f[k], i)) {
+            if (Has(&flags[k], i)) {
                 c++;
                 break;
             }
@@ -399,14 +399,14 @@ inline void BattleUnitView::Add(int i, int &c) const
 
 bool BattleUnit_CheckPatternCond(BattleUnitView *unit, int type, int kind)
 {
-    BattleView *b = ((BattleView *)Battle_Get());
-    if (b == 0)
+    BattleView *battle = ((BattleView *)Battle_Get());
+    if (battle == 0)
         return 0;
     bool r = false;
     Actor *o0 = unit->master ? unit->master->actor : 0;
-    BattleUnitView *t = (BattleUnitView *)unit->foe;
-    Actor *o = o0;
-    Actor *ta = t ? t->actor : 0;
+    BattleUnitView *foe = (BattleUnitView *)unit->foe;
+    Actor *actor = o0;
+    Actor *ta = foe ? foe->actor : 0;
     switch (type) {
     case 0x0:
         r = true;
@@ -433,76 +433,76 @@ bool BattleUnit_CheckPatternCond(BattleUnitView *unit, int type, int kind)
         r = Chara_GetMpPercent(unit->actor) >= 25.0f;
         break;
     case 0x8:
-        r = o && Chara_GetMpPercent(o) == 100.0f;
+        r = actor && Chara_GetMpPercent(actor) == 100.0f;
         break;
     case 0x9:
-        r = o && Chara_GetMpPercent(o) >= 75.0f;
+        r = actor && Chara_GetMpPercent(actor) >= 75.0f;
         break;
     case 0xa:
-        r = o && Chara_GetMpPercent(o) >= 50.0f;
+        r = actor && Chara_GetMpPercent(actor) >= 50.0f;
         break;
     case 0xb:
-        r = o && Chara_GetMpPercent(o) >= 25.0f;
+        r = actor && Chara_GetMpPercent(actor) >= 25.0f;
         break;
     case 0xc:
         r = unit->ailmentFlags != 0;
         break;
     case 0xd:
-        r = t->ailmentFlags != 0;
+        r = foe->ailmentFlags != 0;
         break;
     case 0xe:
-        r = b->actionCount >= 0x48;
+        r = battle->actionCount >= 0x48;
         break;
     case 0xf:
-        r = b->actionCount >= 0x24;
+        r = battle->actionCount >= 0x24;
         break;
     case 0x10:
-        r = b->actionCount >= 0x12;
+        r = battle->actionCount >= 0x12;
         break;
     case 0x11:
-        r = b->actionCount < 0x12;
+        r = battle->actionCount < 0x12;
         break;
     case 0x19:
-        r = !b->Is(8);
+        r = !battle->Is(8);
         break;
     case 0x1a:
-        r = b->Is(8);
+        r = battle->Is(8);
         break;
     case 0x1b:
-        r = b->turn + 1 == kind;
+        r = battle->turn + 1 == kind;
         break;
     case 0x1c:
-        r = (b->turn + 1) % kind == 0;
+        r = (battle->turn + 1) % kind == 0;
         break;
     case 0x1d:
-        r = (b->turn + 1) % kind == 1;
+        r = (battle->turn + 1) % kind == 1;
         break;
     case 0x1e:
-        r = (b->turn + 1) % kind == 2;
+        r = (battle->turn + 1) % kind == 2;
         break;
     case 0x1f:
-        r = (b->turn + 1) % kind == 3;
+        r = (battle->turn + 1) % kind == 3;
         break;
     case 0x20:
-        r = (b->turn + 1) % kind == 4;
+        r = (battle->turn + 1) % kind == 4;
         break;
     case 0x21:
-        r = (b->turn + 1) % kind == 5;
+        r = (battle->turn + 1) % kind == 5;
         break;
     case 0x34:
-        r = (b->turn + 1) % kind == 6;
+        r = (battle->turn + 1) % kind == 6;
         break;
     case 0x35:
-        r = (b->turn + 1) % kind == 7;
+        r = (battle->turn + 1) % kind == 7;
         break;
     case 0x36:
-        r = (b->turn + 1) % kind == 8;
+        r = (battle->turn + 1) % kind == 8;
         break;
     case 0x37:
-        r = (b->turn + 1) % kind == 9;
+        r = (battle->turn + 1) % kind == 9;
         break;
     case 0x22:
-        r = b->turn + 1 >= kind;
+        r = battle->turn + 1 >= kind;
         break;
     case 0x23:
         r = Chara_GetHpPercent(unit->actor) <= (float)kind;
@@ -539,7 +539,7 @@ bool BattleUnit_CheckPatternCond(BattleUnitView *unit, int type, int kind)
     case 0x29: {
         int id = UnitPattern_GetPriority(kind);
         for (int i = 0; i < 6; i++) {
-            if (b->At(unit->side).Id(i) == id && b->At(unit->side).On(i)) {
+            if (battle->At(unit->side).Id(i) == id && battle->At(unit->side).On(i)) {
                 r = true;
                 break;
             }
@@ -549,7 +549,7 @@ bool BattleUnit_CheckPatternCond(BattleUnitView *unit, int type, int kind)
         r = true;
         int id = UnitPattern_GetPriority(kind);
         for (int i = 0; i < 6; i++) {
-            if (b->At(unit->side).Id(i) == id && b->At(unit->side).On(i)) {
+            if (battle->At(unit->side).Id(i) == id && battle->At(unit->side).On(i)) {
                 r = false;
                 break;
             }
@@ -565,41 +565,41 @@ bool BattleUnit_CheckPatternCond(BattleUnitView *unit, int type, int kind)
         r = Chara_GetHpPercent(ta) > (float)kind;
         break;
     case 0x2e: {
-        int c = t->CntA();
+        int c = foe->CntA();
         r = c >= kind;
     } break;
     case 0x2f:
-        r = BattleUnit_HasEffectOp(t, kind);
+        r = BattleUnit_HasEffectOp(foe, kind);
         break;
     case 0x30:
         switch (kind) {
         case 1:
-            r = BattleUnit_HasEffectOp(t, 5);
+            r = BattleUnit_HasEffectOp(foe, 5);
             break;
         case 2:
-            r = BattleUnit_HasEffectOp(t, 6);
+            r = BattleUnit_HasEffectOp(foe, 6);
             break;
         case 3:
-            r = BattleUnit_HasEffectOp(t, 7);
+            r = BattleUnit_HasEffectOp(foe, 7);
             break;
         case 4:
-            r = BattleUnit_HasEffectOp(t, 8);
+            r = BattleUnit_HasEffectOp(foe, 8);
             break;
         }
         break;
     case 0x31:
         switch (kind) {
         case 1:
-            r = !BattleUnit_HasEffectOp(t, 5);
+            r = !BattleUnit_HasEffectOp(foe, 5);
             break;
         case 2:
-            r = !BattleUnit_HasEffectOp(t, 6);
+            r = !BattleUnit_HasEffectOp(foe, 6);
             break;
         case 3:
-            r = !BattleUnit_HasEffectOp(t, 7);
+            r = !BattleUnit_HasEffectOp(foe, 7);
             break;
         case 4:
-            r = !BattleUnit_HasEffectOp(t, 8);
+            r = !BattleUnit_HasEffectOp(foe, 8);
             break;
         }
         break;
@@ -607,13 +607,13 @@ bool BattleUnit_CheckPatternCond(BattleUnitView *unit, int type, int kind)
     case 0x3c:
     case 0x3d: {
         unsigned int c = 0;
-        if (BattleUnit_HasEffectOp(t, 5))
+        if (BattleUnit_HasEffectOp(foe, 5))
             c = 1;
-        if (BattleUnit_HasEffectOp(t, 6))
+        if (BattleUnit_HasEffectOp(foe, 6))
             c++;
-        if (BattleUnit_HasEffectOp(t, 7))
+        if (BattleUnit_HasEffectOp(foe, 7))
             c++;
-        if (BattleUnit_HasEffectOp(t, 8))
+        if (BattleUnit_HasEffectOp(foe, 8))
             c++;
         if (type == 0x3b)
             r = (int)c >= kind;
@@ -625,15 +625,15 @@ bool BattleUnit_CheckPatternCond(BattleUnitView *unit, int type, int kind)
     }
     case 0x32:
         for (int i = 0; i < 6; i++) {
-            if (b->At(t->side).Id(i) == 0x20) {
+            if (battle->At(foe->side).Id(i) == 0x20) {
                 r = true;
                 break;
             }
         }
         break;
     case 0x33:
-        r = BattleUnit_HasEffectOp(t, 5) && BattleUnit_HasEffectOp(t, 6) && BattleUnit_HasEffectOp(t, 7) &&
-            BattleUnit_HasEffectOp(t, 8);
+        r = BattleUnit_HasEffectOp(foe, 5) && BattleUnit_HasEffectOp(foe, 6) && BattleUnit_HasEffectOp(foe, 7) &&
+            BattleUnit_HasEffectOp(foe, 8);
         break;
     case 0x38:
         r = unit->houguUses >= kind;
@@ -942,28 +942,28 @@ void BattleUnit_GetTargets(BattleUnit *unit, int kind, BattleUnit **out)
         *out = unit;
         break;
     case 1: {
-        BattleUnit *u = unit->foe;
-        if (u)
-            *out = u;
+        BattleUnit *foe = unit->foe;
+        if (foe)
+            *out = foe;
         break;
     }
     case 2: {
         if (unit->master)
             *out = unit->master;
         else {
-            BattleUnit *u = unit->servant;
-            if (u)
-                *out = u;
+            BattleUnit *servant = unit->servant;
+            if (servant)
+                *out = servant;
         }
         break;
     }
     case 3: {
-        Battle *b = Battle_Get();
-        if (b) {
+        Battle *battle = Battle_Get();
+        if (battle) {
             int i = 0;
             int n = 0;
             BattleUnit **p = out;
-            out = b->units;
+            out = battle->units;
             for (; i < 4; i++, out++) {
                 BattleUnit *u = V(out, i);
                 if (u && i != unit->side) {
@@ -975,16 +975,16 @@ void BattleUnit_GetTargets(BattleUnit *unit, int kind, BattleUnit **out)
         break;
     }
     case 4: {
-        Battle *b = Battle_Get();
-        if (b) {
+        Battle *battle = Battle_Get();
+        if (battle) {
             int i = 0;
             int n = 0;
             BattleUnit **p = out;
-            out = b->units;
+            out = battle->units;
             for (; i < 4; i++, out++) {
-                BattleUnit *u = V(out, i);
-                if (u && u->role == 2) {
-                    p[n] = u;
+                BattleUnit *target = V(out, i);
+                if (target && target->role == 2) {
+                    p[n] = target;
                     n++;
                 }
             }
@@ -992,12 +992,12 @@ void BattleUnit_GetTargets(BattleUnit *unit, int kind, BattleUnit **out)
         break;
     }
     case 5: {
-        Battle *b = Battle_Get();
-        if (b) {
+        Battle *battle = Battle_Get();
+        if (battle) {
             for (int i = 0; i < 4; i++) {
-                BattleUnit *u = At(b->units, i);
-                if (u && (u->role == 1 || u->role == 3)) {
-                    *out = u;
+                BattleUnit *target = At(battle->units, i);
+                if (target && (target->role == 1 || target->role == 3)) {
+                    *out = target;
                     out++;
                 }
             }

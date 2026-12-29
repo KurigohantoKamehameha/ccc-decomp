@@ -20,9 +20,9 @@ void Mob_Draw(void *, int, float, float);
 void Mob_GetPartPos(void *, int, Vec3Copy *);
 void PopupDialog_Draw(void *);
 
-inline void GetPos(Mob *l, Vec3Copy *p, int part)
+inline void GetPos(Mob *mob, Vec3Copy *p, int part)
 {
-    Mob_GetPartPos(l->layout, part, p);
+    Mob_GetPartPos(mob->layout, part, p);
 }
 
 void GameOverMenu_Draw(GameOver *gameOver)

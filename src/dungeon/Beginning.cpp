@@ -17,16 +17,6 @@
 #include "game/task_globals.h"
 #include "game/tex_bank_funcs.h"
 
-extern "C" {
-extern char D_089BC3E0[1];
-extern char D_089BC3F0[1];
-extern char D_089BC410[1];
-extern char D_089BC430[1];
-extern char D_089BC450[1];
-extern char D_089BC45C[1];
-extern char D_089BC468[];
-}
-
 void Beginning_Open(void)
 {
     if (g_Beginning != 0) {
@@ -55,50 +45,52 @@ void *Beginning_Ctor(void *arg0)
     return arg0;
 }
 
-void Beginning_Dtor(Beginning *t, int f)
+void Beginning_Dtor(Beginning *beginning, int f)
 {
-    if (t) {
-        t->vtable = Beginning_vtable;
-        Beginning_ReleasePack(t);
+    if (beginning) {
+        beginning->vtable = Beginning_vtable;
+        Beginning_ReleasePack(beginning);
         g_Beginning = 0;
-        Task_Dtor((Task *)t, 0);
+        Task_Dtor((Task *)beginning, 0);
         if (f & 1)
-            Mem_Free(t);
+            Mem_Free(beginning);
     }
 }
 
-void Beginning_RequestPack(Beginning *s)
+void Beginning_RequestPack(Beginning *beginning)
 {
-    s->state = 0;
-    s->step = 0xA;
+    beginning->state = 0;
+    beginning->step = 0xA;
     LoadScreen_SetMode(1);
-    Pak_Request(D_089BC3E0, 0, -1, 0, 0);
+    Pak_Request("pack/beginning", 0, -1, 0, 0);
 }
 
-void Beginning_LoadAssets(Beginning *o)
+void Beginning_LoadAssets(Beginning *beginning)
 {
     float v[4];
     int k;
     v[0] = 240.0f;
     v[1] = 136.0f;
     v[2] = 0.0f;
-    TexBank_Load(D_089BC3F0, 0x10B, 0);
-    LayoutRes_Load(D_089BC410, 0x45, (void *)1);
-    ResTable_Add(D_089BC430, 0x1D);
+    TexBank_Load("interface/beginning/0000.txb", 0x10B, 0);
+    LayoutRes_Load("interface/beginning/beg_all.dat", 0x45, (void *)1);
+    ResTable_Add("interface/beginning/0000.mob", 0x1D);
     Mob_MoveRootParts(LayoutRes_Get(0x45, 1), (const Vec3A *)v);
     Mob_SetFrame(LayoutRes_Get(0x45, 1), 0x10B);
     Mob_SetPriority(LayoutRes_Get(0x45, 1), 0xB);
     Sound_LoadBank((Sound *)g_Sound, 0x91);
     Sound_LoadBank((Sound *)g_Sound, 0xA9);
-    o->mob = Mob_CreateOrFail(1, LayoutRes_Get(0x45, 1), -1, 0, 0);
-    *((struct Mob *)o->mob)->packs = 0x1D;
-    Hud_SetRemainingDigits(o, Beginning_GetRemainingCount(o, Day_GetRound() - 1));
-    k = Mob_FindPart(((struct Mob *)o->mob)->layout, D_089BC450);
+    beginning->mob = Mob_CreateOrFail(1, LayoutRes_Get(0x45, 1), -1, 0, 0);
+    *((struct Mob *)beginning->mob)->packs = 0x1D;
+    Hud_SetRemainingDigits(beginning, Beginning_GetRemainingCount(beginning, Day_GetRound() - 1));
+    k = Mob_FindPart(((struct Mob *)beginning->mob)->layout, "before_tex");
     if (k != -1)
-        Mob_SetPartImage(((struct Mob *)o->mob)->layout, k, 0, Beginning_GetRoundImage(o, Day_GetRound() - 1));
-    k = Mob_FindPart(((struct Mob *)o->mob)->layout, D_089BC45C);
+        Mob_SetPartImage(
+            ((struct Mob *)beginning->mob)->layout, k, 0, Beginning_GetRoundImage(beginning, Day_GetRound() - 1));
+    k = Mob_FindPart(((struct Mob *)beginning->mob)->layout, "after_tex");
     if (k != -1)
-        Mob_SetPartImage(((struct Mob *)o->mob)->layout, k, 0, Beginning_GetRoundImage(o, Day_GetRound()));
+        Mob_SetPartImage(
+            ((struct Mob *)beginning->mob)->layout, k, 0, Beginning_GetRoundImage(beginning, Day_GetRound()));
 }
 
 void Beginning_ReleasePack(Beginning *p0)
@@ -111,13 +103,13 @@ void Beginning_ReleasePack(Beginning *p0)
     if (!(((int)p0->mob) == 0)) {
         Mob_Delete((Mob *)p0->mob);
     }
-    Pak_Release((int)(&D_089BC468));
+    Pak_Release((int)("pack/beginning.pak"));
 }
 
-void Beginning_Draw(Beginning *s)
+void Beginning_Draw(Beginning *beginning)
 {
-    if (s->state == 10)
-        Mob_Draw(((struct Mob *)s->mob)->layout, 0.0f, 0.0f, 0);
+    if (beginning->state == 10)
+        Mob_Draw(((struct Mob *)beginning->mob)->layout, 0.0f, 0.0f, 0);
 }
 
 typedef struct T {

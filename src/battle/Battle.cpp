@@ -258,12 +258,12 @@ int Battle_IsAutoBattle(void)
 
 int Battle_IsKind2FPair(void)
 {
-    Battle *b = Battle_Get();
-    if (Battle_IsAutoBattle() && b) {
+    Battle *battle = Battle_Get();
+    if (Battle_IsAutoBattle() && battle) {
         BattleUnit *u[2];
         int i;
         for (i = 0; i < 2; i++)
-            u[i] = Battle_UnitAt(b->units, i);
+            u[i] = Battle_UnitAt(battle->units, i);
         if (u[0] && u[1] && u[0]->kind == 0x2F && u[1]->kind == 0x2F)
             return 1;
     }
@@ -448,21 +448,21 @@ inline void *operator new(unsigned int size)
     return Mem_New(size);
 }
 
-void Battle_Enter(Battle *b)
+void Battle_Enter(Battle *battle)
 {
-    ((EnterB *)b)->camera = File_Load(s_battle_Script_camSp_dat, 0, 0, -1, 0, 0);
-    ((EnterB *)b)->script = new NewScript;
-    Script_LoadFile(((EnterB *)b)->script, s_battle_Script_battleSeq_dat);
-    Script_PrepareSub(((EnterB *)b)->script, ((int *)((EnterB *)b)->script->base)[0]);
-    Script_Update(((EnterB *)b)->script, 1);
-    ((EnterB *)b)->hud = new Hud;
+    ((EnterB *)battle)->camera = File_Load(s_battle_Script_camSp_dat, 0, 0, -1, 0, 0);
+    ((EnterB *)battle)->script = new NewScript;
+    Script_LoadFile(((EnterB *)battle)->script, s_battle_Script_battleSeq_dat);
+    Script_PrepareSub(((EnterB *)battle)->script, ((int *)((EnterB *)battle)->script->base)[0]);
+    Script_Update(((EnterB *)battle)->script, 1);
+    ((EnterB *)battle)->hud = new Hud;
     for (int i = 0; i < 2; i++) {
-        ((EnterB *)b)->sub[i].a = 0;
-        ((EnterB *)b)->sub[i].c = -1;
-        ((EnterB *)b)->sub[i].b = -1;
+        ((EnterB *)battle)->sub[i].a = 0;
+        ((EnterB *)battle)->sub[i].c = -1;
+        ((EnterB *)battle)->sub[i].b = -1;
     }
     new X18;
-    ((EnterB *)b)->startVoice = -1;
+    ((EnterB *)battle)->startVoice = -1;
 }
 
 void Battle_StartEffectLoad(Battle *battle)
@@ -621,12 +621,12 @@ typedef struct Side {
 
 void Battle_ResetToStart(Battle *battle)
 {
-    Side *s = ((Side *)battle->units);
-    BattleUnit_SetState((BattleUnitView *)s->u[0], 0, 0);
-    BattleUnit_SetState((BattleUnitView *)s->u[1], 0, 0);
-    BattleUnit_Show((BattleUnit *)s->u[0], 0, 3, 0);
-    BattleUnit_Show((BattleUnit *)s->u[0], 1, 2, 0);
-    BattleUnit_Show((BattleUnit *)s->u[0], 0, 0, 0);
+    Side *side = ((Side *)battle->units);
+    BattleUnit_SetState((BattleUnitView *)side->u[0], 0, 0);
+    BattleUnit_SetState((BattleUnitView *)side->u[1], 0, 0);
+    BattleUnit_Show((BattleUnit *)side->u[0], 0, 3, 0);
+    BattleUnit_Show((BattleUnit *)side->u[0], 1, 2, 0);
+    BattleUnit_Show((BattleUnit *)side->u[0], 0, 0, 0);
     Battle_GetBasePositions(
         battle, 2, (UnitPosition *)&g_BattleBasePositions[0], (UnitPosition *)&g_BattleBasePositions[1]);
     Battle_PlaceUnits(battle, 2);
@@ -639,8 +639,8 @@ struct RequestDeleteView {
 
 void Battle_RequestDelete(void *sArg)
 {
-    RequestDeleteView *s = (RequestDeleteView *)sArg;
-    s->v = 1;
+    RequestDeleteView *battle = (RequestDeleteView *)sArg;
+    battle->v = 1;
 }
 
 void Battle_Finish(int p0)
@@ -811,7 +811,7 @@ inline void Se(int id, bool ch)
 
 bool Battle_CheckDown(Battle *battle, bool quick)
 {
-    BattleUnit *w;
+    BattleUnit *unit;
     int who;
     int n = 0;
     bool up = 0;
@@ -822,13 +822,13 @@ bool Battle_CheckDown(Battle *battle, bool quick)
         if (Battle_CheckUnitDown(battle, i, quick)) {
             n++;
             if (!quick && i == 1 && 1 == n) {
-                w = l.At(i);
-                int v = EnemyId_GetKillCount(w->kind);
+                unit = l.At(i);
+                int v = EnemyId_GetKillCount(unit->kind);
                 if (v != -1) {
-                    BattleUnit *u = l.At(i);
-                    if (u) {
-                        up = EnemyId_GetRank(BattleUnit_GetCharaId(u), u->kind) <
-                             (EnemyId_GetRankForKills(BattleUnit_GetCharaId(u), v + 1));
+                    BattleUnit *unit = l.At(i);
+                    if (unit) {
+                        up = EnemyId_GetRank(BattleUnit_GetCharaId(unit), unit->kind) <
+                             (EnemyId_GetRankForKills(BattleUnit_GetCharaId(unit), v + 1));
                     }
                 }
             }
@@ -849,10 +849,10 @@ bool Battle_CheckDown(Battle *battle, bool quick)
             l.u[1]->downed = 1;
         }
         if (who != -1 && (who == 0 || who == 1)) {
-            BattleUnit *u = l.At(who);
-            int hp = Chara_GetMaxHp(u->actor);
+            BattleUnit *unit = l.At(who);
+            int hp = Chara_GetMaxHp(unit->actor);
             hp = (int)((hp * battle->reviveHpPercent[who]) / 100.0f);
-            Chara_SetHp(u->actor, hp);
+            Chara_SetHp(unit->actor, hp);
         }
     }
     bool q_any = n > 0;
@@ -906,9 +906,9 @@ void Battle_UpdateResume(Battle *battle)
     case 3:
         if (!battle->resuming) {
             for (int i = 0; i < 4; i++) {
-                BattleUnit *u = Battle_UnitAt(battle->units, i);
-                if (u)
-                    BattleUnit_RelocateModels(u);
+                BattleUnit *unit = Battle_UnitAt(battle->units, i);
+                if (unit)
+                    BattleUnit_RelocateModels(unit);
             }
             EffectSystem_PrepareModels();
             Game_SetSuspended(0);
@@ -1074,25 +1074,25 @@ inline bool Has(BattleUnit **u, int i)
     return r;
 }
 
-inline int Nine(Battle *b)
+inline int Nine(Battle *battle)
 {
     int r = 9;
-    if ((b->flags & 8) && b->turnLimit != 1)
+    if ((battle->flags & 8) && battle->turnLimit != 1)
         r = 4;
     return r;
 }
 
-inline int Rest(Battle *b, int q, Actor *d)
+inline int Rest(Battle *battle, int q, Actor *actor)
 {
     int r = 7;
     if (q != 0x28) {
         r = 8;
         if (q != 0x27) {
-            if (d->charaId == 0x43 || d->charaId == 0x45)
+            if (actor->charaId == 0x43 || actor->charaId == 0x45)
                 r = 9;
             else {
                 r = 0;
-                if (!(b->flags & 8) || b->turnLimit == 1)
+                if (!(battle->flags & 8) || battle->turnLimit == 1)
                     r = 1;
             }
         }
@@ -1100,7 +1100,7 @@ inline int Rest(Battle *b, int q, Actor *d)
     return r;
 }
 
-inline int Rm(Battle *b, int q, Actor *d)
+inline int Rm(Battle *battle, int q, Actor *actor)
 {
     int r;
     if (q == 0x21)
@@ -1109,23 +1109,23 @@ inline int Rm(Battle *b, int q, Actor *d)
         r = 10;
     else if (q == 0x18 || q == 0x20 || q == 0x22 || q == 0x23 || q == 0x25 || q == 0x2A || q == 0x2B || q == 0x2C ||
              q == 0x2E || q == 0x1F)
-        r = Nine(b);
+        r = Nine(battle);
     else
-        r = Rest(b, q, d);
+        r = Rest(battle, q, actor);
     return r;
 }
 
-inline int Main(Battle *b, int q, Actor *d)
+inline int Main(Battle *battle, int q, Actor *actor)
 {
     int r;
     if (q == 0x2F)
         r = 4;
     else if (q == 0x19)
         r = 2;
-    else if (q == 0x18 && d->charaId == 0x67)
+    else if (q == 0x18 && actor->charaId == 0x67)
         r = 4;
     else
-        r = Rm(b, q, d);
+        r = Rm(battle, q, actor);
     return r;
 }
 
@@ -1137,7 +1137,7 @@ inline int Def(int q)
     return r;
 }
 
-inline int Both(Battle *b, int *k, Actor *d)
+inline int Both(Battle *battle, int *k, Actor *actor)
 {
     int c = k[2];
     if ((c == 2 && k[3] == 3) || (k[3] == 2 && c == 3))
@@ -1146,7 +1146,7 @@ inline int Both(Battle *b, int *k, Actor *d)
         return 6;
     if (k[0] == 0x2F || k[1] == 0x2F)
         return 1;
-    return Main(b, k[1], d);
+    return Main(battle, k[1], actor);
 }
 
 int Battle_GetVsType(Battle *battle)
@@ -1163,47 +1163,47 @@ int Battle_GetVsType(Battle *battle)
         }
         kinds[i] = k;
     }
-    BattleUnit *a = us[0];
+    BattleUnit *unit = us[0];
     BattleUnit *c = us[1];
     int ka = -1;
-    if (a)
-        ka = Chara_GetKind(a->actor);
-    Actor *d = 0;
+    if (unit)
+        ka = Chara_GetKind(unit->actor);
+    Actor *actor = 0;
     int kc = -1;
     if (c) {
-        d = c->actor;
-        kc = Chara_GetKind(d);
+        actor = c->actor;
+        kc = Chara_GetKind(actor);
     }
     int r;
-    if (!a)
+    if (!unit)
         r = 2;
     else if (ka == 1 && kc == 1)
-        r = Both(battle, kinds, d);
+        r = Both(battle, kinds, actor);
     else
         r = Def(kinds[1]);
     return r;
 }
 
-inline void Kill(BattleUnit *u)
+inline void Kill(BattleUnit *unit)
 {
-    List_ClearNoFail_0899F058((ListHead *)&u->cameraEvents);
-    List_ClearNoFail_0899F0B8((ListHead *)&u->events11DC);
-    List_ClearNoFail_0899F178((ListHead *)&u->events11E8);
-    List_ClearNoFail_0899F298((ListHead *)&u->events11F4);
-    List_ClearNoFail_0899F2F8((ListHead *)&u->events11F8);
-    List_ClearNoFail_0899F358((ListHead *)&u->events11FC);
-    List_ClearNoFail_0899F3B8((ListHead *)&u->events1200);
-    List_ClearNoFail_0899F5F8((ListHead *)&u->events1218);
-    List_ClearNoFail_0899F658((ListHead *)&u->events121C);
-    List_ClearNoFail_0899F6B8((ListHead *)&u->events1220);
-    List_ClearNoFail_0899F7D8((ListHead *)&u->events122C);
-    List_ClearNoFail_0899F598((ListHead *)&u->events1214);
-    List_ClearNoFail_0899F238((ListHead *)&u->effectEvents);
-    List_ClearNoFail_0899F898((ListHead *)&u->events1234);
-    List_ClearNoFail_0899F8F8((ListHead *)&u->events1238);
-    List_ClearNoFail_0899F958((ListHead *)&u->events123C);
-    List_ClearNoFail_0899F9B8((ListHead *)&u->textEvents);
-    List_ClearNoFail_0899FA18((ListHead *)&u->events1244);
+    List_ClearNoFail_0899F058((ListHead *)&unit->cameraEvents);
+    List_ClearNoFail_0899F0B8((ListHead *)&unit->events11DC);
+    List_ClearNoFail_0899F178((ListHead *)&unit->events11E8);
+    List_ClearNoFail_0899F298((ListHead *)&unit->events11F4);
+    List_ClearNoFail_0899F2F8((ListHead *)&unit->events11F8);
+    List_ClearNoFail_0899F358((ListHead *)&unit->events11FC);
+    List_ClearNoFail_0899F3B8((ListHead *)&unit->events1200);
+    List_ClearNoFail_0899F5F8((ListHead *)&unit->events1218);
+    List_ClearNoFail_0899F658((ListHead *)&unit->events121C);
+    List_ClearNoFail_0899F6B8((ListHead *)&unit->events1220);
+    List_ClearNoFail_0899F7D8((ListHead *)&unit->events122C);
+    List_ClearNoFail_0899F598((ListHead *)&unit->events1214);
+    List_ClearNoFail_0899F238((ListHead *)&unit->effectEvents);
+    List_ClearNoFail_0899F898((ListHead *)&unit->events1234);
+    List_ClearNoFail_0899F8F8((ListHead *)&unit->events1238);
+    List_ClearNoFail_0899F958((ListHead *)&unit->events123C);
+    List_ClearNoFail_0899F9B8((ListHead *)&unit->textEvents);
+    List_ClearNoFail_0899FA18((ListHead *)&unit->events1244);
 }
 
 struct Step {
@@ -1213,29 +1213,29 @@ struct Step {
     Step(BattleUnit *const *a, int b) : i(b) { p = a; }
 };
 
-inline void KillAll(Battle *s)
+inline void KillAll(Battle *battle)
 {
     int i;
-    BattleUnit *w;
+    BattleUnit *unit;
     unsigned h;
     int in;
     BattleUnit *const *p;
     i = 0;
     in = 1;
-    w = s->unitArray.u[0];
-    h = w != 0;
-    p = s->unitArray.u;
+    unit = battle->unitArray.u[0];
+    h = unit != 0;
+    p = battle->unitArray.u;
     do {
         if (i < 0 || !in)
-            w = 0;
+            unit = 0;
         else
-            w = *p;
-        h = w != 0;
+            unit = *p;
+        h = unit != 0;
         if (h) {
             BattleUnit *cur = ((i < 0 || !in) ? 0 : *p);
             Step st(p, i);
-            BattleUnit *u = cur;
-            Kill(u);
+            BattleUnit *unit = cur;
+            Kill(unit);
             p = st.p;
             i = st.i;
         }
@@ -1356,26 +1356,26 @@ void Battle_Update(Battle *battle)
                 }
                 {
                     int i;
-                    BattleUnit *w;
+                    BattleUnit *unit;
                     unsigned h;
                     int in;
                     BattleUnit *const *p;
                     i = 0;
                     in = 1;
-                    w = battle->unitArray.u[0];
-                    h = w != 0;
+                    unit = battle->unitArray.u[0];
+                    h = unit != 0;
                     p = battle->unitArray.u;
                     do {
                         if (i < 0 || !in)
-                            w = 0;
+                            unit = 0;
                         else
-                            w = *p;
-                        h = w != 0;
+                            unit = *p;
+                        h = unit != 0;
                         if (h) {
                             BattleUnit *cur = ((i < 0 || !in) ? 0 : *p);
                             Step st(p, i);
-                            BattleUnit *u = cur;
-                            Kill(u);
+                            BattleUnit *unit = cur;
+                            Kill(unit);
                             p = st.p;
                             i = st.i;
                         }

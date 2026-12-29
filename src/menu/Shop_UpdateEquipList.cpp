@@ -35,9 +35,9 @@ void MenuInput_ScrollList(int *, int *, int, int);
 void PopupDialog_SetSelection(void *, int);
 }
 
-inline void Off(Surface *p)
+inline void Off(Surface *surface)
 {
-    p->flags |= g_SurfaceHidden;
+    surface->flags |= g_SurfaceHidden;
 }
 
 void Shop_UpdateEquipList(Shop *shop)
@@ -68,8 +68,8 @@ void Shop_UpdateEquipList(Shop *shop)
     case 2:
         shop->equipListReady = 1;
         if (Layout_IsMotionStop(&shop->listLayout)) {
-            ShopParams *q = &shop->params;
-            if (q->selling == 0)
+            ShopParams *shopParams = &shop->params;
+            if (shopParams->selling == 0)
                 Shop_SetPhase(&shop->state, 3);
             else
                 Shop_SetPhase(&shop->state, 4);
@@ -82,9 +82,9 @@ void Shop_UpdateEquipList(Shop *shop)
             Item *it = (Item *)Shop_GetEquipAt(shop, r.scroll + r.row);
             if (it) {
                 if (Shop_CanBuyEquip((EquipParam *)it, r.quantity, 0) == 1) {
-                    Item *e = 0;
+                    Item *item = 0;
                     int n = 0;
-                    Equip_FindOwned(it->a, it->b, (const EquipParam **)&e, &n);
+                    Equip_FindOwned(it->a, it->b, (const EquipParam **)&item, &n);
                     if (n < 99) {
                         r.itemCategory = it->a;
                         r.itemId = it->b;
@@ -209,8 +209,8 @@ void Shop_UpdateEquipList(Shop *shop)
     case 7:
         shop->equipListReady = 1;
         if (Layout_IsMotionStop(&shop->listLayout)) {
-            ShopParams *q = &shop->params;
-            if (q->itemCategory < 0 && q->itemId < 0)
+            ShopParams *shopParams = &shop->params;
+            if (shopParams->itemCategory < 0 && shopParams->itemId < 0)
                 Shop_SetState(&shop->state, Shop_UpdateCategoryMenu_method, 0);
             else
                 Shop_SetPhase(&shop->state, 8);
@@ -226,8 +226,8 @@ void Shop_UpdateEquipList(Shop *shop)
     }
     case 9:
         if (Layout_IsMotionStop(&shop->listLayout)) {
-            ShopParams *q = &shop->params;
-            if (q->selling == 0)
+            ShopParams *shopParams = &shop->params;
+            if (shopParams->selling == 0)
                 Shop_SetPhase(&shop->state, 10);
             else
                 Shop_SetPhase(&shop->state, 11);
@@ -236,17 +236,17 @@ void Shop_UpdateEquipList(Shop *shop)
         break;
     case 10: {
         ShopParams r = shop->params;
-        Item *e = 0;
+        Item *item = 0;
         int n = 0;
-        Equip_FindOwned(r.itemCategory, r.itemId, (const EquipParam **)&e, &n);
+        Equip_FindOwned(r.itemCategory, r.itemId, (const EquipParam **)&item, &n);
         bool done = false;
         bool cancel = false;
-        if (e) {
+        if (item) {
             if (MenuInput_IsCirclePressed(-1)) {
                 int cost;
                 done = true;
                 cost = 0;
-                if (Shop_CanBuyEquip((EquipParam *)e, r.quantity, &cost) == 1) {
+                if (Shop_CanBuyEquip((EquipParam *)item, r.quantity, &cost) == 1) {
                     Se_Play(0x1BC);
                     Shop_PlayRandomVoice3(shop);
                     Shop_SetSoldOut(r.itemCategory, r.itemId);
@@ -257,10 +257,10 @@ void Shop_UpdateEquipList(Shop *shop)
                 cancel = true;
             } else {
                 int old = r.quantity;
-                Shop_UpdateCount(shop, n, e->buyPrice, e->a, e->b);
+                Shop_UpdateCount(shop, n, item->buyPrice, item->a, item->b);
                 ShopParams t = shop->params;
                 int cnt = t.quantity;
-                if (g_Save.money - e->buyPrice * cnt < 0)
+                if (g_Save.money - item->buyPrice * cnt < 0)
                     t.quantity = old;
                 Shop_SetParam(&shop->state, &t);
                 shop->confirmOpen = 1;
@@ -278,30 +278,30 @@ void Shop_UpdateEquipList(Shop *shop)
         break;
     }
     case 11: {
-        Item *e = 0;
-        ShopParams *q = &shop->params;
+        Item *item = 0;
+        ShopParams *shopParams = &shop->params;
         int n = 0;
-        Equip_FindOwned(q->itemCategory, q->itemId, (const EquipParam **)&e, &n);
-        if (Equip_IsEquipped((EquipEntry *)e))
+        Equip_FindOwned(shopParams->itemCategory, shopParams->itemId, (const EquipParam **)&item, &n);
+        if (Equip_IsEquipped((EquipEntry *)item))
             n--;
         bool done = false;
         bool cancel = false;
-        if (e) {
+        if (item) {
             if (MenuInput_IsCirclePressed(3)) {
                 done = true;
                 Se_Play(0x1BC);
                 Shop_PlayRandomVoice5(shop);
-                int k = q->quantity;
-                int c = e->sellPrice;
+                int k = shopParams->quantity;
+                int c = item->sellPrice;
                 c *= k;
-                Save *g = &g_Save;
-                c = g->money + c;
-                ShopSlot_Set(&shop->slot, c, q->itemCategory, q->itemId, -k);
+                Save *save = &g_Save;
+                c = save->money + c;
+                ShopSlot_Set(&shop->slot, c, shopParams->itemCategory, shopParams->itemId, -k);
             } else if (MenuInput_IsCrossPressed(1)) {
                 done = true;
                 cancel = true;
             } else {
-                Shop_UpdateCount(shop, n, e->sellPrice, e->a, e->b);
+                Shop_UpdateCount(shop, n, item->sellPrice, item->a, item->b);
                 shop->confirmOpen = 1;
             }
         }
@@ -383,8 +383,8 @@ void Shop_UpdateEquipList(Shop *shop)
         break;
     case 19:
         if (Layout_IsMotionStopAt(&shop->listLayout, 7)) {
-            ShopParams *q = &shop->params;
-            if (q->f8 == 0)
+            ShopParams *shopParams = &shop->params;
+            if (shopParams->f8 == 0)
                 Shop_SetPhase(&shop->state, 21);
             else
                 Shop_SetPhase(&shop->state, 1);
@@ -414,16 +414,16 @@ void Shop_UpdateEquipList(Shop *shop)
         break;
     case 23:
         if (MenuInput_IsCirclePressed(-1)) {
-            ShopParams *q = &shop->params;
-            int sel = q->fC;
-            Item *e = 0;
+            ShopParams *shopParams = &shop->params;
+            int sel = shopParams->fC;
+            Item *item = 0;
             int n = 0;
-            Equip_FindOwned(q->itemCategory, q->itemId, (const EquipParam **)&e, &n);
+            Equip_FindOwned(shopParams->itemCategory, shopParams->itemId, (const EquipParam **)&item, &n);
             int se = 0x18;
-            if (e) {
+            if (item) {
                 if (sel == 0) {
-                    if (Equip_IsNotEquipped((EquipEntry *)e)) {
-                        if (Equip_SetSlot0(q->itemCategory, q->itemId))
+                    if (Equip_IsNotEquipped((EquipEntry *)item)) {
+                        if (Equip_SetSlot0(shopParams->itemCategory, shopParams->itemId))
                             Shop_SetPhase(&shop->state, 24);
                         else
                             se = 7;
@@ -431,8 +431,8 @@ void Shop_UpdateEquipList(Shop *shop)
                         se = 7;
                     }
                 } else if (sel == 1) {
-                    if (Equip_IsNotEquipped((EquipEntry *)e)) {
-                        if (Equip_SetSlot1(q->itemCategory, q->itemId))
+                    if (Equip_IsNotEquipped((EquipEntry *)item)) {
+                        if (Equip_SetSlot1(shopParams->itemCategory, shopParams->itemId))
                             Shop_SetPhase(&shop->state, 24);
                         else
                             se = 7;
@@ -452,8 +452,8 @@ void Shop_UpdateEquipList(Shop *shop)
             if (MenuInput_IsUpDownPressed())
                 r.fC = !r.fC;
             Shop_SetParam(&shop->state, &r);
-            ShopParams *q = &shop->params;
-            Pos2 p(0.0f, q->fC * 23.0f);
+            ShopParams *shopParams = &shop->params;
+            Pos2 p(0.0f, shopParams->fC * 23.0f);
             Layout_SetPartOffsetNamed(&shop->listLayout, g_ShopEquipListShar32x3200Part2, (const Vec2 *)&p);
             Layout_SetPartOffsetNamed(&shop->listLayout, shop->cursorPart, (const Vec2 *)&p);
         }

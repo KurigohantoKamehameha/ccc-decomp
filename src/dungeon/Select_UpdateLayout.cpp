@@ -22,15 +22,11 @@ typedef struct Select {
     int previousRow;
 } Select;
 
-extern char D_089BCB6C[1];
-extern char D_089BCAE0[1];
-extern char D_089BCB1C[1];
-
 void Select_UpdateLayout(Select *select)
 {
-    int p0 = Mob_FindPart(select->mob->layout, D_089BCB6C);
-    int p1 = Mob_FindPart(select->mob->layout, D_089BCAE0);
-    int p2 = Mob_FindPart(select->mob->layout, D_089BCB1C);
+    int p0 = Mob_FindPart(select->mob->layout, "list_base00");
+    int p1 = Mob_FindPart(select->mob->layout, "list_nm00");
+    int p2 = Mob_FindPart(select->mob->layout, "list_font00");
     Rect r0;
     Rect r10, r20, r30;
     Rect r40, r50, r60;
@@ -54,7 +50,7 @@ void Select_UpdateLayout(Select *select)
         Mob_GetPartPos(select->mob->layout, p1 + 4, &r20);
         Mob_GetPartPos(select->mob->layout, p2 + 4, &r30);
     }
-    int p3 = Mob_FindPart(select->mob->layout, D_089BCB64);
+    int p3 = Mob_FindPart(select->mob->layout, "cursor");
     if (p3 != -1) {
         LayoutColor c0 = Mob_GetPartColor(select->mob->layout, p3);
         LayoutColor c1 = c0;

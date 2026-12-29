@@ -23,15 +23,15 @@ void PoemTask_SpawnLight(PoemTask *poemTask)
 {
     if (Layout_GetFrame(&poemTask->layout) % 2 == 0) {
         struct R r;
-        Effect *t;
-        r = Layout_GetPartColorNamed(&poemTask->layout, (char *)D_089BD5E8);
-        if (r.ok && (t = EffectSystem_Create(0x20C8032, 1))) {
-            t->flags |= 0x4000;
-            t->updateCallback = EffectFollow_Update;
-            t->updateArg = poemTask;
-            t->drawCallback = EffectFollow_Init;
-            t->drawArg = (int)poemTask;
-            t->callbackFlags |= g_EffectCallbackAfterFlag;
+        Effect *effect;
+        r = Layout_GetPartColorNamed(&poemTask->layout, "light");
+        if (r.ok && (effect = EffectSystem_Create(0x20C8032, 1))) {
+            effect->flags |= 0x4000;
+            effect->updateCallback = EffectFollow_Update;
+            effect->updateArg = poemTask;
+            effect->drawCallback = EffectFollow_Init;
+            effect->drawArg = (int)poemTask;
+            effect->callbackFlags |= g_EffectCallbackAfterFlag;
         }
     }
 }

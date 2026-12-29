@@ -166,9 +166,9 @@ struct StartShotCamera {
 
 int BattleUnit_StartShot(BattleUnit *unit, int id, int pri, int c, int d)
 {
-    BattleView *b = ((BattleView *)Battle_Get());
-    if (b) {
-        int k = b->Kind(b->actionIdx);
+    BattleView *battle = ((BattleView *)Battle_Get());
+    if (battle) {
+        int k = battle->Kind(battle->actionIdx);
         if ((k == 0xB || k == 0xC) && ((k == 0xB && unit->side == 0) || (k == 0xC && unit->side == 1)))
             return 0;
     }
@@ -187,20 +187,20 @@ int BattleUnit_StartShot(BattleUnit *unit, int id, int pri, int c, int d)
                 if (unit->side >= 2)
                     BattleUnit_SetTurnTarget((BattleUnitView *)unit, 0, 0);
             } else {
-                BattleView *q = ((BattleView *)Battle_Get());
-                if (q) {
+                BattleView *battle = ((BattleView *)Battle_Get());
+                if (battle) {
                     if (id != -1) {
-                        BattleCameraShot rec = q->camera->shots[id];
+                        BattleCameraShot rec = battle->camera->shots[id];
                         if (rec.freezeFrames > 0) {
-                            q->freezeFrames = rec.freezeFrames;
-                            q->timeFlags |= 1;
+                            battle->freezeFrames = rec.freezeFrames;
+                            battle->timeFlags |= 1;
                             int t = rec.delay;
                             int sd = unit->side;
-                            q->nextShotDelay = t;
-                            q->nextShotId = id;
-                            q->nextShotUnit = sd;
+                            battle->nextShotDelay = t;
+                            battle->nextShotId = id;
+                            battle->nextShotUnit = sd;
                         } else {
-                            q->shotUnit = unit;
+                            battle->shotUnit = unit;
                             if (id >= 0) {
                                 GameCamera_SetMode((GameCamera *)((StartShotCamera *)g_Camera), 7, 0);
                                 GameCamera_StartShot((GameCamera *)((StartShotCamera *)g_Camera), id);
@@ -990,9 +990,9 @@ int BattleUnit_ChangeField(BattleUnit *unit, int a, int b)
                         ((ChangeFieldBattleUnitView *)unit)->chargeLevel = 10;
                         if (((ChangeFieldBattleUnitView *)unit)->K() == CHARA_ARCHER_3 &&
                             ((ChangeFieldBattleUnitView *)unit)->side == 1) {
-                            Battle *q = Battle_Get();
-                            if (q)
-                                q->timeFlags |= 8;
+                            Battle *battle = Battle_Get();
+                            if (battle)
+                                battle->timeFlags |= 8;
                         }
                     }
                     if (((ChangeFieldBattleUnitView *)unit)->Has(0, 0x19))
@@ -1001,9 +1001,9 @@ int BattleUnit_ChangeField(BattleUnit *unit, int a, int b)
                         if (((ChangeFieldBattleUnitView *)unit)->foe->chargeLevel >= 10) {
                             ((ChangeFieldBattleUnitView *)unit)->foe->chargeLevel = 0;
                             if (((ChangeFieldBattleUnitView *)unit)->side == 0) {
-                                Battle *q = Battle_Get();
-                                if (q)
-                                    q->timeFlags |= 0x10;
+                                Battle *battle = Battle_Get();
+                                if (battle)
+                                    battle->timeFlags |= 0x10;
                             }
                         }
                         if (((ChangeFieldBattleUnitView *)((ChangeFieldBattleUnitView *)unit)->foe)->Has(0, 0x1B))
@@ -1402,15 +1402,15 @@ inline void Add(Pos3 &d, const Pos3 &a, const Pos3 &b)
 
 int BattleUnit_MoveTo(Unit *unit, int mode, int kind, int id, float x, float y, float z)
 {
-    MoveToBattle *b = (MoveToBattle *)Battle_Get();
-    if (b) {
-        int k = b->At(b->actionIdx);
+    MoveToBattle *battle = (MoveToBattle *)Battle_Get();
+    if (battle) {
+        int k = battle->At(battle->actionIdx);
         if ((k == 0xB || k == 0xC) && ((k == 0xB && unit->side == 0) || (k == 0xC && unit->side == 1)))
             return 0;
     }
     if (!BattleUnit_CheckCond((BattleUnit *)unit, id))
         return 0;
-    if (!b)
+    if (!battle)
         return 0;
     if (mode == 0) {
         if (kind == 0) {
@@ -1435,16 +1435,16 @@ int BattleUnit_MoveTo(Unit *unit, int mode, int kind, int id, float x, float y, 
             pos.y += y;
             int kk = unit->K();
             if (kk == 1) {
-                Unit *t = unit->master;
-                if (t) {
-                    t->pos = pos;
-                    BattleUnit_Update((BattleUnit *)t);
+                Unit *master = unit->master;
+                if (master) {
+                    master->pos = pos;
+                    BattleUnit_Update((BattleUnit *)master);
                 }
             } else if (kk == 2) {
-                Unit *t = unit->servant;
-                if (t) {
-                    t->pos = pos;
-                    BattleUnit_Update((BattleUnit *)t);
+                Unit *servant = unit->servant;
+                if (servant) {
+                    servant->pos = pos;
+                    BattleUnit_Update((BattleUnit *)servant);
                 }
             }
         } else if (kind == 1) {
@@ -1468,9 +1468,9 @@ int BattleUnit_MoveTo(Unit *unit, int mode, int kind, int id, float x, float y, 
         }
     } else if (mode == 1 || mode == 2) {
         Pos3 p0, p1;
-        Battle_GetBasePositions((Battle *)b, mode != 1, (UnitPosition *)&p0, (UnitPosition *)&p1);
+        Battle_GetBasePositions((Battle *)battle, mode != 1, (UnitPosition *)&p0, (UnitPosition *)&p1);
         Pos3 *q0 = &p0, *q1 = &p1;
-        Unit **sd = b->side;
+        Unit **sd = battle->side;
         sd[0]->pos = *q0;
         sd[1]->pos = *q1;
         BattleUnit_Update((BattleUnit *)sd[0]);

@@ -90,9 +90,9 @@ void HuntingGet_RequestPack(HuntingGet *huntingGet)
     LoadScreen_SetMode(0);
     if (huntingGet->state < 2) {
         if (huntingGet->state >= 0)
-            Pak_Request(D_089BC030, 0, -1, 0, 0);
+            Pak_Request("pack/hunting_get", 0, -1, 0, 0);
     } else if (huntingGet->state < 4)
-        Pak_Request(D_089BC044, 0, -1, 0, 0);
+        Pak_Request("pack/hunting_title", 0, -1, 0, 0);
 }
 
 void HuntingGet_Unload(HuntingGet *huntingGet)

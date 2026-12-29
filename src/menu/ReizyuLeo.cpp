@@ -18,13 +18,13 @@ extern char s_interface_reizyu_leo_rei_10_dat[1], s_interface_reizyu_leo_rei_10_
 bool ReizyuLeo_Open(void)
 {
     if (!g_ReizyuLeo) {
-        struct ReizyuLeo *r = 0;
+        struct ReizyuLeo *reizyuLeo = 0;
         struct ReizyuLeo *p = (struct ReizyuLeo *)Mem_New(0xB0);
         if (p) {
             ReizyuLeo_LoadAssets((int)p);
-            r = p;
+            reizyuLeo = p;
         }
-        g_ReizyuLeo = r;
+        g_ReizyuLeo = reizyuLeo;
     }
     return g_ReizyuLeo != 0;
 }

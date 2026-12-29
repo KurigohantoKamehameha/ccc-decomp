@@ -15,13 +15,13 @@ void NameEntry_DrawGender(NameEntry *);
 void NameEntry_DrawName(NameEntry *);
 void NameEntry_DrawNick(NameEntry *);
 
-inline void Tint(NameEntry *s, const char *part)
+inline void Tint(NameEntry *entry, const char *part)
 {
-    LayoutColor c = Layout_GetPartColorNamed(&s->layout, part);
+    LayoutColor c = Layout_GetPartColorNamed(&entry->layout, part);
     c.rgba[0] = 0xD;
     c.rgba[1] = 0x30;
     c.rgba[2] = 0x48;
-    Layout_SetPartColorNamed(&s->layout, part, c);
+    Layout_SetPartColorNamed(&entry->layout, part, c);
 }
 
 void NameEntry_Draw(NameEntry *entry)

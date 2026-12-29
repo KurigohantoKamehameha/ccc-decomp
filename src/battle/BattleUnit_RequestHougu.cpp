@@ -17,9 +17,9 @@ inline void PlayVoice(int id, int ch, unsigned char z, int x, int y)
     Sound_PlayVoice(g_Sound, id, ch, z, x, y);
 }
 
-inline int Slot(BattleUnit *s)
+inline int Slot(BattleUnit *unit)
 {
-    return Chara_GetSlot(*(int *)((char *)s + 0x18));
+    return Chara_GetSlot(*(int *)((char *)unit + 0x18));
 }
 
 void BattleUnit_RequestHougu(BattleUnit *unit)

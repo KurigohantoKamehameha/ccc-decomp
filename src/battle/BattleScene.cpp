@@ -351,13 +351,13 @@ void Battle_BindFieldTint(Battle *battle)
 {
     int m = BattleEffect_GetFieldSlot();
     if (m != 3) {
-        Src *p = (Src *)BattleEffect_GetField(m);
-        if (p) {
+        Src *source = (Src *)BattleEffect_GetField(m);
+        if (source) {
             for (int i = 0; i < 4; ++i) {
                 int has = Battle_UnitAt(battle->units, i) != 0;
                 if (has) {
                     BattleUnit *unit = Battle_UnitAt(battle->units, i);
-                    *(int *)((char *)unit + 0x1380) = p->link;
+                    *(int *)((char *)unit + 0x1380) = source->link;
                 }
             }
         }
@@ -490,14 +490,14 @@ static inline bool HasFlag(EffectGroup *group, int word, int bit)
     return (group->flags[word] & (1u << bit)) != 0;
 }
 
-static inline bool HasEffect(BattleUnitView *u, unsigned flag)
+static inline bool HasEffect(BattleUnitView *unit, unsigned flag)
 {
     int count = 0;
     int i = 0;
     int word, bit;
     int *wordOut = &word;
     int *bitOut = &bit;
-    EffectGroup *group = u->effects;
+    EffectGroup *group = unit->effects;
     for (; i < 7; ++i, ++group) {
         Flag_Split(flag, wordOut, bitOut);
         if (HasFlag(group, word, bit))
@@ -513,10 +513,10 @@ inline BattleUnitView *At(BattleUnitView **u, int i)
     return u[i];
 }
 
-inline unsigned char Locked(Battle *b, int i)
+inline unsigned char Locked(Battle *battle, int i)
 {
     int r = 0;
-    if ((i == 1 && (g_Battle->flags & 0x400)) || b->undying[i])
+    if ((i == 1 && (g_Battle->flags & 0x400)) || battle->undying[i])
         r = 1;
     return r;
 }
@@ -526,19 +526,19 @@ int Battle_CheckUnitDown(Battle *battle, int i, unsigned char quick)
     bool r = 0;
     int pad[2];
     int *w = pad;
-    BattleUnitView *u = At((BattleUnitView **)battle->units, i);
+    BattleUnitView *unit = At((BattleUnitView **)battle->units, i);
     int locked = Locked(battle, i);
-    if (BattleUnit_IsDead(u) && !locked) {
+    if (BattleUnit_IsDead(unit) && !locked) {
         if (quick)
             r = 1;
-        else if (u->state != 6 && HasEffect(u, 0x14)) {
+        else if (unit->state != 6 && HasEffect(unit, 0x14)) {
             battle->revived[i] = 1;
-            int n = u->Value(0x14);
+            int n = unit->Value(0x14);
             battle->reviveHpPercent[i] = n < 1 ? 1 : n;
-            u->Clear(0x14);
+            unit->Clear(0x14);
         } else {
-            if (u->state != 6)
-                BattleUnit_StartAction(u, 6);
+            if (unit->state != 6)
+                BattleUnit_StartAction(unit, 6);
             r = 1;
         }
     }
@@ -883,14 +883,14 @@ void Battle_PlayStartVoice(Battle *battle, int who)
         Sound_PlayVoice(g_Sound, id, 1, z, 0, 0x7F);
     } else {
         T t;
-        BattleUnit *u;
+        BattleUnit *unit;
         struct T *w = &t;
         for (int i = 0; i < 2; i++) {
             if (Has(battle->units, i)) {
-                u = At(battle->units, i);
-                t.kind[i] = u->kind;
-                u = At(battle->units, i);
-                t.type[i] = Chara_GetKind(u->actor);
+                unit = At(battle->units, i);
+                t.kind[i] = unit->kind;
+                unit = At(battle->units, i);
+                t.type[i] = Chara_GetKind(unit->actor);
             } else {
                 t.kind[i] = -1;
                 t.type[i] = -1;
@@ -900,7 +900,7 @@ void Battle_PlayStartVoice(Battle *battle, int who)
         BattleUnit **us = battle->units;
         Rng r;
         if (sp || t.kind[0] == CHARA_ELIZABETH_PARTNER || t.kind[0] == CHARA_GAWAIN || t.kind[0] == CHARA_GAWAIN_2) {
-            BattleUnit *m;
+            BattleUnit *unit;
             BattleUnit *tgt = 0;
             int line = -1;
             if (who == 0) {
@@ -930,9 +930,9 @@ void Battle_PlayStartVoice(Battle *battle, int who)
                 } else
                     tgt = us[1];
             } else if (t.kind[1] == 0x65) {
-                m = us[1];
-                if (((int *)m)[2])
-                    tgt = m->master;
+                unit = us[1];
+                if (((int *)unit)[2])
+                    tgt = unit->master;
             }
             if (tgt && line != -1) {
                 battle->startVoice = 5;

@@ -273,30 +273,30 @@ void OptionMenu_UpdateOpen(OptionMenu *screen)
         break;
     case 1:
         OptionMenu_LoadConfig(screen);
-        Layout *l = &screen->layout;
-        Layout_Setup(l, 0x415, 0x415, 0x13B, 1, 1);
-        Layout_SetFlags(l, D_08A2933C);
-        Layout_SetLayer(l, screen->layer);
-        Layout *m = (Layout *)&screen->layoutB0;
-        Layout_Setup(m, 0x416, 0x416, 0x13B, 1, 1);
+        Layout *layout = &screen->layout;
+        Layout_Setup(layout, 0x415, 0x415, 0x13B, 1, 1);
+        Layout_SetFlags(layout, D_08A2933C);
+        Layout_SetLayer(layout, screen->layer);
+        Layout *layoutB0 = (Layout *)&screen->layoutB0;
+        Layout_Setup(layoutB0, 0x416, 0x416, 0x13B, 1, 1);
         MenuIndicator_Init(&screen->indicator);
         PartId names[3] = {{s_shar_32x32_00_4, 0x134000C}, {s_shar_32x32_01_3, 0x134000C}, {s_shar_icon_00, 0x1340011}};
         for (unsigned int i = 0; i < 3; i++)
-            Layout_SetPart(l, Layout_FindPart(l, names[i].name), names[i].id);
+            Layout_SetPart(layout, Layout_FindPart(layout, names[i].name), names[i].id);
         const char *hide[8] = {s_shar_csr_00_3, s_shar_no_01_00_2, s_shar_no_01_01, s_shar_no_01_02, s_shar_no_01_03,
             s_opt_csr_l, g_OptionMenuOptCsr01Part, g_OptionMenuOptCsr02Part};
         for (unsigned int i = 0; i < 8; i++)
-            Layout_ShowPartImageNamed(l, hide[i], 0);
+            Layout_ShowPartImageNamed(layout, hide[i], 0);
         for (int i = 0; i < 10; i++) {
             SetupSurface(&screen->surfaces110[i], 0x13B000C, 13);
             SetupSurface(&screen->surfaces430[i], 0x13B000C, 13);
         }
         for (int i = 0; i < 2; i++)
             SetupSurface(&screen->surfaces750[i], 0x13B001B, 13);
-        Layout_PlayMotion(l, 0, 1, 0);
-        Layout_PlayMotion(m, 0, 1, 0);
+        Layout_PlayMotion(layout, 0, 1, 0);
+        Layout_PlayMotion(layoutB0, 0, 1, 0);
         for (int i = 0; i < screen->layoutB0.partCount; i++)
-            Layout_ShowPart(m, i, 0);
+            Layout_ShowPart(layoutB0, i, 0);
         OptionMenu_SetPhase(&screen->state, 2);
         break;
     case 2:

@@ -52,22 +52,22 @@ int Battle_UpdateRevive(Battle *battle)
         for (int i = 0; i < 4; i++) {
             bool has = At(battle->units, i) != 0;
             if (has) {
-                BattleUnit *u = At(battle->units, i);
-                if (u->state == 6 && battle->revived[i]) {
-                    if (BattleUnit_IsActionDone(u)) {
-                        BattleUnit_StartAction(u, 7);
-                        int dmg = (int)((float)(Chara_GetMaxHp(u->actor) * battle->reviveHpPercent[i]) / 100.0f);
-                        BattleHud_ShowRecovery((BattleHud *)((Hud *)g_Battle->hud), u->side, dmg, -1, 12, 0, 0, 0);
-                        Chara_SetHp(u->actor, dmg);
+                BattleUnit *unit = At(battle->units, i);
+                if (unit->state == 6 && battle->revived[i]) {
+                    if (BattleUnit_IsActionDone(unit)) {
+                        BattleUnit_StartAction(unit, 7);
+                        int dmg = (int)((float)(Chara_GetMaxHp(unit->actor) * battle->reviveHpPercent[i]) / 100.0f);
+                        BattleHud_ShowRecovery((BattleHud *)((Hud *)g_Battle->hud), unit->side, dmg, -1, 12, 0, 0, 0);
+                        Chara_SetHp(unit->actor, dmg);
                         Hit hit;
                         int act = 0;
-                        if (u->kind == 0x16)
+                        if (unit->kind == 0x16)
                             act = 4;
                         hit.bone = act;
                         hit.effect = 0x103401E;
-                        BattleUnit_StartHitEffect(u, hit);
+                        BattleUnit_StartHitEffect(unit, hit);
                     }
-                } else if (u->state != 7)
+                } else if (unit->state != 7)
                     n++;
             } else
                 n++;

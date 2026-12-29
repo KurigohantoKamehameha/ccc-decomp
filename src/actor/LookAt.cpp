@@ -492,7 +492,7 @@ ActorMotion *LookAt_Ctor(ActorMotion *motion)
     LookTurn_Ctor(&motion->x);
     LookTurn_Ctor(&motion->y);
     LookTurn_Ctor(&motion->z);
-    Mat4 *a = &motion->headBone;
+    Mat4 *headBone = &motion->headBone;
     ClearXYZ(&motion->ownerPos);
     ClearXYZ(&motion->ownerRot);
     ClearXYZ(&motion->fC0);
@@ -500,9 +500,9 @@ ActorMotion *LookAt_Ctor(ActorMotion *motion)
     ClearXYZ(&motion->position);
     ClearXYZ(&motion->rotation);
     ClearXYZ(&motion->targetPoint);
-    Mat4 *b = &motion->bone2;
-    Mat4 *c = &motion->bone3;
-    Mat4 *d = &motion->headMatrix;
+    Mat4 *bone2 = &motion->bone2;
+    Mat4 *bone3 = &motion->bone3;
+    Mat4 *headMatrix = &motion->headMatrix;
     ClearXYZ(&motion->target);
     motion->state = -1;
     motion->savedState = -1;
@@ -518,10 +518,10 @@ ActorMotion *LookAt_Ctor(ActorMotion *motion)
     motion->held = 0;
     motion->active = 0;
     motion->suspended = 0;
-    Vfpu_Mat4Identity(a);
-    Vfpu_Mat4Identity(b);
-    Vfpu_Mat4Identity(c);
-    Vfpu_Mat4Identity(d);
+    Vfpu_Mat4Identity(headBone);
+    Vfpu_Mat4Identity(bone2);
+    Vfpu_Mat4Identity(bone3);
+    Vfpu_Mat4Identity(headMatrix);
     motion->f250 = 0.0f;
     motion->f254 = 0.0f;
     motion->f258 = 0.0f;
@@ -858,9 +858,9 @@ extern "C" {
 IMat Actor_GetHeadMatrix(void *);
 }
 
-inline void UpdR(Bone *o, float &dst, float &out, float v)
+inline void UpdR(Bone *bone, float &dst, float &out, float v)
 {
-    if (!(Angle_AbsDiff(v, dst) < 1.5f) || (o->flags & 4) || o->force) {
+    if (!(Angle_AbsDiff(v, dst) < 1.5f) || (bone->flags & 4) || bone->force) {
         dst = v;
         out = v;
     }
@@ -967,7 +967,7 @@ void LookAt_ReadBodyYaw(ActorMotion *motion)
     motion->z.current = 0.0f;
 }
 
-float LookAt_GetMatrixYawDeg(Bone *t, int a)
+float LookAt_GetMatrixYawDeg(Bone *bone, int a)
 {
     return Mat4_GetYaw((void *)a) * 57.29578f;
 }

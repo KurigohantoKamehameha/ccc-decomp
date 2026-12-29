@@ -17,7 +17,6 @@
 
 extern "C" {
 extern const ScreenStateFunc D_089BBBC8;
-extern char D_089BBC48[1];
 extern const ScreenStateFunc D_089BBBE8;
 int __record_needed_destruction(int *, int *);
 extern int D_08A293F4;
@@ -76,7 +75,7 @@ void DayEnd_UpdateOpen(DayEnd *dayEnd)
     switch (dayEnd->step) {
     case 0:
         Layout_Setup(&dayEnd->layout, 0x43D, 0x43D, 0x271, 1, 1);
-        Layout_SetPartNamed(&dayEnd->layout, D_089BBC48, 0x134000C);
+        Layout_SetPartNamed(&dayEnd->layout, "bg01", 0x134000C);
         Layout_PlayMotion(&dayEnd->layout, 0, 1, 0);
         dayEnd->seHandle = Se_Play(0x1BE);
         DayEnd_SetPhase((DayEnd *)dayEnd->state, 1);

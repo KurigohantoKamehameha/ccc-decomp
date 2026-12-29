@@ -63,13 +63,13 @@ typedef struct Param {
 void Master_SetEquip(Actor *actor, int slot, int a, int b, unsigned char keep)
 {
     if (actor->data && !Chara_GetKind(actor)) {
-        Param *p = (Param *)actor->data;
+        Param *param = (Param *)actor->data;
         if (!slot) {
-            p->a = a;
-            p->b = b;
+            param->a = a;
+            param->b = b;
         } else if (slot == 1) {
-            p->c = a;
-            p->d = b;
+            param->c = a;
+            param->d = b;
         }
         Chara_RecalcMaxMp(actor, keep);
         if (keep) {
@@ -123,35 +123,35 @@ int Master_GetEquipSkillAt(Actor *actor, int i, int kind)
     int r[4] = {-1, -1, -1, -1};
     int n = 0;
     if (actor->data && !Chara_GetKind(actor)) {
-        Eq *e = (Eq *)actor->data;
-        if (e->a != -1 && e->b != -1) {
-            EquipParam *it = Equip_Find(e->a, e->b);
+        Eq *data = (Eq *)actor->data;
+        if (data->a != -1 && data->b != -1) {
+            EquipParam *it = Equip_Find(data->a, data->b);
             if (it) {
                 if (it->skill1Category != -1 && it->skill1Item != -1) {
-                    if (it->skill1Category == e->c && it->skill1Item == e->d && it->skill1 != -1 &&
+                    if (it->skill1Category == data->c && it->skill1Item == data->d && it->skill1 != -1 &&
                         Skill_IsInScope(it->skill1, kind))
                         r[n++] = it->skill1;
                 } else if (it->skill1 != -1 && Skill_IsInScope(it->skill1, kind))
                     r[n++] = it->skill1;
                 if (it->skill2Category != -1 && it->skill2Item != -1) {
-                    if (it->skill2Category == e->c && it->skill2Item == e->d && it->skill2 != -1 &&
+                    if (it->skill2Category == data->c && it->skill2Item == data->d && it->skill2 != -1 &&
                         Skill_IsInScope(it->skill2, kind))
                         r[n++] = it->skill2;
                 } else if (it->skill2 != -1 && Skill_IsInScope(it->skill2, kind))
                     r[n++] = it->skill2;
             }
         }
-        if (e->c != -1 && e->d != -1) {
-            EquipParam *it = Equip_Find(e->c, e->d);
+        if (data->c != -1 && data->d != -1) {
+            EquipParam *it = Equip_Find(data->c, data->d);
             if (it) {
                 if (it->skill1Category != -1 && it->skill1Item != -1) {
-                    if (it->skill1Category == e->a && it->skill1Item == e->b && it->skill1 != -1 &&
+                    if (it->skill1Category == data->a && it->skill1Item == data->b && it->skill1 != -1 &&
                         Skill_IsInScope(it->skill1, kind))
                         r[n++] = it->skill1;
                 } else if (it->skill1 != -1 && Skill_IsInScope(it->skill1, kind))
                     r[n++] = it->skill1;
                 if (it->skill2Category != -1 && it->skill2Item != -1) {
-                    if (it->skill2Category == e->a && it->skill2Item == e->b && it->skill2 != -1 &&
+                    if (it->skill2Category == data->a && it->skill2Item == data->b && it->skill2 != -1 &&
                         Skill_IsInScope(it->skill2, kind))
                         r[n++] = it->skill2;
                 } else if (it->skill2 != -1 && Skill_IsInScope(it->skill2, kind))

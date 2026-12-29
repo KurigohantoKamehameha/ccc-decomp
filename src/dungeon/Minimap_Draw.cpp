@@ -58,7 +58,6 @@ int GfxCmd_PushSprite(float, float, float, float, float, int, int, int, int, int
 int GfxCmd_PushCallback(void (*)(void), int, int);
 void Gfx_SetLinearFilter(void);
 void Gfx_SetNearestFilter(void);
-extern const char D_089BC348[1];
 extern const int D_089BC354[2], D_089BC35C[2], D_089BC364[2], D_089BC36C[2], D_089BC374[2], D_089BC37C[2],
     D_089BC384[2], D_089BC38C[2], D_089BC394[2], D_089BC39C[2], D_089BC3A4[2], D_089BC3AC[2];
 }
@@ -72,23 +71,23 @@ static inline void Sub(Vec3WA &r, const Vec3 &a, const Vec3WA &b)
     r.z = t.z;
 }
 
-static inline void SetPos(TexColorVertex *q, float x, float y, float z)
+static inline void SetPos(TexColorVertex *vertex, float x, float y, float z)
 {
-    q->x = x;
-    q->y = y;
-    q->z = z;
+    vertex->x = x;
+    vertex->y = y;
+    vertex->z = z;
 }
 
-static inline void SetUv(TexColorVertex *q, float u, float v)
+static inline void SetUv(TexColorVertex *vertex, float u, float v)
 {
-    q->u = u;
-    q->v = v;
+    vertex->u = u;
+    vertex->v = v;
 }
 
-static inline void SetColor(TexColorVertex *q, int color)
+static inline void SetColor(TexColorVertex *vertex, int color)
 {
     for (int i = 0; i < 4; i++)
-        q[i].color = color;
+        vertex[i].color = color;
 }
 
 #define QUAD(q)                                                                                                        \
@@ -213,7 +212,7 @@ void Minimap_Draw(Minimap *map, Marks *marks, Vec3 *c, int field, int radius, in
                         else
                             seen = SaveBit_Get(area, x, y);
                         if ((seen || show) && files[part->file]) {
-                            if (strstr(files[part->file]->name, D_089BC348)) {
+                            if (strstr(files[part->file]->name, "flor_05_a")) {
                                 int id = 0x1160001;
                                 TexRef *im = Gfx_UseTexture(id);
                                 if (im) {
@@ -245,11 +244,11 @@ void Minimap_Draw(Minimap *map, Marks *marks, Vec3 *c, int field, int radius, in
                                     POLY(q, 0, 0, id, 0, pri, dx, dy);
                                 }
                             } else {
-                                File *f = files[part->file];
+                                File *file = files[part->file];
                                 float ang = -part->angle;
                                 int tex = -1;
-                                if (f->tex != -1)
-                                    tex = f->tex | 0x1160000;
+                                if (file->tex != -1)
+                                    tex = file->tex | 0x1160000;
                                 if (seen)
                                     PUSH(colA, 0, 0, tex, 0, pri, dx, dy, 1.0f, 1.0f, ang);
                                 else
@@ -265,41 +264,41 @@ void Minimap_Draw(Minimap *map, Marks *marks, Vec3 *c, int field, int radius, in
     int none = -1;
     for (i = 1; i < 4; i++) {
         ActorLink *head = &g_ActorMgr[i].node;
-        for (ActorLink *n = head->next; n != head; n = n->next) {
-            Actor *a = n->actor;
-            if (a->kind == 3)
+        for (ActorLink *link = head->next; link != head; link = link->next) {
+            Actor *actor = link->actor;
+            if (actor->kind == 3)
                 continue;
-            if (a->stateFlags & 0x4000)
+            if (actor->stateFlags & 0x4000)
                 continue;
-            if (a->stateFlags & 0x10000)
+            if (actor->stateFlags & 0x10000)
                 continue;
             int col = colA;
             Vec3WA u, p, d;
             Vec3WA *pu = &u;
             Vec3WA *pp = &p;
-            Actor_GetPos(a, pp);
+            Actor_GetPos(actor, pp);
             Sub(u, *c, *pp);
             d = u;
             float dist = Length(d);
-            int kind = a->kind;
-            if (dist > 23.0f && !show && none != a->id)
+            int kind = actor->kind;
+            if (dist > 23.0f && !show && none != actor->id)
                 continue;
             float dx = (p.x - ox) * cell;
             float dy = (p.z - oz) * cell;
-            if (dist > 23.0f && none != a->id)
+            if (dist > 23.0f && none != actor->id)
                 col = colB;
             if (kind == 2 && mode == 1) {
                 int tex[2] = {0x1160006, 0x1160006};
                 PUSH(col, 0, 0, tex[mode], 0, pri, SX(dx), SY(dy), 1.0f, 1.0f, 0.0f);
-            } else if (mode == 0 && CharaId_IsEnemy(a->id)) {
-                kind = a->kind;
+            } else if (mode == 0 && CharaId_IsEnemy(actor->id)) {
+                kind = actor->kind;
                 dx = SX(dx);
                 dy = SY(dy);
                 if (kind == 2) {
                     GfxCmd_PushCallback(Gfx_SetLinearFilter, 0, pri);
-                    PUSH(col, 0, 0, 0x1160006, 0, pri, dx, dy, 1.0f, 1.0f, 3.1415927f - Actor_GetYaw(a));
+                    PUSH(col, 0, 0, 0x1160006, 0, pri, dx, dy, 1.0f, 1.0f, 3.1415927f - Actor_GetYaw(actor));
                     GfxCmd_PushCallback(Gfx_SetNearestFilter, 0, pri);
-                } else if (none == a->id) {
+                } else if (none == actor->id) {
                     PUSH(col, 0, 0, 0x1160008, 0, pri, dx, dy, 2.0f, 2.0f, 0.0f);
                 } else {
                     PUSH(col, 0, 0, 0x1160008, 0, pri, dx, dy, 1.0f, 1.0f, 0.0f);
@@ -311,13 +310,13 @@ void Minimap_Draw(Minimap *map, Marks *marks, Vec3 *c, int field, int radius, in
         for (i = 0; i < marks->n; i++) {
             if (!FieldObj_IsEnabledId(marks->e[i].objId))
                 continue;
-            MinimapMark *e = &marks->e[i];
-            float dx = (e->x - ox) * cell;
-            float dy = (e->z - oz) * cell;
+            MinimapMark *mark = &marks->e[i];
+            float dx = (mark->x - ox) * cell;
+            float dy = (mark->z - oz) * cell;
             int col = colA;
-            switch (e->kind) {
+            switch (mark->kind) {
             case 0: {
-                int state = Flag_GetTreasure(e->id);
+                int state = Flag_GetTreasure(mark->id);
                 if (show || state) {
                     FieldObj *obj = FieldObj_FindByFlags(0x1000, marks->e[i].objId);
                     if (obj && !(obj->flags & 0x10000)) {
@@ -331,7 +330,7 @@ void Minimap_Draw(Minimap *map, Marks *marks, Vec3 *c, int field, int radius, in
                 break;
             }
             case 1: {
-                int state = Flag_GetRareTreasure(e->id);
+                int state = Flag_GetRareTreasure(mark->id);
                 if (show || state) {
                     FieldObj *obj = FieldObj_FindByFlags(0x1000, marks->e[i].objId);
                     if (obj && !(obj->flags & 0x10000)) {
@@ -348,14 +347,14 @@ void Minimap_Draw(Minimap *map, Marks *marks, Vec3 *c, int field, int radius, in
             case 3:
                 break;
             case 4: {
-                int gx = (int)((e->x - ox) / scale), gz = (int)((e->z - oz) / scale);
+                int gx = (int)((mark->x - ox) / scale), gz = (int)((mark->z - oz) / scale);
                 if (show || SaveBit_Get(area, gx, gz))
                     MARK(D_089BC364, SX(dx), SY(dy), 0.0f);
                 break;
             }
             case 5: {
-                int gx = (int)((e->x - ox) / scale), gz = (int)((e->z - oz) / scale);
-                if (!Flag_GetDoor(e->id) && (show || SaveBit_Get(area, gx, gz)))
+                int gx = (int)((mark->x - ox) / scale), gz = (int)((mark->z - oz) / scale);
+                if (!Flag_GetDoor(mark->id) && (show || SaveBit_Get(area, gx, gz)))
                     MARK(D_089BC36C, SX(dx), SY(dy), marks->e[i].angle);
                 break;
             }
@@ -363,17 +362,17 @@ void Minimap_Draw(Minimap *map, Marks *marks, Vec3 *c, int field, int radius, in
                 MARK(D_089BC374, SX(dx), SY(dy), 0.0f);
                 break;
             case 7: {
-                int gx = (int)((e->x - ox) / scale), gz = (int)((e->z - oz) / scale);
+                int gx = (int)((mark->x - ox) / scale), gz = (int)((mark->z - oz) / scale);
                 if (show || SaveBit_Get(area, gx, gz))
                     MARK(D_089BC37C, SX(dx), SY(dy), 0.0f);
                 break;
             }
             case 8:
-                if (e->on)
+                if (mark->on)
                     MARK(D_089BC384, SX(dx), SY(dy), 0.0f);
                 break;
             case 9: {
-                int gx = (int)((e->x - ox) / scale), gz = (int)((e->z - oz) / scale);
+                int gx = (int)((mark->x - ox) / scale), gz = (int)((mark->z - oz) / scale);
                 if (SaveBit_Get(area, gx, gz) && !Flag_GetDoor(marks->e[i].id)) {
                     dx = SX(dx);
                     dy = SY(dy);

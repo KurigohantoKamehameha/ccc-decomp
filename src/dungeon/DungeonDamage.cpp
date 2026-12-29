@@ -22,7 +22,6 @@
 
 extern "C" {
 extern int D_089BBC60;
-extern const char D_089BBC84[1];
 }
 
 void DungeonDamage_Open(void)
@@ -144,21 +143,21 @@ struct Obj {
 
 void DungeonDamage_Update(void *oArg)
 {
-    Obj *o = (Obj *)oArg;
+    Obj *object = (Obj *)oArg;
     int i;
     for (i = 0; i < 5; i++) {
-        if (o->slots[i].delay) {
-            o->slots[i].delay--;
-            if (o->slots[i].delay != 0)
+        if (object->slots[i].delay) {
+            object->slots[i].delay--;
+            if (object->slots[i].delay != 0)
                 continue;
-            o->slots[i].flags |= 2;
+            object->slots[i].flags |= 2;
         }
-        if ((o->slots[i].flags & 3) == 3) {
-            if (o->slots[i].mob->flags & 2) {
-                o->slots[i].flags = 0;
+        if ((object->slots[i].flags & 3) == 3) {
+            if (object->slots[i].mob->flags & 2) {
+                object->slots[i].flags = 0;
             } else {
-                Mob_Update(o->slots[i].mob);
-                Mob_UpdateParts((MobLayout *)o->slots[i].mob->layout, 0, 0, 0);
+                Mob_Update(object->slots[i].mob);
+                Mob_UpdateParts((MobLayout *)object->slots[i].mob->layout, 0, 0, 0);
             }
         }
     }
@@ -179,7 +178,7 @@ void DungeonDamage_Draw(DungeonDamage *dungeonDamage)
         int *tbl;
         if ((dungeonDamage->slots[i].flags & 3) != 3)
             continue;
-        len = sprintf(buf, D_089BBC84, abs(dungeonDamage->slots[i].amount));
+        len = sprintf(buf, "%d", abs(dungeonDamage->slots[i].amount));
         if (dungeonDamage->slots[i].amount < 0) {
             tbl = t2;
         } else if (dungeonDamage->slots[i].flags & 4) {
@@ -191,13 +190,13 @@ void DungeonDamage_Draw(DungeonDamage *dungeonDamage)
             len = 4;
         j = 0;
         for (idx = 4 - len; idx < 4; idx++) {
-            MobPart *s = &((MobPart *)((MobLayout *)dungeonDamage->slots[i].mob->layout)->parts)[idx];
-            float x = dungeonDamage->slots[i].x + s->mtx[12] + 16.0f;
-            float y = dungeonDamage->slots[i].y + s->mtx[13] + 16.0f - 32.0f;
-            unsigned int col = (s->color.rgba[3] << 24) | (((dungeonDamage->slots[i].color >> 16) & 0xFF) << 16) |
+            MobPart *part = &((MobPart *)((MobLayout *)dungeonDamage->slots[i].mob->layout)->parts)[idx];
+            float x = dungeonDamage->slots[i].x + part->mtx[12] + 16.0f;
+            float y = dungeonDamage->slots[i].y + part->mtx[13] + 16.0f - 32.0f;
+            unsigned int col = (part->color.rgba[3] << 24) | (((dungeonDamage->slots[i].color >> 16) & 0xFF) << 16) |
                                (((dungeonDamage->slots[i].color >> 8) & 0xFF) << 8) |
                                (dungeonDamage->slots[i].color & 0xFF);
-            Gfx_DrawSprite(x, y, 1.0f, 1.0f, 0.0f, col, 0, 0, tbl[buf[j] - '0'], 0, s->priority);
+            Gfx_DrawSprite(x, y, 1.0f, 1.0f, 0.0f, col, 0, 0, tbl[buf[j] - '0'], 0, part->priority);
             j++;
         }
     }

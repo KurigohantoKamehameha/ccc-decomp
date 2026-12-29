@@ -807,9 +807,9 @@ void Actor_DeleteEffect(Actor *actor)
     actor->fx = 0;
 }
 
-inline bool Ready(ActorEffect *p)
+inline bool Ready(ActorEffect *actorEffect)
 {
-    return p->data && p->list && p->pack;
+    return actorEffect->data && actorEffect->list && actorEffect->pack;
 }
 
 void Actor_DeleteStepEffects(Actor *actor)
@@ -842,25 +842,25 @@ void Actor_PruneStepEffects(Actor *actor)
     }
 }
 
-inline bool Live(ActorEffect *t)
+inline bool Live(ActorEffect *actorEffect)
 {
-    return t->data && t->list && t->pack;
+    return actorEffect->data && actorEffect->list && actorEffect->pack;
 }
 
-inline bool Live7(ActorEffect *u)
+inline bool Live7(ActorEffect *actorEffect)
 {
-    if (!u)
+    if (!actorEffect)
         return false;
-    return u->data && u->list && u->pack;
+    return actorEffect->data && actorEffect->list && actorEffect->pack;
 }
 
-inline float Time5(ActorEffect *t)
+inline float Time5(ActorEffect *actorEffect)
 {
     float f = 0.0f;
-    ActorEffect *u = t;
+    ActorEffect *u = actorEffect;
     bool r = u->data && u->list && u->pack;
     if (r)
-        f = Effect_GetMaxLife((Effect *)t);
+        f = Effect_GetMaxLife((Effect *)actorEffect);
     return f;
 }
 
@@ -877,15 +877,15 @@ void Actor_SpawnStepEffect(Actor *actor, Mat4Axes *mat)
         bool done = false;
         int pick = -1;
         for (int i = 0; i < n; i++) {
-            ActorEffect *t = actor->effects[i];
-            if (!t) {
+            ActorEffect *actorEffect = actor->effects[i];
+            if (!actorEffect) {
                 done = true;
-                t = actor->effects[i] = (ActorEffect *)EffectSystem_Create(id, 1);
-                if (t)
-                    Effect_SetMatrix((Effect *)t, mat);
+                actorEffect = actor->effects[i] = (ActorEffect *)EffectSystem_Create(id, 1);
+                if (actorEffect)
+                    Effect_SetMatrix((Effect *)actorEffect, mat);
                 break;
             }
-            float age = Time5(t);
+            float age = Time5(actorEffect);
             if (age <= best) {
                 best = age;
                 pick = i;
@@ -894,9 +894,9 @@ void Actor_SpawnStepEffect(Actor *actor, Mat4Axes *mat)
         if (!done) {
             if (Live7(actor->effects[pick]))
                 Effect_Delete((Effect *)actor->effects[pick]);
-            ActorEffect *t = actor->effects[pick] = (ActorEffect *)EffectSystem_Create(id, 1);
-            if (t)
-                Effect_SetMatrix((Effect *)t, mat);
+            ActorEffect *actorEffect = actor->effects[pick] = (ActorEffect *)EffectSystem_Create(id, 1);
+            if (actorEffect)
+                Effect_SetMatrix((Effect *)actorEffect, mat);
         }
     }
 }
@@ -1082,9 +1082,9 @@ inline float Abs(float v)
     return __builtin_allegrex_abs_s(v);
 }
 
-inline bool LeavesFootprints(GameState *s)
+inline bool LeavesFootprints(GameState *gameState)
 {
-    return s->area != 0x9C && s->area != 0x9D;
+    return gameState->area != 0x9C && gameState->area != 0x9D;
 }
 
 void Actor_SpawnFootprints(Actor *actor, int air, unsigned char step)
@@ -1196,13 +1196,13 @@ void Actor_UpdatePathFollow(Actor *actor)
     const Vec3 *pts = (const Vec3 *)Field_GetPoint(actor->followPath, (int)&count);
     if (!pts)
         return;
-    const Vec3 *q = &actor->followIndex[pts];
-    p0.x = q[0].x;
-    p0.y = q[0].y;
-    p0.z = q[0].z;
-    p1.x = q[1].x;
-    p1.y = q[1].y;
-    p1.z = q[1].z;
+    const Vec3 *followIndex = &actor->followIndex[pts];
+    p0.x = followIndex[0].x;
+    p0.y = followIndex[0].y;
+    p0.z = followIndex[0].z;
+    p1.x = followIndex[1].x;
+    p1.y = followIndex[1].y;
+    p1.z = followIndex[1].z;
     Sub(t, p1, p0);
     dir = t;
     float seg = Length(dir);

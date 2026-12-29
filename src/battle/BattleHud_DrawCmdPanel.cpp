@@ -112,29 +112,29 @@ int Battle_JudgeCmds(Battle *, int *);
 LayoutColor BattleHud_GetCmdColor(void *, int, int);
 }
 
-inline int IH(const Side *p, int k, int i)
+inline int IH(const Side *side, int k, int i)
 {
-    return p[k].hand[i];
+    return side[k].hand[i];
 }
 
-inline bool II(const Side *p, int k, int i)
+inline bool II(const Side *side, int k, int i)
 {
-    return p[k].used[i];
+    return side[k].used[i];
 }
 
-inline bool IU(const Side *p, int k, int i)
+inline bool IU(const Side *side, int k, int i)
 {
-    return p[k].paralyzed[i];
+    return side[k].paralyzed[i];
 }
 
-inline int TyP(const Act *a)
+inline int TyP(const Act *actor)
 {
-    return a->type;
+    return actor->type;
 }
 
-inline Act Vp(const Act *a)
+inline Act Vp(const Act *actor)
 {
-    return *a;
+    return *actor;
 }
 
 extern "C" void BattleHud_DrawCmdPanel(BattleHud *hud)

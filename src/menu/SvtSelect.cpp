@@ -38,13 +38,13 @@ extern char s_interface_svtselect_msg_bin[1], s_interface_svtselect_svt_select_d
 bool SvtSelect_Open(void)
 {
     if (!g_SvtSelect) {
-        struct SvtSelect *r = 0;
+        struct SvtSelect *svtSelect = 0;
         struct SvtSelect *p = (struct SvtSelect *)Mem_New(0x210);
         if (p) {
             SvtSelect_Ctor(p);
-            r = p;
+            svtSelect = p;
         }
-        g_SvtSelect = r;
+        g_SvtSelect = svtSelect;
     }
     return g_SvtSelect != 0;
 }
@@ -67,8 +67,8 @@ void SvtSelect_Update(SvtSelect *select)
     SvtSelect_CallState(((SvtSelect *)&select->state), select);
     Layout_Update(&select->layout);
     PopupDialog_Update(((SvtSelect *)&select->dialog));
-    SvtSelectParams *c = &select->params;
-    if (c->finished == 1)
+    SvtSelectParams *params = &select->params;
+    if (params->finished == 1)
         SvtSelect_Close();
 }
 

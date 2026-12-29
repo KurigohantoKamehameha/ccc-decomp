@@ -120,9 +120,9 @@ Actor *Actor_FindByExactName(const char *name)
 Actor *Actor_FindByLeader(Actor *leader)
 {
     for (int i = 0; i < 4; i++) {
-        ActorLink *h = &g_ActorMgr[i].link;
-        for (ActorLink *n = h->next; n != h; n = n->next) {
-            Actor *actor = n->actor;
+        ActorLink *link = &g_ActorMgr[i].link;
+        for (ActorLink *next = link->next; next != link; next = next->next) {
+            Actor *actor = next->actor;
             if (actor->leader == leader)
                 return actor;
         }
@@ -148,8 +148,8 @@ Actor *Actor_FindNearestTarget(Actor *self, float range, int unused)
         if (self->group == i)
             continue;
         ActorLink *head = &g_ActorMgr[i].node;
-        for (ActorLink *n = head->next; n != head; n = n->next) {
-            Actor *other = n->actor;
+        for (ActorLink *link = head->next; link != head; link = link->next) {
+            Actor *other = link->actor;
             if (other->actionFlags & 2)
                 continue;
             if (other->stateFlags & 0x400)
@@ -289,8 +289,8 @@ Actor *Actor_FindNearestByLevel(Actor *self, float *out, int team, const char *n
     float bestDist = 99999.9f;
     Vec3WA pos, p, d;
     Actor_GetPos(self, &pos);
-    for (ActorLink *n = g_ActorMgr[1].node.next; n != &g_ActorMgr[1].node; n = n->next) {
-        Actor *b_a = n->actor;
+    for (ActorLink *link = g_ActorMgr[1].node.next; link != &g_ActorMgr[1].node; link = link->next) {
+        Actor *b_a = link->actor;
         if (self->group == 1 && (b_a->kind == 2 || b_a->kind == 3))
             continue;
         if (name && strcmp(b_a->name, name))

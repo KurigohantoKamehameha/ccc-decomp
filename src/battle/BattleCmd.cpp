@@ -120,23 +120,23 @@ typedef struct BattleCmdView {
     float time;
 } BattleCmdView;
 
-int BattleCmd_ReadInput(int *out, BattleCmdView *s)
+int BattleCmd_ReadInput(int *out, BattleCmdView *cmd)
 {
     int done = 0;
     if (BattleCmd_IsPressed(1)) {
         done = 1;
         *out = done;
-        ((BattleCmdView *)s)->active = 0;
-        ((BattleCmdView *)s)->time = 0.0f;
+        ((BattleCmdView *)cmd)->active = 0;
+        ((BattleCmdView *)cmd)->time = 0.0f;
     } else if (BattleCmd_IsPressed(2)) {
         *out = 2;
-        ((BattleCmdView *)s)->active = 0;
-        ((BattleCmdView *)s)->time = 0.0f;
+        ((BattleCmdView *)cmd)->active = 0;
+        ((BattleCmdView *)cmd)->time = 0.0f;
         done = 1;
     } else if (BattleCmd_IsPressed(3)) {
         *out = 3;
-        ((BattleCmdView *)s)->active = 0;
-        ((BattleCmdView *)s)->time = 0.0f;
+        ((BattleCmdView *)cmd)->active = 0;
+        ((BattleCmdView *)cmd)->time = 0.0f;
         done = 1;
     }
     if (done) {

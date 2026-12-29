@@ -7,14 +7,14 @@ struct NameEntryView {
     NameRequest cur;
 };
 
-inline bool Same(const NameRequest *a, const NameRequest *b)
+inline bool Same(const NameRequest *nameRequest, const NameRequest *b)
 {
-    return a == b;
+    return nameRequest == b;
 }
 
-inline bool Diff(const NameRequest *a, const NameRequest *b)
+inline bool Diff(const NameRequest *nameRequest, const NameRequest *b)
 {
-    return !Same(a, b);
+    return !Same(nameRequest, b);
 }
 
 extern "C" void NameEntry_SetParam(NameEntryView *o, NameRequest *v)

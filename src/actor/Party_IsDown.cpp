@@ -3,18 +3,18 @@
 #include "game/party_funcs.h"
 
 extern "C" {
-inline int Dead(Actor *a)
+inline int Dead(Actor *actor)
 {
-    return a->flags & ACTOR_DEFEATED;
+    return actor->flags & ACTOR_DEFEATED;
 }
 
 int Party_IsDown(void)
 {
-    Actor *a = Actor_FindByKind(0);
-    if (a && Dead(a))
+    Actor *actor = Actor_FindByKind(0);
+    if (actor && Dead(actor))
         return 1;
-    a = Actor_FindByKind(1);
-    if (a && (Dead(a) || Chara_GetHp(a) <= 0))
+    actor = Actor_FindByKind(1);
+    if (actor && (Dead(actor) || Chara_GetHp(actor) <= 0))
         return 1;
     return 0;
 }

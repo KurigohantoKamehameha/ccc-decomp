@@ -17,13 +17,13 @@ extern const char s_pack_sta_chara_pack_02d_02d[1], s_interface_chara_sta_cha_02
 bool CharaAssets_Create(void)
 {
     if (!g_CharaAssets) {
-        struct CharacterAssets *r = 0;
+        struct CharacterAssets *assets = 0;
         struct CharacterAssets *p = (struct CharacterAssets *)Mem_New(0x20C);
         if (p) {
             CharaAssets_Ctor(p);
-            r = p;
+            assets = p;
         }
-        g_CharaAssets = r;
+        g_CharaAssets = assets;
     }
     return g_CharaAssets != 0;
 }

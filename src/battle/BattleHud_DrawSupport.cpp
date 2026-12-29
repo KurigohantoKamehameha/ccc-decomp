@@ -68,16 +68,16 @@ void BattleHud_DrawSupport(BattleHudView *battleHud)
     Layout_ShowPartNamed((Layout *)battleHud->l60, s_mst_mp, false);
     if (0 == battleHud->supportKind) {
         Node *nd = 0;
-        Battle *b = 0;
-        b = Battle_Get();
-        if (b) {
-            LocalList *l = ((LocalList *)b->units);
-            nd = l->Head();
+        Battle *battle = 0;
+        battle = Battle_Get();
+        if (battle) {
+            LocalList *localList = ((LocalList *)battle->units);
+            nd = localList->Head();
         }
-        Actor *a = 0;
+        Actor *actor = 0;
         if (nd)
-            a = nd->a;
-        Actor *me = a;
+            actor = nd->a;
+        Actor *me = actor;
         Pos2 size(15.0f, 15.0f);
         Pos2 *ps = &size;
         Pos2 dum;
@@ -97,7 +97,7 @@ void BattleHud_DrawSupport(BattleHudView *battleHud)
         for (int i = 0; n > i; z++) {
             int top = battleHud->supportCursor[battleHud->supportKind] - battleHud->supportRow[battleHud->supportKind];
             int id = -1;
-            if (a)
+            if (actor)
                 id = Chara_GetSkill(me, top + z, 1, 0);
             if (id == -1)
                 continue;
@@ -133,7 +133,7 @@ void BattleHud_DrawSupport(BattleHudView *battleHud)
         LayoutColor d;
         Layout_ReadPartPosColor(battleHud->l60, 4, &w, &d);
         unsigned int k = (d.a << 24) | 0xFFFFFF;
-        Text_DrawFormatted(w.x + 60.0f, w.y + 4.0f + 8.0f, 15, 15, 4, 2, -1, 0x63, D_089A7898, 16, k, 1.0f, 1.0f, 0,
+        Text_DrawFormatted(w.x + 60.0f, w.y + 4.0f + 8.0f, 15, 15, 4, 2, -1, 0x63, "-NO DATA-", 16, k, 1.0f, 1.0f, 0,
             0x200000, 0, 14, 0, 0);
     }
     {

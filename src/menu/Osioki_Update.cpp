@@ -60,17 +60,17 @@ extern const char *g_OsiokiOsHp01Part, *g_OsiokiOsHp02Part, *g_OsiokiOsHp03Part;
 int printf(const char *, ...);
 }
 
-inline void Apply(void *h, Slot *t, const char *&name)
+inline void Apply(void *h, Slot *slot, const char *&name)
 {
-    if (t->used) {
-        Part *q = (Part *)LayoutMob_GetPartNamed((Mob *)h, name);
-        if (q) {
-            t->part.flags &= ~4;
-            t->part.k[0] = q->k[0];
-            t->part.k[1] = q->k[1];
-            t->part.k[2] = q->k[2];
-            t->part.v = q->v;
-            LayoutMob_SetPartNamed((Mob *)h, name, (const MobPart *)t);
+    if (slot->used) {
+        Part *part = (Part *)LayoutMob_GetPartNamed((Mob *)h, name);
+        if (part) {
+            slot->part.flags &= ~4;
+            slot->part.k[0] = part->k[0];
+            slot->part.k[1] = part->k[1];
+            slot->part.k[2] = part->k[2];
+            slot->part.v = part->v;
+            LayoutMob_SetPartNamed((Mob *)h, name, (const MobPart *)slot);
         }
     }
 }
@@ -89,15 +89,15 @@ void Osioki_Update(Osioki *osioki)
     if (osioki->hpAnim == 0) {
         void *h = Layout_GetMob((Layout *)osioki->l290);
         if (h) {
-            Part *q = (Part *)LayoutMob_GetPartNamed((Mob *)h, s_os_hp_00);
-            if (q) {
+            Part *part = (Part *)LayoutMob_GetPartNamed((Mob *)h, s_os_hp_00);
+            if (part) {
                 int n = 0;
                 unsigned int i = 0;
                 while (n < osioki->damage) {
                     if (!osioki->slot[i].done) {
                         if (!osioki->slot[i].used)
                             printf(s_index_d, i);
-                        osioki->slot[i].part = *q;
+                        osioki->slot[i].part = *part;
                         osioki->slot[i].used = 1;
                         n++;
                     }
@@ -124,12 +124,12 @@ void Osioki_Update(Osioki *osioki)
     Msg cur(osioki->msg);
     if (osioki->mode == 4 || osioki->mode == 5 || osioki->mode == 6 || osioki->mode == 7 || osioki->mode == 8 ||
         osioki->mode == 13 || osioki->mode == 14) {
-        Layout *l = (Layout *)osioki->lB0;
+        Layout *layout = (Layout *)osioki->lB0;
         Pos2W p(0.0f, 0.0f);
-        Layout_GetPartPos(l, Layout_FindPart(l, s_cursor00), (Vec2 *)&p);
+        Layout_GetPartPos(layout, Layout_FindPart(layout, s_cursor00), (Vec2 *)&p);
         p.y += cur.a * 21.0f;
         Pos2W d(0.0f, cur.a * 21.0f);
-        Layout_SetPartOffsetNamed(l, s_answer, (const Vec2 *)&d);
+        Layout_SetPartOffsetNamed(layout, s_answer, (const Vec2 *)&d);
         p.x -= g_ScreenCenter.x;
         p.y -= g_ScreenCenter.y;
         osioki->offset = p;

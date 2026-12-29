@@ -45,14 +45,14 @@ void Battle_StartRevive(Battle *battle)
     BattleUnit **units = battle->units;
     if (battle->revived[0] && battle->revived[1]) {
         for (int i = 0; i < 2; i++) {
-            BattleUnit *u = At(units, i);
-            int dmg = (int)((float)(Chara_GetMaxHp(u->actor) * battle->reviveHpPercent[i]) / 100.0f);
-            BattleHud_ShowRecovery((BattleHud *)((Hud *)g_Battle->hud), u->side, dmg, -1, 12, 0, 0, 0);
-            Chara_SetHp(u->actor, dmg);
+            BattleUnit *unit = At(units, i);
+            int dmg = (int)((float)(Chara_GetMaxHp(unit->actor) * battle->reviveHpPercent[i]) / 100.0f);
+            BattleHud_ShowRecovery((BattleHud *)((Hud *)g_Battle->hud), unit->side, dmg, -1, 12, 0, 0, 0);
+            Chara_SetHp(unit->actor, dmg);
             Hit hit;
-            BattleUnit_StartHitEffect(u, hit);
+            BattleUnit_StartHitEffect(unit, hit);
             if (i == 0)
-                BattleUnit_PlayVoice(u, 0x15, 0);
+                BattleUnit_PlayVoice(unit, 0x15, 0);
         }
     } else {
         for (int i = 0; i < 2; i++)

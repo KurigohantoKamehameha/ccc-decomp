@@ -13,31 +13,31 @@ extern char s_pack_chara_pack_man0_pak[1], s_pack_chara_pack_wma0_pak[1], s_pack
 
 void NpcPack_Release(void)
 {
-    Save *s = &g_Save;
+    Save *save = &g_Save;
     char *p = 0;
-    switch (s->playerOutfit) {
+    switch (save->playerOutfit) {
     case 0:
-        if (!s->playerId)
+        if (!save->playerId)
             p = s_pack_chara_pack_man0_pak;
-        else if (s->playerId == 1)
+        else if (save->playerId == 1)
             p = s_pack_chara_pack_wma0_pak;
         break;
     case 1:
-        if (!s->playerId)
+        if (!save->playerId)
             p = s_pack_chara_pack_man1_pak;
-        else if (s->playerId == 1)
+        else if (save->playerId == 1)
             p = s_pack_chara_pack_wma1_pak;
         break;
     case 2:
-        if (!s->playerId)
+        if (!save->playerId)
             p = s_pack_chara_pack_man2_pak;
-        else if (s->playerId == 1)
+        else if (save->playerId == 1)
             p = s_pack_chara_pack_wma2_pak;
         break;
     case 3:
-        if (!s->playerId)
+        if (!save->playerId)
             p = s_pack_chara_pack_man3_pak;
-        else if (s->playerId == 1)
+        else if (save->playerId == 1)
             p = s_pack_chara_pack_wma3_pak;
         break;
     }

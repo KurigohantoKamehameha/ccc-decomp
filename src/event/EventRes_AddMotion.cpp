@@ -6,16 +6,13 @@
 #include "game/event_res_globals.h"
 
 extern "C" {
-extern char D_089BD708[];
-extern char D_089BD710[];
-extern char D_089BD718[];
 void *CharaData_Find(int);
 void CharaData_GetMotionPak(void *, int, int *, const char *, int, int);
 
 int EventRes_AddMotion(EventRes *eventRes, const char *name, int arg)
 {
     int idx, i, j, k, kind, found;
-    Actor *a;
+    Actor *actor;
     if (eventRes->motionCount >= 15)
         return 0;
     idx = 0;
@@ -24,24 +21,24 @@ int EventRes_AddMotion(EventRes *eventRes, const char *name, int arg)
             break;
         idx++;
     }
-    a = Actor_FindByMotionPath(name);
+    actor = Actor_FindByMotionPath(name);
     kind = -1;
-    if (strstr(name, D_089BD708))
+    if (strstr(name, "0006"))
         kind = 5;
-    else if (strstr(name, D_089BD710))
+    else if (strstr(name, "0007"))
         kind = 6;
-    else if (strstr(name, D_089BD718))
+    else if (strstr(name, "0008"))
         kind = 7;
     if (kind < 0)
         return 1;
-    if (a) {
+    if (actor) {
         int t;
         eventRes->motions[idx].slot = kind;
-        eventRes->motions[idx].actorId = a->id;
+        eventRes->motions[idx].actorId = actor->id;
         eventRes->motions[idx].id = arg;
-        CharaData_GetMotionPak(CharaData_Find(a->id), kind, &t, name, 0, 1);
-        MotionSet_SetPak(a->motionSet, kind, t);
-        sprintf(eventRes->motions[idx].name, D_089BD720, name);
+        CharaData_GetMotionPak(CharaData_Find(actor->id), kind, &t, name, 0, 1);
+        MotionSet_SetPak(actor->motionSet, kind, t);
+        sprintf(eventRes->motions[idx].name, "%s", name);
         eventRes->motionCount++;
         return 1;
     }

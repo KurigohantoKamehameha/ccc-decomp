@@ -160,23 +160,23 @@ void EquipMenu_Draw(EquipMenuView *menu)
         Args a = menu->t.args;
         if (a.tab == 0) {
             const char *name = g_EquipSlotEmptyText;
-            EquipEntry *e = (EquipEntry *)Equip_GetSlot0();
+            EquipEntry *entry = (EquipEntry *)Equip_GetSlot0();
             unsigned int c = col.word;
-            if (e) {
-                name = ((char *)&e->param.name);
+            if (entry) {
+                name = ((char *)&entry->param.name);
                 menu->s420[0].Show();
-                if (Equip_IsEquipped(e))
+                if (Equip_IsEquipped(entry))
                     menu->s600[0].Show();
             }
             Layout_DrawText(&menu->l50, (const Vec2 *)&pos, (const Vec2 *)&g_LayoutTextScale, name, c, 0, 3);
         } else if (a.tab == 1) {
             const char *name = g_EquipSlotEmptyText;
-            EquipEntry *e = (EquipEntry *)Equip_GetSlot1();
+            EquipEntry *entry = (EquipEntry *)Equip_GetSlot1();
             unsigned int c = col.word;
-            if (e) {
-                name = ((char *)&e->param.name);
+            if (entry) {
+                name = ((char *)&entry->param.name);
                 menu->s420[0].Show();
-                if (Equip_IsEquipped(e))
+                if (Equip_IsEquipped(entry))
                     menu->s600[0].Show();
             }
             Layout_DrawText(&menu->l50, (const Vec2 *)&pos, (const Vec2 *)&g_LayoutTextScale, name, c, 0, 3);
@@ -202,7 +202,8 @@ void EquipMenu_Draw(EquipMenuView *menu)
         EquipEntry items[5];
         int n = Equip_ListOwned(items, 5, b.page);
         if (n <= 0) {
-            Layout_DrawText(&menu->l50, (const Vec2 *)&p0, (const Vec2 *)&g_LayoutTextScale, D_089A7898, c0.word, 0, 3);
+            Layout_DrawText(
+                &menu->l50, (const Vec2 *)&p0, (const Vec2 *)&g_LayoutTextScale, "-NO DATA-", c0.word, 0, 3);
         } else {
             Pos2 p3(0.0f, 0.0f);
             Layout_GetPartPos(&menu->l50, Layout_FindPart(&menu->l50, g_EquipMenuEquipIcon03Part), (Vec2 *)&p3);

@@ -78,10 +78,10 @@ void DeadEnd_StartClose(DeadEnd *end)
 
 void DeadEnd_Update(DeadEnd *end)
 {
-    DeadEndParams *s;
+    DeadEndParams *params;
     DeadEnd_CallState(((char *)&end->state), end);
-    s = &end->params;
-    if (s->finished == 1) {
+    params = &end->params;
+    if (params->finished == 1) {
         DeadEnd_Close();
         if (end->kind == 0 || end->kind == 1 || end->kind == 2) {
             g_GameState.flags |= GAME_DEAD_END;

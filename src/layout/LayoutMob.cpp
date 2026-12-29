@@ -64,9 +64,9 @@ MobPart *LayoutMob_GetPartNamed(Mob *mob, const char *name)
 void LayoutMob_SetPartNamed(Mob *mob, const char *name, const MobPart *task)
 {
     if (task) {
-        MobPart *p = LayoutMob_GetPartNamed(mob, name);
-        if (p)
-            *p = *task;
+        MobPart *part = LayoutMob_GetPartNamed(mob, name);
+        if (part)
+            *part = *task;
     }
 }
 

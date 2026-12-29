@@ -5,9 +5,9 @@ extern unsigned int D_08A29364, D_08A29368;
 
 void Layout_SetPartFlags(Layout *layout, int part, unsigned int flags)
 {
-    LayoutPart *p = Layout_GetPartInfo(layout, part);
-    if (p) {
-        p->flags |= flags;
+    LayoutPart *layoutPart = Layout_GetPartInfo(layout, part);
+    if (layoutPart) {
+        layoutPart->flags |= flags;
         if (flags & D_08A29364)
             Layout_GetPart(layout, part)->flags |= 0x200;
         if (flags & D_08A29368) {

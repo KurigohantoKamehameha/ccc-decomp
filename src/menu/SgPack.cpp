@@ -17,13 +17,13 @@ extern const char *g_SgPackPakExt;
 bool SgPack_Create(void)
 {
     if (!g_SgPack) {
-        struct SgPack *r = 0;
+        struct SgPack *sgPack = 0;
         struct SgPack *p = (struct SgPack *)Mem_New(0x108);
         if (p) {
             SgPack_Ctor(p);
-            r = p;
+            sgPack = p;
         }
-        g_SgPack = r;
+        g_SgPack = sgPack;
     }
     return g_SgPack != 0;
 }

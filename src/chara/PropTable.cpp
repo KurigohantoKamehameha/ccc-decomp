@@ -5,10 +5,6 @@
 #include "game/prop_table_globals.h"
 #include "game/save.h"
 
-extern "C" {
-extern char D_08A201E0[];
-}
-
 struct S1;
 
 struct S1 {
@@ -70,7 +66,7 @@ void PropTable_Destroy(void)
 int PropTable_Load(int id, int slot, int a, int b)
 {
     char buf[0x100];
-    sprintf(buf, D_08A201E0, g_GameState.area, id);
+    sprintf(buf, "field_new/%03d/%s.psp.Im", g_GameState.area, id);
     g_PropModels[slot] = FieldModel_New(buf, a, b, 0, 0.1f);
     if (g_PropModels[slot] == 0)
         return 0;

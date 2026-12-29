@@ -34,25 +34,13 @@
 
 extern "C" {
 extern const ScreenStateFunc D_089BC778;
-extern char D_089BC8C8[1];
-extern char D_089BC8DC[1];
-extern char D_089BC904[1];
-extern char D_089BC92C[1];
-extern char D_089BC954[1];
-extern char D_089BC980[1];
 extern const ScreenStateFunc D_089BC790;
-extern char D_089BC9A4[];
 extern const ScreenStateFunc D_089BC798;
 extern int D_08A294CC[7];
-extern char D_089BC9BC[1];
 extern int DungeonSelect_GetFloor(DungeonSelect *p0, int p1);
 extern int D_089BC9C8;
 extern int D_089BC9E4;
 extern int D_08A294E8;
-extern const char D_089BCA10[];
-extern const char D_089BCA20[];
-extern const char D_089BCA40[];
-extern const char D_089BCA90[];
 extern const ScreenStateFunc DungeonSelect_LoadAssets_method, DungeonSelect_UpdateIntro_method,
     DungeonSelect_UpdateSelect_method;
 }
@@ -60,13 +48,13 @@ extern const ScreenStateFunc DungeonSelect_LoadAssets_method, DungeonSelect_Upda
 bool DungeonSelect_Open(void)
 {
     if (!g_DungeonSelect) {
-        struct DungeonSelect *r = 0;
+        struct DungeonSelect *dungeonSelect = 0;
         struct DungeonSelect *p = (struct DungeonSelect *)Mem_New(0x320);
         if (p) {
             DungeonSelect_Ctor(p);
-            r = p;
+            dungeonSelect = p;
         }
-        g_DungeonSelect = r;
+        g_DungeonSelect = dungeonSelect;
     }
     return g_DungeonSelect != 0;
 }
@@ -159,7 +147,7 @@ void DungeonSelect_LoadPack(DungeonSelect *dungeonSelect)
 {
     switch (dungeonSelect->step) {
     case 0:
-        Pak_Request(D_089BC8C8, 0, -1, 0, 0);
+        Pak_Request("pack/dungeon_select", 0, -1, 0, 0);
         DungeonSelect_SetPhase((DungeonSelect *)dungeonSelect->state, 1);
         break;
     case 1:
@@ -173,8 +161,10 @@ void DungeonSelect_LoadAssets(DungeonSelect *dungeonSelect)
 {
     switch (dungeonSelect->step) {
     case 0:
-        if (LayoutRes_Load(D_089BC8DC, 0x42E, (void *)1) == 0 || LayoutRes_Load(D_089BC904, 0x42F, (void *)1) == 0 ||
-            ResTable_Add(D_089BC92C, 0x42E) == 0 || TexBank_Load(D_089BC954, 0x26C, 0) == 0) {
+        if (LayoutRes_Load("interface/dungeonselect/dun_sel_00.dat", 0x42E, (void *)1) == 0 ||
+            LayoutRes_Load("interface/dungeonselect/dun_sel_01.dat", 0x42F, (void *)1) == 0 ||
+            ResTable_Add("interface/dungeonselect/dun_sel_mot.mob", 0x42E) == 0 ||
+            TexBank_Load("interface/dungeonselect/dungeon_select.txb", 0x26C, 0) == 0) {
             DungeonSelect_SetState((ScreenState *)dungeonSelect->state, D_089BC788, 0);
             break;
         }
@@ -188,7 +178,7 @@ void DungeonSelect_LoadAssets(DungeonSelect *dungeonSelect)
     case 1: {
         unsigned int size = 0;
         void *p;
-        p = dungeonSelect->data = File_Load(D_089BC980, 0, (int *)&size, -1, 0, 0);
+        p = dungeonSelect->data = File_Load("interface/dungeonselect/0000.bin", 0, (int *)&size, -1, 0, 0);
         if (p != 0) {
             dungeonSelect->entries = p;
             dungeonSelect->entryCount = size / 0x90;
@@ -236,7 +226,7 @@ void DungeonSelect_Unload(void *arg0)
 
 void DungeonSelect_ReleasePack(int p0)
 {
-    Pak_Release((int)((&D_089BC9A4)));
+    Pak_Release((int)(("pack/dungeon_select.pak")));
     DungeonSelect_SetState((ScreenState *)(p0 + 272), D_089BC798, 0);
 }
 
@@ -276,7 +266,7 @@ void DungeonSelect_RefreshFloors(char *o, int sel)
         start = -pad;
         pad = 0;
     }
-    Layout_SetPartNamed((Layout *)(o + 0xB0), D_089BC9BC, D_089BC828[sel].b);
+    Layout_SetPartNamed((Layout *)(o + 0xB0), "floor_name", D_089BC828[sel].b);
     for (i = 0; i < 7; i++) {
         int w = D_08A294CC[i];
         if (!DungeonSelect_GetFloor((DungeonSelect *)o, start))
@@ -461,9 +451,9 @@ struct C {
     int requestArea, requestEntry, chapter;
 };
 
-inline void Bump(Layout *l, const char *n, int d)
+inline void Bump(Layout *layout, const char *n, int d)
 {
-    Layout_SetPartPriorityNamed(l, n, Layout_GetPartPriorityNamed(l, n) + d);
+    Layout_SetPartPriorityNamed(layout, n, Layout_GetPartPriorityNamed(layout, n) + d);
 }
 
 extern "C" {
@@ -477,13 +467,13 @@ void DungeonSelect_UpdateIntro(C *c)
         Layout_PlayMotion(&c->a, 0, 0, 0);
         Layout_Setup(&c->b, 0x42F, 0x42E, 0x26C, 0, true);
         Layout_PlayMotion(&c->b, 3, 0, 0);
-        NamedId t[2] = {{D_089BCA90, 0x1340058}, {D_089BCA40, 0x1340058}};
+        NamedId t[2] = {{"point_start02", 0x1340058}, {"point_goal_02", 0x1340058}};
         for (int i = 0; i < sizeof(t) / sizeof(t[0]); i++)
             Layout_SetPartNamed(&c->b, t[i].name, t[i].id);
-        Bump(&c->b, D_089BCA10, 2);
-        Bump(&c->b, D_089BCA20, 2);
-        Bump(&c->b, D_089BCA90, 1);
-        Bump(&c->b, D_089BCA40, 1);
+        Bump(&c->b, "point_start01", 2);
+        Bump(&c->b, "point_goal_01", 2);
+        Bump(&c->b, "point_start02", 1);
+        Bump(&c->b, "point_goal_02", 1);
         DungeonSelect_RefreshFloors((char *)c, 0);
         int n = 0;
         DungeonSelect_ShowChapterParts((int)c, n);
@@ -501,7 +491,7 @@ void DungeonSelect_UpdateIntro(C *c)
                 DungeonSelect_ShowChapterParts((int)c, r);
                 c->chapter = r;
                 c->scrollY = r * -40.0f;
-                Layout_SetPartOffsetNamed(&c->a, D_089BCAA0, (const Vec2 *)&c->scrollX);
+                Layout_SetPartOffsetNamed(&c->a, "img_00", (const Vec2 *)&c->scrollX);
             }
         }
         MenuIndicator_Init((Layout *)&c->ind);
@@ -533,9 +523,9 @@ void DungeonSelect_UpdateIntro(C *c)
         break;
     case 2:
         if (c->dialogState == 3) {
-            UpdateIntroEnt *e = (UpdateIntroEnt *)DungeonSelect_FindNewFloor((DungeonSelect *)c);
-            if (e)
-                Flag_Set(e->seenFlag, 1);
+            UpdateIntroEnt *entry = (UpdateIntroEnt *)DungeonSelect_FindNewFloor((DungeonSelect *)c);
+            if (entry)
+                Flag_Set(entry->seenFlag, 1);
             Layout_TryPlayMotion(&c->b, 5, 0, 0);
             DungeonSelect_SetState((ScreenState *)&c->sm, DungeonSelect_UpdateSelect_method, 0);
         }

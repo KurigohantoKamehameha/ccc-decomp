@@ -31,9 +31,9 @@ void MenuInput_ScrollList(int *, int *, int, int);
 void PopupDialog_SetSelection(void *, int);
 }
 
-inline void Off(Surface *p)
+inline void Off(Surface *surface)
 {
-    p->flags |= g_SurfaceHidden;
+    surface->flags |= g_SurfaceHidden;
 }
 
 void Shop_UpdateItemList(Shop *shop)
@@ -58,8 +58,8 @@ void Shop_UpdateItemList(Shop *shop)
     case 2:
         shop->itemListReady = 1;
         if (Layout_IsMotionStop(&shop->listLayout)) {
-            ShopParams *q = &shop->params;
-            if (q->selling == 0)
+            ShopParams *shopParams = &shop->params;
+            if (shopParams->selling == 0)
                 Shop_SetPhase(&shop->state, 3);
             else
                 Shop_SetPhase(&shop->state, 4);
@@ -75,9 +75,9 @@ void Shop_UpdateItemList(Shop *shop)
                     Se_Play(SE_REFUSED);
                     Shop_SetPhase(&shop->state, 8);
                 } else if (Shop_CanBuyItem((ItemParam *)it, r.quantity, 0) == 1) {
-                    Item *e = 0;
+                    Item *item = 0;
                     int n = 0;
-                    Item_FindOwned(it->a, it->b, (const ItemParam **)&e, &n);
+                    Item_FindOwned(it->a, it->b, (const ItemParam **)&item, &n);
                     if (n < 99) {
                         r.itemCategory = it->a;
                         r.itemId = it->b;
@@ -201,8 +201,8 @@ void Shop_UpdateItemList(Shop *shop)
     case 7:
         shop->itemListReady = 1;
         if (Layout_IsMotionStop(&shop->listLayout)) {
-            ShopParams *q = &shop->params;
-            if (q->itemCategory < 0 && q->itemId < 0)
+            ShopParams *shopParams = &shop->params;
+            if (shopParams->itemCategory < 0 && shopParams->itemId < 0)
                 Shop_SetState(&shop->state, Shop_UpdateCategoryMenu_method, 0);
             else
                 Shop_SetPhase(&shop->state, 10);
@@ -231,8 +231,8 @@ void Shop_UpdateItemList(Shop *shop)
         break;
     case 11:
         if (Layout_IsMotionStop(&shop->listLayout)) {
-            ShopParams *q = &shop->params;
-            if (q->selling == 0)
+            ShopParams *shopParams = &shop->params;
+            if (shopParams->selling == 0)
                 Shop_SetPhase(&shop->state, 12);
             else
                 Shop_SetPhase(&shop->state, 13);
@@ -240,32 +240,32 @@ void Shop_UpdateItemList(Shop *shop)
         shop->confirmOpen = 1;
         break;
     case 12: {
-        ShopParams *q = &shop->params;
-        Item *e = 0;
+        ShopParams *shopParams = &shop->params;
+        Item *item = 0;
         int n = 0;
-        Item_FindOwned(q->itemCategory, q->itemId, (const ItemParam **)&e, &n);
+        Item_FindOwned(shopParams->itemCategory, shopParams->itemId, (const ItemParam **)&item, &n);
         bool done = false;
         bool cancel = false;
         if (MenuInput_IsCirclePressed(-1)) {
             int cost;
             done = true;
             cost = 0;
-            if (Shop_CanBuyItem((ItemParam *)e, q->quantity, &cost) == 1) {
+            if (Shop_CanBuyItem((ItemParam *)item, shopParams->quantity, &cost) == 1) {
                 Se_Play(0x1BC);
                 Shop_PlayRandomVoice3(shop);
-                Shop_SetSoldOut(q->itemCategory, q->itemId);
-                ShopSlot_Set(&shop->slot, cost, q->itemCategory, q->itemId, q->quantity);
+                Shop_SetSoldOut(shopParams->itemCategory, shopParams->itemId);
+                ShopSlot_Set(&shop->slot, cost, shopParams->itemCategory, shopParams->itemId, shopParams->quantity);
             }
         } else if (MenuInput_IsCrossPressed(1)) {
             done = true;
             cancel = true;
         } else {
-            if (e) {
-                int old = q->quantity;
-                Shop_UpdateCount(shop, n, e->buyPrice, e->a, e->b);
+            if (item) {
+                int old = shopParams->quantity;
+                Shop_UpdateCount(shop, n, item->buyPrice, item->a, item->b);
                 ShopParams r = shop->params;
                 int cnt = r.quantity;
-                if (g_Save.money - e->buyPrice * cnt < 0)
+                if (g_Save.money - item->buyPrice * cnt < 0)
                     r.quantity = old;
                 Shop_SetParam(&shop->state, &r);
                 shop->confirmOpen = 1;
@@ -283,28 +283,28 @@ void Shop_UpdateItemList(Shop *shop)
         break;
     }
     case 13: {
-        ShopParams *q = &shop->params;
-        Item *e = 0;
+        ShopParams *shopParams = &shop->params;
+        Item *item = 0;
         int n = 0;
-        Item_FindOwned(q->itemCategory, q->itemId, (const ItemParam **)&e, &n);
+        Item_FindOwned(shopParams->itemCategory, shopParams->itemId, (const ItemParam **)&item, &n);
         bool done = false;
         bool cancel = false;
         if (MenuInput_IsCirclePressed(3)) {
             done = true;
             Se_Play(0x1BC);
             Shop_PlayRandomVoice5(shop);
-            int k = q->quantity;
-            int c = e->sellPrice;
+            int k = shopParams->quantity;
+            int c = item->sellPrice;
             c *= k;
-            Save *g = &g_Save;
-            c = g->money + c;
-            ShopSlot_Set(&shop->slot, c, q->itemCategory, q->itemId, -k);
+            Save *save = &g_Save;
+            c = save->money + c;
+            ShopSlot_Set(&shop->slot, c, shopParams->itemCategory, shopParams->itemId, -k);
         } else if (MenuInput_IsCrossPressed(1)) {
             done = true;
             cancel = true;
         } else {
-            if (e) {
-                Shop_UpdateCount(shop, n, e->sellPrice, e->a, e->b);
+            if (item) {
+                Shop_UpdateCount(shop, n, item->sellPrice, item->a, item->b);
                 shop->confirmOpen = 1;
             }
         }

@@ -59,11 +59,11 @@ inline bool Bt(const int (*f)[3], int i, int n)
     return (f[i][w] & (1 << k)) != 0;
 }
 
-inline bool Any(BattleUnit *u, int f)
+inline bool Any(BattleUnit *unit, int f)
 {
     int n = 0;
     for (int i = 0; i < 7; i++)
-        if (Bt((const int (*)[3])((int *)&u->effects), i, f))
+        if (Bt((const int (*)[3])((int *)&unit->effects), i, f))
             n++;
     return n > 0;
 }

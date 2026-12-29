@@ -13,16 +13,16 @@ struct BattleUnitView : BattleUnit {
     int Cnt(int k) const;
 };
 
-inline bool Get(const EffectGroup *f, int q, int r)
+inline bool Get(const EffectGroup *group, int q, int r)
 {
-    return (f->flags[q] & (1 << r)) != 0;
+    return (group->flags[q] & (1 << r)) != 0;
 }
 
-inline bool K1(const BattleUnitView *u, int n, int k)
+inline bool K1(const BattleUnitView *unit, int n, int k)
 {
     int q, r;
     Flag_Split(k, &q, &r);
-    return Get(&u->effects[n], q, r);
+    return Get(&unit->effects[n], q, r);
 }
 
 inline int BattleUnitView::Cnt(int k) const

@@ -17,16 +17,6 @@
 #include "game/trigger_get_funcs.h"
 #include "game/trigger_get_globals.h"
 
-extern "C" {
-extern char D_089BC198[1];
-extern char D_089BC1A8[1];
-extern char D_089BC1CC[1];
-extern char D_089BC1F8[1];
-extern char D_089BC218[1];
-extern char D_089BC228[1];
-extern char D_089BC238[];
-}
-
 void TriggerGet_Open(void)
 {
     if (g_TriggerGet != 0) {
@@ -72,7 +62,7 @@ void TriggerGet_RequestPack(TriggerGet *triggerGet)
     triggerGet->state = 0;
     triggerGet->step = 10;
     LoadScreen_SetMode(0);
-    Pak_Request(D_089BC198, 0, -1, 0, 0);
+    Pak_Request("pack/triggerget", 0, -1, 0, 0);
 }
 
 void TriggerGet_LoadAssets(TriggerGet *triggerGet)
@@ -82,20 +72,20 @@ void TriggerGet_LoadAssets(TriggerGet *triggerGet)
     v[0] = 240.0f;
     v[1] = 136.0f;
     v[2] = 0.0f;
-    TexBank_Load(D_089BC1A8, 0x108, 0);
-    LayoutRes_Load(D_089BC1CC, 0x47, (void *)1);
-    ResTable_Add(D_089BC1F8, 0x1F);
+    TexBank_Load("interface/triggerget/trigger_00.txb", 0x108, 0);
+    LayoutRes_Load("interface/triggerget/trigger_get_all.dat", 0x47, (void *)1);
+    ResTable_Add("interface/triggerget/0000.mob", 0x1F);
     Mob_MoveRootParts(LayoutRes_Get(0x47, 1), (const Vec3A *)v);
     Mob_SetFrame(LayoutRes_Get(0x47, 1), 0x108);
     Mob_SetPriority(LayoutRes_Get(0x47, 1), 0xB);
     triggerGet->mob = Mob_CreateOrFail(1, LayoutRes_Get(0x47, 1), -1, 0, 0);
     *((struct Mob *)triggerGet->mob)->packs = 0x1F;
-    k = Mob_FindPart(((struct Mob *)triggerGet->mob)->layout, D_089BC218);
+    k = Mob_FindPart(((struct Mob *)triggerGet->mob)->layout, "shar_32x32_00");
     if (k != -1) {
         Mob_SetPartFrame(((struct Mob *)triggerGet->mob)->layout, k, 0x134);
         Mob_SetPartImage(((struct Mob *)triggerGet->mob)->layout, k, 0, 0x134000C);
     }
-    k = Mob_FindPart(((struct Mob *)triggerGet->mob)->layout, D_089BC228);
+    k = Mob_FindPart(((struct Mob *)triggerGet->mob)->layout, "shar_32x32_01");
     if (k != -1) {
         Mob_SetPartFrame(((struct Mob *)triggerGet->mob)->layout, k, 0x134);
         Mob_SetPartImage(((struct Mob *)triggerGet->mob)->layout, k, 0, 0x134000C);
@@ -110,7 +100,7 @@ void TriggerGet_ReleasePack(TriggerGet *triggerGet)
     if (!(((int)triggerGet->mob) == 0)) {
         Mob_Delete((Mob *)triggerGet->mob);
     }
-    Pak_Release((int)(&D_089BC238));
+    Pak_Release((int)("pack/triggerget.pak"));
 }
 
 void TriggerGet_PlaySe(TriggerGet *triggerGet)

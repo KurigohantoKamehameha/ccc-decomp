@@ -64,45 +64,45 @@ int LayoutRes_InitTable(void)
 void *LayoutRes_Load(const char *a, int id, void *b)
 {
     int i;
-    LayoutResEntry *e;
-    for (i = 0, e = g_LayoutRes; i < 256; i++, e++) {
-        if (e->scripts == 0)
+    LayoutResEntry *entry;
+    for (i = 0, entry = g_LayoutRes; i < 256; i++, entry++) {
+        if (entry->scripts == 0)
             break;
-        if (e->id == id)
+        if (entry->id == id)
             return 0;
     }
     if (i == 256)
         return 0;
-    return (void *)LayoutRes_LoadScripts((void *)a, e, id, (int)b);
+    return (void *)LayoutRes_LoadScripts((void *)a, entry, id, (int)b);
 }
 
 void LayoutRes_FreeSlot(int i)
 {
-    struct LayoutResEntry *r = &g_LayoutRes[i];
-    if (r->scripts) {
-        if (r->partNames) {
-            Mem_FreeHeap3((void *)r->partNames);
-            r->partNames = 0;
+    struct LayoutResEntry *entry = &g_LayoutRes[i];
+    if (entry->scripts) {
+        if (entry->partNames) {
+            Mem_FreeHeap3((void *)entry->partNames);
+            entry->partNames = 0;
         }
-        if (r->vars) {
-            Mem_FreeHeap3((void *)r->vars);
-            r->vars = 0;
+        if (entry->vars) {
+            Mem_FreeHeap3((void *)entry->vars);
+            entry->vars = 0;
         }
-        Mem_FreeHeap3((void *)r->used);
-        __vec_delete((void *)r->scripts, -1, 0xE0, Script_Dtor, 1, 0);
-        r->used = 0;
-        r->scripts = 0;
-        r->id = -1;
-        r->count = 0;
+        Mem_FreeHeap3((void *)entry->used);
+        __vec_delete((void *)entry->scripts, -1, 0xE0, Script_Dtor, 1, 0);
+        entry->used = 0;
+        entry->scripts = 0;
+        entry->id = -1;
+        entry->count = 0;
     }
 }
 
 void LayoutRes_Unload(int id)
 {
     int i;
-    LayoutResEntry *e;
-    for (i = 0, e = g_LayoutRes; i < 256; i++, e++) {
-        if (e->id == id && e->scripts != 0)
+    LayoutResEntry *entry;
+    for (i = 0, entry = g_LayoutRes; i < 256; i++, entry++) {
+        if (entry->id == id && entry->scripts != 0)
             break;
     }
     if (i != 256)
@@ -113,15 +113,15 @@ struct LayoutRes;
 
 LayoutRes *LayoutRes_Find(int id)
 {
-    LayoutResEntry *e = g_LayoutRes;
+    LayoutResEntry *entry = g_LayoutRes;
     int i;
-    for (i = 0; i < 256; i++, e++) {
-        if (e->id == id && e->scripts != 0)
+    for (i = 0; i < 256; i++, entry++) {
+        if (entry->id == id && entry->scripts != 0)
             break;
     }
     if (i == 256)
         return 0;
-    return (LayoutRes *)e;
+    return (LayoutRes *)entry;
 }
 
 struct Script;
@@ -145,25 +145,25 @@ typedef struct Res {
 int LayoutRes_ReturnCopy(int id, Script *copy)
 {
     int i;
-    Res *r;
+    Res *res;
     i = 0;
-    r = (Res *)g_LayoutRes;
+    res = (Res *)g_LayoutRes;
     do {
-        if (r->id == id && r->scripts != 0)
+        if (res->id == id && res->scripts != 0)
             break;
         i++;
-        r++;
+        res++;
     } while (i < 0x100);
     if (i == 0x100)
         return;
     {
         int j = 0;
-        int n = r->count;
+        int n = res->count;
         for (; j < n; j++) {
-            if (&r->scripts[j] == (void *)copy) {
-                r->used[j] = 0;
-                r->scripts[j].reg0 = 0;
-                r->scripts[j].reg1 = 0;
+            if (&res->scripts[j] == (void *)copy) {
+                res->used[j] = 0;
+                res->scripts[j].reg0 = 0;
+                res->scripts[j].reg1 = 0;
                 break;
             }
         }

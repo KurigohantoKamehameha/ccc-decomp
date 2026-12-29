@@ -59,16 +59,16 @@ struct BattleHudView : BattleHud {
     }
 };
 
-inline void Learn(BattleView *b, int id, bool on)
+inline void Learn(BattleView *battle, int id, bool on)
 {
     if (id != -1) {
         Battle_StartSkill(((BattleView *)g_Battle), on, id);
         int diff = strcmp(ChaData_Text0(id), ChaData_Text1(id)) != 0;
-        BattleHudView *h = ((BattleHudView *)b->hud);
-        BattleHud_SetHelpText(h, (int)ChaData_Text1(id), (void *)diff);
+        BattleHudView *battleHud = ((BattleHudView *)battle->hud);
+        BattleHud_SetHelpText(battleHud, (int)ChaData_Text1(id), (void *)diff);
         for (int i = 0; i < 2; i++) {
-            if (((BattleHudView *)b->hud)->At(i)->d != -1 && ((BattleHudView *)b->hud)->At(i)->a != -1)
-                ((BattleHudView *)b->hud)->Set(i);
+            if (((BattleHudView *)battle->hud)->At(i)->d != -1 && ((BattleHudView *)battle->hud)->At(i)->a != -1)
+                ((BattleHudView *)battle->hud)->Set(i);
         }
     }
 }
@@ -79,9 +79,9 @@ void Battle_StartExtraSkill(BattleView *view)
     Learn(view, id, 1);
     BattleUnit **units = view->units;
     BattleUnit_StartAction(units[0], 0);
-    BattleUnit *u = units[1];
-    u->stunTurns = 0;
-    BattleUnit_DeleteEffects((EventState *)u, 4);
+    BattleUnit *unit = units[1];
+    unit->stunTurns = 0;
+    BattleUnit_DeleteEffects((EventState *)unit, 4);
     Battle_SetChain(view, 0);
     view->winFlags = 0;
     view->side[0].chainPos = 0;

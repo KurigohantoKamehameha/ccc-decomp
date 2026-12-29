@@ -89,7 +89,7 @@ extern "C" int Layout_FindPart(Layout *layout, const char *name);
 
 void ItemMenu_DrawList(ItemMenu *itemMenu)
 {
-    Data *d = &((S *)itemMenu)->d;
+    Data *data = &((S *)itemMenu)->d;
     int n = Count((S *)itemMenu);
     if (n > 6)
         n = 6;
@@ -126,20 +126,20 @@ void ItemMenu_DrawList(ItemMenu *itemMenu)
         ((S *)itemMenu)->rows[i].d.Hide();
     }
     if (n == 0)
-        Layout_DrawText(((S *)itemMenu)->l50, &p0, &g_LayoutTextScale, D_089A7898, c0.v, 16, 3);
+        Layout_DrawText(((S *)itemMenu)->l50, &p0, &g_LayoutTextScale, "-NO DATA-", c0.v, 16, 3);
     else if (((S *)itemMenu)->tab == 0) {
         for (int i = 0; i < n; i++) {
             int e = 0;
-            Item *h = (Item *)ItemMenu_GetItemAt((int)((S *)itemMenu), d->a + i, &e);
-            if (!h)
+            Item *item = (Item *)ItemMenu_GetItemAt((int)((S *)itemMenu), data->a + i, &e);
+            if (!item)
                 continue;
             int k0 = c0.v, k1 = c2.v, k2 = c3.v;
-            if (i == d->b) {
+            if (i == data->b) {
                 k0 = (c0.a << 24) | 0x4C4C06;
                 k1 = (c2.a << 24) | 0x4C4C06;
                 k2 = (c3.a << 24) | 0x4C4C06;
             }
-            Layout_DrawText(((S *)itemMenu)->l50, &p0, &g_LayoutTextScale, h->name, k0, 0, 3);
+            Layout_DrawText(((S *)itemMenu)->l50, &p0, &g_LayoutTextScale, item->name, k0, 0, 3);
             p0.y += 21.0f;
             ((S *)itemMenu)->rows[i].a.pos = p1;
             ((S *)itemMenu)->rows[i].a.SetAlpha(c1);
@@ -149,7 +149,7 @@ void ItemMenu_DrawList(ItemMenu *itemMenu)
             ((S *)itemMenu)->rows[i].d.SetCol(k1);
             ((S *)itemMenu)->rows[i].d.Show();
             p2.y += 21.0f;
-            ((S *)itemMenu)->rows[i].b.SetRes(Item_GetIconImage(h->category, h->id));
+            ((S *)itemMenu)->rows[i].b.SetRes(Item_GetIconImage(item->category, item->id));
             ((S *)itemMenu)->rows[i].b.pos = p4;
             ((S *)itemMenu)->rows[i].b.SetAlpha(c4);
             ((S *)itemMenu)->rows[i].b.Show();
@@ -161,16 +161,16 @@ void ItemMenu_DrawList(ItemMenu *itemMenu)
     } else if (((S *)itemMenu)->tab == 1) {
         for (int i = 0; i < n; i++) {
             int e = 0;
-            Item *h = (Item *)ItemMenu_GetEquipAt((int)((S *)itemMenu), d->c + i, (int)&e);
-            if (!h)
+            Item *item = (Item *)ItemMenu_GetEquipAt((int)((S *)itemMenu), data->c + i, (int)&e);
+            if (!item)
                 continue;
             int k0 = c0.v, k1 = c2.v, k2 = c3.v;
-            if (i == d->d) {
+            if (i == data->d) {
                 k0 = (c0.a << 24) | 0x4C4C06;
                 k1 = (c2.a << 24) | 0x4C4C06;
                 k2 = (c3.a << 24) | 0x4C4C06;
             }
-            Layout_DrawText(((S *)itemMenu)->l50, &p0, &g_LayoutTextScale, h->name, k0, 0, 3);
+            Layout_DrawText(((S *)itemMenu)->l50, &p0, &g_LayoutTextScale, item->name, k0, 0, 3);
             p0.y += 21.0f;
             ((S *)itemMenu)->rows[i].a.pos = p1;
             ((S *)itemMenu)->rows[i].a.SetAlpha(c1);
@@ -184,7 +184,7 @@ void ItemMenu_DrawList(ItemMenu *itemMenu)
             ((S *)itemMenu)->rows[i].b.pos = p4;
             ((S *)itemMenu)->rows[i].b.SetAlpha(c4);
             ((S *)itemMenu)->rows[i].b.Show();
-            if (Equip_IsEquipped((EquipEntry *)h)) {
+            if (Equip_IsEquipped((EquipEntry *)item)) {
                 ((S *)itemMenu)->rows[i].c.Show();
                 ((S *)itemMenu)->rows[i].c.pos = p4;
                 ((S *)itemMenu)->rows[i].c.SetAlpha(c4);

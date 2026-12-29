@@ -83,17 +83,17 @@ void ActorMgr_CollideFieldObjs(void)
     if (Field_HasFlag(0x10000000))
         return;
     for (int i = 0; i < 4; i++) {
-        FieldObjNode *h = &g_FieldObjLists[i]->head;
-        for (FieldObjNode *n = h->next; n != &g_FieldObjLists[i]->head; n = n->next) {
-            FieldObj *o = n->obj;
-            if (o->flags & 0x10000)
+        FieldObjNode *node = &g_FieldObjLists[i]->head;
+        for (FieldObjNode *next = node->next; next != &g_FieldObjLists[i]->head; next = next->next) {
+            FieldObj *fieldObj = next->obj;
+            if (fieldObj->flags & 0x10000)
                 continue;
-            if (!(o->flags & 4))
+            if (!(fieldObj->flags & 4))
                 continue;
             for (int j = 0; j < 4; j++) {
                 ActorLink *head = &g_ActorMgr[j].node;
-                for (ActorLink *k = head->next; k != head; k = k->next) {
-                    Actor *actor = k->actor;
+                for (ActorLink *link = head->next; link != head; link = link->next) {
+                    Actor *actor = link->actor;
                     if (actor->stateFlags & ACTOR_STATE_DISABLED)
                         continue;
                     if (!(actor->flags & ACTOR_ALWAYS_ACTIVE) && actor->fadeStep == 5)
@@ -105,10 +105,10 @@ void ActorMgr_CollideFieldObjs(void)
                     Pos3W n;
                     Pos3W *pn = &n;
                     Actor_GetPos(actor, &pos);
-                    q = *(Pos3W *)&o->position;
+                    q = *(Pos3W *)&fieldObj->position;
                     q.y = 0.0f;
                     pos.y = 0.0f;
-                    if (Sphere_GetOverlap(&pos, &q, actor->settings->radius, o->radius, &push)) {
+                    if (Sphere_GetOverlap(&pos, &q, actor->settings->radius, fieldObj->radius, &push)) {
                         Sub(n, pos, q);
                         dir = n;
                         Normalize(n, dir);
@@ -127,12 +127,12 @@ void ActorMgr_ReleaseActors(void)
 {
     int i;
     for (i = 0; i < 4; i++) {
-        ActorLink *h = &g_ActorMgr[i].link;
-        ActorLink *n = h->next;
-        while (n != h) {
-            ActorLink *nx = n->next;
-            Chara_ReleaseResources(n->actor, 1);
-            n = nx;
+        ActorLink *link = &g_ActorMgr[i].link;
+        ActorLink *next = link->next;
+        while (next != link) {
+            ActorLink *nx = next->next;
+            Chara_ReleaseResources(next->actor, 1);
+            next = nx;
         }
     }
 }
@@ -141,11 +141,11 @@ void ActorMgr_UpdateReactions(void)
 {
     int i;
     for (i = 0; i < 4; i++) {
-        ActorLink *h = &g_ActorMgr[i].node;
-        ActorLink *n = h->next;
-        if (n != h) {
+        ActorLink *link = &g_ActorMgr[i].node;
+        ActorLink *next = link->next;
+        if (next != link) {
             do {
-                Actor *actor = n->actor;
+                Actor *actor = next->actor;
                 int k = Actor_GetReactionAction(actor);
                 if (k == -1)
                     k = Actor_GetForcedAction(actor);
@@ -156,8 +156,8 @@ void ActorMgr_UpdateReactions(void)
                     Script_Update((Script *)&actor->script, 1);
                     Actor_UpdateSteering(actor);
                 }
-                n = n->next;
-            } while (n != h);
+                next = next->next;
+            } while (next != link);
         }
     }
 }
@@ -221,9 +221,9 @@ void ActorMgr_ClearEventMotions(void)
     int i;
     for (i = 0; i < 4; i++) {
         ActorLink *head = &g_ActorMgr[i].link;
-        ActorLink *n;
-        for (n = head->next; n != head; n = n->next) {
-            Actor *actor = n->actor;
+        ActorLink *link;
+        for (link = head->next; link != head; link = link->next) {
+            Actor *actor = link->actor;
             if (actor) {
                 if (!(actor->assetFlags & ACTOR_ASSET_KEEP_EVENT_MOTION)) {
                     actor->model.motion = 0;
@@ -250,9 +250,9 @@ void ActorMgr_RequestHidden(Actor *actor, int hidden, int othersOnly)
 void ActorMgr_ApplyHiddenRequest(void)
 {
     Actor *companion = 0;
-    ActorLink *n = (ActorLink *)g_HiddenRequests.next;
-    if (n != (ActorLink *)&g_HiddenRequests) {
-        HiddenRequest *request = (HiddenRequest *)n->actor;
+    ActorLink *link = (ActorLink *)g_HiddenRequests.next;
+    if (link != (ActorLink *)&g_HiddenRequests) {
+        HiddenRequest *request = (HiddenRequest *)link->actor;
         if (request->othersOnly == 1) {
             Actor *actor = request->actor;
             if (actor) {
@@ -268,8 +268,8 @@ void ActorMgr_ApplyHiddenRequest(void)
         }
         for (int i = 0; i < 4; i++) {
             ActorLink *head = &g_ActorMgr[i].node;
-            for (n = head->next; n != head; n = n->next) {
-                Actor *actor = n->actor;
+            for (link = head->next; link != head; link = link->next) {
+                Actor *actor = link->actor;
                 if (request->othersOnly == 0 || (actor != request->actor && actor != companion)) {
                     if (!(actor->flags & ACTOR_DEFEATED))
                         actor->nextHidden = request->hidden;
@@ -296,10 +296,10 @@ void ActorMgr_ClearHiddenRequests(void)
 void ActorMgr_DeleteStepEffects(void)
 {
     for (int i = 0; i < 4; i++) {
-        ActorLink *h = &g_ActorMgr[i].node;
-        for (ActorLink *n = h->next; n != h; n = n->next)
-            if (n->actor)
-                Actor_DeleteStepEffects(n->actor);
+        ActorLink *link = &g_ActorMgr[i].node;
+        for (ActorLink *next = link->next; next != link; next = next->next)
+            if (next->actor)
+                Actor_DeleteStepEffects(next->actor);
     }
 }
 
@@ -318,9 +318,9 @@ void ActorMgr_DisableLookAt(int on)
 {
     int i;
     for (i = 0; i < 4; i++) {
-        ActorLink *h = &g_ActorMgr[i].node;
+        ActorLink *link = &g_ActorMgr[i].node;
         ActorLink *n;
-        for (n = h->next; n != h; n = n->next) {
+        for (n = link->next; n != link; n = n->next) {
             if (on)
                 Actor_DisableLookAt(n->actor);
             else
@@ -332,20 +332,20 @@ void ActorMgr_DisableLookAt(int on)
 void ActorMgr_ResetLookAt(void)
 {
     for (int i = 0; i < 4; i++) {
-        ActorLink *h = &g_ActorMgr[i].node;
-        for (ActorLink *n = h->next; n != h; n = n->next)
-            if (n->actor)
-                Actor_ResetLookAt(n->actor);
+        ActorLink *link = &g_ActorMgr[i].node;
+        for (ActorLink *next = link->next; next != link; next = next->next)
+            if (next->actor)
+                Actor_ResetLookAt(next->actor);
     }
 }
 
 void ActorMgr_SyncLookAt(void)
 {
     for (int i = 0; i < 4; i++) {
-        ActorLink *h = &g_ActorMgr[i].node;
-        for (ActorLink *n = h->next; n != h; n = n->next)
-            if (n->actor)
-                Actor_SyncLookAt(n->actor);
+        ActorLink *link = &g_ActorMgr[i].node;
+        for (ActorLink *next = link->next; next != link; next = next->next)
+            if (next->actor)
+                Actor_SyncLookAt(next->actor);
     }
 }
 
@@ -439,10 +439,10 @@ int ActorMgr_Count(int idx)
 
 int ActorMgr_CountEnemies(void)
 {
-    ActorLink *n;
+    ActorLink *link;
     int c = 0;
-    for (n = g_ActorMgr[1].node.next; n != &g_ActorMgr[1].node; n = n->next) {
-        Actor *actor = n->actor;
+    for (link = g_ActorMgr[1].node.next; link != &g_ActorMgr[1].node; link = link->next) {
+        Actor *actor = link->actor;
         if (actor->kind == 2)
             continue;
         if (actor->kind == 3)
@@ -482,9 +482,9 @@ void ActorMgr_SetNoCollideEnemies(int on)
 {
     int i;
     for (i = 0; i < 4; i++) {
-        ActorLink *h = &g_ActorMgr[i].node;
+        ActorLink *link = &g_ActorMgr[i].node;
         ActorLink *n;
-        for (n = h->next; n != h; n = n->next) {
+        for (n = link->next; n != link; n = n->next) {
             Actor *actor = n->actor;
             if (actor->id >= 0x39 && actor->id < 0x98 && !actor->name[0]) {
                 if (on)
@@ -501,9 +501,9 @@ int ActorMgr_CountByName(const char *name)
     int n = 0;
     int i;
     for (i = 0; i < 4; i++) {
-        ActorLink *h = &g_ActorMgr[i].node;
+        ActorLink *link = &g_ActorMgr[i].node;
         ActorLink *p;
-        for (p = h->next; p != h; p = p->next) {
+        for (p = link->next; p != link; p = p->next) {
             if (strcmp(p->actor->name, name) == 0)
                 n++;
         }
@@ -515,9 +515,9 @@ void ActorMgr_ClearInvisible(void)
 {
     int i;
     for (i = 0; i < 4; i++) {
-        ActorLink *h = &g_ActorMgr[i].node;
+        ActorLink *link = &g_ActorMgr[i].node;
         ActorLink *n;
-        for (n = h->next; n != h; n = n->next)
+        for (n = link->next; n != link; n = n->next)
             Actor_ClearInvisible(n->actor);
     }
 }
@@ -525,20 +525,20 @@ void ActorMgr_ClearInvisible(void)
 void ActorMgr_MakeGray(void)
 {
     for (int i = 0; i < 4; i++) {
-        ActorLink *h = &g_ActorMgr[i].node;
-        for (ActorLink *n = h->next; n != h; n = n->next)
-            if (n->actor)
-                Actor_MakeGray(n->actor);
+        ActorLink *link = &g_ActorMgr[i].node;
+        for (ActorLink *next = link->next; next != link; next = next->next)
+            if (next->actor)
+                Actor_MakeGray(next->actor);
     }
 }
 
 void ActorMgr_MakeSepia(void)
 {
     for (int i = 0; i < 4; i++) {
-        ActorLink *h = &g_ActorMgr[i].node;
-        for (ActorLink *n = h->next; n != h; n = n->next)
-            if (n->actor)
-                Actor_MakeSepia(n->actor);
+        ActorLink *link = &g_ActorMgr[i].node;
+        for (ActorLink *next = link->next; next != link; next = next->next)
+            if (next->actor)
+                Actor_MakeSepia(next->actor);
     }
 }
 
@@ -546,9 +546,9 @@ void ActorMgr_ExpireTimers(void)
 {
     int i;
     for (i = 0; i < 4; i++) {
-        ActorLink *h = &g_ActorMgr[i].node;
+        ActorLink *link = &g_ActorMgr[i].node;
         ActorLink *n;
-        for (n = h->next; n != h; n = n->next) {
+        for (n = link->next; n != link; n = n->next) {
             Actor *actor = n->actor;
             if ((actor->flags & ACTOR_IN_AUTO_BATTLE) && actor->timer)
                 actor->timer = 1;

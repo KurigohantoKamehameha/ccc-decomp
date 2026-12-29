@@ -125,6 +125,6 @@ extern "C" void DungeonSelect_UpdateSelect(C *c)
         }
         break;
     }
-    Layout_SetPartOffsetNamed(&c->a, D_089BCAA0, &c->scrollX);
+    Layout_SetPartOffsetNamed(&c->a, "img_00", &c->scrollX);
     DungeonSelect_SetParam(&c->sm, &g);
 }

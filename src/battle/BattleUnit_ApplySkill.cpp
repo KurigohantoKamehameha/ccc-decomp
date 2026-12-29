@@ -160,11 +160,11 @@ inline bool Bt(const int (*f)[3], int i, int n)
     return (f[i][w] & (1 << k)) != 0;
 }
 
-inline bool Any(Unit *u, int f)
+inline bool Any(Unit *unit, int f)
 {
     int n = 0;
     for (int i = 0; i < 7; i++)
-        if (Bt(u->effects.v, i, f))
+        if (Bt(unit->effects.v, i, f))
             n++;
     return n > 0;
 }
@@ -185,9 +185,9 @@ inline bool Has(int f, int m)
     return (f & m) != 0;
 }
 
-inline void SetCrit(SkillParams *p, const Unit *t)
+inline void SetCrit(SkillParams *skillParams, const Unit *unit)
 {
-    p->reduction = t->state == 8 ? 2 : 0;
+    skillParams->reduction = unit->state == 8 ? 2 : 0;
 }
 
 extern "C" int Skill_GetMpCost(int id, Actor *actor, unsigned char force);

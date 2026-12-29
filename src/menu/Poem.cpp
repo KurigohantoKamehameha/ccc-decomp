@@ -25,11 +25,8 @@
 
 extern "C" {
 extern char D_08A2E4B0[];
-extern char D_089BD55C[];
 extern char D_08A2E530[];
-extern char D_089BD57C[];
 extern char D_08A2E5B0[];
-extern char D_089BD58C[];
 int __record_needed_destruction(int *, int *);
 extern int D_08A2962C;
 extern ScreenStateFunc D_089BD664;
@@ -100,10 +97,10 @@ typedef struct Iface {
     void *vt;
 } Iface;
 
-inline void Iface_Dtor(Iface *i)
+inline void Iface_Dtor(Iface *iface)
 {
-    if (i)
-        i->vt = D_08A2D498;
+    if (iface)
+        iface->vt = D_08A2D498;
 }
 
 typedef struct S {
@@ -180,18 +177,18 @@ void Poem_GetPartPos(Vec2W *out, void *oArg, int name)
 {
     O *o = (O *)oArg;
     struct Vec2W q;
-    Layout *l;
+    Layout *layout;
     q.x = 0.0f;
     q.y = 0.0f;
-    l = (Layout *)o->poem;
-    Layout_GetPartPos(l, Layout_FindPart(l, (const char *)name), (Vec2 *)&q);
+    layout = (Layout *)o->poem;
+    Layout_GetPartPos(layout, Layout_FindPart(layout, (const char *)name), (Vec2 *)&q);
     *out = q;
 }
 
 void Poem_GetLightPos(Vec2W *out, int a)
 {
     struct Vec2W q;
-    Poem_GetPartPos(&q, (void *)a, (int)D_089BD554);
+    Poem_GetPartPos(&q, (void *)a, (int)"light");
     *out = q;
 }
 
@@ -204,7 +201,7 @@ void *Poem_MakeDatPath(Poem *p0)
         return 0;
     }
     memset((&D_08A2E4B0), 0, 0x80);
-    sprintf((char *)(&D_08A2E4B0), (const char *)(&D_089BD55C), (&D_089BD56C), p0->kind);
+    sprintf((char *)(&D_08A2E4B0), (const char *)("%spoem_%02d.dat"), ("interface/poem/"), p0->kind);
     return (&D_08A2E4B0);
 }
 
@@ -217,7 +214,7 @@ void *Poem_MakeMobPath(Poem *p0)
         return 0;
     }
     memset((&D_08A2E530), 0, 0x80);
-    sprintf((char *)(&D_08A2E530), (const char *)(&D_089BD57C), (&D_089BD56C), p0->kind);
+    sprintf((char *)(&D_08A2E530), (const char *)("%spoem_%02d.mob"), ("interface/poem/"), p0->kind);
     return (&D_08A2E530);
 }
 
@@ -230,7 +227,7 @@ void *Poem_MakeTxbPath(Poem *p0)
         return 0;
     }
     memset((&D_08A2E5B0), 0, 0x80);
-    sprintf((char *)(&D_08A2E5B0), (const char *)(&D_089BD58C), (&D_089BD56C), p0->kind);
+    sprintf((char *)(&D_08A2E5B0), (const char *)("%scpt_%02d.txb"), ("interface/poem/"), p0->kind);
     return (&D_08A2E5B0);
 }
 

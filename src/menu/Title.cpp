@@ -63,9 +63,6 @@ extern int g_TitleGameName;
 extern int D_08A2970C;
 extern int D_08A29710;
 extern int TitleState_vtable;
-extern char D_08A1FB10[1];
-extern char D_08A1FB48[];
-extern char D_08A1FB54[];
 extern char s_interface_title_title_main_dat[1], s_interface_title_title_bg_dat[1], s_interface_title_0000_txb[1],
     s_interface_title_0001_mob[1], s_interface_title_msg_bin[1], s_effect_field_ef_title_efp[1], s_GAME_DNS[1];
 extern const char s_font[1], s_list_add[1], s_press[1];
@@ -477,9 +474,9 @@ void Title_UpdateMenu(void *titleArg)
         int z = 0;
         title->step = 1;
         Sound_PlayVoice(g_Sound, 0, 0, z, 0, 0x7F);
-        Effect *e = title->startEffect = EffectSystem_Create(0x2032348, 1);
-        if (e)
-            e->flags |= 0x8000;
+        Effect *effect = title->startEffect = EffectSystem_Create(0x2032348, 1);
+        if (effect)
+            effect->flags |= 0x8000;
         break;
     }
     case 1:
@@ -729,7 +726,7 @@ void *TitleState_New(void)
 {
     A *z = 0;
     NewR r(z);
-    void *m = Heap_NewTaggedOrFail(Heap_Get(3), 8, 2, 0x10, D_08A1FB10, 0x9E);
+    void *m = Heap_NewTaggedOrFail(Heap_Get(3), 8, 2, 0x10, "p:/Game2/Fate/Fate//IePSPlib/System/IePSPMemory.h", 0x9E);
     A *res = r.p;
     if (m)
         res = new (m) A;
@@ -738,12 +735,12 @@ void *TitleState_New(void)
 
 void Title_RequestPack(void)
 {
-    Pak_Request((char *)((&D_08A1FB48)), 0, -1, 0, 0);
+    Pak_Request((char *)(("pack/title")), 0, -1, 0, 0);
     g_GameState.flags = 0;
     Flag_Set(0x1B, 0);
 }
 
 void Title_ReleasePack(void)
 {
-    Pak_Release((int)D_08A1FB54);
+    Pak_Release((int)"pack/title.pak");
 }

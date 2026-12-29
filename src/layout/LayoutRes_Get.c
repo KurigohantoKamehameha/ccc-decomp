@@ -4,31 +4,31 @@
 void *LayoutRes_Get(int id, int mode)
 {
     int i;
-    LayoutResEntry *r;
+    LayoutResEntry *entry;
     i = 0;
-    r = g_LayoutRes;
+    entry = g_LayoutRes;
     do {
-        if (r->id == id && r->scripts != 0)
+        if (entry->id == id && entry->scripts != 0)
             break;
         i++;
-        r++;
+        entry++;
     } while (i < 0x100);
     if (i == 0x100)
         return 0;
     if (mode == 1)
-        return r->scripts;
+        return entry->scripts;
     {
         int j = 0;
-        if (j < r->count) {
-            int *u = r->used;
+        if (j < entry->count) {
+            int *u = entry->used;
             do {
                 if (*u == 0) {
                     *u = 1;
-                    return r->scripts + j * 0xE0;
+                    return entry->scripts + j * 0xE0;
                 }
                 j++;
                 u++;
-            } while (j < r->count);
+            } while (j < entry->count);
         }
     }
     return 0;

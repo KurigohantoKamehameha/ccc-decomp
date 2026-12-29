@@ -43,9 +43,9 @@ inline float Lerp(const float &a, const float &b, const float &t)
     return a + (b - a) * t;
 }
 
-inline int Flag(Battle *b, int i)
+inline int Flag(Battle *battle, int i)
 {
-    unsigned char *p = b->undying;
+    unsigned char *p = battle->undying;
     p += i;
     return *p;
 }
@@ -66,18 +66,18 @@ void BattleUnit_Update(BattleUnit *unit)
         unit->frame++;
     }
     if (unit->fadeFlags) {
-        Battle *b = Battle_Get();
-        if (!b || !Flag(b, unit->side)) {
+        Battle *battle = Battle_Get();
+        if (!battle || !Flag(battle, unit->side)) {
             float t = 1.0f;
             if (unit->fadeFrames == 0) {
                 if (unit->fadeFlags & 1) {
-                    Model *m = (Model *)&((Base *)unit->actor)->model;
-                    m->alpha = 0xFF;
-                    m->flags |= 0x40;
+                    Model *model = (Model *)&((Base *)unit->actor)->model;
+                    model->alpha = 0xFF;
+                    model->flags |= 0x40;
                 } else if (unit->fadeFlags & 2) {
-                    Model *m = (Model *)&((Base *)unit->actor)->model;
-                    m->alpha = 0;
-                    m->flags |= 0x40;
+                    Model *model = (Model *)&((Base *)unit->actor)->model;
+                    model->alpha = 0;
+                    model->flags |= 0x40;
                 }
                 unit->fadeFlags = 0;
             } else {
@@ -88,9 +88,9 @@ void BattleUnit_Update(BattleUnit *unit)
                     t = Lerp(1.0f, 0.0f, k);
                 switch (unit->fadeKind) {
                 case 0:
-                    Model *m = (Model *)&((Base *)unit->actor)->model;
-                    m->alpha = (int)(t * 255.0f);
-                    m->flags |= 0x40;
+                    Model *model = (Model *)&((Base *)unit->actor)->model;
+                    model->alpha = (int)(t * 255.0f);
+                    model->flags |= 0x40;
                     break;
                 case 1:
                     unsigned char c = (int)(t * 255.0f);

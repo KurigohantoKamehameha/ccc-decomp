@@ -7,7 +7,6 @@
 
 extern "C" {
 extern int GameOverState_vtable;
-extern char D_08A1FA90[1];
 }
 
 int **GameOverState_Ctor(int **arg0)
@@ -118,7 +117,8 @@ void *GameOverState_NewNextState(void)
     if (GameOver_GetResult() == 0) {
         B *z = 0;
         rb.p = z;
-        void *m = Heap_NewTaggedOrFail(Heap_Get(3), 8, 2, 16, D_08A1FA90, 0x9E);
+        void *m =
+            Heap_NewTaggedOrFail(Heap_Get(3), 8, 2, 16, "p:/Game2/Fate/Fate//IePSPlib/System/IePSPMemory.h", 0x9E);
         B *res = rb.p;
         if (m)
             res = new (m) B(0);
@@ -126,7 +126,8 @@ void *GameOverState_NewNextState(void)
     } else {
         A *z = 0;
         ra.p = z;
-        void *m = Heap_NewTaggedOrFail(Heap_Get(3), 4, 2, 16, D_08A1FA90, 0x9E);
+        void *m =
+            Heap_NewTaggedOrFail(Heap_Get(3), 4, 2, 16, "p:/Game2/Fate/Fate//IePSPlib/System/IePSPMemory.h", 0x9E);
         A *res = ra.p;
         if (m)
             res = new (m) A;

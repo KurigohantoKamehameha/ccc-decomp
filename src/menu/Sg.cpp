@@ -1401,9 +1401,9 @@ void Sg_UpdateSelect(Sg *menu, int arg1)
         }
         break;
     case 1: {
-        Layout *l = &menu->layout;
+        Layout *layout = &menu->layout;
         int m = menu->layout.motion;
-        if (Layout_GetFrame(l) == 5) {
+        if (Layout_GetFrame(layout) == 5) {
             switch (m) {
             case 3:
                 Sg_RefreshListParts(menu);
@@ -1413,7 +1413,7 @@ void Sg_UpdateSelect(Sg *menu, int arg1)
                 break;
             }
         }
-        if (Layout_IsMotionStop(l))
+        if (Layout_IsMotionStop(layout))
             Sg_SetPhase(&menu->state, 0);
         break;
     }
@@ -1429,17 +1429,17 @@ void Sg_UpdateSelect(Sg *menu, int arg1)
     Sg_SetParam(&menu->state, &cur);
 }
 
-inline void Clear(SgFiles *d)
+inline void Clear(SgFiles *sgFiles)
 {
     for (int i = 4; i >= 0; i--) {
-        File_Free(d->text[i]);
-        d->text[i] = 0;
-        d->size[i] = 0;
+        File_Free(sgFiles->text[i]);
+        sgFiles->text[i] = 0;
+        sgFiles->size[i] = 0;
     }
-    if (d->lines.data) {
-        File_Free(d->lines.data);
-        d->lines.data = 0;
-        d->lines.size = 0;
+    if (sgFiles->lines.data) {
+        File_Free(sgFiles->lines.data);
+        sgFiles->lines.data = 0;
+        sgFiles->lines.size = 0;
     }
 }
 
@@ -1456,46 +1456,46 @@ bool Sg_LoadChara(Sg *sg, int id)
     const char *ex = (const char *)SgChara_MakeTextExPath(sg, id);
     if (!dat || !mob || !txb || !bin || !t1 || !t2 || !t3 || !t4)
         return 0;
-    SgFiles *d = &g_SgFiles;
-    Clear(d);
-    d->lines.data = File_Load(bin, 0, (int *)&d->lines.size, -1, 0, 0);
-    d->text[0] = File_Load(t1, 0, &d->size[0], -1, 0, 0);
-    d->text[1] = File_Load(t2, 0, &d->size[1], -1, 0, 0);
-    d->text[2] = File_Load(t3, 0, &d->size[2], -1, 0, 0);
-    d->text[3] = File_Load(t4, 0, &d->size[3], -1, 0, 0);
+    SgFiles *sgFiles = &g_SgFiles;
+    Clear(sgFiles);
+    sgFiles->lines.data = File_Load(bin, 0, (int *)&sgFiles->lines.size, -1, 0, 0);
+    sgFiles->text[0] = File_Load(t1, 0, &sgFiles->size[0], -1, 0, 0);
+    sgFiles->text[1] = File_Load(t2, 0, &sgFiles->size[1], -1, 0, 0);
+    sgFiles->text[2] = File_Load(t3, 0, &sgFiles->size[2], -1, 0, 0);
+    sgFiles->text[3] = File_Load(t4, 0, &sgFiles->size[3], -1, 0, 0);
     if (id == 8) {
-        d->text[4] = File_Load(ex, 0, &d->size[4], -1, 0, 0);
+        sgFiles->text[4] = File_Load(ex, 0, &sgFiles->size[4], -1, 0, 0);
     } else {
-        d->text[4] = 0;
-        d->size[4] = 0;
+        sgFiles->text[4] = 0;
+        sgFiles->size[4] = 0;
     }
     if (LayoutRes_Load(dat, 0x42C, (void *)1) && ResTable_Add(mob, 0x42C) && TexBank_Load((char *)txb, 0x265, 0) &&
-        d->lines.data && d->lines.size == 0x580 && d->text[0] && d->size[0] == 0x800 && d->text[1] &&
-        d->size[1] == 0x800 && d->text[2] && d->size[2] == 0x800 && d->text[3] && d->size[3] == 0x800 &&
-        LayoutRes_CenterScripts(0x42C)) {
+        sgFiles->lines.data && sgFiles->lines.size == 0x580 && sgFiles->text[0] && sgFiles->size[0] == 0x800 &&
+        sgFiles->text[1] && sgFiles->size[1] == 0x800 && sgFiles->text[2] && sgFiles->size[2] == 0x800 &&
+        sgFiles->text[3] && sgFiles->size[3] == 0x800 && LayoutRes_CenterScripts(0x42C)) {
         Vec2A pos;
         SgParams m(sg->params);
         m.menuRow = 0;
         Sg_SetParam(((char *)&sg->state), &m);
         Layout_Setup(&sg->profileLayout, 0x42C, 0x42C, 0x265, 0, 1);
         Layout_PlayMotion(&sg->profileLayout, 0, 1, 0);
-        Layout *l = (Layout *)((char *)&sg->profileBarLayout);
-        Layout_Setup(l, 0x42D, 0x42D, 0x265, 0, 1);
+        Layout *layout = (Layout *)((char *)&sg->profileBarLayout);
+        Layout_Setup(layout, 0x42D, 0x42D, 0x265, 0, 1);
         pos.x = -30.0f;
         pos.y = -11.0f;
-        Layout_SetAllPartOffsets(l, (const Vec2 *)&pos);
-        Layout_SetFlags(l, g_LayoutHidden);
-        Layout_TryPlayMotion(l, 6, 1, 0);
+        Layout_SetAllPartOffsets(layout, (const Vec2 *)&pos);
+        Layout_SetFlags(layout, g_LayoutHidden);
+        Layout_TryPlayMotion(layout, 6, 1, 0);
         SgLines_Clear(((char *)&sg->lines));
-        memcpy(((char *)&sg->lines), d->lines.data, d->lines.size);
-        memcpy(((char *)&sg->texts), d->text[0], d->size[0]);
-        memcpy(((char *)&sg->texts[1]), d->text[1], d->size[1]);
-        memcpy(((char *)&sg->texts[2]), d->text[2], d->size[2]);
-        memcpy(((char *)&sg->texts[3]), d->text[3], d->size[3]);
-        if (d->text[4] && d->size[4])
-            memcpy(((char *)&sg->texts[4]), d->text[4], d->size[4]);
+        memcpy(((char *)&sg->lines), sgFiles->lines.data, sgFiles->lines.size);
+        memcpy(((char *)&sg->texts), sgFiles->text[0], sgFiles->size[0]);
+        memcpy(((char *)&sg->texts[1]), sgFiles->text[1], sgFiles->size[1]);
+        memcpy(((char *)&sg->texts[2]), sgFiles->text[2], sgFiles->size[2]);
+        memcpy(((char *)&sg->texts[3]), sgFiles->text[3], sgFiles->size[3]);
+        if (sgFiles->text[4] && sgFiles->size[4])
+            memcpy(((char *)&sg->texts[4]), sgFiles->text[4], sgFiles->size[4]);
         sg->mode = 1;
-        Layout_ClearFlags(l, g_LayoutHidden);
+        Layout_ClearFlags(layout, g_LayoutHidden);
         return 1;
     }
     return 0;

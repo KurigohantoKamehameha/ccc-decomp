@@ -29,11 +29,11 @@ struct BattleUnitView : BattleUnit {
     }
 };
 
-inline bool Any(BattleUnitView *u)
+inline bool Any(BattleUnitView *unit)
 {
     for (int i = 0; i < 7; i++)
         for (int j = 0; j < 3; j++)
-            if (u->effects[i].flags[j])
+            if (unit->effects[i].flags[j])
                 return true;
     return false;
 }
@@ -47,22 +47,22 @@ struct Chan {
     int f20;
 };
 
-inline void FadeBgm(Battle *b, int n)
+inline void FadeBgm(Battle *battle, int n)
 {
     Sound *snd = g_Sound;
-    Chan *c = (Chan *)((char *)snd + 4);
-    if (c->f20 != b->track) {
+    Chan *chan = (Chan *)((char *)snd + 4);
+    if (chan->f20 != battle->track) {
         Sound_StopVoice((Sound *)snd, 0, n);
-        b->trackPending = true;
-        b->trackFade = n;
+        battle->trackPending = true;
+        battle->trackFade = n;
     }
 }
 
-inline bool HasAt(EffectGroup *g, int i, int j)
+inline bool HasAt(EffectGroup *group, int i, int j)
 {
     int word, bit;
     Flag_Split(j, &word, &bit);
-    return (g[i].flags[word] & (1 << bit)) != 0;
+    return (group[i].flags[word] & (1 << bit)) != 0;
 }
 
 void BattleUnit_TickBuffs(BattleUnitView *unit, bool side)
@@ -106,9 +106,9 @@ void BattleUnit_TickBuffs(BattleUnitView *unit, bool side)
                     }
                     if (ended) {
                         if (j == 0x1B) {
-                            Battle *b = Battle_Get();
-                            if (b)
-                                FadeBgm(b, 15);
+                            Battle *battle = Battle_Get();
+                            if (battle)
+                                FadeBgm(battle, 15);
                         }
                         unit->Clear(i, j);
                     }

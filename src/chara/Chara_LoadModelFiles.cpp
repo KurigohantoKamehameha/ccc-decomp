@@ -60,10 +60,10 @@ void Chara_LoadModelFiles(Model *model, int flags, int unused, int motion, unsig
             Model_Load((unsigned int *)model->resource, (unsigned int)path, 0xA, 0);
         int id = model->group;
         if (id != -1) {
-            for (DListNode *n = g_CharaDataList.next; n != &g_CharaDataList; n = n->next) {
-                Model *m = (Model *)n->data;
-                if (m != model && m->group == id) {
-                    same = m;
+            for (DListNode *node = g_CharaDataList.next; node != &g_CharaDataList; node = node->next) {
+                Model *data = (Model *)node->data;
+                if (data != model && data->group == id) {
+                    same = data;
                     break;
                 }
             }

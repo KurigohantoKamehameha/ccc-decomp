@@ -89,20 +89,20 @@ struct EE {
     int c;
 };
 
-void Backlog_ClearLines(Backlog *s)
+void Backlog_ClearLines(Backlog *backlog)
 {
-    struct EE *e = ((struct EE *)s->log);
+    struct EE *e = ((struct EE *)backlog->log);
     if (e) {
         e->a = 0;
         e->c = 0;
     }
-    s->state = 0;
-    s->lastLineKind = -1;
+    backlog->state = 0;
+    backlog->lastLineKind = -1;
 }
 
-void Backlog_ClearFlag(Backlog *s)
+void Backlog_ClearFlag(Backlog *backlog)
 {
-    s->state = 0;
+    backlog->state = 0;
 }
 
 int Backlog_IsShown(int arg0)
@@ -110,20 +110,20 @@ int Backlog_IsShown(int arg0)
     return Field_HasFlag(128);
 }
 
-Backlog *Backlog_Ctor(Backlog *o)
+Backlog *Backlog_Ctor(Backlog *backlog)
 {
-    Task_Ctor((Task *)o, 0);
-    o->vtable = Backlog_vtable;
-    ScrollBar_Ctor((ScrollBar *)o->bar);
-    o->log = 0;
-    o->lineHeight = 16.0f;
-    o->scroll = 33.0f;
-    o->scrollOffset = 0.0f;
-    o->state = 0;
-    o->lastLineKind = -1;
-    Task_AddChild((Task *)g_RootTask, (Task *)o);
-    Task_SetPriority((Task *)o, 4);
-    return o;
+    Task_Ctor((Task *)backlog, 0);
+    backlog->vtable = Backlog_vtable;
+    ScrollBar_Ctor((ScrollBar *)backlog->bar);
+    backlog->log = 0;
+    backlog->lineHeight = 16.0f;
+    backlog->scroll = 33.0f;
+    backlog->scrollOffset = 0.0f;
+    backlog->state = 0;
+    backlog->lastLineKind = -1;
+    Task_AddChild((Task *)g_RootTask, (Task *)backlog);
+    Task_SetPriority((Task *)backlog, 4);
+    return backlog;
 }
 
 int Mob_Delete();
@@ -150,33 +150,33 @@ struct F {
     int frame;
 };
 
-void Backlog_LoadMob(Backlog *o)
+void Backlog_LoadMob(Backlog *backlog)
 {
-    struct MobLayout *l = (MobLayout *)LayoutRes_Get(0x25, 1);
-    struct Mob *x;
+    struct MobLayout *layout = (MobLayout *)LayoutRes_Get(0x25, 1);
+    struct Mob *mob;
     struct F *f;
-    Mob_SetPriority((Script *)l, 0xD);
-    x = Mob_CreateOrFail(1, (Script *)l, -1, 0, 0);
-    o->mob = x;
-    *x->packs = 0x10;
-    f = (struct F *)(((char *)l->parts) + 0x5A0);
+    Mob_SetPriority((Script *)layout, 0xD);
+    mob = Mob_CreateOrFail(1, (Script *)layout, -1, 0, 0);
+    backlog->mob = mob;
+    *mob->packs = 0x10;
+    f = (struct F *)(((char *)layout->parts) + 0x5A0);
     f->flags |= 0x400;
     f->frame = -1;
 }
 
-void Backlog_Push(Backlog *o, int a, int b)
+void Backlog_Push(Backlog *backlog, int a, int b)
 {
-    BacklogBuffer *q = (BacklogBuffer *)o->log;
-    int *d = (int *)q->lines;
-    int *e = d + q->capacity;
-    d[q->head] = a;
-    e[q->head] = b;
-    q->head++;
-    q->count++;
-    if (q->count > q->capacity)
-        q->count = q->capacity;
-    q->head &= q->capacity - 1;
-    o->state = 1;
+    BacklogBuffer *buffer = (BacklogBuffer *)backlog->log;
+    int *d = (int *)buffer->lines;
+    int *e = d + buffer->capacity;
+    d[buffer->head] = a;
+    e[buffer->head] = b;
+    buffer->head++;
+    buffer->count++;
+    if (buffer->count > buffer->capacity)
+        buffer->count = buffer->capacity;
+    buffer->head &= buffer->capacity - 1;
+    backlog->state = 1;
 }
 
 void Backlog_Create(void)
@@ -274,69 +274,69 @@ inline unsigned char Released(Pad *pad, int i)
     return pad->btn[i].pressed == 0;
 }
 
-void Backlog_Update(Backlog *s)
+void Backlog_Update(Backlog *backlog)
 {
     if (!Field_HasFlag(0x80))
         return;
-    switch (s->step) {
+    switch (backlog->step) {
     case 10:
         Frame_SetEffectsBeforeUi(1);
-        s->step = 11;
-        Mob_Play(((Mob *)s->mob), -1, 2, 0);
+        backlog->step = 11;
+        Mob_Play(((Mob *)backlog->mob), -1, 2, 0);
         break;
     case 11:
-        if (((Mob *)s->mob)->flags & 2) {
-            ((Mob *)s->mob)->flags |= 1;
-            Mob_Play(((Mob *)s->mob), -1, 0, 0);
-            s->step = 20;
+        if (((Mob *)backlog->mob)->flags & 2) {
+            ((Mob *)backlog->mob)->flags |= 1;
+            Mob_Play(((Mob *)backlog->mob), -1, 0, 0);
+            backlog->step = 20;
         }
         break;
     case 20: {
         int dir = 0;
-        int old = (int)s->scrollOffset;
+        int old = (int)backlog->scrollOffset;
         Pad *pad = &g_Pad;
         if (Released(pad, 11) || Released(pad, 10)) {
-            s->step = 30;
-            ((Mob *)s->mob)->flags &= ~1;
-            Mob_Play(((Mob *)s->mob), -1, 1, 0);
+            backlog->step = 30;
+            ((Mob *)backlog->mob)->flags &= ~1;
+            Mob_Play(((Mob *)backlog->mob), -1, 1, 0);
             PlaySe(5, 0, 0, 0x7F, 0x40);
         } else if (Pad_IsFastRepeat((PadRepeat *)pad, 2)) {
             dir = -1;
-            s->scrollOffset += 24.0f;
+            backlog->scrollOffset += 24.0f;
         } else if (Pad_IsFastRepeat((PadRepeat *)pad, 4)) {
             dir = 1;
-            s->scrollOffset -= 24.0f;
+            backlog->scrollOffset -= 24.0f;
         }
         if (dir) {
-            if (s->scrollMax <= s->scrollOffset) {
-                s->scrollOffset = s->scrollMax;
-                if (s->scrollMax > 9.0f)
-                    ((It *)((MobLayout *)((Mob *)s->mob)->layout)->parts)[4].flags |= 4;
+            if (backlog->scrollMax <= backlog->scrollOffset) {
+                backlog->scrollOffset = backlog->scrollMax;
+                if (backlog->scrollMax > 9.0f)
+                    ((It *)((MobLayout *)((Mob *)backlog->mob)->layout)->parts)[4].flags |= 4;
             } else {
-                if (s->scrollMax > 9.0f)
-                    ((It *)((MobLayout *)((Mob *)s->mob)->layout)->parts)[4].flags &= ~4;
+                if (backlog->scrollMax > 9.0f)
+                    ((It *)((MobLayout *)((Mob *)backlog->mob)->layout)->parts)[4].flags &= ~4;
             }
-            if (s->scrollOffset <= 0.0f) {
-                s->scrollOffset = 0.0f;
-                if (s->scrollMax > 9.0f)
-                    ((It *)((MobLayout *)((Mob *)s->mob)->layout)->parts)[5].flags |= 4;
+            if (backlog->scrollOffset <= 0.0f) {
+                backlog->scrollOffset = 0.0f;
+                if (backlog->scrollMax > 9.0f)
+                    ((It *)((MobLayout *)((Mob *)backlog->mob)->layout)->parts)[5].flags |= 4;
             } else {
-                if (s->scrollMax > 9.0f)
-                    ((It *)((MobLayout *)((Mob *)s->mob)->layout)->parts)[5].flags &= ~4;
+                if (backlog->scrollMax > 9.0f)
+                    ((It *)((MobLayout *)((Mob *)backlog->mob)->layout)->parts)[5].flags &= ~4;
             }
-            if ((float)old != s->scrollOffset) {
+            if ((float)old != backlog->scrollOffset) {
                 if (dir < 0)
-                    ScrollBar_ScrollUp((ScrollBar *)s->bar, 1);
+                    ScrollBar_ScrollUp((ScrollBar *)backlog->bar, 1);
                 else
-                    ScrollBar_ScrollDown((ScrollBar *)s->bar, 1);
+                    ScrollBar_ScrollDown((ScrollBar *)backlog->bar, 1);
                 PlaySe(2, 1, 0, 0x7F, 0x40);
             }
         }
         break;
     }
     case 30:
-        if (((Mob *)s->mob)->flags & 2)
-            s->step = 31;
+        if (((Mob *)backlog->mob)->flags & 2)
+            backlog->step = 31;
         break;
     case 31:
         Field_ClearFlag(0x80);
@@ -345,12 +345,12 @@ void Backlog_Update(Backlog *s)
         Frame_SetEffectsBeforeUi(0);
         return;
     }
-    Mob_Update((Mob *)s->mob);
-    Mob_UpdateParts(((MobLayout *)((Mob *)s->mob)->layout), 0, 0, 0);
-    ScrollBar_Update((BarData *)s->bar);
-    It *it = &((It *)((MobLayout *)((Mob *)s->mob)->layout)->parts)[3];
+    Mob_Update((Mob *)backlog->mob);
+    Mob_UpdateParts(((MobLayout *)((Mob *)backlog->mob)->layout), 0, 0, 0);
+    ScrollBar_Update((BarData *)backlog->bar);
+    It *it = &((It *)((MobLayout *)((Mob *)backlog->mob)->layout)->parts)[3];
     if (it)
-        ScrollBar_SetAlpha((ScrollBar *)s->bar, it->alpha);
+        ScrollBar_SetAlpha((ScrollBar *)backlog->bar, it->alpha);
 }
 
 typedef struct Res {
@@ -358,14 +358,14 @@ typedef struct Res {
     MobLayout *lay;
 } Res;
 
-void Backlog_Draw(Backlog *o)
+void Backlog_Draw(Backlog *backlog)
 {
     int lines = 0;
     int length;
     if (Field_HasFlag(0x80)) {
         int layer = 4;
         int pri = 1;
-        if (((BacklogBuffer *)o->log)) {
+        if (((BacklogBuffer *)backlog->log)) {
             Rect rect;
             MobPart *item;
             const char **text;
@@ -373,42 +373,42 @@ void Backlog_Draw(Backlog *o)
             float x, y;
             int state, row, n, i;
             unsigned int color;
-            ((Res *)o->mob)->lay->layer = layer;
+            ((Res *)backlog->mob)->lay->layer = layer;
             {
                 int zero = 0;
-                ((MobPart *)((Res *)o->mob)->lay->parts)->priority = zero;
+                ((MobPart *)((Res *)backlog->mob)->lay->parts)->priority = zero;
             }
-            Mob_Draw((Script *)(((Res *)o->mob)->lay), 0, 0.0f, 0.0f);
-            item = ((MobPart *)((Res *)o->mob)->lay->parts) + 3;
-            text = ((BacklogBuffer *)o->log)->lines;
-            name = text + ((BacklogBuffer *)o->log)->capacity;
+            Mob_Draw((Script *)(((Res *)backlog->mob)->lay), 0, 0.0f, 0.0f);
+            item = ((MobPart *)((Res *)backlog->mob)->lay->parts) + 3;
+            text = ((BacklogBuffer *)backlog->log)->lines;
+            name = text + ((BacklogBuffer *)backlog->log)->capacity;
             rect.x = 0;
             rect.y = (int)(item->mtx[13] - 8.0f);
             rect.w = 480;
             rect.h = 243;
             GfxCmd_PushScissor(&rect, layer, pri, 0.0f, 0.0f);
-            y = item->mtx[13] + o->scrollOffset;
+            y = item->mtx[13] + backlog->scrollOffset;
             x = item->mtx[12] - 30.0f;
-            y += o->scroll;
-            state = o->state;
-            row = ((BacklogBuffer *)o->log)->head;
+            y += backlog->scroll;
+            state = backlog->state;
+            row = ((BacklogBuffer *)backlog->log)->head;
             switch (state) {
             case 1:
                 row -= 2;
-                n = ((BacklogBuffer *)o->log)->count - 1;
+                n = ((BacklogBuffer *)backlog->log)->count - 1;
                 break;
             case 2:
                 row -= 3;
-                n = ((BacklogBuffer *)o->log)->count - 2;
+                n = ((BacklogBuffer *)backlog->log)->count - 2;
                 break;
             default:
                 row -= 1;
-                n = ((BacklogBuffer *)o->log)->count;
+                n = ((BacklogBuffer *)backlog->log)->count;
                 break;
             }
             color = item->color.rgba[3] << 24 | 0xC4EF01;
             for (i = 0; i < n; i++, row--) {
-                int k = row & (((BacklogBuffer *)o->log)->capacity - 1);
+                int k = row & (((BacklogBuffer *)backlog->log)->capacity - 1);
                 if (text[k]) {
                     length = Text_Parse(text[k], -1, -1, -1, -1, 0, &lines, 0, 0, &length, 10);
                     if (y > -272.0f && y < 515.0f) {
@@ -417,10 +417,12 @@ void Backlog_Draw(Backlog *o)
                             left = (int)x;
                         Text_Expand(text[k], TextBuf_Reserve(length + 1), length + 1);
                         Text_DrawFormatted((float)(left + 8), y - (float)(lines * 24) + 8.0f, 1.0f, 1.0f, 15, -1, 0, 0,
-                            -1, ((BacklogBuffer *)o->log)->font, text[k], 160, color, 0, 0x200000, layer, pri, 0, 0);
+                            -1, ((BacklogBuffer *)backlog->log)->font, text[k], 160, color, 0, 0x200000, layer, pri, 0,
+                            0);
                         if (name[k])
                             Text_DrawFormatted(x + 8.0f, y - (float)(lines * 24) + 8.0f, 1.0f, 1.0f, 15, -1, 0, 0, -1,
-                                ((BacklogBuffer *)o->log)->font, name[k], 160, color, 0, 0x200000, layer, pri, 0, 0);
+                                ((BacklogBuffer *)backlog->log)->font, name[k], 160, color, 0, 0x200000, layer, pri, 0,
+                                0);
                     }
                     y -= (float)(lines * 24);
                 } else {
@@ -432,9 +434,9 @@ void Backlog_Draw(Backlog *o)
             rect.w = 480;
             rect.h = 272;
             GfxCmd_PushScissor(&rect, layer, pri, 0.0f, 0.0f);
-            ScrollBar_SetLayer(((ScrollBar *)&o->bar), layer);
-            ScrollBar_SetPriority(((ScrollBar *)&o->bar), pri);
+            ScrollBar_SetLayer(((ScrollBar *)&backlog->bar), layer);
+            ScrollBar_SetPriority(((ScrollBar *)&backlog->bar), pri);
         }
-        ScrollBar_Draw(((ScrollBar *)&o->bar));
+        ScrollBar_Draw(((ScrollBar *)&backlog->bar));
     }
 }

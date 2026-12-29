@@ -47,7 +47,6 @@ struct DungeonSelect {
 extern const ScreenStateFunc DungeonSelect_UpdateIntro_method;
 extern const ScreenStateFunc DungeonSelect_UpdateSelect_method;
 extern const ScreenStateFunc DungeonSelect_UpdateOpen_method;
-extern const char D_089BCA50[1], D_089BCA5C[1], D_089BCA68[1], D_089BCA74[1], D_089BCA80[1];
 extern const char *D_08A29504, *D_08A29508, *D_08A2950C, *D_08A29510[3];
 void Layout_SetPartOffsetNamed(void *, const char *, void *);
 void Layout_SetPartRgbNamed(void *, const char *, unsigned int);
@@ -62,9 +61,9 @@ void Layout_Draw(void *);
 void Layout_SetPartColor(void *, int, unsigned int);
 }
 
-static inline void Digit(Layout *l, const char *n, int d)
+static inline void Digit(Layout *layout, const char *n, int d)
 {
-    Layout_SetPartNamed(l, n, 0x1340016 + d);
+    Layout_SetPartNamed(layout, n, 0x1340016 + d);
 }
 
 void DungeonSelect_Draw(DungeonSelect *dungeonSelect)
@@ -95,8 +94,8 @@ void DungeonSelect_Draw(DungeonSelect *dungeonSelect)
             int n = it->count;
             if (n >= 100)
                 n = 99;
-            Digit(&dungeonSelect->main, D_089BCA50, n / 10);
-            Digit(&dungeonSelect->main, D_089BCA5C, n % 10);
+            Digit(&dungeonSelect->main, "dun_lv01", n / 10);
+            Digit(&dungeonSelect->main, "dun_lv00", n % 10);
         }
         V2 size;
         V2 *psz = &size;
@@ -111,7 +110,7 @@ void DungeonSelect_Draw(DungeonSelect *dungeonSelect)
             p.x = 0.0f;
             p.y = 0.0f;
             Vec2WA *pp = &p;
-            int id = Layout_FindPart(&dungeonSelect->main, (int)D_089BCA68);
+            int id = Layout_FindPart(&dungeonSelect->main, (int)"sent_font");
             Layout_GetPartPos(&dungeonSelect->main, id, pp);
             V2 t;
             V2 *pt = &t;
@@ -122,16 +121,16 @@ void DungeonSelect_Draw(DungeonSelect *dungeonSelect)
             t.x += size.x;
             t.y += size.y * 0.5f;
             U k;
-            k.u = Layout_GetPartColorNamed(&dungeonSelect->main, D_089BCA68).u;
+            k.u = Layout_GetPartColorNamed(&dungeonSelect->main, "sent_font").u;
             Layout_DrawText(&dungeonSelect->main, &t, &size, txt, k.u, 0, 3);
             show = 1;
         }
-        Layout_ShowPartNamed(&dungeonSelect->main, D_089BCA74, show);
-        Layout_ShowPartNamed(&dungeonSelect->main, D_089BCA68, show);
+        Layout_ShowPartNamed(&dungeonSelect->main, "sentinel", show);
+        Layout_ShowPartNamed(&dungeonSelect->main, "sent_font", show);
         Layout_Draw(&dungeonSelect->bg);
         Layout_Draw(&dungeonSelect->main);
         {
-            int id = Layout_FindPart(&dungeonSelect->main, (int)D_089BCA80);
+            int id = Layout_FindPart(&dungeonSelect->main, (int)"point_select01");
             Vec2WA q;
             q.x = 0.0f;
             q.y = 0.0f;

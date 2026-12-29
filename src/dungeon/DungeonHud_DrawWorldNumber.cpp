@@ -16,7 +16,6 @@ struct Save {
 };
 
 extern Save g_Save;
-extern const char D_089BBE90[1];
 Vec4A *Camera_GetView(Camera *);
 float Camera_GetYaw(Camera *);
 void Camera_Project(Camera *, Vec3WA *, Vec3WA *);
@@ -69,22 +68,22 @@ void DungeonHud_DrawWorldNumber(int a, Vec3WA *pos, int c, int d, int e, int f, 
     p.y = pos->y + 1.7f;
     p.z = pos->z + v.z;
     Camera_Project(cam, &p, &p);
-    TexRef *t = TexBank_GetImage(0x19006F);
-    if (t) {
-        float x = p.x + t->halfWidth;
-        float y = p.y + t->halfHeight;
+    TexRef *texture = TexBank_GetImage(0x19006F);
+    if (texture) {
+        float x = p.x + texture->halfWidth;
+        float y = p.y + texture->halfHeight;
         Gfx_DrawSprite(x, y, 1.0f, 1.0f, 0.0f, Mix(alpha, back[lv]), 0x100, 0, 0x19006F, 0, 5);
     }
-    t = TexBank_GetImage(0x19006E);
-    if (t) {
-        float x = p.x + t->halfWidth + 3.0f;
-        float y = p.y + t->halfHeight + 10.0f;
+    texture = TexBank_GetImage(0x19006E);
+    if (texture) {
+        float x = p.x + texture->halfWidth + 3.0f;
+        float y = p.y + texture->halfHeight + 10.0f;
         Gfx_DrawSprite(x, y, 1.0f, 1.0f, 0.0f, Mix(alpha, fore[lv]), 0, 0, 0x19006E, 0, 5);
     }
-    t = TexBank_GetImage(0x190070);
-    if (t) {
-        float x = p.x + t->halfWidth + 10.0f;
-        float y = p.y + t->halfHeight + 14.0f;
+    texture = TexBank_GetImage(0x190070);
+    if (texture) {
+        float x = p.x + texture->halfWidth + 10.0f;
+        float y = p.y + texture->halfHeight + 14.0f;
         Gfx_DrawSprite(x, y, 1.0f, 1.0f, 0.0f, Mix(alpha, fore[lv]), 0, 0, 0x190070, 0, 5);
     }
     dig[0] = 0x190071;
@@ -97,7 +96,7 @@ void DungeonHud_DrawWorldNumber(int a, Vec3WA *pos, int c, int d, int e, int f, 
     dig[7] = 0x190078;
     dig[8] = 0x190079;
     dig[9] = 0x19007A;
-    int n = sprintf(buf, D_089BBE90, num);
+    int n = sprintf(buf, "%d", num);
     for (int i = 0; i < n; i++) {
         float ox = n == 1 ? 27.0f : (float)(21 + i * 12);
         float x = ox + p.x + 8.0f;

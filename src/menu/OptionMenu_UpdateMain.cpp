@@ -21,26 +21,26 @@ int MenuInput_IsRightPressed(unsigned char);
 int MenuInput_IsCirclePressed(int);
 }
 
-inline void Toggle(OptionMenu *s, unsigned char &v)
+inline void Toggle(OptionMenu *optionMenu, unsigned char &v)
 {
     if (MenuInput_IsLeftPressed(1)) {
-        Layout_PlayMotion(&s->layoutB0, 0, 1, 0);
+        Layout_PlayMotion(&optionMenu->layoutB0, 0, 1, 0);
         v = !v;
     } else if (MenuInput_IsRightPressed(1)) {
-        Layout_PlayMotion(&s->layoutB0, 1, 1, 0);
+        Layout_PlayMotion(&optionMenu->layoutB0, 1, 1, 0);
         v = !v;
     }
 }
 
-inline void Pick(OptionMenu *s, int *v, int n)
+inline void Pick(OptionMenu *optionMenu, int *v, int n)
 {
     int r = MenuInput_SelectLeftRight(v, n, 0, 1, 1);
     if (r == 3) {
-        Layout_PlayMotion(&s->layoutB0, 0, 1, 0);
-        s->helpChars = 0;
+        Layout_PlayMotion(&optionMenu->layoutB0, 0, 1, 0);
+        optionMenu->helpChars = 0;
     } else if (r == 4) {
-        Layout_PlayMotion(&s->layoutB0, 1, 1, 0);
-        s->helpChars = 0;
+        Layout_PlayMotion(&optionMenu->layoutB0, 1, 1, 0);
+        optionMenu->helpChars = 0;
     }
 }
 
@@ -50,8 +50,8 @@ void OptionMenu_UpdateMain(OptionMenu *optionMenu)
         OptionMenu_SetState(&optionMenu->state, OptionMenu_UpdateClose_method, 0);
         OptionMenu_ApplyVolume(optionMenu, &optionMenu->current);
     } else if (MenuInput_IsSquarePressed(1)) {
-        OptionConfig *o = &optionMenu->config;
-        OptionConfig_Set(o, optionMenu->defaults.messageSpeed, optionMenu->defaults.voiceEnabled,
+        OptionConfig *optionConfig = &optionMenu->config;
+        OptionConfig_Set(optionConfig, optionMenu->defaults.messageSpeed, optionMenu->defaults.voiceEnabled,
             optionMenu->defaults.bgmVolume, optionMenu->defaults.voiceVolume, optionMenu->defaults.cameraReversed,
             optionMenu->defaults.difficulty, optionMenu->defaults.useSavedData);
         {
@@ -63,7 +63,7 @@ void OptionMenu_UpdateMain(OptionMenu *optionMenu)
         int old = optionMenu->cursor;
         if (MenuInput_SelectUpDown(&optionMenu->cursor, 7, 0, 1) && old != optionMenu->cursor)
             optionMenu->helpChars = 0;
-        OptionConfig *o;
+        OptionConfig *optionConfig;
         int prev;
         switch (optionMenu->cursor) {
         case 0:

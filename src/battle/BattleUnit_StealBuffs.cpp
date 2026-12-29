@@ -16,11 +16,11 @@ struct BattleUnitView : BattleUnit {
     }
 };
 
-inline bool HasAt(EffectGroup *g, int i, int j)
+inline bool HasAt(EffectGroup *group, int i, int j)
 {
     int word, bit;
     Flag_Split(j, &word, &bit);
-    return (g[i].flags[word] & (1 << bit)) != 0;
+    return (group[i].flags[word] & (1 << bit)) != 0;
 }
 
 inline int Get(int (*t)[35], int i, int j)

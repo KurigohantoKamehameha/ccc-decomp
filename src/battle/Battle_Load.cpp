@@ -55,10 +55,10 @@ inline int Cl6(int v)
     return r;
 }
 
-inline void Heal(Actor *a)
+inline void Heal(Actor *actor)
 {
-    Chara_SetHp(a, Chara_GetMaxHp(a));
-    Chara_SetMp(a, Chara_GetMaxMp(a));
+    Chara_SetHp(actor, Chara_GetMaxHp(actor));
+    Chara_SetMp(actor, Chara_GetMaxMp(actor));
 }
 
 int Battle_Load(BattleView *view)
@@ -106,36 +106,36 @@ int Battle_Load(BattleView *view)
     for (int i = 0; i < 4; i++) {
         int has = view->unitArray.At(i) != 0;
         if (has) {
-            BattleUnit *u;
+            BattleUnit *unit;
             if (h2) {
-                u = view->unitArray.At(i);
-                u->fieldLink = h2->link;
+                unit = view->unitArray.At(i);
+                unit->fieldLink = h2->link;
             }
-            u = view->unitArray.At(i);
-            u->position = pos[i];
+            unit = view->unitArray.At(i);
+            unit->position = pos[i];
             BattleUnit_Update(view->unitArray.At(i));
             if (i == 0 || i == 2) {
-                u = view->unitArray.At(i);
-                u->foeIndex = 1;
-                BattleUnit_SetFoe(u, 1);
+                unit = view->unitArray.At(i);
+                unit->foeIndex = 1;
+                BattleUnit_SetFoe(unit, 1);
             } else {
-                u = view->unitArray.At(i);
-                u->foeIndex = 0;
-                BattleUnit_SetFoe(u, 0);
+                unit = view->unitArray.At(i);
+                unit->foeIndex = 0;
+                BattleUnit_SetFoe(unit, 0);
             }
             if (i == 0) {
                 BattleUnit_SetMaster(view->unitArray.At(i), 2);
                 if (view->unitArray.At(2)) {
                     int a = (int)view->unitArray.At(2)->actor;
-                    u = view->unitArray.At(i);
-                    u->actor->leader = (Actor *)a;
+                    unit = view->unitArray.At(i);
+                    unit->actor->leader = (Actor *)a;
                 }
             } else if (i == 1) {
                 BattleUnit_SetMaster(view->unitArray.At(i), 3);
                 if (view->unitArray.At(3)) {
                     int a = (int)view->unitArray.At(3)->actor;
-                    u = view->unitArray.At(i);
-                    u->actor->leader = (Actor *)a;
+                    unit = view->unitArray.At(i);
+                    unit->actor->leader = (Actor *)a;
                 }
             }
             if (i == 2)
@@ -143,40 +143,41 @@ int Battle_Load(BattleView *view)
             else if (i == 3)
                 BattleUnit_SetServant(view->unitArray.At(i), 1);
             if (!ok[i]) {
-                u = view->unitArray.At(i);
-                Chara_FillMp(u->actor, 1, 1);
+                unit = view->unitArray.At(i);
+                Chara_FillMp(unit->actor, 1, 1);
             }
             if (i == 0) {
-                if ((u = view->unitArray.At(i), u->kind) == 0x12) {
+                if ((unit = view->unitArray.At(i), unit->kind) == 0x12) {
                     int z = 0;
                     for (int j = 0; j < 6; j++) {
-                        u = view->unitArray.At(i);
-                        int k = Chara_GetExtraSkill(u->actor, j, z);
+                        unit = view->unitArray.At(i);
+                        int k = Chara_GetExtraSkill(unit->actor, j, z);
                         if (SkillData_Get0E(k) == 0x1B && SkillData_Get12(k) == 0x2D) {
-                            BattleUnit *a = view->unitArray.At(i);
-                            if (a->chargeLevel < 0xA) {
-                                a->chargeLevel++;
-                                a->chargeLevel = Cl6(a->chargeLevel);
+                            BattleUnit *unit = view->unitArray.At(i);
+                            if (unit->chargeLevel < 0xA) {
+                                unit->chargeLevel++;
+                                unit->chargeLevel = Cl6(unit->chargeLevel);
                             }
                         }
                     }
-                } else if ((u = view->unitArray.At(i), u->kind) == 0x11) {
+                } else if ((unit = view->unitArray.At(i), unit->kind) == 0x11) {
                     int z = 0;
                     for (int j = 0; j < 6; j++) {
-                        u = view->unitArray.At(i);
-                        int k = Chara_GetExtraSkill(u->actor, j, z);
+                        unit = view->unitArray.At(i);
+                        int k = Chara_GetExtraSkill(unit->actor, j, z);
                         if (SkillData_Get0E(k) == 0x1B && SkillData_Get12(k) == 0x30) {
-                            u = view->unitArray.At(i);
-                            u->chainRateBonus = SkillData_Get10(k);
+                            unit = view->unitArray.At(i);
+                            unit->chainRateBonus = SkillData_Get10(k);
                         }
                     }
                 }
             }
             if (i == 1) {
-                if ((u = view->unitArray.At(i), u->kind) == 0x27 || (u = view->unitArray.At(i), u->kind) == 0x28)
+                if ((unit = view->unitArray.At(i), unit->kind) == 0x27 ||
+                    (unit = view->unitArray.At(i), unit->kind) == 0x28)
                     view->forcedShot = 1;
-                if ((u = view->unitArray.At(i), u->actor)->charaId == 0x55 ||
-                    (u = view->unitArray.At(i), u->actor)->charaId == 0x56)
+                if ((unit = view->unitArray.At(i), unit->actor)->charaId == 0x55 ||
+                    (unit = view->unitArray.At(i), unit->actor)->charaId == 0x56)
                     BattleUnit_TryAddEffect(view->unitArray.At(i), 0x22, 0xFF, 0, 3, 0, 0, 0, 0);
             }
         }
@@ -207,20 +208,20 @@ int Battle_Load(BattleView *view)
         for (int i = 0; i < 4; i++) {
             int has = view->unitArray.At(i) != 0;
             if (has) {
-                BattleUnit *u;
-                u = view->unitArray.At(i);
-                Heal(u->actor);
+                BattleUnit *unit;
+                unit = view->unitArray.At(i);
+                Heal(unit->actor);
             }
         }
     } else if (view->flags & 0x30000) {
         if (Flag_Get(0x14B8))
             for (int i = 0; i < 4; i++)
                 if (i != 0 && i != 2) {
-                    BattleUnit *u = view->unitArray.At(i);
-                    if (u) {
-                        Actor *a = u->actor;
-                        if (a)
-                            Heal(a);
+                    BattleUnit *unit = view->unitArray.At(i);
+                    if (unit) {
+                        Actor *actor = unit->actor;
+                        if (actor)
+                            Heal(actor);
                     }
                 }
     }

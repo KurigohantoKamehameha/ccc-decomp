@@ -109,18 +109,18 @@ inline void Pc(Surf &a, const Color &c)
     a.color.word = c.word;
 }
 
-inline void PaintA(OptionMenu *s, const Color &c)
+inline void PaintA(OptionMenu *optionMenu, const Color &c)
 {
-    Pc(s->s750[0], c);
+    Pc(optionMenu->s750[0], c);
     for (int i = 0; i < 10; i++)
-        Pc(s->s430[i], c);
+        Pc(optionMenu->s430[i], c);
 }
 
-inline void PaintB(OptionMenu *s, const Color &c)
+inline void PaintB(OptionMenu *optionMenu, const Color &c)
 {
-    Pc(s->s750[1], c);
+    Pc(optionMenu->s750[1], c);
     for (int i = 0; i < 10; i++)
-        Pc(s->s110[i], c);
+        Pc(optionMenu->s110[i], c);
 }
 
 inline void Dark(Color &c)

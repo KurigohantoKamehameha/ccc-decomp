@@ -21,13 +21,13 @@ extern const char s_0[1], s_day_no[1];
 bool TimeIcon_Create(void)
 {
     if (!g_TimeIcon) {
-        struct TimeIcon *r = 0;
+        struct TimeIcon *timeIcon = 0;
         struct TimeIcon *p = (struct TimeIcon *)Mem_New(0x1A0);
         if (p) {
             TimeIcon_Ctor(p);
-            r = p;
+            timeIcon = p;
         }
-        g_TimeIcon = r;
+        g_TimeIcon = timeIcon;
     }
     return g_TimeIcon != 0;
 }
@@ -128,9 +128,9 @@ void TimeIcon_Draw(void *sArg)
             Surface_SetResource((Surface *)&s->surf[i], 0x100015);
         else
             Surface_SetResource((Surface *)&s->surf[i], 0x100014);
-        Surf *f = &s->surf[i];
-        f->pos = pos;
-        f->color = v;
+        Surf *surf = &s->surf[i];
+        surf->pos = pos;
+        surf->color = v;
         s->surf[i].v1();
         pos.x += 13.0f;
     }

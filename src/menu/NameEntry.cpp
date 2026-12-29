@@ -138,8 +138,8 @@ void NameEntry_Dtor(char *self, int flags)
         char *c = q + 0x28C;
         CharTable_Clear((CharTable *)c);
         q = h.self;
-        Layout *l = (Layout *)(q + 0x60);
-        Layout_Release(l);
+        Layout *layout = (Layout *)(q + 0x60);
+        Layout_Release(layout);
         q = h.self;
         NameEntry_Unload((NameEntry *)q);
         q = h.self;
@@ -150,7 +150,7 @@ void NameEntry_Dtor(char *self, int flags)
         ScrollBar_Dtor(a, 2);
         q = h.self;
         PopupDialog_Dtor((PopupDialog *)(q + 0xC0), 2);
-        Layout_Delete(l, 2);
+        Layout_Delete(layout, 2);
         q = h.self;
         NameEntryRes_Dtor(q + 0x48, 2);
         q = h.self;
@@ -1015,33 +1015,33 @@ inline bool Hit(int i)
     return g_Pad.btn[i].pressed == 0;
 }
 
-inline void Edit(UpdateNameView *s, bool &first)
+inline void Edit(UpdateNameView *menu, bool &first)
 {
     if (Hit(11) == 1) {
         if (first)
-            NameEntry_DeleteFamilyNameChar((NameEntry *)s);
+            NameEntry_DeleteFamilyNameChar((NameEntry *)menu);
         else
-            NameEntry_DeleteGivenNameChar((NameScreen *)s);
+            NameEntry_DeleteGivenNameChar((NameScreen *)menu);
     } else if (Hit(6) == 1) {
         if (first)
-            NameEntry_MoveFamilyNameCursorLeft((NameEntry *)s);
+            NameEntry_MoveFamilyNameCursorLeft((NameEntry *)menu);
         else
-            NameEntry_MoveGivenNameCursorLeft((NameEntry *)s);
+            NameEntry_MoveGivenNameCursorLeft((NameEntry *)menu);
     } else if (Hit(7) == 1) {
         if (first)
-            NameEntry_MoveFamilyNameCursorRight((NameEntry *)s);
+            NameEntry_MoveFamilyNameCursorRight((NameEntry *)menu);
         else
-            NameEntry_MoveGivenNameCursorRight((NameEntry *)s);
+            NameEntry_MoveGivenNameCursorRight((NameEntry *)menu);
     } else {
-        int r = NameEntry_UpdateButtons((NameEntry *)s, 0, 3);
+        int r = NameEntry_UpdateButtons((NameEntry *)menu, 0, 3);
         if (r) {
             if (r > 0) {
-                if (s->error < 0)
-                    NameEntry_SetPhase((ScreenState *)s->seq, 3);
+                if (menu->error < 0)
+                    NameEntry_SetPhase((ScreenState *)menu->seq, 3);
                 else
-                    NameEntry_SetPhase((ScreenState *)s->seq, 4);
+                    NameEntry_SetPhase((ScreenState *)menu->seq, 4);
             } else {
-                NameEntry_SetPhase((ScreenState *)s->seq, 5);
+                NameEntry_SetPhase((ScreenState *)menu->seq, 5);
             }
         }
     }
@@ -1058,14 +1058,14 @@ void NameEntry_UpdateName(void *entry)
                 1) {
             NameEntry_SetPhase((ScreenState *)(((UpdateNameView *)entry)->seq), 2);
         } else {
-            Layout *l = &((UpdateNameView *)entry)->lay;
-            Layout_PlayMotion(l, 11, 1, 0);
-            NameRequest *r = &((UpdateNameView *)entry)->req;
-            if (r->index == 0)
-                Layout_SetPartNamed(l, s_enter_chara, 0x12D0001);
+            Layout *layout = &((UpdateNameView *)entry)->lay;
+            Layout_PlayMotion(layout, 11, 1, 0);
+            NameRequest *nameRequest = &((UpdateNameView *)entry)->req;
+            if (nameRequest->index == 0)
+                Layout_SetPartNamed(layout, s_enter_chara, 0x12D0001);
             else
-                Layout_SetPartNamed(l, s_enter_chara, 0x12D0002);
-            Layout_ShowPartNamed(l, s_select_base_add, 1);
+                Layout_SetPartNamed(layout, s_enter_chara, 0x12D0002);
+            Layout_ShowPartNamed(layout, s_select_base_add, 1);
             NameEntry_SetPhase((ScreenState *)(((UpdateNameView *)entry)->seq), 1);
         }
         break;
@@ -1102,8 +1102,8 @@ void NameEntry_UpdateName(void *entry)
         }
         break;
     case 5: {
-        NameRequest *r = &((UpdateNameView *)entry)->req;
-        if (r->index == 0) {
+        NameRequest *nameRequest = &((UpdateNameView *)entry)->req;
+        if (nameRequest->index == 0) {
             Layout_PlayMotion(&((UpdateNameView *)entry)->lay, 1, 1, 1);
             ((UpdateNameView *)entry)->scrollLocked = 1;
         } else {
@@ -1139,33 +1139,33 @@ void NameEntry_UpdateName(void *entry)
     }
 }
 
-inline bool Edit(NameEntry *s)
+inline bool Edit(NameEntry *entry)
 {
     if (Hit(11) == true) {
-        NameEntry_DeleteNickChar((NameScreen *)s);
+        NameEntry_DeleteNickChar((NameScreen *)entry);
         return true;
     }
     if (Hit(7) == true) {
-        NameEntry_MoveNickCursorRight(s);
+        NameEntry_MoveNickCursorRight(entry);
         return true;
     }
     if (Hit(6) == true) {
-        NameEntry_MoveNickCursorLeft(s);
+        NameEntry_MoveNickCursorLeft(entry);
         return true;
     }
     {
-        int k = NameEntry_UpdateButtons(s, 1, 3);
+        int k = NameEntry_UpdateButtons(entry, 1, 3);
         if (k) {
             if (k > 0) {
-                if (s->error < 0) {
-                    NameEntry_SetPhase(&s->state, 4);
+                if (entry->error < 0) {
+                    NameEntry_SetPhase(&entry->state, 4);
                 } else {
-                    Layout_PlayMotion(&s->layout, 12, 1, 0);
-                    NameEntry_SetPhase(&s->state, 5);
+                    Layout_PlayMotion(&entry->layout, 12, 1, 0);
+                    NameEntry_SetPhase(&entry->state, 5);
                 }
             } else {
-                Layout_PlayMotion(&s->layout, 14, 1, 1);
-                NameEntry_SetPhase(&s->state, 3);
+                Layout_PlayMotion(&entry->layout, 14, 1, 1);
+                NameEntry_SetPhase(&entry->state, 3);
             }
             return true;
         }
@@ -1232,8 +1232,8 @@ void NameEntry_UpdateConfirm(NameEntry *nameEntry)
 {
     switch ((*(unsigned int *)&nameEntry->state.phase)) {
     case 0:
-        Layout *l = (Layout *)((char *)&nameEntry->layout);
-        Layout_ShowPartNamed(l, s_select_base_add, 0);
+        Layout *layout = (Layout *)((char *)&nameEntry->layout);
+        Layout_ShowPartNamed(layout, s_select_base_add, 0);
         void *t = (void *)StringList_Find(nameEntry->strings, -1);
         char *w = ((char *)&nameEntry->dialog);
         PopupDialog_SetMode((PopupDialog *)w, 4);
@@ -1245,7 +1245,7 @@ void NameEntry_UpdateConfirm(NameEntry *nameEntry)
         PopupDialog_SetHideDim((PopupDialog *)w, 1);
         nameEntry->dialog.yesSound = 4;
         nameEntry->dialog.noSound = 3;
-        Layout_PlayMotion(l, 5, 1, 0);
+        Layout_PlayMotion(layout, 5, 1, 0);
         NameEntry_SetPhase(&nameEntry->state, 1);
         break;
     case 1:
@@ -1342,9 +1342,9 @@ void NameEntry_UpdateFinish(void *sArg)
         UpdateFinishH l;
         l.p = &s->lay;
         int e = Layout_IsMotionStop((Layout *)l.p);
-        Layout *q = (Layout *)l.p;
+        Layout *layout = (Layout *)l.p;
         if (e == 1) {
-            Layout_SetFlags(q, g_LayoutHidden);
+            Layout_SetFlags(layout, g_LayoutHidden);
             NameEntry_SetPhase((ScreenState *)s->seq, 2);
         }
         break;

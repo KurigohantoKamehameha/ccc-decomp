@@ -14,16 +14,16 @@ DungeonIcon DungeonIcon_Find(int id, int key, bool alt, unsigned char arg3)
     DungeonIconEntry_Ctor(&r);
     if (alt) {
         for (unsigned int i = 0; i < 4; i++) {
-            const DungeonIcon *e = &g_DungeonIconsEx[i];
-            if (e->kind == id && (*(int *)&e->flags) == key) {
+            const DungeonIcon *dungeonIcon = &g_DungeonIconsEx[i];
+            if (dungeonIcon->kind == id && (*(int *)&dungeonIcon->flags) == key) {
                 r = g_DungeonIconsEx[i];
                 break;
             }
         }
     } else {
         for (unsigned int i = 0; i < 36; i++) {
-            const DungeonIcon *e = &g_DungeonIcons[i];
-            if (e->kind == id && (*(int *)&e->flags) == key) {
+            const DungeonIcon *dungeonIcon = &g_DungeonIcons[i];
+            if (dungeonIcon->kind == id && (*(int *)&dungeonIcon->flags) == key) {
                 r = g_DungeonIcons[i];
                 break;
             }
@@ -98,7 +98,7 @@ int DungeonIcon_FindIdByPath(const char *path)
 
 inline void Put(char *o, int id)
 {
-    sprintf(o, D_08A1FC90, DungeonIcon_FindByChara(id, 0));
+    sprintf(o, "%s", DungeonIcon_FindByChara(id, 0));
 }
 
 void DungeonIcon_BuildFieldPath(char *out, int n, int kind)

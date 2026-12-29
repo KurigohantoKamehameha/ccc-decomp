@@ -13,11 +13,11 @@ void BattleUnit_DeleteEffects(BattleUnitView *, int);
 void BattleUnit_CreateEffect(BattleUnitView *, int, int, int, int, int);
 }
 
-inline bool HasAt(EffectGroup *g, int j)
+inline bool HasAt(EffectGroup *group, int j)
 {
     int w, k;
     Flag_Split(j, &w, &k);
-    return (g->flags[w] & (1 << k)) != 0;
+    return (group->flags[w] & (1 << k)) != 0;
 }
 
 struct BattleUnitView : BattleUnit {

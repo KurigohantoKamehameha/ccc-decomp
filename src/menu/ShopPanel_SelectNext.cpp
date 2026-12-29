@@ -17,39 +17,39 @@ void Layout_ResetParts(Layout *);
 int Layout_FindPart(Layout *, const char *);
 void Layout_BindSwapX(Layout *, int, int);
 
-inline void Swap(Layout *l, const char *a, const char *b)
+inline void Swap(Layout *layout, const char *a, const char *b)
 {
-    int x = Layout_FindPart(l, a);
-    int y = Layout_FindPart(l, b);
-    Layout_BindSwapX(l, x, y);
+    int x = Layout_FindPart(layout, a);
+    int y = Layout_FindPart(layout, b);
+    Layout_BindSwapX(layout, x, y);
 }
 
 void ShopPanel_SelectNext(Shop *shop)
 {
     S *s = (S *)shop;
-    S::Sub *q = &s->sub;
-    int cur = q->cur;
+    S::Sub *sub = &s->sub;
+    int cur = sub->cur;
     int nx = cur + 1;
     int next = 0;
     bool ok = nx < 3;
-    Layout *l = (Layout *)s->lay;
+    Layout *layout = (Layout *)s->lay;
     if (ok)
         next = nx;
-    Layout_ResetParts(l);
+    Layout_ResetParts(layout);
     if (cur == 1) {
-        Swap(l, (const char *)g_ShopBgParts[1], (const char *)g_ShopBgParts[next]);
-        Swap(l, (const char *)g_ShopBgParts[0], (const char *)g_ShopBgParts[cur]);
-        Swap(l, (const char *)g_ShopMenuFontParts[1], (const char *)g_ShopMenuFontParts[next]);
-        Swap(l, (const char *)g_ShopMenuFontParts[0], (const char *)g_ShopMenuFontParts[cur]);
-        Swap(l, g_ShopPanelParts[1], g_ShopPanelParts[next]);
-        Swap(l, g_ShopPanelParts[0], g_ShopPanelParts[cur]);
+        Swap(layout, (const char *)g_ShopBgParts[1], (const char *)g_ShopBgParts[next]);
+        Swap(layout, (const char *)g_ShopBgParts[0], (const char *)g_ShopBgParts[cur]);
+        Swap(layout, (const char *)g_ShopMenuFontParts[1], (const char *)g_ShopMenuFontParts[next]);
+        Swap(layout, (const char *)g_ShopMenuFontParts[0], (const char *)g_ShopMenuFontParts[cur]);
+        Swap(layout, g_ShopPanelParts[1], g_ShopPanelParts[next]);
+        Swap(layout, g_ShopPanelParts[0], g_ShopPanelParts[cur]);
     } else {
-        Swap(l, (const char *)g_ShopBgParts[0], (const char *)g_ShopBgParts[cur]);
-        Swap(l, (const char *)g_ShopBgParts[1], (const char *)g_ShopBgParts[next]);
-        Swap(l, (const char *)g_ShopMenuFontParts[0], (const char *)g_ShopMenuFontParts[cur]);
-        Swap(l, (const char *)g_ShopMenuFontParts[1], (const char *)g_ShopMenuFontParts[next]);
-        Swap(l, g_ShopPanelParts[0], g_ShopPanelParts[cur]);
-        Swap(l, g_ShopPanelParts[1], g_ShopPanelParts[next]);
+        Swap(layout, (const char *)g_ShopBgParts[0], (const char *)g_ShopBgParts[cur]);
+        Swap(layout, (const char *)g_ShopBgParts[1], (const char *)g_ShopBgParts[next]);
+        Swap(layout, (const char *)g_ShopMenuFontParts[0], (const char *)g_ShopMenuFontParts[cur]);
+        Swap(layout, (const char *)g_ShopMenuFontParts[1], (const char *)g_ShopMenuFontParts[next]);
+        Swap(layout, g_ShopPanelParts[0], g_ShopPanelParts[cur]);
+        Swap(layout, g_ShopPanelParts[1], g_ShopPanelParts[next]);
     }
 }
 }

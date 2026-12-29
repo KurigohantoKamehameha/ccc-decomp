@@ -42,9 +42,9 @@ void BattleUnit_TickAilment(BattleUnitView *unit, bool side)
                     loss = Chara_GetHp(unit->actor) - 1;
             } else if (unit->Has(4) || unit->Has(0x20)) {
                 loss = -1;
-                Battle *b = Battle_Get();
-                if (b) {
-                    BattleUnitView *u = (BattleUnitView *)At(b->units, unit->ailmentSource);
+                Battle *battle = Battle_Get();
+                if (battle) {
+                    BattleUnitView *u = (BattleUnitView *)At(battle->units, unit->ailmentSource);
                     loss = Chara_GetMagic(u->actor);
                 }
                 int v = loss == -1 ? unit->ailmentValue : (int)((float)(loss * unit->ailmentValue) * 0.0625f);

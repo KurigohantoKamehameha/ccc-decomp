@@ -26,7 +26,7 @@ extern const char s_shar_32x32_00_2[1], s_shar_32x32_01_2[1], s_shar_32x32_02_2[
 PopupDialog *PopupDialog_Ctor(PopupDialog *self)
 {
     int i;
-    PopupDialog *p;
+    PopupDialog *popupDialog;
     FileBuf_Ctor((FileRef *)self);
     Layout_Init(&self->layout);
     Layout_Ctor(&self->indicator);
@@ -45,11 +45,11 @@ PopupDialog *PopupDialog_Ctor(PopupDialog *self)
     self->hideDim = 0;
     self->motionStarted = 0;
     i = 0;
-    p = self;
+    popupDialog = self;
     do {
-        p->messages[0] = 0;
+        popupDialog->messages[0] = 0;
         ++i;
-        p = (PopupDialog *)((char *)p + 4);
+        popupDialog = (PopupDialog *)((char *)popupDialog + 4);
     } while (i < 6);
     FileRef_Set(self, (*(int *)g_DialogText), (*(int *)g_DialogTextSize));
     return self;
@@ -58,7 +58,7 @@ PopupDialog *PopupDialog_Ctor(PopupDialog *self)
 PopupDialog *PopupDialog_CtorEx(PopupDialog *self, int mode, int arg)
 {
     int i;
-    PopupDialog *p;
+    PopupDialog *popupDialog;
     FileBuf_Ctor((FileRef *)self);
     Layout_Init(&self->layout);
     Layout_Ctor(&self->indicator);
@@ -77,11 +77,11 @@ PopupDialog *PopupDialog_CtorEx(PopupDialog *self, int mode, int arg)
     self->hideDim = 0;
     self->motionStarted = 0;
     i = 0;
-    p = self;
+    popupDialog = self;
     do {
-        p->messages[0] = 0;
+        popupDialog->messages[0] = 0;
         ++i;
-        p = (PopupDialog *)((char *)p + 4);
+        popupDialog = (PopupDialog *)((char *)popupDialog + 4);
     } while (i < 6);
     FileRef_Set(self, (*(int *)g_DialogText), (*(int *)g_DialogTextSize));
     PopupDialog_SetNoPause(self, arg);

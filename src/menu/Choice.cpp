@@ -25,9 +25,6 @@ extern const char *D_08A2956C[6];
 void Text_DrawFormatted(
     float, float, float, float, int, int, int, int, int, int, char *, int, unsigned int, int, int, int, int, int, int);
 extern const char *D_08A29554[1];
-extern char D_089BCD20[1];
-extern char D_089BCD28[1];
-extern char D_089BCD34[1];
 }
 
 struct T;
@@ -118,14 +115,14 @@ int Choice_Ctor(int param_1)
     return param_1;
 }
 
-void Choice_Dtor(Choice *t, int f)
+void Choice_Dtor(Choice *choice, int f)
 {
-    if (t) {
-        t->vtable = Choice_vtable;
-        Layout_Dtor((Layout *)t->surface, 2);
-        Task_Dtor((Task *)t, 0);
+    if (choice) {
+        choice->vtable = Choice_vtable;
+        Layout_Dtor((Layout *)choice->surface, 2);
+        Task_Dtor((Task *)choice, 0);
         if (f & 1)
-            Mem_Free(t);
+            Mem_Free(choice);
     }
 }
 
@@ -143,13 +140,13 @@ void Choice_LoadAssets(int param_1)
     Task_SetEnabled((Task *)param_1, 0);
 }
 
-void Choice_DrawAll(Choice *o, int arg1, int arg2, int arg3)
+void Choice_DrawAll(Choice *choice, int arg1, int arg2, int arg3)
 {
     int i;
-    Mob_Draw((Script *)(int)(((struct Mob *)o->mob)->layout), 0.0f, 0.0f, 0);
-    for (i = 0; i < o->rowCount; i++)
-        Choice_Draw(o, i);
-    MenuIndicator_Draw((Layout *)o->surface);
+    Mob_Draw((Script *)(int)(((struct Mob *)choice->mob)->layout), 0.0f, 0.0f, 0);
+    for (i = 0; i < choice->rowCount; i++)
+        Choice_Draw(choice, i);
+    MenuIndicator_Draw((Layout *)choice->surface);
 }
 
 struct Model;
@@ -193,7 +190,7 @@ void Choice_Update(Card *card)
     RenderTask_UpdateAll((MobLayout *)card->frame.data->model);
     Mob_UpdateParts((MobLayout *)card->frame.data->model, 0, 0, 0);
     MenuIndicator_Update((Layout *)&card->layout);
-    int part = Mob_FindPart((Script *)card->frame.data->model, D_089BCD18);
+    int part = Mob_FindPart((Script *)card->frame.data->model, "cursor");
     if (part == -1) {
         return;
     }
@@ -225,20 +222,20 @@ struct Lay {
     MobLayout *mob;
 };
 
-void Choice_Draw(Choice *s, int i)
+void Choice_Draw(Choice *choice, int i)
 {
     if (i >= 0 && (unsigned int)i < 6) {
-        int n = Mob_FindPart((Script *)(((Lay *)s->mob)->mob), D_08A2956C[i]);
+        int n = Mob_FindPart((Script *)(((Lay *)choice->mob)->mob), D_08A2956C[i]);
         if (n >= 0) {
-            Part *p = &((Part *)((Lay *)s->mob)->mob->parts)[n];
-            float x = p->x, y = p->y;
-            int c = p->c.word;
-            if (((unsigned char *)s + i)[0x280])
-                c = (p->c.a << 24) | ((p->c.g >> 1) << 16) | ((p->c.g >> 1) << 8) | (p->c.r >> 1);
-            if (s->row == i)
-                c = (p->c.a << 24) | 0x48300D;
-            Text_DrawFormatted(
-                x, y + 8.0f, 1.0f, 1.0f, 15, -1, 4, 2, -1, 99, s->text[i], 0, c, 0, 0x200000, 0, p->priority, 0, 0);
+            Part *part = &((Part *)((Lay *)choice->mob)->mob->parts)[n];
+            float x = part->x, y = part->y;
+            int c = part->c.word;
+            if (((unsigned char *)choice + i)[0x280])
+                c = (part->c.a << 24) | ((part->c.g >> 1) << 16) | ((part->c.g >> 1) << 8) | (part->c.r >> 1);
+            if (choice->row == i)
+                c = (part->c.a << 24) | 0x48300D;
+            Text_DrawFormatted(x, y + 8.0f, 1.0f, 1.0f, 15, -1, 4, 2, -1, 99, choice->text[i], 0, c, 0, 0x200000, 0,
+                part->priority, 0, 0);
         }
     }
 }
@@ -258,7 +255,7 @@ void Choice_SetupParts(Choice *s0, int s1, int arg2)
             ((MobPart *)((MobLayout *)((Mob *)s0->mob)->layout)->parts)[idx].flags |= 4;
         }
     }
-    int root = Mob_FindPart((Script *)((MobLayout *)((Mob *)s0->mob)->layout), D_089BCD20);
+    int root = Mob_FindPart((Script *)((MobLayout *)((Mob *)s0->mob)->layout), "bg_00");
     for (int zi = 0; zi < ((MobLayout *)((Mob *)s0->mob)->layout)->count; zi++) {
         if (root == zi) {
             continue;
@@ -288,16 +285,16 @@ typedef struct LayoutSlot {
 void Choice_PositionCursor(Choice *screen)
 {
     Vec4 position;
-    int part = Mob_FindPart((Script *)(((LayoutSlot *)screen->mob)->mob), D_089BCD28);
+    int part = Mob_FindPart((Script *)(((LayoutSlot *)screen->mob)->mob), "list_add");
     position.x = 0.0f;
     position.y = (float)screen->row * 21.0f - (float)(screen->rowCount * 21 / 2);
     position.z = 0.0f;
     if (part != -1)
         Mob_SetPartOffset((Script *)(((LayoutSlot *)screen->mob)->mob), part, &position);
-    part = Mob_FindPart((Script *)(((LayoutSlot *)screen->mob)->mob), D_089BCD34);
+    part = Mob_FindPart((Script *)(((LayoutSlot *)screen->mob)->mob), "answer");
     if (part != -1)
         Mob_SetPartOffset((Script *)(((LayoutSlot *)screen->mob)->mob), part, &position);
-    part = Mob_FindPart((Script *)(((LayoutSlot *)screen->mob)->mob), D_089BCD18);
+    part = Mob_FindPart((Script *)(((LayoutSlot *)screen->mob)->mob), "cursor");
     if (part != -1)
         Mob_SetPartOffset((Script *)(((LayoutSlot *)screen->mob)->mob), part, &position);
 }

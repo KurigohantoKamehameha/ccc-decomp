@@ -39,24 +39,24 @@ int Battle_JudgeSkills(Battle *battle, int *act, int slot, unsigned char *out)
             ok[i] = 0;
             sk[i] = -1;
             pw[i] = 0.0f;
-            BattleUnit *a;
+            BattleUnit *unit;
             int m = Battle_GetUnitActionForCmd(battle, i, act[i], 0);
             int f = 0;
-            if (i == 1 || (a = Battle_UnitAt(battle->units, i), Any(((int *)&a->effects), 0x1B)))
+            if (i == 1 || (unit = Battle_UnitAt(battle->units, i), Any(((int *)&unit->effects), 0x1B)))
                 f = 1;
             if (m == 0x1F) {
-                a = Battle_UnitAt(battle->units, i);
-                sk[i] = Chara_GetSkill(((int)a->actor), 0xA, f, 0);
+                unit = Battle_UnitAt(battle->units, i);
+                sk[i] = Chara_GetSkill(((int)unit->actor), 0xA, f, 0);
             } else {
                 int k = BattleAction_GetSkillSlot(m);
-                a = Battle_UnitAt(battle->units, i);
-                sk[i] = Chara_GetSkill(((int)a->actor), k, f, 0);
+                unit = Battle_UnitAt(battle->units, i);
+                sk[i] = Chara_GetSkill(((int)unit->actor), k, f, 0);
             }
             if (sk[i] != -1) {
                 ok[i] = BattleUnit_CanUseSkill(Battle_UnitAt(battle->units, i), sk[i], slot);
                 if (ok[i]) {
-                    a = Battle_UnitAt(battle->units, i);
-                    pw[i] = (float)(Chara_GetAgility(((int)a->actor)) * SkillData_Get1C(sk[i])) / 100.0f;
+                    unit = Battle_UnitAt(battle->units, i);
+                    pw[i] = (float)(Chara_GetAgility(((int)unit->actor)) * SkillData_Get1C(sk[i])) / 100.0f;
                 } else
                     sk[i] = -1;
             }
@@ -112,20 +112,20 @@ int Battle_JudgeSkills(Battle *battle, int *act, int slot, unsigned char *out)
     } else if (BattleCmd_IsSkill(act[0]) || BattleCmd_IsSkill(act[1])) {
         for (int i = 0; i < 2; i++) {
             if (BattleCmd_IsSkill(act[i])) {
-                BattleUnit *a;
+                BattleUnit *unit;
                 const int *pf;
                 int m = Battle_GetUnitActionForCmd(battle, i, act[i], 0);
                 int f = 0;
-                if (i == 1 || (a = Battle_UnitAt(battle->units, i), pf = ((int *)&a->effects), Any(pf, 0x1B)))
+                if (i == 1 || (unit = Battle_UnitAt(battle->units, i), pf = ((int *)&unit->effects), Any(pf, 0x1B)))
                     f = 1;
                 int k;
                 if (m == 0x1F) {
-                    a = Battle_UnitAt(battle->units, i);
-                    k = Chara_GetSkill(((int)a->actor), 0xA, f, 0);
+                    unit = Battle_UnitAt(battle->units, i);
+                    k = Chara_GetSkill(((int)unit->actor), 0xA, f, 0);
                 } else {
                     int m2 = BattleAction_GetSkillSlot(m);
-                    a = Battle_UnitAt(battle->units, i);
-                    k = Chara_GetSkill(((int)a->actor), m2, f, 0);
+                    unit = Battle_UnitAt(battle->units, i);
+                    k = Chara_GetSkill(((int)unit->actor), m2, f, 0);
                 }
                 if (k != -1) {
                     if (k == 0x24 || k == 0x97 || k == 0x157) {

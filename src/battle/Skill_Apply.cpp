@@ -50,9 +50,9 @@ struct SkillParams {
     int damageCut, startHp;
 };
 
-inline int RF14(SkillParams *r)
+inline int RF14(SkillParams *skillParams)
 {
-    return r->reduction;
+    return skillParams->reduction;
 }
 
 extern "C" {
@@ -82,30 +82,30 @@ inline int ClampR(const int &v, const int &lo, const int &hi)
     return v < lo ? lo : (hi < v ? hi : v);
 }
 
-inline void Hit::Fill(SkillParams *r)
+inline void Hit::Fill(SkillParams *skillParams)
 {
-    reduction = r->reduction ? 2 : 0;
-    preview = r->preview;
+    reduction = skillParams->reduction ? 2 : 0;
+    preview = skillParams->preview;
     canCrit = 0;
-    attackMod = r->attackMod;
-    defenseMod = r->defenseMod;
-    critMod = r->critMod;
-    multiplier = r->multiplier;
-    damageCut = r->damageCut;
-    skill = SkillData_Get10(r->skill);
+    attackMod = skillParams->attackMod;
+    defenseMod = skillParams->defenseMod;
+    critMod = skillParams->critMod;
+    multiplier = skillParams->multiplier;
+    damageCut = skillParams->damageCut;
+    skill = SkillData_Get10(skillParams->skill);
 }
 
-inline void Set(Hit &h, int v, SkillParams *r, int t, void *c)
+inline void Set(Hit &h, int v, SkillParams *skillParams, int t, void *c)
 {
     h.skill = v;
-    h.reduction = r->reduction ? 2 : 0;
-    h.preview = r->preview;
+    h.reduction = skillParams->reduction ? 2 : 0;
+    h.preview = skillParams->preview;
     h.canCrit = 0;
-    h.attackMod = r->attackMod;
-    h.defenseMod = r->defenseMod;
-    h.critMod = r->critMod;
-    h.multiplier = r->multiplier;
-    h.damageCut = r->damageCut;
+    h.attackMod = skillParams->attackMod;
+    h.defenseMod = skillParams->defenseMod;
+    h.critMod = skillParams->critMod;
+    h.multiplier = skillParams->multiplier;
+    h.damageCut = skillParams->damageCut;
     if (t == 0x21)
         h.canCrit = (unsigned char)EnemyId_IsSkill21Target((int)Chara_GetParamId((Actor *)c));
 }

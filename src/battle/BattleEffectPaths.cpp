@@ -77,6 +77,6 @@ struct GetVsPakView {
 
 void *BattleEffectPaths_GetVsPak(void *sArg)
 {
-    GetVsPakView *s = (GetVsPakView *)sArg;
-    return s->v;
+    GetVsPakView *getVsPak = (GetVsPakView *)sArg;
+    return getVsPak->v;
 }

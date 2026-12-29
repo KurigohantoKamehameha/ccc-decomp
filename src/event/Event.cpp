@@ -39,19 +39,6 @@
 #include "game/vec.h"
 
 extern "C" {
-extern char D_089BD774[1];
-extern char D_089BD788[1];
-extern char D_089BD79C[1];
-extern char D_089BD7B0[1];
-extern char D_089BD7C4[1];
-extern char D_089BD7D8[1];
-extern char D_089BD7EC[1];
-extern char D_089BD800[1];
-extern char D_089BD814[1];
-extern char D_089BD828[1];
-extern char D_089BD83C[1];
-extern char D_089BD850[1];
-extern char D_089BD864[1];
 extern char EventActorRestore_Ctor[];
 extern char EventHiddenActor_Ctor[];
 extern void __vec_new(void *, int, int, void *);
@@ -106,54 +93,54 @@ void Event_Close(void)
     }
 }
 
-void Event_Update(Event *s)
+void Event_Update(Event *event)
 {
-    switch (s->state) {
+    switch (event->state) {
     case EVENT_IDLE:
         break;
     case EVENT_REQUESTED:
-        s->state = EVENT_LOADING;
+        event->state = EVENT_LOADING;
         break;
     case EVENT_LOADING:
-        if (Event_IsPakReady(s)) {
-            Event_LoadFiles(s->res);
-            Event_StartMotions(s);
-            s->state = EVENT_RUNNING;
+        if (Event_IsPakReady(event)) {
+            Event_LoadFiles(event->res);
+            Event_StartMotions(event);
+            event->state = EVENT_RUNNING;
         }
         break;
     case EVENT_PREPARE_SCRIPT:
-        Event_PrepareScript(s);
-        s->state = EVENT_RUNNING;
+        Event_PrepareScript(event);
+        event->state = EVENT_RUNNING;
         break;
     case EVENT_RUNNING: {
-        Script *t;
+        Script *script;
         if (g_GameState.pauseMode)
             break;
         if (Field_HasFlag(0x80))
             break;
         if (g_GameState.flags & 0x20000000)
             break;
-        s->script.pc = Script_RunAt(&s->script, s->script.pc);
-        t = (Script *)Field_GetScript();
-        if (t) {
+        event->script.pc = Script_RunAt(&event->script, event->script.pc);
+        script = (Script *)Field_GetScript();
+        if (script) {
             int i;
-            for (i = 0; i < t->subCount; i++) {
-                if (s->skip && (i == 12 || i == 20))
+            for (i = 0; i < script->subCount; i++) {
+                if (event->skip && (i == 12 || i == 20))
                     continue;
-                Script_UpdateSub(t, i);
+                Script_UpdateSub(script, i);
             }
-            RenderTask_UpdateAll((MobLayout *)t);
+            RenderTask_UpdateAll((MobLayout *)script);
         }
-        if (!s->script.pc)
-            s->state = EVENT_DONE;
+        if (!event->script.pc)
+            event->state = EVENT_DONE;
         break;
     }
     case 5:
         break;
     case EVENT_DONE:
-        EventRes_ReleaseActors(s->res);
+        EventRes_ReleaseActors(event->res);
         FieldEffect_DeleteEventEffects();
-        Event_RestoreActors(s);
+        Event_RestoreActors(event);
         Event_Close();
         break;
     }
@@ -188,38 +175,38 @@ void Event_StartLoad(Event *p0)
     p0->state = EVENT_REQUESTED;
 }
 
-void Event_SetBusy(Event *s)
+void Event_SetBusy(Event *event)
 {
-    s->skip = 1;
+    event->skip = 1;
 }
 
-void Event_ClearBusy(Event *s)
+void Event_ClearBusy(Event *event)
 {
-    s->skip = 0;
+    event->skip = 0;
 }
 
-void Event_LoadPak(Event *e, int *arg)
+void Event_LoadPak(Event *event, int *arg)
 {
-    if (e->replaceNextPak != 0) {
-        EventRes_ReplacePak(e->res, (const char *)arg);
-        e->replaceNextPak = 0;
+    if (event->replaceNextPak != 0) {
+        EventRes_ReplacePak(event->res, (const char *)arg);
+        event->replaceNextPak = 0;
     } else {
         ActorMgr_DeleteStepEffects();
-        EventRes_ReleaseById(e->res, 0, 0);
-        EventRes_ReleasePakById(e->res, 0);
-        EventRes_RequestPak(e->res, (const char *)arg, 0, 0, 0);
+        EventRes_ReleaseById(event->res, 0, 0);
+        EventRes_ReleasePakById(event->res, 0);
+        EventRes_RequestPak(event->res, (const char *)arg, 0, 0, 0);
     }
-    e->state = EVENT_REQUESTED;
+    event->state = EVENT_REQUESTED;
 }
 
-void Event_FormatPakName(Event *e, int kind)
+void Event_FormatPakName(Event *event, int kind)
 {
     int id = -1;
     int k = kind;
     if (k >= 6 && k < 9) {
         char name[0x80];
         if (g_Save.playerId == 0) {
-            sprintf(name, D_089BD774, kind, g_Save.playerOutfit);
+            sprintf(name, "ev_d_man_%04d_%02d", kind, g_Save.playerOutfit);
             if (kind == 6)
                 id = g_Save.playerOutfit + 1;
             else if (kind == 7)
@@ -227,7 +214,7 @@ void Event_FormatPakName(Event *e, int kind)
             else if (kind == 8)
                 id = g_Save.playerOutfit + 9;
         } else {
-            sprintf(name, D_089BD788, kind, g_Save.playerOutfit);
+            sprintf(name, "ev_d_wma_%04d_%02d", kind, g_Save.playerOutfit);
             if (kind == 6)
                 id = g_Save.playerOutfit + 0xD;
             else if (kind == 7)
@@ -235,34 +222,34 @@ void Event_FormatPakName(Event *e, int kind)
             else if (kind == 8)
                 id = g_Save.playerOutfit + 0x15;
         }
-        if (EventRes_HasPakId(e->res, id) == 0) {
-            EventRes_RequestPak(e->res, name, id, 0, 0);
-            e->state = EVENT_REQUESTED;
+        if (EventRes_HasPakId(event->res, id) == 0) {
+            EventRes_RequestPak(event->res, name, id, 0, 0);
+            event->state = EVENT_REQUESTED;
         }
     }
 }
 
-void Event_RequestSakuraPak(Event *e, int kind)
+void Event_RequestSakuraPak(Event *event, int kind)
 {
     int id = -1;
     int k = kind;
     if (k >= 6 && k < 9) {
         char name[0x80];
-        sprintf(name, D_089BD79C, kind, Var_Get(VAR_SAKURA_COSTUME));
+        sprintf(name, "ev_d_sak_%04d_%02d", kind, Var_Get(VAR_SAKURA_COSTUME));
         if (kind == 6)
             id = Var_Get(VAR_SAKURA_COSTUME) + 0x55;
         else if (kind == 7)
             id = Var_Get(VAR_SAKURA_COSTUME) + 0x59;
         else if (kind == 8)
             id = Var_Get(VAR_SAKURA_COSTUME) + 0x5D;
-        if (EventRes_HasPakId(e->res, id) == 0) {
-            EventRes_RequestPak(e->res, name, id, 0, 0);
-            e->state = EVENT_REQUESTED;
+        if (EventRes_HasPakId(event->res, id) == 0) {
+            EventRes_RequestPak(event->res, name, id, 0, 0);
+            event->state = EVENT_REQUESTED;
         }
     }
 }
 
-void Event_RequestServantExPak(Event *o, int lvl)
+void Event_RequestServantExPak(Event *event, int lvl)
 {
     char buf[128];
     Save *sv;
@@ -276,58 +263,58 @@ void Event_RequestServantExPak(Event *o, int lvl)
     else
         area = sv->servantId;
     if (area == 0x11) {
-        sprintf(buf, D_089BD7B0, lvl);
+        sprintf(buf, "chara_pack_ner%d_ex", lvl);
         id = 0x61;
     } else if (area == 0x12) {
-        sprintf(buf, D_089BD7C4, lvl);
+        sprintf(buf, "chara_pack_emi%d_ex", lvl);
         id = 0x62;
     } else if (area == 0x13) {
-        sprintf(buf, D_089BD7D8, lvl);
+        sprintf(buf, "chara_pack_tam%d_ex", lvl);
         id = 0x63;
     } else {
-        sprintf(buf, D_089BD7EC, lvl);
+        sprintf(buf, "chara_pack_gil%d_ex", lvl);
         id = 0x64;
     }
-    EventRes_RequestPak(o->res, buf, id, 1, 0);
+    EventRes_RequestPak(event->res, buf, id, 1, 0);
     for (i = 0; i < 0x3C; i++) {
         int k = i + 0x19;
-        if (EventRes_HasPakId(o->res, k) == 0)
+        if (EventRes_HasPakId(event->res, k) == 0)
             continue;
-        k = EventRes_GetServantPakGroup(o->res, k);
+        k = EventRes_GetServantPakGroup(event->res, k);
         if (k == -1)
             continue;
         if (lvl != sv->chosenServantCostume)
-            Event_RequestCharaPak(o, k, 1, lvl, 0);
+            Event_RequestCharaPak(event, k, 1, lvl, 0);
     }
-    o->state = EVENT_LOADING;
+    event->state = EVENT_LOADING;
 }
 
-void Event_RequestPlayerPak(Event *o, int k)
+void Event_RequestPlayerPak(Event *event, int k)
 {
     if (k == 2) {
         int id = -1;
         char buf[128];
-        Save *s;
+        Save *save;
         int n;
         memset(buf, 0, 0x80);
-        s = &g_Save;
-        n = s->playerOutfit;
-        if (s->playerId == 0) {
-            sprintf(buf, D_089BD800, n, k);
+        save = &g_Save;
+        n = save->playerOutfit;
+        if (save->playerId == 0) {
+            sprintf(buf, "chara_pack_man%d_%d", n, k);
             id = n + 0x65;
         } else {
             int one = 1;
-            if (s->playerId == one) {
-                sprintf(buf, D_089BD814, n, k);
+            if (save->playerId == one) {
+                sprintf(buf, "chara_pack_wma%d_%d", n, k);
                 id = n + 0x69;
             }
         }
-        EventRes_RequestPak(o->res, buf, id, 1, 0);
-        o->state = EVENT_LOADING;
+        EventRes_RequestPak(event->res, buf, id, 1, 0);
+        event->state = EVENT_LOADING;
     }
 }
 
-void Event_RequestServantPak(Event *o, int k)
+void Event_RequestServantPak(Event *event, int k)
 {
     if (k == 2) {
         char buf[128];
@@ -345,46 +332,46 @@ void Event_RequestServantPak(Event *o, int k)
             n = sv->servantCostume;
         }
         if (area == 0x11) {
-            sprintf(buf, D_089BD828, n, k);
+            sprintf(buf, "chara_pack_ner%d_%d", n, k);
             id = 0x6D;
         } else if (area == 0x12) {
-            sprintf(buf, D_089BD83C, n, k);
+            sprintf(buf, "chara_pack_emi%d_%d", n, k);
             id = 0x6E;
         } else if (area == 0x13) {
-            sprintf(buf, D_089BD850, n, k);
+            sprintf(buf, "chara_pack_tam%d_%d", n, k);
             id = 0x6F;
         } else {
-            sprintf(buf, D_089BD864, n, k);
+            sprintf(buf, "chara_pack_gil%d_%d", n, k);
             id = 0x70;
         }
-        EventRes_RequestPak(o->res, buf, id, 1, 0);
-        o->state = EVENT_LOADING;
+        EventRes_RequestPak(event->res, buf, id, 1, 0);
+        event->state = EVENT_LOADING;
     }
 }
 
-void Event_ReloadServant(Event *o, int kind)
+void Event_ReloadServant(Event *event, int kind)
 {
     int who = kind;
     int old = g_Save.chosenServantCostume;
-    Actor *a = Actor_FindByName(D_089BD878);
-    if (a) {
+    Actor *actor = Actor_FindByName("servant");
+    if (actor) {
         Vec3WA pos, rot;
-        int f18 = a->group;
-        int k = a->kind;
-        int id = a->id;
-        int f24 = a->linkId;
-        int n84 = Actor_GetModelVariant(a);
+        int f18 = actor->group;
+        int k = actor->kind;
+        int id = actor->id;
+        int f24 = actor->linkId;
+        int n84 = Actor_GetModelVariant(actor);
         int n80 = CharaParam_FindIndex(id);
-        int m = Chara_GetLevel(a);
-        Vec3WA *p = Actor_BackupPos(a);
+        int m = Chara_GetLevel(actor);
+        Vec3WA *p = Actor_BackupPos(actor);
         if (p)
             pos = *p;
-        Vec3WA *q = (Vec3WA *)Actor_GetRotation(a);
+        Vec3WA *q = (Vec3WA *)Actor_GetRotation(actor);
         if (q)
             rot = *q;
         int x = -1;
         char *w = 0;
-        Chara_ReleaseResources(a, 1);
+        Chara_ReleaseResources(actor, 1);
         int r = (int)CharaData_Find(id);
         if (r)
             CharaData_Free((CharacterData *)r);
@@ -395,25 +382,25 @@ void Event_ReloadServant(Event *o, int kind)
         }
         CharaPack_ReleaseByCharaId(id);
         CharaPack_Spawn(f18, k, id, x, f24, n80, 1, (int)w, m, 0, who, n84, -1, 0, 0, 1, 1, 1, 1);
-        a = Actor_FindByName(D_089BD878);
-        if (a) {
-            Actor_SetPosVec(a, &pos);
-            Actor_SetRotationVec(a, &rot);
+        actor = Actor_FindByName("servant");
+        if (actor) {
+            Actor_SetPosVec(actor, &pos);
+            Actor_SetRotationVec(actor, &rot);
             if (kind != old) {
                 for (int i = 0; i < 60; i++) {
                     int id = i + 25;
-                    if (EventRes_HasPakId(o->res, id) && EventRes_GetServantPakIndex(o->res, id) != who) {
-                        EventRes_ReleaseById(o->res, id, 0);
-                        EventRes_ReleasePakById(o->res, id);
+                    if (EventRes_HasPakId(event->res, id) && EventRes_GetServantPakIndex(event->res, id) != who) {
+                        EventRes_ReleaseById(event->res, id, 0);
+                        EventRes_ReleasePakById(event->res, id);
                     }
                 }
-                Event_LoadFiles2(o->res);
+                Event_LoadFiles2(event->res);
             } else {
                 for (int i = 0; i < 60; i++) {
                     int id = i + 25;
-                    if (EventRes_HasPakId(o->res, id) && EventRes_GetServantPakIndex(o->res, id) == who) {
-                        EventRes_ReleaseById(o->res, id, 0);
-                        Event_LoadFilesById(o->res, id);
+                    if (EventRes_HasPakId(event->res, id) && EventRes_GetServantPakIndex(event->res, id) == who) {
+                        EventRes_ReleaseById(event->res, id, 0);
+                        Event_LoadFilesById(event->res, id);
                     }
                 }
             }
@@ -421,28 +408,28 @@ void Event_ReloadServant(Event *o, int kind)
     }
 }
 
-void Event_ReloadServantEx(Event *o, int kind)
+void Event_ReloadServantEx(Event *event, int kind)
 {
-    Actor *a = Actor_FindByName(D_089BD878);
-    if (a) {
+    Actor *actor = Actor_FindByName("servant");
+    if (actor) {
         Vec3WA pos, rot;
-        int f18 = a->group;
-        int k = a->kind;
-        int id = a->id;
-        int f24 = a->linkId;
-        int n = Actor_GetModelVariant(a);
+        int f18 = actor->group;
+        int k = actor->kind;
+        int id = actor->id;
+        int f24 = actor->linkId;
+        int n = Actor_GetModelVariant(actor);
         int n2 = CharaParam_FindIndex(id);
-        int m = Chara_GetLevel(a);
-        int f20 = a->assetFlags;
-        Vec3WA *p = Actor_BackupPos(a);
+        int m = Chara_GetLevel(actor);
+        int f20 = actor->assetFlags;
+        Vec3WA *p = Actor_BackupPos(actor);
         if (p)
             pos = *p;
-        Vec3WA *q = (Vec3WA *)Actor_GetRotation(a);
+        Vec3WA *q = (Vec3WA *)Actor_GetRotation(actor);
         if (q)
             rot = *q;
         int x = -1;
         char *w = 0;
-        Chara_ReleaseResources(a, 1);
+        Chara_ReleaseResources(actor, 1);
         int r = (int)CharaData_Find(id);
         if (r)
             CharaData_Free((CharacterData *)r);
@@ -458,7 +445,7 @@ void Event_ReloadServantEx(Event *o, int kind)
             Field_RequestSubMapPak(BgField_GetId(), -1, kind);
         }
         if (f20 & 2) {
-            EventRes_ReleaseServantExPak(o->res);
+            EventRes_ReleaseServantExPak(event->res);
             CharaPack_ResetBySecondaryId(id);
             CharaPack_Spawn(f18, k, id, x, f24, n2, 1, (int)w, m, 0, kind, n, -1, 0, 0, 0, 0, 0, 1);
         } else {
@@ -469,15 +456,15 @@ void Event_ReloadServantEx(Event *o, int kind)
         CharaPack_SetRotation(k, (const CharaPackVector *)&rot);
         for (int i = 0; i < 60; i++) {
             int id = i + 25;
-            if (EventRes_HasPakId(o->res, id)) {
-                EventRes_ReleaseById(o->res, id, 0);
-                EventRes_ReleasePakById(o->res, id);
-                int s = EventRes_GetServantPakGroup(o->res, id);
-                if (EventRes_GetServantPakIndex(o->res, id) == kind)
-                    Event_RequestCharaPak(o, s, 0, kind, 0);
+            if (EventRes_HasPakId(event->res, id)) {
+                EventRes_ReleaseById(event->res, id, 0);
+                EventRes_ReleasePakById(event->res, id);
+                int s = EventRes_GetServantPakGroup(event->res, id);
+                if (EventRes_GetServantPakIndex(event->res, id) == kind)
+                    Event_RequestCharaPak(event, s, 0, kind, 0);
             }
         }
-        o->state = EVENT_LOADING;
+        event->state = EVENT_LOADING;
     }
 }
 
@@ -538,51 +525,51 @@ struct Vec3WView : Vec3W {
     }
 };
 
-void Event_PlayCamera(Event *o, int idx)
+void Event_PlayCamera(Event *event, int idx)
 {
-    if (EventRes_GetCount(o->res, 6) < idx)
+    if (EventRes_GetCount(event->res, 6) < idx)
         return;
-    void *u = (void *)EventRes_GetCamBank(o->res, idx)->handle;
+    void *u = (void *)EventRes_GetCamBank(event->res, idx)->handle;
     if (!u)
         return;
     int target = (int)CamBank_Find((CamBank *)u, 0);
     if (target) {
         float zero = 0;
         Vec3WView pos(zero, zero, zero);
-        GameCamera *c = g_Camera;
+        GameCamera *camera = g_Camera;
         int flag = 0;
-        GameCamera_SetMode(c, 12, 0);
-        c->camAnim = target;
-        c->camAnimTime = zero;
-        c->camAnimPaused = 0;
-        c->camAnimLoop = flag;
-        c->moveTarget = pos;
-        c->moveYaw = zero;
-        c->moveScale = 1.0f;
-        c->flags = c->flags | 0x20;
+        GameCamera_SetMode(camera, 12, 0);
+        camera->camAnim = target;
+        camera->camAnimTime = zero;
+        camera->camAnimPaused = 0;
+        camera->camAnimLoop = flag;
+        camera->moveTarget = pos;
+        camera->moveYaw = zero;
+        camera->moveScale = 1.0f;
+        camera->flags = camera->flags | 0x20;
     }
 }
 
-void Event_PlayCameraAt(Event *o, int idx, Vec3W *pos, float yaw)
+void Event_PlayCameraAt(Event *event, int idx, Vec3W *pos, float yaw)
 {
-    if (EventRes_GetCount(o->res, 6) < idx)
+    if (EventRes_GetCount(event->res, 6) < idx)
         return;
-    void *u = (void *)EventRes_GetCamBank(o->res, idx)->handle;
+    void *u = (void *)EventRes_GetCamBank(event->res, idx)->handle;
     if (!u)
         return;
     int target = (int)CamBank_Find((CamBank *)u, 0);
     if (target) {
-        GameCamera *c = g_Camera;
+        GameCamera *camera = g_Camera;
         int flag = 0;
-        GameCamera_SetMode(c, 12, 0);
-        c->camAnim = target;
-        c->camAnimTime = 0.0f;
-        c->camAnimPaused = 0;
-        c->camAnimLoop = flag;
-        c->moveTarget = *pos;
-        c->moveYaw = yaw;
-        c->moveScale = 1.0f;
-        c->flags = c->flags | 0x20;
+        GameCamera_SetMode(camera, 12, 0);
+        camera->camAnim = target;
+        camera->camAnimTime = 0.0f;
+        camera->camAnimPaused = 0;
+        camera->camAnimLoop = flag;
+        camera->moveTarget = *pos;
+        camera->moveYaw = yaw;
+        camera->moveScale = 1.0f;
+        camera->flags = camera->flags | 0x20;
     }
 }
 
@@ -620,9 +607,9 @@ void Event_ReleaseModels(Event *event)
     }
 }
 
-void Event_DisableActors(Event *s)
+void Event_DisableActors(Event *event)
 {
-    EventRes_DisableActors(s->res);
+    EventRes_DisableActors(event->res);
 }
 
 void Event_AddActor(Event *p0, int p1, int p2)
@@ -631,9 +618,9 @@ void Event_AddActor(Event *p0, int p1, int p2)
     EventRes_LoadPendingMotions(p0->res);
 }
 
-void Event_AttachMotions(Event *s, Actor *actor)
+void Event_AttachMotions(Event *event, Actor *actor)
 {
-    EventRes_AttachMotions(s->res, actor);
+    EventRes_AttachMotions(event->res, actor);
 }
 
 void Event_AddActorRestore(int param_1, int param_2, unsigned int param_3, unsigned int param_4)
@@ -664,9 +651,9 @@ void Event_AddActorRestore(int param_1, int param_2, unsigned int param_3, unsig
     }
 }
 
-void Event_SetKeepActorsVisible(Event *s, unsigned char x)
+void Event_SetKeepActorsVisible(Event *event, unsigned char x)
 {
-    s->keepActorsVisible = x;
+    event->keepActorsVisible = x;
 }
 
 #define NULL 0
@@ -710,17 +697,17 @@ void Event_ShowActors(int *o)
     int i;
     for (i = 0; i < ((O *)o)->n; i++) {
         if (((O *)o)->ids[i].v >= 0) {
-            Actor *a = Actor_FindByKind(((O *)o)->ids[i].v);
-            a->stateFlags = a->stateFlags & ~0x4000;
+            Actor *actor = Actor_FindByKind(((O *)o)->ids[i].v);
+            actor->stateFlags = actor->stateFlags & ~0x4000;
         }
         ((O *)o)->ids[i] = H();
     }
     ((O *)o)->n = 0;
 }
 
-void Event_SetReplaceNextPak(Event *s)
+void Event_SetReplaceNextPak(Event *event)
 {
-    s->replaceNextPak = 1;
+    event->replaceNextPak = 1;
 }
 
 int Event_RefreshPaks(Event *p0, int arg1)
@@ -753,13 +740,13 @@ int Event_HasEffectFile(Event *event, int id)
     return found;
 }
 
-void Event_PrepareScript(Event *o)
+void Event_PrepareScript(Event *event)
 {
-    Script *s = (Script *)Field_GetScript();
-    o->script.base = s->base;
-    o->script.exitCode = s->exitCode;
-    o->script.owner = s->owner;
-    Script_PrepareSub(&o->script, o->scriptOffset);
+    Script *script = (Script *)Field_GetScript();
+    event->script.base = script->base;
+    event->script.exitCode = script->exitCode;
+    event->script.owner = script->owner;
+    Script_PrepareSub(&event->script, event->scriptOffset);
 }
 
 void Event_DrawPictures(Event *event)
@@ -934,8 +921,8 @@ void Event_LoadFiles(EventRes *eventRes)
     int i;
     for (i = 0; i < 15; i++) {
         int key, j;
-        EventLoadCmd *c;
-        EventLoadList *f;
+        EventLoadCmd *cmd;
+        EventLoadList *list;
         if (!strlen(eventRes->files[i].name))
             continue;
         if (eventRes->files[i].deferred == 1) {
@@ -954,42 +941,42 @@ void Event_LoadFiles(EventRes *eventRes)
         memcpy(name, eventRes->files[i].name, strlen(eventRes->files[i].name) + 1);
         Path_GetFileName(name, base);
         Path_StripExt(base, base);
-        sprintf(path, D_089BD888, base);
+        sprintf(path, "event/%s.bin", base);
         key = eventRes->files[i].id;
-        f = (EventLoadList *)File_Load(path, 0, 0, -1, 0, 0);
-        if (!f)
+        list = (EventLoadList *)File_Load(path, 0, 0, -1, 0, 0);
+        if (!list)
             continue;
-        EventRes_AddPak(eventRes, f, key);
-        c = f->cmds;
-        for (j = 0; j < f->count; j++, c++) {
-            if (!c)
+        EventRes_AddPak(eventRes, list, key);
+        cmd = list->cmds;
+        for (j = 0; j < list->count; j++, cmd++) {
+            if (!cmd)
                 continue;
-            switch (c->type) {
+            switch (cmd->type) {
             case 0:
-                EventRes_AddModel(eventRes, (int)c->data, key);
+                EventRes_AddModel(eventRes, (int)cmd->data, key);
                 break;
             case 2:
-                EventRes_AddPicture(eventRes, c->data, key);
+                EventRes_AddPicture(eventRes, cmd->data, key);
                 break;
             case 1:
-                EventRes_AddTexture(eventRes, (unsigned int)c->data, key);
+                EventRes_AddTexture(eventRes, (unsigned int)cmd->data, key);
                 break;
             case 3:
-                EventRes_AddMotion(eventRes, c->data, key);
+                EventRes_AddMotion(eventRes, cmd->data, key);
                 break;
             case 4:
-                EventRes_AddEffectFile(eventRes, c->data, key);
+                EventRes_AddEffectFile(eventRes, cmd->data, key);
                 break;
             case 5:
                 if (g_Sound)
-                    EventRes_AddSoundBank(eventRes, (int)c->data, key);
+                    EventRes_AddSoundBank(eventRes, (int)cmd->data, key);
                 break;
             case 6:
-                EventRes_AddCamBank(eventRes, (int)c->data, key);
+                EventRes_AddCamBank(eventRes, (int)cmd->data, key);
                 break;
             case 7:
                 if (eventRes->ready)
-                    EventRes_AddActor(eventRes, c->charaId, c->variant, key);
+                    EventRes_AddActor(eventRes, cmd->charaId, cmd->variant, key);
                 break;
             }
         }
@@ -1011,8 +998,8 @@ void Event_LoadFiles2(EventRes *eventRes)
     int i;
     for (i = 0; i < 15; i++) {
         int key, j;
-        EventLoadCmd *c;
-        EventLoadList *f;
+        EventLoadCmd *cmd;
+        EventLoadList *list;
         if (!strlen(eventRes->files2[i].name))
             continue;
         if (eventRes->files2[i].id < 25 || eventRes->files2[i].id >= 85)
@@ -1026,42 +1013,42 @@ void Event_LoadFiles2(EventRes *eventRes)
         memcpy(name, eventRes->files2[i].name, strlen(eventRes->files2[i].name) + 1);
         Path_GetFileName(name, base);
         Path_StripExt(base, base);
-        sprintf(path, D_089BD888, base);
+        sprintf(path, "event/%s.bin", base);
         key = eventRes->files2[i].id;
-        f = (EventLoadList *)File_Load(path, 0, 0, -1, 0, 0);
-        if (!f)
+        list = (EventLoadList *)File_Load(path, 0, 0, -1, 0, 0);
+        if (!list)
             continue;
-        EventRes_AddPak(eventRes, f, key);
-        c = f->cmds;
-        for (j = 0; j < f->count; j++, c++) {
-            if (!c)
+        EventRes_AddPak(eventRes, list, key);
+        cmd = list->cmds;
+        for (j = 0; j < list->count; j++, cmd++) {
+            if (!cmd)
                 continue;
-            switch (c->type) {
+            switch (cmd->type) {
             case 0:
-                EventRes_AddModel(eventRes, (int)c->data, key);
+                EventRes_AddModel(eventRes, (int)cmd->data, key);
                 break;
             case 2:
-                EventRes_AddPicture(eventRes, c->data, key);
+                EventRes_AddPicture(eventRes, cmd->data, key);
                 break;
             case 1:
-                EventRes_AddTexture(eventRes, (unsigned int)c->data, key);
+                EventRes_AddTexture(eventRes, (unsigned int)cmd->data, key);
                 break;
             case 3:
-                EventRes_AddMotion(eventRes, c->data, key);
+                EventRes_AddMotion(eventRes, cmd->data, key);
                 break;
             case 4:
-                EventRes_AddEffectFile(eventRes, c->data, key);
+                EventRes_AddEffectFile(eventRes, cmd->data, key);
                 break;
             case 5:
                 if (g_Sound)
-                    EventRes_AddSoundBank(eventRes, (int)c->data, key);
+                    EventRes_AddSoundBank(eventRes, (int)cmd->data, key);
                 break;
             case 6:
-                EventRes_AddCamBank(eventRes, (int)c->data, key);
+                EventRes_AddCamBank(eventRes, (int)cmd->data, key);
                 break;
             case 7:
                 if (eventRes->ready)
-                    EventRes_AddActor(eventRes, c->charaId, c->variant, key);
+                    EventRes_AddActor(eventRes, cmd->charaId, cmd->variant, key);
                 break;
             }
         }
@@ -1076,8 +1063,8 @@ void Event_LoadFilesById(EventRes *eventRes, int id)
     int i;
     for (i = 0; i < 15; i++) {
         int key, j;
-        EventLoadCmd *c;
-        EventLoadList *f;
+        EventLoadCmd *cmd;
+        EventLoadList *list;
         if (!strlen(eventRes->files2[i].name))
             continue;
         if (eventRes->files2[i].id != id)
@@ -1088,42 +1075,42 @@ void Event_LoadFilesById(EventRes *eventRes, int id)
         memcpy(name, eventRes->files2[i].name, strlen(eventRes->files2[i].name) + 1);
         Path_GetFileName(name, base);
         Path_StripExt(base, base);
-        sprintf(path, D_089BD888, base);
+        sprintf(path, "event/%s.bin", base);
         key = eventRes->files2[i].id;
-        f = (EventLoadList *)File_Load(path, 0, 0, -1, 0, 0);
-        if (!f)
+        list = (EventLoadList *)File_Load(path, 0, 0, -1, 0, 0);
+        if (!list)
             continue;
-        EventRes_AddPak(eventRes, f, key);
-        c = f->cmds;
-        for (j = 0; j < f->count; j++, c++) {
-            if (!c)
+        EventRes_AddPak(eventRes, list, key);
+        cmd = list->cmds;
+        for (j = 0; j < list->count; j++, cmd++) {
+            if (!cmd)
                 continue;
-            switch (c->type) {
+            switch (cmd->type) {
             case 0:
-                EventRes_AddModel(eventRes, (int)c->data, key);
+                EventRes_AddModel(eventRes, (int)cmd->data, key);
                 break;
             case 2:
-                EventRes_AddPicture(eventRes, c->data, key);
+                EventRes_AddPicture(eventRes, cmd->data, key);
                 break;
             case 1:
-                EventRes_AddTexture(eventRes, (unsigned int)c->data, key);
+                EventRes_AddTexture(eventRes, (unsigned int)cmd->data, key);
                 break;
             case 3:
-                EventRes_AddMotion(eventRes, c->data, key);
+                EventRes_AddMotion(eventRes, cmd->data, key);
                 break;
             case 4:
-                EventRes_AddEffectFile(eventRes, c->data, key);
+                EventRes_AddEffectFile(eventRes, cmd->data, key);
                 break;
             case 5:
                 if (g_Sound)
-                    EventRes_AddSoundBank(eventRes, (int)c->data, key);
+                    EventRes_AddSoundBank(eventRes, (int)cmd->data, key);
                 break;
             case 6:
-                EventRes_AddCamBank(eventRes, (int)c->data, key);
+                EventRes_AddCamBank(eventRes, (int)cmd->data, key);
                 break;
             case 7:
                 if (eventRes->ready)
-                    EventRes_AddActor(eventRes, c->charaId, c->variant, key);
+                    EventRes_AddActor(eventRes, cmd->charaId, cmd->variant, key);
                 break;
             }
         }
@@ -1150,7 +1137,7 @@ void Event_RequestCharaPak(Event *a0, int a1, unsigned char a2, int a3, unsigned
     if (k >= 6 && k < 9) {
         int ch = g_Save.chosenServantId;
         if (ch == 0x11) {
-            sprintf(buf, D_089BD724, a1, base);
+            sprintf(buf, "ev_d_ner_%04d_%02d", a1, base);
             if (a1 == 6) {
                 s4 = s5 + 0x19;
             } else if (a1 == 7) {
@@ -1159,7 +1146,7 @@ void Event_RequestCharaPak(Event *a0, int a1, unsigned char a2, int a3, unsigned
                 s4 = s5 + 0x23;
             }
         } else if (ch == 0x12) {
-            sprintf(buf, D_089BD738, a1, base);
+            sprintf(buf, "ev_d_emi_%04d_%02d", a1, base);
             if (a1 == 6) {
                 s4 = s5 + 0x28;
             } else if (a1 == 7) {
@@ -1168,7 +1155,7 @@ void Event_RequestCharaPak(Event *a0, int a1, unsigned char a2, int a3, unsigned
                 s4 = s5 + 0x32;
             }
         } else if (ch == 0x13) {
-            sprintf(buf, D_089BD74C, a1, base);
+            sprintf(buf, "ev_d_tam_%04d_%02d", a1, base);
             if (a1 == 6) {
                 s4 = s5 + 0x37;
             } else if (a1 == 7) {
@@ -1177,7 +1164,7 @@ void Event_RequestCharaPak(Event *a0, int a1, unsigned char a2, int a3, unsigned
                 s4 = s5 + 0x41;
             }
         } else {
-            sprintf(buf, D_089BD760, a1, base);
+            sprintf(buf, "ev_d_gil_%04d_%02d", a1, base);
             if (a1 == 6) {
                 s4 = s5 + 0x46;
             } else if (a1 == 7) {

@@ -17,13 +17,13 @@ extern const char s_effect_battle_eb_cmn_efp[25];
 bool BattleEffect_Open(int config)
 {
     if (!g_BattleEffectLoader) {
-        BattleEffectLoader *r = 0;
+        BattleEffectLoader *loader = 0;
         BattleEffectLoader *p = (BattleEffectLoader *)Mem_New(944);
         if (p) {
             BattleEffect_Ctor((Owner *)p, (Config *)config);
-            r = p;
+            loader = p;
         }
-        g_BattleEffectLoader = r;
+        g_BattleEffectLoader = loader;
     }
     return g_BattleEffectLoader != 0;
 }

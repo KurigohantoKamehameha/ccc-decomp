@@ -169,25 +169,25 @@ inline int Clamp(const int &v, const int &lo, const int &hi)
 
 int Battle_GetInfoRank(Battle *battle, int i, int maximum, int skipBonus)
 {
-    BattleUnit *u = battle->units[i];
-    int id = u->infoRank;
+    BattleUnit *unit = battle->units[i];
+    int id = unit->infoRank;
     int n;
     if (id != -1) {
         n = id;
         if (!skipBonus && !Save_GetDifficulty() && id > 0 && id < 9)
             n = id + 1;
         n = Clamp(n, 0, 9);
-    } else if (u) {
-        int a = u->charaId, c = u->kind;
+    } else if (unit) {
+        int a = unit->charaId, c = unit->kind;
         int o = -1;
         if (i == 0) {
-            BattleUnit *v = battle->units[2];
-            if (v)
-                o = v->kind;
+            BattleUnit *unit = battle->units[2];
+            if (unit)
+                o = unit->kind;
         } else if (i == 1) {
-            BattleUnit *v = battle->units[3];
-            if (v)
-                o = v->kind;
+            BattleUnit *unit = battle->units[3];
+            if (unit)
+                o = unit->kind;
         }
         n = Chara_GetInfoRank(a, c, o, maximum, skipBonus);
     } else
@@ -241,8 +241,8 @@ void Battle_ResetCmds(Battle *battle)
         int n = 0;
         int has = l.At(i) != 0;
         if (has) {
-            BattleUnitView *u = (BattleUnitView *)l.At(i);
-            n = Chara_GetHp(u->actor);
+            BattleUnitView *unit = (BattleUnitView *)l.At(i);
+            n = Chara_GetHp(unit->actor);
         }
         battle->side[i].startHp = n;
         battle->side[i].pickedCmd = 0;
@@ -256,17 +256,17 @@ void Battle_ResetCmds(Battle *battle)
         battle->side[i].supportAction = -1;
     }
     for (int i = 0; i < 4; i++) {
-        BattleUnitView *u = (BattleUnitView *)l.At(i);
-        if (u) {
-            u->Fold();
-            memset((&u->hasTickResult), 0, 0x10);
-            if (i < 2 && u->Has(8)) {
-                int p = u->ailmentValue;
+        BattleUnitView *unit = (BattleUnitView *)l.At(i);
+        if (unit) {
+            unit->Fold();
+            memset((&unit->hasTickResult), 0, 0x10);
+            if (i < 2 && unit->Has(8)) {
+                int p = unit->ailmentValue;
                 Rng g;
                 for (int j = 0; j < 6; j++)
                     battle->side[i].paralyzed[j] = g.Next() % 100 <= p;
-            } else if (i == 0 && u->Has(0x40))
-                Battle_RollExtraSkills(battle, u->ailmentValue);
+            } else if (i == 0 && unit->Has(0x40))
+                Battle_RollExtraSkills(battle, unit->ailmentValue);
         }
     }
     for (int i = 0; i < 6; i++)
@@ -282,7 +282,7 @@ inline BattleUnit *At(BattleUnit **u, int i)
 
 void Battle_ResolveRandomCmds(Battle *battle, int idx)
 {
-    BattleUnit *u;
+    BattleUnit *unit;
     for (int i = 0; i < 6; i++) {
         unsigned char dn = battle->side[idx].used[i];
         int c = battle->side[idx].cmd[i];
@@ -308,14 +308,14 @@ void Battle_ResolveRandomCmds(Battle *battle, int idx)
                 r = BattleCmd_PickRandom(1, battle->side[idx].cmd[i - 1]);
             battle->side[idx].cmd[i] = r;
         } else if (c == 0x22) {
-            u = At(battle->units, idx);
-            battle->side[idx].cmd[i] = Chara_PickSkillCmd(u->actor, 0);
+            unit = At(battle->units, idx);
+            battle->side[idx].cmd[i] = Chara_PickSkillCmd(unit->actor, 0);
         } else if (c == 0x23) {
-            u = At(battle->units, idx);
-            battle->side[idx].cmd[i] = Chara_PickSkillCmd(u->actor, 1);
+            unit = At(battle->units, idx);
+            battle->side[idx].cmd[i] = Chara_PickSkillCmd(unit->actor, 1);
         } else if (c == 0x24) {
-            u = At(battle->units, idx);
-            battle->side[idx].cmd[i] = Chara_PickSkillCmd(u->actor, 2);
+            unit = At(battle->units, idx);
+            battle->side[idx].cmd[i] = Chara_PickSkillCmd(unit->actor, 2);
         } else if (c == 0x25 || c == 0x26 || c == 0x27) {
             int p = i != 0 ? battle->side[idx].cmd[i - 1] : 0;
             bool r;
@@ -510,16 +510,16 @@ inline int Pick(int id, int other)
     return other;
 }
 
-inline BattleCmds *At(int i, BattleCmds *c)
+inline BattleCmds *At(int i, BattleCmds *battleCmds)
 {
-    return (BattleCmds *)(i + (int)c);
+    return (BattleCmds *)(i + (int)battleCmds);
 }
 
-inline int Pick3(int id, BattleCmds *c, int i)
+inline int Pick3(int id, BattleCmds *battleCmds, int i)
 {
     if (BattleCmd_IsSkill(id))
         return 1;
-    if (At(i, c)->strong[0])
+    if (At(i, battleCmds)->strong[0])
         return 2;
     return 4;
 }
@@ -644,9 +644,9 @@ void Battle_IncChain(Battle *battle)
 
 int Battle_GetUnitActionForCmd(Battle *battle, int i, int command, int variant)
 {
-    BattleUnit *u = Battle_UnitAt(battle->units, i);
-    int r = BattleUnit_GetActionForCmd(u, command, variant);
-    u->actionAtk = BattleUnit_GetAtkForAction(u, r);
+    BattleUnit *unit = Battle_UnitAt(battle->units, i);
+    int r = BattleUnit_GetActionForCmd(unit, command, variant);
+    unit->actionAtk = BattleUnit_GetAtkForAction(unit, r);
     return r;
 }
 
@@ -690,10 +690,10 @@ inline bool Bt(const int (*f)[3], int i, int n)
     return (f[i][w] & (1 << k)) != 0;
 }
 
-inline bool Any(BattleUnit *u)
+inline bool Any(BattleUnit *unit)
 {
     int n = 0;
-    const int (*f)[3] = (const int (*)[3])((Fl *)u->effects);
+    const int (*f)[3] = (const int (*)[3])((Fl *)unit->effects);
     for (int i = 0; i < 7; i++)
         if (Bt(f, i, 0x15))
             n++;

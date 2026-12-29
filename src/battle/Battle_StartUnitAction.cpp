@@ -27,14 +27,14 @@ inline BattleUnit *At(BattleUnit **u, int i)
     return u[i];
 }
 
-inline bool Fl(BattleUnit *u, int m)
+inline bool Fl(BattleUnit *unit, int m)
 {
-    return (u->condFlags & m) != 0;
+    return (unit->condFlags & m) != 0;
 }
 
 int Battle_StartUnitAction(BattleView *view, int idx, int arg)
 {
-    BattleUnit *u = At(view->units, idx);
+    BattleUnit *unit = At(view->units, idx);
     int res = 0;
     BattleUnit *t;
     view->skillSide = -1;
@@ -45,13 +45,13 @@ int Battle_StartUnitAction(BattleView *view, int idx, int arg)
         Battle_SetChain(view, 0);
         int r;
         if (view->side[idx].action == 0x1F) {
-            r = Chara_GetSkill((int)u->actor, 10, 1, 0);
+            r = Chara_GetSkill((int)unit->actor, 10, 1, 0);
             if (idx == 0)
                 Var_AddClamp(VAR_HOUGU_USED, 1, 0, 0x98967F);
             view->f458 = 1;
         } else {
             int kd = BattleAction_GetSkillSlot(view->side[idx].action);
-            r = Chara_GetSkill((int)u->actor, kd, 1, 0);
+            r = Chara_GetSkill((int)unit->actor, kd, 1, 0);
             if (idx == 0)
                 Var_AddClamp(VAR_SKILLS_USED, 1, 0, 0x98967F);
         }
@@ -75,7 +75,7 @@ int Battle_StartUnitAction(BattleView *view, int idx, int arg)
             go = true;
         if (go) {
             bool x;
-            if (Fl(u, 0x10) && !(fl & 8))
+            if (Fl(unit, 0x10) && !(fl & 8))
                 x = true;
             else
                 x = false;
@@ -104,8 +104,8 @@ int Battle_StartUnitAction(BattleView *view, int idx, int arg)
             res = Battle_SetUnitAction(view, idx, view->side[idx].action, 1, x, y);
         }
     }
-    BattleHud *h = (BattleHud *)view->hud;
-    if (h && h->helpFrame < 0) {
+    BattleHud *battleHud = (BattleHud *)view->hud;
+    if (battleHud && battleHud->helpFrame < 0) {
         int who = -1;
         int part = -1;
         int on = 0;
@@ -118,7 +118,7 @@ int Battle_StartUnitAction(BattleView *view, int idx, int arg)
             part = 0x1F400C8;
         }
         if (who != -1 && part != -1) {
-            HudHelp_Set((HudHelp *)&h->helpFrame, on != 0, who, part);
+            HudHelp_Set((HudHelp *)&battleHud->helpFrame, on != 0, who, part);
             if (who == 0) {
                 Layout_ShowPartNamed((Layout *)(&((BattleHud *)view->hud)->helpLayout.mob), s_skl_name_pc, 1);
                 Layout_ShowPartNamed((Layout *)(&((BattleHud *)view->hud)->helpLayout.mob), s_skl_name_enm, 0);

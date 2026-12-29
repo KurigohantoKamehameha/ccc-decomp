@@ -188,13 +188,13 @@ int Equip_ListOwned(EquipEntry *out, int max, int skip)
     int n = 0;
     int count = Equip_CountOwned();
     for (int i = 0; i < count; i++) {
-        Equip *e = (Equip *)Equip_GetOwnedAt(i, 0);
-        if (!e)
+        Equip *equip = (Equip *)Equip_GetOwnedAt(i, 0);
+        if (!equip)
             continue;
         if (--skip >= 0)
             continue;
-        ((Slot *)out)[n].equip = *e;
-        ((Slot *)out)[n].value = Equip_GetOwnedCount((EquipParam *)e);
+        ((Slot *)out)[n].equip = *equip;
+        ((Slot *)out)[n].value = Equip_GetOwnedCount((EquipParam *)equip);
         if (++n >= max)
             break;
     }

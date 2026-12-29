@@ -5,13 +5,6 @@
 #include "game/glyph_map_funcs.h"
 #include "game/tex_bank_funcs.h"
 
-extern "C" {
-extern char D_089BE140[];
-extern char D_089BE14C[];
-extern char D_089BE158[];
-extern char D_089BE164[];
-}
-
 struct H {
     int a, b;
     void *h;
@@ -31,11 +24,11 @@ void Font_SetCellSize(int *p, int a, int b)
 
 int Font_Init(void)
 {
-    TexBank_Load((char *)(&D_089BE140), 0x20, 0);
-    TexBank_Load((char *)(&D_089BE14C), 0x21, 0);
-    Font_LoadGlyphMap((&g_GlyphMap1), (const char *)(&D_089BE158));
-    Font_LoadGlyphMap((&g_GlyphMap0), (const char *)(&D_089BE158));
-    Font_LoadGlyphMap((&g_GlyphMap2), (const char *)(&D_089BE164));
+    TexBank_Load((char *)("font.txb"), 0x20, 0);
+    TexBank_Load((char *)("ruby.txb"), 0x21, 0);
+    Font_LoadGlyphMap((&g_GlyphMap1), (const char *)("kanzi.bin"));
+    Font_LoadGlyphMap((&g_GlyphMap0), (const char *)("kanzi.bin"));
+    Font_LoadGlyphMap((&g_GlyphMap2), (const char *)("ruby.bin"));
     Font_SetCellSize((int *)(&g_GlyphMap1), 0x10, 0x10);
     Font_SetCellSize((int *)(&g_GlyphMap0), 0x10, 0x10);
     Font_SetCellSize((int *)(&g_GlyphMap2), 0x9, 0x9);

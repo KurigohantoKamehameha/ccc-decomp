@@ -15,7 +15,7 @@ extern "C" Arc *func_089884F8(int, int, void (*)(void *), int, void *(*)(unsigne
 
 inline void *New(unsigned int z)
 {
-    return Heap_NewOrFail(Heap_Get(3), z, 0x25, 0x10, D_089A84C8, 0x9D);
+    return Heap_NewOrFail(Heap_Get(3), z, 0x25, 0x10, "p:/Game2/Fate/Fate//IePSPlib/System/IePSPMemory.h", 0x9D);
 }
 
 inline Arc *NewRows(int m)

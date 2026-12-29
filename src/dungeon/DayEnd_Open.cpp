@@ -13,13 +13,13 @@ bool DayEnd_Open(void)
     if (!g_DayEnd) {
         g_DayEndPos.a = 0;
         g_DayEndPos.b = 0;
-        struct DayEnd *r = 0;
+        struct DayEnd *dayEnd = 0;
         struct DayEnd *p = (struct DayEnd *)Mem_New(0xD0);
         if (p) {
             DayEnd_Ctor(p);
-            r = p;
+            dayEnd = p;
         }
-        g_DayEnd = r;
+        g_DayEnd = dayEnd;
     }
     return g_DayEnd != 0;
 }

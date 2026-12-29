@@ -42,9 +42,9 @@ struct T {
     E e[1];
 };
 
-int GlyphMap_FindIndex(Font *a, short id)
+int GlyphMap_FindIndex(Font *font, short id)
 {
-    T *t = (T *)GlyphMap_GetTable((GlyphMap *)a);
+    T *t = (T *)GlyphMap_GetTable((GlyphMap *)font);
     if (t) {
         int n = t->n;
         E *e = t->e;
@@ -72,11 +72,11 @@ void GlyphMap_GetUtf8(int a, short id, char *out, int *len)
     Tbl *t = (Tbl *)GlyphMap_GetTable((GlyphMap *)a);
     int n = 0;
     if (t) {
-        Ent *e = t->e;
+        Ent *entry = t->e;
         short i;
         for (i = 0; i < t->n; i++) {
-            if (e[i].id == id) {
-                signed char c = e[i].s[0];
+            if (entry[i].id == id) {
+                signed char c = entry[i].s[0];
                 if (((c & 0xF0) ^ 0xF0) == 0)
                     n = 4;
                 else if (((c & 0xE0) ^ 0xE0) == 0)
@@ -86,7 +86,7 @@ void GlyphMap_GetUtf8(int a, short id, char *out, int *len)
                 else if ((unsigned char)c < 0x80)
                     n = 1;
                 if (n > 0 && out)
-                    sceVfpuMemcpy((unsigned int *)out, (const unsigned int *)e[i].s, n);
+                    sceVfpuMemcpy((unsigned int *)out, (const unsigned int *)entry[i].s, n);
                 break;
             }
         }

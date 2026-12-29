@@ -162,47 +162,47 @@ void InfoMatrix_UpdateOpen(InfoMatrixView *matrix)
             matrix->s1D0[i].SetRes(0x13D0070);
     }
     for (int i = 0; i < 8; i++) {
-        Surface *f = &matrix->s450[i];
-        f->priority = 14;
-        f->enabled = 1;
-        f->flags |= g_SurfaceHidden;
-        Surface_SetResource(f, -1);
+        Surface *surface = &matrix->s450[i];
+        surface->priority = 14;
+        surface->enabled = 1;
+        surface->flags |= g_SurfaceHidden;
+        Surface_SetResource(surface, -1);
     }
     for (int i = 0; i < sizeof(g_InfoMatrixNumberImages) / sizeof(g_InfoMatrixNumberImages[0]); i++)
         Surface_SetResource(&matrix->s450[i], g_InfoMatrixNumberImages[i]);
     for (int i = 0; i < 5; i++) {
-        Surface *f = &matrix->s6D0[i];
-        f->priority = 14;
-        f->enabled = 1;
-        Surface_SetResource(f, 0x134004B);
+        Surface *surface = &matrix->s6D0[i];
+        surface->priority = 14;
+        surface->enabled = 1;
+        Surface_SetResource(surface, 0x134004B);
     }
     for (int i = 0; i < 8; i++) {
-        Surface *f = &matrix->s860[i];
-        f->priority = 14;
-        f->enabled = 1;
-        f->flags |= g_SurfaceHidden;
-        Surface_SetResource(f, 0x13D007E);
+        Surface *surface = &matrix->s860[i];
+        surface->priority = 14;
+        surface->enabled = 1;
+        surface->flags |= g_SurfaceHidden;
+        Surface_SetResource(surface, 0x13D007E);
     }
     for (int i = 0; i < 13; i++) {
-        Surface *f = &matrix->sAE0[i];
-        f->priority = 14;
-        f->enabled = 1;
-        f->flags |= g_SurfaceHidden;
-        Surface_SetResource(f, 0x13D007E);
+        Surface *surface = &matrix->sAE0[i];
+        surface->priority = 14;
+        surface->enabled = 1;
+        surface->flags |= g_SurfaceHidden;
+        Surface_SetResource(surface, 0x13D007E);
     }
     for (int i = 0; i < 3; i++) {
-        Surface *f = &matrix->sEF0[i];
-        f->priority = 14;
-        f->enabled = 1;
-        f->flags |= g_SurfaceHidden;
-        Surface_SetResource(f, 0x13D007E);
+        Surface *surface = &matrix->sEF0[i];
+        surface->priority = 14;
+        surface->enabled = 1;
+        surface->flags |= g_SurfaceHidden;
+        Surface_SetResource(surface, 0x13D007E);
     }
     for (int i = 0; i < 3; i++) {
-        Surface *f = &matrix->sFE0[i];
-        f->priority = 14;
-        f->enabled = 1;
-        f->flags |= g_SurfaceHidden;
-        Surface_SetResource(f, 0x13D007D);
+        Surface *surface = &matrix->sFE0[i];
+        surface->priority = 14;
+        surface->enabled = 1;
+        surface->flags |= g_SurfaceHidden;
+        Surface_SetResource(surface, 0x13D007D);
     }
     matrix->s10D0.priority = 14;
     matrix->s10D0.enabled = 1;
@@ -210,11 +210,11 @@ void InfoMatrix_UpdateOpen(InfoMatrixView *matrix)
     matrix->s10D0.SetAlphaI(0);
     matrix->s10D0.flags &= ~g_SurfaceHidden;
     for (int i = 0; i < 3; i++) {
-        Surface *f = &matrix->s1120[i];
-        f->priority = 13;
-        f->enabled = 1;
-        Surface_SetResource(f, -1);
-        f->SetAlphaI(0);
+        Surface *surface = &matrix->s1120[i];
+        surface->priority = 13;
+        surface->enabled = 1;
+        Surface_SetResource(surface, -1);
+        surface->SetAlphaI(0);
     }
     if (matrix->openedFromGame == 0) {
         matrix->openStep = 1;

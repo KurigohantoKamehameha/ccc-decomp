@@ -21,13 +21,13 @@ extern const char s_pack_mainmenu_s_02d[1], s_interface_mainmenu_main_s_02d_txb[
 bool MainMenuPacks_Create(void)
 {
     if (!g_MainMenuPacks) {
-        struct CharacterAssets *r = 0;
+        struct CharacterAssets *assets = 0;
         struct CharacterAssets *p = (struct CharacterAssets *)Mem_New(0x20C);
         if (p) {
             MainMenuPacks_Ctor(p);
-            r = p;
+            assets = p;
         }
-        g_MainMenuPacks = r;
+        g_MainMenuPacks = assets;
     }
     return g_MainMenuPacks != 0;
 }

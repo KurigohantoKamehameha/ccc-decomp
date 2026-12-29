@@ -182,8 +182,8 @@ struct GetFieldSlotView {
 
 int BattleEffectLoader_GetFieldSlot(void *sArg)
 {
-    GetFieldSlotView *s = (GetFieldSlotView *)sArg;
-    return s->v;
+    GetFieldSlotView *loader = (GetFieldSlotView *)sArg;
+    return loader->v;
 }
 
 struct GetBaseFieldSlotView {
@@ -193,8 +193,8 @@ struct GetBaseFieldSlotView {
 
 int BattleEffectLoader_GetBaseFieldSlot(void *sArg)
 {
-    GetBaseFieldSlotView *s = (GetBaseFieldSlotView *)sArg;
-    return s->v;
+    GetBaseFieldSlotView *loader = (GetBaseFieldSlotView *)sArg;
+    return loader->v;
 }
 
 struct SetFieldSlotView {
@@ -204,8 +204,8 @@ struct SetFieldSlotView {
 
 void BattleEffectLoader_SetFieldSlot(void *sArg, int x, int arg2)
 {
-    SetFieldSlotView *s = (SetFieldSlotView *)sArg;
-    s->v = x;
+    SetFieldSlotView *loader = (SetFieldSlotView *)sArg;
+    loader->v = x;
 }
 
 struct SetBaseFieldSlotView {
@@ -215,8 +215,8 @@ struct SetBaseFieldSlotView {
 
 void BattleEffectLoader_SetBaseFieldSlot(void *sArg, int x, int arg2)
 {
-    SetBaseFieldSlotView *s = (SetBaseFieldSlotView *)sArg;
-    s->v = x;
+    SetBaseFieldSlotView *loader = (SetBaseFieldSlotView *)sArg;
+    loader->v = x;
 }
 
 void BattleEffectLoader_SetHouguFieldIds(int param_1, unsigned int *param_2, unsigned int param_3, int arg3)
@@ -277,14 +277,14 @@ typedef struct Slots {
 
 short BattleEffectLoader_FindHouguFieldId(int unused, int slot)
 {
-    Battle *b = Battle_Get();
-    Slots *s;
+    Battle *battle = Battle_Get();
+    Slots *slots;
     int i;
-    if (b) {
+    if (battle) {
         int *p;
-        s = ((Slots *)&b->battleId);
+        slots = ((Slots *)&battle->battleId);
         i = 0;
-        p = s->id;
+        p = slots->id;
         for (; i < 4; i++, p++) {
             int id = *p;
             if (id != -1 && i == slot) {

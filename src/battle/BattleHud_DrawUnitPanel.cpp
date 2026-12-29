@@ -96,16 +96,16 @@ extern const char s_hp_no_pc[12], s_hp_no_enm[12], s_hp_gage_pc[12], s_hp_gage_e
     s_mp_gage_pc[12], s_extra_00[12], s_houg_icon_00[12], s_extra_01[12], s_houg_icon_01[12];
 }
 
-inline bool Get(const Flags *f, int q, int r)
+inline bool Get(const Flags *flags, int q, int r)
 {
-    return (f->w[q] & (1 << r)) != 0;
+    return (flags->w[q] & (1 << r)) != 0;
 }
 
-inline bool K1(const BattleUnitView *u, int n, int k)
+inline bool K1(const BattleUnitView *unit, int n, int k)
 {
     int q, r;
     Flag_Split(k, &q, &r);
-    return Get(&((Flags *)u->effects)[n], q, r);
+    return Get(&((Flags *)unit->effects)[n], q, r);
 }
 
 inline int BattleUnitView::Cnt(int k) const
@@ -117,10 +117,10 @@ inline int BattleUnitView::Cnt(int k) const
     return n;
 }
 
-inline void Part(Layout *l, const char *n, Vec4 *p, Tint *c)
+inline void Part(Layout *layout, const char *n, Vec4 *p, Tint *tint)
 {
-    Layout_GetPartPos3(l, Layout_FindPart(l, (int)n), p);
-    *c = Layout_GetPartColorNamed(l, n);
+    Layout_GetPartPos3(layout, Layout_FindPart(layout, (int)n), p);
+    *tint = Layout_GetPartColorNamed(layout, n);
 }
 
 inline int Osc::Val(int up, float lo, float hi) const
@@ -167,16 +167,16 @@ inline void Icon(int side, int a, int tex, int z)
 void BattleHud_DrawUnitPanel(void *sArg, int side)
 {
     S *s = (S *)sArg;
-    BattleView *b = ((BattleView *)Battle_Get());
-    if (!b)
+    BattleView *battle = ((BattleView *)Battle_Get());
+    if (!battle)
         return;
-    BattleUnitView *u = b->Get(side);
-    BattleUnitView *v = u;
+    BattleUnitView *unit = battle->Get(side);
+    BattleUnitView *v = unit;
     Actor *act = 0;
     if (v)
         act = v->actor;
     int z = PZ(s);
-    if (u)
+    if (unit)
         BattleHud_DrawUnitName(v, side, z);
     Vec4 pos;
     Tint c;
@@ -194,7 +194,7 @@ void BattleHud_DrawUnitPanel(void *sArg, int side)
     unsigned int col = c.v;
     if (act)
         val = Chara_GetHp(act);
-    if ((*(Hid *)b->undying).At(side) || (side == 1 && (b->flags & 0x400)))
+    if ((*(Hid *)battle->undying).At(side) || (side == 1 && (battle->flags & 0x400)))
         val = 10000;
     BattleHud_DrawNumber4(val, x, y, col, z, 0x1340016, 12);
     pos.x = pos.y = pos.z = 0.0f;
@@ -212,12 +212,12 @@ void BattleHud_DrawUnitPanel(void *sArg, int side)
     x = (int)fx;
     y = (int)fy;
     float pct = act ? Chara_GetHpPercent(act) : 0.0f;
-    if ((*(Hid *)b->undying).At(side) || (side == 1 && (b->flags & 0x400)))
+    if ((*(Hid *)battle->undying).At(side) || (side == 1 && (battle->flags & 0x400)))
         pct = 100.0f;
     float sub = 0.0f;
     unsigned int glow = 0;
     if (alpha >= 0xFF) {
-        if (u && v->ailmentFlags != 0) {
+        if (unit && v->ailmentFlags != 0) {
             sub = pct;
             glow = Rgb(s->blinkTimer4.Val(s->blinkOn4, 128.0f, 255.0f) & 0xFF, 0xF868CB);
         } else if (pct <= 30.0f) {
@@ -249,7 +249,7 @@ void BattleHud_DrawUnitPanel(void *sArg, int side)
         x = (int)pos.x;
         y = (int)pos.y;
         float gz = g_HudMpDrain;
-        if (gz != 0.0f && b->At(0).mpUsed > 0)
+        if (gz != 0.0f && battle->At(0).mpUsed > 0)
             BattleHud_DrawNumber4(hp, x, y, *(unsigned int *)&c, z, 0x1340016, 12);
         else
             BattleHud_DrawNumber4(hp, x, y, *(unsigned int *)&c, z, 0x1340016, 12);
@@ -283,7 +283,7 @@ void BattleHud_DrawUnitPanel(void *sArg, int side)
     }
     BattleHud_DrawStatusIcons((BattleHud *)s, side);
     int fade = s->Fade(alpha);
-    if (u && (v->kind == CHARA_ARCHER || v->kind == CHARA_ARCHER_3)) {
+    if (unit && (v->kind == CHARA_ARCHER || v->kind == CHARA_ARCHER_3)) {
         int n = v->chargeLevel;
         if (n > 0) {
             int px = Px(side);
@@ -299,12 +299,12 @@ void BattleHud_DrawUnitPanel(void *sArg, int side)
                 Ic(px, 2, Rgb(al, 0xFFFFFF), 0x1F4008B, z);
         }
     }
-    if (u && v->kind == CHARA_SABER && v->foe && ((BattleUnitView *)v->foe)->Any(0x19))
+    if (unit && v->kind == CHARA_SABER && v->foe && ((BattleUnitView *)v->foe)->Any(0x19))
         Icon(side, fade, 0x1F400A6, z);
-    if (u && (v->kind == CHARA_CASTER || v->kind == CHARA_CASTER_3) && v->Any(0x1B))
+    if (unit && (v->kind == CHARA_CASTER || v->kind == CHARA_CASTER_3) && v->Any(0x1B))
         Icon(side, fade, 0x1F400A9, z);
-    if (u && v->foe && ((BattleUnitView *)v->foe)->Is(4) && v->foe->ailmentStacks >= 2)
+    if (unit && v->foe && ((BattleUnitView *)v->foe)->Is(4) && v->foe->ailmentStacks >= 2)
         Icon(side, fade, 0x1F400AA, z);
-    if (u && v->foe && ((BattleUnitView *)v->foe)->Any(0x20))
+    if (unit && v->foe && ((BattleUnitView *)v->foe)->Any(0x20))
         Icon(side, fade, 0x1F400D2, z);
 }

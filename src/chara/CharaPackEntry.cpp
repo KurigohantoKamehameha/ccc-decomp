@@ -128,7 +128,7 @@ typedef struct Link {
 void CharaPackEntry_SetupNpc(CharaPackInfo *info)
 {
     if ((Actor *)info->obj) {
-        Link *l;
+        Link *link;
         ((Actor *)info->obj)->flags |= 0x800140;
         if (g_GameState.flags & GAME_DUNGEON) {
             ((Actor *)info->obj)->flags &= ~0x100;
@@ -138,9 +138,9 @@ void CharaPackEntry_SetupNpc(CharaPackInfo *info)
         if (((Actor *)info->obj)->id == 2)
             ((Actor *)info->obj)->flags &= ~0x100;
         if (((Actor *)info->obj)->linkId != -1) {
-            l = (Link *)AreaShape_FindById(((Actor *)info->obj)->linkId);
-            if (l)
-                l->actor = ((Actor *)info->obj);
+            link = (Link *)AreaShape_FindById(((Actor *)info->obj)->linkId);
+            if (link)
+                link->actor = ((Actor *)info->obj);
         }
         void *slot = (void *)Chara_GetSlot(info->secondaryId);
         memcpy(info->name, slot, 0x20);
@@ -247,14 +247,14 @@ void CharaPackEntry_SetupServant(CharaPackInfo *info)
 {
     if ((((GS *)&g_GameState)->flags & GAME_DUNGEON) || Area_UsesDungeonPaks(((GS *)&g_GameState)->scene)) {
         if ((Actor *)info->obj) {
-            Actor *o = 0;
+            Actor *actor = 0;
             if (info->role == 1)
-                o = Actor_FindByKind(0);
+                actor = Actor_FindByKind(0);
             else if (info->role == 3)
-                o = Actor_FindByKind(2);
-            if (o) {
+                actor = Actor_FindByKind(2);
+            if (actor) {
                 Vec3WA p;
-                float yaw = Actor_GetYaw(o);
+                float yaw = Actor_GetYaw(actor);
                 if (info->role == 1 && (((GS *)&g_GameState)->flags & GAME_RESUME_POSITION) && g_HasResumePoint) {
                     p.x = g_ResumePosX;
                     p.y = D_08B29654;
@@ -262,12 +262,12 @@ void CharaPackEntry_SetupServant(CharaPackInfo *info)
                     g_HasResumePoint = 0;
                     ((GS *)&g_GameState)->flags &= ~GAME_RESUME_POSITION;
                 } else {
-                    Actor_GetPos(o, &p);
+                    Actor_GetPos(actor, &p);
                     p.x -= sinf(yaw) * 1.5f;
                     p.z -= cosf(yaw) * 1.5f;
                 }
-                ((Actor *)info->obj)->leader = o;
-                o->partner = ((Actor *)info->obj);
+                ((Actor *)info->obj)->leader = actor;
+                actor->partner = ((Actor *)info->obj);
                 Actor_SetPosVec((Actor *)info->obj, &p);
                 Actor_SetRotY((Actor *)info->obj, yaw);
                 ((Actor *)info->obj)->flags |= 0x10000;
@@ -292,12 +292,12 @@ void CharaPackEntry_SetupServant(CharaPackInfo *info)
     } else {
         if (((GS *)&g_GameState)->scene == 0x20 || ((GS *)&g_GameState)->scene == 0x21) {
             if ((Actor *)info->obj) {
-                Actor *o = 0;
+                Actor *actor = 0;
                 if (info->role == 1)
-                    o = Actor_FindByKind(0);
-                if (o) {
-                    ((Actor *)info->obj)->leader = o;
-                    o->partner = ((Actor *)info->obj);
+                    actor = Actor_FindByKind(0);
+                if (actor) {
+                    ((Actor *)info->obj)->leader = actor;
+                    actor->partner = ((Actor *)info->obj);
                     ((Actor *)info->obj)->flags |= 0x10000;
                     ((Actor *)info->obj)->footprintDelay = 4;
                 }

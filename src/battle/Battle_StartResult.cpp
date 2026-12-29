@@ -101,9 +101,10 @@ inline bool Sv5(const BattleUnitView &u)
     return u.Id() == CHARA_SABER || u.Id() == CHARA_CASTER || u.Id() == CHARA_ARCHER || u.Id() == CHARA_GILGAMESH;
 }
 
-inline bool Sv4(BattleUnitView *u)
+inline bool Sv4(BattleUnitView *unit)
 {
-    return u->Id() == CHARA_SABER || u->Id() == CHARA_CASTER || u->Id() == CHARA_ARCHER || u->Id() == CHARA_GILGAMESH;
+    return unit->Id() == CHARA_SABER || unit->Id() == CHARA_CASTER || unit->Id() == CHARA_ARCHER ||
+           unit->Id() == CHARA_GILGAMESH;
 }
 
 inline int Clamp(const int &v, const int &lo, const int &hi)
@@ -111,20 +112,20 @@ inline int Clamp(const int &v, const int &lo, const int &hi)
     return v < lo ? lo : hi < v ? hi : v;
 }
 
-inline int Kx(BattleUnitView *u)
+inline int Kx(BattleUnitView *unit)
 {
-    if (u->Id() == CHARA_SABER)
+    if (unit->Id() == CHARA_SABER)
         return 0;
-    if (u->Id() == CHARA_ARCHER)
+    if (unit->Id() == CHARA_ARCHER)
         return 1;
-    if (u->Id() == CHARA_CASTER)
+    if (unit->Id() == CHARA_CASTER)
         return 2;
     return 3;
 }
 
-inline int Kp(Battle *s, BattleUnitView *u)
+inline int Kp(Battle *battle, BattleUnitView *unit)
 {
-    return Chara_GetHpPercent(((int)u->actor)) <= 30.0f ? 2 : 1;
+    return Chara_GetHpPercent(((int)unit->actor)) <= 30.0f ? 2 : 1;
 }
 
 void Battle_StartResult(Battle *battle)
@@ -244,9 +245,9 @@ void Battle_StartResult(Battle *battle)
             ((int *)&g_Save.enemyKills)[m1] = Clamp(((int *)&g_Save.enemyKills)[m1], 0, 255);
         }
         for (int i = 0; i < 4; i++) {
-            BattleUnitView *u = (BattleUnitView *)l.At(i);
-            if (u)
-                u->Ad(u->turnDamage);
+            BattleUnitView *unit = (BattleUnitView *)l.At(i);
+            if (unit)
+                unit->Ad(unit->turnDamage);
         }
         int k;
         if (battle->perfectFlags & 1) {

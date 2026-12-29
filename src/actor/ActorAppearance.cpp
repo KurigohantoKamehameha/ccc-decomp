@@ -34,7 +34,6 @@ extern const double D_089A8078;
 void Gfx_DrawDisc(int, float, Vec3WA *, int, int, int);
 extern int g_FaceShapeNames[4];
 extern int g_FacePartsShapeNames[4];
-extern const char D_089A8264[1];
 extern int __vec_delete(void *, int, int, void *, int, int);
 extern float g_BlinkLeftAngle;
 extern float g_BlinkRightAngle;
@@ -452,9 +451,9 @@ void Actor_UpdateMouth(Actor *actor)
     }
     mouth = actor->mouthTextures.current;
     if (mouth >= 0 && mouth < actor->mouthTextures.count)
-        Model_ReplaceTexture(model, (char *)D_089A8264, (TexRef *)actor->mouthTextures.textures + mouth);
+        Model_ReplaceTexture(model, "mouth", (TexRef *)actor->mouthTextures.textures + mouth);
     else
-        Model_RestoreTexture(model, (char *)D_089A8264);
+        Model_RestoreTexture(model, "mouth");
 }
 
 void Actor_UpdateHiShape(Actor *actor, int shown)
@@ -999,10 +998,10 @@ union Out {
     int v;
 };
 
-inline void Set(Actor *s, int v)
+inline void Set(Actor *actor, int v)
 {
-    s->model.flags |= 0x80;
-    s->model.color = v;
+    actor->model.flags |= 0x80;
+    actor->model.color = v;
 }
 
 void Actor_UpdateTint(Actor *actor)

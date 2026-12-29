@@ -65,12 +65,12 @@ void Battle_PlayTurnVoice(Battle *battle)
         x[i] = -1;
         low[i] = 0;
         kd[i] = -1;
-        BattleUnitView *u = (BattleUnitView *)l.At(i);
-        if (u) {
-            ids[i] = u->kind;
-            x[i] = u->actor->charaId;
-            low[i] = Chara_GetHpPercent(u->actor) >= 50.0f;
-            kd[i] = Chara_GetKind(u->actor);
+        BattleUnitView *unit = (BattleUnitView *)l.At(i);
+        if (unit) {
+            ids[i] = unit->kind;
+            x[i] = unit->actor->charaId;
+            low[i] = Chara_GetHpPercent(unit->actor) >= 50.0f;
+            kd[i] = Chara_GetKind(unit->actor);
         }
     }
     unsigned char pl = Is5(ids[0]);
@@ -120,19 +120,19 @@ void Battle_PlayTurnVoice(Battle *battle)
         battle->voiceFlags |= 8;
     } else if (!battle->turn) {
         if (g.Next() % 3 != 0) {
-            BattleUnitView *u = (BattleUnitView *)l.u[0];
+            BattleUnitView *unit = (BattleUnitView *)l.u[0];
             int vo = -1;
             int k = 0;
-            if (u)
-                k = Actor_CompareLevel(u->actor, l.u[1]->actor);
+            if (unit)
+                k = Actor_CompareLevel(unit->actor, l.u[1]->actor);
             Bt *b = (Bt *)Battle_Get();
             int mode = 0;
             if (b) {
-                W4 *p = &b->costumes;
-                mode = p->v;
+                W4 *costumes = &b->costumes;
+                mode = costumes->v;
             }
-            if (u) {
-                if (Is4(u->kind) && Flag_Get(FLAG_AI_MOTIONS_OFF))
+            if (unit) {
+                if (Is4(unit->kind) && Flag_Get(FLAG_AI_MOTIONS_OFF))
                     vo = -1;
                 else if (ids[0] == 0x11) {
                     if (k == 0 && kd[1] != 1)
@@ -391,8 +391,8 @@ void Battle_PlayTurnVoice(Battle *battle)
                 int t = 0xF;
                 if (low[1])
                     t = 0xE;
-                BattleUnitView *h = (BattleUnitView *)l.u[1];
-                who = (BattleUnitView *)h->master;
+                BattleUnitView *unit = (BattleUnitView *)l.u[1];
+                who = (BattleUnitView *)unit->master;
                 v = t;
             }
         }

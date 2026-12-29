@@ -8,14 +8,6 @@
 #include "game/story_vars.h"
 #include "game/var_funcs.h"
 
-extern "C" {
-extern const char D_08A1FC94[1];
-extern const char D_08A1FCAC[1];
-extern const char D_08A1FCB0[1];
-extern const char D_08A1FCB4[1];
-extern const char D_08A1FCB8[1];
-}
-
 struct R0 {
     int a, id;
     char b, c, d, e;
@@ -135,118 +127,118 @@ void BustTex_BuildFieldPath(char *p, unsigned int size, int kind)
         sprintf(p, (const char *)BustTex_GetPath(0x52), 1);
         break;
     case 11:
-        sprintf(p, D_08A1FC90, BustTex_GetPath(0x81));
+        sprintf(p, "%s", BustTex_GetPath(0x81));
         break;
     case 12:
-        sprintf(p, D_08A1FC90, BustTex_GetPath(0x57));
+        sprintf(p, "%s", BustTex_GetPath(0x57));
         break;
     case 13:
-        sprintf(p, D_08A1FC90, BustTex_GetPath(0x55));
+        sprintf(p, "%s", BustTex_GetPath(0x55));
         break;
     case 14:
-        sprintf(p, D_08A1FC90, BustTex_GetPath(0x77));
+        sprintf(p, "%s", BustTex_GetPath(0x77));
         break;
     case 15:
-        sprintf(p, D_08A1FC90, BustTex_GetPath(0x7E));
+        sprintf(p, "%s", BustTex_GetPath(0x7E));
         break;
     case 16:
-        sprintf(p, D_08A1FC90, BustTex_GetPath(0x7D));
+        sprintf(p, "%s", BustTex_GetPath(0x7D));
         break;
     case 17:
-        sprintf(p, D_08A1FC90, BustTex_GetPath(0x7B));
+        sprintf(p, "%s", BustTex_GetPath(0x7B));
         break;
     case 18:
-        sprintf(p, D_08A1FC90, BustTex_GetPath(0x7C));
+        sprintf(p, "%s", BustTex_GetPath(0x7C));
         break;
     case 19:
-        sprintf(p, D_08A1FC90, BustTex_GetPath(0x72));
+        sprintf(p, "%s", BustTex_GetPath(0x72));
         break;
     case 20:
-        sprintf(p, D_08A1FC90, BustTex_GetPath(0x78));
+        sprintf(p, "%s", BustTex_GetPath(0x78));
         break;
     case 21:
-        sprintf(p, D_08A1FC90, BustTex_GetPath(0x79));
+        sprintf(p, "%s", BustTex_GetPath(0x79));
         break;
     case 22:
-        sprintf(p, D_08A1FC90, BustTex_GetPath(0x82));
+        sprintf(p, "%s", BustTex_GetPath(0x82));
         break;
     case 23:
-        sprintf(p, D_08A1FC90, BustTex_GetPath(0x65));
+        sprintf(p, "%s", BustTex_GetPath(0x65));
         break;
     case 24:
-        sprintf(p, D_08A1FC90, BustTex_GetPath(0x83));
+        sprintf(p, "%s", BustTex_GetPath(0x83));
         break;
     case 25:
-        sprintf(p, D_08A1FC90, BustTex_GetPath(0x60));
+        sprintf(p, "%s", BustTex_GetPath(0x60));
         break;
     case 26:
-        sprintf(p, D_08A1FC90, BustTex_GetPath(0x54));
+        sprintf(p, "%s", BustTex_GetPath(0x54));
         break;
     case 27:
-        sprintf(p, D_08A1FC90, BustTex_GetPath(0x61));
+        sprintf(p, "%s", BustTex_GetPath(0x61));
         break;
     case 28:
-        sprintf(p, D_08A1FC90, BustTex_GetPath(0x5D));
+        sprintf(p, "%s", BustTex_GetPath(0x5D));
         break;
     case 29:
-        sprintf(p, D_08A1FC90, BustTex_GetPath(0x73));
+        sprintf(p, "%s", BustTex_GetPath(0x73));
         break;
     case 30:
-        sprintf(p, D_08A1FC90, BustTex_GetPath(0x74));
+        sprintf(p, "%s", BustTex_GetPath(0x74));
         break;
     case 31:
-        sprintf(p, D_08A1FC90, BustTex_GetPath(0x75));
+        sprintf(p, "%s", BustTex_GetPath(0x75));
         break;
     case 32:
-        sprintf(p, D_08A1FC90, BustTex_GetPath(0x76));
+        sprintf(p, "%s", BustTex_GetPath(0x76));
         break;
     case 33:
-        sprintf(p, D_08A1FC90, BustTex_GetPath(0x80));
+        sprintf(p, "%s", BustTex_GetPath(0x80));
         break;
     case 34:
-        sprintf(p, D_08A1FC90, BustTex_GetPath(0x59));
+        sprintf(p, "%s", BustTex_GetPath(0x59));
         break;
     case 35:
-        sprintf(p, D_08A1FC90, BustTex_GetPath(0x6E));
+        sprintf(p, "%s", BustTex_GetPath(0x6E));
         break;
     case 36:
-        sprintf(p, D_08A1FC90, BustTex_GetPath(0x6B));
+        sprintf(p, "%s", BustTex_GetPath(0x6B));
         break;
     case 37:
-        sprintf(p, D_08A1FC90, BustTex_GetPath(0x6D));
+        sprintf(p, "%s", BustTex_GetPath(0x6D));
         break;
     case 38:
-        sprintf(p, D_08A1FC90, BustTex_GetPath(0x86));
+        sprintf(p, "%s", BustTex_GetPath(0x86));
         break;
     case 39:
-        sprintf(p, D_08A1FC90, BustTex_GetPath(0x6C));
+        sprintf(p, "%s", BustTex_GetPath(0x6C));
         break;
     case 40:
         mode = g_Save.servantId;
         if (mode == 17) {
-            sprintf(p, D_08A1FC94, D_08A1FCAC, g_Save.servantCostume);
+            sprintf(p, "chr/%s/0005_%d.mob.txb", "ner", g_Save.servantCostume);
         } else if (mode == 18) {
-            sprintf(p, D_08A1FC94, D_08A1FCB0, g_Save.servantCostume);
+            sprintf(p, "chr/%s/0005_%d.mob.txb", "emi", g_Save.servantCostume);
         } else if (mode == 19) {
-            sprintf(p, D_08A1FC94, D_08A1FCB4, g_Save.servantCostume);
+            sprintf(p, "chr/%s/0005_%d.mob.txb", "tam", g_Save.servantCostume);
         } else {
-            sprintf(p, D_08A1FC94, D_08A1FCB8, g_Save.servantCostume);
+            sprintf(p, "chr/%s/0005_%d.mob.txb", "gil", g_Save.servantCostume);
         }
     case 41:
         break;
     case 42:
-        sprintf(p, D_08A1FC90, BustTex_GetPath(0x96));
+        sprintf(p, "%s", BustTex_GetPath(0x96));
         break;
     case 43:
-        sprintf(p, D_08A1FC90, BustTex_GetPath(0x99));
+        sprintf(p, "%s", BustTex_GetPath(0x99));
         break;
     case 44:
-        sprintf(p, D_08A1FC90, BustTex_GetPath(0x98));
+        sprintf(p, "%s", BustTex_GetPath(0x98));
         break;
     case 45:
-        sprintf(p, D_08A1FC90, BustTex_GetPath(0x9A));
+        sprintf(p, "%s", BustTex_GetPath(0x9A));
         break;
     case 46:
-        sprintf(p, D_08A1FC90, BustTex_GetPath(0x9C));
+        sprintf(p, "%s", BustTex_GetPath(0x9C));
     }
 }

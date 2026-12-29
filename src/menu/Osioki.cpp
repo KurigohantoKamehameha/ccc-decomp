@@ -1076,9 +1076,9 @@ void Osioki_StartMode(Osioki *osioki, int kind, int modeStep, int b, int c, int 
     osioki->f928 = c;
     switch (kind) {
     case 0: {
-        Layout *l = (Layout *)((char *)&osioki->startLayout);
-        Layout_ClearFlags(l, (unsigned int)g_LayoutHidden);
-        Layout_PlayMotion(l, 15, 0, 0);
+        Layout *layout = (Layout *)((char *)&osioki->startLayout);
+        Layout_ClearFlags(layout, (unsigned int)g_LayoutHidden);
+        Layout_PlayMotion(layout, 15, 0, 0);
         Layout_ShowPartNamed(&osioki->selectLayout, s_bg_00, 0);
         Layout_PlayMotion(&osioki->sgLayout, 5, 0, 0);
         Se_Play(0x224);
@@ -1115,36 +1115,36 @@ void Osioki_StartMode(Osioki *osioki, int kind, int modeStep, int b, int c, int 
         Layout_SetFlags(&osioki->filterLayout, (unsigned int)g_LayoutHidden);
         Layout_SetFlags(&osioki->selectLayout, (unsigned int)g_LayoutHidden);
         Layout_SetFlags(&osioki->cursorLayout, (unsigned int)g_LayoutHidden);
-        Layout *l = (Layout *)((char *)&osioki->charaLayout);
-        Layout_ClearFlags(l, (unsigned int)g_LayoutHidden);
-        Layout_PlayMotion(l, 7, 0, 0);
+        Layout *layout = (Layout *)((char *)&osioki->charaLayout);
+        Layout_ClearFlags(layout, (unsigned int)g_LayoutHidden);
+        Layout_PlayMotion(layout, 7, 0, 0);
         break;
     }
     case 10: {
         Layout_SetFlags(&osioki->filterLayout, (unsigned int)g_LayoutHidden);
         Layout_SetFlags(&osioki->selectLayout, (unsigned int)g_LayoutHidden);
         Layout_SetFlags(&osioki->cursorLayout, (unsigned int)g_LayoutHidden);
-        Layout *l = (Layout *)((char *)&osioki->charaLayout);
-        Layout_ClearFlags(l, (unsigned int)g_LayoutHidden);
-        Layout_PlayMotion(l, 8, 0, 0);
+        Layout *layout = (Layout *)((char *)&osioki->charaLayout);
+        Layout_ClearFlags(layout, (unsigned int)g_LayoutHidden);
+        Layout_PlayMotion(layout, 8, 0, 0);
         break;
     }
     case 11: {
         Layout_SetFlags(&osioki->filterLayout, (unsigned int)g_LayoutHidden);
         Layout_SetFlags(&osioki->selectLayout, (unsigned int)g_LayoutHidden);
         Layout_SetFlags(&osioki->cursorLayout, (unsigned int)g_LayoutHidden);
-        Layout *l = (Layout *)((char *)&osioki->charaLayout);
-        Layout_ClearFlags(l, (unsigned int)g_LayoutHidden);
-        Layout_PlayMotion(l, 16, 0, 0);
+        Layout *layout = (Layout *)((char *)&osioki->charaLayout);
+        Layout_ClearFlags(layout, (unsigned int)g_LayoutHidden);
+        Layout_PlayMotion(layout, 16, 0, 0);
         break;
     }
     case 12: {
         Layout_SetFlags(&osioki->filterLayout, (unsigned int)g_LayoutHidden);
         Layout_SetFlags(&osioki->selectLayout, (unsigned int)g_LayoutHidden);
         Layout_SetFlags(&osioki->cursorLayout, (unsigned int)g_LayoutHidden);
-        Layout *l = (Layout *)((char *)&osioki->charaLayout);
-        Layout_ClearFlags(l, (unsigned int)g_LayoutHidden);
-        Layout_PlayMotion(l, 9, 0, 0);
+        Layout *layout = (Layout *)((char *)&osioki->charaLayout);
+        Layout_ClearFlags(layout, (unsigned int)g_LayoutHidden);
+        Layout_PlayMotion(layout, 9, 0, 0);
         break;
     }
     }

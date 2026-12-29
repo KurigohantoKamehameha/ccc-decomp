@@ -51,10 +51,10 @@ int Layout_IsMotionStop(void *);
 int Pak_PendingCount(void);
 }
 
-inline void Tint3(SgView *s, Layout *d, LayoutColor c)
+inline void Tint3(SgView *s, Layout *layout, LayoutColor c)
 {
     for (int i = 0; i < s->ind.partCount; i++)
-        Layout_OverridePartColor(d, i, c);
+        Layout_OverridePartColor(layout, i, c);
 }
 
 void Sg_UpdateOpen(SgView *menu)
@@ -70,14 +70,14 @@ void Sg_UpdateOpen(SgView *menu)
         SgList_Dtor(&t, 2);
         Layout_Setup(menu->layout, 0x429, 0x429, 0x258, 0, 1);
         Layout_SetLayer(menu->layout, 2);
-        Layout *m = (Layout *)menu->layoutB0;
-        Layout_Setup(m, 0x42A, 0x42A, 0x258, 0, 1);
-        Layout_SetLayer(m, 1);
-        Layout_SetFlags(m, g_LayoutHidden);
-        m = (Layout *)menu->layout110;
-        Layout_Setup(m, 0x42B, 0x42B, 0x258, 0, 1);
-        Layout_SetLayer(m, 1);
-        Layout_SetFlags(m, g_LayoutHidden);
+        Layout *layout = (Layout *)menu->layoutB0;
+        Layout_Setup(layout, 0x42A, 0x42A, 0x258, 0, 1);
+        Layout_SetLayer(layout, 1);
+        Layout_SetFlags(layout, g_LayoutHidden);
+        layout = (Layout *)menu->layout110;
+        Layout_Setup(layout, 0x42B, 0x42B, 0x258, 0, 1);
+        Layout_SetLayer(layout, 1);
+        Layout_SetFlags(layout, g_LayoutHidden);
         Sg_SetupListParts((Sg *)menu);
         Info c = menu->info;
         int v = menu->t.w[0x24 + c.a];

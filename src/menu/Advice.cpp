@@ -61,13 +61,13 @@ void Advice_Unload(Advice *advice)
 bool Advice_Open(void)
 {
     if (!g_Advice) {
-        struct Advice *r = 0;
+        struct Advice *advice = 0;
         struct Advice *p = (struct Advice *)Mem_New(0xD0);
         if (p) {
             Advice_Ctor(p);
-            r = p;
+            advice = p;
         }
-        g_Advice = r;
+        g_Advice = advice;
     }
     return g_Advice != 0;
 }

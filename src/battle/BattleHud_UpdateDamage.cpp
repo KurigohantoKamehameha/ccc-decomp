@@ -6,10 +6,10 @@
 
 extern "C" Pos2W BattleHud_GetMarkerPos(BattleHud *, HudMarker *);
 
-inline void SetPos(Layout *l, const Pos2W &v)
+inline void SetPos(Layout *layout, const Pos2W &v)
 {
-    Pos2W *d = (Pos2W *)&l->pos;
-    *d = v;
+    Pos2W *pos = (Pos2W *)&layout->pos;
+    *pos = v;
 }
 
 void BattleHud_UpdateDamage(BattleHud *hud)

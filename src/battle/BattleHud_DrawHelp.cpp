@@ -56,11 +56,11 @@ inline int Digits(int n)
 
 void BattleHud_DrawHelp(void)
 {
-    Battle *b = 0;
-    b = Battle_Get();
-    if (!b)
+    Battle *battle = 0;
+    battle = Battle_Get();
+    if (!battle)
         return;
-    Hud *s = ((Hud *)b->hud);
+    Hud *s = ((Hud *)battle->hud);
     if (!s)
         return;
     Layout *l480 = (Layout *)s->l480;
@@ -117,8 +117,8 @@ void BattleHud_DrawHelp(void)
                 c.a = 255;
         }
         int z = g_BattleHelpSide;
-        LocalSurface *f = &s->surf[z];
-        f->col.word = c.word;
+        LocalSurface *surface = &s->surf[z];
+        surface->col.word = c.word;
         s->surf[z].Draw();
     }
     switch (s->msg.frame) {

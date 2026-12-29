@@ -82,9 +82,9 @@ void InfoMatrix_SetTabImages(InfoMatrixView *);
 int InfoMatrix_GetCurrentText(InfoMatrixView *);
 }
 
-inline int Txt(InfoMatrixView *s, int k, const Sel *t)
+inline int Txt(InfoMatrixView *infoMatrix, int k, const Sel *t)
 {
-    return InfoMatrix_GetText(s, k, s->tab, t->c);
+    return InfoMatrix_GetText(infoMatrix, k, infoMatrix->tab, t->c);
 }
 
 inline int InfoMatrixView::Txt(int k, const Sel *t)

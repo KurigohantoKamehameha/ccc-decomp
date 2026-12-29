@@ -401,9 +401,9 @@ inline void Rp(Pos3W *o, const Pos3W &a, const Pos3W &ax, float g)
     Vec3_RotateAxis(o, &a, &ax, g);
 }
 
-inline void Bone(GetEffectMatrixBattleUnitView *u, int b, M4 *m)
+inline void Bone(GetEffectMatrixBattleUnitView *unit, int b, M4 *m)
 {
-    Model_GetWorldMatrixById((Model *)(((char *)u->actor) + 0x3F0), b, m);
+    Model_GetWorldMatrixById((Model *)(((char *)unit->actor) + 0x3F0), b, m);
 }
 
 inline void Mh2(Pos3W &o, const Pos3W &a, float k)
@@ -552,8 +552,8 @@ M4 BattleUnit_GetEffectMatrix(GetEffectMatrixBattleUnitView *unit, int kind, Pos
             Bone(unit, 0x384, &m);
         Pos3W c, f, q;
         M4 m2 = g_IdentityMatrix;
-        GetEffectMatrixBattleUnitView *o = (GetEffectMatrixBattleUnitView *)unit->foe;
-        if (Chara_GetKind(o->actor) != 2)
+        GetEffectMatrixBattleUnitView *getEffectMatrixBattleUnit = (GetEffectMatrixBattleUnitView *)unit->foe;
+        if (Chara_GetKind(getEffectMatrixBattleUnit->actor) != 2)
             Bone((GetEffectMatrixBattleUnitView *)unit->foe, 2, &m2);
         else
             Bone((GetEffectMatrixBattleUnitView *)unit->foe, 0x384, &m2);
@@ -790,11 +790,11 @@ struct BattleUnitView : BattleUnit {
     }
 };
 
-inline bool Has(Group *g, int i, int id)
+inline bool Has(Group *group, int i, int id)
 {
     int word, bit;
     Flag_Split(id, &word, &bit);
-    return (g[i].flags[word] & (1 << bit)) != 0;
+    return (group[i].flags[word] & (1 << bit)) != 0;
 }
 
 int BattleUnit_GetEffects(BattleUnit *unit, int *turns, int *vals, int mode, int id)
@@ -862,27 +862,27 @@ struct Units {
     }
 };
 
-inline bool HasAt(Group *g, int i, int j)
+inline bool HasAt(Group *group, int i, int j)
 {
     int word, bit;
     Flag_Split(j, &word, &bit);
-    return (g[i].flags[word] & (1 << bit)) != 0;
+    return (group[i].flags[word] & (1 << bit)) != 0;
 }
 
-inline bool Has0(Group *g, int j)
+inline bool Has0(Group *group, int j)
 {
     int word, bit;
     Flag_Split(j, &word, &bit);
-    unsigned int *p = &g->flags[word];
+    unsigned int *p = &group->flags[word];
     int b = bit;
     return (*p & (1 << b)) != 0;
 }
 
-inline bool AnyAt(Group *g, int j)
+inline bool AnyAt(Group *group, int j)
 {
     int n = 0;
     for (int i = 0; i < 7; i++)
-        if (HasAt(g, i, j))
+        if (HasAt(group, i, j))
             n++;
     return n > 0;
 }
@@ -892,16 +892,16 @@ inline int Clamp(const int &v, const int &lo, const int &hi)
     return v < lo ? lo : hi < v ? hi : v;
 }
 
-inline bool Bit(BattleUnit *u, unsigned int m)
+inline bool Bit(BattleUnit *unit, unsigned int m)
 {
-    return (u->ailmentFlags & m) != 0;
+    return (unit->ailmentFlags & m) != 0;
 }
 
-inline BattleUnit *At(Units *p, int i)
+inline BattleUnit *At(Units *units, int i)
 {
     if (i < 0 || i >= 4)
         return 0;
-    return p->u[i];
+    return units->u[i];
 }
 
 inline BattleUnit *AtP(BattleUnit **p, int i)
@@ -914,24 +914,24 @@ inline float Boost(int n)
     return ((float)(n * n) + 100.0f) / 100.0f;
 }
 
-inline int Resist(BattleUnit *u, int k)
+inline int Resist(BattleUnit *unit, int k)
 {
     int r = 0;
     switch (k) {
     case 1:
-        r = Chara_GetAilmentResist(u->actor);
+        r = Chara_GetAilmentResist(unit->actor);
         break;
     case 2:
-        r = Chara_GetEffectResist2(u->actor);
+        r = Chara_GetEffectResist2(unit->actor);
         break;
     case 3:
-        r = Chara_GetEffectResist3(u->actor);
+        r = Chara_GetEffectResist3(unit->actor);
         break;
     case 4:
-        r = Chara_GetEffectResist4(u->actor);
+        r = Chara_GetEffectResist4(unit->actor);
         break;
     case 5: {
-        int x = Chara_GetEffectResist5(u->actor);
+        int x = Chara_GetEffectResist5(unit->actor);
         if (x == 1)
             r = 0;
         else
@@ -946,10 +946,10 @@ int BattleUnit_TryAddEffect(
     BattleUnit *unit, int kind, int power, int cmd, int a4, int turns, int a6, int side, bool snd)
 {
     if (kind > 0 || kind < 0x3A) {
-        Battle *b = Battle_Get();
-        if (b && Chara_GetKind(unit->actor)) {
+        Battle *battle = Battle_Get();
+        if (battle && Chara_GetKind(unit->actor)) {
             int pct = 0, grp = 0, res = 0, stat = 0;
-            BattleUnit *t = AtP((*(Units *)b->units).u, side);
+            BattleUnit *t = AtP((*(Units *)battle->units).u, side);
             bool immune = false;
             switch (kind) {
             case 0x34:
@@ -1001,7 +1001,7 @@ int BattleUnit_TryAddEffect(
             case 6:
             case 7:
             case 8:
-                if (BattleCmd_MatchesFilter(cmd, (*(Cmds *)b->side).Get(unit->side, b->actionIdx))) {
+                if (BattleCmd_MatchesFilter(cmd, (*(Cmds *)battle->side).Get(unit->side, battle->actionIdx))) {
                     pct = power;
                     grp = 2;
                     stat = 1;
@@ -1009,7 +1009,7 @@ int BattleUnit_TryAddEffect(
                     immune = true;
                 break;
             case 9:
-                if (BattleCmd_MatchesFilter(cmd, (*(Cmds *)b->side).Get(unit->side, b->actionIdx))) {
+                if (BattleCmd_MatchesFilter(cmd, (*(Cmds *)battle->side).Get(unit->side, battle->actionIdx))) {
                     if (unit->stunTurns > 0)
                         immune = true;
                     else if (unit->stunTurns < turns) {
@@ -1062,7 +1062,7 @@ int BattleUnit_TryAddEffect(
             case 0x12:
             case 0x13:
             case 0x16:
-                if (BattleCmd_MatchesFilter(cmd, (*(Cmds *)b->side).Get(unit->side, b->actionIdx))) {
+                if (BattleCmd_MatchesFilter(cmd, (*(Cmds *)battle->side).Get(unit->side, battle->actionIdx))) {
                     pct = power;
                     grp = 4;
                     stat = 1;

@@ -2,7 +2,6 @@
 #include "game/power_funcs.h"
 #include "game/debug_globals.h"
 
-extern "C" char D_089BE758[];
 extern "C" int sceKernelCreateCallback(const char *, int (*)(int, int, void *), void *);
 extern "C" int scePowerRegisterCallback(int, int);
 extern "C" int D_08A29A18;
@@ -10,7 +9,7 @@ extern "C" int D_08A29A1C;
 
 int Power_RegisterCallback(void)
 {
-    D_08A29A18 = sceKernelCreateCallback(D_089BE758, Debug_CallPrintHook, 0);
+    D_08A29A18 = sceKernelCreateCallback("powerProc", Debug_CallPrintHook, 0);
     if (D_08A29A18 <= 0)
         return 0;
     D_08A29A1C = scePowerRegisterCallback(-1, D_08A29A18);

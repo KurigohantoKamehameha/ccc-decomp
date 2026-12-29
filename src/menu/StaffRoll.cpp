@@ -33,13 +33,13 @@ extern char s_interface_staffroll_staffroll_dat[1], s_interface_staffroll_staffr
 bool StaffRoll_Open(void)
 {
     if (!g_StaffRoll) {
-        struct StaffRoll *r = 0;
+        struct StaffRoll *staffRoll = 0;
         struct StaffRoll *p = (struct StaffRoll *)Mem_New(0x150);
         if (p) {
             StaffRoll_Ctor(p);
-            r = p;
+            staffRoll = p;
         }
-        g_StaffRoll = r;
+        g_StaffRoll = staffRoll;
     }
     return g_StaffRoll != 0;
 }
@@ -125,18 +125,18 @@ void StaffRoll_Dtor(StaffRoll *roll, int f)
 void StaffRoll_UpdateMain(StaffRoll *roll)
 {
     unsigned int step;
-    Layout *a = &roll->layout;
-    int ready = Layout_IsMotionStop(a);
-    Layout *b = &roll->layoutB0;
-    if (ready && Layout_IsMotionStop(b)) {
+    Layout *layout = &roll->layout;
+    int ready = Layout_IsMotionStop(layout);
+    Layout *layoutB0 = &roll->layoutB0;
+    if (ready && Layout_IsMotionStop(layoutB0)) {
         step = ++roll->page;
         if (step >= 3)
             StaffRoll_SetState(&roll->state, StaffRoll_Unload_method, 0);
         else {
-            Layout_PlayMotion(a, g_StaffRollMotionsA[step], 1, 0);
-            Layout_PlayMotion(b, roll->page[g_StaffRollMotionsB], 1, 0);
-            Layout_SetImageBank(a, g_StaffRollTexBanks[roll->page]);
-            Layout_SetImageBank(b, g_StaffRollTexBanks[roll->page]);
+            Layout_PlayMotion(layout, g_StaffRollMotionsA[step], 1, 0);
+            Layout_PlayMotion(layoutB0, roll->page[g_StaffRollMotionsB], 1, 0);
+            Layout_SetImageBank(layout, g_StaffRollTexBanks[roll->page]);
+            Layout_SetImageBank(layoutB0, g_StaffRollTexBanks[roll->page]);
         }
     }
 }

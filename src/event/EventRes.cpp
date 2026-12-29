@@ -50,7 +50,6 @@
 extern "C" {
 extern void *__vec_new(void *, int, int, void *);
 extern int __vec_delete(int, int, int, void *, int, int);
-extern char D_089BD6F8[1];
 }
 
 EventRes *EventRes_Ctor(EventRes *eventRes)
@@ -113,7 +112,7 @@ void EventRes_RequestPak(EventRes *eventRes, const char *name, int value, unsign
     int i, j;
     memset(buf, 0, 0xFF);
     memcpy(buf, name, strlen(name));
-    sprintf(buf, D_089BD6F8, name);
+    sprintf(buf, "pack/%s", name);
     for (i = 0; i < 15; i++) {
         if (strcmp(buf, eventRes->files[i].name) == 0 || strcmp(buf, eventRes->files2[i].name) == 0)
             return;
@@ -164,14 +163,14 @@ void EventRes_ReleasePaks(EventRes *eventRes)
     for (m = 0; m < 15; m++) {
         if (strlen(eventRes->files2[m].name)) {
             memset(p1, 0, 0xFF);
-            sprintf(p1, D_089BD700, eventRes->files2[m].name);
+            sprintf(p1, "%s.pak", eventRes->files2[m].name);
             Pak_ReleaseByName((int)p1);
             Pak_Release((int)p1);
             EventRes_ClearName(eventRes, (EventFile *)eventRes->files2[m].name);
         }
         if (strlen(eventRes->files[m].name)) {
             memset(p2, 0, 0xFF);
-            sprintf(p2, D_089BD700, eventRes->files[m].name);
+            sprintf(p2, "%s.pak", eventRes->files[m].name);
             Pak_ReleaseByName((int)p2);
             Pak_Release((int)p2);
             EventRes_ClearName(eventRes, (EventFile *)eventRes->files[m].name);
@@ -186,14 +185,14 @@ void EventRes_ReleaseAllPaks(EventRes *eventRes)
     for (i = 0; i < 15; i++) {
         if (strlen(eventRes->files2[i].name)) {
             memset(p1, 0, 0xFF);
-            sprintf(p1, D_089BD700, eventRes->files2[i].name);
+            sprintf(p1, "%s.pak", eventRes->files2[i].name);
             Pak_ReleaseByName((int)p1);
             Pak_Release((int)p1);
             EventRes_ClearName(eventRes, (EventFile *)eventRes->files2[i].name);
         }
         if (strlen(eventRes->files[i].name)) {
             memset(p2, 0, 0xFF);
-            sprintf(p2, D_089BD700, eventRes->files[i].name);
+            sprintf(p2, "%s.pak", eventRes->files[i].name);
             Pak_ReleaseByName((int)p2);
             Pak_Release((int)p2);
             EventRes_ClearName(eventRes, (EventFile *)eventRes->files[i].name);
@@ -210,7 +209,7 @@ void EventRes_ReleasePakById(EventRes *eventRes, int id)
             if (eventRes->files2[i].id != id)
                 continue;
             memset(p1, 0, 0xFF);
-            sprintf(p1, D_089BD700, eventRes->files2[i].name);
+            sprintf(p1, "%s.pak", eventRes->files2[i].name);
             Pak_ReleaseByName((int)p1);
             Pak_Release((int)p1);
             EventRes_ClearName(eventRes, (EventFile *)eventRes->files2[i].name);
@@ -219,7 +218,7 @@ void EventRes_ReleasePakById(EventRes *eventRes, int id)
             if (eventRes->files[i].id != id)
                 continue;
             memset(p2, 0, 0xFF);
-            sprintf(p2, D_089BD700, eventRes->files[i].name);
+            sprintf(p2, "%s.pak", eventRes->files[i].name);
             Pak_ReleaseByName((int)p2);
             Pak_Release((int)p2);
             EventRes_ClearName(eventRes, (EventFile *)eventRes->files[i].name);
@@ -371,14 +370,14 @@ void EventRes_ReplacePak(EventRes *eventRes, const char *name)
     }
 }
 
-void EventRes_AddPak(EventRes *eventRes, EventLoadList *eventLoadList, int b)
+void EventRes_AddPak(EventRes *eventRes, EventLoadList *list, int b)
 {
     int i;
     int n = eventRes->pakCount;
     if (n < 15) {
         for (i = 0; i < 15; i++) {
             if (eventRes->paks[i].handle == 0) {
-                eventRes->paks[i].handle = (int)eventLoadList;
+                eventRes->paks[i].handle = (int)list;
                 eventRes->paks[i].id = b;
                 eventRes->pakCount = n + 1;
                 break;
@@ -581,7 +580,7 @@ int EventRes_CopyName(EventRes *eventRes, EventFile *eventFile, EventFile *event
 void EventRes_SetName(void *owner, EventFile *entry, const char *name, unsigned char type, int value)
 {
     memset(entry->name, 0, sizeof(entry->name));
-    sprintf(entry->name, D_089BD720, name);
+    sprintf(entry->name, "%s", name);
     entry->deferred = type;
     entry->id = value;
 }
@@ -777,13 +776,13 @@ int EventRes_RefreshCharaPaks(EventRes *eventRes, int arg)
         if (k < 6 || k >= 9)
             continue;
         if (g_Save.chosenServantId == CHARA_SABER)
-            sprintf(buf, D_089BD724, k, arg);
+            sprintf(buf, "ev_d_ner_%04d_%02d", k, arg);
         else if (g_Save.chosenServantId == CHARA_ARCHER)
-            sprintf(buf, D_089BD738, k, arg);
+            sprintf(buf, "ev_d_emi_%04d_%02d", k, arg);
         else if (g_Save.chosenServantId == CHARA_CASTER)
-            sprintf(buf, D_089BD74C, k, arg);
+            sprintf(buf, "ev_d_tam_%04d_%02d", k, arg);
         else
-            sprintf(buf, D_089BD760, k, arg);
+            sprintf(buf, "ev_d_gil_%04d_%02d", k, arg);
         if (EventRes_HasPakId(eventRes, v))
             continue;
         found = 1;
@@ -870,10 +869,10 @@ inline void Del(Task *&p)
     }
 }
 
-inline void Del2(Task *p)
+inline void Del2(Task *task)
 {
-    if (p)
-        delete p;
+    if (task)
+        delete task;
 }
 
 void EventRes_ReleaseAll(EventRes *eventRes, unsigned char ev)

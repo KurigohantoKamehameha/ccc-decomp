@@ -25,9 +25,9 @@ inline void Play(int id, bool ch)
     Sound_PlaySeIndex((Sound *)g_Sound, id, ch, 0, 0x7F, 0x40);
 }
 
-inline void AddMp(Battle *b, int i, int d)
+inline void AddMp(Battle *battle, int i, int d)
 {
-    b->side[i].mpUsed += d;
+    battle->side[i].mpUsed += d;
 }
 
 inline bool Trig(int v)

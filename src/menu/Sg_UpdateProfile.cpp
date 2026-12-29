@@ -99,23 +99,23 @@ inline int Current(Sg *s)
     return r;
 }
 
-inline void FreePool(Pool *p)
+inline void FreePool(Pool *pool)
 {
     for (int i = 4; i >= 0; i--) {
-        File_Free((void *)p->texts[i]);
-        p->texts[i] = 0;
-        p->textSizes[i] = 0;
+        File_Free((void *)pool->texts[i]);
+        pool->texts[i] = 0;
+        pool->textSizes[i] = 0;
     }
-    if (p->lines) {
-        File_Free((void *)p->lines);
-        p->lines = 0;
-        p->linesSize = 0;
+    if (pool->lines) {
+        File_Free((void *)pool->lines);
+        pool->lines = 0;
+        pool->linesSize = 0;
     }
 }
 
-inline void Voice(Sound *p, int v, int a, bool b, int c, int d)
+inline void Voice(Sound *sound, int v, int a, bool b, int c, int d)
 {
-    Sound_PlayVoice((Sound *)p, v, a, b, c, d);
+    Sound_PlayVoice((Sound *)sound, v, a, b, c, d);
 }
 
 inline void Help(Q &q, signed char n)
@@ -153,7 +153,7 @@ void Sg_UpdateProfile(Sg *sg, int arg1)
         if (lv > 0)
             Layout_ShowPartNamed(&sg->profileLayout, s_sg01_b, 0);
     }
-    Layout *l;
+    Layout *layout;
     switch (sg->state) {
     case 0:
         if (MenuInput_IsCrossPressed(1)) {
@@ -323,10 +323,10 @@ void Sg_UpdateProfile(Sg *sg, int arg1)
         break;
     case 7: {
         {
-            Layout *l = &sg->layoutB0;
-            int e = Layout_IsMotionStop(l);
+            Layout *layout = &sg->layoutB0;
+            int e = Layout_IsMotionStop(layout);
             if (e) {
-                Layout_SetFlags(l, (const char *)g_LayoutHidden);
+                Layout_SetFlags(layout, (const char *)g_LayoutHidden);
                 Sg_SetPhase((ScreenState *)sg->seq, 0);
                 int v = sg->savedVoice;
                 if (v >= 0)

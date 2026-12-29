@@ -5,7 +5,8 @@
 int CharaModelPak_ArrayNew(int p0)
 {
     int r0 = (int)Heap_Get(0x3);
-    int r1 = (int)Heap_NewOrFail((void *)r0, p0, 0x25, 0x10, (const char *)(&D_089BE4A0), 0x9D);
+    int r1 = (int)Heap_NewOrFail(
+        (void *)r0, p0, 0x25, 0x10, (const char *)("p:/Game2/Fate/Fate//IePSPlib/System/IePSPMemory.h"), 0x9D);
     return r1;
 }
 

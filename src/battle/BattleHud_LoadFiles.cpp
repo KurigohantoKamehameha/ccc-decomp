@@ -51,8 +51,8 @@ void BattleHud_LoadFiles(BattleHud *hud)
     TexBank_Load((char *)s_battle_interface_btl_menu_txb, 0x1F4, 0);
     TexBank_Load((char *)s_battle_interface_matrix_dir_02_txb, 0x1F9, 0);
     FileBuf_Load((FileRef *)hud->text, (int)s_battle_interface_btl_msg_bin);
-    Battle *b = Battle_Get();
-    if (b && b->turnLimit > 0) {
+    Battle *battle = Battle_Get();
+    if (battle && battle->turnLimit > 0) {
         LayoutRes_Load(s_battle_interface_btl_warning_00_dat, 0x7D8, 1);
         TexBank_Load((char *)s_battle_interface_btl_warning_00_txb, 0x1F6, 0);
     }
@@ -93,12 +93,12 @@ void BattleHud_LoadFiles(BattleHud *hud)
     Layout_ShowPartNamed(&hud->helpLayout, s_chain_enm, false);
     Layout_ShowPartNamed(&hud->helpLayout, s_chain_no_enm, false);
     for (int xi = 0; xi < 2; xi++) {
-        Surface *p = (Surface *)&hud->damageSurfaces[xi];
-        p->priority = 7;
-        p->enabled = 1;
-        Surface_SetResource(p, 0x1F40096);
+        Surface *surface = (Surface *)&hud->damageSurfaces[xi];
+        surface->priority = 7;
+        surface->enabled = 1;
+        Surface_SetResource(surface, 0x1F40096);
     }
-    if (b && b->turnLimit > 0) {
+    if (battle && battle->turnLimit > 0) {
         Layout_Setup(&hud->turnLimitLayout, 0x7D8, 0x7D0, 0x1F6, 1, 1);
         Layout_SetPriority(&hud->turnLimitLayout, 13);
         Layout_PlayMotion(&hud->turnLimitLayout, 9, 1, 0);

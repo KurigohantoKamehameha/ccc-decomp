@@ -20,8 +20,6 @@
 #include "game/tex_bank_funcs.h"
 
 extern "C" {
-extern char D_08A210E0[];
-extern char D_08A210F0[];
 extern char s_interface_gameover_gov_00_txb[1], s_interface_gameover_gov_00_dat[1],
     s_interface_gameover_gov_loop_00_dat[1], s_interface_gameover_gov_mot_mob[1], s_interface_gameover_gov_bin[1],
     s_cgr_01[1], s_cgr_02[1], s_csr_00[1];
@@ -174,13 +172,13 @@ void GameOver_SetupLayout(int param_1)
 bool GameOver_Create(void)
 {
     if (!g_GameOver) {
-        struct GameOverScene *r = 0;
+        struct GameOverScene *gameOver = 0;
         struct GameOverScene *p = (struct GameOverScene *)Mem_New(0x48);
         if (p) {
             GameOverScene_Ctor(p);
-            r = p;
+            gameOver = p;
         }
-        g_GameOver = r;
+        g_GameOver = gameOver;
     }
     return g_GameOver != 0;
 }
@@ -235,7 +233,7 @@ void GameOver_Draw(void)
 
 void GameOver_RequestPack(void)
 {
-    Pak_Request((const char *)(&D_08A210E0), 0, -1, 0, 0);
+    Pak_Request((const char *)("pack/gameover"), 0, -1, 0, 0);
 }
 
 int GameOver_LoadIfReady(void *arg0)
@@ -251,7 +249,7 @@ int GameOver_LoadIfReady(void *arg0)
 void GameOver_ReleasePack(void)
 {
     GameOver_Unload();
-    Pak_Release((int)(&D_08A210F0));
+    Pak_Release((int)("pack/gameover.pak"));
 }
 
 int GameOver_IsReleased(void *arg0)
