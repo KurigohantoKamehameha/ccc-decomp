@@ -1,6 +1,7 @@
 #ifndef GAME_BATTLE_UNIT_H
 #define GAME_BATTLE_UNIT_H
 
+#include "game/action.h"
 #include "game/vec.h"
 
 #ifndef UNIT_LIST
@@ -183,25 +184,7 @@ typedef struct BattleUnit {
     unsigned char skillHitMode;
     char pad1292[0xE];
     int houguUses;
-    unsigned char supportPreview;
-    char pad12A5[0x3];
-    int supportKind;
-    int supportCategory;
-    int supportItem;
-    int supportSkill;
-    int supportHp;
-    int supportMp;
-    int supportReduction;
-    unsigned char supportRecovery;
-    char pad12C5[0x3];
-    int supportEffect0;
-    int supportEffect1;
-    int supportEffect2;
-    int supportEffect3;
-    int supportEffect4;
-    int supportEffect5;
-    float supportResistance;
-    int supportDefense;
+    Action support;
     int pending;
     int camBank;
     int houguPack;

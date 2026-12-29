@@ -1,3 +1,4 @@
+#include "game/actor_flags.h"
 #include "game/my_room.h"
 #include "game/actor_funcs.h"
 #include "game/chara_ids.h"
@@ -1053,10 +1054,10 @@ void MyRoom_SetViewerActive(MyRoom *myRoom, unsigned char on)
         ScreenFilter_SetEnabled(0);
         actor = Actor_FindById(g_Save.playerId);
         if (actor != 0)
-            actor->stateFlags &= ~0x54000;
+            actor->stateFlags &= ~(ACTOR_STATE_DISABLED | ACTOR_STATE_INVISIBLE | ACTOR_STATE_SHAPE_DISABLED);
         actor = Actor_FindById(g_Save.servantId);
         if (actor != 0)
-            actor->stateFlags |= 0x54000;
+            actor->stateFlags |= ACTOR_STATE_DISABLED | ACTOR_STATE_INVISIBLE | ACTOR_STATE_SHAPE_DISABLED;
         myRoom->viewerActive = 1;
         if (prev != myRoom->viewerActive)
             FieldObj_PushDrawFlags(1);
@@ -1064,10 +1065,10 @@ void MyRoom_SetViewerActive(MyRoom *myRoom, unsigned char on)
         ScreenFilter_SetEnabled(1);
         actor = Actor_FindById(g_Save.playerId);
         if (actor != 0)
-            actor->stateFlags |= 0x54000;
+            actor->stateFlags |= ACTOR_STATE_DISABLED | ACTOR_STATE_INVISIBLE | ACTOR_STATE_SHAPE_DISABLED;
         actor = Actor_FindById(g_Save.servantId);
         if (actor != 0)
-            actor->stateFlags &= ~0x54000;
+            actor->stateFlags &= ~(ACTOR_STATE_DISABLED | ACTOR_STATE_INVISIBLE | ACTOR_STATE_SHAPE_DISABLED);
         myRoom->viewerActive = 0;
         if (prev != myRoom->viewerActive)
             FieldObj_PopDrawFlags();

@@ -54,10 +54,10 @@ struct BattleView : Battle {
     void Act(int t, int a, int b, int c)
     {
         int k = actionIdx;
-        side[0].supportKind = t;
-        side[0].supportCategory = a;
-        side[0].supportItem = b;
-        side[0].supportSkill = c;
+        side[0].support.kind = t;
+        side[0].support.category = a;
+        side[0].support.item = b;
+        side[0].support.skill = c;
         side[0].supportAction = k;
     }
 

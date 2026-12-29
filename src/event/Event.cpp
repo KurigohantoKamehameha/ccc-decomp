@@ -1,3 +1,5 @@
+#include "game/actor_flags.h"
+#include "game/field_scene.h"
 #include "game/event.h"
 #include "game/actor.h"
 #include "game/actor_funcs.h"
@@ -116,7 +118,7 @@ void Event_Update(Event *event)
         Script *script;
         if (g_GameState.pauseMode)
             break;
-        if (Field_HasFlag(0x80))
+        if (Field_HasFlag(FIELD_BACKLOG_OPEN))
             break;
         if (g_GameState.flags & 0x20000000)
             break;
@@ -698,7 +700,7 @@ void Event_ShowActors(int *o)
     for (i = 0; i < ((O *)o)->n; i++) {
         if (((O *)o)->ids[i].v >= 0) {
             Actor *actor = Actor_FindByKind(((O *)o)->ids[i].v);
-            actor->stateFlags = actor->stateFlags & ~0x4000;
+            actor->stateFlags = actor->stateFlags & ~ACTOR_STATE_DISABLED;
         }
         ((O *)o)->ids[i] = H();
     }

@@ -1,3 +1,6 @@
+#include "game/field_scene.h"
+#include "game/angle.h"
+#include "game/actor_kinds.h"
 #include "game/actor.h"
 #include "game/action_funcs.h"
 #include "game/actor_actions.h"
@@ -63,12 +66,11 @@ extern Mat4 Actor_GetWorldMatrix(Actor *);
 extern const char *g_AnkleShapeName[1];
 extern const char *g_AnkleShapeNames[2];
 extern const double g_PathTurnEpsilon;
-extern void Action_GetTargets(int *, int *, int *);
 }
 
 void Actor_MakePartner(const char *name)
 {
-    Actor *player = Actor_FindByKind(0);
+    Actor *player = Actor_FindByKind(ACTOR_KIND_PLAYER);
     Actor *actor = Actor_FindByName(name);
     if (player && actor) {
         Actor *previous;
@@ -87,7 +89,7 @@ void Actor_MakePartner(const char *name)
         }
         player->partner = actor;
         actor->leader = player;
-        actor->kind = 1;
+        actor->kind = ACTOR_KIND_SERVANT;
         f = actor->flags | (ACTOR_ALWAYS_ACTIVE | ACTOR_IS_PARTNER);
         actor->flags = f;
         if (f & 0x40000) {
@@ -536,7 +538,7 @@ int Actor_TurnTowardPosition(Actor *actor, const AnyVec3 *target, float speed)
     facing = delta;
     float direction = sceVfpuScalarAtan2(facing.x, facing.z);
     float angle = Angle_AbsDiffRad(direction, yaw);
-    speed *= 0.01745329252f;
+    speed *= DEG_TO_RAD;
     actor->turnSpeed = speed;
     actor->moveTime = fabs(angle) / speed;
     if (angle < 0.0f)
@@ -556,7 +558,7 @@ int Actor_TurnToRad(Actor *actor, float direction, float speed)
 {
     float yaw = Actor_GetYaw(actor);
     float angle = Angle_AbsDiffRad(direction, yaw);
-    speed *= 0.01745329252f;
+    speed *= DEG_TO_RAD;
     actor->turnSpeed = speed;
     actor->moveTime = fabs(angle) / speed;
     if (angle < 0.0f)
@@ -575,9 +577,9 @@ int Actor_TurnToRad(Actor *actor, float direction, float speed)
 int Actor_TurnToDeg(Actor *actor, float direction, float speed)
 {
     float yaw = Actor_GetYaw(actor);
-    direction *= 0.01745329252f;
+    direction *= DEG_TO_RAD;
     float angle = Angle_AbsDiffRad(direction, yaw);
-    speed *= 0.01745329252f;
+    speed *= DEG_TO_RAD;
     actor->turnSpeed = speed;
     actor->moveTime = fabs(angle) / speed;
     if (angle < 0.0f)
@@ -1100,10 +1102,10 @@ void Actor_SpawnFootprints(Actor *actor, int air, unsigned char step)
         return;
     if ((g_GameState.flags & GAME_DUNGEON) && Chara_GetKind(actor) == 2)
         return;
-    if (!Event_IsActive() && actor->kind >= 4)
+    if (!Event_IsActive() && actor->kind >= ACTOR_KIND_OTHER)
         visible = false;
     Actor_GetPos(actor, &pos);
-    if (Field_HasFlag(0x200))
+    if (Field_HasFlag(FIELD_SHADOWS_ON_TOP))
         allowed = false;
     if (!BgField_CheckCurrentWalkable(&pos))
         blocked = LeavesFootprints(&g_GameState);
@@ -1349,32 +1351,32 @@ void Actor_SetMotionBlend(Actor *actor, float blend)
     actor->stateFlags = (actor->stateFlags | ACTOR_STATE_CUSTOM_BLEND);
 }
 
-void Actor_ApplyFieldEffect(Actor *arg)
+void Actor_ApplyFieldEffect(Action *action)
 {
-    Actor *player = Actor_FindByKind(0);
-    Actor *partner = Actor_FindByKind(1);
-    Actor *target[2];
-    int x, y, i;
-    target[0] = target[1] = 0;
-    Action_GetTargets(&arg->f4, &x, &y);
-    switch (y) {
+    Actor *player = Actor_FindByKind(ACTOR_KIND_PLAYER);
+    Actor *partner = Actor_FindByKind(ACTOR_KIND_SERVANT);
+    Actor *targets[2];
+    int targetKind, target, i;
+    targets[0] = targets[1] = 0;
+    Action_GetTargets(action->source, &targetKind, &target);
+    switch (target) {
     case 0:
-        target[0] = player;
+        targets[0] = player;
         break;
     case 1:
-        target[0] = partner;
+        targets[0] = partner;
         break;
     case 2:
-        target[0] = player;
-        target[1] = partner;
+        targets[0] = player;
+        targets[1] = partner;
         break;
     }
     for (i = 0; i < 2; i++) {
-        if (target[i]) {
-            int out = -1;
-            Action_Apply(player, target[i], arg, &out);
-            target[i]->fieldEffectId = arg->id;
-            target[i]->fieldEffectGroup = arg->group;
+        if (targets[i]) {
+            int mode = -1;
+            Action_Apply(player, targets[i], action, &mode);
+            targets[i]->fieldEffectId = action->hp;
+            targets[i]->fieldEffectGroup = action->mp;
         }
     }
 }
@@ -1382,7 +1384,7 @@ void Actor_ApplyFieldEffect(Actor *arg)
 int Actor_GetFieldSpeed(Actor *actor)
 {
     if (g_GameState.flags & GAME_DUNGEON) {
-        if (actor->kind == 0 || actor->kind == 1) {
+        if (actor->kind == ACTOR_KIND_PLAYER || actor->kind == ACTOR_KIND_SERVANT) {
             if (FieldStatus_GetFlags() & 2)
                 return 0x180;
         }
@@ -1526,7 +1528,7 @@ float Actor_GetStickTurn(Actor *actor, int *out)
         Pos3W *cross = &normal;
         input = normal;
         float yaw;
-        if (actor->kind != 0 || !(g_StickSteerFlags & 1))
+        if (actor->kind != ACTOR_KIND_PLAYER || !(g_StickSteerFlags & 1))
             yaw = Camera_GetYaw(view);
         else
             yaw = g_StickSteerYaw;
@@ -1619,10 +1621,10 @@ void Actor_UpdateSteering(Actor *actor)
         float turn = Actor_GetStickTurn(actor, &moved);
         if (moved) {
             float base = sceVfpuScalarAtan2(actor->forward.x, actor->forward.z);
-            if (turn * 57.29578f > actor->maxTurn)
-                turn = actor->maxTurn * 0.017453292f;
-            else if (turn * 57.29578f < -actor->maxTurn)
-                turn = actor->maxTurn * -0.017453292f;
+            if (turn * RAD_TO_DEG > actor->maxTurn)
+                turn = actor->maxTurn * DEG_TO_RAD;
+            else if (turn * RAD_TO_DEG < -actor->maxTurn)
+                turn = actor->maxTurn * -DEG_TO_RAD;
             float angle = WrapAngle(turn);
             angle += base;
             angle = WrapAngle(angle);

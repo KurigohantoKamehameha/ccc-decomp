@@ -1,3 +1,6 @@
+#include "game/actor_fade.h"
+#include "game/actor_kinds.h"
+#include "game/field_scene.h"
 #include "game/vec.h"
 #include "game/actor_funcs.h"
 #include "game/script.h"
@@ -64,7 +67,7 @@ inline void operator+=(Vec3WA &a, const Vec3WA &b)
 
 void ActorMgr_CollideActors(void)
 {
-    if (Field_HasFlag(0x10000000))
+    if (Field_HasFlag(FIELD_NO_OBJECT_COLLISION))
         return;
     if (Event_IsActive())
         return;
@@ -81,7 +84,7 @@ void ActorMgr_CollideActors(void)
         for (link = h->next; link != h; link = link->next) {
             Actor *first = link->actor;
             if (!(first->stateFlags & ACTOR_STATE_NEAR_CAMERA) && !(first->flags & ACTOR_ALWAYS_ACTIVE) &&
-                first->fadeStep == 5)
+                first->fadeStep == ACTOR_FADE_STEPS)
                 continue;
             if (first->actionFlags & 4)
                 continue;
@@ -100,7 +103,7 @@ void ActorMgr_CollideActors(void)
                     if (second->stateFlags & (ACTOR_STATE_DISABLED | ACTOR_STATE_INVISIBLE))
                         continue;
                     if (!(second->stateFlags & ACTOR_STATE_NEAR_CAMERA) && !(second->flags & ACTOR_ALWAYS_ACTIVE) &&
-                        second->fadeStep == 5)
+                        second->fadeStep == ACTOR_FADE_STEPS)
                         continue;
                     if (second->actionFlags & 4)
                         continue;
@@ -134,8 +137,8 @@ void ActorMgr_CollideActors(void)
                         continue;
                     if (Actor_IsTargetable(first, 0) && Actor_IsTargetable(second, 0) &&
                         ((*(int *)&g_GameState.flags) & 1) && !((*(int *)&g_GameState.flags) & GAME_BATTLE_PENDING) &&
-                        i == 0 && first->kind == 0 && i != j) {
-                        if (Field_HasFlag(0x8000000))
+                        i == 0 && first->kind == ACTOR_KIND_PLAYER && i != j) {
+                        if (Field_HasFlag(FIELD_NO_TOUCH_BATTLES))
                             continue;
                         if (first->blinkTime)
                             continue;
@@ -150,7 +153,7 @@ void ActorMgr_CollideActors(void)
                         continue;
                     if (second->actionFlags & 8)
                         continue;
-                    if (second->scriptEntry != -1 && first->kind == 0) {
+                    if (second->scriptEntry != -1 && first->kind == ACTOR_KIND_PLAYER) {
                         Script *script = (Script *)Field_GetScript();
                         if (script) {
                             Script_PrepareSub(script, second->scriptEntry);

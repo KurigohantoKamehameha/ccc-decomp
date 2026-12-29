@@ -1,3 +1,4 @@
+#include "game/actor_kinds.h"
 #include "game/screen_state.h"
 #include "game/layout.h"
 #include "game/item_param.h"
@@ -268,7 +269,7 @@ void EquipMenu_Draw(EquipMenuView *menu)
         if (EquipMenu_IsSecondListSelected((EquipMenu *)menu) == 1) {
             Args d = menu->t.args;
             int hp = 0;
-            Actor *act = Actor_FindByKind(0);
+            Actor *act = Actor_FindByKind(ACTOR_KIND_PLAYER);
             if (act)
                 hp = Chara_GetMaxMp(act);
             Pos2 q(0.0f, 0.0f);

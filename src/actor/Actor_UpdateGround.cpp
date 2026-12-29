@@ -1,3 +1,4 @@
+#include "game/field_scene.h"
 #include "game/actor_funcs.h"
 #include "game/mat4_axes.h"
 #include "game/save.h"
@@ -26,7 +27,7 @@ void Actor_UpdateGround(Actor *actor)
 {
     void *mesh = (void *)BgField_GetCollision();
     void *group = BgField_GetCollisionList();
-    if (Field_HasFlag(0x10000000))
+    if (Field_HasFlag(FIELD_NO_OBJECT_COLLISION))
         return;
     if (actor->flags & ACTOR_NO_FIELD_COLLISION)
         return;

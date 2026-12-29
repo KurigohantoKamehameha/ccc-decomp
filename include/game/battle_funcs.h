@@ -3,7 +3,7 @@
 
 typedef struct Actor Actor;
 typedef struct Battle Battle;
-typedef struct BattleActionInput BattleActionInput;
+typedef struct ActionSource ActionSource;
 typedef struct BattleCmds BattleCmds;
 typedef struct BattleHud BattleHud;
 typedef struct BattleParam BattleParam;
@@ -164,7 +164,7 @@ void Battle_StartResult(Battle *battle);
 void Battle_StartReturn(Battle *battle);
 void Battle_StartRevive(Battle *battle);
 void Battle_StartSkill(Battle *battle, int index, int id);
-void Battle_StartSupport(Battle *battle, int index, BattleActionInput input);
+void Battle_StartSupport(Battle *battle, int index, ActionSource source);
 void Battle_StartSupportAction(Battle *battle);
 int Battle_StartUnitAction(BattleView *view, int idx, int arg);
 int Battle_StepCmdRollTimer(Battle *battle);

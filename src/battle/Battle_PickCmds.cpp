@@ -75,8 +75,8 @@ void Battle_PickCmds(Battle *battle, int idx)
                 slot = Master_GetEquipSkillAt(t->actor, cmd - 1, 2);
         }
         if (slot != -1) {
-            battle->side[idx].supportKind = 1;
-            battle->side[idx].supportSkill = slot;
+            battle->side[idx].support.kind = 1;
+            battle->side[idx].support.skill = slot;
             battle->side[idx].supportAction = v1;
         }
     }

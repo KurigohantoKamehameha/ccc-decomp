@@ -1355,7 +1355,8 @@ void Actor_UpdateLightTint(Actor *actor)
     } else {
         ActorColor mixed;
         int usable = 1;
-        FieldObj *obj = FieldObj_FindNearest((Vec3WA *)((Vec3A *)&actor->position), 0x40001000, 0x10000, &dist);
+        FieldObj *obj =
+            FieldObj_FindNearest((Vec3WA *)((Vec3A *)&actor->position), 0x40001000, FIELD_OBJ_DISABLED, &dist);
         if (obj) {
             int flags = obj->flags;
             if ((flags & 0x1000) && (flags & 0x20))

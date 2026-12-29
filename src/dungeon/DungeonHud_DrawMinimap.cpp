@@ -1,3 +1,4 @@
+#include "game/actor_kinds.h"
 #include "game/mob.h"
 #include "game/mob_layout.h"
 #include "game/mob_part.h"
@@ -17,7 +18,7 @@ void Minimap_Draw(void *map, void *marks, float x, float y, struct Vec3A *c, int
 void DungeonHud_DrawMinimap(DungeonHud *dungeonHud)
 {
     if (BgField_GetMap()) {
-        void *actor = Actor_FindByKind(0);
+        void *actor = Actor_FindByKind(ACTOR_KIND_PLAYER);
         MobPart *sub = &((MobPart *)((MobLayout *)((Mob *)dungeonHud->statusMob)->layout)->parts)[11];
         struct Vec3A pos;
         struct Rect r;

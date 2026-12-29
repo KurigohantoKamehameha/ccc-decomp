@@ -1,3 +1,4 @@
+#include "game/action.h"
 #include "game/actor.h"
 #include "game/chara_funcs.h"
 #include "game/damage_funcs.h"
@@ -68,16 +69,8 @@ int Damage_CalcMagic(Actor *source, Actor *target, SkillDamage *hit, unsigned ch
     return result;
 }
 
-struct Damage {
-    unsigned char preview;
-    char pad01[0x13];
-    int hp, mp, reduction;
-    char pad20[0x1C];
-    float resistance;
-    int defense;
-};
-
-int Damage_CalcItem(void *context, int power, Actor *source, Actor *target, Damage *hit, unsigned char drainMp)
+unsigned char Damage_CalcItem(
+    void *context, int power, Actor *source, Actor *target, Action *hit, unsigned char drainMp)
 {
     float attack = (int)(((unsigned)Chara_GetLevel(source) + 8u) * (unsigned)power) / 16.0f;
     float scale = (int)(264u - Chara_GetMagic(target)) / 256.0f;
@@ -98,7 +91,7 @@ int Damage_CalcItem(void *context, int power, Actor *source, Actor *target, Dama
     } else {
         hit->hp = hp;
     }
-    int result = hp > 0;
+    unsigned char result = hp > 0;
     if (hit->preview) {
         hp = 0;
         mp = 0;

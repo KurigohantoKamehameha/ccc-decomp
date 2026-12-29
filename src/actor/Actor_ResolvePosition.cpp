@@ -1,3 +1,4 @@
+#include "game/angle.h"
 #include "game/actor.h"
 #include "game/mat4_axes.h"
 #include "game/save.h"
@@ -64,7 +65,7 @@ Pos3W *Actor_ResolvePosition(Actor *actor, int kind, Pos3W *out, float x, float 
     case 3: {
         float dist = x;
         t.y = y;
-        float ang = z * 0.017453292f;
+        float ang = z * DEG_TO_RAD;
         ang += Actor_GetYaw(actor->leader);
         t.x = sinf(ang) * dist;
         t.z = cosf(ang) * dist;

@@ -1,3 +1,4 @@
+#include "game/field_scene.h"
 #include "game/backlog.h"
 #include "game/backlog_buffer.h"
 #include "game/backlog_funcs.h"
@@ -107,7 +108,7 @@ void Backlog_ClearFlag(Backlog *backlog)
 
 int Backlog_IsShown(int arg0)
 {
-    return Field_HasFlag(128);
+    return Field_HasFlag(FIELD_BACKLOG_OPEN);
 }
 
 Backlog *Backlog_Ctor(Backlog *backlog)
@@ -276,7 +277,7 @@ inline unsigned char Released(Pad *pad, int i)
 
 void Backlog_Update(Backlog *backlog)
 {
-    if (!Field_HasFlag(0x80))
+    if (!Field_HasFlag(FIELD_BACKLOG_OPEN))
         return;
     switch (backlog->step) {
     case 10:
@@ -339,7 +340,7 @@ void Backlog_Update(Backlog *backlog)
             backlog->step = 31;
         break;
     case 31:
-        Field_ClearFlag(0x80);
+        Field_ClearFlag(FIELD_BACKLOG_OPEN);
         (*(int *)&g_GameState) = 0;
         EffectSystem_SetPaused(0);
         Frame_SetEffectsBeforeUi(0);
@@ -362,7 +363,7 @@ void Backlog_Draw(Backlog *backlog)
 {
     int lines = 0;
     int length;
-    if (Field_HasFlag(0x80)) {
+    if (Field_HasFlag(FIELD_BACKLOG_OPEN)) {
         int layer = 4;
         int pri = 1;
         if (((BacklogBuffer *)backlog->log)) {

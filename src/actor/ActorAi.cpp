@@ -1,3 +1,7 @@
+#include "game/actor_fade.h"
+#include "game/ai_events.h"
+#include "game/angle.h"
+#include "game/actor_kinds.h"
 #include "game/actor.h"
 #include "game/actor_actions.h"
 #include "game/actor_funcs.h"
@@ -314,7 +318,7 @@ int Actor_GetMoveAction(Actor *actor)
         return ACTION_DEFEATED;
     if (Event_IsActive())
         return ACTION_IDLE;
-    if (actor->kind == 0) {
+    if (actor->kind == ACTOR_KIND_PLAYER) {
         if (IsPressed(g_Pad.btn[10])) {
             if (!Flag_Get(0x60) && !Flag_Get(0x62) && !Flag_Get(0x7E) && !Flag_Get(0x45)) {
                 actor->stateFlags |= ACTOR_STATE_BUSY;
@@ -327,7 +331,7 @@ int Actor_GetMoveAction(Actor *actor)
             if (GetTimeLeft(actor) <= 22.0f)
                 done = true;
             if ((actor->buttons[0] & 0xF) || actor->stickX != 0.0f || actor->stickY != 0.0f) {
-                if (fabs(Actor_GetStickTurn(actor, 0) * 57.29578f) > D_089AF428 &&
+                if (fabs(Actor_GetStickTurn(actor, 0) * RAD_TO_DEG) > D_089AF428 &&
                     !(actor->stateFlags & ACTOR_STATE_NO_STEERING) && g_Camera->modeFrames >= 4) {
                     actor->stateFlags |= ACTOR_STATE_BUSY;
                     actor->stateFlags &= ~ACTOR_STATE_FREE;
@@ -336,7 +340,7 @@ int Actor_GetMoveAction(Actor *actor)
                     action = GetWalkOrRun(actor);
             }
         } else if ((actor->buttons[0] & 0xF) || actor->stickX != 0.0f || actor->stickY != 0.0f) {
-            if (fabs(Actor_GetStickTurn(actor, 0) * 57.29578f) > D_089AF428 &&
+            if (fabs(Actor_GetStickTurn(actor, 0) * RAD_TO_DEG) > D_089AF428 &&
                 !(actor->stateFlags & ACTOR_STATE_NO_STEERING)) {
                 if (g_Camera->modeFrames >= 4) {
                     action = ACTION_TURN;
@@ -348,7 +352,7 @@ int Actor_GetMoveAction(Actor *actor)
         } else
             action = ACTION_IDLE;
     } else if ((actor->buttons[0] & 0xF) || actor->stickX != 0.0f || actor->stickY != 0.0f) {
-        if (fabs(Actor_GetStickTurn(actor, 0) * 57.29578f) > D_089AF428 &&
+        if (fabs(Actor_GetStickTurn(actor, 0) * RAD_TO_DEG) > D_089AF428 &&
             !(actor->stateFlags & ACTOR_STATE_NO_STEERING)) {
             if (g_Camera->modeFrames >= 4) {
                 action = ACTION_TURN;
@@ -438,7 +442,7 @@ void Actor_ResetAiScript(Actor *table, const int *offsets)
 int Actor_CheckMasterMpHalf(Actor *actor)
 {
     void *a;
-    if (actor->cooldown <= 0 && (a = Actor_FindByKind(0)) != 0) {
+    if (actor->cooldown <= 0 && (a = Actor_FindByKind(ACTOR_KIND_PLAYER)) != 0) {
         float x = (float)Chara_GetMp((Actor *)a);
         if (x / (float)Chara_GetMaxMp((Actor *)a) >= 0.5f) {
             actor->cooldown = 300;
@@ -497,7 +501,7 @@ void Actor_RunAiScript(Actor *actor, int *prog, int hold)
                             run = 0;
                         break;
                     case 1:
-                        if (FieldObj_CountByFlags(0x1000, 0x10020)) {
+                        if (FieldObj_CountByFlags(FIELD_OBJ_TREASURE, FIELD_OBJ_USED | FIELD_OBJ_DISABLED)) {
                             actor->aiGoal = p[2];
                             done = 1;
                         } else
@@ -769,7 +773,7 @@ void Actor_RunAiScript(Actor *actor, int *prog, int hold)
             break;
     }
     if (!hold)
-        actor->aiEvents &= ~8;
+        actor->aiEvents &= ~AI_EVENT_OPENED_TREASURE;
 }
 
 int Actor_CheckAiCondition(Actor *actor, int op, int id)
@@ -977,23 +981,23 @@ int Actor_CheckAiCondition(Actor *actor, int op, int id)
             return 1;
         break;
     case AICOND_OBJECTS_GT:
-        if (FieldObj_CountByFlags(0x1000, 0x10020) > id)
+        if (FieldObj_CountByFlags(FIELD_OBJ_TREASURE, FIELD_OBJ_USED | FIELD_OBJ_DISABLED) > id)
             return 1;
         break;
     case AICOND_OBJECTS_LT:
-        if (FieldObj_CountByFlags(0x1000, 0x10020) < id)
+        if (FieldObj_CountByFlags(FIELD_OBJ_TREASURE, FIELD_OBJ_USED | FIELD_OBJ_DISABLED) < id)
             return 1;
         break;
     case AICOND_OBJECTS_GE:
-        if (FieldObj_CountByFlags(0x1000, 0x10020) >= id)
+        if (FieldObj_CountByFlags(FIELD_OBJ_TREASURE, FIELD_OBJ_USED | FIELD_OBJ_DISABLED) >= id)
             return 1;
         break;
     case AICOND_OBJECTS_LE:
-        if (FieldObj_CountByFlags(0x1000, 0x10020) <= id)
+        if (FieldObj_CountByFlags(FIELD_OBJ_TREASURE, FIELD_OBJ_USED | FIELD_OBJ_DISABLED) <= id)
             return 1;
         break;
     case AICOND_OBJECTS_EQ:
-        if (FieldObj_CountByFlags(0x1000, 0x10020) == id)
+        if (FieldObj_CountByFlags(FIELD_OBJ_TREASURE, FIELD_OBJ_USED | FIELD_OBJ_DISABLED) == id)
             return 1;
         break;
     case AICOND_FLAG_ON:
@@ -1134,7 +1138,7 @@ int Actor_CheckAiCondition(Actor *actor, int op, int id)
     }
     case AICOND_NEAREST_OBJECT_GE: {
         float d;
-        if (!FieldObj_FindNearest(&actor->position, 0x1000, 0x10020, &d))
+        if (!FieldObj_FindNearest(&actor->position, FIELD_OBJ_TREASURE, FIELD_OBJ_USED | FIELD_OBJ_DISABLED, &d))
             break;
         if (d >= id)
             return 1;
@@ -1142,7 +1146,7 @@ int Actor_CheckAiCondition(Actor *actor, int op, int id)
     }
     case AICOND_NEAREST_OBJECT_LE: {
         float d;
-        if (!FieldObj_FindNearest(&actor->position, 0x1000, 0x10020, &d))
+        if (!FieldObj_FindNearest(&actor->position, FIELD_OBJ_TREASURE, FIELD_OBJ_USED | FIELD_OBJ_DISABLED, &d))
             break;
         if (d <= id)
             return 1;
@@ -1228,7 +1232,7 @@ int Actor_CheckAiCondition(Actor *actor, int op, int id)
             return 1;
         break;
     case 0x53:
-        if (FieldObj_CountByFlags(0x1000, 0x1010020) == id)
+        if (FieldObj_CountByFlags(FIELD_OBJ_TREASURE, 0x1010020) == id)
             return 1;
         break;
     case AICOND_BATTLE_COUNT:
@@ -1241,12 +1245,12 @@ int Actor_CheckAiCondition(Actor *actor, int op, int id)
         if (!other || (other->stateFlags & ACTOR_STATE_DISABLED) || (other->flags & ACTOR_UNLINKED))
             break;
         if (d < 12.0f) {
-            if (actor->aiEvents & 0x40000)
+            if (actor->aiEvents & AI_EVENT_ENEMY_NEAR)
                 break;
-            actor->aiEvents |= 0x40000;
+            actor->aiEvents |= AI_EVENT_ENEMY_NEAR;
             return 1;
         }
-        actor->aiEvents &= ~0x40000;
+        actor->aiEvents &= ~AI_EVENT_ENEMY_NEAR;
         break;
     }
     case AICOND_LEADER_ID: {
@@ -1418,7 +1422,7 @@ int Actor_CheckAiCondition(Actor *actor, int op, int id)
 
 void Actor_ResetPlayerTriggerZone(void)
 {
-    Actor *player = Actor_FindByKind(0);
+    Actor *player = Actor_FindByKind(ACTOR_KIND_PLAYER);
     if (player) {
         if (Field_IsActive()) {
             FieldTrigger_SetZoneLeaveScript(0);
@@ -1497,7 +1501,7 @@ void Actor_UpdateRespawn(Actor *actor)
         return;
     if (--actor->respawnTime > 0)
         return;
-    Actor *player = Actor_FindByKind(0);
+    Actor *player = Actor_FindByKind(ACTOR_KIND_PLAYER);
     if (player) {
         Vec3A delta, origin, diff;
         Vfpu_Vec3Sub(&diff, &player->position, &actor->spawnPos);
@@ -1521,7 +1525,7 @@ void Actor_UpdateRespawn(Actor *actor)
     Actor_SetAction(actor, ACTION_IDLE, 0);
     Chara_SetHp(actor, Chara_GetMaxHp(actor));
     Chara_SetMp(actor, Chara_GetMaxMp(actor));
-    actor->fadeStep = 5;
+    actor->fadeStep = ACTOR_FADE_STEPS;
     actor->safeTime = 0;
     actor->flags |= ACTOR_DISTANCE_FADING;
     actor->motionSet->flags &= ~4;
@@ -1677,7 +1681,7 @@ void Actor_UpdateAi(Actor *actor)
 {
     if (!((*(int *)&g_GameState.flags) & GAME_DUNGEON))
         return;
-    if (!(actor->flags & ACTOR_ALWAYS_ACTIVE) && (actor->fadeStep == 5 || (actor->flags & ACTOR_CULLED)))
+    if (!(actor->flags & ACTOR_ALWAYS_ACTIVE) && (actor->fadeStep == ACTOR_FADE_STEPS || (actor->flags & ACTOR_CULLED)))
         return;
     if (actor->flags & 0x90000000)
         return;
@@ -1824,7 +1828,7 @@ void Actor_UpdateTriggerZone(Actor *actor, int force)
             return;
         }
     }
-    if (actor->kind == 0 && !force) {
+    if (actor->kind == ACTOR_KIND_PLAYER && !force) {
         TriggerZone *current = (TriggerZone *)FieldTrigger_GetCurrentAndScript(&unused);
         if (current) {
             AreaShape *area = AreaShape_FindByShape(current);
@@ -1852,7 +1856,7 @@ void Actor_UpdateTriggerZone(Actor *actor, int force)
             continue;
         if (!(actor->flags & ACTOR_USES_AI) && (zone->flags & 0x8000))
             continue;
-        if (area->fieldObj && (area->fieldObj->flags & 0x10000))
+        if (area->fieldObj && (area->fieldObj->flags & FIELD_OBJ_DISABLED))
             continue;
         if (!(0x80 & zone->flags)) {
             if (!Sphere_Overlaps((const Vec3Copy *)&position, (const Vec3Copy *)center, 0.0f, 15.0f))
@@ -1975,7 +1979,7 @@ void Actor_EnterTriggerZone(Actor *actor)
             continue;
         if (!(actor->flags & ACTOR_USES_AI) && (zone->flags & 0x8000))
             continue;
-        if (area->fieldObj && (area->fieldObj->flags & 0x10000))
+        if (area->fieldObj && (area->fieldObj->flags & FIELD_OBJ_DISABLED))
             continue;
         if (!(0x80 & zone->flags)) {
             if (!Sphere_Overlaps((const Vec3Copy *)&position, (const Vec3Copy *)center, 0.0f, 15.0f))
@@ -2039,7 +2043,7 @@ int Actor_IsWithinFacingArc(Actor *actor, float arc)
     float dir = sceVfpuScalarAtan2(p.x, p.z);
     float d = Angle_AbsDiffRad(Actor_GetYaw(actor), dir);
     float h = arc * 0.5f;
-    if (fabs(d * 57.29578f) < h)
+    if (fabs(d * RAD_TO_DEG) < h)
         return 1;
     return 0;
 }
@@ -2103,7 +2107,7 @@ int Actor_IsTargetInView(Actor *actor, float fov)
     vnorm(&v50, &v50, &t0);
     float ang = Vec3_PitchDiff(&v50, &v60);
     float half = fov * 0.5f;
-    if (ang * 57.29578f < half) {
+    if (ang * RAD_TO_DEG < half) {
         return 1;
     }
     return 0;

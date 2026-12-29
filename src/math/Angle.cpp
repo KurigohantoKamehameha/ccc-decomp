@@ -1,3 +1,4 @@
+#include "game/angle.h"
 #include "game/angle_funcs.h"
 #include "game/angle_globals.h"
 #include "game/libc_funcs.h"
@@ -13,12 +14,12 @@ extern void __record_needed_destruction(void *);
 
 float Angle_ToRad(float x)
 {
-    return x * 0.017453292f;
+    return x * DEG_TO_RAD;
 }
 
 float Angle_ToDeg(float x)
 {
-    return x * 57.29578f;
+    return x * RAD_TO_DEG;
 }
 
 float Angle_Wrap360(float a0)

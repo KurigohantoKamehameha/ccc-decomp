@@ -229,7 +229,7 @@ int Equip_SetSlot0(int equip0Category, int equip0Id)
         return 0;
     g_Save.equip0Category = equip0Category;
     g_Save.equip0Id = equip0Id;
-    act = Actor_FindByKind(0);
+    act = Actor_FindByKind(ACTOR_KIND_PLAYER);
     if (act)
         Master_SetEquip((Actor *)act, 0, equip0Category, equip0Id, (g_GameState.flags & GAME_DUNGEON) != 0);
     return 1;
@@ -402,7 +402,7 @@ int Equip_GetSkillData08(EquipParam *equipParam)
 
 int Equip_GetBoostedMp(EquipParam *equip, EquipParam *equipParam)
 {
-    Actor *ac = Actor_FindByKind(0);
+    Actor *ac = Actor_FindByKind(ACTOR_KIND_PLAYER);
     int v;
     if (ac == 0)
         return 0;

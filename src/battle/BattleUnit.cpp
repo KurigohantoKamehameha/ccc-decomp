@@ -1369,25 +1369,20 @@ bool BattleUnit_IsHealthy(BattleUnit *unit)
     return result;
 }
 
-struct BattleActionRequest {
-    int f0, type, kind, item, skill;
-    int data[12];
-};
-
-void BattleUnit_StartSupport(BattleUnit *unit, BattleActionRequest action)
+void BattleUnit_StartSupport(BattleUnit *unit, Action action)
 {
-    if (action.type == -1)
+    if (action.source.kind == -1)
         return;
-    if (action.type == 0 && (action.kind == -1 || action.item == -1))
+    if (action.source.kind == ACTION_SOURCE_ITEM && (action.source.category == -1 || action.source.item == -1))
         return;
-    if (action.type == 1 && action.skill == -1)
+    if (action.source.kind == ACTION_SOURCE_SKILL && action.source.skill == -1)
         return;
-    *(BattleActionRequest *)&unit->supportPreview = action;
-    switch (action.type) {
-    case 0: {
+    unit->support = action;
+    switch (action.source.kind) {
+    case ACTION_SOURCE_ITEM: {
         BattleUnit_StartAction(unit, 33);
-        int kind = action.kind;
-        int item = action.item;
+        int kind = action.source.category;
+        int item = action.source.item;
         int index = Item_GetScriptIndex(kind, item);
         if (index != -1)
             Script_PrepareSubAt((Script *)unit->script, 0, unit->items[index]);
@@ -1400,8 +1395,8 @@ void BattleUnit_StartSupport(BattleUnit *unit, BattleActionRequest action)
         }
         break;
     }
-    case 1: {
-        int skill = action.skill;
+    case ACTION_SOURCE_SKILL: {
+        int skill = action.source.skill;
         BattleUnit_RunSkillScript(unit, skill);
         int effect = SkillData_Get28(skill);
         if (effect != -1)

@@ -1,3 +1,5 @@
+#include "game/actor_flags.h"
+#include "game/actor_kinds.h"
 #include "game/status_list.h"
 #include "game/actor_funcs.h"
 #include "game/bg_field_funcs.h"
@@ -155,7 +157,7 @@ inline void Se(int id, bool f = false)
 
 inline void HitB(int dmg, int col)
 {
-    Actor *actor = Actor_FindByKind(1);
+    Actor *actor = Actor_FindByKind(ACTOR_KIND_SERVANT);
     if (actor) {
         Chara_AddHp(actor, -dmg);
         if (Chara_GetHp(actor) <= 0)
@@ -191,7 +193,7 @@ void StatusList_Update(void)
             if (++fieldStatus->timer == 120) {
                 int dmg = 0;
                 int col = 0;
-                Actor *actor = Actor_FindByKind(0);
+                Actor *actor = Actor_FindByKind(ACTOR_KIND_PLAYER);
                 if (fieldStatus->kind == 3) {
                     float *x = (float *)BgField_GetPoisonRate();
                     if (x) {
@@ -226,7 +228,7 @@ void StatusList_Update(void)
             break;
         case 4:
             if (++fieldStatus->timer == 120) {
-                Actor *actor = Actor_FindByKind(0);
+                Actor *actor = Actor_FindByKind(ACTOR_KIND_PLAYER);
                 if (actor) {
                     int id = 0x22C3000;
                     Se(0x210);
@@ -234,7 +236,7 @@ void StatusList_Update(void)
                     FieldEffect_SpawnAt(id, position);
                     FieldEffect_SpawnAt(0x200005A, position);
                     actor->safeTime = 0x3C;
-                    actor->stateFlags |= 0x20;
+                    actor->stateFlags |= ACTOR_STATE_HAS_REACTION;
                     actor->reactions |= 0x400;
                     fieldStatus->timer = 0;
                 }

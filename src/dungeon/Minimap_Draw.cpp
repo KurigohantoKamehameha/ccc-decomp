@@ -1,3 +1,6 @@
+#include "game/actor_flags.h"
+#include "game/angle.h"
+#include "game/actor_kinds.h"
 #include "game/dungeon_map.h"
 #include "game/tex_ref.h"
 #include "game/field_obj.h"
@@ -263,11 +266,11 @@ void Minimap_Draw(Minimap *map, Marks *marks, float X, float Y, Vec3 *c, int fie
         ActorLink *head = &g_ActorMgr[i].node;
         for (ActorLink *link = head->next; link != head; link = link->next) {
             Actor *actor = link->actor;
-            if (actor->kind == 3)
+            if (actor->kind == ACTOR_KIND_RIVAL_SERVANT)
                 continue;
-            if (actor->stateFlags & 0x4000)
+            if (actor->stateFlags & ACTOR_STATE_DISABLED)
                 continue;
-            if (actor->stateFlags & 0x10000)
+            if (actor->stateFlags & ACTOR_STATE_INVISIBLE)
                 continue;
             int col = colA;
             Vec3WA u, p, d;
@@ -374,7 +377,7 @@ void Minimap_Draw(Minimap *map, Marks *marks, float X, float Y, Vec3 *c, int fie
                     dx = SX(dx);
                     dy = SY(dy);
                     if (FieldObj_IsReliefId(marks->e[i].objId)) {
-                        int ang = (int)(marks->e[i].angle * 57.29578f);
+                        int ang = (int)(marks->e[i].angle * RAD_TO_DEG);
                         for (int k = -2; k < 3; k++) {
                             if (ang == 0 || ang == 180)
                                 MARK(D_089BC38C, dx + (float)(k * tile), dy, marks->e[i].angle);
@@ -382,7 +385,7 @@ void Minimap_Draw(Minimap *map, Marks *marks, float X, float Y, Vec3 *c, int fie
                                 MARK(D_089BC38C, dx, dy + (float)(k * tile), marks->e[i].angle);
                         }
                     } else if (FieldObj_IsShinjiWallOrRoadblock(marks->e[i].objId)) {
-                        int ang = (int)(marks->e[i].angle * 57.29578f);
+                        int ang = (int)(marks->e[i].angle * RAD_TO_DEG);
                         for (int k = -1; k < 2; k++) {
                             if (ang == 0 || ang == 180)
                                 MARK(D_089BC394, dx + (float)(k * tile), dy, marks->e[i].angle);
@@ -398,7 +401,7 @@ void Minimap_Draw(Minimap *map, Marks *marks, float X, float Y, Vec3 *c, int fie
             }
         }
     }
-    Actor *pl = Actor_FindByKind(0);
+    Actor *pl = Actor_FindByKind(ACTOR_KIND_PLAYER);
     if (pl) {
         GfxCmd_PushCallback(Gfx_SetLinearFilter, 0, pri);
         if (mode == 0) {

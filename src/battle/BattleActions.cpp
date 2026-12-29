@@ -1,3 +1,4 @@
+#include "game/action_funcs.h"
 #include "game/battle.h"
 #include "game/battle_action_funcs.h"
 #include "game/battle_camera.h"
@@ -43,7 +44,6 @@ using namespace vec_ops;
 
 extern "C" {
 int func_08821E40(int);
-void Action_GetTargets(int *, int *, int *);
 extern const char s_skl_name_pc_2[1], s_skl_name_enm_2[1];
 }
 
@@ -322,14 +322,14 @@ int Battle_HasSupportAction(Battle *battle)
     int i, r = 0;
     battle->supportSide = -1;
     for (i = 0; i < 2; i++) {
-        switch (battle->side[i].supportKind) {
+        switch (battle->side[i].support.kind) {
         case 0:
-            if (battle->side[i].supportAction == battle->actionIdx && battle->side[i].supportCategory != -1 &&
-                battle->side[i].supportItem != -1)
+            if (battle->side[i].supportAction == battle->actionIdx && battle->side[i].support.category != -1 &&
+                battle->side[i].support.item != -1)
                 r = 1;
             break;
         case 1:
-            if (battle->side[i].supportAction == battle->actionIdx && battle->side[i].supportSkill != -1)
+            if (battle->side[i].supportAction == battle->actionIdx && battle->side[i].support.skill != -1)
                 r = 1;
             break;
         }
@@ -1426,52 +1426,10 @@ int Battle_NextAction(Battle *battle)
     return res;
 }
 
-struct BattleActionInput {
-    int type;
-    int first;
-    int second;
-    int third;
-};
-
-struct BattleActionRequest {
-    unsigned char mode;
-    BattleActionInput input;
-    int arg14;
-    int arg18;
-    int arg1C;
-    unsigned char flags;
-    int arg24;
-    int arg28;
-    int arg2C;
-    int arg30;
-    int arg34;
-    int arg38;
-    float duration;
-    int arg40;
-    BattleActionRequest();
-};
-
-inline BattleActionRequest::BattleActionRequest()
+void Battle_StartSupport(Battle *battle, int index, ActionSource source)
 {
-    mode = 0;
-    arg18 = 0;
-    arg14 = 0;
-    arg1C = 0;
-    flags = 0;
-    arg40 = 0;
-    arg38 = 0;
-    arg34 = 0;
-    arg30 = 0;
-    arg2C = 0;
-    arg28 = 0;
-    arg24 = 0;
-    duration = 0.0f;
-}
-
-void Battle_StartSupport(Battle *battle, int index, BattleActionInput input)
-{
-    BattleActionRequest request;
-    request.input = input;
+    EmptyAction request;
+    request.source = source;
     BattleUnit_StartSupport(Battle_UnitAt(battle->units, index), request);
     BattleUnit_UpdateScript(Battle_UnitAt(battle->units, index));
 }
@@ -1513,11 +1471,6 @@ struct A {
     int damageCut, startHp;
 };
 
-struct Bb {
-    unsigned char preview;
-    int v[16];
-};
-
 struct BattleUnitView : BattleUnit {
     void Rd(R *a) const
     {
@@ -1538,16 +1491,16 @@ struct BattleUnitView : BattleUnit {
 
 struct Rq {
     A a;
-    Bb b;
+    Action b;
 
     Rq() {}
 
-    Rq(A x, Bb y) : a(x), b(y) {}
+    Rq(A x, Action y) : a(x), b(y) {}
 };
 
 extern "C" {
 void BattleUnit_ApplySkill(BattleUnit *, BattleUnit *, R, A *);
-void BattleUnit_ApplySupport(BattleUnit *, BattleUnit *, R, Bb *);
+void BattleUnit_ApplySupport(BattleUnit *, BattleUnit *, R, Action *);
 }
 
 inline bool Has(BattleUnit **u, int i)
@@ -1581,7 +1534,7 @@ void Battle_ApplySkillHit(Battle *battle, BattleUnit *battleUnit)
     int id = unit->skill;
     Rq rq;
     rq.a = (*(A *)&unit->params);
-    rq.b = (*(Bb *)&unit->supportPreview);
+    rq.b = unit->support;
     int kind = -1, sub = -1;
     int mode = unit->pending;
     switch (mode) {
@@ -1590,7 +1543,7 @@ void Battle_ApplySkillHit(Battle *battle, BattleUnit *battleUnit)
         sub = SkillData_Get0C(id);
         break;
     case 2:
-        Action_GetTargets(&rq.b.v[0], &kind, &sub);
+        Action_GetTargets(rq.b.source, &kind, &sub);
         break;
     }
     BattleUnit *t = 0;

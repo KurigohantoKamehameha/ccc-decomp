@@ -1,3 +1,4 @@
+#include "game/actor_kinds.h"
 #include "game/dungeon_menu.h"
 #include "game/actor_actions.h"
 #include "game/actor_funcs.h"
@@ -292,7 +293,7 @@ void DungeonMenu_DrawHelp(DungeonMenu *shop)
         break;
     }
     case 2: {
-        int id = Master_GetEquipSkill(Actor_FindByKind(0), shop->skillRow, 1);
+        int id = Master_GetEquipSkill(Actor_FindByKind(ACTOR_KIND_PLAYER), shop->skillRow, 1);
         DungeonMenu_DrawTextAtPart(shop, ((Mob *)shop->mob), 0.0f, 0.0f, -1, part, ChaData_Text4(id), -1, 0);
         break;
     }
@@ -365,7 +366,7 @@ int DungeonMenu_CanUseItem(DungeonMenu *dungeonMenu)
 
 int DungeonMenu_CanUseSkill(DungeonMenu *dungeonMenu, int id)
 {
-    void *actor = Actor_FindByKind(0);
+    void *actor = Actor_FindByKind(ACTOR_KIND_PLAYER);
     int selected = dungeonMenu->skillRow;
     void *skill;
     int first, second;
@@ -605,7 +606,7 @@ void DungeonMenu_UpdateItemList(DungeonMenu *dungeonMenu)
             Item *item = (Item *)Item_GetOwnedInCategory(dungeonMenu->itemRow, 1, 0);
             int ok = 1;
             if (item) {
-                Actor *actor = Actor_FindByKind(0);
+                Actor *actor = Actor_FindByKind(ACTOR_KIND_PLAYER);
                 if (actor) {
                     actor->usedItemCategory = item->a;
                     actor->usedItemId = item->b;
@@ -662,7 +663,7 @@ void DungeonMenu_UpdateSkillList(DungeonMenu *dungeonMenu)
             int prev = dungeonMenu->skillRow;
             if (ok) {
                 if (DungeonMenu_CanUseSkill(dungeonMenu, -1)) {
-                    Actor *actor = Actor_FindByKind(0);
+                    Actor *actor = Actor_FindByKind(ACTOR_KIND_PLAYER);
                     int cost = Skill_GetMpCost(Master_GetEquipSkill(actor, dungeonMenu->skillRow, 1), actor, 0);
                     int have = Chara_GetMp(actor);
                     if (have < cost) {
@@ -706,7 +707,7 @@ void DungeonMenu_UpdateSkillList(DungeonMenu *dungeonMenu)
         break;
     case 31:
         if (((Mob *)dungeonMenu->mob)->flags & 2) {
-            Actor *actor = Actor_FindByKind(0);
+            Actor *actor = Actor_FindByKind(ACTOR_KIND_PLAYER);
             void *sk = (void *)Master_GetEquipSkill(actor, dungeonMenu->skillRow, 1);
             int cost = Skill_GetMpCost((int)sk, actor, 0);
             if (!(Chara_GetMp(actor) < cost) && actor) {
@@ -803,9 +804,9 @@ int DungeonMenu_CanApplyEffect(DungeonMenu *context, int mode, int target)
 {
     int missing = 0;
     Actor *actors[2] = {0, 0};
-    Actor *first = Actor_FindByKind(0);
+    Actor *first = Actor_FindByKind(ACTOR_KIND_PLAYER);
     int res = 1;
-    Actor *second = Actor_FindByKind(1);
+    Actor *second = Actor_FindByKind(ACTOR_KIND_SERVANT);
     int i, stop = 0;
     switch (mode) {
     case 0:

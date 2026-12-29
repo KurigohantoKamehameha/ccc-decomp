@@ -1,3 +1,4 @@
+#include "game/field_scene.h"
 #include "game/vec.h"
 #include "game/backlog.h"
 #include "game/backlog_buffer.h"
@@ -57,7 +58,7 @@ void Backlog_Open(Backlog *backlog)
             return;
         break;
     }
-    Field_SetFlag(0x80);
+    Field_SetFlag(FIELD_BACKLOG_OPEN);
     (*(int *)&g_GameState) = 1;
     EffectSystem_SetPaused(1);
     backlog->step = 10;

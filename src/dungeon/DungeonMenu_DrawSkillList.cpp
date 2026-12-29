@@ -1,3 +1,4 @@
+#include "game/actor_kinds.h"
 #include "game/tex_ref.h"
 #include "game/vec.h"
 #include "game/dungeon_menu.h"
@@ -23,7 +24,7 @@ void DungeonMenu_DrawSkillList(DungeonMenu *dungeonMenu)
     LayoutColor c;
     Vec2A t, p, q;
     int part, text;
-    void *act = Actor_FindByKind(0);
+    void *act = Actor_FindByKind(ACTOR_KIND_PLAYER);
     int first = dungeonMenu->skillRow - dungeonMenu->skillCursor;
     if (dungeonMenu->skillCount != 0) {
         int n = dungeonMenu->skillCount < 7 ? dungeonMenu->skillCount : 7;

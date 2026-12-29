@@ -249,10 +249,10 @@ void Battle_ResetCmds(Battle *battle)
         battle->side[i].cmdCount = 6;
         battle->side[i].mpUsed = 0;
         battle->side[i].houguCount = 0;
-        battle->side[i].supportKind = -1;
-        battle->side[i].supportCategory = -1;
-        battle->side[i].supportItem = -1;
-        battle->side[i].supportSkill = -1;
+        battle->side[i].support.kind = -1;
+        battle->side[i].support.category = -1;
+        battle->side[i].support.item = -1;
+        battle->side[i].support.skill = -1;
         battle->side[i].supportAction = -1;
     }
     for (int i = 0; i < 4; i++) {

@@ -9,20 +9,6 @@
 #include "game/skill_data_funcs.h"
 #include "game/var_funcs.h"
 extern "C" {
-struct BattleActionInput {
-    int v[4];
-
-    int Part() const
-    {
-        int r = -1;
-        if (v[1] >= 0 && v[2] >= 0)
-            r = 0x1F400CE;
-        else if (v[3] >= 0)
-            r = 0x1F400CA;
-        return r;
-    }
-};
-
 struct BattleHudView : BattleHud {
     int *Bp() { return &helpFrame; }
 
@@ -42,65 +28,14 @@ inline BattleUnit *At(BattleUnit **u, int i)
     return u[i];
 }
 
-struct Act {
-    int v[4];
-
-    int Part() const
-    {
-        if (v[1] >= 0 && v[2] >= 0)
-            return 0x1F400CE;
-        if (v[3] >= 0)
-            return 0x1F400CA;
-        return -1;
-    }
-
-    int Part2()
-    {
-        Act *p = this;
-        int r = -1;
-        if (p->v[1] >= 0 && p->v[2] >= 0)
-            r = 0x1F400CE;
-        else if (p->v[3] >= 0)
-            r = 0x1F400CA;
-        return r;
-    }
-};
-
-inline int Part(Act a)
-{
-    Act *actor = &a;
-    int r = -1;
-    if (actor->v[1] >= 0 && actor->v[2] >= 0)
-        r = 0x1F400CE;
-    else if (actor->v[3] >= 0)
-        r = 0x1F400CA;
-    return r;
-}
-
-inline BattleActionInput Id(BattleActionInput a)
-{
-    return a;
-}
-
-struct A {
-    int k;
-    int v1, v2, v3;
-};
-
-inline A GA(Battle *battle, int i)
-{
-    return *(A *)(BattleActionInput *)&battle->side[i].supportKind;
-}
-
 inline bool On(Battle *battle)
 {
     return (battle->stateFlags & 8) != 0;
 }
 
-inline Act Get(Battle *battle, int i)
+inline ActionSource GetSupport(Battle *battle, int i)
 {
-    Act a = *(Act *)(BattleActionInput *)&battle->side[i].supportKind;
-    return a;
+    return battle->side[i].support;
 }
 
 void Battle_StartSupportAction(Battle *battle)
@@ -128,14 +63,14 @@ void Battle_StartSupportAction(Battle *battle)
                 int done = 0;
                 if (i == 1)
                     Battle_ClearExtraSkillAt(battle, battle->actionIdx);
-                int c = battle->side[i].supportKind;
+                int c = battle->side[i].support.kind;
                 if (c >= 0 && c < 2) {
                     if (c == 0 && i == 0)
                         Var_CountItemUse(1);
                     else if (c == 1 && i == 0)
                         Var_AddClamp(0x51, 1, 0, 0x98967F);
-                    Battle_StartSupport(battle, id, *(BattleActionInput *)&battle->side[i].supportKind);
-                    if (battle->side[i].supportKind == 1 && SkillData_Get1A(battle->side[i].supportSkill)) {
+                    Battle_StartSupport(battle, id, battle->side[i].support);
+                    if (battle->side[i].support.kind == 1 && SkillData_Get1A(battle->side[i].support.skill)) {
                         BattleHudView *battleHud = ((BattleHudView *)battle->hud);
                         if (battleHud->Cc(other) != -1) {
                             battleHud->logSlots[other].b = (-1);
@@ -149,7 +84,7 @@ void Battle_StartSupportAction(Battle *battle)
                         }
                     }
                     done = 1;
-                    battle->side[i].supportKind = -1;
+                    battle->side[i].support.kind = -1;
                 }
                 if (done) {
                     BattleUnit_Hold(At(battle->units, id), -1, 3, 0);
@@ -164,10 +99,10 @@ void Battle_StartSupportAction(Battle *battle)
         if (On(battle)) {
             int i = battle->supportSide;
             int part = -1;
-            const A &q = GA(battle, i);
-            if (q.v1 >= 0 && q.v2 >= 0)
+            const ActionSource &source = GetSupport(battle, i);
+            if (source.category >= 0 && source.item >= 0)
                 part = 0x1F400CE;
-            else if (q.v3 >= 0)
+            else if (source.skill >= 0)
                 part = 0x1F400CA;
             if (i != -1 && part != -1) {
                 int kind = 3;

@@ -1,3 +1,4 @@
+#include "game/actor_kinds.h"
 #include "game/actor_funcs.h"
 #include "game/dungeon_next_funcs.h"
 #include "game/field_funcs.h"
@@ -9,7 +10,7 @@ unsigned int ObjectiveTimer_IsPlayerMoving(void)
 {
     int iVar1;
 
-    iVar1 = (int)Actor_FindByKind(0);
+    iVar1 = (int)Actor_FindByKind(ACTOR_KIND_PLAYER);
     if (((iVar1 == 0) || ((*(int *)&g_GameState) != 0)) ||
         ((*(int *)(iVar1 + 0x2c) != 1 && (*(int *)(iVar1 + 0x2c) != 2)))) {
         return 0;

@@ -1,3 +1,4 @@
+#include "game/actor_kinds.h"
 #include "game/chara_pack_entry.h"
 #include "game/actor_funcs.h"
 #include "game/area_funcs.h"
@@ -249,9 +250,9 @@ void CharaPackEntry_SetupServant(CharaPackInfo *info)
         if ((Actor *)info->obj) {
             Actor *actor = 0;
             if (info->role == 1)
-                actor = Actor_FindByKind(0);
+                actor = Actor_FindByKind(ACTOR_KIND_PLAYER);
             else if (info->role == 3)
-                actor = Actor_FindByKind(2);
+                actor = Actor_FindByKind(ACTOR_KIND_RIVAL_MASTER);
             if (actor) {
                 Vec3WA p;
                 float yaw = Actor_GetYaw(actor);
@@ -294,7 +295,7 @@ void CharaPackEntry_SetupServant(CharaPackInfo *info)
             if ((Actor *)info->obj) {
                 Actor *actor = 0;
                 if (info->role == 1)
-                    actor = Actor_FindByKind(0);
+                    actor = Actor_FindByKind(ACTOR_KIND_PLAYER);
                 if (actor) {
                     ((Actor *)info->obj)->leader = actor;
                     actor->partner = ((Actor *)info->obj);

@@ -1,3 +1,4 @@
+#include "game/field_obj.h"
 #include "game/tex_ref.h"
 #include "game/save.h"
 #include "game/hunting_hud.h"
@@ -51,7 +52,7 @@ static inline int Num0()
 {
     if (Kind() == 2)
         return ActorMgr_CountByName("hunt_e");
-    return FieldObj_CountByFlags(0x1000, 0x1010020);
+    return FieldObj_CountByFlags(FIELD_OBJ_TREASURE, 0x1010020);
 }
 
 static inline int Num1()

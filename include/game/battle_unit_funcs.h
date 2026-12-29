@@ -2,7 +2,7 @@
 #define GAME_BATTLE_UNIT_FUNCS_H
 
 typedef struct Actor Actor;
-typedef struct BattleActionRequest BattleActionRequest;
+typedef struct Action Action;
 typedef struct BattleObject BattleObject;
 typedef struct BattleUnit BattleUnit;
 typedef struct BattleUnitView BattleUnitView;
@@ -192,7 +192,7 @@ int BattleUnit_StartShake(BattleUnit *unit, int mode, int duration, float c, flo
 int BattleUnit_StartShot(BattleUnit *unit, int id, int pri, int c, int d);
 void BattleUnit_StartSkill(BattleUnit *unit, int id, SkillParams params);
 int BattleUnit_StartSlow(BattleUnit *unit, int slowFrames, int slowRate, int p3);
-void BattleUnit_StartSupport(BattleUnit *unit, BattleActionRequest action);
+void BattleUnit_StartSupport(BattleUnit *unit, Action action);
 void BattleUnit_StartTurn(BattleUnit *unit, int target, unsigned char track, int frames);
 int BattleUnit_StepMove(BattleUnit *unit, int mode, int n);
 void BattleUnit_SuspendStub(BattleUnit *battleUnit);

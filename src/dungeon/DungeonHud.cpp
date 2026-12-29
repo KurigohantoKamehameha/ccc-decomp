@@ -1,3 +1,4 @@
+#include "game/actor_kinds.h"
 #include "game/dungeon_hud.h"
 #include "game/actor_funcs.h"
 #include "game/area_funcs.h"
@@ -539,7 +540,7 @@ void DungeonHud_SetMinimapEnemyFlag(DungeonHud *dungeonHud, int a, unsigned char
 
 void DungeonHud_DrawOverlay(DungeonHud *dungeonHud)
 {
-    char *a = (char *)Actor_FindByKind(0);
+    char *a = (char *)Actor_FindByKind(ACTOR_KIND_PLAYER);
     if (a) {
         TexColorVertex v[4];
         memset(v, 0, sizeof(v));

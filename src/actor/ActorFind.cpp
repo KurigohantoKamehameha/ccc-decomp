@@ -1,3 +1,4 @@
+#include "game/actor_kinds.h"
 #include "game/actor_flag_groups.h"
 #include "game/actor_funcs.h"
 #include "game/area_shape_funcs.h"
@@ -89,17 +90,17 @@ Actor *Actor_FindByName(const char *name)
                             }
                             return (Actor *)FieldTrigger_GetCurrentActor();
                         }
-                        return Actor_FindByKind(3);
+                        return Actor_FindByKind(ACTOR_KIND_RIVAL_SERVANT);
                     }
-                    return Actor_FindByKind(2);
+                    return Actor_FindByKind(ACTOR_KIND_RIVAL_MASTER);
                 }
-                return Actor_FindByKind(2);
+                return Actor_FindByKind(ACTOR_KIND_RIVAL_MASTER);
             }
-            return Actor_FindByKind(1);
+            return Actor_FindByKind(ACTOR_KIND_SERVANT);
         }
-        return Actor_FindByKind(0);
+        return Actor_FindByKind(ACTOR_KIND_PLAYER);
     }
-    return Actor_FindByKind(0);
+    return Actor_FindByKind(ACTOR_KIND_PLAYER);
 }
 
 Actor *Actor_FindByExactName(const char *name)
@@ -291,7 +292,7 @@ Actor *Actor_FindNearestByLevel(Actor *self, float *out, int team, const char *n
     Actor_GetPos(self, &pos);
     for (ActorLink *link = g_ActorMgr[1].node.next; link != &g_ActorMgr[1].node; link = link->next) {
         Actor *b_a = link->actor;
-        if (self->group == 1 && (b_a->kind == 2 || b_a->kind == 3))
+        if (self->group == 1 && (b_a->kind == ACTOR_KIND_RIVAL_MASTER || b_a->kind == ACTOR_KIND_RIVAL_SERVANT))
             continue;
         if (name && strcmp(b_a->name, name))
             continue;

@@ -1,6 +1,7 @@
 #ifndef GAME_BATTLE_H
 #define GAME_BATTLE_H
 
+#include "game/action.h"
 #include "game/battle_unit.h"
 #include "game/task.h"
 
@@ -35,10 +36,7 @@ typedef struct BattleSide {
     int results[6];
     int startHp;
     int supportAction;
-    int supportKind;
-    int supportCategory;
-    int supportItem;
-    int supportSkill;
+    ActionSource support;
 } BattleSide;
 
 typedef struct BattleLogRequest {

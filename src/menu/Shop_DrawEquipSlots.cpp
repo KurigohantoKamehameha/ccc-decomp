@@ -1,3 +1,4 @@
+#include "game/actor_kinds.h"
 #include "game/vec.h"
 #include "game/layout.h"
 #include "game/actor_funcs.h"
@@ -134,7 +135,7 @@ void Shop_DrawEquipSlots(Shop *shop)
     if (Equip_GetSlot1())
         shop->e.flags &= ~g_SurfaceHidden;
     int hp = 0;
-    void *actor = Actor_FindByKind(0);
+    void *actor = Actor_FindByKind(ACTOR_KIND_PLAYER);
     if (actor)
         hp = Chara_GetMaxMp((Actor *)actor);
     VZ r;

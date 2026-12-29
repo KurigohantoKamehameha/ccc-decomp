@@ -1,3 +1,4 @@
+#include "game/actor_kinds.h"
 #include "game/actor.h"
 #include "game/actor_callback_funcs.h"
 #include "game/actor_effects.h"
@@ -437,7 +438,7 @@ Actor *Chara_LoadModel(int side, int kind, int id, int slot, int charaId, bool p
     }
     if (variant == 2 || variant == 3)
         actor->textures = (void *)Chara_LoadTextures(id, num, variant, &actor->model, async);
-    if (!((*(int *)&g_GameState.flags) & GAME_DUNGEON) || ((*(int *)&g_GameState.flags) & 0x80))
+    if (!((*(int *)&g_GameState.flags) & GAME_DUNGEON) || ((*(int *)&g_GameState.flags) & GAME_DUNGEON_SHADOWS))
         actor->effect = (void *)Shadow_Create(&actor->model);
     actor->model.position.x = 0.0f;
     actor->model.position.y = 0.0f;
@@ -899,10 +900,10 @@ const Actor *Chara_GetSlot(int i)
 
 void Chara_SetParamLevel(Actor *actor, int charaId)
 {
-    if (actor->kind == 0) {
+    if (actor->kind == ACTOR_KIND_PLAYER) {
         return;
     }
-    if (actor->kind == 1) {
+    if (actor->kind == ACTOR_KIND_SERVANT) {
         return;
     }
     actor->charaId = charaId;

@@ -1,3 +1,4 @@
+#include "game/actor_kinds.h"
 #include "game/actor_funcs.h"
 #include "game/save.h"
 #include "game/chara_pack_entry.h"
@@ -82,14 +83,14 @@ void CharaPackEntry_SetupMaster(CharaPackInfo *info)
     if (info->rotationDirty)
         Actor_SetRotationVec((Actor *)info->obj, (Vec3W *)&info->rotation);
     if (info->role == 0) {
-        Actor *actor = Actor_FindByKind(1);
+        Actor *actor = Actor_FindByKind(ACTOR_KIND_SERVANT);
         if (actor) {
             actor->leader = ((Actor *)info->obj);
             ((Actor *)info->obj)->partner = actor;
             actor->flags |= ACTOR_IS_PARTNER;
         }
     } else if (info->role == 2) {
-        Actor *actor = Actor_FindByKind(3);
+        Actor *actor = Actor_FindByKind(ACTOR_KIND_RIVAL_SERVANT);
         if (actor) {
             actor->leader = ((Actor *)info->obj);
             ((Actor *)info->obj)->partner = actor;

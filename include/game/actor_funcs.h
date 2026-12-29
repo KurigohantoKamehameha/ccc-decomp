@@ -6,6 +6,7 @@
 #include "game/mat4_axes.h"
 
 typedef void AnyVec3;
+typedef struct Action Action;
 typedef struct Mat4 Mat4;
 typedef void AnyMat4;
 
@@ -267,7 +268,7 @@ void Actor_CreateLookPose(Actor *actor);
 void Actor_DeleteLookPose(Actor *actor);
 void Actor_UpdateLookPose(Actor *actor, unsigned char force);
 void Actor_ClearRotationList(Actor *actor);
-void Actor_ApplyFieldEffect(Actor *actor);
+void Actor_ApplyFieldEffect(Action *action);
 
 #ifdef __cplusplus
 }

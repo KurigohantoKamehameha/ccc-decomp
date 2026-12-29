@@ -13,9 +13,4 @@ enum RecoveryMode {
     RECOVERY_BOTH_PERCENT_2
 };
 
-typedef struct Recovery {
-    char pad00[0x14];
-    int hp;
-    int mp;
-} Recovery;
 #endif

@@ -138,15 +138,15 @@ BattleUnit *BattleUnit_Ctor(BattleUnit *unit, int arg)
     Vs(bq);
     unit->skillHitApplies = 1;
     unit->skillHitMode = 0;
-    unit->supportKind = -1;
-    unit->supportCategory = unit->supportItem = unit->supportSkill = -1;
-    unit->supportPreview = 0;
-    unit->supportHp = unit->supportMp = 0;
-    unit->supportRecovery = unit->supportReduction = 0;
-    unit->supportDefense = 0;
-    unit->supportEffect0 = unit->supportEffect1 = unit->supportEffect2 = unit->supportEffect3 = unit->supportEffect4 =
-        unit->supportEffect5 = 0;
-    unit->supportResistance = 0.0f;
+    unit->support.source.kind = -1;
+    unit->support.source.category = unit->support.source.item = unit->support.source.skill = -1;
+    unit->support.preview = 0;
+    unit->support.hp = unit->support.mp = 0;
+    unit->support.recovery = unit->support.reduction = 0;
+    unit->support.defense = 0;
+    unit->support.effects[0] = unit->support.effects[1] = unit->support.effects[2] = unit->support.effects[3] =
+        unit->support.effects[4] = unit->support.effects[5] = 0;
+    unit->support.resistance = 0.0f;
     unit->houguPack = 0;
     Layout_Init((Layout *)((int *)unit->layout));
     unit->downed = 0;

@@ -1,3 +1,7 @@
+#include "game/actor_fade.h"
+#include "game/actor_kinds.h"
+#include "game/field_obj.h"
+#include "game/field_scene.h"
 #include "game/actor_flag_groups.h"
 #include "game/actor_funcs.h"
 #include "game/actor_globals.h"
@@ -80,13 +84,13 @@ void ActorMgr_Unlink(Actor *actor)
 
 void ActorMgr_CollideFieldObjs(void)
 {
-    if (Field_HasFlag(0x10000000))
+    if (Field_HasFlag(FIELD_NO_OBJECT_COLLISION))
         return;
     for (int i = 0; i < 4; i++) {
         FieldObjNode *node = &g_FieldObjLists[i]->head;
         for (FieldObjNode *next = node->next; next != &g_FieldObjLists[i]->head; next = next->next) {
             FieldObj *fieldObj = next->obj;
-            if (fieldObj->flags & 0x10000)
+            if (fieldObj->flags & FIELD_OBJ_DISABLED)
                 continue;
             if (!(fieldObj->flags & 4))
                 continue;
@@ -96,7 +100,7 @@ void ActorMgr_CollideFieldObjs(void)
                     Actor *actor = link->actor;
                     if (actor->stateFlags & ACTOR_STATE_DISABLED)
                         continue;
-                    if (!(actor->flags & ACTOR_ALWAYS_ACTIVE) && actor->fadeStep == 5)
+                    if (!(actor->flags & ACTOR_ALWAYS_ACTIVE) && actor->fadeStep == ACTOR_FADE_STEPS)
                         continue;
                     if (actor->flags & ACTOR_IMMOVABLE)
                         continue;
@@ -197,11 +201,11 @@ void ActorMgr_DrawBlobShadows(void)
                 continue;
             if (actor->flags & (ACTOR_CULLED | ACTOR_NO_SHADOW))
                 continue;
-            if (actor->fadeStep == 5)
+            if (actor->fadeStep == ACTOR_FADE_STEPS)
                 continue;
             if (actor->settings->blobShadow == 1)
                 draw = 1;
-            else if (Field_HasFlag(0x200))
+            else if (Field_HasFlag(FIELD_SHADOWS_ON_TOP))
                 draw = 1;
             else if (actor->onGround) {
                 if (g_GameState.area == 156 || g_GameState.area == 157)
@@ -443,9 +447,9 @@ int ActorMgr_CountEnemies(void)
     int c = 0;
     for (link = g_ActorMgr[1].node.next; link != &g_ActorMgr[1].node; link = link->next) {
         Actor *actor = link->actor;
-        if (actor->kind == 2)
+        if (actor->kind == ACTOR_KIND_RIVAL_MASTER)
             continue;
-        if (actor->kind == 3)
+        if (actor->kind == ACTOR_KIND_RIVAL_SERVANT)
             continue;
         if (Actor_IsTargetable(actor, 0))
             c++;

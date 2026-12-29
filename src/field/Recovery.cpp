@@ -1,3 +1,4 @@
+#include "game/action.h"
 #include "game/recovery.h"
 #include "game/chara_funcs.h"
 #include "game/random_funcs.h"
@@ -40,7 +41,7 @@ int Recovery_HealMpPercent(Actor *source, Actor *target, int percent, unsigned c
     return total;
 }
 
-void Recovery_Apply(Actor *source, Actor *target, Recovery *amount, int mode, int value, int extra)
+void Recovery_Apply(Actor *source, Actor *target, Action *amount, int mode, int value, int extra)
 {
     unsigned char kind = 0;
     switch (mode) {
@@ -72,7 +73,7 @@ static inline int Percentage(int maximum, int percent)
     return (int)((float)product / 100.0f);
 }
 
-void Recovery_ApplyExact(Actor *actor, Recovery *amount, int mode, int value)
+void Recovery_ApplyExact(Actor *actor, Action *amount, int mode, int value)
 {
     switch (mode) {
     case RECOVERY_HP:
