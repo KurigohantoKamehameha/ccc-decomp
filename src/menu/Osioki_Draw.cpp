@@ -6,6 +6,7 @@
 #include "game/osioki_funcs.h"
 #include "game/layout_globals.h"
 #include "game/osioki_globals.h"
+#include "game/layout_funcs.h"
 extern "C" {
 struct __attribute__((aligned(16))) VZ : Vec2WA {
     VZ()
@@ -20,16 +21,7 @@ extern const ScreenStateFunc Osioki_UpdateOpen_method;
 extern const ScreenStateFunc Osioki_UpdateMain_method;
 extern const ScreenStateFunc Osioki_UpdateClose_method;
 extern const char *g_OsiokiListFont00Part, *g_OsiokiListFont01Part, *g_OsiokiListFont02Part, *g_OsiokiListFont00Part2;
-void Layout_Draw(Layout *);
-void Layout_ShowPartNamed(Layout *, const char *, bool);
-bool Layout_HasFlags(Layout *, int);
-void Layout_GetPartPos(Layout *, int, Vec2WA *);
-LayoutColor Layout_GetPartColorNamed(Layout *, const char *);
-void Layout_DrawText(Layout *, Vec2WA *, Vec2WA *, const char *, LayoutColor, int, int);
-void Layout_SetPartColor(Layout *, int, LayoutColor);
 }
-
-extern "C" int Layout_FindPart(Layout *layout, const char *name);
 
 void Osioki_Draw(Osioki *osioki)
 {
@@ -49,13 +41,14 @@ void Osioki_Draw(Osioki *osioki)
         if (!Layout_HasFlags(layout, g_LayoutHidden)) {
             if (osioki->mode == 4) {
                 VZ p;
-                Layout_GetPartPos(layout, Layout_FindPart(layout, g_OsiokiListFont00Part), &p);
+                Layout_GetPartPos(layout, Layout_FindPart(layout, g_OsiokiListFont00Part), (Vec2 *)&p);
                 p.y += g_LayoutTextScale.y * 0.5f;
                 LayoutColor c = Layout_GetPartColorNamed(layout, g_OsiokiListFont00Part);
                 int id = osioki->charaId * 13;
                 const char *t = (const char *)Chunk_Find(((char *)&osioki->text), id);
                 if (t)
-                    Layout_DrawText(layout, &p, (Vec2WA *)&g_LayoutTextScale, t, c, 0, 3);
+                    Layout_DrawText(
+                        layout, (const Vec2 *)&p, (const Vec2 *)((Vec2WA *)&g_LayoutTextScale), t, c.word, 0, 3);
             } else if (osioki->mode == 5 || osioki->mode == 6 || osioki->mode == 7 || osioki->mode == 8 ||
                        osioki->mode == 13 || osioki->mode == 14) {
                 if (osioki->modeStep == 0) {
@@ -77,7 +70,7 @@ void Osioki_Draw(Osioki *osioki)
                         b = 12;
                     }
                     VZ p;
-                    Layout_GetPartPos(layout, Layout_FindPart(layout, g_OsiokiListFont01Part), &p);
+                    Layout_GetPartPos(layout, Layout_FindPart(layout, g_OsiokiListFont01Part), (Vec2 *)&p);
                     p.y += g_LayoutTextScale.y * 0.5f;
                     LayoutColor c = Layout_GetPartColorNamed(layout, g_OsiokiListFont01Part);
                     if (which == 0) {
@@ -87,10 +80,11 @@ void Osioki_Draw(Osioki *osioki)
                     }
                     const char *t = (const char *)Chunk_Find(((char *)&osioki->text), osioki->charaId * 13 + a);
                     if (t)
-                        Layout_DrawText(layout, &p, (Vec2WA *)&g_LayoutTextScale, t, c, 0, 3);
+                        Layout_DrawText(
+                            layout, (const Vec2 *)&p, (const Vec2 *)((Vec2WA *)&g_LayoutTextScale), t, c.word, 0, 3);
                     {
                         VZ p;
-                        Layout_GetPartPos(layout, Layout_FindPart(layout, g_OsiokiListFont02Part), &p);
+                        Layout_GetPartPos(layout, Layout_FindPart(layout, g_OsiokiListFont02Part), (Vec2 *)&p);
                         p.y += g_LayoutTextScale.y * 0.5f;
                         LayoutColor c = Layout_GetPartColorNamed(layout, g_OsiokiListFont02Part);
                         if (which == 1) {
@@ -100,11 +94,12 @@ void Osioki_Draw(Osioki *osioki)
                         }
                         const char *t = (const char *)Chunk_Find(((char *)&osioki->text), osioki->charaId * 13 + b);
                         if (t)
-                            Layout_DrawText(layout, &p, (Vec2WA *)&g_LayoutTextScale, t, c, 0, 3);
+                            Layout_DrawText(layout, (const Vec2 *)&p, (const Vec2 *)((Vec2WA *)&g_LayoutTextScale), t,
+                                c.word, 0, 3);
                     }
                 } else {
                     VZ p;
-                    Layout_GetPartPos(layout, Layout_FindPart(layout, g_OsiokiListFont00Part2), &p);
+                    Layout_GetPartPos(layout, Layout_FindPart(layout, g_OsiokiListFont00Part2), (Vec2 *)&p);
                     p.y += g_LayoutTextScale.y * 0.5f;
                     LayoutColor c = Layout_GetPartColorNamed(layout, g_OsiokiListFont00Part2);
                     int k = 1;
@@ -120,7 +115,8 @@ void Osioki_Draw(Osioki *osioki)
                         k = 11;
                     const char *t = (const char *)Chunk_Find(((char *)&osioki->text), osioki->charaId * 13 + k);
                     if (t)
-                        Layout_DrawText(layout, &p, (Vec2WA *)&g_LayoutTextScale, t, c, 0, 3);
+                        Layout_DrawText(
+                            layout, (const Vec2 *)&p, (const Vec2 *)((Vec2WA *)&g_LayoutTextScale), t, c.word, 0, 3);
                 }
             }
             LayoutColor cc = Layout_GetPartColorNamed(layout, s_cursor00);

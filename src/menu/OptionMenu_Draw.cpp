@@ -8,6 +8,7 @@
 #include "game/shop_globals.h"
 #include "game/surface_globals.h"
 #include "game/text_globals.h"
+#include "game/menu_indicator_funcs.h"
 
 extern "C" {
 union Color {
@@ -58,7 +59,6 @@ void Number_DrawEx(int *, Pos2W *, Pos2W *, int, int, int, int, int, int, bool, 
 void Layout_DrawWrappedText(void *, Pos2W *, Pos2W *, const char *, int, int, int, int, int, int, int);
 void Layout_ShowPartNamed(void *, const char *, int);
 void Layout_Draw(void *);
-void MenuIndicator_Draw(void *);
 }
 
 inline Pos2W DigitSize()
@@ -320,7 +320,7 @@ void OptionMenu_Draw(OptionMenu *optionMenu)
     }
     Layout_Draw(optionMenu->lay);
     Layout_Draw(optionMenu->layB);
-    MenuIndicator_Draw(optionMenu->ind);
+    MenuIndicator_Draw((Layout *)optionMenu->ind);
     for (int i = 0; i < 10; i++) {
         optionMenu->s110[i].Draw();
         optionMenu->s430[i].Draw();

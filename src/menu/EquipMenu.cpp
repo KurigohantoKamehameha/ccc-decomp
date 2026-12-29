@@ -491,7 +491,7 @@ void EquipMenu_UpdateMain(EquipMenuView *menu)
         Task_SetPhase((ScreenState *)&menu->t, 10);
         EquipMenu_HideIcons(menu);
         float n = Equip_CountOwnedValid();
-        ScrollBar_SetupEx((ScrollBar *)&menu->scrollBar, 105.0f, n * 23.0f, 0xFFBA8914, 0xFF252117, n, 1, 14);
+        ScrollBar_SetupEx((ScrollBar *)&menu->scrollBar, 105.0f, n * 23.0f, 0xFFBA8914, n, 0xFF252117, 1, 14);
         break;
     }
     case 10:

@@ -1,9 +1,9 @@
 #include "game/actor_funcs.h"
+#include "game/field_effect_funcs.h"
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-int FieldEffect_DeleteByTarget(int);
 
 void EventRes_ReleaseActors(void *arg0)
 {

@@ -8,9 +8,9 @@
 #include "game/sg_pack_funcs.h"
 #include "game/sg_pack_globals.h"
 #include "game/tex_bank_funcs.h"
+#include "game/sg_list_funcs.h"
 
 extern "C" {
-AssetSelection SgList_GetCurrent(void);
 extern const char *g_SgPackPakExt;
 }
 

@@ -16,10 +16,7 @@
 #include "game/status_list_globals.h"
 #include "game/status_menu_globals.h"
 #include "game/vec.h"
-
-extern "C" {
-void FieldEffect_SpawnAt(int, Vec3WA *);
-}
+#include "game/field_effect_funcs.h"
 
 void StatusList_Create(void)
 {

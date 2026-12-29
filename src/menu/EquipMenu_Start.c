@@ -1,7 +1,6 @@
 #include "game/equip_menu.h"
 #include "game/equip_menu_globals.h"
-
-void EquipMenu_SetParam(void *, EquipMenuParams *);
+#include "game/equip_menu_funcs.h"
 
 void EquipMenu_Start(void)
 {

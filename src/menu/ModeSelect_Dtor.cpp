@@ -6,7 +6,7 @@
 #include "game/popup_dialog_funcs.h"
 #include "game/task_funcs.h"
 #include "game/mode_select_globals.h"
-extern "C" void Layout_Dtor(void *, int);
+#include "game/layout_funcs.h"
 
 void ModeSelect_Dtor(ModeSelect *select, int f)
 {
@@ -16,7 +16,7 @@ void ModeSelect_Dtor(ModeSelect *select, int f)
         g_ModeSelect = 0;
         PopupDialog_Dtor(&select->dialog, 2);
         FileBuf_Dtor((int)((char *)&select->text), 2);
-        Layout_Dtor(((char *)&select->indicator), 2);
+        Layout_Dtor(&select->indicator, 2);
         Task_Dtor((Task *)select, 0);
         if (f & 1)
             Mem_Free(select);

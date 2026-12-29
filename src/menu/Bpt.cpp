@@ -9,10 +9,7 @@
 #include "game/task_funcs.h"
 #include "game/task_globals.h"
 #include "game/text_funcs.h"
-
-extern "C" {
-void Gfx_DrawSprite(float, float, float, float, float, unsigned int, int, int, int, int, int);
-}
+#include "game/gfx_funcs.h"
 
 struct T;
 
@@ -179,7 +176,7 @@ void Bpt_Draw(Bpt *bpt)
     }
     Image *r = TexBank_GetImage(0x1210002);
     Draw(bpt, 0x1210002, (float)(off - w + r->halfWidth + 240), (float)(r->halfHeight + 192));
-    Text_Draw(x + 20.0f, y + 5.0f, -1, -1, ((const char *)bpt->text), 0, (bpt->alpha << 24) | 0xD9FDFF, 1.0f, 1.0f, 0,
+    Text_Draw(x + 20.0f, y + 5.0f, 1.0f, 1.0f, -1, -1, ((const char *)bpt->text), 0, (bpt->alpha << 24) | 0xD9FDFF, 0,
         0x200000, 0, 0, 0, 0);
     switch (bpt->icon) {
     case 0:

@@ -7,6 +7,8 @@
 #include "game/selection_parts.h"
 #include "game/layout_globals.h"
 #include "game/system_dialog_globals.h"
+#include "game/menu_indicator_funcs.h"
+#include "game/popup_dialog_funcs.h"
 
 struct Color {
     unsigned char r, g, b, a;
@@ -26,11 +28,9 @@ extern const char s_stm_cgr_00_00[1], s_font_00_6[1];
 Color Layout_GetPartColorNamed(Layout *, const char *);
 void Layout_SetPartColorNamed(Layout *, const char *, int);
 void Layout_Draw(Layout *);
-void PopupDialog_Draw(void *);
 void Layout_SetPriority(Layout *, int);
 int Layout_GetLayer(Layout *);
 void Layout_SetLayer(Layout *, int);
-void MenuIndicator_Draw(void *);
 int SystemDialog_IsBusy(void);
 Color Layout_GetPartRgbOverride(Layout *, int);
 void Layout_DrawTextNamed(
@@ -70,7 +70,7 @@ void SaveMenu_Draw(SaveMenu *menu)
         }
     }
     Layout_Draw(&menu->layout);
-    PopupDialog_Draw(((char *)&menu->dialog));
+    PopupDialog_Draw(&menu->dialog);
     Layout_SetPriority(&menu->indicator, 0xE);
     Layout_SetLayer(&menu->indicator, Layout_GetLayer(&menu->layout));
     MenuIndicator_Draw(&menu->indicator);

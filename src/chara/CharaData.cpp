@@ -12,10 +12,7 @@
 #include "game/script.h"
 #include "game/script_funcs.h"
 #include "game/uv_anim_pak_funcs.h"
-
-extern "C" {
-void TexBank_Destroy(void *);
-}
+#include "game/tex_bank_funcs.h"
 
 int CharaData_GetModelFlags(ActorSettings *actorSettings, int arg1)
 {
@@ -74,7 +71,7 @@ void CharaData_Free(CharacterData *data)
         UvAnimPak_Release((UvAnimPak *)(*(void **)&data->uvAnimPak));
     if (!(data->flags & 4)) {
         if ((*(void **)&data->texBank)) {
-            TexBank_Destroy((*(void **)&data->texBank));
+            TexBank_Destroy((TexBankEntry *)(*(void **)&data->texBank));
             Mem_Free((*(void **)&data->texBank));
         }
         if (data->effectPack) {

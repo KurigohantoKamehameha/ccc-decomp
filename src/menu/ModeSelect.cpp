@@ -196,6 +196,6 @@ void ModeSelect_DrawText(ModeSelect *card)
     float x = pos.x;
     float y = pos.y;
     const float scale = 1.0f;
-    Text_Draw(x, y, 15, 0x12, (const char *)Chunk_Find(((Card *)card)->chunk, ((Card *)card)->textId), 0, color.word,
-        scale, scale, 0, 0x200000, 0, 0xB, 0, 0);
+    Text_Draw(x, y, scale, scale, 15, 0x12, (const char *)Chunk_Find(((Card *)card)->chunk, ((Card *)card)->textId), 0,
+        color.word, 0, 0x200000, 0, 0xB, 0, 0);
 }

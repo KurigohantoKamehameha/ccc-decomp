@@ -48,11 +48,11 @@
 #include "game/vec_copy.h"
 #include "game/vec_ops.h"
 #include "game/vfpu_funcs.h"
+#include "game/angle_funcs.h"
 
 extern "C" {
 extern const double D_089AF428;
 int Var_Get(int);
-extern float Angle_AbsDiffRad(float, float);
 extern const char s_hunt_e[1], s_mll[1];
 }
 

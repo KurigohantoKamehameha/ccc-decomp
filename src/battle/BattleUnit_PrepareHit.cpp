@@ -4,6 +4,7 @@
 #include "game/chara_funcs.h"
 #include "game/flag_funcs.h"
 #include "game/param_funcs.h"
+#include "game/damage_funcs.h"
 
 struct Group {
     unsigned int flags[3];
@@ -71,10 +72,6 @@ struct BattleUnitView : BattleUnit {
     void *F0() const { return actor; }
 };
 
-extern "C" {
-void Damage_CalcPhysical(void *, void *, Info *);
-}
-
 inline bool HasAt(Group *group, int i, int j)
 {
     int word, bit;
@@ -141,7 +138,7 @@ void BattleUnit_PrepareHit(BattleUnitView *unit, int unused, unsigned char flag,
         int lost = m - Chara_GetHp(unit->actor);
         info.multiplier = ((float)info.power + (float)(info.power * lost) / (float)m) / 100.0f;
     }
-    Damage_CalcPhysical(unit->actor, foe->actor, &info);
+    Damage_CalcPhysical(unit->actor, foe->actor, (DamageView *)&info);
     bool hit = info.isCrit;
     int dmg = info.damage;
     int f4 = 4;

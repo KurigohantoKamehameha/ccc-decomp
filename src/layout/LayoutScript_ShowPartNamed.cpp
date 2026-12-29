@@ -1,3 +1,5 @@
+#include "game/layout_funcs.h"
+
 struct Layout;
 
 struct E60 {
@@ -36,10 +38,9 @@ struct O {
     int f224;
 };
 
-extern "C" int LayoutScript_FindPart(O *, int);
 extern "C" void LayoutScript_ShowPart(O *, int, unsigned char);
 
 extern "C" void LayoutScript_ShowPartNamed(Layout *script, int id, unsigned char on)
 {
-    LayoutScript_ShowPart((O *)script, LayoutScript_FindPart((O *)script, id), on);
+    LayoutScript_ShowPart((O *)script, LayoutScript_FindPart((Script *)((O *)script), (const char *)id), on);
 }

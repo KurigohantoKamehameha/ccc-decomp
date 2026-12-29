@@ -14,6 +14,7 @@
 #include "game/mem_funcs.h"
 #include "game/script_funcs.h"
 #include "game/chara_ids.h"
+#include "game/effect_system_funcs.h"
 extern "C" {
 void *__vec_new(void *, int, int, Script *(*)(Script *));
 }
@@ -34,7 +35,6 @@ struct Bg {
 };
 
 extern "C" {
-void EffectSystem_AddPack(int, int, int);
 extern const char s_battle_Script_chr_s_chrAct_dat[1], s_effect_battle_eb_s_efp[1], s_chr_kia_kia_skull_psp_Im[1],
     s_chr_kia_kia_skull_mob[1], s_chr_kia_kia_skull_Imta[1];
 }

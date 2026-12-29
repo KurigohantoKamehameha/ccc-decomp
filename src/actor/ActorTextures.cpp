@@ -2,10 +2,7 @@
 #include "game/actor_textures_funcs.h"
 #include "game/tex_bank_entry_funcs.h"
 #include "game/tex_pack_funcs.h"
-
-extern "C" {
-extern void TexBank_Destroy(ActorTextures *);
-}
+#include "game/tex_bank_funcs.h"
 
 ActorTextures *ActorTextures_Ctor(ActorTextures *textures)
 {
@@ -29,7 +26,7 @@ int ActorTextures_Load(ActorTextures *textures, const char *path)
 void ActorTextures_Release(ActorTextures *textures)
 {
     if (textures->textures != 0) {
-        TexBank_Destroy(textures);
+        TexBank_Destroy((TexBankEntry *)textures);
     }
     textures->part2 = -1;
     textures->part1 = -1;

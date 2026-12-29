@@ -5,6 +5,8 @@
 #include "game/layout_globals.h"
 #include "game/option_menu_globals.h"
 #include "game/surface_globals.h"
+#include "game/layout_funcs.h"
+#include "game/menu_indicator_funcs.h"
 
 extern "C" {
 struct Surf {
@@ -43,24 +45,13 @@ struct OptionMenu {
 
 extern const char *g_OptionBgParts[8], *g_OptionMenuShar32x3201Part;
 extern const char s_shar_csr_00_3[1], s_opt_csr_l[1];
-void Layout_Update(void *);
-void Layout_GetPartPos(void *, int, Pos2W *);
 Pos2W Vfpu_Vec2Add(const Pos2W *, const Pos2W *);
-void Layout_SetPartPos(void *, int, Pos2W *);
-LayoutColor Layout_GetPartColor(void *, int);
-void MenuIndicator_Update(Lay *);
-void Layout_SetPartAlpha(void *, int, LayoutColor);
-void Layout_SetAllPartOffsets(void *, Pos2W *);
-void Layout_SetFlags(void *, int);
-void Layout_ClearFlags(void *, int);
-LayoutColor Layout_GetPartColorNamed(void *, const char *);
-void Layout_SetPartColor(void *, int, LayoutColor);
 }
 
 inline void Tint(Lay *d, LayoutColor c)
 {
     for (int i = 0; i < d->count; i++)
-        Layout_SetPartAlpha(d, i, c);
+        Layout_SetPartAlpha((Layout *)d, i, c);
 }
 
 inline int Min(int a, int b)
@@ -83,37 +74,37 @@ extern "C" void OptionMenu_Update(OptionMenu *optionMenu)
 {
     OptionMenu_CallState(optionMenu->seq, optionMenu);
     Lay *l = &optionMenu->l50;
-    Layout_Update(l);
+    Layout_Update((Layout *)l);
     Pos2W a(0.0f, 0.0f);
-    Layout_GetPartPos(l, Layout_FindPart(l, (int)g_OptionBgParts[0]), &a);
+    Layout_GetPartPos((Layout *)l, Layout_FindPart(l, (int)g_OptionBgParts[0]), (Vec2 *)&a);
     const char *name = optionMenu->cursor[g_OptionBgParts];
     Pos2W b(0.0f, 0.0f);
-    Layout_GetPartPos(l, Layout_FindPart(l, (int)name), &b);
+    Layout_GetPartPos((Layout *)l, Layout_FindPart(l, (int)name), (Vec2 *)&b);
     Pos2W d(b.x, b.y - a.y);
     Pos2W e(0.0f, 0.0f);
-    Layout_GetPartPos(l, Layout_FindPart(l, (int)g_OptionMenuShar32x3201Part), &e);
+    Layout_GetPartPos((Layout *)l, Layout_FindPart(l, (int)g_OptionMenuShar32x3201Part), (Vec2 *)&e);
     e = Add(e, d);
-    Layout_SetPartPos(l, Layout_FindPart(l, (int)g_OptionMenuShar32x3201Part), &e);
+    Layout_SetPartPos((Layout *)l, Layout_FindPart(l, (int)g_OptionMenuShar32x3201Part), (const Vec2 *)&e);
     Pos2W f(0.0f, 0.0f);
-    Layout_GetPartPos(l, Layout_FindPart(l, (int)s_shar_csr_00_3), &f);
+    Layout_GetPartPos((Layout *)l, Layout_FindPart(l, (int)s_shar_csr_00_3), (Vec2 *)&f);
     f.y = b.y + 2.0f;
-    LayoutColor c = Layout_GetPartColor(l, Layout_FindPart(l, (int)name));
-    MenuIndicator_Update(&optionMenu->ind);
+    LayoutColor c = Layout_GetPartColor((Layout *)l, Layout_FindPart(l, (int)name));
+    MenuIndicator_Update((Layout *)&optionMenu->ind);
     optionMenu->ind.pos = f;
     Tint(&optionMenu->ind, c);
     int row = Min(6, optionMenu->cursor);
     Pos2W g(0.0f, 0.0f);
-    Layout_GetPartPos(l, Layout_FindPart(l, (int)s_opt_csr_l), &g);
+    Layout_GetPartPos((Layout *)l, Layout_FindPart(l, (int)s_opt_csr_l), (Vec2 *)&g);
     g.y += row * 21.0f;
-    Layout_SetAllPartOffsets(&optionMenu->lB0, &g);
+    Layout_SetAllPartOffsets((Layout *)&optionMenu->lB0, (const Vec2 *)&g);
     if (optionMenu->cursor >= 7)
-        Layout_SetFlags(&optionMenu->lB0, g_LayoutHidden);
+        Layout_SetFlags((Layout *)&optionMenu->lB0, g_LayoutHidden);
     else
-        Layout_ClearFlags(&optionMenu->lB0, g_LayoutHidden);
-    Layout_Update(&optionMenu->lB0);
-    LayoutColor k = Layout_GetPartColorNamed(l, s_opt_csr_l);
+        Layout_ClearFlags((Layout *)&optionMenu->lB0, g_LayoutHidden);
+    Layout_Update((Layout *)&optionMenu->lB0);
+    LayoutColor k = Layout_GetPartColorNamed((Layout *)l, s_opt_csr_l);
     for (int i = 0; i < optionMenu->lB0.count; i++)
-        Layout_SetPartColor(&optionMenu->lB0, i, k);
+        Layout_SetPartColor((Layout *)&optionMenu->lB0, i, k);
     int n = optionMenu->bgmVolume;
     int i = 0;
     Surf *v = optionMenu->s430;
@@ -123,8 +114,8 @@ extern "C" void OptionMenu_Update(OptionMenu *optionMenu)
         v++;
     } while (i < 10);
     Pos2W h(0.0f, 0.0f);
-    Layout_GetPartPos(l, Layout_FindPart(l, (int)g_OptionMenuOptCsr01Part), &h);
-    LayoutColor hc = Layout_GetPartColorNamed(l, g_OptionMenuOptCsr01Part);
+    Layout_GetPartPos((Layout *)l, Layout_FindPart(l, (int)g_OptionMenuOptCsr01Part), (Vec2 *)&h);
+    LayoutColor hc = Layout_GetPartColorNamed((Layout *)l, g_OptionMenuOptCsr01Part);
     for (int i = 0; i < n; i++) {
         Surf *v = &optionMenu->s430[i];
         v->flags &= ~g_SurfaceHidden;
@@ -143,8 +134,8 @@ extern "C" void OptionMenu_Update(OptionMenu *optionMenu)
         } while (i < 10);
     }
     Pos2W g2(0.0f, 0.0f);
-    Layout_GetPartPos(l, Layout_FindPart(l, (int)g_OptionMenuOptCsr02Part), &g2);
-    LayoutColor hd = Layout_GetPartColorNamed(l, g_OptionMenuOptCsr02Part);
+    Layout_GetPartPos((Layout *)l, Layout_FindPart(l, (int)g_OptionMenuOptCsr02Part), (Vec2 *)&g2);
+    LayoutColor hd = Layout_GetPartColorNamed((Layout *)l, g_OptionMenuOptCsr02Part);
     for (int i = 0; i < n; i++) {
         Surf *v = &optionMenu->s110[i];
         v->flags &= ~g_SurfaceHidden;

@@ -17,7 +17,7 @@ void DungeonMenu_Draw(DungeonMenu *dungeonMenu);
 void DungeonMenu_DrawHelp(DungeonMenu *shop);
 void DungeonMenu_DrawItemList(DungeonMenu *dungeonMenu);
 void DungeonMenu_DrawSkillList(DungeonMenu *dungeonMenu);
-void DungeonMenu_DrawTextAtPart(DungeonMenu *dungeonMenu, Mob *mob, int a, int index, float x, float y, const char *text, int rgb, int align);
+void DungeonMenu_DrawTextAtPart(DungeonMenu *dungeonMenu, Mob *mob, float x, float y, int a, int index, const char *text, int rgb, int align);
 void DungeonMenu_Dtor(DungeonMenu *dungeonMenu, int f);
 int DungeonMenu_IsBlockedByFlag3E(int arg0, int arg1);
 int DungeonMenu_IsBlockedByFlag42(int arg0, int arg1);

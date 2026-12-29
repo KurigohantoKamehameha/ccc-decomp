@@ -1,4 +1,5 @@
 #include "game/battle.h"
+#include "game/chara_flag_funcs.h"
 
 struct X {
     int a;
@@ -14,8 +15,6 @@ struct Sub {
     int a;
     struct Y *foe;
 };
-
-struct X *CharaFlag_Find(int);
 
 int Battle_HasFoeCharaFlag(struct Battle *battle)
 {

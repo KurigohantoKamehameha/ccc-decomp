@@ -22,16 +22,14 @@
 #include "game/vec.h"
 #include "game/vec_copy.h"
 #include "game/libc_funcs.h"
+#include "game/vec3_funcs.h"
 
 extern "C" {
-void Vec3_NormalizeXZ(const Pos3W *, Pos3W *);
-float Vec3_GetYaw(const Pos3W *);
 void Vfpu_Vec3Sub(Pos3W *, const Pos3W *, const Pos3W *);
 void Vfpu_Vec3Add(Pos3W *, const Pos3W *, const Pos3W *);
 void Vfpu_Vec3Scale(Pos3W *, const Pos3W *, float);
 void Vfpu_Vec3Normalize(Pos3W *, const Pos3W *);
 float Vfpu_Sqrtf(float);
-void Vec3_RotateAxis(Pos3W *, const Pos3W *, const Pos3W *, float);
 }
 
 void BattleUnit_DeleteAllEffects(BattleUnit *unit)
@@ -398,7 +396,7 @@ inline int Bn(int n)
 
 inline void Rp(Pos3W *o, const Pos3W &a, const Pos3W &ax, float g)
 {
-    Vec3_RotateAxis(o, &a, &ax, g);
+    Vec3_RotateAxis((Vec3W *)o, (Vec3W *)&a, (Vec3W *)&ax, g);
 }
 
 inline void Bone(GetEffectMatrixBattleUnitView *unit, int b, M4 *m)
@@ -454,7 +452,7 @@ M4 BattleUnit_GetEffectMatrix(GetEffectMatrixBattleUnitView *unit, int kind, Pos
         if (out) {
             Pos3W e;
             Vec3_NormalizeXZ(&d, &e);
-            out->y = Vec3_GetYaw(&e);
+            out->y = Vec3_GetYaw((Vec3 *)&e);
         }
         if (Chara_GetKind(unit->actor) != 2)
             Bone(unit, 2, &m);
@@ -525,7 +523,7 @@ M4 BattleUnit_GetEffectMatrix(GetEffectMatrixBattleUnitView *unit, int kind, Pos
         if (out) {
             Pos3W e;
             Vec3_NormalizeXZ(dp, &e);
-            out->y = Vec3_GetYaw(&e);
+            out->y = Vec3_GetYaw((Vec3 *)&e);
         }
         if (Chara_GetKind(unit->actor) != 2)
             Bone(unit, 2, &m);
@@ -573,7 +571,7 @@ M4 BattleUnit_GetEffectMatrix(GetEffectMatrixBattleUnitView *unit, int kind, Pos
             Pos3W e, h;
             Sub(h, b, a);
             Vec3_NormalizeXZ(&h, &e);
-            out->y = Vec3_GetYaw(&e);
+            out->y = Vec3_GetYaw((Vec3 *)&e);
         }
         break;
     }
@@ -595,7 +593,7 @@ M4 BattleUnit_GetEffectMatrix(GetEffectMatrixBattleUnitView *unit, int kind, Pos
         if (out) {
             Pos3W e;
             Vec3_NormalizeXZ(&d, &e);
-            out->y = Vec3_GetYaw(&e);
+            out->y = Vec3_GetYaw((Vec3 *)&e);
         }
         Pos3W p(m.w.x, m.w.y, m.w.z);
         float len = kind == 0xD || kind == 0x10 ? -0.717859983f : -0.752210021f;
@@ -631,7 +629,7 @@ M4 BattleUnit_GetEffectMatrix(GetEffectMatrixBattleUnitView *unit, int kind, Pos
         if (out) {
             Pos3W e;
             Vec3_NormalizeXZ(&d, &e);
-            out->y = Vec3_GetYaw(&e);
+            out->y = Vec3_GetYaw((Vec3 *)&e);
         }
         Pos3W p(m.w.x, m.w.y, m.w.z);
         float len = 0.0f, h = 0.0f, w = 0.0f;
@@ -694,7 +692,7 @@ M4 BattleUnit_GetEffectMatrix(GetEffectMatrixBattleUnitView *unit, int kind, Pos
         if (out) {
             Pos3W e;
             Vec3_NormalizeXZ(&d, &e);
-            out->y = Vec3_GetYaw(&e);
+            out->y = Vec3_GetYaw((Vec3 *)&e);
         }
         Bone(unit, 8, &m);
         Pos3W p(m.w.x, m.w.y, m.w.z);
@@ -744,7 +742,7 @@ M4 BattleUnit_GetEffectMatrix(GetEffectMatrixBattleUnitView *unit, int kind, Pos
         if (out) {
             Pos3W e;
             Vec3_NormalizeXZ(dp, &e);
-            out->y = Vec3_GetYaw(&e);
+            out->y = Vec3_GetYaw((Vec3 *)&e);
         }
         if (Chara_GetKind(unit->actor) != 2)
             Bone(unit, 2, &m);
@@ -766,7 +764,7 @@ M4 BattleUnit_GetEffectMatrix(GetEffectMatrixBattleUnitView *unit, int kind, Pos
         Pos3W e, h;
         Zx(h, m);
         Vec3_NormalizeXZ(&h, &e);
-        out->y = Vec3_GetYaw(&e);
+        out->y = Vec3_GetYaw((Vec3 *)&e);
     }
     return m;
 }

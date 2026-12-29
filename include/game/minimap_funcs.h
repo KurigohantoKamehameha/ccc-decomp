@@ -11,7 +11,7 @@ typedef struct Vec3 Vec3;
 extern "C" {
 #endif
 void Minimap_ClearEnemyFlags(void);
-void Minimap_Draw(Minimap *map, Marks *marks, Vec3 *c, int field, int radius, int alpha, int pri, int mode, float X, float Y, float scale);
+void Minimap_Draw(Minimap *map, Marks *marks, float X, float Y, Vec3 *c, int field, float scale, int radius, int alpha, int pri, int mode);
 MinimapMark *Minimap_FindEnemyFlag(MinimapMarks *minimapMarks, int key);
 void Minimap_InitGlobal(void);
 int Minimap_Load(MinimapMarks *minimapMarks);

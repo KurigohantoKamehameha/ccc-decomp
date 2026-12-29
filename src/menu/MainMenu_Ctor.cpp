@@ -10,6 +10,7 @@
 #include "game/layout_set_funcs.h"
 #include "game/layout_funcs.h"
 #include "game/main_menu_funcs.h"
+#include "game/main_menu_save_page_funcs.h"
 
 extern "C" {
 struct P {
@@ -18,7 +19,6 @@ struct P {
 
 extern struct P MainMenu_UpdateMain_method2;
 void __vec_new(void *, int, int, void *);
-void MainMenuSavePage_Ctor(void *);
 void MainMenuState_Ctor(void *);
 
 MainMenu *MainMenu_Ctor(MainMenu *menu)

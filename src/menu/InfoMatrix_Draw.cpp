@@ -8,6 +8,7 @@
 #include "game/surface_globals.h"
 #include "game/text_globals.h"
 #include "game/vec_copy.h"
+#include "game/menu_indicator_funcs.h"
 
 struct Color {
     unsigned char r, g, b, a;
@@ -89,7 +90,6 @@ int InfoMatrix_GetEntryState(S *, int);
 int Layout_GetPartColorNamed(void *, const char *);
 void Layout_SetPartColorNamed(void *, const char *, int);
 void Layout_Draw(void *);
-void MenuIndicator_Draw(void *);
 }
 
 inline void GetCol4(Color &c, void *lay, const char *name)

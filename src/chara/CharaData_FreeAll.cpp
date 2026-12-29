@@ -1,9 +1,9 @@
 #include "game/chara_data_globals.h"
+#include "game/chara_data_funcs.h"
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-int CharaData_Free(void *);
 
 void CharaData_FreeAll(void)
 {

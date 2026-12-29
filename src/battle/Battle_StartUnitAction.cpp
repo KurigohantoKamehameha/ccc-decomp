@@ -11,6 +11,7 @@
 #include "game/layout_funcs.h"
 #include "game/battle_action_funcs.h"
 #include "game/story_vars.h"
+#include "game/chara_funcs.h"
 
 struct BattleView : Battle {
     int W() const { return skillSide; }
@@ -18,7 +19,6 @@ struct BattleView : Battle {
 
 extern "C" {
 extern char s_skl_name_pc[1], s_skl_name_enm[1];
-int Chara_GetSkill(int, int, int, int);
 
 inline BattleUnit *At(BattleUnit **u, int i)
 {
@@ -45,13 +45,13 @@ int Battle_StartUnitAction(BattleView *view, int idx, int arg)
         Battle_SetChain(view, 0);
         int r;
         if (view->side[idx].action == 0x1F) {
-            r = Chara_GetSkill((int)unit->actor, 10, 1, 0);
+            r = Chara_GetSkill(unit->actor, 10, 1, 0);
             if (idx == 0)
                 Var_AddClamp(VAR_HOUGU_USED, 1, 0, 0x98967F);
             view->f458 = 1;
         } else {
             int kd = BattleAction_GetSkillSlot(view->side[idx].action);
-            r = Chara_GetSkill((int)unit->actor, kd, 1, 0);
+            r = Chara_GetSkill(unit->actor, kd, 1, 0);
             if (idx == 0)
                 Var_AddClamp(VAR_SKILLS_USED, 1, 0, 0x98967F);
         }

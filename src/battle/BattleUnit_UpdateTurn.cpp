@@ -1,6 +1,7 @@
 #include "game/battle_unit.h"
 #include "game/vfpu_funcs.h"
 #include "game/battle_unit_funcs.h"
+#include "game/vec3_funcs.h"
 
 struct BattleUnitView : BattleUnit {
     void Get(Vec3WA *r) const
@@ -19,9 +20,6 @@ struct BattleUnitView : BattleUnit {
 };
 
 extern "C" {
-void Vec3_NormalizeXZ(const Vec3WA *, Vec3WA *);
-float Vec3_GetYaw(const Vec3WA *);
-
 void BattleUnit_UpdateTurn(BattleUnitView *state)
 {
     if (state->turnMode == 0 || state->turnMode == 1) {
@@ -39,7 +37,7 @@ void BattleUnit_UpdateTurn(BattleUnitView *state)
             delta.y = difference.y;
             delta.z = difference.z;
             Vec3_NormalizeXZ(&delta, &direction);
-            state->rotation.y = Vec3_GetYaw(&direction);
+            state->rotation.y = Vec3_GetYaw((Vec3 *)&direction);
         }
         if (!state->turnMode)
             state->turnTarget = 0;

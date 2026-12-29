@@ -20,6 +20,8 @@
 #include "game/sound_globals.h"
 #include "game/battle_hud_globals.h"
 #include "game/story_flags.h"
+#include "game/chara_funcs.h"
+#include "game/menu_indicator_funcs.h"
 
 struct Color4 {
     unsigned char a, b, c, d;
@@ -98,8 +100,6 @@ struct G1 {
 };
 
 extern const char s_btl_spt_00[1], s_btl_spt_01[1];
-int Chara_GetSkill(int, int, int, int);
-void MenuIndicator_Update(Layout *);
 }
 
 inline bool Hit(int i)
@@ -159,7 +159,7 @@ extern "C" void BattleHud_UpdateSupport(BattleHudView *battleHud)
                     *old = t;
                     ScrollBarState_Dtor(&t, 2);
                     int c = BattleHud_CountSupport(battleHud->supportKind);
-                    ScrollBar_SetupEx((ScrollBar *)&battleHud->bar, 126.0f, c * 21, 0xFF92C928, 0xFF293E00, c, 0, 14);
+                    ScrollBar_SetupEx((ScrollBar *)&battleHud->bar, 126.0f, c * 21, 0xFF92C928, c, 0xFF293E00, 0, 14);
                 } else {
                     BarData t, r;
                     ScrollBarState_Assign(&r, &battleHud->bar);
@@ -176,7 +176,7 @@ extern "C" void BattleHud_UpdateSupport(BattleHudView *battleHud)
                         BattleView *b = ((BattleView *)Battle_Get());
                         if (b) {
                             BattleUnit *u = At(b->units, 0);
-                            int id = Chara_GetSkill((int)u->actor, battleHud->supportSkillSlot, 1, 0);
+                            int id = Chara_GetSkill(u->actor, battleHud->supportSkillSlot, 1, 0);
                             if (battleHud->supportCursor[battleHud->supportKind] != -1 && id != -1) {
                                 bool over = false;
                                 int cost = Skill_GetMpCost(id, u->actor, false);
@@ -268,7 +268,7 @@ extern "C" void BattleHud_UpdateSupport(BattleHudView *battleHud)
                                   battleHud->supportRow[battleHud->supportKind];
                         int id = -1;
                         if (act)
-                            id = Chara_GetSkill(act, top + bj, 1, 0);
+                            id = Chara_GetSkill((Actor *)act, top + bj, 1, 0);
                         if (id != -1) {
                             if (battleHud->supportRow[battleHud->supportKind] == i) {
                                 battleHud->supportSkillSlot = top + bj;

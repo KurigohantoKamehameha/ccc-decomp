@@ -8,9 +8,8 @@
 #include "game/sg_funcs.h"
 #include "game/layout_funcs.h"
 #include "game/sg_globals.h"
+#include "game/menu_indicator_funcs.h"
 extern "C" {
-void MenuIndicator_Update(void *);
-
 void Sg_Update(Sg *sg)
 {
     Sg_CallState(((char *)&sg->state), sg);
@@ -19,7 +18,7 @@ void Sg_Update(Sg *sg)
     Layout_Update(&sg->layoutB0);
     Layout_Update(&sg->layout110);
     Layout_Update(&sg->profileBarLayout);
-    MenuIndicator_Update(((char *)&sg->indicator));
+    MenuIndicator_Update(&sg->indicator);
     if (sg->mode == 1) {
         Layout_Update(&sg->profileLayout);
         SgParams st = sg->params;

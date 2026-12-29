@@ -1,6 +1,5 @@
 #include "game/info_matrix.h"
-
-void InfoMatrix_SetParam(void *, InfoMatrixParams *);
+#include "game/info_matrix_funcs.h"
 
 void InfoMatrix_Finish(InfoMatrix *matrix)
 {

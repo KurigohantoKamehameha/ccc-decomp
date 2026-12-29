@@ -21,7 +21,7 @@ void ScrollBar_Dtor(void *p, int flag)
 }
 
 void ScrollBar_SetupEx(
-    ScrollBar *bar, float height, float contentHeight, int barColor, int trackColor, float t, int e, int f)
+    ScrollBar *bar, float height, float contentHeight, int barColor, float t, int trackColor, int e, int f)
 {
     bar->current.offset = 0;
     bar->current.height = height;
@@ -205,7 +205,7 @@ extern "C" {
 extern Vertex g_ScrollBarQuad[4];
 }
 
-void ScrollBar_DrawRect(ScrollBar *bar, int color, float x, float y, float dx, float dy)
+void ScrollBar_DrawRect(ScrollBar *bar, float x, float y, float dx, float dy, int color)
 {
     float base = x;
     Vertex vertices[4];

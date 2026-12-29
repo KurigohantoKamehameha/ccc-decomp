@@ -175,7 +175,7 @@ void Sg_UpdateProfile(Sg *sg, int arg1)
                 }
                 int n = TextField_CalcHeight((int)sg->text0, 0x1C);
                 ScrollBar_SetupEx(
-                    (ScrollBar *)sg->scrollBar, 177.0f, n * D_08A2E0B0.y, 0xFFBEB450, 0xFF323232, n - 7, 1, 8);
+                    (ScrollBar *)sg->scrollBar, 177.0f, n * D_08A2E0B0.y, 0xFFBEB450, n - 7, 0xFF323232, 1, 8);
                 Pos2W o;
                 o.x = 452.0f;
                 o.y = 58.0f;
@@ -195,7 +195,7 @@ void Sg_UpdateProfile(Sg *sg, int arg1)
                 }
                 int n = TextField_CalcHeight((int)sg->text1, 0x1C);
                 ScrollBar_SetupEx(
-                    (ScrollBar *)sg->scrollBar, 177.0f, n * D_08A2E0D0.y, 0xFFBEB450, 0xFF323232, n - 7, 1, 8);
+                    (ScrollBar *)sg->scrollBar, 177.0f, n * D_08A2E0D0.y, 0xFFBEB450, n - 7, 0xFF323232, 1, 8);
                 Pos2W o;
                 o.x = 452.0f;
                 o.y = 58.0f;
@@ -215,7 +215,7 @@ void Sg_UpdateProfile(Sg *sg, int arg1)
                 }
                 int n = TextField_CalcHeight((int)sg->text2, 0x1C);
                 ScrollBar_SetupEx(
-                    (ScrollBar *)sg->scrollBar, 177.0f, n * D_08A2E0F0.y, 0xFFBEB450, 0xFF323232, n - 7, 1, 8);
+                    (ScrollBar *)sg->scrollBar, 177.0f, n * D_08A2E0F0.y, 0xFFBEB450, n - 7, 0xFF323232, 1, 8);
                 Pos2W o;
                 o.x = 452.0f;
                 o.y = 58.0f;
@@ -235,7 +235,7 @@ void Sg_UpdateProfile(Sg *sg, int arg1)
                 }
                 int n = TextField_CalcHeight((int)sg->text3, 0x1C);
                 ScrollBar_SetupEx(
-                    (ScrollBar *)sg->scrollBar, 177.0f, n * D_08A2E110.y, 0xFFBEB450, 0xFF323232, n - 7, 1, 8);
+                    (ScrollBar *)sg->scrollBar, 177.0f, n * D_08A2E110.y, 0xFFBEB450, n - 7, 0xFF323232, 1, 8);
                 Pos2W o;
                 o.x = 452.0f;
                 o.y = 58.0f;

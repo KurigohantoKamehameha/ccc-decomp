@@ -2,6 +2,7 @@
 #include "game/shop_panel_funcs.h"
 #include "game/shop_panel_globals.h"
 #include "game/selection_parts.h"
+#include "game/layout_funcs.h"
 
 extern "C" {
 struct S {
@@ -12,10 +13,6 @@ struct S {
         int a, cur;
     } sub;
 };
-
-void Layout_ResetParts(Layout *);
-int Layout_FindPart(Layout *, const char *);
-void Layout_BindSwapX(Layout *, int, int);
 
 inline void Swap(Layout *layout, const char *a, const char *b)
 {

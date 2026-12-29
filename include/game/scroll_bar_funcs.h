@@ -9,7 +9,7 @@ extern "C" {
 #endif
 void *ScrollBar_Ctor(ScrollBar *bar);
 void ScrollBar_Draw(ScrollBar *bar);
-void ScrollBar_DrawRect(ScrollBar *bar, int color, float x, float y, float dx, float dy);
+void ScrollBar_DrawRect(ScrollBar *bar, float x, float y, float dx, float dy, int color);
 void ScrollBar_Dtor(void *p, int flag);
 int ScrollBar_GetLayer(ScrollBar *bar);
 int ScrollBar_GetPriority(ScrollBar *bar);
@@ -24,8 +24,8 @@ void ScrollBar_SetBarColor(ScrollBar *bar, int barColor);
 void ScrollBar_SetLayer(ScrollBar *bar, int layer);
 void ScrollBar_SetPos(void *dArg, const void *sArg);
 void ScrollBar_SetPriority(ScrollBar *bar, int priority);
-void ScrollBar_Setup(void *bar, int b, int c, float x, float y, float z);
-void ScrollBar_SetupEx(ScrollBar *bar, float height, float contentHeight, int barColor, int trackColor, float t, int e, int f);
+void ScrollBar_Setup(void *bar, float x, float y, float z, int b, int c);
+void ScrollBar_SetupEx(ScrollBar *bar, float height, float contentHeight, int barColor, float t, int trackColor, int e, int f);
 void ScrollBar_SwapState(ScrollBar *state);
 void ScrollBar_ToEnd(ScrollBar *bar);
 void ScrollBar_ToTop(ScrollBar *bar);

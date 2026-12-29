@@ -15,10 +15,9 @@
 #include "game/tex_bank_funcs.h"
 #include "game/tutorial_funcs.h"
 #include "game/tutorial_globals.h"
+#include "game/gfx_funcs.h"
 
 extern "C" {
-extern void Gfx_DrawSprite(float x, float y, float scaleX, float scaleY, float rotation, unsigned int color, void *,
-    void *, int id, void *, int);
 extern char s_pack_tutorial_s[1];
 }
 

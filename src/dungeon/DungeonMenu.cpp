@@ -41,10 +41,7 @@
 #include "game/types.h"
 #include "game/var_funcs.h"
 #include "game/vec.h"
-
-extern "C" {
-void Gfx_DrawSprite(float, float, float, float, float, int, int, int, int, int, int);
-}
+#include "game/gfx_funcs.h"
 
 int DungeonMenu_IsBlockedByFlag3E(int arg0, int arg1)
 {
@@ -291,12 +288,12 @@ void DungeonMenu_DrawHelp(DungeonMenu *shop)
         ItemParam *item = (ItemParam *)Item_GetOwnedInCategory(shop->itemRow, 1, 0);
         if (!item)
             return;
-        DungeonMenu_DrawTextAtPart(shop, ((Mob *)shop->mob), -1, part, 0.0f, 0.0f, item->help, -1, 0);
+        DungeonMenu_DrawTextAtPart(shop, ((Mob *)shop->mob), 0.0f, 0.0f, -1, part, item->help, -1, 0);
         break;
     }
     case 2: {
         int id = Master_GetEquipSkill(Actor_FindByKind(0), shop->skillRow, 1);
-        DungeonMenu_DrawTextAtPart(shop, ((Mob *)shop->mob), -1, part, 0.0f, 0.0f, ChaData_Text4(id), -1, 0);
+        DungeonMenu_DrawTextAtPart(shop, ((Mob *)shop->mob), 0.0f, 0.0f, -1, part, ChaData_Text4(id), -1, 0);
         break;
     }
     }
@@ -342,14 +339,14 @@ struct Owner {
 };
 
 void DungeonMenu_DrawTextAtPart(
-    DungeonMenu *dungeonMenu, Mob *mob, int a, int index, float x, float y, const char *text, int rgb, int align)
+    DungeonMenu *dungeonMenu, Mob *mob, float x, float y, int a, int index, const char *text, int rgb, int align)
 {
     void *self = (void *)dungeonMenu;
     Owner *owner = (Owner *)mob;
     Entry *entry = &owner->table->entries[index];
-    Text_Draw(x + entry->x, y + (entry->y + 8.0f), a, -1, text, align,
-        entry->alpha << 24 | ((rgb >> 16) & 0xFF) << 16 | ((rgb >> 8) & 0xFF) << 8 | (rgb & 0xFF), 1.0f, 1.0f, 0,
-        0x200000, 1, entry->layer, 0, 0);
+    Text_Draw(x + entry->x, y + (entry->y + 8.0f), 1.0f, 1.0f, a, -1, text, align,
+        entry->alpha << 24 | ((rgb >> 16) & 0xFF) << 16 | ((rgb >> 8) & 0xFF) << 8 | (rgb & 0xFF), 0, 0x200000, 1,
+        entry->layer, 0, 0);
 }
 
 int DungeonMenu_CanUseItem(DungeonMenu *dungeonMenu)
@@ -438,7 +435,7 @@ void DungeonMenu_UpdateOpen(DungeonMenu *dungeonMenu)
         n = dungeonMenu->itemCount;
         dungeonMenu->visibleItems = Min(n, 6);
         float w = 126.0f, h = n * 21;
-        ScrollBar_Setup(dungeonMenu->scrollBar, 0xFF92C928, 0xFF293E00, w, h, n);
+        ScrollBar_Setup(dungeonMenu->scrollBar, w, h, n, 0xFF92C928, 0xFF293E00);
         ScrollBar_SetLayer((ScrollBar *)dungeonMenu->scrollBar, 1);
         ScrollBar_SetPriority((ScrollBar *)dungeonMenu->scrollBar, 5);
         ScrollBar_SetAdditive((ScrollBar *)dungeonMenu->scrollBar);
@@ -776,7 +773,7 @@ void DungeonMenu_DrawItemList(DungeonMenu *dungeonMenu)
                     if (DungeonMenu_IsItemBlocked(dungeonMenu, item->a, item->b))
                         col = dis;
                     DungeonMenu_DrawTextAtPart(
-                        dungeonMenu, ((Mob *)dungeonMenu->mob), 15, part, 0.0f, dy, item->name, col, 0);
+                        dungeonMenu, ((Mob *)dungeonMenu->mob), 0.0f, dy, 15, part, item->name, col, 0);
                     Number_Draw(&p, n, 1, 1, col, 1, 15);
                     if (img1) {
                         float sx = 1.0f, sy = 1.0f, r = 0.0f;
@@ -796,7 +793,7 @@ void DungeonMenu_DrawItemList(DungeonMenu *dungeonMenu)
         part = Mob_FindPart((((Mob *)dungeonMenu->mob)->layout), "list_font");
         if (part != -1)
             DungeonMenu_DrawTextAtPart(
-                dungeonMenu, ((Mob *)dungeonMenu->mob), 15, part, 0.0f, 0.0f, "-NO DATA-", 0xFFF0F0F0, 16);
+                dungeonMenu, ((Mob *)dungeonMenu->mob), 0.0f, 0.0f, 15, part, "-NO DATA-", 0xFFF0F0F0, 16);
     }
     if (dungeonMenu->itemCount)
         ScrollBar_Draw((ScrollBar *)dungeonMenu->scrollBar);

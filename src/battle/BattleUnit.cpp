@@ -55,11 +55,11 @@
 #include "game/vec3_funcs.h"
 #include "game/vec_ops.h"
 #include "game/vfpu_funcs.h"
+#include "game/pak_funcs.h"
 
 using namespace vec_ops;
 
 extern "C" {
-int Pak_PendingCount(void);
 extern void BattleUnit_GetEffectMatrix(Mat4 *m, void *a);
 extern int func_08821E40(int);
 extern const char s_chr_s_0004_mob[1], s_chr_s_0004_1d_mob[1], s_effect_battle_eb_sp_s_efp[1],

@@ -18,6 +18,7 @@
 #include "game/libc_funcs.h"
 #include "game/actor_flag_groups.h"
 #include "game/vec_ops.h"
+#include "game/gfx_funcs.h"
 
 using namespace vec_ops;
 #define PO(v, a, b, c, l, p, x, y) v, x, y, a, b, c, l, p
@@ -52,12 +53,8 @@ struct Marks {
 };
 
 int Gfx_DrawPoly(PO(TexColorVertex *, int, int, int, int, int, float, float));
-TexRef *Gfx_UseTexture(unsigned);
-void Gfx_RotatePoint(float *, float *, float);
 int GfxCmd_PushSprite(float, float, float, float, float, int, int, int, int, int, int);
 int GfxCmd_PushCallback(void (*)(void), int, int);
-void Gfx_SetLinearFilter(void);
-void Gfx_SetNearestFilter(void);
 extern const int D_089BC354[2], D_089BC35C[2], D_089BC364[2], D_089BC36C[2], D_089BC374[2], D_089BC37C[2],
     D_089BC384[2], D_089BC38C[2], D_089BC394[2], D_089BC39C[2], D_089BC3A4[2], D_089BC3AC[2];
 }
@@ -105,8 +102,8 @@ static inline void SetColor(TexColorVertex *vertex, int color)
 #define SY(v) ((v) - pz + Y - fz)
 #define MARK(tbl, x, y, ang) PUSH(col, 0, 0, tbl[mode], 0, pri, x, y, 1.0f, 1.0f, ang)
 
-void Minimap_Draw(Minimap *map, Marks *marks, Vec3 *c, int field, int radius, int alpha, int pri, int mode, float X,
-    float Y, float scale)
+void Minimap_Draw(Minimap *map, Marks *marks, float X, float Y, Vec3 *c, int field, float scale, int radius, int alpha,
+    int pri, int mode)
 {
     if (!map)
         return;
@@ -214,7 +211,7 @@ void Minimap_Draw(Minimap *map, Marks *marks, Vec3 *c, int field, int radius, in
                         if ((seen || show) && files[part->file]) {
                             if (strstr(files[part->file]->name, "flor_05_a")) {
                                 int id = 0x1160001;
-                                TexRef *im = Gfx_UseTexture(id);
+                                TexRef *im = (TexRef *)Gfx_UseTexture(id);
                                 if (im) {
                                     TexColorVertex q[4];
                                     float size = 1.0f;

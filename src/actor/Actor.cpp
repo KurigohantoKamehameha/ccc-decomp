@@ -51,6 +51,8 @@
 #include "game/vec3_funcs.h"
 #include "game/vec_ops.h"
 #include "game/vfpu_funcs.h"
+#include "game/angle_funcs.h"
+#include "game/camera_funcs.h"
 
 using namespace vec_ops;
 
@@ -58,12 +60,10 @@ extern "C" {
 void *__vec_new(void *, int, int, void *);
 void __vec_delete(void *, int, int, void (*)(PaletteAnim *), int, int);
 extern Mat4 Actor_GetWorldMatrix(Actor *);
-extern float Angle_AbsDiffRad(float, float);
 extern const char *g_AnkleShapeName[1];
 extern const char *g_AnkleShapeNames[2];
 extern const double g_PathTurnEpsilon;
 extern void Action_GetTargets(int *, int *, int *);
-float Camera_GetYaw(Camera *);
 }
 
 void Actor_MakePartner(const char *name)
@@ -360,10 +360,6 @@ void Actor_SetRotationVec(Actor *actor, const AnyVec3 *rotation)
     Actor_SetRotY(actor, v->y);
 }
 
-extern void sceVfpuMatrix4RotX(Mat44 *, Mat44 *, float);
-extern void sceVfpuMatrix4RotY(Mat44 *, Mat44 *, float);
-extern void sceVfpuMatrix4RotZ(Mat44 *, Mat44 *, float);
-extern void Vfpu_Mat4Translate(Mat44 *, Mat44 *, Vec4 *);
 extern void *memcpy(void *, const void *, unsigned int);
 
 void Actor_SetRotation(Actor *actor, const AnyVec3 *rotation)

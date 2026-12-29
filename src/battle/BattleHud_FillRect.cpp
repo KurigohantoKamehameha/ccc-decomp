@@ -1,5 +1,6 @@
 #include "game/libc_funcs.h"
 #include "game/battle_hud_funcs.h"
+#include "game/gfx_funcs.h"
 
 extern "C" {
 struct BattleVertex {
@@ -7,8 +8,6 @@ struct BattleVertex {
     unsigned color;
     float x, y, z;
 };
-
-int Gfx_DrawPoly(BattleVertex *, float, float, int, int, int, int, int);
 
 void BattleHud_FillRect(
     unsigned int color, int texture, int mode, int priority, float x, float y, float width, float height)
@@ -30,7 +29,7 @@ void BattleHud_FillRect(
         quad[2].y = y + height;
         quad[3].x = x + width;
         quad[3].y = y + height;
-        Gfx_DrawPoly(quad, 0.0f, 0.0f, mode, 0, texture, 0, priority);
+        Gfx_DrawPoly((TexColorVertex *)quad, 0.0f, 0.0f, mode, 0, texture, 0, priority);
     } else if (texture == 0x10003) {
         float step = 17.066668f;
         for (int i = 0; i < 15; i++) {
@@ -52,7 +51,7 @@ void BattleHud_FillRect(
             quad[2].v = 128.0f;
             quad[3].u = quad[2].u + step;
             quad[3].v = 128.0f;
-            Gfx_DrawPoly(quad, 0.0f, 0.0f, mode, 0, texture, 0, priority);
+            Gfx_DrawPoly((TexColorVertex *)quad, 0.0f, 0.0f, mode, 0, texture, 0, priority);
         }
     }
 }

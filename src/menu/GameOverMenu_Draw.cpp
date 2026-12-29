@@ -2,6 +2,7 @@
 #include "game/mob.h"
 #include "game/game_over.h"
 #include "game/game_over_menu_funcs.h"
+#include "game/popup_dialog_funcs.h"
 
 struct Color {
     unsigned char b[4];
@@ -16,9 +17,8 @@ extern char s_cgr_01[1], s_cgr_02[1], s_csr_00[1];
 int Mob_FindPart(void *, const char *);
 int Mob_GetPartColor(void *, int);
 void Mob_SetPartColor(void *, int, int);
-void Mob_Draw(void *, int, float, float);
+void Mob_Draw(void *, float, float, int);
 void Mob_GetPartPos(void *, int, Vec3Copy *);
-void PopupDialog_Draw(void *);
 
 inline void GetPos(Mob *mob, Vec3Copy *p, int part)
 {
@@ -54,7 +54,7 @@ void GameOverMenu_Draw(GameOver *gameOver)
         Vec3Copy *q = &p;
         if (id != -1)
             GetPos(gameOver->mob, q, id);
-        Mob_Draw(gameOver->loadMob->layout, 0, p.x, p.y + gameOver->choice * 20);
+        Mob_Draw(gameOver->loadMob->layout, p.x, p.y + gameOver->choice * 20, 0);
     }
     if (gameOver->state >= 1 && gameOver->state == 2)
         PopupDialog_Draw(&gameOver->dialog);

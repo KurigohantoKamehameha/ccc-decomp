@@ -27,7 +27,7 @@ struct Obj {
 
 extern int D_08A294C4;
 Color LayoutMob_GetPartColorNamed(Mob *, int);
-void Mob_Draw(void *, int, float, float);
+void Mob_Draw(void *, float, float, int);
 
 void DayResult_Draw(void *o)
 {
@@ -43,7 +43,7 @@ void DayResult_Draw(void *o)
             (((c.c >> 24) & 0xFF) << 24) | (((cur >> 16) & 0xFF) << 16) | (((cur >> 8) & 0xFF) << 8) | (cur & 0xFF);
         Surface_Draw((Surface *)(&((Obj *)o)->surface));
     }
-    Mob_Draw(((void *)((Obj *)o)->mob->layout), 0, 0.0f, 0.0f);
+    Mob_Draw(((void *)((Obj *)o)->mob->layout), 0.0f, 0.0f, 0);
     if (((Obj *)o)->activeState > 0 && ((Obj *)o)->activeState < 2) {
         DayResult_DrawStats((DayResult *)((Obj *)o));
     }

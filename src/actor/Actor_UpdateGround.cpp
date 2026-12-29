@@ -7,12 +7,11 @@
 #include "game/event_funcs.h"
 #include "game/vfpu_funcs.h"
 #include "game/collision_group_funcs.h"
+#include "game/bg_field_funcs.h"
 
 using namespace vec_ops;
 
 extern "C" {
-void *BgField_GetCollision(void);
-void *BgField_GetCollisionList(void);
 int CollisionData_RayCast(void *, Pos3W *, Pos3W *, int, int, Vec4A *, Pos3W *, int *, int);
 }
 
@@ -25,7 +24,7 @@ inline void Set(Pos3W &v, float x, float y, float z)
 
 void Actor_UpdateGround(Actor *actor)
 {
-    void *mesh = BgField_GetCollision();
+    void *mesh = (void *)BgField_GetCollision();
     void *group = BgField_GetCollisionList();
     if (Field_HasFlag(0x10000000))
         return;

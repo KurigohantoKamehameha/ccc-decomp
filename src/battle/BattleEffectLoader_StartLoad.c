@@ -1,11 +1,10 @@
 #include "game/battle_effect_paths.h"
+#include "game/battle_effect_paths_funcs.h"
 
 extern const char s_pack_0000_btl_cmn_eft[1], s_pack_0001_btl_s_d_mot[1], s_pack_0001_btl_s_mot[1];
 extern const char *Chara_GetSlot(int);
 extern void *memset(void *, int, unsigned);
 extern int sprintf(char *, const char *, ...);
-extern int BattleEffectPaths_SetCommon(BattleEffectPaths *, const char *);
-extern void BattleEffectPaths_SetUnit(BattleEffectPaths *, const char *, int);
 
 static inline int IsPlayer(int id)
 {

@@ -10,10 +10,7 @@
 #include "game/title_funcs.h"
 #include "game/title_scene_funcs.h"
 #include "game/title_scene_globals.h"
-
-extern "C" {
-extern int Pak_PendingCount();
-}
+#include "game/pak_funcs.h"
 
 bool TitleScene_Create(void)
 {

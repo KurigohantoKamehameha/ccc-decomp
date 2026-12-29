@@ -209,7 +209,7 @@ extern "C" void InfoMatrix_UpdateDetail(InfoMatrixView *matrix)
                             }
                             int h1 = TextField_CalcHeight(InfoMatrix_GetText(matrix, k, matrix->tab, t->c), 28);
                             ScrollBar_SetupEx((ScrollBar *)&matrix->scrollBar, 177.0f, h1 * D_08A2D930.y, 0xFFBEB450,
-                                0xFF323232, h1 - 7, 1, 8);
+                                h1 - 7, 0xFF323232, 1, 8);
                             Pos2 pos(452.0f, 58.0f);
                             ScrollBar_SetPos(&matrix->scrollBar, &pos);
                             ScrollBar_SetAdditive((ScrollBar *)&matrix->scrollBar);
@@ -264,7 +264,7 @@ extern "C" void InfoMatrix_UpdateDetail(InfoMatrixView *matrix)
                             }
                             int h1 = TextField_CalcHeight(InfoMatrix_GetText(matrix, h.a, matrix->tab, h.c), 28);
                             ScrollBar_SetupEx((ScrollBar *)&matrix->scrollBar, 177.0f, h1 * D_08A2D950.y, 0xFFBEB450,
-                                0xFF323232, h1 - 7, 1, 8);
+                                h1 - 7, 0xFF323232, 1, 8);
                             Pos2 pos(452.0f, 58.0f);
                             ScrollBar_SetPos(&matrix->scrollBar, &pos);
                             ScrollBar_SetAdditive((ScrollBar *)&matrix->scrollBar);

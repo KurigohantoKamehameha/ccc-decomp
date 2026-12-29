@@ -39,6 +39,7 @@
 #include "game/tex_bank_funcs.h"
 #include "game/text_globals.h"
 #include "game/vec_copy.h"
+#include "game/text_funcs.h"
 
 extern "C" {
 int __vec_new(void *, int, int, int (*)(void *));
@@ -61,7 +62,6 @@ extern Pos2 D_08A2D990;
 extern Pos2 D_08A2D9A0;
 extern Pos2 D_08A2D9B0;
 extern Pos2 D_08A2D9C0;
-void Text_DrawFormattedVec(Pos2 *, Pos2 *, Pos2 *, const char *, int, LayoutColor, int, int, int);
 extern Pos2 Vfpu_Vec2Add(const Pos2 &, const Pos2 &);
 extern char *g_InfoMatrixTabParts[6];
 extern const int g_InfoMatrixRuleIds[27];
@@ -1243,7 +1243,8 @@ void InfoMatrix_DrawEntry(void *s, const char *text1, const char *text2, const c
             c.g = 240;
             c.b = 240;
         }
-        Text_DrawFormattedVec(&pos, &D_08A2D980, &D_08A2D9A0, text1, 28, c, 1, 14, 0);
+        Text_DrawFormattedVec(
+            (const Vec2 *)&pos, (const Vec2 *)&D_08A2D980, (const Vec2 *)&D_08A2D9A0, text1, 28, c.word, 1, 14, 0);
         if (icon) {
             Layout_GetPartPos(
                 &((DrawEntryView *)s)->lB0, Layout_FindPart(&((DrawEntryView *)s)->lB0, (int)part3), (Vec2 *)&pos);
@@ -1270,7 +1271,8 @@ void InfoMatrix_DrawEntry(void *s, const char *text1, const char *text2, const c
             c.b = 240;
         }
         if (((DrawEntryView *)s)->texts)
-            Text_DrawFormattedVec(&pos, &D_08A2D990, &D_08A2D9B0, text2, 16, c, 1, 14, 0);
+            Text_DrawFormattedVec(
+                (const Vec2 *)&pos, (const Vec2 *)&D_08A2D990, (const Vec2 *)&D_08A2D9B0, text2, 16, c.word, 1, 14, 0);
     }
 }
 

@@ -15,8 +15,6 @@ typedef struct Model {
     R *motion;
 } Model;
 
-extern void *Model_GetBoneMatrix(Model *, int);
-
 void LookAt_UpdateBones(ActorMotion *motion, Model *model)
 {
     LookAt_ApplyPendingSync(motion);

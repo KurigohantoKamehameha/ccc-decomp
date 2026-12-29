@@ -12,6 +12,7 @@
 #include "game/uv_anim_pak_funcs.h"
 #include "game/chara_data_globals.h"
 #include "game/character_data.h"
+#include "game/effect_system_funcs.h"
 
 struct Model {
     int id, group, flags, variant, costume;
@@ -37,7 +38,6 @@ extern const char s_chr_s_0001_d_txb[1];
 extern const char s_chr_s_0001_txb[1];
 extern const char s_effect_field_ef_s_ex_efp[1];
 extern const char s_effect_field_ef_s_efp[1];
-void EffectSystem_AddPack(void *, int, int);
 }
 
 void Chara_LoadModelFiles(Model *model, int flags, int unused, int motion, unsigned char async)
@@ -116,9 +116,9 @@ void Chara_LoadModelFiles(Model *model, int flags, int unused, int motion, unsig
                     sprintf(path, s_effect_field_ef_s_efp, base);
                 model->effectPack = File_Load(path, 0, 0, -1, 0, 0);
                 if (async)
-                    EffectSystem_AddPack(model->effectPack, 1, 1);
+                    EffectSystem_AddPack((int)model->effectPack, 1, 1);
                 else
-                    EffectSystem_AddPack(model->effectPack, 1, 0);
+                    EffectSystem_AddPack((int)model->effectPack, 1, 0);
             }
         }
         if (motion) {

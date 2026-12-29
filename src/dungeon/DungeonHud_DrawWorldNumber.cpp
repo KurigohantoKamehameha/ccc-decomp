@@ -9,6 +9,7 @@
 #include "game/tex_bank_funcs.h"
 #include "game/libc_funcs.h"
 #include "game/camera_globals.h"
+#include "game/camera_funcs.h"
 extern "C" {
 struct Save {
     char pad[0xEB4];
@@ -16,9 +17,6 @@ struct Save {
 };
 
 extern Save g_Save;
-Vec4A *Camera_GetView(Camera *);
-float Camera_GetYaw(Camera *);
-void Camera_Project(Camera *, Vec3WA *, Vec3WA *);
 #define Mix(a, c) ((a) << 24 | ((c) >> 16 & 0xFF) << 16 | ((c) >> 8 & 0xFF) << 8 | ((c) & 0xFF))
 
 void DungeonHud_DrawWorldNumber(int a, Vec3WA *pos, int c, int d, int e, int f, int num, int alpha, float range)
@@ -37,7 +35,7 @@ void DungeonHud_DrawWorldNumber(int a, Vec3WA *pos, int c, int d, int e, int f, 
     fore[0] = 0xFF3E008B;
     fore[1] = 0xFF004659;
     fore[2] = 0xFF3E008B;
-    Vec4A *view = Camera_GetView(cam);
+    Vec4A *view = (Vec4A *)Camera_GetView(cam);
     in.x = pos->x;
     in.y = pos->y;
     in.z = pos->z;
@@ -67,7 +65,7 @@ void DungeonHud_DrawWorldNumber(int a, Vec3WA *pos, int c, int d, int e, int f, 
     p.x = pos->x + v.x;
     p.y = pos->y + 1.7f;
     p.z = pos->z + v.z;
-    Camera_Project(cam, &p, &p);
+    Camera_Project(cam, (Vec3 *)&p, (Vec3 *)&p);
     TexRef *texture = TexBank_GetImage(0x19006F);
     if (texture) {
         float x = p.x + texture->halfWidth;

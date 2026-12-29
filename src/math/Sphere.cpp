@@ -12,7 +12,7 @@ inline void Sub(Vec3W &o, const Vec3Copy &a, const Vec3Copy &b)
     o.z = r.z;
 }
 
-int Sphere_GetOverlap(const Vec3Copy *a, const Vec3Copy *b, float *out, float r0, float r1)
+int Sphere_GetOverlap(const Vec3Copy *a, const Vec3Copy *b, float r0, float r1, float *out)
 {
     Vec3W d, q;
     Sub(d, *a, *b);

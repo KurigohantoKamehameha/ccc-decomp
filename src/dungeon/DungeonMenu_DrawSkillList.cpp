@@ -13,10 +13,10 @@
 #include "game/chara_funcs.h"
 #include "game/layout_funcs.h"
 #include "game/dungeon_menu_globals.h"
+#include "game/gfx_funcs.h"
 extern "C" {
 int DungeonMenu_CanUseSkill(DungeonMenu *, int);
 void DungeonMenu_DrawTextAtPart(DungeonMenu *, Mob *, float, float, int, int, const char *, int, int);
-void Gfx_DrawSprite(float, float, float, float, float, int, int, int, int, int, int);
 
 void DungeonMenu_DrawSkillList(DungeonMenu *dungeonMenu)
 {

@@ -48,14 +48,13 @@
 #include "game/types.h"
 #include "game/vec.h"
 #include "game/vec_copy.h"
+#include "game/hud_text_funcs.h"
 
 extern "C" {
 extern int g_BattleListFlags;
 extern const int g_HitIconImages[18];
 Vec2A BattleHud_GetMarkerPos(BattleHud *, HudMarker *);
 extern int g_BattleHelpValue;
-extern int HudText_Clear(void *);
-extern int HudText_Set(void *, int, int);
 void Layout_ReadPartPosColor(void *, int, Pos3W *, Color *);
 extern const int g_BattleHudDigitImages[10];
 extern int D_08A286AC;
@@ -320,7 +319,7 @@ void BattleHud_DrawSkillRow(int iconX, int iconY, int nameX, int nameY, int cost
     int icon = Skill_GetIcon(skill);
     int offset = row * 21;
     BattleHud_DrawSprite(iconX, iconY + offset, 1.0f, 1.0f, 0.0f, iconColor, 0, 0, icon, 0, 15, 1, 1);
-    Text_Draw(nameX, nameY + offset + 8, 15, 15, (const char *)ChaData_Text0(skill), 16, color, 1.0f, 1.0f, 0, 0x200000,
+    Text_Draw(nameX, nameY + offset + 8, 1.0f, 1.0f, 15, 15, (const char *)ChaData_Text0(skill), 16, color, 0, 0x200000,
         0, 15, 0, 0);
     int cost = Skill_GetMpCost(skill, actor, 0);
     BattleHud_DrawFourDigits(cost, costX, costY + offset, color, 15);
@@ -343,7 +342,7 @@ void BattleHud_DrawItemRow(int iconX, int iconY, int nameX, int nameY, int numX,
 {
     int sprite = 0x1340006;
     BattleHud_DrawSprite(iconX, iconY + row * 21, 1.0f, 1.0f, 0.0f, iconColor, 0, 0, sprite, 0, 15, 1, 1);
-    Text_Draw(nameX, nameY + row * 21 + 8, 15, 15, item->name, 0, color, 1.0f, 1.0f, 0, 0x200000, 0, 15, 0, 0);
+    Text_Draw(nameX, nameY + row * 21 + 8, 1.0f, 1.0f, 15, 15, item->name, 0, color, 0, 0x200000, 0, 15, 0, 0);
     sprite = 0x1340044;
     BattleHud_DrawSprite(markX, markY + row * 21, 1.0f, 1.0f, 0.0f, color, 0, 0, sprite, 0, 15, 1, 1);
     for (int i = 0; i < 2; ++i) {
@@ -628,7 +627,7 @@ void BattleHud_OpenSupport(BattleHud *hud, bool on)
         hud->supportFlags |= 1;
         Play(0x1E, 1);
         int n = BattleHud_CountSupport(0);
-        ScrollBar_SetupEx((ScrollBar *)((BarData *)hud->scrollBar), 126.0f, n * 21, 0xFF92C928, 0xFF293E00, n, 0, 14);
+        ScrollBar_SetupEx((ScrollBar *)((BarData *)hud->scrollBar), 126.0f, n * 21, 0xFF92C928, n, 0xFF293E00, 0, 14);
         BarData t, r;
         ScrollBarState_Assign(&r, (BarData *)hud->scrollBar);
         t = r;
@@ -980,8 +979,8 @@ void BattleHud_ShowActionHelp(BattleHud *self, BattleUnit *unit)
 
 void BattleHud_ShowText(BattleHud *hud, int p1, int frames)
 {
-    HudText_Clear(((char *)&hud->message));
-    HudText_Set(((char *)&hud->message), p1, frames);
+    HudText_Clear((HudText *)&hud->message);
+    HudText_Set((HudText *)&hud->message, p1, frames);
 }
 
 void BattleHud_HideLog(BattleHud *hud)

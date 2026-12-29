@@ -17,7 +17,6 @@ struct Side {
 extern "C" {
 extern const char s_log_pc_bg[1], s_log_enm_bg[1], s_cmd_pc_00[1], s_cmd_pc_01[1], s_cmd_enm_00[1], s_cmd_enm_01[1],
     s_chain_no_pc[1], s_chain_no_enm[1];
-Side Battle_GetSide(int);
 }
 
 inline int Clamp(const int &v, const int &lo, const int &hi)

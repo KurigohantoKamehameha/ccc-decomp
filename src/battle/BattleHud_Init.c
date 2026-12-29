@@ -1,19 +1,19 @@
 #include "game/battle_hud.h"
+#include "game/scroll_bar_funcs.h"
+#include "game/battle_hud_funcs.h"
+#include "game/popup_dialog_funcs.h"
+#include "game/hud_text_funcs.h"
+#include "game/file_buf_funcs.h"
+#include "game/hud_help_funcs.h"
+#include "game/scroll_bar_state_funcs.h"
+#include "game/surface_funcs.h"
+#include "game/fade_rect_funcs.h"
 
-int FileBuf_Ctor();
-int HudHelp_Ctor();
-int HudText_Ctor();
-int BattleHud_LoadFiles();
-int PopupDialog_Ctor();
 int Layout_Ctor();
-int ScrollBarState_Init();
-int ScrollBar_Ctor();
 int Layout_Init();
-int Surface_Ctor();
-int FadeRect_Ctor();
 int __vec_new();
 
-struct BattleHud *BattleHud_Init(struct BattleHud *hud)
+BattleHud *BattleHud_Init(BattleHud *hud)
 
 {
     Layout_Init();

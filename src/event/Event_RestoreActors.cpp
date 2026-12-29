@@ -8,6 +8,7 @@
 #include "game/chara_funcs.h"
 #include "game/chara_param_funcs.h"
 #include "game/story_vars.h"
+#include "game/chara_pack_funcs.h"
 
 struct E {
     int id, lv, who;
@@ -23,15 +24,6 @@ struct Q {
     int n;
     unsigned char keepActorsVisible;
 };
-
-extern "C" {
-unsigned char CharaPack_GetAltData(int);
-void CharaPack_ResetBySecondaryId(int);
-void CharaPack_Spawn(int, int, int, int, int, int, unsigned char, void *, int, int, int, int, int, int, unsigned char,
-    unsigned char, unsigned char, unsigned char, unsigned char);
-CharaPackInfo *CharaPack_FindByCharaId(int);
-void CharaPack_Release2ByCharaId(int);
-}
 
 void Event_RestoreActors(Event *event)
 {
@@ -81,7 +73,7 @@ void Event_RestoreActors(Event *event)
                 lv = 4;
             unsigned char g = CharaPack_GetAltData(id);
             CharaPack_ResetBySecondaryId(id);
-            CharaPack_Spawn(f18, k, id, x, f24, n, 1, w, m, 0, who, lv, -1, 0, 0, g, 0, 0, b);
+            CharaPack_Spawn(f18, k, id, x, f24, n, 1, (int)w, m, 0, who, lv, -1, 0, 0, g, 0, 0, b);
             actor = Actor_FindById(((Q *)event)->e[i].id);
             if (actor) {
                 actor->scriptEntry = s;
@@ -91,7 +83,7 @@ void Event_RestoreActors(Event *event)
                     Actor_ShowByName((const char *)Chara_GetSlot(((Q *)event)->e[i].id), 0);
             }
         } else {
-            CharaPackInfo *info = CharaPack_FindByCharaId(((Q *)event)->e[i].id);
+            CharaPackInfo *info = (CharaPackInfo *)CharaPack_FindByCharaId(((Q *)event)->e[i].id);
             if (info) {
                 info->costume = who;
                 info->variant = lv;

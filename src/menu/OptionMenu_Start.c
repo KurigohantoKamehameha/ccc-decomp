@@ -1,7 +1,6 @@
 #include "game/option_menu.h"
 #include "game/option_menu_globals.h"
-
-extern void OptionMenu_SetParam(void *, OptionMenuParams *);
+#include "game/option_menu_funcs.h"
 
 void OptionMenu_Start(void)
 {

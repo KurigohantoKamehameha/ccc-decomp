@@ -4,6 +4,8 @@
 #include "game/layout_globals.h"
 #include "game/status_menu_globals.h"
 #include "game/surface_globals.h"
+#include "game/layout_funcs.h"
+#include "game/menu_indicator_funcs.h"
 
 extern "C" {
 struct __attribute__((aligned(16))) V : Vec2WA {
@@ -40,13 +42,7 @@ struct StatusMenu {
 
 extern const char *g_StatusMenuPositionSurfacesShar32x3200Part, *g_StatusMenuPositionSurfacesStBg01Part,
     *g_StatusMenuPositionSurfacesShar32x3201Part, *g_StatusMenuPositionSurfacesShar32x3202Part;
-void Layout_GetPartPos(Layout *, int, V *);
-LayoutColor Layout_GetPartColorNamed(Layout *, const char *);
-void Layout_ShowPartNamed(Layout *, const char *, int);
-void Layout_SetPartAlpha(Layout *, int, LayoutColor);
 void Vfpu_Vec2Add(Vec2WA *, Vec2WA *, Vec2WA *);
-void Layout_SetAllPartOffsets(Layout *, V *);
-void MenuIndicator_Update(void *);
 
 inline void Ind::Tint(LayoutColor c)
 {
@@ -79,7 +75,7 @@ void StatusMenu_PositionSurfaces(StatusMenu *statusMenu)
 {
     Layout *layout = (Layout *)statusMenu->lay;
     V a;
-    Layout_GetPartPos(layout, Layout_FindPart(layout, (int)g_StatusMenuPositionSurfacesShar32x3200Part), &a);
+    Layout_GetPartPos(layout, Layout_FindPart(layout, (int)g_StatusMenuPositionSurfacesShar32x3200Part), (Vec2 *)&a);
     LayoutColor c = Layout_GetPartColorNamed(layout, g_StatusMenuPositionSurfacesShar32x3200Part);
     for (int i = 0; i < 10; i++)
         Alpha(&statusMenu->a[i], c.word);
@@ -89,10 +85,10 @@ void StatusMenu_PositionSurfaces(StatusMenu *statusMenu)
     p.x = a.x + 36.0f + g_LayoutTextOffsetY;
     p.y = a.y + 129.0f;
     V q;
-    Layout_GetPartPos(layout, Layout_FindPart(layout, (int)g_StatusMenuPositionSurfacesStBg01Part), &q);
+    Layout_GetPartPos(layout, Layout_FindPart(layout, (int)g_StatusMenuPositionSurfacesStBg01Part), (Vec2 *)&q);
     bool last = statusMenu->row == 5;
     V r;
-    Layout_GetPartPos(layout, Layout_FindPart(layout, (int)g_StatusMenuPositionSurfacesSharCsr00Part), &r);
+    Layout_GetPartPos(layout, Layout_FindPart(layout, (int)g_StatusMenuPositionSurfacesSharCsr00Part), (Vec2 *)&r);
     if (!last) {
         Vec2WA off;
         float x = statusMenu->column, y = statusMenu->row;
@@ -106,7 +102,7 @@ void StatusMenu_PositionSurfaces(StatusMenu *statusMenu)
         Layout_ShowPartNamed(layout, g_StatusMenuPositionSurfacesShar32x3201Part, 0);
         Layout_ShowPartNamed(layout, g_StatusMenuPositionSurfacesShar32x3202Part, 1);
     }
-    Layout_SetAllPartOffsets(&statusMenu->ind, &r);
+    Layout_SetAllPartOffsets(&statusMenu->ind, (const Vec2 *)&r);
     MenuIndicator_Update(&statusMenu->ind);
     statusMenu->ind.Tint(c);
 }

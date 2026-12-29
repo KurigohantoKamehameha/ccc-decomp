@@ -10,8 +10,8 @@
 #include "game/mob_funcs.h"
 #include "game/layout_funcs.h"
 #include "game/dungeon_hud_globals.h"
+#include "game/sg_list_funcs.h"
 extern "C" {
-AssetSelection SgList_GetCurrent(void);
 void LayoutMob_ShowPart(Mob *, int, unsigned char);
 
 void DungeonHud_Draw(DungeonHud *dungeonHud)

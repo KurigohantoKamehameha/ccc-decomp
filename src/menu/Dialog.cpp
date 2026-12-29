@@ -10,6 +10,7 @@
 #include "game/system_dialog_funcs.h"
 #include "game/system_dialog_globals.h"
 #include "game/popup_dialog_funcs.h"
+#include "game/field_dialog_funcs.h"
 
 extern "C" {
 extern int g_DialogMotionCount;
@@ -35,17 +36,6 @@ inline Obj2 *Cur()
     return (Obj2 *)InstallNotice_Get();
 }
 }
-extern int FieldDialog_Create();
-extern int FieldDialog_Destroy();
-extern int FieldDialog_Get();
-extern int FieldDialog_Open(int, int, int, int);
-extern int FieldDialog_OpenItem(int, int, int, int);
-extern void FieldDialog_OpenMode3(void *, int);
-extern void FieldDialog_OpenMode4(void *, int);
-extern int FieldDialog_OpenMode5(int, int, int);
-extern int FieldDialog_OpenMode6(int, int, int);
-extern int FieldDialog_SetText(int, int, int);
-int FieldDialog_IsYes(int);
 }
 
 int Dialog_LoadAssets(void)
@@ -99,7 +89,7 @@ void Dialog_Open(int p0, int p1, int p2)
     if (r0 == 0) {
         return;
     }
-    FieldDialog_Open(r0, p0, p1, p2);
+    FieldDialog_Open((FieldDialog *)r0, p0, p1, p2);
 }
 
 void Dialog_OpenItem(int p0, int p1, int p2)
@@ -108,21 +98,21 @@ void Dialog_OpenItem(int p0, int p1, int p2)
     if (r0 == 0) {
         return;
     }
-    FieldDialog_OpenItem(r0, p0, p1, p2);
+    FieldDialog_OpenItem((void *)r0, p0, p1, p2);
 }
 
 void Dialog_OpenMode3(int a)
 {
     void *p = (void *)FieldDialog_Get();
     if (p)
-        FieldDialog_OpenMode3(p, a);
+        FieldDialog_OpenMode3((int)p, a);
 }
 
 void Dialog_OpenMode4(int a)
 {
     void *p = (void *)FieldDialog_Get();
     if (p)
-        FieldDialog_OpenMode4(p, a);
+        FieldDialog_OpenMode4((int)p, a);
 }
 
 void Dialog_OpenMode5(int p0, int p1)
@@ -149,7 +139,7 @@ void Dialog_OpenMode1(int p0, int p1)
     if (r0 == 0) {
         return;
     }
-    FieldDialog_Open(r0, p0, p1, 0x1);
+    FieldDialog_Open((FieldDialog *)r0, p0, p1, 0x1);
 }
 
 void Dialog_OpenMode2(int p0, int p1, int p2)
@@ -158,8 +148,8 @@ void Dialog_OpenMode2(int p0, int p1, int p2)
     if (r0 == 0) {
         return;
     }
-    FieldDialog_Open(r0, p0, p2, 0x2);
-    FieldDialog_SetText(r0, p1, 0x1);
+    FieldDialog_Open((FieldDialog *)r0, p0, p2, 0x2);
+    FieldDialog_SetText((FieldDialog *)r0, p1, 0x1);
 }
 
 int Dialog_GetYesNoResult(void)
@@ -170,7 +160,7 @@ int Dialog_GetYesNoResult(void)
     temp_v0 = FieldDialog_Get();
     var_v0 = 0;
     if (temp_v0 != 0) {
-        var_v0 = FieldDialog_IsYes(temp_v0);
+        var_v0 = FieldDialog_IsYes((FieldDialog *)temp_v0);
     }
     return var_v0;
 }

@@ -1336,10 +1336,10 @@ inline Vec2WA ToCam(float x, float y)
     }
 #define SPOS(k, i)                                                                                                     \
     v[k].x = out[i].x;                                                                                                 \
-    v[k].y = out[i].y;
+    v[k].y = out[i].y
 #define SUV(k, i)                                                                                                      \
     v[k].u = uv[i].x;                                                                                                  \
-    v[k].v = uv[i].y;
+    v[k].v = uv[i].y
 #define PT(i, X, Y, U, V)                                                                                              \
     pos[i].x = X;                                                                                                      \
     pos[i].y = Y;                                                                                                      \
@@ -1446,50 +1446,94 @@ int Layout_DrawPartA(MobLayout *mobLayout, MobPart *mobPart, int color, int no, 
                 v[i].z = 0.0f;
                 v[i].color = color;
             }
-            SPOS(0, 4)
-            SPOS(1, 5)
-            SPOS(2, 7)
-            SUV(0, 4)
-            SUV(1, 5)
-            SUV(2, 7) Gfx_DrawTriangle(x, y, v, mobPart->blend, mobPart->flip, id, mobLayout->layer, mobPart->priority);
-            SPOS(0, 3)
-            SPOS(1, 4)
-            SPOS(2, 6)
-            SUV(0, 3)
-            SUV(1, 4)
-            SUV(2, 6) Gfx_DrawTriangle(x, y, v, mobPart->blend, mobPart->flip, id, mobLayout->layer, mobPart->priority);
-            SPOS(0, 6)
-            SPOS(1, 4)
-            SPOS(2, 8)
-            SPOS(3, 9)
-            SUV(0, 6)
-            SUV(1, 4)
-            SUV(2, 8) SUV(3, 9)
-                Gfx_DrawPoly(v, x, y, mobPart->blend, mobPart->flip, id, mobLayout->layer, mobPart->priority);
-            SPOS(0, 4)
-            SPOS(1, 7)
-            SPOS(2, 9)
-            SPOS(3, 10)
-            SUV(0, 4)
-            SUV(1, 7)
-            SUV(2, 9) SUV(3, 10)
-                Gfx_DrawPoly(v, x, y, mobPart->blend, mobPart->flip, id, mobLayout->layer, mobPart->priority);
-            SPOS(0, 0)
-            SPOS(1, 1)
-            SPOS(2, 3)
-            SPOS(3, 4)
-            SUV(0, 0)
-            SUV(1, 1)
-            SUV(2, 3) SUV(3, 4)
-                Gfx_DrawPoly(v, x, y, mobPart->blend, mobPart->flip, id, mobLayout->layer, mobPart->priority);
-            SPOS(0, 1)
-            SPOS(1, 2)
-            SPOS(2, 4)
-            SPOS(3, 5)
-            SUV(0, 1)
-            SUV(1, 2)
-            SUV(2, 4) SUV(3, 5)
-                Gfx_DrawPoly(v, x, y, mobPart->blend, mobPart->flip, id, mobLayout->layer, mobPart->priority);
+            SPOS(0, 4);
+
+            SPOS(1, 5);
+
+            SPOS(2, 7);
+
+            SUV(0, 4);
+
+            SUV(1, 5);
+
+            SUV(2, 7);
+            Gfx_DrawTriangle(x, y, v, mobPart->blend, mobPart->flip, id, mobLayout->layer, mobPart->priority);
+            SPOS(0, 3);
+
+            SPOS(1, 4);
+
+            SPOS(2, 6);
+
+            SUV(0, 3);
+
+            SUV(1, 4);
+
+            SUV(2, 6);
+            Gfx_DrawTriangle(x, y, v, mobPart->blend, mobPart->flip, id, mobLayout->layer, mobPart->priority);
+            SPOS(0, 6);
+
+            SPOS(1, 4);
+
+            SPOS(2, 8);
+
+            SPOS(3, 9);
+
+            SUV(0, 6);
+
+            SUV(1, 4);
+
+            SUV(2, 8);
+            SUV(3, 9);
+
+            Gfx_DrawPoly(v, x, y, mobPart->blend, mobPart->flip, id, mobLayout->layer, mobPart->priority);
+            SPOS(0, 4);
+
+            SPOS(1, 7);
+
+            SPOS(2, 9);
+
+            SPOS(3, 10);
+
+            SUV(0, 4);
+
+            SUV(1, 7);
+
+            SUV(2, 9);
+            SUV(3, 10);
+
+            Gfx_DrawPoly(v, x, y, mobPart->blend, mobPart->flip, id, mobLayout->layer, mobPart->priority);
+            SPOS(0, 0);
+
+            SPOS(1, 1);
+
+            SPOS(2, 3);
+
+            SPOS(3, 4);
+
+            SUV(0, 0);
+
+            SUV(1, 1);
+
+            SUV(2, 3);
+            SUV(3, 4);
+
+            Gfx_DrawPoly(v, x, y, mobPart->blend, mobPart->flip, id, mobLayout->layer, mobPart->priority);
+            SPOS(0, 1);
+
+            SPOS(1, 2);
+
+            SPOS(2, 4);
+
+            SPOS(3, 5);
+
+            SUV(0, 1);
+
+            SUV(1, 2);
+
+            SUV(2, 4);
+            SUV(3, 5);
+
+            Gfx_DrawPoly(v, x, y, mobPart->blend, mobPart->flip, id, mobLayout->layer, mobPart->priority);
         }
     }
     return 1;
@@ -1594,50 +1638,94 @@ int Layout_DrawPartB(MobLayout *mobLayout, MobPart *mobPart, int color, int no, 
                 v[i].z = 0.0f;
                 v[i].color = color;
             }
-            SPOS(0, 4)
-            SPOS(1, 5)
-            SPOS(2, 7)
-            SUV(0, 4)
-            SUV(1, 5)
-            SUV(2, 7) Gfx_DrawTriangle(x, y, v, mobPart->blend, mobPart->flip, id, mobLayout->layer, mobPart->priority);
-            SPOS(0, 3)
-            SPOS(1, 4)
-            SPOS(2, 6)
-            SUV(0, 3)
-            SUV(1, 4)
-            SUV(2, 6) Gfx_DrawTriangle(x, y, v, mobPart->blend, mobPart->flip, id, mobLayout->layer, mobPart->priority);
-            SPOS(0, 0)
-            SPOS(1, 1)
-            SPOS(2, 3)
-            SPOS(3, 4)
-            SUV(0, 0)
-            SUV(1, 1)
-            SUV(2, 3) SUV(3, 4)
-                Gfx_DrawPoly(v, x, y, mobPart->blend, mobPart->flip, id, mobLayout->layer, mobPart->priority);
-            SPOS(0, 1)
-            SPOS(1, 2)
-            SPOS(2, 4)
-            SPOS(3, 5)
-            SUV(0, 1)
-            SUV(1, 2)
-            SUV(2, 4) SUV(3, 5)
-                Gfx_DrawPoly(v, x, y, mobPart->blend, mobPart->flip, id, mobLayout->layer, mobPart->priority);
-            SPOS(0, 6)
-            SPOS(1, 4)
-            SPOS(2, 8)
-            SPOS(3, 9)
-            SUV(0, 6)
-            SUV(1, 4)
-            SUV(2, 8) SUV(3, 9)
-                Gfx_DrawPoly(v, x, y, mobPart->blend, mobPart->flip, id, mobLayout->layer, mobPart->priority);
-            SPOS(0, 4)
-            SPOS(1, 7)
-            SPOS(2, 9)
-            SPOS(3, 10)
-            SUV(0, 4)
-            SUV(1, 7)
-            SUV(2, 9) SUV(3, 10)
-                Gfx_DrawPoly(v, x, y, mobPart->blend, mobPart->flip, id, mobLayout->layer, mobPart->priority);
+            SPOS(0, 4);
+
+            SPOS(1, 5);
+
+            SPOS(2, 7);
+
+            SUV(0, 4);
+
+            SUV(1, 5);
+
+            SUV(2, 7);
+            Gfx_DrawTriangle(x, y, v, mobPart->blend, mobPart->flip, id, mobLayout->layer, mobPart->priority);
+            SPOS(0, 3);
+
+            SPOS(1, 4);
+
+            SPOS(2, 6);
+
+            SUV(0, 3);
+
+            SUV(1, 4);
+
+            SUV(2, 6);
+            Gfx_DrawTriangle(x, y, v, mobPart->blend, mobPart->flip, id, mobLayout->layer, mobPart->priority);
+            SPOS(0, 0);
+
+            SPOS(1, 1);
+
+            SPOS(2, 3);
+
+            SPOS(3, 4);
+
+            SUV(0, 0);
+
+            SUV(1, 1);
+
+            SUV(2, 3);
+            SUV(3, 4);
+
+            Gfx_DrawPoly(v, x, y, mobPart->blend, mobPart->flip, id, mobLayout->layer, mobPart->priority);
+            SPOS(0, 1);
+
+            SPOS(1, 2);
+
+            SPOS(2, 4);
+
+            SPOS(3, 5);
+
+            SUV(0, 1);
+
+            SUV(1, 2);
+
+            SUV(2, 4);
+            SUV(3, 5);
+
+            Gfx_DrawPoly(v, x, y, mobPart->blend, mobPart->flip, id, mobLayout->layer, mobPart->priority);
+            SPOS(0, 6);
+
+            SPOS(1, 4);
+
+            SPOS(2, 8);
+
+            SPOS(3, 9);
+
+            SUV(0, 6);
+
+            SUV(1, 4);
+
+            SUV(2, 8);
+            SUV(3, 9);
+
+            Gfx_DrawPoly(v, x, y, mobPart->blend, mobPart->flip, id, mobLayout->layer, mobPart->priority);
+            SPOS(0, 4);
+
+            SPOS(1, 7);
+
+            SPOS(2, 9);
+
+            SPOS(3, 10);
+
+            SUV(0, 4);
+
+            SUV(1, 7);
+
+            SUV(2, 9);
+            SUV(3, 10);
+
+            Gfx_DrawPoly(v, x, y, mobPart->blend, mobPart->flip, id, mobLayout->layer, mobPart->priority);
         }
     }
     return 1;

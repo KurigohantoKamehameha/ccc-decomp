@@ -2,13 +2,13 @@
 #include "game/battle_prop_funcs.h"
 
 extern "C" {
-void Model_PlayMotion(float, void *, int, int, int, int);
+void Model_PlayMotion(void *, int, int, int, int, float);
 
 void BattleProp_PlayMotion(BattleProp *prop, int motion, unsigned char loop)
 {
     if (prop->model && prop->model->models) {
         int next = 0;
-        Model_PlayMotion(0.0f, prop->model->models, 1, motion, loop != 0, next);
+        Model_PlayMotion(prop->model->models, 1, motion, loop != 0, next, 0.0f);
     }
 }
 }

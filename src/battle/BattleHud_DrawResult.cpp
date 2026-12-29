@@ -21,6 +21,7 @@
 #include "game/battle_hud_globals.h"
 #include "game/layout_globals.h"
 #include "game/sound_globals.h"
+#include "game/layout_funcs.h"
 
 struct Units {
     BattleUnit *u[4];
@@ -59,20 +60,11 @@ struct Named {
 };
 
 extern "C" {
-void Layout_ReadPartPos3(Layout *, int, Pos3 *);
-LayoutColor Layout_GetPartColor(Layout *, int);
-LayoutColor Layout_GetPartColorNamed(Layout *, const char *);
 extern const char s_fmt_s_s_2[1], s_fmt_s_2[1], D_089B204C[1];
 void Text_Draw(
     float, float, float, float, int, int, const char *, int, unsigned int, int, unsigned int, int, int, int, int);
-void Layout_SetPartNamed(Layout *, const char *, int);
-void Layout_ShowPartNamed(Layout *, const char *, bool);
-void Layout_ShowPart(Layout *, int, bool);
-void Layout_SetPart(Layout *, int, int);
-void Layout_GetPartPos(Layout *, int, Pos2 *);
 void Layout_DrawTextNamed(
     Layout *, const char *, const Vec2 *, const char *, const Pos2 *, int, unsigned int, unsigned int, unsigned int);
-void Layout_Draw(Layout *);
 }
 
 inline float Ratio(BattleHud *battleHud)
@@ -139,7 +131,7 @@ void BattleHud_DrawResult(BattleHud *hud)
     Pos3 p(0.0f, 0.0f, 0.0f);
     BattleHud_SetResultLevels(hud, hud->resultLevel, hud->prevLevel);
     Layout *layout = &hud->resultLayout;
-    Layout_ReadPartPos3(layout, g_ResultParts[4], &p);
+    Layout_ReadPartPos3(layout, g_ResultParts[4], (Vec4 *)&p);
     LayoutColor c = Layout_GetPartColor(layout, g_ResultParts[4]);
     char name[0x100];
     sprintf(name, s_fmt_s_s_2, g_Save.familyName, ((char *)&g_Save.givenName));
@@ -164,16 +156,16 @@ void BattleHud_DrawResult(BattleHud *hud)
             Layout_ShowPartNamed(layout, g_ResultPartNames[3], false);
     } else
         Layout_ShowPart(layout, g_ResultParts[3], false);
-    Layout_ReadPartPos3(layout, g_ResultParts[9], &p);
+    Layout_ReadPartPos3(layout, g_ResultParts[9], (Vec4 *)&p);
     c = Layout_GetPartColor(layout, g_ResultParts[9]);
     BattleHud_DrawFiveDigits(g_Save.nextExp, (int)p.x, (int)p.y, (c.a << 24) | 0xFFFFFF, 0);
-    Layout_ReadPartPos3(layout, g_ResultParts[10], &p);
+    Layout_ReadPartPos3(layout, g_ResultParts[10], (Vec4 *)&p);
     c = Layout_GetPartColor(layout, g_ResultParts[10]);
     BattleHud_DrawFiveDigits(hud->resultExp, (int)p.x, (int)p.y, (c.a << 24) | 0xFFFFFF, 1);
-    Layout_ReadPartPos3(layout, g_ResultParts[7], &p);
+    Layout_ReadPartPos3(layout, g_ResultParts[7], (Vec4 *)&p);
     c = Layout_GetPartColor(layout, g_ResultParts[7]);
     BattleHud_DrawSevenDigits(g_Save.money, (int)p.x, (int)p.y, (c.a << 24) | (c.b << 16) | (c.g << 8) | c.r, 0);
-    Layout_ReadPartPos3(layout, g_ResultParts[8], &p);
+    Layout_ReadPartPos3(layout, g_ResultParts[8], (Vec4 *)&p);
     c = Layout_GetPartColor(layout, g_ResultParts[8]);
     BattleHud_DrawSevenDigits(hud->resultMoney, (int)p.x, (int)p.y, (c.a << 24) | 0xFFFFFF, 1);
     if (hud->dropCategory != -1 && hud->dropItem != -1) {
@@ -195,7 +187,7 @@ void BattleHud_DrawResult(BattleHud *hud)
         Layout_ShowPart(layout, 0x18, true);
         Layout_ShowPart(layout, 0x19, true);
         Layout_SetPart(layout, g_ResultParts[11], tex);
-        Layout_ReadPartPos3(layout, g_ResultParts[12], &p);
+        Layout_ReadPartPos3(layout, g_ResultParts[12], (Vec4 *)&p);
         c = Layout_GetPartColor(layout, g_ResultParts[12]);
         Text_Draw(p.x, p.y + 8.0f, 1.0f, 1.0f, 15, 15, buf, 0, (c.a << 24) | 0xFFFFFF, 0, 0x200000, 0, 13, 0, 0);
         if (g_ResultPhase == 0 && c.a >= 255) {
@@ -220,7 +212,7 @@ void BattleHud_DrawResult(BattleHud *hud)
         if (nm) {
             int tex = Skill_GetIcon(hud->newSkill);
             Pos2 q(0.0f, 0.0f);
-            Layout_GetPartPos(layout, Layout_FindPart(layout, (int)nm), &q);
+            Layout_GetPartPos(layout, Layout_FindPart(layout, (int)nm), (Vec2 *)&q);
             LayoutColor t = Layout_GetPartColorNamed(layout, nm);
             BattleHud_DrawSprite(q.x, q.y, 1.0f, 1.0f, 0.0f, t.word, 0, 0, tex, 0, 13, true, true);
         }
@@ -240,7 +232,7 @@ void BattleHud_DrawResult(BattleHud *hud)
         Layout_ShowPartNamed(layout, g_ResultPartNames[35], false);
     }
     Layout_ShowPart(layout, g_ResultParts[14], false);
-    Layout_ReadPartPos3(layout, g_ResultParts[14], &p);
+    Layout_ReadPartPos3(layout, g_ResultParts[14], (Vec4 *)&p);
     c = Layout_GetPartColor(layout, g_ResultParts[14]);
     float rate = R1(hud) * 86.0f;
     BattleHud_DrawImageRect((c.a << 24) | 0xFFF9C0, -1, 0, 0, 13, p.x, p.y, rate, 5.0f, 0.0f, 0.0f);
@@ -278,7 +270,7 @@ void BattleHud_DrawResult(BattleHud *hud)
         BattleHud_DrawResultRow(hud, (int *)&st, 3);
     }
     if (hud->resultState == 4 || hud->resultState == 5) {
-        Layout_ReadPartPos3(layout, g_ResultParts[13], &p);
+        Layout_ReadPartPos3(layout, g_ResultParts[13], (Vec4 *)&p);
         c = Layout_GetPartColor(layout, g_ResultParts[13]);
     }
     Layout_Draw(layout);

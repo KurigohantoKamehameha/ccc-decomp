@@ -37,6 +37,8 @@
 #include "game/text_globals.h"
 #include "game/vec.h"
 #include "game/vec_copy.h"
+#include "game/menu_indicator_funcs.h"
+#include "game/osioki_funcs.h"
 
 extern "C" {
 extern char g_SgDatPath[];
@@ -83,14 +85,10 @@ struct S1 {
     int charaId;
 };
 
-extern "C" {
-extern int Osioki_GetCharaCode(S1 *, int);
-}
-
 void *Sg_MakeDatPath(Osioki *osioki, int arg1)
 {
     S1 *sg = (S1 *)osioki;
-    int result = Osioki_GetCharaCode(sg, sg->charaId);
+    int result = (int)Osioki_GetCharaCode((Osioki *)sg, sg->charaId);
     if (result == 0) {
         return 0;
     }
@@ -102,7 +100,7 @@ void *Sg_MakeDatPath(Osioki *osioki, int arg1)
 void *Sg_MakeTxbPath(Osioki *osioki, int arg1)
 {
     S1 *sg = (S1 *)osioki;
-    int result = Osioki_GetCharaCode(sg, sg->charaId);
+    int result = (int)Osioki_GetCharaCode((Osioki *)sg, sg->charaId);
     if (result == 0) {
         return 0;
     }
@@ -1029,10 +1027,6 @@ struct SgView {
     unsigned char profileReady;
 };
 
-extern "C" {
-void MenuIndicator_Draw(Ind *);
-}
-
 inline Pos2W Add(const Pos2W &a, const Pos2W &b)
 {
     Pos2W r = Vfpu_Vec2Add(&a, &b);
@@ -1098,7 +1092,7 @@ void Sg_DrawProfile(SgView *screen)
         LayoutColor c = Layout_GetPartColorNamed((Layout *)&screen->l0, g_SgCursol00Part);
         SetPos(&screen->ind, p);
         SetCol(&screen->ind, c);
-        MenuIndicator_Draw(&screen->ind);
+        MenuIndicator_Draw((Layout *)&screen->ind);
     }
     FadeRect_Draw((FadeRect *)screen->fade);
     Pos2W size(g_DefaultTextSize, g_DefaultTextSize);

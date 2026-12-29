@@ -3,12 +3,9 @@
 #include "game/vec_copy.h"
 #include "game/vec_ops.h"
 #include "game/vfpu_funcs.h"
+#include "game/angle_funcs.h"
 
 using namespace vec_ops_copy;
-
-extern "C" {
-extern float Angle_AbsDiffRad(float, float);
-}
 
 void Vec3_RotateX(Vec3 *o, Vec3 *v, float a)
 {

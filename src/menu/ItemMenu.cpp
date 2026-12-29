@@ -366,7 +366,7 @@ void ItemMenu_UpdateOpen(void *sArg)
         Layout_SetPriority((Layout *)menu->indicator, 14);
         int n = Count(menu);
         float h = (float)n;
-        ScrollBar_SetupEx((ScrollBar *)menu->scrollBar, 126.0f, h * 21.0f, 0xFFBA8914, 0xFF293E00, h, 1, 14);
+        ScrollBar_SetupEx((ScrollBar *)menu->scrollBar, 126.0f, h * 21.0f, 0xFFBA8914, h, 0xFF293E00, 1, 14);
         ScrollBar_SetAdditive((ScrollBar *)menu->scrollBar);
         ItemMenu_SetPhase((ScreenState *)menu->state, 2);
         break;
@@ -408,8 +408,8 @@ void ItemMenu_UpdateMain(ItemMenu *menu)
         if (!menu->scrollBar.hasSaved) {
             ScrollBar_SaveState((ScrollBar *)((Bar *)&menu->scrollBar));
             int c = Count(menu);
-            ScrollBar_SetupEx((ScrollBar *)((Bar *)&menu->scrollBar), 126.0f, (float)c * 21.0f, 0xFFBA8914, 0xFF211803,
-                (float)c, 1, 14);
+            ScrollBar_SetupEx((ScrollBar *)((Bar *)&menu->scrollBar), 126.0f, (float)c * 21.0f, 0xFFBA8914, (float)c,
+                0xFF211803, 1, 14);
         } else
             ScrollBar_SwapState((ScrollBar *)((Bar *)&menu->scrollBar));
     } else if (MenuInput_IsSquarePressed(0)) {

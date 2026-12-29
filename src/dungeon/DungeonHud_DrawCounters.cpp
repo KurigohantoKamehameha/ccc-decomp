@@ -4,6 +4,7 @@
 #include "game/dungeon_hud_funcs.h"
 #include "game/libc_funcs.h"
 #include "game/dungeon_hud_globals.h"
+#include "game/gfx_funcs.h"
 
 extern "C" {
 struct Part {
@@ -42,7 +43,6 @@ extern const double D_089BBE38;
 extern const char *D_08A29418[3];
 void LayoutMob_ShowPartNamed(Layout *, const char *, int);
 Part *LayoutMob_GetPartNamed(Layout *, const char *);
-void Gfx_DrawSprite(float, float, float, float, float, unsigned int, int, int, int, int, int);
 }
 
 static inline float Clamp01(float x)

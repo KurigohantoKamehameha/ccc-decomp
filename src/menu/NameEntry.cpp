@@ -987,7 +987,7 @@ NameEntryView *NameEntry_Init(NameEntryView *s)
         memcpy(&r.nick[i * 2], g_NameEntryBlankChar, 2);
     }
     NameEntry_SetParam((NameEntryView *)s->seq, &r);
-    ScrollBar_SetupEx((ScrollBar *)s->scrollBar, 101.0f, 0.0f, 0xFFB2E463, 0xFF323800, 0.0f, 0, 8);
+    ScrollBar_SetupEx((ScrollBar *)s->scrollBar, 101.0f, 0.0f, 0xFFB2E463, 0.0f, 0xFF323800, 0, 8);
     ScrollBar_SetPos(s->scrollBar, g_NameEntryScrollBarPos);
     ScrollBar_SetAdditive((ScrollBar *)s->scrollBar);
     NameEntry_SetState((ScreenState *)s->seq, NameEntry_UpdateOpen_method, 0);

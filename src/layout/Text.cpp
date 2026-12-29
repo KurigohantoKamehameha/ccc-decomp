@@ -59,7 +59,7 @@ void Text_DrawVec(const Vec2 *origin, const Vec2 *scale, const Vec2 *clip, const
     Vec2 size = *scale;
     Vec2 scaled = size;
     Text_Draw(
-        pos.x, pos.y, (int)at.x, (int)at.y, text, align, color, scaled.x, scaled.y, 0, 0x200000, font, style, 0, 0);
+        pos.x, pos.y, scaled.x, scaled.y, (int)at.x, (int)at.y, text, align, color, 0, 0x200000, font, style, 0, 0);
 }
 
 void Text_DrawFormattedVec(const Vec2 *origin, const Vec2 *scale, const Vec2 *clip, const char *format, int align,
@@ -108,7 +108,7 @@ int Text_GetNumberVar(int i)
     return g_TextNumberVars[i];
 }
 
-int Text_Draw(float x, float y, int w, int h, const char *str, int align, unsigned int color, float sx, float sy,
+int Text_Draw(float x, float y, float sx, float sy, int w, int h, const char *str, int align, unsigned int color,
     int blend, unsigned int f1C, int a7, int s5, int s4, int s3)
 {
     if (str) {
@@ -153,8 +153,8 @@ int Text_Draw(float x, float y, int w, int h, const char *str, int align, unsign
     return 0;
 }
 
-int Text_DrawTwoColor(float x, float y, int w, int h, const char *str, int align, unsigned int col1, unsigned int col2,
-    float sx, float sy, int blend, unsigned int f1C, int s7, int s6, int s5, int s4)
+int Text_DrawTwoColor(float x, float y, float sx, float sy, int w, int h, const char *str, int align, unsigned int col1,
+    unsigned int col2, int blend, unsigned int f1C, int s7, int s6, int s5, int s4)
 {
     struct GfxTextCmd *cmd = (GfxTextCmd *)GfxCmd_New(0x58);
     if (cmd) {
@@ -1194,7 +1194,7 @@ typedef struct Font {
 } Font;
 
 int Text_DrawFontGlyphs(GfxTextCmd *gfxTextCmd, Font *font, int perRow, int unused, int perPage, const char *str,
-    const char *end, int n, int first, int width, float x, float y)
+    const char *end, int n, float x, float y, int first, int width)
 {
     int offset = 0;
     int count = 0;

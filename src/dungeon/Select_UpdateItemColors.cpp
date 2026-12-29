@@ -5,11 +5,11 @@
 #include "game/select_funcs.h"
 #include "game/layout_funcs.h"
 #include "game/select_globals.h"
+#include "game/menu_indicator_funcs.h"
 
 extern "C" {
 extern int D_08A29528[5];
 extern int D_08A2953C[5];
-extern void MenuIndicator_Draw(void *);
 
 void Select_UpdateItemColors(Select *select)
 {
@@ -34,6 +34,6 @@ void Select_UpdateItemColors(Select *select)
     for (k = 0; k < 5; k++)
         Select_DrawTextAtPart(select, ((Mob *)select->mob), 0, 0, (const char *)D_08A2953C[k],
             (const char *)(int)StringList_Get((StringList *)D_08A29520, k), col[k]);
-    MenuIndicator_Draw((char *)select + 0x50);
+    MenuIndicator_Draw((Layout *)((char *)select + 0x50));
 }
 }

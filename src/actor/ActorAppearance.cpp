@@ -31,7 +31,7 @@
 
 extern "C" {
 extern const double D_089A8078;
-void Gfx_DrawDisc(int, float, Vec3WA *, int, int, int);
+void Gfx_DrawDisc(int, Vec3WA *, int, int, int, float);
 extern int g_FaceShapeNames[4];
 extern int g_FacePartsShapeNames[4];
 extern int __vec_delete(void *, int, int, void *, int, int);
@@ -152,7 +152,7 @@ void Actor_DrawBlobShadow(Actor *actor, int setState, float y)
     position.y += 0.01f;
     int alpha = (float)(unsigned int)((color >> 24) & 0xFF) * ((float)actor->model.alpha / 255.0f);
     int faded = (alpha & 0xFF) << 24 | ((color >> 16) & 0xFF) << 16 | ((color >> 8) & 0xFF) << 8 | (color & 0xFF);
-    Gfx_DrawDisc(0, actor->settings->radius * 0.5f / D_089A8078, &position, 12, faded, 0);
+    Gfx_DrawDisc(0, &position, 12, faded, 0, actor->settings->radius * 0.5f / D_089A8078);
     if (setState)
         sceGuSetAllStatus((void *)status);
 }

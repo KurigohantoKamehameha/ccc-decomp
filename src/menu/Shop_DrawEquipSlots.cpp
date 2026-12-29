@@ -8,6 +8,9 @@
 #include "game/layout_globals.h"
 #include "game/shop_globals.h"
 #include "game/surface_globals.h"
+#include "game/layout_funcs.h"
+#include "game/equip_funcs.h"
+#include "game/shop_funcs.h"
 
 extern "C" {
 struct __attribute__((aligned(16))) VZ : Vec2WA {
@@ -63,18 +66,7 @@ struct Shop {
 
 extern const char *g_ShopFont07Part, *g_ShopItemIcon00Part, *g_ShopSharNo0600Part, *g_ShopSharNo0601Part,
     *g_ShopEquipSlotsFont00Part, *g_ShopItemIcon01Part;
-Entry *Equip_GetSlot0(void);
-Entry *Equip_GetSlot1(void);
-int Equip_GetOwnedCount(Entry *);
 void Layout_DrawTextNamed(Layout *, const char *, Vec2WA *, const char *, Vec2WA *, int, int, int, unsigned char);
-void Layout_GetPartPos(Layout *, int, Vec2WA *);
-LayoutColor Layout_GetPartColorNamed(Layout *, const char *);
-void Layout_OverridePartColorNamed(Layout *, const char *, LayoutColor);
-void Shop_DrawCounter(Shop *, Vec2WA *, int, LayoutColor);
-int Equip_FindOwned(int, int, Entry **, int *);
-int Equip_GetBoostedMpSlot0(Entry *);
-int Equip_GetBoostedMpSlot1(Entry *);
-int Equip_IsEquipped(Entry *);
 }
 
 inline void SetRgb(LayoutColor &c, int r, int g, int b)
@@ -89,15 +81,15 @@ inline void Rgb(LayoutColor &c, unsigned int v)
     SetRgb(c, v & 0xFF, (v >> 8) & 0xFF, (v >> 16) & 0xFF);
 }
 
-extern "C" void Shop_DrawEquipSlots(Shop *shop)
+void Shop_DrawEquipSlots(Shop *shop)
 {
     Sel *sel = &shop->sel;
-    Entry *e1 = Equip_GetSlot0();
-    Entry *e2 = Equip_GetSlot1();
+    Entry *e1 = (Entry *)Equip_GetSlot0();
+    Entry *e2 = (Entry *)Equip_GetSlot1();
     const char *n1 = e1 ? e1->name : g_EquipSlotEmptyText;
     const char *n2 = e2 ? e2->name : g_EquipSlotEmptyText;
-    Equip_GetOwnedCount(e1);
-    Equip_GetOwnedCount(e2);
+    Equip_GetOwnedCount((EquipParam *)e1);
+    Equip_GetOwnedCount((EquipParam *)e2);
     int cur = sel->equipSlot;
     bool first = cur == 0;
     bool second = cur == 1;
@@ -124,7 +116,7 @@ extern "C" void Shop_DrawEquipSlots(Shop *shop)
         Layout_OverridePartColorNamed(&shop->lay, g_ShopSlot02Part, c);
     }
     VZ q;
-    Layout_GetPartPos(&shop->lay, Layout_FindPart(&shop->lay, (int)g_ShopItemIcon00Part), &q);
+    Layout_GetPartPos(&shop->lay, Layout_FindPart(&shop->lay, (int)g_ShopItemIcon00Part), (Vec2 *)&q);
     LayoutColor cq = Layout_GetPartColorNamed(&shop->lay, g_ShopItemIcon00Part);
     shop->a.pos = q;
     shop->a.color = cq.word;
@@ -146,43 +138,43 @@ extern "C" void Shop_DrawEquipSlots(Shop *shop)
     if (actor)
         hp = Chara_GetMaxMp((Actor *)actor);
     VZ r;
-    Layout_GetPartPos(&shop->lay, Layout_FindPart(&shop->lay, (int)g_ShopSharNo0600Part), &r);
+    Layout_GetPartPos(&shop->lay, Layout_FindPart(&shop->lay, (int)g_ShopSharNo0600Part), (Vec2 *)&r);
     r.x -= 12.0f;
     LayoutColor cr = Layout_GetPartColorNamed(&shop->lay, g_ShopSharNo0600Part);
     if (sel->equipSlot == 0)
-        Shop_DrawCounter(shop, &r, hp, cr);
+        Shop_DrawCounter(shop, (const Vec2 *)&r, hp, cr.word);
     else if (sel->equipSlot == 1)
-        Shop_DrawCounter(shop, &r, hp, cr);
+        Shop_DrawCounter(shop, (const Vec2 *)&r, hp, cr.word);
     VZ t;
-    Layout_GetPartPos(&shop->lay, Layout_FindPart(&shop->lay, (int)g_ShopSharNo0601Part), &t);
+    Layout_GetPartPos(&shop->lay, Layout_FindPart(&shop->lay, (int)g_ShopSharNo0601Part), (Vec2 *)&t);
     t.x -= 12.0f;
     LayoutColor ct = Layout_GetPartColorNamed(&shop->lay, g_ShopSharNo0601Part);
     Entry *e = 0;
     int qty = 0;
-    Equip_FindOwned(sel->itemCategory, sel->itemId, &e, &qty);
+    Equip_FindOwned(sel->itemCategory, sel->itemId, (const EquipParam **)&e, &qty);
     if (e) {
         int n;
         if (sel->equipSlot == 0)
-            n = Equip_GetBoostedMpSlot0(e);
+            n = Equip_GetBoostedMpSlot0((EquipEntry *)e);
         else
-            n = Equip_GetBoostedMpSlot1(e);
-        if (!Equip_IsEquipped(e)) {
+            n = Equip_GetBoostedMpSlot1((EquipEntry *)e);
+        if (!Equip_IsEquipped((EquipEntry *)e)) {
             if (n < hp)
                 Rgb(ct, (*(unsigned int *)&g_StatUpColor));
             else if (hp < n)
                 Rgb(ct, (*(unsigned int *)&g_StatDownColor));
         }
-        Shop_DrawCounter(shop, &t, n, ct);
+        Shop_DrawCounter(shop, (const Vec2 *)&t, n, ct.word);
     }
     {
         Entry *f = 0;
         int qty2 = 0;
-        if (Equip_FindOwned(sel->itemCategory, sel->itemId, &f, &qty2)) {
+        if (Equip_FindOwned(sel->itemCategory, sel->itemId, (const EquipParam **)&f, &qty2)) {
             VN u(-8.0f, 0.0f);
             Layout_DrawTextNamed(
                 &shop->lay, g_ShopEquipSlotsFont00Part, (Vec2WA *)&g_LayoutTextScale, f->name, &u, 0, 3, -1, 0);
             VZ w;
-            Layout_GetPartPos(&shop->lay, Layout_FindPart(&shop->lay, (int)g_ShopItemIcon01Part), &w);
+            Layout_GetPartPos(&shop->lay, Layout_FindPart(&shop->lay, (int)g_ShopItemIcon01Part), (Vec2 *)&w);
             LayoutColor cw = Layout_GetPartColorNamed(&shop->lay, g_ShopItemIcon01Part);
             shop->c.pos = w;
             shop->c.color = cw.word;

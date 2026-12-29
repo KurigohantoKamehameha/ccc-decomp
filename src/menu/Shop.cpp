@@ -427,7 +427,7 @@ int Shop_IsItemEntryKind2(Shop *shop, ItemParam *item)
 
 inline void SetBar(Shop *shop, int n)
 {
-    ScrollBar_SetupEx(&shop->scrollBar, 133.0f, n * 19.0f, 0xFF92C928, 0xFF293E00, n, 1, 14);
+    ScrollBar_SetupEx(&shop->scrollBar, 133.0f, n * 19.0f, 0xFF92C928, n, 0xFF293E00, 1, 14);
 }
 
 void Shop_SetupItemList(Shop *shop, int motion)
@@ -979,7 +979,7 @@ void *Shop_LoadAssets(void *menuArg)
         Setup(&menu->aBC0[i], 0x134000E, 14);
     }
     Setup(&menu->aC60, 0x1340004, 14);
-    ScrollBar_SetupEx((ScrollBar *)menu->bar, 133.0f, 133.0f, 0xFF92C928, 0xFF293E00, 0.0f, 1, 14);
+    ScrollBar_SetupEx((ScrollBar *)menu->bar, 133.0f, 133.0f, 0xFF92C928, 0.0f, 0xFF293E00, 1, 14);
     MenuIndicator_Init((Layout *)menu->ind);
     menu->shopkeeper = Var_Get(VAR_CHAPTER);
     Shop_PlayFirstVoice((Shop *)menu);
