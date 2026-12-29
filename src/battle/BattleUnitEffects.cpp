@@ -770,10 +770,6 @@ M4 BattleUnit_GetEffectMatrix(GetEffectMatrixBattleUnitView *unit, int kind, Pos
 }
 }
 
-struct Group {
-    unsigned int flags[3];
-};
-
 struct BattleUnitView : BattleUnit {
     int Turn(int g, int j)
     {
@@ -788,7 +784,7 @@ struct BattleUnitView : BattleUnit {
     }
 };
 
-inline bool Has(Group *group, int i, int id)
+inline bool Has(EffectGroup *group, int i, int id)
 {
     int word, bit;
     Flag_Split(id, &word, &bit);
@@ -802,22 +798,22 @@ int BattleUnit_GetEffects(BattleUnit *unit, int *turns, int *vals, int mode, int
         vals[i] = 0;
         turns[i] = 0;
     }
-    if (Has(((Group *)((BattleUnitView *)unit)->effects), 0, id)) {
+    if (Has(((EffectGroup *)((BattleUnitView *)unit)->effects), 0, id)) {
         turns[0] = ((BattleUnitView *)unit)->Turn(0, id);
         vals[0] = ((BattleUnitView *)unit)->Val(0, id);
         n = 1;
     }
-    if ((mode == 1 || mode == -1) && Has(((Group *)((BattleUnitView *)unit)->effects), 2, id)) {
+    if ((mode == 1 || mode == -1) && Has(((EffectGroup *)((BattleUnitView *)unit)->effects), 2, id)) {
         turns[n] = ((BattleUnitView *)unit)->Turn(2, id);
         vals[n] = ((BattleUnitView *)unit)->Val(2, id);
         n++;
     }
-    if ((mode == 2 || mode == -1) && Has(((Group *)((BattleUnitView *)unit)->effects), 1, id)) {
+    if ((mode == 2 || mode == -1) && Has(((EffectGroup *)((BattleUnitView *)unit)->effects), 1, id)) {
         turns[n] = ((BattleUnitView *)unit)->Turn(1, id);
         vals[n] = ((BattleUnitView *)unit)->Val(1, id);
         n++;
     }
-    if ((mode == 3 || mode == -1) && Has(((Group *)((BattleUnitView *)unit)->effects), 3, id)) {
+    if ((mode == 3 || mode == -1) && Has(((EffectGroup *)((BattleUnitView *)unit)->effects), 3, id)) {
         turns[n] = ((BattleUnitView *)unit)->Turn(3, id);
         vals[n] = ((BattleUnitView *)unit)->Val(3, id);
         n++;
@@ -860,14 +856,14 @@ struct Units {
     }
 };
 
-inline bool HasAt(Group *group, int i, int j)
+inline bool HasAt(EffectGroup *group, int i, int j)
 {
     int word, bit;
     Flag_Split(j, &word, &bit);
     return (group[i].flags[word] & (1 << bit)) != 0;
 }
 
-inline bool Has0(Group *group, int j)
+inline bool Has0(EffectGroup *group, int j)
 {
     int word, bit;
     Flag_Split(j, &word, &bit);
@@ -876,7 +872,7 @@ inline bool Has0(Group *group, int j)
     return (*p & (1 << b)) != 0;
 }
 
-inline bool AnyAt(Group *group, int j)
+inline bool AnyAt(EffectGroup *group, int j)
 {
     int n = 0;
     for (int i = 0; i < 7; i++)
@@ -1068,7 +1064,7 @@ int BattleUnit_TryAddEffect(
                     immune = true;
                 break;
             }
-            if (pct > 0 && !immune && Has0(((Group *)unit->effects), 0x1F)) {
+            if (pct > 0 && !immune && Has0(((EffectGroup *)unit->effects), 0x1F)) {
                 res = 0;
                 t->hitFlags |= 0x8000;
             } else if (pct > 0 && !immune) {
@@ -1085,7 +1081,7 @@ int BattleUnit_TryAddEffect(
                     if (stat) {
                         if (unit->state == 8)
                             rate = (int)((float)pct * 0.5f);
-                        if (AnyAt(((Group *)unit->effects), 0x16) || AnyAt(((Group *)unit->effects), 0x17)) {
+                        if (AnyAt(((EffectGroup *)unit->effects), 0x16) || AnyAt(((EffectGroup *)unit->effects), 0x17)) {
                             float k = (256.0f - (float)BattleUnit_GetDamageCut((Actor *)unit)) / 256.0f;
                             rate = (int)((float)rate * k);
                         }

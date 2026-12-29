@@ -1,3 +1,5 @@
+#include "game/sg_funcs.h"
+#include "game/asset_buffer.h"
 #include "game/array_funcs.h"
 #include "game/actor_flags.h"
 #include "game/my_room.h"
@@ -333,11 +335,6 @@ struct B {
     virtual ~B();
 };
 
-struct P2 {
-    int a;
-    int b;
-};
-
 void MyRoom_Unload(MyRoom *myRoom)
 {
     if (((B *)myRoom->view))
@@ -350,10 +347,10 @@ void MyRoom_Unload(MyRoom *myRoom)
     NpcPack_Release();
     Layout_Release((Layout *)((char *)myRoom + 0xB0));
     Layout_Release((Layout *)((char *)myRoom + 0x50));
-    FileRef_Free((FileRef *)((P2 *)&g_MyRoomPos));
-    ((P2 *)&g_MyRoomPos)->a = 0;
-    ((P2 *)&g_MyRoomPos)->b = 0;
-    FileRef_Free((FileRef *)((P2 *)&g_MyRoomPos));
+    FileRef_Free((FileRef *)((AssetBuffer *)&g_MyRoomPos));
+    ((AssetBuffer *)&g_MyRoomPos)->data = 0;
+    ((AssetBuffer *)&g_MyRoomPos)->size = 0;
+    FileRef_Free((FileRef *)((AssetBuffer *)&g_MyRoomPos));
     Sound_FreeBank((Sound *)g_Sound, 4);
     Sound_FreeBank((Sound *)g_Sound, 0x58);
     MyRoom_FreeTexBank(myRoom);
@@ -464,26 +461,16 @@ void MyRoom_OpenPage1Alt(MyRoom *myRoom)
     MyRoom_SetPhase((MyRoom *)myRoom->state, 1);
 }
 
-struct R {
-    int a;
-    int b;
-    int c;
-    int d;
-    int e;
-    int f;
-    unsigned char g;
-};
-
 void MyRoom_OpenPage2(MyRoom *myRoom)
 {
-    struct R r;
-    r.a = myRoom->param[0];
-    r.c = myRoom->param[2];
-    r.d = myRoom->param[3];
-    r.e = myRoom->param[4];
-    r.f = myRoom->param[5];
-    r.g = myRoom->finished;
-    r.b = myRoom->params[2];
+    struct MyRoomParam r;
+    r.cursor = myRoom->param[0];
+    r.glassColumn = myRoom->param[2];
+    r.glassRow = myRoom->param[3];
+    r.legColumn = myRoom->param[4];
+    r.legRow = myRoom->param[5];
+    r.finished = myRoom->finished;
+    r.nextCursor = myRoom->params[2];
     MyRoom_SetParam(myRoom->state, (const MyRoomParam *)&r);
     myRoom->page = 2;
     Layout_PlayMotion(&myRoom->background, 11, 1, 0);
@@ -492,14 +479,14 @@ void MyRoom_OpenPage2(MyRoom *myRoom)
 
 void MyRoom_OpenPage4(MyRoom *myRoom)
 {
-    struct R r;
-    r.a = myRoom->param[0];
-    r.c = myRoom->param[2];
-    r.d = myRoom->param[3];
-    r.e = myRoom->param[4];
-    r.f = myRoom->param[5];
-    r.g = myRoom->finished;
-    r.b = myRoom->params[4];
+    struct MyRoomParam r;
+    r.cursor = myRoom->param[0];
+    r.glassColumn = myRoom->param[2];
+    r.glassRow = myRoom->param[3];
+    r.legColumn = myRoom->param[4];
+    r.legRow = myRoom->param[5];
+    r.finished = myRoom->finished;
+    r.nextCursor = myRoom->params[4];
     MyRoom_SetParam(myRoom->state, (const MyRoomParam *)&r);
     myRoom->page = 4;
     Layout_PlayMotion(&myRoom->background, 13, 1, 0);
@@ -508,14 +495,14 @@ void MyRoom_OpenPage4(MyRoom *myRoom)
 
 void MyRoom_OpenPage5(MyRoom *myRoom)
 {
-    struct R r;
-    r.a = myRoom->param[0];
-    r.c = myRoom->param[2];
-    r.d = myRoom->param[3];
-    r.e = myRoom->param[4];
-    r.f = myRoom->param[5];
-    r.g = myRoom->finished;
-    r.b = myRoom->params[5];
+    struct MyRoomParam r;
+    r.cursor = myRoom->param[0];
+    r.glassColumn = myRoom->param[2];
+    r.glassRow = myRoom->param[3];
+    r.legColumn = myRoom->param[4];
+    r.legRow = myRoom->param[5];
+    r.finished = myRoom->finished;
+    r.nextCursor = myRoom->params[5];
     MyRoom_SetParam(myRoom->state, (const MyRoomParam *)&r);
     myRoom->page = 5;
     Layout_PlayMotion(&myRoom->background, 15, 1, 0);
@@ -524,14 +511,14 @@ void MyRoom_OpenPage5(MyRoom *myRoom)
 
 void MyRoom_ReturnToPage4(MyRoom *myRoom)
 {
-    struct R r;
-    r.a = myRoom->param[0];
-    r.c = myRoom->param[2];
-    r.d = myRoom->param[3];
-    r.e = myRoom->param[4];
-    r.f = myRoom->param[5];
-    r.g = myRoom->finished;
-    r.b = myRoom->params[4];
+    struct MyRoomParam r;
+    r.cursor = myRoom->param[0];
+    r.glassColumn = myRoom->param[2];
+    r.glassRow = myRoom->param[3];
+    r.legColumn = myRoom->param[4];
+    r.legRow = myRoom->param[5];
+    r.finished = myRoom->finished;
+    r.nextCursor = myRoom->params[4];
     MyRoom_SetParam(myRoom->state, (const MyRoomParam *)&r);
     myRoom->page = 4;
     Layout_PlayMotion(&myRoom->background, 17, 1, 0);
@@ -540,14 +527,14 @@ void MyRoom_ReturnToPage4(MyRoom *myRoom)
 
 void MyRoom_ReturnToPage4Alt(MyRoom *myRoom)
 {
-    struct R r;
-    r.a = myRoom->param[0];
-    r.c = myRoom->param[2];
-    r.d = myRoom->param[3];
-    r.e = myRoom->param[4];
-    r.f = myRoom->param[5];
-    r.g = myRoom->finished;
-    r.b = myRoom->params[4];
+    struct MyRoomParam r;
+    r.cursor = myRoom->param[0];
+    r.glassColumn = myRoom->param[2];
+    r.glassRow = myRoom->param[3];
+    r.legColumn = myRoom->param[4];
+    r.legRow = myRoom->param[5];
+    r.finished = myRoom->finished;
+    r.nextCursor = myRoom->params[4];
     MyRoom_SetParam(myRoom->state, (const MyRoomParam *)&r);
     myRoom->page = 4;
     Layout_PlayMotion(&myRoom->background, 17, 1, 0);
@@ -1375,10 +1362,6 @@ Menu *MyRoom_Ctor(MyRoom *myRoom)
     return menu;
 }
 
-struct L {
-    char p[96];
-};
-
 struct Ind;
 
 struct Ind {
@@ -1424,7 +1407,7 @@ struct SM {
 
 struct C {
     char p[80];
-    L a, b;
+    Layout a, b;
     SM sm;
     Ind ind;
     char q[0xC];

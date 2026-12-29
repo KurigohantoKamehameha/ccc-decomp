@@ -1,3 +1,4 @@
+#include "game/field_model.h"
 #include "game/battle_prop.h"
 #include "game/battle_prop_funcs.h"
 #include "game/field_model_funcs.h"
@@ -94,22 +95,14 @@ void BattleProp_SetMotionFlag(BattleProp *prop, unsigned char paused)
         SetPaused((Model *)prop->model->models, paused);
 }
 
-struct Y {
-    char pad[0x80];
-    int c;
-    int d;
-    char pad2[0x1C0 - 0x88];
-    unsigned char b;
-};
-
 void BattleProp_ResetMotion(BattleProp **battleProp)
 {
     struct BattleProp *z = *battleProp;
     if (z) {
-        struct Y *y = ((struct Y *)z->model);
+        struct FieldModel *y = ((struct FieldModel *)z->model);
         if (y) {
-            y->c = 0;
-            y->d = 0;
+            y->paletteAnim.colors[4] = 0;
+            y->paletteAnim.colors[5] = 0;
         }
     }
 }
@@ -191,22 +184,12 @@ void BattleProp_Update(BattleProp *prop)
     }
 }
 
-typedef struct E {
-    char d[0x240];
-} E;
-
-typedef struct P {
-    E *arr;
-    char pad[0x490];
-    int n;
-} P;
-
 void BattleProp_Draw(BattleProp *prop)
 {
     int i;
-    if (((P *)prop->model) && prop->visible) {
-        for (i = 0; i < ((P *)prop->model)->n; i++) {
-            E *e = &((P *)prop->model)->arr[i];
+    if (((FieldModel *)prop->model) && prop->visible) {
+        for (i = 0; i < ((FieldModel *)prop->model)->modelCount; i++) {
+            FieldModelInstance *e =(FieldModelInstance *)(&((FieldModel *)prop->model)->models[i]);
             if (e)
                 Model_Draw((Model *)e);
         }

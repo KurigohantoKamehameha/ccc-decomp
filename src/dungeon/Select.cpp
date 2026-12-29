@@ -1,3 +1,4 @@
+#include "game/pad_repeat.h"
 #include "game/text_funcs.h"
 #include "game/select.h"
 #include "game/field_funcs.h"
@@ -243,15 +244,8 @@ void Select_DrawTextAtPart(Select *select, Mob *mob, int x, int y, const char *n
     }
 }
 
-typedef struct Pad {
-    char pad00[0x54];
-    int circlePressed;
-    int pad58;
-    int crossPressed;
-} Pad;
-
 extern "C" {
-extern Pad g_Pad;
+extern PadRepeat g_Pad;
 }
 
 static inline void play_se(int id, unsigned char bank)
@@ -275,7 +269,7 @@ void Select_Update(Select *select)
         break;
     case 0xA: {
         int moved = 0;
-        if ((unsigned char)(g_Pad.circlePressed == 0)) {
+        if ((unsigned char)(g_Pad.buttons[9].state == 0)) {
             int r = Select_GetSelectedAreaId(select);
             if (select->targetRow != select->row && r >= 0) {
                 select->step = 0x14;
@@ -285,7 +279,7 @@ void Select_Update(Select *select)
             } else {
                 play_se(7, 1);
             }
-        } else if ((unsigned char)(g_Pad.crossPressed == 0)) {
+        } else if ((unsigned char)(g_Pad.buttons[10].state == 0)) {
             play_se(5, 0);
             Mob_Play((Mob *)(int)((Mob *)select->mob), -1, 2, 0);
             select->step = 0x1E;

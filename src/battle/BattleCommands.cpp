@@ -679,10 +679,6 @@ int Battle_StepCmdRollTimer(Battle *battle)
     return 0;
 }
 
-struct Fl {
-    int w[3];
-};
-
 inline bool Bt(const int (*f)[3], int i, int n)
 {
     int w, k;
@@ -693,7 +689,7 @@ inline bool Bt(const int (*f)[3], int i, int n)
 inline bool Any(BattleUnit *unit)
 {
     int n = 0;
-    const int (*f)[3] = (const int (*)[3])((Fl *)unit->effects);
+    const int (*f)[3] = (const int (*)[3])((EffectGroup *)unit->effects);
     for (int i = 0; i < 7; i++)
         if (Bt(f, i, 0x15))
             n++;

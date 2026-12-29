@@ -1,3 +1,4 @@
+#include "game/shop_funcs.h"
 #include "game/actor_funcs.h"
 #include "game/actor_kinds.h"
 #include "game/cha_data_funcs.h"
@@ -173,29 +174,20 @@ int Equip_CountOwnedValid(void)
     return iVar4;
 }
 
-struct Equip {
-    int w[0x2E];
-};
-
-struct Slot {
-    Equip equip;
-    int value;
-};
-
 int Equip_ListOwned(EquipEntry *out, int max, int skip)
 {
-    if (!((Slot *)out) || max <= 0)
+    if (!((EquipEntry *)out) || max <= 0)
         return 0;
     int n = 0;
     int count = Equip_CountOwned();
     for (int i = 0; i < count; i++) {
-        Equip *equip = (Equip *)Equip_GetOwnedAt(i, 0);
+        EquipParam *equip = (EquipParam *)Equip_GetOwnedAt(i, 0);
         if (!equip)
             continue;
         if (--skip >= 0)
             continue;
-        ((Slot *)out)[n].equip = *equip;
-        ((Slot *)out)[n].value = Equip_GetOwnedCount((EquipParam *)equip);
+        ((EquipEntry *)out)[n].param = *equip;
+        ((EquipEntry *)out)[n].count = Equip_GetOwnedCount((EquipParam *)equip);
         if (++n >= max)
             break;
     }
@@ -465,18 +457,14 @@ int Equip_CountOwnedAll(void)
     return Equip_CountOwned();
 }
 
-struct S1 {
-    int value;
-};
-
 int Equip_GetOwned(int p0, const EquipParam **equipParam, int count)
 {
-    S1 *p1 = (S1 *)equipParam;
+    EquipParam *p1 = (EquipParam *)equipParam;
     int result = (int)Equip_GetOwnedAt(p0, (int *)count);
     if (result == 0) {
         return 0;
     }
-    p1->value = result;
+    p1->category = result;
     return 1;
 }
 

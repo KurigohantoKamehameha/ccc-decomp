@@ -1,3 +1,4 @@
+#include "game/battle_skills.h"
 #include "game/actor.h"
 #include "game/actor_funcs.h"
 #include "game/actor_motion.h"
@@ -516,12 +517,8 @@ int LookAt_IsTurnDone(ActorMotion *motion)
     return done & 0xFF;
 }
 
-struct MatrixWords {
-    int m[16];
-};
-
 extern "C" {
-extern MatrixWords Actor_GetHeadMatrix(Actor *);
+extern Mat4Rows Actor_GetHeadMatrix(Actor *);
 }
 
 inline void CopyRows(Mat4Rows *out, const Mat4Rows *matrix)
@@ -560,7 +557,7 @@ void LookAt_ReadHeadPose(ActorMotion *motion, Model *model)
     Mat4Rows *head = &motion->headMatrix;
     Vfpu_Mat4Identity(head);
     if (motion->actor && !(motion->flags & LOOK_AT_HOLD))
-        *(MatrixWords *)head = Actor_GetHeadMatrix(motion->actor);
+        *(Mat4Rows *)head = Actor_GetHeadMatrix(motion->actor);
     else
         Model_GetWorldMatrixById(motion->model, LOOK_AT_BONE_HEAD, head);
     CopyHeadMatrix(&matrix, head, motion);

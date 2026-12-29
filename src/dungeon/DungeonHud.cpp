@@ -1,3 +1,4 @@
+#include "game/mob_part.h"
 #include "game/array_funcs.h"
 #include "game/actor_kinds.h"
 #include "game/dungeon_hud.h"
@@ -563,24 +564,15 @@ void DungeonHud_DrawOverlay(DungeonHud *dungeonHud)
     }
 }
 
-struct Part {
-    char p[0x34];
-    float x;
-    char q[0x1C];
-    float y;
-    char r[0x12C];
-    LayoutColor col;
-};
-
 void DungeonHud_DrawFloorNumber(DungeonHud *dungeonHud)
 {
-    Part *part = (Part *)LayoutMob_GetPartNamed((Mob *)dungeonHud->statusMob, D_08A2940C);
+    MobPart *part = (MobPart *)LayoutMob_GetPartNamed((Mob *)dungeonHud->statusMob, D_08A2940C);
     if (part) {
         LayoutMob_ShowPartNamed((Mob *)dungeonHud->statusMob, (int)D_08A29410, 0);
         int n = g_GameState.area;
         if (n != 0x3B) {
             LayoutMob_ShowPartNamed((Mob *)dungeonHud->statusMob, (int)D_08A29410, 1);
-            LayoutColor c = part->col;
+            LayoutColor c = part->color;
             int v;
             if (n == 0x70 || n == 0x6E || n == 0x49)
                 n = 0;

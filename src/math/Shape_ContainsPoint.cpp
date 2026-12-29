@@ -5,9 +5,6 @@
 #include "game/vfpu_funcs.h"
 
 extern "C" {
-typedef struct Matrix {
-    Vec4A rows[4];
-} Matrix;
 
 typedef struct Shape {
     char pad00[0x14];
@@ -25,7 +22,7 @@ int Shape_ContainsPoint(const Vec4A *origin, const Shape *shape, const Vec4A *po
         if (!Sphere_Overlaps((const Vec3Copy *)point, (const Vec3Copy *)origin, 0.0f, shape->radius))
             return 0;
     } else if (shape->flags & 16) {
-        Matrix transform;
+        Mat44A transform;
         Vec4A position;
         Vec3A minimum;
         Vfpu_Mat4Identity(&transform);

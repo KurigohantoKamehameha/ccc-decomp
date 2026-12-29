@@ -23,11 +23,6 @@ struct H {
     int link;
 };
 
-struct Gs {
-    char pad0[0x4];
-    int flags;
-};
-
 extern "C" {
 void Chara_FillMp(Actor *, unsigned char, int);
 int Chara_GetExtraSkill(Actor *, int, int);
@@ -64,7 +59,7 @@ inline void Heal(Actor *actor)
 int Battle_Load(BattleView *view)
 {
     int res = 0;
-    ((Gs *)&g_GameState)->flags |= GAME_DUNGEON;
+    ((GameState *)&g_GameState)->flags |= GAME_DUNGEON;
     bool q = view->Has(0x10), p = (view->flags & 8) != 0;
     BattleEffect_SetFieldSlot(0);
     BattleEffect_SetBaseFieldSlot(0);

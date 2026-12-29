@@ -1,3 +1,4 @@
+#include "game/asset_selection.h"
 #include "game/vec_copy.h"
 #include "game/surface_funcs.h"
 #include "game/sg_entry_funcs.h"
@@ -20,11 +21,6 @@ struct Surf {
     void SetColor(int c) { color.word = c; }
 };
 
-struct R {
-    int a, n, c;
-    unsigned char ok, busy, x, y;
-};
-
 struct DungeonHud {
     char pad00[0x48];
     void *statusMob;
@@ -34,22 +30,22 @@ struct DungeonHud {
 
 extern "C" {
 extern const char *D_08A29414;
-R SgList_GetCurrent(void);
+AssetSelection SgList_GetCurrent(void);
 }
 
 extern "C" void DungeonHud_DrawSgIcons(DungeonHud *dungeonHud)
 {
-    R s;
+    AssetSelection s;
     s = SgList_GetCurrent();
-    if (!s.ok) {
+    if (!s.unlocked) {
         SgEntry_Dtor((AssetSelection *)&s, 2);
         return;
     }
-    if (s.busy) {
+    if (s.cleared) {
         SgEntry_Dtor((AssetSelection *)&s, 2);
         return;
     }
-    int n = s.n;
+    int n = s.level;
     Pos2W p(0.0f, 0.0f);
     LayoutMob_GetPartPosNamed((Mob *)dungeonHud->statusMob, (int)D_08A29414, (Vec4 *)&p);
     LayoutColor c = LayoutMob_GetPartColorNamed((Mob *)dungeonHud->statusMob, D_08A29414);

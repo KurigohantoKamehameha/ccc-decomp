@@ -1,3 +1,5 @@
+#include "game/title_funcs.h"
+#include "game/asset_buffer.h"
 #include "game/array_funcs.h"
 #include "game/info_mat_pop.h"
 #include "game/chunk_funcs.h"
@@ -43,15 +45,11 @@ extern char s_font_00_2[1];
 extern const ScreenStateFunc InfoMatPop_UpdateOpen_method;
 }
 
-typedef struct Assets {
-    void *left, *right;
-} Assets;
-
 unsigned char InfoMatPop_LoadAssets(void)
 {
-    Assets *assets = ((Assets *)&g_InfoMatPopText);
-    ((Assets *)&g_InfoMatPopText)->left = 0;
-    assets->right = 0;
+    AssetBuffer *assets = ((AssetBuffer *)&g_InfoMatPopText);
+    ((AssetBuffer *)&g_InfoMatPopText)->data = 0;
+    assets->size = 0;
     if (!LayoutRes_Load(s_interface_infomatpop_0000_dat, 0x412, (void *)1))
         return 0;
     LayoutRes_CenterScripts(0x412);
@@ -59,7 +57,7 @@ unsigned char InfoMatPop_LoadAssets(void)
         return 0;
     if (!TexBank_Load((char *)s_interface_infomatpop_0000_txb, 0x139, 0))
         return 0;
-    int loaded = FileRef_Load((int)s_interface_infomatpop_msg_bin, (FileRef *)&assets->left, (int)&assets->right);
+    int loaded = FileRef_Load((int)s_interface_infomatpop_msg_bin, (FileRef *)&assets->data, (int)&assets->size);
     if (loaded != 0)
         goto success;
     return 0;
@@ -417,12 +415,6 @@ unsigned int InfoMatPop_GetFlagTables(unsigned int param_1, unsigned int *param_
     }
     return 4 * 0;
 }
-
-struct State {
-    char p[0x10];
-    int f10;
-    char q[4];
-};
 
 struct GameState {
     int f0, f4;

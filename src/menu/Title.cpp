@@ -1,3 +1,4 @@
+#include "game/save_dialog_task.h"
 #include "game/camera_globals.h"
 #include "game/chunk_funcs.h"
 #include "game/dialog_funcs.h"
@@ -260,14 +261,9 @@ void Title_CreateMobs(Title *title)
     Task_SetPriority((Task *)title, 2);
 }
 
-struct SaveSlot {
-    char pad0[0x48];
-    char data[1];
-};
-
 struct SaveMenu {
     char pad0[0x48];
-    SaveSlot *slot;
+    SaveDialogTask *slot;
 };
 
 void Title_UpdateLoadSave(Title *shop)
@@ -281,7 +277,7 @@ void Title_UpdateLoadSave(Title *shop)
     case 10:
         if (SystemDialog_IsBusy((SystemDialog *)((SaveMenu *)g_SystemDialog)))
             break;
-        if (!SaveDialog_GetResult((SaveDialog *)((SaveMenu *)g_SystemDialog)->slot->data, 0)) {
+        if (!SaveDialog_GetResult((SaveDialog *)(char *)&((SaveMenu *)g_SystemDialog)->slot->dialog, 0)) {
             Save_LoadFromDialog();
             shop->installState = 60;
             Title_StartFade(shop, 0, 0xFF, 0x1E);
@@ -359,11 +355,6 @@ void Title_PlayCursorMotion(Title *title, int a, int b)
 
 typedef struct DrawPressStartMob DrawPressStartMob;
 
-typedef struct Scene {
-    char pad00[4];
-    DrawPressStartMob *mob;
-} Scene;
-
 void Title_DrawPressStart(Title *title)
 {
     LayoutColor color;
@@ -375,19 +366,19 @@ void Title_DrawPressStart(Title *title)
         alpha = 0.4f * (frame - 20) / 20.0f + 0.6f;
     }
     {
-        int part = Mob_FindPart((Script *)(((Scene *)title->mob)->mob), s_list_add);
+        int part = Mob_FindPart((Script *)(((Mob *)title->mob)->layout), s_list_add);
         if (part) {
-            color = Mob_GetPartColor((Script *)(((Scene *)title->mob)->mob), part);
+            color = Mob_GetPartColor((Script *)(((Mob *)title->mob)->layout), part);
             color.rgba[3] = (unsigned char)(int)(color.rgba[3] * alpha);
-            Mob_SetPartColor((Script *)(((Scene *)title->mob)->mob), part, color);
+            Mob_SetPartColor((Script *)(((Mob *)title->mob)->layout), part, color);
         }
     }
     {
-        int part = Mob_FindPart((Script *)(((Scene *)title->mob)->mob), s_press);
+        int part = Mob_FindPart((Script *)(((Mob *)title->mob)->layout), s_press);
         if (part) {
-            color = Mob_GetPartColor((Script *)(((Scene *)title->mob)->mob), part);
+            color = Mob_GetPartColor((Script *)(((Mob *)title->mob)->layout), part);
             color.rgba[3] = (unsigned char)(int)(color.rgba[3] * alpha);
-            Mob_SetPartColor((Script *)(((Scene *)title->mob)->mob), part, color);
+            Mob_SetPartColor((Script *)(((Mob *)title->mob)->layout), part, color);
         }
     }
 }
@@ -444,15 +435,6 @@ void Title_DeleteEffects(Title *title)
     }
 }
 
-struct S {
-    char p[0x48];
-    int state, step, installState, flags, idleTimer, bgm;
-    Mob *mob, *menuMob;
-    char q[0x24];
-    Effect *startEffect;
-    int cursor, stateFrame, fadeFrame, fadeFrames;
-};
-
 inline bool Hit(int i)
 {
     return g_Pad.btn[i].pressed == PAD_PRESSED;
@@ -465,7 +447,7 @@ inline void Play(int id, bool ch)
 
 void Title_UpdateMenu(void *titleArg)
 {
-    S *title = (S *)titleArg;
+    Title *title = (Title *)titleArg;
     switch (title->step) {
     case 0: {
         Mob_Play(title->mob, -1, 1, 0);

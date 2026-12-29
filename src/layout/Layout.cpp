@@ -1,3 +1,5 @@
+#include "game/render_task.h"
+#include "game/texture.h"
 #include "game/array_funcs.h"
 #include "game/layout.h"
 #include "game/gfx_cmd_funcs.h"
@@ -1231,64 +1233,40 @@ int Layout_DrawFrame(MobLayout *mobLayout, MobPart *mobPart, int a2, int a3, flo
     return 2;
 }
 
-struct RenderTask;
-
-struct Sub3D1 {
-    int flags;
-    char pad04[0x10];
-    int parent;
-    int f18;
-    float *images;
-    char pad20[0x24];
-    float offsetX;
-    char pad48[0x1C];
-    float offsetY;
-    char pad68[0x3C];
-    unsigned int scaleXFlags;
-    char padA8[0x18];
-    unsigned int scaleYFlags;
-    char padC4[0x34];
-    unsigned int rotXFlags;
-    char padFC[0x18];
-    unsigned int rotYFlags;
-    char pad118[0x18];
-    unsigned int rotZFlags;
-};
-
 int Layout_GetPartOffset(MobLayout *mobLayout, int a1, RenderTask *renderTask, float *a3, float *t0, float *t1)
 {
-    float *t2 = ((Sub3D1 *)renderTask)->images;
+    float *t2 =(float *)(((RenderTask *)renderTask)->data);
     struct MobKey *f50 = ((struct MobKey *)mobLayout->keys);
     int flag = 0;
-    if (((Sub3D1 *)renderTask)->parent != -1) {
-        a3[1] += (float)((struct MobPart *)mobLayout->parts)[((Sub3D1 *)renderTask)->parent].childOffsetY;
-        flag = ((struct MobPart *)mobLayout->parts)[((Sub3D1 *)renderTask)->parent].flags & 0x100;
+    if (((RenderTask *)renderTask)->parent != -1) {
+        a3[1] += (float)((struct MobPart *)mobLayout->parts)[((RenderTask *)renderTask)->parent].childOffsetY;
+        flag = ((struct MobPart *)mobLayout->parts)[((RenderTask *)renderTask)->parent].flags & 0x100;
     }
     if (f50) {
         struct MobKey *key = &f50[a1];
-        if (((key->flags & 0x10000) | flag) || (((Sub3D1 *)renderTask)->flags & 0x200)) {
+        if (((key->flags & 0x10000) | flag) || (((RenderTask *)renderTask)->flags & 0x200)) {
             if (key->rotX != 0.0f) {
                 t1[0] += key->rotX;
-                ((Sub3D1 *)renderTask)->rotXFlags |= 0x80000000;
+                ((RenderTask *)renderTask)->rotation[0].flags |= 0x80000000;
             }
             if (key->rotY != 0.0f) {
                 t1[1] += key->rotY;
-                ((Sub3D1 *)renderTask)->rotYFlags |= 0x80000000;
+                ((RenderTask *)renderTask)->rotation[1].flags |= 0x80000000;
             }
             if (key->rotZ != 0.0f) {
                 t1[2] += key->rotZ;
-                ((Sub3D1 *)renderTask)->rotZFlags |= 0x80000000;
+                ((RenderTask *)renderTask)->rotation[2].flags |= 0x80000000;
             }
             a3[0] += key->x;
             a3[1] += key->y;
-            if (((Sub3D1 *)renderTask)->flags & 0x2000) {
-                a3[0] += ((Sub3D1 *)renderTask)->offsetX;
-                a3[1] += ((Sub3D1 *)renderTask)->offsetY;
+            if (((RenderTask *)renderTask)->flags & 0x2000) {
+                a3[0] += ((RenderTask *)renderTask)->position[0].offset;
+                a3[1] += ((RenderTask *)renderTask)->position[1].offset;
             }
             t0[0] += key->scaleX;
             t0[1] += key->scaleY;
-            ((Sub3D1 *)renderTask)->scaleXFlags |= 0x80000000;
-            ((Sub3D1 *)renderTask)->scaleYFlags |= 0x80000000;
+            ((RenderTask *)renderTask)->scale[0].flags |= 0x80000000;
+            ((RenderTask *)renderTask)->scale[1].flags |= 0x80000000;
             key->flags &= ~0x10000;
             flag = 1;
         }
@@ -1297,7 +1275,7 @@ int Layout_GetPartOffset(MobLayout *mobLayout, int a1, RenderTask *renderTask, f
     }
     if (*t2 != 0.0f) {
         t1[2] += *t2;
-        ((Sub3D1 *)renderTask)->rotZFlags |= 0x80000000;
+        ((RenderTask *)renderTask)->rotation[2].flags |= 0x80000000;
     }
     return flag;
 }
@@ -1735,15 +1713,10 @@ struct ImgC {
     int flags;
 };
 
-struct ImgB {
-    char p[8];
-    ImgC *c;
-};
-
 inline void DrawQuad(
     TexColorVertex *vertex, TexRef *img, int id, MobLayout *layout, MobPart *part, int a, float x, float y)
 {
-    if (((ImgB *)img->texture)->c->flags & 1)
+    if (((Texture *)img->texture)->image->flags & 1)
         Gfx_DrawTiledImage(x, y, vertex, a, part->flip, id, layout->layer, part->priority);
     else
         Gfx_DrawPoly(vertex, x, y, a, part->flip, id, layout->layer, part->priority);

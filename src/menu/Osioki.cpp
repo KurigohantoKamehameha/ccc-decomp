@@ -1,3 +1,4 @@
+#include "game/effect.h"
 #include "game/array_funcs.h"
 #include "game/osioki.h"
 #include "game/effect_funcs.h"
@@ -787,15 +788,10 @@ void Osioki_ToggleLayoutFlags(Osioki *osioki, bool show)
     Layout_SetFlags(&osioki->filterLayout, g_LayoutHidden);
 }
 
-typedef struct M {
-    char p[0x90];
-    short flags;
-} M;
-
 void Osioki_CreateEffect(Osioki *osioki, int kind, int arg2)
 {
     int id = -1;
-    M *m;
+    Effect *m;
     switch (kind) {
     case 0:
         id = 0x2032172;
@@ -817,7 +813,7 @@ void Osioki_CreateEffect(Osioki *osioki, int kind, int arg2)
     }
     if (id != -1) {
         Osioki_DeleteEffect(osioki);
-        m = (M *)EffectSystem_Create(id, 1);
+        m = (Effect *)EffectSystem_Create(id, 1);
         if (m) {
             m->flags |= 0x4000;
             if (id == 4)
@@ -826,14 +822,9 @@ void Osioki_CreateEffect(Osioki *osioki, int kind, int arg2)
     }
 }
 
-struct S1 {
-    char pad0[0x92C];
-    int effect;
-};
-
 void Osioki_DeleteEffect(Osioki *osioki)
 {
-    S1 *p0 = (S1 *)osioki;
+    Osioki *p0 = (Osioki *)osioki;
     if (p0->effect == 0) {
         return;
     }

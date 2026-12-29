@@ -1,3 +1,4 @@
+#include "game/battle_unit.h"
 #include "game/battle.h"
 #include "game/chara_flag_funcs.h"
 
@@ -11,14 +12,9 @@ struct Y {
     int kind;
 };
 
-struct Sub {
-    int a;
-    struct Y *foe;
-};
-
 int Battle_HasFoeCharaFlag(struct Battle *battle)
 {
-    struct Sub *s = ((struct Sub *)&battle->units);
+    struct BattleUnit *s = ((struct BattleUnit *)&battle->units);
     struct X *x;
     if (!s->foe)
         return 0;

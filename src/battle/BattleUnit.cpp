@@ -1,3 +1,4 @@
+#include "game/model.h"
 #include "game/battle_unit.h"
 #include "game/actor.h"
 #include "game/actor_funcs.h"
@@ -103,11 +104,6 @@ int BattleUnit_HasShadow(int arg0, int arg1)
     return 0;
 }
 
-struct UpdateHouguLoadA {
-    char p[0x8DC];
-    int model;
-};
-
 struct UpdateHouguLoadBattleUnitView : BattleUnit {
     int Id() const { return kind; }
 };
@@ -120,8 +116,8 @@ int BattleUnit_UpdateHouguLoad(BattleUnit *unit)
     if (!Pak_PendingCount()) {
         BattleEffect_LoadHouguFields();
         int n = -1;
-        if (((UpdateHouguLoadA *)((UpdateHouguLoadBattleUnitView *)unit)->actor))
-            n = Actor_GetVariant((Actor *)((UpdateHouguLoadA *)((UpdateHouguLoadBattleUnitView *)unit)->actor));
+        if (((Actor *)((UpdateHouguLoadBattleUnitView *)unit)->actor))
+            n = Actor_GetVariant(((Actor *)((UpdateHouguLoadBattleUnitView *)unit)->actor));
         int id = ((UpdateHouguLoadBattleUnitView *)unit)->Id();
         if (((UpdateHouguLoadBattleUnitView *)unit)->kind == CHARA_CASTER_3) {
             id = 0x13;
@@ -136,7 +132,7 @@ int BattleUnit_UpdateHouguLoad(BattleUnit *unit)
             sprintf(buf, s_chr_s_0004_1d_mob, Chara_GetSlot(id), n);
         int h = (int)MotionPak_Load(buf, 0);
         MotionSet_SetPak(
-            (MotionSet *)(((UpdateHouguLoadA *)((UpdateHouguLoadBattleUnitView *)unit)->actor)->model), 3, h);
+            (MotionSet *)(((Actor *)((UpdateHouguLoadBattleUnitView *)unit)->actor)->motionSet), 3, h);
         sprintf(buf, s_effect_battle_eb_sp_s_efp, Chara_GetSlot(id));
         void *p = (void *)(((UpdateHouguLoadBattleUnitView *)unit)->houguPack = (int)ObjFile_FindDataByName(buf, 0, 0));
         if (p)
@@ -273,24 +269,19 @@ struct X {
     X();
 };
 
-struct O {
-    char p[0x10];
-    X *prop;
-};
-
 int BattleUnit_LoadPropPair(BattleUnit *unit, int modelFile, int motionFile)
 {
     if (!modelFile || !motionFile)
         return 0;
-    ((O *)unit)->prop = new X;
-    if (!((O *)unit)->prop)
+    ((BattleUnit *)unit)->prop = (int)(new X);
+    if (!((BattleUnit *)unit)->prop)
         return 0;
-    if (!BattleProp_LoadModel((BattleProp *)(((O *)unit)->prop), modelFile, 0.01f)) {
-        BattleUnit_DeleteProp((BattleUnit *)((O *)unit));
+    if (!BattleProp_LoadModel((BattleProp *)(((BattleUnit *)unit)->prop), modelFile, 0.01f)) {
+        BattleUnit_DeleteProp(((BattleUnit *)unit));
         return 0;
     }
-    if (!BattleProp_LoadMotions((BattleProp *)(((O *)unit)->prop), motionFile)) {
-        BattleUnit_DeleteProp((BattleUnit *)((O *)unit));
+    if (!BattleProp_LoadMotions((BattleProp *)(((BattleUnit *)unit)->prop), motionFile)) {
+        BattleUnit_DeleteProp(((BattleUnit *)unit));
         return 0;
     }
     return 1;
@@ -301,11 +292,6 @@ struct Data {
 
     Data();
     static void *operator new(unsigned int size) throw();
-};
-
-struct State {
-    char pad[0x10];
-    Data *data;
 };
 
 inline void *Data::operator new(unsigned int size) throw()
@@ -325,16 +311,16 @@ int BattleUnit_LoadProp(BattleUnit *state, int first, int second, float speed)
     }
 
     Data *data = new Data;
-    ((State *)state)->data = data;
+    ((BattleUnit *)state)->prop = (int)data;
     if (!data) {
         return 0;
     }
     if (!BattleProp_LoadModel((BattleProp *)data, first, speed)) {
-        BattleUnit_DeleteProp((BattleUnit *)((State *)state));
+        BattleUnit_DeleteProp(((BattleUnit *)state));
         return 0;
     }
-    if (second && !BattleProp_LoadMotions((BattleProp *)(((State *)state)->data), second)) {
-        BattleUnit_DeleteProp((BattleUnit *)((State *)state));
+    if (second && !BattleProp_LoadMotions((BattleProp *)(((BattleUnit *)state)->prop), second)) {
+        BattleUnit_DeleteProp(((BattleUnit *)state));
         return 0;
     }
     return 1;
@@ -923,17 +909,6 @@ void BattleUnit_GetBonePos(BattleUnit *unit, Vec3 *out, int arg2, void *arg3)
     out->z = z;
 }
 
-typedef struct Display {
-    unsigned int flags;
-    char pad04[0x140];
-    unsigned char alpha;
-} Display;
-
-typedef struct BattleOwner {
-    char pad00[0x3F0];
-    Display display;
-} BattleOwner;
-
 void BattleUnit_ClearEvents(BattleUnit *action, int arg1)
 {
     BattleUnit_ReleaseHougu(action);
@@ -985,7 +960,7 @@ void BattleUnit_ClearEvents(BattleUnit *action, int arg1)
     BattleUnit_Hold(action, 0, 0, 0);
     BattleUnit_Hold(action, 0, 1, 0);
     BattleUnit_StartFieldFade(action, 1, 0, 0);
-    Display *display = &((BattleOwner *)action->actor)->display;
+    Model *display = &((Actor *)action->actor)->model;
     action->fadeFlags = 0;
     display->alpha = 0xFF;
     display->flags |= 0x40;
@@ -1421,10 +1396,6 @@ inline void Mul(Pos3W &o, const Pos3W &a, float k)
     Copy(o, r);
 }
 
-struct Fl {
-    int w[3];
-};
-
 struct BattleUnitView : BattleUnit {
     void Up()
     {
@@ -1451,7 +1422,7 @@ inline bool Any(BattleUnit *unit)
 {
     int n = 0;
     for (int i = 0; i < 7; i++)
-        if (Bt((const int (*)[3])((Fl *)unit->effects), i, 0x18))
+        if (Bt((const int (*)[3])((EffectGroup *)unit->effects), i, 0x18))
             n++;
     return n > 0;
 }
@@ -1763,12 +1734,6 @@ int BattleUnit_PlayActionVoice(BattleUnit *unit, int mode)
     return res;
 }
 
-struct Act {
-    char pad0[0x1B90];
-    int charaId;
-    char pad1B94[0x6C];
-};
-
 struct PlayVoiceBattleUnitView : BattleUnit {
     PlayVoiceBattleUnitView *Sub() const { return (PlayVoiceBattleUnitView *)master; }
 };
@@ -1973,7 +1938,7 @@ int BattleUnit_PlayVoice(BattleUnit *unit, int kind, int x)
                     n = 3;
                     v = a[g.Next() % n];
                 }
-            } else if (((Act *)unit->actor)->charaId == 0x67) {
+            } else if (((Actor *)unit->actor)->charaId == 0x67) {
                 if (!g_UnitVoicesPlayed) {
                     int a[2];
                     a[0] = 0x57;
@@ -1996,10 +1961,10 @@ int BattleUnit_PlayVoice(BattleUnit *unit, int kind, int x)
                 v = 0x4E;
             break;
         case 0x1D:
-            v = ((Act *)unit->actor)->charaId == 0x44 ? 0x9A : 0x60;
+            v = ((Actor *)unit->actor)->charaId == 0x44 ? 0x9A : 0x60;
             break;
         case 0x1E:
-            v = ((Act *)unit->actor)->charaId == 0x44 ? 0x9B : 0x61;
+            v = ((Actor *)unit->actor)->charaId == 0x44 ? 0x9B : 0x61;
             break;
         case 0x10:
             v = 0x54;
@@ -2008,10 +1973,10 @@ int BattleUnit_PlayVoice(BattleUnit *unit, int kind, int x)
             v = g.Next() % 2 == 0 ? 0x55 : 0x56;
             break;
         case 0x1F:
-            v = ((Act *)unit->actor)->charaId == 0x44 ? 0x9D : 0x63;
+            v = ((Actor *)unit->actor)->charaId == 0x44 ? 0x9D : 0x63;
             break;
         case 0x20:
-            v = ((Act *)unit->actor)->charaId == 0x44 ? 0x9C : 0x62;
+            v = ((Actor *)unit->actor)->charaId == 0x44 ? 0x9C : 0x62;
             break;
         case 0x13:
             if (p) {

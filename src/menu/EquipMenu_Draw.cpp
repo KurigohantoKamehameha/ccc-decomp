@@ -1,3 +1,4 @@
+#include "game/scroll_bar.h"
 #include "game/actor_kinds.h"
 #include "game/screen_state.h"
 #include "game/layout.h"
@@ -64,10 +65,6 @@ struct Phase {
     Args args;
 };
 
-struct Scroll {
-    char p[0x90];
-};
-
 struct List {
     int a, b, c;
 };
@@ -84,7 +81,7 @@ struct EquipMenuView {
     List cursor;
     Phase t;
     Chunk text;
-    Scroll scrollBar;
+    ScrollBar scrollBar;
     char dialog[0x130];
     int helpTab, savedScroll, savedRow, repeatDelay;
 };

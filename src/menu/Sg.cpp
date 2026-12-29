@@ -1,3 +1,5 @@
+#include "game/osioki.h"
+#include "game/sg_files.h"
 #include "game/sg_lines_funcs.h"
 #include "game/sg.h"
 #include "game/chara_ids.h"
@@ -80,14 +82,9 @@ extern const char s_chr_bg00_00[1], s_select[1], s_font_00_7[1], s_font_01_2[1],
     s_interface_sg_sg_mot_mob_2[1], s_interface_sg_sgselect_tex_txb[1], s_interface_sg_0000_bin[1], s_chr_img[1];
 }
 
-struct S1 {
-    char pad0[0x324];
-    int charaId;
-};
-
 void *Sg_MakeDatPath(Osioki *osioki, int arg1)
 {
-    S1 *sg = (S1 *)osioki;
+    Osioki *sg = (Osioki *)osioki;
     int result = (int)Osioki_GetCharaCode((Osioki *)sg, sg->charaId);
     if (result == 0) {
         return 0;
@@ -99,7 +96,7 @@ void *Sg_MakeDatPath(Osioki *osioki, int arg1)
 
 void *Sg_MakeTxbPath(Osioki *osioki, int arg1)
 {
-    S1 *sg = (S1 *)osioki;
+    Osioki *sg = (Osioki *)osioki;
     int result = (int)Osioki_GetCharaCode((Osioki *)sg, sg->charaId);
     if (result == 0) {
         return 0;
@@ -240,34 +237,20 @@ void Sg_UpdateMain(Sg *sg)
     }
 }
 
-typedef struct O {
-    char pad[0x50];
-    Layout l;
-    char pad2[0x230 - 0x50 - sizeof(Layout)];
-    char seq[0x10];
-    int phase;
-} O;
-
 void Sg_UpdateClose(void *oArg)
 {
-    O *o = (O *)oArg;
-    switch (o->phase) {
+    Sg *o = (Sg *)oArg;
+    switch (o->state.phase) {
     case 0:
-        Layout_PlayMotion(&o->l, 5, 0, 0);
-        Sg_SetPhase((ScreenState *)o->seq, 1);
+        Layout_PlayMotion(&o->layout, 5, 0, 0);
+        Sg_SetPhase((ScreenState *)&o->state, 1);
         break;
     case 1:
-        if (Layout_IsMotionStop(&o->l))
-            Sg_SetState((ScreenState *)o->seq, Sg_Unload_method, 0);
+        if (Layout_IsMotionStop(&o->layout))
+            Sg_SetState((ScreenState *)&o->state, Sg_Unload_method, 0);
         break;
     }
 }
-
-struct Res {
-    int general, generalSize, records, recordsSize, extra, extraSize;
-    int ids[5];
-    int slots[5];
-};
 
 void Sg_Unload(Sg *sg)
 {
@@ -279,18 +262,18 @@ void Sg_Unload(Sg *sg)
     Layout_Release(&sg->layout110);
     Layout_Release(&sg->layoutB0);
     Layout_Release(&sg->layout);
-    File_Free((void *)((Res *)&g_SgFiles)->records);
-    FileRef_Free((FileRef *)((Res *)&g_SgFiles));
-    ((Res *)&g_SgFiles)->general = 0;
-    ((Res *)&g_SgFiles)->generalSize = 0;
-    ((Res *)&g_SgFiles)->records = 0;
-    ((Res *)&g_SgFiles)->recordsSize = 0;
-    ((Res *)&g_SgFiles)->extra = 0;
-    ((Res *)&g_SgFiles)->extraSize = 0;
+    File_Free((void *)((SgFiles *)&g_SgFiles)->records.data);
+    FileRef_Free((FileRef *)((SgFiles *)&g_SgFiles));
+    ((SgFiles *)&g_SgFiles)->general.data = 0;
+    ((SgFiles *)&g_SgFiles)->general.size = 0;
+    ((SgFiles *)&g_SgFiles)->records.data = 0;
+    ((SgFiles *)&g_SgFiles)->records.size = 0;
+    ((SgFiles *)&g_SgFiles)->lines.data = 0;
+    ((SgFiles *)&g_SgFiles)->lines.size = 0;
     for (unsigned int i = 0; i < 5; i++)
-        ((Res *)&g_SgFiles)->ids[i] = 0;
+        ((SgFiles *)&g_SgFiles)->text[i] = 0;
     for (unsigned int i = 0; i < 5; i++)
-        ((Res *)&g_SgFiles)->slots[i] = 0;
+        ((SgFiles *)&g_SgFiles)->size[i] = 0;
     TexBank_Free(0x258);
     ResTable_Remove(0x42D);
     ResTable_Remove(0x42B);
@@ -415,7 +398,7 @@ void Sg_RefreshListParts(Sg *sg)
         int v = -1;
         if (IntRing_Get(&sg->rings[2], &v, i)) {
             new_var = ((RefreshListPartsView *)D_089B9518)[i].a;
-            Layout_SetPartNamed((Layout *)((char *)&sg->layout), (const char *)new_var, v);
+            Layout_SetPartNamed((Layout *)&sg->layout, (const char *)new_var, v);
         }
     }
 
@@ -499,7 +482,7 @@ void Sg_RotateListForward(Sg *sg)
         puVar3 = *ppuVar1;
         local_20 = 0xffffffff;
         IntRing_Get((IntRing *)((int *)sg->rings), (int *)&local_20, iVar2);
-        Layout_SetPartNamed((Layout *)((char *)&sg->layout), (const char *)puVar3, local_20);
+        Layout_SetPartNamed((Layout *)&sg->layout, (const char *)puVar3, local_20);
         iVar2 = iVar2 + 1;
         ppuVar1 = ppuVar1 + 2;
     } while (iVar2 < 9);
@@ -520,13 +503,11 @@ void Sg_RotateListBack(Sg *sg)
         puVar3 = *ppuVar1;
         local_20 = 0xffffffff;
         IntRing_Get((IntRing *)((int *)&sg->rings[1]), (int *)&local_20, iVar2);
-        Layout_SetPartNamed((Layout *)((char *)&sg->layout), (const char *)puVar3, local_20);
+        Layout_SetPartNamed((Layout *)&sg->layout, (const char *)puVar3, local_20);
         iVar2 = iVar2 + 1;
         ppuVar1 = ppuVar1 + 2;
     } while (iVar2 < 9);
 }
-
-struct Sg;
 
 int Sg_CountUnlocked(Sg *state)
 {
@@ -740,14 +721,10 @@ int Sg_GetEntryImage(Sg *sg, int k)
     return 0x2580001;
 }
 
-struct K {
-    int k;
-};
-
 int Sg_GetSelectedUnlockedIndex(Sg *sg)
 {
-    K *p = ((K *)&sg->params);
-    unsigned k = p->k;
+    SgParams *p = ((SgParams *)&sg->params);
+    unsigned k = p->entry;
     if ((int)k < 0)
         return 9;
     unsigned n = 0;
@@ -763,8 +740,8 @@ int Sg_GetSelectedUnlockedIndex(Sg *sg)
 
 int Sg_GetSelectedEntry(Sg *sg)
 {
-    K *p = ((K *)&sg->params);
-    unsigned k = p->k;
+    SgParams *p = ((SgParams *)&sg->params);
+    unsigned k = p->entry;
     if ((int)k < 0)
         return 9;
     unsigned n = 0;
@@ -778,16 +755,11 @@ int Sg_GetSelectedEntry(Sg *sg)
     return 9;
 }
 
-struct State {
-    int step;
-    int kind;
-};
-
 void Sg_PositionProfileIcons(Sg *panel)
 {
     const char *part = 0;
-    State *state = ((State *)&panel->params);
-    switch (state->kind) {
+    SgParams *state = ((SgParams *)&panel->params);
+    switch (state->menuRow) {
     case 0:
         part = s_profile;
         break;
@@ -984,10 +956,6 @@ struct Info {
     Info(const Info &o) : a(o.a), b(o.b), c(o.c), d(o.d), e(o.e), f(o.f), g(o.g), h(o.h), i(o.i) {}
 };
 
-struct Lay {
-    char p[0x60];
-};
-
 struct Ind {
     char p[0x24];
     int count;
@@ -1007,7 +975,7 @@ struct Ent {
 
 struct SgView {
     char p[0x50];
-    Lay l0, l1, l2, l3, l4;
+    Layout l0, l1, l2, l3, l4;
     char seq[0x10];
     int state;
     Info info;
@@ -1473,7 +1441,7 @@ bool Sg_LoadChara(Sg *sg, int id)
         Sg_SetParam(((char *)&sg->state), &m);
         Layout_Setup(&sg->profileLayout, 0x42C, 0x42C, 0x265, 0, 1);
         Layout_PlayMotion(&sg->profileLayout, 0, 1, 0);
-        Layout *layout = (Layout *)((char *)&sg->profileBarLayout);
+        Layout *layout = (Layout *)&sg->profileBarLayout;
         Layout_Setup(layout, 0x42D, 0x42D, 0x265, 0, 1);
         pos.x = -30.0f;
         pos.y = -11.0f;
@@ -1552,13 +1520,12 @@ void SgState_Dtor(void *p, int flag)
         Mem_Free(p);
 }
 
-struct O;
-typedef void (O::*Fn)();
+typedef void (Sg::*Fn)();
 
 void Sg_CallState(const void *f, Sg *sg)
 {
     if (*((const Fn *)f))
-        (((O *)sg)->**((const Fn *)f))();
+        (((Sg *)sg)->**((const Fn *)f))();
 }
 
 void Sg_SetStateRef(ScreenState *state, const ScreenStateFunc *method, bool force)

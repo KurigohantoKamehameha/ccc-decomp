@@ -1,3 +1,4 @@
+#include "game/treasure.h"
 #include "game/array_funcs.h"
 #include "game/minimap.h"
 #include "game/area_funcs.h"
@@ -141,20 +142,15 @@ MinimapMark *Minimap_FindEnemyFlag(MinimapMarks *minimapMarks, int key)
     return 0;
 }
 
-typedef struct E {
-    char p[0x2C];
-    unsigned char b;
-} E;
-
 void Minimap_SetEnemyFlag(int a, int b, unsigned char v)
 {
-    E *e;
+    MinimapMark *e;
     if (!g_MinimapLoaded) {
         MinimapFlags_Add((EnemyFlag *)((char *)&g_EnemyFlags), b, v);
     } else {
-        e = (E *)Minimap_FindEnemyFlag((MinimapMarks *)a, b);
+        e = (MinimapMark *)Minimap_FindEnemyFlag((MinimapMarks *)a, b);
         if (e)
-            e->b = v;
+            e->on = v;
     }
 }
 
@@ -165,14 +161,9 @@ struct Node {
     Node *Next() { return next; }
 };
 
-struct Tb {
-    short a, b;
-    char p[16];
-};
-
 int Minimap_Load(MinimapMarks *minimapMarks)
 {
-    Tb *tb = (Tb *)Treasure_GetTable();
+    TreasureEntry *tb = (TreasureEntry *)Treasure_GetTable();
     int n = 0;
     for (int i = 0; i < 4; i++) {
         for (Node *node = (*(Node *)&g_FieldObjLists[i]->head).Next(); node != ((Node *)&g_FieldObjLists[i]->head);
@@ -201,7 +192,7 @@ int Minimap_Load(MinimapMarks *minimapMarks)
                         continue;
                     int id = marker->id >> 16;
                     minimapMarks->marks[k].kind = 0;
-                    minimapMarks->marks[k].id = tb[id].b;
+                    minimapMarks->marks[k].id = tb[id].flagId;
                     ok = 1;
                 }
             } else if (FieldObj_IsRareTreasure(fieldObj)) {
@@ -211,7 +202,7 @@ int Minimap_Load(MinimapMarks *minimapMarks)
                         continue;
                     int id = marker->id >> 16;
                     minimapMarks->marks[k].kind = 1;
-                    minimapMarks->marks[k].id = tb[id].b;
+                    minimapMarks->marks[k].id = tb[id].flagId;
                     ok = 1;
                 }
             } else if (FieldObj_IsStairs(fieldObj)) {

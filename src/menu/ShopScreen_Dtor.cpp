@@ -1,3 +1,4 @@
+#include "game/shop_files.h"
 #include "game/array_funcs.h"
 #include "game/layout.h"
 #include "game/shop.h"
@@ -23,11 +24,6 @@
 #include "game/sound_globals.h"
 
 extern "C" {
-typedef struct ScreenResources {
-    char pad00[8];
-    int file;
-} ScreenResources;
-
 
 void ShopScreen_Dtor(Shop *screen, int flags)
 {
@@ -38,10 +34,10 @@ void ShopScreen_Dtor(Shop *screen, int flags)
     ScrollBar_Release(((char *)&screen->scrollBar));
     Layout_Release(&screen->listLayout);
     Layout_Release(&screen->layout);
-    ScreenResources *resources = (ScreenResources *)&g_ShopFiles;
-    if (resources->file) {
-        File_Free((void *)resources->file);
-        resources->file = 0;
+    ShopFiles *resources = (ShopFiles *)&g_ShopFiles;
+    if (resources->stockFile) {
+        File_Free((void *)resources->stockFile);
+        resources->stockFile = 0;
     }
     Sound_FreeBank((Sound *)g_Sound, 6);
     FileRef_Free((FileRef *)resources);

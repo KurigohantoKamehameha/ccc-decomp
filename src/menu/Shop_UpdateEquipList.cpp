@@ -1,3 +1,4 @@
+#include "game/item_param.h"
 #include "game/screen_state.h"
 #include "game/byte_flag.h"
 #include "game/layout.h"
@@ -18,11 +19,6 @@
 #include "game/surface_globals.h"
 #include "game/se_ids.h"
 extern "C" {
-struct Item {
-    int a, b;
-    char name[0x48];
-    int buyPrice, sellPrice;
-};
 
 extern const char *g_ShopShar32x3203Part, *g_ShopSharCsr01Part, *g_ShopEquipListShar32x3200Part,
     *g_ShopEquipListShar32x3200Part2;
@@ -79,21 +75,21 @@ void Shop_UpdateEquipList(Shop *shop)
         shop->equipListReady = 1;
         ShopParams r = shop->params;
         if (MenuInput_IsCirclePressed(-1)) {
-            Item *it = (Item *)Shop_GetEquipAt(shop, r.scroll + r.row);
+            EquipParam *it = (EquipParam *)Shop_GetEquipAt(shop, r.scroll + r.row);
             if (it) {
                 if (Shop_CanBuyEquip((EquipParam *)it, r.quantity, 0) == 1) {
-                    Item *item = 0;
+                    EquipParam *item = 0;
                     int n = 0;
-                    Equip_FindOwned(it->a, it->b, (const EquipParam **)&item, &n);
+                    Equip_FindOwned(it->category, it->id, (const EquipParam **)&item, &n);
                     if (n < 99) {
-                        r.itemCategory = it->a;
-                        r.itemId = it->b;
+                        r.itemCategory = it->category;
+                        r.itemId = it->id;
                         r.quantity = 1;
                         Se_Play(SE_CONFIRM);
                         Shop_SetPhase(&shop->state, 6);
                     }
                 } else {
-                    if (!Shop_IsStockFull(it->a, it->b) && !Shop_IsSoldOut(it->a, it->b))
+                    if (!Shop_IsStockFull(it->category, it->id) && !Shop_IsSoldOut(it->category, it->id))
                         Shop_PlayCharacterVoice(shop);
                     Se_Play(SE_REFUSED);
                 }
@@ -142,12 +138,12 @@ void Shop_UpdateEquipList(Shop *shop)
         shop->equipListReady = 1;
         ShopParams r = shop->params;
         if (MenuInput_IsCirclePressed(-1)) {
-            Item *it = 0;
+            EquipParam *it = 0;
             int n = 0;
             if (Equip_GetOwned(r.scroll + r.row, (const EquipParam **)&it, (int)&n)) {
                 if (Shop_CanSellEquip((int *)it)) {
-                    r.itemCategory = it->a;
-                    r.itemId = it->b;
+                    r.itemCategory = it->category;
+                    r.itemId = it->id;
                     r.quantity = 1;
                     Se_Play(SE_CONFIRM);
                     Shop_SetPhase(&shop->state, 6);
@@ -236,7 +232,7 @@ void Shop_UpdateEquipList(Shop *shop)
         break;
     case 10: {
         ShopParams r = shop->params;
-        Item *item = 0;
+        EquipParam *item = 0;
         int n = 0;
         Equip_FindOwned(r.itemCategory, r.itemId, (const EquipParam **)&item, &n);
         bool done = false;
@@ -257,10 +253,10 @@ void Shop_UpdateEquipList(Shop *shop)
                 cancel = true;
             } else {
                 int old = r.quantity;
-                Shop_UpdateCount(shop, n, item->buyPrice, item->a, item->b);
+                Shop_UpdateCount(shop, n, item->price, item->category, item->id);
                 ShopParams t = shop->params;
                 int cnt = t.quantity;
-                if (g_Save.money - item->buyPrice * cnt < 0)
+                if (g_Save.money - item->price * cnt < 0)
                     t.quantity = old;
                 Shop_SetParam(&shop->state, &t);
                 shop->confirmOpen = 1;
@@ -278,7 +274,7 @@ void Shop_UpdateEquipList(Shop *shop)
         break;
     }
     case 11: {
-        Item *item = 0;
+        EquipParam *item = 0;
         ShopParams *shopParams = &shop->params;
         int n = 0;
         Equip_FindOwned(shopParams->itemCategory, shopParams->itemId, (const EquipParam **)&item, &n);
@@ -301,7 +297,7 @@ void Shop_UpdateEquipList(Shop *shop)
                 done = true;
                 cancel = true;
             } else {
-                Shop_UpdateCount(shop, n, item->sellPrice, item->a, item->b);
+                Shop_UpdateCount(shop, n, item->sellPrice, item->category, item->id);
                 shop->confirmOpen = 1;
             }
         }
@@ -416,7 +412,7 @@ void Shop_UpdateEquipList(Shop *shop)
         if (MenuInput_IsCirclePressed(-1)) {
             ShopParams *shopParams = &shop->params;
             int sel = shopParams->fC;
-            Item *item = 0;
+            EquipParam *item = 0;
             int n = 0;
             Equip_FindOwned(shopParams->itemCategory, shopParams->itemId, (const EquipParam **)&item, &n);
             int se = 0x18;

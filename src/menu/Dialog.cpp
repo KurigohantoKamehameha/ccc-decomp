@@ -18,17 +18,14 @@ extern char s_interface_dialog_0000_dat[];
 extern char s_interface_dialog_0000_mob[];
 extern char s_interface_cmn_dialog_bin[];
 extern "C++" {
-struct Obj1 {
-    int a;
-};
 
 struct Obj2 {
     int a;
 };
 
-inline Obj1 *Mgr()
+inline SystemDialog *Mgr()
 {
-    return (Obj1 *)g_SystemDialog;
+    return (SystemDialog *)g_SystemDialog;
 }
 
 inline Obj2 *Cur()

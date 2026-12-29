@@ -1,3 +1,4 @@
+#include "game/sg_dir_state_funcs.h"
 #include "game/poem_task.h"
 #include "game/effect_follow_funcs.h"
 #include "game/effect_system_funcs.h"
@@ -24,13 +25,9 @@ extern const ScreenStateFunc D_089BD5D0;
 extern const ScreenStateFunc D_089BD5E0;
 }
 
-struct M {
-    int x;
-};
-
 void PoemTask_Update(PoemTask *poemTask)
 {
-    M *m = ((M *)&poemTask->state);
+    ScreenState *m = ((ScreenState *)&poemTask->state);
     PoemTask_CallState(m, poemTask);
     if (PoemTask_IsState((ScreenState *)m, D_089BD5C8))
         Layout_Update(&poemTask->layout);

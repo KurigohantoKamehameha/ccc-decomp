@@ -1,3 +1,4 @@
+#include "game/sg.h"
 #include "game/pak_funcs.h"
 #include "game/screen_state.h"
 #include "game/byte_flag.h"
@@ -10,11 +11,6 @@
 #include "game/layout_funcs.h"
 
 extern "C" {
-struct Info {
-    int a, b, c, d, e;
-    unsigned char f, g, h;
-    ByteFlag i;
-};
 
 struct T {
     int w[0x40];
@@ -25,7 +21,7 @@ struct SgView {
     char layout[0x60], layoutB0[0x60], layout110[0x60], profileLayout[0x60], profileBarLayout[0x60];
     char seq[0x10];
     int state;
-    Info info;
+    SgParams info;
     char f25C[4];
     Layout ind;
     char asset[0x32E0];
@@ -49,8 +45,8 @@ inline void Tint3(SgView *s, Layout *layout, LayoutColor c)
 
 void Sg_UpdateOpen(SgView *menu)
 {
-    Info info = menu->info;
-    if (!info.f)
+    SgParams info = menu->info;
+    if (!info.started)
         return;
     switch (menu->state) {
     case 0: {
@@ -69,9 +65,9 @@ void Sg_UpdateOpen(SgView *menu)
         Layout_SetLayer(layout, 1);
         Layout_SetFlags(layout, g_LayoutHidden);
         Sg_SetupListParts((Sg *)menu);
-        Info c = menu->info;
-        int v = menu->t.w[0x24 + c.a];
-        SgAsset_Request(menu->asset, c.a, v);
+        SgParams c = menu->info;
+        int v = menu->t.w[0x24 + c.entry];
+        SgAsset_Request(menu->asset, c.entry, v);
         MenuIndicator_Init(&menu->ind);
         LayoutColor k;
         k.word = 0;
@@ -91,8 +87,8 @@ void Sg_UpdateOpen(SgView *menu)
                 Pak_Request(name, 0, -1, 0, 0);
                 Layout_PlayMotion((Layout *)menu->layout, 5, 1, 0);
                 Layout_SkipToEnd((Layout *)menu->layout);
-                Info b = menu->info;
-                b.a = id;
+                SgParams b = menu->info;
+                b.entry = id;
                 Sg_SetParam(menu->seq, (const SgParams *)&b);
                 Sg_SetPhase((ScreenState *)menu->seq, 2);
             } else {

@@ -90,10 +90,6 @@ int ItemMenu_IsReady(void)
     return result;
 }
 
-struct L {
-    char d[0x50];
-};
-
 void ItemMenu_Draw(ItemMenu *itemMenu)
 {
     int i;
@@ -105,15 +101,15 @@ void ItemMenu_Draw(ItemMenu *itemMenu)
     {
         int j;
         for (j = 0; j < 6; j++) {
-            Surface_Draw((Surface *)((L *)&itemMenu->rows[j].icon));
-            Surface_Draw((Surface *)((L *)&itemMenu->rows[j].surfaceF0));
-            Surface_Draw((Surface *)((L *)&itemMenu->rows[j].icon2));
-            Surface_Draw((Surface *)((L *)&itemMenu->rows[j].equippedMark));
+            Surface_Draw(((Surface *)&itemMenu->rows[j].icon));
+            Surface_Draw(((Surface *)&itemMenu->rows[j].surfaceF0));
+            Surface_Draw(((Surface *)&itemMenu->rows[j].icon2));
+            Surface_Draw(((Surface *)&itemMenu->rows[j].equippedMark));
         }
     }
     for (i = 0; i < 2; i++) {
-        Surface_Draw((Surface *)((L *)&itemMenu->icons[i].surface0));
-        Surface_Draw((Surface *)((L *)&itemMenu->icons[i].surface50));
+        Surface_Draw(((Surface *)&itemMenu->icons[i].surface0));
+        Surface_Draw(((Surface *)&itemMenu->icons[i].surface50));
     }
 }
 
@@ -175,24 +171,17 @@ void ItemMenu_LoadAssets(ItemMenu *menu)
     }
 }
 
-struct S {
-    char pad[0x50];
-    char m50[(0xB0) + 2444];
-    char m100[0x10];
-    int st;
-};
-
 void ItemMenu_UpdateClose(void *sArg)
 {
-    S *s = (S *)sArg;
-    switch (s->st) {
+    ItemMenu *s = (ItemMenu *)sArg;
+    switch (s->state.phase) {
     case 0:
-        Layout_PlayMotion((Layout *)s->m50, 1, 1, 0);
-        ItemMenu_SetPhase((ScreenState *)s->m100, 1);
+        Layout_PlayMotion((Layout *)&s->layout, 1, 1, 0);
+        ItemMenu_SetPhase((ScreenState *)&s->state, 1);
         break;
     case 1:
-        if (Layout_IsMotionStop((Layout *)s->m50))
-            ItemMenu_SetState((ScreenState *)s->m100, ItemMenu_Unload_method, false);
+        if (Layout_IsMotionStop((Layout *)&s->layout))
+            ItemMenu_SetState((ScreenState *)&s->state, ItemMenu_Unload_method, false);
         break;
     }
 }
@@ -378,12 +367,6 @@ void ItemMenu_UpdateOpen(void *sArg)
     }
 }
 
-struct Bar {
-    char p[0x80];
-    bool f80;
-    char q[0x1B];
-};
-
 inline int Count(ItemMenu *itemMenu)
 {
     return itemMenu->tab == 0 ? ItemMenu_CountItems(itemMenu) : ItemMenu_CountEquips(itemMenu);
@@ -406,12 +389,12 @@ void ItemMenu_UpdateMain(ItemMenu *menu)
         Layout_SetPartNamed(&menu->layout, g_ItemMenuItemTab00Part, menu->tab == 0 ? 0x1350008 : 0x1350009);
         Layout_SetPartNamed(&menu->layout, g_ItemMenuItemTtl02Part, menu->tab == 0 ? 0x135000C : 0x135000D);
         if (!menu->scrollBar.hasSaved) {
-            ScrollBar_SaveState((ScrollBar *)((Bar *)&menu->scrollBar));
+            ScrollBar_SaveState(((ScrollBar *)&menu->scrollBar));
             int c = Count(menu);
-            ScrollBar_SetupEx((ScrollBar *)((Bar *)&menu->scrollBar), 126.0f, (float)c * 21.0f, 0xFFBA8914, (float)c,
+            ScrollBar_SetupEx(((ScrollBar *)&menu->scrollBar), 126.0f, (float)c * 21.0f, 0xFFBA8914, (float)c,
                 0xFF211803, 1, 14);
         } else
-            ScrollBar_SwapState((ScrollBar *)((Bar *)&menu->scrollBar));
+            ScrollBar_SwapState(((ScrollBar *)&menu->scrollBar));
     } else if (MenuInput_IsSquarePressed(0)) {
         menu->helpTab = menu->helpTab == 0;
         Se_Play(0x1F);
@@ -436,14 +419,14 @@ void ItemMenu_UpdateMain(ItemMenu *menu)
                 t.itemRow = menu->itemCursor.row;
                 if (r == 2) {
                     if (dir)
-                        ScrollBar_ToTop((ScrollBar *)((Bar *)&menu->scrollBar));
+                        ScrollBar_ToTop(((ScrollBar *)&menu->scrollBar));
                     else
-                        ScrollBar_ScrollDown((ScrollBar *)((Bar *)&menu->scrollBar), true);
+                        ScrollBar_ScrollDown(((ScrollBar *)&menu->scrollBar), true);
                 } else if (r == 1) {
                     if (dir)
-                        ScrollBar_ToEnd((ScrollBar *)((Bar *)&menu->scrollBar));
+                        ScrollBar_ToEnd(((ScrollBar *)&menu->scrollBar));
                     else
-                        ScrollBar_ScrollUp((ScrollBar *)((Bar *)&menu->scrollBar), true);
+                        ScrollBar_ScrollUp(((ScrollBar *)&menu->scrollBar), true);
                 }
             }
         } else {
@@ -454,14 +437,14 @@ void ItemMenu_UpdateMain(ItemMenu *menu)
                 t.equipRow = menu->equipCursor.row;
                 if (r == 2) {
                     if (dir)
-                        ScrollBar_ToTop((ScrollBar *)((Bar *)&menu->scrollBar));
+                        ScrollBar_ToTop(((ScrollBar *)&menu->scrollBar));
                     else
-                        ScrollBar_ScrollDown((ScrollBar *)((Bar *)&menu->scrollBar), true);
+                        ScrollBar_ScrollDown(((ScrollBar *)&menu->scrollBar), true);
                 } else if (r == 1) {
                     if (dir)
-                        ScrollBar_ToEnd((ScrollBar *)((Bar *)&menu->scrollBar));
+                        ScrollBar_ToEnd(((ScrollBar *)&menu->scrollBar));
                     else
-                        ScrollBar_ScrollUp((ScrollBar *)((Bar *)&menu->scrollBar), true);
+                        ScrollBar_ScrollUp(((ScrollBar *)&menu->scrollBar), true);
                 }
             }
         }

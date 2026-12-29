@@ -225,10 +225,6 @@ void Shop_Update(Menu *menu)
         Shop_Close();
 }
 
-typedef struct SelectNextSelection {
-    int current;
-} SelectNextSelection;
-
 static inline void SelectNextBindPart(Shop *shop, const int *ids, int slot, int index)
 {
     int id = ids[index];
@@ -239,8 +235,8 @@ static inline void SelectNextBindPart(Shop *shop, const int *ids, int slot, int 
 
 void Shop_SelectNext(Shop *shop)
 {
-    SelectNextSelection *selection = ((SelectNextSelection *)&shop->params);
-    int current = selection->current;
+    ShopParams *selection = ((ShopParams *)&shop->params);
+    int current = selection->selling;
     int candidate = current + 1;
     int next = 0;
     if (candidate < 3)
@@ -259,10 +255,6 @@ void Shop_SelectNext(Shop *shop)
     }
 }
 
-typedef struct SelectPrevSelection {
-    int current;
-} SelectPrevSelection;
-
 static inline void SelectPrevBindPart(Shop *shop, const int *ids, int slot, int index)
 {
     int id = ids[index];
@@ -273,8 +265,8 @@ static inline void SelectPrevBindPart(Shop *shop, const int *ids, int slot, int 
 
 void Shop_SelectPrev(Shop *shop)
 {
-    SelectPrevSelection *selection = ((SelectPrevSelection *)&shop->params);
-    int current = selection->current;
+    ShopParams *selection = ((ShopParams *)&shop->params);
+    int current = selection->selling;
     int candidate = current - 1;
     int next = 2;
     if (candidate >= 0)
@@ -624,37 +616,27 @@ void Shop_PlayCategoryVoice(Shop *shop)
     }
 }
 
-struct __attribute__((aligned(16))) DigitSize {
-    float width;
-    float height;
-};
-
 // namespace
 
-static inline DigitSize CounterDigitSize()
+static inline Vec2A CounterDigitSize()
 {
-    DigitSize size;
-    size.width = g_SmallDigitWidth;
-    size.height = D_089B85DC;
+    Vec2A size;
+    size.x = g_SmallDigitWidth;
+    size.y = D_089B85DC;
     return size;
 }
 
 void Shop_DrawCounter(void *, const Vec2 *position, int number, int layer)
 {
     if (number >= 0) {
-        DigitSize size = CounterDigitSize();
+        Vec2A size = CounterDigitSize();
         Number_DrawEx((int *)g_ShopDigitImages, (Vec2A *)&size, (Vec2A *)position, number, 3, 1, layer, 1, 15, 1, 0);
     }
 }
 
-struct Pick {
-    int pad[2];
-    int side;
-};
-
 void Shop_DrawCenteredText(Shop *shop)
 {
-    Pick *pick = ((Pick *)&shop->params);
+    ShopParams *pick = ((ShopParams *)&shop->params);
     Pos2 offset(0.0f, 0.0f);
     const char *text = (const char *)(Chunk_Find((int *)(((char *)&shop->text)), 7));
     offset.x = -(Text_MeasureExpanded((unsigned char *)text, -1) * g_LayoutTextOffsetY);
@@ -663,10 +645,10 @@ void Shop_DrawCenteredText(Shop *shop)
     text = (const char *)(Chunk_Find((int *)(((char *)&shop->text)), 9));
     offset.x = -(Text_MeasureExpanded((unsigned char *)text, -1) * g_LayoutTextOffsetY);
     Layout_DrawTextNamed(&shop->listLayout, g_ShopFont03Part, (const Size2 *)&g_LayoutTextScale, text, &offset, 0, 3,
-        pick->side == 1 ? 0xFF48300D : 0xFFA3B33E, 1);
+        pick->f8 == 1 ? 0xFF48300D : 0xFFA3B33E, 1);
     text = (const char *)(Chunk_Find((int *)(((char *)&shop->text)), 8));
     Layout_DrawTextNamed(&shop->listLayout, g_ShopCenteredTextFont02Part, (const Size2 *)&g_LayoutTextScale, text,
-        &offset, 0, 3, pick->side == 0 ? 0xFF48300D : 0xFFA3B33E, 1);
+        &offset, 0, 3, pick->f8 == 0 ? 0xFF48300D : 0xFFA3B33E, 1);
 }
 
 void Shop_DrawConfirm(Shop *shop)
@@ -761,16 +743,6 @@ void Shop_DrawMoney(Shop *menu)
         (int *)g_ShopDigitImages, (Vec2A *)(&(size = Size())), (Vec2A *)&pos, money, 6, 1, c.word, 1, 15, 0, 0);
 }
 
-struct St {
-    int mode;
-    int a[3];
-    int row, top;
-};
-
-struct Item {
-    int id, kind;
-};
-
 inline Pos2W DrawOwnedCountSize()
 {
     Pos2W r(g_SmallDigitWidth, D_089B85DC);
@@ -780,35 +752,35 @@ inline Pos2W DrawOwnedCountSize()
 void Shop_DrawOwnedCount(Shop *shop)
 {
     Pos2W size;
-    St *st = ((St *)&shop->params);
-    int idx = st->row + st->top;
+    ShopParams *st = ((ShopParams *)&shop->params);
+    int idx = st->scroll + st->row;
     int number = 0;
     int a = Shop_IsState(&shop->state, Shop_UpdateItemList_method);
     int b = Shop_IsState(&shop->state, Shop_UpdateEquipList_method);
-    if (st->mode == 0) {
+    if (st->selling == 0) {
         if (a) {
-            Item *it = (Item *)Shop_GetItemAt(shop, idx);
+            ItemParam *it = (ItemParam *)Shop_GetItemAt(shop, idx);
             int id = -1, kind = -1;
             if (it) {
-                id = it->id;
-                kind = it->kind;
+                id = it->category;
+                kind = it->id;
             }
             Item_FindOwned(id, kind, (const ItemParam **)&it, &number);
         } else if (b) {
-            Item *it = (Item *)Shop_GetEquipAt(shop, idx);
+            ItemParam *it = (ItemParam *)Shop_GetEquipAt(shop, idx);
             int id = -1, kind = -1;
             if (it) {
-                id = it->id;
-                kind = it->kind;
+                id = it->category;
+                kind = it->id;
             }
             Equip_FindOwned(id, kind, (const EquipParam **)&it, &number);
         }
-    } else if (st->mode == 1) {
+    } else if (st->selling == 1) {
         if (a) {
-            Item *it = 0;
+            ItemParam *it = 0;
             Item_GetOwned(idx, (const ItemParam **)&it, &number);
         } else if (b) {
-            Item *it = 0;
+            ItemParam *it = 0;
             Equip_GetOwned(idx, (const EquipParam **)&it, (int)&number);
         }
     }
@@ -1905,30 +1877,26 @@ void Shop_SetPhase(ScreenState *screenState, int x)
     screenState->phase = x;
 }
 
-struct T {
-    int w[24];
-};
-
 struct O {
     char p[0x14];
-    T cur;
+    ShopParams cur;
 };
 
-inline bool Same(const T *a, const T *b)
+inline bool Same(const ShopParams *a, const ShopParams *b)
 {
     return a == b;
 }
 
-inline bool Diff(const T *a, const T *b)
+inline bool Diff(const ShopParams *a, const ShopParams *b)
 {
     return !Same(a, b);
 }
 
 void Shop_SetParam(void *o, const ShopParams *shopParams)
 {
-    T *c = &((O *)o)->cur;
-    if (Diff((const T *)shopParams, c))
-        *c = *((const T *)shopParams);
+    ShopParams *c = &((O *)o)->cur;
+    if (Diff((const ShopParams *)shopParams, c))
+        *c = *((const ShopParams *)shopParams);
 }
 
 bool Shop_StateRefEquals(const ScreenState *state, const ScreenStateFunc *method)

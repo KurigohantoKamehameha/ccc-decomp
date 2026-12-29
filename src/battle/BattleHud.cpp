@@ -1,3 +1,5 @@
+#include "game/battle_skills.h"
+#include "game/gfx_vertex.h"
 #include "game/battle_hud.h"
 #include "game/actor.h"
 #include "game/battle.h"
@@ -72,16 +74,10 @@ extern const char s_icon[1], s_list_font[1], s_list_no_00[1], s_stock[1], s_batt
     s_mst_mp[1], s_mst_mpgage[1];
 }
 
-struct BattleVertex {
-    float u, v;
-    unsigned color;
-    float x, y, z;
-};
-
 void BattleHud_DrawImageRect(unsigned int color, int texture, int, int mode, int priority, float x, float y,
     float width, float height, float u, float v)
 {
-    BattleVertex quad[4];
+    TexColorVertex quad[4];
     memset(quad, 0, sizeof(quad));
     quad[0].x = x;
     quad[0].y = y;
@@ -751,13 +747,6 @@ void BattleHud_StartResult(BattleHud *hud, Arg arg)
 }
 }
 
-typedef struct G64 {
-    char p[0x54];
-    int pressed9;
-    char p58[4];
-    int pressed10;
-} G64;
-
 inline bool IsZero(int v)
 {
     return v == 0;
@@ -766,8 +755,8 @@ inline bool IsZero(int v)
 int BattleHud_UpdateResultEnd(BattleHud *hud)
 {
     if (hud->resultState == 4) {
-        G64 *g = ((G64 *)&g_Pad);
-        if (IsZero(g->pressed9) || IsZero(g->pressed10)) {
+        Pad *g = ((Pad *)&g_Pad);
+        if (IsZero(g->btn[9].pressed) || IsZero(g->btn[10].pressed)) {
             int on = 1;
             Sound_PlaySeIndex((Sound *)g_Sound, 4, on, 0, 0x7F, 0x40);
             return 1;
@@ -879,14 +868,14 @@ void BattleHud_ReleaseVs(BattleHud *hud)
 void BattleHud_UpdateVs(BattleHud *hud)
 {
     if (hud->vsStep != -1) {
-        Layout_Update((Layout *)(void *)((char *)&hud->vsLayout));
+        Layout_Update((Layout *)(void *)&hud->vsLayout);
     }
 }
 
 void BattleHud_DrawVs(BattleHud *hud)
 {
     if (hud->vsStep != -1) {
-        Layout_Draw((Layout *)(void *)((char *)&hud->vsLayout));
+        Layout_Draw((Layout *)(void *)&hud->vsLayout);
     }
 }
 
@@ -896,7 +885,7 @@ int BattleHud_IsVsDone(BattleHud *hud)
 
     var_v0 = 1;
     if (hud->vsStep != -1) {
-        var_v0 = Layout_IsMotionStop((Layout *)(void *)((char *)&hud->vsLayout)) != 0;
+        var_v0 = Layout_IsMotionStop((Layout *)(void *)&hud->vsLayout) != 0;
     }
     return var_v0;
 }
@@ -911,7 +900,7 @@ void BattleHud_PlayVs(BattleHud *hud, int vsStep)
                               (temp_a0 == 5) || (temp_a0 == 7) || (temp_a0 == 8) || (temp_a0 == 0xA))) {
         hud->vsStep = vsStep;
         if (vsStep != -1) {
-            Layout_PlayMotion((Layout *)(void *)((char *)&hud->vsLayout), vsStep, 1, 0);
+            Layout_PlayMotion((Layout *)(void *)&hud->vsLayout, vsStep, 1, 0);
         }
     }
 }
@@ -1210,12 +1199,12 @@ void BattleHud_SetTwoDigits(BattleHud *counter, int value, const char *tens, con
 
 void BattleHud_HideLogParts(BattleHud *hud)
 {
-    Layout_ShowPartNamed((Layout *)((char *)&hud->helpLayout), (const char *)(&s_damage_pc), 0);
-    Layout_ShowPartNamed((Layout *)((char *)&hud->helpLayout), (const char *)(&s_damage_enm), 0);
-    Layout_ShowPartNamed((Layout *)((char *)&hud->helpLayout), (const char *)(&s_log_pc_bg), 0);
-    Layout_ShowPartNamed((Layout *)((char *)&hud->helpLayout), (const char *)(&s_log_enm_bg), 0);
-    Layout_ShowPartNamed((Layout *)((char *)&hud->helpLayout), (const char *)(&s_cmd_pc_00), 0);
-    Layout_ShowPartNamed((Layout *)((char *)&hud->helpLayout), (const char *)(&s_cmd_enm_00), 0);
+    Layout_ShowPartNamed((Layout *)&hud->helpLayout, (const char *)(&s_damage_pc), 0);
+    Layout_ShowPartNamed((Layout *)&hud->helpLayout, (const char *)(&s_damage_enm), 0);
+    Layout_ShowPartNamed((Layout *)&hud->helpLayout, (const char *)(&s_log_pc_bg), 0);
+    Layout_ShowPartNamed((Layout *)&hud->helpLayout, (const char *)(&s_log_enm_bg), 0);
+    Layout_ShowPartNamed((Layout *)&hud->helpLayout, (const char *)(&s_cmd_pc_00), 0);
+    Layout_ShowPartNamed((Layout *)&hud->helpLayout, (const char *)(&s_cmd_enm_00), 0);
 }
 
 void BattleHud_EndLevelUp(BattleHud *hud)
@@ -1965,13 +1954,6 @@ void BattleHud_Draw(BattleHud *hud)
     }
 }
 
-struct Chara {
-    char p[0x14];
-    int id;
-    char q[0x1B78];
-    int skin;
-};
-
 inline bool Ready(int k)
 {
     bool r = false;
@@ -2024,8 +2006,8 @@ bool BattleHud_LoadVs(BattleHud *hud)
         ids[i] = -1;
     int id = -1;
     BattleUnit *u0 = At(battle->units, 0);
-    Chara *ch;
-    if (u0 && (ch = ((Chara *)u0->actor)))
+    Actor *ch;
+    if (u0 && (ch = ((Actor *)u0->actor)))
         id = ch->id;
     CharaId_GetVsImage(id, ids);
     if (ids[0] != -1)
@@ -2033,15 +2015,15 @@ bool BattleHud_LoadVs(BattleHud *hud)
     BattleUnit *u3 = At(battle->units, 3);
     int a = -1, as = -1;
 
-    if (u3 && ((Chara *)u3->actor)) {
-        a = ((Chara *)u3->actor)->id;
-        as = ((Chara *)u3->actor)->skin;
+    if (u3 && ((Actor *)u3->actor)) {
+        a = ((Actor *)u3->actor)->id;
+        as = ((Actor *)u3->actor)->charaId;
     }
     BattleUnit *u1 = At(battle->units, 1);
     int c = -1, cs = -1;
-    if (u1 && ((Chara *)u1->actor)) {
-        c = ((Chara *)u1->actor)->id;
-        cs = ((Chara *)u1->actor)->skin;
+    if (u1 && ((Actor *)u1->actor)) {
+        c = ((Actor *)u1->actor)->id;
+        cs = ((Actor *)u1->actor)->charaId;
     }
     int o1 = -1, o2 = -1, o3 = -1;
     const char *n = 0;
@@ -2475,15 +2457,6 @@ void BattleHud_DrawStatusIcons(BattleHud *hud, int who)
     }
 }
 
-struct Hand {
-    Actor *a;
-};
-
-struct DrawSkillListSide {
-    int actor, foe;
-    Hand *master;
-};
-
 union Flags {
     int v;
 
@@ -2497,8 +2470,8 @@ void BattleHud_DrawSkillList(BattleHud *hud)
     Battle *battle = Battle_Get();
     if (!battle)
         return;
-    DrawSkillListSide *sd = ((DrawSkillListSide *)battle->units);
-    Hand *hand = sd->master;
+    BattleUnit *sd = ((BattleUnit *)battle->units);
+    BattleUnit *hand =(BattleUnit *)sd->master;
     if (!hand)
         return;
     Vec3A v;
@@ -2521,18 +2494,18 @@ void BattleHud_DrawSkillList(BattleHud *hud)
         unsigned int col = (c.a << 24) | 0xF0F0F0;
         int idx = top;
         idx += i;
-        int sk = Master_GetEquipSkill(hand->a, (int)((unsigned int)top + i), 0);
+        int sk = Master_GetEquipSkill(hand->actor, (int)((unsigned int)top + i), 0);
         if (sk != -1) {
             if (hud->supportKind[hud->supportRow] == i)
                 col = (c.a << 24) | 0x48300D;
-            if (!Skill_TryPayMp(sk, hand->a, 0))
+            if (!Skill_TryPayMp(sk, hand->actor, 0))
                 col = (c.a << 24) | 0x969696;
             if (Skill_IsBlocked(sk))
                 col = (c.a << 24) | 0x969696;
             BattleHud_DrawSprite(
                 icon.x, icon.y + (float)(i * 21), 1.0f, 1.0f, 0.0f, col, 0, 0, 0x1090020, 0, 15, true, true);
             BattleHud_DrawSkillRow((int)ic.x, (int)ic.y, (int)name.x, (int)name.y, (int)cost.x, (int)cost.y, sk, col, i,
-                hand->a, hud->supportKind[hud->supportRow] == i, c.word);
+                hand->actor, hud->supportKind[hud->supportRow] == i, c.word);
             none = 0;
         }
     }
@@ -2542,7 +2515,7 @@ void BattleHud_DrawSkillList(BattleHud *hud)
         (*(Flags *)&g_BattleHelpMode).b.k = 16;
     }
     Layout_ReadPartPosColor(((char *)&hud->supportLayout), 0, (Pos3W *)&v, (Color *)&c);
-    Actor *actor = hand->a;
+    Actor *actor = hand->actor;
     int max = Chara_GetMp(actor);
     int hp = Chara_GetMaxMp(actor);
     int pct = 0;

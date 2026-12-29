@@ -172,32 +172,23 @@ void EventUI_Unload(EventUI *event)
     EventUI_SetState(&event->state, EventUI_Finish_method, 0);
 }
 
-struct V {
-    bool f;
-    unsigned char v;
-};
-
 void EventUI_Finish(EventUI *event)
 {
-    struct V t;
-    t.v = event->params.shown;
-    t.f = true;
+    struct EventUIParams t;
+    t.shown.v = event->params.shown;
+    t.finished = true;
     EventUI_SetParam(((char *)&event->state), (const EventUIParams *)&t);
 }
 
-typedef struct B2 {
-    unsigned char a, b;
-} B2;
-
 void EventUI_StartOpen(EventUI *event, int image, int partImage, int arg3)
 {
-    B2 t;
+    EventUIParams t;
     event->image = image;
     if (event->image < 0)
         event->image = 0;
     event->partImage = partImage;
-    t.a = 0;
-    t.b = 0;
+    t.finished = 0;
+    t.shown.v = 0;
     EventUI_SetParam(((char *)&event->state), (const EventUIParams *)&t);
     EventUI_SetState(&event->state, EventUI_UpdateLoading_method, 0);
 }

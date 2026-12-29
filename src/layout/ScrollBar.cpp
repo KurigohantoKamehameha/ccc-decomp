@@ -1,3 +1,4 @@
+#include "game/gfx_vertex.h"
 #include "game/scroll_bar.h"
 #include "game/gfx_funcs.h"
 #include "game/libc_funcs.h"
@@ -196,19 +197,14 @@ void ScrollBar_SwapState(ScrollBar *state)
     (*(Snapshot *)&state->saved) = previous;
 }
 
-typedef struct Vertex {
-    int f0, f4, color;
-    float x, y, z;
-} Vertex;
-
 extern "C" {
-extern Vertex g_ScrollBarQuad[4];
+extern TexColorVertex g_ScrollBarQuad[4];
 }
 
 void ScrollBar_DrawRect(ScrollBar *bar, float x, float y, float dx, float dy, int color)
 {
     float base = x;
-    Vertex vertices[4];
+    TexColorVertex vertices[4];
     float left = base;
     float right = dx + base;
     float top = y;

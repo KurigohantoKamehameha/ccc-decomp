@@ -1,3 +1,4 @@
+#include "game/asset_buffer.h"
 #include "game/mission.h"
 #include "game/layout.h"
 #include "game/layout_funcs.h"
@@ -79,19 +80,15 @@ void Mission_Dtor(Mission *mission, int f)
     }
 }
 
-typedef struct Assets {
-    void *a, *b;
-} Assets;
-
 void Mission_LoadAssets(Mission *mission)
 {
-    Assets *assets;
+    AssetBuffer *assets;
     char *request;
     if (mission->state.phase)
         return;
-    assets = ((Assets *)&g_MissionText);
-    ((Assets *)&g_MissionText)->a = 0;
-    assets->b = 0;
+    assets = ((AssetBuffer *)&g_MissionText);
+    ((AssetBuffer *)&g_MissionText)->data = 0;
+    assets->size = 0;
 
     int loaded = (int)LayoutRes_Load(s_interface_mission_mission_dat, 0x43E, (void *)1);
     request = ((char *)&mission->state);

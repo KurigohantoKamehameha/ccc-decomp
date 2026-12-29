@@ -1,3 +1,4 @@
+#include "game/atrac.h"
 #include "game/battle.h"
 #include "game/battle_funcs.h"
 #include "game/sound_funcs.h"
@@ -11,11 +12,6 @@ struct Effect {
     int first;
     int field10;
     int last;
-};
-
-struct SoundTrack {
-    char pad[0x20];
-    int track;
 };
 
 struct BattleReference {
@@ -35,8 +31,8 @@ void Battle_StartHouguFieldEnd(Battle *battle)
     g_BattleFadeEffect->last = -1;
 
     Sound *sound = g_Sound;
-    SoundTrack *stream = &(*(SoundTrack *)&sound->channels);
-    if (stream->track != battle->track) {
+    Atrac *stream = &(*(Atrac *)&sound->channels);
+    if (stream->voiceId != battle->track) {
         BattleReference saved(battle);
         int fadeTicks = 15;
         Sound_StopVoice(sound, 0, 15);

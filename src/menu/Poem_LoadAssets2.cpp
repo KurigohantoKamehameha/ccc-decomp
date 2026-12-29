@@ -1,3 +1,5 @@
+#include "game/asset_buffer.h"
+#include "game/poem_globals.h"
 #include "game/screen_state.h"
 #include "game/poem_task.h"
 #include "game/effect_system_funcs.h"
@@ -10,16 +12,12 @@
 #include "game/poem_task_globals.h"
 
 extern "C" {
-struct P2 {
-    int a, b;
-};
-extern struct P2 g_PoemPos;
 
 void Poem_LoadAssets2(PoemTask *poemTask)
 {
     if (poemTask->step == 0) {
-        g_PoemPos.a = 0;
-        g_PoemPos.b = 0;
+        g_PoemPos.data = 0;
+        g_PoemPos.size = 0;
         if (!LayoutRes_Load("interface/poem/poem_ex.dat", 0x410, (void *)1) ||
             !ResTable_Add("interface/poem/poem_ex.mob", 0x41A) ||
             !TexBank_Load("interface/poem/poem_ex_tex.txb", 399, 0)) {

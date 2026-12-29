@@ -1,3 +1,4 @@
+#include "game/list_cursor.h"
 #include "game/array_funcs.h"
 #include "game/equip_menu.h"
 #include "game/chunk_funcs.h"
@@ -297,14 +298,6 @@ struct Phase {
     Args args;
 };
 
-struct Scroll {
-    char p[0x90];
-};
-
-struct List {
-    int a, b, c;
-};
-
 struct Chunk {
     char p[0x14];
 };
@@ -314,10 +307,10 @@ struct EquipMenuView {
     Layout l50;
     UpdateMainSurface sB0[5], s240[2], s2E0[2], s380[2], s420[6], s600[6], s7E0[2];
     char indicator[0x60];
-    List cursor;
+    ListCursor cursor;
     Phase t;
     Chunk text;
-    Scroll scrollBar;
+    ScrollBar scrollBar;
     char dialog[0x130];
     int helpTab, savedScroll, savedRow, repeatDelay;
 };
@@ -566,8 +559,8 @@ void EquipMenu_UpdateMain(EquipMenuView *menu)
                     bool wrap = false;
                     int r = ListCursor_Update((ListCursor *)&menu->cursor, n, m, (unsigned char *)&wrap);
                     if (r) {
-                        p.page = menu->cursor.a - menu->cursor.b;
-                        p.cur = menu->cursor.b;
+                        p.page = menu->cursor.index - menu->cursor.row;
+                        p.cur = menu->cursor.row;
                         if (r == 2) {
                             if (wrap)
                                 ScrollBar_ToTop((ScrollBar *)&menu->scrollBar);

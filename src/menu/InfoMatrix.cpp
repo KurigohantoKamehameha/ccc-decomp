@@ -406,17 +406,12 @@ bool InfoMatrix_GetNameImage(int a, int i, int *part, int *w)
     return 0;
 }
 
-struct InitView {
-    char pad0[0x190C];
-    int texts;
-};
-
 void *InfoMatrix_Init(InfoMatrix *matrix, int openedFromGame, int arg2)
 {
     int temp_a2;
     int var_a1;
     void *temp_s2;
-    struct InitView *var_a0;
+    struct InfoMatrix *var_a0;
 
     Task_Ctor((Task *)matrix, 0);
     matrix->vtable = &InfoMatrix_vtable;
@@ -451,12 +446,12 @@ void *InfoMatrix_Init(InfoMatrix *matrix, int openedFromGame, int arg2)
     matrix->startChara = arg2;
     matrix->tabMoving = 0;
     var_a1 = 0;
-    var_a0 = (InitView *)matrix;
+    var_a0 = (InfoMatrix *)matrix;
     do {
-        var_a0->texts = 0;
+        var_a0->texts[0] = 0;
         var_a1 += 1;
         temp_a2 = var_a1 < 8;
-        var_a0 = (InitView *)(void *)((signed char *)var_a0 + 4);
+        var_a0 = (InfoMatrix *)(void *)((signed char *)var_a0 + 4);
     } while (temp_a2 != 0);
     Task_AddChild((Task *)g_RootTask, (Task *)matrix);
     Task_SetPriority((Task *)matrix, 7);
@@ -1275,10 +1270,6 @@ void InfoMatrix_DrawEntry(void *s, const char *text1, const char *text2, const c
     }
 }
 
-struct Sub {
-    int chara;
-};
-
 inline void Play(Layout *layout, int m)
 {
     Layout_PlayMotion(layout, m, 1, 0);
@@ -1292,7 +1283,7 @@ void InfoMatrix_PlayPanelMotion(InfoMatrix *matrix, int step)
         Layout_SetFlags(&matrix->tabLayout, g_LayoutHidden);
         Layout_SetFlags(&matrix->layout, g_LayoutHidden);
         Layout_SetPartNamed(&matrix->mainLayout, s_main_bg, 0x134000B);
-        Sub *b = ((Sub *)&matrix->params);
+        InfoMatrixParams *b = ((InfoMatrixParams *)&matrix->params);
         int img = -1;
         InfoMatrix_GetCharaTexture(matrix, b->chara, &img);
         InfoMatrixEx_SetCharacterImage(matrix, img);
@@ -1312,7 +1303,7 @@ void InfoMatrix_PlayPanelMotion(InfoMatrix *matrix, int step)
         break;
     }
     case 2: {
-        Sub *b = ((Sub *)&matrix->params);
+        InfoMatrixParams *b = ((InfoMatrixParams *)&matrix->params);
         int id = b->chara;
         int img = -1;
         InfoMatrix_GetCharaTexture(matrix, id, &img);

@@ -1,3 +1,4 @@
+#include "game/dungeon_map.h"
 #include "game/collision.h"
 #include "game/dungeon_map_funcs.h"
 #include "game/file_buffer_funcs.h"
@@ -51,11 +52,6 @@ typedef struct Grid {
     Cell *cells;
 } Grid;
 
-typedef struct Own {
-    int pad[3];
-    Grid *grid;
-} Own;
-
 #define CELL(p)                                                                                                        \
     x = (int)((p->x - ox) * 0.25f);                                                                                    \
     z = (int)((p->z - oz) * 0.25f);                                                                                    \
@@ -73,7 +69,7 @@ int DungeonMap_IsBetween(void *o, Vec3 *p, Vec3 *a, Vec3 *b)
 {
     if (!(((int)g_GameState.flags) & GAME_DUNGEON))
         return 0;
-    Grid *grid = ((Own *)o)->grid;
+    Grid *grid =(Grid *)(((DungeonMap *)o)->flags);
     if (!grid)
         return 0;
     CollisionMesh *map = grid->map;

@@ -1,3 +1,4 @@
+#include "game/save_dialog_task.h"
 #include "game/chunk_funcs.h"
 #include "game/game_over.h"
 #include "game/game_over_globals.h"
@@ -19,11 +20,6 @@ extern "C" {
 extern const char s_csr_01[1];
 }
 
-typedef struct Entry {
-    int f0;
-    void *data;
-} Entry;
-
 void GameOverMenu_Update(GameOver *over)
 {
     switch (over->state) {
@@ -44,40 +40,31 @@ void GameOverMenu_Update(GameOver *over)
         break;
     }
     }
-    Mob_Update((Mob *)(*(Entry **)&over->mob));
-    Mob_UpdateParts((MobLayout *)((*(Entry **)&over->mob)->data), 0, 0, 0);
+    Mob_Update((Mob *)(*(Mob **)&over->mob));
+    Mob_UpdateParts((MobLayout *)((*(Mob **)&over->mob)->layout), 0, 0, 0);
     if (over->step == 10) {
-        Mob_Update((Mob *)(*(Entry **)&over->loadMob));
-        Mob_UpdateParts((MobLayout *)((*(Entry **)&over->loadMob)->data), 0, 0, 0);
+        Mob_Update((Mob *)(*(Mob **)&over->loadMob));
+        Mob_UpdateParts((MobLayout *)((*(Mob **)&over->loadMob)->layout), 0, 0, 0);
     }
 }
 
-struct MobView {
-    unsigned int flags;
-};
-
-struct SaveSlot {
-    char pad0[0x48];
-    char data[1];
-};
-
 struct SaveMenu {
     char pad0[0x48];
-    SaveSlot *slot;
+    SaveDialogTask *slot;
 };
 
 void GameOverMenu_UpdateLoad(GameOver *screen)
 {
     switch (screen->loadStep) {
     case 0:
-        ((MobView *)screen->mob)->flags &= ~1u;
-        ((MobView *)screen->loadMob)->flags &= ~1u;
-        Mob_Play((Mob *)(int)(((MobView *)screen->mob)), -1, 4, 0);
-        Mob_Play((Mob *)(int)(((MobView *)screen->loadMob)), -1, 5, 0);
+        ((Mob *)screen->mob)->flags &= ~1u;
+        ((Mob *)screen->loadMob)->flags &= ~1u;
+        Mob_Play((Mob *)(int)(((Mob *)screen->mob)), -1, 4, 0);
+        Mob_Play((Mob *)(int)(((Mob *)screen->loadMob)), -1, 5, 0);
         screen->loadStep = 1;
         break;
     case 1:
-        if (((MobView *)screen->mob)->flags & 2) {
+        if (((Mob *)screen->mob)->flags & 2) {
             SaveDialogTask_Request((SaveDialogTask *)((SaveMenu *)g_SystemDialog)->slot, 1);
             screen->loadStep = 10;
         }
@@ -85,18 +72,18 @@ void GameOverMenu_UpdateLoad(GameOver *screen)
     case 10:
         if (SystemDialog_IsBusy((SystemDialog *)((SaveMenu *)g_SystemDialog)))
             break;
-        ((MobView *)screen->mob)->flags &= ~1u;
-        ((MobView *)screen->loadMob)->flags &= ~1u;
-        Mob_Play((Mob *)(int)(((MobView *)screen->mob)), -1, 4, 1);
-        Mob_Play((Mob *)(int)(((MobView *)screen->loadMob)), -1, 5, 1);
+        ((Mob *)screen->mob)->flags &= ~1u;
+        ((Mob *)screen->loadMob)->flags &= ~1u;
+        Mob_Play((Mob *)(int)(((Mob *)screen->mob)), -1, 4, 1);
+        Mob_Play((Mob *)(int)(((Mob *)screen->loadMob)), -1, 5, 1);
         screen->loadStep = 11;
         break;
     case 11:
-        if (!(((MobView *)screen->mob)->flags & 2))
+        if (!(((Mob *)screen->mob)->flags & 2))
             break;
-        ((MobView *)screen->loadMob)->flags |= 1;
-        Mob_Play((Mob *)(int)(((MobView *)screen->loadMob)), -1, 3, 0);
-        if (!SaveDialog_GetResult((SaveDialog *)((SaveMenu *)g_SystemDialog)->slot->data, 0)) {
+        ((Mob *)screen->loadMob)->flags |= 1;
+        Mob_Play((Mob *)(int)(((Mob *)screen->loadMob)), -1, 3, 0);
+        if (!SaveDialog_GetResult((SaveDialog *)(char *)&((SaveMenu *)g_SystemDialog)->slot->dialog, 0)) {
             Save_LoadFromDialog();
             screen->step = 20;
         }

@@ -1,3 +1,4 @@
+#include "game/battle_hud.h"
 #include "game/array_funcs.h"
 #include "game/battle.h"
 #include "game/actor.h"
@@ -141,12 +142,7 @@ void Battle_RunSubScript(void *sArg, int i)
     Script_PrepareSub((Script *)s->b, (new_var = s->b->c->a)[i]);
 }
 
-struct U {
-    char p[0x1364];
-    unsigned char dead;
-};
-
-inline U *Get(U **v, int i)
+inline BattleUnit *Get(BattleUnit **v, int i)
 {
     if (i < 0 || i >= 4)
         return 0;
@@ -157,10 +153,10 @@ int Battle_HasDeadUnit(Battle *battle)
 {
     int r = 0;
     for (int i = 0; i < 4; i++) {
-        int has = Get(((U **)&battle->units), i) != 0;
+        int has = Get(((BattleUnit **)&battle->units), i) != 0;
         if (has) {
-            U *GetValue = Get(((U **)&battle->units), i);
-            if (GetValue->dead)
+            BattleUnit *GetValue = Get(((BattleUnit **)&battle->units), i);
+            if (GetValue->hasTickResult)
                 r = 1;
         }
     }
@@ -770,17 +766,10 @@ void Battle_CleanupStub(Battle *arg0)
 {
 }
 
-struct S1 {
-    char pad0[0x88C];
-    int logLevel;
-    int logFrame;
-    int logId;
-};
-
 void Battle_ResetTurn(BattleView *arg0)
 {
     Battle_ResetCmds((Battle *)arg0);
-    S1 *result = (S1 *)Battle_GetHud();
+    BattleHud *result = (BattleHud *)Battle_GetHud();
     if (result == 0) {
         return;
     }

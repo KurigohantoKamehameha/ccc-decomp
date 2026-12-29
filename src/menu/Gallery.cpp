@@ -1,3 +1,6 @@
+#include "game/atrac.h"
+#include "game/sg_dir_state_funcs.h"
+#include "game/asset_buffer.h"
 #include "game/gallery.h"
 #include "game/file_buf_funcs.h"
 #include "game/file_ref_funcs.h"
@@ -101,10 +104,10 @@ int Gallery_Ctor(GalleryScreen *screen)
 {
     Task_Ctor((Task *)screen, 0);
     screen->vtable = &Gallery_vtable;
-    Layout_Init((Layout *)((char *)&screen->layout));
+    Layout_Init((Layout *)&screen->layout);
     Surface_Ctor(&screen->image);
     GalleryState_Ctor((StateOf<GalleryScreenParams> *)&screen->state);
-    Layout_Ctor((Layout *)((char *)&screen->indicator));
+    Layout_Ctor((Layout *)&screen->indicator);
     screen->f1A0 = 0;
     GalleryTexList_Ctor((char *)screen->textures);
     FileBuf_Ctor(&screen->text);
@@ -146,10 +149,6 @@ void Gallery_LoadPack(GalleryScreen *screen)
     }
 }
 
-typedef struct Assets {
-    void *a, *b;
-} Assets;
-
 extern char s_interface_gallery_gallery_data_dat[1];
 extern char s_interface_gallery_gallery_mot_mob[1];
 extern char s_interface_gallery_gallery_tex_txb[1];
@@ -159,17 +158,17 @@ extern const ScreenStateFunc Gallery_UpdateOpen_method;
 
 void Gallery_LoadAssets(char *s)
 {
-    Assets *assets = ((Assets *)&g_GalleryText);
-    ((Assets *)&g_GalleryText)->a = 0;
-    assets->b = 0;
+    AssetBuffer *assets = ((AssetBuffer *)&g_GalleryText);
+    ((AssetBuffer *)&g_GalleryText)->data = 0;
+    assets->size = 0;
     int loaded = (int)LayoutRes_Load(s_interface_gallery_gallery_data_dat, 0x448, (void *)1);
     void *task = s + 0x100;
     if (!loaded || !ResTable_Add(s_interface_gallery_gallery_mot_mob, 0x447) ||
         !TexBank_Load(s_interface_gallery_gallery_tex_txb, 0x2EE, 0))
         Gallery_SetState((ScreenState *)task, Gallery_Unload_method, 0);
-    if (!FileRef_Load((int)s_interface_gallery_msg_bin, (FileRef *)&assets->a, (int)&assets->b))
+    if (!FileRef_Load((int)s_interface_gallery_msg_bin, (FileRef *)&assets->data, (int)&assets->size))
         Gallery_SetState((ScreenState *)task, Gallery_Unload_method, 0);
-    FileRef_Set((PopupDialog *)(s + 0x1C4), (int)(((Assets *)&g_GalleryText)->a), (int)assets->b);
+    FileRef_Set((PopupDialog *)(s + 0x1C4), (int)(((AssetBuffer *)&g_GalleryText)->data), (int)assets->size);
     Gallery_SetState((ScreenState *)task, Gallery_UpdateOpen_method, 0);
 }
 
@@ -296,12 +295,6 @@ void Gallery_Finish(GalleryScreen *screen)
     Gallery_SetParam((ScreenState *)&screen->state, (const GalleryScreenParams *)&p);
 }
 
-struct Sequence {
-    char pad00[0x10];
-    int phase;
-    GallerySelection selection;
-};
-
 struct TransitionSelection {
     GallerySelection selection;
 
@@ -334,7 +327,7 @@ void Gallery_UpdatePrevPage(Gallery *gallery)
         selection.voice = gallery->sequence.selection.voice;
         selection.variant = gallery->sequence.selection.variant;
         selection.active = 0;
-        Sequence *sequence = (Sequence *)&gallery->sequence;
+        ScreenState *sequence = (ScreenState *)&gallery->sequence;
         Gallery_SetParam((ScreenState *)sequence, (const GalleryScreenParams *)&selection);
         Layout_PlayMotion(&gallery->layout, 5, 1, 0);
         Gallery_SetPhase((ScreenState *)sequence, 1);
@@ -359,7 +352,7 @@ void Gallery_UpdatePrevPage(Gallery *gallery)
         if (Layout_IsMotionStop(layout)) {
             TransitionSelection next(gallery->sequence.selection);
             next.selection.active = 1;
-            Sequence *sequence = (Sequence *)&gallery->sequence;
+            ScreenState *sequence = (ScreenState *)&gallery->sequence;
             Gallery_SetParam((ScreenState *)sequence, (const GalleryScreenParams *)&next.selection);
             Layout_TryPlayMotion(layout, 1, 1, 0);
             Gallery_SetState((ScreenState *)sequence, Gallery_UpdateSelect_method, 0);
@@ -386,7 +379,7 @@ void Gallery_UpdateNextPage(Gallery *gallery)
         selection.voice = gallery->sequence.selection.voice;
         selection.variant = gallery->sequence.selection.variant;
         selection.active = 0;
-        Sequence *sequence = (Sequence *)&gallery->sequence;
+        ScreenState *sequence = (ScreenState *)&gallery->sequence;
         Gallery_SetParam((ScreenState *)sequence, (const GalleryScreenParams *)&selection);
         Gallery_SetPhase((ScreenState *)sequence, 1);
         break;
@@ -410,7 +403,7 @@ void Gallery_UpdateNextPage(Gallery *gallery)
         if (Layout_IsMotionStop(layout)) {
             TransitionSelection next(gallery->sequence.selection);
             next.selection.active = 1;
-            Sequence *sequence = (Sequence *)&gallery->sequence;
+            ScreenState *sequence = (ScreenState *)&gallery->sequence;
             Gallery_SetParam((ScreenState *)sequence, (const GalleryScreenParams *)&next.selection);
             Layout_TryPlayMotion(layout, 1, 1, 0);
             Gallery_SetState((ScreenState *)sequence, Gallery_UpdateSelect_method, 0);
@@ -419,11 +412,6 @@ void Gallery_UpdateNextPage(Gallery *gallery)
     }
     }
 }
-
-typedef struct VoiceBank {
-    char pad00[0x20];
-    int id;
-} VoiceBank;
 
 void Gallery_UpdateMovie(Gallery *gallery)
 {
@@ -434,8 +422,8 @@ void Gallery_UpdateMovie(Gallery *gallery)
         break;
     case 1:
         if (--gallery->delay <= 0) {
-            VoiceBank *bank = &(*(VoiceBank *)&g_Sound->channels);
-            gallery->voiceId = bank->id;
+            Atrac *bank = &(*(Atrac *)&g_Sound->channels);
+            gallery->voiceId = bank->voiceId;
             Sound_StopVoice((Sound *)g_Sound, 0, 0);
             Gallery_SetPhase((ScreenState *)&gallery->sequence, 2);
         }
@@ -460,23 +448,9 @@ void Gallery_UpdateMovie(Gallery *gallery)
     }
 }
 
-typedef struct SetPageGalleryChoice {
-    int flag;
-    int resource;
-    char pad08[12];
-} SetPageGalleryChoice;
-
-typedef struct SetPageGalleryPart {
-    int name;
-    int f4;
-    SetPageGalleryChoice *choices;
-    int count;
-    int f10;
-} SetPageGalleryPart;
-
 void Gallery_SetPage(GalleryScreen *gallery, int page)
 {
-    SetPageGalleryPart *parts = 0;
+    GalleryPart *parts = 0;
     int count = 0;
     if (!Gallery_GetPageTable(gallery, page, (GalleryPart **)&parts, &count))
         return;
@@ -485,12 +459,12 @@ void Gallery_SetPage(GalleryScreen *gallery, int page)
     Layout_SetPartNamed(layout, (const char *)g_GalleryPage01Part, page + pageBase);
     int i;
     for (i = 0; i < count; ++i) {
-        SetPageGalleryPart *part = &parts[i];
+        GalleryPart *part = &parts[i];
         int name = part->name;
         int found = 0;
         int j;
         for (j = 0; j < part->count; ++j) {
-            SetPageGalleryChoice *choice = &part->choices[j];
+            GalleryChoice *choice =(GalleryChoice *)&part->choices[j];
             int resource = choice->resource;
             if (choice->flag >= 0 && Flag_Get(choice->flag)) {
                 Layout_SetPartImageNamed(layout, (const char *)name, resource);
@@ -655,16 +629,10 @@ struct Tex {
     }
 };
 
-struct UpdateViewSurface {
-    char p[0x2C];
-    int image, f30, flags;
-    char q[0x18];
-};
-
 struct S {
     char p[0x50];
     char l50[0x60];
-    UpdateViewSurface sB0;
+    Surface sB0;
     char state[0x10];
     int f110;
     Info info;

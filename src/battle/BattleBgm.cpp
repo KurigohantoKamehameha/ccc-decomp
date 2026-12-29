@@ -1,3 +1,4 @@
+#include "game/battle_bgm.h"
 #include "game/battle_bgm_funcs.h"
 #include "game/battle_bgm_globals.h"
 #include "game/file_funcs.h"
@@ -22,10 +23,6 @@ void BattleBgm_FreeTable(void)
     g_BattleBgmTable = 0;
 }
 
-struct E {
-    int value, a, b, c;
-};
-
 inline int E2(int a, int b)
 {
     int r = 0;
@@ -36,7 +33,7 @@ inline int E2(int a, int b)
 
 int BattleBgm_Find(int pa, int pb, int pc)
 {
-    E *e = (E *)g_BattleBgmTable;
+    BattleBgmEntry *e = (BattleBgmEntry *)g_BattleBgmTable;
     if (!e)
         return -1;
     int x = 1, y = 1, z = 1;

@@ -1,18 +1,14 @@
+#include "game/gfx_vertex.h"
 #include "game/libc_funcs.h"
 #include "game/battle_hud_funcs.h"
 #include "game/gfx_funcs.h"
 
 extern "C" {
-struct BattleVertex {
-    float u, v;
-    unsigned color;
-    float x, y, z;
-};
 
 void BattleHud_FillRect(
     unsigned int color, int texture, int mode, int priority, float x, float y, float width, float height)
 {
-    BattleVertex quad[4];
+    TexColorVertex quad[4];
     memset(quad, 0, sizeof(quad));
     quad[0].z = 0.0f;
     quad[1].z = 0.0f;

@@ -1,3 +1,4 @@
+#include "game/item_param.h"
 #include "game/actor_kinds.h"
 #include "game/vec.h"
 #include "game/layout.h"
@@ -45,11 +46,6 @@ struct Surf {
     char r[0x18];
 };
 
-struct Entry {
-    int a, b;
-    char name[4];
-};
-
 struct Sel {
     char p[0xC];
     int equipSlot;
@@ -85,8 +81,8 @@ inline void Rgb(LayoutColor &c, unsigned int v)
 void Shop_DrawEquipSlots(Shop *shop)
 {
     Sel *sel = &shop->sel;
-    Entry *e1 = (Entry *)Equip_GetSlot0();
-    Entry *e2 = (Entry *)Equip_GetSlot1();
+    EquipParam *e1 = (EquipParam *)Equip_GetSlot0();
+    EquipParam *e2 = (EquipParam *)Equip_GetSlot1();
     const char *n1 = e1 ? e1->name : g_EquipSlotEmptyText;
     const char *n2 = e2 ? e2->name : g_EquipSlotEmptyText;
     Equip_GetOwnedCount((EquipParam *)e1);
@@ -150,7 +146,7 @@ void Shop_DrawEquipSlots(Shop *shop)
     Layout_GetPartPos(&shop->lay, Layout_FindPart(&shop->lay, (int)g_ShopSharNo0601Part), (Vec2 *)&t);
     t.x -= 12.0f;
     LayoutColor ct = Layout_GetPartColorNamed(&shop->lay, g_ShopSharNo0601Part);
-    Entry *e = 0;
+    EquipParam *e = 0;
     int qty = 0;
     Equip_FindOwned(sel->itemCategory, sel->itemId, (const EquipParam **)&e, &qty);
     if (e) {
@@ -168,7 +164,7 @@ void Shop_DrawEquipSlots(Shop *shop)
         Shop_DrawCounter(shop, (const Vec2 *)&t, n, ct.word);
     }
     {
-        Entry *f = 0;
+        EquipParam *f = 0;
         int qty2 = 0;
         if (Equip_FindOwned(sel->itemCategory, sel->itemId, (const EquipParam **)&f, &qty2)) {
             VN u(-8.0f, 0.0f);

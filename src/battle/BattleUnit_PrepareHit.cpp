@@ -1,3 +1,4 @@
+#include "game/battle_unit.h"
 #include "game/unit_events.h"
 #include "game/atk_data_funcs.h"
 #include "game/battle_unit_funcs.h"
@@ -5,10 +6,6 @@
 #include "game/flag_funcs.h"
 #include "game/param_funcs.h"
 #include "game/damage_funcs.h"
-
-struct Group {
-    unsigned int flags[3];
-};
 
 struct Tab {
     char p[0x5C];
@@ -72,14 +69,14 @@ struct BattleUnitView : BattleUnit {
     void *F0() const { return actor; }
 };
 
-inline bool HasAt(Group *group, int i, int j)
+inline bool HasAt(EffectGroup *group, int i, int j)
 {
     int word, bit;
     Flag_Split(j, &word, &bit);
     return (group[i].flags[word] & (1 << bit)) != 0;
 }
 
-inline bool AnyAt(Group *group, int j)
+inline bool AnyAt(EffectGroup *group, int j)
 {
     int n = 0;
     for (int i = 0; i < 7; i++)
@@ -127,7 +124,7 @@ void BattleUnit_PrepareHit(BattleUnitView *unit, int unused, unsigned char flag,
     Info info;
     info.power = AtkData_Get00(unit->F1124());
     info.reduction = flag != 0;
-    if (AnyAt(((Group *)foe->effects), 0x18))
+    if (AnyAt(((EffectGroup *)foe->effects), 0x18))
         info.crit = true;
     info.critMod = BattleUnit_GetCritMod((Actor *)unit);
     info.attackMod = BattleUnit_GetAttackMod(unit, slot);

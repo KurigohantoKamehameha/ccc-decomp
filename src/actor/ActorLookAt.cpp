@@ -1,3 +1,4 @@
+#include "game/vfpu_funcs.h"
 #include "game/actor_funcs.h"
 #include "game/chara_id_funcs.h"
 #include "game/heap3_funcs.h"
@@ -195,10 +196,6 @@ void Actor_DeleteLookPose(Actor *actor)
     actor->lookPose = 0;
 }
 
-struct Mat4Words {
-    int words[16];
-};
-
 inline int IsBlending(const Actor *actor)
 {
     if (actor->model.blend != 1.0f)
@@ -206,19 +203,19 @@ inline int IsBlending(const Actor *actor)
     return 0;
 }
 
-inline Mat4Words GetHeadBone(const Actor *actor)
+inline Mat4 GetHeadBone(const Actor *actor)
 {
-    return *(const Mat4Words *)&actor->motion.headBone;
+    return *(const Mat4 *)&actor->motion.headBone;
 }
 
-inline Mat4Words GetBodyBone(const Actor *actor)
+inline Mat4 GetBodyBone(const Actor *actor)
 {
-    return *(const Mat4Words *)&actor->motion.bodyBone;
+    return *(const Mat4 *)&actor->motion.bodyBone;
 }
 
-inline Mat4Words GetBone3(const Actor *actor)
+inline Mat4 GetBone3(const Actor *actor)
 {
-    return *(const Mat4Words *)&actor->motion.bone3;
+    return *(const Mat4 *)&actor->motion.bone3;
 }
 
 void Actor_UpdateLookPose(Actor *actor, unsigned char force)
@@ -242,7 +239,7 @@ void Actor_UpdateLookPose(Actor *actor, unsigned char force)
         } else
             LookAt_UseActorMatrix(&actor->motion);
         if (actor->lookPose) {
-            Mat4Words head, body, bone3;
+            Mat4 head, body, bone3;
             head = GetHeadBone(actor);
             body = GetBodyBone(actor);
             LookPose_Update(

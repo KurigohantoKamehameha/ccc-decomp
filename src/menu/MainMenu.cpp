@@ -1,3 +1,4 @@
+#include "game/asset_selection.h"
 #include "game/array_funcs.h"
 #include "game/main_menu.h"
 #include "game/chara_assets_funcs.h"
@@ -147,17 +148,12 @@ void *MainMenu_GetInstance(void)
     return ((char *)&g_MainMenu);
 }
 
-typedef struct Request {
-    int id;
-    float time;
-} Request;
-
 void MainMenu_ResetAndReleaseEquip(void)
 {
     MainMenu *obj = &g_MainMenu;
     char *base = (char *)obj;
     char *task = ((char *)&obj->state);
-    Request request;
+    MainMenuParams request;
     obj->equipRequested = 0;
     MainMenu_SetState((ScreenState *)task, MainMenu_UpdateMain_method, 0);
     MainMenu_SetPhase((ScreenState *)task, 0);
@@ -166,8 +162,8 @@ void MainMenu_ResetAndReleaseEquip(void)
     MainMenuStatusPage_Leave(base + 0x4AC);
     MainMenuSavePage_Leave(base + 0x4A4);
     MainMenuItemPage_Leave(base + 0x4A0);
-    request.time = obj->params.f4;
-    request.id = -1;
+    request.f4 = obj->params.f4;
+    request.page = -1;
     MainMenu_SetParam(task, (const MainMenuParams *)&request);
     obj->saveFinished = 0;
     MainMenu_CloseStub(base + 0x120);
@@ -403,18 +399,13 @@ void MainMenu_UpdateSave(MainMenu *menu)
     Layout_Update(&menu->mainLayout);
 }
 
-struct UpdateStatusView {
-    int a;
-    float b;
-};
-
 void MainMenu_UpdateStatus(MainMenu *menu)
 {
-    struct UpdateStatusView p;
+    struct MainMenuParams p;
     switch (menu->state.phase) {
     case 0:
-        p.b = menu->params.f4;
-        p.a = 1;
+        p.f4 = menu->params.f4;
+        p.page = 1;
         MainMenu_SetParam(((char *)&menu->state), (const MainMenuParams *)&p);
         MainMenuStatusPage_Enter(menu->statusPage);
         MainMenu_SetPhase(&menu->state, 1);
@@ -735,24 +726,15 @@ struct Surf0 {
 
 struct Surf : Surf0 {};
 
-struct DrawGauge {
-    char p[0x40];
-};
-
 struct MainMenuView {
     char p[0x120];
     Layout l120, l180;
     Surf s1E0, s230, s280, s2D0, s320, s370;
-    DrawGauge g3C0, g400, g440;
+    Gauge g3C0, g400, g440;
     char chunk[0xC];
     int selection;
     char q[0xC];
     unsigned char equipRequested;
-};
-
-struct R {
-    int a, n, c;
-    unsigned char ok, busy, x, y;
 };
 
 struct Info;
@@ -784,12 +766,12 @@ struct Save {
 };
 
 extern "C" {
-R SgList_GetCurrent(void);
+AssetSelection SgList_GetCurrent(void);
 extern Save g_Save;
 void Number_DrawEx(int *, Pos *, Pos *, int, int, int, int, int, int, bool, int);
 }
 
-struct Info : R {
+struct Info : AssetSelection {
     Info() {}
 
     ~Info() { SgEntry_Dtor((AssetSelection *)this, 2); }
@@ -815,12 +797,12 @@ void MainMenu_Draw(MainMenuView *menu)
 {
     if (menu->equipRequested == 1) {
         Info st;
-        *(R *)&st = SgList_GetCurrent();
+        *(AssetSelection *)&st = SgList_GetCurrent();
         Layout *lay = &menu->l180;
         Layout_ShowPartNamed(lay, s_main_comp, false);
         Layout_ShowPartNamed(lay, s_main_trigger, false);
         Layout_ShowPartNamed(lay, s_main_sgno, false);
-        int ok = st.ok, busy = st.busy;
+        int ok = st.unlocked, busy = st.cleared;
         Layout *l2 = &menu->l120;
         if (ok == 1 && !busy) {
             int d = Layout_GetPartPriorityNamed(lay, g_MainMenuMainTrigger00Part) + 1;
@@ -829,7 +811,7 @@ void MainMenu_Draw(MainMenuView *menu)
             Layout_SetPartPriorityNamed(lay, s_main_sgno, d);
             Layout_ShowPartNamed(lay, s_main_trigger, true);
             Layout_ShowPartNamed(lay, s_main_sgno, true);
-            int n = st.n;
+            int n = st.level;
             switch (n) {
             case 0:
                 Layout_SetPartNamed(lay, s_main_sgno, 0x12C0035);
@@ -845,7 +827,7 @@ void MainMenu_Draw(MainMenuView *menu)
                 Layout_ShowPartNamed(lay, s_main_comp, true);
                 break;
             }
-            int a = st.a;
+            int a = st.group;
             int id = a + 1;
             switch (a) {
             case 7:
@@ -1291,17 +1273,12 @@ void MainMenu_PollPacks(void)
         MainMenuPacks_Poll((int)g_MainMenuPacks);
 }
 
-struct Q {
-    int a;
-    int b;
-};
-
 char *MainMenu_MakeSgPakName(AssetSelection *assetSelection)
 {
-    Q *q = (Q *)assetSelection;
-    int v = (int)SgEntry_GetCharaCode(q->a);
+    AssetSelection *q = (AssetSelection *)assetSelection;
+    int v = (int)SgEntry_GetCharaCode(q->group);
     if (v) {
-        int b = q->b;
+        int b = q->level;
         if (b >= 0 && b < 4) {
             memset(g_MainMenuSgPakName, 0, 0x80);
             sprintf(g_MainMenuSgPakName, s_pack_mainmenu_sg_s_02d, v, b);
@@ -1313,10 +1290,10 @@ char *MainMenu_MakeSgPakName(AssetSelection *assetSelection)
 
 char *MainMenu_MakeSgTxbPath(AssetSelection *assetSelection)
 {
-    Q *q = (Q *)assetSelection;
-    int v = (int)SgEntry_GetCharaCode(q->a);
+    AssetSelection *q = (AssetSelection *)assetSelection;
+    int v = (int)SgEntry_GetCharaCode(q->group);
     if (v) {
-        int b = q->b;
+        int b = q->level;
         if (b >= 0 && b < 4) {
             memset(g_MainMenuSgTxbPath, 0, 0x80);
             sprintf(g_MainMenuSgTxbPath, s_interface_mainmenu_main_sg_s_02d_txb, v, b);

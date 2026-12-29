@@ -1,3 +1,5 @@
+#include "game/atrac.h"
+#include "game/sg_files.h"
 #include "game/screen_state.h"
 #include "game/byte_flag.h"
 #include "game/layout.h"
@@ -44,17 +46,6 @@ struct G {
     Fl f;
 };
 
-struct Pool {
-    int files[4];
-    int lines, linesSize;
-    int texts[5], textSizes[5];
-};
-
-struct Voc {
-    char p[0x20];
-    int voice;
-};
-
 struct Sg {
     char p[0x50];
     Layout layout, layoutB0, layout110, profileLayout, profileBarLayout;
@@ -99,17 +90,17 @@ inline int Current(Sg *s)
     return r;
 }
 
-inline void FreePool(Pool *pool)
+inline void FreePool(SgFiles *pool)
 {
     for (int i = 4; i >= 0; i--) {
-        File_Free((void *)pool->texts[i]);
-        pool->texts[i] = 0;
-        pool->textSizes[i] = 0;
+        File_Free((void *)pool->text[i]);
+        pool->text[i] = 0;
+        pool->size[i] = 0;
     }
-    if (pool->lines) {
-        File_Free((void *)pool->lines);
-        pool->lines = 0;
-        pool->linesSize = 0;
+    if (pool->lines.data) {
+        File_Free((void *)pool->lines.data);
+        pool->lines.data = 0;
+        pool->lines.size = 0;
     }
 }
 
@@ -266,7 +257,7 @@ void Sg_UpdateProfile(Sg *sg, int arg1)
             }
             Layout_Release(&sg->profileBarLayout);
             Layout_Release(&sg->profileLayout);
-            FreePool((Pool *)&g_SgFiles);
+            FreePool((SgFiles *)&g_SgFiles);
             TexBank_Free(0x265);
             ResTable_Remove(0x42C);
             LayoutRes_Unload(0x42C);
@@ -294,8 +285,8 @@ void Sg_UpdateProfile(Sg *sg, int arg1)
         FadeRect_FadeIn((FadeRect *)sg->fade);
         Sg_SetPhase((ScreenState *)sg->seq, 4);
         {
-            Voc *v = &(*(Voc *)&g_Sound->channels);
-            sg->savedVoice = v->voice;
+            Atrac *v = &(*(Atrac *)&g_Sound->channels);
+            sg->savedVoice = v->voiceId;
         }
         Sound_StopVoice((Sound *)g_Sound, 0, 0x1E);
         break;

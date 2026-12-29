@@ -1,3 +1,4 @@
+#include "game/menu_groups.h"
 #include "game/screen_state.h"
 #include "game/layout.h"
 #include "game/vec_copy.h"
@@ -101,10 +102,6 @@ struct Ind : Layout {
     void Fill(Color c) { SetC(c); }
 };
 
-struct Group {
-    char p[0x810];
-};
-
 struct InfoMatrixView {
     char p[0x50];
     Layout l50, lB0, l110, l170;
@@ -115,7 +112,7 @@ struct InfoMatrixView {
     char r[8];
     int charaPanelState, openedFromGame;
     char t[0xE28];
-    Group g[8];
+    MenuGroups g[8];
     char w[0x98];
     int startChara;
 };

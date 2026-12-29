@@ -1,3 +1,4 @@
+#include "game/pad_repeat.h"
 #include "game/choice.h"
 #include "game/choice_funcs.h"
 #include "game/choice_globals.h"
@@ -151,13 +152,8 @@ void Choice_DrawAll(Choice *choice, int arg1, int arg2, int arg3)
 
 struct Model;
 
-struct LayoutData {
-    int pad;
-    Model *model;
-};
-
 struct ChoiceLayout {
-    LayoutData *data;
+    Mob *data;
 };
 
 struct Card {
@@ -187,16 +183,16 @@ void Choice_Update(Card *card)
     }
     Choice_UpdateInput((Choice *)card);
     Mob_Update((Mob *)card->frame.data);
-    RenderTask_UpdateAll((MobLayout *)card->frame.data->model);
-    Mob_UpdateParts((MobLayout *)card->frame.data->model, 0, 0, 0);
+    RenderTask_UpdateAll((MobLayout *)card->frame.data->layout);
+    Mob_UpdateParts((MobLayout *)card->frame.data->layout, 0, 0, 0);
     MenuIndicator_Update((Layout *)&card->layout);
-    int part = Mob_FindPart((Script *)card->frame.data->model, "cursor");
+    int part = Mob_FindPart((Script *)card->frame.data->layout, "cursor");
     if (part == -1) {
         return;
     }
-    LayoutColor color = Mob_GetPartColor((Script *)card->frame.data->model, part);
+    LayoutColor color = Mob_GetPartColor((Script *)card->frame.data->layout, part);
     card->tint(color);
-    Mob_GetPartPos((Script *)card->frame.data->model, part, &pos);
+    Mob_GetPartPos((Script *)card->frame.data->layout, part, &pos);
     at.x = pos.x;
     at.y = pos.y;
     card->pos = at;
@@ -299,18 +295,13 @@ void Choice_PositionCursor(Choice *screen)
         Mob_SetPartOffset((Script *)(((LayoutSlot *)screen->mob)->mob), part, &position);
 }
 
-typedef struct Pad {
-    char pad00[0x54];
-    int circlePressed;
-} Pad;
-
 extern "C" {
-extern Pad g_Pad;
+extern PadRepeat g_Pad;
 }
 
-static inline bool Pad_Check(Pad *p)
+static inline bool Pad_Check(PadRepeat *p)
 {
-    return p->circlePressed == 0;
+    return p->buttons[9].state == 0;
 }
 
 static inline void PlaySe(int id, int b)

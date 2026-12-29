@@ -1,3 +1,4 @@
+#include "game/atrac.h"
 #include "game/actor_funcs.h"
 #include "game/battle.h"
 #include "game/battle_bgm_funcs.h"
@@ -390,15 +391,10 @@ void Battle_CloseEffects(Battle *battle)
     EffectSystem_CloseBattle();
 }
 
-typedef struct SoundTrack {
-    char pad[0x20];
-    int track;
-} SoundTrack;
-
 void Battle_StartBgm(Battle *battle)
 {
-    SoundTrack *stream = &(*(SoundTrack *)&g_Sound->channels);
-    battle->savedTrack = stream->track;
+    Atrac *stream = &(*(Atrac *)&g_Sound->channels);
+    battle->savedTrack = stream->voiceId;
 
     BattleUnit **units = battle->units;
     BattleUnit *secondUnit = units[1];
@@ -452,15 +448,10 @@ void Battle_DrawPhase9(Battle *arg0)
 {
 }
 
-typedef struct UnitState {
-    char pad[0x50];
-    int state;
-} UnitState;
-
 int Battle_IsUnitUp(Battle *battle, int index, int arg2)
 {
     int result = 1;
-    UnitState *unit = (UnitState *)Battle_UnitAt(battle->units, index);
+    BattleUnit *unit = (BattleUnit *)Battle_UnitAt(battle->units, index);
     if (unit->state == 6)
         result = 0;
     return result;

@@ -1,3 +1,5 @@
+#include "game/svt_select.h"
+#include "game/item_param.h"
 #include "game/chara_ids.h"
 #include "game/screen_state.h"
 #include "game/save.h"
@@ -13,26 +15,16 @@
 #include "game/level_funcs.h"
 #include "game/story_vars.h"
 extern "C" {
-struct S {
-    char p[0x50];
-    Layout lay;
-    char seq[0x10];
-    int state, sel;
-};
 
 struct H {
-    S *p;
+    SvtSelect *p;
 
-    H(S *q) : p(q) {}
+    H(SvtSelect *q) : p(q) {}
 };
 
 struct T {
     int flags[2];
     int items[2][2];
-};
-
-struct Item {
-    int a, b;
 };
 
 extern const ScreenStateFunc SvtSelect_UpdateMain_method;
@@ -55,27 +47,27 @@ inline int Level(int r)
 
 void SvtSelect_UpdateClose(void *sArg)
 {
-    S *s = (S *)sArg;
+    SvtSelect *s = (SvtSelect *)sArg;
     T t;
-    switch (s->state) {
+    switch (s->state.phase) {
     case 0:
         int r = -1;
-        int *psel = &s->sel;
+        int *psel = &s->params.cursor;
         switch (*psel) {
         case 0:
-            Layout_PlayMotion(&s->lay, 9, 1, 0);
+            Layout_PlayMotion(&s->layout, 9, 1, 0);
             r = 0x11;
             break;
         case 1:
-            Layout_PlayMotion(&s->lay, 10, 1, 0);
+            Layout_PlayMotion(&s->layout, 10, 1, 0);
             r = 0x12;
             break;
         case 2:
-            Layout_PlayMotion(&s->lay, 11, 1, 0);
+            Layout_PlayMotion(&s->layout, 11, 1, 0);
             r = 0x13;
             break;
         case 3:
-            Layout_PlayMotion(&s->lay, 12, 1, 0);
+            Layout_PlayMotion(&s->layout, 12, 1, 0);
             r = 0x14;
             break;
         }
@@ -115,23 +107,23 @@ void SvtSelect_UpdateClose(void *sArg)
                 if (Flag_Get(t.flags[i])) {
                     int id = g_Save.playerProfile == 0 ? t.items[i][0] : t.items[i][1];
                     if (id != -1) {
-                        Item *it = (Item *)Item_Find(id >> 16, id & 0xFFFF);
+                        ItemParam *it = (ItemParam *)Item_Find(id >> 16, id & 0xFFFF);
                         if (it)
-                            Inventory_SetCount(it->a, it->b, 1);
+                            Inventory_SetCount(it->category, it->id, 1);
                     }
                 }
             }
-            SvtSelect_SetPhase((ScreenState *)s->seq, 1);
+            SvtSelect_SetPhase((ScreenState *)&s->state, 1);
         } else {
-            SvtSelect_SetState((ScreenState *)s->seq, SvtSelect_UpdateMain_method, 0);
+            SvtSelect_SetState((ScreenState *)&s->state, SvtSelect_UpdateMain_method, 0);
         }
         break;
     case 1:
         H h(s);
-        int e = Layout_IsMotionStop(&h.p->lay);
-        S *q = h.p;
+        int e = Layout_IsMotionStop(&h.p->layout);
+        SvtSelect *q = h.p;
         if (e)
-            SvtSelect_SetState((ScreenState *)q->seq, SvtSelect_Unload_method, 0);
+            SvtSelect_SetState((ScreenState *)&q->state, SvtSelect_Unload_method, 0);
         break;
     }
 }

@@ -10,15 +10,11 @@ extern float g_DigitHeight;
 extern char s_fmt_d_2[1];
 }
 
-struct T {
-    char b[0x1];
-};
-
 bool Number_Create(void)
 {
     if (!g_Number) {
-        struct T *r = 0;
-        struct T *p = (struct T *)Mem_New(1);
+        struct Number *r = 0;
+        struct Number *p = (struct Number *)Mem_New(1);
         if (p) {
             Number_Ctor(p);
             r = p;

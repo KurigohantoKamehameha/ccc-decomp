@@ -1,3 +1,4 @@
+#include "game/vec_copy.h"
 #include "game/gauge.h"
 #include "game/gauge_funcs.h"
 #include "game/gfx_vertex.h"
@@ -55,15 +56,10 @@ void Gauge_SetImage(Gauge *gauge, int image)
     gauge->image = image;
 }
 
-struct T {
-    float x, y;
-    int a, b;
-};
-
 void Gauge_SetPos(Gauge *gauge, const Pos2W *pos2W)
 {
-    T *d = (T *)gauge;
-    const T *s = (const T *)pos2W;
+    Pos2W *d = (Pos2W *)gauge;
+    const Pos2W *s = (const Pos2W *)pos2W;
     *d = *s;
 }
 
@@ -72,7 +68,7 @@ void Gauge_SetColor(Gauge *gauge, int color)
     gauge->color = color;
 }
 
-template <class T> inline T Clamp(const T &v, const T &lo, const T &hi)
+template <class Pos2W> inline Pos2W Clamp(const Pos2W &v, const Pos2W &lo, const Pos2W &hi)
 {
     return v >= lo ? (hi < v ? hi : v) : lo;
 }

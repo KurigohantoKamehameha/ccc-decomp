@@ -1,3 +1,4 @@
+#include "game/dungeon_icon.h"
 #include "game/bust_tex_globals.h"
 #include "game/chara_ids.h"
 #include "game/dungeon_icon_entry_funcs.h"
@@ -57,14 +58,6 @@ int DungeonIcon_FindByChara(int id, bool alt)
     return 0;
 }
 
-typedef struct Asset {
-    int kind;
-    int id;
-    const char *filename;
-    const char *name;
-    unsigned int flags;
-} Asset;
-
 int DungeonIcon_FindIdByPath(const char *path)
 {
     int result = -1;
@@ -76,7 +69,7 @@ int DungeonIcon_FindIdByPath(const char *path)
 
     unsigned int firstIndex = 0;
     do {
-        const Asset *current = (const Asset *)&g_DungeonIcons[firstIndex];
+        const DungeonIcon *current = (const DungeonIcon *)&g_DungeonIcons[firstIndex];
         if (strcmp(name, current->name) == 0) {
             result = current->id;
             break;
@@ -86,7 +79,7 @@ int DungeonIcon_FindIdByPath(const char *path)
 
     unsigned int secondIndex = 0;
     do {
-        const Asset *current = (const Asset *)&g_DungeonIconsEx[secondIndex];
+        const DungeonIcon *current = (const DungeonIcon *)&g_DungeonIconsEx[secondIndex];
         if (strcmp(name, current->name) == 0) {
             result = current->id;
             break;

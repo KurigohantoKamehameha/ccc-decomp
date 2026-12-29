@@ -1,3 +1,4 @@
+#include "game/hud_help.h"
 #include "game/battle.h"
 #include "game/layout.h"
 #include "game/vec_copy.h"
@@ -23,10 +24,6 @@ struct LocalSurface {
     virtual void Draw();
 };
 
-struct Msg {
-    int frame, side, part, fC;
-};
-
 struct Hud {
     void *L60() { return l60; }
 
@@ -35,7 +32,7 @@ struct Hud {
     char l480[0x60];
     LocalSurface surf[7];
     char q[0x10];
-    Msg msg;
+    HudHelp msg;
 };
 
 extern "C" {
@@ -136,7 +133,7 @@ void BattleHud_DrawHelp(void)
         Layout_SetFlags(l480, g_LayoutHidden);
         break;
     }
-    if (s->msg.frame >= 0 && s->msg.fC != 2) {
+    if (s->msg.frame >= 0 && s->msg.kind != 2) {
         int part = Layout_FindPart(l480, (const char *)(int)(s->msg.side == 0 ? s_skl_font_pc : s_skl_font_enm));
         Pos2 p(0.0f, 0.0f);
         Layout_GetPartPos(l480, part, (Vec2 *)&p);

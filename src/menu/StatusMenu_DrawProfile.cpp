@@ -1,3 +1,4 @@
+#include "game/panel_surface.h"
 #include "game/layout.h"
 #include "game/item_param.h"
 #include "game/save.h"
@@ -24,15 +25,6 @@ union Color {
     unsigned char rgba[4];
 };
 
-struct Surf {
-    Pos2W pos;
-    char p[0x10];
-    int color;
-    char q[0x10];
-    int flags;
-    char r[0x18];
-};
-
 struct Name {
     char a[0xC], b[0xC], c[0xC];
 };
@@ -48,9 +40,9 @@ struct Para {
 struct StatusMenu {
     char p[0x50];
     char lay[0x150];
-    Surf s1A0, s1F0, s240, s290;
+    Surface s1A0, s1F0, s240, s290;
     char q[0xBA0];
-    Surf sE80, sED0;
+    Surface sE80, sED0;
     char r[0x90];
     int column, row;
 };
@@ -100,7 +92,7 @@ inline int Alpha(int k)
     return (k >> 24) & 0xFF;
 }
 
-inline void SetFade(Surf &s, int k)
+inline void SetFade(Surface &s, int k)
 {
     int a = Alpha(k);
     s.color = a << 24 | ((s.color >> 16) & 0xFF) << 16 | ((s.color >> 8) & 0xFF) << 8 | (s.color & 0xFF);

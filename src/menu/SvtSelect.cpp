@@ -72,10 +72,6 @@ void SvtSelect_Update(SvtSelect *select)
         SvtSelect_Close();
 }
 
-struct Ref {
-    int id;
-};
-
 void SvtSelect_Draw(SvtSelect *dialog)
 {
     ScreenState *state = &dialog->state;
@@ -84,8 +80,8 @@ void SvtSelect_Draw(SvtSelect *dialog)
         SvtSelect_IsState(state, SvtSelect_UpdateClose_method)) {
         Layout_Draw(&dialog->layout);
         PopupDialog_Draw(&dialog->dialog);
-        Ref *ref = ((Ref *)&dialog->params);
-        const char *text = (const char *)(Chunk_Find((int *)(((char *)&dialog->text)), ref->id));
+        SvtSelectParams *ref = ((SvtSelectParams *)&dialog->params);
+        const char *text = (const char *)(Chunk_Find((int *)(((char *)&dialog->text)), ref->cursor));
         if (text) {
             LayoutColor color = Layout_GetPartColorNamed(&dialog->layout, g_SvtSelectHelpPart);
             Pos2 pos(0.0f, 0.0f);
@@ -202,23 +198,13 @@ void SvtSelect_Unload(int arg0)
     SvtSelect_SetState((ScreenState *)(arg0 + 0xB0), SvtSelect_Finish_method, 0);
 }
 
-struct V {
-    int v;
-    bool f;
-};
-
 void SvtSelect_Finish(SvtSelect *select)
 {
-    struct V t;
-    t.v = select->params.cursor;
-    t.f = true;
+    struct SvtSelectParams t;
+    t.cursor = select->params.cursor;
+    t.finished.v = true;
     SvtSelect_SetParam(((char *)&select->state), (const SvtSelectParams *)&t);
 }
-
-struct Info {
-    int a;
-    unsigned char b;
-};
 
 inline void Serv(int v)
 {
@@ -231,9 +217,9 @@ void SvtSelect_UpdateMain(SvtSelect *svtSelect)
     switch (svtSelect->state.phase) {
     case 0:
         int prev = svtSelect->params.cursor;
-        Info info;
-        info.a = prev;
-        info.b = svtSelect->params.finished.v;
+        SvtSelectParams info;
+        info.cursor = prev;
+        info.finished.v = svtSelect->params.finished.v;
         int cur = prev;
         if (MenuInput_IsCirclePressed(3)) {
             switch (cur) {
@@ -265,7 +251,7 @@ void SvtSelect_UpdateMain(SvtSelect *svtSelect)
         } else {
             int r = MenuInput_SelectUpDownWrap((Selection *)&cur, 3, 0);
             if (r == 2) {
-                info.a = cur;
+                info.cursor = cur;
                 SvtSelect_SetParam(&svtSelect->state, (const SvtSelectParams *)&info);
                 if (prev == 0 && cur == 1)
                     Layout_PlayMotion(&svtSelect->layout, 1, 1, 0);
@@ -276,7 +262,7 @@ void SvtSelect_UpdateMain(SvtSelect *svtSelect)
                 else if (prev == 3 && cur == 0)
                     Layout_PlayMotion(&svtSelect->layout, 4, 1, 0);
             } else if (r == 1) {
-                info.a = cur;
+                info.cursor = cur;
                 SvtSelect_SetParam(&svtSelect->state, (const SvtSelectParams *)&info);
                 if (prev == 0 && cur == 3)
                     Layout_PlayMotion(&svtSelect->layout, 5, 1, 0);

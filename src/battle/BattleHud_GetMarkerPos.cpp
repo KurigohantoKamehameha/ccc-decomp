@@ -1,4 +1,7 @@
 extern "C" {
+#include "game/battle_movement.h"
+#include "game/unit_pattern_funcs.h"
+#include "game/vfpu_funcs.h"
 #include "game/battle.h"
 #include "game/vec.h"
 #include "game/battle_funcs.h"

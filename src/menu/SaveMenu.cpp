@@ -261,24 +261,19 @@ void SaveMenu_UpdateClose(SaveMenu *menu)
     }
 }
 
-typedef struct Request {
-    int a, b;
-    unsigned char c, d;
-} Request;
-
 void SaveMenu_Unload(SaveMenu *menu)
 {
-    Request request;
+    SaveMenuParams request;
     void *job;
     if (menu->mode == 4) {
         Field_RunScript(0);
         if (menu->resetsState == 1)
             GameState_Set(0);
     }
-    request.a = menu->params.cursor;
-    request.b = menu->params.f4;
-    request.c = 0;
-    request.d = 0;
+    request.cursor = menu->params.cursor;
+    request.f4 = menu->params.f4;
+    request.initialized = 0;
+    request.f9.v = 0;
     job = ((char *)&menu->state);
     SaveMenu_SetParam(job, (const SaveMenuParams *)&request);
     MenuIndicator_Release(&menu->indicator);

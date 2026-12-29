@@ -1,3 +1,4 @@
+#include "game/bg_field.h"
 #include "game/area_funcs.h"
 #include "game/bg_field_funcs.h"
 #include "game/footstep_funcs.h"
@@ -6,10 +7,6 @@
 #include "game/sound_funcs.h"
 #include "game/sound_globals.h"
 #include "game/vec.h"
-
-typedef struct BgField {
-    int id;
-} BgField;
 
 int Footstep_GetEffectId(void)
 {

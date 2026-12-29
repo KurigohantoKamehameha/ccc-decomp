@@ -1,3 +1,4 @@
+#include "game/design_parts.h"
 #include "game/actor_kinds.h"
 #include "game/actor_funcs.h"
 #include "game/save.h"
@@ -12,12 +13,6 @@
 using namespace vec_ops;
 
 extern "C" {
-struct Pt {
-    float x, y, z;
-    int w;
-    int f10;
-    float yaw;
-};
 
 void *Chara_GetSlot(int);
 
@@ -66,10 +61,10 @@ void CharaPackEntry_SetupMaster(CharaPackInfo *info)
         int id = g_GameState.entryPoint;
         if (info->spawn != -1)
             id = info->spawn;
-        Pt *q = (Pt *)DesignData_FindStartMarker((DesignData *)m, id);
+        DesignMarker *q = (DesignMarker *)DesignData_FindStartMarker((DesignData *)m, id);
         if (q) {
             Actor_SetPosVec((Actor *)info->obj, q);
-            Actor_SetRotY((Actor *)info->obj, q->yaw);
+            Actor_SetRotY((Actor *)info->obj, q->rotation.y);
         } else {
             Pos3W z(0, 0, 0);
             Actor_SetPosVec((Actor *)info->obj, &z);

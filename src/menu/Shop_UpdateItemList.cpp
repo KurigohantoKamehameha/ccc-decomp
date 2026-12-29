@@ -1,3 +1,4 @@
+#include "game/item_param.h"
 #include "game/screen_state.h"
 #include "game/byte_flag.h"
 #include "game/layout.h"
@@ -17,11 +18,6 @@
 #include "game/surface_globals.h"
 #include "game/se_ids.h"
 extern "C" {
-struct Item {
-    int a, b;
-    char name[0x54];
-    int buyPrice, sellPrice;
-};
 
 extern const ScreenStateFunc Shop_UpdateCategoryMenu_method;
 int MenuInput_IsCirclePressed(int);
@@ -69,24 +65,24 @@ void Shop_UpdateItemList(Shop *shop)
         shop->itemListReady = 1;
         ShopParams r = shop->params;
         if (MenuInput_IsCirclePressed(-1)) {
-            Item *it = (Item *)Shop_GetItemAt(shop, r.scroll + r.row);
+            ItemParam *it = (ItemParam *)Shop_GetItemAt(shop, r.scroll + r.row);
             if (it) {
                 if (Shop_IsItemEntryKind2(shop, (ItemParam *)it) == 1) {
                     Se_Play(SE_REFUSED);
                     Shop_SetPhase(&shop->state, 8);
                 } else if (Shop_CanBuyItem((ItemParam *)it, r.quantity, 0) == 1) {
-                    Item *item = 0;
+                    ItemParam *item = 0;
                     int n = 0;
-                    Item_FindOwned(it->a, it->b, (const ItemParam **)&item, &n);
+                    Item_FindOwned(it->category, it->id, (const ItemParam **)&item, &n);
                     if (n < 99) {
-                        r.itemCategory = it->a;
-                        r.itemId = it->b;
+                        r.itemCategory = it->category;
+                        r.itemId = it->id;
                         r.quantity = 1;
                         Se_Play(SE_CONFIRM);
                         Shop_SetPhase(&shop->state, 6);
                     }
                 } else {
-                    if (!Shop_IsStockFull(it->a, it->b) && !Shop_IsSoldOut(it->a, it->b))
+                    if (!Shop_IsStockFull(it->category, it->id) && !Shop_IsSoldOut(it->category, it->id))
                         Shop_PlayCharacterVoice(shop);
                     Se_Play(SE_REFUSED);
                 }
@@ -135,12 +131,12 @@ void Shop_UpdateItemList(Shop *shop)
         shop->itemListReady = 1;
         ShopParams r = shop->params;
         if (MenuInput_IsCirclePressed(-1)) {
-            Item *it = 0;
+            ItemParam *it = 0;
             int n = 0;
             if (Item_GetOwned(r.scroll + r.row, (const ItemParam **)&it, &n)) {
                 if (Shop_CanSellItem((ItemParam *)it) == 1) {
-                    r.itemCategory = it->a;
-                    r.itemId = it->b;
+                    r.itemCategory = it->category;
+                    r.itemId = it->id;
                     r.quantity = 1;
                     Se_Play(SE_CONFIRM);
                     Shop_SetPhase(&shop->state, 6);
@@ -241,7 +237,7 @@ void Shop_UpdateItemList(Shop *shop)
         break;
     case 12: {
         ShopParams *shopParams = &shop->params;
-        Item *item = 0;
+        ItemParam *item = 0;
         int n = 0;
         Item_FindOwned(shopParams->itemCategory, shopParams->itemId, (const ItemParam **)&item, &n);
         bool done = false;
@@ -262,10 +258,10 @@ void Shop_UpdateItemList(Shop *shop)
         } else {
             if (item) {
                 int old = shopParams->quantity;
-                Shop_UpdateCount(shop, n, item->buyPrice, item->a, item->b);
+                Shop_UpdateCount(shop, n, item->price, item->category, item->id);
                 ShopParams r = shop->params;
                 int cnt = r.quantity;
-                if (g_Save.money - item->buyPrice * cnt < 0)
+                if (g_Save.money - item->price * cnt < 0)
                     r.quantity = old;
                 Shop_SetParam(&shop->state, &r);
                 shop->confirmOpen = 1;
@@ -284,7 +280,7 @@ void Shop_UpdateItemList(Shop *shop)
     }
     case 13: {
         ShopParams *shopParams = &shop->params;
-        Item *item = 0;
+        ItemParam *item = 0;
         int n = 0;
         Item_FindOwned(shopParams->itemCategory, shopParams->itemId, (const ItemParam **)&item, &n);
         bool done = false;
@@ -304,7 +300,7 @@ void Shop_UpdateItemList(Shop *shop)
             cancel = true;
         } else {
             if (item) {
-                Shop_UpdateCount(shop, n, item->sellPrice, item->a, item->b);
+                Shop_UpdateCount(shop, n, item->sellPrice, item->category, item->id);
                 shop->confirmOpen = 1;
             }
         }

@@ -63,16 +63,11 @@ int DeadEnd_IsDone(void)
     return 1;
 }
 
-struct V {
-    unsigned char v;
-    unsigned char f;
-};
-
 void DeadEnd_StartClose(DeadEnd *end)
 {
-    struct V t;
-    t.v = 0;
-    t.f = end->params.finished;
+    struct DeadEndParams t;
+    t.busy = 0;
+    t.finished.v = end->params.finished;
     DeadEnd_SetParam(((char *)&end->state), (const DeadEndParams *)&t);
 }
 
@@ -125,11 +120,6 @@ void DeadEnd_LoadPack(DeadEnd *end)
     DeadEnd_SetState(&end->state, DeadEnd_LoadAssets_method, 0);
 }
 
-typedef struct Sequence {
-    char pad00[0x10];
-    int step;
-} Sequence;
-
 typedef struct LoadAssetsSurface {
     Vec2A position;
     char pad10[0x10];
@@ -143,7 +133,7 @@ typedef struct LoadAssetsSurface {
 typedef struct Menu {
     char pad00[0x50];
     LoadAssetsSurface surface;
-    Sequence sequence;
+    ScreenState sequence;
     unsigned char waiting;
     char padB5[3];
     int alpha;
@@ -153,7 +143,7 @@ typedef struct Menu {
 
 void DeadEnd_LoadAssets(Menu *menu)
 {
-    switch (menu->sequence.step) {
+    switch (menu->sequence.phase) {
     case 0: {
         const char *paths[5] = {s_interface_deadend_deadend_txb, s_interface_deadend_badend_txb,
             s_interface_deadend_neverend_txb, s_interface_deadend_fin_txb, s_interface_deadend_continued_txb};
@@ -196,16 +186,11 @@ void DeadEnd_ReleasePack(DeadEnd *end)
     DeadEnd_SetState(&end->state, DeadEnd_Finish_method, 0);
 }
 
-struct FinishView {
-    unsigned char v;
-    bool f;
-};
-
 void DeadEnd_Finish(DeadEnd *end)
 {
-    struct FinishView t;
-    t.v = end->params.busy;
-    t.f = true;
+    struct DeadEndParams t;
+    t.busy = end->params.busy;
+    t.finished.v = true;
     DeadEnd_SetParam(((char *)&end->state), (const DeadEndParams *)&t);
 }
 

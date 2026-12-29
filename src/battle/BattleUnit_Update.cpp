@@ -1,3 +1,4 @@
+#include "game/model.h"
 #include "game/battle.h"
 #include "game/vec.h"
 #include "game/layout.h"
@@ -10,12 +11,6 @@
 #include "game/chara_ids.h"
 
 extern "C" {
-struct Model {
-    int flags;
-    char p4[0x140];
-    unsigned char alpha;
-    char p145[0x16C7];
-};
 
 struct Base {
     char p0[0x3F0];

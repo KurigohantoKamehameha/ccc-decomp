@@ -186,16 +186,11 @@ void StaffRoll_ReleasePack(StaffRoll *roll)
     StaffRoll_SetState(&roll->state, StaffRoll_Finish_method, 0);
 }
 
-struct V {
-    unsigned char v;
-    bool f;
-};
-
 void StaffRoll_Finish(StaffRoll *roll)
 {
-    struct V t;
-    t.v = roll->params.f0;
-    t.f = true;
+    struct StaffRollParams t;
+    t.f0 = roll->params.f0;
+    t.finished.v = true;
     StaffRoll_SetParam(((char *)&roll->state), (const StaffRollParams *)&t);
 }
 

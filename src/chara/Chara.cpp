@@ -1,3 +1,5 @@
+#include "game/tex_ref.h"
+#include "game/dungeon_icon.h"
 #include "game/array_funcs.h"
 #include "game/actor_kinds.h"
 #include "game/actor.h"
@@ -207,12 +209,6 @@ void Chara_LoadMotion(Actor *actor)
     }
 }
 
-struct X {
-    int id;
-    int p;
-    int flags;
-};
-
 struct Q {
     int a;
     int f4;
@@ -225,10 +221,10 @@ struct R {
 
 void Chara_ReleaseMotion(Actor *actor)
 {
-    struct X *x;
+    struct CharacterData *x;
     if (!actor)
         return;
-    x = (X *)CharaData_Find(actor->id);
+    x = (CharacterData *)CharaData_Find(actor->id);
     if (x && (x->flags & 0x200))
         CharaId_FreeSoundBank(x->id);
     {
@@ -528,7 +524,7 @@ Actor *Chara_LoadModel(int side, int kind, int id, int slot, int charaId, bool p
             if (key) {
                 Eq *e = tab[i];
                 PaletteAnim_SetParams(actor->paletteAnims + i, e->row, e->start, e->backwards, e->count, e->speed);
-                PaletteAnim_SetTexture(&actor->paletteAnims[i], (Texture *)key);
+                PaletteAnim_SetTexture(&actor->paletteAnims[i],(Texture *)key);
                 Model_SetFlags(&actor->model, 0x1000);
             }
         }
@@ -711,40 +707,24 @@ CharacterData *Chara_LoadData(int id, unsigned int flags, int arg10, int arg0C, 
     return entry;
 }
 
-struct Tx {
-    int f0;
-    int texBank;
-    void *path;
-    int fC;
-    int f10;
-};
-
 extern "C" {
-void DungeonIcon_Find(struct Tx *, int, int, unsigned char);
+void DungeonIcon_Find(struct DungeonIcon *, int, int, unsigned char);
 }
 
 void Chara_LoadDungeonIcon(int key, int alt, unsigned char c, unsigned char d)
 {
-    struct Tx t;
+    struct DungeonIcon t;
     DungeonIcon_Find(&t, key, alt, c);
-    if (t.path)
-        TexBank_Load((char *)t.path, t.texBank, d);
+    if (t.filename)
+        TexBank_Load((char *)t.filename, t.id, d);
 }
-
-struct FreeDungeonIconR {
-    int a;
-    int b;
-    int c;
-    int d;
-    int e;
-};
 
 void Chara_FreeDungeonIcon(int key, int alt, unsigned char c)
 {
-    struct FreeDungeonIconR r;
-    DungeonIcon_Find((Tx *)&r, key, alt, c);
-    if (r.c)
-        TexBank_Free(r.b);
+    struct DungeonIcon r;
+    DungeonIcon_Find((DungeonIcon *)&r, key, alt, c);
+    if (r.filename)
+        TexBank_Free(r.id);
 }
 
 typedef struct CharacterTexture {
@@ -801,10 +781,6 @@ void Chara_FreeTextures(CharaTextures *set)
     Mem_Free(set);
 }
 
-typedef struct Texture {
-    char data[24];
-} Texture;
-
 typedef struct DeathTextures {
     void *model;
     TexBankEntry bank;
@@ -840,19 +816,19 @@ void Chara_SetDeathTextures(void *set, int index)
                     switch (part) {
                     case 0:
                         Model_ReplaceTexture((Model *)(((DeathTextures *)set)->model), s_death_arm,
-                            (TexRef *)(&((Texture *)((DeathTextures *)set)->bank.textures)[i]));
+                            (TexRef *)(&((TexRef *)((DeathTextures *)set)->bank.textures)[i]));
                         break;
                     case 1:
                         Model_ReplaceTexture((Model *)(((DeathTextures *)set)->model), s_death_body,
-                            (TexRef *)(&((Texture *)((DeathTextures *)set)->bank.textures)[i]));
+                            (TexRef *)(&((TexRef *)((DeathTextures *)set)->bank.textures)[i]));
                         break;
                     case 2:
                         Model_ReplaceTexture((Model *)(((DeathTextures *)set)->model), s_death_face,
-                            (TexRef *)(&((Texture *)((DeathTextures *)set)->bank.textures)[i]));
+                            (TexRef *)(&((TexRef *)((DeathTextures *)set)->bank.textures)[i]));
                         break;
                     case 3:
                         Model_ReplaceTexture((Model *)(((DeathTextures *)set)->model), s_death_leg,
-                            (TexRef *)(&((Texture *)((DeathTextures *)set)->bank.textures)[i]));
+                            (TexRef *)(&((TexRef *)((DeathTextures *)set)->bank.textures)[i]));
                         break;
                     }
                     break;
@@ -865,7 +841,7 @@ void Chara_SetDeathTextures(void *set, int index)
         for (i = 0; i < ((DeathTextures *)set)->bank.count; ++i) {
             if (strstr(PackFile_GetName((ObjFilePack *)(((DeathTextures *)set)->bank.file), i), name)) {
                 Model_ReplaceTexture((Model *)(((DeathTextures *)set)->model), s_heart,
-                    (TexRef *)(&((Texture *)((DeathTextures *)set)->bank.textures)[i]));
+                    (TexRef *)(&((TexRef *)((DeathTextures *)set)->bank.textures)[i]));
                 break;
             }
         }

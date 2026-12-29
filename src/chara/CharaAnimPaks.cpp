@@ -63,10 +63,6 @@ void CharaAnimPaks_UpdateStub(CharaAnimPaks *paks)
 
 struct MaterialAnim;
 
-struct Row {
-    int a, b, c;
-};
-
 struct Dir {
     int v[8];
     Dir();
@@ -116,7 +112,7 @@ MaterialAnim *CharaAnimPaks_Find(CharaAnimPaks *paks, int id)
         if (AnimArc_GetEntry((void *)(*(int *)&paks->file), &e, i)) {
             char *p = Str_FindLastChar(e.name, '/');
             if (p && !strncmp(name, p + 1, 4))
-                return (MaterialAnim *)(&((Row *)paks->anims)[i]);
+                return (MaterialAnim *)(&((CharaAnim *)paks->anims)[i]);
         }
     }
     return 0;

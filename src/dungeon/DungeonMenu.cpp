@@ -191,13 +191,8 @@ void DungeonMenu_Close(DungeonMenu *dungeonMenu)
 
 struct Model;
 
-struct LayoutData {
-    int pad;
-    Model *model;
-};
-
 struct DungeonMenuLayout {
-    LayoutData *data;
+    Mob *data;
 };
 
 struct Card {
@@ -231,7 +226,7 @@ void DungeonMenu_Update(Card *card)
     DungeonMenu_UpdateOpen((DungeonMenu *)card);
     MenuIndicator_Update((Layout *)&card->layout);
     int part;
-    if ((part = Mob_FindPart((Script *)card->frame.data->model, "csr")) != -1) {
+    if ((part = Mob_FindPart((Script *)card->frame.data->layout, "csr")) != -1) {
         int row = 0;
         switch (card->mode) {
         case 1:
@@ -241,22 +236,22 @@ void DungeonMenu_Update(Card *card)
             row = card->second;
             break;
         }
-        LayoutColor color = Mob_GetPartColor((Script *)card->frame.data->model, part);
+        LayoutColor color = Mob_GetPartColor((Script *)card->frame.data->layout, part);
         card->tint(color);
         Vec2A pos, at;
-        Mob_GetPartPos((Script *)card->frame.data->model, part, &pos);
+        Mob_GetPartPos((Script *)card->frame.data->layout, part, &pos);
         at.x = pos.x;
         at.y = pos.y + 21 * row;
         card->pos = at;
     }
     Mob_Update((Mob *)card->frame.data);
-    Mob_UpdateParts((MobLayout *)card->frame.data->model, 0, 0, 0);
+    Mob_UpdateParts((MobLayout *)card->frame.data->layout, 0, 0, 0);
     ScrollBar_Update((BarData *)card->label);
-    part = Mob_FindPart((Script *)card->frame.data->model, "list_base");
+    part = Mob_FindPart((Script *)card->frame.data->layout, "list_base");
     if (part != -1) {
         Vec2A pos, at;
-        LayoutColor labelColor = Mob_GetPartColor((Script *)card->frame.data->model, part);
-        Mob_GetPartPos((Script *)card->frame.data->model, part, &pos);
+        LayoutColor labelColor = Mob_GetPartColor((Script *)card->frame.data->layout, part);
+        Mob_GetPartPos((Script *)card->frame.data->layout, part, &pos);
         ScrollBar_SetAlpha((ScrollBar *)card->label, labelColor.rgba[3]);
         at.x = pos.x + 353.0f;
         at.y = pos.y + 1.0f;

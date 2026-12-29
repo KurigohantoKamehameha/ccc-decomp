@@ -177,58 +177,42 @@ void NameEntry_UpdateOpen(NameEntry *nameEntry)
     }
 }
 
-typedef struct CursorScreen {
-    char pad00[0xC0];
-    char panel[0xD0];
-    Vec2A origin;
-    char pad1A0[0x104];
-    void *table;
-    char state[16];
-    int step;
-    char pad2BC[0x34];
-    float x, y;
-    char pad2F8[0x30];
-    int first, last, nick, index;
-    char pad338[8];
-    unsigned char nextField, active;
-} CursorScreen;
-
 void NameEntry_UpdateMessage(void *screen)
 {
-    int step = ((CursorScreen *)screen)->step;
-    ((CursorScreen *)screen)->y = 0.0f;
-    if (NameEntry_IsPrevState((ScreenState *)(((CursorScreen *)screen)->state), NameEntry_UpdateName_method)) {
-        if (!((CursorScreen *)screen)->nextField) {
-            ((CursorScreen *)screen)->x = (float)(((CursorScreen *)screen)->first * 18);
+    int step = ((NameEntry *)screen)->state.phase;
+    ((NameEntry *)screen)->cursorOffset.y = 0.0f;
+    if (NameEntry_IsPrevState((ScreenState *)((char *)&((NameEntry *)screen)->state), NameEntry_UpdateName_method)) {
+        if (!((NameEntry *)screen)->edited) {
+            ((NameEntry *)screen)->cursorOffset.x = (float)(((NameEntry *)screen)->familyCursor * 18);
         } else {
-            int last = ((CursorScreen *)screen)->last;
+            int last = ((NameEntry *)screen)->givenCursor;
             if (last >= 4)
                 last = 3;
-            ((CursorScreen *)screen)->x = (float)(last * 18 + 80);
+            ((NameEntry *)screen)->cursorOffset.x = (float)(last * 18 + 80);
         }
-    } else if (NameEntry_IsPrevState((ScreenState *)(((CursorScreen *)screen)->state), NameEntry_UpdateNick_method) ==
+    } else if (NameEntry_IsPrevState((ScreenState *)((char *)&((NameEntry *)screen)->state), NameEntry_UpdateNick_method) ==
                1) {
-        ((CursorScreen *)screen)->x = (float)(((CursorScreen *)screen)->nick * 18);
+        ((NameEntry *)screen)->cursorOffset.x = (float)(((NameEntry *)screen)->nickCursor * 18);
     }
-    ((CursorScreen *)screen)->active = 1;
+    ((NameEntry *)screen)->tableOpen = 1;
     switch (step) {
     case 0: {
-        void *entry = (void *)StringList_Find(((CursorScreen *)screen)->table, ((CursorScreen *)screen)->index);
-        PopupDialog_SetMode((PopupDialog *)(((CursorScreen *)screen)->panel), 1);
-        PopupDialog_SetText((PopupDialog *)(((CursorScreen *)screen)->panel), (const char *)entry, 0);
+        void *entry = (void *)StringList_Find(((NameEntry *)screen)->strings, ((NameEntry *)screen)->error);
+        PopupDialog_SetMode((PopupDialog *)((char *)&((NameEntry *)screen)->dialog), 1);
+        PopupDialog_SetText((PopupDialog *)((char *)&((NameEntry *)screen)->dialog), (const char *)entry, 0);
         Vec2A origin;
         origin.x = 0.0f;
         origin.y = 0.0f;
-        ((CursorScreen *)screen)->origin = origin;
-        NameEntry_SetPhase((ScreenState *)(((CursorScreen *)screen)->state), 1);
+        ((NameEntry *)screen)->dialog.offset = origin;
+        NameEntry_SetPhase((ScreenState *)((char *)&((NameEntry *)screen)->state), 1);
         break;
     }
     case 1:
-        if (!PopupDialog_IsOpen((PopupDialog *)(((CursorScreen *)screen)->panel)))
-            NameEntry_SetPhase((ScreenState *)(((CursorScreen *)screen)->state), 2);
+        if (!PopupDialog_IsOpen((PopupDialog *)((char *)&((NameEntry *)screen)->dialog)))
+            NameEntry_SetPhase((ScreenState *)((char *)&((NameEntry *)screen)->state), 2);
         break;
     case 2:
-        NameEntry_RestoreState(((CursorScreen *)screen)->state);
+        NameEntry_RestoreState((char *)&((NameEntry *)screen)->state);
         break;
     }
 }
@@ -251,18 +235,11 @@ bool NameEntry_HasNick(NameEntry *entry)
     return memcmp(p + 28, g_NameEntryBlankNick, 8) != 0;
 }
 
-struct Label {
-    int count;
-    char value[12];
-    char name[12];
-    char text[12];
-};
-
 void NameEntry_DrawName(NameEntry *menu)
 {
-    Label *label = ((Label *)&menu->params);
+    NameEntryParams *label = ((NameEntryParams *)&menu->params);
     LayoutColor color = Layout_GetPartColorNamed(&menu->layout, g_NameEntryFont02Part);
-    const char *name = label->name;
+    const char *name = label->familyName;
     if (name) {
         Pos2 pos(0.0f, 0.0f);
         Layout_GetPartPos(&menu->layout, Layout_FindPart(&menu->layout, g_NameEntryFont02Part), (Vec2 *)&pos);
@@ -270,7 +247,7 @@ void NameEntry_DrawName(NameEntry *menu)
         Pos2 size(18.0f, 18.0f);
         Layout_DrawText(&menu->layout, (const Vec2 *)&pos, (const Vec2 *)&size, name, color.word, 0, 3);
     }
-    const char *value = label->value;
+    const char *value = label->givenName;
     if (value) {
         Pos2 pos(0.0f, 0.0f);
         Layout_GetPartPos(&menu->layout, Layout_FindPart(&menu->layout, g_NameEntryFont02Part), (Vec2 *)&pos);
@@ -281,16 +258,11 @@ void NameEntry_DrawName(NameEntry *menu)
     }
 }
 
-struct DrawNickLabel {
-    char pad[0x1C];
-    char text[1];
-};
-
 void NameEntry_DrawNick(NameEntry *menu)
 {
     LayoutColor color = Layout_GetPartColorNamed(&menu->layout, g_NameEntryFont03Part);
-    DrawNickLabel *label = ((DrawNickLabel *)&menu->params);
-    const char *text = label->text;
+    NameEntryParams *label = ((NameEntryParams *)&menu->params);
+    const char *text = label->nickName;
     if (text) {
         Pos2 pos(0.0f, 0.0f);
         Layout_GetPartPos(&menu->layout, Layout_FindPart(&menu->layout, g_NameEntryFont03Part), (Vec2 *)&pos);
@@ -1232,7 +1204,7 @@ void NameEntry_UpdateConfirm(NameEntry *nameEntry)
 {
     switch ((*(unsigned int *)&nameEntry->state.phase)) {
     case 0:
-        Layout *layout = (Layout *)((char *)&nameEntry->layout);
+        Layout *layout = (Layout *)&nameEntry->layout;
         Layout_ShowPartNamed(layout, s_select_base_add, 0);
         void *t = (void *)StringList_Find(nameEntry->strings, -1);
         char *w = ((char *)&nameEntry->dialog);

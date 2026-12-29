@@ -1,3 +1,4 @@
+#include "game/sg_funcs.h"
 #include "game/array_funcs.h"
 #include "game/battle.h"
 #include "game/battle_funcs.h"
@@ -21,7 +22,6 @@
 #include "game/sound_globals.h"
 #include "game/surface_funcs.h"
 #include "game/tex_bank_funcs.h"
-
 
 void BattleMenu_Dtor(struct BattleHud *screen, unsigned int flags)
 {
@@ -52,10 +52,6 @@ void BattleMenu_Dtor(struct BattleHud *screen, unsigned int flags)
     }
 }
 
-typedef struct L {
-    char d[0x60];
-} L;
-
 void BattleMenu_Unload(BattleHud *hud)
 {
     int i;
@@ -63,18 +59,18 @@ void BattleMenu_Unload(BattleHud *hud)
     MenuIndicator_Release(&hud->indicator);
     ScrollBar_Release(hud->scrollBar);
     BattleHud_SetHelpText(hud, 0, 0);
-    Layout_Release((Layout *)((L *)&(*(L *)&hud->helpLayout)));
-    Layout_Release((Layout *)((L *)&(*(L *)&hud->l420)));
-    Layout_Release((Layout *)((L *)&(*(L *)&hud->cmdLayout)));
-    Layout_Release((Layout *)((L *)&(*(L *)&hud->supportLayout)));
+    Layout_Release(((Layout *)&(*(Layout *)&hud->helpLayout)));
+    Layout_Release(((Layout *)&(*(Layout *)&hud->l420)));
+    Layout_Release(((Layout *)&(*(Layout *)&hud->cmdLayout)));
+    Layout_Release(((Layout *)&(*(Layout *)&hud->supportLayout)));
     for (i = 0; i < 2; i++) {
-        Layout_Release((Layout *)(&((L *)hud->damageLayouts)[i]));
-        Layout_Release((Layout *)(&((L *)hud->recoveryLayouts)[i]));
+        Layout_Release((Layout *)(&((Layout *)hud->damageLayouts)[i]));
+        Layout_Release((Layout *)(&((Layout *)hud->recoveryLayouts)[i]));
     }
-    Layout_Release((Layout *)((L *)&(*(L *)&hud->resultLayout)));
-    Layout_Release((Layout *)((L *)&(*(L *)&hud->evenLayout)));
-    Layout_Release((Layout *)((L *)&(*(L *)&hud->turnLimitLayout)));
-    Layout_Release((Layout *)((L *)&(*(L *)&hud->l3C0)));
+    Layout_Release(((Layout *)&(*(Layout *)&hud->resultLayout)));
+    Layout_Release(((Layout *)&(*(Layout *)&hud->evenLayout)));
+    Layout_Release(((Layout *)&(*(Layout *)&hud->turnLimitLayout)));
+    Layout_Release(((Layout *)&(*(Layout *)&hud->l3C0)));
     FileBuf_Release((FileBuffer *)hud->text);
     battle = Battle_Get();
     if (battle && battle->turnLimit > 0)

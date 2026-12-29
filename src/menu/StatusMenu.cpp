@@ -172,19 +172,10 @@ void StatusMenu_Draw(int menu)
     }
 }
 
-struct T {
-    char l[0x44];
-    void *v44;
-    char p48[8];
-    char m[0xF54];
-    int page, shownPage, skillsOpen, column, row;
-    unsigned char finished;
-};
-
 char *StatusMenu_Ctor(char *s)
 {
     Task_Ctor((Task *)s, 0);
-    ((T *)s)->v44 = StatusMenu_vtable;
+    ((StatusMenu *)s)->vtable = StatusMenu_vtable;
     Layout_Init((Layout *)(0x50 + s));
     __vec_new(s + 0xB0, 2, 0x50, Surface_Ctor);
     Surface_Ctor((Surface *)(0x150 + s));
@@ -207,7 +198,7 @@ char *StatusMenu_Ctor(char *s)
     Layout_Ctor((Layout *)(s + 0xF20));
     FileBuf_Ctor((FileRef *)(0xF80 + s));
     StatusMenuState_Ctor((StateOf<StatusMenuParams> *)(s + 0xF8C));
-    T *t = (T *)s;
+    StatusMenu *t = (StatusMenu *)s;
     t->finished = 0;
     t->page = -1;
     t->shownPage = -1;
@@ -345,31 +336,21 @@ void StatusMenu_UpdateOpen(StatusMenu *status)
     }
 }
 
-typedef struct O {
-    char pad[0x50];
-    Layout l;
-    char pad2[0xF8C - 0x50 - sizeof(Layout)];
-    char state[0x10];
-    int phase;
-    int fFA0;
-    int page;
-} O;
-
 void StatusMenu_UpdateClose(void *oArg)
 {
-    O *o = (O *)oArg;
-    switch (o->phase) {
+    StatusMenu *o = (StatusMenu *)oArg;
+    switch (o->state.phase) {
     case 0: {
         int m = 6;
         if (o->page == 0)
             m = 5;
-        Layout_PlayMotion(&o->l, m, 0, 0);
+        Layout_PlayMotion(&o->layout, m, 0, 0);
     }
-        StatusMenu_SetPhase((ScreenState *)o->state, 1);
+        StatusMenu_SetPhase((ScreenState *)&o->state, 1);
         break;
     case 1:
-        if (Layout_IsMotionStop(&o->l))
-            StatusMenu_SetState((ScreenState *)o->state, StatusMenu_Unload_method, 0);
+        if (Layout_IsMotionStop(&o->layout))
+            StatusMenu_SetState((ScreenState *)&o->state, StatusMenu_Unload_method, 0);
         break;
     }
 }
@@ -417,17 +398,13 @@ struct Part : Widget {
     int f4C;
 };
 
-struct DrawPlayerPanelGauge {
-    char pad[0x40];
-};
-
 struct StatusMenuPanel {
     Part top[2];
     Surface back;
     Part mid[2];
     Part low[2];
-    DrawPlayerPanelGauge left;
-    DrawPlayerPanelGauge right;
+    Gauge left;
+    Gauge right;
 };
 
 void StatusMenu_DrawPlayerPanel(StatusMenuPanel *panel)
@@ -492,10 +469,6 @@ void StatusMenu_ReleaseServantGauges(StatusServantPanel *panel)
     Gauge_Release(((char *)&panel->hpGauge));
 }
 
-struct DrawServantPanelGauge {
-    char pad[0x40];
-};
-
 struct Board {
     Part a[5];
     Part b[5];
@@ -503,8 +476,8 @@ struct Board {
     Part d[5];
     Part e[2];
     Surface back;
-    DrawServantPanelGauge left;
-    DrawServantPanelGauge right;
+    Gauge left;
+    Gauge right;
 };
 
 void StatusMenu_DrawServantPanel(Board *board)
@@ -723,15 +696,6 @@ void StatusMenu_UpdateServantPanel(StatusMenu *statusMenu)
     }
 }
 
-struct DrawServantProfileSurf {
-    Pos2W pos;
-    char p[0x10];
-    int color;
-    char q[0x10];
-    int flags;
-    char r[0x18];
-};
-
 struct Para {
     char p[0x48];
     int maxHp, maxMp, hp, mp, strength, endurance, agility, magic;
@@ -741,9 +705,9 @@ struct Para {
 struct DrawServantProfileView {
     char p[0x50];
     char lay[0x630];
-    DrawServantProfileSurf s680[5];
+    Surface s680[5];
     char q[0x190];
-    DrawServantProfileSurf s9A0, s9F0, sA40;
+    Surface s9A0, s9F0, sA40;
     char gA90[0x40], gAD0[0x4B0];
     char text[0x28];
     int shownPage;
@@ -772,7 +736,7 @@ inline unsigned int Rank(int n)
     return Clamp(EnemyId_GetBand(n), 0, 8);
 }
 
-inline void SetA(DrawServantProfileSurf *surface, int c)
+inline void SetA(Surface *surface, int c)
 {
     int k = surface->color;
     surface->color = (((c >> 24) & 0xFF) << 24) | (((k >> 16) & 0xFF) << 16) | (((k >> 8) & 0xFF) << 8) | (k & 0xFF);
@@ -1061,13 +1025,12 @@ void StatusMenuState_Dtor(void *p, int flag)
         Mem_Free(p);
 }
 
-struct O;
-typedef void (O::*Fn)();
+typedef void (StatusMenu::*Fn)();
 
 void StatusMenu_CallState(const void *f, StatusMenu *statusMenu)
 {
     if (*((const Fn *)f))
-        (((O *)statusMenu)->**((const Fn *)f))();
+        (((StatusMenu *)statusMenu)->**((const Fn *)f))();
 }
 
 void StatusMenu_SetStateRef(ScreenState *state, const ScreenStateFunc *method, bool force)

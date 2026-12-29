@@ -186,11 +186,6 @@ int Battle_UpdateAction(Battle *battle)
     return result;
 }
 
-struct ActionDisplay {
-    char pad00[0x88C];
-    int active, first, second;
-};
-
 void Battle_StartAction(Battle *state)
 {
     state->actionIdx = 0;
@@ -211,11 +206,11 @@ void Battle_StartAction(Battle *state)
         state->stateFlags |= 1;
     }
     state->betweenActions = 0;
-    ActionDisplay *display = (ActionDisplay *)Battle_GetHud();
+    BattleHud *display = (BattleHud *)Battle_GetHud();
     if (display) {
-        display->active = 1;
-        display->first = 0;
-        display->second = 0;
+        display->logLevel = 1;
+        display->logFrame = 0;
+        display->logId = 0;
         BattleHud_HideTurnCount((BattleHud *)display);
     }
 }
@@ -1464,13 +1459,6 @@ struct R {
     R() {}
 };
 
-struct A {
-    unsigned char preview;
-    int skill, crit, hp, mp, reduction;
-    float magicAttackMod, magicDefenseMod, attackMod, defenseMod, critMod, targetCritMod, multiplier;
-    int damageCut, startHp;
-};
-
 struct BattleUnitView : BattleUnit {
     void Rd(R *a) const
     {
@@ -1490,16 +1478,16 @@ struct BattleUnitView : BattleUnit {
 };
 
 struct Rq {
-    A a;
+    SkillParams a;
     Action b;
 
     Rq() {}
 
-    Rq(A x, Action y) : a(x), b(y) {}
+    Rq(SkillParams x, Action y) : a(x), b(y) {}
 };
 
 extern "C" {
-void BattleUnit_ApplySkill(BattleUnit *, BattleUnit *, R, A *);
+void BattleUnit_ApplySkill(BattleUnit *, BattleUnit *, R, SkillParams *);
 void BattleUnit_ApplySupport(BattleUnit *, BattleUnit *, R, Action *);
 }
 
@@ -1533,7 +1521,7 @@ void Battle_ApplySkillHit(Battle *battle, BattleUnit *battleUnit)
     BattleUnit *unit = r.source;
     int id = unit->skill;
     Rq rq;
-    rq.a = (*(A *)&unit->params);
+    rq.a = (*(SkillParams *)&unit->params);
     rq.b = unit->support;
     int kind = -1, sub = -1;
     int mode = unit->pending;
@@ -1709,26 +1697,18 @@ int Battle_IsHouguForeseen(void)
     return r;
 }
 
-typedef struct BUnit {
-    char p[0x18];
-    int kind;
-} BUnit;
-
-typedef struct BSide {
-    int f0;
-    BUnit *u;
-} BSide;
+Side;
 
 int Battle_IsHouguComing(void)
 {
     Battle *battle = Battle_Get();
     int r;
-    BSide *bSide;
+    BattleUnit *bSide;
     if (!battle || (battle->flags & 0x40))
         return 0;
-    bSide = ((BSide *)battle->units);
+    bSide = ((BattleUnit *)battle->units);
     r = 0;
-    if (bSide->u->kind == 0x27 && battle->turn == 9)
+    if (bSide->foe->kind == 0x27 && battle->turn == 9)
         r = 1;
     else if (Battle_GetInfoRank(battle, 1, 4, 1) >= 3 && Battle_HasHouguCmd(1, 1))
         r = 1;
@@ -2073,11 +2053,6 @@ struct Bat {
     Side2 side[2];
 };
 
-struct Unit2 {
-    char p[0x1140];
-    unsigned int flags;
-};
-
 void Battle_SelectUnitAction(Battle *battle, int i, unsigned char c, unsigned char d)
 {
     int o = 0;
@@ -2095,7 +2070,7 @@ void Battle_SelectUnitAction(Battle *battle, int i, unsigned char c, unsigned ch
     ((Bat *)battle)->side[i].action = Battle_GetUnitActionForCmd(battle, i, cmd, turn % 3);
     BattleUnit *unit = Battle_UnitAt(battle->units, i);
     if (unit)
-        ((Unit2 *)unit)->flags |= 0x10;
+        ((BattleUnit *)unit)->condFlags |= 0x10;
     if (c) {
         ((Bat *)battle)->side[o].action =
             Battle_GetUnitActionForCmd(battle, o, ((Bat *)battle)->side[o].cmd[battle->actionIdx], 0);
@@ -2108,8 +2083,8 @@ void Battle_SelectUnitAction(Battle *battle, int i, unsigned char c, unsigned ch
             } else {
                 ((Bat *)battle)->side[o].action = r;
                 BattleUnit *unit = Battle_UnitAt(battle->units, o);
-                ((Unit2 *)unit)->flags |= 0x10;
-                ((Unit2 *)unit)->flags |= 0x80;
+                ((BattleUnit *)unit)->condFlags |= 0x10;
+                ((BattleUnit *)unit)->condFlags |= 0x80;
             }
         } else {
             battle->unitFlags[o] |= 2;

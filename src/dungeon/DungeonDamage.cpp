@@ -136,14 +136,9 @@ int DungeonDamage_Add(DungeonDamage *dungeonDamage, void *p1, int p2, int p3, in
     return 0;
 }
 
-struct Obj {
-    char pad[0x50];
-    struct DungeonDamageSlot slots[5];
-};
-
 void DungeonDamage_Update(void *oArg)
 {
-    Obj *object = (Obj *)oArg;
+    DungeonDamage *object = (DungeonDamage *)oArg;
     int i;
     for (i = 0; i < 5; i++) {
         if (object->slots[i].delay) {

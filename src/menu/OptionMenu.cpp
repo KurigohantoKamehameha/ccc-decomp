@@ -226,16 +226,11 @@ void OptionMenu_ReleasePack(OptionMenu *menu)
     OptionMenu_SetState(&menu->state, OptionMenu_Finish_method, 0);
 }
 
-struct V {
-    unsigned char v;
-    bool f;
-};
-
 void OptionMenu_Finish(OptionMenu *menu)
 {
-    struct V t;
-    t.v = menu->params.started;
-    t.f = true;
+    struct OptionMenuParams t;
+    t.started = menu->params.started;
+    t.finished.v = true;
     OptionMenu_SetParam(((char *)&menu->state), (const OptionMenuParams *)&t);
 }
 
@@ -248,16 +243,10 @@ void OptionMenu_SetStageParts(OptionMenu *optionMenu)
     Layout_SetPartNamed(&optionMenu->layout, s_opt_stg_07, optionMenu->config.useSavedData ? 0x13B0012 : 0x13B0013);
 }
 
-struct S1 {
-    char pad0[0x8];
-    int bgmVolume;
-    int voiceVolume;
-};
-
 void OptionMenu_ApplyVolume(OptionMenu *optionMenu, SaveConfig *saveConfig)
 {
     int p0 = (int)optionMenu;
-    S1 *p1 = (S1 *)saveConfig;
+    SaveConfig *p1 = (SaveConfig *)saveConfig;
     Sound_SetBgmLevel((Sound *)g_Sound, ((p1->bgmVolume & 0xFF) & 0xFF));
     Sound_SetVoiceLevel((Sound *)g_Sound, ((p1->voiceVolume & 0xFF) & 0xFF));
 }

@@ -1,3 +1,4 @@
+#include "game/asset_selection.h"
 #include "game/array_funcs.h"
 #include "game/time_icon.h"
 #include "game/layout.h"
@@ -87,12 +88,8 @@ struct S {
 
 struct Info;
 
-struct R {
-    int a, b, c, d;
-};
-
 extern "C" {
-extern R SgList_GetCurrent(void);
+extern AssetSelection SgList_GetCurrent(void);
 }
 
 struct Info {
@@ -108,7 +105,7 @@ void TimeIcon_Draw(void *sArg)
 {
     S *s = (S *)sArg;
     Info st;
-    *(R *)&st = SgList_GetCurrent();
+    *(AssetSelection *)&st = SgList_GetCurrent();
     if (!st.ok)
         return;
     if (st.busy)

@@ -1,3 +1,4 @@
+#include "game/item_param.h"
 #include "game/vec.h"
 #include "game/layout.h"
 #include "game/vec_copy.h"
@@ -49,11 +50,6 @@ struct Row {
 struct Data {
     int a, b, c, d, e, f;
     bool g;
-};
-
-struct Item {
-    int category, id;
-    char name[1];
 };
 
 struct S {
@@ -130,7 +126,7 @@ void ItemMenu_DrawList(ItemMenu *itemMenu)
     else if (((S *)itemMenu)->tab == 0) {
         for (int i = 0; i < n; i++) {
             int e = 0;
-            Item *item = (Item *)ItemMenu_GetItemAt((int)((S *)itemMenu), data->a + i, &e);
+            EquipEntry *item = (EquipEntry *)ItemMenu_GetItemAt((int)((S *)itemMenu), data->a + i, &e);
             if (!item)
                 continue;
             int k0 = c0.v, k1 = c2.v, k2 = c3.v;
@@ -139,7 +135,7 @@ void ItemMenu_DrawList(ItemMenu *itemMenu)
                 k1 = (c2.a << 24) | 0x4C4C06;
                 k2 = (c3.a << 24) | 0x4C4C06;
             }
-            Layout_DrawText(((S *)itemMenu)->l50, &p0, &g_LayoutTextScale, item->name, k0, 0, 3);
+            Layout_DrawText(((S *)itemMenu)->l50, &p0, &g_LayoutTextScale, item->param.name, k0, 0, 3);
             p0.y += 21.0f;
             ((S *)itemMenu)->rows[i].a.pos = p1;
             ((S *)itemMenu)->rows[i].a.SetAlpha(c1);
@@ -149,7 +145,7 @@ void ItemMenu_DrawList(ItemMenu *itemMenu)
             ((S *)itemMenu)->rows[i].d.SetCol(k1);
             ((S *)itemMenu)->rows[i].d.Show();
             p2.y += 21.0f;
-            ((S *)itemMenu)->rows[i].b.SetRes(Item_GetIconImage(item->category, item->id));
+            ((S *)itemMenu)->rows[i].b.SetRes(Item_GetIconImage(item->param.category, item->param.id));
             ((S *)itemMenu)->rows[i].b.pos = p4;
             ((S *)itemMenu)->rows[i].b.SetAlpha(c4);
             ((S *)itemMenu)->rows[i].b.Show();
@@ -161,7 +157,7 @@ void ItemMenu_DrawList(ItemMenu *itemMenu)
     } else if (((S *)itemMenu)->tab == 1) {
         for (int i = 0; i < n; i++) {
             int e = 0;
-            Item *item = (Item *)ItemMenu_GetEquipAt((int)((S *)itemMenu), data->c + i, (int)&e);
+            EquipEntry *item = (EquipEntry *)ItemMenu_GetEquipAt((int)((S *)itemMenu), data->c + i, (int)&e);
             if (!item)
                 continue;
             int k0 = c0.v, k1 = c2.v, k2 = c3.v;
@@ -170,7 +166,7 @@ void ItemMenu_DrawList(ItemMenu *itemMenu)
                 k1 = (c2.a << 24) | 0x4C4C06;
                 k2 = (c3.a << 24) | 0x4C4C06;
             }
-            Layout_DrawText(((S *)itemMenu)->l50, &p0, &g_LayoutTextScale, item->name, k0, 0, 3);
+            Layout_DrawText(((S *)itemMenu)->l50, &p0, &g_LayoutTextScale, item->param.name, k0, 0, 3);
             p0.y += 21.0f;
             ((S *)itemMenu)->rows[i].a.pos = p1;
             ((S *)itemMenu)->rows[i].a.SetAlpha(c1);

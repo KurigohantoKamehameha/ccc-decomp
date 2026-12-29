@@ -1,6 +1,4 @@
-struct NameRequest {
-    int w[11];
-};
+#include "game/name_request.h"
 
 struct NameEntryView {
     char p[0x14];

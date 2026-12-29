@@ -11,18 +11,6 @@ struct Ent {
     int f10;
 };
 
-struct S {
-    char p[0x48];
-    int state, step;
-    char q[8];
-    int idleTimer, bgm;
-    Mob *mob, *menuMob;
-    char r[0xC];
-    Effect *effects[6];
-    char t[0x1C];
-    int blinkFrame, effectFrame;
-};
-
 extern "C" {
 extern const Ent g_TitleEffects[6];
 Effect *EffectSystem_Create(int, bool);
@@ -30,7 +18,7 @@ Effect *EffectSystem_Create(int, bool);
 
 void Title_Update(void *titleArg)
 {
-    S *title = (S *)titleArg;
+    Title *title = (Title *)titleArg;
     switch (title->state) {
     case 0:
         Title_UpdateMenu(title);

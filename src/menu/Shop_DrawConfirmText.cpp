@@ -21,11 +21,6 @@ struct __attribute__((aligned(16))) VZ : Pos2W {
     }
 };
 
-struct Sel {
-    char p[0x1C];
-    int itemCategory, itemId;
-};
-
 extern const char *g_ShopFont04Part, *g_ShopFont05Part, *g_ShopItemIcon02Part, *g_ShopSharNo0100Part,
     *g_ShopSharNo0101Part, *g_ShopSharNo0104Part, *g_ShopSharNo0105Part;
 void Layout_DrawTextNamed(Layout *, const char *, Pos2W *, const char *, Pos2W *, int, int, int, unsigned char);
@@ -58,7 +53,7 @@ void Shop_DrawConfirmText(Shop *shop, int val, int b, int c, int d, int id, cons
     shop->confirmIcon.flags &= ~g_SurfaceHidden;
     shop->confirmIcon.pos = r;
     shop->confirmIcon.color = cr.word;
-    Sel *sel = ((Sel *)&shop->params);
+    ShopParams *sel = ((ShopParams *)&shop->params);
     Surface_SetResource(&shop->confirmIcon, Item_GetIconImage(sel->itemCategory, sel->itemId));
     VZ t;
     Layout_GetPartPos(layout, Layout_FindPart(layout, g_ShopSharNo0100Part), (Vec2 *)&t);

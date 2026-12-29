@@ -59,24 +59,14 @@ char *BattleEffectPaths_GetUnit(BattleEffectPaths *paths, int index)
     return 0;
 }
 
-struct S {
-    char pad[0x40];
-    char v[4];
-};
-
 const char *BattleEffectPaths_GetCommonPak(void *sArg)
 {
-    S *s = (S *)sArg;
-    return s->v;
+    BattleEffectPaths *s = (BattleEffectPaths *)sArg;
+    return s->first.path;
 }
-
-struct GetVsPakView {
-    char pad[0xC0];
-    char v[4];
-};
 
 void *BattleEffectPaths_GetVsPak(void *sArg)
 {
-    GetVsPakView *getVsPak = (GetVsPakView *)sArg;
-    return getVsPak->v;
+    BattleEffectPaths *getVsPak = (BattleEffectPaths *)sArg;
+    return getVsPak->second.path;
 }

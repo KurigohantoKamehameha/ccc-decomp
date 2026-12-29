@@ -1,3 +1,4 @@
+#include "game/item_param.h"
 #include "game/text_funcs.h"
 #include "game/vec.h"
 #include "game/battle_unit.h"
@@ -45,7 +46,6 @@ struct Stat {
         b = y;
     }
 };
-struct Named;
 
 inline int Bgr(LayoutColor c)
 {
@@ -54,11 +54,6 @@ inline int Bgr(LayoutColor c)
     v |= c.b << 16;
     return v;
 }
-
-struct Named {
-    char p[8];
-    char name[1];
-};
 
 extern "C" {
 extern const char s_fmt_s_s_2[1], s_fmt_s_2[1], D_089B204C[1];
@@ -170,12 +165,12 @@ void BattleHud_DrawResult(BattleHud *hud)
     if (hud->dropCategory != -1 && hud->dropItem != -1) {
         char buf[0x100];
         int tex;
-        Named *it = (Named *)Item_Find(hud->dropCategory, hud->dropItem);
+        ItemParam *it = (ItemParam *)Item_Find(hud->dropCategory, hud->dropItem);
         if (it) {
             tex = 0x1340006;
             sprintf(buf, s_fmt_s_2, it->name);
         } else {
-            Named *named = (Named *)Equip_Find(hud->dropCategory, hud->dropItem);
+            ItemParam *named = (ItemParam *)Equip_Find(hud->dropCategory, hud->dropItem);
             tex = 0x1340005;
             if (named)
                 sprintf(buf, s_fmt_s_2, named->name);
