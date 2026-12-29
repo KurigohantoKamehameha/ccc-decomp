@@ -72,38 +72,41 @@ struct V4 {
 
 struct M {
     V4 r[4];
-
-    const V4 &row(int i) const { return r[i]; }
 };
+
+inline const V4 &row(const M *self, int i)
+{
+    return self->r[i];
+}
 
 float Mat4_GetPitch(const Mat4 *matrix)
 {
     const M *m = (const M *)matrix;
     float r;
-    float v = m->row(1).z() * m->row(2).y();
+    float v = row(m, 1).z() * row(m, 2).y();
     if (v != 1.0f && v != -1.0f)
         r = sceVfpuScalarAtan2(
-            -m->row(2).y(), Vfpu_Sqrtf(m->row(2).x() * m->row(2).x() + m->row(2).z() * m->row(2).z()));
+            -row(m, 2).y(), Vfpu_Sqrtf(row(m, 2).x() * row(m, 2).x() + row(m, 2).z() * row(m, 2).z()));
     else
-        r = m->row(2).y() * -1.5707964f;
+        r = row(m, 2).y() * -1.5707964f;
     return r;
 }
 
 float Mat4_GetYaw(void *mArg)
 {
     M *m = (M *)mArg;
-    float v = m->row(1).z() * m->row(2).y();
+    float v = row(m, 1).z() * row(m, 2).y();
     if (v != 1.0f && v != -1.0f)
-        return sceVfpuScalarAtan2(m->row(2).x(), m->row(2).z());
+        return sceVfpuScalarAtan2(row(m, 2).x(), row(m, 2).z());
     return 0.0f;
 }
 
 float Mat4_GetRoll(void *m)
 {
-    float v = ((M *)m)->row(1).z() * ((M *)m)->row(2).y();
+    float v = row((M *)m, 1).z() * row((M *)m, 2).y();
     if (v != 1.0f && v != -1.0f) {
-        const float &a = ((M *)m)->row(0).y();
-        return sceVfpuScalarAtan2(a, ((M *)m)->row(1).y());
+        const float &a = row((M *)m, 0).y();
+        return sceVfpuScalarAtan2(a, row((M *)m, 1).y());
     }
     return 0.0f;
 }
@@ -288,22 +291,13 @@ void Mat4_RotateLocalZYX(Mat4 *out, Mat4 *b, float x, float y, float z)
     *out = *b;
 }
 
-struct S1;
-
-struct S1 {
-    float m00;
-    float m01;
-    float m02;
-    float m03;
-};
-
 Mat4 *Mat4_ScaleRow0(Mat4 *p0, const void *p1Arg, float x0)
 {
-    S1 *p1 = (S1 *)p1Arg;
-    p0->m[0] = (p1->m00 * x0);
-    p0->m[1] = (p1->m01 * x0);
-    p0->m[2] = (p1->m02 * x0);
-    p0->m[3] = (p1->m03 * x0);
+    Vec4A *p1 = (Vec4A *)p1Arg;
+    p0->m[0] = (p1->x * x0);
+    p0->m[1] = (p1->y * x0);
+    p0->m[2] = (p1->z * x0);
+    p0->m[3] = (p1->w * x0);
     return p0;
 }
 

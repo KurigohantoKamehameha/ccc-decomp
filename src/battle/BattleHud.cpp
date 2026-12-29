@@ -1999,9 +1999,9 @@ bool BattleHud_LoadVs(BattleHud *hud)
 struct Side {
     int w[67];
 
-    Side() { BattleSide_Ctor(this); }
+    Side() { BattleSide_Ctor((BattleSide *)this); }
 
-    ~Side() { BattleSide_Dtor(this, 2); }
+    ~Side() { BattleSide_Dtor((BattleSide *)this, 2); }
 };
 
 void BattleHud_SetLog(BattleHud *hud, int who, bool hide)
@@ -2167,12 +2167,10 @@ void BattleHud_UpdateCmdPanel(BattleHud *hud)
     }
 }
 
-struct __attribute__((aligned(16))) A2 : Vec2 {};
-
 void BattleHud_DrawLog(BattleHud *hud)
 {
     float ang = 0.0f;
-    A2 sc;
+    Vec2A sc;
     LayoutColor c;
     LayoutColor c0, c1;
     if (hud->logId != -1) {
@@ -2216,7 +2214,7 @@ void BattleHud_DrawLog(BattleHud *hud)
                 tl = 0x1F40005;
                 tr = 0x1F4003A;
             }
-            A2 p0, p1;
+            Vec2A p0, p1;
             p0.x = 0.0f;
             p0.y = 0.0f;
             p1.x = 0.0f;
@@ -2239,8 +2237,8 @@ void BattleHud_DrawLog(BattleHud *hud)
                 Layout_ShowPartNamed(&hud->helpLayout, s_cmd_enm_01, false);
                 on = false;
             }
-            Layout_GetPartPos(&hud->helpLayout, a, &p0);
-            Layout_GetPartPos(&hud->helpLayout, b, &p1);
+            Layout_GetPartPos(&hud->helpLayout, a, (Vec2 *)&p0);
+            Layout_GetPartPos(&hud->helpLayout, b, (Vec2 *)&p1);
             c0 = Layout_GetPartColor(&hud->helpLayout, c);
             c1 = Layout_GetPartColor(&hud->helpLayout, d);
             BattleHud_DrawSprite(p1.x, p1.y, 1.0f, 1.0f, ang, c1.word, 0, 0, tl, 0, 12, 1, true);
@@ -2460,62 +2458,57 @@ void BattleHud_DrawSkillList(BattleHud *hud)
     BattleHud_DrawPercentBar(bx, by, (c.a << 24) | 0xFFFFFF, 0x1F40028, 0, 0, 14, 0, fp, 0.0f);
 }
 
-typedef union PackedColor {
-    Color channels;
-    unsigned int value;
-} PackedColor;
-
 unsigned int BattleHud_GetCmdColor(void *context, int index, int alpha)
 {
-    PackedColor color;
-    color.channels.r = 255;
-    color.channels.g = 255;
-    color.channels.b = 255;
-    color.channels.a = alpha;
+    LayoutColor color;
+    color.rgba[0] = 255;
+    color.rgba[1] = 255;
+    color.rgba[2] = 255;
+    color.rgba[3] = alpha;
     switch (index) {
     case 0:
-        color.channels.r = 41;
-        color.channels.g = 41;
-        color.channels.b = 41;
+        color.rgba[0] = 41;
+        color.rgba[1] = 41;
+        color.rgba[2] = 41;
         break;
     case 1:
-        color.channels.r = 6;
-        color.channels.b = 172;
+        color.rgba[0] = 6;
+        color.rgba[2] = 172;
         break;
     case 2:
-        color.channels.r = 186;
-        color.channels.g = 22;
-        color.channels.b = 0;
+        color.rgba[0] = 186;
+        color.rgba[1] = 22;
+        color.rgba[2] = 0;
         break;
     case 3:
-        color.channels.g = 159;
-        color.channels.b = 31;
+        color.rgba[1] = 159;
+        color.rgba[2] = 31;
         break;
     case 4:
-        color.channels.r = 41;
-        color.channels.g = 41;
-        color.channels.b = 41;
+        color.rgba[0] = 41;
+        color.rgba[1] = 41;
+        color.rgba[2] = 41;
         break;
     case 5:
-        color.channels.r = 105;
-        color.channels.g = 105;
-        color.channels.b = 105;
+        color.rgba[0] = 105;
+        color.rgba[1] = 105;
+        color.rgba[2] = 105;
         break;
     case 6:
-        color.channels.r = 183;
-        color.channels.g = 0;
-        color.channels.b = 253;
+        color.rgba[0] = 183;
+        color.rgba[1] = 0;
+        color.rgba[2] = 253;
         break;
     case 7:
-        color.channels.r = 253;
-        color.channels.g = 217;
-        color.channels.b = 0;
+        color.rgba[0] = 253;
+        color.rgba[1] = 217;
+        color.rgba[2] = 0;
         break;
     case 8:
-        color.channels.r = 41;
-        color.channels.g = 41;
-        color.channels.b = 41;
+        color.rgba[0] = 41;
+        color.rgba[1] = 41;
+        color.rgba[2] = 41;
         break;
     }
-    return color.value;
+    return color.word;
 }

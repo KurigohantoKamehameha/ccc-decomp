@@ -36,7 +36,7 @@ typedef struct Model {
     float scale;
     char pad34[0xC];
     Mat4 matrix;
-    void *motion;
+    struct Motion *motion;
     void *nextMotion;
     int motionCount;
     void *motions[32];

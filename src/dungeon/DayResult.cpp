@@ -1,3 +1,4 @@
+#include "game/mob_part.h"
 #include "game/day_result.h"
 #include "game/camera_globals.h"
 #include "game/day_funcs.h"
@@ -106,18 +107,18 @@ void DayResult_UpdateAnimation(DayResult *dayResult)
     int id;
     switch (dayResult->state) {
     case 0:
-        Mob_Play((Mob *)(int)((Mob *)dayResult->mob), -1, 0, 0);
+        Mob_Play((Mob *)(int)(dayResult->mob), -1, 0, 0);
         dayResult->state = 10;
         break;
     case 10:
-        id = ((Mob *)dayResult->mob)->time / 256;
+        id = dayResult->mob->time / 256;
         if (id == 0x23 || id == 0x7D)
             Se_Play(0x21B);
-        if (((Mob *)dayResult->mob)->flags & 2)
+        if (dayResult->mob->flags & 2)
             dayResult->state = 20;
         break;
     case 20:
-        if (((Mob *)dayResult->mob)->flags & 2) {
+        if (dayResult->mob->flags & 2) {
             if (Day_GetRound() == -1) {
                 dayResult->animFlags |= 2;
                 Task_SetEnabled((Task *)dayResult, 0);
@@ -184,15 +185,15 @@ void DayResult_SetNumberDigits(DayResult *dayResult)
             i = 7;
     }
     sprintf(&buf[8], "%02d", ((T *)g_CameraParams)->e[i].a);
-    i = Mob_FindPart(((Mob *)dayResult->mob)->layout, "shar_no_05_01");
+    i = Mob_FindPart(dayResult->mob->layout, "shar_no_05_01");
     if (i != -1) {
-        Mob_SetPartFrame(((Mob *)dayResult->mob)->layout, i, 0x134);
-        Mob_SetPartImage(((Mob *)dayResult->mob)->layout, i, 0, buf[8] + 0x133FFFE);
+        Mob_SetPartFrame(dayResult->mob->layout, i, 0x134);
+        Mob_SetPartImage(dayResult->mob->layout, i, 0, buf[8] + 0x133FFFE);
     }
-    i = Mob_FindPart(((Mob *)dayResult->mob)->layout, "shar_no_05_00");
+    i = Mob_FindPart(dayResult->mob->layout, "shar_no_05_00");
     if (i != -1) {
-        Mob_SetPartFrame(((Mob *)dayResult->mob)->layout, i, 0x134);
-        Mob_SetPartImage(((Mob *)dayResult->mob)->layout, i, 0, buf[9] + 0x133FFFE);
+        Mob_SetPartFrame(dayResult->mob->layout, i, 0x134);
+        Mob_SetPartImage(dayResult->mob->layout, i, 0, buf[9] + 0x133FFFE);
     }
 }
 
@@ -235,18 +236,6 @@ void DayResult_SetState(DayResult *dayResult, int p1)
     dayResult->state = 0;
 }
 
-typedef struct It {
-    char p[0x10];
-    int priority;
-    char q[0x38 - 0x14];
-    float x;
-    char r[0x58 - 0x3C];
-    float y;
-    char s[0x187 - 0x5C];
-    unsigned char a;
-    char t[0x1E0 - 0x188];
-} It;
-
 typedef struct O {
     int a;
     MobLayout *mdl;
@@ -257,14 +246,15 @@ void DayResult_DrawTextAtPart(DayResult *dayResult, void *oArg, int x, int y, co
     void *u = (void *)dayResult;
     O *o = (O *)oArg;
     int i = Mob_FindPart((Script *)o->mdl, name);
-    It *it;
+    MobPart *it;
     Vec4 p;
     if (i == -1)
         return;
-    it = &((It *)o->mdl->parts)[i];
-    p.x = it->x + x + 8.0f;
-    p.y = it->y + y - 2.0f;
-    Number_Draw(&p, s, 1, 1, (it->a << 24) | (((c >> 16) & 0xFF) << 16) | (((c >> 8) & 0xFF) << 8) | (c & 0xFF), 0,
+    it = &((MobPart *)o->mdl->parts)[i];
+    p.x = it->baseX + x + 8.0f;
+    p.y = it->baseY + y - 2.0f;
+    Number_Draw(&p, s, 1, 1,
+        (it->color.rgba[3] << 24) | (((c >> 16) & 0xFF) << 16) | (((c >> 8) & 0xFF) << 8) | (c & 0xFF), 0,
         it->priority);
 }
 
@@ -289,14 +279,14 @@ void DayResult_SetCharaFaces(DayResult *dayResult)
     int p;
     DayResult_GetCharaFaces(dayResult, (unsigned int *)&a, (unsigned int *)&b);
     if (a != -1) {
-        p = Mob_FindPart((Script *)(int)(((Mob *)dayResult->mob)->layout), D_08A294BC[1]);
+        p = Mob_FindPart((Script *)(int)(dayResult->mob->layout), D_08A294BC[1]);
         if (p != -1)
-            Mob_SetPartImage((Script *)(int)(((Mob *)dayResult->mob)->layout), p, 0, a);
+            Mob_SetPartImage((Script *)(int)(dayResult->mob->layout), p, 0, a);
     }
     if (b != -1) {
-        p = Mob_FindPart((Script *)(int)(((Mob *)dayResult->mob)->layout), D_08A294BC[0]);
+        p = Mob_FindPart((Script *)(int)(dayResult->mob->layout), D_08A294BC[0]);
         if (p != -1)
-            Mob_SetPartImage((Script *)(int)(((Mob *)dayResult->mob)->layout), p, 0, b);
+            Mob_SetPartImage((Script *)(int)(dayResult->mob->layout), p, 0, b);
     }
 }
 
@@ -316,26 +306,26 @@ inline Sel::~Sel()
 
 inline void Set(DayResult *dayResult, const char *n, int v)
 {
-    Layout_SetMobPartImage((Layout *)((Mob **)&dayResult->mob), LayoutMob_FindPart(((Mob *)dayResult->mob), n), v);
+    Layout_SetMobPartImage((Layout *)(&dayResult->mob), LayoutMob_FindPart((dayResult->mob), n), v);
 }
 
 void DayResult_SetupMob(DayResult *dayResult)
 {
     int i, p;
     FileBuf_Load((FileRef *)&dayResult->file, (int)"interface/dayresult/d_result.bin");
-    dayResult->mob = (void *)(Mob_CreateOrFail(1, LayoutRes_Get(0x36, 1), -1, 0, 0));
-    ((Mob *)((Mob *)dayResult->mob)->packs)->flags = 0x17;
-    Task_AddChild((Task *)g_RootTask, (Task *)dayResult);
+    dayResult->mob = (Mob *)((void *)(Mob_CreateOrFail(1, LayoutRes_Get(0x36, 1), -1, 0, 0)));
+    ((Mob *)(dayResult->mob)->packs)->flags = 0x17;
+    Task_AddChild(g_RootTask, (Task *)dayResult);
     Task_SetPriority((Task *)dayResult, 7);
-    p = Mob_FindPart(((Mob *)dayResult->mob)->layout, "shar_32x32");
+    p = Mob_FindPart(dayResult->mob->layout, "shar_32x32");
     if (p != -1) {
-        Mob_SetPartFrame(((Mob *)dayResult->mob)->layout, p, 0x134);
-        Mob_SetPartImage(((Mob *)dayResult->mob)->layout, p, 0, 0x134000C);
+        Mob_SetPartFrame(dayResult->mob->layout, p, 0x134);
+        Mob_SetPartImage(dayResult->mob->layout, p, 0, 0x134000C);
     }
     for (i = 0; i < 2; i++) {
-        p = Mob_FindPart(((Mob *)dayResult->mob)->layout, D_08A294BC[i]);
+        p = Mob_FindPart(dayResult->mob->layout, D_08A294BC[i]);
         if (p != -1)
-            Mob_SetPartImage(((Mob *)dayResult->mob)->layout, p, 0, -1);
+            Mob_SetPartImage(dayResult->mob->layout, p, 0, -1);
     }
     DayResult_SetCharaFaces(dayResult);
     DayResult_SetNumberDigits(dayResult);
@@ -521,13 +511,13 @@ void DayResult_Update(DayResult *dayResult)
         DayResult_UpdateClose(dayResult);
         break;
     }
-    Mob_Update(((Mob *)dayResult->mob));
-    Mob_UpdateParts((MobLayout *)(((Mob *)dayResult->mob)->layout), 0, 0, 0);
+    Mob_Update((dayResult->mob));
+    Mob_UpdateParts((MobLayout *)(dayResult->mob->layout), 0, 0, 0);
     for (int i = 0; i < 2; i++) {
-        int p = Mob_FindPart((Script *)(MobLayout *)(((Mob *)dayResult->mob)->layout), D_08A294B4[i]);
+        int p = Mob_FindPart((Script *)(MobLayout *)(dayResult->mob->layout), D_08A294B4[i]);
         if (p != -1) {
             LayoutColor c;
-            c = Mob_GetPartColor(((Mob *)dayResult->mob)->layout, p);
+            c = Mob_GetPartColor(dayResult->mob->layout, p);
             if (Item_HasRoundItem(i)) {
                 c.rgba[0] = 0xFF;
                 c.rgba[1] = 0xFF;
@@ -537,66 +527,66 @@ void DayResult_Update(DayResult *dayResult)
                 c.rgba[1] = 0x96;
                 c.rgba[2] = 0x96;
             }
-            Mob_SetPartColor(((Mob *)dayResult->mob)->layout, p, c);
+            Mob_SetPartColor(dayResult->mob->layout, p, c);
         }
     }
     {
         int col = DayResult_GetStatColor(dayResult, 0x34);
-        int p = Mob_FindPart((Script *)(MobLayout *)(((Mob *)dayResult->mob)->layout), "day_percent_00");
+        int p = Mob_FindPart((Script *)(MobLayout *)(dayResult->mob->layout), "day_percent_00");
         if (p != -1) {
             LayoutColor c;
-            c = Mob_GetPartColor(((Mob *)dayResult->mob)->layout, p);
+            c = Mob_GetPartColor(dayResult->mob->layout, p);
             c.rgba[0] = col & 0xFF;
             c.rgba[1] = (col >> 8) & 0xFF;
             c.rgba[2] = (col >> 16) & 0xFF;
-            Mob_SetPartColor(((Mob *)dayResult->mob)->layout, p, c);
+            Mob_SetPartColor(dayResult->mob->layout, p, c);
         }
     }
     {
         int col = DayResult_GetStatColor(dayResult, 0x35);
-        int p = Mob_FindPart((Script *)(MobLayout *)(((Mob *)dayResult->mob)->layout), "day_percent_01");
+        int p = Mob_FindPart((Script *)(MobLayout *)(dayResult->mob->layout), "day_percent_01");
         if (p != -1) {
             LayoutColor c;
-            c = Mob_GetPartColor(((Mob *)dayResult->mob)->layout, p);
+            c = Mob_GetPartColor(dayResult->mob->layout, p);
             c.rgba[0] = col & 0xFF;
             c.rgba[1] = (col >> 8) & 0xFF;
             c.rgba[2] = (col >> 16) & 0xFF;
-            Mob_SetPartColor(((Mob *)dayResult->mob)->layout, p, c);
+            Mob_SetPartColor(dayResult->mob->layout, p, c);
         }
     }
     {
         int col = DayResult_GetStatColor(dayResult, 0x32);
-        int p = Mob_FindPart((Script *)(MobLayout *)(((Mob *)dayResult->mob)->layout), "day_percent_02");
+        int p = Mob_FindPart((Script *)(MobLayout *)(dayResult->mob->layout), "day_percent_02");
         if (p != -1) {
             LayoutColor c;
-            c = Mob_GetPartColor(((Mob *)dayResult->mob)->layout, p);
+            c = Mob_GetPartColor(dayResult->mob->layout, p);
             c.rgba[0] = col & 0xFF;
             c.rgba[1] = (col >> 8) & 0xFF;
             c.rgba[2] = (col >> 16) & 0xFF;
-            Mob_SetPartColor(((Mob *)dayResult->mob)->layout, p, c);
+            Mob_SetPartColor(dayResult->mob->layout, p, c);
         }
     }
     {
         int col = DayResult_GetStatColor(dayResult, 0x33);
-        int p = Mob_FindPart((Script *)(MobLayout *)(((Mob *)dayResult->mob)->layout), "day_percent_03");
+        int p = Mob_FindPart((Script *)(MobLayout *)(dayResult->mob->layout), "day_percent_03");
         if (p != -1) {
             LayoutColor c;
-            c = Mob_GetPartColor(((Mob *)dayResult->mob)->layout, p);
+            c = Mob_GetPartColor(dayResult->mob->layout, p);
             c.rgba[0] = col & 0xFF;
             c.rgba[1] = (col >> 8) & 0xFF;
             c.rgba[2] = (col >> 16) & 0xFF;
-            Mob_SetPartColor(((Mob *)dayResult->mob)->layout, p, c);
+            Mob_SetPartColor(dayResult->mob->layout, p, c);
         }
     }
     if (DayResult_GetCharaFaces(dayResult, 0, 0)) {
-        int p = Mob_FindPart((Script *)(MobLayout *)(((Mob *)dayResult->mob)->layout), (*(const char **)D_08A294BC));
+        int p = Mob_FindPart((Script *)(MobLayout *)(dayResult->mob->layout), (*(const char **)D_08A294BC));
         if (p != -1) {
             LayoutColor c;
-            c = Mob_GetPartColor(((Mob *)dayResult->mob)->layout, p);
+            c = Mob_GetPartColor(dayResult->mob->layout, p);
             c.rgba[0] = 0xFF;
             c.rgba[1] = 0xFF;
             c.rgba[2] = 0x8C;
-            Mob_SetPartColor(((Mob *)dayResult->mob)->layout, p, c);
+            Mob_SetPartColor(dayResult->mob->layout, p, c);
         }
     }
 }

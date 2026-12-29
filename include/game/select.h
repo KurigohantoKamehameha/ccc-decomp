@@ -3,11 +3,13 @@
 
 #include "game/vec.h"
 
+typedef struct Mob Mob;
+
 typedef struct Select {
     char pad0[0x44];
     void *vtable;
     int step;
-    void *mob;
+    Mob *mob;
     char indicator[96];
     int targetRow;
     int row;

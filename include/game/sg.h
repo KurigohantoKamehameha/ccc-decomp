@@ -25,7 +25,8 @@ typedef struct SgItem {
 } SgItem;
 
 typedef struct SgLine {
-    char pad0[0x40];
+    int flag;
+    char pad4[0x3C];
 } SgLine;
 
 typedef struct SgText {

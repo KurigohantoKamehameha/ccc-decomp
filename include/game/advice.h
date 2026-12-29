@@ -5,6 +5,8 @@
 #include "game/layout.h"
 #include "game/state_prop.h"
 
+typedef struct Mob Mob;
+
 typedef struct AdviceParams {
     ByteFlag finished;
 #if defined(__cplusplus) && (defined(__GNUC__) || !defined(__SNC__))
@@ -18,7 +20,7 @@ typedef struct Advice {
     unsigned char done;
     char pad35[0xF];
     void *vtable;
-    void * mob;
+    Mob *mob;
     char pad4C[0x4];
     Layout layout;
     ScreenState state;

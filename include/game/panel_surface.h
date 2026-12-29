@@ -1,6 +1,7 @@
 #ifndef GAME_PANEL_SURFACE_H
 #define GAME_PANEL_SURFACE_H
 
+#include "game/surface_globals.h"
 #include "game/vec.h"
 
 enum SurfaceFlag {
@@ -19,6 +20,15 @@ typedef Pos2W SurfacePos;
 typedef Vec2WA SurfacePos;
 #endif
 
+#ifdef __cplusplus
+// The same bytes seen as the original class, for calls through the vtable.
+struct SurfaceObject {
+    char pad0[0x44];
+    virtual ~SurfaceObject();
+    virtual void Draw();
+};
+#endif
+
 typedef struct Surface {
     SurfacePos pos;
     float scaleX;
@@ -35,6 +45,11 @@ typedef struct Surface {
     int height;
     void *vtable;
     char pad48[0x8];
+#ifdef __cplusplus
+    void Hide() { flags |= g_SurfaceHidden; }
+    void Show() { flags &= ~g_SurfaceHidden; }
+    void Draw() { ((SurfaceObject *)this)->Draw(); }
+#endif
 } Surface;
 
 #endif

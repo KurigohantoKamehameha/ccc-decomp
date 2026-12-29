@@ -1,3 +1,4 @@
+#include "game/battle_skills.h"
 #include "game/array_funcs.h"
 #include "game/event_res.h"
 #include "game/actor_funcs.h"
@@ -829,22 +830,10 @@ void EventRes_AddMotionStart(EventRes *res, int actorId, int slot, int motionId,
     }
 }
 
-struct A {
-    char p0[0x14];
-    int id;
-    char p18[0x3D8];
-    char s3F0[0x80];
-    Motion *motion;
-    char p474[0xC1];
-    unsigned char b535;
-    char p536[0x3A6];
-    MotionSet *motionSet;
-};
-
-inline int Mid(A *a)
+inline int Mid(Actor *a)
 {
-    if (a->motion)
-        return a->motion->id;
+    if (a->model.motion)
+        return a->model.motion->id;
     return -1;
 }
 
@@ -897,14 +886,14 @@ void EventRes_ReleaseAll(EventRes *eventRes, unsigned char ev)
         for (int i = 0; i < 15; i++) {
             int n = eventRes->motions[i].actorId;
             if (n >= 0) {
-                A *a = (A *)Actor_FindById(n);
+                Actor *a = (Actor *)Actor_FindById(n);
                 if (a && CharaData_Find(a->id)) {
                     int k = eventRes->motions[i].slot;
                     if (ev) {
                         for (int j = 0; j < ((MotionPak *)a->motionSet->paks[k])->count; j++) {
                             if (Mid(a) == ((Motion *)((MotionPak *)a->motionSet->paks[k])->motions)[j].id) {
-                                EventRes_AddMotionStart(eventRes, a->id, k, Mid(a), a->b535 != 0);
-                                Model_RemoveMotion((Model *)a->s3F0, a->motion);
+                                EventRes_AddMotionStart(eventRes, a->id, k, Mid(a), a->model.loop != 0);
+                                Model_RemoveMotion((Model *)&a->model, a->model.motion);
                             }
                         }
                     }
@@ -951,7 +940,7 @@ void EventRes_ReleaseAll(EventRes *eventRes, unsigned char ev)
     if (eventRes->actorCount > 0) {
         for (int i = 0; i < 7; i++) {
             if (eventRes->actors[i].handle >= 0) {
-                A *a = (A *)Actor_FindById(eventRes->actors[i].handle);
+                Actor *a = (Actor *)Actor_FindById(eventRes->actors[i].handle);
                 if (a)
                     Chara_ReleaseResources((Actor *)a, 1);
                 void *d = CharaData_Find(eventRes->actors[i].handle);
@@ -1012,14 +1001,14 @@ void EventRes_ReleaseById(EventRes *eventRes, int id, unsigned char ev)
         for (int i = 0; i < 15; i++) {
             int n = eventRes->motions[i].actorId;
             if (n >= 0 && eventRes->motions[i].id == id) {
-                A *a = (A *)Actor_FindById(n);
+                Actor *a = (Actor *)Actor_FindById(n);
                 if (a && CharaData_Find(a->id)) {
                     int k = eventRes->motions[i].slot;
                     if (ev) {
                         for (int j = 0; j < ((MotionPak *)a->motionSet->paks[k])->count; j++) {
                             if (Mid(a) == ((Motion *)((MotionPak *)a->motionSet->paks[k])->motions)[j].id) {
-                                EventRes_AddMotionStart(eventRes, a->id, k, Mid(a), a->b535 != 0);
-                                Model_RemoveMotion((Model *)a->s3F0, a->motion);
+                                EventRes_AddMotionStart(eventRes, a->id, k, Mid(a), a->model.loop != 0);
+                                Model_RemoveMotion((Model *)&a->model, a->model.motion);
                             }
                         }
                     }
@@ -1066,7 +1055,7 @@ void EventRes_ReleaseById(EventRes *eventRes, int id, unsigned char ev)
     if (eventRes->actorCount > 0) {
         for (int i = 0; i < 7; i++) {
             if (eventRes->actors[i].handle >= 0 && eventRes->actors[i].id == id) {
-                A *a = (A *)Actor_FindById(eventRes->actors[i].handle);
+                Actor *a = (Actor *)Actor_FindById(eventRes->actors[i].handle);
                 if (a)
                     Chara_ReleaseResources((Actor *)a, 1);
                 void *d = CharaData_Find(eventRes->actors[i].handle);

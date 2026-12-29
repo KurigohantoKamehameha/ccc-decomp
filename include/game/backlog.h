@@ -3,10 +3,12 @@
 
 #include "game/vec.h"
 
+typedef struct Mob Mob;
+
 typedef struct Backlog {
     char pad0[0x44];
     void *vtable;
-    void *mob;
+    Mob *mob;
     char pad4C[0x4];
     char bar[0x90];
     void *log;

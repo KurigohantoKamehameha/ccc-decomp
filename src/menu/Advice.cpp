@@ -84,10 +84,6 @@ int Advice_IsDone(void)
     return 1;
 }
 
-struct C {
-    unsigned char st;
-};
-
 void Advice_Update(Advice *advice)
 {
     Advice *m = ((Advice *)&advice->state);
@@ -95,8 +91,8 @@ void Advice_Update(Advice *advice)
     if (Advice_IsState((ScreenState *)m, Advice_UpdateMotion_method) != 0) {
         Layout_Update(&advice->layout);
     }
-    C *c = ((C *)&advice->params);
-    if (c->st == 1)
+    AdviceParams *c = ((AdviceParams *)&advice->params);
+    if (c->finished.v == 1)
         Advice_Close();
 }
 

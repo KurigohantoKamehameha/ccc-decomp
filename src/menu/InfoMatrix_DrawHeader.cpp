@@ -22,11 +22,6 @@ inline int V(const Color *self)
     return self->v;
 }
 
-struct Sub {
-    int chara;
-    int scroll;
-};
-
 extern "C" {
 extern int D_08A2D8B0, D_08A2D8B4, D_08A2D8B8, D_08A2D8BC, D_08A2D8C0;
 extern Vec2 D_08A2D8D0, D_08A2D8E0, D_08A2D8F0, D_08A2D900, D_08A2D910;
@@ -73,7 +68,7 @@ void InfoMatrix_DrawHeader(void *s, const char *t0, const char *t1, const char *
         Color c, d;
         c = Layout_GetPartColorNamed(&((InfoMatrix *)s)->layout170, n0);
         Text_DrawFormattedVec(&pos, &D_08A2D8D0, &D_08A2D8F0, t0, 0x1C, V(&c), 1, 0xE, 0);
-        Sub *sub = &(*(Sub *)&((InfoMatrix *)s)->params);
+        InfoMatrixParams *sub = &(*(InfoMatrixParams *)&((InfoMatrix *)s)->params);
         Gfx_PushScissorRect(1, 0xE, 15.0f, 47.0f, 190.0f, 429.0f);
         Layout_GetPartPos(&((InfoMatrix *)s)->layout170, Layout_FindPart(&((InfoMatrix *)s)->layout170, n1), &pos);
         pos.x -= D_08A2D910.x * 0.5f;

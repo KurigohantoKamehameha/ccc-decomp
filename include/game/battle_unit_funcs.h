@@ -7,7 +7,6 @@ typedef struct Effect Effect;
 typedef struct BattleUnit BattleUnit;
 typedef struct PendingEntry PendingEntry;
 typedef struct SkillParams SkillParams;
-typedef struct Unit Unit;
 typedef struct UnitPattern UnitPattern;
 typedef struct Vec3 Vec3;
 
@@ -75,7 +74,7 @@ int BattleUnit_IsTurning(BattleUnit *unit);
 void BattleUnit_Load(BattleUnit *unit, int id, int a2, int a3, int a4, int a5, int a6);
 int BattleUnit_LoadProp(BattleUnit *state, int first, int second, float speed);
 int BattleUnit_LoadPropPair(BattleUnit *unit, int modelFile, int motionFile);
-int BattleUnit_MoveTo(Unit *unit, int mode, int kind, int id, float x, float y, float z);
+int BattleUnit_MoveTo(BattleUnit *unit, int mode, int kind, int id, float x, float y, float z);
 int BattleUnit_Mp(int index);
 float BattleUnit_MpPercent(int index);
 void BattleUnit_PickPattern(UnitPattern *ret, BattleUnit *unit, int *out, int *o1, int *o2, int *o3, int *o4);

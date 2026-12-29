@@ -3,8 +3,8 @@
 A type is described as ('p', pointee), ('s', name, size, class), ('r', record name, size) or ('a', count, element);
 a record as {'size', 'fields': [(name, offset, size, type)], 'header', 'methods', 'base'}.
 """
-import json
 import os
+import re
 
 import clang.cindex as C
 
@@ -17,10 +17,28 @@ RECORDS = (K.STRUCT_DECL, K.UNION_DECL, K.CLASS_DECL)
 SIGNED = (T.CHAR_S, T.SCHAR, T.SHORT, T.INT, T.LONG, T.LONGLONG)
 
 
+def place_vtables(text):
+    """SNC keeps the vtable pointer where the first virtual function is declared, clang puts it first; same length."""
+    out = list(text)
+    for m in re.finditer(r'(?m)^(?:struct|class) \w+[^;{()]*\{', text):
+        end = text.find('\n};', m.end())
+        first = ':' not in m[0]
+        for v in re.finditer(r'\bvirtual [^;{]*?\([^;{]*(?:;|\{)', text[m.end():max(end, m.end())]):
+            a, b = m.end() + v.start(), m.end() + v.end()
+            if first and v[0].endswith(';') and b - a >= 13:
+                out[a:b] = 'void *vptr__;'.ljust(b - a)
+                first = False
+            else:
+                out[a:a + 8] = ' ' * 8
+    return ''.join(out)
+
+
 def parse(path, text=None):
     cpp = not path.endswith('.c')
     args = ['-Iinclude', '-target', 'mipsel-none-elf', '-mabi=32', '-ferror-limit=0', '-w', '-fms-extensions', '-fno-builtin']
     args += ['-xc++', '-std=c++98', '-Wno-c++11-narrowing'] if cpp else ['-xc', '-std=gnu89', '-Wno-int-conversion']
+    if cpp and text and 'virtual ' in text:
+        text = place_vtables(text)
     return C.Index.create().parse(path, args, unsaved_files=[(path, text)] if text is not None else None)
 
 

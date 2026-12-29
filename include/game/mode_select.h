@@ -4,13 +4,15 @@
 #include "game/layout.h"
 #include "game/popup_dialog.h"
 
+typedef struct Mob Mob;
+
 typedef struct ModeSelect {
     char pad0[0x34];
     unsigned char done;
     char pad35[0xF];
     void *vtable;
-    void * mob;
-    char pad4C[0x4];
+    Mob *mob;
+    int f4C;
     Layout indicator;
     FileRef text;
     char padBC[0x4];

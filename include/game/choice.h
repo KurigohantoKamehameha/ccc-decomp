@@ -1,16 +1,20 @@
 #ifndef GAME_CHOICE_H
 #define GAME_CHOICE_H
 
+#include "game/layout.h"
+
 #include "game/vec.h"
+
+typedef struct Mob Mob;
 
 typedef struct Choice {
     char pad0[0x34];
     unsigned char done;
     char pad35[0xF];
     void *vtable;
-    void *mob;
+    Mob *mob;
     char pad4C[0x4];
-    char surface[0x60];
+    Layout surface;
     int step;
     int flags;
     int row;

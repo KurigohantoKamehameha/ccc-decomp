@@ -1,4 +1,5 @@
 #define UNIT_LIST(type, name) int *name
+#include "game/battle_unit.h"
 #include "game/battle.h"
 #include "game/layout.h"
 #include "game/battle_unit_funcs.h"
@@ -309,10 +310,6 @@ inline void DEFF8(int **p)
     }
 }
 
-struct Bk {
-    void operator delete(void *p) { Mem_Free(p); }
-};
-
 struct Vk {
     virtual ~Vk();
 
@@ -359,5 +356,5 @@ void BattleUnit_Dtor(BattleUnit *unit, int f)
         DFE38(&unit->patterns);
     DEFF8(&unit->pendingEntries);
     if (f & 1)
-        delete (Bk *)unit;
+        delete (BattleUnit *)unit;
 }

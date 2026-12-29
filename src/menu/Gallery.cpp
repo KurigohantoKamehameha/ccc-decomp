@@ -182,45 +182,32 @@ typedef struct Pair {
     int a, b;
 } Pair;
 
-typedef struct State {
-    char pad[0x50];
-    Layout layout;
-    Vec2A point;
-    char gap[0x18];
-    int type;
-    char gapDC[8];
-    int flags, active;
-    char gapEC[0x14], seq[0x10];
-    int state;
-    Request request;
-} State;
-
 extern "C" {
 extern Pair D_089B6240[5];
 }
 
-void Gallery_UpdateOpen(State *gallery)
+void Gallery_UpdateOpen(GalleryScreen *gallery)
 {
     Request request;
     Request *snapshot = &request;
-    request.a = gallery->request.a;
-    request.b = gallery->request.b;
-    request.c = gallery->request.c;
-    request.d = gallery->request.d;
-    request.e = gallery->request.e;
-    request.f = gallery->request.f;
-    request.g = gallery->request.g;
-    request.mode = gallery->request.mode;
-    request.active = gallery->request.active;
-    switch (gallery->state) {
+    request.a = gallery->params.column;
+    request.b = gallery->params.row;
+    request.c = gallery->params.image;
+    request.d = gallery->params.motion;
+    request.e = gallery->params.option;
+    request.f = gallery->params.index;
+    request.g = gallery->params.voice;
+    request.mode = gallery->params.active;
+    request.active = gallery->params.variant.v;
+    switch (gallery->state.phase) {
     case 0: {
         Vec2A origin;
         origin.y = origin.x = 0.0f;
-        gallery->point = origin;
-        gallery->type = 14;
-        Surface_SetResource((Surface *)&gallery->point, -1);
-        gallery->active = 1;
-        gallery->flags |= g_SurfaceHidden;
+        (*(Vec2A *)&gallery->image) = origin;
+        gallery->image.priority = 14;
+        Surface_SetResource((Surface *)(Vec2A *)&gallery->image, -1);
+        gallery->image.enabled = 1;
+        gallery->image.flags |= g_SurfaceHidden;
         Layout_Setup(&gallery->layout, 0x448, 0x447, 0x2EE, 1, 1);
         unsigned int i = 0;
         Pair *entry = D_089B6240;
@@ -231,13 +218,13 @@ void Gallery_UpdateOpen(State *gallery)
         } while (i < 5);
         Gallery_SetPage((GalleryScreen *)gallery, 0);
         Layout_PlayMotion(&gallery->layout, 0, 1, 0);
-        Gallery_SetPhase((ScreenState *)gallery->seq, 1);
+        Gallery_SetPhase((ScreenState *)((char *)&gallery->state), 1);
         break;
     }
     case 1:
         if (Layout_IsMotionStop(&gallery->layout)) {
             Layout_TryPlayMotion(&gallery->layout, 1, 1, 0);
-            Gallery_SetState((ScreenState *)gallery->seq, Gallery_UpdateSelect_method, 0);
+            Gallery_SetState((ScreenState *)((char *)&gallery->state), Gallery_UpdateSelect_method, 0);
         }
         break;
     }

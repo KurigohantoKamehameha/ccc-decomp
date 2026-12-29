@@ -1,3 +1,4 @@
+#include "game/vec_copy.h"
 #include "game/math_funcs.h"
 #include "game/random_funcs.h"
 #include "game/random_globals.h"
@@ -56,14 +57,9 @@ void Random_VecOnSphere(Mat4A *p0, float x0)
     Vfpu_Vec3Scale(p0, p0, x0);
 }
 
-typedef struct RandBox {
-    float radius;
-    float height;
-} RandBox;
-
 void Random_VecInSphere(Vec3 *out, float *in)
 {
-    float r = ((RandBox *)in)->radius;
+    float r = ((Pos2 *)in)->x;
     float d = r * 2.0f;
     Vec3 box;
     float r2;
@@ -74,7 +70,7 @@ void Random_VecInSphere(Vec3 *out, float *in)
     do {
         Random_VecInBox(out, &box);
     } while (Vec3_LengthSq(out) > r2);
-    out->y = Random_Float01() * ((RandBox *)in)->height;
+    out->y = Random_Float01() * ((Pos2 *)in)->y;
 }
 
 void Random_VecOnCircle(Vec3 *out, float *len)

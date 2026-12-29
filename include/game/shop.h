@@ -10,6 +10,8 @@
 #include "game/fade_rect.h"
 #include "game/list_cursor.h"
 
+typedef struct Mob Mob;
+
 typedef struct ShopParams {
     int selling;
     int menuRow;
@@ -38,7 +40,7 @@ typedef struct Shop {
     unsigned char done;
     char pad35[0xF];
     void *vtable;
-    void * mob;
+    Mob *mob;
     char pad4C[0x4];
     Layout indicator;
     FadeRect fade;

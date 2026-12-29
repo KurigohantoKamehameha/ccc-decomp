@@ -81,7 +81,10 @@ def repair(text, errs):
         at = starts[line - 1] + col
         m = re.match(r'argument of type ".*" is incompatible with parameter \(\d+ of \w+\) of type "(.*)"$', msg)
         n = re.match(r'a value of type ".*" cannot be (used to initialize|assigned to) an entity of type "(.*)"$', msg)
-        if m:
+        amp = re.match(r'no suitable conversion function from "(\w+)" to "(?:const )?(?:\1|void) \*" exists$', msg)
+        if amp:
+            fixes[at] = '&'
+        elif m:
             fixes[at] = m.group(1)
         elif n:
             if n.group(1) == 'assigned to':
@@ -95,6 +98,9 @@ def repair(text, errs):
             return None, msg
     for at in sorted(fixes, reverse=True):
         t = fixes[at]
+        if t == '&':
+            text = text[:at] + '&' + text[at:]
+            continue
         if '(' in t or '<' in t or '[' in t:
             return None, 'cast to ' + t
         end = argument_end(text, at)

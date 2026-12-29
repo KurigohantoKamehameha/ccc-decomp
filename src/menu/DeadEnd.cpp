@@ -1,3 +1,4 @@
+#define Menu DeadEnd
 #include "game/panel_surface.h"
 #include "game/dead_end.h"
 #include "game/dead_end_funcs.h"
@@ -121,46 +122,35 @@ void DeadEnd_LoadPack(DeadEnd *end)
     DeadEnd_SetState(&end->state, DeadEnd_LoadAssets_method, 0);
 }
 
-typedef struct Menu {
-    char pad00[0x50];
-    Surface surface;
-    ScreenState sequence;
-    unsigned char waiting;
-    char padB5[3];
-    int alpha;
-    int fadeFrames;
-    int reason;
-} Menu;
-
-void DeadEnd_LoadAssets(Menu *menu)
+void DeadEnd_LoadAssets(DeadEnd *menu)
 {
-    switch (menu->sequence.phase) {
+    switch (menu->state.phase) {
     case 0: {
         const char *paths[5] = {s_interface_deadend_deadend_txb, s_interface_deadend_badend_txb,
             s_interface_deadend_neverend_txb, s_interface_deadend_fin_txb, s_interface_deadend_continued_txb};
-        int reason = menu->reason;
+        int reason = menu->kind;
         if (reason < 0) {
             reason = 0;
         } else if ((unsigned int)reason >= 5) {
             reason = 4;
         }
         if (!TexBank_Load((char *)paths[reason], 0x193, 0)) {
-            DeadEnd_SetState((ScreenState *)&menu->sequence, DeadEnd_Unload_method, 0);
+            DeadEnd_SetState((ScreenState *)&menu->state, DeadEnd_Unload_method, 0);
         }
-        DeadEnd_SetPhase((ScreenState *)&menu->sequence, 1);
+        DeadEnd_SetPhase((ScreenState *)&menu->state, 1);
         break;
     }
     case 1: {
         Vec2A origin;
         origin.x = 0.0f;
         origin.y = 0.0f;
-        (*(Vec2A *)&menu->surface.pos) = origin;
-        Surface_SetResource((Surface *)&menu->surface, 0x1930000);
-        menu->surface.color = 0xFFFFFFFFu;
-        menu->surface.color &= 0x00FFFFFFu;
-        menu->surface.enabled = 1;
-        menu->surface.layer = 1;
-        DeadEnd_SetState((ScreenState *)&menu->sequence, DeadEnd_UpdateMain_method, 0);
+        (*(Vec2A *)&menu->image.pos) = origin;
+        Surface_SetResource((Surface *)&menu->image, 0x1930000);
+        menu->image.color = 0xFFFFFFFFu;
+        menu->image.color &= 0x00FFFFFFu;
+        menu->image.enabled = 1;
+        menu->image.layer = 1;
+        DeadEnd_SetState((ScreenState *)&menu->state, DeadEnd_UpdateMain_method, 0);
         break;
     }
     }

@@ -1,3 +1,4 @@
+#include "game/panel_surface.h"
 #include "game/option_menu.h"
 #include "game/layout.h"
 #include "game/vec_copy.h"
@@ -10,18 +11,6 @@
 #include "game/menu_indicator_funcs.h"
 
 extern "C" {
-struct Surf {
-    Pos2W pos;
-    char p[0x10];
-    int color;
-    char q[0x10];
-    int flags;
-    char r[0x18];
-};
-
-struct Flag {
-    unsigned char a, b;
-};
 
 extern const char *g_OptionBgParts[8], *g_OptionMenuShar32x3201Part;
 extern const char s_shar_csr_00_3[1], s_opt_csr_l[1];
@@ -87,7 +76,7 @@ extern "C" void OptionMenu_Update(OptionMenu *optionMenu)
         Layout_SetPartColor((Layout *)&optionMenu->layoutB0, i, k);
     int n = optionMenu->config.bgmVolume;
     int i = 0;
-    Surf *v = ((Surf *)&optionMenu->surfaces430);
+    Surface *v = ((Surface *)&optionMenu->surfaces430);
     do {
         v->flags |= g_SurfaceHidden;
         i++;
@@ -97,7 +86,7 @@ extern "C" void OptionMenu_Update(OptionMenu *optionMenu)
     Layout_GetPartPos((Layout *)l, Layout_FindPart(l, (int)g_OptionMenuOptCsr01Part), (Vec2 *)&h);
     LayoutColor hc = Layout_GetPartColorNamed((Layout *)l, g_OptionMenuOptCsr01Part);
     for (int i = 0; i < n; i++) {
-        Surf *v = (Surf *)&optionMenu->surfaces430[i];
+        Surface *v = (Surface *)&optionMenu->surfaces430[i];
         v->flags &= ~g_SurfaceHidden;
         v->color = Fade(v->color, hc.word);
         v->pos = h;
@@ -106,7 +95,7 @@ extern "C" void OptionMenu_Update(OptionMenu *optionMenu)
     n = optionMenu->config.voiceVolume;
     {
         int i = 0;
-        Surf *v = ((Surf *)&optionMenu->surfaces110);
+        Surface *v = ((Surface *)&optionMenu->surfaces110);
         do {
             v->flags |= g_SurfaceHidden;
             i++;
@@ -117,13 +106,13 @@ extern "C" void OptionMenu_Update(OptionMenu *optionMenu)
     Layout_GetPartPos((Layout *)l, Layout_FindPart(l, (int)g_OptionMenuOptCsr02Part), (Vec2 *)&g2);
     LayoutColor hd = Layout_GetPartColorNamed((Layout *)l, g_OptionMenuOptCsr02Part);
     for (int i = 0; i < n; i++) {
-        Surf *v = (Surf *)&optionMenu->surfaces110[i];
+        Surface *v = (Surface *)&optionMenu->surfaces110[i];
         v->flags &= ~g_SurfaceHidden;
         v->color = Fade(v->color, hd.word);
         v->pos = g2;
         g2.x += 11.0f;
     }
-    Flag *ff = (Flag *)&optionMenu->params;
-    if (ff->b == 1)
+    OptionMenuParams *ff = (OptionMenuParams *)&optionMenu->params;
+    if (ff->finished.v == 1)
         OptionMenu_Close();
 }

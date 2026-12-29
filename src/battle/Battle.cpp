@@ -1,3 +1,4 @@
+#include "game/actor_params.h"
 #include "game/battle_hud.h"
 #include "game/array_funcs.h"
 #include "game/battle.h"
@@ -272,18 +273,6 @@ int Battle_ShowsTurnLimit(void)
     return 1;
 }
 
-typedef struct ServantParams {
-    char pad00[0x44];
-    short flags;
-    char pad46[0x26];
-} ServantParams;
-
-typedef struct EnemyParams {
-    char pad00[0x46];
-    short flags;
-    char pad48[0x10];
-} EnemyParams;
-
 bool Battle_IsFoeFlagged(void)
 {
     Battle *battle = Battle_Get();
@@ -295,14 +284,14 @@ bool Battle_IsFoeFlagged(void)
         return 0;
     int type = BattleUnit_GetCharaKind(unit);
     if (type == 1) {
-        ServantParams servant;
+        ServantParam servant;
         ServantParam_Ctor((ServantParam *)&servant);
         if (ServantParam_Copy((ServantParam *)&servant, BattleUnit_GetCharaId(unit), -1)) {
-            if (servant.flags & g_FoeFlagMask)
+            if (servant.rewardFlags & g_FoeFlagMask)
                 return 1;
         }
     } else if (type == 2) {
-        EnemyParams enemy;
+        EnemyParam enemy;
         if (EnemyParam_Copy((EnemyParam *)&enemy, BattleUnit_GetCharaId(unit), 1)) {
             if (enemy.flags & g_FoeFlagMask)
                 return 1;

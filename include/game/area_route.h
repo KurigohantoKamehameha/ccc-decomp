@@ -16,12 +16,14 @@ enum AreaRouteStep {
     AREA_ROUTE_OUTRO
 };
 
+typedef struct Mob Mob;
+
 typedef struct AreaRoute {
     char pad0[0x34];
     unsigned char done;
     char pad35[0xF];
     void *vtable;
-    void *mob;
+    Mob *mob;
     int state;
     int step;
 } AreaRoute;

@@ -13,7 +13,10 @@ typedef struct MenuGroups {
     int blocked[6];
     int f48;
     int slots[16];
-    char pad8C[0x21C - 0x8C];
+    char pad8C[0x184];
+    int flagCount;
+    float pulse;
+    char pad218[0x4];
     unsigned char selected[6];
     char pad222[2];
     MenuGroupData data;

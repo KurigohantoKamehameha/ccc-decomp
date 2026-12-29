@@ -1,3 +1,4 @@
+#include "game/equip_menu.h"
 #include "game/panel_surface.h"
 #include "game/layout.h"
 #include "game/item_param.h"
@@ -139,23 +140,6 @@ inline void SetAlphaI(Surface *surface, int a)
     surface->color = ((a & 0xFF) << 24) | (((v >> 16) & 0xFF) << 16) | (((v >> 8) & 0xFF) << 8) | (v & 0xFF);
 }
 
-struct Cur {
-    int scroll, row, startScroll, startRow, slot;
-};
-
-struct EquipMenuView {
-    char p[0x50];
-    char l50[0x60];
-    Surface surf[25];
-    char l880[0x6C];
-    char state[0x14];
-    Cur cur;
-    char q[0x1C];
-    char scrollBar[0x90];
-    char dialog[0x140];
-    bool finished;
-};
-
 extern "C" {
 extern const char *g_EquipMenuShar32x3210Part, *g_EquipMenuShar32x3203Part, *g_EquipMenuEquipIcon01Part,
     *g_EquipMenuEquipIcon02Part, *g_EquipMenuCodeIcon00Part, *g_EquipMenuSharX00Part;
@@ -167,75 +151,80 @@ Color Layout_GetPartColorNamed(void *, const char *);
 
 extern "C" int Layout_FindPart(Layout *layout, const char *name);
 
-void EquipMenu_Update(EquipMenuView *menu)
+void EquipMenu_Update(EquipMenu *menu)
 {
-    EquipMenu_CallState(menu->state, menu);
-    Cur *cur = &menu->cur;
+    EquipMenu_CallState(((char *)&menu->state), menu);
+    EquipMenuParams *cur = (EquipMenuParams *)&menu->params;
     EquipEntry slots[5];
     if (!EquipMenu_IsSecondListSelected((EquipMenu *)menu)) {
         Pos2 p(0.0f, cur->slot * 23.0f);
-        Layout_SetPartOffsetNamed(menu->l50, g_EquipMenuShar32x3210Part, &p);
-        Layout_SetPartOffsetNamed(menu->l50, g_EquipMenuCsl01Part, &p);
+        Layout_SetPartOffsetNamed(((char *)&menu->layout), g_EquipMenuShar32x3210Part, &p);
+        Layout_SetPartOffsetNamed(((char *)&menu->layout), g_EquipMenuCsl01Part, &p);
     } else {
         Pos2 p(0.0f, (float)cur->row * 21.0f);
-        Layout_SetPartOffsetNamed(menu->l50, g_EquipMenuShar32x3203Part, &p);
-        Layout_SetPartOffsetNamed(menu->l50, g_EquipMenuSharCsr00Part, &p);
+        Layout_SetPartOffsetNamed(((char *)&menu->layout), g_EquipMenuShar32x3203Part, &p);
+        Layout_SetPartOffsetNamed(((char *)&menu->layout), g_EquipMenuSharCsr00Part, &p);
     }
-    Layout_Update(menu->l50);
-    MenuIndicator_Update((Layout *)menu->l880);
-    PopupDialog_Update((SvtSelect *)menu->dialog);
+    Layout_Update(((char *)&menu->layout));
+    MenuIndicator_Update((Layout *)&menu->indicator);
+    PopupDialog_Update((SvtSelect *)&menu->dialog);
     Equip_ListOwned(slots, 5, cur->scroll);
     {
         Pos2 p(0.0f, 0.0f);
-        Layout_GetPartPos(menu->l50, Layout_FindPart((Layout *)menu->l50, g_EquipMenuEquipIcon01Part), &p);
-        (*(Pos2 *)&menu->surf[5].pos) = p;
-        (*(Pos2 *)&menu->surf[7].pos) = p;
-        Color c = Layout_GetPartColorNamed(menu->l50, g_EquipMenuEquipIcon01Part);
-        SetAlpha(&menu->surf[5], c);
-        SetIf(&menu->surf[7], Equip_GetSlot0(), c);
+        Layout_GetPartPos(
+            ((char *)&menu->layout), Layout_FindPart((Layout *)&menu->layout, g_EquipMenuEquipIcon01Part), &p);
+        (*(Pos2 *)&menu->countMarks[5].pos) = p;
+        (*(Pos2 *)&menu->countMarks[7].pos) = p;
+        Color c = Layout_GetPartColorNamed(((char *)&menu->layout), g_EquipMenuEquipIcon01Part);
+        SetAlpha(&menu->countMarks[5], c);
+        SetIf(&menu->countMarks[7], Equip_GetSlot0(), c);
     }
     {
         Pos2 p(0.0f, 0.0f);
-        Layout_GetPartPos(menu->l50, Layout_FindPart((Layout *)menu->l50, g_EquipMenuEquipIcon02Part), &p);
-        (*(Pos2 *)&menu->surf[6].pos) = p;
-        (*(Pos2 *)&menu->surf[8].pos) = p;
-        Color c = Layout_GetPartColorNamed(menu->l50, g_EquipMenuEquipIcon02Part);
-        SetAlpha(&menu->surf[6], c);
-        SetIf(&menu->surf[8], Equip_GetSlot1(), c);
+        Layout_GetPartPos(
+            ((char *)&menu->layout), Layout_FindPart((Layout *)&menu->layout, g_EquipMenuEquipIcon02Part), &p);
+        (*(Pos2 *)&menu->countMarks[6].pos) = p;
+        (*(Pos2 *)&menu->countMarks[8].pos) = p;
+        Color c = Layout_GetPartColorNamed(((char *)&menu->layout), g_EquipMenuEquipIcon02Part);
+        SetAlpha(&menu->countMarks[6], c);
+        SetIf(&menu->countMarks[8], Equip_GetSlot1(), c);
     }
     {
         Pos2 p(0.0f, 0.0f);
-        Layout_GetPartPos(menu->l50, Layout_FindPart((Layout *)menu->l50, g_EquipMenuCodeIcon00Part), &p);
-        (*(Pos2 *)&menu->surf[9].pos) = p;
-        Color c = Layout_GetPartColorNamed(menu->l50, g_EquipMenuCodeIcon00Part);
-        SetAlpha(&menu->surf[9], c);
+        Layout_GetPartPos(
+            ((char *)&menu->layout), Layout_FindPart((Layout *)&menu->layout, g_EquipMenuCodeIcon00Part), &p);
+        (*(Pos2 *)&menu->countMarks[9].pos) = p;
+        Color c = Layout_GetPartColorNamed(((char *)&menu->layout), g_EquipMenuCodeIcon00Part);
+        SetAlpha(&menu->countMarks[9], c);
         Pos2 q(p.x, p.y + 20.0f);
-        (*(Pos2 *)&menu->surf[10].pos) = q;
+        (*(Pos2 *)&menu->countMarks[10].pos) = q;
         Color d = c;
-        SetAlpha(&menu->surf[10], d);
+        SetAlpha(&menu->countMarks[10], d);
     }
     {
-        Color c = Layout_GetPartColorNamed(menu->l50, g_EquipMenuEqpColonPart);
-        SetB(&menu->surf[23], c.v);
-        D5(&menu->surf[24], c.v >> 24);
+        Color c = Layout_GetPartColorNamed(((char *)&menu->layout), g_EquipMenuEqpColonPart);
+        SetB(&menu->countMarks[23], c.v);
+        D5(&menu->countMarks[24], c.v >> 24);
         Pos2 p(0.0f, 0.0f);
-        Layout_GetPartPos(menu->l50, Layout_FindPart((Layout *)menu->l50, g_EquipMenuEqpColonPart), &p);
-        (*(Pos2 *)&menu->surf[23].pos) = p;
+        Layout_GetPartPos(
+            ((char *)&menu->layout), Layout_FindPart((Layout *)&menu->layout, g_EquipMenuEqpColonPart), &p);
+        (*(Pos2 *)&menu->countMarks[23].pos) = p;
         p.y += 23.0f;
-        (*(Pos2 *)&menu->surf[24].pos) = p;
+        (*(Pos2 *)&menu->countMarks[24].pos) = p;
     }
     {
-        Color c = Layout_GetPartColorNamed(menu->l50, g_EquipMenuSharX00Part);
+        Color c = Layout_GetPartColorNamed(((char *)&menu->layout), g_EquipMenuSharX00Part);
         int i = 0;
         while (i <= 4) {
-            SetAlpha(&menu->surf[i], c);
+            SetAlpha(&menu->countMarks[i], c);
             i++;
         }
     }
     {
         Pos2 p(0.0f, 0.0f);
-        Layout_GetPartPos(menu->l50, Layout_FindPart((Layout *)menu->l50, g_EquipMenuScrollbarPart), &p);
-        ScrollBar_SetPos((ScrollBar *)menu->scrollBar, &p);
+        Layout_GetPartPos(
+            ((char *)&menu->layout), Layout_FindPart((Layout *)&menu->layout, g_EquipMenuScrollbarPart), &p);
+        ScrollBar_SetPos((ScrollBar *)&menu->scrollBar, &p);
     }
     if (menu->finished == 1)
         EquipMenu_Close();

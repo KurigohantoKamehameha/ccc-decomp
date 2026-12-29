@@ -210,7 +210,7 @@ FORCE_INLINE void MoveUnit(Script *script, BattleUnit *unit)
 {
     int mode = Script_Arg(script, script->pc[1]);
     int kind = Script_Arg(script, script->pc[2]);
-    BattleUnit_MoveTo((Unit *)unit, mode, kind, 0, F(3), F(4), F(5));
+    BattleUnit_MoveTo((BattleUnit *)unit, mode, kind, 0, F(3), F(4), F(5));
     script->pc += 6;
 }
 

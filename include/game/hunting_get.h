@@ -7,12 +7,14 @@ enum HuntingGetFlag {
     HUNTING_GET_IS_TITLE = 1
 };
 
+typedef struct Mob Mob;
+
 typedef struct HuntingGet {
     char pad0[0x34];
     unsigned char done;
     char pad35[0xF];
     void *vtable;
-    void *mob;
+    Mob *mob;
     unsigned int flags;
     int state;
     int phase;

@@ -9,9 +9,9 @@
 struct Side {
     int w[67];
 
-    Side() { BattleSide_Ctor(this); }
+    Side() { BattleSide_Ctor((BattleSide *)this); }
 
-    ~Side() { BattleSide_Dtor(this, 2); }
+    ~Side() { BattleSide_Dtor((BattleSide *)this, 2); }
 };
 
 extern "C" {

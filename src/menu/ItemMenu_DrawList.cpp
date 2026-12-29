@@ -53,11 +53,6 @@ struct Row {
     Surface a, b, c, d;
 };
 
-struct Data {
-    int a, b, c, d, e, f;
-    bool g;
-};
-
 extern "C" {
 extern const char *g_ItemMenuFont00Part, *g_ItemMenuListSharCsr00Part, *g_ItemMenuSharX00Part, *g_ItemMenuSharNo01Part,
     *g_ItemMenuItemIcon00Part;
@@ -82,7 +77,7 @@ extern "C" int Layout_FindPart(Layout *layout, const char *name);
 
 void ItemMenu_DrawList(ItemMenu *itemMenu)
 {
-    Data *data = &(*(Data *)&((ItemMenu *)itemMenu)->params);
+    ItemMenuParams *data = &(*(ItemMenuParams *)&((ItemMenu *)itemMenu)->params);
     int n = Count((ItemMenu *)itemMenu);
     if (n > 6)
         n = 6;
@@ -123,11 +118,11 @@ void ItemMenu_DrawList(ItemMenu *itemMenu)
     else if (((ItemMenu *)itemMenu)->tab == 0) {
         for (int i = 0; i < n; i++) {
             int e = 0;
-            EquipEntry *item = (EquipEntry *)ItemMenu_GetItemAt((int)((ItemMenu *)itemMenu), data->a + i, &e);
+            EquipEntry *item = (EquipEntry *)ItemMenu_GetItemAt((int)((ItemMenu *)itemMenu), data->itemScroll + i, &e);
             if (!item)
                 continue;
             int k0 = c0.v, k1 = c2.v, k2 = c3.v;
-            if (i == data->b) {
+            if (i == data->itemRow) {
                 k0 = (c0.a << 24) | 0x4C4C06;
                 k1 = (c2.a << 24) | 0x4C4C06;
                 k2 = (c3.a << 24) | 0x4C4C06;
@@ -155,11 +150,12 @@ void ItemMenu_DrawList(ItemMenu *itemMenu)
     } else if (((ItemMenu *)itemMenu)->tab == 1) {
         for (int i = 0; i < n; i++) {
             int e = 0;
-            EquipEntry *item = (EquipEntry *)ItemMenu_GetEquipAt((int)((ItemMenu *)itemMenu), data->c + i, (int)&e);
+            EquipEntry *item =
+                (EquipEntry *)ItemMenu_GetEquipAt((int)((ItemMenu *)itemMenu), data->equipScroll + i, (int)&e);
             if (!item)
                 continue;
             int k0 = c0.v, k1 = c2.v, k2 = c3.v;
-            if (i == data->d) {
+            if (i == data->equipRow) {
                 k0 = (c0.a << 24) | 0x4C4C06;
                 k1 = (c2.a << 24) | 0x4C4C06;
                 k2 = (c3.a << 24) | 0x4C4C06;

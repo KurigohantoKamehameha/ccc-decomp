@@ -3,9 +3,9 @@
 
 #include "game/screen_state.h"
 
+typedef struct Menu Menu;
 typedef struct EquipParam EquipParam;
 typedef struct ItemParam ItemParam;
-typedef struct Menu Menu;
 typedef struct Shop Shop;
 typedef struct ShopMenu ShopMenu;
 typedef struct ShopParams ShopParams;

@@ -1,3 +1,4 @@
+#include "game/panel_surface.h"
 #include "game/info_mat_pop.h"
 #include "game/vec.h"
 #include "game/layout.h"
@@ -5,17 +6,11 @@
 #include "game/layout_funcs.h"
 
 extern "C" {
-struct Surf {
-    Vec2WA pos;
-    char p[0x10];
-    int color;
-    char q[0x2C];
-};
 
 extern const char *g_InfoMatPopSharMtxIcon00Part;
 extern const char s_mtx_lv_01[1];
 
-inline void SetAlpha(Surf *surf, int a)
+inline void SetAlpha(Surface *surf, int a)
 {
     int c = surf->color;
     surf->color = (((a >> 24) & 0xFF) << 24) | (((c >> 16) & 0xFF) << 16) | (((c >> 8) & 0xFF) << 8) | (c & 0xFF);
@@ -37,9 +32,9 @@ void InfoMatPop_Update(InfoMatPop *infoMatPop)
     LayoutColor b = Layout_GetPartColorNamed(lay, s_mtx_lv_01);
     for (int i = 0; i < infoMatPop->iconCount; i++) {
         if (i == infoMatPop->iconCount - 1)
-            SetAlpha((Surf *)&infoMatPop->icons[i], b.word);
+            SetAlpha((Surface *)&infoMatPop->icons[i], b.word);
         else
-            SetAlpha((Surf *)&infoMatPop->icons[i], a.word);
+            SetAlpha((Surface *)&infoMatPop->icons[i], a.word);
         (*(Vec2WA *)&infoMatPop->icons[i]) = pos;
         pos.x += 14.0f;
     }

@@ -1,18 +1,25 @@
 #ifndef GAME_DUNGEON_HUD_H
 #define GAME_DUNGEON_HUD_H
 
+#include "game/file_ref.h"
+#include "game/panel_surface.h"
 #include "game/vec.h"
+
+typedef struct Mob Mob;
 
 typedef struct DungeonHud {
     char pad0[0x44];
     void *vtable;
-    void *statusMob;
-    void *logMob;
-    char pad50[0x100];
+    Mob *statusMob;
+    Mob *logMob;
+    int f50;
+    char pad54[0xC];
+    Surface items[3];
     int minimapFlags;
     char pad154[0x8];
     unsigned int flags;
-    char pad160[0x10];
+    char pad160[0x4];
+    FileRef text;
     char logText[32][129];
     int logSpeakers[32];
     int logFaces[32];

@@ -1,3 +1,5 @@
+#include "game/panel_surface.h"
+#include "game/day_result.h"
 #include "game/mob.h"
 #include "game/vec.h"
 #include "game/day_result_funcs.h"
@@ -10,21 +12,6 @@ struct Color {
     int c;
 };
 
-struct Inner {
-    Vec2W pos;
-    char pad[0x10];
-    int color;
-};
-
-struct Obj {
-    char pad0[0x48];
-    Mob *mob;
-    int pad4C;
-    Inner surface;
-    char pad1[0x30];
-    int activeState;
-};
-
 extern int D_08A294C4;
 Color LayoutMob_GetPartColorNamed(Mob *, int);
 void Mob_Draw(void *, float, float, int);
@@ -32,20 +19,20 @@ void Mob_Draw(void *, float, float, int);
 void DayResult_Draw(void *o)
 {
     if (SgPack_IsLoaded()) {
-        Surface_SetResource((Surface *)(&((Obj *)o)->surface), SgPack_GetImage());
+        Surface_SetResource((Surface *)(&(*(Surface *)&((DayResult *)o)->surface)), SgPack_GetImage());
         Vec2W v;
-        LayoutMob_GetPartPosNamed(((Obj *)o)->mob, D_08A294C4, (Vec4 *)&v);
+        LayoutMob_GetPartPosNamed(((DayResult *)o)->mob, D_08A294C4, (Vec4 *)&v);
         v.x -= 136.0f;
-        ((Obj *)o)->surface.pos = v;
-        Color c = LayoutMob_GetPartColorNamed(((Obj *)o)->mob, D_08A294C4);
-        int cur = ((Obj *)o)->surface.color;
-        ((Obj *)o)->surface.color =
+        (*(Vec2W *)&((DayResult *)o)->surface) = v;
+        Color c = LayoutMob_GetPartColorNamed(((DayResult *)o)->mob, D_08A294C4);
+        int cur = ((DayResult *)o)->surface.color;
+        ((DayResult *)o)->surface.color =
             (((c.c >> 24) & 0xFF) << 24) | (((cur >> 16) & 0xFF) << 16) | (((cur >> 8) & 0xFF) << 8) | (cur & 0xFF);
-        Surface_Draw((Surface *)(&((Obj *)o)->surface));
+        Surface_Draw((Surface *)(&(*(Surface *)&((DayResult *)o)->surface)));
     }
-    Mob_Draw(((void *)((Obj *)o)->mob->layout), 0.0f, 0.0f, 0);
-    if (((Obj *)o)->activeState > 0 && ((Obj *)o)->activeState < 2) {
-        DayResult_DrawStats((DayResult *)((Obj *)o));
+    Mob_Draw(((void *)((DayResult *)o)->mob->layout), 0.0f, 0.0f, 0);
+    if (((DayResult *)o)->activeState > 0 && ((DayResult *)o)->activeState < 2) {
+        DayResult_DrawStats(((DayResult *)o));
     }
 }
 }

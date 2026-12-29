@@ -1,13 +1,12 @@
 #ifndef GAME_TIME_ICON_FUNCS_H
 #define GAME_TIME_ICON_FUNCS_H
 
-typedef struct Menu Menu;
 typedef struct TimeIcon TimeIcon;
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-Menu *TimeIcon_Ctor(TimeIcon *menu);
+TimeIcon *TimeIcon_Ctor(TimeIcon *menu);
 void TimeIcon_Draw(void *sArg);
 void TimeIcon_Dtor(TimeIcon *icon, int f);
 int TimeIcon_Get(void);

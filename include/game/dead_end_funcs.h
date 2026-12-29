@@ -5,7 +5,6 @@
 
 typedef struct DeadEnd DeadEnd;
 typedef struct DeadEndParams DeadEndParams;
-typedef struct Menu Menu;
 
 #ifdef __cplusplus
 extern "C" {
@@ -17,7 +16,7 @@ void DeadEnd_Draw(DeadEnd *end);
 void DeadEnd_Dtor(DeadEnd *end, int f);
 void DeadEnd_Finish(DeadEnd *end);
 int DeadEnd_IsDone(void);
-void DeadEnd_LoadAssets(Menu *menu);
+void DeadEnd_LoadAssets(DeadEnd *menu);
 void DeadEnd_LoadPack(DeadEnd *end);
 int DeadEnd_Open(int arg0, int kind);
 void DeadEnd_ReleasePack(DeadEnd *end);

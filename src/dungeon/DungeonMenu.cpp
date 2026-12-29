@@ -1,3 +1,4 @@
+#include "game/shop.h"
 #include "game/actor_kinds.h"
 #include "game/dungeon_menu.h"
 #include "game/actor_actions.h"
@@ -110,9 +111,9 @@ int DungeonMenu_Show(void)
     g_DungeonMenu->step = 0;
     g_DungeonMenu->helpMode = g_DungeonMenu->tab = r;
     g_DungeonMenu->tabCursor = 0;
-    MenuIndicator_Init((Layout *)&g_DungeonMenu->indicator);
-    Layout_SetPriority((Layout *)g_DungeonMenu->indicator, 0xB);
-    Layout_SetLayer((Layout *)g_DungeonMenu->indicator, 1);
+    MenuIndicator_Init(&g_DungeonMenu->indicator);
+    Layout_SetPriority(&g_DungeonMenu->indicator, 0xB);
+    Layout_SetLayer(&g_DungeonMenu->indicator, 1);
     return r;
 }
 
@@ -142,39 +143,32 @@ void DungeonMenu_Dtor(DungeonMenu *dungeonMenu, int f)
 {
     if (dungeonMenu) {
         dungeonMenu->vtable = DungeonMenu_vtable;
-        ScrollBar_Dtor((ScrollBar *)dungeonMenu->scrollBar, 2);
-        Layout_Dtor((Layout *)dungeonMenu->indicator, 2);
+        ScrollBar_Dtor(&dungeonMenu->scrollBar, 2);
+        Layout_Dtor(&dungeonMenu->indicator, 2);
         Task_Dtor((Task *)dungeonMenu, 0);
         if (f & 1)
             Mem_Free(dungeonMenu);
     }
 }
 
-struct DungeonMenuMob {
-    int flags;
-    int layout;
-    char p[0x14];
-    int *packs;
-};
-
 void DungeonMenu_SetupMob(DungeonMenu *dungeonMenu)
 {
     dungeonMenu->mob = Mob_CreateOrFail(1, LayoutRes_Get(0x31, 1), -1, 0, 0);
-    *((DungeonMenuMob *)dungeonMenu->mob)->packs = 0x14;
-    LayoutMob_SetLayer((Mob *)((DungeonMenuMob *)dungeonMenu->mob), 1);
+    *((Mob *)dungeonMenu->mob)->packs = 0x14;
+    LayoutMob_SetLayer(((Mob *)dungeonMenu->mob), 1);
     const char *names[9] = {
         "stock", "back", "help_base", "help", "help_icon", "list_base", "list_add", "list_no_00", "mp"};
     int tex[9] = {0x1340044, 0x134000C, 0x134000C, 0x1090001, 0x1340011, 0x1090000, 0x134000C, 0x1340016, 0x1090020};
     for (int i = 0; i < 9; i++) {
-        int part = Mob_FindPart((Script *)(((DungeonMenuMob *)dungeonMenu->mob)->layout), names[i]);
+        int part = Mob_FindPart((Script *)(((Mob *)dungeonMenu->mob)->layout), names[i]);
         if (part != -1) {
-            Mob_SetPartFrame((Script *)(((DungeonMenuMob *)dungeonMenu->mob)->layout), part, tex[i] >> 16);
-            Mob_SetPartImage((Script *)(((DungeonMenuMob *)dungeonMenu->mob)->layout), part, 0, tex[i]);
+            Mob_SetPartFrame((Script *)(((Mob *)dungeonMenu->mob)->layout), part, tex[i] >> 16);
+            Mob_SetPartImage((Script *)(((Mob *)dungeonMenu->mob)->layout), part, 0, tex[i]);
         }
     }
-    LayoutMob_ShowPartNamed((Mob *)((DungeonMenuMob *)dungeonMenu->mob), (int)"mp", 0);
-    LayoutMob_ShowPartNamed((Mob *)((DungeonMenuMob *)dungeonMenu->mob), (int)"stock", 0);
-    LayoutMob_ShowPartNamed((Mob *)((DungeonMenuMob *)dungeonMenu->mob), (int)"list_no_00", 0);
+    LayoutMob_ShowPartNamed(((Mob *)dungeonMenu->mob), (int)"mp", 0);
+    LayoutMob_ShowPartNamed(((Mob *)dungeonMenu->mob), (int)"stock", 0);
+    LayoutMob_ShowPartNamed(((Mob *)dungeonMenu->mob), (int)"list_no_00", 0);
     Task_AddChild(g_RootTask, (Task *)dungeonMenu);
     Task_SetPriority((Task *)dungeonMenu, 7);
     Task_SetEnabled((Task *)dungeonMenu, 0);
@@ -191,71 +185,48 @@ void DungeonMenu_Close(DungeonMenu *dungeonMenu)
 
 struct Model;
 
-struct DungeonMenuLayout {
-    Mob *data;
-};
-
-struct Card {
-    char pad[0x48];
-    DungeonMenuLayout frame;
-    char pad1[4];
-    DungeonMenuLayout layout;
-    char pad2[0x74 - 0x54];
-    int iconCount;
-    char pad3[0x90 - 0x78];
-    Vec2A pos;
-    char gap[0x1C];
-    int mode;
-    char gap2[0x14];
-    int first;
-    char gap3[0x1C];
-    int second;
-    char gap4[8];
-    char label[4];
-
-    void tint(LayoutColor c)
-    {
-        for (int i = 0; i < iconCount; i++) {
-            Layout_SetPartAlpha((Layout *)&layout, i, c);
-        }
+inline void tint(DungeonMenu *dungeonMenu, LayoutColor c)
+{
+    for (int i = 0; i < dungeonMenu->indicator.partCount; i++) {
+        Layout_SetPartAlpha((Layout *)(Layout *)&dungeonMenu->indicator, i, c);
     }
-};
+}
 
-void DungeonMenu_Update(Card *card)
+void DungeonMenu_Update(DungeonMenu *card)
 {
     DungeonMenu_UpdateOpen((DungeonMenu *)card);
-    MenuIndicator_Update((Layout *)&card->layout);
+    MenuIndicator_Update((Layout *)(Layout *)&card->indicator);
     int part;
-    if ((part = Mob_FindPart(card->frame.data->layout, "csr")) != -1) {
+    if ((part = Mob_FindPart(card->mob->layout, "csr")) != -1) {
         int row = 0;
-        switch (card->mode) {
+        switch (card->tab) {
         case 1:
-            row = card->first;
+            row = card->itemCursor;
             break;
         case 2:
-            row = card->second;
+            row = card->skillCursor;
             break;
         }
-        LayoutColor color = Mob_GetPartColor(card->frame.data->layout, part);
-        card->tint(color);
+        LayoutColor color = Mob_GetPartColor(card->mob->layout, part);
+        tint(card, color);
         Vec2A pos, at;
-        Mob_GetPartPos(card->frame.data->layout, part, &pos);
+        Mob_GetPartPos(card->mob->layout, part, &pos);
         at.x = pos.x;
         at.y = pos.y + 21 * row;
-        card->pos = at;
+        card->indicator.pos = at;
     }
-    Mob_Update(card->frame.data);
-    Mob_UpdateParts((MobLayout *)card->frame.data->layout, 0, 0, 0);
-    ScrollBar_Update((ScrollBar *)card->label);
-    part = Mob_FindPart(card->frame.data->layout, "list_base");
+    Mob_Update(card->mob);
+    Mob_UpdateParts((MobLayout *)card->mob->layout, 0, 0, 0);
+    ScrollBar_Update((ScrollBar *)&card->scrollBar);
+    part = Mob_FindPart(card->mob->layout, "list_base");
     if (part != -1) {
         Vec2A pos, at;
-        LayoutColor labelColor = Mob_GetPartColor(card->frame.data->layout, part);
-        Mob_GetPartPos(card->frame.data->layout, part, &pos);
-        ScrollBar_SetAlpha((ScrollBar *)card->label, labelColor.rgba[3]);
+        LayoutColor labelColor = Mob_GetPartColor(card->mob->layout, part);
+        Mob_GetPartPos(card->mob->layout, part, &pos);
+        ScrollBar_SetAlpha((ScrollBar *)&card->scrollBar, labelColor.rgba[3]);
         at.x = pos.x + 353.0f;
         at.y = pos.y + 1.0f;
-        ScrollBar_SetPos((ScrollBar *)card->label, &at);
+        ScrollBar_SetPos((ScrollBar *)&card->scrollBar, &at);
     }
 }
 
@@ -270,7 +241,7 @@ void DungeonMenu_Draw(DungeonMenu *dungeonMenu)
     } else if (m < 3) {
         DungeonMenu_DrawSkillList(dungeonMenu);
     }
-    MenuIndicator_Draw((Layout *)dungeonMenu->indicator);
+    MenuIndicator_Draw(&dungeonMenu->indicator);
     DungeonMenu_DrawHelp(dungeonMenu);
 }
 
@@ -295,20 +266,15 @@ void DungeonMenu_DrawHelp(DungeonMenu *shop)
     }
 }
 
-typedef struct LayoutSlot {
-    int f0;
-    void *mob;
-} LayoutSlot;
-
 void DungeonMenu_ScrollList(DungeonMenu *screen, int index)
 {
-    int part = Mob_FindPart((Script *)(((LayoutSlot *)screen->mob)->mob), "list_add");
+    int part = Mob_FindPart((Script *)(((Mob *)screen->mob)->layout), "list_add");
     if (part != -1) {
         Vec4 position;
         position.x = 0.0f;
         position.y = (float)(21 * index);
         position.z = 0.0f;
-        Mob_SetPartOffset((Script *)(((LayoutSlot *)screen->mob)->mob), part, &position);
+        Mob_SetPartOffset((Script *)(((Mob *)screen->mob)->layout), part, &position);
     }
 }
 
@@ -431,10 +397,10 @@ void DungeonMenu_UpdateOpen(DungeonMenu *dungeonMenu)
         n = dungeonMenu->itemCount;
         dungeonMenu->visibleItems = Min(n, 6);
         float w = 126.0f, h = n * 21;
-        ScrollBar_Setup((ScrollBar *)dungeonMenu->scrollBar, w, h, n, 0xFF92C928, 0xFF293E00);
-        ScrollBar_SetLayer((ScrollBar *)dungeonMenu->scrollBar, 1);
-        ScrollBar_SetPriority((ScrollBar *)dungeonMenu->scrollBar, 5);
-        ScrollBar_SetAdditive((ScrollBar *)dungeonMenu->scrollBar);
+        ScrollBar_Setup(&dungeonMenu->scrollBar, w, h, n, 0xFF92C928, 0xFF293E00);
+        ScrollBar_SetLayer(&dungeonMenu->scrollBar, 1);
+        ScrollBar_SetPriority(&dungeonMenu->scrollBar, 5);
+        ScrollBar_SetAdditive(&dungeonMenu->scrollBar);
         Shop_UpdateTabAndHelpIcons((Shop *)dungeonMenu);
         DungeonMenu_ScrollList(dungeonMenu, 0);
         dungeonMenu->listStep = 10;
@@ -510,14 +476,14 @@ inline void Blink(DungeonMenu *dungeonMenu, int dir)
 {
     if (dir < 0) {
         if (dungeonMenu->itemRow == dungeonMenu->itemCount - 1)
-            ScrollBar_ToEnd((ScrollBar *)dungeonMenu->scrollBar);
+            ScrollBar_ToEnd(&dungeonMenu->scrollBar);
         else
-            ScrollBar_ScrollUp((ScrollBar *)dungeonMenu->scrollBar, 1);
+            ScrollBar_ScrollUp(&dungeonMenu->scrollBar, 1);
     } else {
         if (dungeonMenu->itemRow == 0)
-            ScrollBar_ToTop((ScrollBar *)dungeonMenu->scrollBar);
+            ScrollBar_ToTop(&dungeonMenu->scrollBar);
         else
-            ScrollBar_ScrollDown((ScrollBar *)dungeonMenu->scrollBar, 1);
+            ScrollBar_ScrollDown(&dungeonMenu->scrollBar, 1);
     }
 }
 
@@ -792,7 +758,7 @@ void DungeonMenu_DrawItemList(DungeonMenu *dungeonMenu)
                 dungeonMenu, ((Mob *)dungeonMenu->mob), 0.0f, 0.0f, 15, part, "-NO DATA-", 0xFFF0F0F0, 16);
     }
     if (dungeonMenu->itemCount)
-        ScrollBar_Draw((ScrollBar *)dungeonMenu->scrollBar);
+        ScrollBar_Draw(&dungeonMenu->scrollBar);
 }
 
 int DungeonMenu_CanApplyEffect(DungeonMenu *context, int mode, int target)

@@ -41,11 +41,6 @@ struct It {
     char a[0x30], b[0x30];
 };
 
-struct Data {
-    int a, b, c, d, e, f;
-    bool g;
-};
-
 extern "C" {
 extern const char *g_ItemMenuFont01Part, *g_ItemMenuFont02Part, *g_ItemMenuMpNoPart, *g_ItemMenuItemHelp00Part;
 void Layout_DrawTextNamed(
@@ -66,12 +61,12 @@ inline int Res(int m)
 
 void ItemMenu_DrawDetail(ItemMenu *itemMenu)
 {
-    Data *data = (Data *)&itemMenu->params;
+    ItemMenuParams *data = (ItemMenuParams *)&itemMenu->params;
     Pos2 pos;
     Pos2 *pp = &pos;
     int x, y;
-    x = itemMenu->tab == 0 ? data->a : data->c;
-    y = itemMenu->tab == 0 ? data->b : data->d;
+    x = itemMenu->tab == 0 ? data->itemScroll : data->equipScroll;
+    y = itemMenu->tab == 0 ? data->itemRow : data->equipRow;
     int idx = x + y;
     if (itemMenu->tab == 0) {
         for (int i = 0; i < 2; i++)
@@ -140,7 +135,7 @@ void ItemMenu_DrawDetail(ItemMenu *itemMenu)
             mp = -1;
     }
     if (mp < 0) {
-        Layout_ShowPart((Layout *)((char *)&itemMenu->layout), 0x1B, false);
+        Layout_ShowPart((Layout *)&itemMenu->layout, 0x1B, false);
         for (int i = 0; i < 2; i++)
             Hide(&itemMenu->icons[i].surface0);
         if (itemMenu->tab == 0 && ItemMenu_CountItems(itemMenu) > 0) {
@@ -154,7 +149,7 @@ void ItemMenu_DrawDetail(ItemMenu *itemMenu)
                 SetRes(&itemMenu->icons[i].surface0, Res(itemMenu->helpTab));
         }
         if (itemMenu->tab == 1) {
-            int j = data->c + data->d;
+            int j = data->equipScroll + data->equipRow;
             int e = 0;
             char *h = (char *)ItemMenu_GetEquipAt((int)itemMenu, j, (int)&e);
             int a = -1, b = -1;
@@ -168,22 +163,22 @@ void ItemMenu_DrawDetail(ItemMenu *itemMenu)
             }
         }
         if (itemMenu->helpTab == 0 && itemMenu->icons[1].surface50.image >= 0) {
-            Layout_ShowPart((Layout *)((char *)&itemMenu->layout), 0x1B, true);
+            Layout_ShowPart((Layout *)&itemMenu->layout, 0x1B, true);
             Pos2 p(0.0f, 0.0f);
-            Layout_GetPartPos((Layout *)((char *)&itemMenu->layout),
-                Layout_FindPart((Layout *)((char *)&itemMenu->layout), g_ItemMenuMpNoPart), (Vec2 *)&p);
+            Layout_GetPartPos((Layout *)&itemMenu->layout,
+                Layout_FindPart((Layout *)&itemMenu->layout, g_ItemMenuMpNoPart), (Vec2 *)&p);
             p.x -= g_LayoutTextScale.x * 0.5f;
             p.y += g_LayoutTextScale.y * 0.75f;
-            LayoutColor c = Layout_GetPartColorNamed((Layout *)((char *)&itemMenu->layout), g_ItemMenuMpNoPart);
+            LayoutColor c = Layout_GetPartColorNamed((Layout *)&itemMenu->layout, g_ItemMenuMpNoPart);
             memset(g_ItemDetailMpText, 0, 0x40);
             sprintf(g_ItemDetailMpText, s_fmt_02d_2, mp);
-            Layout_DrawText((Layout *)((char *)&itemMenu->layout), (const Vec2 *)&p, &g_LayoutTextScale,
-                g_ItemDetailMpText, c.word, 16, 3);
+            Layout_DrawText(
+                (Layout *)&itemMenu->layout, (const Vec2 *)&p, &g_LayoutTextScale, g_ItemDetailMpText, c.word, 16, 3);
         } else
-            Layout_ShowPart((Layout *)((char *)&itemMenu->layout), 0x1B, false);
+            Layout_ShowPart((Layout *)&itemMenu->layout, 0x1B, false);
     }
     if (itemMenu->helpTab == 0)
-        Layout_SetPartNamed((Layout *)((char *)&itemMenu->layout), g_ItemMenuItemHelp00Part, 0x1350005);
+        Layout_SetPartNamed((Layout *)&itemMenu->layout, g_ItemMenuItemHelp00Part, 0x1350005);
     else if (itemMenu->helpTab == 1)
-        Layout_SetPartNamed((Layout *)((char *)&itemMenu->layout), g_ItemMenuItemHelp00Part, 0x1350006);
+        Layout_SetPartNamed((Layout *)&itemMenu->layout, g_ItemMenuItemHelp00Part, 0x1350006);
 }

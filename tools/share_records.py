@@ -27,6 +27,11 @@ RECS, GLOBS = {}, {}
 CASTS = (K.CSTYLE_CAST_EXPR, K.CXX_REINTERPRET_CAST_EXPR, K.CXX_STATIC_CAST_EXPR, K.CXX_FUNCTIONAL_CAST_EXPR)
 
 
+VALUES = 'Pos2 Vec2A Vec2 Point2 Vec2Zero Vec2WA Pos2W Vec2W Vec3 Vec3A Pos3 Vec3WA Pos3W Vec3W Vec4A Vec4'.split()
+COLORS = ['LayoutColor', 'ColorValue', 'Rgba']
+COLOR = re.compile('Color|Colour|Tint|Rgba')
+
+
 class Fail(Exception):
     pass
 
@@ -102,7 +107,7 @@ class Source:
                     ps = list(fn.get_arguments())
                     if ps and s.referenced == ps[0] and '_' in fn.spelling:
                         self.votes[a][fn.spelling.split('_')[0]] += 1
-            if x.kind == K.PARM_DECL and fn is None and c.kind == K.FUNCTION_DECL and '_' in c.spelling and behind(x.type):
+            if x.kind == K.PARM_DECL and c.kind == K.FUNCTION_DECL and '_' in c.spelling and behind(x.type):
                 if list(c.get_arguments())[:1] == [x]:
                     self.votes[behind(x.type)][c.spelling.split('_')[0]] += 1
             if x.kind in (K.TYPE_REF,) and x.referenced:
@@ -221,7 +226,7 @@ def plan(src, first, second, soft):
             b += 1
         b += 1
         if p != s:
-            for m in re.finditer(rb'\b%s\b' % p.encode(), body):
+            for m in re.finditer(rb'(?<!")\b%s\b' % p.encode(), body):
                 if a <= m.start() < b or body[max(0, m.start() - 1):m.start()] in (b'.', b'>'):
                     continue
                 if m.start() not in edits:
@@ -263,10 +268,24 @@ def name_self(text, s):
     return re.sub(r'(?ms)^inline [^\n]*\b%s \*self\b.*?^ *\}$' % s, one, text)
 
 
+def hasattr_method(s, name):
+    return name in RECS[s]['methods']
+
+
+def virtuals(src, p):
+    a, b = src.span[p]
+    return re.findall(r'virtual [\w \*]*?(~?\w+)\(', src.raw[a:b].decode())
+
+
 def loose(src, p, s):
     """Like plan for one struct, with casts where the members are of another type."""
-    if p not in src.recs or s not in RECS or src.recs[p]['methods'] or src.recs[p]['base']:
-        raise Fail('%s has methods or a base' % p)
+    left = [m for m in src.recs[p]['methods'] if m != p and not m.startswith(('operator', '~'))]
+    if left and len(left) <= 2 and hasattr_method(s, 'Draw') and left == virtuals(src, p)[-len(left):]:
+        text = re.sub(r'(?<=\.|>)%s\(\)' % left[-1], 'Draw()', src.text)
+        src = Source(src.path, text)
+        left = []
+    if left:
+        raise Fail('%s has the method %s' % (p, left[0]))
     text = src.text
     if p != s:
         for q in src.recs:
@@ -287,7 +306,7 @@ def loose(src, p, s):
     text = (raw[:a] + raw[b + 1:]).decode()
     text = re.sub(r'(?m)^(?:typedef )?struct (%s|%s)(?: \1)?;[ \t]*\n' % (p, s), '', text)
     if p != s:
-        text = re.sub(r'(?<![.>\w])%s\b' % p, s, text)
+        text = re.sub(r'(?<![.>\w"])%s\b' % p, s, text)
     text = name_self(text, s)
     for g in src.externs:
         want = GLOBS[g][1]
@@ -309,7 +328,7 @@ def settle(path, text, flags):
         m = re.match(r'invalid redeclaration of type name "(\w+)"', err or '')
         if new or not m or m[1] not in RECS or re.search(r'\b%sView\b' % m[1], text):
             return new, err
-        text = re.sub(r'(?<![.>\w])%s\b' % m[1], m[1] + 'View', text)
+        text = re.sub(r'(?<![.>\w"])%s\b' % m[1], m[1] + 'View', text)
     return new, err
 
 
@@ -321,7 +340,15 @@ def candidates(src, p):
             out += [s for s, _ in src.votes[q].most_common(3) if s in RECS and s != p]
     if p in RECS:
         out.insert(0, p)
-    return list(dict.fromkeys(out))[:5]
+    if src.recs[p]['base'] in RECS:
+        out.insert(0, src.recs[p]['base'])
+    if not out:
+        shape = [(off, d[2:]) for _, off, _, d in src.recs[p]['fields'] if d[0] == 's']
+        if shape and (shape[0][1][1] == 'f' or COLOR.search(p)):
+            out = [v for v in VALUES if v in RECS and [(off, d[2:]) for _, off, _, d in RECS[v]['fields']][:len(shape)] == shape]
+            if COLOR.search(p):
+                out += COLORS
+    return list(dict.fromkeys(out))[:9]
 
 
 def work(job):
@@ -337,9 +364,9 @@ def work(job):
             tried.add(p)
             why = []
             hit = None
-            if src.recs[p]['methods'] and candidates(src, p):
+            if src.recs[p]['methods']:
                 flat = free_methods.free(path, text, p)
-                if flat and tweak.good(path, flat, flags) and not Source(path, flat).recs[p]['methods']:
+                if flat and tweak.good(path, flat, flags) and len(Source(path, flat).recs[p]['methods']) < len(src.recs[p]['methods']):
                     src = Source(path, flat)
             for s in candidates(src, p):
                 for how in (lambda: plan(src, p, s, True), lambda: plan(src, p, s, False), lambda: loose(src, p, s)):

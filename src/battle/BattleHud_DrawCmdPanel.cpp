@@ -11,25 +11,21 @@ struct Act {
     int type, f4, f8, kind;
 };
 
-struct Osc {
-    float v;
+inline float Get(const Pos2 *self)
+{
+    const Pos2 *o = self;
+    return o->x;
+}
 
-    float Get() const
-    {
-        const Osc *o = this;
-        return o->v;
-    }
-
-    int Val(int up, float lo, float hi) const
-    {
-        int r;
-        if (up)
-            r = (int)(Get() * (hi - lo) + lo);
-        else
-            r = (int)(Get() * (lo - hi) + hi);
-        return r;
-    }
-};
+inline int Val(const Pos2 *self, int up, float lo, float hi)
+{
+    int r;
+    if (up)
+        r = (int)(Get(self) * (hi - lo) + lo);
+    else
+        r = (int)(Get(self) * (lo - hi) + hi);
+    return r;
+}
 
 struct Side {
     int hand[6];
@@ -234,7 +230,7 @@ extern "C" void BattleHud_DrawCmdPanel(BattleHud *hud)
             }
         }
         if (on) {
-            int al = (*(Osc *)&((BattleHud *)hud)->blinkTimer[1]).Val(((BattleHud *)hud)->blinkOn[1], 0.0f, 255.0f);
+            int al = Val(&(*(Pos2 *)&((BattleHud *)hud)->blinkTimer[1]), ((BattleHud *)hud)->blinkOn[1], 0.0f, 255.0f);
             if (fl)
                 BattleHud_DrawSprite(
                     base.x, base.y, 1.0f, 1.0f, 0.0f, al << 24 | 0xFF5D9C, 0x100, 0, 0x1F4006A, 0, 12, true, true);

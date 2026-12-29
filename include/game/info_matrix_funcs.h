@@ -3,13 +3,12 @@
 
 #include "game/screen_state.h"
 
+typedef struct InfoMatrixView InfoMatrixView;
 typedef struct InfoMatrix InfoMatrix;
 typedef struct InfoMatrixParams InfoMatrixParams;
-typedef struct InfoMatrixView InfoMatrixView;
 typedef struct MenuGroupData MenuGroupData;
 typedef struct MenuGroups MenuGroups;
 typedef struct Pos2 Pos2;
-typedef struct Screen Screen;
 typedef struct Surface Surface;
 
 #ifdef __cplusplus
@@ -49,12 +48,12 @@ void InfoMatrix_SetPhase(ScreenState *screenState, int x);
 void InfoMatrix_SetTabImages(InfoMatrix *matrix);
 void InfoMatrix_StaticInit(void);
 void InfoMatrix_Unload(InfoMatrix *matrix);
-void InfoMatrix_Update(InfoMatrixView *s);
+void InfoMatrix_Update(InfoMatrix *s);
 void InfoMatrix_UpdateCharaPanel(InfoMatrix *matrix);
 void InfoMatrix_UpdateClose(InfoMatrix *matrix);
-void InfoMatrix_UpdateDetail(InfoMatrixView *matrix);
+void InfoMatrix_UpdateDetail(InfoMatrix *matrix);
 int InfoMatrix_UpdateLevel(InfoMatrix *matrix);
-void InfoMatrix_UpdateList(Screen *screen);
+void InfoMatrix_UpdateList(InfoMatrix *screen);
 void InfoMatrix_UpdateMain(InfoMatrix *matrix);
 void InfoMatrix_UpdateOpen(InfoMatrixView *matrix);
 void InfoMatrix_UpdatePulse(void *oArg);

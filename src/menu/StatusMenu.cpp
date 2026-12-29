@@ -625,14 +625,7 @@ struct __attribute__((aligned(16))) V {
     }
 };
 
-struct Surf {
-    V pos;
-    char p[0x10];
-    int color;
-    char q[0x2C];
-};
-
-inline void Alpha(Surf *surf, int c)
+inline void Alpha(Surface *surf, int c)
 {
     int k = surf->color;
     surf->color = (((c >> 24) & 0xFF) << 24) | (((k >> 16) & 0xFF) << 16) | (((k >> 8) & 0xFF) << 8) | (k & 0xFF);
@@ -642,7 +635,7 @@ void StatusMenu_UpdateServantPanel(StatusMenu *statusMenu)
 {
     StatusMenu *s = (StatusMenu *)statusMenu;
     int id = -1;
-    Layout *layout = (Layout *)((char *)&s->layout);
+    Layout *layout = (Layout *)&s->layout;
     switch (g_Save.servantId) {
     case CHARA_SABER:
         id = 0x136001C;
@@ -676,16 +669,16 @@ void StatusMenu_UpdateServantPanel(StatusMenu *statusMenu)
     LayoutColor cd = Layout_GetPartColorNamed(layout, g_StatusMenuStRankBgPart);
     for (int i = 0; i < 5; i++) {
         (*(V *)&s->servant.frames[i]) = a;
-        Alpha((Surf *)&s->servant.frames[i], ca.word);
+        Alpha((Surface *)&s->servant.frames[i], ca.word);
         a.y += 22.0f;
         (*(V *)&s->servant.statIcons[i]) = b;
-        Alpha((Surf *)&s->servant.statIcons[i], cb.word);
+        Alpha((Surface *)&s->servant.statIcons[i], cb.word);
         b.y += 22.0f;
         (*(V *)&s->servant.ranks[i]) = c;
-        Alpha((Surf *)&s->servant.ranks[i], cc.word);
+        Alpha((Surface *)&s->servant.ranks[i], cc.word);
         c.y += 22.0f;
         (*(V *)&s->servant.bars[i]) = d;
-        Alpha((Surf *)&s->servant.bars[i], cd.word);
+        Alpha((Surface *)&s->servant.bars[i], cd.word);
         d.y += 22.0f;
     }
 }
@@ -740,101 +733,93 @@ void StatusMenu_DrawServantProfile(void *menu)
         int now = para->hp;
         {
             Pos2W p(0.0f, 0.0f);
-            Layout_GetPartPos((Layout *)((char *)&drawServantProfile->layout),
+            Layout_GetPartPos((Layout *)&drawServantProfile->layout,
                 Layout_FindPart(((char *)&drawServantProfile->layout), (int)g_StatusMenuSharNo0001Part), (Vec2 *)&p);
             p.y += 2.0f;
             p.x -= D_08A2E290.x * 2.0f;
             p.x -= 4.0f;
-            LayoutColor c =
-                Layout_GetPartColorNamed((Layout *)((char *)&drawServantProfile->layout), g_StatusMenuSharNo0001Part);
+            LayoutColor c = Layout_GetPartColorNamed((Layout *)&drawServantProfile->layout, g_StatusMenuSharNo0001Part);
             Number_DrawEx(
                 g_StatusDigitImages, (Vec2A *)&D_08A2E290, (Vec2A *)&p, now, 3, 0, c.word, 1, 15, 1, Shade(c));
         }
         {
             Pos2W p(0.0f, 0.0f);
-            Layout_GetPartPos((Layout *)((char *)&drawServantProfile->layout),
+            Layout_GetPartPos((Layout *)&drawServantProfile->layout,
                 Layout_FindPart(((char *)&drawServantProfile->layout), (int)g_StatusMenuSharNo0010Part), (Vec2 *)&p);
-            LayoutColor c =
-                Layout_GetPartColorNamed((Layout *)((char *)&drawServantProfile->layout), g_StatusMenuSharNo0010Part);
+            LayoutColor c = Layout_GetPartColorNamed((Layout *)&drawServantProfile->layout, g_StatusMenuSharNo0010Part);
             drawServantProfile->servant.slashes[0].pos = p;
             drawServantProfile->servant.slashes[0].color = c.word;
         }
         int max = para->maxHp;
         {
             Pos2W p(0.0f, 0.0f);
-            Layout_GetPartPos((Layout *)((char *)&drawServantProfile->layout),
+            Layout_GetPartPos((Layout *)&drawServantProfile->layout,
                 Layout_FindPart(((char *)&drawServantProfile->layout), (int)g_StatusMenuSharNo0000Part), (Vec2 *)&p);
             p.x -= D_08A2E290.x * 2.0f;
             p.x += 8.0f;
             p.y += 2.0f;
-            LayoutColor c =
-                Layout_GetPartColorNamed((Layout *)((char *)&drawServantProfile->layout), g_StatusMenuSharNo0000Part);
+            LayoutColor c = Layout_GetPartColorNamed((Layout *)&drawServantProfile->layout, g_StatusMenuSharNo0000Part);
             Number_DrawEx(
                 g_StatusDigitImages, (Vec2A *)&D_08A2E290, (Vec2A *)&p, max, 3, 1, c.word, 1, 15, 1, Shade(c));
         }
         Pos2W p(0.0f, 0.0f);
-        Layout_GetPartPos((Layout *)((char *)&drawServantProfile->layout),
+        Layout_GetPartPos((Layout *)&drawServantProfile->layout,
             Layout_FindPart(((char *)&drawServantProfile->layout), (int)g_StatusMenuStHpGage00Part), (Vec2 *)&p);
-        LayoutColor c =
-            Layout_GetPartColorNamed((Layout *)((char *)&drawServantProfile->layout), g_StatusMenuStHpGage00Part);
-        Gauge_SetPos((Gauge *)((char *)&drawServantProfile->servant.hpGauge), &p);
-        Gauge_SetColor((Gauge *)((char *)&drawServantProfile->servant.hpGauge), c.word);
+        LayoutColor c = Layout_GetPartColorNamed((Layout *)&drawServantProfile->layout, g_StatusMenuStHpGage00Part);
+        Gauge_SetPos((Gauge *)&drawServantProfile->servant.hpGauge, &p);
+        Gauge_SetColor((Gauge *)&drawServantProfile->servant.hpGauge, c.word);
         float r;
         if (max <= 0)
             r = 0.0f;
         else
             r = (float)now / max;
-        Gauge_SetRate((Gauge *)((char *)&drawServantProfile->servant.hpGauge), r);
+        Gauge_SetRate((Gauge *)&drawServantProfile->servant.hpGauge, r);
     }
     {
         {
             Pos2W p(0.0f, 0.0f);
-            Layout_GetPartPos((Layout *)((char *)&drawServantProfile->layout),
+            Layout_GetPartPos((Layout *)&drawServantProfile->layout,
                 Layout_FindPart(((char *)&drawServantProfile->layout), (int)g_StatusMenuSharNo0011Part), (Vec2 *)&p);
             drawServantProfile->servant.slashes[1].pos = p;
-            LayoutColor c =
-                Layout_GetPartColorNamed((Layout *)((char *)&drawServantProfile->layout), g_StatusMenuSharNo0011Part);
+            LayoutColor c = Layout_GetPartColorNamed((Layout *)&drawServantProfile->layout, g_StatusMenuSharNo0011Part);
             drawServantProfile->servant.slashes[1].color = c.word;
         }
         int now = para->mp;
         {
             Pos2W p(0.0f, 0.0f);
-            Layout_GetPartPos((Layout *)((char *)&drawServantProfile->layout),
+            Layout_GetPartPos((Layout *)&drawServantProfile->layout,
                 Layout_FindPart(((char *)&drawServantProfile->layout), (int)g_StatusMenuSharNo0003Part), (Vec2 *)&p);
             p.y += 2.0f;
             p.x -= D_08A2E290.x * 2.0f;
             p.x -= 4.0f;
-            LayoutColor c =
-                Layout_GetPartColorNamed((Layout *)((char *)&drawServantProfile->layout), g_StatusMenuSharNo0003Part);
+            LayoutColor c = Layout_GetPartColorNamed((Layout *)&drawServantProfile->layout, g_StatusMenuSharNo0003Part);
             Number_DrawEx(
                 g_StatusDigitImages, (Vec2A *)&D_08A2E290, (Vec2A *)&p, now, 3, 0, c.word, 1, 15, 1, Shade(c));
         }
         int max = para->maxMp;
         {
             Pos2W p(0.0f, 0.0f);
-            Layout_GetPartPos((Layout *)((char *)&drawServantProfile->layout),
+            Layout_GetPartPos((Layout *)&drawServantProfile->layout,
                 Layout_FindPart(((char *)&drawServantProfile->layout), (int)g_StatusMenuSharNo0002Part), (Vec2 *)&p);
             p.y += 2.0f;
             p.x -= D_08A2E290.x * 2.0f;
             p.x -= 4.0f;
-            LayoutColor c =
-                Layout_GetPartColorNamed((Layout *)((char *)&drawServantProfile->layout), g_StatusMenuSharNo0002Part);
+            LayoutColor c = Layout_GetPartColorNamed((Layout *)&drawServantProfile->layout, g_StatusMenuSharNo0002Part);
             Number_DrawEx(
                 g_StatusDigitImages, (Vec2A *)&D_08A2E290, (Vec2A *)&p, max, 3, 0, c.word, 1, 15, 1, Shade(c));
         }
         Pos2W p(0.0f, 0.0f);
-        Layout_GetPartPos((Layout *)((char *)&drawServantProfile->layout),
+        Layout_GetPartPos((Layout *)&drawServantProfile->layout,
             Layout_FindPart(((char *)&drawServantProfile->layout), (int)g_StatusMenuStMpGage00Part), (Vec2 *)&p);
-        LayoutColor c =
-            Layout_GetPartColorNamed((Layout *)((char *)&drawServantProfile->layout), g_StatusMenuStMpGage00Part);
-        Gauge_SetPos((Gauge *)((char *)&drawServantProfile->servant.mpGauge), &p);
-        Gauge_SetColor((Gauge *)((char *)&drawServantProfile->servant.mpGauge), c.word);
+        LayoutColor c = Layout_GetPartColorNamed((Layout *)&drawServantProfile->layout, g_StatusMenuStMpGage00Part);
+        Gauge_SetPos((Gauge *)&drawServantProfile->servant.mpGauge, &p);
+        Gauge_SetColor((Gauge *)&drawServantProfile->servant.mpGauge, c.word);
         float r;
         if (max <= 0)
             r = 0.0f;
         else
             r = (float)now / max;
-        Gauge_SetRate((Gauge *)((char *)&drawServantProfile->servant.mpGauge), r);
+        Gauge_SetRate((Gauge *)&drawServantProfile->servant.mpGauge, r);
     }
     {
         unsigned int k = Rank(para->strength);
@@ -859,11 +844,10 @@ void StatusMenu_DrawServantProfile(void *menu)
     {
         Pos2W u;
         Pos2W p(0.0f, 0.0f);
-        Layout_GetPartPos((Layout *)((char *)&drawServantProfile->layout),
+        Layout_GetPartPos((Layout *)&drawServantProfile->layout,
             Layout_FindPart(((char *)&drawServantProfile->layout), (int)g_StatusMenuStNo00Part), (Vec2 *)&p);
         p.y += 2.0f;
-        LayoutColor c =
-            Layout_GetPartColorNamed((Layout *)((char *)&drawServantProfile->layout), g_StatusMenuStNo00Part);
+        LayoutColor c = Layout_GetPartColorNamed((Layout *)&drawServantProfile->layout, g_StatusMenuStNo00Part);
         LayoutColor d = c;
         if (d.rgba[3] > 0x96)
             d.rgba[3] = 0x96;
@@ -882,19 +866,17 @@ void StatusMenu_DrawServantProfile(void *menu)
     }
     {
         Pos2W p(0.0f, 0.0f);
-        Layout_GetPartPos((Layout *)((char *)&drawServantProfile->layout),
+        Layout_GetPartPos((Layout *)&drawServantProfile->layout,
             Layout_FindPart(((char *)&drawServantProfile->layout), (int)g_StatusMenuIcon03Part), (Vec2 *)&p);
-        LayoutColor c =
-            Layout_GetPartColorNamed((Layout *)((char *)&drawServantProfile->layout), g_StatusMenuIcon03Part);
+        LayoutColor c = Layout_GetPartColorNamed((Layout *)&drawServantProfile->layout, g_StatusMenuIcon03Part);
         drawServantProfile->servant.skillIcon.pos = p;
         SetA(&drawServantProfile->servant.skillIcon, c.word);
     }
     {
         Pos2W p(0.0f, 0.0f);
-        Layout_GetPartPos((Layout *)((char *)&drawServantProfile->layout),
+        Layout_GetPartPos((Layout *)&drawServantProfile->layout,
             Layout_FindPart(((char *)&drawServantProfile->layout), (int)g_StatusMenuFont03Part), (Vec2 *)&p);
-        LayoutColor c =
-            Layout_GetPartColorNamed((Layout *)((char *)&drawServantProfile->layout), g_StatusMenuFont03Part);
+        LayoutColor c = Layout_GetPartColorNamed((Layout *)&drawServantProfile->layout, g_StatusMenuFont03Part);
         c.rgba[0] = 0xF0;
         c.rgba[1] = 0xF0;
         c.rgba[2] = 0xF0;
@@ -929,7 +911,7 @@ void StatusMenu_DrawServantProfile(void *menu)
         }
         const char *text = (const char *)Chunk_Find(((char *)&drawServantProfile->text), id);
         if (text)
-            Layout_DrawText((Layout *)((char *)&drawServantProfile->layout), (const Vec2 *)&p,
+            Layout_DrawText((Layout *)&drawServantProfile->layout, (const Vec2 *)&p,
                 (const Vec2 *)((Pos2W *)&g_LayoutTextScale), text, c.word, 16, 3);
     }
 }

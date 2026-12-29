@@ -953,7 +953,7 @@ void BattleUnit_ClearEvents(BattleUnit *action, int arg1)
     action->fadeFlags = 0;
     display->alpha = 0xFF;
     display->flags |= 0x40;
-    BattleUnit_MoveTo((Unit *)action, 1, 0, 0, 0.0f, 0.0f, 0.0f);
+    BattleUnit_MoveTo((BattleUnit *)action, 1, 0, 0, 0.0f, 0.0f, 0.0f);
     BattleUnit_StartAction(action, 0);
     Script_Update((Script *)action->script, 1);
 }

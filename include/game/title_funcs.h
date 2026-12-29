@@ -1,7 +1,6 @@
 #ifndef GAME_TITLE_FUNCS_H
 #define GAME_TITLE_FUNCS_H
 
-typedef struct State State;
 typedef struct Title Title;
 
 #ifdef __cplusplus
@@ -10,7 +9,7 @@ extern "C" {
 void Title_CheckInstall(Title *title);
 void Title_Close(void);
 void Title_CreateMobs(Title *title);
-State *Title_Ctor(State *state);
+Title *Title_Ctor(Title *state);
 void Title_DeleteEffects(Title *title);
 void Title_Draw(Title *title);
 void Title_DrawFade(Title *fade);

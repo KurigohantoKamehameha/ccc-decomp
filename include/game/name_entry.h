@@ -50,11 +50,12 @@ typedef struct NameEntry {
     int givenCursor;
     int nickCursor;
     int error;
-    char pad338[0x4];
+    int lastColumn;
     int tableMode;
     unsigned char edited;
     unsigned char tableOpen;
-    char pad342[0xE];
+    unsigned char scrollLocked;
+    char pad343[0xD];
 } NameEntry;
 
 #endif

@@ -20,7 +20,8 @@ enum {
 typedef struct Event {
     int state;
     int scriptOffset;
-    char pad8[0x7C];
+    char pad8[0x78];
+    int restoreCount;
     unsigned char keepActorsVisible;
     char pad85[0x3];
     int hiddenActors[20];

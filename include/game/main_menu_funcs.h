@@ -3,11 +3,11 @@
 
 #include "game/screen_state.h"
 
+typedef struct MainMenuView MainMenuView;
 typedef struct AssetSelection AssetSelection;
 typedef struct Layout Layout;
 typedef struct MainMenu MainMenu;
 typedef struct MainMenuParams MainMenuParams;
-typedef struct MainMenuView MainMenuView;
 
 #ifdef __cplusplus
 extern "C" {

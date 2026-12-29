@@ -1,7 +1,6 @@
 #ifndef GAME_DUNGEON_MENU_FUNCS_H
 #define GAME_DUNGEON_MENU_FUNCS_H
 
-typedef struct Card Card;
 typedef struct DungeonMenu DungeonMenu;
 typedef struct Mob Mob;
 
@@ -29,7 +28,7 @@ void DungeonMenu_SetArea(int p0, int p1);
 void DungeonMenu_SetupMob(DungeonMenu *dungeonMenu);
 int DungeonMenu_Show(void);
 void DungeonMenu_Unload(void);
-void DungeonMenu_Update(Card *card);
+void DungeonMenu_Update(DungeonMenu *card);
 void DungeonMenu_UpdateItemList(DungeonMenu *dungeonMenu);
 void DungeonMenu_UpdateOpen(DungeonMenu *dungeonMenu);
 void DungeonMenu_UpdateSkillList(DungeonMenu *dungeonMenu);

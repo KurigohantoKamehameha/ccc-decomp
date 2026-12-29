@@ -7,7 +7,6 @@ typedef struct Gallery Gallery;
 typedef struct GalleryPart GalleryPart;
 typedef struct GalleryScreen GalleryScreen;
 typedef struct GalleryScreenParams GalleryScreenParams;
-typedef struct State State;
 
 #ifdef __cplusplus
 extern "C" {
@@ -38,7 +37,7 @@ void Gallery_Update(GalleryScreen *screen);
 void Gallery_UpdateClose(GalleryScreen *screen);
 void Gallery_UpdateMovie(Gallery *gallery);
 void Gallery_UpdateNextPage(Gallery *gallery);
-void Gallery_UpdateOpen(State *gallery);
+void Gallery_UpdateOpen(GalleryScreen *gallery);
 void Gallery_UpdatePrevPage(Gallery *gallery);
 void Gallery_UpdateSelect(Gallery *gallery);
 void Gallery_UpdateView(void *s);

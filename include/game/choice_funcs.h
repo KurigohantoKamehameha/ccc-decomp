@@ -1,7 +1,6 @@
 #ifndef GAME_CHOICE_FUNCS_H
 #define GAME_CHOICE_FUNCS_H
 
-typedef struct Card Card;
 typedef struct Choice Choice;
 
 #ifdef __cplusplus
@@ -23,7 +22,7 @@ void Choice_PositionCursor(Choice *screen);
 void Choice_Prepare(int p0);
 void Choice_SetItem(int param_1, char *param_2, unsigned char param_3);
 void Choice_SetupParts(Choice *s0, int s1, int arg2);
-void Choice_Update(Card *card);
+void Choice_Update(Choice *card);
 void Choice_UpdateInput(Choice *a0);
 #ifdef __cplusplus
 }

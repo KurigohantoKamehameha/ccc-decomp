@@ -1,3 +1,4 @@
+#include "game/time_icon.h"
 #include "game/panel_surface.h"
 #include "game/array_funcs.h"
 #include "game/layout.h"
@@ -13,32 +14,24 @@
 
 extern "C" {
 
-typedef struct Menu {
-    char pad[0x44];
-    const void *type;
-    char gap[8];
-    Layout layout;
-    Surface icons[3];
-} Menu;
-
 extern const char s_interface_cmn_i_con_tim_dat[1];
 extern int LayoutRes_Load(const char *, int, int);
 
-Menu *TimeIcon_Ctor(TimeIcon *menu)
+TimeIcon *TimeIcon_Ctor(TimeIcon *menu)
 {
-    Task_Ctor((Task *)((Menu *)menu), 0);
-    ((Menu *)menu)->type = TimeIcon_vtable;
-    Layout *layout = &((Menu *)menu)->layout;
+    Task_Ctor((Task *)((TimeIcon *)menu), 0);
+    ((TimeIcon *)menu)->vtable = TimeIcon_vtable;
+    Layout *layout = &((TimeIcon *)menu)->layout;
     Layout_Init(layout);
-    __vec_new(((Menu *)menu)->icons, 3, sizeof(Surface), Surface_Ctor);
+    __vec_new(((TimeIcon *)menu)->digits, 3, sizeof(Surface), Surface_Ctor);
     if (!LayoutRes_Load(s_interface_cmn_i_con_tim_dat, 33, 1))
-        return ((Menu *)menu);
+        return ((TimeIcon *)menu);
     Layout_Setup(layout, 33, 0, 16, 1, 1);
     Layout_ShowPartNamed(layout, g_TimeIconPart, 0);
     Layout_SetFlags(layout, g_LayoutHidden);
     unsigned i;
     for (i = 0; i < 3; ++i) {
-        Surface *icon = &((Menu *)menu)->icons[i];
+        Surface *icon = &((TimeIcon *)menu)->digits[i];
         Vec2A origin;
         origin.x = 0.0f;
         origin.y = 0.0f;
@@ -48,8 +41,8 @@ Menu *TimeIcon_Ctor(TimeIcon *menu)
         Surface_SetResource((Surface *)icon, 0x100014);
         icon->enabled = 1;
     }
-    Task_AddChild((Task *)g_RootTask, (Task *)((Menu *)menu));
-    Task_SetPriority((Task *)((Menu *)menu), 7);
-    return ((Menu *)menu);
+    Task_AddChild((Task *)g_RootTask, (Task *)((TimeIcon *)menu));
+    Task_SetPriority((Task *)((TimeIcon *)menu), 7);
+    return ((TimeIcon *)menu);
 }
 }

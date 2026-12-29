@@ -20,7 +20,9 @@ typedef struct Gallery {
     Layout layout;
     Surface surface;
     GallerySequence sequence;
-    char pad134[0x9C];
+    char pad134[0x70];
+    GalleryTexList texList;
+    char pad1C4[0xC];
     int voiceId;
     int delay;
 } Gallery;

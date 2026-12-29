@@ -6,7 +6,10 @@
 #include "game/file_ref.h"
 
 typedef struct OsiokiPaths {
-    char pad0[0x1F0];
+    char pad0[0x1E0];
+    unsigned char f1E0;
+    unsigned char f1E1;
+    char pad1E2[0xE];
 } OsiokiPaths;
 
 typedef struct OsiokiParams {
@@ -39,7 +42,8 @@ typedef struct Osioki {
     int mode;
     int modeStep;
     int charaId;
-    char pad328[0x8];
+    int f328;
+    int f32C;
     Vec2WA offset;
     int f340;
     int hpAnim;

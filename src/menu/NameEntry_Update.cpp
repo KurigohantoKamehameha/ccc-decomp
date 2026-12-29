@@ -26,7 +26,7 @@ inline bool Done(F *f)
 void NameEntry_Update(NameEntry *entry)
 {
     NameEntry_CallState(((char *)&entry->state), entry);
-    NameEntry_UpdateListScroll((NameEntryView *)entry);
+    NameEntry_UpdateListScroll((NameEntry *)entry);
     NameEntry_UpdateTextColors(entry);
     int show = 0;
     if (NameEntry_IsState(&entry->state, NameEntry_UpdateName_method) ||

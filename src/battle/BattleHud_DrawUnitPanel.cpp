@@ -1,3 +1,4 @@
+#include "game/mob.h"
 #include "game/battle.h"
 #include "game/vec.h"
 #include "game/layout.h"
@@ -9,15 +10,10 @@
 #include "game/hud_globals.h"
 #include "game/chara_ids.h"
 
-union Tint {
-    unsigned int v;
-
-    unsigned int Get() const { return v; }
-
-    struct {
-        unsigned char r, g, b, a;
-    };
-};
+inline unsigned int Get(const LayoutColor *self)
+{
+    return self->word;
+}
 
 struct Flags {
     unsigned int w[3];
@@ -62,7 +58,7 @@ struct S {
 
 extern "C" {
 void Layout_GetPartPos3(Layout *, int, Vec4 *);
-Tint Layout_GetPartColorNamed(Layout *, const char *);
+LayoutColor Layout_GetPartColorNamed(Layout *, const char *);
 void BattleHud_DrawPercentBar(int origin, int y, unsigned int color, int texture, int right, int mode, int priority,
     unsigned int overlay, float percent, float change);
 int BattleHud_DrawSprite(float x, float y, float sx, float sy, float angle, unsigned int color, int a, int b, int id,
@@ -102,7 +98,7 @@ inline bool Any(const BattleUnit *self, int k)
     return Cnt(self, k) > 0;
 }
 
-inline void Part(Layout *layout, const char *n, Vec4 *p, Tint *tint)
+inline void Part(Layout *layout, const char *n, Vec4 *p, LayoutColor *tint)
 {
     Layout_GetPartPos3(layout, Layout_FindPart(layout, (int)n), p);
     *tint = Layout_GetPartColorNamed(layout, n);
@@ -164,11 +160,11 @@ void BattleHud_DrawUnitPanel(void *sArg, int side)
     if (unit)
         BattleHud_DrawUnitName(v, side, z);
     Vec4 pos;
-    Tint c;
+    LayoutColor c;
     pos.x = 0.0f;
     pos.y = 0.0f;
     pos.z = 0.0f;
-    c.v = 0;
+    c.word = 0;
     if (side == 0)
         Part(&s->layout, s_hp_no_pc, &pos, &c);
     else if (side == 1)
@@ -176,14 +172,14 @@ void BattleHud_DrawUnitPanel(void *sArg, int side)
     int val = 0;
     int x = (int)pos.x;
     int y = (int)pos.y;
-    unsigned int col = c.v;
+    unsigned int col = c.word;
     if (act)
         val = Chara_GetHp(act);
     if ((*(Hid *)battle->undying).At(side) || (side == 1 && (battle->flags & 0x400)))
         val = 10000;
     BattleHud_DrawNumber4(val, x, y, col, z, 0x1340016, 12);
     pos.x = pos.y = pos.z = 0.0f;
-    c.v = 0;
+    c.word = 0;
     if (side == 0)
         Part(&s->layout, s_hp_gage_pc, &pos, &c);
     else if (side == 1)

@@ -51,7 +51,9 @@ typedef struct InfoMatrix {
     int charaPanelState;
     int openedFromGame;
     FileRef text;
-    char rules[1508];
+    char rules[0x64];
+    char head[4][32];
+    char lines[10][128];
     signed char f1904[5];
     char pad1909[0x3];
     void * texts[8];

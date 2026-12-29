@@ -4,9 +4,9 @@
 #include "game/screen_state.h"
 
 typedef struct Menu Menu;
+typedef struct MyRoomView MyRoomView;
 typedef struct MyRoom MyRoom;
 typedef struct MyRoomParam MyRoomParam;
-typedef struct MyRoomView MyRoomView;
 
 #ifdef __cplusplus
 extern "C" {

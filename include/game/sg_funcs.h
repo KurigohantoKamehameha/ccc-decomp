@@ -3,12 +3,12 @@
 
 #include "game/screen_state.h"
 
+typedef struct SgView SgView;
 typedef struct Item Item;
 typedef struct Layout Layout;
 typedef struct Osioki Osioki;
 typedef struct Sg Sg;
 typedef struct SgParams SgParams;
-typedef struct SgView SgView;
 
 #ifdef __cplusplus
 extern "C" {

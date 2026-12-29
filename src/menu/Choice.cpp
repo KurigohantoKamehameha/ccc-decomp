@@ -1,3 +1,4 @@
+#include "game/shop.h"
 #include "game/pad_repeat.h"
 #include "game/choice.h"
 #include "game/choice_funcs.h"
@@ -83,7 +84,7 @@ void Choice_Commit(int p0)
     if (g_Choice == 0) {
         return;
     }
-    Choice_SetupParts((Choice *)g_Choice, p0, p0);
+    Choice_SetupParts(g_Choice, p0, p0);
 }
 
 int Choice_IsDone(void)
@@ -120,7 +121,7 @@ void Choice_Dtor(Choice *choice, int f)
 {
     if (choice) {
         choice->vtable = Choice_vtable;
-        Layout_Dtor((Layout *)choice->surface, 2);
+        Layout_Dtor(&choice->surface, 2);
         Task_Dtor((Task *)choice, 0);
         if (f & 1)
             Mem_Free(choice);
@@ -136,7 +137,7 @@ void Choice_LoadAssets(int param_1)
     iVar2 = (int)Mob_CreateOrFail(1, (Script *)uVar1, 0xffffffff, 0, 0);
     *(int *)(param_1 + 0x48) = iVar2;
     **(unsigned int **)(iVar2 + 0x1c) = 0x18;
-    Task_AddChild((Task *)g_RootTask, (Task *)param_1);
+    Task_AddChild(g_RootTask, (Task *)param_1);
     Task_SetPriority((Task *)param_1, 4);
     Task_SetEnabled((Task *)param_1, 0);
 }
@@ -147,34 +148,19 @@ void Choice_DrawAll(Choice *choice, int arg1, int arg2, int arg3)
     Mob_Draw((Script *)(int)(((struct Mob *)choice->mob)->layout), 0.0f, 0.0f, 0);
     for (i = 0; i < choice->rowCount; i++)
         Choice_Draw(choice, i);
-    MenuIndicator_Draw((Layout *)choice->surface);
+    MenuIndicator_Draw(&choice->surface);
 }
 
 struct Model;
 
-struct ChoiceLayout {
-    Mob *data;
-};
-
-struct Card {
-    char pad[0x48];
-    ChoiceLayout frame;
-    char pad1[4];
-    ChoiceLayout layout;
-    char pad2[0x74 - 0x54];
-    int iconCount;
-    char pad3[0x90 - 0x78];
-    Vec2A pos;
-
-    void tint(LayoutColor c)
-    {
-        for (int i = 0; i < iconCount; i++) {
-            Layout_SetPartAlpha((Layout *)&layout, i, c);
-        }
+inline void tint(Choice *choice, LayoutColor c)
+{
+    for (int i = 0; i < choice->surface.partCount; i++) {
+        Layout_SetPartAlpha((Layout *)(Layout *)&choice->surface, i, c);
     }
-};
+}
 
-void Choice_Update(Card *card)
+void Choice_Update(Choice *card)
 {
     Vec2A pos;
     Vec2A at;
@@ -182,36 +168,26 @@ void Choice_Update(Card *card)
         return;
     }
     Choice_UpdateInput((Choice *)card);
-    Mob_Update((Mob *)card->frame.data);
-    RenderTask_UpdateAll((MobLayout *)card->frame.data->layout);
-    Mob_UpdateParts((MobLayout *)card->frame.data->layout, 0, 0, 0);
-    MenuIndicator_Update((Layout *)&card->layout);
-    int part = Mob_FindPart((Script *)card->frame.data->layout, "cursor");
+    Mob_Update(card->mob);
+    RenderTask_UpdateAll((MobLayout *)card->mob->layout);
+    Mob_UpdateParts((MobLayout *)card->mob->layout, 0, 0, 0);
+    MenuIndicator_Update((Layout *)(Layout *)&card->surface);
+    int part = Mob_FindPart(card->mob->layout, "cursor");
     if (part == -1) {
         return;
     }
-    LayoutColor color = Mob_GetPartColor((Script *)card->frame.data->layout, part);
-    card->tint(color);
-    Mob_GetPartPos((Script *)card->frame.data->layout, part, &pos);
+    LayoutColor color = Mob_GetPartColor(card->mob->layout, part);
+    tint(card, color);
+    Mob_GetPartPos(card->mob->layout, part, &pos);
     at.x = pos.x;
     at.y = pos.y;
-    card->pos = at;
+    card->surface.pos = at;
 }
 
 void Choice_DrawTask(int a, int b, int c, int d)
 {
     Choice_DrawAll((Choice *)a, b, c, d);
 }
-
-struct Part {
-    char p[0x10];
-    int priority;
-    char q[0x170];
-    LayoutColor c;
-    char r[0x48];
-    float x, y;
-    char s[8];
-};
 
 struct Lay {
     int f0;
@@ -223,13 +199,14 @@ void Choice_Draw(Choice *choice, int i)
     if (i >= 0 && (unsigned int)i < 6) {
         int n = Mob_FindPart((Script *)(((Lay *)choice->mob)->mob), D_08A2956C[i]);
         if (n >= 0) {
-            Part *part = &((Part *)((Lay *)choice->mob)->mob->parts)[n];
-            float x = part->x, y = part->y;
-            int c = part->c.word;
+            MobPart *part = &((MobPart *)((Lay *)choice->mob)->mob->parts)[n];
+            float x = part->mtx[12], y = part->mtx[13];
+            int c = part->color.word;
             if (((unsigned char *)choice + i)[0x280])
-                c = (part->c.a << 24) | ((part->c.g >> 1) << 16) | ((part->c.g >> 1) << 8) | (part->c.r >> 1);
+                c = (part->color.a << 24) | ((part->color.g >> 1) << 16) | ((part->color.g >> 1) << 8) |
+                    (part->color.r >> 1);
             if (choice->row == i)
-                c = (part->c.a << 24) | 0x48300D;
+                c = (part->color.a << 24) | 0x48300D;
             Text_DrawFormatted(x, y + 8.0f, 1.0f, 1.0f, 15, -1, 4, 2, -1, 99, choice->text[i], 0, c, 0, 0x200000, 0,
                 part->priority, 0, 0);
         }
@@ -268,31 +245,26 @@ void Choice_SetupParts(Choice *s0, int s1, int arg2)
     s0->step = 0;
     s0->flags &= ~1;
     Task_SetEnabled((Task *)s0, 1);
-    MenuIndicator_Init((Layout *)s0->surface);
-    Layout_SetPriority((Layout *)s0->surface, 0xC);
-    Layout_SetLayer((Layout *)s0->surface, 0);
+    MenuIndicator_Init(&s0->surface);
+    Layout_SetPriority(&s0->surface, 0xC);
+    Layout_SetLayer(&s0->surface, 0);
 }
-
-typedef struct LayoutSlot {
-    int f0;
-    void *mob;
-} LayoutSlot;
 
 void Choice_PositionCursor(Choice *screen)
 {
     Vec4 position;
-    int part = Mob_FindPart((Script *)(((LayoutSlot *)screen->mob)->mob), "list_add");
+    int part = Mob_FindPart((Script *)(((Mob *)screen->mob)->layout), "list_add");
     position.x = 0.0f;
     position.y = (float)screen->row * 21.0f - (float)(screen->rowCount * 21 / 2);
     position.z = 0.0f;
     if (part != -1)
-        Mob_SetPartOffset((Script *)(((LayoutSlot *)screen->mob)->mob), part, &position);
-    part = Mob_FindPart((Script *)(((LayoutSlot *)screen->mob)->mob), "answer");
+        Mob_SetPartOffset((Script *)(((Mob *)screen->mob)->layout), part, &position);
+    part = Mob_FindPart((Script *)(((Mob *)screen->mob)->layout), "answer");
     if (part != -1)
-        Mob_SetPartOffset((Script *)(((LayoutSlot *)screen->mob)->mob), part, &position);
-    part = Mob_FindPart((Script *)(((LayoutSlot *)screen->mob)->mob), "cursor");
+        Mob_SetPartOffset((Script *)(((Mob *)screen->mob)->layout), part, &position);
+    part = Mob_FindPart((Script *)(((Mob *)screen->mob)->layout), "cursor");
     if (part != -1)
-        Mob_SetPartOffset((Script *)(((LayoutSlot *)screen->mob)->mob), part, &position);
+        Mob_SetPartOffset((Script *)(((Mob *)screen->mob)->layout), part, &position);
 }
 
 extern "C" {
@@ -306,17 +278,17 @@ static inline bool Pad_Check(PadRepeat *p)
 
 static inline void PlaySe(int id, int b)
 {
-    Sound_PlaySeIndex((Sound *)g_Sound, id, b, 0, 0x7F, 0x40);
+    Sound_PlaySeIndex(g_Sound, id, b, 0, 0x7F, 0x40);
 }
 
 static inline void PlaySeB(int id, bool b)
 {
-    Sound_PlaySeIndex((Sound *)g_Sound, id, b ? 1 : 0, 0, 0x7F, 0x40);
+    Sound_PlaySeIndex(g_Sound, id, b ? 1 : 0, 0, 0x7F, 0x40);
 }
 
 static inline void PlaySe2(int b, int id)
 {
-    Sound_PlaySeIndex((Sound *)g_Sound, id, b, 0, 0x7F, 0x40);
+    Sound_PlaySeIndex(g_Sound, id, b, 0, 0x7F, 0x40);
 }
 
 void Choice_UpdateInput(Choice *a0)
@@ -344,13 +316,13 @@ void Choice_UpdateInput(Choice *a0)
                 PlaySeB(3, false);
                 Mob_Play((Mob *)(int)((Mob *)a0->mob), -1, 4, 0);
             }
-        } else if (Pad_IsMenuRepeat((PadRepeat *)&g_Pad, 2) && a0->rowCount >= 2) {
+        } else if (Pad_IsMenuRepeat(&g_Pad, 2) && a0->rowCount >= 2) {
             a0->row--;
             if (a0->row < 0) {
                 a0->row = a0->rowCount - 1;
             }
             moved = 1;
-        } else if (Pad_IsMenuRepeat((PadRepeat *)&g_Pad, 4) && a0->rowCount >= 2) {
+        } else if (Pad_IsMenuRepeat(&g_Pad, 4) && a0->rowCount >= 2) {
             a0->row++;
             if (a0->row >= a0->rowCount) {
                 a0->row = 0;

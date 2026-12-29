@@ -47,13 +47,6 @@ struct Surf {
     char r[0x18];
 };
 
-struct Sel {
-    char p[0xC];
-    int equipSlot;
-    char q[0xC];
-    int itemCategory, itemId;
-};
-
 extern const char *g_ShopFont07Part, *g_ShopItemIcon00Part, *g_ShopSharNo0600Part, *g_ShopSharNo0601Part,
     *g_ShopEquipSlotsFont00Part, *g_ShopItemIcon01Part;
 void Layout_DrawTextNamed(Layout *, const char *, Vec2WA *, const char *, Vec2WA *, int, int, int, unsigned char);
@@ -73,14 +66,14 @@ inline void Rgb(LayoutColor &c, unsigned int v)
 
 void Shop_DrawEquipSlots(Shop *shop)
 {
-    Sel *sel = (Sel *)&shop->params;
+    ShopParams *sel = (ShopParams *)&shop->params;
     EquipParam *e1 = (EquipParam *)Equip_GetSlot0();
     EquipParam *e2 = (EquipParam *)Equip_GetSlot1();
     const char *n1 = e1 ? e1->name : g_EquipSlotEmptyText;
     const char *n2 = e2 ? e2->name : g_EquipSlotEmptyText;
     Equip_GetOwnedCount((EquipParam *)e1);
     Equip_GetOwnedCount((EquipParam *)e2);
-    int cur = sel->equipSlot;
+    int cur = sel->fC;
     bool first = cur == 0;
     bool second = cur == 1;
     VZ p;
@@ -131,9 +124,9 @@ void Shop_DrawEquipSlots(Shop *shop)
     Layout_GetPartPos(&shop->listLayout, Layout_FindPart(&shop->listLayout, (int)g_ShopSharNo0600Part), (Vec2 *)&r);
     r.x -= 12.0f;
     LayoutColor cr = Layout_GetPartColorNamed(&shop->listLayout, g_ShopSharNo0600Part);
-    if (sel->equipSlot == 0)
+    if (sel->fC == 0)
         Shop_DrawCounter(shop, (const Vec2 *)&r, hp, cr.word);
-    else if (sel->equipSlot == 1)
+    else if (sel->fC == 1)
         Shop_DrawCounter(shop, (const Vec2 *)&r, hp, cr.word);
     VZ t;
     Layout_GetPartPos(&shop->listLayout, Layout_FindPart(&shop->listLayout, (int)g_ShopSharNo0601Part), (Vec2 *)&t);
@@ -144,7 +137,7 @@ void Shop_DrawEquipSlots(Shop *shop)
     Equip_FindOwned(sel->itemCategory, sel->itemId, (const EquipParam **)&e, &qty);
     if (e) {
         int n;
-        if (sel->equipSlot == 0)
+        if (sel->fC == 0)
             n = Equip_GetBoostedMpSlot0((EquipEntry *)e);
         else
             n = Equip_GetBoostedMpSlot1((EquipEntry *)e);

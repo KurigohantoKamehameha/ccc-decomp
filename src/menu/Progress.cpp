@@ -56,10 +56,6 @@ int Progress_IsDone(void)
     return 1;
 }
 
-struct C {
-    unsigned char st;
-};
-
 void Progress_Update(Progress *progress)
 {
     Progress *m = ((Progress *)&progress->state);
@@ -67,8 +63,8 @@ void Progress_Update(Progress *progress)
     if (Progress_IsState((ScreenState *)m, Progress_UpdateMain_method) != 0) {
         Layout_Update(&progress->layout);
     }
-    C *c = ((C *)&progress->params);
-    if (c->st == 1)
+    ProgressParams *c = ((ProgressParams *)&progress->params);
+    if (c->finished.v == 1)
         Progress_Close();
 }
 
@@ -78,7 +74,7 @@ void Progress_Draw(Progress *progress)
     if (result == 0) {
         return;
     }
-    Layout_Draw((Layout *)((char *)&progress->layout));
+    Layout_Draw((Layout *)&progress->layout);
 }
 
 extern const ScreenStateFunc Progress_LoadPack_method;
@@ -88,7 +84,7 @@ int Progress_Ctor(Progress *progress, unsigned int kind)
 {
     Task_Ctor((Task *)progress, 0);
     progress->vtable = &Progress_vtable;
-    Layout_Init((Layout *)((char *)&progress->layout));
+    Layout_Init((Layout *)&progress->layout);
     ProgressState_Ctor((StateOf<ProgressParams> *)&progress->state);
     progress->kind = kind;
     Task_AddChild(g_RootTask, (Task *)progress);

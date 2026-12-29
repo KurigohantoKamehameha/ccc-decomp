@@ -1,3 +1,4 @@
+#define State Title
 #include "game/save_dialog_task.h"
 #include "game/camera_globals.h"
 #include "game/chunk_funcs.h"
@@ -133,7 +134,7 @@ void Title_LoadAssets(void)
         void *r = 0;
         void *p = Mem_New(0xB0);
         if (p) {
-            Title_Ctor((State *)p);
+            Title_Ctor((Title *)p);
             r = p;
         }
         g_Title = (Title *)r;
@@ -194,43 +195,34 @@ int Title_GetResult(void)
     return g_TitleResult;
 }
 
-typedef struct State {
-    char pad[0x44];
-    const void *type;
-    int field48, field4C, field50, field54, time, field5C, field60, field64;
-    char buffer[12];
-    int fields[6];
-    int pad8C, field90, field94, field98, field9C, fieldA0, fieldA4, fieldA8, fieldAC;
-} State;
-
-State *Title_Ctor(State *state)
+Title *Title_Ctor(Title *state)
 {
     Task_Ctor((Task *)state, 0);
-    state->type = Title_vtable;
-    void *buffer = state->buffer;
+    state->vtable = Title_vtable;
+    void *buffer = (char *)&state->text;
     FileBuf_Ctor((FileRef *)buffer);
-    state->field60 = 0;
-    state->field64 = 0;
-    state->field48 = 0;
-    state->field4C = 0;
-    state->field50 = 0;
-    state->field90 = 1;
-    state->fieldA0 = 0;
-    state->fieldA4 = 0;
-    state->field94 = 0;
-    state->field98 = 0;
-    state->field9C = 0;
-    state->field54 = 0;
-    state->fieldA8 = 0;
-    state->field5C = 0;
+    state->mob = 0;
+    state->menuMob = 0;
+    state->state = 0;
+    state->step = 0;
+    state->installState = 0;
+    state->cursor = 1;
+    state->fadeFrom = 0;
+    state->fadeTo = 0;
+    state->stateFrame = 0;
+    state->fadeFrame = 0;
+    state->fadeFrames = 0;
+    state->flags = 0;
+    state->blinkFrame = 0;
+    state->bgm = 0;
 
     Rng random;
     int roll = random.Next() % 150;
-    state->fieldAC = 0;
-    state->time = roll + 250;
+    state->effectFrame = 0;
+    state->idleTimer = roll + 250;
 
     for (unsigned int index = 0; index < 6; ++index) {
-        state->fields[index] = 0;
+        state->effects[index] = 0;
     }
     FileRef_Set((PopupDialog *)buffer, (int)g_TitleText, g_TitleTextSize);
     return state;

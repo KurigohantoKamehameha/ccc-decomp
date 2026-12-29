@@ -1,3 +1,4 @@
+#include "game/info_matrix.h"
 #include "game/panel_surface.h"
 #include "game/menu_groups.h"
 #include "game/screen_state.h"
@@ -49,16 +50,9 @@ inline void SetAlphaI(Surface *surface, int a)
     surface->color = ((a & 0xFF) << 24) | (((v >> 16) & 0xFF) << 16) | (((v >> 8) & 0xFF) << 8) | (v & 0xFF);
 }
 
-struct Sel {
-    int a, b, c;
-    bool d, e;
-
-    Sel(const Sel &o) : a(o.a), b(o.b), c(o.c), d(o.d), e(o.e) {}
-};
-
 struct State {
     char p[0x14];
-    Sel sel;
+    InfoMatrixParams sel;
     char q[0xC];
 };
 
@@ -218,13 +212,13 @@ void InfoMatrix_UpdateOpen(InfoMatrixView *matrix)
         InfoMatrix_UpdateCharaPanel((InfoMatrix *)matrix);
     } else {
         matrix->openStep = 2;
-        Sel sel = matrix->st.sel;
+        InfoMatrixParams sel = matrix->st.sel;
         if (InfoMatPop_IndexToId(matrix->startChara) != -1) {
             InfoMatrix_SelectChara((InfoMatrix *)matrix, (void *)matrix->startChara);
-            sel.a = matrix->startChara;
+            sel.chara = matrix->startChara;
         } else
             InfoMatrix_SelectChara((InfoMatrix *)matrix, 0);
-        sel.e = true;
+        sel.fD.v = true;
         InfoMatrix_SetParam(&matrix->st, (const InfoMatrixParams *)&sel);
         InfoMatrix_UpdateLevel((InfoMatrix *)matrix);
     }

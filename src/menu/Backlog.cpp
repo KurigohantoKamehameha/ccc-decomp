@@ -245,13 +245,6 @@ int Backlog_IsOpen(void)
     return r1;
 }
 
-struct It {
-    unsigned flags;
-    char p[387];
-    unsigned char alpha;
-    char q[88];
-};
-
 struct Btn {
     int held;
     int pressed;
@@ -304,18 +297,18 @@ void Backlog_Update(Backlog *backlog)
             if (backlog->scrollMax <= backlog->scrollOffset) {
                 backlog->scrollOffset = backlog->scrollMax;
                 if (backlog->scrollMax > 9.0f)
-                    ((It *)((MobLayout *)((Mob *)backlog->mob)->layout)->parts)[4].flags |= 4;
+                    ((MobPart *)((MobLayout *)((Mob *)backlog->mob)->layout)->parts)[4].flags |= 4;
             } else {
                 if (backlog->scrollMax > 9.0f)
-                    ((It *)((MobLayout *)((Mob *)backlog->mob)->layout)->parts)[4].flags &= ~4;
+                    ((MobPart *)((MobLayout *)((Mob *)backlog->mob)->layout)->parts)[4].flags &= ~4;
             }
             if (backlog->scrollOffset <= 0.0f) {
                 backlog->scrollOffset = 0.0f;
                 if (backlog->scrollMax > 9.0f)
-                    ((It *)((MobLayout *)((Mob *)backlog->mob)->layout)->parts)[5].flags |= 4;
+                    ((MobPart *)((MobLayout *)((Mob *)backlog->mob)->layout)->parts)[5].flags |= 4;
             } else {
                 if (backlog->scrollMax > 9.0f)
-                    ((It *)((MobLayout *)((Mob *)backlog->mob)->layout)->parts)[5].flags &= ~4;
+                    ((MobPart *)((MobLayout *)((Mob *)backlog->mob)->layout)->parts)[5].flags &= ~4;
             }
             if ((float)old != backlog->scrollOffset) {
                 if (dir < 0)
@@ -341,9 +334,9 @@ void Backlog_Update(Backlog *backlog)
     Mob_Update((Mob *)backlog->mob);
     Mob_UpdateParts(((MobLayout *)((Mob *)backlog->mob)->layout), 0, 0, 0);
     ScrollBar_Update((ScrollBar *)backlog->bar);
-    It *it = &((It *)((MobLayout *)((Mob *)backlog->mob)->layout)->parts)[3];
+    MobPart *it = &((MobPart *)((MobLayout *)((Mob *)backlog->mob)->layout)->parts)[3];
     if (it)
-        ScrollBar_SetAlpha((ScrollBar *)backlog->bar, it->alpha);
+        ScrollBar_SetAlpha((ScrollBar *)backlog->bar, it->color.rgba[3]);
 }
 
 typedef struct Res {

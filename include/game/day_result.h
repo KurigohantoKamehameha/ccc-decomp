@@ -5,10 +5,12 @@
 
 #include "game/panel_surface.h"
 
+typedef struct Mob Mob;
+
 typedef struct DayResult {
     char pad0[0x44];
     void *vtable;
-    void *mob;
+    Mob *mob;
     char pad4C[0x4];
     Surface surface;
     int animFlags;

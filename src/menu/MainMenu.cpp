@@ -1,3 +1,4 @@
+#include "game/gauge.h"
 #include "game/save.h"
 #include "game/sg_list_funcs.h"
 #include "game/menu_input_funcs.h"
@@ -117,7 +118,7 @@ int MainMenu_LoadAssets(void)
         TexBank_Load(s_interface_mainmenu_0000_txb, 0x12C, 0) &&
         TexBank_Load(s_interface_mainmenu_0001_txb, 0x134, 0) &&
         TexBank_Load(s_interface_mainmenu_0002_txb, 0x137, 0)) {
-        MainMenu_SetupLayouts((MainMenu *)((char *)&g_MainMenu));
+        MainMenu_SetupLayouts((MainMenu *)&g_MainMenu);
         if (MainMenuPacks_Create() && CharaAssets_Create() && SgPack_Create())
             return 1;
     }
@@ -283,13 +284,9 @@ void MainMenu_SetupLayouts(MainMenu *menu)
     }
 }
 
-struct L {
-    char p[0x40];
-};
-
 struct Sub {
     char p[0x340];
-    struct L l[3];
+    struct Gauge l[3];
 };
 
 void MainMenu_Release(int *menu)
@@ -298,7 +295,7 @@ void MainMenu_Release(int *menu)
     FileBuf_Release((FileBuffer *)((char *)((MainMenu *)menu) + 0x480));
     LayoutSet_Release((Layout *)((MainMenu *)menu));
     for (i = 2; i >= 0; i--)
-        Gauge_Release(&(*(L *)&((MainMenu *)menu)->gauges[i]));
+        Gauge_Release(&(*(Gauge *)&((MainMenu *)menu)->gauges[i]));
     Layout_Release((Layout *)&(*(char *)&((MainMenu *)menu)->textLayout));
     Layout_Release((Layout *)&(*(char *)&((MainMenu *)menu)->mainLayout));
 }
@@ -558,7 +555,7 @@ void MainMenu_PlayReturn(MainMenu *menu)
 
 int MainMenu_IsLeaveDone(MainMenu *menu)
 {
-    int result = Layout_IsMotionStopAt((Layout *)((char *)&menu->mainLayout), 1);
+    int result = Layout_IsMotionStopAt((Layout *)&menu->mainLayout, 1);
     return result;
 }
 
@@ -685,19 +682,19 @@ struct __attribute__((aligned(16))) Pos {
         x = o.x;
         y = o.y;
     }
-
-    void Set(float a, float b)
-    {
-        x = a;
-        y = b;
-    }
-
-    void Copy(const Pos &o)
-    {
-        x = o.x;
-        y = o.y;
-    }
 };
+
+inline void Set(Pos *self, float a, float b)
+{
+    self->x = a;
+    self->y = b;
+}
+
+inline void Copy(Pos *self, const Pos &o)
+{
+    self->x = o.x;
+    self->y = o.y;
+}
 
 struct Surf0 {
     Pos pos;
@@ -1025,13 +1022,6 @@ struct Pair {
     float b;
 };
 
-struct St {
-    char p[0x10];
-    int phase;
-    Pair params;
-    bool saveFinished, f1D;
-};
-
 inline bool Is(const MainMenu *mainMenu, int k)
 {
     return mainMenu->selection == k;
@@ -1087,15 +1077,15 @@ void MainMenu_UpdateMain(void *menu)
                     break;
                 }
                 t.a = 0;
-                MainMenu_SetParam(&(*(St *)&((MainMenu *)menu)->state), (const MainMenuParams *)&t);
-                MainMenu_SetPhase((ScreenState *)(&(*(St *)&((MainMenu *)menu)->state)), 1);
+                MainMenu_SetParam(&(*(ScreenState *)&((MainMenu *)menu)->state), (const MainMenuParams *)&t);
+                MainMenu_SetPhase((ScreenState *)(&(*(ScreenState *)&((MainMenu *)menu)->state)), 1);
                 Se_Play(0);
             } else if (((MainMenu *)menu)->saveFinished == one)
                 MainMenu_ResetAndReleaseEquip();
             else {
                 t.a = 0;
-                MainMenu_SetParam(&(*(St *)&((MainMenu *)menu)->state), (const MainMenuParams *)&t);
-                MainMenu_SetPhase((ScreenState *)(&(*(St *)&((MainMenu *)menu)->state)), 3);
+                MainMenu_SetParam(&(*(ScreenState *)&((MainMenu *)menu)->state), (const MainMenuParams *)&t);
+                MainMenu_SetPhase((ScreenState *)(&(*(ScreenState *)&((MainMenu *)menu)->state)), 3);
             }
         }
         break;
@@ -1103,12 +1093,12 @@ void MainMenu_UpdateMain(void *menu)
         if (Layout_IsMotionStop((Layout *)(((char *)&((MainMenu *)menu)->mainLayout))) == 1) {
             ((MainMenu *)menu)->f4D1 = 1;
             Layout_PlayMotion((Layout *)(((char *)&((MainMenu *)menu)->mainLayout)), 2, 1, 0);
-            MainMenu_SetPhase((ScreenState *)(&(*(St *)&((MainMenu *)menu)->state)), 2);
+            MainMenu_SetPhase((ScreenState *)(&(*(ScreenState *)&((MainMenu *)menu)->state)), 2);
         }
         break;
     case 2:
         if (Layout_IsMotionStop((Layout *)(((char *)&((MainMenu *)menu)->mainLayout))) == 1)
-            MainMenu_SetPhase((ScreenState *)(&(*(St *)&((MainMenu *)menu)->state)), 3);
+            MainMenu_SetPhase((ScreenState *)(&(*(ScreenState *)&((MainMenu *)menu)->state)), 3);
         break;
     case 3:
         bool ok = MenuInput_IsCirclePressed(-1);
@@ -1124,31 +1114,31 @@ void MainMenu_UpdateMain(void *menu)
         if (ok) {
             switch (((MainMenu *)menu)->selection) {
             case 0:
-                MainMenu_SetState(
-                    (ScreenState *)(&(*(St *)&((MainMenu *)menu)->state)), MainMenu_UpdateStatus_method, false);
+                MainMenu_SetState((ScreenState *)(&(*(ScreenState *)&((MainMenu *)menu)->state)),
+                    MainMenu_UpdateStatus_method, false);
                 break;
             case 1:
                 MainMenu_SetState(
-                    (ScreenState *)(&(*(St *)&((MainMenu *)menu)->state)), MainMenu_UpdateSg_method, false);
+                    (ScreenState *)(&(*(ScreenState *)&((MainMenu *)menu)->state)), MainMenu_UpdateSg_method, false);
                 break;
             case 2:
                 MainMenu_SetState(
-                    (ScreenState *)(&(*(St *)&((MainMenu *)menu)->state)), MainMenu_UpdateEquip_method, false);
+                    (ScreenState *)(&(*(ScreenState *)&((MainMenu *)menu)->state)), MainMenu_UpdateEquip_method, false);
                 break;
             case 3:
                 MainMenu_SetState(
-                    (ScreenState *)(&(*(St *)&((MainMenu *)menu)->state)), MainMenu_UpdateItem_method, false);
+                    (ScreenState *)(&(*(ScreenState *)&((MainMenu *)menu)->state)), MainMenu_UpdateItem_method, false);
                 break;
             case 4:
                 MainMenu_SetState(
-                    (ScreenState *)(&(*(St *)&((MainMenu *)menu)->state)), MainMenu_UpdateSave_method, false);
+                    (ScreenState *)(&(*(ScreenState *)&((MainMenu *)menu)->state)), MainMenu_UpdateSave_method, false);
                 break;
             }
         } else if (MenuInput_IsCrossPressed(1)) {
             ((MainMenu *)menu)->f4D1 = 0;
             Layout_StartFadeOut((Layout *)(((char *)&((MainMenu *)menu)->mainLayout)), 1.0f, 0.25f);
             Layout_StartFadeOut((Layout *)(((char *)&((MainMenu *)menu)->textLayout)), 1.0f, 0.25f);
-            MainMenu_SetPhase((ScreenState *)(&(*(St *)&((MainMenu *)menu)->state)), 4);
+            MainMenu_SetPhase((ScreenState *)(&(*(ScreenState *)&((MainMenu *)menu)->state)), 4);
             Se_Play(SE_CANCEL);
         } else {
             int sel = ((MainMenu *)menu)->selection;
@@ -1187,12 +1177,12 @@ void MainMenu_UpdateMain(void *menu)
     case 4:
         if (Layout_IsFadedOut((Layout *)(((char *)&((MainMenu *)menu)->mainLayout))) == 1) {
             ((MainMenu *)menu)->equipRequested = false;
-            MainMenu_SetPhase((ScreenState *)(&(*(St *)&((MainMenu *)menu)->state)), 0);
+            MainMenu_SetPhase((ScreenState *)(&(*(ScreenState *)&((MainMenu *)menu)->state)), 0);
             Layout_ClearFade((Layout *)(((char *)&((MainMenu *)menu)->mainLayout)));
             Layout_ClearFade((Layout *)(((char *)&((MainMenu *)menu)->textLayout)));
             Pair t = (*(Pair *)&((MainMenu *)menu)->params);
             t.a = -1;
-            MainMenu_SetParam(&(*(St *)&((MainMenu *)menu)->state), (const MainMenuParams *)&t);
+            MainMenu_SetParam(&(*(ScreenState *)&((MainMenu *)menu)->state), (const MainMenuParams *)&t);
             MainMenu_CloseStub(((char *)&((MainMenu *)menu)->mainLayout));
             MainMenu_EnableFieldUi();
             GameState_Set(0);

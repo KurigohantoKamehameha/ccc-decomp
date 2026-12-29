@@ -26,7 +26,9 @@ typedef struct ServantParam {
     short otherDropKind, otherDropId;
     char pad3C[2];
     short rareDropRate, dropRate;
-    char pad42[6];
+    short resourceIndex;
+    short rewardFlags;
+    char pad46[0x2];
     int maxHp, maxMp, hp, mp;
     int strength, endurance, agility, magic;
     short luck, flags;
@@ -44,7 +46,8 @@ typedef struct EnemyParam {
     char pad2C[2];
     short rareDropRate, dropRate;
     short killRanks[9];
-    char pad44[4];
+    short resourceIndex;
+    short flags;
     int maxHp, maxMp, hp, mp;
 } EnemyParam;
 

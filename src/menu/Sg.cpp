@@ -192,7 +192,7 @@ void Sg_Dtor(Sg *sg, int f)
         IntRing_Dtor(&sg->rings[1], 2);
         IntRing_Dtor((IntRing *)&sg->rings, 2);
         SgList_Dtor(((char *)&sg->list), 2);
-        ScrollBar_Dtor((ScrollBar *)((char *)&sg->scrollBar), 2);
+        ScrollBar_Dtor((ScrollBar *)&sg->scrollBar, 2);
         FadeRect_Dtor(((char *)&sg->fade), 2);
         SgScreen_Dtor(((char *)&sg->asset), 2);
         Layout_Dtor(&sg->indicator, 2);
@@ -254,7 +254,7 @@ void Sg_UpdateClose(void *oArg)
 
 void Sg_Unload(Sg *sg)
 {
-    ScrollBar_Release((ScrollBar *)((char *)&sg->scrollBar));
+    ScrollBar_Release((ScrollBar *)&sg->scrollBar);
     IntRing_Clear(((char *)&sg->rings[3]));
     IntRing_Clear(((char *)&sg->rings[2]));
     IntRing_Clear(((char *)&sg->rings));
@@ -621,19 +621,14 @@ int Sg_IsAllUnlocked(Sg *sg)
     return ((unsigned int)(result ^ 9) < 1);
 }
 
-typedef struct SgEntry {
-    int flag;
-    char pad[60];
-} SgEntry;
-
 void *Sg_GetAvailableEntry(Sg *menu, int row, int column)
 {
-    SgEntry *entry;
+    SgLine *entry;
     int flag;
     if (row < 0 || row >= 11 || column < 0 || column >= 2)
         goto failed;
-    entry = (SgEntry *)((char *)((SgEntry(*)[2]) & menu->lines) + (row << 7));
-    entry = (SgEntry *)((char *)entry + (column << 6));
+    entry = (SgLine *)((char *)((SgLine(*)[2]) & menu->lines) + (row << 7));
+    entry = (SgLine *)((char *)entry + (column << 6));
     flag = entry->flag;
     if (flag < 0 || Flag_Get(flag))
         goto found;

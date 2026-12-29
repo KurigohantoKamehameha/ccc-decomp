@@ -1,3 +1,4 @@
+#include "game/name_entry.h"
 #include "game/scroll_bar_funcs.h"
 #include "game/screen_state.h"
 #include "game/vec.h"
@@ -14,44 +15,29 @@ struct P2 {
     int x, y;
 };
 
-struct NameEntryView {
-    char p[0x60];
-    Layout lay;
-    char padC0[0x130];
-    char scrollBar[0x9C];
-    char kanjiTable[0x10];
-    int kanjiScroll;
-    void *kanjiKey;
-    char f2A4[4];
-    char seq[0x68];
-    P2 cursor, prevCursor, savedCursor;
-    char q[0x14];
-    int tableMode;
-};
-
 extern const char s_tab_add[1];
 extern const ScreenStateFunc NameEntry_UpdateMessage_method;
 extern int g_NameEntryCursorReady;
 extern Vec2 g_NameEntryCursorStep;
 
-inline void Show(NameEntryView *entry, float x, float y, float z)
+inline void Show(NameEntry *entry, float x, float y, float z)
 {
-    ScrollBar_Setup((ScrollBar *)entry->scrollBar, x, y, z, 0xFFB2E463, 0xFF323800);
+    ScrollBar_Setup((ScrollBar *)((char *)&entry->scrollBar), x, y, z, 0xFFB2E463, 0xFF323800);
 }
 
-bool NameEntry_UpdateCursor(NameEntryView *entry)
+bool NameEntry_UpdateCursor(NameEntry *entry)
 {
-    if (!NameEntry_IsState((ScreenState *)entry->seq, NameEntry_UpdateMessage_method)) {
+    if (!NameEntry_IsState((ScreenState *)((char *)&entry->state), NameEntry_UpdateMessage_method)) {
         if (MenuInput_IsCirclePressed(-1)) {
-            if (entry->cursor.x == 0) {
-                int y = entry->cursor.y;
+            if (entry->column == 0) {
+                int y = entry->tab;
                 if (y >= 0 && y < 3) {
                     entry->tableMode = y;
                     Vec2WA v;
                     v.x = 0.0f;
                     v.y = y * 21.0f;
-                    Layout_SetPartOffsetNamed(&entry->lay, s_tab_add, (const Vec2 *)&v);
-                    entry->prevCursor = entry->cursor;
+                    Layout_SetPartOffsetNamed(&entry->layout, s_tab_add, (const Vec2 *)&v);
+                    (*(P2 *)&entry->prevColumn) = (*(P2 *)&entry->column);
                     Se_Play(SE_CONFIRM);
                     Show(entry, 101.0f, 0.0f, 0.0f);
                     return true;
@@ -60,12 +46,12 @@ bool NameEntry_UpdateCursor(NameEntryView *entry)
         } else if (MenuInput_IsTrianglePressed(0)) {
             if (entry->tableMode == 3) {
                 entry->tableMode = 0;
-                entry->cursor = entry->savedCursor;
+                (*(P2 *)&entry->column) = (*(P2 *)&entry->savedColumn);
                 Show(entry, 101.0f, 0.0f, 0.0f);
                 Se_Play(6);
                 return true;
             } else if (entry->tableMode == 0) {
-                void *t = entry->kanjiKey = NameEntry_GetTableChar((NameEntry *)entry, 0);
+                void *t = (void *)(entry->kanjiKey = (int)(NameEntry_GetTableChar((NameEntry *)entry, 0)));
                 if (t) {
                     P2 at;
                     at.x = 0;
@@ -84,9 +70,9 @@ bool NameEntry_UpdateCursor(NameEntryView *entry)
                             Show(entry, 101.0f, rows * 17.6f, rows);
                         else
                             Show(entry, 101.0f, 0.0f, 0.0f);
-                        entry->savedCursor = entry->cursor;
-                        entry->cursor.x = 1;
-                        entry->cursor.y = 0;
+                        (*(P2 *)&entry->savedColumn) = (*(P2 *)&entry->column);
+                        entry->column = 1;
+                        entry->tab = 0;
                         Se_Play(6);
                         return true;
                     }
@@ -96,7 +82,7 @@ bool NameEntry_UpdateCursor(NameEntryView *entry)
         } else if (MenuInput_IsCrossPressed(0)) {
             if (entry->tableMode == 3) {
                 entry->tableMode = 0;
-                entry->cursor = entry->savedCursor;
+                (*(P2 *)&entry->column) = (*(P2 *)&entry->savedColumn);
                 Show(entry, 101.0f, 0.0f, 0.0f);
                 Se_Play(SE_CANCEL);
                 return true;

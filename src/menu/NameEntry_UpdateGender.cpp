@@ -31,7 +31,7 @@ void NameEntry_UpdateGender(NameEntry *nameEntry)
             if (r.index == 1) {
                 r.index = 0;
                 Layout_PlayMotion(&nameEntry->layout, 3, 1, 0);
-                NameEntry_SetParam((NameEntryView *)((char *)&nameEntry->state), &r);
+                NameEntry_SetParam((NameEntry *)((char *)&nameEntry->state), &r);
                 NameEntry_SetPhase((ScreenState *)((char *)&nameEntry->state), 2);
                 Se_Play(SE_CURSOR);
             }
@@ -40,7 +40,7 @@ void NameEntry_UpdateGender(NameEntry *nameEntry)
             if (r.index == 0) {
                 r.index = 1;
                 Layout_PlayMotion(&nameEntry->layout, 2, 1, 0);
-                NameEntry_SetParam((NameEntryView *)((char *)&nameEntry->state), &r);
+                NameEntry_SetParam((NameEntry *)((char *)&nameEntry->state), &r);
                 NameEntry_SetPhase((ScreenState *)((char *)&nameEntry->state), 2);
                 Se_Play(SE_CURSOR);
             }
@@ -77,7 +77,7 @@ void NameEntry_UpdateGender(NameEntry *nameEntry)
         }
         if (!moved && Layout_IsMotionStop(&nameEntry->layout) == 1)
             NameEntry_SetPhase((ScreenState *)((char *)&nameEntry->state), 1);
-        NameEntry_SetParam((NameEntryView *)((char *)&nameEntry->state), &r);
+        NameEntry_SetParam((NameEntry *)((char *)&nameEntry->state), &r);
         break;
     }
     case 3:

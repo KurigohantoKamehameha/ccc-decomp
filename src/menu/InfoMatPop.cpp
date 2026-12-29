@@ -1,3 +1,4 @@
+#include "game/vec_copy.h"
 #include "game/save.h"
 #include "game/pak_funcs.h"
 #include "game/title_funcs.h"
@@ -191,11 +192,6 @@ struct B : B0 {
     char q[0x50 - 0x48];
 };
 
-struct C {
-    float a;
-    float b;
-} __attribute__((aligned(16)));
-
 struct O {
     char p[0x50];
     char layout[0x60];
@@ -208,7 +204,7 @@ struct O {
 };
 
 extern "C" {
-extern void Layout_DrawTextNamed(void *, char *, float *, unsigned char *, C *, int, int, int, int);
+extern void Layout_DrawTextNamed(void *, char *, float *, unsigned char *, Pos2 *, int, int, int, int);
 }
 
 void InfoMatPop_Draw(void *o)
@@ -216,13 +212,13 @@ void InfoMatPop_Draw(void *o)
     if (((O *)o)->phase != 4) {
         int i;
         unsigned char *ch;
-        C c;
+        Pos2 c;
         Layout_Draw((Layout *)(((O *)o)->layout));
         for (i = 0; i < ((O *)o)->iconCount; i++)
             ((O *)o)->b[i].v1();
         ch = (unsigned char *)Chunk_Find(((O *)o)->text, 0);
-        c.a = 0;
-        c.b = g_LayoutTextOffsetY;
+        c.x = 0;
+        c.y = g_LayoutTextOffsetY;
         Layout_DrawTextNamed(((O *)o)->layout, s_font_00_2, ((float *)&g_LayoutTextScale), ch, &c, 0, 3, -1, 0);
     }
 }
@@ -444,14 +440,14 @@ void InfoMatPop_UpdateOpen(InfoMatPop *pop)
     switch (pop->state.phase) {
     case 0:
         Pak_Request(s_pack_infomatrix_pop, 0, -1, 0, 0);
-        InfoMatPop_SetPhase((ScreenState *)((State *)&pop->state), 1);
+        InfoMatPop_SetPhase(&pop->state, 1);
         break;
     case 1:
         if (Pak_PendingCount() == 0) {
             if (InfoMatPop_LoadAssets())
-                InfoMatPop_SetPhase((ScreenState *)((State *)&pop->state), 2);
+                InfoMatPop_SetPhase(&pop->state, 2);
             else {
-                InfoMatPop_SetPhase((ScreenState *)((State *)&pop->state), 6);
+                InfoMatPop_SetPhase(&pop->state, 6);
             }
         }
         break;
@@ -505,7 +501,7 @@ void InfoMatPop_UpdateOpen(InfoMatPop *pop)
         FileRef_Set((PopupDialog *)&pop->text, (*(int *)&g_InfoMatPopText.data), g_InfoMatPopText.size);
         GameState_Set(1);
         On(&g_GameState, 0x20000000);
-        InfoMatPop_SetPhase((ScreenState *)((State *)&pop->state), 3);
+        InfoMatPop_SetPhase(&pop->state, 3);
         break;
     }
     case 3:
@@ -513,7 +509,7 @@ void InfoMatPop_UpdateOpen(InfoMatPop *pop)
             Se_Play(0x19);
         if (Layout_IsMotionStop(&pop->layout) == 1) {
             Layout_TryPlayMotion(&pop->layout, 1, 1, 0);
-            InfoMatPop_SetPhase((ScreenState *)((State *)&pop->state), 4);
+            InfoMatPop_SetPhase(&pop->state, 4);
         }
     case 4:
         if (pop->delay > 0) {
@@ -524,7 +520,7 @@ void InfoMatPop_UpdateOpen(InfoMatPop *pop)
         if (MenuInput_IsCirclePressed(-1)) {
             if (pop->delay <= 0) {
                 Layout_PlayMotion(&pop->layout, 2, 1, 0);
-                InfoMatPop_SetPhase((ScreenState *)((State *)&pop->state), 5);
+                InfoMatPop_SetPhase(&pop->state, 5);
                 Se_Play(SE_CONFIRM);
             }
         }
@@ -534,13 +530,13 @@ void InfoMatPop_UpdateOpen(InfoMatPop *pop)
             Off(&g_GameState, 0x20000000);
             GameState_Set(0);
             Layout_Release(&pop->layout);
-            InfoMatPop_SetPhase((ScreenState *)((State *)&pop->state), 6);
+            InfoMatPop_SetPhase(&pop->state, 6);
         }
         break;
     case 6:
         InfoMatPop_Unload();
         Pak_Release((int)s_pack_infomatrix_pop_pak);
-        InfoMatPop_SetPhase((ScreenState *)((State *)&pop->state), 7);
+        InfoMatPop_SetPhase(&pop->state, 7);
         break;
     case 7:
         InfoMatPop_Close();

@@ -18,7 +18,7 @@ typedef struct MobLayout {
     void *partNames;
     char pad68[0x1C];
     int count;
-    void *parts;
+    struct MobPart *parts;
     char pad8C[0x4];
     Mat4 matrix;
     int layer;

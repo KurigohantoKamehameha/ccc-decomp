@@ -3,8 +3,8 @@
 
 #include "game/screen_state.h"
 
-typedef struct NameEntry NameEntry;
 typedef struct NameEntryView NameEntryView;
+typedef struct NameEntry NameEntry;
 typedef struct NameRequest NameRequest;
 typedef struct NameScreen NameScreen;
 
@@ -38,7 +38,7 @@ void NameEntry_MoveNickCursorRight(NameEntry *screen);
 int NameEntry_Open(void);
 void NameEntry_RestoreState(void *sArg);
 void NameEntry_SetDefaultNames(NameScreen *screen);
-void NameEntry_SetParam(NameEntryView *o, NameRequest *v);
+void NameEntry_SetParam(NameEntry *o, NameRequest *v);
 void NameEntry_SetPhase(ScreenState *screenState, int x);
 void NameEntry_StaticInit(void);
 void NameEntry_Unload(NameEntry *entry);
@@ -47,7 +47,7 @@ int NameEntry_UpdateButtons(NameEntry *entry, int locked, int se);
 void NameEntry_UpdateConfirm(NameEntry *nameEntry);
 void NameEntry_UpdateFinish(void *sArg);
 void NameEntry_UpdateGender(NameEntry *nameEntry);
-void NameEntry_UpdateListScroll(NameEntryView *entry);
+void NameEntry_UpdateListScroll(NameEntry *entry);
 void NameEntry_UpdateMessage(void *screen);
 void NameEntry_UpdateName(void *entry);
 void NameEntry_UpdateNick(NameEntry *menu);
@@ -67,7 +67,7 @@ bool NameEntry_PrevStateRefEquals(const ScreenState *state, const ScreenStateFun
 void NameEntry_SetState(ScreenState *state, ScreenStateFunc method, bool force);
 void NameEntry_SetStateRef(ScreenState *state, const ScreenStateFunc *method, bool force);
 bool NameEntry_StateRefEquals(const ScreenState *state, const ScreenStateFunc *method);
-bool NameEntry_UpdateCursor(NameEntryView *entry);
+bool NameEntry_UpdateCursor(NameEntry *entry);
 }
 #endif
 

@@ -119,13 +119,11 @@ int InfoMatrix_CheckRule(MenuGroupData *data, int id, int selection)
     return 0;
 }
 
-struct T;
-
 bool InfoMatrix_Open(int a, int b)
 {
     if (!g_InfoMatrix) {
-        struct T *r = 0;
-        struct T *p = (struct T *)Mem_New(0x6260);
+        struct InfoMatrixParams *r = 0;
+        struct InfoMatrixParams *p = (struct InfoMatrixParams *)Mem_New(0x6260);
         if (p) {
             InfoMatrix_Init((InfoMatrix *)p, a, b);
             r = p;
@@ -472,8 +470,8 @@ void InfoMatrix_Dispose(InfoMatrix *matrix, unsigned int param_2)
         InfoMatrixGroups_Dtor((int)((char *)&matrix->current), 2);
         InfoMatrixRules_Dtor((char *)matrix->rules, 2);
         FileBuf_Dtor((int)((char *)&matrix->text), 2);
-        Layout_Dtor((Layout *)(int)(Layout *)((char *)&matrix->indicator12A0), 2);
-        Layout_Dtor((Layout *)(int)(Layout *)((char *)&matrix->indicator1240), 2);
+        Layout_Dtor((Layout *)(int)(Layout *)&matrix->indicator12A0, 2);
+        Layout_Dtor((Layout *)(int)(Layout *)&matrix->indicator1240, 2);
         InfoMatrixState_Dtor((char *)&matrix->state, 2);
         __vec_delete((char *)matrix->surfaces1120, 3, 0x50, Surface_Dtor, 0, 0);
         Surface_Dtor(&matrix->matrixIcon, 2);
@@ -484,10 +482,10 @@ void InfoMatrix_Dispose(InfoMatrix *matrix, unsigned int param_2)
         __vec_delete((char *)matrix->icons, 5, 0x50, Surface_Dtor, 0, 0);
         __vec_delete((char *)matrix->numbers, 8, 0x50, Surface_Dtor, 0, 0);
         __vec_delete((char *)matrix->charaIcons, 8, 0x50, Surface_Dtor, 0, 0);
-        Layout_Delete((Layout *)(int)(Layout *)((char *)&matrix->layout170), 2);
-        Layout_Delete((Layout *)(int)(Layout *)((char *)&matrix->mainLayout), 2);
-        Layout_Delete((Layout *)(int)(Layout *)((char *)&matrix->tabLayout), 2);
-        Layout_Delete((Layout *)(int)(Layout *)((char *)&matrix->layout), 2);
+        Layout_Delete((Layout *)(int)(Layout *)&matrix->layout170, 2);
+        Layout_Delete((Layout *)(int)(Layout *)&matrix->mainLayout, 2);
+        Layout_Delete((Layout *)(int)(Layout *)&matrix->tabLayout, 2);
+        Layout_Delete((Layout *)(int)(Layout *)&matrix->layout, 2);
         Task_Dtor((Task *)matrix, 0);
         if ((param_2 & 1) != 0) {
             Mem_Free(matrix);
@@ -516,11 +514,11 @@ void InfoMatrix_UpdateMain(InfoMatrix *matrix)
     iVar1 = matrix->openStep;
     if (iVar1 < 2) {
         if (iVar1 > 0) {
-            InfoMatrix_UpdateList((Screen *)matrix);
+            InfoMatrix_UpdateList((InfoMatrix *)matrix);
             return;
         }
     } else if (iVar1 < 3) {
-        InfoMatrix_UpdateDetail((InfoMatrixView *)matrix);
+        InfoMatrix_UpdateDetail((InfoMatrix *)matrix);
     }
 }
 
@@ -534,7 +532,7 @@ void InfoMatrix_Unload(InfoMatrix *matrix)
     int i, j;
     if (matrix->openedFromGame == 1)
         GameState_Set(0);
-    ScrollBar_Release((ScrollBar *)((char *)&matrix->scrollBar));
+    ScrollBar_Release((ScrollBar *)&matrix->scrollBar);
     MenuIndicator_Release(&matrix->indicator12A0);
     MenuIndicator_Release(&matrix->indicator1240);
     Layout_Release(&matrix->layout170);
@@ -735,17 +733,11 @@ int InfoMatrix_GetEntryState(signed char *matrix, int sub)
         (InfoMatrix *)matrix, InfoMatPop_IndexToId((*(int *)((char *)matrix + 0x1224))), sub);
 }
 
-struct T {
-    int chara;
-    int scroll;
-    int slot;
-};
-
 int InfoMatrix_GetCurrentText(void *sArg)
 {
     InfoMatrix *s = (InfoMatrix *)sArg;
     if (s->viewMode == 1) {
-        T *t = (T *)&s->params;
+        InfoMatrixParams *t = (InfoMatrixParams *)&s->params;
         return (int)InfoMatrix_GetText((InfoMatrix *)s, t->chara, s->tab, t->slot);
     }
     return 0;
@@ -1038,88 +1030,70 @@ void InfoMatrix_LoadAssets(InfoMatrix *menu)
     }
 }
 
-struct MenuState {
-    char pad00[16];
-    int step;
-    AssetSelection selection;
-};
-
-struct Screen {
-    char pad00[0xB0];
-    Layout first;
-    Layout second;
-    char pad170[0x1210 - 0x170];
-    MenuState state;
-    char pad1234[0x1300 - 0x1234];
-    int mode;
-    char pad1304[8];
-    int changed;
-};
-
-void InfoMatrix_UpdateList(Screen *screen)
+void InfoMatrix_UpdateList(InfoMatrix *screen)
 {
-    switch (screen->state.step) {
+    switch (screen->state.phase) {
     case 0:
-        Layout_ClearFlags(&screen->first, g_LayoutHidden);
-        Layout_ClearFlags(&screen->second, g_LayoutHidden);
+        Layout_ClearFlags(&screen->tabLayout, g_LayoutHidden);
+        Layout_ClearFlags(&screen->mainLayout, g_LayoutHidden);
         InfoMatrix_PlayPanelMotion((InfoMatrix *)screen, 1);
-        InfoMatrix_SetPhase((ScreenState *)&screen->state, 1);
+        InfoMatrix_SetPhase((ScreenState *)(ScreenState *)&screen->state, 1);
         break;
     case 1:
         if (InfoMatrixEx_IsMotionStop((InfoMatrix *)screen, 1))
-            InfoMatrix_SetPhase((ScreenState *)&screen->state, 2);
+            InfoMatrix_SetPhase((ScreenState *)(ScreenState *)&screen->state, 2);
         break;
     case 2: {
-        AssetSelection *selection = &screen->state.selection;
+        AssetSelection *selection = (AssetSelection *)&screen->params;
         int group = selection->group;
         if (MenuInput_IsCirclePressed(-1)) {
             if (InfoMatrix_IsCharaKnown((InfoMatrix *)screen, group) == 1) {
                 Se_Play(SE_CONFIRM);
                 InfoMatrix_SelectChara((InfoMatrix *)screen, (void *)group);
-                InfoMatrix_SetPhase((ScreenState *)&screen->state, 3);
+                InfoMatrix_SetPhase((ScreenState *)(ScreenState *)&screen->state, 3);
             } else {
                 Se_Play(SE_REFUSED);
             }
         } else if (MenuInput_IsCrossPressed(0)) {
-            InfoMatrix_SetPhase((ScreenState *)&screen->state, 5);
+            InfoMatrix_SetPhase((ScreenState *)(ScreenState *)&screen->state, 5);
             Se_Play(SE_CANCEL);
         } else {
             AssetSelection next;
-            next.group = screen->state.selection.group;
-            next.level = screen->state.selection.level;
-            next.value = screen->state.selection.value;
-            next.unlocked = screen->state.selection.unlocked;
-            next.cleared = screen->state.selection.cleared;
+            next.group = screen->params.chara;
+            next.level = screen->params.scroll;
+            next.value = screen->params.slot;
+            next.unlocked = screen->params.finished;
+            next.cleared = screen->params.fD.v;
             int choice = next.group;
             int groupCount = 7;
             if (MenuInput_SelectUpDown(&choice, groupCount, 0, 1) && choice != next.group) {
                 next.group = choice;
-                screen->changed = 1;
+                screen->charaPanelState = 1;
             }
             InfoMatrix_UpdateCharaPanel((InfoMatrix *)screen);
-            InfoMatrix_SetParam(&screen->state, (const InfoMatrixParams *)&next);
+            InfoMatrix_SetParam((ScreenState *)&screen->state, (const InfoMatrixParams *)&next);
         }
         break;
     }
     case 3:
         InfoMatrix_PlayPanelMotion((InfoMatrix *)screen, 3);
-        InfoMatrix_SetPhase((ScreenState *)&screen->state, 4);
+        InfoMatrix_SetPhase((ScreenState *)(ScreenState *)&screen->state, 4);
         InfoMatrix_SetTabImages((InfoMatrix *)screen);
         InfoMatrixEx_UpdateIcons((InfoMatrix *)screen);
         break;
     case 4:
         if (InfoMatrixEx_IsMotionStop((InfoMatrix *)screen, 3)) {
-            InfoMatrix_SetPhase((ScreenState *)&screen->state, 0);
-            screen->mode = 2;
+            InfoMatrix_SetPhase((ScreenState *)(ScreenState *)&screen->state, 0);
+            screen->openStep = 2;
         }
         break;
     case 5:
         InfoMatrix_PlayPanelMotion((InfoMatrix *)screen, 2);
-        InfoMatrix_SetPhase((ScreenState *)&screen->state, 6);
+        InfoMatrix_SetPhase((ScreenState *)(ScreenState *)&screen->state, 6);
         break;
     case 6:
         if (InfoMatrixEx_IsMotionStop((InfoMatrix *)screen, 2))
-            InfoMatrix_SetState((ScreenState *)&screen->state, InfoMatrix_UpdateClose_method, 0);
+            InfoMatrix_SetState((ScreenState *)(ScreenState *)&screen->state, InfoMatrix_UpdateClose_method, 0);
         break;
     }
 }
@@ -1149,14 +1123,6 @@ struct DrawEntrySurface {
     void SetPos(const Pos2 &p) { pos = p; }
 
     void SetPos2(Pos2 p) { pos = p; }
-};
-
-struct DrawEntryView {
-    char p[0xB0];
-    Layout lB0;
-    char pad110[0x17FC];
-    char texts[0x234];
-    float pulse;
 };
 
 inline void DrawEntrySurface::Show()
@@ -1215,11 +1181,11 @@ void InfoMatrix_DrawEntry(void *s, const char *text1, const char *text2, const c
         Pos2 pos(0.0f, 0.0f);
         LayoutColor c;
         Layout_GetPartPos(
-            &((DrawEntryView *)s)->lB0, Layout_FindPart(&((DrawEntryView *)s)->lB0, (int)part1), (Vec2 *)&pos);
+            &((InfoMatrix *)s)->tabLayout, Layout_FindPart(&((InfoMatrix *)s)->tabLayout, (int)part1), (Vec2 *)&pos);
         pos += off1;
         pos.x -= 8.0f;
         pos.y -= 1.0f;
-        c = Layout_GetPartColorNamed(&((DrawEntryView *)s)->lB0, part1);
+        c = Layout_GetPartColorNamed(&((InfoMatrix *)s)->tabLayout, part1);
         if (sel) {
             c.r = 13;
             c.g = 48;
@@ -1232,21 +1198,21 @@ void InfoMatrix_DrawEntry(void *s, const char *text1, const char *text2, const c
         Text_DrawFormattedVec(
             (const Vec2 *)&pos, (const Vec2 *)&D_08A2D980, (const Vec2 *)&D_08A2D9A0, text1, 28, c.word, 1, 14, 0);
         if (icon) {
-            Layout_GetPartPos(
-                &((DrawEntryView *)s)->lB0, Layout_FindPart(&((DrawEntryView *)s)->lB0, (int)part3), (Vec2 *)&pos);
+            Layout_GetPartPos(&((InfoMatrix *)s)->tabLayout, Layout_FindPart(&((InfoMatrix *)s)->tabLayout, (int)part3),
+                (Vec2 *)&pos);
             pos += off3;
-            c = Layout_GetPartColorNamed(&((DrawEntryView *)s)->lB0, part3);
+            c = Layout_GetPartColorNamed(&((InfoMatrix *)s)->tabLayout, part3);
             surf->Show();
             surf->pos = pos;
             if (c.a >= 255)
-                c.a = (int)((DrawEntryView *)s)->pulse;
+                c.a = (int)((InfoMatrix *)s)->current.pulse;
             surf->SetCol2(c);
         }
         Layout_GetPartPos(
-            &((DrawEntryView *)s)->lB0, Layout_FindPart(&((DrawEntryView *)s)->lB0, (int)part2), (Vec2 *)&pos);
+            &((InfoMatrix *)s)->tabLayout, Layout_FindPart(&((InfoMatrix *)s)->tabLayout, (int)part2), (Vec2 *)&pos);
         pos += off2;
         pos.x -= 8.0f;
-        c = Layout_GetPartColorNamed(&((DrawEntryView *)s)->lB0, part2);
+        c = Layout_GetPartColorNamed(&((InfoMatrix *)s)->tabLayout, part2);
         if (sel) {
             c.r = 13;
             c.g = 48;
@@ -1256,7 +1222,7 @@ void InfoMatrix_DrawEntry(void *s, const char *text1, const char *text2, const c
             c.g = 240;
             c.b = 240;
         }
-        if (((DrawEntryView *)s)->texts)
+        if ((char *)&((InfoMatrix *)s)->texts)
             Text_DrawFormattedVec(
                 (const Vec2 *)&pos, (const Vec2 *)&D_08A2D990, (const Vec2 *)&D_08A2D9B0, text2, 16, c.word, 1, 14, 0);
     }

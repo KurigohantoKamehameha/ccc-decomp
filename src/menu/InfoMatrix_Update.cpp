@@ -1,3 +1,4 @@
+#include "game/menu_groups.h"
 #include "game/panel_surface.h"
 #include "game/text_funcs.h"
 #include "game/screen_state.h"
@@ -61,13 +62,7 @@ struct Ind : Layout {
     }
 };
 
-struct Matrix {
-    char p[0x214];
-    float pulse;
-    char q[0x5F8];
-};
-
-struct InfoMatrixView {
+struct InfoMatrix {
     char p[0x50];
     Layout l50, lB0, l110, l170;
     Surface s1D0[8], s450[8], s6D0[5], s860[8], sAE0[13], sEF0[3], sFE0[3], s10D0, s1120[3];
@@ -81,8 +76,8 @@ struct InfoMatrixView {
     char head[4][0x20];
     char text[10][0x80];
     char p1904[0x28];
-    Matrix current;
-    Matrix f213C[8];
+    MenuGroups current;
+    MenuGroups f213C[8];
 };
 
 extern "C" {
@@ -123,13 +118,13 @@ inline int Rgba(int r, int g, int b, int a)
     return (a << 24) | (b << 16) | (g << 8) | r;
 }
 
-inline int CurId(InfoMatrixView *infoMatrix)
+inline int CurId(InfoMatrix *infoMatrix)
 {
     const Sel &r = infoMatrix->sel;
     return r.id;
 }
 
-void InfoMatrix_Update(InfoMatrixView *infoMatrix)
+void InfoMatrix_Update(InfoMatrix *infoMatrix)
 {
     InfoMatrix_CallState(infoMatrix->seq, infoMatrix);
     {

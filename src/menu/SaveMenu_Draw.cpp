@@ -1,3 +1,4 @@
+#include "game/types.h"
 #include "game/vec.h"
 #include "game/layout.h"
 #include "game/save_menu.h"
@@ -10,17 +11,15 @@
 #include "game/menu_indicator_funcs.h"
 #include "game/popup_dialog_funcs.h"
 
-struct Color {
-    unsigned char r, g, b, a;
+inline int V(const Color *color)
+{
+    return *(const int *)color;
+}
 
-    Color() {}
-
-    Color(int x) { *(int *)this = x; }
-
-    int V() const { return *(const int *)this; }
-
-    bool Gray() const { return r == 0x96 && g == 0x96 && b == 0x96; }
-};
+inline bool Gray(const Color *color)
+{
+    return color->r == 0x96 && color->g == 0x96 && color->b == 0x96;
+}
 
 extern "C" {
 extern const char *const g_SaveMenuSelectedParts[5], *const g_SaveMenuParts[5];
@@ -50,7 +49,7 @@ void SaveMenu_Draw(SaveMenu *menu)
                 c.r = 0xD;
                 c.g = 0x30;
                 c.b = 0x48;
-                Layout_SetPartColorNamed(&menu->layout, name, c.V());
+                Layout_SetPartColorNamed(&menu->layout, name, V(&c));
             }
             break;
         }
@@ -64,7 +63,7 @@ void SaveMenu_Draw(SaveMenu *menu)
                 c.r = 0xD;
                 c.g = 0x30;
                 c.b = 0x48;
-                Layout_SetPartColorNamed(&menu->layout, name, c.V());
+                Layout_SetPartColorNamed(&menu->layout, name, V(&c));
             }
             break;
         }
