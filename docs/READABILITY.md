@@ -46,7 +46,7 @@ By folder, so nobody has to look up addresses. The two halves add up to 6,361 an
 
 | Folder | Main modules | Files | Functions | Alone | types | protos | raw | unnamed | short | long | Status |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| `actor` | `Actor`, `ActorAi`, `ActorAppearance`, `LookAt`, `Player` | 35 | 345 | 20 | 36 | 49 | 90 | 207 | 192 | 3 | types, flags, actor kinds and the AI script named; `LookAt`, `LookTurn`, `Angle` rewritten; 8 left alone; `Actor` and `ActorAppearance` still to be read through |
+| `actor` | `Actor`, `ActorAi`, `ActorAppearance`, `LookAt`, `Player` | 35 | 345 | 20 | 36 | 49 | 90 | 207 | 192 | 3 | types, flags, actor kinds and the AI script named; `LookAt`, `LookTurn`, `Angle` rewritten; 9 left alone; `Actor` and `ActorAppearance` still to be read through |
 | `battle` | `Battle`, `BattleUnit`, `BattleHud`, `BattleActions`, `Skill` | 126 | 651 | 96 | 333 | 185 | 202 | 59 | 420 | 18 | open |
 | `chara` | `Chara`, `CharaPack`, `CharaData`, parameter tables | 39 | 221 | 19 | 72 | 15 | 124 | 40 | 43 | 1 | open |
 | `dungeon` | `DungeonHud`, `DungeonSelect`, `Minimap`, `DayResult` | 43 | 269 | 23 | 94 | 65 | 257 | 411 | 70 | 5 | open |
