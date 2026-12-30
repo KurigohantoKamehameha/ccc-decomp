@@ -60,7 +60,8 @@ static const char *s_Battles = "";
 #define STORY_IDLE_FRAMES 120
 #define LOST_FRAMES 200000
 #define MAX_VISITS 2
-#define MAX_SAME_ANSWERS 3
+#define MAX_SAME_ANSWERS 1
+#define MAX_REPLAYS 3
 #define REMOVE_EFFECT 0x6F1E
 #define CHOICE_WAITS 10
 #define MAX_LOSSES 8
@@ -108,6 +109,7 @@ struct StoryNote {
 };
 static StoryNote s_Notes[MAX_STORY_NOTES];
 static int s_NoteCount;
+static bool s_WasAsked;
 static int s_NotesDone;
 static int s_ClearCount;
 static int s_StoryStart;
@@ -543,6 +545,10 @@ static int PlayStory(int frame)
     s_LastIdle = frame;
     ReturnToStory(frame);
     int progress = Var_Get(VAR_STORY_PROGRESS);
+    // A wrong answer can end a talk without any progress. Going on from there would play the next scene twice.
+    if (s_LastScene && s_WasAsked && progress == s_LastScene->progress && ++s_LastScene->visits <= MAX_REPLAYS)
+        s_LastScene->isPlayed = false;
+    s_WasAsked = false;
     StoryScene *next = FindNextScene();
     if (!next) {
         snprintf(text, sizeof(text), "story: over at frame %d, progress %d", frame, progress);
@@ -601,6 +607,7 @@ static void ChooseAnswer(void)
     if (s_IsOpen)
         return;
     s_IsOpen = true;
+    s_WasAsked = true;
     length = snprintf(text, sizeof(text), "test: question at %d:", Var_Get(VAR_STORY_PROGRESS));
     for (int i = 0; i < g_Choice->rowCount; i++)
         length += snprintf(text + length, sizeof(text) - length, " [%s]", g_Choice->text[i]);
