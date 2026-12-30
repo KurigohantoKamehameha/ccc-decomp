@@ -6,6 +6,7 @@
 //   --scene FRAME:NUMBER      plays one of the story scenes of the area and stops after it
 //   --story FILE              plays the scenes listed in a file (area, scene, progress) in one go, from frame --story-from
 //   --story-notes FILE        what the scenes note at each step (progress, f or v, id, value), for the steps that are left out
+//   --money N                 begins with this much money
 //   --answer N                gives the answer N (from 0) to every question, or the last one if there are fewer
 //   --servant ID:LEVEL        changes the partner on the way to an area
 //   --progress NUMBER         changes the place in the story: chapter * 1000 + scene

@@ -88,6 +88,7 @@ static int s_Progress = -1;
 static int s_Scene;
 static int s_IdleFrames;
 static int s_Answer = -1;
+static int s_Money;
 
 struct StoryScene {
     int area;
@@ -169,6 +170,8 @@ void Jump_ReadArguments(int argc, char **argv)
             s_Progress = atoi(argv[i + 1]);
         else if (!strcmp(argv[i], "--answer"))
             s_Answer = atoi(argv[i + 1]);
+        else if (!strcmp(argv[i], "--money"))
+            s_Money = atoi(argv[i + 1]);
         else if (!strcmp(argv[i], "--story"))
             ReadStory(argv[i + 1]);
         else if (!strcmp(argv[i], "--story-notes"))
@@ -635,6 +638,8 @@ int Jump_Update(int frame)
             ItemParam *item = Item_GetByIndex(i);
             Inventory_Add(item->category, item->id, GIVEN_ITEMS);
         }
+        if (s_Money > 0)
+            g_Save.money = s_Money;
         PrepareSave(s_Progress);
         GoTo(area, entry);
     }
