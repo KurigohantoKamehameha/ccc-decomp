@@ -5,6 +5,8 @@
 //   --battle FRAME            fights an enemy of the area
 //   --scene FRAME:NUMBER      plays one of the story scenes of the area and stops after it
 //   --story FILE              plays the scenes listed in a file (area, scene, progress) in one go, from frame --story-from
+//   --story-notes FILE        what the scenes note at each step (progress, f or v, id, value), for the steps that are left out
+//   --answer N                gives the answer N (from 0) to every question, or the last one if there are fewer
 //   --servant ID:LEVEL        changes the partner on the way to an area
 //   --progress NUMBER         changes the place in the story: chapter * 1000 + scene
 //   --run FRAME:PLACE         runs the area's script from a place in it, in hexadecimal
@@ -24,6 +26,7 @@ int Jump_Update(int frame);
 int Jump_IsFighting(void);
 // The story run presses nothing there, or it would talk to the nearest thing forever.
 int Jump_IsWalking(void);
+int Jump_IsNaming(void);
 #ifdef __cplusplus
 }
 #endif

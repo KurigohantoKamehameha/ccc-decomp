@@ -22,7 +22,11 @@
 #include "game/heap_funcs.h"
 #include "game/inventory_funcs.h"
 #include "game/item_funcs.h"
+#include "game/choice.h"
+#include "game/choice_funcs.h"
+#include "game/choice_globals.h"
 #include "game/item_param.h"
+#include "game/name_entry_funcs.h"
 #include "game/save.h"
 #include "game/save_funcs.h"
 #include "game/battle_funcs.h"
@@ -30,6 +34,7 @@
 #include "game/script_globals.h"
 #include "game/script_op_funcs.h"
 #include "game/var_funcs.h"
+#include "game/story_flags.h"
 #include "game/story_vars.h"
 
 #include <stdio.h>
@@ -51,9 +56,16 @@ static const char *s_Battles = "";
 #define SKILL_COUNT 530
 #define MAX_SCENES 256
 #define MAX_STORY_SCENES 1024
+#define MAX_STORY_NOTES 2048
 #define STORY_IDLE_FRAMES 120
-#define LOST_FRAMES 40000
+#define LOST_FRAMES 200000
 #define MAX_VISITS 2
+#define REMOVE_EFFECT 0x6F1E
+#define CHOICE_WAITS 10
+#define MAX_LOSSES 8
+#define NEW_GAME_AREA 71
+#define FLAG_CLEARED_SERVANT_ROUTE 0x76
+#define FLAG_CLEARED_CCC 0x77
 #define GIVEN_ITEMS 3
 #define IDLE_FRAMES 600
 // The credits are the longest command, with about seven minutes.
@@ -73,16 +85,30 @@ static int s_Enemy = -1;
 static int s_Progress = -1;
 static int s_Scene;
 static int s_IdleFrames;
+static int s_Answer = -1;
 
 struct StoryScene {
     int area;
     int scene;
     int progress;
     int visits;
+    int losses;
     bool isPlayed;
 };
 static StoryScene s_Story[MAX_STORY_SCENES];
 static int s_StoryCount;
+static StoryScene *s_LastScene;
+
+struct StoryNote {
+    int progress;
+    bool isFlag;
+    int id;
+    int value;
+};
+static StoryNote s_Notes[MAX_STORY_NOTES];
+static int s_NoteCount;
+static int s_NotesDone;
+static int s_ClearCount;
 static int s_StoryStart;
 static bool s_IsStoryOver;
 
@@ -94,6 +120,21 @@ static void ReadStory(const char *path)
         if (fscanf(file, "%d %d %d", &next->area, &next->scene, &next->progress) != 3)
             break;
         s_StoryCount++;
+    }
+    if (file)
+        fclose(file);
+}
+
+static void ReadNotes(const char *path)
+{
+    FILE *file = fopen(path, "r");
+    char kind;
+    while (file && s_NoteCount < MAX_STORY_NOTES) {
+        StoryNote *next = &s_Notes[s_NoteCount];
+        if (fscanf(file, "%d %c %d %d", &next->progress, &kind, &next->id, &next->value) != 4)
+            break;
+        next->isFlag = kind == 'f';
+        s_NoteCount++;
     }
     if (file)
         fclose(file);
@@ -123,8 +164,12 @@ void Jump_ReadArguments(int argc, char **argv)
             s_Enemy = atoi(argv[i + 1]);
         else if (!strcmp(argv[i], "--progress"))
             s_Progress = atoi(argv[i + 1]);
+        else if (!strcmp(argv[i], "--answer"))
+            s_Answer = atoi(argv[i + 1]);
         else if (!strcmp(argv[i], "--story"))
             ReadStory(argv[i + 1]);
+        else if (!strcmp(argv[i], "--story-notes"))
+            ReadNotes(argv[i + 1]);
         else if (!strcmp(argv[i], "--story-from"))
             s_StoryStart = atoi(argv[i + 1]);
         else if (!strcmp(argv[i], "--scene"))
@@ -148,12 +193,22 @@ static const char *Next(const char *at)
     return at ? at + 1 : 0;
 }
 
+// Some scenes first take the effects off a character whom they are about to replace.
+static int FindCleanup(const int *words, int start)
+{
+    for (int i = start - 1; i >= 0 && i > start - 10; i--) {
+        if (words[i] == REMOVE_EFFECT)
+            return FindCleanup(words, i);
+    }
+    return start;
+}
+
 // The scripts prepare a scene with a few commands, which begin with number 0 of the save commands.
 static int FindStart(const int *words, int scene)
 {
     for (int i = scene; i >= 0 && i > scene - 40; i--) {
         if ((unsigned int)words[i] <= 0xFF && (void *)g_ScriptOpGroups[words[i]] == (void *)ScriptOp_Save)
-            return i;
+            return FindCleanup(words, i);
     }
     return scene;
 }
@@ -206,6 +261,12 @@ static bool IsStuck(int frame)
     snprintf(text, sizeof(text), "test: stuck at %X: %X %X %X %X", (int)((char *)command - event->script.base), command[0],
         command[1], command[2], command[3]);
     Platform_Log(text);
+    Actor *actor;
+    for (int i = 0; (actor = Actor_GetAt(i)) != 0; i++) {
+        snprintf(text, sizeof(text), "test: character %d: flags %X, state %X, motion %X, moving %d", actor->id, actor->flags,
+            actor->stateFlags, actor->motionSet ? actor->motionSet->flags : 0, actor->moving);
+        Platform_Log(text);
+    }
     return true;
 }
 
@@ -370,6 +431,80 @@ static void LogBattle(int frame)
     s_WasOpen = battle != 0;
 }
 
+// The scenes note who has joined and what is open. A run that leaves steps of the story out has to make up for that.
+static void AddNotes(int progress)
+{
+    if (progress < s_NotesDone)
+        s_NotesDone = 0;
+    for (int i = 0; i < s_NoteCount; i++) {
+        const StoryNote *note = &s_Notes[i];
+        if (note->progress < s_NotesDone || note->progress >= progress)
+            continue;
+        if (note->isFlag)
+            Flag_Set(note->id, note->value);
+        else
+            Var_Set(note->id, note->value);
+    }
+    s_NotesDone = progress;
+}
+
+static void SetProgress(int progress)
+{
+    AddNotes(progress);
+    Var_Set(VAR_STORY_PROGRESS, progress);
+    Var_Set(VAR_CHAPTER, progress / 1000);
+}
+
+static void PrepareSave(int progress)
+{
+    if (progress >= 0)
+        SetProgress(progress);
+    Var_Set(VAR_SHINJI_COSTUME, 0);
+    if (progress >= LATE_PROGRESS)
+        Var_Set(VAR_RIN_COSTUME, 0);
+    if (s_Servant) {
+        g_Save.servantLevel = s_ServantLevel;
+        Save_SetServant(s_Servant);
+        Var_Set(VAR_SERVANT_ID, s_Servant);
+        g_Save.servantCostume = g_Save.chosenServantCostume = progress >= ENDING_PROGRESS ? ENDING_COSTUME : 0;
+        Var_Set(VAR_SERVANT_COSTUME, g_Save.servantCostume);
+    }
+    for (const char *flag = s_Flags; flag && *flag; flag = Next(flag)) {
+        int id, value;
+        if (sscanf(flag, "%x:%x", (unsigned int *)&id, (unsigned int *)&value) == 2)
+            Flag_Set(id, value);
+    }
+}
+
+// A finished game starts New Game+, which is played through as well.
+static void StartAgain(int frame)
+{
+    char text[120];
+    snprintf(text, sizeof(text), "story: cleared, time %d, frame %d, flags %d %d %d, money %d", g_Save.clearCount, frame,
+        Flag_Get(FLAG_GAME_CLEARED), Flag_Get(FLAG_CLEARED_SERVANT_ROUTE), Flag_Get(FLAG_CLEARED_CCC), g_Save.money);
+    Platform_Log(text);
+    s_ClearCount = g_Save.clearCount;
+    s_LastScene = 0;
+    for (int i = 0; i < s_StoryCount; i++) {
+        s_Story[i].isPlayed = false;
+        s_Story[i].visits = s_Story[i].losses = 0;
+    }
+}
+
+// A Game Over loads an older save. The run then goes back to the scene it lost, up to MAX_LOSSES times.
+static void ReturnToStory(int frame)
+{
+    char text[80];
+    if (!s_LastScene || Var_Get(VAR_STORY_PROGRESS) >= s_LastScene->progress)
+        return;
+    s_LastScene->isPlayed = ++s_LastScene->losses >= MAX_LOSSES;
+    snprintf(text, sizeof(text), "story: back to %d at frame %d", s_LastScene->progress, frame);
+    Platform_Log(text);
+    s_NotesDone = 0;
+    PrepareSave(s_LastScene->progress);
+    s_LastScene = 0;
+}
+
 static StoryScene *FindNextScene(void)
 {
     int progress = Var_Get(VAR_STORY_PROGRESS);
@@ -386,6 +521,12 @@ static int PlayStory(int frame)
     static int s_LastIdle;
     char text[120];
     FieldScene *field = (FieldScene *)Field_Get();
+    if (g_Save.clearCount > s_ClearCount && field && field->areaId == NEW_GAME_AREA)
+        StartAgain(frame);
+    if (IsStuck(frame)) {
+        s_IsStoryOver = true;
+        return 0;
+    }
     if (!field || field->state != FIELD_STATE_RUNNING || Event_Get() || Battle_Get()) {
         s_IdleFrames = 0;
         if (frame - s_LastIdle < LOST_FRAMES)
@@ -400,6 +541,7 @@ static int PlayStory(int frame)
         return 1;
     s_IdleFrames = 0;
     s_LastIdle = frame;
+    ReturnToStory(frame);
     int progress = Var_Get(VAR_STORY_PROGRESS);
     StoryScene *next = FindNextScene();
     if (!next) {
@@ -414,21 +556,20 @@ static int PlayStory(int frame)
         snprintf(text, sizeof(text), "story: %d, to area %d for %d", progress, next->area, next->progress);
         Platform_Log(text);
         if (next->progress != progress) {
-            Var_Set(VAR_STORY_PROGRESS, next->progress);
-            Var_Set(VAR_CHAPTER, next->progress / 1000);
+            SetProgress(next->progress);
         }
         GoTo(next->area, 0);
         return 1;
     }
     next->isPlayed = true;
+    s_LastScene = next;
     s_SceneCount = 0;
     FindScenes(field);
     snprintf(text, sizeof(text), "story: %d, scene %d-%d of %d at frame %d", progress, next->area, next->scene, next->progress,
         frame);
     Platform_Log(text);
     if (next->progress != progress) {
-        Var_Set(VAR_STORY_PROGRESS, next->progress);
-        Var_Set(VAR_CHAPTER, next->progress / 1000);
+        SetProgress(next->progress);
     }
     if (next->scene < s_SceneCount) {
         ShowCast();
@@ -437,8 +578,33 @@ static int PlayStory(int frame)
     return 1;
 }
 
+// Keeps the cursor of a question at one answer. Logs every question once.
+static void ChooseAnswer(void)
+{
+    static bool s_IsOpen;
+    char text[600];
+    int length;
+    if (!g_Choice || !Choice_IsActive() || g_Choice->step != CHOICE_WAITS) {
+        s_IsOpen = false;
+        return;
+    }
+    if (s_Answer >= 0) {
+        g_Choice->row = s_Answer < g_Choice->rowCount ? s_Answer : g_Choice->rowCount - 1;
+        while (g_Choice->row > 0 && g_Choice->disabled[g_Choice->row])
+            g_Choice->row--;
+    }
+    if (s_IsOpen)
+        return;
+    s_IsOpen = true;
+    length = snprintf(text, sizeof(text), "test: question at %d:", Var_Get(VAR_STORY_PROGRESS));
+    for (int i = 0; i < g_Choice->rowCount; i++)
+        length += snprintf(text + length, sizeof(text) - length, " [%s]", g_Choice->text[i]);
+    Platform_Log(text);
+}
+
 int Jump_Update(int frame)
 {
+    ChooseAnswer();
     char text[80];
     const char *at;
     for (int i = 0; i <= HEAP_CRI; i++)
@@ -455,25 +621,7 @@ int Jump_Update(int frame)
             ItemParam *item = Item_GetByIndex(i);
             Inventory_Add(item->category, item->id, GIVEN_ITEMS);
         }
-        Var_Set(VAR_SHINJI_COSTUME, 0);
-        if (s_Progress >= LATE_PROGRESS)
-            Var_Set(VAR_RIN_COSTUME, 0);
-        if (s_Servant) {
-            g_Save.servantLevel = s_ServantLevel;
-            Save_SetServant(s_Servant);
-            Var_Set(VAR_SERVANT_ID, s_Servant);
-            g_Save.servantCostume = g_Save.chosenServantCostume = s_Progress >= ENDING_PROGRESS ? ENDING_COSTUME : 0;
-            Var_Set(VAR_SERVANT_COSTUME, g_Save.servantCostume);
-        }
-        if (s_Progress >= 0) {
-            Var_Set(VAR_STORY_PROGRESS, s_Progress);
-            Var_Set(VAR_CHAPTER, s_Progress / 1000);
-        }
-        for (const char *flag = s_Flags; flag && *flag; flag = Next(flag)) {
-            int id, value;
-            if (sscanf(flag, "%x:%x", (unsigned int *)&id, (unsigned int *)&value) == 2)
-                Flag_Set(id, value);
-        }
+        PrepareSave(s_Progress);
         GoTo(area, entry);
     }
     for (at = s_Battles; at && *at; at = Next(at)) {
@@ -503,4 +651,9 @@ int Jump_IsWalking(void)
 int Jump_IsFighting(void)
 {
     return Battle_Get() != 0;
+}
+
+int Jump_IsNaming(void)
+{
+    return NameEntry_IsOpen();
 }

@@ -21,6 +21,7 @@ static int s_IsSkipping;
 static int s_DrawFrom;
 #define BUTTON_UP 0x10
 #define BUTTON_DOWN 0x40
+#define BUTTON_CIRCLE 0x2000
 #define BUTTON_CROSS 0x4000
 #define BUTTON_SELECT 1
 static uint32_t s_StorySeed;
@@ -162,6 +163,9 @@ void Platform_Present(const uint32_t *pixels, int width, int height)
 // and select for a name.
 static uint32_t ChooseButton(int turn)
 {
+    static const uint32_t s_NameButtons[] = {BUTTON_SELECT, BUTTON_UP, BUTTON_CIRCLE, BUTTON_UP, BUTTON_CIRCLE};
+    if (Jump_IsNaming())
+        return s_NameButtons[turn % 5];
     uint32_t number = ((uint32_t)turn + s_StorySeed * 7919u) * 2654435761u >> 16;
     if (number % 64 == 5)
         return BUTTON_SELECT;
