@@ -11,6 +11,11 @@
 #define VOLUME_ONE 0x1000
 #define HEIGHT_FULL 0x40000000
 #define NEVER_ENDS 0x7F
+#define RELEASE_SLOWEST 29
+#define RELEASE_AT_ONCE 30
+#define RELEASE_NEVER 31
+#define SIZE_LINEAR 26
+#define SIZE_SHRINK 22
 #define ECHO_OFF (-1)
 #define ECHO_LARGE_STUDIO 3
 #define ERROR_BAD_VOICE ((int)0x80420010)
@@ -205,13 +210,26 @@ static int DecodeBlock(Voice *v)
     return 1;
 }
 
-// Speeds are stored like on the PlayStation: two bits of step and five bits of shift.
-static int64_t GetSpeed(unsigned int value, int base)
+// Speeds are stored like on the PlayStation, two bits of step and five bits of shift, but the PSP's are slower.
+static int64_t GetSpeed(unsigned int value, int size)
 {
+    int64_t speed;
     value &= 0x7F;
     if (value == NEVER_ENDS)
         return 0;
-    return ((int64_t)(base - (int)(value & 3)) << 26 >> (value >> 2)) | 1;
+    speed = (int64_t)(7 - (int)(value & 3)) << size >> (value >> 2);
+    return speed ? speed : 1;
+}
+
+static int64_t GetReleaseSpeed(unsigned int value, int shrinks)
+{
+    if (value == RELEASE_NEVER)
+        return 0;
+    if (shrinks)
+        return (int64_t)HEIGHT_FULL / 2 >> value | 1;
+    if (value == RELEASE_AT_ONCE)
+        return HEIGHT_FULL;
+    return value == RELEASE_SLOWEST ? 1 : (int64_t)HEIGHT_FULL / 4 >> value;
 }
 
 static int64_t Shrink(int64_t height, int64_t speed)
@@ -221,12 +239,11 @@ static int64_t Shrink(int64_t height, int64_t speed)
 
 static void MoveEnvelope(Voice *v)
 {
-    unsigned int release = v->envelope2 & 31;
     int64_t floor;
     int64_t speed;
     switch (v->phase) {
     case PHASE_ATTACK:
-        speed = GetSpeed(v->envelope >> 8, 7);
+        speed = GetSpeed(v->envelope >> 8, SIZE_LINEAR);
         if (v->envelope & 0x8000 && v->height > HEIGHT_FULL / 4 * 3)
             speed /= 4;
         v->height += speed;
@@ -246,25 +263,23 @@ static void MoveEnvelope(Voice *v)
     case PHASE_SUSTAIN:
         switch (v->envelope2 >> 14 & 3) {
         case 0:
-            v->height += GetSpeed(v->envelope2 >> 6, 7);
+            v->height += GetSpeed(v->envelope2 >> 6, SIZE_LINEAR);
             break;
         case 1:
-            v->height -= GetSpeed(v->envelope2 >> 6, 8);
+            v->height -= GetSpeed(v->envelope2 >> 6, SIZE_LINEAR);
             break;
         case 2:
-            speed = GetSpeed(v->envelope2 >> 6, 7);
+            speed = GetSpeed(v->envelope2 >> 6, SIZE_LINEAR);
             v->height += v->height > HEIGHT_FULL / 4 * 3 ? speed / 4 : speed;
             break;
         default:
-            v->height = Shrink(v->height, GetSpeed(v->envelope2 >> 6, 8));
+            v->height = Shrink(v->height, GetSpeed(v->envelope2 >> 6, SIZE_SHRINK));
             break;
         }
         break;
     case PHASE_RELEASE:
-        if (release != 31) {
-            speed = (int64_t)HEIGHT_FULL / 2 >> release;
-            v->height = v->envelope2 & 32 ? Shrink(v->height, speed) : v->height - speed;
-        }
+        speed = GetReleaseSpeed(v->envelope2 & 31, v->envelope2 & 32);
+        v->height = v->envelope2 & 32 ? Shrink(v->height, speed) : v->height - speed;
         break;
     default:
         break;

@@ -13,7 +13,13 @@
 #define TAP_FRAMES 3
 #define SAMPLE_RATE 44100
 #define SOUND_FRAME 4
-#define MOST_QUEUED (SAMPLE_RATE * SOUND_FRAME / 5)
+// Sound that waits is sound that comes late, but the next piece only arrives with the next frame. In sample pairs.
+#define WANTED_QUEUE (SAMPLE_RATE / 25)
+#define LEAST_QUEUE (SAMPLE_RATE / 200)
+#define LONGEST_QUEUE (SAMPLE_RATE / 10)
+#define DEVICE_PIECE "512"
+// Nobody hears a change of speed this small.
+#define MOST_SPEED_CHANGE 0.005f
 
 // The bits of a PSP button.
 enum {
@@ -103,6 +109,7 @@ int Platform_Init(int argc, char **argv)
         else if (!strcmp(argv[i], "--pictures"))
             s_PictureStep = atoi(argv[i + 1]);
     }
+    SDL_SetHint(SDL_HINT_AUDIO_DEVICE_SAMPLE_FRAMES, DEVICE_PIECE);
     if (!SDL_Init(SDL_INIT_VIDEO | SDL_INIT_GAMEPAD | SDL_INIT_AUDIO)) {
         Platform_Log(SDL_GetError());
         return 0;
@@ -347,14 +354,21 @@ void Platform_ReadPad(PlatformPad *pad)
 void Platform_WriteAudio(const int16_t *samples, int frames)
 {
     int queued;
+    float speed;
     if (!s_Audio)
         return;
-    queued = SDL_GetAudioStreamQueued(s_Audio);
-    // The clocks of sound card and computer drift apart: skip when too much waits, begin with some silence when nothing does.
-    if (queued > MOST_QUEUED)
-        return;
-    if (!queued)
-        SDL_PutAudioStreamData(s_Audio, s_Silence, sizeof(s_Silence));
+    queued = SDL_GetAudioStreamQueued(s_Audio) / SOUND_FRAME;
+    // After a pause a lot comes at once. Only its end is still of use.
+    if (queued + frames > LONGEST_QUEUE) {
+        int kept = SDL_clamp(WANTED_QUEUE - queued, 0, frames);
+        samples += (frames - kept) * 2;
+        frames = kept;
+    }
+    if (queued < LEAST_QUEUE && queued + frames < WANTED_QUEUE)
+        SDL_PutAudioStreamData(s_Audio, s_Silence, (WANTED_QUEUE - queued - frames) * SOUND_FRAME);
+    // The clocks of sound card and computer drift apart, so the sound plays a touch faster or slower to stay in step.
+    speed = (float)(queued - WANTED_QUEUE) / WANTED_QUEUE * MOST_SPEED_CHANGE;
+    SDL_SetAudioStreamFrequencyRatio(s_Audio, 1 + SDL_clamp(speed, -MOST_SPEED_CHANGE, MOST_SPEED_CHANGE));
     SDL_PutAudioStreamData(s_Audio, samples, frames * SOUND_FRAME);
 }
 
