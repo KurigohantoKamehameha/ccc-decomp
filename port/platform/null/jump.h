@@ -4,6 +4,7 @@
 //   --area FRAME:AREA:ENTRY   goes to an area
 //   --battle FRAME            fights an enemy of the area
 //   --scene FRAME:NUMBER      plays one of the story scenes of the area and stops after it
+//   --story FILE              plays the scenes listed in a file (area, scene, progress) in one go, from frame --story-from
 //   --servant ID:LEVEL        changes the partner on the way to an area
 //   --progress NUMBER         changes the place in the story: chapter * 1000 + scene
 //   --run FRAME:PLACE         runs the area's script from a place in it, in hexadecimal
@@ -21,6 +22,8 @@ void Jump_ReadArguments(int argc, char **argv);
 // Returns 0 when there is nothing left to do.
 int Jump_Update(int frame);
 int Jump_IsFighting(void);
+// The story run presses nothing there, or it would talk to the nearest thing forever.
+int Jump_IsWalking(void);
 #ifdef __cplusplus
 }
 #endif

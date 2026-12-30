@@ -159,7 +159,7 @@ void Platform_ReadPad(PlatformPad *pad)
 {
     const char *at = s_Presses;
     pad->buttons = 0;
-    if (s_RepeatStep && s_Frame >= s_RepeatFrom && (!s_RepeatEnd || s_Frame < s_RepeatEnd) &&
+    if (s_RepeatStep && !Jump_IsWalking() && s_Frame >= s_RepeatFrom && (!s_RepeatEnd || s_Frame < s_RepeatEnd) &&
         s_Frame % s_RepeatStep < PRESS_LENGTH)
         pad->buttons = Jump_IsFighting() && s_Frame / s_RepeatStep % 2 ? BUTTON_UP : s_RepeatButton;
     while (*at) {

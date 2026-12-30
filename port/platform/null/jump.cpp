@@ -50,6 +50,9 @@ static const char *s_Battles = "";
 #define SKILL_SLOTS 12
 #define SKILL_COUNT 530
 #define MAX_SCENES 256
+#define MAX_STORY_SCENES 1024
+#define STORY_IDLE_FRAMES 120
+#define LOST_FRAMES 40000
 #define GIVEN_ITEMS 3
 #define IDLE_FRAMES 600
 // The credits are the longest command, with about seven minutes.
@@ -69,6 +72,30 @@ static int s_Enemy = -1;
 static int s_Progress = -1;
 static int s_Scene;
 static int s_IdleFrames;
+
+struct StoryScene {
+    int area;
+    int scene;
+    int progress;
+    bool isPlayed;
+};
+static StoryScene s_Story[MAX_STORY_SCENES];
+static int s_StoryCount;
+static int s_StoryStart;
+static bool s_IsStoryOver;
+
+static void ReadStory(const char *path)
+{
+    FILE *file = fopen(path, "r");
+    while (file && s_StoryCount < MAX_STORY_SCENES) {
+        StoryScene *next = &s_Story[s_StoryCount];
+        if (fscanf(file, "%d %d %d", &next->area, &next->scene, &next->progress) != 3)
+            break;
+        s_StoryCount++;
+    }
+    if (file)
+        fclose(file);
+}
 
 void Jump_ReadArguments(int argc, char **argv)
 {
@@ -94,6 +121,10 @@ void Jump_ReadArguments(int argc, char **argv)
             s_Enemy = atoi(argv[i + 1]);
         else if (!strcmp(argv[i], "--progress"))
             s_Progress = atoi(argv[i + 1]);
+        else if (!strcmp(argv[i], "--story"))
+            ReadStory(argv[i + 1]);
+        else if (!strcmp(argv[i], "--story-from"))
+            s_StoryStart = atoi(argv[i + 1]);
         else if (!strcmp(argv[i], "--scene"))
             sscanf(argv[i + 1], "%d:%d", &s_SceneStart, &s_Scene);
     }
@@ -337,6 +368,71 @@ static void LogBattle(int frame)
     s_WasOpen = battle != 0;
 }
 
+static StoryScene *FindNextScene(void)
+{
+    int progress = Var_Get(VAR_STORY_PROGRESS);
+    for (int i = 0; i < s_StoryCount; i++) {
+        if (!s_Story[i].isPlayed && s_Story[i].progress >= progress)
+            return &s_Story[i];
+    }
+    return 0;
+}
+
+// Plays the story in one go. What a scene leaves behind stays, only the ways between the places are left out.
+static int PlayStory(int frame)
+{
+    static int s_LastIdle;
+    char text[120];
+    FieldScene *field = (FieldScene *)Field_Get();
+    if (!field || field->state != FIELD_STATE_RUNNING || Event_Get() || Battle_Get()) {
+        s_IdleFrames = 0;
+        if (frame - s_LastIdle < LOST_FRAMES)
+            return 1;
+        snprintf(text, sizeof(text), "story: lost at frame %d, area %d, state %d, event %d, battle %d", frame,
+            field ? field->areaId : -1, field ? field->state : -1, Event_Get() != 0, Battle_Get() != 0);
+        Platform_Log(text);
+        s_IsStoryOver = true;
+        return 0;
+    }
+    if (++s_IdleFrames < STORY_IDLE_FRAMES)
+        return 1;
+    s_IdleFrames = 0;
+    s_LastIdle = frame;
+    int progress = Var_Get(VAR_STORY_PROGRESS);
+    StoryScene *next = FindNextScene();
+    if (!next) {
+        snprintf(text, sizeof(text), "story: over at frame %d, progress %d", frame, progress);
+        Platform_Log(text);
+        s_IsStoryOver = true;
+        return 0;
+    }
+    if (field->areaId != next->area) {
+        snprintf(text, sizeof(text), "story: %d, to area %d for %d", progress, next->area, next->progress);
+        Platform_Log(text);
+        if (next->progress != progress) {
+            Var_Set(VAR_STORY_PROGRESS, next->progress);
+            Var_Set(VAR_CHAPTER, next->progress / 1000);
+        }
+        GoTo(next->area, 0);
+        return 1;
+    }
+    next->isPlayed = true;
+    s_SceneCount = 0;
+    FindScenes(field);
+    snprintf(text, sizeof(text), "story: %d, scene %d-%d of %d at frame %d", progress, next->area, next->scene, next->progress,
+        frame);
+    Platform_Log(text);
+    if (next->progress != progress) {
+        Var_Set(VAR_STORY_PROGRESS, next->progress);
+        Var_Set(VAR_CHAPTER, next->progress / 1000);
+    }
+    if (next->scene < s_SceneCount) {
+        ShowCast();
+        Script_PrepareSubAt(&field->script, FREE_SCRIPT, s_Scenes[next->scene]);
+    }
+    return 1;
+}
+
 int Jump_Update(int frame)
 {
     char text[80];
@@ -388,7 +484,16 @@ int Jump_Update(int frame)
             enemy->battleEnemyId = s_Enemy;
         Field_StartBattle((int)player, (int)enemy, s_Enemy >= 0 ? BATTLE_UNLOCKS_HOUGU : 0, 0, 0.0f);
     }
+    if (s_StoryStart && frame >= s_StoryStart)
+        return s_IsStoryOver ? 0 : PlayStory(frame);
     return !s_SceneStart || frame < s_SceneStart || PlayScene(frame);
+}
+
+int Jump_IsWalking(void)
+{
+    FieldScene *field = (FieldScene *)Field_Get();
+    return s_StoryStart && field && field->state == FIELD_STATE_RUNNING && !Event_Get() && !Battle_Get() && !Event_IsActive() &&
+        !g_GameState.pauseMode;
 }
 
 int Jump_IsFighting(void)
