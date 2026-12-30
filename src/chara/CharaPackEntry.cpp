@@ -1,3 +1,4 @@
+#include "game/actor_flags.h"
 #include "game/chara_pack_entry.h"
 #include "game/actor_funcs.h"
 #include "game/actor_kinds.h"
@@ -108,18 +109,18 @@ void CharaPackEntry_SetAlias(CharaPackInfo *info, const char *alias)
 {
     strcpy(info->alias, alias);
     if (info->obj)
-        strcpy(((Actor *)info->obj)->name, info->alias);
+        strcpy(info->obj->name, info->alias);
 }
 
 void CharaPackEntry_SaveTransform(CharaPackInfo *info)
 {
     if (info->obj) {
         Vec3W copy;
-        Vec3W *vector = (Vec3W *)Actor_BackupPos((Actor *)info->obj);
+        Vec3W *vector = (Vec3W *)Actor_BackupPos(info->obj);
         if (vector)
             copy = *vector;
         *(Vec3W *)&info->position = copy;
-        vector = (Vec3W *)Actor_GetRotation((Actor *)info->obj);
+        vector = (Vec3W *)Actor_GetRotation(info->obj);
         if (vector)
             copy = *vector;
         *(Vec3W *)&info->rotation = copy;
@@ -133,34 +134,34 @@ typedef struct Link {
 
 void CharaPackEntry_SetupNpc(CharaPackInfo *info)
 {
-    if ((Actor *)info->obj) {
+    if (info->obj) {
         Link *link;
-        ((Actor *)info->obj)->flags |= 0x800140;
+        info->obj->flags |= (ACTOR_USES_AI | ACTOR_NO_FIELD_COLLISION | ACTOR_IMMOVABLE);
         if (g_GameState.flags & GAME_DUNGEON) {
-            ((Actor *)info->obj)->flags &= ~0x100;
-            if (CharaId_IsNpc(((Actor *)info->obj)->id))
-                ((Actor *)info->obj)->flags |= 0x10000000;
+            info->obj->flags &= ~ACTOR_NO_FIELD_COLLISION;
+            if (CharaId_IsNpc(info->obj->id))
+                info->obj->flags |= 0x10000000;
         }
-        if (((Actor *)info->obj)->id == 2)
-            ((Actor *)info->obj)->flags &= ~0x100;
-        if (((Actor *)info->obj)->linkId != -1) {
-            link = (Link *)AreaShape_FindById(((Actor *)info->obj)->linkId);
+        if (info->obj->id == 2)
+            info->obj->flags &= ~ACTOR_NO_FIELD_COLLISION;
+        if (info->obj->linkId != -1) {
+            link = (Link *)AreaShape_FindById(info->obj->linkId);
             if (link)
-                link->actor = ((Actor *)info->obj);
+                link->actor = info->obj;
         }
-        void *slot = (void *)Chara_GetSlot(info->secondaryId);
-        memcpy(info->name, slot, 0x20);
+        const char *name = Chara_GetName(info->secondaryId);
+        memcpy(info->name, name, 0x20);
         if (info->positionDirty)
-            Actor_SetPosVec((Actor *)info->obj, &info->position);
+            Actor_SetPosVec(info->obj, &info->position);
         if (info->rotationDirty)
-            Actor_SetRotationVec((Actor *)info->obj, &info->rotation);
+            Actor_SetRotationVec(info->obj, &info->rotation);
         if (strlen(info->alias))
-            strcpy(((Actor *)info->obj)->name, info->alias);
+            strcpy(info->obj->name, info->alias);
         if (info->battleEnemyId != -1)
-            ((Actor *)info->obj)->battleEnemyId = info->battleEnemyId;
+            info->obj->battleEnemyId = info->battleEnemyId;
         if (info->scriptMarker != -1)
-            ((Actor *)info->obj)->scriptMarker = info->scriptMarker;
-        Actor_ResetAi((Actor *)info->obj);
+            info->obj->scriptMarker = info->scriptMarker;
+        Actor_ResetAi(info->obj);
     }
 }
 
@@ -245,9 +246,8 @@ struct Eq;
 
 void CharaPackEntry_SetupServant(CharaPackInfo *info)
 {
-    if ((((GameState *)&g_GameState)->flags & GAME_DUNGEON) ||
-        Area_UsesDungeonPaks(((GameState *)&g_GameState)->area)) {
-        if ((Actor *)info->obj) {
+    if ((g_GameState.flags & GAME_DUNGEON) || Area_UsesDungeonPaks(g_GameState.area)) {
+        if (info->obj) {
             Actor *actor = 0;
             if (info->role == 1)
                 actor = Actor_FindByKind(ACTOR_KIND_PLAYER);
@@ -256,68 +256,67 @@ void CharaPackEntry_SetupServant(CharaPackInfo *info)
             if (actor) {
                 Vec3WA p;
                 float yaw = Actor_GetYaw(actor);
-                if (info->role == 1 && (((GameState *)&g_GameState)->flags & GAME_RESUME_POSITION) &&
-                    g_HasResumePoint) {
+                if (info->role == 1 && (g_GameState.flags & GAME_RESUME_POSITION) && g_HasResumePoint) {
                     p.x = g_ResumePosX;
-                    p.y = D_08B29654;
+                    p.y = g_PartnerResumeY;
                     p.z = g_ResumePosZ;
                     g_HasResumePoint = 0;
-                    ((GameState *)&g_GameState)->flags &= ~GAME_RESUME_POSITION;
+                    g_GameState.flags &= ~GAME_RESUME_POSITION;
                 } else {
                     Actor_GetPos(actor, &p);
                     p.x -= sinf(yaw) * 1.5f;
                     p.z -= cosf(yaw) * 1.5f;
                 }
-                ((Actor *)info->obj)->leader = actor;
-                actor->partner = ((Actor *)info->obj);
-                Actor_SetPosVec((Actor *)info->obj, &p);
-                Actor_SetRotY((Actor *)info->obj, yaw);
-                ((Actor *)info->obj)->flags |= 0x10000;
-                ((Actor *)info->obj)->footprintDelay = 4;
+                info->obj->leader = actor;
+                actor->partner = info->obj;
+                Actor_SetPosVec(info->obj, &p);
+                Actor_SetRotY(info->obj, yaw);
+                info->obj->flags |= ACTOR_IS_PARTNER;
+                info->obj->footprintDelay = 4;
             }
         }
-        memcpy(info->name, Chara_GetSlot(info->secondaryId), 0x20);
+        memcpy(info->name, Chara_GetName(info->secondaryId), 0x20);
         if (info->positionDirty)
-            Actor_SetPosVec((Actor *)info->obj, (Vec3W *)&info->position);
-        if (((GameState *)&g_GameState)->flags & GAME_DUNGEON)
-            Chara_FillMp((Actor *)info->obj, 1, 0);
+            Actor_SetPosVec(info->obj, (Vec3W *)&info->position);
+        if (g_GameState.flags & GAME_DUNGEON)
+            Chara_FillMp(info->obj, 1, 0);
         else
-            Chara_FillMp((Actor *)info->obj, 0, 0);
-        if (((Actor *)info->obj)->id == CHARA_ELIZABETH_PARTNER) {
-            ((Actor *)info->obj)->charaId = 0x40;
-            Chara_InitParams((Actor *)info->obj, 1, ((Eq *)((Actor *)info->obj)->data), 1);
-            Chara_RecalcMaxMp((Actor *)info->obj, 0);
-            Chara_FillMp((Actor *)info->obj, 1, 0);
+            Chara_FillMp(info->obj, 0, 0);
+        if (info->obj->id == CHARA_ELIZABETH_PARTNER) {
+            info->obj->charaId = 0x40;
+            Chara_InitParams(info->obj, 1, ((Eq *)info->obj->data), 1);
+            Chara_RecalcMaxMp(info->obj, 0);
+            Chara_FillMp(info->obj, 1, 0);
         }
-        ((Actor *)info->obj)->flags |= 0x801000;
-        Actor_ResetAi((Actor *)info->obj);
+        info->obj->flags |= (ACTOR_USES_AI | ACTOR_ALWAYS_ACTIVE);
+        Actor_ResetAi(info->obj);
     } else {
-        if (((GameState *)&g_GameState)->area == 0x20 || ((GameState *)&g_GameState)->area == 0x21) {
-            if ((Actor *)info->obj) {
+        if (g_GameState.area == 0x20 || g_GameState.area == 0x21) {
+            if (info->obj) {
                 Actor *actor = 0;
                 if (info->role == 1)
                     actor = Actor_FindByKind(ACTOR_KIND_PLAYER);
                 if (actor) {
-                    ((Actor *)info->obj)->leader = actor;
-                    actor->partner = ((Actor *)info->obj);
-                    ((Actor *)info->obj)->flags |= 0x10000;
-                    ((Actor *)info->obj)->footprintDelay = 4;
+                    info->obj->leader = actor;
+                    actor->partner = info->obj;
+                    info->obj->flags |= ACTOR_IS_PARTNER;
+                    info->obj->footprintDelay = 4;
                 }
-                Chara_FillMp((Actor *)info->obj, 0, 0);
-                ((Actor *)info->obj)->flags |= 0x801000;
+                Chara_FillMp(info->obj, 0, 0);
+                info->obj->flags |= (ACTOR_USES_AI | ACTOR_ALWAYS_ACTIVE);
             }
         } else {
-            void *q = (void *)Chara_GetSlot(info->secondaryId);
-            Chara_FillMp((Actor *)info->obj, 0, 0);
-            if (q)
-                Actor_ShowByName((const char *)q, 0);
+            const char *name = Chara_GetName(info->secondaryId);
+            Chara_FillMp(info->obj, 0, 0);
+            if (name)
+                Actor_ShowByName(name, 0);
         }
-        memcpy(info->name, Chara_GetSlot(info->secondaryId), 0x20);
+        memcpy(info->name, Chara_GetName(info->secondaryId), 0x20);
         if (info->positionDirty)
-            Actor_SetPosVec((Actor *)info->obj, (Vec3W *)&info->position);
+            Actor_SetPosVec(info->obj, (Vec3W *)&info->position);
         if (info->rotationDirty)
-            Actor_SetRotationVec((Actor *)info->obj, (Vec3W *)&info->rotation);
-        ((GameState *)&g_GameState)->flags &= ~GAME_RESUME_POSITION;
+            Actor_SetRotationVec(info->obj, (Vec3W *)&info->rotation);
+        g_GameState.flags &= ~GAME_RESUME_POSITION;
     }
 }
 
@@ -346,17 +345,17 @@ void CharaPackEntry_CreateActor(CharaPackInfo *info)
     info->state = 3;
 }
 
-inline const Actor *Slot(CharaPackInfo *info)
+inline const char *GetName(CharaPackInfo *info)
 {
-    return Chara_GetSlot(info->secondaryId);
+    return Chara_GetName(info->secondaryId);
 }
 
 void CharaPackEntry_SetupMaster(CharaPackInfo *info)
 {
     void *m = (void *)BgField_GetDesign();
-    ((Actor *)info->obj)->flags |= 0x5000;
+    info->obj->flags |= (ACTOR_ALWAYS_ACTIVE | ACTOR_IS_MASTER);
     if (info->role == 2)
-        ((Actor *)info->obj)->flags |= 0x800000;
+        info->obj->flags |= ACTOR_USES_AI;
     if (info->role == 0 && ((*(int *)&g_GameState.flags) & GAME_RESUME_POSITION)) {
         Pos3W p;
         float x = g_Save.resumeX, y = g_Save.resumeY;
@@ -365,49 +364,49 @@ void CharaPackEntry_SetupMaster(CharaPackInfo *info)
         float z = g_Save.resumeZ;
         pPtr->y = y;
         p.z = z;
-        Actor_SetPosVec((Actor *)info->obj, pPtr);
-        Actor_SetRotY((Actor *)info->obj, g_Save.resumeYaw);
+        Actor_SetPosVec(info->obj, pPtr);
+        Actor_SetRotY(info->obj, g_Save.resumeYaw);
     } else if (m) {
         int id = g_GameState.entryPoint;
         if (info->spawn != -1)
             id = info->spawn;
         DesignMarker *marker = (DesignMarker *)DesignData_FindStartMarker((DesignData *)m, id);
         if (marker) {
-            Actor_SetPosVec((Actor *)info->obj, marker);
-            Actor_SetRotY((Actor *)info->obj, marker->rotation.y);
+            Actor_SetPosVec(info->obj, marker);
+            Actor_SetRotY(info->obj, marker->rotation.y);
         } else {
             Pos3W z(0, 0, 0);
-            Actor_SetPosVec((Actor *)info->obj, &z);
-            Actor_SetRotY((Actor *)info->obj, 0);
+            Actor_SetPosVec(info->obj, &z);
+            Actor_SetRotY(info->obj, 0);
         }
     }
-    const void *src = Slot(info);
+    const void *src = GetName(info);
     memcpy(info->name, src, 0x20);
     if (info->positionDirty)
-        Actor_SetPosVec((Actor *)info->obj, (Vec3W *)&info->position);
+        Actor_SetPosVec(info->obj, (Vec3W *)&info->position);
     if (info->rotationDirty)
-        Actor_SetRotationVec((Actor *)info->obj, (Vec3W *)&info->rotation);
+        Actor_SetRotationVec(info->obj, (Vec3W *)&info->rotation);
     if (info->role == 0) {
         Actor *actor = Actor_FindByKind(ACTOR_KIND_SERVANT);
         if (actor) {
-            actor->leader = ((Actor *)info->obj);
-            ((Actor *)info->obj)->partner = actor;
+            actor->leader = info->obj;
+            info->obj->partner = actor;
             actor->flags |= ACTOR_IS_PARTNER;
         }
     } else if (info->role == 2) {
         Actor *actor = Actor_FindByKind(ACTOR_KIND_RIVAL_SERVANT);
         if (actor) {
-            actor->leader = ((Actor *)info->obj);
-            ((Actor *)info->obj)->partner = actor;
+            actor->leader = info->obj;
+            info->obj->partner = actor;
             actor->flags |= ACTOR_IS_PARTNER;
         }
     }
-    Actor_SyncLookAt((Actor *)info->obj);
-    ((Actor *)info->obj)->footprintDelay = 4;
+    Actor_SyncLookAt(info->obj);
+    info->obj->footprintDelay = 4;
     if ((*(int *)&g_GameState.flags) & GAME_DUNGEON) {
         Pos3W p;
-        Actor_GetPos((Actor *)info->obj, &p);
+        Actor_GetPos(info->obj, &p);
         BgField_UpdateCurrentVisibility(&p);
     }
-    Actor_ResetAi((Actor *)info->obj);
+    Actor_ResetAi(info->obj);
 }

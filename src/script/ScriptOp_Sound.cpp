@@ -150,7 +150,7 @@ FORCE_INLINE void FadeStreamVolume(Script *script, int *&a, int *&b, int *&c)
 
 FORCE_INLINE void StopAllSe(Script *script)
 {
-    Sound_StopStream(g_Sound);
+    Sound_StopEffects(g_Sound);
     script->pc += 1;
 }
 

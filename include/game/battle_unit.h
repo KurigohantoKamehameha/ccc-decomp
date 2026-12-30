@@ -14,6 +14,40 @@
 #define UNIT_LIST(type, name) int name
 #endif
 
+enum UnitCond {
+    UNIT_COND_HIT = 0x1,
+    UNIT_COND_CRITICAL_HIT = 0x2,
+    UNIT_COND_CHAINED = 0x4,
+    UNIT_COND_ACTION_LANDS = 0x10,
+    UNIT_COND_CRITICAL_PENDING = 0x40,
+    UNIT_COND_FOE_GUARDS = 0x80
+};
+
+enum HitFlag {
+    HIT_SHIELDED = 0x1,
+    HIT_BREAKS_GUARD = 0x2,
+    HIT_CRITICAL = 0x4,
+    HIT_ADDS_AILMENT = 0x20,
+    HIT_STUNS = 0x400,
+    HIT_ADDS_STATUS = 0x800,
+    HIT_ADDS_EFFECT = 0x1000,
+    HIT_CURES = 0x2000,
+    HIT_EFFECT_BLOCKED = 0x8000,
+    HIT_NO_EFFECT = 0x10000,
+    HIT_MP_DAMAGE = 0x20000
+};
+
+enum UnitReact {
+    UNIT_REACT_HIT = 0x1,
+    UNIT_REACT_GUARD = 0x2
+};
+
+enum AilmentFlag {
+    AILMENT_POISON = 0x4,
+    AILMENT_PARALYSIS = 0x8,
+    AILMENT_WEAKENS_ATTACK = 0x10
+};
+
 typedef struct PatternCondition {
     int a, b, c, d, e, f, g, h;
 } PatternCondition;

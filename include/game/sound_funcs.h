@@ -46,7 +46,7 @@ int Sound_StartThread(void);
 void Sound_StopAt3(int channel);
 void Sound_StopBank(Sound *sound, int bank);
 void Sound_StopNote(int id, int fadeFrames);
-void Sound_StopStream(Sound *sound);
+void Sound_StopEffects(Sound *sound);
 void Sound_StopVoice(Sound *sound, int channel, int fadeFrames);
 void Sound_StopVoiceById(int sound, int id, int fadeFrames);
 int Sound_UnloadBank(LoadedBankList *banks, int id);

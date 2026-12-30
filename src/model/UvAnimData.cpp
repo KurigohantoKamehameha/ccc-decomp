@@ -45,7 +45,7 @@ void UvAnimData_LoadFile(UvAnimData *uvAnimData, char *src)
     UvAnimData_Relocate(uvAnimData);
 }
 
-void UvAnimData_LoadFileMode4(UvAnimData *uvAnimData, char *src)
+void UvAnimData_LoadAtHeapEnd(UvAnimData *uvAnimData, char *src)
 {
     uvAnimData->data = (void *)(File_Load(src, FILE_AT_HEAP_END, 0, -1, 0, 0));
     UvAnimData_Relocate(uvAnimData);

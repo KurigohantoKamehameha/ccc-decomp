@@ -4,7 +4,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern void *g_DebugPrintHook;
+extern void *g_DebugPowerHook;
 #ifdef __cplusplus
 }
 #endif

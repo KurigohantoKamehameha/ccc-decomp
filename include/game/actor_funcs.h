@@ -240,7 +240,7 @@ void Actor_BlinkBone(Actor *actor);
 void Actor_BlinkShape(Actor *actor);
 void Actor_BlinkTexture(Actor *actor);
 void Actor_UpdateHiShape(Actor *actor, int shown);
-void Actor_UpdateMouth(Actor *actor);
+void Actor_UpdateFaceTextures(Actor *actor);
 
 void Actor_InitLookAt(Actor *actor);
 void Actor_InitLookAtNpc(Actor *actor, int mode);

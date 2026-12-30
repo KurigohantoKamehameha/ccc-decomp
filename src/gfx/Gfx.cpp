@@ -300,12 +300,12 @@ void Gfx_RotatePoint(float *x, float *y, float angle)
     *y = ny;
 }
 
-void Gfx_SetRecolorMode2(void)
+void Gfx_SetRecolorSepia(void)
 {
     g_RecolorMode = GFX_RECOLOR_SEPIA;
 }
 
-void Gfx_SetRecolorMode3(void)
+void Gfx_SetRecolorGray(void)
 {
     g_RecolorMode = GFX_RECOLOR_GRAY;
 }
@@ -771,7 +771,7 @@ void Gfx_SetNearestFilter(void)
     sceGuTexFilter(GU_NEAREST, GU_NEAREST);
 }
 
-void Gfx_SetRecolorMode1(void)
+void Gfx_SetRecolorFill(void)
 {
     g_RecolorMode = GFX_RECOLOR_FILL;
 }

@@ -175,7 +175,7 @@ void Poem_UpdateLight(Poem *poem)
         Effect *effect;
         r = Layout_GetPartColorNamed(&poem->poem, "light");
         if (r.a && (effect = EffectSystem_Create(0x2032230, 1))) {
-            effect->flags |= 0x4000;
+            effect->flags |= EFFECT_DRAWN_BACK;
             effect->updateCallback = EffectFollow_Update;
             effect->updateArg = poem;
             effect->drawCallback = EffectFollow_Init;

@@ -1,3 +1,4 @@
+#include "game/model.h"
 #include "game/mob.h"
 #include "game/gfx_funcs.h"
 #include "game/array_funcs.h"
@@ -320,7 +321,7 @@ void Actor_UpdateFade(Actor *actor)
     StepFade(actor->fade);
     if (actor->fade.state == 1) {
         actor->model.alpha = (int)(actor->fade.cur.c.a / 255.0f * (1.0f - actor->fadeStep / 5.0f) * 255.0f);
-        actor->model.flags |= 0x40;
+        actor->model.flags |= MODEL_ALPHA_SET;
         if (actor->fade.time >= actor->fade.length)
             actor->fade.state = 0;
     }
@@ -332,7 +333,7 @@ void Actor_ClearInvisible(Actor *actor)
     if (actor->stateFlags & ACTOR_STATE_INVISIBLE) {
         Actor_StartFade(actor, 0, 0xFFFFFFFF, 0);
         actor->model.alpha = 255;
-        actor->model.flags |= 0x40;
+        actor->model.flags |= MODEL_ALPHA_SET;
         actor->stateFlags &= ~ACTOR_STATE_INVISIBLE;
     }
 }
@@ -414,7 +415,7 @@ void Actor_ShowGlasses(Actor *actor, int show)
 void Actor_UpdateFace(Actor *actor)
 {
     Actor_UpdateBlink(actor);
-    Actor_UpdateMouth(actor);
+    Actor_UpdateFaceTextures(actor);
     Actor_UpdateAnimPaks(actor);
 }
 
@@ -435,7 +436,7 @@ void Actor_SetMouthTexture(Actor *actor, int current)
     actor->mouthTextures.current = current;
 }
 
-void Actor_UpdateMouth(Actor *actor)
+void Actor_UpdateFaceTextures(Actor *actor)
 {
     int eye = actor->eyeTextures.current;
     Model *model = &actor->model;
@@ -715,7 +716,7 @@ inline TexRef *GetBlinkTexture(Actor *actor, int index)
 void Actor_BlinkTexture(Actor *actor)
 {
     int shape = 0;
-    if (actor->settings->flags & 0x10) {
+    if (actor->settings->flags & ACTOR_SETTING_TEXTURE_SET) {
         switch (actor->hiMode) {
         case 0:
             switch (actor->hiStep) {
@@ -805,7 +806,7 @@ void Actor_BlinkBone(Actor *actor)
 {
     if (actor->model.motion) {
         int closed = 0;
-        if (actor->settings->flags & 0x4000) {
+        if (actor->settings->flags & ACTOR_SETTING_BLINK_BONE) {
             switch (actor->hiMode) {
             case 0:
                 switch (actor->hiStep) {
@@ -891,7 +892,7 @@ void Actor_BlinkBone(Actor *actor)
 void Actor_BlinkShape(Actor *actor)
 {
     int shape = 0;
-    if (actor->settings->flags & 0x10000) {
+    if (actor->settings->flags & ACTOR_SETTING_BLINK_SHAPE) {
         switch ((unsigned int)actor->hiMode) {
         case 0:
             switch (actor->hiStep) {
@@ -992,7 +993,7 @@ void Actor_ApplyCostumeTextures(Actor *actor)
 
 inline void Set(Actor *actor, int v)
 {
-    actor->model.flags |= 0x80;
+    actor->model.flags |= MODEL_COLOR_SET;
     actor->model.color = v;
 }
 
@@ -1017,7 +1018,7 @@ void Actor_UpdateTint(Actor *actor)
                 actor->tintMode = 0;
             if (actor->tintMode != 3) {
                 actor->model.color = 0xFF9B9B9B;
-                actor->model.flags |= 0x80;
+                actor->model.flags |= MODEL_COLOR_SET;
             } else
                 Set(actor, actor->tintTo);
         }
@@ -1087,7 +1088,7 @@ void Actor_ApplyOverlay(Actor *actor)
     int color = (b << 16) | (g << 8) | r;
     sceGuFog(near, far, color);
     sceGuEnable(7);
-    actor->model.flags |= 0x40;
+    actor->model.flags |= MODEL_ALPHA_SET;
     actor->model.alpha = (int)((float)a / 255.0f * 255.0f);
     Model_SetFog(&actor->model, near, far, color);
     Model_SetFlags(&actor->model, 0x10000);
@@ -1287,7 +1288,7 @@ void Actor_DrawShadow(Actor *actor)
 
 inline void SetColor(Actor *actor, int color)
 {
-    actor->model.flags |= 0x80;
+    actor->model.flags |= MODEL_COLOR_SET;
     actor->model.color = color;
 }
 

@@ -23,7 +23,7 @@ inline BattleUnit *UnitAt(Battle *battle, int i)
 {
     if (i < 0 || i > 3)
         return 0;
-    BattleUnit **units = ((BattleUnit **)battle->units);
+    BattleUnit **units = battle->units;
     units += i;
     return *units;
 }
@@ -210,7 +210,7 @@ FORCE_INLINE void MoveUnit(Script *script, BattleUnit *unit)
 {
     int mode = Script_Arg(script, script->pc[1]);
     int kind = Script_Arg(script, script->pc[2]);
-    BattleUnit_MoveTo((BattleUnit *)unit, mode, kind, 0, F(3), F(4), F(5));
+    BattleUnit_MoveTo(unit, mode, kind, 0, F(3), F(4), F(5));
     script->pc += 6;
 }
 
@@ -250,7 +250,7 @@ FORCE_INLINE void SetShotBlend(Script *script)
 {
     int index = script->pc[1];
     int shot = script->pc[2];
-    GameCamera *camera = (GameCamera *)g_Camera;
+    GameCamera *camera = g_Camera;
     float rate = F(3);
     if (camera)
         GameCamera_SetShotBlend(camera, index, rate, shot);
@@ -268,7 +268,7 @@ FORCE_INLINE void QueueText(Script *script, BattleUnit *unit)
 FORCE_INLINE void LoadPropPair(Script *script, BattleUnit *unit)
 {
     if (unit->actor) {
-        char *charaName = (char *)Chara_GetSlot(unit->actor->id);
+        char *charaName = (char *)Chara_GetName(unit->actor->id);
         if (charaName) {
             char modelPath[64];
             char motionPath[64];
@@ -353,7 +353,7 @@ int *ScriptOp_BattleUnit(Script *script)
     }
     case 1:
         script->pc = Script_ReadOpOperand(script, script->pc, &a);
-        BattleUnit_SetState((BattleUnit *)unit, *a, 0);
+        BattleUnit_SetState(unit, *a, 0);
         break;
     case 2:
         if (!BattleUnit_IsStateDone(unit))
@@ -688,7 +688,7 @@ int *ScriptOp_BattleUnit(Script *script)
     }
     case 151:
         script->pc = Script_ReadOpOperands2(script, script->pc, &a, &b);
-        BattleUnit_SetState((BattleUnit *)unit, *a, *b);
+        BattleUnit_SetState(unit, *a, *b);
         break;
     case 152:
         LoadPropPair(script, unit);

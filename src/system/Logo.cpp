@@ -37,7 +37,7 @@ void Logo_Close(void)
 {
     if (g_Logo == 0)
         return;
-    Sound_StopStream((Sound *)g_Sound);
+    Sound_StopEffects((Sound *)g_Sound);
     TexBank_Free(0x195);
     g_Logo->done = 1;
     g_Logo = 0;

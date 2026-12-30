@@ -8,7 +8,7 @@ typedef struct Sub1 Sub1;
 #ifdef __cplusplus
 extern "C" {
 #endif
-int DialogBox_DrawFullScreenArrow(void *script, Item *renderTask, float *x, float *y);
+int DialogBox_FindTextEnd(void *script, Item *renderTask, float *x, float *y);
 int DialogBox_DrawText(MobLayout *mobLayout, Sub1 *a1);
 int DialogBox_GetFrameLayer(void);
 int DialogBox_GetTextLayer(void);

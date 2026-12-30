@@ -1,3 +1,4 @@
+#include "game/game_flags.h"
 #include "game/day_funcs.h"
 #include "game/field_funcs.h"
 #include "game/save.h"
@@ -197,7 +198,7 @@ void Day_RequestReload(int p0)
 {
     ((Save *)&g_Save)->f7C = p0;
     ((GameState *)&g_GameState)->nextArea = -1;
-    ((GameState *)&g_GameState)->flags = (((GameState *)&g_GameState)->flags | 0x200);
+    ((GameState *)&g_GameState)->flags = (((GameState *)&g_GameState)->flags | GAME_TITLE);
 }
 }
 

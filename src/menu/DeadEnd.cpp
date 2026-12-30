@@ -32,7 +32,7 @@ extern const char s_interface_deadend_deadend_txb[1], s_interface_deadend_badend
 int DeadEnd_Open(int fadeFrames, int kind)
 {
     if (g_DeadEnd == 0) {
-        g_GameState.flags |= 0x100000;
+        g_GameState.flags |= GAME_SCREEN_OPEN;
         DeadEnd *deadEnd = 0;
         DeadEnd *memory = (DeadEnd *)Mem_New(sizeof(DeadEnd));
         if (memory) {

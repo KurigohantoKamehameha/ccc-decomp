@@ -532,7 +532,7 @@ int *ScriptOp_Field(Script *script)
         break;
     }
     case 64:
-        script->res2 = FieldTrap_IsStanOn() ? (script->res = 1) : (script->res = 0);
+        script->res2 = FieldTrap_IsStunOn() ? (script->res = 1) : (script->res = 0);
         script->pc += 1;
         break;
     case 65:

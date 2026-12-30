@@ -1,3 +1,4 @@
+#include "game/battle_param.h"
 #include "game/battle_unit.h"
 #include "game/action_funcs.h"
 #include "game/actor.h"
@@ -134,21 +135,21 @@ int BattleUnit_UpdateHouguLoad(BattleUnit *unit)
             n = 1;
         }
         if (n < 0)
-            sprintf(buf, s_chr_s_0004_mob, Chara_GetSlot(id));
+            sprintf(buf, s_chr_s_0004_mob, Chara_GetName(id));
         else
-            sprintf(buf, s_chr_s_0004_1d_mob, Chara_GetSlot(id), n);
+            sprintf(buf, s_chr_s_0004_1d_mob, Chara_GetName(id), n);
         int h = (int)MotionPak_Load(buf, 0);
         MotionSet_SetPak((unit->actor->motionSet), 3, h);
-        sprintf(buf, s_effect_battle_eb_sp_s_efp, Chara_GetSlot(id));
+        sprintf(buf, s_effect_battle_eb_sp_s_efp, Chara_GetName(id));
         void *p = (void *)(unit->houguPack = (int)ObjFile_FindDataByName(buf, 0, 0));
         if (p)
             EffectSystem_AddPack((int)p, 0, 0);
         if (unit->kind == CHARA_ARCHER || unit->kind == CHARA_ARCHER_3) {
-            sprintf(buf, s_battle_interface_s_hougu_dat, Chara_GetSlot(id));
+            sprintf(buf, s_battle_interface_s_hougu_dat, Chara_GetName(id));
             LayoutRes_Load(buf, 0x7D9, (int)1);
-            sprintf(buf, s_battle_interface_s_hougu_mob, Chara_GetSlot(id));
+            sprintf(buf, s_battle_interface_s_hougu_mob, Chara_GetName(id));
             ResTable_Add(buf, 0x7D1);
-            sprintf(buf, s_battle_interface_s_0001_txb, Chara_GetSlot(id));
+            sprintf(buf, s_battle_interface_s_0001_txb, Chara_GetName(id));
             TexBank_Load(buf, 0x1F7, 0);
             Layout_Setup((Layout *)(unit->layout), 0x7D9, 0x7D1, 0x1F7, 1, 1);
         }
@@ -610,7 +611,7 @@ void BattleUnit_StartMotionCamera(BattleUnit *unit, int arg1)
         camera->moveYaw = yaw;
         camera->moveScale = one;
         flags |= 0x20;
-        camera->flags = camera->flags | 0x20;
+        camera->flags = camera->flags | CAMERA_DIRTY;
     }
 }
 
@@ -935,7 +936,7 @@ void BattleUnit_ClearEvents(BattleUnit *action, int arg1)
 
     Battle *battle = Battle_Get();
     if (battle) {
-        battle->timeFlags &= ~1;
+        battle->timeFlags &= ~BATTLE_TIME_FROZEN;
     }
     BattleUnit_ResetWeapons(action, 1);
     if (BattleEffect_GetFieldSlot() == 3) {
@@ -2282,7 +2283,7 @@ extern void BattleUnit_ApplySupport(BattleUnit *unit, BattleUnit *battle, HitEff
             action.hp = 0;
         if (aid == 0x22) {
             unit->damageTotal += action.mp;
-            unit->hitFlags |= 0x20000;
+            unit->hitFlags |= HIT_MP_DAMAGE;
         } else
             unit->damageTotal += action.hp;
         if (!((ActionBytes *)&action)->v[0x20])
@@ -2305,7 +2306,7 @@ extern void BattleUnit_ApplySupport(BattleUnit *unit, BattleUnit *battle, HitEff
                 BattleHud_ShowRecovery(bt->hud, battle->side, -1, v, 0xC, 0, 0, 0);
             r.action = 8;
             BattleUnit_PlayHitEffect(battle);
-            unit->hitFlags |= 1;
+            unit->hitFlags |= HIT_SHIELDED;
         }
         int k = unit->side;
         if ((k == 2 && battle->side == 0) || (k == 3 && battle->side == 1)) {
@@ -2324,7 +2325,7 @@ inline void PlayVoice(int id, int ch, unsigned char z, int x, int y)
 
 inline int Slot(BattleUnit *unit)
 {
-    return (int)Chara_GetSlot(*(int *)((char *)unit + 0x18));
+    return (int)Chara_GetName(*(int *)((char *)unit + 0x18));
 }
 
 void BattleUnit_RequestHougu(BattleUnit *unit)
@@ -2336,9 +2337,9 @@ void BattleUnit_RequestHougu(BattleUnit *unit)
         n = Actor_GetVariant(unit->actor);
     if (n < 0) {
         if (unit->kind == CHARA_CASTER_3)
-            sprintf(path, s_pack_btl_s_1d_hougu, Chara_GetSlot(0x13), 1);
+            sprintf(path, s_pack_btl_s_1d_hougu, Chara_GetName(0x13), 1);
         else if (unit->kind == CHARA_ARCHER_3)
-            sprintf(path, s_pack_btl_s_1d_hougu, Chara_GetSlot(0x12), 1);
+            sprintf(path, s_pack_btl_s_1d_hougu, Chara_GetName(0x12), 1);
         else {
             sprintf(path, s_pack_btl_s_hougu, Slot(unit), n);
         }
@@ -2564,11 +2565,11 @@ void BattleUnit_Update(BattleUnit *unit)
                 if (unit->fadeFlags & 1) {
                     Model *model = (Model *)&((Base *)unit->actor)->model;
                     model->alpha = 0xFF;
-                    model->flags |= 0x40;
+                    model->flags |= MODEL_ALPHA_SET;
                 } else if (unit->fadeFlags & 2) {
                     Model *model = (Model *)&((Base *)unit->actor)->model;
                     model->alpha = 0;
-                    model->flags |= 0x40;
+                    model->flags |= MODEL_ALPHA_SET;
                 }
                 unit->fadeFlags = 0;
             } else {
@@ -2581,7 +2582,7 @@ void BattleUnit_Update(BattleUnit *unit)
                 case 0:
                     Model *model = (Model *)&((Base *)unit->actor)->model;
                     model->alpha = (int)(t * 255.0f);
-                    model->flags |= 0x40;
+                    model->flags |= MODEL_ALPHA_SET;
                     break;
                 case 1:
                     unsigned char c = (int)(t * 255.0f);
@@ -2805,7 +2806,7 @@ void BattleUnit_Load(BattleUnit *unit, int id, int a2, int a3, int a4, int a5, i
         unit->visible = unit->role != 2;
         unit->script = new Sc;
         char buf[0x100];
-        sprintf(buf, s_battle_Script_chr_s_chrAct_dat, Chara_GetSlot(CharaId_GetBase(unit->kind)));
+        sprintf(buf, s_battle_Script_chr_s_chrAct_dat, Chara_GetName(CharaId_GetBase(unit->kind)));
         Script_LoadFile(((Script *)unit->script), buf);
         ((Script *)unit->script)->pc = (int *)((Script *)unit->script)->file;
         ((Script *)unit->script)->varCount = 2;
@@ -2871,7 +2872,7 @@ void BattleUnit_Load(BattleUnit *unit, int id, int a2, int a3, int a4, int a5, i
         List_ClearNoFail_0899FE98((ListHead *)&unit->files);
         {
             char b2[0x100];
-            sprintf(b2, s_effect_battle_eb_s_efp, Chara_GetSlot(unit->kind));
+            sprintf(b2, s_effect_battle_eb_s_efp, Chara_GetName(unit->kind));
             BattleFilePtr h = (BattleFilePtr)File_Load(b2, 0, 0, -1, 0, 0);
             unit->files.push_back(h);
             EffectSystem_AddPack((int)h, 0, 0);
@@ -2897,13 +2898,13 @@ void BattleUnit_Load(BattleUnit *unit, int id, int a2, int a3, int a4, int a5, i
                 pos = field->f104;
             if (pos) {
                 int x = (int)pos[0], y = (int)pos[1], z = (int)pos[2];
-                if (bt->flags & 0x40000) {
+                if (bt->flags & BATTLE_POISON_TRAP_ON) {
                     if (unit->side == 0)
                         Mv(unit, 4, x);
-                } else if (bt->flags & 0x80000) {
+                } else if (bt->flags & BATTLE_STUN_TRAP_ON) {
                     if (unit->side == 0)
                         Mv(unit, 8, y);
-                } else if (bt->flags & 0x100000) {
+                } else if (bt->flags & BATTLE_ZONE_TRAP_ON) {
                     if (unit->side == 0 || unit->side == 1)
                         Mv(unit, 0x10, z);
                 }

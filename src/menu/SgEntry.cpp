@@ -184,7 +184,7 @@ const char *SgEntry_GetCharaCode(int selection)
         chapter = 0x28;
         break;
     }
-    return (const char *)Chara_GetSlot(chapter);
+    return Chara_GetName(chapter);
 }
 
 int SgEntry_GetNameImage(int id)

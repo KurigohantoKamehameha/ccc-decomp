@@ -3,6 +3,11 @@
 
 #include "game/vec.h"
 
+enum HuntingHudFlag {
+    HUNTING_HUD_SHOWN = 0x2,
+    HUNTING_HUD_SUSPENDED = 0x4
+};
+
 typedef struct HuntingHud {
     char pad0[0x34];
     unsigned char done;

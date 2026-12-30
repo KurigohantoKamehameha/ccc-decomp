@@ -34,7 +34,7 @@ void Reizyu_Close(Reizyu *reizyu)
     g_Reizyu = 0;
 }
 
-int Reizyu_IsDone(void)
+int Reizyu_IsOpen(void)
 {
     return (int)g_Reizyu;
 }

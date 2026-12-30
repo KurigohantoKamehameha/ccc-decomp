@@ -158,7 +158,7 @@ int BattleUnit_StartShot(BattleUnit *unit, int id, int pri, int c, int d)
                         BattleCameraShot rec = battle->camera->shots[id];
                         if (rec.freezeFrames > 0) {
                             battle->freezeFrames = rec.freezeFrames;
-                            battle->timeFlags |= 1;
+                            battle->timeFlags |= BATTLE_TIME_FROZEN;
                             int t = rec.delay;
                             int sd = unit->side;
                             battle->nextShotDelay = t;
@@ -345,7 +345,7 @@ int BattleUnit_StartFreeze(BattleUnit *unit, int freezeFrames, int p2)
     int r1 = BattleUnit_CheckCond(unit, p2);
     if (r1 != 0) {
         r0->freezeFrames = freezeFrames;
-        r0->timeFlags = (r0->timeFlags | 1);
+        r0->timeFlags = (r0->timeFlags | BATTLE_TIME_FROZEN);
         return r1;
     }
     return r1;
@@ -395,7 +395,7 @@ int BattleUnit_StartSlow(BattleUnit *unit, int slowFrames, int slowRate, int p3)
             return r0;
         }
         r1->slowFrames = slowFrames;
-        r1->timeFlags = (r1->timeFlags | 2);
+        r1->timeFlags = (r1->timeFlags | BATTLE_TIME_SLOW);
         r1->slowRate = slowRate;
         return r0;
     }
@@ -922,7 +922,7 @@ int BattleUnit_ChangeField(BattleUnit *unit, int a, int b)
                         if (unit->GetKind() == CHARA_ARCHER_3 && unit->side == 1) {
                             Battle *battle = Battle_Get();
                             if (battle)
-                                battle->timeFlags |= 8;
+                                battle->timeFlags |= BATTLE_FOE_ARCHER_USED_HOUGU;
                         }
                     }
                     if (unit->HasEffect(0, 0x19))
@@ -933,7 +933,7 @@ int BattleUnit_ChangeField(BattleUnit *unit, int a, int b)
                             if (unit->side == 0) {
                                 Battle *battle = Battle_Get();
                                 if (battle)
-                                    battle->timeFlags |= 0x10;
+                                    battle->timeFlags |= BATTLE_FOE_CHARGE_BROKEN;
                             }
                         }
                         if ((unit->foe)->HasEffect(0, 0x1B))

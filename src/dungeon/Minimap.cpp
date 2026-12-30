@@ -203,7 +203,7 @@ int Minimap_Load(MinimapMarks *minimapMarks)
             } else if (FieldObj_IsEnemyFlagObj(fieldObj)) {
                 minimapMarks->marks[k].kind = 8;
                 ok = 1;
-                en = FieldObj_IsEnemyFlag(fieldObj);
+                en = FieldObj_GetEnemyFlagId(fieldObj);
             } else if (FieldObj_IsWall(fieldObj)) {
                 minimapMarks->marks[k].kind = 9;
                 ok = 1;

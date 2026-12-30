@@ -73,7 +73,7 @@ void FieldTrap_ClearPoisonOn(void)
     }
 }
 
-bool FieldTrap_IsStanOn(void)
+bool FieldTrap_IsStunOn(void)
 {
     FieldScene *scene = (FieldScene *)Field_Get();
     if (scene) {
@@ -84,7 +84,7 @@ bool FieldTrap_IsStanOn(void)
     return false;
 }
 
-void FieldTrap_SetStanOn(void)
+void FieldTrap_SetStunOn(void)
 {
     FieldScene *scene = (FieldScene *)Field_Get();
     if (scene) {
@@ -94,7 +94,7 @@ void FieldTrap_SetStanOn(void)
     }
 }
 
-void FieldTrap_ClearStanOn(void)
+void FieldTrap_ClearStunOn(void)
 {
     FieldScene *scene = (FieldScene *)Field_Get();
     if (scene) {
@@ -135,7 +135,7 @@ void FieldTrap_ClearZoneOn(void)
     }
 }
 
-void FieldTrap_SpawnStan(Actor *actor)
+void FieldTrap_SpawnStun(Actor *actor)
 {
     FieldObj *fieldObj;
     fieldObj = 0;
@@ -182,7 +182,7 @@ void FieldTrap_SpawnPoison(Actor *actor)
         fieldObj->actor = actor;
 }
 
-void FieldTrap_SpawnStanTrap(Actor *actor)
+void FieldTrap_SpawnStunTrap(Actor *actor)
 {
     FieldObj *fieldObj;
     fieldObj = 0;

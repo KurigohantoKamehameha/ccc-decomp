@@ -1404,20 +1404,20 @@ void Battle_Update(Battle *battle)
             }
         }
         bool stop = false;
-        if (battle->timeFlags & 1) {
+        if (battle->timeFlags & BATTLE_TIME_FROZEN) {
             if (--battle->freezeFrames < 0) {
-                battle->timeFlags &= ~1;
+                battle->timeFlags &= ~BATTLE_TIME_FROZEN;
                 battle->f358 = 0;
             }
             stop = 1;
-        } else if (battle->timeFlags & 2) {
+        } else if (battle->timeFlags & BATTLE_TIME_SLOW) {
             int n = --battle->slowFrames;
             if (n < 0)
-                battle->timeFlags &= ~2;
+                battle->timeFlags &= ~BATTLE_TIME_SLOW;
             else if (n % battle->slowRate)
                 stop = 1;
         }
-        if (battle->stateFlags & 0x10)
+        if (battle->stateFlags & BATTLE_STEP_HOUGU_FIELD_END)
             Battle_EndHouguField(battle);
         BattleFade_Update((BattleFade *)g_BattleFadeEffect);
         int v = BattleEffect_GetFieldSlot();
@@ -1453,7 +1453,7 @@ void Battle_Update(Battle *battle)
                 GameCamera_StartKeyMove1((int)g_Camera, 0);
                 if (b.freezeFrames > 0) {
                     battle->freezeFrames = b.freezeFrames;
-                    battle->timeFlags |= 1;
+                    battle->timeFlags |= BATTLE_TIME_FROZEN;
                 }
                 KillAll(battle);
             } else
@@ -1466,7 +1466,7 @@ void Battle_Update(Battle *battle)
                 GameCamera_StartKeyMove0((int)g_Camera, 0);
                 if (b.freezeFrames > 0) {
                     battle->freezeFrames = b.freezeFrames;
-                    battle->timeFlags |= 1;
+                    battle->timeFlags |= BATTLE_TIME_FROZEN;
                 }
                 {
                     int i;
@@ -1545,8 +1545,8 @@ extern BattleSideCopy Battle_GetSide(int i)
 void Battle_PrepareUnitHit(Battle *battle, int index, int slot, int kind)
 {
     BattleUnit *unit = Battle_UnitAt(battle->units, index);
-    int special = (battle->unitFlags[index] & 0x10) != 0;
-    bool guarding = (unit->condFlags & 0x80) != 0;
+    int special = (battle->unitFlags[index] & UNIT_ACTION_BOTH_HIT) != 0;
+    bool guarding = (unit->condFlags & UNIT_COND_FOE_GUARDS) != 0;
     BattleUnit_PrepareHit(unit, special, guarding, slot, kind);
 }
 
@@ -1704,11 +1704,11 @@ int Battle_Load(Battle *view)
     Battle_StartBgm(view);
     if (Flag_Get(0x14BA))
         view->flags |= 0x1000;
-    if (g_Battle->flags & 0x100000)
+    if (g_Battle->flags & BATTLE_ZONE_TRAP_ON)
         view->effect = (int)EffectSystem_Create(0x22C300B, 1);
-    if (view->flags & 0x200)
+    if (view->flags & BATTLE_ENEMY_STUNNED)
         BattleUnit_TryAddEffect(view->unitArray.At(1), 9, 0xFF, 0, 1, 1, 0, 0, 0);
-    if (view->flags & 0x4000)
+    if (view->flags & BATTLE_ENEMY_STUNNED_LONGER)
         BattleUnit_TryAddEffect(view->unitArray.At(1), 9, 0xFF, 0, 1, 2, 0, 0, 0);
     if (view->flags & 0x2000) {
         if (view->unitArray.At(0)->kind == CHARA_SABER)
@@ -1731,7 +1731,7 @@ int Battle_Load(Battle *view)
                 Heal(unit->actor);
             }
         }
-    } else if (view->flags & 0x30000) {
+    } else if (view->flags & (BATTLE_FROM_FIELD | BATTLE_FROM_EVENT)) {
         if (Flag_Get(0x14B8))
             for (int i = 0; i < 4; i++)
                 if (i != 0 && i != 2) {

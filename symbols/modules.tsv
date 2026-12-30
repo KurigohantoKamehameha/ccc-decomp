@@ -218,7 +218,7 @@
 0880B2CC	Actor_SetHair	chara
 0880B338	Actor_SetEyeTexture	chara
 0880B340	Actor_SetMouthTexture	chara
-0880B348	Actor_UpdateMouth	chara
+0880B348	Actor_UpdateFaceTextures	chara
 0880B428	Actor_UpdateHiShape	chara
 0880B470	Actor_SetHiShape	chara
 0880B4AC	Actor_SetCostumeTextures	chara
@@ -526,7 +526,7 @@
 08820C68	Actor_GetAt	?
 08820CC8	Actor_FindById	?
 08820D2C	Chara_FindIdByName	?
-08820DD4	Chara_GetSlot	?
+08820DD4	Chara_GetName	?
 08820E00	Actor_FindByName	?
 08820FAC	Actor_FindByExactName	?
 08821070	Actor_FindByLeader	?
@@ -642,7 +642,7 @@
 08826834	UseScope_Matches	?
 0882688C	Skill_IsInScope	?
 088268E4	EnemyId_GetBand	?
-088269D0	Chara_SetParamLevel	?
+088269D0	Chara_SetCharaId	?
 08826A40	ServantParam_Ctor	?
 08826A4C	Chara_GetKind	?
 08826A68	Chara_LoadAtk	?
@@ -1469,7 +1469,7 @@
 08871F14	Bpt_Create	?
 08871F7C	Bpt_Delete	?
 08871F9C	Bpt_Open	?
-08871FD8	Bpt_IsDone	?
+08871FD8	Bpt_Close	?
 08872004	Bpt_Disable	?
 08872030	Bpt_IsShown	?
 0887207C	Bpt_Ctor	?
@@ -1881,7 +1881,7 @@
 0888EBA8	SkillIcon_StaticInit	?
 0888EBBC	NameEntry_Open	?
 0888EC3C	NameEntry_Close	?
-0888EC74	NameEntry_IsDone	?
+0888EC74	NameEntry_IsOpen	?
 0888EC80	NameEntry_Update	?
 0888ED64	NameEntry_Draw	?
 0888EFA8	NameEntry_LoadAssets	ui/nameentry
@@ -2060,14 +2060,14 @@
 0889A5EC	Osioki_StaticInit	?
 0889A618	Reizyu_Open	?
 0889A68C	Reizyu_Close	?
-0889A6A8	Reizyu_IsDone	?
+0889A6A8	Reizyu_IsOpen	?
 0889A6B4	Reizyu_Update	?
 0889A6F8	Reizyu_Draw	?
 0889A714	Reizyu_LoadAssets	ui/reizyu
 0889A82C	Reizyu_Dtor	?
 0889A8C0	ReizyuLeo_Open	?
 0889A928	ReizyuLeo_Close	?
-0889A944	ReizyuLeo_IsDone	?
+0889A944	ReizyuLeo_IsOpen	?
 0889A950	ReizyuLeo_Update	?
 0889A994	ReizyuLeo_Draw	?
 0889A9B0	ReizyuLeo_LoadAssets	ui/reizyu_leo
@@ -3059,7 +3059,7 @@
 088D7E34	Event_SetBusy	event
 088D7E40	Event_ClearBusy	event
 088D7E48	Event_LoadPak	event
-088D7ED4	Event_FormatPakName	event
+088D7ED4	Event_RequestOutfitPak	event
 088D8024	Event_RequestSakuraPak	event
 088D8118	Event_RequestServantExPak	chara
 088D82AC	Event_RequestPlayerPak	chara
@@ -3192,7 +3192,7 @@
 088DEC34	FieldObj_IsEnemyFlagObj	?
 088DECA4	FieldObj_IsWall	?
 088DED88	FieldObj_IsMinimapIcon	?
-088DEE5C	FieldObj_IsEnemyFlag	?
+088DEE5C	FieldObj_GetEnemyFlagId	?
 088DEEB0	FieldObj_Delete	?
 088DEF0C	FieldObj_Update	?
 088DF0B8	FieldObj_UpdateFade	?
@@ -3392,8 +3392,8 @@
 088E7448	GfxCmd_Push	?
 088E74FC	Gfx_RotatePoint	?
 088E7574	GfxCmd_ResetLists	?
-088E764C	Gfx_SetRecolorMode2	?
-088E765C	Gfx_SetRecolorMode3	?
+088E764C	Gfx_SetRecolorSepia	?
+088E765C	Gfx_SetRecolorGray	?
 088E766C	Gfx_UseTexture	?
 088E7710	GfxCmd_RunLayer	?
 088E77E0	GfxCmd_PushSprite	?
@@ -3432,7 +3432,7 @@
 088EE3DC	GfxCmd_FlushStub	?
 088EE3E4	Gfx_SetLinearFilter	?
 088EE404	Gfx_SetNearestFilter	?
-088EE424	Gfx_SetRecolorMode1	?
+088EE424	Gfx_SetRecolorFill	?
 088EE434	Gfx_ClearRecolorMode	?
 088EE444	Gfx_BindTexture	?
 088EE63C	GfxCmd_FlushBack	?
@@ -3802,7 +3802,7 @@
 0890AC48	UvAnimData_Dtor	?
 0890ACB8	UvAnimData_Release	?
 0890ACF0	UvAnimData_LoadFile	?
-0890AD38	UvAnimData_LoadFileMode4	?
+0890AD38	UvAnimData_LoadAtHeapEnd	?
 0890AD80	UvAnimData_GetLength	?
 0890ADAC	UvAnimData_FindKeys	?
 0890AE6C	UvAnimData_GetMatrix	?
@@ -3871,9 +3871,9 @@
 0890E0F0	FileTask_Cancel	?
 0890E15C	Pak_ReleaseByName	?
 0890E180	FileTask_Update	engine/ielib_objftask
-0890E4F0	Debug_CallPrintHook	?
+0890E4F0	Debug_CallPowerHook	?
 0890E530	Power_RegisterCallback	?
-0890E5A0	Debug_SetPrintHook	?
+0890E5A0	Debug_SetPowerHook	?
 0890E5AC	ListLink_Ctor	?
 0890E5BC	ListLink_Dtor	?
 0890E5E8	ListLink_Remove	?
@@ -3980,7 +3980,7 @@
 08912428	Sound_FadeSeVolume	?
 089124B0	Sound_SetSePan	?
 089124F8	Sound_StopBank	?
-08912538	Sound_StopStream	?
+08912538	Sound_StopEffects	?
 089125B0	Sound_PlayVoice	?
 08912B18	Sound_StopVoiceById	?
 08912B70	Sound_StopVoice	?
@@ -4301,7 +4301,7 @@
 0893B8F0	TextTask_SetWrap	?
 0893B904	TextTask_SetSize	?
 0893B920	TextTask_Update	?
-0893BA48	DialogBox_DrawFullScreenArrow	?
+0893BA48	DialogBox_FindTextEnd	?
 0893BBE8	ScriptOp_Motion59Stub	?
 0893BBF0	ScriptOp_Motion60Stub	?
 0893BBF8	RenderTask_DrawType11Stub	?
@@ -5319,9 +5319,9 @@
 0896B468	FieldTrap_IsPoisonOn	?
 0896B4B8	FieldTrap_SetPoisonOn	?
 0896B4F8	FieldTrap_ClearPoisonOn	?
-0896B53C	FieldTrap_IsStanOn	?
-0896B58C	FieldTrap_SetStanOn	?
-0896B5CC	FieldTrap_ClearStanOn	?
+0896B53C	FieldTrap_IsStunOn	?
+0896B58C	FieldTrap_SetStunOn	?
+0896B5CC	FieldTrap_ClearStunOn	?
 0896B610	FieldTrap_IsZoneOn	?
 0896B660	FieldTrap_SetZoneOn	?
 0896B6A0	FieldTrap_ClearZoneOn	?
@@ -5394,10 +5394,10 @@
 0896D138	Field_PlayEncounterEffect	?
 0896D2BC	FieldEffect_SetScaleById	?
 0896D304	FieldEffect_SetScaleByKey2	?
-0896D34C	FieldTrap_SpawnStan	?
+0896D34C	FieldTrap_SpawnStun	?
 0896D4A0	FieldEffect_SpawnWithAlpha	?
 0896D524	FieldTrap_SpawnPoison	?
-0896D5FC	FieldTrap_SpawnStanTrap	?
+0896D5FC	FieldTrap_SpawnStunTrap	?
 0896D6E4	Crt_Start	?
 0896D804	Crt_UserMain	?
 0896DAEC	Crt_CallHook	?

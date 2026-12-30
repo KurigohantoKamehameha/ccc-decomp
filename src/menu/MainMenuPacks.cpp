@@ -203,7 +203,7 @@ int MainMenuPacks_StartLoad(CharacterAssets *assets)
     int costume = g_Save.servantCostume;
     if (kind == CHARA_ELIZABETH_PARTNER)
         costume = 0;
-    assetName = (const char *)Chara_GetSlot(kind);
+    assetName = Chara_GetName(kind);
     if (assetName) {
         sprintf(assets->partnerPack, s_pack_mainmenu_s_02d, assetName, costume);
         sprintf(assets->partnerTexture, s_interface_mainmenu_main_s_02d_txb, assetName, costume);

@@ -97,7 +97,7 @@ struct Unit {
     void AddGauge(int v)
     {
         damageTotal += v;
-        hitFlags |= 0x20000;
+        hitFlags |= HIT_MP_DAMAGE;
     }
 
     void Mark(int m) { hitFlags |= m; }
@@ -271,7 +271,7 @@ extern void BattleUnit_ApplySkill(BattleUnit *unit, BattleUnit *target, HitEffec
                     BattleHud_ShowDamage(b->hud, side, -1, 0xC, 0, 0, ((Unit *)unit)->hitFlags);
             }
             if (a.id == 0x24)
-                ((Unit *)unit)->foe->hitFlags |= 0x10000;
+                ((Unit *)unit)->foe->hitFlags |= HIT_NO_EFFECT;
         }
         if (!ok)
             r.action = -1;
@@ -294,12 +294,12 @@ extern void BattleUnit_ApplySkill(BattleUnit *unit, BattleUnit *target, HitEffec
             q.bone = 7;
             q.effect = 0x100700A;
             BattleUnit_StartHitEffect(target, q);
-            ((Unit *)target)->reactFlags &= ~2;
+            ((Unit *)target)->reactFlags &= ~UNIT_REACT_GUARD;
             ((Unit *)unit)->Mark(2);
         }
         if (a.crit)
             ((Unit *)unit)->Mark(4);
-        if (a.id == 0x199 && Has(((Unit *)target)->ailmentFlags, 4)) {
+        if (a.id == 0x199 && Has(((Unit *)target)->ailmentFlags, AILMENT_POISON)) {
             ((Unit *)target)->GrowStack();
         }
         if (ok && Any((Unit *)target, 0x16)) {
@@ -1102,15 +1102,15 @@ int BattleUnit_CheckCond(BattleUnit *battleUnit, int k)
     int r = 0;
     if (k == 0) {
         r = 1;
-    } else if (k == 1 && (unit->condFlags & 1)) {
+    } else if (k == 1 && (unit->condFlags & UNIT_COND_HIT)) {
         r = 1;
-    } else if (k == 2 && unit->HasCond(2)) {
+    } else if (k == 2 && unit->HasCond(UNIT_COND_CRITICAL_HIT)) {
         r = 1;
-    } else if (k == 3 && unit->HasCond(4)) {
+    } else if (k == 3 && unit->HasCond(UNIT_COND_CHAINED)) {
         r = 1;
-    } else if (k == 5 && unit->HasCond(0x10)) {
+    } else if (k == 5 && unit->HasCond(UNIT_COND_ACTION_LANDS)) {
         r = 1;
-    } else if (k == 7 && unit->HasCond(0x40)) {
+    } else if (k == 7 && unit->HasCond(UNIT_COND_CRITICAL_PENDING)) {
         r = 1;
     }
     return r;
@@ -1249,7 +1249,7 @@ unsigned int BattleUnit_ApplyCure(BattleUnit *unit, unsigned int param_2, unsign
         iVar2 = BattleUnit_CureAilments(unit, 2);
     }
     if (iVar2 != 0) {
-        unit->hitFlags = unit->hitFlags | 0x2000;
+        unit->hitFlags = unit->hitFlags | HIT_CURES;
     }
     return uVar1;
 }
@@ -1407,7 +1407,7 @@ int BattleUnit_ApplyHit(BattleUnit *unit, UnitHit hit, bool halved)
     if (HasEffectInAnyGroup(unit->effects, 0x18)) {
         hit.damage = mp = 0;
         if (hit.source)
-            hit.source->hitFlags |= 0x10000;
+            hit.source->hitFlags |= HIT_NO_EFFECT;
     }
     int damage = hit.damage;
     if (hit.source) {
@@ -1418,16 +1418,16 @@ int BattleUnit_ApplyHit(BattleUnit *unit, UnitHit hit, bool halved)
     if (Chara_GetHp(unit->actor) <= 0)
         unit->reactFlags = 0;
     else if (hit.source) {
-        hit.source->SetCond(1);
-        if (hit.source->HasCond(2)) {
-            hit.source->ClearCond(2);
+        hit.source->SetCond(UNIT_COND_HIT);
+        if (hit.source->HasCond(UNIT_COND_CRITICAL_HIT)) {
+            hit.source->ClearCond(UNIT_COND_CRITICAL_HIT);
         }
-        if (hit.source->HasCond(64)) {
-            hit.source->ClearCond(64);
-            hit.source->SetCond(2);
+        if (hit.source->HasCond(UNIT_COND_CRITICAL_PENDING)) {
+            hit.source->ClearCond(UNIT_COND_CRITICAL_PENDING);
+            hit.source->SetCond(UNIT_COND_CRITICAL_HIT);
         }
         if (b && Battle_GetChain(b) > 0)
-            hit.source->SetCond(4);
+            hit.source->SetCond(UNIT_COND_CHAINED);
     }
     bool any = HasEffectInAnyGroup(unit->effects, 0x16);
     if (action != -1) {
@@ -1436,23 +1436,23 @@ int BattleUnit_ApplyHit(BattleUnit *unit, UnitHit hit, bool halved)
             hit.action = action;
             BattleUnit_PlayHitEffect(unit);
             if (hit.source)
-                hit.source->hitFlags |= 1;
+                hit.source->hitFlags |= HIT_SHIELDED;
         } else
-            unit->reactFlags |= 1;
+            unit->reactFlags |= UNIT_REACT_HIT;
     }
     HitEffectParams params;
     params.sound = hit.sound;
     params.bone = hit.bone;
     params.effect = hit.effect;
     BattleUnit_StartHitEffect(unit, params);
-    if (action != -1 && unit->HasReact(2)) {
+    if (action != -1 && unit->HasReact(UNIT_REACT_GUARD)) {
         params.sound = hit.sound;
         params.bone = 7;
         params.effect = 0x100700A;
         BattleUnit_StartHitEffect(unit, params);
-        unit->reactFlags &= ~2;
+        unit->reactFlags &= ~UNIT_REACT_GUARD;
         if (hit.source)
-            hit.source->hitFlags |= 2;
+            hit.source->hitFlags |= HIT_BREAKS_GUARD;
     }
     return action;
 }
@@ -1586,25 +1586,25 @@ void BattleUnit_PrepareHit(BattleUnit *unit, int unused, bool flag, int slot, in
         f4 = -1;
     Tab *TValue = ((Tab *)unit->actionTimes);
     if (hit) {
-        unit->condFlags |= 0x40;
+        unit->condFlags |= UNIT_COND_CRITICAL_PENDING;
         r.sound = e.first[1];
         r.bone = e.second[1];
         r.effect = e.third[1];
-        unit->hitFlags |= 4;
+        unit->hitFlags |= HIT_CRITICAL;
     } else {
         r.sound = e.first[0];
         r.bone = e.second[0];
         r.effect = e.third[0];
     }
     if (flag)
-        unit->hitFlags |= 1;
+        unit->hitFlags |= HIT_SHIELDED;
     int rate = Rate(TValue, kind);
     int add = 0;
     if (kind >= 2 && unit->chainRateBonus > 0)
         add = unit->chainRateBonus;
     int z = add;
     dmg = (int)((float)dmg * ((float)(z + rate) / 100.0f));
-    if (unit->ailmentFlags & 0x10) {
+    if (unit->ailmentFlags & AILMENT_WEAKENS_ATTACK) {
         int who = 1;
         if (unit->side == 0)
             who = 0;

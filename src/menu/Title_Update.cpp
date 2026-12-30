@@ -1,3 +1,4 @@
+#include "game/effect.h"
 #include "game/rng.h"
 #include "game/title_screen.h"
 #include "game/title_funcs.h"
@@ -37,7 +38,7 @@ void Title_Update(void *titleArg)
             if (title->effectFrame == g_TitleEffects[i].start && !title->effects[i]) {
                 title->effects[i] = EffectSystem_Create(g_TitleEffects[i].id, 1);
                 if (i == 5)
-                    title->effects[i]->flags |= 0x4000;
+                    title->effects[i]->flags |= EFFECT_DRAWN_BACK;
                 break;
             }
         }

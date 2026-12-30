@@ -35,7 +35,7 @@ typedef struct Item {
     float y;
 } Item;
 
-int DialogBox_DrawFullScreenArrow(void *script, Item *renderTask, float *x, float *y)
+int DialogBox_FindTextEnd(void *script, Item *renderTask, float *x, float *y)
 {
     TextScroll *sc = renderTask->scroll;
     int m;

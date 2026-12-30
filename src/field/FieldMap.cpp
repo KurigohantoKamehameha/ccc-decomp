@@ -329,7 +329,7 @@ FORCE_INLINE void LoadMotion(FieldMap *map, char *filePath, int modelCount)
 FORCE_INLINE void LoadUvAnim(FieldMap *map, char *filePath, int modelCount)
 {
     BgFieldModel *model = &map->models[modelCount - 1];
-    UvAnimData_LoadFileMode4((UvAnimData *)model->uvAnim, filePath);
+    UvAnimData_LoadAtHeapEnd((UvAnimData *)model->uvAnim, filePath);
     Model_SetUvAnim(&model->model, (int *)model->uvAnim);
 }
 

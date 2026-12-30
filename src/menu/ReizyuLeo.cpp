@@ -37,7 +37,7 @@ void ReizyuLeo_Close(ReizyuLeo *reizyuLeo)
     g_ReizyuLeo = 0;
 }
 
-int ReizyuLeo_IsDone(void)
+int ReizyuLeo_IsOpen(void)
 {
     return (int)g_ReizyuLeo;
 }

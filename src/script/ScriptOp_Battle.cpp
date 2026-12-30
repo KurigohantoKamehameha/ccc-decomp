@@ -33,7 +33,7 @@ FORCE_INLINE void FreezeTime(Script *script, int *&frames, Battle *battle)
     script->pc = Script_ReadOpOperand(script, script->pc, &frames);
     if (*frames > 0) {
         battle->freezeFrames = *frames;
-        battle->timeFlags |= 1;
+        battle->timeFlags |= BATTLE_TIME_FROZEN;
     }
 }
 

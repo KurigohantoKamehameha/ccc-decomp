@@ -13,7 +13,7 @@ void UvAnimData_FindKeys(UvAnimData *uvAnimData, int id, void *prev, void *next,
 int UvAnimData_GetMatrix(UvAnimData *uvAnimData, int id, Mat44 *out, float time);
 float UvAnimData_GetLength(UvAnimData *uvAnimData);
 void UvAnimData_LoadFile(UvAnimData *uvAnimData, char *src);
-void UvAnimData_LoadFileMode4(UvAnimData *uvAnimData, char *src);
+void UvAnimData_LoadAtHeapEnd(UvAnimData *uvAnimData, char *src);
 void UvAnimData_Release(UvAnimData *uvAnimData);
 void UvAnimData_Relocate(UvAnimData *uvAnimData);
 #ifdef __cplusplus

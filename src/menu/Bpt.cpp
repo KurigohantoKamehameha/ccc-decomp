@@ -45,7 +45,7 @@ void Bpt_Open(int p0, int p1)
     Bpt_Start((Bpt *)g_Bpt, p0, p1, p1);
 }
 
-void Bpt_IsDone(void)
+void Bpt_Close(void)
 {
     if (g_Bpt)
         Bpt_StartClose((Bpt *)g_Bpt);

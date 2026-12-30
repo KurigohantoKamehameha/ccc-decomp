@@ -126,7 +126,7 @@ void DungeonHud_Show(void)
     if (g_DungeonHud == 0) {
         return;
     }
-    g_DungeonHud->flags = (g_DungeonHud->flags | 0x1);
+    g_DungeonHud->flags = (g_DungeonHud->flags | DUNGEON_HUD_SHOWN);
 }
 
 void DungeonHud_Hide(void)
@@ -134,7 +134,7 @@ void DungeonHud_Hide(void)
     if (g_DungeonHud == 0) {
         return;
     }
-    g_DungeonHud->flags = (g_DungeonHud->flags & -2);
+    g_DungeonHud->flags = (g_DungeonHud->flags & ~DUNGEON_HUD_SHOWN);
 }
 
 struct S2;
@@ -161,8 +161,8 @@ void DungeonHud_HideMap(void)
     if (g_DungeonHud == 0) {
         return;
     }
-    g_DungeonHud->flags = (g_DungeonHud->flags | 0x2);
-    if ((g_DungeonHud->flags & 0x8) != 0) {
+    g_DungeonHud->flags = (g_DungeonHud->flags | DUNGEON_HUD_NO_MAP);
+    if ((g_DungeonHud->flags & DUNGEON_HUD_MAP_TOGGLED_OFF) != 0) {
         return;
     }
     ((S2 *)g_DungeonHud->statusMob)->layout->parts->mapPartFlags =
@@ -174,8 +174,8 @@ void DungeonHud_ShowMap(void)
     if (g_DungeonHud == 0) {
         return;
     }
-    g_DungeonHud->flags = (g_DungeonHud->flags & -3);
-    if ((g_DungeonHud->flags & 0x8) != 0) {
+    g_DungeonHud->flags = (g_DungeonHud->flags & ~DUNGEON_HUD_NO_MAP);
+    if ((g_DungeonHud->flags & DUNGEON_HUD_MAP_TOGGLED_OFF) != 0) {
         return;
     }
     ((S2 *)g_DungeonHud->statusMob)->layout->parts->mapPartFlags =
@@ -187,7 +187,7 @@ void DungeonHud_ShowStatus(void)
     if (g_DungeonHud == 0) {
         return;
     }
-    g_DungeonHud->flags = (g_DungeonHud->flags & -5);
+    g_DungeonHud->flags = (g_DungeonHud->flags & ~DUNGEON_HUD_NO_STATUS);
 }
 
 void DungeonHud_HideStatus(void)
@@ -195,7 +195,7 @@ void DungeonHud_HideStatus(void)
     if (g_DungeonHud == 0) {
         return;
     }
-    g_DungeonHud->flags = (g_DungeonHud->flags | 0x4);
+    g_DungeonHud->flags = (g_DungeonHud->flags | DUNGEON_HUD_NO_STATUS);
 }
 
 void DungeonHud_LoadMinimap(void)
@@ -448,18 +448,18 @@ void DungeonHud_Update(DungeonHud *dungeonHud)
 {
     if ((g_GameState.flags & GAME_FIELD_ACTIVE) == 0)
         return;
-    if ((dungeonHud->flags & 1) == 0 || (dungeonHud->flags & 0x20) != 0)
+    if ((dungeonHud->flags & DUNGEON_HUD_SHOWN) == 0 || (dungeonHud->flags & DUNGEON_HUD_SUSPENDED) != 0)
         return;
     if (g_GameState.pauseMode == 0) {
         if (!Event_IsActive() && Pad_NoPress()) {
-            dungeonHud->flags ^= 8;
+            dungeonHud->flags ^= DUNGEON_HUD_MAP_TOGGLED_OFF;
             ((Holder *)(g_DungeonHud->statusMob))->map->data->flags ^= 4;
         }
         Mob_Update((dungeonHud->logMob));
         DungeonLog_Update(dungeonHud);
         DungeonHud_UpdateMessage(dungeonHud);
     }
-    if ((dungeonHud->flags & 4) == 0) {
+    if ((dungeonHud->flags & DUNGEON_HUD_NO_STATUS) == 0) {
         Mob_Update((dungeonHud->statusMob));
         DungeonHud_UpdateGauges(dungeonHud);
         Mob_UpdateParts((MobLayout *)(dungeonHud->statusMob->layout), 0, 0, 0);
@@ -714,11 +714,11 @@ void DungeonHud_Draw(DungeonHud *dungeonHud)
 {
     if (!(g_GameState.flags & GAME_FIELD_ACTIVE))
         return;
-    if (!(dungeonHud->flags & 1))
+    if (!(dungeonHud->flags & DUNGEON_HUD_SHOWN))
         return;
-    if (dungeonHud->flags & 0x20)
+    if (dungeonHud->flags & DUNGEON_HUD_SUSPENDED)
         return;
-    if (!(dungeonHud->flags & 4)) {
+    if (!(dungeonHud->flags & DUNGEON_HUD_NO_STATUS)) {
         int idx = LayoutMob_FindPart(((Mob *)dungeonHud->statusMob), "sg_bg");
         AssetSelection sel;
         sel = SgList_GetCurrent();
@@ -727,16 +727,16 @@ void DungeonHud_Draw(DungeonHud *dungeonHud)
         DungeonHud_DrawCounters(dungeonHud);
         SgEntry_Dtor(&sel, 2);
     }
-    if (!(dungeonHud->flags & 0x10)) {
+    if (!(dungeonHud->flags & DUNGEON_HUD_NO_LOG)) {
         DungeonLog_Draw(dungeonHud);
         DungeonHud_DrawMessage(dungeonHud);
     }
-    if (dungeonHud->flags & 4)
+    if (dungeonHud->flags & DUNGEON_HUD_NO_STATUS)
         return;
-    if (dungeonHud->flags & 8) {
-        if (!Event_IsActive() && !(dungeonHud->flags & 2))
+    if (dungeonHud->flags & DUNGEON_HUD_MAP_TOGGLED_OFF) {
+        if (!Event_IsActive() && !(dungeonHud->flags & DUNGEON_HUD_NO_MAP))
             DungeonHud_DrawOverlay(dungeonHud);
-    } else if (!(dungeonHud->flags & 2)) {
+    } else if (!(dungeonHud->flags & DUNGEON_HUD_NO_MAP)) {
         DungeonHud_DrawMinimap(dungeonHud);
     }
     DungeonHud_DrawFloorNumber(dungeonHud);

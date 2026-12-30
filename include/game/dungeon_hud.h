@@ -7,6 +7,15 @@
 
 typedef struct Mob Mob;
 
+enum DungeonHudFlag {
+    DUNGEON_HUD_SHOWN = 0x1,
+    DUNGEON_HUD_NO_MAP = 0x2,
+    DUNGEON_HUD_NO_STATUS = 0x4,
+    DUNGEON_HUD_MAP_TOGGLED_OFF = 0x8,
+    DUNGEON_HUD_NO_LOG = 0x10,
+    DUNGEON_HUD_SUSPENDED = 0x20
+};
+
 typedef struct DungeonHud {
     char pad0[0x44];
     void *vtable;

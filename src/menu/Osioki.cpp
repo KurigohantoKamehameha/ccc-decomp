@@ -779,7 +779,7 @@ void Osioki_CreateEffect(Osioki *osioki, int kind, int arg2)
         Osioki_DeleteEffect(osioki);
         effect = EffectSystem_Create(id, 1);
         if (effect) {
-            effect->flags |= 0x4000;
+            effect->flags |= EFFECT_DRAWN_BACK;
             if (id == 4)
                 osioki->effect = effect;
         }

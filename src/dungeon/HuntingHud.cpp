@@ -36,7 +36,7 @@ void HuntingHud_Show(void)
     if (g_HuntingHud == 0) {
         return;
     }
-    g_HuntingHud->flags = (g_HuntingHud->flags | 0x2);
+    g_HuntingHud->flags = (g_HuntingHud->flags | HUNTING_HUD_SHOWN);
 }
 
 void HuntingHud_Hide(void)
@@ -44,7 +44,7 @@ void HuntingHud_Hide(void)
     if (g_HuntingHud == 0) {
         return;
     }
-    g_HuntingHud->flags = (g_HuntingHud->flags & -3);
+    g_HuntingHud->flags = (g_HuntingHud->flags & ~HUNTING_HUD_SHOWN);
 }
 
 void HuntingHud_ClearHidden(void)
@@ -52,7 +52,7 @@ void HuntingHud_ClearHidden(void)
     if (g_HuntingHud == 0) {
         return;
     }
-    g_HuntingHud->flags = (g_HuntingHud->flags & -5);
+    g_HuntingHud->flags = (g_HuntingHud->flags & ~HUNTING_HUD_SUSPENDED);
 }
 
 void HuntingHud_SetHidden(void)
@@ -60,7 +60,7 @@ void HuntingHud_SetHidden(void)
     if (g_HuntingHud == 0) {
         return;
     }
-    g_HuntingHud->flags = (g_HuntingHud->flags | 0x4);
+    g_HuntingHud->flags = (g_HuntingHud->flags | HUNTING_HUD_SUSPENDED);
 }
 
 HuntingHud *HuntingHud_Ctor(HuntingHud *huntingHud)
@@ -151,9 +151,9 @@ static inline int Num2()
 
 void HuntingHud_DrawCounts(HuntingHud *huntingHud, int arg1, int arg2, int arg3)
 {
-    if (!(huntingHud->flags & 2))
+    if (!(huntingHud->flags & HUNTING_HUD_SHOWN))
         return;
-    if (huntingHud->flags & 4)
+    if (huntingHud->flags & HUNTING_HUD_SUSPENDED)
         return;
     if (Event_IsActive())
         return;

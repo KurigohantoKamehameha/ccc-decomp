@@ -27,7 +27,7 @@ int NameEntry_GetScrollRows(NameEntry *entry);
 const char *NameEntry_GetTabPart(NameEntry *nameEntry, int i);
 char *NameEntry_GetTableChar(NameEntry *entry, int mode);
 NameEntry *NameEntry_Init(NameEntry *s);
-int NameEntry_IsDone(void);
+int NameEntry_IsOpen(void);
 void NameEntry_LoadAssets(NameEntry *entry);
 void NameEntry_MoveFamilyNameCursorLeft(NameEntry *entry);
 void NameEntry_MoveFamilyNameCursorRight(NameEntry *screen);

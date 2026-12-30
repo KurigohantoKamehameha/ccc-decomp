@@ -1129,7 +1129,7 @@ int FieldObj_IsMinimapIcon(FieldObj *fieldObj)
     return 0;
 }
 
-int FieldObj_IsEnemyFlag(FieldObj *fieldObj)
+int FieldObj_GetEnemyFlagId(FieldObj *fieldObj)
 {
     if (!FieldObj_IsEnemyFlagObj(fieldObj))
         return -1;
@@ -1738,14 +1738,14 @@ void FieldObj_HitActor(FieldObj *fieldObj, Actor *actor)
                 } else if (fieldObj->actor && !fieldObj->actor->group && (FieldStatus_GetFlags() & 0x80)) {
                     actor->safeTime = 0xE1;
                     reactions |= 0x40;
-                    FieldTrap_SpawnStan(actor);
+                    FieldTrap_SpawnStun(actor);
                 } else {
                     actor->safeTime = 0x96;
-                    FieldTrap_SpawnStan(actor);
+                    FieldTrap_SpawnStun(actor);
                 }
                 if ((((int)actor->flags) & ACTOR_IS_MASTER) && actor->partner) {
                     actor->partner->safeTime = actor->safeTime;
-                    FieldTrap_SpawnStan(actor->partner);
+                    FieldTrap_SpawnStun(actor->partner);
                 }
             }
         }

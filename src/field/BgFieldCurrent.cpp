@@ -318,17 +318,17 @@ void BgField_CheckTrapsAt(BgField *bgField, Actor *actor, float cellSize)
             actor->stateFlags |= ACTOR_STATE_HAS_REACTION;
             actor->reactions |= ACTOR_REACTION_POISONED;
         } else if (flags & BG_PART_STUN_TRAP) {
-            if (FieldTrap_IsStanOn())
+            if (FieldTrap_IsStunOn())
                 continue;
             int effectId = 0x22C3000;
             Se(0x210);
             FieldEffect_SpawnAt(effectId, &actor->position);
             FieldEffect_SpawnAt(0x200005A, &actor->position);
             actor->safeTime = 0x3C;
-            FieldTrap_SpawnStanTrap(actor);
+            FieldTrap_SpawnStunTrap(actor);
             actor->stateFlags |= ACTOR_STATE_HAS_REACTION;
             actor->reactions |= ACTOR_REACTION_STUNNED;
-            FieldTrap_SetStanOn();
+            FieldTrap_SetStunOn();
             FieldStatus_Add(-1, FIELD_STATUS_STUN, 0, 0);
         } else if (flags & BG_PART_ZONE_TRAP) {
             if (FieldTrap_IsZoneOn())

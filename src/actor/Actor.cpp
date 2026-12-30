@@ -1605,7 +1605,7 @@ void Actor_UpdateSteering(Actor *actor)
                     g_StickSteerFlags |= 2;
             }
         } else if (g_StickSteerFlags & 1) {
-            if (camera->flags & 0x200)
+            if (camera->flags & CAMERA_TURNED_BY_PLAYER)
                 g_StickSteerFlags |= 2;
             else if ((actor->stickX != 0.0f || actor->stickY != 0.0f || (actor->buttons[0] & 2) ||
                          (actor->buttons[0] & 1) || (actor->buttons[0] & 4) || (actor->buttons[0] & 8)))

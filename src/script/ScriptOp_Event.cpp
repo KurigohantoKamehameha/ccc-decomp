@@ -40,9 +40,9 @@ FORCE_INLINE void LoadEventMotions(Script *script, char *path)
     if (actor) {
         memset(path, 0, 0xFF);
         if (actor->variant >= 0)
-            sprintf(path, "chr/%s/0006_%d.mob", Chara_GetSlot(actor->id), actor->variant);
+            sprintf(path, "chr/%s/0006_%d.mob", Chara_GetName(actor->id), actor->variant);
         else
-            sprintf(path, "chr/%s/0006.mob", Chara_GetSlot(actor->id));
+            sprintf(path, "chr/%s/0006.mob", Chara_GetName(actor->id));
         CharaData_Find(actor->id);
         int pak = (int)MotionPak_Load(path, 0);
         MotionSet_SetPak(actor->motionSet, 5, pak);
@@ -267,7 +267,7 @@ int *ScriptOp_Event(Script *script)
         v = script->pc[1];
         event = (Event *)Event_Get();
         if (event)
-            Event_FormatPakName(event, v);
+            Event_RequestOutfitPak(event, v);
         script->pc += 2;
         break;
     case 16:

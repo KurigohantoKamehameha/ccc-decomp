@@ -4,8 +4,8 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-int Debug_CallPrintHook(int a, int b, void *c);
-void Debug_SetPrintHook(void *hook);
+int Debug_CallPowerHook(int a, int b, void *c);
+void Debug_SetPowerHook(void *hook);
 #ifdef __cplusplus
 }
 #endif

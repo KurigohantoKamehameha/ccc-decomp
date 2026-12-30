@@ -171,7 +171,7 @@ void Shop_ReleasePack(void)
 int Shop_Open(void)
 {
     if (g_Shop == 0) {
-        g_GameState.flags |= 0x100000;
+        g_GameState.flags |= GAME_SCREEN_OPEN;
         Field_RunScript(2);
         Shop *shop = 0;
         Shop *memory = (Shop *)Mem_New(0xDE0);

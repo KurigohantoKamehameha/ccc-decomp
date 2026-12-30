@@ -50,6 +50,21 @@ typedef struct ActorEffect {
     int data, list, pack;
 } ActorEffect;
 
+enum ActorSettingFlag {
+    ACTOR_SETTING_UV_ANIM = 0x4,
+    ACTOR_SETTING_TEXTURE_SET = 0x10,
+    ACTOR_SETTING_EFFECT_PACK = 0x20,
+    ACTOR_SETTING_SECOND_MOTION_PAK = 0x80,
+    ACTOR_SETTING_ANIM_PAK = 0x100,
+    ACTOR_SETTING_EYE_TEXTURES = 0x200,
+    ACTOR_SETTING_MOUTH_TEXTURES = 0x400,
+    ACTOR_SETTING_COSTUME_TEXTURES = 0x800,
+    ACTOR_SETTING_COSTUME_TEXTURES_ALT = 0x1000,
+    ACTOR_SETTING_DUNGEON_ICON = 0x2000,
+    ACTOR_SETTING_BLINK_BONE = 0x4000,
+    ACTOR_SETTING_BLINK_SHAPE = 0x10000
+};
+
 typedef struct ActorSettings {
     unsigned int flags;
     float pushWeight;

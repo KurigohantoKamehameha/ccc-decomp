@@ -259,7 +259,7 @@ FORCE_INLINE void GetTextEnd(Script *script, int &xVar, int &yVar, float &endX, 
     xVar = Script_VarIndex(script, script->pc[2]);
     yVar = Script_VarIndex(script, script->pc[3]);
     // Despite its name this draws nothing, it only finds the end of the text.
-    DialogBox_DrawFullScreenArrow(script, (Item *)&script->owner->tasks[i], &endX, &endY);
+    DialogBox_FindTextEnd(script, (Item *)&script->owner->tasks[i], &endX, &endY);
     script->owner->vars[xVar] = (int)endX;
     script->owner->vars[yVar] = (int)endY;
     script->pc += 4;

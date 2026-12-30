@@ -562,7 +562,7 @@ void SaveMenu_UpdateMain(SaveMenu *menu)
         break;
     case 6:
         if (ScreenFx_IsFadeDone()) {
-            Sound_StopStream(g_Sound);
+            Sound_StopEffects(g_Sound);
             MainMenu_ResetAndReleaseEquip();
             Save_LoadFromDialog();
             Field_RequestArea(g_GameState.nextArea, g_GameState.entryPoint);
@@ -613,7 +613,7 @@ void SaveMenu_UpdateMain(SaveMenu *menu)
         break;
     case 13:
         if (ScreenFx_IsFadeDone()) {
-            Sound_StopStream(g_Sound);
+            Sound_StopEffects(g_Sound);
             MainMenu_ResetAndReleaseEquip();
             GameFlow_RequestNext((GameFlow *)GameFlow_Get());
             bool ok = false;

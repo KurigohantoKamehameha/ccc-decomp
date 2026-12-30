@@ -14,7 +14,7 @@ typedef struct CharaPackBlock {
 
 typedef struct CharaPackInfo {
     void *data;
-    void *obj;
+    struct Actor *obj;
     char name[32];
     char alias[32];
     int role;

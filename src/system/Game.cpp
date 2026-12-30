@@ -278,7 +278,7 @@ void Game_InitSystem(void)
     Mem_InitHeaps();
     Mem_InitHeapsStub();
     Power_RegisterCallback();
-    Debug_SetPrintHook((void (*)())Game_OnPowerEvent);
+    Debug_SetPowerHook((void (*)())Game_OnPowerEvent);
     FileSys_Init();
     File_SetHeapPicker(Game_PickFileHeap);
     FileTask_InitQueue();

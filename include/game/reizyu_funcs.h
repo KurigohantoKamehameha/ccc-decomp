@@ -11,7 +11,7 @@ extern "C" {
 void Reizyu_Close(Reizyu *reizyu);
 void Reizyu_Draw(Reizyu *reizyu);
 void Reizyu_Dtor(Reizyu *reizyu, int f);
-int Reizyu_IsDone(void);
+int Reizyu_IsOpen(void);
 unsigned int *Reizyu_LoadAssets(Reizyu *reizyu, int kind);
 void Reizyu_Update(Reizyu *reizyu);
 #ifdef __cplusplus

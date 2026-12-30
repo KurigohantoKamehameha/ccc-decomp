@@ -9,12 +9,12 @@ extern "C" int g_PowerCallbackSlot;
 
 int Power_RegisterCallback(void)
 {
-    g_PowerCallback = sceKernelCreateCallback("powerProc", Debug_CallPrintHook, 0);
+    g_PowerCallback = sceKernelCreateCallback("powerProc", Debug_CallPowerHook, 0);
     if (g_PowerCallback <= 0)
         return 0;
     g_PowerCallbackSlot = scePowerRegisterCallback(-1, g_PowerCallback);
     if (g_PowerCallbackSlot < 0)
         return 0;
-    g_DebugPrintHook = 0;
+    g_DebugPowerHook = 0;
     return 1;
 }

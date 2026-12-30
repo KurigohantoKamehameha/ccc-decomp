@@ -23,7 +23,7 @@ struct CharacterData {
     int f18, effectPack;
     char resource[0x230];
     void *motionPaks[8];
-    int uvAnimPak, texBank;
+    void *uvAnimPak, *texBank;
     DListNode node;
     char pad284[0xC];
 

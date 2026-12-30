@@ -208,7 +208,7 @@ void Event_LoadPak(Event *event, int *arg)
     event->state = EVENT_REQUESTED;
 }
 
-void Event_FormatPakName(Event *event, int kind)
+void Event_RequestOutfitPak(Event *event, int kind)
 {
     int id = -1;
     int k = kind;
@@ -555,7 +555,7 @@ void Event_PlayCamera(Event *event, int idx)
         camera->moveTarget = pos;
         camera->moveYaw = zero;
         camera->moveScale = 1.0f;
-        camera->flags = camera->flags | 0x20;
+        camera->flags = camera->flags | CAMERA_DIRTY;
     }
 }
 
@@ -578,7 +578,7 @@ void Event_PlayCameraAt(Event *event, int idx, Vec3W *pos, float yaw)
         camera->moveTarget = *pos;
         camera->moveYaw = yaw;
         camera->moveScale = 1.0f;
-        camera->flags = camera->flags | 0x20;
+        camera->flags = camera->flags | CAMERA_DIRTY;
     }
 }
 
@@ -658,8 +658,8 @@ void Event_HideActors(Event *event)
 {
     for (int i = 0; i < ActorMgr_Count(-1); i++) {
         Actor *actor = Actor_GetAt(i);
-        if (actor && CharaId_IsEnemy(actor->id) && !(actor->stateFlags & 0x4000)) {
-            actor->stateFlags |= 0x4000;
+        if (actor && CharaId_IsEnemy(actor->id) && !(actor->stateFlags & ACTOR_STATE_DISABLED)) {
+            actor->stateFlags |= ACTOR_STATE_DISABLED;
             Event_AddHiddenActor(event, actor);
         }
     }
@@ -1228,7 +1228,7 @@ void Event_RestoreActors(Event *event)
                 Actor_SetPosVec(actor, &pos);
                 Actor_SetRotationVec(actor, &rot);
                 if (!((Q *)event)->keepActorsVisible)
-                    Actor_ShowByName((const char *)Chara_GetSlot(((Q *)event)->e[i].id), 0);
+                    Actor_ShowByName(Chara_GetName(((Q *)event)->e[i].id), 0);
             }
         } else {
             CharaPackInfo *info = (CharaPackInfo *)CharaPack_FindByCharaId(((Q *)event)->e[i].id);

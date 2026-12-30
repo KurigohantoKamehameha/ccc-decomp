@@ -784,7 +784,7 @@ FORCE_INLINE void SetParamLevel(Script *script, int *pc, int *&charaId)
     script->pc = Script_ReadOpOperand(script, pc, &charaId);
     Actor *actor = ReadActor(script);
     if (actor)
-        Chara_SetParamLevel(actor, *charaId);
+        Chara_SetCharaId(actor, *charaId);
 }
 
 FORCE_INLINE void SuspendAllLookAt(Script *script)
@@ -1157,7 +1157,7 @@ FORCE_INLINE void SetEyeTexture(Script *script, int *pc)
     Actor *actor = Actor_FindByName((const char *)name);
     if (actor) {
         Actor_SetEyeTexture(actor, texture);
-        Actor_UpdateMouth(actor);
+        Actor_UpdateFaceTextures(actor);
     }
     script->pc += 2;
 }
@@ -1171,7 +1171,7 @@ FORCE_INLINE void SetMouthTexture(Script *script, int *pc)
     Actor *actor = Actor_FindByName((const char *)name);
     if (actor) {
         Actor_SetMouthTexture(actor, texture);
-        Actor_UpdateMouth(actor);
+        Actor_UpdateFaceTextures(actor);
     }
     script->pc += 2;
 }
@@ -1842,14 +1842,14 @@ FORCE_INLINE void KeepActive(Script *script, int *pc)
 FORCE_INLINE void ReloadScriptPlayer(Script *script)
 {
     if (g_ScriptPlayerId != -1)
-        CharaPack_ReloadByName(Chara_GetSlot(g_ScriptPlayerId));
+        CharaPack_ReloadByName(Chara_GetName(g_ScriptPlayerId));
     script->pc += 1;
 }
 
 FORCE_INLINE void ReloadScriptServant(Script *script)
 {
     if (g_ScriptServantId != -1)
-        CharaPack_ReloadByName(Chara_GetSlot(g_ScriptServantId));
+        CharaPack_ReloadByName(Chara_GetName(g_ScriptServantId));
     script->pc += 1;
 }
 
@@ -2107,7 +2107,7 @@ FORCE_INLINE void PlaceSpawnedServant(Actor *servant, Actor *player, int charaId
             Chara_FillMp(servant, 0, 0);
         servant->flags |= ACTOR_USES_AI | ACTOR_ALWAYS_ACTIVE;
     } else {
-        const char *name = (const char *)Chara_GetSlot(charaId);
+        const char *name = Chara_GetName(charaId);
         Chara_FillMp(servant, 0, 0);
         if (name)
             Actor_ShowByName(name, 0);

@@ -138,7 +138,7 @@ void PoemTask_SpawnLight(PoemTask *poemTask)
         Effect *effect;
         r = Layout_GetPartColorNamed(&poemTask->layout, "light");
         if (r.a && (effect = EffectSystem_Create(0x20C8032, 1))) {
-            effect->flags |= 0x4000;
+            effect->flags |= EFFECT_DRAWN_BACK;
             effect->updateCallback = EffectFollow_Update;
             effect->updateArg = poemTask;
             effect->drawCallback = EffectFollow_Init;

@@ -54,7 +54,7 @@ void BattleEffectLoader_StartLoad(BattleEffectLoader *loader)
         int id = loader->unitIds[i];
         if (id < 0)
             continue;
-        const char *name = (const char *)Chara_GetSlot(id);
+        const char *name = Chara_GetName(id);
         if (!name)
             continue;
         int variant = loader->unitVariants[i];

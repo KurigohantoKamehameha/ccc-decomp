@@ -233,7 +233,7 @@ void Save_SetResumePoint(int mode, int area, int entryPoint)
         g_Save.resumeZ = 0;
         g_Save.resumeYaw = 0;
         g_ResumePosX = 0;
-        D_08B29654 = 0;
+        g_PartnerResumeY = 0;
         g_ResumePosZ = 0;
         g_HasResumePoint = 0;
         g_Save.startFlags |= SAVE_START_AT_AREA;
@@ -250,7 +250,7 @@ void Save_SetResumePoint(int mode, int area, int entryPoint)
         }
         if (partner) {
             g_ResumePosX = partner->position.x;
-            D_08B29654 = partner->position.y;
+            g_PartnerResumeY = partner->position.y;
             g_ResumePosZ = partner->position.z;
             g_HasResumePoint = 1;
         }

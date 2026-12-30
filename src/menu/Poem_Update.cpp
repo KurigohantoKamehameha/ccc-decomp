@@ -36,7 +36,7 @@ void Poem_Update(Poem *poem)
     case 0:
         poem->startEffect = EffectSystem_Create(0x203203C, 1);
         if (((Effect *)poem->startEffect)) {
-            ((Effect *)poem->startEffect)->flags |= 0x4000;
+            ((Effect *)poem->startEffect)->flags |= EFFECT_DRAWN_BACK;
         }
         Se_Play(0x21F);
         poem->phase++;

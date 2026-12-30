@@ -25,7 +25,7 @@ void Event_Draw(int p0);
 void Event_DrawPictures(Event *o);
 void Event_Dtor(int p0, int p1);
 EventPicture *Event_FindPicture(Event *event, int id);
-void Event_FormatPakName(Event *e, int kind);
+void Event_RequestOutfitPak(Event *e, int kind);
 int Event_Get(void);
 int Event_HasEffectFile(Event *o, int id);
 void Event_HideActors(Event *event);

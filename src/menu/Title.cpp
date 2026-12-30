@@ -1,4 +1,5 @@
 #define State Title
+#include "game/effect.h"
 #include "game/save_dialog_task.h"
 #include "game/camera_globals.h"
 #include "game/chunk_funcs.h"
@@ -160,7 +161,7 @@ void Title_Close(void)
     v.y = 10000.0f;
     v.z = 0.0f;
     (*(Vec3W *)&g_Camera->target) = v;
-    Sound_StopStream(g_Sound);
+    Sound_StopEffects(g_Sound);
     if (EffectSystem_IsOpen())
         EffectSystem_Close();
     if (g_TitleEffectPack) {
@@ -449,7 +450,7 @@ void Title_UpdateMenu(void *titleArg)
         Sound_PlayVoice(g_Sound, 0, 0, z, 0, 0x7F);
         Effect *effect = title->startEffect = EffectSystem_Create(0x2032348, 1);
         if (effect)
-            effect->flags |= 0x8000;
+            effect->flags |= EFFECT_DRAWN_OVERLAY;
         break;
     }
     case 1:

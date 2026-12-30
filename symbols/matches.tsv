@@ -85,6 +85,7 @@ src/actor/ActorAi.cpp	08829CB8	SNC 1.2.7503.0	-O2 CPP
 src/actor/ActorAi.cpp	08829D94	SNC 1.2.7503.0	-O2 CPP
 src/actor/ActorAi.cpp	08829E4C	SNC 1.2.7503.0	-O2 CPP
 src/actor/ActorAi.cpp	0882A074	SNC 1.2.7503.0	-O2 CPP
+src/actor/ActorAi.cpp	0882A1A0	SNC 1.2.7503.0	-O2 CPP
 src/actor/ActorAi.cpp	0882A3C0	SNC 1.2.7503.0	-O2 CPP
 src/actor/ActorAi.cpp	0882A3C8	SNC 1.2.7503.0	-O2 CPP
 src/actor/ActorAi.cpp	0882A43C	SNC 1.2.7503.0	-O2 CPP
@@ -248,7 +249,6 @@ src/actor/ActorTextures.cpp	08808670	SNC 1.2.7503.0	-O2 CPP
 src/actor/ActorTextures.cpp	088086B0	SNC 1.2.7503.0	-O2 CPP
 src/actor/ActorTextures.cpp	08808714	SNC 1.2.7503.0	-O2 CPP
 src/actor/Actor_GetWorldMatrix.cpp	08809900	SNC 1.2.7503.0	-O2 CPP
-src/actor/ActorAi.cpp	0882A1A0	SNC 1.2.7503.0	-O2 CPP
 src/actor/Actor_ResolvePosition.cpp	088223E0	SNC 1.2.7503.0	-O2 CPP
 src/actor/Footstep.cpp	0880843C	SNC 1.2.7503.0	-O2 CPP
 src/actor/Footstep.cpp	0880BF08	SNC 1.2.7503.0	-O2 CPP
@@ -355,6 +355,7 @@ src/battle/AtkData.cpp	088245E8	SNC 1.2.7503.0	-O2 CPP
 src/battle/Battle.cpp	0882BDB4	SNC 1.2.7503.0	-O2 CPP
 src/battle/Battle.cpp	0883416C	SNC 1.2.7503.0	-O2 CPP
 src/battle/Battle.cpp	08834D7C	SNC 1.2.7503.0	-O2 CPP
+src/battle/Battle.cpp	08836730	SNC 1.2.7503.0	-O2 CPP
 src/battle/Battle.cpp	088379B8	SNC 1.2.7503.0	-O2 CPP
 src/battle/Battle.cpp	08837ABC	SNC 1.2.7503.0	-O2 CPP
 src/battle/Battle.cpp	0883D57C	SNC 1.2.7503.0	-O2 CPP
@@ -947,7 +948,6 @@ src/battle/BattleUnit_PlaceEffect.cpp	08848B48	SNC 1.2.7503.0	-O2 CPP
 src/battle/BattleUnit_PlayActionVoiceTrap.cpp	0884954C	SNC 1.2.7503.0	-O0 -Xc=cp
 src/battle/Battle_GetAxis.cpp	0884D960	SNC 1.2.7503.0	-O2 CPP
 src/battle/Battle_PickCmds.cpp	08834A70	SNC 1.2.7503.0	-O2 CPP
-src/battle/Battle.cpp	08836730	SNC 1.2.7503.0	-O2 CPP
 src/battle/Command_FormatBoostMp.cpp	088BC654	SNC 1.2.7503.0	-O2 CPP
 src/battle/CommonUi.cpp	08804000	SNC 1.2.7503.0	-O2 CPP
 src/battle/CommonUi.cpp	08804018	SNC 1.2.7503.0	-O2 CPP
@@ -2090,6 +2090,7 @@ src/dungeon/DungeonSelect.cpp	088CAA14	SNC 1.2.7503.0	-O2 CPP
 src/dungeon/DungeonSelect.cpp	088CAA50	SNC 1.2.7503.0	-O2 CPP
 src/dungeon/DungeonSelect.cpp	088CAECC	SNC 1.2.7503.0	-O2 CPP
 src/dungeon/DungeonSelect.cpp	088CB318	SNC 1.2.7503.0	-O2 CPP
+src/dungeon/DungeonSelect.cpp	088CC39C	SNC 1.2.7503.0	-O2 CPP
 src/dungeon/DungeonSelect.cpp	089A443C	SNC 1.2.7503.0	-O2 CPP
 src/dungeon/DungeonSelect.cpp	089A4480	SNC 1.2.7503.0	-O2 CPP
 src/dungeon/DungeonSelect.cpp	089A44AC	SNC 1.2.7503.0	-O2 CPP
@@ -2151,7 +2152,6 @@ src/dungeon/Select.cpp	088CBED8	SNC 1.2.7503.0	-O2 CPP
 src/dungeon/Select.cpp	088CBF64	SNC 1.2.7503.0	-O2 CPP
 src/dungeon/Select.cpp	088CC084	SNC 1.2.7503.0	-O2 CPP
 src/dungeon/Select.cpp	089A46C0	SNC 1.2.7503.0	-O2 CPP
-src/dungeon/DungeonSelect.cpp	088CC39C	SNC 1.2.7503.0	-O2 CPP
 src/dungeon/TriggerGet.cpp	088C5104	SNC 1.2.7503.0	-O2 CPP
 src/dungeon/TriggerGet.cpp	088C5144	SNC 1.2.7503.0	-O2 CPP
 src/dungeon/TriggerGet.cpp	088C5154	SNC 1.2.7503.0	-O2 CPP
@@ -5063,10 +5063,14 @@ src/menu/MyRoom_UnloadTrap.cpp	088CDEE4	SNC 1.2.7503.0	-O0 -Xc=cp
 src/menu/NameEntry.cpp	0888EBBC	SNC 1.2.7503.0	-O3 CPP
 src/menu/NameEntry.cpp	0888EC3C	SNC 1.2.7503.0	-O3 CPP
 src/menu/NameEntry.cpp	0888EC74	SNC 1.2.7503.0	-O3 CPP
+src/menu/NameEntry.cpp	0888EC80	SNC 1.2.7503.0	-O3 CPP
+src/menu/NameEntry.cpp	0888ED64	SNC 1.2.7503.0	-O3 CPP
+src/menu/NameEntry.cpp	0888EFA8	SNC 1.2.7503.0	-O3 CPP
 src/menu/NameEntry.cpp	0888F038	SNC 1.2.7503.0	-O3 CPP
 src/menu/NameEntry.cpp	0888F088	SNC 1.2.7503.0	-O3 CPP
 src/menu/NameEntry.cpp	0888F18C	SNC 1.2.7503.0	-O3 CPP
 src/menu/NameEntry.cpp	0888F230	SNC 1.2.7503.0	-O3 CPP
+src/menu/NameEntry.cpp	0888F3E4	SNC 1.2.7503.0	-O3 CPP
 src/menu/NameEntry.cpp	0888F670	SNC 1.2.7503.0	-O3 CPP
 src/menu/NameEntry.cpp	0888F6A0	SNC 1.2.7503.0	-O3 CPP
 src/menu/NameEntry.cpp	0888F6D0	SNC 1.2.7503.0	-O3 CPP
@@ -5092,10 +5096,12 @@ src/menu/NameEntry.cpp	08890978	SNC 1.2.7503.0	-O3 CPP
 src/menu/NameEntry.cpp	088909FC	SNC 1.2.7503.0	-O3 CPP
 src/menu/NameEntry.cpp	08890A6C	SNC 1.2.7503.0	-O3 CPP
 src/menu/NameEntry.cpp	08890C24	SNC 1.2.7503.0	-O3 CPP
+src/menu/NameEntry.cpp	088910A4	SNC 1.2.7503.0	-O3 CPP
 src/menu/NameEntry.cpp	088914FC	SNC 1.2.7503.0	-O3 CPP
 src/menu/NameEntry.cpp	08891A54	SNC 1.2.7503.0	-O3 CPP
 src/menu/NameEntry.cpp	08891EA8	SNC 1.2.7503.0	-O3 CPP
 src/menu/NameEntry.cpp	08892208	SNC 1.2.7503.0	-O3 CPP
+src/menu/NameEntry.cpp	088924F8	SNC 1.2.7503.0	-O3 CPP
 src/menu/NameEntry.cpp	08893210	SNC 1.2.7503.0	-O3 CPP
 src/menu/NameEntry.cpp	08893918	SNC 1.2.7503.0	-O3 CPP
 src/menu/NameEntry.cpp	089A2170	SNC 1.2.7503.0	-O3 CPP
@@ -5105,6 +5111,7 @@ src/menu/NameEntry.cpp	089A2294	SNC 1.2.7503.0	-O3 CPP
 src/menu/NameEntry.cpp	089A2314	SNC 1.2.7503.0	-O3 CPP
 src/menu/NameEntry.cpp	089A2354	SNC 1.2.7503.0	-O3 CPP
 src/menu/NameEntry.cpp	089A2380	SNC 1.2.7503.0	-O3 CPP
+src/menu/NameEntry.cpp	089A2388	SNC 1.2.7503.0	-O3 CPP
 src/menu/NameEntry.cpp	089A2408	SNC 1.2.7503.0	-O3 CPP
 src/menu/NameEntry.cpp	089A2444	SNC 1.2.7503.0	-O3 CPP
 src/menu/NameEntry.cpp	089A2480	SNC 1.2.7503.0	-O3 CPP
@@ -5113,13 +5120,6 @@ src/menu/NameEntryRes.cpp	08890BA4	SNC 1.2.7503.0	-O2 CPP
 src/menu/NameEntryRes.cpp	08890BCC	SNC 1.2.7503.0	-O2 CPP
 src/menu/NameEntryRes.cpp	08890C0C	SNC 1.2.7503.0	-O2 CPP
 src/menu/NameEntryRes.cpp	08890C1C	SNC 1.2.7503.0	-O2 CPP
-src/menu/NameEntry.cpp	0888ED64	SNC 1.2.7503.0	-O3 CPP
-src/menu/NameEntry.cpp	0888EFA8	SNC 1.2.7503.0	-O3 CPP
-src/menu/NameEntry.cpp	089A2388	SNC 1.2.7503.0	-O3 CPP
-src/menu/NameEntry.cpp	0888EC80	SNC 1.2.7503.0	-O3 CPP
-src/menu/NameEntry.cpp	0888F3E4	SNC 1.2.7503.0	-O3 CPP
-src/menu/NameEntry.cpp	088924F8	SNC 1.2.7503.0	-O3 CPP
-src/menu/NameEntry.cpp	088910A4	SNC 1.2.7503.0	-O3 CPP
 src/menu/NameEntry_UpdateListScroll.cpp	088928D4	SNC 1.2.7503.0	-O2 CPP
 src/menu/NameEntry_UpdateTextColors.cpp	08892DA4	SNC 1.2.7503.0	-O2 CPP
 src/menu/OptionConfig.cpp	088950E8	SNC 1.2.7503.0	-O2 CPP

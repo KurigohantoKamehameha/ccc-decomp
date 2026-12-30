@@ -1,3 +1,4 @@
+#include "game/game_flags.h"
 #include "game/actor_flags.h"
 #include "game/actor_kinds.h"
 #include "game/status_list.h"
@@ -91,7 +92,7 @@ FieldStatus *StatusList_Add(int a, int id, int c, int d)
 int StatusList_GetFlags(void)
 {
     int flags = 0;
-    if (g_GameState.flags & 0x40) {
+    if (g_GameState.flags & GAME_DUNGEON) {
         Actor *master = Actor_GetAt(0);
         if (g_StatusPool) {
             for (DListNode *node = g_StatusList.next; node != &g_StatusList;) {
@@ -211,7 +212,7 @@ void StatusList_Update(void)
                 }
             }
             if (fieldStatus->count != -1 && --fieldStatus->count <= 0) {
-                FieldTrap_ClearStanOn();
+                FieldTrap_ClearStunOn();
                 StatusList_Remove((int)fieldStatus);
             }
             break;

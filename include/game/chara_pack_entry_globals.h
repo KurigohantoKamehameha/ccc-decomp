@@ -6,7 +6,7 @@ extern "C" {
 #endif
 extern float g_ResumePosX;
 extern float g_ResumePosZ;
-extern float D_08B29654;
+extern float g_PartnerResumeY;
 #ifdef __cplusplus
 }
 #endif

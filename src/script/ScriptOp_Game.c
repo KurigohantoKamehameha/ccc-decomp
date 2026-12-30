@@ -300,7 +300,7 @@ int *ScriptOp_Game(Script *script)
         OpenBpt(script, &a);
         break;
     case 1:
-        Bpt_IsDone();
+        Bpt_Close();
         script->pc += 1;
         break;
     case 2:
@@ -525,7 +525,7 @@ int *ScriptOp_Game(Script *script)
         NameEntry_Open();
         // Falls through: the same command also waits.
     case 61:
-        if (NameEntry_IsDone())
+        if (NameEntry_IsOpen())
             return 0;
         script->pc += 1;
         break;
@@ -534,7 +534,7 @@ int *ScriptOp_Game(Script *script)
         script->pc += 2;
         // Falls through as above.
     case 63:
-        if (!Reizyu_IsDone()) {
+        if (!Reizyu_IsOpen()) {
             script->pc += 1;
             break;
         }
@@ -629,7 +629,7 @@ int *ScriptOp_Game(Script *script)
         script->pc += 1;
         break;
     case 85:
-        if (ReizyuLeo_IsDone())
+        if (ReizyuLeo_IsOpen())
             return 0;
         script->pc += 1;
         break;

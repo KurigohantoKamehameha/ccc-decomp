@@ -506,7 +506,7 @@ void BgField_ChangeModelTexAnim(BgField *bgField, int index, unsigned int texAni
         memset(path, 0, 0xFF);
         sprintf((char *)path, "field_new/%03d/%s", bgField->id, texAnimId);
         UvAnimData_Release((UvAnimData *)model->uvAnim);
-        UvAnimData_LoadFileMode4((UvAnimData *)model->uvAnim, (char *)path);
+        UvAnimData_LoadAtHeapEnd((UvAnimData *)model->uvAnim, (char *)path);
         Model_SetUvAnim(&model->model, (int *)model->uvAnim);
     }
 }

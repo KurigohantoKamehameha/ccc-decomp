@@ -7,6 +7,41 @@
 #include "game/task.h"
 
 #ifdef __cplusplus
+enum BattleStep {
+    BATTLE_STEP_RESOLVE = 0x1,
+    BATTLE_STEP_UNIT_ACTIONS = 0x2,
+    BATTLE_STEP_EXTRA_ATTACK = 0x4,
+    BATTLE_STEP_SUPPORT = 0x8,
+    BATTLE_STEP_HOUGU_FIELD_END = 0x10,
+    BATTLE_STEP_REVIVE = 0x20,
+    BATTLE_STEP_FOE_SKILL = 0x40,
+    BATTLE_STEP_SECOND_EXTRA_ATTACK = 0x80,
+    BATTLE_STEP_EXTRA_SKILL = 0x100
+};
+
+enum BattleTimeFlag {
+    BATTLE_TIME_FROZEN = 0x1,
+    BATTLE_TIME_SLOW = 0x2,
+    BATTLE_TURN_SHOWN = 0x4,
+    BATTLE_FOE_ARCHER_USED_HOUGU = 0x8,
+    BATTLE_FOE_CHARGE_BROKEN = 0x10,
+    BATTLE_FOE_HOUGU_COUNTED = 0x20
+};
+
+enum UnitActionFlag {
+    UNIT_ACTION_STARTED = 0x1,
+    UNIT_ACTION_NONE = 0x2,
+    UNIT_ACTION_DONE = 0x4,
+    UNIT_ACTION_EVEN = 0x8,
+    UNIT_ACTION_BOTH_HIT = 0x10,
+    UNIT_ACTION_GUARDS = 0x20,
+    UNIT_ACTION_RECOILS = 0x40,
+    UNIT_ACTION_WAITS_FOR_FOE = 0x80,
+    UNIT_ACTION_NO_COUNTER = 0x100,
+    UNIT_ACTION_DELAYED = 0x200,
+    UNIT_ACTION_IDLES = 0x400
+};
+
 struct BattleUnitArray {
     BattleUnit *u[4];
     BattleUnit *At(int i) const { if (i < 0 || i >= 4) return 0; return u[i]; }

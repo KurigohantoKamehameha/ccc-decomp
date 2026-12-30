@@ -67,7 +67,7 @@ extern const char s_tab_font00[1], s_tab_font01[1], s_tab_font02[1], s_tab_font0
 int NameEntry_Open(void)
 {
     if (g_NameEntry == 0) {
-        g_GameState.flags |= 0x100000;
+        g_GameState.flags |= GAME_SCREEN_OPEN;
         NameEntry *entry = 0;
         NameEntry *memory = (NameEntry *)Mem_New(sizeof(NameEntry));
         if (memory) {
@@ -88,7 +88,7 @@ void NameEntry_Close(void)
     g_GameState.flags &= ~GAME_SCREEN_OPEN;
 }
 
-int NameEntry_IsDone(void)
+int NameEntry_IsOpen(void)
 {
     return (int)g_NameEntry;
 }

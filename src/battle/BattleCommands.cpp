@@ -580,8 +580,8 @@ int Battle_HadHouguCmd(int index)
     int found = 0;
     BattleUnit *unit = Battle_UnitAt(battle->units, index);
     if (unit->kind == CHARA_ARCHER_3) {
-        if (!HasFlag(battle, 0x20) && HasFlag(battle, 0x10)) {
-            battle->timeFlags |= 0x20;
+        if (!HasFlag(battle, BATTLE_FOE_HOUGU_COUNTED) && HasFlag(battle, BATTLE_FOE_CHARGE_BROKEN)) {
+            battle->timeFlags |= BATTLE_FOE_HOUGU_COUNTED;
             return 1;
         }
         return 0;
@@ -743,7 +743,7 @@ void Battle_JudgeNextCmds(Battle *battle)
     BattleUnit *m_u;
     int c[2];
     int last = next >= 6;
-    if (!(battle->stateFlags & 2) || last)
+    if (!(battle->stateFlags & BATTLE_STEP_UNIT_ACTIONS) || last)
         return;
     unsigned char hit;
     int i = 0;
@@ -758,9 +758,9 @@ void Battle_JudgeNextCmds(Battle *battle)
         if (BattleCmd_IsSkill(battle->side[i].cmd[battle->actionIdx]))
             return;
         m_u = At(battle->units, i);
-        if (m_u->HasCond(0x10) && BattleUnit_IsAtNextCmdFrame(m_u)) {
+        if (m_u->HasCond(UNIT_COND_ACTION_LANDS) && BattleUnit_IsAtNextCmdFrame(m_u)) {
             int o = i == 0;
-            if (battle->unitFlags[o] & 0x20)
+            if (battle->unitFlags[o] & UNIT_ACTION_GUARDS)
                 return;
             if (!BattleUnit_IsAlive(At(battle->units, o)))
                 return;

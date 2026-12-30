@@ -42,7 +42,7 @@ TriggerUse *TriggerUse_Ctor(TriggerUse *triggerUse)
     Task_AddChild(g_RootTask, (Task *)triggerUse);
     TriggerUse_RequestPack(triggerUse);
     g_TriggerUse = triggerUse;
-    g_GameState.flags |= 0x100000;
+    g_GameState.flags |= GAME_SCREEN_OPEN;
     return triggerUse;
 }
 
@@ -97,7 +97,7 @@ void TriggerUse_LoadAssets(TriggerUse *triggerUse)
 
 void TriggerUse_ReleasePack(TriggerUse *triggerUse)
 {
-    Sound_StopStream(g_Sound);
+    Sound_StopEffects(g_Sound);
     LayoutRes_Unload(0x48);
     TexBank_Free(0x107);
     ResTable_Remove(0x20);

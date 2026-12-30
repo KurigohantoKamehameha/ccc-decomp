@@ -1,3 +1,4 @@
+#include "game/chara_data_flags.h"
 #include "game/actor.h"
 #include "game/area_funcs.h"
 #include "game/chara_data_funcs.h"
@@ -23,18 +24,18 @@ int CharaData_GetModelFlags(ActorSettings *actorSettings, int unused)
     int flags = 0;
     if (actorSettings->flags & 1)
         flags = 1;
-    if (actorSettings->flags & 4)
+    if (actorSettings->flags & ACTOR_SETTING_UV_ANIM)
         flags |= 8;
-    if (actorSettings->flags & 0x10)
+    if (actorSettings->flags & ACTOR_SETTING_TEXTURE_SET)
         flags |= 0x10;
-    if (actorSettings->flags & 0x20)
+    if (actorSettings->flags & ACTOR_SETTING_EFFECT_PACK)
         flags |= 0x20;
-    if (actorSettings->flags & 0x200)
+    if (actorSettings->flags & ACTOR_SETTING_EYE_TEXTURES)
         flags |= 0x400;
-    if (actorSettings->flags & 0x400)
+    if (actorSettings->flags & ACTOR_SETTING_MOUTH_TEXTURES)
         flags |= 0x800;
     flags |= 0x200;
-    if (Area_UsesMotionPak4() && (actorSettings->flags & 0x80))
+    if (Area_UsesMotionPak4() && (actorSettings->flags & ACTOR_SETTING_SECOND_MOTION_PAK))
         flags |= 0x100;
     return flags;
 }
@@ -54,19 +55,19 @@ void CharaData_Free(CharacterData *data)
     for (i = 0; i < 8; i++)
         if (((void **)&data->motionPaks)[i])
             MotionPak_Release((MotionPak *)(((void **)&data->motionPaks)[i]));
-    if ((*(void **)&data->uvAnimPak))
-        UvAnimPak_Release((UvAnimPak *)(*(void **)&data->uvAnimPak));
-    if (!(data->flags & 4)) {
-        if ((*(void **)&data->texBank)) {
-            TexBank_Destroy((TexBankEntry *)(*(void **)&data->texBank));
-            Mem_Free((*(void **)&data->texBank));
+    if (data->uvAnimPak)
+        UvAnimPak_Release((UvAnimPak *)data->uvAnimPak);
+    if (!(data->flags & CHARA_DATA_SHARES_PAKS)) {
+        if (data->texBank) {
+            TexBank_Destroy((TexBankEntry *)data->texBank);
+            Mem_Free(data->texBank);
         }
         if (data->effectPack) {
             EffectSystem_RemovePack(data->effectPack);
             File_Free((void *)data->effectPack);
         }
     }
-    if (data->flags & 0x80)
+    if (data->flags & CHARA_DATA_PORTRAIT_LOADED)
         Portrait_Free((*(void **)&data->id));
     DList_Remove(&data->node);
     if (data) {

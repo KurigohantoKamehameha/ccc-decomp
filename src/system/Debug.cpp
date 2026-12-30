@@ -3,14 +3,14 @@
 
 typedef void (*Fn)(int, int, void *);
 
-int Debug_CallPrintHook(int a, int b, void *c)
+int Debug_CallPowerHook(int a, int b, void *c)
 {
-    if ((*(Fn *)&g_DebugPrintHook))
-        (*(Fn *)&g_DebugPrintHook)(a, b, c);
+    if ((*(Fn *)&g_DebugPowerHook))
+        (*(Fn *)&g_DebugPowerHook)(a, b, c);
     return 0;
 }
 
-void Debug_SetPrintHook(void *hook)
+void Debug_SetPowerHook(void *hook)
 {
-    g_DebugPrintHook = hook;
+    g_DebugPowerHook = hook;
 }

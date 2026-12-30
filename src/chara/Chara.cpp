@@ -1,3 +1,4 @@
+#include "game/chara_data_flags.h"
 #include "game/asset_selection.h"
 #include "game/sg_entry_funcs.h"
 #include "game/area_funcs.h"
@@ -193,8 +194,8 @@ void Chara_LoadMotion(Actor *actor)
     }
     if (g_GameState.flags & GAME_DUNGEON) {
         CharacterData *entry = CharaData_Find(actor->id);
-        if (entry && (entry->flags & 0x200) && CharaId_LoadSoundBank(entry->id))
-            entry->flags |= 0x40;
+        if (entry && (entry->flags & CHARA_DATA_SOUND) && CharaId_LoadSoundBank(entry->id))
+            entry->flags |= CHARA_DATA_SOUND_LOADED;
     }
     if (actor) {
         switch (actor->id) {
@@ -222,7 +223,7 @@ void Chara_ReleaseMotion(Actor *actor)
     if (!actor)
         return;
     characterData = CharaData_Find(actor->id);
-    if (characterData && (characterData->flags & 0x200))
+    if (characterData && (characterData->flags & CHARA_DATA_SOUND))
         CharaId_FreeSoundBank(characterData->id);
     {
         int *q = &((struct R *)actor->motionSet)->f8->f4;
@@ -367,7 +368,7 @@ Actor *Chara_LoadModel(int side, int kind, int id, int slot, int charaId, bool p
     Chara_InitParams(actor, arg7, (void *)arg6, 0);
     if (player && kind != 0 && kind != 1)
         Chara_InitMp(actor);
-    Chara_LoadModelFiles((Model *)data, CharaData_GetModelFlags(actor->settings, id), 0, player, async);
+    Chara_LoadModelFiles((CharacterData *)data, CharaData_GetModelFlags(actor->settings, id), 0, player, async);
     if (data->scriptSlot >= 0) {
         if (actor->assetFlags & 2)
             sprintf(path, s_chr_s_04d_1d_1d_psp_ex_Im, name, variant, data->scriptSlot, 0);
@@ -403,9 +404,9 @@ Actor *Chara_LoadModel(int side, int kind, int id, int slot, int charaId, bool p
         MotionSet_SetPak(actor->motionSet, 2, CommonUi_GetMotionPak(1));
     bool second = false;
     if (force) {
-        if (actor->settings->flags & 0x80)
+        if (actor->settings->flags & ACTOR_SETTING_SECOND_MOTION_PAK)
             second = true;
-    } else if ((actor->settings->flags & 0x80) && Area_UsesMotionPak4())
+    } else if ((actor->settings->flags & ACTOR_SETTING_SECOND_MOTION_PAK) && Area_UsesMotionPak4())
         second = true;
     if (second) {
         if (data->scriptSlot >= 0)
@@ -423,7 +424,7 @@ Actor *Chara_LoadModel(int side, int kind, int id, int slot, int charaId, bool p
             sprintf(path, s_chr_s_obj_dat, name);
         FieldObj_LoadScript(path, actor->scriptSlot + 10);
     }
-    if (actor->settings->flags & 4) {
+    if (actor->settings->flags & ACTOR_SETTING_UV_ANIM) {
         sprintf(path, s_chr_s_0004_tab, name);
         CharaData_GetUvAnimPak((CharacterData *)data, (int *)&actor->attachment, (int)path, 0);
         MotionSet_SetUvAnims(actor->motionSet, (int)actor->attachment);
@@ -529,13 +530,13 @@ Actor *Chara_LoadModel(int side, int kind, int id, int slot, int charaId, bool p
     }
     if (player)
         Actor_OnLoadedStub(actor);
-    if (actor->settings->flags & 0x100) {
+    if (actor->settings->flags & ACTOR_SETTING_ANIM_PAK) {
         char buf[0x80];
         memset(buf, 0, 0x80);
         if (data->scriptSlot >= 0)
-            sprintf(buf, s_chr_s_0000_d_fcb, Chara_GetSlot(id), data->scriptSlot);
+            sprintf(buf, s_chr_s_0000_d_fcb, Chara_GetName(id), data->scriptSlot);
         else
-            sprintf(buf, s_chr_s_0000_fcb, Chara_GetSlot(id));
+            sprintf(buf, s_chr_s_0000_fcb, Chara_GetName(id));
         int file = (int)File_Load(buf, 0, 0, -1, 0, 0);
         if (file) {
             actor->file = file;
@@ -544,44 +545,44 @@ Actor *Chara_LoadModel(int side, int kind, int id, int slot, int charaId, bool p
             actor->model.boneListener = &actor->materialAnimCallback;
         }
     }
-    if (actor->settings->flags & 0x200) {
+    if (actor->settings->flags & ACTOR_SETTING_EYE_TEXTURES) {
         char buf[0x80];
         memset(buf, 0, 0x80);
         if (data->scriptSlot >= 0)
-            sprintf(buf, s_chr_s_0002_d_txb, Chara_GetSlot(id), data->scriptSlot);
+            sprintf(buf, s_chr_s_0002_d_txb, Chara_GetName(id), data->scriptSlot);
         else
-            sprintf(buf, s_chr_s_0002_txb, Chara_GetSlot(id));
+            sprintf(buf, s_chr_s_0002_txb, Chara_GetName(id));
         ActorTextures_Load(&actor->eyeTextures, buf);
     }
-    if (actor->settings->flags & 0x400) {
+    if (actor->settings->flags & ACTOR_SETTING_MOUTH_TEXTURES) {
         char buf[0x80];
         memset(buf, 0, 0x80);
         if (data->scriptSlot >= 0)
-            sprintf(buf, s_chr_s_0003_d_txb, Chara_GetSlot(id), data->scriptSlot);
+            sprintf(buf, s_chr_s_0003_d_txb, Chara_GetName(id), data->scriptSlot);
         else
-            sprintf(buf, s_chr_s_0003_txb, Chara_GetSlot(id));
+            sprintf(buf, s_chr_s_0003_txb, Chara_GetName(id));
         ActorTextures_Load(&actor->mouthTextures, buf);
     }
-    if (actor->settings->flags & 0x800) {
+    if (actor->settings->flags & ACTOR_SETTING_COSTUME_TEXTURES) {
         char buf[0x80];
         memset(buf, 0, 0x80);
         if (data->scriptSlot >= 0)
-            sprintf(buf, s_chr_s_0010_d_txb, Chara_GetSlot(id), data->scriptSlot);
+            sprintf(buf, s_chr_s_0010_d_txb, Chara_GetName(id), data->scriptSlot);
         else
-            sprintf(buf, s_chr_s_0010_txb, Chara_GetSlot(id));
+            sprintf(buf, s_chr_s_0010_txb, Chara_GetName(id));
         ActorTextures_Load(&actor->costumeTextures, buf);
         actor->costumeTextures.mode = 0;
-    } else if (actor->settings->flags & 0x1000) {
+    } else if (actor->settings->flags & ACTOR_SETTING_COSTUME_TEXTURES_ALT) {
         char buf[0x80];
         memset(buf, 0, 0x80);
         if (data->scriptSlot >= 0)
-            sprintf(buf, s_chr_s_0011_d_txb, Chara_GetSlot(id), data->scriptSlot);
+            sprintf(buf, s_chr_s_0011_d_txb, Chara_GetName(id), data->scriptSlot);
         else
-            sprintf(buf, s_chr_s_0011_txb, Chara_GetSlot(id));
+            sprintf(buf, s_chr_s_0011_txb, Chara_GetName(id));
         ActorTextures_Load(&actor->costumeTextures, buf);
         actor->costumeTextures.mode = (void *)1;
     }
-    if (player && (actor->settings->flags & 0x2000))
+    if (player && (actor->settings->flags & ACTOR_SETTING_DUNGEON_ICON))
         Chara_LoadDungeonIcon(actor->id, actor->variant, (actor->assetFlags & 2) != 0, async);
     Actor_InitCostume(actor, id, g_Save.costumePart0, g_Save.costumePart1, g_Save.costumePart2, g_Save.glassColor,
         g_Save.legColor, g_Save.accessoryFlags, g_Save.accessoryFlags2);
@@ -628,7 +629,7 @@ void Chara_ReleaseResources(Actor *actor, unsigned char full)
         Actor_ReleaseLookAtNpc(actor);
     }
     CharaData_ReleaseModel(entry, (int)&actor->model);
-    if (full && (actor->settings->flags & 0x2000))
+    if (full && (actor->settings->flags & ACTOR_SETTING_DUNGEON_ICON))
         Chara_FreeDungeonIcon(actor->id, actor->variant, (actor->assetFlags & 2) != 0);
 
     ActorTextures_Release(&actor->costumeTextures);
@@ -692,7 +693,7 @@ CharacterData *Chara_LoadData(int id, unsigned int flags, int arg10, int arg0C, 
     entry->effectPack = 0;
     entry->group = CharaId_GetBase(id);
     DList_InsertBefore((DListNode *)((char *)&g_CharaDataList), &entry->node);
-    if (entry->flags & 0x1000)
+    if (entry->flags & CHARA_DATA_EX_VERSION)
         sprintf(path, s_chr_s_0000_ex_dat_2, g_CharaNames[CharaId_GetBase(id)]);
     else
         sprintf(path, s_chr_s_0000_dat_2, g_CharaNames[CharaId_GetBase(id)]);
@@ -742,15 +743,15 @@ void *Chara_LoadTextures(int character, int variant, int kind, Model *slot, unsi
     switch (kind) {
     case 2:
         if (variant >= 0)
-            sprintf(path, s_chr_s_0004_d0_txb, Chara_GetSlot(character), variant);
+            sprintf(path, s_chr_s_0004_d0_txb, Chara_GetName(character), variant);
         else
-            sprintf(path, s_chr_s_0004_txb, Chara_GetSlot(character));
+            sprintf(path, s_chr_s_0004_txb, Chara_GetName(character));
         break;
     case 3:
         if (variant >= 0)
-            sprintf(path, s_chr_s_0006_d0_txb, Chara_GetSlot(character), variant);
+            sprintf(path, s_chr_s_0006_d0_txb, Chara_GetName(character), variant);
         else
-            sprintf(path, s_chr_s_0006_txb, Chara_GetSlot(character));
+            sprintf(path, s_chr_s_0006_txb, Chara_GetName(character));
         break;
     }
     if (!TexPack_Load(path, (ActorTextures *)entry->texture, mode)) {
@@ -859,14 +860,14 @@ int Chara_FindIdByName(const char *name)
 
 struct Actor;
 
-const Actor *Chara_GetSlot(int i)
+const char *Chara_GetName(int charaId)
 {
-    if (i >= 0 && (unsigned)i < 256)
-        return (const Actor *)&g_CharaNames[i];
+    if (charaId >= 0 && (unsigned)charaId < 256)
+        return (const char *)&g_CharaNames[charaId];
     return 0;
 }
 
-void Chara_SetParamLevel(Actor *actor, int charaId)
+void Chara_SetCharaId(Actor *actor, int charaId)
 {
     if (actor->kind == ACTOR_KIND_PLAYER) {
         return;
@@ -2012,7 +2013,7 @@ int Chara_PickSkillCmd(Actor *actor, int kind)
 void Chara_LoadCamBank(BattleUnit *unit)
 {
     char path[256];
-    sprintf(path, s_chr_s_cam_bnk, Chara_GetSlot(unit->kind));
+    sprintf(path, s_chr_s_cam_bnk, Chara_GetName(unit->kind));
     unit->camBank = (int)CamBank_Load((int)path);
 }
 

@@ -1042,12 +1042,12 @@ int BattleUnit_TryAddEffect(
             }
             if (pct > 0 && !immune && Has0((unit->effects), 0x1F)) {
                 res = 0;
-                target->hitFlags |= 0x8000;
+                target->hitFlags |= HIT_EFFECT_BLOCKED;
             } else if (pct > 0 && !immune) {
                 int lv = Resist(unit, grp);
                 if (lv >= 255) {
                     res = 0;
-                    target->hitFlags |= 0x10000;
+                    target->hitFlags |= HIT_NO_EFFECT;
                 } else if (lv <= 0 || pct >= 255)
                     res = 1;
                 else {
@@ -1105,7 +1105,7 @@ int BattleUnit_TryAddEffect(
                         play = true;
                         break;
                     case 9:
-                        target->hitFlags |= 0x400;
+                        target->hitFlags |= HIT_STUNS;
                         play = true;
                         break;
                     case 0xA:
@@ -1119,14 +1119,14 @@ int BattleUnit_TryAddEffect(
                     case 0x14:
                     case 0x15:
                     case 0x1C:
-                        target->hitFlags |= 0x800;
+                        target->hitFlags |= HIT_ADDS_STATUS;
                         break;
                     case 0x10:
                     case 0x11:
                     case 0x12:
                     case 0x13:
                     case 0x16:
-                        target->hitFlags |= 0x20;
+                        target->hitFlags |= HIT_ADDS_AILMENT;
                         play = true;
                         break;
                     case 0x17:
@@ -1142,7 +1142,7 @@ int BattleUnit_TryAddEffect(
                     case 0x31:
                     case 0x32:
                     case 0x33:
-                        target->hitFlags |= 0x1000;
+                        target->hitFlags |= HIT_ADDS_EFFECT;
                         break;
                     }
                     if (play) {

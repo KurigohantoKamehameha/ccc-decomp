@@ -696,7 +696,7 @@ void FieldScene_StartBattle(FieldScene *fieldScene, Actor *player, Actor *enemy,
     if (fieldScene->flags & 0x400) {
         return;
     }
-    Sound_StopStream((Sound *)g_Sound);
+    Sound_StopEffects((Sound *)g_Sound);
     ActorMgr_DeleteStepEffects();
     if (enemy->fx) {
         FieldEffect_Delete((int)enemy->fx);

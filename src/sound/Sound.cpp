@@ -216,7 +216,7 @@ int Sound_PlaySeIndex(Sound *sound, int id, unsigned char single, int fade, int 
     if (id >= 0 && id < SE_COUNT) {
         SoundEffect se = g_SeTable[id];
         if (sound->banks[se.bank] != -1)
-            return Sound_PlaySe(sound, se.bank, se.cue, se.priority, single, fade, volume, pan);
+            return Sound_PlaySe(sound, se.bank, se.program, se.tone, single, fade, volume, pan);
     }
     return 0;
 }
@@ -380,7 +380,7 @@ void Sound_StopBank(Sound *sound, int bank)
 }
 
 // Stops the sound effects, not the streams, despite its name.
-void Sound_StopStream(Sound *sound)
+void Sound_StopEffects(Sound *sound)
 {
     SeVoice_ReleaseAll();
     sound->queueDelay = -1;
@@ -473,7 +473,7 @@ void Sound_FadeOutStreams(Sound *sound, int frames)
 
 void Sound_SilenceStreams(Sound *sound)
 {
-    Sound_StopStream(sound);
+    Sound_StopEffects(sound);
     Sound_FadeOutStreams(sound, 0);
 }
 

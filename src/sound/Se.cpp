@@ -14,7 +14,7 @@ int Se_Play(int se)
     if (se < 0)
         return 0;
     return Sound_PlaySe(
-        (Sound *)g_Sound, g_SeTable[se].bank, g_SeTable[se].cue, g_SeTable[se].priority, 1, 0, FULL_VOLUME, CENTER_PAN);
+        (Sound *)g_Sound, g_SeTable[se].bank, g_SeTable[se].program, g_SeTable[se].tone, 1, 0, FULL_VOLUME, CENTER_PAN);
 }
 
 int Se_IsPlaying(int id)

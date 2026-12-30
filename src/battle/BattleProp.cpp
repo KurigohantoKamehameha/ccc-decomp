@@ -64,7 +64,7 @@ int BattleProp_LoadUvAnim(BattleProp *prop, int file)
         return 0;
     if (prop->model == 0)
         return 0;
-    UvAnimData_LoadFileMode4((UvAnimData *)prop->model->uvAnim, (char *)file);
+    UvAnimData_LoadAtHeapEnd((UvAnimData *)prop->model->uvAnim, (char *)file);
     Model_SetUvAnim((Model *)prop->model->models, (int *)prop->model->uvAnim);
     return 1;
 }

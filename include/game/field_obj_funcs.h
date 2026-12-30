@@ -41,7 +41,7 @@ void FieldObj_DrawFirstUnlessBarrier(FieldObj *fieldObj);
 int FieldObj_IsCheckpoint(FieldObj *fieldObj);
 int FieldObj_IsDoor(FieldObj *fieldObj);
 int FieldObj_IsEnabledId(int id);
-int FieldObj_IsEnemyFlag(FieldObj *fieldObj);
+int FieldObj_GetEnemyFlagId(FieldObj *fieldObj);
 int FieldObj_IsEnemyFlagObj(FieldObj *fieldObj);
 int FieldObj_IsMinimapIcon(FieldObj *fieldObj);
 int FieldObj_IsRareTreasure(FieldObj *fieldObj);
