@@ -1,3 +1,4 @@
+#include "game/battle_effect_paths.h"
 #include "game/force_inline.h"
 #include "game/pad.h"
 #include "game/pad_funcs.h"
@@ -314,11 +315,10 @@ int Battle_ShowTickResults(Battle *battle)
     return 0;
 }
 
-void Battle_RequestVsPack(int p0)
+void Battle_RequestVsPack(BattleEffectLoader *loader)
 {
-    BattleEffectPaths_SetVs((BattleEffectPaths *)(p0 + 140), (const char *)(&s_pack_0000_btl_vs));
-    int r1 = (int)BattleEffectPaths_GetVsPath((BattleEffectPaths *)(p0 + 140));
-    Pak_Request((const char *)r1, 0, -1, 0, 0);
+    BattleEffectPaths_SetVs(&loader->paths, s_pack_0000_btl_vs);
+    Pak_Request((const char *)BattleEffectPaths_GetVsPath(&loader->paths), 0, -1, 0, 0);
 }
 
 void Battle_NewStub(void)
@@ -437,13 +437,12 @@ bool Battle_IsFoeFlagged(void)
     return 0;
 }
 
-int Battle_TestFlags(int p0)
+int Battle_TestFlags(int flags)
 {
-    Battle *result = Battle_Get();
-    if (result == 0) {
+    Battle *battle = Battle_Get();
+    if (!battle)
         return 0;
-    }
-    return ((result->stateFlags & p0) != 0);
+    return (battle->stateFlags & flags) != 0;
 }
 
 BattleHud *Battle_GetHud(void)
@@ -454,7 +453,7 @@ BattleHud *Battle_GetHud(void)
     return battle->hud;
 }
 
-BattleUnit *Battle_GetPlayerUnit(int arg0)
+BattleUnit *Battle_GetPlayerUnit(int unused)
 {
     Battle *battle = Battle_Get();
     if (battle) {
@@ -592,15 +591,13 @@ int Battle_BeginVsPhase(Battle *battle)
     return ret;
 }
 
-int Battle_BeginPhase2(Battle *battle, int arg1)
+int Battle_BeginPhase2(Battle *battle, int arg)
 {
-    unsigned long new_var;
-    int new_var2;
-    new_var = 0;
-    new_var2 = arg1 & 0xFF;
+    int result = 0;
+    int phaseArg = arg & 0xFF;
     battle->phase = 2;
-    g_BattlePhase2Arg = new_var2;
-    return new_var;
+    g_BattlePhase2Arg = phaseArg;
+    return result;
 }
 
 int Battle_BeginPhase3(Battle *battle)
@@ -757,10 +754,10 @@ extern "C" int Battle_GetDistanceBand(Battle *battle, float distance)
     }
 }
 
-void Battle_Finish(int p0)
+void Battle_Finish(Battle *battle)
 {
-    Battle_DecideResult((Battle *)p0);
-    Battle_RunSubScript((Battle *)p0, 6);
+    Battle_DecideResult(battle);
+    Battle_RunSubScript(battle, 6);
 }
 
 int Battle_TakeNextShot(Battle *battle)
@@ -770,16 +767,16 @@ int Battle_TakeNextShot(Battle *battle)
     return shot;
 }
 
-void Battle_Exit(Battle *battle, int f)
+void Battle_Exit(Battle *battle, int flag)
 {
     if (battle) {
-        *(void **)((char *)battle + 0x44) = (void *)Battle_vtable;
+        *(void **)((char *)battle + 0x44) = Battle_vtable;
         Battle_Cleanup(battle);
         BattleEffect_Close();
         Battle_ReleaseMemory();
         Battle_ClearGlobal();
         Task_Dtor(battle, 0);
-        if (f & 1)
+        if (flag & 1)
             Mem_Free(battle);
     }
 }
@@ -831,7 +828,7 @@ void Battle_Init(Battle *battle, BattleParam *arg)
 void Battle_Cleanup(Battle *battle)
 {
     if (g_BattleFadeEffect) {
-        BattleFade_Dtor((int)g_BattleFadeEffect, 3);
+        BattleFade_Dtor(g_BattleFadeEffect, 3);
         g_BattleFadeEffect = 0;
     }
     if (battle->hud) {
@@ -869,28 +866,27 @@ void Battle_Cleanup(Battle *battle)
     }
 }
 
-void Battle_LoadStub(Battle *arg0)
+void Battle_LoadStub(Battle *battle)
 {
 }
 
-void Battle_CleanupStub(Battle *arg0)
+void Battle_CleanupStub(Battle *battle)
 {
 }
 
-void Battle_ResetTurn(Battle *arg0)
+void Battle_ResetTurn(Battle *battle)
 {
-    Battle_ResetCmds(arg0);
-    BattleHud *result = Battle_GetHud();
-    if (result == 0) {
+    Battle_ResetCmds(battle);
+    BattleHud *hud = Battle_GetHud();
+    if (!hud)
         return;
-    }
-    result->logLevel = 1;
-    result->logFrame = 0;
-    result->logId = 0;
-    BattleHud_ShowTurnCount(result);
-    result->logLevel = -1;
-    result->logFrame = 0;
-    result->logId = -1;
+    hud->logLevel = 1;
+    hud->logFrame = 0;
+    hud->logId = 0;
+    BattleHud_ShowTurnCount(hud);
+    hud->logLevel = -1;
+    hud->logFrame = 0;
+    hud->logId = -1;
 }
 
 struct Units {
@@ -1692,7 +1688,7 @@ int Battle_Load(Battle *view)
         } else
             view->unitArray.u[i] = 0;
     }
-    BattleEffect_SetHouguFieldIds((int)snd, n);
+    BattleEffect_SetHouguFieldIds(snd, n);
     Battle_LoadStub(view);
     Battle_GetUnitPositions(view, 3, (UnitPosition *)pos);
     FieldMap *h2 = (FieldMap *)BattleEffect_GetField(0);
@@ -2000,7 +1996,7 @@ void BattleEvent_UpdateDisplay(BattleUnit *unit, bool submit)
             int actor = (int)unit->actor;
             DrawCommand *cmd = (DrawCommand *)*g_RenderQueue;
             cmd->op = 27;
-            cmd->callback = BattleUnit_DrawShadow;
+            cmd->callback = (void (*)(int))BattleUnit_DrawShadow;
             cmd->actor = actor;
             *g_RenderQueue += sizeof(DrawCommand);
             *(int *)*g_RenderQueue = 0;
@@ -2026,27 +2022,16 @@ void BattleEvent_UpdateDisplay(BattleUnit *unit, bool submit)
     }
 }
 
-void BattleField_ShowShape(int param_1, unsigned int name, unsigned char param_3)
+void BattleField_ShowShape(int index, const char *name, unsigned char show)
 {
-    unsigned int new_var2;
-    int *new_var;
-    int *piVar1;
-    new_var2 = BattleEffect_GetField(0);
-    new_var = (int *)new_var2;
-    piVar1 = new_var;
-    if (piVar1 != 0x0) {
-        Model_ShowMesh((Model *)(((*piVar1) + (param_1 * 0x6c0)) + 0x10), (const char *)name, (0, param_3));
-    }
-    return;
+    FieldMap *field = (FieldMap *)BattleEffect_GetField(0);
+    if (field)
+        Model_ShowMesh((Model *)(*(int *)field + index * 0x6C0 + 0x10), name, show);
 }
 
-void HouguField_ShowShape(int param_1, unsigned int name, unsigned char show)
+void HouguField_ShowShape(int index, const char *name, unsigned char show)
 {
-    int *piVar1;
-
-    piVar1 = (int *)BattleEffect_GetField(1);
-    if (piVar1 != 0x0) {
-        Model_ShowMesh((Model *)(*piVar1 + param_1 * 0x6c0 + 0x10), (const char *)name, show);
-    }
-    return;
+    FieldMap *field = (FieldMap *)BattleEffect_GetField(1);
+    if (field)
+        Model_ShowMesh((Model *)(*(int *)field + index * 0x6C0 + 0x10), name, show);
 }

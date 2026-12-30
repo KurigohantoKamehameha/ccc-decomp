@@ -1,3 +1,4 @@
+#include "game/file_buffer.h"
 #include "game/dungeon_map.h"
 #include "game/collision.h"
 #include "game/dungeon_map_funcs.h"
@@ -26,16 +27,14 @@ void DungeonMap_Relocate(void *hArg)
     h->flags |= 1;
 }
 
-void *DungeonMap_Load(char *param_1)
+void *DungeonMap_Load(const char *path)
 {
-    void *pvVar1;
-    unsigned char auStack_30[28];
-
-    FileBuffer_Ctor((FileBuffer *)auStack_30);
-    pvVar1 = File_Load(param_1, 0, (int)(0x0), -1, (int)(0x0), 0);
-    DungeonMap_Relocate(pvVar1);
-    FileBuffer_Dtor((FileBuffer *)auStack_30, 2);
-    return pvVar1;
+    FileBuffer unused;
+    FileBuffer_Ctor(&unused);
+    void *map = File_Load(path, 0, 0, -1, 0, 0);
+    DungeonMap_Relocate(map);
+    FileBuffer_Dtor(&unused, 2);
+    return map;
 }
 
 typedef struct Cell {

@@ -822,7 +822,7 @@ FORCE_INLINE void PauseModel(Particle *particle)
 
 FORCE_INLINE void AddBonePos(Effect *effect, Vec3 &pos, Vec4A &t)
 {
-    Bone_LoadPositionOrZero(&t, effect->skeleton, g_EffectRenderContext.kind - ATTACH_BONE_FIRST);
+    Bone_LoadPositionOrZero((Vec4 *)&t, (Model **)effect->skeleton, g_EffectRenderContext.kind - ATTACH_BONE_FIRST);
     Vfpu_Vec3Add(&pos, (Vec3 *)&t, &pos);
 }
 
@@ -960,7 +960,7 @@ FORCE_INLINE Mat44A *TurnByModel(Effect *effect, Vec3 &pos, Mat44A *a, Mat44A &t
 
 FORCE_INLINE Mat44A *TurnByBone(Effect *effect, Vec3 &pos, Mat44A *a, Mat44A &t)
 {
-    Bone_LoadRotation(&t, effect->skeleton, g_EffectRenderContext.kind - ATTACH_BONE_FIRST);
+    Bone_LoadRotation((float *)&t, (Model **)effect->skeleton, g_EffectRenderContext.kind - ATTACH_BONE_FIRST);
     Mat4_TransformPoint((float *)&pos, (float *)&pos, (float *)&t);
     return UseMatrix(a, &t);
 }
@@ -1571,7 +1571,7 @@ void Particle_DrawBurst(Particle *particle, Emitter *emitter, int arg2)
     if (ry > lim)
         ry = lim;
     angle = 0.0f;
-    vertex = (TexColorVertex *)sceGuGetMemory(0xF0);
+    vertex = sceGuGetMemory(0xF0);
     i = 0;
     cur = vertex;
     for (i = 0, cur = vertex; i < vertexCount; i++, cur++) {
@@ -1853,11 +1853,11 @@ void Particle_GetAttachPos(Particle *particle, Vec3 *out, Emitter *emitter, int 
             if (skeleton) {
                 if (mode == FOLLOW_POSITION) {
                     Vec3A tmp;
-                    Bone_LoadPositionOrZero(&tmp, skeleton, attachKind - ATTACH_BONE_FIRST);
+                    Bone_LoadPositionOrZero((Vec4 *)&tmp, (Model **)skeleton, attachKind - ATTACH_BONE_FIRST);
                     Vfpu_Vec3Add(&pos, (Vec3 *)&tmp, &pos);
                 } else if (mode == FOLLOW_ROTATION) {
                     Mat4A tmp;
-                    Bone_LoadRotation(&tmp, skeleton, attachKind - ATTACH_BONE_FIRST);
+                    Bone_LoadRotation((float *)&tmp, (Model **)skeleton, attachKind - ATTACH_BONE_FIRST);
                     Mat4_TransformPoint((float *)&pos, (const float *)&pos, (const float *)&tmp);
                 }
             }

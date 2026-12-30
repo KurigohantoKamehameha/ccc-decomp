@@ -13,7 +13,7 @@ void CharaAnimPaks_Dtor(CharaAnimPaks *charaAnimPaks, int p1);
 MaterialAnim *CharaAnimPaks_Find(CharaAnimPaks *paks, int id);
 int CharaAnimPaks_GetCount(CharaAnimPaks *paks);
 void CharaAnimPaks_Load(CharaAnimPaks *charaAnimPaks, void *ar, unsigned char pooled);
-int CharaAnimPaks_New(int p0);
+void *CharaAnimPaks_New(int size);
 void CharaAnimPaks_Release(CharaAnimPaks *paks);
 void CharaAnimPaks_Trap(void);
 void CharaAnimPaks_UpdateStub(CharaAnimPaks *charaAnimPaks);

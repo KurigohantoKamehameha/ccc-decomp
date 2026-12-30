@@ -81,10 +81,10 @@ void HuntingHud_Dtor(HuntingHud *huntingHud, int f)
     }
 }
 
-void HuntingHud_Start(int p0)
+void HuntingHud_Start(HuntingHud *hud)
 {
-    Task_AddChild((Task *)g_RootTask, (Task *)p0);
-    Task_SetPriority((Task *)p0, 0x7);
+    Task_AddChild(g_RootTask, (Task *)hud);
+    Task_SetPriority((Task *)hud, 7);
 }
 
 void HuntingHud_UpdateStub(void)

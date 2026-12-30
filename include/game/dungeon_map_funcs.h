@@ -7,7 +7,7 @@ typedef struct Vec3 Vec3;
 extern "C" {
 #endif
 int DungeonMap_IsBetween(void *o, Vec3 *p, Vec3 *a, Vec3 *b);
-void *DungeonMap_Load(char *param_1);
+void *DungeonMap_Load(const char *path);
 void DungeonMap_Relocate(void *hArg);
 #ifdef __cplusplus
 }

@@ -4,7 +4,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-void *EventModelSlot_Ctor(void *arg0);
+int *EventModelSlot_Ctor(int *slot);
 #ifdef __cplusplus
 }
 #endif

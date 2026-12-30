@@ -22,11 +22,10 @@ extern char s_paramData_ServentParamTbl_bin[1], s_paramData_MasterParamTbl_bin[1
     s_paramData_chrParamEx_cpxb[1];
 }
 
-int Level_GetNextExp(int arg0)
+int Level_GetNextExp(int level)
 {
-    if (arg0 < 0x63) {
-        return arg0 * arg0 * 0xA;
-    }
+    if (level < 99)
+        return level * level * 10;
     return 0;
 }
 

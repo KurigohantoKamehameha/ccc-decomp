@@ -53,9 +53,9 @@ extern char EventActorRestore_Ctor[];
 extern char EventHiddenActor_Ctor[];
 }
 
-void Event_SetActive(int p0)
+void Event_SetActive(int active)
 {
-    g_ScriptContext.eventActive = (p0 & 0xFF);
+    g_ScriptContext.eventActive = active & 0xFF;
 }
 
 unsigned char Event_IsActive(void)
@@ -97,7 +97,7 @@ void Event_Close(void)
             g_Event->res = 0;
         }
         Script_Release(&g_Event->script);
-        Event_Dtor((int)g_Event, 3);
+        Event_Dtor(g_Event, 3);
         g_Event = 0;
     }
 }
@@ -155,13 +155,12 @@ void Event_Update(Event *event)
     }
 }
 
-void Event_Draw(int p0)
+void Event_Draw(Event *event)
 {
-    int r0 = (int)Field_GetScript();
-    if (!(r0 == 0)) {
-        RenderTask_DrawAll(r0);
-    }
-    Event_DrawPictures((Event *)p0);
+    Script *script = Field_GetScript();
+    if (script)
+        RenderTask_DrawAll((int)script);
+    Event_DrawPictures(event);
 }
 
 int Event_IsPakReady(Event *event)
@@ -171,17 +170,17 @@ int Event_IsPakReady(Event *event)
     return 0;
 }
 
-void Event_ReleaseRes(Event *p0)
+void Event_ReleaseRes(Event *event)
 {
     FieldEffect_DeleteEventEffects();
-    EventRes_ReleaseAll(p0->res, 0x1);
-    EventRes_ReleasePaks(p0->res);
+    EventRes_ReleaseAll(event->res, 1);
+    EventRes_ReleasePaks(event->res);
 }
 
-void Event_StartLoad(Event *p0)
+void Event_StartLoad(Event *event)
 {
-    EventRes_RequestPaks(p0->res);
-    p0->state = EVENT_REQUESTED;
+    EventRes_RequestPaks(event->res);
+    event->state = EVENT_REQUESTED;
 }
 
 void Event_SetBusy(Event *event)
@@ -477,12 +476,11 @@ void Event_ReloadServantEx(Event *event, int kind)
     }
 }
 
-int Event_LoadMapTextures(int *arg0)
+int Event_LoadMapTextures(Event *event)
 {
-    if (Event_IsPakReady((Event *)arg0) != 0) {
-        if (BgField_IsCurrentServantName() != 0) {
+    if (Event_IsPakReady(event)) {
+        if (BgField_IsCurrentServantName())
             Field_LoadMapTextures(BgField_GetId());
-        }
         return 1;
     }
     return 0;
@@ -516,13 +514,12 @@ void Event_HidePicture(Event *event, int id)
     }
 }
 
-void Event_SetPictureNegatePriority(int *arg0, int arg1)
+void Event_SetPictureNegatePriority(Event *event, int id)
 {
-    EventPicture *r0 = Event_FindPicture((Event *)arg0, arg1);
-    if (r0 == 0) {
+    EventPicture *picture = Event_FindPicture(event, id);
+    if (!picture)
         return;
-    }
-    r0->negatePriority = 0x1;
+    picture->negatePriority = 1;
 }
 
 struct Vec3WView : Vec3W {
@@ -621,10 +618,10 @@ void Event_DisableActors(Event *event)
     EventRes_DisableActors(event->res);
 }
 
-void Event_AddActor(Event *p0, int p1, int p2)
+void Event_AddActor(Event *event, int id, int motion)
 {
-    EventRes_AddActor(p0->res, p1, p2, 0);
-    EventRes_LoadPendingMotions(p0->res);
+    EventRes_AddActor(event->res, id, motion, 0);
+    EventRes_LoadPendingMotions(event->res);
 }
 
 void Event_AttachMotions(Event *event, Actor *actor)
@@ -695,19 +692,18 @@ void Event_SetReplaceNextPak(Event *event)
     event->replaceNextPak = 1;
 }
 
-int Event_RefreshPaks(Event *p0, int arg1)
+int Event_RefreshPaks(Event *event, int kind)
 {
-    int r0 = EventRes_RefreshCharaPaks(p0->res, arg1);
-    if (r0 == 0) {
-        return r0;
-    }
-    p0->state = EVENT_LOADING;
-    return r0;
+    int requested = EventRes_RefreshCharaPaks(event->res, kind);
+    if (!requested)
+        return requested;
+    event->state = EVENT_LOADING;
+    return requested;
 }
 
-int Event_IsNotLoading(Event *p0)
+int Event_IsNotLoading(Event *event)
 {
-    return ((p0->state ^ 0x2) != 0);
+    return event->state != EVENT_LOADING;
 }
 
 int Event_HasEffectFile(Event *event, int id)
@@ -779,13 +775,12 @@ EventPicture *Event_FindPicture(Event *event, int id)
     return 0;
 }
 
-void Event_AddHiddenActor(Event *p0, Actor *p1)
+void Event_AddHiddenActor(Event *event, Actor *actor)
 {
-    if ((p0->hiddenActorCount < 20) == 0) {
+    if (event->hiddenActorCount >= 20)
         return;
-    }
-    p0->hiddenActors[p0->hiddenActorCount] = p1->kind;
-    p0->hiddenActorCount = (p0->hiddenActorCount + 1);
+    event->hiddenActors[event->hiddenActorCount] = actor->kind;
+    event->hiddenActorCount++;
 }
 
 inline void *operator new(unsigned int size)
@@ -842,16 +837,13 @@ void *Event_Ctor(void *o, int a)
     return o;
 }
 
-void Event_Dtor(int p0, int p1)
+void Event_Dtor(Event *event, int flag)
 {
-    if (p0 == 0) {
-        return;
+    if (event) {
+        Script_Dtor((Script *)&event->script, 2);
+        if (flag & 1)
+            Mem_Free(event);
     }
-    Script_Dtor((Script *)(p0 + 224), 0x2);
-    if ((p1 & 0x1) == 0) {
-        return;
-    }
-    Mem_Free((void *)(p0));
 }
 
 void Event_Setup(int a)
@@ -1245,21 +1237,15 @@ void Event_RestoreActors(Event *event)
 
 void MoveSelect_LoadAssets(void)
 {
-    int iVar1;
-    void *pvVar2;
-    float local_20[4];
+    Vec3A center;
 
-    local_20[0] = 240.0;
-    local_20[1] = 136.0;
-    local_20[2] = 0.0;
-    LayoutRes_Load("interface/select/i_select.dat", 0x41, (int)0x1);
+    center.x = 240.0f;
+    center.y = 136.0f;
+    center.z = 0.0f;
+    LayoutRes_Load("interface/select/i_select.dat", 0x41, 1);
     TexBank_Load("interface/select/i_select.txb", 0x112, 0);
     ResTable_Add("interface/select/i_select.mob", 0x18);
-    iVar1 = (int)LayoutRes_Get(0x41, 1);
-    Mob_MoveRootParts((Script *)iVar1, (const Vec3A *)local_20);
-    pvVar2 = LayoutRes_Get(0x41, 1);
-    Mob_SetFrame((Script *)pvVar2, 0x112);
-    pvVar2 = LayoutRes_Get(0x41, 1);
-    Mob_SetPriority((Script *)pvVar2, 0xc);
-    return;
+    Mob_MoveRootParts(LayoutRes_Get(0x41, 1), &center);
+    Mob_SetFrame(LayoutRes_Get(0x41, 1), 0x112);
+    Mob_SetPriority(LayoutRes_Get(0x41, 1), 12);
 }

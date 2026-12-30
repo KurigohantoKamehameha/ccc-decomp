@@ -362,7 +362,7 @@ int *ScriptOp_BattleUnit(Script *script)
         break;
     case 3:
         script->pc = Script_ReadOpOperands2(script, script->pc, &a, &b);
-        BattleUnit_SetTurnTarget(unit, *a, (unsigned char)(*b != 0));
+        BattleUnit_SetTurnTarget(unit, *a, (*b != 0));
         break;
     case 4:
         StartUnitTurn(script, a, b, unit);

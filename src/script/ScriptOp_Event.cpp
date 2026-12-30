@@ -373,7 +373,7 @@ int *ScriptOp_Event(Script *script)
     case 31:
         event = (Event *)Event_Get();
         if (event) {
-            if (!Event_LoadMapTextures((int *)event))
+            if (!Event_LoadMapTextures(event))
                 return 0;
             script->pc += 1;
         } else {
@@ -384,7 +384,7 @@ int *ScriptOp_Event(Script *script)
         v = script->pc[2];
         event = (Event *)Event_Get();
         if (event)
-            Event_SetPictureNegatePriority((int *)event, v);
+            Event_SetPictureNegatePriority(event, v);
         script->pc += 3;
         break;
     case 33:

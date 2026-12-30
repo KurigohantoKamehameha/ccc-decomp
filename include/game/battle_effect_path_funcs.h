@@ -8,7 +8,7 @@ extern "C" {
 #endif
 void BattleEffectPath_Clear(BattleEffectPath *entry);
 BattleEffectPath *BattleEffectPath_Ctor(BattleEffectPath *entry);
-int BattleEffectPath_Set(BattleEffectPath *entry, int arg1, int arg2);
+int BattleEffectPath_Set(BattleEffectPath *entry, const char *name, const char *ext);
 #ifdef __cplusplus
 }
 #endif

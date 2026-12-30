@@ -4,7 +4,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-int Level_GetNextExp(int arg0);
+int Level_GetNextExp(int level);
 #ifdef __cplusplus
 }
 #endif

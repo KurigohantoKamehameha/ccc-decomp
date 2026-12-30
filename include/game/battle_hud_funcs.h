@@ -51,7 +51,7 @@ void BattleHud_StartResult(BattleHud *hud, BattleResultInfo result);
 Pos2W BattleHud_GetMarkerPos(BattleHud *hud, HudMarker marker);
 #endif
 LayoutColor BattleHud_GetCmdColor(BattleHud *hud, int index, int alpha);
-int BattleHud_GetDialogResult(BattleHud *battleHudView);
+int BattleHud_GetDialogResult(BattleHud *hud);
 int BattleHud_GetHelpKind(void);
 void BattleHud_GetHouguImages(int index, int unused, int kind, int action, int *first, int *second, int *third, const char **label);
 void BattleHud_HideLog(BattleHud *hud);
@@ -69,7 +69,7 @@ void BattleHud_PlayVs(BattleHud *hud, int vsStep);
 void BattleHud_ProjectBone(int unused, BattleUnit *battleUnit, int kind, int x, int y, Vec3W *out);
 void BattleHud_ReleaseVs(BattleHud *hud);
 void BattleHud_RequestVs(BattleHud *hud);
-void BattleHud_SetHelpText(BattleHud *battleHud, int p1, void *arg2);
+void BattleHud_SetHelpText(BattleHud *hud, const char *text, void *unused);
 void BattleHud_SetHitIcons(Layout *layout, unsigned int mask);
 void BattleHud_SetNumber(Layout *display, int value, int base);
 void BattleHud_SetResultLevels(BattleHud *counter, int first, int second);

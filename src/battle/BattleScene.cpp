@@ -213,20 +213,15 @@ void Battle_ShowUnits(Battle *battle, const unsigned char *values)
     }
 }
 
-void Battle_PlayVoice(Battle *battle, int arg1, int arg2)
+void Battle_PlayVoice(Battle *battle, int unused, int unused2)
 {
-    int v;
     battle->startVoice = -1;
-    v = Battle_GetStoryVoice(battle);
-    if (v != -1) {
-        char *s;
-        void *snd;
-        int z;
-        battle->startVoice = v;
-        s = g_BattleVoiceBases[v];
-        snd = g_Sound;
-        z = 0;
-        Sound_PlayVoice((Sound *)snd, (int)s, 1, z, 0, 0x7F);
+    int voice = Battle_GetStoryVoice(battle);
+    if (voice != -1) {
+        battle->startVoice = voice;
+        const char *base = g_BattleVoiceBases[voice];
+        int resume = 0;
+        Sound_PlayVoice(g_Sound, (int)base, 1, resume, 0, 0x7F);
     }
 }
 
@@ -451,13 +446,13 @@ void Battle_DrawPhase9(Battle *battle)
 {
 }
 
-int Battle_IsUnitUp(Battle *battle, int index, int arg2)
+int Battle_IsUnitUp(Battle *battle, int index, int unused)
 {
-    int result = 1;
+    int up = 1;
     BattleUnit *unit = Battle_UnitAt(battle->units, index);
     if (unit->state == 6)
-        result = 0;
-    return result;
+        up = 0;
+    return up;
 }
 
 static inline bool HasFlag(EffectGroup *group, int word, int bit)

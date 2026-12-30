@@ -8,7 +8,7 @@ typedef struct RotationList RotationList;
 #ifdef __cplusplus
 extern "C" {
 #endif
-void CharaRotationList_Clear(void *p0Arg);
+void CharaRotationList_Clear(CharaRotationList *list);
 void *CharaRotationList_Ctor(CharaRotationList *list);
 void CharaRotationList_Dtor(CharaRotationList *list, int f);
 int CharaRotationList_ReturnTrue(void);

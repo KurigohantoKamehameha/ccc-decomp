@@ -507,22 +507,18 @@ int BattleUnit_RunRollEvents(BattleUnit *unit)
     return 0;
 }
 
-int BattleUnit_StartRoll(BattleUnit *unit, float roll, int rollFrames, int param_4)
+int BattleUnit_StartRoll(BattleUnit *unit, float roll, int frames, int cond)
 {
-    int iVar1;
-
-    if ((rollFrames < 0) || (iVar1 = (int)Battle_Get(), iVar1 == 0)) {
+    if (frames < 0 || !Battle_Get())
         return 0;
-    }
-    iVar1 = BattleUnit_CheckCond(unit, param_4);
-    if (iVar1 != 0) {
-        if (rollFrames == 0) {
+    int applies = BattleUnit_CheckCond(unit, cond);
+    if (applies) {
+        if (frames == 0)
             GameCamera_SetRoll(g_Camera, roll);
-        } else {
-            GameCamera_StartRollStep(g_Camera, rollFrames, roll);
-        }
+        else
+            GameCamera_StartRollStep(g_Camera, frames, roll);
     }
-    return iVar1;
+    return applies;
 }
 
 void BattleUnit_QueueFov(BattleUnit *owner, int index, float amount, unsigned int value, int extra)
@@ -556,23 +552,18 @@ int BattleUnit_RunFovEvents(BattleUnit *unit)
     return 0;
 }
 
-unsigned int BattleUnit_StartFov(BattleUnit *unit, float fov, int fovFrames, int param_4)
+int BattleUnit_StartFov(BattleUnit *unit, float fov, int frames, int cond)
 {
-    int iVar1;
-    int new_var;
-    new_var = 0;
-    if (fovFrames < 0) {
+    int result = 0;
+    if (frames < 0)
         return 0;
-    }
-    iVar1 = BattleUnit_CheckCond(unit, param_4);
-    if (iVar1 != 0) {
-        if (fovFrames == 0) {
+    if (BattleUnit_CheckCond(unit, cond)) {
+        if (frames == 0)
             GameCamera_SetFov(g_Camera, fov);
-        } else {
-            GameCamera_StartFovStep(g_Camera, fovFrames, fov);
-        }
+        else
+            GameCamera_StartFovStep(g_Camera, frames, fov);
     }
-    return new_var;
+    return result;
 }
 
 void BattleUnit_QueueNear(BattleUnit *unit, int frame, float f, int cond)
@@ -678,14 +669,11 @@ int BattleUnit_RunHandEvents(BattleUnit *unit)
     return 0;
 }
 
-int BattleUnit_SetHands(BattleUnit *battleUnit, int arg1, int arg2, int arg3)
+int BattleUnit_SetHands(BattleUnit *unit, int hand, int pose, int cond)
 {
-    int *unit = (int *)battleUnit;
-    int new_var;
-    new_var = arg1;
-    if (((arg2 | new_var) >= 0) && (BattleUnit_CheckCond((BattleUnit *)unit, arg3) != 0)) {
-        Actor_SetHands((Actor *)*unit, arg1, arg2, 0);
-    }
+    int which = hand;
+    if ((pose | which) >= 0 && BattleUnit_CheckCond(unit, cond))
+        Actor_SetHands(unit->actor, hand, pose, 0);
     return 0;
 }
 
@@ -718,14 +706,10 @@ int BattleUnit_RunWeaponEvents(BattleUnit *unit)
     return 0;
 }
 
-int BattleUnit_ShowWeapon(BattleUnit *battleUnit, int arg1, int arg2, int arg3)
+int BattleUnit_ShowWeapon(BattleUnit *unit, int weapon, int show, int cond)
 {
-    int *unit = (int *)battleUnit;
-    int new_var;
-    new_var = arg1;
-    if (((arg2 | new_var) >= 0) && (BattleUnit_CheckCond((BattleUnit *)unit, arg3) != 0)) {
-        Actor_ShowWeapon((Actor *)*unit, arg1, arg2);
-    }
+    if (weapon >= 0 && show >= 0 && BattleUnit_CheckCond(unit, cond))
+        Actor_ShowWeapon(unit->actor, weapon, show);
     return 0;
 }
 
@@ -1428,12 +1412,12 @@ int BattleUnit_RunZoomEvents(BattleUnit *unit)
     return 0;
 }
 
-void BattleUnit_SetZoom(BattleUnit *arg_pad, int ev, float arg0, int arg2, int arg3)
+void BattleUnit_SetZoom(BattleUnit *unit, int mode, float amount, int frames, int cond)
 {
-    if (BattleUnit_CheckCond(arg_pad, arg3) != 0) {
-        g_GameState.screenParams[4] = ev;
-        g_GameState.screenParams[6] = arg2;
-        g_GameState.screenParams[5] = (int)arg0;
+    if (BattleUnit_CheckCond(unit, cond)) {
+        g_GameState.screenParams[4] = mode;
+        g_GameState.screenParams[6] = frames;
+        g_GameState.screenParams[5] = (int)amount;
     }
 }
 

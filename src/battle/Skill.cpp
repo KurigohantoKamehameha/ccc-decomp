@@ -99,17 +99,13 @@ int Skill_GetIcon(int id)
     return r;
 }
 
-int Skill_IsInScope(int p0, int p1)
+int Skill_IsInScope(int id, int scope)
 {
-    if (p0 < 0) {
+    if (id < 0)
         return 0;
-    }
-    if ((p0 < 530) == 0) {
+    if (id >= 530)
         return 0;
-    }
-    int r0 = SkillData_Get16(p0);
-    int r1 = UseScope_Matches(p1, r0);
-    return r1;
+    return UseScope_Matches(scope, SkillData_Get16(id));
 }
 
 inline int RF14(SkillParams *);

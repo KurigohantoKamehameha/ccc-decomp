@@ -470,29 +470,24 @@ void Actor_SetHiShape(Actor *actor, int shown)
         Model_ShowMesh(&actor->model, s_hiShape, 0);
 }
 
-void Actor_SetCostumeTextures(Actor *actor, int current, int arg2)
+void Actor_SetCostumeTextures(Actor *actor, int current, int part1)
 {
-    if ((current >= 0) && (current < 5)) {
+    if (current >= 0 && current < 5)
         actor->costumeTextures.current = current;
-    }
-    if ((arg2 >= 0) && (arg2 < 5)) {
-        actor->costumeTextures.part1 = arg2;
-    }
+    if (part1 >= 0 && part1 < 5)
+        actor->costumeTextures.part1 = part1;
     actor->costumeTextures.part2 = -1;
     Actor_ApplyCostumeTextures(actor);
 }
 
-void Actor_SetCostumeTextures3(Actor *actor, int current, int arg2, int arg3)
+void Actor_SetCostumeTextures3(Actor *actor, int current, int part1, int part2)
 {
-    if ((current >= 0) && (current < 5)) {
+    if (current >= 0 && current < 5)
         actor->costumeTextures.current = current;
-    }
-    if ((arg2 >= 0) && (arg2 < 5)) {
-        actor->costumeTextures.part1 = arg2;
-    }
-    if ((arg3 >= 0) && (arg3 < 6)) {
-        actor->costumeTextures.part2 = arg3;
-    }
+    if (part1 >= 0 && part1 < 5)
+        actor->costumeTextures.part1 = part1;
+    if (part2 >= 0 && part2 < 6)
+        actor->costumeTextures.part2 = part2;
     Actor_ApplyCostumeTextures(actor);
 }
 

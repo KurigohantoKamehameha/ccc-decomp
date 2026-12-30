@@ -33,40 +33,37 @@ int BattleCmd_GetMatchup(int a, int b)
     return r;
 }
 
-int BattleCmd_GetSkillSlot(int p0)
+int BattleCmd_GetSkillSlot(int cmd)
 {
-    int ret = -1;
-    if (!((p0 < 21) != 0)) {
-        if (!((p0 < 33) == 0)) {
-            ret = (p0 - 21);
-        }
-    }
-    return ret;
+    int slot = -1;
+    if (cmd >= 21 && cmd < 33)
+        slot = cmd - 21;
+    return slot;
 }
 
-int BattleCmd_IsReadWinOrLose(int p0)
+int BattleCmd_IsReadWinOrLose(int cmd)
 {
-    return ((((unsigned int)(p0 ^ 4) < 1) | ((unsigned int)(p0 ^ 5) < 1)) | ((unsigned int)(p0 ^ 6) < 1));
+    return cmd == 4 || cmd == 5 || cmd == 6;
 }
 
-int BattleCmd_IsReadWin(int p0)
+int BattleCmd_IsReadWin(int cmd)
 {
-    return ((((unsigned int)(p0 ^ 7) < 1) | ((unsigned int)(p0 ^ 8) < 1)) | ((unsigned int)(p0 ^ 9) < 1));
+    return cmd == 7 || cmd == 8 || cmd == 9;
 }
 
-int BattleCmd_IsRandom(int p0)
+int BattleCmd_IsRandom(int cmd)
 {
-    return ((((unsigned int)(p0 ^ 0xD) < 1) | ((unsigned int)(p0 ^ 0xE) < 1)) | ((unsigned int)(p0 ^ 0xF) < 1));
+    return cmd == 13 || cmd == 14 || cmd == 15;
 }
 
-int BattleCmd_IsRandomAfterPrev(int p0)
+int BattleCmd_IsRandomAfterPrev(int cmd)
 {
-    return ((((unsigned int)(p0 ^ 0x10) < 1) | ((unsigned int)(p0 ^ 0x11) < 1)) | ((unsigned int)(p0 ^ 0x12) < 1));
+    return cmd == 16 || cmd == 17 || cmd == 18;
 }
 
-int BattleCmd_IsReadEven(int p0)
+int BattleCmd_IsReadEven(int cmd)
 {
-    return ((((unsigned int)(p0 ^ 0xA) < 1) | ((unsigned int)(p0 ^ 0xB) < 1)) | ((unsigned int)(p0 ^ 0xC) < 1));
+    return cmd == 10 || cmd == 11 || cmd == 12;
 }
 
 int BattleCmd_PickRandom(int any, int skip)
@@ -158,54 +155,51 @@ void BattleCmd_ChangeByInput(int *st, BattleHud *battleHud)
     }
 }
 
-unsigned int BattleCmd_GetHitKind(int param_1)
+int BattleCmd_GetHitKind(int cmd)
 {
-    unsigned int uVar1;
-
-    uVar1 = 0;
-    if (param_1 < 2) {
-        if (param_1 > 0) {
-            return 1;
-        }
-    } else {
-        if (param_1 < 3) {
-            return 2;
-        }
-        if (param_1 < 4) {
-            uVar1 = 3;
-        }
+    int kind = 0;
+    switch (cmd) {
+    case BATTLE_CMD_ATTACK:
+        kind = 1;
+        break;
+    case BATTLE_CMD_BREAK:
+        kind = 2;
+        break;
+    case BATTLE_CMD_GUARD:
+        kind = 3;
+        break;
     }
-    return uVar1;
+    return kind;
 }
 
-int BattleCmd_IsAttack(int p0)
+int BattleCmd_IsAttack(int cmd)
 {
-    return ((unsigned int)(p0 ^ 1) < 1);
+    return cmd == BATTLE_CMD_ATTACK;
 }
 
-int BattleCmd_IsBreak(int p0)
+int BattleCmd_IsBreak(int cmd)
 {
-    return ((unsigned int)(p0 ^ 2) < 1);
+    return cmd == BATTLE_CMD_BREAK;
 }
 
-int BattleCmd_IsGuard(int p0)
+int BattleCmd_IsGuard(int cmd)
 {
-    return ((unsigned int)(p0 ^ 3) < 1);
+    return cmd == BATTLE_CMD_GUARD;
 }
 
-int BattleCmd_IsSkill(int p0)
+int BattleCmd_IsSkill(int cmd)
 {
-    return (((p0 < 21) ^ 1) & (p0 < 34));
+    return cmd >= 21 && cmd < 34;
 }
 
-int BattleCmd_IsHougu(int p0)
+int BattleCmd_IsHougu(int cmd)
 {
-    return (((p0 < 32) ^ 1) & (p0 < 34));
+    return cmd >= BATTLE_CMD_HOUGU && cmd < 34;
 }
 
-int BattleCmd_IsNone(int p0)
+int BattleCmd_IsNone(int cmd)
 {
-    return ((unsigned int)p0 < 1);
+    return cmd == BATTLE_CMD_NONE;
 }
 
 int BattleCmd_FromSkillSlot(int slot)
@@ -213,25 +207,20 @@ int BattleCmd_FromSkillSlot(int slot)
     return slot + 0x15;
 }
 
-unsigned int BattleCmd_MatchesFilter(int param_1, int param_2)
+int BattleCmd_MatchesFilter(int filter, int cmd)
 {
-    int iVar1;
-    unsigned int uVar2;
-    uVar2 = 0;
-    if ((param_1 == 0) || (param_1 == 5)) {
-        uVar2 = 1;
-    } else if ((param_1 == 1) && (param_2 == 2)) {
-        uVar2 = 1;
-    } else if ((param_1 == 2) && (param_2 == 1)) {
-        param_1 = param_1;
-        uVar2 = 1;
-    } else if ((param_1 == 3) && (param_2 == 3)) {
-        uVar2 = 1;
-    } else if ((param_1 == 4) && ((iVar1 = BattleCmd_IsSkill(param_2), iVar1 != 0))) {
-        uVar2 = 1;
-    } else if ((param_1 == 6) &&
-               ((iVar1, (BattleCmd_IsSkill(param_2) != 0) && ((iVar1 = BattleCmd_IsHougu(param_2), iVar1 == 0))))) {
-        uVar2 = 1;
-    }
-    return uVar2;
+    int matches = 0;
+    if (filter == 0 || filter == 5)
+        matches = 1;
+    else if (filter == 1 && cmd == BATTLE_CMD_BREAK)
+        matches = 1;
+    else if (filter == 2 && cmd == BATTLE_CMD_ATTACK)
+        matches = 1;
+    else if (filter == 3 && cmd == BATTLE_CMD_GUARD)
+        matches = 1;
+    else if (filter == 4 && BattleCmd_IsSkill(cmd))
+        matches = 1;
+    else if (filter == 6 && BattleCmd_IsSkill(cmd) && !BattleCmd_IsHougu(cmd))
+        matches = 1;
+    return matches;
 }

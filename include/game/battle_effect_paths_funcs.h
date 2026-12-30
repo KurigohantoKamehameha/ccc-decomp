@@ -9,9 +9,9 @@ extern "C" {
 #endif
 BattleEffectPaths *BattleEffectPaths_Ctor(BattleEffectPaths *paths);
 BattleEffectPath *BattleEffectPaths_GetCommon(BattleEffectPaths *paths);
-const char *BattleEffectPaths_GetCommonPak(void *sArg);
+const char *BattleEffectPaths_GetCommonPak(BattleEffectPaths *paths);
 char *BattleEffectPaths_GetUnit(BattleEffectPaths *paths, int index);
-void *BattleEffectPaths_GetVsPak(void *sArg);
+char *BattleEffectPaths_GetVsPak(BattleEffectPaths *paths);
 BattleEffectPath *BattleEffectPaths_GetVsPath(BattleEffectPaths *paths);
 void BattleEffectPaths_SetCommon(BattleEffectPaths *paths, const char *name);
 void BattleEffectPaths_SetUnit(BattleEffectPaths *paths, const char *name, int index);

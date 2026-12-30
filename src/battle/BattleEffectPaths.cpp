@@ -18,12 +18,12 @@ BattleEffectPaths *BattleEffectPaths_Ctor(BattleEffectPaths *paths)
 
 void BattleEffectPaths_SetCommon(BattleEffectPaths *paths, const char *name)
 {
-    BattleEffectPath_Set(&paths->first, (int)name, (int)s_pak);
+    BattleEffectPath_Set(&paths->first, name, s_pak);
 }
 
 void BattleEffectPaths_SetVs(BattleEffectPaths *paths, const char *name)
 {
-    BattleEffectPath_Set(&paths->second, (int)name, (int)s_pak);
+    BattleEffectPath_Set(&paths->second, name, s_pak);
 }
 
 void BattleEffectPaths_SetUnit(BattleEffectPaths *paths, const char *name, int index)
@@ -32,7 +32,7 @@ void BattleEffectPaths_SetUnit(BattleEffectPaths *paths, const char *name, int i
         return;
     if (index >= 4)
         return;
-    BattleEffectPath_Set(&paths->entries[index], (int)name, (int)s_pak);
+    BattleEffectPath_Set(&paths->entries[index], name, s_pak);
 }
 
 BattleEffectPath *BattleEffectPaths_GetCommon(BattleEffectPaths *paths)
@@ -56,14 +56,12 @@ char *BattleEffectPaths_GetUnit(BattleEffectPaths *paths, int index)
     return 0;
 }
 
-const char *BattleEffectPaths_GetCommonPak(void *sArg)
+const char *BattleEffectPaths_GetCommonPak(BattleEffectPaths *paths)
 {
-    BattleEffectPaths *battleEffectPaths = (BattleEffectPaths *)sArg;
-    return battleEffectPaths->first.path;
+    return paths->first.path;
 }
 
-void *BattleEffectPaths_GetVsPak(void *sArg)
+char *BattleEffectPaths_GetVsPak(BattleEffectPaths *paths)
 {
-    BattleEffectPaths *getVsPak = (BattleEffectPaths *)sArg;
-    return getVsPak->second.path;
+    return paths->second.path;
 }

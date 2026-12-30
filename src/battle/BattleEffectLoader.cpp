@@ -125,17 +125,11 @@ unsigned char BattleEffectLoader_IsCommonLoaded(BattleEffectLoader *loader)
 
 void BattleEffectLoader_ReopenPacks(BattleEffectLoader *loader)
 {
-    int iVar1;
-    int iVar2;
-
-    iVar2 = 0;
-    do {
-        iVar1 = (int)BattleEffectPaths_GetUnit(&loader->paths, iVar2);
-        if (iVar1 != 0) {
-            Pak_Open((const char *)iVar1, 0x40000, 0xffffffff, (int)BattleMem_New, (int)BattleMem_Free);
-        }
-        iVar2 = iVar2 + 1;
-    } while (iVar2 < 4);
+    for (int i = 0; i < 4; i++) {
+        const char *path = BattleEffectPaths_GetUnit(&loader->paths, i);
+        if (path)
+            Pak_Open(path, 0x40000, -1, (int)BattleMem_New, (int)BattleMem_Free);
+    }
 }
 
 int BattleEffectLoader_IsVsLoaded(int a)
@@ -151,11 +145,10 @@ void BattleEffectLoader_ReleaseVs(BattleEffectLoader *loader)
     Pak_Release(r0);
 }
 
-void BattleEffectLoader_RequestField(BattleEffectLoader *loader, int map, int arg2)
+void BattleEffectLoader_RequestField(BattleEffectLoader *loader, int map, int unused)
 {
-    if (loader->fields[0] == 0) {
+    if (!loader->fields[0])
         return;
-    }
     FieldMap_RequestPak(loader->fields[0], map);
 }
 
@@ -177,14 +170,12 @@ void BattleEffectLoader_ReleaseField(BattleEffectLoader *loader)
     FieldMap_ReleasePak(loader->fields[0]);
 }
 
-int BattleEffectLoader_GetField(BattleEffectLoader *loader, int slot, int arg2)
+int BattleEffectLoader_GetField(BattleEffectLoader *loader, int slot, int unused)
 {
-    if (slot < 0) {
+    if (slot < 0)
         return 0;
-    }
-    if ((slot < 3) == 0) {
+    if (slot >= 3)
         return 0;
-    }
     return (int)loader->fields[slot];
 }
 
@@ -213,12 +204,12 @@ int BattleEffectLoader_GetBaseFieldSlot(BattleEffectLoader *loader)
     return loader->baseFieldSlot;
 }
 
-void BattleEffectLoader_SetFieldSlot(BattleEffectLoader *loader, int slot, int arg2)
+void BattleEffectLoader_SetFieldSlot(BattleEffectLoader *loader, int slot, int unused)
 {
     loader->fieldSlot = slot;
 }
 
-void BattleEffectLoader_SetBaseFieldSlot(BattleEffectLoader *loader, int slot, int arg2)
+void BattleEffectLoader_SetBaseFieldSlot(BattleEffectLoader *loader, int slot, int unused)
 {
     loader->baseFieldSlot = slot;
 }

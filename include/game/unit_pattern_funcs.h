@@ -6,9 +6,9 @@ typedef struct BattleUnit BattleUnit;
 #ifdef __cplusplus
 extern "C" {
 #endif
-unsigned int UnitPattern_CheckConds(BattleUnit *unit, unsigned int cond1, int param_3, unsigned int cond2, int param_5, unsigned int type, unsigned int value1, unsigned int value2, unsigned int uStackX_0);
+int UnitPattern_CheckConds(BattleUnit *unit, int cond1, int join1, int cond2, int join2, int cond3, int value1, int value2, int value3);
 int UnitPattern_GetPriority(int k);
-int UnitPattern_IsCommandAllowed(int arg0, int arg1);
+int UnitPattern_IsCommandAllowed(int unused, int unused2);
 #ifdef __cplusplus
 }
 #endif

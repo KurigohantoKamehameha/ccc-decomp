@@ -98,14 +98,14 @@ void DayEnd_StartOpen(DayEnd *dayEnd)
         DayEnd_SetState((ScreenState *)&dayEnd->state, DayEnd_Unload_method, 0);
 }
 
-void DayEnd_Unload(int p0)
+void DayEnd_Unload(DayEnd *dayEnd)
 {
-    Layout_Release((Layout *)(void *)((p0 + 80)));
-    Sound_FreeBank(g_Sound, 0x7);
+    Layout_Release(&dayEnd->layout);
+    Sound_FreeBank(g_Sound, 7);
     TexBank_Free(0x271);
     ResTable_Remove(0x43D);
     LayoutRes_Unload(0x43D);
-    DayEnd_SetState((ScreenState *)(p0 + 176), DayEnd_SetDone_method, 0);
+    DayEnd_SetState((ScreenState *)dayEnd->state, DayEnd_SetDone_method, 0);
 }
 
 void DayEnd_SetDone(DayEnd *dayEnd)

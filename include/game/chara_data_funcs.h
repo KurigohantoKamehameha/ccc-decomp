@@ -3,6 +3,7 @@
 
 #include "game/bool.h"
 
+typedef struct MotionPak MotionPak;
 typedef struct Actor Actor;
 typedef struct ActorSettings ActorSettings;
 typedef struct CharacterData CharacterData;
@@ -22,7 +23,7 @@ unsigned int CharaData_GetScript(CharacterData *data, unsigned int *param_2, uns
 int CharaData_GetUvAnimPak(CharacterData *data, int *out, int name, unsigned char flag);
 void CharaData_InitList(void);
 void CharaData_ReleaseModel(CharacterData *characterData, int a);
-void CharaData_ReleaseMotionPak(CharacterData *characterData, int a, int arg2);
+void CharaData_ReleaseMotionPak(CharacterData *data, MotionPak *pak, int unused);
 void CharaData_ReleaseUvAnimPak(CharacterData *characterData, int a);
 #ifdef __cplusplus
 }

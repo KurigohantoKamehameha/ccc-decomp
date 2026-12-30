@@ -91,17 +91,16 @@ void Beginning_LoadAssets(Beginning *beginning)
         Mob_SetPartImage(beginning->mob->layout, k, 0, Beginning_GetRoundImage(beginning, Day_GetRound()));
 }
 
-void Beginning_ReleasePack(Beginning *p0)
+void Beginning_ReleasePack(Beginning *beginning)
 {
     LayoutRes_Unload(0x45);
     TexBank_Free(0x10B);
     ResTable_Remove(0x1D);
     Sound_FreeBank(g_Sound, 0x91);
     Sound_FreeBank(g_Sound, 0xA9);
-    if (!(((int)p0->mob) == 0)) {
-        Mob_Delete(p0->mob);
-    }
-    Pak_Release((int)("pack/beginning.pak"));
+    if (beginning->mob)
+        Mob_Delete(beginning->mob);
+    Pak_Release((int)"pack/beginning.pak");
 }
 
 void Beginning_Draw(Beginning *beginning)

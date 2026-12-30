@@ -47,7 +47,7 @@ void Hunting_LoadAssets(void)
     if (Kind())
         TexBank_Load("interface/hunting/hunting_01.txb", 0x100, 0);
     g_HuntingHud = (HuntingHud *)(new Hunt);
-    HuntingHud_Start((int)g_HuntingHud);
+    HuntingHud_Start(g_HuntingHud);
 }
 
 void Hunting_RequestPack(int index)

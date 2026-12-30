@@ -1,3 +1,4 @@
+#include "game/motion_pak_funcs.h"
 #include "game/chara_data_flags.h"
 #include "game/actor.h"
 #include "game/area_funcs.h"
@@ -142,9 +143,9 @@ void CharaData_ReleaseModel(CharacterData *characterData, int a)
     Model_Unload((Model *)a);
 }
 
-void CharaData_ReleaseMotionPak(CharacterData *characterData, int a, int arg2)
+void CharaData_ReleaseMotionPak(CharacterData *data, MotionPak *pak, int unused)
 {
-    MotionPak_Release((MotionPak *)a);
+    MotionPak_Release(pak);
 }
 
 void CharaData_ReleaseUvAnimPak(CharacterData *characterData, int a)

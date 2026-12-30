@@ -29,14 +29,13 @@ void CharaRotationList_Dtor(CharaRotationList *list, int f)
     }
 }
 
-void CharaRotationList_Clear(void *p0Arg)
+void CharaRotationList_Clear(CharaRotationList *list)
 {
-    CharaRotationList *p0 = (CharaRotationList *)p0Arg;
-    if (!(p0->entries == 0)) {
-        Mem_FreeHeap3(p0->entries);
-        p0->entries = 0;
+    if (list->entries) {
+        Mem_FreeHeap3(list->entries);
+        list->entries = 0;
     }
-    p0->count = 0;
+    list->count = 0;
 }
 
 typedef struct RotationList {

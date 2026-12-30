@@ -809,12 +809,12 @@ void BattleHud_ProjectBone(int unused, BattleUnit *battleUnit, int kind, int x, 
     *out = pos;
 }
 
-void BattleHud_SetHelpText(BattleHud *hud, int p1, void *arg2)
+void BattleHud_SetHelpText(BattleHud *hud, const char *text, void *unused)
 {
-    if (p1 != 0) {
+    if (text) {
         g_BattleHelpVisible = 1;
         g_BattleHelpMode = 0;
-        sprintf(g_BattleHelpText, s_fmt_s_2, p1);
+        sprintf(g_BattleHelpText, s_fmt_s_2, text);
         return;
     }
     g_BattleHelpVisible = 0;
@@ -959,14 +959,13 @@ struct GetDialogResultView {
     int dialogChoice;
 };
 
-int BattleHud_GetDialogResult(BattleHud *battleHudView)
+int BattleHud_GetDialogResult(BattleHud *hud)
 {
-    GetDialogResultView *p0 = (GetDialogResultView *)battleHudView;
-    if (!(p0->dialogState != 0)) {
-        if (!(p0->dialogChoice == 0)) {
-            if (!(p0->dialogChoice != 1)) {
+    GetDialogResultView *view = (GetDialogResultView *)hud;
+    if (view->dialogState == 0) {
+        if (view->dialogChoice != 0) {
+            if (view->dialogChoice == 1)
                 return -1;
-            }
             return 0;
         }
         return 1;

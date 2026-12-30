@@ -4,10 +4,10 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-int BattleAction_GetSkillSlot(int p0);
-int BattleAction_IsBreak(int p0);
-int BattleAction_IsGuard(int p0);
-int BattleAction_IsSkill(int p0);
+int BattleAction_GetSkillSlot(int action);
+int BattleAction_IsBreak(int action);
+int BattleAction_IsGuard(int action);
+int BattleAction_IsSkill(int action);
 #ifdef __cplusplus
 }
 #endif

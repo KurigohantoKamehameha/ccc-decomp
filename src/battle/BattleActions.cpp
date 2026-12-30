@@ -55,40 +55,30 @@ extern "C" {
 extern const char s_skl_name_pc_2[1], s_skl_name_enm_2[1], s_skl_name_pc[1], s_skl_name_enm[1];
 }
 
-unsigned int Battle_GetActionTime(unsigned int param_1, unsigned int *param_2)
+unsigned int Battle_GetActionTime(int action, const unsigned int *times)
 {
-    int new_var;
-    new_var = 0;
-    switch (param_1) {
+    int none = 0;
+    switch (action) {
     case 9:
-        return *param_2;
-
+        return times[0];
     case 10:
-        return param_2[1];
-
-    case 0xb:
-        return param_2[2];
-
-    case 0xc:
-        return param_2[3];
-
-    case 0xd:
-        return param_2[4];
-
-    case 0xe:
-        return param_2[5];
-
-    case 0xf:
-        return param_2[6];
-
-    case 0x10:
-        return param_2[7];
-
-    case 0x11:
-        return param_2[8];
-
+        return times[1];
+    case 11:
+        return times[2];
+    case 12:
+        return times[3];
+    case 13:
+        return times[4];
+    case 14:
+        return times[5];
+    case 15:
+        return times[6];
+    case 16:
+        return times[7];
+    case 17:
+        return times[8];
     default:
-        return new_var;
+        return none;
     }
 }
 
@@ -191,7 +181,7 @@ int Battle_UpdateAction(Battle *battle)
         result = Battle_UpdateExtraSkill(battle);
     }
     if (battle->resultFlags)
-        Battle_Finish((int)battle);
+        Battle_Finish((Battle *)(int)battle);
     return result;
 }
 
@@ -525,7 +515,7 @@ int Battle_UpdateRevive(Battle *battle)
     return res;
 }
 
-int Battle_HasFoeSkill10(void *arg0)
+int Battle_HasFoeSkill10(void *unused)
 {
     return 0;
 }
@@ -538,7 +528,7 @@ void Battle_StartFoeSkill10(Battle *battle)
     if (id != -1) {
         Battle_StartSkill(g_Battle, 1, id);
         int diff = strcmp(ChaData_Text0(id), ChaData_Text1(id)) != 0;
-        BattleHud_SetHelpText(battle->hud, (int)ChaData_Text1(id), (void *)diff);
+        BattleHud_SetHelpText(battle->hud, (const char *)(int)ChaData_Text1(id), (void *)diff);
         for (int i = 0; i < 2; i++) {
             if (battle->hud->GetSlot(i)->state != -1 && battle->hud->GetSlot(i)->chain != -1)
                 battle->hud->CloseChain(i);
@@ -576,7 +566,7 @@ inline void Learn(Battle *battle, int id, bool on)
         Battle_StartSkill(g_Battle, on, id);
         int diff = strcmp(ChaData_Text0(id), ChaData_Text1(id)) != 0;
         BattleHud *battleHud = battle->hud;
-        BattleHud_SetHelpText(battleHud, (int)ChaData_Text1(id), (void *)diff);
+        BattleHud_SetHelpText(battleHud, (const char *)(int)ChaData_Text1(id), (void *)diff);
         for (int i = 0; i < 2; i++) {
             if (battle->hud->GetSlot(i)->state != -1 && battle->hud->GetSlot(i)->chain != -1)
                 battle->hud->CloseChain(i);
@@ -755,7 +745,7 @@ inline int L39(BattleUnitArray &l, int i)
 
 inline int PI(Battle *battle, BattleUnitArray &l, int i)
 {
-    return Battle_GetActionTime(battle->side[i].action, (unsigned int *)L39(l, i));
+    return Battle_GetActionTime(battle->side[i].action, (const unsigned int *)L39(l, i));
 }
 
 inline void Dn(Battle *battle, bool *done, int i, int v)
@@ -1173,16 +1163,16 @@ void Battle_ResolveAction(Battle *battle)
                 BattleUnitArray &l = battle->unitArray;
                 l.u[1]->condFlags |= UNIT_COND_ACTION_LANDS;
             }
-            battle->helpKinds[0] =
-                Battle_GetActionTime(battle->side[1].action, (unsigned int *)(Gr(battle->unitArray.u, 1)->actionTimes));
+            battle->helpKinds[0] = Battle_GetActionTime(
+                battle->side[1].action, (const unsigned int *)(Gr(battle->unitArray.u, 1)->actionTimes));
         } else if (r == 8) {
             battle->unitFlags[1] |= UNIT_ACTION_DELAYED;
             {
                 BattleUnitArray &l = battle->unitArray;
                 l.u[0]->condFlags |= UNIT_COND_ACTION_LANDS;
             }
-            battle->helpKinds[1] =
-                Battle_GetActionTime(battle->side[0].action, (unsigned int *)(Gr(battle->unitArray.u, 0)->actionTimes));
+            battle->helpKinds[1] = Battle_GetActionTime(
+                battle->side[0].action, (const unsigned int *)(Gr(battle->unitArray.u, 0)->actionTimes));
         } else if (r == 9) {
             battle->unitFlags[0] |= UNIT_ACTION_DELAYED;
             {
@@ -1308,7 +1298,7 @@ int Battle_StartUnitAction(Battle *view, int idx, int arg)
         if (!Battle_IsSkillClashFor(idx, 1)) {
             char *t = ChaData_Text0(r);
             bool diff = strcmp(t, ChaData_Text1(r)) != 0;
-            BattleHud_SetHelpText(view->hud, (int)ChaData_Text1(r), (void *)diff);
+            BattleHud_SetHelpText(view->hud, (const char *)(int)ChaData_Text1(r), (void *)diff);
         }
         view->side[idx].skillUsed[view->actionIdx] = 1;
         view->skillSide = idx;
@@ -1335,7 +1325,7 @@ int Battle_StartUnitAction(Battle *view, int idx, int arg)
                 int e = idx == 0;
                 int ck = view->side[e].action;
                 target = At(view->units, e);
-                int v = Battle_GetActionTime(ck, (unsigned int *)target->actionTimes);
+                int v = Battle_GetActionTime(ck, (const unsigned int *)target->actionTimes);
                 switch ((view->side[idx].chainPos - 1) % 3) {
                 case 1:
                     view->unitFlags[idx] |= UNIT_ACTION_GUARDS;
@@ -2123,7 +2113,7 @@ int Battle_UpdateFoeAction(Battle *battle)
     int r = 0;
     if (BattleUnit_IsActionDone(units[1])) {
         r = 1;
-        Battle_Finish((int)battle);
+        Battle_Finish((Battle *)(int)battle);
         battle->outcome = 1;
     }
     return r;
@@ -2175,9 +2165,9 @@ void Battle_FinishApproach(Battle *battle)
     BattleUnit **units = battle->units;
     BattleUnit_SetState(units[0], 0, 0);
     BattleUnit_SetState(units[1], 0, 0);
-    Vec3W *pos = (Vec3W *)g_BattleBasePositions;
-    (*(Vec3W *)&units[0]->position) = pos[0];
-    (*(Vec3W *)&units[1]->position) = pos[1];
+    Vec3W *base = (Vec3W *)g_BattleBasePositions;
+    *(Vec3W *)&units[0]->position = base[0];
+    *(Vec3W *)&units[1]->position = base[1];
     BattleUnit_Show(units[0], 1, 0, 0);
     BattleUnit_Show(units[0], 1, 3, 0);
 }
@@ -2253,7 +2243,7 @@ void Battle_StartFoeHougu(Battle *battle)
     if (id != -1) {
         Battle_StartSkill(g_Battle, 1, id);
         int diff = 0 != strcmp(ChaData_Text0(id), ChaData_Text1(id));
-        BattleHud_SetHelpText(battle->hud, (int)ChaData_Text1(id), (void *)diff);
+        BattleHud_SetHelpText(battle->hud, (const char *)(int)ChaData_Text1(id), (void *)diff);
     }
     BattleUnit_StartAction(units[0], 0);
     BattleUnit *unit = units[0];

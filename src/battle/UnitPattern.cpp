@@ -1,7 +1,7 @@
 #include "game/battle_unit_funcs.h"
 #include "game/unit_pattern_funcs.h"
 
-int UnitPattern_IsCommandAllowed(int arg0, int arg1)
+int UnitPattern_IsCommandAllowed(int unused, int unused2)
 {
     return 1;
 }
@@ -63,32 +63,25 @@ int UnitPattern_GetPriority(int kind)
     return priority;
 }
 
-unsigned int UnitPattern_CheckConds(BattleUnit *unit, unsigned int cond1, int param_3, unsigned int cond2, int param_5,
-    unsigned int type, unsigned int value1, unsigned int value2, unsigned int uStackX_0)
+int UnitPattern_CheckConds(
+    BattleUnit *unit, int cond1, int join1, int cond2, int join2, int cond3, int value1, int value2, int value3)
 {
-    int iVar1;
-    int iVar2;
-    int iVar3;
-    unsigned int uVar4;
-
-    iVar1 = BattleUnit_CheckPatternCond(unit, cond1, value1);
-    iVar2 = BattleUnit_CheckPatternCond(unit, cond2, value2);
-    iVar3 = BattleUnit_CheckPatternCond(unit, type, uStackX_0);
-    uVar4 = 0;
-    if (param_3 == 0) {
-        if (iVar1 != 0 || iVar2 != 0) {
-            if (param_5 == 0) {
-                uVar4 = 1;
-            } else if ((param_5 == 1) && (iVar3 != 0)) {
-                uVar4 = 1;
-            }
+    int first = BattleUnit_CheckPatternCond(unit, cond1, value1);
+    int second = BattleUnit_CheckPatternCond(unit, cond2, value2);
+    int third = BattleUnit_CheckPatternCond(unit, cond3, value3);
+    int met = 0;
+    if (join1 == 0) {
+        if (first || second) {
+            if (join2 == 0)
+                met = 1;
+            else if (join2 == 1 && third)
+                met = 1;
         }
-    } else if (((param_3 == 1) && (iVar1 != 0)) && (iVar2 != 0)) {
-        if (param_5 == 0) {
-            uVar4 = 1;
-        } else if ((param_5 == 1) && (iVar3 != 0)) {
-            uVar4 = 1;
-        }
+    } else if (join1 == 1 && first && second) {
+        if (join2 == 0)
+            met = 1;
+        else if (join2 == 1 && third)
+            met = 1;
     }
-    return uVar4;
+    return met;
 }

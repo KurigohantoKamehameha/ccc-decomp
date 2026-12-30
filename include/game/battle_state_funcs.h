@@ -4,7 +4,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-int BattleState_IsSameLoop(int p0, int p1);
+int BattleState_IsSameLoop(int from, int to);
 #ifdef __cplusplus
 }
 #endif

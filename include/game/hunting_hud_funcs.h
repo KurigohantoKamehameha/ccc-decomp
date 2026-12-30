@@ -15,7 +15,7 @@ void HuntingHud_Dtor(HuntingHud *huntingHud, int f);
 void HuntingHud_Hide(void);
 void HuntingHud_SetHidden(void);
 void HuntingHud_Show(void);
-void HuntingHud_Start(int p0);
+void HuntingHud_Start(HuntingHud *hud);
 void HuntingHud_UpdateStub(void);
 #ifdef __cplusplus
 }

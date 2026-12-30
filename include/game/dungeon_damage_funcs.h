@@ -7,15 +7,15 @@ typedef struct Vec3WA Vec3WA;
 #ifdef __cplusplus
 extern "C" {
 #endif
-int DungeonDamage_Add(DungeonDamage *dungeonDamage, void *p1, int p2, int p3, int p4, int p5, int arg6, int arg7);
+int DungeonDamage_Add(DungeonDamage *damage, Vec3WA *position, int amount, int color, int delay, int secondDigits, int unused, int unused2);
 void DungeonDamage_Close(void);
 DungeonDamage *DungeonDamage_Ctor(DungeonDamage *damage);
 void DungeonDamage_Draw(DungeonDamage *dungeonDamage);
 void DungeonDamage_Dtor(DungeonDamage *dungeonDamage, int f);
 void DungeonDamage_LoadAssets(DungeonDamage *dungeonDamage);
 void DungeonDamage_Open(void);
-void DungeonDamage_Show(Vec3WA *p0, int p1, int p2, int p3, int p4);
-void DungeonDamage_Update(void *oArg);
+void DungeonDamage_Show(Vec3WA *position, int amount, int color, int delay, int secondDigits);
+void DungeonDamage_Update(DungeonDamage *damage);
 #ifdef __cplusplus
 }
 #endif

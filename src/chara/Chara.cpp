@@ -672,7 +672,7 @@ void Chara_ReleaseResources(Actor *actor, unsigned char full)
     for (i = 0; i < actor->motionSet->count; ++i) {
         void *pak = actor->motionSet->paks[i];
         if (pak)
-            CharaData_ReleaseMotionPak(entry, (int)pak, i);
+            CharaData_ReleaseMotionPak(entry, (MotionPak *)pak, i);
     }
     MotionSet_Delete(actor->motionSet);
     if (actor->attachment)

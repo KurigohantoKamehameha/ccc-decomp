@@ -80,7 +80,7 @@ extern "C" unsigned int BattleMem_New(unsigned int size, unsigned int align)
     return BattleMem_Take(&g_BattleMem, want);
 }
 
-void BattleMem_Free(void *arg0)
+void BattleMem_Free(void *block)
 {
 }
 

@@ -159,28 +159,22 @@ struct S4 {
 
 void DungeonHud_HideMap(void)
 {
-    if (g_DungeonHud == 0) {
+    if (!g_DungeonHud)
         return;
-    }
-    g_DungeonHud->flags = (g_DungeonHud->flags | DUNGEON_HUD_NO_MAP);
-    if ((g_DungeonHud->flags & DUNGEON_HUD_MAP_TOGGLED_OFF) != 0) {
+    g_DungeonHud->flags |= DUNGEON_HUD_NO_MAP;
+    if (g_DungeonHud->flags & DUNGEON_HUD_MAP_TOGGLED_OFF)
         return;
-    }
-    ((S2 *)g_DungeonHud->statusMob)->layout->parts->mapPartFlags =
-        (((S2 *)g_DungeonHud->statusMob)->layout->parts->mapPartFlags | RENDER_TASK_NO_IMAGE);
+    ((S2 *)g_DungeonHud->statusMob)->layout->parts->mapPartFlags |= RENDER_TASK_NO_IMAGE;
 }
 
 void DungeonHud_ShowMap(void)
 {
-    if (g_DungeonHud == 0) {
+    if (!g_DungeonHud)
         return;
-    }
-    g_DungeonHud->flags = (g_DungeonHud->flags & ~DUNGEON_HUD_NO_MAP);
-    if ((g_DungeonHud->flags & DUNGEON_HUD_MAP_TOGGLED_OFF) != 0) {
+    g_DungeonHud->flags &= ~DUNGEON_HUD_NO_MAP;
+    if (g_DungeonHud->flags & DUNGEON_HUD_MAP_TOGGLED_OFF)
         return;
-    }
-    ((S2 *)g_DungeonHud->statusMob)->layout->parts->mapPartFlags =
-        (((S2 *)g_DungeonHud->statusMob)->layout->parts->mapPartFlags & -5);
+    ((S2 *)g_DungeonHud->statusMob)->layout->parts->mapPartFlags &= ~RENDER_TASK_NO_IMAGE;
 }
 
 void DungeonHud_ShowStatus(void)
@@ -277,28 +271,25 @@ void DungeonHud_Disable(void)
     Task_SetEnabled((Task *)g_DungeonHud, 0);
 }
 
-void DungeonHud_PushLog(int p0, int p1, int p2, int p3, int p4)
+void DungeonHud_PushLog(int speaker, const char *text, int voice, int time, int face)
 {
-    if (g_DungeonHud == 0) {
+    if (!g_DungeonHud)
         return;
-    }
-    DungeonLog_Push(g_DungeonHud, p0, (const char *)p1, p2, p3, p4, p2, p3);
+    DungeonLog_Push(g_DungeonHud, speaker, text, voice, time, face, voice, time);
 }
 
-void DungeonHud_PushCharaMsg(int p0)
+void DungeonHud_PushCharaMsg(int id)
 {
-    if (g_DungeonHud == 0) {
+    if (!g_DungeonHud)
         return;
-    }
-    DungeonLog_PushCharaMsg(g_DungeonHud, p0, p0);
+    DungeonLog_PushCharaMsg(g_DungeonHud, id, id);
 }
 
 int DungeonHud_IsTalking(void)
 {
-    if (!(g_DungeonHud == 0)) {
-        if (!(g_DungeonHud->lineVisible == 0)) {
-            return 0x1;
-        }
+    if (g_DungeonHud) {
+        if (g_DungeonHud->lineVisible)
+            return 1;
         return g_DungeonHud->logCount;
     }
     return 0;

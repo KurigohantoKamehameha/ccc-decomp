@@ -1619,10 +1619,10 @@ FORCE_INLINE void ApplyHitEffect(FieldObj *fieldObj, Actor *actor)
 FORCE_INLINE void DrainMp(Actor *actor)
 {
     Chara_AddMpRatio(actor, -0.13f);
-    DungeonDamage_Show(&actor->position, (int)(Chara_GetMaxMp(actor) * -0.13f), -1, 0, 0);
+    DungeonDamage_Show(&actor->position, (Chara_GetMaxMp(actor) * -0.13f), -1, 0, 0);
     if (actor->partner) {
         Chara_AddHpRatio(actor->partner, -0.13f);
-        DungeonDamage_Show(&actor->partner->position, (int)(Chara_GetMaxHp(actor->partner) * -0.13f), -1, 0, 0);
+        DungeonDamage_Show(&actor->partner->position, (Chara_GetMaxHp(actor->partner) * -0.13f), -1, 0, 0);
         Chara_AddMpRatio(actor->partner, -0.13f);
     }
 }

@@ -21,7 +21,7 @@ void DayEnd_OpenedStub(void);
 void DayEnd_SetDone(DayEnd *dayEnd);
 void DayEnd_SetPhase(DayEnd *dayEnd, int x);
 void DayEnd_StartOpen(DayEnd *dayEnd);
-void DayEnd_Unload(int p0);
+void DayEnd_Unload(DayEnd *dayEnd);
 void DayEnd_Update(DayEnd *dayEnd);
 void DayEnd_UpdateOpen(DayEnd *dayEnd);
 #ifdef __cplusplus

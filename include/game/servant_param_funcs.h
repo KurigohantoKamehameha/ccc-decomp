@@ -6,7 +6,7 @@ typedef struct ServantParam ServantParam;
 #ifdef __cplusplus
 extern "C" {
 #endif
-unsigned int ServantParam_Copy(ServantParam *servantParam, unsigned int param_2, unsigned int level);
+unsigned int ServantParam_Copy(ServantParam *params, unsigned int index, int level);
 ServantParam *ServantParam_Ctor(ServantParam *param);
 void ServantParam_SetLevel(int level, ServantParam *params);
 void ServantParam_StaticInit(void);

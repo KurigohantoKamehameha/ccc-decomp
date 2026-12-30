@@ -85,7 +85,7 @@ void BattleEffect_ReopenPacks(void)
 void BattleEffect_RequestVs(void)
 {
     if (g_BattleEffectLoader)
-        Battle_RequestVsPack((int)g_BattleEffectLoader);
+        Battle_RequestVsPack(g_BattleEffectLoader);
 }
 
 int BattleEffect_IsVsLoaded(void)
@@ -127,29 +127,25 @@ void BattleEffect_ReleaseHouguFields(void)
         BattleEffectLoader_ReleaseHouguFields(g_BattleEffectLoader);
 }
 
-void BattleEffect_RestoreFieldBloom(int p0)
+void BattleEffect_RestoreFieldBloom(int slot)
 {
-    if (g_BattleEffectLoader == 0) {
+    if (!g_BattleEffectLoader)
         return;
-    }
-    BattleEffectLoader_RestoreFieldBloom(g_BattleEffectLoader, p0, p0);
+    BattleEffectLoader_RestoreFieldBloom(g_BattleEffectLoader, slot, slot);
 }
 
-int BattleEffect_GetField(int p0)
+int BattleEffect_GetField(int slot)
 {
-    if (g_BattleEffectLoader == 0) {
+    if (!g_BattleEffectLoader)
         return 0;
-    }
-    int result = BattleEffectLoader_GetField(g_BattleEffectLoader, p0, p0);
-    return result;
+    return BattleEffectLoader_GetField(g_BattleEffectLoader, slot, slot);
 }
 
-void BattleEffect_SetHouguFieldIds(int p0, int p1)
+void BattleEffect_SetHouguFieldIds(int *ids, int count)
 {
-    if (g_BattleEffectLoader == 0) {
+    if (!g_BattleEffectLoader)
         return;
-    }
-    BattleEffectLoader_SetHouguFieldIds(g_BattleEffectLoader, (int *)p0, p1, p1);
+    BattleEffectLoader_SetHouguFieldIds(g_BattleEffectLoader, ids, count, count);
 }
 
 void BattleEffect_LoadHouguFields(void)
@@ -179,20 +175,18 @@ int BattleEffect_GetBaseFieldSlot(void)
     return -1;
 }
 
-void BattleEffect_SetFieldSlot(int p0)
+void BattleEffect_SetFieldSlot(int slot)
 {
-    if (g_BattleEffectLoader == 0) {
+    if (!g_BattleEffectLoader)
         return;
-    }
-    BattleEffectLoader_SetFieldSlot(g_BattleEffectLoader, p0, p0);
+    BattleEffectLoader_SetFieldSlot(g_BattleEffectLoader, slot, slot);
 }
 
-void BattleEffect_SetBaseFieldSlot(int p0)
+void BattleEffect_SetBaseFieldSlot(int slot)
 {
-    if (g_BattleEffectLoader == 0) {
+    if (!g_BattleEffectLoader)
         return;
-    }
-    BattleEffectLoader_SetBaseFieldSlot(g_BattleEffectLoader, p0, p0);
+    BattleEffectLoader_SetBaseFieldSlot(g_BattleEffectLoader, slot, slot);
 }
 
 inline void *operator new(unsigned int size)

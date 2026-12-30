@@ -15,13 +15,12 @@ void *BattleFade_Ctor(BattleFade *fade)
     return fade;
 }
 
-void BattleFade_Dtor(int arg0, int arg1)
+void BattleFade_Dtor(BattleFade *fade, int flag)
 {
-    if (arg0 != 0) {
+    if (fade) {
         g_BattleFadeEffect = 0;
-        if (arg1 & 1) {
-            Mem_Free((void *)arg0);
-        }
+        if (flag & 1)
+            Mem_Free(fade);
     }
 }
 

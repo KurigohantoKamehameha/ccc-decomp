@@ -14,23 +14,18 @@ void BattleEffectPath_Clear(BattleEffectPath *entry)
     memset(entry->path, 0, sizeof(entry->path));
 }
 
-int BattleEffectPath_Set(BattleEffectPath *entry, int arg1, int arg2)
+int BattleEffectPath_Set(BattleEffectPath *entry, const char *name, const char *ext)
 {
-    int temp_a1;
-    unsigned int temp_a0;
-    unsigned int temp_s3;
-    unsigned int temp_s4;
-
-    if ((arg1 != 0) && (arg2 != 0)) {
-        temp_s4 = strlen((const char *)arg1);
-        temp_s3 = strlen((const char *)arg2);
-        temp_a1 = temp_s4 < 0x40U;
-        temp_a0 = temp_s3 + temp_s4;
-        if ((temp_a1 != 0) && (temp_a0 < 0x40U)) {
+    if (name && ext) {
+        unsigned int nameLength = strlen(name);
+        unsigned int extLength = strlen(ext);
+        int fits = nameLength < 64;
+        unsigned int length = extLength + nameLength;
+        if (fits && length < 64) {
             BattleEffectPath_Clear(entry);
-            memcpy(entry, (const void *)arg1, temp_s4);
-            memcpy((void *)(((int)entry) + 0x40), (const void *)arg1, temp_s4);
-            memcpy((void *)(((int)entry) + temp_s4 + 0x40), (const void *)arg2, temp_s3);
+            memcpy(entry->name, name, nameLength);
+            memcpy(entry->path, name, nameLength);
+            memcpy(entry->path + nameLength, ext, extLength);
             return 1;
         }
     }

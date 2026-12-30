@@ -105,45 +105,34 @@ void TriggerGet_ReleasePack(TriggerGet *triggerGet)
 
 void TriggerGet_PlaySe(TriggerGet *triggerGet)
 {
-    int param_1 = (int)triggerGet;
-    unsigned int uVar1;
-    int iVar2;
-    iVar2 = -1;
-    if ((*((int *)((*((int *)(param_1 + 0x48))) + 0x20))) == 0xe00) {
-        uVar1 = Day_GetRound();
-        switch (uVar1) {
+    int se = -1;
+    if (triggerGet->mob->time == 0xE00) {
+        switch (Day_GetRound()) {
         case 1:
-            iVar2 = 0x7d;
+            se = 125;
             break;
-
         case 2:
-            iVar2 = 0x7f;
+            se = 127;
             break;
-
-            if (0) {
-            }
         case 3:
-            iVar2 = 0x81;
+            se = 129;
             break;
-
         case 4:
-            iVar2 = 0x83;
+            se = 131;
             break;
-
         case 5:
-            iVar2 = 0x85;
+            se = 133;
             break;
-
         case 6:
-            iVar2 = 0x87;
+            se = 135;
             break;
-
         case 7:
-            iVar2 = 0x89;
+            se = 137;
+            break;
         }
-
-        if (iVar2 != (-1)) {
-            Sound_PlaySeIndex(g_Sound, iVar2, uVar1 = '\0', 0, 0x7f, 0x40);
+        if (se != -1) {
+            int restart = 0;
+            Sound_PlaySeIndex(g_Sound, se, restart, 0, 0x7F, 0x40);
         }
     }
 }

@@ -42,7 +42,7 @@ int EventRes_GetServantPakGroup(EventRes *eventRes, int x);
 int EventRes_GetServantPakId(EventRes *unused, int base, int n);
 int EventRes_GetServantPakIndex(void *t, int x);
 int EventRes_HasPakId(EventRes *eventRes, int v);
-int EventRes_IsCharaId(EventRes *eventRes, int x);
+int EventRes_IsCharaId(EventRes *eventRes, int id);
 void EventRes_LoadPendingMotions(EventRes *eventRes);
 int EventRes_RefreshCharaPaks(EventRes *eventRes, int arg);
 void EventRes_ReleaseActors(EventRes *res);

@@ -10,67 +10,54 @@ extern "C" {
 extern int g_CharaSoundBanks[30][2];
 }
 
-int CharaId_IsMaster(int p0)
+int CharaId_IsMaster(int id)
 {
-    if (p0 < 0) {
+    if (id < 0)
         return 0;
-    }
-    if ((p0 < 17) == 0) {
+    if (id >= CHARA_SABER)
         return 0;
-    }
     return 1;
 }
 
-int CharaId_IsNpc(int p0)
+int CharaId_IsNpc(int id)
 {
-    if (p0 == 0xD0) {
+    if (id == 0xD0)
         return 1;
-    }
-    if (p0 == 0xD1) {
+    if (id == 0xD1)
         return 1;
-    }
-    if ((p0 < 152) != 0) {
+    if (id < CHARA_SAKURA)
         return 0;
-    }
-    if ((p0 < 211) == 0) {
+    if (id >= 211)
         return 0;
-    }
     return 1;
 }
 
-int CharaId_IsServantModel(int p0)
+int CharaId_IsServantModel(int id)
 {
-    if ((p0 < 17) != 0) {
+    if (id < CHARA_SABER)
         return 0;
-    }
-    if ((p0 < 47) == 0) {
+    if (id >= 47)
         return 0;
-    }
     return 1;
 }
 
-int CharaId_IsSilentServant(int p0)
+int CharaId_IsSilentServant(int id)
 {
-    if ((p0 < 47) != 0) {
+    if (id < 47)
         return 0;
-    }
-    if ((p0 < 57) == 0) {
+    if (id >= 57)
         return 0;
-    }
     return 1;
 }
 
-int CharaId_IsEnemy(int p0)
+int CharaId_IsEnemy(int id)
 {
-    if (p0 == 0x19) {
+    if (id == 0x19)
         return 1;
-    }
-    if ((p0 < 57) != 0) {
+    if (id < 57)
         return 0;
-    }
-    if ((p0 < 152) == 0) {
+    if (id >= CHARA_SAKURA)
         return 0;
-    }
     return 1;
 }
 
@@ -247,13 +234,12 @@ extern "C" {
 extern S1 g_ServantClassNames;
 }
 
-int CharaId_GetClassName(int arg0)
+int CharaId_GetClassName(int id)
 {
-    int result = CharaId_GetClass(arg0);
-    if (result == -1) {
+    int classId = CharaId_GetClass(id);
+    if (classId == -1)
         return 0;
-    }
-    return g_ServantClassNames.names[result];
+    return g_ServantClassNames.names[classId];
 }
 
 inline bool HasServantCam(int id)
@@ -415,26 +401,26 @@ int CharaId_GetSoundBank(int id)
     return r;
 }
 
-int CharaId_LoadSoundBank(int arg0)
+int CharaId_LoadSoundBank(int id)
 {
-    int ret = 0;
-    int r0 = CharaId_GetSoundBank(arg0);
-    if (r0 != -1) {
-        Sound_LoadBank(g_Sound, r0);
-        ret = 1;
+    int loaded = 0;
+    int bank = CharaId_GetSoundBank(id);
+    if (bank != -1) {
+        Sound_LoadBank(g_Sound, bank);
+        loaded = 1;
     }
-    return ret;
+    return loaded;
 }
 
-int CharaId_FreeSoundBank(int arg0)
+int CharaId_FreeSoundBank(int id)
 {
-    int ret = 0;
-    int r0 = CharaId_GetSoundBank(arg0);
-    if (r0 != -1) {
-        Sound_FreeBank(g_Sound, r0);
-        ret = 1;
+    int freed = 0;
+    int bank = CharaId_GetSoundBank(id);
+    if (bank != -1) {
+        Sound_FreeBank(g_Sound, bank);
+        freed = 1;
     }
-    return ret;
+    return freed;
 }
 
 void CharaId_GetVsImage(int kind, int *out)
@@ -464,10 +450,9 @@ void CharaId_GetVsImage(int kind, int *out)
     }
 }
 
-int CharaId_IsServant(int arg0)
+int CharaId_IsServant(int id)
 {
-    if ((arg0 == CHARA_SABER) || (arg0 == CHARA_ARCHER) || (arg0 == CHARA_CASTER) || (arg0 == CHARA_GILGAMESH)) {
+    if (id == CHARA_SABER || id == CHARA_ARCHER || id == CHARA_CASTER || id == CHARA_GILGAMESH)
         return 1;
-    }
     return 0;
 }

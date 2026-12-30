@@ -18,12 +18,11 @@ void ServantParam_StaticInit(void)
     ServantParam_Ctor((ServantParam *)&D_08B5C724);
 }
 
-unsigned int ServantParam_Copy(ServantParam *servantParam, unsigned int param_2, unsigned int level)
+unsigned int ServantParam_Copy(ServantParam *params, unsigned int index, int level)
 {
-    int new_var;
-    new_var = 0x46;
-    memcpy(servantParam, (g_ServantParamTbl + ((param_2 + (-0x28)) * new_var)), 0x46);
-    ServantParam_SetLevel(level, servantParam);
+    int size = 70;
+    memcpy(params, g_ServantParamTbl + (index - 40) * size, 70);
+    ServantParam_SetLevel(level, params);
     return 1;
 }
 

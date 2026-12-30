@@ -4,7 +4,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-unsigned int EnemyAtk_Get(unsigned int *param_1, int param_2);
+unsigned int EnemyAtk_Get(void *atk, int id);
 #ifdef __cplusplus
 }
 #endif

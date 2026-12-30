@@ -5,7 +5,7 @@
 extern "C" {
 #endif
 void *EventPicture_Ctor(void *memory);
-void EventPicture_Dtor(int arg0, int arg1);
+void EventPicture_Dtor(EventPicture *picture, int flag);
 #ifdef __cplusplus
 }
 #endif

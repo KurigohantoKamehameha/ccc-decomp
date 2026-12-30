@@ -63,12 +63,11 @@ void DungeonDamage_Close(void)
     }
 }
 
-void DungeonDamage_Show(Vec3WA *p0, int p1, int p2, int p3, int p4)
+void DungeonDamage_Show(Vec3WA *position, int amount, int color, int delay, int secondDigits)
 {
-    if (g_DungeonDamage == 0) {
+    if (!g_DungeonDamage)
         return;
-    }
-    DungeonDamage_Add(g_DungeonDamage, p0, p1, p2, p3, p4, p2, p3);
+    DungeonDamage_Add(g_DungeonDamage, position, amount, color, delay, secondDigits, color, delay);
 }
 
 void DungeonDamage_Dtor(DungeonDamage *dungeonDamage, int f)
@@ -102,55 +101,50 @@ void DungeonDamage_LoadAssets(DungeonDamage *dungeonDamage)
     Task_SetPriority((Task *)dungeonDamage, 7);
 }
 
-int DungeonDamage_Add(DungeonDamage *dungeonDamage, void *p1, int p2, int p3, int p4, int p5, int arg6, int arg7)
+int DungeonDamage_Add(DungeonDamage *damage, Vec3WA *position, int amount, int color, int delay, int secondDigits,
+    int unused, int unused2)
 {
-    int i;
-    for (i = 0; i < 5; i++) {
-        if (!(dungeonDamage->slots[i].flags & DAMAGE_SLOT_USED)) {
-            void *cam = &g_Camera->camera;
-            struct Vec4 v;
-            if (p2 < 0) {
-                Mob_Play(dungeonDamage->slots[i].mob, -1, 0, 0);
-            } else {
-                Mob_Play(dungeonDamage->slots[i].mob, -1, 1, 0);
-            }
-            Camera_Project((Camera *)cam, (Vec3 *)&v, (Vec3 *)p1);
-            dungeonDamage->slots[i].amount = p2;
-            dungeonDamage->slots[i].x = v.x;
-            dungeonDamage->slots[i].y = v.y;
-            dungeonDamage->slots[i].color = p3;
-            dungeonDamage->slots[i].flags = DAMAGE_SLOT_USED;
-            dungeonDamage->slots[i].delay = p4;
-            if (p4 == 0) {
-                dungeonDamage->slots[i].flags |= DAMAGE_SLOT_STARTED;
-            }
-            if (p5 != 0) {
-                dungeonDamage->slots[i].flags |= DAMAGE_SLOT_SECOND_DIGITS;
-            }
+    for (int i = 0; i < 5; i++) {
+        if (!(damage->slots[i].flags & DAMAGE_SLOT_USED)) {
+            void *camera = &g_Camera->camera;
+            struct Vec4 screen;
+            if (amount < 0)
+                Mob_Play(damage->slots[i].mob, -1, 0, 0);
+            else
+                Mob_Play(damage->slots[i].mob, -1, 1, 0);
+            Camera_Project((Camera *)camera, (Vec3 *)&screen, (Vec3 *)position);
+            damage->slots[i].amount = amount;
+            damage->slots[i].x = screen.x;
+            damage->slots[i].y = screen.y;
+            damage->slots[i].color = color;
+            damage->slots[i].flags = DAMAGE_SLOT_USED;
+            damage->slots[i].delay = delay;
+            if (delay == 0)
+                damage->slots[i].flags |= DAMAGE_SLOT_STARTED;
+            if (secondDigits != 0)
+                damage->slots[i].flags |= DAMAGE_SLOT_SECOND_DIGITS;
             return 1;
         }
     }
     return 0;
 }
 
-void DungeonDamage_Update(void *oArg)
+void DungeonDamage_Update(DungeonDamage *damage)
 {
-    DungeonDamage *object = (DungeonDamage *)oArg;
-    int i;
-    for (i = 0; i < 5; i++) {
-        if (object->slots[i].delay) {
-            object->slots[i].delay--;
-            if (object->slots[i].delay != 0)
+    for (int i = 0; i < 5; i++) {
+        if (damage->slots[i].delay) {
+            damage->slots[i].delay--;
+            if (damage->slots[i].delay != 0)
                 continue;
-            object->slots[i].flags |= DAMAGE_SLOT_STARTED;
+            damage->slots[i].flags |= DAMAGE_SLOT_STARTED;
         }
-        if ((object->slots[i].flags & (DAMAGE_SLOT_USED | DAMAGE_SLOT_STARTED)) ==
+        if ((damage->slots[i].flags & (DAMAGE_SLOT_USED | DAMAGE_SLOT_STARTED)) ==
             (DAMAGE_SLOT_USED | DAMAGE_SLOT_STARTED)) {
-            if (object->slots[i].mob->flags & MOB_ENDED) {
-                object->slots[i].flags = 0;
+            if (damage->slots[i].mob->flags & MOB_ENDED) {
+                damage->slots[i].flags = 0;
             } else {
-                Mob_Update(object->slots[i].mob);
-                Mob_UpdateParts((MobLayout *)object->slots[i].mob->layout, 0, 0, 0);
+                Mob_Update(damage->slots[i].mob);
+                Mob_UpdateParts((MobLayout *)damage->slots[i].mob->layout, 0, 0, 0);
             }
         }
     }

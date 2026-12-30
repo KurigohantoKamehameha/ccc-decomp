@@ -20,11 +20,10 @@ int EnemyId_GetIndex(int item)
     return r;
 }
 
-int EnemyId_IsGroup6FMember(int arg0)
+int EnemyId_IsGroup6FMember(int id)
 {
-    if ((arg0 == 0x6B) || (arg0 == 0x6C) || (arg0 == 0x6D) || (arg0 == 0x6E)) {
+    if (id == 0x6B || id == 0x6C || id == 0x6D || id == 0x6E)
         return 1;
-    }
     return 0;
 }
 
@@ -77,13 +76,13 @@ int EnemyId_GetBand(int id)
     return 7;
 }
 
-int EnemyId_GetKillCount(int arg0)
+int EnemyId_GetKillCount(int id)
 {
-    int r = -1;
-    int i = EnemyId_GetIndex(arg0);
+    int kills = -1;
+    int i = EnemyId_GetIndex(id);
     if (i != -1)
-        r = g_Save.enemyKills[i];
-    return r;
+        kills = g_Save.enemyKills[i];
+    return kills;
 }
 
 int EnemyId_GetRank(int id, int item)

@@ -5,7 +5,7 @@
 extern "C" {
 #endif
 void CharaModelPak_ArrayDelete(void *p);
-int CharaModelPak_ArrayNew(int p0);
+void *CharaModelPak_ArrayNew(int size);
 #ifdef __cplusplus
 }
 #endif

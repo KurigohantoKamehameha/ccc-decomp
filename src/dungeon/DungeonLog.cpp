@@ -23,19 +23,20 @@ extern "C" {
 extern char s_dungeon_log_fmt[];
 }
 
-void DungeonLog_Push(DungeonHud *dungeonHud, int p1, const char *p2, int z3, int a4, int p5, int arg6, int arg7)
+void DungeonLog_Push(
+    DungeonHud *hud, int speaker, const char *text, int voice, int time, int face, int unused, int unused2)
 {
-    int idx = dungeonHud->logWrite;
-    dungeonHud->logSpeakers[idx] = p1;
-    dungeonHud->logFaces[idx] = p5;
-    strcpy(dungeonHud->logText[idx], p2);
-    idx = dungeonHud->logWrite;
-    dungeonHud->logVoices[idx] = z3;
-    dungeonHud->logTimes[idx] = ((a4 & z3) == -1) ? 0x5A : a4;
+    int i = hud->logWrite;
+    hud->logSpeakers[i] = speaker;
+    hud->logFaces[i] = face;
+    strcpy(hud->logText[i], text);
+    i = hud->logWrite;
+    hud->logVoices[i] = voice;
+    hud->logTimes[i] = (time & voice) == -1 ? 90 : time;
     {
-        int next = idx + 1;
-        dungeonHud->logCount++;
-        dungeonHud->logWrite = next & 0x1F;
+        int next = i + 1;
+        hud->logCount++;
+        hud->logWrite = next & 0x1F;
     }
 }
 
@@ -114,9 +115,9 @@ typedef struct Log {
     int count;
 } Log;
 
-void DungeonLog_PushCharaMsg(void *lArg, int id, int arg2)
+void DungeonLog_PushCharaMsg(DungeonHud *hud, int id, int unused)
 {
-    Log *log = (Log *)lArg;
+    Log *log = (Log *)hud;
     sprintf(log->msg[log->head], s_dungeon_log_fmt, ChaData_Text0(id), Chunk_Find(log->chunk, 0));
     log->ids[log->head] = Skill_GetIcon(id);
     log->head++;

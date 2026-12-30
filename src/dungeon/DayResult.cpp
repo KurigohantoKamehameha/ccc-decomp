@@ -255,18 +255,15 @@ void DayResult_DrawTextAtPart(DayResult *dayResult, void *oArg, int x, int y, co
         it->priority);
 }
 
-unsigned int DayResult_GetCharaFaces(DayResult *dayResult, unsigned int *param_2, unsigned int *param_3)
+int DayResult_GetCharaFaces(DayResult *dayResult, int *first, int *second)
 {
-    int new_var;
     Day_GetRound();
-    new_var = 0;
-    if (param_2 != 0x0) {
-        *param_2 = 0xffffffff;
-    }
-    if (param_3 != 0x0) {
-        *param_3 = 0xffffffff;
-    }
-    return new_var;
+    int found = 0;
+    if (first)
+        *first = -1;
+    if (second)
+        *second = -1;
+    return found;
 }
 
 void DayResult_SetCharaFaces(DayResult *dayResult)
@@ -274,7 +271,7 @@ void DayResult_SetCharaFaces(DayResult *dayResult)
     int a = -1;
     int b = -1;
     int p;
-    DayResult_GetCharaFaces(dayResult, (unsigned int *)&a, (unsigned int *)&b);
+    DayResult_GetCharaFaces(dayResult, &a, &b);
     if (a != -1) {
         p = Mob_FindPart((Script *)(int)(dayResult->mob->layout), g_DayResultFaceParts[1]);
         if (p != -1)

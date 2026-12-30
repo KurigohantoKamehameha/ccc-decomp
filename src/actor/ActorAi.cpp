@@ -481,7 +481,7 @@ inline Actor *Foe(Actor *actor)
     {                                                                                                                  \
         int voice = (lines + AI_LINE_VOICE)[index];                                                                    \
         int *voiceId = (int *)((int)actor->script.base + voice);                                                       \
-        DungeonHud_PushLog((lines + AI_LINE_SPEAKER)[index], (int)actor->script.base + (lines + AI_LINE_TEXT)[index],  \
+        DungeonHud_PushLog((lines + AI_LINE_SPEAKER)[index], actor->script.base + (lines + AI_LINE_TEXT)[index],       \
             *voiceId, (lines + AI_LINE_TIME)[index], 0);                                                               \
     }
 #define SAY_LINE(lines, index)                                                                                         \

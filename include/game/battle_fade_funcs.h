@@ -8,7 +8,7 @@ extern "C" {
 #endif
 void *BattleFade_Ctor(BattleFade *fade);
 void BattleFade_Draw(BattleFade *fade);
-void BattleFade_Dtor(int arg0, int arg1);
+void BattleFade_Dtor(BattleFade *fade, int flag);
 void BattleFade_Update(BattleFade *view);
 #ifdef __cplusplus
 }

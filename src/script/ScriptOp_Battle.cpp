@@ -397,12 +397,12 @@ int *ScriptOp_Battle(Script *script)
         break;
     case 154:
         script->pc = Script_ReadOpOperands2(script, script->pc, &a, &b);
-        BattleField_ShowShape(*a, (unsigned int)script->pc, *b != 0);
+        BattleField_ShowShape(*a, (const char *)script->pc, *b != 0);
         SkipString(script);
         break;
     case 155:
         script->pc = Script_ReadOpOperands2(script, script->pc, &a, &b);
-        HouguField_ShowShape(*a, (unsigned int)script->pc, *b != 0);
+        HouguField_ShowShape(*a, (const char *)script->pc, *b != 0);
         SkipString(script);
         break;
     }

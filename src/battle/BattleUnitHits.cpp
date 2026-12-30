@@ -1233,43 +1233,36 @@ struct S1 {
     int actor;
 };
 
-void BattleUnit_InitMp(BattleUnit *battleUnit)
+void BattleUnit_InitMp(BattleUnit *unit)
 {
-    S1 *p0 = (S1 *)battleUnit;
-    volatile int new_var;
-    int new_var2;
-    int result;
-    result = (new_var = p0->actor);
-    new_var2 = 0x0;
-    Chara_RecalcMaxMp((Actor *)result, new_var2);
+    int keep = 0;
+    Actor *volatile actor = unit->actor;
+    Chara_RecalcMaxMp(actor, keep);
 }
 
-unsigned int BattleUnit_ApplyCure(BattleUnit *unit, unsigned int param_2, unsigned int mode)
+unsigned int BattleUnit_ApplyCure(BattleUnit *unit, int effect, unsigned int mode)
 {
-    unsigned int uVar1;
-    int iVar2;
-
-    iVar2 = 0;
-    uVar1 = 0;
-    switch (param_2) {
+    int cured = 0;
+    unsigned int removed = 0;
+    switch (effect) {
     case 6:
-        iVar2 = BattleUnit_CureAilments(unit, 0);
+        cured = BattleUnit_CureAilments(unit, 0);
         break;
     case 7:
     case 8:
-        iVar2 = BattleUnit_CureAilments(unit, 1);
+        cured = BattleUnit_CureAilments(unit, 1);
         break;
     case 9:
-    case 0x27:
-        uVar1 = BattleUnit_RemoveBuffs(unit, mode);
+    case 39:
+        removed = BattleUnit_RemoveBuffs(unit, mode);
         break;
     case 10:
-        iVar2 = BattleUnit_CureAilments(unit, 2);
+        cured = BattleUnit_CureAilments(unit, 2);
+        break;
     }
-    if (iVar2 != 0) {
-        unit->hitFlags = unit->hitFlags | HIT_CURES;
-    }
-    return uVar1;
+    if (cured)
+        unit->hitFlags |= HIT_CURES;
+    return removed;
 }
 
 float BattleUnit_GetHpPercent(const float &hp, const float &maxHp)

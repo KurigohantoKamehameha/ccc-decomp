@@ -2,29 +2,27 @@
 #include "game/battle_motion_funcs.h"
 #include "game/battle_state_funcs.h"
 
-int BattleAction_IsSkill(int p0)
+int BattleAction_IsSkill(int action)
 {
-    return (((p0 < 20) ^ 1) & (p0 < 31));
+    return action >= 20 && action < 31;
 }
 
-int BattleAction_IsBreak(int p0)
+int BattleAction_IsBreak(int action)
 {
-    return (((p0 < 12) ^ 1) & (p0 < 15));
+    return action >= 12 && action < 15;
 }
 
-int BattleAction_IsGuard(int p0)
+int BattleAction_IsGuard(int action)
 {
-    return (((p0 < 15) ^ 1) & (p0 < 18));
+    return action >= 15 && action < 18;
 }
 
-int BattleAction_GetSkillSlot(int p0)
+int BattleAction_GetSkillSlot(int action)
 {
-    int ret = -1;
-    int r0 = BattleAction_IsSkill(p0);
-    if (r0 != 0) {
-        ret = (p0 - 20);
-    }
-    return ret;
+    int slot = -1;
+    if (BattleAction_IsSkill(action))
+        slot = action - 20;
+    return slot;
 }
 
 int BattleMotion_IsLoop(int id)
@@ -48,13 +46,11 @@ int BattleMotion_IsLoop(int id)
     return r;
 }
 
-int BattleState_IsSameLoop(int p0, int p1)
+int BattleState_IsSameLoop(int from, int to)
 {
-    if (p0 != 8) {
+    if (from != 8)
         return 0;
-    }
-    if (p1 != 8) {
+    if (to != 8)
         return 0;
-    }
     return 1;
 }

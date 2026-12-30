@@ -177,12 +177,11 @@ void EventModel_ReleasePak(EventModel *eventModel)
 
 void EventModel_RequestPak(EventModel *eventModel)
 {
-    int param_1 = (int)eventModel;
-    unsigned char auStack_110[256];
+    char name[256];
 
-    memset(auStack_110, 0, 0xff);
-    Path_StripExt((const char *)(void *)(param_1 + 0x6c), (char *)auStack_110);
-    Pak_Request((char *)auStack_110, 0, 0xffffffff, 0, 0);
+    memset(name, 0, 255);
+    Path_StripExt(eventModel->path, name);
+    Pak_Request(name, 0, -1, 0, 0);
 }
 
 int EventModel_IsPakReady(EventModel *eventModel)
@@ -194,9 +193,8 @@ int EventModel_IsPakReady(EventModel *eventModel)
 
 void EventModel_FreePak(EventModel *eventModel)
 {
-    int p0 = (int)eventModel;
-    Pak_ReleaseByName((p0 + 108));
-    Pak_Release((p0 + 108));
+    Pak_ReleaseByName((int)eventModel->path);
+    Pak_Release((int)eventModel->path);
 }
 
 EventRes *EventRes_Ctor(EventRes *eventRes)
@@ -701,15 +699,13 @@ void EventRes_SetName(void *owner, EventFile *entry, const char *name, unsigned 
     entry->id = value;
 }
 
-int EventRes_IsCharaId(EventRes *eventRes, int x)
+int EventRes_IsCharaId(EventRes *eventRes, int id)
 {
-    int r = 0;
-    int new_var;
-    new_var = x;
-    if ((new_var >= 0) && (new_var < 0x61)) {
-        r = 1;
-    }
-    return r;
+    int isChara = 0;
+    int chara = id;
+    if (chara >= 0 && chara < 97)
+        isChara = 1;
+    return isChara;
 }
 
 void EventRes_AddActor(EventRes *eventRes, int kind, int a2, int a3)
@@ -1262,12 +1258,12 @@ EventMotion *EventMotion_Ctor(EventMotion *eventMotion)
     return eventMotion;
 }
 
-void *EventModelSlot_Ctor(void *arg0)
+int *EventModelSlot_Ctor(int *slot)
 {
-    (*(int *)((char *)arg0 + 0)) = -1;
-    (*(int *)((char *)arg0 + 4)) = 0;
-    (*(int *)((char *)arg0 + 8)) = -1;
-    return arg0;
+    slot[0] = -1;
+    slot[1] = 0;
+    slot[2] = -1;
+    return slot;
 }
 
 EventEffectFile *EventEffectFile_Ctor(EventEffectFile *eventEffectFile)
@@ -1288,13 +1284,12 @@ void *EventPicture_Ctor(void *memory)
     return picture;
 }
 
-void EventPicture_Dtor(int arg0, int arg1)
+void EventPicture_Dtor(EventPicture *picture, int flag)
 {
-    if (arg0 != 0) {
-        Surface_Dtor((Surface *)(arg0 + 0x10), 2);
-        if (arg1 & 1) {
-            Mem_Free((void *)(arg0));
-        }
+    if (picture) {
+        Surface_Dtor(&picture->surface, 2);
+        if (flag & 1)
+            Mem_Free(picture);
     }
 }
 

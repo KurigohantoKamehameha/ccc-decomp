@@ -56,7 +56,7 @@ void Select_Open(void)
         select = memory;
     }
     g_Select = select;
-    Select_CreateMob((int)select);
+    Select_CreateMob(select);
 }
 
 struct S1;
@@ -113,24 +113,19 @@ void Select_JumpToArea(Select *select)
     Field_RequestArea(r0, r1);
 }
 
-void Select_CreateMob(int param_1)
+void Select_CreateMob(Select *select)
 {
-    unsigned int uVar1;
-    int new_var;
-    int iVar2;
-    uVar1 = (unsigned int)LayoutRes_Get(0x33, 1);
-    iVar2 = (int)Mob_CreateOrFail(1, (Script *)uVar1, 0xffffffff, 0, 0);
-    new_var = 0x18;
-    *((int *)(param_1 + 0x4c)) = iVar2;
-    *(*((unsigned int **)(iVar2 + 0x1c))) = new_var;
-    iVar2 = param_1 + 0x50;
-    MenuIndicator_Init((Layout *)iVar2);
-    Layout_SetPriority((Layout *)iVar2,
-        *((unsigned int *)((*((int *)((*((int *)((*((int *)(param_1 + 0x4c))) + 4))) + 0x88))) + 0x10)));
-    Layout_SetLayer((Layout *)iVar2, *((unsigned int *)((*((int *)((*((int *)(param_1 + 0x4c))) + 4))) + 0xd0)));
-    Task_AddChild(g_RootTask, (Task *)param_1);
-    Task_SetPriority((Task *)param_1, 4);
-    Task_SetEnabled((Task *)param_1, 0);
+    Mob *mob = Mob_CreateOrFail(1, LayoutRes_Get(0x33, 1), -1, 0, 0);
+    int pack = 0x18;
+    select->mob = mob;
+    *mob->packs = pack;
+    Layout *indicator = (Layout *)select->indicator;
+    MenuIndicator_Init(indicator);
+    Layout_SetPriority(indicator, ((MobLayout *)select->mob->layout)->parts->priority);
+    Layout_SetLayer(indicator, ((MobLayout *)select->mob->layout)->layer);
+    Task_AddChild(g_RootTask, (Task *)select);
+    Task_SetPriority((Task *)select, 4);
+    Task_SetEnabled((Task *)select, 0);
 }
 
 int Select_GetCurrentArea(Select *select)
@@ -180,10 +175,9 @@ int Select_GetAreaId(Select *select, int p1)
     return -1;
 }
 
-int Select_GetSelectedAreaId(Select *p0)
+int Select_GetSelectedAreaId(Select *select)
 {
-    int r0 = Select_GetAreaId(p0, p0->row);
-    return r0;
+    return Select_GetAreaId(select, select->row);
 }
 
 int Select_GetEntryPoint(Select *select)

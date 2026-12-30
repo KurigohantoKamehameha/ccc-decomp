@@ -12,7 +12,7 @@ void DayResult_DrawStats(DayResult *dayResult);
 void DayResult_DrawTextAtPart(DayResult *dayResult, void *oArg, int x, int y, const char *name, int s, int c);
 void DayResult_Dtor(DayResult *dayResult, int f);
 void DayResult_Finish(void);
-unsigned int DayResult_GetCharaFaces(DayResult *dayResult, unsigned int *param_2, unsigned int *param_3);
+int DayResult_GetCharaFaces(DayResult *dayResult, int *first, int *second);
 unsigned int DayResult_GetStatColor(DayResult *dayResult, int p1);
 int DayResult_GetState(void);
 void DayResult_LoadAssets(void);

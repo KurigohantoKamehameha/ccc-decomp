@@ -17,22 +17,22 @@ extern "C" {
 #endif
 void BattleCmd_ChangeByInput(int *st, BattleHud *battleHud);
 int BattleCmd_FromSkillSlot(int slot);
-unsigned int BattleCmd_GetHitKind(int param_1);
+int BattleCmd_GetHitKind(int cmd);
 int BattleCmd_GetMatchup(int a, int b);
-int BattleCmd_GetSkillSlot(int p0);
-int BattleCmd_IsAttack(int p0);
-int BattleCmd_IsBreak(int p0);
-int BattleCmd_IsGuard(int p0);
-int BattleCmd_IsHougu(int p0);
-int BattleCmd_IsNone(int p0);
+int BattleCmd_GetSkillSlot(int cmd);
+int BattleCmd_IsAttack(int cmd);
+int BattleCmd_IsBreak(int cmd);
+int BattleCmd_IsGuard(int cmd);
+int BattleCmd_IsHougu(int cmd);
+int BattleCmd_IsNone(int cmd);
 unsigned char BattleCmd_IsPressed(int k);
-int BattleCmd_IsRandom(int p0);
-int BattleCmd_IsRandomAfterPrev(int p0);
-int BattleCmd_IsReadEven(int p0);
-int BattleCmd_IsReadWin(int p0);
-int BattleCmd_IsReadWinOrLose(int p0);
-int BattleCmd_IsSkill(int p0);
-unsigned int BattleCmd_MatchesFilter(int param_1, int param_2);
+int BattleCmd_IsRandom(int cmd);
+int BattleCmd_IsRandomAfterPrev(int cmd);
+int BattleCmd_IsReadEven(int cmd);
+int BattleCmd_IsReadWin(int cmd);
+int BattleCmd_IsReadWinOrLose(int cmd);
+int BattleCmd_IsSkill(int cmd);
+int BattleCmd_MatchesFilter(int filter, int cmd);
 int BattleCmd_PickRandom(int any, int skip);
 int BattleCmd_ReadInput(int *out, BattleHud *hud);
 #ifdef __cplusplus

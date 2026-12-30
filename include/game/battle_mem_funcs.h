@@ -4,7 +4,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-void BattleMem_Free(void *arg0);
+void BattleMem_Free(void *block);
 int BattleMem_Lock(void);
 unsigned int BattleMem_New(unsigned int size, unsigned int align);
 void BattleMem_StaticInit(void);

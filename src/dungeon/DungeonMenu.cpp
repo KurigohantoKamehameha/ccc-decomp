@@ -45,24 +45,19 @@
 #include "game/var_funcs.h"
 #include "game/vec.h"
 
-int DungeonMenu_IsBlockedByFlag3E(int arg0, int arg1)
+int DungeonMenu_IsBlockedByFlag3E(int category, int id)
 {
-    if ((((arg0 << 0x10) | arg1) == 0x10003) && (Flag_Get(0x3E) != 0)) {
+    if ((category << 16 | id) == 0x10003 && Flag_Get(0x3E))
         return 1;
-    }
     return 0;
 }
 
-int DungeonMenu_IsBlockedByFlag42(int arg0, int arg1)
+int DungeonMenu_IsBlockedByFlag42(int category, int id)
 {
-    int r0 = Item_IsInFlag42List(arg0, arg1);
-    if (r0 == 0) {
+    if (!Item_IsInFlag42List(category, id))
         return 0;
-    }
-    int r1 = Flag_Get(FLAG_ITEMS_LOCKED);
-    if (r1 == 0) {
+    if (!Flag_Get(FLAG_ITEMS_LOCKED))
         return 0;
-    }
     return 1;
 }
 
@@ -117,26 +112,24 @@ int DungeonMenu_Show(void)
     return r;
 }
 
-void DungeonMenu_SetArea(int p0, int p1)
+void DungeonMenu_SetArea(int area, int f194)
 {
-    if (g_DungeonMenu == 0) {
+    if (!g_DungeonMenu)
         return;
-    }
-    g_DungeonMenu->area = p0;
-    g_DungeonMenu->f194 = p1;
+    g_DungeonMenu->area = area;
+    g_DungeonMenu->f194 = f194;
 }
 
-int DungeonMenu_Ctor(DungeonMenu *dungeonMenu)
+DungeonMenu *DungeonMenu_Ctor(DungeonMenu *menu)
 {
-    int param_1 = (int)dungeonMenu;
-    Task_Ctor((Task *)param_1, 0);
-    *(unsigned char **)(param_1 + 0x44) = (unsigned char *)&DungeonMenu_vtable;
-    Layout_Ctor((Layout *)(param_1 + 0x50));
-    ScrollBar_Ctor((ScrollBar *)(param_1 + 0x100));
-    *(unsigned int *)(param_1 + 0xb8) = 0;
-    *(unsigned int *)(param_1 + 400) = 0xffffffff;
-    *(unsigned int *)(param_1 + 0xb0) = 0;
-    return param_1;
+    Task_Ctor((Task *)menu, 0);
+    menu->vtable = &DungeonMenu_vtable;
+    Layout_Ctor(&menu->indicator);
+    ScrollBar_Ctor(&menu->scrollBar);
+    menu->listStep = 0;
+    menu->area = -1;
+    menu->scrollFlags = 0;
+    return menu;
 }
 
 void DungeonMenu_Dtor(DungeonMenu *dungeonMenu, int f)
@@ -174,12 +167,11 @@ void DungeonMenu_SetupMob(DungeonMenu *dungeonMenu)
     Task_SetEnabled((Task *)dungeonMenu, 0);
 }
 
-void DungeonMenu_Close(DungeonMenu *dungeonMenu)
+void DungeonMenu_Close(DungeonMenu *menu)
 {
-    int p0 = (int)dungeonMenu;
-    MenuIndicator_Release((Layout *)(p0 + 80));
-    ScrollBar_Release((ScrollBar *)(p0 + 256));
-    Task_SetEnabled((Task *)p0, 0);
+    MenuIndicator_Release(&menu->indicator);
+    ScrollBar_Release(&menu->scrollBar);
+    Task_SetEnabled((Task *)menu, 0);
     GameState_Set(0);
 }
 

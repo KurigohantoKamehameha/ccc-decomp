@@ -133,14 +133,13 @@ int ServantAtk_Get(void *out, int id)
     return 1;
 }
 
-unsigned int EnemyAtk_Get(unsigned int *param_1, int param_2)
+unsigned int EnemyAtk_Get(void *atk, int id)
 {
-    int new_var;
-    if (param_2 < 0x96) {
-        memset(param_1, 0, 0x36);
+    if (id < 150) {
+        memset(atk, 0, 54);
         return 0;
     }
-    new_var = -0x96;
-    memcpy(param_1, (g_EnemyAtkTbl + ((param_2 + new_var) * 0x36)), 0x36);
+    int first = -150;
+    memcpy(atk, g_EnemyAtkTbl + (id + first) * 54, 54);
     return 1;
 }

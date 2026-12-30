@@ -11,12 +11,11 @@ struct S1 {
     int props[1];
 };
 
-int PropTable_Get(int p0)
+FieldModel *PropTable_Get(int index)
 {
-    if ((g_PropModels) == 0) {
+    if (!g_PropModels)
         return 0;
-    }
-    return ((S1 *)g_PropModels)->props[p0];
+    return (FieldModel *)g_PropModels[index];
 }
 
 int PropTable_Create(int count)
@@ -34,22 +33,11 @@ int PropTable_Create(int count)
 
 void PropTable_Destroy(void)
 {
-    int iVar1;
-    int iVar2;
-    if (g_PropModels != (0x0)) {
-        iVar2 = 0;
-        if (!g_PropCount) {
-        }
-        iVar1 = 0;
-        if (iVar2 < g_PropCount) {
-            do {
-                FieldModel_Delete((FieldModel *)(*((int **)(((int)g_PropModels) + iVar1))));
-                iVar2 = iVar2 + 1;
-                iVar1 = iVar1 + 4;
-            } while (iVar2 < g_PropCount);
-        }
+    if (g_PropModels) {
+        for (int i = 0; i < g_PropCount; i++)
+            FieldModel_Delete((FieldModel *)g_PropModels[i]);
         Mem_FreeHeap3(g_PropModels);
-        g_PropModels = 0x0;
+        g_PropModels = 0;
         g_PropCount = 0;
     }
 }
@@ -65,11 +53,10 @@ int PropTable_Load(int id, int slot, int a, int b)
     return 1;
 }
 
-void PropTable_SetModelLoop(int p0, int p1)
+void PropTable_SetModelLoop(int index, int loop)
 {
-    int r0 = PropTable_Get(p0);
-    if (r0 == 0) {
+    FieldModel *prop = PropTable_Get(index);
+    if (!prop)
         return;
-    }
-    FieldModel_SetLoop((FieldModel *)r0, p1);
+    FieldModel_SetLoop(prop, loop);
 }

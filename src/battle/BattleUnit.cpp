@@ -101,19 +101,17 @@ void *BattleUnit_GetMasterOrServant(BattleUnit *unit, int i)
     return r;
 }
 
-void BattleUnit_DrawShadow(int p0)
+void BattleUnit_DrawShadow(Actor *actor)
 {
-    if (p0 == 0) {
+    if (!actor)
         return;
-    }
-    Actor_DrawBlobShadow((Actor *)p0, 1, 0.0f);
+    Actor_DrawBlobShadow(actor, 1, 0.0f);
 }
 
-int BattleUnit_HasShadow(int arg0, int arg1)
+int BattleUnit_HasShadow(int state, int hidden)
 {
-    if ((arg0 != 0x1F) || (arg1 == 0)) {
+    if (state != 0x1F || hidden == 0)
         return 1;
-    }
     return 0;
 }
 
@@ -210,55 +208,25 @@ void BattleUnit_GetForward(BattleUnit *battleUnit, Vec3 *out)
     out->z = z;
 }
 
-void BattleUnit_SetFoe(BattleUnit *unit, int param_2)
+void BattleUnit_SetFoe(BattleUnit *unit, int index)
 {
-    int iVar1;
-    unsigned int uVar2;
-    unsigned char new_var;
-    iVar1 = (int)Battle_Get();
-    if (iVar1 != 0) {
-        if ((param_2 < 0) || (param_2 > 3)) {
-            uVar2 = 0;
-        } else {
-            new_var = 0xf4;
-            uVar2 = *((unsigned int *)((iVar1 + new_var) + (param_2 * 4)));
-        }
-        unit->foe = (BattleUnit *)uVar2;
-    }
+    Battle *battle = Battle_Get();
+    if (battle)
+        unit->foe = battle->unitArray.At(index);
 }
 
-void BattleUnit_SetMaster(BattleUnit *unit, int param_2)
+void BattleUnit_SetMaster(BattleUnit *unit, int index)
 {
-    int iVar1;
-    int new_var;
-    unsigned int uVar2;
-    iVar1 = (int)Battle_Get();
-    if (iVar1 != 0) {
-        if ((param_2 < 0) || ((3 + 1) <= param_2)) {
-            uVar2 = 0;
-        } else {
-            new_var = iVar1 + 0xf4;
-            uVar2 = *((unsigned int *)(new_var + (param_2 * 4)));
-        }
-        unit->master = (BattleUnit *)uVar2;
-    }
+    Battle *battle = Battle_Get();
+    if (battle)
+        unit->master = battle->unitArray.At(index);
 }
 
-void BattleUnit_SetServant(BattleUnit *unit, int param_2)
+void BattleUnit_SetServant(BattleUnit *unit, int index)
 {
-    int iVar1;
-    int new_var;
-    unsigned int uVar2;
-    iVar1 = (int)Battle_Get();
-    if (iVar1 != 0) {
-        if ((param_2 < 0) || ((3 + 1) <= param_2)) {
-            uVar2 = 0;
-        } else {
-            new_var = iVar1 + 0xf4;
-            uVar2 = *((unsigned int *)(new_var + (param_2 * 4)));
-        }
-        unit->servant = (BattleUnit *)uVar2;
-    }
+    Battle *battle = Battle_Get();
+    if (battle)
+        unit->servant = battle->unitArray.At(index);
 }
 
 inline void *operator new(unsigned int size)
@@ -360,21 +328,19 @@ struct F {
     int i;
 };
 
-void BattleUnit_StartFadeOnDeath(BattleUnit *battleUnit, unsigned char on, int v)
+void BattleUnit_StartFadeOnDeath(BattleUnit *unit, unsigned char fadesIn, int frames)
 {
-    int new_var;
-    int new_var2;
-    if (on) {
-        ((F *)battleUnit)->f |= 1;
-    } else {
-        new_var2 = 2;
-        ((F *)battleUnit)->f |= new_var2;
+    if (fadesIn)
+        unit->fadeFlags |= UNIT_FADES_IN;
+    else {
+        int out = UNIT_FADES_OUT;
+        unit->fadeFlags |= out;
     }
-    new_var = ((F *)battleUnit)->f;
-    ((F *)battleUnit)->f = new_var;
-    ((F *)battleUnit)->h = v;
-    ((F *)battleUnit)->g = 0;
-    ((F *)battleUnit)->i = 1;
+    int flags = unit->fadeFlags;
+    unit->fadeFlags = flags;
+    unit->fadeFrames = frames;
+    unit->fadeFrame = 0;
+    unit->fadeKind = 1;
 }
 
 void BattleUnit_EndTurn(BattleUnit *unit)
@@ -616,12 +582,10 @@ void BattleUnit_StartMotionCamera(BattleUnit *unit, int arg1)
     }
 }
 
-void BattleUnit_SetTurnTarget(BattleUnit *unit, int turnTarget, int arg2)
+void BattleUnit_SetTurnTarget(BattleUnit *unit, int turnTarget, unsigned char mode)
 {
-    int new_var;
-    new_var = (arg2 & 0xFF) != 0;
     unit->turnTarget = turnTarget;
-    unit->turnMode = (int)new_var;
+    unit->turnMode = mode != 0;
 }
 
 void BattleUnit_StartTurn(BattleUnit *unit, int target, unsigned char track, int frames)
@@ -1115,15 +1079,15 @@ void BattleUnit_FreeCamBank(BattleUnit *unit)
 
 void BattleUnit_UpdateTransform(BattleUnit *unit)
 {
-    Vec3W *from = ((Vec3W *)&unit->position), *b = ((Vec3W *)&unit->rotation);
+    Vec3WA *position = &unit->position, *rotation = &unit->rotation;
     if (!unit->ready) {
-        (*(Vec3W *)&unit->actor->prevPosition) = *from;
-        (*(Vec3W *)&unit->actor->prevRot) = *b;
+        unit->actor->prevPosition = *position;
+        unit->actor->prevRot = *rotation;
     }
     BattleUnit_UpdateMove(unit);
     BattleUnit_UpdateTurn(unit);
-    Actor_SetPosVec(unit->actor, from);
-    Actor_SetRotationVec(unit->actor, b);
+    Actor_SetPosVec(unit->actor, position);
+    Actor_SetRotationVec(unit->actor, rotation);
     if (unit->ready) {
         unit->ready = 0;
         if (unit->actor)
@@ -1346,7 +1310,7 @@ void BattleUnit_StartSupport(BattleUnit *unit, Action action)
         if (entry) {
             Battle *battle = Battle_Get();
             if (battle)
-                BattleHud_SetHelpText(battle->hud, (int)(entry + 8), 0);
+                BattleHud_SetHelpText(battle->hud, (entry + 8), 0);
         }
         break;
     }
@@ -1361,7 +1325,7 @@ void BattleUnit_StartSupport(BattleUnit *unit, Action action)
         int different = strcmp(first, second) != 0;
         Battle *battle = Battle_Get();
         if (battle)
-            BattleHud_SetHelpText(battle->hud, (int)ChaData_Text1(skill), (void *)different);
+            BattleHud_SetHelpText(battle->hud, ChaData_Text1(skill), (void *)different);
         break;
     }
     }

@@ -196,7 +196,7 @@ void Actor_AttachDefaultEffect(Actor *actor, int id, int variant)
 void Actor_ClearRotationList(Actor *actor)
 {
     actor->model.rotations = 0;
-    CharaRotationList_Clear(&actor->rotations);
+    CharaRotationList_Clear((CharaRotationList *)&actor->rotations);
 }
 
 inline void UpdateMovementAdd(Vec3WA &p, const Vec3W &b)

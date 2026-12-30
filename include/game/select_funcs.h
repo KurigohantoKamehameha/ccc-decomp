@@ -8,7 +8,7 @@ typedef struct Select Select;
 extern "C" {
 #endif
 void Select_Close(void);
-void Select_CreateMob(int param_1);
+void Select_CreateMob(Select *select);
 Select *Select_Ctor(Select *select);
 void Select_DrawTextAtPart(Select *select, Mob *o, int x, int y, const char *name, const char *text, int rgb);
 void Select_Dtor(Select *t, int f);
@@ -16,7 +16,7 @@ int Select_GetAreaId(Select *select, int p1);
 int Select_GetCurrentArea(Select *select);
 int Select_GetEntryPoint(Select *o);
 int Select_GetItemColor(Select *p, int id);
-int Select_GetSelectedAreaId(Select *p0);
+int Select_GetSelectedAreaId(Select *select);
 void Select_JumpToArea(Select *select);
 void Select_LoadAssets(void);
 void Select_Open(void);

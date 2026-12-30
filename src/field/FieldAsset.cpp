@@ -74,11 +74,10 @@ void FieldAsset_SetPropLoop(int index, int loop)
 
 void FieldAsset_SetPropColor(int index, int texId, int row, int start, int backwards, int count, float speed)
 {
-    int model = PropTable_Get(index);
-    if (model == 0) {
+    FieldModel *model = PropTable_Get(index);
+    if (!model)
         return;
-    }
-    FieldModel_SetPaletteAnim((FieldModel *)model, texId, row, start, backwards, count, speed);
+    FieldModel_SetPaletteAnim(model, texId, row, start, backwards, count, speed);
 }
 
 int FieldAsset_GetPropCount(void)
@@ -89,7 +88,7 @@ int FieldAsset_GetPropCount(void)
 int FieldAsset_GetProp(int index)
 {
     if (index < g_PropCount) {
-        return PropTable_Get(index);
+        return (int)PropTable_Get(index);
     }
     return 0;
 }
@@ -97,7 +96,7 @@ int FieldAsset_GetProp(int index)
 void FieldAsset_UpdatePropColors(void)
 {
     for (int i = 0; i < g_PropCount; i++) {
-        FieldModel *fieldModel = (FieldModel *)PropTable_Get(i);
+        FieldModel *fieldModel = PropTable_Get(i);
         if (fieldModel && (fieldModel->models->model.flags & MODEL_TEXTURES_CHANGE))
             PaletteAnim_Update(&fieldModel->paletteAnim);
     }
@@ -106,7 +105,7 @@ void FieldAsset_UpdatePropColors(void)
 void FieldAsset_ApplyPropColors(DungeonMap *dungeonMap)
 {
     for (int i = 0; i < g_PropCount; i++) {
-        FieldModel *fieldModel = (FieldModel *)PropTable_Get(i);
+        FieldModel *fieldModel = PropTable_Get(i);
         if (fieldModel && (fieldModel->models->model.flags & MODEL_TEXTURES_CHANGE))
             PaletteAnim_Apply(&fieldModel->paletteAnim);
     }
@@ -115,7 +114,7 @@ void FieldAsset_ApplyPropColors(DungeonMap *dungeonMap)
 void FieldAsset_RestorePropColors(void)
 {
     for (int i = 0; i < g_PropCount; i++) {
-        FieldModel *fieldModel = (FieldModel *)PropTable_Get(i);
+        FieldModel *fieldModel = PropTable_Get(i);
         if (fieldModel && (fieldModel->models->model.flags & MODEL_TEXTURES_CHANGE))
             PaletteAnim_Restore(&fieldModel->paletteAnim);
     }

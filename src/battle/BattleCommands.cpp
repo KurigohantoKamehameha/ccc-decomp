@@ -406,7 +406,7 @@ int Battle_UpdateCmdSelect(Battle *battle)
         int r = BattleHud_GetDialogResult(battle->hud);
         if (r > 0) {
             battle->resultFlags |= BATTLE_ESCAPE_CHOSEN;
-            Battle_Finish((int)battle);
+            Battle_Finish(battle);
             return 1;
         }
         if (r < 0)

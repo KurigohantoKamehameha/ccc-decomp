@@ -127,7 +127,7 @@ void FieldScene_Destroy(void)
 void FieldScene_OpenCurrent(void)
 {
     if (g_FieldScene)
-        FieldScene_Open((FieldScene *)g_FieldScene);
+        FieldScene_Open(g_FieldScene);
 }
 
 int FieldScene_UpdateOpen(int arg0, int arg1, int arg2, int arg3)
@@ -152,28 +152,25 @@ int FieldScene_UpdateClose(int arg0, int arg1, int arg2, int arg3)
 void FieldScene_Draw(int fieldScene)
 {
     int state;
-    int new_var;
-    unsigned int mainMenu;
+    int current;
     if (CharaRes_AllReady()) {
         if (!Event_Get()) {
             RenderTask_DrawAll((int)&((FieldScene *)fieldScene)->script);
             state = ((FieldScene *)fieldScene)->state;
         } else {
-            mainMenu = Event_Get();
-            Event_Draw(mainMenu);
+            Event_Draw((Event *)Event_Get());
             state = ((FieldScene *)fieldScene)->state;
         }
-        new_var = state;
-        if (new_var < 8) {
+        current = state;
+        if (current < 8) {
             if (state < 7) {
                 return;
             }
-        } else if (new_var != 0xD) {
+        } else if (current != 0xD) {
             return;
         }
         BgField_DrawCurrent();
-        mainMenu = (unsigned int)MainMenu_GetInstance();
-        MainMenu_Draw((MainMenu *)mainMenu);
+        MainMenu_Draw((MainMenu *)MainMenu_GetInstance());
     }
 }
 
@@ -462,7 +459,7 @@ void FieldScene_Init(Task *task)
     for (int i = 0; i < (int)task->children.size(); i++)
         Task_SetEnabled((Task *)Task_GetChild(task, i), 0);
     ((FieldScene *)task)->f1EC = 0;
-    Task_AddChild((Task *)g_RootTask, task);
+    Task_AddChild(g_RootTask, task);
     Task_SetPriority(task, 3);
 }
 
@@ -696,7 +693,7 @@ void FieldScene_StartBattle(FieldScene *fieldScene, Actor *player, Actor *enemy,
     if (fieldScene->flags & 0x400) {
         return;
     }
-    Sound_StopEffects((Sound *)g_Sound);
+    Sound_StopEffects(g_Sound);
     ActorMgr_DeleteStepEffects();
     if (enemy->fx) {
         FieldEffect_Delete((int)enemy->fx);

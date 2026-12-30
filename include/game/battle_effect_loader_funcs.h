@@ -8,7 +8,7 @@ extern "C" {
 #endif
 short BattleEffectLoader_FindHouguFieldId(int unused, int slot);
 int BattleEffectLoader_GetBaseFieldSlot(BattleEffectLoader *loader);
-int BattleEffectLoader_GetField(BattleEffectLoader *loader, int p1, int arg2);
+int BattleEffectLoader_GetField(BattleEffectLoader *loader, int slot, int unused);
 unsigned int BattleEffectLoader_GetFieldId(BattleEffectLoader *loader);
 int BattleEffectLoader_GetFieldSlot(BattleEffectLoader *loader);
 unsigned char BattleEffectLoader_IsCommonLoaded(BattleEffectLoader *loader);
@@ -20,11 +20,11 @@ void BattleEffectLoader_ReleaseHouguFields(BattleEffectLoader *loader);
 void BattleEffectLoader_ReleaseVs(BattleEffectLoader *loader);
 void BattleEffectLoader_ReopenPacks(BattleEffectLoader *loader);
 void BattleEffectLoader_RequestCommon(BattleEffectLoader *loader);
-void BattleEffectLoader_RequestField(BattleEffectLoader *loader, int map, int arg2);
+void BattleEffectLoader_RequestField(BattleEffectLoader *loader, int map, int unused);
 void BattleEffectLoader_RequestHouguFields(BattleEffectLoader *loader);
 void BattleEffectLoader_RestoreFieldBloom(BattleEffectLoader *loader, int slot, int unused);
-void BattleEffectLoader_SetBaseFieldSlot(BattleEffectLoader *loader, int x, int arg2);
-void BattleEffectLoader_SetFieldSlot(BattleEffectLoader *loader, int x, int arg2);
+void BattleEffectLoader_SetBaseFieldSlot(BattleEffectLoader *loader, int slot, int unused);
+void BattleEffectLoader_SetFieldSlot(BattleEffectLoader *loader, int slot, int unused);
 void BattleEffectLoader_SetHouguFieldIds(BattleEffectLoader *loader, int *ids, unsigned int count, int unused);
 void BattleEffectLoader_StartLoad(BattleEffectLoader *loader);
 void BattleEffectLoader_UpdateUnitPacks(BattleEffectLoader *loader);
