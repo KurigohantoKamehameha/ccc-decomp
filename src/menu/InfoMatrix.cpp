@@ -1639,6 +1639,34 @@ static inline void ResetDetailScrollBar(InfoMatrix *matrix, const InfoMatrixPara
         &matrix->scrollBar, 177.0f, h1 * g_InfoMatrixDetailTextSize2.y, 0xFFBEB450, h1 - 7, 0xFF323232, 1, 8);
 }
 
+#define HAS_RULE(rule) InfoMatrix_CheckRule((MenuGroupData *)matrix->rules, rule, k)
+#define EITHER_RULE(slot, a, b)                                                                                        \
+    case slot:                                                                                                         \
+        if (HAS_RULE(a) || HAS_RULE(b))                                                                                \
+            ok = true;                                                                                                 \
+        break;
+#define EACH_RULE(slot, a, b)                                                                                          \
+    case slot:                                                                                                         \
+        if (HAS_RULE(a))                                                                                               \
+            ok = true;                                                                                                 \
+        if (HAS_RULE(b))                                                                                               \
+            ok = true;                                                                                                 \
+        break;
+
+#define HAS_RULE(rule) InfoMatrix_CheckRule((MenuGroupData *)matrix->rules, rule, k)
+#define EITHER_RULE(slot, a, b)                                                                                        \
+    case slot:                                                                                                         \
+        if (HAS_RULE(a) || HAS_RULE(b))                                                                                \
+            ok = true;                                                                                                 \
+        break;
+#define EACH_RULE(slot, a, b)                                                                                          \
+    case slot:                                                                                                         \
+        if (HAS_RULE(a))                                                                                               \
+            ok = true;                                                                                                 \
+        if (HAS_RULE(b))                                                                                               \
+            ok = true;                                                                                                 \
+        break;
+
 void InfoMatrix_UpdateDetail(InfoMatrix *matrix)
 {
     switch (matrix->state.phase) {
@@ -1668,57 +1696,22 @@ void InfoMatrix_UpdateDetail(InfoMatrix *matrix)
                         switch (matrix->tab) {
                         case 1:
                             switch (shown->slot) {
-                            case 0:
-                                if (InfoMatrix_CheckRule((MenuGroupData *)matrix->rules, 6, k) ||
-                                    InfoMatrix_CheckRule((MenuGroupData *)matrix->rules, 7, k))
-                                    ok = true;
-                                break;
-                            case 1:
-                                if (InfoMatrix_CheckRule((MenuGroupData *)matrix->rules, 8, k) ||
-                                    InfoMatrix_CheckRule((MenuGroupData *)matrix->rules, 9, k))
-                                    ok = true;
-                                break;
-                            case 2:
-                                if (InfoMatrix_CheckRule((MenuGroupData *)matrix->rules, 10, k) ||
-                                    InfoMatrix_CheckRule((MenuGroupData *)matrix->rules, 11, k))
-                                    ok = true;
-                                break;
+                                EITHER_RULE(0, 6, 7)
+                                EITHER_RULE(1, 8, 9)
+                                EITHER_RULE(2, 10, 11)
                             }
                             break;
                         case 2:
                             switch (shown->slot) {
-                            case 0:
-                                if (InfoMatrix_CheckRule((MenuGroupData *)matrix->rules, 0x15, k))
-                                    ok = true;
-                                if (InfoMatrix_CheckRule((MenuGroupData *)matrix->rules, 0x16, k))
-                                    ok = true;
-                                break;
-                            case 1:
-                                if (InfoMatrix_CheckRule((MenuGroupData *)matrix->rules, 0x17, k))
-                                    ok = true;
-                                if (InfoMatrix_CheckRule((MenuGroupData *)matrix->rules, 0x18, k))
-                                    ok = true;
-                                break;
-                            case 2:
-                                if (InfoMatrix_CheckRule((MenuGroupData *)matrix->rules, 0x19, k))
-                                    ok = true;
-                                if (InfoMatrix_CheckRule((MenuGroupData *)matrix->rules, 0x1A, k))
-                                    ok = true;
-                                break;
+                                EACH_RULE(0, 0x15, 0x16)
+                                EACH_RULE(1, 0x17, 0x18)
+                                EACH_RULE(2, 0x19, 0x1A)
                             }
                             break;
                         case 3:
                             switch (shown->slot) {
-                            case 0:
-                                if (InfoMatrix_CheckRule((MenuGroupData *)matrix->rules, 12, k) ||
-                                    InfoMatrix_CheckRule((MenuGroupData *)matrix->rules, 13, k))
-                                    ok = true;
-                                break;
-                            case 1:
-                                if (InfoMatrix_CheckRule((MenuGroupData *)matrix->rules, 14, k) ||
-                                    InfoMatrix_CheckRule((MenuGroupData *)matrix->rules, 15, k))
-                                    ok = true;
-                                break;
+                                EITHER_RULE(0, 12, 13)
+                                EITHER_RULE(1, 14, 15)
                             }
                             break;
                         }
@@ -1831,6 +1824,14 @@ void InfoMatrix_UpdateDetail(InfoMatrix *matrix)
     }
     }
 }
+
+#undef HAS_RULE
+#undef EITHER_RULE
+#undef EACH_RULE
+
+#undef HAS_RULE
+#undef EITHER_RULE
+#undef EACH_RULE
 
 inline int Id(const InfoMatrixParams *self)
 {

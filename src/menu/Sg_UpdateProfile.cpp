@@ -292,6 +292,64 @@ static inline void CloseVoiceList(Sg *sg)
     }
 }
 
+#define TEXT_PAGE_PHASES(first, SHOW_PAGE)                                                                             \
+    case first:                                                                                                        \
+        Layout_PlayMotion(&sg->layout110, 0, 1, 0);                                                                    \
+        Layout_ClearFlags(&sg->layout110, g_LayoutHidden);                                                             \
+        FadeRect_FadeIn(&sg->fade);                                                                                    \
+        SHOW_PAGE;                                                                                                     \
+        Sg_SetPhase(&sg->state, first + 1);                                                                            \
+        break;                                                                                                         \
+    case first + 1:                                                                                                    \
+        if (Layout_IsMotionStop(&sg->layout110))                                                                       \
+            Sg_SetPhase(&sg->state, first + 2);                                                                        \
+        break;                                                                                                         \
+    case first + 2:                                                                                                    \
+        if (MenuInput_IsCrossPressed(1))                                                                               \
+            Sg_SetPhase(&sg->state, first + 3);                                                                        \
+        break;                                                                                                         \
+    case first + 3:                                                                                                    \
+        Layout_PlayMotion(&sg->layout110, 1, 1, 0);                                                                    \
+        FadeRect_FadeOut(&sg->fade);                                                                                   \
+        Sg_SetPhase(&sg->state, first + 4);                                                                            \
+        break;                                                                                                         \
+    case first + 4:                                                                                                    \
+        if (Layout_IsMotionStop(&sg->layout110)) {                                                                     \
+            Layout_SetFlags(&sg->layout110, g_LayoutHidden);                                                           \
+            q.textPage = -1;                                                                                           \
+            Sg_SetPhase(&sg->state, 0);                                                                                \
+        }                                                                                                              \
+        break;
+
+#define TEXT_PAGE_PHASES(first, SHOW_PAGE)                                                                             \
+    case first:                                                                                                        \
+        Layout_PlayMotion(&sg->layout110, 0, 1, 0);                                                                    \
+        Layout_ClearFlags(&sg->layout110, g_LayoutHidden);                                                             \
+        FadeRect_FadeIn(&sg->fade);                                                                                    \
+        SHOW_PAGE;                                                                                                     \
+        Sg_SetPhase(&sg->state, first + 1);                                                                            \
+        break;                                                                                                         \
+    case first + 1:                                                                                                    \
+        if (Layout_IsMotionStop(&sg->layout110))                                                                       \
+            Sg_SetPhase(&sg->state, first + 2);                                                                        \
+        break;                                                                                                         \
+    case first + 2:                                                                                                    \
+        if (MenuInput_IsCrossPressed(1))                                                                               \
+            Sg_SetPhase(&sg->state, first + 3);                                                                        \
+        break;                                                                                                         \
+    case first + 3:                                                                                                    \
+        Layout_PlayMotion(&sg->layout110, 1, 1, 0);                                                                    \
+        FadeRect_FadeOut(&sg->fade);                                                                                   \
+        Sg_SetPhase(&sg->state, first + 4);                                                                            \
+        break;                                                                                                         \
+    case first + 4:                                                                                                    \
+        if (Layout_IsMotionStop(&sg->layout110)) {                                                                     \
+            Layout_SetFlags(&sg->layout110, g_LayoutHidden);                                                           \
+            q.textPage = -1;                                                                                           \
+            Sg_SetPhase(&sg->state, 0);                                                                                \
+        }                                                                                                              \
+        break;
+
 void Sg_UpdateProfile(Sg *sg, int unused)
 {
     SgParams q = sg->params;
@@ -333,115 +391,15 @@ void Sg_UpdateProfile(Sg *sg, int unused)
         }
         break;
     }
-    case 8:
-        Layout_PlayMotion(&sg->layout110, 0, 1, 0);
-        Layout_ClearFlags(&sg->layout110, g_LayoutHidden);
-        FadeRect_FadeIn(&sg->fade);
-        q.textPage = 0;
-        Sg_SetPhase(&sg->state, 9);
-        break;
-    case 9:
-        if (Layout_IsMotionStop(&sg->layout110))
-            Sg_SetPhase(&sg->state, 10);
-        break;
-    case 10:
-        if (MenuInput_IsCrossPressed(1))
-            Sg_SetPhase(&sg->state, 11);
-        break;
-    case 11:
-        Layout_PlayMotion(&sg->layout110, 1, 1, 0);
-        FadeRect_FadeOut(&sg->fade);
-        Sg_SetPhase(&sg->state, 12);
-        break;
-    case 12:
-        if (Layout_IsMotionStop(&sg->layout110)) {
-            Layout_SetFlags(&sg->layout110, g_LayoutHidden);
-            q.textPage = -1;
-            Sg_SetPhase(&sg->state, 0);
-        }
-        break;
-    case 13:
-        Layout_PlayMotion(&sg->layout110, 0, 1, 0);
-        Layout_ClearFlags(&sg->layout110, g_LayoutHidden);
-        FadeRect_FadeIn(&sg->fade);
-        Help(q, 1);
-        Sg_SetPhase(&sg->state, 14);
-        break;
-    case 14:
-        if (Layout_IsMotionStop(&sg->layout110))
-            Sg_SetPhase(&sg->state, 15);
-        break;
-    case 15:
-        if (MenuInput_IsCrossPressed(1))
-            Sg_SetPhase(&sg->state, 16);
-        break;
-    case 16:
-        Layout_PlayMotion(&sg->layout110, 1, 1, 0);
-        FadeRect_FadeOut(&sg->fade);
-        Sg_SetPhase(&sg->state, 17);
-        break;
-    case 17:
-        if (Layout_IsMotionStop(&sg->layout110)) {
-            Layout_SetFlags(&sg->layout110, g_LayoutHidden);
-            q.textPage = -1;
-            Sg_SetPhase(&sg->state, 0);
-        }
-        break;
-    case 18:
-        Layout_PlayMotion(&sg->layout110, 0, 1, 0);
-        Layout_ClearFlags(&sg->layout110, g_LayoutHidden);
-        FadeRect_FadeIn(&sg->fade);
-        Help(q, 2);
-        Sg_SetPhase(&sg->state, 19);
-        break;
-    case 19:
-        if (Layout_IsMotionStop(&sg->layout110))
-            Sg_SetPhase(&sg->state, 20);
-        break;
-    case 20:
-        if (MenuInput_IsCrossPressed(1))
-            Sg_SetPhase(&sg->state, 21);
-        break;
-    case 21:
-        Layout_PlayMotion(&sg->layout110, 1, 1, 0);
-        FadeRect_FadeOut(&sg->fade);
-        Sg_SetPhase(&sg->state, 22);
-        break;
-    case 22:
-        if (Layout_IsMotionStop(&sg->layout110)) {
-            Layout_SetFlags(&sg->layout110, g_LayoutHidden);
-            q.textPage = -1;
-            Sg_SetPhase(&sg->state, 0);
-        }
-        break;
-    case 23:
-        Layout_PlayMotion(&sg->layout110, 0, 1, 0);
-        Layout_ClearFlags(&sg->layout110, g_LayoutHidden);
-        FadeRect_FadeIn(&sg->fade);
-        Help(q, 3);
-        Sg_SetPhase(&sg->state, 24);
-        break;
-    case 24:
-        if (Layout_IsMotionStop(&sg->layout110))
-            Sg_SetPhase(&sg->state, 25);
-        break;
-    case 25:
-        if (MenuInput_IsCrossPressed(1))
-            Sg_SetPhase(&sg->state, 26);
-        break;
-    case 26:
-        Layout_PlayMotion(&sg->layout110, 1, 1, 0);
-        FadeRect_FadeOut(&sg->fade);
-        Sg_SetPhase(&sg->state, 27);
-        break;
-    case 27:
-        if (Layout_IsMotionStop(&sg->layout110)) {
-            Layout_SetFlags(&sg->layout110, g_LayoutHidden);
-            q.textPage = -1;
-            Sg_SetPhase(&sg->state, 0);
-        }
-        break;
+        TEXT_PAGE_PHASES(8, q.textPage = 0)
+        TEXT_PAGE_PHASES(13, Help(q, 1))
+        TEXT_PAGE_PHASES(18, Help(q, 2))
+        TEXT_PAGE_PHASES(23, Help(q, 3))
     }
     Sg_SetParam(&sg->state, &q);
     SgEntry_Dtor(&g, 2);
 }
+
+#undef TEXT_PAGE_PHASES
+
+#undef TEXT_PAGE_PHASES

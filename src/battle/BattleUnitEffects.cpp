@@ -423,6 +423,27 @@ FORCE_INLINE void PlaceBetweenUnits(M4 &m, Pos3W &c, Pos3W &f, Pos3W &q, M4 &m2,
 }
 
 extern "C" {
+
+#define BONE_ROW(place, bone)                                                                                          \
+    case place:                                                                                                        \
+        Bone(unit, bone, &m);                                                                                          \
+        fl = 1;                                                                                                        \
+        break;
+
+#define BONE_ROW(place, bone)                                                                                          \
+    case place:                                                                                                        \
+        Bone(unit, bone, &m);                                                                                          \
+        fl = 1;                                                                                                        \
+        break;
+
+static inline void ReadBodyBone(BattleUnit *unit, M4 *m)
+{
+    if (Chara_GetKind(unit->actor) != 2)
+        Bone(unit, 2, m);
+    else
+        Bone(unit, 0x384, m);
+}
+
 M4 BattleUnit_GetEffectMatrix(BattleUnit *unit, int kind, Pos3W *out)
 {
     M4 m = g_IdentityMatrix;
@@ -432,10 +453,7 @@ M4 BattleUnit_GetEffectMatrix(BattleUnit *unit, int kind, Pos3W *out)
     }
     int fl = 0;
     switch (kind) {
-    case 0:
-        Bone(unit, 0, &m);
-        fl = 1;
-        break;
+        BONE_ROW(0, 0)
     case 1:
         if (Chara_GetKind(unit->actor) != 2)
             Bone(unit, 4, &m);
@@ -443,14 +461,8 @@ M4 BattleUnit_GetEffectMatrix(BattleUnit *unit, int kind, Pos3W *out)
             Bone(unit, 0x385, &m);
         fl = 1;
         break;
-    case 2:
-        Bone(unit, 0x1F4, &m);
-        fl = 1;
-        break;
-    case 3:
-        Bone(unit, 0x258, &m);
-        fl = 1;
-        break;
+        BONE_ROW(2, 0x1F4)
+        BONE_ROW(3, 0x258)
     case 4:
     case 0xB:
     case 0xC: {
@@ -463,10 +475,7 @@ M4 BattleUnit_GetEffectMatrix(BattleUnit *unit, int kind, Pos3W *out)
             Vec3_NormalizeXZ((const Vec3 *)&d, (Vec3 *)&e);
             out->y = Vec3_GetYaw((Vec3 *)&e);
         }
-        if (Chara_GetKind(unit->actor) != 2)
-            Bone(unit, 2, &m);
-        else
-            Bone(unit, 0x384, &m);
+        ReadBodyBone(unit, &m);
         int k = unit->GetKind();
         if (k == 0x57 || k == 0x58 || k == 0x59 || k == 0x5A || k == 0x5B)
             m.w.y += 0.5f;
@@ -534,10 +543,7 @@ M4 BattleUnit_GetEffectMatrix(BattleUnit *unit, int kind, Pos3W *out)
             Vec3_NormalizeXZ((const Vec3 *)dp, (Vec3 *)&e);
             out->y = Vec3_GetYaw((Vec3 *)&e);
         }
-        if (Chara_GetKind(unit->actor) != 2)
-            Bone(unit, 2, &m);
-        else
-            Bone(unit, 0x384, &m);
+        ReadBodyBone(unit, &m);
         if (unit->GetKind() == 0x57 || unit->GetKind() == 0x58 || unit->GetKind() == 0x59 || unit->GetKind() == 0x5A ||
             unit->GetKind() == 0x5B)
             m.w.y += 0.5f;
@@ -554,10 +560,7 @@ M4 BattleUnit_GetEffectMatrix(BattleUnit *unit, int kind, Pos3W *out)
         break;
     }
     case 8: {
-        if (Chara_GetKind(unit->actor) != 2)
-            Bone(unit, 2, &m);
-        else
-            Bone(unit, 0x384, &m);
+        ReadBodyBone(unit, &m);
         Pos3W c, f, q;
         M4 m2 = g_IdentityMatrix;
         BattleUnit *getEffectMatrixBattleUnit = unit->foe;
@@ -575,14 +578,8 @@ M4 BattleUnit_GetEffectMatrix(BattleUnit *unit, int kind, Pos3W *out)
         }
         break;
     }
-    case 9:
-        Bone(unit, 8, &m);
-        fl = 1;
-        break;
-    case 0xA:
-        Bone(unit, 0xC, &m);
-        fl = 1;
-        break;
+        BONE_ROW(9, 8)
+        BONE_ROW(0xA, 0xC)
     case 0xD:
     case 0xE:
     case 0xF:
@@ -665,26 +662,11 @@ M4 BattleUnit_GetEffectMatrix(BattleUnit *unit, int kind, Pos3W *out)
         Put(m, r);
         break;
     }
-    case 0x14:
-        Bone(unit, 0x12C, &m);
-        fl = 1;
-        break;
-    case 0x15:
-        Bone(unit, 0x12D, &m);
-        fl = 1;
-        break;
-    case 0x16:
-        Bone(unit, 0x12E, &m);
-        fl = 1;
-        break;
-    case 0x17:
-        Bone(unit, 0x12F, &m);
-        fl = 1;
-        break;
-    case 0x18:
-        Bone(unit, 0x131, &m);
-        fl = 1;
-        break;
+        BONE_ROW(0x14, 0x12C)
+        BONE_ROW(0x15, 0x12D)
+        BONE_ROW(0x16, 0x12E)
+        BONE_ROW(0x17, 0x12F)
+        BONE_ROW(0x18, 0x131)
     case 0x19: {
         Pos3W t, n, q, d;
         Bone(unit, 0, &m);
@@ -744,10 +726,7 @@ M4 BattleUnit_GetEffectMatrix(BattleUnit *unit, int kind, Pos3W *out)
             Vec3_NormalizeXZ((const Vec3 *)dp, (Vec3 *)&e);
             out->y = Vec3_GetYaw((Vec3 *)&e);
         }
-        if (Chara_GetKind(unit->actor) != 2)
-            Bone(unit, 2, &m);
-        else
-            Bone(unit, 0x384, &m);
+        ReadBodyBone(unit, &m);
         Pos3W p(m.w.x, 0.0f, m.w.z);
         Vec3_NormalizeXZ((const Vec3 *)dp, (Vec3 *)&n);
         Scale(t, n, -1.0f);
@@ -768,6 +747,10 @@ M4 BattleUnit_GetEffectMatrix(BattleUnit *unit, int kind, Pos3W *out)
     }
     return m;
 }
+
+#undef BONE_ROW
+
+#undef BONE_ROW
 }
 
 inline bool Has(EffectGroup *group, int i, int id)

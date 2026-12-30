@@ -957,6 +957,67 @@ static inline void PlaceListFrame(Sg *screen, float off, Pos2W &p, int &row, Pos
     row++;
 }
 
+#define TEXT_PAGE(page)                                                                                                \
+    case page: {                                                                                                       \
+        Layout_DrawTextNamed(                                                                                          \
+            &screen->layout110, n1, (const Vec2 *)&size, screen->texts[page].pad0, (const Vec2 *)&z, 16, 3, -1, 0);    \
+        Gfx_PushScissorRect(15.0f, 47.0f, 190.0f, 429.0f, 1, 14);                                                      \
+        const char *body = screen->texts[page].body;                                                                   \
+        Pos2W p(0.0f, 0.0f);                                                                                           \
+        Layout_ReadPartPos(&screen->layout110, n2, p);                                                                 \
+        p.y -= in->scroll * g_SgProfileTextSize.y;                                                                     \
+        LayoutColor k = Layout_GetPartColorNamed(&screen->layout110, n2);                                              \
+        Text_DrawFormattedVec((const Vec2 *)&p, (const Vec2 *)&g_SgProfileScale, (const Vec2 *)&g_SgProfileTextSize,   \
+            body, 28, k.word, 1, 14, 0);                                                                               \
+        ScrollBar_SetBarColor(&screen->scrollBar, k.word);                                                             \
+        ScrollBar_Draw(&screen->scrollBar);                                                                            \
+        Gfx_PushScreenScissor((void *)1, (void *)14);                                                                  \
+        break;                                                                                                         \
+    }
+
+#define TEXT_PAGE(page)                                                                                                \
+    case page: {                                                                                                       \
+        Layout_DrawTextNamed(                                                                                          \
+            &screen->layout110, n1, (const Vec2 *)&size, screen->texts[page].pad0, (const Vec2 *)&z, 16, 3, -1, 0);    \
+        Gfx_PushScissorRect(15.0f, 47.0f, 190.0f, 429.0f, 1, 14);                                                      \
+        const char *body = screen->texts[page].body;                                                                   \
+        Pos2W p(0.0f, 0.0f);                                                                                           \
+        Layout_ReadPartPos(&screen->layout110, n2, p);                                                                 \
+        p.y -= in->scroll * g_SgProfileTextSize.y;                                                                     \
+        LayoutColor k = Layout_GetPartColorNamed(&screen->layout110, n2);                                              \
+        Text_DrawFormattedVec((const Vec2 *)&p, (const Vec2 *)&g_SgProfileScale, (const Vec2 *)&g_SgProfileTextSize,   \
+            body, 28, k.word, 1, 14, 0);                                                                               \
+        ScrollBar_SetBarColor(&screen->scrollBar, k.word);                                                             \
+        ScrollBar_Draw(&screen->scrollBar);                                                                            \
+        Gfx_PushScreenScissor((void *)1, (void *)14);                                                                  \
+        break;                                                                                                         \
+    }
+
+static inline void MarkVoiceRow(Sg *screen, const char *part, LayoutColor &color)
+{
+    color = Layout_GetPartColorNamed(&screen->layoutB0, part);
+    color.rgba[0] = 0xA7;
+    color.rgba[1] = 0x46;
+    color.rgba[2] = 0x1E;
+    color.rgba[3] = (int)((color.rgba[3] / 153.0f) * 255.0f);
+    Layout_SetPartColorNamed(&screen->layoutB0, part, color);
+}
+
+static inline const char *VoiceName(Sg *screen, int row)
+{
+    const char *name = s_sg_unknown_name;
+    const char *text = (const char *)Sg_FindEntryText((int)screen, row);
+    if (text)
+        name = text;
+    return name;
+}
+
+static inline void ShowProfileParts(Sg *screen, int shown)
+{
+    for (unsigned int i = 0; i < 10; i++)
+        Layout_ShowPartNamed(&screen->profileLayout, g_SgProfileParts[i], shown);
+}
+
 void Sg_DrawProfile(Sg *screen)
 {
     if (!GetInfo(screen).started)
@@ -1018,26 +1079,20 @@ void Sg_DrawProfile(Sg *screen)
             }
         }
     }
-    for (unsigned int i = 0; i < 10; i++)
-        Layout_ShowPartNamed(&screen->profileLayout, g_SgProfileParts[i], 1);
+    ShowProfileParts(screen, 1);
     Layout_ClearFlags(&screen->profileBarLayout, (unsigned int)(g_LayoutHidden));
     if (screen->mode == 1) {
         LayoutColor c = Layout_GetPartColorNamed(&screen->layoutB0, g_SgProfileFontParts[0]);
         if (c.rgba[3] && !cur.menuRow) {
-            for (unsigned int i = 0; i < 10; i++)
-                Layout_ShowPartNamed(&screen->profileLayout, g_SgProfileParts[i], 0);
+            ShowProfileParts(screen, 0);
             Layout_SetFlags(&screen->profileBarLayout, (unsigned int)(g_LayoutHidden));
         }
         for (unsigned int i = 0; i < 11; i++) {
             Pos2W r;
             if (cur.voiceRow == i) {
                 const char *nm = g_SgProfileUnderParts[i];
-                LayoutColor k = Layout_GetPartColorNamed(&screen->layoutB0, nm);
-                k.rgba[0] = 0xA7;
-                k.rgba[1] = 0x46;
-                k.rgba[2] = 0x1E;
-                k.rgba[3] = (int)((k.rgba[3] / 153.0f) * 255.0f);
-                Layout_SetPartColorNamed(&screen->layoutB0, nm, k);
+                LayoutColor k;
+                MarkVoiceRow(screen, nm, k);
                 Pos2W a(0.0f, 0.0f);
                 Layout_GetPartPos(
                     &screen->layoutB0, Layout_FindPart(&screen->layoutB0, g_SgProfileTitleParts[i]), (Vec2 *)&a);
@@ -1054,10 +1109,7 @@ void Sg_DrawProfile(Sg *screen)
             if (cur.voiceRow == i)
                 col = 0xFF001D47;
             const char *nm = g_SgProfileFontParts[i];
-            const char *t = s_sg_unknown_name;
-            const char *g = (const char *)Sg_FindEntryText((int)screen, i);
-            if (g)
-                t = g;
+            const char *t = VoiceName(screen, i);
             Pos2W p(0.0f, 0.0f);
             Pos2W un;
             Center(p, t);
@@ -1070,73 +1122,18 @@ void Sg_DrawProfile(Sg *screen)
         const char *n2 = s_font_01_2;
         Pos2W z(0.0f, 0.0f);
         switch (cur.textPage) {
-        case 0:
-            Layout_DrawTextNamed(
-                &screen->layout110, n1, (const Vec2 *)&size, screen->texts[0].pad0, (const Vec2 *)&z, 16, 3, -1, 0);
-            Gfx_PushScissorRect(15.0f, 47.0f, 190.0f, 429.0f, 1, 14);
-            const char *body = screen->texts[0].body;
-            Pos2W p(0.0f, 0.0f);
-            Layout_ReadPartPos(&screen->layout110, n2, p);
-            p.y -= in->scroll * g_SgProfileTextSize.y;
-            LayoutColor k = Layout_GetPartColorNamed(&screen->layout110, n2);
-            Text_DrawFormattedVec((const Vec2 *)&p, (const Vec2 *)&g_SgProfileScale, (const Vec2 *)&g_SgProfileTextSize,
-                body, 28, k.word, 1, 14, 0);
-            ScrollBar_SetBarColor(&screen->scrollBar, k.word);
-            ScrollBar_Draw(&screen->scrollBar);
-            Gfx_PushScreenScissor((void *)1, (void *)14);
-            break;
-        case 1: {
-            Layout_DrawTextNamed(
-                &screen->layout110, n1, (const Vec2 *)&size, screen->texts[1].pad0, (const Vec2 *)&z, 16, 3, -1, 0);
-            Gfx_PushScissorRect(15.0f, 47.0f, 190.0f, 429.0f, 1, 14);
-            const char *body = screen->texts[1].body;
-            Pos2W p(0.0f, 0.0f);
-            Layout_ReadPartPos(&screen->layout110, n2, p);
-            p.y -= in->scroll * g_SgProfileTextSize.y;
-            LayoutColor k = Layout_GetPartColorNamed(&screen->layout110, n2);
-            Text_DrawFormattedVec((const Vec2 *)&p, (const Vec2 *)&g_SgProfileScale, (const Vec2 *)&g_SgProfileTextSize,
-                body, 28, k.word, 1, 14, 0);
-            ScrollBar_SetBarColor(&screen->scrollBar, k.word);
-            ScrollBar_Draw(&screen->scrollBar);
-            Gfx_PushScreenScissor((void *)1, (void *)14);
-            break;
-        }
-        case 2: {
-            Layout_DrawTextNamed(
-                &screen->layout110, n1, (const Vec2 *)&size, screen->texts[2].pad0, (const Vec2 *)&z, 16, 3, -1, 0);
-            Gfx_PushScissorRect(15.0f, 47.0f, 190.0f, 429.0f, 1, 14);
-            const char *body = screen->texts[2].body;
-            Pos2W p(0.0f, 0.0f);
-            Layout_ReadPartPos(&screen->layout110, n2, p);
-            p.y -= in->scroll * g_SgProfileTextSize.y;
-            LayoutColor k = Layout_GetPartColorNamed(&screen->layout110, n2);
-            Text_DrawFormattedVec((const Vec2 *)&p, (const Vec2 *)&g_SgProfileScale, (const Vec2 *)&g_SgProfileTextSize,
-                body, 28, k.word, 1, 14, 0);
-            ScrollBar_SetBarColor(&screen->scrollBar, k.word);
-            ScrollBar_Draw(&screen->scrollBar);
-            Gfx_PushScreenScissor((void *)1, (void *)14);
-            break;
-        }
-        case 3: {
-            Layout_DrawTextNamed(
-                &screen->layout110, n1, (const Vec2 *)&size, screen->texts[3].pad0, (const Vec2 *)&z, 16, 3, -1, 0);
-            Gfx_PushScissorRect(15.0f, 47.0f, 190.0f, 429.0f, 1, 14);
-            const char *body = screen->texts[3].body;
-            Pos2W p(0.0f, 0.0f);
-            Layout_ReadPartPos(&screen->layout110, n2, p);
-            p.y -= in->scroll * g_SgProfileTextSize.y;
-            LayoutColor k = Layout_GetPartColorNamed(&screen->layout110, n2);
-            Text_DrawFormattedVec((const Vec2 *)&p, (const Vec2 *)&g_SgProfileScale, (const Vec2 *)&g_SgProfileTextSize,
-                body, 28, k.word, 1, 14, 0);
-            ScrollBar_SetBarColor(&screen->scrollBar, k.word);
-            ScrollBar_Draw(&screen->scrollBar);
-            Gfx_PushScreenScissor((void *)1, (void *)14);
-            break;
-        }
+            TEXT_PAGE(0)
+            TEXT_PAGE(1)
+            TEXT_PAGE(2)
+            TEXT_PAGE(3)
         }
     }
     DrawProfileLayouts(screen);
 }
+
+#undef TEXT_PAGE
+
+#undef TEXT_PAGE
 
 void Sg_LoadAssets(Sg *menu)
 {

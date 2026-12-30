@@ -1651,6 +1651,16 @@ inline int Fv(BattleUnit *unit)
     n = count;                                                                                                         \
     v = voices[g.Next() % n]
 
+#define VOICE_ROW(kind, value)                                                                                         \
+    case kind:                                                                                                         \
+        v = value;                                                                                                     \
+        break;
+
+#define VOICE_ROW(kind, value)                                                                                         \
+    case kind:                                                                                                         \
+        v = value;                                                                                                     \
+        break;
+
 int BattleUnit_PlayVoice(BattleUnit *unit, int kind, int x)
 {
     int r = -1;
@@ -1661,78 +1671,38 @@ int BattleUnit_PlayVoice(BattleUnit *unit, int kind, int x)
     int n;
     if (p && Flag_Get(FLAG_AI_MOTIONS_OFF)) {
         switch (kind) {
-        case 0:
-            v = 0xA8;
-            break;
-        case 1:
-            v = 0xA9;
-            break;
-        case 2:
-            v = 0xAA;
-            break;
-        case 3:
-            v = 0xAB;
-            break;
-        case 4:
-            v = 0xAC;
-            break;
-        case 5:
-            v = 0xAD;
-            break;
-        case 6:
-            v = 0xAE;
-            break;
-        case 0x2D:
-            v = 0xAF;
-            break;
-        case 0x2E:
-            v = 0xB0;
-            break;
-        case 7:
-            v = unit->kind == CHARA_CASTER ? 0x32 : 0x31;
-            break;
+            VOICE_ROW(0, 0xA8)
+            VOICE_ROW(1, 0xA9)
+            VOICE_ROW(2, 0xAA)
+            VOICE_ROW(3, 0xAB)
+            VOICE_ROW(4, 0xAC)
+            VOICE_ROW(5, 0xAD)
+            VOICE_ROW(6, 0xAE)
+            VOICE_ROW(0x2D, 0xAF)
+            VOICE_ROW(0x2E, 0xB0)
+            VOICE_ROW(7, unit->kind == CHARA_CASTER ? 0x32 : 0x31)
         }
         if (v != -1)
             r = CharaSound_PlayVoice(unit->kind, v, 0, 0x7F);
     } else {
         Rng g;
         switch (kind) {
-        case 0x0:
-            v = g.Next() % 100 < 50 ? 0x21 : 0x22;
-            break;
-        case 0x1:
-            v = g.Next() % 100 < 50 ? 0x23 : 0x24;
-            break;
-        case 0x2:
-            v = g.Next() % 100 < 50 ? 0x25 : 0x26;
-            break;
-        case 0x3:
-            v = g.Next() % 100 < 50 ? 0x27 : 0x28;
-            break;
-        case 0x4:
-            v = g.Next() % 100 < 50 ? 0x29 : 0x2A;
-            break;
-        case 0x5:
-            v = g.Next() % 100 < 50 ? 0x2B : 0x2C;
-            break;
-        case 0x6:
-            v = g.Next() % 100 < 50 ? 0x2D : 0x2E;
-            break;
-        case 0x2D:
-            v = g.Next() % 100 < 50 ? 0x96 : 0x97;
-            break;
-        case 0x2E:
-            v = g.Next() % 100 < 50 ? 0x98 : 0x99;
-            break;
+            VOICE_ROW(0x0, g.Next() % 100 < 50 ? 0x21 : 0x22)
+            VOICE_ROW(0x1, g.Next() % 100 < 50 ? 0x23 : 0x24)
+            VOICE_ROW(0x2, g.Next() % 100 < 50 ? 0x25 : 0x26)
+            VOICE_ROW(0x3, g.Next() % 100 < 50 ? 0x27 : 0x28)
+            VOICE_ROW(0x4, g.Next() % 100 < 50 ? 0x29 : 0x2A)
+            VOICE_ROW(0x5, g.Next() % 100 < 50 ? 0x2B : 0x2C)
+            VOICE_ROW(0x6, g.Next() % 100 < 50 ? 0x2D : 0x2E)
+            VOICE_ROW(0x2D, g.Next() % 100 < 50 ? 0x96 : 0x97)
+            VOICE_ROW(0x2E, g.Next() % 100 < 50 ? 0x98 : 0x99)
         case 7:
             if (unit->kind == CHARA_ARCHER || unit->kind == CHARA_ARCHER_3)
                 v = 0x2F;
             else
                 v = g.Next() % 100 < 50 ? 0x2F : 0x30;
             break;
-        case 8:
-            v = 0x37;
-            break;
+            VOICE_ROW(8, 0x37)
         case 9:
             if (p)
                 v = bd ? 0x38 : 0x39;
@@ -1743,33 +1713,15 @@ int BattleUnit_PlayVoice(BattleUnit *unit, int kind, int x)
             if (p)
                 v = Cn(g, 0x3A, 0x3B);
             break;
-        case 0x18:
-            v = 0xB4;
-            break;
-        case 0x17:
-            v = 0xB3;
-            break;
-        case 0xB:
-            v = 0xB1;
-            break;
-        case 0xC:
-            v = 0xB2;
-            break;
-        case 0x2F:
-            v = 0x57;
-            break;
-        case 0x30:
-            v = 0x58;
-            break;
-        case 0x31:
-            v = 0x59;
-            break;
-        case 0x33:
-            v = 0x5B;
-            break;
-        case 0x34:
-            v = 0x6A;
-            break;
+            VOICE_ROW(0x18, 0xB4)
+            VOICE_ROW(0x17, 0xB3)
+            VOICE_ROW(0xB, 0xB1)
+            VOICE_ROW(0xC, 0xB2)
+            VOICE_ROW(0x2F, 0x57)
+            VOICE_ROW(0x30, 0x58)
+            VOICE_ROW(0x31, 0x59)
+            VOICE_ROW(0x33, 0x5B)
+            VOICE_ROW(0x34, 0x6A)
         case 0xE:
             if (p) {
                 if (bd) {
@@ -1816,24 +1768,12 @@ int BattleUnit_PlayVoice(BattleUnit *unit, int kind, int x)
             } else
                 v = 0x4E;
             break;
-        case 0x1D:
-            v = unit->actor->charaId == 0x44 ? 0x9A : 0x60;
-            break;
-        case 0x1E:
-            v = unit->actor->charaId == 0x44 ? 0x9B : 0x61;
-            break;
-        case 0x10:
-            v = 0x54;
-            break;
-        case 0x11:
-            v = g.Next() % 2 == 0 ? 0x55 : 0x56;
-            break;
-        case 0x1F:
-            v = unit->actor->charaId == 0x44 ? 0x9D : 0x63;
-            break;
-        case 0x20:
-            v = unit->actor->charaId == 0x44 ? 0x9C : 0x62;
-            break;
+            VOICE_ROW(0x1D, unit->actor->charaId == 0x44 ? 0x9A : 0x60)
+            VOICE_ROW(0x1E, unit->actor->charaId == 0x44 ? 0x9B : 0x61)
+            VOICE_ROW(0x10, 0x54)
+            VOICE_ROW(0x11, g.Next() % 2 == 0 ? 0x55 : 0x56)
+            VOICE_ROW(0x1F, unit->actor->charaId == 0x44 ? 0x9D : 0x63)
+            VOICE_ROW(0x20, unit->actor->charaId == 0x44 ? 0x9C : 0x62)
         case 0x13:
             if (p) {
                 if (bd) {
@@ -1855,9 +1795,7 @@ int BattleUnit_PlayVoice(BattleUnit *unit, int kind, int x)
                 v = 0x1A;
             }
             break;
-        case 0x15:
-            v = 0x20;
-            break;
+            VOICE_ROW(0x15, 0x20)
         case 0x16:
             if (p) {
                 if (bd) {
@@ -1905,6 +1843,10 @@ int BattleUnit_PlayVoice(BattleUnit *unit, int kind, int x)
     }
     return r;
 }
+
+#undef VOICE_ROW
+
+#undef VOICE_ROW
 
 inline void Mul(Vec3WA &o, const Vec3WA &a, float k)
 {

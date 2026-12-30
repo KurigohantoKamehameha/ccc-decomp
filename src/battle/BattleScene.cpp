@@ -866,6 +866,44 @@ static inline int PickReadVoice(int mode, int (&e)[2], int n)
     return n;
 }
 
+#define ONE_VOICE(a)                                                                                                   \
+    {                                                                                                                  \
+        e[0] = a;                                                                                                      \
+        n = 1;                                                                                                         \
+    }
+#define TWO_VOICES(a, b)                                                                                               \
+    {                                                                                                                  \
+        e[0] = a;                                                                                                      \
+        e[1] = b;                                                                                                      \
+        n = 2;                                                                                                         \
+    }
+#define BY_STORY(early, late)                                                                                          \
+    {                                                                                                                  \
+        int r = late;                                                                                                  \
+        if (bd)                                                                                                        \
+            r = early;                                                                                                 \
+        vo = r;                                                                                                        \
+    }
+
+#define ONE_VOICE(a)                                                                                                   \
+    {                                                                                                                  \
+        e[0] = a;                                                                                                      \
+        n = 1;                                                                                                         \
+    }
+#define TWO_VOICES(a, b)                                                                                               \
+    {                                                                                                                  \
+        e[0] = a;                                                                                                      \
+        e[1] = b;                                                                                                      \
+        n = 2;                                                                                                         \
+    }
+#define BY_STORY(early, late)                                                                                          \
+    {                                                                                                                  \
+        int r = late;                                                                                                  \
+        if (bd)                                                                                                        \
+            r = early;                                                                                                 \
+        vo = r;                                                                                                        \
+    }
+
 void Battle_PlayTurnVoice(Battle *battle)
 {
     int ids[2], x[2];
@@ -952,144 +990,106 @@ void Battle_PlayTurnVoice(Battle *battle)
                 else if (ids[0] == 0x11) {
                     if (k == 0 && kd[1] != 1)
                         vo = 0x2E31;
-                    else if (k == 2 && kd[1] != 1) {
-                        int r = 0x2E33;
-                        if (bd)
-                            r = 0x2E32;
-                        vo = r;
-                    } else {
-                        int e[2], a[2], battle[3];
-                        e[0] = -1;
-                        e[1] = -1;
-                        int n = 0;
-                        if (mode == 1) {
-                            e[0] = 0x2E34;
-                            n = 1;
-                        } else if (mode == 2) {
-                            e[0] = 0x2E35;
-                            n = 1;
-                        } else if (mode == 3) {
-                            e[0] = 0x2E36;
-                            n = 1;
-                        } else if (mode == 4) {
-                            e[0] = 0x2E37;
-                            e[1] = 0x2E38;
-                            n = 2;
+                    else if (k == 2 && kd[1] != 1)
+                        BY_STORY(0x2E32, 0x2E33) else
+                        {
+                            int e[2], a[2], battle[3];
+                            e[0] = -1;
+                            e[1] = -1;
+                            int n = 0;
+                            if (mode == 1)
+                                ONE_VOICE(0x2E34)
+                                else if (mode == 2) ONE_VOICE(0x2E35) else if (mode == 3)
+                                    ONE_VOICE(0x2E36) else if (mode == 4) TWO_VOICES(0x2E37, 0x2E38) if (bd)
+                                {
+                                    a[0] = 0x2E2C;
+                                    a[1] = 0x2E2D;
+                                    vo = PickStartVoice(g, a, 2, e, n);
+                                }
+                            else {
+                                battle[0] = 0x2E2E;
+                                battle[1] = 0x2E2F;
+                                battle[2] = 0x2E30;
+                                vo = PickStartVoice(g, battle, 3, e, n);
+                            }
                         }
-                        if (bd) {
-                            a[0] = 0x2E2C;
-                            a[1] = 0x2E2D;
-                            vo = PickStartVoice(g, a, 2, e, n);
-                        } else {
-                            battle[0] = 0x2E2E;
-                            battle[1] = 0x2E2F;
-                            battle[2] = 0x2E30;
-                            vo = PickStartVoice(g, battle, 3, e, n);
-                        }
-                    }
                 } else if (ids[0] == 0x12) {
                     if (k == 0 && kd[1] != 1)
                         vo = 0x2F13;
-                    else if (k == 2 && kd[1] != 1) {
-                        int r = 0x2F15;
-                        if (bd)
-                            r = 0x2F14;
-                        vo = r;
-                    } else {
-                        int e[2], a[2], battle[3];
-                        e[0] = -1;
-                        e[1] = -1;
-                        int n = 0;
-                        n = PickReadVoice(mode, e, n);
-                        if (bd) {
-                            a[0] = 0x2F0E;
-                            a[1] = 0x2F0F;
-                            vo = PickStartVoice(g, a, 2, e, n);
-                        } else {
-                            battle[0] = 0x2F10;
-                            battle[1] = 0x2F11;
-                            battle[2] = 0x2F12;
-                            vo = PickStartVoice(g, battle, 3, e, n);
+                    else if (k == 2 && kd[1] != 1)
+                        BY_STORY(0x2F14, 0x2F15) else
+                        {
+                            int e[2], a[2], battle[3];
+                            e[0] = -1;
+                            e[1] = -1;
+                            int n = 0;
+                            n = PickReadVoice(mode, e, n);
+                            if (bd) {
+                                a[0] = 0x2F0E;
+                                a[1] = 0x2F0F;
+                                vo = PickStartVoice(g, a, 2, e, n);
+                            } else {
+                                battle[0] = 0x2F10;
+                                battle[1] = 0x2F11;
+                                battle[2] = 0x2F12;
+                                vo = PickStartVoice(g, battle, 3, e, n);
+                            }
                         }
-                    }
                 } else if (ids[0] == 0x13) {
                     if (k == 0 && kd[1] != 1)
                         vo = 0x2FEB;
-                    else if (k == 2 && kd[1] != 1) {
-                        int r = 0x2FED;
-                        if (bd)
-                            r = 0x2FEC;
-                        vo = r;
-                    } else {
-                        int e[2], a[4], battle[4];
-                        e[0] = -1;
-                        e[1] = -1;
-                        int n = 0;
-                        if (mode == 1) {
-                            e[0] = 0x2FEE;
-                            n = 1;
-                        } else if (mode == 2) {
-                            e[0] = 0x2FEF;
-                            e[1] = 0x2FF0;
-                            n = 2;
-                        } else if (mode == 3) {
-                            e[0] = 0x2FF1;
-                            n = 1;
-                        } else if (mode == 4) {
-                            e[0] = 0x2FF2;
-                            e[1] = 0x2FF3;
-                            n = 2;
+                    else if (k == 2 && kd[1] != 1)
+                        BY_STORY(0x2FEC, 0x2FED) else
+                        {
+                            int e[2], a[4], battle[4];
+                            e[0] = -1;
+                            e[1] = -1;
+                            int n = 0;
+                            if (mode == 1)
+                                ONE_VOICE(0x2FEE)
+                                else if (mode == 2) TWO_VOICES(0x2FEF, 0x2FF0) else if (mode == 3)
+                                    ONE_VOICE(0x2FF1) else if (mode == 4) TWO_VOICES(0x2FF2, 0x2FF3) if (bd)
+                                {
+                                    a[0] = 0x2FE3;
+                                    a[1] = 0x2FE4;
+                                    a[2] = 0x2FE7;
+                                    a[3] = 0x2FE8;
+                                    vo = PickStartVoice(g, a, 4, e, n);
+                                }
+                            else {
+                                battle[0] = 0x2FE7;
+                                battle[1] = 0x2FE8;
+                                battle[2] = 0x2FE9;
+                                battle[3] = 0x2FEA;
+                                vo = PickStartVoice(g, battle, 4, e, n);
+                            }
                         }
-                        if (bd) {
-                            a[0] = 0x2FE3;
-                            a[1] = 0x2FE4;
-                            a[2] = 0x2FE7;
-                            a[3] = 0x2FE8;
-                            vo = PickStartVoice(g, a, 4, e, n);
-                        } else {
-                            battle[0] = 0x2FE7;
-                            battle[1] = 0x2FE8;
-                            battle[2] = 0x2FE9;
-                            battle[3] = 0x2FEA;
-                            vo = PickStartVoice(g, battle, 4, e, n);
-                        }
-                    }
                 } else if (ids[0] == 0x14) {
                     if (k == 0 && kd[1] != 1)
                         vo = 0x3087;
-                    else if (k == 2 && kd[1] != 1) {
-                        int r = 0x3089;
-                        if (bd)
-                            r = 0x3088;
-                        vo = r;
-                    } else {
-                        int e[2], a[2], battle[2];
-                        e[0] = -1;
-                        e[1] = -1;
-                        int n = 0;
-                        if (mode == 1) {
-                        } else if (mode == 2) {
-                            e[0] = 0x308A;
-                            n = 1;
-                        } else if (mode == 3) {
-                            e[0] = 0x308B;
-                            e[1] = 0x308C;
-                            n = 2;
-                        } else if (mode == 4) {
-                            e[0] = 0x308D;
-                            e[1] = 0x308E;
-                            n = 2;
+                    else if (k == 2 && kd[1] != 1)
+                        BY_STORY(0x3088, 0x3089) else
+                        {
+                            int e[2], a[2], battle[2];
+                            e[0] = -1;
+                            e[1] = -1;
+                            int n = 0;
+                            if (mode == 1) {
+                            } else if (mode == 2)
+                                ONE_VOICE(0x308A)
+                                else if (mode == 3) TWO_VOICES(0x308B, 0x308C) else if (mode == 4)
+                                    TWO_VOICES(0x308D, 0x308E) if (bd)
+                                {
+                                    a[0] = 0x3083;
+                                    a[1] = 0x3084;
+                                    vo = PickStartVoice(g, a, 2, e, n);
+                                }
+                            else {
+                                battle[0] = 0x3085;
+                                battle[1] = 0x3086;
+                                vo = PickStartVoice(g, battle, 2, e, n);
+                            }
                         }
-                        if (bd) {
-                            a[0] = 0x3083;
-                            a[1] = 0x3084;
-                            vo = PickStartVoice(g, a, 2, e, n);
-                        } else {
-                            battle[0] = 0x3085;
-                            battle[1] = 0x3086;
-                            vo = PickStartVoice(g, battle, 2, e, n);
-                        }
-                    }
                 }
             }
             if (vo != -1) {
@@ -1154,6 +1154,14 @@ void Battle_PlayTurnVoice(Battle *battle)
         BattleUnit_PlayVoice(who, v, arg);
     }
 }
+
+#undef ONE_VOICE
+#undef TWO_VOICES
+#undef BY_STORY
+
+#undef ONE_VOICE
+#undef TWO_VOICES
+#undef BY_STORY
 
 void Battle_DrawPhase(Battle *battle)
 {

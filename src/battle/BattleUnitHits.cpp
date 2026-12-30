@@ -614,6 +614,40 @@ inline int CntA(const BattleUnit *self)
     return c;
 }
 
+#define COND_ROW(cond, value)                                                                                          \
+    case cond:                                                                                                         \
+        r = value;                                                                                                     \
+        break;
+
+#define COND_ROW(cond, value)                                                                                          \
+    case cond:                                                                                                         \
+        r = value;                                                                                                     \
+        break;
+
+static inline unsigned int CountStatuses(BattleUnit *unit)
+{
+    unsigned int count = 0;
+    if (BattleUnit_HasEffectOp(unit, 5))
+        count = 1;
+    if (BattleUnit_HasEffectOp(unit, 6))
+        count++;
+    if (BattleUnit_HasEffectOp(unit, 7))
+        count++;
+    if (BattleUnit_HasEffectOp(unit, 8))
+        count++;
+    return count;
+}
+
+static inline int CountEffects(BattleUnit *unit, int stat)
+{
+    int count = 0;
+    for (int i = 0; i < 35; i++) {
+        if (HasA(((Flags *)unit->effects), stat, i))
+            count++;
+    }
+    return count;
+}
+
 bool BattleUnit_CheckPatternCond(BattleUnit *unit, int type, int kind)
 {
     Battle *battle = (Battle_Get());
@@ -625,134 +659,54 @@ bool BattleUnit_CheckPatternCond(BattleUnit *unit, int type, int kind)
     Actor *actor = o0;
     Actor *ta = foe ? foe->actor : 0;
     switch (type) {
-    case 0x0:
-        r = true;
-        break;
-    case 0x1:
-        r = Chara_GetHpPercent(unit->actor) <= 25.0f;
-        break;
-    case 0x2:
-        r = Chara_GetHpPercent(unit->actor) <= 50.0f;
-        break;
-    case 0x3:
-        r = Chara_GetHpPercent(unit->actor) >= 51.0f;
-        break;
-    case 0x4:
-        r = Chara_GetMpPercent(unit->actor) == 100.0f;
-        break;
-    case 0x5:
-        r = Chara_GetMpPercent(unit->actor) >= 75.0f;
-        break;
-    case 0x6:
-        r = Chara_GetMpPercent(unit->actor) >= 50.0f;
-        break;
-    case 0x7:
-        r = Chara_GetMpPercent(unit->actor) >= 25.0f;
-        break;
-    case 0x8:
-        r = actor && Chara_GetMpPercent(actor) == 100.0f;
-        break;
-    case 0x9:
-        r = actor && Chara_GetMpPercent(actor) >= 75.0f;
-        break;
-    case 0xa:
-        r = actor && Chara_GetMpPercent(actor) >= 50.0f;
-        break;
-    case 0xb:
-        r = actor && Chara_GetMpPercent(actor) >= 25.0f;
-        break;
-    case 0xc:
-        r = unit->ailmentFlags != 0;
-        break;
-    case 0xd:
-        r = foe->ailmentFlags != 0;
-        break;
-    case 0xe:
-        r = battle->actionCount >= 0x48;
-        break;
-    case 0xf:
-        r = battle->actionCount >= 0x24;
-        break;
-    case 0x10:
-        r = battle->actionCount >= 0x12;
-        break;
-    case 0x11:
-        r = battle->actionCount < 0x12;
-        break;
-    case 0x19:
-        r = !battle->HasFlags(8);
-        break;
-    case 0x1a:
-        r = battle->HasFlags(8);
-        break;
-    case 0x1b:
-        r = battle->turn + 1 == kind;
-        break;
-    case 0x1c:
-        r = (battle->turn + 1) % kind == 0;
-        break;
-    case 0x1d:
-        r = (battle->turn + 1) % kind == 1;
-        break;
-    case 0x1e:
-        r = (battle->turn + 1) % kind == 2;
-        break;
-    case 0x1f:
-        r = (battle->turn + 1) % kind == 3;
-        break;
-    case 0x20:
-        r = (battle->turn + 1) % kind == 4;
-        break;
-    case 0x21:
-        r = (battle->turn + 1) % kind == 5;
-        break;
-    case 0x34:
-        r = (battle->turn + 1) % kind == 6;
-        break;
-    case 0x35:
-        r = (battle->turn + 1) % kind == 7;
-        break;
-    case 0x36:
-        r = (battle->turn + 1) % kind == 8;
-        break;
-    case 0x37:
-        r = (battle->turn + 1) % kind == 9;
-        break;
-    case 0x22:
-        r = battle->turn + 1 >= kind;
-        break;
-    case 0x23:
-        r = Chara_GetHpPercent(unit->actor) <= (float)kind;
-        break;
-    case 0x24:
-        r = Chara_GetHpPercent(unit->actor) > (float)kind;
-        break;
+        COND_ROW(0x0, true)
+        COND_ROW(0x1, Chara_GetHpPercent(unit->actor) <= 25.0f)
+        COND_ROW(0x2, Chara_GetHpPercent(unit->actor) <= 50.0f)
+        COND_ROW(0x3, Chara_GetHpPercent(unit->actor) >= 51.0f)
+        COND_ROW(0x4, Chara_GetMpPercent(unit->actor) == 100.0f)
+        COND_ROW(0x5, Chara_GetMpPercent(unit->actor) >= 75.0f)
+        COND_ROW(0x6, Chara_GetMpPercent(unit->actor) >= 50.0f)
+        COND_ROW(0x7, Chara_GetMpPercent(unit->actor) >= 25.0f)
+        COND_ROW(0x8, actor && Chara_GetMpPercent(actor) == 100.0f)
+        COND_ROW(0x9, actor && Chara_GetMpPercent(actor) >= 75.0f)
+        COND_ROW(0xa, actor && Chara_GetMpPercent(actor) >= 50.0f)
+        COND_ROW(0xb, actor && Chara_GetMpPercent(actor) >= 25.0f)
+        COND_ROW(0xc, unit->ailmentFlags != 0)
+        COND_ROW(0xd, foe->ailmentFlags != 0)
+        COND_ROW(0xe, battle->actionCount >= 0x48)
+        COND_ROW(0xf, battle->actionCount >= 0x24)
+        COND_ROW(0x10, battle->actionCount >= 0x12)
+        COND_ROW(0x11, battle->actionCount < 0x12)
+        COND_ROW(0x19, !battle->HasFlags(8))
+        COND_ROW(0x1a, battle->HasFlags(8))
+        COND_ROW(0x1b, battle->turn + 1 == kind)
+        COND_ROW(0x1c, (battle->turn + 1) % kind == 0)
+        COND_ROW(0x1d, (battle->turn + 1) % kind == 1)
+        COND_ROW(0x1e, (battle->turn + 1) % kind == 2)
+        COND_ROW(0x1f, (battle->turn + 1) % kind == 3)
+        COND_ROW(0x20, (battle->turn + 1) % kind == 4)
+        COND_ROW(0x21, (battle->turn + 1) % kind == 5)
+        COND_ROW(0x34, (battle->turn + 1) % kind == 6)
+        COND_ROW(0x35, (battle->turn + 1) % kind == 7)
+        COND_ROW(0x36, (battle->turn + 1) % kind == 8)
+        COND_ROW(0x37, (battle->turn + 1) % kind == 9)
+        COND_ROW(0x22, battle->turn + 1 >= kind)
+        COND_ROW(0x23, Chara_GetHpPercent(unit->actor) <= (float)kind)
+        COND_ROW(0x24, Chara_GetHpPercent(unit->actor) > (float)kind)
     case 0x25:
         if (kind >= 0 && kind < 7) {
-            int c = 0;
-            for (int i = 0; i < 35; i++) {
-                if (HasA(((Flags *)unit->effects), kind, i))
-                    c++;
-            }
+            int c = CountEffects(unit, kind);
             r = c > 0;
         }
         break;
     case 0x26:
         if (kind >= 0 && kind < 7) {
-            int c = 0;
-            for (int i = 0; i < 35; i++) {
-                if (HasA(((Flags *)unit->effects), kind, i))
-                    c++;
-            }
+            int c = CountEffects(unit, kind);
             r = c < 1;
         }
         break;
-    case 0x27:
-        r = BattleUnit_HasEffectOp(unit, kind);
-        break;
-    case 0x28:
-        r = !BattleUnit_HasEffectOp(unit, kind);
-        break;
+        COND_ROW(0x27, BattleUnit_HasEffectOp(unit, kind))
+        COND_ROW(0x28, !BattleUnit_HasEffectOp(unit, kind))
     case 0x29: {
         int id = UnitPattern_GetPriority(kind);
         for (int i = 0; i < 6; i++) {
@@ -772,66 +726,34 @@ bool BattleUnit_CheckPatternCond(BattleUnit *unit, int type, int kind)
             }
         }
     } break;
-    case 0x2b:
-        r = unit->houguUses == 0;
-        break;
-    case 0x2c:
-        r = Chara_GetHpPercent(ta) <= (float)kind;
-        break;
-    case 0x2d:
-        r = Chara_GetHpPercent(ta) > (float)kind;
-        break;
+        COND_ROW(0x2b, unit->houguUses == 0)
+        COND_ROW(0x2c, Chara_GetHpPercent(ta) <= (float)kind)
+        COND_ROW(0x2d, Chara_GetHpPercent(ta) > (float)kind)
     case 0x2e: {
         int c = CntA(foe);
         r = c >= kind;
     } break;
-    case 0x2f:
-        r = BattleUnit_HasEffectOp(foe, kind);
-        break;
+        COND_ROW(0x2f, BattleUnit_HasEffectOp(foe, kind))
     case 0x30:
         switch (kind) {
-        case 1:
-            r = BattleUnit_HasEffectOp(foe, 5);
-            break;
-        case 2:
-            r = BattleUnit_HasEffectOp(foe, 6);
-            break;
-        case 3:
-            r = BattleUnit_HasEffectOp(foe, 7);
-            break;
-        case 4:
-            r = BattleUnit_HasEffectOp(foe, 8);
-            break;
+            COND_ROW(1, BattleUnit_HasEffectOp(foe, 5))
+            COND_ROW(2, BattleUnit_HasEffectOp(foe, 6))
+            COND_ROW(3, BattleUnit_HasEffectOp(foe, 7))
+            COND_ROW(4, BattleUnit_HasEffectOp(foe, 8))
         }
         break;
     case 0x31:
         switch (kind) {
-        case 1:
-            r = !BattleUnit_HasEffectOp(foe, 5);
-            break;
-        case 2:
-            r = !BattleUnit_HasEffectOp(foe, 6);
-            break;
-        case 3:
-            r = !BattleUnit_HasEffectOp(foe, 7);
-            break;
-        case 4:
-            r = !BattleUnit_HasEffectOp(foe, 8);
-            break;
+            COND_ROW(1, !BattleUnit_HasEffectOp(foe, 5))
+            COND_ROW(2, !BattleUnit_HasEffectOp(foe, 6))
+            COND_ROW(3, !BattleUnit_HasEffectOp(foe, 7))
+            COND_ROW(4, !BattleUnit_HasEffectOp(foe, 8))
         }
         break;
     case 0x3b:
     case 0x3c:
     case 0x3d: {
-        unsigned int c = 0;
-        if (BattleUnit_HasEffectOp(foe, 5))
-            c = 1;
-        if (BattleUnit_HasEffectOp(foe, 6))
-            c++;
-        if (BattleUnit_HasEffectOp(foe, 7))
-            c++;
-        if (BattleUnit_HasEffectOp(foe, 8))
-            c++;
+        unsigned int c = CountStatuses(foe);
         if (type == 0x3b)
             r = (int)c >= kind;
         else if (type == 0x3c)
@@ -848,31 +770,23 @@ bool BattleUnit_CheckPatternCond(BattleUnit *unit, int type, int kind)
             }
         }
         break;
-    case 0x33:
-        r = BattleUnit_HasEffectOp(foe, 5) && BattleUnit_HasEffectOp(foe, 6) && BattleUnit_HasEffectOp(foe, 7) &&
-            BattleUnit_HasEffectOp(foe, 8);
-        break;
-    case 0x38:
-        r = unit->houguUses >= kind;
-        break;
-    case 0x39:
-        r = unit->houguUses <= kind;
-        break;
-    case 0x3a:
-        r = unit->houguUses == kind;
-        break;
-    case 0x3e:
-        r = unit->chargeLevel <= kind;
-        break;
-    case 0x3f:
-        r = unit->chargeLevel > kind;
-        break;
+        COND_ROW(0x33, BattleUnit_HasEffectOp(foe, 5) && BattleUnit_HasEffectOp(foe, 6) &&
+                           BattleUnit_HasEffectOp(foe, 7) && BattleUnit_HasEffectOp(foe, 8))
+        COND_ROW(0x38, unit->houguUses >= kind)
+        COND_ROW(0x39, unit->houguUses <= kind)
+        COND_ROW(0x3a, unit->houguUses == kind)
+        COND_ROW(0x3e, unit->chargeLevel <= kind)
+        COND_ROW(0x3f, unit->chargeLevel > kind)
     default:
         r = false;
         break;
     }
     return r;
 }
+
+#undef COND_ROW
+
+#undef COND_ROW
 
 void BattleUnit_ApplyHpMpLoss(BattleUnit *unit, int hp, int mp)
 {

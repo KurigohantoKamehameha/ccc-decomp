@@ -1264,6 +1264,18 @@ void BattleHud_GetHouguImages(
         y = top;                                                                                                       \
         break
 
+#define NAME_AT(id, left, top)                                                                                         \
+    case id:                                                                                                           \
+        u = left;                                                                                                      \
+        v = top;                                                                                                       \
+        break;
+
+#define NAME_AT(id, left, top)                                                                                         \
+    case id:                                                                                                           \
+        u = left;                                                                                                      \
+        v = top;                                                                                                       \
+        break;
+
 void BattleHud_DrawUnitName(BattleUnit *view, int which, int pri)
 {
     Pos3 pos;
@@ -1375,22 +1387,10 @@ void BattleHud_DrawUnitName(BattleUnit *view, int which, int pri)
             u = 0x0;
             v = 0x0;
             break;
-        case CHARA_ARCHER:
-            u = 0x0;
-            v = 0x10;
-            break;
-        case CHARA_CASTER:
-            u = 0x0;
-            v = 0x20;
-            break;
-        case CHARA_GILGAMESH:
-            u = 0x0;
-            v = 0x60;
-            break;
-        case CHARA_ELIZABETH_PARTNER:
-            u = 0x0;
-            v = 0x70;
-            break;
+            NAME_AT(CHARA_ARCHER, 0x0, 0x10)
+            NAME_AT(CHARA_CASTER, 0x0, 0x20)
+            NAME_AT(CHARA_GILGAMESH, 0x0, 0x60)
+            NAME_AT(CHARA_ELIZABETH_PARTNER, 0x0, 0x70)
         case CHARA_BB_MOONCANCER:
         case CHARA_BB:
             u = 0xA0;
@@ -1402,10 +1402,7 @@ void BattleHud_DrawUnitName(BattleUnit *view, int which, int pri)
             u = 0x50;
             v = 0x30;
             break;
-        case CHARA_ELIZABETH_2:
-            u = 0x50;
-            v = 0x40;
-            break;
+            NAME_AT(CHARA_ELIZABETH_2, 0x50, 0x40)
         case CHARA_PASSIONLIP:
         case CHARA_MELTLILITH:
             u = 0x50;
@@ -1425,22 +1422,10 @@ void BattleHud_DrawUnitName(BattleUnit *view, int which, int pri)
             v = 0x10;
             w = 0x60;
             break;
-        case CHARA_ROBIN:
-            u = 0xA0;
-            v = 0x20;
-            break;
-        case 0x19:
-            u = 0x50;
-            v = 0x10;
-            break;
-        case CHARA_ARCHER_3:
-            u = 0x50;
-            v = 0x20;
-            break;
-        case CHARA_CASTER_3:
-            u = 0x50;
-            v = 0x50;
-            break;
+            NAME_AT(CHARA_ROBIN, 0xA0, 0x20)
+            NAME_AT(0x19, 0x50, 0x10)
+            NAME_AT(CHARA_ARCHER_3, 0x50, 0x20)
+            NAME_AT(CHARA_CASTER_3, 0x50, 0x50)
         case 0x2A:
         case CHARA_ARCHER_2:
         case CHARA_CASTER_2:
@@ -1448,10 +1433,7 @@ void BattleHud_DrawUnitName(BattleUnit *view, int which, int pri)
             u = 0x50;
             v = 0x70;
             break;
-        case CHARA_GAWAIN_2:
-            u = 0xA0;
-            v = 0x30;
-            break;
+            NAME_AT(CHARA_GAWAIN_2, 0xA0, 0x30)
         }
     }
     {
@@ -1459,6 +1441,10 @@ void BattleHud_DrawUnitName(BattleUnit *view, int which, int pri)
         BattleHud_DrawImageRect((c.a << 24) | 0xFFFFFF, tex, 0, 0, pri, pos.x, py, fw, 16.0f, fu, fv);
     }
 }
+
+#undef NAME_AT
+
+#undef NAME_AT
 
 void BattleHud_Update(BattleHud *hud)
 {

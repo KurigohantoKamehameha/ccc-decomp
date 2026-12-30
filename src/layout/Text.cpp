@@ -979,6 +979,18 @@ int Text_Parse(const char *src, int w, int h, int wrap, int maxLine, int *width,
     return count;
 }
 
+#define WAIT_ROW(digit, factor)                                                                                        \
+    case digit:                                                                                                        \
+        wait = (int)(adv * factor);                                                                                    \
+        p += 3;                                                                                                        \
+        continue;
+
+#define WAIT_ROW(digit, factor)                                                                                        \
+    case digit:                                                                                                        \
+        wait = (int)(adv * factor);                                                                                    \
+        p += 3;                                                                                                        \
+        continue;
+
 int Text_DrawFormatted(float x, float y, float sx, float sy, int w, int h, int speed, int adv, int time, int f24,
     const char *str, int align, int color, int blend, unsigned int f1C, int a7, int s5, int s4, int s3)
 {
@@ -1122,34 +1134,16 @@ int Text_DrawFormatted(float x, float y, float sx, float sy, int w, int h, int s
                                 }
                             } else if (p[1] == 'T') {
                                 switch (p[2]) {
-                                case '1':
-                                    wait = (int)(adv * 5.0f);
-                                    p += 3;
-                                    continue;
-                                case '2':
-                                    wait = (int)(adv * 1.5f);
-                                    p += 3;
-                                    continue;
-                                case '3':
-                                    wait = (int)(adv * 1.25f);
-                                    p += 3;
-                                    continue;
+                                    WAIT_ROW('1', 5.0f)
+                                    WAIT_ROW('2', 1.5f)
+                                    WAIT_ROW('3', 1.25f)
                                 case '4':
                                     wait = adv;
                                     p += 3;
                                     continue;
-                                case '5':
-                                    wait = (int)(adv * 0.75f);
-                                    p += 3;
-                                    continue;
-                                case '6':
-                                    wait = (int)(adv * 0.5f);
-                                    p += 3;
-                                    continue;
-                                case '7':
-                                    wait = (int)(adv * 0.25f);
-                                    p += 3;
-                                    continue;
+                                    WAIT_ROW('5', 0.75f)
+                                    WAIT_ROW('6', 0.5f)
+                                    WAIT_ROW('7', 0.25f)
                                 }
                             }
                             p++;
@@ -1189,6 +1183,10 @@ int Text_DrawFormatted(float x, float y, float sx, float sy, int w, int h, int s
     }
     return 0;
 }
+
+#undef WAIT_ROW
+
+#undef WAIT_ROW
 
 typedef struct Font {
     int w, h;
