@@ -720,13 +720,14 @@ void Actor_BlinkTexture(Actor *actor)
                 actor->hiWait = Blink_GetRandomWait(actor);
                 actor->hiStep++;
                 break;
-            case 3:
+            case 3: {
                 shape = 0;
                 Rng rng;
                 int wait = rng.Next() % 5 + 5;
                 actor->hiStep = 1;
                 actor->hiWait = wait;
                 break;
+            }
             case 1:
                 shape = 0;
                 actor->hiWait--;
@@ -810,12 +811,13 @@ void Actor_BlinkBone(Actor *actor)
                     actor->hiWait = Blink_GetRandomWait(actor);
                     actor->hiStep++;
                     break;
-                case 3:
+                case 3: {
                     closed = 0;
                     int wait = GetRepeatWait();
                     actor->hiStep = 1;
                     actor->hiWait = wait;
                     break;
+                }
                 case 1:
                     closed = 0;
                     if (--actor->hiWait <= 0) {
@@ -1121,6 +1123,7 @@ int Actor_HasOtherCostume(Actor *actor)
     if (!actor)
         return 0;
     if (actor->id == 1) {
+        int one;
         switch (Actor_GetFemaleCostumePart1(actor)) {
         case 2:
             break;
@@ -1128,7 +1131,7 @@ int Actor_HasOtherCostume(Actor *actor)
         case 1:
         case 3:
         case 4:
-            int one = 1;
+            one = 1;
             return one;
         default:
             one = 1;

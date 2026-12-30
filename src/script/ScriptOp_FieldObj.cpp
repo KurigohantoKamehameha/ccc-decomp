@@ -1,5 +1,6 @@
 #include "game/area_shape.h"
 #include "game/design_parts.h"
+#include "game/dispatch.h"
 #include "game/dungeon_map.h"
 #include "game/effect.h"
 #include "game/field_model.h"
@@ -85,7 +86,8 @@ inline void SetAlpha(Model *model, float alpha)
 
 struct Deletable {
     char p[0x44];
-    virtual ~Deletable();
+    VTABLE
+    VIRTUAL_DTOR(Deletable);
 };
 
 #define SELF g_ScriptContext.object

@@ -1,3 +1,4 @@
+#include "game/dispatch.h"
 #include "game/layout_part_pos.h"
 #include "game/equip_menu.h"
 #include "game/array_funcs.h"
@@ -739,7 +740,7 @@ typedef void (O::*Fn)();
 void EquipMenu_CallState(const void *state, void *menu)
 {
     if (*((const Fn *)state))
-        (((O *)menu)->**((const Fn *)state))();
+        CALL_METHOD(((O *)menu), state);
 }
 
 void EquipMenu_SetParam(ScreenState *state, const EquipMenuParams *equipMenuParams)

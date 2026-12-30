@@ -5,6 +5,7 @@
 #include "game/camera_globals.h"
 #include "game/chara_funcs.h"
 #include "game/chara_res_funcs.h"
+#include "game/dispatch.h"
 #include "game/event_funcs.h"
 #include "game/field_funcs.h"
 #include "game/field_obj_funcs.h"
@@ -493,8 +494,9 @@ void Proc_UpdateCollisions(void)
 
 struct ActorView {
     char pad[0x1C04];
-    virtual ~ActorView();
-    virtual void Draw();
+    VTABLE
+    VIRTUAL_DTOR(ActorView);
+    VIRTUAL(2, void, Draw, (), (void *), (self));
 };
 
 struct Cmd {

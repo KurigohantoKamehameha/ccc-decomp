@@ -53,18 +53,18 @@
 #include "game/tutorial_funcs.h"
 #include "game/force_inline.h"
 
-int Bpt_IsShown();
-int MyRoom_Open();
+bool Bpt_IsShown();
+bool MyRoom_Open();
 int MyRoom_Close();
 int MyRoom_IsClosed();
 int MyRoom_IsReady();
 void *MyRoom_Get(void);
 int MyRoom_GetResult();
-int MyRoom_IsChanged();
+bool MyRoom_IsChanged();
 int MyRoom_ClearChanged();
 void MyRoom_SetIconVisible(void *o, unsigned char a);
 void MyRoom_PlayMotion(void *o, int a, unsigned char b, unsigned char c);
-int MyRoom_CheckMotionStop();
+bool MyRoom_CheckMotionStop();
 
 FORCE_INLINE void SetResult(Script *script, int value)
 {

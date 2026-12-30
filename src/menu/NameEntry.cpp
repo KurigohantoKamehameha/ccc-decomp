@@ -1,3 +1,4 @@
+#include "game/dispatch.h"
 #include "game/layout_part_pos.h"
 #include "game/mob.h"
 #include "game/vfpu_funcs.h"
@@ -1314,7 +1315,7 @@ void NameEntry_UpdateNick(NameEntry *menu)
 void NameEntry_UpdateConfirm(NameEntry *nameEntry)
 {
     switch (nameEntry->state.phase) {
-    case 0:
+    case 0: {
         Layout *layout = &nameEntry->layout;
         Layout_ShowPartNamed(layout, s_select_base_add, 0);
         void *text = (void *)StringList_Find(nameEntry->strings, -1);
@@ -1331,6 +1332,7 @@ void NameEntry_UpdateConfirm(NameEntry *nameEntry)
         Layout_PlayMotion(layout, 5, 1, 0);
         NameEntry_SetPhase(&nameEntry->state, 1);
         break;
+    }
     case 1:
         if (Layout_IsMotionStop(&nameEntry->layout) == 1)
             NameEntry_SetPhase(&nameEntry->state, 2);
@@ -1345,13 +1347,14 @@ void NameEntry_UpdateConfirm(NameEntry *nameEntry)
             }
         }
         break;
-    case 3:
+    case 3: {
         char *state = (char *)&nameEntry->state;
         NameEntry_SetPhase((ScreenState *)state, 5);
         NameRequest request = (*(NameRequest *)&nameEntry->params);
         request.x = 1;
         NameEntry_SetParam((ScreenState *)state, &request);
         break;
+    }
     case 4:
         if (Layout_IsMotionStop(&nameEntry->layout) == 1)
             NameEntry_SetPhase(&nameEntry->state, 5);
@@ -1399,7 +1402,7 @@ void NameEntry_UpdateFinish(NameEntry *entry)
         Layout_PlayMotion(&entry->layout, 6, 0, 0);
         NameEntry_SetPhase(&entry->state, 1);
         break;
-    case 1:
+    case 1: {
         UpdateFinishH held;
         held.p = &entry->layout;
         int isMotionStop = Layout_IsMotionStop((Layout *)held.p);
@@ -1409,6 +1412,7 @@ void NameEntry_UpdateFinish(NameEntry *entry)
             NameEntry_SetPhase(&entry->state, 2);
         }
         break;
+    }
     case 2:
         request = (*(NameRequest *)&entry->params);
         request.y = 1;
@@ -1724,7 +1728,7 @@ typedef void (O::*Fn)();
 void NameEntry_CallState(const void *state, NameEntry *nameEntry)
 {
     if (*((const Fn *)state))
-        (((O *)nameEntry)->**((const Fn *)state))();
+        CALL_METHOD(((O *)nameEntry), state);
 }
 
 void NameEntry_SetStateRef(ScreenState *state, const ScreenStateFunc *method, bool force)

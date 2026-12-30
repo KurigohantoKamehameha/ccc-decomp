@@ -5,6 +5,7 @@
 #include "game/battle_effect_paths_funcs.h"
 #include "game/battle_funcs.h"
 #include "game/chara_assets_funcs.h"
+#include "game/dispatch.h"
 #include "game/effect_system_funcs.h"
 #include "game/field_map_funcs.h"
 #include "game/mem_funcs.h"
@@ -262,7 +263,8 @@ Owner *BattleEffect_Ctor(Owner *owner, Config *config)
 
 struct Particle {
     char pad00[0x7C];
-    virtual ~Particle();
+    VTABLE
+    VIRTUAL_DTOR(Particle);
 };
 
 void BattleEffect_Dtor(BattleEffectLoader *effects, int flags)

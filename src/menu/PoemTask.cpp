@@ -1,3 +1,4 @@
+#include "game/dispatch.h"
 #include "game/poem_task.h"
 #include "game/effect.h"
 #include "game/effect_follow_funcs.h"
@@ -154,7 +155,7 @@ typedef void (O::*Fn)();
 void PoemTask_CallState(const void *state, PoemTask *poemTask)
 {
     if (*((const Fn *)state))
-        (((O *)poemTask)->**((const Fn *)state))();
+        CALL_METHOD(((O *)poemTask), state);
 }
 
 void PoemTask_SetStateRef(ScreenState *state, const ScreenStateFunc *method, bool force)

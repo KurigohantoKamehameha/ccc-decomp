@@ -1,3 +1,4 @@
+#include "game/dispatch.h"
 #include "game/skill_icon.h"
 #include "game/field_funcs.h"
 #include "game/field_scene.h"
@@ -186,7 +187,7 @@ typedef void (O::*Fn)();
 void SkillIcon_CallState(const void *state, void *icon)
 {
     if (*((const Fn *)state))
-        (((O *)icon)->**((const Fn *)state))();
+        CALL_METHOD(((O *)icon), state);
 }
 
 void SkillIcon_SetStateRef(ScreenState *state, const ScreenStateFunc *method, bool force)

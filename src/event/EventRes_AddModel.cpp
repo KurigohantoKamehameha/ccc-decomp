@@ -1,3 +1,4 @@
+#include "game/dispatch.h"
 #include "game/event_model_funcs.h"
 #include "game/mem_funcs.h"
 
@@ -8,7 +9,7 @@ inline void *operator new(unsigned int size)
 
 struct W {
     char d[0x16C];
-    W(int, int, int, int);
+    ORIGINAL_CTOR(W, (int a, int b, int c, int d), (void *, int, int, int, int), (self, a, b, c, d), EventModel_Ctor);
 };
 
 struct S {

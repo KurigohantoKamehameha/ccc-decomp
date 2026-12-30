@@ -374,7 +374,7 @@ void DungeonMenu_UpdateOpen(DungeonMenu *dungeonMenu)
 {
     int changed;
     switch (dungeonMenu->step) {
-    case 0:
+    case 0: {
         Play(0x21);
         Mob_Play(g_DungeonMenu->mob, -1, 7, 0);
         dungeonMenu->step = 1;
@@ -397,6 +397,7 @@ void DungeonMenu_UpdateOpen(DungeonMenu *dungeonMenu)
         DungeonMenu_ScrollList(dungeonMenu, 0);
         dungeonMenu->listStep = 10;
         break;
+    }
     case 1:
         if (dungeonMenu->mob->flags & MOB_ENDED)
             dungeonMenu->step = 10;

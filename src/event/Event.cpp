@@ -1,3 +1,4 @@
+#include "game/dispatch.h"
 #include "game/event.h"
 #include "game/actor.h"
 #include "game/actor_flags.h"
@@ -799,7 +800,7 @@ struct CtorH {
 
 struct X {
     char d[0x2D00];
-    X();
+    ORIGINAL_CTOR(X, (), (void *), (self), EventRes_Ctor);
 };
 
 struct CtorView {

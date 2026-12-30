@@ -1,6 +1,7 @@
 #ifndef GAME_PANEL_SURFACE_H
 #define GAME_PANEL_SURFACE_H
 
+#include "game/dispatch.h"
 #include "game/surface_globals.h"
 #include "game/vec.h"
 
@@ -35,8 +36,9 @@ typedef struct Surface {
     int width;
     int height;
 #ifdef __cplusplus
-    virtual ~Surface();
-    virtual void Draw();
+    VTABLE
+    VIRTUAL_DTOR(Surface);
+    VIRTUAL(2, void, Draw, (), (void *), (self));
 #else
     void *vtable;
     char pad48[0x8];

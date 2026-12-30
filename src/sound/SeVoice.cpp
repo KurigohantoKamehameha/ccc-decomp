@@ -21,7 +21,9 @@ int func_0899B6F8(int);
 extern void sceKernelWaitThreadEnd(int, void *);
 extern void sceKernelDeleteThread(int);
 extern SeVoices *g_SeVoices;
+#ifndef CCC_PORT
 static SeVoices *g_SeVoices;
+#endif
 void func_0899B564(void *);
 void func_08999F68(int, int, int, void *);
 void sceKernelExitThread(int);

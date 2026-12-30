@@ -1,3 +1,4 @@
+#include "game/dispatch.h"
 #include "game/vfpu_funcs.h"
 #include "game/actor_funcs.h"
 #include "game/chara_id_funcs.h"
@@ -152,7 +153,7 @@ void Actor_SyncLookAt(Actor *actor)
 }
 
 struct NewLookPose : LookPose {
-    NewLookPose();
+    ORIGINAL_CTOR(NewLookPose, (), (void *), (self), LookPose_Ctor);
 };
 
 inline void *operator new(unsigned int size)

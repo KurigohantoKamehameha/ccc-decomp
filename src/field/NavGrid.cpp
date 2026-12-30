@@ -1,4 +1,6 @@
+#include "game/dispatch.h"
 #include "game/nav_grid.h"
+#include "game/file_buffer_funcs.h"
 #include "game/file_funcs.h"
 #include "game/libc_funcs.h"
 #include "game/nav_grid_funcs.h"
@@ -11,8 +13,8 @@ struct Hp {
     int f10;
     int f14;
     void *vt;
-    Hp();
-    ~Hp();
+    ORIGINAL_CTOR(Hp, (), (void *), (self), FileBuffer_Ctor);
+    ORIGINAL_DTOR(Hp, FileBuffer_Dtor, 2);
 };
 
 void *NavGrid_Load(char *name)

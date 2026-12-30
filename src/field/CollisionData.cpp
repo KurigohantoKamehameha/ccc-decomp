@@ -2,6 +2,8 @@
 #include "game/collision_data_funcs.h"
 #include "game/collision_data_globals.h"
 #include "game/design_data.h"
+#include "game/dispatch.h"
+#include "game/file_buffer_funcs.h"
 #include "game/file_funcs.h"
 #include "game/geom_funcs.h"
 #include "game/mem_funcs.h"
@@ -20,8 +22,8 @@ struct Hp {
     int f10;
     int f14;
     void *vt;
-    Hp();
-    ~Hp();
+    ORIGINAL_CTOR(Hp, (), (void *), (self), FileBuffer_Ctor);
+    ORIGINAL_DTOR(Hp, FileBuffer_Dtor, 2);
 };
 
 CollisionMesh *CollisionData_Load(const void *name, int mode)

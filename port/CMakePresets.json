@@ -1,0 +1,36 @@
+{
+    "version": 3,
+    "configurePresets": [
+        {
+            "name": "base",
+            "hidden": true,
+            "generator": "Ninja",
+            "binaryDir": "${sourceDir}/../build/port/${presetName}",
+            "cacheVariables": { "CMAKE_BUILD_TYPE": "RelWithDebInfo" }
+        },
+        {
+            "name": "compile-only",
+            "inherits": "base",
+            "displayName": "Compile everything, no 32-bit system libraries needed",
+            "toolchainFile": "${sourceDir}/cmake/linux-x86.cmake",
+            "cacheVariables": { "CCC_LINK": "OFF" }
+        },
+        {
+            "name": "linux-x86",
+            "inherits": "base",
+            "displayName": "Linux, 32-bit",
+            "toolchainFile": "${sourceDir}/cmake/linux-x86.cmake"
+        },
+        {
+            "name": "windows-x86",
+            "inherits": "base",
+            "displayName": "Windows, 32-bit (MinGW-w64)",
+            "toolchainFile": "${sourceDir}/cmake/windows-x86.cmake"
+        }
+    ],
+    "buildPresets": [
+        { "name": "compile-only", "configurePreset": "compile-only" },
+        { "name": "linux-x86", "configurePreset": "linux-x86" },
+        { "name": "windows-x86", "configurePreset": "windows-x86" }
+    ]
+}

@@ -1,3 +1,4 @@
+#include "game/dispatch.h"
 #include "game/info_mat_pop.h"
 #include "game/array_funcs.h"
 #include "game/asset_buffer.h"
@@ -471,7 +472,7 @@ typedef void (InfoMatPop::*Fn)();
 void InfoMatPop_CallState(const void *state, InfoMatPop *infoMatPop)
 {
     if (*((const Fn *)state))
-        (infoMatPop->**((const Fn *)state))();
+        CALL_METHOD(infoMatPop, state);
 }
 
 void InfoMatPop_SetStateRef(ScreenState *state, const ScreenStateFunc *method, bool force)

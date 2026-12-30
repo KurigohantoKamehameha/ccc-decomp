@@ -1,3 +1,4 @@
+#include "game/dispatch.h"
 #include "game/event_ui.h"
 #include "game/event_ui_funcs.h"
 #include "game/event_ui_globals.h"
@@ -250,7 +251,7 @@ typedef void (O::*Fn)();
 void EventUI_CallState(const void *state, void *eventUi)
 {
     if (*((const Fn *)state))
-        (((O *)eventUi)->**((const Fn *)state))();
+        CALL_METHOD(((O *)eventUi), state);
 }
 
 void EventUI_SetStateRef(ScreenState *state, const ScreenStateFunc *method, bool force)

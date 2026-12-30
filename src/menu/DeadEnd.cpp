@@ -1,3 +1,4 @@
+#include "game/dispatch.h"
 #include "game/task_globals.h"
 #define Menu DeadEnd
 #include "game/panel_surface.h"
@@ -318,7 +319,7 @@ typedef void (O::*Fn)();
 void DeadEnd_CallState(const void *state, DeadEnd *deadEnd)
 {
     if (*((const Fn *)state))
-        (((O *)deadEnd)->**((const Fn *)state))();
+        CALL_METHOD(((O *)deadEnd), state);
 }
 
 void DeadEnd_SetStateRef(ScreenState *state, const ScreenStateFunc *method, bool force)

@@ -3,6 +3,7 @@
 #include "game/day_end_global_funcs.h"
 #include "game/day_end_globals.h"
 #include "game/day_end_state_funcs.h"
+#include "game/dispatch.h"
 #include "game/layout.h"
 #include "game/layout_funcs.h"
 #include "game/layout_res_funcs.h"
@@ -148,7 +149,7 @@ typedef void (O::*Fn)();
 void DayEnd_CallState(const void *state, DayEnd *dayEnd)
 {
     if (*((const Fn *)state))
-        (((O *)dayEnd)->**((const Fn *)state))();
+        CALL_METHOD(((O *)dayEnd), state);
 }
 
 void DayEnd_SetStateRef(ScreenState *state, const ScreenStateFunc *method, bool force)

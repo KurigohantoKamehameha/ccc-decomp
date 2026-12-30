@@ -1,3 +1,4 @@
+#include "game/dispatch.h"
 #include "game/layout_part_pos.h"
 #include "game/option_menu.h"
 #include "game/array_funcs.h"
@@ -299,12 +300,13 @@ void OptionMenu_ApplyVolume(OptionMenu *optionMenu, SaveConfig *saveConfig)
 void OptionMenu_UpdateOpen(OptionMenu *menu)
 {
     switch (menu->state.phase) {
-    case 0:
+    case 0: {
         unsigned char *ready = &menu->params.started;
         if (*ready == 1)
             OptionMenu_SetPhase(&menu->state, 1);
         break;
-    case 1:
+    }
+    case 1: {
         OptionMenu_LoadConfig(menu);
         Layout *layout = &menu->layout;
         Layout_Setup(layout, 0x415, 0x415, 0x13B, 1, 1);
@@ -332,6 +334,7 @@ void OptionMenu_UpdateOpen(OptionMenu *menu)
             Layout_ShowPart(layoutB0, i, 0);
         OptionMenu_SetPhase(&menu->state, 2);
         break;
+    }
     case 2:
         OptionMenu_SetStageParts(menu);
         if (Layout_IsMotionStop(&menu->layout) == 1) {
@@ -373,7 +376,7 @@ typedef void (O::*Fn)();
 void OptionMenu_CallState(const void *state, void *menu)
 {
     if (*((const Fn *)state))
-        (((O *)menu)->**((const Fn *)state))();
+        CALL_METHOD(((O *)menu), state);
 }
 
 void OptionMenu_SetStateRef(ScreenState *state, const ScreenStateFunc *method, bool force)

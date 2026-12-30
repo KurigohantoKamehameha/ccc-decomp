@@ -1,3 +1,4 @@
+#include "game/dispatch.h"
 #include "game/select_globals.h"
 #include "game/select_funcs.h"
 #include "game/mob_funcs.h"
@@ -533,7 +534,7 @@ typedef void (O::*Fn)();
 void DungeonSelect_CallState(const void *state, DungeonSelect *dungeonSelect)
 {
     if (*((const Fn *)state))
-        (((O *)dungeonSelect)->**((const Fn *)state))();
+        CALL_METHOD(((O *)dungeonSelect), state);
 }
 
 void DungeonSelect_SetStateRef(ScreenState *state, const ScreenStateFunc *method, bool force)

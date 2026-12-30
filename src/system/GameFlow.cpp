@@ -1,3 +1,4 @@
+#include "game/dispatch.h"
 #include "game/game_flow.h"
 #include "game/game_flow_funcs.h"
 #include "game/game_flow_globals.h"
@@ -90,13 +91,14 @@ void GameFlow_Dtor(void *gameFlow, int flag)
 }
 
 struct Scene {
-    virtual ~Scene();
-    virtual int Open();
-    virtual int UpdateOpen();
-    virtual void Update();
-    virtual void Close();
-    virtual int UpdateClose();
-    virtual Scene *NewNextState();
+    VTABLE
+    VIRTUAL_DTOR(Scene);
+    VIRTUAL(2, int, Open, (), (void *), (self));
+    VIRTUAL(3, int, UpdateOpen, (), (void *), (self));
+    VIRTUAL(4, void, Update, (), (void *), (self));
+    VIRTUAL(5, void, Close, (), (void *), (self));
+    VIRTUAL(6, int, UpdateClose, (), (void *), (self));
+    VIRTUAL(7, Scene *, NewNextState, (), (void *), (self));
 };
 
 struct SceneMgr {

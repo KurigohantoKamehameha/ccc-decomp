@@ -1,3 +1,4 @@
+#include "game/dispatch.h"
 #include "game/layout_part_pos.h"
 #include "game/force_inline.h"
 #include "game/item_menu.h"
@@ -489,7 +490,7 @@ typedef void (O::*Fn)();
 void ItemMenu_CallState(const void *state, void *menu)
 {
     if (*((const Fn *)state))
-        (((O *)menu)->**((const Fn *)state))();
+        CALL_METHOD(((O *)menu), state);
 }
 
 void ItemMenu_SetStateRef(ScreenState *state, const ScreenStateFunc *method, bool force)

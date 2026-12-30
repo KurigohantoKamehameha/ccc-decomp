@@ -1,3 +1,4 @@
+#include "game/dispatch.h"
 #include "game/if_model.h"
 #include "game/if_model_funcs.h"
 #include "game/if_model_globals.h"
@@ -34,7 +35,8 @@ void IfModel_Open(int index, int loop, int priority)
 
 struct IfModelDtor {
     char pad[0x44];
-    virtual ~IfModelDtor();
+    VTABLE
+    VIRTUAL_DTOR(IfModelDtor);
 };
 
 void IfModel_Close(void)

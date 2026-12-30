@@ -52,14 +52,14 @@ typedef struct Item {
 } Item;
 
 extern "C" {
-void func_08955060_Fail(Item *);
+void Slot_ClearNoFail_08955060(Item *);
 }
 
 void EffectTrackPool_FreeIndex(int index)
 {
     if (index >= 0 && index < g_EffectTrackPool.capacity) {
         g_EffectTrackPool.last = index;
-        func_08955060_Fail((Item *)&g_EffectTrackPool.items[index]);
+        Slot_ClearNoFail_08955060((Item *)&g_EffectTrackPool.items[index]);
         if (g_EffectTrackPool.count > 0)
             g_EffectTrackPool.count--;
     }

@@ -1,3 +1,4 @@
+#include "game/dispatch.h"
 #include "game/layout_part_pos.h"
 #include "game/force_inline.h"
 #include "game/battle_hud.h"
@@ -2295,14 +2296,16 @@ void BattleHud_UpdateDamage(BattleHud *hud)
             Layout_Update(&hud->damageLayouts[i]);
         }
         switch (i) {
-        case 0:
+        case 0: {
             Pos2W a(135.0f, 256.0f);
             *(Pos2W *)&hud->damageSurfaces[i] = a;
             break;
-        case 1:
+        }
+        case 1: {
             Pos2W b(290.0f, 256.0f);
             *(Pos2W *)&hud->damageSurfaces[i] = b;
             break;
+        }
         }
     }
 }
@@ -2426,8 +2429,9 @@ struct HelpSurface {
 
     void Set(LayoutColor k) { col.word = k.word; }
 
-    virtual ~HelpSurface();
-    virtual void Draw();
+    VTABLE
+    VIRTUAL_DTOR(HelpSurface);
+    VIRTUAL(2, void, Draw, (), (void *), (self));
 };
 
 struct Hud {

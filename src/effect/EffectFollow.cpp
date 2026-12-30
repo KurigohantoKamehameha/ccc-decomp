@@ -1,3 +1,4 @@
+#include "game/dispatch.h"
 #include "game/effect.h"
 #include "game/effect_context_funcs.h"
 #include "game/effect_follow_funcs.h"
@@ -30,8 +31,9 @@ int EffectFollow_Init(void)
 }
 
 struct FollowTarget {
-    virtual void f0();
-    virtual Vec2WA Get();
+    VTABLE
+    VIRTUAL(1, void, f0, (), (void *), (self));
+    VIRTUAL(2, Vec2WA, Get, (), (void *), (self));
 };
 
 int EffectFollow_Update(void *effect)

@@ -1,3 +1,4 @@
+#include "game/dispatch.h"
 #include "game/mission.h"
 #include "game/asset_buffer.h"
 #include "game/layout.h"
@@ -184,7 +185,7 @@ typedef void (O::*Fn)();
 void Mission_CallState(const Mission *state, Mission *owner)
 {
     if (*((const Fn *)state))
-        (((O *)owner)->**((const Fn *)state))();
+        CALL_METHOD(((O *)owner), state);
 }
 
 void Mission_SetStateRef(ScreenState *state, const ScreenStateFunc *method, bool force)

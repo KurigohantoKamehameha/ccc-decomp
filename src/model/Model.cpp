@@ -1,3 +1,4 @@
+#include "game/dispatch.h"
 #include "game/model.h"
 #include "game/file_funcs.h"
 #include "game/heap3_funcs.h"
@@ -177,7 +178,9 @@ void Model_RemoveMotion(Model *model, Motion *v)
 }
 
 struct MotionListener {
-    virtual void OnMotion(Model *, Motion *, int, int);
+    VTABLE
+    VIRTUAL(1, void, OnMotion, (Model * model, Motion *motion, int kind, int index),
+        (void *, Model *, Motion *, int, int), (self, model, motion, kind, index));
 };
 
 void Model_PlayMotion(Model *model, int kind, int key, bool loop, bool fade, float time)

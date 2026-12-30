@@ -1,5 +1,6 @@
 #include "game/chara_data_flags.h"
 #include "game/asset_selection.h"
+#include "game/dispatch.h"
 #include "game/sg_entry_funcs.h"
 #include "game/area_funcs.h"
 #include "game/tex_ref.h"
@@ -139,7 +140,8 @@ void Chara_InitCommon(void)
 
 struct B {
     char pad[0x44];
-    virtual ~B();
+    VTABLE
+    VIRTUAL_DTOR(B);
 };
 
 struct C : B {

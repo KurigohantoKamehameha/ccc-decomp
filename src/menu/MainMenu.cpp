@@ -1,3 +1,4 @@
+#include "game/dispatch.h"
 #include "game/layout_part_pos.h"
 #include "game/force_inline.h"
 #include "game/main_menu.h"
@@ -1079,7 +1080,7 @@ static inline void PlaySelectionMotion(MainMenu *menu, int selection, int moved)
 void MainMenu_UpdateMain(MainMenu *menu)
 {
     switch (menu->state.phase) {
-    case 0:
+    case 0: {
         int one = 1;
         if (menu->equipRequested == one) {
             MainMenu_DisableFieldUi();
@@ -1087,6 +1088,7 @@ void MainMenu_UpdateMain(MainMenu *menu)
             StartMainPage(menu, one, params);
         }
         break;
+    }
     case 1:
         if (Layout_IsMotionStop(&menu->mainLayout) == 1) {
             menu->f4D1 = 1;
@@ -1098,7 +1100,7 @@ void MainMenu_UpdateMain(MainMenu *menu)
         if (Layout_IsMotionStop(&menu->mainLayout) == 1)
             MainMenu_SetPhase(&menu->state, 3);
         break;
-    case 3:
+    case 3: {
         bool chosen = MenuInput_IsCirclePressed(-1);
         if (chosen) {
             int unit = 1;
@@ -1139,6 +1141,7 @@ void MainMenu_UpdateMain(MainMenu *menu)
             PlaySelectionMotion(menu, selection, direction);
         }
         break;
+    }
     case 4:
         if (Layout_IsFadedOut(&menu->mainLayout) == 1) {
             menu->equipRequested = false;
@@ -1273,7 +1276,7 @@ typedef void (MainMenu::*Fn)();
 void MainMenu_CallState(const void *f, MainMenu *mainMenu)
 {
     if (*((const Fn *)f))
-        (mainMenu->**((const Fn *)f))();
+        CALL_METHOD(mainMenu, f);
 }
 
 void MainMenu_SetStateRef(ScreenState *state, const ScreenStateFunc *method, bool force)

@@ -1,3 +1,4 @@
+#include "game/dispatch.h"
 #include "game/layout_part_pos.h"
 #include "game/sg.h"
 #include "game/array_funcs.h"
@@ -1376,7 +1377,7 @@ typedef void (Sg::*Fn)();
 void Sg_CallState(const void *state, Sg *sg)
 {
     if (*((const Fn *)state))
-        (sg->**((const Fn *)state))();
+        CALL_METHOD(sg, state);
 }
 
 void Sg_SetStateRef(ScreenState *state, const ScreenStateFunc *method, bool force)

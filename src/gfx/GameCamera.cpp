@@ -1,3 +1,4 @@
+#include "game/dispatch.h"
 #include "game/game_camera.h"
 #include "game/actor.h"
 #include "game/actor_funcs.h"
@@ -904,8 +905,9 @@ void GameCamera_StartRollStep(GameCamera *camera, int rollFrames, float rollStep
 
 struct B {
     char pad[0x44];
-    virtual ~B();
-    virtual void f1();
+    VTABLE
+    VIRTUAL_DTOR(B);
+    VIRTUAL(2, void, f1, (), (void *), (self));
 };
 
 struct C : B {
@@ -1929,11 +1931,12 @@ void GameCamera_UpdateShake(GameCamera *camera)
     int *pn = &n;
     int alt = 1;
     switch (camera->shakeMode) {
-    case CAMERA_SHAKE_FADE_OUT:
+    case CAMERA_SHAKE_FADE_OUT: {
         float t = (float)camera->shakeFrame / (float)camera->shakeFrames;
         shakeX = Lerp(camera->shakeX, zero, t);
         shakeY = Lerp(camera->shakeY, zero, t);
         break;
+    }
     case CAMERA_SHAKE_FADE_IN: {
         float t = (float)camera->shakeFrame / (float)camera->shakeFrames;
         shakeX = Lerp(zero, camera->shakeX, t);
@@ -1956,7 +1959,7 @@ void GameCamera_UpdateShake(GameCamera *camera)
         target.y += shakeY;
         break;
     case CAMERA_SHAKE_RANDOM:
-    case CAMERA_SHAKE_RANDOM_NO_RETURN:
+    case CAMERA_SHAKE_RANDOM_NO_RETURN: {
         int event = Event_Get();
         alt = 0;
         eye = (*(Vec3A *)&camera->eye);
@@ -1979,6 +1982,7 @@ void GameCamera_UpdateShake(GameCamera *camera)
             target.y += shakeY;
         }
         break;
+    }
     default:
         shakeX = camera->shakeX;
         shakeY = camera->shakeY;

@@ -1,3 +1,4 @@
+#include "game/dispatch.h"
 #include "game/progress.h"
 #include "game/layout.h"
 #include "game/layout_funcs.h"
@@ -285,7 +286,7 @@ typedef void (O::*Fn)();
 void Progress_CallState(const Progress *state, Progress *owner)
 {
     if (*((const Fn *)state))
-        (((O *)owner)->**((const Fn *)state))();
+        CALL_METHOD(((O *)owner), state);
 }
 
 void Progress_SetStateRef(ScreenState *state, const ScreenStateFunc *method, bool force)

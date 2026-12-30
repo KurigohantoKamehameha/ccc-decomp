@@ -15,6 +15,7 @@
 
 extern "C" {
 extern MaterialAnim *func_089884F8(int, int, void (*)(void *), int, void *(*)(unsigned int), int, int);
+extern void func_08988788(void *, int, int, void *, void *, int);
 extern const char s_fmt_04d[1];
 }
 
@@ -55,7 +56,11 @@ inline E *Data(CharaAnimPaks *paks)
 void CharaAnimPaks_Release(CharaAnimPaks *paks)
 {
     if (paks->anims) {
+#ifndef CCC_PORT
         delete[] Data(paks);
+#else
+        func_08988788(paks->anims, -1, sizeof(E), (void *)MaterialAnim_Dtor, (void *)CharaAnimPaks_Delete, 0);
+#endif
         paks->anims = 0;
     }
     paks->count = 0;

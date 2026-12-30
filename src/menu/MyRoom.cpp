@@ -1,3 +1,4 @@
+#include "game/dispatch.h"
 #include "game/layout_part_pos.h"
 #include "game/layout_parts.h"
 #include "game/my_room.h"
@@ -327,7 +328,8 @@ struct B {
     char pad[0x34];
     char done;
     char pad35[0x44 - 0x35];
-    virtual ~B();
+    VTABLE
+    VIRTUAL_DTOR(B);
 };
 
 void MyRoom_Unload(MyRoom *myRoom)
@@ -2428,7 +2430,7 @@ typedef void (O::*Fn)();
 void MyRoom_CallState(const void *state, void *room)
 {
     if (*((const Fn *)state))
-        (((O *)room)->**((const Fn *)state))();
+        CALL_METHOD(((O *)room), state);
 }
 
 void MyRoom_SetStateRef(ScreenState *state, const ScreenStateFunc *method, bool force)

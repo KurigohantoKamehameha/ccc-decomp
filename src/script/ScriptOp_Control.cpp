@@ -1,3 +1,4 @@
+#include "game/dispatch.h"
 #include "game/mem_funcs.h"
 #include "game/script_funcs.h"
 #include "game/script_strings.h"
@@ -12,11 +13,11 @@ extern void __vec_delete(void *, int, int, void *, int, int);
 }
 
 struct ScriptView : Script {
-    ScriptView();
+    ORIGINAL_CTOR(ScriptView, (), (void *), (self), Script_Init);
 };
 
 struct ScriptTaskView : ScriptTask {
-    ScriptTaskView();
+    ORIGINAL_CTOR(ScriptTaskView, (), (void *), (self), ScriptTask_Init);
 };
 
 inline void *operator new(unsigned int size)

@@ -1,3 +1,4 @@
+#include "game/dispatch.h"
 #include "game/layout_part_pos.h"
 #include "game/force_inline.h"
 #include "game/info_matrix.h"
@@ -1168,7 +1169,7 @@ void InfoMatrix_GetTabNames(
             break;
         }
     switch (kind) {
-    case 0:
+    case 0: {
         char *names[3] = {g_InfoMatrixTabParts[3], g_InfoMatrixTabParts[4], g_InfoMatrixTabParts[5]};
         *name0 = names[0];
         *lit0 = hasTab1;
@@ -1177,6 +1178,7 @@ void InfoMatrix_GetTabNames(
         *name2 = names[2];
         *lit2 = hasTab3;
         break;
+    }
     case 1: {
         char *names[3] = {g_InfoMatrixTabParts[0], g_InfoMatrixTabParts[4], g_InfoMatrixTabParts[5]};
         *lit0 = hasTab0;
@@ -1250,7 +1252,7 @@ typedef void (O::*Fn)();
 void InfoMatrix_CallState(const void *state, void *matrix)
 {
     if (*((const Fn *)state))
-        (((O *)matrix)->**((const Fn *)state))();
+        CALL_METHOD(((O *)matrix), state);
 }
 
 void InfoMatrix_SetStateRef(ScreenState *state, const ScreenStateFunc *method, bool force)
@@ -1833,7 +1835,7 @@ inline int Id(const InfoMatrixParams *self)
 char *InfoMatrix_GetText(InfoMatrix *matrix, int chara, int tab, int slot)
 {
     switch (tab) {
-    case 1:
+    case 1: {
         InfoMatrixText **texts = matrix->texts;
         if (!texts)
             return 0;
@@ -1851,6 +1853,7 @@ char *InfoMatrix_GetText(InfoMatrix *matrix, int chara, int tab, int slot)
         if (slot == 2)
             return texts[chara]->pages[2];
         return 0;
+    }
     case 2: {
         InfoMatrixText **texts = matrix->texts;
         if (!texts)

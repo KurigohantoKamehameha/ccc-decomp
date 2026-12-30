@@ -1,3 +1,4 @@
+#include "game/dispatch.h"
 #include "game/types.h"
 #include "game/libc_funcs.h"
 #include "game/mat4_funcs.h"
@@ -90,11 +91,13 @@ struct AnimatedSkeleton {
 };
 
 struct BoneListener {
-    virtual void Adjust(AnimatedBone *bones, AnimatedBone *bone, Vec4 *position, Vec4 *rotation, Vec4 *scale, AnimatedModel *model);
+    VTABLE
+    VIRTUAL(1, void, Adjust, (AnimatedBone *bones, AnimatedBone *bone, Vec4 *position, Vec4 *rotation, Vec4 *scale, AnimatedModel *model), (void *, AnimatedBone *, AnimatedBone *, Vec4 *, Vec4 *, Vec4 *, AnimatedModel *), (self, bones, bone, position, rotation, scale, model));
 };
 
 struct ModelListener {
-    virtual void Updated(AnimatedModel *model);
+    VTABLE
+    VIRTUAL(1, void, Updated, (AnimatedModel *model), (void *, AnimatedModel *), (self, model));
 };
 
 struct AnimatedModel {

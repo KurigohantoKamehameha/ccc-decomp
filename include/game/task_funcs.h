@@ -23,7 +23,7 @@ void Task_DtorTrap(void);
 int Task_GetChild(Task *task, int index);
 unsigned char Task_IsEnabled(Task *task);
 int Task_ReturnFalse(void);
-void Task_RunAll(void *task, void *slot);
+void Task_RunAll(void *task, int slot);
 void Task_RunPriority(Task *task, int slot, int priority);
 void Task_SendEvent(Task *task, int event);
 void Task_SetEnabled(Task *task, unsigned char enabled);

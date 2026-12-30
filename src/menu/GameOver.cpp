@@ -1,3 +1,4 @@
+#include "game/dispatch.h"
 #include "game/game_over.h"
 #include "game/chara_globals.h"
 #include "game/file_buf_funcs.h"
@@ -68,7 +69,8 @@ void GameOver_LoadAssets(void)
 
 struct B {
     char pad[0x44];
-    virtual ~B();
+    VTABLE
+    VIRTUAL_DTOR(B);
 };
 
 struct C : B {

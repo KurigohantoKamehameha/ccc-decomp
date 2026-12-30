@@ -329,10 +329,11 @@ void Sg_UpdateProfile(Sg *sg, int unused)
     AssetSelection g = SgEntry_Get(Sg_GetSelectedEntry(sg));
     SetupProfileParts(sg, g);
     switch (sg->state.phase) {
-    case 0:
+    case 0: {
         int playSe = 1;
         HandleProfileMenuInput(sg, q, g, playSe);
         break;
+    }
     case 1:
         CloseProfileWhenStopped(sg);
         break;

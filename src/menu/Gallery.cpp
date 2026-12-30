@@ -1,3 +1,4 @@
+#include "game/dispatch.h"
 #include "game/gallery_tex_list.h"
 #include "game/atrac.h"
 #include "game/sg_dir_state_funcs.h"
@@ -607,7 +608,7 @@ void Gallery_UpdateView(GalleryScreen *galleryScreen)
 {
     GalleryScreenParams *cur = &galleryScreen->params;
     switch (galleryScreen->state.phase) {
-    case 0:
+    case 0: {
         Layout_PlayMotion(&galleryScreen->layout, 3, 1, 0);
         const char *path =
             (const char *)Gallery_GetEntryPath((int)galleryScreen, cur->option, cur->column * 2 + cur->row);
@@ -615,6 +616,7 @@ void Gallery_UpdateView(GalleryScreen *galleryScreen)
             Pak_Request(path, 0, -1, 0, 0);
         Gallery_SetPhase(&galleryScreen->state, 1);
         break;
+    }
     case 1:
         if (Layout_IsMotionStop(&galleryScreen->layout) && Pak_PendingCount() == 0) {
             Rec *record = (Rec *)Gallery_GetEntry((int)galleryScreen, cur->option, cur->column * 2 + cur->row);
@@ -693,7 +695,7 @@ typedef void (O::*Fn)();
 void Gallery_CallState(const void *state, GalleryScreen *gallery)
 {
     if (*((const Fn *)state))
-        (((O *)gallery)->**((const Fn *)state))();
+        CALL_METHOD(((O *)gallery), state);
 }
 
 void Gallery_SetStateRef(ScreenState *state, const ScreenStateFunc *method, bool force)

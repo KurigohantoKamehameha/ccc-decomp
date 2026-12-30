@@ -238,7 +238,7 @@ void Save_SetResumePoint(int mode, int area, int entryPoint)
         g_HasResumePoint = 0;
         g_Save.startFlags |= SAVE_START_AT_AREA;
         break;
-    case RESUME_AT_POSITION:
+    case RESUME_AT_POSITION: {
         Actor *actor = Actor_FindByKind(ACTOR_KIND_PLAYER);
         Actor *partner = Actor_FindByKind(ACTOR_KIND_SERVANT);
         if (actor) {
@@ -255,6 +255,7 @@ void Save_SetResumePoint(int mode, int area, int entryPoint)
             g_HasResumePoint = 1;
         }
         break;
+    }
     case RESUME_CLEARED:
         g_Save.clearCount++;
         g_Save.clearCount = Clamp(g_Save.clearCount, 0, 9999);

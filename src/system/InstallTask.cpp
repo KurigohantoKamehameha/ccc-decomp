@@ -1,3 +1,4 @@
+#include "game/dispatch.h"
 #include "game/install_task.h"
 #include "game/install_funcs.h"
 #include "game/install_task_funcs.h"
@@ -17,7 +18,8 @@ inline void *operator new(unsigned int size)
 
 struct X {
     char d[0x5F0];
-    X(int, int, int, int, int, int, int, unsigned short);
+    ORIGINAL_CTOR(X, (int a, int b, int c, int d, int e, int f, int g, unsigned short h),
+        (void *, int, int, int, int, int, int, int, unsigned short), (self, a, b, c, d, e, f, g, h), InstallTask_Ctor);
 };
 
 int InstallTask_Create(int a, int b, int c, int d, int e, int f, int g, unsigned short h)

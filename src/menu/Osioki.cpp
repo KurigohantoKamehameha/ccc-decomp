@@ -1,3 +1,4 @@
+#include "game/dispatch.h"
 #include "game/layout_part_pos.h"
 #include "game/render_task.h"
 #include "game/osioki.h"
@@ -997,7 +998,7 @@ void Osioki_UpdateOpen(Osioki *osioki)
 {
     OsiokiParams params = osioki->params;
     switch (osioki->state.phase) {
-    case 0:
+    case 0: {
         Layout_Setup(&osioki->startLayout, 0x432, 0x433, 0x294, 0, 1);
         Layout_Setup(&osioki->selectLayout, 0x433, 0x433, 0x294, 0, 1);
         Layout_Setup(&osioki->cursorLayout, 0x434, 0x433, 0x294, 0, 1);
@@ -1022,6 +1023,7 @@ void Osioki_UpdateOpen(Osioki *osioki)
         Layout_PlayMotion(&osioki->sgLayout, 5, 0, 0);
         Osioki_SetPhase(&osioki->state, 1);
         break;
+    }
     case 1:
         if (Layout_IsMotionStop(&osioki->sgLayout))
             Osioki_SetState(&osioki->state, Osioki_UpdateMain_method, 0);
@@ -1230,7 +1232,7 @@ typedef void (Osioki::*Fn)();
 void Osioki_CallState(const void *state, Osioki *osioki)
 {
     if (*((const Fn *)state))
-        (osioki->**((const Fn *)state))();
+        CALL_METHOD(osioki, state);
 }
 
 void Osioki_SetStateRef(ScreenState *state, const ScreenStateFunc *method, bool force)

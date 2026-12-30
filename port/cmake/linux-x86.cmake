@@ -1,0 +1,11 @@
+# 32-bit Linux. Debian and Ubuntu: apt install gcc-multilib g++-multilib
+set(CMAKE_SYSTEM_NAME Linux)
+set(CMAKE_SYSTEM_PROCESSOR i686)
+set(CMAKE_C_COMPILER gcc)
+set(CMAKE_CXX_COMPILER g++)
+foreach(language C CXX)
+    set(CMAKE_${language}_FLAGS_INIT "-m32 -msse2 -mfpmath=sse -malign-double")
+endforeach()
+set(CMAKE_ASM_FLAGS_INIT "-m32")
+set(CMAKE_EXE_LINKER_FLAGS_INIT "-no-pie")
+set(CMAKE_TRY_COMPILE_TARGET_TYPE STATIC_LIBRARY)

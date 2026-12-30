@@ -1,3 +1,4 @@
+#include "game/dispatch.h"
 #include "game/layout_part_pos.h"
 #include "game/force_inline.h"
 #include "game/shop.h"
@@ -77,8 +78,6 @@
 
 extern "C" {
 extern const char *g_ShopShar32x3214Part;
-extern int g_ShopBgParts[3];
-extern int g_ShopMenuFontParts[3];
 extern const char *g_ShopItemListShopTtl01Part;
 extern const char *g_ShopItemListShopCgr03Part;
 extern const char *g_ShopEquipListShopTtl01Part;
@@ -932,8 +931,9 @@ void Shop_ApplyTransaction(ShopSlot *slot)
 
 struct SurfB {
     char p[0x44];
-    virtual ~SurfB();
-    virtual void Draw();
+    VTABLE
+    VIRTUAL_DTOR(SurfB);
+    VIRTUAL(2, void, Draw, (), (void *), (self));
 };
 
 struct Surf : SurfB {
@@ -1165,7 +1165,7 @@ static inline void LeaveTopMenu(Shop *shop)
 void Shop_UpdateTopMenu(Shop *shop)
 {
     switch (shop->state.phase) {
-    case 0:
+    case 0: {
         Layout_SetPartNamed(&shop->layout, g_ShopShopCgr02Part, 0x130001C);
         Layout_ClearFlags(&shop->layout, g_LayoutHidden);
         Layout_SetFlags(&shop->listLayout, g_LayoutHidden);
@@ -1189,6 +1189,7 @@ void Shop_UpdateTopMenu(Shop *shop)
         shop->cursorPart = g_ShopSharCsr00Part;
         Layout_SetPartOffsetNamed(&shop->layout, shop->cursorPart, (const Vec2 *)&pos);
         break;
+    }
     case 1:
         if (Layout_GetFrame(&shop->layout) == 11)
             Shop_SelectNext(shop);
@@ -1264,7 +1265,7 @@ inline void Leave(Shop *shop, int m)
 void Shop_UpdateCategoryMenu(Shop *shop)
 {
     switch (shop->state.phase) {
-    case 0:
+    case 0: {
         ShopParams r = shop->params;
         Layout_SetPartNamed(&shop->layout, g_ShopShopCgr02Part, 0x1300030);
         Layout_SetPartNamed(&shop->layout, g_ShopShopTtl00Part, r.selling == 0 ? 0x130002D : 0x130002E);
@@ -1282,6 +1283,7 @@ void Shop_UpdateCategoryMenu(Shop *shop)
         Layout_SetPartOffsetNamed(&shop->layout, shop->cursorPart, (const Vec2 *)&pos);
         Shop_SetPhase(&shop->state, 1);
         break;
+    }
     case 1: {
         int m = Layout_GetFrame(&shop->layout);
         int motion = shop->layout.motion;
@@ -1609,7 +1611,7 @@ void Shop_UpdateItemList(Shop *shop)
     case 7:
         WaitForItemListMotion(shop);
         break;
-    case 8:
+    case 8: {
         shop->itemListReady = 1;
         PopupDialog_SetNoPause(&shop->dialog, 0);
         PopupDialog_SetLayer(&shop->dialog, 1);
@@ -1618,18 +1620,20 @@ void Shop_UpdateItemList(Shop *shop)
         PopupDialog_SetText(&shop->dialog, (const char *)Chunk_Find(&shop->text, id), 0);
         Shop_SetPhase(&shop->state, 9);
         break;
+    }
     case 9:
         shop->itemListReady = 1;
         if (!shop->dialog.state)
             Shop_SetPhase(&shop->state, 3);
         break;
-    case 10:
+    case 10: {
         Layout_PlayMotion(&shop->listLayout, 1, 1, 0);
         Shop_SetPhase(&shop->state, 11);
         const char *mark = g_ShopSharCsr02Part;
         shop->limitBuzzed = 0;
         shop->cursorPart = mark;
         break;
+    }
     case 11:
         WaitForItemConfirm(shop);
         break;
@@ -3186,7 +3190,7 @@ typedef void (O::*Fn)();
 void Shop_CallState(const void *state, Shop *menu)
 {
     if (*((const Fn *)state))
-        (((O *)menu)->**((const Fn *)state))();
+        CALL_METHOD(((O *)menu), state);
 }
 
 void Shop_SetStateRef(ScreenState *state, const ScreenStateFunc *method, bool force)

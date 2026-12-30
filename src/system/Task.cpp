@@ -1,3 +1,4 @@
+#include "game/dispatch.h"
 #include "game/list_node.h"
 #include "game/mem_funcs.h"
 #include "game/screen_state.h"
@@ -59,11 +60,11 @@ Task *Task_Ctor(Task *task, int owner)
     return task;
 }
 
-void Task_RunAll(void *task, void *slot)
+void Task_RunAll(void *task, int slot)
 {
     int i;
     for (i = 0; i < 8; i++)
-        Task_RunPriority((Task *)task, (int)slot, i);
+        Task_RunPriority((Task *)task, slot, i);
 }
 
 int Task_ReturnFalse(void)
@@ -152,7 +153,8 @@ unsigned char Task_IsEnabled(Task *task)
 
 struct Obj {
     char p[0x44];
-    virtual void v0(int);
+    VTABLE
+    VIRTUAL(1, void, v0, (int flags), (void *, int), (self, flags));
 };
 
 void Task_DeleteChildren(Task *task)

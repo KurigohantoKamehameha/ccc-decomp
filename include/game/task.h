@@ -1,14 +1,16 @@
 #ifndef GAME_TASK_H
 #define GAME_TASK_H
 
+#include "game/dispatch.h"
 #include "game/types.h"
 
 #ifdef __cplusplus
 struct Task {
     char pad0[0x44];
-    virtual ~Task();
-    virtual void Update();
-    virtual void Draw();
+    VTABLE
+    VIRTUAL_DTOR(Task);
+    VIRTUAL(2, void, Update, (), (void *), (self));
+    VIRTUAL(3, void, Draw, (), (void *), (self));
 };
 #define TASK_BEGIN(name) struct name : Task {
 #else

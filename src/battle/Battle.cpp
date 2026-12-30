@@ -1,4 +1,5 @@
 #include "game/battle_effect_paths.h"
+#include "game/dispatch.h"
 #include "game/force_inline.h"
 #include "game/pad.h"
 #include "game/pad_funcs.h"
@@ -523,17 +524,17 @@ void Battle_OnResume(Battle *battle)
 }
 
 struct NewScript : Script {
-    NewScript();
+    ORIGINAL_CTOR(NewScript, (), (void *), (self), Script_Init);
 };
 
 struct Hud {
     char d[0xAF0];
-    Hud();
+    ORIGINAL_CTOR(Hud, (), (void *), (self), BattleHud_Init);
 };
 
 struct X18 {
     char d[0x18];
-    X18();
+    ORIGINAL_CTOR(X18, (), (void *), (self), BattleFade_Ctor);
 };
 
 struct Sub {
@@ -1983,8 +1984,9 @@ void Battle_StartFromField(Actor *actor, Actor *actor2, int side, int kind, int 
 
 struct EventActor {
     char pad00[0x1C04];
-    virtual void Refresh();
-    virtual void Draw();
+    VTABLE
+    VIRTUAL(1, void, Refresh, (), (void *), (self));
+    VIRTUAL(2, void, Draw, (), (void *), (self));
 };
 
 struct DrawCommand {

@@ -1,3 +1,4 @@
+#include "game/dispatch.h"
 #include "game/gfx_funcs.h"
 #include "game/libc_funcs.h"
 #include "game/mem_funcs.h"
@@ -29,7 +30,7 @@ bool Number_Create(void)
 
 struct Number {
     char data;
-    ~Number();
+    ORIGINAL_DTOR(Number, Number_Dtor, 3);
 };
 
 inline Number *Number_Get(void)

@@ -166,13 +166,14 @@ void GameOverMenu_UpdateMain(GameOver *gameOver)
             Play(2, true);
         break;
     }
-    case 20:
+    case 20: {
         gameOver->step = 0x15;
         gameOver->mob->flags &= ~MOB_LOOPS;
         Mob_Play(gameOver->mob, -1, 1, 0);
         int length = Mob_GetLength(gameOver->mob);
         Sound_StopVoice(g_Sound, 0, length);
         break;
+    }
     case 21:
         if (gameOver->mob->flags & MOB_ENDED)
             gameOver->flags |= 1;

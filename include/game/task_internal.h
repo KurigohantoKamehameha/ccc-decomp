@@ -2,6 +2,7 @@
 #define GAME_TASK_INTERNAL_H
 
 #include "game/bool.h"
+#include "game/dispatch.h"
 #include "game/mem_funcs.h"
 #include "game/stl.h"
 
@@ -35,13 +36,16 @@ struct Task {
 // Task as a class: the vtable pointer follows the data.
 struct TaskObject {
     char data[0x44];
-    virtual ~TaskObject();
-    virtual void Update();
-    virtual void Draw();
-    virtual void OnEvent(int event);
-    virtual void SendEvent(int event);
+    VTABLE
+    VIRTUAL_DTOR(TaskObject);
+    VIRTUAL(2, void, Update, (), (void *), (self));
+    VIRTUAL(3, void, Draw, (), (void *), (self));
+    VIRTUAL(4, void, OnEvent, (int event), (void *, int), (self, event));
+    VIRTUAL(5, void, SendEvent, (int event), (void *, int), (self, event));
 
+#ifndef CCC_PORT
     static inline void operator delete(void *task) { Mem_Free(task); }
+#endif
 };
 
 #endif

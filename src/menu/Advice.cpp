@@ -1,3 +1,4 @@
+#include "game/dispatch.h"
 #include "game/mob.h"
 #include "game/advice.h"
 #include "game/advice_funcs.h"
@@ -208,7 +209,7 @@ typedef void (O::*Fn)();
 void Advice_CallState(const Advice *state, Advice *owner)
 {
     if (*((const Fn *)state))
-        (((O *)owner)->**((const Fn *)state))();
+        CALL_METHOD(((O *)owner), state);
 }
 
 void Advice_SetStateRef(ScreenState *state, const ScreenStateFunc *method, bool force)

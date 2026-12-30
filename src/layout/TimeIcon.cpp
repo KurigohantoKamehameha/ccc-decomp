@@ -1,3 +1,4 @@
+#include "game/dispatch.h"
 #include "game/time_icon.h"
 #include "game/array_funcs.h"
 #include "game/asset_selection.h"
@@ -73,8 +74,9 @@ struct Surf0 {
     char p[0x10];
     int color;
     char q[0x20];
-    virtual void v0();
-    virtual void v1();
+    VTABLE
+    VIRTUAL(1, void, v0, (), (void *), (self));
+    VIRTUAL(2, void, v1, (), (void *), (self));
 };
 
 struct Surf : Surf0 {};

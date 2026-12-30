@@ -4,7 +4,6 @@
 #include "game/vfpu_funcs.h"
 
 extern "C" {
-void memcpy_fast(void *, const void *, unsigned int);
 }
 
 void Mat4_InverseTransform(Mat44 *dst, const Mat44 *src)
@@ -184,7 +183,7 @@ void Mat4_Identity(Mat4 *matrix)
 float *Mat4_TransformPoint(float *out, const float *in, const float *matrix)
 {
     float point[3];
-    memcpy_fast(point, in, 0xC);
+    sceVfpuMemcpy((unsigned int *)point, (const unsigned int *)in, 0xC);
     out[0] = matrix[0] * point[0] + matrix[4] * point[1] + matrix[8] * point[2] + matrix[12];
     out[1] = matrix[1] * point[0] + matrix[5] * point[1] + matrix[9] * point[2] + matrix[13];
     out[2] = matrix[2] * point[0] + matrix[6] * point[1] + matrix[10] * point[2] + matrix[14];
@@ -194,7 +193,7 @@ float *Mat4_TransformPoint(float *out, const float *in, const float *matrix)
 float *Mat4_TransformDir(float *out, const float *in, const float *matrix)
 {
     float dir[3];
-    memcpy_fast(dir, in, 0xC);
+    sceVfpuMemcpy((unsigned int *)dir, (const unsigned int *)in, 0xC);
     out[0] = matrix[0] * dir[0] + matrix[4] * dir[1] + matrix[8] * dir[2];
     out[1] = matrix[1] * dir[0] + matrix[5] * dir[1] + matrix[9] * dir[2];
     out[2] = matrix[2] * dir[0] + matrix[6] * dir[1] + matrix[10] * dir[2];

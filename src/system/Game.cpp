@@ -305,8 +305,6 @@ void Game_InitSystem(void)
     GameFlow_Init();
 }
 
-void Task_RunAll(void *, int);
-
 void Game_Frame(void)
 {
     Frame_Begin();

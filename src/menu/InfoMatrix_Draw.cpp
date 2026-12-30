@@ -1,3 +1,4 @@
+#include "game/dispatch.h"
 #include "game/force_inline.h"
 #include "game/screen_state.h"
 #include "game/layout.h"
@@ -30,8 +31,9 @@ struct Color {
 
 struct Base {
     char p[0x44];
-    virtual void v0();
-    virtual void v1();
+    VTABLE
+    VIRTUAL(1, void, v0, (), (void *), (self));
+    VIRTUAL(2, void, v1, (), (void *), (self));
 };
 
 struct Surf : Base {

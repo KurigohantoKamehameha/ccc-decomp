@@ -1,3 +1,4 @@
+#include "game/dispatch.h"
 #include "game/layout_part_pos.h"
 #include "game/svt_select.h"
 #include "game/chara_ids.h"
@@ -224,7 +225,7 @@ inline void ChooseServant(int servantId)
 void SvtSelect_UpdateMain(SvtSelect *svtSelect)
 {
     switch (svtSelect->state.phase) {
-    case 0:
+    case 0: {
         int oldCursor = svtSelect->params.cursor;
         SvtSelectParams params;
         params.cursor = oldCursor;
@@ -284,6 +285,7 @@ void SvtSelect_UpdateMain(SvtSelect *svtSelect)
             }
         }
         break;
+    }
     case 1:
         int result = svtSelect->dialog.state;
         if (result == 3) {
@@ -328,7 +330,7 @@ typedef void (O::*Fn)();
 void SvtSelect_CallState(const SvtSelect *state, SvtSelect *owner)
 {
     if (*((const Fn *)state))
-        (((O *)owner)->**((const Fn *)state))();
+        CALL_METHOD(((O *)owner), state);
 }
 
 void SvtSelect_SetStateRef(ScreenState *state, const ScreenStateFunc *method, bool force)
@@ -393,7 +395,7 @@ void SvtSelect_UpdateClose(SvtSelect *svtSelect)
 {
     T rewards;
     switch (svtSelect->state.phase) {
-    case 0:
+    case 0: {
         int servantId = -1;
         int *cursor = &svtSelect->params.cursor;
         switch (*cursor) {
@@ -462,6 +464,7 @@ void SvtSelect_UpdateClose(SvtSelect *svtSelect)
             SvtSelect_SetState(&svtSelect->state, SvtSelect_UpdateMain_method, 0);
         }
         break;
+    }
     case 1:
         H held(svtSelect);
         int isMotionStop = Layout_IsMotionStop(&held.p->layout);

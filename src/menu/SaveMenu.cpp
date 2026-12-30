@@ -1,3 +1,4 @@
+#include "game/dispatch.h"
 #include "game/force_inline.h"
 #include "game/save_menu.h"
 #include "game/byte_flag.h"
@@ -711,13 +712,14 @@ void SaveMenu_UpdateTwoEntryMain(SaveMenu *saveMenu)
         SaveMenuParams params = saveMenu->params;
         if (MenuInput_IsCirclePressed(-1)) {
             switch (params.cursor) {
-            case 1:
+            case 1: {
                 int cancelMotion = SaveMenu_GetDecideMotion(saveMenu);
                 Layout_PlayMotion(&saveMenu->layout, cancelMotion, 1, 0);
                 SaveMenu_SetPhase(&saveMenu->state, 4);
                 SaveDialogTask_Request(g_SystemDialog->saveDialog, 2);
                 Se_Play(SE_CONFIRM);
                 break;
+            }
             case 0: {
                 SaveMenu_SetPhase(&saveMenu->state, 2);
                 int mode = saveMenu->mode;
@@ -818,7 +820,7 @@ typedef void (O::*Fn)();
 void SaveMenu_CallState(const void *state, SaveMenu *saveMenu)
 {
     if (*((const Fn *)state))
-        (((O *)saveMenu)->**((const Fn *)state))();
+        CALL_METHOD(((O *)saveMenu), state);
 }
 
 void SaveMenu_SetStateRef(ScreenState *state, const ScreenStateFunc *method, bool force)

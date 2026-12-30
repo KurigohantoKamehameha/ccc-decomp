@@ -1,3 +1,4 @@
+#include "game/dispatch.h"
 #include "game/force_inline.h"
 #include "game/battle_param.h"
 #include "game/battle_unit.h"
@@ -235,7 +236,7 @@ inline void *operator new(unsigned int size)
 
 struct X {
     int a[4];
-    X();
+    ORIGINAL_CTOR(X, (), (void *), (self), BattleProp_Ctor);
 };
 
 int BattleUnit_LoadPropPair(BattleUnit *unit, int modelFile, int motionFile)
@@ -2247,7 +2248,8 @@ struct Base {
     char p3F4[0x140];
     unsigned char alpha;
     char p535[0x16CF];
-    virtual void Tick();
+    VTABLE
+    VIRTUAL(1, void, Tick, (), (void *), (self));
 };
 
 struct __attribute__((aligned(16))) V4 {
@@ -2307,11 +2309,12 @@ void BattleUnit_Update(BattleUnit *unit)
                 else if (unit->fadeFlags & UNIT_FADES_OUT)
                     alpha = Lerp(1.0f, 0.0f, progress);
                 switch (unit->fadeKind) {
-                case 0:
+                case 0: {
                     Model *model = &unit->actor->model;
                     model->alpha = (int)(alpha * 255.0f);
                     model->flags |= MODEL_ALPHA_SET;
                     break;
+                }
                 case 1:
                     unsigned char materialAlpha = (int)(alpha * 255.0f);
                     switch (unit->kind) {
@@ -2417,7 +2420,11 @@ void BattleUnit_Dtor(BattleUnit *unit, int f)
         DestroyList<List_ClearNoFail_0899FE38>(&unit->patterns);
     DestroyList<List_ClearNoFail_0899EFF8>(&unit->pendingEntries);
     if (f & 1)
+#ifndef CCC_PORT
         delete unit;
+#else
+        Mem_Free(unit);
+#endif
 }
 
 void BattleUnit_Release(BattleUnit *unit)

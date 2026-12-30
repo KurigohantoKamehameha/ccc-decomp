@@ -31,6 +31,7 @@ The numbers behind both pictures are in [docs/PROGRESS.md](docs/PROGRESS.md).
 | [Engine](docs/ENGINE.md) | How the game is put together |
 | [Modules](docs/MODULES.md) | Which address range is which subsystem |
 | [Platform](docs/PLATFORM.md) | What a native port has to replace |
+| [Port](port/README.md) | The port: how it is built, its layers, and how to add a platform |
 | [Notes](docs/NOTES.md) | Findings, session by session |
 
 ## Good to know

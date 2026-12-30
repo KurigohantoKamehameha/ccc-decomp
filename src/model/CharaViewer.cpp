@@ -2,6 +2,7 @@
 #include "game/actor_funcs.h"
 #include "game/chara_viewer_funcs.h"
 #include "game/chara_viewer_globals.h"
+#include "game/dispatch.h"
 #include "game/mem_funcs.h"
 #include "game/menu_input_funcs.h"
 #include "game/psp_funcs.h"
@@ -48,7 +49,8 @@ void CharaViewer_SetActive(CharaViewer *charaViewer, unsigned char active)
 
 struct ViewerActor {
     char pad[0x1C04];
-    virtual void Refresh();
+    VTABLE
+    VIRTUAL(1, void, Refresh, (), (void *), (self));
 };
 
 void CharaViewer_Update(CharaViewer *charaViewer)
@@ -73,8 +75,9 @@ struct DrawViewerActor {
     char pad00[0x430];
     Mat44A matrix;
     char pad470[0x1794];
-    virtual void v0();
-    virtual void v1();
+    VTABLE
+    VIRTUAL(1, void, v0, (), (void *), (self));
+    VIRTUAL(2, void, v1, (), (void *), (self));
 };
 
 void CharaViewer_Draw(CharaViewer *charaViewer)

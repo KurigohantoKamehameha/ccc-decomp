@@ -1,3 +1,4 @@
+#include "game/dispatch.h"
 #include "game/sg_dir.h"
 #include "game/array_funcs.h"
 #include "game/file_buf_funcs.h"
@@ -219,7 +220,7 @@ typedef void (O::*Fn)();
 void SgDir_CallState(const SgDir *state, SgDir *owner)
 {
     if (*((const Fn *)state))
-        (((O *)owner)->**((const Fn *)state))();
+        CALL_METHOD(((O *)owner), state);
 }
 
 void SgDir_SetStateRef(ScreenState *state, const ScreenStateFunc *method, bool force)

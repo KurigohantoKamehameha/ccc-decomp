@@ -1,3 +1,4 @@
+#include "game/dispatch.h"
 #include "game/staff_roll.h"
 #include "game/effect_funcs.h"
 #include "game/effect_system_funcs.h"
@@ -266,7 +267,7 @@ typedef void (O::*Fn)();
 void StaffRoll_CallState(const void *state, void *staffRoll)
 {
     if (*((const Fn *)state))
-        (((O *)staffRoll)->**((const Fn *)state))();
+        CALL_METHOD(((O *)staffRoll), state);
 }
 
 void StaffRoll_SetStateRef(ScreenState *state, const ScreenStateFunc *method, bool force)

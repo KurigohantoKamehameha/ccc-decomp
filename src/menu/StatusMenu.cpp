@@ -1,3 +1,4 @@
+#include "game/dispatch.h"
 #include "game/layout_part_pos.h"
 #include "game/status_menu.h"
 #include "game/array_funcs.h"
@@ -365,11 +366,12 @@ extern PartFlag g_StatusMenuPartImages[18];
 void StatusMenu_UpdateOpen(StatusMenu *menu)
 {
     switch (menu->state.phase) {
-    case 0:
+    case 0: {
         unsigned char *isStarted = &menu->params.started.v;
         if (*isStarted == 1)
             StatusMenu_SetPhase(&menu->state, 1);
         break;
+    }
     case 1: {
         Layout *layout = &menu->layout;
         Layout_Setup(layout, 0x407, 0x407, 0x136, 1, 1);
@@ -1030,7 +1032,7 @@ typedef void (StatusMenu::*Fn)();
 void StatusMenu_CallState(const void *state, StatusMenu *statusMenu)
 {
     if (*((const Fn *)state))
-        (statusMenu->**((const Fn *)state))();
+        CALL_METHOD(statusMenu, state);
 }
 
 void StatusMenu_SetStateRef(ScreenState *state, const ScreenStateFunc *method, bool force)

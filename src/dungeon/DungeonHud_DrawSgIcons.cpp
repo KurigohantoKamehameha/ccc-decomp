@@ -1,3 +1,4 @@
+#include "game/dispatch.h"
 #include "game/sg_list_funcs.h"
 #include "game/asset_selection.h"
 #include "game/vec_copy.h"
@@ -14,8 +15,9 @@ struct Surf {
     int f24, f28;
     char q[0x10];
     int f3C, f40;
-    virtual void v0();
-    virtual void v1();
+    VTABLE
+    VIRTUAL(1, void, v0, (), (void *), (self));
+    VIRTUAL(2, void, v1, (), (void *), (self));
 
     void SetPos(const Pos2W &p) { pos = p; }
 

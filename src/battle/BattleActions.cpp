@@ -2545,7 +2545,7 @@ bool Battle_CanUseHougu(int i)
                 else
                     canUse = ((int)unit->uses > 8 && !busy && idle) ? !locked : 0;
                 break;
-            case CHARA_GILGAMESH:
+            case CHARA_GILGAMESH: {
                 bool usable = idle;
                 if (enemy->kind != 0x97) {
                     int low =
@@ -2556,6 +2556,7 @@ bool Battle_CanUseHougu(int i)
                 }
                 canUse = usable;
                 break;
+            }
             case CHARA_ELIZABETH_PARTNER: {
                 int low = Chara_GetHpPercent(unit->actor) <= 50.0f;
                 canUse = low & !busy & (idle != 0);

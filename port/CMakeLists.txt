@@ -1,0 +1,94 @@
+cmake_minimum_required(VERSION 3.20)
+project(fate_extra_ccc_port C CXX ASM)
+
+get_filename_component(CCC_ROOT ${CMAKE_CURRENT_SOURCE_DIR}/.. ABSOLUTE)
+set(CCC_PLATFORM null CACHE STRING "Folder in port/platform to build with")
+set(CCC_EXECUTABLE ${CCC_ROOT}/bin/jp_dump.bin CACHE FILEPATH "Your own decrypted Japanese executable")
+option(CCC_LINK "Link the program (off: only compile, which needs no 32-bit system libraries)" ON)
+find_package(Python3 REQUIRED COMPONENTS Interpreter)
+
+if(NOT CMAKE_SIZEOF_VOID_P EQUAL 4)
+    message(FATAL_ERROR "The game code still keeps pointers in int, so the target has to be 32-bit. "
+                        "Use a preset (cmake --list-presets) or a file in port/cmake.")
+endif()
+
+set(GEN ${CMAKE_CURRENT_BINARY_DIR}/generated)
+file(MAKE_DIRECTORY ${GEN})
+
+# The game's own code, plus the graphics, file and sound libraries it came with. The C library is the platform's.
+set(GAME_FOLDERS actor battle chara dungeon effect event field gfx layout math menu model script sound system)
+set(GAME_SOURCES)
+foreach(folder ${GAME_FOLDERS} gu cri libs)
+    file(GLOB found CONFIGURE_DEPENDS ${CCC_ROOT}/src/${folder}/*.c ${CCC_ROOT}/src/${folder}/*.cpp)
+    list(APPEND GAME_SOURCES ${found})
+endforeach()
+list(FILTER GAME_SOURCES EXCLUDE REGEX "/(guSetMatrix_internal|sceGuBoneMatrix)\\.c$")
+
+# The C++ runtime of the original compiler: arrays with its own header, which other game code reads.
+file(GLOB RUNTIME_SOURCES CONFIGURE_DEPENDS ${CCC_ROOT}/src/libc/__vec_*.cpp ${CCC_ROOT}/src/libc/__0F[RU]*.c
+    ${CCC_ROOT}/src/libc/__0FKfree*.c ${CCC_ROOT}/src/libc/EhStack_*.cpp ${CCC_ROOT}/src/libc/func_0898[48]*.cpp
+    ${CCC_ROOT}/src/libc/__record_needed_destruction.c)
+list(FILTER RUNTIME_SOURCES EXCLUDE REGEX "/func_(08988028|08988230)\\.cpp$")
+list(APPEND GAME_SOURCES ${RUNTIME_SOURCES} ${CCC_ROOT}/src/libc/func_08987B04.c ${CCC_ROOT}/src/libc/func_08987D10.c
+    ${CCC_ROOT}/src/libc/func_08987BA8.c)
+
+# Code written for the PSP's vector unit is translated.
+file(GLOB VFPU_SOURCES CONFIGURE_DEPENDS ${CCC_ROOT}/src/vfpu/*.c ${CCC_ROOT}/src/vfpu/*.cpp)
+list(FILTER VFPU_SOURCES EXCLUDE REGEX "/(Crt_.*|__.*|sceVfpuMem.*|Vfpu_Vec2(Add|Sub|Scale))\\.c$")
+foreach(source ${VFPU_SOURCES})
+    get_filename_component(name ${source} NAME)
+    add_custom_command(OUTPUT ${GEN}/${name}
+        COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tools/gen_vfpu.py ${source} ${GEN}/${name}
+        DEPENDS ${source} tools/gen_vfpu.py VERBATIM)
+    list(APPEND GAME_SOURCES ${GEN}/${name})
+endforeach()
+
+set(DATA_FLAGS)
+if(WIN32 OR APPLE)
+    set(DATA_FLAGS --underscore)
+endif()
+add_custom_command(OUTPUT ${GEN}/data.s
+    COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tools/gen_data.py ${CCC_EXECUTABLE} ${GEN}/data.s ${DATA_FLAGS}
+    DEPENDS ${CCC_EXECUTABLE} ${CCC_ROOT}/symbols/symbol_addrs.txt ${CCC_ROOT}/symbols/matches.tsv tools/gen_data.py VERBATIM)
+
+add_library(ccc_game OBJECT ${GAME_SOURCES} ${GEN}/data.s compat/gu_matrix.c compat/libc.c compat/vector.cpp)
+target_include_directories(ccc_game PRIVATE ${CCC_ROOT}/include compat)
+set_target_properties(ccc_game PROPERTIES C_STANDARD 11 CXX_STANDARD 98 CXX_EXTENSIONS ON C_EXTENSIONS ON
+    POSITION_INDEPENDENT_CODE OFF)
+target_compile_options(ccc_game PRIVATE
+    $<$<COMPILE_LANGUAGE:C,CXX>:-include ${CMAKE_CURRENT_SOURCE_DIR}/compat/compat.h>
+    # The original compilers accepted all of this. Overlapping views of one object and padding are part of the code.
+    $<$<COMPILE_LANGUAGE:C,CXX>:-fpermissive -w -fno-strict-aliasing -fwrapv -fno-pic -ffp-contract=off>
+    $<$<COMPILE_LANGUAGE:C,CXX>:-fno-delete-null-pointer-checks -fno-builtin -fsigned-char -fno-stack-protector>
+    # Variables a C file defines without a value share their storage with the game data.
+    $<$<COMPILE_LANGUAGE:C>:-fcommon>
+    # `new` may return null in this game, and the code after it expects that.
+    $<$<COMPILE_LANGUAGE:CXX>:-fcheck-new>
+    # Files have private classes and inline helpers with the same name. Without this the linker would keep only one of them.
+    $<$<COMPILE_LANGUAGE:CXX>:-fno-weak>
+    $<$<COMPILE_LANGUAGE:CXX>:-fno-exceptions -fno-rtti -fno-threadsafe-statics>)
+
+# The PSP's system calls. Whatever port/psp does not define yet gets a stand-in that logs its name.
+file(GLOB PSP_SOURCES CONFIGURE_DEPENDS psp/*.c psp/*.cpp)
+add_custom_command(OUTPUT ${GEN}/missing_calls.c
+    COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tools/gen_missing.py ${GEN}/missing_calls.c ${PSP_SOURCES}
+    DEPENDS ${PSP_SOURCES} psp/imports.txt tools/gen_missing.py VERBATIM)
+add_library(ccc_missing OBJECT ${GEN}/missing_calls.c)
+target_include_directories(ccc_missing PRIVATE psp)
+
+add_custom_target(report
+    COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tools/report.py --nm ${CMAKE_NM}
+            $<TARGET_OBJECTS:ccc_game> $<TARGET_OBJECTS:ccc_missing>
+    COMMAND_EXPAND_LISTS VERBATIM DEPENDS ccc_game ccc_missing)
+
+if(CCC_LINK)
+    if(NOT EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/platform/${CCC_PLATFORM}/CMakeLists.txt)
+        message(FATAL_ERROR "There is no platform '${CCC_PLATFORM}' in port/platform")
+    endif()
+    add_library(ccc_psp OBJECT ${PSP_SOURCES})
+    add_library(ccc_platform STATIC)
+    add_subdirectory(platform/${CCC_PLATFORM})
+    add_executable(ccc main.c $<TARGET_OBJECTS:ccc_game> $<TARGET_OBJECTS:ccc_missing> $<TARGET_OBJECTS:ccc_psp>)
+    target_link_libraries(ccc PRIVATE ccc_platform)
+    set_target_properties(ccc PROPERTIES LINKER_LANGUAGE CXX)
+endif()
