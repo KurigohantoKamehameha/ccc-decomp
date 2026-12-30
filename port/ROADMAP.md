@@ -122,5 +122,11 @@ RetroAchievements has [rules for recompilations and decompilations](https://docs
   set cannot simply be copied for players without an account: that needs their permission and that of its authors, or a set of our own.
 - The set reads the PSP's memory by address. The port answers those reads with its own variables: `symbols/` has the original address of each,
   and the heap needs a translation of its own.
-- The game is recognised by a hash of `PARAM.SFO` and `EBOOT.BIN` of the player's own disc, so the installer has to work it out. To check
-  first: whether the set accepts the Japanese original.
+- The game is recognised by the MD5 of `PARAM.SFO` followed by `EBOOT.BIN`, both as they are on the player's own disc, so the installer has
+  to work it out. The set accepts two versions, and the original Japanese disc is not one of them. It has to be added on their side:
+
+| Version | Hash | In the set |
+|---|---|---|
+| English patch v1.0 | `ac9f138b450a32db802abcc1f135265a` | yes |
+| Japanese, PlayStation Store | `e51ae343bc32cfe2b7ff2a0857cc1083` | yes |
+| Japanese, disc | `429ad8ef6f592f365dab508551701405` | no |
