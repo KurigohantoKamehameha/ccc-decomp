@@ -1,8 +1,8 @@
-// Files: disc0: is the disc image, ms0: (the memory stick) is the save folder.
+// Files: disc0: is the folder with the installed data, ms0: (the memory stick) is the save folder.
 #include "../platform/platform.h"
-#include "disc.h"
 #include "kernel.h"
 
+#include <ctype.h>
 #include <string.h>
 
 #define MAX_FILES 32
@@ -12,15 +12,12 @@
 #define ERROR_BAD_HANDLE ((int)0x80010009)
 #define ERROR_TOO_MANY ((int)0x80010018)
 #define OPEN_WRITE 2
-#define IOCTL_SET_KEY 0x04100001
 #define DEVCTL_REGISTER_STICK_CALLBACK 0x02415821
 #define STICK_INSERTED 1
 #define DRIVE_READY 0x32
 
 typedef struct File {
     int used;
-    int onDisc;
-    int64_t start;
     int64_t size;
     int64_t position;
     PlatformFile *file;
@@ -34,10 +31,9 @@ static File *GetFile(int handle)
     return index >= 0 && index < MAX_FILES && s_Files[index].used ? &s_Files[index] : 0;
 }
 
-static const char *SkipDevice(const char *path, int *onDisc)
+static const char *SkipDevice(const char *path)
 {
     const char *colon = strchr(path, ':');
-    *onDisc = !strncmp(path, "disc0:", 6) || !strncmp(path, "umd", 3);
     path = colon ? colon + 1 : path;
     while (*path == '/')
         path++;
@@ -46,11 +42,18 @@ static const char *SkipDevice(const char *path, int *onDisc)
 
 static int OpenFile(File *file, const char *path, int forWriting)
 {
+    const int isOnDisc = !strncmp(path, "disc0:", 6);
+    char name[256];
+    int i;
     memset(file, 0, sizeof(*file));
-    path = SkipDevice(path, &file->onDisc);
-    if (file->onDisc)
-        return Disc_Find(path, &file->start, &file->size);
-    file->file = Platform_Open(PLATFORM_FOLDER_SAVE, path, forWriting);
+    path = SkipDevice(path);
+    // A disc does not care about upper and lower case, but some systems do. The installed files are in upper case.
+    for (i = 0; path[i] && i < (int)sizeof(name) - 1; i++)
+        name[i] = isOnDisc ? toupper((unsigned char)path[i]) : path[i];
+    name[i] = 0;
+    if (isOnDisc && forWriting)
+        return 0;
+    file->file = Platform_Open(isOnDisc ? PLATFORM_FOLDER_DATA : PLATFORM_FOLDER_SAVE, name, forWriting);
     if (!file->file)
         return 0;
     file->size = Platform_GetSize(file->file);
@@ -76,8 +79,7 @@ int sceIoClose(int handle)
     File *file = GetFile(handle);
     if (!file)
         return ERROR_BAD_HANDLE;
-    if (file->file)
-        Platform_Close(file->file);
+    Platform_Close(file->file);
     file->used = 0;
     return 0;
 }
@@ -105,10 +107,7 @@ int sceIoRead(int handle, void *to, unsigned int size)
         return 0;
     if (size > file->size - file->position)
         size = (unsigned int)(file->size - file->position);
-    if (file->onDisc)
-        done = Disc_Read(file->start + file->position, to, size);
-    else
-        done = Platform_ReadAt(file->file, file->position, to, size);
+    done = Platform_ReadAt(file->file, file->position, to, size);
     if (done > 0)
         file->position += done;
     return done;
@@ -122,7 +121,7 @@ int sceIoWrite(int handle, const void *from, unsigned int size)
         Kernel_Log("%.*s", (int)size, (const char *)from);
         return size;
     }
-    if (!file || !file->file)
+    if (!file)
         return ERROR_BAD_HANDLE;
     done = Platform_Write(file->file, from, size);
     if (done > 0)
@@ -148,25 +147,19 @@ int sceIoGetstat(const char *path, FileStatus *status)
     status->mode = 0x21FF;
     status->attributes = 0x20;
     status->size = file.size;
-    status->extra[0] = (unsigned int)(file.start / 2048);
-    if (file.file)
-        Platform_Close(file.file);
+    Platform_Close(file.file);
     return 0;
 }
 
+// The game only gives the key of its archive this way, which the installed copy does not need.
 int sceIoIoctl(int handle, unsigned int command, void *in, int inSize, void *out, int outSize)
 {
-    File *file = GetFile(handle);
-    char magic[4];
+    (void)command;
     (void)in;
     (void)inSize;
     (void)out;
     (void)outSize;
-    if (!file)
-        return ERROR_BAD_HANDLE;
-    if (command == IOCTL_SET_KEY && file->onDisc && Disc_Read(file->start, magic, 4) == 4 && !memcmp(magic, "\0PGD", 4))
-        Platform_Fatal("GAME.DNS on this disc image is encrypted. The port needs an image where it is not.");
-    return 0;
+    return GetFile(handle) ? 0 : ERROR_BAD_HANDLE;
 }
 
 int sceIoDevctl(const char *device, unsigned int command, void *in, int inSize, void *out, int outSize)

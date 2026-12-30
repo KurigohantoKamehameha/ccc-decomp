@@ -1,8 +1,7 @@
-// Reads files straight from the player's disc image (ISO 9660).
+// Finds and reads files on the player's disc image (ISO 9660).
 #include "disc.h"
 
 #include "../platform/platform.h"
-#include "kernel.h"
 
 #include <ctype.h>
 #include <string.h>
@@ -27,8 +26,19 @@ static uint32_t GetWord(const unsigned char *p)
 int Disc_Open(const char *path)
 {
     unsigned char id[6];
-    s_Image = Platform_Open(PLATFORM_FOLDER_DATA, path, 0);
-    return s_Image && Disc_Read(VOLUME_SECTOR * SECTOR, id, sizeof(id)) == sizeof(id) && !memcmp(id + 1, "CD001", 5);
+    s_Image = Platform_Open(PLATFORM_FOLDER_NONE, path, 0);
+    if (!s_Image)
+        return 0;
+    if (Disc_Read(VOLUME_SECTOR * SECTOR, id, sizeof(id)) == sizeof(id) && !memcmp(id + 1, "CD001", 5))
+        return 1;
+    Disc_Close();
+    return 0;
+}
+
+void Disc_Close(void)
+{
+    Platform_Close(s_Image);
+    s_Image = 0;
 }
 
 int Disc_Read(int64_t offset, void *to, int size)

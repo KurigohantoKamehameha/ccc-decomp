@@ -1,6 +1,8 @@
+#include "install/install.h"
 #include "platform/platform.h"
 #include "psp/kernel.h"
 
+#include <stdio.h>
 #include <string.h>
 
 int Game_Main(int argc, void *argv);
@@ -9,23 +11,49 @@ int Game_Main(int argc, void *argv);
 #define MAIN_PRIORITY 0x20
 #define MAIN_STACK 0x40000
 
+// Asks until the data is there. An image given at the start is always installed, so that one can be replaced by another.
+static int Install(const char *image)
+{
+    char chosen[1024];
+    char text[512];
+    const char *problem = 0;
+    while (image || !Install_IsComplete()) {
+        if (!image) {
+            snprintf(text, sizeof(text),
+                "%s%sThe game's data is not installed yet. Please choose your own disc image (.iso) of Fate/Extra CCC. About 1 GB is "
+                "copied into the data folder next to the program. After that the image is not needed any more.",
+                problem ? problem : "", problem ? "\n\n" : "");
+            if (!Platform_AskForFile(text, chosen, sizeof(chosen)))
+                return 0;
+            image = chosen;
+        }
+        problem = Install_Run(image);
+        if (problem)
+            Platform_Log(problem);
+        image = 0;
+    }
+    return 1;
+}
+
 int Port_Main(int argc, char **argv)
 {
-    const char *disc = "game.iso";
+    const char *image = 0;
     int i;
     // First of all, before graphics drivers settle in the places the game needs.
     Kernel_InitMemory();
     if (!Platform_Init(argc, argv))
         return 1;
     for (i = 1; i + 1 < argc; i++) {
-        if (!strcmp(argv[i], "--disc"))
-            disc = argv[i + 1];
+        if (!strcmp(argv[i], "--install"))
+            image = argv[i + 1];
     }
     // A disc image dropped on the program arrives as its only argument.
     if (argc == 2)
-        disc = argv[1];
-    if (!Disc_Open(disc))
-        Platform_Fatal("No disc image. Start with --disc and the path of your own copy of the game.");
+        image = argv[1];
+    if (!Install(image)) {
+        Platform_Shutdown();
+        return 1;
+    }
     Kernel_Run(Game_Main, MAIN_PRIORITY, MAIN_STACK);
     Kernel_LogThreads();
     Ge_LogTotals();

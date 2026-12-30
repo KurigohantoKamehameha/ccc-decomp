@@ -135,6 +135,72 @@ void Platform_Fatal(const char *text)
     exit(1);
 }
 
+typedef struct FileChoice {
+    SDL_AtomicInt done;
+    char *path;
+    int size;
+} FileChoice;
+
+// May run on another thread, so the path is complete before `done` says so.
+static void SDLCALL TakeFile(void *data, const char *const *files, int filter)
+{
+    FileChoice *choice = data;
+    (void)filter;
+    if (!files)
+        Platform_Log(SDL_GetError());
+    else if (files[0])
+        SDL_strlcpy(choice->path, files[0], choice->size);
+    SDL_SetAtomicInt(&choice->done, 1);
+}
+
+int Platform_AskForFile(const char *text, char *path, int size)
+{
+    static const SDL_DialogFileFilter filters[] = {{"Disc image (*.iso)", "iso"}, {"All files", "*"}};
+    static const SDL_MessageBoxButtonData buttons[] = {{SDL_MESSAGEBOX_BUTTON_ESCAPEKEY_DEFAULT, 0, "Quit"},
+        {SDL_MESSAGEBOX_BUTTON_RETURNKEY_DEFAULT, 1, "Choose image..."}};
+    SDL_MessageBoxData box = {SDL_MESSAGEBOX_INFORMATION, 0, "Fate/Extra CCC", 0, 2, buttons, 0};
+    FileChoice choice = {{0}, path, size};
+    int button = 0;
+    *path = 0;
+    // Nobody is there to answer in an automatic run.
+    if (s_FramesLeft >= 0) {
+        Platform_Log(text);
+        return 0;
+    }
+    box.window = s_Window;
+    box.message = text;
+    if (!SDL_ShowMessageBox(&box, &button) || button != 1)
+        return 0;
+    SDL_ShowOpenFileDialog(TakeFile, &choice, s_Window, filters, 2, 0, 0);
+    while (!SDL_GetAtomicInt(&choice.done)) {
+        SDL_PumpEvents();
+        SDL_Delay(10);
+    }
+    SDL_FlushEvent(SDL_EVENT_QUIT);
+    return *path != 0;
+}
+
+int Platform_ShowProgress(const char *text, int percent)
+{
+    const SDL_FRect frame = {90, 140, 300, 14};
+    const SDL_FRect bar = {92, 142, 296 * percent / 100.0f, 10};
+    SDL_Event event;
+    while (SDL_PollEvent(&event)) {
+        if (event.type == SDL_EVENT_QUIT)
+            return 0;
+    }
+    SDL_SetRenderDrawColor(s_Renderer, 0, 0, 0, 255);
+    SDL_RenderClear(s_Renderer);
+    SDL_SetRenderDrawColor(s_Renderer, 90, 220, 200, 255);
+    SDL_RenderDebugText(s_Renderer, 90, 120, text);
+    SDL_RenderDebugTextFormat(s_Renderer, 362, 120, "%d%%", percent);
+    SDL_RenderRect(s_Renderer, &frame);
+    SDL_RenderFillRect(s_Renderer, &bar);
+    SDL_SetRenderDrawColor(s_Renderer, 0, 0, 0, 255);
+    SDL_RenderPresent(s_Renderer);
+    return 1;
+}
+
 static void SavePicture(void)
 {
     char name[32];

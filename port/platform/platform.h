@@ -27,6 +27,11 @@ void Platform_GetDrawableSize(int *width, int *height);
 int Platform_WantsPicture(void);
 void Platform_Present(const uint32_t *pixels, int width, int height);
 
+// Before the game runs, for installing its data. AskForFile shows the text, lets the player choose a file and returns 0 when
+// they do not want to. ShowProgress returns 0 when they cancel.
+int Platform_AskForFile(const char *text, char *path, int size);
+int Platform_ShowProgress(const char *text, int percent);
+
 // Input, already mapped to PSP buttons (the bits of sceCtrlReadBufferPositive). The stick runs from 0 to 255, centre 128.
 typedef struct PlatformPad {
     uint32_t buttons;
@@ -38,17 +43,22 @@ void Platform_ReadPad(PlatformPad *pad);
 // Sound: signed 16-bit stereo at 44100 Hz. Must not wait; it is called with what the last frame needs.
 void Platform_WriteAudio(const int16_t *samples, int frames);
 
-// Files. Paths use '/' and are relative to the player's game data or save folder. An absolute path is used as it is.
+// Files. Paths use '/' and are relative to the installed game data or the save folder. NONE is for paths the player gives.
 typedef enum PlatformFolder {
     PLATFORM_FOLDER_DATA,
-    PLATFORM_FOLDER_SAVE
+    PLATFORM_FOLDER_SAVE,
+    PLATFORM_FOLDER_NONE
 } PlatformFolder;
 typedef struct PlatformFile PlatformFile;
 PlatformFile *Platform_Open(PlatformFolder folder, const char *path, int forWriting);
 int64_t Platform_GetSize(PlatformFile *file);
 int Platform_ReadAt(PlatformFile *file, int64_t offset, void *to, int size);
 int Platform_Write(PlatformFile *file, const void *from, int size);
-void Platform_Close(PlatformFile *file);
+// Returns 0 when something written before did not reach the disk.
+int Platform_Close(PlatformFile *file);
+// Replaces a file that already has the new name. Like Remove, only for single files.
+int Platform_Rename(PlatformFolder folder, const char *from, const char *to);
+int Platform_Remove(PlatformFolder folder, const char *path);
 
 // Time. Sleep may return early.
 uint64_t Platform_GetMicroseconds(void);

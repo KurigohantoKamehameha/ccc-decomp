@@ -18,10 +18,10 @@ struct PlatformFile {
 static void GetPath(char *out, size_t size, PlatformFolder folder, const char *path)
 {
     const char *root = getenv(folder == PLATFORM_FOLDER_SAVE ? "CCC_SAVE_FOLDER" : "CCC_DATA_FOLDER");
-    if (path[0] == '/')
+    if (folder == PLATFORM_FOLDER_NONE)
         snprintf(out, size, "%s", path);
     else
-        snprintf(out, size, "%s/%s", root ? root : folder == PLATFORM_FOLDER_SAVE ? "save" : ".", path);
+        snprintf(out, size, "%s/%s", root ? root : folder == PLATFORM_FOLDER_SAVE ? "save" : "data", path);
 }
 
 static void MakeFolders(char *path)
@@ -71,10 +71,27 @@ int Platform_Write(PlatformFile *file, const void *from, int size)
     return (int)fwrite(from, 1, size, file->handle);
 }
 
-void Platform_Close(PlatformFile *file)
+int Platform_Close(PlatformFile *file)
 {
-    fclose(file->handle);
+    int isWritten = !fclose(file->handle);
     free(file);
+    return isWritten;
+}
+
+int Platform_Rename(PlatformFolder folder, const char *from, const char *to)
+{
+    char fullFrom[1024];
+    char fullTo[1024];
+    GetPath(fullFrom, sizeof(fullFrom), folder, from);
+    GetPath(fullTo, sizeof(fullTo), folder, to);
+    return !rename(fullFrom, fullTo);
+}
+
+int Platform_Remove(PlatformFolder folder, const char *path)
+{
+    char full[1024];
+    GetPath(full, sizeof(full), folder, path);
+    return !unlink(full);
 }
 
 typedef struct ThreadStart {

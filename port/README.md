@@ -4,7 +4,7 @@ Builds the decompiled game for other machines than the PSP. It compiles the same
 copied. Everything the game shipped with is compiled too, including its graphics, file and sound libraries, so only the PSP's
 system calls have to be replaced.
 
-**State:** on 32-bit Windows and Linux the game starts from the disc image in a window, shows its logos and title screen and can be
+**State:** on 32-bit Windows and Linux the game installs its data from a disc image once and then runs without it in a window, shows its logos and title screen and can be
 played into the prologue. Sound effects work; music and voices are silent. There are no system dialogs, so nothing can be saved.
 
 ## Layers
@@ -13,6 +13,7 @@ played into the prologue. Sound effects work; music and voices are silent. There
 src/                 the game, gu, CRI and sound libraries, shared with the PSP build
 port/compat/         what other compilers lack: vector unit, C++ runtime differences, a few C functions
 port/psp/            the PSP's system calls (kernel, display lists, audio, files, ...), the same for every platform
+port/install/        copies the game's data from a disc image
 port/platform/       what a machine has to provide: window, input, sound output, files, threads (platform.h)
 port/platform/sdl/   Windows and Linux with window, keyboard and gamepad, on SDL3
 port/platform/null/  a platform that does nothing; copy it to start a new one
@@ -39,7 +40,13 @@ cmake --preset linux-x86 && cmake --build --preset linux-x86          # and the 
 cmake --preset windows-x86 && cmake --build --preset windows-x86      # needs MinGW-w64 (i686) and SDL3 for MinGW
 ```
 
-Drop your disc image on `ccc.exe`, or start `ccc --disc game.iso`. Point `SDL3_DIR` at SDL3's `cmake` folder when CMake does not find it.
+Point `SDL3_DIR` at SDL3's `cmake` folder when CMake does not find it.
+
+## Installing the game's data
+
+At its first start the program asks for your own disc image (`.iso`) and copies the three files the game reads, about 1 GB, into `data/` next
+to itself. The image is not needed after that. Dropping an image on the program or `ccc --install game.iso` installs it again. The
+environment variables `CCC_DATA_FOLDER` and `CCC_SAVE_FOLDER` choose other folders.
 
 | Keyboard | PSP |
 |---|---|
@@ -52,8 +59,8 @@ Drop your disc image on `ccc.exe`, or start `ccc --disc game.iso`. Point `SDL3_D
 A gamepad works too. The test build has no window and its own clock, so a run is always the same and as fast as the machine allows:
 
 ```
-build/port/linux-x86-test/ccc --disc game.iso --frames 3000 --pictures 100    # saves every 100th picture as picture-NNNNN.ppm
-build/port/linux-x86-test/ccc --disc game.iso --press 1500:8,1700:2000        # Start at frame 1500, Circle at frame 1700
+build/port/linux-x86-test/ccc --install game.iso --frames 3000 --pictures 100    # saves every 100th picture as picture-NNNNN.ppm
+build/port/linux-x86-test/ccc --press 1500:8,1700:2000        # Start at frame 1500, Circle at frame 1700
 ```
 
 `GAME.DNS` on the image must not be encrypted. The original Japanese disc has it encrypted; the English patch does not.

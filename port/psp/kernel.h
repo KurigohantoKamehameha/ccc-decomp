@@ -67,7 +67,6 @@ int Kernel_IsGameAddress(uint32_t address);
 void Audio_Play(void);
 void Ge_LogTotals(void);
 
-int Disc_Open(const char *path);
 
 void Kernel_Log(const char *format, ...) __attribute__((format(printf, 1, 2)));
 

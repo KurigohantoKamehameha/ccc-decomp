@@ -7,18 +7,17 @@ struct PlatformFile {
     SDL_IOStream *stream;
 };
 
-static int IsAbsolute(const char *path)
-{
-    return path[0] == '/' || path[0] == '\\' || (path[0] && path[1] == ':');
-}
-
+// Both folders lie next to the program, wherever it is started from.
 static void GetPath(char *out, size_t size, PlatformFolder folder, const char *path)
 {
     const char *root = SDL_getenv(folder == PLATFORM_FOLDER_SAVE ? "CCC_SAVE_FOLDER" : "CCC_DATA_FOLDER");
-    if (IsAbsolute(path))
+    const char *base = SDL_GetBasePath();
+    if (folder == PLATFORM_FOLDER_NONE)
         SDL_strlcpy(out, path, size);
+    else if (root)
+        SDL_snprintf(out, size, "%s/%s", root, path);
     else
-        SDL_snprintf(out, size, "%s/%s", root ? root : folder == PLATFORM_FOLDER_SAVE ? "save" : ".", path);
+        SDL_snprintf(out, size, "%s%s/%s", base ? base : "", folder == PLATFORM_FOLDER_SAVE ? "save" : "data", path);
 }
 
 static void MakeParentFolder(const char *path)
@@ -76,10 +75,27 @@ int Platform_Write(PlatformFile *file, const void *from, int size)
     return (int)SDL_WriteIO(file->stream, from, size);
 }
 
-void Platform_Close(PlatformFile *file)
+int Platform_Close(PlatformFile *file)
 {
-    SDL_CloseIO(file->stream);
+    int isWritten = SDL_CloseIO(file->stream);
     SDL_free(file);
+    return isWritten;
+}
+
+int Platform_Rename(PlatformFolder folder, const char *from, const char *to)
+{
+    char fullFrom[1024];
+    char fullTo[1024];
+    GetPath(fullFrom, sizeof(fullFrom), folder, from);
+    GetPath(fullTo, sizeof(fullTo), folder, to);
+    return SDL_RenamePath(fullFrom, fullTo);
+}
+
+int Platform_Remove(PlatformFolder folder, const char *path)
+{
+    char full[1024];
+    GetPath(full, sizeof(full), folder, path);
+    return SDL_RemovePath(full);
 }
 
 typedef struct ThreadStart {

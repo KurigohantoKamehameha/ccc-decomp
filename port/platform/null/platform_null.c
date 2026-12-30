@@ -104,6 +104,22 @@ int Platform_WantsPicture(void)
     return s_PictureStep && (s_PictureCount + DRAWN_BEFORE) % s_PictureStep <= DRAWN_BEFORE;
 }
 
+int Platform_AskForFile(const char *text, char *path, int size)
+{
+    (void)path;
+    (void)size;
+    Platform_Log(text);
+    Platform_Log("Start with --install and the path of the image.");
+    return 0;
+}
+
+int Platform_ShowProgress(const char *text, int percent)
+{
+    (void)text;
+    (void)percent;
+    return 1;
+}
+
 // Saves every so many pictures as picture-NNNNN.ppm in the current folder.
 void Platform_Present(const uint32_t *pixels, int width, int height)
 {
