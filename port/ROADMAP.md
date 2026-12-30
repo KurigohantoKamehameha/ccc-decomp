@@ -84,6 +84,8 @@ Parts of 3 to 6 can be done side by side. PC Settings gets each option when the 
       16:9, the first start asks once: keep 16:9 (recommended) or fill the screen.
 - [ ] 60 and 120 frames per second.
 - [ ] Choice of renderer: Vulkan, OpenGL and others.
+- [ ] Choice of graphics card in PC Settings, for computers with more than one, such as laptops: Automatic (default), and each one by its
+      name. Until then the start option `--low-power` takes the power-saving one.
 
 Things to know:
 

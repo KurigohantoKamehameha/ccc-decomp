@@ -7,6 +7,7 @@
 #include <SDL3/SDL.h>
 
 // --renderer automatic, vulkan, direct3d12 or software, and --scale N for N times the points of the PSP's screen.
+// --low-power takes the power-saving chip of computers with two.
 void GraphicsSdl_ReadArguments(int argc, char **argv, const char *usual);
 // Without a window finished pictures go to Platform_Present. Returns 0 for the software renderer, which is also the answer
 // when this computer has nothing suitable.

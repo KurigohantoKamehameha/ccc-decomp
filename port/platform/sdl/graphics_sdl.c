@@ -32,6 +32,7 @@ typedef struct Fill {
 
 static const char *s_Wish = "automatic";
 static int s_WishedScale;
+static int s_SavesPower;
 static SDL_GPUDevice *s_Device;
 static SDL_Window *s_Window;
 static SDL_GPUShader *s_VertexShader;
@@ -493,6 +494,8 @@ void GraphicsSdl_ReadArguments(int argc, char **argv, const char *usual)
 {
     int i;
     s_Wish = usual;
+    for (i = 1; i < argc; i++)
+        s_SavesPower |= !strcmp(argv[i], "--low-power");
     for (i = 1; i + 1 < argc; i++) {
         if (!strcmp(argv[i], "--renderer"))
             s_Wish = argv[i + 1];
@@ -511,6 +514,32 @@ static int GetScale(SDL_Window *window)
     return SDL_clamp((mode->h + SCREEN_HEIGHT - 1) / SCREEN_HEIGHT, 1, USUAL_MOST_SCALE);
 }
 
+// Asks for nothing the port does not use, so that older chips are accepted too. A software version of Vulkan would only be a
+// slower way to do what the port's own software renderer does.
+static SDL_GPUDevice *OpenDevice(const char *driver)
+{
+    static const char *const unused[] = {SDL_PROP_GPU_DEVICE_CREATE_FEATURE_CLIP_DISTANCE_BOOLEAN,
+        SDL_PROP_GPU_DEVICE_CREATE_FEATURE_DEPTH_CLAMPING_BOOLEAN,
+        SDL_PROP_GPU_DEVICE_CREATE_FEATURE_INDIRECT_DRAW_FIRST_INSTANCE_BOOLEAN,
+        SDL_PROP_GPU_DEVICE_CREATE_FEATURE_ANISOTROPY_BOOLEAN};
+    const SDL_PropertiesID wishes = SDL_CreateProperties();
+    SDL_GPUDevice *device;
+    unsigned int i;
+    for (i = 0; i < SDL_arraysize(unused); i++)
+        SDL_SetBooleanProperty(wishes, unused[i], false);
+    SDL_SetBooleanProperty(wishes, SDL_PROP_GPU_DEVICE_CREATE_DEBUGMODE_BOOLEAN, false);
+    SDL_SetBooleanProperty(wishes, SDL_PROP_GPU_DEVICE_CREATE_SHADERS_SPIRV_BOOLEAN, true);
+    SDL_SetBooleanProperty(wishes, SDL_PROP_GPU_DEVICE_CREATE_SHADERS_DXIL_BOOLEAN, true);
+    SDL_SetBooleanProperty(wishes, SDL_PROP_GPU_DEVICE_CREATE_D3D12_ALLOW_FEWER_RESOURCE_SLOTS_BOOLEAN, true);
+    SDL_SetBooleanProperty(wishes, SDL_PROP_GPU_DEVICE_CREATE_VULKAN_REQUIRE_HARDWARE_ACCELERATION_BOOLEAN, true);
+    SDL_SetBooleanProperty(wishes, SDL_PROP_GPU_DEVICE_CREATE_PREFERLOWPOWER_BOOLEAN, s_SavesPower);
+    if (driver)
+        SDL_SetStringProperty(wishes, SDL_PROP_GPU_DEVICE_CREATE_NAME_STRING, driver);
+    device = SDL_CreateGPUDeviceWithProperties(wishes);
+    SDL_DestroyProperties(wishes);
+    return device;
+}
+
 const GraphicsDevice *GraphicsSdl_Open(SDL_Window *window, int *scale)
 {
     static GraphicsDevice device = {0, NewImage, FreeImage, FillImage, Play, Show};
@@ -518,7 +547,7 @@ const GraphicsDevice *GraphicsSdl_Open(SDL_Window *window, int *scale)
     if (!strcmp(s_Wish, "software"))
         return 0;
     *scale = GetScale(window);
-    s_Device = SDL_CreateGPUDevice(SDL_GPU_SHADERFORMAT_SPIRV | SDL_GPU_SHADERFORMAT_DXIL, false, driver);
+    s_Device = OpenDevice(driver);
     if (s_Device && (!window || SDL_ClaimWindowForGPUDevice(s_Device, window))) {
         s_Window = window;
         s_VertexShader = MakeShader(SDL_GPU_SHADERSTAGE_VERTEX);
