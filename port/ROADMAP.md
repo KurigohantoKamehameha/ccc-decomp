@@ -72,12 +72,21 @@ Options asked for:
 
 | Category | Options |
 |---|---|
-| Display | monitor, resolution, aspect ratio |
-| Graphics | renderer (Vulkan, OpenGL, ...), graphics card, 3D resolution, enlarging of 2D pictures |
-| Performance | 30, 60 or 120 frames per second |
-| Audio | output device |
-| Controls | button symbols: automatic, PlayStation, Xbox, keyboard and mouse |
-| Buttons and keys | changing every button and key |
-| System | language, changed without a restart |
+| Display | monitor; resolution; aspect ratio; windowed, borderless or full screen; VSync; brightness |
+| Graphics | renderer (Vulkan, OpenGL, ...); graphics card; 3D resolution; enlarging of 2D pictures; smooth edges (anti-aliasing); sharper textures at a distance; blur and glow on or off |
+| Performance | 30, 60 or 120 frames per second; frame counter; presets Low, Medium, High and Ultra |
+| Audio | output device; mute while the window is in the background |
+| Controls | button symbols: automatic, PlayStation, Xbox, keyboard and mouse; swap confirm and back; vibration; dead zone and sensitivity of the sticks; camera on the right stick or the mouse |
+| Buttons and keys | changing every button and key, those for fast-forward, quick save and quick load included |
+| System | language, changed without a restart; autosave when changing areas; pause when the window loses focus; open the folders of saves and screenshots; import and export PSP saves |
+
+Features these need, besides the ones under Input and Picture:
+
+- [ ] Fast-forward of scenes and battles while a button is held
+- [ ] Quick save and quick load
+- [ ] Autosave when changing areas, in a place of its own so that it never replaces a save of the player
+- [ ] Vibration
+- [ ] A free camera on the right stick or the mouse, where the game's own camera allows it
+- [ ] Import and export of PSP saves. On the PSP they are encrypted, and no keys may come into the repository.
 
 The original menu is in `src/menu/OptionMenu.cpp` and `src/menu/OptionConfig.cpp`. The language has its hooks in `language.h`.
