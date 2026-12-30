@@ -89,7 +89,7 @@ void SvtSelect_Draw(SvtSelect *dialog)
         Layout_Draw(&dialog->layout);
         PopupDialog_Draw(&dialog->dialog);
         SvtSelectParams *ref = &dialog->params;
-        const char *text = (const char *)(Chunk_Find((int *)(((char *)&dialog->text)), ref->cursor));
+        const char *text = (const char *)(Chunk_Find(&dialog->text, ref->cursor));
         if (text) {
             LayoutColor color = Layout_GetPartColorNamed(&dialog->layout, g_SvtSelectHelpPart);
             Pos2 pos(0.0f, 0.0f);
@@ -122,7 +122,7 @@ void SvtSelect_Dtor(SvtSelect *select, unsigned int flags)
         select->vtable = &SvtSelect_vtable;
         g_GameState.flags &= ~GAME_SCREEN_OPEN;
         PopupDialog_Dtor(&select->dialog, 2);
-        FileBuf_Dtor((int)((char *)&select->text), 2);
+        FileBuf_Dtor((int)&select->text, 2);
         SvtSelectState_Dtor(&select->state, 2);
         Layout_Delete(&select->layout, 2);
         Task_Dtor((Task *)select, 0);
@@ -388,9 +388,8 @@ struct T {
     int items[2][2];
 };
 
-void SvtSelect_UpdateClose(void *sArg)
+void SvtSelect_UpdateClose(SvtSelect *svtSelect)
 {
-    SvtSelect *svtSelect = (SvtSelect *)sArg;
     T t;
     switch (svtSelect->state.phase) {
     case 0:

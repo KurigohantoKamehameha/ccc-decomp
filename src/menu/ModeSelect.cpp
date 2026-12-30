@@ -195,7 +195,7 @@ void ModeSelect_Dtor(ModeSelect *select, int f)
         ModeSelect_Unload(select);
         g_ModeSelect = 0;
         PopupDialog_Dtor(&select->dialog, 2);
-        FileBuf_Dtor((int)((char *)&select->text), 2);
+        FileBuf_Dtor((int)&select->text, 2);
         Layout_Dtor(&select->indicator, 2);
         Task_Dtor((Task *)select, 0);
         if (f & 1)

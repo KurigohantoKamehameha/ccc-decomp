@@ -5,10 +5,10 @@ void *MainMenuItemPage_Ctor(void *p)
     return p;
 }
 
-void MainMenuItemPage_Enter(void *arg0)
+void MainMenuItemPage_Enter(void *unused)
 {
 }
 
-void MainMenuItemPage_Leave(void *arg0)
+void MainMenuItemPage_Leave(void *unused)
 {
 }

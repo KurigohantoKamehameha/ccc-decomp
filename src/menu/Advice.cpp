@@ -182,7 +182,7 @@ void Advice_Finish(Advice *advice)
 {
     unsigned char l0;
     l0 = 1;
-    Advice_SetParam(((char *)&advice->state), (const AdviceParams *)(&l0));
+    Advice_SetParam(&advice->state, (const AdviceParams *)&l0);
 }
 
 void Advice_StaticInit(void)

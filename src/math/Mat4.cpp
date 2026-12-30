@@ -291,13 +291,12 @@ void Mat4_RotateLocalZYX(Mat4 *out, Mat4 *matrix, float x, float y, float z)
     *out = *matrix;
 }
 
-Mat4 *Mat4_ScaleRow0(Mat4 *p0, const void *p1Arg, float x0)
+Mat4 *Mat4_ScaleRow0(Mat4 *p0, Vec4A *vec4A, float x0)
 {
-    Vec4A *p1 = (Vec4A *)p1Arg;
-    p0->m[0] = (p1->x * x0);
-    p0->m[1] = (p1->y * x0);
-    p0->m[2] = (p1->z * x0);
-    p0->m[3] = (p1->w * x0);
+    p0->m[0] = (vec4A->x * x0);
+    p0->m[1] = (vec4A->y * x0);
+    p0->m[2] = (vec4A->z * x0);
+    p0->m[3] = (vec4A->w * x0);
     return p0;
 }
 

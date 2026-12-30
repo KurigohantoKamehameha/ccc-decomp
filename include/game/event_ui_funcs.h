@@ -28,7 +28,7 @@ void EventUI_SetMotion(EventUI *event, int motion, int p2);
 void EventUI_SetParam(void *state, const EventUIParams *eventUIParams);
 void EventUI_SetPhase(ScreenState *screenState, int x);
 void EventUI_StartClose(EventUI *event);
-void EventUI_StartOpen(EventUI *event, int image, int partImage, int arg3);
+void EventUI_StartOpen(EventUI *event, int image, int partImage, int unused);
 void EventUI_StaticInit(void);
 void EventUI_Unload(EventUI *event);
 void EventUI_Update(int p0);

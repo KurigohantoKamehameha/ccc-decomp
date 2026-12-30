@@ -18,6 +18,6 @@ void MainMenuSavePage_Enter(void *p0Arg)
     p0->f4 = 0;
 }
 
-void MainMenuSavePage_Leave(void *arg0)
+void MainMenuSavePage_Leave(void *unused)
 {
 }

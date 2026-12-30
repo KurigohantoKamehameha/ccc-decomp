@@ -24,7 +24,7 @@ void InfoMatrix_Finish(InfoMatrix *matrix);
 int InfoMatrix_Get(void);
 unsigned int InfoMatrix_GetCharaName(InfoMatrix *matrix, int chara);
 void InfoMatrix_GetCharaTexture(InfoMatrix *infoMatrix, int i, int *out);
-int InfoMatrix_GetCurrentText(void *sArg);
+int InfoMatrix_GetCurrentText(InfoMatrix *infoMatrix);
 int InfoMatrix_GetEntryState(InfoMatrix *matrix, int sub);
 int InfoMatrix_GetFirstLevel(void);
 int InfoMatrix_GetIconState(int id);

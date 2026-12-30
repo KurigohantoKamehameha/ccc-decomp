@@ -74,7 +74,7 @@ void NameEntry_UpdateTextColors(NameEntry *entry)
                 for (int i = entry->kanjiScroll * 20 + 1; i < n; i++) {
                     char buf[4];
                     char *ch = 0;
-                    if (CharTable_Get((int)((char *)&entry->kanjiTable), &ch, at.x, i) == 1) {
+                    if (CharTable_Get((int)&entry->kanjiTable, &ch, at.x, i) == 1) {
                         memset(buf, 0, 4);
                         buf[0] = ch[0];
                         buf[1] = ch[1];

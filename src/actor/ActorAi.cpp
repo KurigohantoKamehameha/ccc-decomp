@@ -1692,7 +1692,7 @@ int Actor_IsOnPath(Actor *actor)
             break;
         SetPoint(end, points, i + 1);
         int field = BgField_Get();
-        if (field && DungeonMap_IsBetween((void *)field, (Vec3 *)&result, (Vec3 *)&start, (Vec3 *)&end))
+        if (field && DungeonMap_IsBetween((DungeonMap *)field, (Vec3 *)&result, (Vec3 *)&start, (Vec3 *)&end))
             return 1;
     }
     return 0;

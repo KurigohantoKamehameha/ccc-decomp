@@ -18,9 +18,8 @@ extern const Ent g_TitleEffects[6];
 Effect *EffectSystem_Create(int, bool);
 }
 
-void Title_Update(void *titleArg)
+void Title_Update(Title *title)
 {
-    Title *title = (Title *)titleArg;
     switch (title->state) {
     case 0:
         Title_UpdateMenu(title);

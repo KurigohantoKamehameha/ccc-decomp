@@ -840,7 +840,7 @@ void *Event_Ctor(void *o, int a)
 void Event_Dtor(Event *event, int flag)
 {
     if (event) {
-        Script_Dtor((Script *)&event->script, 2);
+        Script_Dtor(&event->script, 2);
         if (flag & 1)
             Mem_Free(event);
     }

@@ -112,8 +112,8 @@ int MenuInput_SelectUpDownWrap(Selection *position, int max, int min)
 {
     int result = 0;
     int old = *((int *)position);
-    int next = Pad_IsMenuRepeat((PadRepeat *)((char *)&g_Pad), 4);
-    int prev = Pad_IsMenuRepeat((PadRepeat *)((char *)&g_Pad), 2);
+    int next = Pad_IsMenuRepeat((PadRepeat *)&g_Pad, 4);
+    int prev = Pad_IsMenuRepeat((PadRepeat *)&g_Pad, 2);
     if (next) {
         ++*((int *)position);
         if (*((int *)position) > max)

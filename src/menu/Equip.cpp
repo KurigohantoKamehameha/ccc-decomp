@@ -101,7 +101,7 @@ void Equip_RequestPack(void)
         return;
     }
     g_EquipPackRequested = (g_EquipPackRequested + 1);
-    Pak_Request((char *)(&s_pack_equip), 0, -1, 0, 0);
+    Pak_Request((const char *)&s_pack_equip, 0, -1, 0, 0);
 }
 
 void Equip_ReleasePack(void)
@@ -144,7 +144,7 @@ void Equip_Unload(EquipMenu *menu)
 {
     MenuIndicator_Release(&menu->indicator);
     Layout_Release((Layout *)(void *)(((int)&menu->layout)));
-    FileRef_Free((FileRef *)(&g_EquipText));
+    FileRef_Free((FileRef *)&g_EquipText);
     TexBank_Free(0x132);
     ResTable_Remove(0x413);
     LayoutRes_Unload(0x413);

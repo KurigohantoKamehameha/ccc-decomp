@@ -11,7 +11,7 @@ void DungeonLog_Draw(DungeonHud *dungeonHud);
 int DungeonLog_Pop(DungeonHud *dungeonHud);
 void DungeonLog_Push(DungeonHud *hud, int speaker, const char *text, int voice, int time, int face, int unused, int unused2);
 void DungeonLog_PushCharaMsg(DungeonHud *hud, int id, int unused);
-void DungeonLog_SetCharaFace(DungeonHud *dungeonHud, int a1, int arg2);
+void DungeonLog_SetCharaFace(DungeonHud *dungeonHud, int a1, int unused);
 void DungeonLog_Update(DungeonHud *dungeonHud);
 #ifdef __cplusplus
 }

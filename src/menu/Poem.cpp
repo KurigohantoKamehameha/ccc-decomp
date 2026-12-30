@@ -105,18 +105,18 @@ inline void DestroyLightSource(PoemLightSource *lightSource)
         lightSource->vtable = D_08A2D498;
 }
 
-void Poem_Dtor(void *s, unsigned int flags)
+void Poem_Dtor(Poem *s, unsigned int flags)
 {
     if (s) {
-        ((Poem *)s)->vtable = Poem_vtable;
-        ((Poem *)s)->lightSource.vtable = Poem_ifaceVtable;
-        Poem_Unload((Poem *)s);
+        s->vtable = Poem_vtable;
+        s->lightSource.vtable = Poem_ifaceVtable;
+        Poem_Unload(s);
         g_PoemCurrent = 0;
         Event_ClearCurrentBusy();
-        FadeRect_Dtor(((Poem *)s)->fade, 2);
-        Layout_Delete((Layout *)(int)(&((Poem *)s)->poem), 2);
-        Layout_Delete((Layout *)(int)(&((Poem *)s)->title), 2);
-        DestroyLightSource(&((Poem *)s)->lightSource);
+        FadeRect_Dtor(s->fade, 2);
+        Layout_Delete((Layout *)(int)(&s->poem), 2);
+        Layout_Delete((Layout *)(int)(&s->title), 2);
+        DestroyLightSource(&s->lightSource);
         Task_Dtor((Task *)((Poem *)s), 0);
         if (flags & 1)
             Mem_Free(s);
@@ -149,9 +149,8 @@ void Poem_Draw(int p0)
     Layout_Draw((Layout *)(p0 + 176));
 }
 
-void Poem_GetPartPos(Vec2W *out, void *oArg, int name)
+void Poem_GetPartPos(Vec2W *out, Poem *o, int name)
 {
-    Poem *o = (Poem *)oArg;
     struct Vec2W q;
     Layout *layout;
     q.x = 0.0f;
@@ -164,7 +163,7 @@ void Poem_GetPartPos(Vec2W *out, void *oArg, int name)
 void Poem_GetLightPos(Vec2W *out, int a)
 {
     struct Vec2W q;
-    Poem_GetPartPos(&q, (void *)a, (int)"light");
+    Poem_GetPartPos(&q, (Poem *)(void *)a, (int)"light");
     *out = q;
 }
 
@@ -194,7 +193,7 @@ void *Poem_MakeDatPath(Poem *p0)
         return 0;
     }
     memset(&g_PoemDatPath, 0, 0x80);
-    sprintf((char *)(&g_PoemDatPath), (const char *)("%spoem_%02d.dat"), "interface/poem/", p0->kind);
+    sprintf((char *)&g_PoemDatPath, (const char *)("%spoem_%02d.dat"), "interface/poem/", p0->kind);
     return &g_PoemDatPath;
 }
 
@@ -207,7 +206,7 @@ void *Poem_MakeMobPath(Poem *p0)
         return 0;
     }
     memset(&g_PoemMobPath, 0, 0x80);
-    sprintf((char *)(&g_PoemMobPath), (const char *)("%spoem_%02d.mob"), "interface/poem/", p0->kind);
+    sprintf((char *)&g_PoemMobPath, (const char *)("%spoem_%02d.mob"), "interface/poem/", p0->kind);
     return &g_PoemMobPath;
 }
 
@@ -220,7 +219,7 @@ void *Poem_MakeTxbPath(Poem *p0)
         return 0;
     }
     memset(&g_PoemTxbPath, 0, 0x80);
-    sprintf((char *)(&g_PoemTxbPath), (const char *)("%scpt_%02d.txb"), "interface/poem/", p0->kind);
+    sprintf((char *)&g_PoemTxbPath, (const char *)("%scpt_%02d.txb"), "interface/poem/", p0->kind);
     return &g_PoemTxbPath;
 }
 

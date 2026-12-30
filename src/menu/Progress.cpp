@@ -216,7 +216,7 @@ void Progress_Finish(Progress *progress)
 {
     unsigned char l0;
     l0 = 1;
-    Progress_SetParam(((char *)&progress->state), (const ProgressParams *)(&l0));
+    Progress_SetParam(&progress->state, (const ProgressParams *)&l0);
 }
 
 int Progress_GetInMotion(Progress *progress)

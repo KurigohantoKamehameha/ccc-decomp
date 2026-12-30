@@ -5,8 +5,8 @@
 extern "C" {
 #endif
 void *MainMenuSgPage_Ctor(void *p);
-void MainMenuSgPage_Enter(void *arg0);
-void MainMenuSgPage_Leave(void *arg0);
+void MainMenuSgPage_Enter(void *unused);
+void MainMenuSgPage_Leave(void *unused);
 #ifdef __cplusplus
 }
 #endif

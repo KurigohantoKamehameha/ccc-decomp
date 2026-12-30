@@ -69,7 +69,7 @@ success:
 
 void InfoMatPop_Unload(void)
 {
-    FileRef_Free((FileRef *)(&g_InfoMatPopText));
+    FileRef_Free((FileRef *)&g_InfoMatPopText);
     TexBank_Free(0x139);
     ResTable_Remove(0x412);
     LayoutRes_Unload(0x412);
@@ -184,20 +184,20 @@ unsigned int InfoMatPop_GetLastFlag(unsigned int param_1, unsigned int *param_2)
     return 1;
 }
 
-void InfoMatPop_Draw(void *o)
+void InfoMatPop_Draw(InfoMatPop *o)
 {
-    if (((InfoMatPop *)o)->state.phase != 4) {
+    if (o->state.phase != 4) {
         int i;
         unsigned char *ch;
         Pos2 c;
-        Layout_Draw((Layout *)(&((InfoMatPop *)o)->layout));
-        for (i = 0; i < ((InfoMatPop *)o)->iconCount; i++)
-            ((InfoMatPop *)o)->icons[i].Draw();
-        ch = (unsigned char *)Chunk_Find(&((InfoMatPop *)o)->text, 0);
+        Layout_Draw(&o->layout);
+        for (i = 0; i < o->iconCount; i++)
+            o->icons[i].Draw();
+        ch = (unsigned char *)Chunk_Find(&o->text, 0);
         c.x = 0;
         c.y = g_LayoutTextOffsetY;
-        Layout_DrawTextNamed((Layout *)(&((InfoMatPop *)o)->layout), s_font_00_2,
-            (const Vec2 *)((float *)&g_LayoutTextScale), (const char *)ch, (const Vec2 *)&c, 0, 3, -1, 0);
+        Layout_DrawTextNamed(&o->layout, s_font_00_2, (const Vec2 *)((float *)&g_LayoutTextScale), (const char *)ch,
+            (const Vec2 *)&c, 0, 3, -1, 0);
     }
 }
 
@@ -237,7 +237,7 @@ void InfoMatPop_Dtor(InfoMatPop *pop, int f)
 {
     if (pop) {
         pop->vtable = InfoMatPop_vtable;
-        FileBuf_Dtor((int)((char *)&pop->text), 2);
+        FileBuf_Dtor((int)&pop->text, 2);
         InfoMatPopState_Dtor(&pop->state, 2);
         __vec_delete(&pop->icons, 4, 0x50, Surface_Dtor, 0, 0);
         Layout_Delete(&pop->layout, 2);
@@ -467,10 +467,10 @@ void InfoMatPopState_Dtor(void *p, int flag)
 
 typedef void (InfoMatPop::*Fn)();
 
-void InfoMatPop_CallState(const void *f, void *o)
+void InfoMatPop_CallState(const void *f, InfoMatPop *o)
 {
     if (*((const Fn *)f))
-        (((InfoMatPop *)o)->**((const Fn *)f))();
+        (o->**((const Fn *)f))();
 }
 
 void InfoMatPop_SetStateRef(ScreenState *state, const ScreenStateFunc *method, bool force)

@@ -693,8 +693,8 @@ void ScreenBreak_BuildQuadMatrices(int arg0)
             g_ScreenBreak.work->quads[i].v[2].color = g_ScreenBreak.work->quads[i].v[3].color =
                 (g_ScreenBreak.work->alpha[i] & 0xFF) << 24 | (g_ScreenBreak.work->blue[i] & 0xFF) << 16 |
                 (g_ScreenBreak.work->green[i] & 0xFF) << 8 | (g_ScreenBreak.work->red[i] & 0xFF);
-        Mat4_ScaleRow0(
-            (Mat4 *)&g_ScreenBreak.work->matrices[i], &g_ScreenBreak.work->matrices[i], g_ScreenBreak.work->scale[i].x);
+        Mat4_ScaleRow0((Mat4 *)&g_ScreenBreak.work->matrices[i], (Vec4A *)&g_ScreenBreak.work->matrices[i],
+            g_ScreenBreak.work->scale[i].x);
         Mat4_ScaleRow1(
             (Mat4 *)&g_ScreenBreak.work->matrices[i], &g_ScreenBreak.work->matrices[i], g_ScreenBreak.work->scale[i].y);
         Mat4_ScaleRow2(
@@ -756,8 +756,8 @@ void ScreenBreak_BuildShardMatrices(int arg0)
                     g_ScreenBreak.work->shards[i].v[6].color = g_ScreenBreak.work->shards[i].v[7].color =
                         (g_ScreenBreak.work->alpha[i] & 0xFF) << 24 | (g_ScreenBreak.work->blue[i] & 0xFF) << 16 |
                         (g_ScreenBreak.work->green[i] & 0xFF) << 8 | (g_ScreenBreak.work->red[i] & 0xFF);
-        Mat4_ScaleRow0(
-            (Mat4 *)&g_ScreenBreak.work->matrices[i], &g_ScreenBreak.work->matrices[i], g_ScreenBreak.work->scale[i].x);
+        Mat4_ScaleRow0((Mat4 *)&g_ScreenBreak.work->matrices[i], (Vec4A *)&g_ScreenBreak.work->matrices[i],
+            g_ScreenBreak.work->scale[i].x);
         Mat4_ScaleRow1(
             (Mat4 *)&g_ScreenBreak.work->matrices[i], &g_ScreenBreak.work->matrices[i], g_ScreenBreak.work->scale[i].y);
         Mat4_ScaleRow2(

@@ -141,7 +141,7 @@ void Effect_UpdateMatrix(Effect *effect)
         Vfpu_Mat4Identity(&scale);
         Vfpu_Mat4Identity(&combined);
         Vfpu_Mat4Identity(&unused);
-        Mat4_ScaleRow0(&rot, &rot, effect->scale.x);
+        Mat4_ScaleRow0(&rot, (Vec4A *)&rot, effect->scale.x);
         Mat4_ScaleRow1(&rot, &rot, effect->scale.y);
         Mat4_ScaleRow2(&rot, &rot, effect->scale.z);
         Mat4_RotateYXZ(&scale, &scale, effect->rotation.x, effect->rotation.y, effect->rotation.z);

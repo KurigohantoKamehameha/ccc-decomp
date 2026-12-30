@@ -149,7 +149,7 @@ static inline int Num2()
     return Hp(2);
 }
 
-void HuntingHud_DrawCounts(HuntingHud *huntingHud, int arg1, int arg2, int arg3)
+void HuntingHud_DrawCounts(HuntingHud *huntingHud, int unused, int unused2, int unused3)
 {
     if (!(huntingHud->flags & HUNTING_HUD_SHOWN))
         return;

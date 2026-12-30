@@ -12,8 +12,8 @@ typedef struct MainMenuParams MainMenuParams;
 #ifdef __cplusplus
 extern "C" {
 #endif
-void MainMenu_CallState(const void *f, void *o);
-void MainMenu_CloseStub(void *arg0);
+void MainMenu_CallState(const void *f, MainMenu *o);
+void MainMenu_CloseStub(void *unused);
 int MainMenu_CountItem(void *s, int kind, int id);
 int MainMenu_CountRoundTriggers(void *context);
 MainMenu *MainMenu_Ctor(MainMenu *menu);
@@ -48,7 +48,7 @@ void MainMenu_UpdateDigits(unsigned char *screen);
 void MainMenu_UpdateEquip(MainMenu *menu);
 void MainMenu_UpdateItem(MainMenu *menu);
 void MainMenu_UpdateLayout(Layout *layout);
-void MainMenu_UpdateMain(void *menu);
+void MainMenu_UpdateMain(MainMenu *menu);
 void MainMenu_UpdateSave(MainMenu *menu);
 void MainMenu_UpdateSg(MainMenu *menu);
 void MainMenu_UpdateStatus(MainMenu *menu);

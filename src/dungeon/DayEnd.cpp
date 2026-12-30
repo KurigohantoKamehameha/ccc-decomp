@@ -64,7 +64,7 @@ void DayEnd_Dtor(DayEnd *dayEnd, int f)
     if (dayEnd) {
         dayEnd->vtable = DayEnd_vtable;
         DayEndState_Dtor(dayEnd->state, 2);
-        Layout_Delete((Layout *)(int)(((char *)&dayEnd->layout)), 2);
+        Layout_Delete((Layout *)(int)(&dayEnd->layout), 2);
         Task_Dtor((Task *)dayEnd, 0);
         if (f & 1)
             Mem_Free(dayEnd);

@@ -234,7 +234,7 @@ void Title_Dtor(Title *title, int f)
     if (title) {
         title->vtable = Title_vtable;
         Title_DeleteEffects(title);
-        FileBuf_Dtor((int)((char *)&title->text), 2);
+        FileBuf_Dtor((int)&title->text, 2);
         Task_Dtor((Task *)title, 0);
         if (f & 1)
             Mem_Free(title);
@@ -437,9 +437,8 @@ inline void Play(int id, bool ch)
     Sound_PlaySeIndex(g_Sound, id, ch, 0, 0x7F, 0x40);
 }
 
-void Title_UpdateMenu(void *titleArg)
+void Title_UpdateMenu(Title *title)
 {
-    Title *title = (Title *)titleArg;
     switch (title->step) {
     case 0: {
         Mob_Play(title->mob, -1, 1, 0);

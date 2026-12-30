@@ -100,7 +100,7 @@ void Backlog_ClearFlag(Backlog *backlog)
     backlog->state = 0;
 }
 
-int Backlog_IsShown(int arg0)
+int Backlog_IsShown(int unused)
 {
     return Field_HasFlag(FIELD_BACKLOG_OPEN);
 }

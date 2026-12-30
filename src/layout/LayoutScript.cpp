@@ -44,7 +44,7 @@ struct S1 {
     int layer;
 };
 
-void LayoutScript_SetLayer(void *p0Arg, int p1, int arg2)
+void LayoutScript_SetLayer(void *p0Arg, int p1, int unused)
 {
     S1 *p0 = (S1 *)p0Arg;
     if (p0 != 0) {

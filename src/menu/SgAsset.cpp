@@ -96,9 +96,8 @@ extern const Ent g_SgSpecialPaks[8];
 extern const Ent g_SgServantPaks[4];
 }
 
-bool SgAsset_Request(void *assetArg, int kind, int who)
+bool SgAsset_Request(SgAsset *asset, int kind, int who)
 {
-    SgAsset *asset = (SgAsset *)assetArg;
     if (asset->kind == kind || kind < 0 || kind >= 9 || who > 8)
         return 0;
     if (asset->step == 2 && asset->kind != kind) {

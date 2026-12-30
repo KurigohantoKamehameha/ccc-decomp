@@ -4,7 +4,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-void SgText_Clear(int p0, int arg1, int arg2, int arg3);
+void SgText_Clear(int p0, int unused, int unused2, int unused3);
 void *SgText_Ctor(void *p, int b, int c, int d);
 #ifdef __cplusplus
 }

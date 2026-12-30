@@ -122,7 +122,7 @@ void Select_CreateMob(Select *select)
     Layout *indicator = (Layout *)select->indicator;
     MenuIndicator_Init(indicator);
     Layout_SetPriority(indicator, ((MobLayout *)select->mob->layout)->parts->priority);
-    Layout_SetLayer(indicator, ((MobLayout *)select->mob->layout)->layer);
+    Layout_SetLayer(indicator, select->mob->layout->layer);
     Task_AddChild(g_RootTask, (Task *)select);
     Task_SetPriority((Task *)select, 4);
     Task_SetEnabled((Task *)select, 0);

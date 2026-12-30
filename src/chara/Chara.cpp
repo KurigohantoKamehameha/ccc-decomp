@@ -133,7 +133,7 @@ void Chara_InitCommon(void)
         Task_SetPriority((Task *)((T *)g_CharaTask), 5);
         Model_Load((unsigned int *)((char *)&g_CommonModelA), (unsigned int)s_chr_cmn_base00_psp_Im_2, 0, 0);
         Model_Load((unsigned int *)((char *)&g_CommonModelB), (unsigned int)s_chr_cmn_base01_psp_Im_2, 0, 0);
-        DList_Init((DListNode *)((char *)&g_HiddenRequests));
+        DList_Init((DListNode *)&g_HiddenRequests);
     }
 }
 
@@ -343,7 +343,7 @@ static inline void LoadMouthTextures(int id, Actor *data, Actor *actor)
     }
 }
 
-Actor *Chara_LoadModel(int side, int kind, int id, int slot, int charaId, bool player, int arg6, int arg7, int arg8,
+Actor *Chara_LoadModel(int side, int kind, int id, int slot, int charaId, bool player, int arg6, int arg7, int unused,
     int num, int variant, bool quiet, bool force, bool alt, bool async)
 {
     int mode = 0, flags = 0;
@@ -924,7 +924,7 @@ void Chara_LoadAtk(AttackOwner *actor)
         } else {
             actor->attack = Mem_New(54);
         }
-        EnemyAtk_Get((unsigned int *)actor->attack, (int)actor->identity);
+        EnemyAtk_Get(actor->attack, (int)actor->identity);
         break;
     default:
         actor->attack = 0;
@@ -1461,7 +1461,7 @@ short Chara_GetRareDropRate(Actor *actor)
     return result;
 }
 
-int Chara_GetScaledMaxHp(Actor *actor, int arg1)
+int Chara_GetScaledMaxHp(Actor *actor, int unused)
 {
     int result = -1;
     if (actor->data) {
@@ -1498,13 +1498,13 @@ void Chara_RecalcMaxMp(Actor *actor, unsigned char f)
     }
 }
 
-void Chara_FillHp(Actor *actor, unsigned char f, int arg2)
+void Chara_FillHp(Actor *actor, unsigned char f, int unused)
 {
     if (actor->charaId != -1 && actor->data && !f)
         Chara_SetHp(actor, Chara_GetMaxHp(actor));
 }
 
-void Chara_FillMp(Actor *actor, unsigned char f, int arg2)
+void Chara_FillMp(Actor *actor, unsigned char f, int unused)
 {
     if (actor->charaId != -1 && actor->data && !f)
         Chara_SetMp(actor, Chara_GetMaxMp(actor));
@@ -1731,7 +1731,7 @@ int Chara_GetExtraSkill(Actor *actor, int index, unsigned char mode)
     return skill;
 }
 
-int Chara_GetSpecialSkill(Actor *actor, unsigned char skipCheck, unsigned char variant, int arg3)
+int Chara_GetSpecialSkill(Actor *actor, unsigned char skipCheck, unsigned char variant, int unused)
 {
     int skill = -1;
     if (actor->skillTable) {

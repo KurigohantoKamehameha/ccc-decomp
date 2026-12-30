@@ -22,9 +22,9 @@ void Title_PlayCursorMotion(Title *title, int a, int b);
 void Title_ReleasePack(void);
 void Title_RequestPack(void);
 void Title_StartFade(Title *title, int fadeFrom, int fadeTo, int fadeFrames);
-void Title_Update(void *titleArg);
+void Title_Update(Title *title);
 void Title_UpdateLoadSave(Title *shop);
-void Title_UpdateMenu(void *titleArg);
+void Title_UpdateMenu(Title *title);
 #ifdef __cplusplus
 }
 #endif

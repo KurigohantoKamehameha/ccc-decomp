@@ -73,7 +73,7 @@ void Gallery_Draw(GalleryScreen *screen)
             id = info.e * 6 + info.a * 2 + info.b;
         else if (Gallery_IsEntryAlwaysShown(screen, e, idx))
             id = 0x65;
-        const char *text = (const char *)Chunk_Find(((char *)&screen->text), id);
+        const char *text = (const char *)Chunk_Find(&screen->text, id);
         if (text) {
             Layout_ShowPartNamed(&screen->layout, g_GalleryHelp00Part, true);
             Layout_DrawTextNamed(&screen->layout, g_GalleryHelp01Part, &g_LayoutTextScale, text,

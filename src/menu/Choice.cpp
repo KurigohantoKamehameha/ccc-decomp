@@ -138,7 +138,7 @@ void Choice_LoadAssets(Choice *choice)
     Task_SetEnabled((Task *)choice, 0);
 }
 
-void Choice_DrawAll(Choice *choice, int arg1, int arg2, int arg3)
+void Choice_DrawAll(Choice *choice, int unused, int unused2, int unused3)
 {
     int i;
     Mob_Draw((Script *)(int)(((struct Mob *)choice->mob)->layout), 0.0f, 0.0f, 0);
@@ -209,7 +209,7 @@ void Choice_Draw(Choice *choice, int i)
     }
 }
 
-void Choice_SetupParts(Choice *s0, int s1, int arg2)
+void Choice_SetupParts(Choice *s0, int s1, int unused)
 {
     for (int zi = 0; zi < s0->rowCount; zi++) {
         int idx = Mob_FindPart(s0->mob->layout, g_ChoiceBaseParts[zi]);

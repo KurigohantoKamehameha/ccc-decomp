@@ -163,7 +163,7 @@ void SkillIcon_Dtor(SkillIcon *icon, int f)
         Layout_Release(&icon->layout);
         LayoutRes_Unload(0x22);
         SkillIconState_Dtor(&icon->state, 2);
-        Layout_Delete((Layout *)(int)(((char *)&icon->layout)), 2);
+        Layout_Delete((Layout *)(int)(&icon->layout), 2);
         Task_Dtor((Task *)icon, 0);
         if (f & 1)
             Mem_Free(icon);

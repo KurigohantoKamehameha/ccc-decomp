@@ -156,7 +156,7 @@ void OptionMenu_Dtor(OptionMenu *menu, int f)
     if (menu) {
         menu->vtable = OptionMenu_vtable;
         OptionMenuState_Dtor(&menu->state, 2);
-        FileBuf_Dtor((int)((char *)&menu->text), 2);
+        FileBuf_Dtor((int)&menu->text, 2);
         Layout_Dtor(&menu->indicator, 2);
         __vec_delete(&menu->surfaces750, 2, 0x50, Surface_Dtor, 0, 0);
         __vec_delete(&menu->surfaces430, 0xA, 0x50, Surface_Dtor, 0, 0);

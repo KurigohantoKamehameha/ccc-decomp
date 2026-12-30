@@ -279,7 +279,7 @@ void SaveMenu_Unload(SaveMenu *menu)
     SaveMenu_SetParam(job, &request);
     MenuIndicator_Release(&menu->indicator);
     Layout_Release(&menu->layout);
-    FileRef_Free((FileRef *)((char *)&g_SaveMenuText));
+    FileRef_Free((FileRef *)&g_SaveMenuText);
     TexBank_Free(0x133);
     ResTable_Remove(0x405);
     LayoutRes_Unload(0x405);
@@ -904,7 +904,7 @@ void SaveMenu_Draw(SaveMenu *menu)
             k = 5;
         if (SaveMenu_HasTwoEntries(menu) && k == 1)
             k = 2;
-        const char *text = (const char *)Chunk_Find(((char *)&menu->text), k);
+        const char *text = (const char *)Chunk_Find(&menu->text, k);
         p.y = 0;
         p.x = -g_LayoutTextOffsetY;
         Vec2A *pPtr = &p;

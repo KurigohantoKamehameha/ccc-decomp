@@ -9,10 +9,10 @@ typedef struct InfoMatPop InfoMatPop;
 #ifdef __cplusplus
 extern "C" {
 #endif
-void InfoMatPop_CallState(const void *f, void *o);
+void InfoMatPop_CallState(const void *f, InfoMatPop *o);
 void InfoMatPop_Close(void);
 InfoMatPop *InfoMatPop_Ctor(InfoMatPop *menu, int kind, int selection, int arg);
-void InfoMatPop_Draw(void *o);
+void InfoMatPop_Draw(InfoMatPop *o);
 void InfoMatPop_Dtor(InfoMatPop *pop, int f);
 unsigned int InfoMatPop_GetFlagTables(unsigned int param_1, unsigned int *param_2, unsigned int *param_3);
 int InfoMatPop_GetIndex(int a);

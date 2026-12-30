@@ -40,14 +40,14 @@ void TitleScene_Open(void)
         Title_RequestPack();
 }
 
-int TitleScene_UpdateOpen(int arg0, int arg1, int arg2, int arg3)
+int TitleScene_UpdateOpen(int unused, int unused2, int unused3, int unused4)
 {
     if (g_TitleScene)
         return TitleScene_IsPackReady(g_TitleScene);
     return 0;
 }
 
-void TitleScene_Close(int arg0, int arg1, int arg2, int arg3)
+void TitleScene_Close(int unused, int unused2, int unused3, int unused4)
 {
     if (g_TitleScene)
         Title_ReleasePack();
@@ -138,7 +138,7 @@ int TitleScene_IsPackReady(TitleScene *titleScene)
     return 0x1;
 }
 
-int TitleScene_IsReleased(void *arg0)
+int TitleScene_IsReleased(void *unused)
 {
     return 1;
 }

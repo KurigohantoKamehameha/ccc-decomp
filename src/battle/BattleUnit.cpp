@@ -862,7 +862,7 @@ void BattleUnit_GetBonePos(BattleUnit *unit, Vec3 *out, int kind, void *offset)
     out->z = z;
 }
 
-void BattleUnit_ClearEvents(BattleUnit *action, int arg1)
+void BattleUnit_ClearEvents(BattleUnit *action, int unused)
 {
     BattleUnit_ReleaseHougu(action);
     List_ClearNoFail_0899EFF8((ListHead *)&action->pendingEntries);
@@ -1043,14 +1043,14 @@ void BattleUnit_Reset(BattleUnit *unit, int side)
     List_ClearNoFail_0899F358((ListHead *)&unit->events11FC);
     List_ClearNoFail_0899F3B8((ListHead *)&unit->events1200);
     List_ClearNoFail_0899F418((ListHead *)&unit->handEvents);
-    List_ClearNoFail_0899F478((ListHead *)(&unit->weaponEvents));
+    List_ClearNoFail_0899F478((ListHead *)&unit->weaponEvents);
     List_ClearNoFail_0899F4D8((ListHead *)&unit->events120C);
     List_ClearNoFail_0899F538((ListHead *)&unit->events1210);
     List_ClearNoFail_0899F598((ListHead *)&unit->events1214);
     List_ClearNoFail_0899F5F8((ListHead *)&unit->events1218);
     List_ClearNoFail_0899F658((ListHead *)&unit->events121C);
     List_ClearNoFail_0899F6B8((ListHead *)&unit->events1220);
-    List_ClearNoFail_0899F718((ListHead *)(&unit->events1224));
+    List_ClearNoFail_0899F718((ListHead *)&unit->events1224);
     List_ClearNoFail_0899F778((ListHead *)&unit->events1228);
     List_ClearNoFail_0899F7D8((ListHead *)&unit->events122C);
     List_ClearNoFail_0899F838((ListHead *)&unit->moveEvents);
@@ -2096,7 +2096,7 @@ void BattleUnit_UpdateTurn(BattleUnit *state)
             delta.x = difference.x;
             delta.y = difference.y;
             delta.z = difference.z;
-            Vec3_NormalizeXZ(&delta, &direction);
+            Vec3_NormalizeXZ((const Vec3 *)&delta, (Vec3 *)&direction);
             state->rotation.y = Vec3_GetYaw((Vec3 *)&direction);
         }
         if (!state->turnMode)
@@ -2257,7 +2257,7 @@ void BattleUnit_RequestHougu(BattleUnit *unit)
         PlayVoice(0x25, 0, 0, 0, 0x7F);
 }
 
-void BattleUnit_ResetWeapons(BattleUnit *unit, int arg1)
+void BattleUnit_ResetWeapons(BattleUnit *unit, int unused)
 {
     BattleUnit *unitValue = unit;
     BattleUnit *unitValueValue = unitValue;

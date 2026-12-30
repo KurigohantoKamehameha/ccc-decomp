@@ -13,7 +13,7 @@ extern "C" {
 void PoemTask_CallState(const void *f, PoemTask *poemTask);
 int PoemTask_Ctor(PoemTask *poemTask);
 void PoemTask_Draw(PoemTask *poemTask);
-void PoemTask_Dtor(void *s, unsigned int flags);
+void PoemTask_Dtor(PoemTask *s, unsigned int flags);
 void PoemTask_GetLightPos(Vec2W *out, char *obj);
 void PoemTask_SetDone(PoemTask *poemTask);
 void PoemTask_SetPhase(PoemTask *poemTask, int x);

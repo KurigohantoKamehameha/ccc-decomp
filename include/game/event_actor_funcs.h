@@ -1,10 +1,12 @@
 #ifndef GAME_EVENT_ACTOR_FUNCS_H
 #define GAME_EVENT_ACTOR_FUNCS_H
 
+typedef struct EventHandle EventHandle;
+
 #ifdef __cplusplus
 extern "C" {
 #endif
-void *EventActor_Ctor(void *memory);
+void *EventActor_Ctor(EventHandle *actor);
 #ifdef __cplusplus
 }
 #endif

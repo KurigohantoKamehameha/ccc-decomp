@@ -16,7 +16,7 @@ void Bpt_Init(Bpt *bpt);
 void Bpt_Close(void);
 void Bpt_Open(int p0, int p1);
 void Bpt_Reset(Bpt *bpt);
-void Bpt_Start(Bpt *bpt, unsigned int src, unsigned int param_3, int arg3);
+void Bpt_Start(Bpt *bpt, unsigned int src, unsigned int param_3, int unused);
 void Bpt_StartClose(Bpt *bpt);
 void Bpt_Update(Bpt *fade);
 #ifdef __cplusplus

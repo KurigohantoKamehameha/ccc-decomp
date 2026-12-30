@@ -13,7 +13,7 @@ typedef struct GalleryScreenParams GalleryScreenParams;
 extern "C" {
 #endif
 void Gallery_CallState(const void *f, GalleryScreen *galleryScreen);
-unsigned int Gallery_CheckEntryFlags(unsigned int unused, int entry);
+unsigned int Gallery_CheckEntryFlags(unsigned int unused, GalleryPart *entry);
 void Gallery_Close(void);
 int Gallery_Ctor(GalleryScreen *screen);
 void Gallery_Draw(GalleryScreen *screen);
@@ -41,7 +41,7 @@ void Gallery_UpdateNextPage(Gallery *gallery);
 void Gallery_UpdateOpen(GalleryScreen *gallery);
 void Gallery_UpdatePrevPage(Gallery *gallery);
 void Gallery_UpdateSelect(GalleryScreen *gallery);
-void Gallery_UpdateView(void *s);
+void Gallery_UpdateView(GalleryScreen *s);
 #ifdef __cplusplus
 bool Gallery_IsState(ScreenState *state, ScreenStateFunc method);
 bool Gallery_Open(void);

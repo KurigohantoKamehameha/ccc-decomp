@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 #ifdef __cplusplus
-int Param_AddPercent(int a, int b, int c, bool arg3);
+int Param_AddPercent(int a, int b, int c, bool unused);
 }
 #endif
 

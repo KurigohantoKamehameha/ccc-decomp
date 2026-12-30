@@ -21,7 +21,7 @@ void EquipMenu_DrawDetail(EquipMenu *equipMenu, EquipParam *equipParam);
 void EquipMenu_DrawNumber(void *, const Vec2 *position, int number, int layer);
 void EquipMenu_Dtor(EquipMenu *menu, int f);
 void EquipMenu_Finish(EquipMenu *menu);
-void EquipMenu_HideIcons(void *sArg);
+void EquipMenu_HideIcons(EquipMenu *s);
 int EquipMenu_IsDone(void);
 int EquipMenu_IsFirstListSelected(EquipMenu *menu);
 unsigned char EquipMenu_IsReady(void);

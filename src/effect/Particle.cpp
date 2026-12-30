@@ -845,7 +845,7 @@ FORCE_INLINE float GetRadius(Vec3 &scl)
 
 FORCE_INLINE void ScaleMatrix(Mat44A &m, Vec3 &scl)
 {
-    Mat4_ScaleRow0((Mat4 *)&m, &m, scl.x);
+    Mat4_ScaleRow0((Mat4 *)&m, (Vec4A *)&m, scl.x);
     Mat4_ScaleRow1((Mat4 *)&m, &m, scl.y);
     Mat4_ScaleRow2((Mat4 *)&m, &m, scl.z);
 }

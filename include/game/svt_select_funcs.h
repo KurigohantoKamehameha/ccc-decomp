@@ -23,7 +23,7 @@ void SvtSelect_SetPhase(ScreenState *screenState, int x);
 void SvtSelect_StaticInit(void);
 void SvtSelect_Unload(SvtSelect *svtSelect);
 void SvtSelect_Update(SvtSelect *select);
-void SvtSelect_UpdateClose(void *sArg);
+void SvtSelect_UpdateClose(SvtSelect *svtSelect);
 void SvtSelect_UpdateMain(SvtSelect *svtSelect);
 void SvtSelect_UpdateOpen(SvtSelect *svtSelect);
 #ifdef __cplusplus

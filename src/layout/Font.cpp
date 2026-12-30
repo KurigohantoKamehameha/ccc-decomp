@@ -29,9 +29,9 @@ int Font_Init(void)
     Font_LoadGlyphMap(&g_GlyphMap1, "kanzi.bin");
     Font_LoadGlyphMap(&g_GlyphMap0, "kanzi.bin");
     Font_LoadGlyphMap(&g_GlyphMap2, "ruby.bin");
-    Font_SetCellSize((int *)(&g_GlyphMap1), 0x10, 0x10);
-    Font_SetCellSize((int *)(&g_GlyphMap0), 0x10, 0x10);
-    Font_SetCellSize((int *)(&g_GlyphMap2), 0x9, 0x9);
+    Font_SetCellSize((int *)&g_GlyphMap1, 0x10, 0x10);
+    Font_SetCellSize((int *)&g_GlyphMap0, 0x10, 0x10);
+    Font_SetCellSize((int *)&g_GlyphMap2, 0x9, 0x9);
     return 0x1;
 }
 

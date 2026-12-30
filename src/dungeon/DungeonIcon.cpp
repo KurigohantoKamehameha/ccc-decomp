@@ -27,7 +27,7 @@ void DungeonIconEntry_Ctor(void *p0Arg)
 }
 
 extern "C" {
-DungeonIcon DungeonIcon_Find(int id, int key, bool alt, unsigned char arg3)
+DungeonIcon DungeonIcon_Find(int id, int key, bool alt, unsigned char unused)
 {
     DungeonIcon r;
     DungeonIconEntry_Ctor(&r);

@@ -1235,9 +1235,8 @@ EventMotionStart *EventMotionStart_Ctor(EventMotionStart *eventMotionStart)
     return eventMotionStart;
 }
 
-void *EventActor_Ctor(void *memory)
+void *EventActor_Ctor(EventHandle *actor)
 {
-    EventHandle *actor = (EventHandle *)memory;
     actor->handle = -1;
     actor->id = -1;
     return actor;
@@ -1274,9 +1273,8 @@ EventEffectFile *EventEffectFile_Ctor(EventEffectFile *eventEffectFile)
     return eventEffectFile;
 }
 
-void *EventPicture_Ctor(void *memory)
+void *EventPicture_Ctor(EventPicture *picture)
 {
-    EventPicture *picture = (EventPicture *)memory;
     picture->bank = -1;
     Surface_Ctor(&picture->surface);
     picture->id = -1;
@@ -1293,9 +1291,8 @@ void EventPicture_Dtor(EventPicture *picture, int flag)
     }
 }
 
-void *EventTexture_Ctor(void *memory)
+void *EventTexture_Ctor(EventHandle *texture)
 {
-    EventHandle *texture = (EventHandle *)memory;
     texture->handle = -1;
     texture->id = -1;
     return texture;
@@ -1315,9 +1312,8 @@ EventHandle *EventPak_Ctor(EventHandle *eventHandle)
     return eventHandle;
 }
 
-void *EventPakName_Ctor(void *memory)
+void *EventPakName_Ctor(EventPakName *name)
 {
-    EventPakName *name = (EventPakName *)memory;
     name->id = -1;
     return name;
 }

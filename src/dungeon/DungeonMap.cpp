@@ -64,11 +64,11 @@ typedef struct Grid {
             r = c->v[i];                                                                                               \
     }
 
-int DungeonMap_IsBetween(void *o, Vec3 *position, Vec3 *from, Vec3 *to)
+int DungeonMap_IsBetween(DungeonMap *o, Vec3 *position, Vec3 *from, Vec3 *to)
 {
     if (!(((int)g_GameState.flags) & GAME_DUNGEON))
         return 0;
-    Grid *grid = (Grid *)(((DungeonMap *)o)->flags);
+    Grid *grid = (Grid *)(o->flags);
     if (!grid)
         return 0;
     CollisionMesh *map = grid->map;

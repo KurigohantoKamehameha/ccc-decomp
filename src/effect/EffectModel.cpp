@@ -329,7 +329,7 @@ void EffectModel_UpdateMatrix(EffectModel *effectModel)
     if (!model->model.data)
         return;
     Vfpu_Mat4Identity(&matrix);
-    Mat4_ScaleRow0(&matrix, &matrix, model->scale.x);
+    Mat4_ScaleRow0(&matrix, (Vec4A *)&matrix, model->scale.x);
     Mat4_ScaleRow1(&matrix, &matrix, model->scale.y);
     Mat4_ScaleRow2(&matrix, &matrix, model->scale.z);
     Vfpu_Mat4Mul(&matrix, &model->rotation, &matrix);

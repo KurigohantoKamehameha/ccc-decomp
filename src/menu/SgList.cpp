@@ -8,13 +8,12 @@
 #include "game/sg_item_funcs.h"
 #include "game/sg_list_funcs.h"
 
-void *SgItem_Ctor(void *p0Arg)
+void *SgItem_Ctor(SgItem *sgItem)
 {
-    SgItem *p0 = (SgItem *)p0Arg;
-    p0->f30 = -1;
-    memset(p0, 0, 0x30);
-    memset(((char *)p0 + 52), 0, 0x2C);
-    return p0;
+    sgItem->f30 = -1;
+    memset(sgItem, 0, 0x30);
+    memset(((char *)sgItem + 52), 0, 0x2C);
+    return sgItem;
 }
 
 GalleryList *SgList_Ctor(GalleryList *list)

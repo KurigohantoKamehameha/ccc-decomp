@@ -156,7 +156,7 @@ void ItemMenu_Dtor(ItemMenu *menu, int f)
     if (menu) {
         menu->vtable = ItemMenu_vtable;
         ItemMenuState_Dtor(&menu->state, 2);
-        FileBuf_Dtor((int)((char *)&menu->text), 2);
+        FileBuf_Dtor((int)&menu->text, 2);
         ScrollBar_Dtor(&menu->scrollBar, 2);
         ListCursor_Dtor(&menu->equipCursor, 2);
         ListCursor_Dtor(&menu->itemCursor, 2);
@@ -209,9 +209,8 @@ void ItemMenu_LoadAssets(ItemMenu *menu)
     }
 }
 
-void ItemMenu_UpdateClose(void *sArg)
+void ItemMenu_UpdateClose(ItemMenu *itemMenu)
 {
-    ItemMenu *itemMenu = (ItemMenu *)sArg;
     switch (itemMenu->state.phase) {
     case 0:
         Layout_PlayMotion(&itemMenu->layout, 1, 1, 0);
@@ -229,7 +228,7 @@ void ItemMenu_Unload(ItemMenu *menu)
     ScrollBar_Release(&menu->scrollBar);
     MenuIndicator_Release(&menu->indicator);
     Layout_Release(&menu->layout);
-    FileRef_Free((FileRef *)(&g_ItemMenuText));
+    FileRef_Free((FileRef *)&g_ItemMenuText);
     TexBank_Free(0x135);
     ResTable_Remove(0x406);
     LayoutRes_Unload(0x406);
@@ -257,13 +256,13 @@ int ItemMenu_CountEquips(ItemMenu *itemMenu)
     return Equip_CountOwned();
 }
 
-int ItemMenu_GetItemAt(int p0, int p1, int *arg2)
+int ItemMenu_GetItemAt(int unused, int p1, int *arg2)
 {
     int result = (int)Item_GetOwnedInCategory(p1, 2, arg2);
     return result;
 }
 
-int ItemMenu_GetEquipAt(int p0, int p1, int count)
+int ItemMenu_GetEquipAt(int unused, int p1, int count)
 {
     int result = (int)Equip_GetOwnedAt(p1, (int *)count);
     return result;
@@ -328,9 +327,8 @@ inline int Count(ItemMenu *menu)
     return menu->tab == 0 ? ItemMenu_CountItems(menu) : ItemMenu_CountEquips(menu);
 }
 
-void ItemMenu_UpdateOpen(void *sArg)
+void ItemMenu_UpdateOpen(ItemMenu *menu)
 {
-    ItemMenu *menu = (ItemMenu *)sArg;
     switch (menu->state.phase) {
     case 0: {
         ItemMenuParams *data = &menu->params;

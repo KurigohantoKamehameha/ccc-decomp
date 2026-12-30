@@ -238,7 +238,7 @@ int Battle_IsVoicePlaying(Battle *battle)
     return 0;
 }
 
-int Battle_GetPairVoice(Battle *battle, int arg1)
+int Battle_GetPairVoice(Battle *battle, int unused)
 {
     int result = -1;
     int kind[2], character[2];
@@ -391,7 +391,7 @@ void Battle_CloseEffects(Battle *battle)
 
 void Battle_StartBgm(Battle *battle)
 {
-    Atrac *stream = &(*(Atrac *)&g_Sound->channels);
+    Atrac *stream = (Atrac *)&g_Sound->channels;
     battle->savedTrack = stream->voiceId;
 
     BattleUnit **units = battle->units;

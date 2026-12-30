@@ -65,7 +65,7 @@ int Battle_GetCmdMpCost(Battle *battle, int side, int slot);
 int Battle_GetDistanceBand(Battle *battle, float distance);
 BattleHud *Battle_GetHud(void);
 int Battle_GetInfoRank(Battle *battle, int i, int maximum, int skipBonus);
-int Battle_GetPairVoice(Battle *battle, int arg1);
+int Battle_GetPairVoice(Battle *battle, int unused);
 BattleUnit *Battle_GetPlayerUnit(int unused);
 BattleSideCopy Battle_GetSide(int i);
 int Battle_GetStoryVoice(Battle *battle);

@@ -386,7 +386,7 @@ void Battle_StartHouguFieldEnd(Battle *battle)
     g_BattleFadeEffect->blend = -1;
 
     Sound *sound = g_Sound;
-    Atrac *stream = &(*(Atrac *)&sound->channels);
+    Atrac *stream = (Atrac *)&sound->channels;
     if (stream->voiceId != battle->track) {
         BattleReference saved(battle);
         int fadeTicks = 15;
@@ -1358,13 +1358,13 @@ int Battle_StartUnitAction(Battle *view, int idx, int arg)
         if (who != -1 && part != -1) {
             HudHelp_Set((HudHelp *)&battleHud->helpFrame, on != 0, who, part);
             if (who == 0) {
-                Layout_ShowPartNamed((Layout *)(&view->hud->helpLayout.mob), s_skl_name_pc, 1);
-                Layout_ShowPartNamed((Layout *)(&view->hud->helpLayout.mob), s_skl_name_enm, 0);
-                Layout_SetPartNamed((Layout *)(&view->hud->helpLayout.mob), s_skl_name_pc, view->hud->helpPart);
+                Layout_ShowPartNamed((Layout *)&view->hud->helpLayout.mob, s_skl_name_pc, 1);
+                Layout_ShowPartNamed((Layout *)&view->hud->helpLayout.mob, s_skl_name_enm, 0);
+                Layout_SetPartNamed((Layout *)&view->hud->helpLayout.mob, s_skl_name_pc, view->hud->helpPart);
             } else if (who == 1) {
-                Layout_ShowPartNamed((Layout *)(&view->hud->helpLayout.mob), s_skl_name_enm, 1);
-                Layout_ShowPartNamed((Layout *)(&view->hud->helpLayout.mob), s_skl_name_pc, 0);
-                Layout_SetPartNamed((Layout *)(&view->hud->helpLayout.mob), s_skl_name_enm, view->hud->helpPart);
+                Layout_ShowPartNamed((Layout *)&view->hud->helpLayout.mob, s_skl_name_enm, 1);
+                Layout_ShowPartNamed((Layout *)&view->hud->helpLayout.mob, s_skl_name_pc, 0);
+                Layout_SetPartNamed((Layout *)&view->hud->helpLayout.mob, s_skl_name_enm, view->hud->helpPart);
             }
         }
     }

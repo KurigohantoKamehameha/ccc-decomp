@@ -232,7 +232,7 @@ static inline void PickSakuraFace(int &s2, int &s1)
     }
 }
 
-void DungeonLog_SetCharaFace(DungeonHud *dungeonHud, int a1, int arg2)
+void DungeonLog_SetCharaFace(DungeonHud *dungeonHud, int a1, int unused)
 {
     int s2 = -1;
     int s1 = 0;

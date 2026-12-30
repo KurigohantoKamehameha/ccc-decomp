@@ -38,7 +38,7 @@ inline Obj2 *Cur()
 
 int Dialog_LoadAssets(void)
 {
-    int r0 = (int)LayoutRes_Load((const char *)(&s_interface_dialog_0000_dat), 0x41E, (int)g_DialogMotionCount);
+    int r0 = (int)LayoutRes_Load((const char *)&s_interface_dialog_0000_dat, 0x41E, (int)g_DialogMotionCount);
     if (r0 == 0) {
         return 0;
     }
@@ -46,11 +46,11 @@ int Dialog_LoadAssets(void)
     if (r1 == 0) {
         return 0;
     }
-    int r2 = (int)ResTable_Add((const char *)(&s_interface_dialog_0000_mob), 0x41E);
+    int r2 = (int)ResTable_Add((const char *)&s_interface_dialog_0000_mob, 0x41E);
     if (r2 == 0) {
         return 0;
     }
-    FileRef_Load((int)(&s_interface_cmn_dialog_bin), (FileRef *)(&g_DialogText), (int)(&g_DialogTextSize));
+    FileRef_Load((int)(&s_interface_cmn_dialog_bin), (FileRef *)&g_DialogText, (int)(&g_DialogTextSize));
     return 1;
 }
 

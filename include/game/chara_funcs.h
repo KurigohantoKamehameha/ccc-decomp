@@ -18,8 +18,8 @@ void Chara_AddHpRatio(Actor *actor, float ratio);
 void Chara_AddMp(Actor *actor, int change);
 void Chara_AddMpRatio(Actor *actor, float ratio);
 int Chara_CountSkills(int actor);
-void Chara_FillHp(Actor *actor, unsigned char f, int arg2);
-void Chara_FillMp(Actor *actor, unsigned char f, int arg2);
+void Chara_FillHp(Actor *actor, unsigned char f, int unused);
+void Chara_FillMp(Actor *actor, unsigned char f, int unused);
 int Chara_FindIdByName(const char *name);
 void Chara_FreeDungeonIcon(int key, int alt, unsigned char c);
 void Chara_FreeTextures(CharaTextures *set);
@@ -52,10 +52,10 @@ int Chara_GetMp(Actor *actor);
 float Chara_GetMpPercent(Actor *actor);
 int Chara_GetParamId(Actor *actor);
 short Chara_GetRareDropRate(Actor *actor);
-int Chara_GetScaledMaxHp(Actor *actor, int arg1);
+int Chara_GetScaledMaxHp(Actor *actor, int unused);
 int Chara_GetSkill(Actor *actor, int index, unsigned char skipCheck, bool variant);
 const char *Chara_GetName(int charaId);
-int Chara_GetSpecialSkill(Actor *actor, unsigned char skipCheck, unsigned char variant, int arg3);
+int Chara_GetSpecialSkill(Actor *actor, unsigned char skipCheck, unsigned char variant, int unused);
 int Chara_GetStrength(Actor *actor);
 void Chara_InitCommon(void);
 void Chara_InitDataList(void);
@@ -82,7 +82,7 @@ void Chara_SetCharaId(Actor *actor, int charaId);
 void Chara_SetTaskEnabled(unsigned char a);
 #ifdef __cplusplus
 void Chara_InitParams(Actor *actor, int id, void *data, bool own);
-Actor *Chara_LoadModel(int side, int kind, int id, int slot, int charaId, bool player, int arg6, int arg7, int arg8, int num, int variant, bool quiet, bool force, bool alt, bool async);
+Actor *Chara_LoadModel(int side, int kind, int id, int slot, int charaId, bool player, int arg6, int arg7, int unused, int num, int variant, bool quiet, bool force, bool alt, bool async);
 }
 #endif
 

@@ -682,7 +682,7 @@ void GameCamera_PlaceAround(
     Vec3_RotateX((Vec3 *)w, (Vec3 *)&d, pitch * 0.0174532924f);
     AddTo(h, *at);
     w = &f;
-    Vec3_NormalizeXZ(dir, &a);
+    Vec3_NormalizeXZ((const Vec3 *)dir, (Vec3 *)&a);
     Vec3_RotateY((Vec3 *)w, (Vec3 *)&a, yaw * 0.0174532924f);
     PlaceAroundScale(d, *w, distance);
     PlaceAroundAdd(e, *at, d);

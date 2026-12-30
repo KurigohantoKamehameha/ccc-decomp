@@ -275,42 +275,41 @@ void NameEntry_UpdateOpen(NameEntry *nameEntry)
     }
 }
 
-void NameEntry_UpdateMessage(void *screen)
+void NameEntry_UpdateMessage(NameEntry *screen)
 {
-    int step = ((NameEntry *)screen)->state.phase;
-    ((NameEntry *)screen)->cursorOffset.y = 0.0f;
-    if (NameEntry_IsPrevState((ScreenState *)((char *)&((NameEntry *)screen)->state), NameEntry_UpdateName_method)) {
-        if (!((NameEntry *)screen)->edited) {
-            ((NameEntry *)screen)->cursorOffset.x = (float)(((NameEntry *)screen)->familyCursor * 18);
+    int step = screen->state.phase;
+    screen->cursorOffset.y = 0.0f;
+    if (NameEntry_IsPrevState(&screen->state, NameEntry_UpdateName_method)) {
+        if (!screen->edited) {
+            screen->cursorOffset.x = (float)(screen->familyCursor * 18);
         } else {
-            int last = ((NameEntry *)screen)->givenCursor;
+            int last = screen->givenCursor;
             if (last >= 4)
                 last = 3;
-            ((NameEntry *)screen)->cursorOffset.x = (float)(last * 18 + 80);
+            screen->cursorOffset.x = (float)(last * 18 + 80);
         }
-    } else if (NameEntry_IsPrevState(
-                   (ScreenState *)((char *)&((NameEntry *)screen)->state), NameEntry_UpdateNick_method) == 1) {
-        ((NameEntry *)screen)->cursorOffset.x = (float)(((NameEntry *)screen)->nickCursor * 18);
+    } else if (NameEntry_IsPrevState(&screen->state, NameEntry_UpdateNick_method) == 1) {
+        screen->cursorOffset.x = (float)(screen->nickCursor * 18);
     }
-    ((NameEntry *)screen)->tableOpen = 1;
+    screen->tableOpen = 1;
     switch (step) {
     case 0: {
-        void *entry = (void *)StringList_Find(((NameEntry *)screen)->strings, ((NameEntry *)screen)->error);
-        PopupDialog_SetMode((PopupDialog *)((char *)&((NameEntry *)screen)->dialog), 1);
-        PopupDialog_SetText((PopupDialog *)((char *)&((NameEntry *)screen)->dialog), (const char *)entry, 0);
+        void *entry = (void *)StringList_Find(screen->strings, screen->error);
+        PopupDialog_SetMode(&screen->dialog, 1);
+        PopupDialog_SetText(&screen->dialog, (const char *)entry, 0);
         Vec2A origin;
         origin.x = 0.0f;
         origin.y = 0.0f;
-        ((NameEntry *)screen)->dialog.offset = origin;
-        NameEntry_SetPhase((ScreenState *)((char *)&((NameEntry *)screen)->state), 1);
+        screen->dialog.offset = origin;
+        NameEntry_SetPhase(&screen->state, 1);
         break;
     }
     case 1:
-        if (!PopupDialog_IsOpen((PopupDialog *)((char *)&((NameEntry *)screen)->dialog)))
-            NameEntry_SetPhase((ScreenState *)((char *)&((NameEntry *)screen)->state), 2);
+        if (!PopupDialog_IsOpen(&screen->dialog))
+            NameEntry_SetPhase(&screen->state, 2);
         break;
     case 2:
-        NameEntry_RestoreState((char *)&((NameEntry *)screen)->state);
+        NameEntry_RestoreState(&screen->state);
         break;
     }
 }
@@ -386,19 +385,19 @@ int NameEntry_UpdateButtons(NameEntry *entry, int locked, int se)
 
 bool NameEntry_HasFamilyName(NameEntry *entry)
 {
-    char *p = ((char *)&entry->params);
+    char *p = (char *)&entry->params;
     return memcmp(p + 16, g_NameEntryBlankName, 8) != 0;
 }
 
 bool NameEntry_HasGivenName(NameEntry *entry)
 {
-    char *p = ((char *)&entry->params);
+    char *p = (char *)&entry->params;
     return memcmp(p + 4, g_NameEntryBlankName, 8) != 0;
 }
 
 bool NameEntry_HasNick(NameEntry *entry)
 {
-    char *p = ((char *)&entry->params);
+    char *p = (char *)&entry->params;
     return memcmp(p + 28, g_NameEntryBlankNick, 8) != 0;
 }
 
@@ -1206,94 +1205,90 @@ inline void Edit(NameEntry *menu, bool &first)
     }
 }
 
-void NameEntry_UpdateName(void *entry)
+void NameEntry_UpdateName(NameEntry *entry)
 {
-    ((NameEntry *)entry)->tableOpen = 1;
-    bool first = !((NameEntry *)entry)->edited;
-    switch (((NameEntry *)entry)->state.phase) {
+    entry->tableOpen = 1;
+    bool first = !entry->edited;
+    switch (entry->state.phase) {
     case 0:
-        if (NameEntry_IsPrevState((ScreenState *)((char *)&((NameEntry *)entry)->state), NameEntry_UpdateNick_method) ==
-                1 ||
-            NameEntry_IsPrevState(
-                (ScreenState *)((char *)&((NameEntry *)entry)->state), NameEntry_UpdateMessage_method) == 1) {
-            NameEntry_SetPhase((ScreenState *)((char *)&((NameEntry *)entry)->state), 2);
+        if (NameEntry_IsPrevState(&entry->state, NameEntry_UpdateNick_method) == 1 ||
+            NameEntry_IsPrevState(&entry->state, NameEntry_UpdateMessage_method) == 1) {
+            NameEntry_SetPhase(&entry->state, 2);
         } else {
-            Layout *layout = &((NameEntry *)entry)->layout;
+            Layout *layout = &entry->layout;
             Layout_PlayMotion(layout, 11, 1, 0);
-            NameRequest *nameRequest = (NameRequest *)(&((NameEntry *)entry)->params);
+            NameRequest *nameRequest = (NameRequest *)&entry->params;
             if (nameRequest->index == 0)
                 Layout_SetPartNamed(layout, s_enter_chara, 0x12D0001);
             else
                 Layout_SetPartNamed(layout, s_enter_chara, 0x12D0002);
             Layout_ShowPartNamed(layout, s_select_base_add, 1);
-            NameEntry_SetPhase((ScreenState *)((char *)&((NameEntry *)entry)->state), 1);
+            NameEntry_SetPhase(&entry->state, 1);
         }
         break;
     case 1:
-        if (Layout_IsMotionStop(&((NameEntry *)entry)->layout) == 1)
-            NameEntry_SetPhase((ScreenState *)((char *)&((NameEntry *)entry)->state), 2);
+        if (Layout_IsMotionStop(&entry->layout) == 1)
+            NameEntry_SetPhase(&entry->state, 2);
         break;
     case 2:
-        if (NameEntry_UpdateCursor(((NameEntry *)entry)))
+        if (NameEntry_UpdateCursor(entry))
             break;
-        if (((NameEntry *)entry)->tableMode != 3) {
-            if (MenuInput_IsCirclePressed(-1) && ((NameEntry *)entry)->column) {
+        if (entry->tableMode != 3) {
+            if (MenuInput_IsCirclePressed(-1) && entry->column) {
                 if (first)
-                    NameEntry_WriteFamilyNameChar(((NameEntry *)entry),
-                        NameEntry_GetTableChar(((NameEntry *)entry), ((NameEntry *)entry)->tableMode));
+                    NameEntry_WriteFamilyNameChar(entry, NameEntry_GetTableChar(entry, entry->tableMode));
                 else
-                    NameEntry_WriteGivenNameChar(((NameEntry *)entry),
-                        NameEntry_GetTableChar(((NameEntry *)entry), ((NameEntry *)entry)->tableMode));
+                    NameEntry_WriteGivenNameChar(entry, NameEntry_GetTableChar(entry, entry->tableMode));
             } else {
-                Edit((NameEntry *)entry, first);
+                Edit(entry, first);
             }
         } else {
-            char *t = NameEntry_GetPressedKanji(((NameEntry *)entry));
+            char *t = NameEntry_GetPressedKanji(entry);
             if (t) {
                 if (first)
-                    NameEntry_WriteFamilyNameChar(((NameEntry *)entry), t);
+                    NameEntry_WriteFamilyNameChar(entry, t);
                 else
-                    NameEntry_WriteGivenNameChar(((NameEntry *)entry), t);
+                    NameEntry_WriteGivenNameChar(entry, t);
             } else {
-                Edit((NameEntry *)entry, first);
+                Edit(entry, first);
             }
         }
         break;
     case 5: {
-        NameRequest *nameRequest = (NameRequest *)(&((NameEntry *)entry)->params);
+        NameRequest *nameRequest = (NameRequest *)&entry->params;
         if (nameRequest->index == 0) {
-            Layout_PlayMotion(&((NameEntry *)entry)->layout, 1, 1, 1);
-            ((NameEntry *)entry)->scrollLocked = 1;
+            Layout_PlayMotion(&entry->layout, 1, 1, 1);
+            entry->scrollLocked = 1;
         } else {
-            Layout_PlayMotion(&((NameEntry *)entry)->layout, 4, 1, 1);
-            ((NameEntry *)entry)->scrollLocked = 1;
+            Layout_PlayMotion(&entry->layout, 4, 1, 1);
+            entry->scrollLocked = 1;
         }
-        NameEntry_SetPhase((ScreenState *)((char *)&((NameEntry *)entry)->state), 6);
+        NameEntry_SetPhase(&entry->state, 6);
         break;
     }
     case 6:
-        if (Layout_IsMotionStop(&((NameEntry *)entry)->layout) == 1) {
-            NameEntry_SetState((ScreenState *)((char *)&((NameEntry *)entry)->state), NameEntry_UpdateGender_method, 0);
-            ((NameEntry *)entry)->tableOpen = 0;
-            ((NameEntry *)entry)->scrollLocked = 0;
+        if (Layout_IsMotionStop(&entry->layout) == 1) {
+            NameEntry_SetState(&entry->state, NameEntry_UpdateGender_method, 0);
+            entry->tableOpen = 0;
+            entry->scrollLocked = 0;
         }
         break;
     case 4:
-        NameEntry_SetState((ScreenState *)((char *)&((NameEntry *)entry)->state), NameEntry_UpdateNick_method, 0);
+        NameEntry_SetState(&entry->state, NameEntry_UpdateNick_method, 0);
         break;
     case 3:
-        NameEntry_SetState((ScreenState *)((char *)&((NameEntry *)entry)->state), NameEntry_UpdateMessage_method, 0);
+        NameEntry_SetState(&entry->state, NameEntry_UpdateMessage_method, 0);
         break;
     }
     if (first) {
-        ((NameEntry *)entry)->cursorOffset.x = ((NameEntry *)entry)->familyCursor * 18.0f;
-        ((NameEntry *)entry)->cursorOffset.y = 0.0f;
+        entry->cursorOffset.x = entry->familyCursor * 18.0f;
+        entry->cursorOffset.y = 0.0f;
     } else {
-        int n = ((NameEntry *)entry)->givenCursor;
+        int n = entry->givenCursor;
         if (n >= 4)
             n = 3;
-        ((NameEntry *)entry)->cursorOffset.x = n * 18 + 80;
-        ((NameEntry *)entry)->cursorOffset.y = 0.0f;
+        entry->cursorOffset.x = n * 18 + 80;
+        entry->cursorOffset.y = 0.0f;
     }
 }
 
@@ -1393,7 +1388,7 @@ void NameEntry_UpdateConfirm(NameEntry *nameEntry)
         Layout *layout = &nameEntry->layout;
         Layout_ShowPartNamed(layout, s_select_base_add, 0);
         void *t = (void *)StringList_Find(nameEntry->strings, -1);
-        char *w = ((char *)&nameEntry->dialog);
+        char *w = (char *)&nameEntry->dialog;
         PopupDialog_SetMode((PopupDialog *)w, 4);
         PopupDialog_SetNoPause((PopupDialog *)w, 0);
         PopupDialog_SetLayer((PopupDialog *)w, 1);
@@ -1421,7 +1416,7 @@ void NameEntry_UpdateConfirm(NameEntry *nameEntry)
         }
         break;
     case 3:
-        char *seq = ((char *)&nameEntry->state);
+        char *seq = (char *)&nameEntry->state;
         NameEntry_SetPhase((ScreenState *)seq, 5);
         NameRequest r = (*(NameRequest *)&nameEntry->params);
         r.x = 1;
@@ -1466,9 +1461,8 @@ struct UpdateFinishH {
         s[i + 1] = 0;                                                                                                  \
     }
 
-void NameEntry_UpdateFinish(void *sArg)
+void NameEntry_UpdateFinish(NameEntry *entry)
 {
-    NameEntry *entry = (NameEntry *)sArg;
     NameRequest r;
     switch (entry->state.phase) {
     case 0:
@@ -1652,7 +1646,7 @@ void NameEntry_DrawTable(NameEntry *entry, bool a, void *b)
         return;
     InitTablePositions();
     Pos2W p(0.0f, 0.0f);
-    Layout_GetPartPos(&entry->layout, Layout_FindPart((Layout *)(&entry->layout), s_font_00_4), (Vec2 *)&p);
+    Layout_GetPartPos(&entry->layout, Layout_FindPart(&entry->layout, s_font_00_4), (Vec2 *)&p);
     p.y += g_NameEntryTablePos2.y * 0.5f - 1.0f;
     Pos2W q(p.x, p.y);
     int mode = entry->tableMode;

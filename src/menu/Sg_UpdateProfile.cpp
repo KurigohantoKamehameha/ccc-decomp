@@ -132,7 +132,7 @@ static inline void OpenVoiceList(Sg *sg, SgParams &q)
     FadeRect_FadeIn(&sg->fade);
     Sg_SetPhase(&sg->state, 4);
     {
-        Atrac *atrac = &(*(Atrac *)&g_Sound->channels);
+        Atrac *atrac = (Atrac *)&g_Sound->channels;
         sg->savedVoice = atrac->voiceId;
     }
     Sound_StopVoice(g_Sound, 0, 0x1E);
@@ -292,7 +292,7 @@ static inline void CloseVoiceList(Sg *sg)
     }
 }
 
-void Sg_UpdateProfile(Sg *sg, int arg1)
+void Sg_UpdateProfile(Sg *sg, int unused)
 {
     SgParams q = sg->params;
     AssetSelection g = SgEntry_Get(Sg_GetSelectedEntry(sg));

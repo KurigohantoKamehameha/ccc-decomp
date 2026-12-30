@@ -39,7 +39,7 @@ void DungeonHud_PushCharaMsg(int id);
 void DungeonHud_PushLog(int speaker, const char *text, int voice, int time, int face);
 void DungeonHud_SetEnemyFlag(int a, unsigned char b);
 void DungeonHud_SetMinimapEnemyFlag(DungeonHud *dungeonHud, int a, unsigned char b);
-void DungeonHud_SetupLayout(void *s);
+void DungeonHud_SetupLayout(DungeonHud *s);
 void DungeonHud_Show(void);
 void DungeonHud_ShowCounters(void);
 void DungeonHud_ShowMap(void);

@@ -97,7 +97,7 @@ void CharaParam_SetLevel(int level, int b, CharaParamView *charaParam)
     }
 }
 
-int Param_AddPercent(int a, int b, int c, bool arg3)
+int Param_AddPercent(int a, int b, int c, bool unused)
 {
     if (c != -1 && b == 1)
         a = (int)((float)(a * (c + 100)) / 100.0f);

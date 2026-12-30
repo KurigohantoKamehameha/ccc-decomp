@@ -25,7 +25,7 @@ void Backlog_Dtor(int param_1, unsigned int param_2);
 void Backlog_EndBlock(int a);
 int Backlog_Get(void);
 int Backlog_IsOpen(void);
-int Backlog_IsShown(int arg0);
+int Backlog_IsShown(int unused);
 void Backlog_LoadMob(Backlog *backlog);
 void Backlog_Open(Backlog *s);
 void Backlog_OpenCurrent(void);

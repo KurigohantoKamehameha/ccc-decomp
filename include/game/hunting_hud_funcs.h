@@ -10,7 +10,7 @@ void HuntingHud_ClearHidden(void);
 void HuntingHud_Close(void);
 HuntingHud *HuntingHud_Ctor(HuntingHud *huntingHud);
 void HuntingHud_Draw(int a, int b, int c, int d);
-void HuntingHud_DrawCounts(HuntingHud *huntingHud, int arg1, int arg2, int arg3);
+void HuntingHud_DrawCounts(HuntingHud *huntingHud, int unused, int unused2, int unused3);
 void HuntingHud_Dtor(HuntingHud *huntingHud, int f);
 void HuntingHud_Hide(void);
 void HuntingHud_SetHidden(void);

@@ -393,9 +393,8 @@ void StatusMenu_UpdateOpen(StatusMenu *status)
     }
 }
 
-void StatusMenu_UpdateClose(void *oArg)
+void StatusMenu_UpdateClose(StatusMenu *statusMenu)
 {
-    StatusMenu *statusMenu = (StatusMenu *)oArg;
     switch (statusMenu->state.phase) {
     case 0: {
         int m = 6;
@@ -532,7 +531,7 @@ void StatusMenu_SetupExtraSurfaces(Surface *surfaces)
     }
 }
 
-void StatusMenu_ReleaseExtraPanel(int arg0)
+void StatusMenu_ReleaseExtraPanel(int unused)
 {
 }
 
@@ -731,8 +730,8 @@ inline void SetA(Surface *surface, int c)
 static inline void DrawOutfitName(StatusMenu *drawServantProfile, Save *save)
 {
     Pos2W p(0.0f, 0.0f);
-    Layout_GetPartPos(&drawServantProfile->layout,
-        Layout_FindPart((Layout *)((char *)&drawServantProfile->layout), g_StatusMenuFont03Part), (Vec2 *)&p);
+    Layout_GetPartPos(
+        &drawServantProfile->layout, Layout_FindPart(&drawServantProfile->layout, g_StatusMenuFont03Part), (Vec2 *)&p);
     LayoutColor c = Layout_GetPartColorNamed(&drawServantProfile->layout, g_StatusMenuFont03Part);
     c.rgba[0] = 0xF0;
     c.rgba[1] = 0xF0;
@@ -766,7 +765,7 @@ static inline void DrawOutfitName(StatusMenu *drawServantProfile, Save *save)
             break;
         }
     }
-    const char *text = (const char *)Chunk_Find(((char *)&drawServantProfile->text), id);
+    const char *text = (const char *)Chunk_Find(&drawServantProfile->text, id);
     if (text)
         Layout_DrawText(&drawServantProfile->layout, (const Vec2 *)&p, (const Vec2 *)((Pos2W *)&g_LayoutTextScale),
             text, c.word, 16, 3);
@@ -833,7 +832,7 @@ void StatusMenu_DrawServantProfile(void *menu)
         }
         Pos2W p(0.0f, 0.0f);
         Layout_GetPartPos(&drawServantProfile->layout,
-            Layout_FindPart((Layout *)((char *)&drawServantProfile->layout), g_StatusMenuStHpGage00Part), (Vec2 *)&p);
+            Layout_FindPart(&drawServantProfile->layout, g_StatusMenuStHpGage00Part), (Vec2 *)&p);
         LayoutColor c = Layout_GetPartColorNamed(&drawServantProfile->layout, g_StatusMenuStHpGage00Part);
         Gauge_SetPos(&drawServantProfile->servant.hpGauge, &p);
         Gauge_SetColor(&drawServantProfile->servant.hpGauge, c.word);
@@ -879,7 +878,7 @@ void StatusMenu_DrawServantProfile(void *menu)
         }
         Pos2W p(0.0f, 0.0f);
         Layout_GetPartPos(&drawServantProfile->layout,
-            Layout_FindPart((Layout *)((char *)&drawServantProfile->layout), g_StatusMenuStMpGage00Part), (Vec2 *)&p);
+            Layout_FindPart(&drawServantProfile->layout, g_StatusMenuStMpGage00Part), (Vec2 *)&p);
         LayoutColor c = Layout_GetPartColorNamed(&drawServantProfile->layout, g_StatusMenuStMpGage00Part);
         Gauge_SetPos(&drawServantProfile->servant.mpGauge, &p);
         Gauge_SetColor(&drawServantProfile->servant.mpGauge, c.word);
@@ -914,7 +913,7 @@ void StatusMenu_DrawServantProfile(void *menu)
         Pos2W u;
         Pos2W p(0.0f, 0.0f);
         Layout_GetPartPos(&drawServantProfile->layout,
-            Layout_FindPart((Layout *)((char *)&drawServantProfile->layout), g_StatusMenuStNo00Part), (Vec2 *)&p);
+            Layout_FindPart(&drawServantProfile->layout, g_StatusMenuStNo00Part), (Vec2 *)&p);
         p.y += 2.0f;
         LayoutColor c = Layout_GetPartColorNamed(&drawServantProfile->layout, g_StatusMenuStNo00Part);
         LayoutColor d = c;
@@ -926,7 +925,7 @@ void StatusMenu_DrawServantProfile(void *menu)
     {
         Pos2W p(0.0f, 0.0f);
         Layout_GetPartPos(&drawServantProfile->layout,
-            Layout_FindPart((Layout *)((char *)&drawServantProfile->layout), g_StatusMenuIcon03Part), (Vec2 *)&p);
+            Layout_FindPart(&drawServantProfile->layout, g_StatusMenuIcon03Part), (Vec2 *)&p);
         LayoutColor c = Layout_GetPartColorNamed(&drawServantProfile->layout, g_StatusMenuIcon03Part);
         drawServantProfile->servant.skillIcon.pos = p;
         SetA(&drawServantProfile->servant.skillIcon, c.word);
@@ -1092,13 +1091,13 @@ void StatusMenu_UpdatePlayerPanel(StatusMenu *statusMenu)
     V b;
     Layout_GetPartPos(layout, Layout_FindPart(layout, g_StatusMenuStHpGage01Part), (Vec2 *)&b);
     LayoutColor cb = Layout_GetPartColorNamed(layout, g_StatusMenuStHpGage01Part);
-    Gauge_SetPos((Gauge *)((char *)&statusMenu->player.hpGauge), (const Pos2W *)&b);
+    Gauge_SetPos(&statusMenu->player.hpGauge, (const Pos2W *)&b);
     Gauge_SetColor(&statusMenu->player.hpGauge, cb.word);
     Gauge_SetRate(&statusMenu->player.hpGauge, max <= 0 ? 0.0f : (float)cur / (float)max);
     V c;
     Layout_GetPartPos(layout, Layout_FindPart(layout, g_StatusMenuShar32x3212Part), (Vec2 *)&c);
     LayoutColor cc = Layout_GetPartColorNamed(layout, g_StatusMenuShar32x3212Part);
-    Gauge_SetPos((Gauge *)((char *)&statusMenu->player.mpGauge), (const Pos2W *)&c);
+    Gauge_SetPos(&statusMenu->player.mpGauge, (const Pos2W *)&c);
     int col = 0xC8FFFFFF;
     if (cc.rgba[3] < 0xC8)
         col = (cc.rgba[3] << 24) | 0xFFFFFF;
@@ -1185,11 +1184,9 @@ static inline void DrawServantSkillText(
     StatusMenu *statusMenu, const Pos2W &p1, Pos2W &p2, Pos2W &p3, const TintColor &w, int &sel, const int &id)
 {
     const char *t1 = ChaData_Text2(id);
-    Layout_DrawText((Layout *)((char *)&statusMenu->layout), (const Vec2 *)&p2, (const Vec2 *)&g_LayoutTextScale, t1,
-        w.word, 16, 3);
+    Layout_DrawText(&statusMenu->layout, (const Vec2 *)&p2, (const Vec2 *)&g_LayoutTextScale, t1, w.word, 16, 3);
     const char *t2 = ChaData_Text3(id);
-    Layout_DrawText((Layout *)((char *)&statusMenu->layout), (const Vec2 *)&p3, (const Vec2 *)&g_LayoutTextScale, t2,
-        w.word, 16, 3);
+    Layout_DrawText(&statusMenu->layout, (const Vec2 *)&p3, (const Vec2 *)&g_LayoutTextScale, t2, w.word, 16, 3);
     if (t1 || t2) {
         int res = Skill_GetIcon(id);
         Surface_SetResource(&statusMenu->extra.surface370, res);
@@ -1242,12 +1239,12 @@ extern void StatusMenu_DrawProfile(StatusMenu *statusMenu)
     }
     EquipParam *it = (EquipParam *)Equip_GetSlot0();
     if (it) {
-        Layout_DrawTextNamed(&statusMenu->layout, g_StatusMenuFont01Part, (const Vec2 *)&g_LayoutTextScale, it->name,
+        Layout_DrawTextNamed(&statusMenu->layout, g_StatusMenuFont01Part, &g_LayoutTextScale, it->name,
             (const Vec2 *)&Pos2W(-8.0f, 0.0f), 16, 3, -1, 0);
         statusMenu->player.equippedMarks[0].flags &= ~g_SurfaceHidden;
     } else {
-        Layout_DrawTextNamed(&statusMenu->layout, g_StatusMenuFont01Part, (const Vec2 *)&g_LayoutTextScale,
-            g_EquipSlotEmptyText, (const Vec2 *)&Pos2W(-8.0f, 0.0f), 16, 3, -1, 0);
+        Layout_DrawTextNamed(&statusMenu->layout, g_StatusMenuFont01Part, &g_LayoutTextScale, g_EquipSlotEmptyText,
+            (const Vec2 *)&Pos2W(-8.0f, 0.0f), 16, 3, -1, 0);
         statusMenu->player.equippedMarks[0].flags |= g_SurfaceHidden;
     }
     {
@@ -1263,12 +1260,12 @@ extern void StatusMenu_DrawProfile(StatusMenu *statusMenu)
     {
         EquipParam *it = (EquipParam *)Equip_GetSlot1();
         if (it) {
-            Layout_DrawTextNamed(&statusMenu->layout, g_StatusMenuFont02Part, (const Vec2 *)&g_LayoutTextScale,
-                it->name, (const Vec2 *)&Pos2W(-8.0f, 0.0f), 16, 3, -1, 0);
+            Layout_DrawTextNamed(&statusMenu->layout, g_StatusMenuFont02Part, &g_LayoutTextScale, it->name,
+                (const Vec2 *)&Pos2W(-8.0f, 0.0f), 16, 3, -1, 0);
             statusMenu->player.equippedMarks[1].flags &= ~g_SurfaceHidden;
         } else {
-            Layout_DrawTextNamed(&statusMenu->layout, g_StatusMenuFont02Part, (const Vec2 *)&g_LayoutTextScale,
-                g_EquipSlotEmptyText, (const Vec2 *)&Pos2W(-8.0f, 0.0f), 16, 3, -1, 0);
+            Layout_DrawTextNamed(&statusMenu->layout, g_StatusMenuFont02Part, &g_LayoutTextScale, g_EquipSlotEmptyText,
+                (const Vec2 *)&Pos2W(-8.0f, 0.0f), 16, 3, -1, 0);
             statusMenu->player.equippedMarks[1].flags |= g_SurfaceHidden;
         }
     }

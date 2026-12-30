@@ -91,7 +91,7 @@ void Bpt_Init(Bpt *bpt)
     Task_SetEnabled((Task *)bpt, 0);
 }
 
-void Bpt_Start(Bpt *bpt, unsigned int src, unsigned int param_3, int arg3)
+void Bpt_Start(Bpt *bpt, unsigned int src, unsigned int param_3, int unused)
 {
     unsigned int uVar1;
 

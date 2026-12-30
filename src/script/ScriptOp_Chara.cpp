@@ -581,7 +581,7 @@ FORCE_INLINE void LookAtActor(Script *script)
     Pos3W head, headCopy;
     Pos3W *out = &headCopy;
     Actor_GetHeadPos(target, &head);
-    Vec3_Copy(out, &head);
+    Vec3_Copy((Vec3 *)out, (Vec3 *)&head);
     Actor_LookAtActor(actor, out, target->id);
 }
 
@@ -619,7 +619,7 @@ FORCE_INLINE void StartLookAtActor(Script *script)
     Pos3W head, headCopy;
     Pos3W *out = &headCopy;
     Actor_GetHeadPos(target, &head);
-    Vec3_Copy(out, &head);
+    Vec3_Copy((Vec3 *)out, (Vec3 *)&head);
     Actor_StartLookAtActor(actor, out, target->id);
 }
 

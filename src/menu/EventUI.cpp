@@ -176,7 +176,7 @@ void EventUI_Finish(EventUI *event)
     EventUI_SetParam(&event->state, &t);
 }
 
-void EventUI_StartOpen(EventUI *event, int image, int partImage, int arg3)
+void EventUI_StartOpen(EventUI *event, int image, int partImage, int unused)
 {
     EventUIParams t;
     event->image = image;
@@ -201,7 +201,7 @@ void EventUI_StartClose(EventUI *event)
 int EventUI_GetFinished(EventUI *event)
 {
     unsigned char *new_var;
-    new_var = (unsigned char *)((char *)&event->params);
+    new_var = (unsigned char *)&event->params;
     return (int)(*new_var);
 }
 

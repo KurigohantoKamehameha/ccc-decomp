@@ -131,7 +131,7 @@ void GameOver_Dtor(GameOver *over, int f)
     if (over) {
         over->vtable = GameOver_vtable;
         FileBuf_Release((FileBuffer *)&over->text);
-        FileBuf_Dtor((int)((char *)&over->text), 2);
+        FileBuf_Dtor((int)&over->text, 2);
         PopupDialog_Dtor(&over->dialog, 2);
         Task_Dtor((Task *)over, 0);
         if (f & 1)
@@ -189,14 +189,14 @@ void GameOver_Open(void)
         GameOver_RequestPack();
 }
 
-int GameOver_UpdateOpen(int arg0, int arg1, int arg2, int arg3)
+int GameOver_UpdateOpen(int unused, int unused2, int unused3, int unused4)
 {
     if (g_GameOver)
         return GameOver_LoadIfReady(g_GameOver);
     return 0;
 }
 
-void GameOver_Close(int arg0, int arg1, int arg2, int arg3)
+void GameOver_Close(int unused, int unused2, int unused3, int unused4)
 {
     if (g_GameOver)
         GameOver_ReleasePack();
@@ -228,7 +228,7 @@ void GameOver_RequestPack(void)
     Pak_Request("pack/gameover", 0, -1, 0, 0);
 }
 
-int GameOver_LoadIfReady(void *arg0)
+int GameOver_LoadIfReady(void *unused)
 {
     int r0 = Pak_PendingCount();
     if (r0 != 0) {
@@ -244,7 +244,7 @@ void GameOver_ReleasePack(void)
     Pak_Release((int)("pack/gameover.pak"));
 }
 
-int GameOver_IsReleased(void *arg0)
+int GameOver_IsReleased(void *unused)
 {
     return 1;
 }

@@ -12,6 +12,6 @@ void MainMenuStatusPage_Enter(void *sArg)
     s->word = 0;
 }
 
-void MainMenuStatusPage_Leave(void *arg0)
+void MainMenuStatusPage_Leave(void *unused)
 {
 }

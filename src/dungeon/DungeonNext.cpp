@@ -102,7 +102,7 @@ void DungeonNext_Dtor(DungeonNext *next, int f)
         Layout_Release(&next->layout);
         FileRef_Free((FileRef *)&next->textData);
         LayoutRes_Unload(0x4E);
-        FileBuf_Dtor((int)((char *)&next->text), 2);
+        FileBuf_Dtor((int)&next->text, 2);
         Layout_Delete(&next->layout, 2);
         Task_Dtor((Task *)next, 0);
         if (f & 1)

@@ -160,7 +160,7 @@ void EquipMenu_Dtor(EquipMenu *menu, int f)
         menu->vtable = EquipMenu_vtable;
         PopupDialog_Dtor(&menu->dialog, 2);
         ScrollBar_Dtor(&menu->scrollBar, 2);
-        FileBuf_Dtor((int)((char *)&menu->text), 2);
+        FileBuf_Dtor((int)&menu->text, 2);
         EquipMenuState_Dtor(&menu->state, 2);
         ListCursor_Dtor(&menu->cursor, 2);
         Layout_Dtor(&menu->indicator, 2);
@@ -227,9 +227,8 @@ struct V2 {
     char p[0x50 - 0x38];
 };
 
-void EquipMenu_HideIcons(void *sArg)
+void EquipMenu_HideIcons(EquipMenu *s)
 {
-    EquipMenu *s = (EquipMenu *)sArg;
     for (int i = 0; i < 5; i++) {
         (*(s->countMarks - (-i))).flags |= g_SurfaceHidden;
     }
@@ -649,26 +648,26 @@ void EquipMenu_DrawDetail(EquipMenu *equipMenu, EquipParam *equipParam)
             P2 pos(-8.0f, 0.0f);
             Texts t;
             Equip_FormatEffectText(equipParam, (char **)&t.a, &t.b, &t.c);
-            Layout_DrawTextNamed(&equipMenu->layout, g_EquipMenuFont04Part, (const Vec2 *)&g_LayoutTextScale, mp,
-                (const Vec2 *)&pos, 16, 3, -1, false);
-            Layout_DrawTextNamed(&equipMenu->layout, g_EquipMenuFont05Part, (const Vec2 *)&g_LayoutTextScale, t.a,
-                (const Vec2 *)&pos, 16, 3, -1, false);
+            Layout_DrawTextNamed(&equipMenu->layout, g_EquipMenuFont04Part, &g_LayoutTextScale, mp, (const Vec2 *)&pos,
+                16, 3, -1, false);
+            Layout_DrawTextNamed(&equipMenu->layout, g_EquipMenuFont05Part, &g_LayoutTextScale, t.a, (const Vec2 *)&pos,
+                16, 3, -1, false);
             Surface_SetResource(&equipMenu->effectIcons[0], f);
             pos.y = 21.0f;
             Equip_GetSkillTexts(equipParam, &t.a, &t.b, &t.c);
-            Layout_DrawTextNamed(&equipMenu->layout, g_EquipMenuFont04Part, (const Vec2 *)&g_LayoutTextScale, text,
+            Layout_DrawTextNamed(&equipMenu->layout, g_EquipMenuFont04Part, &g_LayoutTextScale, text,
                 (const Vec2 *)&pos, 16, 3, -1, false);
-            Layout_DrawTextNamed(&equipMenu->layout, g_EquipMenuFont05Part, (const Vec2 *)&g_LayoutTextScale, t.a,
-                (const Vec2 *)&pos, 16, 3, -1, false);
+            Layout_DrawTextNamed(&equipMenu->layout, g_EquipMenuFont05Part, &g_LayoutTextScale, t.a, (const Vec2 *)&pos,
+                16, 3, -1, false);
             Surface_SetResource(&equipMenu->effectIcons[1], e);
         } else {
             P2 pos(-8.0f, 0.0f);
             const char *t1 = equipParam->help, *t2 = equipParam->help2;
-            Layout_DrawTextNamed(&equipMenu->layout, g_EquipMenuFont04Part, (const Vec2 *)&g_LayoutTextScale, t1,
-                (const Vec2 *)&pos, 16, 3, -1, false);
+            Layout_DrawTextNamed(&equipMenu->layout, g_EquipMenuFont04Part, &g_LayoutTextScale, t1, (const Vec2 *)&pos,
+                16, 3, -1, false);
             pos.y += 21.0f;
-            Layout_DrawTextNamed(&equipMenu->layout, g_EquipMenuFont04Part, (const Vec2 *)&g_LayoutTextScale, t2,
-                (const Vec2 *)&pos, 16, 3, -1, false);
+            Layout_DrawTextNamed(&equipMenu->layout, g_EquipMenuFont04Part, &g_LayoutTextScale, t2, (const Vec2 *)&pos,
+                16, 3, -1, false);
         }
         if (equipMenu->helpTab == 0 && text) {
             Layout_ShowPart(&equipMenu->layout, 0x2A, true);
@@ -823,12 +822,12 @@ void EquipMenu_Update(EquipMenu *menu)
     EquipEntry slots[5];
     if (!EquipMenu_IsSecondListSelected(menu)) {
         Pos2 p(0.0f, cur->slot * 23.0f);
-        Layout_SetPartOffsetNamed((Layout *)((char *)&menu->layout), g_EquipMenuShar32x3210Part, (const Vec2 *)&p);
-        Layout_SetPartOffsetNamed((Layout *)((char *)&menu->layout), g_EquipMenuCsl01Part, (const Vec2 *)&p);
+        Layout_SetPartOffsetNamed(&menu->layout, g_EquipMenuShar32x3210Part, (const Vec2 *)&p);
+        Layout_SetPartOffsetNamed(&menu->layout, g_EquipMenuCsl01Part, (const Vec2 *)&p);
     } else {
         Pos2 p(0.0f, (float)cur->row * 21.0f);
-        Layout_SetPartOffsetNamed((Layout *)((char *)&menu->layout), g_EquipMenuShar32x3203Part, (const Vec2 *)&p);
-        Layout_SetPartOffsetNamed((Layout *)((char *)&menu->layout), g_EquipMenuSharCsr00Part, (const Vec2 *)&p);
+        Layout_SetPartOffsetNamed(&menu->layout, g_EquipMenuShar32x3203Part, (const Vec2 *)&p);
+        Layout_SetPartOffsetNamed(&menu->layout, g_EquipMenuSharCsr00Part, (const Vec2 *)&p);
     }
     Layout_Update(&menu->layout);
     MenuIndicator_Update(&menu->indicator);

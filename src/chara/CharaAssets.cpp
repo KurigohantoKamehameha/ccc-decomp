@@ -148,14 +148,14 @@ void CharaAssets_FreeAll(CharacterAssets *assets)
     TexBank_Free((*(int *)&assets->partnerId) >> 16);
     TexBank_Free((*(int *)&assets->playerId) >> 16);
     memset(a, 0, 0x80);
-    n = strlen(((char *)&assets->playerPack));
+    n = strlen((const char *)&assets->playerPack);
     memcpy(a, &assets->playerPack, n);
     s = g_CharaAssetsPakExt;
     memcpy(a + n, s, strlen(s));
     Pak_ReleaseByName((int)a);
     Pak_Release((int)a);
     memset(b, 0, 0x80);
-    n = strlen(((char *)&assets->partnerPack));
+    n = strlen((const char *)&assets->partnerPack);
     memcpy(b, &assets->partnerPack, n);
     {
         char *d = b + n;

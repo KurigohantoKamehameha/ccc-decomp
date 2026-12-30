@@ -7,7 +7,7 @@ extern "C" {
 void NameEntryRes_Clear(void *p0Arg);
 void *NameEntryRes_Ctor(void *p);
 void NameEntryRes_Dtor(void *self, int flags);
-void NameEntryRes_Release(void *arg0);
+void NameEntryRes_Release(void *unused);
 #ifdef __cplusplus
 }
 #endif

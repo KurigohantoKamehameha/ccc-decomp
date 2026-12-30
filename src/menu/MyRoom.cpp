@@ -2861,9 +2861,8 @@ void MyRoomTask_Dtor(MyRoom *room, int flags)
     }
 }
 
-void *MyRoomItem_Ctor(void *memory)
+void *MyRoomItem_Ctor(MyRoomItem *item)
 {
-    MyRoomItem *item = (MyRoomItem *)memory;
     item->name = 0;
     item->part = 0;
     item->part2 = 0;

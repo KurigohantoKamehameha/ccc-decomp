@@ -47,7 +47,7 @@ void Gauge_Setup(Gauge *gauge, const Vec2W *vector, Vec2A *src, int a, int layer
     gauge->priority = priority;
 }
 
-void Gauge_Release(void *arg0)
+void Gauge_Release(void *unused)
 {
 }
 

@@ -156,7 +156,7 @@ void Gallery_Dtor(GalleryScreen *screen, int f)
 {
     if (screen) {
         screen->vtable = Gallery_vtable;
-        FileBuf_Dtor((int)((char *)&screen->text), 2);
+        FileBuf_Dtor((int)&screen->text, 2);
         Layout_Dtor(&screen->indicator, 2);
         GalleryState_Dtor(&screen->state, 2);
         Surface_Dtor(&screen->image, 2);
@@ -537,7 +537,7 @@ int Gallery_GetEntry(int a, unsigned int kind, int idx)
 int Gallery_GetEntryMovie(int gallery, int kind, int index)
 {
     GalleryPart *entry = (GalleryPart *)Gallery_GetEntry(gallery, kind, index);
-    if (!Gallery_CheckEntryFlags(gallery, (int)entry))
+    if (!Gallery_CheckEntryFlags(gallery, (GalleryPart *)(int)entry))
         return -1;
     return entry->movie;
 }
@@ -550,7 +550,7 @@ struct S1 {
 int Gallery_GetEntryPath(int p0, int arg1, int arg2)
 {
     S1 *r0 = (S1 *)Gallery_GetEntry(p0, arg1, arg2);
-    int r1 = Gallery_CheckEntryFlags(p0, (int)r0);
+    int r1 = Gallery_CheckEntryFlags(p0, (GalleryPart *)(int)r0);
     if (r1 == 0) {
         return 0;
     }
@@ -559,14 +559,14 @@ int Gallery_GetEntryPath(int p0, int arg1, int arg2)
 
 int Gallery_IsEntryUnlocked(GalleryScreen *gallery, int b, int idx)
 {
-    return Gallery_CheckEntryFlags((unsigned int)gallery, Gallery_GetEntry((int)gallery, b, idx));
+    return Gallery_CheckEntryFlags((unsigned int)gallery, (GalleryPart *)Gallery_GetEntry((int)gallery, b, idx));
 }
 
-unsigned int Gallery_CheckEntryFlags(unsigned int unused, int entry)
+unsigned int Gallery_CheckEntryFlags(unsigned int unused, GalleryPart *entry)
 {
     if (entry) {
-        for (int i = 0; i < ((GalleryPart *)entry)->count; i++) {
-            if (Flag_Get(((GalleryPart *)entry)->choices[i].flag))
+        for (int i = 0; i < entry->count; i++) {
+            if (Flag_Get(entry->choices[i].flag))
                 return 1;
         }
     }
@@ -603,21 +603,20 @@ inline void Next(GalleryTexList *self)
     self->f1C = false;
 }
 
-void Gallery_UpdateView(void *s)
+void Gallery_UpdateView(GalleryScreen *s)
 {
-    GalleryScreenParams *cur = &((GalleryScreen *)s)->params;
-    switch (((GalleryScreen *)s)->state.phase) {
+    GalleryScreenParams *cur = &s->params;
+    switch (s->state.phase) {
     case 0:
-        Layout_PlayMotion((Layout *)(&((GalleryScreen *)s)->layout), 3, 1, 0);
-        const char *path =
-            (const char *)Gallery_GetEntryPath((int)((GalleryScreen *)s), cur->option, cur->column * 2 + cur->row);
+        Layout_PlayMotion(&s->layout, 3, 1, 0);
+        const char *path = (const char *)Gallery_GetEntryPath((int)s, cur->option, cur->column * 2 + cur->row);
         if (path)
             Pak_Request(path, 0, -1, 0, 0);
-        Gallery_SetPhase((ScreenState *)(&((GalleryScreen *)s)->state), 1);
+        Gallery_SetPhase(&s->state, 1);
         break;
     case 1:
-        if (Layout_IsMotionStop((Layout *)(&((GalleryScreen *)s)->layout)) && Pak_PendingCount() == 0) {
-            Rec *record = (Rec *)Gallery_GetEntry((int)((GalleryScreen *)s), cur->option, cur->column * 2 + cur->row);
+        if (Layout_IsMotionStop(&s->layout) && Pak_PendingCount() == 0) {
+            Rec *record = (Rec *)Gallery_GetEntry((int)s, cur->option, cur->column * 2 + cur->row);
             if (record) {
                 for (int i = 0; i < record->count; i++) {
                     const char *path = record->list[i].path;
@@ -625,52 +624,51 @@ void Gallery_UpdateView(void *s)
                         int tex = record->list[i].tex;
                         if (TexBank_Load((char *)path, tex, 0)) {
                             tex <<= 16;
-                            GalleryTexList_Add((&((GalleryScreen *)s)->textures), tex, record->list[i].kind);
-                            if (((GalleryScreen *)s)->image.image < 0) {
-                                Surface_SetResource((&((GalleryScreen *)s)->image), tex);
-                                ((GalleryScreen *)s)->image.flags &= ~g_SurfaceHidden;
+                            GalleryTexList_Add(&s->textures, tex, record->list[i].kind);
+                            if (s->image.image < 0) {
+                                Surface_SetResource(&s->image, tex);
+                                s->image.flags &= ~g_SurfaceHidden;
                             }
                         }
                     }
                 }
             }
-            Gallery_SetPhase((ScreenState *)(&((GalleryScreen *)s)->state), 2);
+            Gallery_SetPhase(&s->state, 2);
         }
         break;
     case 2:
         if (MenuInput_IsCrossPressed(1))
-            Gallery_SetPhase((ScreenState *)(&((GalleryScreen *)s)->state), 3);
+            Gallery_SetPhase(&s->state, 3);
         else if (MenuInput_IsCirclePressed(-1)) {
-            if (((GalleryScreen *)s)->textures.count >= 2) {
-                Next(&((GalleryScreen *)s)->textures);
+            if (s->textures.count >= 2) {
+                Next(&s->textures);
                 Se_Play(6);
-                Surface_SetResource(
-                    (&((GalleryScreen *)s)->image), GalleryTexList_GetCurrent((&((GalleryScreen *)s)->textures)));
+                Surface_SetResource(&s->image, GalleryTexList_GetCurrent(&s->textures));
             }
         }
         break;
     case 3:
-        Layout_PlayMotion((Layout *)(&((GalleryScreen *)s)->layout), 6, 1, 0);
-        Surface_SetResource((&((GalleryScreen *)s)->image), -1);
-        ((GalleryScreen *)s)->image.flags |= g_SurfaceHidden;
-        Gallery_SetPhase((ScreenState *)(&((GalleryScreen *)s)->state), 4);
+        Layout_PlayMotion(&s->layout, 6, 1, 0);
+        Surface_SetResource(&s->image, -1);
+        s->image.flags |= g_SurfaceHidden;
+        Gallery_SetPhase(&s->state, 4);
         break;
     case 4:
-        if (Layout_IsMotionStop((Layout *)(&((GalleryScreen *)s)->layout))) {
+        if (Layout_IsMotionStop(&s->layout)) {
             int e = cur->option, idx = cur->column * 2 + cur->row;
-            Rec *record = (Rec *)Gallery_GetEntry((int)((GalleryScreen *)s), e, idx);
+            Rec *record = (Rec *)Gallery_GetEntry((int)s, e, idx);
             if (record)
                 for (int i = 0; i < record->count; i++)
                     TexBank_Free(record->list[i].tex);
-            const char *path = (const char *)Gallery_GetEntryPath((int)((GalleryScreen *)s), e, idx);
+            const char *path = (const char *)Gallery_GetEntryPath((int)s, e, idx);
             if (path) {
                 char buf[128];
                 memset(buf, 0, 128);
                 sprintf(buf, s_s_pak, path);
                 Pak_Release((int)buf);
             }
-            GalleryTexList_Clear((&((GalleryScreen *)s)->textures));
-            Gallery_SetState((ScreenState *)(&((GalleryScreen *)s)->state), Gallery_UpdateSelect_method, false);
+            GalleryTexList_Clear(&s->textures);
+            Gallery_SetState(&s->state, Gallery_UpdateSelect_method, false);
         }
         break;
     }

@@ -6,6 +6,8 @@ typedef struct Mat44 Mat44;
 typedef struct Mat4A Mat4A;
 typedef struct Vec4 Vec4;
 
+typedef struct Vec4A Vec4A;
+
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -27,7 +29,7 @@ void Mat4_RotateLocalZXY(Mat4 *out, Mat4 *b, float x, float y, float z);
 void Mat4_RotateLocalZYX(Mat4 *out, Mat4 *b, float x, float y, float z);
 void Mat4_RotateY(Mat4 *p0, float arg1);
 Mat4 *Mat4_RotateYXZ(Mat4 *out, Mat4 *in, float x, float y, float z);
-Mat4 *Mat4_ScaleRow0(Mat4 *p0, const void *p1Arg, float x0);
+Mat4 *Mat4_ScaleRow0(Mat4 *p0, Vec4A *vec4A, float x0);
 Mat4 *Mat4_ScaleRow1(Mat4 *p0, const void *p1Arg, float x0);
 Mat4 *Mat4_ScaleRow2(Mat4 *p0, const void *p1Arg, float x0);
 float *Mat4_Set(Mat4A *mArg, float a, float b, float c, float d, float e, float f, float g, float h, float i, float j, float k, float l, float n, float o, float p, float q);

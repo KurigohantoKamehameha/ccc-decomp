@@ -46,6 +46,6 @@ void NameEntryRes_Clear(void *p0Arg)
     p0->f8 = 0;
 }
 
-void NameEntryRes_Release(void *arg0)
+void NameEntryRes_Release(void *unused)
 {
 }

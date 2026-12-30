@@ -4,13 +4,12 @@
 
 void *SgLine_Ctor(void *p, int b, int c, int d)
 {
-    SgLine_Clear(p);
+    SgLine_Clear((SgLine *)p);
     return p;
 }
 
-void SgLine_Clear(void *memory)
+void SgLine_Clear(SgLine *line)
 {
-    SgLine *line = (SgLine *)memory;
     line->flag = -1;
     memset(&line->flag + 1, 0, 0x3C);
 }
