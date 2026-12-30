@@ -41,7 +41,6 @@ The numbers behind both pictures are in [docs/PROGRESS.md](docs/PROGRESS.md).
 - **Japanese version first.** The target is the original Japanese release. The English fan translation is kept separate.
 - **Written with AI.** Most of the code and tools are written by AI models, mainly Claude, working with the
   contributors. A match only counts when the compiled bytes are identical.
-- **Looking for the 4:3 patch?** It lives in [ccc-4x3](https://github.com/KurigohantoKamehameha/ccc-4x3).
 
 ## License
 
