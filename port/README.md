@@ -78,7 +78,7 @@ save folder from the PSP (`NPJH50247DATA00`) into `save/`.
 | F11 or Alt+Enter, F12 | full screen, save a picture |
 
 The graphics card draws the game, at about the resolution of the screen. Until there are settings, start options change that:
-`--renderer automatic`, `vulkan`, `direct3d12` or `software` (the slow and exact one, also used when there is no suitable card), and
+`--renderer automatic`, `vulkan`, `direct3d12`, `opengl` (2.1, for old cards) or `software` (the slow and exact one, also used when there is no suitable card), and
 `--scale N` for N times the points of the PSP's screen. `--low-power` takes the power-saving chip of computers with two.
 
 A gamepad works too. The test build has no window and its own clock, so a run is always the same and as fast as the machine allows:

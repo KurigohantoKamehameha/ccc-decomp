@@ -2,6 +2,6 @@
 set(CMAKE_FIND_PACKAGE_TARGETS_GLOBAL ON)
 find_package(SDL3 REQUIRED CONFIG)
 target_sources(ccc_platform PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/platform_sdl.c ${CMAKE_CURRENT_SOURCE_DIR}/system_sdl.c
-    ${CMAKE_CURRENT_SOURCE_DIR}/graphics_sdl.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/graphics_sdl.c ${CMAKE_CURRENT_SOURCE_DIR}/graphics_gpu.c ${CMAKE_CURRENT_SOURCE_DIR}/graphics_gl.c
     ${CMAKE_CURRENT_SOURCE_DIR}/../common/memory.c ${CMAKE_CURRENT_SOURCE_DIR}/../common/crash.c)
 target_link_libraries(ccc_platform PUBLIC SDL3::SDL3)

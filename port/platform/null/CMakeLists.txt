@@ -3,7 +3,8 @@ if(WIN32)
     # The graphics card can be tested there too, without a window.
     set(CMAKE_FIND_PACKAGE_TARGETS_GLOBAL ON)
     find_package(SDL3 REQUIRED CONFIG)
-    set(NULL_SYSTEM ${CMAKE_CURRENT_SOURCE_DIR}/../sdl/system_sdl.c ${CMAKE_CURRENT_SOURCE_DIR}/../sdl/graphics_sdl.c)
+    set(NULL_SYSTEM ${CMAKE_CURRENT_SOURCE_DIR}/../sdl/system_sdl.c ${CMAKE_CURRENT_SOURCE_DIR}/../sdl/graphics_sdl.c
+        ${CMAKE_CURRENT_SOURCE_DIR}/../sdl/graphics_gpu.c ${CMAKE_CURRENT_SOURCE_DIR}/../sdl/graphics_gl.c)
     target_link_libraries(ccc_platform PUBLIC SDL3::SDL3)
 else()
     set(NULL_SYSTEM ${CMAKE_CURRENT_SOURCE_DIR}/../common/posix.c)

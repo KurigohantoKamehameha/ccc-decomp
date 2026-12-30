@@ -1,494 +1,18 @@
 #include "graphics_sdl.h"
 
-#include "../../shaders/game_shaders.h"
-#include "../platform.h"
+#include "graphics_backend.h"
 
-#include <stddef.h>
 #include <string.h>
 
-#define MAX_IMAGES 16384
-#define COLOR_FORMAT SDL_GPU_TEXTUREFORMAT_R8G8B8A8_UNORM
-#define DEPTH_FORMAT SDL_GPU_TEXTUREFORMAT_D16_UNORM
-#define SAMPLER_COUNT 8
-#define COMPARE_COUNT 8
-// Blend, compare, and four options that are on or off
-#define PIPELINE_COUNT (GRAPHICS_BLEND_COUNT * COMPARE_COUNT * 16)
-#define FIRST_BUFFER_SIZE 0x100000
 #define SCREEN_HEIGHT 272
 #define MOST_SCALE 16
 // Without a wish the picture fills screens up to this many times the size of the PSP's.
 #define USUAL_MOST_SCALE 8
 
-typedef struct Image {
-    SDL_GPUTexture *texture;
-    GraphicsKind kind;
-    int width, height;
-} Image;
-
-typedef struct Fill {
-    int image;
-    Uint32 offset;
-} Fill;
-
 static const char *s_Wish = "automatic";
 static int s_WishedScale;
 static int s_SavesPower;
-static SDL_GPUDevice *s_Device;
-static SDL_Window *s_Window;
-static SDL_GPUShader *s_VertexShader;
-static SDL_GPUShader *s_PixelShader;
-static SDL_GPUSampler *s_Samplers[SAMPLER_COUNT];
-static SDL_GPUGraphicsPipeline *s_Pipelines[PIPELINE_COUNT];
-static Image s_Images[MAX_IMAGES];
-static int s_LastImage;
-static SDL_GPUBuffer *s_VertexBuffer;
-static Uint32 s_VertexBufferSize;
-static SDL_GPUTransferBuffer *s_Transfer;
-static Uint32 s_TransferSize;
-// Pixels that wait for the next picture
-static Uint8 *s_Waiting;
-static Uint32 s_WaitingSize;
-static Uint32 s_WaitingUsed;
-static Fill *s_Fills;
-static int s_FillCount;
-static int s_FillRoom;
-static int s_Shown;
-static int s_ShownWidth, s_ShownHeight;
-static int s_IsShownNew;
-
-static void Check(int isFine, const char *what)
-{
-    if (!isFine)
-        SDL_Log("%s: %s", what, SDL_GetError());
-}
-
-static int NewImage(GraphicsKind kind, int width, int height)
-{
-    SDL_GPUTextureCreateInfo info = {0};
-    Image *image;
-    int i;
-    for (i = 1; i < MAX_IMAGES; i++) {
-        s_LastImage = s_LastImage % (MAX_IMAGES - 1) + 1;
-        if (!s_Images[s_LastImage].texture)
-            break;
-    }
-    if (i == MAX_IMAGES)
-        return 0;
-    info.type = SDL_GPU_TEXTURETYPE_2D;
-    info.format = kind == GRAPHICS_DEPTH ? DEPTH_FORMAT : COLOR_FORMAT;
-    info.usage = kind == GRAPHICS_DEPTH ? SDL_GPU_TEXTUREUSAGE_DEPTH_STENCIL_TARGET
-        : kind == GRAPHICS_TARGET       ? SDL_GPU_TEXTUREUSAGE_COLOR_TARGET | SDL_GPU_TEXTUREUSAGE_SAMPLER
-                                        : SDL_GPU_TEXTUREUSAGE_SAMPLER;
-    info.width = width;
-    info.height = height;
-    info.layer_count_or_depth = 1;
-    info.num_levels = 1;
-    image = &s_Images[s_LastImage];
-    image->texture = SDL_CreateGPUTexture(s_Device, &info);
-    image->kind = kind;
-    image->width = width;
-    image->height = height;
-    Check(image->texture != 0, "new image");
-    return image->texture ? s_LastImage : 0;
-}
-
-static void FreeImage(int image)
-{
-    SDL_ReleaseGPUTexture(s_Device, s_Images[image].texture);
-    s_Images[image].texture = 0;
-    if (s_Shown == image)
-        s_Shown = 0;
-}
-
-static void FillImage(int image, const uint32_t *pixels)
-{
-    const Uint32 size = s_Images[image].width * s_Images[image].height * 4;
-    if (s_WaitingUsed + size > s_WaitingSize) {
-        s_WaitingSize = (s_WaitingUsed + size) * 2;
-        s_Waiting = SDL_realloc(s_Waiting, s_WaitingSize);
-    }
-    if (s_FillCount == s_FillRoom) {
-        s_FillRoom = s_FillRoom * 2 + 64;
-        s_Fills = SDL_realloc(s_Fills, s_FillRoom * sizeof(*s_Fills));
-    }
-    if (!s_Waiting || !s_Fills)
-        Platform_Fatal("no memory for textures");
-    memcpy(s_Waiting + s_WaitingUsed, pixels, size);
-    s_Fills[s_FillCount].image = image;
-    s_Fills[s_FillCount++].offset = s_WaitingUsed;
-    s_WaitingUsed += size;
-}
-
-static Uint32 GetNewSize(Uint32 size, Uint32 wanted)
-{
-    size = size ? size : FIRST_BUFFER_SIZE;
-    while (size < wanted)
-        size *= 2;
-    return size;
-}
-
-static void MakeRoom(Uint32 vertexSize)
-{
-    const Uint32 transferSize = GetNewSize(s_TransferSize, s_WaitingUsed + vertexSize);
-    const Uint32 bufferSize = GetNewSize(s_VertexBufferSize, vertexSize);
-    if (transferSize != s_TransferSize) {
-        SDL_GPUTransferBufferCreateInfo info = {SDL_GPU_TRANSFERBUFFERUSAGE_UPLOAD, transferSize, 0};
-        SDL_ReleaseGPUTransferBuffer(s_Device, s_Transfer);
-        s_Transfer = SDL_CreateGPUTransferBuffer(s_Device, &info);
-        s_TransferSize = transferSize;
-    }
-    if (bufferSize != s_VertexBufferSize) {
-        SDL_GPUBufferCreateInfo info = {SDL_GPU_BUFFERUSAGE_VERTEX, bufferSize, 0};
-        SDL_ReleaseGPUBuffer(s_Device, s_VertexBuffer);
-        s_VertexBuffer = SDL_CreateGPUBuffer(s_Device, &info);
-        s_VertexBufferSize = bufferSize;
-    }
-    if (!s_Transfer || !s_VertexBuffer)
-        Platform_Fatal(SDL_GetError());
-}
-
-static void Upload(SDL_GPUCommandBuffer *commands, const GraphicsVertex *vertices, int vertexCount)
-{
-    const Uint32 vertexSize = vertexCount * sizeof(*vertices);
-    SDL_GPUCopyPass *pass;
-    Uint8 *to;
-    int i;
-    if (!vertexSize && !s_FillCount)
-        return;
-    MakeRoom(vertexSize);
-    to = SDL_MapGPUTransferBuffer(s_Device, s_Transfer, true);
-    if (!to)
-        Platform_Fatal(SDL_GetError());
-    memcpy(to, s_Waiting, s_WaitingUsed);
-    memcpy(to + s_WaitingUsed, vertices, vertexSize);
-    SDL_UnmapGPUTransferBuffer(s_Device, s_Transfer);
-    pass = SDL_BeginGPUCopyPass(commands);
-    for (i = 0; i < s_FillCount; i++) {
-        const Image *image = &s_Images[s_Fills[i].image];
-        SDL_GPUTextureTransferInfo from = {s_Transfer, s_Fills[i].offset, 0, 0};
-        SDL_GPUTextureRegion region = {0};
-        // It may have been freed again since.
-        if (!image->texture)
-            continue;
-        region.texture = image->texture;
-        region.w = image->width;
-        region.h = image->height;
-        region.d = 1;
-        SDL_UploadToGPUTexture(pass, &from, &region, true);
-    }
-    if (vertexSize) {
-        SDL_GPUTransferBufferLocation from = {s_Transfer, s_WaitingUsed};
-        SDL_GPUBufferRegion region = {s_VertexBuffer, 0, vertexSize};
-        SDL_UploadToGPUBuffer(pass, &from, &region, true);
-    }
-    SDL_EndGPUCopyPass(pass);
-    s_FillCount = 0;
-    s_WaitingUsed = 0;
-}
-
-static SDL_GPUGraphicsPipeline *MakePipeline(const GraphicsDraw *draw, int hasDepth)
-{
-    static const SDL_GPUCompareOp compares[COMPARE_COUNT] = {SDL_GPU_COMPAREOP_NEVER, SDL_GPU_COMPAREOP_ALWAYS, SDL_GPU_COMPAREOP_EQUAL,
-        SDL_GPU_COMPAREOP_NOT_EQUAL, SDL_GPU_COMPAREOP_LESS, SDL_GPU_COMPAREOP_LESS_OR_EQUAL, SDL_GPU_COMPAREOP_GREATER,
-        SDL_GPU_COMPAREOP_GREATER_OR_EQUAL};
-    static const struct {
-        SDL_GPUBlendFactor source, target;
-        SDL_GPUBlendOp operation;
-    } factors[GRAPHICS_BLEND_COUNT] = {
-        {SDL_GPU_BLENDFACTOR_ONE, SDL_GPU_BLENDFACTOR_ZERO, SDL_GPU_BLENDOP_ADD},
-        {SDL_GPU_BLENDFACTOR_ONE, SDL_GPU_BLENDFACTOR_ONE_MINUS_SRC_ALPHA, SDL_GPU_BLENDOP_ADD},
-        {SDL_GPU_BLENDFACTOR_ONE, SDL_GPU_BLENDFACTOR_ONE, SDL_GPU_BLENDOP_ADD},
-        {SDL_GPU_BLENDFACTOR_ONE, SDL_GPU_BLENDFACTOR_ONE, SDL_GPU_BLENDOP_REVERSE_SUBTRACT},
-        {SDL_GPU_BLENDFACTOR_DST_COLOR, SDL_GPU_BLENDFACTOR_ZERO, SDL_GPU_BLENDOP_ADD},
-        {SDL_GPU_BLENDFACTOR_SRC_ALPHA, SDL_GPU_BLENDFACTOR_ONE_MINUS_SRC_COLOR, SDL_GPU_BLENDOP_ADD},
-        {SDL_GPU_BLENDFACTOR_SRC_ALPHA, SDL_GPU_BLENDFACTOR_SRC_COLOR, SDL_GPU_BLENDOP_SUBTRACT},
-    };
-    static const SDL_GPUVertexAttribute attributes[] = {
-        {0, 0, SDL_GPU_VERTEXELEMENTFORMAT_FLOAT3, offsetof(GraphicsVertex, x)},
-        {1, 0, SDL_GPU_VERTEXELEMENTFORMAT_FLOAT3, offsetof(GraphicsVertex, u)},
-        {2, 0, SDL_GPU_VERTEXELEMENTFORMAT_FLOAT, offsetof(GraphicsVertex, fog)},
-        {3, 0, SDL_GPU_VERTEXELEMENTFORMAT_UBYTE4_NORM, offsetof(GraphicsVertex, color)},
-        {4, 0, SDL_GPU_VERTEXELEMENTFORMAT_UBYTE4_NORM, offsetof(GraphicsVertex, specular)},
-    };
-    const SDL_GPUVertexBufferDescription buffer = {0, sizeof(GraphicsVertex), SDL_GPU_VERTEXINPUTRATE_VERTEX, 0};
-    SDL_GPUColorTargetDescription color = {COLOR_FORMAT, {0}};
-    SDL_GPUColorTargetBlendState *blend = &color.blend_state;
-    SDL_GPUGraphicsPipelineCreateInfo info = {0};
-    SDL_GPUGraphicsPipeline *pipeline;
-    blend->enable_blend = draw->blend != GRAPHICS_BLEND_OFF;
-    blend->src_color_blendfactor = factors[draw->blend].source;
-    blend->dst_color_blendfactor = factors[draw->blend].target;
-    blend->color_blend_op = factors[draw->blend].operation;
-    blend->src_alpha_blendfactor = SDL_GPU_BLENDFACTOR_ONE;
-    blend->dst_alpha_blendfactor = SDL_GPU_BLENDFACTOR_ZERO;
-    blend->alpha_blend_op = SDL_GPU_BLENDOP_ADD;
-    blend->enable_color_write_mask = true;
-    if (draw->writesColor)
-        blend->color_write_mask |= SDL_GPU_COLORCOMPONENT_R | SDL_GPU_COLORCOMPONENT_G | SDL_GPU_COLORCOMPONENT_B;
-    if (draw->writesAlpha)
-        blend->color_write_mask |= SDL_GPU_COLORCOMPONENT_A;
-    info.vertex_shader = s_VertexShader;
-    info.fragment_shader = s_PixelShader;
-    info.vertex_input_state.vertex_buffer_descriptions = &buffer;
-    info.vertex_input_state.num_vertex_buffers = 1;
-    info.vertex_input_state.vertex_attributes = attributes;
-    info.vertex_input_state.num_vertex_attributes = SDL_arraysize(attributes);
-    info.primitive_type = SDL_GPU_PRIMITIVETYPE_TRIANGLELIST;
-    info.rasterizer_state.enable_depth_clip = true;
-    info.target_info.color_target_descriptions = &color;
-    info.target_info.num_color_targets = 1;
-    if (hasDepth) {
-        info.target_info.has_depth_stencil_target = true;
-        info.target_info.depth_stencil_format = DEPTH_FORMAT;
-        info.depth_stencil_state.enable_depth_test = draw->depthTest != GRAPHICS_ALWAYS || draw->writesDepth;
-        info.depth_stencil_state.enable_depth_write = draw->writesDepth;
-        info.depth_stencil_state.compare_op = compares[draw->depthTest];
-    }
-    pipeline = SDL_CreateGPUGraphicsPipeline(s_Device, &info);
-    if (!pipeline)
-        Platform_Fatal(SDL_GetError());
-    return pipeline;
-}
-
-static SDL_GPUGraphicsPipeline *GetPipeline(const GraphicsDraw *draw, int hasDepth)
-{
-    const int options = (draw->writesDepth != 0) | (draw->writesColor != 0) << 1 | (draw->writesAlpha != 0) << 2 | (hasDepth != 0) << 3;
-    SDL_GPUGraphicsPipeline **pipeline = &s_Pipelines[(draw->blend * COMPARE_COUNT + draw->depthTest) * 16 + options];
-    if (!*pipeline)
-        *pipeline = MakePipeline(draw, hasDepth);
-    return *pipeline;
-}
-
-// Everything that stays the same between draw commands
-typedef struct Pass {
-    SDL_GPURenderPass *pass;
-    int color, depth;
-    int width, height;
-    float scale;
-    SDL_GPUGraphicsPipeline *pipeline;
-} Pass;
-
-static void BeginPass(SDL_GPUCommandBuffer *commands, Pass *pass, int isNew)
-{
-    const float place[4] = {2.0f / pass->width, 2.0f / pass->height, 0, 0};
-    const SDL_GPUBufferBinding vertices = {s_VertexBuffer, 0};
-    SDL_GPUColorTargetInfo color = {0};
-    SDL_GPUDepthStencilTargetInfo depth = {0};
-    color.texture = s_Images[pass->color].texture;
-    color.load_op = isNew ? SDL_GPU_LOADOP_CLEAR : SDL_GPU_LOADOP_LOAD;
-    color.store_op = SDL_GPU_STOREOP_STORE;
-    if (pass->depth) {
-        depth.texture = s_Images[pass->depth].texture;
-        depth.load_op = isNew ? SDL_GPU_LOADOP_CLEAR : SDL_GPU_LOADOP_LOAD;
-        depth.store_op = SDL_GPU_STOREOP_STORE;
-        depth.stencil_load_op = SDL_GPU_LOADOP_DONT_CARE;
-        depth.stencil_store_op = SDL_GPU_STOREOP_DONT_CARE;
-    }
-    pass->pass = SDL_BeginGPURenderPass(commands, &color, 1, pass->depth ? &depth : 0);
-    pass->pipeline = 0;
-    if (s_VertexBuffer)
-        SDL_BindGPUVertexBuffers(pass->pass, 0, &vertices, 1);
-    SDL_PushGPUVertexUniformData(commands, 0, place, sizeof(place));
-}
-
-static void EndPass(Pass *pass)
-{
-    if (pass->pass)
-        SDL_EndGPURenderPass(pass->pass);
-    pass->pass = 0;
-}
-
-static void Draw(SDL_GPUCommandBuffer *commands, Pass *pass, const GraphicsDraw *draw)
-{
-    const float scale = pass->scale;
-    SDL_GPUGraphicsPipeline *pipeline = GetPipeline(draw, pass->depth);
-    SDL_GPUViewport viewport = {0, 0, pass->width * scale, pass->height * scale, draw->minDepth, draw->maxDepth};
-    SDL_GPUTextureSamplerBinding binding;
-    SDL_Rect cut;
-    const int right = SDL_min(draw->right, pass->width);
-    const int bottom = SDL_min(draw->bottom, pass->height);
-    if (right <= draw->left || bottom <= draw->top)
-        return;
-    if (pipeline != pass->pipeline)
-        SDL_BindGPUGraphicsPipeline(pass->pass, pipeline);
-    pass->pipeline = pipeline;
-    cut.x = (int)(draw->left * scale);
-    cut.y = (int)(draw->top * scale);
-    cut.w = (int)(right * scale) - cut.x;
-    cut.h = (int)(bottom * scale) - cut.y;
-    SDL_SetGPUViewport(pass->pass, &viewport);
-    SDL_SetGPUScissor(pass->pass, &cut);
-    binding.texture = s_Images[draw->texture].texture;
-    binding.sampler = s_Samplers[(draw->isLinear != 0) | (draw->clampsU != 0) << 1 | (draw->clampsV != 0) << 2];
-    SDL_BindGPUFragmentSamplers(pass->pass, 0, &binding, 1);
-    SDL_PushGPUFragmentUniformData(commands, 0, &draw->shade, sizeof(draw->shade));
-    SDL_DrawGPUPrimitives(pass->pass, draw->vertexCount, 1, draw->firstVertex, 0);
-}
-
-static void Copy(SDL_GPUCommandBuffer *commands, int from, int to)
-{
-    const SDL_GPUTextureLocation source = {s_Images[from].texture, 0, 0, 0, 0, 0};
-    const SDL_GPUTextureLocation target = {s_Images[to].texture, 0, 0, 0, 0, 0};
-    SDL_GPUCopyPass *pass = SDL_BeginGPUCopyPass(commands);
-    SDL_CopyGPUTextureToTexture(pass, &source, &target, s_Images[from].width, s_Images[from].height, 1, false);
-    SDL_EndGPUCopyPass(pass);
-}
-
-static void Play(const GraphicsVertex *vertices, int vertexCount, const GraphicsCommand *list, int count)
-{
-    SDL_GPUCommandBuffer *commands = SDL_AcquireGPUCommandBuffer(s_Device);
-    Pass pass = {0};
-    int i;
-    if (!commands) {
-        Check(0, "picture");
-        return;
-    }
-    Upload(commands, vertices, vertexCount);
-    for (i = 0; i < count; i++) {
-        const GraphicsCommand *command = &list[i];
-        switch (command->kind) {
-        case GRAPHICS_SET_TARGET:
-            EndPass(&pass);
-            pass.color = command->as.target.color;
-            pass.depth = command->as.target.depth;
-            pass.width = command->as.target.width;
-            pass.height = command->as.target.height;
-            pass.scale = (float)s_Images[pass.color].width / pass.width;
-            BeginPass(commands, &pass, command->as.target.isNew);
-            break;
-        case GRAPHICS_COPY:
-            EndPass(&pass);
-            Copy(commands, command->as.copy.from, command->as.copy.to);
-            break;
-        default:
-            Draw(commands, &pass, &command->as.draw);
-            break;
-        }
-    }
-    EndPass(&pass);
-    Check(SDL_SubmitGPUCommandBuffer(commands), "picture");
-}
-
-uint32_t *GraphicsSdl_ReadShown(int *width, int *height)
-{
-    const Uint32 size = s_ShownWidth * s_ShownHeight * 4;
-    const SDL_GPUTransferBufferCreateInfo info = {SDL_GPU_TRANSFERBUFFERUSAGE_DOWNLOAD, size, 0};
-    SDL_GPUTextureRegion region = {0};
-    SDL_GPUTextureTransferInfo to = {0};
-    SDL_GPUCommandBuffer *commands;
-    SDL_GPUCopyPass *pass;
-    SDL_GPUFence *fence;
-    uint32_t *pixels = 0;
-    const void *from;
-    if (!s_Shown)
-        return 0;
-    to.transfer_buffer = SDL_CreateGPUTransferBuffer(s_Device, &info);
-    commands = SDL_AcquireGPUCommandBuffer(s_Device);
-    region.texture = s_Images[s_Shown].texture;
-    region.w = s_ShownWidth;
-    region.h = s_ShownHeight;
-    region.d = 1;
-    pass = SDL_BeginGPUCopyPass(commands);
-    SDL_DownloadFromGPUTexture(pass, &region, &to);
-    SDL_EndGPUCopyPass(pass);
-    fence = SDL_SubmitGPUCommandBufferAndAcquireFence(commands);
-    SDL_WaitForGPUFences(s_Device, true, &fence, 1);
-    SDL_ReleaseGPUFence(s_Device, fence);
-    from = SDL_MapGPUTransferBuffer(s_Device, to.transfer_buffer, false);
-    if (from) {
-        pixels = SDL_malloc(size);
-        if (pixels)
-            memcpy(pixels, from, size);
-        SDL_UnmapGPUTransferBuffer(s_Device, to.transfer_buffer);
-    }
-    SDL_ReleaseGPUTransferBuffer(s_Device, to.transfer_buffer);
-    *width = s_ShownWidth;
-    *height = s_ShownHeight;
-    return pixels;
-}
-
-static void Show(int image, int width, int height)
-{
-    s_Shown = image;
-    s_ShownWidth = width;
-    s_ShownHeight = height;
-    s_IsShownNew = 1;
-    if (!s_Window) {
-        static const uint32_t nothing[1];
-        uint32_t *pixels = Platform_WantsPicture() ? GraphicsSdl_ReadShown(&width, &height) : 0;
-        Platform_Present(pixels ? pixels : nothing, pixels ? width : 1, pixels ? height : 1);
-        SDL_free(pixels);
-    }
-}
-
-void GraphicsSdl_Update(int isWindowOld)
-{
-    SDL_GPUCommandBuffer *commands;
-    SDL_GPUTexture *window;
-    SDL_GPUBlitInfo blit = {0};
-    Uint32 width, height;
-    float scale;
-    if (!s_Shown || (!s_IsShownNew && !isWindowOld))
-        return;
-    commands = SDL_AcquireGPUCommandBuffer(s_Device);
-    if (!commands)
-        return;
-    // There is none while the window is hidden or the last pictures are not on the screen yet. Then the next call tries again.
-    if (!SDL_AcquireGPUSwapchainTexture(commands, s_Window, &window, &width, &height) || !window) {
-        SDL_SubmitGPUCommandBuffer(commands);
-        return;
-    }
-    scale = SDL_min((float)width / s_ShownWidth, (float)height / s_ShownHeight);
-    blit.source.texture = s_Images[s_Shown].texture;
-    blit.source.w = s_ShownWidth;
-    blit.source.h = s_ShownHeight;
-    blit.destination.texture = window;
-    blit.destination.w = (Uint32)(s_ShownWidth * scale + 0.5f);
-    blit.destination.h = (Uint32)(s_ShownHeight * scale + 0.5f);
-    blit.destination.x = (width - blit.destination.w) / 2;
-    blit.destination.y = (height - blit.destination.h) / 2;
-    blit.load_op = SDL_GPU_LOADOP_CLEAR;
-    blit.clear_color.a = 1;
-    blit.filter = SDL_GPU_FILTER_LINEAR;
-    SDL_BlitGPUTexture(commands, &blit);
-    SDL_SubmitGPUCommandBuffer(commands);
-    s_IsShownNew = 0;
-}
-
-static SDL_GPUShader *MakeShader(SDL_GPUShaderStage stage)
-{
-    const int isVertex = stage == SDL_GPU_SHADERSTAGE_VERTEX;
-    SDL_GPUShaderCreateInfo info = {0};
-    if (SDL_GetGPUShaderFormats(s_Device) & SDL_GPU_SHADERFORMAT_SPIRV) {
-        info.format = SDL_GPU_SHADERFORMAT_SPIRV;
-        info.code = isVertex ? s_VertexSpirv : s_PixelSpirv;
-        info.code_size = isVertex ? sizeof(s_VertexSpirv) : sizeof(s_PixelSpirv);
-    } else {
-        info.format = SDL_GPU_SHADERFORMAT_DXIL;
-        info.code = isVertex ? s_VertexDxil : s_PixelDxil;
-        info.code_size = isVertex ? sizeof(s_VertexDxil) : sizeof(s_PixelDxil);
-    }
-    info.entrypoint = isVertex ? "MainVertex" : "MainPixel";
-    info.stage = stage;
-    info.num_samplers = !isVertex;
-    info.num_uniform_buffers = 1;
-    return SDL_CreateGPUShader(s_Device, &info);
-}
-
-static int MakeSamplers(void)
-{
-    int i;
-    for (i = 0; i < SAMPLER_COUNT; i++) {
-        SDL_GPUSamplerCreateInfo info = {0};
-        info.min_filter = info.mag_filter = i & 1 ? SDL_GPU_FILTER_LINEAR : SDL_GPU_FILTER_NEAREST;
-        info.address_mode_u = i & 2 ? SDL_GPU_SAMPLERADDRESSMODE_CLAMP_TO_EDGE : SDL_GPU_SAMPLERADDRESSMODE_REPEAT;
-        info.address_mode_v = i & 4 ? SDL_GPU_SAMPLERADDRESSMODE_CLAMP_TO_EDGE : SDL_GPU_SAMPLERADDRESSMODE_REPEAT;
-        s_Samplers[i] = SDL_CreateGPUSampler(s_Device, &info);
-        if (!s_Samplers[i])
-            return 0;
-    }
-    return 1;
-}
+static const GraphicsBackend *s_Backend;
 
 void GraphicsSdl_ReadArguments(int argc, char **argv, const char *usual)
 {
@@ -514,75 +38,42 @@ static int GetScale(SDL_Window *window)
     return SDL_clamp((mode->h + SCREEN_HEIGHT - 1) / SCREEN_HEIGHT, 1, USUAL_MOST_SCALE);
 }
 
-// Asks for nothing the port does not use, so that older chips are accepted too. A software version of Vulkan would only be a
-// slower way to do what the port's own software renderer does.
-static SDL_GPUDevice *OpenDevice(const char *driver)
+static const GraphicsDevice *Try(const GraphicsBackend *backend, SDL_Window **window, const char *driver, int *scale)
 {
-    static const char *const unused[] = {SDL_PROP_GPU_DEVICE_CREATE_FEATURE_CLIP_DISTANCE_BOOLEAN,
-        SDL_PROP_GPU_DEVICE_CREATE_FEATURE_DEPTH_CLAMPING_BOOLEAN,
-        SDL_PROP_GPU_DEVICE_CREATE_FEATURE_INDIRECT_DRAW_FIRST_INSTANCE_BOOLEAN,
-        SDL_PROP_GPU_DEVICE_CREATE_FEATURE_ANISOTROPY_BOOLEAN};
-    const SDL_PropertiesID wishes = SDL_CreateProperties();
-    SDL_GPUDevice *device;
-    unsigned int i;
-    for (i = 0; i < SDL_arraysize(unused); i++)
-        SDL_SetBooleanProperty(wishes, unused[i], false);
-    SDL_SetBooleanProperty(wishes, SDL_PROP_GPU_DEVICE_CREATE_DEBUGMODE_BOOLEAN, false);
-    SDL_SetBooleanProperty(wishes, SDL_PROP_GPU_DEVICE_CREATE_SHADERS_SPIRV_BOOLEAN, true);
-    SDL_SetBooleanProperty(wishes, SDL_PROP_GPU_DEVICE_CREATE_SHADERS_DXIL_BOOLEAN, true);
-    SDL_SetBooleanProperty(wishes, SDL_PROP_GPU_DEVICE_CREATE_D3D12_ALLOW_FEWER_RESOURCE_SLOTS_BOOLEAN, true);
-    SDL_SetBooleanProperty(wishes, SDL_PROP_GPU_DEVICE_CREATE_VULKAN_REQUIRE_HARDWARE_ACCELERATION_BOOLEAN, true);
-    SDL_SetBooleanProperty(wishes, SDL_PROP_GPU_DEVICE_CREATE_PREFERLOWPOWER_BOOLEAN, s_SavesPower);
-    if (driver)
-        SDL_SetStringProperty(wishes, SDL_PROP_GPU_DEVICE_CREATE_NAME_STRING, driver);
-    device = SDL_CreateGPUDeviceWithProperties(wishes);
-    SDL_DestroyProperties(wishes);
+    const GraphicsDevice *device = backend->open(window, driver, s_SavesPower, scale);
+    if (device)
+        s_Backend = backend;
     return device;
 }
 
-const GraphicsDevice *GraphicsSdl_Open(SDL_Window *window, int *scale)
+const GraphicsDevice *GraphicsSdl_Open(SDL_Window **window, int *scale)
 {
-    static GraphicsDevice device = {0, NewImage, FreeImage, FillImage, Play, Show};
-    const char *driver = strcmp(s_Wish, "automatic") ? s_Wish : 0;
+    const GraphicsDevice *device;
+    *scale = GetScale(window ? *window : 0);
     if (!strcmp(s_Wish, "software"))
         return 0;
-    *scale = GetScale(window);
-    s_Device = OpenDevice(driver);
-    if (s_Device && (!window || SDL_ClaimWindowForGPUDevice(s_Device, window))) {
-        s_Window = window;
-        s_VertexShader = MakeShader(SDL_GPU_SHADERSTAGE_VERTEX);
-        s_PixelShader = MakeShader(SDL_GPU_SHADERSTAGE_FRAGMENT);
-        if (s_VertexShader && s_PixelShader && MakeSamplers()) {
-            device.name = SDL_GetGPUDeviceDriver(s_Device);
-            SDL_Log("graphics card: %s, %s", device.name,
-                SDL_GetStringProperty(SDL_GetGPUDeviceProperties(s_Device), SDL_PROP_GPU_DEVICE_NAME_STRING, "no name"));
-            return &device;
-        }
-    }
-    SDL_Log("no graphics card: %s", SDL_GetError());
-    GraphicsSdl_Close();
-    return 0;
+    if (!strcmp(s_Wish, "opengl"))
+        return Try(&g_GlBackend, window, 0, scale);
+    if (strcmp(s_Wish, "automatic"))
+        return Try(&g_GpuBackend, window, s_Wish, scale);
+    device = Try(&g_GpuBackend, window, 0, scale);
+    return device ? device : Try(&g_GlBackend, window, 0, scale);
 }
 
 void GraphicsSdl_Close(void)
 {
-    int i;
-    if (!s_Device)
-        return;
-    SDL_WaitForGPUIdle(s_Device);
-    for (i = 1; i < MAX_IMAGES; i++)
-        SDL_ReleaseGPUTexture(s_Device, s_Images[i].texture);
-    for (i = 0; i < PIPELINE_COUNT; i++)
-        SDL_ReleaseGPUGraphicsPipeline(s_Device, s_Pipelines[i]);
-    for (i = 0; i < SAMPLER_COUNT; i++)
-        SDL_ReleaseGPUSampler(s_Device, s_Samplers[i]);
-    SDL_ReleaseGPUShader(s_Device, s_VertexShader);
-    SDL_ReleaseGPUShader(s_Device, s_PixelShader);
-    SDL_ReleaseGPUBuffer(s_Device, s_VertexBuffer);
-    SDL_ReleaseGPUTransferBuffer(s_Device, s_Transfer);
-    if (s_Window)
-        SDL_ReleaseWindowFromGPUDevice(s_Device, s_Window);
-    SDL_DestroyGPUDevice(s_Device);
-    s_Device = 0;
-    s_Window = 0;
+    if (s_Backend)
+        s_Backend->close();
+    s_Backend = 0;
+}
+
+void GraphicsSdl_Update(int isWindowOld)
+{
+    if (s_Backend)
+        s_Backend->update(isWindowOld);
+}
+
+uint32_t *GraphicsSdl_ReadShown(int *width, int *height)
+{
+    return s_Backend ? s_Backend->readShown(width, height) : 0;
 }

@@ -48,7 +48,7 @@ Still to do:
 ## Order
 
 1. [x] The whole Japanese game playable from start to finish
-2. [ ] Renderer for graphics cards: Vulkan and Direct3D 12 work; still to do are OpenGL for old cards, smooth motion and texture packs
+2. [ ] Renderer for graphics cards: Vulkan, Direct3D 12 and OpenGL work; still to do are smooth motion and texture packs
 3. [ ] Keyboard, mouse and text input; button symbols
 4. [ ] PC Settings
 5. [ ] Better 2D pictures, font and movies

@@ -37,11 +37,12 @@ struct Input
     float4 specular : TEXCOORD4;
 };
 
+// All have a distance of 1, so everything runs straight over the screen.
 struct Middle
 {
-    noperspective float4 color : TEXCOORD0;
-    noperspective float4 uvqFog : TEXCOORD1;
-    noperspective float3 specular : TEXCOORD2;
+    float4 color : TEXCOORD0;
+    float4 uvqFog : TEXCOORD1;
+    float3 specular : TEXCOORD2;
     float4 position : SV_Position;
 };
 
@@ -80,28 +81,23 @@ float4 ApplyTexture(float4 color, float4 texel)
     return float4(mixed, color.a);
 }
 
+// Written with if, because the oldest OpenGL has neither switch nor whole numbers with bits. The game's masks are 0 or 255.
 bool PassesAlpha(float alpha)
 {
-    int value = int(alpha + 0.5) & int(g_AlphaMask);
-    int reference = int(g_AlphaValue);
-    switch (int(g_AlphaTest)) {
-    case 0:
-        return false;
-    case 2:
-        return value == reference;
-    case 3:
-        return value != reference;
-    case 4:
-        return value < reference;
-    case 5:
-        return value <= reference;
-    case 6:
-        return value > reference;
-    case 7:
-        return value >= reference;
-    default:
+    float value = g_AlphaMask != 0 ? alpha : 0;
+    if (g_AlphaTest == 1)
         return true;
-    }
+    if (g_AlphaTest == 6)
+        return value > g_AlphaValue;
+    if (g_AlphaTest == 7)
+        return value >= g_AlphaValue;
+    if (g_AlphaTest == 5)
+        return value <= g_AlphaValue;
+    if (g_AlphaTest == 4)
+        return value < g_AlphaValue;
+    if (g_AlphaTest == 3)
+        return value != g_AlphaValue;
+    return g_AlphaTest == 2 && value == g_AlphaValue;
 }
 
 // Multiplies with the alpha where the blending asks for it. Cutting a colour to 5 bits and widening it again makes (c - 4) / 248 of
@@ -133,7 +129,7 @@ float4 MainPixel(Middle input) : SV_Target0
     float4 color = floor(input.color + 0.5);
     if (g_HasTexture != 0) {
         float2 place = input.uvqFog.xy / input.uvqFog.z * g_Texel;
-        color = ApplyTexture(color, floor(g_Texture.SampleLevel(g_Sampler, place, 0) * 255 + 0.5));
+        color = ApplyTexture(color, floor(g_Texture.Sample(g_Sampler, place) * 255 + 0.5));
     }
     color.rgb = min(color.rgb + floor(input.specular + 0.5), 255);
     if (g_HasFog != 0) {

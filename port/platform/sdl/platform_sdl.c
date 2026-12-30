@@ -122,7 +122,7 @@ const GraphicsDevice *Platform_GetGraphics(int *scale)
     if (s_Renderer)
         SDL_DestroyRenderer(s_Renderer);
     s_Renderer = 0;
-    s_Graphics = GraphicsSdl_Open(s_Window, scale);
+    s_Graphics = GraphicsSdl_Open(&s_Window, scale);
     if (!s_Graphics)
         OpenSimpleRenderer();
     return s_Graphics;
@@ -242,7 +242,7 @@ int Platform_ShowProgress(const char *text, int percent)
     return 1;
 }
 
-static void SavePicture(void)
+static void SavePicture(int number)
 {
     char name[32];
     SDL_Surface *surface;
@@ -251,12 +251,23 @@ static void SavePicture(void)
     uint32_t *shown = s_Graphics ? GraphicsSdl_ReadShown(&width, &height) : 0;
     if (s_Graphics && !shown)
         return;
-    SDL_snprintf(name, sizeof(name), "picture-%05d.png", s_PictureCount);
+    SDL_snprintf(name, sizeof(name), "picture-%05d.png", number);
     surface = SDL_CreateSurfaceFrom(width, height, SDL_PIXELFORMAT_XBGR8888, shown ? shown : s_Picture, width * 4);
     if (!SDL_SavePNG(surface, name))
         Platform_Log(SDL_GetError());
     SDL_DestroySurface(surface);
     SDL_free(shown);
+}
+
+// Never overwrites one the player already has.
+static void SaveNewPicture(void)
+{
+    char name[32];
+    int number = 0;
+    do
+        SDL_snprintf(name, sizeof(name), "picture-%05d.png", ++number);
+    while (SDL_GetPathInfo(name, 0));
+    SavePicture(number);
 }
 
 static void Tap(uint32_t button)
@@ -282,7 +293,7 @@ static void HandleKey(const SDL_KeyboardEvent *key)
     if (key->scancode == SDL_SCANCODE_F11 || (key->scancode == SDL_SCANCODE_RETURN && key->mod & SDL_KMOD_ALT))
         SDL_SetWindowFullscreen(s_Window, !(SDL_GetWindowFlags(s_Window) & SDL_WINDOW_FULLSCREEN));
     else if (key->scancode == SDL_SCANCODE_F12)
-        SavePicture();
+        SaveNewPicture();
 }
 
 // Windows belong to the first thread of a program, so the picture is shown here and not where the game finishes it.
@@ -342,7 +353,7 @@ void Platform_Present(const uint32_t *pixels, int width, int height)
     memcpy(s_Picture, pixels, width * height * sizeof(*pixels));
     s_IsPictureNew = 1;
     if (s_PictureStep && s_PictureCount % s_PictureStep == 0)
-        SavePicture();
+        SavePicture(s_PictureCount);
     s_PictureCount++;
 }
 
