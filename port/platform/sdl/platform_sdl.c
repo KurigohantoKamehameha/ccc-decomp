@@ -9,6 +9,8 @@
 #define PICTURE_WIDTH 480
 #define PICTURE_HEIGHT 272
 #define START_SCALE 2
+// The game looks at the buttons every second frame, so a quick tap has to last a little longer than it did.
+#define TAP_FRAMES 3
 #define SAMPLE_RATE 44100
 #define SOUND_FRAME 4
 #define MOST_QUEUED (SAMPLE_RATE * SOUND_FRAME / 5)
@@ -49,6 +51,8 @@ static const KeyMap s_Keys[] = {
     {SDL_SCANCODE_J, PAD_SQUARE},
     {SDL_SCANCODE_K, PAD_CROSS},
     {SDL_SCANCODE_L, PAD_CIRCLE},
+    {SDL_SCANCODE_SPACE, PAD_CIRCLE},
+    {SDL_SCANCODE_ESCAPE, PAD_CROSS},
     {SDL_SCANCODE_Q, PAD_L},
     {SDL_SCANCODE_E, PAD_R},
     {SDL_SCANCODE_RETURN, PAD_START},
@@ -74,6 +78,8 @@ static SDL_Window *s_Window;
 static SDL_Renderer *s_Renderer;
 static SDL_Texture *s_Texture;
 static SDL_Gamepad *s_Gamepad;
+static uint32_t s_Tapped;
+static int s_TapFramesLeft;
 static SDL_AudioStream *s_Audio;
 static const uint8_t s_Silence[2048 * SOUND_FRAME];
 static uint32_t s_Picture[PICTURE_WIDTH * PICTURE_HEIGHT];
@@ -212,10 +218,26 @@ static void SavePicture(void)
     SDL_DestroySurface(surface);
 }
 
+static void Tap(uint32_t button)
+{
+    s_Tapped |= button;
+    s_TapFramesLeft = TAP_FRAMES;
+}
+
+static uint32_t GetMouseButton(int button)
+{
+    return button == SDL_BUTTON_LEFT ? PAD_CIRCLE : button == SDL_BUTTON_RIGHT ? PAD_CROSS : 0;
+}
+
 static void HandleKey(const SDL_KeyboardEvent *key)
 {
+    unsigned int i;
     if (key->repeat)
         return;
+    for (i = 0; i < SDL_arraysize(s_Keys); i++) {
+        if (key->scancode == s_Keys[i].key && !(key->mod & SDL_KMOD_ALT))
+            Tap(s_Keys[i].button);
+    }
     if (key->scancode == SDL_SCANCODE_F11 || (key->scancode == SDL_SCANCODE_RETURN && key->mod & SDL_KMOD_ALT))
         SDL_SetWindowFullscreen(s_Window, !(SDL_GetWindowFlags(s_Window) & SDL_WINDOW_FULLSCREEN));
     else if (key->scancode == SDL_SCANCODE_F12)
@@ -226,12 +248,17 @@ static void HandleKey(const SDL_KeyboardEvent *key)
 int Platform_PumpEvents(void)
 {
     SDL_Event event;
+    if (s_TapFramesLeft && !--s_TapFramesLeft)
+        s_Tapped = 0;
     while (SDL_PollEvent(&event)) {
         switch (event.type) {
         case SDL_EVENT_QUIT:
             return 0;
         case SDL_EVENT_KEY_DOWN:
             HandleKey(&event.key);
+            break;
+        case SDL_EVENT_MOUSE_BUTTON_DOWN:
+            Tap(GetMouseButton(event.button.button));
             break;
         case SDL_EVENT_GAMEPAD_ADDED:
             if (!s_Gamepad)
@@ -298,6 +325,11 @@ void Platform_ReadPad(PlatformPad *pad)
     }
     if (SDL_GetModState() & SDL_KMOD_ALT)
         pad->buttons &= ~PAD_START;
+    pad->buttons |= s_Tapped;
+    for (i = SDL_BUTTON_LEFT; i <= SDL_BUTTON_RIGHT; i++) {
+        if (SDL_GetMouseState(0, 0) & SDL_BUTTON_MASK(i))
+            pad->buttons |= GetMouseButton(i);
+    }
     if (s_Gamepad) {
         for (i = 0; i < SDL_arraysize(s_Buttons); i++) {
             if (SDL_GetGamepadButton(s_Gamepad, s_Buttons[i].from))

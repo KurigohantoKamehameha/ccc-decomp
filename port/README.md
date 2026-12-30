@@ -52,6 +52,8 @@ environment variables `CCC_DATA_FOLDER` and `CCC_SAVE_FOLDER` choose other folde
 |---|---|
 | Arrow keys, W A S D | D-pad, stick |
 | I, J, K, L | Triangle, Square, Cross, Circle |
+| Space or left mouse button | Circle: confirm |
+| Escape or right mouse button | Cross: back |
 | Q, E | L, R |
 | Enter, Backspace | Start, Select |
 | F11 or Alt+Enter, F12 | full screen, save a picture |
