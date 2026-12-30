@@ -5,6 +5,7 @@
 #include "game/actor.h"
 #include "game/chara_ids.h"
 #include "game/battle.h"
+#include "game/battle_cmd_funcs.h"
 #include "game/battle_unit.h"
 #include "game/chara_funcs.h"
 #include "game/actor_flags.h"
@@ -36,10 +37,14 @@ static const char *s_Areas = "";
 static const char *s_Runs;
 static bool s_IsWinning;
 static bool s_IsHiding;
+static bool s_UsesSkills;
 static const char *s_Flags;
 static const char *s_Battles = "";
 
 #define FREE_SCRIPT 31
+#define FIRST_SKILL_CMD 21
+#define SKILL_SLOTS 12
+#define SKILL_COUNT 530
 #define MAX_SCENES 256
 #define IDLE_FRAMES 600
 // The credits are the longest command, with about seven minutes.
@@ -63,6 +68,7 @@ void Jump_ReadArguments(int argc, char **argv)
     int i;
     for (i = 1; i < argc; i++) {
         s_IsWinning |= !strcmp(argv[i], "--win");
+        s_UsesSkills |= !strcmp(argv[i], "--skills");
         s_IsHiding |= !strcmp(argv[i], "--hidden");
     }
     for (i = 1; i + 1 < argc; i++) {
@@ -243,6 +249,62 @@ static void RunScript(int frame)
     }
 }
 
+// The next number from the last one on for which the unit's script has code.
+static int NextIn(const int *places, int count, int last)
+{
+    for (int i = 1; i <= count; i++) {
+        int next = (last + i) % count;
+        if (places[next])
+            return next;
+    }
+    return -1;
+}
+
+static void LogSkill(BattleUnit *unit, int skill, const char *who)
+{
+    char text[60];
+    snprintf(text, sizeof(text), "test: %s %d uses skill %d", who, unit->actor->id, skill);
+    Platform_Log(text);
+}
+
+// Every attack of the player becomes the next skill, and the master uses the next code cast.
+static void UseSkills(Battle *battle)
+{
+    static int s_Slot, s_Cast, s_LastSkill, s_LastCast;
+    BattleUnit *servant = battle->unitArray.u[0], *master = battle->unitArray.u[2], *enemy = battle->unitArray.u[1];
+    BattleSide *side = &battle->side[0];
+    if (!servant || !servant->actor || !enemy || !enemy->actor || !servant->skills)
+        return;
+    battle->undying[0] = battle->undying[1] = 1;
+    Chara_SetHp(servant->actor, Chara_GetMaxHp(servant->actor));
+    Chara_SetMp(servant->actor, Chara_GetMaxMp(servant->actor));
+    Chara_SetHp(enemy->actor, Chara_GetMaxHp(enemy->actor));
+    for (int i = 0; i < 6; i++) {
+        if (side->cmd[i] < BATTLE_CMD_ATTACK || side->cmd[i] > BATTLE_CMD_GUARD)
+            continue;
+        do
+            s_Slot = (s_Slot + 1) % SKILL_SLOTS;
+        while (s_Slot && Chara_GetSkill(servant->actor, s_Slot, 1, 0) == -1);
+        if (Chara_GetSkill(servant->actor, s_Slot, 1, 0) == -1)
+            continue;
+        side->cmd[i] = FIRST_SKILL_CMD + s_Slot;
+        side->freeCmds[i] = 1;
+    }
+    if (master && master->skills && side->support.kind == -1 && side->cmd[5]) {
+        s_Cast = NextIn((const int *)master->skills, SKILL_COUNT, s_Cast);
+        side->support.kind = ACTION_SOURCE_SKILL;
+        side->support.skill = s_Cast;
+        side->supportAction = (battle->actionIdx + 1) % 6;
+    }
+    if (servant->skill != s_LastSkill && servant->skill >= 0)
+        LogSkill(servant, servant->skill, "servant");
+    s_LastSkill = servant->skill;
+    if (master && master->support.source.skill != s_LastCast) {
+        s_LastCast = master->support.source.skill;
+        LogSkill(master, s_LastCast, "master");
+    }
+}
+
 // Tells who fights and how it ended.
 static void LogBattle(int frame)
 {
@@ -257,6 +319,8 @@ static void LogBattle(int frame)
         snprintf(text, sizeof(text), "test: battle over at frame %d, outcome %d", frame, Field_GetBattleParam().outcome);
         Platform_Log(text);
     }
+    if (battle && s_UsesSkills)
+        UseSkills(battle);
     if (battle && s_IsWinning) {
         BattleUnit *enemy = battle->unitArray.u[1];
         if (enemy && enemy->actor && Chara_GetHp(enemy->actor) > 1)

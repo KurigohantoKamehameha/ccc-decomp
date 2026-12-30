@@ -1860,9 +1860,27 @@ struct Rq {
 };
 
 extern "C" {
+#ifdef CCC_PORT
+void BattleUnit_ApplySkill(BattleUnit *, BattleUnit *, R, SkillParams);
+void BattleUnit_ApplySupport(BattleUnit *, BattleUnit *, R, Action);
+#else
 void BattleUnit_ApplySkill(BattleUnit *, BattleUnit *, R, SkillParams *);
 void BattleUnit_ApplySupport(BattleUnit *, BattleUnit *, R, Action *);
+#endif
 }
+
+#ifdef CCC_PORT
+// The PSP hands a large structure over as a pointer to it, other machines copy it.
+inline void BattleUnit_ApplySkill(BattleUnit *unit, BattleUnit *target, const R &hit, SkillParams *params)
+{
+    BattleUnit_ApplySkill(unit, target, hit, *params);
+}
+
+inline void BattleUnit_ApplySupport(BattleUnit *unit, BattleUnit *target, const R &hit, Action *action)
+{
+    BattleUnit_ApplySupport(unit, target, hit, *action);
+}
+#endif
 
 inline bool Has(BattleUnit **u, int i)
 {

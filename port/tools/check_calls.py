@@ -106,7 +106,7 @@ def scan(entry):
             plain = re.sub(r'.*::', '', m.group(1))
         if len(byname.get(plain, [])) == 1:
             defs[fn] = (source,) + byname[plain][0]
-        for c in re.finditer(r'\(call_insn.*?\n\n|\(call_insn.*?(?=\n\()', body, re.S):
+        for c in re.finditer(r'\(call_insn.*?(?=\n\(|\n\n|\Z)', body, re.S):
             t = c.group(0)
             m = re.search(r'\(call \(mem:QI \(symbol_ref:SI \("\*?([^"]+)"\)', t)
             res = re.search(r'\(set \(reg:(\w+)', t)

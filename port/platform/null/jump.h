@@ -9,6 +9,7 @@
 //   --run FRAME:PLACE         runs the area's script from a place in it, in hexadecimal
 //   --hidden                  leaves characters away whom the story has hidden
 //   --win                     leaves every enemy with a single hit point
+//   --skills                  turns attacks into skills and code casts, and nobody gets weaker
 //   --flag FLAG:VALUE         sets a flag of the story on the way to an area, in hexadecimal
 //   --enemy ID                changes who the battle is against
 // Areas, battles, runs and flags can be lists with commas.

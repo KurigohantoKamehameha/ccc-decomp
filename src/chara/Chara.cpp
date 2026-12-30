@@ -2021,10 +2021,17 @@ static inline int AdjustRank(int value, int skipBonus, int maximum)
 }
 
 // Original bug: both take the kind as a second argument. It is not passed in Chara_GetInfoRank,
-// which works only because the register still holds it; a port has to pass kind.
+// which works only because the register still holds it.
 extern "C" {
+#ifdef CCC_PORT
+int EnemyId_GetGroupRank(int, int);
+int EnemyId_GetRank(int, int);
+#define EnemyId_GetGroupRank(id) EnemyId_GetGroupRank(id, kind)
+#define EnemyId_GetRank(id) EnemyId_GetRank(id, kind)
+#else
 extern int EnemyId_GetGroupRank(int);
 extern int EnemyId_GetRank(int);
+#endif
 }
 
 int Chara_GetInfoRank(int source, int kind, int alternate, int maximum, int skipBonus)

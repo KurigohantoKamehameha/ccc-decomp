@@ -85,7 +85,16 @@ extern "C" {
 #ifndef CCC_PORT
 extern void BattleUnit_GetEffectMatrix(Mat4 *m, BattleUnit *unit, int kind, Pos3W *out);
 #endif
+#ifdef CCC_PORT
+struct PropMatrix {
+    int m[16];
+};
+
+void BattleProp_SetMatrix(int, PropMatrix);
+#define BattleProp_SetMatrix(prop, matrix) BattleProp_SetMatrix(prop, *(PropMatrix *)(matrix))
+#else
 void BattleProp_SetMatrix(int, Mat4A *);
+#endif
 extern const char s_chr_s_0004_mob[1], s_chr_s_0004_1d_mob[1], s_effect_battle_eb_sp_s_efp[1],
     s_battle_interface_s_hougu_dat[1], s_battle_interface_s_hougu_mob[1], s_battle_interface_s_0001_txb[1],
     s_pack_btl_s_1d_hougu[1], s_pack_btl_s_hougu[1], s_battle_Script_chr_s_chrAct_dat[1], s_effect_battle_eb_s_efp[1],
