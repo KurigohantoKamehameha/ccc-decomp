@@ -73,7 +73,7 @@ static const char *s_Battles = "";
 // The credits are the longest command, with about seven minutes.
 #define STUCK_FRAMES 18000
 // From here on the story has dressed the servant in an outfit that has files of its own.
-#define ENDING_PROGRESS 7580
+#define ENDING_PROGRESS 7551
 #define ENDING_COSTUME 3
 // And from here on Rin is no longer in the school uniform.
 #define LATE_PROGRESS 5000
