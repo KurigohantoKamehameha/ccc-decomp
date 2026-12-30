@@ -153,6 +153,11 @@ int *ScriptOp_Save(Script *script)
         break;
     case 1:
         EndEvent(script);
+#ifdef CCC_PORT
+        // Four talks lack the command that stops here, and would play again without their event and hang.
+        if (script->pc[-4] == 0x37 && script->base + script->pc[-3] == (char *)script->pc)
+            script->pc = 0;
+#endif
         break;
     case 2:
         Game_LoadInitData();
