@@ -2,11 +2,11 @@
 #include "../platform/platform.h"
 #include "ge.h"
 #include "kernel.h"
+#include "texture.h"
 
 #include <math.h>
 #include <string.h>
 
-#define MAX_LEVELS 8
 #define MAX_WORKERS 6
 #define WORKER_STACK 0x20000
 #define MAX_SHAPES 16384
@@ -39,17 +39,6 @@ typedef struct Shape {
     ShapeKind kind;
     GeVertex corners[3];
 } Shape;
-
-typedef struct Level {
-    const uint8_t *pixels;
-    int stride;
-    int width;
-    int height;
-    const uint32_t *palette;
-    int paletteShift;
-} Level;
-
-typedef uint32_t (*Fetch)(const Level *level, int u, int v);
 
 // What the registers say, taken apart once per draw command.
 typedef struct Setup {
@@ -113,8 +102,8 @@ static PlatformSignal *s_Start[MAX_WORKERS];
 static PlatformSignal *s_Done;
 static uint32_t s_Palettes[MAX_PALETTES][256];
 static int s_Palette;
-static uint32_t s_PaletteFormat;
-static int s_IsPaletteOld = 1;
+
+static void Flush(void);
 
 static int Max(int a, int b)
 {
@@ -124,25 +113,6 @@ static int Max(int a, int b)
 static int Min(int a, int b)
 {
     return a < b ? a : b;
-}
-
-static int Expand5(int value)
-{
-    return value << 3 | value >> 2;
-}
-
-uint32_t Ge_Unpack(uint32_t p, int format)
-{
-    switch (format) {
-    case GE_FORMAT_5650:
-        return Expand5(p & 31) | ((p >> 5 & 63) << 2 | (p >> 9 & 3)) << 8 | Expand5(p >> 11 & 31) << 16 | 0xFF000000;
-    case GE_FORMAT_5551:
-        return Expand5(p & 31) | Expand5(p >> 5 & 31) << 8 | Expand5(p >> 10 & 31) << 16 | (p & 0x8000 ? 0xFF000000 : 0);
-    case GE_FORMAT_4444:
-        return (p & 15) * 0x11 | (p >> 4 & 15) * 0x1100 | (p >> 8 & 15) * 0x110000 | (p >> 12 & 15) * 0x11000000u;
-    default:
-        return p;
-    }
 }
 
 static uint32_t Pack(uint32_t c, int format)
@@ -157,120 +127,6 @@ static uint32_t Pack(uint32_t c, int format)
     default:
         return c;
     }
-}
-
-// Textures
-
-static int GetOffset(const Level *level, int xBytes, int y)
-{
-    return y * level->stride + xBytes;
-}
-
-// Stored in blocks of 16 bytes and 8 rows.
-static int GetBlockOffset(const Level *level, int xBytes, int y)
-{
-    return (y & ~7) * level->stride + (xBytes & ~15) * 8 + (y & 7) * 16 + (xBytes & 15);
-}
-
-#define DEFINE_FETCH(NAME, OFFSET) \
-    static uint32_t Fetch5650##NAME(const Level *t, int u, int v) \
-    { \
-        return Ge_Unpack(*(const uint16_t *)(t->pixels + OFFSET(t, u * 2, v)), GE_FORMAT_5650); \
-    } \
-    static uint32_t Fetch5551##NAME(const Level *t, int u, int v) \
-    { \
-        return Ge_Unpack(*(const uint16_t *)(t->pixels + OFFSET(t, u * 2, v)), GE_FORMAT_5551); \
-    } \
-    static uint32_t Fetch4444##NAME(const Level *t, int u, int v) \
-    { \
-        return Ge_Unpack(*(const uint16_t *)(t->pixels + OFFSET(t, u * 2, v)), GE_FORMAT_4444); \
-    } \
-    static uint32_t Fetch8888##NAME(const Level *t, int u, int v) \
-    { \
-        return *(const uint32_t *)(t->pixels + OFFSET(t, u * 4, v)); \
-    } \
-    static uint32_t FetchPalette4##NAME(const Level *t, int u, int v) \
-    { \
-        return ReadPalette(t, t->pixels[OFFSET(t, u >> 1, v)] >> (u & 1) * 4 & 15); \
-    } \
-    static uint32_t FetchPalette8##NAME(const Level *t, int u, int v) \
-    { \
-        return ReadPalette(t, t->pixels[OFFSET(t, u, v)]); \
-    } \
-    static uint32_t FetchPalette16##NAME(const Level *t, int u, int v) \
-    { \
-        return ReadPalette(t, *(const uint16_t *)(t->pixels + OFFSET(t, u * 2, v))); \
-    } \
-    static uint32_t FetchPalette32##NAME(const Level *t, int u, int v) \
-    { \
-        return ReadPalette(t, *(const uint32_t *)(t->pixels + OFFSET(t, u * 4, v))); \
-    }
-
-static inline uint32_t ReadPalette(const Level *level, uint32_t index)
-{
-    return level->palette[index >> level->paletteShift & 0xFF];
-}
-
-DEFINE_FETCH(Rows, GetOffset)
-DEFINE_FETCH(Blocks, GetBlockOffset)
-
-static uint32_t MixThirds(uint32_t a, uint32_t b, int shareOfB, int whole)
-{
-    uint32_t out = 0;
-    int i;
-    for (i = 0; i < 24; i += 8)
-        out |= ((a >> i & 0xFF) * (whole - shareOfB) + (b >> i & 0xFF) * shareOfB) / whole << i;
-    return out;
-}
-
-// The PSP stores the pixel rows of a block before its two colours, and those with red in the lowest bits last.
-static uint32_t FetchColorBlock(const uint8_t *block, int u, int v, int isOpaque)
-{
-    const uint16_t *colors = (const uint16_t *)(block + 4);
-    int which = block[v & 3] >> (u & 3) * 2 & 3;
-    uint32_t ends[2];
-    int i;
-    for (i = 0; i < 2; i++)
-        ends[i] = Expand5(colors[i] >> 11) | ((colors[i] >> 5 & 63) << 2 | (colors[i] >> 9 & 3)) << 8 | Expand5(colors[i] & 31) << 16;
-    if (which < 2)
-        return ends[which] | 0xFF000000;
-    if (isOpaque || colors[0] > colors[1])
-        return MixThirds(ends[0], ends[1], which - 1, 3) | 0xFF000000;
-    return which == 2 ? MixThirds(ends[0], ends[1], 1, 2) | 0xFF000000 : 0;
-}
-
-static const uint8_t *GetBlock(const Level *t, int u, int v, int size)
-{
-    return t->pixels + ((v >> 2) * (t->stride >> 2) + (u >> 2)) * size;
-}
-
-static uint32_t FetchDxt1(const Level *t, int u, int v)
-{
-    return FetchColorBlock(GetBlock(t, u, v, 8), u, v, 0);
-}
-
-static uint32_t FetchDxt3(const Level *t, int u, int v)
-{
-    const uint8_t *block = GetBlock(t, u, v, 16);
-    uint32_t alpha = ((const uint16_t *)(block + 8))[v & 3] >> (u & 3) * 4 & 15;
-    return (FetchColorBlock(block, u, v, 1) & 0xFFFFFF) | alpha * 0x11000000u;
-}
-
-static uint32_t FetchDxt5(const Level *t, int u, int v)
-{
-    const uint8_t *block = GetBlock(t, u, v, 16);
-    uint64_t bits = *(const uint32_t *)(block + 8) | (uint64_t)*(const uint16_t *)(block + 12) << 32;
-    int first = block[14];
-    int second = block[15];
-    int which = bits >> ((v & 3) * 4 + (u & 3)) * 3 & 7;
-    uint32_t alpha;
-    if (which < 2)
-        alpha = which ? second : first;
-    else if (first > second)
-        alpha = (first * (8 - which) + second * (which - 1)) / 7;
-    else
-        alpha = which == 6 ? 0 : which == 7 ? 255 : (first * (6 - which) + second * (which - 1)) / 5;
-    return (FetchColorBlock(block, u, v, 1) & 0xFFFFFF) | alpha << 24;
 }
 
 // The library's floorf is a slow call on processors that cannot be assumed to have an instruction for it.
@@ -315,69 +171,17 @@ static uint32_t Sample(const Setup *s, float u, float v, int level, int isLinear
     return Mix4(Mix4(s->fetch(t, x, y), s->fetch(t, nextX, y), shareX), Mix4(s->fetch(t, x, nextY), s->fetch(t, nextX, nextY), shareX), shareY);
 }
 
-void Raster_LoadPalette(void)
-{
-    uint32_t address = Ge_Bits(GE_PALETTE_ADDRESS, 0, 24) | Ge_Bits(GE_PALETTE_ADDRESS_HIGH, 16, 4) << 24;
-    uint32_t size = Ge_Bits(GE_LOAD_PALETTE, 0, 6) * 32;
-    if (size > sizeof(g_Ge.palette))
-        size = sizeof(g_Ge.palette);
-    if (Kernel_IsGameAddress(address))
-        memcpy(g_Ge.palette, Ge_GetPointer(address), size);
-    s_IsPaletteOld = 1;
-}
-
-static uint32_t UnpackPaletteColor(uint32_t index)
-{
-    int format = Ge_Bits(GE_PALETTE_FORMAT, 0, 2);
-    index = (index & Ge_Bits(GE_PALETTE_FORMAT, 8, 8)) | Ge_Bits(GE_PALETTE_FORMAT, 16, 5) << 4;
-    if (format == GE_FORMAT_8888)
-        return ((const uint32_t *)g_Ge.palette)[index & 0xFF];
-    return Ge_Unpack(((const uint16_t *)g_Ge.palette)[index & 0x1FF], format);
-}
-
 static void SetUpTexture(void)
 {
-    static const Fetch rows[8] = {Fetch5650Rows, Fetch5551Rows, Fetch4444Rows, Fetch8888Rows, FetchPalette4Rows, FetchPalette8Rows,
-        FetchPalette16Rows, FetchPalette32Rows};
-    static const Fetch blocks[8] = {Fetch5650Blocks, Fetch5551Blocks, Fetch4444Blocks, Fetch8888Blocks, FetchPalette4Blocks,
-        FetchPalette8Blocks, FetchPalette16Blocks, FetchPalette32Blocks};
-    static const Fetch packed[4] = {FetchDxt1, FetchDxt3, FetchDxt5, FetchDxt5};
-    static const int bits[8] = {16, 16, 16, 32, 4, 8, 16, 32};
-    int format = Ge_Bits(GE_TEXTURE_FORMAT, 0, 4);
-    int i;
-    if (format >= 8)
-        s_Next.fetch = packed[format & 3];
-    else
-        s_Next.fetch = Ge_Bits(GE_TEXTURE_MODE, 0, 1) ? blocks[format] : rows[format];
-    if (format >= 4 && format < 8 && (s_IsPaletteOld || s_PaletteFormat != g_Ge.regs[GE_PALETTE_FORMAT])) {
-        s_IsPaletteOld = 0;
-        s_PaletteFormat = g_Ge.regs[GE_PALETTE_FORMAT];
+    if (Texture_UsesPalette() && Texture_IsPaletteNew()) {
         if (s_Palette == MAX_PALETTES - 1)
-            Raster_Flush();
+            Flush();
         s_Palette++;
-        for (i = 0; i < 256; i++)
-            s_Palettes[s_Palette][i] = UnpackPaletteColor(i);
+        Texture_ReadPalette(s_Palettes[s_Palette]);
     }
-    s_Next.levelCount = Ge_Bits(GE_TEXTURE_FILTER, 2, 1) ? Ge_Bits(GE_TEXTURE_MODE, 16, 3) + 1 : 1;
-    for (i = 0; i < s_Next.levelCount; i++) {
-        uint32_t address = Ge_Bits(GE_TEXTURE_ADDRESS + i, 0, 24) | Ge_Bits(GE_TEXTURE_STRIDE + i, 16, 4) << 24;
-        Level *level = &s_Next.levels[i];
-        level->palette = s_Palettes[s_Palette];
-        level->paletteShift = Ge_Bits(GE_PALETTE_FORMAT, 2, 5);
-        level->pixels = Ge_GetPointer(address);
-        level->stride = Ge_Bits(GE_TEXTURE_STRIDE + i, 0, 11);
-        if (format < 8)
-            level->stride = level->stride * bits[format] / 8;
-        level->width = 1 << Ge_Bits(GE_TEXTURE_SIZE + i, 0, 4);
-        level->height = 1 << Ge_Bits(GE_TEXTURE_SIZE + i, 8, 4);
-        if (!Kernel_IsGameAddress(Address_Of(level->pixels))) {
-            if (!i)
-                s_Next.hasTexture = 0;
-            else
-                s_Next.levelCount = i;
-            break;
-        }
-    }
+    s_Next.levelCount = Texture_Read(s_Next.levels, s_Palettes[s_Palette], &s_Next.fetch);
+    if (!s_Next.levelCount)
+        s_Next.hasTexture = 0;
     s_Next.isLinear = Ge_Bits(GE_TEXTURE_FILTER, 8, 1);
     s_Next.isLinearFar = Ge_Bits(GE_TEXTURE_FILTER, 0, 1);
     s_Next.clampU = Ge_Bits(GE_TEXTURE_WRAP, 0, 1);
@@ -410,7 +214,7 @@ static int ReadsFrame(void)
     return 0;
 }
 
-void Raster_Begin(void)
+static void Begin(void)
 {
     s_Next.frame = Ge_GetPointer(VRAM_BASE | (g_Ge.regs[GE_FRAME_ADDRESS] & 0x1FFFF0));
     s_Next.depth = Ge_GetPointer(VRAM_BASE | (g_Ge.regs[GE_DEPTH_ADDRESS] & 0x1FFFF0));
@@ -469,7 +273,7 @@ void Raster_Begin(void)
     // What waits must be drawn first when the picture goes elsewhere or is read as a texture.
     if (s_BatchCount && (s_Next.frame != s_Batches[0].setup.frame || s_Next.depth != s_Batches[0].setup.depth ||
                             s_Next.frameStride != s_Batches[0].setup.frameStride || s_Next.format != s_Batches[0].setup.format || ReadsFrame()))
-        Raster_Flush();
+        Flush();
 }
 
 // Pixels
@@ -1087,7 +891,7 @@ static void DrawWaiting(int workers)
     s_PixelEstimate = 0;
 }
 
-void Raster_Flush(void)
+static void Flush(void)
 {
     if (!s_BatchCount)
         return;
@@ -1109,13 +913,13 @@ static void AddBatch(void)
     batch->shapeCount = s_ShapeCount - first;
 }
 
-void Raster_End(void)
+static void End(void)
 {
     AddBatch();
     if (s_BatchCount && ReadsFrame())
         DrawWaiting(1);
     else if (s_BatchCount == MAX_BATCHES)
-        Raster_Flush();
+        Flush();
 }
 
 static float Limit(float value, int from, int to)
@@ -1135,7 +939,7 @@ static void AddShape(ShapeKind kind, const GeVertex *a, const GeVertex *b, const
         if (ReadsFrame())
             DrawWaiting(1);
         else
-            Raster_Flush();
+            Flush();
     }
     shape = &s_Shapes[s_ShapeCount++];
     shape->kind = kind;
@@ -1145,28 +949,28 @@ static void AddShape(ShapeKind kind, const GeVertex *a, const GeVertex *b, const
     s_PixelEstimate += (right - left) * (bottom - top);
 }
 
-void Raster_DrawTriangle(const GeVertex *a, const GeVertex *b, const GeVertex *c)
+static void AddTriangle(const GeVertex *a, const GeVertex *b, const GeVertex *c)
 {
     AddShape(SHAPE_TRIANGLE, a, b, c);
 }
 
-void Raster_DrawSprite(const GeVertex *a, const GeVertex *b)
+static void AddSprite(const GeVertex *a, const GeVertex *b)
 {
     AddShape(SHAPE_SPRITE, a, b, b);
 }
 
-void Raster_DrawLine(const GeVertex *a, const GeVertex *b)
+static void AddLine(const GeVertex *a, const GeVertex *b)
 {
     AddShape(SHAPE_LINE, a, b, b);
 }
 
-void Raster_DrawPoint(const GeVertex *a)
+static void AddPoint(const GeVertex *a)
 {
     AddShape(SHAPE_POINT, a, a, a);
 }
 
 // Copies a rectangle of pixels between two places in memory.
-void Raster_Copy(void)
+static void Copy(void)
 {
     int size = Ge_Bits(GE_COPY_START, 0, 1) ? 4 : 2;
     int fromStride = Ge_Bits(GE_COPY_SOURCE_STRIDE, 0, 11) * size;
@@ -1177,7 +981,7 @@ void Raster_Copy(void)
     uint8_t *to = Ge_GetPointer(Ge_Bits(GE_COPY_TARGET, 0, 24) | Ge_Bits(GE_COPY_TARGET_STRIDE, 16, 8) << 24);
     if (!Kernel_IsGameAddress(Address_Of(from)) || !Kernel_IsGameAddress(Address_Of(to)))
         return;
-    Raster_Flush();
+    Flush();
     from += Ge_Bits(GE_COPY_SOURCE_POSITION, 10, 10) * fromStride + Ge_Bits(GE_COPY_SOURCE_POSITION, 0, 10) * size;
     to += Ge_Bits(GE_COPY_TARGET_POSITION, 10, 10) * toStride + Ge_Bits(GE_COPY_TARGET_POSITION, 0, 10) * size;
     while (height--) {
@@ -1186,3 +990,20 @@ void Raster_Copy(void)
         to += toStride;
     }
 }
+
+static void Show(const void *frame, int stride, int format)
+{
+    static uint32_t picture[SCREEN_WIDTH * SCREEN_HEIGHT];
+    int x, y;
+    Flush();
+    for (y = 0; y < SCREEN_HEIGHT; y++) {
+        for (x = 0; x < SCREEN_WIDTH; x++) {
+            int at = y * stride + x;
+            uint32_t pixel = format == GE_FORMAT_8888 ? ((const uint32_t *)frame)[at] : ((const uint16_t *)frame)[at];
+            picture[y * SCREEN_WIDTH + x] = Ge_Unpack(pixel, format);
+        }
+    }
+    Platform_Present(picture, SCREEN_WIDTH, SCREEN_HEIGHT);
+}
+
+const Renderer g_SoftwareRenderer = {Begin, End, Flush, AddTriangle, AddSprite, AddLine, AddPoint, Copy, Show};

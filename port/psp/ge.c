@@ -2,6 +2,7 @@
 #include "../platform/platform.h"
 #include "ge.h"
 #include "kernel.h"
+#include "texture.h"
 
 #include <string.h>
 
@@ -10,8 +11,6 @@
 #define FIRST_LIST 0x35000000
 #define ERROR_BAD_LIST ((int)0x80000100)
 #define ADDRESS_MASK 0x0FFFFFFC
-#define SCREEN_WIDTH 480
-#define SCREEN_HEIGHT 272
 
 enum {
     SIGNAL_SUSPEND = 1,
@@ -41,6 +40,7 @@ typedef struct GeList {
 } GeList;
 
 GeState g_Ge;
+const Renderer *g_Renderer = &g_SoftwareRenderer;
 static GeCallbacks s_Callbacks;
 static GeList s_Lists[MAX_LISTS];
 static int s_NextList;
@@ -140,7 +140,7 @@ static void RunList(GeList *list)
             list->offset = list->at - 4;
             break;
         case GE_END:
-            Raster_Flush();
+            g_Renderer->flush();
             if (previous >> 24 == GE_SIGNAL)
                 HandleSignal(list, previous, command);
             else if (previous >> 24 == GE_FINISH) {
@@ -177,10 +177,10 @@ static void RunList(GeList *list)
             StoreNumber(GE_BONE_INDEX, g_Ge.bones, 8 * 12, command);
             break;
         case GE_LOAD_PALETTE:
-            Raster_LoadPalette();
+            Texture_LoadPalette();
             break;
         case GE_COPY_START:
-            Raster_Copy();
+            g_Renderer->copy();
             break;
         case GE_BEZIER:
         case GE_SPLINE:
@@ -242,14 +242,14 @@ int sceGeListSync(int id, int mode)
 {
     (void)id;
     (void)mode;
-    Raster_Flush();
+    g_Renderer->flush();
     return 0;
 }
 
 int sceGeDrawSync(int mode)
 {
     (void)mode;
-    Raster_Flush();
+    g_Renderer->flush();
     return 0;
 }
 
@@ -263,21 +263,9 @@ int sceDisplaySetMode(int mode, int width, int height)
 
 int sceDisplaySetFrameBuf(const void *frame, int stride, int format, int when)
 {
-    static uint32_t picture[SCREEN_WIDTH * SCREEN_HEIGHT];
-    const uint8_t *from = frame;
-    int x, y;
     (void)when;
     s_FrameCount++;
-    if (!frame)
-        return 0;
-    Raster_Flush();
-    for (y = 0; y < SCREEN_HEIGHT; y++) {
-        for (x = 0; x < SCREEN_WIDTH; x++) {
-            int at = y * stride + x;
-            uint32_t pixel = format == GE_FORMAT_8888 ? ((const uint32_t *)from)[at] : ((const uint16_t *)from)[at];
-            picture[y * SCREEN_WIDTH + x] = Ge_Unpack(pixel, format);
-        }
-    }
-    Platform_Present(picture, SCREEN_WIDTH, SCREEN_HEIGHT);
+    if (frame)
+        g_Renderer->show(frame, stride, format);
     return 0;
 }

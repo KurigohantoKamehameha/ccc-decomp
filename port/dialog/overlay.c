@@ -6,6 +6,7 @@
 #include "game/tex_ref_funcs.h"
 
 #include "../psp/ge.h"
+#include "../psp/texture.h"
 #include "overlay.h"
 
 #include <string.h>
@@ -54,7 +55,7 @@ void Overlay_Begin(void)
 
 void Overlay_End(void)
 {
-    Raster_Flush();
+    g_Renderer->flush();
     g_Ge = s_Saved;
 }
 
@@ -75,15 +76,15 @@ static void DrawBox(float x, float y, float width, float height, float u, float 
     corners[0].q = corners[1].q = 1.0f;
     for (i = 0; i < 4; i++)
         corners[0].color[i] = corners[1].color[i] = color >> (i * 8) & 0xFF;
-    Raster_DrawSprite(&corners[0], &corners[1]);
+    g_Renderer->drawSprite(&corners[0], &corners[1]);
 }
 
 void Overlay_Fill(int x, int y, int width, int height, uint32_t color)
 {
     Set(GE_TEXTURE_ON, 0);
-    Raster_Begin();
+    g_Renderer->begin();
     DrawBox(x, y, width, height, 0, 0, color);
-    Raster_End();
+    g_Renderer->end();
 }
 
 static int GetLength(const char *text)
@@ -135,16 +136,16 @@ static int SelectGlyph(int glyph, int *u, int *v)
     if (!image || !(image->flags & TEX_REF_TEXTURE))
         return 0;
     s_Page = page;
-    Raster_End();
+    g_Renderer->end();
     end = TexRef_WriteClutCmds(image, TexRef_WriteImageCmds(image, commands, 0));
     for (at = commands; at < end; at++) {
         g_Ge.regs[*at >> 24] = *at;
         if (*at >> 24 == GE_LOAD_PALETTE)
-            Raster_LoadPalette();
+            Texture_LoadPalette();
     }
     Set(GE_TEXTURE_FILTER, TEXTURE_LINEAR);
     Set(GE_TEXTURE_FUNCTION, TEXTURE_TIMES_COLOR);
-    Raster_Begin();
+    g_Renderer->begin();
     return 1;
 }
 
@@ -155,7 +156,7 @@ int Overlay_Text(int x, int y, int width, int height, int size, uint32_t color, 
     int lines = 1;
     s_Page = -1;
     Set(GE_TEXTURE_ON, 1);
-    Raster_Begin();
+    g_Renderer->begin();
     while (*text) {
         const int length = GetLength(text);
         const int advance = GetAdvance(size, length);
@@ -176,7 +177,7 @@ int Overlay_Text(int x, int y, int width, int height, int size, uint32_t color, 
         }
         text += length;
     }
-    Raster_End();
+    g_Renderer->end();
     return lines;
 }
 

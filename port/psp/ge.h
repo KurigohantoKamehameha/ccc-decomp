@@ -1,5 +1,5 @@
 // What the parts of the graphics chip share: ge.c follows the lists, vertex.c turns vertices into screen positions,
-// raster.c fills pixels. A renderer for a graphics card only has to replace raster.c.
+// raster.c fills pixels and hardware.c lets a graphics card do it.
 #ifndef PORT_GE_H
 #define PORT_GE_H
 
@@ -188,16 +188,25 @@ uint32_t Ge_Unpack(uint32_t pixel, int format);
 
 void Vertex_Draw(int primitive, int count);
 
-// Every draw command gives its shapes between Begin and End. They may wait until Flush, so nothing may read the picture or
+#define SCREEN_WIDTH 480
+#define SCREEN_HEIGHT 272
+
+// Every draw command gives its shapes between begin and end. They may wait until flush, so nothing may read the picture or
 // change textures before that.
-void Raster_Begin(void);
-void Raster_End(void);
-void Raster_Flush(void);
-void Raster_DrawTriangle(const GeVertex *a, const GeVertex *b, const GeVertex *c);
-void Raster_DrawSprite(const GeVertex *a, const GeVertex *b);
-void Raster_DrawLine(const GeVertex *a, const GeVertex *b);
-void Raster_DrawPoint(const GeVertex *a);
-void Raster_LoadPalette(void);
-void Raster_Copy(void);
+typedef struct Renderer {
+    void (*begin)(void);
+    void (*end)(void);
+    void (*flush)(void);
+    void (*drawTriangle)(const GeVertex *a, const GeVertex *b, const GeVertex *c);
+    void (*drawSprite)(const GeVertex *a, const GeVertex *b);
+    void (*drawLine)(const GeVertex *a, const GeVertex *b);
+    void (*drawPoint)(const GeVertex *a);
+    // Copies a rectangle of pixels between two places in memory.
+    void (*copy)(void);
+    void (*show)(const void *frame, int stride, int format);
+} Renderer;
+
+extern const Renderer *g_Renderer;
+extern const Renderer g_SoftwareRenderer;
 
 #endif

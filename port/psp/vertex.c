@@ -442,12 +442,12 @@ static void DrawTriangle(const Clip *a, const Clip *b, const Clip *c)
     int count = 0;
     int i;
     if (s_Format.through) {
-        Raster_DrawTriangle(&a->out, &b->out, &c->out);
+        g_Renderer->drawTriangle(&a->out, &b->out, &c->out);
         return;
     }
     if (a->z >= -a->w && b->z >= -b->w && c->z >= -c->w) {
         if (Project(a, &out[0]) && Project(b, &out[1]) && Project(c, &out[2]))
-            Raster_DrawTriangle(&out[0], &out[1], &out[2]);
+            g_Renderer->drawTriangle(&out[0], &out[1], &out[2]);
         return;
     }
     for (i = 0; i < 3; i++) {
@@ -465,7 +465,7 @@ static void DrawTriangle(const Clip *a, const Clip *b, const Clip *c)
             return;
     }
     for (i = 2; i < count; i++)
-        Raster_DrawTriangle(&out[0], &out[i - 1], &out[i]);
+        g_Renderer->drawTriangle(&out[0], &out[i - 1], &out[i]);
 }
 
 static uint32_t GetIndex(const void *indices, int i)
@@ -502,19 +502,19 @@ void Vertex_Draw(int primitive, int count)
         g_Ge.vertices += count * s_Format.size * s_Format.morphCount;
     if (!isWanted)
         return;
-    Raster_Begin();
+    g_Renderer->begin();
     switch (primitive) {
     case 0:
         for (i = 0; i < count; i++) {
             if (Project(&s_Vertices[i], &a))
-                Raster_DrawPoint(&a);
+                g_Renderer->drawPoint(&a);
         }
         break;
     case 1:
     case 2:
         for (i = 0; i + 1 < count; i += primitive == 1 ? 2 : 1) {
             if (Project(&s_Vertices[i], &a) && Project(&s_Vertices[i + 1], &b))
-                Raster_DrawLine(&a, &b);
+                g_Renderer->drawLine(&a, &b);
         }
         break;
     case 3:
@@ -533,12 +533,12 @@ void Vertex_Draw(int primitive, int count)
     case 6:
         for (i = 0; i + 1 < count; i += 2) {
             if (Project(&s_Vertices[i], &a) && Project(&s_Vertices[i + 1], &b))
-                Raster_DrawSprite(&a, &b);
+                g_Renderer->drawSprite(&a, &b);
         }
         break;
     default:
         Kernel_Log("primitive %d is not written", primitive);
         break;
     }
-    Raster_End();
+    g_Renderer->end();
 }
