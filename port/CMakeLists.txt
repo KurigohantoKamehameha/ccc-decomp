@@ -63,7 +63,7 @@ target_compile_options(ccc_game PRIVATE
     $<$<COMPILE_LANGUAGE:C,CXX>:-include ${CMAKE_CURRENT_SOURCE_DIR}/compat/compat.h>
     # The original compilers accepted all of this. Overlapping views of one object and padding are part of the code.
     $<$<COMPILE_LANGUAGE:C,CXX>:-fpermissive -w -fno-strict-aliasing -fwrapv -fno-pic -ffp-contract=off>
-    $<$<COMPILE_LANGUAGE:C,CXX>:-fno-delete-null-pointer-checks -fno-builtin -fsigned-char -fno-stack-protector>
+    $<$<COMPILE_LANGUAGE:C,CXX>:-fno-delete-null-pointer-checks -fno-aggressive-loop-optimizations -fno-builtin -fsigned-char -fno-stack-protector>
     # Variables a C file defines without a value share their storage with the game data.
     $<$<COMPILE_LANGUAGE:C>:-fcommon>
     # `new` may return null in this game, and the code after it expects that.
