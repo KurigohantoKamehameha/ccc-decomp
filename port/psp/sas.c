@@ -1,4 +1,5 @@
-// The PSP's sound mixer: up to 32 voices of compressed samples with pitch, volume and an envelope. Echo is not written yet.
+// The PSP's sound mixer: up to 32 voices of compressed samples with pitch, volume and an envelope.
+#include "echo.h"
 #include "kernel.h"
 
 #include <string.h>
@@ -10,6 +11,8 @@
 #define VOLUME_ONE 0x1000
 #define HEIGHT_FULL 0x40000000
 #define NEVER_ENDS 0x7F
+#define ECHO_OFF (-1)
+#define ECHO_LARGE_STUDIO 3
 #define ERROR_BAD_VOICE ((int)0x80420010)
 #define ERROR_BAD_GRAIN ((int)0x80420001)
 
@@ -41,6 +44,7 @@ typedef struct Voice {
     int older;
     int pitch;
     int left, right;
+    int echoLeft, echoRight;
     int isOver;
     Phase phase;
     int64_t height;
@@ -51,6 +55,11 @@ typedef struct Voice {
 static Voice s_Voices[VOICES];
 static int s_Grain;
 static int s_OutputMode;
+static int s_IsDryOn = 1;
+static int s_HasEcho;
+static int s_IsEchoOn;
+static int s_EchoLeft;
+static int s_EchoRight;
 
 int __sceSasInit(void *core, int grain, int voices, int outputMode, int rate)
 {
@@ -88,10 +97,10 @@ int __sceSasSetPitch(void *core, int voice, int pitch)
 int __sceSasSetVolume(void *core, int voice, int left, int right, int echoLeft, int echoRight)
 {
     (void)core;
-    (void)echoLeft;
-    (void)echoRight;
     s_Voices[voice & (VOICES - 1)].left = left;
     s_Voices[voice & (VOICES - 1)].right = right;
+    s_Voices[voice & (VOICES - 1)].echoLeft = echoLeft;
+    s_Voices[voice & (VOICES - 1)].echoRight = echoRight;
     return 0;
 }
 
@@ -269,7 +278,7 @@ static void MoveEnvelope(Voice *v)
     }
 }
 
-static void MixVoice(Voice *v, int *mix)
+static void MixVoice(Voice *v, int *mix, int *echo)
 {
     int i;
     for (i = 0; i < s_Grain && v->phase != PHASE_OFF; i++) {
@@ -291,20 +300,69 @@ static void MixVoice(Voice *v, int *mix)
         sample = sample * v->height / HEIGHT_FULL;
         mix[i * 2] += (int)(sample * v->left / VOLUME_ONE);
         mix[i * 2 + 1] += (int)(sample * v->right / VOLUME_ONE);
+        echo[i * 2] += (int)(sample * v->echoLeft / VOLUME_ONE);
+        echo[i * 2 + 1] += (int)(sample * v->echoRight / VOLUME_ONE);
         v->step += v->pitch;
         MoveEnvelope(v);
     }
 }
 
+int __sceSasRevType(void *core, int type)
+{
+    (void)core;
+    if (type != ECHO_OFF && type != ECHO_LARGE_STUDIO)
+        Kernel_Log("echo %d is not written", type);
+    s_HasEcho = type == ECHO_LARGE_STUDIO;
+    Echo_Reset();
+    return 0;
+}
+
+// Delay and feedback, which only some kinds of echo have.
+int __sceSasRevParam(void *core, int delay, int feedback)
+{
+    (void)core;
+    (void)delay;
+    (void)feedback;
+    return 0;
+}
+
+int __sceSasRevEVOL(void *core, int left, int right)
+{
+    (void)core;
+    s_EchoLeft = left;
+    s_EchoRight = right;
+    return 0;
+}
+
+int __sceSasRevVON(void *core, int isDryOn, int isEchoOn)
+{
+    (void)core;
+    s_IsDryOn = isDryOn;
+    s_IsEchoOn = isEchoOn;
+    return 0;
+}
+
+static int Limit(int value)
+{
+    return value < -32768 ? -32768 : value > 32767 ? 32767 : value;
+}
+
 int __sceSasCore(void *core, int16_t *out)
 {
     static int mix[0x800 * 2];
+    static int echo[0x800 * 2];
     int i;
     (void)core;
     memset(mix, 0, s_Grain * 2 * sizeof(mix[0]));
+    memset(echo, 0, s_Grain * 2 * sizeof(echo[0]));
     for (i = 0; i < VOICES; i++)
-        MixVoice(&s_Voices[i], mix);
-    for (i = 0; i < s_Grain * 2; i++)
-        out[i] = mix[i] < -32768 ? -32768 : mix[i] > 32767 ? 32767 : mix[i];
+        MixVoice(&s_Voices[i], mix, echo);
+    for (i = 0; i < s_Grain * 2; i += 2) {
+        int answer[2] = {0, 0};
+        if (s_HasEcho && s_IsEchoOn)
+            Echo_Run(echo[i], echo[i + 1], answer);
+        out[i] = Limit((s_IsDryOn ? mix[i] : 0) + answer[0] * s_EchoLeft / VOLUME_ONE);
+        out[i + 1] = Limit((s_IsDryOn ? mix[i + 1] : 0) + answer[1] * s_EchoRight / VOLUME_ONE);
+    }
     return 0;
 }
