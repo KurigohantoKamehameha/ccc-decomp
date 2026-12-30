@@ -1,63 +1,136 @@
-// ATRAC3 music and voices. Reads the length and loop from the file, so everything that waits for a sound works.
-// The sound itself is not decoded yet: the game gets silence, and is told that all data is already loaded.
+// ATRAC3 music and voices. The original decoder plays from a small ring of memory that the game keeps filling. Here the file
+// grows in memory as the game loads it, so loops and jumps need no reloading.
+#include "../codec/codec.h"
 #include "kernel.h"
 
+#include <stdlib.h>
 #include <string.h>
 
 #define MAX_SOUNDS 6
+#define ERROR_NO_FREE_ID ((int)0x80630003)
 #define ERROR_BAD_ID ((int)0x80630005)
 #define ERROR_UNKNOWN_FORMAT ((int)0x80630006)
+#define ERROR_NOT_LOADED ((int)0x80630023)
 #define ERROR_ALL_DECODED ((int)0x80630024)
 #define ALL_DATA_LOADED (-1)
 #define FORMAT_ATRAC3 0x270
-#define FRAME_ATRAC3 1024
-#define FRAME_ATRAC3PLUS 2048
-#define BYTES_PER_SAMPLE 4
+#define FORMAT_FIELDS 18
+#define LOAD_SIZE 0x8000
+// Samples a decoder puts out before the first one of the file.
+#define DELAY_ATRAC3 69
+#define DELAY_ATRAC3PLUS 368
+// A block needs the ones before it to sound right.
+#define BLOCKS_BEFORE 2
 
 typedef struct Sound {
-    int used;
-    int frame;
+    uint8_t *file;
+    unsigned int loaded;
+    unsigned int size;
+    unsigned int dataStart;
+    int blockSize;
+    int blockSamples;
     int length;
+    // Where the first audible sample lies in what the decoder puts out.
+    int start;
     int position;
+    int hasLoop;
+    int loopStart;
+    int loopEnd;
     int loops;
+    Codec *codec;
+    int decodedBlock;
+    int16_t decoded[CODEC_MAX_SAMPLES][2];
 } Sound;
 
-static Sound s_Sounds[MAX_SOUNDS];
+static Sound *s_Sounds[MAX_SOUNDS];
 
-static unsigned int GetWord(const unsigned char *p)
+static unsigned int GetWord(const uint8_t *p)
 {
     return p[0] | p[1] << 8 | p[2] << 16 | (unsigned int)p[3] << 24;
 }
 
-static Sound *GetSound(int id)
+static int GetHalf(const uint8_t *p)
 {
-    return id >= 0 && id < MAX_SOUNDS && s_Sounds[id].used ? &s_Sounds[id] : 0;
+    return p[0] | p[1] << 8;
 }
 
-static int ReadHeader(Sound *sound, const unsigned char *data, unsigned int size)
+static Sound *GetSound(int id)
+{
+    return id >= 0 && id < MAX_SOUNDS ? s_Sounds[id] : 0;
+}
+
+static void ReadFormat(Sound *sound, const uint8_t *format, unsigned int size)
+{
+    const int isOld = GetHalf(format) == FORMAT_ATRAC3;
+    sound->blockSize = GetHalf(format + 12);
+    sound->blockSamples = isOld ? 1024 : 2048;
+    sound->codec = Codec_Open(isOld ? CODEC_ATRAC3 : CODEC_ATRAC3PLUS, GetHalf(format + 2), (int)GetWord(format + 4),
+        sound->blockSize, format + FORMAT_FIELDS, (int)size - FORMAT_FIELDS);
+    sound->start = isOld ? DELAY_ATRAC3 : DELAY_ATRAC3PLUS;
+}
+
+static int ReadHeader(Sound *sound, const uint8_t *data, unsigned int size)
 {
     unsigned int at = 12;
+    int firstSample = 0;
     if (size < at || memcmp(data, "RIFF", 4) || memcmp(data + 8, "WAVE", 4))
         return 0;
-    while (at + 12 <= size && memcmp(data + at, "data", 4)) {
-        if (!memcmp(data + at, "fmt ", 4))
-            sound->frame = (data[at + 8] | data[at + 9] << 8) == FORMAT_ATRAC3 ? FRAME_ATRAC3 : FRAME_ATRAC3PLUS;
-        else if (!memcmp(data + at, "fact", 4))
-            sound->length = (int)GetWord(data + at + 8);
-        at += 8 + ((GetWord(data + at + 4) + 1) & ~1u);
+    while (at + 8 <= size) {
+        const uint8_t *chunk = data + at + 8;
+        unsigned int chunkSize = GetWord(data + at + 4);
+        if (!memcmp(data + at, "data", 4)) {
+            sound->dataStart = at + 8;
+            sound->size = sound->dataStart + chunkSize;
+            break;
+        }
+        if (chunkSize > size - at - 8)
+            return 0;
+        if (!memcmp(data + at, "fmt ", 4) && chunkSize >= FORMAT_FIELDS && !sound->blockSize) {
+            ReadFormat(sound, chunk, chunkSize);
+        } else if (!memcmp(data + at, "fact", 4) && chunkSize >= 8) {
+            sound->length = (int)GetWord(chunk);
+            sound->start += (int)GetWord(chunk + 4);
+            firstSample = (int)GetWord(chunk + (chunkSize >= 12 ? 8 : 4));
+        } else if (!memcmp(data + at, "smpl", 4) && chunkSize >= 52 && GetWord(chunk + 28)) {
+            sound->hasLoop = 1;
+            sound->loopStart = (int)GetWord(chunk + 44);
+            sound->loopEnd = (int)GetWord(chunk + 48) + 1;
+        }
+        at += 8 + ((chunkSize + 1) & ~1u);
     }
-    return sound->frame && sound->length > 0;
+    sound->loopStart -= firstSample;
+    sound->loopEnd -= firstSample;
+    if (!sound->hasLoop || sound->loopStart < 0 || sound->loopEnd > sound->length || sound->loopStart >= sound->loopEnd) {
+        sound->loopStart = 0;
+        sound->loopEnd = sound->length;
+    }
+    return sound->dataStart && sound->blockSize && sound->length > 0;
+}
+
+static void FreeSound(Sound *sound)
+{
+    Codec_Close(sound->codec);
+    free(sound->file);
+    free(sound);
 }
 
 int sceAtracSetDataAndGetID(const void *data, unsigned int size)
 {
-    Sound sound = {0};
+    Sound *sound;
     int id;
-    for (id = 0; id < MAX_SOUNDS && s_Sounds[id].used; id++) {
+    for (id = 0; id < MAX_SOUNDS && s_Sounds[id]; id++) {
     }
-    if (id == MAX_SOUNDS || !ReadHeader(&sound, data, size))
+    if (id == MAX_SOUNDS)
+        return ERROR_NO_FREE_ID;
+    sound = calloc(1, sizeof(*sound));
+    if (!ReadHeader(sound, data, size)) {
+        FreeSound(sound);
         return ERROR_UNKNOWN_FORMAT;
-    sound.used = 1;
+    }
+    sound->loaded = size < sound->size ? size : sound->size;
+    sound->file = calloc(1, sound->size + CODEC_PADDING);
+    memcpy(sound->file, data, sound->loaded);
+    sound->decodedBlock = -1;
     s_Sounds[id] = sound;
     return id;
 }
@@ -67,41 +140,88 @@ int sceAtracReleaseAtracID(int id)
     Sound *sound = GetSound(id);
     if (!sound)
         return ERROR_BAD_ID;
-    sound->used = 0;
+    FreeSound(sound);
+    s_Sounds[id] = 0;
     return 0;
+}
+
+static int CountLoadedBlocks(const Sound *sound)
+{
+    return (int)((sound->loaded - sound->dataStart) / sound->blockSize);
+}
+
+static int CountRemaining(const Sound *sound)
+{
+    int rest;
+    if (sound->loaded >= sound->size)
+        return ALL_DATA_LOADED;
+    rest = CountLoadedBlocks(sound) - (sound->position + sound->start) / sound->blockSamples;
+    return rest > 0 ? rest : 0;
+}
+
+static void DecodeBlock(Sound *sound, int block)
+{
+    int at = sound->decodedBlock + 1;
+    if (block == sound->decodedBlock)
+        return;
+    if (block != at)
+        at = block > BLOCKS_BEFORE ? block - BLOCKS_BEFORE : 0;
+    for (; at <= block; at++) {
+        const uint8_t *from = sound->file + sound->dataStart + (unsigned int)at * sound->blockSize;
+        if (!sound->codec || !Codec_Decode(sound->codec, from, sound->decoded))
+            memset(sound->decoded, 0, sizeof(sound->decoded));
+    }
+    sound->decodedBlock = block;
+}
+
+static int Min(int a, int b)
+{
+    return a < b ? a : b;
 }
 
 int sceAtracDecodeData(int id, void *out, int *samples, int *isEnd, int *remaining)
 {
     Sound *sound = GetSound(id);
-    int count;
+    int raw, block, count, end;
     *samples = 0;
     *isEnd = 1;
-    *remaining = ALL_DATA_LOADED;
+    *remaining = 0;
     if (!sound)
         return ERROR_BAD_ID;
-    count = sound->length - sound->position;
-    if (count <= 0)
+    if (sound->position >= sound->length)
         return ERROR_ALL_DECODED;
-    if (count > sound->frame)
-        count = sound->frame;
-    memset(out, 0, count * BYTES_PER_SAMPLE);
+    raw = sound->position + sound->start;
+    block = raw / sound->blockSamples;
+    if (block >= CountLoadedBlocks(sound) && sound->loaded < sound->size) {
+        *isEnd = 0;
+        return ERROR_NOT_LOADED;
+    }
+    if (block < CountLoadedBlocks(sound))
+        DecodeBlock(sound, block);
+    else
+        memset(sound->decoded, 0, sizeof(sound->decoded));
+    end = sound->loops && sound->position < sound->loopEnd ? sound->loopEnd : sound->length;
+    count = Min(sound->blockSamples - raw % sound->blockSamples, end - sound->position);
+    memcpy(out, sound->decoded[raw % sound->blockSamples], count * sizeof(sound->decoded[0]));
     sound->position += count;
     // A negative number of loops means forever.
-    if (sound->position >= sound->length && sound->loops) {
-        sound->position = 0;
+    if (sound->position >= end && sound->loops) {
+        sound->position = sound->loopStart;
         if (sound->loops > 0)
             sound->loops--;
     }
     *samples = count;
     *isEnd = sound->position >= sound->length;
+    *remaining = CountRemaining(sound);
     return 0;
 }
 
 int sceAtracGetRemainFrame(int id, int *remaining)
 {
-    (void)id;
-    *remaining = ALL_DATA_LOADED;
+    Sound *sound = GetSound(id);
+    if (!sound)
+        return ERROR_BAD_ID;
+    *remaining = CountRemaining(sound);
     return 0;
 }
 
@@ -129,42 +249,56 @@ int sceAtracGetLoopStatus(int id, int *loops, unsigned int *status)
     if (!sound)
         return ERROR_BAD_ID;
     *loops = sound->loops;
-    *status = 1;
+    *status = sound->hasLoop;
     return 0;
 }
 
+// Where the next part of the file goes, how much of it and from where.
 int sceAtracGetStreamDataInfo(int id, void **to, unsigned int *size, unsigned int *offset)
 {
-    (void)id;
-    *to = 0;
+    Sound *sound = GetSound(id);
     *size = 0;
-    *offset = 0;
+    if (!sound)
+        return ERROR_BAD_ID;
+    *to = sound->file + sound->loaded;
+    *offset = sound->loaded;
+    *size = Min(LOAD_SIZE, (int)(sound->size - sound->loaded));
     return 0;
 }
 
 int sceAtracAddStreamData(int id, unsigned int size)
 {
-    (void)id;
-    (void)size;
+    Sound *sound = GetSound(id);
+    if (!sound)
+        return ERROR_BAD_ID;
+    sound->loaded += Min((int)size, (int)(sound->size - sound->loaded));
     return 0;
 }
 
-// Two areas of address, writable bytes, least bytes and file offset. Nothing has to be loaded again.
+// Two areas of address, writable bytes, least bytes and file offset; the second one is never needed.
 int sceAtracGetBufferInfoForResetting(int id, unsigned int sample, unsigned int areas[8])
 {
-    (void)id;
-    (void)sample;
+    Sound *sound = GetSound(id);
+    unsigned int needed;
     memset(areas, 0, 8 * sizeof(areas[0]));
+    if (!sound)
+        return ERROR_BAD_ID;
+    needed = sound->dataStart + ((sample + sound->start) / sound->blockSamples + 1) * sound->blockSize + LOAD_SIZE;
+    if (needed > sound->size)
+        needed = sound->size;
+    areas[0] = (unsigned int)(uintptr_t)(sound->file + sound->loaded);
+    areas[1] = areas[2] = needed > sound->loaded ? needed - sound->loaded : 0;
+    areas[3] = sound->loaded;
     return 0;
 }
 
 int sceAtracResetPlayPosition(int id, unsigned int sample, unsigned int first, unsigned int second)
 {
     Sound *sound = GetSound(id);
-    (void)first;
     (void)second;
     if (!sound)
         return ERROR_BAD_ID;
+    sceAtracAddStreamData(id, first);
     sound->position = (int)sample < sound->length ? (int)sample : 0;
     return 0;
 }

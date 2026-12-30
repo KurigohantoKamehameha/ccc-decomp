@@ -26,10 +26,23 @@ void *Platform_ReserveMemory(uint32_t address, uint32_t size)
 #else
 #include <sys/mman.h>
 
+// The system puts the heap at a random place behind the program, which could be in the game's main memory. So that part belongs
+// to the program: an empty section that port/cmake/ places at its address.
+__asm__(".section .game,\"aw\",@nobits\n"
+        ".globl g_GameMemory\n"
+        "g_GameMemory: .space 0x04000000\n"
+        "g_GameMemoryEnd:\n"
+        ".text\n");
+extern char g_GameMemory[];
+extern char g_GameMemoryEnd[];
+
 void *Platform_ReserveMemory(uint32_t address, uint32_t size)
 {
     void *wanted = (void *)(uintptr_t)address;
-    void *got = mmap(wanted, size, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANONYMOUS | MAP_FIXED_NOREPLACE, -1, 0);
+    void *got;
+    if (address >= (uintptr_t)g_GameMemory && address + size <= (uintptr_t)g_GameMemoryEnd)
+        return wanted;
+    got = mmap(wanted, size, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANONYMOUS | MAP_FIXED_NOREPLACE, -1, 0);
     return got == wanted ? got : 0;
 }
 #endif
