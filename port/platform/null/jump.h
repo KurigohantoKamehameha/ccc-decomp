@@ -6,8 +6,10 @@
 //   --scene FRAME:NUMBER      plays one of the story scenes of the area and stops after it
 //   --servant ID:LEVEL        changes the partner on the way to an area
 //   --progress NUMBER         changes the place in the story: chapter * 1000 + scene
+//   --run FRAME:PLACE         runs the area's script from a place in it, in hexadecimal
+//   --flag FLAG:VALUE         sets a flag of the story on the way to an area, in hexadecimal
 //   --enemy ID                changes who the battle is against
-// The first two can be lists with commas.
+// Areas, battles, runs and flags can be lists with commas.
 #ifdef __cplusplus
 extern "C" {
 #endif

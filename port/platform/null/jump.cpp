@@ -3,6 +3,8 @@
 #include "../platform.h"
 
 #include "game/actor.h"
+#include "game/chara_ids.h"
+#include "game/battle.h"
 #include "game/actor_flags.h"
 #include "game/actor_funcs.h"
 #include "game/actor_kinds.h"
@@ -29,12 +31,15 @@
 #include <string.h>
 
 static const char *s_Areas = "";
+static const char *s_Runs;
+static const char *s_Flags;
 static const char *s_Battles = "";
 
 #define FREE_SCRIPT 31
 #define MAX_SCENES 256
 #define IDLE_FRAMES 600
-#define STUCK_FRAMES 4000
+// The credits are the longest command, with about seven minutes.
+#define STUCK_FRAMES 18000
 // From here on the story has dressed the servant in an outfit that has files of its own.
 #define ENDING_PROGRESS 7580
 #define ENDING_COSTUME 3
@@ -55,6 +60,10 @@ void Jump_ReadArguments(int argc, char **argv)
     for (i = 1; i + 1 < argc; i++) {
         if (!strcmp(argv[i], "--area"))
             s_Areas = argv[i + 1];
+        else if (!strcmp(argv[i], "--flag"))
+            s_Flags = argv[i + 1];
+        else if (!strcmp(argv[i], "--run"))
+            s_Runs = argv[i + 1];
         else if (!strcmp(argv[i], "--battle"))
             s_Battles = argv[i + 1];
         else if (!strcmp(argv[i], "--servant"))
@@ -150,7 +159,7 @@ static void ShowCast(void)
 {
     Actor *actor;
     for (int i = 0; (actor = Actor_GetAt(i)) != 0; i++) {
-        if ((actor->flags & ACTOR_UNLINKED) && !CharaId_IsServant(actor->id))
+        if ((actor->flags & ACTOR_UNLINKED) && (actor->id < CHARA_SABER || actor->id > CHARA_GILGAMESH))
             ActorMgr_Link(actor);
     }
 }
@@ -204,30 +213,69 @@ static void CheckHeap(int frame, int id)
     }
 }
 
+static void RunScript(int frame)
+{
+    for (const char *at = s_Runs; at && *at; at = Next(at)) {
+        int when;
+        unsigned int place;
+        char text[60];
+        FieldScene *field = (FieldScene *)Field_Get();
+        if (sscanf(at, "%d:%x", &when, &place) < 2 || when != frame || !field)
+            continue;
+        snprintf(text, sizeof(text), "test: script of area %d at %X", field->areaId, place);
+        Platform_Log(text);
+        ShowCast();
+        Script_PrepareSubAt(&field->script, FREE_SCRIPT, place);
+    }
+}
+
+// Tells who fights and how it ended.
+static void LogBattle(int frame)
+{
+    static bool s_WasOpen;
+    char text[100];
+    Battle *battle = (Battle *)Battle_Get();
+    if (battle && !s_WasOpen) {
+        snprintf(text, sizeof(text), "test: battle of %d, %d against %d, %d at frame %d", battle->slotIds[0],
+            battle->slotIds[2], battle->slotIds[1], battle->slotIds[3], frame);
+        Platform_Log(text);
+    } else if (!battle && s_WasOpen) {
+        snprintf(text, sizeof(text), "test: battle over at frame %d, outcome %d", frame, Field_GetBattleParam().outcome);
+        Platform_Log(text);
+    }
+    s_WasOpen = battle != 0;
+}
+
 int Jump_Update(int frame)
 {
     char text[80];
     const char *at;
     for (int i = 0; i <= HEAP_CRI; i++)
         CheckHeap(frame, i);
+    RunScript(frame);
+    LogBattle(frame);
     for (at = s_Areas; at && *at; at = Next(at)) {
         int when, area, entry = 0;
         if (sscanf(at, "%d:%d:%d", &when, &area, &entry) < 2 || when != frame)
             continue;
         snprintf(text, sizeof(text), "test: area %d, entry %d%s", area, entry, Field_Get() ? "" : ", but no field is open");
         Platform_Log(text);
+        Var_Set(VAR_SHINJI_COSTUME, 0);
         if (s_Servant) {
             g_Save.servantLevel = s_ServantLevel;
             Save_SetServant(s_Servant);
             Var_Set(VAR_SERVANT_ID, s_Servant);
+            g_Save.servantCostume = g_Save.chosenServantCostume = s_Progress >= ENDING_PROGRESS ? ENDING_COSTUME : 0;
+            Var_Set(VAR_SERVANT_COSTUME, g_Save.servantCostume);
         }
         if (s_Progress >= 0) {
             Var_Set(VAR_STORY_PROGRESS, s_Progress);
             Var_Set(VAR_CHAPTER, s_Progress / 1000);
-            if (s_Progress >= ENDING_PROGRESS) {
-                g_Save.servantCostume = ENDING_COSTUME;
-                Var_Set(VAR_SERVANT_COSTUME, ENDING_COSTUME);
-            }
+        }
+        for (const char *flag = s_Flags; flag && *flag; flag = Next(flag)) {
+            int id, value;
+            if (sscanf(flag, "%x:%x", (unsigned int *)&id, (unsigned int *)&value) == 2)
+                Flag_Set(id, value);
         }
         GoTo(area, entry);
     }
