@@ -1144,129 +1144,70 @@ void BattleUnit_UpdateIdleMotion(BattleUnit *unit)
     }
 }
 
+#define MOTION_ROW(state, id)                                                                                          \
+    case state:                                                                                                        \
+        motion = id;                                                                                                   \
+        break;
+
 int BattleUnit_PlayStateMotion(BattleUnit *unit, unsigned int k)
 {
-    int r;
+    int motion;
     unit->actionFlags = 0;
     switch (k) {
     case 0:
-        r = BattleUnit_IsHealthy(unit) ? 0x3E9 : 0x3EA;
+        motion = BattleUnit_IsHealthy(unit) ? 0x3E9 : 0x3EA;
         break;
-    case 1:
-        r = 0x3EB;
-        break;
-    case 2:
-        r = 0x3EC;
-        break;
+        MOTION_ROW(1, 0x3EB)
+        MOTION_ROW(2, 0x3EC)
     case 3:
-        r = BattleUnit_IsHealthy(unit) ? 0x3F3 : 0x3F2;
+        motion = BattleUnit_IsHealthy(unit) ? 0x3F3 : 0x3F2;
         break;
-    case 4:
-        r = 0x3ED;
-        break;
-    case 6:
-        r = 0x3EF;
-        break;
-    case 7:
-        r = 0x3F1;
-        break;
-    case 8:
-        r = 0x4BB;
-        break;
-    case 9:
-        r = 0x4BD;
-        break;
-    case 10:
-        r = 0x4BE;
-        break;
-    case 11:
-        r = 0x4BF;
-        break;
-    case 12:
-        r = 0x4B0;
-        break;
-    case 13:
-        r = 0x4B1;
-        break;
-    case 14:
-        r = 0x4B2;
-        break;
-    case 15:
-        r = 0x4C4;
-        break;
-    case 16:
-        r = 0x4C5;
-        break;
-    case 17:
-        r = 0x4C6;
-        break;
-    case 18:
-        r = 0x4CE;
-        break;
-    case 19:
-        r = 0x4CF;
-        break;
-    case 20:
-        r = 0x514;
-        break;
-    case 21:
-        r = 0x51E;
-        break;
-    case 22:
-        r = 0x528;
-        break;
-    case 23:
-        r = 0x532;
-        break;
-    case 24:
-        r = 0x578;
-        break;
-    case 25:
-        r = 0x582;
-        break;
-    case 26:
-        r = 0x58C;
-        break;
-    case 27:
-        r = 0x596;
-        break;
-    case 28:
-        r = 0x5A0;
-        break;
-    case 29:
-        r = 0x5AA;
-        break;
-    case 30:
-        r = 0x514;
-        break;
-    case 31:
-        r = 0x640;
-        break;
-    case 32:
-        r = 0x640;
-        break;
-    case 33:
-        r = 0x5DC;
-        break;
-    case 34:
-        r = 0x5E6;
-        break;
-    case 35:
-        r = 0x5E8;
-        break;
+        MOTION_ROW(4, 0x3ED)
+        MOTION_ROW(6, 0x3EF)
+        MOTION_ROW(7, 0x3F1)
+        MOTION_ROW(8, 0x4BB)
+        MOTION_ROW(9, 0x4BD)
+        MOTION_ROW(10, 0x4BE)
+        MOTION_ROW(11, 0x4BF)
+        MOTION_ROW(12, 0x4B0)
+        MOTION_ROW(13, 0x4B1)
+        MOTION_ROW(14, 0x4B2)
+        MOTION_ROW(15, 0x4C4)
+        MOTION_ROW(16, 0x4C5)
+        MOTION_ROW(17, 0x4C6)
+        MOTION_ROW(18, 0x4CE)
+        MOTION_ROW(19, 0x4CF)
+        MOTION_ROW(20, 0x514)
+        MOTION_ROW(21, 0x51E)
+        MOTION_ROW(22, 0x528)
+        MOTION_ROW(23, 0x532)
+        MOTION_ROW(24, 0x578)
+        MOTION_ROW(25, 0x582)
+        MOTION_ROW(26, 0x58C)
+        MOTION_ROW(27, 0x596)
+        MOTION_ROW(28, 0x5A0)
+        MOTION_ROW(29, 0x5AA)
+        MOTION_ROW(30, 0x514)
+        MOTION_ROW(31, 0x640)
+        MOTION_ROW(32, 0x640)
+        MOTION_ROW(33, 0x5DC)
+        MOTION_ROW(34, 0x5E6)
+        MOTION_ROW(35, 0x5E8)
     case 36:
     case 37:
     case 38:
     case 39:
     case 40:
-        r = BattleUnit_IsHealthy(unit) ? 0x3E9 : 0x3EA;
+        motion = BattleUnit_IsHealthy(unit) ? 0x3E9 : 0x3EA;
         break;
     default:
-        r = 0x3E8;
+        motion = 0x3E8;
         break;
     }
-    return r;
+    return motion;
 }
+
+#undef MOTION_ROW
 
 bool BattleUnit_IsHealthy(BattleUnit *unit)
 {

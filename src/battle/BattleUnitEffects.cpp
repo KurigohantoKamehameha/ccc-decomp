@@ -1887,151 +1887,82 @@ inline bool AnyF(const BattleUnit *self, int k)
     return Cnt(self, k) > 0;
 }
 
+#define AILMENT_ROW(op, flag)                                                                                          \
+    case op:                                                                                                           \
+        result = unit->HasAilment(flag);                                                                               \
+        break;
+#define STATUS_ROW(op, status)                                                                                         \
+    case op:                                                                                                           \
+        result = unit->HasStatus(status);                                                                              \
+        break;
+#define EFFECT_ROW(op, effect)                                                                                         \
+    case op:                                                                                                           \
+        result = AnyF(unit, effect);                                                                                   \
+        break;
+
 bool BattleUnit_HasEffectOp(BattleUnit *unit, int kind)
 {
-    bool r = 0;
+    bool result = 0;
     if (!(kind > 0 || kind < 58) || !Chara_GetKind(unit->actor))
         return 0;
     switch (kind) {
-    case 1:
-        r = unit->HasAilment(1);
-        break;
-    case 2:
-        r = unit->HasAilment(2);
-        break;
-    case 3:
-        r = unit->HasAilment(4);
-        break;
-    case 4:
-        r = unit->HasAilment(8);
-        break;
-    case 47:
-        r = unit->HasAilment(0x20);
-        break;
-    case 52:
-        r = unit->HasAilment(0x40);
-        break;
-    case 5:
-        r = unit->HasStatus(0);
-        break;
-    case 6:
-        r = unit->HasStatus(1);
-        break;
-    case 7:
-        r = unit->HasStatus(2);
-        break;
-    case 8:
-        r = unit->HasStatus(3);
-        break;
+        AILMENT_ROW(1, 1)
+        AILMENT_ROW(2, 2)
+        AILMENT_ROW(3, 4)
+        AILMENT_ROW(4, 8)
+        AILMENT_ROW(47, 0x20)
+        AILMENT_ROW(52, 0x40)
+        STATUS_ROW(5, 0)
+        STATUS_ROW(6, 1)
+        STATUS_ROW(7, 2)
+        STATUS_ROW(8, 3)
     case 9:
-        r = unit->stunTurns > 0;
+        result = unit->stunTurns > 0;
         break;
     case 10:
         break;
-    case 11:
-        r = AnyF(unit, 0);
-        break;
-    case 12:
-        r = AnyF(unit, 1);
-        break;
-    case 13:
-        r = AnyF(unit, 2);
-        break;
-    case 14:
-        r = AnyF(unit, 3);
-        break;
-    case 15:
-        r = AnyF(unit, 4);
-        break;
-    case 20:
-        r = AnyF(unit, 9);
-        break;
-    case 21:
-        r = AnyF(unit, 10);
-        break;
-    case 23:
-        r = AnyF(unit, 12);
-        break;
-    case 24:
-        r = AnyF(unit, 13);
-        break;
-    case 25:
-        r = AnyF(unit, 14);
-        break;
-    case 26:
-        r = AnyF(unit, 15);
-        break;
-    case 27:
-        r = AnyF(unit, 16);
-        break;
-    case 39:
-        r = AnyF(unit, 17);
-        break;
+        EFFECT_ROW(11, 0)
+        EFFECT_ROW(12, 1)
+        EFFECT_ROW(13, 2)
+        EFFECT_ROW(14, 3)
+        EFFECT_ROW(15, 4)
+        EFFECT_ROW(20, 9)
+        EFFECT_ROW(21, 10)
+        EFFECT_ROW(23, 12)
+        EFFECT_ROW(24, 13)
+        EFFECT_ROW(25, 14)
+        EFFECT_ROW(26, 15)
+        EFFECT_ROW(27, 16)
+        EFFECT_ROW(39, 17)
     case 28:
         break;
-    case 29:
-        r = AnyF(unit, 19);
-        break;
-    case 30:
-        r = AnyF(unit, 20);
-        break;
-    case 31:
-        r = AnyF(unit, 21);
-        break;
-    case 32:
-        r = AnyF(unit, 22);
-        break;
-    case 33:
-        r = AnyF(unit, 23);
-        break;
-    case 34:
-        r = AnyF(unit, 24);
-        break;
-    case 35:
-        r = AnyF(unit, 25);
-        break;
-    case 36:
-        r = AnyF(unit, 26);
-        break;
-    case 37:
-        r = AnyF(unit, 27);
-        break;
-    case 38:
-        r = AnyF(unit, 28);
-        break;
-    case 49:
-        r = AnyF(unit, 30);
-        break;
-    case 51:
-        r = AnyF(unit, 31);
-        break;
-    case 53:
-        r = AnyF(unit, 32);
-        break;
-    case 56:
-        r = AnyF(unit, 33);
-        break;
-    case 50:
-        r = AnyF(unit, 34);
-        break;
-    case 16:
-        r = AnyF(unit, 5);
-        break;
-    case 17:
-        r = AnyF(unit, 6);
-        break;
-    case 18:
-        r = AnyF(unit, 7);
-        break;
-    case 19:
-        r = AnyF(unit, 8);
-        break;
-    case 22:
-        r = AnyF(unit, 11);
-        break;
+        EFFECT_ROW(29, 19)
+        EFFECT_ROW(30, 20)
+        EFFECT_ROW(31, 21)
+        EFFECT_ROW(32, 22)
+        EFFECT_ROW(33, 23)
+        EFFECT_ROW(34, 24)
+        EFFECT_ROW(35, 25)
+        EFFECT_ROW(36, 26)
+        EFFECT_ROW(37, 27)
+        EFFECT_ROW(38, 28)
+        EFFECT_ROW(49, 30)
+        EFFECT_ROW(51, 31)
+        EFFECT_ROW(53, 32)
+        EFFECT_ROW(56, 33)
+        EFFECT_ROW(50, 34)
+        EFFECT_ROW(16, 5)
+        EFFECT_ROW(17, 6)
+        EFFECT_ROW(18, 7)
+        EFFECT_ROW(19, 8)
+        EFFECT_ROW(22, 11)
     }
-    return r;
+    return result;
 }
+
+#undef AILMENT_ROW
+#undef STATUS_ROW
+#undef EFFECT_ROW
 
 inline BattleUnit *At(BattleUnit **u, int i)
 {

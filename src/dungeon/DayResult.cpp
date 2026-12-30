@@ -311,173 +311,86 @@ static inline void CreateResultMob(DayResult *dayResult)
     DayResult_SetNumberDigits(dayResult);
 }
 
+#define FLOOR_ROW(id, image, title, from, to)                                                                          \
+    case id:                                                                                                           \
+        floorImage = image;                                                                                            \
+        titleImage = title;                                                                                            \
+        nextFrom = from;                                                                                               \
+        nextTo = to;                                                                                                   \
+        break;
+#define NAME_ROW(id, image)                                                                                            \
+    case id:                                                                                                           \
+        nameImage = image;                                                                                             \
+        break;
+#define LEVEL_ROW(id, image, next)                                                                                     \
+    case id:                                                                                                           \
+        levelImage = image;                                                                                            \
+        nextLevelImage = next;                                                                                         \
+        break;
+
 void DayResult_SetupMob(DayResult *dayResult)
 {
     CreateResultMob(dayResult);
-    AssetSelection s = SgList_GetCurrent();
-    int a = -1, b = -1, c = -1, d = -1;
-    switch (s.value) {
-    case -1:
-        a = 0x11B0001;
-        d = 0x11B0033;
-        b = 0x11B001B;
-        c = 0x11B001C;
-        break;
-    case -2:
-        a = 0x11B0002;
-        d = 0x11B0033;
-        b = 0x11B001C;
-        c = 0x11B001D;
-        break;
-    case -3:
-        a = 0x11B0003;
-        d = 0x11B0033;
-        b = 0x11B001D;
-        c = 0x11B001E;
-        break;
-    case -4:
-        a = 0x11B0004;
-        d = 0x11B0033;
-        b = 0x11B001E;
-        c = 0x11B001F;
-        break;
-    case -5:
-        a = 0x11B0005;
-        d = 0x11B0033;
-        b = 0x11B001F;
-        c = 0x11B0020;
-        break;
-    case -6:
-        a = 0x11B0006;
-        d = 0x11B0033;
-        b = 0x11B0020;
-        c = 0x11B0021;
-        break;
-    case -7:
-        a = 0x11B0007;
-        d = 0x11B0033;
-        b = 0x11B0021;
-        c = 0x11B0022;
-        break;
-    case -8:
-        a = 0x11B0008;
-        d = 0x11B0033;
-        b = 0x11B0022;
-        c = 0x11B0023;
-        break;
-    case -9:
-        a = 0x11B0009;
-        d = 0x11B0033;
-        b = 0x11B0023;
-        c = 0x11B0024;
-        break;
-    case -10:
-        a = 0x11B000A;
-        d = 0x11B0033;
-        b = 0x11B0024;
-        c = 0x11B0025;
-        break;
-    case -11:
-        a = 0x11B000B;
-        d = 0x11B0033;
-        b = 0x11B0025;
-        c = 0x11B0026;
-        break;
-    case -12:
-        a = 0x11B000C;
-        d = 0x11B0033;
-        b = 0x11B0026;
-        c = 0x11B0027;
-        break;
-    case -13:
-        a = 0x11B000D;
-        d = 0x11B0033;
-        b = 0x11B0027;
-        c = 0x11B0028;
-        break;
-    case -14:
-        a = 0x11B000E;
-        d = 0x11B0033;
-        b = 0x11B0028;
-        c = 0x11B0029;
-        break;
+    AssetSelection floor = SgList_GetCurrent();
+    int floorImage = -1, nextFrom = -1, nextTo = -1, titleImage = -1;
+    switch (floor.value) {
+        FLOOR_ROW(-1, 0x11B0001, 0x11B0033, 0x11B001B, 0x11B001C)
+        FLOOR_ROW(-2, 0x11B0002, 0x11B0033, 0x11B001C, 0x11B001D)
+        FLOOR_ROW(-3, 0x11B0003, 0x11B0033, 0x11B001D, 0x11B001E)
+        FLOOR_ROW(-4, 0x11B0004, 0x11B0033, 0x11B001E, 0x11B001F)
+        FLOOR_ROW(-5, 0x11B0005, 0x11B0033, 0x11B001F, 0x11B0020)
+        FLOOR_ROW(-6, 0x11B0006, 0x11B0033, 0x11B0020, 0x11B0021)
+        FLOOR_ROW(-7, 0x11B0007, 0x11B0033, 0x11B0021, 0x11B0022)
+        FLOOR_ROW(-8, 0x11B0008, 0x11B0033, 0x11B0022, 0x11B0023)
+        FLOOR_ROW(-9, 0x11B0009, 0x11B0033, 0x11B0023, 0x11B0024)
+        FLOOR_ROW(-10, 0x11B000A, 0x11B0033, 0x11B0024, 0x11B0025)
+        FLOOR_ROW(-11, 0x11B000B, 0x11B0033, 0x11B0025, 0x11B0026)
+        FLOOR_ROW(-12, 0x11B000C, 0x11B0033, 0x11B0026, 0x11B0027)
+        FLOOR_ROW(-13, 0x11B000D, 0x11B0033, 0x11B0027, 0x11B0028)
+        FLOOR_ROW(-14, 0x11B000E, 0x11B0033, 0x11B0028, 0x11B0029)
     case -15:
-        d = 0x11B0034;
-        b = 0x11B0029;
-        c = 0x11B002A;
+        titleImage = 0x11B0034;
+        nextFrom = 0x11B0029;
+        nextTo = 0x11B002A;
         break;
-    case -16:
-        a = 0x11B0010;
-        d = 0x11B0033;
-        b = 0x11B002A;
-        c = 0x11B002B;
-        break;
-    case -17:
-        a = 0x11B0011;
-        d = 0x11B0033;
-        b = 0x11B002B;
-        c = 0x11B002C;
-        break;
-    case -18:
-        a = 0x11B0012;
-        d = 0x11B0033;
-        b = 0x11B002C;
-        c = 0x11B002D;
-        break;
+        FLOOR_ROW(-16, 0x11B0010, 0x11B0033, 0x11B002A, 0x11B002B)
+        FLOOR_ROW(-17, 0x11B0011, 0x11B0033, 0x11B002B, 0x11B002C)
+        FLOOR_ROW(-18, 0x11B0012, 0x11B0033, 0x11B002C, 0x11B002D)
     case -19:
-        d = 0x11B0035;
+        titleImage = 0x11B0035;
         break;
     }
-    Set(dayResult, "fl_01", a);
-    Set(dayResult, "ttl_00", d);
-    Set(dayResult, "next_01", b);
-    Set(dayResult, "next_02", c);
-    int e = -1;
-    switch (s.group) {
-    case 0:
-        e = 0x11B0013;
-        break;
-    case 1:
-        e = 0x11B0014;
-        break;
-    case 2:
-        e = 0x11B0015;
-        break;
-    case 3:
-        e = 0x11B0016;
-        break;
-    case 4:
-        e = 0x11B0017;
-        break;
-    case 5:
-        e = 0x11B0018;
-        break;
-    case 7:
-        e = 0x11B0019;
-        break;
+    Set(dayResult, "fl_01", floorImage);
+    Set(dayResult, "ttl_00", titleImage);
+    Set(dayResult, "next_01", nextFrom);
+    Set(dayResult, "next_02", nextTo);
+    int nameImage = -1;
+    switch (floor.group) {
+        NAME_ROW(0, 0x11B0013)
+        NAME_ROW(1, 0x11B0014)
+        NAME_ROW(2, 0x11B0015)
+        NAME_ROW(3, 0x11B0016)
+        NAME_ROW(4, 0x11B0017)
+        NAME_ROW(5, 0x11B0018)
+        NAME_ROW(7, 0x11B0019)
     case 8:
         break;
     }
-    Set(dayResult, "name", e);
-    int g = -1, f = -1;
-    switch (s.level) {
-    case 1:
-        g = 0x11B002E;
-        f = 0x11B002F;
-        break;
-    case 2:
-        g = 0x11B002F;
-        f = 0x11B0030;
-        break;
-    case 3:
-        g = 0x11B0030;
-        f = 0x11B0031;
-        break;
+    Set(dayResult, "name", nameImage);
+    int levelImage = -1, nextLevelImage = -1;
+    switch (floor.level) {
+        LEVEL_ROW(1, 0x11B002E, 0x11B002F)
+        LEVEL_ROW(2, 0x11B002F, 0x11B0030)
+        LEVEL_ROW(3, 0x11B0030, 0x11B0031)
     }
-    Set(dayResult, "sg_00", g);
-    Set(dayResult, "sg_01", f);
-    SgEntry_Dtor(&s, 2);
+    Set(dayResult, "sg_00", levelImage);
+    Set(dayResult, "sg_01", nextLevelImage);
+    SgEntry_Dtor(&floor, 2);
 }
+
+#undef FLOOR_ROW
+#undef NAME_ROW
+#undef LEVEL_ROW
 
 void DayResult_Update(DayResult *dayResult)
 {

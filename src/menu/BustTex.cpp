@@ -120,149 +120,76 @@ static inline void BuildServantCostumePath(char *p, int &mode)
     }
 }
 
-void BustTex_BuildFieldPath(char *p, unsigned int size, int kind)
+#define PATH_ROW(kind, id)                                                                                             \
+    case kind:                                                                                                         \
+        sprintf(path, "%s", BustTex_GetPath(id));                                                                      \
+        break;
+#define VARIANT_ROW(kind, id, variant)                                                                                 \
+    case kind:                                                                                                         \
+        sprintf(path, (const char *)BustTex_GetPath(id), variant);                                                     \
+        break;
+
+void BustTex_BuildFieldPath(char *path, unsigned int size, int kind)
 {
-    int mode, sub;
-    GetFloor(&mode, &sub);
-    memset(p, 0, size);
+    int area, floor;
+    GetFloor(&area, &floor);
+    memset(path, 0, size);
     switch (kind) {
     case 0:
-        BuildServantBustPath(p, mode, sub);
+        BuildServantBustPath(path, area, floor);
         break;
     case 1:
-        sprintf(p, (const char *)BustTex_GetPath(0x69), Var_Get(VAR_SAKURA_COSTUME));
+        sprintf(path, (const char *)BustTex_GetPath(0x69), Var_Get(VAR_SAKURA_COSTUME));
         break;
-    case 2:
-        sprintf(p, (const char *)BustTex_GetPath(0x50), 0);
-        break;
-    case 3:
-        sprintf(p, (const char *)BustTex_GetPath(0x50), 1);
-        break;
-    case 4:
-        sprintf(p, (const char *)BustTex_GetPath(0x50), 2);
-        break;
-    case 5:
-        sprintf(p, (const char *)BustTex_GetPath(0x51), 0);
-        break;
-    case 6:
-        sprintf(p, (const char *)BustTex_GetPath(0x51), 1);
-        break;
-    case 7:
-        sprintf(p, (const char *)BustTex_GetPath(0x58), 0);
-        break;
-    case 8:
-        sprintf(p, (const char *)BustTex_GetPath(0x58), 1);
-        break;
-    case 9:
-        sprintf(p, (const char *)BustTex_GetPath(0x52), 0);
-        break;
-    case 10:
-        sprintf(p, (const char *)BustTex_GetPath(0x52), 1);
-        break;
-    case 11:
-        sprintf(p, "%s", BustTex_GetPath(0x81));
-        break;
-    case 12:
-        sprintf(p, "%s", BustTex_GetPath(0x57));
-        break;
-    case 13:
-        sprintf(p, "%s", BustTex_GetPath(0x55));
-        break;
-    case 14:
-        sprintf(p, "%s", BustTex_GetPath(0x77));
-        break;
-    case 15:
-        sprintf(p, "%s", BustTex_GetPath(0x7E));
-        break;
-    case 16:
-        sprintf(p, "%s", BustTex_GetPath(0x7D));
-        break;
-    case 17:
-        sprintf(p, "%s", BustTex_GetPath(0x7B));
-        break;
-    case 18:
-        sprintf(p, "%s", BustTex_GetPath(0x7C));
-        break;
-    case 19:
-        sprintf(p, "%s", BustTex_GetPath(0x72));
-        break;
-    case 20:
-        sprintf(p, "%s", BustTex_GetPath(0x78));
-        break;
-    case 21:
-        sprintf(p, "%s", BustTex_GetPath(0x79));
-        break;
-    case 22:
-        sprintf(p, "%s", BustTex_GetPath(0x82));
-        break;
-    case 23:
-        sprintf(p, "%s", BustTex_GetPath(0x65));
-        break;
-    case 24:
-        sprintf(p, "%s", BustTex_GetPath(0x83));
-        break;
-    case 25:
-        sprintf(p, "%s", BustTex_GetPath(0x60));
-        break;
-    case 26:
-        sprintf(p, "%s", BustTex_GetPath(0x54));
-        break;
-    case 27:
-        sprintf(p, "%s", BustTex_GetPath(0x61));
-        break;
-    case 28:
-        sprintf(p, "%s", BustTex_GetPath(0x5D));
-        break;
-    case 29:
-        sprintf(p, "%s", BustTex_GetPath(0x73));
-        break;
-    case 30:
-        sprintf(p, "%s", BustTex_GetPath(0x74));
-        break;
-    case 31:
-        sprintf(p, "%s", BustTex_GetPath(0x75));
-        break;
-    case 32:
-        sprintf(p, "%s", BustTex_GetPath(0x76));
-        break;
-    case 33:
-        sprintf(p, "%s", BustTex_GetPath(0x80));
-        break;
-    case 34:
-        sprintf(p, "%s", BustTex_GetPath(0x59));
-        break;
-    case 35:
-        sprintf(p, "%s", BustTex_GetPath(0x6E));
-        break;
-    case 36:
-        sprintf(p, "%s", BustTex_GetPath(0x6B));
-        break;
-    case 37:
-        sprintf(p, "%s", BustTex_GetPath(0x6D));
-        break;
-    case 38:
-        sprintf(p, "%s", BustTex_GetPath(0x86));
-        break;
-    case 39:
-        sprintf(p, "%s", BustTex_GetPath(0x6C));
-        break;
+        VARIANT_ROW(2, 0x50, 0)
+        VARIANT_ROW(3, 0x50, 1)
+        VARIANT_ROW(4, 0x50, 2)
+        VARIANT_ROW(5, 0x51, 0)
+        VARIANT_ROW(6, 0x51, 1)
+        VARIANT_ROW(7, 0x58, 0)
+        VARIANT_ROW(8, 0x58, 1)
+        VARIANT_ROW(9, 0x52, 0)
+        VARIANT_ROW(10, 0x52, 1)
+        PATH_ROW(11, 0x81)
+        PATH_ROW(12, 0x57)
+        PATH_ROW(13, 0x55)
+        PATH_ROW(14, 0x77)
+        PATH_ROW(15, 0x7E)
+        PATH_ROW(16, 0x7D)
+        PATH_ROW(17, 0x7B)
+        PATH_ROW(18, 0x7C)
+        PATH_ROW(19, 0x72)
+        PATH_ROW(20, 0x78)
+        PATH_ROW(21, 0x79)
+        PATH_ROW(22, 0x82)
+        PATH_ROW(23, 0x65)
+        PATH_ROW(24, 0x83)
+        PATH_ROW(25, 0x60)
+        PATH_ROW(26, 0x54)
+        PATH_ROW(27, 0x61)
+        PATH_ROW(28, 0x5D)
+        PATH_ROW(29, 0x73)
+        PATH_ROW(30, 0x74)
+        PATH_ROW(31, 0x75)
+        PATH_ROW(32, 0x76)
+        PATH_ROW(33, 0x80)
+        PATH_ROW(34, 0x59)
+        PATH_ROW(35, 0x6E)
+        PATH_ROW(36, 0x6B)
+        PATH_ROW(37, 0x6D)
+        PATH_ROW(38, 0x86)
+        PATH_ROW(39, 0x6C)
     case 40:
-        BuildServantCostumePath(p, mode);
+        BuildServantCostumePath(path, area);
     case 41:
         break;
-    case 42:
-        sprintf(p, "%s", BustTex_GetPath(0x96));
-        break;
-    case 43:
-        sprintf(p, "%s", BustTex_GetPath(0x99));
-        break;
-    case 44:
-        sprintf(p, "%s", BustTex_GetPath(0x98));
-        break;
-    case 45:
-        sprintf(p, "%s", BustTex_GetPath(0x9A));
-        break;
-    case 46:
-        sprintf(p, "%s", BustTex_GetPath(0x9C));
+        PATH_ROW(42, 0x96)
+        PATH_ROW(43, 0x99)
+        PATH_ROW(44, 0x98)
+        PATH_ROW(45, 0x9A)
+        PATH_ROW(46, 0x9C)
     }
 }
+
+#undef PATH_ROW
+#undef VARIANT_ROW

@@ -232,147 +232,168 @@ static inline void PickSakuraFace(int &s2, int &s1)
     }
 }
 
-void DungeonLog_SetCharaFace(DungeonHud *dungeonHud, int a1, int unused)
+#define COSTUME_FACES(first)                                                                                           \
+    switch (g_Save.chosenServantCostume) {                                                                             \
+    case 0:                                                                                                            \
+        image = first;                                                                                                 \
+        break;                                                                                                         \
+    case 1:                                                                                                            \
+        image = first + 1;                                                                                             \
+        break;                                                                                                         \
+    case 2:                                                                                                            \
+        image = first + 2;                                                                                             \
+        break;                                                                                                         \
+    case 3:                                                                                                            \
+        image = first + 3;                                                                                             \
+        break;                                                                                                         \
+    case 4:                                                                                                            \
+        image = first + 4;                                                                                             \
+        break;                                                                                                         \
+    }
+
+void DungeonLog_SetCharaFace(DungeonHud *dungeonHud, int charaId, int unused)
 {
-    int s2 = -1;
-    int s1 = 0;
-    switch (a1) {
+    int image = -1;
+    int frame = 0;
+    switch (charaId) {
     case 0x24:
-        s2 = 0x2BC;
+        image = 0x2BC;
         break;
     case 0x26:
-        s2 = 0x2BC;
+        image = 0x2BC;
         break;
     case 0x12:
         switch (g_Save.chosenServantCostume) {
         case 0:
-            s2 = 0x2BD;
+            image = 0x2BD;
             break;
         case 1:
-            s2 = 0x2BE;
+            image = 0x2BE;
             break;
         case 2:
-            s2 = 0x2BF;
+            image = 0x2BF;
             break;
         case 3:
-            s2 = 0x2C0;
+            image = 0x2C0;
             break;
         case 4:
-            s2 = 0x2C1;
+            image = 0x2C1;
             break;
         }
         break;
     case 0x7:
-        s2 = 0x2C2;
+        image = 0x2C2;
         break;
     case 0x1E:
-        s2 = 0x2C3;
+        image = 0x2C3;
         break;
     case 0x14:
         switch (g_Save.chosenServantCostume) {
         case 0:
-            s2 = 0x2C4;
+            image = 0x2C4;
             break;
         case 1:
-            s2 = 0x2C5;
+            image = 0x2C5;
             break;
         case 2:
-            s2 = 0x2C6;
+            image = 0x2C6;
             break;
         case 3:
-            s2 = 0x2C7;
+            image = 0x2C7;
             break;
         case 4:
-            s2 = 0x2C8;
+            image = 0x2C8;
             break;
         }
         break;
     case 0x9:
-        s2 = 0x2C9;
+        image = 0x2C9;
         break;
     case 0x27:
-        s2 = 0x2CA;
+        image = 0x2CA;
         break;
     case 0xB:
-        s2 = 0x2CB;
+        image = 0x2CB;
         break;
     case 0x6:
-        s2 = 0x2CC;
+        image = 0x2CC;
         break;
     case 0x23:
-        s2 = 0x2CD;
+        image = 0x2CD;
         break;
     case 0x11:
         switch (g_Save.chosenServantCostume) {
         case 0:
-            s2 = 0x2CE;
+            image = 0x2CE;
             break;
         case 1:
-            s2 = 0x2CF;
+            image = 0x2CF;
             break;
         case 2:
-            s2 = 0x2D0;
+            image = 0x2D0;
             break;
         case 3:
-            s2 = 0x2D1;
+            image = 0x2D1;
             break;
         case 4:
-            s2 = 0x2D2;
+            image = 0x2D2;
             break;
         }
         break;
     case 0x22:
-        s2 = 0x2D3;
+        image = 0x2D3;
         break;
     case 0x3:
-        s2 = 0x2D4;
+        image = 0x2D4;
         break;
     case 0x2:
-        s2 = 0x2D5;
+        image = 0x2D5;
         if (Var_Get(VAR_RIN_COSTUME) == 1) {
-            s1 = 1;
+            frame = 1;
         }
         break;
     case 0x18:
-        s2 = 0x2D6;
+        image = 0x2D6;
         break;
     case 0x98:
-        PickSakuraFace(s2, s1);
+        PickSakuraFace(image, frame);
         break;
     case 0x19:
-        s2 = 0x2D8;
+        image = 0x2D8;
         break;
     case 0x4:
-        s2 = 0x2D9;
+        image = 0x2D9;
         break;
     case 0x13:
         switch (g_Save.chosenServantCostume) {
         case 0:
-            s2 = 0x2DA;
+            image = 0x2DA;
             break;
         case 1:
-            s2 = 0x2DB;
+            image = 0x2DB;
             break;
         case 2:
-            s2 = 0x2DC;
+            image = 0x2DC;
             break;
         case 3:
-            s2 = 0x2DD;
+            image = 0x2DD;
             break;
         case 4:
-            s2 = 0x2DE;
+            image = 0x2DE;
             break;
         }
         break;
     case 0xF:
-        s2 = 0x2DF;
+        image = 0x2DF;
         break;
     }
-    if (s2 != -1) {
-        int packed = (s2 << 16) | s1;
+    if (image != -1) {
+        int packed = (image << 16) | frame;
         Mob_SetPartFrame(dungeonHud->logMob->layout, 1, packed >> 16);
         Mob_SetPartFrame(dungeonHud->logMob->layout, 2, packed >> 16);
         Mob_SetPartImage(dungeonHud->logMob->layout, 1, 0, packed);
         Mob_SetPartImage(dungeonHud->logMob->layout, 2, 0, packed);
     }
 }
+
+#undef COSTUME_FACES
