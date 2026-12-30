@@ -3,11 +3,25 @@
 #include "../platform.h"
 
 #ifdef _WIN32
-#include <windows.h>
+#define STRINGIFY_VALUE(value) #value
+#define STRINGIFY(value) STRINGIFY_VALUE(value)
+
+// Windows puts its own data into low memory before the program starts, but the program itself comes first. So the program
+// claims everything up to the end of the game's memory as one empty section; it takes no space in the file.
+#define PROGRAM_START 0x00400000
+#define GAME_MEMORY_END 0x0F000000
+__asm__(".section .game,\"bw\"\n"
+        ".globl _g_GameMemory\n"
+        "_g_GameMemory: .space " STRINGIFY(GAME_MEMORY_END) " - " STRINGIFY(PROGRAM_START) "\n"
+        ".text\n");
+extern char g_GameMemory[];
 
 void *Platform_ReserveMemory(uint32_t address, uint32_t size)
 {
-    return VirtualAlloc((void *)(uintptr_t)address, size, MEM_RESERVE | MEM_COMMIT, PAGE_READWRITE);
+    uintptr_t start = (uintptr_t)g_GameMemory;
+    if (address < start || address + size > start + (GAME_MEMORY_END - PROGRAM_START))
+        return 0;
+    return (void *)(uintptr_t)address;
 }
 #else
 #include <sys/mman.h>
