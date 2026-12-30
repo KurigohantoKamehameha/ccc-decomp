@@ -1,5 +1,6 @@
 #include "install/install.h"
 #include "platform/platform.h"
+#include "psp/hardware.h"
 #include "psp/kernel.h"
 
 #include <stdio.h>
@@ -37,6 +38,8 @@ static int Install(const char *image)
 
 int Port_Main(int argc, char **argv)
 {
+    const GraphicsDevice *graphics;
+    int scale = 1;
     const char *image = 0;
     int i;
     // First of all, before graphics drivers settle in the places the game needs.
@@ -54,6 +57,8 @@ int Port_Main(int argc, char **argv)
         Platform_Shutdown();
         return 1;
     }
+    graphics = Platform_GetGraphics(&scale);
+    Hardware_Start(graphics, scale);
     Kernel_Run(Game_Main, MAIN_PRIORITY, MAIN_STACK);
     Kernel_LogThreads();
     Ge_LogTotals();

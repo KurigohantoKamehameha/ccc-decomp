@@ -1,0 +1,717 @@
+// Lets a graphics card do the drawing. The shapes of a whole picture are collected and played when the game shows it.
+// The card never writes into the game's memory, so pictures the game made there are found again by their address.
+#include "hardware.h"
+
+#include "../platform/platform.h"
+#include "kernel.h"
+#include "texture.h"
+
+#include <stdlib.h>
+#include <string.h>
+
+#define MAX_PICTURES 128
+#define MAX_TEXTURES 12000
+#define BUCKETS 4096
+#define VRAM_BASE 0x04000000u
+#define SCREEN_STRIDE 512
+#define DEEPEST 65535.0f
+#define LOGIC_BLACK 0
+#define LOGIC_COPY 3
+// Textures nobody used for this many pictures make room for others.
+#define TEXTURE_LIFE 90
+// Collected shapes are played early when they get this many.
+#define MANY_VERTICES 600000
+
+// A picture in the game's memory whose pixels are on the graphics card. The mark is made from what the memory holds instead;
+// when it changes, the game has put something else there. Sizes are those of the PSP.
+typedef struct Picture {
+    uint32_t address;
+    int stride;
+    int width, height;
+    int rows;
+    int image;
+    uint32_t mark;
+    int markedAt;
+    int usedAt;
+    int isNew;
+} Picture;
+
+typedef struct Texture {
+    struct Texture *next;
+    uint32_t address;
+    uint32_t format;
+    uint32_t size;
+    uint32_t palette;
+    int stride;
+    int image;
+    uint32_t mark;
+    int usedAt;
+} Texture;
+
+static const GraphicsDevice *s_Device;
+static int s_Scale = 1;
+static int s_Now = 1;
+static Picture s_Pictures[MAX_PICTURES];
+static Picture *s_Target;
+static Texture s_Textures[MAX_TEXTURES];
+static Texture *s_Buckets[BUCKETS];
+static int s_White;
+static int s_Depth;
+static int s_Scratch;
+static int s_ScratchWidth, s_ScratchHeight;
+static int s_Movie;
+static uint32_t s_Palette[256];
+static uint32_t s_PaletteMark;
+
+static GraphicsVertex *s_Vertices;
+static int s_VertexCount;
+static int s_VertexRoom;
+static GraphicsCommand *s_Commands;
+static int s_CommandCount;
+static int s_CommandRoom;
+// Images to give back once the picture that uses them is played
+static int s_Old[MAX_TEXTURES];
+static int s_OldCount;
+
+static GraphicsDraw s_Next;
+static float s_DepthStart, s_DepthScale;
+static int s_IsSmooth;
+static int s_IsBlack;
+static int s_HidesFace, s_ShownFace;
+static int s_IsSkipped;
+
+static void *Grow(void *list, int count, int *room, int size)
+{
+    if (count < *room)
+        return list;
+    *room = *room ? *room * 2 : 4096;
+    list = realloc(list, (size_t)*room * size);
+    if (!list)
+        Platform_Fatal("no memory for the picture");
+    return list;
+}
+
+static GraphicsCommand *AddCommand(GraphicsCommandKind kind)
+{
+    GraphicsCommand *command;
+    s_Commands = Grow(s_Commands, s_CommandCount, &s_CommandRoom, sizeof(*s_Commands));
+    command = &s_Commands[s_CommandCount++];
+    memset(command, 0, sizeof(*command));
+    command->kind = kind;
+    return command;
+}
+
+static void LogOnce(int *isLogged, const char *text, int value)
+{
+    if (!*isLogged)
+        Kernel_Log(text, value);
+    *isLogged = 1;
+}
+
+static uint32_t Turn(uint32_t value, int bits)
+{
+    return value << bits | value >> (32 - bits);
+}
+
+static uint32_t MakeMark(const void *data, size_t size)
+{
+    const uint32_t *words = data;
+    uint32_t lanes[4] = {0x9E3779B1u, 0x85EBCA77u, 0xC2B2AE3Du, 0x27D4EB2Fu};
+    size_t i;
+    int k;
+    for (i = 0; i + 4 <= size / 4; i += 4) {
+        for (k = 0; k < 4; k++)
+            lanes[k] = Turn(lanes[k] ^ words[i + k], 13) * 0x9E3779B1u;
+    }
+    for (; i < size / 4; i++)
+        lanes[i & 3] = Turn(lanes[i & 3] ^ words[i], 13) * 0x9E3779B1u;
+    return Turn(lanes[0], 1) ^ Turn(lanes[1], 7) ^ Turn(lanes[2], 12) ^ Turn(lanes[3], 18) ^ (uint32_t)size;
+}
+
+// Both ends have to lie in the game's memory.
+static int IsReadable(uint32_t address, size_t size)
+{
+    return size && Kernel_IsGameAddress(address) && Kernel_IsGameAddress(address + (uint32_t)size - 1);
+}
+
+// Pictures
+
+static void Mark(Picture *picture)
+{
+    const size_t size = (size_t)picture->stride * picture->rows * 2;
+    if (picture->markedAt == s_Now)
+        return;
+    picture->markedAt = s_Now;
+    picture->mark = IsReadable(picture->address, size) ? MakeMark(Address_Get(picture->address), size) : 0;
+}
+
+static int IsStillThere(const Picture *picture)
+{
+    const size_t size = (size_t)picture->stride * picture->rows * 2;
+    return IsReadable(picture->address, size) && MakeMark(Address_Get(picture->address), size) == picture->mark;
+}
+
+static Picture *FindPicture(uint32_t address, int stride)
+{
+    int i;
+    for (i = 0; i < MAX_PICTURES; i++) {
+        if (s_Pictures[i].image && s_Pictures[i].address == address && s_Pictures[i].stride == stride)
+            return &s_Pictures[i];
+    }
+    return 0;
+}
+
+static void ForgetImage(int image)
+{
+    if (s_OldCount == MAX_TEXTURES)
+        Platform_Fatal("too many textures in one picture");
+    s_Old[s_OldCount++] = image;
+}
+
+static int GetScale(int width)
+{
+    // The small ones are for blur and shadows, which would lose their softness.
+    return width == SCREEN_STRIDE ? s_Scale : 1;
+}
+
+static Picture *GetPicture(uint32_t address, int stride, int height, int rows)
+{
+    Picture *picture = FindPicture(address, stride);
+    const int scale = GetScale(stride);
+    int i;
+    if (picture && picture->height != height) {
+        ForgetImage(picture->image);
+        picture->image = 0;
+        picture = 0;
+    }
+    if (!picture) {
+        picture = &s_Pictures[0];
+        for (i = 1; i < MAX_PICTURES && picture->image; i++) {
+            if (!s_Pictures[i].image || s_Pictures[i].usedAt < picture->usedAt)
+                picture = &s_Pictures[i];
+        }
+        if (picture->image)
+            ForgetImage(picture->image);
+        memset(picture, 0, sizeof(*picture));
+        picture->address = address;
+        picture->stride = picture->width = stride;
+        picture->height = height;
+        picture->image = s_Device->newImage(GRAPHICS_TARGET, stride * scale, height * scale);
+        picture->isNew = 1;
+        if (!picture->image)
+            Platform_Fatal("no memory on the graphics card");
+    }
+    picture->rows = rows;
+    picture->usedAt = s_Now;
+    return picture;
+}
+
+static void SetTarget(Picture *picture)
+{
+    GraphicsCommand *command;
+    if (s_Target == picture)
+        return;
+    s_Target = picture;
+    command = AddCommand(GRAPHICS_SET_TARGET);
+    command->as.target.color = picture->image;
+    command->as.target.depth = picture->width == SCREEN_STRIDE ? s_Depth : 0;
+    command->as.target.width = picture->width;
+    command->as.target.height = picture->height;
+    command->as.target.isNew = picture->isNew;
+    picture->isNew = 0;
+}
+
+static void CopyImage(int from, int to)
+{
+    GraphicsCommand *command = AddCommand(GRAPHICS_COPY);
+    command->as.copy.from = from;
+    command->as.copy.to = to;
+    s_Target = 0;
+}
+
+// A picture that is drawn onto itself is read from a copy.
+static int CopyToScratch(const Picture *picture)
+{
+    const int scale = GetScale(picture->width);
+    const int width = picture->width * scale;
+    const int height = picture->height * scale;
+    if (width != s_ScratchWidth || height != s_ScratchHeight) {
+        if (s_Scratch)
+            ForgetImage(s_Scratch);
+        s_Scratch = s_Device->newImage(GRAPHICS_TARGET, width, height);
+        s_ScratchWidth = width;
+        s_ScratchHeight = height;
+    }
+    CopyImage(picture->image, s_Scratch);
+    return s_Scratch;
+}
+
+// Textures
+
+static int Decode(const Level *level, Fetch fetch, int image)
+{
+    static uint32_t *pixels;
+    static int room;
+    const int count = level->width * level->height;
+    int x, y;
+    if (count > room) {
+        room = count;
+        pixels = realloc(pixels, (size_t)room * 4);
+    }
+    if (!pixels)
+        Platform_Fatal("no memory for textures");
+    if (!image)
+        image = s_Device->newImage(GRAPHICS_IMAGE, level->width, level->height);
+    if (!image)
+        return 0;
+    for (y = 0; y < level->height; y++) {
+        for (x = 0; x < level->width; x++)
+            pixels[y * level->width + x] = fetch(level, x, y);
+    }
+    s_Device->fill(image, pixels);
+    return image;
+}
+
+static void FreeTexture(Texture *texture)
+{
+    Texture **link = &s_Buckets[texture->address / 16 % BUCKETS];
+    while (*link != texture)
+        link = &(*link)->next;
+    *link = texture->next;
+    ForgetImage(texture->image);
+    memset(texture, 0, sizeof(*texture));
+}
+
+static void FreeUnusedTextures(int life)
+{
+    int i;
+    for (i = 0; i < MAX_TEXTURES; i++) {
+        if (s_Textures[i].image && s_Now - s_Textures[i].usedAt > life)
+            FreeTexture(&s_Textures[i]);
+    }
+}
+
+static Texture *NewTexture(void)
+{
+    static int last;
+    int i;
+    for (i = 0; i < MAX_TEXTURES; i++) {
+        last = (last + 1) % MAX_TEXTURES;
+        if (!s_Textures[last].image)
+            return &s_Textures[last];
+    }
+    FreeUnusedTextures(0);
+    for (i = 0; i < MAX_TEXTURES; i++) {
+        if (!s_Textures[i].image)
+            return &s_Textures[i];
+    }
+    Platform_Fatal("too many textures in one picture");
+}
+
+static int GetTexture(const Level *level, Fetch fetch)
+{
+    const uint32_t address = Address_Of(level->pixels);
+    const uint32_t format = Ge_Bits(GE_TEXTURE_FORMAT, 0, 4) | Ge_Bits(GE_TEXTURE_MODE, 0, 1) << 4;
+    const uint32_t size = Ge_Bits(GE_TEXTURE_SIZE, 0, 16);
+    const uint32_t palette = Texture_UsesPalette() ? s_PaletteMark : 0;
+    const size_t bytes = (format & 15) < 8 ? (size_t)level->stride * level->height
+                                           : (size_t)level->stride * level->height / ((format & 3) == 0 ? 2 : 1);
+    Texture **bucket = &s_Buckets[address / 16 % BUCKETS];
+    Texture *texture = *bucket;
+    uint32_t mark;
+    while (texture && (texture->address != address || texture->format != format || texture->size != size ||
+                          texture->palette != palette || texture->stride != level->stride))
+        texture = texture->next;
+    if (texture && texture->usedAt == s_Now)
+        return texture->image;
+    if (!IsReadable(address, bytes))
+        return 0;
+    mark = MakeMark(level->pixels, bytes);
+    if (!texture) {
+        texture = NewTexture();
+        texture->address = address;
+        texture->format = format;
+        texture->size = size;
+        texture->palette = palette;
+        texture->stride = level->stride;
+        texture->image = Decode(level, fetch, 0);
+        if (!texture->image)
+            return 0;
+        texture->next = *bucket;
+        *bucket = texture;
+    } else if (mark != texture->mark) {
+        Decode(level, fetch, texture->image);
+    }
+    texture->mark = mark;
+    texture->usedAt = s_Now;
+    return texture->image;
+}
+
+static void SetUpTexture(void)
+{
+    static int isLevelLogged;
+    Level levels[MAX_LEVELS];
+    Fetch fetch;
+    Picture *picture = 0;
+    int image;
+    if (Texture_UsesPalette() && Texture_IsPaletteNew()) {
+        Texture_ReadPalette(s_Palette);
+        s_PaletteMark = MakeMark(s_Palette, sizeof(s_Palette));
+    }
+    if (!Texture_Read(levels, s_Palette, &fetch))
+        return;
+    if (Ge_Bits(GE_TEXTURE_FILTER, 2, 1) && Ge_Bits(GE_TEXTURE_MODE, 16, 3))
+        LogOnce(&isLevelLogged, "smaller textures for the distance are not used", 0);
+    if (Ge_Bits(GE_TEXTURE_FORMAT, 0, 4) == GE_FORMAT_5551)
+        picture = FindPicture(Address_Of(levels[0].pixels), levels[0].stride / 2);
+    if (picture && IsStillThere(picture)) {
+        image = picture == s_Target ? CopyToScratch(picture) : picture->image;
+        picture->usedAt = s_Now;
+        s_Next.shade.isStored = 1;
+        s_Next.shade.texelU = 1.0f / picture->width;
+        s_Next.shade.texelV = 1.0f / picture->height;
+        // The picture ends where the texture may go on.
+        s_Next.clampsU = s_Next.clampsV = 1;
+    } else {
+        image = GetTexture(&levels[0], fetch);
+        s_Next.shade.texelU = 1.0f / levels[0].width;
+        s_Next.shade.texelV = 1.0f / levels[0].height;
+        s_Next.clampsU = Ge_Bits(GE_TEXTURE_WRAP, 0, 1);
+        s_Next.clampsV = Ge_Bits(GE_TEXTURE_WRAP, 8, 1);
+    }
+    if (!image)
+        return;
+    s_Next.texture = image;
+    s_Next.isLinear = Ge_Bits(GE_TEXTURE_FILTER, 8, 1);
+    s_Next.shade.hasTexture = 1;
+    s_Next.shade.function = Ge_Bits(GE_TEXTURE_FUNCTION, 0, 3);
+    s_Next.shade.usesAlpha = Ge_Bits(GE_TEXTURE_FUNCTION, 8, 1);
+    s_Next.shade.isDoubled = Ge_Bits(GE_TEXTURE_FUNCTION, 16, 1);
+}
+
+// Drawing
+
+static GraphicsBlend GetBlend(void)
+{
+    static int isLogged;
+    const uint32_t blend = g_Ge.regs[GE_BLEND] & 0x7FF;
+    const uint32_t fixed = g_Ge.regs[GE_BLEND_FIXED_TARGET] & 0xFFFFFF;
+    const int isOne = fixed == 0xFFFFFF;
+    if (!Ge_Bits(GE_BLEND_ON, 0, 1))
+        return GRAPHICS_BLEND_OFF;
+    if (blend == 0x032)
+        return GRAPHICS_BLEND_ALPHA;
+    if (blend == 0x0A2 && isOne)
+        return GRAPHICS_BLEND_ADD;
+    if (blend == 0x2A2 && isOne)
+        return GRAPHICS_BLEND_SUBTRACT;
+    if (blend == 0x0A0 && !fixed)
+        return GRAPHICS_BLEND_MULTIPLY;
+    LogOnce(&isLogged, "blending %03X is not written for graphics cards", (int)blend);
+    return GRAPHICS_BLEND_ALPHA;
+}
+
+static void ReadColor(int reg, float out[4])
+{
+    out[0] = Ge_Bits(reg, 0, 8);
+    out[1] = Ge_Bits(reg, 8, 8);
+    out[2] = Ge_Bits(reg, 16, 8);
+}
+
+static void CheckOptions(void)
+{
+    static int isStencilLogged, isColorLogged, isLogicLogged, isMaskLogged;
+    if (Ge_Bits(GE_STENCIL_TEST_ON, 0, 1))
+        LogOnce(&isStencilLogged, "the stencil is not written for graphics cards", 0);
+    if (Ge_Bits(GE_COLOR_TEST_ON, 0, 1))
+        LogOnce(&isColorLogged, "the colour test is not written for graphics cards", 0);
+    if (Ge_Bits(GE_LOGIC_ON, 0, 1) && Ge_Bits(GE_LOGIC, 0, 4) != LOGIC_COPY && Ge_Bits(GE_LOGIC, 0, 4) != LOGIC_BLACK)
+        LogOnce(&isLogicLogged, "colour logic %d is not written for graphics cards", (int)Ge_Bits(GE_LOGIC, 0, 4));
+    if (g_Ge.regs[GE_MASK_COLOR] & 0xFFFFFF)
+        LogOnce(&isMaskLogged, "colour masks are not written for graphics cards", 0);
+}
+
+static void Begin(void)
+{
+    const uint32_t address = VRAM_BASE | (g_Ge.regs[GE_FRAME_ADDRESS] & 0x1FFFF0);
+    const int stride = Ge_Bits(GE_FRAME_STRIDE, 0, 11);
+    const int isThrough = Ge_Bits(GE_VERTEX_TYPE, 23, 1);
+    const int isClear = Ge_Bits(GE_CLEAR_MODE, 0, 1);
+    float start = 0;
+    float end = DEEPEST;
+    Picture *picture;
+    s_IsSkipped = !stride;
+    if (s_IsSkipped)
+        return;
+    memset(&s_Next, 0, sizeof(s_Next));
+    s_Next.firstVertex = s_VertexCount;
+    s_Next.texture = s_White;
+    picture = GetPicture(Address_Of(Ge_GetPointer(address)), stride, stride == SCREEN_STRIDE ? SCREEN_HEIGHT : stride,
+        stride == SCREEN_STRIDE ? SCREEN_HEIGHT : stride / 2);
+    Mark(picture);
+    SetTarget(picture);
+    if (!isClear && Ge_Bits(GE_TEXTURE_ON, 0, 1)) {
+        SetUpTexture();
+        // Copying it for this has ended the drawing.
+        SetTarget(picture);
+    }
+    s_Next.left = Ge_Bits(GE_SCISSOR_START, 0, 10);
+    s_Next.top = Ge_Bits(GE_SCISSOR_START, 10, 10);
+    s_Next.right = Ge_Bits(GE_SCISSOR_END, 0, 10) + 1;
+    s_Next.bottom = Ge_Bits(GE_SCISSOR_END, 10, 10) + 1;
+    s_IsSmooth = Ge_Bits(GE_SMOOTH, 0, 1);
+    s_IsBlack = !isClear && Ge_Bits(GE_LOGIC_ON, 0, 1) && Ge_Bits(GE_LOGIC, 0, 4) == LOGIC_BLACK;
+    s_HidesFace = !isClear && Ge_Bits(GE_CULL_ON, 0, 1);
+    s_ShownFace = Ge_Bits(GE_CULL_FACE, 0, 1);
+    s_Next.depthTest = GRAPHICS_ALWAYS;
+    s_Next.shade.alphaTest = GRAPHICS_ALWAYS;
+    if (isClear) {
+        s_Next.writesColor = Ge_Bits(GE_CLEAR_MODE, 8, 1);
+        s_Next.writesAlpha = Ge_Bits(GE_CLEAR_MODE, 9, 1);
+        s_Next.writesDepth = Ge_Bits(GE_CLEAR_MODE, 10, 1);
+    } else {
+        CheckOptions();
+        s_Next.writesColor = 1;
+        s_Next.blend = GetBlend();
+        if (Ge_Bits(GE_DEPTH_TEST_ON, 0, 1)) {
+            s_Next.depthTest = Ge_Bits(GE_DEPTH_TEST, 0, 3);
+            s_Next.writesDepth = !Ge_Bits(GE_DEPTH_WRITE_OFF, 0, 1);
+        }
+        if (Ge_Bits(GE_ALPHA_TEST_ON, 0, 1)) {
+            s_Next.shade.alphaTest = Ge_Bits(GE_ALPHA_TEST, 0, 3);
+            s_Next.shade.alphaMask = Ge_Bits(GE_ALPHA_TEST, 16, 8);
+            s_Next.shade.alphaValue = Ge_Bits(GE_ALPHA_TEST, 8, 8) & Ge_Bits(GE_ALPHA_TEST, 16, 8);
+        }
+        s_Next.shade.hasFog = Ge_Bits(GE_FOG_ON, 0, 1) && !isThrough;
+        ReadColor(GE_FOG_COLOR, s_Next.shade.fogColor);
+        ReadColor(GE_TEXTURE_COLOR, s_Next.shade.environment);
+    }
+    if (picture->width != SCREEN_STRIDE) {
+        s_Next.depthTest = GRAPHICS_ALWAYS;
+        s_Next.writesDepth = 0;
+    }
+    // Shapes given in screen coordinates have no depth limits. What lies outside of them is cut off by the card.
+    if (!isThrough) {
+        start = Ge_Bits(GE_MIN_DEPTH, 0, 16);
+        end = Ge_Bits(GE_MAX_DEPTH, 0, 16);
+        if (end <= start)
+            end = start + 1;
+    }
+    s_DepthStart = start;
+    s_DepthScale = 1 / (end - start);
+    s_Next.minDepth = start / DEEPEST;
+    s_Next.maxDepth = end / DEEPEST;
+}
+
+static int IsSameDraw(const GraphicsDraw *a, const GraphicsDraw *b)
+{
+    return !memcmp(&a->texture, &b->texture, sizeof(*a) - ((const char *)&a->texture - (const char *)a));
+}
+
+static void Play(void)
+{
+    int i;
+    s_Device->play(s_Vertices, s_VertexCount, s_Commands, s_CommandCount);
+    s_VertexCount = 0;
+    s_CommandCount = 0;
+    s_Target = 0;
+    for (i = 0; i < s_OldCount; i++)
+        s_Device->freeImage(s_Old[i]);
+    s_OldCount = 0;
+}
+
+static void End(void)
+{
+    GraphicsCommand *last = s_CommandCount ? &s_Commands[s_CommandCount - 1] : 0;
+    s_Next.vertexCount = s_VertexCount - s_Next.firstVertex;
+    if (s_IsSkipped || !s_Next.vertexCount)
+        return;
+    if (last && last->kind == GRAPHICS_DRAW && IsSameDraw(&last->as.draw, &s_Next))
+        last->as.draw.vertexCount += s_Next.vertexCount;
+    else
+        AddCommand(GRAPHICS_DRAW)->as.draw = s_Next;
+    s_Next.firstVertex = s_VertexCount;
+    if (s_VertexCount > MANY_VERTICES)
+        Play();
+}
+
+static void Flush(void)
+{
+}
+
+static GraphicsVertex *AddVertex(const GeVertex *place, const GeVertex *color)
+{
+    GraphicsVertex *to;
+    int i;
+    s_Vertices = Grow(s_Vertices, s_VertexCount, &s_VertexRoom, sizeof(*s_Vertices));
+    to = &s_Vertices[s_VertexCount++];
+    to->x = place->x;
+    to->y = place->y;
+    to->z = (place->z - s_DepthStart) * s_DepthScale;
+    to->u = place->u;
+    to->v = place->v;
+    to->q = place->q;
+    to->fog = place->fog;
+    for (i = 0; i < 4; i++)
+        to->color[i] = s_IsBlack && i < 3 ? 0 : color->color[i];
+    for (i = 0; i < 3; i++)
+        to->specular[i] = s_IsBlack ? 0 : color->specular[i];
+    to->specular[3] = 0;
+    return to;
+}
+
+static void DrawTriangle(const GeVertex *a, const GeVertex *b, const GeVertex *c)
+{
+    const float area = (b->x - a->x) * (c->y - a->y) - (c->x - a->x) * (b->y - a->y);
+    if (s_IsSkipped || area == 0 || (s_HidesFace && (area > 0) != s_ShownFace))
+        return;
+    AddVertex(a, s_IsSmooth ? a : c);
+    AddVertex(b, s_IsSmooth ? b : c);
+    AddVertex(c, c);
+}
+
+// A rectangle from two corners. Depth and colours come from the second one.
+static void DrawSprite(const GeVertex *a, const GeVertex *b)
+{
+    // With the corners on the other diagonal the picture lies on its side.
+    const int isTurned = (b->x < a->x) != (b->y < a->y);
+    GeVertex corners[4];
+    int i;
+    if (s_IsSkipped || a->x == b->x || a->y == b->y)
+        return;
+    for (i = 0; i < 4; i++) {
+        const int isRight = i & 1;
+        const int isLow = i >> 1;
+        const GeVertex *u = (isTurned ? isLow : isRight) ? b : a;
+        const GeVertex *v = (isTurned ? isRight : isLow) ? b : a;
+        corners[i] = *b;
+        corners[i].x = isRight ? b->x : a->x;
+        corners[i].y = isLow ? b->y : a->y;
+        corners[i].u = u->u / u->q;
+        corners[i].v = v->v / v->q;
+        corners[i].q = 1;
+    }
+    AddVertex(&corners[0], b);
+    AddVertex(&corners[1], b);
+    AddVertex(&corners[2], b);
+    AddVertex(&corners[2], b);
+    AddVertex(&corners[1], b);
+    AddVertex(&corners[3], b);
+}
+
+static void DrawBox(GeVertex corners[4])
+{
+    AddVertex(&corners[0], &corners[0]);
+    AddVertex(&corners[1], &corners[1]);
+    AddVertex(&corners[2], &corners[2]);
+    AddVertex(&corners[2], &corners[2]);
+    AddVertex(&corners[1], &corners[1]);
+    AddVertex(&corners[3], &corners[3]);
+}
+
+// Lines and points are one point of the PSP's screen thick.
+static void DrawLine(const GeVertex *a, const GeVertex *b)
+{
+    const float width = b->x > a->x ? b->x - a->x : a->x - b->x;
+    const float height = b->y > a->y ? b->y - a->y : a->y - b->y;
+    const float sideX = width > height ? 0 : 0.5f;
+    GeVertex corners[4] = {*a, *a, *b, *b};
+    int i;
+    if (s_IsSkipped)
+        return;
+    for (i = 0; i < 4; i++) {
+        corners[i].x += i & 1 ? sideX : -sideX;
+        corners[i].y += i & 1 ? 0.5f - sideX : sideX - 0.5f;
+        if (!s_IsSmooth)
+            memcpy(corners[i].color, b->color, sizeof(b->color));
+    }
+    DrawBox(corners);
+}
+
+static void DrawPoint(const GeVertex *a)
+{
+    GeVertex corners[4] = {*a, *a, *a, *a};
+    int i;
+    if (s_IsSkipped)
+        return;
+    for (i = 0; i < 4; i++) {
+        corners[i].x = (float)(int)a->x + (i & 1);
+        corners[i].y = (float)(int)a->y + (i >> 1);
+    }
+    DrawBox(corners);
+}
+
+static void Copy(void)
+{
+    const int size = Ge_Bits(GE_COPY_START, 0, 1) ? 4 : 2;
+    const int stride = Ge_Bits(GE_COPY_SOURCE_STRIDE, 0, 11);
+    const int height = Ge_Bits(GE_COPY_SIZE, 10, 10) + 1;
+    const uint32_t from =
+        Address_Of(Ge_GetPointer(Ge_Bits(GE_COPY_SOURCE, 0, 24) | Ge_Bits(GE_COPY_SOURCE_STRIDE, 16, 8) << 24));
+    const uint32_t to = Address_Of(Ge_GetPointer(Ge_Bits(GE_COPY_TARGET, 0, 24) | Ge_Bits(GE_COPY_TARGET_STRIDE, 16, 8) << 24));
+    const int isWhole = !(g_Ge.regs[GE_COPY_SOURCE_POSITION] & 0xFFFFF) && !(g_Ge.regs[GE_COPY_TARGET_POSITION] & 0xFFFFF) &&
+        stride == (int)Ge_Bits(GE_COPY_TARGET_STRIDE, 0, 11);
+    Picture *source = size == 2 ? FindPicture(from, stride) : 0;
+    Picture *target;
+    if (!source || !isWhole || !IsStillThere(source)) {
+        g_SoftwareRenderer.copy();
+        return;
+    }
+    source->usedAt = s_Now;
+    target = GetPicture(to, stride, source->height, height);
+    CopyImage(source->image, target->image);
+    target->isNew = 0;
+    target->markedAt = 0;
+    Mark(target);
+}
+
+static void ShowMemory(const void *frame, int stride, int format)
+{
+    static uint32_t pixels[SCREEN_WIDTH * SCREEN_HEIGHT];
+    int x, y;
+    for (y = 0; y < SCREEN_HEIGHT; y++) {
+        for (x = 0; x < SCREEN_WIDTH; x++) {
+            const int at = y * stride + x;
+            const uint32_t pixel = format == GE_FORMAT_8888 ? ((const uint32_t *)frame)[at] : ((const uint16_t *)frame)[at];
+            pixels[y * SCREEN_WIDTH + x] = Ge_Unpack(pixel, format);
+        }
+    }
+    if (!s_Movie)
+        s_Movie = s_Device->newImage(GRAPHICS_IMAGE, SCREEN_WIDTH, SCREEN_HEIGHT);
+    s_Device->fill(s_Movie, pixels);
+}
+
+static void Show(const void *frame, int stride, int format)
+{
+    Picture *picture = format == GE_FORMAT_5551 ? FindPicture(Address_Of(frame), stride) : 0;
+    if (picture && !IsStillThere(picture))
+        picture = 0;
+    if (!picture)
+        ShowMemory(frame, stride, format);
+    Play();
+    if (picture)
+        s_Device->show(picture->image, SCREEN_WIDTH * s_Scale, SCREEN_HEIGHT * s_Scale);
+    else
+        s_Device->show(s_Movie, SCREEN_WIDTH, SCREEN_HEIGHT);
+    s_Now++;
+    if (s_Now % TEXTURE_LIFE == 0)
+        FreeUnusedTextures(TEXTURE_LIFE);
+}
+
+static const Renderer s_Renderer = {Begin, End, Flush, DrawTriangle, DrawSprite, DrawLine, DrawPoint, Copy, Show};
+
+int Hardware_Start(const GraphicsDevice *device, int scale)
+{
+    static const uint32_t white = 0xFFFFFFFF;
+    if (!device)
+        return 0;
+    s_Device = device;
+    s_Scale = scale < 1 ? 1 : scale;
+    s_White = device->newImage(GRAPHICS_IMAGE, 1, 1);
+    s_Depth = device->newImage(GRAPHICS_DEPTH, SCREEN_STRIDE * s_Scale, SCREEN_HEIGHT * s_Scale);
+    if (!s_White || !s_Depth)
+        return 0;
+    device->fill(s_White, &white);
+    g_Renderer = &s_Renderer;
+    return 1;
+}

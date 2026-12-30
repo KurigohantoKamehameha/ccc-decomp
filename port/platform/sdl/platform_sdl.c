@@ -1,5 +1,6 @@
 // Desktop computers: window, keyboard, gamepad and clock through SDL3.
 #include "../platform.h"
+#include "graphics_sdl.h"
 
 #include <SDL3/SDL.h>
 #include <SDL3/SDL_main.h>
@@ -83,6 +84,8 @@ static const GamepadMap s_Buttons[] = {
 static SDL_Window *s_Window;
 static SDL_Renderer *s_Renderer;
 static SDL_Texture *s_Texture;
+static const GraphicsDevice *s_Graphics;
+static int s_IsWindowOld;
 static SDL_Gamepad *s_Gamepad;
 static uint32_t s_Tapped;
 static int s_TapFramesLeft;
@@ -97,6 +100,32 @@ static int s_FramesLeft = -1;
 int main(int argc, char **argv)
 {
     return Port_Main(argc, argv);
+}
+
+// Shows finished pictures from memory, for the software renderer and while installing.
+static void OpenSimpleRenderer(void)
+{
+    if (s_Renderer)
+        return;
+    s_Renderer = SDL_CreateRenderer(s_Window, 0);
+    SDL_SetRenderLogicalPresentation(s_Renderer, PICTURE_WIDTH, PICTURE_HEIGHT, SDL_LOGICAL_PRESENTATION_LETTERBOX);
+    s_Texture =
+        SDL_CreateTexture(s_Renderer, SDL_PIXELFORMAT_XBGR8888, SDL_TEXTUREACCESS_STREAMING, PICTURE_WIDTH, PICTURE_HEIGHT);
+    if (!s_Texture)
+        Platform_Fatal(SDL_GetError());
+    SDL_SetTextureScaleMode(s_Texture, SDL_SCALEMODE_LINEAR);
+}
+
+const GraphicsDevice *Platform_GetGraphics(int *scale)
+{
+    // A window can only belong to one of them.
+    if (s_Renderer)
+        SDL_DestroyRenderer(s_Renderer);
+    s_Renderer = 0;
+    s_Graphics = GraphicsSdl_Open(s_Window, scale);
+    if (!s_Graphics)
+        OpenSimpleRenderer();
+    return s_Graphics;
 }
 
 int Platform_Init(int argc, char **argv)
@@ -114,24 +143,22 @@ int Platform_Init(int argc, char **argv)
         Platform_Log(SDL_GetError());
         return 0;
     }
-    if (!SDL_CreateWindowAndRenderer("Fate/Extra CCC", PICTURE_WIDTH * START_SCALE, PICTURE_HEIGHT * START_SCALE,
-            SDL_WINDOW_RESIZABLE, &s_Window, &s_Renderer)) {
+    GraphicsSdl_ReadArguments(argc, argv, "automatic");
+    s_Window = SDL_CreateWindow("Fate/Extra CCC", PICTURE_WIDTH * START_SCALE, PICTURE_HEIGHT * START_SCALE, SDL_WINDOW_RESIZABLE);
+    if (!s_Window) {
         Platform_Log(SDL_GetError());
         return 0;
     }
-    SDL_SetRenderLogicalPresentation(s_Renderer, PICTURE_WIDTH, PICTURE_HEIGHT, SDL_LOGICAL_PRESENTATION_LETTERBOX);
-    s_Texture =
-        SDL_CreateTexture(s_Renderer, SDL_PIXELFORMAT_XBGR8888, SDL_TEXTUREACCESS_STREAMING, PICTURE_WIDTH, PICTURE_HEIGHT);
-    SDL_SetTextureScaleMode(s_Texture, SDL_SCALEMODE_LINEAR);
     // Without a sound device the game runs on in silence.
     s_Audio = SDL_OpenAudioDeviceStream(SDL_AUDIO_DEVICE_DEFAULT_PLAYBACK, &sound, 0, 0);
     if (s_Audio)
         SDL_ResumeAudioStreamDevice(s_Audio);
-    return s_Texture != 0;
+    return 1;
 }
 
 void Platform_Shutdown(void)
 {
+    GraphicsSdl_Close();
     SDL_Quit();
 }
 
@@ -198,6 +225,7 @@ int Platform_ShowProgress(const char *text, int percent)
     const SDL_FRect frame = {90, 140, 300, 14};
     const SDL_FRect bar = {92, 142, 296 * percent / 100.0f, 10};
     SDL_Event event;
+    OpenSimpleRenderer();
     while (SDL_PollEvent(&event)) {
         if (event.type == SDL_EVENT_QUIT)
             return 0;
@@ -218,11 +246,17 @@ static void SavePicture(void)
 {
     char name[32];
     SDL_Surface *surface;
+    int width = PICTURE_WIDTH;
+    int height = PICTURE_HEIGHT;
+    uint32_t *shown = s_Graphics ? GraphicsSdl_ReadShown(&width, &height) : 0;
+    if (s_Graphics && !shown)
+        return;
     SDL_snprintf(name, sizeof(name), "picture-%05d.png", s_PictureCount);
-    surface = SDL_CreateSurfaceFrom(PICTURE_WIDTH, PICTURE_HEIGHT, SDL_PIXELFORMAT_XBGR8888, s_Picture, PICTURE_WIDTH * 4);
+    surface = SDL_CreateSurfaceFrom(width, height, SDL_PIXELFORMAT_XBGR8888, shown ? shown : s_Picture, width * 4);
     if (!SDL_SavePNG(surface, name))
         Platform_Log(SDL_GetError());
     SDL_DestroySurface(surface);
+    SDL_free(shown);
 }
 
 static void Tap(uint32_t button)
@@ -279,10 +313,14 @@ int Platform_PumpEvents(void)
             break;
         case SDL_EVENT_WINDOW_EXPOSED:
             s_IsPictureNew = 1;
+            s_IsWindowOld = 1;
             break;
         }
     }
-    if (s_IsPictureNew) {
+    if (s_Graphics) {
+        GraphicsSdl_Update(s_IsWindowOld);
+        s_IsWindowOld = 0;
+    } else if (s_IsPictureNew) {
         s_IsPictureNew = 0;
         SDL_UpdateTexture(s_Texture, 0, s_Picture, PICTURE_WIDTH * 4);
         SDL_RenderClear(s_Renderer);

@@ -1,0 +1,20 @@
+// The graphics card through SDL's GPU functions: Vulkan, Direct3D 12 and Metal.
+#ifndef PORT_GRAPHICS_SDL_H
+#define PORT_GRAPHICS_SDL_H
+
+#include "../graphics.h"
+
+#include <SDL3/SDL.h>
+
+// --renderer automatic, vulkan, direct3d12 or software, and --scale N for N times the points of the PSP's screen.
+void GraphicsSdl_ReadArguments(int argc, char **argv, const char *usual);
+// Without a window finished pictures go to Platform_Present. Returns 0 for the software renderer, which is also the answer
+// when this computer has nothing suitable.
+const GraphicsDevice *GraphicsSdl_Open(SDL_Window *window, int *scale);
+void GraphicsSdl_Close(void);
+// Puts the newest picture into the window, if there is one. Windows belong to the first thread of a program.
+void GraphicsSdl_Update(int isWindowOld);
+// The picture on the screen; the caller frees it with SDL_free.
+uint32_t *GraphicsSdl_ReadShown(int *width, int *height);
+
+#endif

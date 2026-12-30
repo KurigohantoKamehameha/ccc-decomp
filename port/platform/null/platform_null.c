@@ -1,7 +1,11 @@
 // A platform without window, sound or input, for tests and as the template for a new one.
 // Its clock only moves when the game waits, so a run is the same every time and as fast as the machine allows.
 #include "../platform.h"
+#include "../graphics.h"
 #include "jump.h"
+#ifdef _WIN32
+#include "../sdl/graphics_sdl.h"
+#endif
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -39,6 +43,9 @@ int Platform_Init(int argc, char **argv)
 {
     int i;
     Jump_ReadArguments(argc, argv);
+#ifdef _WIN32
+    GraphicsSdl_ReadArguments(argc, argv, "software");
+#endif
     for (i = 1; i < argc; i++)
         s_IsSkipping |= !strcmp(argv[i], "--skip");
     for (i = 1; i + 1 < argc; i++) {
@@ -60,8 +67,21 @@ int Platform_Init(int argc, char **argv)
     return 1;
 }
 
+const GraphicsDevice *Platform_GetGraphics(int *scale)
+{
+#ifdef _WIN32
+    if (SDL_Init(SDL_INIT_VIDEO))
+        return GraphicsSdl_Open(0, scale);
+#endif
+    (void)scale;
+    return 0;
+}
+
 void Platform_Shutdown(void)
 {
+#ifdef _WIN32
+    GraphicsSdl_Close();
+#endif
     if (s_Sound)
         fclose(s_Sound);
 }
