@@ -96,10 +96,10 @@ void Vec3_GetNormalizedXZ(void *outArg, const void *inArg)
 {
     V *out = (V *)outArg;
     V *in = (V *)inArg;
-    float s = Vfpu_Sqrtf(in->x * in->x + in->z * in->z);
-    if (s != 0.0f)
-        s = 1.0f / s;
-    *out = V(in->x * s, 0.0f, in->z * s, 0.0f);
+    float scale = Vfpu_Sqrtf(in->x * in->x + in->z * in->z);
+    if (scale != 0.0f)
+        scale = 1.0f / scale;
+    *out = V(in->x * scale, 0.0f, in->z * scale, 0.0f);
 }
 
 Vec3 *Vec3_Transform(Vec3 *out, Mat4 *matrix, Vec3 *vector)
@@ -162,50 +162,44 @@ struct T {
     int d;
 };
 
-void *Vec3_CopyIfSet(void *d, const void *s)
+void *Vec3_CopyIfSet(void *dst, const void *src)
 {
-    if (s)
-        *((T *)d) = *((const T *)s);
-    return d;
+    if (src)
+        *((T *)dst) = *((const T *)src);
+    return dst;
 }
 
-void Vec3_Scale(int a, Vec3 *out, float arg2)
+void Vec3_Scale(const void *vec, Vec3 *out, float factor)
 {
-    struct Vec4 t;
-    struct Vec3 *pos;
-    struct Vec4 *new_var2;
-    Vfpu_Vec3Scale(&t, (const void *)a, arg2);
-    new_var2 = &t;
-    pos = out;
-    pos->x = t.x;
-    out->y = (*new_var2).y;
-    out->z = (*new_var2).z;
+    Vec4 scaled;
+    Vec4 *result;
+    Vfpu_Vec3Scale(&scaled, vec, factor);
+    result = &scaled;
+    out->x = scaled.x;
+    out->y = result->y;
+    out->z = result->z;
 }
 
-void Vec3_Add(int a, Vec3 *out, void *arg2)
+void Vec3_Add(const void *first, Vec3 *out, void *second)
 {
-    struct Vec4 t;
-    struct Vec3 *pos;
-    struct Vec4 *new_var2;
-    Vfpu_Vec3Add(&t, (const void *)a, arg2);
-    new_var2 = &t;
-    pos = out;
-    pos->x = t.x;
-    out->y = (*new_var2).y;
-    out->z = (*new_var2).z;
+    Vec4 sum;
+    Vec4 *result;
+    Vfpu_Vec3Add(&sum, first, second);
+    result = &sum;
+    out->x = sum.x;
+    out->y = result->y;
+    out->z = result->z;
 }
 
-void Vec3_Sub(int a, Vec3 *out, void *arg2)
+void Vec3_Sub(const void *first, Vec3 *out, void *second)
 {
-    struct Vec4 t;
-    struct Vec3 *pos;
-    struct Vec4 *new_var2;
-    Vfpu_Vec3Sub(&t, (const void *)a, arg2);
-    new_var2 = &t;
-    pos = out;
-    pos->x = t.x;
-    out->y = (*new_var2).y;
-    out->z = (*new_var2).z;
+    Vec4 diff;
+    Vec4 *result;
+    Vfpu_Vec3Sub(&diff, first, second);
+    result = &diff;
+    out->x = diff.x;
+    out->y = result->y;
+    out->z = result->z;
 }
 
 Vec3W *Vec3_AddTo(Vec3W *from, Vec3W *to)
@@ -219,15 +213,13 @@ Vec3W *Vec3_AddTo(Vec3W *from, Vec3W *to)
     return from;
 }
 
-void Vec3_Normalize(int a, Vec3 *out)
+void Vec3_Normalize(const void *vec, Vec3 *out)
 {
-    struct Vec4 t;
-    struct Vec3 *pos;
-    struct Vec4 *new_var2;
-    Vfpu_Vec3Normalize(&t, (const void *)a);
-    new_var2 = &t;
-    pos = out;
-    pos->x = t.x;
-    out->y = (*new_var2).y;
-    out->z = (*new_var2).z;
+    Vec4 unit;
+    Vec4 *result;
+    Vfpu_Vec3Normalize(&unit, vec);
+    result = &unit;
+    out->x = unit.x;
+    out->y = result->y;
+    out->z = result->z;
 }

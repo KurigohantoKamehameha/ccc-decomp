@@ -134,10 +134,10 @@ void PoemTask_SetDone(PoemTask *poemTask)
 void PoemTask_SpawnLight(PoemTask *poemTask)
 {
     if (Layout_GetFrame(&poemTask->layout) % 2 == 0) {
-        LayoutColor r;
+        LayoutColor lightColor;
         Effect *effect;
-        r = Layout_GetPartColorNamed(&poemTask->layout, "light");
-        if (r.a && (effect = EffectSystem_Create(0x20C8032, 1))) {
+        lightColor = Layout_GetPartColorNamed(&poemTask->layout, "light");
+        if (lightColor.a && (effect = EffectSystem_Create(0x20C8032, 1))) {
             effect->flags |= EFFECT_DRAWN_BACK;
             effect->updateCallback = EffectFollow_Update;
             effect->updateArg = poemTask;
@@ -151,10 +151,10 @@ void PoemTask_SpawnLight(PoemTask *poemTask)
 struct O;
 typedef void (O::*Fn)();
 
-void PoemTask_CallState(const void *f, PoemTask *poemTask)
+void PoemTask_CallState(const void *state, PoemTask *poemTask)
 {
-    if (*((const Fn *)f))
-        (((O *)poemTask)->**((const Fn *)f))();
+    if (*((const Fn *)state))
+        (((O *)poemTask)->**((const Fn *)state))();
 }
 
 void PoemTask_SetStateRef(ScreenState *state, const ScreenStateFunc *method, bool force)

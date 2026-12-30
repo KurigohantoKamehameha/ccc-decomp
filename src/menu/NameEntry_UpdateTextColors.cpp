@@ -46,7 +46,7 @@ extern "C" int Layout_FindPart(Layout *layout, const char *name);
 
 void NameEntry_UpdateTextColors(NameEntry *entry)
 {
-    unsigned char al = Layout_GetPartColor(&entry->layout, Layout_FindPart(&entry->layout, s_tab_font00)).rgba[3];
+    unsigned char alpha = Layout_GetPartColor(&entry->layout, Layout_FindPart(&entry->layout, s_tab_font00)).rgba[3];
     if (entry->strings) {
         if (!g_NameEntryColorReady0) {
             g_NameEntryColorReady0 = 1;
@@ -67,14 +67,15 @@ void NameEntry_UpdateTextColors(NameEntry *entry)
         Layout_GetPartPos(&entry->layout, Layout_FindPart(&entry->layout, s_font_00_4), &base);
         base.y += g_NameEntryColorPos2.y * 0.5f - 1.0f;
         if (entry->tableMode == 3) {
-            P2 at;
-            if (NameEntry_FindKanjiRow(entry, (const char *)(*(void **)&entry->kanjiKey), (unsigned int *)&at) == 1) {
-                int rowLength = CharTable_GetRowLength(&entry->kanjiTable, at.x);
+            P2 found;
+            if (NameEntry_FindKanjiRow(entry, (const char *)(*(void **)&entry->kanjiKey), (unsigned int *)&found) ==
+                1) {
+                int rowLength = CharTable_GetRowLength(&entry->kanjiTable, found.x);
                 int total = 0, col = 0, row = 0;
                 for (int i = entry->kanjiScroll * 20 + 1; i < rowLength; i++) {
                     char buf[4];
                     char *ch = 0;
-                    if (CharTable_Get((int)&entry->kanjiTable, &ch, at.x, i) == 1) {
+                    if (CharTable_Get((int)&entry->kanjiTable, &ch, found.x, i) == 1) {
                         memset(buf, 0, 4);
                         buf[0] = ch[0];
                         buf[1] = ch[1];
@@ -83,17 +84,17 @@ void NameEntry_UpdateTextColors(NameEntry *entry)
                         pos.y = base.y;
                         pos.x += g_NameEntryColorPos2.x * col + (col / 5) * 4 - (col / 5);
                         pos.y += (g_NameEntryColorPos2.y + 2.0f) * row;
-                        LayoutColor k;
-                        k.rgba[0] = 255;
-                        k.rgba[1] = 255;
-                        k.rgba[2] = 255;
-                        k.rgba[3] = al;
+                        LayoutColor color;
+                        color.rgba[0] = 255;
+                        color.rgba[1] = 255;
+                        color.rgba[2] = 255;
+                        color.rgba[3] = alpha;
                         if (i == Sel(entry)) {
-                            k.rgba[0] = 13;
-                            k.rgba[1] = 48;
-                            k.rgba[2] = 72;
+                            color.rgba[0] = 13;
+                            color.rgba[1] = 48;
+                            color.rgba[2] = 72;
                         }
-                        Layout_DrawText(&entry->layout, &pos, &g_NameEntryColorPos2, buf, k.word, 0, 3);
+                        Layout_DrawText(&entry->layout, &pos, &g_NameEntryColorPos2, buf, color.word, 0, 3);
                         if (++col >= 20) {
                             row++;
                             col = 0;
@@ -107,15 +108,15 @@ void NameEntry_UpdateTextColors(NameEntry *entry)
         }
     }
     {
-        Vec2Zero cur;
+        Vec2Zero cursorOffset;
         if (entry->column == 0) {
-            cur.x = entry->column;
-            cur.y = entry->tab * 21;
-            Layout_SetPartOffsetNamed(&entry->layout, s_select_add00, &cur);
+            cursorOffset.x = entry->column;
+            cursorOffset.y = entry->tab * 21;
+            Layout_SetPartOffsetNamed(&entry->layout, s_select_add00, &cursorOffset);
         } else {
-            cur.x = entry->column * 19 + (entry->column - 1) / 5 * 3 - 19;
-            cur.y = entry->tab * 21;
-            Layout_SetPartOffsetNamed(&entry->layout, s_select_add01, &cur);
+            cursorOffset.x = entry->column * 19 + (entry->column - 1) / 5 * 3 - 19;
+            cursorOffset.y = entry->tab * 21;
+            Layout_SetPartOffsetNamed(&entry->layout, s_select_add01, &cursorOffset);
         }
     }
     if (entry->tableMode == 0)

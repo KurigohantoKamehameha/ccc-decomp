@@ -4,7 +4,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-unsigned int TextField_CalcHeight(int src, unsigned int wrap);
+unsigned int TextField_CalcHeight(int text, unsigned int wrap);
 #ifdef __cplusplus
 }
 #endif

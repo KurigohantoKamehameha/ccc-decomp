@@ -234,10 +234,10 @@ void DungeonSelect_Unload(DungeonSelect *dungeonSelect)
     DungeonSelect_SetState((ScreenState *)dungeonSelect->state, DungeonSelect_ReleasePack_method, 0);
 }
 
-void DungeonSelect_ReleasePack(int p0)
+void DungeonSelect_ReleasePack(int screen)
 {
     Pak_Release((int)("pack/dungeon_select.pak"));
-    DungeonSelect_SetState((ScreenState *)(p0 + 272), DungeonSelect_CommitSelection_method, 0);
+    DungeonSelect_SetState((ScreenState *)(screen + 272), DungeonSelect_CommitSelection_method, 0);
 }
 
 struct V {
@@ -361,9 +361,9 @@ struct S {
     char v[4];
 };
 
-void *DungeonSelect_GetNewFloorChapter(int a)
+void *DungeonSelect_GetNewFloorChapter(int screen)
 {
-    S *newFloor = (S *)DungeonSelect_FindNewFloor((DungeonSelect *)a);
+    S *newFloor = (S *)DungeonSelect_FindNewFloor((DungeonSelect *)screen);
     if (!newFloor)
         return 0;
     return newFloor->v;
@@ -408,83 +408,83 @@ struct C {
     int requestArea, requestEntry, chapter;
 };
 
-inline void Bump(Layout *layout, const char *n, int d)
+inline void RaisePart(Layout *layout, const char *part, int amount)
 {
-    Layout_SetPartPriorityNamed(layout, n, Layout_GetPartPriorityNamed(layout, n) + d);
+    Layout_SetPartPriorityNamed(layout, part, Layout_GetPartPriorityNamed(layout, part) + amount);
 }
 
 extern "C" {
-void DungeonSelect_UpdateIntro(C *c)
+void DungeonSelect_UpdateIntro(C *screen)
 {
-    switch (c->sm.v) {
+    switch (screen->sm.v) {
     case 0: {
-        Vec2A p;
-        Layout_Setup(&c->a, 0x42E, 0x42E, 0x26C, 0, true);
-        Layout_SetFlags(&c->a, g_LayoutUseKeyOffsets);
-        Layout_PlayMotion(&c->a, 0, 0, 0);
-        Layout_Setup(&c->b, 0x42F, 0x42E, 0x26C, 0, true);
-        Layout_PlayMotion(&c->b, 3, 0, 0);
-        NamedId t[2] = {{"point_start02", 0x1340058}, {"point_goal_02", 0x1340058}};
-        for (int i = 0; i < sizeof(t) / sizeof(t[0]); i++)
-            Layout_SetPartNamed(&c->b, t[i].name, t[i].id);
-        Bump(&c->b, "point_start01", 2);
-        Bump(&c->b, "point_goal_01", 2);
-        Bump(&c->b, "point_start02", 1);
-        Bump(&c->b, "point_goal_02", 1);
-        DungeonSelect_RefreshFloors((char *)c, 0);
-        int n = 0;
-        DungeonSelect_ShowChapterParts((DungeonSelect *)c, n);
-        c->chapter = n;
-        FadeRect_FadeIn((FadeRect *)c->fade);
-        LayoutColor k;
-        int m = DungeonSelect_CountOpenFloors((DungeonSelect *)c) - 1;
-        if (m >= 0) {
-            Msg g = c->sm.m;
-            g.a = m;
-            DungeonSelect_SetParam(&c->sm, &g);
-            if (DungeonSelect_GetFloor((DungeonSelect *)c, g.a)) {
-                DungeonSelect_RefreshFloors((char *)c, g.a);
-                int r = DungeonSelect_GetMaxChapter((DungeonSelect *)c);
-                DungeonSelect_ShowChapterParts((DungeonSelect *)c, r);
-                c->chapter = r;
-                c->scrollY = r * -40.0f;
-                Layout_SetPartOffsetNamed(&c->a, "img_00", (const Vec2 *)&c->scrollX);
+        Vec2A noOffset;
+        Layout_Setup(&screen->a, 0x42E, 0x42E, 0x26C, 0, true);
+        Layout_SetFlags(&screen->a, g_LayoutUseKeyOffsets);
+        Layout_PlayMotion(&screen->a, 0, 0, 0);
+        Layout_Setup(&screen->b, 0x42F, 0x42E, 0x26C, 0, true);
+        Layout_PlayMotion(&screen->b, 3, 0, 0);
+        NamedId marks[2] = {{"point_start02", 0x1340058}, {"point_goal_02", 0x1340058}};
+        for (int i = 0; i < sizeof(marks) / sizeof(marks[0]); i++)
+            Layout_SetPartNamed(&screen->b, marks[i].name, marks[i].id);
+        RaisePart(&screen->b, "point_start01", 2);
+        RaisePart(&screen->b, "point_goal_01", 2);
+        RaisePart(&screen->b, "point_start02", 1);
+        RaisePart(&screen->b, "point_goal_02", 1);
+        DungeonSelect_RefreshFloors((char *)screen, 0);
+        int firstChapter = 0;
+        DungeonSelect_ShowChapterParts((DungeonSelect *)screen, firstChapter);
+        screen->chapter = firstChapter;
+        FadeRect_FadeIn((FadeRect *)screen->fade);
+        LayoutColor color;
+        int lastFloor = DungeonSelect_CountOpenFloors((DungeonSelect *)screen) - 1;
+        if (lastFloor >= 0) {
+            Msg params = screen->sm.m;
+            params.a = lastFloor;
+            DungeonSelect_SetParam(&screen->sm, &params);
+            if (DungeonSelect_GetFloor((DungeonSelect *)screen, params.a)) {
+                DungeonSelect_RefreshFloors((char *)screen, params.a);
+                int chapter = DungeonSelect_GetMaxChapter((DungeonSelect *)screen);
+                DungeonSelect_ShowChapterParts((DungeonSelect *)screen, chapter);
+                screen->chapter = chapter;
+                screen->scrollY = chapter * -40.0f;
+                Layout_SetPartOffsetNamed(&screen->a, "img_00", (const Vec2 *)&screen->scrollX);
             }
         }
-        MenuIndicator_Init(&c->ind);
-        k.word = 0;
-        SetC(&c->ind, k);
-        p.x = 0.0f;
-        p.y = 0.0f;
-        Layout_SetAllPartOffsets(&c->ind, (const Vec2 *)&p);
-        Layout_SetLayer(&c->ind, 1);
-        Layout_SetPriority(&c->ind, 0xE);
-        DungeonSelect_SetPhase((DungeonSelect *)&c->sm, 1);
+        MenuIndicator_Init(&screen->ind);
+        color.word = 0;
+        SetC(&screen->ind, color);
+        noOffset.x = 0.0f;
+        noOffset.y = 0.0f;
+        Layout_SetAllPartOffsets(&screen->ind, (const Vec2 *)&noOffset);
+        Layout_SetLayer(&screen->ind, 1);
+        Layout_SetPriority(&screen->ind, 0xE);
+        DungeonSelect_SetPhase((DungeonSelect *)&screen->sm, 1);
         break;
     }
     case 1:
-        if (Layout_IsMotionStop(&c->a) && Layout_IsMotionStop(&c->b)) {
-            void *newFloorChapter = DungeonSelect_GetNewFloorChapter((int)c);
+        if (Layout_IsMotionStop(&screen->a) && Layout_IsMotionStop(&screen->b)) {
+            void *newFloorChapter = DungeonSelect_GetNewFloorChapter((int)screen);
             if (newFloorChapter) {
-                PopupDialog_SetNoPause((PopupDialog *)c->d190, 1);
-                PopupDialog_SetMode((PopupDialog *)c->d190, 1);
-                PopupDialog_SetLayer((PopupDialog *)c->d190, 1);
-                PopupDialog_SetText((PopupDialog *)c->d190, (const char *)newFloorChapter, 0);
+                PopupDialog_SetNoPause((PopupDialog *)screen->d190, 1);
+                PopupDialog_SetMode((PopupDialog *)screen->d190, 1);
+                PopupDialog_SetLayer((PopupDialog *)screen->d190, 1);
+                PopupDialog_SetText((PopupDialog *)screen->d190, (const char *)newFloorChapter, 0);
                 Se_Play(6);
-                DungeonSelect_SetPhase((DungeonSelect *)&c->sm, 2);
+                DungeonSelect_SetPhase((DungeonSelect *)&screen->sm, 2);
             } else {
-                Layout_TryPlayMotion(&c->b, 5, 0, 0);
-                DungeonSelect_SetState((ScreenState *)&c->sm, DungeonSelect_UpdateSelect_method, 0);
+                Layout_TryPlayMotion(&screen->b, 5, 0, 0);
+                DungeonSelect_SetState((ScreenState *)&screen->sm, DungeonSelect_UpdateSelect_method, 0);
             }
         }
         break;
     case 2:
-        if (c->dialogState == 3) {
-            UpdateIntroEnt *entry = (UpdateIntroEnt *)DungeonSelect_FindNewFloor((DungeonSelect *)c);
+        if (screen->dialogState == 3) {
+            UpdateIntroEnt *entry = (UpdateIntroEnt *)DungeonSelect_FindNewFloor((DungeonSelect *)screen);
             if (entry)
                 Flag_Set(entry->seenFlag, 1);
-            Layout_TryPlayMotion(&c->b, 5, 0, 0);
-            DungeonSelect_SetState((ScreenState *)&c->sm, DungeonSelect_UpdateSelect_method, 0);
+            Layout_TryPlayMotion(&screen->b, 5, 0, 0);
+            DungeonSelect_SetState((ScreenState *)&screen->sm, DungeonSelect_UpdateSelect_method, 0);
         }
         break;
     }
@@ -509,16 +509,16 @@ extern "C" {
 extern struct PMF DungeonSelect_NoState_method;
 }
 
-void *DungeonSelectState_Ctor(void *sArg)
+void *DungeonSelectState_Ctor(void *stateArg)
 {
-    O *s = (O *)sArg;
-    s->current = DungeonSelect_NoState_method;
-    s->previous = DungeonSelect_NoState_method;
-    s->phase = 0;
-    s->cursor = 0;
-    s->choice = 0;
-    s->finished = 0;
-    return s;
+    O *state = (O *)stateArg;
+    state->current = DungeonSelect_NoState_method;
+    state->previous = DungeonSelect_NoState_method;
+    state->phase = 0;
+    state->cursor = 0;
+    state->choice = 0;
+    state->finished = 0;
+    return state;
 }
 
 void DungeonSelectState_Dtor(void *p, int flag)
@@ -530,10 +530,10 @@ void DungeonSelectState_Dtor(void *p, int flag)
 struct O;
 typedef void (O::*Fn)();
 
-void DungeonSelect_CallState(const void *f, DungeonSelect *dungeonSelect)
+void DungeonSelect_CallState(const void *state, DungeonSelect *dungeonSelect)
 {
-    if (*((const Fn *)f))
-        (((O *)dungeonSelect)->**((const Fn *)f))();
+    if (*((const Fn *)state))
+        (((O *)dungeonSelect)->**((const Fn *)state))();
 }
 
 void DungeonSelect_SetStateRef(ScreenState *state, const ScreenStateFunc *method, bool force)
@@ -583,10 +583,10 @@ inline bool operator!=(const SetParamMsg &x, const SetParamMsg &y)
     return !(x == y);
 }
 
-void DungeonSelect_SetParam(void *s, const void *m)
+void DungeonSelect_SetParam(void *state, const void *params)
 {
-    if (*((const SetParamMsg *)m) != ((SetParamView *)s)->m)
-        ((SetParamView *)s)->m = *((const SetParamMsg *)m);
+    if (*((const SetParamMsg *)params) != ((SetParamView *)state)->m)
+        ((SetParamView *)state)->m = *((const SetParamMsg *)params);
 }
 
 bool DungeonSelect_StateRefEquals(const ScreenState *state, const ScreenStateFunc *method)
@@ -635,9 +635,9 @@ struct Sel {
     unsigned char c;
 };
 
-static inline void Digit(Layout *layout, const char *n, int d)
+static inline void SetDigit(Layout *layout, const char *part, int digit)
 {
-    Layout_SetPartNamed(layout, n, 0x1340016 + d);
+    Layout_SetPartNamed(layout, part, 0x1340016 + digit);
 }
 
 void DungeonSelect_Draw(DungeonSelect *dungeonSelect)
@@ -646,20 +646,22 @@ void DungeonSelect_Draw(DungeonSelect *dungeonSelect)
         DungeonSelect_IsState((ScreenState *)dungeonSelect->state, DungeonSelect_UpdateSelect_method) ||
         DungeonSelect_IsState((ScreenState *)dungeonSelect->state, DungeonSelect_UpdateOpen_method)) {
         Sel sel;
-        Sel *ps = &sel;
+        Sel *selPtr = &sel;
         sel.a = dungeonSelect->cursor;
         sel.b = dungeonSelect->choice;
         sel.c = dungeonSelect->finished;
         FadeRect_Draw((FadeRect *)dungeonSelect->fade);
         PopupDialog_Draw((PopupDialog *)dungeonSelect->dialog);
         V2 pos;
-        V2 *pp = &pos;
+        V2 *posPtr = &pos;
         pos.x = pos.y = 0.0f;
         pos.y += sel.b * 19.0f;
         Layout_SetPartOffsetNamed(&dungeonSelect->main, g_DungeonSelectCursorPart, (const Vec2 *)&pos);
-        unsigned int ca = 0xFFD1DB29, cb = 0xFF4C4C06;
-        Layout_SetPartRgbNamed(&dungeonSelect->main, g_DungeonSelectStartPart, *(LayoutColor *)(sel.b ? &ca : &cb));
-        Layout_SetPartRgbNamed(&dungeonSelect->main, g_DungeonSelectGoalPart, *(LayoutColor *)(sel.b == 0 ? &ca : &cb));
+        unsigned int litColor = 0xFFD1DB29, dimColor = 0xFF4C4C06;
+        Layout_SetPartRgbNamed(
+            &dungeonSelect->main, g_DungeonSelectStartPart, *(LayoutColor *)(sel.b ? &litColor : &dimColor));
+        Layout_SetPartRgbNamed(
+            &dungeonSelect->main, g_DungeonSelectGoalPart, *(LayoutColor *)(sel.b == 0 ? &litColor : &dimColor));
         bool isFloorCleared = DungeonSelect_IsFloorCleared(dungeonSelect, sel.a);
         for (unsigned int i = 0; i < 3; i++)
             Layout_ShowPartNamed(&dungeonSelect->main, g_DungeonSelectGoalParts[i], isFloorCleared);
@@ -668,57 +670,58 @@ void DungeonSelect_Draw(DungeonSelect *dungeonSelect)
             int fanCount = floor->fanCount;
             if (fanCount >= 100)
                 fanCount = 99;
-            Digit(&dungeonSelect->main, "dun_lv01", fanCount / 10);
-            Digit(&dungeonSelect->main, "dun_lv00", fanCount % 10);
+            SetDigit(&dungeonSelect->main, "dun_lv01", fanCount / 10);
+            SetDigit(&dungeonSelect->main, "dun_lv00", fanCount % 10);
         }
         V2 size;
-        V2 *psz = &size;
+        V2 *sizePtr = &size;
         size.x = 15.0f;
         size.y = 15.0f;
-        bool show = 0;
-        const char *txt = (const char *)DungeonSelect_GetFloorName(dungeonSelect, sel.a);
+        bool hasName = 0;
+        const char *name = (const char *)DungeonSelect_GetFloorName(dungeonSelect, sel.a);
         if (Var_Get(VAR_STORY_PROGRESS) < 0x46A)
-            txt = 0;
-        if (txt) {
-            Pt p;
-            p.x = 0.0f;
-            p.y = 0.0f;
-            Vec2WA *pp = &p;
+            name = 0;
+        if (name) {
+            Pt partPos;
+            partPos.x = 0.0f;
+            partPos.y = 0.0f;
+            Vec2WA *posPtr = &partPos;
             int id = Layout_FindPart(&dungeonSelect->main, "sent_font");
-            Layout_GetPartPos(&dungeonSelect->main, id, (Vec2 *)pp);
-            V2 t;
-            V2 *pt = &t;
-            t.x = p.x;
-            t.y = p.y;
-            int m = Text_Measure(txt, (int)size.x, -1);
-            t.x -= m;
-            t.x += size.x;
-            t.y += size.y * 0.5f;
-            LayoutColor k = Layout_GetPartColorNamed(&dungeonSelect->main, "sent_font");
-            Layout_DrawText(&dungeonSelect->main, (const Vec2 *)&t, (const Vec2 *)&size, txt, k.word, 0, 3);
-            show = 1;
+            Layout_GetPartPos(&dungeonSelect->main, id, (Vec2 *)posPtr);
+            V2 textPos;
+            V2 *textPosPtr = &textPos;
+            textPos.x = partPos.x;
+            textPos.y = partPos.y;
+            int width = Text_Measure(name, (int)size.x, -1);
+            textPos.x -= width;
+            textPos.x += size.x;
+            textPos.y += size.y * 0.5f;
+            LayoutColor textColor = Layout_GetPartColorNamed(&dungeonSelect->main, "sent_font");
+            Layout_DrawText(
+                &dungeonSelect->main, (const Vec2 *)&textPos, (const Vec2 *)&size, name, textColor.word, 0, 3);
+            hasName = 1;
         }
-        Layout_ShowPartNamed(&dungeonSelect->main, "sentinel", show);
-        Layout_ShowPartNamed(&dungeonSelect->main, "sent_font", show);
+        Layout_ShowPartNamed(&dungeonSelect->main, "sentinel", hasName);
+        Layout_ShowPartNamed(&dungeonSelect->main, "sent_font", hasName);
         Layout_Draw(&dungeonSelect->background);
         Layout_Draw(&dungeonSelect->main);
         {
             int id = Layout_FindPart(&dungeonSelect->main, "point_select01");
-            Vec2WA q;
-            q.x = 0.0f;
-            q.y = 0.0f;
-            Layout_GetPartPos(&dungeonSelect->main, id, (Vec2 *)&q);
-            q.y += sel.b * 19.0f;
-            LayoutColor c = Layout_GetPartColorNamed(&dungeonSelect->main, g_DungeonSelectCursorPart);
-            c.b = 0xFF;
-            c.g = 0xFF;
-            c.r = 0xFF;
-            (*(Vec2WA *)&dungeonSelect->popup.pos) = q;
-            LayoutColor e = c;
-            LayoutColor d;
-            d.word = e.word;
+            Vec2WA cursorPos;
+            cursorPos.x = 0.0f;
+            cursorPos.y = 0.0f;
+            Layout_GetPartPos(&dungeonSelect->main, id, (Vec2 *)&cursorPos);
+            cursorPos.y += sel.b * 19.0f;
+            LayoutColor cursorColor = Layout_GetPartColorNamed(&dungeonSelect->main, g_DungeonSelectCursorPart);
+            cursorColor.b = 0xFF;
+            cursorColor.g = 0xFF;
+            cursorColor.r = 0xFF;
+            (*(Vec2WA *)&dungeonSelect->popup.pos) = cursorPos;
+            LayoutColor copied = cursorColor;
+            LayoutColor partColor;
+            partColor.word = copied.word;
             for (int i = 0; i < dungeonSelect->popup.partCount; i++)
-                Layout_SetPartColor(&dungeonSelect->popup, i, d);
+                Layout_SetPartColor(&dungeonSelect->popup, i, partColor);
         }
         MenuIndicator_Draw(&dungeonSelect->popup);
     }
@@ -834,46 +837,46 @@ typedef struct Select {
 
 void Select_UpdateLayout(Select *select)
 {
-    int p0 = Mob_FindPart(select->mob->layout, "list_base00");
-    int p1 = Mob_FindPart(select->mob->layout, "list_nm00");
-    int p2 = Mob_FindPart(select->mob->layout, "list_font00");
-    Rect r0;
+    int basePart = Mob_FindPart(select->mob->layout, "list_base00");
+    int namePart = Mob_FindPart(select->mob->layout, "list_nm00");
+    int fontPart = Mob_FindPart(select->mob->layout, "list_font00");
+    Rect cursorPos;
     Rect r10, r20, r30;
     Rect r40, r50, r60;
     Rect r70, r80, r90;
-    Rect rA0;
+    Rect indicatorPos;
     if (select->mob->animIndex == 2) {
-        Mob_GetPartPos(select->mob->layout, p0, &r40);
-        Mob_GetPartPos(select->mob->layout, p1, &r50);
-        Mob_GetPartPos(select->mob->layout, p2, &r60);
-        Mob_GetPartPos(select->mob->layout, p0 + 4, &r10);
-        Mob_GetPartPos(select->mob->layout, p1 + 4, &r20);
-        Mob_GetPartPos(select->mob->layout, p2 + 4, &r30);
+        Mob_GetPartPos(select->mob->layout, basePart, &r40);
+        Mob_GetPartPos(select->mob->layout, namePart, &r50);
+        Mob_GetPartPos(select->mob->layout, fontPart, &r60);
+        Mob_GetPartPos(select->mob->layout, basePart + 4, &r10);
+        Mob_GetPartPos(select->mob->layout, namePart + 4, &r20);
+        Mob_GetPartPos(select->mob->layout, fontPart + 4, &r30);
     } else if (select->row != select->previousRow) {
-        Mob_GetPartPos(select->mob->layout, p0, &r40);
-        Mob_GetPartPos(select->mob->layout, p1, &r50);
-        Mob_GetPartPos(select->mob->layout, p2, &r60);
-        Mob_GetPartPos(select->mob->layout, p0 + 1, &r70);
-        Mob_GetPartPos(select->mob->layout, p1 + 1, &r80);
-        Mob_GetPartPos(select->mob->layout, p2 + 1, &r90);
-        Mob_GetPartPos(select->mob->layout, p0 + 4, &r10);
-        Mob_GetPartPos(select->mob->layout, p1 + 4, &r20);
-        Mob_GetPartPos(select->mob->layout, p2 + 4, &r30);
+        Mob_GetPartPos(select->mob->layout, basePart, &r40);
+        Mob_GetPartPos(select->mob->layout, namePart, &r50);
+        Mob_GetPartPos(select->mob->layout, fontPart, &r60);
+        Mob_GetPartPos(select->mob->layout, basePart + 1, &r70);
+        Mob_GetPartPos(select->mob->layout, namePart + 1, &r80);
+        Mob_GetPartPos(select->mob->layout, fontPart + 1, &r90);
+        Mob_GetPartPos(select->mob->layout, basePart + 4, &r10);
+        Mob_GetPartPos(select->mob->layout, namePart + 4, &r20);
+        Mob_GetPartPos(select->mob->layout, fontPart + 4, &r30);
     }
-    int p3 = Mob_FindPart(select->mob->layout, "cursor");
-    if (p3 != -1) {
-        LayoutColor partColor = Mob_GetPartColor(select->mob->layout, p3);
-        LayoutColor c1 = partColor;
-        LayoutColor c2 = partColor;
-        LayoutColor *pc0 = &partColor;
-        LayoutColor *pc1 = &c1;
+    int cursorPart = Mob_FindPart(select->mob->layout, "cursor");
+    if (cursorPart != -1) {
+        LayoutColor partColor = Mob_GetPartColor(select->mob->layout, cursorPart);
+        LayoutColor color1 = partColor;
+        LayoutColor color2 = partColor;
+        LayoutColor *colorPtr = &partColor;
+        LayoutColor *color1Ptr = &color1;
         for (int i = 0; i < select->partCount; i++) {
-            Layout_SetPartAlpha((Layout *)select->indicator, i, c2);
+            Layout_SetPartAlpha((Layout *)select->indicator, i, color2);
         }
-        Mob_GetPartPos(select->mob->layout, p3, &r0);
-        rA0.x = r0.x;
-        rA0.y = r0.y;
-        select->indicatorPos = rA0;
+        Mob_GetPartPos(select->mob->layout, cursorPart, &cursorPos);
+        indicatorPos.x = cursorPos.x;
+        indicatorPos.y = cursorPos.y;
+        select->indicatorPos = indicatorPos;
     }
 }
 }

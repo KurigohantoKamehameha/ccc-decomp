@@ -10,16 +10,16 @@ struct H {
     void *h;
 };
 
-void Font_LoadGlyphMap(void *hArg, const char *name)
+void Font_LoadGlyphMap(void *mapArg, const char *name)
 {
-    H *h = (H *)hArg;
-    h->h = File_Load(name, 0, 0, -1, 0, 0);
+    H *map = (H *)mapArg;
+    map->h = File_Load(name, 0, 0, -1, 0, 0);
 }
 
-void Font_SetCellSize(int *p, int a, int b)
+void Font_SetCellSize(int *size, int width, int height)
 {
-    p[0] = a;
-    p[1] = b;
+    size[0] = width;
+    size[1] = height;
 }
 
 int Font_Init(void)

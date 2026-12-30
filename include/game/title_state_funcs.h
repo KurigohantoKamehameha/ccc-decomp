@@ -4,14 +4,14 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-void TitleState_Close(int a, int b, int c, int d);
-int **TitleState_Ctor(int **arg0);
-void TitleState_Dtor(void *tArg, int f);
+void TitleState_Close(int unused0, int unused1, int unused2, int unused3);
+int **TitleState_Ctor(int **state);
+void TitleState_Dtor(void *stateArg, int mode);
 void *TitleState_New(void);
 int TitleState_Open(void);
 void TitleState_Update(void);
 int TitleState_UpdateClose(void);
-int TitleState_UpdateOpen(int a, int b, int c, int d);
+int TitleState_UpdateOpen(int unused0, int unused1, int unused2, int unused3);
 #ifdef __cplusplus
 }
 #endif

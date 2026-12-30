@@ -7,7 +7,7 @@ typedef struct SgLine SgLine;
 extern "C" {
 #endif
 void SgLine_Clear(SgLine *line);
-void *SgLine_Ctor(void *p, int b, int c, int d);
+void *SgLine_Ctor(void *line, int unused0, int unused1, int unused2);
 #ifdef __cplusplus
 }
 #endif

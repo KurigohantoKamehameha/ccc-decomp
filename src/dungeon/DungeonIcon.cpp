@@ -16,14 +16,14 @@ struct S1 {
     int f10;
 };
 
-void DungeonIconEntry_Ctor(void *p0Arg)
+void DungeonIconEntry_Ctor(void *entryArg)
 {
-    S1 *p0 = (S1 *)p0Arg;
-    p0->id = -1;
-    p0->f4 = -1;
-    p0->f8 = 0;
-    p0->fC = 0;
-    p0->f10 = 0;
+    S1 *entry = (S1 *)entryArg;
+    entry->id = -1;
+    entry->f4 = -1;
+    entry->f8 = 0;
+    entry->fC = 0;
+    entry->f10 = 0;
 }
 
 extern "C" {
@@ -58,19 +58,19 @@ struct E {
     int fC, f10;
 };
 
-int DungeonIcon_FindByChara(int id, bool alt)
+int DungeonIcon_FindByChara(int id, bool isEx)
 {
-    if (alt) {
+    if (isEx) {
         for (unsigned int i = 0; i < 4; i++) {
-            E *e = (E *)&g_DungeonIconsEx[i];
-            if (e->id == id)
-                return e->value;
+            E *icon = (E *)&g_DungeonIconsEx[i];
+            if (icon->id == id)
+                return icon->value;
         }
     } else {
         for (unsigned int i = 0; i < 36; i++) {
-            E *e = (E *)&g_DungeonIcons[i];
-            if (e->id == id)
-                return e->value;
+            E *icon = (E *)&g_DungeonIcons[i];
+            if (icon->id == id)
+                return icon->value;
         }
     }
     return 0;
@@ -107,9 +107,9 @@ int DungeonIcon_FindIdByPath(const char *path)
     return result;
 }
 
-inline void Put(char *o, int id)
+inline void WriteIconPath(char *out, int id)
 {
-    sprintf(o, "%s", DungeonIcon_FindByChara(id, 0));
+    sprintf(out, "%s", DungeonIcon_FindByChara(id, 0));
 }
 
 void DungeonIcon_BuildFieldPath(char *out, int n, int kind)
@@ -117,70 +117,70 @@ void DungeonIcon_BuildFieldPath(char *out, int n, int kind)
     memset(out, 0, n);
     switch (kind) {
     case 1:
-        Put(out, 0x2d7);
+        WriteIconPath(out, 0x2d7);
         break;
     case 2:
     case 3:
     case 4:
-        Put(out, 0x2d5);
+        WriteIconPath(out, 0x2d5);
         break;
     case 5:
     case 6:
-        Put(out, 0x2d4);
+        WriteIconPath(out, 0x2d4);
         break;
     case 7:
     case 8:
-        Put(out, 0x2cb);
+        WriteIconPath(out, 0x2cb);
         break;
     case 9:
     case 10:
-        Put(out, 0x2d9);
+        WriteIconPath(out, 0x2d9);
         break;
     case 11:
-        Put(out, 0x2df);
+        WriteIconPath(out, 0x2df);
         break;
     case 12:
-        Put(out, 0x2c9);
+        WriteIconPath(out, 0x2c9);
         break;
     case 13:
-        Put(out, 0x2c2);
+        WriteIconPath(out, 0x2c2);
         break;
     case 17:
-        Put(out, 0x2bc);
+        WriteIconPath(out, 0x2bc);
         break;
     case 18:
-        Put(out, 0x2ca);
+        WriteIconPath(out, 0x2ca);
         break;
     case 20:
-        Put(out, 0x2d3);
+        WriteIconPath(out, 0x2d3);
         break;
     case 21:
-        Put(out, 0x2cd);
+        WriteIconPath(out, 0x2cd);
         break;
     case 23:
-        Put(out, 0x2c3);
+        WriteIconPath(out, 0x2c3);
         break;
     case 25:
-        Put(out, 0x2d6);
+        WriteIconPath(out, 0x2d6);
         break;
     case 26:
-        Put(out, 0x2cc);
+        WriteIconPath(out, 0x2cc);
         break;
     case 27:
-        Put(out, 0x2d8);
+        WriteIconPath(out, 0x2d8);
         break;
     case 0: {
         int chosenServantId = g_Save.chosenServantId;
         if (chosenServantId == CHARA_SABER) {
-            Put(out, g_Save.chosenServantCostume + 0x2CE);
+            WriteIconPath(out, g_Save.chosenServantCostume + 0x2CE);
         } else if (chosenServantId == CHARA_ARCHER) {
-            Put(out, g_Save.chosenServantCostume + 0x2BD);
+            WriteIconPath(out, g_Save.chosenServantCostume + 0x2BD);
         } else if (chosenServantId == CHARA_CASTER) {
-            Put(out, g_Save.chosenServantCostume + 0x2DA);
+            WriteIconPath(out, g_Save.chosenServantCostume + 0x2DA);
         } else if (chosenServantId == CHARA_GILGAMESH) {
-            Put(out, g_Save.chosenServantCostume + 0x2C4);
+            WriteIconPath(out, g_Save.chosenServantCostume + 0x2C4);
         } else {
-            Put(out, g_Save.chosenServantCostume + 0x2CE);
+            WriteIconPath(out, g_Save.chosenServantCostume + 0x2CE);
         }
         break;
     }

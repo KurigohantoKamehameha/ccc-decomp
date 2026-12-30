@@ -118,28 +118,28 @@ void Title_LoadAssets(void)
         EffectSystem_AddPack((int)g_TitleEffectPack, 1, 0);
         if (g_Camera) {
             GameCamera_SetMode(g_Camera, 5, 0);
-            Pos3W a;
-            a.x = 0.0f;
-            a.y = 0.0f;
-            a.z = 10.0f;
-            (*(Pos3W *)&g_Camera->eye) = a;
-            a.z = 0.0f;
-            (*(Pos3W *)&g_Camera->target) = a;
+            Pos3W place;
+            place.x = 0.0f;
+            place.y = 0.0f;
+            place.z = 10.0f;
+            (*(Pos3W *)&g_Camera->eye) = place;
+            place.z = 0.0f;
+            (*(Pos3W *)&g_Camera->target) = place;
             GameCamera_SetFov(g_Camera, 0.7853982f);
-            Pos3W c(0.0f, 0.0f, 0.0f);
-            (*(Pos3W *)&g_Camera->angles) = c;
+            Pos3W angles(0.0f, 0.0f, 0.0f);
+            (*(Pos3W *)&g_Camera->angles) = angles;
             GameCamera_SetRoll(g_Camera, 0.0f);
         }
         if (!EffectSystem_IsOpen())
             EffectSystem_Open();
-        void *r = 0;
-        void *p = Mem_New(0xB0);
-        if (p) {
-            Title_Ctor((Title *)p);
-            r = p;
+        void *title = 0;
+        void *memory = Mem_New(0xB0);
+        if (memory) {
+            Title_Ctor((Title *)memory);
+            title = memory;
         }
-        g_Title = (Title *)r;
-        Title_CreateMobs((Title *)r);
+        g_Title = (Title *)title;
+        Title_CreateMobs((Title *)title);
         Save_Reset();
         Se(g_Snd(), g_Save.config.bgmVolume);
         Bg(g_Snd(), g_Save.config.voiceVolume);
@@ -243,17 +243,17 @@ void Title_Dtor(Title *title, int f)
 
 void Title_CreateMobs(Title *title)
 {
-    unsigned int uVar1;
-    int iVar2;
+    unsigned int layout;
+    int mob;
 
-    uVar1 = (unsigned int)LayoutRes_Get(0x43, 1);
-    iVar2 = (int)Mob_CreateOrFail(1, (Script *)uVar1, 0xffffffff, 0, 0);
-    title->mob = (Mob *)iVar2;
-    **(unsigned int **)(iVar2 + 0x1c) = 0x1b;
-    uVar1 = (unsigned int)LayoutRes_Get(0x42, 1);
-    iVar2 = (int)Mob_CreateOrFail(1, (Script *)uVar1, 0xffffffff, 0, 0);
-    title->menuMob = (Mob *)iVar2;
-    **(unsigned int **)(iVar2 + 0x1c) = 0x1b;
+    layout = (unsigned int)LayoutRes_Get(0x43, 1);
+    mob = (int)Mob_CreateOrFail(1, (Script *)layout, 0xffffffff, 0, 0);
+    title->mob = (Mob *)mob;
+    **(unsigned int **)(mob + 0x1c) = 0x1b;
+    layout = (unsigned int)LayoutRes_Get(0x42, 1);
+    mob = (int)Mob_CreateOrFail(1, (Script *)layout, 0xffffffff, 0, 0);
+    title->menuMob = (Mob *)mob;
+    **(unsigned int **)(mob + 0x1c) = 0x1b;
     Task_AddChild(g_RootTask, (Task *)title);
     Task_SetPriority((Task *)title, 2);
 }
@@ -427,9 +427,9 @@ void Title_DeleteEffects(Title *title)
     }
 }
 
-inline bool Hit(int i)
+inline bool IsPressed(int button)
 {
-    return g_Pad.btn[i].pressed == PAD_PRESSED;
+    return g_Pad.btn[button].pressed == PAD_PRESSED;
 }
 
 inline void Play(int id, bool ch)
@@ -458,7 +458,7 @@ void Title_UpdateMenu(Title *title)
             title->step = 10;
         break;
     case 10:
-        if (Hit(9) || Hit(1)) {
+        if (IsPressed(9) || IsPressed(1)) {
             Play(3, false);
             Mob_Play(title->mob, -1, 5, 0);
             title->step = 11;
@@ -471,7 +471,7 @@ void Title_UpdateMenu(Title *title)
     case 20: {
         int moved = 0;
         int prev = title->cursor;
-        if (Hit(9) || Hit(1)) {
+        if (IsPressed(9) || IsPressed(1)) {
             switch (prev) {
             case 0: {
                 Save_InitNew();
@@ -534,11 +534,11 @@ void Title_CheckInstall(Title *title)
             self->installState = 10;
         break;
     case 10:
-        if (Hit(10)) {
+        if (IsPressed(10)) {
             Mob_Play(self->mob, -1, 13, 0);
             self->installState = 50;
             Se_Play(SE_CANCEL);
-        } else if (Hit(9)) {
+        } else if (IsPressed(9)) {
             Buf b;
             InstallEntry_Ctor(&b, s_GAME_DNS, 1);
             InstallTask_Create(
@@ -551,7 +551,7 @@ void Title_CheckInstall(Title *title)
             Sound_StopVoiceById((int)g_Sound, 0, 30);
             Se_Play(SE_CONFIRM);
             InstallEntry_Dtor(&b, 2);
-        } else if (Hit(11)) {
+        } else if (IsPressed(11)) {
             SaveDialogTask_Request(g_SystemDialog->saveDialog, 2);
             Se_Play(SE_CONFIRM);
             self->installState = 80;
@@ -603,10 +603,10 @@ void Title_CheckInstall(Title *title)
     }
 }
 
-int **TitleState_Ctor(int **arg0)
+int **TitleState_Ctor(int **state)
 {
-    *arg0 = &TitleState_vtable;
-    return arg0;
+    *state = &TitleState_vtable;
+    return state;
 }
 
 template <class T> struct R {
@@ -631,14 +631,14 @@ struct T {
     static void operator delete(void *p) { Heap_FreeOrFail(Heap_Get(3), p); }
 };
 
-void TitleState_Dtor(void *tArg, int f)
+void TitleState_Dtor(void *stateArg, int mode)
 {
-    T *t = (T *)tArg;
-    if (t) {
-        t->vt = FlowState_vtable;
-        if (f & 1) {
-            R<T> r(t);
-            Heap_FreeOrFail(Heap_Get(3), r.p);
+    T *state = (T *)stateArg;
+    if (state) {
+        state->vt = FlowState_vtable;
+        if (mode & 1) {
+            R<T> owned(state);
+            Heap_FreeOrFail(Heap_Get(3), owned.p);
         }
     }
 }
@@ -653,9 +653,9 @@ int TitleState_Open(void)
     return 0x1;
 }
 
-int TitleState_UpdateOpen(int a, int b, int c, int d)
+int TitleState_UpdateOpen(int unused0, int unused1, int unused2, int unused3)
 {
-    if (TitleScene_UpdateOpen(a, b, c, d))
+    if (TitleScene_UpdateOpen(unused0, unused1, unused2, unused3))
         return 1;
     return 0;
 }
@@ -664,9 +664,9 @@ void TitleState_Update(void)
 {
 }
 
-void TitleState_Close(int a, int b, int c, int d)
+void TitleState_Close(int unused0, int unused1, int unused2, int unused3)
 {
-    TitleScene_Close(a, b, c, d);
+    TitleScene_Close(unused0, unused1, unused2, unused3);
 }
 
 int TitleState_UpdateClose(void)

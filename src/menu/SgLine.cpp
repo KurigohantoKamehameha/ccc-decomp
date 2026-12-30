@@ -2,10 +2,10 @@
 #include "game/libc_funcs.h"
 #include "game/sg_line_funcs.h"
 
-void *SgLine_Ctor(void *p, int b, int c, int d)
+void *SgLine_Ctor(void *line, int unused0, int unused1, int unused2)
 {
-    SgLine_Clear((SgLine *)p);
-    return p;
+    SgLine_Clear((SgLine *)line);
+    return line;
 }
 
 void SgLine_Clear(SgLine *line)

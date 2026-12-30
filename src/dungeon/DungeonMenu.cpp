@@ -348,9 +348,9 @@ int DungeonMenu_IsItemBlocked(DungeonMenu *dungeonMenu, int a, int b)
     return 0;
 }
 
-inline bool Hit(int i)
+inline bool IsPressed(int button)
 {
-    return g_Pad.btn[i].pressed == PAD_PRESSED;
+    return g_Pad.btn[button].pressed == PAD_PRESSED;
 }
 
 inline void Play_(int id, bool c)
@@ -404,15 +404,15 @@ void DungeonMenu_UpdateOpen(DungeonMenu *dungeonMenu)
     case 10:
         n = 0;
         if (dungeonMenu->listStep == 10) {
-            if (Hit(10)) {
+            if (IsPressed(10)) {
                 Play(5);
                 Mob_Play(dungeonMenu->mob, -1, 8, 0);
                 dungeonMenu->step = 20;
-            } else if (Hit(5) || Hit(6)) {
+            } else if (IsPressed(5) || IsPressed(6)) {
                 if (--dungeonMenu->tabCursor <= -1)
                     dungeonMenu->tabCursor = 1;
                 n = 1;
-            } else if (Hit(3) || Hit(7)) {
+            } else if (IsPressed(3) || IsPressed(7)) {
                 if (++dungeonMenu->tabCursor > 1) {
                     dungeonMenu->tabCursor = 0;
                 }
@@ -488,7 +488,7 @@ void DungeonMenu_UpdateItemList(DungeonMenu *dungeonMenu)
             int old = dungeonMenu->itemRow;
             if (!Held(2) && !Held(4))
                 dungeonMenu->scrollFlags &= ~1;
-            if (Hit(9)) {
+            if (IsPressed(9)) {
                 if (!DungeonMenu_CanUseItem(dungeonMenu)) {
                     Play(7, true);
                 } else {
@@ -498,7 +498,7 @@ void DungeonMenu_UpdateItemList(DungeonMenu *dungeonMenu)
             } else if (Pad_IsFastRepeat((PadRepeat *)&g_Pad, 2)) {
                 int scrollFlags = dungeonMenu->scrollFlags;
                 dungeonMenu->itemRow--;
-                int nf = 1 | scrollFlags;
+                int newFlags = 1 | scrollFlags;
                 if (dungeonMenu->itemRow <= -1) {
                     if (scrollFlags & 1) {
                         dungeonMenu->itemRow = 0;
@@ -516,12 +516,12 @@ void DungeonMenu_UpdateItemList(DungeonMenu *dungeonMenu)
                         dungeonMenu->itemCursor = dungeonMenu->itemCursor < 1 ? 1 : dungeonMenu->itemCursor;
                     }
                 }
-                dungeonMenu->scrollFlags = nf;
+                dungeonMenu->scrollFlags = newFlags;
                 dir = -1;
             } else if (Pad_IsFastRepeat((PadRepeat *)&g_Pad, 4)) {
                 dungeonMenu->itemRow++;
-                bool ov = dungeonMenu->itemRow >= dungeonMenu->itemCount;
-                int nf = dungeonMenu->scrollFlags | 1;
+                bool pastEnd = dungeonMenu->itemRow >= dungeonMenu->itemCount;
+                int newFlags = dungeonMenu->scrollFlags | 1;
                 if (dungeonMenu->itemRow >= dungeonMenu->itemCount) {
                     if (dungeonMenu->scrollFlags & 1) {
                         dungeonMenu->itemRow = dungeonMenu->itemCount - 1;
@@ -539,7 +539,7 @@ void DungeonMenu_UpdateItemList(DungeonMenu *dungeonMenu)
                         dungeonMenu->itemCursor = dungeonMenu->visibleItems - 2;
                     }
                 }
-                dungeonMenu->scrollFlags = nf;
+                dungeonMenu->scrollFlags = newFlags;
                 dir = 1;
             }
             if (dir && old != dungeonMenu->itemRow) {
@@ -547,7 +547,7 @@ void DungeonMenu_UpdateItemList(DungeonMenu *dungeonMenu)
                 Play(2, true);
                 DungeonMenu_ScrollList(dungeonMenu, dungeonMenu->itemCursor);
             }
-        } else if (Hit(9)) {
+        } else if (IsPressed(9)) {
             Play(7, true);
         }
         break;
@@ -557,21 +557,21 @@ void DungeonMenu_UpdateItemList(DungeonMenu *dungeonMenu)
     case 31:
         if (*((int *)dungeonMenu->mob) & 2) {
             Item *item = (Item *)Item_GetOwnedInCategory(dungeonMenu->itemRow, 1, 0);
-            int ok = 1;
+            int consumes = 1;
             if (item) {
                 Actor *actor = Actor_FindByKind(ACTOR_KIND_PLAYER);
                 if (actor) {
                     actor->usedItemCategory = item->a;
                     actor->usedItemId = item->b;
-                    int v = (int)(0.5f * MotionSet_GetLength(actor->motionSet, -1, 0x5DC));
+                    int frames = (int)(0.5f * MotionSet_GetLength(actor->motionSet, -1, 0x5DC));
                     Actor_SetAction(actor, ACTION_USE_ITEM, 1);
-                    if (v == 0)
-                        v = 45;
-                    ActorMgr_RequestHidden(actor, v, 1);
+                    if (frames == 0)
+                        frames = 45;
+                    ActorMgr_RequestHidden(actor, frames, 1);
                 }
                 if (((item->a << 16) | item->b) == 0x10003 && (Field_GetFlags() & 0x100000))
-                    ok = 0;
-                if (ok == 1) {
+                    consumes = 0;
+                if (consumes == 1) {
                     Inventory_Add(item->a, item->b, -1);
                     Var_CountItemUse(1);
                 }
@@ -582,12 +582,12 @@ void DungeonMenu_UpdateItemList(DungeonMenu *dungeonMenu)
     }
 }
 
-inline int Max0(int v)
+inline int Max0(int value)
 {
-    int r = 0;
-    if (v >= 0)
-        r = v;
-    return r;
+    int result = 0;
+    if (value >= 0)
+        result = value;
+    return result;
 }
 
 void DungeonMenu_UpdateSkillList(DungeonMenu *dungeonMenu)
@@ -595,7 +595,7 @@ void DungeonMenu_UpdateSkillList(DungeonMenu *dungeonMenu)
     switch (dungeonMenu->listStep) {
     case 10: {
         int count = dungeonMenu->skillCount;
-        int ok = Hit(9);
+        int ok = IsPressed(9);
         if (count) {
             int moved = 0;
             int prev = dungeonMenu->skillRow;
@@ -613,7 +613,7 @@ void DungeonMenu_UpdateSkillList(DungeonMenu *dungeonMenu)
                 } else {
                     Play(7, true);
                 }
-            } else if (Hit(2)) {
+            } else if (IsPressed(2)) {
                 if (--dungeonMenu->skillRow < 0) {
                     dungeonMenu->skillRow = count - 1;
                     dungeonMenu->skillCursor = dungeonMenu->visibleSkills - 1;
@@ -621,7 +621,7 @@ void DungeonMenu_UpdateSkillList(DungeonMenu *dungeonMenu)
                     dungeonMenu->skillCursor = Max0(--dungeonMenu->skillCursor);
                 }
                 moved = 1;
-            } else if (Hit(4)) {
+            } else if (IsPressed(4)) {
                 if (++dungeonMenu->skillRow >= count) {
                     dungeonMenu->skillRow = 0;
                     dungeonMenu->skillCursor = 0;
@@ -674,56 +674,57 @@ struct DrawItemListItem {
 
 void DungeonMenu_DrawItemList(DungeonMenu *dungeonMenu)
 {
-    LayoutColor c, c2;
-    int n;
-    Vec2A t, p, q;
+    LayoutColor countColor, iconColor;
+    int count;
+    Vec2A partPos, countPos, iconPos;
     int part;
     int first = dungeonMenu->itemRow - dungeonMenu->itemCursor;
     if (dungeonMenu->itemCount != 0) {
         part = Mob_FindPart(dungeonMenu->mob->layout, "list_no_00");
         if (part == -1)
             return;
-        c = Mob_GetPartColor(dungeonMenu->mob->layout, part);
-        Mob_GetPartPos(dungeonMenu->mob->layout, part, &t);
-        p.x = t.x + 8.0f;
-        p.y = t.y - 2.0f;
+        countColor = Mob_GetPartColor(dungeonMenu->mob->layout, part);
+        Mob_GetPartPos(dungeonMenu->mob->layout, part, &partPos);
+        countPos.x = partPos.x + 8.0f;
+        countPos.y = partPos.y - 2.0f;
         part = Mob_FindPart(dungeonMenu->mob->layout, "icon");
         if (part == -1)
             return;
-        c2 = Mob_GetPartColor(dungeonMenu->mob->layout, part);
-        Mob_GetPartPos(dungeonMenu->mob->layout, part, &t);
-        q.x = t.x;
-        q.y = t.y;
+        iconColor = Mob_GetPartColor(dungeonMenu->mob->layout, part);
+        Mob_GetPartPos(dungeonMenu->mob->layout, part, &partPos);
+        iconPos.x = partPos.x;
+        iconPos.y = partPos.y;
         int layer = Mob_GetPartPriority(dungeonMenu->mob->layout, part);
-        TexRef *img1 = TexBank_GetImage(0x1340006);
-        TexRef *img2 = TexBank_GetImage(0x1340044);
+        TexRef *iconImage = TexBank_GetImage(0x1340006);
+        TexRef *countImage = TexBank_GetImage(0x1340044);
         part = Mob_FindPart(dungeonMenu->mob->layout, "list_font");
         if (part != -1) {
-            int normal = (c.rgba[3] << 24) | 0xF0F0F0;
-            int sel = (c.rgba[3] << 24) | 0x48300D;
-            int dis = (c.rgba[3] << 24) | 0x808080;
+            int normal = (countColor.rgba[3] << 24) | 0xF0F0F0;
+            int selected = (countColor.rgba[3] << 24) | 0x48300D;
+            int disabled = (countColor.rgba[3] << 24) | 0x808080;
             for (int i = 0; i < 6; i++) {
-                DrawItemListItem *item = (DrawItemListItem *)Item_GetOwnedInCategory(first + i, 1, &n);
+                DrawItemListItem *item = (DrawItemListItem *)Item_GetOwnedInCategory(first + i, 1, &count);
                 if (item) {
-                    int col = normal;
-                    float dy = (float)(21 * i);
+                    int color = normal;
+                    float rowY = (float)(21 * i);
                     if (i == dungeonMenu->itemCursor)
-                        col = sel;
+                        color = selected;
                     if (DungeonMenu_IsItemBlocked(dungeonMenu, item->a, item->b))
-                        col = dis;
-                    DungeonMenu_DrawTextAtPart(dungeonMenu, dungeonMenu->mob, 0.0f, dy, 15, part, item->name, col, 0);
-                    Number_Draw(&p, n, 1, 1, col, 1, 15);
-                    if (img1) {
-                        float sx = 1.0f, sy = 1.0f, r = 0.0f;
-                        float px = q.x + (float)img1->halfWidth;
-                        float py = q.y + (float)img1->halfHeight + dy;
-                        Gfx_DrawSprite(px, py, sx, sy, r, c2.word, 0, 0, 0x1340006, 1, layer);
+                        color = disabled;
+                    DungeonMenu_DrawTextAtPart(
+                        dungeonMenu, dungeonMenu->mob, 0.0f, rowY, 15, part, item->name, color, 0);
+                    Number_Draw(&countPos, count, 1, 1, color, 1, 15);
+                    if (iconImage) {
+                        float scaleX = 1.0f, scaleY = 1.0f, angle = 0.0f;
+                        float iconX = iconPos.x + (float)iconImage->halfWidth;
+                        float iconY = iconPos.y + (float)iconImage->halfHeight + rowY;
+                        Gfx_DrawSprite(iconX, iconY, scaleX, scaleY, angle, iconColor.word, 0, 0, 0x1340006, 1, layer);
                     }
-                    if (img2)
-                        Gfx_DrawSprite(q.x - 240.0f + 136.0f + 240.0f + 123.0f + (float)img2->halfWidth,
-                            q.y - 136.0f + 38.0f + 136.0f + -35.0f + 2.0f + (float)img2->halfHeight + dy, 1.0f, 1.0f,
-                            0.0f, col, 0, 0, 0x1340044, 1, layer);
-                    p.y += 21.0f;
+                    if (countImage)
+                        Gfx_DrawSprite(iconPos.x - 240.0f + 136.0f + 240.0f + 123.0f + (float)countImage->halfWidth,
+                            iconPos.y - 136.0f + 38.0f + 136.0f + -35.0f + 2.0f + (float)countImage->halfHeight + rowY,
+                            1.0f, 1.0f, 0.0f, color, 0, 0, 0x1340044, 1, layer);
+                    countPos.y += 21.0f;
                 }
             }
         }

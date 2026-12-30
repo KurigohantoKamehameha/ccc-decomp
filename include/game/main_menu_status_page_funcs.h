@@ -5,7 +5,7 @@
 extern "C" {
 #endif
 void *MainMenuStatusPage_Ctor(void *p);
-void MainMenuStatusPage_Enter(void *sArg);
+void MainMenuStatusPage_Enter(void *pageArg);
 void MainMenuStatusPage_Leave(void *unused);
 #ifdef __cplusplus
 }

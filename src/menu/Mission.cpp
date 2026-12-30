@@ -98,29 +98,18 @@ void Mission_Dtor(Mission *mission, int f)
 
 void Mission_LoadAssets(Mission *mission)
 {
-    AssetBuffer *assets;
-    char *request;
     if (mission->state.phase)
         return;
-    assets = &g_MissionText;
+    AssetBuffer *text = &g_MissionText;
     g_MissionText.data = 0;
-    assets->size = 0;
-
+    text->size = 0;
     int loaded = (int)LayoutRes_Load(s_interface_mission_mission_dat, 0x43E, (int)1);
-    request = ((char *)&mission->state);
-    if (loaded) {
-        if (!ResTable_Add(s_interface_mission_mission_mot_mob, 0x43E))
-            goto fail;
-        if (!TexBank_Load((char *)s_interface_mission_mission_txb, 0x272, 0))
-            goto fail;
-        goto success;
-    }
-fail:
-    Mission_SetState((ScreenState *)request, Mission_Unload_method, 0);
-    goto done;
-success:
-    Mission_SetState((ScreenState *)request, Mission_UpdateMotion_method, 0);
-done:
+    ScreenState *state = (ScreenState *)&mission->state;
+    if (!loaded || !ResTable_Add(s_interface_mission_mission_mot_mob, 0x43E) ||
+        !TexBank_Load((char *)s_interface_mission_mission_txb, 0x272, 0))
+        Mission_SetState(state, Mission_Unload_method, 0);
+    else
+        Mission_SetState(state, Mission_UpdateMotion_method, 0);
 }
 
 void Mission_UpdateMotion(Mission *menu)

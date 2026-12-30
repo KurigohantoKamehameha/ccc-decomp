@@ -9,10 +9,10 @@ extern "C" {
 extern int GameOverState_vtable;
 }
 
-int **GameOverState_Ctor(int **arg0)
+int **GameOverState_Ctor(int **state)
 {
-    *arg0 = &GameOverState_vtable;
-    return arg0;
+    *state = &GameOverState_vtable;
+    return state;
 }
 
 template <class T> struct R {
@@ -37,14 +37,14 @@ struct T {
     static void operator delete(void *p) { Heap_FreeOrFail(Heap_Get(3), p); }
 };
 
-void GameOverState_Dtor(void *tArg, int f)
+void GameOverState_Dtor(void *stateArg, int mode)
 {
-    T *t = (T *)tArg;
-    if (t) {
-        t->vt = FlowState_vtable;
-        if (f & 1) {
-            R<T> r(t);
-            Heap_FreeOrFail(Heap_Get(3), r.p);
+    T *state = (T *)stateArg;
+    if (state) {
+        state->vt = FlowState_vtable;
+        if (mode & 1) {
+            R<T> owned(state);
+            Heap_FreeOrFail(Heap_Get(3), owned.p);
         }
     }
 }
@@ -59,9 +59,9 @@ int GameOverState_Open(void)
     return 0x1;
 }
 
-int GameOverState_UpdateOpen(int a, int b, int c, int d)
+int GameOverState_UpdateOpen(int unused0, int unused1, int unused2, int unused3)
 {
-    if (GameOver_UpdateOpen(a, b, c, d))
+    if (GameOver_UpdateOpen(unused0, unused1, unused2, unused3))
         return 1;
     return 0;
 }
@@ -70,9 +70,9 @@ void GameOverState_Update(void)
 {
 }
 
-void GameOverState_Close(int a, int b, int c, int d)
+void GameOverState_Close(int unused0, int unused1, int unused2, int unused3)
 {
-    GameOver_Close(a, b, c, d);
+    GameOver_Close(unused0, unused1, unused2, unused3);
 }
 
 int GameOverState_UpdateClose(void)

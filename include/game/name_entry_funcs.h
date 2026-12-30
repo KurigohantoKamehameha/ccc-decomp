@@ -11,7 +11,7 @@ typedef struct NameScreen NameScreen;
 #ifdef __cplusplus
 extern "C" {
 #endif
-void NameEntry_CallState(const void *f, NameEntry *nameEntry);
+void NameEntry_CallState(const void *state, NameEntry *nameEntry);
 void NameEntry_Close(void);
 void NameEntry_DeleteFamilyNameChar(NameEntry *screen);
 void NameEntry_DeleteGivenNameChar(NameScreen *screen);
@@ -36,7 +36,7 @@ void NameEntry_MoveGivenNameCursorRight(NameEntry *screen);
 void NameEntry_MoveNickCursorLeft(NameEntry *entry);
 void NameEntry_MoveNickCursorRight(NameEntry *screen);
 int NameEntry_Open(void);
-void NameEntry_RestoreState(void *sArg);
+void NameEntry_RestoreState(void *stateArg);
 void NameEntry_SetDefaultNames(NameScreen *screen);
 void NameEntry_SetParam(ScreenState *state, NameRequest *v);
 void NameEntry_SetPhase(ScreenState *screenState, int x);
@@ -57,7 +57,7 @@ void NameEntry_WriteFamilyNameChar(NameEntry *entry, const char *character);
 void NameEntry_WriteGivenNameChar(NameEntry *screen, const char *ch);
 void NameEntry_WriteNickChar(NameEntry *screen, const char *ch);
 #ifdef __cplusplus
-void NameEntry_DrawTable(NameEntry *entry, bool a, void *b);
+void NameEntry_DrawTable(NameEntry *entry, bool unusedOpen, void *unusedOffset);
 bool NameEntry_HasFamilyName(NameEntry *entry);
 bool NameEntry_HasGivenName(NameEntry *entry);
 bool NameEntry_HasNick(NameEntry *entry);

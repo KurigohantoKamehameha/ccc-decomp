@@ -252,18 +252,18 @@ void OptionMenu_UpdateClose(OptionMenu *menu)
     OptionMenu_SetStageParts(menu);
 }
 
-void OptionMenu_Unload(int arg0)
+void OptionMenu_Unload(int menu)
 {
-    MenuIndicator_Release((Layout *)(arg0 + 0x7F0));
-    Layout_Release((Layout *)(void *)(arg0 + 0xB0));
-    Layout_Release((Layout *)(void *)(arg0 + 0x50));
+    MenuIndicator_Release((Layout *)(menu + 0x7F0));
+    Layout_Release((Layout *)(void *)(menu + 0xB0));
+    Layout_Release((Layout *)(void *)(menu + 0x50));
     FileRef_Free((FileRef *)&g_OptionMenuText);
     TexBank_Free(0x13B);
     ResTable_Remove(0x416);
     ResTable_Remove(0x415);
     LayoutRes_Unload(0x416);
     LayoutRes_Unload(0x415);
-    OptionMenu_SetState((ScreenState *)(arg0 + 0x85C), OptionMenu_ReleasePack_method, 0);
+    OptionMenu_SetState((ScreenState *)(menu + 0x85C), OptionMenu_ReleasePack_method, 0);
 }
 
 void OptionMenu_ReleasePack(OptionMenu *menu)
@@ -291,10 +291,10 @@ void OptionMenu_SetStageParts(OptionMenu *optionMenu)
 
 void OptionMenu_ApplyVolume(OptionMenu *optionMenu, SaveConfig *saveConfig)
 {
-    int p0 = (int)optionMenu;
-    SaveConfig *p1 = saveConfig;
-    Sound_SetBgmLevel(g_Sound, ((p1->bgmVolume & 0xFF) & 0xFF));
-    Sound_SetVoiceLevel(g_Sound, ((p1->voiceVolume & 0xFF) & 0xFF));
+    int unused = (int)optionMenu;
+    SaveConfig *config = saveConfig;
+    Sound_SetBgmLevel(g_Sound, ((config->bgmVolume & 0xFF) & 0xFF));
+    Sound_SetVoiceLevel(g_Sound, ((config->voiceVolume & 0xFF) & 0xFF));
 }
 
 void OptionMenu_UpdateOpen(OptionMenu *screen)
@@ -371,10 +371,10 @@ void OptionMenuState_Dtor(void *p, int flag)
 struct O;
 typedef void (O::*Fn)();
 
-void OptionMenu_CallState(const void *f, void *o)
+void OptionMenu_CallState(const void *state, void *menu)
 {
-    if (*((const Fn *)f))
-        (((O *)o)->**((const Fn *)f))();
+    if (*((const Fn *)state))
+        (((O *)menu)->**((const Fn *)state))();
 }
 
 void OptionMenu_SetStateRef(ScreenState *state, const ScreenStateFunc *method, bool force)
@@ -450,9 +450,10 @@ inline Pos2W Add(const Pos2W &a, const Pos2W &b)
     return r;
 }
 
-inline int Fade(int c, int k)
+inline int WithAlphaOf(int color, int alphaSource)
 {
-    return ((k >> 24) & 0xFF) << 24 | ((c >> 16) & 0xFF) << 16 | ((c >> 8) & 0xFF) << 8 | (c & 0xFF);
+    return ((alphaSource >> 24) & 0xFF) << 24 | ((color >> 16) & 0xFF) << 16 | ((color >> 8) & 0xFF) << 8 |
+           (color & 0xFF);
 }
 
 extern void OptionMenu_Update(OptionMenu *optionMenu)
@@ -504,7 +505,7 @@ extern void OptionMenu_Update(OptionMenu *optionMenu)
     for (int i = 0; i < n; i++) {
         Surface *v = &optionMenu->surfaces430[i];
         v->flags &= ~g_SurfaceHidden;
-        v->color = Fade(v->color, hc.word);
+        v->color = WithAlphaOf(v->color, hc.word);
         v->pos = h;
         h.x += 11.0f;
     }
@@ -524,7 +525,7 @@ extern void OptionMenu_Update(OptionMenu *optionMenu)
     for (int i = 0; i < n; i++) {
         Surface *v = &optionMenu->surfaces110[i];
         v->flags &= ~g_SurfaceHidden;
-        v->color = Fade(v->color, hd.word);
+        v->color = WithAlphaOf(v->color, hd.word);
         v->pos = g2;
         g2.x += 11.0f;
     }
@@ -544,13 +545,13 @@ inline void Toggle(OptionMenu *optionMenu, unsigned char &v)
     }
 }
 
-inline void Pick(OptionMenu *optionMenu, int *v, int n)
+inline void PickLeftRight(OptionMenu *optionMenu, int *value, int last)
 {
-    int r = MenuInput_SelectLeftRight(v, n, 0, 1, 1);
-    if (r == 3) {
+    int direction = MenuInput_SelectLeftRight(value, last, 0, 1, 1);
+    if (direction == 3) {
         Layout_PlayMotion(&optionMenu->layoutB0, 0, 1, 0);
         optionMenu->helpChars = 0;
-    } else if (r == 4) {
+    } else if (direction == 4) {
         Layout_PlayMotion(&optionMenu->layoutB0, 1, 1, 0);
         optionMenu->helpChars = 0;
     }
@@ -579,7 +580,7 @@ void OptionMenu_UpdateMain(OptionMenu *optionMenu)
         int prev;
         switch (optionMenu->cursor) {
         case 0:
-            Pick(optionMenu, &optionMenu->config.messageSpeed, 3);
+            PickLeftRight(optionMenu, &optionMenu->config.messageSpeed, 3);
             break;
         case 1:
             Toggle(optionMenu, optionMenu->config.voiceEnabled);
@@ -631,7 +632,7 @@ void OptionMenu_UpdateMain(OptionMenu *optionMenu)
             Toggle(optionMenu, optionMenu->config.cameraReversed);
             break;
         case 5:
-            Pick(optionMenu, &optionMenu->config.difficulty, 2);
+            PickLeftRight(optionMenu, &optionMenu->config.difficulty, 2);
             break;
         case 6:
             Toggle(optionMenu, optionMenu->config.useSavedData);
@@ -690,23 +691,23 @@ inline void SetRgb(LayoutColor &c, unsigned char r, unsigned char g, unsigned ch
     c.rgba[2] = b;
 }
 
-inline void Pc(Surface &surface, const LayoutColor &c)
+inline void SetColorOf(Surface &surface, const LayoutColor &color)
 {
-    surface.color = c.word;
+    surface.color = color.word;
 }
 
 inline void PaintA(OptionMenu *optionMenu, const LayoutColor &c)
 {
-    Pc(optionMenu->surfaces750[0], c);
+    SetColorOf(optionMenu->surfaces750[0], c);
     for (int i = 0; i < 10; i++)
-        Pc(optionMenu->surfaces430[i], c);
+        SetColorOf(optionMenu->surfaces430[i], c);
 }
 
 inline void PaintB(OptionMenu *optionMenu, const LayoutColor &c)
 {
-    Pc(optionMenu->surfaces750[1], c);
+    SetColorOf(optionMenu->surfaces750[1], c);
     for (int i = 0; i < 10; i++)
-        Pc(optionMenu->surfaces110[i], c);
+        SetColorOf(optionMenu->surfaces110[i], c);
 }
 
 inline void Dark(LayoutColor &c)
@@ -716,20 +717,20 @@ inline void Dark(LayoutColor &c)
     c.rgba[2] = 72;
 }
 
-static inline void DrawOptionHelp(OptionMenu *optionMenu, int a, int b, Pos2W &pt, Pos2W &sz)
+static inline void DrawOptionHelp(OptionMenu *optionMenu, int color, int doneColor, Pos2W &pos, Pos2W &size)
 {
     const char *text = (const char *)Chunk_Find(&optionMenu->text, optionMenu->cursor);
-    Layout_ReadPartPos((Layout *)&optionMenu->layout, s_font_00_5, pt);
-    pt.x -= 8.0f;
-    Layout_DrawWrappedText((Layout *)&optionMenu->layout, (const Vec2 *)&pt, (const Vec2 *)&sz, text, a, b,
-        optionMenu->helpChars, 0x50, -1, 0, 3);
+    Layout_ReadPartPos((Layout *)&optionMenu->layout, s_font_00_5, pos);
+    pos.x -= 8.0f;
+    Layout_DrawWrappedText((Layout *)&optionMenu->layout, (const Vec2 *)&pos, (const Vec2 *)&size, text, color,
+        doneColor, optionMenu->helpChars, 0x50, -1, 0, 3);
     int &helpChars = optionMenu->helpChars;
     helpChars++;
-    const char *nm = s_opt_help_00;
+    const char *helpPart = s_opt_help_00;
     if (optionMenu->cursor == 7)
-        Layout_ShowPartNamed(&optionMenu->layout, nm, 0);
+        Layout_ShowPartNamed(&optionMenu->layout, helpPart, 0);
     else
-        Layout_ShowPartNamed(&optionMenu->layout, nm, 1);
+        Layout_ShowPartNamed(&optionMenu->layout, helpPart, 1);
 }
 
 static inline void DrawLayoutsAndSurfaces(OptionMenu *optionMenu)
@@ -823,48 +824,48 @@ void OptionMenu_Draw(OptionMenu *optionMenu)
         DRAW_VOLUME(optionMenu->config.bgmVolume, 2, 0, g_OptionMenuSharNo0100Part, g_OptionMenuSharNo0101Part)
         DRAW_VOLUME(optionMenu->config.voiceVolume, 3, 1, g_OptionMenuSharNo0102Part, g_OptionMenuSharNo0103Part)
         {
-            Pos2W un;
-            int i = optionMenu->config.messageSpeed << 1;
-            int a = optionMenu->speedRates[0][i];
-            int b = optionMenu->speedRates[0][i + 1];
-            Pos2W pt(0.0f, 0.0f);
-            Pos2W sz(g_DefaultTextSize, g_DefaultTextSize);
-            DrawOptionHelp(optionMenu, a, b, pt, sz);
+            Pos2W unused;
+            int speedIndex = optionMenu->config.messageSpeed << 1;
+            int color = optionMenu->speedRates[0][speedIndex];
+            int doneColor = optionMenu->speedRates[0][speedIndex + 1];
+            Pos2W pos(0.0f, 0.0f);
+            Pos2W size(g_DefaultTextSize, g_DefaultTextSize);
+            DrawOptionHelp(optionMenu, color, doneColor, pos, size);
         }
     }
     if (optionMenu->cursor != 2) {
-        LayoutColor c;
-        LightenPart(optionMenu, g_OptionMenuOptCsr01Part, c);
-        PaintA(optionMenu, c);
+        LayoutColor color;
+        LightenPart(optionMenu, g_OptionMenuOptCsr01Part, color);
+        PaintA(optionMenu, color);
     }
     if (optionMenu->cursor != 3) {
-        LayoutColor c;
-        LightenPart(optionMenu, g_OptionMenuOptCsr02Part, c);
-        PaintB(optionMenu, c);
+        LayoutColor color;
+        LightenPart(optionMenu, g_OptionMenuOptCsr02Part, color);
+        PaintB(optionMenu, color);
     }
     switch (optionMenu->cursor) {
         HIGHLIGHT_ROW(0, g_OptionMenuOptCgr00Part, g_OptionMenuOptStg00Part)
         HIGHLIGHT_ROW(1, g_OptionMenuOptCgr01Part, g_OptionMenuOptStg03Part)
     case 2: {
-        LayoutColor c0, c1;
-        DarkenPart(optionMenu, g_OptionMenuOptCgr02Part, c0);
-        DarkenPart(optionMenu, g_OptionMenuOptStg01Part, c1);
-        PaintA(optionMenu, c0);
+        LayoutColor darkColor, stageColor;
+        DarkenPart(optionMenu, g_OptionMenuOptCgr02Part, darkColor);
+        DarkenPart(optionMenu, g_OptionMenuOptStg01Part, stageColor);
+        PaintA(optionMenu, darkColor);
         break;
     }
     case 3: {
-        LayoutColor c0, c1;
-        DarkenPart(optionMenu, g_OptionMenuOptCgr03Part, c0);
-        DarkenPart(optionMenu, g_OptionMenuOptStg02Part, c1);
-        PaintB(optionMenu, c0);
+        LayoutColor darkColor, stageColor;
+        DarkenPart(optionMenu, g_OptionMenuOptCgr03Part, darkColor);
+        DarkenPart(optionMenu, g_OptionMenuOptStg02Part, stageColor);
+        PaintB(optionMenu, darkColor);
         break;
     }
         HIGHLIGHT_ROW(4, g_OptionMenuOptCgr04Part, g_OptionMenuOptStg05Part)
         HIGHLIGHT_ROW(5, g_OptionMenuOptCgr05Part, g_OptionMenuOptStg06Part)
         HIGHLIGHT_ROW(6, g_OptionMenuOptCgr07Part, g_OptionMenuOptStg07Part)
     case 7: {
-        LayoutColor c0;
-        DarkenPart(optionMenu, g_OptionMenuOptCgr06Part, c0);
+        LayoutColor darkColor;
+        DarkenPart(optionMenu, g_OptionMenuOptCgr06Part, darkColor);
         break;
     }
     }

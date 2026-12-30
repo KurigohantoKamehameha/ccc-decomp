@@ -6,8 +6,8 @@ extern "C" {
 #endif
 int Font_Init(void);
 void Font_InitStatic(void);
-void Font_LoadGlyphMap(void *hArg, const char *name);
-void Font_SetCellSize(int *p, int a, int b);
+void Font_LoadGlyphMap(void *mapArg, const char *name);
+void Font_SetCellSize(int *size, int width, int height);
 #ifdef __cplusplus
 }
 #endif

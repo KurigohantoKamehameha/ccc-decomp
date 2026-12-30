@@ -70,19 +70,19 @@ int Event_Get(void)
 
 struct T;
 
-void Event_Open(int a)
+void Event_Open(int scriptOffset)
 {
     ActorMgr_DeleteStepEffects();
     FieldEffect_DeleteById(0x11F4004);
     FieldEffect_DeleteById(0x11F4005);
     if (!g_Event) {
-        struct T *r = 0;
-        struct T *p = (struct T *)Mem_New(0x1D0);
-        if (p) {
-            Event_Ctor(p, a);
-            r = p;
+        struct T *event = 0;
+        struct T *memory = (struct T *)Mem_New(0x1D0);
+        if (memory) {
+            Event_Ctor(memory, scriptOffset);
+            event = memory;
         }
-        g_Event = (Event *)r;
+        g_Event = (Event *)event;
     }
 }
 
@@ -676,17 +676,17 @@ struct O {
     int n;
 };
 
-void Event_ShowActors(int *o)
+void Event_ShowActors(int *event)
 {
     int i;
-    for (i = 0; i < ((O *)o)->n; i++) {
-        if (((O *)o)->ids[i].v >= 0) {
-            Actor *actor = Actor_FindByKind(((O *)o)->ids[i].v);
+    for (i = 0; i < ((O *)event)->n; i++) {
+        if (((O *)event)->ids[i].v >= 0) {
+            Actor *actor = Actor_FindByKind(((O *)event)->ids[i].v);
             actor->stateFlags = actor->stateFlags & ~ACTOR_STATE_DISABLED;
         }
-        ((O *)o)->ids[i] = H();
+        ((O *)event)->ids[i] = H();
     }
-    ((O *)o)->n = 0;
+    ((O *)event)->n = 0;
 }
 
 void Event_SetReplaceNextPak(Event *event)
@@ -817,26 +817,26 @@ struct CtorView {
     unsigned char skip;
 };
 
-void *Event_Ctor(void *o, int scriptOffset)
+void *Event_Ctor(void *event, int scriptOffset)
 {
     int i;
-    ((CtorView *)o)->state = 4;
-    ((CtorView *)o)->scriptOffset = 0;
-    __vec_new(((CtorView *)o)->a8, 10, 0xC, EventActorRestore_Ctor);
-    ((CtorView *)o)->restoreCount = 0;
-    ((CtorView *)o)->keepActorsVisible = 0;
-    __vec_new(((CtorView *)o)->hiddenActors, 20, 4, EventHiddenActor_Ctor);
-    ((CtorView *)o)->hiddenActorCount = 0;
-    ((CtorView *)o)->replaceNextPak = 0;
-    Script_Init((Script *)((CtorView *)o)->script);
-    ((CtorView *)o)->res = 0;
-    ((CtorView *)o)->skip = 0;
-    ((CtorView *)o)->scriptOffset = scriptOffset;
-    ((CtorView *)o)->res = new X;
+    ((CtorView *)event)->state = 4;
+    ((CtorView *)event)->scriptOffset = 0;
+    __vec_new(((CtorView *)event)->a8, 10, 0xC, EventActorRestore_Ctor);
+    ((CtorView *)event)->restoreCount = 0;
+    ((CtorView *)event)->keepActorsVisible = 0;
+    __vec_new(((CtorView *)event)->hiddenActors, 20, 4, EventHiddenActor_Ctor);
+    ((CtorView *)event)->hiddenActorCount = 0;
+    ((CtorView *)event)->replaceNextPak = 0;
+    Script_Init((Script *)((CtorView *)event)->script);
+    ((CtorView *)event)->res = 0;
+    ((CtorView *)event)->skip = 0;
+    ((CtorView *)event)->scriptOffset = scriptOffset;
+    ((CtorView *)event)->res = new X;
     for (i = 0; i < 20; i++)
-        ((CtorView *)o)->hiddenActors[i] = CtorH(-1);
-    Event_PrepareScript((Event *)((CtorView *)o));
-    return o;
+        ((CtorView *)event)->hiddenActors[i] = CtorH(-1);
+    Event_PrepareScript((Event *)((CtorView *)event));
+    return event;
 }
 
 void Event_Dtor(Event *event, int flag)
@@ -1090,63 +1090,63 @@ void Event_LoadFilesById(EventRes *eventRes, int id)
     }
 }
 
-void Event_RequestCharaPak(Event *event, int a1, unsigned char a2, int a3, unsigned char a4)
+void Event_RequestCharaPak(Event *event, int scene, unsigned char replaces, int costumeArg, unsigned char isAsync)
 {
     char buf[0x80];
-    int s4 = -1;
-    int s5 = a3;
-    int k;
-    int base;
-    if (a3 == -1) {
+    int pakId = -1;
+    int costume = costumeArg;
+    int sceneId;
+    int costumeId;
+    if (costumeArg == -1) {
         if (g_Save.servantId == CHARA_ELIZABETH_PARTNER) {
-            s5 = g_Save.chosenServantCostume;
+            costume = g_Save.chosenServantCostume;
         } else {
-            s5 = g_Save.servantCostume;
+            costume = g_Save.servantCostume;
         }
     }
-    k = a1;
-    base = s5;
-    if (k >= 6 && k < 9) {
+    sceneId = scene;
+    costumeId = costume;
+    if (sceneId >= 6 && sceneId < 9) {
         int chosenServantId = g_Save.chosenServantId;
         if (chosenServantId == 0x11) {
-            sprintf(buf, "ev_d_ner_%04d_%02d", a1, base);
-            if (a1 == 6) {
-                s4 = s5 + 0x19;
-            } else if (a1 == 7) {
-                s4 = s5 + 0x1E;
-            } else if (a1 == 8) {
-                s4 = s5 + 0x23;
+            sprintf(buf, "ev_d_ner_%04d_%02d", scene, costumeId);
+            if (scene == 6) {
+                pakId = costume + 0x19;
+            } else if (scene == 7) {
+                pakId = costume + 0x1E;
+            } else if (scene == 8) {
+                pakId = costume + 0x23;
             }
         } else if (chosenServantId == 0x12) {
-            sprintf(buf, "ev_d_emi_%04d_%02d", a1, base);
-            if (a1 == 6) {
-                s4 = s5 + 0x28;
-            } else if (a1 == 7) {
-                s4 = s5 + 0x2D;
-            } else if (a1 == 8) {
-                s4 = s5 + 0x32;
+            sprintf(buf, "ev_d_emi_%04d_%02d", scene, costumeId);
+            if (scene == 6) {
+                pakId = costume + 0x28;
+            } else if (scene == 7) {
+                pakId = costume + 0x2D;
+            } else if (scene == 8) {
+                pakId = costume + 0x32;
             }
         } else if (chosenServantId == 0x13) {
-            sprintf(buf, "ev_d_tam_%04d_%02d", a1, base);
-            if (a1 == 6) {
-                s4 = s5 + 0x37;
-            } else if (a1 == 7) {
-                s4 = s5 + 0x3C;
-            } else if (a1 == 8) {
-                s4 = s5 + 0x41;
+            sprintf(buf, "ev_d_tam_%04d_%02d", scene, costumeId);
+            if (scene == 6) {
+                pakId = costume + 0x37;
+            } else if (scene == 7) {
+                pakId = costume + 0x3C;
+            } else if (scene == 8) {
+                pakId = costume + 0x41;
             }
         } else {
-            sprintf(buf, "ev_d_gil_%04d_%02d", a1, base);
-            if (a1 == 6) {
-                s4 = s5 + 0x46;
-            } else if (a1 == 7) {
-                s4 = s5 + 0x4B;
-            } else if (a1 == 8) {
-                s4 = s5 + 0x50;
+            sprintf(buf, "ev_d_gil_%04d_%02d", scene, costumeId);
+            if (scene == 6) {
+                pakId = costume + 0x46;
+            } else if (scene == 7) {
+                pakId = costume + 0x4B;
+            } else if (scene == 8) {
+                pakId = costume + 0x50;
             }
         }
-        if (EventRes_HasPakId(event->res, s4) == 0) {
-            EventRes_RequestPak(event->res, buf, s4, a2, a4);
+        if (EventRes_HasPakId(event->res, pakId) == 0) {
+            EventRes_RequestPak(event->res, buf, pakId, replaces, isAsync);
             event->state = 1;
         }
     }
@@ -1170,8 +1170,8 @@ struct Q {
 void Event_RestoreActors(Event *event)
 {
     for (int i = 0; i < ((Q *)event)->n; i++) {
-        int who = ((Q *)event)->e[i].who;
-        int lv = ((Q *)event)->e[i].lv;
+        int costume = ((Q *)event)->e[i].who;
+        int variant = ((Q *)event)->e[i].lv;
         Actor *actor = Actor_FindById(((Q *)event)->e[i].id);
         if (actor) {
             Vec3WA pos, rot;
@@ -1188,34 +1188,35 @@ void Event_RestoreActors(Event *event)
             Vec3WA *rotation = (Vec3WA *)Actor_GetRotation(actor);
             if (rotation)
                 rot = *rotation;
-            bool b = actor->async;
-            int x = -1;
-            char *w = 0;
+            bool isAsync = actor->async;
+            int slot = -1;
+            char *params = 0;
             Chara_ReleaseResources(actor, 1);
-            int h = (int)CharaData_Find(id);
-            if (h)
-                CharaData_Free((CharacterData *)h);
+            int data = (int)CharaData_Find(id);
+            if (data)
+                CharaData_Free((CharacterData *)data);
             if (kind == 0) {
-                w = ((char *)&g_Save.masterId);
-                Var_Set(VAR_PLAYER_OUTFIT, who);
-                x = 0;
+                params = ((char *)&g_Save.masterId);
+                Var_Set(VAR_PLAYER_OUTFIT, costume);
+                slot = 0;
             } else if (kind == 1) {
-                w = ((char *)&g_Save.servantParam);
-                Var_Set(VAR_SERVANT_COSTUME, who);
-                x = 1;
+                params = ((char *)&g_Save.servantParam);
+                Var_Set(VAR_SERVANT_COSTUME, costume);
+                slot = 1;
             } else if (kind == 2)
-                x = 2;
+                slot = 2;
             else if (kind == 3)
-                x = 3;
+                slot = 3;
             else if (kind >= 4)
-                x = 4;
-            if (lv < 1)
-                lv = 1;
-            else if (lv >= 5)
-                lv = 4;
-            bool g = CharaPack_GetAltData(id);
+                slot = 4;
+            if (variant < 1)
+                variant = 1;
+            else if (variant >= 5)
+                variant = 4;
+            bool hasAltData = CharaPack_GetAltData(id);
             CharaPack_ResetBySecondaryId(id);
-            CharaPack_Spawn(group, kind, id, x, linkId, index, 1, (int)w, level, 0, who, lv, -1, 0, 0, g, 0, 0, b);
+            CharaPack_Spawn(group, kind, id, slot, linkId, index, 1, (int)params, level, 0, costume, variant, -1, 0, 0,
+                hasAltData, 0, 0, isAsync);
             actor = Actor_FindById(((Q *)event)->e[i].id);
             if (actor) {
                 actor->scriptEntry = scriptEntry;
@@ -1227,8 +1228,8 @@ void Event_RestoreActors(Event *event)
         } else {
             CharaPackInfo *info = (CharaPackInfo *)CharaPack_FindByCharaId(((Q *)event)->e[i].id);
             if (info) {
-                info->costume = who;
-                info->variant = lv;
+                info->costume = costume;
+                info->variant = variant;
                 CharaPack_Release2ByCharaId(((Q *)event)->e[i].id);
             }
         }

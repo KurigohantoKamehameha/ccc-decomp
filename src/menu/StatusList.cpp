@@ -41,10 +41,10 @@ void StatusList_Destroy(void)
     g_StatusPool = 0;
 }
 
-void StatusList_Remove(int p0)
+void StatusList_Remove(int status)
 {
-    DList_Remove((DListNode *)(p0 + 20));
-    FixedPool_Return((char *)g_StatusPool, (FileTask *)p0);
+    DList_Remove((DListNode *)(status + 20));
+    FixedPool_Return((char *)g_StatusPool, (FileTask *)status);
 }
 
 void StatusList_RemoveByKey(int kind)

@@ -9,7 +9,7 @@ typedef struct DayEnd DayEnd;
 #ifdef __cplusplus
 extern "C" {
 #endif
-void DayEnd_CallState(const void *f, DayEnd *dayEnd);
+void DayEnd_CallState(const void *state, DayEnd *dayEnd);
 DayEnd *DayEnd_Ctor(DayEnd *dayEnd);
 void DayEnd_Detach(void);
 void DayEnd_Draw(DayEnd *dayEnd);

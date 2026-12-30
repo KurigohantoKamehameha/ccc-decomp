@@ -183,10 +183,10 @@ void SkillIcon_StaticInit(void)
 struct O;
 typedef void (O::*Fn)();
 
-void SkillIcon_CallState(const void *f, void *o)
+void SkillIcon_CallState(const void *state, void *icon)
 {
-    if (*((const Fn *)f))
-        (((O *)o)->**((const Fn *)f))();
+    if (*((const Fn *)state))
+        (((O *)icon)->**((const Fn *)state))();
 }
 
 void SkillIcon_SetStateRef(ScreenState *state, const ScreenStateFunc *method, bool force)

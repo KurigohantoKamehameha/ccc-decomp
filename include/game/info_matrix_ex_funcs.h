@@ -14,7 +14,7 @@ int InfoMatrixEx_HasAvailableGroup(MenuGroups *groups, int id, int index);
 int InfoMatrixEx_SelectAvailableGroup(MenuGroups *groups, int id, int index);
 void InfoMatrixEx_SetCharacterImage(InfoMatrix *matrix, int image);
 void InfoMatrixEx_UpdateIcons(InfoMatrix *menu);
-void InfoMatrixEx_UpdateSurface(InfoMatrix *matrix, void *arg1);
+void InfoMatrixEx_UpdateSurface(InfoMatrix *matrix, void *chara);
 #ifdef __cplusplus
 bool InfoMatrixEx_IsMotionStop(InfoMatrix *matrix, int step);
 }

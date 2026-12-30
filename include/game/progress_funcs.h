@@ -30,7 +30,7 @@ void Progress_Update(Progress *progress);
 void Progress_UpdateMain(Progress *menu);
 #ifdef __cplusplus
 bool Progress_IsState(ScreenState *state, ScreenStateFunc method);
-bool Progress_Open(int a);
+bool Progress_Open(int kind);
 void Progress_SetState(ScreenState *state, ScreenStateFunc method, bool force);
 void Progress_SetStateRef(ScreenState *state, const ScreenStateFunc *method, bool force);
 bool Progress_StateRefEquals(const ScreenState *state, const ScreenStateFunc *method);

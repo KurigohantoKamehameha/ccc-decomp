@@ -37,19 +37,19 @@ inline void SetColor(Surface *surface, int color)
     surface->color = color;
 }
 
-inline void Rgb4(LayoutColor &color, int r, int g, int b)
+inline void SetRgbBytes(LayoutColor &color, int r, int g, int b)
 {
     color.r = r;
     color.g = g;
     color.b = b;
 }
 
-inline void Rgb(LayoutColor &color, unsigned int v)
+inline void SetRgb(LayoutColor &color, unsigned int rgb)
 {
-    Rgb4(color, v & 0xFF, (v >> 8) & 0xFF, (v >> 16) & 0xFF);
+    SetRgbBytes(color, rgb & 0xFF, (rgb >> 8) & 0xFF, (rgb >> 16) & 0xFF);
 }
 
-inline bool Tab(const EquipMenuParams &a, int k)
+inline bool IsSlotSelected(const EquipMenuParams &a, int k)
 {
     return a.slot == k;
 }
@@ -87,51 +87,51 @@ static inline void DrawEquippedName(EquipMenu *menu, Pos2 &pos, const LayoutColo
     }
 }
 
-static inline void DrawSlotNames(EquipMenu *menu, const EquipMenuParams &d, Pos2 &off)
+static inline void DrawSlotNames(EquipMenu *menu, const EquipMenuParams &params, Pos2 &offset)
 {
     bool on = false;
     int motion = menu->layout.motion;
     if (motion == 5 || motion == 6 || motion == 7)
         on = true;
     EquipEntry *slot0 = (EquipEntry *)Equip_GetSlot0();
-    const char *n0 = g_EquipEmptyText;
+    const char *name0 = g_EquipEmptyText;
     if (slot0)
-        n0 = ((char *)&slot0->param.name);
-    Layout_DrawTextNamed(&menu->layout, g_EquipMenuFont01Part, &g_LayoutTextScale, n0, (const Vec2 *)&off, 0, 3,
-        0xFF4C4C06, on ? Tab(d, 0) : false);
+        name0 = ((char *)&slot0->param.name);
+    Layout_DrawTextNamed(&menu->layout, g_EquipMenuFont01Part, &g_LayoutTextScale, name0, (const Vec2 *)&offset, 0, 3,
+        0xFF4C4C06, on ? IsSlotSelected(params, 0) : false);
     EquipEntry *slot1 = (EquipEntry *)Equip_GetSlot1();
-    const char *n1 = g_EquipEmptyText;
+    const char *name1 = g_EquipEmptyText;
     if (slot1)
-        n1 = ((char *)&slot1->param.name);
-    Layout_DrawTextNamed(&menu->layout, g_EquipMenuFont02Part, &g_LayoutTextScale, n1, (const Vec2 *)&off, 0, 3,
-        0xFF4C4C06, on ? Tab(d, 1) : false);
-    if (d.slot == 0)
+        name1 = ((char *)&slot1->param.name);
+    Layout_DrawTextNamed(&menu->layout, g_EquipMenuFont02Part, &g_LayoutTextScale, name1, (const Vec2 *)&offset, 0, 3,
+        0xFF4C4C06, on ? IsSlotSelected(params, 1) : false);
+    if (params.slot == 0)
         EquipMenu_DrawDetail(menu, (EquipParam *)slot0);
-    else if (d.slot == 1)
+    else if (params.slot == 1)
         EquipMenu_DrawDetail(menu, (EquipParam *)slot1);
 }
 
 static inline void DrawMpPreview(
-    EquipMenu *menu, EquipEntry *cur, const EquipMenuParams &d, const int &hp, Pos2 &pos, LayoutColor &color)
+    EquipMenu *menu, EquipEntry *entry, const EquipMenuParams &params, const int &maxMp, Pos2 &pos, LayoutColor &color)
 {
-    EquipMenu_DrawNumber(menu, (const Vec2 *)&pos, hp, color.word);
-    int v = 0;
-    if (cur) {
-        if (d.slot == 0)
-            v = Equip_GetBoostedMpSlot0(cur);
+    EquipMenu_DrawNumber(menu, (const Vec2 *)&pos, maxMp, color.word);
+    int newMp = 0;
+    if (entry) {
+        if (params.slot == 0)
+            newMp = Equip_GetBoostedMpSlot0(entry);
         else
-            v = Equip_GetBoostedMpSlot1(cur);
+            newMp = Equip_GetBoostedMpSlot1(entry);
     }
     Layout_ReadPartPos(&menu->layout, g_EquipMenuSharNo0601Part, pos);
     pos.x -= 12.0f;
     color = Layout_GetPartColorNamed(&menu->layout, g_EquipMenuSharNo0601Part);
-    if (!Equip_IsEquipped(cur)) {
-        if (v < hp)
-            Rgb(color, g_StatUpColor.word);
-        else if (hp < v)
-            Rgb(color, g_StatDownColor.word);
+    if (!Equip_IsEquipped(entry)) {
+        if (newMp < maxMp)
+            SetRgb(color, g_StatUpColor.word);
+        else if (maxMp < newMp)
+            SetRgb(color, g_StatDownColor.word);
     }
-    EquipMenu_DrawNumber(menu, (const Vec2 *)&pos, v, color.word);
+    EquipMenu_DrawNumber(menu, (const Vec2 *)&pos, newMp, color.word);
 }
 
 static inline void DrawIconsAndDialog(EquipMenu *menu)
@@ -153,16 +153,16 @@ static inline void DrawIconsAndDialog(EquipMenu *menu)
     PopupDialog_Draw(&menu->dialog);
 }
 
-static inline void PlaceListRow(
-    EquipMenu *menu, Pos2 &p0, Pos2 &p1, const Pos2 &p3, const LayoutColor &color, const int &i, const unsigned int &c)
+static inline void PlaceListRow(EquipMenu *menu, Pos2 &namePos, Pos2 &markPos, const Pos2 &iconPos,
+    const LayoutColor &color, const int &i, const unsigned int &textColor)
 {
-    p0.y += 21.0f;
+    namePos.y += 21.0f;
     menu->countMarks[i].Show();
-    *(Pos2 *)&menu->countMarks[i].pos = p1;
-    SetColor(&menu->countMarks[i], c);
-    p1.y += 21.0f;
-    *(Pos2 *)&menu->listIcons[i + 1].pos = p3;
-    *(Pos2 *)&menu->listEquippedMarks[i + 1].pos = p3;
+    *(Pos2 *)&menu->countMarks[i].pos = markPos;
+    SetColor(&menu->countMarks[i], textColor);
+    markPos.y += 21.0f;
+    *(Pos2 *)&menu->listIcons[i + 1].pos = iconPos;
+    *(Pos2 *)&menu->listEquippedMarks[i + 1].pos = iconPos;
     SetColor(&menu->listIcons[i + 1], color.word);
     SetColor(&menu->listEquippedMarks[i + 1], color.word);
     menu->listIcons[i + 1].Show();
@@ -181,82 +181,84 @@ static inline void HideListRows(EquipMenu *menu)
 void EquipMenu_Draw(EquipMenu *menu)
 {
     if (EquipMenu_IsState(&menu->state, EquipMenu_UpdateMain_method)) {
-        EquipEntry *cur = 0;
+        EquipEntry *selected = 0;
         Pos2 pos(0.0f, 0.0f);
         Layout_ReadPartPos(&menu->layout, g_EquipMenuFont00Part, pos);
         pos.x -= 8.0f;
-        LayoutColor col = Layout_GetPartColorNamed(&menu->layout, g_EquipMenuFont00Part);
+        LayoutColor color = Layout_GetPartColorNamed(&menu->layout, g_EquipMenuFont00Part);
         menu->listIcons[0].Hide();
         menu->listEquippedMarks[0].Hide();
-        Pos2 ip(0.0f, 0.0f);
-        Layout_ReadPartPos(&menu->layout, g_EquipMenuEquioIcon00Part, ip);
-        LayoutColor ic = Layout_GetPartColorNamed(&menu->layout, g_EquipMenuEquioIcon00Part);
-        *(Pos2 *)&menu->listIcons[0].pos = ip;
-        *(Pos2 *)&menu->listEquippedMarks[0].pos = ip;
-        SetColor(&menu->listIcons[0], ic.word);
-        SetColor(&menu->listEquippedMarks[0], ic.word);
-        EquipMenuParams a = menu->params;
-        DrawEquippedName(menu, pos, col, a);
-        EquipMenuParams b = menu->params;
+        Pos2 iconPos(0.0f, 0.0f);
+        Layout_ReadPartPos(&menu->layout, g_EquipMenuEquioIcon00Part, iconPos);
+        LayoutColor iconColor = Layout_GetPartColorNamed(&menu->layout, g_EquipMenuEquioIcon00Part);
+        *(Pos2 *)&menu->listIcons[0].pos = iconPos;
+        *(Pos2 *)&menu->listEquippedMarks[0].pos = iconPos;
+        SetColor(&menu->listIcons[0], iconColor.word);
+        SetColor(&menu->listEquippedMarks[0], iconColor.word);
+        EquipMenuParams slotParams = menu->params;
+        DrawEquippedName(menu, pos, color, slotParams);
+        EquipMenuParams listParams = menu->params;
         HideListRows(menu);
-        Pos2 p0(0.0f, 0.0f);
-        Layout_ReadPartPos(&menu->layout, g_EquipMenuFont03Part, p0);
-        p0.x -= 8.0f;
-        LayoutColor c0 = Layout_GetPartColorNamed(&menu->layout, g_EquipMenuFont03Part);
-        Pos2 p1(0.0f, 0.0f);
-        Layout_ReadPartPos(&menu->layout, g_EquipMenuSharX00Part2, p1);
-        Pos2 p2(0.0f, 0.0f);
-        Layout_ReadPartPos(&menu->layout, g_EquipMenuSharNo0100Part, p2);
-        p2.x += g_SmallDigitWidth;
-        p2.y -= 2.0f;
-        LayoutColor c2 = Layout_GetPartColorNamed(&menu->layout, g_EquipMenuSharNo0100Part);
+        Pos2 namePos(0.0f, 0.0f);
+        Layout_ReadPartPos(&menu->layout, g_EquipMenuFont03Part, namePos);
+        namePos.x -= 8.0f;
+        LayoutColor nameColor = Layout_GetPartColorNamed(&menu->layout, g_EquipMenuFont03Part);
+        Pos2 markPos(0.0f, 0.0f);
+        Layout_ReadPartPos(&menu->layout, g_EquipMenuSharX00Part2, markPos);
+        Pos2 countPos(0.0f, 0.0f);
+        Layout_ReadPartPos(&menu->layout, g_EquipMenuSharNo0100Part, countPos);
+        countPos.x += g_SmallDigitWidth;
+        countPos.y -= 2.0f;
+        LayoutColor countColor = Layout_GetPartColorNamed(&menu->layout, g_EquipMenuSharNo0100Part);
         EquipEntry items[5];
-        int n = Equip_ListOwned(items, 5, b.scroll);
-        if (n <= 0) {
-            Layout_DrawText(&menu->layout, (const Vec2 *)&p0, &g_LayoutTextScale, "-NO DATA-", c0.word, 0, 3);
+        int count = Equip_ListOwned(items, 5, listParams.scroll);
+        if (count <= 0) {
+            Layout_DrawText(
+                &menu->layout, (const Vec2 *)&namePos, &g_LayoutTextScale, "-NO DATA-", nameColor.word, 0, 3);
         } else {
-            Pos2 p3(0.0f, 0.0f);
-            Layout_ReadPartPos(&menu->layout, g_EquipMenuEquipIcon03Part, p3);
-            LayoutColor c3 = Layout_GetPartColorNamed(&menu->layout, g_EquipMenuEquipIcon03Part);
-            for (int i = 0; i < n && i < 5; i++) {
-                unsigned int c = c0.word;
-                if (i == b.row)
-                    c = ((c0.a << 24) | 0x4C4C06);
-                Layout_DrawText(&menu->layout, (const Vec2 *)&p0, &g_LayoutTextScale, items[i].param.name, c, 0, 3);
-                PlaceListRow(menu, p0, p1, p3, c3, i, c);
+            Pos2 rowIconPos(0.0f, 0.0f);
+            Layout_ReadPartPos(&menu->layout, g_EquipMenuEquipIcon03Part, rowIconPos);
+            LayoutColor rowIconColor = Layout_GetPartColorNamed(&menu->layout, g_EquipMenuEquipIcon03Part);
+            for (int i = 0; i < count && i < 5; i++) {
+                unsigned int textColor = nameColor.word;
+                if (i == listParams.row)
+                    textColor = ((nameColor.a << 24) | 0x4C4C06);
+                Layout_DrawText(
+                    &menu->layout, (const Vec2 *)&namePos, &g_LayoutTextScale, items[i].param.name, textColor, 0, 3);
+                PlaceListRow(menu, namePos, markPos, rowIconPos, rowIconColor, i, textColor);
                 if (!Equip_IsNotEquipped(&items[i]))
                     menu->listEquippedMarks[i + 1].Show();
-                p3.y += 21.0f;
-                int num = items[i].count;
-                unsigned int k = c2.word;
-                if (i == b.row)
-                    k = ((c2.a << 24) | 0x4C4C06);
-                Pos2 sz;
-                Number_DrawEx(
-                    (int *)g_EquipDigitImages, (Vec2A *)(&(sz = Size9())), (Vec2A *)&p2, num, 1, 1, k, 1, 15, 0, 0);
-                p2.y += 21.0f;
+                rowIconPos.y += 21.0f;
+                int owned = items[i].count;
+                unsigned int numberColor = countColor.word;
+                if (i == listParams.row)
+                    numberColor = ((countColor.a << 24) | 0x4C4C06);
+                Pos2 digitSize;
+                Number_DrawEx((int *)g_EquipDigitImages, (Vec2A *)(&(digitSize = Size9())), (Vec2A *)&countPos, owned,
+                    1, 1, numberColor, 1, 15, 0, 0);
+                countPos.y += 21.0f;
             }
             if (EquipMenu_IsSecondListSelected(menu)) {
-                cur = &items[b.row];
-                EquipMenu_DrawDetail(menu, (EquipParam *)cur);
+                selected = &items[listParams.row];
+                EquipMenu_DrawDetail(menu, (EquipParam *)selected);
             }
         }
         if (EquipMenu_IsFirstListSelected(menu) == 1) {
-            EquipMenuParams d = menu->params;
-            Pos2 off(-8.0f, 0.0f);
-            DrawSlotNames(menu, d, off);
+            EquipMenuParams params = menu->params;
+            Pos2 nameOffset(-8.0f, 0.0f);
+            DrawSlotNames(menu, params, nameOffset);
         }
         if (EquipMenu_IsSecondListSelected(menu) == 1) {
-            EquipMenuParams d = menu->params;
-            int hp = 0;
-            Actor *act = Actor_FindByKind(ACTOR_KIND_PLAYER);
-            if (act)
-                hp = Chara_GetMaxMp(act);
+            EquipMenuParams params = menu->params;
+            int maxMp = 0;
+            Actor *player = Actor_FindByKind(ACTOR_KIND_PLAYER);
+            if (player)
+                maxMp = Chara_GetMaxMp(player);
             Pos2 q(0.0f, 0.0f);
             Layout_ReadPartPos(&menu->layout, g_EquipMenuSharNo0600Part, q);
             q.x -= 12.0f;
-            LayoutColor c = Layout_GetPartColorNamed(&menu->layout, g_EquipMenuSharNo0600Part);
-            DrawMpPreview(menu, cur, d, hp, q, c);
+            LayoutColor textColor = Layout_GetPartColorNamed(&menu->layout, g_EquipMenuSharNo0600Part);
+            DrawMpPreview(menu, selected, params, maxMp, q, textColor);
         }
     }
     Layout_Draw(&menu->layout);
@@ -264,14 +266,14 @@ void EquipMenu_Draw(EquipMenu *menu)
         const char *name = g_EquipMenuSharCsr00Part;
         if (!EquipMenu_IsSecondListSelected(menu))
             name = g_EquipMenuCsl01Part;
-        Pos2 r(0.0f, 0.0f);
-        Layout_ReadPartPos(&menu->layout, name, r);
-        LayoutColor rc = Layout_GetPartColorNamed(&menu->layout, name);
-        *(Pos2 *)&menu->indicator.pos = r;
-        SetAllPartAlpha(&menu->indicator, rc);
+        Pos2 cursorPos(0.0f, 0.0f);
+        Layout_ReadPartPos(&menu->layout, name, cursorPos);
+        LayoutColor cursorColor = Layout_GetPartColorNamed(&menu->layout, name);
+        *(Pos2 *)&menu->indicator.pos = cursorPos;
+        SetAllPartAlpha(&menu->indicator, cursorColor);
         MenuIndicator_Draw(&menu->indicator);
-        LayoutColor bc = Layout_GetPartColorNamed(&menu->layout, g_EquipMenuScrollbarPart);
-        ScrollBar_SetAlphaFromColor(&menu->scrollBar, bc.word);
+        LayoutColor barColor = Layout_GetPartColorNamed(&menu->layout, g_EquipMenuScrollbarPart);
+        ScrollBar_SetAlphaFromColor(&menu->scrollBar, barColor.word);
         ScrollBar_Draw(&menu->scrollBar);
     }
     DrawIconsAndDialog(menu);

@@ -8,11 +8,11 @@ extern "C" {
 #endif
 int Choice_ClearBg(void);
 void Choice_Close(void);
-void Choice_Commit(int p0);
+void Choice_Commit(int row);
 Choice *Choice_Ctor(Choice *choice);
-void Choice_Draw(Choice *s, int i);
+void Choice_Draw(Choice *s, int row);
 void Choice_DrawAll(Choice *choice, int unused, int unused2, int unused3);
-void Choice_DrawTask(int a, int b, int c, int d);
+void Choice_DrawTask(int choice, int x, int y, int alpha);
 void Choice_Dtor(Choice *t, int f);
 int Choice_IsActive(void);
 int Choice_IsDone(void);

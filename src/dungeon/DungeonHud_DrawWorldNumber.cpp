@@ -19,88 +19,89 @@ struct Save {
 extern Save g_Save;
 #define Mix(a, c) ((a) << 24 | ((c) >> 16 & 0xFF) << 16 | ((c) >> 8 & 0xFF) << 8 | ((c) & 0xFF))
 
-void DungeonHud_DrawWorldNumber(int a, Vec3WA *pos, int c, int d, int e, int f, int num, int alpha, float range)
+void DungeonHud_DrawWorldNumber(
+    int unusedHud, Vec3WA *pos, int unused1, int unused2, int unused3, int unused4, int level, int alpha, float range)
 {
-    Vec3WA tmp, p, v;
+    Vec3WA turned, screenPos, offset;
     int back[3];
     int fore[3];
     char buf[4];
-    int dig[10];
-    Vec3WA scr;
+    int digitImages[10];
+    Vec3WA projected;
     Vec4A out, in;
     back[0] = 0xFF2D00E9;
     back[1] = 0xFF00E1E9;
     back[2] = 0xFFE9A000;
-    Camera *cam = &g_Camera->camera;
+    Camera *camera = &g_Camera->camera;
     fore[0] = 0xFF3E008B;
     fore[1] = 0xFF004659;
     fore[2] = 0xFF3E008B;
-    Vec4A *view = (Vec4A *)Camera_GetView(cam);
+    Vec4A *view = (Vec4A *)Camera_GetView(camera);
     in.x = pos->x;
     in.y = pos->y;
     in.z = pos->z;
     in.w = 1.0f;
     Vfpu_Mat4TransformVec4(&out, view, &in);
     if (out.w != 0.0f) {
-        scr.x = out.x / out.w;
-        scr.y = out.y / out.w;
-        scr.z = out.z / out.w;
+        projected.x = out.x / out.w;
+        projected.y = out.y / out.w;
+        projected.z = out.z / out.w;
     } else {
-        scr.x = out.x;
-        scr.y = out.y;
-        scr.z = out.z;
+        projected.x = out.x;
+        projected.y = out.y;
+        projected.z = out.z;
     }
-    range -= scr.z;
+    range -= projected.z;
     if (range < 0.0f)
         return;
-    int diff = num - g_Save.level;
-    int lv = 0;
-    if (diff < 4)
-        lv = diff < -1 ? 2 : 1;
-    v.x = 0.35f;
-    v.y = 0.0f;
-    v.z = 0.0f;
-    Vec3_RotateY((Vec3 *)&tmp, (Vec3 *)&v, -Camera_GetYaw(cam));
-    v = tmp;
-    p.x = pos->x + v.x;
-    p.y = pos->y + 1.7f;
-    p.z = pos->z + v.z;
-    Camera_Project(cam, (Vec3 *)&p, (Vec3 *)&p);
+    int lead = level - g_Save.level;
+    int danger = 0;
+    if (lead < 4)
+        danger = lead < -1 ? 2 : 1;
+    offset.x = 0.35f;
+    offset.y = 0.0f;
+    offset.z = 0.0f;
+    Vec3_RotateY((Vec3 *)&turned, (Vec3 *)&offset, -Camera_GetYaw(camera));
+    offset = turned;
+    screenPos.x = pos->x + offset.x;
+    screenPos.y = pos->y + 1.7f;
+    screenPos.z = pos->z + offset.z;
+    Camera_Project(camera, (Vec3 *)&screenPos, (Vec3 *)&screenPos);
     TexRef *texture = TexBank_GetImage(0x19006F);
     if (texture) {
-        float x = p.x + texture->halfWidth;
-        float y = p.y + texture->halfHeight;
-        Gfx_DrawSprite(x, y, 1.0f, 1.0f, 0.0f, Mix(alpha, back[lv]), 0x100, 0, 0x19006F, 0, 5);
+        float x = screenPos.x + texture->halfWidth;
+        float y = screenPos.y + texture->halfHeight;
+        Gfx_DrawSprite(x, y, 1.0f, 1.0f, 0.0f, Mix(alpha, back[danger]), 0x100, 0, 0x19006F, 0, 5);
     }
     texture = TexBank_GetImage(0x19006E);
     if (texture) {
-        float x = p.x + texture->halfWidth + 3.0f;
-        float y = p.y + texture->halfHeight + 10.0f;
-        Gfx_DrawSprite(x, y, 1.0f, 1.0f, 0.0f, Mix(alpha, fore[lv]), 0, 0, 0x19006E, 0, 5);
+        float x = screenPos.x + texture->halfWidth + 3.0f;
+        float y = screenPos.y + texture->halfHeight + 10.0f;
+        Gfx_DrawSprite(x, y, 1.0f, 1.0f, 0.0f, Mix(alpha, fore[danger]), 0, 0, 0x19006E, 0, 5);
     }
     texture = TexBank_GetImage(0x190070);
     if (texture) {
-        float x = p.x + texture->halfWidth + 10.0f;
-        float y = p.y + texture->halfHeight + 14.0f;
-        Gfx_DrawSprite(x, y, 1.0f, 1.0f, 0.0f, Mix(alpha, fore[lv]), 0, 0, 0x190070, 0, 5);
+        float x = screenPos.x + texture->halfWidth + 10.0f;
+        float y = screenPos.y + texture->halfHeight + 14.0f;
+        Gfx_DrawSprite(x, y, 1.0f, 1.0f, 0.0f, Mix(alpha, fore[danger]), 0, 0, 0x190070, 0, 5);
     }
-    dig[0] = 0x190071;
-    dig[1] = 0x190072;
-    dig[2] = 0x190073;
-    dig[3] = 0x190074;
-    dig[4] = 0x190075;
-    dig[5] = 0x190076;
-    dig[6] = 0x190077;
-    dig[7] = 0x190078;
-    dig[8] = 0x190079;
-    dig[9] = 0x19007A;
-    int n = sprintf(buf, "%d", num);
-    for (int i = 0; i < n; i++) {
-        float ox = n == 1 ? 27.0f : (float)(21 + i * 12);
-        float x = ox + p.x + 8.0f;
+    digitImages[0] = 0x190071;
+    digitImages[1] = 0x190072;
+    digitImages[2] = 0x190073;
+    digitImages[3] = 0x190074;
+    digitImages[4] = 0x190075;
+    digitImages[5] = 0x190076;
+    digitImages[6] = 0x190077;
+    digitImages[7] = 0x190078;
+    digitImages[8] = 0x190079;
+    digitImages[9] = 0x19007A;
+    int length = sprintf(buf, "%d", level);
+    for (int i = 0; i < length; i++) {
+        float digitX = length == 1 ? 27.0f : (float)(21 + i * 12);
+        float x = digitX + screenPos.x + 8.0f;
         float y = 8.0f;
-        y = y + p.y + 8.0f;
-        Gfx_DrawSprite(x, y, 1.0f, 1.0f, 0.0f, Mix(alpha, fore[lv]), 0, 0, dig[buf[i] - '0'], 0, 5);
+        y = y + screenPos.y + 8.0f;
+        Gfx_DrawSprite(x, y, 1.0f, 1.0f, 0.0f, Mix(alpha, fore[danger]), 0, 0, digitImages[buf[i] - '0'], 0, 5);
     }
 }
 }

@@ -11,7 +11,7 @@ typedef struct DungeonSelect DungeonSelect;
 extern "C" {
 #endif
 DungeonFloor *DungeonSelect_GetFloor(DungeonSelect *dungeonSelect, int index);
-void DungeonSelect_CallState(const void *f, DungeonSelect *dungeonSelect);
+void DungeonSelect_CallState(const void *state, DungeonSelect *dungeonSelect);
 void DungeonSelect_CommitSelection(DungeonSelect *dungeonSelect);
 int DungeonSelect_CountOpenFloors(DungeonSelect *dungeonSelect);
 DungeonSelect *DungeonSelect_Ctor(DungeonSelect *dungeonSelect);
@@ -22,13 +22,13 @@ void *DungeonSelect_FindNewFloor(DungeonSelect *dungeonSelect);
 int DungeonSelect_Get(void);
 int DungeonSelect_GetFloorName(DungeonSelect *dungeonSelect, int index);
 int DungeonSelect_GetMaxChapter(DungeonSelect *dungeonSelect);
-void *DungeonSelect_GetNewFloorChapter(int a);
+void *DungeonSelect_GetNewFloorChapter(int screen);
 bool DungeonSelect_IsFloorCleared(DungeonSelect *dungeonSelect, int index);
 void DungeonSelect_LoadAssets(DungeonSelect *dungeonSelect);
 void DungeonSelect_LoadPack(DungeonSelect *dungeonSelect);
 void DungeonSelect_RefreshFloors(char *o, int sel);
-void DungeonSelect_ReleasePack(int p0);
-void DungeonSelect_SetParam(void *s, const void *m);
+void DungeonSelect_ReleasePack(int screen);
+void DungeonSelect_SetParam(void *state, const void *params);
 void DungeonSelect_SetPhase(DungeonSelect *dungeonSelect, int x);
 void DungeonSelect_ShowChapterParts(DungeonSelect *dungeonSelect, int chapter);
 void DungeonSelect_Unload(DungeonSelect *dungeonSelect);

@@ -11,7 +11,7 @@ extern "C" {
 int Number_CountDigits(int a);
 void *Number_Ctor(void *p);
 void Number_Delete(void);
-void Number_Draw(void *pos, int value, int width, unsigned int align, int color, int layer, int prio);
+void Number_Draw(void *pos, int value, int width, unsigned int align, int color, int layer, int priority);
 void Number_Dtor(void *p, int flag);
 void Number_StaticInit(void);
 void Number_Trap(void);

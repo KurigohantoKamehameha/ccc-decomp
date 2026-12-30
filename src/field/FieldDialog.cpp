@@ -33,9 +33,9 @@ void FieldDialog_Destroy(void)
     }
 }
 
-int FieldDialog_Get(void)
+FieldDialog *FieldDialog_Get(void)
 {
-    return (int)g_FieldDialog;
+    return (FieldDialog *)g_FieldDialog;
 }
 
 void FieldDialog_Update(FieldDialog *fieldDialog)
@@ -58,52 +58,52 @@ void FieldDialog_Open(FieldDialog *fieldDialog, int text, int noPause, int mode)
     g_GameState.flags = (g_GameState.flags | GAME_SCREEN_OPEN);
 }
 
-void FieldDialog_OpenItem(void *dialog, int text, int noPause, int mode)
+void FieldDialog_OpenItem(FieldDialog *dialog, int text, int noPause, int mode)
 {
     int itemType;
     PopupDialog *popup;
 
-    popup = (PopupDialog *)((FieldDialog *)dialog)->popup;
+    popup = (PopupDialog *)dialog->popup;
     PopupDialog_SetNoPause(popup, noPause);
     PopupDialog_SetMode(popup, mode);
     PopupDialog_SetText(popup, (const char *)text, 0);
     itemType = Text_GetNumberVar(0);
-    ((FieldDialog *)dialog)->itemIcon = Item_GetIconImage(itemType, Text_GetNumberVar(1));
-    ((FieldDialog *)dialog)->secondIcon = -1;
+    dialog->itemIcon = Item_GetIconImage(itemType, Text_GetNumberVar(1));
+    dialog->secondIcon = -1;
     g_GameState.flags = (int)(g_GameState.flags | GAME_SCREEN_OPEN);
 }
 
-void FieldDialog_OpenMode3(int dialog, int text)
+void FieldDialog_OpenMode3(FieldDialog *dialog, int text)
 {
-    PopupDialog_SetNoPause((PopupDialog *)((FieldDialog *)dialog)->popup, 0);
-    PopupDialog_SetMode((PopupDialog *)((FieldDialog *)dialog)->popup, 0x3);
-    PopupDialog_SetText((PopupDialog *)((FieldDialog *)dialog)->popup, (const char *)text, 0);
+    PopupDialog_SetNoPause((PopupDialog *)dialog->popup, 0);
+    PopupDialog_SetMode((PopupDialog *)dialog->popup, 0x3);
+    PopupDialog_SetText((PopupDialog *)dialog->popup, (const char *)text, 0);
     g_GameState.flags = (g_GameState.flags | GAME_SCREEN_OPEN);
 }
 
-void FieldDialog_OpenMode4(int dialog, int text)
+void FieldDialog_OpenMode4(FieldDialog *dialog, int text)
 {
-    PopupDialog_SetNoPause((PopupDialog *)((FieldDialog *)dialog)->popup, 0);
-    PopupDialog_SetMode((PopupDialog *)((FieldDialog *)dialog)->popup, 0x4);
-    PopupDialog_SetText((PopupDialog *)((FieldDialog *)dialog)->popup, (const char *)text, 0);
+    PopupDialog_SetNoPause((PopupDialog *)dialog->popup, 0);
+    PopupDialog_SetMode((PopupDialog *)dialog->popup, 0x4);
+    PopupDialog_SetText((PopupDialog *)dialog->popup, (const char *)text, 0);
     g_GameState.flags = (g_GameState.flags | GAME_SCREEN_OPEN);
 }
 
-void FieldDialog_OpenMode5(int dialog, int text1, int text2)
+void FieldDialog_OpenMode5(FieldDialog *dialog, int text1, int text2)
 {
-    PopupDialog_SetNoPause((PopupDialog *)((FieldDialog *)dialog)->popup, 0);
-    PopupDialog_SetMode((PopupDialog *)((FieldDialog *)dialog)->popup, 0x5);
-    PopupDialog_SetText((PopupDialog *)((FieldDialog *)dialog)->popup, (const char *)text1, 0);
-    PopupDialog_SetText((PopupDialog *)((FieldDialog *)dialog)->popup, (const char *)text2, 0x1);
+    PopupDialog_SetNoPause((PopupDialog *)dialog->popup, 0);
+    PopupDialog_SetMode((PopupDialog *)dialog->popup, 0x5);
+    PopupDialog_SetText((PopupDialog *)dialog->popup, (const char *)text1, 0);
+    PopupDialog_SetText((PopupDialog *)dialog->popup, (const char *)text2, 0x1);
     g_GameState.flags = (g_GameState.flags | GAME_SCREEN_OPEN);
 }
 
-void FieldDialog_OpenMode6(int dialog, int text1, int text2)
+void FieldDialog_OpenMode6(FieldDialog *dialog, int text1, int text2)
 {
-    PopupDialog_SetNoPause((PopupDialog *)((FieldDialog *)dialog)->popup, 0);
-    PopupDialog_SetMode((PopupDialog *)((FieldDialog *)dialog)->popup, 0x6);
-    PopupDialog_SetText((PopupDialog *)((FieldDialog *)dialog)->popup, (const char *)text1, 0);
-    PopupDialog_SetText((PopupDialog *)((FieldDialog *)dialog)->popup, (const char *)text2, 0x1);
+    PopupDialog_SetNoPause((PopupDialog *)dialog->popup, 0);
+    PopupDialog_SetMode((PopupDialog *)dialog->popup, 0x6);
+    PopupDialog_SetText((PopupDialog *)dialog->popup, (const char *)text1, 0);
+    PopupDialog_SetText((PopupDialog *)dialog->popup, (const char *)text2, 0x1);
     g_GameState.flags = (g_GameState.flags | GAME_SCREEN_OPEN);
 }
 

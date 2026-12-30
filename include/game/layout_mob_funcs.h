@@ -10,7 +10,7 @@ typedef struct Vec4 Vec4;
 extern "C" {
 #endif
 int LayoutMob_GetPartPosNamed(Mob *mob, int name, Vec4 *out);
-void LayoutMob_SetLayer(Mob *mob, int p1);
+void LayoutMob_SetLayer(Mob *mob, int layer);
 #ifdef __cplusplus
 bool LayoutMob_ShowPart(Mob *mob, void *part, bool on);
 bool LayoutMob_ShowPartNamed(Mob *mob, int id, bool on);

@@ -8,10 +8,10 @@ typedef struct Layout Layout;
 #ifdef __cplusplus
 extern "C" {
 #endif
-int LayoutScript_GetPartPriority(int p0, int p1);
+int LayoutScript_GetPartPriority(int script, int part);
 int LayoutScript_GetPartPriorityNamed(Layout *script, int name);
-void LayoutScript_SetLayer(void *p0Arg, int p1, int unused);
-void LayoutScript_SetPartPriority(int p0, int p1, int p2);
+void LayoutScript_SetLayer(void *scriptArg, int p1, int unused);
+void LayoutScript_SetPartPriority(int script, int part, int priority);
 void LayoutScript_SetPartPriorityNamed(Layout *script, int name, int c);
 void LayoutScript_ShowPartNamed(Layout *script, int id, bool on);
 #ifdef __cplusplus

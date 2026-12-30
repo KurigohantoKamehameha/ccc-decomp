@@ -109,9 +109,9 @@ int InfoMatrixEx_GetResourceId(InfoMatrix *menu, int index)
     return image;
 }
 
-void InfoMatrixEx_UpdateSurface(InfoMatrix *matrix, void *arg1)
+void InfoMatrixEx_UpdateSurface(InfoMatrix *matrix, void *chara)
 {
-    int resourceId = InfoMatrixEx_GetResourceId(matrix, (int)arg1);
+    int resourceId = InfoMatrixEx_GetResourceId(matrix, (int)chara);
     Surface_SetResource(&matrix->matrixIcon, resourceId);
 }
 

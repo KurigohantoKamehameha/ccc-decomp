@@ -12,13 +12,13 @@ extern unsigned int g_RandomSeed;
 extern unsigned int g_RandomTwist[2];
 }
 
-int Random_Range(int a, int lo, int hi)
+int Random_Range(int unused, int low, int high)
 {
-    int base = lo;
-    int n = hi - lo;
-    Rng r;
-    int m = n + 1;
-    return base + r.Next() % m;
+    int base = low;
+    int span = high - low;
+    Rng rng;
+    int count = span + 1;
+    return base + rng.Next() % count;
 }
 
 void Random_ShuffleInts(int *values, int count)
@@ -37,10 +37,10 @@ void Random_ShuffleInts(int *values, int count)
     }
 }
 
-void Random_VecInBox(void *p0, Vec3 *pos)
+void Random_VecInBox(void *out, Vec3 *size)
 {
-    Random_VecHalf((Vec3 *)p0);
-    Vfpu_Vec3Mul((Vec3 *)p0, (const Vec3 *)p0, pos);
+    Random_VecHalf((Vec3 *)out);
+    Vfpu_Vec3Mul((Vec3 *)out, (const Vec3 *)out, size);
 }
 
 void Random_VecOnSphere(Mat4A *matrix, float x0)
@@ -50,20 +50,20 @@ void Random_VecOnSphere(Mat4A *matrix, float x0)
     Vfpu_Vec3Scale(matrix, matrix, x0);
 }
 
-void Random_VecInSphere(Vec3 *out, float *in)
+void Random_VecInSphere(Vec3 *out, float *size)
 {
-    float r = ((Pos2 *)in)->x;
-    float d = r * 2.0f;
+    float radius = ((Pos2 *)size)->x;
+    float diameter = radius * 2.0f;
     Vec3 box;
-    float r2;
-    box.z = d;
-    box.y = d;
-    box.x = d;
-    r2 = r * r;
+    float radiusSq;
+    box.z = diameter;
+    box.y = diameter;
+    box.x = diameter;
+    radiusSq = radius * radius;
     do {
         Random_VecInBox(out, &box);
-    } while (Vec3_LengthSq(out) > r2);
-    out->y = Random_Float01() * ((Pos2 *)in)->y;
+    } while (Vec3_LengthSq(out) > radiusSq);
+    out->y = Random_Float01() * ((Pos2 *)size)->y;
 }
 
 void Random_VecOnCircle(Vec3 *out, float *len)

@@ -14,16 +14,16 @@ OptionConfig *OptionConfig_Ctor(OptionConfig *config)
     return config;
 }
 
-void OptionConfig_Set(OptionConfig *config, int messageSpeed, int voiceEnabled, int bgmVolume, int voiceVolume, int p5,
-    int difficulty, int p7)
+void OptionConfig_Set(OptionConfig *config, int messageSpeed, int voiceEnabled, int bgmVolume, int voiceVolume,
+    int cameraReversed, int difficulty, int useSavedData)
 {
     config->messageSpeed = messageSpeed;
     config->voiceEnabled = (voiceEnabled != 0);
     config->bgmVolume = bgmVolume;
     config->voiceVolume = voiceVolume;
-    config->cameraReversed = (p5 != 0);
+    config->cameraReversed = (cameraReversed != 0);
     config->difficulty = difficulty;
-    config->useSavedData = (p7 != 0);
+    config->useSavedData = (useSavedData != 0);
 }
 
 SaveConfig OptionConfig_ToSaveConfig(OptionConfig *config)

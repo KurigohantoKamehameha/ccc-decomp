@@ -265,19 +265,19 @@ void EquipMenu_UpdateTab(EquipMenu *menu)
         Layout_SetPartNamed(&menu->layout, (const char *)g_EquipMenuEqpHelp02Part, 0x1320009);
 }
 
-inline void SetF28(Surface *surface, int priority)
+inline void SetPriority(Surface *surface, int priority)
 {
     surface->priority = priority;
 }
 
-inline void On(Surface *surface)
+inline void EnableSurface(Surface *surface)
 {
     surface->enabled = 1;
 }
 
-inline void Or(Surface *surface, unsigned int m)
+inline void AddFlags(Surface *surface, unsigned int flags)
 {
-    surface->flags |= m;
+    surface->flags |= flags;
 }
 
 inline void Alpha(Surface *surface, int a)
@@ -335,15 +335,15 @@ static inline void InitListRow(EquipMenu *menu, int i, Pos2 &pos)
 {
     pos.y = pos.x = 0.0f;
     (*(Pos2 *)&menu->listIcons[i].pos) = pos;
-    SetF28(&menu->listIcons[i], 14);
-    Or(&menu->listIcons[i], g_SurfaceHidden);
+    SetPriority(&menu->listIcons[i], 14);
+    AddFlags(&menu->listIcons[i], g_SurfaceHidden);
     Surface_SetResource(&menu->listIcons[i], 0x1340005);
-    On(&menu->listIcons[i]);
+    EnableSurface(&menu->listIcons[i]);
     (*(Pos2 *)&menu->listEquippedMarks[i].pos) = pos;
-    SetF28(&menu->listEquippedMarks[i], 14);
-    Or(&menu->listEquippedMarks[i], g_SurfaceHidden);
+    SetPriority(&menu->listEquippedMarks[i], 14);
+    AddFlags(&menu->listEquippedMarks[i], g_SurfaceHidden);
     Surface_SetResource(&menu->listEquippedMarks[i], 0x1340004);
-    On(&menu->listEquippedMarks[i]);
+    EnableSurface(&menu->listEquippedMarks[i]);
 }
 
 static inline void InitEquipParts(EquipMenu *menu, Pos2 &pos)
@@ -364,13 +364,13 @@ static inline void InitSlotIcon(EquipMenu *menu, int i, Pos2 &pos)
 {
     pos.y = pos.x = 0.0f;
     (*(Pos2 *)&menu->slotIcons[i].pos) = pos;
-    SetF28(&menu->slotIcons[i], 14);
+    SetPriority(&menu->slotIcons[i], 14);
     Surface_SetResource(&menu->slotIcons[i], 0x1340005);
-    On(&menu->slotIcons[i]);
+    EnableSurface(&menu->slotIcons[i]);
     (*(Pos2 *)&menu->slotEquippedMarks[i].pos) = pos;
-    SetF28(&menu->slotEquippedMarks[i], 15);
+    SetPriority(&menu->slotEquippedMarks[i], 15);
     Surface_SetResource(&menu->slotEquippedMarks[i], 0x1340004);
-    On(&menu->slotEquippedMarks[i]);
+    EnableSurface(&menu->slotEquippedMarks[i]);
 }
 
 static inline void PlaySlotMotion(EquipMenu *menu, EquipMenuParams &params)
@@ -385,20 +385,20 @@ static inline void InitCountMark(EquipMenu *menu, int i, Pos2 &pos)
 {
     pos.y = pos.x = 0.0f;
     (*(Pos2 *)&menu->countMarks[i].pos) = pos;
-    SetF28(&menu->countMarks[i], 14);
-    Or(&menu->countMarks[i], g_SurfaceHidden);
+    SetPriority(&menu->countMarks[i], 14);
+    AddFlags(&menu->countMarks[i], g_SurfaceHidden);
     Surface_SetResource(&menu->countMarks[i], 0x1340044);
-    On(&menu->countMarks[i]);
+    EnableSurface(&menu->countMarks[i]);
 }
 
 static inline void InitSkillIcon(EquipMenu *menu, int i, Pos2 &pos)
 {
     pos.y = pos.x = 0.0f;
     (*(Pos2 *)&menu->skillIcons[i].pos) = pos;
-    SetF28(&menu->skillIcons[i], 14);
+    SetPriority(&menu->skillIcons[i], 14);
     Alpha(&menu->skillIcons[i], 0);
     Surface_SetResource(&menu->skillIcons[i], 0x134000E);
-    On(&menu->skillIcons[i]);
+    EnableSurface(&menu->skillIcons[i]);
 }
 
 static inline void ShowLockedMessage(EquipMenu *menu, int id)
@@ -412,45 +412,45 @@ void EquipMenu_UpdateMain(EquipMenu *menu)
 {
     switch (menu->state.phase) {
     case 0: {
-        EquipMenuParams p = menu->params;
-        p.startScroll = menu->savedScroll;
-        p.startRow = menu->savedRow;
-        if (!p.initialized.v) {
+        EquipMenuParams params = menu->params;
+        params.startScroll = menu->savedScroll;
+        params.startRow = menu->savedRow;
+        if (!params.initialized.v) {
             Layout_Setup(&menu->layout, 0x413, 0x413, 0x132, 1, 1);
             Layout_SetFlags(&menu->layout, (unsigned int)g_PartUseKeyOffsets);
-            Pos2 v(0.0f, -2.0f);
-            InitEquipParts(menu, v);
+            Pos2 offset(0.0f, -2.0f);
+            InitEquipParts(menu, offset);
             for (int i = 0; i < 5; i++) {
-                Pos2 p0;
-                InitCountMark(menu, i, p0);
+                Pos2 noPos0;
+                InitCountMark(menu, i, noPos0);
             }
             for (int i = 0; i < 2; i++) {
-                Pos2 p1;
-                InitSlotIcon(menu, i, p1);
+                Pos2 noPos1;
+                InitSlotIcon(menu, i, noPos1);
             }
             for (int i = 0; i < 2; i++) {
                 Surface &surface = menu->effectIcons[i];
-                Pos2 p2;
-                p2.y = p2.x = 0.0f;
-                (*(Pos2 *)&surface.pos) = p2;
-                SetF28(&surface, 14);
+                Pos2 noPos2;
+                noPos2.y = noPos2.x = 0.0f;
+                (*(Pos2 *)&surface.pos) = noPos2;
+                SetPriority(&surface, 14);
                 Surface_SetResource(&menu->effectIcons[i], 0x1340000);
-                On(&menu->effectIcons[i]);
+                EnableSurface(&menu->effectIcons[i]);
             }
             for (int i = 0; i < 2; i++) {
-                Pos2 p3;
-                InitSkillIcon(menu, i, p3);
+                Pos2 noPos3;
+                InitSkillIcon(menu, i, noPos3);
             }
             for (int i = 0; i < 6; i++) {
-                Pos2 p4;
-                InitListRow(menu, i, p4);
+                Pos2 noPos4;
+                InitListRow(menu, i, noPos4);
             }
             ScrollBar_SetAdditive(&menu->scrollBar);
             EquipMenu_UpdateTab(menu);
         }
         Layout_PlayMotion(&menu->layout, 0, 1, 0);
-        p.initialized.v = true;
-        EquipMenu_SetParam(&menu->state, &p);
+        params.initialized.v = true;
+        EquipMenu_SetParam(&menu->state, &params);
         Task_SetPhase(&menu->state, 1);
         break;
     }
@@ -460,10 +460,10 @@ void EquipMenu_UpdateMain(EquipMenu *menu)
         break;
     case 2:
         if (MenuInput_IsCirclePressed(3)) {
-            EquipMenuParams p = menu->params;
-            p.scroll = 0;
-            p.row = 0;
-            EquipMenu_SetParam(&menu->state, &p);
+            EquipMenuParams params = menu->params;
+            params.scroll = 0;
+            params.row = 0;
+            EquipMenu_SetParam(&menu->state, &params);
             ListCursor_Reset(&menu->cursor);
             Task_SetPhase(&menu->state, 5);
         } else if (MenuInput_IsTrianglePressed(0)) {
@@ -476,13 +476,13 @@ void EquipMenu_UpdateMain(EquipMenu *menu)
             Se_Play(SE_CANCEL);
             Task_SetPhase(&menu->state, 3);
         } else {
-            EquipMenuParams p = menu->params;
-            int tab = p.slot;
-            if (MenuInput_SelectUpDown(&tab, 1, 0, 1) && tab != p.slot) {
-                p.slot = tab;
-                PlaySlotMotion(menu, p);
+            EquipMenuParams params = menu->params;
+            int tab = params.slot;
+            if (MenuInput_SelectUpDown(&tab, 1, 0, 1) && tab != params.slot) {
+                params.slot = tab;
+                PlaySlotMotion(menu, params);
             }
-            EquipMenu_SetParam(&menu->state, &p);
+            EquipMenu_SetParam(&menu->state, &params);
         }
         break;
     case 3:
@@ -512,8 +512,8 @@ void EquipMenu_UpdateMain(EquipMenu *menu)
         Layout_GetFrame(&menu->layout);
         if (Layout_IsMotionStopAt(&menu->layout, 5) == 1) {
             Layout_ResetParts(&menu->layout);
-            EquipMenuParams p = menu->params;
-            PlaySlotMotion(menu, p);
+            EquipMenuParams params = menu->params;
+            PlaySlotMotion(menu, params);
             Layout_SkipToEnd(&menu->layout);
             Task_SetPhase(&menu->state, 2);
         }
@@ -523,8 +523,8 @@ void EquipMenu_UpdateMain(EquipMenu *menu)
         Layout_PlayMotion(&menu->layout, 1, 1, 0);
         Task_SetPhase(&menu->state, 10);
         EquipMenu_HideIcons(menu);
-        float n = Equip_CountOwnedValid();
-        ScrollBar_SetupEx(&menu->scrollBar, 105.0f, n * 23.0f, 0xFFBA8914, n, 0xFF252117, 1, 14);
+        float count = Equip_CountOwnedValid();
+        ScrollBar_SetupEx(&menu->scrollBar, 105.0f, count * 23.0f, 0xFFBA8914, count, 0xFF252117, 1, 14);
         break;
     }
     case 10:
@@ -536,9 +536,9 @@ void EquipMenu_UpdateMain(EquipMenu *menu)
             if (MenuInput_IsCirclePressed(-1) == 1) {
                 const EquipMenuParams *args = &menu->params;
                 EquipEntry items[5];
-                int n = Equip_ListOwned(items, 5, args->scroll);
+                int count = Equip_ListOwned(items, 5, args->scroll);
                 int se = 7;
-                if (n > 0 && args->row < n) {
+                if (count > 0 && args->row < count) {
                     EquipEntry *entry = &items[args->row];
                     if (!Equip_IsEquipped(entry)) {
                         if (args->slot == 0) {
@@ -563,8 +563,8 @@ void EquipMenu_UpdateMain(EquipMenu *menu)
                 int se = 7;
                 const EquipMenuParams *args = &menu->params;
                 EquipEntry items[5];
-                int n = Equip_ListOwned(items, 5, args->scroll);
-                if (n > 0 && args->row < n) {
+                int count = Equip_ListOwned(items, 5, args->scroll);
+                if (count > 0 && args->row < count) {
                     EquipEntry *entry = &items[args->row];
                     int slot0 = Equip_GetSlot0();
                     int slot1 = Equip_GetSlot1();
@@ -636,54 +636,54 @@ inline int Id(const EquipMenuParams *equipMenuParams)
 
 void EquipMenu_DrawDetail(EquipMenu *equipMenu, EquipParam *equipParam)
 {
-    int ok = 1;
+    int hasText = 1;
     if (!equipParam)
-        ok = 0;
+        hasText = 0;
     EquipEntry slots[5];
-    int n = Equip_ListOwned(slots, 5, Id(&(&equipMenu->params)[0]));
+    int count = Equip_ListOwned(slots, 5, Id(&(&equipMenu->params)[0]));
     const char *text = (const char *)Equip_GetSkillName(equipParam);
     const char *mp = (const char *)Command_FormatBoostMp(equipParam);
-    if (n <= 0 || (!text && !mp && equipMenu->helpTab == 0))
-        ok = 0;
-    int a = -1, b = -1;
-    Equip_GetSkillIcons(equipParam, equipMenu->helpTab, (unsigned int *)&a, (unsigned int *)&b);
-    Surface_SetResource(&equipMenu->skillIcons[0], a);
-    Surface_SetResource(&equipMenu->skillIcons[1], b);
-    if (ok) {
+    if (count <= 0 || (!text && !mp && equipMenu->helpTab == 0))
+        hasText = 0;
+    int skillIcon1 = -1, skillIcon2 = -1;
+    Equip_GetSkillIcons(equipParam, equipMenu->helpTab, (unsigned int *)&skillIcon1, (unsigned int *)&skillIcon2);
+    Surface_SetResource(&equipMenu->skillIcons[0], skillIcon1);
+    Surface_SetResource(&equipMenu->skillIcons[1], skillIcon2);
+    if (hasText) {
         for (int i = 0; i < 2; i++) {
             Surface *surface = &equipMenu->effectIcons[i];
             surface->flags &= ~g_SurfaceHidden;
         }
-        int c = -1, d = -1;
-        Equip_GetEffectIcons(equipParam, equipMenu->helpTab, &c, &d);
-        Surface_SetResource(&equipMenu->effectIcons[0], c);
-        Surface_SetResource(&equipMenu->effectIcons[1], d);
+        int effectIcon1 = -1, effectIcon2 = -1;
+        Equip_GetEffectIcons(equipParam, equipMenu->helpTab, &effectIcon1, &effectIcon2);
+        Surface_SetResource(&equipMenu->effectIcons[0], effectIcon1);
+        Surface_SetResource(&equipMenu->effectIcons[1], effectIcon2);
         if (equipMenu->helpTab == 0) {
-            int e = -1, f = -1;
-            Equip_GetEffectIcons(equipParam, equipMenu->helpTab, &e, &f);
+            int mpIcon = -1, effectIcon = -1;
+            Equip_GetEffectIcons(equipParam, equipMenu->helpTab, &mpIcon, &effectIcon);
             P2 pos(-8.0f, 0.0f);
-            Texts t;
-            Equip_FormatEffectText(equipParam, (char **)&t.a, &t.b, &t.c);
+            Texts lines;
+            Equip_FormatEffectText(equipParam, (char **)&lines.a, &lines.b, &lines.c);
             Layout_DrawTextNamed(&equipMenu->layout, g_EquipMenuFont04Part, &g_LayoutTextScale, mp, (const Vec2 *)&pos,
                 16, 3, -1, false);
-            Layout_DrawTextNamed(&equipMenu->layout, g_EquipMenuFont05Part, &g_LayoutTextScale, t.a, (const Vec2 *)&pos,
-                16, 3, -1, false);
-            Surface_SetResource(&equipMenu->effectIcons[0], f);
+            Layout_DrawTextNamed(&equipMenu->layout, g_EquipMenuFont05Part, &g_LayoutTextScale, lines.a,
+                (const Vec2 *)&pos, 16, 3, -1, false);
+            Surface_SetResource(&equipMenu->effectIcons[0], effectIcon);
             pos.y = 21.0f;
-            Equip_GetSkillTexts(equipParam, &t.a, &t.b, &t.c);
+            Equip_GetSkillTexts(equipParam, &lines.a, &lines.b, &lines.c);
             Layout_DrawTextNamed(&equipMenu->layout, g_EquipMenuFont04Part, &g_LayoutTextScale, text,
                 (const Vec2 *)&pos, 16, 3, -1, false);
-            Layout_DrawTextNamed(&equipMenu->layout, g_EquipMenuFont05Part, &g_LayoutTextScale, t.a, (const Vec2 *)&pos,
-                16, 3, -1, false);
-            Surface_SetResource(&equipMenu->effectIcons[1], e);
+            Layout_DrawTextNamed(&equipMenu->layout, g_EquipMenuFont05Part, &g_LayoutTextScale, lines.a,
+                (const Vec2 *)&pos, 16, 3, -1, false);
+            Surface_SetResource(&equipMenu->effectIcons[1], mpIcon);
         } else {
             P2 pos(-8.0f, 0.0f);
-            const char *help = equipParam->help, *t2 = equipParam->help2;
+            const char *help = equipParam->help, *help2 = equipParam->help2;
             Layout_DrawTextNamed(&equipMenu->layout, g_EquipMenuFont04Part, &g_LayoutTextScale, help,
                 (const Vec2 *)&pos, 16, 3, -1, false);
             pos.y += 21.0f;
-            Layout_DrawTextNamed(&equipMenu->layout, g_EquipMenuFont04Part, &g_LayoutTextScale, t2, (const Vec2 *)&pos,
-                16, 3, -1, false);
+            Layout_DrawTextNamed(&equipMenu->layout, g_EquipMenuFont04Part, &g_LayoutTextScale, help2,
+                (const Vec2 *)&pos, 16, 3, -1, false);
         }
         if (equipMenu->helpTab == 0 && text) {
             Layout_ShowPart(&equipMenu->layout, 0x2A, true);
@@ -693,11 +693,11 @@ void EquipMenu_DrawDetail(EquipMenu *equipMenu, EquipParam *equipParam)
             pos.x -= g_LayoutTextScale.x * 0.5f;
             pos.y += g_LayoutTextScale.y * 0.75f;
             pos.Down(2.0f);
-            LayoutColor col = Layout_GetPartColorNamed(&equipMenu->layout, g_EquipMenuMpNoPart);
+            LayoutColor color = Layout_GetPartColorNamed(&equipMenu->layout, g_EquipMenuMpNoPart);
             memset(g_EquipDetailMpText, 0, 64);
             sprintf(g_EquipDetailMpText, s_fmt_02d, skillData08);
             Layout_DrawText(&equipMenu->layout, (const Vec2 *)&pos, (const Vec2 *)&g_EquipDetailTextSize,
-                g_EquipDetailMpText, col.word, 16, 3);
+                g_EquipDetailMpText, color.word, 16, 3);
         } else
             Layout_ShowPart(&equipMenu->layout, 0x2A, false);
     } else {
@@ -736,10 +736,10 @@ void EquipMenuState_Dtor(void *p, int flag)
 struct O;
 typedef void (O::*Fn)();
 
-void EquipMenu_CallState(const void *f, void *o)
+void EquipMenu_CallState(const void *state, void *menu)
 {
-    if (*((const Fn *)f))
-        (((O *)o)->**((const Fn *)f))();
+    if (*((const Fn *)state))
+        (((O *)menu)->**((const Fn *)state))();
 }
 
 void EquipMenu_SetParam(ScreenState *state, const EquipMenuParams *equipMenuParams)
@@ -795,26 +795,26 @@ inline void SetAlpha(Surface *surface, const LayoutColor &c)
         ((((int)c.word >> 24) & 0xFF) << 24) | (((v >> 16) & 0xFF) << 16) | (((v >> 8) & 0xFF) << 8) | (v & 0xFF);
 }
 
-inline void SetIf(Surface *surface, int on, const LayoutColor &c)
+inline void SetAlphaIf(Surface *surface, int shown, const LayoutColor &color)
 {
-    int v = surface->color;
-    int r = ((v >> 16) & 0xFF) << 16, g = ((v >> 8) & 0xFF) << 8, b = v & 0xFF;
-    if (on) {
-        int a = (((int)c.word >> 24) & 0xFF) << 24;
-        a |= r;
-        a |= g;
-        a |= b;
-        surface->color = a;
+    int old = surface->color;
+    int red = ((old >> 16) & 0xFF) << 16, green = ((old >> 8) & 0xFF) << 8, blue = old & 0xFF;
+    if (shown) {
+        int argb = (((int)color.word >> 24) & 0xFF) << 24;
+        argb |= red;
+        argb |= green;
+        argb |= blue;
+        surface->color = argb;
     } else {
-        int a = 0;
-        a |= r;
-        a |= g;
-        a |= b;
-        surface->color = a;
+        int argb = 0;
+        argb |= red;
+        argb |= green;
+        argb |= blue;
+        surface->color = argb;
     }
 }
 
-inline void SetB(Surface *surface, int c)
+inline void SetAlphaOf(Surface *surface, int c)
 {
     int color = surface->color;
     int a = ((c >> 24) & 0xFF) << 24;
@@ -824,68 +824,68 @@ inline void SetB(Surface *surface, int c)
     surface->color = a;
 }
 
-inline void D5(Surface *surface, int a)
+inline void SetAlphaByte(Surface *surface, int alpha)
 {
-    surface->color = ((a & 0xFF) << 24) | (((surface->color >> 16) & 0xFF) << 16) |
+    surface->color = ((alpha & 0xFF) << 24) | (((surface->color >> 16) & 0xFF) << 16) |
                      (((surface->color >> 8) & 0xFF) << 8) | (surface->color & 0xFF);
 }
 
 void EquipMenu_Update(EquipMenu *menu)
 {
     EquipMenu_CallState(&menu->state, menu);
-    EquipMenuParams *cur = &menu->params;
+    EquipMenuParams *params = &menu->params;
     EquipEntry slots[5];
     if (!EquipMenu_IsSecondListSelected(menu)) {
-        Pos2 p(0.0f, cur->slot * 23.0f);
-        Layout_SetPartOffsetNamed(&menu->layout, g_EquipMenuShar32x3210Part, (const Vec2 *)&p);
-        Layout_SetPartOffsetNamed(&menu->layout, g_EquipMenuCsl01Part, (const Vec2 *)&p);
+        Pos2 pos(0.0f, params->slot * 23.0f);
+        Layout_SetPartOffsetNamed(&menu->layout, g_EquipMenuShar32x3210Part, (const Vec2 *)&pos);
+        Layout_SetPartOffsetNamed(&menu->layout, g_EquipMenuCsl01Part, (const Vec2 *)&pos);
     } else {
-        Pos2 p(0.0f, (float)cur->row * 21.0f);
-        Layout_SetPartOffsetNamed(&menu->layout, g_EquipMenuShar32x3203Part, (const Vec2 *)&p);
-        Layout_SetPartOffsetNamed(&menu->layout, g_EquipMenuSharCsr00Part, (const Vec2 *)&p);
+        Pos2 pos(0.0f, (float)params->row * 21.0f);
+        Layout_SetPartOffsetNamed(&menu->layout, g_EquipMenuShar32x3203Part, (const Vec2 *)&pos);
+        Layout_SetPartOffsetNamed(&menu->layout, g_EquipMenuSharCsr00Part, (const Vec2 *)&pos);
     }
     Layout_Update(&menu->layout);
     MenuIndicator_Update(&menu->indicator);
     PopupDialog_Update((SvtSelect *)&menu->dialog);
-    Equip_ListOwned(slots, 5, cur->scroll);
+    Equip_ListOwned(slots, 5, params->scroll);
     {
-        Pos2 p(0.0f, 0.0f);
-        Layout_ReadPartPos(&menu->layout, g_EquipMenuEquipIcon01Part, p);
-        (*(Pos2 *)&menu->countMarks[5].pos) = p;
-        (*(Pos2 *)&menu->countMarks[7].pos) = p;
+        Pos2 pos(0.0f, 0.0f);
+        Layout_ReadPartPos(&menu->layout, g_EquipMenuEquipIcon01Part, pos);
+        (*(Pos2 *)&menu->countMarks[5].pos) = pos;
+        (*(Pos2 *)&menu->countMarks[7].pos) = pos;
         LayoutColor color = Layout_GetPartColorNamed(&menu->layout, g_EquipMenuEquipIcon01Part);
         SetAlpha(&menu->countMarks[5], color);
-        SetIf(&menu->countMarks[7], Equip_GetSlot0(), color);
+        SetAlphaIf(&menu->countMarks[7], Equip_GetSlot0(), color);
     }
     {
-        Pos2 p(0.0f, 0.0f);
-        Layout_ReadPartPos(&menu->layout, g_EquipMenuEquipIcon02Part, p);
-        (*(Pos2 *)&menu->countMarks[6].pos) = p;
-        (*(Pos2 *)&menu->countMarks[8].pos) = p;
+        Pos2 pos(0.0f, 0.0f);
+        Layout_ReadPartPos(&menu->layout, g_EquipMenuEquipIcon02Part, pos);
+        (*(Pos2 *)&menu->countMarks[6].pos) = pos;
+        (*(Pos2 *)&menu->countMarks[8].pos) = pos;
         LayoutColor color = Layout_GetPartColorNamed(&menu->layout, g_EquipMenuEquipIcon02Part);
         SetAlpha(&menu->countMarks[6], color);
-        SetIf(&menu->countMarks[8], Equip_GetSlot1(), color);
+        SetAlphaIf(&menu->countMarks[8], Equip_GetSlot1(), color);
     }
     {
-        Pos2 p(0.0f, 0.0f);
-        Layout_ReadPartPos(&menu->layout, g_EquipMenuCodeIcon00Part, p);
-        (*(Pos2 *)&menu->countMarks[9].pos) = p;
+        Pos2 pos(0.0f, 0.0f);
+        Layout_ReadPartPos(&menu->layout, g_EquipMenuCodeIcon00Part, pos);
+        (*(Pos2 *)&menu->countMarks[9].pos) = pos;
         LayoutColor color = Layout_GetPartColorNamed(&menu->layout, g_EquipMenuCodeIcon00Part);
         SetAlpha(&menu->countMarks[9], color);
-        Pos2 q(p.x, p.y + 20.0f);
-        (*(Pos2 *)&menu->countMarks[10].pos) = q;
-        LayoutColor d = color;
-        SetAlpha(&menu->countMarks[10], d);
+        Pos2 nextPos(pos.x, pos.y + 20.0f);
+        (*(Pos2 *)&menu->countMarks[10].pos) = nextPos;
+        LayoutColor copied = color;
+        SetAlpha(&menu->countMarks[10], copied);
     }
     {
         LayoutColor color = Layout_GetPartColorNamed(&menu->layout, g_EquipMenuEqpColonPart);
-        SetB(&menu->countMarks[23], color.word);
-        D5(&menu->countMarks[24], (int)color.word >> 24);
-        Pos2 p(0.0f, 0.0f);
-        Layout_ReadPartPos(&menu->layout, g_EquipMenuEqpColonPart, p);
-        (*(Pos2 *)&menu->countMarks[23].pos) = p;
-        p.y += 23.0f;
-        (*(Pos2 *)&menu->countMarks[24].pos) = p;
+        SetAlphaOf(&menu->countMarks[23], color.word);
+        SetAlphaByte(&menu->countMarks[24], (int)color.word >> 24);
+        Pos2 pos(0.0f, 0.0f);
+        Layout_ReadPartPos(&menu->layout, g_EquipMenuEqpColonPart, pos);
+        (*(Pos2 *)&menu->countMarks[23].pos) = pos;
+        pos.y += 23.0f;
+        (*(Pos2 *)&menu->countMarks[24].pos) = pos;
     }
     {
         LayoutColor color = Layout_GetPartColorNamed(&menu->layout, g_EquipMenuSharX00Part);
@@ -896,9 +896,9 @@ void EquipMenu_Update(EquipMenu *menu)
         }
     }
     {
-        Pos2 p(0.0f, 0.0f);
-        Layout_ReadPartPos(&menu->layout, g_EquipMenuScrollbarPart, p);
-        ScrollBar_SetPos(&menu->scrollBar, &p);
+        Pos2 pos(0.0f, 0.0f);
+        Layout_ReadPartPos(&menu->layout, g_EquipMenuScrollbarPart, pos);
+        ScrollBar_SetPos(&menu->scrollBar, &pos);
     }
     if (menu->finished == 1)
         EquipMenu_Close();
@@ -907,12 +907,12 @@ void EquipMenu_Update(EquipMenu *menu)
 void EquipMenu_StaticInit(void)
 {
     Vec2 layoutTextScale;
-    float new_var;
+    float width;
     g_EquipText.data = 0;
     g_EquipText.size = 0;
     __record_needed_destruction(g_EquipGlobalDtorNode);
     layoutTextScale = g_LayoutTextScale;
-    new_var = layoutTextScale.x;
-    g_EquipDetailTextSize.x = new_var;
+    width = layoutTextScale.x;
+    g_EquipDetailTextSize.x = width;
     g_EquipDetailTextSize.y = layoutTextScale.y;
 }

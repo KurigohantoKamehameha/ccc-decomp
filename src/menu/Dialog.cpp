@@ -38,18 +38,12 @@ inline Obj2 *Cur()
 
 int Dialog_LoadAssets(void)
 {
-    int r0 = (int)LayoutRes_Load((const char *)&s_interface_dialog_0000_dat, 0x41E, (int)g_DialogMotionCount);
-    if (r0 == 0) {
+    if (!LayoutRes_Load((const char *)&s_interface_dialog_0000_dat, 0x41E, (int)g_DialogMotionCount))
         return 0;
-    }
-    int r1 = LayoutRes_CenterScripts(0x41E);
-    if (r1 == 0) {
+    if (!LayoutRes_CenterScripts(0x41E))
         return 0;
-    }
-    int r2 = (int)ResTable_Add((const char *)&s_interface_dialog_0000_mob, 0x41E);
-    if (r2 == 0) {
+    if (!ResTable_Add((const char *)&s_interface_dialog_0000_mob, 0x41E))
         return 0;
-    }
     FileRef_Load((int)(&s_interface_cmn_dialog_bin), (FileRef *)&g_DialogText, (int)(&g_DialogTextSize));
     return 1;
 }
@@ -92,83 +86,77 @@ void Dialog_Destroy(void)
     FieldDialog_Destroy();
 }
 
-void Dialog_Open(int p0, int p1, int p2)
+void Dialog_Open(int text, int noPause, int mode)
 {
-    int r0 = FieldDialog_Get();
-    if (r0 == 0) {
+    FieldDialog *dialog = FieldDialog_Get();
+    if (!dialog)
         return;
-    }
-    FieldDialog_Open((FieldDialog *)r0, p0, p1, p2);
+    FieldDialog_Open(dialog, text, noPause, mode);
 }
 
-void Dialog_OpenItem(int p0, int p1, int p2)
+void Dialog_OpenItem(int text, int noPause, int mode)
 {
-    int r0 = FieldDialog_Get();
-    if (r0 == 0) {
+    FieldDialog *dialog = FieldDialog_Get();
+    if (!dialog)
         return;
-    }
-    FieldDialog_OpenItem((void *)r0, p0, p1, p2);
+    FieldDialog_OpenItem(dialog, text, noPause, mode);
 }
 
-void Dialog_OpenMode3(int a)
+void Dialog_OpenMode3(int text)
 {
-    void *p = (void *)FieldDialog_Get();
-    if (p)
-        FieldDialog_OpenMode3((int)p, a);
+    FieldDialog *dialog = FieldDialog_Get();
+    if (dialog)
+        FieldDialog_OpenMode3(dialog, text);
 }
 
-void Dialog_OpenMode4(int a)
+void Dialog_OpenMode4(int text)
 {
-    void *p = (void *)FieldDialog_Get();
-    if (p)
-        FieldDialog_OpenMode4((int)p, a);
+    FieldDialog *dialog = FieldDialog_Get();
+    if (dialog)
+        FieldDialog_OpenMode4(dialog, text);
 }
 
-void Dialog_OpenMode5(int p0, int p1)
+void Dialog_OpenMode5(int text1, int text2)
 {
-    int r0 = FieldDialog_Get();
-    if (r0 == 0) {
+    FieldDialog *dialog = FieldDialog_Get();
+    if (!dialog)
         return;
-    }
-    FieldDialog_OpenMode5(r0, p0, p1);
+    FieldDialog_OpenMode5(dialog, text1, text2);
 }
 
-void Dialog_OpenMode6(int p0, int p1)
+void Dialog_OpenMode6(int text1, int text2)
 {
-    int r0 = FieldDialog_Get();
-    if (r0 == 0) {
+    FieldDialog *dialog = FieldDialog_Get();
+    if (!dialog)
         return;
-    }
-    FieldDialog_OpenMode6(r0, p0, p1);
+    FieldDialog_OpenMode6(dialog, text1, text2);
 }
 
-void Dialog_OpenMode1(int p0, int p1)
+void Dialog_OpenMode1(int text, int noPause)
 {
-    int r0 = FieldDialog_Get();
-    if (r0 == 0) {
+    FieldDialog *dialog = FieldDialog_Get();
+    if (!dialog)
         return;
-    }
-    FieldDialog_Open((FieldDialog *)r0, p0, p1, 0x1);
+    FieldDialog_Open(dialog, text, noPause, 1);
 }
 
-void Dialog_OpenMode2(int p0, int p1, int p2)
+void Dialog_OpenMode2(int text1, int text2, int noPause)
 {
-    int r0 = FieldDialog_Get();
-    if (r0 == 0) {
+    FieldDialog *dialog = FieldDialog_Get();
+    if (!dialog)
         return;
-    }
-    FieldDialog_Open((FieldDialog *)r0, p0, p2, 0x2);
-    FieldDialog_SetText((FieldDialog *)r0, p1, 0x1);
+    FieldDialog_Open(dialog, text1, noPause, 2);
+    FieldDialog_SetText(dialog, text2, 1);
 }
 
 int Dialog_GetYesNoResult(void)
 {
-    FieldDialog *dialog = (FieldDialog *)FieldDialog_Get();
+    FieldDialog *dialog = FieldDialog_Get();
     return dialog ? FieldDialog_IsYes(dialog) : 0;
 }
 
 int Dialog_StopScript(void)
 {
-    FieldDialog *dialog = (FieldDialog *)FieldDialog_Get();
+    FieldDialog *dialog = FieldDialog_Get();
     return dialog ? PopupDialog_IsOpen((PopupDialog *)&dialog->popup) : 0;
 }

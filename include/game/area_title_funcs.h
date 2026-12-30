@@ -15,7 +15,7 @@ void AreaTitle_Dtor(AreaTitle *areaTitle, int flags);
 int AreaTitle_Get(void);
 void AreaTitle_Update(AreaTitle *areaTitle);
 #ifdef __cplusplus
-bool AreaTitle_Open(int a);
+bool AreaTitle_Open(int area);
 }
 #endif
 

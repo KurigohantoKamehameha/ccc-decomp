@@ -9,7 +9,7 @@ extern "C" {
 void DungeonIcon_BuildFieldPath(char *out, int n, int kind);
 int DungeonIcon_FindIdByPath(const char *path);
 #ifdef __cplusplus
-int DungeonIcon_FindByChara(int id, bool alt);
+int DungeonIcon_FindByChara(int id, bool isEx);
 }
 #endif
 

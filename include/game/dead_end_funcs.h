@@ -10,7 +10,7 @@ typedef struct DeadEndParams DeadEndParams;
 #ifdef __cplusplus
 extern "C" {
 #endif
-void DeadEnd_CallState(const void *f, DeadEnd *deadEnd);
+void DeadEnd_CallState(const void *state, DeadEnd *deadEnd);
 void DeadEnd_Close(void);
 DeadEnd *DeadEnd_Ctor(DeadEnd *end, unsigned int param_2, unsigned int kind);
 void DeadEnd_Draw(DeadEnd *end);

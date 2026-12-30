@@ -4,9 +4,9 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-float Math_CatmullRom(float a, float b, float c, float d, float t);
+float Math_CatmullRom(float before, float from, float to, float after, float t);
 float Math_DegToRad(float x0);
-void Math_Lerp(float *out, float a, float b, float t);
+void Math_Lerp(float *out, float from, float to, float t);
 #ifdef __cplusplus
 }
 #endif

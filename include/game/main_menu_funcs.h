@@ -19,7 +19,7 @@ int MainMenu_CountRoundTriggers(void *context);
 MainMenu *MainMenu_Ctor(MainMenu *menu);
 void MainMenu_DisableFieldUi(void);
 void MainMenu_Draw(MainMenu *menu);
-int MainMenu_DrawCallback(int z, void *p);
+int MainMenu_DrawCallback(int unused, void *task);
 void MainMenu_DrawTextAtPart(MainMenu *hud, int id, int fallback, const char *part);
 void MainMenu_DrawWidgets(Layout *widgets);
 void MainMenu_Dtor(char *s, int flags);

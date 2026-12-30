@@ -37,12 +37,12 @@ void Bpt_Delete(void)
     }
 }
 
-void Bpt_Open(int p0, int p1)
+void Bpt_Open(int text, int icon)
 {
     if (g_Bpt == 0) {
         return;
     }
-    Bpt_Start(g_Bpt, p0, p1, p1);
+    Bpt_Start(g_Bpt, text, icon, icon);
 }
 
 void Bpt_Close(void)
@@ -91,17 +91,17 @@ void Bpt_Init(Bpt *bpt)
     Task_SetEnabled((Task *)bpt, 0);
 }
 
-void Bpt_Start(Bpt *bpt, unsigned int src, unsigned int param_3, int unused)
+void Bpt_Start(Bpt *bpt, unsigned int text, unsigned int icon, int unused)
 {
-    unsigned int uVar1;
+    unsigned int tiles;
 
-    bpt->text = (void *)src;
+    bpt->text = (void *)text;
     bpt->state = 0;
     bpt->alpha = 0;
     bpt->fadeFrame = 0;
-    bpt->icon = param_3;
-    uVar1 = Text_Parse((char *)src, 0xffffffff, 0xffffffff, 0xffffffff, 0xffffffff, 0, 0, 0, 0, 0, 10);
-    bpt->tileCount = uVar1;
+    bpt->icon = icon;
+    tiles = Text_Parse((char *)text, 0xffffffff, 0xffffffff, 0xffffffff, 0xffffffff, 0, 0, 0, 0, 0, 10);
+    bpt->tileCount = tiles;
     Task_SetEnabled((Task *)bpt, 1);
 }
 

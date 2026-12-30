@@ -12,13 +12,13 @@ float Random_FloatHalf(void);
 float Random_FloatSigned(void);
 void Random_Init(void);
 unsigned int Random_Next(void);
-int Random_Range(int a, int lo, int hi);
+int Random_Range(int unused, int low, int high);
 void Random_Seed(int seed);
 void Random_ShuffleInts(int *values, int count);
 float Random_Sign(void);
 void *Random_VecHalf(Vec3 *vector);
-void Random_VecInBox(void *p0, Vec3 *p1);
-void Random_VecInSphere(Vec3 *out, float *in);
+void Random_VecInBox(void *out, Vec3 *p1);
+void Random_VecInSphere(Vec3 *out, float *size);
 void Random_VecOnCircle(Vec3 *out, float *len);
 void Random_VecOnSphere(Mat4A *p0, float x0);
 #ifdef __cplusplus

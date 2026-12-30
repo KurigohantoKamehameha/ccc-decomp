@@ -267,11 +267,11 @@ loop:
     return value;
 }
 
-int InfoMatrix_GetRulesById(int arg0)
+int InfoMatrix_GetRulesById(int id)
 {
-    int r0 = InfoMatPop_IdToIndex(arg0);
-    int r1 = InfoMatrix_GetRules(r0);
-    return r1;
+    int index = InfoMatPop_IdToIndex(id);
+    int rules = InfoMatrix_GetRules(index);
+    return rules;
 }
 
 typedef struct Rules Rules;
@@ -304,15 +304,15 @@ struct S1 {
     int rules[1];
 };
 
-int InfoMatrix_GetRules(int p0)
+int InfoMatrix_GetRules(int index)
 {
-    if (p0 < 0) {
+    if (index < 0) {
         return 0;
     }
-    if ((p0 < 8) == 0) {
+    if ((index < 8) == 0) {
         return 0;
     }
-    return ((S1 *)&g_InfoMatrixFiles)->rules[p0];
+    return ((S1 *)&g_InfoMatrixFiles)->rules[index];
 }
 
 // Two entries in a row have the same name.
@@ -412,7 +412,7 @@ InfoMatrix *InfoMatrix_Init(InfoMatrix *matrix, int openedFromGame, int startCha
     return matrix;
 }
 
-void InfoMatrix_Dispose(InfoMatrix *matrix, unsigned int param_2)
+void InfoMatrix_Dispose(InfoMatrix *matrix, unsigned int mode)
 {
     if (matrix != 0) {
         matrix->vtable = &InfoMatrix_vtable;
@@ -438,7 +438,7 @@ void InfoMatrix_Dispose(InfoMatrix *matrix, unsigned int param_2)
         Layout_Delete((Layout *)(int)&matrix->tabLayout, 2);
         Layout_Delete((Layout *)(int)&matrix->layout, 2);
         Task_Dtor((Task *)matrix, 0);
-        if ((param_2 & 1) != 0) {
+        if ((mode & 1) != 0) {
             Mem_Free(matrix);
         }
     }
@@ -530,9 +530,9 @@ typedef struct D {
 
 void InfoMatrix_SelectChara(InfoMatrix *matrix, void *id)
 {
-    D *d = (D *)InfoMatrix_GetRules(InfoMatrix_GetRulesId(matrix, (int)id));
-    if (d)
-        (*(D *)&matrix->rules) = *d;
+    D *rules = (D *)InfoMatrix_GetRules(InfoMatrix_GetRulesId(matrix, (int)id));
+    if (rules)
+        (*(D *)&matrix->rules) = *rules;
     InfoMatrix_InitGroups(&matrix->current, (int)id, (const MenuGroupData *)((D *)&matrix->rules));
     InfoMatrixEx_UpdateSurface(matrix, id);
 }
@@ -573,15 +573,15 @@ void InfoMatrix_UpdateCharaPanel(InfoMatrix *matrix)
     }
 }
 
-void InfoMatrix_GetCharaTexture(InfoMatrix *infoMatrix, int i, int *out)
+void InfoMatrix_GetCharaTexture(InfoMatrix *infoMatrix, int index, int *out)
 {
-    int new_var;
-    int v = -1;
-    if ((i >= 0) && (i <= (new_var = 7))) {
-        new_var = i;
-        v = (new_var + 0x13E) << 16;
+    int last;
+    int texture = -1;
+    if ((index >= 0) && (index <= (last = 7))) {
+        last = index;
+        texture = (last + 0x13E) << 16;
     }
-    *out = v;
+    *out = texture;
 }
 
 struct S2 {
@@ -710,16 +710,16 @@ void InfoMatrix_InitGroups(MenuGroups *groups, int id, const MenuGroupData *data
 unsigned int InfoMatrix_HasAnyGroup(unsigned int groups, unsigned int index)
 {
     int hasAvailableGroup;
-    int iVar2;
+    int group;
 
-    iVar2 = 0;
+    group = 0;
     do {
-        hasAvailableGroup = InfoMatrixEx_HasAvailableGroup((MenuGroups *)((unsigned int *)groups), iVar2, index);
-        iVar2 = iVar2 + 1;
+        hasAvailableGroup = InfoMatrixEx_HasAvailableGroup((MenuGroups *)((unsigned int *)groups), group, index);
+        group = group + 1;
         if (hasAvailableGroup != 0) {
             return 1;
         }
-    } while (iVar2 < 0x1b);
+    } while (group < 0x1b);
     return 0;
 }
 
@@ -729,18 +729,18 @@ struct O {
     float pulseStep;
 };
 
-void InfoMatrix_UpdatePulse(void *oArg)
+void InfoMatrix_UpdatePulse(void *groupsArg)
 {
-    O *o = (O *)oArg;
+    O *pulsing = (O *)groupsArg;
     float pulse;
-    o->pulse += o->pulseStep;
-    pulse = o->pulse;
+    pulsing->pulse += pulsing->pulseStep;
+    pulse = pulsing->pulse;
     if (!(pulse < 255.0f)) {
-        o->pulseStep = -o->pulseStep;
-        o->pulse = 255.0f;
+        pulsing->pulseStep = -pulsing->pulseStep;
+        pulsing->pulse = 255.0f;
     } else if (pulse <= 0.0f) {
-        o->pulseStep = -o->pulseStep;
-        o->pulse = 0.0f;
+        pulsing->pulseStep = -pulsing->pulseStep;
+        pulsing->pulse = 0.0f;
     }
 }
 
@@ -967,10 +967,10 @@ inline Pos2W &operator+=(Pos2W &a, const Pos2 &b)
 }
 
 void InfoMatrix_DrawEntry(InfoMatrix *infoMatrix, const char *text1, const char *text2, const char *part1,
-    const char *part2, const char *part3, const Pos2 &off1, const Pos2 &off2, const Pos2 &off3, int unused,
-    Surface *surfArg, bool icon, bool sel)
+    const char *part2, const char *part3, const Pos2 &offset1, const Pos2 &offset2, const Pos2 &offset3, int unused,
+    Surface *markArg, bool icon, bool selected)
 {
-    DrawEntrySurface *surf = (DrawEntrySurface *)surfArg;
+    DrawEntrySurface *mark = (DrawEntrySurface *)markArg;
     if (!g_InfoMatrixEntryScaleReady) {
         g_InfoMatrixEntryScaleReady = 1;
         g_InfoMatrixEntryScale.x = 1.0f;
@@ -983,70 +983,70 @@ void InfoMatrix_DrawEntry(InfoMatrix *infoMatrix, const char *text1, const char 
     }
     if (!g_InfoMatrixEntryTextSizeReady) {
         g_InfoMatrixEntryTextSizeReady = 1;
-        float w = g_DefaultTextSize;
-        float h = 4.0f + w;
-        g_InfoMatrixEntryTextSize.x = w;
-        g_InfoMatrixEntryTextSize.y = h;
+        float width = g_DefaultTextSize;
+        float height = 4.0f + width;
+        g_InfoMatrixEntryTextSize.x = width;
+        g_InfoMatrixEntryTextSize.y = height;
     }
     if (!g_InfoMatrixEntryTextSize2Ready) {
         g_InfoMatrixEntryTextSize2Ready = 1;
-        float w = g_InfoMatrixEntryTextSize.x * g_InfoMatrixEntrySmallScale.x;
-        float h = g_InfoMatrixEntryTextSize.y - 3.0f;
-        g_InfoMatrixEntryTextSize2.x = w;
-        g_InfoMatrixEntryTextSize2.y = h;
+        float width = g_InfoMatrixEntryTextSize.x * g_InfoMatrixEntrySmallScale.x;
+        float height = g_InfoMatrixEntryTextSize.y - 3.0f;
+        g_InfoMatrixEntryTextSize2.x = width;
+        g_InfoMatrixEntryTextSize2.y = height;
     }
     if (!g_InfoMatrixEntryTextSize3Ready) {
         g_InfoMatrixEntryTextSize3Ready = 1;
-        float w = g_DefaultTextSize;
-        float h = 12.0f + w;
-        g_InfoMatrixEntryTextSize3.x = w;
-        g_InfoMatrixEntryTextSize3.y = h;
+        float width = g_DefaultTextSize;
+        float height = 12.0f + width;
+        g_InfoMatrixEntryTextSize3.x = width;
+        g_InfoMatrixEntryTextSize3.y = height;
     }
     if (text1 && text2 && part1 && part2 && part3) {
         Pos2W pos(0.0f, 0.0f);
-        LayoutColor c;
+        LayoutColor color;
         Layout_GetPartPos(&infoMatrix->tabLayout, Layout_FindPart(&infoMatrix->tabLayout, part1), (Vec2 *)&pos);
-        pos += off1;
+        pos += offset1;
         pos.x -= 8.0f;
         pos.y -= 1.0f;
-        c = Layout_GetPartColorNamed(&infoMatrix->tabLayout, part1);
-        if (sel) {
-            c.r = 13;
-            c.g = 48;
-            c.b = 72;
+        color = Layout_GetPartColorNamed(&infoMatrix->tabLayout, part1);
+        if (selected) {
+            color.r = 13;
+            color.g = 48;
+            color.b = 72;
         } else {
-            c.r = 240;
-            c.g = 240;
-            c.b = 240;
+            color.r = 240;
+            color.g = 240;
+            color.b = 240;
         }
         Text_DrawFormattedVec((const Vec2 *)&pos, (const Vec2 *)&g_InfoMatrixEntryScale,
-            (const Vec2 *)&g_InfoMatrixEntryTextSize, text1, 28, c.word, 1, 14, 0);
+            (const Vec2 *)&g_InfoMatrixEntryTextSize, text1, 28, color.word, 1, 14, 0);
         if (icon) {
             Layout_GetPartPos(&infoMatrix->tabLayout, Layout_FindPart(&infoMatrix->tabLayout, part3), (Vec2 *)&pos);
-            pos += off3;
-            c = Layout_GetPartColorNamed(&infoMatrix->tabLayout, part3);
-            surf->Show();
-            surf->pos = pos;
-            if (c.a >= 255)
-                c.a = (int)infoMatrix->current.pulse;
-            surf->SetCol2(c);
+            pos += offset3;
+            color = Layout_GetPartColorNamed(&infoMatrix->tabLayout, part3);
+            mark->Show();
+            mark->pos = pos;
+            if (color.a >= 255)
+                color.a = (int)infoMatrix->current.pulse;
+            mark->SetCol2(color);
         }
         Layout_GetPartPos(&infoMatrix->tabLayout, Layout_FindPart(&infoMatrix->tabLayout, part2), (Vec2 *)&pos);
-        pos += off2;
+        pos += offset2;
         pos.x -= 8.0f;
-        c = Layout_GetPartColorNamed(&infoMatrix->tabLayout, part2);
-        if (sel) {
-            c.r = 13;
-            c.g = 48;
-            c.b = 72;
+        color = Layout_GetPartColorNamed(&infoMatrix->tabLayout, part2);
+        if (selected) {
+            color.r = 13;
+            color.g = 48;
+            color.b = 72;
         } else {
-            c.r = 240;
-            c.g = 240;
-            c.b = 240;
+            color.r = 240;
+            color.g = 240;
+            color.b = 240;
         }
         if (&infoMatrix->texts)
             Text_DrawFormattedVec((const Vec2 *)&pos, (const Vec2 *)&g_InfoMatrixEntrySmallScale,
-                (const Vec2 *)&g_InfoMatrixEntryTextSize2, text2, 16, c.word, 1, 14, 0);
+                (const Vec2 *)&g_InfoMatrixEntryTextSize2, text2, 16, color.word, 1, 14, 0);
     }
 }
 
@@ -1140,71 +1140,71 @@ void InfoMatrix_PlayPanelMotion(InfoMatrix *matrix, int step)
 struct Groups;
 
 void InfoMatrix_GetTabNames(
-    void *groups, int idx, int kind, char **n0, bool *b0, char **n1, bool *b1, char **n2, bool *b2)
+    void *groups, int chara, int kind, char **name0, bool *lit0, char **name1, bool *lit1, char **name2, bool *lit2)
 {
     unsigned int i;
-    bool all = false;
+    bool hasTab0 = false;
     for (i = 0; i < 27; i++)
-        if (InfoMatrixEx_SelectAvailableGroup((MenuGroups *)((Groups *)groups), g_InfoMatrixRuleIds[i], idx)) {
-            all = true;
+        if (InfoMatrixEx_SelectAvailableGroup((MenuGroups *)((Groups *)groups), g_InfoMatrixRuleIds[i], chara)) {
+            hasTab0 = true;
             break;
         }
-    bool a = false;
+    bool hasTab1 = false;
     for (i = 0; i < 6; i++)
-        if (InfoMatrixEx_SelectAvailableGroup((MenuGroups *)((Groups *)groups), g_InfoMatrixTabGroups1[i], idx)) {
-            a = true;
+        if (InfoMatrixEx_SelectAvailableGroup((MenuGroups *)((Groups *)groups), g_InfoMatrixTabGroups1[i], chara)) {
+            hasTab1 = true;
             break;
         }
-    bool b = false;
+    bool hasTab2 = false;
     for (i = 0; i < 6; i++)
-        if (InfoMatrixEx_SelectAvailableGroup((MenuGroups *)((Groups *)groups), g_InfoMatrixTabGroups2[i], idx)) {
-            b = true;
+        if (InfoMatrixEx_SelectAvailableGroup((MenuGroups *)((Groups *)groups), g_InfoMatrixTabGroups2[i], chara)) {
+            hasTab2 = true;
             break;
         }
-    bool c = false;
+    bool hasTab3 = false;
     for (i = 0; i < 4; i++)
-        if (InfoMatrixEx_SelectAvailableGroup((MenuGroups *)((Groups *)groups), g_InfoMatrixTabGroups3[i], idx)) {
-            c = true;
+        if (InfoMatrixEx_SelectAvailableGroup((MenuGroups *)((Groups *)groups), g_InfoMatrixTabGroups3[i], chara)) {
+            hasTab3 = true;
             break;
         }
     switch (kind) {
     case 0:
-        char *n[3] = {g_InfoMatrixTabParts[3], g_InfoMatrixTabParts[4], g_InfoMatrixTabParts[5]};
-        *n0 = n[0];
-        *b0 = a;
-        *n1 = n[1];
-        *b1 = b;
-        *n2 = n[2];
-        *b2 = c;
+        char *names[3] = {g_InfoMatrixTabParts[3], g_InfoMatrixTabParts[4], g_InfoMatrixTabParts[5]};
+        *name0 = names[0];
+        *lit0 = hasTab1;
+        *name1 = names[1];
+        *lit1 = hasTab2;
+        *name2 = names[2];
+        *lit2 = hasTab3;
         break;
     case 1: {
-        char *n[3] = {g_InfoMatrixTabParts[0], g_InfoMatrixTabParts[4], g_InfoMatrixTabParts[5]};
-        *b0 = all;
-        *n0 = n[0];
-        *b1 = b;
-        *n1 = n[1];
-        *b2 = c;
-        *n2 = n[2];
+        char *names[3] = {g_InfoMatrixTabParts[0], g_InfoMatrixTabParts[4], g_InfoMatrixTabParts[5]};
+        *lit0 = hasTab0;
+        *name0 = names[0];
+        *lit1 = hasTab2;
+        *name1 = names[1];
+        *lit2 = hasTab3;
+        *name2 = names[2];
         break;
     }
     case 2: {
-        char *n[3] = {g_InfoMatrixTabParts[0], g_InfoMatrixTabParts[1], g_InfoMatrixTabParts[5]};
-        *b0 = all;
-        *n0 = n[0];
-        *b1 = a;
-        *n1 = n[1];
-        *b2 = c;
-        *n2 = n[2];
+        char *names[3] = {g_InfoMatrixTabParts[0], g_InfoMatrixTabParts[1], g_InfoMatrixTabParts[5]};
+        *lit0 = hasTab0;
+        *name0 = names[0];
+        *lit1 = hasTab1;
+        *name1 = names[1];
+        *lit2 = hasTab3;
+        *name2 = names[2];
         break;
     }
     case 3: {
-        char *n[3] = {g_InfoMatrixTabParts[0], g_InfoMatrixTabParts[1], g_InfoMatrixTabParts[2]};
-        *b0 = all;
-        *n0 = n[0];
-        *b1 = a;
-        *n1 = n[1];
-        *b2 = b;
-        *n2 = n[2];
+        char *names[3] = {g_InfoMatrixTabParts[0], g_InfoMatrixTabParts[1], g_InfoMatrixTabParts[2]};
+        *lit0 = hasTab0;
+        *name0 = names[0];
+        *lit1 = hasTab1;
+        *name1 = names[1];
+        *lit2 = hasTab2;
+        *name2 = names[2];
         break;
     }
     }
@@ -1247,10 +1247,10 @@ void InfoMatrixState_Dtor(void *p, int flag)
 struct O;
 typedef void (O::*Fn)();
 
-void InfoMatrix_CallState(const void *f, void *o)
+void InfoMatrix_CallState(const void *state, void *matrix)
 {
-    if (*((const Fn *)f))
-        (((O *)o)->**((const Fn *)f))();
+    if (*((const Fn *)state))
+        (((O *)matrix)->**((const Fn *)state))();
 }
 
 void InfoMatrix_SetStateRef(ScreenState *state, const ScreenStateFunc *method, bool force)
@@ -1307,7 +1307,8 @@ inline int V(const LayoutColor *self)
     return self->word;
 }
 
-void InfoMatrix_DrawHeader(InfoMatrix *matrix, const char *t0, const char *t1, const char *n0, const char *n1)
+void InfoMatrix_DrawHeader(
+    InfoMatrix *matrix, const char *title, const char *text, const char *titlePart, const char *textPart)
 {
     if (&matrix->texts[0]) {
         if (!g_InfoMatrixHeaderScaleReady) {
@@ -1327,9 +1328,10 @@ void InfoMatrix_DrawHeader(InfoMatrix *matrix, const char *t0, const char *t1, c
         }
         if (!g_InfoMatrixHeaderDigitSizeReady) {
             g_InfoMatrixHeaderDigitSizeReady = 1;
-            float x = g_InfoMatrixHeaderTextSize.x * g_InfoMatrixHeaderSmallScale.x, y = g_InfoMatrixHeaderTextSize.y;
-            g_InfoMatrixHeaderDigitSize.x = x;
-            g_InfoMatrixHeaderDigitSize.y = y;
+            float width = g_InfoMatrixHeaderTextSize.x * g_InfoMatrixHeaderSmallScale.x,
+                  height = g_InfoMatrixHeaderTextSize.y;
+            g_InfoMatrixHeaderDigitSize.x = width;
+            g_InfoMatrixHeaderDigitSize.y = height;
         }
         if (!g_InfoMatrixHeaderTallTextSizeReady) {
             g_InfoMatrixHeaderTallTextSizeReady = 1;
@@ -1339,23 +1341,24 @@ void InfoMatrix_DrawHeader(InfoMatrix *matrix, const char *t0, const char *t1, c
         A2 pos;
         pos.x = 0.0f;
         pos.y = 0.0f;
-        Layout_GetPartPos(&matrix->layout170, Layout_FindPart(&matrix->layout170, n0), &pos);
+        Layout_GetPartPos(&matrix->layout170, Layout_FindPart(&matrix->layout170, titlePart), &pos);
         pos.x -= g_InfoMatrixHeaderTextSize.x * 0.5f;
-        LayoutColor c, d;
-        c = Layout_GetPartColorNamed(&matrix->layout170, n0);
-        Text_DrawFormattedVec(&pos, &g_InfoMatrixHeaderScale, &g_InfoMatrixHeaderTextSize, t0, 0x1C, V(&c), 1, 0xE, 0);
-        InfoMatrixParams *sub = &matrix->params;
-        Gfx_PushScissorRect(15.0f, 47.0f, 190.0f, 429.0f, 1, 0xE);
-        Layout_GetPartPos(&matrix->layout170, Layout_FindPart(&matrix->layout170, n1), &pos);
-        pos.x -= g_InfoMatrixHeaderTallTextSize.x * 0.5f;
-        pos.y -= sub->scroll * g_InfoMatrixHeaderTallTextSize.y;
-        c = Layout_GetPartColorNamed(&matrix->layout170, n1);
-        c.r = 0x3F;
-        c.g = 0xDE;
-        c.b = 0xBD;
+        LayoutColor color, unused;
+        color = Layout_GetPartColorNamed(&matrix->layout170, titlePart);
         Text_DrawFormattedVec(
-            &pos, &g_InfoMatrixHeaderScale, &g_InfoMatrixHeaderTallTextSize, t1, 0x1C, c.word, 1, 0xE, 0);
-        ScrollBar_SetAlphaFromColor(&matrix->scrollBar, V(&c));
+            &pos, &g_InfoMatrixHeaderScale, &g_InfoMatrixHeaderTextSize, title, 0x1C, V(&color), 1, 0xE, 0);
+        InfoMatrixParams *params = &matrix->params;
+        Gfx_PushScissorRect(15.0f, 47.0f, 190.0f, 429.0f, 1, 0xE);
+        Layout_GetPartPos(&matrix->layout170, Layout_FindPart(&matrix->layout170, textPart), &pos);
+        pos.x -= g_InfoMatrixHeaderTallTextSize.x * 0.5f;
+        pos.y -= params->scroll * g_InfoMatrixHeaderTallTextSize.y;
+        color = Layout_GetPartColorNamed(&matrix->layout170, textPart);
+        color.r = 0x3F;
+        color.g = 0xDE;
+        color.b = 0xBD;
+        Text_DrawFormattedVec(
+            &pos, &g_InfoMatrixHeaderScale, &g_InfoMatrixHeaderTallTextSize, text, 0x1C, color.word, 1, 0xE, 0);
+        ScrollBar_SetAlphaFromColor(&matrix->scrollBar, V(&color));
         ScrollBar_Draw(&matrix->scrollBar);
         Gfx_PushScreenScissor((void *)1, (void *)0xE);
     }
@@ -1640,18 +1643,18 @@ static inline void ResetDetailScrollBar(InfoMatrix *matrix, const InfoMatrixPara
         &matrix->scrollBar, 177.0f, height * g_InfoMatrixDetailTextSize2.y, 0xFFBEB450, height - 7, 0xFF323232, 1, 8);
 }
 
-#define HAS_RULE(rule) InfoMatrix_CheckRule((MenuGroupData *)matrix->rules, rule, k)
+#define HAS_RULE(rule) InfoMatrix_CheckRule((MenuGroupData *)matrix->rules, rule, chara)
 #define EITHER_RULE(slot, a, b)                                                                                        \
     case slot:                                                                                                         \
         if (HAS_RULE(a) || HAS_RULE(b))                                                                                \
-            ok = true;                                                                                                 \
+            canOpen = true;                                                                                            \
         break;
 #define EACH_RULE(slot, a, b)                                                                                          \
     case slot:                                                                                                         \
         if (HAS_RULE(a))                                                                                               \
-            ok = true;                                                                                                 \
+            canOpen = true;                                                                                            \
         if (HAS_RULE(b))                                                                                               \
-            ok = true;                                                                                                 \
+            canOpen = true;                                                                                            \
         break;
 
 void InfoMatrix_UpdateDetail(InfoMatrix *matrix)
@@ -1673,13 +1676,13 @@ void InfoMatrix_UpdateDetail(InfoMatrix *matrix)
             WaitForTabMotion(matrix);
         } else if (MenuInput_IsCirclePressed(-1)) {
             int se = 7;
-            void *obj = matrix->texts;
-            if (obj) {
+            void *texts = matrix->texts;
+            if (texts) {
                 if (matrix->viewMode == 0) {
                     if (matrix->tab != 0) {
-                        bool ok = false;
+                        bool canOpen = false;
                         InfoMatrixParams *shown = &matrix->params;
-                        int k = shown->chara;
+                        int chara = shown->chara;
                         switch (matrix->tab) {
                         case 1:
                             switch (shown->slot) {
@@ -1702,11 +1705,11 @@ void InfoMatrix_UpdateDetail(InfoMatrix *matrix)
                             }
                             break;
                         }
-                        if (ok) {
+                        if (canOpen) {
                             matrix->viewMode = 1;
                             InfoMatrix_SetPhase(&matrix->state, 5);
                             se = 0x2C;
-                            SetupDetailScrollBar(matrix, shown, k);
+                            SetupDetailScrollBar(matrix, shown, chara);
                             Pos2 pos(452.0f, 58.0f);
                             ScrollBar_SetPos(&matrix->scrollBar, &pos);
                             ScrollBar_SetAdditive(&matrix->scrollBar);
@@ -1721,10 +1724,10 @@ void InfoMatrix_UpdateDetail(InfoMatrix *matrix)
             } else {
                 InfoMatrix_UpdateCharaPanel(matrix);
                 if (matrix->viewMode == 0) {
-                    int mv = 0;
+                    int moved = 0;
                     if (!matrix->tabMoving)
-                        mv = MenuInput_SelectLeftRightShoulder(&matrix->tab, 3, 0, true, false);
-                    if (mv) {
+                        moved = MenuInput_SelectLeftRightShoulder(&matrix->tab, 3, 0, true, false);
+                    if (moved) {
                         Se_Play(SE_SWITCH_TAB);
                         InfoMatrixParams params = matrix->params;
                         params.scroll = 0;
@@ -1734,24 +1737,25 @@ void InfoMatrix_UpdateDetail(InfoMatrix *matrix)
                         InfoMatrix_SetParam(&matrix->state, &params);
                     }
                     if (matrix->tab != 0) {
-                        const char *nm = g_InfoMatrixDetailSharCsr02Part;
-                        int cnt = 2;
+                        const char *cursorPart = g_InfoMatrixDetailSharCsr02Part;
+                        int lastSlot = 2;
                         if (matrix->tab == 3) {
-                            nm = g_InfoMatrixDetailSharCsr01Part;
-                            cnt = 1;
+                            cursorPart = g_InfoMatrixDetailSharCsr01Part;
+                            lastSlot = 1;
                         }
                         InfoMatrixParams params = matrix->params;
-                        if (MenuInput_SelectUpDown(&params.slot, cnt, 0, true)) {
+                        if (MenuInput_SelectUpDown(&params.slot, lastSlot, 0, true)) {
                             ResetDetailScrollBar(matrix, params);
                             Pos2 pos(452.0f, 58.0f);
                             ScrollBar_SetPos(&matrix->scrollBar, &pos);
                             ScrollBar_SetAdditive(&matrix->scrollBar);
                         }
-                        LayoutColor partColor = Layout_GetPartColorNamed(&matrix->tabLayout, nm);
+                        LayoutColor partColor = Layout_GetPartColorNamed(&matrix->tabLayout, cursorPart);
                         OverrideAllPartColors(&matrix->indicator12A0, partColor);
-                        Pos2 p(0.0f, 0.0f);
-                        Layout_GetPartPos(&matrix->tabLayout, Layout_FindPart(&matrix->tabLayout, nm), (Vec2 *)&p);
-                        Layout_SetAllPartOffsets(&matrix->indicator12A0, (const Vec2 *)&p);
+                        Pos2 cursorPos(0.0f, 0.0f);
+                        Layout_GetPartPos(
+                            &matrix->tabLayout, Layout_FindPart(&matrix->tabLayout, cursorPart), (Vec2 *)&cursorPos);
+                        Layout_SetAllPartOffsets(&matrix->indicator12A0, (const Vec2 *)&cursorPos);
                         InfoMatrix_SetParam(&matrix->state, &params);
                     }
                 }
@@ -1783,16 +1787,16 @@ void InfoMatrix_UpdateDetail(InfoMatrix *matrix)
         if (MenuInput_IsCrossPressed(true)) {
             InfoMatrix_SetPhase(&matrix->state, 8);
         } else {
-            int m = TextField_CalcHeight(InfoMatrix_GetCurrentText(matrix), 28) - 7;
-            if (m < 0)
-                m = 0;
+            int maxScroll = TextField_CalcHeight(InfoMatrix_GetCurrentText(matrix), 28) - 7;
+            if (maxScroll < 0)
+                maxScroll = 0;
             InfoMatrixParams params = matrix->params;
-            int r = MenuInput_SelectUpDown(&params.scroll, m, 0, false);
-            if (r) {
+            int direction = MenuInput_SelectUpDown(&params.scroll, maxScroll, 0, false);
+            if (direction) {
                 InfoMatrix_SetParam(&matrix->state, &params);
-                if (r == 1)
+                if (direction == 1)
                     ScrollBar_ScrollUp(&matrix->scrollBar, 1);
-                else if (r == 2)
+                else if (direction == 2)
                     ScrollBar_ScrollDown(&matrix->scrollBar, 1);
             }
         }
@@ -1826,55 +1830,55 @@ inline int Id(const InfoMatrixParams *self)
     return infoMatrixParams->chara;
 }
 
-char *InfoMatrix_GetText(InfoMatrix *matrix, int i, int n, int m)
+char *InfoMatrix_GetText(InfoMatrix *matrix, int chara, int tab, int slot)
 {
-    switch (n) {
+    switch (tab) {
     case 1:
         InfoMatrixText **texts = matrix->texts;
         if (!texts)
             return 0;
-        if (m == 0) {
+        if (slot == 0) {
             int id = Id(&matrix->params);
-            int a = InfoMatrix_CheckRule((MenuGroupData *)matrix->rules, 6, id);
-            int b = InfoMatrix_CheckRule((MenuGroupData *)matrix->rules, 7, id);
-            if (a)
-                return texts[i]->pages[4];
-            else if (b)
-                return texts[i]->pages[5];
+            int first = InfoMatrix_CheckRule((MenuGroupData *)matrix->rules, 6, id);
+            int second = InfoMatrix_CheckRule((MenuGroupData *)matrix->rules, 7, id);
+            if (first)
+                return texts[chara]->pages[4];
+            else if (second)
+                return texts[chara]->pages[5];
         }
-        if (m == 1)
-            return texts[i]->pages[0];
-        if (m == 2)
-            return texts[i]->pages[2];
+        if (slot == 1)
+            return texts[chara]->pages[0];
+        if (slot == 2)
+            return texts[chara]->pages[2];
         return 0;
     case 2: {
         InfoMatrixText **texts = matrix->texts;
         if (!texts)
             return 0;
         int id = Id(&matrix->params);
-        if (m == 0) {
-            int a = InfoMatrix_CheckRule((MenuGroupData *)matrix->rules, 21, id);
-            int b = InfoMatrix_CheckRule((MenuGroupData *)matrix->rules, 22, id);
-            if (a)
-                return texts[i]->pages[6];
-            else if (b)
-                return texts[i]->pages[7];
+        if (slot == 0) {
+            int first = InfoMatrix_CheckRule((MenuGroupData *)matrix->rules, 21, id);
+            int second = InfoMatrix_CheckRule((MenuGroupData *)matrix->rules, 22, id);
+            if (first)
+                return texts[chara]->pages[6];
+            else if (second)
+                return texts[chara]->pages[7];
         }
-        if (m == 1) {
-            int a = InfoMatrix_CheckRule((MenuGroupData *)matrix->rules, 23, id);
-            int b = InfoMatrix_CheckRule((MenuGroupData *)matrix->rules, 24, id);
-            if (a)
-                return texts[i]->pages[8];
-            else if (b)
-                return texts[i]->pages[9];
+        if (slot == 1) {
+            int first = InfoMatrix_CheckRule((MenuGroupData *)matrix->rules, 23, id);
+            int second = InfoMatrix_CheckRule((MenuGroupData *)matrix->rules, 24, id);
+            if (first)
+                return texts[chara]->pages[8];
+            else if (second)
+                return texts[chara]->pages[9];
         }
-        if (m == 2) {
-            int a = InfoMatrix_CheckRule((MenuGroupData *)matrix->rules, 25, id);
-            int b = InfoMatrix_CheckRule((MenuGroupData *)matrix->rules, 26, id);
-            if (a)
-                return texts[i]->pages[10];
-            else if (b)
-                return texts[i]->pages[11];
+        if (slot == 2) {
+            int first = InfoMatrix_CheckRule((MenuGroupData *)matrix->rules, 25, id);
+            int second = InfoMatrix_CheckRule((MenuGroupData *)matrix->rules, 26, id);
+            if (first)
+                return texts[chara]->pages[10];
+            else if (second)
+                return texts[chara]->pages[11];
         }
         return 0;
     }
@@ -1883,21 +1887,21 @@ char *InfoMatrix_GetText(InfoMatrix *matrix, int i, int n, int m)
         if (!texts)
             return 0;
         int id = Id(&matrix->params);
-        if (m == 0) {
-            int a = InfoMatrix_CheckRule((MenuGroupData *)matrix->rules, 12, id);
-            int b = InfoMatrix_CheckRule((MenuGroupData *)matrix->rules, 13, id);
-            if (a)
-                return texts[i]->pages[12];
-            else if (b)
-                return texts[i]->pages[13];
+        if (slot == 0) {
+            int first = InfoMatrix_CheckRule((MenuGroupData *)matrix->rules, 12, id);
+            int second = InfoMatrix_CheckRule((MenuGroupData *)matrix->rules, 13, id);
+            if (first)
+                return texts[chara]->pages[12];
+            else if (second)
+                return texts[chara]->pages[13];
         }
-        if (m == 1) {
-            int a = InfoMatrix_CheckRule((MenuGroupData *)matrix->rules, 14, id);
-            int b = InfoMatrix_CheckRule((MenuGroupData *)matrix->rules, 15, id);
-            if (a)
-                return texts[i]->pages[14];
-            else if (b)
-                return texts[i]->pages[15];
+        if (slot == 1) {
+            int first = InfoMatrix_CheckRule((MenuGroupData *)matrix->rules, 14, id);
+            int second = InfoMatrix_CheckRule((MenuGroupData *)matrix->rules, 15, id);
+            if (first)
+                return texts[chara]->pages[14];
+            else if (second)
+                return texts[chara]->pages[15];
         }
         return 0;
     }
@@ -2003,6 +2007,22 @@ static inline void DrawFourthRuleLine(InfoMatrix *infoMatrix, int id, Pos2W &pos
             infoMatrix->lines[5], (const Vec2 *)&pos, 0x40, 3, color.word, true);
 }
 
+#define SHOW_PULSING(mark, where, base)                                                                                \
+    Show(&infoMatrix->mark);                                                                                           \
+    (infoMatrix->mark.pos) = where;                                                                                    \
+    LayoutColor shownColor = base;                                                                                     \
+    if (shownColor.a >= 0xFF)                                                                                          \
+        shownColor.a = (int)infoMatrix->current.pulse;                                                                 \
+    SetAlpha(&infoMatrix->mark, shownColor);
+
+#define SHOW_PULSING(mark, where, base)                                                                                \
+    Show(&infoMatrix->mark);                                                                                           \
+    (infoMatrix->mark.pos) = where;                                                                                    \
+    LayoutColor shownColor = base;                                                                                     \
+    if (shownColor.a >= 0xFF)                                                                                          \
+        shownColor.a = (int)infoMatrix->current.pulse;                                                                 \
+    SetAlpha(&infoMatrix->mark, shownColor);
+
 void InfoMatrix_Update(InfoMatrix *infoMatrix)
 {
     InfoMatrix_CallState(&infoMatrix->state, infoMatrix);
@@ -2011,11 +2031,11 @@ void InfoMatrix_Update(InfoMatrix *infoMatrix)
         Layout_SetPartOffsetNamed(&infoMatrix->tabLayout, s_shar_32x32_00_3, (const Vec2 *)&p);
     }
     if (infoMatrix->openStep == 2 && infoMatrix->tab != 0) {
-        InfoMatrixParams t = infoMatrix->params;
-        float h = 55.0f;
+        InfoMatrixParams params = infoMatrix->params;
+        float slotHeight = 55.0f;
         if (infoMatrix->tab == 3)
-            h = 71.0f;
-        Pos2W p(0.0f, h * t.slot);
+            slotHeight = 71.0f;
+        Pos2W p(0.0f, slotHeight * params.slot);
         Layout_SetPartOffsetNamed(&infoMatrix->tabLayout, g_InfoMatrixSharCsr01Part, (const Vec2 *)&p);
         Layout_SetPartOffsetNamed(&infoMatrix->tabLayout, g_InfoMatrixShar32x3201Part, (const Vec2 *)&p);
         Layout_SetPartOffsetNamed(&infoMatrix->tabLayout, g_InfoMatrixSharCsr02Part, (const Vec2 *)&p);
@@ -2042,7 +2062,7 @@ void InfoMatrix_Update(InfoMatrix *infoMatrix)
         LayoutColor color = Layout_GetPartColor(&infoMatrix->tabLayout, part);
         SetPartColors(&infoMatrix->indicator1240, color);
     }
-    InfoMatrixParams *sb = &infoMatrix->params;
+    InfoMatrixParams *shown = &infoMatrix->params;
     if (InfoMatrix_IsState(&infoMatrix->state, InfoMatrix_UpdateOpen_method) ||
         InfoMatrix_IsState(&infoMatrix->state, InfoMatrix_UpdateMain_method) ||
         InfoMatrix_IsState(&infoMatrix->state, InfoMatrix_UpdateClose_method)) {
@@ -2055,56 +2075,56 @@ void InfoMatrix_Update(InfoMatrix *infoMatrix)
             Pos2W p(0.0f, 0.0f);
             Layout_GetPartPos(&infoMatrix->tabLayout, part, (Vec2 *)&p);
             p.x -= 8.0f;
-            Pos2W q(0.0f, 0.0f);
-            Layout_ReadPartPos(&infoMatrix->tabLayout, g_InfoMatrixMtxWiseup00Part, q);
-            LayoutColor e = Layout_GetPartColorNamed(&infoMatrix->tabLayout, g_InfoMatrixMtxWiseup00Part);
+            Pos2W markPos(0.0f, 0.0f);
+            Layout_ReadPartPos(&infoMatrix->tabLayout, g_InfoMatrixMtxWiseup00Part, markPos);
+            LayoutColor markColor = Layout_GetPartColorNamed(&infoMatrix->tabLayout, g_InfoMatrixMtxWiseup00Part);
             for (int i = 0; i < 8; i++) {
-                int k = i;
-                if (InfoMatrix_HasAnyGroup((unsigned int)&infoMatrix->groups[i], k)) {
-                    LayoutColor d = e;
-                    if (d.a >= 0xFF)
-                        d.a = (int)infoMatrix->current.pulse;
+                int chara = i;
+                if (InfoMatrix_HasAnyGroup((unsigned int)&infoMatrix->groups[i], chara)) {
+                    LayoutColor shownColor = markColor;
+                    if (shownColor.a >= 0xFF)
+                        shownColor.a = (int)infoMatrix->current.pulse;
                     Show(&infoMatrix->surfaces860[i]);
-                    (infoMatrix->surfaces860[i].pos) = q;
-                    SetAlpha(&infoMatrix->surfaces860[i], d);
+                    (infoMatrix->surfaces860[i].pos) = markPos;
+                    SetAlpha(&infoMatrix->surfaces860[i], shownColor);
                 }
-                int col = color.word;
-                if (i == sb->chara)
-                    col = Rgba(0x0D, 0x30, 0x48, color.a);
-                const char *t = (const char *)InfoMatrix_GetCharaName(infoMatrix, k);
-                if (!t)
-                    t = (const char *)Chunk_Find(&infoMatrix->text, 0);
-                Layout_DrawText(
-                    &infoMatrix->tabLayout, (const Vec2 *)&p, (const Vec2 *)&g_InfoMatrixTextSize, t, col, 0, 3);
+                int textColor = color.word;
+                if (i == shown->chara)
+                    textColor = Rgba(0x0D, 0x30, 0x48, color.a);
+                const char *params = (const char *)InfoMatrix_GetCharaName(infoMatrix, chara);
+                if (!params)
+                    params = (const char *)Chunk_Find(&infoMatrix->text, 0);
+                Layout_DrawText(&infoMatrix->tabLayout, (const Vec2 *)&p, (const Vec2 *)&g_InfoMatrixTextSize, params,
+                    textColor, 0, 3);
                 p.y += 21.0f;
-                q.y += 21.0f;
+                markPos.y += 21.0f;
             }
         }
         if (infoMatrix->tab == 0) {
-            InfoMatrixParams t = infoMatrix->params;
-            int id = t.chara;
-            Pos2W v(-8.0f, 0.0f);
-            LayoutColor c1 = Layout_GetPartColorNamed(&infoMatrix->tabLayout, g_InfoMatrixFont01Part2);
+            InfoMatrixParams params = infoMatrix->params;
+            int id = params.chara;
+            Pos2W textOffset(-8.0f, 0.0f);
+            LayoutColor color1 = Layout_GetPartColorNamed(&infoMatrix->tabLayout, g_InfoMatrixFont01Part2);
             if (InfoMatrix_CheckRule((MenuGroupData *)infoMatrix->rules, 0, id))
                 Layout_DrawTextNamed(&infoMatrix->tabLayout, g_InfoMatrixFont01Part2,
-                    (const Vec2 *)&g_InfoMatrixTextSize, infoMatrix->head[0], (const Vec2 *)&v, 0, 3,
-                    c1.a << 24 | 0xF0F0F0, true);
+                    (const Vec2 *)&g_InfoMatrixTextSize, infoMatrix->head[0], (const Vec2 *)&textOffset, 0, 3,
+                    color1.a << 24 | 0xF0F0F0, true);
             else if (InfoMatrix_CheckRule((MenuGroupData *)infoMatrix->rules, 1, id))
                 Layout_DrawTextNamed(&infoMatrix->tabLayout, g_InfoMatrixFont01Part2,
-                    (const Vec2 *)&g_InfoMatrixTextSize, infoMatrix->head[1], (const Vec2 *)&v, 0, 3,
-                    c1.a << 24 | 0xF0F0F0, true);
-            LayoutColor c2 = Layout_GetPartColorNamed(&infoMatrix->tabLayout, g_InfoMatrixFont02Part);
+                    (const Vec2 *)&g_InfoMatrixTextSize, infoMatrix->head[1], (const Vec2 *)&textOffset, 0, 3,
+                    color1.a << 24 | 0xF0F0F0, true);
+            LayoutColor color2 = Layout_GetPartColorNamed(&infoMatrix->tabLayout, g_InfoMatrixFont02Part);
             if (InfoMatrix_CheckRule((MenuGroupData *)infoMatrix->rules, 2, id))
                 Layout_DrawTextNamed(&infoMatrix->tabLayout, g_InfoMatrixFont02Part,
-                    (const Vec2 *)&g_InfoMatrixTextSize, infoMatrix->head[2], (const Vec2 *)&v, 0, 3,
-                    c2.a << 24 | 0xF0F0F0, true);
+                    (const Vec2 *)&g_InfoMatrixTextSize, infoMatrix->head[2], (const Vec2 *)&textOffset, 0, 3,
+                    color2.a << 24 | 0xF0F0F0, true);
             else if (InfoMatrix_CheckRule((MenuGroupData *)infoMatrix->rules, 3, id))
                 Layout_DrawTextNamed(&infoMatrix->tabLayout, g_InfoMatrixFont02Part,
-                    (const Vec2 *)&g_InfoMatrixTextSize, infoMatrix->head[3], (const Vec2 *)&v, 0, 3,
-                    c2.a << 24 | 0xF0F0F0, true);
+                    (const Vec2 *)&g_InfoMatrixTextSize, infoMatrix->head[3], (const Vec2 *)&textOffset, 0, 3,
+                    color2.a << 24 | 0xF0F0F0, true);
             if (InfoMatrix_CheckRule((MenuGroupData *)infoMatrix->rules, 6, id)) {
-                const char *t = infoMatrix->lines[0];
-                bool ruby = Text_HasRuby((char *)t);
+                const char *params = infoMatrix->lines[0];
+                bool ruby = Text_HasRuby((char *)params);
                 const char *nm = ruby ? g_InfoMatrixFont06Part : g_InfoMatrixFont03Part;
                 Pos2W p(0.0f, 0.0f);
                 Layout_ReadPartPos(&infoMatrix->tabLayout, nm, p);
@@ -2114,10 +2134,10 @@ void InfoMatrix_Update(InfoMatrix *infoMatrix)
                 LayoutColor color = Layout_GetPartColorNamed(&infoMatrix->tabLayout, nm);
                 color.r = color.g = color.b = 0xF0;
                 Layout_DrawFormattedText(&infoMatrix->tabLayout, (const Vec2 *)&p, (const Vec2 *)&g_InfoMatrixTextSize,
-                    t, 0x100, color.word, 0, 3);
+                    params, 0x100, color.word, 0, 3);
             } else if (InfoMatrix_CheckRule((MenuGroupData *)infoMatrix->rules, 7, id)) {
-                const char *t = infoMatrix->lines[1];
-                bool ruby = Text_HasRuby((char *)t);
+                const char *params = infoMatrix->lines[1];
+                bool ruby = Text_HasRuby((char *)params);
                 const char *nm = ruby ? g_InfoMatrixFont06Part : g_InfoMatrixFont03Part;
                 Pos2W p(0.0f, 0.0f);
                 Layout_ReadPartPos(&infoMatrix->tabLayout, nm, p);
@@ -2127,15 +2147,15 @@ void InfoMatrix_Update(InfoMatrix *infoMatrix)
                 LayoutColor color = Layout_GetPartColorNamed(&infoMatrix->tabLayout, nm);
                 color.r = color.g = color.b = 0xF0;
                 Layout_DrawFormattedText(&infoMatrix->tabLayout, (const Vec2 *)&p, (const Vec2 *)&g_InfoMatrixTextSize,
-                    t, 0x100, color.word, 0, 3);
+                    params, 0x100, color.word, 0, 3);
             }
             {
-                LayoutColor c3 = Layout_GetPartColorNamed(&infoMatrix->tabLayout, g_InfoMatrixFont04Part);
-                DrawThirdRuleLine(infoMatrix, id, v, c3);
+                LayoutColor color3 = Layout_GetPartColorNamed(&infoMatrix->tabLayout, g_InfoMatrixFont04Part);
+                DrawThirdRuleLine(infoMatrix, id, textOffset, color3);
             }
             {
-                LayoutColor c4 = Layout_GetPartColorNamed(&infoMatrix->tabLayout, g_InfoMatrixFont05Part);
-                DrawFourthRuleLine(infoMatrix, id, v, c4);
+                LayoutColor color4 = Layout_GetPartColorNamed(&infoMatrix->tabLayout, g_InfoMatrixFont05Part);
+                DrawFourthRuleLine(infoMatrix, id, textOffset, color4);
             }
         }
     }
@@ -2146,7 +2166,7 @@ void InfoMatrix_Update(InfoMatrix *infoMatrix)
         Layout_GetPartPos(&infoMatrix->tabLayout, part, (Vec2 *)&p);
         for (int i = 0; i < 8; i++)
             Hide(&infoMatrix->charaIcons[i]);
-        ShowCharaIcons(infoMatrix, sb, color, p);
+        ShowCharaIcons(infoMatrix, shown, color, p);
     }
     {
         int part = Layout_FindPart(&infoMatrix->tabLayout, s_mtx_no_01);
@@ -2155,7 +2175,7 @@ void InfoMatrix_Update(InfoMatrix *infoMatrix)
         Layout_GetPartPos(&infoMatrix->tabLayout, part, (Vec2 *)&p);
         for (int i = 0; i < 8; i++)
             Hide(&infoMatrix->numbers[i]);
-        ShowCharaNumbers(infoMatrix, sb, color, p);
+        ShowCharaNumbers(infoMatrix, shown, color, p);
     }
     {
         LayoutColor color = Layout_GetPartColorNamed(&infoMatrix->tabLayout, g_InfoMatrixMtxRank00Part);
@@ -2178,279 +2198,193 @@ void InfoMatrix_Update(InfoMatrix *infoMatrix)
         Hide(&infoMatrix->surfacesAE0[i]);
     if (infoMatrix->openStep == 2 && infoMatrix->tab == 0) {
         LayoutColor color;
-        if (InfoMatrixEx_SelectAvailableGroup(&infoMatrix->current, 4, sb->chara) ||
-            InfoMatrixEx_SelectAvailableGroup(&infoMatrix->current, 5, sb->chara)) {
+        if (InfoMatrixEx_SelectAvailableGroup(&infoMatrix->current, 4, shown->chara) ||
+            InfoMatrixEx_SelectAvailableGroup(&infoMatrix->current, 5, shown->chara)) {
             Pos2W p(0.0f, 0.0f);
             Layout_GetPartPos(&infoMatrix->tabLayout, 0x15, (Vec2 *)&p);
             p.x -= 2.0f;
-            LayoutColor d = Layout_GetPartColor(&infoMatrix->tabLayout, 0x15);
-            if (d.a >= 0xFF)
-                d.a = (int)infoMatrix->current.pulse;
+            LayoutColor shownColor = Layout_GetPartColor(&infoMatrix->tabLayout, 0x15);
+            if (shownColor.a >= 0xFF)
+                shownColor.a = (int)infoMatrix->current.pulse;
             Show(&infoMatrix->surfacesAE0[0]);
             (infoMatrix->surfacesAE0[0].pos) = p;
-            SetAlpha(&infoMatrix->surfacesAE0[0], d);
+            SetAlpha(&infoMatrix->surfacesAE0[0], shownColor);
         }
         color = Layout_GetPartColorNamed(&infoMatrix->tabLayout, g_InfoMatrixMtxWiseup01Part);
-        if (InfoMatrixEx_SelectAvailableGroup(&infoMatrix->current, 0, sb->chara) ||
-            InfoMatrixEx_SelectAvailableGroup(&infoMatrix->current, 1, sb->chara)) {
+        if (InfoMatrixEx_SelectAvailableGroup(&infoMatrix->current, 0, shown->chara) ||
+            InfoMatrixEx_SelectAvailableGroup(&infoMatrix->current, 1, shown->chara)) {
             Pos2W p(0.0f, 0.0f);
             Layout_ReadPartPos(&infoMatrix->tabLayout, g_InfoMatrixMtxWiseup01Part, p);
             p.y += 22.0f;
-            Show(&infoMatrix->surfacesAE0[1]);
-            (infoMatrix->surfacesAE0[1].pos) = p;
-            LayoutColor d = color;
-            if (d.a >= 0xFF)
-                d.a = (int)infoMatrix->current.pulse;
-            SetAlpha(&infoMatrix->surfacesAE0[1], d);
+            SHOW_PULSING(surfacesAE0[1], p, color)
         }
-        if (InfoMatrixEx_SelectAvailableGroup(&infoMatrix->current, 2, sb->chara) ||
-            InfoMatrixEx_SelectAvailableGroup(&infoMatrix->current, 3, sb->chara)) {
+        if (InfoMatrixEx_SelectAvailableGroup(&infoMatrix->current, 2, shown->chara) ||
+            InfoMatrixEx_SelectAvailableGroup(&infoMatrix->current, 3, shown->chara)) {
             Pos2W p(0.0f, 0.0f);
             Layout_ReadPartPos(&infoMatrix->tabLayout, g_InfoMatrixMtxWiseup01Part, p);
-            Show(&infoMatrix->surfacesAE0[2]);
-            (infoMatrix->surfacesAE0[2].pos) = p;
-            LayoutColor d = color;
-            if (d.a >= 0xFF)
-                d.a = (int)infoMatrix->current.pulse;
-            SetAlpha(&infoMatrix->surfacesAE0[2], d);
+            SHOW_PULSING(surfacesAE0[2], p, color)
         }
-        if (InfoMatrixEx_SelectAvailableGroup(&infoMatrix->current, 6, sb->chara) ||
-            InfoMatrixEx_SelectAvailableGroup(&infoMatrix->current, 7, sb->chara)) {
+        if (InfoMatrixEx_SelectAvailableGroup(&infoMatrix->current, 6, shown->chara) ||
+            InfoMatrixEx_SelectAvailableGroup(&infoMatrix->current, 7, shown->chara)) {
             Pos2W p(0.0f, 0.0f);
             Layout_ReadPartPos(&infoMatrix->tabLayout, g_InfoMatrixMtxWiseup01Part, p);
             p.y += 49.0f;
-            Show(&infoMatrix->surfacesAE0[3]);
-            (infoMatrix->surfacesAE0[3].pos) = p;
-            LayoutColor d = color;
-            if (d.a >= 0xFF)
-                d.a = (int)infoMatrix->current.pulse;
-            SetAlpha(&infoMatrix->surfacesAE0[3], d);
+            SHOW_PULSING(surfacesAE0[3], p, color)
         }
-        if (InfoMatrixEx_SelectAvailableGroup(&infoMatrix->current, 8, sb->chara) ||
-            InfoMatrixEx_SelectAvailableGroup(&infoMatrix->current, 9, sb->chara) ||
-            InfoMatrixEx_SelectAvailableGroup(&infoMatrix->current, 10, sb->chara) ||
-            InfoMatrixEx_SelectAvailableGroup(&infoMatrix->current, 11, sb->chara)) {
+        if (InfoMatrixEx_SelectAvailableGroup(&infoMatrix->current, 8, shown->chara) ||
+            InfoMatrixEx_SelectAvailableGroup(&infoMatrix->current, 9, shown->chara) ||
+            InfoMatrixEx_SelectAvailableGroup(&infoMatrix->current, 10, shown->chara) ||
+            InfoMatrixEx_SelectAvailableGroup(&infoMatrix->current, 11, shown->chara)) {
             Pos2W p(0.0f, 0.0f);
             Layout_ReadPartPos(&infoMatrix->tabLayout, g_InfoMatrixMtxWiseup01Part, p);
             p.y += 80.0f;
-            Show(&infoMatrix->surfacesAE0[4]);
-            (infoMatrix->surfacesAE0[4].pos) = p;
-            LayoutColor d = color;
-            if (d.a >= 0xFF)
-                d.a = (int)infoMatrix->current.pulse;
-            SetAlpha(&infoMatrix->surfacesAE0[4], d);
+            SHOW_PULSING(surfacesAE0[4], p, color)
         }
-        Pos2W off(-2.0f, 1.0f);
-        Pos2W arr[3];
+        Pos2W offset(-2.0f, 1.0f);
+        Pos2W widths[3];
         color = Layout_GetPartColor(&infoMatrix->tabLayout, 0x1A);
-        if (InfoMatrixEx_SelectAvailableGroup(&infoMatrix->current, 16, sb->chara)) {
+        if (InfoMatrixEx_SelectAvailableGroup(&infoMatrix->current, 16, shown->chara)) {
             Pos2W p(0.0f, 0.0f);
             Layout_GetPartPos(&infoMatrix->tabLayout, 0x1A, (Vec2 *)&p);
-            p += off;
-            Show(&infoMatrix->surfacesAE0[5]);
-            (infoMatrix->surfacesAE0[5].pos) = p;
-            LayoutColor d = color;
-            if (d.a >= 0xFF)
-                d.a = (int)infoMatrix->current.pulse;
-            SetAlpha(&infoMatrix->surfacesAE0[5], d);
+            p += offset;
+            SHOW_PULSING(surfacesAE0[5], p, color)
         }
-        if (InfoMatrixEx_SelectAvailableGroup(&infoMatrix->current, 17, sb->chara)) {
+        if (InfoMatrixEx_SelectAvailableGroup(&infoMatrix->current, 17, shown->chara)) {
             Pos2W p(0.0f, 0.0f);
             Layout_GetPartPos(&infoMatrix->tabLayout, 0x1A, (Vec2 *)&p);
             p.x += 57.0f;
-            p += off;
-            Show(&infoMatrix->surfacesAE0[6]);
-            (infoMatrix->surfacesAE0[6].pos) = p;
-            LayoutColor d = color;
-            if (d.a >= 0xFF)
-                d.a = (int)infoMatrix->current.pulse;
-            SetAlpha(&infoMatrix->surfacesAE0[6], d);
+            p += offset;
+            SHOW_PULSING(surfacesAE0[6], p, color)
         }
-        if (InfoMatrixEx_SelectAvailableGroup(&infoMatrix->current, 18, sb->chara)) {
+        if (InfoMatrixEx_SelectAvailableGroup(&infoMatrix->current, 18, shown->chara)) {
             Pos2W p(0.0f, 0.0f);
             Layout_GetPartPos(&infoMatrix->tabLayout, 0x1A, (Vec2 *)&p);
             p.x += 114.0f;
-            p += off;
-            Show(&infoMatrix->surfacesAE0[7]);
-            (infoMatrix->surfacesAE0[7].pos) = p;
-            LayoutColor d = color;
-            if (d.a >= 0xFF)
-                d.a = (int)infoMatrix->current.pulse;
-            SetAlpha(&infoMatrix->surfacesAE0[7], d);
+            p += offset;
+            SHOW_PULSING(surfacesAE0[7], p, color)
         }
-        if (InfoMatrixEx_SelectAvailableGroup(&infoMatrix->current, 19, sb->chara)) {
+        if (InfoMatrixEx_SelectAvailableGroup(&infoMatrix->current, 19, shown->chara)) {
             Pos2W p(0.0f, 0.0f);
             Layout_GetPartPos(&infoMatrix->tabLayout, 0x1A, (Vec2 *)&p);
             p.x += 171.0f;
-            p += off;
-            Show(&infoMatrix->surfacesAE0[8]);
-            (infoMatrix->surfacesAE0[8].pos) = p;
-            LayoutColor d = color;
-            if (d.a >= 0xFF)
-                d.a = (int)infoMatrix->current.pulse;
-            SetAlpha(&infoMatrix->surfacesAE0[8], d);
+            p += offset;
+            SHOW_PULSING(surfacesAE0[8], p, color)
         }
-        if (InfoMatrixEx_SelectAvailableGroup(&infoMatrix->current, 20, sb->chara)) {
+        if (InfoMatrixEx_SelectAvailableGroup(&infoMatrix->current, 20, shown->chara)) {
             Pos2W p(0.0f, 0.0f);
             Layout_GetPartPos(&infoMatrix->tabLayout, 0x1A, (Vec2 *)&p);
             p.x += 228.0f;
-            p += off;
-            Show(&infoMatrix->surfacesAE0[9]);
-            (infoMatrix->surfacesAE0[9].pos) = p;
-            LayoutColor d = color;
-            if (d.a >= 0xFF)
-                d.a = (int)infoMatrix->current.pulse;
-            SetAlpha(&infoMatrix->surfacesAE0[9], d);
+            p += offset;
+            SHOW_PULSING(surfacesAE0[9], p, color)
         }
         for (int i = 0; i < 3; i++) {
-            arr[i].x = arr[i].y = 0.0f;
-            int n = 0x30;
-            if (InfoMatrix_CheckRule((MenuGroupData *)infoMatrix->rules, 0x15 + i * 2, sb->chara) == 1)
-                n = InfoMatrix_GetEntryState(infoMatrix, i);
-            else if (InfoMatrix_CheckRule((MenuGroupData *)infoMatrix->rules, 0x16 + i * 2, sb->chara) == 1)
-                n = InfoMatrix_GetEntryState(infoMatrix, i);
-            int a = -1;
-            int b = 0;
-            if (InfoMatrix_GetNameImage((int)infoMatrix, n, &a, &b))
-                arr[i].x = (float)b;
+            widths[i].x = widths[i].y = 0.0f;
+            int entry = 0x30;
+            if (InfoMatrix_CheckRule((MenuGroupData *)infoMatrix->rules, 0x15 + i * 2, shown->chara) == 1)
+                entry = InfoMatrix_GetEntryState(infoMatrix, i);
+            else if (InfoMatrix_CheckRule((MenuGroupData *)infoMatrix->rules, 0x16 + i * 2, shown->chara) == 1)
+                entry = InfoMatrix_GetEntryState(infoMatrix, i);
+            int image = -1;
+            int width = 0;
+            if (InfoMatrix_GetNameImage((int)infoMatrix, entry, &image, &width))
+                widths[i].x = (float)width;
         }
         Pos2W pos(0.0f, 0.0f);
         Layout_ReadPartPos(&infoMatrix->tabLayout, g_InfoMatrixMtxSkill00Part, pos);
         color = Layout_GetPartColorNamed(&infoMatrix->tabLayout, g_InfoMatrixMtxSkill00Part);
-        if (InfoMatrixEx_SelectAvailableGroup(&infoMatrix->current, 21, sb->chara)) {
+        if (InfoMatrixEx_SelectAvailableGroup(&infoMatrix->current, 21, shown->chara)) {
             Pos2W p(pos.x, pos.y);
-            Show(&infoMatrix->surfacesAE0[10]);
-            (infoMatrix->surfacesAE0[10].pos) = p;
-            LayoutColor d = color;
-            if (d.a >= 0xFF)
-                d.a = (int)infoMatrix->current.pulse;
-            SetAlpha(&infoMatrix->surfacesAE0[10], d);
-        } else if (InfoMatrixEx_SelectAvailableGroup(&infoMatrix->current, 22, sb->chara)) {
+            SHOW_PULSING(surfacesAE0[10], p, color)
+        } else if (InfoMatrixEx_SelectAvailableGroup(&infoMatrix->current, 22, shown->chara)) {
             Pos2W p(pos.x, pos.y);
-            Show(&infoMatrix->surfacesAE0[10]);
-            (infoMatrix->surfacesAE0[10].pos) = p;
-            LayoutColor d = color;
-            if (d.a >= 0xFF)
-                d.a = (int)infoMatrix->current.pulse;
-            SetAlpha(&infoMatrix->surfacesAE0[10], d);
+            SHOW_PULSING(surfacesAE0[10], p, color)
         }
-        if (InfoMatrixEx_SelectAvailableGroup(&infoMatrix->current, 23, sb->chara)) {
+        if (InfoMatrixEx_SelectAvailableGroup(&infoMatrix->current, 23, shown->chara)) {
             Pos2W p(pos.x, pos.y);
-            p += arr[0];
-            Show(&infoMatrix->surfacesAE0[11]);
-            (infoMatrix->surfacesAE0[11].pos) = p;
-            LayoutColor d = color;
-            if (d.a >= 0xFF)
-                d.a = (int)infoMatrix->current.pulse;
-            SetAlpha(&infoMatrix->surfacesAE0[11], d);
-        } else if (InfoMatrixEx_SelectAvailableGroup(&infoMatrix->current, 24, sb->chara)) {
+            p += widths[0];
+            SHOW_PULSING(surfacesAE0[11], p, color)
+        } else if (InfoMatrixEx_SelectAvailableGroup(&infoMatrix->current, 24, shown->chara)) {
             Pos2W p(pos.x, pos.y);
-            p += arr[0];
-            Show(&infoMatrix->surfacesAE0[11]);
-            (infoMatrix->surfacesAE0[11].pos) = p;
-            LayoutColor d = color;
-            if (d.a >= 0xFF)
-                d.a = (int)infoMatrix->current.pulse;
-            SetAlpha(&infoMatrix->surfacesAE0[11], d);
+            p += widths[0];
+            SHOW_PULSING(surfacesAE0[11], p, color)
         }
-        if (InfoMatrixEx_SelectAvailableGroup(&infoMatrix->current, 25, sb->chara)) {
+        if (InfoMatrixEx_SelectAvailableGroup(&infoMatrix->current, 25, shown->chara)) {
             Pos2W p(pos.x, pos.y);
-            p += arr[0];
-            p += arr[1];
-            Show(&infoMatrix->surfacesAE0[12]);
-            (infoMatrix->surfacesAE0[12].pos) = p;
-            LayoutColor d = color;
-            if (d.a >= 0xFF)
-                d.a = (int)infoMatrix->current.pulse;
-            SetAlpha(&infoMatrix->surfacesAE0[12], d);
-        } else if (InfoMatrixEx_SelectAvailableGroup(&infoMatrix->current, 26, sb->chara)) {
+            p += widths[0];
+            p += widths[1];
+            SHOW_PULSING(surfacesAE0[12], p, color)
+        } else if (InfoMatrixEx_SelectAvailableGroup(&infoMatrix->current, 26, shown->chara)) {
             Pos2W p(pos.x, pos.y);
-            p += arr[0];
-            p += arr[1];
-            Show(&infoMatrix->surfacesAE0[12]);
-            (infoMatrix->surfacesAE0[12].pos) = p;
-            LayoutColor d = color;
-            if (d.a >= 0xFF)
-                d.a = (int)infoMatrix->current.pulse;
-            SetAlpha(&infoMatrix->surfacesAE0[12], d);
+            p += widths[0];
+            p += widths[1];
+            SHOW_PULSING(surfacesAE0[12], p, color)
         }
     }
     if (InfoMatrix_IsState(&infoMatrix->state, InfoMatrix_UpdateOpen_method) ||
         InfoMatrix_IsState(&infoMatrix->state, InfoMatrix_UpdateMain_method) ||
         InfoMatrix_IsState(&infoMatrix->state, InfoMatrix_UpdateClose_method)) {
-        InfoMatrixParams *sd = &infoMatrix->params;
-        const char *n1 = 0;
-        bool b1 = false;
-        const char *n2 = 0;
-        bool b2 = false;
-        const char *n3 = 0;
-        bool b3 = false;
-        InfoMatrix_GetTabNames(
-            &infoMatrix->current, sd->chara, infoMatrix->tab, (char **)&n1, &b1, (char **)&n2, &b2, (char **)&n3, &b3);
+        InfoMatrixParams *tabParams = &infoMatrix->params;
+        const char *name0 = 0;
+        bool lit0 = false;
+        const char *name1 = 0;
+        bool lit1 = false;
+        const char *name2 = 0;
+        bool lit2 = false;
+        InfoMatrix_GetTabNames(&infoMatrix->current, tabParams->chara, infoMatrix->tab, (char **)&name0, &lit0,
+            (char **)&name1, &lit1, (char **)&name2, &lit2);
         Pos2W p(0.0f, 0.0f);
         LayoutColor color;
-        if (b1) {
-            Layout_ReadPartPos(&infoMatrix->tabLayout, n1, p);
-            color = Layout_GetPartColorNamed(&infoMatrix->tabLayout, n1);
-            Show(&infoMatrix->surfacesFE0[0]);
-            (infoMatrix->surfacesFE0[0].pos) = p;
-            LayoutColor d = color;
-            if (d.a >= 0xFF)
-                d.a = (int)infoMatrix->current.pulse;
-            SetAlpha(&infoMatrix->surfacesFE0[0], d);
+        if (lit0) {
+            Layout_ReadPartPos(&infoMatrix->tabLayout, name0, p);
+            color = Layout_GetPartColorNamed(&infoMatrix->tabLayout, name0);
+            SHOW_PULSING(surfacesFE0[0], p, color)
         } else
             Hide(&infoMatrix->surfacesFE0[0]);
-        if (b2) {
-            Layout_ReadPartPos(&infoMatrix->tabLayout, n2, p);
-            color = Layout_GetPartColorNamed(&infoMatrix->tabLayout, n2);
-            Show(&infoMatrix->surfacesFE0[1]);
-            (infoMatrix->surfacesFE0[1].pos) = p;
-            LayoutColor d = color;
-            if (d.a >= 0xFF)
-                d.a = (int)infoMatrix->current.pulse;
-            SetAlpha(&infoMatrix->surfacesFE0[1], d);
+        if (lit1) {
+            Layout_ReadPartPos(&infoMatrix->tabLayout, name1, p);
+            color = Layout_GetPartColorNamed(&infoMatrix->tabLayout, name1);
+            SHOW_PULSING(surfacesFE0[1], p, color)
         } else
             Hide(&infoMatrix->surfacesFE0[1]);
-        if (b3) {
-            Layout_ReadPartPos(&infoMatrix->tabLayout, n3, p);
-            color = Layout_GetPartColorNamed(&infoMatrix->tabLayout, n3);
-            Show(&infoMatrix->surfacesFE0[2]);
-            (infoMatrix->surfacesFE0[2].pos) = p;
-            LayoutColor d = color;
-            if (d.a >= 0xFF)
-                d.a = (int)infoMatrix->current.pulse;
-            SetAlpha(&infoMatrix->surfacesFE0[2], d);
+        if (lit2) {
+            Layout_ReadPartPos(&infoMatrix->tabLayout, name2, p);
+            color = Layout_GetPartColorNamed(&infoMatrix->tabLayout, name2);
+            SHOW_PULSING(surfacesFE0[2], p, color)
         } else
             Hide(&infoMatrix->surfacesFE0[2]);
     }
     if (InfoMatrix_IsState(&infoMatrix->state, InfoMatrix_UpdateOpen_method) ||
         InfoMatrix_IsState(&infoMatrix->state, InfoMatrix_UpdateMain_method) ||
         InfoMatrix_IsState(&infoMatrix->state, InfoMatrix_UpdateClose_method)) {
-        InfoMatrixParams *sc = &infoMatrix->params;
+        InfoMatrixParams *shownParams = &infoMatrix->params;
         int part = Layout_FindPart(&infoMatrix->tabLayout, g_InfoMatrixMtxSkill00Part);
         Pos2W p(0.0f, 0.0f);
         Layout_GetPartPos(&infoMatrix->tabLayout, part, (Vec2 *)&p);
         LayoutColor color = Layout_GetPartColor(&infoMatrix->tabLayout, part);
         for (int i = 0; i < 3; i++) {
-            int n = 0x30;
-            if (InfoMatrix_CheckRule((MenuGroupData *)infoMatrix->rules, 0x15 + i * 2, sc->chara) == 1)
-                n = InfoMatrix_GetEntryState(infoMatrix, i);
-            else if (InfoMatrix_CheckRule((MenuGroupData *)infoMatrix->rules, 0x16 + i * 2, sc->chara) == 1)
-                n = InfoMatrix_GetEntryState(infoMatrix, i);
-            int a = -1;
-            int b = 0;
-            if (InfoMatrix_GetNameImage((int)infoMatrix, n, &a, &b)) {
+            int entry = 0x30;
+            if (InfoMatrix_CheckRule((MenuGroupData *)infoMatrix->rules, 0x15 + i * 2, shownParams->chara) == 1)
+                entry = InfoMatrix_GetEntryState(infoMatrix, i);
+            else if (InfoMatrix_CheckRule((MenuGroupData *)infoMatrix->rules, 0x16 + i * 2, shownParams->chara) == 1)
+                entry = InfoMatrix_GetEntryState(infoMatrix, i);
+            int image = -1;
+            int width = 0;
+            if (InfoMatrix_GetNameImage((int)infoMatrix, entry, &image, &width)) {
                 (infoMatrix->surfaces1120[i].pos) = p;
-                Surface_SetResource(&infoMatrix->surfaces1120[i], a);
+                Surface_SetResource(&infoMatrix->surfaces1120[i], image);
                 SetAlpha(&infoMatrix->surfaces1120[i], color);
                 Show(&infoMatrix->surfaces1120[i]);
-                p.x += (float)b;
+                p.x += (float)width;
             } else
                 Hide(&infoMatrix->surfaces1120[i]);
         }
     }
     MenuIndicator_Update(&infoMatrix->indicator1240);
     MenuIndicator_Update(&infoMatrix->indicator12A0);
-    if (sb->finished == 1)
+    if (shown->finished == 1)
         InfoMatrix_Close();
 }
+
+#undef SHOW_PULSING
+
+#undef SHOW_PULSING

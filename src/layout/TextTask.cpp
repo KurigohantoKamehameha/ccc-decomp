@@ -73,22 +73,23 @@ typedef struct View {
 
 int TextTask_Update(MobLayout *mobLayout, RenderTask *renderTask)
 {
-    TextScroll *sc = (TextScroll *)(((RenderTask *)renderTask)->param);
-    int r = 1;
-    int m;
-    int n;
+    TextScroll *scroll = (TextScroll *)(((RenderTask *)renderTask)->param);
+    int result = 1;
+    int endTime;
+    int length;
     char *buf;
     char *text;
-    if (sc == 0 || sc->position == -1)
-        return r;
-    sc->position += ((View *)mobLayout)->owner->speed;
-    n = Text_Parse((const char *)(((RenderTask *)renderTask)->data), sc->width, sc->height, -1, -1, 0, 0, 0, 0, &n, 10);
+    if (scroll == 0 || scroll->position == -1)
+        return result;
+    scroll->position += ((View *)mobLayout)->owner->speed;
+    length = Text_Parse((const char *)(((RenderTask *)renderTask)->data), scroll->width, scroll->height, -1, -1, 0, 0,
+        0, 0, &length, 10);
     text = (char *)(((RenderTask *)renderTask)->data);
-    buf = TextBuf_Reserve(n + 1);
-    buf = Text_Expand(text, buf, n + 1);
-    Text_Parse(buf, sc->width, sc->height, -1, -1, 0, 0, sc->charDelay, &m, 0, 10);
-    m = (m + sc->fadeSpan) << 8;
-    if (sc->position >= m)
-        sc->position = -1;
-    return r;
+    buf = TextBuf_Reserve(length + 1);
+    buf = Text_Expand(text, buf, length + 1);
+    Text_Parse(buf, scroll->width, scroll->height, -1, -1, 0, 0, scroll->charDelay, &endTime, 0, 10);
+    endTime = (endTime + scroll->fadeSpan) << 8;
+    if (scroll->position >= endTime)
+        scroll->position = -1;
+    return result;
 }

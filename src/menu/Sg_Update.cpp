@@ -21,24 +21,24 @@ void Sg_Update(Sg *sg)
     MenuIndicator_Update(&sg->indicator);
     if (sg->mode == 1) {
         Layout_Update(&sg->profileLayout);
-        SgParams st = sg->params;
-        if (st.textPage >= 0) {
-            int h = TextField_CalcHeight((int)((char *)sg + st.textPage * 0x800 + 0xDD0), 0x1C) - 7;
-            if (h < 0)
-                h = 0;
-            int r = MenuInput_SelectUpDown(&st.scroll, h, 0, 0);
-            if (r) {
-                Sg_SetParam(&sg->state, &st);
-                if (r == 1)
+        SgParams params = sg->params;
+        if (params.textPage >= 0) {
+            int lastLine = TextField_CalcHeight((int)((char *)sg + params.textPage * 0x800 + 0xDD0), 0x1C) - 7;
+            if (lastLine < 0)
+                lastLine = 0;
+            int direction = MenuInput_SelectUpDown(&params.scroll, lastLine, 0, 0);
+            if (direction) {
+                Sg_SetParam(&sg->state, &params);
+                if (direction == 1)
                     ScrollBar_ScrollUp(&sg->scrollBar, 1);
-                else if (r == 2)
+                else if (direction == 2)
                     ScrollBar_ScrollDown(&sg->scrollBar, 1);
             }
         }
     }
     SgAsset_Update(&sg->asset);
-    SgParams st2 = g_Sg->params;
-    if (st2.finished == 1)
+    SgParams current = g_Sg->params;
+    if (current.finished == 1)
         Sg_Close();
 }
 }

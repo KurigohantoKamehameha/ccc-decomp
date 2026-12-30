@@ -14,26 +14,26 @@ typedef struct Surface Surface;
 #ifdef __cplusplus
 extern "C" {
 #endif
-void InfoMatrix_CallState(const void *f, void *o);
+void InfoMatrix_CallState(const void *state, void *matrix);
 int InfoMatrix_CheckRule(MenuGroupData *data, int id, int selection);
 void InfoMatrix_Close(void);
-void InfoMatrix_Dispose(InfoMatrix *matrix, unsigned int param_2);
+void InfoMatrix_Dispose(InfoMatrix *matrix, unsigned int mode);
 void InfoMatrix_Draw(InfoMatrix *matrix);
-void InfoMatrix_DrawHeader(InfoMatrix *matrix, const char *t0, const char *t1, const char *n0, const char *n1);
+void InfoMatrix_DrawHeader(InfoMatrix *matrix, const char *title, const char *text, const char *titlePart, const char *textPart);
 void InfoMatrix_Finish(InfoMatrix *matrix);
 int InfoMatrix_Get(void);
 unsigned int InfoMatrix_GetCharaName(InfoMatrix *matrix, int chara);
-void InfoMatrix_GetCharaTexture(InfoMatrix *infoMatrix, int i, int *out);
+void InfoMatrix_GetCharaTexture(InfoMatrix *infoMatrix, int index, int *out);
 int InfoMatrix_GetCurrentText(InfoMatrix *infoMatrix);
 int InfoMatrix_GetEntryState(InfoMatrix *matrix, int sub);
 int InfoMatrix_GetFirstLevel(void);
 int InfoMatrix_GetIconState(int id);
 int InfoMatrix_GetIdEntryState(InfoMatrix *matrix, int id, int sub);
 int InfoMatrix_GetLevel(int id);
-int InfoMatrix_GetRules(int p0);
-int InfoMatrix_GetRulesById(int arg0);
+int InfoMatrix_GetRules(int index);
+int InfoMatrix_GetRulesById(int id);
 int InfoMatrix_GetRulesId(InfoMatrix *infoMatrix, int p1);
-char *InfoMatrix_GetText(InfoMatrix *matrix, int i, int n, int m);
+char *InfoMatrix_GetText(InfoMatrix *matrix, int chara, int tab, int slot);
 unsigned int InfoMatrix_HasAnyGroup(unsigned int groups, unsigned int index);
 InfoMatrix *InfoMatrix_Init(InfoMatrix *matrix, int openedFromGame, int startChara);
 void InfoMatrix_InitGroups(MenuGroups *groups, int id, const MenuGroupData *data);
@@ -56,11 +56,11 @@ int InfoMatrix_UpdateLevel(InfoMatrix *matrix);
 void InfoMatrix_UpdateList(InfoMatrix *screen);
 void InfoMatrix_UpdateMain(InfoMatrix *matrix);
 void InfoMatrix_UpdateOpen(InfoMatrix *matrix);
-void InfoMatrix_UpdatePulse(void *oArg);
+void InfoMatrix_UpdatePulse(void *groupsArg);
 #ifdef __cplusplus
-void InfoMatrix_DrawEntry(InfoMatrix *matrix, const char *text1, const char *text2, const char *part1, const char *part2, const char *part3, const Pos2 &off1, const Pos2 &off2, const Pos2 &off3, int unused, Surface *surf, bool icon, bool sel);
+void InfoMatrix_DrawEntry(InfoMatrix *matrix, const char *text1, const char *text2, const char *part1, const char *part2, const char *part3, const Pos2 &offset1, const Pos2 &offset2, const Pos2 &offset3, int unused, Surface *surf, bool icon, bool selected);
 bool InfoMatrix_GetNameImage(int a, int i, int *part, int *w);
-void InfoMatrix_GetTabNames(void *groups, int idx, int kind, char **n0, bool *b0, char **n1, bool *b1, char **n2, bool *b2);
+void InfoMatrix_GetTabNames(void *groups, int chara, int kind, char **name0, bool *lit0, char **name1, bool *lit1, char **name2, bool *lit2);
 bool InfoMatrix_IsState(ScreenState *state, ScreenStateFunc method);
 bool InfoMatrix_Open(int a, int b);
 void InfoMatrix_SetState(ScreenState *state, ScreenStateFunc method, bool force);

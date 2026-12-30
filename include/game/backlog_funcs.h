@@ -8,7 +8,7 @@ typedef struct Backlog Backlog;
 #ifdef __cplusplus
 extern "C" {
 #endif
-void Backlog_Add(int p0, int p1, int p2);
+void Backlog_Add(int text, int voice, int kind);
 int Backlog_AddBreak(Backlog *p0, int p1);
 void Backlog_AddLine(Backlog *backlog, int text, int voice, int kind);
 void Backlog_Clear(void);

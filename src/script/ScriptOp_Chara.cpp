@@ -598,7 +598,7 @@ FORCE_INLINE void TurnToActorOutOfView(Script *script, int *pc)
     Vec3WA position, targetPosition;
     Actor_GetPos(actor, &position);
     Actor_GetPos(target, &targetPosition);
-    Vec3_Sub((int)&targetPosition, (Vec3 *)&toTarget, &position);
+    Vec3_Sub(&targetPosition, (Vec3 *)&toTarget, &position);
     position = toTarget;
     float angle = Angle_AbsDiffRad(sceVfpuScalarAtan2(position.x, position.z), actor->returnYaw);
     SetResult(script, 0);
@@ -1486,16 +1486,16 @@ FORCE_INLINE void PlaceServantNearPlayer(Script *script)
         Vec3_CopyIfSet(&position, Actor_BackupPos(player));
         Vec3_CopyIfSet(&rotation, Actor_GetRotation(player));
         Vec3_Set((Vec3 *)&forward, 0.0f, 0.0f, 1.0f);
-        Vec3_Normalize((int)&forward, (Vec3 *)&unitForward);
+        Vec3_Normalize(&forward, (Vec3 *)&unitForward);
         Mat4_Identity(&turn);
         Mat4_RotateY(&turn, rotation.y);
         Mat4_RotateY(&turn, (float)angle * 3.1415927f / 180.0f);
         Vec3_Transform((Vec3 *)&forward, &turn, (Vec3 *)&forward);
         float distance = 0.84f;
         Pos3W *result = &servantPosition;
-        Vec3_Scale((int)&forward, (Vec3 *)&backward, -1.0f);
-        Vec3_Scale((int)&backward, (Vec3 *)&offset, distance);
-        Vec3_Add((int)&position, (Vec3 *)result, &offset);
+        Vec3_Scale(&forward, (Vec3 *)&backward, -1.0f);
+        Vec3_Scale(&backward, (Vec3 *)&offset, distance);
+        Vec3_Add(&position, (Vec3 *)result, &offset);
         Actor_SetPosVec(servant, result);
         Actor_SetRotationVec(servant, &rotation);
     }

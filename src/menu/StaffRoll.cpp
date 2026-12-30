@@ -263,10 +263,10 @@ void StaffRollState_Dtor(void *p, int flag)
 struct O;
 typedef void (O::*Fn)();
 
-void StaffRoll_CallState(const void *f, void *o)
+void StaffRoll_CallState(const void *state, void *staffRoll)
 {
-    if (*((const Fn *)f))
-        (((O *)o)->**((const Fn *)f))();
+    if (*((const Fn *)state))
+        (((O *)staffRoll)->**((const Fn *)state))();
 }
 
 void StaffRoll_SetStateRef(ScreenState *state, const ScreenStateFunc *method, bool force)

@@ -6,9 +6,9 @@ struct R {
 
 extern "C" void BustTex_FindById(struct R *, int);
 
-int BustTex_GetPath(int a)
+int BustTex_GetPath(int id)
 {
-    struct R r;
-    BustTex_FindById(&r, a);
-    return r.c;
+    struct R entry;
+    BustTex_FindById(&entry, id);
+    return entry.c;
 }

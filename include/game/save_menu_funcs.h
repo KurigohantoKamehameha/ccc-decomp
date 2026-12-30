@@ -10,7 +10,7 @@ typedef struct SaveMenuParams SaveMenuParams;
 #ifdef __cplusplus
 extern "C" {
 #endif
-void SaveMenu_CallState(const void *f, SaveMenu *o);
+void SaveMenu_CallState(const void *state, SaveMenu *o);
 int SaveMenu_CanSaveHere(SaveMenu *menu);
 void SaveMenu_Close(void);
 SaveMenu *SaveMenu_Ctor(SaveMenu *screen, int kind, int first, int second);

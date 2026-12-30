@@ -25,24 +25,24 @@ Gauge *Gauge_Ctor(Gauge *gauge)
     return gauge;
 }
 
-void Gauge_Dtor(int p0, int p1)
+void Gauge_Dtor(int gauge, int mode)
 {
-    if (p0 == 0) {
+    if (gauge == 0) {
         return;
     }
-    Gauge_Release((void *)p0);
-    if ((p1 & 1) == 0) {
+    Gauge_Release((void *)gauge);
+    if ((mode & 1) == 0) {
         return;
     }
-    Mem_Free((void *)(p0));
+    Mem_Free((void *)(gauge));
 }
 
-void Gauge_Setup(Gauge *gauge, const Vec2W *vector, Vec2A *src, int a, int layer, int priority, float f)
+void Gauge_Setup(Gauge *gauge, const Vec2W *size, Vec2A *pos, int image, int layer, int priority, float rate)
 {
-    Gauge_SetImage(gauge, a);
-    Gauge_SetRate(gauge, f);
-    Gauge_SetPos(gauge, (const Pos2W *)src);
-    (*(Vec2W *)&gauge->width) = *vector;
+    Gauge_SetImage(gauge, image);
+    Gauge_SetRate(gauge, rate);
+    Gauge_SetPos(gauge, (const Pos2W *)pos);
+    (*(Vec2W *)&gauge->width) = *size;
     gauge->layer = layer;
     gauge->priority = priority;
 }

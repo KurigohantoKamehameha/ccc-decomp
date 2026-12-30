@@ -145,10 +145,10 @@ void DayEndState_Dtor(void *p, int flag)
 struct O;
 typedef void (O::*Fn)();
 
-void DayEnd_CallState(const void *f, DayEnd *dayEnd)
+void DayEnd_CallState(const void *state, DayEnd *dayEnd)
 {
-    if (*((const Fn *)f))
-        (((O *)dayEnd)->**((const Fn *)f))();
+    if (*((const Fn *)state))
+        (((O *)dayEnd)->**((const Fn *)state))();
 }
 
 void DayEnd_SetStateRef(ScreenState *state, const ScreenStateFunc *method, bool force)

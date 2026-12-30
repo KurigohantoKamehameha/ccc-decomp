@@ -11,75 +11,76 @@ struct __attribute__((aligned(16))) Mtx4 {
     int m[16];
 };
 
-int Box_ContainsPoint(Vec3 *a0, Vec3 *a1, Vec3 *a2, const Mat44A *matrix)
+int Box_ContainsPoint(Vec3 *point, Vec3 *low, Vec3 *high, const Mat44A *matrix)
 {
-    struct Mtx4 m2;
-    struct Vec3 p;
-    struct Mtx4 m1;
-    struct Vec4A r;
-    struct Vec4A v;
-    Mat4_Inverse((Mat4 *)&m1, (void *)matrix);
-    m2 = m1;
-    v.x = a0->x;
-    v.y = a0->y;
-    v.z = a0->z;
-    v.w = 1.0f;
-    Vfpu_Mat4TransformVec4(&r, &m2, &v);
-    if (r.w != 0.0f) {
-        p.x = r.x / r.w;
-        p.y = r.y / r.w;
-        p.z = r.z / r.w;
+    struct Mtx4 toBox;
+    struct Vec3 local;
+    struct Mtx4 inverse;
+    struct Vec4A moved;
+    struct Vec4A world;
+    Mat4_Inverse((Mat4 *)&inverse, (void *)matrix);
+    toBox = inverse;
+    world.x = point->x;
+    world.y = point->y;
+    world.z = point->z;
+    world.w = 1.0f;
+    Vfpu_Mat4TransformVec4(&moved, &toBox, &world);
+    if (moved.w != 0.0f) {
+        local.x = moved.x / moved.w;
+        local.y = moved.y / moved.w;
+        local.z = moved.z / moved.w;
     } else {
-        p.x = r.x;
-        p.y = r.y;
-        p.z = r.z;
+        local.x = moved.x;
+        local.y = moved.y;
+        local.z = moved.z;
     }
-    if (p.x >= a1->x && p.y >= a1->y && p.z >= a1->z && p.x <= a2->x && p.y <= a2->y && p.z <= a2->z) {
+    if (local.x >= low->x && local.y >= low->y && local.z >= low->z && local.x <= high->x && local.y <= high->y &&
+        local.z <= high->z) {
         return 1;
     }
     return 0;
 }
 
-float Box_GetDistance(Vec4 *pos, Vec4 *mn, Vec4 *mx, Mat4A *obj)
+float Box_GetDistance(Vec4 *pos, Vec4 *low, Vec4 *high, Mat4A *box)
 {
-    float d = 0.0f;
-    Mat4 m;
-    Vec4 p;
-    Vec4 *pp = &p;
-    if (obj) {
-        Mat4 t;
-        Vec4 o;
-        Vec4 v;
-        Mat4_Inverse(&t, obj);
-        m = t;
-        v.x = pos->x;
-        v.y = pos->y;
-        v.z = pos->z;
-        v.w = 1.0f;
-        Vfpu_Mat4TransformVec4(&o, &m, &v);
-        if (o.w != 0.0f) {
-            p.x = o.x / o.w;
-            p.y = o.y / o.w;
-            p.z = o.z / o.w;
+    float sum = 0.0f;
+    Mat4 toBox;
+    Vec4 local;
+    Vec4 *localPtr = &local;
+    if (box) {
+        Mat4 inverse;
+        Vec4 moved;
+        Vec4 world;
+        Mat4_Inverse(&inverse, box);
+        toBox = inverse;
+        world.x = pos->x;
+        world.y = pos->y;
+        world.z = pos->z;
+        world.w = 1.0f;
+        Vfpu_Mat4TransformVec4(&moved, &toBox, &world);
+        if (moved.w != 0.0f) {
+            local.x = moved.x / moved.w;
+            local.y = moved.y / moved.w;
+            local.z = moved.z / moved.w;
         } else {
-            p.x = o.x;
-            p.y = o.y;
-            p.z = o.z;
+            local.x = moved.x;
+            local.y = moved.y;
+            local.z = moved.z;
         }
     } else {
-        memcpy(pp, pos, sizeof(Vec4));
+        memcpy(localPtr, pos, sizeof(Vec4));
     }
-    if (p.x < mn->x)
-        d += (p.x - mn->x) * (p.x - mn->x);
-    if (p.x > mx->x)
-        d += (p.x - mx->x) * (p.x - mx->x);
-    if (p.y < mn->y)
-        d += (p.y - mn->y) * (p.y - mn->y);
-    if (p.y > mx->y)
-        d += (p.y - mx->y) * (p.y - mx->y);
-    if (p.z < mn->z)
-        d += (p.z - mn->z) * (p.z - mn->z);
-    if (p.z > mx->z)
-        d += (p.z - mx->z) * (p.z - mx->z);
-    return sqrt(d);
+    if (local.x < low->x)
+        sum += (local.x - low->x) * (local.x - low->x);
+    if (local.x > high->x)
+        sum += (local.x - high->x) * (local.x - high->x);
+    if (local.y < low->y)
+        sum += (local.y - low->y) * (local.y - low->y);
+    if (local.y > high->y)
+        sum += (local.y - high->y) * (local.y - high->y);
+    if (local.z < low->z)
+        sum += (local.z - low->z) * (local.z - low->z);
+    if (local.z > high->z)
+        sum += (local.z - high->z) * (local.z - high->z);
+    return sqrt(sum);
 }

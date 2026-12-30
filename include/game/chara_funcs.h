@@ -63,12 +63,12 @@ void Chara_InitMp(Actor *actor);
 void Chara_LoadAtk(AttackOwner *actor);
 void Chara_LoadCamBank(BattleUnit *unit);
 CharacterData *Chara_LoadData(int id, unsigned int flags, int arg10, int arg0C, unsigned char mode);
-void Chara_LoadDungeonIcon(int key, int alt, unsigned char c, unsigned char d);
+void Chara_LoadDungeonIcon(int id, int variant, unsigned char isEx, unsigned char async);
 void Chara_LoadModelFiles(CharacterData *model, int flags, int unused, int motion, unsigned char async);
 void Chara_LoadMotion(Actor *actor);
 void *Chara_LoadTextures(int character, int variant, int kind, Model *slot, unsigned char mode);
 int Chara_PickSkillCmd(Actor *actor, int kind);
-void Chara_RecalcMaxMp(Actor *actor, unsigned char f);
+void Chara_RecalcMaxMp(Actor *actor, unsigned char mode);
 void Chara_ReleaseCommon(void);
 void Chara_ReleaseMotion(Actor *actor);
 void Chara_ReleaseResources(Actor *actor, unsigned char full);
@@ -82,7 +82,7 @@ void Chara_SetCharaId(Actor *actor, int charaId);
 void Chara_SetTaskEnabled(unsigned char a);
 #ifdef __cplusplus
 void Chara_InitParams(Actor *actor, int id, void *data, bool own);
-Actor *Chara_LoadModel(int side, int kind, int id, int slot, int charaId, bool player, int arg6, int arg7, int unused, int num, int variant, bool quiet, bool force, bool alt, bool async);
+Actor *Chara_LoadModel(int side, int kind, int id, int slot, int charaId, bool player, int params, int arg7, int unused, int variantIndex, int variant, bool quiet, bool force, bool isEx, bool async);
 }
 #endif
 

@@ -13,16 +13,16 @@
 
 struct T;
 
-bool AreaTitle_Open(int a)
+bool AreaTitle_Open(int area)
 {
-    if (!g_AreaTitle && a >= 0 && a < 0x19) {
-        T *r = 0;
-        T *p = (T *)Mem_New(0x100);
-        if (p) {
-            AreaTitle_Ctor((AreaTitle *)p, a);
-            r = p;
+    if (!g_AreaTitle && area >= 0 && area < 0x19) {
+        T *title = 0;
+        T *memory = (T *)Mem_New(0x100);
+        if (memory) {
+            AreaTitle_Ctor((AreaTitle *)memory, area);
+            title = memory;
         }
-        g_AreaTitle = (AreaTitle *)r;
+        g_AreaTitle = (AreaTitle *)title;
     }
     return g_AreaTitle != 0;
 }

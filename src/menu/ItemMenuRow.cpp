@@ -2,24 +2,24 @@
 #include "game/mem_funcs.h"
 #include "game/surface_funcs.h"
 
-int ItemMenuRow_Ctor(int arg0)
+int ItemMenuRow_Ctor(int row)
 {
-    Surface_Ctor((Surface *)arg0);
-    Surface_Ctor((Surface *)(void *)(arg0 + 0x50));
-    Surface_Ctor((Surface *)(void *)(arg0 + 0xA0));
-    Surface_Ctor((Surface *)(void *)(arg0 + 0xF0));
-    return arg0;
+    Surface_Ctor((Surface *)row);
+    Surface_Ctor((Surface *)(void *)(row + 0x50));
+    Surface_Ctor((Surface *)(void *)(row + 0xA0));
+    Surface_Ctor((Surface *)(void *)(row + 0xF0));
+    return row;
 }
 
-void ItemMenuRow_Dtor(int arg0, int arg1)
+void ItemMenuRow_Dtor(int row, int mode)
 {
-    if (arg0 != 0) {
-        Surface_Dtor((Surface *)(arg0 + 0xF0), 2);
-        Surface_Dtor((Surface *)(arg0 + 0xA0), 2);
-        Surface_Dtor((Surface *)(arg0 + 0x50), 2);
-        Surface_Dtor((Surface *)arg0, 2);
-        if (arg1 & 1) {
-            Mem_Free((void *)(arg0));
+    if (row != 0) {
+        Surface_Dtor((Surface *)(row + 0xF0), 2);
+        Surface_Dtor((Surface *)(row + 0xA0), 2);
+        Surface_Dtor((Surface *)(row + 0x50), 2);
+        Surface_Dtor((Surface *)row, 2);
+        if (mode & 1) {
+            Mem_Free((void *)(row));
         }
     }
 }

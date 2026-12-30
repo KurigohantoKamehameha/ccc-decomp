@@ -14,7 +14,7 @@ int Tutorial_IsOpen(void);
 int Tutorial_IsReady(Tutorial *tutorial);
 int Tutorial_LoadAssets(Tutorial *self);
 void Tutorial_LoadPack(Tutorial *tutorial, int id);
-void Tutorial_Open(int p0);
+void Tutorial_Open(int kind);
 void Tutorial_RequestPack(int i);
 void Tutorial_SetPage(Tutorial *tutorial, int page);
 void Tutorial_Unload(Tutorial *tutorial);

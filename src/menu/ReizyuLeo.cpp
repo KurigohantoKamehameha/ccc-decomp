@@ -62,24 +62,24 @@ void ReizyuLeo_Draw(ReizyuLeo *leo)
     Layout_Draw(&leo->layout);
 }
 
-int ReizyuLeo_LoadAssets(int param_1)
+int ReizyuLeo_LoadAssets(int reizyu)
 {
-    int iVar1;
-    int iVar2;
+    int loaded;
+    int layout;
 
-    Task_Ctor((Task *)param_1, 0);
-    iVar2 = param_1 + 0x50;
-    *(unsigned char **)(param_1 + 0x44) = (unsigned char *)&ReizyuLeo_vtable;
-    Layout_Init((Layout *)iVar2);
-    iVar1 = (int)LayoutRes_Load(s_interface_reizyu_leo_rei_10_dat, 0x447, (int)1);
-    if (((iVar1 != 0) && (iVar1 = (int)ResTable_Add(s_interface_reizyu_leo_rei_10_mot_mob, 0x446), iVar1 != 0)) &&
-        (iVar1 = TexBank_Load(s_interface_reizyu_leo_rei_10_txb, 0x146, 0), iVar1 != 0)) {
-        Layout_Setup((Layout *)iVar2, 0x447, 0x446, 0x146, 1, 1);
-        Layout_PlayMotion((Layout *)iVar2, 0, 1, 0);
-        Task_AddChild(g_RootTask, (Task *)param_1);
-        Task_SetPriority((Task *)param_1, 7);
+    Task_Ctor((Task *)reizyu, 0);
+    layout = reizyu + 0x50;
+    *(unsigned char **)(reizyu + 0x44) = (unsigned char *)&ReizyuLeo_vtable;
+    Layout_Init((Layout *)layout);
+    loaded = (int)LayoutRes_Load(s_interface_reizyu_leo_rei_10_dat, 0x447, (int)1);
+    if (((loaded != 0) && (loaded = (int)ResTable_Add(s_interface_reizyu_leo_rei_10_mot_mob, 0x446), loaded != 0)) &&
+        (loaded = TexBank_Load(s_interface_reizyu_leo_rei_10_txb, 0x146, 0), loaded != 0)) {
+        Layout_Setup((Layout *)layout, 0x447, 0x446, 0x146, 1, 1);
+        Layout_PlayMotion((Layout *)layout, 0, 1, 0);
+        Task_AddChild(g_RootTask, (Task *)reizyu);
+        Task_SetPriority((Task *)reizyu, 7);
     }
-    return param_1;
+    return reizyu;
 }
 
 void ReizyuLeo_Dtor(ReizyuLeo *leo, int f)

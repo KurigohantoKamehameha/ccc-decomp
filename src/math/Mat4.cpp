@@ -74,64 +74,64 @@ struct M {
     V4 r[4];
 };
 
-inline const V4 &row(const M *self, int i)
+inline const V4 &Row(const M *matrix, int index)
 {
-    return self->r[i];
+    return matrix->r[index];
 }
 
 float Mat4_GetPitch(const Mat4 *matrix)
 {
     const M *m = (const M *)matrix;
     float r;
-    float v = row(m, 1).z() * row(m, 2).y();
+    float v = Row(m, 1).z() * Row(m, 2).y();
     if (v != 1.0f && v != -1.0f)
         r = sceVfpuScalarAtan2(
-            -row(m, 2).y(), Vfpu_Sqrtf(row(m, 2).x() * row(m, 2).x() + row(m, 2).z() * row(m, 2).z()));
+            -Row(m, 2).y(), Vfpu_Sqrtf(Row(m, 2).x() * Row(m, 2).x() + Row(m, 2).z() * Row(m, 2).z()));
     else
-        r = row(m, 2).y() * -1.5707964f;
+        r = Row(m, 2).y() * -1.5707964f;
     return r;
 }
 
-float Mat4_GetYaw(void *mArg)
+float Mat4_GetYaw(void *matrixArg)
 {
-    M *m = (M *)mArg;
-    float v = row(m, 1).z() * row(m, 2).y();
-    if (v != 1.0f && v != -1.0f)
-        return sceVfpuScalarAtan2(row(m, 2).x(), row(m, 2).z());
+    M *matrix = (M *)matrixArg;
+    float sine = Row(matrix, 1).z() * Row(matrix, 2).y();
+    if (sine != 1.0f && sine != -1.0f)
+        return sceVfpuScalarAtan2(Row(matrix, 2).x(), Row(matrix, 2).z());
     return 0.0f;
 }
 
-float Mat4_GetRoll(void *m)
+float Mat4_GetRoll(void *matrix)
 {
-    float v = row((M *)m, 1).z() * row((M *)m, 2).y();
-    if (v != 1.0f && v != -1.0f) {
-        const float &a = row((M *)m, 0).y();
-        return sceVfpuScalarAtan2(a, row((M *)m, 1).y());
+    float sine = Row((M *)matrix, 1).z() * Row((M *)matrix, 2).y();
+    if (sine != 1.0f && sine != -1.0f) {
+        const float &side = Row((M *)matrix, 0).y();
+        return sceVfpuScalarAtan2(side, Row((M *)matrix, 1).y());
     }
     return 0.0f;
 }
 
-float *Mat4_Set(Mat4A *mArg, float a, float b, float c, float d, float e, float f, float g, float h, float i, float j,
-    float k, float l, float n, float o, float p, float q)
+float *Mat4_Set(Mat4A *matrixArg, float a, float b, float c, float d, float e, float f, float g, float h, float i,
+    float j, float k, float l, float n, float o, float p, float q)
 {
-    float *m = (float *)mArg;
-    m[0] = a;
-    m[1] = b;
-    m[2] = c;
-    m[3] = d;
-    m[4] = e;
-    m[5] = f;
-    m[6] = g;
-    m[7] = h;
-    m[8] = i;
-    m[9] = j;
-    m[10] = k;
-    m[11] = l;
-    m[12] = n;
-    m[13] = o;
-    m[14] = p;
-    m[15] = q;
-    return m;
+    float *out = (float *)matrixArg;
+    out[0] = a;
+    out[1] = b;
+    out[2] = c;
+    out[3] = d;
+    out[4] = e;
+    out[5] = f;
+    out[6] = g;
+    out[7] = h;
+    out[8] = i;
+    out[9] = j;
+    out[10] = k;
+    out[11] = l;
+    out[12] = n;
+    out[13] = o;
+    out[14] = p;
+    out[15] = q;
+    return out;
 }
 
 float Mat4_Determinant(Mat4 *matrix)
@@ -181,23 +181,23 @@ void Mat4_Identity(Mat4 *matrix)
     Vfpu_Mat4Identity(matrix);
 }
 
-float *Mat4_TransformPoint(float *out, const float *in, const float *m)
+float *Mat4_TransformPoint(float *out, const float *in, const float *matrix)
 {
-    float v[3];
-    memcpy_fast(v, in, 0xC);
-    out[0] = m[0] * v[0] + m[4] * v[1] + m[8] * v[2] + m[12];
-    out[1] = m[1] * v[0] + m[5] * v[1] + m[9] * v[2] + m[13];
-    out[2] = m[2] * v[0] + m[6] * v[1] + m[10] * v[2] + m[14];
+    float point[3];
+    memcpy_fast(point, in, 0xC);
+    out[0] = matrix[0] * point[0] + matrix[4] * point[1] + matrix[8] * point[2] + matrix[12];
+    out[1] = matrix[1] * point[0] + matrix[5] * point[1] + matrix[9] * point[2] + matrix[13];
+    out[2] = matrix[2] * point[0] + matrix[6] * point[1] + matrix[10] * point[2] + matrix[14];
     return out;
 }
 
-float *Mat4_TransformDir(float *out, const float *in, const float *m)
+float *Mat4_TransformDir(float *out, const float *in, const float *matrix)
 {
-    float v[3];
-    memcpy_fast(v, in, 0xC);
-    out[0] = m[0] * v[0] + m[4] * v[1] + m[8] * v[2];
-    out[1] = m[1] * v[0] + m[5] * v[1] + m[9] * v[2];
-    out[2] = m[2] * v[0] + m[6] * v[1] + m[10] * v[2];
+    float dir[3];
+    memcpy_fast(dir, in, 0xC);
+    out[0] = matrix[0] * dir[0] + matrix[4] * dir[1] + matrix[8] * dir[2];
+    out[1] = matrix[1] * dir[0] + matrix[5] * dir[1] + matrix[9] * dir[2];
+    out[2] = matrix[2] * dir[0] + matrix[6] * dir[1] + matrix[10] * dir[2];
     return out;
 }
 
@@ -340,7 +340,7 @@ Mat4 *Mat4_ScaleRow2(Mat4 *matrix, const void *p1Arg, float x0)
     return matrix;
 }
 
-void Mat4_RotateY(Mat4 *matrix, float arg1)
+void Mat4_RotateY(Mat4 *matrix, float angle)
 {
-    sceVfpuMatrix4RotY(matrix, matrix, arg1);
+    sceVfpuMatrix4RotY(matrix, matrix, angle);
 }

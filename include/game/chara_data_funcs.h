@@ -19,7 +19,7 @@ void CharaData_FreeAll(void);
 int CharaData_GetModel(CharacterData *data, Model *model, int path, int tagged);
 int CharaData_GetModelFlags(ActorSettings *actorSettings, int arg1);
 int CharaData_GetMotionPak(CharacterData *data, int i, int *out, int name, bool force, bool pooled);
-unsigned int CharaData_GetScript(CharacterData *data, unsigned int *param_2, unsigned int path);
+unsigned int CharaData_GetScript(CharacterData *data, unsigned int *script, unsigned int path);
 int CharaData_GetUvAnimPak(CharacterData *data, int *out, int name, unsigned char flag);
 void CharaData_InitList(void);
 void CharaData_ReleaseModel(CharacterData *characterData, int a);

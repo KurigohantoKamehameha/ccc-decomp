@@ -9,8 +9,8 @@ typedef struct Vec4 Vec4;
 #ifdef __cplusplus
 extern "C" {
 #endif
-int Box_ContainsPoint(Vec3 *a0, Vec3 *a1, Vec3 *a2, const Mat44A *a3);
-float Box_GetDistance(Vec4 *pos, Vec4 *mn, Vec4 *mx, Mat4A *obj);
+int Box_ContainsPoint(Vec3 *point, Vec3 *low, Vec3 *high, const Mat44A *a3);
+float Box_GetDistance(Vec4 *pos, Vec4 *low, Vec4 *high, Mat4A *box);
 #ifdef __cplusplus
 }
 #endif

@@ -25,9 +25,9 @@ void ListCursor_Reset(ListCursor *cursor)
     cursor->repeat = 0;
 }
 
-inline bool Held(Pad *p, int i)
+inline bool Held(Pad *pad, int button)
 {
-    return p->btn[i].pressed == 0 || p->btn[i].pressed == 1;
+    return pad->btn[button].pressed == 0 || pad->btn[button].pressed == 1;
 }
 
 inline int Min3(const int &a, const int &b)

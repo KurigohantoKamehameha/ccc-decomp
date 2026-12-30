@@ -62,84 +62,84 @@ static inline float Ratio(float x, float n)
 }
 
 #define SHOW(v)                                                                                                        \
-    LayoutMob_ShowPartNamed(((Layout *)o->statusMob), "sta_base_svt", v);                                              \
-    LayoutMob_ShowPartNamed(((Layout *)o->statusMob), "sta_base_mst", v);                                              \
-    LayoutMob_ShowPartNamed(((Layout *)o->statusMob), "no_svt_hp", v);                                                 \
-    LayoutMob_ShowPartNamed(((Layout *)o->statusMob), "no_svt_mp", v);                                                 \
-    LayoutMob_ShowPartNamed(((Layout *)o->statusMob), "no_mst_mp", v);                                                 \
-    LayoutMob_ShowPartNamed(((Layout *)o->statusMob), "gauge_base00", v);                                              \
-    LayoutMob_ShowPartNamed(((Layout *)o->statusMob), "gauge_base01", v);                                              \
-    LayoutMob_ShowPartNamed(((Layout *)o->statusMob), "gauge_base02", v);                                              \
-    LayoutMob_ShowPartNamed(((Layout *)o->statusMob), "gauge_00", v);                                                  \
-    LayoutMob_ShowPartNamed(((Layout *)o->statusMob), "gauge_01", v);                                                  \
-    LayoutMob_ShowPartNamed(((Layout *)o->statusMob), "gauge_02", v);                                                  \
-    LayoutMob_ShowPartNamed(((Layout *)o->statusMob), "svt_name", v);                                                  \
-    LayoutMob_ShowPartNamed(((Layout *)o->statusMob), "mst_name", v);
+    LayoutMob_ShowPartNamed(((Layout *)hud->statusMob), "sta_base_svt", v);                                            \
+    LayoutMob_ShowPartNamed(((Layout *)hud->statusMob), "sta_base_mst", v);                                            \
+    LayoutMob_ShowPartNamed(((Layout *)hud->statusMob), "no_svt_hp", v);                                               \
+    LayoutMob_ShowPartNamed(((Layout *)hud->statusMob), "no_svt_mp", v);                                               \
+    LayoutMob_ShowPartNamed(((Layout *)hud->statusMob), "no_mst_mp", v);                                               \
+    LayoutMob_ShowPartNamed(((Layout *)hud->statusMob), "gauge_base00", v);                                            \
+    LayoutMob_ShowPartNamed(((Layout *)hud->statusMob), "gauge_base01", v);                                            \
+    LayoutMob_ShowPartNamed(((Layout *)hud->statusMob), "gauge_base02", v);                                            \
+    LayoutMob_ShowPartNamed(((Layout *)hud->statusMob), "gauge_00", v);                                                \
+    LayoutMob_ShowPartNamed(((Layout *)hud->statusMob), "gauge_01", v);                                                \
+    LayoutMob_ShowPartNamed(((Layout *)hud->statusMob), "gauge_02", v);                                                \
+    LayoutMob_ShowPartNamed(((Layout *)hud->statusMob), "svt_name", v);                                                \
+    LayoutMob_ShowPartNamed(((Layout *)hud->statusMob), "mst_name", v);
 
-void DungeonHud_DrawCounters(DungeonHud *o)
+void DungeonHud_DrawCounters(DungeonHud *hud)
 {
-    if (!o->visible) {
+    if (!hud->visible) {
         SHOW(0)
         return;
     }
     SHOW(1)
-    Part *part = ((Layout *)o->statusMob)->mdl->f50;
-    int parts[3], ids[11], vals[3];
+    Part *part = ((Layout *)hud->statusMob)->mdl->f50;
+    int parts[3], digitImages[11], values[3];
     char buf[0x28];
     float scale;
     parts[0] = 2;
     parts[1] = 3;
     parts[2] = 4;
-    ids[0] = 0x1340016;
-    ids[1] = 0x1340017;
-    ids[2] = 0x1340018;
-    ids[3] = 0x1340019;
-    ids[4] = 0x134001A;
-    ids[5] = 0x134001B;
-    ids[6] = 0x134001C;
-    ids[7] = 0x134001D;
-    ids[8] = 0x134001E;
-    ids[9] = 0x134001F;
+    digitImages[0] = 0x1340016;
+    digitImages[1] = 0x1340017;
+    digitImages[2] = 0x1340018;
+    digitImages[3] = 0x1340019;
+    digitImages[4] = 0x134001A;
+    digitImages[5] = 0x134001B;
+    digitImages[6] = 0x134001C;
+    digitImages[7] = 0x134001D;
+    digitImages[8] = 0x134001E;
+    digitImages[9] = 0x134001F;
     scale = 1.0f;
-    if (((Layout *)o->statusMob)->animIndex == 2 && !(((Layout *)o->statusMob)->flags & 2)) {
-        float n = 16.0f;
-        scale = Clamp01(Ratio(part->f1AC, n));
+    if (((Layout *)hud->statusMob)->animIndex == 2 && !(((Layout *)hud->statusMob)->flags & 2)) {
+        float frames = 16.0f;
+        scale = Clamp01(Ratio(part->f1AC, frames));
     }
-    vals[0] = (int)(g_Save.servantHp * scale);
-    vals[1] = (int)(g_Save.servantMp * scale);
-    vals[2] = (int)(g_Save.masterMp * scale);
+    values[0] = (int)(g_Save.servantHp * scale);
+    values[1] = (int)(g_Save.servantMp * scale);
+    values[2] = (int)(g_Save.masterMp * scale);
     memset(buf, 0, 0x20);
-    for (unsigned int k = 0; k < 3; k++) {
-        Part *part = &((Layout *)o->statusMob)->mdl->parts[parts[k]];
+    for (unsigned int counter = 0; counter < 3; counter++) {
+        Part *part = &((Layout *)hud->statusMob)->mdl->parts[parts[counter]];
         int any = 0;
-        int v = vals[k];
-        sprintf(buf, "%04d", v);
+        int value = values[counter];
+        sprintf(buf, "%04d", value);
         for (int i = 0; i < 4; i++) {
-            int d = buf[i] - '0';
+            int digit = buf[i] - '0';
             unsigned int color = 0;
-            if (d)
+            if (digit)
                 any = 1;
-            const char *nm = g_DungeonHudCounterParts[k];
-            Part *named = LayoutMob_GetPartNamed(((Layout *)o->statusMob), nm);
+            const char *partName = g_DungeonHudCounterParts[counter];
+            Part *named = LayoutMob_GetPartNamed(((Layout *)hud->statusMob), partName);
             if (named) {
-                if (!(any | d) && i != 3) {
-                    Rgba c;
-                    int a = (int)(named->color.a / 255.0f * 150.0f);
-                    Rgba *q = &named->color;
+                if (!(any | digit) && i != 3) {
+                    Rgba faded;
+                    int alpha = (int)(named->color.a / 255.0f * 150.0f);
+                    Rgba *partColor = &named->color;
                     {
-                        signed char x = q->r, y = q->g, z = q->b;
-                        c.r = x;
-                        c.g = y;
-                        c.b = z;
+                        signed char x = partColor->r, y = partColor->g, z = partColor->b;
+                        faded.r = x;
+                        faded.g = y;
+                        faded.b = z;
                     }
-                    c.a = a;
-                    color = *(unsigned int *)&c;
+                    faded.a = alpha;
+                    color = *(unsigned int *)&faded;
                 } else {
                     color = named->rgba;
                 }
             }
-            Gfx_DrawSprite(
-                part->x + 8.0f + i * 12, part->y + 8.0f, 1.0f, 1.0f, 0.0f, color, 0, 0, ids[d], 0, part->priority);
+            Gfx_DrawSprite(part->x + 8.0f + i * 12, part->y + 8.0f, 1.0f, 1.0f, 0.0f, color, 0, 0, digitImages[digit],
+                0, part->priority);
         }
     }
 }

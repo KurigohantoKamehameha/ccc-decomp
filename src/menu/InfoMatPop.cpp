@@ -139,9 +139,9 @@ int InfoMatPop_IdToIndex(int a)
     return -1;
 }
 
-unsigned int InfoMatPop_IndexToId(unsigned int param_1)
+unsigned int InfoMatPop_IndexToId(unsigned int index)
 {
-    switch (param_1) {
+    switch (index) {
     case 0:
         return 0x24;
     case 1:
@@ -168,19 +168,19 @@ int InfoMatPop_GetIndex(int a)
     return InfoMatPop_IdToIndex(a);
 }
 
-unsigned int InfoMatPop_GetLastFlag(unsigned int param_1, unsigned int *param_2)
+unsigned int InfoMatPop_GetLastFlag(unsigned int id, unsigned int *flag)
 {
-    int iVar1;
-    unsigned int auStack_40[6];
-    unsigned int auStack_28[5];
-    unsigned int local_14;
-    unsigned int *new_var;
-    iVar1 = InfoMatPop_IdToIndex(param_1);
-    new_var = &local_14;
-    if ((iVar1 < 0) || ((iVar1 = InfoMatPop_GetFlagTables(iVar1, auStack_40, auStack_28), iVar1 == 0))) {
+    int index;
+    unsigned int firstFlags[6];
+    unsigned int secondFlags[5];
+    unsigned int lastFlag;
+    unsigned int *lastFlagPtr;
+    index = InfoMatPop_IdToIndex(id);
+    lastFlagPtr = &lastFlag;
+    if ((index < 0) || ((index = InfoMatPop_GetFlagTables(index, firstFlags, secondFlags), index == 0))) {
         return 0;
     }
-    *param_2 = local_14;
+    *flag = lastFlag;
     return 1;
 }
 
@@ -300,14 +300,14 @@ unsigned int InfoMatPop_GetFlagTables(unsigned int group, unsigned int *shown, u
     return 0;
 }
 
-inline void On(GameState *self, int f)
+inline void AddFlag(GameState *state, int flag)
 {
-    self->flags |= f;
+    state->flags |= flag;
 }
 
-inline void Off(GameState *self, int f)
+inline void RemoveFlag(GameState *state, int flag)
 {
-    self->flags &= ~f;
+    state->flags &= ~flag;
 }
 
 inline void Init(Surface *surface, int pri)
@@ -317,22 +317,22 @@ inline void Init(Surface *surface, int pri)
     Surface_SetResource(surface, -1);
 }
 
-inline int Cap(int n)
+inline int Cap(int count)
 {
-    if (n >= 5)
-        n = 4;
-    return n;
+    if (count >= 5)
+        count = 4;
+    return count;
 }
 
-static inline void StartPopup(InfoMatPop *pop, int &iconCount, int &n)
+static inline void StartPopup(InfoMatPop *pop, int &iconCount, int &wanted)
 {
     for (int i = 0; i < 4; i++)
         Init(&pop->icons[i], 14);
-    n = Cap(n);
+    wanted = Cap(wanted);
     {
-        iconCount = n;
+        iconCount = wanted;
         for (int i = 0; i < iconCount; i++) {
-            if (n == 4)
+            if (wanted == 4)
                 Surface_SetResource(&pop->icons[i], 0x1340015);
             else
                 Surface_SetResource(&pop->icons[i], 0x1340014);
@@ -341,7 +341,7 @@ static inline void StartPopup(InfoMatPop *pop, int &iconCount, int &n)
     }
     FileRef_Set((PopupDialog *)&pop->text, (*(int *)&g_InfoMatPopText.data), g_InfoMatPopText.size);
     GameState_Set(1);
-    On(&g_GameState, 0x20000000);
+    AddFlag(&g_GameState, 0x20000000);
     InfoMatPop_SetPhase(&pop->state, 3);
 }
 
@@ -421,7 +421,7 @@ void InfoMatPop_UpdateOpen(InfoMatPop *pop)
         break;
     case 5:
         if (Layout_IsMotionStop(&pop->layout) == 1) {
-            Off(&g_GameState, 0x20000000);
+            RemoveFlag(&g_GameState, 0x20000000);
             GameState_Set(0);
             Layout_Release(&pop->layout);
             InfoMatPop_SetPhase(&pop->state, 6);

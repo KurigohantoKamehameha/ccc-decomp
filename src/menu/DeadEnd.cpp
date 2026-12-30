@@ -315,10 +315,10 @@ void DeadEndState_Dtor(void *p, int flag)
 struct O;
 typedef void (O::*Fn)();
 
-void DeadEnd_CallState(const void *f, DeadEnd *deadEnd)
+void DeadEnd_CallState(const void *state, DeadEnd *deadEnd)
 {
-    if (*((const Fn *)f))
-        (((O *)deadEnd)->**((const Fn *)f))();
+    if (*((const Fn *)state))
+        (((O *)deadEnd)->**((const Fn *)state))();
 }
 
 void DeadEnd_SetStateRef(ScreenState *state, const ScreenStateFunc *method, bool force)

@@ -12,7 +12,7 @@ void HuntingGet_Dtor(HuntingGet *huntingGet, int f);
 int HuntingGet_GetMotion(HuntingGet *huntingGet, int k);
 int HuntingGet_IsOpen(void);
 int HuntingGet_IsWaiting(void);
-void HuntingGet_Open(int a);
+void HuntingGet_Open(int item);
 void HuntingGet_PlaySe(HuntingGet *huntingGet);
 void HuntingGet_RequestPack(HuntingGet *huntingGet);
 void HuntingGet_SetFlag2(void);

@@ -7,7 +7,7 @@ typedef struct State State;
 #ifdef __cplusplus
 extern "C" {
 #endif
-void MasterParam_CalcMaxMp(State *s, int arg1);
+void MasterParam_CalcMaxMp(State *s, int unusedMode);
 int MasterParam_Copy(MasterParam *param, int index);
 #ifdef __cplusplus
 }

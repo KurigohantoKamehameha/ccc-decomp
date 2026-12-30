@@ -14,12 +14,12 @@ struct S1 {
     int f8;
 };
 
-void BustTexEntry_Ctor(void *p0Arg)
+void BustTexEntry_Ctor(void *entryArg)
 {
-    S1 *p0 = (S1 *)p0Arg;
-    p0->f0 = -1;
-    p0->id = -1;
-    p0->f8 = 0;
+    S1 *entry = (S1 *)entryArg;
+    entry->f0 = -1;
+    entry->id = -1;
+    entry->f8 = 0;
 }
 
 struct R0 {

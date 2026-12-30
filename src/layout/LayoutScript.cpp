@@ -44,11 +44,11 @@ struct S1 {
     int layer;
 };
 
-void LayoutScript_SetLayer(void *p0Arg, int layer, int unused)
+void LayoutScript_SetLayer(void *scriptArg, int layer, int unused)
 {
-    S1 *p0 = (S1 *)p0Arg;
-    if (p0 != 0) {
-        p0->layer = layer;
+    S1 *script = (S1 *)scriptArg;
+    if (script != 0) {
+        script->layer = layer;
         return;
     }
 }
@@ -58,12 +58,12 @@ int LayoutScript_GetPartPriorityNamed(Layout *script, int name)
     return LayoutScript_GetPartPriority((int)script, LayoutScript_FindPart((Script *)script, (const char *)name));
 }
 
-int LayoutScript_GetPartPriority(int p0, int p1)
+int LayoutScript_GetPartPriority(int script, int part)
 {
-    if (!(p1 >= 0)) {
+    if (!(part >= 0)) {
         return -1;
     }
-    int result = Mob_GetPartPriority((Script *)p0, p1);
+    int result = Mob_GetPartPriority((Script *)script, part);
     return result;
 }
 
@@ -72,12 +72,12 @@ void LayoutScript_SetPartPriorityNamed(Layout *script, int name, int c)
     LayoutScript_SetPartPriority((int)script, LayoutScript_FindPart((Script *)script, (const char *)name), c);
 }
 
-void LayoutScript_SetPartPriority(int p0, int p1, int p2)
+void LayoutScript_SetPartPriority(int script, int part, int priority)
 {
-    if (p1 < 0) {
+    if (part < 0) {
         return;
     }
-    Mob_SetPartPriority((Script *)p0, p1, p2);
+    Mob_SetPartPriority((Script *)script, part, priority);
 }
 
 extern void LayoutScript_ShowPartNamed(Layout *script, int id, bool on)

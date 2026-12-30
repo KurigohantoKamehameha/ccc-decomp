@@ -295,12 +295,12 @@ int DungeonHud_IsTalking(void)
     return 0;
 }
 
-void DungeonHud_DrawNumberAt(float param_1, Vec4 *param_2, unsigned int param_3, unsigned int param_4, int param_5,
-    unsigned int param_6, void *param_7, int param_8)
+void DungeonHud_DrawNumberAt(float range, Vec4 *pos, unsigned int damage, unsigned int kind, int side,
+    unsigned int critical, void *level, int alpha)
 {
     if (g_DungeonHud != 0) {
-        DungeonHud_DrawWorldNumber((int)g_DungeonHud, (Vec3WA *)((float *)param_2), param_3, param_4, param_5, param_6,
-            (int)param_7, param_8, param_1);
+        DungeonHud_DrawWorldNumber(
+            (int)g_DungeonHud, (Vec3WA *)((float *)pos), damage, kind, side, critical, (int)level, alpha, range);
     }
 }
 
@@ -350,55 +350,55 @@ struct Obj {
     bool visible;
 };
 
-void *DungeonHud_Ctor(void *o)
+void *DungeonHud_Ctor(void *hudArg)
 {
     unsigned int i;
-    Task_Ctor((Task *)((Obj *)o), 0);
-    ((Obj *)o)->vptr = DungeonHud_vtable;
-    __vec_new(((Obj *)o)->items, 3, 0x50, Surface_Ctor);
-    FileBuf_Ctor((FileRef *)(((Obj *)o)->file));
-    PopupDialog_CtorEx((PopupDialog *)(((Obj *)o)->messagePopup), 0, 1);
-    memset(((Obj *)o)->minimapFlags, 0, 0xC);
-    ((Obj *)o)->f50 = 0;
-    memset(((Obj *)o)->logText, -1, 0x1020);
-    memset(((Obj *)o)->logSpeakers, -1, 0x80);
-    memset(((Obj *)o)->logFaces, 0, 0x80);
-    memset(((Obj *)o)->lines, 0, 0x102);
-    memset(((Obj *)o)->logVoices, -1, 0x80);
-    ((Obj *)o)->flags = 0;
-    ((Obj *)o)->logWrite = 0;
-    ((Obj *)o)->logLineTime = 0;
-    ((Obj *)o)->lineVisible = 0;
-    ((Obj *)o)->logCount = 0;
-    ((Obj *)o)->lineSpeaker = 0;
-    ((Obj *)o)->lineFace = 0;
-    ((Obj *)o)->lineIndex = 0;
-    ((Obj *)o)->lineCount = 0;
-    ((Obj *)o)->lineTime = -1;
-    ((Obj *)o)->lineTimer = -1;
-    ((Obj *)o)->f2734 = -1;
-    memset(((Obj *)o)->message, 0, 0x1020);
-    memset(((Obj *)o)->messageIds, -1, 0x80);
-    memset(((Obj *)o)->currentMessage, 0, 0x81);
-    ((Obj *)o)->currentMessageId = -1;
-    ((Obj *)o)->messageWrite = 0;
-    ((Obj *)o)->messageTimer = 0;
-    ((Obj *)o)->state = 0;
-    ((Obj *)o)->messageCount = 0;
-    ((Obj *)o)->f26A8 = 0;
-    ((Obj *)o)->messageSide = 0;
-    ((Obj *)o)->visible = true;
+    Task_Ctor((Task *)((Obj *)hudArg), 0);
+    ((Obj *)hudArg)->vptr = DungeonHud_vtable;
+    __vec_new(((Obj *)hudArg)->items, 3, 0x50, Surface_Ctor);
+    FileBuf_Ctor((FileRef *)(((Obj *)hudArg)->file));
+    PopupDialog_CtorEx((PopupDialog *)(((Obj *)hudArg)->messagePopup), 0, 1);
+    memset(((Obj *)hudArg)->minimapFlags, 0, 0xC);
+    ((Obj *)hudArg)->f50 = 0;
+    memset(((Obj *)hudArg)->logText, -1, 0x1020);
+    memset(((Obj *)hudArg)->logSpeakers, -1, 0x80);
+    memset(((Obj *)hudArg)->logFaces, 0, 0x80);
+    memset(((Obj *)hudArg)->lines, 0, 0x102);
+    memset(((Obj *)hudArg)->logVoices, -1, 0x80);
+    ((Obj *)hudArg)->flags = 0;
+    ((Obj *)hudArg)->logWrite = 0;
+    ((Obj *)hudArg)->logLineTime = 0;
+    ((Obj *)hudArg)->lineVisible = 0;
+    ((Obj *)hudArg)->logCount = 0;
+    ((Obj *)hudArg)->lineSpeaker = 0;
+    ((Obj *)hudArg)->lineFace = 0;
+    ((Obj *)hudArg)->lineIndex = 0;
+    ((Obj *)hudArg)->lineCount = 0;
+    ((Obj *)hudArg)->lineTime = -1;
+    ((Obj *)hudArg)->lineTimer = -1;
+    ((Obj *)hudArg)->f2734 = -1;
+    memset(((Obj *)hudArg)->message, 0, 0x1020);
+    memset(((Obj *)hudArg)->messageIds, -1, 0x80);
+    memset(((Obj *)hudArg)->currentMessage, 0, 0x81);
+    ((Obj *)hudArg)->currentMessageId = -1;
+    ((Obj *)hudArg)->messageWrite = 0;
+    ((Obj *)hudArg)->messageTimer = 0;
+    ((Obj *)hudArg)->state = 0;
+    ((Obj *)hudArg)->messageCount = 0;
+    ((Obj *)hudArg)->f26A8 = 0;
+    ((Obj *)hudArg)->messageSide = 0;
+    ((Obj *)hudArg)->visible = true;
     for (i = 0; i < 3; i++) {
-        Surface *surface = &((Obj *)o)->items[i];
-        Vec2W p;
-        p.x = 0.0f;
-        p.y = 0.0f;
-        (*(Vec2W *)&surface->pos) = p;
+        Surface *surface = &((Obj *)hudArg)->items[i];
+        Vec2W pos;
+        pos.x = 0.0f;
+        pos.y = 0.0f;
+        (*(Vec2W *)&surface->pos) = pos;
         surface->priority = 6;
         Surface_SetResource(surface, 0x100014);
         surface->enabled = 1;
     }
-    return o;
+    return hudArg;
 }
 
 void DungeonHud_Dtor(DungeonHud *dungeonHud, int flags)
@@ -678,28 +678,28 @@ void DungeonHud_DrawMinimap(DungeonHud *dungeonHud)
 {
     if (BgField_GetMap()) {
         void *actor = Actor_FindByKind(ACTOR_KIND_PLAYER);
-        MobPart *sub = &(((MobLayout *)(dungeonHud->statusMob)->layout)->parts)[11];
+        MobPart *mapPart = &(((MobLayout *)(dungeonHud->statusMob)->layout)->parts)[11];
         struct Vec3A pos;
-        struct Rect r;
+        struct Rect clip;
         pos.x = 0.0f;
         pos.y = 0.0f;
         pos.z = 0.0f;
         if (actor)
             Actor_GetPos((Actor *)actor, &pos);
-        float fade = sub->color.rgba[3] * 255.0f / 128.0f;
-        r.x = (int)(sub->mtx[12] + 4.0f);
-        r.y = (int)(sub->mtx[13] + 4.0f);
+        float fade = mapPart->color.rgba[3] * 255.0f / 128.0f;
+        clip.x = (int)(mapPart->mtx[12] + 4.0f);
+        clip.y = (int)(mapPart->mtx[13] + 4.0f);
         int alpha = (int)fade;
-        r.w = (int)(sub->mtx[12] + 65.0f);
-        r.h = (int)(sub->mtx[13] + 65.0f);
-        GfxCmd_PushScissor(0.0f, 0.0f, &r, 0, 6);
-        Minimap_Draw((Minimap *)((void *)BgField_GetMap()), (Marks *)&g_DungeonHud->minimapFlags, sub->mtx[12] + 35.0f,
-            sub->mtx[13] + 35.0f, (Vec3 *)&pos, g_GameState.area, 4.0f, 5, alpha, 6, 0);
-        r.x = 0;
-        r.y = 0;
-        r.w = 480;
-        r.h = 272;
-        GfxCmd_PushScissor(0.0f, 0.0f, &r, 0, 6);
+        clip.w = (int)(mapPart->mtx[12] + 65.0f);
+        clip.h = (int)(mapPart->mtx[13] + 65.0f);
+        GfxCmd_PushScissor(0.0f, 0.0f, &clip, 0, 6);
+        Minimap_Draw((Minimap *)((void *)BgField_GetMap()), (Marks *)&g_DungeonHud->minimapFlags,
+            mapPart->mtx[12] + 35.0f, mapPart->mtx[13] + 35.0f, (Vec3 *)&pos, g_GameState.area, 4.0f, 5, alpha, 6, 0);
+        clip.x = 0;
+        clip.y = 0;
+        clip.w = 480;
+        clip.h = 272;
+        GfxCmd_PushScissor(0.0f, 0.0f, &clip, 0, 6);
     }
 }
 

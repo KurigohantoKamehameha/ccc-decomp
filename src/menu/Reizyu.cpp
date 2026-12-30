@@ -12,16 +12,16 @@
 
 struct T;
 
-bool Reizyu_Open(int a)
+bool Reizyu_Open(int kind)
 {
     if (!g_Reizyu) {
-        struct T *r = 0;
-        struct T *p = (struct T *)Mem_New(0xB0);
-        if (p) {
-            Reizyu_LoadAssets((Reizyu *)p, a);
-            r = p;
+        struct T *opened = 0;
+        struct T *reizyu = (struct T *)Mem_New(0xB0);
+        if (reizyu) {
+            Reizyu_LoadAssets((Reizyu *)reizyu, kind);
+            opened = reizyu;
         }
-        g_Reizyu = (Reizyu *)r;
+        g_Reizyu = (Reizyu *)opened;
     }
     return g_Reizyu != 0;
 }
@@ -65,17 +65,17 @@ extern char s_interface_reizyu_rei_00_txb[1];
 
 unsigned int *Reizyu_LoadAssets(Reizyu *reizyu, int kind)
 {
-    void *pvVar1;
-    int iVar2;
+    void *loaded;
+    int bank;
     Layout *layout;
 
     Task_Ctor((Task *)reizyu, 0);
     layout = &reizyu->layout;
     reizyu->vtable = &Reizyu_vtable;
     Layout_Init(layout);
-    pvVar1 = LayoutRes_Load(s_interface_reizyu_rei_00_dat, 0x417, (int)0x1);
-    if (((pvVar1 == 0x0) || (pvVar1 = ResTable_Add(s_interface_reizyu_rei_00_mob, 0x417), pvVar1 == 0x0)) ||
-        (iVar2 = TexBank_Load(s_interface_reizyu_rei_00_txb, 0x13c, 0), iVar2 == 0)) {
+    loaded = LayoutRes_Load(s_interface_reizyu_rei_00_dat, 0x417, (int)0x1);
+    if (((loaded == 0x0) || (loaded = ResTable_Add(s_interface_reizyu_rei_00_mob, 0x417), loaded == 0x0)) ||
+        (bank = TexBank_Load(s_interface_reizyu_rei_00_txb, 0x13c, 0), bank == 0)) {
         return (unsigned int *)reizyu;
     }
     Layout_Setup(layout, 0x417, 0x417, 0x13c, '\x01', '\x01');

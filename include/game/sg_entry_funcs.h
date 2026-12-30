@@ -17,7 +17,7 @@ int SgEntry_GetVariant(int id);
 bool SgEntry_IsCleared(unsigned int id);
 bool SgEntry_IsUnlocked(int k);
 int SgEntry_IsUnlockedByFlag71(int k);
-unsigned int SgEntry_ToIndex(unsigned int param_1);
+unsigned int SgEntry_ToIndex(unsigned int id);
 #ifdef __cplusplus
 }
 #endif

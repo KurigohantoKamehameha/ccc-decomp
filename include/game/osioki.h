@@ -52,8 +52,8 @@ typedef struct Osioki {
     int damage;
     OsiokiHeart hearts[3];
     void *effectPack;
-    int f924;
-    int f928;
+    int firstEffect;
+    int secondEffect;
     void *effect;
     unsigned char openedEffects;
     char pad931[0xF];

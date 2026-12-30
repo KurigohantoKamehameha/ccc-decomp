@@ -10,7 +10,7 @@ typedef struct EventUIParams EventUIParams;
 #ifdef __cplusplus
 extern "C" {
 #endif
-void EventUI_CallState(const void *f, void *o);
+void EventUI_CallState(const void *state, void *eventUi);
 void EventUI_Close(void);
 void *EventUI_Ctor(EventUI *event);
 void EventUI_Draw(EventUI *ui);
@@ -22,7 +22,7 @@ int EventUI_GetReady(EventUI *ui);
 int EventUI_IsFinished(void);
 int EventUI_IsMotionDone(EventUI *event);
 int EventUI_IsReady(void);
-void EventUI_Open(int p0, int p1);
+void EventUI_Open(int text, int mode);
 void EventUI_PlayMotion(EventUI *event);
 void EventUI_SetMotion(EventUI *event, int motion, int p2);
 void EventUI_SetParam(void *state, const EventUIParams *eventUIParams);
@@ -31,7 +31,7 @@ void EventUI_StartClose(EventUI *event);
 void EventUI_StartOpen(EventUI *event, int image, int partImage, int unused);
 void EventUI_StaticInit(void);
 void EventUI_Unload(EventUI *event);
-void EventUI_Update(int p0);
+void EventUI_Update(int eventUi);
 void EventUI_UpdateClose(EventUI *event);
 void EventUI_UpdateLoading(EventUI *event);
 void EventUI_UpdateMain(void);

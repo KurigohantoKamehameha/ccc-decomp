@@ -6,10 +6,10 @@ void *MainMenuStatusPage_Ctor(void *p)
     return p;
 }
 
-void MainMenuStatusPage_Enter(void *sArg)
+void MainMenuStatusPage_Enter(void *pageArg)
 {
-    LayoutColor *s = (LayoutColor *)sArg;
-    s->word = 0;
+    LayoutColor *page = (LayoutColor *)pageArg;
+    page->word = 0;
 }
 
 void MainMenuStatusPage_Leave(void *unused)

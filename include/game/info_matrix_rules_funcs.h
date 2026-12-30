@@ -4,7 +4,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-void *InfoMatrixRules_Ctor(void *p0Arg);
+void *InfoMatrixRules_Ctor(void *rulesArg);
 void InfoMatrixRules_Dtor(void *p, int flag);
 #ifdef __cplusplus
 }

@@ -8,7 +8,7 @@ typedef struct SaveConfig SaveConfig;
 extern "C" {
 #endif
 OptionConfig *OptionConfig_Ctor(OptionConfig *config);
-void OptionConfig_Set(OptionConfig *config, int messageSpeed, int voiceEnabled, int bgmVolume, int voiceVolume, int p5, int difficulty, int p7);
+void OptionConfig_Set(OptionConfig *config, int messageSpeed, int voiceEnabled, int bgmVolume, int voiceVolume, int cameraReversed, int difficulty, int useSavedData);
 SaveConfig OptionConfig_ToSaveConfig(OptionConfig *config);
 #ifdef __cplusplus
 }

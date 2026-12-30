@@ -69,16 +69,16 @@ extern char s_sos_s_dat[], s_interface_osioki[], s_sos_s_txb[], s_interface_osio
 
 struct T;
 
-bool Osioki_Open(int a)
+bool Osioki_Open(int stage)
 {
-    if (!g_Osioki && Osioki_IsValidStage(a)) {
-        T *r = 0;
-        T *p = (T *)Mem_New(0x940);
-        if (p) {
-            Osioki_Ctor((Osioki *)p, a);
-            r = p;
+    if (!g_Osioki && Osioki_IsValidStage(stage)) {
+        T *opened = 0;
+        T *osioki = (T *)Mem_New(0x940);
+        if (osioki) {
+            Osioki_Ctor((Osioki *)osioki, stage);
+            opened = osioki;
         }
-        g_Osioki = (Osioki *)r;
+        g_Osioki = (Osioki *)opened;
         g_OsiokiChoice = -1;
     }
     return g_Osioki != 0;
@@ -112,12 +112,12 @@ int Osioki_IsReady(void)
     return Osioki_IsState(&g_Osioki->state, Osioki_UpdateMain_method);
 }
 
-void Osioki_SetMode(int kind, int p1, int p2, int p3)
+void Osioki_SetMode(int kind, int modeStep, int firstEffect, int secondEffect)
 {
     if (g_Osioki == 0) {
         return;
     }
-    Osioki_StartMode(g_Osioki, kind, p1, p2, p3, p2, p3);
+    Osioki_StartMode(g_Osioki, kind, modeStep, firstEffect, secondEffect, firstEffect, secondEffect);
 }
 
 int Osioki_IsValidStage(int k)
@@ -128,12 +128,12 @@ int Osioki_IsValidStage(int k)
     return 0;
 }
 
-int Osioki_IsValidMode(int p0)
+int Osioki_IsValidMode(int mode)
 {
-    if (p0 < 0) {
+    if (mode < 0) {
         return 0;
     }
-    if ((p0 < 15) == 0) {
+    if ((mode < 15) == 0) {
         return 0;
     }
     return 1;
@@ -170,12 +170,12 @@ int Osioki_IsMotionDone(void)
     return result;
 }
 
-void Osioki_Damage(int p0)
+void Osioki_Damage(int damage)
 {
     if (g_Osioki == 0) {
         return;
     }
-    Osioki_ApplyDamage(g_Osioki, p0, p0);
+    Osioki_ApplyDamage(g_Osioki, damage, damage);
 }
 
 int Osioki_IsDamageDone(void)
@@ -241,8 +241,8 @@ void *Osioki_Ctor(Osioki *osioki, int charaId)
     osioki->damage = 0;
     __vec_new(&osioki->hearts, 3, 0x1F0, OsiokiPaths_Ctor);
     osioki->effectPack = 0;
-    osioki->f924 = 6;
-    osioki->f928 = 6;
+    osioki->firstEffect = 6;
+    osioki->secondEffect = 6;
     osioki->effect = 0;
     osioki->openedEffects = 0;
     Task_AddChild(g_RootTask, (Task *)osioki);
@@ -392,22 +392,22 @@ extern char s_pack_osioki_pak[1];
 
 void Osioki_ReleasePack(Osioki *osioki)
 {
-    unsigned int uVar1;
+    unsigned int path;
     int entry;
 
     Pak_Release((int)s_pack_osioki_pak);
-    uVar1 = (unsigned int)Osioki_MakePakPath(osioki, osioki->charaId, 1);
-    entry = (int)ObjFile_FindEntry((const char *)uVar1);
+    path = (unsigned int)Osioki_MakePakPath(osioki, osioki->charaId, 1);
+    entry = (int)ObjFile_FindEntry((const char *)path);
     if (entry != 0) {
-        Pak_Release(uVar1);
+        Pak_Release(path);
     }
     Osioki_SetState(&osioki->state, Osioki_Finish_method, 0);
     return;
 }
 
-void Osioki_Finish(int a, int b, int c, int d)
+void Osioki_Finish(int unused0, int unused1, int unused2, int unused3)
 {
-    Osioki_Close(a, b, c, d);
+    Osioki_Close(unused0, unused1, unused2, unused3);
 }
 
 void Osioki_UpdateMode0(Osioki *screen)
@@ -648,7 +648,7 @@ void Osioki_UpdateOneChoice(Osioki *screen)
         Layout_PlayMotion(&screen->selectLayout, 4, 0, 0);
         g_OsiokiChoice = 0;
         Osioki_SetPhase(&screen->state, 2);
-        Osioki_PlayEffect(screen->f924);
+        Osioki_PlayEffect(screen->firstEffect);
         break;
     }
     case 2: {
@@ -789,12 +789,12 @@ void Osioki_CreateEffect(Osioki *osioki, int kind, int unused)
 
 void Osioki_DeleteEffect(Osioki *osioki)
 {
-    Osioki *p0 = osioki;
-    if (p0->effect == 0) {
+    Osioki *self = osioki;
+    if (self->effect == 0) {
         return;
     }
-    Effect_RequestEnd((Effect *)p0->effect);
-    p0->effect = 0;
+    Effect_RequestEnd((Effect *)self->effect);
+    self->effect = 0;
 }
 
 char *Osioki_MakePakPath(Osioki *osioki, int unused, unsigned char alternate)
@@ -849,25 +849,25 @@ struct __attribute__((aligned(16))) VZ : Vec2WA {
 
 static inline void DrawSecondListText(Osioki *osioki, Layout *layout)
 {
-    VZ p;
-    Layout_ReadPartPos(layout, g_OsiokiListFont00Part2, p);
-    p.y += g_LayoutTextScale.y * 0.5f;
+    VZ pos;
+    Layout_ReadPartPos(layout, g_OsiokiListFont00Part2, pos);
+    pos.y += g_LayoutTextScale.y * 0.5f;
     LayoutColor partColor = Layout_GetPartColorNamed(layout, g_OsiokiListFont00Part2);
-    int k = 1;
+    int textIndex = 1;
     if (osioki->mode == 6)
-        k = 3;
+        textIndex = 3;
     else if (osioki->mode == 7)
-        k = 5;
+        textIndex = 5;
     else if (osioki->mode == 8)
-        k = 7;
+        textIndex = 7;
     else if (osioki->mode == 13)
-        k = 9;
+        textIndex = 9;
     else if (osioki->mode == 14)
-        k = 11;
-    const char *t = (const char *)Chunk_Find(&osioki->text, osioki->charaId * 13 + k);
-    if (t)
+        textIndex = 11;
+    const char *text = (const char *)Chunk_Find(&osioki->text, osioki->charaId * 13 + textIndex);
+    if (text)
         Layout_DrawText(
-            layout, (const Vec2 *)&p, (const Vec2 *)((Vec2WA *)&g_LayoutTextScale), t, partColor.word, 0, 3);
+            layout, (const Vec2 *)&pos, (const Vec2 *)((Vec2WA *)&g_LayoutTextScale), text, partColor.word, 0, 3);
 }
 
 void Osioki_Draw(Osioki *osioki)
@@ -887,62 +887,62 @@ void Osioki_Draw(Osioki *osioki)
         Layout_Draw(layout);
         if (!Layout_HasFlags(layout, g_LayoutHidden)) {
             if (osioki->mode == 4) {
-                VZ p;
-                Layout_ReadPartPos(layout, g_OsiokiListFont00Part, p);
-                p.y += g_LayoutTextScale.y * 0.5f;
+                VZ pos;
+                Layout_ReadPartPos(layout, g_OsiokiListFont00Part, pos);
+                pos.y += g_LayoutTextScale.y * 0.5f;
                 LayoutColor color = Layout_GetPartColorNamed(layout, g_OsiokiListFont00Part);
-                int id = osioki->charaId * 13;
-                const char *t = (const char *)Chunk_Find(&osioki->text, id);
-                if (t)
-                    Layout_DrawText(
-                        layout, (const Vec2 *)&p, (const Vec2 *)((Vec2WA *)&g_LayoutTextScale), t, color.word, 0, 3);
+                int textId = osioki->charaId * 13;
+                const char *text = (const char *)Chunk_Find(&osioki->text, textId);
+                if (text)
+                    Layout_DrawText(layout, (const Vec2 *)&pos, (const Vec2 *)((Vec2WA *)&g_LayoutTextScale), text,
+                        color.word, 0, 3);
             } else if (osioki->mode == 5 || osioki->mode == 6 || osioki->mode == 7 || osioki->mode == 8 ||
                        osioki->mode == 13 || osioki->mode == 14) {
                 if (osioki->modeStep == 0) {
-                    int a = 1, b = 2;
+                    int firstText = 1, secondText = 2;
                     if (osioki->mode == 6) {
-                        a = 3;
-                        b = 4;
+                        firstText = 3;
+                        secondText = 4;
                     } else if (osioki->mode == 7) {
-                        a = 5;
-                        b = 6;
+                        firstText = 5;
+                        secondText = 6;
                     } else if (osioki->mode == 8) {
-                        a = 7;
-                        b = 8;
+                        firstText = 7;
+                        secondText = 8;
                     } else if (osioki->mode == 13) {
-                        a = 9;
-                        b = 10;
+                        firstText = 9;
+                        secondText = 10;
                     } else if (osioki->mode == 14) {
-                        a = 11;
-                        b = 12;
+                        firstText = 11;
+                        secondText = 12;
                     }
-                    VZ p;
-                    Layout_ReadPartPos(layout, g_OsiokiListFont01Part, p);
-                    p.y += g_LayoutTextScale.y * 0.5f;
+                    VZ pos;
+                    Layout_ReadPartPos(layout, g_OsiokiListFont01Part, pos);
+                    pos.y += g_LayoutTextScale.y * 0.5f;
                     LayoutColor color = Layout_GetPartColorNamed(layout, g_OsiokiListFont01Part);
                     if (which == 0) {
                         color.rgba[0] = 0x4C;
                         color.rgba[1] = 6;
                         color.rgba[2] = 6;
                     }
-                    const char *t = (const char *)Chunk_Find(&osioki->text, osioki->charaId * 13 + a);
-                    if (t)
-                        Layout_DrawText(layout, (const Vec2 *)&p, (const Vec2 *)((Vec2WA *)&g_LayoutTextScale), t,
+                    const char *text = (const char *)Chunk_Find(&osioki->text, osioki->charaId * 13 + firstText);
+                    if (text)
+                        Layout_DrawText(layout, (const Vec2 *)&pos, (const Vec2 *)((Vec2WA *)&g_LayoutTextScale), text,
                             color.word, 0, 3);
                     {
-                        VZ p;
-                        Layout_ReadPartPos(layout, g_OsiokiListFont02Part, p);
-                        p.y += g_LayoutTextScale.y * 0.5f;
+                        VZ pos;
+                        Layout_ReadPartPos(layout, g_OsiokiListFont02Part, pos);
+                        pos.y += g_LayoutTextScale.y * 0.5f;
                         LayoutColor color = Layout_GetPartColorNamed(layout, g_OsiokiListFont02Part);
                         if (which == 1) {
                             color.rgba[0] = 0x4C;
                             color.rgba[1] = 6;
                             color.rgba[2] = 6;
                         }
-                        const char *t = (const char *)Chunk_Find(&osioki->text, osioki->charaId * 13 + b);
-                        if (t)
-                            Layout_DrawText(layout, (const Vec2 *)&p, (const Vec2 *)((Vec2WA *)&g_LayoutTextScale), t,
-                                color.word, 0, 3);
+                        const char *text = (const char *)Chunk_Find(&osioki->text, osioki->charaId * 13 + secondText);
+                        if (text)
+                            Layout_DrawText(layout, (const Vec2 *)&pos, (const Vec2 *)((Vec2WA *)&g_LayoutTextScale),
+                                text, color.word, 0, 3);
                     }
                 } else {
                     DrawSecondListText(osioki, layout);
@@ -1080,10 +1080,10 @@ void Osioki_UpdateTwoChoices(Osioki *screen)
             Osioki_SetPhase(&screen->state, 2);
             switch (value->cursor) {
             case 0:
-                Osioki_PlayEffect(screen->f924);
+                Osioki_PlayEffect(screen->firstEffect);
                 break;
             case 1:
-                Osioki_PlayEffect((int)screen->f928);
+                Osioki_PlayEffect((int)screen->secondEffect);
                 break;
             }
         } else {
@@ -1114,23 +1114,24 @@ void Osioki_UpdateTwoChoices(Osioki *screen)
     }
 }
 
-void Osioki_StartMode(Osioki *osioki, int kind, int modeStep, int b, int c, int unused, int unused2)
+void Osioki_StartMode(
+    Osioki *osioki, int kind, int modeStep, int firstEffect, int secondEffect, int unused, int unused2)
 {
     if (!Osioki_IsValidMode(kind))
         return;
-    OsiokiParams info = osioki->params;
-    if (!info.ready)
+    OsiokiParams params = osioki->params;
+    if (!params.ready)
         return;
-    info.cursor = 0;
-    info.ready = 0;
-    char *seq = (char *)&osioki->state;
-    Osioki_SetParam(seq, &info);
-    Osioki_SetPhase((ScreenState *)seq, 0);
+    params.cursor = 0;
+    params.ready = 0;
+    char *state = (char *)&osioki->state;
+    Osioki_SetParam(state, &params);
+    Osioki_SetPhase((ScreenState *)state, 0);
     osioki->mode = kind;
     osioki->modeStep = modeStep;
     osioki->f340 = 0;
-    osioki->f924 = b;
-    osioki->f928 = c;
+    osioki->firstEffect = firstEffect;
+    osioki->secondEffect = secondEffect;
     switch (kind) {
     case 0: {
         Layout *layout = &osioki->startLayout;

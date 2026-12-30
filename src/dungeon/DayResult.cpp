@@ -89,7 +89,7 @@ DayResult *DayResult_Ctor(DayResult *result)
     return result;
 }
 
-void DayResult_Dtor(DayResult *dayResult, int f)
+void DayResult_Dtor(DayResult *dayResult, int mode)
 {
     if (dayResult) {
         dayResult->vtable = DayResult_vtable;
@@ -97,7 +97,7 @@ void DayResult_Dtor(DayResult *dayResult, int f)
         FileBuf_Dtor((int)((char *)dayResult + 0xB8), 2);
         Surface_Dtor((Surface *)((char *)dayResult + 0x50), 2);
         Task_Dtor((Task *)dayResult, 0);
-        if (f & 1)
+        if (mode & 1)
             Mem_Free(dayResult);
     }
 }
@@ -238,21 +238,21 @@ typedef struct O {
     MobLayout *mdl;
 } O;
 
-void DayResult_DrawTextAtPart(DayResult *dayResult, void *oArg, int x, int y, const char *name, int s, int c)
+void DayResult_DrawTextAtPart(DayResult *dayResult, void *mobArg, int x, int y, const char *name, int value, int rgb)
 {
-    void *u = dayResult;
-    O *o = (O *)oArg;
-    int i = Mob_FindPart((Script *)o->mdl, name);
-    MobPart *it;
-    Vec4 p;
-    if (i == -1)
+    void *unused = dayResult;
+    O *mob = (O *)mobArg;
+    int index = Mob_FindPart((Script *)mob->mdl, name);
+    MobPart *part;
+    Vec4 pos;
+    if (index == -1)
         return;
-    it = &(o->mdl->parts)[i];
-    p.x = it->baseX + x + 8.0f;
-    p.y = it->baseY + y - 2.0f;
-    Number_Draw(&p, s, 1, 1,
-        (it->color.rgba[3] << 24) | (((c >> 16) & 0xFF) << 16) | (((c >> 8) & 0xFF) << 8) | (c & 0xFF), 0,
-        it->priority);
+    part = &(mob->mdl->parts)[index];
+    pos.x = part->baseX + x + 8.0f;
+    pos.y = part->baseY + y - 2.0f;
+    Number_Draw(&pos, value, 1, 1,
+        (part->color.rgba[3] << 24) | (((rgb >> 16) & 0xFF) << 16) | (((rgb >> 8) & 0xFF) << 8) | (rgb & 0xFF), 0,
+        part->priority);
 }
 
 int DayResult_GetCharaFaces(DayResult *dayResult, int *first, int *second)
@@ -268,25 +268,25 @@ int DayResult_GetCharaFaces(DayResult *dayResult, int *first, int *second)
 
 void DayResult_SetCharaFaces(DayResult *dayResult)
 {
-    int a = -1;
-    int b = -1;
-    int p;
-    DayResult_GetCharaFaces(dayResult, &a, &b);
-    if (a != -1) {
-        p = Mob_FindPart((Script *)(int)(dayResult->mob->layout), g_DayResultFaceParts[1]);
-        if (p != -1)
-            Mob_SetPartImage((Script *)(int)(dayResult->mob->layout), p, 0, a);
+    int leftFace = -1;
+    int rightFace = -1;
+    int part;
+    DayResult_GetCharaFaces(dayResult, &leftFace, &rightFace);
+    if (leftFace != -1) {
+        part = Mob_FindPart((Script *)(int)(dayResult->mob->layout), g_DayResultFaceParts[1]);
+        if (part != -1)
+            Mob_SetPartImage((Script *)(int)(dayResult->mob->layout), part, 0, leftFace);
     }
-    if (b != -1) {
-        p = Mob_FindPart((Script *)(int)(dayResult->mob->layout), g_DayResultFaceParts[0]);
-        if (p != -1)
-            Mob_SetPartImage((Script *)(int)(dayResult->mob->layout), p, 0, b);
+    if (rightFace != -1) {
+        part = Mob_FindPart((Script *)(int)(dayResult->mob->layout), g_DayResultFaceParts[0]);
+        if (part != -1)
+            Mob_SetPartImage((Script *)(int)(dayResult->mob->layout), part, 0, rightFace);
     }
 }
 
-inline void Set(DayResult *dayResult, const char *n, int v)
+inline void SetPartImage(DayResult *dayResult, const char *part, int image)
 {
-    Layout_SetMobPartImage((Layout *)&dayResult->mob, LayoutMob_FindPart(dayResult->mob, n), v);
+    Layout_SetMobPartImage((Layout *)&dayResult->mob, LayoutMob_FindPart(dayResult->mob, part), image);
 }
 
 static inline void CreateResultMob(DayResult *dayResult)
@@ -360,10 +360,10 @@ void DayResult_SetupMob(DayResult *dayResult)
         titleImage = 0x11B0035;
         break;
     }
-    Set(dayResult, "fl_01", floorImage);
-    Set(dayResult, "ttl_00", titleImage);
-    Set(dayResult, "next_01", nextFrom);
-    Set(dayResult, "next_02", nextTo);
+    SetPartImage(dayResult, "fl_01", floorImage);
+    SetPartImage(dayResult, "ttl_00", titleImage);
+    SetPartImage(dayResult, "next_01", nextFrom);
+    SetPartImage(dayResult, "next_02", nextTo);
     int nameImage = -1;
     switch (floor.group) {
         NAME_ROW(0, 0x11B0013)
@@ -376,15 +376,15 @@ void DayResult_SetupMob(DayResult *dayResult)
     case 8:
         break;
     }
-    Set(dayResult, "name", nameImage);
+    SetPartImage(dayResult, "name", nameImage);
     int levelImage = -1, nextLevelImage = -1;
     switch (floor.level) {
         LEVEL_ROW(1, 0x11B002E, 0x11B002F)
         LEVEL_ROW(2, 0x11B002F, 0x11B0030)
         LEVEL_ROW(3, 0x11B0030, 0x11B0031)
     }
-    Set(dayResult, "sg_00", levelImage);
-    Set(dayResult, "sg_01", nextLevelImage);
+    SetPartImage(dayResult, "sg_00", levelImage);
+    SetPartImage(dayResult, "sg_01", nextLevelImage);
     SgEntry_Dtor(&floor, 2);
 }
 

@@ -4,7 +4,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-void BustTexEntry_Ctor(void *p0Arg);
+void BustTexEntry_Ctor(void *entryArg);
 #ifdef __cplusplus
 }
 #endif

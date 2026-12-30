@@ -183,13 +183,13 @@ void Backlog_SetCurrentBuffer(int a)
         Backlog_SetBuffer((Backlog *)p, a);
 }
 
-void Backlog_Add(int p0, int p1, int p2)
+void Backlog_Add(int text, int voice, int kind)
 {
-    int r0 = Backlog_Get();
-    if (r0 == 0) {
+    int backlog = Backlog_Get();
+    if (backlog == 0) {
         return;
     }
-    Backlog_AddLine((Backlog *)r0, p0, p1, p2);
+    Backlog_AddLine((Backlog *)backlog, text, voice, kind);
 }
 
 void Backlog_EndBlock(int a)
@@ -230,9 +230,9 @@ int Backlog_IsOpen(void)
     return isShown;
 }
 
-inline void PlaySe(int id, bool b, int c, int d, int e)
+inline void PlaySe(int id, bool isCommon, int unused, int volume, int pan)
 {
-    Sound_PlaySeIndex(g_Sound, id, b, c, d, e);
+    Sound_PlaySeIndex(g_Sound, id, isCommon, unused, volume, pan);
 }
 
 inline unsigned char Released(Pad *pad, int i)
@@ -314,9 +314,9 @@ void Backlog_Update(Backlog *backlog)
     Mob_Update(backlog->mob);
     Mob_UpdateParts(((MobLayout *)((Mob *)backlog->mob)->layout), 0, 0, 0);
     ScrollBar_Update((ScrollBar *)backlog->bar);
-    MobPart *it = &((MobPart *)((MobLayout *)((Mob *)backlog->mob)->layout)->parts)[3];
-    if (it)
-        ScrollBar_SetAlpha((ScrollBar *)backlog->bar, it->color.rgba[3]);
+    MobPart *textPart = &((MobPart *)((MobLayout *)((Mob *)backlog->mob)->layout)->parts)[3];
+    if (textPart)
+        ScrollBar_SetAlpha((ScrollBar *)backlog->bar, textPart->color.rgba[3]);
 }
 
 typedef struct Res {
@@ -330,14 +330,14 @@ void Backlog_Draw(Backlog *backlog)
     int length;
     if (Field_HasFlag(FIELD_BACKLOG_OPEN)) {
         int layer = 4;
-        int pri = 1;
+        int priority = 1;
         if (backlog->log) {
             Rect rect;
             MobPart *item;
             const char **text;
             const char **name;
             float x, y;
-            int state, row, n, i;
+            int state, row, lineCount, i;
             unsigned int color;
             ((Res *)backlog->mob)->lay->layer = layer;
             {
@@ -352,7 +352,7 @@ void Backlog_Draw(Backlog *backlog)
             rect.y = (int)(item->mtx[13] - 8.0f);
             rect.w = 480;
             rect.h = 243;
-            GfxCmd_PushScissor(0.0f, 0.0f, &rect, layer, pri);
+            GfxCmd_PushScissor(0.0f, 0.0f, &rect, layer, priority);
             y = item->mtx[13] + backlog->scrollOffset;
             x = item->mtx[12] - 30.0f;
             y += backlog->scroll;
@@ -361,34 +361,34 @@ void Backlog_Draw(Backlog *backlog)
             switch (state) {
             case 1:
                 row -= 2;
-                n = ((BacklogBuffer *)backlog->log)->count - 1;
+                lineCount = ((BacklogBuffer *)backlog->log)->count - 1;
                 break;
             case 2:
                 row -= 3;
-                n = ((BacklogBuffer *)backlog->log)->count - 2;
+                lineCount = ((BacklogBuffer *)backlog->log)->count - 2;
                 break;
             default:
                 row -= 1;
-                n = ((BacklogBuffer *)backlog->log)->count;
+                lineCount = ((BacklogBuffer *)backlog->log)->count;
                 break;
             }
             color = item->color.rgba[3] << 24 | 0xC4EF01;
-            for (i = 0; i < n; i++, row--) {
-                int k = row & (((BacklogBuffer *)backlog->log)->capacity - 1);
-                if (text[k]) {
-                    length = Text_Parse(text[k], -1, -1, -1, -1, 0, &lines, 0, 0, &length, 10);
+            for (i = 0; i < lineCount; i++, row--) {
+                int index = row & (((BacklogBuffer *)backlog->log)->capacity - 1);
+                if (text[index]) {
+                    length = Text_Parse(text[index], -1, -1, -1, -1, 0, &lines, 0, 0, &length, 10);
                     if (y > -272.0f && y < 515.0f) {
                         int left = 144;
-                        if (!name[k])
+                        if (!name[index])
                             left = (int)x;
-                        Text_Expand(text[k], TextBuf_Reserve(length + 1), length + 1);
+                        Text_Expand(text[index], TextBuf_Reserve(length + 1), length + 1);
                         Text_DrawFormatted((float)(left + 8), y - (float)(lines * 24) + 8.0f, 1.0f, 1.0f, 15, -1, 0, 0,
-                            -1, ((BacklogBuffer *)backlog->log)->font, text[k], 160, color, 0, 0x200000, layer, pri, 0,
-                            0);
-                        if (name[k])
+                            -1, ((BacklogBuffer *)backlog->log)->font, text[index], 160, color, 0, 0x200000, layer,
+                            priority, 0, 0);
+                        if (name[index])
                             Text_DrawFormatted(x + 8.0f, y - (float)(lines * 24) + 8.0f, 1.0f, 1.0f, 15, -1, 0, 0, -1,
-                                ((BacklogBuffer *)backlog->log)->font, name[k], 160, color, 0, 0x200000, layer, pri, 0,
-                                0);
+                                ((BacklogBuffer *)backlog->log)->font, name[index], 160, color, 0, 0x200000, layer,
+                                priority, 0, 0);
                     }
                     y -= (float)(lines * 24);
                 } else {
@@ -399,9 +399,9 @@ void Backlog_Draw(Backlog *backlog)
             rect.y = 0;
             rect.w = 480;
             rect.h = 272;
-            GfxCmd_PushScissor(0.0f, 0.0f, &rect, layer, pri);
+            GfxCmd_PushScissor(0.0f, 0.0f, &rect, layer, priority);
             ScrollBar_SetLayer(((ScrollBar *)&backlog->bar), layer);
-            ScrollBar_SetPriority(((ScrollBar *)&backlog->bar), pri);
+            ScrollBar_SetPriority(((ScrollBar *)&backlog->bar), priority);
         }
         ScrollBar_Draw(((ScrollBar *)&backlog->bar));
     }
@@ -443,18 +443,18 @@ void Backlog_Open(Backlog *backlog)
 {
     if (!backlog->log)
         return;
-    int n = ((BacklogBuffer *)backlog->log)->count;
+    int count = ((BacklogBuffer *)backlog->log)->count;
     switch (backlog->state) {
     case 1:
-        if (n - 1 <= 0)
+        if (count - 1 <= 0)
             return;
         break;
     case 2:
-        if (n - 2 <= 0)
+        if (count - 2 <= 0)
             return;
         break;
     default:
-        if (!n)
+        if (!count)
             return;
         break;
     }
@@ -465,60 +465,60 @@ void Backlog_Open(Backlog *backlog)
     backlog->scrollMax = 0.0f;
     BacklogBuffer *log = ((BacklogBuffer *)backlog->log);
     const char **lines = log->lines;
-    int idx, cnt;
+    int index, shown;
     switch (backlog->state) {
     case 1: {
-        int v = log->count;
-        idx = log->head - 2;
-        cnt = v - 1;
+        int total = log->count;
+        index = log->head - 2;
+        shown = total - 1;
         break;
     }
     case 2:
-        idx = log->head - 3;
-        cnt = log->count - 2;
+        index = log->head - 3;
+        shown = log->count - 2;
         break;
     default:
-        cnt = log->count;
-        idx = log->head - 1;
+        shown = log->count;
+        index = log->head - 1;
         break;
     }
-    for (int i = 0; i < cnt; i++, idx--) {
-        const char **p = &lines[idx & (((BacklogBuffer *)backlog->log)->capacity - 1)];
-        if (*p) {
-            int lc = 0;
-            int len;
-            len = Text_Parse(*p, -1, -1, -1, -1, 0, &lc, 0, 0, &len, 10);
-            Text_Expand(*p, TextBuf_Reserve(len + 1), len + 1);
-            backlog->scrollMax += lc;
+    for (int i = 0; i < shown; i++, index--) {
+        const char **line = &lines[index & (((BacklogBuffer *)backlog->log)->capacity - 1)];
+        if (*line) {
+            int lineCount = 0;
+            int length;
+            length = Text_Parse(*line, -1, -1, -1, -1, 0, &lineCount, 0, 0, &length, 10);
+            Text_Expand(*line, TextBuf_Reserve(length + 1), length + 1);
+            backlog->scrollMax += lineCount;
         } else {
             backlog->scrollMax += 1.0f;
         }
     }
-    float u = 0.0f, h, z;
-    float t = backlog->scrollMax;
-    if (t <= 9.0f) {
-        z = 0.0f;
-        u = z + 1.0f;
-        backlog->scrollMax = z;
-        h = t;
-        h *= 24.0f;
+    float steps = 0.0f, height, hidden;
+    float total = backlog->scrollMax;
+    if (total <= 9.0f) {
+        hidden = 0.0f;
+        steps = hidden + 1.0f;
+        backlog->scrollMax = hidden;
+        height = total;
+        height *= 24.0f;
     } else {
-        z = t - 9.0f;
-        u = z + 1.0f;
-        backlog->scrollMax = z;
-        h = 9.0f;
-        h *= 24.0f;
+        hidden = total - 9.0f;
+        steps = hidden + 1.0f;
+        backlog->scrollMax = hidden;
+        height = 9.0f;
+        height *= 24.0f;
     }
-    Vec4 p;
-    p.x = 468.0f;
-    p.y = 28.0f;
-    ScrollBar_Setup((ScrollBar *)backlog->bar, 216.0f, t * 24.0f, u, 0xFF7BA100, 0xFF2C3312);
-    Vec4 *pp = &p;
+    Vec4 line;
+    line.x = 468.0f;
+    line.y = 28.0f;
+    ScrollBar_Setup((ScrollBar *)backlog->bar, 216.0f, total * 24.0f, steps, 0xFF7BA100, 0xFF2C3312);
+    Vec4 *pp = &line;
     ScrollBar_SetPriority((ScrollBar *)backlog->bar, 0xD);
     ScrollBar_SetPos((ScrollBar *)backlog->bar, pp);
     ScrollBar_ToEnd((ScrollBar *)backlog->bar);
     backlog->scrollMax *= 24.0f;
-    backlog->scroll = h;
+    backlog->scroll = height;
     backlog->lineHeight = 16.0f;
     backlog->scrollOffset = 0.0f;
     if (backlog->scrollMax <= 9.0f) {

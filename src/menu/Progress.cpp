@@ -26,16 +26,16 @@ extern const char s_interface_progress_pro_all_dat[1], s_interface_progress_pgst
 
 struct T;
 
-bool Progress_Open(int a)
+bool Progress_Open(int kind)
 {
     if (!g_Progress) {
-        struct T *r = 0;
-        struct T *p = (struct T *)Mem_New(0xD0);
-        if (p) {
-            Progress_Ctor((Progress *)p, a);
-            r = p;
+        struct T *opened = 0;
+        struct T *progress = (struct T *)Mem_New(0xD0);
+        if (progress) {
+            Progress_Ctor((Progress *)progress, kind);
+            opened = progress;
         }
-        g_Progress = (Progress *)r;
+        g_Progress = (Progress *)opened;
     }
     return g_Progress != 0;
 }

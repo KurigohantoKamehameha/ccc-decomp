@@ -547,11 +547,11 @@ struct S1 {
     int path;
 };
 
-int Gallery_GetEntryPath(int p0, int arg1, int arg2)
+int Gallery_GetEntryPath(int gallery, int category, int index)
 {
-    S1 *entry = (S1 *)Gallery_GetEntry(p0, arg1, arg2);
-    int r1 = Gallery_CheckEntryFlags(p0, (GalleryPart *)(int)entry);
-    if (r1 == 0) {
+    S1 *entry = (S1 *)Gallery_GetEntry(gallery, category, index);
+    int isOpen = Gallery_CheckEntryFlags(gallery, (GalleryPart *)(int)entry);
+    if (isOpen == 0) {
         return 0;
     }
     return entry->path;
@@ -690,10 +690,10 @@ void GalleryState_Dtor(void *p, int flag)
 struct O;
 typedef void (O::*Fn)();
 
-void Gallery_CallState(const void *f, GalleryScreen *gallery)
+void Gallery_CallState(const void *state, GalleryScreen *gallery)
 {
-    if (*((const Fn *)f))
-        (((O *)gallery)->**((const Fn *)f))();
+    if (*((const Fn *)state))
+        (((O *)gallery)->**((const Fn *)state))();
 }
 
 void Gallery_SetStateRef(ScreenState *state, const ScreenStateFunc *method, bool force)

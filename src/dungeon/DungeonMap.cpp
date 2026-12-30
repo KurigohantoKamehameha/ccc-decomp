@@ -17,14 +17,14 @@ struct H {
     int cells;
 };
 
-void DungeonMap_Relocate(void *hArg)
+void DungeonMap_Relocate(void *mapArg)
 {
-    H *h = (H *)hArg;
-    if (!h || (h->flags & 1))
+    H *map = (H *)mapArg;
+    if (!map || (map->flags & 1))
         return;
-    h->entries = h->entries ? h->entries + (int)&h->entries : 0;
-    h->cells = h->cells ? h->cells + (int)&h->cells : 0;
-    h->flags |= 1;
+    map->entries = map->entries ? map->entries + (int)&map->entries : 0;
+    map->cells = map->cells ? map->cells + (int)&map->cells : 0;
+    map->flags |= 1;
 }
 
 void *DungeonMap_Load(const char *path)
@@ -52,13 +52,13 @@ typedef struct Grid {
 } Grid;
 
 #define CELL(p)                                                                                                        \
-    x = (int)((p->x - ox) * 0.25f);                                                                                    \
-    z = (int)((p->z - oz) * 0.25f);                                                                                    \
-    if (x < 0 || x >= w || z < 0 || z >= h)                                                                            \
+    x = (int)((p->x - originX) * 0.25f);                                                                               \
+    z = (int)((p->z - originZ) * 0.25f);                                                                               \
+    if (x < 0 || x >= width || z < 0 || z >= depth)                                                                    \
         return 0;
 #define LAST(r)                                                                                                        \
     {                                                                                                                  \
-        Cell *c = &cells[z * w + x];                                                                                   \
+        Cell *c = &cells[z * width + x];                                                                               \
         int n = c->n;                                                                                                  \
         for (int i = 0; i < n; i++)                                                                                    \
             r = c->v[i];                                                                                               \
@@ -74,29 +74,29 @@ int DungeonMap_IsBetween(DungeonMap *dungeonMap, Vec3 *position, Vec3 *from, Vec
     CollisionMesh *map = grid->map;
     if (!map)
         return 0;
-    float ox = map->originX, oz = map->originZ;
-    int w = map->width, h = map->depth;
+    float originX = map->originX, originZ = map->originZ;
+    int width = map->width, depth = map->depth;
     int x, z;
     CELL(position)
     Cell *cells = grid->cells;
-    int r0 = -1, r1 = -1, r2 = -1;
+    int room = -1, firstRoom = -1, lastRoom = -1;
     if (!grid->count)
         return 0;
-    LAST(r0)
+    LAST(room)
     {
         int x, z;
-        CELL(from) LAST(r1)
+        CELL(from) LAST(firstRoom)
     }
     {
         int x, z;
-        CELL(to) LAST(r2)
+        CELL(to) LAST(lastRoom)
     }
-    if (r2 < r1) {
-        int t = r1;
-        r1 = r2;
-        r2 = t;
+    if (lastRoom < firstRoom) {
+        int swapped = firstRoom;
+        firstRoom = lastRoom;
+        lastRoom = swapped;
     }
-    if (r0 < r1 || r2 < r0)
+    if (room < firstRoom || lastRoom < room)
         return 0;
     return 1;
 }

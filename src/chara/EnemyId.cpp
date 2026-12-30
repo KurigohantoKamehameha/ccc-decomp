@@ -97,41 +97,41 @@ int EnemyId_GetRank(int id, int item)
     return ret;
 }
 
-int EnemyId_GetRankForKills(int id, int n)
+int EnemyId_GetRankForKills(int id, int kills)
 {
-    EnemyParam p;
-    int r = 0;
-    int a = 0, b = 0, c = 0, d = 0, e = 0, f = 0, g = 0, h = 0, i = 0;
-    if (CharaId_Kind(id) == 2 && EnemyParam_Copy(&p, id, 1)) {
-        a = p.killRanks[0];
-        b = p.killRanks[1];
-        c = p.killRanks[2];
-        d = p.killRanks[3];
-        e = p.killRanks[4];
-        f = p.killRanks[5];
-        g = p.killRanks[6];
-        h = p.killRanks[7];
-        i = p.killRanks[8];
+    EnemyParam param;
+    int rank = 0;
+    int rank1 = 0, rank2 = 0, rank3 = 0, rank4 = 0, rank5 = 0, rank6 = 0, rank7 = 0, rank8 = 0, rank9 = 0;
+    if (CharaId_Kind(id) == 2 && EnemyParam_Copy(&param, id, 1)) {
+        rank1 = param.killRanks[0];
+        rank2 = param.killRanks[1];
+        rank3 = param.killRanks[2];
+        rank4 = param.killRanks[3];
+        rank5 = param.killRanks[4];
+        rank6 = param.killRanks[5];
+        rank7 = param.killRanks[6];
+        rank8 = param.killRanks[7];
+        rank9 = param.killRanks[8];
     }
-    if (n >= i)
-        r = 9;
-    else if (n >= h)
-        r = 8;
-    else if (n >= g)
-        r = 7;
-    else if (n >= f)
-        r = 6;
-    else if (n >= e)
-        r = 5;
-    else if (n >= d)
-        r = 4;
-    else if (n >= c)
-        r = 3;
-    else if (n >= b)
-        r = 2;
-    else if (n >= a)
-        r = 1;
-    return r;
+    if (kills >= rank9)
+        rank = 9;
+    else if (kills >= rank8)
+        rank = 8;
+    else if (kills >= rank7)
+        rank = 7;
+    else if (kills >= rank6)
+        rank = 6;
+    else if (kills >= rank5)
+        rank = 5;
+    else if (kills >= rank4)
+        rank = 4;
+    else if (kills >= rank3)
+        rank = 3;
+    else if (kills >= rank2)
+        rank = 2;
+    else if (kills >= rank1)
+        rank = 1;
+    return rank;
 }
 
 int EnemyId_GetGroupRank(int id, int item)

@@ -1,14 +1,14 @@
 #include "game/libc_funcs.h"
 #include "game/sg_text_funcs.h"
 
-void *SgText_Ctor(void *p, int b, int c, int d)
+void *SgText_Ctor(void *text, int unused0, int unused1, int unused2)
 {
-    SgText_Clear((int)p, b, c, d);
-    return p;
+    SgText_Clear((int)text, unused0, unused1, unused2);
+    return text;
 }
 
-void SgText_Clear(int p0, int unused, int unused2, int unused3)
+void SgText_Clear(int text, int unused, int unused2, int unused3)
 {
-    memset((void *)p0, 0, 0x30);
-    memset((void *)(p0 + 48), 0, 0x7D0);
+    memset((void *)text, 0, 0x30);
+    memset((void *)(text + 48), 0, 0x7D0);
 }

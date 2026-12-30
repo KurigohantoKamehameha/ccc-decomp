@@ -194,9 +194,9 @@ int Day_GetNumberInRound(int day)
 }
 
 extern "C" {
-void Day_RequestReload(int p0)
+void Day_RequestReload(int value)
 {
-    g_Save.f7C = p0;
+    g_Save.f7C = value;
     g_GameState.nextArea = -1;
     g_GameState.flags = (g_GameState.flags | GAME_TITLE);
 }

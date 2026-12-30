@@ -24,12 +24,12 @@ extern int s_pack_hunting_title_pak;
 
 struct T;
 
-void HuntingGet_Open(int a)
+void HuntingGet_Open(int item)
 {
     if (!g_HuntingGet) {
-        struct T *p = (struct T *)Mem_New(0x5C);
-        if (p) {
-            HuntingGet_Ctor((HuntingGet *)p, a);
+        struct T *memory = (struct T *)Mem_New(0x5C);
+        if (memory) {
+            HuntingGet_Ctor((HuntingGet *)memory, item);
         }
     }
 }

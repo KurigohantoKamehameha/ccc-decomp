@@ -40,16 +40,16 @@ extern ScreenStateFunc PoemTask_NoState_method;
 
 struct T;
 
-void Poem_Start(int a)
+void Poem_Start(int kind)
 {
-    if (!g_PoemCurrent && a >= 0 && a < 9) {
-        T *r = 0;
-        T *p = (T *)Mem_New(0x170);
-        if (p) {
-            Poem_Ctor((int)p, a);
-            r = p;
+    if (!g_PoemCurrent && kind >= 0 && kind < 9) {
+        T *opened = 0;
+        T *poem = (T *)Mem_New(0x170);
+        if (poem) {
+            Poem_Ctor((int)poem, kind);
+            opened = poem;
         }
-        g_PoemCurrent = (Poem *)r;
+        g_PoemCurrent = (Poem *)opened;
     }
 }
 
@@ -142,11 +142,11 @@ void Poem_Unload(Poem *poem)
     Sound_FreeBank(g_Sound, 0xB);
 }
 
-void Poem_Draw(int p0)
+void Poem_Draw(int poem)
 {
-    FadeRect_Draw((FadeRect *)(p0 + 272));
-    Layout_Draw((Layout *)(p0 + 80));
-    Layout_Draw((Layout *)(p0 + 176));
+    FadeRect_Draw((FadeRect *)(poem + 272));
+    Layout_Draw((Layout *)(poem + 80));
+    Layout_Draw((Layout *)(poem + 176));
 }
 
 void Poem_GetPartPos(Vec2W *out, Poem *poem, int name)
@@ -170,10 +170,10 @@ void Poem_GetLightPos(Vec2W *out, int a)
 void Poem_UpdateLight(Poem *poem)
 {
     if (Layout_GetFrame(&poem->poem) % 5 == 0) {
-        LayoutColor r;
+        LayoutColor lightColor;
         Effect *effect;
-        r = Layout_GetPartColorNamed(&poem->poem, "light");
-        if (r.a && (effect = EffectSystem_Create(0x2032230, 1))) {
+        lightColor = Layout_GetPartColorNamed(&poem->poem, "light");
+        if (lightColor.a && (effect = EffectSystem_Create(0x2032230, 1))) {
             effect->flags |= EFFECT_DRAWN_BACK;
             effect->updateCallback = EffectFollow_Update;
             effect->updateArg = poem;

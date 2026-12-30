@@ -124,10 +124,10 @@ bool LayoutMob_ShowPart(Mob *mob, void *part, bool on)
     return true;
 }
 
-void LayoutMob_SetLayer(Mob *mob, int p1)
+void LayoutMob_SetLayer(Mob *mob, int layer)
 {
     if (mob == 0) {
         return;
     }
-    LayoutScript_SetLayer((void *)(*(int *)&mob->layout), p1, (*(int *)&mob->layout));
+    LayoutScript_SetLayer((void *)(*(int *)&mob->layout), layer, (*(int *)&mob->layout));
 }

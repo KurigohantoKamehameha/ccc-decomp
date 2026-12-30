@@ -10,7 +10,7 @@ extern "C" {
 #endif
 int DungeonMap_IsBetween(DungeonMap *o, Vec3 *position, Vec3 *from, Vec3 *to);
 void *DungeonMap_Load(const char *path);
-void DungeonMap_Relocate(void *hArg);
+void DungeonMap_Relocate(void *mapArg);
 #ifdef __cplusplus
 }
 #endif

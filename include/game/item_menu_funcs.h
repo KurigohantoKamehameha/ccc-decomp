@@ -10,7 +10,7 @@ typedef struct ItemMenuParams ItemMenuParams;
 #ifdef __cplusplus
 extern "C" {
 #endif
-void ItemMenu_CallState(const void *f, void *o);
+void ItemMenu_CallState(const void *state, void *menu);
 void ItemMenu_Close(void);
 int ItemMenu_CountEquips(ItemMenu *itemMenu);
 int ItemMenu_CountItems(ItemMenu *itemMenu);
@@ -21,7 +21,7 @@ void ItemMenu_DrawList(ItemMenu *itemMenu);
 void ItemMenu_Dtor(ItemMenu *menu, int f);
 void ItemMenu_Finish(ItemMenu *menu);
 int ItemMenu_GetEquipAt(int unused, int p1, int count);
-int ItemMenu_GetItemAt(int unused, int p1, int *arg2);
+int ItemMenu_GetItemAt(int unused, int index, int *count);
 int ItemMenu_IsDone(void);
 int ItemMenu_IsReady(void);
 void ItemMenu_LoadAssets(ItemMenu *menu);

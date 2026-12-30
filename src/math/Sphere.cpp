@@ -3,34 +3,34 @@
 #include "game/vec_copy.h"
 #include "game/vfpu_funcs.h"
 
-inline void Sub(Vec3W &o, const Vec3Copy &a, const Vec3Copy &b)
+inline void Sub(Vec3W &out, const Vec3Copy &a, const Vec3Copy &b)
 {
-    Vec3Copy r;
-    Vfpu_Vec3Sub(&r, &a, &b);
-    o.x = r.x;
-    o.y = r.y;
-    o.z = r.z;
+    Vec3Copy diff;
+    Vfpu_Vec3Sub(&diff, &a, &b);
+    out.x = diff.x;
+    out.y = diff.y;
+    out.z = diff.z;
 }
 
-int Sphere_GetOverlap(const Vec3Copy *from, const Vec3Copy *to, float r0, float r1, float *out)
+int Sphere_GetOverlap(const Vec3Copy *from, const Vec3Copy *to, float radius0, float radius1, float *out)
 {
-    Vec3W d, q;
-    Sub(d, *from, *to);
-    q = d;
-    float l = Vfpu_Sqrtf(q.x * q.x + q.y * q.y + q.z * q.z);
-    if (r0 + r1 < l)
+    Vec3W diff, offset;
+    Sub(diff, *from, *to);
+    offset = diff;
+    float distance = Vfpu_Sqrtf(offset.x * offset.x + offset.y * offset.y + offset.z * offset.z);
+    if (radius0 + radius1 < distance)
         return 0;
-    *out = r0 + r1 - l;
+    *out = radius0 + radius1 - distance;
     return 1;
 }
 
-int Sphere_Overlaps(const Vec3Copy *from, const Vec3Copy *to, float r0, float r1)
+int Sphere_Overlaps(const Vec3Copy *from, const Vec3Copy *to, float radius0, float radius1)
 {
-    Vec3W d, q;
-    Sub(d, *from, *to);
-    q = d;
-    float l = q.x * q.x + q.y * q.y + q.z * q.z;
-    if (r0 * r0 + r1 * r1 < l)
+    Vec3W diff, offset;
+    Sub(diff, *from, *to);
+    offset = diff;
+    float distanceSq = offset.x * offset.x + offset.y * offset.y + offset.z * offset.z;
+    if (radius0 * radius0 + radius1 * radius1 < distanceSq)
         return 0;
     return 1;
 }

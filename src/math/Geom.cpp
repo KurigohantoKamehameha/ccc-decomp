@@ -49,71 +49,71 @@ struct Plane {
     float x, y, z, d;
 };
 
-inline void FromPointsSub(Vec3Copy &o, const Vec3Copy &a, const Vec3Copy &b)
+inline void FromPointsSub(Vec3Copy &out, const Vec3Copy &a, const Vec3Copy &b)
 {
     using namespace vec_ops_copy;
-    Vec3Copy r;
-    Vfpu_Vec3Sub(&r, &a, &b);
-    o = r;
+    Vec3Copy diff;
+    Vfpu_Vec3Sub(&diff, &a, &b);
+    out = diff;
 }
 
 Plane *Plane_FromPoints(Plane *plane, const Vec3Copy *from, const Vec3Copy *to, const Vec3Copy *center)
 {
     using namespace vec_ops_copy;
-    Vec3W n;
-    Vec3Copy e1, e2;
-    Vec3W q;
-    FromPointsSub(e1, *from, *to);
-    FromPointsSub(e2, *from, *center);
-    Vfpu_Vec3Cross(&n, &e1, &e2);
-    q = n;
-    Normalize(n, q);
-    q = n;
-    float d = q.x * from->x + q.y * from->y + q.z * from->z;
-    plane->x = q.x;
-    plane->y = q.y;
-    plane->z = q.z;
-    plane->d = -d;
+    Vec3W normal;
+    Vec3Copy edge1, edge2;
+    Vec3W unit;
+    FromPointsSub(edge1, *from, *to);
+    FromPointsSub(edge2, *from, *center);
+    Vfpu_Vec3Cross(&normal, &edge1, &edge2);
+    unit = normal;
+    Normalize(normal, unit);
+    unit = normal;
+    float distance = unit.x * from->x + unit.y * from->y + unit.z * from->z;
+    plane->x = unit.x;
+    plane->y = unit.y;
+    plane->z = unit.z;
+    plane->d = -distance;
     return plane;
 }
 
 int Geom_SegmentVsPolygon(
-    Vec3Copy *out, const Vec3WA *from, const Vec3WA *to, const Vec3WA *tri, const Vec3WA *normal, int cnt)
+    Vec3Copy *out, const Vec3WA *from, const Vec3WA *to, const Vec3WA *tri, const Vec3WA *normal, int count)
 {
     using namespace vec_ops;
-    Vec3WA ac, pt, ab, dir, hit, c, e, f;
-    Vec3WA *pp = &pt;
-    Sub(ab, *to, *from);
-    float d = Vfpu_Vec3Dot(normal, &ab);
-    if (d == 0.0f)
+    Vec3WA toCorner, tmp, segment, dir, hit, cross, edge, toHit;
+    Vec3WA *tmpPtr = &tmp;
+    Sub(segment, *to, *from);
+    float slope = Vfpu_Vec3Dot(normal, &segment);
+    if (slope == 0.0f)
         return 0;
-    Sub(ac, tri[0], *from);
-    Scale(pt, ab, Vfpu_Vec3Dot(normal, &ac) / d);
-    dir = pt;
-    if (Vfpu_Vec3Dot(&ab, &dir) < 0.0f)
+    Sub(toCorner, tri[0], *from);
+    Scale(tmp, segment, Vfpu_Vec3Dot(normal, &toCorner) / slope);
+    dir = tmp;
+    if (Vfpu_Vec3Dot(&segment, &dir) < 0.0f)
         return 0;
-    float l = Length(dir);
-    if (Length(ab) < l)
+    float distance = Length(dir);
+    if (Length(segment) < distance)
         return 0;
-    Add(pt, *from, dir);
-    hit = pt;
-    for (int i = 0; i < cnt; i++) {
-        int j = 0;
-        if (i != cnt - 1)
-            j = i + 1;
-        Sub(e, tri[i], tri[j]);
-        Vec3WA *pe = &e;
-        Sub(f, tri[i], hit);
-        Vec3WA *pf = &f;
-        Vfpu_Vec3Cross(&c, pe, &f);
-        dir = c;
+    Add(tmp, *from, dir);
+    hit = tmp;
+    for (int i = 0; i < count; i++) {
+        int next = 0;
+        if (i != count - 1)
+            next = i + 1;
+        Sub(edge, tri[i], tri[next]);
+        Vec3WA *edgePtr = &edge;
+        Sub(toHit, tri[i], hit);
+        Vec3WA *toHitPtr = &toHit;
+        Vfpu_Vec3Cross(&cross, edgePtr, &toHit);
+        dir = cross;
         if (Vfpu_Vec3Dot(normal, &dir) < -0.0001f)
             return 0;
     }
     out->x = hit.x;
     out->y = hit.y;
     out->z = hit.z;
-    out->w = l;
+    out->w = distance;
     return 1;
 }
 
@@ -158,40 +158,41 @@ static inline void SphereVsSegmentScale(Vec3WA *out, const Vec3WA *source, float
     out->z = w.z;
 }
 
-int Geom_SphereVsSegment(Vec4 *out, const Vec3WA *from, const Vec3WA *to, const Vec3WA *position, float r0, float r1)
+int Geom_SphereVsSegment(
+    Vec4 *out, const Vec3WA *from, const Vec3WA *to, const Vec3WA *position, float radius0, float radius1)
 {
     using namespace vec_ops;
-    Vec3WA s;
-    float m, lo, hi;
-    Vec3WA u;
-    Vec3WA d;
-    Vec3WA q;
-    Vec3WA g;
-    Vec3WA *ps = &s, *pg = &g;
-    float k, l, r;
-    SphereVsSegmentSub(&d, position, from, &s);
-    SphereVsSegmentSub(&q, to, from, &s);
-    k = Vfpu_Vec3Dot(&d, &q);
-    l = Vfpu_Vec3Dot(&q, &q);
-    if (l == 0.0f)
+    Vec3WA scratch;
+    float rate, low, high;
+    Vec3WA along;
+    Vec3WA toCenter;
+    Vec3WA segment;
+    Vec3WA unused;
+    Vec3WA *scratchPtr = &scratch, *unusedPtr = &unused;
+    float amount, length, reach;
+    SphereVsSegmentSub(&toCenter, position, from, &scratch);
+    SphereVsSegmentSub(&segment, to, from, &scratch);
+    amount = Vfpu_Vec3Dot(&toCenter, &segment);
+    length = Vfpu_Vec3Dot(&segment, &segment);
+    if (length == 0.0f)
         return 0;
-    m = k / l;
-    lo = 0.0f;
-    hi = 1.0f;
-    r = r0 + r1;
-    k = Clamp(&m, &lo, &hi);
-    SphereVsSegmentScale(&u, &q, k);
+    rate = amount / length;
+    low = 0.0f;
+    high = 1.0f;
+    reach = radius0 + radius1;
+    amount = Clamp(&rate, &low, &high);
+    SphereVsSegmentScale(&along, &segment, amount);
     {
-        const Vec3WA *pu = &u;
-        SphereVsSegmentAdd(&d, from, pu, &s);
+        const Vec3WA *pu = &along;
+        SphereVsSegmentAdd(&toCenter, from, pu, &scratch);
     }
-    SphereVsSegmentSub(&q, &d, position, &s);
-    l = Vfpu_Sqrtf(q.x * q.x + q.y * q.y + q.z * q.z);
-    if (l <= r) {
-        out->x = d.x;
-        out->y = d.y;
-        out->z = d.z;
-        out->w = r - l;
+    SphereVsSegmentSub(&segment, &toCenter, position, &scratch);
+    length = Vfpu_Sqrtf(segment.x * segment.x + segment.y * segment.y + segment.z * segment.z);
+    if (length <= reach) {
+        out->x = toCenter.x;
+        out->y = toCenter.y;
+        out->z = toCenter.z;
+        out->w = reach - length;
         return 1;
     }
     return 0;
@@ -317,65 +318,65 @@ int Geom_SphereVsFrustumFace(
     return 0;
 }
 
-static inline void ClosestPointSub(Vec3WA *o, const Vec3WA *a, const Vec3WA *b, Vec3WA *s)
+static inline void ClosestPointSub(Vec3WA *out, const Vec3WA *a, const Vec3WA *b, Vec3WA *scratch)
 {
-    Vec3WA w;
-    Vec3WA *pw = &w;
-    Vfpu_Vec3Sub(&w, a, b);
-    s->x = w.x;
-    s->y = w.y;
-    s->z = w.z;
-    *o = *s;
+    Vec3WA diff;
+    Vec3WA *diffPtr = &diff;
+    Vfpu_Vec3Sub(&diff, a, b);
+    scratch->x = diff.x;
+    scratch->y = diff.y;
+    scratch->z = diff.z;
+    *out = *scratch;
 }
 
-static inline void ClosestPointAdd(Vec3WA *o, const Vec3WA *a, const Vec3WA *b, Vec3WA *s)
+static inline void ClosestPointAdd(Vec3WA *out, const Vec3WA *a, const Vec3WA *b, Vec3WA *scratch)
 {
-    Vec3WA w;
-    Vec3WA *pw = &w;
-    Vfpu_Vec3Add(&w, a, b);
-    s->x = w.x;
-    s->y = w.y;
-    s->z = w.z;
-    *o = *s;
+    Vec3WA sum;
+    Vec3WA *sumPtr = &sum;
+    Vfpu_Vec3Add(&sum, a, b);
+    scratch->x = sum.x;
+    scratch->y = sum.y;
+    scratch->z = sum.z;
+    *out = *scratch;
 }
 
-static inline void ClosestPointScale(Vec3WA *o, const Vec3WA *a, float k)
+static inline void ClosestPointScale(Vec3WA *out, const Vec3WA *a, float factor)
 {
-    Vec3WA w;
-    Vfpu_Vec3Scale(&w, a, k);
-    o->x = w.x;
-    o->y = w.y;
-    o->z = w.z;
+    Vec3WA scaled;
+    Vfpu_Vec3Scale(&scaled, a, factor);
+    out->x = scaled.x;
+    out->y = scaled.y;
+    out->z = scaled.z;
 }
 
 int Segment_ClosestPoint(Vec3WA *out, const Vec3WA *from, const Vec3WA *to, const Vec3WA *position)
 {
-    Vec3WA s;
-    float m, lo, hi;
-    Vec3WA u;
-    Vec3WA d;
-    Vec3WA q;
-    Vec3WA g;
-    Vec3WA *ps = &s, *pg = &g;
-    float k, l;
-    ClosestPointSub(&d, position, from, &s);
-    ClosestPointSub(&q, to, from, &s);
-    k = Vfpu_Vec3Dot(&d, &q);
-    l = Vfpu_Vec3Dot(&q, &q);
-    if (l == 0.0f)
+    Vec3WA scratch;
+    float rate, low, high;
+    Vec3WA along;
+    Vec3WA toPoint;
+    Vec3WA segment;
+    Vec3WA unused;
+    Vec3WA *scratchPtr = &scratch, *unusedPtr = &unused;
+    float amount, length;
+    ClosestPointSub(&toPoint, position, from, &scratch);
+    ClosestPointSub(&segment, to, from, &scratch);
+    amount = Vfpu_Vec3Dot(&toPoint, &segment);
+    length = Vfpu_Vec3Dot(&segment, &segment);
+    if (length == 0.0f)
         return 0;
-    m = k / l;
-    lo = 0.0f;
-    hi = 1.0f;
-    k = Clamp(&m, &lo, &hi);
-    ClosestPointScale(&u, &q, k);
+    rate = amount / length;
+    low = 0.0f;
+    high = 1.0f;
+    amount = Clamp(&rate, &low, &high);
+    ClosestPointScale(&along, &segment, amount);
     {
-        const Vec3WA *pu = &u;
-        ClosestPointAdd(&d, from, pu, &s);
+        const Vec3WA *alongPtr = &along;
+        ClosestPointAdd(&toPoint, from, alongPtr, &scratch);
     }
-    ClosestPointSub(&q, &d, position, &s);
-    out->x = d.x;
-    out->y = d.y;
-    out->z = d.z;
+    ClosestPointSub(&segment, &toPoint, position, &scratch);
+    out->x = toPoint.x;
+    out->y = toPoint.y;
+    out->z = toPoint.z;
     return 1;
 }

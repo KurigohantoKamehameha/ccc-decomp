@@ -25,8 +25,8 @@ void ScrollBar_Dtor(ScrollBar *bar, int flag)
         Mem_Free(bar);
 }
 
-void ScrollBar_SetupEx(
-    ScrollBar *bar, float height, float contentHeight, int barColor, float t, int trackColor, int e, int f)
+void ScrollBar_SetupEx(ScrollBar *bar, float height, float contentHeight, int barColor, float itemCount, int trackColor,
+    int layer, int priority)
 {
     bar->current.offset = 0;
     bar->current.height = height;
@@ -35,24 +35,24 @@ void ScrollBar_SetupEx(
     bar->current.trackColor = trackColor;
     bar->current.visible = 1;
     bar->current.enabled = 1;
-    float from = height, to = contentHeight;
-    if (!((int)from < (int)to) || t <= 0.0001f) {
-        bar->current.contentHeight = from;
-        to = from;
+    float visible = height, total = contentHeight;
+    if (!((int)visible < (int)total) || itemCount <= 0.0001f) {
+        bar->current.contentHeight = visible;
+        total = visible;
         bar->current.visible = 0;
     }
-    if (to != 0)
-        bar->current.ratio = from / to;
-    bar->current.maxOffset = ceilf(from - 2.0f - from * bar->current.ratio + 0.5f);
+    if (total != 0)
+        bar->current.ratio = visible / total;
+    bar->current.maxOffset = ceilf(visible - 2.0f - visible * bar->current.ratio + 0.5f);
     if (bar->current.maxOffset < 0.0001f)
         bar->current.maxOffset = 0;
-    if (!(t <= 0)) {
-        float v = bar->current.maxOffset / t;
-        bar->current.step = v + v / t;
+    if (!(itemCount <= 0)) {
+        float perItem = bar->current.maxOffset / itemCount;
+        bar->current.step = perItem + perItem / itemCount;
     } else
         bar->current.step = 0;
-    ScrollBar_SetLayer(bar, e);
-    ScrollBar_SetPriority(bar, f);
+    ScrollBar_SetLayer(bar, layer);
+    ScrollBar_SetPriority(bar, priority);
 }
 
 void ScrollBar_Release(ScrollBar *bar)
@@ -164,16 +164,16 @@ void ScrollBar_SwapState(ScrollBar *state)
     state->saved = previous;
 }
 
-void ScrollBar_DrawRect(ScrollBar *bar, float x, float y, float dx, float dy, int color)
+void ScrollBar_DrawRect(ScrollBar *bar, float x, float y, float width, float height, int color)
 {
     float base = x;
     TexColorVertex vertices[4];
     float left = base;
-    float right = dx + base;
+    float right = width + base;
     float top = y;
     int tint = color;
     ScrollBar *state = bar;
-    float bottom = dy + y;
+    float bottom = height + y;
     memcpy(vertices, g_ScrollBarQuad, sizeof(vertices));
     vertices[0].color = tint;
     vertices[0].x = left;

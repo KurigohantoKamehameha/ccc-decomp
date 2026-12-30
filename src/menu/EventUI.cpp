@@ -35,12 +35,12 @@ bool EventUI_Create(void)
     return g_EventUI != 0;
 }
 
-void EventUI_Open(int p0, int p1)
+void EventUI_Open(int text, int mode)
 {
     if (g_EventUI == 0) {
         return;
     }
-    EventUI_StartOpen(g_EventUI, p0, p1, p1);
+    EventUI_StartOpen(g_EventUI, text, mode, mode);
 }
 
 void EventUI_Close(void)
@@ -68,10 +68,10 @@ int EventUI_Get(void)
     return (int)g_EventUI;
 }
 
-void EventUI_Update(int p0)
+void EventUI_Update(int eventUi)
 {
-    EventUI_CallState((const void *)(p0 + 176), (void *)p0);
-    Layout_Update((Layout *)(p0 + 80));
+    EventUI_CallState((const void *)(eventUi + 176), (void *)eventUi);
+    Layout_Update((Layout *)(eventUi + 80));
 }
 
 void EventUI_Draw(EventUI *eventUI)
@@ -247,10 +247,10 @@ void EventUIState_Dtor(void *p, int flag)
 struct O;
 typedef void (O::*Fn)();
 
-void EventUI_CallState(const void *f, void *o)
+void EventUI_CallState(const void *state, void *eventUi)
 {
-    if (*((const Fn *)f))
-        (((O *)o)->**((const Fn *)f))();
+    if (*((const Fn *)state))
+        (((O *)eventUi)->**((const Fn *)state))();
 }
 
 void EventUI_SetStateRef(ScreenState *state, const ScreenStateFunc *method, bool force)

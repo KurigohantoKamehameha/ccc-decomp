@@ -12,7 +12,7 @@ typedef struct SaveConfig SaveConfig;
 extern "C" {
 #endif
 void OptionMenu_ApplyVolume(OptionMenu *optionMenu, SaveConfig *saveConfig);
-void OptionMenu_CallState(const void *f, void *o);
+void OptionMenu_CallState(const void *state, void *menu);
 void OptionMenu_Close(void);
 OptionMenu *OptionMenu_Ctor(OptionMenu *menu, int k);
 void OptionMenu_Draw(OptionMenu *optionMenu);
@@ -29,7 +29,7 @@ void OptionMenu_SetPhase(ScreenState *screenState, int x);
 void OptionMenu_SetStageParts(OptionMenu *optionMenu);
 void OptionMenu_Start(void);
 void OptionMenu_StaticInit(void);
-void OptionMenu_Unload(int arg0);
+void OptionMenu_Unload(int menu);
 void OptionMenu_Update(OptionMenu *optionMenu);
 void OptionMenu_UpdateClose(OptionMenu *menu);
 void OptionMenu_UpdateMain(OptionMenu *optionMenu);

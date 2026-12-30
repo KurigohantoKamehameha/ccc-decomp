@@ -11,11 +11,11 @@ struct S1 {
     int f4;
 };
 
-void MainMenuSavePage_Enter(void *p0Arg)
+void MainMenuSavePage_Enter(void *pageArg)
 {
-    S1 *p0 = (S1 *)p0Arg;
-    p0->f0 = 0;
-    p0->f4 = 0;
+    S1 *page = (S1 *)pageArg;
+    page->f0 = 0;
+    page->f4 = 0;
 }
 
 void MainMenuSavePage_Leave(void *unused)

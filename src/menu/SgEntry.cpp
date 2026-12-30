@@ -70,36 +70,36 @@ AssetSelection SgEntry_Get(int id)
 
 bool SgEntry_IsCleared(unsigned int id)
 {
-    int iVar1;
+    int cleared;
 
     switch (id) {
     case 0:
-        iVar1 = Flag_Get(FLAG_SG_CLEARED_RIN);
-        return iVar1 != 0;
+        cleared = Flag_Get(FLAG_SG_CLEARED_RIN);
+        return cleared != 0;
     case 1:
-        iVar1 = Flag_Get(FLAG_SG_CLEARED_RANI);
-        return iVar1 != 0;
+        cleared = Flag_Get(FLAG_SG_CLEARED_RANI);
+        return cleared != 0;
     case 2:
-        iVar1 = Flag_Get(FLAG_SG_CLEARED_PASSIONLIP);
-        return iVar1 != 0;
+        cleared = Flag_Get(FLAG_SG_CLEARED_PASSIONLIP);
+        return cleared != 0;
     case 3:
-        iVar1 = Flag_Get(FLAG_SG_CLEARED_JINAKO);
-        return iVar1 != 0;
+        cleared = Flag_Get(FLAG_SG_CLEARED_JINAKO);
+        return cleared != 0;
     case 4:
-        iVar1 = Flag_Get(FLAG_SG_CLEARED_ELIZABETH);
-        return iVar1 != 0;
+        cleared = Flag_Get(FLAG_SG_CLEARED_ELIZABETH);
+        return cleared != 0;
     case 5:
-        iVar1 = Flag_Get(FLAG_SG_CLEARED_MELTLILITH);
-        return iVar1 != 0;
+        cleared = Flag_Get(FLAG_SG_CLEARED_MELTLILITH);
+        return cleared != 0;
     case 6:
-        iVar1 = Flag_Get(FLAG_SG_CLEARED_SERVANT);
-        return iVar1 != 0;
+        cleared = Flag_Get(FLAG_SG_CLEARED_SERVANT);
+        return cleared != 0;
     case 7:
-        iVar1 = Flag_Get(FLAG_SG_CLEARED_BB);
-        return iVar1 != 0;
+        cleared = Flag_Get(FLAG_SG_CLEARED_BB);
+        return cleared != 0;
     case 8:
-        iVar1 = Flag_Get(FLAG_SG_CLEARED_KIARA);
-        return iVar1 != 0;
+        cleared = Flag_Get(FLAG_SG_CLEARED_KIARA);
+        return cleared != 0;
     default:
         return false;
     }
@@ -222,9 +222,9 @@ int SgEntry_GetNameImage(int id)
     return 0x2580001;
 }
 
-unsigned int SgEntry_ToIndex(unsigned int param_1)
+unsigned int SgEntry_ToIndex(unsigned int id)
 {
-    switch (param_1) {
+    switch (id) {
     case 0:
         return 0;
     case 1:

@@ -122,14 +122,14 @@ struct T;
 void Chara_InitCommon(void)
 {
     if (!g_CharaTask) {
-        T *r = 0;
-        T *p = (T *)Mem_New(0x140);
-        if (p) {
-            ScriptTask_Init((ScriptTask *)p);
-            r = p;
+        T *task = 0;
+        T *memory = (T *)Mem_New(0x140);
+        if (memory) {
+            ScriptTask_Init((ScriptTask *)memory);
+            task = memory;
         }
-        g_CharaTask = r;
-        ScriptTask_LoadFile((ScriptTask *)r, s_chr_cmn_proc_dat_2);
+        g_CharaTask = task;
+        ScriptTask_LoadFile((ScriptTask *)task, s_chr_cmn_proc_dat_2);
         Task_SetPriority((Task *)((T *)g_CharaTask), 5);
         Model_Load((unsigned int *)((char *)&g_CommonModelA), (unsigned int)s_chr_cmn_base00_psp_Im_2, 0, 0);
         Model_Load((unsigned int *)((char *)&g_CommonModelB), (unsigned int)s_chr_cmn_base01_psp_Im_2, 0, 0);
@@ -226,12 +226,12 @@ void Chara_ReleaseMotion(Actor *actor)
     if (characterData && (characterData->flags & CHARA_DATA_SOUND))
         CharaId_FreeSoundBank(characterData->id);
     {
-        int *q = &((struct R *)actor->motionSet)->f8->f4;
-        MotionPak_Release((MotionPak *)*q);
+        int *slot = &((struct R *)actor->motionSet)->f8->f4;
+        MotionPak_Release((MotionPak *)*slot);
     }
     {
-        int *q = &((struct R *)actor->motionSet)->f8->f4;
-        *q = 0;
+        int *slot = &((struct R *)actor->motionSet)->f8->f4;
+        *slot = 0;
     }
 }
 
@@ -470,20 +470,20 @@ static inline void HideGlasses(int id, Actor *actor)
     }
 }
 
-Actor *Chara_LoadModel(int side, int kind, int id, int slot, int charaId, bool player, int arg6, int arg7, int unused,
-    int num, int variant, bool quiet, bool force, bool alt, bool async)
+Actor *Chara_LoadModel(int side, int kind, int id, int slot, int charaId, bool player, int params, int arg7, int unused,
+    int variantIndex, int variant, bool quiet, bool force, bool isEx, bool async)
 {
     int mode = 0, flags = 0;
     GameState *gameState = &g_GameState;
     char path[0x40];
-    char *pp = path;
-    Eq *tab[4];
+    char *unusedPath = path;
+    Eq *paletteParams[4];
     const char *name = g_CharaNames[id];
-    if (alt) {
+    if (isEx) {
         flags = 2;
         mode = 0x1000;
     }
-    Actor *data = (Actor *)Chara_LoadData(id, mode, num, variant, async);
+    Actor *data = (Actor *)Chara_LoadData(id, mode, variantIndex, variant, async);
     Actor *actor;
     if (async)
         actor = new (1) ActorC;
@@ -520,10 +520,10 @@ Actor *Chara_LoadModel(int side, int kind, int id, int slot, int charaId, bool p
     actor->altRules = (ActorRule *)(actor->script.base + ((int *)actor->script.base)[3]);
     actor->settings = (ActorSettings *)((int)actor->script.base + ((int *)actor->script.base)[4]);
     actor->aiParams = (ActorAiParams *)((int)actor->script.base + ((int *)actor->script.base)[5]);
-    tab[0] = (Eq *)((int)actor->script.base + ((int *)actor->script.base)[6]);
-    tab[1] = (Eq *)((int)actor->script.base + ((int *)actor->script.base)[7]);
-    tab[2] = (Eq *)((int)actor->script.base + ((int *)actor->script.base)[8]);
-    tab[3] = (Eq *)((int)actor->script.base + ((int *)actor->script.base)[9]);
+    paletteParams[0] = (Eq *)((int)actor->script.base + ((int *)actor->script.base)[6]);
+    paletteParams[1] = (Eq *)((int)actor->script.base + ((int *)actor->script.base)[7]);
+    paletteParams[2] = (Eq *)((int)actor->script.base + ((int *)actor->script.base)[8]);
+    paletteParams[3] = (Eq *)((int)actor->script.base + ((int *)actor->script.base)[9]);
     SetFloorScripts(actor);
     actor->f1BA4 = (int)actor->script.base + ((int *)actor->script.base)[14];
     if (player) {
@@ -535,8 +535,8 @@ Actor *Chara_LoadModel(int side, int kind, int id, int slot, int charaId, bool p
     actor->leader = 0;
     actor->partner = 0;
     actor->charaId = charaId;
-    actor->data = (void *)arg6;
-    Chara_InitParams(actor, arg7, (void *)arg6, 0);
+    actor->data = (void *)params;
+    Chara_InitParams(actor, arg7, (void *)params, 0);
     if (player && kind != 0 && kind != 1)
         Chara_InitMp(actor);
     Chara_LoadModelFiles((CharacterData *)data, CharaData_GetModelFlags(actor->settings, id), 0, player, async);
@@ -554,27 +554,27 @@ Actor *Chara_LoadModel(int side, int kind, int id, int slot, int charaId, bool p
     if (player)
         actor->motionSet->flags |= MOTION_SET_FADE;
     BuildMotionPath(path, data, actor, name);
-    int out;
-    CharaData_GetMotionPak((CharacterData *)data, 0, &out, (int)path, 0, async);
-    MotionSet_SetPak(actor->motionSet, 0, out);
+    int motionPak;
+    CharaData_GetMotionPak((CharacterData *)data, 0, &motionPak, (int)path, 0, async);
+    MotionSet_SetPak(actor->motionSet, 0, motionPak);
     SetBaseMotions(actor);
-    bool second = false;
+    bool usesSecondPak = false;
     if (force) {
         if (actor->settings->flags & ACTOR_SETTING_SECOND_MOTION_PAK)
-            second = true;
+            usesSecondPak = true;
     } else if ((actor->settings->flags & ACTOR_SETTING_SECOND_MOTION_PAK) && Area_UsesMotionPak4())
-        second = true;
-    if (second) {
+        usesSecondPak = true;
+    if (usesSecondPak) {
         if (data->scriptSlot >= 0)
             sprintf(path, s_chr_s_0005_d_mob, name, data->scriptSlot);
         else
             sprintf(path, s_chr_s_0005_mob, name);
-        CharaData_GetMotionPak((CharacterData *)data, 4, &out, (int)path, 0, async);
-        MotionSet_SetPak(actor->motionSet, 4, out);
+        CharaData_GetMotionPak((CharacterData *)data, 4, &motionPak, (int)path, 0, async);
+        MotionSet_SetPak(actor->motionSet, 4, motionPak);
     }
-    actor->variant = num;
+    actor->variant = variantIndex;
     if ((actor->settings->flags & ACTOR_SETTING_OBJECT_SCRIPT) && player && actor->scriptSlot + 10 < 32) {
-        if (alt)
+        if (isEx)
             sprintf(path, s_chr_s_obj_ex_dat, name);
         else
             sprintf(path, s_chr_s_obj_dat, name);
@@ -586,15 +586,15 @@ Actor *Chara_LoadModel(int side, int kind, int id, int slot, int charaId, bool p
         MotionSet_SetUvAnims(actor->motionSet, (int)actor->attachment);
     }
     if (variant == 2 || variant == 3)
-        actor->textures = Chara_LoadTextures(id, num, variant, &actor->model, async);
+        actor->textures = Chara_LoadTextures(id, variantIndex, variant, &actor->model, async);
     if (!((g_GameState.flags) & GAME_DUNGEON) || ((g_GameState.flags) & GAME_DUNGEON_SHADOWS))
         actor->effect = Shadow_Create(&actor->model);
     actor->model.position.x = 0.0f;
     actor->model.position.y = 0.0f;
     actor->model.position.z = 0.0f;
-    Mat m;
-    Vfpu_Mat4Identity(&m);
-    memcpy(&actor->right, &m, 0x40);
+    Mat matrix;
+    Vfpu_Mat4Identity(&matrix);
+    memcpy(&actor->right, &matrix, 0x40);
     Model_Update(&actor->model);
     if (player) {
         AddLookAt(side, id, actor);
@@ -616,8 +616,8 @@ Actor *Chara_LoadModel(int side, int kind, int id, int slot, int charaId, bool p
     Actor_SelectFace(actor, 0);
     actor->textureSet = data->script2.frameCode;
     Actor_SetBlinkMode(actor, 0);
-    Model_GetWorldMatrixById(&actor->model, 0x10, &m);
-    actor->footRestHeight = m.w.y;
+    Model_GetWorldMatrixById(&actor->model, 0x10, &matrix);
+    actor->footRestHeight = matrix.w.y;
     Actor_ShowCheek(actor, 0);
     int scene = g_GameState.area;
     SelectAnkleForArea(actor, scene);
@@ -626,10 +626,10 @@ Actor *Chara_LoadModel(int side, int kind, int id, int slot, int charaId, bool p
     actor->groundNormal.y = 1.0f;
     actor->groundNormal.z = 0.0f;
     for (int i = 0; i < 4; i++) {
-        if (tab[i]->texture != -1) {
-            int key = Model_GetTexture(&actor->model, tab[i]->texture);
+        if (paletteParams[i]->texture != -1) {
+            int key = Model_GetTexture(&actor->model, paletteParams[i]->texture);
             if (key) {
-                Eq *palette = tab[i];
+                Eq *palette = paletteParams[i];
                 PaletteAnim_SetParams(actor->paletteAnims + i, palette->row, palette->start, palette->backwards,
                     palette->count, palette->speed);
                 PaletteAnim_SetTexture(&actor->paletteAnims[i], (Texture *)key);
@@ -661,7 +661,7 @@ Actor *Chara_LoadModel(int side, int kind, int id, int slot, int charaId, bool p
         Chara_LoadDungeonIcon(actor->id, actor->variant, (actor->assetFlags & ACTOR_ASSET_EX_VERSION) != 0, async);
     Actor_InitCostume(actor, id, g_Save.costumePart0, g_Save.costumePart1, g_Save.costumePart2, g_Save.glassColor,
         g_Save.legColor, g_Save.accessoryFlags, g_Save.accessoryFlags2);
-    Actor_AttachDefaultEffect(actor, id, num);
+    Actor_AttachDefaultEffect(actor, id, variantIndex);
     return actor;
 }
 
@@ -781,12 +781,12 @@ extern "C" {
 void DungeonIcon_Find(struct DungeonIcon *, int, int, unsigned char);
 }
 
-void Chara_LoadDungeonIcon(int key, int alt, unsigned char c, unsigned char d)
+void Chara_LoadDungeonIcon(int id, int variant, unsigned char isEx, unsigned char async)
 {
-    struct DungeonIcon t;
-    DungeonIcon_Find(&t, key, alt, c);
-    if (t.filename)
-        TexBank_Load((char *)t.filename, t.id, d);
+    struct DungeonIcon icon;
+    DungeonIcon_Find(&icon, id, variant, isEx);
+    if (icon.filename)
+        TexBank_Load((char *)icon.filename, icon.id, async);
 }
 
 void Chara_FreeDungeonIcon(int key, int alt, unsigned char c)
@@ -1543,13 +1543,13 @@ struct P {
     int b;
 };
 
-void Chara_RecalcMaxMp(Actor *actor, unsigned char f)
+void Chara_RecalcMaxMp(Actor *actor, unsigned char mode)
 {
     if (actor->charaId != -1) {
-        struct P p;
-        p.a = (int)actor->data;
-        p.b = actor->charaId;
-        MasterParam_CalcMaxMp((State *)&p, f);
+        struct P state;
+        state.a = (int)actor->data;
+        state.b = actor->charaId;
+        MasterParam_CalcMaxMp((State *)&state, mode);
     }
 }
 

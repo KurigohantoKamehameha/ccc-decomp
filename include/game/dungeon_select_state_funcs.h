@@ -4,7 +4,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-void *DungeonSelectState_Ctor(void *sArg);
+void *DungeonSelectState_Ctor(void *stateArg);
 void DungeonSelectState_Dtor(void *p, int flag);
 #ifdef __cplusplus
 }

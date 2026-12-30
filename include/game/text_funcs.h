@@ -10,21 +10,21 @@ typedef struct Vec2 Vec2;
 #ifdef __cplusplus
 extern "C" {
 #endif
-void Text_CopyBytes(char *d, const char *s, int n);
-int Text_Draw(float x, float y, float sx, float sy, int w, int h, const char *str, int align, unsigned int color, int blend, unsigned int f1C, int a7, int s5, int s4, int s3);
-int Text_DrawFontGlyphs(GfxTextCmd *gfxTextCmd, Font *font, int perRow, int unused, int perPage, const char *str, const char *end, int n, float x, float y, int first, int width);
-int Text_DrawFormatted(float x, float y, float sx, float sy, int w, int h, int speed, int adv, int time, int f24, const char *str, int align, int color, int blend, unsigned int f1C, int a7, int s5, int s4, int s3);
+void Text_CopyBytes(char *dst, const char *src, int count);
+int Text_Draw(float x, float y, float sx, float sy, int charWidth, int charHeight, const char *str, int align, unsigned int color, int blend, unsigned int image, int layer, int priority, int s4, int s3);
+int Text_DrawFontGlyphs(GfxTextCmd *gfxTextCmd, Font *font, int perRow, int unused, int perPage, const char *str, const char *end, int baseCount, float x, float y, int first, int width);
+int Text_DrawFormatted(float x, float y, float sx, float sy, int charWidth, int charHeight, int fadeSpan, int charDelay, int time, int wrap, const char *str, int align, int color, int blend, unsigned int image, int layer, int priority, int s4, int s3);
 void Text_DrawFormattedVec(const Vec2 *origin, const Vec2 *scale, const Vec2 *clip, const char *format, int align, int color, int font, int style, int limit);
-int Text_DrawGlyphs(GfxTextCmd *o);
-int Text_DrawTwoColor(float x, float y, float sx, float sy, int w, int h, const char *str, int align, unsigned int col1, unsigned int col2, int blend, unsigned int f1C, int s7, int s6, int s5, int s4);
+int Text_DrawGlyphs(GfxTextCmd *cmd);
+int Text_DrawTwoColor(float x, float y, float sx, float sy, int charWidth, int charHeight, const char *str, int align, unsigned int topColor, unsigned int bottomColor, int blend, unsigned int image, int layer, int priority, int s5, int s4);
 void Text_DrawVec(const Vec2 *origin, const Vec2 *scale, const Vec2 *clip, const char *text, unsigned int color, int font, int style, int align);
 char *Text_Expand(const char *src, char *out, int size);
 int Text_GetNumberVar(int i);
-bool Text_HasRuby(char *param_1);
+bool Text_HasRuby(char *text);
 int Text_Measure(const char *str, int a, int maxLine);
 int Text_MeasureExpanded(unsigned char *text, int maxLine);
-int Text_Parse(const char *src, int w, int h, int wrap, int maxLine, int *width, int *lines, int adv, int *time, int *length, int space);
-void Text_SetNumberVar(int i, int v);
+int Text_Parse(const char *src, int charWidth, int charHeight, int wrap, int maxLine, int *width, int *lines, int charDelay, int *time, int *length, int space);
+void Text_SetNumberVar(int index, int value);
 #ifdef __cplusplus
 }
 #endif

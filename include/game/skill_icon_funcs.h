@@ -9,7 +9,7 @@ typedef struct SkillIcon SkillIcon;
 #ifdef __cplusplus
 extern "C" {
 #endif
-void SkillIcon_CallState(const void *f, void *o);
+void SkillIcon_CallState(const void *state, void *icon);
 SkillIcon *SkillIcon_Ctor(SkillIcon *icon);
 void SkillIcon_Draw(SkillIcon *icon);
 void SkillIcon_Dtor(SkillIcon *icon, int f);

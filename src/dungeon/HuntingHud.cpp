@@ -91,9 +91,9 @@ void HuntingHud_UpdateStub(void)
 {
 }
 
-void HuntingHud_Draw(int a, int b, int c, int d)
+void HuntingHud_Draw(int hud, int x, int y, int alpha)
 {
-    HuntingHud_DrawCounts((HuntingHud *)a, b, c, d);
+    HuntingHud_DrawCounts((HuntingHud *)hud, x, y, alpha);
 }
 
 #define SP(c, u, v, id, l, p, x, y, sx, sy, r) x, y, sx, sy, r, c, u, v, id, l, p

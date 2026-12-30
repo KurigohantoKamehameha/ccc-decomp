@@ -25,10 +25,10 @@ struct State {
     int id;
 };
 
-void MasterParam_CalcMaxMp(State *state, int arg1)
+void MasterParam_CalcMaxMp(State *state, int unusedMode)
 {
     State unused;
-    State *pu = &unused;
+    State *unusedPtr = &unused;
     State local = *state;
     Param *param = local.p;
     if (param && !CharaId_Kind(local.id)) {

@@ -226,10 +226,11 @@ void Beginning_Update(Beginning *beginning)
         case 13: {
             int s1 = Mob_GetLength(beginning->mob);
             if (s1 != 0) {
-                int s2 = beginning->mob->time / 256;
+                int frame = beginning->mob->time / 256;
                 int remainingCount = Beginning_GetRemainingCount(beginning, Day_GetRound() - 1);
-                int d = Beginning_GetRemainingCount(beginning, Day_GetRound()) - remainingCount;
-                Hud_SetRemainingDigits(beginning, (int)((float)remainingCount + ((float)d / (float)s1) * (float)s2));
+                int lost = Beginning_GetRemainingCount(beginning, Day_GetRound()) - remainingCount;
+                Hud_SetRemainingDigits(
+                    beginning, (int)((float)remainingCount + ((float)lost / (float)s1) * (float)frame));
             }
             if (beginning->mob->flags & MOB_ENDED) {
                 Mob_Play(beginning->mob, -1, 8, 0);

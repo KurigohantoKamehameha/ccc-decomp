@@ -10,7 +10,7 @@ typedef struct Vec2W Vec2W;
 #ifdef __cplusplus
 extern "C" {
 #endif
-void PoemTask_CallState(const void *f, PoemTask *poemTask);
+void PoemTask_CallState(const void *state, PoemTask *poemTask);
 int PoemTask_Ctor(PoemTask *poemTask);
 void PoemTask_Draw(PoemTask *poemTask);
 void PoemTask_Dtor(PoemTask *s, unsigned int flags);

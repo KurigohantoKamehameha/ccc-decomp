@@ -9,8 +9,8 @@ extern "C" {
 DayResult *DayResult_Ctor(DayResult *result);
 void DayResult_Draw(DayResult *o);
 void DayResult_DrawStats(DayResult *dayResult);
-void DayResult_DrawTextAtPart(DayResult *dayResult, void *oArg, int x, int y, const char *name, int s, int c);
-void DayResult_Dtor(DayResult *dayResult, int f);
+void DayResult_DrawTextAtPart(DayResult *dayResult, void *mobArg, int x, int y, const char *name, int value, int rgb);
+void DayResult_Dtor(DayResult *dayResult, int mode);
 void DayResult_Finish(void);
 int DayResult_GetCharaFaces(DayResult *dayResult, int *first, int *second);
 unsigned int DayResult_GetStatColor(DayResult *dayResult, int p1);

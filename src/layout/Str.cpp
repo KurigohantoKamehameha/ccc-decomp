@@ -1,44 +1,44 @@
 #include "game/libc_funcs.h"
 #include "game/str_funcs.h"
 
-char *Str_FindLastChar(const char *s, char c)
+char *Str_FindLastChar(const char *text, char wanted)
 {
     int len, i;
-    const char *p;
-    if (!s)
+    const char *at;
+    if (!text)
         return 0;
-    len = strlen(s);
-    p = s + len;
+    len = strlen(text);
+    at = text + len;
     for (i = 0; i < len; i++) {
-        if (*p == c)
-            return (char *)p;
-        p--;
+        if (*at == wanted)
+            return (char *)at;
+        at--;
     }
     return 0;
 }
 
-int Str_InList(const char *s, const char **tab, int n)
+int Str_InList(const char *text, const char **list, int count)
 {
     int i;
-    for (i = 0; i < n; i++) {
-        if (strcmp(s, tab[i]) == 0)
+    for (i = 0; i < count; i++) {
+        if (strcmp(text, list[i]) == 0)
             return 1;
     }
     return 0;
 }
 
-char *Str_FindLast(const char *s, char c)
+char *Str_FindLast(const char *text, char wanted)
 {
     int len, i;
-    const char *p;
-    if (!s)
+    const char *at;
+    if (!text)
         return 0;
-    len = strlen(s);
-    p = s + len;
+    len = strlen(text);
+    at = text + len;
     for (i = 0; i < len; i++) {
-        if (*p == c)
-            return (char *)p;
-        p--;
+        if (*at == wanted)
+            return (char *)at;
+        at--;
     }
     return 0;
 }

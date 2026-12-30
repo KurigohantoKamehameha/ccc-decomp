@@ -41,33 +41,33 @@ void FadeRect_Update(Rect *rect)
 {
     unsigned int flags = rect->flags;
     if (flags & FADE_RECT_IN) {
-        int d = rect->duration;
-        float t = 1.0f;
-        LayoutColor *dst = &rect->color;
-        LayoutColor *src = &rect->base;
-        if (d >= 0) {
-            float fd = (float)d;
-            if (++rect->frame > d)
-                rect->frame = d;
-            t = (float)rect->frame / fd;
+        int duration = rect->duration;
+        float progress = 1.0f;
+        LayoutColor *shown = &rect->color;
+        LayoutColor *base = &rect->base;
+        if (duration >= 0) {
+            float durationF = (float)duration;
+            if (++rect->frame > duration)
+                rect->frame = duration;
+            progress = (float)rect->frame / durationF;
         }
-        *dst = *src;
-        rect->color.rgba[3] = (unsigned char)(int)((float)rect->color.rgba[3] * t);
+        *shown = *base;
+        rect->color.rgba[3] = (unsigned char)(int)((float)rect->color.rgba[3] * progress);
     } else if (flags & FADE_RECT_OUT) {
-        int d = rect->duration;
-        float t = 0.0f;
-        LayoutColor *dst = &rect->color;
-        LayoutColor *src = &rect->base;
-        if (d >= 0) {
-            float fd = (float)d;
+        int duration = rect->duration;
+        float progress = 0.0f;
+        LayoutColor *shown = &rect->color;
+        LayoutColor *base = &rect->base;
+        if (duration >= 0) {
+            float durationF = (float)duration;
             if (--rect->frame < 0) {
                 rect->frame = 0;
                 rect->flags = flags & ~FADE_RECT_OUT;
             }
-            t = (float)rect->frame / fd;
+            progress = (float)rect->frame / durationF;
         }
-        *dst = *src;
-        rect->color.rgba[3] = (unsigned char)(int)((float)rect->color.rgba[3] * t);
+        *shown = *base;
+        rect->color.rgba[3] = (unsigned char)(int)((float)rect->color.rgba[3] * progress);
     }
 }
 
@@ -113,11 +113,11 @@ struct T {
     float a, b, c, d;
 };
 
-void FadeRect_SetRect(void *dArg, const Rect *rect)
+void FadeRect_SetRect(void *fadeArg, const Rect *rect)
 {
-    T *d = (T *)dArg;
-    const T *s = (const T *)rect;
-    *d = *s;
+    T *fade = (T *)fadeArg;
+    const T *source = (const T *)rect;
+    *fade = *source;
 }
 
 void FadeRect_SetDuration(FadeRect *rect, int layer)

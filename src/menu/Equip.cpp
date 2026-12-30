@@ -153,24 +153,13 @@ void Equip_Unload(EquipMenu *menu)
 
 int Equip_CountOwnedValid(void)
 {
-    int ownedCount;
-    int owned;
-    int iVar3;
-    int iVar4;
-
-    iVar4 = 0;
-    ownedCount = Equip_CountOwned();
-    iVar3 = 0;
-    if (iVar3 < ownedCount) {
-        do {
-            owned = (int)Equip_GetOwnedAt(iVar3, 0);
-            if (owned != 0) {
-                iVar4 = iVar4 + 1;
-            }
-            iVar3 = iVar3 + 1;
-        } while (iVar3 < ownedCount);
+    int valid = 0;
+    int count = Equip_CountOwned();
+    for (int i = 0; i < count; i++) {
+        if (Equip_GetOwnedAt(i, 0))
+            valid++;
     }
-    return iVar4;
+    return valid;
 }
 
 int Equip_ListOwned(EquipEntry *out, int max, int skip)
@@ -353,20 +342,20 @@ struct S4 {
     int text;
 };
 
-void Equip_GetSkillTexts(EquipParam *equip, const char **p1, const void *p2, const void *p3)
+void Equip_GetSkillTexts(EquipParam *equip, const char **name, const void *line1, const void *line2)
 {
     if (equip == 0) {
         return;
     }
-    int r0 = (int)ChaData_Text2(equip->skill1);
-    ((S2 *)p1)->text = r0;
-    int r1 = (int)ChaData_Text3(equip->skill1);
-    ((S3 *)p2)->text = r1;
-    int r2 = (int)ChaData_Text4(equip->skill1);
-    ((S4 *)p3)->text = r2;
+    int nameText = (int)ChaData_Text2(equip->skill1);
+    ((S2 *)name)->text = nameText;
+    int text1 = (int)ChaData_Text3(equip->skill1);
+    ((S3 *)line1)->text = text1;
+    int text2 = (int)ChaData_Text4(equip->skill1);
+    ((S4 *)line2)->text = text2;
 }
 
-void Equip_FormatEffectText(EquipParam *equipParam, char **number, const char **a, const char **b)
+void Equip_FormatEffectText(EquipParam *equipParam, char **number, const char **line1, const char **line2)
 {
     if (equipParam) {
         int maxMp = equipParam->maxMp;
@@ -377,26 +366,26 @@ void Equip_FormatEffectText(EquipParam *equipParam, char **number, const char **
             sprintf(g_EquipEffectDigits, s_fmt_02d_4, maxMp);
             g_EquipEffectDigits[0] -= '0';
             g_EquipEffectDigits[1] -= '0';
-            const short *d0 = &g_FullWidthDigits[g_EquipEffectDigits[0]];
-            const short *d1 = &g_FullWidthDigits[g_EquipEffectDigits[1]];
-            memmove(g_EquipEffectWideDigits, d0, 2);
-            memmove(g_EquipEffectWideDigits + 2, d1, 2);
+            const short *digit0 = &g_FullWidthDigits[g_EquipEffectDigits[0]];
+            const short *digit1 = &g_FullWidthDigits[g_EquipEffectDigits[1]];
+            memmove(g_EquipEffectWideDigits, digit0, 2);
+            memmove(g_EquipEffectWideDigits + 2, digit1, 2);
         } else {
             sprintf(g_EquipEffectDigits, s_fmt_03d, maxMp);
             g_EquipEffectDigits[0] -= '0';
             g_EquipEffectDigits[1] -= '0';
             g_EquipEffectDigits[2] -= '0';
-            const short *d0 = &g_FullWidthDigits[g_EquipEffectDigits[0]];
-            const short *d1 = &g_FullWidthDigits[g_EquipEffectDigits[1]];
-            const short *d2 = &g_FullWidthDigits[g_EquipEffectDigits[2]];
-            memmove(g_EquipEffectWideDigits, d0, 2);
-            memmove(g_EquipEffectWideDigits + 2, d1, 2);
-            memmove(g_EquipEffectWideDigits + 4, d2, 2);
+            const short *digit0 = &g_FullWidthDigits[g_EquipEffectDigits[0]];
+            const short *digit1 = &g_FullWidthDigits[g_EquipEffectDigits[1]];
+            const short *digit2 = &g_FullWidthDigits[g_EquipEffectDigits[2]];
+            memmove(g_EquipEffectWideDigits, digit0, 2);
+            memmove(g_EquipEffectWideDigits + 2, digit1, 2);
+            memmove(g_EquipEffectWideDigits + 4, digit2, 2);
         }
         sprintf(g_EquipEffectText, s_master_mp_up_fmt, g_EquipEffectWideDigits);
         *number = g_EquipEffectText;
-        *a = ChaData_Text3(equipParam->skill2);
-        *b = ChaData_Text4(equipParam->skill2);
+        *line1 = ChaData_Text3(equipParam->skill2);
+        *line2 = ChaData_Text4(equipParam->skill2);
     }
 }
 
@@ -458,22 +447,22 @@ void Equip_GetEffectIcons(EquipParam *equip, int flag, int *a, int *b)
     }
 }
 
-void Equip_GetSkillIcons(EquipParam *equip, int param_2, unsigned int *param_3, unsigned int *param_4)
+void Equip_GetSkillIcons(EquipParam *equip, int tab, unsigned int *icon1, unsigned int *icon2)
 {
     if (equip != 0) {
-        if (param_2 == 0) {
+        if (tab == 0) {
             if (equip->skill1 < 0) {
-                *param_3 = 0x134000e;
-                *param_4 = 0xffffffff;
+                *icon1 = 0x134000e;
+                *icon2 = 0xffffffff;
                 return;
             }
-            *param_3 = 0x134000e;
-            *param_4 = 0x134000e;
+            *icon1 = 0x134000e;
+            *icon2 = 0x134000e;
             return;
         }
-        if (param_2 == 1) {
-            *param_3 = 0xffffffff;
-            *param_4 = 0xffffffff;
+        if (tab == 1) {
+            *icon1 = 0xffffffff;
+            *icon2 = 0xffffffff;
         }
     }
 }
@@ -483,10 +472,10 @@ int Equip_CountOwnedAll(void)
     return Equip_CountOwned();
 }
 
-int Equip_GetOwned(int p0, const EquipParam **equipParam, int count)
+int Equip_GetOwned(int index, const EquipParam **equipParam, int count)
 {
     EquipParam *equip = (EquipParam *)equipParam;
-    int result = (int)Equip_GetOwnedAt(p0, (int *)count);
+    int result = (int)Equip_GetOwnedAt(index, (int *)count);
     if (result == 0) {
         return 0;
     }

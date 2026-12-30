@@ -142,28 +142,28 @@ void CharaAssets_UpdateLoad(CharacterAssets *assets)
 
 void CharaAssets_FreeAll(CharacterAssets *assets)
 {
-    char a[128], b[128];
-    int n;
-    char *s;
+    char playerPath[128], partnerPath[128];
+    int length;
+    char *extension;
     TexBank_Free((*(int *)&assets->partnerId) >> 16);
     TexBank_Free((*(int *)&assets->playerId) >> 16);
-    memset(a, 0, 0x80);
-    n = strlen((const char *)&assets->playerPack);
-    memcpy(a, &assets->playerPack, n);
-    s = g_CharaAssetsPakExt;
-    memcpy(a + n, s, strlen(s));
-    Pak_ReleaseByName((int)a);
-    Pak_Release((int)a);
-    memset(b, 0, 0x80);
-    n = strlen((const char *)&assets->partnerPack);
-    memcpy(b, &assets->partnerPack, n);
+    memset(playerPath, 0, 0x80);
+    length = strlen((const char *)&assets->playerPack);
+    memcpy(playerPath, &assets->playerPack, length);
+    extension = g_CharaAssetsPakExt;
+    memcpy(playerPath + length, extension, strlen(extension));
+    Pak_ReleaseByName((int)playerPath);
+    Pak_Release((int)playerPath);
+    memset(partnerPath, 0, 0x80);
+    length = strlen((const char *)&assets->partnerPack);
+    memcpy(partnerPath, &assets->partnerPack, length);
     {
-        char *d = b + n;
-        s = g_CharaAssetsPakExt2;
-        memcpy(d, s, strlen(s));
+        char *end = partnerPath + length;
+        extension = g_CharaAssetsPakExt2;
+        memcpy(end, extension, strlen(extension));
     }
-    Pak_ReleaseByName((int)b);
-    Pak_Release((int)b);
+    Pak_ReleaseByName((int)partnerPath);
+    Pak_Release((int)partnerPath);
     memset(&assets->partnerTexture, 0, 0x80);
     memset(&assets->partnerPack, 0, 0x80);
     memset(&assets->playerTexture, 0, 0x80);

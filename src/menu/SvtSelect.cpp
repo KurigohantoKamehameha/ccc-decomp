@@ -89,8 +89,8 @@ void SvtSelect_Draw(SvtSelect *dialog)
         SvtSelect_IsState(state, SvtSelect_UpdateClose_method)) {
         Layout_Draw(&dialog->layout);
         PopupDialog_Draw(&dialog->dialog);
-        SvtSelectParams *ref = &dialog->params;
-        const char *text = (const char *)(Chunk_Find(&dialog->text, ref->cursor));
+        SvtSelectParams *params = &dialog->params;
+        const char *text = (const char *)(Chunk_Find(&dialog->text, params->cursor));
         if (text) {
             LayoutColor color = Layout_GetPartColorNamed(&dialog->layout, g_SvtSelectHelpPart);
             Pos2 pos(0.0f, 0.0f);

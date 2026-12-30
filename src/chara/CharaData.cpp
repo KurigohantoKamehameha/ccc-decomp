@@ -101,18 +101,18 @@ void *CharaData_FindExact(int id, int costume, int variant)
     return 0;
 }
 
-unsigned int CharaData_GetScript(CharacterData *data, unsigned int *param_2, unsigned int path)
+unsigned int CharaData_GetScript(CharacterData *data, unsigned int *script, unsigned int path)
 {
-    unsigned char new_var;
+    unsigned char noPath;
     if (data == 0) {
-        Script_LoadFile((Script *)param_2, (const char *)path);
+        Script_LoadFile((Script *)script, (const char *)path);
         return 1;
     }
-    new_var = (!path) && (!path);
-    if (new_var && (!(path & 0xFFFFu))) {
+    noPath = (!path) && (!path);
+    if (noPath && (!(path & 0xFFFFu))) {
     }
-    Script_AttachFile((Script *)param_2, (int *)data->file);
-    *param_2 = 2 | (*param_2);
+    Script_AttachFile((Script *)script, (int *)data->file);
+    *script = 2 | (*script);
     return 1;
 }
 

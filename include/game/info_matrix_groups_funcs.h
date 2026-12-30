@@ -7,9 +7,9 @@ typedef struct MenuGroups MenuGroups;
 extern "C" {
 #endif
 void *InfoMatrixGroups_Ctor(void *arg0);
-void InfoMatrixGroups_Dtor(int p0, int p1);
+void InfoMatrixGroups_Dtor(int groups, int mode);
 void InfoMatrixGroups_MarkSeen(MenuGroups *menuGroups);
-void InfoMatrixGroups_Setup(MenuGroups *g, int *a, int *b, int id);
+void InfoMatrixGroups_Setup(MenuGroups *g, int *heads, int *table, int chara);
 #ifdef __cplusplus
 }
 #endif

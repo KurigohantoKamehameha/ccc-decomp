@@ -452,9 +452,9 @@ int SaveMenu_HasTwoEntries(SaveMenu *menu)
     return 0;
 }
 
-inline void Play(SaveMenu *saveMenu, int m, int k)
+inline void Play(SaveMenu *saveMenu, int motion, int reversed)
 {
-    Layout_PlayMotion(&saveMenu->layout, m, 1, k);
+    Layout_PlayMotion(&saveMenu->layout, motion, 1, reversed);
 }
 
 inline int Test(SaveMenu *saveMenu, int m)
@@ -697,81 +697,81 @@ void SaveMenu_UpdateMain(SaveMenu *menu)
 
 void SaveMenu_UpdateTwoEntryMain(SaveMenu *saveMenu)
 {
-    int m9 = 0;
+    int finalMotion = 0;
     switch (saveMenu->state.phase) {
     case 0: {
-        SaveMenuParams i = saveMenu->params;
-        i.initialized = 1;
-        SaveMenu_SetParam(&saveMenu->state, &i);
+        SaveMenuParams params = saveMenu->params;
+        params.initialized = 1;
+        SaveMenu_SetParam(&saveMenu->state, &params);
         SaveMenu_MoveCursorPart(saveMenu);
         SaveMenu_SetPhase(&saveMenu->state, 1);
         break;
     }
     case 1: {
-        SaveMenuParams i = saveMenu->params;
+        SaveMenuParams params = saveMenu->params;
         if (MenuInput_IsCirclePressed(-1)) {
-            switch (i.cursor) {
+            switch (params.cursor) {
             case 1:
-                int m1 = SaveMenu_GetDecideMotion(saveMenu);
-                Layout_PlayMotion(&saveMenu->layout, m1, 1, 0);
+                int cancelMotion = SaveMenu_GetDecideMotion(saveMenu);
+                Layout_PlayMotion(&saveMenu->layout, cancelMotion, 1, 0);
                 SaveMenu_SetPhase(&saveMenu->state, 4);
                 SaveDialogTask_Request(g_SystemDialog->saveDialog, 2);
                 Se_Play(SE_CONFIRM);
                 break;
             case 0: {
                 SaveMenu_SetPhase(&saveMenu->state, 2);
-                int eqzqk = saveMenu->mode;
-                int m = 1;
-                int three = 3;
-                if (2 == eqzqk)
-                    m = 0;
-                else if (three == eqzqk) {
-                    int yv7743 = 2;
-                    m = yv7743;
+                int mode = saveMenu->mode;
+                int resumeKind = 1;
+                int usedClearMode = 3;
+                if (2 == mode)
+                    resumeKind = 0;
+                else if (usedClearMode == mode) {
+                    int clearKind = 2;
+                    resumeKind = clearKind;
                     SaveData_SetIsClearData(1);
                 }
-                int m2 = SaveMenu_GetDecideMotion(saveMenu);
-                Layout_PlayMotion(&saveMenu->layout, m2, 1, 0);
+                int saveMotion = SaveMenu_GetDecideMotion(saveMenu);
+                Layout_PlayMotion(&saveMenu->layout, saveMotion, 1, 0);
                 Se_Play(SE_CONFIRM);
-                Save_SetResumePoint(m, saveMenu->resumeArea, saveMenu->resumeEntry);
+                Save_SetResumePoint(resumeKind, saveMenu->resumeArea, saveMenu->resumeEntry);
                 SaveDialogTask_Request(g_SystemDialog->saveDialog, 0);
                 SaveData_SetIsClearData(0);
                 break;
             }
             }
         } else if (MenuInput_IsCrossPressed(0)) {
-            i.initialized = 0;
+            params.initialized = 0;
             SaveMenu_SetState(&saveMenu->state, SaveMenu_UpdateClose_method, 0);
             Se_Play(SE_CANCEL);
-        } else if (MenuInput_SelectUpDownWrap((Selection *)&i, saveMenu->entryCount, 0)) {
-            if (0 == i.cursor) {
+        } else if (MenuInput_SelectUpDownWrap((Selection *)&params, saveMenu->entryCount, 0)) {
+            if (0 == params.cursor) {
                 Layout_PlayMotion(&saveMenu->layout, 2, 1, 0);
                 Layout_ResetParts(&saveMenu->layout);
-            } else if (i.cursor == 1) {
+            } else if (params.cursor == 1) {
                 Layout_PlayMotion(&saveMenu->layout, 1, 1, 0);
                 Layout_ResetParts(&saveMenu->layout);
             }
         }
-        SaveMenu_SetParam(&saveMenu->state, &i);
+        SaveMenu_SetParam(&saveMenu->state, &params);
         SaveMenu_MoveCursorPart(saveMenu);
         break;
     }
     case 2:
         if (!SystemDialog_IsBusy(g_SystemDialog)) {
-            int z_m3 = SaveMenu_GetDecideMotion(saveMenu);
-            Layout_PlayMotion(&saveMenu->layout, z_m3, 1, 1);
+            int backMotion = SaveMenu_GetDecideMotion(saveMenu);
+            Layout_PlayMotion(&saveMenu->layout, backMotion, 1, 1);
             SaveMenu_SetPhase(&saveMenu->state, 3);
         }
         break;
     case 3: {
-        m9 = SaveMenu_GetDecideMotion(saveMenu);
-        if (Layout_IsMotionStopAt(&saveMenu->layout, m9) == 1)
+        finalMotion = SaveMenu_GetDecideMotion(saveMenu);
+        if (Layout_IsMotionStopAt(&saveMenu->layout, finalMotion) == 1)
             SaveMenu_SetPhase(&saveMenu->state, 1);
     } break;
     case 4:
         if (!SystemDialog_IsBusy(g_SystemDialog)) {
-            int m4 = SaveMenu_GetDecideMotion(saveMenu);
-            Layout_PlayMotion(&saveMenu->layout, m4, 1, 1);
+            int closeMotion = SaveMenu_GetDecideMotion(saveMenu);
+            Layout_PlayMotion(&saveMenu->layout, closeMotion, 1, 1);
             SaveMenu_SetPhase(&saveMenu->state, 5);
         }
         break;
@@ -815,10 +815,10 @@ void SaveMenuState_Dtor(void *p, int flag)
 struct O;
 typedef void (O::*Fn)();
 
-void SaveMenu_CallState(const void *f, SaveMenu *saveMenu)
+void SaveMenu_CallState(const void *state, SaveMenu *saveMenu)
 {
-    if (*((const Fn *)f))
-        (((O *)saveMenu)->**((const Fn *)f))();
+    if (*((const Fn *)state))
+        (((O *)saveMenu)->**((const Fn *)state))();
 }
 
 void SaveMenu_SetStateRef(ScreenState *state, const ScreenStateFunc *method, bool force)

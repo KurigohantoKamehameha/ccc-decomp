@@ -203,9 +203,9 @@ void ModeSelect_Dtor(ModeSelect *select, int f)
     }
 }
 
-inline bool Hit(int i)
+inline bool IsPressed(int button)
 {
-    return g_Pad.btn[i].pressed == PAD_PRESSED;
+    return g_Pad.btn[button].pressed == PAD_PRESSED;
 }
 
 inline void Play(int id, bool ch)
@@ -213,11 +213,11 @@ inline void Play(int id, bool ch)
     Sound_PlaySeIndex(g_Sound, id, ch, 0, 0x7F, 0x40);
 }
 
-inline void Add(Pos3W &d, Pos3W &a, Pos3W &b)
+inline void Add(Pos3W &out, Pos3W &a, Pos3W &b)
 {
-    Pos3W r;
-    Vfpu_Vec3Add(&r, &a, &b);
-    d = Pos3W(r.x, r.y, r.z);
+    Pos3W sum;
+    Vfpu_Vec3Add(&sum, &a, &b);
+    out = Pos3W(sum.x, sum.y, sum.z);
 }
 
 void ModeSelect_Update(ModeSelect *modeSelect)
@@ -240,7 +240,7 @@ void ModeSelect_Update(ModeSelect *modeSelect)
         break;
     case 11: {
         int moved = 0;
-        if (Hit(9)) {
+        if (IsPressed(9)) {
             Save_SetDifficulty(modeSelect->difficulty);
             Mob_Play(modeSelect->mob, -1, 0, 0);
             modeSelect->state = 12;
@@ -280,20 +280,20 @@ void ModeSelect_Update(ModeSelect *modeSelect)
     }
     Mob_Update(modeSelect->mob);
     Mob_UpdateParts((MobLayout *)modeSelect->mob->layout, 0, 0, 0);
-    Pos3W off(0.0f, modeSelect->difficulty * 21.0f, 0.0f);
+    Pos3W rowOffset(0.0f, modeSelect->difficulty * 21.0f, 0.0f);
     int part = Mob_FindPart(modeSelect->mob->layout, s_shar_csr);
     if (part != -1) {
-        Pos3W p(0.0f, 0.0f, 0.0f);
-        Mob_GetPartPos(modeSelect->mob->layout, part, &p);
-        Add(p, p, off);
-        Mob_SetPartPos(modeSelect->mob->layout, part, &p);
+        Pos3W pos(0.0f, 0.0f, 0.0f);
+        Mob_GetPartPos(modeSelect->mob->layout, part, &pos);
+        Add(pos, pos, rowOffset);
+        Mob_SetPartPos(modeSelect->mob->layout, part, &pos);
     }
     part = Mob_FindPart(modeSelect->mob->layout, s_shar_32x32);
     if (part != -1) {
-        Pos3W p(0.0f, 0.0f, 0.0f);
-        Mob_GetPartPos(modeSelect->mob->layout, part, &p);
-        Add(p, p, off);
-        Mob_SetPartPos(modeSelect->mob->layout, part, &p);
+        Pos3W pos(0.0f, 0.0f, 0.0f);
+        Mob_GetPartPos(modeSelect->mob->layout, part, &pos);
+        Add(pos, pos, rowOffset);
+        Mob_SetPartPos(modeSelect->mob->layout, part, &pos);
     }
     MenuIndicator_Update(&modeSelect->indicator);
     PopupDialog_Update((SvtSelect *)&modeSelect->dialog);
@@ -301,9 +301,9 @@ void ModeSelect_Update(ModeSelect *modeSelect)
     if (last != -1) {
         LayoutColor partColor = Mob_GetPartColor(modeSelect->mob->layout, last);
         SetAllPartAlpha(&modeSelect->indicator, partColor);
-        Pos3W t;
-        Mob_GetPartPos(modeSelect->mob->layout, last, &t);
-        Pos2W u(t.x, t.y);
-        *(Pos2W *)&modeSelect->indicator.pos = u;
+        Pos3W cursorPos;
+        Mob_GetPartPos(modeSelect->mob->layout, last, &cursorPos);
+        Pos2W indicatorPos(cursorPos.x, cursorPos.y);
+        *(Pos2W *)&modeSelect->indicator.pos = indicatorPos;
     }
 }

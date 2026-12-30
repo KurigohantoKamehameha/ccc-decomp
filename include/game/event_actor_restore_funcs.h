@@ -4,7 +4,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-void *EventActorRestore_Ctor(void *p0Arg);
+void *EventActorRestore_Ctor(void *restoreArg);
 #ifdef __cplusplus
 }
 #endif

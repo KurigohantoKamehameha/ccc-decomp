@@ -70,18 +70,18 @@ static inline void ShowCursorMove(NameEntry *entry, int old, int moved)
     Layout_SetPartOffsetNamed(&entry->lay, s_select_base_add, (const Vec2 *)entry->cursorOffset);
 }
 
-static inline void MoveBetweenRows(NameEntry *entry, int up, int upR, int dn, int dnR, int old)
+static inline void MoveBetweenRows(NameEntry *entry, int up, int upRepeats, int down, int downRepeats, int old)
 {
-    if (up | upR) {
-        int v = old + 1;
-        entry->cur.row = v;
-        if (v >= 21)
+    if (up | upRepeats) {
+        int row = old + 1;
+        entry->cur.row = row;
+        if (row >= 21)
             entry->cur.row = up ? 0 : 20;
-    } else if (dn | dnR) {
-        int v = old - 1;
-        entry->cur.row = v;
-        if (v < 0)
-            entry->cur.row = dn ? 20 : 0;
+    } else if (down | downRepeats) {
+        int row = old - 1;
+        entry->cur.row = row;
+        if (row < 0)
+            entry->cur.row = down ? 20 : 0;
     }
     if (old != entry->cur.row)
         Se_Play(SE_CURSOR);

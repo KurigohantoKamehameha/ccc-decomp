@@ -12,7 +12,7 @@ typedef struct GalleryScreenParams GalleryScreenParams;
 #ifdef __cplusplus
 extern "C" {
 #endif
-void Gallery_CallState(const void *f, GalleryScreen *galleryScreen);
+void Gallery_CallState(const void *state, GalleryScreen *galleryScreen);
 unsigned int Gallery_CheckEntryFlags(unsigned int unused, GalleryPart *entry);
 void Gallery_Close(void);
 int Gallery_Ctor(GalleryScreen *screen);
@@ -21,7 +21,7 @@ void Gallery_Dtor(GalleryScreen *screen, int f);
 void Gallery_Finish(GalleryScreen *screen);
 int Gallery_GetEntry(int a, unsigned int kind, int idx);
 int Gallery_GetEntryMovie(int gallery, int kind, int index);
-int Gallery_GetEntryPath(int p0, int arg1, int arg2);
+int Gallery_GetEntryPath(int gallery, int category, int index);
 int Gallery_GetPageTable(GalleryScreen *galleryScreen, int kind, GalleryPart **list, int *count);
 int Gallery_IsDone(void);
 unsigned int Gallery_IsEntryAlwaysShown(GalleryScreen *gallery, int kind, int index);

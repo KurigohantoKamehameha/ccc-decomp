@@ -708,52 +708,53 @@ int EventRes_IsCharaId(EventRes *eventRes, int id)
     return isChara;
 }
 
-void EventRes_AddActor(EventRes *eventRes, int kind, int a2, int a3)
+void EventRes_AddActor(EventRes *eventRes, int kind, int variant, int ownerId)
 {
-    int val;
-    int id;
+    int costume;
+    int slot;
     int i;
     if (eventRes->actorCount >= 10)
         return;
     switch (kind) {
     case 0x98:
-        val = Var_Get(VAR_SAKURA_COSTUME);
+        costume = Var_Get(VAR_SAKURA_COSTUME);
         break;
     case 0:
     case 1:
-        val = g_Save.playerOutfit = Var_Get(VAR_PLAYER_OUTFIT);
+        costume = g_Save.playerOutfit = Var_Get(VAR_PLAYER_OUTFIT);
         break;
     case 17:
     case 18:
     case 19:
     case 20:
-        val = g_Save.servantCostume = Var_Get(VAR_SERVANT_COSTUME);
+        costume = g_Save.servantCostume = Var_Get(VAR_SERVANT_COSTUME);
         break;
     case 2:
-        val = Var_Get(VAR_RIN_COSTUME);
+        costume = Var_Get(VAR_RIN_COSTUME);
         break;
     case 3:
-        val = Var_Get(VAR_RANI_COSTUME);
+        costume = Var_Get(VAR_RANI_COSTUME);
         break;
     case 4:
-        val = Var_Get(VAR_SHINJI_COSTUME);
+        costume = Var_Get(VAR_SHINJI_COSTUME);
         break;
     case 11:
-        val = Var_Get(VAR_LEO_COSTUME);
+        costume = Var_Get(VAR_LEO_COSTUME);
         break;
     default:
-        val = -1;
+        costume = -1;
         break;
     }
-    id = eventRes->actorCount + 100;
+    slot = eventRes->actorCount + 100;
     for (i = 0; i < 10; i++) {
         if (eventRes->actors[i].handle < 0) {
             eventRes->actors[i].handle = kind;
-            eventRes->actors[i].id = a3;
+            eventRes->actors[i].id = ownerId;
             break;
         }
     }
-    CharaPack_Spawn(1, id, kind, 4, -1, CharaParam_FindIndex(kind), 1, 0, 1, 0, val, a2, -1, 0, 0, 1, 0, 0, 1);
+    CharaPack_Spawn(
+        1, slot, kind, 4, -1, CharaParam_FindIndex(kind), 1, 0, 1, 0, costume, variant, -1, 0, 0, 1, 0, 0, 1);
     eventRes->actorCount++;
 }
 
@@ -779,13 +780,13 @@ struct R {
     } a[15], b[15];
 };
 
-int EventRes_HasPakId(EventRes *eventRes, int v)
+int EventRes_HasPakId(EventRes *eventRes, int pakId)
 {
-    R *s = (R *)eventRes;
+    R *res = (R *)eventRes;
     for (int i = 0; i < 15; i++) {
-        if (s->a[i].k == v)
+        if (res->a[i].k == pakId)
             return 1;
-        if (s->b[i].k == v)
+        if (res->b[i].k == pakId)
             return 1;
     }
     return 0;
@@ -954,7 +955,7 @@ void EventRes_AddMotionStart(EventRes *res, int actorId, int slot, int motionId,
     }
 }
 
-inline int Mid(Actor *actor)
+inline int MotionIdOf(Actor *actor)
 {
     if (actor->model.motion)
         return actor->model.motion->id;
@@ -980,7 +981,7 @@ static inline void ReleaseAllActors(EventRes *eventRes)
     }
 }
 
-void EventRes_ReleaseAll(EventRes *eventRes, unsigned char ev)
+void EventRes_ReleaseAll(EventRes *eventRes, unsigned char keepsMotion)
 {
     if (eventRes->camBankCount > 0) {
         g_Camera->camAnim = 0;
@@ -1018,10 +1019,12 @@ void EventRes_ReleaseAll(EventRes *eventRes, unsigned char ev)
                 Actor *actor = Actor_FindById(actorId);
                 if (actor && CharaData_Find(actor->id)) {
                     int slot = eventRes->motions[i].slot;
-                    if (ev) {
+                    if (keepsMotion) {
                         for (int j = 0; j < ((MotionPak *)actor->motionSet->paks[slot])->count; j++) {
-                            if (Mid(actor) == ((Motion *)((MotionPak *)actor->motionSet->paks[slot])->motions)[j].id) {
-                                EventRes_AddMotionStart(eventRes, actor->id, slot, Mid(actor), actor->model.loop != 0);
+                            if (MotionIdOf(actor) ==
+                                ((Motion *)((MotionPak *)actor->motionSet->paks[slot])->motions)[j].id) {
+                                EventRes_AddMotionStart(
+                                    eventRes, actor->id, slot, MotionIdOf(actor), actor->model.loop != 0);
                                 Model_RemoveMotion(&actor->model, actor->model.motion);
                             }
                         }
@@ -1100,7 +1103,7 @@ static inline void ReleaseActorsById(EventRes *eventRes, int id)
     }
 }
 
-void EventRes_ReleaseById(EventRes *eventRes, int id, unsigned char ev)
+void EventRes_ReleaseById(EventRes *eventRes, int id, unsigned char keepsMotion)
 {
     if (eventRes->camBankCount > 0) {
         g_Camera->camAnim = 0;
@@ -1138,10 +1141,12 @@ void EventRes_ReleaseById(EventRes *eventRes, int id, unsigned char ev)
                 Actor *actor = Actor_FindById(actorId);
                 if (actor && CharaData_Find(actor->id)) {
                     int slot = eventRes->motions[i].slot;
-                    if (ev) {
+                    if (keepsMotion) {
                         for (int j = 0; j < ((MotionPak *)actor->motionSet->paks[slot])->count; j++) {
-                            if (Mid(actor) == ((Motion *)((MotionPak *)actor->motionSet->paks[slot])->motions)[j].id) {
-                                EventRes_AddMotionStart(eventRes, actor->id, slot, Mid(actor), actor->model.loop != 0);
+                            if (MotionIdOf(actor) ==
+                                ((Motion *)((MotionPak *)actor->motionSet->paks[slot])->motions)[j].id) {
+                                EventRes_AddMotionStart(
+                                    eventRes, actor->id, slot, MotionIdOf(actor), actor->model.loop != 0);
                                 Model_RemoveMotion(&actor->model, actor->model.motion);
                             }
                         }
@@ -1325,10 +1330,10 @@ EventFile *EventPakRequest_Ctor(EventFile *eventFile)
     return eventFile;
 }
 
-int *EventHiddenActor_Ctor(int *arg0)
+int *EventHiddenActor_Ctor(int *actorId)
 {
-    *arg0 = -1;
-    return arg0;
+    *actorId = -1;
+    return actorId;
 }
 
 struct S1;
@@ -1339,11 +1344,11 @@ struct S1 {
     int who;
 };
 
-void *EventActorRestore_Ctor(void *p0Arg)
+void *EventActorRestore_Ctor(void *restoreArg)
 {
-    S1 *p0 = (S1 *)p0Arg;
-    p0->actorId = -1;
-    p0->level = 0;
-    p0->who = -1;
-    return p0;
+    S1 *restore = (S1 *)restoreArg;
+    restore->actorId = -1;
+    restore->level = 0;
+    restore->who = -1;
+    return restore;
 }

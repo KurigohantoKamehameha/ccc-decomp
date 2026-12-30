@@ -32,7 +32,7 @@ void CharaPack_SetBattleEnemyId(int id, int value);
 void CharaPack_SetPosition(int id, const CharaPackVector *value);
 void CharaPack_SetRotation(int id, const CharaPackVector *value);
 void CharaPack_SetScriptMarker(int id, int value);
-void CharaPack_Spawn(int a, int b, int character, int kind, int f, int g, bool h, int i, int j, int k, int variant, int m, int spawn, bool o, bool p, bool immediate, bool skipPack, bool s, bool t);
+void CharaPack_Spawn(int side, int slot, int character, int kind, int f, int g, bool h, int i, int j, int k, int variant, int m, int spawn, bool o, bool p, bool immediate, bool skipPack, bool s, bool t);
 void CharaPack_UnloadByCharaId(int id);
 void CharaPack_UpdateAll(void);
 #ifdef __cplusplus

@@ -79,12 +79,12 @@ int Choice_ClearBg(void)
     return g_Choice->row;
 }
 
-void Choice_Commit(int p0)
+void Choice_Commit(int row)
 {
     if (g_Choice == 0) {
         return;
     }
-    Choice_SetupParts(g_Choice, p0, p0);
+    Choice_SetupParts(g_Choice, row, row);
 }
 
 int Choice_IsDone(void)
@@ -180,9 +180,9 @@ void Choice_Update(Choice *card)
     card->surface.pos = at;
 }
 
-void Choice_DrawTask(int a, int b, int c, int d)
+void Choice_DrawTask(int choice, int x, int y, int alpha)
 {
-    Choice_DrawAll((Choice *)a, b, c, d);
+    Choice_DrawAll((Choice *)choice, x, y, alpha);
 }
 
 struct Lay {
@@ -190,51 +190,51 @@ struct Lay {
     MobLayout *mob;
 };
 
-void Choice_Draw(Choice *choice, int i)
+void Choice_Draw(Choice *choice, int row)
 {
-    if (i >= 0 && (unsigned int)i < 6) {
-        int n = Mob_FindPart((Script *)(((Lay *)choice->mob)->mob), g_ChoiceFontParts[i]);
-        if (n >= 0) {
-            MobPart *part = &((MobPart *)((Lay *)choice->mob)->mob->parts)[n];
+    if (row >= 0 && (unsigned int)row < 6) {
+        int index = Mob_FindPart((Script *)(((Lay *)choice->mob)->mob), g_ChoiceFontParts[row]);
+        if (index >= 0) {
+            MobPart *part = &((MobPart *)((Lay *)choice->mob)->mob->parts)[index];
             float x = part->mtx[12], y = part->mtx[13];
-            int c = part->color.word;
-            if (((unsigned char *)choice + i)[0x280])
-                c = (part->color.a << 24) | ((part->color.g >> 1) << 16) | ((part->color.g >> 1) << 8) |
-                    (part->color.r >> 1);
-            if (choice->row == i)
-                c = (part->color.a << 24) | 0x48300D;
-            Text_DrawFormatted(x, y + 8.0f, 1.0f, 1.0f, 15, -1, 4, 2, -1, 99, choice->text[i], 0, c, 0, 0x200000, 0,
-                part->priority, 0, 0);
+            int color = part->color.word;
+            if (((unsigned char *)choice + row)[0x280])
+                color = (part->color.a << 24) | ((part->color.g >> 1) << 16) | ((part->color.g >> 1) << 8) |
+                        (part->color.r >> 1);
+            if (choice->row == row)
+                color = (part->color.a << 24) | 0x48300D;
+            Text_DrawFormatted(x, y + 8.0f, 1.0f, 1.0f, 15, -1, 4, 2, -1, 99, choice->text[row], 0, color, 0, 0x200000,
+                0, part->priority, 0, 0);
         }
     }
 }
 
 void Choice_SetupParts(Choice *choice, int row, int unused)
 {
-    for (int zi = 0; zi < choice->rowCount; zi++) {
-        int idx = Mob_FindPart(choice->mob->layout, g_ChoiceBaseParts[zi]);
-        if (idx >= 0) {
-            ((MobPart *)((MobLayout *)((Mob *)choice->mob)->layout)->parts)[idx].flags =
-                ((MobPart *)((MobLayout *)((Mob *)choice->mob)->layout)->parts)[idx].flags & ~RENDER_TASK_NO_IMAGE;
+    for (int slot = 0; slot < choice->rowCount; slot++) {
+        int part = Mob_FindPart(choice->mob->layout, g_ChoiceBaseParts[slot]);
+        if (part >= 0) {
+            ((MobPart *)((MobLayout *)((Mob *)choice->mob)->layout)->parts)[part].flags =
+                ((MobPart *)((MobLayout *)((Mob *)choice->mob)->layout)->parts)[part].flags & ~RENDER_TASK_NO_IMAGE;
         }
     }
-    for (int zi = choice->rowCount; zi < 6; zi++) {
-        int idx = Mob_FindPart(choice->mob->layout, g_ChoiceBaseParts[zi]);
-        if (idx >= 0) {
-            ((MobPart *)((MobLayout *)((Mob *)choice->mob)->layout)->parts)[idx].flags |= RENDER_TASK_NO_IMAGE;
+    for (int slot = choice->rowCount; slot < 6; slot++) {
+        int part = Mob_FindPart(choice->mob->layout, g_ChoiceBaseParts[slot]);
+        if (part >= 0) {
+            ((MobPart *)((MobLayout *)((Mob *)choice->mob)->layout)->parts)[part].flags |= RENDER_TASK_NO_IMAGE;
         }
     }
     int root = Mob_FindPart(choice->mob->layout, "bg_00");
-    for (int zi = 0; zi < ((MobLayout *)((Mob *)choice->mob)->layout)->count; zi++) {
-        if (root == zi) {
+    for (int slot = 0; slot < ((MobLayout *)((Mob *)choice->mob)->layout)->count; slot++) {
+        if (root == slot) {
             continue;
         }
-        Vec3A v;
-        v.x = 0.0f;
-        Vec3A *pk_v = &v;
-        v.y = (float)(choice->rowCount * -21 / 2);
-        v.z = 0.0f;
-        Mob_SetPartOffset(choice->mob->layout, zi, &v);
+        Vec3A offset;
+        offset.x = 0.0f;
+        Vec3A *offsetPtr = &offset;
+        offset.y = (float)(choice->rowCount * -21 / 2);
+        offset.z = 0.0f;
+        Mob_SetPartOffset(choice->mob->layout, slot, &offset);
     }
     choice->row = row;
     Choice_PositionCursor(choice);

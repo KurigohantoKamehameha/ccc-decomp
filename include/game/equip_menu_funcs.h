@@ -13,7 +13,7 @@ typedef struct Vec2 Vec2;
 extern "C" {
 #endif
 void EquipMenu_BindMotionParts(EquipMenu *menu);
-void EquipMenu_CallState(const void *f, void *o);
+void EquipMenu_CallState(const void *state, void *menu);
 void EquipMenu_Close(void);
 int EquipMenu_Ctor(EquipMenu *menu, unsigned int savedScroll, unsigned int savedRow);
 void EquipMenu_Draw(EquipMenu *menu);

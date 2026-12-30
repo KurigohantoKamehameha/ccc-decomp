@@ -4,7 +4,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-void NextObjective_Draw(char *s);
+void NextObjective_Draw(char *objective);
 #ifdef __cplusplus
 }
 #endif

@@ -175,14 +175,14 @@ void CharaPack_UpdateAll(void)
     }
 }
 
-void CharaPack_Spawn(int a, int b, int character, int kind, int f, int g, bool h, int i, int j, int k, int variant,
-    int m, int spawn, bool o, bool p, bool immediate, bool skipPack, bool s, bool t)
+void CharaPack_Spawn(int side, int slot, int character, int kind, int f, int g, bool h, int i, int j, int k,
+    int variant, int m, int spawn, bool o, bool p, bool immediate, bool skipPack, bool s, bool t)
 {
-    for (int x = 0; x < 50; x++) {
-        CharaPackEntry *entry = &g_CharaPackEntries[x];
+    for (int index = 0; index < 50; index++) {
+        CharaPackEntry *entry = &g_CharaPackEntries[index];
         if (entry->fields.data == 0) {
-            CharaPackEntry_Setup((CharaPackInfo *)entry, a, b, character, kind, f, g, h, i, j, k, variant, m, spawn, o,
-                p, immediate, skipPack, s, t);
+            CharaPackEntry_Setup((CharaPackInfo *)entry, side, slot, character, kind, f, g, h, i, j, k, variant, m,
+                spawn, o, p, immediate, skipPack, s, t);
             break;
         }
     }

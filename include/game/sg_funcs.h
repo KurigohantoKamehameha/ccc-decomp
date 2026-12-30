@@ -14,18 +14,18 @@ typedef struct SgParams SgParams;
 extern "C" {
 #endif
 void Sg_BuildRings(Sg *sg);
-void Sg_CallState(const void *f, Sg *sg);
+void Sg_CallState(const void *state, Sg *sg);
 void Sg_Close(void);
 int Sg_CountUnlocked(Sg *sg);
-int Sg_Ctor(Sg *sg, unsigned int param_2, unsigned int param_3);
+int Sg_Ctor(Sg *sg, unsigned int mode, unsigned int chara);
 void Sg_DrawProfile(Sg *screen);
-void Sg_Dtor(Sg *sg, int f);
-int Sg_FindEntryText(int p0, int p1);
+void Sg_Dtor(Sg *sg, int mode);
+int Sg_FindEntryText(int sg, int row);
 void Sg_Finish(Sg *sg);
 void *Sg_GetAvailableEntry(Sg *menu, int row, int column);
-char *Sg_GetCharaCode(int a, int k);
+char *Sg_GetCharaCode(int sg, int index);
 char *Sg_GetCharaPakName(Sg *menu, int entry);
-int Sg_GetEntryImage(Sg *sg, int k);
+int Sg_GetEntryImage(Sg *sg, int index);
 Layout *Sg_GetEntryLayout(Sg *screen, int kind);
 void *Sg_GetEntryText(int sg, int row, int column);
 int Sg_GetSelectedEntry(Sg *sg);
@@ -63,7 +63,7 @@ void Sg_UpdateSelect(Sg *menu, int unused);
 #ifdef __cplusplus
 bool Sg_IsState(ScreenState *state, ScreenStateFunc method);
 bool Sg_LoadChara(Sg *sg, int id);
-bool Sg_Open(int a, int b);
+bool Sg_Open(int mode, int group);
 void Sg_SetState(ScreenState *state, ScreenStateFunc method, bool force);
 void Sg_SetStateRef(ScreenState *state, const ScreenStateFunc *method, bool force);
 bool Sg_StateRefEquals(const ScreenState *state, const ScreenStateFunc *method);

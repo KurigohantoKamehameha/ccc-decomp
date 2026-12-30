@@ -192,11 +192,11 @@ void LayoutMob_SetPartColorNamed(Mob *mob, const char *name, LayoutColor color);
 Layout *Layout_Ctor(Layout *layout);
 void Layout_Dtor(Layout *layout, int flags);
 void Layout_InitGlobals(void);
-int Layout_DrawFrame(MobLayout *layout, MobPart *part, int a2, int a3, float f0, float f1);
-int Layout_DrawPart(MobLayout *layout, MobPart *part, int color, int no, float x, float y);
+int Layout_DrawFrame(MobLayout *layout, MobPart *part, int color, int overridesColor, float x, float y);
+int Layout_DrawPart(MobLayout *layout, MobPart *part, int color, int index, float x, float y);
 int Layout_DrawPartA(MobLayout *layout, MobPart *part, int color, int no, float x, float y);
 int Layout_DrawPartB(MobLayout *layout, MobPart *part, int color, int no, float x, float y);
-int Layout_GetPartOffset(MobLayout *layout, int a1, RenderTask *task, float *a3, float *t0, float *t1);
+int Layout_GetPartOffset(MobLayout *layout, int index, RenderTask *task, float *offset, float *scale, float *rotation);
 
 #ifdef __cplusplus
 }

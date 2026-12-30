@@ -38,12 +38,12 @@ struct S1 {
     int f8;
 };
 
-void NameEntryRes_Clear(void *p0Arg)
+void NameEntryRes_Clear(void *resArg)
 {
-    S1 *p0 = (S1 *)p0Arg;
-    p0->f0 = 0;
-    p0->f4 = 0;
-    p0->f8 = 0;
+    S1 *res = (S1 *)resArg;
+    res->f0 = 0;
+    res->f4 = 0;
+    res->f8 = 0;
 }
 
 void NameEntryRes_Release(void *unused)

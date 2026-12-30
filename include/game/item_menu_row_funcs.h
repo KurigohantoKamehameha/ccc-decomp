@@ -4,8 +4,8 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-int ItemMenuRow_Ctor(int arg0);
-void ItemMenuRow_Dtor(int arg0, int arg1);
+int ItemMenuRow_Ctor(int row);
+void ItemMenuRow_Dtor(int row, int mode);
 #ifdef __cplusplus
 }
 #endif

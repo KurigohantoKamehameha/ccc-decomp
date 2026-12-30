@@ -51,12 +51,12 @@ struct S1 {
     int f0;
 };
 
-void *InfoMatrixRules_Ctor(void *p0Arg)
+void *InfoMatrixRules_Ctor(void *rulesArg)
 {
-    S1 *p0 = (S1 *)p0Arg;
-    memset(p0, 0, 0x5EC);
-    p0->f0 = -1;
-    return p0;
+    S1 *rules = (S1 *)rulesArg;
+    memset(rules, 0, 0x5EC);
+    rules->f0 = -1;
+    return rules;
 }
 
 void InfoMatrixRules_Dtor(void *p, int flag)

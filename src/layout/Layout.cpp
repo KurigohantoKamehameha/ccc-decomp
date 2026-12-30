@@ -1024,7 +1024,7 @@ void Layout_ApplySwapAlpha(Layout *layout, LayoutBind *bind)
     }
 }
 
-inline void SetB(LayoutPart *layoutPart, unsigned int v)
+inline void SetPartAlpha(LayoutPart *layoutPart, unsigned int v)
 {
     layoutPart->color.rgba[3] = v & 0xFF;
 }
@@ -1056,34 +1056,34 @@ void Layout_Update(Layout *layout)
             if (Layout_HasPartFlags(layout, i, g_PartResetMatrix) == 1)
                 Mob_ResetPartMatrix(layout->mob->layout, i);
             if (Layout_HasPartFlags(layout, i, g_PartOverrideColor) == 1) {
-                LayoutColor c = Layout_GetPartColor(layout, i);
-                c = layoutPart->targetColor;
-                Layout_SetPartColor(layout, i, c);
+                LayoutColor color = Layout_GetPartColor(layout, i);
+                color = layoutPart->targetColor;
+                Layout_SetPartColor(layout, i, color);
             } else if (Layout_HasPartFlags(layout, i, g_PartOverrideRgb) == 1) {
-                LayoutColor c = Layout_GetPartColor(layout, i);
-                c.rgba[0] = layoutPart->targetColor.rgba[0];
-                c.rgba[1] = layoutPart->targetColor.rgba[1];
-                c.rgba[2] = layoutPart->targetColor.rgba[2];
-                Layout_SetPartColor(layout, i, c);
+                LayoutColor color = Layout_GetPartColor(layout, i);
+                color.rgba[0] = layoutPart->targetColor.rgba[0];
+                color.rgba[1] = layoutPart->targetColor.rgba[1];
+                color.rgba[2] = layoutPart->targetColor.rgba[2];
+                Layout_SetPartColor(layout, i, color);
             }
             if (Layout_HasPartFlags(layout, i, g_PartPulse) == 1) {
-                LayoutColor c = Layout_GetPartColor(layout, i);
-                if (c.rgba[3] >= 0xFF) {
-                    unsigned int v = layoutPart->color.rgba[3];
+                LayoutColor color = Layout_GetPartColor(layout, i);
+                if (color.rgba[3] >= 0xFF) {
+                    unsigned int alpha = layoutPart->color.rgba[3];
                     int alphaStep = layoutPart->alphaStep;
-                    v += alphaStep;
+                    alpha += alphaStep;
                     if (alphaStep > 0) {
-                        if ((unsigned)v >= layoutPart->maxAlpha) {
+                        if ((unsigned)alpha >= layoutPart->maxAlpha) {
                             layoutPart->alphaStep = -alphaStep;
-                            v = layoutPart->maxAlpha;
+                            alpha = layoutPart->maxAlpha;
                         }
                     } else if (alphaStep < 0) {
-                        if ((int)v <= layoutPart->minAlpha) {
+                        if ((int)alpha <= layoutPart->minAlpha) {
                             layoutPart->alphaStep = -alphaStep;
-                            v = layoutPart->minAlpha;
+                            alpha = layoutPart->minAlpha;
                         }
                     }
-                    SetB(layoutPart, v);
+                    SetPartAlpha(layoutPart, alpha);
                     Layout_SetPartColor(layout, i, layoutPart->color);
                 }
             }
@@ -1109,15 +1109,15 @@ void Layout_Update(Layout *layout)
             Layout_ClearFlags(layout, g_LayoutFadedOut);
         }
         for (int i = 0; i < layout->partCount; i++) {
-            LayoutColor c = Layout_GetPartColor(layout, i);
-            c.rgba[3] = (int)(layout->fade * (c.rgba[3] / 255.0f) * 255.0f);
-            Layout_SetPartAlpha(layout, i, c);
+            LayoutColor color = Layout_GetPartColor(layout, i);
+            color.rgba[3] = (int)(layout->fade * (color.rgba[3] / 255.0f) * 255.0f);
+            Layout_SetPartAlpha(layout, i, color);
         }
     } else if (Layout_HasFlags(layout, g_LayoutFadeActive)) {
         for (int i = 0; i < layout->partCount; i++) {
-            LayoutColor c = Layout_GetPartColor(layout, i);
-            c.rgba[3] = (int)((float)layout->f2C * (c.rgba[3] / 255.0f) * 255.0f);
-            Layout_SetPartAlpha(layout, i, c);
+            LayoutColor color = Layout_GetPartColor(layout, i);
+            color.rgba[3] = (int)((float)layout->f2C * (color.rgba[3] / 255.0f) * 255.0f);
+            Layout_SetPartAlpha(layout, i, color);
         }
     }
 }
@@ -1214,45 +1214,45 @@ struct Obj3CE {
     struct MobPart *parts;
 };
 
-int Layout_DrawFrame(MobLayout *mobLayout, MobPart *mobPart, int a2, int a3, float f0, float f1)
+int Layout_DrawFrame(MobLayout *mobLayout, MobPart *mobPart, int color, int overridesColor, float x, float y)
 {
-    Obj3CE *a0 = (Obj3CE *)mobLayout;
+    Obj3CE *owner = (Obj3CE *)mobLayout;
     int i, count;
-    void (**cbs)(struct Obj3CE *, struct MobPart *, int, int);
+    void (**callbacks)(struct Obj3CE *, struct MobPart *, int, int);
     int *images;
     if (!mobPart->images) {
         return 1;
     }
     images = mobPart->images;
     {
-        int off = images[1] * 3 + 2;
-        images += off;
+        int frameOffset = images[1] * 3 + 2;
+        images += frameOffset;
     }
-    cbs = a0->partCallbacks;
+    callbacks = owner->partCallbacks;
     if (*images == 0) {
         return 1;
     }
     count = 0;
-    for (i = 0; i < a0->partCount; i++) {
-        int *q;
-        for (q = images + 1; *q != -1; q++) {
-            struct MobPart *part = &a0->parts[*q];
+    for (i = 0; i < owner->partCount; i++) {
+        int *partIndex;
+        for (partIndex = images + 1; *partIndex != -1; partIndex++) {
+            struct MobPart *part = &owner->parts[*partIndex];
             if (part->drawOrder != i)
                 continue;
             if (!(part->flags & RENDER_TASK_NO_IMAGE)) {
-                if (a3) {
-                    Layout_DrawPart((MobLayout *)a0, part, a2, *q, f0, f1);
+                if (overridesColor) {
+                    Layout_DrawPart((MobLayout *)owner, part, color, *partIndex, x, y);
                 } else {
-                    Layout_DrawPart((MobLayout *)a0, part, part->color.word, *q, f0, f1);
+                    Layout_DrawPart((MobLayout *)owner, part, part->color.word, *partIndex, x, y);
                 }
-                if (cbs) {
-                    if (cbs[*q]) {
-                        cbs[*q](a0, part, a2, a3);
+                if (callbacks) {
+                    if (callbacks[*partIndex]) {
+                        callbacks[*partIndex](owner, part, color, overridesColor);
                     }
                 }
             }
             count++;
-            if (a0->partCount == count) {
+            if (owner->partCount == count) {
                 i = 0x100;
                 break;
             }
@@ -1261,51 +1261,52 @@ int Layout_DrawFrame(MobLayout *mobLayout, MobPart *mobPart, int a2, int a3, flo
     return 2;
 }
 
-int Layout_GetPartOffset(MobLayout *mobLayout, int a1, RenderTask *renderTask, float *a3, float *t0, float *t1)
+int Layout_GetPartOffset(
+    MobLayout *mobLayout, int index, RenderTask *renderTask, float *offset, float *scale, float *rotation)
 {
-    float *t2 = (float *)(((RenderTask *)renderTask)->data);
-    struct MobKey *f50 = ((struct MobKey *)mobLayout->keys);
-    int flag = 0;
+    float *extraAngle = (float *)(((RenderTask *)renderTask)->data);
+    struct MobKey *keys = ((struct MobKey *)mobLayout->keys);
+    int applied = 0;
     if (renderTask->parent != -1) {
-        a3[1] += (float)(mobLayout->parts)[renderTask->parent].childOffsetY;
-        flag = (mobLayout->parts)[renderTask->parent].flags & RENDER_TASK_KEY_APPLIED;
+        offset[1] += (float)(mobLayout->parts)[renderTask->parent].childOffsetY;
+        applied = (mobLayout->parts)[renderTask->parent].flags & RENDER_TASK_KEY_APPLIED;
     }
-    if (f50) {
-        struct MobKey *key = &f50[a1];
-        if (((key->flags & MOB_KEY_CHANGED) | flag) || (renderTask->flags & RENDER_TASK_ALWAYS_KEYED)) {
+    if (keys) {
+        struct MobKey *key = &keys[index];
+        if (((key->flags & MOB_KEY_CHANGED) | applied) || (renderTask->flags & RENDER_TASK_ALWAYS_KEYED)) {
             if (key->rotX != 0.0f) {
-                t1[0] += key->rotX;
+                rotation[0] += key->rotX;
                 renderTask->rotation[0].flags |= TASK_TRACK_USED;
             }
             if (key->rotY != 0.0f) {
-                t1[1] += key->rotY;
+                rotation[1] += key->rotY;
                 renderTask->rotation[1].flags |= TASK_TRACK_USED;
             }
             if (key->rotZ != 0.0f) {
-                t1[2] += key->rotZ;
+                rotation[2] += key->rotZ;
                 renderTask->rotation[2].flags |= TASK_TRACK_USED;
             }
-            a3[0] += key->x;
-            a3[1] += key->y;
+            offset[0] += key->x;
+            offset[1] += key->y;
             if (renderTask->flags & RENDER_TASK_HAS_OFFSET) {
-                a3[0] += renderTask->position[0].offset;
-                a3[1] += renderTask->position[1].offset;
+                offset[0] += renderTask->position[0].offset;
+                offset[1] += renderTask->position[1].offset;
             }
-            t0[0] += key->scaleX;
-            t0[1] += key->scaleY;
+            scale[0] += key->scaleX;
+            scale[1] += key->scaleY;
             renderTask->scale[0].flags |= TASK_TRACK_USED;
             renderTask->scale[1].flags |= TASK_TRACK_USED;
             key->flags &= ~MOB_KEY_CHANGED;
-            flag = 1;
+            applied = 1;
         }
     } else {
-        flag = 1;
+        applied = 1;
     }
-    if (*t2 != 0.0f) {
-        t1[2] += *t2;
+    if (*extraAngle != 0.0f) {
+        rotation[2] += *extraAngle;
         renderTask->rotation[2].flags |= TASK_TRACK_USED;
     }
-    return flag;
+    return applied;
 }
 
 struct Frame {
@@ -1602,108 +1603,108 @@ inline void DrawQuad(
 
 #define DRAW_COLORED(COLOR, TEX_A)                                                                                     \
     for (i = 0; i < 4; i++)                                                                                            \
-        v[i].color = COLOR;                                                                                            \
-    DrawQuad(v, img, id, o, e, TEX_A, x, y);
+        quad[i].color = COLOR;                                                                                         \
+    DrawQuad(quad, image, id, layout, part, TEX_A, x, y);
 #define CORNER(i, X, Y)                                                                                                \
-    c[i].x = X;                                                                                                        \
-    c[i].y = Y;                                                                                                        \
-    c[i].z = 0.0f;                                                                                                     \
-    c[i].w = 1.0f;
+    corners[i].x = X;                                                                                                  \
+    corners[i].y = Y;                                                                                                  \
+    corners[i].z = 0.0f;                                                                                               \
+    corners[i].w = 1.0f;
 #define VPOS(i, X, Y)                                                                                                  \
-    v[i].x = X;                                                                                                        \
-    v[i].y = Y;                                                                                                        \
-    v[i].z = 0.0f;
+    quad[i].x = X;                                                                                                     \
+    quad[i].y = Y;                                                                                                     \
+    quad[i].z = 0.0f;
 #define VUV(i, U, V)                                                                                                   \
-    v[i].u = U;                                                                                                        \
-    v[i].v = V;
+    quad[i].u = U;                                                                                                     \
+    quad[i].v = V;
 
-int Layout_DrawPart(MobLayout *o, MobPart *e, int color, int no, float x, float y)
+int Layout_DrawPart(MobLayout *layout, MobPart *part, int color, int index, float x, float y)
 {
     int alpha = color >> 24 & 0xFF;
     if (!alpha)
         return 1;
-    if (e->flags & 8)
-        return Layout_DrawPartA(o, e, color, no, x, y);
-    if (e->flags & 0x10)
-        return Layout_DrawPartB(o, e, color, no, x, y);
+    if (part->flags & 8)
+        return Layout_DrawPartA(layout, part, color, index, x, y);
+    if (part->flags & 0x10)
+        return Layout_DrawPartB(layout, part, color, index, x, y);
     int i;
-    Mat44A m;
-    MobKey *ext = ((MobKey *)o->keys);
-    int id = e->imageIndex * 3 + 2;
-    Mat44A t;
-    Frame *fr = (Frame *)(e->images + id);
-    id = (e->flags & RENDER_TASK_LINKED_FRAME) ? e->frame : e->images[id];
-    memcpy(&m, ((Mat44A *)&e->mtx), sizeof(Mat44A));
-    TOVIEW(e, m)
+    Mat44A matrix;
+    MobKey *keys = ((MobKey *)layout->keys);
+    int id = part->imageIndex * 3 + 2;
+    Mat44A move;
+    Frame *frame = (Frame *)(part->images + id);
+    id = (part->flags & RENDER_TASK_LINKED_FRAME) ? part->frame : part->images[id];
+    memcpy(&matrix, ((Mat44A *)&part->mtx), sizeof(Mat44A));
+    TOVIEW(part, matrix)
     if (id != -1) {
-        id = e->frame >> 16 << 16 | (id & 0xFFFF);
-        TexRef *img = TexBank_GetImage(id);
-        if (img) {
-            float dx = 0.0f;
-            float dy = dx;
-            if (ext) {
-                if (ext[no].flags & MOB_KEY_GROWS_LEFT)
-                    dx = -((float)img->halfWidth * ext[no].scaleX * (1.0f / (ext[no].scaleX + 1.0f)));
-                else if (ext[no].flags & MOB_KEY_GROWS_RIGHT)
-                    dx = (float)img->halfWidth * ext[no].scaleX * (1.0f / (ext[no].scaleX + 1.0f));
-                if (ext[no].flags & MOB_KEY_GROWS_UP)
-                    dy = -((float)img->halfHeight * ext[no].scaleY * (1.0f / (ext[no].scaleY + 1.0f)));
-                else if (ext[no].flags & MOB_KEY_GROWS_DOWN)
-                    dy = (float)img->halfHeight * ext[no].scaleY * (1.0f / (ext[no].scaleY + 1.0f));
+        id = part->frame >> 16 << 16 | (id & 0xFFFF);
+        TexRef *image = TexBank_GetImage(id);
+        if (image) {
+            float growX = 0.0f;
+            float growY = growX;
+            if (keys) {
+                if (keys[index].flags & MOB_KEY_GROWS_LEFT)
+                    growX = -((float)image->halfWidth * keys[index].scaleX * (1.0f / (keys[index].scaleX + 1.0f)));
+                else if (keys[index].flags & MOB_KEY_GROWS_RIGHT)
+                    growX = (float)image->halfWidth * keys[index].scaleX * (1.0f / (keys[index].scaleX + 1.0f));
+                if (keys[index].flags & MOB_KEY_GROWS_UP)
+                    growY = -((float)image->halfHeight * keys[index].scaleY * (1.0f / (keys[index].scaleY + 1.0f)));
+                else if (keys[index].flags & MOB_KEY_GROWS_DOWN)
+                    growY = (float)image->halfHeight * keys[index].scaleY * (1.0f / (keys[index].scaleY + 1.0f));
             }
-            Vec4A p;
-            Vec4A c[4];
-            TexColorVertex v[4];
-            p.x = fr->x + dx;
-            p.y = fr->y + dy;
-            p.z = 0.0f;
-            p.w = 1.0f;
-            Vfpu_Mat4Identity(&t);
-            Vfpu_Mat4Translate(&t, &t, &p);
-            Vfpu_Mat4Mul(&m, &m, &t);
+            Vec4A point;
+            Vec4A corners[4];
+            TexColorVertex quad[4];
+            point.x = frame->x + growX;
+            point.y = frame->y + growY;
+            point.z = 0.0f;
+            point.w = 1.0f;
+            Vfpu_Mat4Identity(&move);
+            Vfpu_Mat4Translate(&move, &move, &point);
+            Vfpu_Mat4Mul(&matrix, &matrix, &move);
             VUV(0, 0.0f, 0.0f)
-            VUV(1, (float)img->width, 0.0f)
-            VUV(2, 0.0f, (float)img->height)
-            VUV(3, (float)img->width, (float)img->height)
-            if (e) {
-                CORNER(0, -(float)img->halfWidth, -(float)img->halfHeight)
-                CORNER(1, (float)img->halfWidth, -(float)img->halfHeight)
-                CORNER(2, -(float)img->halfWidth, (float)img->halfHeight)
-                CORNER(3, (float)img->halfWidth, (float)img->halfHeight)
+            VUV(1, (float)image->width, 0.0f)
+            VUV(2, 0.0f, (float)image->height)
+            VUV(3, (float)image->width, (float)image->height)
+            if (part) {
+                CORNER(0, -(float)image->halfWidth, -(float)image->halfHeight)
+                CORNER(1, (float)image->halfWidth, -(float)image->halfHeight)
+                CORNER(2, -(float)image->halfWidth, (float)image->halfHeight)
+                CORNER(3, (float)image->halfWidth, (float)image->halfHeight)
                 for (i = 0; i < 4; i++) {
-                    Vfpu_Mat4TransformVec4(&p, &m, &c[i]);
-                    VPOS(i, p.x, p.y)
+                    Vfpu_Mat4TransformVec4(&point, &matrix, &corners[i]);
+                    VPOS(i, point.x, point.y)
                 }
             } else {
-                VPOS(0, -(float)img->halfWidth, -(float)img->halfHeight)
-                VPOS(1, (float)img->halfWidth, -(float)img->halfHeight)
-                VPOS(2, -(float)img->halfWidth, (float)img->halfHeight)
-                VPOS(3, (float)img->halfWidth, (float)img->halfHeight)
+                VPOS(0, -(float)image->halfWidth, -(float)image->halfHeight)
+                VPOS(1, (float)image->halfWidth, -(float)image->halfHeight)
+                VPOS(2, -(float)image->halfWidth, (float)image->halfHeight)
+                VPOS(3, (float)image->halfWidth, (float)image->halfHeight)
             }
-            if (ext) {
-                if (e->flags & 0x1000) {
-                    GfxCmd_PushCallback((int)Gfx_SetRecolorGray, o->layer, e->priority);
-                    GfxCmd_PushRecolor(0xFF000000, o->layer, e->priority);
+            if (keys) {
+                if (part->flags & 0x1000) {
+                    GfxCmd_PushCallback((int)Gfx_SetRecolorGray, layout->layer, part->priority);
+                    GfxCmd_PushRecolor(0xFF000000, layout->layer, part->priority);
                     color = alpha << 24 | 0xFFFFFF;
-                } else if (ext[no].flags & MOB_KEY_SEPIA) {
-                    GfxCmd_PushCallback((int)Gfx_SetRecolorSepia, o->layer, e->priority);
-                    GfxCmd_PushRecolor(color, o->layer, e->priority);
+                } else if (keys[index].flags & MOB_KEY_SEPIA) {
+                    GfxCmd_PushCallback((int)Gfx_SetRecolorSepia, layout->layer, part->priority);
+                    GfxCmd_PushRecolor(color, layout->layer, part->priority);
                     color = alpha << 24 | 0xFFFFFF;
-                } else if (ext[no].flags & MOB_KEY_GRAY) {
-                    GfxCmd_PushCallback((int)Gfx_SetRecolorGray, o->layer, e->priority);
-                    GfxCmd_PushRecolor(color, o->layer, e->priority);
+                } else if (keys[index].flags & MOB_KEY_GRAY) {
+                    GfxCmd_PushCallback((int)Gfx_SetRecolorGray, layout->layer, part->priority);
+                    GfxCmd_PushRecolor(color, layout->layer, part->priority);
                     color = alpha << 24 | 0xFFFFFF;
                 }
             }
-            DRAW_COLORED(color, e->blend)
-            if (ext) {
-                if ((ext[no].flags & (MOB_KEY_SEPIA | MOB_KEY_GRAY)) || (e->flags & 0x1000))
-                    GfxCmd_PushCallback((int)Gfx_ClearRecolorMode, o->layer, e->priority);
-                if (ext[no].color2 >> 24 & 0xFF) {
-                    GfxCmd_PushCallback((int)Gfx_SetRecolorFill, o->layer, e->priority);
-                    GfxCmd_PushRecolor(ext[no].color2, o->layer, e->priority);
-                    DRAW_COLORED(ext[no].color2, 0)
-                    GfxCmd_PushCallback((int)Gfx_ClearRecolorMode, o->layer, e->priority);
+            DRAW_COLORED(color, part->blend)
+            if (keys) {
+                if ((keys[index].flags & (MOB_KEY_SEPIA | MOB_KEY_GRAY)) || (part->flags & 0x1000))
+                    GfxCmd_PushCallback((int)Gfx_ClearRecolorMode, layout->layer, part->priority);
+                if (keys[index].color2 >> 24 & 0xFF) {
+                    GfxCmd_PushCallback((int)Gfx_SetRecolorFill, layout->layer, part->priority);
+                    GfxCmd_PushRecolor(keys[index].color2, layout->layer, part->priority);
+                    DRAW_COLORED(keys[index].color2, 0)
+                    GfxCmd_PushCallback((int)Gfx_ClearRecolorMode, layout->layer, part->priority);
                 }
             }
         }

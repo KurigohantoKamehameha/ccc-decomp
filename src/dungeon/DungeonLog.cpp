@@ -219,15 +219,15 @@ void DungeonLog_Update(DungeonHud *dungeonHud)
     }
 }
 
-static inline void PickSakuraFace(int &s2, int &s1)
+static inline void PickSakuraFace(int &face, int &costume)
 {
-    s2 = 0x2D7;
+    face = 0x2D7;
     {
-        int v = Var_Get(VAR_SAKURA_COSTUME);
-        if (v == 1) {
-            s1 = 1;
-        } else if (v == 2 || v == 3) {
-            s1 = 2;
+        int storyCostume = Var_Get(VAR_SAKURA_COSTUME);
+        if (storyCostume == 1) {
+            costume = 1;
+        } else if (storyCostume == 2 || storyCostume == 3) {
+            costume = 2;
         }
     }
 }

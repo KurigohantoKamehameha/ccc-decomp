@@ -123,15 +123,15 @@ MinimapMark *Minimap_FindEnemyFlag(MinimapMarks *minimapMarks, int key)
     return 0;
 }
 
-void Minimap_SetEnemyFlag(int a, int b, unsigned char v)
+void Minimap_SetEnemyFlag(int marks, int flagId, unsigned char on)
 {
     MinimapMark *minimapMark;
     if (!g_MinimapLoaded) {
-        MinimapFlags_Add(&g_EnemyFlags, b, v);
+        MinimapFlags_Add(&g_EnemyFlags, flagId, on);
     } else {
-        minimapMark = (MinimapMark *)Minimap_FindEnemyFlag((MinimapMarks *)a, b);
+        minimapMark = (MinimapMark *)Minimap_FindEnemyFlag((MinimapMarks *)marks, flagId);
         if (minimapMark)
-            minimapMark->on = v;
+            minimapMark->on = on;
     }
 }
 
@@ -143,36 +143,36 @@ inline FieldObjNode *Next(FieldObjNode *self)
 int Minimap_Load(MinimapMarks *minimapMarks)
 {
     TreasureEntry *table = Treasure_GetTable();
-    int n = 0;
+    int count = 0;
     for (int i = 0; i < 4; i++) {
         for (FieldObjNode *node = Next(&g_FieldObjLists[i]->head); node != &g_FieldObjLists[i]->head;
             node = node->next) {
             if (FieldObj_IsMinimapIcon(node->obj))
-                n++;
+                count++;
         }
     }
-    minimapMarks->marks = (MinimapMark *)__vec_new(0, n, sizeof(MinimapMark), 0);
-    memset(minimapMarks->marks, 0, n * sizeof(MinimapMark));
-    int k = 0;
+    minimapMarks->marks = (MinimapMark *)__vec_new(0, count, sizeof(MinimapMark), 0);
+    memset(minimapMarks->marks, 0, count * sizeof(MinimapMark));
+    int index = 0;
     for (int i = 0; i < 4; i++) {
         for (FieldObjNode *node = Next(&g_FieldObjLists[i]->head); node != &g_FieldObjLists[i]->head;
             node = node->next) {
             FieldObj *fieldObj = node->obj;
-            int ok = 0;
-            int en = 0;
+            int isShown = 0;
+            int enemyFlagId = 0;
             if (FieldObj_IsTrap(fieldObj)) {
-                minimapMarks->marks[k].kind = 2;
-                minimapMarks->marks[k].id = fieldObj->id;
-                ok = 1;
+                minimapMarks->marks[index].kind = 2;
+                minimapMarks->marks[index].id = fieldObj->id;
+                isShown = 1;
             } else if (FieldObj_IsTreasure(fieldObj)) {
                 if (table) {
                     DesignMarker *marker = DesignData_FindMarker((DesignData *)BgField_GetDesign(), fieldObj->markerId);
                     if (!marker)
                         continue;
                     int id = marker->id >> 16;
-                    minimapMarks->marks[k].kind = 0;
-                    minimapMarks->marks[k].id = table[id].flagId;
-                    ok = 1;
+                    minimapMarks->marks[index].kind = 0;
+                    minimapMarks->marks[index].id = table[id].flagId;
+                    isShown = 1;
                 }
             } else if (FieldObj_IsRareTreasure(fieldObj)) {
                 if (table) {
@@ -180,54 +180,54 @@ int Minimap_Load(MinimapMarks *minimapMarks)
                     if (!marker)
                         continue;
                     int id = marker->id >> 16;
-                    minimapMarks->marks[k].kind = 1;
-                    minimapMarks->marks[k].id = table[id].flagId;
-                    ok = 1;
+                    minimapMarks->marks[index].kind = 1;
+                    minimapMarks->marks[index].id = table[id].flagId;
+                    isShown = 1;
                 }
             } else if (FieldObj_IsStairs(fieldObj)) {
-                minimapMarks->marks[k].kind = 3;
-                ok = 1;
+                minimapMarks->marks[index].kind = 3;
+                isShown = 1;
             } else if (FieldObj_IsCheckpoint(fieldObj)) {
-                minimapMarks->marks[k].kind = 4;
-                ok = 1;
+                minimapMarks->marks[index].kind = 4;
+                isShown = 1;
             } else if (FieldObj_IsDoor(fieldObj)) {
-                minimapMarks->marks[k].kind = 5;
-                minimapMarks->marks[k].angle = -fieldObj->rotation.y;
-                ok = 1;
+                minimapMarks->marks[index].kind = 5;
+                minimapMarks->marks[index].angle = -fieldObj->rotation.y;
+                isShown = 1;
             } else if (FieldObj_IsRecovery(fieldObj)) {
-                minimapMarks->marks[k].kind = 6;
-                ok = 1;
+                minimapMarks->marks[index].kind = 6;
+                isShown = 1;
             } else if (FieldObj_IsSwitch(fieldObj)) {
-                minimapMarks->marks[k].kind = 7;
-                ok = 1;
+                minimapMarks->marks[index].kind = 7;
+                isShown = 1;
             } else if (FieldObj_IsEnemyFlagObj(fieldObj)) {
-                minimapMarks->marks[k].kind = 8;
-                ok = 1;
-                en = FieldObj_GetEnemyFlagId(fieldObj);
+                minimapMarks->marks[index].kind = 8;
+                isShown = 1;
+                enemyFlagId = FieldObj_GetEnemyFlagId(fieldObj);
             } else if (FieldObj_IsWall(fieldObj)) {
-                minimapMarks->marks[k].kind = 9;
-                ok = 1;
+                minimapMarks->marks[index].kind = 9;
+                isShown = 1;
             }
-            if (ok) {
-                minimapMarks->marks[k].x = fieldObj->position.x;
-                minimapMarks->marks[k].z = fieldObj->position.z;
-                minimapMarks->marks[k].angle = fieldObj->rotation.y;
-                minimapMarks->marks[k].objId = fieldObj->id;
-                minimapMarks->marks[k].flagId = en;
-                minimapMarks->marks[k].on = 0;
-                if (minimapMarks->marks[k].kind == 8) {
-                    bool b = false;
-                    if (MinimapFlags_Get(&g_EnemyFlags, en, (unsigned char *)&b)) {
-                        minimapMarks->marks[k].flagId = en;
-                        minimapMarks->marks[k].on = b;
-                        MinimapFlags_Remove(&g_EnemyFlags, en);
+            if (isShown) {
+                minimapMarks->marks[index].x = fieldObj->position.x;
+                minimapMarks->marks[index].z = fieldObj->position.z;
+                minimapMarks->marks[index].angle = fieldObj->rotation.y;
+                minimapMarks->marks[index].objId = fieldObj->id;
+                minimapMarks->marks[index].flagId = enemyFlagId;
+                minimapMarks->marks[index].on = 0;
+                if (minimapMarks->marks[index].kind == 8) {
+                    bool isOn = false;
+                    if (MinimapFlags_Get(&g_EnemyFlags, enemyFlagId, (unsigned char *)&isOn)) {
+                        minimapMarks->marks[index].flagId = enemyFlagId;
+                        minimapMarks->marks[index].on = isOn;
+                        MinimapFlags_Remove(&g_EnemyFlags, enemyFlagId);
                     }
                 }
-                k++;
+                index++;
             }
         }
     }
-    minimapMarks->count = n;
+    minimapMarks->count = count;
     minimapMarks->offsets = File_Load("interface/dungeon/minimap.bin", 0, 0, -1, 0, 0);
     g_MinimapLoaded = 1;
     return 1;

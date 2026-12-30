@@ -15,7 +15,7 @@ int Reizyu_IsOpen(void);
 unsigned int *Reizyu_LoadAssets(Reizyu *reizyu, int kind);
 void Reizyu_Update(Reizyu *reizyu);
 #ifdef __cplusplus
-bool Reizyu_Open(int a);
+bool Reizyu_Open(int kind);
 }
 #endif
 

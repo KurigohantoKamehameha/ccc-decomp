@@ -91,17 +91,17 @@ inline float Half(const char *t, int line)
 }
 
 static inline void DrawMessagesAndIcons(
-    PopupDialog *popupDialog, Layout *layout, const LayoutColor &color, Point &p0, Point &p1, Point &sz)
+    PopupDialog *popupDialog, Layout *layout, const LayoutColor &color, Point &pos0, Point &pos1, Point &size)
 {
-    Layout_DrawText(layout, (const Vec2 *)&p0, (const Vec2 *)&sz, popupDialog->messages[0], color.word, 16, 3);
-    Layout_DrawText(layout, (const Vec2 *)&p1, (const Vec2 *)((const Vec2 *)&g_LayoutTextScale),
+    Layout_DrawText(layout, (const Vec2 *)&pos0, (const Vec2 *)&size, popupDialog->messages[0], color.word, 16, 3);
+    Layout_DrawText(layout, (const Vec2 *)&pos1, (const Vec2 *)((const Vec2 *)&g_LayoutTextScale),
         popupDialog->messages[1], color.word, 16, 3);
     if (popupDialog->icon1 != -1)
-        Gfx_DrawSprite(
-            p0.x + 4.0f, p0.y - 1.0f, 1.0f, 1.0f, 0.0f, color.word, 0, 0, popupDialog->icon1, popupDialog->layer, 15);
+        Gfx_DrawSprite(pos0.x + 4.0f, pos0.y - 1.0f, 1.0f, 1.0f, 0.0f, color.word, 0, 0, popupDialog->icon1,
+            popupDialog->layer, 15);
     if (popupDialog->icon2 != -1)
-        Gfx_DrawSprite(
-            p1.x + 4.0f, p1.y - 1.0f, 1.0f, 1.0f, 0.0f, color.word, 0, 0, popupDialog->icon2, popupDialog->layer, 15);
+        Gfx_DrawSprite(pos1.x + 4.0f, pos1.y - 1.0f, 1.0f, 1.0f, 0.0f, color.word, 0, 0, popupDialog->icon2,
+            popupDialog->layer, 15);
 }
 
 static inline void ColorChoices(PopupDialog *popupDialog, Two &color)

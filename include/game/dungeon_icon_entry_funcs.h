@@ -4,7 +4,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-void DungeonIconEntry_Ctor(void *p0Arg);
+void DungeonIconEntry_Ctor(void *entryArg);
 #ifdef __cplusplus
 }
 #endif

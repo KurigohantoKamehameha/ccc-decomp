@@ -4,7 +4,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-int *EventHiddenActor_Ctor(int *arg0);
+int *EventHiddenActor_Ctor(int *actorId);
 #ifdef __cplusplus
 }
 #endif

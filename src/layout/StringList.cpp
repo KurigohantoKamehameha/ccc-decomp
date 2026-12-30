@@ -32,10 +32,10 @@ struct L {
     struct E *e;
 };
 
-const char *StringList_Find(void *l, int k)
+const char *StringList_Find(void *list, int key)
 {
-    for (int i = 0; i < ((L *)l)->n; i++)
-        if (((L *)l)->e[i].key == k)
-            return ((L *)l)->e[i].data;
+    for (int i = 0; i < ((L *)list)->n; i++)
+        if (((L *)list)->e[i].key == key)
+            return ((L *)list)->e[i].data;
     return 0;
 }

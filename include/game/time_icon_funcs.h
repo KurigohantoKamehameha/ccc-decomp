@@ -8,8 +8,8 @@ typedef struct TimeIcon TimeIcon;
 #ifdef __cplusplus
 extern "C" {
 #endif
-TimeIcon *TimeIcon_Ctor(TimeIcon *menu);
-void TimeIcon_Draw(void *sArg);
+TimeIcon *TimeIcon_Ctor(TimeIcon *timeIcon);
+void TimeIcon_Draw(void *iconArg);
 void TimeIcon_Dtor(TimeIcon *icon, int f);
 int TimeIcon_Get(void);
 void TimeIcon_Hide(TimeIcon *icon);

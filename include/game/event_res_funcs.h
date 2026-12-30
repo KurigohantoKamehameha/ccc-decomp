@@ -14,7 +14,7 @@ typedef struct EventRes EventRes;
 #ifdef __cplusplus
 extern "C" {
 #endif
-void EventRes_AddActor(EventRes *eventRes, int kind, int a2, int a3);
+void EventRes_AddActor(EventRes *eventRes, int kind, int variant, int ownerId);
 void EventRes_AddCamBank(EventRes *eventRes, int path, int id);
 void EventRes_AddEffectFile(EventRes *eventRes, char *name, int x);
 void EventRes_AddModel(EventRes *eventRes, int a, int b);
@@ -41,15 +41,15 @@ EventPicture *EventRes_GetPicture(EventRes *res, int index);
 int EventRes_GetServantPakGroup(EventRes *eventRes, int x);
 int EventRes_GetServantPakId(EventRes *unused, int base, int n);
 int EventRes_GetServantPakIndex(void *t, int x);
-int EventRes_HasPakId(EventRes *eventRes, int v);
+int EventRes_HasPakId(EventRes *eventRes, int pakId);
 int EventRes_IsCharaId(EventRes *eventRes, int id);
 void EventRes_LoadPendingMotions(EventRes *eventRes);
 int EventRes_RefreshCharaPaks(EventRes *eventRes, int arg);
 void EventRes_ReleaseActors(EventRes *res);
-void EventRes_ReleaseAll(EventRes *eventRes, unsigned char ev);
+void EventRes_ReleaseAll(EventRes *eventRes, unsigned char keepsMotion);
 void EventRes_ReleaseAllPaks(EventRes *eventRes);
 void EventRes_ReleaseAllTrap(void);
-void EventRes_ReleaseById(EventRes *eventRes, int id, unsigned char ev);
+void EventRes_ReleaseById(EventRes *eventRes, int id, unsigned char keepsMotion);
 void EventRes_ReleaseByIdTrap(void);
 void EventRes_ReleasePakById(EventRes *eventRes, int id);
 void EventRes_ReleasePaks(EventRes *eventRes);

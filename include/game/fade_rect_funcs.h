@@ -13,7 +13,7 @@ void FadeRect_Dtor(void *p, int flag);
 void FadeRect_FadeIn(FadeRect *rect);
 void FadeRect_FadeOut(FadeRect *rect);
 void FadeRect_SetDuration(FadeRect *rect, int layer);
-void FadeRect_SetRect(void *dArg, const Rect *rect);
+void FadeRect_SetRect(void *fadeArg, const Rect *rect);
 void FadeRect_Update(Rect *rect);
 #ifdef __cplusplus
 }

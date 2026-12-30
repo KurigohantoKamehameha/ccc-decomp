@@ -96,34 +96,34 @@ struct Info {
     ~Info() { SgEntry_Dtor((AssetSelection *)this, 2); }
 };
 
-void TimeIcon_Draw(void *sArg)
+void TimeIcon_Draw(void *iconArg)
 {
-    S *s = (S *)sArg;
+    S *icon = (S *)iconArg;
     Info current;
     *(AssetSelection *)&current = SgList_GetCurrent();
     if (!current.ok)
         return;
     if (current.busy)
         return;
-    Layout *lay = (Layout *)s->lay;
-    int res = 0x1340038;
-    int n = current.n;
-    Layout_SetPartNamed(lay, s_0, res);
-    Layout_SetPartNamed(lay, s_day_no, n + res);
-    Layout_Draw(lay);
+    Layout *layout = (Layout *)icon->lay;
+    int firstDigit = 0x1340038;
+    int daysLeft = current.n;
+    Layout_SetPartNamed(layout, s_0, firstDigit);
+    Layout_SetPartNamed(layout, s_day_no, daysLeft + firstDigit);
+    Layout_Draw(layout);
     Pos2W pos(0.0f, 0.0f);
-    Layout_GetPartPos(lay, (int)(void *)Layout_FindPart((Layout *)lay, g_TimeIconPart), (Vec2 *)&pos);
-    LayoutColor partColor = Layout_GetPartColorNamed(lay, g_TimeIconPart);
-    int v = partColor.word;
+    Layout_GetPartPos(layout, (int)(void *)Layout_FindPart((Layout *)layout, g_TimeIconPart), (Vec2 *)&pos);
+    LayoutColor partColor = Layout_GetPartColorNamed(layout, g_TimeIconPart);
+    int color = partColor.word;
     for (unsigned int i = 0; i < 3; i++) {
-        if ((int)i < n)
-            Surface_SetResource((Surface *)&s->surf[i], 0x100015);
+        if ((int)i < daysLeft)
+            Surface_SetResource((Surface *)&icon->surf[i], 0x100015);
         else
-            Surface_SetResource((Surface *)&s->surf[i], 0x100014);
-        Surf *surf = &s->surf[i];
-        surf->pos = pos;
-        surf->color = v;
-        s->surf[i].v1();
+            Surface_SetResource((Surface *)&icon->surf[i], 0x100014);
+        Surf *surface = &icon->surf[i];
+        surface->pos = pos;
+        surface->color = color;
+        icon->surf[i].v1();
         pos.x += 13.0f;
     }
 }
@@ -163,21 +163,21 @@ void TimeIcon_HideNow(TimeIcon *icon)
         digit->flags |= g_SurfaceHidden;
 }
 
-TimeIcon *TimeIcon_Ctor(TimeIcon *menu)
+TimeIcon *TimeIcon_Ctor(TimeIcon *timeIcon)
 {
-    Task_Ctor((Task *)((TimeIcon *)menu), 0);
-    menu->vtable = TimeIcon_vtable;
-    Layout *layout = &menu->layout;
+    Task_Ctor((Task *)((TimeIcon *)timeIcon), 0);
+    timeIcon->vtable = TimeIcon_vtable;
+    Layout *layout = &timeIcon->layout;
     Layout_Init(layout);
-    __vec_new(menu->digits, 3, sizeof(Surface), Surface_Ctor);
+    __vec_new(timeIcon->digits, 3, sizeof(Surface), Surface_Ctor);
     if (!LayoutRes_Load(s_interface_cmn_i_con_tim_dat, 33, 1))
-        return menu;
+        return timeIcon;
     Layout_Setup(layout, 33, 0, 16, 1, 1);
     Layout_ShowPartNamed(layout, g_TimeIconPart, 0);
     Layout_SetFlags(layout, g_LayoutHidden);
     unsigned i;
     for (i = 0; i < 3; ++i) {
-        Surface *icon = &menu->digits[i];
+        Surface *icon = &timeIcon->digits[i];
         Vec2A origin;
         origin.x = 0.0f;
         origin.y = 0.0f;
@@ -187,7 +187,7 @@ TimeIcon *TimeIcon_Ctor(TimeIcon *menu)
         Surface_SetResource(icon, 0x100014);
         icon->enabled = 1;
     }
-    Task_AddChild((Task *)g_RootTask, (Task *)((TimeIcon *)menu));
-    Task_SetPriority((Task *)((TimeIcon *)menu), 7);
-    return menu;
+    Task_AddChild((Task *)g_RootTask, (Task *)((TimeIcon *)timeIcon));
+    Task_SetPriority((Task *)((TimeIcon *)timeIcon), 7);
+    return timeIcon;
 }

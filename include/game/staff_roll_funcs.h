@@ -10,7 +10,7 @@ typedef struct StaffRollParams StaffRollParams;
 #ifdef __cplusplus
 extern "C" {
 #endif
-void StaffRoll_CallState(const void *f, void *o);
+void StaffRoll_CallState(const void *state, void *staffRoll);
 void StaffRoll_Close(void);
 int StaffRoll_Ctor(StaffRoll *roll);
 void StaffRoll_Draw(StaffRoll *roll);

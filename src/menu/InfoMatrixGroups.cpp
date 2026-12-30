@@ -26,16 +26,16 @@ void *InfoMatrixGroups_Ctor(void *memory)
     return memory;
 }
 
-void InfoMatrixGroups_Dtor(int p0, int p1)
+void InfoMatrixGroups_Dtor(int groups, int mode)
 {
-    if (p0 == 0) {
+    if (groups == 0) {
         return;
     }
-    InfoMatrixRules_Dtor((void *)(p0 + 548), 2);
-    if ((p1 & 1) == 0) {
+    InfoMatrixRules_Dtor((void *)(groups + 548), 2);
+    if ((mode & 1) == 0) {
         return;
     }
-    Mem_Free((void *)(p0));
+    Mem_Free((void *)(groups));
 }
 
 void InfoMatrixGroups_MarkSeen(MenuGroups *menuGroups)
@@ -86,20 +86,20 @@ struct G {
     }
 };
 
-void InfoMatrixGroups_Setup(MenuGroups *groups, int *a, int *b, int id)
+void InfoMatrixGroups_Setup(MenuGroups *groups, int *heads, int *table, int chara)
 {
     groups->f8C = 0;
     for (int i = 0; i < 6; i++)
-        ((G *)groups)->f0[i] = a[i];
-    ((G *)groups)->Add(0, b);
-    ((G *)groups)->Add(1, b);
-    ((G *)groups)->Add(2, b);
-    ((G *)groups)->Add(3, b);
-    ((G *)groups)->Add(4, b);
-    ((G *)groups)->Add(5, b);
+        ((G *)groups)->f0[i] = heads[i];
+    ((G *)groups)->Add(0, table);
+    ((G *)groups)->Add(1, table);
+    ((G *)groups)->Add(2, table);
+    ((G *)groups)->Add(3, table);
+    ((G *)groups)->Add(4, table);
+    ((G *)groups)->Add(5, table);
     groups->flagCount = 0;
     ((G *)groups)->lastFlag = -1;
-    if (InfoMatPop_GetLastFlag(InfoMatPop_IndexToId(id), (unsigned int *)(&((G *)groups)->lastFlag)) &&
+    if (InfoMatPop_GetLastFlag(InfoMatPop_IndexToId(chara), (unsigned int *)(&((G *)groups)->lastFlag)) &&
         !Flag_Get(((G *)groups)->lastFlag)) {
         ((G *)groups)->Copy(0, &((G *)groups)->flagCount);
         ((G *)groups)->Copy(1, &((G *)groups)->flagCount);
