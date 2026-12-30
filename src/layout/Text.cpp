@@ -985,12 +985,6 @@ int Text_Parse(const char *src, int w, int h, int wrap, int maxLine, int *width,
         p += 3;                                                                                                        \
         continue;
 
-#define WAIT_ROW(digit, factor)                                                                                        \
-    case digit:                                                                                                        \
-        wait = (int)(adv * factor);                                                                                    \
-        p += 3;                                                                                                        \
-        continue;
-
 int Text_DrawFormatted(float x, float y, float scaleX, float scaleY, int w, int h, int speed, int adv, int time,
     int f24, const char *str, int align, int color, int blend, unsigned int f1C, int a7, int s5, int font, int rubyFont)
 {

@@ -63,30 +63,30 @@ inline void operator+=(Vec3WA &a, const Vec3WA &b)
     a = n;
 }
 
-static inline void GetCollisionCircles(
-    Actor *first, Actor *second, Vec3WA &pa, Vec3WA &pb, Mat &mt, float &ra, float &rb)
+static inline void GetCollisionCircles(Actor *first, Actor *second, Vec3WA &firstPos, Vec3WA &secondPos, Mat &matrix,
+    float &firstRadius, float &secondRadius)
 {
     if ((g_GameState.flags) & GAME_DUNGEON) {
-        Model_GetWorldMatrixById(&first->model, Actor_GetCollisionNode(first), &mt);
-        pa.x = mt.w.x;
-        pa.y = 0.0f;
-        pa.z = mt.w.z;
-        Model_GetWorldMatrixById(&second->model, Actor_GetCollisionNode(second), &mt);
-        pb.x = mt.w.x;
-        pb.y = 0.0f;
-        pb.z = mt.w.z;
-        ra = first->settings->radius;
-        rb = second->settings->radius;
+        Model_GetWorldMatrixById(&first->model, Actor_GetCollisionNode(first), &matrix);
+        firstPos.x = matrix.w.x;
+        firstPos.y = 0.0f;
+        firstPos.z = matrix.w.z;
+        Model_GetWorldMatrixById(&second->model, Actor_GetCollisionNode(second), &matrix);
+        secondPos.x = matrix.w.x;
+        secondPos.y = 0.0f;
+        secondPos.z = matrix.w.z;
+        firstRadius = first->settings->radius;
+        secondRadius = second->settings->radius;
     } else {
-        Actor_GetPos(first, &pa);
-        Actor_GetPos(second, &pb);
-        ra = first->settings->radius;
-        rb = second->settings->radius;
+        Actor_GetPos(first, &firstPos);
+        Actor_GetPos(second, &secondPos);
+        firstRadius = first->settings->radius;
+        secondRadius = second->settings->radius;
     }
 }
 
 FORCE_INLINE void PushActorsApart(
-    Actor *first, Actor *second, Vec3WA &pa, Vec3WA &pb, Vec3WA &dir, const float &pen, const bool &done)
+    Actor *first, Actor *second, Vec3WA &firstPos, Vec3WA &secondPos, Vec3WA &dir, const float &depth, const bool &done)
 {
     if (second->scriptEntry != -1 && first->kind == ACTOR_KIND_PLAYER) {
         Script *script = Field_GetScript();
@@ -95,50 +95,50 @@ FORCE_INLINE void PushActorsApart(
             Script_RunAt(script, script->pc);
         }
     }
-    float pushWeight = first->settings->pushWeight, wb = second->settings->pushWeight;
+    float pushWeight = first->settings->pushWeight, secondWeight = second->settings->pushWeight;
     if (!done) {
-        Vec3WA t;
-        Vec3WA *pt = &t;
-        Sub(t, pa, pb);
-        dir = t;
-        Normalize(t, dir);
-        dir = t;
+        Vec3WA tmp;
+        Vec3WA *tmpPtr = &tmp;
+        Sub(tmp, firstPos, secondPos);
+        dir = tmp;
+        Normalize(tmp, dir);
+        dir = tmp;
         if (second->flags & (ACTOR_IMMOVABLE | ACTOR_IN_AUTO_BATTLE)) {
-            Actor_GetPos(first, &pa);
-            Vec3WA u;
-            Vec3WA *result = &u;
-            Scale(u, dir, pen);
-            pa += u;
-            pa.y = first->pos.y;
-            Actor_SetPosVec(first, &pa);
+            Actor_GetPos(first, &firstPos);
+            Vec3WA push;
+            Vec3WA *result = &push;
+            Scale(push, dir, depth);
+            firstPos += push;
+            firstPos.y = first->pos.y;
+            Actor_SetPosVec(first, &firstPos);
         } else {
-            float sum = pushWeight + wb;
-            Actor_GetPos(first, &pa);
-            Actor_GetPos(second, &pb);
-            Vec3WA u;
-            Scale(u, dir, pen * wb / sum);
-            pa += u;
+            float totalWeight = pushWeight + secondWeight;
+            Actor_GetPos(first, &firstPos);
+            Actor_GetPos(second, &secondPos);
+            Vec3WA push;
+            Scale(push, dir, depth * secondWeight / totalWeight);
+            firstPos += push;
             Vec3WA result;
-            Scale(result, dir, pen * pushWeight / sum);
-            Scale(u, result, -1.0f);
-            pb += u;
-            pa.y = first->pos.y;
-            Actor_SetPosVec(first, &pa);
-            pb.y = second->pos.y;
-            Actor_SetPosVec(second, &pb);
+            Scale(result, dir, depth * pushWeight / totalWeight);
+            Scale(push, result, -1.0f);
+            secondPos += push;
+            firstPos.y = first->pos.y;
+            Actor_SetPosVec(first, &firstPos);
+            secondPos.y = second->pos.y;
+            Actor_SetPosVec(second, &secondPos);
         }
         first->stateFlags |= ACTOR_STATE_PUSHED;
         second->stateFlags |= ACTOR_STATE_PUSHED;
     } else {
-        Vec3WA t;
-        Vec3WA *pt = &t;
-        Sub(t, pa, pb);
-        dir = t;
-        Normalize(t, dir);
-        dir = t;
-        Actor_GetPos(first, &pa);
-        pa.y = first->pos.y;
-        Actor_SetPosVec(first, &pa);
+        Vec3WA tmp;
+        Vec3WA *tmpPtr = &tmp;
+        Sub(tmp, firstPos, secondPos);
+        dir = tmp;
+        Normalize(tmp, dir);
+        dir = tmp;
+        Actor_GetPos(first, &firstPos);
+        firstPos.y = first->pos.y;
+        Actor_SetPosVec(first, &firstPos);
     }
 }
 

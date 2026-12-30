@@ -975,24 +975,6 @@ static inline void PlaceListFrame(Sg *screen, float off, Pos2W &p, int &row, Pos
         break;                                                                                                         \
     }
 
-#define TEXT_PAGE(page)                                                                                                \
-    case page: {                                                                                                       \
-        Layout_DrawTextNamed(                                                                                          \
-            &screen->layout110, n1, (const Vec2 *)&size, screen->texts[page].pad0, (const Vec2 *)&z, 16, 3, -1, 0);    \
-        Gfx_PushScissorRect(15.0f, 47.0f, 190.0f, 429.0f, 1, 14);                                                      \
-        const char *body = screen->texts[page].body;                                                                   \
-        Pos2W p(0.0f, 0.0f);                                                                                           \
-        Layout_ReadPartPos(&screen->layout110, n2, p);                                                                 \
-        p.y -= in->scroll * g_SgProfileTextSize.y;                                                                     \
-        LayoutColor k = Layout_GetPartColorNamed(&screen->layout110, n2);                                              \
-        Text_DrawFormattedVec((const Vec2 *)&p, (const Vec2 *)&g_SgProfileScale, (const Vec2 *)&g_SgProfileTextSize,   \
-            body, 28, k.word, 1, 14, 0);                                                                               \
-        ScrollBar_SetBarColor(&screen->scrollBar, k.word);                                                             \
-        ScrollBar_Draw(&screen->scrollBar);                                                                            \
-        Gfx_PushScreenScissor((void *)1, (void *)14);                                                                  \
-        break;                                                                                                         \
-    }
-
 static inline void MarkVoiceRow(Sg *screen, const char *part, LayoutColor &color)
 {
     color = Layout_GetPartColorNamed(&screen->layoutB0, part);

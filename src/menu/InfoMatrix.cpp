@@ -1654,20 +1654,6 @@ static inline void ResetDetailScrollBar(InfoMatrix *matrix, const InfoMatrixPara
             ok = true;                                                                                                 \
         break;
 
-#define HAS_RULE(rule) InfoMatrix_CheckRule((MenuGroupData *)matrix->rules, rule, k)
-#define EITHER_RULE(slot, a, b)                                                                                        \
-    case slot:                                                                                                         \
-        if (HAS_RULE(a) || HAS_RULE(b))                                                                                \
-            ok = true;                                                                                                 \
-        break;
-#define EACH_RULE(slot, a, b)                                                                                          \
-    case slot:                                                                                                         \
-        if (HAS_RULE(a))                                                                                               \
-            ok = true;                                                                                                 \
-        if (HAS_RULE(b))                                                                                               \
-            ok = true;                                                                                                 \
-        break;
-
 void InfoMatrix_UpdateDetail(InfoMatrix *matrix)
 {
     switch (matrix->state.phase) {

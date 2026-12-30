@@ -299,16 +299,16 @@ float Actor_GetFadeRate(Actor *actor)
 inline void StepFade(ActorFade &fade)
 {
     if (fade.state != 0 && fade.state == 1) {
-        int t = fade.time + 1;
-        fade.time = t;
-        if (t < fade.length) {
-            int n = fade.length * t;
-            if (n > 0) {
-                float f = n;
-                fade.cur.c.r = (int)(fade.from.c.r + (fade.to.c.r - fade.from.c.r) / (float)f);
-                fade.cur.c.g = (int)(fade.from.c.g + (fade.to.c.g - fade.from.c.g) / (float)f);
-                fade.cur.c.b = (int)(fade.from.c.b + (fade.to.c.b - fade.from.c.b) / (float)f);
-                fade.cur.c.a = (int)(fade.from.c.a + (fade.to.c.a - fade.from.c.a) / (float)f);
+        int time = fade.time + 1;
+        fade.time = time;
+        if (time < fade.length) {
+            int steps = fade.length * time;
+            if (steps > 0) {
+                float total = steps;
+                fade.cur.c.r = (int)(fade.from.c.r + (fade.to.c.r - fade.from.c.r) / (float)total);
+                fade.cur.c.g = (int)(fade.from.c.g + (fade.to.c.g - fade.from.c.g) / (float)total);
+                fade.cur.c.b = (int)(fade.from.c.b + (fade.to.c.b - fade.from.c.b) / (float)total);
+                fade.cur.c.a = (int)(fade.from.c.a + (fade.to.c.a - fade.from.c.a) / (float)total);
             }
         } else {
             fade.cur.v = fade.to.v;
@@ -986,7 +986,7 @@ void Actor_ApplyCostumeTextures(Actor *actor)
     }
 }
 
-inline void Set(Actor *actor, int v)
+inline void SetModelColor(Actor *actor, int v)
 {
     actor->model.flags |= MODEL_COLOR_SET;
     actor->model.color = v;
@@ -1007,7 +1007,7 @@ void Actor_UpdateTint(Actor *actor)
                   (int)((actor->tintTo >> 16 & 0xFF) - (unsigned)(actor->tintFrom >> 16 & 0xFF)) / (float)total * cur;
             c.a = (unsigned)(actor->tintFrom >> 24 & 0xFF) +
                   (int)((actor->tintTo >> 24 & 0xFF) - (unsigned)(actor->tintFrom >> 24 & 0xFF)) / (float)total * cur;
-            Set(actor, c.word);
+            SetModelColor(actor, c.word);
         } else {
             if (actor->tintMode == 2)
                 actor->tintMode = 0;
@@ -1015,7 +1015,7 @@ void Actor_UpdateTint(Actor *actor)
                 actor->model.color = 0xFF9B9B9B;
                 actor->model.flags |= MODEL_COLOR_SET;
             } else
-                Set(actor, actor->tintTo);
+                SetModelColor(actor, actor->tintTo);
         }
     }
 }
@@ -1148,22 +1148,6 @@ int Actor_HasOtherCostume(Actor *actor)
     }
     return 0;
 }
-
-#define PAINT_LEGS(legs, altLegs, pants)                                                                               \
-    {                                                                                                                  \
-        int from, to;                                                                                                  \
-        if (bareLegs) {                                                                                                \
-            Actor_SetLegColor(actor, (const Rgba *)legs[legFrom].from, legs[color].to);                                \
-            from = pants[pantsFrom].from;                                                                              \
-            to = pants[color].to;                                                                                      \
-        } else {                                                                                                       \
-            Actor_SetLegColor(actor, (const Rgba *)altLegs[legFrom].from, altLegs[color].to);                          \
-            from = pants[pantsFrom].from;                                                                              \
-            to = pants[color].to;                                                                                      \
-        }                                                                                                              \
-        Actor_SetPantsColor(actor, (const Rgba *)from, to);                                                            \
-    }
-#define PAINT_HAND(hand) Actor_SetHandColor(actor, (const Rgba *)hand[color].from, hand[color].to);
 
 #define PAINT_LEGS(legs, altLegs, pants)                                                                               \
     {                                                                                                                  \

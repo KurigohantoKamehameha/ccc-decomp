@@ -36,10 +36,10 @@ void ActorCallback_Clear(ActorCallback *callback)
     callback->owner = 0;
 }
 
-void ActorCallback_Call(ActorCallback *callback, int p1, int p2, int p3, int p4)
+void ActorCallback_Call(ActorCallback *callback, int arg1, int arg2, int arg3, int arg4)
 {
     if (!(callback->handler == 0)) {
         ((int (*)(int, int, int, int, int, int, int, int))(callback->handler))(
-            callback->owner, p1, p2, p3, p4, callback->handler, p3, p4);
+            callback->owner, arg1, arg2, arg3, arg4, callback->handler, arg3, arg4);
     }
 }

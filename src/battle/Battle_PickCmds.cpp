@@ -13,54 +13,54 @@ inline BattleUnit *At(BattleUnit **u, int i)
     return u[i];
 }
 
-void Battle_PickCmds(Battle *battle, int idx)
+void Battle_PickCmds(Battle *battle, int side)
 {
-    int cmd = 0, v1 = -1, rate = 0, v3 = -1;
-    BattleUnit **us;
-    battle->side[idx].pattern =
-        BattleUnit_PickPattern(At(us = battle->units, idx), &battle->side[idx], &cmd, &v1, &rate, &v3);
-    battle->side[idx].cmdCount = 6;
-    BattleUnit *unit = At(us, idx);
+    int cmd = 0, supportSlot = -1, rate = 0, patternIndex = -1;
+    BattleUnit **units;
+    battle->side[side].pattern = BattleUnit_PickPattern(
+        At(units = battle->units, side), &battle->side[side], &cmd, &supportSlot, &rate, &patternIndex);
+    battle->side[side].cmdCount = 6;
+    BattleUnit *unit = At(units, side);
     if (unit)
-        unit->patternIndex = v3;
+        unit->patternIndex = patternIndex;
     if (!Battle_IsAutoBattle())
-        Battle_RollHiddenCmds(battle, idx);
-    BattleUnit *partner = idx == 0 ? us[2] : us[3];
+        Battle_RollHiddenCmds(battle, side);
+    BattleUnit *partner = side == 0 ? units[2] : units[3];
     if (cmd && partner) {
         int slot = -1;
-        bool hit;
+        bool happens;
         if (rate <= 0)
-            hit = false;
+            happens = false;
         else if (rate >= 100)
-            hit = true;
+            happens = true;
         else {
-            Rng r;
-            hit = rate >= r.Next() % 100 + 1;
+            Rng rng;
+            happens = rate >= rng.Next() % 100 + 1;
         }
-        if (hit) {
+        if (happens) {
             if (cmd == 5) {
-                int a[4] = {-1, -1, -1, -1};
+                int skills[4] = {-1, -1, -1, -1};
                 for (int i = 0; i < 4; i++)
-                    a[i] = -1;
-                int n = 0;
+                    skills[i] = -1;
+                int count = 0;
                 for (int k = 0; k < 4; k++) {
                     int equipSkill = Master_GetEquipSkillAt(partner->actor, k, 2);
                     if (equipSkill != -1)
-                        a[n++] = equipSkill;
+                        skills[count++] = equipSkill;
                 }
-                if (n > 0) {
-                    Rng g;
-                    slot = a[g.Next() % n];
+                if (count > 0) {
+                    Rng roll;
+                    slot = skills[roll.Next() % count];
                 }
             } else
                 slot = Master_GetEquipSkillAt(partner->actor, cmd - 1, 2);
         }
         if (slot != -1) {
-            battle->side[idx].support.kind = 1;
-            battle->side[idx].support.skill = slot;
-            battle->side[idx].supportAction = v1;
+            battle->side[side].support.kind = 1;
+            battle->side[side].support.skill = slot;
+            battle->side[side].supportAction = supportSlot;
         }
     }
-    Battle_ResolveRandomCmds(battle, idx);
+    Battle_ResolveRandomCmds(battle, side);
 }
 }

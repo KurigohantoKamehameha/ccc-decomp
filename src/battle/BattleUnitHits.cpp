@@ -130,36 +130,36 @@ struct Sides {
     int F4(int i) const { return q[i].startHp; }
 };
 
-inline bool Bt(const int (*f)[3], int i, int n)
+inline bool HasEffectBit(const int (*f)[3], int i, int flag)
 {
-    int w, k;
-    Flag_Split(n, &w, &k);
-    return (f[i][w] & (1 << k)) != 0;
+    int word, bit;
+    Flag_Split(flag, &word, &bit);
+    return (f[i][word] & (1 << bit)) != 0;
 }
 
-inline bool Any(Unit *unit, int f)
+inline bool HasEffectInGroups(Unit *unit, int flag)
 {
-    int n = 0;
+    int count = 0;
     for (int i = 0; i < 7; i++)
-        if (Bt(unit->effects.v, i, f))
-            n++;
-    return n > 0;
+        if (HasEffectBit(unit->effects.v, i, flag))
+            count++;
+    return count > 0;
 }
 
-inline void Unit::Clear(int i, int j)
+inline void Unit::Clear(int slot, int id)
 {
-    int w, k;
-    Flag_Split(j, &w, &k);
-    effects.v[i][w] &= ~(1 << k);
-    aD50[i][j] = 0;
-    a97C[i][j] = 0;
-    a5A8[i][j] = 0;
-    a1D4[i][j] = 0;
+    int word, bit;
+    Flag_Split(id, &word, &bit);
+    effects.v[slot][word] &= ~(1 << bit);
+    aD50[slot][id] = 0;
+    a97C[slot][id] = 0;
+    a5A8[slot][id] = 0;
+    a1D4[slot][id] = 0;
 }
 
-inline bool Has(int f, int m)
+inline bool Has(int flags, int mask)
 {
-    return (f & m) != 0;
+    return (flags & mask) != 0;
 }
 
 inline void SetCrit(SkillParams *skillParams, const Unit *unit)
@@ -167,40 +167,40 @@ inline void SetCrit(SkillParams *skillParams, const Unit *unit)
     skillParams->reduction = unit->state == 8 ? 2 : 0;
 }
 
-FORCE_INLINE void SetSkillPower(BattleUnit *unit, BattleUnit *target, SkillParams &a, int kind)
+FORCE_INLINE void SetSkillPower(BattleUnit *unit, BattleUnit *target, SkillParams &params, int kind)
 {
     if (kind == 0xF || kind == 0x20) {
-        int p = SkillData_Get10(a.id);
+        int power = SkillData_Get10(params.id);
         int magic = Chara_GetMagic(unit->actor);
-        float c = unit->chargeLevel < 7 ? (float)Min(unit->chargeLevel, 5) : 10.0f;
-        a.multiplier = (float)p * (c * ((float)magic / 255.0f * 15.0f + 5.0f) + 100.0f) / 100.0f / 100.0f;
+        float charge = unit->chargeLevel < 7 ? (float)Min(unit->chargeLevel, 5) : 10.0f;
+        params.multiplier = (float)power * (charge * ((float)magic / 255.0f * 15.0f + 5.0f) + 100.0f) / 100.0f / 100.0f;
     } else if (kind == 0x10) {
-        int p = SkillData_Get10(a.id);
+        int power = SkillData_Get10(params.id);
         int side = unit->side;
-        int sum = 0;
+        int used = 0;
         if (side == 0 || side == 1) {
-            Battle *b = Battle_Get();
-            if (b) {
-                for (int j = 0; j < b->actionIdx; j++)
-                    sum += ((Sides *)b->side)->Get(side, j);
+            Battle *battle = Battle_Get();
+            if (battle) {
+                for (int i = 0; i < battle->actionIdx; i++)
+                    used += ((Sides *)battle->side)->Get(side, i);
             }
         }
-        a.multiplier = ((float)p + (float)(p * sum) / 10.0f) / 100.0f;
+        params.multiplier = ((float)power + (float)(power * used) / 10.0f) / 100.0f;
     } else if (kind == 0x13) {
-        int p = SkillData_Get10(a.id);
+        int power = SkillData_Get10(params.id);
         int maxHp = Chara_GetMaxHp(unit->actor);
         int hp = Chara_GetHp(unit->actor);
-        a.multiplier = (float)(p + p * (maxHp - hp) / maxHp) / 100.0f;
+        params.multiplier = (float)(power + power * (maxHp - hp) / maxHp) / 100.0f;
     } else if (kind == 0x14) {
-        Battle *b = Battle_Get();
-        if (b)
-            a.startHp = ((Sides *)b->side)->F4(((Unit *)target)->side);
+        Battle *battle = Battle_Get();
+        if (battle)
+            params.startHp = ((Sides *)battle->side)->F4(((Unit *)target)->side);
     } else if (kind == 0x18) {
         ((Unit *)unit)->Mark(0x10);
         ((Unit *)target)->Clear(0, 0x14);
     } else if (kind == 0x1C) {
-        int p = SkillData_Get10(a.id);
-        ((Unit *)unit)->AddCombo(p);
+        int power = SkillData_Get10(params.id);
+        ((Unit *)unit)->AddCombo(power);
     }
 }
 
@@ -225,20 +225,20 @@ static inline void AddSkillEffect(
 }
 
 FORCE_INLINE void MarkSkillHit(
-    BattleUnit *unit, BattleUnit *target, HitEffectParams &r, const SkillParams &a, const bool &ok)
+    BattleUnit *unit, BattleUnit *target, HitEffectParams &effect, const SkillParams &params, const bool &lands)
 {
-    if (a.crit)
+    if (params.crit)
         ((Unit *)unit)->Mark(HIT_CRITICAL);
-    if (a.id == 0x199 && Has(target->ailmentFlags, AILMENT_POISON)) {
+    if (params.id == 0x199 && Has(target->ailmentFlags, AILMENT_POISON)) {
         ((Unit *)target)->GrowStack();
     }
-    if (ok && Any((Unit *)target, 0x16)) {
-        int mpCost = Skill_GetMpCost(a.id, unit->actor, 1);
+    if (lands && HasEffectInGroups((Unit *)target, 0x16)) {
+        int mpCost = Skill_GetMpCost(params.id, unit->actor, 1);
         Chara_AddMp(target->actor, mpCost);
-        Battle *b = Battle_Get();
-        if (b)
-            BattleHud_ShowRecovery(b->hud, target->side, -1, mpCost, 0xC, 0, 0, 0);
-        r.action = 8;
+        Battle *battle = Battle_Get();
+        if (battle)
+            BattleHud_ShowRecovery(battle->hud, target->side, -1, mpCost, 0xC, 0, 0, 0);
+        effect.action = 8;
         BattleUnit_PlayHitEffect(target);
         ((Unit *)unit)->Mark(HIT_SHIELDED);
     }
@@ -307,7 +307,7 @@ extern void BattleUnit_ApplySkill(BattleUnit *unit, BattleUnit *target, HitEffec
         AddSkillEffect(unit, target, r, a, kind);
         if (!ok)
             r.action = -1;
-        if (Any((Unit *)target, 0x18) && !b2) {
+        if (HasEffectInGroups((Unit *)target, 0x18) && !b2) {
             a.hp = 0;
             if (!((Unit *)unit)->Is(0x800) && !((Unit *)unit)->Is(0x1000) && !((Unit *)unit)->Is(0x2000))
                 ((Unit *)unit)->Mark(0x10000);
@@ -332,7 +332,7 @@ extern void BattleUnit_ApplySkill(BattleUnit *unit, BattleUnit *target, HitEffec
         MarkSkillHit(unit, target, r, a, ok);
     } else if (a.reduction)
         r.action = -1;
-    if (Any((Unit *)target, 0x18) && !b2)
+    if (HasEffectInGroups((Unit *)target, 0x18) && !b2)
         r.action = -1;
     if (a.reduction && !b0)
         r.action = -1;
@@ -569,11 +569,11 @@ struct Flags {
     }
 };
 
-inline bool HasA(const Flags *flags, int n, int k)
+inline bool HasFlagAt(const Flags *flags, int slot, int flag)
 {
-    int q, r;
-    Flag_Split(k, &q, &r);
-    return (flags[n].w[q] & (1 << r)) != 0;
+    int word, bit;
+    Flag_Split(flag, &word, &bit);
+    return (flags[slot].w[word] & (1 << bit)) != 0;
 }
 
 inline bool Has(const Flags *flags, int k)
@@ -583,29 +583,29 @@ inline bool Has(const Flags *flags, int k)
     return (flags->w[q] & (1 << r)) != 0;
 }
 
-inline bool Get(const Flags *flags, int q, int r)
+inline bool Get(const Flags *flags, int word, int bit)
 {
-    return (flags->w[q] & (1 << r)) != 0;
+    return (flags->w[word] & (1 << bit)) != 0;
 }
 
-inline const Flags *At(const Flags *flags, int n)
+inline const Flags *At(const Flags *flags, int index)
 {
-    return flags + n;
+    return flags + index;
 }
 
-inline bool K1(const BattleUnit *unit, int n, int k)
+inline bool HasEffectFlag(const BattleUnit *unit, int slot, int flag)
 {
-    int q, r;
-    Flag_Split(k, &q, &r);
-    return Get(&((Flags *)unit->effects)[n], q, r);
+    int word, bit;
+    Flag_Split(flag, &word, &bit);
+    return Get(&((Flags *)unit->effects)[slot], word, bit);
 }
 
-inline int CntA(const BattleUnit *self)
+inline int CountAilments(const BattleUnit *self)
 {
     int c = 0;
     for (int i = 0; i < 35; i++) {
         for (int k = 0; k < 7; k++) {
-            if (K1(self, k, i)) {
+            if (HasEffectFlag(self, k, i)) {
                 c++;
                 break;
             }
@@ -616,12 +616,7 @@ inline int CntA(const BattleUnit *self)
 
 #define COND_ROW(cond, value)                                                                                          \
     case cond:                                                                                                         \
-        r = value;                                                                                                     \
-        break;
-
-#define COND_ROW(cond, value)                                                                                          \
-    case cond:                                                                                                         \
-        r = value;                                                                                                     \
+        holds = value;                                                                                                 \
         break;
 
 static inline unsigned int CountStatuses(BattleUnit *unit)
@@ -642,7 +637,7 @@ static inline int CountEffects(BattleUnit *unit, int stat)
 {
     int count = 0;
     for (int i = 0; i < 35; i++) {
-        if (HasA(((Flags *)unit->effects), stat, i))
+        if (HasFlagAt(((Flags *)unit->effects), stat, i))
             count++;
     }
     return count;
@@ -653,11 +648,11 @@ bool BattleUnit_CheckPatternCond(BattleUnit *unit, int type, int kind)
     Battle *battle = (Battle_Get());
     if (battle == 0)
         return 0;
-    bool r = false;
-    Actor *o0 = unit->master ? unit->master->actor : 0;
+    bool holds = false;
+    Actor *masterActor = unit->master ? unit->master->actor : 0;
     BattleUnit *foe = unit->foe;
-    Actor *actor = o0;
-    Actor *ta = foe ? foe->actor : 0;
+    Actor *actor = masterActor;
+    Actor *foeActor = foe ? foe->actor : 0;
     switch (type) {
         COND_ROW(0x0, true)
         COND_ROW(0x1, Chara_GetHpPercent(unit->actor) <= 25.0f)
@@ -695,14 +690,14 @@ bool BattleUnit_CheckPatternCond(BattleUnit *unit, int type, int kind)
         COND_ROW(0x24, Chara_GetHpPercent(unit->actor) > (float)kind)
     case 0x25:
         if (kind >= 0 && kind < 7) {
-            int c = CountEffects(unit, kind);
-            r = c > 0;
+            int count = CountEffects(unit, kind);
+            holds = count > 0;
         }
         break;
     case 0x26:
         if (kind >= 0 && kind < 7) {
-            int c = CountEffects(unit, kind);
-            r = c < 1;
+            int count = CountEffects(unit, kind);
+            holds = count < 1;
         }
         break;
         COND_ROW(0x27, BattleUnit_HasEffectOp(unit, kind))
@@ -711,27 +706,27 @@ bool BattleUnit_CheckPatternCond(BattleUnit *unit, int type, int kind)
         int id = UnitPattern_GetPriority(kind);
         for (int i = 0; i < 6; i++) {
             if (battle->Side(unit->side).lastCmds[i] == id && battle->Side(unit->side).prevSkillUsed[i]) {
-                r = true;
+                holds = true;
                 break;
             }
         }
     } break;
     case 0x2a: {
-        r = true;
+        holds = true;
         int id = UnitPattern_GetPriority(kind);
         for (int i = 0; i < 6; i++) {
             if (battle->Side(unit->side).lastCmds[i] == id && battle->Side(unit->side).prevSkillUsed[i]) {
-                r = false;
+                holds = false;
                 break;
             }
         }
     } break;
         COND_ROW(0x2b, unit->houguUses == 0)
-        COND_ROW(0x2c, Chara_GetHpPercent(ta) <= (float)kind)
-        COND_ROW(0x2d, Chara_GetHpPercent(ta) > (float)kind)
+        COND_ROW(0x2c, Chara_GetHpPercent(foeActor) <= (float)kind)
+        COND_ROW(0x2d, Chara_GetHpPercent(foeActor) > (float)kind)
     case 0x2e: {
-        int c = CntA(foe);
-        r = c >= kind;
+        int count = CountAilments(foe);
+        holds = count >= kind;
     } break;
         COND_ROW(0x2f, BattleUnit_HasEffectOp(foe, kind))
     case 0x30:
@@ -753,19 +748,19 @@ bool BattleUnit_CheckPatternCond(BattleUnit *unit, int type, int kind)
     case 0x3b:
     case 0x3c:
     case 0x3d: {
-        unsigned int c = CountStatuses(foe);
+        unsigned int count = CountStatuses(foe);
         if (type == 0x3b)
-            r = (int)c >= kind;
+            holds = (int)count >= kind;
         else if (type == 0x3c)
-            r = (int)c <= kind;
+            holds = (int)count <= kind;
         else if (type == 0x3d)
-            r = kind == c;
+            holds = kind == count;
         break;
     }
     case 0x32:
         for (int i = 0; i < 6; i++) {
             if (battle->Side(foe->side).lastCmds[i] == 0x20) {
-                r = true;
+                holds = true;
                 break;
             }
         }
@@ -778,10 +773,10 @@ bool BattleUnit_CheckPatternCond(BattleUnit *unit, int type, int kind)
         COND_ROW(0x3e, unit->chargeLevel <= kind)
         COND_ROW(0x3f, unit->chargeLevel > kind)
     default:
-        r = false;
+        holds = false;
         break;
     }
-    return r;
+    return holds;
 }
 
 #undef COND_ROW
@@ -1055,7 +1050,7 @@ inline BattleUnit *At(BattleUnit **u, int i)
     return u[i];
 }
 
-inline BattleUnit *V(BattleUnit **u, int i)
+inline BattleUnit *FirstUnit(BattleUnit **u, int i)
 {
     if (i < 0 || i >= 4)
         return 0;
@@ -1092,7 +1087,7 @@ void BattleUnit_GetTargets(BattleUnit *unit, int kind, BattleUnit **out)
             BattleUnit **p = out;
             out = battle->units;
             for (; i < 4; i++, out++) {
-                BattleUnit *candidate = V(out, i);
+                BattleUnit *candidate = FirstUnit(out, i);
                 if (candidate && i != unit->side) {
                     p[n] = candidate;
                     n++;
@@ -1109,7 +1104,7 @@ void BattleUnit_GetTargets(BattleUnit *unit, int kind, BattleUnit **out)
             BattleUnit **p = out;
             out = battle->units;
             for (; i < 4; i++, out++) {
-                BattleUnit *target = V(out, i);
+                BattleUnit *target = FirstUnit(out, i);
                 if (target && target->role == 2) {
                     p[n] = target;
                     n++;
@@ -1307,15 +1302,15 @@ int BattleUnit_ApplyHit(BattleUnit *unit, UnitHit hit, bool halved)
     HitEffects_Collect(&effects);
     if (effects.stun.count > 0) {
         int power = effects.stun.values[0] + effects.stun.values[1];
-        int kind = 9, cmd = 0, who = 1, ex = 0;
-        BattleUnit_TryAddEffect(
-            unit, kind, power, cmd, who, effects.stun.turns[0] + effects.stun.turns[1], ex, hit.source->side, true);
+        int kind = 9, cmd = 0, isAilment = 1, extra = 0;
+        BattleUnit_TryAddEffect(unit, kind, power, cmd, isAilment, effects.stun.turns[0] + effects.stun.turns[1], extra,
+            hit.source->side, true);
     }
     if (effects.effect15.count > 0) {
         int power = effects.effect15.values[0] + effects.effect15.values[1];
-        int kind = 8, cmd = 0, who = 0, ex = 0;
-        BattleUnit_TryAddEffect(unit, kind, power, cmd, who, effects.effect15.turns[0] + effects.effect15.turns[1], ex,
-            hit.source->side, true);
+        int kind = 8, cmd = 0, isAilment = 0, extra = 0;
+        BattleUnit_TryAddEffect(unit, kind, power, cmd, isAilment,
+            effects.effect15.turns[0] + effects.effect15.turns[1], extra, hit.source->side, true);
     }
     if (effects.charge.count > 0) {
         if (hit.source) {
@@ -1324,34 +1319,34 @@ int BattleUnit_ApplyHit(BattleUnit *unit, UnitHit hit, bool halved)
     }
     if (effects.effect17.count > 0) {
         int power = effects.effect17.values[0] + effects.effect17.values[1];
-        int kind = 0x16, cmd = 0, who = 1, n = 2;
-        BattleUnit_TryAddEffect(unit, kind, power, cmd, who, n, effects.effect17.turns[0] + effects.effect17.turns[1],
-            hit.source->side, true);
+        int kind = 0x16, cmd = 0, isAilment = 1, amount = 2;
+        BattleUnit_TryAddEffect(unit, kind, power, cmd, isAilment, amount,
+            effects.effect17.turns[0] + effects.effect17.turns[1], hit.source->side, true);
     }
     if (effects.hpDrain.count > 0) {
-        int n = (int)((float)(hit.damage * (effects.hpDrain.turns[0] + effects.hpDrain.turns[1])) / 100.0f);
-        Chara_AddHp(hit.source->actor, n);
-        Battle *b = Battle_Get();
-        if (b)
-            BattleHud_ShowRecovery(b->hud, hit.source->side, n, -1, 12, 0, 0, 0);
+        int amount = (int)((float)(hit.damage * (effects.hpDrain.turns[0] + effects.hpDrain.turns[1])) / 100.0f);
+        Chara_AddHp(hit.source->actor, amount);
+        Battle *battle = Battle_Get();
+        if (battle)
+            BattleHud_ShowRecovery(battle->hud, hit.source->side, amount, -1, 12, 0, 0, 0);
     }
     int mp = 0;
     if (effects.mpDrain.count > 0) {
-        int n = (int)((float)(hit.damage * (effects.mpDrain.turns[0] + effects.mpDrain.turns[1])) / 100.0f);
-        Chara_AddMp(hit.source->actor, n);
-        mp = n;
-        Battle *b = Battle_Get();
-        if (b)
-            BattleHud_ShowRecovery(b->hud, hit.source->side, -1, n, 12, 0, 0, 0);
+        int amount = (int)((float)(hit.damage * (effects.mpDrain.turns[0] + effects.mpDrain.turns[1])) / 100.0f);
+        Chara_AddMp(hit.source->actor, amount);
+        mp = amount;
+        Battle *battle = Battle_Get();
+        if (battle)
+            BattleHud_ShowRecovery(battle->hud, hit.source->side, -1, amount, 12, 0, 0, 0);
     }
     if (effects.effect34.count > 0) {
         int power = effects.effect34.values[0] + effects.effect34.values[1];
-        int kind = 0x11, cmd = 0, who = 0, n = 2;
-        BattleUnit_TryAddEffect(unit, kind, power, cmd, who, n, effects.effect34.turns[0] + effects.effect34.turns[1],
-            hit.source->side, true);
+        int kind = 0x11, cmd = 0, isAilment = 0, amount = 2;
+        BattleUnit_TryAddEffect(unit, kind, power, cmd, isAilment, amount,
+            effects.effect34.turns[0] + effects.effect34.turns[1], hit.source->side, true);
     }
-    Battle *b = Battle_Get();
-    AddAttackEffect(unit, hit, b);
+    Battle *battle = Battle_Get();
+    AddAttackEffect(unit, hit, battle);
     if (HasEffectInAnyGroup(unit->effects, 0x18)) {
         hit.damage = mp = 0;
         if (hit.source)
@@ -1363,10 +1358,10 @@ int BattleUnit_ApplyHit(BattleUnit *unit, UnitHit hit, bool halved)
         hit.source->turnDamage += damage;
     }
     BattleUnit_ApplyHpMpLoss(unit, damage, mp);
-    MarkHitConditions(unit, hit, b);
-    bool any = HasEffectInAnyGroup(unit->effects, 0x16);
+    MarkHitConditions(unit, hit, battle);
+    bool isShielded = HasEffectInAnyGroup(unit->effects, 0x16);
     if (action != -1) {
-        if (any) {
+        if (isShielded) {
             action = 8;
             hit.action = action;
             BattleUnit_PlayHitEffect(unit);
@@ -1442,7 +1437,7 @@ struct Info {
     }
 };
 
-inline int F1124(const BattleUnit *self)
+inline int AttackIdOf(const BattleUnit *self)
 {
     return self->actionAtk;
 }
@@ -1454,7 +1449,7 @@ inline bool HasAt(EffectGroup *group, int i, int j)
     return (group[i].flags[word] & (1 << bit)) != 0;
 }
 
-inline bool AnyAt(EffectGroup *group, int j)
+inline bool HasEffectAnywhere(EffectGroup *group, int j)
 {
     int n = 0;
     for (int i = 0; i < 7; i++)
@@ -1480,29 +1475,29 @@ inline int Rate(Tab *table, int k)
     return table->r[0];
 }
 
-inline int Scale(int a, int b, int c, bool d)
+inline int AddPercent(int base, int side, int percent, bool isPlain)
 {
-    return Param_AddPercent(a, b, c, d);
+    return Param_AddPercent(base, side, percent, isPlain);
 }
 
 void BattleUnit_PrepareHit(BattleUnit *unit, int unused, bool flag, int slot, int kind)
 {
-    PendingEntry e;
-    Res r;
-    if (!BattleUnit_FindNextHit(unit, &e)) {
-        (*(Res *)&unit->hitDamage) = r;
+    PendingEntry entry;
+    Res result;
+    if (!BattleUnit_FindNextHit(unit, &entry)) {
+        (*(Res *)&unit->hitDamage) = result;
         return;
     }
-    r.src = unit;
+    result.src = unit;
     BattleUnit *foe = unit->GetFoe();
     if (!foe) {
-        (*(Res *)&unit->hitDamage) = r;
+        (*(Res *)&unit->hitDamage) = result;
         return;
     }
     Info info;
-    info.power = AtkData_Get00(F1124(unit));
+    info.power = AtkData_Get00(AttackIdOf(unit));
     info.reduction = flag != 0;
-    if (AnyAt(foe->effects, 0x18))
+    if (HasEffectAnywhere(foe->effects, 0x18))
         info.crit = true;
     info.critMod = BattleUnit_GetCritMod(unit);
     info.attackMod = BattleUnit_GetAttackMod(unit, slot);
@@ -1514,42 +1509,42 @@ void BattleUnit_PrepareHit(BattleUnit *unit, int unused, bool flag, int slot, in
         info.multiplier = ((float)info.power + (float)(info.power * lost) / (float)maxHp) / 100.0f;
     }
     Damage_CalcPhysical(unit->actor, foe->actor, (DamageView *)&info);
-    bool hit = info.isCrit;
-    int dmg = info.damage;
-    int f4 = 4;
+    bool isCrit = info.isCrit;
+    int damage = info.damage;
+    int action = 4;
     if (flag)
-        f4 = -1;
-    Tab *TValue = ((Tab *)unit->actionTimes);
-    if (hit) {
+        action = -1;
+    Tab *times = ((Tab *)unit->actionTimes);
+    if (isCrit) {
         unit->condFlags |= UNIT_COND_CRITICAL_PENDING;
-        r.sound = e.first[1];
-        r.bone = e.second[1];
-        r.effect = e.third[1];
+        result.sound = entry.first[1];
+        result.bone = entry.second[1];
+        result.effect = entry.third[1];
         unit->hitFlags |= HIT_CRITICAL;
     } else {
-        r.sound = e.first[0];
-        r.bone = e.second[0];
-        r.effect = e.third[0];
+        result.sound = entry.first[0];
+        result.bone = entry.second[0];
+        result.effect = entry.third[0];
     }
     if (flag)
         unit->hitFlags |= HIT_SHIELDED;
-    int rate = Rate(TValue, kind);
-    int add = 0;
+    int rate = Rate(times, kind);
+    int bonus = 0;
     if (kind >= 2 && unit->chainRateBonus > 0)
-        add = unit->chainRateBonus;
-    int z = add;
-    dmg = (int)((float)dmg * ((float)(z + rate) / 100.0f));
+        bonus = unit->chainRateBonus;
+    int rateBonus = bonus;
+    damage = (int)((float)damage * ((float)(rateBonus + rate) / 100.0f));
     if (unit->ailmentFlags & AILMENT_WEAKENS_ATTACK) {
-        int who = 1;
+        int statSide = 1;
         if (unit->side == 0)
-            who = 0;
-        dmg = Scale(dmg, who, unit->ailmentValue, false);
+            statSide = 0;
+        damage = AddPercent(damage, statSide, unit->ailmentValue, false);
     }
-    r.dmg = dmg;
-    r.action = f4;
-    r.slot = slot;
-    r.extra = flag ? 0 : e.extra;
-    (*(Res *)&unit->hitDamage) = r;
+    result.dmg = damage;
+    result.action = action;
+    result.slot = slot;
+    result.extra = flag ? 0 : entry.extra;
+    (*(Res *)&unit->hitDamage) = result;
 }
 
 struct Al {
@@ -1579,84 +1574,85 @@ struct TList : List<UnitPattern> {
     }
 };
 
-void BattleUnit_PickPattern(UnitPattern *ret, BattleUnit *unit, int *out, int *o1, int *o2, int *o3, int *o4)
+void BattleUnit_PickPattern(UnitPattern *out, BattleUnit *unit, int *cmds, int *supportCmd, int *supportSlot,
+    int *supportRate, int *pickedIndex)
 {
     bool found = false;
     UnitPattern best;
-    *o4 = -1;
+    *pickedIndex = -1;
     if (unit->patterns.size() == 0) {
         found = false;
     } else {
-        TList tmp;
+        TList candidates;
         List<UnitPattern>::iterator it;
         int total = 0;
         UnitPattern last;
-        bool any = false;
-        int prio = 0;
+        bool hasFallback = false;
+        int priority = 0;
         for (it = unit->patterns.begin(); it != unit->patterns.end(); ++it) {
-            UnitPattern e = *it;
-            bool ok = true;
-            if (e.weight == 0) {
-                last = e;
-                any = true;
-            } else if (UnitPattern_CheckConds(
-                           unit, e.cond.a, e.cond.b, e.cond.c, e.cond.d, e.cond.e, e.cond.f, e.cond.g, e.cond.h)) {
+            UnitPattern pattern = *it;
+            bool allowed = true;
+            if (pattern.weight == 0) {
+                last = pattern;
+                hasFallback = true;
+            } else if (UnitPattern_CheckConds(unit, pattern.cond.a, pattern.cond.b, pattern.cond.c, pattern.cond.d,
+                           pattern.cond.e, pattern.cond.f, pattern.cond.g, pattern.cond.h)) {
                 for (int i = 0; i < 6; i++)
-                    if (!UnitPattern_IsCommandAllowed(e.commands[i], unit->side)) {
-                        ok = false;
+                    if (!UnitPattern_IsCommandAllowed(pattern.commands[i], unit->side)) {
+                        allowed = false;
                         break;
                     }
-                if (ok) {
-                    if (prio < e.priority)
-                        prio = e.priority;
-                    tmp.push_back(e);
-                    total += e.weight;
+                if (allowed) {
+                    if (priority < pattern.priority)
+                        priority = pattern.priority;
+                    candidates.push_back(pattern);
+                    total += pattern.weight;
                 }
             }
         }
-        if (tmp.size()) {
-            if (prio > 0) {
-                for (it = tmp.begin(); it != tmp.end();) {
-                    UnitPattern e = *it;
-                    if (e.priority != prio) {
-                        total -= e.weight;
-                        it = tmp.erase(it);
+        if (candidates.size()) {
+            if (priority > 0) {
+                for (it = candidates.begin(); it != candidates.end();) {
+                    UnitPattern pattern = *it;
+                    if (pattern.priority != priority) {
+                        total -= pattern.weight;
+                        it = candidates.erase(it);
                     } else
                         ++it;
                 }
             }
-            int acc = 0;
-            Rng g;
-            int r = g.Next() % total + 1;
-            int n = 0;
-            for (it = tmp.begin(); it != tmp.end(); ++it) {
-                UnitPattern e = *it;
-                bool hit = r <= e.weight + acc;
+            int passed = 0;
+            Rng rng;
+            int roll = rng.Next() % total + 1;
+            int index = 0;
+            for (it = candidates.begin(); it != candidates.end(); ++it) {
+                UnitPattern pattern = *it;
+                bool hit = roll <= pattern.weight + passed;
                 if (hit) {
-                    best = e;
+                    best = pattern;
                     for (int i = 0; i < 6; i++)
-                        out[i] = UnitPattern_GetPriority(e.commands[i]);
-                    *o1 = e.f0;
-                    *o2 = e.f4;
-                    *o3 = e.f8;
+                        cmds[i] = UnitPattern_GetPriority(pattern.commands[i]);
+                    *supportCmd = pattern.f0;
+                    *supportSlot = pattern.f4;
+                    *supportRate = pattern.f8;
                     found = true;
-                    *o4 = n;
+                    *pickedIndex = index;
                     break;
                 }
-                acc += e.weight;
-                n++;
+                passed += pattern.weight;
+                index++;
             }
-        } else if (any) {
+        } else if (hasFallback) {
             found = true;
             for (int i = 0; i < 6; i++)
-                out[i] = UnitPattern_GetPriority(last.commands[i]);
+                cmds[i] = UnitPattern_GetPriority(last.commands[i]);
             best = last;
         }
     }
     if (!found)
         for (int i = 0; i < 6; i++)
-            out[i] = 0;
-    *ret = best;
+            cmds[i] = 0;
+    *out = best;
 }
 
 int BattleUnit_TakeHit(BattleUnit *owner)

@@ -652,71 +652,72 @@ struct Ls {
 };
 
 #define STORY_VOICE(a, b, c, d, e, f, g, h, i, j, k, l, m, n, o, p)                                                    \
-    if (w[1] == 0x42)                                                                                                  \
-        r = a;                                                                                                         \
-    else if (w[1] == 0x44)                                                                                             \
-        r = b;                                                                                                         \
-    else if (w[1] == 0x50)                                                                                             \
-        r = c;                                                                                                         \
-    else if (w[1] == 0x4C)                                                                                             \
-        r = d;                                                                                                         \
-    else if (w[1] == 0x48)                                                                                             \
-        r = e;                                                                                                         \
-    else if (w[1] == 0x67)                                                                                             \
-        r = f;                                                                                                         \
-    else if (w[1] == 0x54)                                                                                             \
-        r = g;                                                                                                         \
-    else if (w[1] == 0x5E)                                                                                             \
-        r = h;                                                                                                         \
-    else if (w[1] == 0x62)                                                                                             \
-        r = i;                                                                                                         \
-    else if (w[1] == 0x7A)                                                                                             \
-        r = j;                                                                                                         \
-    else if (w[1] == 0x72)                                                                                             \
-        r = k;                                                                                                         \
-    else if (w[1] == 0x7D)                                                                                             \
-        r = l;                                                                                                         \
-    else if (w[1] == 0x51)                                                                                             \
-        r = m;                                                                                                         \
-    else if (w[1] == 0x55)                                                                                             \
-        r = n;                                                                                                         \
-    else if (w[1] == 0x57)                                                                                             \
-        r = o;                                                                                                         \
-    else if (w[1] == 0x66)                                                                                             \
-    r = p
+    if (charaIds[1] == 0x42)                                                                                           \
+        voice = a;                                                                                                     \
+    else if (charaIds[1] == 0x44)                                                                                      \
+        voice = b;                                                                                                     \
+    else if (charaIds[1] == 0x50)                                                                                      \
+        voice = c;                                                                                                     \
+    else if (charaIds[1] == 0x4C)                                                                                      \
+        voice = d;                                                                                                     \
+    else if (charaIds[1] == 0x48)                                                                                      \
+        voice = e;                                                                                                     \
+    else if (charaIds[1] == 0x67)                                                                                      \
+        voice = f;                                                                                                     \
+    else if (charaIds[1] == 0x54)                                                                                      \
+        voice = g;                                                                                                     \
+    else if (charaIds[1] == 0x5E)                                                                                      \
+        voice = h;                                                                                                     \
+    else if (charaIds[1] == 0x62)                                                                                      \
+        voice = i;                                                                                                     \
+    else if (charaIds[1] == 0x7A)                                                                                      \
+        voice = j;                                                                                                     \
+    else if (charaIds[1] == 0x72)                                                                                      \
+        voice = k;                                                                                                     \
+    else if (charaIds[1] == 0x7D)                                                                                      \
+        voice = l;                                                                                                     \
+    else if (charaIds[1] == 0x51)                                                                                      \
+        voice = m;                                                                                                     \
+    else if (charaIds[1] == 0x55)                                                                                      \
+        voice = n;                                                                                                     \
+    else if (charaIds[1] == 0x57)                                                                                      \
+        voice = o;                                                                                                     \
+    else if (charaIds[1] == 0x66)                                                                                      \
+    voice = p
 
 int Battle_GetStoryVoice(Battle *battle)
 {
-    int k[2], w[2];
-    int r = -1;
-    int f = 1;
+    int kinds[2], charaIds[2];
+    int voice = -1;
+    int masterIsOther = 1;
     for (int i = 0; i < 2; i++) {
         Ut *unit = (*(Ls *)&battle->units).At(i);
-        k[i] = unit->kind;
+        kinds[i] = unit->kind;
         unit = (*(Ls *)&battle->units).At(i);
-        w[i] = unit->actor->charaId;
+        charaIds[i] = unit->actor->charaId;
         if (i == 0) {
             unit = (*(Ls *)&battle->units).At(i);
             if (unit->master) {
                 unit = (*(Ls *)&battle->units).At(i);
                 if (unit->master->kind == 1)
-                    f = 0;
+                    masterIsOther = 0;
             }
         }
     }
-    if (k[0] == CHARA_SABER) {
+    if (kinds[0] == CHARA_SABER) {
         STORY_VOICE(0, 4, 8, 12, 16, 20, 24, 29, 33, 37, 41, 45, 50, 51, 53, 54);
-    } else if (k[0] == CHARA_ARCHER) {
-        STORY_VOICE(1, 5, 9, 13, 17, 21, f ? 0x19 : 0x1A, 30, 34, 38, 42, 46, 50, f ? 0x33 : 0x34, 53, 54);
-    } else if (k[0] == CHARA_CASTER) {
+    } else if (kinds[0] == CHARA_ARCHER) {
+        STORY_VOICE(1, 5, 9, 13, 17, 21, masterIsOther ? 0x19 : 0x1A, 30, 34, 38, 42, 46, 50,
+            masterIsOther ? 0x33 : 0x34, 53, 54);
+    } else if (kinds[0] == CHARA_CASTER) {
         STORY_VOICE(2, 6, 10, 14, 18, 22, 27, 31, 35, 39, 43, 47, 50, 51, 53, 54);
-    } else if (k[0] == CHARA_GILGAMESH) {
+    } else if (kinds[0] == CHARA_GILGAMESH) {
         STORY_VOICE(3, 7, 11, 15, 19, 23, 28, 32, 36, 40, 44, 48, 50, 51, 53, 54);
-    } else if (k[0] == CHARA_ELIZABETH_PARTNER) {
-        if (w[1] == 0x76 || w[1] == 0x79 || w[1] == 0x7C || w[1] == 0x7F)
-            r = 0x31;
+    } else if (kinds[0] == CHARA_ELIZABETH_PARTNER) {
+        if (charaIds[1] == 0x76 || charaIds[1] == 0x79 || charaIds[1] == 0x7C || charaIds[1] == 0x7F)
+            voice = 0x31;
     }
-    return r;
+    return voice;
 }
 
 inline bool Has(BattleUnit **u, int i)
@@ -725,10 +726,10 @@ inline bool Has(BattleUnit **u, int i)
     return r;
 }
 
-inline int Pick(Rng &r, const int *t, int k)
+inline int PickVoiceOf(Rng &rng, const int *voices, int count)
 {
-    int n = k;
-    return t[r.Next() % n];
+    int size = count;
+    return voices[rng.Next() % size];
 }
 
 struct T {
@@ -736,80 +737,81 @@ struct T {
     int type[2];
 };
 
-inline int Sp(int k)
+inline int IsMainServant(int kind)
 {
-    if (k == CHARA_SABER || k == CHARA_ARCHER || k == CHARA_CASTER || k == CHARA_GILGAMESH)
+    if (kind == CHARA_SABER || kind == CHARA_ARCHER || kind == CHARA_CASTER || kind == CHARA_GILGAMESH)
         return 1;
     return 0;
 }
 
-void Battle_PlayStartVoice(Battle *battle, int who)
+void Battle_PlayStartVoice(Battle *battle, int side)
 {
     battle->startVoice = -1;
-    if (who == 0 && Flag_Get(FLAG_AI_MOTIONS_OFF))
+    if (side == 0 && Flag_Get(FLAG_AI_MOTIONS_OFF))
         return;
-    int k = Battle_GetPairVoice(battle, who);
-    if (k != -1) {
-        battle->startVoice = k;
-        int z = 0;
-        int id = g_BattleStartVoices[k][who];
-        Sound_PlayVoice(g_Sound, id, 1, z, 0, 0x7F);
+    int pairVoice = Battle_GetPairVoice(battle, side);
+    if (pairVoice != -1) {
+        battle->startVoice = pairVoice;
+        int delay = 0;
+        int id = g_BattleStartVoices[pairVoice][side];
+        Sound_PlayVoice(g_Sound, id, 1, delay, 0, 0x7F);
     } else {
-        T t;
+        T sides;
         BattleUnit *unit;
-        struct T *w = &t;
+        struct T *sidesPtr = &sides;
         for (int i = 0; i < 2; i++) {
             if (Has(battle->units, i)) {
                 unit = At(battle->units, i);
-                t.kind[i] = unit->kind;
+                sides.kind[i] = unit->kind;
                 unit = At(battle->units, i);
-                t.type[i] = Chara_GetKind(unit->actor);
+                sides.type[i] = Chara_GetKind(unit->actor);
             } else {
-                t.kind[i] = -1;
-                t.type[i] = -1;
+                sides.kind[i] = -1;
+                sides.type[i] = -1;
             }
         }
-        int sp = Sp(t.kind[0]);
+        int isServant = IsMainServant(sides.kind[0]);
         BattleUnit **units = battle->units;
-        Rng r;
-        if (sp || t.kind[0] == CHARA_ELIZABETH_PARTNER || t.kind[0] == CHARA_GAWAIN || t.kind[0] == CHARA_GAWAIN_2) {
+        Rng rng;
+        if (isServant || sides.kind[0] == CHARA_ELIZABETH_PARTNER || sides.kind[0] == CHARA_GAWAIN ||
+            sides.kind[0] == CHARA_GAWAIN_2) {
             BattleUnit *unit;
-            BattleUnit *tgt = 0;
+            BattleUnit *speaker = 0;
             int line = -1;
-            if (who == 0) {
+            if (side == 0) {
                 int isEarly = Story_IsEarly();
                 if (!(Chara_GetHpPercent(units[0]->actor) < 30.0f)) {
-                    tgt = units[0];
-                    int kd = t.kind[0];
+                    speaker = units[0];
+                    int kd = sides.kind[0];
                     if (kd == 0x26) {
-                        int a[2] = {0x6A, 0x6B};
-                        line = Pick(r, a, 2);
+                        int lines[2] = {0x6A, 0x6B};
+                        line = PickVoiceOf(rng, lines, 2);
                     } else if (kd == 0x1E || kd == 0x1F)
                         line = 0x6A;
                     else if (isEarly) {
-                        int a[3] = {0x6A, 0x6B, 0x6C};
-                        line = Pick(r, a, 3);
+                        int lines[3] = {0x6A, 0x6B, 0x6C};
+                        line = PickVoiceOf(rng, lines, 3);
                     } else {
-                        int a[3] = {0x6D, 0x6E, 0x6F};
-                        line = Pick(r, a, 3);
+                        int lines[3] = {0x6D, 0x6E, 0x6F};
+                        line = PickVoiceOf(rng, lines, 3);
                     }
                 }
-            } else if (t.type[1] == 1 && !CharaId_IsSilentServant(t.kind[1])) {
+            } else if (sides.type[1] == 1 && !CharaId_IsSilentServant(sides.kind[1])) {
                 line = 0x6A;
                 if (battle->flags & 8)
-                    tgt = units[1];
+                    speaker = units[1];
                 else if (units[1]->master) {
-                    tgt = r.Next() % 2 == 0 ? units[1] : units[1]->master;
+                    speaker = rng.Next() % 2 == 0 ? units[1] : units[1]->master;
                 } else
-                    tgt = units[1];
-            } else if (t.kind[1] == 0x65) {
+                    speaker = units[1];
+            } else if (sides.kind[1] == 0x65) {
                 unit = units[1];
                 if (((int *)unit)[2])
-                    tgt = unit->master;
+                    speaker = unit->master;
             }
-            if (tgt && line != -1) {
+            if (speaker && line != -1) {
                 battle->startVoice = 5;
-                CharaSound_PlayVoice(tgt->kind, line, 0, 0x7F);
+                CharaSound_PlayVoice(speaker->kind, line, 0, 0x7F);
             }
         }
     }
@@ -848,136 +850,117 @@ inline int PickStartVoice(Rng &g, const int *voices, int count, const int *extra
     return voice;
 }
 
-static inline int PickReadVoice(int mode, int (&e)[2], int n)
+static inline int PickReadVoice(int mode, int (&voices)[2], int count)
 {
     if (mode == 1) {
-        e[0] = 0x2F16;
-        n = 1;
+        voices[0] = 0x2F16;
+        count = 1;
     } else if (mode == 2) {
-        e[0] = 0x2F17;
-        n = 1;
+        voices[0] = 0x2F17;
+        count = 1;
     } else if (mode == 3) {
-        e[0] = 0x2F18;
-        n = 1;
+        voices[0] = 0x2F18;
+        count = 1;
     } else if (mode == 4) {
-        e[0] = 0x2F19;
-        n = 1;
+        voices[0] = 0x2F19;
+        count = 1;
     }
-    return n;
+    return count;
 }
 
 #define ONE_VOICE(a)                                                                                                   \
     {                                                                                                                  \
-        e[0] = a;                                                                                                      \
-        n = 1;                                                                                                         \
+        extraLines[0] = a;                                                                                             \
+        extraCount = 1;                                                                                                \
     }
 #define TWO_VOICES(a, b)                                                                                               \
     {                                                                                                                  \
-        e[0] = a;                                                                                                      \
-        e[1] = b;                                                                                                      \
-        n = 2;                                                                                                         \
+        extraLines[0] = a;                                                                                             \
+        extraLines[1] = b;                                                                                             \
+        extraCount = 2;                                                                                                \
     }
 #define BY_STORY(early, late)                                                                                          \
     {                                                                                                                  \
-        int r = late;                                                                                                  \
-        if (bd)                                                                                                        \
-            r = early;                                                                                                 \
-        vo = r;                                                                                                        \
-    }
-
-#define ONE_VOICE(a)                                                                                                   \
-    {                                                                                                                  \
-        e[0] = a;                                                                                                      \
-        n = 1;                                                                                                         \
-    }
-#define TWO_VOICES(a, b)                                                                                               \
-    {                                                                                                                  \
-        e[0] = a;                                                                                                      \
-        e[1] = b;                                                                                                      \
-        n = 2;                                                                                                         \
-    }
-#define BY_STORY(early, late)                                                                                          \
-    {                                                                                                                  \
-        int r = late;                                                                                                  \
-        if (bd)                                                                                                        \
-            r = early;                                                                                                 \
-        vo = r;                                                                                                        \
+        int line = late;                                                                                               \
+        if (isEarly)                                                                                                   \
+            line = early;                                                                                              \
+        startLine = line;                                                                                              \
     }
 
 void Battle_PlayTurnVoice(Battle *battle)
 {
-    int ids[2], x[2];
-    unsigned char low[2];
-    int kd[2];
-    int v = -1;
-    BattleUnit *who = 0;
-    BattleUnitArray &l = battle->unitArray;
+    int ids[2], charaIds[2];
+    unsigned char healthy[2];
+    int charaKinds[2];
+    int voice = -1;
+    BattleUnit *speaker = 0;
+    BattleUnitArray &units = battle->unitArray;
     int arg = 0;
     for (int i = 0; i < 2; i++) {
         ids[i] = -1;
-        x[i] = -1;
-        low[i] = 0;
-        kd[i] = -1;
-        BattleUnit *unit = l.At(i);
+        charaIds[i] = -1;
+        healthy[i] = 0;
+        charaKinds[i] = -1;
+        BattleUnit *unit = units.At(i);
         if (unit) {
             ids[i] = unit->kind;
-            x[i] = unit->actor->charaId;
-            low[i] = Chara_GetHpPercent(unit->actor) >= 50.0f;
-            kd[i] = Chara_GetKind(unit->actor);
+            charaIds[i] = unit->actor->charaId;
+            healthy[i] = Chara_GetHpPercent(unit->actor) >= 50.0f;
+            charaKinds[i] = Chara_GetKind(unit->actor);
         }
     }
-    unsigned char pl = Is5(ids[0]);
-    unsigned char bd = Story_IsEarly();
-    bool has = l.u[1]->master != 0;
-    int half = 0;
+    unsigned char isPartner = Is5(ids[0]);
+    unsigned char isEarly = Story_IsEarly();
+    bool hasMaster = units.u[1]->master != 0;
+    int saysExtra = 0;
     Rng g;
-    if (!pl)
+    if (!isPartner)
         return;
     if (!battle->turn) {
         Battle_PlayVoice(battle, 0, 0);
         if (battle->startVoice != -1)
             return;
     }
-    if (x[1] == 0x6E && !battle->turn)
-        half = g.Next() % 2 == 0;
-    char z = 0;
-    if (x[1] == 0xFB && !battle->turn) {
-        who = l.u[0];
-        v = 0x2F;
-    } else if (x[1] == 0x43 && !battle->turn) {
-        who = l.u[0];
-        v = 0x30;
-    } else if ((x[1] == 0xF8 || x[1] == 0xFA) && !battle->turn) {
-        who = l.u[0];
-        v = 0x31;
-    } else if (x[1] == 0xC2 && !battle->turn && l.u[1]->GetMaster()) {
-        who = l.u[1]->GetMaster();
-        v = 0x34;
-    } else if (half) {
-        who = l.u[0];
-        v = 0x33;
+    if (charaIds[1] == 0x6E && !battle->turn)
+        saysExtra = g.Next() % 2 == 0;
+    char delay = 0;
+    if (charaIds[1] == 0xFB && !battle->turn) {
+        speaker = units.u[0];
+        voice = 0x2F;
+    } else if (charaIds[1] == 0x43 && !battle->turn) {
+        speaker = units.u[0];
+        voice = 0x30;
+    } else if ((charaIds[1] == 0xF8 || charaIds[1] == 0xFA) && !battle->turn) {
+        speaker = units.u[0];
+        voice = 0x31;
+    } else if (charaIds[1] == 0xC2 && !battle->turn && units.u[1]->GetMaster()) {
+        speaker = units.u[1]->GetMaster();
+        voice = 0x34;
+    } else if (saysExtra) {
+        speaker = units.u[0];
+        voice = 0x33;
     } else if (Battle_IsHouguComing()) {
-        who = l.u[1];
-        v = 0x20;
+        speaker = units.u[1];
+        voice = 0x20;
     } else if (Battle_HadHouguCmd(1)) {
-        who = l.u[1];
-        v = 0x1F;
+        speaker = units.u[1];
+        voice = 0x1F;
         battle->voiceFlags |= BATTLE_SAID_FOE_USED_HOUGU;
     } else if (Battle_IsHouguForeseen() && !(battle->voiceFlags & BATTLE_SAID_HOUGU_FORESEEN)) {
-        who = l.u[0];
-        v = 0x10;
+        speaker = units.u[0];
+        voice = 0x10;
         battle->voiceFlags |= BATTLE_SAID_HOUGU_FORESEEN;
     } else if (Battle_CanUnitUseHougu(0) && !(battle->voiceFlags & BATTLE_SAID_HOUGU_READY)) {
-        who = l.u[0];
-        v = 0x11;
+        speaker = units.u[0];
+        voice = 0x11;
         battle->voiceFlags |= BATTLE_SAID_HOUGU_READY;
     } else if (!battle->turn) {
         if (g.Next() % 3 != 0) {
-            BattleUnit *unit = l.u[0];
-            int vo = -1;
+            BattleUnit *unit = units.u[0];
+            int startLine = -1;
             int k = 0;
             if (unit)
-                k = Actor_CompareLevel(unit->actor, l.u[1]->actor);
+                k = Actor_CompareLevel(unit->actor, units.u[1]->actor);
             Battle *battle = Battle_Get();
             int mode = 0;
             if (battle) {
@@ -986,176 +969,176 @@ void Battle_PlayTurnVoice(Battle *battle)
             }
             if (unit) {
                 if (Is4(unit->kind) && Flag_Get(FLAG_AI_MOTIONS_OFF))
-                    vo = -1;
+                    startLine = -1;
                 else if (ids[0] == 0x11) {
-                    if (k == 0 && kd[1] != 1)
-                        vo = 0x2E31;
-                    else if (k == 2 && kd[1] != 1)
+                    if (k == 0 && charaKinds[1] != 1)
+                        startLine = 0x2E31;
+                    else if (k == 2 && charaKinds[1] != 1)
                         BY_STORY(0x2E32, 0x2E33) else
                         {
-                            int e[2], a[2], battle[3];
-                            e[0] = -1;
-                            e[1] = -1;
-                            int n = 0;
+                            int extraLines[2], earlyLines[2], lateLines[3];
+                            extraLines[0] = -1;
+                            extraLines[1] = -1;
+                            int extraCount = 0;
                             if (mode == 1)
                                 ONE_VOICE(0x2E34)
                             else if (mode == 2)
                                 ONE_VOICE(0x2E35)
-                                else if (mode == 3) ONE_VOICE(0x2E36) else if (mode == 4)
-                                    TWO_VOICES(0x2E37, 0x2E38) if (bd)
+                            else if (mode == 3)
+                                ONE_VOICE(0x2E36) else if (mode == 4) TWO_VOICES(0x2E37, 0x2E38) if (isEarly)
                                 {
-                                    a[0] = 0x2E2C;
-                                    a[1] = 0x2E2D;
-                                    vo = PickStartVoice(g, a, 2, e, n);
+                                    earlyLines[0] = 0x2E2C;
+                                    earlyLines[1] = 0x2E2D;
+                                    startLine = PickStartVoice(g, earlyLines, 2, extraLines, extraCount);
                                 }
                             else {
-                                battle[0] = 0x2E2E;
-                                battle[1] = 0x2E2F;
-                                battle[2] = 0x2E30;
-                                vo = PickStartVoice(g, battle, 3, e, n);
+                                lateLines[0] = 0x2E2E;
+                                lateLines[1] = 0x2E2F;
+                                lateLines[2] = 0x2E30;
+                                startLine = PickStartVoice(g, lateLines, 3, extraLines, extraCount);
                             }
                         }
                 } else if (ids[0] == 0x12) {
-                    if (k == 0 && kd[1] != 1)
-                        vo = 0x2F13;
-                    else if (k == 2 && kd[1] != 1)
+                    if (k == 0 && charaKinds[1] != 1)
+                        startLine = 0x2F13;
+                    else if (k == 2 && charaKinds[1] != 1)
                         BY_STORY(0x2F14, 0x2F15) else
                         {
-                            int e[2], a[2], battle[3];
-                            e[0] = -1;
-                            e[1] = -1;
-                            int n = 0;
-                            n = PickReadVoice(mode, e, n);
-                            if (bd) {
-                                a[0] = 0x2F0E;
-                                a[1] = 0x2F0F;
-                                vo = PickStartVoice(g, a, 2, e, n);
+                            int extraLines[2], earlyLines[2], lateLines[3];
+                            extraLines[0] = -1;
+                            extraLines[1] = -1;
+                            int extraCount = 0;
+                            extraCount = PickReadVoice(mode, extraLines, extraCount);
+                            if (isEarly) {
+                                earlyLines[0] = 0x2F0E;
+                                earlyLines[1] = 0x2F0F;
+                                startLine = PickStartVoice(g, earlyLines, 2, extraLines, extraCount);
                             } else {
-                                battle[0] = 0x2F10;
-                                battle[1] = 0x2F11;
-                                battle[2] = 0x2F12;
-                                vo = PickStartVoice(g, battle, 3, e, n);
+                                lateLines[0] = 0x2F10;
+                                lateLines[1] = 0x2F11;
+                                lateLines[2] = 0x2F12;
+                                startLine = PickStartVoice(g, lateLines, 3, extraLines, extraCount);
                             }
                         }
                 } else if (ids[0] == 0x13) {
-                    if (k == 0 && kd[1] != 1)
-                        vo = 0x2FEB;
-                    else if (k == 2 && kd[1] != 1)
+                    if (k == 0 && charaKinds[1] != 1)
+                        startLine = 0x2FEB;
+                    else if (k == 2 && charaKinds[1] != 1)
                         BY_STORY(0x2FEC, 0x2FED) else
                         {
-                            int e[2], a[4], battle[4];
-                            e[0] = -1;
-                            e[1] = -1;
-                            int n = 0;
+                            int extraLines[2], earlyLines[4], lateLines[4];
+                            extraLines[0] = -1;
+                            extraLines[1] = -1;
+                            int extraCount = 0;
                             if (mode == 1)
                                 ONE_VOICE(0x2FEE)
                             else if (mode == 2)
                                 TWO_VOICES(0x2FEF, 0x2FF0)
-                                else if (mode == 3) ONE_VOICE(0x2FF1) else if (mode == 4)
-                                    TWO_VOICES(0x2FF2, 0x2FF3) if (bd)
+                            else if (mode == 3)
+                                ONE_VOICE(0x2FF1) else if (mode == 4) TWO_VOICES(0x2FF2, 0x2FF3) if (isEarly)
                                 {
-                                    a[0] = 0x2FE3;
-                                    a[1] = 0x2FE4;
-                                    a[2] = 0x2FE7;
-                                    a[3] = 0x2FE8;
-                                    vo = PickStartVoice(g, a, 4, e, n);
+                                    earlyLines[0] = 0x2FE3;
+                                    earlyLines[1] = 0x2FE4;
+                                    earlyLines[2] = 0x2FE7;
+                                    earlyLines[3] = 0x2FE8;
+                                    startLine = PickStartVoice(g, earlyLines, 4, extraLines, extraCount);
                                 }
                             else {
-                                battle[0] = 0x2FE7;
-                                battle[1] = 0x2FE8;
-                                battle[2] = 0x2FE9;
-                                battle[3] = 0x2FEA;
-                                vo = PickStartVoice(g, battle, 4, e, n);
+                                lateLines[0] = 0x2FE7;
+                                lateLines[1] = 0x2FE8;
+                                lateLines[2] = 0x2FE9;
+                                lateLines[3] = 0x2FEA;
+                                startLine = PickStartVoice(g, lateLines, 4, extraLines, extraCount);
                             }
                         }
                 } else if (ids[0] == 0x14) {
-                    if (k == 0 && kd[1] != 1)
-                        vo = 0x3087;
-                    else if (k == 2 && kd[1] != 1)
+                    if (k == 0 && charaKinds[1] != 1)
+                        startLine = 0x3087;
+                    else if (k == 2 && charaKinds[1] != 1)
                         BY_STORY(0x3088, 0x3089) else
                         {
-                            int e[2], a[2], battle[2];
-                            e[0] = -1;
-                            e[1] = -1;
-                            int n = 0;
+                            int extraLines[2], earlyLines[2], lateLines[2];
+                            extraLines[0] = -1;
+                            extraLines[1] = -1;
+                            int extraCount = 0;
                             if (mode == 1) {
                             } else if (mode == 2)
                                 ONE_VOICE(0x308A)
                             else if (mode == 3)
-                                TWO_VOICES(0x308B, 0x308C) else if (mode == 4) TWO_VOICES(0x308D, 0x308E) if (bd)
+                                TWO_VOICES(0x308B, 0x308C) else if (mode == 4) TWO_VOICES(0x308D, 0x308E) if (isEarly)
                                 {
-                                    a[0] = 0x3083;
-                                    a[1] = 0x3084;
-                                    vo = PickStartVoice(g, a, 2, e, n);
+                                    earlyLines[0] = 0x3083;
+                                    earlyLines[1] = 0x3084;
+                                    startLine = PickStartVoice(g, earlyLines, 2, extraLines, extraCount);
                                 }
                             else {
-                                battle[0] = 0x3085;
-                                battle[1] = 0x3086;
-                                vo = PickStartVoice(g, battle, 2, e, n);
+                                lateLines[0] = 0x3085;
+                                lateLines[1] = 0x3086;
+                                startLine = PickStartVoice(g, lateLines, 2, extraLines, extraCount);
                             }
                         }
                 }
             }
-            if (vo != -1) {
-                Sound_PlayVoice(g_Sound, vo, 1, z, 0, 0x7F);
+            if (startLine != -1) {
+                Sound_PlayVoice(g_Sound, startLine, 1, delay, 0, 0x7F);
             }
         }
         return;
-    } else if (kd[1] == 1 && !CharaId_IsSilentServant(ids[1])) {
-        int w = -1;
+    } else if (charaKinds[1] == 1 && !CharaId_IsSilentServant(ids[1])) {
+        int foeLine = -1;
         if (8 & battle->flags) {
-            if (low[1] && !(battle->voiceFlags & BATTLE_SAID_FOE_HEALTHY)) {
-                w = 0;
+            if (healthy[1] && !(battle->voiceFlags & BATTLE_SAID_FOE_HEALTHY)) {
+                foeLine = 0;
                 battle->voiceFlags |= BATTLE_SAID_FOE_HEALTHY;
-            } else if (!low[1] && !(battle->voiceFlags & BATTLE_SAID_FOE_HURT)) {
-                w = 1;
+            } else if (!healthy[1] && !(battle->voiceFlags & BATTLE_SAID_FOE_HURT)) {
+                foeLine = 1;
                 battle->voiceFlags |= BATTLE_SAID_FOE_HURT;
                 arg = 0;
             }
         }
-        if (w != -1) {
-            who = l.u[1];
-            if (w == 0)
-                v = 0x1D;
-            else if (w == 1)
-                v = 0x1E;
+        if (foeLine != -1) {
+            speaker = units.u[1];
+            if (foeLine == 0)
+                voice = 0x1D;
+            else if (foeLine == 1)
+                voice = 0x1E;
         } else if (g.Next() % 2 == 0) {
-            who = l.u[0];
-            v = Lv(Battle_GetInfoRank(battle, 1, 3, 1), low[0]);
+            speaker = units.u[0];
+            voice = Lv(Battle_GetInfoRank(battle, 1, 3, 1), healthy[0]);
         } else {
-            v = low[1] ? 0xE : 0xF;
-            if (has) {
+            voice = healthy[1] ? 0xE : 0xF;
+            if (hasMaster) {
                 if ((g.Next() % 2) == 0)
-                    who = l.u[1];
+                    speaker = units.u[1];
                 else
-                    who = l.u[1]->master;
+                    speaker = units.u[1]->master;
             } else
-                who = l.u[1];
+                speaker = units.u[1];
         }
     } else {
-        int self = 1;
-        if (ids[1] == 0x65 && has) {
+        int ownTurn = 1;
+        if (ids[1] == 0x65 && hasMaster) {
             if (g.Next() % 2 == 0)
-                self = 1;
+                ownTurn = 1;
             else {
-                self = 0;
-                int t = 0xF;
-                if (low[1])
-                    t = 0xE;
-                BattleUnit *unit = l.u[1];
-                who = unit->master;
-                v = t;
+                ownTurn = 0;
+                int line = 0xF;
+                if (healthy[1])
+                    line = 0xE;
+                BattleUnit *unit = units.u[1];
+                speaker = unit->master;
+                voice = line;
             }
         }
-        if (self) {
-            who = l.u[0];
-            v = low[0] ? 0xE : 0xF;
+        if (ownTurn) {
+            speaker = units.u[0];
+            voice = healthy[0] ? 0xE : 0xF;
         }
     }
-    if (who && v != -1) {
-        if (Is4(who->kind) && Flag_Get(FLAG_AI_MOTIONS_OFF))
+    if (speaker && voice != -1) {
+        if (Is4(speaker->kind) && Flag_Get(FLAG_AI_MOTIONS_OFF))
             return;
-        BattleUnit_PlayVoice(who, v, arg);
+        BattleUnit_PlayVoice(speaker, voice, arg);
     }
 }
 

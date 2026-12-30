@@ -4,7 +4,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-void Digits_Split4(int n, int *out);
+void Digits_Split4(int value, int *digits);
 void Digits_Split5(int number, int *digits);
 void Digits_Split7(int number, int *digits);
 #ifdef __cplusplus

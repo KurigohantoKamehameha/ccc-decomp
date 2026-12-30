@@ -7,7 +7,7 @@ typedef struct ActorCallback ActorCallback;
 #ifdef __cplusplus
 extern "C" {
 #endif
-void ActorCallback_Call(ActorCallback *callback, int p1, int p2, int p3, int p4);
+void ActorCallback_Call(ActorCallback *callback, int arg1, int arg2, int arg3, int arg4);
 void ActorCallback_Clear(ActorCallback *callback);
 ActorCallback *ActorCallback_Ctor(ActorCallback *callback);
 void ActorCallback_Dtor(ActorCallback *callback, int f);

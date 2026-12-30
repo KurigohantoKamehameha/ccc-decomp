@@ -9,7 +9,7 @@ typedef struct SkillParams SkillParams;
 #ifdef __cplusplus
 extern "C" {
 #endif
-bool Skill_Apply(void *self, void *actor, SkillParams *zzr, int *type);
+bool Skill_Apply(void *user, void *target, SkillParams *params, int *type);
 int Skill_GetIcon(int id);
 int Skill_GetMpCost(int id, Actor *actor, unsigned char force);
 int Skill_IsBlocked(int skillId);

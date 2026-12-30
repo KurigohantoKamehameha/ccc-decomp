@@ -645,7 +645,7 @@ inline int At(const HudTurn *turns, int i)
 struct ResolveActionBattleHudView : BattleHud {
     const HudSlot &Ge(int i) const { return logSlots[i]; }
 
-    int Gv(int i) const
+    int CheckedUnit(int i) const
     {
         if (i < 0 || (unsigned int)i >= 2)
             return 0;
@@ -653,11 +653,11 @@ struct ResolveActionBattleHudView : BattleHud {
         return p.id;
     }
 
-    int Gw(int i) const { return At(logTurns, i); }
+    int LogStateAt(int i) const { return At(logTurns, i); }
 
-    int Gx(int i) const { return i < 0 || (unsigned int)i >= 2 ? 0 : logTurns[i].id; }
+    int CheckedUnitOf(int i) const { return i < 0 || (unsigned int)i >= 2 ? 0 : logTurns[i].id; }
 
-    void St(int i, int s)
+    void SetTurnLog(int i, int s)
     {
         logTurns[i].id = s;
         logTurns[i].state = 0;
@@ -679,16 +679,16 @@ struct ResolveActionBattleHudView : BattleHud {
     }
 };
 
-inline bool Bt(unsigned int v, unsigned int b)
+inline bool HasBit(unsigned int flags, unsigned int bit)
 {
-    return (v & b) != 0;
+    return (flags & bit) != 0;
 }
 
 struct Hv {
     ResolveActionBattleHudView *v[256];
 };
 
-inline void St(Battle *battle, int i, int id)
+inline void SetTurnLog(Battle *battle, int i, int id)
 {
     ResolveActionBattleHudView *battleHud = ((ResolveActionBattleHudView *)battle->hud);
     battleHud->logTurns[i].id = id;
@@ -696,26 +696,26 @@ inline void St(Battle *battle, int i, int id)
     battleHud->logTurns[i].time = 0;
 }
 
-inline unsigned char Lk(const BattleSide *battleSide, int i, int t)
+inline unsigned char IsParalyzedAt(const BattleSide *battleSide, int side, int slot)
 {
-    return battleSide[i].paralyzed[t];
+    return battleSide[side].paralyzed[slot];
 }
 
-inline void SetT(Battle *battle, int i, int kind, int b, int chainIndex)
+inline void RequestLog(Battle *battle, int i, int kind, int b, int chainIndex)
 {
     battle->logRequests[i].kind = kind;
     battle->logRequests[i].chain = b;
     battle->logRequests[i].chainIndex = chainIndex;
 }
 
-inline void Se2(int n, bool c)
+inline void PlayHudSe(int id, bool isCommon)
 {
-    Sound_PlaySeIndex(g_Sound, n, c, 0, 0x7F, 0x40);
+    Sound_PlaySeIndex(g_Sound, id, isCommon, 0, 0x7F, 0x40);
 }
 
-inline void Se(int n)
+inline void PlayCommonSe(int id)
 {
-    Se2(n, 1);
+    PlayHudSe(id, 1);
 }
 
 inline void Draw(Battle *battle)
@@ -737,18 +737,18 @@ inline void Miss(Battle *battle)
     GameCamera_SetMode(g_Camera, 0xE, 0);
 }
 
-inline int L39(BattleUnitArray &l, int i)
+inline int ActionTimesOf(BattleUnitArray &units, int i)
 {
-    BattleUnit *unit = l.At(i);
+    BattleUnit *unit = units.At(i);
     return unit->actionTimes;
 }
 
-inline int PI(Battle *battle, BattleUnitArray &l, int i)
+inline int TimeOfAction(Battle *battle, BattleUnitArray &units, int i)
 {
-    return Battle_GetActionTime(battle->side[i].action, (const unsigned int *)L39(l, i));
+    return Battle_GetActionTime(battle->side[i].action, (const unsigned int *)ActionTimesOf(units, i));
 }
 
-inline void Dn(Battle *battle, bool *done, int i, int id)
+inline void LogBlocked(Battle *battle, bool *done, int i, int id)
 {
     done[i] = 1;
     {
@@ -757,27 +757,27 @@ inline void Dn(Battle *battle, bool *done, int i, int id)
         battleHud->logTurns[i].state = 0;
         battleHud->logTurns[i].time = 0;
     }
-    Se(0x72);
+    PlayCommonSe(0x72);
 }
 
-inline BattleUnit *Gr(BattleUnit **u, int i)
+inline BattleUnit *RawUnit(BattleUnit **u, int i)
 {
     return u[i];
 }
 
-inline BattleUnit *Gv(BattleUnit **u, int i)
+inline BattleUnit *CheckedUnit(BattleUnit **u, int i)
 {
     if (i < 0 || i >= 4)
         return 0;
     return u[i];
 }
 
-inline BattleUnit *Gw(BattleUnitArray &l, int i)
+inline BattleUnit *RawUnitOf(BattleUnitArray &l, int i)
 {
     return l.u[i];
 }
 
-inline BattleUnit *Gx(BattleUnitArray *units, int i)
+inline BattleUnit *CheckedUnitOf(BattleUnitArray *units, int i)
 {
     return units->At(i);
 }
@@ -818,7 +818,7 @@ static inline void SetEvenOutcome(Battle *battle, int same)
 {
     for (int i = 0; i < 2; i++) {
         int o = i == 0;
-        int a = PI(battle, battle->unitArray, i), b = PI(battle, battle->unitArray, o);
+        int a = TimeOfAction(battle, battle->unitArray, i), b = TimeOfAction(battle, battle->unitArray, o);
         if (b < a)
             battle->helpKinds[o] = a - b;
         if (same)
@@ -836,74 +836,74 @@ static inline void SetEvenOutcome(Battle *battle, int same)
 FORCE_INLINE void CheckBlockedCmd(Battle *battle, bool (&done)[2], int i, BattleUnit *unit, void *c)
 {
     if (unit->stunTurns > 0)
-        Dn(battle, done, i, 2);
-    else if (Bt(unit->statusMask, UNIT_LOCKED_ATTACK) && BattleCmd_IsAttack((int)c))
-        Dn(battle, done, i, 3);
+        LogBlocked(battle, done, i, 2);
+    else if (HasBit(unit->statusMask, UNIT_LOCKED_ATTACK) && BattleCmd_IsAttack((int)c))
+        LogBlocked(battle, done, i, 3);
     else if ((unit->statusMask & UNIT_LOCKED_BREAK) && BattleCmd_IsBreak((int)c))
-        Dn(battle, done, i, 3);
-    else if (Bt(unit->statusMask, UNIT_LOCKED_GUARD) && BattleCmd_IsGuard((int)c))
-        Dn(battle, done, i, 3);
-    else if (Bt(unit->statusMask, UNIT_LOCKED_SKILL) && BattleCmd_IsSkill((int)c))
-        Dn(battle, done, i, 3);
-    else if (Bt(unit->ailmentFlags, AILMENT_PARALYSIS) && Lk(battle->side, i, battle->actionIdx))
-        Dn(battle, done, i, 4);
+        LogBlocked(battle, done, i, 3);
+    else if (HasBit(unit->statusMask, UNIT_LOCKED_GUARD) && BattleCmd_IsGuard((int)c))
+        LogBlocked(battle, done, i, 3);
+    else if (HasBit(unit->statusMask, UNIT_LOCKED_SKILL) && BattleCmd_IsSkill((int)c))
+        LogBlocked(battle, done, i, 3);
+    else if (HasBit(unit->ailmentFlags, AILMENT_PARALYSIS) && IsParalyzedAt(battle->side, i, battle->actionIdx))
+        LogBlocked(battle, done, i, 4);
 }
 
-FORCE_INLINE void UpdateChains(Battle *battle, int best)
+FORCE_INLINE void UpdateChains(Battle *battle, int winner)
 {
     battle->stateFlags &= ~BATTLE_STEP_RESOLVE;
-    int hit = 0;
+    int chained = 0;
     for (int i = 0; i < 2; i++) {
-        int o = i == 0;
-        if (best == i && !(battle->unitFlags[i] & UNIT_ACTION_NO_COUNTER)) {
-            int n = battle->side[i].chainCount % 6 + 1;
-            battle->side[i].chainPos = n;
-            int k = n - 1;
-            if (n == 1) {
-                SetT(battle, i, 1, n, -1);
-                hit = 1;
-                if (((ResolveActionBattleHudView *)battle->hud)->Ge(o).state != -1 &&
-                    ((ResolveActionBattleHudView *)battle->hud)->Ge(o).chain != -1)
-                    SetT(battle, o, 3, -1, -1);
-            } else if (n >= 2) {
+        int other = i == 0;
+        if (winner == i && !(battle->unitFlags[i] & UNIT_ACTION_NO_COUNTER)) {
+            int chain = battle->side[i].chainCount % 6 + 1;
+            battle->side[i].chainPos = chain;
+            int chainIndex = chain - 1;
+            if (chain == 1) {
+                RequestLog(battle, i, 1, chain, -1);
+                chained = 1;
+                if (((ResolveActionBattleHudView *)battle->hud)->Ge(other).state != -1 &&
+                    ((ResolveActionBattleHudView *)battle->hud)->Ge(other).chain != -1)
+                    RequestLog(battle, other, 3, -1, -1);
+            } else if (chain >= 2) {
                 battle->logRequests[i].kind = 2;
-                battle->logRequests[i].chain = n;
-                hit = 1;
-                battle->logRequests[i].chainIndex = k;
+                battle->logRequests[i].chain = chain;
+                chained = 1;
+                battle->logRequests[i].chainIndex = chainIndex;
             }
             battle->side[i].skillUsed[battle->actionIdx] = 1;
             battle->side[i].chainCount++;
         } else {
-            bool w = 0;
-            if (best == i)
+            bool used = 0;
+            if (winner == i)
                 if (battle->unitFlags[i] & UNIT_ACTION_NO_COUNTER)
-                    w = 1;
-            battle->side[i].skillUsed[battle->actionIdx] = w;
+                    used = 1;
+            battle->side[i].skillUsed[battle->actionIdx] = used;
             battle->side[i].chainPos = 0;
             battle->side[i].chainCount = 0;
         }
-        if (((Hv *)battle)->v[0xF8]->Gw(i) == -1) {
+        if (((Hv *)battle)->v[0xF8]->LogStateAt(i) == -1) {
             if ((battle->unitFlags[i] & UNIT_ACTION_NONE) &&
                 BattleCmd_IsSkill((battle->side[i].cmd[battle->actionIdx]))) {
-                St(battle, i, 0);
-                Se(0x72);
+                SetTurnLog(battle, i, 0);
+                PlayCommonSe(0x72);
             }
             if (!battle->side[i].cmd[battle->actionIdx])
-                St(battle, i, 1);
+                SetTurnLog(battle, i, 1);
         }
     }
-    if (!hit)
+    if (!chained)
         for (int i = 0; i < 2; i++) {
             if (((ResolveActionBattleHudView *)battle->hud)->Ge(i).state != -1 &&
                 ((ResolveActionBattleHudView *)battle->hud)->Ge(i).chain != -1) {
-                if ((battle->side[0].action == 8 && battle->side[1].action != 0) || (best >= 3 && best < 7))
+                if ((battle->side[0].action == 8 && battle->side[1].action != 0) || (winner >= 3 && winner < 7))
                     ((ResolveActionBattleHudView *)battle->hud)->Hit(i);
                 else
-                    SetT(battle, i, 3, -1, -1);
+                    RequestLog(battle, i, 3, -1, -1);
             }
         }
-    StoreTurnResults(battle, best);
-    battle->actions[battle->actionIdx] = best;
+    StoreTurnResults(battle, winner);
+    battle->actions[battle->actionIdx] = winner;
     battle->stateFlags |= BATTLE_STEP_UNIT_ACTIONS;
     Battle_StartActions(battle);
     battle->judgeResult = -1;
@@ -926,13 +926,13 @@ static inline void ResetTurn(Battle *battle)
 
 static inline void LetFoeActFirst(Battle *battle, int (&ids)[2])
 {
-    BattleUnit_StartAction(Gr(battle->unitArray.u, 1), 0);
-    BattleUnit_UpdateScript(Gr(battle->unitArray.u, 1));
-    BattleUnit_Update(Gr(battle->unitArray.u, 1));
+    BattleUnit_StartAction(RawUnit(battle->unitArray.u, 1), 0);
+    BattleUnit_UpdateScript(RawUnit(battle->unitArray.u, 1));
+    BattleUnit_Update(RawUnit(battle->unitArray.u, 1));
     if (ids[0] == 8)
-        BattleUnit_StartAction(Gr(battle->unitArray.u, 0), 8);
+        BattleUnit_StartAction(RawUnit(battle->unitArray.u, 0), 8);
     else {
-        BattleUnit_StartAction(Gr(battle->unitArray.u, 0), 0);
+        BattleUnit_StartAction(RawUnit(battle->unitArray.u, 0), 0);
         battle->unitFlags[0] |= UNIT_ACTION_WAITS_FOR_FOE;
     }
 }
@@ -971,22 +971,22 @@ FORCE_INLINE unsigned char FindBlockedCmds(Battle *battle, bool (&done)[2], unsi
 
 void Battle_ResolveAction(Battle *battle)
 {
-    bool b4 = (battle->timeFlags & BATTLE_TURN_SHOWN) != 0,
-         b8 = (battle->timeFlags & BATTLE_FOE_ARCHER_USED_HOUGU) != 0,
-         b10 = (battle->timeFlags & BATTLE_FOE_CHARGE_BROKEN) != 0,
-         b20 = (battle->timeFlags & BATTLE_FOE_HOUGU_COUNTED) != 0;
+    bool turnShown = (battle->timeFlags & BATTLE_TURN_SHOWN) != 0,
+         archerUsedHougu = (battle->timeFlags & BATTLE_FOE_ARCHER_USED_HOUGU) != 0,
+         chargeBroken = (battle->timeFlags & BATTLE_FOE_CHARGE_BROKEN) != 0,
+         houguCounted = (battle->timeFlags & BATTLE_FOE_HOUGU_COUNTED) != 0;
     battle->timeFlags = 0;
-    if (b8)
+    if (archerUsedHougu)
         battle->timeFlags |= BATTLE_FOE_ARCHER_USED_HOUGU;
-    if (b10)
+    if (chargeBroken)
         battle->timeFlags |= BATTLE_FOE_CHARGE_BROKEN;
-    if (b20)
+    if (houguCounted)
         battle->timeFlags |= BATTLE_FOE_HOUGU_COUNTED;
     battle->extraAttacker = -1;
-    int best = -1;
-    if (battle->actionIdx == 0 && Gr(battle->unitArray.u, 0))
-        GameCamera_StartKeyShot((GameCameraView *)g_Camera, Gr(battle->unitArray.u, 0)->kind);
-    if (!b4) {
+    int actionResult = -1;
+    if (battle->actionIdx == 0 && RawUnit(battle->unitArray.u, 0))
+        GameCamera_StartKeyShot((GameCameraView *)g_Camera, RawUnit(battle->unitArray.u, 0)->kind);
+    if (!turnShown) {
         if (battle->actionIdx == 0)
             ((ResolveActionBattleHudView *)battle->hud)->One(1, 0, 0);
         else
@@ -998,102 +998,102 @@ void Battle_ResolveAction(Battle *battle)
     any = FindBlockedCmds(battle, done, any);
     if (any) {
         if (done[0] && done[1]) {
-            best = 2;
+            actionResult = 2;
             battle->unitFlags[0] |= UNIT_ACTION_NONE;
             battle->unitFlags[1] |= UNIT_ACTION_NONE;
         } else
             for (int i = 0; i < 2; i++) {
-                int o = i == 0;
+                int other = i == 0;
                 if (!done[i]) {
                     int id;
                     if (i == 0 && (battle->winFlags & BATTLE_PLAYER_WINS_NEXT)) {
                         Battle_SelectUnitAction(battle, 0, 0, 0);
-                        best = 0;
+                        actionResult = 0;
                         id = battle->side[i].action;
                     } else if (i == 1 && (battle->winFlags & BATTLE_FOE_WINS_NEXT)) {
                         Battle_SelectUnitAction(battle, 1, 0, 0);
-                        best = 1;
+                        actionResult = 1;
                         id = battle->side[i].action;
                     } else {
-                        void *cs[2];
-                        cs[i] = (void *)battle->side[i].cmd[battle->actionIdx];
-                        cs[o] = 0;
-                        unsigned char t = 0;
-                        int r = Battle_JudgeSkills(battle, (int *)cs, battle->actionIdx - 1, &t);
-                        if (r == -1)
-                            r = Battle_JudgeCmds(battle, (int *)cs);
-                        if (r != -1) {
+                        void *cmds[2];
+                        cmds[i] = (void *)battle->side[i].cmd[battle->actionIdx];
+                        cmds[other] = 0;
+                        unsigned char clash = 0;
+                        int result = Battle_JudgeSkills(battle, (int *)cmds, battle->actionIdx - 1, &clash);
+                        if (result == -1)
+                            result = Battle_JudgeCmds(battle, (int *)cmds);
+                        if (result != -1) {
                             Battle_SelectUnitAction(battle, i, 0, 1);
-                            best = r;
+                            actionResult = result;
                             id = battle->side[i].action;
                         } else {
-                            best = -1;
+                            actionResult = -1;
                             Miss(battle);
                             id = battle->side[i].action;
                         }
                     }
                     if (id == 8) {
-                        battle->unitFlags[o] |= UNIT_ACTION_IDLES;
+                        battle->unitFlags[other] |= UNIT_ACTION_IDLES;
                         Draw(battle);
                     }
                 }
             }
     } else if ((battle->winFlags & BATTLE_PLAYER_WINS_NEXT) || (battle->winFlags & BATTLE_FOE_WINS_NEXT)) {
-        int w = 1;
+        int winnerSide = 1;
         if (battle->winFlags & BATTLE_PLAYER_WINS_NEXT)
-            w = 0;
+            winnerSide = 0;
         {
-            int z = 0;
-            Battle_SelectUnitAction(battle, w, z, 0);
+            int chain = 0;
+            Battle_SelectUnitAction(battle, winnerSide, chain, 0);
         }
-        best = w != 0;
+        actionResult = winnerSide != 0;
     } else {
-        unsigned char q = 0;
+        unsigned char failsNext = 0;
         if ((battle->winFlags & BATTLE_PLAYER_FAILS_NEXT) || (battle->winFlags & BATTLE_FOE_FAILS_NEXT))
-            q = 1;
+            failsNext = 1;
         else
             Battle_SetChain(battle, 0);
         int ids[2];
         ids[1] = ids[0] = -1;
-        unsigned char ok = 1;
+        unsigned char bothUp = 1;
         for (int i = 0; i < 2; i++) {
-            int r = Battle_GetChain(battle);
+            int result = Battle_GetChain(battle);
             BattleUnit *unit = battle->unitArray.At(i);
-            if (q) {
+            if (failsNext) {
                 battle->chain = 0;
-                r = battle->chain;
+                result = battle->chain;
                 int x = -1;
                 if (unit)
                     x = unit->state;
                 if (x != 4 && x != 0xC && x != 0xD)
-                    r = 1;
+                    result = 1;
             }
             ids[i] = battle->side[i].action =
-                Battle_GetUnitActionForCmd(battle, i, (battle->side[i].cmd[battle->actionIdx]), r);
+                Battle_GetUnitActionForCmd(battle, i, (battle->side[i].cmd[battle->actionIdx]), result);
             if (!Battle_IsUnitUp(battle, i, battle->actionIdx)) {
                 battle->unitFlags[i] |= UNIT_ACTION_NONE;
-                if (ok)
-                    ok = 0;
+                if (bothUp)
+                    bothUp = 0;
             }
         }
-        int r = battle->judgeResult;
-        if (ok) {
-            if (r == -1) {
-                void *cs[2];
-                cs[0] = (void *)battle->side[0].cmd[battle->actionIdx];
-                cs[1] = (void *)battle->side[1].cmd[battle->actionIdx];
-                unsigned char t = 0;
-                r = Battle_JudgeSkills(battle, (int *)cs, battle->actionIdx - 1, &t);
-                if (r == -1)
-                    r = Battle_JudgeCmds(battle, (int *)cs);
+        int result = battle->judgeResult;
+        if (bothUp) {
+            if (result == -1) {
+                void *cmds[2];
+                cmds[0] = (void *)battle->side[0].cmd[battle->actionIdx];
+                cmds[1] = (void *)battle->side[1].cmd[battle->actionIdx];
+                unsigned char clash = 0;
+                result = Battle_JudgeSkills(battle, (int *)cmds, battle->actionIdx - 1, &clash);
+                if (result == -1)
+                    result = Battle_JudgeCmds(battle, (int *)cmds);
             }
         } else
-            r = (battle->unitFlags[0] & UNIT_ACTION_NONE) != 0;
-        int same = 0;
-        best = r;
-        if (r == -1)
+            result = (battle->unitFlags[0] & UNIT_ACTION_NONE) != 0;
+        int even = 0;
+        actionResult = result;
+        if (result == -1)
             Miss(battle);
-        else if (r == 2) {
+        else if (result == 2) {
             if (ids[0] == 8 && ids[1] == 8) {
                 for (int j = 0; j < 2; j++) {
                     battle->helpKinds[j] = 0xF;
@@ -1108,103 +1108,103 @@ void Battle_ResolveAction(Battle *battle)
             } else {
                 Rng g;
                 int roll = g.Next() % 100 + 1;
-                int th = 0x32;
+                int evenChance = 0x32;
                 if (BattleAction_IsBreak(ids[0]) && BattleAction_IsBreak(ids[1]))
-                    th = 0x14;
+                    evenChance = 0x14;
                 else if (BattleAction_IsGuard(ids[0]) && BattleAction_IsGuard(ids[1]))
-                    th = 0x21;
-                if (th >= roll)
-                    same = 1;
-                SetEvenOutcome(battle, same);
+                    evenChance = 0x21;
+                if (evenChance >= roll)
+                    even = 1;
+                SetEvenOutcome(battle, even);
             }
-        } else if (r == 3) {
+        } else if (result == 3) {
             {
-                BattleUnitArray &l = battle->unitArray;
-                l.u[0]->condFlags |= UNIT_COND_ACTION_LANDS;
+                BattleUnitArray &units = battle->unitArray;
+                units.u[0]->condFlags |= UNIT_COND_ACTION_LANDS;
             }
-            BattleUnit_StartAction(Gr(battle->unitArray.u, 0), 0);
-            BattleUnit_UpdateScript(Gr(battle->unitArray.u, 0));
-            BattleUnit_Update(Gr(battle->unitArray.u, 0));
+            BattleUnit_StartAction(RawUnit(battle->unitArray.u, 0), 0);
+            BattleUnit_UpdateScript(RawUnit(battle->unitArray.u, 0));
+            BattleUnit_Update(RawUnit(battle->unitArray.u, 0));
             if (ids[1] == 8)
-                BattleUnit_StartAction(Gr(battle->unitArray.u, 1), 8);
+                BattleUnit_StartAction(RawUnit(battle->unitArray.u, 1), 8);
             else {
-                BattleUnit_StartAction(Gr(battle->unitArray.u, 1), 0);
+                BattleUnit_StartAction(RawUnit(battle->unitArray.u, 1), 0);
                 battle->unitFlags[1] |= UNIT_ACTION_WAITS_FOR_FOE;
             }
-        } else if (r == 5) {
+        } else if (result == 5) {
             {
-                BattleUnitArray &l = battle->unitArray;
-                l.u[0]->condFlags |= UNIT_COND_ACTION_LANDS;
+                BattleUnitArray &units = battle->unitArray;
+                units.u[0]->condFlags |= UNIT_COND_ACTION_LANDS;
             }
-            BattleUnit_StartAction(Gr(battle->unitArray.u, 0), 0);
-            BattleUnit_UpdateScript(Gr(battle->unitArray.u, 0));
-            BattleUnit_Update(Gr(battle->unitArray.u, 0));
+            BattleUnit_StartAction(RawUnit(battle->unitArray.u, 0), 0);
+            BattleUnit_UpdateScript(RawUnit(battle->unitArray.u, 0));
+            BattleUnit_Update(RawUnit(battle->unitArray.u, 0));
             if (ids[1] != 8) {
-                BattleUnit_StartAction(Gr(battle->unitArray.u, 1), 0);
+                BattleUnit_StartAction(RawUnit(battle->unitArray.u, 1), 0);
                 battle->unitFlags[1] |= UNIT_ACTION_NONE;
                 battle->unitFlags[1] |= UNIT_ACTION_DONE;
             }
-        } else if (r == 4) {
+        } else if (result == 4) {
             {
-                BattleUnitArray &l = battle->unitArray;
-                l.u[1]->condFlags |= UNIT_COND_ACTION_LANDS;
+                BattleUnitArray &units = battle->unitArray;
+                units.u[1]->condFlags |= UNIT_COND_ACTION_LANDS;
             }
             LetFoeActFirst(battle, ids);
-        } else if (r == 6) {
+        } else if (result == 6) {
             {
-                BattleUnitArray &l = battle->unitArray;
-                l.u[1]->condFlags |= UNIT_COND_ACTION_LANDS;
+                BattleUnitArray &units = battle->unitArray;
+                units.u[1]->condFlags |= UNIT_COND_ACTION_LANDS;
             }
-            BattleUnit_StartAction(Gr(battle->unitArray.u, 1), 0);
-            BattleUnit_UpdateScript(Gr(battle->unitArray.u, 1));
-            BattleUnit_Update(Gr(battle->unitArray.u, 1));
+            BattleUnit_StartAction(RawUnit(battle->unitArray.u, 1), 0);
+            BattleUnit_UpdateScript(RawUnit(battle->unitArray.u, 1));
+            BattleUnit_Update(RawUnit(battle->unitArray.u, 1));
             if (ids[0] != 8) {
-                BattleUnit_StartAction(Gr(battle->unitArray.u, 0), 0);
+                BattleUnit_StartAction(RawUnit(battle->unitArray.u, 0), 0);
                 battle->unitFlags[0] |= UNIT_ACTION_NONE;
                 battle->unitFlags[0] |= UNIT_ACTION_DONE;
             }
-        } else if (r == 7) {
+        } else if (result == 7) {
             battle->unitFlags[0] |= UNIT_ACTION_DELAYED;
             {
-                BattleUnitArray &l = battle->unitArray;
-                l.u[1]->condFlags |= UNIT_COND_ACTION_LANDS;
+                BattleUnitArray &units = battle->unitArray;
+                units.u[1]->condFlags |= UNIT_COND_ACTION_LANDS;
             }
             battle->helpKinds[0] = Battle_GetActionTime(
-                battle->side[1].action, (const unsigned int *)(Gr(battle->unitArray.u, 1)->actionTimes));
-        } else if (r == 8) {
+                battle->side[1].action, (const unsigned int *)(RawUnit(battle->unitArray.u, 1)->actionTimes));
+        } else if (result == 8) {
             battle->unitFlags[1] |= UNIT_ACTION_DELAYED;
             {
-                BattleUnitArray &l = battle->unitArray;
-                l.u[0]->condFlags |= UNIT_COND_ACTION_LANDS;
+                BattleUnitArray &units = battle->unitArray;
+                units.u[0]->condFlags |= UNIT_COND_ACTION_LANDS;
             }
             battle->helpKinds[1] = Battle_GetActionTime(
-                battle->side[0].action, (const unsigned int *)(Gr(battle->unitArray.u, 0)->actionTimes));
-        } else if (r == 9) {
+                battle->side[0].action, (const unsigned int *)(RawUnit(battle->unitArray.u, 0)->actionTimes));
+        } else if (result == 9) {
             battle->unitFlags[0] |= UNIT_ACTION_DELAYED;
             {
-                BattleUnitArray &l = battle->unitArray;
-                l.u[1]->condFlags |= UNIT_COND_ACTION_LANDS;
+                BattleUnitArray &units = battle->unitArray;
+                units.u[1]->condFlags |= UNIT_COND_ACTION_LANDS;
             }
             battle->helpKinds[0] = 0x270F;
-        } else if (r == 10) {
+        } else if (result == 10) {
             battle->unitFlags[1] |= UNIT_ACTION_DELAYED;
             {
-                BattleUnitArray &l = battle->unitArray;
-                l.u[0]->condFlags |= UNIT_COND_ACTION_LANDS;
+                BattleUnitArray &units = battle->unitArray;
+                units.u[0]->condFlags |= UNIT_COND_ACTION_LANDS;
             }
             battle->helpKinds[1] = 0x270F;
-        } else if (r == 11) {
+        } else if (result == 11) {
             battle->unitFlags[0] |= UNIT_ACTION_DELAYED;
             {
-                BattleUnitArray &l = battle->unitArray;
-                l.u[1]->condFlags |= UNIT_COND_ACTION_LANDS;
+                BattleUnitArray &units = battle->unitArray;
+                units.u[1]->condFlags |= UNIT_COND_ACTION_LANDS;
             }
             battle->helpKinds[0] = 0x270F;
-        } else if (r == 12) {
+        } else if (result == 12) {
             battle->unitFlags[1] |= UNIT_ACTION_DELAYED;
             {
-                BattleUnitArray &l = battle->unitArray;
-                l.u[0]->condFlags |= UNIT_COND_ACTION_LANDS;
+                BattleUnitArray &units = battle->unitArray;
+                units.u[0]->condFlags |= UNIT_COND_ACTION_LANDS;
             }
             battle->helpKinds[1] = 0x270F;
         } else
@@ -1219,18 +1219,18 @@ void Battle_ResolveAction(Battle *battle)
                     battle->unitFlags[i] |= UNIT_ACTION_NONE;
                     continue;
                 }
-                int o = i == 0;
-                if (ok) {
-                    if (ids[i] == 8 || ids[o] == 8) {
-                        if (ids[i] == 8 && i == r) {
-                            if ((battle->unitFlags[o] & UNIT_ACTION_NONE) || ids[o] == -1 ||
-                                BattleAction_IsSkill(ids[o]) || ids[o] == 0x1F || ids[o] == 0x20)
+                int other = i == 0;
+                if (bothUp) {
+                    if (ids[i] == 8 || ids[other] == 8) {
+                        if (ids[i] == 8 && i == result) {
+                            if ((battle->unitFlags[other] & UNIT_ACTION_NONE) || ids[other] == -1 ||
+                                BattleAction_IsSkill(ids[other]) || ids[other] == 0x1F || ids[other] == 0x20)
                                 Draw(battle);
                             else {
                                 battle->unitFlags[i] |= UNIT_ACTION_GUARDS;
-                                battle->helpKinds[i] = PI(battle, battle->unitArray, o) + 9;
+                                battle->helpKinds[i] = TimeOfAction(battle, battle->unitArray, other) + 9;
                             }
-                        } else if (ids[o] == 8 && i != r) {
+                        } else if (ids[other] == 8 && i != result) {
                             {
                                 BattleUnit *unit = battle->unitArray.At(i);
                                 unit->condFlags |= UNIT_COND_ACTION_LANDS;
@@ -1240,141 +1240,142 @@ void Battle_ResolveAction(Battle *battle)
                                 unit->condFlags |= UNIT_COND_FOE_GUARDS;
                             }
                         }
-                    } else if (r == 0 || r == 1) {
-                        if (i != r) {
-                            int a = PI(battle, battle->unitArray, i), b = PI(battle, battle->unitArray, o);
+                    } else if (result == 0 || result == 1) {
+                        if (i != result) {
+                            int a = TimeOfAction(battle, battle->unitArray, i),
+                                b = TimeOfAction(battle, battle->unitArray, other);
                             int x = 0;
                             if (b >= a)
                                 x = (int)((b + b - a) * 0.5f);
                             battle->helpKinds[i] = x;
                         }
                     }
-                } else if (ids[i] == -1 || ids[o] == -1) {
-                    if (ids[i] == 8 && ids[o] == -1)
+                } else if (ids[i] == -1 || ids[other] == -1) {
+                    if (ids[i] == 8 && ids[other] == -1)
                         Draw(battle);
                     else if (ids[i] == -1) {
                         battle->unitFlags[i] |= UNIT_ACTION_NONE;
                         battle->unitFlags[i] |= UNIT_ACTION_DONE;
                     }
                 }
-                int w = 0;
-                if (i == r)
-                    w = 1;
-                if (w) {
+                int winnerSide = 0;
+                if (i == result)
+                    winnerSide = 1;
+                if (winnerSide) {
                     BattleUnit *unit = battle->unitArray.At(i);
                     unit->condFlags |= UNIT_COND_ACTION_LANDS;
                 }
             }
-        if (q)
+        if (failsNext)
             Battle_SetChain(battle, 0);
     }
-    UpdateChains(battle, best);
+    UpdateChains(battle, actionResult);
 }
 
-inline bool Fl(BattleUnit *unit, int m)
+inline bool HasCondFlag(BattleUnit *unit, int m)
 {
     return (unit->condFlags & m) != 0;
 }
 
-int Battle_StartUnitAction(Battle *view, int idx, int arg)
+int Battle_StartUnitAction(Battle *battle, int side, int keepGuard)
 {
-    BattleUnit *unit = At(view->units, idx);
-    int res = 0;
+    BattleUnit *unit = At(battle->units, side);
+    int result = 0;
     BattleUnit *target;
-    view->skillSide = -1;
-    view->f458 = 0;
-    if (BattleAction_IsSkill(view->side[idx].action) || view->side[idx].action == 0x1F) {
-        view->side[idx].chainPos = 0;
-        view->side[idx].chainCount = 0;
-        Battle_SetChain(view, 0);
-        int r;
-        if (view->side[idx].action == 0x1F) {
-            r = Chara_GetSkill(unit->actor, 10, 1, 0);
-            if (idx == 0)
+    battle->skillSide = -1;
+    battle->f458 = 0;
+    if (BattleAction_IsSkill(battle->side[side].action) || battle->side[side].action == 0x1F) {
+        battle->side[side].chainPos = 0;
+        battle->side[side].chainCount = 0;
+        Battle_SetChain(battle, 0);
+        int skill;
+        if (battle->side[side].action == 0x1F) {
+            skill = Chara_GetSkill(unit->actor, 10, 1, 0);
+            if (side == 0)
                 Var_AddClamp(VAR_HOUGU_USED, 1, 0, 0x98967F);
-            view->f458 = 1;
+            battle->f458 = 1;
         } else {
-            int kd = BattleAction_GetSkillSlot(view->side[idx].action);
-            r = Chara_GetSkill(unit->actor, kd, 1, 0);
-            if (idx == 0)
+            int skillSlot = BattleAction_GetSkillSlot(battle->side[side].action);
+            skill = Chara_GetSkill(unit->actor, skillSlot, 1, 0);
+            if (side == 0)
                 Var_AddClamp(VAR_SKILLS_USED, 1, 0, 0x98967F);
         }
-        Battle_StartSkill(g_Battle, idx, r);
-        view->unitFlags[idx] |= UNIT_ACTION_STARTED;
-        if (!Battle_IsSkillClashFor(idx, 1)) {
-            char *t = ChaData_Text0(r);
-            bool diff = strcmp(t, ChaData_Text1(r)) != 0;
-            BattleHud_SetHelpText(view->hud, (const char *)(int)ChaData_Text1(r), (void *)diff);
+        Battle_StartSkill(g_Battle, side, skill);
+        battle->unitFlags[side] |= UNIT_ACTION_STARTED;
+        if (!Battle_IsSkillClashFor(side, 1)) {
+            char *text = ChaData_Text0(skill);
+            bool differs = strcmp(text, ChaData_Text1(skill)) != 0;
+            BattleHud_SetHelpText(battle->hud, (const char *)(int)ChaData_Text1(skill), (void *)differs);
         }
-        view->side[idx].skillUsed[view->actionIdx] = 1;
-        view->skillSide = idx;
+        battle->side[side].skillUsed[battle->actionIdx] = 1;
+        battle->skillSide = side;
     } else {
-        int fl = view->unitFlags[idx];
+        int flags = battle->unitFlags[side];
         int cmd;
-        int w = fl & UNIT_ACTION_GUARDS;
-        bool go = false;
-        if (w)
-            go = true;
-        else if (view->helpKinds[idx] == 0)
-            go = true;
-        if (go) {
-            bool x;
-            if (Fl(unit, 0x10) && !(fl & UNIT_ACTION_EVEN))
-                x = true;
+        int guards = flags & UNIT_ACTION_GUARDS;
+        bool ready = false;
+        if (guards)
+            ready = true;
+        else if (battle->helpKinds[side] == 0)
+            ready = true;
+        if (ready) {
+            bool lands;
+            if (HasCondFlag(unit, 0x10) && !(flags & UNIT_ACTION_EVEN))
+                lands = true;
             else
-                x = false;
-            bool y = true;
-            if (arg != 0)
-                y = w == 0;
-            cmd = view->side[idx].action;
-            if (x && y && cmd == 8) {
-                int e = idx == 0;
-                int action = view->side[e].action;
-                target = At(view->units, e);
+                lands = false;
+            bool canGuard = true;
+            if (keepGuard != 0)
+                canGuard = guards == 0;
+            cmd = battle->side[side].action;
+            if (lands && canGuard && cmd == 8) {
+                int other = side == 0;
+                int action = battle->side[other].action;
+                target = At(battle->units, other);
                 int actionTime = Battle_GetActionTime(action, (const unsigned int *)target->actionTimes);
-                switch ((view->side[idx].chainPos - 1) % 3) {
+                switch ((battle->side[side].chainPos - 1) % 3) {
                 case 1:
-                    view->unitFlags[idx] |= UNIT_ACTION_GUARDS;
-                    view->helpKinds[idx] = actionTime + 9;
+                    battle->unitFlags[side] |= UNIT_ACTION_GUARDS;
+                    battle->helpKinds[side] = actionTime + 9;
                     break;
                 case 2:
-                    view->unitFlags[idx] |= UNIT_ACTION_GUARDS;
-                    view->helpKinds[idx] = actionTime + 9;
+                    battle->unitFlags[side] |= UNIT_ACTION_GUARDS;
+                    battle->helpKinds[side] = actionTime + 9;
                     break;
                 }
-                cmd = view->side[idx].action;
-                view->side[idx].action = cmd;
+                cmd = battle->side[side].action;
+                battle->side[side].action = cmd;
             }
-            res = Battle_SetUnitAction(view, idx, view->side[idx].action, 1, x, y);
+            result = Battle_SetUnitAction(battle, side, battle->side[side].action, 1, lands, canGuard);
         }
     }
-    BattleHud *battleHud = view->hud;
+    BattleHud *battleHud = battle->hud;
     if (battleHud && battleHud->helpFrame < 0) {
-        int who = -1;
+        int helpSide = -1;
         int part = -1;
-        int on = 0;
-        if (view->f458) {
-            who = view->GetSkillSide();
+        int isHougu = 0;
+        if (battle->f458) {
+            helpSide = battle->GetSkillSide();
             part = 0x1F400C9;
-            on = 1;
+            isHougu = 1;
         } else {
-            who = view->GetSkillSide();
+            helpSide = battle->GetSkillSide();
             part = 0x1F400C8;
         }
-        if (who != -1 && part != -1) {
-            HudHelp_Set((HudHelp *)&battleHud->helpFrame, on != 0, who, part);
-            if (who == 0) {
-                Layout_ShowPartNamed((Layout *)&view->hud->helpLayout.mob, s_skl_name_pc, 1);
-                Layout_ShowPartNamed((Layout *)&view->hud->helpLayout.mob, s_skl_name_enm, 0);
-                Layout_SetPartNamed((Layout *)&view->hud->helpLayout.mob, s_skl_name_pc, view->hud->helpPart);
-            } else if (who == 1) {
-                Layout_ShowPartNamed((Layout *)&view->hud->helpLayout.mob, s_skl_name_enm, 1);
-                Layout_ShowPartNamed((Layout *)&view->hud->helpLayout.mob, s_skl_name_pc, 0);
-                Layout_SetPartNamed((Layout *)&view->hud->helpLayout.mob, s_skl_name_enm, view->hud->helpPart);
+        if (helpSide != -1 && part != -1) {
+            HudHelp_Set((HudHelp *)&battleHud->helpFrame, isHougu != 0, helpSide, part);
+            if (helpSide == 0) {
+                Layout_ShowPartNamed((Layout *)&battle->hud->helpLayout.mob, s_skl_name_pc, 1);
+                Layout_ShowPartNamed((Layout *)&battle->hud->helpLayout.mob, s_skl_name_enm, 0);
+                Layout_SetPartNamed((Layout *)&battle->hud->helpLayout.mob, s_skl_name_pc, battle->hud->helpPart);
+            } else if (helpSide == 1) {
+                Layout_ShowPartNamed((Layout *)&battle->hud->helpLayout.mob, s_skl_name_enm, 1);
+                Layout_ShowPartNamed((Layout *)&battle->hud->helpLayout.mob, s_skl_name_pc, 0);
+                Layout_SetPartNamed((Layout *)&battle->hud->helpLayout.mob, s_skl_name_enm, battle->hud->helpPart);
             }
         }
     }
-    return res;
+    return result;
 }
 
 struct Ar {
@@ -1449,16 +1450,16 @@ static inline void StartCounterAction(Battle *battle, int i)
         battle->side[i].skillUsed[battle->actionIdx] = 1;
 }
 
-static inline void StartOrFinishAction(Battle *battle, int i, int fl, BattleUnit *unit)
+static inline void StartOrFinishAction(Battle *battle, int i, int flags, BattleUnit *unit)
 {
-    int e2;
-    int e1 = fl & UNIT_ACTION_STARTED;
-    if (!e1 && (e2 = fl & UNIT_ACTION_NONE, !e2) && battle->helpKinds[i] <= 0) {
+    int none;
+    int started = flags & UNIT_ACTION_STARTED;
+    if (!started && (none = flags & UNIT_ACTION_NONE, !none) && battle->helpKinds[i] <= 0) {
         if (Battle_StartUnitAction(battle, i, 0)) {
             int hitKind = BattleCmd_GetHitKind(battle->side[i].cmd[battle->actionIdx]);
             Battle_PrepareUnitHit(battle, i, hitKind, battle->side[i].chainPos);
         }
-    } else if ((fl & UNIT_ACTION_NONE) || (fl & UNIT_ACTION_STARTED)) {
+    } else if ((flags & UNIT_ACTION_NONE) || (flags & UNIT_ACTION_STARTED)) {
         if (BattleUnit_IsActionDone(unit))
             battle->unitFlags[i] |= UNIT_ACTION_DONE;
     }
@@ -1697,13 +1698,13 @@ void Battle_StartSupportAction(Battle *battle)
     }
 }
 
-inline int Cc(BattleHud *battleHud, int i)
+inline int LogStateOf(BattleHud *battleHud, int i)
 {
     HudSlot *hudSlot = battleHud->logSlots;
     return hudSlot[i].state;
 }
 
-inline int C0(BattleHud *battleHud, int i)
+inline int LogChainOf(BattleHud *battleHud, int i)
 {
     HudSlot *hudSlot = battleHud->logSlots;
     return hudSlot[i].chain;
@@ -1774,7 +1775,7 @@ int Battle_NextAction(Battle *battle)
     if (next) {
         for (int i = 0; i < 2; i++) {
             BattleHud *battleHud = battle->hud;
-            if (Cc(battle->hud, i) != -1 && C0(battle->hud, i) != -1) {
+            if (LogStateOf(battle->hud, i) != -1 && LogChainOf(battle->hud, i) != -1) {
                 battleHud->logSlots[i].kind = -1;
                 battleHud->logSlots[i].time = 0;
                 battleHud->logSlots[i].state = 2;
@@ -1832,20 +1833,20 @@ struct R {
     R() {}
 };
 
-inline void Rd(const BattleUnit *self, R *a)
+inline void ReadSkillHit(const BattleUnit *unit, R *hit)
 {
-    a->frame = self->skillHitFrame;
-    a->source = (BattleUnit *)self->skillHitSource;
-    a->sound = self->skillHitSound;
-    a->bone = self->skillHitBone;
-    a->effect = self->skillHitEffect;
-    a->addsEffect = self->skillHitAddsEffect;
-    a->action = self->skillHitAction;
-    a->v.x = self->skillHitPosition.x;
-    a->v.y = self->skillHitPosition.y;
-    a->v.z = self->skillHitPosition.z;
-    a->applies = self->skillHitApplies;
-    a->mode = self->skillHitMode;
+    hit->frame = unit->skillHitFrame;
+    hit->source = (BattleUnit *)unit->skillHitSource;
+    hit->sound = unit->skillHitSound;
+    hit->bone = unit->skillHitBone;
+    hit->effect = unit->skillHitEffect;
+    hit->addsEffect = unit->skillHitAddsEffect;
+    hit->action = unit->skillHitAction;
+    hit->v.x = unit->skillHitPosition.x;
+    hit->v.y = unit->skillHitPosition.y;
+    hit->v.z = unit->skillHitPosition.z;
+    hit->applies = unit->skillHitApplies;
+    hit->mode = unit->skillHitMode;
 }
 
 struct Rq {
@@ -1868,27 +1869,27 @@ inline bool Has(BattleUnit **u, int i)
     return r;
 }
 
-inline bool Bt(const int (*f)[3], int i, int n)
+inline bool HasBit(const int (*f)[3], int i, int n)
 {
     int w, k;
     Flag_Split(n, &w, &k);
     return (f[i][w] & (1 << k)) != 0;
 }
 
-inline bool Any(BattleUnit *unit)
+inline bool HasEffect18(BattleUnit *unit)
 {
-    int n = 0;
+    int count = 0;
     for (int i = 0; i < 7; i++)
-        if (Bt((const int (*)[3])unit->effects, i, 0x18))
-            n++;
-    return n > 0;
+        if (HasBit((const int (*)[3])unit->effects, i, 0x18))
+            count++;
+    return count > 0;
 }
 
 void Battle_ApplySkillHit(Battle *battle, BattleUnit *battleUnit)
 {
     BattleUnit *view = battleUnit;
     R r;
-    Rd(view, &r);
+    ReadSkillHit(view, &r);
     BattleUnit *unit = r.source;
     int id = unit->skill;
     Rq rq;
@@ -1960,7 +1961,7 @@ void Battle_ApplySkillHit(Battle *battle, BattleUnit *battleUnit)
             }
         }
         if (partner) {
-            if (Any(partner)) {
+            if (HasEffect18(partner)) {
                 rq.b.preview = 1;
                 rq.a.preview = 1;
             }
@@ -2033,19 +2034,19 @@ inline int Check(Battle *battle, int i)
     return r & 0xFF;
 }
 
-inline int Ck(Battle *battle, int i)
+inline int CanUseHougu(Battle *battle, int i)
 {
-    int z = 0;
+    int result = 0;
     if (battle->flags & BATTLE_AUTO) {
     } else {
-        int r;
+        int canUse;
         if (i == 0)
-            r = Battle_CanUseHougu(i);
+            canUse = Battle_CanUseHougu(i);
         else
-            r = Check(battle, i);
-        z = r;
+            canUse = Check(battle, i);
+        result = canUse;
     }
-    return z;
+    return result;
 }
 
 int Battle_CanUnitUseHougu(int index)
@@ -2053,7 +2054,7 @@ int Battle_CanUnitUseHougu(int index)
     Battle *battle = Battle_Get();
     if (!battle)
         return 0;
-    return Ck(battle, index);
+    return CanUseHougu(battle, index);
 }
 
 int Battle_IsHouguForeseen(void)
@@ -2238,12 +2239,12 @@ void Battle_StartPlayerHougu(Battle *battle)
     Battle_StartSkill(battle, 0, Chara_GetSkill(SideUnits(battle)[0]->actor, 0xA, 1, 0));
 }
 
-inline void Bar(BattleHud *battleHud, bool k, int i, int p)
+inline void SetHelpBar(BattleHud *battleHud, bool k, int i, int p)
 {
     HudHelp_Set((HudHelp *)&battleHud->helpFrame, k, i, p);
 }
 
-inline void Bar(BattleHud *battleHud, int i, int p)
+inline void SetHelpBar(BattleHud *battleHud, int i, int p)
 {
     HudHelp_Set((HudHelp *)&battleHud->helpFrame, 1, i, p);
 }
@@ -2358,11 +2359,11 @@ int Battle_SetUnitAction(Battle *battle, int i, int kind, bool effect, bool now,
     return r;
 }
 
-void Battle_SelectUnitAction(Battle *battle, int i, unsigned char c, unsigned char d)
+void Battle_SelectUnitAction(Battle *battle, int i, unsigned char foeActs, unsigned char resetsChain)
 {
-    int o = 0;
+    int other = 0;
     int turn, cmd;
-    if (d) {
+    if (resetsChain) {
         Battle_SetChain(battle, 0);
         turn = battle->side[i].chainCount;
         cmd = battle->side[i].cmd[battle->actionIdx];
@@ -2371,33 +2372,34 @@ void Battle_SelectUnitAction(Battle *battle, int i, unsigned char c, unsigned ch
         turn = battle->side[i].chainCount;
         cmd = battle->side[i].cmd[battle->actionIdx];
     }
-    o = i == 0;
+    other = i == 0;
     battle->side[i].action = Battle_GetUnitActionForCmd(battle, i, cmd, turn % 3);
     BattleUnit *unit = Battle_UnitAt(battle->units, i);
     if (unit)
         unit->condFlags |= UNIT_COND_ACTION_LANDS;
-    if (c) {
-        battle->side[o].action = Battle_GetUnitActionForCmd(battle, o, battle->side[o].cmd[battle->actionIdx], 0);
+    if (foeActs) {
+        battle->side[other].action =
+            Battle_GetUnitActionForCmd(battle, other, battle->side[other].cmd[battle->actionIdx], 0);
     } else {
-        int r = Battle_GetUnitActionForCmd(battle, o, battle->side[o].cmd[battle->actionIdx], 0);
+        int foeAction = Battle_GetUnitActionForCmd(battle, other, battle->side[other].cmd[battle->actionIdx], 0);
         if (battle->side[i].action == 8) {
-            if (r == 8) {
-                battle->unitFlags[o] |= UNIT_ACTION_NONE;
-                battle->unitFlags[o] |= UNIT_ACTION_DONE;
+            if (foeAction == 8) {
+                battle->unitFlags[other] |= UNIT_ACTION_NONE;
+                battle->unitFlags[other] |= UNIT_ACTION_DONE;
             } else {
-                battle->side[o].action = r;
-                BattleUnit *unit = Battle_UnitAt(battle->units, o);
+                battle->side[other].action = foeAction;
+                BattleUnit *unit = Battle_UnitAt(battle->units, other);
                 unit->condFlags |= UNIT_COND_ACTION_LANDS;
                 unit->condFlags |= UNIT_COND_FOE_GUARDS;
             }
         } else {
-            battle->unitFlags[o] |= UNIT_ACTION_NONE;
-            battle->unitFlags[o] |= UNIT_ACTION_DONE;
+            battle->unitFlags[other] |= UNIT_ACTION_NONE;
+            battle->unitFlags[other] |= UNIT_ACTION_DONE;
         }
     }
 }
 
-inline void Mul(Pos3W &o, const Pos3W &a, float k)
+inline void ScaleTo(Pos3W &o, const Pos3W &a, float k)
 {
     const Pos3W *result = &a;
     Pos3W r;
@@ -2443,32 +2445,32 @@ void Battle_OffsetSupportPos(Battle *battle, Pos3W *dir, Pos3W *pos, bool side, 
         if (side) {
             Pos3W s, q, n;
             Rot(q, *dir, 1.57079637f, n);
-            Mul(s, q, w);
+            ScaleTo(s, q, w);
             AddTo(*pos, s);
         } else {
             Pos3W s, q, n;
             Rot(q, *dir, -1.57079637f, n);
-            Mul(s, q, w);
+            ScaleTo(s, q, w);
             AddTo(*pos, s);
         }
         Normalize(n, *dir);
-        Mul(s, n, f);
+        ScaleTo(s, n, f);
         AddTo(*pos, s);
     } else {
         Pos3W s, n;
         if (side) {
             Pos3W s, q, n;
             Rot(q, *dir, 1.57079637f, n);
-            Mul(s, q, w);
+            ScaleTo(s, q, w);
             AddTo(*pos, s);
         } else {
             Pos3W s, q, n;
             Rot(q, *dir, -1.57079637f, n);
-            Mul(s, q, w);
+            ScaleTo(s, q, w);
             AddTo(*pos, s);
         }
         Normalize(n, *dir);
-        Mul(s, n, f);
+        ScaleTo(s, n, f);
         AddTo(*pos, s);
     }
 }
@@ -2575,12 +2577,12 @@ bool Battle_CanUseHougu(int i)
     return r;
 }
 
-inline bool Any(const int *u, int f)
+inline bool HasEffect18(const int *u, int f)
 {
     const int (*p)[3] = (const int (*)[3])u;
     int n = 0;
     for (int i = 0; i < 7; i++)
-        if (Bt(p, i, f))
+        if (HasBit(p, i, f))
             n++;
     return n > 0;
 }
@@ -2592,125 +2594,117 @@ static inline void FailSkill(Battle *battle, int i, unsigned char *usable)
 }
 
 #define CHOSEN_SKILL(skill)                                                                                            \
-    if (m == 0x1F) {                                                                                                   \
+    if (action == 0x1F) {                                                                                              \
         unit = Battle_UnitAt(battle->units, i);                                                                        \
-        skill = Chara_GetSkill(unit->actor, 0xA, f, 0);                                                                \
+        skill = Chara_GetSkill(unit->actor, 0xA, enhanced, 0);                                                         \
     } else {                                                                                                           \
-        int skillSlot = BattleAction_GetSkillSlot(m);                                                                  \
+        int skillSlot = BattleAction_GetSkillSlot(action);                                                             \
         unit = Battle_UnitAt(battle->units, i);                                                                        \
-        skill = Chara_GetSkill(unit->actor, skillSlot, f, 0);                                                          \
+        skill = Chara_GetSkill(unit->actor, skillSlot, enhanced, 0);                                                   \
     }
 
-#define CHOSEN_SKILL(skill)                                                                                            \
-    if (m == 0x1F) {                                                                                                   \
-        unit = Battle_UnitAt(battle->units, i);                                                                        \
-        skill = Chara_GetSkill(unit->actor, 0xA, f, 0);                                                                \
-    } else {                                                                                                           \
-        int skillSlot = BattleAction_GetSkillSlot(m);                                                                  \
-        unit = Battle_UnitAt(battle->units, i);                                                                        \
-        skill = Chara_GetSkill(unit->actor, skillSlot, f, 0);                                                          \
-    }
-
-int Battle_JudgeSkills(Battle *battle, int *act, int slot, unsigned char *out)
+int Battle_JudgeSkills(Battle *battle, int *cmds, int slot, unsigned char *out)
 {
-    int res = -1;
-    if (BattleCmd_IsSkill(act[0]) && BattleCmd_IsSkill(act[1])) {
-        unsigned char ok[2];
-        int sk[2];
-        float pw[2];
+    int result = -1;
+    if (BattleCmd_IsSkill(cmds[0]) && BattleCmd_IsSkill(cmds[1])) {
+        unsigned char usable[2];
+        int skills[2];
+        float speeds[2];
         for (int i = 0; i < 2; i++) {
-            ok[i] = 0;
-            sk[i] = -1;
-            pw[i] = 0.0f;
+            usable[i] = 0;
+            skills[i] = -1;
+            speeds[i] = 0.0f;
             BattleUnit *unit;
-            int m = Battle_GetUnitActionForCmd(battle, i, act[i], 0);
-            int f = 0;
-            if (i == 1 || (unit = Battle_UnitAt(battle->units, i), Any(((int *)&unit->effects), 0x1B)))
-                f = 1;
-            CHOSEN_SKILL(sk[i])
-            if (sk[i] != -1) {
-                ok[i] = BattleUnit_CanUseSkill(Battle_UnitAt(battle->units, i), sk[i], slot);
-                if (ok[i]) {
+            int action = Battle_GetUnitActionForCmd(battle, i, cmds[i], 0);
+            int enhanced = 0;
+            if (i == 1 || (unit = Battle_UnitAt(battle->units, i), HasEffect18(((int *)&unit->effects), 0x1B)))
+                enhanced = 1;
+            CHOSEN_SKILL(skills[i])
+            if (skills[i] != -1) {
+                usable[i] = BattleUnit_CanUseSkill(Battle_UnitAt(battle->units, i), skills[i], slot);
+                if (usable[i]) {
                     unit = Battle_UnitAt(battle->units, i);
-                    pw[i] = (float)(Chara_GetAgility((Actor *)((int)unit->actor)) * SkillData_Get1C(sk[i])) / 100.0f;
+                    speeds[i] =
+                        (float)(Chara_GetAgility((Actor *)((int)unit->actor)) * SkillData_Get1C(skills[i])) / 100.0f;
                 } else
-                    sk[i] = -1;
+                    skills[i] = -1;
             }
         }
-        if (sk[0] == 0x24 || sk[1] == 0x24) {
+        if (skills[0] == 0x24 || skills[1] == 0x24) {
             for (int i = 0; i < 2; i++) {
-                if (sk[i] == 0x24) {
-                    int o = sk[i ? 0 : 1];
-                    if (o == 0x196) {
-                        res = i == 0 ? 0xB : 0xC;
+                if (skills[i] == 0x24) {
+                    int otherSkill = skills[i ? 0 : 1];
+                    if (otherSkill == 0x196) {
+                        result = i == 0 ? 0xB : 0xC;
                         break;
-                    } else if (o == 0x157) {
-                        FailSkill(battle, i, ok);
-                    } else if (SkillData_Get1A(o)) {
-                        res = i == 0 ? 9 : 0xA;
+                    } else if (otherSkill == 0x157) {
+                        FailSkill(battle, i, usable);
+                    } else if (SkillData_Get1A(otherSkill)) {
+                        result = i == 0 ? 9 : 0xA;
                         break;
                     } else {
-                        FailSkill(battle, i, ok);
+                        FailSkill(battle, i, usable);
                     }
                 }
             }
-            if (res != -1)
-                return res;
+            if (result != -1)
+                return result;
         }
-        if (sk[0] == 0x157 || sk[1] == 0x157) {
+        if (skills[0] == 0x157 || skills[1] == 0x157) {
             for (int i = 0; i < 2; i++) {
-                if (sk[i] == 0x157) {
-                    int o = sk[i ? 0 : 1];
-                    if (o == 0x24) {
-                        FailSkill(battle, i, ok);
-                    } else if (o == 0x190 || o == 0x1AB) {
-                        FailSkill(battle, i, ok);
-                    } else if (SkillData_Get1A(o)) {
-                        res = i == 0 ? 9 : 0xA;
+                if (skills[i] == 0x157) {
+                    int otherSkill = skills[i ? 0 : 1];
+                    if (otherSkill == 0x24) {
+                        FailSkill(battle, i, usable);
+                    } else if (otherSkill == 0x190 || otherSkill == 0x1AB) {
+                        FailSkill(battle, i, usable);
+                    } else if (SkillData_Get1A(otherSkill)) {
+                        result = i == 0 ? 9 : 0xA;
                         break;
                     } else {
-                        FailSkill(battle, i, ok);
+                        FailSkill(battle, i, usable);
                     }
                 }
             }
-            if (res != -1)
-                return res;
+            if (result != -1)
+                return result;
         }
-        if (ok[0]) {
-            res = !ok[1] ? 5 : sk[0] == 0x2C ? 3 : sk[1] == 0x2C ? 4 : pw[0] < pw[1] ? 4 : 3;
+        if (usable[0]) {
+            result = !usable[1] ? 5 : skills[0] == 0x2C ? 3 : skills[1] == 0x2C ? 4 : speeds[0] < speeds[1] ? 4 : 3;
         } else
-            res = ok[1] ? 6 : -1;
-    } else if (BattleCmd_IsSkill(act[0]) || BattleCmd_IsSkill(act[1])) {
+            result = usable[1] ? 6 : -1;
+    } else if (BattleCmd_IsSkill(cmds[0]) || BattleCmd_IsSkill(cmds[1])) {
         for (int i = 0; i < 2; i++) {
-            if (BattleCmd_IsSkill(act[i])) {
+            if (BattleCmd_IsSkill(cmds[i])) {
                 BattleUnit *unit;
-                const int *pf;
-                int m = Battle_GetUnitActionForCmd(battle, i, act[i], 0);
-                int f = 0;
-                if (i == 1 || (unit = Battle_UnitAt(battle->units, i), pf = ((int *)&unit->effects), Any(pf, 0x1B)))
-                    f = 1;
-                int k;
-                CHOSEN_SKILL(k)
-                if (k != -1) {
-                    if (k == 0x24 || k == 0x97 || k == 0x157) {
-                        if (((act[i ? 0 : 1]) == 2 || (act[i ? 0 : 1]) == 3) &&
-                            BattleUnit_CanUseSkill(Battle_UnitAt(battle->units, i), k, slot))
+                const int *effects;
+                int action = Battle_GetUnitActionForCmd(battle, i, cmds[i], 0);
+                int enhanced = 0;
+                if (i == 1 || (unit = Battle_UnitAt(battle->units, i), effects = ((int *)&unit->effects),
+                                  HasEffect18(effects, 0x1B)))
+                    enhanced = 1;
+                int skill;
+                CHOSEN_SKILL(skill)
+                if (skill != -1) {
+                    if (skill == 0x24 || skill == 0x97 || skill == 0x157) {
+                        if (((cmds[i ? 0 : 1]) == 2 || (cmds[i ? 0 : 1]) == 3) &&
+                            BattleUnit_CanUseSkill(Battle_UnitAt(battle->units, i), skill, slot))
                             return i == 0 ? 7 : 8;
                         battle->unitFlags[i] |= UNIT_ACTION_NONE;
                         *out = 1;
                         return -1;
                     }
-                    if (BattleUnit_CanUseSkill(Battle_UnitAt(battle->units, i), k, slot)) {
-                        res = SkillData_Get1A(k) == 1 ? (i == 0 ? 5 : 6) : (i == 0 ? 3 : 4);
+                    if (BattleUnit_CanUseSkill(Battle_UnitAt(battle->units, i), skill, slot)) {
+                        result = SkillData_Get1A(skill) == 1 ? (i == 0 ? 5 : 6) : (i == 0 ? 3 : 4);
                     } else {
                         *out = 1;
-                        res = -1;
+                        result = -1;
                     }
                 }
             }
         }
     }
-    return res;
+    return result;
 }
 
 #undef CHOSEN_SKILL
@@ -2727,9 +2721,9 @@ inline bool Has(int f, int m)
     return (f & m) != 0;
 }
 
-static inline void ShowRequestedLog(Battle *battle, int i, int o)
+static inline void ShowRequestedLog(Battle *battle, int i, int other)
 {
-    if (battle->logRequests[i].kind != 0 && !(battle->unitFlags[o] & UNIT_ACTION_GUARDS)) {
+    if (battle->logRequests[i].kind != 0 && !(battle->unitFlags[other] & UNIT_ACTION_GUARDS)) {
         BattleHud_SetLog(battle->hud, i, 0);
         if (battle->logRequests[i].kind == 1) {
             battle->hud->ShowChain(i, battle->logRequests[i].chain);
@@ -2738,9 +2732,9 @@ static inline void ShowRequestedLog(Battle *battle, int i, int o)
         } else if (battle->logRequests[i].kind == 3) {
             battle->hud->CloseChain(i);
         }
-        if (battle->logRequests[o].kind == 3) {
-            battle->hud->CloseChain(o);
-            battle->logRequests[o].kind = 0;
+        if (battle->logRequests[other].kind == 3) {
+            battle->hud->CloseChain(other);
+            battle->logRequests[other].kind = 0;
         }
         battle->logRequests[i].kind = 0;
     } else if (battle->stateFlags & (BATTLE_STEP_EXTRA_ATTACK | BATTLE_STEP_SECOND_EXTRA_ATTACK)) {
@@ -2755,25 +2749,25 @@ static inline void ShowRequestedLog(Battle *battle, int i, int o)
 void Battle_UpdateHits(Battle *battle)
 {
     int id[2];
-    unsigned char b[2];
-    b[0] = 0;
-    b[1] = 0;
+    unsigned char landed[2];
+    landed[0] = 0;
+    landed[1] = 0;
     for (int i = 0; i < 2; i++) {
-        int o = i == 0;
+        int other = i == 0;
         id[i] = -1;
         BattleUnit *unit = battle->unitArray.At(i);
         BattleUnit *foe = unit->foe;
         if (unit) {
             if (BattleUnit_TakeHit(unit)) {
-                bool m = false;
+                bool skipsHit = false;
                 if (ActionAt(battle->actions, battle->actionIdx) == 7 ||
                     ActionAt(battle->actions, battle->actionIdx) == 8)
-                    m = true;
+                    skipsHit = true;
                 else if (battle->stateFlags & BATTLE_STEP_UNIT_ACTIONS) {
                     if (!(battle->unitFlags[i] & UNIT_ACTION_EVEN)) {
                         UnitHit hit = *(UnitHit *)&unit->hitDamage;
                         id[i] = BattleUnit_ApplyHit(foe, hit, Has(battle->unitFlags[i], UNIT_ACTION_BOTH_HIT));
-                        b[i] = 1;
+                        landed[i] = 1;
                     } else if (i == 0) {
                         BattleUnit_CreateEffect(unit, 0x1008000, 8, 0x60, 0, 0);
                         List_ClearNoFail_0899EFF8((ListHead *)&unit->pendingEntries);
@@ -2788,21 +2782,21 @@ void Battle_UpdateHits(Battle *battle)
                     id[i] = BattleUnit_ApplyHit(foe, hit, Has(battle->unitFlags[i], UNIT_ACTION_BOTH_HIT));
                     UnitHit x, y;
                     UnitHit *px = &x, *py = &y;
-                    b[i] = 1;
+                    landed[i] = 1;
                 }
-                if (Has(unit->condFlags, UNIT_COND_FOE_GUARDS) && !m) {
+                if (Has(unit->condFlags, UNIT_COND_FOE_GUARDS) && !skipsHit) {
                     id[i] = -1;
                     List_ClearNoFail_0899EFF8((ListHead *)&unit->pendingEntries);
-                    b[i] = 0;
+                    landed[i] = 0;
                 }
-                if ((battle->unitFlags[i] & UNIT_ACTION_EVEN) && !m) {
+                if ((battle->unitFlags[i] & UNIT_ACTION_EVEN) && !skipsHit) {
                     battle->endFlags |= BATTLE_ENDS_EVEN;
                     battle->endDelay = g_Battle->camera->evenView.endDelay;
-                } else if ((battle->unitFlags[i] & UNIT_ACTION_BOTH_HIT) && !m) {
+                } else if ((battle->unitFlags[i] & UNIT_ACTION_BOTH_HIT) && !skipsHit) {
                     battle->endFlags |= BATTLE_ENDS_BOTH_HIT;
                     battle->endDelay = g_Battle->camera->finishView.endDelay;
                 }
-                if (!m) {
+                if (!skipsHit) {
                     if (!(battle->unitFlags[i] & UNIT_ACTION_EVEN) && !(battle->unitFlags[i] & UNIT_ACTION_BOTH_HIT)) {
                         unit->CountHit();
                         foe->hitCount = 0;
@@ -2813,7 +2807,7 @@ void Battle_UpdateHits(Battle *battle)
                             unit->hitCount = 1;
                     }
                 }
-                ShowRequestedLog(battle, i, o);
+                ShowRequestedLog(battle, i, other);
             }
         }
     }
@@ -2821,7 +2815,7 @@ void Battle_UpdateHits(Battle *battle)
         BattleUnit *unit = battle->unitArray.At(i);
         BattleUnit *foe = unit->foe;
         if (unit) {
-            if (b[i]) {
+            if (landed[i]) {
                 if (id[i] != -1) {
                     BattleUnit_StartAction(foe, id[i]);
                     BattleUnit_UpdateScript(foe);

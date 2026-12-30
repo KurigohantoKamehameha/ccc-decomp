@@ -20,17 +20,17 @@ extern "C" {
 Mi BattleUnit_GetEffectMatrix(BattleUnit *, int, int);
 }
 
-inline void Sc(Mi &m, Vec4A &s)
+inline void ScaleMatrix(Mi &matrix, Vec4A &scale)
 {
-    Mat r;
-    Vfpu_Mat4Identity(&r);
-    r.a.x = s.x;
-    r.b.y = s.y;
-    r.c.z = s.z;
-    Vfpu_Mat4Mul(&m, &m, &r);
+    Mat scaling;
+    Vfpu_Mat4Identity(&scaling);
+    scaling.a.x = scale.x;
+    scaling.b.y = scale.y;
+    scaling.c.z = scale.z;
+    Vfpu_Mat4Mul(&matrix, &matrix, &scaling);
 }
 
-inline int Se(int id)
+inline int PlayCommonSe(int id)
 {
     int a = 0;
     return Sound_PlaySeIndex(g_Sound, id, a, 0, 0x7F, 0x40);
@@ -42,19 +42,19 @@ inline void SetPos(Effect *effect, const Vec3 &position)
         effect->position = position;
 }
 
-inline void Ang(Effect *effect, const Vec3 &rotation)
+inline void SetAngles(Effect *effect, const Vec3 &rotation)
 {
     if (effect)
         effect->rotation = rotation;
 }
 
-int BattleUnit_PlaceEffect(BattleUnit *unit, Effect *battleObject, int st, int snd, int mask)
+int BattleUnit_PlaceEffect(BattleUnit *unit, Effect *effect, int bone, int sound, int mask)
 {
-    int ret = -1;
-    if (st == 0x21)
-        return Se(snd);
-    bool m = false, p = false;
-    switch (st) {
+    int channel = -1;
+    if (bone == 0x21)
+        return PlayCommonSe(sound);
+    bool usesMatrix = false, usesPosition = false;
+    switch (bone) {
     case 2:
     case 3:
     case 5:
@@ -66,71 +66,71 @@ int BattleUnit_PlaceEffect(BattleUnit *unit, Effect *battleObject, int st, int s
     case 0x16:
     case 0x17:
     case 0x18:
-        m = true;
+        usesMatrix = true;
         break;
     default:
-        p = true;
+        usesPosition = true;
         break;
     }
-    if (m) {
-        Mi effectMatrix = BattleUnit_GetEffectMatrix(unit, st, 0);
+    if (usesMatrix) {
+        Mi effectMatrix = BattleUnit_GetEffectMatrix(unit, bone, 0);
         Vec4A pos = effectMatrix.d;
-        Vec4A sc;
-        Vec4A *ps = &sc;
-        sc.x = 100.0f;
-        sc.y = 100.0f;
-        sc.z = 100.0f;
-        sc.w = 100.0f;
-        Sc(effectMatrix, sc);
+        Vec4A scale;
+        Vec4A *scalePtr = &scale;
+        scale.x = 100.0f;
+        scale.y = 100.0f;
+        scale.z = 100.0f;
+        scale.w = 100.0f;
+        ScaleMatrix(effectMatrix, scale);
         effectMatrix.d = pos;
-        Mi c = effectMatrix;
-        if (battleObject)
-            Effect_SetMatrix(battleObject, &c);
-    } else if (p) {
+        Mi placed = effectMatrix;
+        if (effect)
+            Effect_SetMatrix(effect, &placed);
+    } else if (usesPosition) {
         Pos3W rot, pos;
-        Pos3W *pp = &pos, *pr = &rot;
-        BattleUnit_GetBonePos(unit, (Vec3 *)pp, st, pr);
+        Pos3W *posPtr = &pos, *rotPtr = &rot;
+        BattleUnit_GetBonePos(unit, (Vec3 *)posPtr, bone, rotPtr);
         if (unit->kind == 0x16 && unit->state == 0x1F && unit->frame == 0) {
-            Pos3W z;
-            Pos3W *pz = &z;
-            z.x = 0.0f;
-            z.y = 0.0f;
-            z.z = 0.0f;
-            rot = z;
+            Pos3W turn;
+            Pos3W *turnPtr = &turn;
+            turn.x = 0.0f;
+            turn.y = 0.0f;
+            turn.z = 0.0f;
+            rot = turn;
         } else if (unit->kind == CHARA_SABER && unit->frame == 0) {
             if (unit->state == 0x1F) {
-                Pos3W z;
-                Pos3W *pz = &z;
-                z.x = 0.0f;
-                z.y = 0.0f;
-                z.z = 0.0f;
-                rot = z;
+                Pos3W turn;
+                Pos3W *turnPtr = &turn;
+                turn.x = 0.0f;
+                turn.y = 0.0f;
+                turn.z = 0.0f;
+                rot = turn;
             } else if (unit->state == 0x18 || unit->state == 0x19 || unit->state == 0x1A) {
                 if (!Battle_Get()) {
-                    Pos3W z;
-                    Pos3W *pz = &z;
-                    z.x = 0.0f;
-                    z.y = 0.0f;
-                    z.z = 0.0f;
-                    rot = z;
+                    Pos3W turn;
+                    Pos3W *turnPtr = &turn;
+                    turn.x = 0.0f;
+                    turn.y = 0.0f;
+                    turn.z = 0.0f;
+                    rot = turn;
                 } else if (unit->side == 0 || unit->side == 2) {
-                    Pos3W z;
-                    Pos3W *pz = &z;
-                    z.x = 0.0f;
-                    z.y = 1.5708f;
-                    z.z = 0.0f;
-                    rot = z;
+                    Pos3W turn;
+                    Pos3W *turnPtr = &turn;
+                    turn.x = 0.0f;
+                    turn.y = 1.5708f;
+                    turn.z = 0.0f;
+                    rot = turn;
                 }
             }
         }
-        Vec3 a = *(Vec3 *)pp;
-        SetPos(battleObject, a);
-        Vec3 b = *(Vec3 *)pr;
-        Ang(battleObject, b);
+        Vec3 place = *(Vec3 *)posPtr;
+        SetPos(effect, place);
+        Vec3 angles = *(Vec3 *)rotPtr;
+        SetAngles(effect, angles);
     }
-    int v = mask;
-    v &= snd;
-    if (v != -1 && snd != -1)
-        ret = Se(snd);
-    return ret;
+    int soundBits = mask;
+    soundBits &= sound;
+    if (soundBits != -1 && sound != -1)
+        channel = PlayCommonSe(sound);
+    return channel;
 }

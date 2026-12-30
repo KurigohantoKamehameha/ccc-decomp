@@ -32,7 +32,7 @@ inline int GetStartMarkerId(const int &group)
 
 Pos3W *Actor_ResolvePosition(Actor *actor, int kind, Pos3W *out, float x, float y, float z)
 {
-    Pos3W t, p;
+    Pos3W result, base;
 
     struct {
         Pos3W right, up, forward, pos;
@@ -41,37 +41,37 @@ Pos3W *Actor_ResolvePosition(Actor *actor, int kind, Pos3W *out, float x, float 
     Pos3W found;
     switch (kind) {
     case 0:
-        t.x = x;
-        t.y = y;
-        t.z = z;
-        *out = t;
+        result.x = x;
+        result.y = y;
+        result.z = z;
+        *out = result;
         break;
     case 1:
-        t.x = x;
-        t.y = y;
-        t.z = z;
-        Actor_GetPos(actor->leader, &p);
-        t += p;
-        *out = t;
+        result.x = x;
+        result.y = y;
+        result.z = z;
+        Actor_GetPos(actor->leader, &base);
+        result += base;
+        *out = result;
         break;
     case 2:
-        t.x = x;
-        t.y = y;
-        t.z = z;
-        Actor_GetPos(actor->partner, &p);
-        t += p;
-        *out = t;
+        result.x = x;
+        result.y = y;
+        result.z = z;
+        Actor_GetPos(actor->partner, &base);
+        result += base;
+        *out = result;
         break;
     case 3: {
         float dist = x;
-        t.y = y;
-        float ang = z * DEG_TO_RAD;
-        ang += Actor_GetYaw(actor->leader);
-        t.x = sinf(ang) * dist;
-        t.z = cosf(ang) * dist;
-        Actor_GetPos(actor->leader, &p);
-        t += p;
-        *out = t;
+        result.y = y;
+        float angle = z * DEG_TO_RAD;
+        angle += Actor_GetYaw(actor->leader);
+        result.x = sinf(angle) * dist;
+        result.z = cosf(angle) * dist;
+        Actor_GetPos(actor->leader, &base);
+        result += base;
+        *out = result;
         break;
     }
     case 4:
@@ -95,16 +95,16 @@ Pos3W *Actor_ResolvePosition(Actor *actor, int kind, Pos3W *out, float x, float 
         Copy(*out, matrix.pos);
         break;
     case 6: {
-        int ok = 0;
+        int placed = 0;
         Actor *other = Actor_FindByKind((actor->group ^ 1) * 2);
         if (other) {
             if (NavGrid_FindNearbyCell(
                     (NavGrid *)BgField_GetNavigation(), (Vec3 *)((Pos3W *)&other->position), 2, (Vec3 *)&found)) {
                 Copy(*out, found);
-                ok = 1;
+                placed = 1;
             }
         }
-        if (!ok)
+        if (!placed)
             *out = *(Pos3W *)&actor->position;
         break;
     }

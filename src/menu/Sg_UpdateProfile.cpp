@@ -321,35 +321,6 @@ static inline void CloseVoiceList(Sg *sg)
         }                                                                                                              \
         break;
 
-#define TEXT_PAGE_PHASES(first, SHOW_PAGE)                                                                             \
-    case first:                                                                                                        \
-        Layout_PlayMotion(&sg->layout110, 0, 1, 0);                                                                    \
-        Layout_ClearFlags(&sg->layout110, g_LayoutHidden);                                                             \
-        FadeRect_FadeIn(&sg->fade);                                                                                    \
-        SHOW_PAGE;                                                                                                     \
-        Sg_SetPhase(&sg->state, first + 1);                                                                            \
-        break;                                                                                                         \
-    case first + 1:                                                                                                    \
-        if (Layout_IsMotionStop(&sg->layout110))                                                                       \
-            Sg_SetPhase(&sg->state, first + 2);                                                                        \
-        break;                                                                                                         \
-    case first + 2:                                                                                                    \
-        if (MenuInput_IsCrossPressed(1))                                                                               \
-            Sg_SetPhase(&sg->state, first + 3);                                                                        \
-        break;                                                                                                         \
-    case first + 3:                                                                                                    \
-        Layout_PlayMotion(&sg->layout110, 1, 1, 0);                                                                    \
-        FadeRect_FadeOut(&sg->fade);                                                                                   \
-        Sg_SetPhase(&sg->state, first + 4);                                                                            \
-        break;                                                                                                         \
-    case first + 4:                                                                                                    \
-        if (Layout_IsMotionStop(&sg->layout110)) {                                                                     \
-            Layout_SetFlags(&sg->layout110, g_LayoutHidden);                                                           \
-            q.textPage = -1;                                                                                           \
-            Sg_SetPhase(&sg->state, 0);                                                                                \
-        }                                                                                                              \
-        break;
-
 void Sg_UpdateProfile(Sg *sg, int unused)
 {
     SgParams q = sg->params;

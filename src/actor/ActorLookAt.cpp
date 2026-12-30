@@ -265,15 +265,15 @@ void Actor_GetHeadPos(Actor *actor, AnyVec3 *out)
     if (position) {
         *(Vec3A *)out = *position;
     }
-    Vec3A v;
-    M t;
-    t.words = Actor_GetHeadMatrix(actor);
-    Vec3A *pv = &v;
-    float x = t.pos.x, y = t.pos.y, z = t.pos.z;
-    v.x = x;
-    v.y = y;
-    v.z = z;
-    *(Vec3A *)out = v;
+    Vec3A headPos;
+    M head;
+    head.words = Actor_GetHeadMatrix(actor);
+    Vec3A *headPosPtr = &headPos;
+    float x = head.pos.x, y = head.pos.y, z = head.pos.z;
+    headPos.x = x;
+    headPos.y = y;
+    headPos.z = z;
+    *(Vec3A *)out = headPos;
 }
 
 void Actor_InitLookAt(Actor *actor)

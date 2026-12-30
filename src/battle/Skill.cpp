@@ -182,19 +182,19 @@ inline void Hit::Fill(SkillParams *skillParams)
     skill = SkillData_Get10(skillParams->id);
 }
 
-inline void Set(Hit &h, int skill, SkillParams *skillParams, int t, void *c)
+inline void Set(Hit &hit, int skill, SkillParams *skillParams, int kind, void *target)
 {
-    h.skill = skill;
-    h.reduction = skillParams->reduction ? 2 : 0;
-    h.preview = skillParams->preview;
-    h.canCrit = 0;
-    h.attackMod = skillParams->attackMod;
-    h.defenseMod = skillParams->defenseMod;
-    h.critMod = skillParams->critMod;
-    h.multiplier = skillParams->multiplier;
-    h.damageCut = skillParams->damageCut;
-    if (t == 0x21)
-        h.canCrit = (unsigned char)EnemyId_IsSkill21Target((int)Chara_GetParamId((Actor *)c));
+    hit.skill = skill;
+    hit.reduction = skillParams->reduction ? 2 : 0;
+    hit.preview = skillParams->preview;
+    hit.canCrit = 0;
+    hit.attackMod = skillParams->attackMod;
+    hit.defenseMod = skillParams->defenseMod;
+    hit.critMod = skillParams->critMod;
+    hit.multiplier = skillParams->multiplier;
+    hit.damageCut = skillParams->damageCut;
+    if (kind == 0x21)
+        hit.canCrit = (unsigned char)EnemyId_IsSkill21Target((int)Chara_GetParamId((Actor *)target));
 }
 
 static inline void SetupHit(void *actor, SkillParams *zzr, int *type, int want, Hit &h)
@@ -224,13 +224,13 @@ static inline void SetupHit(void *actor, SkillParams *zzr, int *type, int want, 
     }
 }
 
-bool Skill_Apply(void *self, void *actor, SkillParams *zzr, int *type)
+bool Skill_Apply(void *user, void *target, SkillParams *params, int *type)
 {
-    bool ret = false;
-    int d;
-    int t = SkillData_Get0E(zzr->id);
-    *type = t;
-    switch (t) {
+    bool landed = false;
+    int loss;
+    int kind = SkillData_Get0E(params->id);
+    *type = kind;
+    switch (kind) {
     case 13:
     case 15:
     case 16:
@@ -238,20 +238,20 @@ bool Skill_Apply(void *self, void *actor, SkillParams *zzr, int *type)
     case 32:
     case 33:
     case 37: {
-        int want = 0x21;
+        int skillKind = 0x21;
         Hit h;
-        SetupHit(actor, zzr, type, want, h);
-        bool physical = Damage_CalcPhysical(self, actor, (DamageView *)&h);
-        int a = h.hp, b = h.mp;
-        zzr->hp = a;
-        zzr->mp = b;
-        ret = physical;
+        SetupHit(target, params, type, skillKind, h);
+        bool physical = Damage_CalcPhysical(user, target, (DamageView *)&h);
+        int hpLoss = h.hp, mpLoss = h.mp;
+        params->hp = hpLoss;
+        params->mp = mpLoss;
+        landed = physical;
         if (h.preview) {
-            a = 0;
-            b = 0;
+            hpLoss = 0;
+            mpLoss = 0;
         }
-        Chara_AddHp((Actor *)actor, -a);
-        Chara_AddMp((Actor *)actor, -b);
+        Chara_AddHp((Actor *)target, -hpLoss);
+        Chara_AddMp((Actor *)target, -mpLoss);
         break;
     }
     case 14:
@@ -259,87 +259,87 @@ bool Skill_Apply(void *self, void *actor, SkillParams *zzr, int *type)
     case 19:
     case 31:
     case 39: {
-        bool mp = false;
-        ret = Damage_CalcMagic((Actor *)self, (Actor *)actor, (SkillDamage *)zzr, mp);
+        bool isMp = false;
+        landed = Damage_CalcMagic((Actor *)user, (Actor *)target, (SkillDamage *)params, isMp);
     } break;
     case 17:
-        ret = Damage_CalcMagic((Actor *)self, (Actor *)actor, (SkillDamage *)zzr, 0);
+        landed = Damage_CalcMagic((Actor *)user, (Actor *)target, (SkillDamage *)params, 0);
         break;
     case 20: {
-        float atk = (float)(zzr->startHp * SkillData_Get10(zzr->id)) / 100.0f;
-        float eva = -zzr->targetCritMod;
-        int lo = ClampR((int)(256.0f - (float)Chara_GetLuck((Actor *)actor) * 0.5f + eva), 0, 256);
-        int span = 257 - lo;
-        Rng g;
-        int n = ClampR(lo + g.next(rand()) % span, 0, 256);
-        int q = AtLeast((int)(atk * n * 0.00390625f * ((256 - zzr->damageCut) * 0.00390625f)), 0);
-        zzr->hp = q;
-        d = zzr->hp;
-        ret = q > 0;
-        if (zzr->preview)
-            d = 0;
-        Chara_AddHp((Actor *)actor, -d);
+        float power = (float)(params->startHp * SkillData_Get10(params->id)) / 100.0f;
+        float evasion = -params->targetCritMod;
+        int low = ClampR((int)(256.0f - (float)Chara_GetLuck((Actor *)target) * 0.5f + evasion), 0, 256);
+        int span = 257 - low;
+        Rng rng;
+        int roll = ClampR(low + rng.next(rand()) % span, 0, 256);
+        int damage = AtLeast((int)(power * roll * 0.00390625f * ((256 - params->damageCut) * 0.00390625f)), 0);
+        params->hp = damage;
+        loss = params->hp;
+        landed = damage > 0;
+        if (params->preview)
+            loss = 0;
+        Chara_AddHp((Actor *)target, -loss);
         break;
     }
     case 21:
     case 35: {
         float zero = 0.0f;
-        int k = 0x23;
-        float hund = 100.0f;
-        float x = (float)(Chara_GetHp((Actor *)actor) * SkillData_Get10(zzr->id)) / hund;
-        float y = zero;
-        if (*type == k)
-            y = (float)(Chara_GetMp((Actor *)actor) * SkillData_Get10(zzr->id)) / hund;
-        float z = (256 - zzr->damageCut) * 0.00390625f;
-        int a = AtLeast((int)(x * z), 0);
-        int b = AtLeast((int)(y * z), 0);
-        int hit = a > 0;
-        zzr->hp = a;
-        zzr->mp = b;
-        d = b;
-        ret = *type == k ? a > 0 || b > 0 : a > 0;
-        if (zzr->preview) {
-            a = 0;
-            d = 0;
+        int bothKind = 0x23;
+        float hundred = 100.0f;
+        float hpPart = (float)(Chara_GetHp((Actor *)target) * SkillData_Get10(params->id)) / hundred;
+        float mpPart = zero;
+        if (*type == bothKind)
+            mpPart = (float)(Chara_GetMp((Actor *)target) * SkillData_Get10(params->id)) / hundred;
+        float takenRate = (256 - params->damageCut) * 0.00390625f;
+        int hpLoss = AtLeast((int)(hpPart * takenRate), 0);
+        int mpLoss = AtLeast((int)(mpPart * takenRate), 0);
+        int hit = hpLoss > 0;
+        params->hp = hpLoss;
+        params->mp = mpLoss;
+        loss = mpLoss;
+        landed = *type == bothKind ? hpLoss > 0 || mpLoss > 0 : hpLoss > 0;
+        if (params->preview) {
+            hpLoss = 0;
+            loss = 0;
         }
-        Chara_AddHp((Actor *)actor, -a);
-        if (*type == k)
-            Chara_AddMp((Actor *)actor, -d);
+        Chara_AddHp((Actor *)target, -hpLoss);
+        if (*type == bothKind)
+            Chara_AddMp((Actor *)target, -loss);
         break;
     }
     case 22:
     case 38: {
-        float x = (float)(Chara_GetMaxHp((Actor *)actor) * SkillData_Get10(zzr->id)) / 100.0f;
-        float z = (256 - zzr->damageCut) * 0.00390625f;
-        float k = zzr->reduction ? 0.5f : 1.0f;
-        int a = AtLeast((int)(x * z * k), 0);
-        zzr->hp = a;
-        d = a;
-        ret = zzr->hp > 0;
-        if (zzr->preview)
-            d = 0;
-        Chara_AddHp((Actor *)actor, -d);
+        float hpPart = (float)(Chara_GetMaxHp((Actor *)target) * SkillData_Get10(params->id)) / 100.0f;
+        float takenRate = (256 - params->damageCut) * 0.00390625f;
+        float bothKind = params->reduction ? 0.5f : 1.0f;
+        int hpLoss = AtLeast((int)(hpPart * takenRate * bothKind), 0);
+        params->hp = hpLoss;
+        loss = hpLoss;
+        landed = params->hp > 0;
+        if (params->preview)
+            loss = 0;
+        Chara_AddHp((Actor *)target, -loss);
         break;
     }
     case 23:
-        Chara_SetHp((Actor *)actor, 0);
+        Chara_SetHp((Actor *)target, 0);
         break;
     case 24:
-        zzr->hp = 99999;
-        ret = 1;
-        Chara_AddHp((Actor *)actor, -99999);
+        params->hp = 99999;
+        landed = 1;
+        Chara_AddHp((Actor *)target, -99999);
         break;
     case 34: {
-        bool mp = true;
-        ret = Damage_CalcMagic((Actor *)self, (Actor *)actor, (SkillDamage *)zzr, mp);
+        bool isMp = true;
+        landed = Damage_CalcMagic((Actor *)user, (Actor *)target, (SkillDamage *)params, isMp);
     } break;
     case 36:
         break;
     case 40:
-        Chara_SetHp((Actor *)actor, 0);
+        Chara_SetHp((Actor *)target, 0);
         break;
     }
-    return ret;
+    return landed;
 }
 
 int SkillMotion_ToAction(int id)

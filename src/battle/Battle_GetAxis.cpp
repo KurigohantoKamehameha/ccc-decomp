@@ -10,12 +10,12 @@ struct Fv {
     float v[3];
 };
 
-inline void Mul(Pos3W &o, const Pos3W &a, float k)
+inline void ScaleTo(Pos3W &out, const Pos3W &vec, float factor)
 {
-    const Pos3W *q = &a;
-    Pos3W r;
-    Vfpu_Vec3Scale(&r, q, k);
-    Copy(o, r);
+    const Pos3W *source = &vec;
+    Pos3W scaled;
+    Vfpu_Vec3Scale(&scaled, source, factor);
+    Copy(out, scaled);
 }
 
 inline void AddEq(Pos3W &a, const Pos3W &b)
@@ -32,7 +32,7 @@ struct __attribute__((aligned(16))) Mtx {
     Pos3W pos;
     void Bn(Unit *u);
 
-    void Get(Pos3W *o) const
+    void ReadBonePos(Pos3W *o) const
     {
         o->x = pos.x;
         o->y = pos.y;
@@ -63,12 +63,12 @@ struct Battle {
     Ls units;
 };
 
-inline void MulH(Pos3W &o, const Pos3W &a, float k)
+inline void ScaleByHalf(Pos3W &out, const Pos3W &vec, float factor)
 {
-    float j = k * 0.5f;
-    Pos3W r;
-    Vfpu_Vec3Scale(&r, &a, j);
-    Copy(o, r);
+    float half = factor * 0.5f;
+    Pos3W scaled;
+    Vfpu_Vec3Scale(&scaled, &vec, half);
+    Copy(out, scaled);
 }
 
 inline void Bone(Unit *unit, Mtx &m)
@@ -87,52 +87,52 @@ inline void Mtx::Bn(Unit *unit)
         Model_GetWorldMatrixById(&unit->actor->model, 0, this);
 }
 
-inline void SubC(Pos3W &o, const Pos3W &a, const Pos3W &b)
+inline void SubTo(Pos3W &out, const Pos3W &a, const Pos3W &b)
 {
-    Pos3W r;
-    Vfpu_Vec3Sub(&r, &a, &b);
-    o.x = ((Fv *)&r)->v[0];
-    o.y = ((Fv *)&r)->v[1];
-    o.z = ((Fv *)&r)->v[2];
+    Pos3W diff;
+    Vfpu_Vec3Sub(&diff, &a, &b);
+    out.x = ((Fv *)&diff)->v[0];
+    out.y = ((Fv *)&diff)->v[1];
+    out.z = ((Fv *)&diff)->v[2];
 }
 
-inline void Get(Pos3W &pos, Unit *unit, Mtx &m)
+inline void ReadBonePos(Pos3W &pos, Unit *unit, Mtx &matrix)
 {
-    Bone(unit, m);
-    Copy(pos, m.pos);
+    Bone(unit, matrix);
+    Copy(pos, matrix.pos);
 }
 
-inline Unit *Uls2(Unit **b, int i)
+inline Unit *UnitAt(Unit **units, int index)
 {
-    return b[i];
+    return units[index];
 }
 
 void Battle_GetAxis(Battle *battle, Pos3W *dir, Pos3W *mid)
 {
-    Pos3W sum, half, n;
-    Pos3W *ps = &sum;
-    Mtx m;
-    Pos3W pos, p1;
-    Pos3W *w0 = &pos;
+    Pos3W sum, half, direction;
+    Pos3W *sumPtr = &sum;
+    Mtx matrix;
+    Pos3W pos, foePos;
+    Pos3W *posPtr = &pos;
     Ls &units = battle->units;
     Unit *foe;
-    int z0 = 0, z1 = 1;
-    Get(pos, Uls2(battle->units.u, 0), m);
-    foe = Uls2(battle->units.u, 1);
-    Get(p1, foe, m);
-    Pos3W *w1 = &p1;
-    SubC(*dir, *w0, *w1);
-    float len = Length(*dir);
-    Normalize(n, *dir);
-    MulH(half, n, len);
-    Add(sum, *w1, half);
+    int unused0 = 0, unused1 = 1;
+    ReadBonePos(pos, UnitAt(battle->units.u, 0), matrix);
+    foe = UnitAt(battle->units.u, 1);
+    ReadBonePos(foePos, foe, matrix);
+    Pos3W *foePosPtr = &foePos;
+    SubTo(*dir, *posPtr, *foePosPtr);
+    float distance = Length(*dir);
+    Normalize(direction, *dir);
+    ScaleByHalf(half, direction, distance);
+    Add(sum, *foePosPtr, half);
     *mid = sum;
     if (foe) {
         int kind = foe->kind;
         if (kind == 0x70 || kind == 0x71 || kind == 0x72 || kind == 0x73 || kind == 0x74) {
-            Pos3W half2, n2;
-            Normalize(n2, *dir);
-            Mul(half2, n2, 0.6f);
+            Pos3W half2, direction2;
+            Normalize(direction2, *dir);
+            ScaleTo(half2, direction2, 0.6f);
             AddEq(*mid, half2);
         }
     }

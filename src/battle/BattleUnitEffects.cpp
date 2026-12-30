@@ -74,10 +74,10 @@ void BattleUnit_UpdateEffects(BattleUnit *unit)
 void BattleUnit_CreateEffect(BattleUnit *unit, int id, int slot, int target, int mode, int flags)
 {
     if (unit->effectHandles.size() >= 20 && id != -1) {
-        List<UnitEffectHandle>::iterator it = unit->effectHandles.begin();
-        UnitEffectHandle oldest = *it;
+        List<UnitEffectHandle>::iterator first = unit->effectHandles.begin();
+        UnitEffectHandle oldest = *first;
         Effect_Delete(oldest.effect);
-        unit->effectHandles.erase(it);
+        unit->effectHandles.erase(first);
     }
     Effect *object = 0;
     if (id != -1)
@@ -266,7 +266,7 @@ struct Rn {
         return (s >> 16) & 0x7FFF;
     }
 
-    float F() { return (float)Next() * (1.0f / 32768.0f); }
+    float NextFloat() { return (float)Next() * (1.0f / 32768.0f); }
 };
 
 inline void Copy(Pos3W &pos, const Pos3W &r)
@@ -352,17 +352,17 @@ inline float Length(const Pos3W &pos)
     return Vfpu_Sqrtf(LengthSquared(pos.x) + LengthSquared(pos.y) + LengthSquared(pos.z));
 }
 
-inline void Zx(Pos3W &pos, const M4 &m)
+inline void ReadForward(Pos3W &pos, const M4 &matrix)
 {
-    float x = m.z.x, y = m.z.y, z = m.z.z;
+    float x = matrix.z.x, y = matrix.z.y, z = matrix.z.z;
     pos.x = x;
     pos.y = y;
     pos.z = z;
 }
 
-inline void Wx(Pos3W &pos, const M4 &m)
+inline void ReadOrigin(Pos3W &pos, const M4 &matrix)
 {
-    float x = m.w.x, y = m.w.y, z = m.w.z;
+    float x = matrix.w.x, y = matrix.w.y, z = matrix.w.z;
     pos.x = x;
     pos.y = y;
     pos.z = z;
@@ -376,16 +376,16 @@ inline void PutL(M4 &m, const Pos3W &pos)
     m.w.z = z;
 }
 
-inline void Put(M4 &m, const Pos3W &pos)
+inline void SetOrigin(M4 &matrix, const Pos3W &pos)
 {
-    m.w.x = pos.x;
-    m.w.y = pos.y;
-    m.w.z = pos.z;
+    matrix.w.x = pos.x;
+    matrix.w.y = pos.y;
+    matrix.w.z = pos.z;
 }
 
-inline int Bn(int n)
+inline int JointBone(int index)
 {
-    return n + 0xCD;
+    return index + 0xCD;
 }
 
 inline void Rp(Pos3W *out, const Pos3W &a, const Pos3W &ax, float g)
@@ -398,37 +398,32 @@ inline void Bone(BattleUnit *unit, int b, M4 *matrix)
     Model_GetWorldMatrixById((Model *)(((char *)unit->actor) + 0x3F0), b, matrix);
 }
 
-inline void Mh2(Pos3W &o, const Pos3W &a, float k)
+inline void ScaleByHalf(Pos3W &out, const Pos3W &vec, float factor)
 {
-    Pos3W r;
-    const Pos3W *result = &a;
-    k = k * 0.5f;
-    Vfpu_Vec3Scale(&r, result, k);
-    Copy(o, r);
+    Pos3W scaled;
+    const Pos3W *vecPtr = &vec;
+    factor = factor * 0.5f;
+    Vfpu_Vec3Scale(&scaled, vecPtr, factor);
+    Copy(out, scaled);
 }
 
-FORCE_INLINE void PlaceBetweenUnits(M4 &m, Pos3W &c, Pos3W &f, Pos3W &q, M4 &m2, Pos3W &a, Pos3W &b, Pos3W &d)
+FORCE_INLINE void PlaceBetweenUnits(M4 &matrix, Pos3W &middle, Pos3W &halfway, Pos3W &direction, M4 &foeMatrix,
+    Pos3W &ownPos, Pos3W &foePos, Pos3W &offset)
 {
-    Wx(a, m);
-    Wx(b, m2);
-    Sub(d, a, b);
-    float len = Length(d);
-    NrmTo(q, d);
-    Mh2(f, q, len);
-    Add(c, b, f);
-    a = c;
-    m.w.x = a.x;
-    m.w.y = 0.0f;
-    m.w.z = a.z;
+    ReadOrigin(ownPos, matrix);
+    ReadOrigin(foePos, foeMatrix);
+    Sub(offset, ownPos, foePos);
+    float distance = Length(offset);
+    NrmTo(direction, offset);
+    ScaleByHalf(halfway, direction, distance);
+    Add(middle, foePos, halfway);
+    ownPos = middle;
+    matrix.w.x = ownPos.x;
+    matrix.w.y = 0.0f;
+    matrix.w.z = ownPos.z;
 }
 
 extern "C" {
-
-#define BONE_ROW(place, bone)                                                                                          \
-    case place:                                                                                                        \
-        Bone(unit, bone, &m);                                                                                          \
-        fl = 1;                                                                                                        \
-        break;
 
 #define BONE_ROW(place, bone)                                                                                          \
     case place:                                                                                                        \
@@ -468,7 +463,7 @@ M4 BattleUnit_GetEffectMatrix(BattleUnit *unit, int kind, Pos3W *out)
     case 0xC: {
         Pos3W t, n, d, p, r;
         Bone(unit, 0, &m);
-        Zx(d, m);
+        ReadForward(d, m);
         Pos3W *dp = &d;
         if (out) {
             Pos3W e;
@@ -480,7 +475,7 @@ M4 BattleUnit_GetEffectMatrix(BattleUnit *unit, int kind, Pos3W *out)
         if (k == 0x57 || k == 0x58 || k == 0x59 || k == 0x5A || k == 0x5B)
             m.w.y += 0.5f;
         Pos3W *pp = &p, *rp = &r;
-        Wx(p, m);
+        ReadOrigin(p, m);
         float len = kind != 0xC ? 0.25f : 0.0f;
         Vec3_NormalizeXZ((const Vec3 *)&d, (Vec3 *)&n);
         Scale(t, n, len);
@@ -488,8 +483,8 @@ M4 BattleUnit_GetEffectMatrix(BattleUnit *unit, int kind, Pos3W *out)
         if (kind == 0xB) {
             Pos3W c, f, q;
             Rn g;
-            float a = g.F() + -0.5f;
-            float b = g.F() * 0.6f + -0.3f;
+            float a = g.NextFloat() + -0.5f;
+            float b = g.NextFloat() * 0.6f + -0.3f;
             Pos3W up(0.0f, 1.0f, 0.0f);
             Pos3W side;
             Pos3W *ps = &side;
@@ -500,7 +495,7 @@ M4 BattleUnit_GetEffectMatrix(BattleUnit *unit, int kind, Pos3W *out)
             r += f;
             r.y += b;
         }
-        Put(m, r);
+        SetOrigin(m, r);
         break;
     }
     case 5:
@@ -510,7 +505,7 @@ M4 BattleUnit_GetEffectMatrix(BattleUnit *unit, int kind, Pos3W *out)
         if (kind == 0x23) {
             Pos3W p;
             Pos3W *pp = &p;
-            Wx(p, m);
+            ReadOrigin(p, m);
             m.w.x = m.w.y = m.w.z = 0.0f;
             if (unit->GetKind() == 9)
                 m = M4((M4 *)sceVfpuMatrix4RotY(&m, &m, 1.57079637f));
@@ -527,16 +522,16 @@ M4 BattleUnit_GetEffectMatrix(BattleUnit *unit, int kind, Pos3W *out)
         fl = 1;
         if (kind == 0x24) {
             Pos3W p;
-            Wx(p, m);
+            ReadOrigin(p, m);
             m.w.x = m.w.y = m.w.z = 0.0f;
             m = M4((M4 *)sceVfpuMatrix4RotY(&m, &m, -1.57079637f));
-            Put(m, p);
+            SetOrigin(m, p);
         }
         break;
     case 7: {
         Pos3W t, n, d;
         Bone(unit, 0, &m);
-        Zx(d, m);
+        ReadForward(d, m);
         Pos3W *dp = &d;
         if (out) {
             Pos3W e;
@@ -556,7 +551,7 @@ M4 BattleUnit_GetEffectMatrix(BattleUnit *unit, int kind, Pos3W *out)
         Vec3_NormalizeXZ((const Vec3 *)dp, (Vec3 *)&n);
         Scale(t, n, len);
         Pos3W r = p + t;
-        Put(m, r);
+        SetOrigin(m, r);
         break;
     }
     case 8: {
@@ -586,7 +581,7 @@ M4 BattleUnit_GetEffectMatrix(BattleUnit *unit, int kind, Pos3W *out)
     case 0x10: {
         Pos3W t, n, d;
         m = (*(M4 *)unit->effectMatrix);
-        Zx(d, m);
+        ReadForward(d, m);
         if (out) {
             Pos3W e;
             Vec3_NormalizeXZ((const Vec3 *)&d, (Vec3 *)&e);
@@ -614,7 +609,7 @@ M4 BattleUnit_GetEffectMatrix(BattleUnit *unit, int kind, Pos3W *out)
             r += f;
             r.y = h;
         }
-        Put(m, r);
+        SetOrigin(m, r);
         break;
     }
     case 0x11:
@@ -622,7 +617,7 @@ M4 BattleUnit_GetEffectMatrix(BattleUnit *unit, int kind, Pos3W *out)
     case 0x13: {
         Pos3W t, n, d;
         m = (*(M4 *)unit->effectMatrix);
-        Zx(d, m);
+        ReadForward(d, m);
         if (out) {
             Pos3W e;
             Vec3_NormalizeXZ((const Vec3 *)&d, (Vec3 *)&e);
@@ -659,7 +654,7 @@ M4 BattleUnit_GetEffectMatrix(BattleUnit *unit, int kind, Pos3W *out)
             r += f;
             r.y = h;
         }
-        Put(m, r);
+        SetOrigin(m, r);
         break;
     }
         BONE_ROW(0x14, 0x12C)
@@ -670,7 +665,7 @@ M4 BattleUnit_GetEffectMatrix(BattleUnit *unit, int kind, Pos3W *out)
     case 0x19: {
         Pos3W t, n, q, d;
         Bone(unit, 0, &m);
-        Zx(d, m);
+        ReadForward(d, m);
         if (out) {
             Pos3W e;
             Vec3_NormalizeXZ((const Vec3 *)&d, (Vec3 *)&e);
@@ -683,8 +678,8 @@ M4 BattleUnit_GetEffectMatrix(BattleUnit *unit, int kind, Pos3W *out)
         Pos3W r = p + t;
         Pos3W *rp = &r;
         Rn g;
-        float a = g.F() * 2.4f + -1.2f;
-        float b = g.F() * 1.7f + -0.5f;
+        float a = g.NextFloat() * 2.4f + -1.2f;
+        float b = g.NextFloat() * 1.7f + -0.5f;
         Pos3W up(0.0f, 1.0f, 0.0f);
         Pos3W side;
         Pos3W *ps = &side;
@@ -694,7 +689,7 @@ M4 BattleUnit_GetEffectMatrix(BattleUnit *unit, int kind, Pos3W *out)
         Scale(t, q, a);
         r += t;
         r.y += b;
-        Put(m, r);
+        SetOrigin(m, r);
         break;
     }
     case 0x1A:
@@ -706,20 +701,20 @@ M4 BattleUnit_GetEffectMatrix(BattleUnit *unit, int kind, Pos3W *out)
     case 0x20: {
         Pos3W t, n, d;
         Bone(unit, 0, &m);
-        Zx(d, m);
-        Model_GetWorldMatrixById((Model *)Md(unit), Bn(kind - 0x1A), &m);
+        ReadForward(d, m);
+        Model_GetWorldMatrixById((Model *)Md(unit), JointBone(kind - 0x1A), &m);
         fl = 1;
         Pos3W p(m.w.x, m.w.y, m.w.z);
         Vec3_NormalizeXZ((const Vec3 *)&d, (Vec3 *)&n);
         Scale(t, n, 1.0f);
         Pos3W r = p + t;
-        Put(m, r);
+        SetOrigin(m, r);
         break;
     }
     case 0x22: {
         Pos3W t, n, d;
         Bone(unit, 0, &m);
-        Zx(d, m);
+        ReadForward(d, m);
         Pos3W *dp = &d;
         if (out) {
             Pos3W e;
@@ -741,7 +736,7 @@ M4 BattleUnit_GetEffectMatrix(BattleUnit *unit, int kind, Pos3W *out)
     }
     if (out && fl) {
         Pos3W e, h;
-        Zx(h, m);
+        ReadForward(h, m);
         Vec3_NormalizeXZ((const Vec3 *)&h, (Vec3 *)&e);
         out->y = Vec3_GetYaw((Vec3 *)&e);
     }
@@ -753,11 +748,11 @@ M4 BattleUnit_GetEffectMatrix(BattleUnit *unit, int kind, Pos3W *out)
 #undef BONE_ROW
 }
 
-inline bool Has(EffectGroup *group, int i, int id)
+inline bool Has(EffectGroup *group, int slot, int id)
 {
     int word, bit;
     Flag_Split(id, &word, &bit);
-    return (group[i].flags[word] & (1 << bit)) != 0;
+    return (group[slot].flags[word] & (1 << bit)) != 0;
 }
 
 int BattleUnit_GetEffects(BattleUnit *unit, int *turns, int *vals, int mode, int id)
@@ -825,20 +820,20 @@ struct Units {
     }
 };
 
-inline bool HasAt(EffectGroup *group, int i, int j)
+inline bool HasAt(EffectGroup *group, int slot, int id)
 {
     int word, bit;
-    Flag_Split(j, &word, &bit);
-    return (group[i].flags[word] & (1 << bit)) != 0;
+    Flag_Split(id, &word, &bit);
+    return (group[slot].flags[word] & (1 << bit)) != 0;
 }
 
-inline bool Has0(EffectGroup *group, int j)
+inline bool HasInFirstGroup(EffectGroup *group, int id)
 {
     int word, bit;
-    Flag_Split(j, &word, &bit);
+    Flag_Split(id, &word, &bit);
     unsigned int *p = &group->flags[word];
-    int b = bit;
-    return (*p & (1 << b)) != 0;
+    int shift = bit;
+    return (*p & (1 << shift)) != 0;
 }
 
 inline bool AnyAt(EffectGroup *group, int j)
@@ -855,9 +850,9 @@ inline int Clamp(const int &v, const int &lo, const int &hi)
     return v < lo ? lo : hi < v ? hi : v;
 }
 
-inline bool Bit(BattleUnit *unit, unsigned int m)
+inline bool HasAilment(BattleUnit *unit, unsigned int mask)
 {
-    return (unit->ailmentFlags & m) != 0;
+    return (unit->ailmentFlags & mask) != 0;
 }
 
 inline BattleUnit *At(Units *units, int i)
@@ -867,9 +862,9 @@ inline BattleUnit *At(Units *units, int i)
     return units->u[i];
 }
 
-inline BattleUnit *AtP(BattleUnit **p, int i)
+inline BattleUnit *UnitAt(BattleUnit **units, int i)
 {
-    return i < 0 || i >= 4 ? 0 : p[i];
+    return i < 0 || i >= 4 ? 0 : units[i];
 }
 
 inline float Boost(int n)
@@ -924,69 +919,70 @@ static inline int AdjustEffectRate(BattleUnit *unit, int pct, int stat, BattleUn
 }
 
 int BattleUnit_TryAddEffect(
-    BattleUnit *unit, int kind, int power, int cmd, int a4, int turns, int a6, int side, bool snd)
+    BattleUnit *unit, int kind, int power, int cmd, int value, int turns, int arg, int side, bool playsSound)
 {
     if (kind > 0 || kind < 0x3A) {
         Battle *battle = Battle_Get();
         if (battle && Chara_GetKind(unit->actor)) {
-            int pct = 0, grp = 0, res = 0, stat = 0;
-            BattleUnit *target = AtP((*(Units *)battle->units).u, side);
+            int chance = 0, group = 0, succeeds = 0, isAilment = 0;
+            BattleUnit *target = UnitAt((*(Units *)battle->units).u, side);
             bool immune = false;
             switch (kind) {
             case 0x34:
-                grp = 1;
-                pct = power;
-                stat = 1;
+                group = 1;
+                chance = power;
+                isAilment = 1;
                 break;
             case 1:
-                if (!(Bit(unit, 0x40)))
-                    pct = power;
+                if (!(HasAilment(unit, 0x40)))
+                    chance = power;
                 else
                     immune = true;
-                grp = 1;
-                stat = 1;
+                group = 1;
+                isAilment = 1;
                 break;
             case 2:
-                if (!(Bit(unit, 0x40) || (unit->ailmentFlags & 1)))
-                    pct = power;
+                if (!(HasAilment(unit, 0x40) || (unit->ailmentFlags & 1)))
+                    chance = power;
                 else
                     immune = true;
-                grp = 1;
-                stat = 1;
+                group = 1;
+                isAilment = 1;
                 break;
             case 0x2F:
-                if (!(Bit(unit, 0x40) || (unit->ailmentFlags & 1) || Bit(unit, 2)))
-                    pct = power;
+                if (!(HasAilment(unit, 0x40) || (unit->ailmentFlags & 1) || HasAilment(unit, 2)))
+                    chance = power;
                 else
                     immune = true;
-                grp = 1;
-                stat = 1;
+                group = 1;
+                isAilment = 1;
                 break;
             case 3:
-                if (!(Bit(unit, 0x40) || (unit->ailmentFlags & 1) || Bit(unit, 2) || Bit(unit, 0x20)))
-                    pct = power;
+                if (!(HasAilment(unit, 0x40) || (unit->ailmentFlags & 1) || HasAilment(unit, 2) ||
+                        HasAilment(unit, 0x20)))
+                    chance = power;
                 else
                     immune = true;
-                grp = 1;
-                stat = 1;
+                group = 1;
+                isAilment = 1;
                 break;
             case 4:
-                if (!(Bit(unit, 0x40) || (unit->ailmentFlags & 1) || Bit(unit, 2) || Bit(unit, 0x20) ||
-                        Bit(unit, AILMENT_POISON)))
-                    pct = power;
+                if (!(HasAilment(unit, 0x40) || (unit->ailmentFlags & 1) || HasAilment(unit, 2) ||
+                        HasAilment(unit, 0x20) || HasAilment(unit, AILMENT_POISON)))
+                    chance = power;
                 else
                     immune = true;
-                grp = 1;
-                stat = 1;
+                group = 1;
+                isAilment = 1;
                 break;
             case 5:
             case 6:
             case 7:
             case 8:
                 if (BattleCmd_MatchesFilter(cmd, (*(Cmds *)battle->side).Get(unit->side, battle->actionIdx))) {
-                    pct = power;
-                    grp = 2;
-                    stat = 1;
+                    chance = power;
+                    group = 2;
+                    isAilment = 1;
                 } else
                     immune = true;
                 break;
@@ -995,17 +991,17 @@ int BattleUnit_TryAddEffect(
                     if (unit->stunTurns > 0)
                         immune = true;
                     else if (unit->stunTurns < turns) {
-                        pct = power;
-                        grp = 3;
+                        chance = power;
+                        group = 3;
                     } else
                         immune = true;
-                    stat = 1;
+                    isAilment = 1;
                 } else
                     immune = true;
                 break;
             case 0xA:
-                pct = power;
-                grp = 5;
+                chance = power;
+                group = 5;
                 break;
             case 0xB:
             case 0xC:
@@ -1037,7 +1033,7 @@ int BattleUnit_TryAddEffect(
             case 0x35:
             case 0x36:
             case 0x38:
-                res = 1;
+                succeeds = 1;
                 break;
             case 0x10:
             case 0x11:
@@ -1045,35 +1041,36 @@ int BattleUnit_TryAddEffect(
             case 0x13:
             case 0x16:
                 if (BattleCmd_MatchesFilter(cmd, (*(Cmds *)battle->side).Get(unit->side, battle->actionIdx))) {
-                    pct = power;
-                    grp = 4;
-                    stat = 1;
+                    chance = power;
+                    group = 4;
+                    isAilment = 1;
                 } else
                     immune = true;
                 break;
             }
-            if (pct > 0 && !immune && Has0(unit->effects, 0x1F)) {
-                res = 0;
+            if (chance > 0 && !immune && HasInFirstGroup(unit->effects, 0x1F)) {
+                succeeds = 0;
                 target->hitFlags |= HIT_EFFECT_BLOCKED;
-            } else if (pct > 0 && !immune) {
-                int lv = Resist(unit, grp);
-                if (lv >= 255) {
-                    res = 0;
+            } else if (chance > 0 && !immune) {
+                int resistance = Resist(unit, group);
+                if (resistance >= 255) {
+                    succeeds = 0;
                     target->hitFlags |= HIT_NO_EFFECT;
-                } else if (lv <= 0 || pct >= 255)
-                    res = 1;
+                } else if (resistance <= 0 || chance >= 255)
+                    succeeds = 1;
                 else {
-                    pct = (int)((float)pct * (256.0f - (float)lv) / ((float)Chara_GetLuck(unit->actor) + 256.0f));
-                    pct = Clamp(pct, 0, 100);
-                    int rate = pct;
-                    rate = AdjustEffectRate(unit, pct, stat, target, rate);
-                    Rng g;
-                    res = rate >= g.Next() % 100;
+                    chance = (int)((float)chance * (256.0f - (float)resistance) /
+                                   ((float)Chara_GetLuck(unit->actor) + 256.0f));
+                    chance = Clamp(chance, 0, 100);
+                    int rate = chance;
+                    rate = AdjustEffectRate(unit, chance, isAilment, target, rate);
+                    Rng rng;
+                    succeeds = rate >= rng.Next() % 100;
                 }
             }
-            if (res) {
-                int r = BattleUnit_AddEffect(unit, kind, power, cmd, a4, turns, a6, side);
-                if (r && snd) {
+            if (succeeds) {
+                int added = BattleUnit_AddEffect(unit, kind, power, cmd, value, turns, arg, side);
+                if (added && playsSound) {
                     bool play = false;
                     switch (kind) {
                     case 0x34:
@@ -1146,11 +1143,11 @@ int BattleUnit_TryAddEffect(
                         break;
                     }
                     if (play) {
-                        int p = 0;
-                        Sound_PlaySeIndex(g_Sound, 0x23, p, 0, 0x7F, 0x40);
+                        int delay = 0;
+                        Sound_PlaySeIndex(g_Sound, 0x23, delay, 0, 0x7F, 0x40);
                     }
                 }
-                return r;
+                return added;
             }
         }
     }
@@ -1245,22 +1242,22 @@ void BattleUnit_ClearTurnEffects(BattleUnit *unit)
     }
 }
 
-static inline void A1(struct BattleHud *const &c, const int &t, int f)
+static inline void ShowHpRecovery(struct BattleHud *const &hud, const int &side, int hp)
 {
-    int a = -1;
-    if (f > 0)
-        a = f;
-    BattleHud_ShowRecovery(c, t, a, -1, 12, 0, 0, 0);
+    int shown = -1;
+    if (hp > 0)
+        shown = hp;
+    BattleHud_ShowRecovery(hud, side, shown, -1, 12, 0, 0, 0);
 }
 
-static inline void F(struct BattleHud *const &c, const int &t, int s)
+static inline void ShowMpRecovery(struct BattleHud *const &hud, const int &side, int mp)
 {
-    int b;
-    if (s > 0)
-        b = s;
+    int shown;
+    if (mp > 0)
+        shown = mp;
     else
-        b = -1;
-    BattleHud_ShowRecovery(c, t, -1, b, 12, 0, 0, 0);
+        shown = -1;
+    BattleHud_ShowRecovery(hud, side, -1, shown, 12, 0, 0, 0);
 }
 
 void BattleUnit_ShowTickResult(BattleUnit *update)
@@ -1277,10 +1274,10 @@ void BattleUnit_ShowTickResult(BattleUnit *update)
     }
     int changed = 0;
     if (update->tickMpLoss > 0) {
-        A1(battle->hud, update->side, update->tickMpLoss);
+        ShowHpRecovery(battle->hud, update->side, update->tickMpLoss);
         changed = 1;
     } else if (update->tickRecovery >= 1) {
-        F(battle->hud, update->side, update->tickRecovery);
+        ShowMpRecovery(battle->hud, update->side, update->tickRecovery);
         changed = 1;
     }
     if (changed) {
@@ -1365,9 +1362,9 @@ bool BattleUnit_RemoveBuffs(BattleUnit *unit, int mode)
     return r;
 }
 
-inline int Get(int (*t)[35], int i, int j)
+inline int TableAt(int (*table)[35], int row, int column)
 {
-    return t[i][j];
+    return table[row][column];
 }
 
 bool BattleUnit_StealBuffs(BattleUnit *unit, void *arg)
@@ -1378,8 +1375,9 @@ bool BattleUnit_StealBuffs(BattleUnit *unit, void *arg)
             if (HasAt(unit->effects, i, g_BuffEffects[k])) {
                 r = true;
                 BattleUnit_AddEffect((BattleUnit *)arg, g_StolenBuffEffects[k],
-                    Get(unit->effectIds, i, g_BuffEffects[k]), i, Get(unit->effectTypes, i, g_BuffEffects[k]),
-                    Get(unit->effectAmounts, i, g_BuffEffects[k]), Get(unit->effectTurns, i, g_BuffEffects[k]), 0);
+                    TableAt(unit->effectIds, i, g_BuffEffects[k]), i, TableAt(unit->effectTypes, i, g_BuffEffects[k]),
+                    TableAt(unit->effectAmounts, i, g_BuffEffects[k]), TableAt(unit->effectTurns, i, g_BuffEffects[k]),
+                    0);
                 unit->ClearEffect(i, g_BuffEffects[k]);
             }
         }
@@ -1512,21 +1510,21 @@ inline bool Get(const EffectGroup *group, int q, int r)
     return (group->flags[q] & (1 << r)) != 0;
 }
 
-inline int GetI(const int *p, int k)
+inline int IntAt(const int *values, int index)
 {
-    return p[k];
+    return values[index];
 }
 
-inline bool K1(const BattleUnit *unit, int n, int k)
+inline bool HasEffect(const BattleUnit *unit, int slot, int id)
 {
-    int q, r;
-    Flag_Split(k, &q, &r);
-    return Get(&unit->effects[n], q, r);
+    int word, bit;
+    Flag_Split(id, &word, &bit);
+    return Get(&unit->effects[slot], word, bit);
 }
 
-inline int T1(const BattleUnit *unit, int n, int k)
+inline int EffectTypeAt(const BattleUnit *unit, int slot, int id)
 {
-    return GetI(unit->effectTypes[n], k);
+    return IntAt(unit->effectTypes[slot], id);
 }
 
 bool BattleUnit_CureAilments(BattleUnit *unit, int kind)
@@ -1551,38 +1549,38 @@ bool BattleUnit_CureAilments(BattleUnit *unit, int kind)
                 }
             }
             for (j = 0; j < 7; j++) {
-                if (!K1(unit, j, 5) || T1(unit, j, 5) != 3) {
-                    if (!r && K1(unit, j, 5))
+                if (!HasEffect(unit, j, 5) || EffectTypeAt(unit, j, 5) != 3) {
+                    if (!r && HasEffect(unit, j, 5))
                         r = true;
                     unit->ClearEffect(j, 5);
                 }
-                if (!K1(unit, j, 6) || T1(unit, j, 6) != 3) {
-                    if (!r && K1(unit, j, 6))
+                if (!HasEffect(unit, j, 6) || EffectTypeAt(unit, j, 6) != 3) {
+                    if (!r && HasEffect(unit, j, 6))
                         r = true;
                     unit->ClearEffect(j, 6);
                 }
-                if (!K1(unit, j, 7) || T1(unit, j, 7) != 3) {
-                    if (!r && K1(unit, j, 7))
+                if (!HasEffect(unit, j, 7) || EffectTypeAt(unit, j, 7) != 3) {
+                    if (!r && HasEffect(unit, j, 7))
                         r = true;
                     unit->ClearEffect(j, 7);
                 }
-                if (!K1(unit, j, 8) || T1(unit, j, 8) != 3) {
-                    if (!r && K1(unit, j, 8))
+                if (!HasEffect(unit, j, 8) || EffectTypeAt(unit, j, 8) != 3) {
+                    if (!r && HasEffect(unit, j, 8))
                         r = true;
                     unit->ClearEffect(j, 8);
                 }
-                if (!K1(unit, j, 11) || T1(unit, j, 11) != 3) {
-                    if (!r && K1(unit, j, 11))
+                if (!HasEffect(unit, j, 11) || EffectTypeAt(unit, j, 11) != 3) {
+                    if (!r && HasEffect(unit, j, 11))
                         r = true;
                     unit->ClearEffect(j, 11);
                 }
-                if (!K1(unit, j, 25) || T1(unit, j, 25) != 3) {
-                    if (!r && K1(unit, j, 25))
+                if (!HasEffect(unit, j, 25) || EffectTypeAt(unit, j, 25) != 3) {
+                    if (!r && HasEffect(unit, j, 25))
                         r = true;
                     unit->ClearEffect(j, 25);
                 }
-                if (!K1(unit, j, 28) || T1(unit, j, 28) != 3) {
-                    if (!r && K1(unit, j, 28))
+                if (!HasEffect(unit, j, 28) || EffectTypeAt(unit, j, 28) != 3) {
+                    if (!r && HasEffect(unit, j, 28))
                         r = true;
                     unit->ClearEffect(j, 28);
                 }
@@ -1596,28 +1594,28 @@ bool BattleUnit_CureAilments(BattleUnit *unit, int kind)
                 unit->statusTypes[i] = 0;
             }
             for (j = 0; j < 7; j++) {
-                if (!r && K1(unit, j, 5))
+                if (!r && HasEffect(unit, j, 5))
                     r = true;
                 unit->ClearEffect(j, 5);
-                if (!r && K1(unit, j, 6))
+                if (!r && HasEffect(unit, j, 6))
                     r = true;
                 unit->ClearEffect(j, 6);
-                if (!r && K1(unit, j, 7))
+                if (!r && HasEffect(unit, j, 7))
                     r = true;
                 unit->ClearEffect(j, 7);
-                if (!r && K1(unit, j, 8))
+                if (!r && HasEffect(unit, j, 8))
                     r = true;
                 unit->ClearEffect(j, 8);
-                if (!r && K1(unit, j, 11))
+                if (!r && HasEffect(unit, j, 11))
                     r = true;
                 unit->ClearEffect(j, 11);
-                if (!r && K1(unit, j, 25))
+                if (!r && HasEffect(unit, j, 25))
                     r = true;
                 unit->ClearEffect(j, 25);
-                if (!r && K1(unit, j, 28))
+                if (!r && HasEffect(unit, j, 28))
                     r = true;
                 unit->ClearEffect(j, 28);
-                if (!r && K1(unit, j, 5))
+                if (!r && HasEffect(unit, j, 5))
                     r = true;
             }
         }
@@ -1632,31 +1630,31 @@ inline bool HasAt(EffectGroup *group, int j)
     return (group->flags[w] & (1 << k)) != 0;
 }
 
-FORCE_INLINE void AddParalysis(BattleUnit *unit, int b, int c, int threshold, int e)
+FORCE_INLINE void AddParalysis(BattleUnit *unit, int turns, int value, int threshold, int source)
 {
-    unit->SetAilment(8, b, c, threshold, e);
+    unit->SetAilment(8, turns, value, threshold, source);
     if (unit->side == 0 || unit->side == 1) {
         Battle *battle = Battle_Get();
         if (battle) {
             int side = unit->side;
-            Rng r;
+            Rng rng;
             for (int i = 0; i < 6; i++)
-                battle->side[side].paralyzed[i] = r.Next() % 100 <= threshold;
+                battle->side[side].paralyzed[i] = rng.Next() % 100 <= threshold;
         }
     }
 }
 
-FORCE_INLINE void AddAllStatChange(BattleUnit *unit, int a, int slot, int b, int c, int threshold)
+FORCE_INLINE void AddAllStatChange(BattleUnit *unit, int type, int slot, int turns, int value, int threshold)
 {
     if (slot == 0 && HasAt(unit->effects, 5))
         unit->ClearEffect(0, 5);
     else
-        unit->SetEffect(slot, 0, a, b, c, threshold);
+        unit->SetEffect(slot, 0, type, turns, value, threshold);
     if (slot == 0 && HasAt(unit->effects, 6))
         unit->ClearEffect(0, 6);
     else
-        unit->SetEffect(slot, 2, a, b, c, threshold);
-    unit->SetEffect(slot, 20, a, b, c, threshold);
+        unit->SetEffect(slot, 2, type, turns, value, threshold);
+    unit->SetEffect(slot, 20, type, turns, value, threshold);
 }
 
 extern bool BattleUnit_AddEffect(BattleUnit *unit, int op, int a, int slot, int b, int c, int threshold, int e)
@@ -1856,18 +1854,18 @@ extern bool BattleUnit_AddEffect(BattleUnit *unit, int op, int a, int slot, int 
     return true;
 }
 
-inline int Cnt(const BattleUnit *self, int k)
+inline int CountEffect(const BattleUnit *unit, int id)
 {
-    int n = 0;
+    int count = 0;
     for (int i = 0; i < 7; i++)
-        if (K1(self, i, k))
-            n++;
-    return n;
+        if (HasEffect(unit, i, id))
+            count++;
+    return count;
 }
 
 inline bool AnyF(const BattleUnit *self, int k)
 {
-    return Cnt(self, k) > 0;
+    return CountEffect(self, k) > 0;
 }
 
 #define AILMENT_ROW(op, flag)                                                                                          \

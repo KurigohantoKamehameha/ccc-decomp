@@ -78,7 +78,7 @@ void Battle_RollHiddenCmds(Battle *battle, int side)
     }
 }
 
-void Battle_PickShownCmds(Battle *battle, int side, int *out, int n)
+void Battle_PickShownCmds(Battle *battle, int side, int *out, int wanted)
 {
     BattlePattern pattern = battle->side[side].pattern;
     bool used[6];
@@ -88,58 +88,58 @@ void Battle_PickShownCmds(Battle *battle, int side, int *out, int n)
     used[3] = 0;
     used[4] = 0;
     used[5] = 0;
-    bool hit[6];
-    hit[0] = 0;
-    hit[1] = 0;
-    hit[2] = 0;
-    hit[3] = 0;
-    hit[4] = 0;
-    hit[5] = 0;
-    int total = 0;
+    bool picked[6];
+    picked[0] = 0;
+    picked[1] = 0;
+    picked[2] = 0;
+    picked[3] = 0;
+    picked[4] = 0;
+    picked[5] = 0;
+    int checked = 0;
     for (int i = 0; i < 6; i++)
         out[i] = -1;
-    Rng g;
+    Rng rng;
     int pos = 0;
-    while (n > 0) {
+    while (wanted > 0) {
         int best = 0;
         for (int i = 0; i < 6; i++)
             if (!used[i] && best < pattern.rates[i])
                 best = pattern.rates[i];
-        int k = 0;
-        int cand[6];
+        int candidateCount = 0;
+        int candidates[6];
         for (int i = 0; i < 6; i++) {
             if (!used[i] && best == pattern.rates[i]) {
-                if (pattern.rates[i] >= g.Next() % 100) {
-                    cand[k++] = i;
-                    hit[i] = 1;
+                if (pattern.rates[i] >= rng.Next() % 100) {
+                    candidates[candidateCount++] = i;
+                    picked[i] = 1;
                 }
                 used[i] = 1;
-                total++;
+                checked++;
             }
         }
-        if (k > 0) {
-            Random_ShuffleInts(cand, k);
-            for (int i = 0; i < k; i++) {
-                out[pos] = cand[i];
+        if (candidateCount > 0) {
+            Random_ShuffleInts(candidates, candidateCount);
+            for (int i = 0; i < candidateCount; i++) {
+                out[pos] = candidates[i];
                 pos++;
-                if (--n <= 0)
+                if (--wanted <= 0)
                     break;
             }
         }
-        if (total >= 6) {
-            if (n <= 0)
+        if (checked >= 6) {
+            if (wanted <= 0)
                 break;
-            int m = 0;
+            int restCount = 0;
             int rest[6];
             for (int i = 0; i < 6; i++)
-                if (used[i] && !hit[i])
-                    rest[m++] = i;
-            if (m > 0) {
-                Random_ShuffleInts(rest, m);
-                for (int i = 0; i < m; i++) {
+                if (used[i] && !picked[i])
+                    rest[restCount++] = i;
+            if (restCount > 0) {
+                Random_ShuffleInts(rest, restCount);
+                for (int i = 0; i < restCount; i++) {
                     out[pos] = rest[i];
                     pos++;
-                    if (--n <= 0)
+                    if (--wanted <= 0)
                         break;
                 }
             }
@@ -255,76 +255,76 @@ inline BattleUnit *At(BattleUnit **u, int i)
     return u[i];
 }
 
-void Battle_ResolveRandomCmds(Battle *battle, int idx)
+void Battle_ResolveRandomCmds(Battle *battle, int side)
 {
     BattleUnit *unit;
     for (int i = 0; i < 6; i++) {
-        unsigned char dn = battle->side[idx].used[i];
-        int c = battle->side[idx].cmd[i];
-        if (!dn) {
-            if (c == 4 || c == 7 || c == 0xD || c == 0x10 || c == 0xA) {
-                battle->side[idx].cmd[i] = 1;
-                c = 1;
-            } else if (c == 5 || c == 8 || c == 0xE || c == 0x11 || c == 0xB) {
-                battle->side[idx].cmd[i] = 2;
-                c = 2;
-            } else if (c == 6 || c == 9 || c == 0xF || c == 0x12 || c == 0xC) {
-                battle->side[idx].cmd[i] = 3;
-                c = 3;
+        unsigned char done = battle->side[side].used[i];
+        int cmd = battle->side[side].cmd[i];
+        if (!done) {
+            if (cmd == 4 || cmd == 7 || cmd == 0xD || cmd == 0x10 || cmd == 0xA) {
+                battle->side[side].cmd[i] = 1;
+                cmd = 1;
+            } else if (cmd == 5 || cmd == 8 || cmd == 0xE || cmd == 0x11 || cmd == 0xB) {
+                battle->side[side].cmd[i] = 2;
+                cmd = 2;
+            } else if (cmd == 6 || cmd == 9 || cmd == 0xF || cmd == 0x12 || cmd == 0xC) {
+                battle->side[side].cmd[i] = 3;
+                cmd = 3;
             }
         }
-        if (c == 0x13)
-            battle->side[idx].cmd[i] = BattleCmd_PickRandom(0, 0);
-        else if (c == 0x14) {
-            int r;
-            if (i == 0 || BattleCmd_IsSkill(battle->side[idx].cmd[i - 1]))
-                r = BattleCmd_PickRandom(0, 0);
+        if (cmd == 0x13)
+            battle->side[side].cmd[i] = BattleCmd_PickRandom(0, 0);
+        else if (cmd == 0x14) {
+            int result;
+            if (i == 0 || BattleCmd_IsSkill(battle->side[side].cmd[i - 1]))
+                result = BattleCmd_PickRandom(0, 0);
             else
-                r = BattleCmd_PickRandom(1, battle->side[idx].cmd[i - 1]);
-            battle->side[idx].cmd[i] = r;
-        } else if (c == 0x22) {
-            unit = At(battle->units, idx);
-            battle->side[idx].cmd[i] = Chara_PickSkillCmd(unit->actor, 0);
-        } else if (c == 0x23) {
-            unit = At(battle->units, idx);
-            battle->side[idx].cmd[i] = Chara_PickSkillCmd(unit->actor, 1);
-        } else if (c == 0x24) {
-            unit = At(battle->units, idx);
-            battle->side[idx].cmd[i] = Chara_PickSkillCmd(unit->actor, 2);
-        } else if (c == 0x25 || c == 0x26 || c == 0x27) {
-            int p = i != 0 ? battle->side[idx].cmd[i - 1] : 0;
-            bool r;
+                result = BattleCmd_PickRandom(1, battle->side[side].cmd[i - 1]);
+            battle->side[side].cmd[i] = result;
+        } else if (cmd == 0x22) {
+            unit = At(battle->units, side);
+            battle->side[side].cmd[i] = Chara_PickSkillCmd(unit->actor, 0);
+        } else if (cmd == 0x23) {
+            unit = At(battle->units, side);
+            battle->side[side].cmd[i] = Chara_PickSkillCmd(unit->actor, 1);
+        } else if (cmd == 0x24) {
+            unit = At(battle->units, side);
+            battle->side[side].cmd[i] = Chara_PickSkillCmd(unit->actor, 2);
+        } else if (cmd == 0x25 || cmd == 0x26 || cmd == 0x27) {
+            int previous = i != 0 ? battle->side[side].cmd[i - 1] : 0;
+            bool result;
             if (i == 0)
-                r = true;
-            else if (p == 4 || p == 7 || p == 0xD || p == 0x10 || p == 0xA)
-                r = true;
-            else if (p == 5 || p == 8 || p == 0xE || p == 0x11 || p == 0xB)
-                r = true;
-            else if (p == 6 || p == 9 || p == 0xF || p == 0x12 || p == 0xC)
-                r = true;
-            else if (BattleCmd_IsSkill(p))
-                r = true;
+                result = true;
+            else if (previous == 4 || previous == 7 || previous == 0xD || previous == 0x10 || previous == 0xA)
+                result = true;
+            else if (previous == 5 || previous == 8 || previous == 0xE || previous == 0x11 || previous == 0xB)
+                result = true;
+            else if (previous == 6 || previous == 9 || previous == 0xF || previous == 0x12 || previous == 0xC)
+                result = true;
+            else if (BattleCmd_IsSkill(previous))
+                result = true;
             else {
-                r = false;
-                battle->side[idx].cmd[i] = p;
+                result = false;
+                battle->side[side].cmd[i] = previous;
             }
-            if (r) {
-                if (battle->side[idx].cmd[i] == 0x25)
-                    battle->side[idx].cmd[i] = 1;
-                else if (battle->side[idx].cmd[i] == 0x26)
-                    battle->side[idx].cmd[i] = 2;
-                else if (battle->side[idx].cmd[i] == 0x27)
-                    battle->side[idx].cmd[i] = 3;
+            if (result) {
+                if (battle->side[side].cmd[i] == 0x25)
+                    battle->side[side].cmd[i] = 1;
+                else if (battle->side[side].cmd[i] == 0x26)
+                    battle->side[side].cmd[i] = 2;
+                else if (battle->side[side].cmd[i] == 0x27)
+                    battle->side[side].cmd[i] = 3;
             }
-        } else if (c == 0x28 || c == 0x29 || c == 0x2A) {
-            Rng g;
-            int r = g.Next() % 2;
-            if (battle->side[idx].cmd[i] == 0x28)
-                battle->side[idx].cmd[i] = r == 0 ? 2 : 1;
-            else if (battle->side[idx].cmd[i] == 0x29)
-                battle->side[idx].cmd[i] = r == 0 ? 2 : 3;
-            else if (battle->side[idx].cmd[i] == 0x2A)
-                battle->side[idx].cmd[i] = r == 0 ? 1 : 3;
+        } else if (cmd == 0x28 || cmd == 0x29 || cmd == 0x2A) {
+            Rng rng;
+            int result = rng.Next() % 2;
+            if (battle->side[side].cmd[i] == 0x28)
+                battle->side[side].cmd[i] = result == 0 ? 2 : 1;
+            else if (battle->side[side].cmd[i] == 0x29)
+                battle->side[side].cmd[i] = result == 0 ? 2 : 3;
+            else if (battle->side[side].cmd[i] == 0x2A)
+                battle->side[side].cmd[i] = result == 0 ? 1 : 3;
         }
     }
 }
@@ -340,136 +340,136 @@ struct Iv {
     int v[256];
 };
 
-inline void Clr(BattleHud *self, int i)
+inline void ClearSupportMark(BattleHud *hud, int i)
 {
-    self->supportMarks[i].on = 0;
-    self->supportMarks[i].time = 0;
+    hud->supportMarks[i].on = 0;
+    hud->supportMarks[i].time = 0;
 }
 
-inline bool On(const BattleHud *self)
+inline bool IsSupportOpen(const BattleHud *self)
 {
     return self->supportFlags & HUD_SUPPORT_OPEN;
 }
 
-inline bool P3C(const Pd &p)
+inline bool IsCirclePressed(const Pd &p)
 {
     return p.pressed6 == 0;
 }
 
-inline bool P54(const Pd &p)
+inline bool IsCrossPressed(const Pd &p)
 {
     return p.pressed9 == 0;
 }
 
-inline void Se(int n, bool c = true)
+inline void PlayHudSe(int id, bool isCommon = true)
 {
-    Sound_PlaySeIndex(g_Sound, n, c, 0, 0x7F, 0x40);
+    Sound_PlaySeIndex(g_Sound, id, isCommon, 0, 0x7F, 0x40);
 }
 
-inline void Ad(int &a, int v)
+inline void AddTo(int &total, int amount)
 {
-    a += v;
+    total += amount;
 }
 
-inline int Low(int v)
+inline int AtLeastZero(int value)
 {
-    int r = 0;
-    bool n = v < 0;
-    if (!n)
-        r = v;
-    return r;
+    int result = 0;
+    bool negative = value < 0;
+    if (!negative)
+        result = value;
+    return result;
 }
 
 int Battle_UpdateCmdSelect(Battle *battle)
 {
-    int res = 0;
+    int result = 0;
     if (!battle->hud)
-        return res;
+        return result;
     if (BattleHud_IsCmdPanelDone(battle->hud))
         return 1;
     if (battle->hud->cmdPanelKind == 3)
-        return res;
+        return result;
     switch (battle->cmdSelectStep) {
     case 0:
-        if (P3C((*(Pd *)&g_Pad))) {
+        if (IsCirclePressed((*(Pd *)&g_Pad))) {
             if (battle->actionIdx >= 6)
-                Se(7);
-            else if (Battle_IsFoeFlagged() == 1 && !On(battle->hud)) {
+                PlayHudSe(7);
+            else if (Battle_IsFoeFlagged() == 1 && !IsSupportOpen(battle->hud)) {
                 BattleHud_OpenDialog(battle->hud);
                 battle->cmdSelectStep++;
-                return res;
-            } else if (!Battle_IsFoeFlagged() && !On(battle->hud))
-                Se(7);
+                return result;
+            } else if (!Battle_IsFoeFlagged() && !IsSupportOpen(battle->hud))
+                PlayHudSe(7);
         }
         break;
     case 1:
-        int r = BattleHud_GetDialogResult(battle->hud);
-        if (r > 0) {
+        int answer = BattleHud_GetDialogResult(battle->hud);
+        if (answer > 0) {
             battle->resultFlags |= BATTLE_ESCAPE_CHOSEN;
             Battle_Finish(battle);
             return 1;
         }
-        if (r < 0)
+        if (answer < 0)
             battle->cmdSelectStep = 0;
-        return res;
+        return result;
     }
     int *actionIdx = &battle->actionIdx;
-    bool ok = false;
-    bool top = false;
-    int v = 0;
+    bool unchanged = false;
+    bool finished = false;
+    int cost = 0;
     if (*actionIdx >= 6) {
-        if (P54((*(Pd *)&g_Pad)) && !On(battle->hud)) {
+        if (IsCrossPressed((*(Pd *)&g_Pad)) && !IsSupportOpen(battle->hud)) {
             BattleHud_OpenCmdPanel(battle->hud, 3, 1, 0, 1);
             for (int i = 0; i < 6; i++)
                 Battle_ResolveFoeCmd(battle, ((int *)&battle->side), (BattleCmds *)&battle->side[1].cmd[0], i);
-            Se(4);
+            PlayHudSe(4);
         } else
-            ok = 1;
+            unchanged = 1;
     } else {
-        int d = 0;
-        if (!On(battle->hud))
-            d = Battle_TryChangeCmd(battle, v, ((int *)&battle->side), *actionIdx);
-        if (d)
-            *actionIdx += d;
+        int moved = 0;
+        if (!IsSupportOpen(battle->hud))
+            moved = Battle_TryChangeCmd(battle, cost, ((int *)&battle->side), *actionIdx);
+        if (moved)
+            *actionIdx += moved;
         else
-            ok = 1;
+            unchanged = 1;
         if (*actionIdx >= 6) {
-            top = 1;
+            finished = 1;
             BattleHud_OpenCmdPanel(battle->hud, 2, 1, 0, 1);
         }
     }
-    if (ok && Pad_IsFastRepeat((PadRepeat *)((Pd *)&g_Pad), 0xA) && !On(battle->hud)) {
+    if (unchanged && Pad_IsFastRepeat((PadRepeat *)((Pd *)&g_Pad), 0xA) && !IsSupportOpen(battle->hud)) {
         if (*actionIdx < 6) {
             if (*actionIdx == 0 && ((Iv *)&((Iv *)battle)->v[*actionIdx])->v[0x41] == 0) {
                 if (battle->side[0].supportAction == *actionIdx && ((Iv *)battle)->v[0x7F] != -1)
-                    Se(5);
+                    PlayHudSe(5);
             } else
-                Se(5);
+                PlayHudSe(5);
             if (BattleCmd_IsHougu(battle->side[0].cmd[*actionIdx])) {
                 if (battle->side[0].houguCount > 0)
                     battle->side[0].houguCount--;
             }
-            v = Battle_GetCmdMpCost(battle, v, *actionIdx);
+            cost = Battle_GetCmdMpCost(battle, cost, *actionIdx);
             Battle *current = Battle_Get();
             if (current)
-                Ad(current->side[0].mpUsed, -v);
+                AddTo(current->side[0].mpUsed, -cost);
             battle->side[0].cmd[*actionIdx] = 0;
             if (battle->side[0].supportAction == *actionIdx)
                 ((Iv *)battle)->v[0x7F] = -1;
-            Clr(battle->hud, *actionIdx);
+            ClearSupportMark(battle->hud, *actionIdx);
         }
         *actionIdx = *actionIdx - 1;
-        *actionIdx = Low(*actionIdx);
+        *actionIdx = AtLeastZero(*actionIdx);
         if (*actionIdx == 5) {
             BattleHud_OpenCmdPanel(battle->hud, 2, 1, 1, 1);
-            Se(5);
+            PlayHudSe(5);
         }
     }
-    if (*actionIdx >= 6 && top) {
+    if (*actionIdx >= 6 && finished) {
         *actionIdx = 6;
         battle->side[0].pickedCmd = 0;
     }
-    return res;
+    return result;
 }
 
 struct BattleCmds {
@@ -733,9 +733,9 @@ int Battle_JudgeCmds(Battle *battle, int *c)
     return Judge(c);
 }
 
-inline int At2(int *c, int i)
+inline int At2(int *values, int i)
 {
-    return c[i];
+    return values[i];
 }
 
 void Battle_JudgeNextCmds(Battle *battle)

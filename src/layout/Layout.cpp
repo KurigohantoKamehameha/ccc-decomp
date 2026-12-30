@@ -1371,25 +1371,6 @@ inline Vec2WA ToCam(float x, float y)
     SUV(3, d);                                                                                                         \
     Gfx_DrawPoly(v, x, y, mobPart->blend, mobPart->flip, id, mobLayout->layer, mobPart->priority);
 
-#define TRIANGLE(a, b, c)                                                                                              \
-    SPOS(0, a);                                                                                                        \
-    SPOS(1, b);                                                                                                        \
-    SPOS(2, c);                                                                                                        \
-    SUV(0, a);                                                                                                         \
-    SUV(1, b);                                                                                                         \
-    SUV(2, c);                                                                                                         \
-    Gfx_DrawTriangle(x, y, v, mobPart->blend, mobPart->flip, id, mobLayout->layer, mobPart->priority);
-#define QUAD(a, b, c, d)                                                                                               \
-    SPOS(0, a);                                                                                                        \
-    SPOS(1, b);                                                                                                        \
-    SPOS(2, c);                                                                                                        \
-    SPOS(3, d);                                                                                                        \
-    SUV(0, a);                                                                                                         \
-    SUV(1, b);                                                                                                         \
-    SUV(2, c);                                                                                                         \
-    SUV(3, d);                                                                                                         \
-    Gfx_DrawPoly(v, x, y, mobPart->blend, mobPart->flip, id, mobLayout->layer, mobPart->priority);
-
 int Layout_DrawPartA(MobLayout *mobLayout, MobPart *mobPart, int color, int no, float x, float y)
 {
     Mat44A m, w, pm, r, q;

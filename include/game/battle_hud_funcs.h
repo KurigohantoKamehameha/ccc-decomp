@@ -37,7 +37,7 @@ void BattleHud_DrawResult(BattleHud *hud);
 void BattleHud_DrawResultRow(BattleHud *hud, int *values, int kind);
 void BattleHud_DrawSkillList(BattleHud *hud);
 void BattleHud_DrawSkillRow(int iconX, int iconY, int nameX, int nameY, int costX, int costY, int skill, unsigned int color, int row, Actor *actor, unsigned char selected, unsigned int iconColor);
-int BattleHud_DrawSprite(float x, float y, float sx, float sy, float angle, unsigned int color, int a, int b, int id, int layer, int priority, unsigned char right, unsigned char down);
+int BattleHud_DrawSprite(float x, float y, float scaleX, float scaleY, float angle, unsigned int color, int srcX, int srcY, int id, int layer, int priority, unsigned char right, unsigned char down);
 void BattleHud_DrawStatusIcons(BattleHud *hud, int who);
 void BattleHud_DrawSupport(BattleHud *battleHud);
 void BattleHud_DrawUnitName(BattleUnit *view, int which, int pri);

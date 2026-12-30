@@ -130,7 +130,7 @@ inline void Set(GameCamera *self, int id, bool camAnimLoop, const Vec3W &pos, fl
     self->flags |= CAMERA_DIRTY;
 }
 
-int BattleUnit_StartShot(BattleUnit *unit, int id, int pri, int c, int d)
+int BattleUnit_StartShot(BattleUnit *unit, int id, int priority, int cond, int playsCamAnim)
 {
     Battle *battle = (Battle_Get());
     if (battle) {
@@ -139,29 +139,29 @@ int BattleUnit_StartShot(BattleUnit *unit, int id, int pri, int c, int d)
             ((action == 0xB && unit->side == 0) || (action == 0xC && unit->side == 1)))
             return 0;
     }
-    int cur = g_Camera->shotPriority;
-    int r = BattleUnit_CheckCond(unit, c);
-    if (cur == -1 || cur >= pri) {
-        if (r) {
-            g_Camera->shotPriority = pri;
-            if (d) {
+    int current = g_Camera->shotPriority;
+    int happens = BattleUnit_CheckCond(unit, cond);
+    if (current == -1 || current >= priority) {
+        if (happens) {
+            g_Camera->shotPriority = priority;
+            if (playsCamAnim) {
                 Pos3 dir;
                 Pos3 pos(0.0f, 0.0f, 1.0f);
-                GameCamera *cam = g_Camera;
-                int n = (int)CamBank_Find((CamBank *)unit->camBank, id);
+                GameCamera *camera = g_Camera;
+                int camAnim = (int)CamBank_Find((CamBank *)unit->camBank, id);
                 BattleUnit_GetForward(unit, (Vec3 *)&dir);
-                Set(cam, n, false, *(Vec3W *)&unit->position, Vec3_YawDiff(&pos, &dir));
+                Set(camera, camAnim, false, *(Vec3W *)&unit->position, Vec3_YawDiff(&pos, &dir));
                 if (unit->side >= 2)
                     BattleUnit_SetTurnTarget(unit, 0, 0);
             } else {
                 Battle *battle = (Battle_Get());
                 if (battle) {
                     if (id != -1) {
-                        BattleCameraShot rec = battle->camera->shots[id];
-                        if (rec.freezeFrames > 0) {
-                            battle->freezeFrames = rec.freezeFrames;
+                        BattleCameraShot shot = battle->camera->shots[id];
+                        if (shot.freezeFrames > 0) {
+                            battle->freezeFrames = shot.freezeFrames;
                             battle->timeFlags |= BATTLE_TIME_FROZEN;
-                            int delay = rec.delay;
+                            int delay = shot.delay;
                             int side = unit->side;
                             battle->nextShotDelay = delay;
                             battle->nextShotId = id;
@@ -186,7 +186,7 @@ int BattleUnit_StartShot(BattleUnit *unit, int id, int pri, int c, int d)
             }
         }
     }
-    return r;
+    return happens;
 }
 
 void BattleUnit_QueueShake(BattleUnit *owner, int index, int value, int extra, float first, float second, int flags)
@@ -224,15 +224,15 @@ int BattleUnit_RunShakeEvents(BattleUnit *unit)
 
 struct O;
 
-int BattleUnit_StartShake(BattleUnit *unit, int mode, int duration, float c, float d, int cond)
+int BattleUnit_StartShake(BattleUnit *unit, int mode, int duration, float strengthX, float strengthY, int cond)
 {
-    int r;
+    int happens;
     if (!Battle_Get())
         return 0;
-    r = BattleUnit_CheckCond(unit, cond);
-    if (r)
-        GameCamera_StartShake(g_Camera, mode, duration, c, d);
-    return r;
+    happens = BattleUnit_CheckCond(unit, cond);
+    if (happens)
+        GameCamera_StartShake(g_Camera, mode, duration, strengthX, strengthY);
+    return happens;
 }
 
 void BattleUnit_QueueShow(BattleUnit *owner, int index, unsigned char enabled, int kind, int extra)
@@ -468,13 +468,13 @@ void BattleUnit_QueueEffectDelete(BattleUnit *owner, int index, int value, int s
     }
 }
 
-int BattleUnit_DeleteEffectIf(BattleUnit *unit, int p1, int p2)
+int BattleUnit_DeleteEffectIf(BattleUnit *unit, int id, int cond)
 {
-    int result = BattleUnit_CheckCond(unit, p2);
+    int result = BattleUnit_CheckCond(unit, cond);
     if (result == 0) {
         return result;
     }
-    BattleUnit_DeleteEffectById(unit, p1);
+    BattleUnit_DeleteEffectById(unit, id);
     return result;
 }
 
@@ -743,19 +743,19 @@ int BattleUnit_RunFaceEvents(BattleUnit *unit)
     return 0;
 }
 
-int BattleUnit_SelectFace(BattleUnit *unit, int p1, int p2)
+int BattleUnit_SelectFace(BattleUnit *unit, int face, int cond)
 {
     if (unit == 0) {
         return 0;
     }
-    if (p1 < 0) {
+    if (face < 0) {
         return 0;
     }
-    int result = BattleUnit_CheckCond(unit, p2);
+    int result = BattleUnit_CheckCond(unit, cond);
     if (result == 0) {
         return 0;
     }
-    Actor_SelectFace(unit->actor, p1);
+    Actor_SelectFace(unit->actor, face);
     return 0;
 }
 
@@ -835,9 +835,9 @@ inline bool Busy(int *f)
     return (*f & 8) || (*f & 0x10);
 }
 
-int BattleUnit_ShowDamageNumber(BattleUnit *unit, int a, int b, int c, int d)
+int BattleUnit_ShowDamageNumber(BattleUnit *unit, int kind, int b, int c, int cond)
 {
-    if (a >= 0 && BattleUnit_CheckCond(unit, d)) {
+    if (kind >= 0 && BattleUnit_CheckCond(unit, cond)) {
         if (!((unit->kind == 0x17 || unit->kind == 0x19 || unit->kind == 0x16) && unit->state == 0x1F) &&
             !((unit->kind == CHARA_ELIZABETH || unit->kind == CHARA_ELIZABETH_2 ||
                   unit->kind == CHARA_ELIZABETH_PARTNER) &&
@@ -848,7 +848,7 @@ int BattleUnit_ShowDamageNumber(BattleUnit *unit, int a, int b, int c, int d)
             !(unit->kind == CHARA_BB && unit->state == 0x1F)) {
             Battle *battle = Battle_Get();
             if (battle)
-                BattleHud_ShowDamage(battle->hud, unit->side, unit->damageTotal, a, b, c, unit->hitFlags);
+                BattleHud_ShowDamage(battle->hud, unit->side, unit->damageTotal, kind, b, c, unit->hitFlags);
         }
         Battle *battle = Battle_Get();
         if (battle && !Busy(battle->unitFlags))
@@ -885,24 +885,24 @@ int BattleUnit_RunFieldEvents(BattleUnit *unit)
     return 0;
 }
 
-int BattleUnit_ChangeField(BattleUnit *unit, int a, int b)
+int BattleUnit_ChangeField(BattleUnit *unit, int slot, int cond)
 {
-    if (BattleUnit_CheckCond(unit, b)) {
-        Battle *bt = Battle_Get();
-        if (bt) {
-            int cur = BattleEffect_GetBaseFieldSlot();
-            int k = a;
-            if (a == -1)
-                k = cur;
-            int kk = k;
-            int old = BattleEffect_GetFieldSlot();
-            BattleEffect_SetFieldSlot(kk);
+    if (BattleUnit_CheckCond(unit, cond)) {
+        Battle *current = Battle_Get();
+        if (current) {
+            int baseSlot = BattleEffect_GetBaseFieldSlot();
+            int newSlot = slot;
+            if (slot == -1)
+                newSlot = baseSlot;
+            int shownSlot = newSlot;
+            int oldSlot = BattleEffect_GetFieldSlot();
+            BattleEffect_SetFieldSlot(shownSlot);
             if (BattleEffect_GetFieldSlot() != 3) {
-                if ((k == 1 || k == 2) && a != -1) {
-                    int v = 3;
+                if ((newSlot == 1 || newSlot == 2) && slot != -1) {
+                    int turns = 3;
                     if (unit->kind == CHARA_CASTER || unit->kind == CHARA_CASTER_3)
-                        v = 1;
-                    bt->houguFieldTurns = v;
+                        turns = 1;
+                    current->houguFieldTurns = turns;
                     if (unit->kind == CHARA_ARCHER || unit->kind == CHARA_ARCHER_3) {
                         unit->chargeLevel = 10;
                         if (unit->GetKind() == CHARA_ARCHER_3 && unit->side == 1) {
@@ -926,18 +926,18 @@ int BattleUnit_ChangeField(BattleUnit *unit, int a, int b)
                             unit->foe->ClearEffect(0, 0x1B);
                     }
                 }
-                void *field = (void *)BattleEffect_GetField(kk);
+                void *field = (void *)BattleEffect_GetField(shownSlot);
                 if (field)
                     FieldMap_RestoreBloom((FieldMap *)field);
-                Battle_BindFieldTint(bt);
-                if (a != -1) {
-                    if (unit->side == 0 && k == 1)
+                Battle_BindFieldTint(current);
+                if (slot != -1) {
+                    if (unit->side == 0 && newSlot == 1)
                         BattleEffect_SetBaseFieldSlot(0);
-                    else if (unit->side == 1 && k == 2)
+                    else if (unit->side == 1 && newSlot == 2)
                         BattleEffect_SetBaseFieldSlot(0);
                 }
             } else
-                BattleEffect_SetBaseFieldSlot(old);
+                BattleEffect_SetBaseFieldSlot(oldSlot);
         }
     }
     return 0;
@@ -1100,33 +1100,33 @@ int BattleUnit_RunFieldFadeEvents(BattleUnit *unit)
     return 0;
 }
 
-int BattleUnit_StartFieldFade(BattleUnit *unit, int a, int b, int c)
+int BattleUnit_StartFieldFade(BattleUnit *unit, int mode, int frames, int cond)
 {
     Battle *battle = Battle_Get();
     if (!battle) {
         return 0;
     }
     {
-        int act = Battle_CurAction(battle);
-        if (act == 11 || act == 12) {
-            if (act == 11 && unit->side == 0) {
+        int action = Battle_CurAction(battle);
+        if (action == 11 || action == 12) {
+            if (action == 11 && unit->side == 0) {
                 return 0;
             }
-            if (act == 12 && unit->side == 1) {
+            if (action == 12 && unit->side == 1) {
                 return 0;
             }
         }
     }
-    if (!BattleUnit_CheckCond(unit, c)) {
+    if (!BattleUnit_CheckCond(unit, cond)) {
         return 0;
     }
     for (int i = 0; i < 3; i++) {
-        void *x = (void *)BattleEffect_GetField(i);
-        if (x) {
-            if (a == 0)
-                FieldMap_FadeDark((unsigned int *)x, b);
-            else if (a == 1)
-                FieldMap_FadeBack((unsigned int *)x, b);
+        void *field = (void *)BattleEffect_GetField(i);
+        if (field) {
+            if (mode == 0)
+                FieldMap_FadeDark((unsigned int *)field, frames);
+            else if (mode == 1)
+                FieldMap_FadeBack((unsigned int *)field, frames);
         }
     }
     return 0;
@@ -1161,13 +1161,13 @@ int BattleUnit_RunFadeEvents(BattleUnit *unit)
     return 0;
 }
 
-int BattleUnit_FadeIf(BattleUnit *unit, int p1, int p2, int p3)
+int BattleUnit_FadeIf(BattleUnit *unit, int frames, int fadesIn, int cond)
 {
-    int result = BattleUnit_CheckCond(unit, p3);
+    int result = BattleUnit_CheckCond(unit, cond);
     if (result == 0) {
         return 0;
     }
-    BattleUnit_StartFade(unit, ((p2 != 0) & 0xFF), p1);
+    BattleUnit_StartFade(unit, ((fadesIn != 0) & 0xFF), frames);
     return 0;
 }
 
@@ -1243,12 +1243,12 @@ int BattleUnit_RunMoveEvents(BattleUnit *unit)
     return 0;
 }
 
-inline int K(const BattleUnit *battleUnit)
+inline int RoleOf(const BattleUnit *battleUnit)
 {
     return battleUnit->role;
 }
 
-inline BattleUnit *F4(const BattleUnit *battleUnit)
+inline BattleUnit *FoeOf(const BattleUnit *battleUnit)
 {
     return battleUnit->foe;
 }
@@ -1274,76 +1274,77 @@ struct MoveToBattle {
     }
 };
 
-inline void Normalize(Pos3 &d, const Pos3 &a)
+inline void Normalize(Pos3 &out, const Pos3 &vec)
 {
     Pos3 pos;
-    Vfpu_Vec3Normalize(&pos, &a);
-    d.x = pos.x;
-    d.y = pos.y;
-    d.z = pos.z;
+    Vfpu_Vec3Normalize(&pos, &vec);
+    out.x = pos.x;
+    out.y = pos.y;
+    out.z = pos.z;
 }
 
-inline void Scale(Pos3 &d, const Pos3 &a, float k)
+inline void Scale(Pos3 &out, const Pos3 &vec, float factor)
 {
     Pos3 pos;
-    Vfpu_Vec3Scale(&pos, &a, k);
-    d.x = pos.x;
-    d.y = pos.y;
-    d.z = pos.z;
+    Vfpu_Vec3Scale(&pos, &vec, factor);
+    out.x = pos.x;
+    out.y = pos.y;
+    out.z = pos.z;
 }
 
-inline void Add(Pos3 &d, const Pos3 &a, const Pos3 &b)
+inline void Add(Pos3 &out, const Pos3 &a, const Pos3 &other)
 {
-    Pos3 r, t;
-    const Pos3 *q = &b;
-    Vfpu_Vec3Add(&t, &a, q);
-    r.x = t.x;
-    r.y = t.y;
-    r.z = t.z;
-    d = r;
+    Pos3 sum, raw;
+    const Pos3 *second = &other;
+    Vfpu_Vec3Add(&raw, &a, second);
+    sum.x = raw.x;
+    sum.y = raw.y;
+    sum.z = raw.z;
+    out = sum;
 }
 
-int BattleUnit_MoveTo(BattleUnit *unit, int mode, int kind, int id, float x, float y, float z)
+int BattleUnit_MoveTo(BattleUnit *unit, int mode, int kind, int cond, float x, float y, float z)
 {
     MoveToBattle *battle = (MoveToBattle *)Battle_Get();
     if (battle) {
-        int At = battle->At(battle->actionIdx);
-        if ((At == 0xB || At == 0xC) && ((At == 0xB && unit->side == 0) || (At == 0xC && unit->side == 1)))
+        int action = battle->At(battle->actionIdx);
+        if ((action == 0xB || action == 0xC) &&
+            ((action == 0xB && unit->side == 0) || (action == 0xC && unit->side == 1)))
             return 0;
     }
-    if (!BattleUnit_CheckCond(unit, id))
+    if (!BattleUnit_CheckCond(unit, cond))
         return 0;
     if (!battle)
         return 0;
     if (mode == 0) {
         if (kind == 0) {
-            Pos3 p(x, y, z);
-            (*(Pos3 *)&unit->position) = p;
+            Pos3 target(x, y, z);
+            (*(Pos3 *)&unit->position) = target;
             BattleUnit_Update(unit);
         } else if (kind == 2) {
-            Pos3 dir, off, side, n, fwd, pos;
-            BattleUnit_GetForward((BattleUnit *)unit, (Vec3 *)&dir);
-            Normalize(fwd, dir);
-            Pos3 *pf = &fwd;
+            Pos3 forward, offset, side, axis, direction, pos;
+            BattleUnit_GetForward((BattleUnit *)unit, (Vec3 *)&forward);
+            Normalize(direction, forward);
+            Pos3 *directionPtr = &direction;
             pos.x = unit->position.x;
             pos.y = unit->position.y;
             pos.z = unit->position.z;
-            Pos3 *pp = &pos, *ps = &side;
-            Normalize(n, *pf);
-            Vec3_RotateY((Vec3 *)ps, (Vec3 *)&n, 1.5707964f);
-            Scale(off, *ps, x);
-            Add(pos, *pp, off);
-            Scale(n, *pf, z);
-            Add(pos, *pp, n);
+            Pos3 *posPtr = &pos, *sidePtr = &side;
+            Normalize(axis, *directionPtr);
+            Vec3_RotateY((Vec3 *)sidePtr, (Vec3 *)&axis, 1.5707964f);
+            Scale(offset, *sidePtr, x);
+            Add(pos, *posPtr, offset);
+            Scale(axis, *directionPtr, z);
+            Add(pos, *posPtr, axis);
             pos.y += y;
-            int kk = K(unit);
-            if (kk == 1) {
+            int role = RoleOf(unit);
+            if (role == 1) {
                 BattleUnit *master = unit->master;
                 if (master) {
                     (*(Pos3 *)&master->position) = pos;
                     BattleUnit_Update(master);
                 }
-            } else if (kk == 2) {
+            } else if (role == 2) {
                 BattleUnit *servant = unit->servant;
                 if (servant) {
                     (*(Pos3 *)&servant->position) = pos;
@@ -1351,33 +1352,33 @@ int BattleUnit_MoveTo(BattleUnit *unit, int mode, int kind, int id, float x, flo
                 }
             }
         } else if (kind == 1) {
-            Pos3 dir, off, side, n, fwd, pos;
-            BattleUnit_GetForward((BattleUnit *)unit, (Vec3 *)&dir);
-            Normalize(fwd, dir);
-            Pos3 *pf = &fwd;
+            Pos3 forward, offset, side, axis, direction, pos;
+            BattleUnit_GetForward((BattleUnit *)unit, (Vec3 *)&forward);
+            Normalize(direction, forward);
+            Pos3 *directionPtr = &direction;
             pos.x = unit->position.x;
             pos.y = unit->position.y;
             pos.z = unit->position.z;
-            Pos3 *pp = &pos, *ps = &side;
-            Normalize(n, *pf);
-            Vec3_RotateY((Vec3 *)ps, (Vec3 *)&n, 1.5707964f);
-            Scale(off, *ps, x);
-            Add(pos, *pp, off);
-            Scale(n, *pf, z);
-            Add(pos, *pp, n);
+            Pos3 *posPtr = &pos, *sidePtr = &side;
+            Normalize(axis, *directionPtr);
+            Vec3_RotateY((Vec3 *)sidePtr, (Vec3 *)&axis, 1.5707964f);
+            Scale(offset, *sidePtr, x);
+            Add(pos, *posPtr, offset);
+            Scale(axis, *directionPtr, z);
+            Add(pos, *posPtr, axis);
             pos.y += y;
-            (*(Pos3 *)&F4(unit)->position) = pos;
+            (*(Pos3 *)&FoeOf(unit)->position) = pos;
             BattleUnit_Update(unit->foe);
         }
     } else if (mode == 1 || mode == 2) {
-        Pos3 p0, p1;
-        Battle_GetBasePositions((Battle *)battle, mode != 1, (UnitPosition *)&p0, (UnitPosition *)&p1);
-        Pos3 *q0 = &p0, *q1 = &p1;
-        BattleUnit **sd = battle->side;
-        (*(Pos3 *)&sd[0]->position) = *q0;
-        (*(Pos3 *)&sd[1]->position) = *q1;
-        BattleUnit_Update(sd[0]);
-        BattleUnit_Update(sd[1]);
+        Pos3 firstPos, secondPos;
+        Battle_GetBasePositions((Battle *)battle, mode != 1, (UnitPosition *)&firstPos, (UnitPosition *)&secondPos);
+        Pos3 *firstPtr = &firstPos, *secondPtr = &secondPos;
+        BattleUnit **units = battle->side;
+        (*(Pos3 *)&units[0]->position) = *firstPtr;
+        (*(Pos3 *)&units[1]->position) = *secondPtr;
+        BattleUnit_Update(units[0]);
+        BattleUnit_Update(units[1]);
     }
     return 0;
 }
@@ -1455,16 +1456,16 @@ int BattleUnit_RunShiftEvents(BattleUnit *unit)
     return 0;
 }
 
-int BattleUnit_SetShift(BattleUnit *unit, int ev, int p2, int p3, int p4)
+int BattleUnit_SetShift(BattleUnit *unit, int r, int g, int b, int cond)
 {
-    int result = BattleUnit_CheckCond(unit, p4);
+    int result = BattleUnit_CheckCond(unit, cond);
     if (result == 0) {
         return result;
     }
-    g_GameState.screenParams[7] = ev;
-    g_GameState.screenParams[8] = p2;
-    // Original bug: p3 is never used, the second value gets p2 as well.
-    g_GameState.screenParams[9] = p2;
+    g_GameState.screenParams[7] = r;
+    g_GameState.screenParams[8] = g;
+    // Original bug: b is never used, the second value gets g as well.
+    g_GameState.screenParams[9] = g;
     return result;
 }
 
@@ -1498,16 +1499,16 @@ int BattleUnit_RunBloomEvents(BattleUnit *unit)
     return 0;
 }
 
-int BattleUnit_SetBloom(BattleUnit *unit, int ev, int p2, int p3, int p4, int p5)
+int BattleUnit_SetBloom(BattleUnit *unit, int first, int second, int third, int fourth, int cond)
 {
-    int result = BattleUnit_CheckCond(unit, p5);
+    int result = BattleUnit_CheckCond(unit, cond);
     if (result == 0) {
         return 0;
     }
-    g_GameState.screenParams[0] = ev;
-    g_GameState.screenParams[1] = p2;
-    g_GameState.screenParams[2] = p3;
-    g_GameState.screenParams[3] = p4;
+    g_GameState.screenParams[0] = first;
+    g_GameState.screenParams[1] = second;
+    g_GameState.screenParams[2] = third;
+    g_GameState.screenParams[3] = fourth;
     return 1;
 }
 

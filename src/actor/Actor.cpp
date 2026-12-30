@@ -1186,66 +1186,66 @@ void Actor_SpawnFootprints(Actor *actor, int air, unsigned char step)
 
 void Actor_UpdatePathFollow(Actor *actor)
 {
-    Pos3W p0, p1, dir, d;
+    Pos3W start, end, dir, offset;
     int count;
-    Pos3W t, n, t2;
+    Pos3W t, move, t2;
     Pos3W *pt = &t, *pt2 = &t2;
     if (!(actor->followFlags & ACTOR_FOLLOW_ACTIVE) || (actor->followFlags & ACTOR_FOLLOW_DONE))
         return;
-    const Vec3 *pts = (const Vec3 *)Field_GetPoint(actor->followPath, (int)&count);
-    if (!pts)
+    const Vec3 *points = (const Vec3 *)Field_GetPoint(actor->followPath, (int)&count);
+    if (!points)
         return;
-    const Vec3 *followIndex = &actor->followIndex[pts];
-    p0.x = followIndex[0].x;
-    p0.y = followIndex[0].y;
-    p0.z = followIndex[0].z;
-    p1.x = followIndex[1].x;
-    p1.y = followIndex[1].y;
-    p1.z = followIndex[1].z;
-    Sub(t, p1, p0);
+    const Vec3 *segment = &actor->followIndex[points];
+    start.x = segment[0].x;
+    start.y = segment[0].y;
+    start.z = segment[0].z;
+    end.x = segment[1].x;
+    end.y = segment[1].y;
+    end.z = segment[1].z;
+    Sub(t, end, start);
     dir = t;
-    float seg = Length(dir);
+    float segmentLength = Length(dir);
     Normalize(t, dir);
     dir = t;
-    Sub(t, *(Pos3W *)&actor->position, p0);
-    d = t;
-    float dist = Length(d);
+    Sub(t, *(Pos3W *)&actor->position, start);
+    offset = t;
+    float dist = Length(offset);
     float step;
-    if (dist + actor->followSpeed > seg) {
+    if (dist + actor->followSpeed > segmentLength) {
         actor->followIndex++;
         if (actor->followIndex == count - 1) {
             if (actor->followFlags & ACTOR_FOLLOW_LOOPS) {
                 actor->followIndex = 0;
-                p0.x = actor->followIndex[pts].x;
-                p0.y = actor->followIndex[pts].y;
-                p0.z = actor->followIndex[pts].z;
-                p1.x = pts[actor->followIndex + 1].x;
-                p1.y = pts[actor->followIndex + 1].y;
-                p1.z = pts[actor->followIndex + 1].z;
+                start.x = actor->followIndex[points].x;
+                start.y = actor->followIndex[points].y;
+                start.z = actor->followIndex[points].z;
+                end.x = points[actor->followIndex + 1].x;
+                end.y = points[actor->followIndex + 1].y;
+                end.z = points[actor->followIndex + 1].z;
             } else {
                 actor->followFlags &= ~ACTOR_FOLLOW_ACTIVE;
                 actor->followFlags |= ACTOR_FOLLOW_DONE;
-                Actor_SetPos(actor, p1.x, p1.y, p1.z);
+                Actor_SetPos(actor, end.x, end.y, end.z);
                 return;
             }
         } else {
-            p0 = p1;
-            p1.x = pts[actor->followIndex + 1].x;
-            p1.y = pts[actor->followIndex + 1].y;
-            p1.z = pts[actor->followIndex + 1].z;
+            start = end;
+            end.x = points[actor->followIndex + 1].x;
+            end.y = points[actor->followIndex + 1].y;
+            end.z = points[actor->followIndex + 1].z;
         }
-        Actor_SetPos(actor, p0.x, p0.y, p0.z);
-        step = dist + actor->followSpeed - seg;
-        Sub(t2, p1, p0);
+        Actor_SetPos(actor, start.x, start.y, start.z);
+        step = dist + actor->followSpeed - segmentLength;
+        Sub(t2, end, start);
         dir = t2;
         Normalize(t2, dir);
         dir = t2;
     } else
         step = actor->followSpeed;
-    Scale(n, dir, step);
-    Add(t, *(Pos3W *)&actor->position, n);
-    p0 = t;
-    Actor_SetPos(actor, p0.x, p0.y, p0.z);
+    Scale(move, dir, step);
+    Add(t, *(Pos3W *)&actor->position, move);
+    start = t;
+    Actor_SetPos(actor, start.x, start.y, start.z);
     if (actor->followFlags & ACTOR_FOLLOW_TURNS) {
         float want = sceVfpuScalarAtan2(dir.x, dir.z);
         float yaw = Actor_GetYaw(actor);

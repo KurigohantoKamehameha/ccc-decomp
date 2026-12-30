@@ -763,238 +763,86 @@ void Actor_RunAiScript(Actor *actor, int *program, int hold)
         actor->aiEvents &= ~AI_EVENT_OPENED_TREASURE;
 }
 
+#define CONDITION(id, test)                                                                                            \
+    case id:                                                                                                           \
+        if (test)                                                                                                      \
+            return 1;                                                                                                  \
+        break;
+#define CONDITION_ON(id, actorExpr, test)                                                                              \
+    case id: {                                                                                                         \
+        Actor *other = actorExpr;                                                                                      \
+        if (!other)                                                                                                    \
+            break;                                                                                                     \
+        if (test)                                                                                                      \
+            return 1;                                                                                                  \
+        break;                                                                                                         \
+    }
+#define CONDITION_NEAR(id, find, test)                                                                                 \
+    case id: {                                                                                                         \
+        float distance;                                                                                                \
+        if (!find)                                                                                                     \
+            break;                                                                                                     \
+        if (test)                                                                                                      \
+            return 1;                                                                                                  \
+        break;                                                                                                         \
+    }
+
 int Actor_CheckAiCondition(Actor *actor, int condition, int value)
 {
     using namespace vec_ops;
     switch (condition) {
-    case AICOND_AUTO_WINS_GT:
-        if (actor->autoWinCount > value)
-            return 1;
-        break;
-    case AICOND_AUTO_WINS_LT:
-        if (actor->autoWinCount < value)
-            return 1;
-        break;
-    case AICOND_AUTO_WINS_GE:
-        if (actor->autoWinCount >= value)
-            return 1;
-        break;
-    case AICOND_AUTO_WINS_LE:
-        if (actor->autoWinCount <= value)
-            return 1;
-        break;
-    case AICOND_AUTO_WINS_EQ:
-        if (actor->autoWinCount == value)
-            return 1;
-        break;
-    case AICOND_TREASURES_GT:
-        if (actor->treasureCount > value)
-            return 1;
-        break;
-    case AICOND_TREASURES_LT:
-        if (actor->treasureCount < value)
-            return 1;
-        break;
-    case AICOND_TREASURES_GE:
-        if (actor->treasureCount >= value)
-            return 1;
-        break;
-    case AICOND_TREASURES_LE:
-        if (actor->treasureCount <= value)
-            return 1;
-        break;
-    case AICOND_TREASURES_EQ:
-        if (actor->treasureCount == value)
-            return 1;
-        break;
-    case AICOND_AI_VALUE_GT:
-        if (g_GameState.aiValue > value)
-            return 1;
-        break;
-    case AICOND_AI_VALUE_LT:
-        if (g_GameState.aiValue < value)
-            return 1;
-        break;
-    case AICOND_AI_VALUE_GE:
-        if (g_GameState.aiValue >= value)
-            return 1;
-        break;
-    case AICOND_AI_VALUE_LE:
-        if (g_GameState.aiValue <= value)
-            return 1;
-        break;
-    case AICOND_AI_VALUE_EQ:
-        if (g_GameState.aiValue == value)
-            return 1;
-        break;
-    case AICOND_HP_GT:
-        if (Chara_GetHpPercent(actor) > value)
-            return 1;
-        break;
-    case AICOND_HP_LT:
-        if (Chara_GetHpPercent(actor) < value)
-            return 1;
-        break;
-    case AICOND_HP_GE:
-        if (Chara_GetHpPercent(actor) >= value)
-            return 1;
-        break;
-    case AICOND_HP_LE:
-        if (Chara_GetHpPercent(actor) <= value)
-            return 1;
-        break;
-    case AICOND_HP_EQ:
-        if (Chara_GetHpPercent(actor) == value)
-            return 1;
-        break;
-    case AICOND_MP_GT:
-        if (Chara_GetMpPercent(actor) > value)
-            return 1;
-        break;
-    case AICOND_MP_LT:
-        if (Chara_GetMpPercent(actor) < value)
-            return 1;
-        break;
-    case AICOND_MP_GE:
-        if (Chara_GetMpPercent(actor) >= value)
-            return 1;
-        break;
-    case AICOND_MP_LE:
-        if (Chara_GetMpPercent(actor) <= value)
-            return 1;
-        break;
-    case AICOND_MP_EQ:
-        if (Chara_GetMpPercent(actor) == value)
-            return 1;
-        break;
-    case AICOND_PARTNER_HP_GT: {
-        Actor *other = Actor_GetPartnerOrLeader(actor);
-        if (!other)
-            break;
-        if (Chara_GetHpPercent(other) > value)
-            return 1;
-        break;
-    }
-    case AICOND_PARTNER_HP_LT: {
-        Actor *other = Actor_GetPartnerOrLeader(actor);
-        if (!other)
-            break;
-        if (Chara_GetHpPercent(other) < value)
-            return 1;
-        break;
-    }
-    case AICOND_PARTNER_HP_GE: {
-        Actor *other = Actor_GetPartnerOrLeader(actor);
-        if (!other)
-            break;
-        if (Chara_GetHpPercent(other) >= value)
-            return 1;
-        break;
-    }
-    case AICOND_PARTNER_HP_LE: {
-        Actor *other = Actor_GetPartnerOrLeader(actor);
-        if (!other)
-            break;
-        if (Chara_GetHpPercent(other) <= value)
-            return 1;
-        break;
-    }
-    case AICOND_PARTNER_HP_EQ: {
-        Actor *other = Actor_GetPartnerOrLeader(actor);
-        if (!other)
-            break;
-        if (Chara_GetHpPercent(other) == value)
-            return 1;
-        break;
-    }
-    case AICOND_PARTNER_MP_GT: {
-        Actor *other = Actor_GetPartnerOrLeader(actor);
-        if (!other)
-            break;
-        if (Chara_GetMpPercent(other) > value)
-            return 1;
-        break;
-    }
-    case AICOND_PARTNER_MP_LT: {
-        Actor *other = Actor_GetPartnerOrLeader(actor);
-        if (!other)
-            break;
-        if (Chara_GetMpPercent(other) < value)
-            return 1;
-        break;
-    }
-    case AICOND_PARTNER_MP_GE: {
-        Actor *other = Actor_GetPartnerOrLeader(actor);
-        if (!other)
-            break;
-        if (Chara_GetMpPercent(other) >= value)
-            return 1;
-        break;
-    }
-    case AICOND_PARTNER_MP_LE: {
-        Actor *other = Actor_GetPartnerOrLeader(actor);
-        if (!other)
-            break;
-        if (Chara_GetMpPercent(other) <= value)
-            return 1;
-        break;
-    }
-    case AICOND_PARTNER_MP_EQ: {
-        Actor *other = Actor_GetPartnerOrLeader(actor);
-        if (!other)
-            break;
-        if (Chara_GetMpPercent(other) == value)
-            return 1;
-        break;
-    }
-    case AICOND_ENEMIES_GT:
-        if (ActorMgr_CountEnemies() > value)
-            return 1;
-        break;
-    case AICOND_ENEMIES_LT:
-        if (ActorMgr_CountEnemies() < value)
-            return 1;
-        break;
-    case AICOND_ENEMIES_GE:
-        if (ActorMgr_CountEnemies() >= value)
-            return 1;
-        break;
-    case AICOND_ENEMIES_LE:
-        if (ActorMgr_CountEnemies() <= value)
-            return 1;
-        break;
-    case AICOND_ENEMIES_EQ:
-        if (ActorMgr_CountEnemies() == value)
-            return 1;
-        break;
-    case AICOND_OBJECTS_GT:
-        if (FieldObj_CountByFlags(FIELD_OBJ_TREASURE, FIELD_OBJ_USED | FIELD_OBJ_DISABLED) > value)
-            return 1;
-        break;
-    case AICOND_OBJECTS_LT:
-        if (FieldObj_CountByFlags(FIELD_OBJ_TREASURE, FIELD_OBJ_USED | FIELD_OBJ_DISABLED) < value)
-            return 1;
-        break;
-    case AICOND_OBJECTS_GE:
-        if (FieldObj_CountByFlags(FIELD_OBJ_TREASURE, FIELD_OBJ_USED | FIELD_OBJ_DISABLED) >= value)
-            return 1;
-        break;
-    case AICOND_OBJECTS_LE:
-        if (FieldObj_CountByFlags(FIELD_OBJ_TREASURE, FIELD_OBJ_USED | FIELD_OBJ_DISABLED) <= value)
-            return 1;
-        break;
-    case AICOND_OBJECTS_EQ:
-        if (FieldObj_CountByFlags(FIELD_OBJ_TREASURE, FIELD_OBJ_USED | FIELD_OBJ_DISABLED) == value)
-            return 1;
-        break;
-    case AICOND_FLAG_ON:
-        if (Flag_Get(value))
-            return 1;
-        break;
-    case AICOND_FLAG_OFF:
-        if (!Flag_Get(value))
-            return 1;
-        break;
+        CONDITION(AICOND_AUTO_WINS_GT, actor->autoWinCount > value)
+        CONDITION(AICOND_AUTO_WINS_LT, actor->autoWinCount < value)
+        CONDITION(AICOND_AUTO_WINS_GE, actor->autoWinCount >= value)
+        CONDITION(AICOND_AUTO_WINS_LE, actor->autoWinCount <= value)
+        CONDITION(AICOND_AUTO_WINS_EQ, actor->autoWinCount == value)
+        CONDITION(AICOND_TREASURES_GT, actor->treasureCount > value)
+        CONDITION(AICOND_TREASURES_LT, actor->treasureCount < value)
+        CONDITION(AICOND_TREASURES_GE, actor->treasureCount >= value)
+        CONDITION(AICOND_TREASURES_LE, actor->treasureCount <= value)
+        CONDITION(AICOND_TREASURES_EQ, actor->treasureCount == value)
+        CONDITION(AICOND_AI_VALUE_GT, g_GameState.aiValue > value)
+        CONDITION(AICOND_AI_VALUE_LT, g_GameState.aiValue < value)
+        CONDITION(AICOND_AI_VALUE_GE, g_GameState.aiValue >= value)
+        CONDITION(AICOND_AI_VALUE_LE, g_GameState.aiValue <= value)
+        CONDITION(AICOND_AI_VALUE_EQ, g_GameState.aiValue == value)
+        CONDITION(AICOND_HP_GT, Chara_GetHpPercent(actor) > value)
+        CONDITION(AICOND_HP_LT, Chara_GetHpPercent(actor) < value)
+        CONDITION(AICOND_HP_GE, Chara_GetHpPercent(actor) >= value)
+        CONDITION(AICOND_HP_LE, Chara_GetHpPercent(actor) <= value)
+        CONDITION(AICOND_HP_EQ, Chara_GetHpPercent(actor) == value)
+        CONDITION(AICOND_MP_GT, Chara_GetMpPercent(actor) > value)
+        CONDITION(AICOND_MP_LT, Chara_GetMpPercent(actor) < value)
+        CONDITION(AICOND_MP_GE, Chara_GetMpPercent(actor) >= value)
+        CONDITION(AICOND_MP_LE, Chara_GetMpPercent(actor) <= value)
+        CONDITION(AICOND_MP_EQ, Chara_GetMpPercent(actor) == value)
+        CONDITION_ON(AICOND_PARTNER_HP_GT, Actor_GetPartnerOrLeader(actor), Chara_GetHpPercent(other) > value)
+        CONDITION_ON(AICOND_PARTNER_HP_LT, Actor_GetPartnerOrLeader(actor), Chara_GetHpPercent(other) < value)
+        CONDITION_ON(AICOND_PARTNER_HP_GE, Actor_GetPartnerOrLeader(actor), Chara_GetHpPercent(other) >= value)
+        CONDITION_ON(AICOND_PARTNER_HP_LE, Actor_GetPartnerOrLeader(actor), Chara_GetHpPercent(other) <= value)
+        CONDITION_ON(AICOND_PARTNER_HP_EQ, Actor_GetPartnerOrLeader(actor), Chara_GetHpPercent(other) == value)
+        CONDITION_ON(AICOND_PARTNER_MP_GT, Actor_GetPartnerOrLeader(actor), Chara_GetMpPercent(other) > value)
+        CONDITION_ON(AICOND_PARTNER_MP_LT, Actor_GetPartnerOrLeader(actor), Chara_GetMpPercent(other) < value)
+        CONDITION_ON(AICOND_PARTNER_MP_GE, Actor_GetPartnerOrLeader(actor), Chara_GetMpPercent(other) >= value)
+        CONDITION_ON(AICOND_PARTNER_MP_LE, Actor_GetPartnerOrLeader(actor), Chara_GetMpPercent(other) <= value)
+        CONDITION_ON(AICOND_PARTNER_MP_EQ, Actor_GetPartnerOrLeader(actor), Chara_GetMpPercent(other) == value)
+        CONDITION(AICOND_ENEMIES_GT, ActorMgr_CountEnemies() > value)
+        CONDITION(AICOND_ENEMIES_LT, ActorMgr_CountEnemies() < value)
+        CONDITION(AICOND_ENEMIES_GE, ActorMgr_CountEnemies() >= value)
+        CONDITION(AICOND_ENEMIES_LE, ActorMgr_CountEnemies() <= value)
+        CONDITION(AICOND_ENEMIES_EQ, ActorMgr_CountEnemies() == value)
+        CONDITION(
+            AICOND_OBJECTS_GT, FieldObj_CountByFlags(FIELD_OBJ_TREASURE, FIELD_OBJ_USED | FIELD_OBJ_DISABLED) > value)
+        CONDITION(
+            AICOND_OBJECTS_LT, FieldObj_CountByFlags(FIELD_OBJ_TREASURE, FIELD_OBJ_USED | FIELD_OBJ_DISABLED) < value)
+        CONDITION(
+            AICOND_OBJECTS_GE, FieldObj_CountByFlags(FIELD_OBJ_TREASURE, FIELD_OBJ_USED | FIELD_OBJ_DISABLED) >= value)
+        CONDITION(
+            AICOND_OBJECTS_LE, FieldObj_CountByFlags(FIELD_OBJ_TREASURE, FIELD_OBJ_USED | FIELD_OBJ_DISABLED) <= value)
+        CONDITION(
+            AICOND_OBJECTS_EQ, FieldObj_CountByFlags(FIELD_OBJ_TREASURE, FIELD_OBJ_USED | FIELD_OBJ_DISABLED) == value)
+        CONDITION(AICOND_FLAG_ON, Flag_Get(value))
+        CONDITION(AICOND_FLAG_OFF, !Flag_Get(value))
     case AICOND_FOE_DISTANCE_GE: {
         Actor *other = Foe(actor);
         if (!other)
@@ -1027,182 +875,37 @@ int Actor_CheckAiCondition(Actor *actor, int condition, int value)
             return 1;
         break;
     }
-    case AICOND_AUTO_WIN_LEAD_GT: {
-        Actor *other = Foe(actor);
-        if (!other)
-            break;
-        if (actor->autoWinCount - other->autoWinCount > value)
-            return 1;
-        break;
-    }
-    case AICOND_AUTO_WIN_LEAD_LT: {
-        Actor *other = Foe(actor);
-        if (!other)
-            break;
-        if (actor->autoWinCount - other->autoWinCount < value)
-            return 1;
-        break;
-    }
-    case AICOND_AUTO_WIN_LEAD_GE: {
-        Actor *other = Foe(actor);
-        if (!other)
-            break;
-        if (actor->autoWinCount - other->autoWinCount >= value)
-            return 1;
-        break;
-    }
-    case AICOND_AUTO_WIN_LEAD_LE: {
-        Actor *other = Foe(actor);
-        if (!other)
-            break;
-        if (actor->autoWinCount - other->autoWinCount <= value)
-            return 1;
-        break;
-    }
-    case AICOND_AUTO_WIN_LEAD_EQ: {
-        Actor *other = Foe(actor);
-        if (!other)
-            break;
-        if (actor->autoWinCount - other->autoWinCount == value)
-            return 1;
-        break;
-    }
-    case AICOND_TREASURE_LEAD_GT: {
-        Actor *other = Foe(actor);
-        if (!other)
-            break;
-        if (actor->treasureCount - other->treasureCount > value)
-            return 1;
-        break;
-    }
-    case AICOND_TREASURE_LEAD_LT: {
-        Actor *other = Foe(actor);
-        if (!other)
-            break;
-        if (actor->treasureCount - other->treasureCount < value)
-            return 1;
-        break;
-    }
-    case AICOND_TREASURE_LEAD_GE: {
-        Actor *other = Foe(actor);
-        if (!other)
-            break;
-        if (actor->treasureCount - other->treasureCount >= value)
-            return 1;
-        break;
-    }
-    case AICOND_TREASURE_LEAD_LE: {
-        Actor *other = Foe(actor);
-        if (!other)
-            break;
-        if (actor->treasureCount - other->treasureCount <= value)
-            return 1;
-        break;
-    }
-    case AICOND_TREASURE_LEAD_EQ: {
-        Actor *other = Foe(actor);
-        if (!other)
-            break;
-        if (actor->treasureCount - other->treasureCount == value)
-            return 1;
-        break;
-    }
-    case AICOND_NEAREST_ENEMY_GE: {
-        float distance;
-        if (!Actor_FindNearestByLevel(actor, &distance, -1, 0))
-            break;
-        if (distance >= value)
-            return 1;
-        break;
-    }
-    case AICOND_NEAREST_ENEMY_LE: {
-        float distance;
-        if (!Actor_FindNearestByLevel(actor, &distance, -1, 0))
-            break;
-        if (distance <= value)
-            return 1;
-        break;
-    }
-    case AICOND_NEAREST_OBJECT_GE: {
-        float distance;
-        if (!FieldObj_FindNearest(&actor->position, FIELD_OBJ_TREASURE, FIELD_OBJ_USED | FIELD_OBJ_DISABLED, &distance))
-            break;
-        if (distance >= value)
-            return 1;
-        break;
-    }
-    case AICOND_NEAREST_OBJECT_LE: {
-        float distance;
-        if (!FieldObj_FindNearest(&actor->position, FIELD_OBJ_TREASURE, FIELD_OBJ_USED | FIELD_OBJ_DISABLED, &distance))
-            break;
-        if (distance <= value)
-            return 1;
-        break;
-    }
-    case AICOND_FIRST_LOCK_OFF:
-        if (!actor->firstLock)
-            return 1;
-        break;
-    case AICOND_EVENT:
-        if (actor->aiEvents & value)
-            return 1;
-        break;
-    case AICOND_PARTNER_EVENT: {
-        Actor *other = actor->partner;
-        if (!other)
-            break;
-        if (other->aiEvents & value)
-            return 1;
-        break;
-    }
-    case AICOND_FRAME_GE:
-        if (actor->frameCounter >= value)
-            return 1;
-        break;
-    case AICOND_FRAME_LE:
-        if (actor->frameCounter <= value)
-            return 1;
-        break;
-    case AICOND_LEADER_EVENT: {
-        Actor *other = actor->leader;
-        if (!other)
-            break;
-        if (other->aiEvents & value)
-            return 1;
-        break;
-    }
-    case AICOND_STATE_ON:
-        if (actor->stateFlags & value)
-            return 1;
-        break;
-    case AICOND_STATE_OFF:
-        if (!(actor->stateFlags & value))
-            return 1;
-        break;
-    case AICOND_SECOND_LOCK_OFF:
-        if (!actor->secondLock)
-            return 1;
-        break;
-    case 0x4B:
-        if (actor->f3C8 >= value)
-            return 1;
-        break;
-    case 0x4C:
-        if (actor->f3C8 <= value)
-            return 1;
-        break;
-    case 0x4D:
-        if (actor->f3C8 == value)
-            return 1;
-        break;
-    case AICOND_FOE_TARGETABLE: {
-        Actor *other = Foe(actor);
-        if (!other)
-            break;
-        if (Actor_IsTargetable(other, 0))
-            return 1;
-        break;
-    }
+        CONDITION_ON(AICOND_AUTO_WIN_LEAD_GT, Foe(actor), actor->autoWinCount - other->autoWinCount > value)
+        CONDITION_ON(AICOND_AUTO_WIN_LEAD_LT, Foe(actor), actor->autoWinCount - other->autoWinCount < value)
+        CONDITION_ON(AICOND_AUTO_WIN_LEAD_GE, Foe(actor), actor->autoWinCount - other->autoWinCount >= value)
+        CONDITION_ON(AICOND_AUTO_WIN_LEAD_LE, Foe(actor), actor->autoWinCount - other->autoWinCount <= value)
+        CONDITION_ON(AICOND_AUTO_WIN_LEAD_EQ, Foe(actor), actor->autoWinCount - other->autoWinCount == value)
+        CONDITION_ON(AICOND_TREASURE_LEAD_GT, Foe(actor), actor->treasureCount - other->treasureCount > value)
+        CONDITION_ON(AICOND_TREASURE_LEAD_LT, Foe(actor), actor->treasureCount - other->treasureCount < value)
+        CONDITION_ON(AICOND_TREASURE_LEAD_GE, Foe(actor), actor->treasureCount - other->treasureCount >= value)
+        CONDITION_ON(AICOND_TREASURE_LEAD_LE, Foe(actor), actor->treasureCount - other->treasureCount <= value)
+        CONDITION_ON(AICOND_TREASURE_LEAD_EQ, Foe(actor), actor->treasureCount - other->treasureCount == value)
+        CONDITION_NEAR(AICOND_NEAREST_ENEMY_GE, Actor_FindNearestByLevel(actor, &distance, -1, 0), distance >= value)
+        CONDITION_NEAR(AICOND_NEAREST_ENEMY_LE, Actor_FindNearestByLevel(actor, &distance, -1, 0), distance <= value)
+        CONDITION_NEAR(AICOND_NEAREST_OBJECT_GE,
+            FieldObj_FindNearest(&actor->position, FIELD_OBJ_TREASURE, FIELD_OBJ_USED | FIELD_OBJ_DISABLED, &distance),
+            distance >= value)
+        CONDITION_NEAR(AICOND_NEAREST_OBJECT_LE,
+            FieldObj_FindNearest(&actor->position, FIELD_OBJ_TREASURE, FIELD_OBJ_USED | FIELD_OBJ_DISABLED, &distance),
+            distance <= value)
+        CONDITION(AICOND_FIRST_LOCK_OFF, !actor->firstLock)
+        CONDITION(AICOND_EVENT, actor->aiEvents & value)
+        CONDITION_ON(AICOND_PARTNER_EVENT, actor->partner, other->aiEvents & value)
+        CONDITION(AICOND_FRAME_GE, actor->frameCounter >= value)
+        CONDITION(AICOND_FRAME_LE, actor->frameCounter <= value)
+        CONDITION_ON(AICOND_LEADER_EVENT, actor->leader, other->aiEvents & value)
+        CONDITION(AICOND_STATE_ON, actor->stateFlags & value)
+        CONDITION(AICOND_STATE_OFF, !(actor->stateFlags & value))
+        CONDITION(AICOND_SECOND_LOCK_OFF, !actor->secondLock)
+        CONDITION(0x4B, actor->f3C8 >= value)
+        CONDITION(0x4C, actor->f3C8 <= value)
+        CONDITION(0x4D, actor->f3C8 == value)
+        CONDITION_ON(AICOND_FOE_TARGETABLE, Foe(actor), Actor_IsTargetable(other, 0))
     case 0x40:
     case 0x41:
     case 0x42:
@@ -1210,22 +913,10 @@ int Actor_CheckAiCondition(Actor *actor, int condition, int value)
         return 0;
     case 0x50:
         break;
-    case AICOND_ROUND:
-        if (Day_GetRound() == value)
-            return 1;
-        break;
-    case AICOND_CHAPTER:
-        if (g_Save.chapter == value)
-            return 1;
-        break;
-    case 0x53:
-        if (FieldObj_CountByFlags(FIELD_OBJ_TREASURE, 0x1010020) == value)
-            return 1;
-        break;
-    case AICOND_BATTLE_COUNT:
-        if (g_Save.battleCount == value)
-            return 1;
-        break;
+        CONDITION(AICOND_ROUND, Day_GetRound() == value)
+        CONDITION(AICOND_CHAPTER, g_Save.chapter == value)
+        CONDITION(0x53, FieldObj_CountByFlags(FIELD_OBJ_TREASURE, 0x1010020) == value)
+        CONDITION(AICOND_BATTLE_COUNT, g_Save.battleCount == value)
     case AICOND_ENEMY_NEAR: {
         float distance;
         Actor *other = Actor_FindNearestByLevel(actor, &distance, 0, 0);
@@ -1240,46 +931,14 @@ int Actor_CheckAiCondition(Actor *actor, int condition, int value)
         actor->aiEvents &= ~AI_EVENT_ENEMY_NEAR;
         break;
     }
-    case AICOND_LEADER_ID: {
-        Actor *other = actor->leader;
-        if (!other)
-            break;
-        if (other->id == value)
-            return 1;
-        break;
-    }
-    case AICOND_EVENT_ID:
-        if (actor->aiEventId == value)
-            return 1;
-        break;
-    case AICOND_NOT_TALKING:
-        if (!DungeonHud_IsTalking())
-            return 1;
-        break;
-    case AICOND_GOAL_NOT:
-        if (actor->aiGoal != value)
-            return 1;
-        break;
-    case AICOND_PLAYER_ID:
-        if (g_Save.playerId == value)
-            return 1;
-        break;
-    case AICOND_TIMER_OVER:
-        if (!actor->aiTimer)
-            return 1;
-        break;
-    case AICOND_RANDOM_TIMER_OVER:
-        if (!actor->aiRandomTimer)
-            return 1;
-        break;
-    case AICOND_HUNTED_NEAR: {
-        float distance;
-        if (!Actor_FindNearestByLevel(actor, &distance, -1, s_hunt_e))
-            break;
-        if (distance <= value)
-            return 1;
-        break;
-    }
+        CONDITION_ON(AICOND_LEADER_ID, actor->leader, other->id == value)
+        CONDITION(AICOND_EVENT_ID, actor->aiEventId == value)
+        CONDITION(AICOND_NOT_TALKING, !DungeonHud_IsTalking())
+        CONDITION(AICOND_GOAL_NOT, actor->aiGoal != value)
+        CONDITION(AICOND_PLAYER_ID, g_Save.playerId == value)
+        CONDITION(AICOND_TIMER_OVER, !actor->aiTimer)
+        CONDITION(AICOND_RANDOM_TIMER_OVER, !actor->aiRandomTimer)
+        CONDITION_NEAR(AICOND_HUNTED_NEAR, Actor_FindNearestByLevel(actor, &distance, -1, s_hunt_e), distance <= value)
     case AICOND_SERVANT_FLAG: {
         switch (g_Save.servantId) {
         case CHARA_SABER:
@@ -1299,30 +958,11 @@ int Actor_CheckAiCondition(Actor *actor, int condition, int value)
     }
     case 0x5F:
         break;
-    case AICOND_AREA_NOT:
-        if (g_GameState.area != value)
-            return 1;
-        break;
-    case AICOND_SAME_FLOOR:
-        if (Area_GetFloor(g_GameState.area) == Area_GetFloor(value))
-            return 1;
-        break;
-    case AICOND_FIELD_FLAG_ON:
-        if (Field_GetFlags() & value)
-            return 1;
-        break;
-    case AICOND_FIELD_FLAG_OFF:
-        if (!(Field_GetFlags() & value))
-            return 1;
-        break;
-    case AICOND_FOE_EVENT: {
-        Actor *other = Foe(actor);
-        if (!other)
-            break;
-        if (other->aiEvents & value)
-            return 1;
-        break;
-    }
+        CONDITION(AICOND_AREA_NOT, g_GameState.area != value)
+        CONDITION(AICOND_SAME_FLOOR, Area_GetFloor(g_GameState.area) == Area_GetFloor(value))
+        CONDITION(AICOND_FIELD_FLAG_ON, Field_GetFlags() & value)
+        CONDITION(AICOND_FIELD_FLAG_OFF, !(Field_GetFlags() & value))
+        CONDITION_ON(AICOND_FOE_EVENT, Foe(actor), other->aiEvents & value)
     case AICOND_MASTER_MP_HALF:
         if (!Actor_CheckMasterMpHalf(actor)) {
             actor->aiGoal = 2;
@@ -1335,30 +975,12 @@ int Actor_CheckAiCondition(Actor *actor, int condition, int value)
             break;
         }
         return 1;
-    case AICOND_STORY_PAST:
-        if (Area_IsStoryPast())
-            return 1;
-        break;
-    case AICOND_ESCAPED_LAST_BATTLE:
-        if (Field_EscapedLastBattle())
-            return 1;
-        break;
-    case AICOND_FLAG_ON_2:
-        if (Flag_Get(value))
-            return 1;
-        break;
-    case AICOND_FLAG_OFF_2:
-        if (!Flag_Get(value))
-            return 1;
-        break;
-    case AICOND_STORY_GE:
-        if (Var_Get(VAR_STORY_PROGRESS) >= value)
-            return 1;
-        break;
-    case AICOND_STORY_LE:
-        if (Var_Get(VAR_STORY_PROGRESS) <= value)
-            return 1;
-        break;
+        CONDITION(AICOND_STORY_PAST, Area_IsStoryPast())
+        CONDITION(AICOND_ESCAPED_LAST_BATTLE, Field_EscapedLastBattle())
+        CONDITION(AICOND_FLAG_ON_2, Flag_Get(value))
+        CONDITION(AICOND_FLAG_OFF_2, !Flag_Get(value))
+        CONDITION(AICOND_STORY_GE, Var_Get(VAR_STORY_PROGRESS) >= value)
+        CONDITION(AICOND_STORY_LE, Var_Get(VAR_STORY_PROGRESS) <= value)
     case AICOND_MELTLILITH_NEAR: {
         Actor *other = Actor_FindByName(s_mll);
         if (!other)
@@ -1385,18 +1007,10 @@ int Actor_CheckAiCondition(Actor *actor, int condition, int value)
             return 1;
         break;
     }
-    case AICOND_PLAYING_ACTION:
-        if (((int *)actor->motionSet) && actor->action == value && !(*((int *)actor->motionSet) & 2))
-            return 1;
-        break;
-    case 0x70:
-        if (Var_Get(0x64) == value)
-            return 1;
-        break;
-    case AICOND_AREA:
-        if (g_GameState.area == value)
-            return 1;
-        break;
+        CONDITION(AICOND_PLAYING_ACTION,
+            ((int *)actor->motionSet) && actor->action == value && !(*((int *)actor->motionSet) & 2))
+        CONDITION(0x70, Var_Get(0x64) == value)
+        CONDITION(AICOND_AREA, g_GameState.area == value)
     case 0x72:
         if (!Flag_Get(0x11DA))
             break;
@@ -1406,6 +1020,14 @@ int Actor_CheckAiCondition(Actor *actor, int condition, int value)
     }
     return 0;
 }
+
+#undef CONDITION
+#undef CONDITION_ON
+#undef CONDITION_NEAR
+
+#undef CONDITION
+#undef CONDITION_ON
+#undef CONDITION_NEAR
 
 void Actor_ResetPlayerTriggerZone(void)
 {

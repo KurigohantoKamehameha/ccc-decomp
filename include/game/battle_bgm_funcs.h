@@ -4,7 +4,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-int BattleBgm_Find(int pa, int pb, int pc);
+int BattleBgm_Find(int first, int second, int third);
 void BattleBgm_FreeTable(void);
 int BattleBgm_LoadTable(void);
 #ifdef __cplusplus

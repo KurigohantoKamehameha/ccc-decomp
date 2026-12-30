@@ -23,42 +23,42 @@ void BattleBgm_FreeTable(void)
     g_BattleBgmTable = 0;
 }
 
-inline int E2(int a, int b)
+inline int IsSame(int a, int b)
 {
-    int r = 0;
+    int same = 0;
     if (a == b)
-        r = 1;
-    return r;
+        same = 1;
+    return same;
 }
 
-int BattleBgm_Find(int pa, int pb, int pc)
+int BattleBgm_Find(int first, int second, int third)
 {
     BattleBgmEntry *entry = g_BattleBgmTable;
     if (!entry)
         return -1;
     int x = 1, y = 1, z = 1;
-    long long n = g_BattleBgmTableSize;
-    if (n > 0) {
-        int h1 = entry->a, h2 = entry->b, h3 = entry->c;
+    long long bytesLeft = g_BattleBgmTableSize;
+    if (bytesLeft > 0) {
+        int entryFirst = entry->a, entrySecond = entry->b, entryThird = entry->c;
         for (;;) {
             x = 1;
-            if (h1 >= 0)
-                x = E2(h1, pa);
+            if (entryFirst >= 0)
+                x = IsSame(entryFirst, first);
             y = 1;
-            if (h2 >= 0)
-                y = E2(h2, pb);
+            if (entrySecond >= 0)
+                y = IsSame(entrySecond, second);
             z = 1;
-            if (h3 >= 0)
-                z = E2(h3, pc);
+            if (entryThird >= 0)
+                z = IsSame(entryThird, third);
             if (x && y && z)
                 return entry->value;
-            n -= 16;
-            if (n < 16)
+            bytesLeft -= 16;
+            if (bytesLeft < 16)
                 break;
             entry++;
-            h1 = entry->a;
-            h2 = entry->b;
-            h3 = entry->c;
+            entryFirst = entry->a;
+            entrySecond = entry->b;
+            entryThird = entry->c;
         }
         return -1;
     }
