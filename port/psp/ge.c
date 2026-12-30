@@ -140,6 +140,7 @@ static void RunList(GeList *list)
             list->offset = list->at - 4;
             break;
         case GE_END:
+            Raster_Flush();
             if (previous >> 24 == GE_SIGNAL)
                 HandleSignal(list, previous, command);
             else if (previous >> 24 == GE_FINISH) {
@@ -236,17 +237,19 @@ int sceGeListUpdateStallAddr(int id, const void *stall)
     return 0;
 }
 
-// Lists run as soon as they are given, so none is ever waited for.
+// Lists run as soon as they are given; only their shapes may still wait.
 int sceGeListSync(int id, int mode)
 {
     (void)id;
     (void)mode;
+    Raster_Flush();
     return 0;
 }
 
 int sceGeDrawSync(int mode)
 {
     (void)mode;
+    Raster_Flush();
     return 0;
 }
 
@@ -267,6 +270,7 @@ int sceDisplaySetFrameBuf(const void *frame, int stride, int format, int when)
     s_FrameCount++;
     if (!frame)
         return 0;
+    Raster_Flush();
     for (y = 0; y < SCREEN_HEIGHT; y++) {
         for (x = 0; x < SCREEN_WIDTH; x++) {
             int at = y * stride + x;

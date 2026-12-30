@@ -17,6 +17,7 @@ static int s_PictureStep;
 static FILE *s_Sound;
 static int s_PictureCount;
 static int s_IsSkipping;
+static int s_DrawFrom;
 
 int main(int argc, char **argv)
 {
@@ -33,6 +34,8 @@ int Platform_Init(int argc, char **argv)
             s_FramesLeft = atoi(argv[i + 1]);
         else if (!strcmp(argv[i], "--pictures"))
             s_PictureStep = atoi(argv[i + 1]);
+        else if (!strcmp(argv[i], "--draw-from"))
+            s_DrawFrom = atoi(argv[i + 1]);
         else if (!strcmp(argv[i], "--sound"))
             s_Sound = fopen(argv[i + 1], "wb");
         else if (!strcmp(argv[i], "--press"))
@@ -93,9 +96,10 @@ void Platform_GetDrawableSize(int *width, int *height)
 }
 
 // With --skip only the pictures to save are drawn, and a few before them, which some effects build on.
+// --draw-from N ends that at frame N.
 int Platform_WantsPicture(void)
 {
-    if (!s_IsSkipping)
+    if (!s_IsSkipping || (s_DrawFrom && s_Frame >= s_DrawFrom))
         return 1;
     return s_PictureStep && (s_PictureCount + DRAWN_BEFORE) % s_PictureStep <= DRAWN_BEFORE;
 }

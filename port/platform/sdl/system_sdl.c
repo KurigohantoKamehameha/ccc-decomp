@@ -112,6 +112,11 @@ int Platform_StartThread(void (*entry)(void *), void *argument, int stackSize)
     return thread != 0;
 }
 
+int Platform_GetCoreCount(void)
+{
+    return SDL_GetNumLogicalCPUCores();
+}
+
 struct PlatformSignal {
     SDL_Semaphore *semaphore;
 };

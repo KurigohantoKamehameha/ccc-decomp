@@ -106,6 +106,11 @@ int Platform_StartThread(void (*entry)(void *), void *argument, int stackSize)
     return !failed;
 }
 
+int Platform_GetCoreCount(void)
+{
+    return (int)sysconf(_SC_NPROCESSORS_ONLN);
+}
+
 struct PlatformSignal {
     sem_t semaphore;
 };

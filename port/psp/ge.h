@@ -186,7 +186,11 @@ uint32_t Ge_Unpack(uint32_t pixel, int format);
 
 void Vertex_Draw(int primitive, int count);
 
+// Every draw command gives its shapes between Begin and End. They may wait until Flush, so nothing may read the picture or
+// change textures before that.
 void Raster_Begin(void);
+void Raster_End(void);
+void Raster_Flush(void);
 void Raster_DrawTriangle(const GeVertex *a, const GeVertex *b, const GeVertex *c);
 void Raster_DrawSprite(const GeVertex *a, const GeVertex *b);
 void Raster_DrawLine(const GeVertex *a, const GeVertex *b);

@@ -61,6 +61,7 @@ void Platform_GetLocalDate(PlatformDate *date);
 // Threads. The PSP layer lets only one of them run at a time, so a signal that is raised once and waited for once is enough.
 typedef struct PlatformSignal PlatformSignal;
 int Platform_StartThread(void (*entry)(void *), void *argument, int stackSize);
+int Platform_GetCoreCount(void);
 PlatformSignal *Platform_NewSignal(void);
 void Platform_RaiseSignal(PlatformSignal *signal);
 void Platform_WaitSignal(PlatformSignal *signal);

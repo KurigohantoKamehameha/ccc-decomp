@@ -540,4 +540,5 @@ void Vertex_Draw(int primitive, int count)
         Kernel_Log("primitive %d is not written", primitive);
         break;
     }
+    Raster_End();
 }
