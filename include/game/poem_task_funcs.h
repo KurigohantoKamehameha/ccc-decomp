@@ -14,7 +14,7 @@ void PoemTask_CallState(const void *state, PoemTask *poemTask);
 int PoemTask_Ctor(PoemTask *poemTask);
 void PoemTask_Draw(PoemTask *poemTask);
 void PoemTask_Dtor(PoemTask *s, unsigned int flags);
-void PoemTask_GetLightPos(Vec2W *out, char *poemTask);
+Vec2W PoemTask_GetLightPos(char *poemTask);
 void PoemTask_SetDone(PoemTask *poemTask);
 void PoemTask_SetPhase(PoemTask *poemTask, int phase);
 void PoemTask_SpawnLight(PoemTask *poemTask);

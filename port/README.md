@@ -118,7 +118,8 @@ new platform until something in `psp/` calls them.
 
 - **32-bit only.** The game keeps pointers in `int`, and structs in its files hold 4-byte pointers. 64-bit targets (macOS, current
   phones and consoles) need those places changed first.
-- **Little-endian only**, like the game's files.
+- **Little-endian only**, like the game's files. In the port's own code two places still depend on it: `psp/vertex.c`, `raster.c` and
+  `ge.c` read numbers straight from game memory, and the data in a save is the game's memory as it is.
 - **GCC only** for now, because of `-fno-weak` and `-fcheck-new`. Clang needs another way to keep private names apart.
 
 ## Next

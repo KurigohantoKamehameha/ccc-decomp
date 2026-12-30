@@ -15,7 +15,7 @@ int Poem_Ctor(int param_1, unsigned int param_2);
 void Poem_Detach(void);
 void Poem_Draw(int poem);
 void Poem_Dtor(Poem *s, unsigned int flags);
-void Poem_GetLightPos(Vec2W *out, int poem);
+Vec2W Poem_GetLightPos(int poem);
 void Poem_GetPartPos(Vec2W *out, Poem *o, int name);
 int Poem_GetTextId(Poem *poem);
 void Poem_InitGlobal(void);

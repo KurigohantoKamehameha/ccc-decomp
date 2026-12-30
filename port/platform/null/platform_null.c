@@ -19,6 +19,9 @@ static FILE *s_Sound;
 static int s_PictureCount;
 static int s_IsSkipping;
 static int s_DrawFrom;
+static int s_RepeatFrom;
+static int s_RepeatStep;
+static uint32_t s_RepeatButton;
 
 int main(int argc, char **argv)
 {
@@ -42,6 +45,8 @@ int Platform_Init(int argc, char **argv)
             s_Sound = fopen(argv[i + 1], "wb");
         else if (!strcmp(argv[i], "--press"))
             s_Presses = argv[i + 1];
+        else if (!strcmp(argv[i], "--repeat"))
+            sscanf(argv[i + 1], "%d:%d:%x", &s_RepeatFrom, &s_RepeatStep, &s_RepeatButton);
     }
     return 1;
 }
@@ -66,7 +71,8 @@ void Platform_Fatal(const char *text)
 int Platform_PumpEvents(void)
 {
     s_Frame++;
-    Jump_Update(s_Frame);
+    if (!Jump_Update(s_Frame))
+        return 0;
     if (s_FramesLeft > 0)
         s_FramesLeft--;
     return s_FramesLeft != 0;
@@ -144,11 +150,14 @@ void Platform_Present(const uint32_t *pixels, int width, int height)
     fclose(file);
 }
 
+// --repeat 3000:20:2000 presses the button 2000 every 20 frames from frame 3000 on.
 // --press 1500:2000,1600:40 holds the button 2000 (hexadecimal, as in sceCtrlReadBufferPositive) at frame 1500, then 40.
 void Platform_ReadPad(PlatformPad *pad)
 {
     const char *at = s_Presses;
     pad->buttons = 0;
+    if (s_RepeatStep && s_Frame >= s_RepeatFrom && s_Frame % s_RepeatStep < PRESS_LENGTH)
+        pad->buttons = s_RepeatButton;
     while (*at) {
         char *end;
         int frame = (int)strtol(at, &end, 10);

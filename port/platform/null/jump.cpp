@@ -3,10 +3,26 @@
 #include "../platform.h"
 
 #include "game/actor.h"
+#include "game/actor_flags.h"
 #include "game/actor_funcs.h"
 #include "game/actor_kinds.h"
+#include "game/battle_param.h"
+#include "game/block_heap.h"
 #include "game/chara_id_funcs.h"
+#include "game/event.h"
+#include "game/event_funcs.h"
 #include "game/field_funcs.h"
+#include "game/field_scene.h"
+#include "game/file_funcs.h"
+#include "game/heap_funcs.h"
+#include "game/save.h"
+#include "game/save_funcs.h"
+#include "game/battle_funcs.h"
+#include "game/script_funcs.h"
+#include "game/script_globals.h"
+#include "game/script_op_funcs.h"
+#include "game/var_funcs.h"
+#include "game/story_vars.h"
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -14,6 +30,24 @@
 
 static const char *s_Areas = "";
 static const char *s_Battles = "";
+
+#define FREE_SCRIPT 31
+#define MAX_SCENES 256
+#define IDLE_FRAMES 600
+#define STUCK_FRAMES 4000
+// From here on the story has dressed the servant in an outfit that has files of its own.
+#define ENDING_PROGRESS 7580
+#define ENDING_COSTUME 3
+
+static int s_Scenes[MAX_SCENES];
+static int s_SceneCount;
+static int s_SceneStart;
+static int s_Servant;
+static int s_ServantLevel = 1;
+static int s_Enemy = -1;
+static int s_Progress = -1;
+static int s_Scene;
+static int s_IdleFrames;
 
 void Jump_ReadArguments(int argc, char **argv)
 {
@@ -23,6 +57,14 @@ void Jump_ReadArguments(int argc, char **argv)
             s_Areas = argv[i + 1];
         else if (!strcmp(argv[i], "--battle"))
             s_Battles = argv[i + 1];
+        else if (!strcmp(argv[i], "--servant"))
+            sscanf(argv[i + 1], "%d:%d", &s_Servant, &s_ServantLevel);
+        else if (!strcmp(argv[i], "--enemy"))
+            s_Enemy = atoi(argv[i + 1]);
+        else if (!strcmp(argv[i], "--progress"))
+            s_Progress = atoi(argv[i + 1]);
+        else if (!strcmp(argv[i], "--scene"))
+            sscanf(argv[i + 1], "%d:%d", &s_SceneStart, &s_Scene);
     }
 }
 
@@ -42,18 +84,152 @@ static const char *Next(const char *at)
     return at ? at + 1 : 0;
 }
 
-void Jump_Update(int frame)
+// The scripts prepare a scene with a few commands, which begin with number 0 of the save commands.
+static int FindStart(const int *words, int scene)
+{
+    for (int i = scene; i >= 0 && i > scene - 40; i--) {
+        if ((unsigned int)words[i] <= 0xFF && (void *)g_ScriptOpGroups[words[i]] == (void *)ScriptOp_Save)
+            return i;
+    }
+    return scene;
+}
+
+// A scene is opened by a command with its place in the script, followed by one that waits for its end.
+static void FindScenes(FieldScene *field)
+{
+    char path[64];
+    int size = 0;
+    snprintf(path, sizeof(path), "field_new/%03d/0000.dat", field->areaId);
+    const int *words = (const int *)File_Load(path, 0, &size, -1, 0, 0);
+    int places[MAX_SCENES];
+    for (int i = 0; words && i + 2 < size / 4 && s_SceneCount < MAX_SCENES; i++) {
+        int place = words[i + 1];
+        bool isKnown = false;
+        if ((unsigned int)words[i] > 0xFF || g_ScriptOpGroups[words[i]] != ScriptOp_Event)
+            continue;
+        if (place <= 0 || place >= size || place % 4 || words[i + 2] != words[i] + 0x100)
+            continue;
+        for (int k = 0; k < s_SceneCount; k++)
+            isKnown |= places[k] == place;
+        if (isKnown)
+            continue;
+        places[s_SceneCount] = place;
+        s_Scenes[s_SceneCount++] = FindStart(words, i) * 4;
+    }
+    File_Free((void *)words);
+}
+
+static void GoTo(int area, int entry)
+{
+    Field_RequestArea(area, entry);
+    Field_ChangeArea(area);
+}
+
+// A scene that stays at one command for minutes is waiting for something that never comes.
+static bool IsStuck(int frame)
+{
+    static int *s_Command;
+    static int s_Frame;
+    char text[120];
+    Event *event = (Event *)Event_Get();
+    int *command = event ? event->script.pc : 0;
+    if (command != s_Command || Battle_Get()) {
+        s_Command = command;
+        s_Frame = frame;
+    }
+    if (!command || frame - s_Frame < STUCK_FRAMES)
+        return false;
+    snprintf(text, sizeof(text), "test: stuck at %X: %X %X %X %X", (int)((char *)command - event->script.base), command[0],
+        command[1], command[2], command[3]);
+    Platform_Log(text);
+    return true;
+}
+
+// The area has hidden everyone who is not there according to the story so far, which a jump leaves out.
+static void ShowCast(void)
+{
+    Actor *actor;
+    for (int i = 0; (actor = Actor_GetAt(i)) != 0; i++) {
+        if ((actor->flags & ACTOR_UNLINKED) && !CharaId_IsServant(actor->id))
+            ActorMgr_Link(actor);
+    }
+}
+
+static int PlayScene(int frame)
+{
+    char text[80];
+    FieldScene *field = (FieldScene *)Field_Get();
+    if (frame == s_SceneStart) {
+        if (field)
+            FindScenes(field);
+        snprintf(text, sizeof(text), "test: scene %d of %d", s_Scene, s_SceneCount);
+        Platform_Log(text);
+        if (s_Scene >= s_SceneCount)
+            return 0;
+        ShowCast();
+        Script_PrepareSubAt(&field->script, FREE_SCRIPT, s_Scenes[s_Scene]);
+    }
+    if (!field || field->state != FIELD_STATE_RUNNING || Event_Get() || Battle_Get())
+        s_IdleFrames = 0;
+    if (IsStuck(frame))
+        return 0;
+    if (++s_IdleFrames < IDLE_FRAMES)
+        return 1;
+    snprintf(text, sizeof(text), "test: over at frame %d in area %d", frame, field->areaId);
+    Platform_Log(text);
+    return 0;
+}
+
+// Something wrote past the end of its memory when the words before the next block have changed.
+static void CheckHeap(int frame, int id)
+{
+    static bool s_IsDamaged[HEAP_CRI + 1];
+    char text[160];
+    BlockHeap *heap = (BlockHeap *)Heap_Get(id);
+    BlockHeapBlock *last = 0;
+    if (!heap || !heap->size || s_IsDamaged[id])
+        return;
+    for (BlockHeapBlock *block = heap->head.next; block != &heap->head; last = block, block = block->next) {
+        bool isGood = block->magic == 0xB3;
+        // SaveDialog_SetupSave copies 8 bytes too many, which only reaches the first of these words.
+        for (int i = 1; i < 4; i++)
+            isGood &= block->guard[i] == 0xCDCDCDCD;
+        if (isGood)
+            continue;
+        s_IsDamaged[id] = true;
+        snprintf(text, sizeof(text), "test: heap %d damaged at frame %d after %p: %s", id, frame, (void *)last,
+            last ? last->name : "the start");
+        Platform_Log(text);
+        return;
+    }
+}
+
+int Jump_Update(int frame)
 {
     char text[80];
     const char *at;
+    for (int i = 0; i <= HEAP_CRI; i++)
+        CheckHeap(frame, i);
     for (at = s_Areas; at && *at; at = Next(at)) {
         int when, area, entry = 0;
         if (sscanf(at, "%d:%d:%d", &when, &area, &entry) < 2 || when != frame)
             continue;
         snprintf(text, sizeof(text), "test: area %d, entry %d%s", area, entry, Field_Get() ? "" : ", but no field is open");
         Platform_Log(text);
-        Field_RequestArea(area, entry);
-        Field_ChangeArea(area);
+        if (s_Servant) {
+            g_Save.servantLevel = s_ServantLevel;
+            Save_SetServant(s_Servant);
+            Var_Set(VAR_SERVANT_ID, s_Servant);
+        }
+        if (s_Progress >= 0) {
+            Var_Set(VAR_STORY_PROGRESS, s_Progress);
+            Var_Set(VAR_CHAPTER, s_Progress / 1000);
+            if (s_Progress >= ENDING_PROGRESS) {
+                g_Save.servantCostume = ENDING_COSTUME;
+                Var_Set(VAR_SERVANT_COSTUME, ENDING_COSTUME);
+            }
+        }
+        GoTo(area, entry);
     }
     for (at = s_Battles; at && *at; at = Next(at)) {
         if (atoi(at) != frame)
@@ -61,7 +237,11 @@ void Jump_Update(int frame)
         Actor *player = Actor_FindByKind(ACTOR_KIND_PLAYER);
         Actor *enemy = FindEnemy();
         Platform_Log(player && enemy ? "test: battle" : "test: nobody to fight");
-        if (player && enemy)
-            Field_StartBattle((int)player, (int)enemy, 0, 0, 0.0f);
+        if (!player || !enemy)
+            continue;
+        if (s_Enemy >= 0)
+            enemy->battleEnemyId = s_Enemy;
+        Field_StartBattle((int)player, (int)enemy, s_Enemy >= 0 ? BATTLE_UNLOCKS_HOUGU : 0, 0, 0.0f);
     }
+    return !s_SceneStart || frame < s_SceneStart || PlayScene(frame);
 }

@@ -42,14 +42,14 @@ void PoemTask_Draw(PoemTask *poemTask)
     Layout_Draw(&poemTask->layout);
 }
 
-void PoemTask_GetLightPos(Vec2W *out, char *poemTask)
+Vec2W PoemTask_GetLightPos(char *poemTask)
 {
     Vec2W pos;
     Layout *layout = (Layout *)(poemTask + 0x50);
     pos.x = 0.0f;
     pos.y = 0.0f;
     Layout_GetPartPos(layout, Layout_FindPart(layout, "light"), (Vec2 *)&pos);
-    *out = pos;
+    return pos;
 }
 
 int PoemTask_Ctor(PoemTask *poemTask)

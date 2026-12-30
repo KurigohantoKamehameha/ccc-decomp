@@ -160,11 +160,11 @@ void Poem_GetPartPos(Vec2W *out, Poem *poem, int name)
     *out = pos;
 }
 
-void Poem_GetLightPos(Vec2W *out, int poem)
+Vec2W Poem_GetLightPos(int poem)
 {
     struct Vec2W pos;
     Poem_GetPartPos(&pos, (Poem *)(void *)poem, (int)"light");
-    *out = pos;
+    return pos;
 }
 
 void Poem_UpdateLight(Poem *poem)
