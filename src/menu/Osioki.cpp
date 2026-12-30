@@ -1,3 +1,4 @@
+#include "game/render_task.h"
 #include "game/osioki.h"
 #include "game/array_funcs.h"
 #include "game/backlog_funcs.h"
@@ -1314,7 +1315,7 @@ inline void Apply(void *h, OsiokiHeart *slot, const char *&name)
     if (slot->used) {
         MobPart *part = (MobPart *)LayoutMob_GetPartNamed((Mob *)h, name);
         if (part) {
-            slot->part.flags &= ~4;
+            slot->part.flags &= ~RENDER_TASK_NO_IMAGE;
             (*(Key *)&slot->part.x) = (*(Key *)&part->x);
             (*(Key *)&slot->part.y) = (*(Key *)&part->y);
             (*(Key *)&slot->part.z) = (*(Key *)&part->z);

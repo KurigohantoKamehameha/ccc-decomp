@@ -24,6 +24,12 @@ typedef struct MobKey {
 } MobKey;
 
 enum MobKeyFlag {
+    MOB_KEY_GROWS_LEFT = 0x400,
+    MOB_KEY_GROWS_RIGHT = 0x800,
+    MOB_KEY_GROWS_UP = 0x1000,
+    MOB_KEY_GROWS_DOWN = 0x2000,
+    MOB_KEY_SEPIA = 0x4000,
+    MOB_KEY_GRAY = 0x8000,
     MOB_KEY_CHANGED = 0x10000
 };
 

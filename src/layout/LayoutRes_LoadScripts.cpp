@@ -1,3 +1,4 @@
+#include "game/script_state.h"
 #include "game/array_funcs.h"
 #include "game/layout_res.h"
 #include "game/script.h"
@@ -11,7 +12,6 @@ extern "C" struct {
     char pad0[0x8C];
     LayoutResEntry *extData;
 } g_ScriptContext;
-
 
 int LayoutRes_LoadScripts(void *file, LayoutResEntry *mgr, int a2, int n)
 {
@@ -35,7 +35,7 @@ int LayoutRes_LoadScripts(void *file, LayoutResEntry *mgr, int a2, int n)
         Script_Update(&script[i], 0);
         script[i].regs[4] = 0;
         script[i].regs[5] = script[0].regs[5];
-        script[i].flags |= 2;
+        script[i].flags |= SCRIPT_KEEP_FILE;
     }
     for (i = 0; i < n; i++) {
         int j;

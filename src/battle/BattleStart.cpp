@@ -10,10 +10,10 @@ void BattleStart_SetFlags(int a)
         t.flags |= 8;
         break;
     case 2:
-        t.flags |= 0x2000;
+        t.flags |= BATTLE_UNLOCKS_HOUGU;
         break;
     case 3:
-        t.flags |= 0x48;
+        t.flags |= 8 | BATTLE_AUTO;
         break;
     }
     Field_SetBattleParam(&t);

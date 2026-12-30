@@ -63,7 +63,7 @@ void GameOverMenu_UpdateLoad(GameOver *screen)
         screen->loadStep = 1;
         break;
     case 1:
-        if (((Mob *)screen->mob)->flags & 2) {
+        if (((Mob *)screen->mob)->flags & MOB_ENDED) {
             SaveDialogTask_Request(g_SystemDialog->saveDialog, 1);
             screen->loadStep = 10;
         }
@@ -78,9 +78,9 @@ void GameOverMenu_UpdateLoad(GameOver *screen)
         screen->loadStep = 11;
         break;
     case 11:
-        if (!(((Mob *)screen->mob)->flags & 2))
+        if (!(((Mob *)screen->mob)->flags & MOB_ENDED))
             break;
-        ((Mob *)screen->loadMob)->flags |= 1;
+        ((Mob *)screen->loadMob)->flags |= MOB_LOOPS;
         Mob_Play((Mob *)(int)(((Mob *)screen->loadMob)), -1, 3, 0);
         if (!SaveDialog_GetResult(&g_SystemDialog->saveDialog->dialog, 0)) {
             Save_LoadFromDialog();
@@ -119,13 +119,13 @@ void GameOverMenu_UpdateMain(GameOver *gameOver)
         gameOver->step = 1;
         break;
     case 1:
-        if (gameOver->mob->flags & 2) {
+        if (gameOver->mob->flags & MOB_ENDED) {
             int p = Mob_FindPart(gameOver->mob->layout, s_csr_01);
             if (p != -1)
                 Mob_SetPartImage(gameOver->mob->layout, p, 0, -1);
-            gameOver->mob->flags |= 1;
+            gameOver->mob->flags |= MOB_LOOPS;
             Mob_Play(gameOver->mob, -1, 0, 0);
-            gameOver->loadMob->flags |= 1;
+            gameOver->loadMob->flags |= MOB_LOOPS;
             Mob_Play(gameOver->loadMob, -1, 3, 0);
             gameOver->step = 10;
         }
@@ -167,13 +167,13 @@ void GameOverMenu_UpdateMain(GameOver *gameOver)
     }
     case 20:
         gameOver->step = 0x15;
-        gameOver->mob->flags &= ~1;
+        gameOver->mob->flags &= ~MOB_LOOPS;
         Mob_Play(gameOver->mob, -1, 1, 0);
         int n = Mob_GetLength(gameOver->mob);
         Sound_StopVoice((Sound *)g_Sound, 0, n);
         break;
     case 21:
-        if (gameOver->mob->flags & 2)
+        if (gameOver->mob->flags & MOB_ENDED)
             gameOver->flags |= 1;
         break;
     }

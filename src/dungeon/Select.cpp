@@ -253,13 +253,13 @@ void Select_Update(Select *select)
 {
     switch (select->step) {
     case 0:
-        select->mob->flags &= ~1;
+        select->mob->flags &= ~MOB_LOOPS;
         Mob_Play((Mob *)(int)(select->mob), -1, 1, 0);
         select->step = 1;
         play_se(0, 0);
         break;
     case 1:
-        if (select->mob->flags & 2) {
+        if (select->mob->flags & MOB_ENDED) {
             select->step = 0xA;
         }
         break;
@@ -306,7 +306,7 @@ void Select_Update(Select *select)
         }
         break;
     case 0x1E:
-        if (select->mob->flags & 2) {
+        if (select->mob->flags & MOB_ENDED) {
             GameState_Set(0);
             FieldUi_Enable();
             Task_SetEnabled((Task *)select, 0);

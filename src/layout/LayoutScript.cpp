@@ -1,3 +1,4 @@
+#include "game/render_task.h"
 #include "game/layout_funcs.h"
 #include "game/layout_script_funcs.h"
 #include "game/mob_funcs.h"
@@ -32,9 +33,9 @@ bool LayoutScript_ShowPart(void *script, void *part, bool on)
     if (!mobPart)
         return false;
     if (on == true)
-        mobPart->flags &= ~4;
+        mobPart->flags &= ~RENDER_TASK_NO_IMAGE;
     else
-        mobPart->flags |= 4;
+        mobPart->flags |= RENDER_TASK_NO_IMAGE;
     return true;
 }
 

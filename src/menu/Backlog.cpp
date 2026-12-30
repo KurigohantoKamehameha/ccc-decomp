@@ -1,3 +1,4 @@
+#include "game/render_task.h"
 #include "game/backlog.h"
 #include "game/backlog_buffer.h"
 #include "game/backlog_funcs.h"
@@ -145,7 +146,7 @@ void Backlog_LoadMob(Backlog *backlog)
     backlog->mob = mob;
     mob->packs[0] = 0x10;
     MobPart *part = &layout->parts[3];
-    part->flags |= 0x400;
+    part->flags |= RENDER_TASK_LINKED_FRAME;
     part->frame = -1;
 }
 
@@ -250,8 +251,8 @@ void Backlog_Update(Backlog *backlog)
         Mob_Play(((Mob *)backlog->mob), -1, 2, 0);
         break;
     case 11:
-        if (((Mob *)backlog->mob)->flags & 2) {
-            ((Mob *)backlog->mob)->flags |= 1;
+        if (((Mob *)backlog->mob)->flags & MOB_ENDED) {
+            ((Mob *)backlog->mob)->flags |= MOB_LOOPS;
             Mob_Play(((Mob *)backlog->mob), -1, 0, 0);
             backlog->step = 20;
         }
@@ -262,7 +263,7 @@ void Backlog_Update(Backlog *backlog)
         Pad *pad = &g_Pad;
         if (Released(pad, 11) || Released(pad, 10)) {
             backlog->step = 30;
-            ((Mob *)backlog->mob)->flags &= ~1;
+            ((Mob *)backlog->mob)->flags &= ~MOB_LOOPS;
             Mob_Play(((Mob *)backlog->mob), -1, 1, 0);
             PlaySe(5, 0, 0, 0x7F, 0x40);
         } else if (Pad_IsFastRepeat((PadRepeat *)pad, 2)) {
@@ -276,18 +277,18 @@ void Backlog_Update(Backlog *backlog)
             if (backlog->scrollMax <= backlog->scrollOffset) {
                 backlog->scrollOffset = backlog->scrollMax;
                 if (backlog->scrollMax > 9.0f)
-                    ((MobPart *)((MobLayout *)((Mob *)backlog->mob)->layout)->parts)[4].flags |= 4;
+                    ((MobPart *)((MobLayout *)((Mob *)backlog->mob)->layout)->parts)[4].flags |= RENDER_TASK_NO_IMAGE;
             } else {
                 if (backlog->scrollMax > 9.0f)
-                    ((MobPart *)((MobLayout *)((Mob *)backlog->mob)->layout)->parts)[4].flags &= ~4;
+                    ((MobPart *)((MobLayout *)((Mob *)backlog->mob)->layout)->parts)[4].flags &= ~RENDER_TASK_NO_IMAGE;
             }
             if (backlog->scrollOffset <= 0.0f) {
                 backlog->scrollOffset = 0.0f;
                 if (backlog->scrollMax > 9.0f)
-                    ((MobPart *)((MobLayout *)((Mob *)backlog->mob)->layout)->parts)[5].flags |= 4;
+                    ((MobPart *)((MobLayout *)((Mob *)backlog->mob)->layout)->parts)[5].flags |= RENDER_TASK_NO_IMAGE;
             } else {
                 if (backlog->scrollMax > 9.0f)
-                    ((MobPart *)((MobLayout *)((Mob *)backlog->mob)->layout)->parts)[5].flags &= ~4;
+                    ((MobPart *)((MobLayout *)((Mob *)backlog->mob)->layout)->parts)[5].flags &= ~RENDER_TASK_NO_IMAGE;
             }
             if ((float)old != backlog->scrollOffset) {
                 if (dir < 0)
@@ -300,7 +301,7 @@ void Backlog_Update(Backlog *backlog)
         break;
     }
     case 30:
-        if (((Mob *)backlog->mob)->flags & 2)
+        if (((Mob *)backlog->mob)->flags & MOB_ENDED)
             backlog->step = 31;
         break;
     case 31:
@@ -521,10 +522,10 @@ void Backlog_Open(Backlog *backlog)
     backlog->lineHeight = 16.0f;
     backlog->scrollOffset = 0.0f;
     if (backlog->scrollMax <= 9.0f) {
-        ((Lo *)backlog->mob)->lay->res->part4Flags |= 4;
+        ((Lo *)backlog->mob)->lay->res->part4Flags |= RENDER_TASK_NO_IMAGE;
     } else {
-        ((Lo *)backlog->mob)->lay->res->part4Flags &= ~4;
+        ((Lo *)backlog->mob)->lay->res->part4Flags &= ~RENDER_TASK_NO_IMAGE;
     }
-    ((Lo *)backlog->mob)->lay->res->part5Flags |= 4;
+    ((Lo *)backlog->mob)->lay->res->part5Flags |= RENDER_TASK_NO_IMAGE;
     PlaySe(0, false);
 }

@@ -44,37 +44,37 @@ int SkillIcon_Get(void)
 
 void SkillIcon_ScriptShow(SkillIcon *icon)
 {
-    icon->flags |= 8;
+    icon->flags |= SKILL_ICON_SCRIPT_SHOWS;
 }
 
 void SkillIcon_ScriptHide(SkillIcon *icon)
 {
-    icon->flags = ((icon->flags & -9) | 0x10);
+    icon->flags = (icon->flags & ~SKILL_ICON_SCRIPT_SHOWS) | SKILL_ICON_SCRIPT_HIDES;
 }
 
 void SkillIcon_FieldShow(SkillIcon *icon)
 {
-    icon->flags |= 0x20;
+    icon->flags |= SKILL_ICON_FIELD_SHOWS;
 }
 
 void SkillIcon_FieldHide(SkillIcon *icon)
 {
-    icon->flags |= 0x40;
+    icon->flags |= SKILL_ICON_FIELD_HIDES;
 }
 
 void SkillIcon_RequestFromNamePlate(SkillIcon *icon)
 {
-    icon->flags |= 1;
+    icon->flags |= SKILL_ICON_WITH_NAME_PLATE;
 }
 
 void SkillIcon_RequestFromFrame(SkillIcon *icon)
 {
-    icon->flags |= 2;
+    icon->flags |= SKILL_ICON_WITH_FRAME;
 }
 
 void SkillIcon_RequestFromDialog(SkillIcon *icon)
 {
-    icon->flags |= 4;
+    icon->flags |= SKILL_ICON_WITH_DIALOG;
 }
 
 void SkillIcon_Update(SkillIcon *icon)
@@ -91,9 +91,9 @@ void SkillIcon_Update(SkillIcon *icon)
             SkillIcon_FieldHide(icon);
     }
     unsigned int flags = icon->flags;
-    if ((flags & 0x20) || (flags & 8))
+    if ((flags & SKILL_ICON_FIELD_SHOWS) || (flags & SKILL_ICON_SCRIPT_SHOWS))
         SkillIcon_PlayIn(icon);
-    else if ((flags & 0x10) || (flags & 0x40))
+    else if ((flags & SKILL_ICON_SCRIPT_HIDES) || (flags & SKILL_ICON_FIELD_HIDES))
         SkillIcon_PlayOut(icon);
     Layout_Update(layout);
 }
@@ -101,7 +101,7 @@ void SkillIcon_Update(SkillIcon *icon)
 void SkillIcon_Draw(SkillIcon *icon)
 {
     int update = 0;
-    if (icon->flags & 7)
+    if (icon->flags & SKILL_ICON_REQUESTED)
         update = 1;
     if (!Ui_AreAllDone())
         update = 0;
@@ -118,7 +118,7 @@ void SkillIcon_Draw(SkillIcon *icon)
         }
         Layout_Draw(layout);
     }
-    icon->flags &= 8;
+    icon->flags &= SKILL_ICON_SCRIPT_SHOWS;
 }
 
 void SkillIcon_PlayIn(SkillIcon *icon)

@@ -1,3 +1,4 @@
+#include "game/mob.h"
 #include "game/effect.h"
 #include "game/rng.h"
 #include "game/title_screen.h"
@@ -68,6 +69,6 @@ void Title_Update(void *titleArg)
     }
     if (++title->blinkFrame == 0x28)
         title->blinkFrame = 0;
-    if (title->menuMob && (title->menuMob->flags & 0x40))
+    if (title->menuMob && (title->menuMob->flags & MOB_JUST_LOOPED))
         title->effectFrame = 0;
 }

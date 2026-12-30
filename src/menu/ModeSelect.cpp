@@ -227,7 +227,7 @@ void ModeSelect_Update(ModeSelect *modeSelect)
         Mob_Play(modeSelect->mob, -1, 1, 0);
         modeSelect->state = 10;
     case 10:
-        if (modeSelect->mob->flags & 2) {
+        if (modeSelect->mob->flags & MOB_ENDED) {
             if (!g_Save.clearCount) {
                 modeSelect->state = 11;
             } else {
@@ -258,7 +258,7 @@ void ModeSelect_Update(ModeSelect *modeSelect)
             Play(2, true);
     } break;
     case 12:
-        if (modeSelect->mob->flags & 2) {
+        if (modeSelect->mob->flags & MOB_ENDED) {
             modeSelect->done = 1;
             modeSelect->state = 30;
             return;

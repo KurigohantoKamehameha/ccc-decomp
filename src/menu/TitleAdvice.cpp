@@ -1,3 +1,4 @@
+#include "game/mob.h"
 #include "game/title_advice.h"
 #include "game/advice_funcs.h"
 #include "game/layout_funcs.h"
@@ -95,7 +96,7 @@ void TitleAdvice_Update(TitleAdvice *advice)
             advice->step = 11;
             break;
         case 11:
-            if (((Animation *)advice->mob)->flags & 2)
+            if (((Animation *)advice->mob)->flags & MOB_ENDED)
                 advice->step = 12;
             break;
         case 12:
@@ -106,13 +107,13 @@ void TitleAdvice_Update(TitleAdvice *advice)
             }
             break;
         case 13:
-            if (((Animation *)advice->mob)->flags & 2) {
+            if (((Animation *)advice->mob)->flags & MOB_ENDED) {
                 Mob_Play((Mob *)((Animation *)advice->mob), -1, 2, 0);
                 advice->step = 14;
             }
             break;
         case 14:
-            if (((Animation *)advice->mob)->flags & 2) {
+            if (((Animation *)advice->mob)->flags & MOB_ENDED) {
                 advice->step = 15;
                 advice->stepFrames = 0;
             }
@@ -125,7 +126,7 @@ void TitleAdvice_Update(TitleAdvice *advice)
             }
             break;
         case 16:
-            if (((Animation *)advice->mob)->flags & 2) {
+            if (((Animation *)advice->mob)->flags & MOB_ENDED) {
                 advice->done = 1;
                 advice->state = 20;
                 return;

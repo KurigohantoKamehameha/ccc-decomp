@@ -42,6 +42,36 @@ enum UnitActionFlag {
     UNIT_ACTION_IDLES = 0x400
 };
 
+enum BattleResultFlag {
+    BATTLE_SIDE_IS_DOWN = 0x1,
+    BATTLE_OUT_OF_TURNS = 0x2,
+    BATTLE_ESCAPE_CHOSEN = 0x4
+};
+
+enum BattleEndFlag {
+    BATTLE_ENDS_EVEN = 0x1,
+    BATTLE_ENDS_BOTH_HIT = 0x2
+};
+
+enum BattleWinFlag {
+    BATTLE_PLAYER_WINS_NEXT = 0x1,
+    BATTLE_FOE_WINS_NEXT = 0x2,
+    BATTLE_PLAYER_FAILS_NEXT = 0x4,
+    BATTLE_FOE_FAILS_NEXT = 0x8
+};
+
+enum BattleVoiceFlag {
+    BATTLE_SAID_FOE_HEALTHY = 0x1,
+    BATTLE_SAID_FOE_HURT = 0x2,
+    BATTLE_SAID_HOUGU_FORESEEN = 0x4,
+    BATTLE_SAID_HOUGU_READY = 0x8,
+    BATTLE_SAID_FOE_USED_HOUGU = 0x10
+};
+
+enum BattlePerfectFlag {
+    BATTLE_IS_PERFECT = 0x1
+};
+
 struct BattleUnitArray {
     BattleUnit *u[4];
     BattleUnit *At(int i) const { if (i < 0 || i >= 4) return 0; return u[i]; }

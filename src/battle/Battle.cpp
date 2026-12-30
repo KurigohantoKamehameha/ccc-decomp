@@ -245,7 +245,7 @@ int Battle_RollFoeCmd(Battle *battle, int side, int *act, int idx)
             }
         } else if (Trig(((Pad *)&g_Pad)->btn[11].pressed)) {
             {
-                int v = (((BattleHud *)battle->hud)->supportFlags & 1) ^ 1;
+                int v = (((BattleHud *)battle->hud)->supportFlags & HUD_SUPPORT_OPEN) ^ 1;
                 bool on = v != 0;
                 BattleHud_OpenSupport(((BattleHud *)battle->hud), on);
             }
@@ -374,7 +374,7 @@ int Battle_IsAutoBattle(void)
     if (result == 0) {
         return 0;
     }
-    if ((result->flags & 0x40) == 0) {
+    if ((result->flags & BATTLE_AUTO) == 0) {
         return 0;
     }
     return 1;
@@ -617,7 +617,7 @@ int Battle_UpdateDownPhase(Battle *battle)
     unsigned int flags = battle->resultFlags;
     battle->phase = mode;
 
-    if (flags & 1) {
+    if (flags & BATTLE_SIDE_IS_DOWN) {
         int total = 0;
         unsigned int ready = 0;
         int i = 0;
@@ -684,7 +684,7 @@ int Battle_IsMainPair(Battle *battle)
     if (battle->outcome != 0) {
         return 0;
     }
-    if (battle->resultFlags & 2) {
+    if (battle->resultFlags & BATTLE_OUT_OF_TURNS) {
         return 0;
     }
 
@@ -825,7 +825,7 @@ void Battle_Init(Battle *battle, BattleParam *arg)
             battle->side[i].prevSkillUsed[j] = 0;
         }
     }
-    battle->perfectFlags |= 1;
+    battle->perfectFlags |= BATTLE_IS_PERFECT;
 }
 
 void Battle_Cleanup(Battle *battle)
@@ -858,7 +858,7 @@ void Battle_Cleanup(Battle *battle)
     Field_SetEnabled(1, 0);
     GameCamera_SetRoll(g_Camera, 0.0f);
     GameCamera_StartRollStep(g_Camera, 0, 0.0f);
-    if (!(battle->flags & 4)) {
+    if (!(battle->flags & BATTLE_KEEPS_MUSIC)) {
         if (battle->savedTrack != -1) {
             int play = 1;
             Sound_PlayVoice(g_Sound, (int)(char *)(battle->savedTrack), 0, play, (int)(void *)(30), 127);
@@ -957,7 +957,7 @@ bool Battle_CheckDown(Battle *battle, bool quick)
     }
     bool q_any = n > 0;
     if (!quick && q_any) {
-        battle->resultFlags |= 1;
+        battle->resultFlags |= BATTLE_SIDE_IS_DOWN;
         if (up) {
             BattleHud_SetHelpText(battle->hud, 0, 0);
             BattleHud_HideLog(battle->hud);
@@ -970,23 +970,23 @@ bool Battle_CheckDown(Battle *battle, bool quick)
 void Battle_DecideResult(Battle *battle)
 {
     unsigned int flags = battle->resultFlags;
-    if (flags & 1) {
+    if (flags & BATTLE_SIDE_IS_DOWN) {
         void **units = (void **)battle->units;
         if (units[0] && BattleUnit_IsDead((BattleUnit *)units[0])) {
             unsigned int status = battle->perfectFlags;
             battle->outcome = 1;
-            battle->perfectFlags = status & ~1u;
+            battle->perfectFlags = status & ~BATTLE_IS_PERFECT;
         } else {
             battle->outcome = 0;
         }
-    } else if (flags & 4) {
+    } else if (flags & BATTLE_ESCAPE_CHOSEN) {
         unsigned int status = battle->perfectFlags;
         battle->outcome = 2;
-        battle->perfectFlags = status & ~1u;
-    } else if (flags & 2) {
+        battle->perfectFlags = status & ~BATTLE_IS_PERFECT;
+    } else if (flags & BATTLE_OUT_OF_TURNS) {
         unsigned int status = battle->perfectFlags;
         battle->outcome = 2;
-        battle->perfectFlags = status & ~1u;
+        battle->perfectFlags = status & ~BATTLE_IS_PERFECT;
     } else {
         battle->outcome = 0;
     }
@@ -1421,7 +1421,7 @@ FORCE_INLINE void UpdateRunningBattle(Battle *battle, int v)
         Battle_JudgeNextCmds(battle);
     Battle_RunUnitEvents(battle);
     bool two = false;
-    if (battle->endFlags & 1) {
+    if (battle->endFlags & BATTLE_ENDS_EVEN) {
         if (battle->endDelay <= 0) {
             BattleHud_ShowEven(battle->hud);
             battle->endFlags = 0;
@@ -1434,7 +1434,7 @@ FORCE_INLINE void UpdateRunningBattle(Battle *battle, int v)
             KillAll(battle);
         } else
             battle->endDelay--;
-    } else if (battle->endFlags & 2) {
+    } else if (battle->endFlags & BATTLE_ENDS_BOTH_HIT) {
         if (battle->endDelay <= 0) {
             BattleHud_ShowEven(battle->hud);
             battle->endFlags = 0;
@@ -1632,7 +1632,7 @@ FORCE_INLINE void ApplyStartFlags(Battle *view)
         BattleUnit_TryAddEffect(view->unitArray.At(1), 9, 0xFF, 0, 1, 1, 0, 0, 0);
     if (view->flags & BATTLE_ENEMY_STUNNED_LONGER)
         BattleUnit_TryAddEffect(view->unitArray.At(1), 9, 0xFF, 0, 1, 2, 0, 0, 0);
-    if (view->flags & 0x2000) {
+    if (view->flags & BATTLE_UNLOCKS_HOUGU) {
         if (view->unitArray.At(0)->kind == CHARA_SABER)
             Flag_Set(FLAG_SABER_SKILLS_OPEN, 1);
         else if (view->unitArray.At(0)->kind == CHARA_ARCHER)
@@ -1819,7 +1819,7 @@ static inline void FillBattleResult(
             unit->AddDamage(unit->turnDamage);
     }
     int k;
-    if (battle->perfectFlags & 1) {
+    if (battle->perfectFlags & BATTLE_IS_PERFECT) {
         if (l.u[1]->kind != 0x2F)
             Var_AddClamp(VAR_PERFECT_WINS, 1, 0, 9999999);
         k = 0;

@@ -334,7 +334,7 @@ void Minimap_Draw(Minimap *map, Marks *marks, float X, float Y, Vec3 *center, in
                 int state = Flag_GetTreasure(mark->id);
                 if (show || state) {
                     FieldObj *obj = FieldObj_FindByFlags(0x1000, marks->e[i].objId);
-                    if (obj && !(obj->flags & 0x10000)) {
+                    if (obj && !(obj->flags & FIELD_OBJ_DISABLED)) {
                         dx = SX(dx);
                         dy = SY(dy);
                         if (!state)
@@ -348,7 +348,7 @@ void Minimap_Draw(Minimap *map, Marks *marks, float X, float Y, Vec3 *center, in
                 int state = Flag_GetRareTreasure(mark->id);
                 if (show || state) {
                     FieldObj *obj = FieldObj_FindByFlags(0x1000, marks->e[i].objId);
-                    if (obj && !(obj->flags & 0x10000)) {
+                    if (obj && !(obj->flags & FIELD_OBJ_DISABLED)) {
                         float sx = SX(dx);
                         float sy = SY(dy);
                         if (!state)

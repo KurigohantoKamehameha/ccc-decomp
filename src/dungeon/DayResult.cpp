@@ -114,11 +114,11 @@ void DayResult_UpdateAnimation(DayResult *dayResult)
         id = dayResult->mob->time / 256;
         if (id == 0x23 || id == 0x7D)
             Se_Play(0x21B);
-        if (dayResult->mob->flags & 2)
+        if (dayResult->mob->flags & MOB_ENDED)
             dayResult->state = 20;
         break;
     case 20:
-        if (dayResult->mob->flags & 2) {
+        if (dayResult->mob->flags & MOB_ENDED) {
             if (Day_GetRound() == -1) {
                 dayResult->animFlags |= 2;
                 Task_SetEnabled((Task *)dayResult, 0);

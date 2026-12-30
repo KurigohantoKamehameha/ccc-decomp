@@ -41,7 +41,7 @@ extern int g_CommonModelBDtorNode;
 void ActorMgr_Link(Actor *self)
 {
     unsigned int flags = self->flags;
-    if (flags & 0x20) {
+    if (flags & ACTOR_UNLINKED) {
         int group = self->group;
         ActorLink *head;
         ActorLink *node;

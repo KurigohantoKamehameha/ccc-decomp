@@ -1,3 +1,4 @@
+#include "game/area_shape.h"
 #include "game/path_funcs.h"
 #include "game/actor_flag_groups.h"
 #include "game/actor_funcs.h"
@@ -210,7 +211,7 @@ void Actor_ShowByName(const char *name, int enabled)
         ActorMgr_Unlink(actor);
         unsigned int *flags = (unsigned int *)AreaShape_FindByActor(actor);
         if (flags)
-            *flags |= 1;
+            *flags |= AREA_SHAPE_DISABLED;
     } else {
         if (!(actor->flags & ACTOR_UNLINKED))
             return;

@@ -175,7 +175,7 @@ void Chara_SetTaskEnabled(unsigned char a)
 
 void Chara_LoadMotion(Actor *actor)
 {
-    if (actor->settings->flags & 1) {
+    if (actor->settings->flags & ACTOR_SETTING_MOTION_PAK) {
         char path[128];
         memset(path, 0, sizeof(path));
         int variant = Actor_GetVariant(actor);
@@ -382,7 +382,7 @@ Actor *Chara_LoadModel(int side, int kind, int id, int slot, int charaId, bool p
     else
         Actor_SetDrawDistance(actor, 16.0f);
     memset(actor->name, 0, 0x10);
-    if (actor->assetFlags & 2)
+    if (actor->assetFlags & ACTOR_ASSET_EX_VERSION)
         sprintf(path, s_chr_s_0000_ex_dat, name);
     else
         sprintf(path, s_chr_s_0000_dat, name);
@@ -424,7 +424,7 @@ Actor *Chara_LoadModel(int side, int kind, int id, int slot, int charaId, bool p
         Chara_InitMp(actor);
     Chara_LoadModelFiles((CharacterData *)data, CharaData_GetModelFlags(actor->settings, id), 0, player, async);
     if (data->scriptSlot >= 0) {
-        if (actor->assetFlags & 2)
+        if (actor->assetFlags & ACTOR_ASSET_EX_VERSION)
             sprintf(path, s_chr_s_04d_1d_1d_psp_ex_Im, name, variant, data->scriptSlot, 0);
         else
             sprintf(path, s_chr_s_04d_1d_1d_psp_Im, name, variant, data->scriptSlot, 0);
@@ -441,9 +441,9 @@ Actor *Chara_LoadModel(int side, int kind, int id, int slot, int charaId, bool p
     Model_SetFlags(&actor->model, 1);
     actor->motionSet = MotionSet_New(&actor->model, 8, async);
     if (player)
-        actor->motionSet->flags |= 4;
+        actor->motionSet->flags |= MOTION_SET_FADE;
     if (data->scriptSlot >= 0) {
-        if (actor->assetFlags & 2)
+        if (actor->assetFlags & ACTOR_ASSET_EX_VERSION)
             sprintf(path, s_chr_s_0002_d_ex_mob, name, data->scriptSlot);
         else
             sprintf(path, s_chr_s_0002_d_mob, name, data->scriptSlot);
@@ -471,7 +471,7 @@ Actor *Chara_LoadModel(int side, int kind, int id, int slot, int charaId, bool p
         MotionSet_SetPak(actor->motionSet, 4, out);
     }
     actor->variant = num;
-    if ((actor->settings->flags & 2) && player && actor->scriptSlot + 10 < 32) {
+    if ((actor->settings->flags & ACTOR_SETTING_OBJECT_SCRIPT) && player && actor->scriptSlot + 10 < 32) {
         if (alt)
             sprintf(path, s_chr_s_obj_ex_dat, name);
         else
@@ -603,7 +603,7 @@ Actor *Chara_LoadModel(int side, int kind, int id, int slot, int charaId, bool p
     LoadMouthTextures(id, data, actor);
     LoadCostumeTextures(id, data, actor);
     if (player && (actor->settings->flags & ACTOR_SETTING_DUNGEON_ICON))
-        Chara_LoadDungeonIcon(actor->id, actor->variant, (actor->assetFlags & 2) != 0, async);
+        Chara_LoadDungeonIcon(actor->id, actor->variant, (actor->assetFlags & ACTOR_ASSET_EX_VERSION) != 0, async);
     Actor_InitCostume(actor, id, g_Save.costumePart0, g_Save.costumePart1, g_Save.costumePart2, g_Save.glassColor,
         g_Save.legColor, g_Save.accessoryFlags, g_Save.accessoryFlags2);
     Actor_AttachDefaultEffect(actor, id, num);
@@ -651,7 +651,7 @@ void Chara_ReleaseResources(Actor *actor, unsigned char full)
     }
     CharaData_ReleaseModel(entry, (int)&actor->model);
     if (full && (actor->settings->flags & ACTOR_SETTING_DUNGEON_ICON))
-        Chara_FreeDungeonIcon(actor->id, actor->variant, (actor->assetFlags & 2) != 0);
+        Chara_FreeDungeonIcon(actor->id, actor->variant, (actor->assetFlags & ACTOR_ASSET_EX_VERSION) != 0);
 
     ActorTextures_Release(&actor->costumeTextures);
     ActorTextures_Release(&actor->mouthTextures);
@@ -677,7 +677,7 @@ void Chara_ReleaseResources(Actor *actor, unsigned char full)
     MotionSet_Delete(actor->motionSet);
     if (actor->attachment)
         CharaData_ReleaseUvAnimPak(entry, (int)actor->attachment);
-    if ((actor->settings->flags & 2) && full) {
+    if ((actor->settings->flags & ACTOR_SETTING_OBJECT_SCRIPT) && full) {
         int slot = actor->scriptSlot + 10;
         if (slot < 32)
             FieldObj_LoadScript(0, slot);
@@ -1469,8 +1469,8 @@ int Chara_GetScaledMaxHp(Actor *actor, int arg1)
         case 1: {
             ServantParam *servantParam = (ServantParam *)actor->data;
             result = servantParam->maxHp;
-            if (Save_GetDifficulty() == 2 && !(servantParam->flags & 1)) {
-                servantParam->flags |= 1;
+            if (Save_GetDifficulty() == 2 && !(servantParam->flags & SERVANT_HARD_HP_ADDED)) {
+                servantParam->flags |= SERVANT_HARD_HP_ADDED;
                 result = (int)((float)result * 1.25f);
             }
             break;

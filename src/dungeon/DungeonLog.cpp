@@ -144,7 +144,7 @@ void DungeonLog_Update(DungeonHud *dungeonHud)
     case 1:
         Mob_Update(((Mob *)dungeonHud->logMob));
         Mob_UpdateParts((MobLayout *)(((Mob *)dungeonHud->logMob)->layout), 0, 0, 0);
-        if (((Mob *)dungeonHud->logMob)->flags & 2) {
+        if (((Mob *)dungeonHud->logMob)->flags & MOB_ENDED) {
             dungeonHud->logLineTime = 0;
             dungeonHud->lineVisible++;
         }
@@ -209,7 +209,7 @@ void DungeonLog_Update(DungeonHud *dungeonHud)
     case 3:
         Mob_Update(((Mob *)dungeonHud->logMob));
         Mob_UpdateParts((MobLayout *)(((Mob *)dungeonHud->logMob)->layout), 0, 0, 0);
-        if (((Mob *)dungeonHud->logMob)->flags & 2) {
+        if (((Mob *)dungeonHud->logMob)->flags & MOB_ENDED) {
             dungeonHud->lineVisible = 0;
             dungeonHud->lineIndex = 0;
             dungeonHud->lineCount = 0;

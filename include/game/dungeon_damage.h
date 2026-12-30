@@ -3,6 +3,12 @@
 
 #include "game/vec.h"
 
+enum DungeonDamageFlag {
+    DAMAGE_SLOT_USED = 1,
+    DAMAGE_SLOT_STARTED = 2,
+    DAMAGE_SLOT_SECOND_DIGITS = 4
+};
+
 typedef struct DungeonDamageSlot {
     struct Mob *mob;
     int flags;

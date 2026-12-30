@@ -1,3 +1,5 @@
+#include "game/battle_hud.h"
+#include "game/battle_param.h"
 #include "game/layout_funcs.h"
 #include "game/mob.h"
 #include "game/battle.h"
@@ -119,7 +121,7 @@ inline unsigned int Rgb(int a, unsigned int c)
 
 inline int PZ(const S *s)
 {
-    return (s->supportFlags & 1) ? 14 : 12;
+    return (s->supportFlags & HUD_SUPPORT_OPEN) ? 14 : 12;
 }
 
 inline int Px(int side)
@@ -194,7 +196,7 @@ void BattleHud_DrawUnitPanel(void *sArg, int side)
     unsigned int col = c.word;
     if (act)
         val = Chara_GetHp(act);
-    if ((*(Hid *)battle->undying).At(side) || (side == 1 && (battle->flags & 0x400)))
+    if ((*(Hid *)battle->undying).At(side) || (side == 1 && (battle->flags & BATTLE_ENEMY_UNDYING)))
         val = 10000;
     BattleHud_DrawNumber4(val, x, y, col, z, 0x1340016, 12);
     pos.x = pos.y = pos.z = 0.0f;
@@ -212,7 +214,7 @@ void BattleHud_DrawUnitPanel(void *sArg, int side)
     x = (int)fx;
     y = (int)fy;
     float pct = act ? Chara_GetHpPercent(act) : 0.0f;
-    if ((*(Hid *)battle->undying).At(side) || (side == 1 && (battle->flags & 0x400)))
+    if ((*(Hid *)battle->undying).At(side) || (side == 1 && (battle->flags & BATTLE_ENEMY_UNDYING)))
         pct = 100.0f;
     float sub = 0.0f;
     unsigned int glow = 0;

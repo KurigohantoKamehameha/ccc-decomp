@@ -13,6 +13,10 @@ typedef struct MasterParam {
     short maxMp, mp;
 } MasterParam;
 
+enum ServantParamFlag {
+    SERVANT_HARD_HP_ADDED = 1
+};
+
 typedef struct ServantParam {
     short id, baseId, level;
     short baseStrength, baseEndurance, baseAgility, baseMagic, baseLuck;

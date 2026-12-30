@@ -30,7 +30,7 @@ int BattleMem_Lock(void)
             if (g_BattleMem.data) {
                 g_BattleMem.size = size;
                 g_BattleMem.used = 0;
-                g_BattleMem.flags |= 1;
+                g_BattleMem.flags |= BATTLE_MEM_OWNED;
             }
         }
     }
@@ -44,10 +44,10 @@ int BattleMem_Lock(void)
 
 void BattleMem_Unlock(void)
 {
-    if (g_BattleMem.flags & 1) {
+    if (g_BattleMem.flags & BATTLE_MEM_OWNED) {
         Mem_FreeHeap3(g_BattleMem.data);
         g_BattleMem.data = 0;
-        g_BattleMem.flags &= ~1;
+        g_BattleMem.flags &= ~BATTLE_MEM_OWNED;
     } else {
         g_BattleMem.data = 0;
     }

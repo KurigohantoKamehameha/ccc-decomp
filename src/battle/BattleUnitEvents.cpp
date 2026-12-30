@@ -126,7 +126,7 @@ inline void Set(GameCamera *self, int id, bool a, const Vec3W &pos, float ang)
     self->moveTarget = pos;
     self->moveYaw = ang;
     self->moveScale = 1.0f;
-    self->flags |= 0x20;
+    self->flags |= CAMERA_DIRTY;
 }
 
 int BattleUnit_StartShot(BattleUnit *unit, int id, int pri, int c, int d)

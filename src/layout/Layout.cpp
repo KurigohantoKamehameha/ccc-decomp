@@ -204,7 +204,7 @@ void Layout_TryPlayMotion(Layout *layout, int motion, bool restart, bool loop)
 {
     if (layout->mob) {
         Layout_PlayMotion(layout, motion, restart, loop);
-        layout->mob->flags |= 1;
+        layout->mob->flags |= MOB_LOOPS;
     }
 }
 
@@ -212,7 +212,7 @@ int Layout_IsPlaying(Layout *layout)
 {
     if (!layout->mob)
         return 0;
-    if (layout->mob->flags & 2)
+    if (layout->mob->flags & MOB_ENDED)
         return 0;
     return 1;
 }
@@ -228,7 +228,7 @@ bool Layout_IsMotionStop(Layout *layout)
 {
     if (!layout->mob)
         return 0;
-    if (!(layout->mob->flags & 2))
+    if (!(layout->mob->flags & MOB_ENDED))
         return 0;
     return 1;
 }
@@ -262,7 +262,7 @@ void Layout_SkipToEnd(Layout *layout)
 void Layout_ReverseMotion(Layout *layout)
 {
     layout->mob->flags ^= 0x20;
-    layout->mob->flags &= ~2;
+    layout->mob->flags &= ~MOB_ENDED;
 }
 
 void Layout_SetStep(Layout *layout, int step)
@@ -423,7 +423,7 @@ extern "C" void Layout_SetPartFlags(Layout *layout, int part, unsigned int flags
     if (layoutPart) {
         layoutPart->flags |= flags;
         if (flags & g_PartUseKeyOffsets)
-            Layout_GetPart(layout, part)->flags |= 0x200;
+            Layout_GetPart(layout, part)->flags |= RENDER_TASK_ALWAYS_KEYED;
         if (flags & g_PartBlendOverride) {
             MobPart *mobPart = Layout_GetPart(layout, part);
             mobPart->blend |= 0x100;
@@ -442,7 +442,7 @@ extern "C" void Layout_ClearPartFlags(Layout *layout, int part, unsigned int fla
     if (layoutPart) {
         layoutPart->flags &= ~flags;
         if (flags & g_PartUseKeyOffsets)
-            Layout_GetPart(layout, part)->flags &= ~0x200;
+            Layout_GetPart(layout, part)->flags &= ~RENDER_TASK_ALWAYS_KEYED;
         if (flags & g_PartBlendOverride) {
             MobPart *mobPart = Layout_GetPart(layout, part);
             mobPart->blend &= ~0x100;
@@ -1040,12 +1040,12 @@ void Layout_Update(Layout *layout)
     if (data) {
         MobKey *key = (MobKey *)data;
         for (i = 0; i < layout->partCount; i++, key++) {
-            if (key->flags & 0x10000)
+            if (key->flags & MOB_KEY_CHANGED)
                 Layout_SetPartFlags(layout, i, g_PartHasKeyOffset);
             else {
                 Layout_ClearPartFlags(layout, i, g_PartHasKeyOffset);
                 if (Layout_HasPartFlags(layout, i, g_PartOffset) == 1)
-                    key->flags |= 0x10000;
+                    key->flags |= MOB_KEY_CHANGED;
             }
         }
     }
@@ -1239,7 +1239,7 @@ int Layout_DrawFrame(MobLayout *mobLayout, MobPart *mobPart, int a2, int a3, flo
             struct MobPart *part = &a0->parts[*q];
             if (part->drawOrder != i)
                 continue;
-            if (!(part->flags & 4)) {
+            if (!(part->flags & RENDER_TASK_NO_IMAGE)) {
                 if (a3) {
                     Layout_DrawPart((MobLayout *)a0, part, a2, *q, f0, f1);
                 } else {
@@ -1268,34 +1268,34 @@ int Layout_GetPartOffset(MobLayout *mobLayout, int a1, RenderTask *renderTask, f
     int flag = 0;
     if (((RenderTask *)renderTask)->parent != -1) {
         a3[1] += (float)((struct MobPart *)mobLayout->parts)[((RenderTask *)renderTask)->parent].childOffsetY;
-        flag = ((struct MobPart *)mobLayout->parts)[((RenderTask *)renderTask)->parent].flags & 0x100;
+        flag = ((struct MobPart *)mobLayout->parts)[((RenderTask *)renderTask)->parent].flags & RENDER_TASK_KEY_APPLIED;
     }
     if (f50) {
         struct MobKey *key = &f50[a1];
-        if (((key->flags & 0x10000) | flag) || (((RenderTask *)renderTask)->flags & 0x200)) {
+        if (((key->flags & MOB_KEY_CHANGED) | flag) || (((RenderTask *)renderTask)->flags & RENDER_TASK_ALWAYS_KEYED)) {
             if (key->rotX != 0.0f) {
                 t1[0] += key->rotX;
-                ((RenderTask *)renderTask)->rotation[0].flags |= 0x80000000;
+                ((RenderTask *)renderTask)->rotation[0].flags |= TASK_TRACK_USED;
             }
             if (key->rotY != 0.0f) {
                 t1[1] += key->rotY;
-                ((RenderTask *)renderTask)->rotation[1].flags |= 0x80000000;
+                ((RenderTask *)renderTask)->rotation[1].flags |= TASK_TRACK_USED;
             }
             if (key->rotZ != 0.0f) {
                 t1[2] += key->rotZ;
-                ((RenderTask *)renderTask)->rotation[2].flags |= 0x80000000;
+                ((RenderTask *)renderTask)->rotation[2].flags |= TASK_TRACK_USED;
             }
             a3[0] += key->x;
             a3[1] += key->y;
-            if (((RenderTask *)renderTask)->flags & 0x2000) {
+            if (((RenderTask *)renderTask)->flags & RENDER_TASK_HAS_OFFSET) {
                 a3[0] += ((RenderTask *)renderTask)->position[0].offset;
                 a3[1] += ((RenderTask *)renderTask)->position[1].offset;
             }
             t0[0] += key->scaleX;
             t0[1] += key->scaleY;
-            ((RenderTask *)renderTask)->scale[0].flags |= 0x80000000;
-            ((RenderTask *)renderTask)->scale[1].flags |= 0x80000000;
-            key->flags &= ~0x10000;
+            ((RenderTask *)renderTask)->scale[0].flags |= TASK_TRACK_USED;
+            ((RenderTask *)renderTask)->scale[1].flags |= TASK_TRACK_USED;
+            key->flags &= ~MOB_KEY_CHANGED;
             flag = 1;
         }
     } else {
@@ -1303,7 +1303,7 @@ int Layout_GetPartOffset(MobLayout *mobLayout, int a1, RenderTask *renderTask, f
     }
     if (*t2 != 0.0f) {
         t1[2] += *t2;
-        ((RenderTask *)renderTask)->rotation[2].flags |= 0x80000000;
+        ((RenderTask *)renderTask)->rotation[2].flags |= TASK_TRACK_USED;
     }
     return flag;
 }
@@ -1328,7 +1328,7 @@ inline Vec2WA ToCam(float x, float y)
 }
 
 #define TOVIEW(E, M)                                                                                                   \
-    if (E->flags & 0x20) {                                                                                             \
+    if (E->flags & RENDER_TASK_USES_CAMERA) {                                                                          \
         Vec2WA d;                                                                                                      \
         d = ToCam(M.m[3][0], M.m[3][1]);                                                                               \
         M.m[3][0] = d.x;                                                                                               \
@@ -1739,7 +1739,7 @@ int Layout_DrawPartB(MobLayout *mobLayout, MobPart *mobPart, int color, int no, 
 inline void DrawQuad(
     TexColorVertex *vertex, TexRef *img, int id, MobLayout *layout, MobPart *part, int a, float x, float y)
 {
-    if (((Texture *)img->texture)->image->flags & 1)
+    if (((Texture *)img->texture)->image->flags & TEX_IMAGE_TILED)
         Gfx_DrawTiledImage(x, y, vertex, a, part->flip, id, layout->layer, part->priority);
     else
         Gfx_DrawPoly(vertex, x, y, a, part->flip, id, layout->layer, part->priority);
@@ -1777,7 +1777,7 @@ int Layout_DrawPart(MobLayout *o, MobPart *e, int color, int no, float x, float 
     int id = e->imageIndex * 3 + 2;
     Mat44A t;
     Frame *fr = (Frame *)(e->images + id);
-    id = (e->flags & 0x400) ? e->frame : e->images[id];
+    id = (e->flags & RENDER_TASK_LINKED_FRAME) ? e->frame : e->images[id];
     memcpy(&m, ((Mat44A *)&e->mtx), sizeof(Mat44A));
     TOVIEW(e, m)
     if (id != -1) {
@@ -1787,13 +1787,13 @@ int Layout_DrawPart(MobLayout *o, MobPart *e, int color, int no, float x, float 
             float dx = 0.0f;
             float dy = dx;
             if (ext) {
-                if (ext[no].flags & 0x400)
+                if (ext[no].flags & MOB_KEY_GROWS_LEFT)
                     dx = -((float)img->halfWidth * ext[no].scaleX * (1.0f / (ext[no].scaleX + 1.0f)));
-                else if (ext[no].flags & 0x800)
+                else if (ext[no].flags & MOB_KEY_GROWS_RIGHT)
                     dx = (float)img->halfWidth * ext[no].scaleX * (1.0f / (ext[no].scaleX + 1.0f));
-                if (ext[no].flags & 0x1000)
+                if (ext[no].flags & MOB_KEY_GROWS_UP)
                     dy = -((float)img->halfHeight * ext[no].scaleY * (1.0f / (ext[no].scaleY + 1.0f)));
-                else if (ext[no].flags & 0x2000)
+                else if (ext[no].flags & MOB_KEY_GROWS_DOWN)
                     dy = (float)img->halfHeight * ext[no].scaleY * (1.0f / (ext[no].scaleY + 1.0f));
             }
             Vec4A p;
@@ -1830,11 +1830,11 @@ int Layout_DrawPart(MobLayout *o, MobPart *e, int color, int no, float x, float 
                     GfxCmd_PushCallback((int)Gfx_SetRecolorGray, o->layer, e->priority);
                     GfxCmd_PushRecolor(0xFF000000, o->layer, e->priority);
                     color = alpha << 24 | 0xFFFFFF;
-                } else if (ext[no].flags & 0x4000) {
+                } else if (ext[no].flags & MOB_KEY_SEPIA) {
                     GfxCmd_PushCallback((int)Gfx_SetRecolorSepia, o->layer, e->priority);
                     GfxCmd_PushRecolor(color, o->layer, e->priority);
                     color = alpha << 24 | 0xFFFFFF;
-                } else if (ext[no].flags & 0x8000) {
+                } else if (ext[no].flags & MOB_KEY_GRAY) {
                     GfxCmd_PushCallback((int)Gfx_SetRecolorGray, o->layer, e->priority);
                     GfxCmd_PushRecolor(color, o->layer, e->priority);
                     color = alpha << 24 | 0xFFFFFF;
@@ -1842,7 +1842,7 @@ int Layout_DrawPart(MobLayout *o, MobPart *e, int color, int no, float x, float 
             }
             DRAW_COLORED(color, e->blend)
             if (ext) {
-                if ((ext[no].flags & 0xC000) || (e->flags & 0x1000))
+                if ((ext[no].flags & (MOB_KEY_SEPIA | MOB_KEY_GRAY)) || (e->flags & 0x1000))
                     GfxCmd_PushCallback((int)Gfx_ClearRecolorMode, o->layer, e->priority);
                 if (ext[no].color2 >> 24 & 0xFF) {
                     GfxCmd_PushCallback((int)Gfx_SetRecolorFill, o->layer, e->priority);
@@ -1874,9 +1874,9 @@ extern bool Layout_ShowPart(Layout *layout, int part, bool show)
     if (!task)
         return false;
     if (show == true)
-        task->flags &= ~4;
+        task->flags &= ~RENDER_TASK_NO_IMAGE;
     else
-        task->flags |= 4;
+        task->flags |= RENDER_TASK_NO_IMAGE;
     return true;
 }
 

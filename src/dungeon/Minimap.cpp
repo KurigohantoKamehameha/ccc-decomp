@@ -90,7 +90,7 @@ void Minimap_RevealAround(Minimap *minimap, Vec3 *pos, int area)
             if (cell->used == 0)
                 continue;
             obj = ((Room *)minimap->tiles)[cell->room].obj;
-            if (obj != 0 && i != 0 && (obj->flags & 0x10000))
+            if (obj != 0 && i != 0 && (obj->flags & FIELD_OBJ_DISABLED))
                 continue;
             if (area == 0x6F)
                 SaveBit_Set(bits, x, y - 1);

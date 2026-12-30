@@ -106,7 +106,7 @@ int DungeonDamage_Add(DungeonDamage *dungeonDamage, void *p1, int p2, int p3, in
 {
     int i;
     for (i = 0; i < 5; i++) {
-        if (!(dungeonDamage->slots[i].flags & 1)) {
+        if (!(dungeonDamage->slots[i].flags & DAMAGE_SLOT_USED)) {
             void *cam = &g_Camera->camera;
             struct Vec4 v;
             if (p2 < 0) {
@@ -119,13 +119,13 @@ int DungeonDamage_Add(DungeonDamage *dungeonDamage, void *p1, int p2, int p3, in
             dungeonDamage->slots[i].x = v.x;
             dungeonDamage->slots[i].y = v.y;
             dungeonDamage->slots[i].color = p3;
-            dungeonDamage->slots[i].flags = 1;
+            dungeonDamage->slots[i].flags = DAMAGE_SLOT_USED;
             dungeonDamage->slots[i].delay = p4;
             if (p4 == 0) {
-                dungeonDamage->slots[i].flags |= 2;
+                dungeonDamage->slots[i].flags |= DAMAGE_SLOT_STARTED;
             }
             if (p5 != 0) {
-                dungeonDamage->slots[i].flags |= 4;
+                dungeonDamage->slots[i].flags |= DAMAGE_SLOT_SECOND_DIGITS;
             }
             return 1;
         }
@@ -142,10 +142,11 @@ void DungeonDamage_Update(void *oArg)
             object->slots[i].delay--;
             if (object->slots[i].delay != 0)
                 continue;
-            object->slots[i].flags |= 2;
+            object->slots[i].flags |= DAMAGE_SLOT_STARTED;
         }
-        if ((object->slots[i].flags & 3) == 3) {
-            if (object->slots[i].mob->flags & 2) {
+        if ((object->slots[i].flags & (DAMAGE_SLOT_USED | DAMAGE_SLOT_STARTED)) ==
+            (DAMAGE_SLOT_USED | DAMAGE_SLOT_STARTED)) {
+            if (object->slots[i].mob->flags & MOB_ENDED) {
                 object->slots[i].flags = 0;
             } else {
                 Mob_Update(object->slots[i].mob);
@@ -168,12 +169,13 @@ void DungeonDamage_Draw(DungeonDamage *dungeonDamage)
     for (i = 0; i < 5; i++) {
         int len, idx, j;
         int *tbl;
-        if ((dungeonDamage->slots[i].flags & 3) != 3)
+        if ((dungeonDamage->slots[i].flags & (DAMAGE_SLOT_USED | DAMAGE_SLOT_STARTED)) !=
+            (DAMAGE_SLOT_USED | DAMAGE_SLOT_STARTED))
             continue;
         len = sprintf(buf, "%d", abs(dungeonDamage->slots[i].amount));
         if (dungeonDamage->slots[i].amount < 0) {
             tbl = t2;
-        } else if (dungeonDamage->slots[i].flags & 4) {
+        } else if (dungeonDamage->slots[i].flags & DAMAGE_SLOT_SECOND_DIGITS) {
             tbl = t1;
         } else {
             tbl = t0;

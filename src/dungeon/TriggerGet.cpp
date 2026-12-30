@@ -174,7 +174,7 @@ void TriggerGet_Update(TriggerGet *triggerGet)
             triggerGet->step = 11;
             break;
         case 11:
-            if (triggerGet->mob->flags & 2)
+            if (triggerGet->mob->flags & MOB_ENDED)
                 triggerGet->step = 12;
             break;
         case 12:
@@ -184,7 +184,7 @@ void TriggerGet_Update(TriggerGet *triggerGet)
             }
             break;
         case 13:
-            if (triggerGet->mob->flags & 2) {
+            if (triggerGet->mob->flags & MOB_ENDED) {
                 triggerGet->done = 1;
                 triggerGet->state = 20;
                 return;

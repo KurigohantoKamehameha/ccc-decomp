@@ -1,3 +1,4 @@
+#include "game/render_task.h"
 #include "game/dungeon_hud.h"
 #include "game/actor_funcs.h"
 #include "game/actor_kinds.h"
@@ -166,7 +167,7 @@ void DungeonHud_HideMap(void)
         return;
     }
     ((S2 *)g_DungeonHud->statusMob)->layout->parts->mapPartFlags =
-        (((S2 *)g_DungeonHud->statusMob)->layout->parts->mapPartFlags | 0x4);
+        (((S2 *)g_DungeonHud->statusMob)->layout->parts->mapPartFlags | RENDER_TASK_NO_IMAGE);
 }
 
 void DungeonHud_ShowMap(void)

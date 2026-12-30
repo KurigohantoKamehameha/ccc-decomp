@@ -348,7 +348,7 @@ inline void Clr(BattleHud *self, int i)
 
 inline bool On(const BattleHud *self)
 {
-    return self->supportFlags & 1;
+    return self->supportFlags & HUD_SUPPORT_OPEN;
 }
 
 inline bool P3C(const Pd &p)
@@ -405,7 +405,7 @@ int Battle_UpdateCmdSelect(Battle *battle)
     case 1:
         int r = BattleHud_GetDialogResult(battle->hud);
         if (r > 0) {
-            battle->resultFlags |= 4;
+            battle->resultFlags |= BATTLE_ESCAPE_CHOSEN;
             Battle_Finish((int)battle);
             return 1;
         }
@@ -785,14 +785,14 @@ void Battle_JudgeNextCmds(Battle *battle)
             }
             if (win) {
                 if (i == 0)
-                    battle->winFlags |= 1;
+                    battle->winFlags |= BATTLE_PLAYER_WINS_NEXT;
                 else
-                    battle->winFlags |= 2;
+                    battle->winFlags |= BATTLE_FOE_WINS_NEXT;
             } else {
                 if (i == 0)
-                    battle->winFlags |= 4;
+                    battle->winFlags |= BATTLE_PLAYER_FAILS_NEXT;
                 else
-                    battle->winFlags |= 8;
+                    battle->winFlags |= BATTLE_FOE_FAILS_NEXT;
             }
         }
     }

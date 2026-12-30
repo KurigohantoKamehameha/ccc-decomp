@@ -1,3 +1,4 @@
+#include "game/motion_set.h"
 #include "game/actor.h"
 #include "game/action_funcs.h"
 #include "game/actor_actions.h"
@@ -92,7 +93,7 @@ void Actor_MakePartner(const char *name)
         actor->kind = ACTOR_KIND_SERVANT;
         f = actor->flags | (ACTOR_ALWAYS_ACTIVE | ACTOR_IS_PARTNER);
         actor->flags = f;
-        if (f & 0x40000) {
+        if (f & ACTOR_OWNS_DATA) {
             if (actor->data) {
                 Mem_Free(actor->data);
                 actor->data = 0;
@@ -552,7 +553,7 @@ int Actor_TurnTowardPosition(Actor *actor, const AnyVec3 *target, float speed)
     actor->turnYaw = angle + yaw;
     actor->moving = 1;
     unsigned motion = actor->moveFlags;
-    actor->moveFlags = motion | 2;
+    actor->moveFlags = motion | ACTOR_MOVE_TURN;
     unsigned flags = actor->flags;
     actor->flags = flags | 0x10;
     if (fabs(angle) >= 0.2617994f)
@@ -572,7 +573,7 @@ int Actor_TurnToRad(Actor *actor, float direction, float speed)
     actor->turnYaw = angle + yaw;
     actor->moving = 1;
     unsigned motion = actor->moveFlags;
-    actor->moveFlags = motion | 2;
+    actor->moveFlags = motion | ACTOR_MOVE_TURN;
     unsigned flags = actor->flags;
     actor->flags = flags | 0x10;
     if (fabs(angle) >= 0.2617994f)
@@ -593,7 +594,7 @@ int Actor_TurnToDeg(Actor *actor, float direction, float speed)
     actor->turnYaw = direction;
     actor->moving = 1;
     unsigned motion = actor->moveFlags;
-    actor->moveFlags = motion | 2;
+    actor->moveFlags = motion | ACTOR_MOVE_TURN;
     unsigned flags = actor->flags;
     actor->flags = flags | 0x10;
     if (fabs(angle) >= 0.2617994f)
@@ -768,8 +769,8 @@ void Actor_SetPosByName(Actor *self, const char *name, float speed, int flags)
         self->followPath = id;
         self->followIndex = 0;
         self->followSpeed = speed;
-        self->followFlags |= 1;
-        self->followFlags &= ~2u;
+        self->followFlags |= ACTOR_FOLLOW_ACTIVE;
+        self->followFlags &= ~ACTOR_FOLLOW_DONE;
         self->followFlags |= flags;
     }
 }
@@ -781,10 +782,10 @@ void Actor_ClearFollow(Actor *actor)
 
 int Actor_IsFollowDone(Actor *actor)
 {
-    if (!((actor->followFlags & 1) != 0)) {
+    if (!((actor->followFlags & ACTOR_FOLLOW_ACTIVE) != 0)) {
         return 1;
     }
-    return (actor->followFlags & 2);
+    return (actor->followFlags & ACTOR_FOLLOW_DONE);
 }
 
 void Actor_SetDrawDistance(Actor *actor, float drawDistance)
@@ -1012,7 +1013,7 @@ void Actor_UpdateFootsteps(Actor *actor, int air)
     Actor_GetPos(actor, &position);
     if (Flag_Get(0x60)) {
         if (actor->motionSet && (actor->action == ACTION_WALK || actor->action == ACTION_RUN) &&
-            (actor->motionSet->flags & 2))
+            (actor->motionSet->flags & MOTION_SET_DONE))
             step = true;
     } else {
         if (actor->id == 0x9B) {
@@ -1190,7 +1191,7 @@ void Actor_UpdatePathFollow(Actor *actor)
     int count;
     Pos3W t, n, t2;
     Pos3W *pt = &t, *pt2 = &t2;
-    if (!(actor->followFlags & 1) || (actor->followFlags & 2))
+    if (!(actor->followFlags & ACTOR_FOLLOW_ACTIVE) || (actor->followFlags & ACTOR_FOLLOW_DONE))
         return;
     const Vec3 *pts = (const Vec3 *)Field_GetPoint(actor->followPath, (int)&count);
     if (!pts)
@@ -1214,7 +1215,7 @@ void Actor_UpdatePathFollow(Actor *actor)
     if (dist + actor->followSpeed > seg) {
         actor->followIndex++;
         if (actor->followIndex == count - 1) {
-            if (actor->followFlags & 4) {
+            if (actor->followFlags & ACTOR_FOLLOW_LOOPS) {
                 actor->followIndex = 0;
                 p0.x = actor->followIndex[pts].x;
                 p0.y = actor->followIndex[pts].y;
@@ -1223,8 +1224,8 @@ void Actor_UpdatePathFollow(Actor *actor)
                 p1.y = pts[actor->followIndex + 1].y;
                 p1.z = pts[actor->followIndex + 1].z;
             } else {
-                actor->followFlags &= ~1;
-                actor->followFlags |= 2;
+                actor->followFlags &= ~ACTOR_FOLLOW_ACTIVE;
+                actor->followFlags |= ACTOR_FOLLOW_DONE;
                 Actor_SetPos(actor, p1.x, p1.y, p1.z);
                 return;
             }
@@ -1246,7 +1247,7 @@ void Actor_UpdatePathFollow(Actor *actor)
     Add(t, *(Pos3W *)&actor->position, n);
     p0 = t;
     Actor_SetPos(actor, p0.x, p0.y, p0.z);
-    if (actor->followFlags & 8) {
+    if (actor->followFlags & ACTOR_FOLLOW_TURNS) {
         float want = sceVfpuScalarAtan2(dir.x, dir.z);
         float yaw = Actor_GetYaw(actor);
         float diff = Angle_AbsDiffRad(want, yaw);
@@ -1272,8 +1273,8 @@ void Actor_SetAction(Actor *actor, int action, int spendMp)
 {
     actor->primaryAction = action;
     actor->flags |= ACTOR_HAS_PRIMARY_ACTION;
-    actor->flags &= ~0x80008;
-    actor->motionSet->flags &= ~1;
+    actor->flags &= ~(0x80000 | ACTOR_PLAYING_FIXED_MOTION);
+    actor->motionSet->flags &= ~MOTION_SET_LOOP;
     if (spendMp && (actor->options & 0x480) && Chara_GetMp(actor) <= 0)
         Chara_SetMp(actor, 1);
 }
@@ -1529,11 +1530,11 @@ float Actor_GetStickTurn(Actor *actor, int *out)
         Pos3W *cross = &normal;
         input = normal;
         float yaw;
-        if (actor->kind != ACTOR_KIND_PLAYER || !(g_StickSteerFlags & 1))
+        if (actor->kind != ACTOR_KIND_PLAYER || !(g_StickSteerFlags & STICK_STEER_KEEPS_YAW))
             yaw = Camera_GetYaw(view);
         else
             yaw = g_StickSteerYaw;
-        if (!(actor->kind | (g_StickSteerFlags & 1))) {
+        if (!(actor->kind | (g_StickSteerFlags & STICK_STEER_KEEPS_YAW))) {
             if (g_Camera->mode != 1 && g_Camera->smoothFrame < 0x1E)
                 yaw = g_Camera->smoothYawGoal;
         }
@@ -1587,7 +1588,7 @@ void Actor_UpdateSteering(Actor *actor)
         if (camera->modeFrames < 2) {
             g_StickSteerFlags = 0;
             if (camera->prevMode != 1 && camera->prevMode != 6)
-                g_StickSteerFlags |= 2;
+                g_StickSteerFlags |= STICK_STEER_USES_CAMERA;
             else {
                 if ((actor->stickX != 0.0f || actor->stickY != 0.0f || (actor->buttons[0] & 2) ||
                         (actor->buttons[0] & 1) || (actor->buttons[0] & 4) || (actor->buttons[0] & 8))) {
@@ -1597,22 +1598,22 @@ void Actor_UpdateSteering(Actor *actor)
                     else if (camera->mode == 6 && camera->prevMode == 1)
                         swap = 1;
                     if (swap) {
-                        g_StickSteerFlags |= 1;
+                        g_StickSteerFlags |= STICK_STEER_KEEPS_YAW;
                         useCamera = 0;
                     } else
-                        g_StickSteerFlags |= 2;
+                        g_StickSteerFlags |= STICK_STEER_USES_CAMERA;
                 } else
-                    g_StickSteerFlags |= 2;
+                    g_StickSteerFlags |= STICK_STEER_USES_CAMERA;
             }
-        } else if (g_StickSteerFlags & 1) {
+        } else if (g_StickSteerFlags & STICK_STEER_KEEPS_YAW) {
             if (camera->flags & CAMERA_TURNED_BY_PLAYER)
-                g_StickSteerFlags |= 2;
+                g_StickSteerFlags |= STICK_STEER_USES_CAMERA;
             else if ((actor->stickX != 0.0f || actor->stickY != 0.0f || (actor->buttons[0] & 2) ||
                          (actor->buttons[0] & 1) || (actor->buttons[0] & 4) || (actor->buttons[0] & 8)))
                 useCamera = 0;
             else {
-                g_StickSteerFlags |= 2;
-                g_StickSteerFlags &= ~1;
+                g_StickSteerFlags |= STICK_STEER_USES_CAMERA;
+                g_StickSteerFlags &= ~STICK_STEER_KEEPS_YAW;
             }
         }
         if (useCamera)

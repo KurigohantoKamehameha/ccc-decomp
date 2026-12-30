@@ -397,11 +397,11 @@ void Actor_UpdateBlink(Actor *actor)
 {
     if (actor->settings) {
         unsigned int flags = actor->settings->flags;
-        if (flags & 0x10) {
+        if (flags & ACTOR_SETTING_TEXTURE_SET) {
             Actor_BlinkTexture(actor);
-        } else if (flags & 0x4000) {
+        } else if (flags & ACTOR_SETTING_BLINK_BONE) {
             Actor_BlinkBone(actor);
-        } else if (flags & 0x10000) {
+        } else if (flags & ACTOR_SETTING_BLINK_SHAPE) {
             Actor_BlinkShape(actor);
         }
     }
@@ -1352,12 +1352,12 @@ void Actor_UpdateLightTint(Actor *actor)
             FieldObj_FindNearest((Vec3WA *)((Vec3A *)&actor->position), 0x40001000, FIELD_OBJ_DISABLED, &dist);
         if (obj) {
             int flags = obj->flags;
-            if ((flags & 0x1000) && (flags & 0x20))
+            if ((flags & FIELD_OBJ_TREASURE) && (flags & FIELD_OBJ_USED))
                 usable = 0;
-            else if ((flags & 0x40000000) && !(flags & 0x20))
+            else if ((flags & 0x40000000) && !(flags & FIELD_OBJ_USED))
                 usable = 0;
             if (dist < 1.25f && usable) {
-                if (flags & 0x1000)
+                if (flags & FIELD_OBJ_TREASURE)
                     target = 0xFFDCDCDC;
                 else
                     target = 0xFF9BDCDC;

@@ -212,13 +212,13 @@ void Beginning_Update(Beginning *a0)
             break;
         }
         case 11:
-            if (a0->mob->flags & 2) {
+            if (a0->mob->flags & MOB_ENDED) {
                 Mob_Play((a0->mob), -1, 7, 0);
                 a0->step = 12;
             }
             break;
         case 12:
-            if (a0->mob->flags & 2) {
+            if (a0->mob->flags & MOB_ENDED) {
                 Mob_Play((a0->mob), -1, 9, 0);
                 a0->step = 13;
                 PlaySeB(0x1BA, false);
@@ -232,14 +232,14 @@ void Beginning_Update(Beginning *a0)
                 int d = Beginning_GetRemainingCount(a0, Day_GetRound()) - s3;
                 Hud_SetRemainingDigits(a0, (int)((float)s3 + ((float)d / (float)s1) * (float)s2));
             }
-            if (a0->mob->flags & 2) {
+            if (a0->mob->flags & MOB_ENDED) {
                 Mob_Play((a0->mob), -1, 8, 0);
                 a0->step = 14;
             }
             break;
         }
         case 14:
-            if (a0->mob->flags & 2) {
+            if (a0->mob->flags & MOB_ENDED) {
                 a0->done = 1;
                 a0->state = 20;
                 return;

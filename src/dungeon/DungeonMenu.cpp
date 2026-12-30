@@ -406,7 +406,7 @@ void DungeonMenu_UpdateOpen(DungeonMenu *dungeonMenu)
         dungeonMenu->listStep = 10;
         break;
     case 1:
-        if (dungeonMenu->mob->flags & 2)
+        if (dungeonMenu->mob->flags & MOB_ENDED)
             dungeonMenu->step = 10;
         break;
     case 10:
@@ -452,7 +452,7 @@ void DungeonMenu_UpdateOpen(DungeonMenu *dungeonMenu)
         }
         break;
     case 20:
-        if (dungeonMenu->mob->flags & 2)
+        if (dungeonMenu->mob->flags & MOB_ENDED)
             DungeonMenu_Close(dungeonMenu);
         break;
     }
@@ -652,7 +652,7 @@ void DungeonMenu_UpdateSkillList(DungeonMenu *dungeonMenu)
         dungeonMenu->listStep = 31;
         break;
     case 31:
-        if (dungeonMenu->mob->flags & 2) {
+        if (dungeonMenu->mob->flags & MOB_ENDED) {
             Actor *actor = Actor_FindByKind(ACTOR_KIND_PLAYER);
             void *sk = (void *)Master_GetEquipSkill(actor, dungeonMenu->skillRow, 1);
             int cost = Skill_GetMpCost((int)sk, actor, 0);

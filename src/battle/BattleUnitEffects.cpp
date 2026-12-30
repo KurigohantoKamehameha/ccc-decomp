@@ -61,7 +61,7 @@ void BattleUnit_UpdateEffects(BattleUnit *unit)
         List<UnitEffectHandle>::iterator it = unit->effectHandles.begin();
         while (it != unit->effectHandles.end()) {
             UnitEffectHandle e = *it;
-            if ((unsigned int)e.flags & 2)
+            if ((unsigned int)e.flags & UNIT_EFFECT_PLACED_EVERY_FRAME)
                 BattleUnit_PlaceEffect(unit, e.effect, e.bone, -1, e.sound);
             if (!EffectSystem_IsAlive((int)(e.effect)))
                 it = unit->effectHandles.erase(it);
@@ -90,24 +90,24 @@ void BattleUnit_CreateEffect(BattleUnit *unit, int id, int slot, int target, int
         event.bone = slot;
         event.owner = unit;
         if (unit->state == 31 || unit->state == 32)
-            event.flags |= 1;
+            event.flags |= UNIT_EFFECT_OF_HOUGU;
         if (mode == 1) {
-            event.flags |= 2;
+            event.flags |= UNIT_EFFECT_PLACED_EVERY_FRAME;
         } else if (mode == 2) {
-            event.flags |= 0x10;
+            event.flags |= UNIT_EFFECT_MOVES_PARTICLES;
             object->callbackFlags |= g_EffectCallbackAfterFlag;
             object->updateCallback = (void *)EffectBone_MoveParticles;
             object->updateArg = 0;
         } else if (mode == 3) {
-            event.flags |= 0x20;
+            event.flags |= UNIT_EFFECT_FOLLOWS_ACTOR;
             object->updateCallback = (void *)EffectBone_FollowActor;
             object->updateArg = 0;
         } else if (mode == 4) {
-            event.flags |= 0x40;
+            event.flags |= UNIT_EFFECT_FOLLOWS_BONE;
             object->updateCallback = (void *)EffectBone_Follow;
             object->updateArg = 0;
         } else if (mode == 5) {
-            event.flags |= 0x80;
+            event.flags |= UNIT_EFFECT_PLACED_ON_BONE;
             object->updateCallback = (void *)EffectBone_Place;
             object->updateArg = 0;
         }
@@ -118,7 +118,7 @@ void BattleUnit_CreateEffect(BattleUnit *unit, int id, int slot, int target, int
             int action = actions[battle->actionIdx];
             if (action == 9 || action == 10) {
                 if ((action == 9 && unit->side != 0) || (action == 10 && unit->side != 1))
-                    event.flags |= 8;
+                    event.flags |= UNIT_EFFECT_OF_OTHER_SIDE;
             }
         }
         event.flags |= flags;
@@ -150,14 +150,14 @@ void BattleUnit_CreateEffectAt(BattleUnit *unit, int id, int, int flags, float x
         event.effect = object;
         event.owner = unit;
         if (unit->state == 31 || unit->state == 32)
-            event.flags |= 1;
+            event.flags |= UNIT_EFFECT_OF_HOUGU;
         Battle *battle = Battle_Get();
         if (battle) {
             int *actions = battle->actions;
             int action = actions[battle->actionIdx];
             if (action == 9 || action == 10) {
                 if ((action == 9 && unit->side != 0) || (action == 10 && unit->side != 1))
-                    event.flags |= 8;
+                    event.flags |= UNIT_EFFECT_OF_OTHER_SIDE;
             }
         }
         event.flags |= flags;
@@ -176,11 +176,13 @@ void BattleUnit_DeleteEffects(BattleUnit *unit, int mask)
             while (it != unit->effectHandles.end()) {
                 UnitEffectHandle event = *it;
                 int remove = 0;
-                if ((mask & 1) && (event.flags & 1) && EffectSystem_IsAlive((int)event.effect))
+                if ((mask & UNIT_EFFECT_OF_HOUGU) && (event.flags & UNIT_EFFECT_OF_HOUGU) &&
+                    EffectSystem_IsAlive((int)event.effect))
                     remove = 1;
                 if ((mask & 4) && (event.flags & 4) && EffectSystem_IsAlive((int)event.effect))
                     remove = 1;
-                if ((mask & 8) && (event.flags & 8) && EffectSystem_IsAlive((int)event.effect))
+                if ((mask & UNIT_EFFECT_OF_OTHER_SIDE) && (event.flags & UNIT_EFFECT_OF_OTHER_SIDE) &&
+                    EffectSystem_IsAlive((int)event.effect))
                     remove = 1;
                 if ((mask & 0x100) && (event.flags & 0x100) && EffectSystem_IsAlive((int)event.effect))
                     remove = 1;
@@ -210,11 +212,13 @@ void BattleUnit_ShowEffects(BattleUnit *unit, int mask, int on)
             if (!mask) {
                 selected = 1;
             } else {
-                if ((mask & 1) && (event.flags & 1) && EffectSystem_IsAlive((int)event.effect))
+                if ((mask & UNIT_EFFECT_OF_HOUGU) && (event.flags & UNIT_EFFECT_OF_HOUGU) &&
+                    EffectSystem_IsAlive((int)event.effect))
                     selected = 1;
                 if ((mask & 4) && (event.flags & 4) && EffectSystem_IsAlive((int)event.effect))
                     selected = 1;
-                if ((mask & 8) && (event.flags & 8) && EffectSystem_IsAlive((int)event.effect))
+                if ((mask & UNIT_EFFECT_OF_OTHER_SIDE) && (event.flags & UNIT_EFFECT_OF_OTHER_SIDE) &&
+                    EffectSystem_IsAlive((int)event.effect))
                     selected = 1;
                 if ((mask & 0x100) && (event.flags & 0x100) && EffectSystem_IsAlive((int)event.effect))
                     selected = 1;
@@ -966,7 +970,8 @@ int BattleUnit_TryAddEffect(
                 stat = 1;
                 break;
             case 4:
-                if (!(Bit(unit, 0x40) || (unit->ailmentFlags & 1) || Bit(unit, 2) || Bit(unit, 0x20) || Bit(unit, 4)))
+                if (!(Bit(unit, 0x40) || (unit->ailmentFlags & 1) || Bit(unit, 2) || Bit(unit, 0x20) ||
+                        Bit(unit, AILMENT_POISON)))
                     pct = power;
                 else
                     immune = true;
@@ -1096,18 +1101,18 @@ int BattleUnit_TryAddEffect(
                         play = true;
                         break;
                     case 3:
-                        target->hitFlags |= 0x80;
+                        target->hitFlags |= HIT_POISONS;
                         play = true;
                         break;
                     case 4:
-                        target->hitFlags |= 0x40;
+                        target->hitFlags |= HIT_PARALYSES;
                         play = true;
                         break;
                     case 5:
                     case 6:
                     case 7:
                     case 8:
-                        target->hitFlags |= 0x200;
+                        target->hitFlags |= HIT_LOCKS_COMMAND;
                         play = true;
                         break;
                     case 9:

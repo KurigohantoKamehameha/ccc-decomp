@@ -1,3 +1,5 @@
+#include "game/script_state.h"
+#include "game/motion_set.h"
 #include "game/mem_globals.h"
 #include "game/design_data_funcs.h"
 #include "game/heap3_funcs.h"
@@ -199,7 +201,7 @@ int Actor_ApplyAction(Actor *actor)
             actor->model.blendStep = 0.25f;
         actor->stateFlags &= ~(ACTOR_STATE_CUSTOM_BLEND | ACTOR_STATE_UNTARGETABLE | 0x1010);
         actor->actionFlags = 0;
-        actor->motionSet->flags |= 4;
+        actor->motionSet->flags |= MOTION_SET_FADE;
         Script_PrepareSub(&actor->script, actor->actions[actor->action]);
         Actor_SetSpeedFixed(actor, 0x100);
         return 1;
@@ -1506,7 +1508,7 @@ void Actor_UpdateRespawn(Actor *actor)
     actor->fadeStep = ACTOR_FADE_STEPS;
     actor->safeTime = 0;
     actor->flags |= ACTOR_DISTANCE_FADING;
-    actor->motionSet->flags &= ~4;
+    actor->motionSet->flags &= ~MOTION_SET_FADE;
 }
 
 struct __attribute__((aligned(16))) ZeroVec3 {
@@ -1584,9 +1586,9 @@ void Actor_InitAiScript(Actor *actor)
         actor->script2.subs[i].owner = script;
         actor->script2.subs[i].base = actor->script2.base;
     }
-    actor->script2.flags |= 0x40;
-    actor->script2.flags |= 0x20;
-    actor->script2.flags |= 2;
+    actor->script2.flags |= SCRIPT_KEEP_VARS;
+    actor->script2.flags |= SCRIPT_KEEP_TASKS;
+    actor->script2.flags |= SCRIPT_KEEP_FILE;
     Actor_SetAiState(actor, 0);
 }
 

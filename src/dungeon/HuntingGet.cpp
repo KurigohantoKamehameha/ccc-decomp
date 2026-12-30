@@ -159,7 +159,7 @@ void HuntingGet_Update(HuntingGet *huntingGet)
             huntingGet->step = 11;
             break;
         case 11:
-            if (((Mob *)huntingGet->mob)->flags & 2)
+            if (((Mob *)huntingGet->mob)->flags & MOB_ENDED)
                 huntingGet->step = 12;
             break;
         case 12: {
@@ -175,7 +175,7 @@ void HuntingGet_Update(HuntingGet *huntingGet)
             break;
         }
         case 13:
-            if (((Mob *)huntingGet->mob)->flags & 2) {
+            if (((Mob *)huntingGet->mob)->flags & MOB_ENDED) {
                 huntingGet->done = 1;
                 huntingGet->phase = 20;
                 return;

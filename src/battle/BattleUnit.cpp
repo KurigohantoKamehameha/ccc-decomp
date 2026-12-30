@@ -342,9 +342,9 @@ void BattleUnit_DeleteProp(BattleUnit *unit)
 void BattleUnit_StartFade(BattleUnit *unit, unsigned char on, int fadeFrames)
 {
     if (on)
-        unit->fadeFlags = unit->fadeFlags |= 1;
+        unit->fadeFlags = unit->fadeFlags |= UNIT_FADES_IN;
     else
-        unit->fadeFlags = unit->fadeFlags |= 2;
+        unit->fadeFlags = unit->fadeFlags |= UNIT_FADES_OUT;
     unit->fadeFrames = fadeFrames;
     unit->fadeFrame = 0;
     unit->fadeKind = 0;
@@ -611,7 +611,7 @@ void BattleUnit_StartMotionCamera(BattleUnit *unit, int arg1)
         unsigned int flags = camera->flags;
         camera->moveYaw = yaw;
         camera->moveScale = one;
-        flags |= 0x20;
+        flags |= CAMERA_DIRTY;
         camera->flags = camera->flags | CAMERA_DIRTY;
     }
 }
@@ -952,7 +952,7 @@ void BattleUnit_ClearEvents(BattleUnit *action, int arg1)
     Model *display = &action->actor->model;
     action->fadeFlags = 0;
     display->alpha = 0xFF;
-    display->flags |= 0x40;
+    display->flags |= MODEL_ALPHA_SET;
     BattleUnit_MoveTo(action, 1, 0, 0, 0.0f, 0.0f, 0.0f);
     BattleUnit_StartAction(action, 0);
     Script_Update((Script *)action->script, 1);
@@ -1001,7 +1001,7 @@ struct FieldLink {
 struct TintedModel : Model {
     void SetColor(int value)
     {
-        flags |= 0x80;
+        flags |= MODEL_COLOR_SET;
         color = value;
     }
 
@@ -1315,7 +1315,7 @@ bool BattleUnit_IsHealthy(BattleUnit *unit)
     const unsigned char *enabled = (const unsigned char *)battle + 0x3FC;
     if (enabled[unit->side])
         return true;
-    if (unit->side == 1 && (battle->flags & 0x400))
+    if (unit->side == 1 && (battle->flags & BATTLE_ENEMY_UNDYING))
         return true;
     if (Chara_GetKind(unit->actor) == 1 && unit->kind != 47) {
         if (Chara_GetHpPercent(unit->actor) <= 30.0f)
@@ -2578,11 +2578,11 @@ void BattleUnit_Update(BattleUnit *unit)
         if (!battle || !Flag(battle, unit->side)) {
             float t = 1.0f;
             if (unit->fadeFrames == 0) {
-                if (unit->fadeFlags & 1) {
+                if (unit->fadeFlags & UNIT_FADES_IN) {
                     Model *model = (Model *)&((Base *)unit->actor)->model;
                     model->alpha = 0xFF;
                     model->flags |= MODEL_ALPHA_SET;
-                } else if (unit->fadeFlags & 2) {
+                } else if (unit->fadeFlags & UNIT_FADES_OUT) {
                     Model *model = (Model *)&((Base *)unit->actor)->model;
                     model->alpha = 0;
                     model->flags |= MODEL_ALPHA_SET;
@@ -2590,9 +2590,9 @@ void BattleUnit_Update(BattleUnit *unit)
                 unit->fadeFlags = 0;
             } else {
                 float k = (float)unit->fadeFrame / (float)unit->fadeFrames;
-                if (unit->fadeFlags & 1)
+                if (unit->fadeFlags & UNIT_FADES_IN)
                     t = Lerp(0.0f, 1.0f, k);
-                else if (unit->fadeFlags & 2)
+                else if (unit->fadeFlags & UNIT_FADES_OUT)
                     t = Lerp(1.0f, 0.0f, k);
                 switch (unit->fadeKind) {
                 case 0:

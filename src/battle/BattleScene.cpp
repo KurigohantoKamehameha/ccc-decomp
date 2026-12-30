@@ -1,3 +1,5 @@
+#include "game/game_camera.h"
+#include "game/battle_param.h"
 #include "game/actor_funcs.h"
 #include "game/atrac.h"
 #include "game/battle.h"
@@ -151,53 +153,54 @@ void Battle_SetCameraAngles(Battle *battle, float cameraDist, float cameraPitch,
     battle->cameraRoll = cameraRoll;
 }
 
-typedef struct Camera {
+// GameCamera with vectors that copy as whole structs
+struct PlacedCamera {
     char pad00[0x48];
     unsigned int flags;
     char pad4C[0x2E4];
-    Pos3W position;
-    Pos3W focus;
+    Pos3W target;
+    Pos3W eye;
     char pad350[0x160];
-    Pos3W nextFocus;
-    Pos3W nextPosition;
-} Camera;
+    Pos3W moveToEye;
+    Pos3W moveToTarget;
+};
 
 void Battle_PlaceCamera(Battle *setup)
 {
-    Camera *camera = ((Camera *)g_Camera);
-    Pos3W focus = camera->focus;
-    Pos3W position = camera->position;
+    PlacedCamera *camera = (PlacedCamera *)g_Camera;
+    Pos3W eye = camera->eye;
+    Pos3W target = camera->target;
     Pos3W relative;
     Pos3W pivot;
 
     Battle_GetAxis(setup, &pivot, &relative);
-    GameCamera_GetUnitPoint((GameCamera *)((Camera *)g_Camera), setup->cameraUnit, setup->cameraPoint,
-        (Vec3A *)&position, setup->cameraX, setup->cameraY, setup->cameraZ);
-    GameCamera_PlaceAround(((Camera *)g_Camera), (Vec3WA *)&focus, (const Vec3WA *)&position, (const Vec3WA *)&pivot,
+    GameCamera_GetUnitPoint(g_Camera, setup->cameraUnit, setup->cameraPoint, (Vec3A *)&target, setup->cameraX,
+        setup->cameraY, setup->cameraZ);
+    GameCamera_PlaceAround((Camera *)g_Camera, (Vec3WA *)&eye, (const Vec3WA *)&target, (const Vec3WA *)&pivot,
         setup->cameraDist, setup->cameraPitch, setup->cameraYaw, setup->cameraRoll);
 
-    ((Camera *)g_Camera)->focus = focus;
-    ((Camera *)g_Camera)->position = position;
+    ((PlacedCamera *)g_Camera)->eye = eye;
+    ((PlacedCamera *)g_Camera)->target = target;
 }
 
 void Battle_PlaceNextCamera(Battle *setup)
 {
-    Camera *camera = ((Camera *)g_Camera);
-    Pos3W focus = camera->focus;
-    Pos3W position = camera->position;
+    PlacedCamera *camera = (PlacedCamera *)g_Camera;
+    Pos3W eye = camera->eye;
+    Pos3W target = camera->target;
     Pos3W relative;
     Pos3W pivot;
 
     Battle_GetAxis(setup, &pivot, &relative);
-    GameCamera_GetUnitPoint((GameCamera *)((Camera *)g_Camera), setup->cameraUnit, setup->cameraPoint,
-        (Vec3A *)&position, setup->cameraX, setup->cameraY, setup->cameraZ);
-    GameCamera_PlaceAround(((Camera *)g_Camera), (Vec3WA *)&focus, (const Vec3WA *)&position, (const Vec3WA *)&pivot,
+    GameCamera_GetUnitPoint(g_Camera, setup->cameraUnit, setup->cameraPoint, (Vec3A *)&target, setup->cameraX,
+        setup->cameraY, setup->cameraZ);
+    GameCamera_PlaceAround((Camera *)g_Camera, (Vec3WA *)&eye, (const Vec3WA *)&target, (const Vec3WA *)&pivot,
         setup->cameraDist, setup->cameraPitch, setup->cameraYaw, setup->cameraRoll);
 
-    ((Camera *)g_Camera)->nextFocus = focus;
-    ((Camera *)g_Camera)->flags |= 0x20;
-    ((Camera *)g_Camera)->nextPosition = position;
-    ((Camera *)g_Camera)->flags |= 0x20;
+    ((PlacedCamera *)g_Camera)->moveToEye = eye;
+    g_Camera->flags |= CAMERA_DIRTY;
+    ((PlacedCamera *)g_Camera)->moveToTarget = target;
+    g_Camera->flags |= CAMERA_DIRTY;
 }
 
 void Battle_ShowUnits(Battle *battle, const unsigned char *values)
@@ -488,7 +491,7 @@ inline BattleUnit *At(BattleUnit **u, int i)
 inline unsigned char Locked(Battle *battle, int i)
 {
     int r = 0;
-    if ((i == 1 && (g_Battle->flags & 0x400)) || battle->undying[i])
+    if ((i == 1 && (g_Battle->flags & BATTLE_ENEMY_UNDYING)) || battle->undying[i])
         r = 1;
     return r;
 }
@@ -615,7 +618,7 @@ void Battle_Draw(Battle *battle)
                 BattleEvent_UpdateDisplay(At(battle->units, i), on);
             }
         }
-        if (!battle->endFadeStarted && !(battle->flags & 0x2000)) {
+        if (!battle->endFadeStarted && !(battle->flags & BATTLE_UNLOCKS_HOUGU)) {
             ScreenBreak_FadeOut();
             battle->endFadeStarted = 1;
             Sound_PlaySeIndex(g_Sound, 0x34, z, 0, 0x7F, 0x40);
@@ -986,15 +989,15 @@ void Battle_PlayTurnVoice(Battle *battle)
     } else if (Battle_HadHouguCmd(1)) {
         who = l.u[1];
         v = 0x1F;
-        battle->voiceFlags |= 0x10;
-    } else if (Battle_IsHouguForeseen() && !(battle->voiceFlags & 4)) {
+        battle->voiceFlags |= BATTLE_SAID_FOE_USED_HOUGU;
+    } else if (Battle_IsHouguForeseen() && !(battle->voiceFlags & BATTLE_SAID_HOUGU_FORESEEN)) {
         who = l.u[0];
         v = 0x10;
-        battle->voiceFlags |= 4;
-    } else if (Battle_CanUnitUseHougu(0) && !(battle->voiceFlags & 8)) {
+        battle->voiceFlags |= BATTLE_SAID_HOUGU_FORESEEN;
+    } else if (Battle_CanUnitUseHougu(0) && !(battle->voiceFlags & BATTLE_SAID_HOUGU_READY)) {
         who = l.u[0];
         v = 0x11;
-        battle->voiceFlags |= 8;
+        battle->voiceFlags |= BATTLE_SAID_HOUGU_READY;
     } else if (!battle->turn) {
         if (g.Next() % 3 != 0) {
             BattleUnit *unit = l.u[0];
@@ -1230,12 +1233,12 @@ void Battle_PlayTurnVoice(Battle *battle)
     } else if (kd[1] == 1 && !CharaId_IsSilentServant(ids[1])) {
         int w = -1;
         if (8 & battle->flags) {
-            if (low[1] && !(battle->voiceFlags & 1)) {
+            if (low[1] && !(battle->voiceFlags & BATTLE_SAID_FOE_HEALTHY)) {
                 w = 0;
-                battle->voiceFlags |= 1;
-            } else if (!low[1] && !(battle->voiceFlags & 2)) {
+                battle->voiceFlags |= BATTLE_SAID_FOE_HEALTHY;
+            } else if (!low[1] && !(battle->voiceFlags & BATTLE_SAID_FOE_HURT)) {
                 w = 1;
-                battle->voiceFlags |= 2;
+                battle->voiceFlags |= BATTLE_SAID_FOE_HURT;
                 arg = 0;
             }
         }

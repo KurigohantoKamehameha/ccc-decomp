@@ -40,7 +40,7 @@ struct Rect {
 void FadeRect_Update(Rect *rect)
 {
     unsigned int flags = rect->flags;
-    if (flags & 1) {
+    if (flags & FADE_RECT_IN) {
         int d = rect->duration;
         float t = 1.0f;
         LayoutColor *dst = &rect->color;
@@ -53,7 +53,7 @@ void FadeRect_Update(Rect *rect)
         }
         *dst = *src;
         rect->color.rgba[3] = (unsigned char)(int)((float)rect->color.rgba[3] * t);
-    } else if (flags & 2) {
+    } else if (flags & FADE_RECT_OUT) {
         int d = rect->duration;
         float t = 0.0f;
         LayoutColor *dst = &rect->color;
@@ -62,7 +62,7 @@ void FadeRect_Update(Rect *rect)
             float fd = (float)d;
             if (--rect->frame < 0) {
                 rect->frame = 0;
-                rect->flags = flags & ~2;
+                rect->flags = flags & ~FADE_RECT_OUT;
             }
             t = (float)rect->frame / fd;
         }
@@ -81,7 +81,7 @@ extern Quad g_FadeRectQuad;
 
 void FadeRect_Draw(FadeRect *rect)
 {
-    if (rect->flags & 3) {
+    if (rect->flags & (FADE_RECT_IN | FADE_RECT_OUT)) {
         TexColorVertex v[4];
         memcpy(v, &g_FadeRectQuad, sizeof(v));
         v[0].x = rect->left;

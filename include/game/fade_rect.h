@@ -2,6 +2,11 @@
 #define GAME_FADE_RECT_H
 
 
+enum FadeRectFlag {
+    FADE_RECT_IN = 1,
+    FADE_RECT_OUT = 2
+};
+
 typedef struct FadeRect {
     float left;
     float top;

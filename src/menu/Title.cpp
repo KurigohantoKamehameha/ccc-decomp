@@ -282,7 +282,7 @@ void Title_UpdateLoadSave(Title *shop)
         }
         break;
     case 50:
-        if (shop->mob->flags & 2)
+        if (shop->mob->flags & MOB_ENDED)
             shop->state = 0;
         break;
     case 60:
@@ -444,7 +444,7 @@ void Title_UpdateMenu(void *titleArg)
     case 0: {
         Mob_Play(title->mob, -1, 1, 0);
         Mob_Play(title->menuMob, -1, 3, 0);
-        title->menuMob->flags |= 1;
+        title->menuMob->flags |= MOB_LOOPS;
         int z = 0;
         title->step = 1;
         Sound_PlayVoice(g_Sound, 0, 0, z, 0, 0x7F);
@@ -466,7 +466,7 @@ void Title_UpdateMenu(void *titleArg)
         }
         break;
     case 11:
-        if (title->mob->flags & 2)
+        if (title->mob->flags & MOB_ENDED)
             title->step = 20;
         break;
     case 20: {
@@ -531,7 +531,7 @@ void Title_CheckInstall(Title *title)
         self->installState = 1;
         break;
     case 1:
-        if (self->mob->flags & 2)
+        if (self->mob->flags & MOB_ENDED)
             self->installState = 10;
         break;
     case 10:
@@ -596,7 +596,7 @@ void Title_CheckInstall(Title *title)
             self->installState = 10;
         break;
     case 50:
-        if (self->mob->flags & 2) {
+        if (self->mob->flags & MOB_ENDED) {
             self->state = 0;
             self->installState = 20;
         }

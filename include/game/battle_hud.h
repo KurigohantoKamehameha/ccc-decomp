@@ -6,6 +6,19 @@
 #include "game/panel_surface.h"
 #include "game/scroll_bar.h"
 
+// BattleHud::supportFlags
+enum BattleHudFlag {
+    HUD_SUPPORT_OPEN = 0x1,
+    HUD_TURN_LIMIT_SOUND_PLAYED = 0x2,
+    HUD_NEW_SKILL_SOUND_WAITS = 0x4
+};
+
+// BattleHud::cmdPanelFlags
+enum BattleHudCmdPanelFlag {
+    HUD_CMD_PANEL_MOTION_REQUESTED = 0x1,
+    HUD_CMD_PANEL_MOTION_PLAYS = 0x2
+};
+
 typedef struct BattleResultInfo {
     int level;
     int exp;

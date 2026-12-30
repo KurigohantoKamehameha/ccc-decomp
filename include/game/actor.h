@@ -51,6 +51,8 @@ typedef struct ActorEffect {
 } ActorEffect;
 
 enum ActorSettingFlag {
+    ACTOR_SETTING_MOTION_PAK = 0x1,
+    ACTOR_SETTING_OBJECT_SCRIPT = 0x2,
     ACTOR_SETTING_UV_ANIM = 0x4,
     ACTOR_SETTING_TEXTURE_SET = 0x10,
     ACTOR_SETTING_EFFECT_PACK = 0x20,

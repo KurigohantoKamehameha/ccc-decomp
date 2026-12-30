@@ -1,3 +1,4 @@
+#include "game/battle_param.h"
 #include "game/force_inline.h"
 #include "game/action_funcs.h"
 #include "game/actor.h"
@@ -799,11 +800,11 @@ static inline void StoreTurnResults(Battle *battle, int best)
     } else if (best == 1) {
         battle->side[0].results[battle->actionIdx] = 1;
         battle->side[1].results[battle->actionIdx] = 2;
-        battle->perfectFlags &= ~1;
+        battle->perfectFlags &= ~BATTLE_IS_PERFECT;
     } else if (best == 2) {
         battle->side[0].results[battle->actionIdx] = 0;
         battle->side[1].results[battle->actionIdx] = 0;
-        battle->perfectFlags &= ~1;
+        battle->perfectFlags &= ~BATTLE_IS_PERFECT;
     } else if (best == 3) {
         battle->side[0].results[battle->actionIdx] = 2;
         battle->side[1].results[battle->actionIdx] = 2;
@@ -816,7 +817,7 @@ static inline void StoreTurnResults(Battle *battle, int best)
     } else if (best == 6) {
         battle->side[0].results[battle->actionIdx] = 1;
         battle->side[1].results[battle->actionIdx] = 2;
-        battle->perfectFlags &= ~1;
+        battle->perfectFlags &= ~BATTLE_IS_PERFECT;
     } else {
         battle->side[0].results[battle->actionIdx] = 0;
         battle->side[1].results[battle->actionIdx] = 0;
@@ -846,13 +847,13 @@ FORCE_INLINE void CheckBlockedCmd(Battle *battle, bool (&done)[2], int i, Battle
 {
     if (unit->stunTurns > 0)
         Dn(battle, done, i, 2);
-    else if (Bt(unit->statusMask, 2) && BattleCmd_IsAttack((int)c))
+    else if (Bt(unit->statusMask, UNIT_LOCKED_ATTACK) && BattleCmd_IsAttack((int)c))
         Dn(battle, done, i, 3);
-    else if ((unit->statusMask & 1) && BattleCmd_IsBreak((int)c))
+    else if ((unit->statusMask & UNIT_LOCKED_BREAK) && BattleCmd_IsBreak((int)c))
         Dn(battle, done, i, 3);
-    else if (Bt(unit->statusMask, 4) && BattleCmd_IsGuard((int)c))
+    else if (Bt(unit->statusMask, UNIT_LOCKED_GUARD) && BattleCmd_IsGuard((int)c))
         Dn(battle, done, i, 3);
-    else if (Bt(unit->statusMask, 8) && BattleCmd_IsSkill((int)c))
+    else if (Bt(unit->statusMask, UNIT_LOCKED_SKILL) && BattleCmd_IsSkill((int)c))
         Dn(battle, done, i, 3);
     else if (Bt(unit->ailmentFlags, AILMENT_PARALYSIS) && Lk(battle->side, i, battle->actionIdx))
         Dn(battle, done, i, 4);
@@ -949,12 +950,12 @@ static inline void LetFoeActFirst(Battle *battle, int (&ids)[2])
 static inline void StopBlockedUnit(Battle *battle, int i, BattleUnit *unit)
 {
     BattleUnit_StartAction(unit, 0);
-    if (i == 0 && (battle->winFlags & 1)) {
+    if (i == 0 && (battle->winFlags & BATTLE_PLAYER_WINS_NEXT)) {
         Battle_SetChain(battle, 0);
-        battle->winFlags &= ~1;
-    } else if (i == 1 && (battle->winFlags & 2)) {
+        battle->winFlags &= ~BATTLE_PLAYER_WINS_NEXT;
+    } else if (i == 1 && (battle->winFlags & BATTLE_FOE_WINS_NEXT)) {
         Battle_SetChain(battle, 0);
-        battle->winFlags &= ~2;
+        battle->winFlags &= ~BATTLE_FOE_WINS_NEXT;
     }
     if (((ResolveActionBattleHudView *)battle->hud)->Ge(i).state != -1 &&
         ((ResolveActionBattleHudView *)battle->hud)->Ge(i).chain != -1)
@@ -1009,11 +1010,11 @@ void Battle_ResolveAction(Battle *battle)
                 int o = i == 0;
                 if (!done[i]) {
                     int id;
-                    if (i == 0 && (battle->winFlags & 1)) {
+                    if (i == 0 && (battle->winFlags & BATTLE_PLAYER_WINS_NEXT)) {
                         Battle_SelectUnitAction(battle, 0, 0, 0);
                         best = 0;
                         id = battle->side[i].action;
-                    } else if (i == 1 && (battle->winFlags & 2)) {
+                    } else if (i == 1 && (battle->winFlags & BATTLE_FOE_WINS_NEXT)) {
                         Battle_SelectUnitAction(battle, 1, 0, 0);
                         best = 1;
                         id = battle->side[i].action;
@@ -1041,9 +1042,9 @@ void Battle_ResolveAction(Battle *battle)
                     }
                 }
             }
-    } else if ((battle->winFlags & 1) || (battle->winFlags & 2)) {
+    } else if ((battle->winFlags & BATTLE_PLAYER_WINS_NEXT) || (battle->winFlags & BATTLE_FOE_WINS_NEXT)) {
         int w = 1;
-        if (battle->winFlags & 1)
+        if (battle->winFlags & BATTLE_PLAYER_WINS_NEXT)
             w = 0;
         {
             int z = 0;
@@ -1052,7 +1053,7 @@ void Battle_ResolveAction(Battle *battle)
         best = w != 0;
     } else {
         unsigned char q = 0;
-        if ((battle->winFlags & 4) || (battle->winFlags & 8))
+        if ((battle->winFlags & BATTLE_PLAYER_FAILS_NEXT) || (battle->winFlags & BATTLE_FOE_FAILS_NEXT))
             q = 1;
         else
             Battle_SetChain(battle, 0);
@@ -1563,7 +1564,7 @@ int Battle_UpdateUnitActions(Battle *battle)
     }
     int n = 0;
     BattleUnit *unit;
-    if (!(battle->endFlags & 1) && !(battle->endFlags & 2))
+    if (!(battle->endFlags & BATTLE_ENDS_EVEN) && !(battle->endFlags & BATTLE_ENDS_BOTH_HIT))
         for (int i = 0; i < 2; i++)
             if ((battle->unitFlags[i] & UNIT_ACTION_DONE) && !BattleUnit_IsTurning(Battle_UnitAt(battle->units, i)) &&
                 (unit = Battle_UnitAt(battle->units, i), !SetPos(unit->f128)))
@@ -1748,12 +1749,12 @@ int Battle_NextAction(Battle *battle)
         }
     }
     if (Battle_CheckDown(battle, 0))
-        battle->resultFlags |= 1;
+        battle->resultFlags |= BATTLE_SIDE_IS_DOWN;
     if (next && battle->turnLimit > 0 && battle->turn >= battle->turnLimit) {
         if (Battle_IsAutoBattle() && !Battle_IsKind2FPair())
-            battle->resultFlags |= 2;
+            battle->resultFlags |= BATTLE_OUT_OF_TURNS;
         else {
-            battle->resultFlags |= 2;
+            battle->resultFlags |= BATTLE_OUT_OF_TURNS;
             EffectSystem_Create(0x22C3000, 1);
             Play(0x35, 0);
         }
@@ -2033,7 +2034,7 @@ inline int Check(Battle *battle, int i)
 inline int Ck(Battle *battle, int i)
 {
     int z = 0;
-    if (battle->flags & 0x40) {
+    if (battle->flags & BATTLE_AUTO) {
     } else {
         int r;
         if (i == 0)
@@ -2057,7 +2058,7 @@ int Battle_IsHouguForeseen(void)
 {
     Battle *battle = Battle_Get();
     int r;
-    if (!battle || (battle->flags & 0x40))
+    if (!battle || (battle->flags & BATTLE_AUTO))
         return 0;
     r = 0;
     if (Battle_GetInfoRank(battle, 1, 4, 1) >= 3 && Battle_HasHouguCmd(1, 1))
@@ -2070,7 +2071,7 @@ int Battle_IsHouguComing(void)
     Battle *battle = Battle_Get();
     int r;
     BattleUnit *bSide;
-    if (!battle || (battle->flags & 0x40))
+    if (!battle || (battle->flags & BATTLE_AUTO))
         return 0;
     bSide = ((BattleUnit *)battle->units);
     r = 0;
@@ -2108,7 +2109,7 @@ unsigned char Battle_PlayerCanUseHougu(Battle *battle)
     int r;
     g_PlayerHouguStarted = 0;
     r = 0;
-    if (battle->flags & 0x2000) {
+    if (battle->flags & BATTLE_UNLOCKS_HOUGU) {
         BattleUnit **units = battle->units;
         if (Chara_GetSkill(units[0]->actor, 10, 1, 0) != -1)
             r = 1;
@@ -2786,10 +2787,10 @@ void Battle_UpdateHits(Battle *battle)
                     b[i] = 0;
                 }
                 if ((battle->unitFlags[i] & UNIT_ACTION_EVEN) && !m) {
-                    battle->endFlags |= 1;
+                    battle->endFlags |= BATTLE_ENDS_EVEN;
                     battle->endDelay = g_Battle->camera->evenView.endDelay;
                 } else if ((battle->unitFlags[i] & UNIT_ACTION_BOTH_HIT) && !m) {
-                    battle->endFlags |= 2;
+                    battle->endFlags |= BATTLE_ENDS_BOTH_HIT;
                     battle->endDelay = g_Battle->camera->finishView.endDelay;
                 }
                 if (!m) {

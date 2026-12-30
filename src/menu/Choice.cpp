@@ -1,3 +1,4 @@
+#include "game/render_task.h"
 #include "game/text_funcs.h"
 #include "game/shop.h"
 #include "game/pad_repeat.h"
@@ -214,13 +215,13 @@ void Choice_SetupParts(Choice *s0, int s1, int arg2)
         int idx = Mob_FindPart((Script *)((MobLayout *)((Mob *)s0->mob)->layout), g_ChoiceBaseParts[zi]);
         if (idx >= 0) {
             ((MobPart *)((MobLayout *)((Mob *)s0->mob)->layout)->parts)[idx].flags =
-                ((MobPart *)((MobLayout *)((Mob *)s0->mob)->layout)->parts)[idx].flags & ~4;
+                ((MobPart *)((MobLayout *)((Mob *)s0->mob)->layout)->parts)[idx].flags & ~RENDER_TASK_NO_IMAGE;
         }
     }
     for (int zi = s0->rowCount; zi < 6; zi++) {
         int idx = Mob_FindPart((Script *)((MobLayout *)((Mob *)s0->mob)->layout), g_ChoiceBaseParts[zi]);
         if (idx >= 0) {
-            ((MobPart *)((MobLayout *)((Mob *)s0->mob)->layout)->parts)[idx].flags |= 4;
+            ((MobPart *)((MobLayout *)((Mob *)s0->mob)->layout)->parts)[idx].flags |= RENDER_TASK_NO_IMAGE;
         }
     }
     int root = Mob_FindPart((Script *)((MobLayout *)((Mob *)s0->mob)->layout), "bg_00");
@@ -287,7 +288,7 @@ void Choice_UpdateInput(Choice *a0)
         if (((Mob *)a0->mob)->time == 0x700) {
             PlaySeB(0xF, false);
         }
-        if (((Mob *)a0->mob)->time >= (a0->rowCount << 8) + 0xF00 || (((Mob *)a0->mob)->flags & 2)) {
+        if (((Mob *)a0->mob)->time >= (a0->rowCount << 8) + 0xF00 || (((Mob *)a0->mob)->flags & MOB_ENDED)) {
             a0->step = 10;
         }
         break;
@@ -321,7 +322,7 @@ void Choice_UpdateInput(Choice *a0)
         break;
     }
     case 0x14:
-        if (((Mob *)a0->mob)->flags & 2) {
+        if (((Mob *)a0->mob)->flags & MOB_ENDED) {
             a0->flags |= 1;
             Task_SetEnabled((Task *)a0, 0);
             MenuIndicator_Release((Layout *)((int *)&a0->surface));

@@ -1,3 +1,4 @@
+#include "game/render_task.h"
 #include "game/mob_part.h"
 #include "game/layout_funcs.h"
 #include "game/layout_mob_funcs.h"
@@ -117,9 +118,9 @@ bool LayoutMob_ShowPart(Mob *mob, void *part, bool on)
     if (!mobPart)
         return false;
     if (on == true)
-        mobPart->flags &= ~4;
+        mobPart->flags &= ~RENDER_TASK_NO_IMAGE;
     else
-        mobPart->flags |= 4;
+        mobPart->flags |= RENDER_TASK_NO_IMAGE;
     return true;
 }
 

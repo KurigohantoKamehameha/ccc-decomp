@@ -28,6 +28,9 @@ enum HitFlag {
     HIT_BREAKS_GUARD = 0x2,
     HIT_CRITICAL = 0x4,
     HIT_ADDS_AILMENT = 0x20,
+    HIT_PARALYSES = 0x40,
+    HIT_POISONS = 0x80,
+    HIT_LOCKS_COMMAND = 0x200,
     HIT_STUNS = 0x400,
     HIT_ADDS_STATUS = 0x800,
     HIT_ADDS_EFFECT = 0x1000,
@@ -35,6 +38,30 @@ enum HitFlag {
     HIT_EFFECT_BLOCKED = 0x8000,
     HIT_NO_EFFECT = 0x10000,
     HIT_MP_DAMAGE = 0x20000
+};
+
+enum UnitFadeFlag {
+    UNIT_FADES_IN = 0x1,
+    UNIT_FADES_OUT = 0x2
+};
+
+// BattleUnit::statusMask
+enum UnitLock {
+    UNIT_LOCKED_BREAK = 0x1,
+    UNIT_LOCKED_ATTACK = 0x2,
+    UNIT_LOCKED_GUARD = 0x4,
+    UNIT_LOCKED_SKILL = 0x8
+};
+
+// UnitEffectHandle::flags
+enum UnitEffectFlag {
+    UNIT_EFFECT_OF_HOUGU = 0x1,
+    UNIT_EFFECT_PLACED_EVERY_FRAME = 0x2,
+    UNIT_EFFECT_OF_OTHER_SIDE = 0x8,
+    UNIT_EFFECT_MOVES_PARTICLES = 0x10,
+    UNIT_EFFECT_FOLLOWS_ACTOR = 0x20,
+    UNIT_EFFECT_FOLLOWS_BONE = 0x40,
+    UNIT_EFFECT_PLACED_ON_BONE = 0x80
 };
 
 enum UnitReact {

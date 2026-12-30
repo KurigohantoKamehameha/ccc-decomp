@@ -631,7 +631,7 @@ void BattleHud_OpenSupport(BattleHud *hud, bool on)
 {
     if (on) {
         Layout_PlayMotion(&hud->supportLayout, 6, 1, 0);
-        hud->supportFlags |= 1;
+        hud->supportFlags |= HUD_SUPPORT_OPEN;
         Play(0x1E, 1);
         int n = BattleHud_CountSupport(0);
         ScrollBar_SetupEx(&hud->scrollBar, 126.0f, n * 21, 0xFF92C928, n, 0xFF293E00, 0, 14);
@@ -642,7 +642,7 @@ void BattleHud_OpenSupport(BattleHud *hud, bool on)
         ScrollBarState_Dtor(&t, 2);
         hud->supportKind = 0;
     } else {
-        hud->supportFlags &= ~1;
+        hud->supportFlags &= ~HUD_SUPPORT_OPEN;
         g_BattleHelpVisible = 0;
         if (g_SupportOpenHeld) {
             Battle *battle = Battle_Get();
@@ -700,14 +700,14 @@ void BattleHud_ShowDamage(BattleHud *hud, int idx, int value, int x, int y, int 
         *(Pos2W *)&layout->pos = q;
         if (show) {
             int c = 0x1090002;
-            if (flags & 0x20000)
+            if (flags & HIT_MP_DAMAGE)
                 c = 0x1090021;
             BattleHud_SetNumber(layout, zn, c);
         } else {
             for (int i = 0; i < 5; ++i)
                 Layout_ShowPart(layout, 4 - i, 0);
         }
-        flags &= ~0x20000;
+        flags &= ~HIT_MP_DAMAGE;
         BattleHud_SetHitIcons(layout, flags);
     }
 }
@@ -1208,7 +1208,7 @@ void BattleHud_EndLevelUp(BattleHud *hud)
         if (battle) {
             battle->flags |= 0x200000;
             hud->resultTimer = 0;
-            hud->supportFlags |= 4;
+            hud->supportFlags |= HUD_NEW_SKILL_SOUND_WAITS;
         }
     }
     if (hud->levelUps <= 0)
@@ -1747,11 +1747,11 @@ void BattleHud_Update(BattleHud *hud)
             if (hud->cmdPanelKind == 3 && hud->cmdLayout.motion == 3 && Layout_IsMotionStop(&hud->cmdLayout) &&
                 hud->cmdPanelFlags == 0 && hud->cmdPanelOpen)
                 hud->cmdPanelOpen = false;
-            if (!(hud->supportFlags & 2)) {
+            if (!(hud->supportFlags & HUD_TURN_LIMIT_SOUND_PLAYED)) {
                 if (hud->resultTimer >= 13) {
                     Se(0x22, true);
                     hud->resultTimer = 0;
-                    hud->supportFlags |= 2;
+                    hud->supportFlags |= HUD_TURN_LIMIT_SOUND_PLAYED;
                 } else
                     hud->resultTimer++;
             }
@@ -1791,13 +1791,13 @@ void BattleHud_Update(BattleHud *hud)
         *(bool *)&hud->blinkOn[4] ^= 1;
         hud->blinkTimer[4] = 0.0f;
     }
-    if (hud->supportFlags & 1)
+    if (hud->supportFlags & HUD_SUPPORT_OPEN)
         BattleHud_UpdateSupport(hud);
     Battle *battle = Battle_Get();
     if (battle && battle->GetSide(0)->mpUsed > 0 && hud->cmdPanelKind != 3) {
         g_HudMpDrain += (Chara_GetMpPercent((*battle->units)->actor)) - BattleUnit_MpPercent(0);
     }
-    if (hud->cmdPanelFlags & 2)
+    if (hud->cmdPanelFlags & HUD_CMD_PANEL_MOTION_PLAYS)
         Layout_Update(&hud->l3C0);
     if (hud->logFadeState != -1 && hud->logFadeState == 0) {
         if (++hud->logFadeFrame > 5)
@@ -1896,9 +1896,9 @@ void BattleHud_Draw(BattleHud *hud)
         BattleHud_DrawEven(hud);
         if (hud->helpVisible)
             BattleHud_DrawHelp();
-        if (hud->supportFlags & 1)
+        if (hud->supportFlags & HUD_SUPPORT_OPEN)
             BattleHud_DrawSupport(hud);
-        if (hud->cmdPanelFlags & 2)
+        if (hud->cmdPanelFlags & HUD_CMD_PANEL_MOTION_PLAYS)
             Layout_Draw(&hud->l3C0);
         Layout_Draw(&hud->l420);
         Layout_Draw(&hud->helpLayout);
@@ -2096,9 +2096,9 @@ void BattleHud_UpdateCmdPanel(BattleHud *hud)
             }
         } else if (hud->cmdPanelKind == 0 || hud->cmdPanelKind == 1) {
             if (Layout_IsMotionStop((Layout *)hud)) {
-                if (hud->cmdPanelFlags & 1) {
-                    hud->cmdPanelFlags &= ~1;
-                    hud->cmdPanelFlags |= 2;
+                if (hud->cmdPanelFlags & HUD_CMD_PANEL_MOTION_REQUESTED) {
+                    hud->cmdPanelFlags &= ~HUD_CMD_PANEL_MOTION_REQUESTED;
+                    hud->cmdPanelFlags |= HUD_CMD_PANEL_MOTION_PLAYS;
                     int m = -1;
                     switch (hud->cmdPanelRequest - 1) {
                     case 1:
@@ -2116,7 +2116,7 @@ void BattleHud_UpdateCmdPanel(BattleHud *hud)
                         g_CmdPanelFrame = 0;
                     } else
                         hud->cmdPanelFlags = 0;
-                } else if (hud->cmdPanelFlags & 2) {
+                } else if (hud->cmdPanelFlags & HUD_CMD_PANEL_MOTION_PLAYS) {
                     if (g_CmdPanelFrame == 0x62)
                         Play(0x77, false);
                     if (Layout_IsMotionStop(&hud->l3C0))
@@ -2274,14 +2274,14 @@ void BattleHud_DrawStatusIcons(BattleHud *hud, int who)
         Layout_ReadPartPos3((Layout *)hud, Layout_FindPart((Layout *)hud, s_bst_icon_00), (Vec4 *)&pos);
         c = Layout_GetPartColorNamed((Layout *)hud, s_bst_icon_00);
         float fx = pos.x, fy = pos.y;
-        k = hud->supportFlags & 1;
+        k = hud->supportFlags & HUD_SUPPORT_OPEN;
         x = (int)fx;
         y = (int)fy;
     } else {
         Layout_ReadPartPos3((Layout *)hud, Layout_FindPart((Layout *)hud, s_bst_icon_01), (Vec4 *)&pos);
         c = Layout_GetPartColorNamed((Layout *)hud, s_bst_icon_01);
         float fx = pos.x, fy = pos.y;
-        k = hud->supportFlags & 1;
+        k = hud->supportFlags & HUD_SUPPORT_OPEN;
         x = (int)fx;
         y = (int)fy;
     }
@@ -3290,7 +3290,7 @@ extern void BattleHud_DrawCmdPanel(BattleHud *hud)
             }
         }
         const ActionSource *last = q;
-        if (cur && !(hud->supportFlags & 1) && BattleHud_IsCmdPanelReady(hud)) {
+        if (cur && !(hud->supportFlags & HUD_SUPPORT_OPEN) && BattleHud_IsCmdPanelReady(hud)) {
             Pos3 p;
             p.x = 0.0f;
             p.y = 0.0f;
@@ -3921,10 +3921,10 @@ void BattleHud_UpdateResult(BattleHud *hud)
         hud->blinkTimer[0] = 0.0f;
     }
     CharaAssets_Update();
-    if (hud->supportFlags & 4) {
+    if (hud->supportFlags & HUD_NEW_SKILL_SOUND_WAITS) {
         if (hud->resultTimer >= 18) {
             Se(0x4C, false, 0x7F);
-            hud->supportFlags &= ~4;
+            hud->supportFlags &= ~HUD_NEW_SKILL_SOUND_WAITS;
             hud->resultTimer = 0;
         } else
             hud->resultTimer++;

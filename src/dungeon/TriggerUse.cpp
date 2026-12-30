@@ -123,7 +123,7 @@ void TriggerUse_Update(TriggerUse *triggerUse)
             triggerUse->step = 11;
             break;
         case 11:
-            if (triggerUse->mob->flags & 2) {
+            if (triggerUse->mob->flags & MOB_ENDED) {
                 triggerUse->done = 1;
                 triggerUse->state = 20;
                 return;

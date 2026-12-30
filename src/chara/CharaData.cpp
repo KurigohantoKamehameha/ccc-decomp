@@ -22,21 +22,21 @@
 int CharaData_GetModelFlags(ActorSettings *actorSettings, int unused)
 {
     int flags = 0;
-    if (actorSettings->flags & 1)
+    if (actorSettings->flags & ACTOR_SETTING_MOTION_PAK)
         flags = 1;
     if (actorSettings->flags & ACTOR_SETTING_UV_ANIM)
-        flags |= 8;
+        flags |= CHARA_DATA_UV_ANIM;
     if (actorSettings->flags & ACTOR_SETTING_TEXTURE_SET)
-        flags |= 0x10;
+        flags |= CHARA_DATA_TEXTURE_SET;
     if (actorSettings->flags & ACTOR_SETTING_EFFECT_PACK)
-        flags |= 0x20;
+        flags |= CHARA_DATA_EFFECT_PACK;
     if (actorSettings->flags & ACTOR_SETTING_EYE_TEXTURES)
-        flags |= 0x400;
+        flags |= CHARA_DATA_EYE_TEXTURES;
     if (actorSettings->flags & ACTOR_SETTING_MOUTH_TEXTURES)
-        flags |= 0x800;
-    flags |= 0x200;
+        flags |= CHARA_DATA_MOUTH_TEXTURES;
+    flags |= CHARA_DATA_SOUND;
     if (Area_UsesMotionPak4() && (actorSettings->flags & ACTOR_SETTING_SECOND_MOTION_PAK))
-        flags |= 0x100;
+        flags |= CHARA_DATA_SECOND_MOTION_PAK;
     return flags;
 }
 
