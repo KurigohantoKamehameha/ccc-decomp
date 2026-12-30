@@ -80,26 +80,26 @@ struct T;
 void InfoMatPop_OpenEx(int kind, int selection)
 {
     if (!g_InfoMatPop && selection > 0) {
-        T *r = 0;
-        T *p = (T *)Mem_New(0x230);
-        if (p) {
-            InfoMatPop_Ctor((InfoMatPop *)p, kind, selection, 1);
-            r = p;
+        T *pop = 0;
+        T *created = (T *)Mem_New(0x230);
+        if (created) {
+            InfoMatPop_Ctor((InfoMatPop *)created, kind, selection, 1);
+            pop = created;
         }
-        g_InfoMatPop = (InfoMatPop *)r;
+        g_InfoMatPop = (InfoMatPop *)pop;
     }
 }
 
 void InfoMatPop_Open(int kind, int selection)
 {
     if (!g_InfoMatPop && selection > 0) {
-        T *r = 0;
-        T *p = (T *)Mem_New(0x230);
-        if (p) {
-            InfoMatPop_Ctor((InfoMatPop *)p, kind, selection, 0);
-            r = p;
+        T *pop = 0;
+        T *created = (T *)Mem_New(0x230);
+        if (created) {
+            InfoMatPop_Ctor((InfoMatPop *)created, kind, selection, 0);
+            pop = created;
         }
-        g_InfoMatPop = (InfoMatPop *)r;
+        g_InfoMatPop = (InfoMatPop *)pop;
     }
 }
 
@@ -116,9 +116,9 @@ int InfoMatPop_IsOpen(void)
     return g_InfoMatPop != 0;
 }
 
-int InfoMatPop_IdToIndex(int a)
+int InfoMatPop_IdToIndex(int charaId)
 {
-    switch (a) {
+    switch (charaId) {
     case 0x24:
         return 0;
     case 0x22:
@@ -163,9 +163,9 @@ unsigned int InfoMatPop_IndexToId(unsigned int index)
     }
 }
 
-int InfoMatPop_GetIndex(int a)
+int InfoMatPop_GetIndex(int charaId)
 {
-    return InfoMatPop_IdToIndex(a);
+    return InfoMatPop_IdToIndex(charaId);
 }
 
 unsigned int InfoMatPop_GetLastFlag(unsigned int id, unsigned int *flag)
@@ -233,7 +233,7 @@ InfoMatPop *InfoMatPop_Ctor(InfoMatPop *menu, int kind, int selection, int arg)
     return menu;
 }
 
-void InfoMatPop_Dtor(InfoMatPop *pop, int f)
+void InfoMatPop_Dtor(InfoMatPop *pop, int flags)
 {
     if (pop) {
         pop->vtable = InfoMatPop_vtable;
@@ -242,7 +242,7 @@ void InfoMatPop_Dtor(InfoMatPop *pop, int f)
         __vec_delete(&pop->icons, 4, 0x50, Surface_Dtor, 0, 0);
         Layout_Delete(&pop->layout, 2);
         Task_Dtor((Task *)pop, 0);
-        if (f & 1)
+        if (flags & 1)
             Mem_Free(pop);
     }
 }
@@ -374,10 +374,10 @@ void InfoMatPop_UpdateOpen(InfoMatPop *pop)
         Layout_ShowPartImageNamed(&pop->layout, s_shar_mtx_icon_00, false);
         Layout_ShowPartImageNamed(&pop->layout, s_shar_mtx_icon_01, false);
         Layout_PlayMotion(&pop->layout, 0, 1, 0);
-        int k = 0;
-        int n;
-        n = pop->kind == 1 ? pop->level : InfoMatrix_GetFirstLevel();
-        switch (n) {
+        int unused = 0;
+        int level;
+        level = pop->kind == 1 ? pop->level : InfoMatrix_GetFirstLevel();
+        switch (level) {
         case 1:
             Layout_SetPartNamed(&pop->layout, s_mtx_lv_00, 0x1390001);
             Layout_SetPartNamed(&pop->layout, s_mtx_lv_01, 0x1390002);
@@ -395,7 +395,7 @@ void InfoMatPop_UpdateOpen(InfoMatPop *pop)
             Layout_SetPartNamed(&pop->layout, s_mtx_lv_01, 0x1390005);
             break;
         }
-        StartPopup(pop, k, n);
+        StartPopup(pop, unused, level);
         break;
     }
     case 3:
@@ -467,10 +467,10 @@ void InfoMatPopState_Dtor(void *p, int flag)
 
 typedef void (InfoMatPop::*Fn)();
 
-void InfoMatPop_CallState(const void *f, InfoMatPop *infoMatPop)
+void InfoMatPop_CallState(const void *state, InfoMatPop *infoMatPop)
 {
-    if (*((const Fn *)f))
-        (infoMatPop->**((const Fn *)f))();
+    if (*((const Fn *)state))
+        (infoMatPop->**((const Fn *)state))();
 }
 
 void InfoMatPop_SetStateRef(ScreenState *state, const ScreenStateFunc *method, bool force)
@@ -494,9 +494,9 @@ void InfoMatPop_SetState(ScreenState *state, ScreenStateFunc method, bool force)
     InfoMatPop_SetStateRef(state, &copy, force);
 }
 
-void InfoMatPop_SetPhase(ScreenState *screenState, int x)
+void InfoMatPop_SetPhase(ScreenState *screenState, int phase)
 {
-    screenState->phase = x;
+    screenState->phase = phase;
 }
 
 inline void SetAlpha(Surface *surf, int a)
@@ -509,20 +509,20 @@ inline void SetAlpha(Surface *surf, int a)
 void InfoMatPop_Update(InfoMatPop *infoMatPop)
 {
     InfoMatPop_CallState(&infoMatPop->state, infoMatPop);
-    Layout *lay = &infoMatPop->layout;
-    Layout_Update(lay);
+    Layout *layout = &infoMatPop->layout;
+    Layout_Update(layout);
     const char *name = g_InfoMatPopSharMtxIcon00Part;
     Vec2WA pos;
     pos.x = 0;
     pos.y = 0;
-    Layout_GetPartPos(lay, (int)(void *)Layout_FindPart(lay, name), (Vec2 *)&pos);
+    Layout_GetPartPos(layout, (int)(void *)Layout_FindPart(layout, name), (Vec2 *)&pos);
     pos.x -= 8.0f;
     pos.y -= 8.0f;
-    LayoutColor partColor = Layout_GetPartColorNamed(lay, name);
-    LayoutColor b = Layout_GetPartColorNamed(lay, s_mtx_lv_01);
+    LayoutColor partColor = Layout_GetPartColorNamed(layout, name);
+    LayoutColor levelColor = Layout_GetPartColorNamed(layout, s_mtx_lv_01);
     for (int i = 0; i < infoMatPop->iconCount; i++) {
         if (i == infoMatPop->iconCount - 1)
-            SetAlpha(&infoMatPop->icons[i], b.word);
+            SetAlpha(&infoMatPop->icons[i], levelColor.word);
         else
             SetAlpha(&infoMatPop->icons[i], partColor.word);
         (*(Vec2WA *)&infoMatPop->icons[i]) = pos;

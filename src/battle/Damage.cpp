@@ -135,15 +135,15 @@ inline int Clamp(int v, const int &lo, const int &hi)
     return v < lo ? lo : hi < v ? hi : v;
 }
 
-inline int ClampLow(int a, const int &b)
+inline int ClampLow(int value, const int &minimum)
 {
-    return a < b ? b : a;
+    return value < minimum ? minimum : value;
 }
 
 inline int Roll()
 {
-    Rng g;
-    return g.next() % 100 + 1;
+    Rng rng;
+    return rng.next() % 100 + 1;
 }
 
 inline float Def(A *b)
@@ -152,12 +152,12 @@ inline float Def(A *b)
     return 512.0f - def;
 }
 
-inline void Floor(float &a, const float &b)
+inline void Floor(float &value, const float &minimum)
 {
-    float r = a;
-    if (!(b <= a))
-        r = b;
-    a = r;
+    float result = value;
+    if (!(minimum <= value))
+        result = minimum;
+    value = result;
 }
 
 inline int Range(const int &a, int b, int c)

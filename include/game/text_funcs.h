@@ -21,7 +21,7 @@ void Text_DrawVec(const Vec2 *origin, const Vec2 *scale, const Vec2 *clip, const
 char *Text_Expand(const char *src, char *out, int size);
 int Text_GetNumberVar(int i);
 bool Text_HasRuby(char *text);
-int Text_Measure(const char *str, int a, int maxLine);
+int Text_Measure(const char *str, int maxChars, int maxLine);
 int Text_MeasureExpanded(unsigned char *text, int maxLine);
 int Text_Parse(const char *src, int charWidth, int charHeight, int wrap, int maxLine, int *width, int *lines, int charDelay, int *time, int *length, int space);
 void Text_SetNumberVar(int index, int value);

@@ -115,9 +115,9 @@ void ObjectiveTimer_Update(void)
             break;
         }
         {
-            int x = DungeonNext_Get();
-            if (x) {
-                DungeonNext_Hide((DungeonNext *)x);
+            int next = DungeonNext_Get();
+            if (next) {
+                DungeonNext_Hide((DungeonNext *)next);
             }
             g_ObjectiveTimerCount = 0;
             g_ObjectiveTimerLimit = 0;

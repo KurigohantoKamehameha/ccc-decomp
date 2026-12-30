@@ -10,7 +10,7 @@ extern "C" {
 #endif
 TimeIcon *TimeIcon_Ctor(TimeIcon *timeIcon);
 void TimeIcon_Draw(void *iconArg);
-void TimeIcon_Dtor(TimeIcon *icon, int f);
+void TimeIcon_Dtor(TimeIcon *icon, int flags);
 int TimeIcon_Get(void);
 void TimeIcon_Hide(TimeIcon *icon);
 void TimeIcon_HideNow(TimeIcon *icon);

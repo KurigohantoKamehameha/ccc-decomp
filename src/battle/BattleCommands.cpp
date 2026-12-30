@@ -53,7 +53,7 @@ int Battle_GetCmdMpCost(Battle *battle, int side, int slot)
 void Battle_RollHiddenCmds(Battle *battle, int side)
 {
     if (battle->units[side]) {
-        int n = InfoRank_RollShownCount(Battle_GetInfoRank(battle, side, 3, 0));
+        int shownCount = InfoRank_RollShownCount(Battle_GetInfoRank(battle, side, 3, 0));
         int ids[6];
         ids[0] = 0;
         ids[1] = 1;
@@ -61,19 +61,19 @@ void Battle_RollHiddenCmds(Battle *battle, int side)
         ids[3] = 3;
         ids[4] = 4;
         ids[5] = 5;
-        Battle_PickShownCmds(battle, side, ids, n);
-        Rng g;
+        Battle_PickShownCmds(battle, side, ids, shownCount);
+        Rng rng;
         for (int j = 0; j < 6; j++) {
             battle->side[side].used[j] = 1;
-            for (int k = 0; k < n; k++)
-                if (j == ids[k]) {
+            for (int shown = 0; shown < shownCount; shown++)
+                if (j == ids[shown]) {
                     battle->side[side].used[j] = 0;
                     break;
                 }
-            bool x = 0;
+            bool isHidden = 0;
             if (battle->side[side].used[j])
-                x = g.Next() % 100 < 51;
-            battle->side[side].hiddenRolls[j] = x;
+                isHidden = rng.Next() % 100 < 51;
+            battle->side[side].hiddenRolls[j] = isHidden;
         }
     }
 }
@@ -213,13 +213,13 @@ void Battle_ResetCmds(Battle *battle)
         }
         battle->side[i].extraAttackCount = 0;
         battle->side[i].chainCount = 0;
-        int n = 0;
-        int has = unitArray.At(i) != 0;
-        if (has) {
+        int hp = 0;
+        int exists = unitArray.At(i) != 0;
+        if (exists) {
             BattleUnit *unit = unitArray.At(i);
-            n = Chara_GetHp(unit->actor);
+            hp = Chara_GetHp(unit->actor);
         }
-        battle->side[i].startHp = n;
+        battle->side[i].startHp = hp;
         battle->side[i].pickedCmd = 0;
         battle->side[i].cmdCount = 6;
         battle->side[i].mpUsed = 0;
@@ -237,9 +237,9 @@ void Battle_ResetCmds(Battle *battle)
             memset(&unit->hasTickResult, 0, 0x10);
             if (i < 2 && unit->HasAilment(8)) {
                 int ailmentValue = unit->ailmentValue;
-                Rng g;
+                Rng rng;
                 for (int j = 0; j < 6; j++)
-                    battle->side[i].paralyzed[j] = g.Next() % 100 <= ailmentValue;
+                    battle->side[i].paralyzed[j] = rng.Next() % 100 <= ailmentValue;
             } else if (i == 0 && unit->HasAilment(0x40))
                 Battle_RollExtraSkills(battle, unit->ailmentValue);
         }
@@ -351,14 +351,14 @@ inline bool IsSupportOpen(const BattleHud *self)
     return self->supportFlags & HUD_SUPPORT_OPEN;
 }
 
-inline bool IsCirclePressed(const Pd &p)
+inline bool IsCirclePressed(const Pd &pad)
 {
-    return p.pressed6 == 0;
+    return pad.pressed6 == 0;
 }
 
-inline bool IsCrossPressed(const Pd &p)
+inline bool IsCrossPressed(const Pd &pad)
 {
-    return p.pressed9 == 0;
+    return pad.pressed9 == 0;
 }
 
 inline void PlayHudSe(int id, bool isCommon = true)
@@ -618,9 +618,9 @@ void Battle_IncChain(Battle *battle)
 int Battle_GetUnitActionForCmd(Battle *battle, int i, int command, int variant)
 {
     BattleUnit *unit = Battle_UnitAt(battle->units, i);
-    int r = BattleUnit_GetActionForCmd(unit, command, variant);
-    unit->actionAtk = BattleUnit_GetAtkForAction(unit, r);
-    return r;
+    int action = BattleUnit_GetActionForCmd(unit, command, variant);
+    unit->actionAtk = BattleUnit_GetAtkForAction(unit, action);
+    return action;
 }
 
 void Battle_SetCmdRolling(Battle *battle, unsigned char cmdRolling)
@@ -666,11 +666,11 @@ inline bool Any(BattleUnit *unit)
     return n > 0;
 }
 
-inline int Judge(int *c)
+inline int Judge(int *cmds)
 {
-    int r;
-    if (c[0] == 1) {
-        switch (c[1]) {
+    int winner;
+    if (cmds[0] == 1) {
+        switch (cmds[1]) {
         case 1:
             return 2;
         case 3:
@@ -680,8 +680,8 @@ inline int Judge(int *c)
             return 0;
         }
         return 0;
-    } else if (c[0] == 2) {
-        switch (c[1]) {
+    } else if (cmds[0] == 2) {
+        switch (cmds[1]) {
         case 0:
         case 3:
             return 0;
@@ -691,8 +691,8 @@ inline int Judge(int *c)
             return 2;
         }
         return 0;
-    } else if (c[0] == 3) {
-        switch (c[1]) {
+    } else if (cmds[0] == 3) {
+        switch (cmds[1]) {
         case 3:
             return 2;
         case 0:
@@ -703,34 +703,34 @@ inline int Judge(int *c)
         }
         return 0;
     } else {
-        r = -1;
-        if (c[0] == 0) {
-            r = c[1] == 0 ? -1 : 1;
+        winner = -1;
+        if (cmds[0] == 0) {
+            winner = cmds[1] == 0 ? -1 : 1;
         }
     }
-    return r;
+    return winner;
 }
 
-int Battle_JudgeCmds(Battle *battle, int *c)
+int Battle_JudgeCmds(Battle *battle, int *cmds)
 {
     BattleUnit **units = battle->units;
     if (Any(units[0]))
         return 0;
     if (Any(units[1]))
         return 1;
-    if (BattleCmd_IsSkill(c[0]) && BattleCmd_IsSkill(c[1]))
+    if (BattleCmd_IsSkill(cmds[0]) && BattleCmd_IsSkill(cmds[1]))
         return -1;
-    if (BattleCmd_IsSkill(c[0])) {
-        if (c[1] == 0)
+    if (BattleCmd_IsSkill(cmds[0])) {
+        if (cmds[1] == 0)
             return -1;
         return 1;
     }
-    if (BattleCmd_IsSkill(c[1])) {
-        if (c[0] == 0)
+    if (BattleCmd_IsSkill(cmds[1])) {
+        if (cmds[0] == 0)
             return -1;
         return 0;
     }
-    return Judge(c);
+    return Judge(cmds);
 }
 
 inline int At2(int *values, int i)
@@ -741,8 +741,8 @@ inline int At2(int *values, int i)
 void Battle_JudgeNextCmds(Battle *battle)
 {
     int next = battle->actionIdx + 1;
-    BattleUnit *m_u;
-    int c[2];
+    BattleUnit *unit;
+    int nextCmds[2];
     int last = next >= 6;
     if (!(battle->stateFlags & BATTLE_STEP_UNIT_ACTIONS) || last)
         return;
@@ -758,32 +758,32 @@ void Battle_JudgeNextCmds(Battle *battle)
             return;
         if (BattleCmd_IsSkill(battle->side[i].cmd[battle->actionIdx]))
             return;
-        m_u = At(battle->units, i);
-        if (m_u->HasCond(UNIT_COND_ACTION_LANDS) && BattleUnit_IsAtNextCmdFrame(m_u)) {
-            int o = i == 0;
-            if (battle->unitFlags[o] & UNIT_ACTION_GUARDS)
+        unit = At(battle->units, i);
+        if (unit->HasCond(UNIT_COND_ACTION_LANDS) && BattleUnit_IsAtNextCmdFrame(unit)) {
+            int other = i == 0;
+            if (battle->unitFlags[other] & UNIT_ACTION_GUARDS)
                 return;
-            if (!BattleUnit_IsAlive(At(battle->units, o)))
+            if (!BattleUnit_IsAlive(At(battle->units, other)))
                 return;
-            c[i] = battle->side[i].cmd[next];
-            c[o] = battle->side[o].cmd[next];
-            if (BattleCmd_IsSkill(c[i]) || BattleCmd_IsSkill(c[o])) {
+            nextCmds[i] = battle->side[i].cmd[next];
+            nextCmds[other] = battle->side[other].cmd[next];
+            if (BattleCmd_IsSkill(nextCmds[i]) || BattleCmd_IsSkill(nextCmds[other])) {
                 hit = 0;
-                if (Battle_JudgeSkills(battle, c, battle->actionIdx, &hit) != -1 || hit == 1)
+                if (Battle_JudgeSkills(battle, nextCmds, battle->actionIdx, &hit) != -1 || hit == 1)
                     return;
             }
-            bool win = 0;
-            if (!Battle_IsUnitUp(battle, o, next))
-                win = 1;
+            bool wins = 0;
+            if (!Battle_IsUnitUp(battle, other, next))
+                wins = 1;
             else {
-                battle->judgeResult = Battle_JudgeCmds(battle, c);
+                battle->judgeResult = Battle_JudgeCmds(battle, nextCmds);
                 if (i == 0) {
                     if (battle->judgeResult == 0)
-                        win = 1;
+                        wins = 1;
                 } else if (i == 1 && battle->judgeResult == 1)
-                    win = 1;
+                    wins = 1;
             }
-            if (win) {
+            if (wins) {
                 if (i == 0)
                     battle->winFlags |= BATTLE_PLAYER_WINS_NEXT;
                 else

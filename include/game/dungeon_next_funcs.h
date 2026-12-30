@@ -9,7 +9,7 @@ typedef struct DungeonNext DungeonNext;
 extern "C" {
 #endif
 int DungeonNext_Ctor(DungeonNext *dungeonNext);
-void DungeonNext_Dtor(DungeonNext *next, int f);
+void DungeonNext_Dtor(DungeonNext *next, int flags);
 int DungeonNext_Get(void);
 void DungeonNext_Hide(DungeonNext *next);
 unsigned char DungeonNext_IsShown(DungeonNext *next);

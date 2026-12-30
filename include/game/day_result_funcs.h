@@ -13,7 +13,7 @@ void DayResult_DrawTextAtPart(DayResult *dayResult, void *mobArg, int x, int y, 
 void DayResult_Dtor(DayResult *dayResult, int mode);
 void DayResult_Finish(void);
 int DayResult_GetCharaFaces(DayResult *dayResult, int *first, int *second);
-unsigned int DayResult_GetStatColor(DayResult *dayResult, int p1);
+unsigned int DayResult_GetStatColor(DayResult *dayResult, int varId);
 int DayResult_GetState(void);
 void DayResult_LoadAssets(void);
 void DayResult_SetCharaFaces(DayResult *dayResult);

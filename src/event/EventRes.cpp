@@ -82,13 +82,13 @@ EventModel *EventModel_Ctor(EventModel *model, int texBank, int layoutRes, int r
     return model;
 }
 
-void EventModel_Dtor(EventModel *eventModel, int f)
+void EventModel_Dtor(EventModel *eventModel, int flags)
 {
     if (eventModel) {
         eventModel->vtable = EventModel_vtable;
         EventModel_ReleasePak(eventModel);
         Task_Dtor((Task *)eventModel, 0);
-        if (f & 1)
+        if (flags & 1)
             Mem_Free(eventModel);
     }
 }
@@ -286,58 +286,60 @@ void EventRes_RequestPaks(EventRes *eventRes)
 
 void EventRes_ReleasePaks(EventRes *eventRes)
 {
-    char p1[256], p2[256];
-    int i, j, k, m;
+    char path[256], otherPath[256];
+    int i, saved, source, index;
     for (i = 0; i < 15; i++)
         EventRes_ClearName(eventRes, (EventFile *)eventRes->files3[i].name);
-    j = 0;
-    for (k = 0; k < 15; k++) {
-        if (strlen(eventRes->files2[k].name) && j < 15) {
-            EventRes_CopyName(eventRes, (EventFile *)eventRes->files3[j].name, (EventFile *)eventRes->files2[k].name);
-            j++;
+    saved = 0;
+    for (source = 0; source < 15; source++) {
+        if (strlen(eventRes->files2[source].name) && saved < 15) {
+            EventRes_CopyName(
+                eventRes, (EventFile *)eventRes->files3[saved].name, (EventFile *)eventRes->files2[source].name);
+            saved++;
         }
-        if (strlen(eventRes->files[k].name) && j < 15) {
-            EventRes_CopyName(eventRes, (EventFile *)eventRes->files3[j].name, (EventFile *)eventRes->files[k].name);
-            j++;
+        if (strlen(eventRes->files[source].name) && saved < 15) {
+            EventRes_CopyName(
+                eventRes, (EventFile *)eventRes->files3[saved].name, (EventFile *)eventRes->files[source].name);
+            saved++;
         }
-        if (j >= 15)
+        if (saved >= 15)
             break;
     }
-    for (m = 0; m < 15; m++) {
-        if (strlen(eventRes->files2[m].name)) {
-            memset(p1, 0, 0xFF);
-            sprintf(p1, "%s.pak", eventRes->files2[m].name);
-            Pak_ReleaseByName((int)p1);
-            Pak_Release((int)p1);
-            EventRes_ClearName(eventRes, (EventFile *)eventRes->files2[m].name);
+    for (index = 0; index < 15; index++) {
+        if (strlen(eventRes->files2[index].name)) {
+            memset(path, 0, 0xFF);
+            sprintf(path, "%s.pak", eventRes->files2[index].name);
+            Pak_ReleaseByName((int)path);
+            Pak_Release((int)path);
+            EventRes_ClearName(eventRes, (EventFile *)eventRes->files2[index].name);
         }
-        if (strlen(eventRes->files[m].name)) {
-            memset(p2, 0, 0xFF);
-            sprintf(p2, "%s.pak", eventRes->files[m].name);
-            Pak_ReleaseByName((int)p2);
-            Pak_Release((int)p2);
-            EventRes_ClearName(eventRes, (EventFile *)eventRes->files[m].name);
+        if (strlen(eventRes->files[index].name)) {
+            memset(otherPath, 0, 0xFF);
+            sprintf(otherPath, "%s.pak", eventRes->files[index].name);
+            Pak_ReleaseByName((int)otherPath);
+            Pak_Release((int)otherPath);
+            EventRes_ClearName(eventRes, (EventFile *)eventRes->files[index].name);
         }
     }
 }
 
 void EventRes_ReleaseAllPaks(EventRes *eventRes)
 {
-    char p1[256], p2[256];
+    char path[256], otherPath[256];
     int i;
     for (i = 0; i < 15; i++) {
         if (strlen(eventRes->files2[i].name)) {
-            memset(p1, 0, 0xFF);
-            sprintf(p1, "%s.pak", eventRes->files2[i].name);
-            Pak_ReleaseByName((int)p1);
-            Pak_Release((int)p1);
+            memset(path, 0, 0xFF);
+            sprintf(path, "%s.pak", eventRes->files2[i].name);
+            Pak_ReleaseByName((int)path);
+            Pak_Release((int)path);
             EventRes_ClearName(eventRes, (EventFile *)eventRes->files2[i].name);
         }
         if (strlen(eventRes->files[i].name)) {
-            memset(p2, 0, 0xFF);
-            sprintf(p2, "%s.pak", eventRes->files[i].name);
-            Pak_ReleaseByName((int)p2);
-            Pak_Release((int)p2);
+            memset(otherPath, 0, 0xFF);
+            sprintf(otherPath, "%s.pak", eventRes->files[i].name);
+            Pak_ReleaseByName((int)otherPath);
+            Pak_Release((int)otherPath);
             EventRes_ClearName(eventRes, (EventFile *)eventRes->files[i].name);
         }
     }
@@ -345,46 +347,46 @@ void EventRes_ReleaseAllPaks(EventRes *eventRes)
 
 void EventRes_ReleasePakById(EventRes *eventRes, int id)
 {
-    char p1[256], p2[256];
+    char path[256], otherPath[256];
     int i;
     for (i = 0; i < 15; i++) {
         if (strlen(eventRes->files2[i].name)) {
             if (eventRes->files2[i].id != id)
                 continue;
-            memset(p1, 0, 0xFF);
-            sprintf(p1, "%s.pak", eventRes->files2[i].name);
-            Pak_ReleaseByName((int)p1);
-            Pak_Release((int)p1);
+            memset(path, 0, 0xFF);
+            sprintf(path, "%s.pak", eventRes->files2[i].name);
+            Pak_ReleaseByName((int)path);
+            Pak_Release((int)path);
             EventRes_ClearName(eventRes, (EventFile *)eventRes->files2[i].name);
         }
         if (strlen(eventRes->files[i].name)) {
             if (eventRes->files[i].id != id)
                 continue;
-            memset(p2, 0, 0xFF);
-            sprintf(p2, "%s.pak", eventRes->files[i].name);
-            Pak_ReleaseByName((int)p2);
-            Pak_Release((int)p2);
+            memset(otherPath, 0, 0xFF);
+            sprintf(otherPath, "%s.pak", eventRes->files[i].name);
+            Pak_ReleaseByName((int)otherPath);
+            Pak_Release((int)otherPath);
             EventRes_ClearName(eventRes, (EventFile *)eventRes->files[i].name);
         }
     }
 }
 
-void EventRes_ReleaseServantExPak(void *o)
+void EventRes_ReleaseServantExPak(void *eventRes)
 {
-    int v = g_Save.servantId == CHARA_ELIZABETH_PARTNER ? g_Save.chosenServantId : g_Save.servantId;
-    if (v == 0x11)
-        EventRes_ReleasePakById((EventRes *)o, 0x61);
-    else if (v == 0x12)
-        EventRes_ReleasePakById((EventRes *)o, 0x62);
-    else if (v == 0x13)
-        EventRes_ReleasePakById((EventRes *)o, 0x63);
+    int servantId = g_Save.servantId == CHARA_ELIZABETH_PARTNER ? g_Save.chosenServantId : g_Save.servantId;
+    if (servantId == 0x11)
+        EventRes_ReleasePakById((EventRes *)eventRes, 0x61);
+    else if (servantId == 0x12)
+        EventRes_ReleasePakById((EventRes *)eventRes, 0x62);
+    else if (servantId == 0x13)
+        EventRes_ReleasePakById((EventRes *)eventRes, 0x63);
     else
-        EventRes_ReleasePakById((EventRes *)o, 0x64);
+        EventRes_ReleasePakById((EventRes *)eventRes, 0x64);
 }
 
 int EventRes_GetCount(EventRes *eventRes, unsigned int kind)
 {
-    int r = 0;
+    int count = 0;
     switch (kind) {
     case 8:
         return eventRes->pakCount;
@@ -403,10 +405,10 @@ int EventRes_GetCount(EventRes *eventRes, unsigned int kind)
     case 6:
         return eventRes->camBankCount;
     case 7:
-        r = eventRes->actorCount;
+        count = eventRes->actorCount;
         break;
     }
-    return r;
+    return count;
 }
 
 int EventRes_GetMotionStartCount(EventRes *eventRes)
@@ -481,7 +483,7 @@ void EventRes_DisableActors(EventRes *eventRes)
 
 void EventRes_ReplacePak(EventRes *eventRes, const char *name)
 {
-    int i, k, m;
+    int i, slot, index;
     int found = 0;
     for (i = 0; i < 15; i++) {
         if (eventRes->files2[i].id == 0) {
@@ -493,27 +495,28 @@ void EventRes_ReplacePak(EventRes *eventRes, const char *name)
         EventRes_RequestPak(eventRes, name, 0, 0, 0);
         return;
     }
-    for (k = 0; k < 15; k++) {
-        if (eventRes->files2[k].id != -1 && EventRes_IsCharaId(eventRes, eventRes->files2[k].id)) {
-            if (eventRes->files2[k].id)
-                EventRes_ReleaseById(eventRes, eventRes->files2[k].id, 1);
+    for (slot = 0; slot < 15; slot++) {
+        if (eventRes->files2[slot].id != -1 && EventRes_IsCharaId(eventRes, eventRes->files2[slot].id)) {
+            if (eventRes->files2[slot].id)
+                EventRes_ReleaseById(eventRes, eventRes->files2[slot].id, 1);
             else
-                EventRes_ReleaseById(eventRes, eventRes->files2[k].id, 1);
-            EventRes_CopyName(eventRes, (EventFile *)eventRes->files3[k].name, (EventFile *)eventRes->files2[k].name);
-            EventRes_ReleasePakById(eventRes, eventRes->files2[k].id);
+                EventRes_ReleaseById(eventRes, eventRes->files2[slot].id, 1);
+            EventRes_CopyName(
+                eventRes, (EventFile *)eventRes->files3[slot].name, (EventFile *)eventRes->files2[slot].name);
+            EventRes_ReleasePakById(eventRes, eventRes->files2[slot].id);
         }
     }
     EventRes_RequestPak(eventRes, name, 0, 0, 0);
-    for (m = 0; m < 15; m++) {
-        if (eventRes->files3[m].id != -1) {
-            if (EventRes_IsCharaId(eventRes, eventRes->files3[m].id) && eventRes->files3[m].id)
-                EventRes_RequestPak(eventRes, eventRes->files3[m].name + 5, eventRes->files3[m].id, 0, 0);
-            EventRes_ClearName(eventRes, (EventFile *)eventRes->files3[m].name);
+    for (index = 0; index < 15; index++) {
+        if (eventRes->files3[index].id != -1) {
+            if (EventRes_IsCharaId(eventRes, eventRes->files3[index].id) && eventRes->files3[index].id)
+                EventRes_RequestPak(eventRes, eventRes->files3[index].name + 5, eventRes->files3[index].id, 0, 0);
+            EventRes_ClearName(eventRes, (EventFile *)eventRes->files3[index].name);
         }
     }
 }
 
-void EventRes_AddPak(EventRes *eventRes, EventLoadList *list, int b)
+void EventRes_AddPak(EventRes *eventRes, EventLoadList *list, int id)
 {
     int i;
     int pakCount = eventRes->pakCount;
@@ -521,7 +524,7 @@ void EventRes_AddPak(EventRes *eventRes, EventLoadList *list, int b)
         for (i = 0; i < 15; i++) {
             if (eventRes->paks[i].handle == 0) {
                 eventRes->paks[i].handle = (int)list;
-                eventRes->paks[i].id = b;
+                eventRes->paks[i].id = id;
                 eventRes->pakCount = pakCount + 1;
                 break;
             }
@@ -557,26 +560,26 @@ typedef struct Slot {
     char pad1[0xC];
 } Slot;
 
-void EventRes_AddPicture(EventRes *eventRes, char *path, int x)
+void EventRes_AddPicture(EventRes *eventRes, char *path, int id)
 {
     if (eventRes->pictureCount < 10) {
-        int i, j = 0;
-        int id;
+        int i, slot = 0;
+        int bank;
         Spr *sprite;
-        Vec2A v;
+        Vec2A pos;
         for (i = 0; i < 10; i++) {
             if (eventRes->pictures[i].bank < 0)
                 break;
-            j++;
+            slot++;
         }
-        id = eventRes->pictureCount + 1000;
-        eventRes->pictures[j].bank = id;
-        eventRes->pictures[j].id = x;
-        sprite = &(*(Spr *)&((EventRes *)eventRes)->pictures[j].surface);
-        TexBank_Load(path, id, 0);
-        v.x = 0.0f;
-        v.y = 0.0f;
-        sprite->pos = v;
+        bank = eventRes->pictureCount + 1000;
+        eventRes->pictures[slot].bank = bank;
+        eventRes->pictures[slot].id = id;
+        sprite = &(*(Spr *)&((EventRes *)eventRes)->pictures[slot].surface);
+        TexBank_Load(path, bank, 0);
+        pos.x = 0.0f;
+        pos.y = 0.0f;
+        sprite->pos = pos;
         sprite->u.k.c = 0xFFFFFF;
         sprite->u.color = -1;
         sprite->priority = 0;
@@ -616,14 +619,14 @@ struct AddEffectFileView {
     int n;
 };
 
-void EventRes_AddEffectFile(EventRes *eventRes, char *name, int x)
+void EventRes_AddEffectFile(EventRes *eventRes, char *name, int id)
 {
     int i;
     if (((AddEffectFileView *)eventRes)->n < 15) {
         for (i = 0; i < 15; i++) {
             if (((AddEffectFileView *)eventRes)->e[i].data)
                 continue;
-            ((AddEffectFileView *)eventRes)->e[i].id = x;
+            ((AddEffectFileView *)eventRes)->e[i].id = id;
             ((AddEffectFileView *)eventRes)->e[i].data = File_Load(name, 0, 0, -1, 0, 0);
             EffectSystem_AddPack((int)(((AddEffectFileView *)eventRes)->e[i].data), 1, 0);
             ((AddEffectFileView *)eventRes)->n++;
@@ -635,26 +638,26 @@ void EventRes_AddEffectFile(EventRes *eventRes, char *name, int x)
 void EventRes_AddSoundBank(EventRes *eventRes, int id, int tag)
 {
     int i;
-    char *q;
-    int b;
+    char *cursor;
+    int bank;
     if (eventRes->soundBankCount < 20) {
         i = 0;
-        q = (char *)eventRes;
+        cursor = (char *)eventRes;
         do {
             i++;
-            if (((EventRes *)q)->soundBanks[0].handle < 0) {
-                b = SoundBank_FindByName(id);
-                if (b < 0)
+            if (((EventRes *)cursor)->soundBanks[0].handle < 0) {
+                bank = SoundBank_FindByName(id);
+                if (bank < 0)
                     return;
-                if (!Sound_LoadBank(g_Sound, b))
+                if (!Sound_LoadBank(g_Sound, bank))
                     return;
                 i = eventRes->soundBankCount;
-                ((EventRes *)q)->soundBanks[0].handle = b;
-                ((EventRes *)q)->soundBanks[0].id = tag;
+                ((EventRes *)cursor)->soundBanks[0].handle = bank;
+                ((EventRes *)cursor)->soundBanks[0].id = tag;
                 eventRes->soundBankCount = i + 1;
                 break;
             }
-            q += 8;
+            cursor += 8;
         } while (i < 20);
     }
 }
@@ -677,18 +680,18 @@ void EventRes_AddCamBank(EventRes *eventRes, int path, int id)
 
 int EventRes_ClearName(EventRes *eventRes, EventFile *eventFile)
 {
-    int r0 = (int)memset(eventFile, 0, 0x80);
+    int result = (int)memset(eventFile, 0, 0x80);
     eventFile->id = -1;
     eventFile->deferred = 0;
-    return r0;
+    return result;
 }
 
-int EventRes_CopyName(EventRes *eventRes, EventFile *eventFile, EventFile *eventFile2)
+int EventRes_CopyName(EventRes *eventRes, EventFile *dest, EventFile *source)
 {
-    int r0 = (int)memcpy(eventFile, eventFile2, 0x80);
-    eventFile->deferred = eventFile2->deferred;
-    eventFile->id = eventFile2->id;
-    return r0;
+    int result = (int)memcpy(dest, source, 0x80);
+    dest->deferred = source->deferred;
+    dest->id = source->id;
+    return result;
 }
 
 void EventRes_SetName(void *owner, EventFile *entry, const char *name, unsigned char type, int value)
@@ -792,10 +795,10 @@ int EventRes_HasPakId(EventRes *eventRes, int pakId)
     return 0;
 }
 
-int EventRes_GetServantPakGroup(EventRes *eventRes, int x)
+int EventRes_GetServantPakGroup(EventRes *eventRes, int pakId)
 {
-    int r = -1;
-    switch (x) {
+    int group = -1;
+    switch (pakId) {
     case 25:
     case 26:
     case 27:
@@ -816,7 +819,7 @@ int EventRes_GetServantPakGroup(EventRes *eventRes, int x)
     case 72:
     case 73:
     case 74:
-        r = 6;
+        group = 6;
         break;
     case 30:
     case 31:
@@ -838,7 +841,7 @@ int EventRes_GetServantPakGroup(EventRes *eventRes, int x)
     case 77:
     case 78:
     case 79:
-        r = 7;
+        group = 7;
         break;
     case 35:
     case 36:
@@ -860,24 +863,24 @@ int EventRes_GetServantPakGroup(EventRes *eventRes, int x)
     case 82:
     case 83:
     case 84:
-        r = 8;
+        group = 8;
         break;
     }
-    return r;
+    return group;
 }
 
-int EventRes_GetServantPakIndex(void *t, int x)
+int EventRes_GetServantPakIndex(void *unused, int pakId)
 {
-    return (x - 25) % 5;
+    return (pakId - 25) % 5;
 }
 
-int EventRes_RefreshCharaPaks(EventRes *eventRes, int arg)
+int EventRes_RefreshCharaPaks(EventRes *eventRes, int costume)
 {
-    char buf[128];
+    char name[128];
     int found = 0;
     int i;
     for (i = 0; i < 15; i++) {
-        int servantPakGroup, v;
+        int servantPakGroup, pakId;
         if (!strlen(eventRes->files2[i].name))
             continue;
         servantPakGroup = EventRes_GetServantPakGroup(eventRes, eventRes->files2[i].id);
@@ -885,62 +888,62 @@ int EventRes_RefreshCharaPaks(EventRes *eventRes, int arg)
             continue;
         EventRes_ReleaseById(eventRes, eventRes->files2[i].id, 0);
         EventRes_ReleasePakById(eventRes, eventRes->files2[i].id);
-        v = EventRes_GetServantPakId(eventRes, arg, servantPakGroup);
+        pakId = EventRes_GetServantPakId(eventRes, costume, servantPakGroup);
         if (servantPakGroup < 6 || servantPakGroup >= 9)
             continue;
         if (g_Save.chosenServantId == CHARA_SABER)
-            sprintf(buf, "ev_d_ner_%04d_%02d", servantPakGroup, arg);
+            sprintf(name, "ev_d_ner_%04d_%02d", servantPakGroup, costume);
         else if (g_Save.chosenServantId == CHARA_ARCHER)
-            sprintf(buf, "ev_d_emi_%04d_%02d", servantPakGroup, arg);
+            sprintf(name, "ev_d_emi_%04d_%02d", servantPakGroup, costume);
         else if (g_Save.chosenServantId == CHARA_CASTER)
-            sprintf(buf, "ev_d_tam_%04d_%02d", servantPakGroup, arg);
+            sprintf(name, "ev_d_tam_%04d_%02d", servantPakGroup, costume);
         else
-            sprintf(buf, "ev_d_gil_%04d_%02d", servantPakGroup, arg);
-        if (EventRes_HasPakId(eventRes, v))
+            sprintf(name, "ev_d_gil_%04d_%02d", servantPakGroup, costume);
+        if (EventRes_HasPakId(eventRes, pakId))
             continue;
         found = 1;
-        EventRes_RequestPak(eventRes, buf, v, 0, 0);
+        EventRes_RequestPak(eventRes, name, pakId, 0, 0);
     }
     return found;
 }
 
-int EventRes_GetServantPakId(EventRes *unused, int base, int n)
+int EventRes_GetServantPakId(EventRes *unused, int costume, int group)
 {
-    int r = -1;
-    int k = n;
-    if (k >= 6 && k < 9) {
+    int pakId = -1;
+    int pakGroup = group;
+    if (pakGroup >= 6 && pakGroup < 9) {
         int chosenServantId = g_Save.chosenServantId;
         if (chosenServantId == 0x11) {
-            if (n == 6)
-                r = base + 25;
-            else if (n == 7)
-                r = base + 30;
-            else if (n == 8)
-                r = base + 35;
+            if (group == 6)
+                pakId = costume + 25;
+            else if (group == 7)
+                pakId = costume + 30;
+            else if (group == 8)
+                pakId = costume + 35;
         } else if (chosenServantId == 0x12) {
-            if (n == 6)
-                r = base + 40;
-            else if (n == 7)
-                r = base + 45;
-            else if (n == 8)
-                r = base + 50;
+            if (group == 6)
+                pakId = costume + 40;
+            else if (group == 7)
+                pakId = costume + 45;
+            else if (group == 8)
+                pakId = costume + 50;
         } else if (chosenServantId == 0x13) {
-            if (n == 6)
-                r = base + 55;
-            else if (n == 7)
-                r = base + 60;
-            else if (n == 8)
-                r = base + 65;
+            if (group == 6)
+                pakId = costume + 55;
+            else if (group == 7)
+                pakId = costume + 60;
+            else if (group == 8)
+                pakId = costume + 65;
         } else {
-            if (n == 6)
-                r = base + 70;
-            else if (n == 7)
-                r = base + 75;
-            else if (n == 8)
-                r = base + 80;
+            if (group == 6)
+                pakId = costume + 70;
+            else if (group == 7)
+                pakId = costume + 75;
+            else if (group == 8)
+                pakId = costume + 80;
         }
     }
-    return r;
+    return pakId;
 }
 
 void EventRes_AddMotionStart(EventRes *res, int actorId, int slot, int motionId, unsigned char loop)
@@ -970,9 +973,9 @@ static inline void ReleaseAllActors(EventRes *eventRes)
                 Actor *actor = Actor_FindById(eventRes->actors[i].handle);
                 if (actor)
                     Chara_ReleaseResources(actor, 1);
-                void *d = CharaData_Find(eventRes->actors[i].handle);
-                if (d)
-                    CharaData_Free((CharacterData *)d);
+                void *charaData = CharaData_Find(eventRes->actors[i].handle);
+                if (charaData)
+                    CharaData_Free((CharacterData *)charaData);
                 CharaPack_ReleaseByCharaId(eventRes->actors[i].handle);
                 eventRes->actors[i].handle = -1;
             }
@@ -1092,9 +1095,9 @@ static inline void ReleaseActorsById(EventRes *eventRes, int id)
                 Actor *actor = Actor_FindById(eventRes->actors[i].handle);
                 if (actor)
                     Chara_ReleaseResources(actor, 1);
-                void *d = CharaData_Find(eventRes->actors[i].handle);
-                if (d)
-                    CharaData_Free((CharacterData *)d);
+                void *charaData = CharaData_Find(eventRes->actors[i].handle);
+                if (charaData)
+                    CharaData_Free((CharacterData *)charaData);
                 CharaPack_ReleaseByCharaId(eventRes->actors[i].handle);
                 eventRes->actors[i].handle = -1;
                 eventRes->actorCount--;

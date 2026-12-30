@@ -24,13 +24,13 @@ extern char s_interface_cmn_i_con_ski_dat[1];
 bool SkillIcon_Create(void)
 {
     if (!g_SkillIcon) {
-        SkillIcon *r = 0;
-        SkillIcon *p = (SkillIcon *)Mem_New(0xD0);
-        if (p) {
-            SkillIcon_Ctor(p);
-            r = p;
+        SkillIcon *icon = 0;
+        SkillIcon *created = (SkillIcon *)Mem_New(0xD0);
+        if (created) {
+            SkillIcon_Ctor(created);
+            icon = created;
         }
-        g_SkillIcon = r;
+        g_SkillIcon = icon;
         g_SkillIconText.data = 0;
         g_SkillIconText.size = 0;
     }
@@ -137,7 +137,7 @@ void SkillIcon_PlayOut(SkillIcon *icon)
 
 SkillIcon *SkillIcon_Ctor(SkillIcon *icon)
 {
-    float v[4];
+    float offset[4];
     Task_Ctor((Task *)icon, 0);
     icon->vtable = SkillIcon_vtable;
     Layout_Init(&icon->layout);
@@ -148,15 +148,15 @@ SkillIcon *SkillIcon_Ctor(SkillIcon *icon)
     LayoutRes_Load(s_interface_cmn_i_con_ski_dat, 0x22, (int)1);
     Layout_Setup(&icon->layout, 0x22, 0, 0x10, 1, 1);
     Layout_SetFlags(&icon->layout, g_LayoutHidden);
-    v[0] = 0.0f;
-    v[1] = -168.0f;
-    Layout_SetPartOffset(&icon->layout, 0, (const Vec2 *)v);
+    offset[0] = 0.0f;
+    offset[1] = -168.0f;
+    Layout_SetPartOffset(&icon->layout, 0, (const Vec2 *)offset);
     Layout_SetPriority(&icon->layout, 7);
     SkillIcon_SetState(&icon->state, g_SkillIconStateNone, 0);
     return icon;
 }
 
-void SkillIcon_Dtor(SkillIcon *icon, int f)
+void SkillIcon_Dtor(SkillIcon *icon, int flags)
 {
     if (icon) {
         icon->vtable = SkillIcon_vtable;
@@ -165,7 +165,7 @@ void SkillIcon_Dtor(SkillIcon *icon, int f)
         SkillIconState_Dtor(&icon->state, 2);
         Layout_Delete((Layout *)(int)(&icon->layout), 2);
         Task_Dtor((Task *)icon, 0);
-        if (f & 1)
+        if (flags & 1)
             Mem_Free(icon);
     }
 }

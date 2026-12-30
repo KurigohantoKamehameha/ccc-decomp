@@ -193,16 +193,16 @@ void Event_ClearBusy(Event *event)
     event->skip = 0;
 }
 
-void Event_LoadPak(Event *event, int *arg)
+void Event_LoadPak(Event *event, int *name)
 {
     if (event->replaceNextPak != 0) {
-        EventRes_ReplacePak(event->res, (const char *)arg);
+        EventRes_ReplacePak(event->res, (const char *)name);
         event->replaceNextPak = 0;
     } else {
         ActorMgr_DeleteStepEffects();
         EventRes_ReleaseById(event->res, 0, 0);
         EventRes_ReleasePakById(event->res, 0);
-        EventRes_RequestPak(event->res, (const char *)arg, 0, 0, 0);
+        EventRes_RequestPak(event->res, (const char *)name, 0, 0, 0);
     }
     event->state = EVENT_REQUESTED;
 }
@@ -210,8 +210,8 @@ void Event_LoadPak(Event *event, int *arg)
 void Event_RequestOutfitPak(Event *event, int kind)
 {
     int id = -1;
-    int k = kind;
-    if (k >= 6 && k < 9) {
+    int pakKind = kind;
+    if (pakKind >= 6 && pakKind < 9) {
         char name[0x80];
         if (g_Save.playerId == 0) {
             sprintf(name, "ev_d_man_%04d_%02d", kind, g_Save.playerOutfit);
@@ -240,8 +240,8 @@ void Event_RequestOutfitPak(Event *event, int kind)
 void Event_RequestSakuraPak(Event *event, int kind)
 {
     int id = -1;
-    int k = kind;
-    if (k >= 6 && k < 9) {
+    int pakKind = kind;
+    if (pakKind >= 6 && pakKind < 9) {
         char name[0x80];
         sprintf(name, "ev_d_sak_%04d_%02d", kind, Var_Get(VAR_SAKURA_COSTUME));
         if (kind == 6)
@@ -257,119 +257,119 @@ void Event_RequestSakuraPak(Event *event, int kind)
     }
 }
 
-void Event_RequestServantExPak(Event *event, int lvl)
+void Event_RequestServantExPak(Event *event, int costume)
 {
-    char buf[128];
+    char name[128];
     Save *save;
-    int area;
+    int servantId;
     int id;
     int i;
-    memset(buf, 0, 0x80);
+    memset(name, 0, 0x80);
     save = &g_Save;
     if (save->servantId == CHARA_ELIZABETH_PARTNER)
-        area = save->chosenServantId;
+        servantId = save->chosenServantId;
     else
-        area = save->servantId;
-    if (area == 0x11) {
-        sprintf(buf, "chara_pack_ner%d_ex", lvl);
+        servantId = save->servantId;
+    if (servantId == 0x11) {
+        sprintf(name, "chara_pack_ner%d_ex", costume);
         id = 0x61;
-    } else if (area == 0x12) {
-        sprintf(buf, "chara_pack_emi%d_ex", lvl);
+    } else if (servantId == 0x12) {
+        sprintf(name, "chara_pack_emi%d_ex", costume);
         id = 0x62;
-    } else if (area == 0x13) {
-        sprintf(buf, "chara_pack_tam%d_ex", lvl);
+    } else if (servantId == 0x13) {
+        sprintf(name, "chara_pack_tam%d_ex", costume);
         id = 0x63;
     } else {
-        sprintf(buf, "chara_pack_gil%d_ex", lvl);
+        sprintf(name, "chara_pack_gil%d_ex", costume);
         id = 0x64;
     }
-    EventRes_RequestPak(event->res, buf, id, 1, 0);
+    EventRes_RequestPak(event->res, name, id, 1, 0);
     for (i = 0; i < 0x3C; i++) {
-        int k = i + 0x19;
-        if (EventRes_HasPakId(event->res, k) == 0)
+        int pakId = i + 0x19;
+        if (EventRes_HasPakId(event->res, pakId) == 0)
             continue;
-        k = EventRes_GetServantPakGroup(event->res, k);
-        if (k == -1)
+        pakId = EventRes_GetServantPakGroup(event->res, pakId);
+        if (pakId == -1)
             continue;
-        if (lvl != save->chosenServantCostume)
-            Event_RequestCharaPak(event, k, 1, lvl, 0);
+        if (costume != save->chosenServantCostume)
+            Event_RequestCharaPak(event, pakId, 1, costume, 0);
     }
     event->state = EVENT_LOADING;
 }
 
-void Event_RequestPlayerPak(Event *event, int k)
+void Event_RequestPlayerPak(Event *event, int version)
 {
-    if (k == 2) {
+    if (version == 2) {
         int id = -1;
-        char buf[128];
+        char name[128];
         Save *save;
         int playerOutfit;
-        memset(buf, 0, 0x80);
+        memset(name, 0, 0x80);
         save = &g_Save;
         playerOutfit = save->playerOutfit;
         if (save->playerId == 0) {
-            sprintf(buf, "chara_pack_man%d_%d", playerOutfit, k);
+            sprintf(name, "chara_pack_man%d_%d", playerOutfit, version);
             id = playerOutfit + 0x65;
         } else {
             int one = 1;
             if (save->playerId == one) {
-                sprintf(buf, "chara_pack_wma%d_%d", playerOutfit, k);
+                sprintf(name, "chara_pack_wma%d_%d", playerOutfit, version);
                 id = playerOutfit + 0x69;
             }
         }
-        EventRes_RequestPak(event->res, buf, id, 1, 0);
+        EventRes_RequestPak(event->res, name, id, 1, 0);
         event->state = EVENT_LOADING;
     }
 }
 
-void Event_RequestServantPak(Event *event, int k)
+void Event_RequestServantPak(Event *event, int version)
 {
-    if (k == 2) {
-        char buf[128];
-        int area;
-        int n;
+    if (version == 2) {
+        char name[128];
+        int servantId;
+        int costume;
         int id;
         Save *save;
-        memset(buf, 0, 0x80);
+        memset(name, 0, 0x80);
         save = &g_Save;
-        area = save->servantId;
-        if (area == 0x26) {
-            area = save->chosenServantId;
-            n = save->chosenServantCostume;
+        servantId = save->servantId;
+        if (servantId == 0x26) {
+            servantId = save->chosenServantId;
+            costume = save->chosenServantCostume;
         } else {
-            n = save->servantCostume;
+            costume = save->servantCostume;
         }
-        if (area == 0x11) {
-            sprintf(buf, "chara_pack_ner%d_%d", n, k);
+        if (servantId == 0x11) {
+            sprintf(name, "chara_pack_ner%d_%d", costume, version);
             id = 0x6D;
-        } else if (area == 0x12) {
-            sprintf(buf, "chara_pack_emi%d_%d", n, k);
+        } else if (servantId == 0x12) {
+            sprintf(name, "chara_pack_emi%d_%d", costume, version);
             id = 0x6E;
-        } else if (area == 0x13) {
-            sprintf(buf, "chara_pack_tam%d_%d", n, k);
+        } else if (servantId == 0x13) {
+            sprintf(name, "chara_pack_tam%d_%d", costume, version);
             id = 0x6F;
         } else {
-            sprintf(buf, "chara_pack_gil%d_%d", n, k);
+            sprintf(name, "chara_pack_gil%d_%d", costume, version);
             id = 0x70;
         }
-        EventRes_RequestPak(event->res, buf, id, 1, 0);
+        EventRes_RequestPak(event->res, name, id, 1, 0);
         event->state = EVENT_LOADING;
     }
 }
 
 void Event_ReloadServant(Event *event, int kind)
 {
-    int who = kind;
-    int old = g_Save.chosenServantCostume;
+    int costume = kind;
+    int oldCostume = g_Save.chosenServantCostume;
     Actor *actor = Actor_FindByName("servant");
     if (actor) {
         Vec3WA pos, rot;
         int group = actor->group;
-        int k = actor->kind;
+        int actorKind = actor->kind;
         int id = actor->id;
         int linkId = actor->linkId;
         int modelVariant = Actor_GetModelVariant(actor);
-        int index = CharaParam_FindIndex(id);
+        int paramIndex = CharaParam_FindIndex(id);
         int level = Chara_GetLevel(actor);
         Vec3WA *position = Actor_BackupPos(actor);
         if (position)
@@ -377,27 +377,28 @@ void Event_ReloadServant(Event *event, int kind)
         Vec3WA *result = (Vec3WA *)Actor_GetRotation(actor);
         if (result)
             rot = *result;
-        int x = -1;
-        char *w = 0;
+        int role = -1;
+        char *params = 0;
         Chara_ReleaseResources(actor, 1);
-        int r = (int)CharaData_Find(id);
-        if (r)
-            CharaData_Free((CharacterData *)r);
-        if (k == 1) {
-            w = ((char *)&g_Save.servantParam);
-            Var_Set(VAR_SERVANT_COSTUME, who);
-            x = 1;
+        int charaData = (int)CharaData_Find(id);
+        if (charaData)
+            CharaData_Free((CharacterData *)charaData);
+        if (actorKind == 1) {
+            params = ((char *)&g_Save.servantParam);
+            Var_Set(VAR_SERVANT_COSTUME, costume);
+            role = 1;
         }
         CharaPack_ReleaseByCharaId(id);
-        CharaPack_Spawn(group, k, id, x, linkId, index, 1, (int)w, level, 0, who, modelVariant, -1, 0, 0, 1, 1, 1, 1);
+        CharaPack_Spawn(group, actorKind, id, role, linkId, paramIndex, 1, (int)params, level, 0, costume, modelVariant,
+            -1, 0, 0, 1, 1, 1, 1);
         actor = Actor_FindByName("servant");
         if (actor) {
             Actor_SetPosVec(actor, &pos);
             Actor_SetRotationVec(actor, &rot);
-            if (kind != old) {
+            if (kind != oldCostume) {
                 for (int i = 0; i < 60; i++) {
                     int id = i + 25;
-                    if (EventRes_HasPakId(event->res, id) && EventRes_GetServantPakIndex(event->res, id) != who) {
+                    if (EventRes_HasPakId(event->res, id) && EventRes_GetServantPakIndex(event->res, id) != costume) {
                         EventRes_ReleaseById(event->res, id, 0);
                         EventRes_ReleasePakById(event->res, id);
                     }
@@ -406,7 +407,7 @@ void Event_ReloadServant(Event *event, int kind)
             } else {
                 for (int i = 0; i < 60; i++) {
                     int id = i + 25;
-                    if (EventRes_HasPakId(event->res, id) && EventRes_GetServantPakIndex(event->res, id) == who) {
+                    if (EventRes_HasPakId(event->res, id) && EventRes_GetServantPakIndex(event->res, id) == costume) {
                         EventRes_ReleaseById(event->res, id, 0);
                         Event_LoadFilesById(event->res, id);
                     }
@@ -416,17 +417,17 @@ void Event_ReloadServant(Event *event, int kind)
     }
 }
 
-void Event_ReloadServantEx(Event *event, int kind)
+void Event_ReloadServantEx(Event *event, int costume)
 {
     Actor *actor = Actor_FindByName("servant");
     if (actor) {
         Vec3WA pos, rot;
         int group = actor->group;
-        int k = actor->kind;
+        int actorKind = actor->kind;
         int id = actor->id;
         int linkId = actor->linkId;
         int modelVariant = Actor_GetModelVariant(actor);
-        int index = CharaParam_FindIndex(id);
+        int paramIndex = CharaParam_FindIndex(id);
         int level = Chara_GetLevel(actor);
         int assetFlags = actor->assetFlags;
         Vec3WA *position = Actor_BackupPos(actor);
@@ -435,43 +436,43 @@ void Event_ReloadServantEx(Event *event, int kind)
         Vec3WA *result = (Vec3WA *)Actor_GetRotation(actor);
         if (result)
             rot = *result;
-        int x = -1;
-        char *w = 0;
+        int role = -1;
+        char *params = 0;
         Chara_ReleaseResources(actor, 1);
-        int r = (int)CharaData_Find(id);
-        if (r)
-            CharaData_Free((CharacterData *)r);
-        switch (k) {
+        int charaData = (int)CharaData_Find(id);
+        if (charaData)
+            CharaData_Free((CharacterData *)charaData);
+        switch (actorKind) {
         case 1:
-            w = ((char *)&g_Save.servantParam);
-            Var_Set(VAR_SERVANT_COSTUME, kind);
-            x = 1;
+            params = ((char *)&g_Save.servantParam);
+            Var_Set(VAR_SERVANT_COSTUME, costume);
+            role = 1;
         }
         if (BgField_IsCurrentServantName()) {
             Field_ReleaseMapResources();
             Field_ReleaseSubMapPak();
-            Field_RequestSubMapPak(BgField_GetId(), -1, kind);
+            Field_RequestSubMapPak(BgField_GetId(), -1, costume);
         }
         if (assetFlags & 2) {
             EventRes_ReleaseServantExPak(event->res);
             CharaPack_ResetBySecondaryId(id);
-            CharaPack_Spawn(
-                group, k, id, x, linkId, index, 1, (int)w, level, 0, kind, modelVariant, -1, 0, 0, 0, 0, 0, 1);
+            CharaPack_Spawn(group, actorKind, id, role, linkId, paramIndex, 1, (int)params, level, 0, costume,
+                modelVariant, -1, 0, 0, 0, 0, 0, 1);
         } else {
             CharaPack_ReleaseByCharaId(id);
-            CharaPack_Spawn(
-                group, k, id, x, linkId, index, 1, (int)w, level, 0, kind, modelVariant, -1, 0, 0, 0, 0, 0, 0);
+            CharaPack_Spawn(group, actorKind, id, role, linkId, paramIndex, 1, (int)params, level, 0, costume,
+                modelVariant, -1, 0, 0, 0, 0, 0, 0);
         }
-        CharaPack_SetPosition(k, (const CharaPackVector *)&pos);
-        CharaPack_SetRotation(k, (const CharaPackVector *)&rot);
+        CharaPack_SetPosition(actorKind, (const CharaPackVector *)&pos);
+        CharaPack_SetRotation(actorKind, (const CharaPackVector *)&rot);
         for (int i = 0; i < 60; i++) {
             int id = i + 25;
             if (EventRes_HasPakId(event->res, id)) {
                 EventRes_ReleaseById(event->res, id, 0);
                 EventRes_ReleasePakById(event->res, id);
                 int servantPakGroup = EventRes_GetServantPakGroup(event->res, id);
-                if (EventRes_GetServantPakIndex(event->res, id) == kind)
-                    Event_RequestCharaPak(event, servantPakGroup, 0, kind, 0);
+                if (EventRes_GetServantPakIndex(event->res, id) == costume)
+                    Event_RequestCharaPak(event, servantPakGroup, 0, costume, 0);
             }
         }
         event->state = EVENT_LOADING;
@@ -533,24 +534,24 @@ struct Vec3WView : Vec3W {
     }
 };
 
-void Event_PlayCamera(Event *event, int idx)
+void Event_PlayCamera(Event *event, int index)
 {
-    if (EventRes_GetCount(event->res, 6) < idx)
+    if (EventRes_GetCount(event->res, 6) < index)
         return;
-    void *u = (void *)EventRes_GetCamBank(event->res, idx)->handle;
-    if (!u)
+    void *camBank = (void *)EventRes_GetCamBank(event->res, index)->handle;
+    if (!camBank)
         return;
-    int target = (int)CamBank_Find((CamBank *)u, 0);
-    if (target) {
+    int anim = (int)CamBank_Find((CamBank *)camBank, 0);
+    if (anim) {
         float zero = 0;
         Vec3WView pos(zero, zero, zero);
         GameCamera *camera = g_Camera;
-        int flag = 0;
+        int loops = 0;
         GameCamera_SetMode(camera, 12, 0);
-        camera->camAnim = target;
+        camera->camAnim = anim;
         camera->camAnimTime = zero;
         camera->camAnimPaused = 0;
-        camera->camAnimLoop = flag;
+        camera->camAnimLoop = loops;
         camera->moveTarget = pos;
         camera->moveYaw = zero;
         camera->moveScale = 1.0f;
@@ -558,22 +559,22 @@ void Event_PlayCamera(Event *event, int idx)
     }
 }
 
-void Event_PlayCameraAt(Event *event, int idx, Vec3W *pos, float yaw)
+void Event_PlayCameraAt(Event *event, int index, Vec3W *pos, float yaw)
 {
-    if (EventRes_GetCount(event->res, 6) < idx)
+    if (EventRes_GetCount(event->res, 6) < index)
         return;
-    void *u = (void *)EventRes_GetCamBank(event->res, idx)->handle;
-    if (!u)
+    void *camBank = (void *)EventRes_GetCamBank(event->res, index)->handle;
+    if (!camBank)
         return;
-    int target = (int)CamBank_Find((CamBank *)u, 0);
-    if (target) {
+    int anim = (int)CamBank_Find((CamBank *)camBank, 0);
+    if (anim) {
         GameCamera *camera = g_Camera;
-        int flag = 0;
+        int loops = 0;
         GameCamera_SetMode(camera, 12, 0);
-        camera->camAnim = target;
+        camera->camAnim = anim;
         camera->camAnimTime = 0.0f;
         camera->camAnimPaused = 0;
-        camera->camAnimLoop = flag;
+        camera->camAnimLoop = loops;
         camera->moveTarget = *pos;
         camera->moveYaw = yaw;
         camera->moveScale = 1.0f;
@@ -646,9 +647,9 @@ void Event_AddActorRestore(Event *event, int actorId, int level, int who)
     }
 }
 
-void Event_SetKeepActorsVisible(Event *event, unsigned char x)
+void Event_SetKeepActorsVisible(Event *event, unsigned char isVisible)
 {
-    event->keepActorsVisible = x;
+    event->keepActorsVisible = isVisible;
 }
 
 #define NULL 0
@@ -848,9 +849,9 @@ void Event_Dtor(Event *event, int flag)
     }
 }
 
-void Event_Setup(int a)
+void Event_Setup(int id)
 {
-    Event_Open(a);
+    Event_Open(id);
 }
 
 void Event_CloseCurrent(void)
@@ -858,11 +859,11 @@ void Event_CloseCurrent(void)
     Event_Close();
 }
 
-void Event_RefreshCurrentPaks(int a)
+void Event_RefreshCurrentPaks(int costume)
 {
-    void *p = (void *)Event_Get();
-    if (p)
-        Event_RefreshPaks((Event *)p, a);
+    void *event = (void *)Event_Get();
+    if (event)
+        Event_RefreshPaks((Event *)event, costume);
 }
 
 int Event_IsCurrentNotLoading(void)
@@ -873,16 +874,16 @@ int Event_IsCurrentNotLoading(void)
 
 void Event_SetCurrentBusy(void)
 {
-    void *p = (void *)Event_Get();
-    if (p)
-        Event_SetBusy((Event *)p);
+    void *event = (void *)Event_Get();
+    if (event)
+        Event_SetBusy((Event *)event);
 }
 
 void Event_ClearCurrentBusy(void)
 {
-    void *p = (void *)Event_Get();
-    if (p)
-        Event_ClearBusy((Event *)p);
+    void *event = (void *)Event_Get();
+    if (event)
+        Event_ClearBusy((Event *)event);
 }
 
 void Event_LoadFiles(EventRes *eventRes)

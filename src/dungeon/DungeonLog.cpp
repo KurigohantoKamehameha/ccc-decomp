@@ -42,28 +42,28 @@ void DungeonLog_Push(
 
 int DungeonLog_Pop(DungeonHud *dungeonHud)
 {
-    int i;
+    int read;
     if (!dungeonHud->logCount)
         return 0;
-    i = (dungeonHud->logWrite - dungeonHud->logCount) & 31;
-    if (dungeonHud->logTimes[i] == -3 && Event_IsActive())
+    read = (dungeonHud->logWrite - dungeonHud->logCount) & 31;
+    if (dungeonHud->logTimes[read] == -3 && Event_IsActive())
         return 0;
-    if (dungeonHud->logSpeakers[i] == -1) {
-        strcpy(dungeonHud->lines[dungeonHud->lineIndex], dungeonHud->logText[i]);
+    if (dungeonHud->logSpeakers[read] == -1) {
+        strcpy(dungeonHud->lines[dungeonHud->lineIndex], dungeonHud->logText[read]);
         dungeonHud->lineIndex = (dungeonHud->lineIndex + 1) & 1;
         dungeonHud->lineCount++;
         dungeonHud->lineCount = dungeonHud->lineCount < 4 ? dungeonHud->lineCount : 3;
     } else {
         dungeonHud->lineIndex = 0;
         dungeonHud->lineCount = 1;
-        strcpy(dungeonHud->lines[0], dungeonHud->logText[i]);
+        strcpy(dungeonHud->lines[0], dungeonHud->logText[read]);
     }
-    dungeonHud->lineSpeaker = dungeonHud->logSpeakers[i];
-    dungeonHud->lineFace = dungeonHud->logFaces[i];
+    dungeonHud->lineSpeaker = dungeonHud->logSpeakers[read];
+    dungeonHud->lineFace = dungeonHud->logFaces[read];
     DungeonLog_SetCharaFace(dungeonHud, dungeonHud->lineSpeaker, dungeonHud->lineFace);
-    dungeonHud->lineTime = dungeonHud->logTimes[i];
+    dungeonHud->lineTime = dungeonHud->logTimes[read];
     dungeonHud->lineTimer = -1;
-    dungeonHud->lineVoice = Save_SelectByPlayer(dungeonHud->logVoices[i]);
+    dungeonHud->lineVoice = Save_SelectByPlayer(dungeonHud->logVoices[read]);
     dungeonHud->logCount--;
     return 1;
 }
@@ -84,20 +84,20 @@ void DungeonLog_Clear(DungeonHud *dungeonHud)
 void DungeonLog_Draw(DungeonHud *dungeonHud)
 {
     if ((((int)g_GameState.flags) & GAME_FIELD_ACTIVE) && dungeonHud->lineVisible) {
-        int i, n;
+        int i, lineCount;
         MobPart *part;
         Mob_Draw(dungeonHud->logMob->layout, 0.0f, 0.0f, 0);
         part = ((MobPart *)((MobLayout *)((Mob *)dungeonHud->logMob)->layout)->parts);
         part[3].frame = -1;
         part += 3;
-        n = dungeonHud->lineSpeaker != -1 ? 1 : 2;
-        for (i = 0; i < n; i++) {
-            int j = i;
+        lineCount = dungeonHud->lineSpeaker != -1 ? 1 : 2;
+        for (i = 0; i < lineCount; i++) {
+            int line = i;
             if (dungeonHud->lineCount == 3)
-                j = (dungeonHud->lineIndex - i) & 1;
-            if (dungeonHud->lines[j][0]) {
+                line = (dungeonHud->lineIndex - i) & 1;
+            if (dungeonHud->lines[line][0]) {
                 Text_Draw(part->mtx[12], part->mtx[13] + (float)(i * 17) + 8.0f, part->baseScaleX, part->baseScaleY,
-                    0xF, 0x16, dungeonHud->lines[j], 0, part->color.word, part->blend, 0x200000,
+                    0xF, 0x16, dungeonHud->lines[line], 0, part->color.word, part->blend, 0x200000,
                     dungeonHud->logMob->layout->layer, part->priority, 0, 0);
             }
         }
@@ -125,9 +125,9 @@ void DungeonLog_PushCharaMsg(DungeonHud *hud, int id, int unused)
     log->head &= 0x1F;
 }
 
-static inline void PlayVoice(int id, bool k)
+static inline void PlayVoice(int id, bool loops)
 {
-    Sound_PlayVoice(g_Sound, id, 1, k, 0, 0x7F);
+    Sound_PlayVoice(g_Sound, id, 1, loops, 0, 0x7F);
 }
 
 void DungeonLog_Update(DungeonHud *dungeonHud)

@@ -7,28 +7,28 @@ typedef struct Mob Mob;
 #ifdef __cplusplus
 extern "C" {
 #endif
-int DungeonMenu_CanApplyEffect(DungeonMenu *context, int mode, int target);
+int DungeonMenu_CanApplyEffect(DungeonMenu *menu, int effectOp, int target);
 int DungeonMenu_CanUseItem(DungeonMenu *dungeonMenu);
-int DungeonMenu_CanUseSkill(DungeonMenu *dungeonMenu, int id);
+int DungeonMenu_CanUseSkill(DungeonMenu *dungeonMenu, int row);
 void DungeonMenu_Close(DungeonMenu *menu);
 DungeonMenu *DungeonMenu_Ctor(DungeonMenu *menu);
 void DungeonMenu_Draw(DungeonMenu *dungeonMenu);
-void DungeonMenu_DrawHelp(DungeonMenu *shop);
+void DungeonMenu_DrawHelp(DungeonMenu *menu);
 void DungeonMenu_DrawItemList(DungeonMenu *dungeonMenu);
 void DungeonMenu_DrawSkillList(DungeonMenu *dungeonMenu);
-void DungeonMenu_DrawTextAtPart(DungeonMenu *dungeonMenu, Mob *mob, float x, float y, int a, int index, const char *text, int rgb, int align);
-void DungeonMenu_Dtor(DungeonMenu *dungeonMenu, int f);
+void DungeonMenu_DrawTextAtPart(DungeonMenu *dungeonMenu, Mob *mob, float x, float y, int maxChars, int index, const char *text, int rgb, int align);
+void DungeonMenu_Dtor(DungeonMenu *dungeonMenu, int flags);
 int DungeonMenu_IsBlockedByFlag3E(int category, int id);
 int DungeonMenu_IsBlockedByFlag42(int category, int id);
-int DungeonMenu_IsItemBlocked(DungeonMenu *dungeonMenu, int a, int b);
-int DungeonMenu_IsSkillBlocked(DungeonMenu *dungeonMenu, int a);
+int DungeonMenu_IsItemBlocked(DungeonMenu *dungeonMenu, int category, int id);
+int DungeonMenu_IsSkillBlocked(DungeonMenu *dungeonMenu, int skillId);
 void DungeonMenu_Open(void);
-void DungeonMenu_ScrollList(DungeonMenu *screen, int index);
+void DungeonMenu_ScrollList(DungeonMenu *menu, int index);
 void DungeonMenu_SetArea(int area, int f194);
 void DungeonMenu_SetupMob(DungeonMenu *dungeonMenu);
 int DungeonMenu_Show(void);
 void DungeonMenu_Unload(void);
-void DungeonMenu_Update(DungeonMenu *card);
+void DungeonMenu_Update(DungeonMenu *menu);
 void DungeonMenu_UpdateItemList(DungeonMenu *dungeonMenu);
 void DungeonMenu_UpdateOpen(DungeonMenu *dungeonMenu);
 void DungeonMenu_UpdateSkillList(DungeonMenu *dungeonMenu);

@@ -166,13 +166,13 @@ int InfoMatrix_CheckRule(MenuGroupData *data, int id, int selection)
     return 0;
 }
 
-bool InfoMatrix_Open(int a, int b)
+bool InfoMatrix_Open(int mode, int chara)
 {
     if (!g_InfoMatrix) {
         struct InfoMatrixParams *infoMatrixParams = 0;
         struct InfoMatrixParams *created = (struct InfoMatrixParams *)Mem_New(0x6260);
         if (created) {
-            InfoMatrix_Init((InfoMatrix *)created, a, b);
+            InfoMatrix_Init((InfoMatrix *)created, mode, chara);
             infoMatrixParams = created;
         }
         g_InfoMatrix = (InfoMatrix *)infoMatrixParams;
@@ -286,14 +286,14 @@ int InfoMatrix_GetIconState(int id)
         return 0;
     }
 
-    Rules *volatile saved = rules;
-    int key = InfoMatPop_GetIndex(id);
-    int priority = InfoMatrix_CheckRule((MenuGroupData *)saved, 4, key);
-    Rules *next = saved;
-    if (priority) {
+    Rules *volatile savedRules = rules;
+    int index = InfoMatPop_GetIndex(id);
+    int isComplete = InfoMatrix_CheckRule((MenuGroupData *)savedRules, 4, index);
+    Rules *ruleData = savedRules;
+    if (isComplete) {
         return 2;
     }
-    if (InfoMatrix_CheckRule((MenuGroupData *)next, 5, key)) {
+    if (InfoMatrix_CheckRule((MenuGroupData *)ruleData, 5, index)) {
         return 1;
     }
     return 0;
@@ -539,30 +539,30 @@ void InfoMatrix_SelectChara(InfoMatrix *matrix, void *id)
 
 void InfoMatrix_UpdateCharaPanel(InfoMatrix *matrix)
 {
-    int *cur = &matrix->params.chara;
+    int *chara = &matrix->params.chara;
     if (matrix->charaPanelState == 1) {
         Layout_ClearFlags(&matrix->layout, g_LayoutHidden);
         Layout_PlayMotion(&matrix->layout, 2, 0, 0);
         matrix->charaPanelState = 2;
-        bool on = InfoMatrix_GetCharaName(matrix, *cur) != 0;
+        bool isKnown = InfoMatrix_GetCharaName(matrix, *chara) != 0;
         for (unsigned int i = 0; i < 2; i++)
-            Layout_ShowPartNamed(&matrix->layout, g_InfoMatrixPanelParts[i], on);
+            Layout_ShowPartNamed(&matrix->layout, g_InfoMatrixPanelParts[i], isKnown);
     }
     if (Layout_IsMotionStopAt(&matrix->layout, 2) && matrix->charaPanelState == 2) {
         matrix->charaPanelState = 3;
     } else if (matrix->charaPanelState == 3) {
-        InfoMatPop_IndexToId(*cur);
-        if (InfoMatrix_IsCharaKnown(matrix, *cur))
+        InfoMatPop_IndexToId(*chara);
+        if (InfoMatrix_IsCharaKnown(matrix, *chara))
             matrix->charaPanelState = 4;
     } else if (matrix->charaPanelState == 4) {
         InfoMatrix_UpdateLevel(matrix);
         matrix->charaPanelState = 5;
         Layout_PlayMotion(&matrix->layout, 1, 1, 0);
         Layout_ClearFlags(&matrix->layout, g_LayoutHidden);
-        bool on = InfoMatrix_GetCharaName(matrix, *cur) != 0;
+        bool isKnown = InfoMatrix_GetCharaName(matrix, *chara) != 0;
         for (unsigned int i = 0; i < 4; i++)
-            Layout_ShowPartNamed(&matrix->layout, g_InfoMatrixPanelLevelParts[i], on);
-        int id = *cur;
+            Layout_ShowPartNamed(&matrix->layout, g_InfoMatrixPanelLevelParts[i], isKnown);
+        int id = *chara;
         int image = -1;
         InfoMatrix_GetCharaTexture(matrix, id, &image);
         if (!InfoMatrix_IsCharaKnown(matrix, id))
@@ -634,9 +634,9 @@ unsigned int InfoMatrix_IsCharaKnown(InfoMatrix *matrix, unsigned int chara)
     return 0;
 }
 
-int InfoMatrix_GetRulesId(InfoMatrix *infoMatrix, int p1)
+int InfoMatrix_GetRulesId(InfoMatrix *infoMatrix, int id)
 {
-    return p1;
+    return id;
 }
 
 unsigned int InfoMatrix_GetCharaName(InfoMatrix *matrix, int chara)
@@ -665,12 +665,12 @@ unsigned int InfoMatrix_GetCharaName(InfoMatrix *matrix, int chara)
     return name;
 }
 
-int InfoMatrix_GetEntryState(InfoMatrix *matrix, int sub)
+int InfoMatrix_GetEntryState(InfoMatrix *matrix, int entry)
 {
-    if (sub < 0 || sub >= 3)
+    if (entry < 0 || entry >= 3)
         return 0x30;
     InfoMatrixParams *params = &matrix->params;
-    return InfoMatrix_GetIdEntryState(matrix, InfoMatPop_IndexToId(*(int *)params), sub);
+    return InfoMatrix_GetIdEntryState(matrix, InfoMatPop_IndexToId(*(int *)params), entry);
 }
 
 int InfoMatrix_GetCurrentText(InfoMatrix *infoMatrix)
@@ -803,9 +803,9 @@ int InfoMatrix_GetIdEntryState(InfoMatrix *matrix, int id, int sub)
     return 0x30;
 }
 
-void InfoMatrix_LoadAssets(InfoMatrix *menu)
+void InfoMatrix_LoadAssets(InfoMatrix *matrix)
 {
-    switch (menu->state.phase) {
+    switch (matrix->state.phase) {
     case 0: {
         g_InfoMatrixFiles.records.data = 0;
         g_InfoMatrixFiles.records.size = 0;
@@ -822,34 +822,34 @@ void InfoMatrix_LoadAssets(InfoMatrix *menu)
             !ResTable_Add(s_interface_infomatrixex_0003_mob, 0x422) ||
             !ResTable_Add(s_interface_infomatrixex_0004_mob, 0x423) ||
             !TexBank_Load((char *)s_interface_infomatrixex_0000_txb, 0x13D, 0)) {
-            InfoMatrix_SetState(&menu->state, InfoMatrix_Unload_method, 0);
+            InfoMatrix_SetState(&matrix->state, InfoMatrix_Unload_method, 0);
             break;
         }
         if (!LayoutRes_CenterScripts(0x41F) || !LayoutRes_CenterScripts(0x420) || !LayoutRes_CenterScripts(0x421) ||
             !LayoutRes_CenterScripts(0x422)) {
-            InfoMatrix_SetState(&menu->state, InfoMatrix_Unload_method, 0);
+            InfoMatrix_SetState(&matrix->state, InfoMatrix_Unload_method, 0);
             return;
         }
-        InfoMatrix_SetPhase(&menu->state, 1);
+        InfoMatrix_SetPhase(&matrix->state, 1);
         break;
     }
     case 1: {
         if (!FileRef_Load((int)s_interface_infomatrixex_msg_bin, (FileRef *)&g_InfoMatrixFiles.records,
                 (int)&g_InfoMatrixFiles.records.size)) {
-            InfoMatrix_SetState(&menu->state, InfoMatrix_Unload_method, 0);
+            InfoMatrix_SetState(&matrix->state, InfoMatrix_Unload_method, 0);
             break;
         }
-        ScreenState *sequence = &menu->state;
-        FileRef_Set((PopupDialog *)&menu->text, (int)g_InfoMatrixFiles.records.data, g_InfoMatrixFiles.records.size);
+        ScreenState *state = &matrix->state;
+        FileRef_Set((PopupDialog *)&matrix->text, (int)g_InfoMatrixFiles.records.data, g_InfoMatrixFiles.records.size);
         for (int i = 0; i < 8; ++i) {
             g_InfoMatrixFiles.models[i] = File_Load(g_InfoMatrixDataPaths[i], 0, 0, -1, 0, 0);
             g_InfoMatrixFiles.images[i] = File_Load(g_InfoMatrixTextPaths[i], 0, 0, -1, 0, 0);
         }
         for (int i = 0; i < 8; ++i)
-            menu->texts[i] = (InfoMatrixText *)g_InfoMatrixFiles.images[i];
+            matrix->texts[i] = (InfoMatrixText *)g_InfoMatrixFiles.images[i];
         for (unsigned int i = 0; i < 8; ++i)
             TexBank_Load((char *)(g_InfoMatrixTexPaths[i]), i + 0x13E, 0);
-        InfoMatrix_SetState(sequence, InfoMatrix_UpdateOpen_method, 0);
+        InfoMatrix_SetState(state, InfoMatrix_UpdateOpen_method, 0);
         break;
     }
     }
@@ -1055,18 +1055,18 @@ inline void Play(Layout *layout, int m)
     Layout_PlayMotion(layout, m, 1, 0);
 }
 
-void InfoMatrix_PlayPanelMotion(InfoMatrix *matrix, int step)
+void InfoMatrix_PlayPanelMotion(InfoMatrix *matrix, int motion)
 {
-    switch (step) {
+    switch (motion) {
     case 0: {
         Play(&matrix->mainLayout, 0);
         Layout_SetFlags(&matrix->tabLayout, g_LayoutHidden);
         Layout_SetFlags(&matrix->layout, g_LayoutHidden);
         Layout_SetPartNamed(&matrix->mainLayout, s_main_bg, 0x134000B);
         InfoMatrixParams *infoMatrixParams = &matrix->params;
-        int img = -1;
-        InfoMatrix_GetCharaTexture(matrix, infoMatrixParams->chara, &img);
-        InfoMatrixEx_SetCharacterImage(matrix, img);
+        int image = -1;
+        InfoMatrix_GetCharaTexture(matrix, infoMatrixParams->chara, &image);
+        InfoMatrixEx_SetCharacterImage(matrix, image);
         matrix->charaPanelState = 3;
         InfoMatrix_UpdateCharaPanel(matrix);
         break;
@@ -1075,9 +1075,9 @@ void InfoMatrix_PlayPanelMotion(InfoMatrix *matrix, int step)
         Play(&matrix->mainLayout, 3);
         Play(&matrix->tabLayout, 1);
         Layout_SetPartNamed(&matrix->mainLayout, s_main_bg, 0x134000B);
-        int img = -1;
-        InfoMatrix_GetCharaTexture(matrix, 0, &img);
-        InfoMatrixEx_SetCharacterImage(matrix, img);
+        int image = -1;
+        InfoMatrix_GetCharaTexture(matrix, 0, &image);
+        InfoMatrixEx_SetCharacterImage(matrix, image);
         matrix->charaPanelState = 3;
         InfoMatrix_UpdateCharaPanel(matrix);
         break;
@@ -1085,11 +1085,11 @@ void InfoMatrix_PlayPanelMotion(InfoMatrix *matrix, int step)
     case 2: {
         InfoMatrixParams *infoMatrixParams = &matrix->params;
         int id = infoMatrixParams->chara;
-        int img = -1;
-        InfoMatrix_GetCharaTexture(matrix, id, &img);
+        int image = -1;
+        InfoMatrix_GetCharaTexture(matrix, id, &image);
         if (!InfoMatrix_IsCharaKnown(matrix, id))
-            img = -1;
-        InfoMatrixEx_SetCharacterImage(matrix, img);
+            image = -1;
+        InfoMatrixEx_SetCharacterImage(matrix, image);
         if (matrix->openedFromGame == 0) {
             Play(&matrix->mainLayout, 2);
             Play(&matrix->layout, 2);

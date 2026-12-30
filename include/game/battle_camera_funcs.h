@@ -6,7 +6,7 @@ typedef struct BattleUnit BattleUnit;
 #ifdef __cplusplus
 extern "C" {
 #endif
-int BattleCamera_GetMoveRow(BattleUnit *battleUnit, BattleUnit *battleUnit2);
+int BattleCamera_GetMoveRow(BattleUnit *attacker, BattleUnit *target);
 #ifdef __cplusplus
 }
 #endif

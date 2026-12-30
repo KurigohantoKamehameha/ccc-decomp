@@ -67,9 +67,9 @@ int LayoutScript_GetPartPriority(int script, int part)
     return result;
 }
 
-void LayoutScript_SetPartPriorityNamed(Layout *script, int name, int c)
+void LayoutScript_SetPartPriorityNamed(Layout *script, int name, int priority)
 {
-    LayoutScript_SetPartPriority((int)script, LayoutScript_FindPart((Script *)script, (const char *)name), c);
+    LayoutScript_SetPartPriority((int)script, LayoutScript_FindPart((Script *)script, (const char *)name), priority);
 }
 
 void LayoutScript_SetPartPriority(int script, int part, int priority)

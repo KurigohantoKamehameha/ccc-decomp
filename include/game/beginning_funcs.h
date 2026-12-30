@@ -8,9 +8,9 @@ extern "C" {
 #endif
 Beginning *Beginning_Ctor(Beginning *beginning);
 void Beginning_Draw(Beginning *s);
-void Beginning_Dtor(Beginning *t, int f);
-int Beginning_GetRemainingCount(Beginning *self, int i);
-int Beginning_GetRoundImage(Beginning *self, int i);
+void Beginning_Dtor(Beginning *t, int flags);
+int Beginning_GetRemainingCount(Beginning *self, int round);
+int Beginning_GetRoundImage(Beginning *self, int round);
 int Beginning_IsOpen(void);
 void Beginning_LoadAssets(Beginning *o);
 void Beginning_Open(void);

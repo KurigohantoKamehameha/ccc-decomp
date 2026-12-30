@@ -127,20 +127,20 @@ int CharaData_GetMotionPak(CharacterData *data, int i, int *out, int name, bool 
     return r;
 }
 
-int CharaData_GetUvAnimPak(CharacterData *data, int *out, int name, unsigned char flag)
+int CharaData_GetUvAnimPak(CharacterData *data, int *out, int name, unsigned char forceNew)
 {
-    int r = 1;
-    if (data && !flag && data->uvAnimPak) {
+    int found = 1;
+    if (data && !forceNew && data->uvAnimPak) {
         *out = (int)UvAnimPak_AddRef((UvAnimPak *)data->uvAnimPak);
-        return r;
+        return found;
     }
     *out = (int)UvAnimPak_Load((const char *)name, 0);
-    return r;
+    return found;
 }
 
-void CharaData_ReleaseModel(CharacterData *characterData, int a)
+void CharaData_ReleaseModel(CharacterData *characterData, int model)
 {
-    Model_Unload((Model *)a);
+    Model_Unload((Model *)model);
 }
 
 void CharaData_ReleaseMotionPak(CharacterData *data, MotionPak *pak, int unused)
@@ -148,9 +148,9 @@ void CharaData_ReleaseMotionPak(CharacterData *data, MotionPak *pak, int unused)
     MotionPak_Release(pak);
 }
 
-void CharaData_ReleaseUvAnimPak(CharacterData *characterData, int a)
+void CharaData_ReleaseUvAnimPak(CharacterData *characterData, int pak)
 {
-    UvAnimPak_Release((UvAnimPak *)a);
+    UvAnimPak_Release((UvAnimPak *)pak);
 }
 
 void CharaData_FreeAll(void)

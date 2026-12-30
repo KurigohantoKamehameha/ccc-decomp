@@ -64,7 +64,7 @@ CharaPackInfo *CharaPackEntry_Ctor(CharaPackInfo *info)
     return info;
 }
 
-void CharaPackEntry_Dtor(CharaPackInfo *info, int p1)
+void CharaPackEntry_Dtor(CharaPackInfo *info, int flags)
 {
     if (info == 0) {
         return;
@@ -72,7 +72,7 @@ void CharaPackEntry_Dtor(CharaPackInfo *info, int p1)
     info->ready = 0;
     info->positionDirty = 0;
     info->rotationDirty = 0;
-    if ((p1 & 1) == 0) {
+    if ((flags & 1) == 0) {
         return;
     }
     Mem_Free(info);
@@ -255,22 +255,22 @@ void CharaPackEntry_SetupServant(CharaPackInfo *info)
             else if (info->role == 3)
                 actor = Actor_FindByKind(ACTOR_KIND_RIVAL_MASTER);
             if (actor) {
-                Vec3WA p;
+                Vec3WA position;
                 float yaw = Actor_GetYaw(actor);
                 if (info->role == 1 && (g_GameState.flags & GAME_RESUME_POSITION) && g_HasResumePoint) {
-                    p.x = g_ResumePosX;
-                    p.y = g_PartnerResumeY;
-                    p.z = g_ResumePosZ;
+                    position.x = g_ResumePosX;
+                    position.y = g_PartnerResumeY;
+                    position.z = g_ResumePosZ;
                     g_HasResumePoint = 0;
                     g_GameState.flags &= ~GAME_RESUME_POSITION;
                 } else {
-                    Actor_GetPos(actor, &p);
-                    p.x -= sinf(yaw) * 1.5f;
-                    p.z -= cosf(yaw) * 1.5f;
+                    Actor_GetPos(actor, &position);
+                    position.x -= sinf(yaw) * 1.5f;
+                    position.z -= cosf(yaw) * 1.5f;
                 }
                 info->obj->leader = actor;
                 actor->partner = info->obj;
-                Actor_SetPosVec(info->obj, &p);
+                Actor_SetPosVec(info->obj, &position);
                 Actor_SetRotY(info->obj, yaw);
                 info->obj->flags |= ACTOR_IS_PARTNER;
                 info->obj->footprintDelay = 4;

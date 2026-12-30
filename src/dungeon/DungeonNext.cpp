@@ -94,7 +94,7 @@ int DungeonNext_Ctor(DungeonNext *dungeonNext)
     return (int)dungeonNext;
 }
 
-void DungeonNext_Dtor(DungeonNext *next, int f)
+void DungeonNext_Dtor(DungeonNext *next, int flags)
 {
     if (next) {
         next->vtable = DungeonNext_vtable;
@@ -105,7 +105,7 @@ void DungeonNext_Dtor(DungeonNext *next, int f)
         FileBuf_Dtor((int)&next->text, 2);
         Layout_Delete(&next->layout, 2);
         Task_Dtor((Task *)next, 0);
-        if (f & 1)
+        if (flags & 1)
             Mem_Free(next);
     }
 }

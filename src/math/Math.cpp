@@ -6,9 +6,9 @@ void Math_Lerp(float *out, float from, float to, float t)
         *out = from + t * (to - from);
 }
 
-float Math_DegToRad(float x0)
+float Math_DegToRad(float degrees)
 {
-    return ((x0 * 3.1415927410125732f) / 180.0f);
+    return ((degrees * 3.1415927410125732f) / 180.0f);
 }
 
 float Math_CatmullRom(float before, float from, float toValue, float after, float t)

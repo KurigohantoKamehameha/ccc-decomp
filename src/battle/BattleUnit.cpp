@@ -80,25 +80,25 @@ extern const char s_chr_s_0004_mob[1], s_chr_s_0004_1d_mob[1], s_effect_battle_e
 extern char s_e_shi_M[1], s_e_shi_M_IES_CULL_NONE[1];
 }
 
-void *BattleUnit_GetMasterOrServant(BattleUnit *unit, int i)
+void *BattleUnit_GetMasterOrServant(BattleUnit *unit, int wantsServant)
 {
     int actor = (int)unit->actor;
-    void *r = 0;
-    switch (i) {
+    void *result = 0;
+    switch (wantsServant) {
     case 0:
         if (!Chara_GetKind((Actor *)actor))
-            r = unit;
+            result = unit;
         else
-            r = unit->master;
+            result = unit->master;
         break;
     case 1:
         if (!Chara_GetKind((Actor *)actor))
-            r = unit->servant;
+            result = unit->servant;
         else
-            r = unit;
+            result = unit;
         break;
     }
-    return r;
+    return result;
 }
 
 void BattleUnit_DrawShadow(Actor *actor)
@@ -117,39 +117,39 @@ int BattleUnit_HasShadow(int state, int hidden)
 
 int BattleUnit_UpdateHouguLoad(BattleUnit *unit)
 {
-    char buf[0x100];
+    char path[0x100];
     if (unit->active)
         return Sound_GetAt3State(1) != 1;
     if (!Pak_PendingCount()) {
         BattleEffect_LoadHouguFields();
-        int n = -1;
+        int variant = -1;
         if (unit->actor)
-            n = Actor_GetVariant(unit->actor);
-        int id = unit->GetKind();
+            variant = Actor_GetVariant(unit->actor);
+        int charaId = unit->GetKind();
         if (unit->kind == CHARA_CASTER_3) {
-            id = 0x13;
-            n = 1;
+            charaId = 0x13;
+            variant = 1;
         } else if (unit->kind == CHARA_ARCHER_3) {
-            id = 0x12;
-            n = 1;
+            charaId = 0x12;
+            variant = 1;
         }
-        if (n < 0)
-            sprintf(buf, s_chr_s_0004_mob, Chara_GetName(id));
+        if (variant < 0)
+            sprintf(path, s_chr_s_0004_mob, Chara_GetName(charaId));
         else
-            sprintf(buf, s_chr_s_0004_1d_mob, Chara_GetName(id), n);
-        int h = (int)MotionPak_Load(buf, 0);
-        MotionSet_SetPak(unit->actor->motionSet, 3, h);
-        sprintf(buf, s_effect_battle_eb_sp_s_efp, Chara_GetName(id));
-        void *p = (void *)(unit->houguPack = (int)ObjFile_FindDataByName(buf, 0, 0));
-        if (p)
-            EffectSystem_AddPack((int)p, 0, 0);
+            sprintf(path, s_chr_s_0004_1d_mob, Chara_GetName(charaId), variant);
+        int motionPak = (int)MotionPak_Load(path, 0);
+        MotionSet_SetPak(unit->actor->motionSet, 3, motionPak);
+        sprintf(path, s_effect_battle_eb_sp_s_efp, Chara_GetName(charaId));
+        void *effectPack = (void *)(unit->houguPack = (int)ObjFile_FindDataByName(path, 0, 0));
+        if (effectPack)
+            EffectSystem_AddPack((int)effectPack, 0, 0);
         if (unit->kind == CHARA_ARCHER || unit->kind == CHARA_ARCHER_3) {
-            sprintf(buf, s_battle_interface_s_hougu_dat, Chara_GetName(id));
-            LayoutRes_Load(buf, 0x7D9, (int)1);
-            sprintf(buf, s_battle_interface_s_hougu_mob, Chara_GetName(id));
-            ResTable_Add(buf, 0x7D1);
-            sprintf(buf, s_battle_interface_s_0001_txb, Chara_GetName(id));
-            TexBank_Load(buf, 0x1F7, 0);
+            sprintf(path, s_battle_interface_s_hougu_dat, Chara_GetName(charaId));
+            LayoutRes_Load(path, 0x7D9, (int)1);
+            sprintf(path, s_battle_interface_s_hougu_mob, Chara_GetName(charaId));
+            ResTable_Add(path, 0x7D1);
+            sprintf(path, s_battle_interface_s_0001_txb, Chara_GetName(charaId));
+            TexBank_Load(path, 0x1F7, 0);
             Layout_Setup((Layout *)(unit->layout), 0x7D9, 0x7D1, 0x1F7, 1, 1);
         }
         int houguMotion = CharaId_GetHouguMotion(unit->kind);
@@ -274,23 +274,23 @@ inline Data::Data()
     BattleProp_Ctor((BattleProp *)this);
 }
 
-int BattleUnit_LoadProp(BattleUnit *state, int first, int second, float speed)
+int BattleUnit_LoadProp(BattleUnit *unit, int modelFile, int motionFile, float scale)
 {
-    if (!(first | second)) {
+    if (!(modelFile | motionFile)) {
         return 0;
     }
 
-    Data *data = new Data;
-    state->prop = (int)data;
-    if (!data) {
+    Data *prop = new Data;
+    unit->prop = (int)prop;
+    if (!prop) {
         return 0;
     }
-    if (!BattleProp_LoadModel((BattleProp *)data, first, speed)) {
-        BattleUnit_DeleteProp(state);
+    if (!BattleProp_LoadModel((BattleProp *)prop, modelFile, scale)) {
+        BattleUnit_DeleteProp(unit);
         return 0;
     }
-    if (second && !BattleProp_LoadMotions((BattleProp *)(state->prop), (const char *)second)) {
-        BattleUnit_DeleteProp(state);
+    if (motionFile && !BattleProp_LoadMotions((BattleProp *)(unit->prop), (const char *)motionFile)) {
+        BattleUnit_DeleteProp(unit);
         return 0;
     }
     return 1;
@@ -333,8 +333,8 @@ void BattleUnit_StartFadeOnDeath(BattleUnit *unit, unsigned char fadesIn, int fr
     if (fadesIn)
         unit->fadeFlags |= UNIT_FADES_IN;
     else {
-        int out = UNIT_FADES_OUT;
-        unit->fadeFlags |= out;
+        int fadesOut = UNIT_FADES_OUT;
+        unit->fadeFlags |= fadesOut;
     }
     int flags = unit->fadeFlags;
     unit->fadeFlags = flags;
@@ -413,12 +413,12 @@ int BattleUnit_IsMotionDone(BattleUnit *unit)
     return done;
 }
 
-void BattleUnit_StartAction(BattleUnit *unit, int act)
+void BattleUnit_StartAction(BattleUnit *unit, int action)
 {
-    if (act == -1 || act == 0x29)
+    if (action == -1 || action == 0x29)
         return;
-    unit->actionAtk = BattleUnit_GetAtkForAction(unit, act);
-    Script_PrepareSub(unit->script, ((const int *)unit->actions)[act]);
+    unit->actionAtk = BattleUnit_GetAtkForAction(unit, action);
+    Script_PrepareSub(unit->script, ((const int *)unit->actions)[action]);
     Script_StopSub(unit->script, 0);
     unit->skill = -1;
     unit->pending = 0;
@@ -442,9 +442,9 @@ void BattleUnit_StartSkill(BattleUnit *unit, int id, SkillParams params)
                 return;
         }
     }
-    int effect = SkillData_Get28(id);
-    if (effect != -1)
-        BattleUnit_PlayVoice(unit, effect, 0);
+    int voice = SkillData_Get28(id);
+    if (voice != -1)
+        BattleUnit_PlayVoice(unit, voice, 0);
 }
 
 int BattleUnit_RunSkillScript(BattleUnit *unit, int skill)
@@ -479,79 +479,79 @@ struct IsStateDoneCamera {
     }
 };
 
-inline int Busy1(char *a)
+inline int IsActorMotionDone(char *actor)
 {
-    return Model_IsMotionDone((Model *)(a + 0x3F0));
+    return Model_IsMotionDone((Model *)(actor + 0x3F0));
 }
 
-inline int Busy(BattleUnit *unit)
+inline int IsMotionDone(BattleUnit *unit)
 {
-    return Busy1(((char *)unit->actor));
+    return IsActorMotionDone(((char *)unit->actor));
 }
 
 int BattleUnit_IsStateDone(BattleUnit *unit)
 {
-    int r = 1;
+    int done = 1;
     switch (unit->state) {
     case 1:
         if (CharaId_HasAdvanceCam(unit->kind)) {
-            int a = Busy(unit);
-            int d = ((IsStateDoneCamera *)g_Camera)->Done();
-            r = (a != 0) & (d != 0);
+            int motionDone = IsMotionDone(unit);
+            int cameraDone = ((IsStateDoneCamera *)g_Camera)->Done();
+            done = (motionDone != 0) & (cameraDone != 0);
         } else if (BattleUnit_IsMoveDone(unit))
-            r = 0;
+            done = 0;
         break;
     case 2:
         if (CharaId_HasReturnCam(unit->kind)) {
-            int a = Busy(unit);
-            int d = ((IsStateDoneCamera *)g_Camera)->Done();
-            r = (a != 0) & (d != 0);
+            int motionDone = IsMotionDone(unit);
+            int cameraDone = ((IsStateDoneCamera *)g_Camera)->Done();
+            done = (motionDone != 0) & (cameraDone != 0);
         } else if (BattleUnit_IsMoveDone(unit))
-            r = 0;
-        if (r) {
+            done = 0;
+        if (done) {
             BattleUnit_SetState(unit, 3, 0);
-            r = 0;
+            done = 0;
         }
         break;
     default:
         if (unit->motionId == 0x76C) {
-            if (Busy(unit)) {
+            if (IsMotionDone(unit)) {
                 if (Battle_TestFlags(4)) {
                     BattleUnit_PlayMotion(unit, 0x4CE, 0);
-                    r = 0;
+                    done = 0;
                 } else if (Battle_TestFlags(0x80)) {
                     BattleUnit_PlayMotion(unit, 0x4CF, 0);
-                    r = 0;
+                    done = 0;
                 }
             } else
-                r = 0;
+                done = 0;
         } else
-            r = Busy(unit);
+            done = IsMotionDone(unit);
         break;
     }
-    return r;
+    return done;
 }
 
 int BattleUnit_IsDead(BattleUnit *unit)
 {
-    int ret = 0;
-    int r0 = Chara_GetHp(unit->actor);
-    if (!(r0 > 0)) {
+    int isDead = 0;
+    int hp = Chara_GetHp(unit->actor);
+    if (!(hp > 0)) {
         if (!(unit->downed != 0)) {
-            ret = 1;
+            isDead = 1;
         }
     }
-    return ret;
+    return isDead;
 }
 
 void BattleUnit_RefreshIdle(BattleUnit *unit)
 {
-    int r = 0;
+    int changed = 0;
     if (unit->motionId == 1001 && BattleUnit_IsHealthy(unit) == 0)
-        r = 1;
+        changed = 1;
     else if (unit->motionId == 1002 && BattleUnit_IsHealthy(unit) != 0)
-        r = 1;
-    if (r)
+        changed = 1;
+    if (changed)
         BattleUnit_StartAction(unit, 0);
 }
 
@@ -862,64 +862,64 @@ void BattleUnit_GetBonePos(BattleUnit *unit, Vec3 *out, int kind, void *offset)
     out->z = z;
 }
 
-void BattleUnit_ClearEvents(BattleUnit *action, int unused)
+void BattleUnit_ClearEvents(BattleUnit *unit, int unused)
 {
-    BattleUnit_ReleaseHougu(action);
-    List_ClearNoFail_0899EFF8((ListHead *)&action->pendingEntries);
-    List_ClearNoFail_0899FA78((ListHead *)&action->messages);
-    List_ClearNoFail_0899F058((ListHead *)&action->shotEvents);
-    List_ClearNoFail_0899F0B8((ListHead *)&action->shakeEvents);
-    List_ClearNoFail_0899F118((ListHead *)&action->showEvents);
-    List_ClearNoFail_0899F178((ListHead *)&action->freezeEvents);
-    List_ClearNoFail_0899F1D8((ListHead *)&action->slowEvents);
-    List_ClearNoFail_0899F238((ListHead *)&action->effectEvents);
-    List_ClearNoFail_0899F298((ListHead *)&action->rollEvents);
-    List_ClearNoFail_0899F2F8((ListHead *)&action->fovEvents);
-    List_ClearNoFail_0899F358((ListHead *)&action->nearEvents);
-    List_ClearNoFail_0899F3B8((ListHead *)&action->farEvents);
-    List_ClearNoFail_0899F418((ListHead *)&action->handEvents);
-    List_ClearNoFail_0899F478((ListHead *)&action->weaponEvents);
-    List_ClearNoFail_0899F4D8((ListHead *)&action->faceEvents);
-    List_ClearNoFail_0899F538((ListHead *)&action->blinkEvents);
-    List_ClearNoFail_0899F598((ListHead *)&action->damageNumberEvents);
-    List_ClearNoFail_0899F5F8((ListHead *)&action->fieldEvents);
-    List_ClearNoFail_0899F658((ListHead *)&action->screenFadeEvents);
-    List_ClearNoFail_0899F6B8((ListHead *)&action->holdEvents);
-    List_ClearNoFail_0899F718((ListHead *)&action->fieldFadeEvents);
-    List_ClearNoFail_0899F778((ListHead *)&action->fadeEvents);
-    List_ClearNoFail_0899F7D8((ListHead *)&action->actionVoiceEvents);
-    List_ClearNoFail_0899F838((ListHead *)&action->moveEvents);
-    List_ClearNoFail_0899F898((ListHead *)&action->zoomEvents);
-    List_ClearNoFail_0899F8F8((ListHead *)&action->shiftEvents);
-    List_ClearNoFail_0899F958((ListHead *)&action->bloomEvents);
-    List_ClearNoFail_0899F9B8((ListHead *)&action->textEvents);
-    List_ClearNoFail_0899FA18((ListHead *)&action->propShowEvents);
-    BattleUnit_DeleteAllEffects(action);
+    BattleUnit_ReleaseHougu(unit);
+    List_ClearNoFail_0899EFF8((ListHead *)&unit->pendingEntries);
+    List_ClearNoFail_0899FA78((ListHead *)&unit->messages);
+    List_ClearNoFail_0899F058((ListHead *)&unit->shotEvents);
+    List_ClearNoFail_0899F0B8((ListHead *)&unit->shakeEvents);
+    List_ClearNoFail_0899F118((ListHead *)&unit->showEvents);
+    List_ClearNoFail_0899F178((ListHead *)&unit->freezeEvents);
+    List_ClearNoFail_0899F1D8((ListHead *)&unit->slowEvents);
+    List_ClearNoFail_0899F238((ListHead *)&unit->effectEvents);
+    List_ClearNoFail_0899F298((ListHead *)&unit->rollEvents);
+    List_ClearNoFail_0899F2F8((ListHead *)&unit->fovEvents);
+    List_ClearNoFail_0899F358((ListHead *)&unit->nearEvents);
+    List_ClearNoFail_0899F3B8((ListHead *)&unit->farEvents);
+    List_ClearNoFail_0899F418((ListHead *)&unit->handEvents);
+    List_ClearNoFail_0899F478((ListHead *)&unit->weaponEvents);
+    List_ClearNoFail_0899F4D8((ListHead *)&unit->faceEvents);
+    List_ClearNoFail_0899F538((ListHead *)&unit->blinkEvents);
+    List_ClearNoFail_0899F598((ListHead *)&unit->damageNumberEvents);
+    List_ClearNoFail_0899F5F8((ListHead *)&unit->fieldEvents);
+    List_ClearNoFail_0899F658((ListHead *)&unit->screenFadeEvents);
+    List_ClearNoFail_0899F6B8((ListHead *)&unit->holdEvents);
+    List_ClearNoFail_0899F718((ListHead *)&unit->fieldFadeEvents);
+    List_ClearNoFail_0899F778((ListHead *)&unit->fadeEvents);
+    List_ClearNoFail_0899F7D8((ListHead *)&unit->actionVoiceEvents);
+    List_ClearNoFail_0899F838((ListHead *)&unit->moveEvents);
+    List_ClearNoFail_0899F898((ListHead *)&unit->zoomEvents);
+    List_ClearNoFail_0899F8F8((ListHead *)&unit->shiftEvents);
+    List_ClearNoFail_0899F958((ListHead *)&unit->bloomEvents);
+    List_ClearNoFail_0899F9B8((ListHead *)&unit->textEvents);
+    List_ClearNoFail_0899FA18((ListHead *)&unit->propShowEvents);
+    BattleUnit_DeleteAllEffects(unit);
     GameCamera_HaltShake(g_Camera);
-    BattleUnit_Show(action, 1, 0, 0);
-    BattleUnit_Show(action, 1, 1, 0);
+    BattleUnit_Show(unit, 1, 0, 0);
+    BattleUnit_Show(unit, 1, 1, 0);
 
     Battle *battle = Battle_Get();
     if (battle) {
         battle->timeFlags &= ~BATTLE_TIME_FROZEN;
     }
-    BattleUnit_ResetWeapons(action, 1);
+    BattleUnit_ResetWeapons(unit, 1);
     if (BattleEffect_GetFieldSlot() == 3) {
-        BattleUnit_ChangeField(action, -1, 0);
+        BattleUnit_ChangeField(unit, -1, 0);
     }
 
     g_BattleFadeEffect->time = g_BattleFadeEffect->length = -1;
 
-    BattleUnit_Hold(action, 0, 0, 0);
-    BattleUnit_Hold(action, 0, 1, 0);
-    BattleUnit_StartFieldFade(action, 1, 0, 0);
-    Model *display = &action->actor->model;
-    action->fadeFlags = 0;
-    display->alpha = 0xFF;
-    display->flags |= MODEL_ALPHA_SET;
-    BattleUnit_MoveTo(action, 1, 0, 0, 0.0f, 0.0f, 0.0f);
-    BattleUnit_StartAction(action, 0);
-    Script_Update((Script *)action->script, 1);
+    BattleUnit_Hold(unit, 0, 0, 0);
+    BattleUnit_Hold(unit, 0, 1, 0);
+    BattleUnit_StartFieldFade(unit, 1, 0, 0);
+    Model *model = &unit->actor->model;
+    unit->fadeFlags = 0;
+    model->alpha = 0xFF;
+    model->flags |= MODEL_ALPHA_SET;
+    BattleUnit_MoveTo(unit, 1, 0, 0, 0.0f, 0.0f, 0.0f);
+    BattleUnit_StartAction(unit, 0);
+    Script_Update((Script *)unit->script, 1);
 }
 
 int BattleUnit_IsGroup65Or74Or7E(BattleUnit *battleUnit)
@@ -995,14 +995,14 @@ void BattleUnit_ApplyFieldTint(BattleUnit *unit)
 
 void BattleUnit_Reset(BattleUnit *unit, int side)
 {
-    Vec3WA z;
+    Vec3WA zero;
     unit->side = side;
     unit->kind = -1;
     unit->role = 0;
     unit->baseId = 0x22;
-    z.x = z.y = z.z = 0.0f;
-    unit->position = z;
-    unit->rotation = z;
+    zero.x = zero.y = zero.z = 0.0f;
+    unit->position = zero;
+    unit->rotation = zero;
     unit->state = unit->lastState = -1;
     unit->frame = 0;
     unit->moveStart = unit->moveTarget = unit->position;
@@ -1010,7 +1010,7 @@ void BattleUnit_Reset(BattleUnit *unit, int side)
     unit->moveLength = 0;
     unit->turnTarget = 0;
     unit->turnMode = 0;
-    unit->turnPoint = z;
+    unit->turnPoint = zero;
     unit->turnStep = 0.0f;
     unit->foeIndex = -1;
     List_ClearNoFail_0899EFF8((ListHead *)&unit->pendingEntries);
@@ -1023,7 +1023,7 @@ void BattleUnit_Reset(BattleUnit *unit, int side)
     unit->totalDamage = unit->fadeKind = 0;
     unit->uses = 0;
     unit->f128 = -1;
-    unit->savedPosition = z;
+    unit->savedPosition = zero;
     unit->positionSaved = 0;
     unit->speed = 2.0f;
     unit->frames = 10;
@@ -1323,36 +1323,36 @@ FORCE_INLINE void StartStepMove(BattleUnit *unit)
     (unit->moveStart) = unit->position;
     if (unit->state == 1) {
         if (!CharaId_HasAdvanceCam(unit->kind)) {
-            Pos3W pos, h, n, d;
-            Pos3W *work = &d, *pp = &pos;
+            Pos3W pos, step, dir, forward;
+            Pos3W *work = &forward, *posPtr = &pos;
             BattleUnit_GetForward(unit, (Vec3 *)work);
-            Normalize(n, d);
-            ScaleTo(h, n, unit->speed);
-            Add(pos, (*(Pos3W *)&unit->position), h);
+            Normalize(dir, forward);
+            ScaleTo(step, dir, unit->speed);
+            Add(pos, (*(Pos3W *)&unit->position), step);
             (*(Pos3W *)&unit->moveTarget) = pos;
         } else
             BattleUnit_StartMotionCamera(unit, 0x3EB);
     } else if (!CharaId_HasReturnCam(unit->kind)) {
-        Pos3W pos, h, m, n, d;
-        Pos3W *work = &d, *pp = &pos;
+        Pos3W pos, step, back, dir, forward;
+        Pos3W *work = &forward, *posPtr = &pos;
         BattleUnit_GetForward(unit, (Vec3 *)work);
-        Normalize(n, d);
-        m.x = -n.x;
-        m.y = -n.y;
-        m.z = -n.z;
-        ScaleTo(h, m, unit->speed);
-        Add(pos, (*(Pos3W *)&unit->position), h);
+        Normalize(dir, forward);
+        back.x = -dir.x;
+        back.y = -dir.y;
+        back.z = -dir.z;
+        ScaleTo(step, back, unit->speed);
+        Add(pos, (*(Pos3W *)&unit->position), step);
         (*(Pos3W *)&unit->moveTarget) = pos;
     }
 }
 
-static inline void PlayStateMotionAndVoice(BattleUnit *unit, int arg)
+static inline void PlayStateMotionAndVoice(BattleUnit *unit, int wantedMotion)
 {
-    int ac = arg;
-    if (ac == 0)
-        ac = BattleUnit_PlayStateMotion(unit, unit->state);
-    if (ac != 0x3E8)
-        BattleUnit_PlayMotion(unit, ac, 0);
+    int motion = wantedMotion;
+    if (motion == 0)
+        motion = BattleUnit_PlayStateMotion(unit, unit->state);
+    if (motion != 0x3E8)
+        BattleUnit_PlayMotion(unit, motion, 0);
     SetMotionPaused(unit->actor, 0);
     if (unit->state >= 0x24 && unit->state < 0x29)
         BattleUnit_Update(unit);
@@ -1444,29 +1444,29 @@ FORCE_INLINE void PrepareStateChange(BattleUnit *unit, int state)
     }
 }
 
-void BattleUnit_SetState(BattleUnit *unit, int st, int arg)
+void BattleUnit_SetState(BattleUnit *unit, int state, int motion)
 {
-    if (st < 0 || st >= 0x29)
+    if (state < 0 || state >= 0x29)
         return;
-    if ((st == 1 || st == 2) && (unit->kind == CHARA_KIARA || unit->kind == CHARA_BB))
+    if ((state == 1 || state == 2) && (unit->kind == CHARA_KIARA || unit->kind == CHARA_BB))
         return;
 
     if (unit->kind == 0x19 && unit->master && unit->master->kind == 6 && unit->state == 0x1F)
         BattleUnit_Show(unit->master, 0, 0, 0);
     if (unit->kind == CHARA_CU_CHULAINN && unit->state == 0x1F && unit->foe)
         BattleUnit_ClearEvents(unit->foe, 0);
-    PrepareStateChange(unit, st);
-    if (unit->kind == CHARA_ARCHER && st == 0x1C) {
+    PrepareStateChange(unit, state);
+    if (unit->kind == CHARA_ARCHER && state == 0x1C) {
         Battle *battle = Battle_Get();
         if (battle) {
-            int c = ActionAtTurn(battle, battle->actionIdx);
-            if (c != 11 && c != 12)
+            int action = ActionAtTurn(battle, battle->actionIdx);
+            if (action != 11 && action != 12)
                 BattleUnit_Show(unit, 0, 1, 0);
         }
     }
     if (!(unit->state >= 0x24 && unit->state < 0x29))
         unit->lastState = unit->state;
-    unit->state = st;
+    unit->state = state;
     unit->frame = 0;
     List_ClearNoFail_0899EFF8((ListHead *)&unit->pendingEntries);
     List_ClearNoFail_0899FA78((ListHead *)&unit->messages);
@@ -1499,7 +1499,7 @@ void BattleUnit_SetState(BattleUnit *unit, int st, int arg)
     List_ClearNoFail_0899FA18((ListHead *)&unit->propShowEvents);
     unit->held = 0;
     Actor_SetSpeed(unit->actor, 1.0f);
-    switch (st) {
+    switch (state) {
     case 1:
     case 2:
         StartStepMove(unit);
@@ -1513,7 +1513,7 @@ void BattleUnit_SetState(BattleUnit *unit, int st, int arg)
             BattleUnit_CreateEffect(unit, 0x336601E, 0, -1, 1, 4);
         break;
     }
-    PlayStateMotionAndVoice(unit, arg);
+    PlayStateMotionAndVoice(unit, motion);
 }
 
 inline BattleSide *SideAt(Battle *battle, int i)
@@ -1638,13 +1638,13 @@ inline int Is4(int id)
     return 0;
 }
 
-inline int Fv(BattleUnit *unit)
+inline int VoiceAgainstFoe(BattleUnit *unit)
 {
-    int v = 0x48;
+    int voice = 0x48;
     BattleUnit *foe;
     if (unit->kind == CHARA_GAWAIN_2 && (foe = unit->foe) && foe->master && foe->GetMaster()->kind == 1)
-        v = 0x49;
-    return v;
+        voice = 0x49;
+    return voice;
 }
 
 // One of these voices at random.
@@ -1729,7 +1729,7 @@ int BattleUnit_PlayVoice(BattleUnit *unit, int kind, int x)
                     PICK_VOICE(3, 0x4B, 0x4C, 0x4D);
                 }
             } else {
-                voice = Fv(unit);
+                voice = VoiceAgainstFoe(unit);
             }
             break;
         case 0xF:
@@ -1871,11 +1871,11 @@ inline void MulByHalf(Vec3WA &out, const Vec3WA &vec, int factor)
     Copy(out, r);
 }
 
-inline void Rot(Vec3WA &out, const Vec3WA &pos, const Vec3WA &center, float angle, Vec3WA &offset)
+inline void RotateAround(Vec3WA &out, const Vec3WA &pos, const Vec3WA &center, float angle, Vec3WA &away)
 {
     Vec3WA *outPtr = &out;
-    Sub(offset, pos, center);
-    Vec3_RotateY((Vec3 *)outPtr, (Vec3 *)&offset, angle);
+    Sub(away, pos, center);
+    Vec3_RotateY((Vec3 *)outPtr, (Vec3 *)&away, angle);
 }
 
 int BattleUnit_StepMove(BattleUnit *unit, int mode, int duration)
@@ -1911,7 +1911,7 @@ int BattleUnit_StepMove(BattleUnit *unit, int mode, int duration)
         float turn = 20.0f / (float)duration * 0.01745329252f;
         if (mode == 3)
             turn = -turn;
-        Rot(rotated, unit->position, unit->moveTarget, turn, offset);
+        RotateAround(rotated, unit->position, unit->moveTarget, turn, offset);
         Add(turned, rotated, unit->moveTarget);
         unit->position = turned;
         break;
@@ -1938,12 +1938,12 @@ int BattleUnit_IsServant(BattleUnit *unit)
 
 int BattleUnit_IsAlive(BattleUnit *unit)
 {
-    int ret = 0;
+    int isAlive = 0;
     if (unit != 0) {
-        int r0 = Chara_GetHp(unit->actor);
-        ret = (0 < r0);
+        int hp = Chara_GetHp(unit->actor);
+        isAlive = (0 < hp);
     }
-    return ret;
+    return isAlive;
 }
 
 int BattleUnit_GetCharaKind(BattleUnit *unit)
@@ -2096,9 +2096,9 @@ extern void BattleUnit_ApplySupport(BattleUnit *unit, BattleUnit *battle, HitEff
 }
 }
 
-inline void PlayVoice(int id, int ch, unsigned char z, int x, int y)
+inline void PlayVoice(int id, int channel, unsigned char loops, int fade, int volume)
 {
-    Sound_PlayVoice(g_Sound, id, ch, z, x, y);
+    Sound_PlayVoice(g_Sound, id, channel, loops, fade, volume);
 }
 
 inline int NameOf(BattleUnit *unit)
@@ -2202,11 +2202,11 @@ template <class T> inline void InitList(List<T> *list)
     InitList(list, ListMem());
 }
 
-inline void Vs(Vec3WA *result)
+inline void ClearVec(Vec3WA *result)
 {
-    Vec3WA t;
-    t.x = t.y = t.z = 0.0f;
-    *result = t;
+    Vec3WA zero;
+    zero.x = zero.y = zero.z = 0.0f;
+    *result = zero;
 }
 
 BattleUnit *BattleUnit_Ctor(BattleUnit *unit, int arg)
@@ -2268,7 +2268,7 @@ BattleUnit *BattleUnit_Ctor(BattleUnit *unit, int arg)
         -1;
     unit->skillHitFrame = -1;
     unit->skillHitSource = 0;
-    Vs(skillHitPosition);
+    ClearVec(skillHitPosition);
     unit->skillHitApplies = 1;
     unit->skillHitMode = 0;
     unit->support.source.kind = -1;
@@ -2313,7 +2313,7 @@ inline float Lerp(const float &a, const float &b, const float &t)
     return a + (b - a) * t;
 }
 
-inline int Flag(Battle *battle, int i)
+inline int IsUndying(Battle *battle, int i)
 {
     unsigned char *undying = battle->undying;
     undying += i;
@@ -2337,7 +2337,7 @@ void BattleUnit_Update(BattleUnit *unit)
     }
     if (unit->fadeFlags) {
         Battle *battle = Battle_Get();
-        if (!battle || !Flag(battle, unit->side)) {
+        if (!battle || !IsUndying(battle, unit->side)) {
             float alpha = 1.0f;
             if (unit->fadeFrames == 0) {
                 if (unit->fadeFlags & UNIT_FADES_IN) {
@@ -2558,21 +2558,21 @@ inline const int &ByValue(const int &x)
 static inline void AddTrapAilment(BattleUnit *unit, Battle *battle)
 {
     if (battle) {
-        float *pos = 0;
+        float *powers = 0;
         Bg *field = (Bg *)BgField_Get();
         if (field)
-            pos = field->f104;
-        if (pos) {
-            int x = (int)pos[0], y = (int)pos[1], z = (int)pos[2];
+            powers = field->f104;
+        if (powers) {
+            int poison = (int)powers[0], stun = (int)powers[1], weaken = (int)powers[2];
             if (battle->flags & BATTLE_POISON_TRAP_ON) {
                 if (unit->side == 0)
-                    PoisonForever(unit, AILMENT_POISON, x);
+                    PoisonForever(unit, AILMENT_POISON, poison);
             } else if (battle->flags & BATTLE_STUN_TRAP_ON) {
                 if (unit->side == 0)
-                    PoisonForever(unit, AILMENT_PARALYSIS, y);
+                    PoisonForever(unit, AILMENT_PARALYSIS, stun);
             } else if (battle->flags & BATTLE_ZONE_TRAP_ON) {
                 if (unit->side == 0 || unit->side == 1)
-                    PoisonForever(unit, AILMENT_WEAKENS_ATTACK, z);
+                    PoisonForever(unit, AILMENT_WEAKENS_ATTACK, weaken);
             }
         }
     }
@@ -2582,14 +2582,14 @@ static inline void LoadCamerasAndLowerFloaters(BattleUnit *unit)
 {
     Chara_LoadCamBank(unit);
     {
-        int n = unit->kind;
-        if (n == 0x39 || n == 0x3A || n == 0x3B || n == 0x3C || n == 0x3D) {
+        int kind = unit->kind;
+        if (kind == 0x39 || kind == 0x3A || kind == 0x3B || kind == 0x3C || kind == 0x3D) {
             Actor_SetPos(unit->actor, 0.0f, -0.3f, 0.0f);
-        } else if (n == 0x43 || n == 0x44 || n == 0x45 || n == 0x46 || n == 0x47) {
+        } else if (kind == 0x43 || kind == 0x44 || kind == 0x45 || kind == 0x46 || kind == 0x47) {
             Actor_SetPos(unit->actor, 0.0f, -0.3f, 0.0f);
-        } else if (n == 0x4D || n == 0x4E || n == 0x4F || n == 0x50 || n == 0x51) {
+        } else if (kind == 0x4D || kind == 0x4E || kind == 0x4F || kind == 0x50 || kind == 0x51) {
             Actor_SetPos(unit->actor, 0.0f, -0.3f, 0.0f);
-        } else if (n == 0x35) {
+        } else if (kind == 0x35) {
             Actor_SetPos(unit->actor, 0.0f, -0.3f, 0.0f);
         }
     }

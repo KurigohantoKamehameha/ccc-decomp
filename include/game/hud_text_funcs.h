@@ -8,7 +8,7 @@ extern "C" {
 #endif
 void HudText_Clear(HudText *text);
 void *HudText_Ctor(void *text);
-void HudText_Set(HudText *text, int p1, int frames);
+void HudText_Set(HudText *hudText, int text, int frames);
 #ifdef __cplusplus
 }
 #endif

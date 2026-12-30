@@ -22,11 +22,11 @@ void TriggerUse_Open(void)
     if (g_TriggerUse != 0) {
         return;
     }
-    int r0 = (int)Mem_New(0x54);
-    if (r0 == 0) {
+    int memory = (int)Mem_New(0x54);
+    if (memory == 0) {
         return;
     }
-    TriggerUse_Ctor((TriggerUse *)r0);
+    TriggerUse_Ctor((TriggerUse *)memory);
 }
 
 int TriggerUse_IsOpen(void)
@@ -46,7 +46,7 @@ TriggerUse *TriggerUse_Ctor(TriggerUse *triggerUse)
     return triggerUse;
 }
 
-void TriggerUse_Dtor(TriggerUse *triggerUse, int f)
+void TriggerUse_Dtor(TriggerUse *triggerUse, int flags)
 {
     if (triggerUse) {
         triggerUse->vtable = TriggerUse_vtable;
@@ -54,7 +54,7 @@ void TriggerUse_Dtor(TriggerUse *triggerUse, int f)
         g_TriggerUse = 0;
         g_GameState.flags &= ~GAME_SCREEN_OPEN;
         Task_Dtor((Task *)triggerUse, 0);
-        if (f & 1)
+        if (flags & 1)
             Mem_Free(triggerUse);
     }
 }
@@ -69,29 +69,29 @@ void TriggerUse_RequestPack(TriggerUse *triggerUse)
 
 void TriggerUse_LoadAssets(TriggerUse *triggerUse)
 {
-    float v[4];
-    int k;
-    v[0] = 240.0f;
-    v[1] = 136.0f;
-    v[2] = 0.0f;
+    float center[4];
+    int part;
+    center[0] = 240.0f;
+    center[1] = 136.0f;
+    center[2] = 0.0f;
     TexBank_Load("interface/triggeruse/trigger_use.txb", 0x107, 0);
     LayoutRes_Load("interface/triggeruse/trigger_all_00.dat", 0x48, (int)1);
     ResTable_Add("interface/triggeruse/0000.mob", 0x20);
     Sound_LoadBank(g_Sound, 0xD4);
-    Mob_MoveRootParts(LayoutRes_Get(0x48, 1), (const Vec3A *)v);
+    Mob_MoveRootParts(LayoutRes_Get(0x48, 1), (const Vec3A *)center);
     Mob_SetFrame(LayoutRes_Get(0x48, 1), 0x107);
     Mob_SetPriority(LayoutRes_Get(0x48, 1), 0xB);
     triggerUse->mob = Mob_CreateOrFail(1, LayoutRes_Get(0x48, 1), -1, 0, 0);
     *triggerUse->mob->packs = 0x20;
-    k = Mob_FindPart(triggerUse->mob->layout, "shar_32x32_00");
-    if (k != -1) {
-        Mob_SetPartFrame(triggerUse->mob->layout, k, 0x134);
-        Mob_SetPartImage(triggerUse->mob->layout, k, 0, 0x134000C);
+    part = Mob_FindPart(triggerUse->mob->layout, "shar_32x32_00");
+    if (part != -1) {
+        Mob_SetPartFrame(triggerUse->mob->layout, part, 0x134);
+        Mob_SetPartImage(triggerUse->mob->layout, part, 0, 0x134000C);
     }
-    k = Mob_FindPart(triggerUse->mob->layout, "shar_32x32_01");
-    if (k != -1) {
-        Mob_SetPartFrame(triggerUse->mob->layout, k, 0x134);
-        Mob_SetPartImage(triggerUse->mob->layout, k, 0, 0x134000C);
+    part = Mob_FindPart(triggerUse->mob->layout, "shar_32x32_01");
+    if (part != -1) {
+        Mob_SetPartFrame(triggerUse->mob->layout, part, 0x134);
+        Mob_SetPartImage(triggerUse->mob->layout, part, 0, 0x134000C);
     }
 }
 
@@ -146,7 +146,7 @@ void TriggerUse_Draw(TriggerUse *triggerUse)
 void TriggerUse_PlaySe(TriggerUse *triggerUse)
 {
     if (((int *)triggerUse->mob)[8] == 0x1000) {
-        int a = 0;
-        Sound_PlaySeIndex(g_Sound, 0x1FA, a, 0, 0x7F, 0x40);
+        int isCommon = 0;
+        Sound_PlaySeIndex(g_Sound, 0x1FA, isCommon, 0, 0x7F, 0x40);
     }
 }

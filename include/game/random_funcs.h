@@ -19,8 +19,8 @@ float Random_Sign(void);
 void *Random_VecHalf(Vec3 *vector);
 void Random_VecInBox(void *out, Vec3 *p1);
 void Random_VecInSphere(Vec3 *out, float *size);
-void Random_VecOnCircle(Vec3 *out, float *len);
-void Random_VecOnSphere(Mat4A *p0, float x0);
+void Random_VecOnCircle(Vec3 *out, float *radius);
+void Random_VecOnSphere(Mat4A *p0, float radius);
 #ifdef __cplusplus
 }
 #endif

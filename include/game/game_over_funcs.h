@@ -9,11 +9,11 @@ typedef struct GameOver GameOver;
 extern "C" {
 #endif
 void GameOver_Close(int unused, int unused2, int unused3, int unused4);
-void *GameOver_Ctor(GameOver *over);
+void *GameOver_Ctor(GameOver *gameOver);
 void GameOver_Destroy(void);
 void GameOver_DestroyTrap(void);
 void GameOver_Draw(void);
-void GameOver_Dtor(GameOver *over, int f);
+void GameOver_Dtor(GameOver *gameOver, int flags);
 int GameOver_GetResult(void);
 int GameOver_IsDone(void);
 int GameOver_IsReleased(void *unused);

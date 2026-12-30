@@ -8,8 +8,8 @@ extern "C" {
 #endif
 HuntingGet *HuntingGet_Ctor(HuntingGet *huntingGet, int state);
 void HuntingGet_Draw(HuntingGet *huntingGet);
-void HuntingGet_Dtor(HuntingGet *huntingGet, int f);
-int HuntingGet_GetMotion(HuntingGet *huntingGet, int k);
+void HuntingGet_Dtor(HuntingGet *huntingGet, int flags);
+int HuntingGet_GetMotion(HuntingGet *huntingGet, int isClosing);
 int HuntingGet_IsOpen(void);
 int HuntingGet_IsWaiting(void);
 void HuntingGet_Open(int item);

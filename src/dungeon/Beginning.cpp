@@ -22,11 +22,11 @@ void Beginning_Open(void)
     if (g_Beginning != 0) {
         return;
     }
-    int r0 = (int)Mem_New(0x54);
-    if (r0 == 0) {
+    int memory = (int)Mem_New(0x54);
+    if (memory == 0) {
         return;
     }
-    Beginning_Ctor((Beginning *)r0);
+    Beginning_Ctor((Beginning *)memory);
 }
 
 int Beginning_IsOpen(void)
@@ -45,14 +45,14 @@ Beginning *Beginning_Ctor(Beginning *beginning)
     return beginning;
 }
 
-void Beginning_Dtor(Beginning *beginning, int f)
+void Beginning_Dtor(Beginning *beginning, int flags)
 {
     if (beginning) {
         beginning->vtable = Beginning_vtable;
         Beginning_ReleasePack(beginning);
         g_Beginning = 0;
         Task_Dtor((Task *)beginning, 0);
-        if (f & 1)
+        if (flags & 1)
             Mem_Free(beginning);
     }
 }
@@ -67,15 +67,15 @@ void Beginning_RequestPack(Beginning *beginning)
 
 void Beginning_LoadAssets(Beginning *beginning)
 {
-    float v[4];
-    int k;
-    v[0] = 240.0f;
-    v[1] = 136.0f;
-    v[2] = 0.0f;
+    float center[4];
+    int part;
+    center[0] = 240.0f;
+    center[1] = 136.0f;
+    center[2] = 0.0f;
     TexBank_Load("interface/beginning/0000.txb", 0x10B, 0);
     LayoutRes_Load("interface/beginning/beg_all.dat", 0x45, (int)1);
     ResTable_Add("interface/beginning/0000.mob", 0x1D);
-    Mob_MoveRootParts(LayoutRes_Get(0x45, 1), (const Vec3A *)v);
+    Mob_MoveRootParts(LayoutRes_Get(0x45, 1), (const Vec3A *)center);
     Mob_SetFrame(LayoutRes_Get(0x45, 1), 0x10B);
     Mob_SetPriority(LayoutRes_Get(0x45, 1), 0xB);
     Sound_LoadBank(g_Sound, 0x91);
@@ -83,12 +83,12 @@ void Beginning_LoadAssets(Beginning *beginning)
     beginning->mob = Mob_CreateOrFail(1, LayoutRes_Get(0x45, 1), -1, 0, 0);
     *beginning->mob->packs = 0x1D;
     Hud_SetRemainingDigits(beginning, Beginning_GetRemainingCount(beginning, Day_GetRound() - 1));
-    k = Mob_FindPart(beginning->mob->layout, "before_tex");
-    if (k != -1)
-        Mob_SetPartImage(beginning->mob->layout, k, 0, Beginning_GetRoundImage(beginning, Day_GetRound() - 1));
-    k = Mob_FindPart(beginning->mob->layout, "after_tex");
-    if (k != -1)
-        Mob_SetPartImage(beginning->mob->layout, k, 0, Beginning_GetRoundImage(beginning, Day_GetRound()));
+    part = Mob_FindPart(beginning->mob->layout, "before_tex");
+    if (part != -1)
+        Mob_SetPartImage(beginning->mob->layout, part, 0, Beginning_GetRoundImage(beginning, Day_GetRound() - 1));
+    part = Mob_FindPart(beginning->mob->layout, "after_tex");
+    if (part != -1)
+        Mob_SetPartImage(beginning->mob->layout, part, 0, Beginning_GetRoundImage(beginning, Day_GetRound()));
 }
 
 void Beginning_ReleasePack(Beginning *beginning)
@@ -114,26 +114,26 @@ typedef struct T {
     int v[8];
 } T;
 
-int Beginning_GetRoundImage(Beginning *self, int i)
+int Beginning_GetRoundImage(Beginning *self, int round)
 {
-    T t;
-    int neg, r;
-    t.v[0] = 0x10B0001;
-    t.v[1] = 0x10B0002;
-    t.v[2] = 0x10B0003;
-    t.v[3] = 0x10B0004;
-    t.v[4] = 0x10B0005;
-    t.v[5] = 0x10B0006;
-    t.v[6] = 0x10B0007;
-    t.v[7] = 0x10B0008;
-    neg = i < 0;
-    r = 0;
-    if (!neg) {
-        r = i;
-        if ((7 < r) != 0)
-            r = 7;
+    T images;
+    int isNegative, index;
+    images.v[0] = 0x10B0001;
+    images.v[1] = 0x10B0002;
+    images.v[2] = 0x10B0003;
+    images.v[3] = 0x10B0004;
+    images.v[4] = 0x10B0005;
+    images.v[5] = 0x10B0006;
+    images.v[6] = 0x10B0007;
+    images.v[7] = 0x10B0008;
+    isNegative = round < 0;
+    index = 0;
+    if (!isNegative) {
+        index = round;
+        if ((7 < index) != 0)
+            index = 7;
     }
-    return t.v[r];
+    return images.v[index];
 }
 
 typedef struct GetRemainingCountView {
@@ -141,32 +141,32 @@ typedef struct GetRemainingCountView {
     int v[9];
 } GetRemainingCountView;
 
-int Beginning_GetRemainingCount(Beginning *self, int i)
+int Beginning_GetRemainingCount(Beginning *self, int round)
 {
-    GetRemainingCountView t;
-    int neg, r;
-    t.v[0] = 999;
-    t.v[1] = 0x80;
-    t.v[2] = 0x40;
-    t.v[3] = 0x20;
-    t.v[4] = 0x10;
-    t.v[5] = 8;
-    t.v[6] = 4;
-    t.v[7] = 2;
-    t.v[8] = 1;
-    neg = i < 0;
-    r = 0;
-    if (!neg) {
-        r = i;
-        if ((7 < r) != 0)
-            r = 7;
+    GetRemainingCountView counts;
+    int isNegative, index;
+    counts.v[0] = 999;
+    counts.v[1] = 0x80;
+    counts.v[2] = 0x40;
+    counts.v[3] = 0x20;
+    counts.v[4] = 0x10;
+    counts.v[5] = 8;
+    counts.v[6] = 4;
+    counts.v[7] = 2;
+    counts.v[8] = 1;
+    isNegative = round < 0;
+    index = 0;
+    if (!isNegative) {
+        index = round;
+        if ((7 < index) != 0)
+            index = 7;
     }
-    return t.v[r];
+    return counts.v[index];
 }
 
-static inline void PlaySeB(int id, bool b)
+static inline void PlaySeB(int id, bool isCommon)
 {
-    Sound_PlaySeIndex(g_Sound, id, b ? 1 : 0, 0, 0x7F, 0x40);
+    Sound_PlaySeIndex(g_Sound, id, isCommon ? 1 : 0, 0, 0x7F, 0x40);
 }
 
 void Beginning_Update(Beginning *beginning)

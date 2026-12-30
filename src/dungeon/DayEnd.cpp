@@ -44,11 +44,11 @@ struct M {
 
 void DayEnd_Update(DayEnd *dayEnd)
 {
-    M *m = ((M *)&dayEnd->state);
-    DayEnd_CallState(m, dayEnd);
-    if (DayEnd_IsState((ScreenState *)m, DayEnd_UpdateOpen_method) ||
-        DayEnd_IsState((ScreenState *)m, DayEnd_OpenedStub_method) ||
-        DayEnd_IsState((ScreenState *)m, DayEnd_StartOpen_method))
+    M *state = ((M *)&dayEnd->state);
+    DayEnd_CallState(state, dayEnd);
+    if (DayEnd_IsState((ScreenState *)state, DayEnd_UpdateOpen_method) ||
+        DayEnd_IsState((ScreenState *)state, DayEnd_OpenedStub_method) ||
+        DayEnd_IsState((ScreenState *)state, DayEnd_StartOpen_method))
         Layout_Update(&dayEnd->layout);
     if (dayEnd->finished == 1)
         DayEnd_Detach();
@@ -59,14 +59,14 @@ void DayEnd_Draw(DayEnd *dayEnd)
     Layout_Draw(&dayEnd->layout);
 }
 
-void DayEnd_Dtor(DayEnd *dayEnd, int f)
+void DayEnd_Dtor(DayEnd *dayEnd, int flags)
 {
     if (dayEnd) {
         dayEnd->vtable = DayEnd_vtable;
         DayEndState_Dtor(dayEnd->state, 2);
         Layout_Delete((Layout *)(int)(&dayEnd->layout), 2);
         Task_Dtor((Task *)dayEnd, 0);
-        if (f & 1)
+        if (flags & 1)
             Mem_Free(dayEnd);
     }
 }
@@ -172,9 +172,9 @@ void DayEnd_SetState(ScreenState *state, ScreenStateFunc method, bool force)
     DayEnd_SetStateRef(state, &copy, force);
 }
 
-void DayEnd_SetPhase(DayEnd *dayEnd, int x)
+void DayEnd_SetPhase(DayEnd *dayEnd, int phase)
 {
-    dayEnd->phase = x;
+    dayEnd->phase = phase;
 }
 
 bool DayEnd_StateRefEquals(const ScreenState *state, const ScreenStateFunc *method)

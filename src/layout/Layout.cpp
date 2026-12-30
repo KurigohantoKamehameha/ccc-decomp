@@ -116,8 +116,8 @@ void Layout_Setup(Layout *layout, int id, int packId, int bank, unsigned char re
     if (layout->parts) {
         for (int i = 0; i < layout->partCount; i++) {
             layout->parts[i].alphaStep = 0x20;
-            Pos3W z(0.0f, 0.0f, 0.0f);
-            *(Pos3W *)&layout->parts[i] = z;
+            Pos3W zero(0.0f, 0.0f, 0.0f);
+            *(Pos3W *)&layout->parts[i] = zero;
             layout->parts[i].image = Mob_GetPartImage(layout->mob->layout, i, Layout_GetLayer(layout));
             layout->parts[i].flags = 0;
             layout->parts[i].maxAlpha = 0xFF;
@@ -352,11 +352,11 @@ int Layout_GetPartImageNamed(Layout *layout, const char *name, int *image)
 
 int Layout_SetPartOffset(Layout *layout, int part, const Vec2 *offset)
 {
-    Vec3W v;
-    v.x = offset->x;
-    v.y = offset->y;
-    v.z = 0.0f;
-    return Layout_SetPartOffset3(layout, part, &v);
+    Vec3W offset3;
+    offset3.x = offset->x;
+    offset3.y = offset->y;
+    offset3.z = 0.0f;
+    return Layout_SetPartOffset3(layout, part, &offset3);
 }
 
 int Layout_SetPartOffsetNamed(Layout *layout, const char *name, const Vec2 *offset)
@@ -400,11 +400,11 @@ void Layout_ResetPartOffsetNamed(Layout *layout, const char *name)
 
 void Layout_ResetPartOffset(Layout *layout, int part)
 {
-    Vec3W v;
-    v.x = 0.0f;
-    v.y = 0.0f;
-    v.z = 0.0f;
-    Layout_SetPartOffset3(layout, part, &v);
+    Vec3W zero;
+    zero.x = 0.0f;
+    zero.y = 0.0f;
+    zero.z = 0.0f;
+    Layout_SetPartOffset3(layout, part, &zero);
     Layout_ClearPartFlags(layout, part, g_PartOffset);
 }
 
@@ -478,21 +478,21 @@ void Layout_GetPartPos3(Layout *layout, int part, Vec4 *pos)
 
 void Layout_GetPartPos(Layout *layout, int part, Vec2 *pos)
 {
-    Vec4 v;
+    Vec4 pos3;
     if (!layout->mob || part < 0)
         return;
-    Layout_ReadPartPos3(layout, part, &v);
-    pos->x = v.x;
-    pos->y = v.y;
+    Layout_ReadPartPos3(layout, part, &pos3);
+    pos->x = pos3.x;
+    pos->y = pos3.y;
 }
 
 void Layout_SetPartPos(Layout *layout, int part, const Vec2 *pos)
 {
-    Vec4 v;
-    v.x = pos->x;
-    v.y = pos->y;
-    v.z = 0.0f;
-    Layout_SetPartPos3(layout, part, &v);
+    Vec4 pos3;
+    pos3.x = pos->x;
+    pos3.y = pos->y;
+    pos3.z = 0.0f;
+    Layout_SetPartPos3(layout, part, &pos3);
 }
 
 void Layout_SetPartPos3(Layout *layout, int part, const Vec4 *pos)
@@ -674,11 +674,11 @@ void Layout_SetPartPulseStep(Layout *layout, int part, int step)
 {
     LayoutPart *layoutPart = Layout_GetPartInfo(layout, part);
     if (layoutPart) {
-        unsigned int n = abs(step);
-        n &= 0xFF;
+        unsigned int size = abs(step);
+        size &= 0xFF;
         if (layoutPart->alphaStep < 0)
-            n = -n;
-        layoutPart->alphaStep = n;
+            size = -size;
+        layoutPart->alphaStep = size;
     }
 }
 
@@ -696,14 +696,14 @@ static inline float Clamp(const float &value, const float &minimum, const float 
     return result;
 }
 
-void Layout_StartFadeOut(Layout *layout, float x, float y)
+void Layout_StartFadeOut(Layout *layout, float usedFade, float step)
 {
     float minimum = 0.0f;
     float maximum = 1.0f;
-    float clampedX = Clamp(x, minimum, maximum);
-    layout->fade = clampedX;
-    float clampedY = Clamp(y, minimum, maximum);
-    layout->fadeStep = clampedY;
+    float clampedFade = Clamp(usedFade, minimum, maximum);
+    layout->fade = clampedFade;
+    float clampedStep = Clamp(step, minimum, maximum);
+    layout->fadeStep = clampedStep;
     Layout_SetFlags(layout, g_LayoutFadeActive);
     Layout_SetFlags(layout, g_LayoutFadingOut);
 }
@@ -936,74 +936,74 @@ LayoutBind *Layout_FindFreeBind(Layout *layout)
 
 void Layout_ApplySwapX(Layout *layout, LayoutBind *bind)
 {
-    short a = bind->first;
-    short b = bind->second;
-    if ((a | b) < 0)
+    short first = bind->first;
+    short second = bind->second;
+    if ((first | second) < 0)
         return;
-    Vec2W u, v;
-    u.x = 0.0f;
-    u.y = 0.0f;
-    Layout_GetPartPos(layout, a, (Vec2 *)&u);
-    v.x = 0.0f;
-    v.y = 0.0f;
-    Layout_GetPartPos(layout, b, (Vec2 *)&v);
-    float t = u.x;
-    u.x = v.x;
-    v.x = t;
-    Layout_SetPartPos(layout, a, (Vec2 *)&u);
-    Layout_SetPartPos(layout, b, (Vec2 *)&v);
+    Vec2W firstPos, secondPos;
+    firstPos.x = 0.0f;
+    firstPos.y = 0.0f;
+    Layout_GetPartPos(layout, first, (Vec2 *)&firstPos);
+    secondPos.x = 0.0f;
+    secondPos.y = 0.0f;
+    Layout_GetPartPos(layout, second, (Vec2 *)&secondPos);
+    float oldX = firstPos.x;
+    firstPos.x = secondPos.x;
+    secondPos.x = oldX;
+    Layout_SetPartPos(layout, first, (Vec2 *)&firstPos);
+    Layout_SetPartPos(layout, second, (Vec2 *)&secondPos);
 }
 
 void Layout_ApplySwapY(Layout *layout, LayoutBind *bind)
 {
-    short a = bind->first;
-    short b = bind->second;
-    if ((a | b) < 0)
+    short first = bind->first;
+    short second = bind->second;
+    if ((first | second) < 0)
         return;
-    Vec2W u, v;
-    u.x = 0.0f;
-    u.y = 0.0f;
-    Layout_GetPartPos(layout, a, (Vec2 *)&u);
-    v.x = 0.0f;
-    v.y = 0.0f;
-    Layout_GetPartPos(layout, b, (Vec2 *)&v);
-    float t = u.y;
-    u.y = v.y;
-    v.y = t;
-    Layout_SetPartPos(layout, a, (Vec2 *)&u);
-    Layout_SetPartPos(layout, b, (Vec2 *)&v);
+    Vec2W firstPos, secondPos;
+    firstPos.x = 0.0f;
+    firstPos.y = 0.0f;
+    Layout_GetPartPos(layout, first, (Vec2 *)&firstPos);
+    secondPos.x = 0.0f;
+    secondPos.y = 0.0f;
+    Layout_GetPartPos(layout, second, (Vec2 *)&secondPos);
+    float oldY = firstPos.y;
+    firstPos.y = secondPos.y;
+    secondPos.y = oldY;
+    Layout_SetPartPos(layout, first, (Vec2 *)&firstPos);
+    Layout_SetPartPos(layout, second, (Vec2 *)&secondPos);
 }
 
 inline void Swap(float *a, float *b)
 {
-    float t = *a;
+    float old = *a;
     *a = *b;
-    *b = t;
+    *b = old;
 }
 
 void Layout_ApplySwapMatrix(Layout *layout, LayoutBind *bind)
 {
-    int i = bind->first;
-    int j = bind->second;
-    if (i >= 0 && j >= 0) {
-        float *a = 0;
-        float *b = 0;
-        Mob_GetPartMatrix(layout->mob->layout, i, &a);
-        Mob_GetPartMatrix(layout->mob->layout, j, &b);
-        Swap(&a[0], &b[0]);
-        Swap(&a[1], &b[1]);
-        Swap(&a[2], &b[2]);
-        Swap(&a[3], &b[3]);
-        Swap(&a[4], &b[4]);
-        Swap(&a[5], &b[5]);
-        Swap(&a[6], &b[6]);
-        Swap(&a[7], &b[7]);
-        Swap(&a[8], &b[8]);
-        Swap(&a[9], &b[9]);
-        Swap(&a[10], &b[10]);
-        Swap(&a[11], &b[11]);
-        Mob_SetPartMatrix(layout->mob->layout, i, a);
-        Mob_SetPartMatrix(layout->mob->layout, j, b);
+    int first = bind->first;
+    int second = bind->second;
+    if (first >= 0 && second >= 0) {
+        float *firstMatrix = 0;
+        float *secondMatrix = 0;
+        Mob_GetPartMatrix(layout->mob->layout, first, &firstMatrix);
+        Mob_GetPartMatrix(layout->mob->layout, second, &secondMatrix);
+        Swap(&firstMatrix[0], &secondMatrix[0]);
+        Swap(&firstMatrix[1], &secondMatrix[1]);
+        Swap(&firstMatrix[2], &secondMatrix[2]);
+        Swap(&firstMatrix[3], &secondMatrix[3]);
+        Swap(&firstMatrix[4], &secondMatrix[4]);
+        Swap(&firstMatrix[5], &secondMatrix[5]);
+        Swap(&firstMatrix[6], &secondMatrix[6]);
+        Swap(&firstMatrix[7], &secondMatrix[7]);
+        Swap(&firstMatrix[8], &secondMatrix[8]);
+        Swap(&firstMatrix[9], &secondMatrix[9]);
+        Swap(&firstMatrix[10], &secondMatrix[10]);
+        Swap(&firstMatrix[11], &secondMatrix[11]);
+        Mob_SetPartMatrix(layout->mob->layout, first, firstMatrix);
+        Mob_SetPartMatrix(layout->mob->layout, second, secondMatrix);
     }
 }
 
@@ -1014,19 +1014,19 @@ void Layout_ApplySwapAlpha(Layout *layout, LayoutBind *bind)
     if ((first | second) < 0)
         return;
     {
-        LayoutColor a = Mob_GetPartColor(layout->mob->layout, first);
-        LayoutColor b = Mob_GetPartColor(layout->mob->layout, second);
-        unsigned char alpha = a.rgba[3];
-        a.rgba[3] = b.rgba[3];
-        b.rgba[3] = alpha;
-        Mob_SetPartColor(layout->mob->layout, first, a);
-        Mob_SetPartColor(layout->mob->layout, second, b);
+        LayoutColor firstColor = Mob_GetPartColor(layout->mob->layout, first);
+        LayoutColor secondColor = Mob_GetPartColor(layout->mob->layout, second);
+        unsigned char alpha = firstColor.rgba[3];
+        firstColor.rgba[3] = secondColor.rgba[3];
+        secondColor.rgba[3] = alpha;
+        Mob_SetPartColor(layout->mob->layout, first, firstColor);
+        Mob_SetPartColor(layout->mob->layout, second, secondColor);
     }
 }
 
-inline void SetPartAlpha(LayoutPart *layoutPart, unsigned int v)
+inline void SetPartAlpha(LayoutPart *layoutPart, unsigned int alpha)
 {
-    layoutPart->color.rgba[3] = v & 0xFF;
+    layoutPart->color.rgba[3] = alpha & 0xFF;
 }
 
 void Layout_Update(Layout *layout)
@@ -1320,18 +1320,18 @@ struct Cam {
     float x, y;
 };
 
-inline Vec2WA ToCam(float x, float y)
+inline Vec2WA ToCamera(float x, float y)
 {
-    Vec2WA r;
-    r.x = x - ((Cam *)g_LayoutCamera)->x;
-    r.y = y - ((Cam *)g_LayoutCamera)->y;
-    return r;
+    Vec2WA pos;
+    pos.x = x - ((Cam *)g_LayoutCamera)->x;
+    pos.y = y - ((Cam *)g_LayoutCamera)->y;
+    return pos;
 }
 
 #define TOVIEW(E, M)                                                                                                   \
     if (E->flags & RENDER_TASK_USES_CAMERA) {                                                                          \
         Vec2WA d;                                                                                                      \
-        d = ToCam(M.m[3][0], M.m[3][1]);                                                                               \
+        d = ToCamera(M.m[3][0], M.m[3][1]);                                                                            \
         M.m[3][0] = d.x;                                                                                               \
         M.m[3][1] = d.y;                                                                                               \
         if (((Cam *)g_LayoutCamera)->scale != 1.0f)                                                                    \

@@ -85,15 +85,15 @@ struct H {
     }
 };
 
-void CharaParam_SetLevel(int level, int b, CharaParamView *charaParam)
+void CharaParam_SetLevel(int level, int servantParam, CharaParamView *charaParam)
 {
-    ServantParam_SetLevel(level, (ServantParam *)b);
+    ServantParam_SetLevel(level, (ServantParam *)servantParam);
     if (charaParam) {
         charaParam->level = level;
-        H h(charaParam);
+        H state(charaParam);
 
-        h.v = CharaParam_FindIndex(charaParam->f0);
-        MasterParam_CalcMaxMp((State *)&h, 0);
+        state.v = CharaParam_FindIndex(charaParam->f0);
+        MasterParam_CalcMaxMp((State *)&state, 0);
     }
 }
 

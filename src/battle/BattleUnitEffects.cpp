@@ -246,7 +246,7 @@ struct __attribute__((aligned(16))) M4 {
     }
 };
 
-inline char *Md(const BattleUnit *self)
+inline char *ModelOf(const BattleUnit *self)
 {
     return ((char *)self->actor) + 0x3F0;
 }
@@ -327,11 +327,11 @@ inline void Scale(Pos3W &o, const Pos3W &a, float k)
     Copy(o, r);
 }
 
-inline void NrmTo(Pos3W &o, const Pos3W &a)
+inline void NormalizeTo(Pos3W &out, const Pos3W &vec)
 {
-    Pos3W r;
-    Vfpu_Vec3Normalize(&r, &a);
-    Copy(o, r);
+    Pos3W unitVec;
+    Vfpu_Vec3Normalize(&unitVec, &vec);
+    Copy(out, unitVec);
 }
 
 inline void operator+=(Pos3W &a, const Pos3W &b)
@@ -368,7 +368,7 @@ inline void ReadOrigin(Pos3W &pos, const M4 &matrix)
     pos.z = z;
 }
 
-inline void PutL(M4 &m, const Pos3W &pos)
+inline void PutOrigin(M4 &m, const Pos3W &pos)
 {
     float x = pos.x, y = pos.y, z = pos.z;
     m.w.x = x;
@@ -388,9 +388,9 @@ inline int JointBone(int index)
     return index + 0xCD;
 }
 
-inline void Rp(Pos3W *out, const Pos3W &a, const Pos3W &ax, float g)
+inline void RotateAroundAxis(Pos3W *out, const Pos3W &vec, const Pos3W &axis, float angle)
 {
-    Vec3_RotateAxis((Vec3W *)out, (Vec3W *)&a, (Vec3W *)&ax, g);
+    Vec3_RotateAxis((Vec3W *)out, (Vec3W *)&vec, (Vec3W *)&axis, angle);
 }
 
 inline void Bone(BattleUnit *unit, int b, M4 *matrix)
@@ -414,7 +414,7 @@ FORCE_INLINE void PlaceBetweenUnits(M4 &matrix, Pos3W &middle, Pos3W &halfway, P
     ReadOrigin(foePos, foeMatrix);
     Sub(offset, ownPos, foePos);
     float distance = Length(offset);
-    NrmTo(direction, offset);
+    NormalizeTo(direction, offset);
     ScaleByHalf(halfway, direction, distance);
     Add(middle, foePos, halfway);
     ownPos = middle;
@@ -428,7 +428,7 @@ extern "C" {
 #define BONE_ROW(place, bone)                                                                                          \
     case place:                                                                                                        \
         Bone(unit, bone, &m);                                                                                          \
-        fl = 1;                                                                                                        \
+        readsForward = 1;                                                                                              \
         break;
 
 static inline void ReadBodyBone(BattleUnit *unit, M4 *m)
@@ -446,7 +446,7 @@ M4 BattleUnit_GetEffectMatrix(BattleUnit *unit, int kind, Pos3W *out)
         Pos3W z(0.0f, 0.0f, 0.0f);
         *out = z;
     }
-    int fl = 0;
+    int readsForward = 0;
     switch (kind) {
         BONE_ROW(0, 0)
     case 1:
@@ -454,54 +454,54 @@ M4 BattleUnit_GetEffectMatrix(BattleUnit *unit, int kind, Pos3W *out)
             Bone(unit, 4, &m);
         else
             Bone(unit, 0x385, &m);
-        fl = 1;
+        readsForward = 1;
         break;
         BONE_ROW(2, 0x1F4)
         BONE_ROW(3, 0x258)
     case 4:
     case 0xB:
     case 0xC: {
-        Pos3W t, n, d, p, r;
+        Pos3W step, dir, forward, p, target;
         Bone(unit, 0, &m);
-        ReadForward(d, m);
-        Pos3W *dp = &d;
+        ReadForward(forward, m);
+        Pos3W *dp = &forward;
         if (out) {
-            Pos3W e;
-            Vec3_NormalizeXZ((const Vec3 *)&d, (Vec3 *)&e);
-            out->y = Vec3_GetYaw((Vec3 *)&e);
+            Pos3W flat;
+            Vec3_NormalizeXZ((const Vec3 *)&forward, (Vec3 *)&flat);
+            out->y = Vec3_GetYaw((Vec3 *)&flat);
         }
         ReadBodyBone(unit, &m);
         int k = unit->GetKind();
         if (k == 0x57 || k == 0x58 || k == 0x59 || k == 0x5A || k == 0x5B)
             m.w.y += 0.5f;
-        Pos3W *pp = &p, *rp = &r;
+        Pos3W *pp = &p, *targetPtr = &target;
         ReadOrigin(p, m);
-        float len = kind != 0xC ? 0.25f : 0.0f;
-        Vec3_NormalizeXZ((const Vec3 *)&d, (Vec3 *)&n);
-        Scale(t, n, len);
-        Add(r, p, t);
+        float length = kind != 0xC ? 0.25f : 0.0f;
+        Vec3_NormalizeXZ((const Vec3 *)&forward, (Vec3 *)&dir);
+        Scale(step, dir, length);
+        Add(target, p, step);
         if (kind == 0xB) {
-            Pos3W c, f, q;
-            Rn g;
-            float a = g.NextFloat() + -0.5f;
-            float b = g.NextFloat() * 0.6f + -0.3f;
+            Pos3W towards, sideStep, sideDir;
+            Rn rng;
+            float a = rng.NextFloat() + -0.5f;
+            float b = rng.NextFloat() * 0.6f + -0.3f;
             Pos3W up(0.0f, 1.0f, 0.0f);
             Pos3W side;
-            Pos3W *ps = &side;
-            Sub(c, *rp, *pp);
-            Rp(ps, c, up, 90.0f);
-            NrmTo(q, *ps);
-            Scale(f, q, a);
-            r += f;
-            r.y += b;
+            Pos3W *sidePtr = &side;
+            Sub(towards, *targetPtr, *pp);
+            RotateAroundAxis(sidePtr, towards, up, 90.0f);
+            NormalizeTo(sideDir, *sidePtr);
+            Scale(sideStep, sideDir, a);
+            target += sideStep;
+            target.y += b;
         }
-        SetOrigin(m, r);
+        SetOrigin(m, target);
         break;
     }
     case 5:
     case 0x23:
         Bone(unit, 0x12C, &m);
-        fl = 1;
+        readsForward = 1;
         if (kind == 0x23) {
             Pos3W p;
             Pos3W *pp = &p;
@@ -513,13 +513,13 @@ M4 BattleUnit_GetEffectMatrix(BattleUnit *unit, int kind, Pos3W *out)
                 m = M4((M4 *)sceVfpuMatrix4RotY(&m, &m, 1.57079637f));
             else
                 m = M4((M4 *)sceVfpuMatrix4RotX(&m, &m, 1.57079637f));
-            PutL(m, p);
+            PutOrigin(m, p);
         }
         break;
     case 6:
     case 0x24:
         Bone(unit, 0x12D, &m);
-        fl = 1;
+        readsForward = 1;
         if (kind == 0x24) {
             Pos3W p;
             ReadOrigin(p, m);
@@ -529,47 +529,47 @@ M4 BattleUnit_GetEffectMatrix(BattleUnit *unit, int kind, Pos3W *out)
         }
         break;
     case 7: {
-        Pos3W t, n, d;
+        Pos3W step, dir, forward;
         Bone(unit, 0, &m);
-        ReadForward(d, m);
-        Pos3W *dp = &d;
+        ReadForward(forward, m);
+        Pos3W *dp = &forward;
         if (out) {
-            Pos3W e;
-            Vec3_NormalizeXZ((const Vec3 *)dp, (Vec3 *)&e);
-            out->y = Vec3_GetYaw((Vec3 *)&e);
+            Pos3W flat;
+            Vec3_NormalizeXZ((const Vec3 *)dp, (Vec3 *)&flat);
+            out->y = Vec3_GetYaw((Vec3 *)&flat);
         }
         ReadBodyBone(unit, &m);
         if (unit->GetKind() == 0x57 || unit->GetKind() == 0x58 || unit->GetKind() == 0x59 || unit->GetKind() == 0x5A ||
             unit->GetKind() == 0x5B)
             m.w.y += 0.5f;
-        float len = unit->GetKind() == 0x72 ? 2.0f : 1.0f;
+        float length = unit->GetKind() == 0x72 ? 2.0f : 1.0f;
         if (unit->GetKind() == 0x70 || unit->GetKind() == 0x71 || unit->GetKind() == 0x72 || unit->GetKind() == 0x73 ||
             unit->GetKind() == 0x74 || unit->GetKind() == 0x5C || unit->GetKind() == 0x5D || unit->GetKind() == 0x5E ||
             unit->GetKind() == 0x5F || unit->GetKind() == 0x60)
-            len = 2.0f;
+            length = 2.0f;
         Pos3W p(m.w.x, m.w.y, m.w.z);
-        Vec3_NormalizeXZ((const Vec3 *)dp, (Vec3 *)&n);
-        Scale(t, n, len);
-        Pos3W r = p + t;
-        SetOrigin(m, r);
+        Vec3_NormalizeXZ((const Vec3 *)dp, (Vec3 *)&dir);
+        Scale(step, dir, length);
+        Pos3W target = p + step;
+        SetOrigin(m, target);
         break;
     }
     case 8: {
         ReadBodyBone(unit, &m);
-        Pos3W c, f, q;
+        Pos3W towards, sideStep, sideDir;
         M4 foeMatrix = g_IdentityMatrix;
         BattleUnit *getEffectMatrixBattleUnit = unit->foe;
         if (Chara_GetKind(getEffectMatrixBattleUnit->actor) != 2)
             Bone(unit->foe, 2, &foeMatrix);
         else
             Bone(unit->foe, 0x384, &foeMatrix);
-        Pos3W a, b, d;
-        PlaceBetweenUnits(m, c, f, q, foeMatrix, a, b, d);
+        Pos3W a, b, forward;
+        PlaceBetweenUnits(m, towards, sideStep, sideDir, foeMatrix, a, b, forward);
         if (out) {
-            Pos3W e, h;
-            Sub(h, b, a);
-            Vec3_NormalizeXZ((const Vec3 *)&h, (Vec3 *)&e);
-            out->y = Vec3_GetYaw((Vec3 *)&e);
+            Pos3W flat, facing;
+            Sub(facing, b, a);
+            Vec3_NormalizeXZ((const Vec3 *)&facing, (Vec3 *)&flat);
+            out->y = Vec3_GetYaw((Vec3 *)&flat);
         }
         break;
     }
@@ -579,82 +579,82 @@ M4 BattleUnit_GetEffectMatrix(BattleUnit *unit, int kind, Pos3W *out)
     case 0xE:
     case 0xF:
     case 0x10: {
-        Pos3W t, n, d;
+        Pos3W step, dir, forward;
         m = (*(M4 *)unit->effectMatrix);
-        ReadForward(d, m);
+        ReadForward(forward, m);
         if (out) {
-            Pos3W e;
-            Vec3_NormalizeXZ((const Vec3 *)&d, (Vec3 *)&e);
-            out->y = Vec3_GetYaw((Vec3 *)&e);
+            Pos3W flat;
+            Vec3_NormalizeXZ((const Vec3 *)&forward, (Vec3 *)&flat);
+            out->y = Vec3_GetYaw((Vec3 *)&flat);
         }
         Pos3W p(m.w.x, m.w.y, m.w.z);
-        float len = kind == 0xD || kind == 0x10 ? -0.717859983f : -0.752210021f;
-        float h = kind == 0xD || kind == 0x10 ? 1.27844f : 1.63084996f;
+        float length = kind == 0xD || kind == 0x10 ? -0.717859983f : -0.752210021f;
+        float facing = kind == 0xD || kind == 0x10 ? 1.27844f : 1.63084996f;
         float w = kind == 0xD || kind == 0x10 ? 1.0f : 0.337769985f;
         float v = kind == 0xF || kind == 0x10 ? -w : w;
-        Vec3_NormalizeXZ((const Vec3 *)&d, (Vec3 *)&n);
-        Pos3W r;
-        Scale(t, n, len);
-        Add(r, p, t);
-        Pos3W *rp = &r;
+        Vec3_NormalizeXZ((const Vec3 *)&forward, (Vec3 *)&dir);
+        Pos3W target;
+        Scale(step, dir, length);
+        Add(target, p, step);
+        Pos3W *targetPtr = &target;
         {
-            Pos3W c, f, q;
+            Pos3W towards, sideStep, sideDir;
             Pos3W up(0.0f, 1.0f, 0.0f);
             Pos3W side;
-            Pos3W *ps = &side;
-            Sub(c, *rp, p);
-            Rp(ps, c, up, -90.0f);
-            NrmTo(q, *ps);
-            Scale(f, q, v);
-            r += f;
-            r.y = h;
+            Pos3W *sidePtr = &side;
+            Sub(towards, *targetPtr, p);
+            RotateAroundAxis(sidePtr, towards, up, -90.0f);
+            NormalizeTo(sideDir, *sidePtr);
+            Scale(sideStep, sideDir, v);
+            target += sideStep;
+            target.y = facing;
         }
-        SetOrigin(m, r);
+        SetOrigin(m, target);
         break;
     }
     case 0x11:
     case 0x12:
     case 0x13: {
-        Pos3W t, n, d;
+        Pos3W step, dir, forward;
         m = (*(M4 *)unit->effectMatrix);
-        ReadForward(d, m);
+        ReadForward(forward, m);
         if (out) {
-            Pos3W e;
-            Vec3_NormalizeXZ((const Vec3 *)&d, (Vec3 *)&e);
-            out->y = Vec3_GetYaw((Vec3 *)&e);
+            Pos3W flat;
+            Vec3_NormalizeXZ((const Vec3 *)&forward, (Vec3 *)&flat);
+            out->y = Vec3_GetYaw((Vec3 *)&flat);
         }
         Pos3W p(m.w.x, m.w.y, m.w.z);
-        float len = 0.0f, h = 0.0f, w = 0.0f;
+        float length = 0.0f, facing = 0.0f, w = 0.0f;
         if (kind == 0x11) {
             w = 1.31355f;
-            h = 1.75331998f;
-            len = 28.7700195f;
+            facing = 1.75331998f;
+            length = 28.7700195f;
         } else if (kind == 0x12) {
             w = 0.265500009f;
-            h = 2.81262994f;
-            len = 28.7191906f;
+            facing = 2.81262994f;
+            length = 28.7191906f;
         } else if (kind == 0x13) {
             w = -0.807500005f;
-            h = 1.84503996f;
-            len = 28.7780895f;
+            facing = 1.84503996f;
+            length = 28.7780895f;
         }
-        Vec3_NormalizeXZ((const Vec3 *)&d, (Vec3 *)&n);
-        Scale(t, n, len);
-        Pos3W r = p + t;
-        Pos3W *rp = &r;
+        Vec3_NormalizeXZ((const Vec3 *)&forward, (Vec3 *)&dir);
+        Scale(step, dir, length);
+        Pos3W target = p + step;
+        Pos3W *targetPtr = &target;
         {
-            Pos3W c, f, q;
+            Pos3W towards, sideStep, sideDir;
             Pos3W up(0.0f, 1.0f, 0.0f);
             Pos3W side;
-            Pos3W *ps = &side;
-            Sub(c, *rp, p);
-            Rp(ps, c, up, -90.0f);
-            NrmTo(q, *ps);
-            Scale(f, q, w);
-            r += f;
-            r.y = h;
+            Pos3W *sidePtr = &side;
+            Sub(towards, *targetPtr, p);
+            RotateAroundAxis(sidePtr, towards, up, -90.0f);
+            NormalizeTo(sideDir, *sidePtr);
+            Scale(sideStep, sideDir, w);
+            target += sideStep;
+            target.y = facing;
         }
-        SetOrigin(m, r);
+        SetOrigin(m, target);
         break;
     }
         BONE_ROW(0x14, 0x12C)
@@ -663,33 +663,33 @@ M4 BattleUnit_GetEffectMatrix(BattleUnit *unit, int kind, Pos3W *out)
         BONE_ROW(0x17, 0x12F)
         BONE_ROW(0x18, 0x131)
     case 0x19: {
-        Pos3W t, n, q, d;
+        Pos3W step, dir, sideDir, forward;
         Bone(unit, 0, &m);
-        ReadForward(d, m);
+        ReadForward(forward, m);
         if (out) {
-            Pos3W e;
-            Vec3_NormalizeXZ((const Vec3 *)&d, (Vec3 *)&e);
-            out->y = Vec3_GetYaw((Vec3 *)&e);
+            Pos3W flat;
+            Vec3_NormalizeXZ((const Vec3 *)&forward, (Vec3 *)&flat);
+            out->y = Vec3_GetYaw((Vec3 *)&flat);
         }
         Bone(unit, 8, &m);
         Pos3W p(m.w.x, m.w.y, m.w.z);
-        Vec3_NormalizeXZ((const Vec3 *)&d, (Vec3 *)&n);
-        Scale(t, n, 1.5f);
-        Pos3W r = p + t;
-        Pos3W *rp = &r;
-        Rn g;
-        float a = g.NextFloat() * 2.4f + -1.2f;
-        float b = g.NextFloat() * 1.7f + -0.5f;
+        Vec3_NormalizeXZ((const Vec3 *)&forward, (Vec3 *)&dir);
+        Scale(step, dir, 1.5f);
+        Pos3W target = p + step;
+        Pos3W *targetPtr = &target;
+        Rn rng;
+        float a = rng.NextFloat() * 2.4f + -1.2f;
+        float b = rng.NextFloat() * 1.7f + -0.5f;
         Pos3W up(0.0f, 1.0f, 0.0f);
         Pos3W side;
-        Pos3W *ps = &side;
-        Sub(n, *rp, p);
-        Rp(ps, n, up, 90.0f);
-        NrmTo(q, *ps);
-        Scale(t, q, a);
-        r += t;
-        r.y += b;
-        SetOrigin(m, r);
+        Pos3W *sidePtr = &side;
+        Sub(dir, *targetPtr, p);
+        RotateAroundAxis(sidePtr, dir, up, 90.0f);
+        NormalizeTo(sideDir, *sidePtr);
+        Scale(step, sideDir, a);
+        target += step;
+        target.y += b;
+        SetOrigin(m, target);
         break;
     }
     case 0x1A:
@@ -699,46 +699,46 @@ M4 BattleUnit_GetEffectMatrix(BattleUnit *unit, int kind, Pos3W *out)
     case 0x1E:
     case 0x1F:
     case 0x20: {
-        Pos3W t, n, d;
+        Pos3W step, dir, forward;
         Bone(unit, 0, &m);
-        ReadForward(d, m);
-        Model_GetWorldMatrixById((Model *)Md(unit), JointBone(kind - 0x1A), &m);
-        fl = 1;
+        ReadForward(forward, m);
+        Model_GetWorldMatrixById((Model *)ModelOf(unit), JointBone(kind - 0x1A), &m);
+        readsForward = 1;
         Pos3W p(m.w.x, m.w.y, m.w.z);
-        Vec3_NormalizeXZ((const Vec3 *)&d, (Vec3 *)&n);
-        Scale(t, n, 1.0f);
-        Pos3W r = p + t;
-        SetOrigin(m, r);
+        Vec3_NormalizeXZ((const Vec3 *)&forward, (Vec3 *)&dir);
+        Scale(step, dir, 1.0f);
+        Pos3W target = p + step;
+        SetOrigin(m, target);
         break;
     }
     case 0x22: {
-        Pos3W t, n, d;
+        Pos3W step, dir, forward;
         Bone(unit, 0, &m);
-        ReadForward(d, m);
-        Pos3W *dp = &d;
+        ReadForward(forward, m);
+        Pos3W *dp = &forward;
         if (out) {
-            Pos3W e;
-            Vec3_NormalizeXZ((const Vec3 *)dp, (Vec3 *)&e);
-            out->y = Vec3_GetYaw((Vec3 *)&e);
+            Pos3W flat;
+            Vec3_NormalizeXZ((const Vec3 *)dp, (Vec3 *)&flat);
+            out->y = Vec3_GetYaw((Vec3 *)&flat);
         }
         ReadBodyBone(unit, &m);
         Pos3W p(m.w.x, 0.0f, m.w.z);
-        Vec3_NormalizeXZ((const Vec3 *)dp, (Vec3 *)&n);
-        Scale(t, n, -1.0f);
-        Pos3W r = p + t;
-        m.w.x = r.x;
+        Vec3_NormalizeXZ((const Vec3 *)dp, (Vec3 *)&dir);
+        Scale(step, dir, -1.0f);
+        Pos3W target = p + step;
+        m.w.x = target.x;
         m.w.y = 0.3f;
-        m.w.z = r.z;
+        m.w.z = target.z;
         break;
     }
     case 0x21:
         break;
     }
-    if (out && fl) {
-        Pos3W e, h;
-        ReadForward(h, m);
-        Vec3_NormalizeXZ((const Vec3 *)&h, (Vec3 *)&e);
-        out->y = Vec3_GetYaw((Vec3 *)&e);
+    if (out && readsForward) {
+        Pos3W flat, facing;
+        ReadForward(facing, m);
+        Vec3_NormalizeXZ((const Vec3 *)&facing, (Vec3 *)&flat);
+        out->y = Vec3_GetYaw((Vec3 *)&flat);
     }
     return m;
 }
@@ -755,34 +755,34 @@ inline bool Has(EffectGroup *group, int slot, int id)
     return (group[slot].flags[word] & (1 << bit)) != 0;
 }
 
-int BattleUnit_GetEffects(BattleUnit *unit, int *turns, int *vals, int mode, int id)
+int BattleUnit_GetEffects(BattleUnit *unit, int *turns, int *ids, int mode, int id)
 {
-    int n = 0;
+    int count = 0;
     for (int i = 0; i < 2; i++) {
-        vals[i] = 0;
+        ids[i] = 0;
         turns[i] = 0;
     }
     if (Has(unit->effects, 0, id)) {
         turns[0] = unit->GetEffectTurns(0, id);
-        vals[0] = unit->GetEffectId(0, id);
-        n = 1;
+        ids[0] = unit->GetEffectId(0, id);
+        count = 1;
     }
     if ((mode == 1 || mode == -1) && Has(unit->effects, 2, id)) {
-        turns[n] = unit->GetEffectTurns(2, id);
-        vals[n] = unit->GetEffectId(2, id);
-        n++;
+        turns[count] = unit->GetEffectTurns(2, id);
+        ids[count] = unit->GetEffectId(2, id);
+        count++;
     }
     if ((mode == 2 || mode == -1) && Has(unit->effects, 1, id)) {
-        turns[n] = unit->GetEffectTurns(1, id);
-        vals[n] = unit->GetEffectId(1, id);
-        n++;
+        turns[count] = unit->GetEffectTurns(1, id);
+        ids[count] = unit->GetEffectId(1, id);
+        count++;
     }
     if ((mode == 3 || mode == -1) && Has(unit->effects, 3, id)) {
-        turns[n] = unit->GetEffectTurns(3, id);
-        vals[n] = unit->GetEffectId(3, id);
-        n++;
+        turns[count] = unit->GetEffectTurns(3, id);
+        ids[count] = unit->GetEffectId(3, id);
+        count++;
     }
-    return n;
+    return count;
 }
 
 struct CmdRow {
@@ -867,37 +867,37 @@ inline BattleUnit *UnitAt(BattleUnit **units, int i)
     return i < 0 || i >= 4 ? 0 : units[i];
 }
 
-inline float Boost(int n)
+inline float Boost(int level)
 {
-    return ((float)(n * n) + 100.0f) / 100.0f;
+    return ((float)(level * level) + 100.0f) / 100.0f;
 }
 
-inline int Resist(BattleUnit *unit, int k)
+inline int ResistOf(BattleUnit *unit, int kind)
 {
-    int r = 0;
-    switch (k) {
+    int resist = 0;
+    switch (kind) {
     case 1:
-        r = Chara_GetAilmentResist(unit->actor);
+        resist = Chara_GetAilmentResist(unit->actor);
         break;
     case 2:
-        r = Chara_GetEffectResist2(unit->actor);
+        resist = Chara_GetEffectResist2(unit->actor);
         break;
     case 3:
-        r = Chara_GetEffectResist3(unit->actor);
+        resist = Chara_GetEffectResist3(unit->actor);
         break;
     case 4:
-        r = Chara_GetEffectResist4(unit->actor);
+        resist = Chara_GetEffectResist4(unit->actor);
         break;
     case 5: {
-        int x = Chara_GetEffectResist5(unit->actor);
-        if (x == 1)
-            r = 0;
+        int resist5 = Chara_GetEffectResist5(unit->actor);
+        if (resist5 == 1)
+            resist = 0;
         else
-            r = 255;
+            resist = 255;
         break;
     }
     }
-    return r;
+    return resist;
 }
 
 static inline int AdjustEffectRate(BattleUnit *unit, int pct, int stat, BattleUnit *target, int rate)
@@ -1052,7 +1052,7 @@ int BattleUnit_TryAddEffect(
                 succeeds = 0;
                 target->hitFlags |= HIT_EFFECT_BLOCKED;
             } else if (chance > 0 && !immune) {
-                int resistance = Resist(unit, group);
+                int resistance = ResistOf(unit, group);
                 if (resistance >= 255) {
                     succeeds = 0;
                     target->hitFlags |= HIT_NO_EFFECT;
@@ -1419,12 +1419,12 @@ void BattleUnit_TickSeals(BattleUnit *unit, bool phase)
 
 struct Chara;
 
-inline int Shown(const BattleUnit *self, int sd)
+inline int Shown(const BattleUnit *self, int onlyPlayer)
 {
-    int r = 1;
-    if (sd && self->side != 0 && self->side != 2)
-        r = 0;
-    return r;
+    int shown = 1;
+    if (onlyPlayer && self->side != 0 && self->side != 2)
+        shown = 0;
+    return shown;
 }
 
 inline bool Any(BattleUnit *unit)
@@ -1863,9 +1863,9 @@ inline int CountEffect(const BattleUnit *unit, int id)
     return count;
 }
 
-inline bool AnyF(const BattleUnit *self, int k)
+inline bool HasAnyEffect(const BattleUnit *self, int effect)
 {
-    return CountEffect(self, k) > 0;
+    return CountEffect(self, effect) > 0;
 }
 
 #define AILMENT_ROW(op, flag)                                                                                          \
@@ -1878,7 +1878,7 @@ inline bool AnyF(const BattleUnit *self, int k)
         break;
 #define EFFECT_ROW(op, effect)                                                                                         \
     case op:                                                                                                           \
-        result = AnyF(unit, effect);                                                                                   \
+        result = HasAnyEffect(unit, effect);                                                                           \
         break;
 
 bool BattleUnit_HasEffectOp(BattleUnit *unit, int kind)

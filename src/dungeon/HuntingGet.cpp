@@ -71,14 +71,14 @@ HuntingGet *HuntingGet_Ctor(HuntingGet *huntingGet, int state)
     return huntingGet;
 }
 
-void HuntingGet_Dtor(HuntingGet *huntingGet, int f)
+void HuntingGet_Dtor(HuntingGet *huntingGet, int flags)
 {
     if (huntingGet) {
         huntingGet->vtable = HuntingGet_vtable;
         HuntingGet_Unload(huntingGet);
         g_HuntingGet = 0;
         Task_Dtor((Task *)huntingGet, 0);
-        if (f & 1)
+        if (flags & 1)
             Mem_Free(huntingGet);
     }
 }
@@ -139,7 +139,7 @@ void HuntingGet_Draw(HuntingGet *huntingGet)
         Mob_Draw(huntingGet->mob->layout, 0.0f, 0.0f, 0);
 }
 
-inline bool Idle()
+inline bool IsCirclePressed()
 {
     return g_Pad.btn[PAD_CIRCLE].pressed == PAD_PRESSED;
 }
@@ -163,12 +163,12 @@ void HuntingGet_Update(HuntingGet *huntingGet)
                 huntingGet->step = 12;
             break;
         case 12: {
-            bool go = false;
-            if (Idle() && !(huntingGet->flags & 1))
-                go = true;
+            bool closes = false;
+            if (IsCirclePressed() && !(huntingGet->flags & 1))
+                closes = true;
             if (g_HuntingGet->flags & 2)
-                go = true;
-            if (go) {
+                closes = true;
+            if (closes) {
                 Mob_Play(huntingGet->mob, -1, HuntingGet_GetMotion(huntingGet, 1), 0);
                 huntingGet->step = 13;
             }
@@ -190,11 +190,11 @@ void HuntingGet_Update(HuntingGet *huntingGet)
     }
 }
 
-int HuntingGet_GetMotion(HuntingGet *huntingGet, int k)
+int HuntingGet_GetMotion(HuntingGet *huntingGet, int isClosing)
 {
     switch (huntingGet->state) {
     case 0:
-        switch (k) {
+        switch (isClosing) {
         case 0:
             return 0;
         case 1:
@@ -202,7 +202,7 @@ int HuntingGet_GetMotion(HuntingGet *huntingGet, int k)
         }
         break;
     case 1:
-        switch (k) {
+        switch (isClosing) {
         case 0:
             return 1;
         case 1:
@@ -210,7 +210,7 @@ int HuntingGet_GetMotion(HuntingGet *huntingGet, int k)
         }
         break;
     case 2:
-        switch (k) {
+        switch (isClosing) {
         case 0:
             return 0;
         case 1:
@@ -218,7 +218,7 @@ int HuntingGet_GetMotion(HuntingGet *huntingGet, int k)
         }
         break;
     case 3:
-        switch (k) {
+        switch (isClosing) {
         case 0:
             return 1;
         case 1:

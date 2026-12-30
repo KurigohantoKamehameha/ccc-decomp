@@ -7,7 +7,7 @@ typedef struct Item Item;
 extern "C" {
 #endif
 #ifdef __cplusplus
-int SkillEntry_GetIfUnlocked(Item *item, int n, unsigned char any);
+int SkillEntry_GetIfUnlocked(Item *item, int level, unsigned char ignoresLevel);
 }
 #endif
 

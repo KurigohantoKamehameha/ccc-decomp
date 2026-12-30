@@ -491,28 +491,28 @@ inline unsigned char Locked(Battle *battle, int i)
     return r;
 }
 
-int Battle_CheckUnitDown(Battle *battle, int i, unsigned char quick)
+int Battle_CheckUnitDown(Battle *battle, int i, unsigned char onlyChecks)
 {
-    bool r = 0;
-    int pad[2];
-    int *w = pad;
+    bool isDown = 0;
+    int unused[2];
+    int *unusedPtr = unused;
     BattleUnit *unit = At(battle->units, i);
     int locked = Locked(battle, i);
     if (BattleUnit_IsDead(unit) && !locked) {
-        if (quick)
-            r = 1;
+        if (onlyChecks)
+            isDown = 1;
         else if (unit->state != 6 && HasEffect(unit, 0x14)) {
             battle->revived[i] = 1;
-            int n = unit->GetEffectTurns(0, 0x14);
-            battle->reviveHpPercent[i] = n < 1 ? 1 : n;
+            int percent = unit->GetEffectTurns(0, 0x14);
+            battle->reviveHpPercent[i] = percent < 1 ? 1 : percent;
             unit->ClearEffect(0, 0x14);
         } else {
             if (unit->state != 6)
                 BattleUnit_StartAction(unit, 6);
-            r = 1;
+            isDown = 1;
         }
     }
-    return r;
+    return isDown;
 }
 
 typedef struct UnitStep {
@@ -817,14 +817,14 @@ void Battle_PlayStartVoice(Battle *battle, int side)
     }
 }
 
-inline int Is4(int id)
+inline int IsMainServantId(int id)
 {
     if (id == CHARA_SABER || id == CHARA_ARCHER || id == CHARA_CASTER || id == CHARA_GILGAMESH)
         return 1;
     return 0;
 }
 
-inline unsigned char Is5(int id)
+inline unsigned char IsPlayableServantId(int id)
 {
     int r = 0;
     if (id == CHARA_SABER || id == CHARA_ARCHER || id == CHARA_CASTER || id == CHARA_GILGAMESH ||
@@ -838,9 +838,9 @@ inline int Lv(int r, const unsigned char &w)
     return r < 3 ? 0xF : w ? 0xE : 0xF;
 }
 
-inline int PickStartVoice(Rng &g, const int *voices, int count, const int *extra, int extraCount)
+inline int PickStartVoice(Rng &rng, const int *voices, int count, const int *extra, int extraCount)
 {
-    int i = g.Next() % (extraCount + count);
+    int i = rng.Next() % (extraCount + count);
     int voice;
     if (i >= count) {
         i -= count;
@@ -909,7 +909,7 @@ void Battle_PlayTurnVoice(Battle *battle)
             charaKinds[i] = Chara_GetKind(unit->actor);
         }
     }
-    unsigned char isPartner = Is5(ids[0]);
+    unsigned char isPartner = IsPlayableServantId(ids[0]);
     unsigned char isEarly = Story_IsEarly();
     bool hasMaster = units.u[1]->master != 0;
     int saysExtra = 0;
@@ -968,7 +968,7 @@ void Battle_PlayTurnVoice(Battle *battle)
                 mode = costumes->word;
             }
             if (unit) {
-                if (Is4(unit->kind) && Flag_Get(FLAG_AI_MOTIONS_OFF))
+                if (IsMainServantId(unit->kind) && Flag_Get(FLAG_AI_MOTIONS_OFF))
                     startLine = -1;
                 else if (ids[0] == 0x11) {
                     if (k == 0 && charaKinds[1] != 1)
@@ -1136,7 +1136,7 @@ void Battle_PlayTurnVoice(Battle *battle)
         }
     }
     if (speaker && voice != -1) {
-        if (Is4(speaker->kind) && Flag_Get(FLAG_AI_MOTIONS_OFF))
+        if (IsMainServantId(speaker->kind) && Flag_Get(FLAG_AI_MOTIONS_OFF))
             return;
         BattleUnit_PlayVoice(speaker, voice, arg);
     }

@@ -42,14 +42,14 @@ void PropTable_Destroy(void)
     }
 }
 
-int PropTable_Load(int id, int slot, int a, int b)
+int PropTable_Load(int name, int slot, int a, int b)
 {
-    char buf[0x100];
-    sprintf(buf, "field_new/%03d/%s.psp.Im", g_GameState.area, id);
-    g_PropModels[slot] = FieldModel_New(buf, a, b, 0, 0.1f);
+    char path[0x100];
+    sprintf(path, "field_new/%03d/%s.psp.Im", g_GameState.area, name);
+    g_PropModels[slot] = FieldModel_New(path, a, b, 0, 0.1f);
     if (g_PropModels[slot] == 0)
         return 0;
-    strcpy(g_PropModels[slot] + 4, buf);
+    strcpy(g_PropModels[slot] + 4, path);
     return 1;
 }
 

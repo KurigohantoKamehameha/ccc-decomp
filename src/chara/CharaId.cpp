@@ -285,56 +285,56 @@ int CharaId_GetResourceIndex(int id)
 
 int CharaId_GetHouguMotion(int id)
 {
-    int r = -1;
+    int motion = -1;
     if (id == CHARA_SABER)
-        r = 7;
+        motion = 7;
     else if (id == CHARA_ARCHER)
-        r = 7;
+        motion = 7;
     else if (id == CHARA_CASTER)
-        r = 7;
+        motion = 7;
     else if (id == CHARA_CU_CHULAINN)
-        r = 7;
+        motion = 7;
     else if (id == 0x16)
-        r = 7;
+        motion = 7;
     else if (id == 0x17)
-        r = 7;
+        motion = 7;
     else if (id == CHARA_ROBIN)
-        r = 7;
+        motion = 7;
     else if (id == 0x19)
-        r = 7;
+        motion = 7;
     else if (id == 0x1B)
-        r = 7;
+        motion = 7;
     else if (id == 0x1C)
-        r = 7;
+        motion = 7;
     else if (id == 0x1D)
-        r = 7;
+        motion = 7;
     else if (id == CHARA_GAWAIN)
-        r = 7;
+        motion = 7;
     else if (id == CHARA_ELIZABETH)
-        r = 7;
+        motion = 7;
     else if (id == CHARA_ELIZABETH_2)
-        r = 7;
+        motion = 7;
     else if (id == CHARA_ELIZABETH_PARTNER)
-        r = 7;
+        motion = 7;
     else if (id == CHARA_MELTLILITH)
-        r = 7;
+        motion = 7;
     else if (id == CHARA_BB)
-        r = 7;
+        motion = 7;
     else if (id == CHARA_KIARA)
-        r = 7;
+        motion = 7;
     else if (id == CHARA_PASSIONLIP)
-        r = 7;
+        motion = 7;
     else if (id == CHARA_KARNA)
-        r = 7;
+        motion = 7;
     else if (id == CHARA_GILGAMESH)
-        r = 7;
+        motion = 7;
     else if (id == CHARA_ARCHER_3)
-        r = 7;
+        motion = 7;
     else if (id == CHARA_CASTER_3)
-        r = 7;
+        motion = 7;
     else if (id == CHARA_GAWAIN_2)
-        r = 7;
-    return r;
+        motion = 7;
+    return motion;
 }
 
 struct Table {
@@ -392,13 +392,13 @@ struct Table {
 
 int CharaId_GetSoundBank(int id)
 {
-    int r = -1;
+    int bank = -1;
     if (id >= 0 && id < 0x2F) {
         static Table t;
-        r = t.F(id);
+        bank = t.F(id);
     } else if (id >= 0x39 && id < 0x98)
-        r = 0x3E;
-    return r;
+        bank = 0x3E;
+    return bank;
 }
 
 int CharaId_LoadSoundBank(int id)

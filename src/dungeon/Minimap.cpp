@@ -68,22 +68,22 @@ extern Off g_MinimapRevealOffsets[9];
 
 void Minimap_RevealAround(Minimap *minimap, Vec3 *pos, int area)
 {
-    Off offs[9];
-    int bits;
-    memcpy(offs, g_MinimapRevealOffsets, 0x48);
-    bits = Area_GetSaveIndex(area);
-    if (bits != -1 && minimap != 0) {
+    Off offsets[9];
+    int saveIndex;
+    memcpy(offsets, g_MinimapRevealOffsets, 0x48);
+    saveIndex = Area_GetSaveIndex(area);
+    if (saveIndex != -1 && minimap != 0) {
         int cx = (pos->x - ((DungeonMapGrid *)minimap->grid)->originX) * 0.25f;
         int cy = (pos->z - ((DungeonMapGrid *)minimap->grid)->originZ) * 0.25f;
         int i;
         for (i = 0; i < 9; i++) {
-            int x = cx + offs[i].dx;
+            int x = cx + offsets[i].dx;
             int y;
             Cell *cell;
             RoomObj *obj;
             if (x < 0 || x >= ((DungeonMapGrid *)minimap->grid)->width)
                 continue;
-            y = cy + offs[i].dy;
+            y = cy + offsets[i].dy;
             if (y < 0 || y >= ((DungeonMapGrid *)minimap->grid)->height)
                 continue;
             cell = &((Cell *)minimap->cells)[y * ((DungeonMapGrid *)minimap->grid)->width + x];
@@ -93,9 +93,9 @@ void Minimap_RevealAround(Minimap *minimap, Vec3 *pos, int area)
             if (obj != 0 && i != 0 && (obj->flags & FIELD_OBJ_DISABLED))
                 continue;
             if (area == 0x6F)
-                SaveBit_Set(bits, x, y - 1);
+                SaveBit_Set(saveIndex, x, y - 1);
             else
-                SaveBit_Set(bits, x, y);
+                SaveBit_Set(saveIndex, x, y);
         }
     }
 }

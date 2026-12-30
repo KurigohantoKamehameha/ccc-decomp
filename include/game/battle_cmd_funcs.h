@@ -18,14 +18,14 @@ extern "C" {
 void BattleCmd_ChangeByInput(int *st, BattleHud *battleHud);
 int BattleCmd_FromSkillSlot(int slot);
 int BattleCmd_GetHitKind(int cmd);
-int BattleCmd_GetMatchup(int a, int b);
+int BattleCmd_GetMatchup(int cmd, int matchup);
 int BattleCmd_GetSkillSlot(int cmd);
 int BattleCmd_IsAttack(int cmd);
 int BattleCmd_IsBreak(int cmd);
 int BattleCmd_IsGuard(int cmd);
 int BattleCmd_IsHougu(int cmd);
 int BattleCmd_IsNone(int cmd);
-unsigned char BattleCmd_IsPressed(int k);
+unsigned char BattleCmd_IsPressed(int cmd);
 int BattleCmd_IsRandom(int cmd);
 int BattleCmd_IsRandomAfterPrev(int cmd);
 int BattleCmd_IsReadEven(int cmd);

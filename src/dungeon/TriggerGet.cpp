@@ -22,11 +22,11 @@ void TriggerGet_Open(void)
     if (g_TriggerGet != 0) {
         return;
     }
-    int r0 = (int)Mem_New(0x54);
-    if (r0 == 0) {
+    int memory = (int)Mem_New(0x54);
+    if (memory == 0) {
         return;
     }
-    TriggerGet_Ctor((TriggerGet *)r0);
+    TriggerGet_Ctor((TriggerGet *)memory);
 }
 
 int TriggerGet_IsOpen(void)
@@ -45,14 +45,14 @@ TriggerGet *TriggerGet_Ctor(TriggerGet *triggerGet)
     return triggerGet;
 }
 
-void TriggerGet_Dtor(TriggerGet *triggerGet, int f)
+void TriggerGet_Dtor(TriggerGet *triggerGet, int flags)
 {
     if (triggerGet) {
         triggerGet->vtable = TriggerGet_vtable;
         TriggerGet_ReleasePack(triggerGet);
         g_TriggerGet = 0;
         Task_Dtor((Task *)triggerGet, 0);
-        if (f & 1)
+        if (flags & 1)
             Mem_Free(triggerGet);
     }
 }
@@ -67,28 +67,28 @@ void TriggerGet_RequestPack(TriggerGet *triggerGet)
 
 void TriggerGet_LoadAssets(TriggerGet *triggerGet)
 {
-    float v[4];
-    int k;
-    v[0] = 240.0f;
-    v[1] = 136.0f;
-    v[2] = 0.0f;
+    float center[4];
+    int part;
+    center[0] = 240.0f;
+    center[1] = 136.0f;
+    center[2] = 0.0f;
     TexBank_Load("interface/triggerget/trigger_00.txb", 0x108, 0);
     LayoutRes_Load("interface/triggerget/trigger_get_all.dat", 0x47, (int)1);
     ResTable_Add("interface/triggerget/0000.mob", 0x1F);
-    Mob_MoveRootParts(LayoutRes_Get(0x47, 1), (const Vec3A *)v);
+    Mob_MoveRootParts(LayoutRes_Get(0x47, 1), (const Vec3A *)center);
     Mob_SetFrame(LayoutRes_Get(0x47, 1), 0x108);
     Mob_SetPriority(LayoutRes_Get(0x47, 1), 0xB);
     triggerGet->mob = Mob_CreateOrFail(1, LayoutRes_Get(0x47, 1), -1, 0, 0);
     *triggerGet->mob->packs = 0x1F;
-    k = Mob_FindPart(triggerGet->mob->layout, "shar_32x32_00");
-    if (k != -1) {
-        Mob_SetPartFrame(triggerGet->mob->layout, k, 0x134);
-        Mob_SetPartImage(triggerGet->mob->layout, k, 0, 0x134000C);
+    part = Mob_FindPart(triggerGet->mob->layout, "shar_32x32_00");
+    if (part != -1) {
+        Mob_SetPartFrame(triggerGet->mob->layout, part, 0x134);
+        Mob_SetPartImage(triggerGet->mob->layout, part, 0, 0x134000C);
     }
-    k = Mob_FindPart(triggerGet->mob->layout, "shar_32x32_01");
-    if (k != -1) {
-        Mob_SetPartFrame(triggerGet->mob->layout, k, 0x134);
-        Mob_SetPartImage(triggerGet->mob->layout, k, 0, 0x134000C);
+    part = Mob_FindPart(triggerGet->mob->layout, "shar_32x32_01");
+    if (part != -1) {
+        Mob_SetPartFrame(triggerGet->mob->layout, part, 0x134);
+        Mob_SetPartImage(triggerGet->mob->layout, part, 0, 0x134000C);
     }
 }
 
@@ -143,7 +143,7 @@ void TriggerGet_Draw(TriggerGet *triggerGet)
         Mob_Draw(triggerGet->mob->layout, 0.0f, 0.0f, 0);
 }
 
-inline bool Idle()
+inline bool IsCirclePressed()
 {
     return g_Pad.btn[PAD_CIRCLE].pressed == PAD_PRESSED;
 }
@@ -167,7 +167,7 @@ void TriggerGet_Update(TriggerGet *triggerGet)
                 triggerGet->step = 12;
             break;
         case 12:
-            if (Idle()) {
+            if (IsCirclePressed()) {
                 Mob_Play(triggerGet->mob, -1, 1, 0);
                 triggerGet->step = 13;
             }

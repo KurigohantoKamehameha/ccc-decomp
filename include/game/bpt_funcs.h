@@ -11,14 +11,14 @@ void *Bpt_Ctor(Bpt *bpt);
 void Bpt_Delete(void);
 void Bpt_Disable(void);
 void Bpt_Draw(Bpt *bpt);
-void Bpt_Dtor(Bpt *bpt, int f);
+void Bpt_Dtor(Bpt *bpt, int flags);
 void Bpt_Init(Bpt *bpt);
 void Bpt_Close(void);
 void Bpt_Open(int text, int icon);
 void Bpt_Reset(Bpt *bpt);
 void Bpt_Start(Bpt *bpt, unsigned int text, unsigned int icon, int unused);
 void Bpt_StartClose(Bpt *bpt);
-void Bpt_Update(Bpt *fade);
+void Bpt_Update(Bpt *bpt);
 #ifdef __cplusplus
 }
 #endif

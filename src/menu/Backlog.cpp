@@ -35,14 +35,14 @@ struct T;
 bool Backlog_CreateInstance(void)
 {
     if (!g_Backlog) {
-        T *r = 0;
-        T *p = (T *)Mem_New(0x100);
-        if (p) {
-            Backlog_Ctor((Backlog *)p);
-            r = p;
+        T *backlog = 0;
+        T *created = (T *)Mem_New(0x100);
+        if (created) {
+            Backlog_Ctor((Backlog *)created);
+            backlog = created;
         }
-        g_Backlog = (Task *)r;
-        Backlog_LoadMob((Backlog *)r);
+        g_Backlog = (Task *)backlog;
+        Backlog_LoadMob((Backlog *)backlog);
     }
     return g_Backlog != 0;
 }
@@ -60,11 +60,11 @@ int Backlog_Get(void)
     return (int)g_Backlog;
 }
 
-void Backlog_SetBuffer(Backlog *backlog, int p1)
+void Backlog_SetBuffer(Backlog *backlog, int log)
 {
     backlog->state = 0;
-    backlog->log = (void *)(p1);
-    if (p1 == 0) {
+    backlog->log = (void *)(log);
+    if (log == 0) {
         return;
     }
     Backlog_ClearLines(backlog);
@@ -222,11 +222,11 @@ void Backlog_OpenCurrent(void)
 
 int Backlog_IsOpen(void)
 {
-    int r0 = Backlog_Get();
-    if (r0 == 0) {
+    int backlog = Backlog_Get();
+    if (backlog == 0) {
         return 0;
     }
-    int isShown = Backlog_IsShown(r0);
+    int isShown = Backlog_IsShown(backlog);
     return isShown;
 }
 
@@ -235,7 +235,7 @@ inline void PlaySe(int id, bool isCommon, int unused, int volume, int pan)
     Sound_PlaySeIndex(g_Sound, id, isCommon, unused, volume, pan);
 }
 
-inline unsigned char Released(Pad *pad, int i)
+inline unsigned char IsPressed(Pad *pad, int i)
 {
     return pad->btn[i].pressed == 0;
 }
@@ -261,7 +261,7 @@ void Backlog_Update(Backlog *backlog)
         int dir = 0;
         int old = (int)backlog->scrollOffset;
         Pad *pad = &g_Pad;
-        if (Released(pad, 11) || Released(pad, 10)) {
+        if (IsPressed(pad, 11) || IsPressed(pad, 10)) {
             backlog->step = 30;
             backlog->mob->flags &= ~MOB_LOOPS;
             Mob_Play(backlog->mob, -1, 1, 0);

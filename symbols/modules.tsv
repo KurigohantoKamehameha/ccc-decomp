@@ -1504,7 +1504,7 @@
 0887308C	CharaAssets_IsReady	?
 0887309C	CharaAssets_GetPartnerId	?
 088730A4	CharaAssets_GetPlayerId	?
-088730AC	CharaAssets_Release	chara
+088730AC	CharaAssets_StartLoad	chara
 08873254	DeadEnd_Open	?
 088732F0	DeadEnd_Close	?
 0887332C	DeadEnd_IsDone	?

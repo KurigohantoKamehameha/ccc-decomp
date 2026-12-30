@@ -77,8 +77,8 @@ void GameOverState_Close(int unused0, int unused1, int unused2, int unused3)
 
 int GameOverState_UpdateClose(void)
 {
-    int r0 = GameOver_UpdateClose();
-    if (r0 == 0) {
+    int isReleased = GameOver_UpdateClose();
+    if (isReleased == 0) {
         return 0;
     }
     GameOver_Destroy();

@@ -8,7 +8,7 @@ extern "C" {
 #endif
 TriggerUse *TriggerUse_Ctor(TriggerUse *triggerUse);
 void TriggerUse_Draw(TriggerUse *triggerUse);
-void TriggerUse_Dtor(TriggerUse *triggerUse, int f);
+void TriggerUse_Dtor(TriggerUse *triggerUse, int flags);
 int TriggerUse_IsOpen(void);
 void TriggerUse_LoadAssets(TriggerUse *triggerUse);
 void TriggerUse_Open(void);

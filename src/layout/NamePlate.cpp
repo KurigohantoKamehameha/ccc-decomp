@@ -32,19 +32,19 @@ int NamePlate_GetLayer(void)
     if (g_NamePlateLayer >= 0) {
         return g_NamePlateLayer;
     }
-    MobLayout *r0 = (MobLayout *)LayoutRes_Get(0x20, 0x1);
-    return r0->layer;
+    MobLayout *layout = (MobLayout *)LayoutRes_Get(0x20, 0x1);
+    return layout->layer;
 }
 
 int NamePlate_FindIconId(const char *name)
 {
-    int r = -1;
+    int id = -1;
     unsigned int i;
     for (i = 0; i < 0x26; i++) {
         if (strcmp(g_NamePlateIcons[i].name, name) == 0) {
-            r = g_NamePlateIcons[i].id;
+            id = g_NamePlateIcons[i].id;
             break;
         }
     }
-    return r;
+    return id;
 }

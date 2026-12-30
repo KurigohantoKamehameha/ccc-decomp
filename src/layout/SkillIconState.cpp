@@ -8,13 +8,13 @@ extern ScreenStateFunc SkillIcon_NoState_method;
 }
 
 extern "C" {
-StateOf<SkillIconParams> *SkillIconState_Ctor(StateOf<SkillIconParams> *s)
+StateOf<SkillIconParams> *SkillIconState_Ctor(StateOf<SkillIconParams> *owner)
 {
-    s->state.current = SkillIcon_NoState_method;
-    s->state.previous = SkillIcon_NoState_method;
-    s->state.phase = 0;
-    s->params.f0 = 0;
-    return s;
+    owner->state.current = SkillIcon_NoState_method;
+    owner->state.previous = SkillIcon_NoState_method;
+    owner->state.phase = 0;
+    owner->params.f0 = 0;
+    return owner;
 }
 }
 

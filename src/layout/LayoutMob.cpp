@@ -94,30 +94,30 @@ void LayoutMob_SetPartColorNamed(Mob *mob, const char *name, LayoutColor color)
 
 int LayoutMob_GetPartPosNamed(Mob *mob, int name, Vec4 *out)
 {
-    struct Vec4 v;
-    int i = LayoutMob_FindPart(mob, (const char *)name);
-    if (i < 0)
+    struct Vec4 pos;
+    int part = LayoutMob_FindPart(mob, (const char *)name);
+    if (part < 0)
         return 0;
-    v.x = 0.0f;
-    v.y = 0.0f;
-    v.z = 0.0f;
-    Mob_GetPartPos(mob->layout, i, &v);
-    out->x = v.x;
-    out->y = v.y;
+    pos.x = 0.0f;
+    pos.y = 0.0f;
+    pos.z = 0.0f;
+    Mob_GetPartPos(mob->layout, part, &pos);
+    out->x = pos.x;
+    out->y = pos.y;
     return 1;
 }
 
-bool LayoutMob_ShowPartNamed(Mob *mob, int id, bool on)
+bool LayoutMob_ShowPartNamed(Mob *mob, int name, bool shows)
 {
-    return LayoutMob_ShowPart(mob, (void *)LayoutMob_FindPart(mob, (const char *)id), on);
+    return LayoutMob_ShowPart(mob, (void *)LayoutMob_FindPart(mob, (const char *)name), shows);
 }
 
-bool LayoutMob_ShowPart(Mob *mob, void *part, bool on)
+bool LayoutMob_ShowPart(Mob *mob, void *part, bool shows)
 {
     struct MobPart *mobPart = LayoutMob_GetPart(mob, (int)part);
     if (!mobPart)
         return false;
-    if (on == true)
+    if (shows == true)
         mobPart->flags &= ~RENDER_TASK_NO_IMAGE;
     else
         mobPart->flags |= RENDER_TASK_NO_IMAGE;

@@ -30,7 +30,7 @@ void Backlog_LoadMob(Backlog *backlog);
 void Backlog_Open(Backlog *s);
 void Backlog_OpenCurrent(void);
 int Backlog_Push(Backlog *o, int a, int b);
-void Backlog_SetBuffer(Backlog *p0, int p1);
+void Backlog_SetBuffer(Backlog *p0, int log);
 void Backlog_SetCurrentBuffer(int a);
 void Backlog_Update(Backlog *s);
 #ifdef __cplusplus

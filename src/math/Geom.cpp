@@ -127,35 +127,35 @@ static inline float Clamp(const float *v, const float *lo, const float *hi)
 static inline void SphereVsSegmentSub(Vec3WA *out, const Vec3WA *from, const Vec3WA *to, Vec3WA *delta)
 {
     using namespace vec_ops;
-    Vec3WA w;
-    Vec3WA *pw = &w;
-    Vfpu_Vec3Sub(&w, from, to);
-    delta->x = w.x;
-    delta->y = w.y;
-    delta->z = w.z;
+    Vec3WA diff;
+    Vec3WA *diffPtr = &diff;
+    Vfpu_Vec3Sub(&diff, from, to);
+    delta->x = diff.x;
+    delta->y = diff.y;
+    delta->z = diff.z;
     *out = *delta;
 }
 
 static inline void SphereVsSegmentAdd(Vec3WA *out, const Vec3WA *from, const Vec3WA *to, Vec3WA *delta)
 {
     using namespace vec_ops;
-    Vec3WA w;
-    Vec3WA *pw = &w;
-    Vfpu_Vec3Add(&w, from, to);
-    delta->x = w.x;
-    delta->y = w.y;
-    delta->z = w.z;
+    Vec3WA sum;
+    Vec3WA *sumPtr = &sum;
+    Vfpu_Vec3Add(&sum, from, to);
+    delta->x = sum.x;
+    delta->y = sum.y;
+    delta->z = sum.z;
     *out = *delta;
 }
 
-static inline void SphereVsSegmentScale(Vec3WA *out, const Vec3WA *source, float k)
+static inline void SphereVsSegmentScale(Vec3WA *out, const Vec3WA *source, float factor)
 {
     using namespace vec_ops;
-    Vec3WA w;
-    Vfpu_Vec3Scale(&w, source, k);
-    out->x = w.x;
-    out->y = w.y;
-    out->z = w.z;
+    Vec3WA scaled;
+    Vfpu_Vec3Scale(&scaled, source, factor);
+    out->x = scaled.x;
+    out->y = scaled.y;
+    out->z = scaled.z;
 }
 
 int Geom_SphereVsSegment(
@@ -198,14 +198,14 @@ int Geom_SphereVsSegment(
     return 0;
 }
 
-inline Vec4A Neg(const Vec4A &a)
+inline Vec4A Neg(const Vec4A &vec)
 {
-    Vec4A r;
-    Vfpu_Vec4Scale(&r, &a, -1.0f);
-    return r;
+    Vec4A negated;
+    Vfpu_Vec4Scale(&negated, &vec, -1.0f);
+    return negated;
 }
 
-inline void NegS(Vec4A *out)
+inline void Negate(Vec4A *out)
 {
     *out = Neg(*out);
 }
@@ -242,7 +242,7 @@ int Geom_SphereVsPolygon(
             out->z = hit.z;
             if (d < 0.0f) {
                 out->w = d + rad;
-                NegS(out);
+                Negate(out);
             } else
                 out->w = rad - d;
             return 1;

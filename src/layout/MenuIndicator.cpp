@@ -39,10 +39,10 @@ void MenuIndicator_Init(Layout *indicator)
 
 void MenuIndicator_Release(Layout *layout)
 {
-    struct Vec4 v;
-    v.x = 0.0f;
-    v.y = 0.0f;
-    Layout_SetAllPartOffsets(layout, (const Vec2 *)&v);
+    struct Vec4 zero;
+    zero.x = 0.0f;
+    zero.y = 0.0f;
+    Layout_SetAllPartOffsets(layout, (const Vec2 *)&zero);
     Layout_Release(layout);
 }
 

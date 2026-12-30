@@ -34,14 +34,14 @@ struct T;
 void Choice_Open(void)
 {
     if (!g_Choice) {
-        T *r = 0;
-        T *p = (T *)Mem_New(0x290);
-        if (p) {
-            Choice_Ctor((Choice *)p);
-            r = p;
+        T *choice = 0;
+        T *created = (T *)Mem_New(0x290);
+        if (created) {
+            Choice_Ctor((Choice *)created);
+            choice = created;
         }
-        g_Choice = (Choice *)r;
-        Choice_LoadAssets((Choice *)r);
+        g_Choice = (Choice *)choice;
+        Choice_LoadAssets((Choice *)choice);
     }
 }
 
@@ -117,13 +117,13 @@ Choice *Choice_Ctor(Choice *choice)
     return choice;
 }
 
-void Choice_Dtor(Choice *choice, int f)
+void Choice_Dtor(Choice *choice, int flags)
 {
     if (choice) {
         choice->vtable = Choice_vtable;
         Layout_Dtor(&choice->surface, 2);
         Task_Dtor((Task *)choice, 0);
-        if (f & 1)
+        if (flags & 1)
             Mem_Free(choice);
     }
 }
@@ -156,28 +156,28 @@ inline void tint(Choice *choice, LayoutColor color)
     }
 }
 
-void Choice_Update(Choice *card)
+void Choice_Update(Choice *choice)
 {
     Vec2A pos;
-    Vec2A at;
+    Vec2A target;
     if ((*(void **)&g_GameState)) {
         return;
     }
-    Choice_UpdateInput(card);
-    Mob_Update(card->mob);
-    RenderTask_UpdateAll((MobLayout *)card->mob->layout);
-    Mob_UpdateParts((MobLayout *)card->mob->layout, 0, 0, 0);
-    MenuIndicator_Update(&card->surface);
-    int part = Mob_FindPart(card->mob->layout, "cursor");
+    Choice_UpdateInput(choice);
+    Mob_Update(choice->mob);
+    RenderTask_UpdateAll((MobLayout *)choice->mob->layout);
+    Mob_UpdateParts((MobLayout *)choice->mob->layout, 0, 0, 0);
+    MenuIndicator_Update(&choice->surface);
+    int part = Mob_FindPart(choice->mob->layout, "cursor");
     if (part == -1) {
         return;
     }
-    LayoutColor color = Mob_GetPartColor(card->mob->layout, part);
-    tint(card, color);
-    Mob_GetPartPos(card->mob->layout, part, &pos);
-    at.x = pos.x;
-    at.y = pos.y;
-    card->surface.pos = at;
+    LayoutColor color = Mob_GetPartColor(choice->mob->layout, part);
+    tint(choice, color);
+    Mob_GetPartPos(choice->mob->layout, part, &pos);
+    target.x = pos.x;
+    target.y = pos.y;
+    choice->surface.pos = target;
 }
 
 void Choice_DrawTask(int choice, int x, int y, int alpha)
@@ -246,35 +246,35 @@ void Choice_SetupParts(Choice *choice, int row, int unused)
     Layout_SetLayer(&choice->surface, 0);
 }
 
-void Choice_PositionCursor(Choice *screen)
+void Choice_PositionCursor(Choice *choice)
 {
     Vec4 position;
-    int part = Mob_FindPart(screen->mob->layout, "list_add");
+    int part = Mob_FindPart(choice->mob->layout, "list_add");
     position.x = 0.0f;
-    position.y = (float)screen->row * 21.0f - (float)(screen->rowCount * 21 / 2);
+    position.y = (float)choice->row * 21.0f - (float)(choice->rowCount * 21 / 2);
     position.z = 0.0f;
     if (part != -1)
-        Mob_SetPartOffset(screen->mob->layout, part, &position);
-    part = Mob_FindPart(screen->mob->layout, "answer");
+        Mob_SetPartOffset(choice->mob->layout, part, &position);
+    part = Mob_FindPart(choice->mob->layout, "answer");
     if (part != -1)
-        Mob_SetPartOffset(screen->mob->layout, part, &position);
-    part = Mob_FindPart(screen->mob->layout, "cursor");
+        Mob_SetPartOffset(choice->mob->layout, part, &position);
+    part = Mob_FindPart(choice->mob->layout, "cursor");
     if (part != -1)
-        Mob_SetPartOffset(screen->mob->layout, part, &position);
+        Mob_SetPartOffset(choice->mob->layout, part, &position);
 }
 
 extern "C" {
 extern PadRepeat g_Pad;
 }
 
-static inline bool Pad_Check(PadRepeat *padRepeat)
+static inline bool IsCirclePressed(PadRepeat *padRepeat)
 {
     return padRepeat->buttons[9].state == 0;
 }
 
-static inline void PlaySeB(int id, bool b)
+static inline void PlaySeB(int id, bool isCommon)
 {
-    Sound_PlaySeIndex(g_Sound, id, b ? 1 : 0, 0, 0x7F, 0x40);
+    Sound_PlaySeIndex(g_Sound, id, isCommon ? 1 : 0, 0, 0x7F, 0x40);
 }
 
 void Choice_UpdateInput(Choice *choice)
@@ -294,7 +294,7 @@ void Choice_UpdateInput(Choice *choice)
         break;
     case 10: {
         int moved = 0;
-        if (Pad_Check(&g_Pad)) {
+        if (IsCirclePressed(&g_Pad)) {
             if (choice->disabled[choice->row]) {
                 PlaySeB(7, true);
             } else {

@@ -5,7 +5,7 @@
 extern "C" {
 #endif
 void NpcPack_Release(void);
-int NpcPack_Request(int phase);
+int NpcPack_Request(int outfit);
 #ifdef __cplusplus
 }
 #endif

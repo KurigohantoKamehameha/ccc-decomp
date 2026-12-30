@@ -491,10 +491,10 @@ void Actor_SetCostumeTextures3(Actor *actor, int current, int part1, int part2)
     Actor_ApplyCostumeTextures(actor);
 }
 
-void Actor_SetColorIds(Actor *actor, int first, int second)
+void Actor_SetColorIds(Actor *actor, int glassColor, int legColor)
 {
-    actor->glassColorId = first;
-    actor->legColorId = second;
+    actor->glassColorId = glassColor;
+    actor->legColorId = legColor;
 }
 
 void Actor_SetAccessoryFlags(Actor *actor, int flags, int arg)
@@ -986,10 +986,10 @@ void Actor_ApplyCostumeTextures(Actor *actor)
     }
 }
 
-inline void SetModelColor(Actor *actor, int v)
+inline void SetModelColor(Actor *actor, int color)
 {
     actor->model.flags |= MODEL_COLOR_SET;
-    actor->model.color = v;
+    actor->model.color = color;
 }
 
 void Actor_UpdateTint(Actor *actor)

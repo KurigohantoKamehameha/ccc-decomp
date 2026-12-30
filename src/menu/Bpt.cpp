@@ -18,14 +18,14 @@ struct T;
 void Bpt_Create(void)
 {
     if (!g_Bpt) {
-        T *r = 0;
-        T *p = (T *)Mem_New(0x60);
-        if (p) {
-            Bpt_Ctor((Bpt *)p);
-            r = p;
+        T *bpt = 0;
+        T *created = (T *)Mem_New(0x60);
+        if (created) {
+            Bpt_Ctor((Bpt *)created);
+            bpt = created;
         }
-        g_Bpt = (Bpt *)r;
-        Bpt_Init((Bpt *)r);
+        g_Bpt = (Bpt *)bpt;
+        Bpt_Init((Bpt *)bpt);
     }
 }
 
@@ -71,12 +71,12 @@ void *Bpt_Ctor(Bpt *bpt)
     return bpt;
 }
 
-void Bpt_Dtor(Bpt *bpt, int f)
+void Bpt_Dtor(Bpt *bpt, int flags)
 {
     if (bpt) {
         bpt->vtable = Bpt_vtable;
         Task_Dtor((Task *)bpt, 0);
-        if (f & 1)
+        if (flags & 1)
             Mem_Free(bpt);
     }
 }
@@ -116,26 +116,26 @@ void Bpt_Reset(Bpt *bpt)
     Task_SetEnabled((Task *)bpt, 0);
 }
 
-void Bpt_Update(Bpt *fade)
+void Bpt_Update(Bpt *bpt)
 {
-    switch (fade->state) {
+    switch (bpt->state) {
     case 0: {
-        int frame = ++fade->fadeFrame;
-        int opacity = frame * 255 / 6;
-        fade->alpha = opacity;
+        int frame = ++bpt->fadeFrame;
+        int alpha = frame * 255 / 6;
+        bpt->alpha = alpha;
         if (frame >= 6) {
-            fade->state = 1;
+            bpt->state = 1;
         }
         break;
     }
     case 1:
         break;
     case 2: {
-        int frame = --fade->fadeFrame;
-        int opacity = frame * 255 / 6;
-        fade->alpha = opacity;
+        int frame = --bpt->fadeFrame;
+        int alpha = frame * 255 / 6;
+        bpt->alpha = alpha;
         if (frame <= 0) {
-            Task_SetEnabled((Task *)fade, 0);
+            Task_SetEnabled((Task *)bpt, 0);
         }
         break;
     }
@@ -156,8 +156,8 @@ inline void Draw(Bpt *s, int tex, float x, float y)
 
 void Bpt_Draw(Bpt *bpt)
 {
-    int tex = -1;
-    Image *im = 0;
+    int icon = -1;
+    Image *middle = 0;
     if (!(bpt->text) || Event_IsActive())
         return;
     if (!((g_GameState.flags) & GAME_FIELD_ACTIVE) || g_GameState.pauseMode != 0)
@@ -166,37 +166,37 @@ void Bpt_Draw(Bpt *bpt)
     if (actor && actor->action == 24)
         return;
 
-    int w = TexBank_GetImage(0x1210000)->width - 5;
-    w += TexBank_GetImage(0x1210001)->width * bpt->tileCount;
+    int halfWidth = TexBank_GetImage(0x1210000)->width - 5;
+    halfWidth += TexBank_GetImage(0x1210001)->width * bpt->tileCount;
     Image *center = (Image *)TexBank_GetImage(0x1210002);
-    w += center->width;
-    w -= 5;
-    w /= 2;
-    float x = (float)(center->halfWidth - w + 240);
+    halfWidth += center->width;
+    halfWidth -= 5;
+    halfWidth /= 2;
+    float x = (float)(center->halfWidth - halfWidth + 240);
     float y = (float)(center->halfHeight + 192);
-    Image *image = (Image *)TexBank_GetImage(0x1210000);
+    Image *left = (Image *)TexBank_GetImage(0x1210000);
     Draw(bpt, 0x1210000, x, y);
-    int off = (int)((float)image->width * 0.75f - 2.0f);
-    im = (Image *)TexBank_GetImage(0x1210001);
+    int offset = (int)((float)left->width * 0.75f - 2.0f);
+    middle = (Image *)TexBank_GetImage(0x1210001);
     for (int i = 0; i < bpt->tileCount; i++) {
-        Draw(bpt, 0x1210001, x + (float)off, y);
-        off += im->width;
+        Draw(bpt, 0x1210001, x + (float)offset, y);
+        offset += middle->width;
     }
     Image *right = (Image *)TexBank_GetImage(0x1210002);
-    Draw(bpt, 0x1210002, (float)(off - w + right->halfWidth + 240), (float)(right->halfHeight + 192));
+    Draw(bpt, 0x1210002, (float)(offset - halfWidth + right->halfWidth + 240), (float)(right->halfHeight + 192));
     Text_Draw(x + 20.0f, y + 5.0f, 1.0f, 1.0f, -1, -1, ((const char *)bpt->text), 0, (bpt->alpha << 24) | 0xD9FDFF, 0,
         0x200000, 0, 0, 0, 0);
     switch (bpt->icon) {
     case 0:
-        tex = 0x1210003;
+        icon = 0x1210003;
         break;
     case 1:
-        tex = 0x1210004;
+        icon = 0x1210004;
         break;
     case 2:
-        tex = 0x1210005;
+        icon = 0x1210005;
         break;
     }
-    if (TexBank_GetImage(tex))
-        Draw(bpt, tex, x + 42.0f, y - 8.0f);
+    if (TexBank_GetImage(icon))
+        Draw(bpt, icon, x + 42.0f, y - 8.0f);
 }

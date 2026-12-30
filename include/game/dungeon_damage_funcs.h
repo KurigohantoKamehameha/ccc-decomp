@@ -11,7 +11,7 @@ int DungeonDamage_Add(DungeonDamage *damage, Vec3WA *position, int amount, int c
 void DungeonDamage_Close(void);
 DungeonDamage *DungeonDamage_Ctor(DungeonDamage *damage);
 void DungeonDamage_Draw(DungeonDamage *dungeonDamage);
-void DungeonDamage_Dtor(DungeonDamage *dungeonDamage, int f);
+void DungeonDamage_Dtor(DungeonDamage *dungeonDamage, int flags);
 void DungeonDamage_LoadAssets(DungeonDamage *dungeonDamage);
 void DungeonDamage_Open(void);
 void DungeonDamage_Show(Vec3WA *position, int amount, int color, int delay, int secondDigits);

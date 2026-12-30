@@ -205,21 +205,21 @@ FORCE_INLINE void SetSkillPower(BattleUnit *unit, BattleUnit *target, SkillParam
 }
 
 static inline void AddSkillEffect(
-    BattleUnit *unit, BattleUnit *target, const HitEffectParams &r, const SkillParams &a, const int &kind)
+    BattleUnit *unit, BattleUnit *target, const HitEffectParams &params, const SkillParams &skill, const int &kind)
 {
-    if (r.addsEffect) {
-        int c1 = SkillData_Get12(a.id), c2 = SkillData_Get14(a.id), c3 = SkillData_Get1E(a.id),
-            c4 = SkillData_Get20(a.id), c5 = SkillData_Get22(a.id);
-        BattleUnit_TryAddEffect(target, c1, c2, c3, c4, c5, SkillData_Get24(a.id), unit->side, true);
-        if (kind == 0xB && a.id != 0x24) {
+    if (params.addsEffect) {
+        int c1 = SkillData_Get12(skill.id), c2 = SkillData_Get14(skill.id), c3 = SkillData_Get1E(skill.id),
+            c4 = SkillData_Get20(skill.id), c5 = SkillData_Get22(skill.id);
+        BattleUnit_TryAddEffect(target, c1, c2, c3, c4, c5, SkillData_Get24(skill.id), unit->side, true);
+        if (kind == 0xB && skill.id != 0x24) {
             int side = 0;
             if (target->side == 0 || target->side == 2)
                 side = 1;
-            Battle *b = Battle_Get();
-            if (b)
-                BattleHud_ShowDamage(b->hud, side, -1, 0xC, 0, 0, unit->hitFlags);
+            Battle *battle = Battle_Get();
+            if (battle)
+                BattleHud_ShowDamage(battle->hud, side, -1, 0xC, 0, 0, unit->hitFlags);
         }
-        if (a.id == 0x24)
+        if (skill.id == 0x24)
             unit->foe->hitFlags |= HIT_NO_EFFECT;
     }
 }
@@ -356,47 +356,47 @@ int BattleUnit_HasAtk(BattleUnit *unit, int slot)
 
 typedef struct BattleScript BattleScript;
 
-int BattleUnit_GetAtkForAction(BattleUnit *battle, int action)
+int BattleUnit_GetAtkForAction(BattleUnit *unit, int action)
 {
     int result = -1;
-    int script = result;
+    int slot = result;
     switch (action) {
     case 9:
-        script = 5;
+        slot = 5;
         break;
     case 10:
-        script = 6;
+        slot = 6;
         break;
     case 11:
-        script = 7;
+        slot = 7;
         break;
     case 12:
-        script = 0;
+        slot = 0;
         break;
     case 13:
-        script = 1;
+        slot = 1;
         break;
     case 14:
-        script = 2;
+        slot = 2;
         break;
     case 15:
-        script = 8;
+        slot = 8;
         break;
     case 16:
-        script = 9;
+        slot = 9;
         break;
     case 17:
-        script = 10;
+        slot = 10;
         break;
     case 18:
-        script = 3;
+        slot = 3;
         break;
     case 19:
-        script = 4;
+        slot = 4;
         break;
     }
-    if (script != -1) {
-        result = BattleUnit_GetAtkId(battle, script);
+    if (slot != -1) {
+        result = BattleUnit_GetAtkId(unit, slot);
     }
     return result;
 }
@@ -525,34 +525,34 @@ int BattleUnit_GetAtkId(BattleUnit *unit, int idx)
     return r;
 }
 
-int BattleUnit_Mp(int index)
+int BattleUnit_Mp(int side)
 {
     Battle *battle = Battle_Get();
     if (!battle) {
         return 0;
     }
-    BattleUnit *unit = Battle_UnitAt(battle->units, index);
+    BattleUnit *unit = Battle_UnitAt(battle->units, side);
     if (!unit) {
         return 0;
     }
-    int character = (int)unit->actor;
-    int extra = Battle_GetCmdMpCost(battle, index, battle->actionIdx);
-    int base = Chara_GetMp((Actor *)character);
+    int actor = (int)unit->actor;
+    int cost = Battle_GetCmdMpCost(battle, side, battle->actionIdx);
+    int mp = Chara_GetMp((Actor *)actor);
     BattleSide *sides = battle->side;
-    return extra + (base - sides[index].mpUsed);
+    return cost + (mp - sides[side].mpUsed);
 }
 
-float BattleUnit_MpPercent(int index)
+float BattleUnit_MpPercent(int side)
 {
     Battle *battle = Battle_Get();
     if (battle) {
-        BattleUnit *unit = Battle_UnitAt(battle->units, index);
+        BattleUnit *unit = Battle_UnitAt(battle->units, side);
         if (unit) {
-            int id = (int)unit->actor;
-            int hp = BattleUnit_Mp(index);
-            if (hp <= 0 || Chara_GetMaxMp((Actor *)id) <= 0)
+            int actor = (int)unit->actor;
+            int mp = BattleUnit_Mp(side);
+            if (mp <= 0 || Chara_GetMaxMp((Actor *)actor) <= 0)
                 return 0.0f;
-            return (float)hp / (float)Chara_GetMaxMp((Actor *)id) * 100.0f;
+            return (float)mp / (float)Chara_GetMaxMp((Actor *)actor) * 100.0f;
         }
     }
     return 0.0f;
@@ -600,18 +600,18 @@ inline bool HasEffectFlag(const BattleUnit *unit, int slot, int flag)
     return Get(&((Flags *)unit->effects)[slot], word, bit);
 }
 
-inline int CountAilments(const BattleUnit *self)
+inline int CountActiveEffects(const BattleUnit *self)
 {
-    int c = 0;
+    int count = 0;
     for (int i = 0; i < 35; i++) {
-        for (int k = 0; k < 7; k++) {
-            if (HasEffectFlag(self, k, i)) {
-                c++;
+        for (int group = 0; group < 7; group++) {
+            if (HasEffectFlag(self, group, i)) {
+                count++;
                 break;
             }
         }
     }
-    return c;
+    return count;
 }
 
 #define COND_ROW(cond, value)                                                                                          \
@@ -725,7 +725,7 @@ bool BattleUnit_CheckPatternCond(BattleUnit *unit, int type, int kind)
         COND_ROW(0x2c, Chara_GetHpPercent(foeActor) <= (float)kind)
         COND_ROW(0x2d, Chara_GetHpPercent(foeActor) > (float)kind)
     case 0x2e: {
-        int count = CountAilments(foe);
+        int count = CountActiveEffects(foe);
         holds = count >= kind;
     } break;
         COND_ROW(0x2f, BattleUnit_HasEffectOp(foe, kind))
@@ -793,7 +793,7 @@ void BattleUnit_ApplyHpMpLoss(BattleUnit *unit, int hp, int mp)
     Chara_AddMp(unit->actor, (int)(0u - mp));
 }
 
-static inline int SumForSlot(BattleUnit *actor, int slotId, int kind)
+static inline int SumForSlot(BattleUnit *unit, int mode, int kind)
 {
     Contributions group;
     unsigned int sum = 0;
@@ -804,7 +804,7 @@ static inline int SumForSlot(BattleUnit *actor, int slotId, int kind)
         group.values[slot] = 0;
         ++slot;
     } while (slot < 2);
-    group.count = BattleUnit_GetEffects(actor, group.values, group.sources, slotId, kind);
+    group.count = BattleUnit_GetEffects(unit, group.values, group.sources, mode, kind);
     int index = 0;
     if (index < group.count) {
         do {
@@ -815,32 +815,32 @@ static inline int SumForSlot(BattleUnit *actor, int slotId, int kind)
     return (int)sum;
 }
 
-float BattleUnit_GetAttackMod(BattleUnit *actor, int slot)
+float BattleUnit_GetAttackMod(BattleUnit *attacker, int mode)
 {
-    BattleUnit *owner = actor;
-    unsigned int flat = SumForSlot(owner, slot, 0);
-    unsigned int bonus = SumForSlot(owner, slot, 1);
-    unsigned int extra = SumForSlot(owner, slot, 9);
-    unsigned int reduction = SumForSlot(owner, slot, 5);
-    int skill25 = SumForSlot(owner, -1, 25);
-    int bonus28 = SumForSlot(owner, -1, 28);
+    BattleUnit *unit = attacker;
+    unsigned int flat = SumForSlot(unit, mode, 0);
+    unsigned int bonus = SumForSlot(unit, mode, 1);
+    unsigned int extra = SumForSlot(unit, mode, 9);
+    unsigned int reduction = SumForSlot(unit, mode, 5);
+    int skill25 = SumForSlot(unit, -1, 25);
+    int bonus28 = SumForSlot(unit, -1, 28);
     int penalty = 0;
-    if ((unsigned char)((owner->ailmentFlags & 0x20) != 0))
-        penalty = owner->ailmentValue;
-    int bonus32 = SumForSlot(owner, -1, 32);
+    if ((unsigned char)((unit->ailmentFlags & 0x20) != 0))
+        penalty = unit->ailmentValue;
+    int bonus32 = SumForSlot(unit, -1, 32);
     if (bonus32 <= 0)
         bonus32 = (0u - (bonus28 + skill25));
     unsigned int value = (bonus + flat);
     return (int)(value + extra - reduction + bonus32) + penalty * -0.125f;
 }
 
-float BattleUnit_GetDefenseMod(BattleUnit *actor)
+float BattleUnit_GetDefenseMod(BattleUnit *unit)
 {
-    unsigned int base = SumContributions(actor, 2);
-    unsigned int reduction = SumContributions(actor, 6);
-    int extra25 = SumContributions(actor, 25);
-    int extra28 = SumContributions(actor, 28);
-    unsigned int extra32 = SumContributions(actor, 32);
+    unsigned int base = SumContributions(unit, 2);
+    unsigned int reduction = SumContributions(unit, 6);
+    int extra25 = SumContributions(unit, 25);
+    int extra28 = SumContributions(unit, 28);
+    unsigned int extra32 = SumContributions(unit, 32);
     return (float)(int)((base - reduction) - ((unsigned int)extra28 + extra25 + extra32));
 }
 
@@ -958,13 +958,13 @@ int BattleUnit_GetDamageCut(BattleUnit *unit)
     return first + second;
 }
 
-int BattleUnit_CanUseSkill(BattleUnit *state, int skill, int slot)
+int BattleUnit_CanUseSkill(BattleUnit *unit, int skill, int slot)
 {
     Battle *battle = Battle_Get();
     if (!battle)
         return 0;
     int allowed = 0;
-    int phase = BattleEffect_GetFieldSlot();
+    int fieldSlot = BattleEffect_GetFieldSlot();
     switch (SkillData_Get26(skill)) {
     case -1:
     case 0:
@@ -975,33 +975,33 @@ int BattleUnit_CanUseSkill(BattleUnit *state, int skill, int slot)
         allowed = 1;
         break;
     case 3:
-        if (phase == 1)
+        if (fieldSlot == 1)
             allowed = 1;
         break;
     case 4:
-        if (state->chargeLevel >= 2)
+        if (unit->chargeLevel >= 2)
             allowed = 1;
         break;
     case 5:
-        if (state->chargeLevel >= 1)
+        if (unit->chargeLevel >= 1)
             allowed = 1;
         break;
     case 6:
-        if (state->chargeLevel >= 3)
+        if (unit->chargeLevel >= 3)
             allowed = 1;
         break;
     case 7:
-        if (state->chargeLevel >= 5)
+        if (unit->chargeLevel >= 5)
             allowed = 1;
         break;
     case 8:
-        if (Chara_GetHpPercent(state->actor) <= 30.0f)
+        if (Chara_GetHpPercent(unit->actor) <= 30.0f)
             allowed = 1;
         break;
     case 9:
         if (slot >= 0) {
             BattleSide *sides = battle->side;
-            unsigned char *flags = sides[state->side].skillUsed;
+            unsigned char *flags = sides[unit->side].skillUsed;
             if (flags[slot])
                 allowed = 1;
             else {
@@ -1012,10 +1012,10 @@ int BattleUnit_CanUseSkill(BattleUnit *state, int skill, int slot)
         }
         break;
     case 10:
-        if (state->side == 0) {
-            if (phase == 1)
+        if (unit->side == 0) {
+            if (fieldSlot == 1)
                 allowed = 1;
-        } else if (state->side == 1 && phase == 2) {
+        } else if (unit->side == 1 && fieldSlot == 2) {
             allowed = 1;
         }
         break;
@@ -1083,14 +1083,14 @@ void BattleUnit_GetTargets(BattleUnit *unit, int kind, BattleUnit **out)
         Battle *battle = Battle_Get();
         if (battle) {
             int i = 0;
-            int n = 0;
-            BattleUnit **p = out;
+            int count = 0;
+            BattleUnit **targets = out;
             out = battle->units;
             for (; i < 4; i++, out++) {
                 BattleUnit *candidate = FirstUnit(out, i);
                 if (candidate && i != unit->side) {
-                    p[n] = candidate;
-                    n++;
+                    targets[count] = candidate;
+                    count++;
                 }
             }
         }
@@ -1100,14 +1100,14 @@ void BattleUnit_GetTargets(BattleUnit *unit, int kind, BattleUnit **out)
         Battle *battle = Battle_Get();
         if (battle) {
             int i = 0;
-            int n = 0;
-            BattleUnit **p = out;
+            int count = 0;
+            BattleUnit **targets = out;
             out = battle->units;
             for (; i < 4; i++, out++) {
                 BattleUnit *target = FirstUnit(out, i);
                 if (target && target->role == 2) {
-                    p[n] = target;
-                    n++;
+                    targets[count] = target;
+                    count++;
                 }
             }
         }
@@ -1244,15 +1244,15 @@ inline int GetHand(const BattleSide *sides, int side, int slot)
     return sides[side].cmd[slot];
 }
 
-static inline void AddAttackEffect(BattleUnit *unit, const UnitHit &hit, Battle *b)
+static inline void AddAttackEffect(BattleUnit *unit, const UnitHit &hit, Battle *battle)
 {
-    if (b) {
-        int id = -1;
+    if (battle) {
+        int atkId = -1;
         if (hit.source)
-            id = hit.source->actionAtk;
-        int e1 = AtkData_Get02(id), e2 = AtkData_Get04(id), e3 = AtkData_Get06(id), e4 = AtkData_Get08(id),
-            e5 = AtkData_Get0A(id), e6 = AtkData_Get0C(id);
-        int hitKind = BattleCmd_GetHitKind(GetHand(b->side, unit->side, b->actionIdx));
+            atkId = hit.source->actionAtk;
+        int e1 = AtkData_Get02(atkId), e2 = AtkData_Get04(atkId), e3 = AtkData_Get06(atkId), e4 = AtkData_Get08(atkId),
+            e5 = AtkData_Get0A(atkId), e6 = AtkData_Get0C(atkId);
+        int hitKind = BattleCmd_GetHitKind(GetHand(battle->side, unit->side, battle->actionIdx));
         bool applies = false;
         if (e3 == 1 && hitKind == 2)
             applies = true;
@@ -1267,7 +1267,7 @@ static inline void AddAttackEffect(BattleUnit *unit, const UnitHit &hit, Battle 
     }
 }
 
-static inline void MarkHitConditions(BattleUnit *unit, const UnitHit &hit, Battle *b)
+static inline void MarkHitConditions(BattleUnit *unit, const UnitHit &hit, Battle *battle)
 {
     if (Chara_GetHp(unit->actor) <= 0)
         unit->reactFlags = 0;
@@ -1280,7 +1280,7 @@ static inline void MarkHitConditions(BattleUnit *unit, const UnitHit &hit, Battl
             hit.source->ClearCond(UNIT_COND_CRITICAL_PENDING);
             hit.source->SetCond(UNIT_COND_CRITICAL_HIT);
         }
-        if (b && Battle_GetChain(b) > 0)
+        if (battle && Battle_GetChain(battle) > 0)
             hit.source->SetCond(UNIT_COND_CHAINED);
     }
 }
@@ -1449,13 +1449,13 @@ inline bool HasAt(EffectGroup *group, int i, int j)
     return (group[i].flags[word] & (1 << bit)) != 0;
 }
 
-inline bool HasEffectAnywhere(EffectGroup *group, int j)
+inline bool HasEffectAnywhere(EffectGroup *group, int effect)
 {
-    int n = 0;
+    int count = 0;
     for (int i = 0; i < 7; i++)
-        if (HasAt(group, i, j))
-            n++;
-    return n > 0;
+        if (HasAt(group, i, effect))
+            count++;
+    return count > 0;
 }
 
 inline int Rate(Tab *table, int k)
@@ -1655,16 +1655,16 @@ void BattleUnit_PickPattern(UnitPattern *out, BattleUnit *unit, int *cmds, int *
     *out = best;
 }
 
-int BattleUnit_TakeHit(BattleUnit *owner)
+int BattleUnit_TakeHit(BattleUnit *unit)
 {
-    if (owner->pendingEntries.size()) {
+    if (unit->pendingEntries.size()) {
         Battle *battle = Battle_Get();
         List<PendingEntry>::iterator it;
-        it = owner->pendingEntries.begin();
-        while (it != owner->pendingEntries.end()) {
-            if ((*it).frame == owner->frame) {
+        it = unit->pendingEntries.begin();
+        while (it != unit->pendingEntries.end()) {
+            if ((*it).frame == unit->frame) {
                 if (battle) {
-                    it = owner->pendingEntries.erase(it);
+                    it = unit->pendingEntries.erase(it);
                 }
                 return 1;
             }
@@ -1674,15 +1674,15 @@ int BattleUnit_TakeHit(BattleUnit *owner)
     return 0;
 }
 
-int BattleUnit_FindNextHit(BattleUnit *owner, PendingEntry *best)
+int BattleUnit_FindNextHit(BattleUnit *unit, PendingEntry *best)
 {
     int found = 0;
-    if (!owner->pendingEntries.size()) {
+    if (!unit->pendingEntries.size()) {
         return 0;
     }
     List<PendingEntry>::iterator it;
-    it = owner->pendingEntries.begin();
-    while (it != owner->pendingEntries.end()) {
+    it = unit->pendingEntries.begin();
+    while (it != unit->pendingEntries.end()) {
         if (best->frame == -1 || (*it).frame < best->frame) {
             *best = *it;
             found = 1;

@@ -18,10 +18,10 @@ void Chara_AddHpRatio(Actor *actor, float ratio);
 void Chara_AddMp(Actor *actor, int change);
 void Chara_AddMpRatio(Actor *actor, float ratio);
 int Chara_CountSkills(int actor);
-void Chara_FillHp(Actor *actor, unsigned char f, int unused);
-void Chara_FillMp(Actor *actor, unsigned char f, int unused);
+void Chara_FillHp(Actor *actor, unsigned char skips, int unused);
+void Chara_FillMp(Actor *actor, unsigned char skips, int unused);
 int Chara_FindIdByName(const char *name);
-void Chara_FreeDungeonIcon(int key, int alt, unsigned char c);
+void Chara_FreeDungeonIcon(int charaId, int costume, unsigned char unused);
 void Chara_FreeTextures(CharaTextures *set);
 int Chara_GetAgility(Actor *actor);
 short Chara_GetAilmentResist(Actor *actor);
@@ -79,9 +79,9 @@ void Chara_SetMaterialAnimById(Actor *owner, Model *model, void *request);
 void Chara_SetMaxHp(Actor *actor, int maximum);
 void Chara_SetMp(Actor *actor, int value);
 void Chara_SetCharaId(Actor *actor, int charaId);
-void Chara_SetTaskEnabled(unsigned char a);
+void Chara_SetTaskEnabled(unsigned char isEnabled);
 #ifdef __cplusplus
-void Chara_InitParams(Actor *actor, int id, void *data, bool own);
+void Chara_InitParams(Actor *actor, int level, void *data, bool ownsData);
 Actor *Chara_LoadModel(int side, int kind, int id, int slot, int charaId, bool player, int params, int arg7, int unused, int variantIndex, int variant, bool quiet, bool force, bool isEx, bool async);
 }
 #endif

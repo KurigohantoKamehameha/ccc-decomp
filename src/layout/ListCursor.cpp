@@ -38,9 +38,9 @@ inline int Min3(const int &a, const int &b)
 int ListCursor_Update(ListCursor *cursor, int count, int rows, unsigned char *wrapped)
 {
     rows = Min3(count, rows);
-    int r = 0;
+    int moved = 0;
     if (count > 0) {
-        int old = cursor->index;
+        int oldIndex = cursor->index;
         if (!Held(&g_Pad, 2) && !Held(&g_Pad, 4))
             cursor->repeat = 0;
         if (Pad_IsFastRepeat((PadRepeat *)&g_Pad, 2)) {
@@ -65,7 +65,7 @@ int ListCursor_Update(ListCursor *cursor, int count, int rows, unsigned char *wr
                 }
             }
             cursor->repeat = 1;
-            r = 1;
+            moved = 1;
         } else if (Pad_IsFastRepeat((PadRepeat *)&g_Pad, 4)) {
             cursor->index++;
             if (cursor->index >= count) {
@@ -88,10 +88,10 @@ int ListCursor_Update(ListCursor *cursor, int count, int rows, unsigned char *wr
                 }
             }
             cursor->repeat = 1;
-            r = 2;
+            moved = 2;
         }
-        if (cursor->index != old)
+        if (cursor->index != oldIndex)
             Se_Play(SE_CURSOR);
     }
-    return r;
+    return moved;
 }

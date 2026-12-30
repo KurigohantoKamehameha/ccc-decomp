@@ -113,8 +113,8 @@ void GameOverMenu_UpdateMain(GameOver *gameOver)
     case 0:
         Mob_Play(gameOver->mob, -1, 2, 0);
         if (!Sound_IsVoicePlaying(g_Sound, 0x2E)) {
-            unsigned char z = 0;
-            Sound_PlayVoice(g_Sound, 0x2E, 0, z, 0, 0x7F);
+            unsigned char resume = 0;
+            Sound_PlayVoice(g_Sound, 0x2E, 0, resume, 0, 0x7F);
         }
         gameOver->step = 1;
         break;
@@ -131,12 +131,12 @@ void GameOverMenu_UpdateMain(GameOver *gameOver)
         }
         break;
     case 10: {
-        int ch = 0;
-        int old = gameOver->choice;
+        int moved = 0;
+        int oldChoice = gameOver->choice;
         Pad *pad = &g_Pad;
 
         if (pad->Hit()) {
-            switch (old) {
+            switch (oldChoice) {
             case 0:
                 gameOver->loadStep = 0;
                 gameOver->state = 1;
@@ -155,13 +155,13 @@ void GameOverMenu_UpdateMain(GameOver *gameOver)
         } else if (Pad_IsMenuRepeat((PadRepeat *)pad, 2)) {
             if (--gameOver->choice < 0)
                 gameOver->choice = 1;
-            ch = 1;
+            moved = 1;
         } else if (Pad_IsMenuRepeat((PadRepeat *)pad, 4)) {
             if (++gameOver->choice >= 2)
                 gameOver->choice = 0;
-            ch = 1;
+            moved = 1;
         }
-        if (ch && gameOver->choice != old)
+        if (moved && gameOver->choice != oldChoice)
             Play(2, true);
         break;
     }
@@ -187,7 +187,7 @@ inline void GetPos(Mob *mob, Vec3Copy *position, int part)
 void GameOverMenu_Draw(GameOver *gameOver)
 {
     LayoutColor partColor;
-    Vec3Copy p;
+    Vec3Copy pos;
     int part = -1;
     switch (gameOver->choice) {
     case 0:
@@ -206,14 +206,14 @@ void GameOverMenu_Draw(GameOver *gameOver)
     }
     Mob_Draw(gameOver->mob->layout, 0, 0, 0);
     if (gameOver->step == 10) {
-        int id = Mob_FindPart(gameOver->mob->layout, s_csr_00);
-        p.x = 0;
-        p.y = 0;
-        p.z = 0;
-        Vec3Copy *result = &p;
-        if (id != -1)
-            GetPos(gameOver->mob, result, id);
-        Mob_Draw(gameOver->loadMob->layout, p.x, p.y + gameOver->choice * 20, 0);
+        int part2 = Mob_FindPart(gameOver->mob->layout, s_csr_00);
+        pos.x = 0;
+        pos.y = 0;
+        pos.z = 0;
+        Vec3Copy *result = &pos;
+        if (part2 != -1)
+            GetPos(gameOver->mob, result, part2);
+        Mob_Draw(gameOver->loadMob->layout, pos.x, pos.y + gameOver->choice * 20, 0);
     }
     if (gameOver->state >= 1 && gameOver->state == 2)
         PopupDialog_Draw(&gameOver->dialog);

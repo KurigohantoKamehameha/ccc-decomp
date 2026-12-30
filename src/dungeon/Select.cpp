@@ -147,9 +147,9 @@ int Select_GetCurrentArea(Select *select)
     return -1;
 }
 
-int Select_GetAreaId(Select *select, int p1)
+int Select_GetAreaId(Select *select, int row)
 {
-    switch (p1) {
+    switch (row) {
     case 0:
         return 0x19;
     case 1:
@@ -157,11 +157,11 @@ int Select_GetAreaId(Select *select, int p1)
     case 2:
         return 0x18;
     case 3: {
-        int r = -1;
+        int area = -1;
         if (!Flag_Get(0x11DB)) {
-            r = Flag_Get(0x8B) ? 0x21 : 0x20;
+            area = Flag_Get(0x8B) ? 0x21 : 0x20;
         }
-        return r;
+        return area;
     }
     case 4: {
         if (Flag_Get(0x2A)) {
@@ -225,16 +225,17 @@ int Select_GetItemColor(Select *select, int id)
 
 void Select_DrawTextAtPart(Select *select, Mob *mob, int x, int y, const char *name, const char *text, int rgb)
 {
-    int i = Mob_FindPart(mob->layout, name);
-    if (i == -1)
+    int index = Mob_FindPart(mob->layout, name);
+    if (index == -1)
         return;
     {
-        MobPart *part = &(((MobLayout *)mob->layout)->parts)[i];
-        float px = part->mtx[12];
-        float py = part->mtx[13];
-        int c = (part->color.rgba[3] << 24) | (((rgb >> 16) & 0xFF) << 16) | (((rgb >> 8) & 0xFF) << 8) | (rgb & 0xFF);
-        Text_Draw(part->mtx[12] + x, part->mtx[13] + 8.0f + y + 1.0f, 1.0f, 1.0f, 0xF, -1, text, 0, c, 0, 0x200000, 0,
-            part->priority, 0, 0);
+        MobPart *part = &(((MobLayout *)mob->layout)->parts)[index];
+        float partX = part->mtx[12];
+        float partY = part->mtx[13];
+        int color =
+            (part->color.rgba[3] << 24) | (((rgb >> 16) & 0xFF) << 16) | (((rgb >> 8) & 0xFF) << 8) | (rgb & 0xFF);
+        Text_Draw(part->mtx[12] + x, part->mtx[13] + 8.0f + y + 1.0f, 1.0f, 1.0f, 0xF, -1, text, 0, color, 0, 0x200000,
+            0, part->priority, 0, 0);
     }
 }
 
@@ -260,8 +261,8 @@ void Select_Update(Select *select)
     case 0xA: {
         int moved = 0;
         if ((unsigned char)(g_Pad.buttons[9].state == 0)) {
-            int r = Select_GetSelectedAreaId(select);
-            if (select->targetRow != select->row && r >= 0) {
+            int areaId = Select_GetSelectedAreaId(select);
+            if (select->targetRow != select->row && areaId >= 0) {
                 select->step = 0x14;
                 ScreenFx_StartFade(0, 0xFF000000U, 0x10, 0);
                 Sound_SetStreamVolume((int)g_Sound, 0, 0x10, 0x2A);
@@ -314,13 +315,13 @@ void Select_Update(Select *select)
     Select_UpdateLayout(select);
 }
 
-void Select_Dtor(Select *select, int f)
+void Select_Dtor(Select *select, int flags)
 {
     if (select) {
         select->vtable = Select_vtable;
         Layout_Dtor((Layout *)select->indicator, 2);
         Task_Dtor((Task *)select, 0);
-        if (f & 1)
+        if (flags & 1)
             Mem_Free(select);
     }
 }

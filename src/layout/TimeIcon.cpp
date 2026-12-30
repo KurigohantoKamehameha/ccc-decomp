@@ -128,7 +128,7 @@ void TimeIcon_Draw(void *iconArg)
     }
 }
 
-void TimeIcon_Dtor(TimeIcon *icon, int f)
+void TimeIcon_Dtor(TimeIcon *icon, int flags)
 {
     if (icon) {
         icon->vtable = TimeIcon_vtable;
@@ -137,7 +137,7 @@ void TimeIcon_Dtor(TimeIcon *icon, int f)
         __vec_delete(&icon->digits, 3, 0x50, Surface_Dtor, 0, 0);
         Layout_Delete(&icon->layout, 2);
         Task_Dtor((Task *)icon, 0);
-        if (f & 1)
+        if (flags & 1)
             Mem_Free(icon);
     }
 }

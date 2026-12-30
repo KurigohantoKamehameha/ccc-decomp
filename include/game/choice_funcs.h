@@ -13,16 +13,16 @@ Choice *Choice_Ctor(Choice *choice);
 void Choice_Draw(Choice *s, int row);
 void Choice_DrawAll(Choice *choice, int unused, int unused2, int unused3);
 void Choice_DrawTask(int choice, int x, int y, int alpha);
-void Choice_Dtor(Choice *t, int f);
+void Choice_Dtor(Choice *t, int flags);
 int Choice_IsActive(void);
 int Choice_IsDone(void);
 void Choice_LoadAssets(Choice *choice);
 void Choice_Open(void);
-void Choice_PositionCursor(Choice *screen);
+void Choice_PositionCursor(Choice *choice);
 void Choice_Prepare(int p0);
 void Choice_SetItem(int row, char *text, unsigned char disabled);
 void Choice_SetupParts(Choice *s0, int s1, int unused);
-void Choice_Update(Choice *card);
+void Choice_Update(Choice *choice);
 void Choice_UpdateInput(Choice *a0);
 #ifdef __cplusplus
 }

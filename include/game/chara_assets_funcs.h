@@ -19,7 +19,7 @@ int CharaAssets_GetPlayerId(CharacterAssets *assets);
 int CharaAssets_GetPlayerImage(void);
 int CharaAssets_IsLoaded(void);
 int CharaAssets_IsReady(CharacterAssets *assets);
-int CharaAssets_Release(CharacterAssets *assets);
+int CharaAssets_StartLoad(CharacterAssets *assets);
 int CharaAssets_Request(void);
 void CharaAssets_Update(void);
 void CharaAssets_UpdateLoad(CharacterAssets *assets);

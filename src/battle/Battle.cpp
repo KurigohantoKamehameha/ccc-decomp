@@ -84,18 +84,18 @@ extern int g_FoeFlagMask;
 extern char s_pack_0000_btl_vs[], s_battle_Script_camSp_dat[1], s_battle_Script_battleSeq_dat[1];
 }
 
-int BattleCamera_GetMoveRow(BattleUnit *battleUnit, BattleUnit *battleUnit2)
+int BattleCamera_GetMoveRow(BattleUnit *attacker, BattleUnit *target)
 {
-    int r = 2;
-    if (Chara_GetKind((Actor *)(*((int *)battleUnit2))) == 1)
-        r = 0;
+    int row = 2;
+    if (Chara_GetKind(target->actor) == 1)
+        row = 0;
     {
-        int v = r;
-        if (battleUnit) {
-            if (battleUnit->kind == CHARA_ARCHER || battleUnit->kind == CHARA_GILGAMESH)
-                v = r + 1;
+        int result = row;
+        if (attacker) {
+            if (attacker->kind == CHARA_ARCHER || attacker->kind == CHARA_GILGAMESH)
+                result = row + 1;
         }
-        return v;
+        return result;
     }
 }
 
@@ -108,44 +108,44 @@ inline BattleUnit *At(BattleUnit **u, int i)
     return u[i];
 }
 
-void Battle_SetupTurn(Battle *view)
+void Battle_SetupTurn(Battle *battle)
 {
-    Battle_ResetTurn(view);
-    Battle_PickCmds(view, 1);
-    int r = Battle_IsAutoBattle();
-    if (r) {
+    Battle_ResetTurn(battle);
+    Battle_PickCmds(battle, 1);
+    int isAuto = Battle_IsAutoBattle();
+    if (isAuto) {
         if (Battle_IsKind2FPair()) {
             for (int i = 0; 6 > i; i++)
-                view->side[0].cmd[i] = BattleCmd_GetMatchup(view->side[1].cmd[i], 1);
+                battle->side[0].cmd[i] = BattleCmd_GetMatchup(battle->side[1].cmd[i], 1);
         } else
-            Battle_PickCmds(view, 0);
-        Battle_PlaceForTurn(view);
-        if (!view->turn) {
-            BattleHud_OpenCmdPanel(view->hud, 3, 1, 0, 1);
-            while (!Layout_IsMotionStop((Layout *)((Hud *)view->hud)))
-                BattleHud_Update(view->hud);
+            Battle_PickCmds(battle, 0);
+        Battle_PlaceForTurn(battle);
+        if (!battle->turn) {
+            BattleHud_OpenCmdPanel(battle->hud, 3, 1, 0, 1);
+            while (!Layout_IsMotionStop((Layout *)((Hud *)battle->hud)))
+                BattleHud_Update(battle->hud);
         }
         for (int i = 0; i < 4; i++) {
-            bool has = At(view->units, i) != 0;
+            bool has = At(battle->units, i) != 0;
             if (has) {
-                BattleUnit *unit = At(view->units, i);
+                BattleUnit *unit = At(battle->units, i);
                 Actor_SetBlinkMode(unit->actor, 2);
             }
         }
     } else {
-        Battle_PlaceUnits(view, 2);
+        Battle_PlaceUnits(battle, 2);
         GameCamera_SetMode(g_Camera, 0xB, 0);
-        BattleUnit_Show(*view->units, 1, 4, 0);
-        if (!view->turn) {
-            BattleHud_OpenCmdPanel(view->hud, 0, 1, 0, 1);
-            if (1 == Chara_GetKind(At(view->units, 1)->actor))
-                CharaId_IsSilentServant(At(view->units, 1)->kind);
+        BattleUnit_Show(*battle->units, 1, 4, 0);
+        if (!battle->turn) {
+            BattleHud_OpenCmdPanel(battle->hud, 0, 1, 0, 1);
+            if (1 == Chara_GetKind(At(battle->units, 1)->actor))
+                CharaId_IsSilentServant(At(battle->units, 1)->kind);
         } else
-            BattleHud_OpenCmdPanel(view->hud, 1, 1, 0, 1);
+            BattleHud_OpenCmdPanel(battle->hud, 1, 1, 0, 1);
         for (int i = 0; i < 4; i++) {
-            bool has = 0 != At(view->units, i);
+            bool has = 0 != At(battle->units, i);
             if (has) {
-                BattleUnit *unit = At(view->units, i);
+                BattleUnit *unit = At(battle->units, i);
                 Actor_SetBlinkMode(unit->actor, 0);
             }
         }
@@ -344,12 +344,12 @@ void Battle_ReleaseMemory(void)
 
 void Battle_HandleSuspend(void)
 {
-    unsigned char battleSuspendRequested = g_BattleSuspendRequested, b = g_BattleResumeRequested;
+    unsigned char battleSuspendRequested = g_BattleSuspendRequested, resumeRequested = g_BattleResumeRequested;
     g_BattleSuspendRequested = 0;
     g_BattleResumeRequested = 0;
     void *battle = Battle_Get();
     if (battle) {
-        if (b)
+        if (resumeRequested)
             Battle_OnResume((Battle *)battle);
         else if (battleSuspendRequested || g_BattleSuspended)
             Battle_OnSuspend((Battle *)battle);
@@ -384,11 +384,11 @@ int Battle_IsKind2FPair(void)
 {
     Battle *battle = Battle_Get();
     if (Battle_IsAutoBattle() && battle) {
-        BattleUnit *u[2];
+        BattleUnit *pair[2];
         int i;
         for (i = 0; i < 2; i++)
-            u[i] = Battle_UnitAt(battle->units, i);
-        if (u[0] && u[1] && u[0]->kind == 0x2F && u[1]->kind == 0x2F)
+            pair[i] = Battle_UnitAt(battle->units, i);
+        if (pair[0] && pair[1] && pair[0]->kind == 0x2F && pair[1]->kind == 0x2F)
             return 1;
     }
     return 0;
@@ -602,9 +602,9 @@ int Battle_BeginPhase2(Battle *battle, int arg)
 
 int Battle_BeginPhase3(Battle *battle)
 {
-    int ret = 0;
+    int result = 0;
     battle->phase = 3;
-    return ret;
+    return result;
 }
 
 int Battle_UpdateDownPhase(Battle *battle)
@@ -1048,48 +1048,48 @@ extern "C" {
 extern Row g_BattleCameraPresets[1];
 }
 
-static inline void SetupSlotCharacters(Battle *battle, bool &set)
+static inline void SetupSlotCharacters(Battle *battle, bool &usesPreset)
 {
     if (battle->battleId == -1) {
-        set = 0;
-        for (int j = 0; j < 4; j++) {
-            if (j == 0) {
-                if (battle->slotIds[j] == 0x14) {
-                    switch (battle->costumes[j]) {
+        usesPreset = 0;
+        for (int slot = 0; slot < 4; slot++) {
+            if (slot == 0) {
+                if (battle->slotIds[slot] == 0x14) {
+                    switch (battle->costumes[slot]) {
                     case 2:
-                        battle->paramOffsets[j] = 1;
+                        battle->paramOffsets[slot] = 1;
                         break;
                     case 4:
-                        battle->paramOffsets[j] = 2;
+                        battle->paramOffsets[slot] = 2;
                         break;
                     case 3:
-                        battle->paramOffsets[j] = 3;
+                        battle->paramOffsets[slot] = 3;
                         break;
                     }
                 } else {
-                    switch (battle->costumes[j]) {
+                    switch (battle->costumes[slot]) {
                     case 1:
-                        battle->paramOffsets[j] = 1;
+                        battle->paramOffsets[slot] = 1;
                         break;
                     case 2:
-                        battle->paramOffsets[j] = 2;
+                        battle->paramOffsets[slot] = 2;
                         break;
                     case 3:
-                        battle->paramOffsets[j] = 4;
+                        battle->paramOffsets[slot] = 4;
                         break;
                     case 4:
-                        battle->paramOffsets[j] = 3;
+                        battle->paramOffsets[slot] = 3;
                         break;
                     }
                 }
             }
-            int v = -1;
-            if (battle->paramIds[j] != -1)
-                v = CharaParam_GetId(battle->paramIds[j] + battle->paramOffsets[j]);
-            battle->slotIds[j] = v;
+            int charaId = -1;
+            if (battle->paramIds[slot] != -1)
+                charaId = CharaParam_GetId(battle->paramIds[slot] + battle->paramOffsets[slot]);
+            battle->slotIds[slot] = charaId;
         }
     } else
-        set = 1;
+        usesPreset = 1;
 }
 
 Battle *Battle_Ctor(Battle *battle, int arg)
@@ -1231,18 +1231,18 @@ inline int NormalVsType(Battle *battle, int foeKind, Actor *actor)
     return type;
 }
 
-inline int Main(Battle *battle, int q, Actor *actor)
+inline int TypeVsFoe(Battle *battle, int foeKind, Actor *actor)
 {
-    int r;
-    if (q == 0x2F)
-        r = 4;
-    else if (q == 0x19)
-        r = 2;
-    else if (q == 0x18 && actor->charaId == 0x67)
-        r = 4;
+    int type;
+    if (foeKind == 0x2F)
+        type = 4;
+    else if (foeKind == 0x19)
+        type = 2;
+    else if (foeKind == 0x18 && actor->charaId == 0x67)
+        type = 4;
     else
-        r = NormalVsType(battle, q, actor);
-    return r;
+        type = NormalVsType(battle, foeKind, actor);
+    return type;
 }
 
 inline int BossVsType(int foeKind)
@@ -1253,16 +1253,16 @@ inline int BossVsType(int foeKind)
     return type;
 }
 
-inline int Both(Battle *battle, int *k, Actor *actor)
+inline int TypeForPair(Battle *battle, int *kinds, Actor *actor)
 {
-    int c = k[2];
-    if ((c == 2 && k[3] == 3) || (k[3] == 2 && c == 3))
+    int foe = kinds[2];
+    if ((foe == 2 && kinds[3] == 3) || (kinds[3] == 2 && foe == 3))
         return 6;
-    if (k[0] == CHARA_GAWAIN && k[1] == CHARA_BB_MOONCANCER && c == 0xB)
+    if (kinds[0] == CHARA_GAWAIN && kinds[1] == CHARA_BB_MOONCANCER && foe == 0xB)
         return 6;
-    if (k[0] == 0x2F || k[1] == 0x2F)
+    if (kinds[0] == 0x2F || kinds[1] == 0x2F)
         return 1;
-    return Main(battle, k[1], actor);
+    return TypeVsFoe(battle, kinds[1], actor);
 }
 
 int Battle_GetVsType(Battle *battle)
@@ -1294,7 +1294,7 @@ int Battle_GetVsType(Battle *battle)
     if (!unit)
         type = 2;
     else if (ownCharaKind == 1 && foeCharaKind == 1)
-        type = Both(battle, kinds, actor);
+        type = TypeForPair(battle, kinds, actor);
     else
         type = BossVsType(kinds[1]);
     return type;
@@ -1361,31 +1361,31 @@ inline void KillAll(Battle *battle)
     } while (in);
 }
 
-FORCE_INLINE void FreezeAndStopUnits(Battle *battle, const BattleCameraView &b)
+FORCE_INLINE void FreezeAndStopUnits(Battle *battle, const BattleCameraView &view)
 {
-    if (b.freezeFrames > 0) {
-        battle->freezeFrames = b.freezeFrames;
+    if (view.freezeFrames > 0) {
+        battle->freezeFrames = view.freezeFrames;
         battle->timeFlags |= BATTLE_TIME_FROZEN;
     }
     {
         int i;
         BattleUnit *unit;
-        unsigned h;
-        int in;
+        unsigned exists;
+        int inRange;
         BattleUnit *const *p;
         i = 0;
-        in = 1;
+        inRange = 1;
         unit = battle->unitArray.u[0];
-        h = unit != 0;
+        exists = unit != 0;
         p = battle->unitArray.u;
         do {
-            if (i < 0 || !in)
+            if (i < 0 || !inRange)
                 unit = 0;
             else
                 unit = *p;
-            h = unit != 0;
-            if (h) {
-                BattleUnit *cur = ((i < 0 || !in) ? 0 : *p);
+            exists = unit != 0;
+            if (exists) {
+                BattleUnit *cur = ((i < 0 || !inRange) ? 0 : *p);
                 Step st(p, i);
                 BattleUnit *unit = cur;
                 Kill(unit);
@@ -1393,17 +1393,17 @@ FORCE_INLINE void FreezeAndStopUnits(Battle *battle, const BattleCameraView &b)
                 i = st.i;
             }
             i++;
-            in = i < 4;
+            inRange = i < 4;
             p++;
-        } while (in);
+        } while (inRange);
     }
 }
 
-FORCE_INLINE void UpdateRunningBattle(Battle *battle, int v)
+FORCE_INLINE void UpdateRunningBattle(Battle *battle, int fieldSlot)
 {
     Script_Update((Script *)battle->script, 1);
-    if (v != 3) {
-        int field = BattleEffect_GetField(v);
+    if (fieldSlot != 3) {
+        int field = BattleEffect_GetField(fieldSlot);
         if (field)
             FieldMap_Update((FieldMapView *)field);
     }
@@ -1416,15 +1416,15 @@ FORCE_INLINE void UpdateRunningBattle(Battle *battle, int v)
     if (battle->phase == 5)
         Battle_JudgeNextCmds(battle);
     Battle_RunUnitEvents(battle);
-    bool two = false;
+    bool bothHit = false;
     if (battle->endFlags & BATTLE_ENDS_EVEN) {
         if (battle->endDelay <= 0) {
             BattleHud_ShowEven(battle->hud);
             battle->endFlags = 0;
-            BattleCameraView b = g_Battle->camera->evenView;
+            BattleCameraView view = g_Battle->camera->evenView;
             GameCamera_StartKeyMove1((int)g_Camera, 0);
-            if (b.freezeFrames > 0) {
-                battle->freezeFrames = b.freezeFrames;
+            if (view.freezeFrames > 0) {
+                battle->freezeFrames = view.freezeFrames;
                 battle->timeFlags |= BATTLE_TIME_FROZEN;
             }
             KillAll(battle);
@@ -1434,15 +1434,15 @@ FORCE_INLINE void UpdateRunningBattle(Battle *battle, int v)
         if (battle->endDelay <= 0) {
             BattleHud_ShowEven(battle->hud);
             battle->endFlags = 0;
-            BattleCameraView b = g_Battle->camera->finishView;
+            BattleCameraView view = g_Battle->camera->finishView;
             GameCamera_StartKeyMove0((int)g_Camera, 0);
-            FreezeAndStopUnits(battle, b);
-            two = 1;
+            FreezeAndStopUnits(battle, view);
+            bothHit = 1;
         } else
             battle->endDelay--;
     }
     GameCamera_UpdateIfDirty(g_Camera);
-    if (two)
+    if (bothHit)
         for (int i = 0; i < 2; i++)
             BattleUnit_ShowDamageNumber(battle->unitArray.At(i), 0xC, 0, 0, 0);
 }
@@ -1491,37 +1491,37 @@ void Battle_Update(Battle *battle)
                 battle->nextShotUnit = 0;
             }
         }
-        bool stop = false;
+        bool isPaused = false;
         if (battle->timeFlags & BATTLE_TIME_FROZEN) {
             if (--battle->freezeFrames < 0) {
                 battle->timeFlags &= ~BATTLE_TIME_FROZEN;
                 battle->f358 = 0;
             }
-            stop = 1;
+            isPaused = 1;
         } else if (battle->timeFlags & BATTLE_TIME_SLOW) {
             int slowFrames = --battle->slowFrames;
             if (slowFrames < 0)
                 battle->timeFlags &= ~BATTLE_TIME_SLOW;
             else if (slowFrames % battle->slowRate)
-                stop = 1;
+                isPaused = 1;
         }
         if (battle->stateFlags & BATTLE_STEP_HOUGU_FIELD_END)
             Battle_EndHouguField(battle);
         BattleFade_Update(g_BattleFadeEffect);
-        int v = BattleEffect_GetFieldSlot();
-        if (stop) {
-            if (!((unsigned char *)battle)[0x34] && v != 3 && !Game_IsCatchUpStep()) {
-                v = BattleEffect_GetField(v);
-                if (v)
-                    FieldMap_Draw((FieldMap *)v);
+        int fieldSlot = BattleEffect_GetFieldSlot();
+        if (isPaused) {
+            if (!((unsigned char *)battle)[0x34] && fieldSlot != 3 && !Game_IsCatchUpStep()) {
+                fieldSlot = BattleEffect_GetField(fieldSlot);
+                if (fieldSlot)
+                    FieldMap_Draw((FieldMap *)fieldSlot);
             }
             return;
         }
-        UpdateRunningBattle(battle, v);
-        if (!((unsigned char *)battle)[0x34] && v != 3 && !Game_IsCatchUpStep()) {
-            v = BattleEffect_GetField(v);
-            if (v)
-                FieldMap_Draw((FieldMap *)v);
+        UpdateRunningBattle(battle, fieldSlot);
+        if (!((unsigned char *)battle)[0x34] && fieldSlot != 3 && !Game_IsCatchUpStep()) {
+            fieldSlot = BattleEffect_GetField(fieldSlot);
+            if (fieldSlot)
+                FieldMap_Draw((FieldMap *)fieldSlot);
         }
         for (int i = 0; i < 4; i++)
             if (battle->unitArray.Has(i))
@@ -1591,22 +1591,22 @@ inline void Heal(Actor *actor)
     Chara_SetMp(actor, Chara_GetMaxMp(actor));
 }
 
-static inline void HealUnitsAtStart(Battle *view)
+static inline void HealUnitsAtStart(Battle *battle)
 {
-    if (view->flags & 8) {
+    if (battle->flags & 8) {
         for (int i = 0; i < 4; i++) {
-            int has = view->unitArray.At(i) != 0;
+            int has = battle->unitArray.At(i) != 0;
             if (has) {
                 BattleUnit *unit;
-                unit = view->unitArray.At(i);
+                unit = battle->unitArray.At(i);
                 Heal(unit->actor);
             }
         }
-    } else if (view->flags & (BATTLE_FROM_FIELD | BATTLE_FROM_EVENT)) {
+    } else if (battle->flags & (BATTLE_FROM_FIELD | BATTLE_FROM_EVENT)) {
         if (Flag_Get(0x14B8))
             for (int i = 0; i < 4; i++)
                 if (i != 0 && i != 2) {
-                    BattleUnit *unit = view->unitArray.At(i);
+                    BattleUnit *unit = battle->unitArray.At(i);
                     if (unit) {
                         Actor *actor = unit->actor;
                         if (actor)
@@ -1650,30 +1650,30 @@ FORCE_INLINE void ApplyStartFlags(Battle *view)
     }
 }
 
-FORCE_INLINE BattleUnit *ChargeAtStart(Battle *view, int i, BattleUnit *unit)
+FORCE_INLINE BattleUnit *ChargeAtStart(Battle *battle, int i, BattleUnit *unit)
 {
     if (i == 0) {
-        if ((unit = view->unitArray.At(i), unit->kind) == 0x12) {
-            bool z = 0;
+        if ((unit = battle->unitArray.At(i), unit->kind) == 0x12) {
+            bool noFlag = 0;
             for (int j = 0; j < 6; j++) {
-                unit = view->unitArray.At(i);
-                int k = Chara_GetExtraSkill(unit->actor, j, z);
-                if (SkillData_Get0E(k) == 0x1B && SkillData_Get12(k) == 0x2D) {
-                    BattleUnit *unit = view->unitArray.At(i);
+                unit = battle->unitArray.At(i);
+                int skill = Chara_GetExtraSkill(unit->actor, j, noFlag);
+                if (SkillData_Get0E(skill) == 0x1B && SkillData_Get12(skill) == 0x2D) {
+                    BattleUnit *unit = battle->unitArray.At(i);
                     if (unit->chargeLevel < 0xA) {
                         unit->chargeLevel++;
                         unit->chargeLevel = ClampChargeLevel(unit->chargeLevel);
                     }
                 }
             }
-        } else if ((unit = view->unitArray.At(i), unit->kind) == 0x11) {
-            bool z = 0;
+        } else if ((unit = battle->unitArray.At(i), unit->kind) == 0x11) {
+            bool noFlag = 0;
             for (int j = 0; j < 6; j++) {
-                unit = view->unitArray.At(i);
-                int k = Chara_GetExtraSkill(unit->actor, j, z);
-                if (SkillData_Get0E(k) == 0x1B && SkillData_Get12(k) == 0x30) {
-                    unit = view->unitArray.At(i);
-                    unit->chainRateBonus = SkillData_Get10(k);
+                unit = battle->unitArray.At(i);
+                int skill = Chara_GetExtraSkill(unit->actor, j, noFlag);
+                if (SkillData_Get0E(skill) == 0x1B && SkillData_Get12(skill) == 0x30) {
+                    unit = battle->unitArray.At(i);
+                    unit->chainRateBonus = SkillData_Get10(skill);
                 }
             }
         }

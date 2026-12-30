@@ -104,20 +104,20 @@ void ActorMgr_CollideFieldObjs(void)
                         continue;
                     if (actor->flags & ACTOR_IMMOVABLE)
                         continue;
-                    Pos3W pos, q, dir;
+                    Pos3W pos, objPos, dir;
                     float push;
-                    Pos3W n;
-                    Pos3W *pn = &n;
+                    Pos3W away;
+                    Pos3W *unusedPtr = &away;
                     Actor_GetPos(actor, &pos);
-                    q = *(Pos3W *)&fieldObj->position;
-                    q.y = 0.0f;
+                    objPos = *(Pos3W *)&fieldObj->position;
+                    objPos.y = 0.0f;
                     pos.y = 0.0f;
-                    if (Sphere_GetOverlap((const Vec3Copy *)&pos, (const Vec3Copy *)&q, actor->settings->radius,
+                    if (Sphere_GetOverlap((const Vec3Copy *)&pos, (const Vec3Copy *)&objPos, actor->settings->radius,
                             fieldObj->radius, &push)) {
-                        Sub(n, pos, q);
-                        dir = n;
-                        Normalize(n, dir);
-                        dir = n;
+                        Sub(away, pos, objPos);
+                        dir = away;
+                        Normalize(away, dir);
+                        dir = away;
                         pos += dir * push;
                         pos.y = actor->pos.y;
                         Actor_SetPosVec(actor, &pos);
@@ -135,9 +135,9 @@ void ActorMgr_ReleaseActors(void)
         ActorLink *link = &g_ActorMgr[i].link;
         ActorLink *next = link->next;
         while (next != link) {
-            ActorLink *nx = next->next;
+            ActorLink *following = next->next;
             Chara_ReleaseResources(next->actor, 1);
-            next = nx;
+            next = following;
         }
     }
 }
@@ -151,11 +151,11 @@ void ActorMgr_UpdateReactions(void)
         if (next != link) {
             do {
                 Actor *actor = next->actor;
-                int k = Actor_GetReactionAction(actor);
-                if (k == -1)
-                    k = Actor_GetForcedAction(actor);
-                if (k != -1) {
-                    actor->action = k;
+                int action = Actor_GetReactionAction(actor);
+                if (action == -1)
+                    action = Actor_GetForcedAction(actor);
+                if (action != -1) {
+                    actor->action = action;
                     ScriptContext_SetActor(actor);
                     Actor_ApplyAction(actor);
                     Script_Update(&actor->script, 1);
@@ -427,26 +427,26 @@ void ActorMgr_ClearFlags(int group, int field, unsigned int mask)
     }
 }
 
-int ActorMgr_Count(int idx)
+int ActorMgr_Count(int group)
 {
-    int i, end, sum;
-    if (idx == -1) {
+    int i, end, count;
+    if (group == -1) {
         i = 0;
         end = 4;
     } else {
-        i = idx;
-        end = idx + 1;
+        i = group;
+        end = group + 1;
     }
-    sum = 0;
+    count = 0;
     for (; i < end; i++)
-        sum += DList_Count((DListNode *)&g_ActorMgr[i].node);
-    return sum;
+        count += DList_Count((DListNode *)&g_ActorMgr[i].node);
+    return count;
 }
 
 int ActorMgr_CountEnemies(void)
 {
     ActorLink *link;
-    int c = 0;
+    int count = 0;
     for (link = g_ActorMgr[1].node.next; link != &g_ActorMgr[1].node; link = link->next) {
         Actor *actor = link->actor;
         if (actor->kind == ACTOR_KIND_RIVAL_MASTER)
@@ -454,9 +454,9 @@ int ActorMgr_CountEnemies(void)
         if (actor->kind == ACTOR_KIND_RIVAL_SERVANT)
             continue;
         if (Actor_IsTargetable(actor, 0))
-            c++;
+            count++;
     }
-    return c;
+    return count;
 }
 
 void ActorMgr_SetNoCollideOthers(Actor *selected, int mode, int enabled)
@@ -504,17 +504,17 @@ void ActorMgr_SetNoCollideEnemies(int on)
 
 int ActorMgr_CountByName(const char *name)
 {
-    int n = 0;
+    int count = 0;
     int i;
     for (i = 0; i < 4; i++) {
         ActorLink *link = &g_ActorMgr[i].node;
         ActorLink *node;
         for (node = link->next; node != link; node = node->next) {
             if (strcmp(node->actor->name, name) == 0)
-                n++;
+                count++;
         }
     }
-    return n;
+    return count;
 }
 
 void ActorMgr_ClearInvisible(void)

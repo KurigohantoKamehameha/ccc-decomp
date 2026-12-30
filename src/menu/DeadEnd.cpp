@@ -63,10 +63,10 @@ int DeadEnd_IsDone(void)
 
 void DeadEnd_StartClose(DeadEnd *end)
 {
-    struct DeadEndParams t;
-    t.busy = 0;
-    t.finished.v = end->params.finished;
-    DeadEnd_SetParam(&end->state, &t);
+    struct DeadEndParams next;
+    next.busy = 0;
+    next.finished.v = end->params.finished;
+    DeadEnd_SetParam(&end->state, &next);
 }
 
 void DeadEnd_Update(DeadEnd *end)
@@ -112,14 +112,14 @@ extern "C" DeadEnd *DeadEnd_Ctor(DeadEnd *deadEnd, unsigned int frames, unsigned
     return deadEnd;
 }
 
-void DeadEnd_Dtor(DeadEnd *end, int f)
+void DeadEnd_Dtor(DeadEnd *end, int flags)
 {
     if (end) {
         end->vtable = DeadEnd_vtable;
         DeadEndState_Dtor(&end->state, 2);
         Surface_Dtor(&end->image, 2);
         Task_Dtor((Task *)end, 0);
-        if (f & 1)
+        if (flags & 1)
             Mem_Free(end);
     }
 }
@@ -138,35 +138,35 @@ void DeadEnd_LoadPack(DeadEnd *end)
     DeadEnd_SetState(&end->state, DeadEnd_LoadAssets_method, 0);
 }
 
-void DeadEnd_LoadAssets(DeadEnd *menu)
+void DeadEnd_LoadAssets(DeadEnd *end)
 {
-    switch (menu->state.phase) {
+    switch (end->state.phase) {
     case 0: {
         const char *paths[5] = {s_interface_deadend_deadend_txb, s_interface_deadend_badend_txb,
             s_interface_deadend_neverend_txb, s_interface_deadend_fin_txb, s_interface_deadend_continued_txb};
-        int reason = menu->kind;
+        int reason = end->kind;
         if (reason < 0) {
             reason = 0;
         } else if ((unsigned int)reason >= 5) {
             reason = 4;
         }
         if (!TexBank_Load((char *)paths[reason], 0x193, 0)) {
-            DeadEnd_SetState(&menu->state, DeadEnd_Unload_method, 0);
+            DeadEnd_SetState(&end->state, DeadEnd_Unload_method, 0);
         }
-        DeadEnd_SetPhase(&menu->state, 1);
+        DeadEnd_SetPhase(&end->state, 1);
         break;
     }
     case 1: {
         Vec2A origin;
         origin.x = 0.0f;
         origin.y = 0.0f;
-        (*(Vec2A *)&menu->image.pos) = origin;
-        Surface_SetResource(&menu->image, 0x1930000);
-        menu->image.color = 0xFFFFFFFFu;
-        menu->image.color &= 0x00FFFFFFu;
-        menu->image.enabled = 1;
-        menu->image.layer = 1;
-        DeadEnd_SetState(&menu->state, DeadEnd_UpdateMain_method, 0);
+        (*(Vec2A *)&end->image.pos) = origin;
+        Surface_SetResource(&end->image, 0x1930000);
+        end->image.color = 0xFFFFFFFFu;
+        end->image.color &= 0x00FFFFFFu;
+        end->image.enabled = 1;
+        end->image.layer = 1;
+        DeadEnd_SetState(&end->state, DeadEnd_UpdateMain_method, 0);
         break;
     }
     }
@@ -185,10 +185,10 @@ void DeadEnd_ReleasePack(DeadEnd *end)
 
 void DeadEnd_Finish(DeadEnd *end)
 {
-    struct DeadEndParams t;
-    t.busy = end->params.busy;
-    t.finished.v = true;
-    DeadEnd_SetParam(&end->state, &t);
+    struct DeadEndParams next;
+    next.busy = end->params.busy;
+    next.finished.v = true;
+    DeadEnd_SetParam(&end->state, &next);
 }
 
 void DeadEnd_UpdateImage(DeadEnd *end)
@@ -225,21 +225,21 @@ void DeadEnd_UpdateImage(DeadEnd *end)
         DeadEnd_SetState(&end->state, DeadEnd_Unload_method, 0);
         break;
     }
-    signed char a = end->alpha & 0xFF;
-    end->image.color = (a & 0xFF) << 24 | (end->image.color >> 16 & 0xFF) << 16 | (end->image.color >> 8 & 0xFF) << 8 |
-                       (end->image.color & 0xFF);
+    signed char alpha = end->alpha & 0xFF;
+    end->image.color = (alpha & 0xFF) << 24 | (end->image.color >> 16 & 0xFF) << 16 |
+                       (end->image.color >> 8 & 0xFF) << 8 | (end->image.color & 0xFF);
 }
 
 void DeadEnd_UpdateEventUi(DeadEnd *end)
 {
     unsigned char *busy;
-    void *o;
+    void *ui;
     switch (end->state.phase) {
     case 0:
         EventUI_Open(0, 0);
-        o = (void *)EventUI_Get();
-        if (o)
-            EventUI_SetMotion((EventUI *)o, 4, 0);
+        ui = (void *)EventUI_Get();
+        if (ui)
+            EventUI_SetMotion((EventUI *)ui, 4, 0);
         DeadEnd_SetPhase(&end->state, 1);
         end->alpha = 0;
         break;
@@ -278,9 +278,9 @@ void DeadEnd_UpdateEventUi(DeadEnd *end)
         DeadEnd_SetState(&end->state, DeadEnd_Unload_method, 0);
         break;
     }
-    signed char a = end->alpha & 0xFF;
-    end->image.color = (a & 0xFF) << 24 | (end->image.color >> 16 & 0xFF) << 16 | (end->image.color >> 8 & 0xFF) << 8 |
-                       (end->image.color & 0xFF);
+    signed char alpha = end->alpha & 0xFF;
+    end->image.color = (alpha & 0xFF) << 24 | (end->image.color >> 16 & 0xFF) << 16 |
+                       (end->image.color >> 8 & 0xFF) << 8 | (end->image.color & 0xFF);
 }
 
 void DeadEnd_StaticInit(void)
@@ -295,14 +295,14 @@ void DeadEndGlobal_Dtor(void *p, int flag)
 }
 
 extern "C" {
-StateOf<DeadEndParams> *DeadEndState_Ctor(StateOf<DeadEndParams> *s)
+StateOf<DeadEndParams> *DeadEndState_Ctor(StateOf<DeadEndParams> *owner)
 {
-    s->state.current = DeadEnd_NoState_method;
-    s->state.previous = DeadEnd_NoState_method;
-    s->state.phase = 0;
-    s->params.busy = 1;
-    s->params.finished = 0;
-    return s;
+    owner->state.current = DeadEnd_NoState_method;
+    owner->state.previous = DeadEnd_NoState_method;
+    owner->state.phase = 0;
+    owner->params.busy = 1;
+    owner->params.finished = 0;
+    return owner;
 }
 }
 
@@ -342,9 +342,9 @@ void DeadEnd_SetState(ScreenState *state, ScreenStateFunc method, bool force)
     DeadEnd_SetStateRef(state, &copy, force);
 }
 
-void DeadEnd_SetPhase(ScreenState *screenState, int x)
+void DeadEnd_SetPhase(ScreenState *screenState, int phase)
 {
-    screenState->phase = x;
+    screenState->phase = phase;
 }
 
 void DeadEnd_SetParam(void *state, const DeadEndParams *deadEndParams)

@@ -343,12 +343,12 @@ struct SetAliasByIdE {
     char p4[0xC0 - 0xAD];
 };
 
-void CharaPack_SetAliasById(int id, int *a)
+void CharaPack_SetAliasById(int id, int *alias)
 {
     for (int i = 0; i < 50; i++) {
         struct SetAliasByIdE *entry = (SetAliasByIdE *)&g_CharaPackEntries[i];
         if (entry->used && (entry->id == id)) {
-            CharaPackEntry_SetAlias((CharaPackInfo *)entry, (const char *)a);
+            CharaPackEntry_SetAlias((CharaPackInfo *)entry, (const char *)alias);
             do {
             } while (0);
             return;
@@ -444,13 +444,13 @@ bool CharaPack_GetAltData(int id)
     return result;
 }
 
-void CharaPack_RequestNew(const char *name, int a)
+void CharaPack_RequestNew(const char *charaId, int variant)
 {
     for (int i = 0; i < 50; i++) {
         CharaPackEntry *entry = &g_CharaPackEntries[i];
         if (!entry->fields.data) {
             entry->fields.data = (void *)1;
-            CharaPack_RequestByName((CharaPackInfo *)entry, (int)name, a);
+            CharaPack_RequestByName((CharaPackInfo *)entry, (int)charaId, variant);
             do {
             } while (0);
             return;

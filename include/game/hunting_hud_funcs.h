@@ -11,7 +11,7 @@ void HuntingHud_Close(void);
 HuntingHud *HuntingHud_Ctor(HuntingHud *huntingHud);
 void HuntingHud_Draw(int hud, int x, int y, int alpha);
 void HuntingHud_DrawCounts(HuntingHud *huntingHud, int unused, int unused2, int unused3);
-void HuntingHud_Dtor(HuntingHud *huntingHud, int f);
+void HuntingHud_Dtor(HuntingHud *huntingHud, int flags);
 void HuntingHud_Hide(void);
 void HuntingHud_SetHidden(void);
 void HuntingHud_Show(void);

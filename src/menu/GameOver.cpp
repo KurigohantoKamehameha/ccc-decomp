@@ -112,30 +112,30 @@ int GameOver_GetResult(void)
     return g_GameOverResult;
 }
 
-void *GameOver_Ctor(GameOver *over)
+void *GameOver_Ctor(GameOver *gameOver)
 {
-    Task_Ctor((Task *)over, 0);
-    over->vtable = &GameOver_vtable;
-    PopupDialog_CtorEx(&over->dialog, 3, 1);
-    FileBuf_Ctor(&over->text);
-    over->mob = 0;
-    over->flags = 0;
-    over->step = 0;
-    over->choice = 0;
-    over->loadStep = 0;
-    return over;
+    Task_Ctor((Task *)gameOver, 0);
+    gameOver->vtable = &GameOver_vtable;
+    PopupDialog_CtorEx(&gameOver->dialog, 3, 1);
+    FileBuf_Ctor(&gameOver->text);
+    gameOver->mob = 0;
+    gameOver->flags = 0;
+    gameOver->step = 0;
+    gameOver->choice = 0;
+    gameOver->loadStep = 0;
+    return gameOver;
 }
 
-void GameOver_Dtor(GameOver *over, int f)
+void GameOver_Dtor(GameOver *gameOver, int flags)
 {
-    if (over) {
-        over->vtable = GameOver_vtable;
-        FileBuf_Release((FileBuffer *)&over->text);
-        FileBuf_Dtor((int)&over->text, 2);
-        PopupDialog_Dtor(&over->dialog, 2);
-        Task_Dtor((Task *)over, 0);
-        if (f & 1)
-            Mem_Free(over);
+    if (gameOver) {
+        gameOver->vtable = GameOver_vtable;
+        FileBuf_Release((FileBuffer *)&gameOver->text);
+        FileBuf_Dtor((int)&gameOver->text, 2);
+        PopupDialog_Dtor(&gameOver->dialog, 2);
+        Task_Dtor((Task *)gameOver, 0);
+        if (flags & 1)
+            Mem_Free(gameOver);
     }
 }
 
@@ -215,8 +215,8 @@ void GameOver_Update(void)
     if (isDone == 0) {
         return;
     }
-    int r1 = (int)GameFlow_Get();
-    GameFlow_RequestNext((GameFlow *)r1);
+    int flow = (int)GameFlow_Get();
+    GameFlow_RequestNext((GameFlow *)flow);
 }
 
 void GameOver_Draw(void)
@@ -230,8 +230,8 @@ void GameOver_RequestPack(void)
 
 int GameOver_LoadIfReady(void *unused)
 {
-    int r0 = Pak_PendingCount();
-    if (r0 != 0) {
+    int pending = Pak_PendingCount();
+    if (pending != 0) {
         return 0;
     }
     GameOver_LoadAssets();

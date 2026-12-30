@@ -97,12 +97,12 @@ void Gallery_Update(GalleryScreen *screen)
     layout = &screen->layout;
     Layout_Update(layout);
     data = &screen->params;
-    float x = (float)data->column;
-    float y = (float)data->row;
-    float px = x * 126.0f;
-    float py = y * 74.0f;
-    position[0] = px;
-    position[1] = py;
+    float column = (float)data->column;
+    float row = (float)data->row;
+    float cursorX = column * 126.0f;
+    float cursorY = row * 74.0f;
+    position[0] = cursorX;
+    position[1] = cursorY;
 
     Layout_SetPartOffsetNamed(layout, (const char *)g_GallerySelectPart, (const Vec2 *)position);
     if (data->variant == 1)
@@ -152,7 +152,7 @@ int Gallery_Ctor(GalleryScreen *screen)
     return (int)screen;
 }
 
-void Gallery_Dtor(GalleryScreen *screen, int f)
+void Gallery_Dtor(GalleryScreen *screen, int flags)
 {
     if (screen) {
         screen->vtable = Gallery_vtable;
@@ -162,7 +162,7 @@ void Gallery_Dtor(GalleryScreen *screen, int f)
         Surface_Dtor(&screen->image, 2);
         Layout_Delete(&screen->layout, 2);
         Task_Dtor((Task *)screen, 0);
-        if (f & 1)
+        if (flags & 1)
             Mem_Free(screen);
     }
 }
@@ -188,20 +188,20 @@ extern char s_interface_gallery_msg_bin[1];
 extern const ScreenStateFunc Gallery_Unload_method;
 extern const ScreenStateFunc Gallery_UpdateOpen_method;
 
-void Gallery_LoadAssets(char *s)
+void Gallery_LoadAssets(char *screen)
 {
     AssetBuffer *assets = &g_GalleryText;
     g_GalleryText.data = 0;
     assets->size = 0;
     int loaded = (int)LayoutRes_Load(s_interface_gallery_gallery_data_dat, 0x448, (int)1);
-    void *task = s + 0x100;
+    void *state = screen + 0x100;
     if (!loaded || !ResTable_Add(s_interface_gallery_gallery_mot_mob, 0x447) ||
         !TexBank_Load(s_interface_gallery_gallery_tex_txb, 0x2EE, 0))
-        Gallery_SetState((ScreenState *)task, Gallery_Unload_method, 0);
+        Gallery_SetState((ScreenState *)state, Gallery_Unload_method, 0);
     if (!FileRef_Load((int)s_interface_gallery_msg_bin, (FileRef *)&assets->data, (int)&assets->size))
-        Gallery_SetState((ScreenState *)task, Gallery_Unload_method, 0);
-    FileRef_Set((PopupDialog *)(s + 0x1C4), (int)(g_GalleryText.data), (int)assets->size);
-    Gallery_SetState((ScreenState *)task, Gallery_UpdateOpen_method, 0);
+        Gallery_SetState((ScreenState *)state, Gallery_Unload_method, 0);
+    FileRef_Set((PopupDialog *)(screen + 0x1C4), (int)(g_GalleryText.data), (int)assets->size);
+    Gallery_SetState((ScreenState *)state, Gallery_UpdateOpen_method, 0);
 }
 
 typedef struct Pair {
@@ -290,17 +290,17 @@ void Gallery_ReleasePack(GalleryScreen *screen)
 
 void Gallery_Finish(GalleryScreen *screen)
 {
-    struct GalleryScreenParams p;
-    p.column = screen->params.column;
-    p.row = screen->params.row;
-    p.image = screen->params.image;
-    p.motion = screen->params.motion;
-    p.option = screen->params.option;
-    p.index = screen->params.index;
-    p.voice = screen->params.voice;
-    p.active = screen->params.active;
-    p.variant.v = 1;
-    Gallery_SetParam(&screen->state, &p);
+    struct GalleryScreenParams next;
+    next.column = screen->params.column;
+    next.row = screen->params.row;
+    next.image = screen->params.image;
+    next.motion = screen->params.motion;
+    next.option = screen->params.option;
+    next.index = screen->params.index;
+    next.voice = screen->params.voice;
+    next.active = screen->params.active;
+    next.variant.v = 1;
+    Gallery_SetParam(&screen->state, &next);
 }
 
 struct TransitionSelection {
@@ -521,17 +521,17 @@ int Gallery_GetPageTable(GalleryScreen *gallery, int kind, GalleryPart **list, i
     return 0;
 }
 
-int Gallery_GetEntry(int a, unsigned int kind, int idx)
+int Gallery_GetEntry(int gallery, unsigned int kind, int index)
 {
     int pageTable;
-    int r[2];
-    r[0] = 0;
-    r[1] = 0;
-    pageTable = Gallery_GetPageTable((GalleryScreen *)a, kind, (GalleryPart **)r, r + 1);
-    if (pageTable == 0 || idx < 0 || r[1] <= idx) {
+    int table[2];
+    table[0] = 0;
+    table[1] = 0;
+    pageTable = Gallery_GetPageTable((GalleryScreen *)gallery, kind, (GalleryPart **)table, table + 1);
+    if (pageTable == 0 || index < 0 || table[1] <= index) {
         return 0;
     }
-    return r[0] + idx * 20;
+    return table[0] + index * 20;
 }
 
 int Gallery_GetEntryMovie(int gallery, int kind, int index)
@@ -557,9 +557,9 @@ int Gallery_GetEntryPath(int gallery, int category, int index)
     return entry->path;
 }
 
-int Gallery_IsEntryUnlocked(GalleryScreen *gallery, int b, int idx)
+int Gallery_IsEntryUnlocked(GalleryScreen *gallery, int kind, int index)
 {
-    return Gallery_CheckEntryFlags((unsigned int)gallery, (GalleryPart *)Gallery_GetEntry((int)gallery, b, idx));
+    return Gallery_CheckEntryFlags((unsigned int)gallery, (GalleryPart *)Gallery_GetEntry((int)gallery, kind, index));
 }
 
 unsigned int Gallery_CheckEntryFlags(unsigned int unused, GalleryPart *entry)
@@ -717,9 +717,9 @@ void Gallery_SetState(ScreenState *state, ScreenStateFunc method, bool force)
     Gallery_SetStateRef(state, &copy, force);
 }
 
-void Gallery_SetPhase(ScreenState *screenState, int x)
+void Gallery_SetPhase(ScreenState *screenState, int phase)
 {
-    screenState->phase = x;
+    screenState->phase = phase;
 }
 
 void Gallery_SetParam(ScreenState *state, const GalleryScreenParams *galleryScreenParams)

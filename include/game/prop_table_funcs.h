@@ -7,7 +7,7 @@ extern "C" {
 int PropTable_Create(int count);
 void PropTable_Destroy(void);
 FieldModel *PropTable_Get(int index);
-int PropTable_Load(int id, int slot, int a, int b);
+int PropTable_Load(int name, int slot, int a, int b);
 void PropTable_SetModelLoop(int index, int loop);
 #ifdef __cplusplus
 }

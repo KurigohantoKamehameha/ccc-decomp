@@ -4,108 +4,108 @@
 #include "game/se_funcs.h"
 #include "game/se_ids.h"
 
-static inline unsigned char Released(Pad *pad, int i)
+static inline unsigned char IsPressed(Pad *pad, int i)
 {
     return pad->btn[i].pressed == 0;
 }
 
-int MenuInput_SelectLeftRight(int *cur, int max, int min, bool wrap, bool sound)
+int MenuInput_SelectLeftRight(int *value, int max, int min, bool wrap, bool sound)
 {
-    int r = 0;
-    int old = *cur;
+    int moved = 0;
+    int old = *value;
     Pad *pad = &g_Pad;
-    if (Released(pad, 5) == 1) {
-        *cur = old - 1;
-        if (*cur < min)
-            *cur = wrap ? max : min;
-        r = 3;
-        if (sound && old != *cur)
+    if (IsPressed(pad, 5) == 1) {
+        *value = old - 1;
+        if (*value < min)
+            *value = wrap ? max : min;
+        moved = 3;
+        if (sound && old != *value)
             Se_Play(SE_CURSOR);
-    } else if (Released(pad, 3) == 1) {
-        *cur = old + 1;
-        if (max < *cur)
-            *cur = wrap ? min : max;
-        r = 4;
-        if (sound && old != *cur)
+    } else if (IsPressed(pad, 3) == 1) {
+        *value = old + 1;
+        if (max < *value)
+            *value = wrap ? min : max;
+        moved = 4;
+        if (sound && old != *value)
             Se_Play(SE_CURSOR);
     }
-    return r;
+    return moved;
 }
 
-int MenuInput_SelectLeftRightShoulder(int *cur, int max, int min, bool wrap, bool sound)
+int MenuInput_SelectLeftRightShoulder(int *value, int max, int min, bool wrap, bool sound)
 {
-    int r = 0;
-    int old = *cur;
+    int moved = 0;
+    int old = *value;
     Pad *pad = &g_Pad;
-    if (Released(pad, 5) == 1 || Released(pad, 6) == 1) {
-        *cur = old - 1;
-        if (*cur < min)
-            *cur = wrap ? max : min;
-        r = 3;
-        if (sound && old != *cur)
+    if (IsPressed(pad, 5) == 1 || IsPressed(pad, 6) == 1) {
+        *value = old - 1;
+        if (*value < min)
+            *value = wrap ? max : min;
+        moved = 3;
+        if (sound && old != *value)
             Se_Play(SE_CURSOR);
-    } else if (Released(pad, 3) == 1 || Released(pad, 7) == 1) {
-        *cur = old + 1;
-        if (max < *cur)
-            *cur = wrap ? min : max;
-        r = 4;
-        if (sound && old != *cur)
+    } else if (IsPressed(pad, 3) == 1 || IsPressed(pad, 7) == 1) {
+        *value = old + 1;
+        if (max < *value)
+            *value = wrap ? min : max;
+        moved = 4;
+        if (sound && old != *value)
             Se_Play(SE_CURSOR);
     }
-    return r;
+    return moved;
 }
 
-int MenuInput_SelectUpDown(int *cur, int max, int min, bool wrap)
+int MenuInput_SelectUpDown(int *value, int max, int min, bool wrap)
 {
-    int r = 0;
+    int moved = 0;
     if (max <= 0)
-        return r;
-    int old = *cur;
+        return moved;
+    int old = *value;
     Pad *pad = &g_Pad;
-    unsigned char next = Released(pad, 4);
+    unsigned char next = IsPressed(pad, 4);
     unsigned char nextRepeat = Pad_IsMenuRepeat((PadRepeat *)pad, 4);
-    unsigned char prev = Released(pad, 2);
+    unsigned char prev = IsPressed(pad, 2);
     unsigned char prevRepeat = Pad_IsMenuRepeat((PadRepeat *)pad, 2);
     if (next | nextRepeat) {
-        if (++*cur >= max + 1)
-            *cur = next ? (wrap ? min : max) : max;
-        r = 2;
-        if (old != *cur)
+        if (++*value >= max + 1)
+            *value = next ? (wrap ? min : max) : max;
+        moved = 2;
+        if (old != *value)
             Se_Play(SE_CURSOR);
     } else if (prev | prevRepeat) {
-        if (--*cur < 0)
-            *cur = prev ? (wrap ? max : min) : min;
-        r = 1;
-        if (old != *cur)
+        if (--*value < 0)
+            *value = prev ? (wrap ? max : min) : min;
+        moved = 1;
+        if (old != *value)
             Se_Play(SE_CURSOR);
     }
-    return r;
+    return moved;
 }
 
-int MenuInput_SelectLeftRightRepeat(int *cur, int max, int min, bool sound)
+int MenuInput_SelectLeftRightRepeat(int *value, int max, int min, bool sound)
 {
-    int r = 0;
+    int moved = 0;
     Pad *pad = &g_Pad;
-    unsigned char down = Released(pad, 3);
-    unsigned char downRepeat = Pad_IsMenuRepeat((PadRepeat *)pad, 3);
-    unsigned char up = Released(pad, 5);
-    unsigned char upRepeat = Pad_IsMenuRepeat((PadRepeat *)pad, 5);
-    if (down | downRepeat) {
-        int old = *cur;
-        if (++*cur >= max + 1)
-            *cur = down ? min : max;
-        r = 4;
-        if (old != *cur && sound == 1)
+    unsigned char right = IsPressed(pad, 3);
+    unsigned char rightRepeat = Pad_IsMenuRepeat((PadRepeat *)pad, 3);
+    unsigned char left = IsPressed(pad, 5);
+    unsigned char leftRepeat = Pad_IsMenuRepeat((PadRepeat *)pad, 5);
+    if (right | rightRepeat) {
+        int old = *value;
+        if (++*value >= max + 1)
+            *value = right ? min : max;
+        moved = 4;
+        if (old != *value && sound == 1)
             Se_Play(SE_CURSOR);
-    } else if (up | upRepeat) {
-        int old = *cur;
-        if (--*cur < 0)
-            *cur = up ? max : min;
-        r = 3;
-        if (old != *cur && sound == 1)
+    } else if (left | leftRepeat) {
+        int old = *value;
+        if (--*value < 0)
+            *value = left ? max : min;
+        moved = 3;
+        if (old != *value && sound == 1)
             Se_Play(SE_CURSOR);
     }
-    return r;
+    return moved;
 }
 
 int MenuInput_SelectUpDownWrap(Selection *position, int max, int min)
@@ -138,9 +138,9 @@ int MenuInput_ScrollList(int *top, int *cursor, int count, int rows)
     if (count <= 0 || rows <= 0)
         return result;
     Pad *pad = &g_Pad;
-    unsigned char up = Released(pad, 2);
+    unsigned char up = IsPressed(pad, 2);
     unsigned char upRepeat = Pad_IsFastRepeat((PadRepeat *)pad, 2);
-    unsigned char down = Released(pad, 4);
+    unsigned char down = IsPressed(pad, 4);
     unsigned char downRepeat = Pad_IsFastRepeat((PadRepeat *)pad, 4);
     if (up | upRepeat) {
         int old = *cursor;
@@ -289,11 +289,11 @@ bool MenuInput_IsRPressed(bool playSe)
 
 bool MenuInput_IsUpRepeat(bool playSe)
 {
-    bool r =
+    bool isHeld =
         ((unsigned char)(g_Pad.btn[2].pressed == 0) || Pad_IsFastRepeat((PadRepeat *)((Pad *)&g_Pad), 2) != 0) ? 1 : 0;
-    if (r && playSe)
+    if (isHeld && playSe)
         Se_Play(SE_CURSOR);
-    return r;
+    return isHeld;
 }
 
 bool MenuInput_IsDownRepeat(bool playSe)

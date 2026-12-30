@@ -43,28 +43,28 @@ void BattleUnit_QueueHit(BattleUnit *owner, int frame, int sound, int bone, int 
 void BattleUnit_QueueSkillHit(
     BattleUnit *unit, int frame, int sound, int bone, int effect, int action, int addsEffect, unsigned char applies)
 {
-    UnitMessage m;
-    UnitMessageVec z;
-    z.x = 0;
-    z.y = 0;
-    z.z = 0;
-    m.position = z;
-    m.mode = 0;
-    m.frame = frame;
-    m.source = (int)unit;
-    m.sound = sound;
-    m.bone = bone;
-    m.effect = effect;
-    m.addsEffect = addsEffect;
-    m.action = action;
-    m.applies = applies;
+    UnitMessage message;
+    UnitMessageVec zero;
+    zero.x = 0;
+    zero.y = 0;
+    zero.z = 0;
+    message.position = zero;
+    message.mode = 0;
+    message.frame = frame;
+    message.source = (int)unit;
+    message.sound = sound;
+    message.bone = bone;
+    message.effect = effect;
+    message.addsEffect = addsEffect;
+    message.action = action;
+    message.applies = applies;
     if (frame <= 0) {
-        *(UnitMessage *)&unit->skillHitFrame = m;
+        *(UnitMessage *)&unit->skillHitFrame = message;
         Battle *battle = Battle_Get();
         if (battle)
             Battle_ApplySkillHit(battle, unit);
     } else
-        unit->messages.push_back(m);
+        unit->messages.push_back(message);
     Battle *battle = Battle_Get();
     if (battle) {
         int i;
@@ -831,9 +831,9 @@ int BattleUnit_RunDamageNumberEvents(BattleUnit *unit)
     return 0;
 }
 
-inline bool Busy(int *f)
+inline bool IsActionEvenOrBlocked(int *unitFlags)
 {
-    return (*f & 8) || (*f & 0x10);
+    return (*unitFlags & 8) || (*unitFlags & 0x10);
 }
 
 int BattleUnit_ShowDamageNumber(BattleUnit *unit, int kind, int x, int y, int cond)
@@ -852,7 +852,7 @@ int BattleUnit_ShowDamageNumber(BattleUnit *unit, int kind, int x, int y, int co
                 BattleHud_ShowDamage(battle->hud, unit->side, unit->damageTotal, kind, x, y, unit->hitFlags);
         }
         Battle *battle = Battle_Get();
-        if (battle && !Busy(battle->unitFlags))
+        if (battle && !IsActionEvenOrBlocked(battle->unitFlags))
             BattleHud_ShowActionHelp(battle->hud, unit);
     }
     return 0;

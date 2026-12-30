@@ -71,12 +71,12 @@ HuntingHud *HuntingHud_Ctor(HuntingHud *huntingHud)
     return huntingHud;
 }
 
-void HuntingHud_Dtor(HuntingHud *huntingHud, int f)
+void HuntingHud_Dtor(HuntingHud *huntingHud, int flags)
 {
     if (huntingHud) {
         huntingHud->vtable = HuntingHud_vtable;
         Task_Dtor((Task *)huntingHud, 0);
-        if (f & 1)
+        if (flags & 1)
             Mem_Free(huntingHud);
     }
 }
@@ -99,7 +99,7 @@ void HuntingHud_Draw(int hud, int x, int y, int alpha)
 #define SP(c, u, v, id, l, p, x, y, sx, sy, r) x, y, sx, sy, r, c, u, v, id, l, p
 #define PT(c, u, v, id, l, p, x, y, sx, sy, r) x, y, sx, sy, r, c, u, v, id, l, p
 
-static inline int Kind()
+static inline int HuntingKind()
 {
     for (unsigned int i = 0; i < 1; i++)
         if (g_HuntingAreas[i] != -1 && g_HuntingAreas[i] == g_GameState.area)
@@ -110,7 +110,7 @@ static inline int Kind()
     return 0;
 }
 
-static inline int Hp(int kind)
+static inline int TreasureCountOf(int kind)
 {
     Actor *actor = Actor_FindByKind(kind);
     int hp = 0;
@@ -128,25 +128,25 @@ static inline void Digits(TexRef *texRef, char *buf, int x, int y, int color, in
         texRef->halfHeight + y, 1.0f, 1.0f, 0.0f));
 }
 
-static inline int Num0()
+static inline int RemainingCount()
 {
-    if (Kind() == 2)
+    if (HuntingKind() == 2)
         return ActorMgr_CountByName("hunt_e");
     return FieldObj_CountByFlags(FIELD_OBJ_TREASURE, 0x1010020);
 }
 
-static inline int Num1()
+static inline int PlayerCount()
 {
-    if (Kind() == 2)
+    if (HuntingKind() == 2)
         return 0;
-    return Hp(0);
+    return TreasureCountOf(0);
 }
 
-static inline int Num2()
+static inline int RivalCount()
 {
-    if (Kind() == 2)
+    if (HuntingKind() == 2)
         return Var_Get(0x31);
-    return Hp(2);
+    return TreasureCountOf(2);
 }
 
 void HuntingHud_DrawCounts(HuntingHud *huntingHud, int unused, int unused2, int unused3)
@@ -170,8 +170,8 @@ void HuntingHud_DrawCounts(HuntingHud *huntingHud, int unused, int unused2, int 
     im = TexBank_GetImage(0x1000002);
     if (im) {
         char buf[4];
-        Digits(im, buf, 248, 8, -1, Num0());
-        Digits(im, buf, 214, 21, 0xFFE2AA6B, Num1());
-        Digits(im, buf, 248, 21, 0xFF8585EC, Num2());
+        Digits(im, buf, 248, 8, -1, RemainingCount());
+        Digits(im, buf, 214, 21, 0xFFE2AA6B, PlayerCount());
+        Digits(im, buf, 248, 21, 0xFF8585EC, RivalCount());
     }
 }

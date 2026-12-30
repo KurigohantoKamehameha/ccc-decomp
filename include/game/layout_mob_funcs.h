@@ -12,8 +12,8 @@ extern "C" {
 int LayoutMob_GetPartPosNamed(Mob *mob, int name, Vec4 *out);
 void LayoutMob_SetLayer(Mob *mob, int layer);
 #ifdef __cplusplus
-bool LayoutMob_ShowPart(Mob *mob, void *part, bool on);
-bool LayoutMob_ShowPartNamed(Mob *mob, int id, bool on);
+bool LayoutMob_ShowPart(Mob *mob, void *part, bool shows);
+bool LayoutMob_ShowPartNamed(Mob *mob, int name, bool shows);
 }
 #endif
 

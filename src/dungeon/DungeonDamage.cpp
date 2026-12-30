@@ -70,12 +70,12 @@ void DungeonDamage_Show(Vec3WA *position, int amount, int color, int delay, int 
     DungeonDamage_Add(g_DungeonDamage, position, amount, color, delay, secondDigits, color, delay);
 }
 
-void DungeonDamage_Dtor(DungeonDamage *dungeonDamage, int f)
+void DungeonDamage_Dtor(DungeonDamage *dungeonDamage, int flags)
 {
     if (dungeonDamage) {
         dungeonDamage->vtable = DungeonDamage_vtable;
         Task_Dtor((Task *)dungeonDamage, 0);
-        if (f & 1)
+        if (flags & 1)
             Mem_Free(dungeonDamage);
     }
 }

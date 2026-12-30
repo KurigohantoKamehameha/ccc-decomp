@@ -215,10 +215,10 @@ void DungeonHud_HideCounters(void)
     }
 }
 
-void DungeonHud_SetEnemyFlag(int a, unsigned char b)
+void DungeonHud_SetEnemyFlag(int flagId, unsigned char isSet)
 {
     if (g_DungeonHud)
-        DungeonHud_SetMinimapEnemyFlag(g_DungeonHud, a, b);
+        DungeonHud_SetMinimapEnemyFlag(g_DungeonHud, flagId, isSet);
 }
 
 void DungeonHud_ClearAllMessages(void)
@@ -431,7 +431,7 @@ struct Holder {
     Map *map;
 };
 
-static inline bool Pad_NoPress()
+static inline bool IsSelectPressed()
 {
     return g_Pad.btn[PAD_SELECT].pressed == PAD_PRESSED;
 }
@@ -443,7 +443,7 @@ void DungeonHud_Update(DungeonHud *dungeonHud)
     if ((dungeonHud->flags & DUNGEON_HUD_SHOWN) == 0 || (dungeonHud->flags & DUNGEON_HUD_SUSPENDED) != 0)
         return;
     if (g_GameState.pauseMode == 0) {
-        if (!Event_IsActive() && Pad_NoPress()) {
+        if (!Event_IsActive() && IsSelectPressed()) {
             dungeonHud->flags ^= DUNGEON_HUD_MAP_TOGGLED_OFF;
             ((Holder *)(g_DungeonHud->statusMob))->map->data->flags ^= 4;
         }
@@ -522,32 +522,32 @@ void DungeonHud_DrawMessage(DungeonHud *dungeonHud)
         PopupDialog_Draw((PopupDialog *)dungeonHud->messagePopup);
 }
 
-void DungeonHud_SetMinimapEnemyFlag(DungeonHud *dungeonHud, int a, unsigned char b)
+void DungeonHud_SetMinimapEnemyFlag(DungeonHud *dungeonHud, int flagId, unsigned char isSet)
 {
-    Minimap_SetEnemyFlag((int)&dungeonHud->minimapFlags, a, b);
+    Minimap_SetEnemyFlag((int)&dungeonHud->minimapFlags, flagId, isSet);
 }
 
 void DungeonHud_DrawOverlay(DungeonHud *dungeonHud)
 {
     char *actor = (char *)Actor_FindByKind(ACTOR_KIND_PLAYER);
     if (actor) {
-        TexColorVertex v[4];
-        memset(v, 0, sizeof(v));
-        v[0].x = 0.0f;
-        v[0].y = 0.0f;
-        v[0].z = 0.0f;
-        v[1].x = 480.0f;
-        v[1].y = 0.0f;
-        v[1].z = 0.0f;
-        v[2].x = 0.0f;
-        v[2].y = 272.0f;
-        v[2].z = 0.0f;
-        v[3].x = 480.0f;
-        v[3].y = 272.0f;
-        v[3].z = 0.0f;
+        TexColorVertex verts[4];
+        memset(verts, 0, sizeof(verts));
+        verts[0].x = 0.0f;
+        verts[0].y = 0.0f;
+        verts[0].z = 0.0f;
+        verts[1].x = 480.0f;
+        verts[1].y = 0.0f;
+        verts[1].z = 0.0f;
+        verts[2].x = 0.0f;
+        verts[2].y = 272.0f;
+        verts[2].z = 0.0f;
+        verts[3].x = 480.0f;
+        verts[3].y = 272.0f;
+        verts[3].z = 0.0f;
         for (int i = 0; i < 4; i++)
-            v[i].color = 0x64000000;
-        Gfx_DrawPoly(v, 0.0f, 0.0f, 0, 0, -1, 0, 12);
+            verts[i].color = 0x64000000;
+        Gfx_DrawPoly(verts, 0.0f, 0.0f, 0, 0, -1, 0, 12);
         Minimap_Draw((Minimap *)BgField_GetMap(), (Marks *)(((char *)dungeonHud) + 0x150), 240.0f, 116.0f,
             (Vec3 *)(actor + 0xA20), g_GameState.area, 4.0f, 999, 0xFF, 12, 0);
     }
@@ -562,7 +562,7 @@ void DungeonHud_DrawFloorNumber(DungeonHud *dungeonHud)
         if (area != 0x3B) {
             LayoutMob_ShowPartNamed(dungeonHud->statusMob, (int)g_DungeonHudFloorPart, 1);
             LayoutColor color = part->color;
-            int v;
+            int unused;
             if (area == 0x70 || area == 0x6E || area == 0x49)
                 area = 0;
             else
@@ -571,49 +571,49 @@ void DungeonHud_DrawFloorNumber(DungeonHud *dungeonHud)
             Pos2 size(19.0f, 19.0f);
             Pos2 pos(part->x, part->y);
             pos.x += size.x * 0.5f + 4.0f;
-            bool z = digitCount < 2;
+            bool padsWithZero = digitCount < 2;
             Number_DrawEx((int *)g_DungeonFloorDigits, (Vec2A *)&size, (Vec2A *)&pos, area, digitCount, 0, color.word,
-                0, 5, z, color.word);
+                0, 5, padsWithZero, color.word);
         }
     }
 }
 
 void DungeonHud_SetupLayout(DungeonHud *dungeonHud)
 {
-    int p;
+    int part;
     int texId;
     FileBuf_Load(&dungeonHud->text, (int)"interface/dungeon/i_dun_sysmsg.bin");
     dungeonHud->statusMob = Mob_CreateOrFail(1, LayoutRes_Get(0x29, 1), -1, 0, 0);
     *dungeonHud->statusMob->packs = 0x14;
-    p = Mob_FindPart(dungeonHud->statusMob->layout, "sta_base_svt");
-    if (p != -1) {
-        Mob_SetPartFrame(dungeonHud->statusMob->layout, p, 0x134);
-        Mob_SetPartImage(dungeonHud->statusMob->layout, p, 0, 0x134000C);
+    part = Mob_FindPart(dungeonHud->statusMob->layout, "sta_base_svt");
+    if (part != -1) {
+        Mob_SetPartFrame(dungeonHud->statusMob->layout, part, 0x134);
+        Mob_SetPartImage(dungeonHud->statusMob->layout, part, 0, 0x134000C);
     }
-    p = Mob_FindPart(dungeonHud->statusMob->layout, "sta_base_mst");
-    if (p != -1) {
-        Mob_SetPartFrame(dungeonHud->statusMob->layout, p, 0x134);
-        Mob_SetPartImage(dungeonHud->statusMob->layout, p, 0, 0x134000C);
+    part = Mob_FindPart(dungeonHud->statusMob->layout, "sta_base_mst");
+    if (part != -1) {
+        Mob_SetPartFrame(dungeonHud->statusMob->layout, part, 0x134);
+        Mob_SetPartImage(dungeonHud->statusMob->layout, part, 0, 0x134000C);
     }
-    p = Mob_FindPart(dungeonHud->statusMob->layout, "gauge_base00");
-    if (p != -1) {
-        Mob_SetPartFrame(dungeonHud->statusMob->layout, p, 0x134);
-        Mob_SetPartImage(dungeonHud->statusMob->layout, p, 0, 0x134000C);
+    part = Mob_FindPart(dungeonHud->statusMob->layout, "gauge_base00");
+    if (part != -1) {
+        Mob_SetPartFrame(dungeonHud->statusMob->layout, part, 0x134);
+        Mob_SetPartImage(dungeonHud->statusMob->layout, part, 0, 0x134000C);
     }
-    p = Mob_FindPart(dungeonHud->statusMob->layout, "gauge_base01");
-    if (p != -1) {
-        Mob_SetPartFrame(dungeonHud->statusMob->layout, p, 0x134);
-        Mob_SetPartImage(dungeonHud->statusMob->layout, p, 0, 0x134000C);
+    part = Mob_FindPart(dungeonHud->statusMob->layout, "gauge_base01");
+    if (part != -1) {
+        Mob_SetPartFrame(dungeonHud->statusMob->layout, part, 0x134);
+        Mob_SetPartImage(dungeonHud->statusMob->layout, part, 0, 0x134000C);
     }
-    p = Mob_FindPart(dungeonHud->statusMob->layout, "gauge_base02");
-    if (p != -1) {
-        Mob_SetPartFrame(dungeonHud->statusMob->layout, p, 0x134);
-        Mob_SetPartImage(dungeonHud->statusMob->layout, p, 0, 0x134000C);
+    part = Mob_FindPart(dungeonHud->statusMob->layout, "gauge_base02");
+    if (part != -1) {
+        Mob_SetPartFrame(dungeonHud->statusMob->layout, part, 0x134);
+        Mob_SetPartImage(dungeonHud->statusMob->layout, part, 0, 0x134000C);
     }
-    p = Mob_FindPart(dungeonHud->statusMob->layout, "sg_bg");
-    if (p != -1) {
-        Mob_SetPartFrame(dungeonHud->statusMob->layout, p, 0x10);
-        Mob_SetPartImage(dungeonHud->statusMob->layout, p, 0, 0x10001E);
+    part = Mob_FindPart(dungeonHud->statusMob->layout, "sg_bg");
+    if (part != -1) {
+        Mob_SetPartFrame(dungeonHud->statusMob->layout, part, 0x10);
+        Mob_SetPartImage(dungeonHud->statusMob->layout, part, 0, 0x10001E);
     }
     texId = -1;
     switch (g_Save.servantId) {
@@ -633,20 +633,20 @@ void DungeonHud_SetupLayout(DungeonHud *dungeonHud)
         texId = 0x1900AE;
         break;
     }
-    p = Mob_FindPart(dungeonHud->statusMob->layout, "svt_name");
-    if (texId != -1 && p != -1) {
-        Mob_SetPartImage(dungeonHud->statusMob->layout, p, 0, texId);
+    part = Mob_FindPart(dungeonHud->statusMob->layout, "svt_name");
+    if (texId != -1 && part != -1) {
+        Mob_SetPartImage(dungeonHud->statusMob->layout, part, 0, texId);
     }
-    p = Mob_FindPart(dungeonHud->statusMob->layout, "mst_name");
-    if (p != -1) {
-        Mob_SetPartImage(dungeonHud->statusMob->layout, p, 0, 0x190094);
+    part = Mob_FindPart(dungeonHud->statusMob->layout, "mst_name");
+    if (part != -1) {
+        Mob_SetPartImage(dungeonHud->statusMob->layout, part, 0, 0x190094);
     }
     dungeonHud->logMob = Mob_CreateOrFail(1, LayoutRes_Get(0x2A, 1), -1, 0, 0);
     *dungeonHud->logMob->packs = 0x14;
-    p = Mob_FindPart(dungeonHud->logMob->layout, "mass_bg");
-    if (p != -1) {
-        Mob_SetPartFrame(dungeonHud->logMob->layout, p, 0x134);
-        Mob_SetPartImage(dungeonHud->logMob->layout, p, 0, 0x134000C);
+    part = Mob_FindPart(dungeonHud->logMob->layout, "mass_bg");
+    if (part != -1) {
+        Mob_SetPartFrame(dungeonHud->logMob->layout, part, 0x134);
+        Mob_SetPartImage(dungeonHud->logMob->layout, part, 0, 0x134000C);
     }
     Task_AddChild(g_RootTask, (Task *)dungeonHud);
     Task_SetPriority((Task *)dungeonHud, 7);

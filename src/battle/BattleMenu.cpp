@@ -23,31 +23,31 @@
 #include "game/surface_funcs.h"
 #include "game/tex_bank_funcs.h"
 
-void BattleMenu_Dtor(struct BattleHud *screen, unsigned int flags)
+void BattleMenu_Dtor(struct BattleHud *hud, unsigned int mode)
 {
-    if (screen != 0x0) {
-        BattleMenu_Unload(screen);
-        __vec_delete(screen->scrollStates, 3, 0x40, ScrollBarState_Dtor, 0, 0);
-        ScrollBar_Dtor(&screen->scrollBar, 2);
-        Layout_Dtor(&screen->indicator, 2);
-        FileBuf_Dtor((int)screen->text, 2);
-        PopupDialog_Dtor((PopupDialog *)screen->dialog, 2);
-        FadeRect_Dtor(screen->messageFade, 2);
-        FadeRect_Dtor(screen->resultFade, 2);
-        __vec_delete(screen->damageSurfaces, 2, 0x50, Surface_Dtor, 0, 0);
-        Layout_Delete(&screen->helpLayout, 2);
-        Layout_Delete(&screen->l420, 2);
-        Layout_Delete(&screen->l3C0, 2);
-        Layout_Delete(&screen->vsLayout, 2);
-        Layout_Delete(&screen->turnLimitLayout, 2);
-        __vec_delete(screen->recoveryLayouts, 2, 0x60, Layout_Delete, 0, 0);
-        Layout_Delete(&screen->evenLayout, 2);
-        Layout_Delete(&screen->resultLayout, 2);
-        __vec_delete(screen->damageLayouts, 2, 0x60, Layout_Delete, 0, 0);
-        Layout_Delete(&screen->supportLayout, 2);
-        Layout_Delete(&screen->cmdLayout, 2);
-        if ((flags & 1) != 0) {
-            Mem_Free(screen);
+    if (hud != 0x0) {
+        BattleMenu_Unload(hud);
+        __vec_delete(hud->scrollStates, 3, 0x40, ScrollBarState_Dtor, 0, 0);
+        ScrollBar_Dtor(&hud->scrollBar, 2);
+        Layout_Dtor(&hud->indicator, 2);
+        FileBuf_Dtor((int)hud->text, 2);
+        PopupDialog_Dtor((PopupDialog *)hud->dialog, 2);
+        FadeRect_Dtor(hud->messageFade, 2);
+        FadeRect_Dtor(hud->resultFade, 2);
+        __vec_delete(hud->damageSurfaces, 2, 0x50, Surface_Dtor, 0, 0);
+        Layout_Delete(&hud->helpLayout, 2);
+        Layout_Delete(&hud->l420, 2);
+        Layout_Delete(&hud->l3C0, 2);
+        Layout_Delete(&hud->vsLayout, 2);
+        Layout_Delete(&hud->turnLimitLayout, 2);
+        __vec_delete(hud->recoveryLayouts, 2, 0x60, Layout_Delete, 0, 0);
+        Layout_Delete(&hud->evenLayout, 2);
+        Layout_Delete(&hud->resultLayout, 2);
+        __vec_delete(hud->damageLayouts, 2, 0x60, Layout_Delete, 0, 0);
+        Layout_Delete(&hud->supportLayout, 2);
+        Layout_Delete(&hud->cmdLayout, 2);
+        if ((mode & 1) != 0) {
+            Mem_Free(hud);
         }
     }
 }

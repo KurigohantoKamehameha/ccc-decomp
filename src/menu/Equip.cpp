@@ -40,55 +40,55 @@ extern char s_pack_equip[], s_pack_equip_pak[];
 extern const ScreenStateFunc Equip_Unload_method, EquipMenu_UpdateMain_method, EquipMenu_ReleasePack_method;
 }
 
-EquipParam *Equip_Find(int a, int b)
+EquipParam *Equip_Find(int category, int id)
 {
     for (int i = 0; i < g_EquipTable->count; i++) {
-        if (g_EquipTable->items[i].category == a && g_EquipTable->items[i].id == b)
+        if (g_EquipTable->items[i].category == category && g_EquipTable->items[i].id == id)
             return &g_EquipTable->items[i];
     }
     return 0;
 }
 
-EquipParam *Equip_GetByIndex(unsigned int id)
+EquipParam *Equip_GetByIndex(unsigned int index)
 {
-    unsigned int n = 0;
+    unsigned int position = 0;
     int i;
     for (i = 0; i < g_EquipTable->count; i++) {
-        if (n == id)
+        if (position == index)
             return &g_EquipTable->items[i];
-        n++;
+        position++;
     }
     return 0;
 }
 
 int Equip_CountOwned(void)
 {
-    int base = Item_Count();
-    int end = base + g_EquipTable->count;
-    int k = 0;
+    int first = Item_Count();
+    int end = first + g_EquipTable->count;
+    int owned = 0;
     int i;
-    for (i = base; i < end; i++) {
-        if (g_Save.inv[i].count && Equip_GetByIndex(i - base))
-            k++;
+    for (i = first; i < end; i++) {
+        if (g_Save.inv[i].count && Equip_GetByIndex(i - first))
+            owned++;
     }
-    return k;
+    return owned;
 }
 
-void *Equip_GetOwnedAt(int n, int *count)
+void *Equip_GetOwnedAt(int index, int *count)
 {
-    int base = Item_Count();
-    int end = base + g_EquipTable->count;
-    int i, k = 0;
-    for (i = base; i < end; i++) {
+    int first = Item_Count();
+    int end = first + g_EquipTable->count;
+    int i, found = 0;
+    for (i = first; i < end; i++) {
         if (g_Save.inv[i].count) {
-            void *equip = Equip_GetByIndex(i - base);
+            void *equip = Equip_GetByIndex(i - first);
             if (equip) {
-                if (k == n) {
+                if (found == index) {
                     if (count)
                         *count = g_Save.inv[i].count;
                     return equip;
                 }
-                k++;
+                found++;
             }
         }
     }
@@ -166,7 +166,7 @@ int Equip_ListOwned(EquipEntry *out, int max, int skip)
 {
     if (!(out) || max <= 0)
         return 0;
-    int n = 0;
+    int listed = 0;
     int count = Equip_CountOwned();
     for (int i = 0; i < count; i++) {
         EquipParam *equip = (EquipParam *)Equip_GetOwnedAt(i, 0);
@@ -174,12 +174,12 @@ int Equip_ListOwned(EquipEntry *out, int max, int skip)
             continue;
         if (--skip >= 0)
             continue;
-        out[n].param = *equip;
-        out[n].count = Equip_GetOwnedCount(equip);
-        if (++n >= max)
+        out[listed].param = *equip;
+        out[listed].count = Equip_GetOwnedCount(equip);
+        if (++listed >= max)
             break;
     }
-    return n;
+    return listed;
 }
 
 extern "C" unsigned int Equip_GetOwnedCount(EquipParam *equip)
@@ -205,8 +205,8 @@ int Equip_TrySetSlot0(EquipParam *equip)
     if (isNotEquipped == 0) {
         return 0;
     }
-    int r1 = Equip_SetSlot0(equip->category, equip->id);
-    return r1;
+    int result = Equip_SetSlot0(equip->category, equip->id);
+    return result;
 }
 
 int Equip_TrySetSlot1(EquipParam *equip)
@@ -215,20 +215,20 @@ int Equip_TrySetSlot1(EquipParam *equip)
     if (isNotEquipped == 0) {
         return 0;
     }
-    int r1 = Equip_SetSlot1(equip->category, equip->id);
-    return r1;
+    int result = Equip_SetSlot1(equip->category, equip->id);
+    return result;
 }
 
 int Equip_SetSlot0(int equip0Category, int equip0Id)
 {
-    void *act;
+    void *player;
     if (Equip_IsSlot0Locked())
         return 0;
     g_Save.equip0Category = equip0Category;
     g_Save.equip0Id = equip0Id;
-    act = Actor_FindByKind(ACTOR_KIND_PLAYER);
-    if (act)
-        Master_SetEquip((Actor *)act, 0, equip0Category, equip0Id, (g_GameState.flags & GAME_DUNGEON) != 0);
+    player = Actor_FindByKind(ACTOR_KIND_PLAYER);
+    if (player)
+        Master_SetEquip((Actor *)player, 0, equip0Category, equip0Id, (g_GameState.flags & GAME_DUNGEON) != 0);
     return 1;
 }
 
@@ -279,12 +279,12 @@ int Equip_IsNotEquipped(EquipEntry *equipEntry)
     }
     int slot0 = Equip_GetSlot0();
     int slot1 = Equip_GetSlot1();
-    int r2 = Equip_IsSame((EquipParam *)slot0, (int *)equipEntry);
-    if (r2 != 0) {
+    int isInSlot0 = Equip_IsSame((EquipParam *)slot0, (int *)equipEntry);
+    if (isInSlot0 != 0) {
         return 0;
     }
-    int r3 = Equip_IsSame((EquipParam *)slot1, (int *)equipEntry);
-    if (r3 != 0) {
+    int isInSlot1 = Equip_IsSame((EquipParam *)slot1, (int *)equipEntry);
+    if (isInSlot1 != 0) {
         return 0;
     }
     return 1;
@@ -403,11 +403,11 @@ int Equip_GetSkillData08(EquipParam *equipParam)
     if (skillId < 0) {
         return 0;
     }
-    int r1 = SkillData_Get08(skillId);
-    return r1;
+    int result = SkillData_Get08(skillId);
+    return result;
 }
 
-int Equip_GetBoostedMp(EquipParam *equip, EquipParam *equipParam)
+int Equip_GetBoostedMp(EquipParam *equip, EquipParam *replaced)
 {
     Actor *actor = Actor_FindByKind(ACTOR_KIND_PLAYER);
     int maxMp;
@@ -416,8 +416,8 @@ int Equip_GetBoostedMp(EquipParam *equip, EquipParam *equipParam)
     maxMp = Chara_GetMaxMp(actor);
     if (equip == 0)
         return maxMp;
-    if (equipParam)
-        maxMp -= equipParam->maxMp < 0 ? 0 : equipParam->maxMp;
+    if (replaced)
+        maxMp -= replaced->maxMp < 0 ? 0 : replaced->maxMp;
     return maxMp + equip->maxMp;
 }
 
@@ -431,19 +431,19 @@ int Equip_GetBoostedMpSlot1(EquipEntry *equipEntry)
     return Equip_GetBoostedMp((EquipParam *)equipEntry, (EquipParam *)Equip_GetSlot1());
 }
 
-void Equip_GetEffectIcons(EquipParam *equip, int flag, int *a, int *b)
+void Equip_GetEffectIcons(EquipParam *equip, int kind, int *first, int *second)
 {
     if (!equip)
         return;
-    if (flag == 0) {
-        int r = -1;
+    if (kind == 0) {
+        int icon = -1;
         if (equip->skill1 >= 0)
-            r = Skill_GetIcon(equip->skill1);
-        *a = r;
-        *b = 0x1340048;
-    } else if (flag == 1) {
-        *a = 0x1340012;
-        *b = -1;
+            icon = Skill_GetIcon(equip->skill1);
+        *first = icon;
+        *second = 0x1340048;
+    } else if (kind == 1) {
+        *first = 0x1340012;
+        *second = -1;
     }
 }
 
@@ -521,13 +521,13 @@ void EquipGlobal_Dtor(void *p, int flag)
 
 bool Equip_SetSlot1(int equip1Category, int equip1Id)
 {
-    Actor *act;
+    Actor *player;
     if (Equip_IsSlot1Locked())
         return 0;
     g_Save.equip1Category = equip1Category;
     g_Save.equip1Id = equip1Id;
-    act = Actor_FindByKind(ACTOR_KIND_PLAYER);
-    if (act)
-        Master_SetEquip(act, 1, equip1Category, equip1Id, (g_GameState.flags & GAME_DUNGEON) != 0);
+    player = Actor_FindByKind(ACTOR_KIND_PLAYER);
+    if (player)
+        Master_SetEquip(player, 1, equip1Category, equip1Id, (g_GameState.flags & GAME_DUNGEON) != 0);
     return 1;
 }

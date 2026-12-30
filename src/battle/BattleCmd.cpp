@@ -5,32 +5,32 @@
 #include "game/sound_funcs.h"
 #include "game/sound_globals.h"
 
-int BattleCmd_GetMatchup(int a, int b)
+int BattleCmd_GetMatchup(int cmd, int matchup)
 {
-    int r = 0;
-    if (a == 1) {
-        if (b == 0)
-            r = 3;
-        else if (b == 1)
-            r = 2;
-        else if (b == 2)
-            r = 1;
-    } else if (a == 2) {
-        if (b == 0)
-            r = 1;
-        else if (b == 1)
-            r = 3;
-        else if (b == 2)
-            r = 2;
-    } else if (a == 3) {
-        if (b == 0)
-            r = 2;
-        else if (b == 1)
-            r = 1;
-        else if (b == 2)
-            r = 3;
+    int result = 0;
+    if (cmd == 1) {
+        if (matchup == 0)
+            result = 3;
+        else if (matchup == 1)
+            result = 2;
+        else if (matchup == 2)
+            result = 1;
+    } else if (cmd == 2) {
+        if (matchup == 0)
+            result = 1;
+        else if (matchup == 1)
+            result = 3;
+        else if (matchup == 2)
+            result = 2;
+    } else if (cmd == 3) {
+        if (matchup == 0)
+            result = 2;
+        else if (matchup == 1)
+            result = 1;
+        else if (matchup == 2)
+            result = 3;
     }
-    return r;
+    return result;
 }
 
 int BattleCmd_GetSkillSlot(int cmd)
@@ -68,47 +68,47 @@ int BattleCmd_IsReadEven(int cmd)
 
 int BattleCmd_PickRandom(int any, int skip)
 {
-    Rng r;
-    int ret;
+    Rng rng;
+    int cmd;
     if (any == 0) {
-        ret = r.Next() % 3 + 1;
+        cmd = rng.Next() % 3 + 1;
     } else {
-        int c[3];
-        int i, n, v;
+        int choices[3];
+        int i, count, unused;
         for (i = 0; i < 3; i++)
-            c[i] = 0;
-        n = 0;
+            choices[i] = 0;
+        count = 0;
         for (i = 0; i < 3; i++)
             if (i + 1 != skip)
-                c[n++] = i + 1;
-        ret = c[r.Next() % n];
+                choices[count++] = i + 1;
+        cmd = choices[rng.Next() % count];
     }
-    return ret;
+    return cmd;
 }
 
-static inline int Pressed(int v)
+static inline int IsPressedState(int state)
 {
-    int r = 0;
-    if (v == 0 || v == 1)
-        r = 1;
-    return r;
+    int pressed = 0;
+    if (state == 0 || state == 1)
+        pressed = 1;
+    return pressed;
 }
 
-unsigned char BattleCmd_IsPressed(int k)
+unsigned char BattleCmd_IsPressed(int cmd)
 {
-    unsigned char r = 0;
-    switch (k) {
+    unsigned char pressed = 0;
+    switch (cmd) {
     case 1:
-        r = Pressed(g_Pad.btn[PAD_LEFT].pressed);
+        pressed = IsPressedState(g_Pad.btn[PAD_LEFT].pressed);
         break;
     case 2:
-        r = Pressed(g_Pad.btn[PAD_UP].pressed);
+        pressed = IsPressedState(g_Pad.btn[PAD_UP].pressed);
         break;
     case 3:
-        r = Pressed(g_Pad.btn[PAD_RIGHT].pressed);
+        pressed = IsPressedState(g_Pad.btn[PAD_RIGHT].pressed);
         break;
     }
-    return r;
+    return pressed;
 }
 
 int BattleCmd_ReadInput(int *out, BattleHud *hud)

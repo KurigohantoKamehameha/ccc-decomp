@@ -82,10 +82,10 @@ void EventUI_Draw(EventUI *eventUI)
         Layout_Draw(&eventUI->layout);
 }
 
-void EventUI_SetMotion(EventUI *event, int motion, int p2)
+void EventUI_SetMotion(EventUI *event, int motion, int keepMotion)
 {
     event->motion = motion;
-    event->keepMotion = (p2 & 0xFF);
+    event->keepMotion = (keepMotion & 0xFF);
     EventUI_PlayMotion(event);
 }
 
@@ -109,14 +109,14 @@ void *EventUI_Ctor(EventUI *event)
     return event;
 }
 
-void EventUI_Dtor(EventUI *event, int f)
+void EventUI_Dtor(EventUI *event, int flags)
 {
     if (event) {
         event->vtable = EventUI_vtable;
         EventUIState_Dtor(&event->state, 2);
         Layout_Delete(&event->layout, 2);
         Task_Dtor((Task *)event, 0);
-        if (f & 1)
+        if (flags & 1)
             Mem_Free(event);
     }
 }
@@ -131,16 +131,16 @@ void EventUI_UpdateLoading(EventUI *event)
     switch (event->state.phase) {
     case 0: {
         int loaded = (int)LayoutRes_Load(s_interface_event_event_01_dat, 0x438, (int)1);
-        void *seq = &event->state;
+        void *state = &event->state;
         if (!loaded || !ResTable_Add(s_interface_event_event01_mob, 0x438)) {
-            EventUI_SetState((ScreenState *)seq, EventUI_Unload_method, 0);
+            EventUI_SetState((ScreenState *)state, EventUI_Unload_method, 0);
             break;
         }
         if (LayoutRes_CenterScripts(0x438)) {
-            EventUI_SetPhase((ScreenState *)seq, 1);
+            EventUI_SetPhase((ScreenState *)state, 1);
             break;
         }
-        EventUI_SetState((ScreenState *)seq, EventUI_Unload_method, 0);
+        EventUI_SetState((ScreenState *)state, EventUI_Unload_method, 0);
         return;
     }
     case 1:
@@ -170,22 +170,22 @@ void EventUI_Unload(EventUI *event)
 
 void EventUI_Finish(EventUI *event)
 {
-    struct EventUIParams t;
-    t.shown.v = event->params.shown;
-    t.finished = true;
-    EventUI_SetParam(&event->state, &t);
+    struct EventUIParams next;
+    next.shown.v = event->params.shown;
+    next.finished = true;
+    EventUI_SetParam(&event->state, &next);
 }
 
 void EventUI_StartOpen(EventUI *event, int image, int partImage, int unused)
 {
-    EventUIParams t;
+    EventUIParams next;
     event->image = image;
     if (event->image < 0)
         event->image = 0;
     event->partImage = partImage;
-    t.finished = 0;
-    t.shown.v = 0;
-    EventUI_SetParam(&event->state, &t);
+    next.finished = 0;
+    next.shown.v = 0;
+    EventUI_SetParam(&event->state, &next);
     EventUI_SetState(&event->state, EventUI_UpdateLoading_method, 0);
 }
 
@@ -227,14 +227,14 @@ void EventUI_StaticInit(void)
 }
 
 extern "C" {
-StateOf<EventUIParams> *EventUIState_Ctor(StateOf<EventUIParams> *s)
+StateOf<EventUIParams> *EventUIState_Ctor(StateOf<EventUIParams> *owner)
 {
-    s->state.current = EventUI_NoState_method;
-    s->state.previous = EventUI_NoState_method;
-    s->state.phase = 0;
-    s->params.finished = 0;
-    s->params.shown = 0;
-    return s;
+    owner->state.current = EventUI_NoState_method;
+    owner->state.previous = EventUI_NoState_method;
+    owner->state.phase = 0;
+    owner->params.finished = 0;
+    owner->params.shown = 0;
+    return owner;
 }
 }
 
@@ -274,9 +274,9 @@ void EventUI_SetState(ScreenState *state, ScreenStateFunc method, bool force)
     EventUI_SetStateRef(state, &copy, force);
 }
 
-void EventUI_SetPhase(ScreenState *screenState, int x)
+void EventUI_SetPhase(ScreenState *screenState, int phase)
 {
-    screenState->phase = x;
+    screenState->phase = phase;
 }
 
 void EventUI_SetParam(void *state, const EventUIParams *eventUIParams)

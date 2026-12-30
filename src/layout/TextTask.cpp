@@ -52,12 +52,12 @@ void TextTask_SetWrap(RenderTask *renderTask, int wrap)
     }
 }
 
-void TextTask_SetSize(RenderTask *renderTask, int width, int b)
+void TextTask_SetSize(RenderTask *renderTask, int width, int height)
 {
     struct TextScroll *scroll = ((struct TextScroll *)renderTask->param);
     if (scroll) {
         scroll->width = width;
-        scroll->height = b;
+        scroll->height = height;
     }
 }
 

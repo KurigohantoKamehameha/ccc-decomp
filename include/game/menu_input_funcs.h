@@ -29,10 +29,10 @@ bool MenuInput_IsUpDownPressed(void);
 bool MenuInput_IsUpPressed(bool playSe);
 bool MenuInput_IsUpRepeat(bool playSe);
 int MenuInput_ScrollList(int *top, int *cursor, int count, int rows);
-int MenuInput_SelectLeftRight(int *cur, int max, int min, bool wrap, bool playSe);
-int MenuInput_SelectLeftRightRepeat(int *cur, int max, int min, bool playSe);
-int MenuInput_SelectLeftRightShoulder(int *cur, int max, int min, bool wrap, bool playSe);
-int MenuInput_SelectUpDown(int *cur, int max, int min, bool wrap);
+int MenuInput_SelectLeftRight(int *value, int max, int min, bool wrap, bool playSe);
+int MenuInput_SelectLeftRightRepeat(int *value, int max, int min, bool playSe);
+int MenuInput_SelectLeftRightShoulder(int *value, int max, int min, bool wrap, bool playSe);
+int MenuInput_SelectUpDown(int *value, int max, int min, bool wrap);
 int MenuInput_SelectUpDownWrap(Selection *position, int max, int min);
 #ifdef __cplusplus
 }

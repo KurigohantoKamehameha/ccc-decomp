@@ -58,16 +58,16 @@ void BattleMem_Unlock(void)
     VolatileMem_Unlock();
 }
 
-inline unsigned int BattleMem_Take(BattleMem *pool, unsigned int want)
+inline unsigned int BattleMem_Take(BattleMem *pool, unsigned int size)
 {
-    if (want == 0)
+    if (size == 0)
         return 0;
-    unsigned int end = pool->used + want;
+    unsigned int end = pool->used + size;
     if (end >= pool->size)
         return 0;
-    unsigned int taken = (unsigned int)pool->data + pool->used;
+    unsigned int address = (unsigned int)pool->data + pool->used;
     pool->used = end;
-    return taken;
+    return address;
 }
 
 extern "C" unsigned int BattleMem_New(unsigned int size, unsigned int align)

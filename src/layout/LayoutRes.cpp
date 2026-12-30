@@ -22,11 +22,11 @@ int LayoutRes_CenterScripts(int id)
             do {
                 Script *script = &res->scripts[i];
                 if (script) {
-                    Vec3A v;
-                    v.x = g_ScreenCenter.x;
-                    v.y = g_ScreenCenter.y;
-                    v.z = g_ScreenCenter.z;
-                    Mob_MoveRootParts(script, &v);
+                    Vec3A center;
+                    center.x = g_ScreenCenter.x;
+                    center.y = g_ScreenCenter.y;
+                    center.z = g_ScreenCenter.z;
+                    Mob_MoveRootParts(script, &center);
                 }
                 ++i;
             } while (i < res->count);
@@ -61,7 +61,7 @@ int LayoutRes_InitTable(void)
     return 1;
 }
 
-void *LayoutRes_Load(const char *a, int id, int b)
+void *LayoutRes_Load(const char *file, int id, int count)
 {
     int i;
     LayoutResEntry *entry;
@@ -73,12 +73,12 @@ void *LayoutRes_Load(const char *a, int id, int b)
     }
     if (i == 256)
         return 0;
-    return (void *)LayoutRes_LoadScripts((void *)a, entry, id, (int)b);
+    return (void *)LayoutRes_LoadScripts((void *)file, entry, id, (int)count);
 }
 
-void LayoutRes_FreeSlot(int i)
+void LayoutRes_FreeSlot(int slot)
 {
-    struct LayoutResEntry *entry = &g_LayoutRes[i];
+    struct LayoutResEntry *entry = &g_LayoutRes[slot];
     if (entry->scripts) {
         if (entry->partNames) {
             Mem_FreeHeap3(entry->partNames);

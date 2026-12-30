@@ -316,20 +316,20 @@ struct Rec {
     short w[3];
 };
 
-int SkillEntry_GetIfUnlocked(Item *item, int n, unsigned char any)
+int SkillEntry_GetIfUnlocked(Item *item, int level, unsigned char ignoresLevel)
 {
-    Rec it;
-    short id = item->id, b = item->count;
-    it.id = id;
-    it.count = b;
-    int r = -1;
-    if (it.id != -1) {
-        if (it.count > 0) {
-            if (n < it.count && !any)
-                return r;
-            r = it.id;
+    Rec entry;
+    short id = item->id, requiredLevel = item->count;
+    entry.id = id;
+    entry.count = requiredLevel;
+    int result = -1;
+    if (entry.id != -1) {
+        if (entry.count > 0) {
+            if (level < entry.count && !ignoresLevel)
+                return result;
+            result = entry.id;
         } else
-            r = it.id;
+            result = entry.id;
     }
-    return r;
+    return result;
 }

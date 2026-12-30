@@ -62,16 +62,16 @@ int BustTex_FindIdByPath(const char *s)
 
 int BustTex_FindVariantByPath(const char *name)
 {
-    char buf[255];
+    char fileName[255];
     int result = -1;
     unsigned int i;
-    memset(buf, 0, 255);
-    Path_StripExt(name, buf);
-    Path_GetFileName(buf, buf);
+    memset(fileName, 0, 255);
+    Path_StripExt(name, fileName);
+    Path_GetFileName(fileName, fileName);
     i = 0;
     const BustName *entry = g_BustNames;
     do {
-        int different = strcmp(buf, entry->name);
+        int different = strcmp(fileName, entry->name);
         ++i;
         if (!different) {
             result = entry->x;
@@ -82,41 +82,41 @@ int BustTex_FindVariantByPath(const char *name)
     return result;
 }
 
-static inline void GetFloor(int *mode, int *sub)
+static inline void ReadServant(int *servantId, int *costume)
 {
     if (g_Save.servantId == CHARA_ELIZABETH_PARTNER) {
-        *mode = g_Save.chosenServantId;
-        *sub = g_Save.chosenServantCostume;
+        *servantId = g_Save.chosenServantId;
+        *costume = g_Save.chosenServantCostume;
     } else {
-        *mode = g_Save.servantId;
-        *sub = g_Save.servantCostume;
+        *servantId = g_Save.servantId;
+        *costume = g_Save.servantCostume;
     }
 }
 
-static inline void BuildServantBustPath(char *p, const int &mode, const int &sub)
+static inline void BuildServantBustPath(char *path, const int &servantId, const int &costume)
 {
-    if (mode == 17) {
-        sprintf(p, (const char *)BustTex_GetPath(0x5A), sub);
-    } else if (mode == 18) {
-        sprintf(p, (const char *)BustTex_GetPath(0x5B), sub);
-    } else if (mode == 19) {
-        sprintf(p, (const char *)BustTex_GetPath(0x5C), sub);
+    if (servantId == 17) {
+        sprintf(path, (const char *)BustTex_GetPath(0x5A), costume);
+    } else if (servantId == 18) {
+        sprintf(path, (const char *)BustTex_GetPath(0x5B), costume);
+    } else if (servantId == 19) {
+        sprintf(path, (const char *)BustTex_GetPath(0x5C), costume);
     } else {
-        sprintf(p, (const char *)BustTex_GetPath(0x7F), sub);
+        sprintf(path, (const char *)BustTex_GetPath(0x7F), costume);
     }
 }
 
-static inline void BuildServantCostumePath(char *p, int &mode)
+static inline void BuildServantCostumePath(char *path, int &servantId)
 {
-    mode = g_Save.servantId;
-    if (mode == 17) {
-        sprintf(p, "chr/%s/0005_%d.mob.txb", "ner", g_Save.servantCostume);
-    } else if (mode == 18) {
-        sprintf(p, "chr/%s/0005_%d.mob.txb", "emi", g_Save.servantCostume);
-    } else if (mode == 19) {
-        sprintf(p, "chr/%s/0005_%d.mob.txb", "tam", g_Save.servantCostume);
+    servantId = g_Save.servantId;
+    if (servantId == 17) {
+        sprintf(path, "chr/%s/0005_%d.mob.txb", "ner", g_Save.servantCostume);
+    } else if (servantId == 18) {
+        sprintf(path, "chr/%s/0005_%d.mob.txb", "emi", g_Save.servantCostume);
+    } else if (servantId == 19) {
+        sprintf(path, "chr/%s/0005_%d.mob.txb", "tam", g_Save.servantCostume);
     } else {
-        sprintf(p, "chr/%s/0005_%d.mob.txb", "gil", g_Save.servantCostume);
+        sprintf(path, "chr/%s/0005_%d.mob.txb", "gil", g_Save.servantCostume);
     }
 }
 
@@ -132,7 +132,7 @@ static inline void BuildServantCostumePath(char *p, int &mode)
 void BustTex_BuildFieldPath(char *path, unsigned int size, int kind)
 {
     int area, floor;
-    GetFloor(&area, &floor);
+    ReadServant(&area, &floor);
     memset(path, 0, size);
     switch (kind) {
     case 0:

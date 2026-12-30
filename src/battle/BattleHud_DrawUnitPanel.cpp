@@ -167,40 +167,40 @@ static inline void SetHouguIcons(int side, S *s)
     }
 }
 
-static inline void DrawChargeIcons(int side, BattleUnit *owner, int z, int alpha, int fade)
+static inline void DrawChargeIcons(int side, BattleUnit *owner, int priority, int alpha, int fade)
 {
     int chargeLevel = owner->chargeLevel;
     if (chargeLevel > 0) {
-        int px = Px(side);
-        int al = chargeLevel < 6 ? alpha : fade;
+        int x = Px(side);
+        int levelAlpha = chargeLevel < 6 ? alpha : fade;
         bool few = chargeLevel < 6;
         if (chargeLevel < 7) {
-            DrawPanelIcon(px, 2, WithAlpha(al, 0xFFFFFF), 0x1F4008A, z);
-            int tex = 0x1F40090;
+            DrawPanelIcon(x, 2, WithAlpha(levelAlpha, 0xFFFFFF), 0x1F4008A, priority);
+            int image = 0x1F40090;
             if (few)
-                tex = chargeLevel + 0x1F4008B;
-            DrawPanelIcon(px, 22, WithAlpha(al, 0xFFFFFF), tex, z);
+                image = chargeLevel + 0x1F4008B;
+            DrawPanelIcon(x, 22, WithAlpha(levelAlpha, 0xFFFFFF), image, priority);
         } else
-            DrawPanelIcon(px, 2, WithAlpha(al, 0xFFFFFF), 0x1F4008B, z);
+            DrawPanelIcon(x, 2, WithAlpha(levelAlpha, 0xFFFFFF), 0x1F4008B, priority);
     }
 }
 
-FORCE_INLINE void DrawUnitIcons(int side, S *s, BattleUnit *unit, BattleUnit *owner, int z, int alpha)
+FORCE_INLINE void DrawUnitIcons(int side, S *s, BattleUnit *unit, BattleUnit *owner, int priority, int alpha)
 {
     SetHouguIcons(side, s);
     BattleHud_DrawStatusIcons((BattleHud *)s, side);
     int fade = s->Fade(alpha);
     if (unit && (owner->kind == CHARA_ARCHER || owner->kind == CHARA_ARCHER_3)) {
-        DrawChargeIcons(side, owner, z, alpha, fade);
+        DrawChargeIcons(side, owner, priority, alpha, fade);
     }
     if (unit && owner->kind == CHARA_SABER && owner->foe && Any(owner->foe, 0x19))
-        Icon(side, fade, 0x1F400A6, z);
+        Icon(side, fade, 0x1F400A6, priority);
     if (unit && (owner->kind == CHARA_CASTER || owner->kind == CHARA_CASTER_3) && Any(owner, 0x1B))
-        Icon(side, fade, 0x1F400A9, z);
+        Icon(side, fade, 0x1F400A9, priority);
     if (unit && owner->foe && owner->foe->HasAilment(4) && owner->foe->ailmentStacks >= 2)
-        Icon(side, fade, 0x1F400AA, z);
+        Icon(side, fade, 0x1F400AA, priority);
     if (unit && owner->foe && Any(owner->foe, 0x20))
-        Icon(side, fade, 0x1F400D2, z);
+        Icon(side, fade, 0x1F400D2, priority);
 }
 
 void BattleHud_DrawUnitPanel(void *sArg, int side)

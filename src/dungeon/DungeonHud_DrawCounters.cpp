@@ -45,20 +45,20 @@ bool LayoutMob_ShowPartNamed(Layout *, const char *, bool);
 Part *LayoutMob_GetPartNamed(Layout *, const char *);
 }
 
-static inline float Clamp01(float x)
+static inline float Clamp01(float value)
 {
-    float r = 0.0f;
-    if (r <= x) {
-        float hi = 1.0f;
-        r = x;
-        r = hi < r ? hi : r;
+    float result = 0.0f;
+    if (result <= value) {
+        float maximum = 1.0f;
+        result = value;
+        result = maximum < result ? maximum : result;
     }
-    return r;
+    return result;
 }
 
-static inline float Ratio(float x, float n)
+static inline float Ratio(float value, float range)
 {
-    return fabs(x - g_RatioOrigin) / n;
+    return fabs(value - g_RatioOrigin) / range;
 }
 
 #define SHOW(v)                                                                                                        \

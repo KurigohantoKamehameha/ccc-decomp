@@ -8,7 +8,7 @@ extern "C" {
 #endif
 EventModel *EventModel_Ctor(EventModel *model, int texBank, int layoutRes, int resTable, int motion);
 void EventModel_Draw(EventModel *eventModel);
-void EventModel_Dtor(EventModel *eventModel, int f);
+void EventModel_Dtor(EventModel *eventModel, int flags);
 void EventModel_FreePak(EventModel *eventModel);
 int EventModel_IsDone(EventModel *eventModel);
 int EventModel_IsPakReady(EventModel *eventModel);

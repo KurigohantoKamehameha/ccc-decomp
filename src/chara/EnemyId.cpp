@@ -12,12 +12,12 @@ inline int ClampR(const int &v, const int &lo, const int &hi)
 int EnemyId_GetIndex(int item)
 {
     int id = item;
-    int r;
+    int index;
     if (id >= 57 && id < 152)
-        r = ClampR(item - 57, 0, 109);
+        index = ClampR(item - 57, 0, 109);
     else
-        r = -1;
-    return r;
+        index = -1;
+    return index;
 }
 
 int EnemyId_IsGroup6FMember(int id)
@@ -27,10 +27,10 @@ int EnemyId_IsGroup6FMember(int id)
     return 0;
 }
 
-int EnemyId_IsSkill21Target(int a)
+int EnemyId_IsSkill21Target(int id)
 {
-    int r = 0;
-    switch (a) {
+    int isTarget = 0;
+    switch (id) {
     case 0x12:
     case 0x14:
     case 0x15:
@@ -42,10 +42,10 @@ int EnemyId_IsSkill21Target(int a)
     case 0x29:
     case 0x2B:
     case 0x2E:
-        r = 1;
+        isTarget = 1;
         break;
     }
-    return r;
+    return isTarget;
 }
 
 int EnemyId_GetBand(int id)
@@ -79,9 +79,9 @@ int EnemyId_GetBand(int id)
 int EnemyId_GetKillCount(int id)
 {
     int kills = -1;
-    int i = EnemyId_GetIndex(id);
-    if (i != -1)
-        kills = g_Save.enemyKills[i];
+    int index = EnemyId_GetIndex(id);
+    if (index != -1)
+        kills = g_Save.enemyKills[index];
     return kills;
 }
 

@@ -29,13 +29,13 @@ void DungeonIconEntry_Ctor(void *entryArg)
 extern "C" {
 DungeonIcon DungeonIcon_Find(int id, int key, bool alt, unsigned char unused)
 {
-    DungeonIcon r;
-    DungeonIconEntry_Ctor(&r);
+    DungeonIcon icon;
+    DungeonIconEntry_Ctor(&icon);
     if (alt) {
         for (unsigned int i = 0; i < 4; i++) {
             const DungeonIcon *dungeonIcon = &g_DungeonIconsEx[i];
             if (dungeonIcon->kind == id && (dungeonIcon->flags) == key) {
-                r = g_DungeonIconsEx[i];
+                icon = g_DungeonIconsEx[i];
                 break;
             }
         }
@@ -43,12 +43,12 @@ DungeonIcon DungeonIcon_Find(int id, int key, bool alt, unsigned char unused)
         for (unsigned int i = 0; i < 36; i++) {
             const DungeonIcon *dungeonIcon = &g_DungeonIcons[i];
             if (dungeonIcon->kind == id && (dungeonIcon->flags) == key) {
-                r = g_DungeonIcons[i];
+                icon = g_DungeonIcons[i];
                 break;
             }
         }
     }
-    return r;
+    return icon;
 }
 }
 
@@ -112,9 +112,9 @@ inline void WriteIconPath(char *out, int id)
     sprintf(out, "%s", DungeonIcon_FindByChara(id, 0));
 }
 
-void DungeonIcon_BuildFieldPath(char *out, int n, int kind)
+void DungeonIcon_BuildFieldPath(char *out, int size, int kind)
 {
-    memset(out, 0, n);
+    memset(out, 0, size);
     switch (kind) {
     case 1:
         WriteIconPath(out, 0x2d7);

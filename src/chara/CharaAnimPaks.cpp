@@ -105,17 +105,17 @@ MaterialAnim *CharaAnimPaks_Find(CharaAnimPaks *paks, int id)
 {
     if (!paks->file)
         return 0;
-    Dir st;
-    if (!AnimArc_ReadHeader(paks->file, &st))
+    Dir header;
+    if (!AnimArc_ReadHeader(paks->file, &header))
         return 0;
     char name[8];
     memset(name, 0, 8);
     sprintf(name, s_fmt_04d, id);
     int count = CharaAnimPaks_GetCount(paks);
     for (int i = 0; i < count; i++) {
-        Entry e;
-        if (AnimArc_GetEntry(paks->file, &e, i)) {
-            char *lastChar = Str_FindLastChar(e.name, '/');
+        Entry entry;
+        if (AnimArc_GetEntry(paks->file, &entry, i)) {
+            char *lastChar = Str_FindLastChar(entry.name, '/');
             if (lastChar && !strncmp(name, lastChar + 1, 4))
                 return (MaterialAnim *)(&((CharaAnim *)paks->anims)[i]);
         }

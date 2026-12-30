@@ -187,10 +187,10 @@ void DungeonSelect_LoadAssets(DungeonSelect *dungeonSelect)
         return;
     case 1: {
         unsigned int size = 0;
-        void *p;
-        p = dungeonSelect->data = File_Load("interface/dungeonselect/0000.bin", 0, (int *)&size, -1, 0, 0);
-        if (p != 0) {
-            dungeonSelect->entries = (DungeonFloor *)p;
+        void *file;
+        file = dungeonSelect->data = File_Load("interface/dungeonselect/0000.bin", 0, (int *)&size, -1, 0, 0);
+        if (file != 0) {
+            dungeonSelect->entries = (DungeonFloor *)file;
             dungeonSelect->entryCount = size / 0x90;
             DungeonSelect_SetState((ScreenState *)dungeonSelect->state, DungeonSelect_UpdateIntro_method, 0);
         } else {
@@ -248,11 +248,11 @@ struct V {
 
 void DungeonSelect_CommitSelection(DungeonSelect *dungeonSelect)
 {
-    struct V t;
-    t.a = dungeonSelect->cursor;
-    t.b = dungeonSelect->choice;
-    t.f = true;
-    DungeonSelect_SetParam(dungeonSelect->state, &t);
+    struct V params;
+    params.a = dungeonSelect->cursor;
+    params.b = dungeonSelect->choice;
+    params.f = true;
+    DungeonSelect_SetParam(dungeonSelect->state, &params);
 }
 
 typedef struct Ent {
@@ -264,30 +264,30 @@ extern "C" {
 extern Ent g_DungeonSelectFloorImages[1];
 }
 
-void DungeonSelect_RefreshFloors(char *o, int sel)
+void DungeonSelect_RefreshFloors(char *screen, int selected)
 {
-    int start, pad;
+    int start, empty;
     unsigned int i;
-    if (sel < 0)
+    if (selected < 0)
         return;
     start = 0;
-    pad = 3 - sel;
-    if (pad < 0) {
-        start = -pad;
-        pad = 0;
+    empty = 3 - selected;
+    if (empty < 0) {
+        start = -empty;
+        empty = 0;
     }
-    Layout_SetPartNamed((Layout *)(o + 0xB0), "floor_name", g_DungeonSelectFloorImages[sel].b);
+    Layout_SetPartNamed((Layout *)(screen + 0xB0), "floor_name", g_DungeonSelectFloorImages[selected].b);
     for (i = 0; i < 7; i++) {
-        int w = g_DungeonSelectFloorParts[i];
-        if (!DungeonSelect_GetFloor((DungeonSelect *)o, start))
-            Layout_ClearPartImageNamed((Layout *)(o + 0xB0), (const char *)w);
-        else if ((int)i < pad)
-            Layout_ClearPartImageNamed((Layout *)(o + 0xB0), (const char *)w);
+        int part = g_DungeonSelectFloorParts[i];
+        if (!DungeonSelect_GetFloor((DungeonSelect *)screen, start))
+            Layout_ClearPartImageNamed((Layout *)(screen + 0xB0), (const char *)part);
+        else if ((int)i < empty)
+            Layout_ClearPartImageNamed((Layout *)(screen + 0xB0), (const char *)part);
         else if ((unsigned int)start < 20) {
-            Layout_SetPartNamed((Layout *)(o + 0xB0), (const char *)w, g_DungeonSelectFloorImages[start].a);
+            Layout_SetPartNamed((Layout *)(screen + 0xB0), (const char *)part, g_DungeonSelectFloorImages[start].a);
             start++;
         } else
-            Layout_ClearPartImageNamed((Layout *)(o + 0xB0), (const char *)w);
+            Layout_ClearPartImageNamed((Layout *)(screen + 0xB0), (const char *)part);
     }
 }
 
@@ -557,9 +557,9 @@ void DungeonSelect_SetState(ScreenState *state, ScreenStateFunc method, bool for
     DungeonSelect_SetStateRef(state, &copy, force);
 }
 
-void DungeonSelect_SetPhase(DungeonSelect *dungeonSelect, int x)
+void DungeonSelect_SetPhase(DungeonSelect *dungeonSelect, int phase)
 {
-    dungeonSelect->phase = x;
+    dungeonSelect->phase = phase;
 }
 
 struct SetParamMsg {

@@ -7,7 +7,7 @@ extern "C" {
 #endif
 int CommonUi_GetMotionPak(int i);
 void CommonUi_Load(void);
-void CommonUi_ShowNoise(bool c);
+void CommonUi_ShowNoise(bool shows);
 #ifdef __cplusplus
 }
 #endif

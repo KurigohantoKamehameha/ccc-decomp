@@ -167,10 +167,10 @@ void Chara_ReleaseCommon(void)
     ScriptContext_SetActor(0);
 }
 
-void Chara_SetTaskEnabled(unsigned char a)
+void Chara_SetTaskEnabled(unsigned char isEnabled)
 {
     if (g_CharaTask)
-        Task_SetEnabled((Task *)g_CharaTask, a);
+        Task_SetEnabled((Task *)g_CharaTask, isEnabled);
 }
 
 void Chara_LoadMotion(Actor *actor)
@@ -267,13 +267,13 @@ struct ActorC : Actor {
     ActorC() { Actor_Ctor(this); }
 };
 
-inline Script *Scripts(int n)
+inline Script *NewScripts(int count)
 {
     Script *script = 0;
-    int k = n;
-    int off = (int)Heap3_NewArrayTagged((int)(g_ArrayHeaderSize + 0x1C0), 1);
-    if (off)
-        script = (Script *)func_0898854C((char *)(off + (int)g_ArrayHeaderSize), k, 0xE0, Script_Init, 0);
+    int scriptCount = count;
+    int memory = (int)Heap3_NewArrayTagged((int)(g_ArrayHeaderSize + 0x1C0), 1);
+    if (memory)
+        script = (Script *)func_0898854C((char *)(memory + (int)g_ArrayHeaderSize), scriptCount, 0xE0, Script_Init, 0);
     return script;
 }
 
@@ -304,16 +304,16 @@ static inline void SetFloorScripts(Actor *actor)
 {
     int floor = Area_GetFloor(g_GameState.area);
     {
-        int *h = (int *)actor->script.base;
+        int *file = (int *)actor->script.base;
         if (!floor) {
-            actor->floorScript = (int)h + h[11];
-            h = (int *)actor->script.base;
+            actor->floorScript = (int)file + file[11];
+            file = (int *)actor->script.base;
         } else {
-            actor->floorScript = (int)h + h[12];
-            h = (int *)actor->script.base;
+            actor->floorScript = (int)file + file[12];
+            file = (int *)actor->script.base;
         }
-        int p = h[13];
-        actor->aiScript = (int)h + p;
+        int aiOffset = file[13];
+        actor->aiScript = (int)file + aiOffset;
     }
 }
 
@@ -509,7 +509,7 @@ Actor *Chara_LoadModel(int side, int kind, int id, int slot, int charaId, bool p
     CharaData_GetScript((CharacterData *)data, (unsigned int *)&actor->script, (unsigned int)path);
     actor->script.subCount = 2;
     if (async) {
-        actor->script.subs = Scripts(actor->script.subCount);
+        actor->script.subs = NewScripts(actor->script.subCount);
     } else
         actor->script.subs = (Script *)__vec_new(0, actor->script.subCount, 0xE0, Script_Init);
     BindScripts(actor);
@@ -789,12 +789,12 @@ void Chara_LoadDungeonIcon(int id, int variant, unsigned char isEx, unsigned cha
         TexBank_Load((char *)icon.filename, icon.id, async);
 }
 
-void Chara_FreeDungeonIcon(int key, int alt, unsigned char c)
+void Chara_FreeDungeonIcon(int charaId, int costume, unsigned char unused)
 {
-    struct DungeonIcon r;
-    DungeonIcon_Find(&r, key, alt, c);
-    if (r.filename)
-        TexBank_Free(r.id);
+    struct DungeonIcon icon;
+    DungeonIcon_Find(&icon, charaId, costume, unused);
+    if (icon.filename)
+        TexBank_Free(icon.id);
 }
 
 typedef struct CharacterTexture {
@@ -989,34 +989,34 @@ void Chara_LoadAtk(AttackOwner *actor)
 
 int Chara_GetHp(Actor *actor)
 {
-    int r = -1;
+    int hp = -1;
     if (actor->data) {
         switch (Chara_GetKind(actor)) {
         case 1:
-            r = ((ServantParam *)actor->data)->hp;
+            hp = ((ServantParam *)actor->data)->hp;
             break;
         case 2:
-            r = ((EnemyParam *)actor->data)->hp;
+            hp = ((EnemyParam *)actor->data)->hp;
             break;
         }
     }
-    return r;
+    return hp;
 }
 
 int Chara_GetMaxHp(Actor *actor)
 {
-    int r = -1;
+    int maxHp = -1;
     if (actor->data) {
         switch (Chara_GetKind(actor)) {
         case 1:
-            r = ((ServantParam *)actor->data)->maxHp;
+            maxHp = ((ServantParam *)actor->data)->maxHp;
             break;
         case 2:
-            r = ((EnemyParam *)actor->data)->maxHp;
+            maxHp = ((EnemyParam *)actor->data)->maxHp;
             break;
         }
     }
-    return r;
+    return maxHp;
 }
 
 struct ActorVitals {
@@ -1186,40 +1186,40 @@ float Chara_GetHpPercent(Actor *actor)
 
 int Chara_GetMp(Actor *actor)
 {
-    int r = -1;
+    int mp = -1;
     if (actor->data) {
         switch (Chara_GetKind(actor)) {
         case 0:
-            r = ((MasterParam *)actor->data)->mp;
+            mp = ((MasterParam *)actor->data)->mp;
             break;
         case 1:
-            r = ((ServantParam *)actor->data)->mp;
+            mp = ((ServantParam *)actor->data)->mp;
             break;
         case 2:
-            r = ((EnemyParam *)actor->data)->mp;
+            mp = ((EnemyParam *)actor->data)->mp;
             break;
         }
     }
-    return r;
+    return mp;
 }
 
 int Chara_GetMaxMp(Actor *actor)
 {
-    int r = -1;
+    int maxMp = -1;
     if (actor->data) {
         switch (Chara_GetKind(actor)) {
         case 0:
-            r = ((MasterParam *)actor->data)->maxMp;
+            maxMp = ((MasterParam *)actor->data)->maxMp;
             break;
         case 1:
-            r = ((ServantParam *)actor->data)->maxMp;
+            maxMp = ((ServantParam *)actor->data)->maxMp;
             break;
         case 2:
-            r = ((EnemyParam *)actor->data)->maxMp;
+            maxMp = ((EnemyParam *)actor->data)->maxMp;
             break;
         }
     }
-    return r;
+    return maxMp;
 }
 
 void Chara_SetMp(Actor *actor, int value)
@@ -1366,21 +1366,21 @@ int Chara_GetParamId(Actor *actor)
 
 int Chara_GetBaseId(Actor *actor)
 {
-    int r = 0x22;
+    int baseId = 0x22;
     if (actor->data) {
         switch (Chara_GetKind(actor)) {
         case 0:
-            r = 0x1F;
+            baseId = 0x1F;
             break;
         case 1:
-            r = ((ServantParam *)actor->data)->baseId;
+            baseId = ((ServantParam *)actor->data)->baseId;
             break;
         case 2:
-            r = ((EnemyParam *)actor->data)->baseId;
+            baseId = ((EnemyParam *)actor->data)->baseId;
             break;
         }
     }
-    return r;
+    return baseId;
 }
 
 void Chara_SetLevel(Actor *actor, int level)
@@ -1553,15 +1553,15 @@ void Chara_RecalcMaxMp(Actor *actor, unsigned char mode)
     }
 }
 
-void Chara_FillHp(Actor *actor, unsigned char f, int unused)
+void Chara_FillHp(Actor *actor, unsigned char skips, int unused)
 {
-    if (actor->charaId != -1 && actor->data && !f)
+    if (actor->charaId != -1 && actor->data && !skips)
         Chara_SetHp(actor, Chara_GetMaxHp(actor));
 }
 
-void Chara_FillMp(Actor *actor, unsigned char f, int unused)
+void Chara_FillMp(Actor *actor, unsigned char skips, int unused)
 {
-    if (actor->charaId != -1 && actor->data && !f)
+    if (actor->charaId != -1 && actor->data && !skips)
         Chara_SetMp(actor, Chara_GetMaxMp(actor));
 }
 
@@ -1631,17 +1631,17 @@ int Chara_GetMagic(Actor *actor)
 
 int Chara_GetLuck(Actor *actor)
 {
-    int r = -1;
+    int luck = -1;
     if (actor->data) {
         int kind = Chara_GetKind(actor);
         if (kind < 2) {
             if (kind > 0)
-                r = ((ServantParam *)actor->data)->luck;
+                luck = ((ServantParam *)actor->data)->luck;
         } else if (kind < 3) {
-            r = ((EnemyParam *)actor->data)->luck;
+            luck = ((EnemyParam *)actor->data)->luck;
         }
     }
-    return r;
+    return luck;
 }
 
 short Chara_GetAilmentResist(Actor *actor)
@@ -1829,12 +1829,12 @@ struct InitParamsParam {
     InitParamsParam() { ServantParam_Ctor((ServantParam *)this); }
 };
 
-inline void Set0(Actor *actor, int id, void *data, int own)
+inline void SetMasterParams(Actor *actor, int id, void *data, int ownsData)
 {
-    if (data && !own)
+    if (data && !ownsData)
         actor->data = data;
     else {
-        if (!own || !data) {
+        if (!ownsData || !data) {
             if (actor->async)
                 actor->data = Heap3_NewTagged(0x16, 1);
             else
@@ -1847,12 +1847,12 @@ inline void Set0(Actor *actor, int id, void *data, int own)
     }
 }
 
-inline void Set1(Actor *actor, int id, void *data, int own)
+inline void SetServantParams(Actor *actor, int id, void *data, int ownsData)
 {
-    if (data && !own)
+    if (data && !ownsData)
         actor->data = data;
     else {
-        if (!own || !data) {
+        if (!ownsData || !data) {
             if (actor->async)
                 actor->data = new (1) InitParamsParam;
             else
@@ -1864,12 +1864,12 @@ inline void Set1(Actor *actor, int id, void *data, int own)
     }
 }
 
-inline void Set2(Actor *actor, int id, void *data, int own)
+inline void SetEnemyParams(Actor *actor, int level, void *data, int ownsData)
 {
-    if (data && !own)
+    if (data && !ownsData)
         actor->data = data;
     else {
-        if (!own || !data) {
+        if (!ownsData || !data) {
             if (actor->data) {
                 Mem_Free(actor->data);
                 actor->data = 0;
@@ -1881,21 +1881,21 @@ inline void Set2(Actor *actor, int id, void *data, int own)
             actor->flags |= ACTOR_OWNS_DATA;
         } else
             actor->data = data;
-        EnemyParam_Copy((EnemyParam *)actor->data, (int)((void *)actor->charaId), id);
+        EnemyParam_Copy((EnemyParam *)actor->data, (int)((void *)actor->charaId), level);
     }
 }
 
-void Chara_InitParams(Actor *actor, int id, void *data, bool own)
+void Chara_InitParams(Actor *actor, int level, void *data, bool ownsData)
 {
     switch (Chara_GetKind(actor)) {
     case 0:
-        Set0(actor, id, data, own);
+        SetMasterParams(actor, level, data, ownsData);
         break;
     case 1:
-        Set1(actor, id, data, own);
+        SetServantParams(actor, level, data, ownsData);
         break;
     case 2:
-        Set2(actor, id, data, own);
+        SetEnemyParams(actor, level, data, ownsData);
         break;
     default:
         actor->data = 0;
@@ -1914,35 +1914,35 @@ static inline int IsSavedServantKind(int kind)
 
 int Chara_GetLevel(Actor *actor)
 {
-    int id = 1;
+    int level = 1;
     if (actor->data) {
         switch (Chara_GetKind(actor)) {
         case 0:
-            id = ((MasterParam *)actor->data)->level;
+            level = ((MasterParam *)actor->data)->level;
             break;
         case 1: {
             if (IsSavedServantKind(actor->id)) {
-                id = g_Save.servantLevel;
+                level = g_Save.servantLevel;
                 break;
             }
-            id = ((ServantParam *)actor->data)->level;
-            int setting = Save_GetDifficulty();
-            if (setting > 0 && setting == 2) {
-                id += 3;
+            level = ((ServantParam *)actor->data)->level;
+            int difficulty = Save_GetDifficulty();
+            if (difficulty > 0 && difficulty == 2) {
+                level += 3;
             }
             break;
         }
         case 2: {
-            id = ((EnemyParam *)actor->data)->level;
-            int setting = Save_GetDifficulty();
-            if (setting > 0 && setting == 2) {
-                id += 3;
+            level = ((EnemyParam *)actor->data)->level;
+            int difficulty = Save_GetDifficulty();
+            if (difficulty > 0 && difficulty == 2) {
+                level += 3;
             }
             break;
         }
         }
     }
-    return id;
+    return level;
 }
 
 extern "C" {

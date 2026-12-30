@@ -66,7 +66,7 @@ void CharaAssets_Update(void)
 int CharaAssets_Request(void)
 {
     if (g_CharaAssets)
-        return CharaAssets_Release(g_CharaAssets);
+        return CharaAssets_StartLoad(g_CharaAssets);
     return 0;
 }
 
@@ -186,7 +186,7 @@ int CharaAssets_GetPlayerId(CharacterAssets *assets)
     return assets->playerId;
 }
 
-int CharaAssets_Release(CharacterAssets *assets)
+int CharaAssets_StartLoad(CharacterAssets *assets)
 {
     if (assets->state == 2) {
         Pak_ReleaseByName((int)assets->partnerPack);
@@ -199,11 +199,11 @@ int CharaAssets_Release(CharacterAssets *assets)
     int outfit = g_Save.playerOutfit;
     sprintf(assets->playerPack, s_pack_sta_chara_pack_02d_02d, player, outfit);
     sprintf(assets->playerTexture, s_interface_chara_sta_cha_02d_02d_txb, player, outfit);
-    int kind = g_Save.servantId;
+    int servantId = g_Save.servantId;
     int partner;
     int costume = g_Save.servantCostume;
     partner = 2;
-    switch (kind) {
+    switch (servantId) {
     case CHARA_SABER:
         partner = 2;
         break;
@@ -223,8 +223,8 @@ int CharaAssets_Release(CharacterAssets *assets)
     }
     sprintf(assets->partnerPack, s_pack_sta_chara_pack_02d_02d, partner, costume);
     sprintf(assets->partnerTexture, s_interface_chara_sta_cha_02d_02d_txb, partner, costume);
-    int ready = 1;
-    assets->state = ready;
+    int loading = 1;
+    assets->state = loading;
     assets->playerId = 360 + (player + 1) * (unsigned int)outfit;
     assets->playerId <<= 16;
     assets->partnerId = 368 + (partner + 1) * (unsigned int)costume;

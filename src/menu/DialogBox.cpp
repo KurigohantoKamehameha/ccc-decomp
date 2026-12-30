@@ -8,20 +8,20 @@
 #include "game/text_funcs.h"
 #include "game/text_scroll.h"
 
-void DialogBox_SetTextLayer(int x)
+void DialogBox_SetTextLayer(int layer)
 {
-    g_DialogTextLayer = x;
+    g_DialogTextLayer = layer;
 }
 
 int DialogBox_GetTextLayer(void)
 {
-    int ret;
+    int layer;
     if (g_DialogTextLayer >= 0) {
-        ret = g_DialogTextLayer;
+        layer = g_DialogTextLayer;
     } else {
-        ret = 0x0;
+        layer = 0x0;
     }
-    return ret;
+    return layer;
 }
 
 typedef struct Item {
@@ -38,36 +38,37 @@ typedef struct Item {
 int DialogBox_FindTextEnd(void *script, Item *renderTask, float *x, float *y)
 {
     TextScroll *scroll = renderTask->scroll;
-    int m;
-    int w;
-    int h;
-    int n;
-    char *buf;
+    int lineCount;
+    int endX;
+    int endLine;
+    int length;
+    char *expanded;
     char *text;
-    n = Text_Parse(renderTask->text, scroll->width, scroll->height, -1, -1, 0, 0, 0, 0, &n, 10);
+    length = Text_Parse(renderTask->text, scroll->width, scroll->height, -1, -1, 0, 0, 0, 0, &length, 10);
     text = renderTask->text;
-    buf = TextBuf_Reserve(n + 1);
-    buf = Text_Expand(text, buf, n + 1);
-    Text_Parse(buf, scroll->width, scroll->height, -1, -1, &w, &h, scroll->charDelay, &m, 0, scroll->width);
+    expanded = TextBuf_Reserve(length + 1);
+    expanded = Text_Expand(text, expanded, length + 1);
+    Text_Parse(expanded, scroll->width, scroll->height, -1, -1, &endX, &endLine, scroll->charDelay, &lineCount, 0,
+        scroll->width);
     if (scroll->align & 2) {
-        w >>= 1;
-        *x = renderTask->x + w;
+        endX >>= 1;
+        *x = renderTask->x + endX;
     } else {
-        *x = renderTask->x + w;
+        *x = renderTask->x + endX;
     }
     if (scroll->align & 4) {
         *y = renderTask->y;
-        *y -= (h * 14) >> 1;
-        *y += h * scroll->height;
+        *y -= (endLine * 14) >> 1;
+        *y += endLine * scroll->height;
     } else {
-        *y = renderTask->y + h * scroll->height;
+        *y = renderTask->y + endLine * scroll->height;
     }
     return 1;
 }
 
-void DialogBox_SetOutline(int x)
+void DialogBox_SetOutline(int isOutlined)
 {
-    g_DialogOutline = x;
+    g_DialogOutline = isOutlined;
 }
 
 void DialogBox_SetFrameLayer(int layer)
@@ -130,11 +131,11 @@ struct Sub1 {
     } u;
 };
 
-int DialogBox_DrawText(MobLayout *mobLayout, Sub1 *sub1)
+int DialogBox_DrawText(MobLayout *mobLayout, Sub1 *task)
 {
-    struct TextScroll *info = sub1->scroll;
-    void *p;
-    if (!info) {
+    struct TextScroll *scroll = task->scroll;
+    void *skillIcon;
+    if (!scroll) {
         return 1;
     }
     if ((g_DialogTextLayer & g_DialogWindowLayer) < 0) {
@@ -143,31 +144,32 @@ int DialogBox_DrawText(MobLayout *mobLayout, Sub1 *sub1)
             for (y = -1; y < 2; y++) {
                 for (x = -1; x < 2; x++) {
                     if (x || y) {
-                        Text_DrawFormatted(sub1->baseX + (float)(x * 2), sub1->baseY + (float)(y * 2), sub1->baseScaleX,
-                            sub1->baseScaleY, info->width, info->height, info->fadeSpan << 8, info->charDelay << 8,
-                            info->position, info->wrap, (const char *)sub1->data, info->align | 0x40,
-                            (unsigned int)sub1->u.c.a << 24, 0, sub1->frame, mobLayout->layer, sub1->priority, 0, 0);
+                        Text_DrawFormatted(task->baseX + (float)(x * 2), task->baseY + (float)(y * 2), task->baseScaleX,
+                            task->baseScaleY, scroll->width, scroll->height, scroll->fadeSpan << 8,
+                            scroll->charDelay << 8, scroll->position, scroll->wrap, (const char *)task->data,
+                            scroll->align | 0x40, (unsigned int)task->u.c.a << 24, 0, task->frame, mobLayout->layer,
+                            task->priority, 0, 0);
                     }
                 }
             }
         }
-        Text_DrawFormatted(sub1->baseX, sub1->baseY, sub1->baseScaleX, sub1->baseScaleY, info->width, info->height,
-            info->fadeSpan << 8, info->charDelay << 8, info->position, info->wrap, (const char *)sub1->data,
-            info->align | 0x80, sub1->u.color, 0, sub1->frame, mobLayout->layer, sub1->priority, 0, 0);
+        Text_DrawFormatted(task->baseX, task->baseY, task->baseScaleX, task->baseScaleY, scroll->width, scroll->height,
+            scroll->fadeSpan << 8, scroll->charDelay << 8, scroll->position, scroll->wrap, (const char *)task->data,
+            scroll->align | 0x80, task->u.color, 0, task->frame, mobLayout->layer, task->priority, 0, 0);
     } else {
-        int lim;
+        int layer;
         if (g_DialogTextLayer < g_DialogWindowLayer) {
-            lim = g_DialogWindowLayer;
+            layer = g_DialogWindowLayer;
         } else {
-            lim = g_DialogTextLayer;
+            layer = g_DialogTextLayer;
         }
-        Text_DrawFormatted(sub1->baseX, sub1->baseY, sub1->baseScaleX, sub1->baseScaleY, info->width, info->height,
-            info->fadeSpan << 8, info->charDelay << 8, info->position, info->wrap, (const char *)sub1->data,
-            info->align | 0x80, sub1->u.color, 0, sub1->frame, lim + 1, sub1->priority, 0, 0);
+        Text_DrawFormatted(task->baseX, task->baseY, task->baseScaleX, task->baseScaleY, scroll->width, scroll->height,
+            scroll->fadeSpan << 8, scroll->charDelay << 8, scroll->position, scroll->wrap, (const char *)task->data,
+            scroll->align | 0x80, task->u.color, 0, task->frame, layer + 1, task->priority, 0, 0);
     }
-    p = (void *)SkillIcon_Get();
-    if (p) {
-        SkillIcon_RequestFromDialog((SkillIcon *)p);
+    skillIcon = (void *)SkillIcon_Get();
+    if (skillIcon) {
+        SkillIcon_RequestFromDialog((SkillIcon *)skillIcon);
     }
     return 1;
 }

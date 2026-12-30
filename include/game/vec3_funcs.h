@@ -23,13 +23,13 @@ void Vec3_Normalize(const void *vec, Vec3 *out);
 void Vec3_NormalizeXZ(const Vec3 *vector, Vec3 *out);
 float Vec3_PitchDiff(Vec3WA *a, Vec3WA *b);
 void Vec3_RotateAxis(Vec3W *out, Vec3W *v, Vec3W *axis, float angle);
-void Vec3_RotateX(Vec3 *o, Vec3 *v, float a);
-void Vec3_RotateY(Vec3 *o, Vec3 *v, float a);
+void Vec3_RotateX(Vec3 *o, Vec3 *v, float angle);
+void Vec3_RotateY(Vec3 *o, Vec3 *v, float angle);
 void Vec3_Scale(const void *vec, Vec3 *out, float factor);
 Vec3 *Vec3_Set(Vec3 *v, float x, float y, float z);
 void Vec3_Sub(const void *first, Vec3 *out, void *second);
 Vec3 *Vec3_Transform(Vec3 *o, Mat4 *m, Vec3 *v);
-float Vec3_YawDiff(const void *a, const void *b);
+float Vec3_YawDiff(const void *from, const void *to);
 #ifdef __cplusplus
 }
 #endif

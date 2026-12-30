@@ -14,48 +14,48 @@ extern char s_pack_chara_pack_man0_pak[1], s_pack_chara_pack_wma0_pak[1], s_pack
 void NpcPack_Release(void)
 {
     Save *save = &g_Save;
-    char *p = 0;
+    char *path = 0;
     switch (save->playerOutfit) {
     case 0:
         if (!save->playerId)
-            p = s_pack_chara_pack_man0_pak;
+            path = s_pack_chara_pack_man0_pak;
         else if (save->playerId == 1)
-            p = s_pack_chara_pack_wma0_pak;
+            path = s_pack_chara_pack_wma0_pak;
         break;
     case 1:
         if (!save->playerId)
-            p = s_pack_chara_pack_man1_pak;
+            path = s_pack_chara_pack_man1_pak;
         else if (save->playerId == 1)
-            p = s_pack_chara_pack_wma1_pak;
+            path = s_pack_chara_pack_wma1_pak;
         break;
     case 2:
         if (!save->playerId)
-            p = s_pack_chara_pack_man2_pak;
+            path = s_pack_chara_pack_man2_pak;
         else if (save->playerId == 1)
-            p = s_pack_chara_pack_wma2_pak;
+            path = s_pack_chara_pack_wma2_pak;
         break;
     case 3:
         if (!save->playerId)
-            p = s_pack_chara_pack_man3_pak;
+            path = s_pack_chara_pack_man3_pak;
         else if (save->playerId == 1)
-            p = s_pack_chara_pack_wma3_pak;
+            path = s_pack_chara_pack_wma3_pak;
         break;
     }
-    if (p) {
-        Pak_ReleaseByName((int)p);
-        Pak_Release((int)p);
+    if (path) {
+        Pak_ReleaseByName((int)path);
+        Pak_Release((int)path);
     }
 }
 
-int NpcPack_Request(int phase)
+int NpcPack_Request(int outfit)
 {
     Save *save = &g_Save;
-    if (save->playerOutfit == phase)
+    if (save->playerOutfit == outfit)
         return 0;
     Player_ReleaseModel();
     NpcPack_Release();
     char *path = 0;
-    switch (phase) {
+    switch (outfit) {
     case 0:
         if (!save->playerId)
             path = s_pack_chara_pack_man0;

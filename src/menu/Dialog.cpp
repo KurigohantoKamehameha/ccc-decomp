@@ -24,12 +24,12 @@ struct Obj2 {
     int a;
 };
 
-inline SystemDialog *Mgr()
+inline SystemDialog *SystemDialogOf()
 {
     return g_SystemDialog;
 }
 
-inline Obj2 *Cur()
+inline Obj2 *InstallNoticeOf()
 {
     return (Obj2 *)InstallNotice_Get();
 }
@@ -61,19 +61,19 @@ void Dialog_Unload(void)
 
 int Dialog_GetError(void)
 {
-    int p;
+    int dialog;
     if (Binder_Get()->usesNotice == 0) {
-        p = (int)Mgr();
-        if (!p)
+        dialog = (int)SystemDialogOf();
+        if (!dialog)
             return 0;
-        p = SystemDialog_IsBusy((SystemDialog *)p);
+        dialog = SystemDialog_IsBusy((SystemDialog *)dialog);
     } else {
-        p = (int)Cur();
-        if (!p)
+        dialog = (int)InstallNoticeOf();
+        if (!dialog)
             return 0;
-        p = InstallNotice_IsOpen((InstallNotice *)p);
+        dialog = InstallNotice_IsOpen((InstallNotice *)dialog);
     }
-    return p;
+    return dialog;
 }
 
 void Dialog_Create(void)

@@ -7,45 +7,45 @@
 
 using namespace vec_ops_copy;
 
-void Vec3_RotateX(Vec3 *out, Vec3 *vector, float a)
+void Vec3_RotateX(Vec3 *out, Vec3 *vector, float angle)
 {
     out->x = vector->x;
-    out->y = vector->y * Vfpu_Cosf(a) - vector->z * Vfpu_Sinf(a);
-    out->z = vector->y * Vfpu_Sinf(a) + vector->z * Vfpu_Cosf(a);
+    out->y = vector->y * Vfpu_Cosf(angle) - vector->z * Vfpu_Sinf(angle);
+    out->z = vector->y * Vfpu_Sinf(angle) + vector->z * Vfpu_Cosf(angle);
 }
 
-void Vec3_RotateY(Vec3 *out, Vec3 *vector, float a)
+void Vec3_RotateY(Vec3 *out, Vec3 *vector, float angle)
 {
-    out->x = vector->x * Vfpu_Cosf(a) + vector->z * Vfpu_Sinf(a);
+    out->x = vector->x * Vfpu_Cosf(angle) + vector->z * Vfpu_Sinf(angle);
     out->y = vector->y;
-    out->z = vector->z * Vfpu_Cosf(a) - vector->x * Vfpu_Sinf(a);
+    out->z = vector->z * Vfpu_Cosf(angle) - vector->x * Vfpu_Sinf(angle);
 }
 
 void Vec3_RotateAxis(Vec3W *out, Vec3W *vector, Vec3W *axis, float angle)
 {
-    Vec4 a;
-    Vec4 rot;
-    Vec4 inv;
-    Vec4 t;
-    Vec3W n;
-    float len;
-    a.w = 0.0f;
-    a.x = axis->x;
-    a.y = axis->y;
-    a.z = axis->z;
-    Vfpu_QuatFromAxisAngle(&rot, &a, angle);
-    Vfpu_QuatConjugate(&inv, &rot);
-    len = Vfpu_Sqrtf(vector->x * vector->x + vector->y * vector->y + vector->z * vector->z);
-    Normalize(n, *vector);
-    t.x = n.x;
-    t.y = n.y;
-    t.z = n.z;
-    t.w = 0.0f;
-    Vfpu_QuatMul(&t, &inv, &t);
-    Vfpu_QuatMul(&t, &t, &rot);
-    out->x = t.x * len;
-    out->y = t.y * len;
-    out->z = t.z * len;
+    Vec4 axis4;
+    Vec4 quat;
+    Vec4 inverse;
+    Vec4 rotated;
+    Vec3W dir;
+    float length;
+    axis4.w = 0.0f;
+    axis4.x = axis->x;
+    axis4.y = axis->y;
+    axis4.z = axis->z;
+    Vfpu_QuatFromAxisAngle(&quat, &axis4, angle);
+    Vfpu_QuatConjugate(&inverse, &quat);
+    length = Vfpu_Sqrtf(vector->x * vector->x + vector->y * vector->y + vector->z * vector->z);
+    Normalize(dir, *vector);
+    rotated.x = dir.x;
+    rotated.y = dir.y;
+    rotated.z = dir.z;
+    rotated.w = 0.0f;
+    Vfpu_QuatMul(&rotated, &inverse, &rotated);
+    Vfpu_QuatMul(&rotated, &rotated, &quat);
+    out->x = rotated.x * length;
+    out->y = rotated.y * length;
+    out->z = rotated.z * length;
 }
 
 float Vec3_GetPitch(Vec3 *vector)
@@ -60,14 +60,14 @@ float Vec3_GetYaw(Vec3 *vector)
 
 float Vec3_PitchDiff(Vec3WA *from, Vec3WA *to)
 {
-    float x = Vec3_GetPitch((Vec3 *)from);
-    return Angle_AbsDiffRad(x, Vec3_GetPitch((Vec3 *)to));
+    float pitch = Vec3_GetPitch((Vec3 *)from);
+    return Angle_AbsDiffRad(pitch, Vec3_GetPitch((Vec3 *)to));
 }
 
-float Vec3_YawDiff(const void *a, const void *b)
+float Vec3_YawDiff(const void *from, const void *to)
 {
-    float x = Vec3_GetYaw((Vec3 *)a);
-    return Angle_AbsDiffRad(x, Vec3_GetYaw((Vec3 *)b));
+    float yaw = Vec3_GetYaw((Vec3 *)from);
+    return Angle_AbsDiffRad(yaw, Vec3_GetYaw((Vec3 *)to));
 }
 
 void Vec3_NormalizeXZ(const Vec3 *vector, Vec3 *out)
@@ -104,20 +104,20 @@ void Vec3_GetNormalizedXZ(void *outArg, const void *inArg)
 
 Vec3 *Vec3_Transform(Vec3 *out, Mat4 *matrix, Vec3 *vector)
 {
-    struct Vec4 r, t;
-    t.x = vector->x;
-    t.y = vector->y;
-    t.z = vector->z;
-    t.w = 1.0f;
-    Vfpu_Mat4TransformVec4(&r, matrix, &t);
-    if (r.w != 0.0f) {
-        out->x = r.x / r.w;
-        out->y = r.y / r.w;
-        out->z = r.z / r.w;
+    struct Vec4 result, point;
+    point.x = vector->x;
+    point.y = vector->y;
+    point.z = vector->z;
+    point.w = 1.0f;
+    Vfpu_Mat4TransformVec4(&result, matrix, &point);
+    if (result.w != 0.0f) {
+        out->x = result.x / result.w;
+        out->y = result.y / result.w;
+        out->z = result.z / result.w;
     } else {
-        out->x = r.x;
-        out->y = r.y;
-        out->z = r.z;
+        out->x = result.x;
+        out->y = result.y;
+        out->z = result.z;
     }
     return out;
 }
@@ -134,11 +134,11 @@ float Vec3_Distance(Vec3 *from, Vec3 *to)
 
 float Vec3_DistanceSq(Vec3 *from, Vec3 *to)
 {
-    struct Vec3 d;
-    d.x = to->x - from->x;
-    d.y = to->y - from->y;
-    d.z = to->z - from->z;
-    return Vec3_LengthSq(&d);
+    struct Vec3 delta;
+    delta.x = to->x - from->x;
+    delta.y = to->y - from->y;
+    delta.z = to->z - from->z;
+    return Vec3_LengthSq(&delta);
 }
 
 Vec3 *Vec3_Set(Vec3 *vector, float x, float y, float z)
@@ -202,15 +202,15 @@ void Vec3_Sub(const void *first, Vec3 *out, void *second)
     out->z = result->z;
 }
 
-Vec3W *Vec3_AddTo(Vec3W *from, Vec3W *to)
+Vec3W *Vec3_AddTo(Vec3W *target, Vec3W *added)
 {
-    struct Vec3W r, t;
-    Vfpu_Vec3Add(&t, from, to);
-    r.x = t.x;
-    r.y = t.y;
-    r.z = t.z;
-    *from = r;
-    return from;
+    struct Vec3W result, sum;
+    Vfpu_Vec3Add(&sum, target, added);
+    result.x = sum.x;
+    result.y = sum.y;
+    result.z = sum.z;
+    *target = result;
+    return target;
 }
 
 void Vec3_Normalize(const void *vec, Vec3 *out)

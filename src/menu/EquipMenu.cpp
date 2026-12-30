@@ -67,13 +67,13 @@ extern char s_pack_equip[1];
 extern const char s_fmt_02d[1];
 }
 
-bool EquipMenu_Open(int a, int b)
+bool EquipMenu_Open(int mode, int arg)
 {
     if (!g_EquipMenu) {
         struct EquipMenu *equipMenu = 0;
         struct EquipMenu *created = (struct EquipMenu *)Mem_New(2832);
         if (created) {
-            EquipMenu_Ctor(created, a, b);
+            EquipMenu_Ctor(created, mode, arg);
             equipMenu = created;
         }
         g_EquipMenu = equipMenu;
@@ -155,7 +155,7 @@ int EquipMenu_Ctor(EquipMenu *menu, unsigned int savedScroll, unsigned int saved
     return (int)menu;
 }
 
-void EquipMenu_Dtor(EquipMenu *menu, int f)
+void EquipMenu_Dtor(EquipMenu *menu, int flags)
 {
     if (menu) {
         menu->vtable = EquipMenu_vtable;
@@ -174,7 +174,7 @@ void EquipMenu_Dtor(EquipMenu *menu, int f)
         __vec_delete(&menu->countMarks, 5, 0x50, Surface_Dtor, 0, 0);
         Layout_Delete(&menu->layout, 2);
         Task_Dtor((Task *)menu, 0);
-        if (f & 1)
+        if (flags & 1)
             Mem_Free(menu);
     }
 }
@@ -290,23 +290,23 @@ static inline void MoveEquipCursor(EquipMenu *menu)
 {
     EquipMenuParams params = menu->params;
     int ownedValidCount = Equip_CountOwnedValid();
-    int m = 5;
+    int rows = 5;
     if (ownedValidCount < 5)
-        m = ownedValidCount;
-    if (m < 5) {
-        MenuInput_ScrollList(&params.scroll, &params.row, ownedValidCount, m);
+        rows = ownedValidCount;
+    if (rows < 5) {
+        MenuInput_ScrollList(&params.scroll, &params.row, ownedValidCount, rows);
     } else {
         bool wrap = false;
-        int r = ListCursor_Update(&menu->cursor, ownedValidCount, m, (unsigned char *)&wrap);
-        if (r) {
+        int moved = ListCursor_Update(&menu->cursor, ownedValidCount, rows, (unsigned char *)&wrap);
+        if (moved) {
             params.scroll = menu->cursor.index - menu->cursor.row;
             params.row = menu->cursor.row;
-            if (r == 2) {
+            if (moved == 2) {
                 if (wrap)
                     ScrollBar_ToTop(&menu->scrollBar);
                 else
                     ScrollBar_ScrollDown(&menu->scrollBar, 1);
-            } else if (r == 1) {
+            } else if (moved == 1) {
                 if (wrap)
                     ScrollBar_ToEnd(&menu->scrollBar);
                 else
@@ -320,11 +320,11 @@ static inline void MoveEquipCursor(EquipMenu *menu)
 static inline void UnequipSelectedSlot(EquipMenu *menu)
 {
     int se = 7;
-    const EquipMenuParams *args = &menu->params;
-    if (args->slot == 0 && Equip_GetSlot0()) {
+    const EquipMenuParams *params = &menu->params;
+    if (params->slot == 0 && Equip_GetSlot0()) {
         Equip_ClearSlot0();
         se = 5;
-    } else if (args->slot == 1 && Equip_GetSlot1()) {
+    } else if (params->slot == 1 && Equip_GetSlot1()) {
         Equip_ClearSlot1();
         se = 5;
     }
@@ -710,20 +710,20 @@ void EquipMenu_DrawDetail(EquipMenu *equipMenu, EquipParam *equipParam)
 }
 
 extern "C" {
-StateOf<EquipMenuParams> *EquipMenuState_Ctor(StateOf<EquipMenuParams> *s)
+StateOf<EquipMenuParams> *EquipMenuState_Ctor(StateOf<EquipMenuParams> *owner)
 {
-    s->state.current = EquipMenu_NoState_method;
-    s->state.previous = EquipMenu_NoState_method;
-    s->state.phase = 0;
-    s->params.scroll = 0;
-    s->params.row = 0;
-    s->params.startScroll = -1;
-    s->params.startRow = -1;
-    s->params.slot = 0;
-    s->params.f14 = 0;
-    s->params.started = 0;
-    s->params.initialized = 0;
-    return s;
+    owner->state.current = EquipMenu_NoState_method;
+    owner->state.previous = EquipMenu_NoState_method;
+    owner->state.phase = 0;
+    owner->params.scroll = 0;
+    owner->params.row = 0;
+    owner->params.startScroll = -1;
+    owner->params.startRow = -1;
+    owner->params.slot = 0;
+    owner->params.f14 = 0;
+    owner->params.started = 0;
+    owner->params.initialized = 0;
+    return owner;
 }
 }
 
@@ -814,14 +814,14 @@ inline void SetAlphaIf(Surface *surface, int shown, const LayoutColor &color)
     }
 }
 
-inline void SetAlphaOf(Surface *surface, int c)
+inline void SetAlphaOf(Surface *surface, int source)
 {
     int color = surface->color;
-    int a = ((c >> 24) & 0xFF) << 24;
-    a |= ((color >> 16) & 0xFF) << 16;
-    a |= ((color >> 8) & 0xFF) << 8;
-    a |= color & 0xFF;
-    surface->color = a;
+    int argb = ((source >> 24) & 0xFF) << 24;
+    argb |= ((color >> 16) & 0xFF) << 16;
+    argb |= ((color >> 8) & 0xFF) << 8;
+    argb |= color & 0xFF;
+    surface->color = argb;
 }
 
 inline void SetAlphaByte(Surface *surface, int alpha)

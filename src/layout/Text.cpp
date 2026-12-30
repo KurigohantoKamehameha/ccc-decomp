@@ -40,15 +40,15 @@ int Text_MeasureExpanded(unsigned char *text, int maxLine)
     return Text_Parse(expanded, -1, -1, -1, maxLine, 0, 0, 0, 0, 0, 10);
 }
 
-int Text_Measure(const char *str, int a, int maxLine)
+int Text_Measure(const char *str, int maxChars, int maxLine)
 {
     int result = 0;
-    int len;
+    int length;
     if (!str)
         return 0;
-    len = Text_Parse(str, -1, -1, -1, -1, 0, 0, 0, 0, &len, 10);
-    str = Text_Expand(str, TextBuf_Reserve(len + 1), len + 1);
-    Text_Parse(str, a, -1, -1, maxLine, &result, 0, 0, 0, 0, 10);
+    length = Text_Parse(str, -1, -1, -1, -1, 0, 0, 0, 0, &length, 10);
+    str = Text_Expand(str, TextBuf_Reserve(length + 1), length + 1);
+    Text_Parse(str, maxChars, -1, -1, maxLine, &result, 0, 0, 0, 0, 10);
     return result;
 }
 
@@ -1722,10 +1722,10 @@ unsigned int TextField_CalcHeight(int text, unsigned int wrap)
     return lines;
 }
 
-char *TextBuf_Reserve(int n)
+char *TextBuf_Reserve(int size)
 {
-    n = (n + 3) & ~3;
-    if (g_GfxCmdBufferUsed + n < g_GfxCmdBufferSize)
+    size = (size + 3) & ~3;
+    if (g_GfxCmdBufferUsed + size < g_GfxCmdBufferSize)
         return g_GfxCmdBuffer + g_GfxCmdBufferUsed;
     return 0;
 }

@@ -32,19 +32,19 @@ int CommonUi_GetMotionPak(int i)
     return g_CommonMotionPaks[i];
 }
 
-void CommonUi_ShowNoise(bool c)
+void CommonUi_ShowNoise(bool shows)
 {
-    LayoutScript_ShowPartNamed((Layout *)LayoutRes_Get(0x20, 1), (int)s_noiz, c);
+    LayoutScript_ShowPartNamed((Layout *)LayoutRes_Get(0x20, 1), (int)s_noiz, shows);
 }
 
 void CommonUi_Load(void)
 {
     Vec3A zero;
-    Vec3A v;
-    Vec3A *pv = &v;
-    v.x = 240.0f;
-    v.y = 136.0f;
-    v.z = 0.0f;
+    Vec3A center;
+    Vec3A *centerPtr = &center;
+    center.x = 240.0f;
+    center.y = 136.0f;
+    center.z = 0.0f;
     TexBank_Load((char *)s_interface_cmn_i_con_txb, 0x10, 0);
     TexBank_Load((char *)s_interface_cmn_arrow_txb, 0x11F, 0);
     TexBank_Load((char *)s_interface_cmn_arrow2_txb, 0x120, 0);
@@ -57,10 +57,10 @@ void CommonUi_Load(void)
     LayoutRes_Load(s_interface_cmn_i_log_dat, 0x25, 1);
     LayoutRes_Load(s_interface_cmn_arrow_dat, 0x34, 1);
     LayoutRes_Load(s_interface_cmn_arrow2_dat, 0x35, 1);
-    Mob_MoveRootParts(LayoutRes_Get(0x20, 1), pv);
-    Mob_MoveRootParts(LayoutRes_Get(0x23, 1), pv);
-    Mob_MoveRootParts(LayoutRes_Get(0x24, 1), pv);
-    Mob_MoveRootParts(LayoutRes_Get(0x25, 1), pv);
+    Mob_MoveRootParts(LayoutRes_Get(0x20, 1), centerPtr);
+    Mob_MoveRootParts(LayoutRes_Get(0x23, 1), centerPtr);
+    Mob_MoveRootParts(LayoutRes_Get(0x24, 1), centerPtr);
+    Mob_MoveRootParts(LayoutRes_Get(0x25, 1), centerPtr);
     Mob_SetPartPriority(LayoutRes_Get(0x20, 1), 0, 1);
     Mob_SetPartPriority(LayoutRes_Get(0x20, 1), 1, 2);
     Mob_SetPartPriority(LayoutRes_Get(0x20, 1), 2, 2);

@@ -9,7 +9,7 @@ extern "C" {
 #endif
 void CharaPackEntry_CreateActor(CharaPackInfo *info);
 CharaPackInfo *CharaPackEntry_Ctor(CharaPackInfo *info);
-void CharaPackEntry_Dtor(CharaPackInfo *info, int p1);
+void CharaPackEntry_Dtor(CharaPackInfo *info, int flags);
 void CharaPackEntry_Reload(CharaPackInfo *info);
 void CharaPackEntry_SaveTransform(CharaPackInfo *info);
 void CharaPackEntry_SetAlias(CharaPackInfo *info, const char *alias);

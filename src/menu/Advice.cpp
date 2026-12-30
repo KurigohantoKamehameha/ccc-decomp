@@ -27,20 +27,20 @@ extern const ScreenStateFunc Advice_UpdateMotion_method, Bbc_Unload_method, Bbc_
 void Advice_LoadAssets(Advice *advice)
 {
     float pos[4];
-    int mode;
+    int pack;
     pos[0] = 240.0f;
     pos[1] = 136.0f;
     pos[2] = 0.0f;
     TexBank_Load(s_interface_advice_0000_txb, 0x10A, 0);
     LayoutRes_Load(s_interface_advice_adv_all_dat, 0x46, (int)1);
-    mode = 0x1E;
+    pack = 0x1E;
     ResTable_Add(s_interface_advice_0000_mob, 0x1E);
     Mob_MoveRootParts((Script *)(void *)LayoutRes_Get(0x46, 1), (const Vec3A *)pos);
     Mob_SetFrame(LayoutRes_Get(0x46, 1), 0x10A);
     Mob_SetPriority(LayoutRes_Get(0x46, 1), 11);
-    Mob *task = Mob_CreateOrFail(1, LayoutRes_Get(0x46, 1), -1, 0, 0);
-    advice->mob = task;
-    *task->packs = mode;
+    Mob *mob = Mob_CreateOrFail(1, LayoutRes_Get(0x46, 1), -1, 0, 0);
+    advice->mob = mob;
+    *mob->packs = pack;
 }
 
 void Advice_Unload(Advice *advice)
@@ -132,14 +132,14 @@ int Advice_Ctor(Advice *advice)
     return (int)advice;
 }
 
-void Advice_Dtor(Advice *advice, int f)
+void Advice_Dtor(Advice *advice, int flags)
 {
     if (advice) {
         advice->vtable = Advice_vtable;
         AdviceState_Dtor(&advice->state, 2);
         Layout_Delete(&advice->layout, 2);
         Task_Dtor((Task *)advice, 0);
-        if (f & 1)
+        if (flags & 1)
             Mem_Free(advice);
     }
 }
@@ -180,9 +180,9 @@ void Advice_ReleasePack(Advice *advice)
 
 void Advice_Finish(Advice *advice)
 {
-    unsigned char l0;
-    l0 = 1;
-    Advice_SetParam(&advice->state, (const AdviceParams *)&l0);
+    unsigned char isFinished;
+    isFinished = 1;
+    Advice_SetParam(&advice->state, (const AdviceParams *)&isFinished);
 }
 
 void Advice_StaticInit(void)
@@ -205,10 +205,10 @@ void AdviceState_Dtor(void *p, int flag)
 struct O;
 typedef void (O::*Fn)();
 
-void Advice_CallState(const Advice *advice, Advice *advice2)
+void Advice_CallState(const Advice *state, Advice *owner)
 {
-    if (*((const Fn *)advice))
-        (((O *)advice2)->**((const Fn *)advice))();
+    if (*((const Fn *)state))
+        (((O *)owner)->**((const Fn *)state))();
 }
 
 void Advice_SetStateRef(ScreenState *state, const ScreenStateFunc *method, bool force)
@@ -232,9 +232,9 @@ void Advice_SetState(ScreenState *state, ScreenStateFunc method, bool force)
     Advice_SetStateRef(state, &copy, force);
 }
 
-void Advice_SetPhase(ScreenState *screenState, int x)
+void Advice_SetPhase(ScreenState *screenState, int phase)
 {
-    screenState->phase = x;
+    screenState->phase = phase;
 }
 
 void Advice_SetParam(void *stateArg, const AdviceParams *adviceParams)

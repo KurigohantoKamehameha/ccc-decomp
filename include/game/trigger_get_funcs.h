@@ -8,7 +8,7 @@ extern "C" {
 #endif
 TriggerGet *TriggerGet_Ctor(TriggerGet *triggerGet);
 void TriggerGet_Draw(TriggerGet *triggerGet);
-void TriggerGet_Dtor(TriggerGet *triggerGet, int f);
+void TriggerGet_Dtor(TriggerGet *triggerGet, int flags);
 int TriggerGet_IsOpen(void);
 void TriggerGet_LoadAssets(TriggerGet *triggerGet);
 void TriggerGet_Open(void);

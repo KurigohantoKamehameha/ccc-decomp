@@ -7,7 +7,7 @@ typedef struct GameOverScene GameOverScene;
 extern "C" {
 #endif
 void *GameOverScene_Ctor(GameOverScene *scene);
-void GameOverScene_Dtor(GameOverScene *gameOverScene, int f);
+void GameOverScene_Dtor(GameOverScene *gameOverScene, int flags);
 #ifdef __cplusplus
 }
 #endif

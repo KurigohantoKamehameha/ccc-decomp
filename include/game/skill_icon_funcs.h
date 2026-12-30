@@ -12,7 +12,7 @@ extern "C" {
 void SkillIcon_CallState(const void *state, void *icon);
 SkillIcon *SkillIcon_Ctor(SkillIcon *icon);
 void SkillIcon_Draw(SkillIcon *icon);
-void SkillIcon_Dtor(SkillIcon *icon, int f);
+void SkillIcon_Dtor(SkillIcon *icon, int flags);
 void SkillIcon_FieldHide(SkillIcon *icon);
 void SkillIcon_FieldShow(SkillIcon *icon);
 int SkillIcon_Get(void);

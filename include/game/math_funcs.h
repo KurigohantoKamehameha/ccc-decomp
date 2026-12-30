@@ -5,7 +5,7 @@
 extern "C" {
 #endif
 float Math_CatmullRom(float before, float from, float to, float after, float t);
-float Math_DegToRad(float x0);
+float Math_DegToRad(float degrees);
 void Math_Lerp(float *out, float from, float to, float t);
 #ifdef __cplusplus
 }

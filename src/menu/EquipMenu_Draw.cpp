@@ -37,11 +37,11 @@ inline void SetColor(Surface *surface, int color)
     surface->color = color;
 }
 
-inline void SetRgbBytes(LayoutColor &color, int r, int g, int b)
+inline void SetRgbBytes(LayoutColor &color, int red, int green, int blue)
 {
-    color.r = r;
-    color.g = g;
-    color.b = b;
+    color.r = red;
+    color.g = green;
+    color.b = blue;
 }
 
 inline void SetRgb(LayoutColor &color, unsigned int rgb)
@@ -49,9 +49,9 @@ inline void SetRgb(LayoutColor &color, unsigned int rgb)
     SetRgbBytes(color, rgb & 0xFF, (rgb >> 8) & 0xFF, (rgb >> 16) & 0xFF);
 }
 
-inline bool IsSlotSelected(const EquipMenuParams &a, int k)
+inline bool IsSlotSelected(const EquipMenuParams &params, int slot)
 {
-    return a.slot == k;
+    return params.slot == slot;
 }
 
 inline Pos2 Size9()
@@ -60,30 +60,30 @@ inline Pos2 Size9()
     return r;
 }
 
-static inline void DrawEquippedName(EquipMenu *menu, Pos2 &pos, const LayoutColor &col, const EquipMenuParams &a)
+static inline void DrawEquippedName(EquipMenu *menu, Pos2 &pos, const LayoutColor &color, const EquipMenuParams &params)
 {
-    if (a.slot == 0) {
+    if (params.slot == 0) {
         const char *name = g_EquipSlotEmptyText;
         EquipEntry *entry = (EquipEntry *)Equip_GetSlot0();
-        unsigned int c = col.word;
+        unsigned int rgba = color.word;
         if (entry) {
             name = ((char *)&entry->param.name);
             menu->listIcons[0].Show();
             if (Equip_IsEquipped(entry))
                 menu->listEquippedMarks[0].Show();
         }
-        Layout_DrawText(&menu->layout, (const Vec2 *)&pos, &g_LayoutTextScale, name, c, 0, 3);
-    } else if (a.slot == 1) {
+        Layout_DrawText(&menu->layout, (const Vec2 *)&pos, &g_LayoutTextScale, name, rgba, 0, 3);
+    } else if (params.slot == 1) {
         const char *name = g_EquipSlotEmptyText;
         EquipEntry *entry = (EquipEntry *)Equip_GetSlot1();
-        unsigned int c = col.word;
+        unsigned int rgba = color.word;
         if (entry) {
             name = ((char *)&entry->param.name);
             menu->listIcons[0].Show();
             if (Equip_IsEquipped(entry))
                 menu->listEquippedMarks[0].Show();
         }
-        Layout_DrawText(&menu->layout, (const Vec2 *)&pos, &g_LayoutTextScale, name, c, 0, 3);
+        Layout_DrawText(&menu->layout, (const Vec2 *)&pos, &g_LayoutTextScale, name, rgba, 0, 3);
     }
 }
 

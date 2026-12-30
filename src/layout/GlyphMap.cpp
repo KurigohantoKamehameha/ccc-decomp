@@ -46,11 +46,11 @@ int GlyphMap_FindIndex(Font *font, short id)
 {
     T *table = (T *)GlyphMap_GetTable((GlyphMap *)font);
     if (table) {
-        int n = table->n;
-        E *e = table->e;
+        int count = table->n;
+        E *entries = table->e;
         int i;
-        for (i = 0; i < n; i++) {
-            if (e[i].id == id)
+        for (i = 0; i < count; i++) {
+            if (entries[i].id == id)
                 return i;
         }
     }
@@ -67,30 +67,30 @@ typedef struct Tbl {
     Ent e[1];
 } Tbl;
 
-void GlyphMap_GetUtf8(int a, short id, char *out, int *len)
+void GlyphMap_GetUtf8(int glyphMap, short id, char *out, int *lengthOut)
 {
-    Tbl *table = (Tbl *)GlyphMap_GetTable((GlyphMap *)a);
-    int n = 0;
+    Tbl *table = (Tbl *)GlyphMap_GetTable((GlyphMap *)glyphMap);
+    int length = 0;
     if (table) {
         Ent *entry = table->e;
         short i;
         for (i = 0; i < table->n; i++) {
             if (entry[i].id == id) {
-                signed char c = entry[i].s[0];
-                if (((c & 0xF0) ^ 0xF0) == 0)
-                    n = 4;
-                else if (((c & 0xE0) ^ 0xE0) == 0)
-                    n = 3;
-                else if (((c & 0xC0) ^ 0xC0) == 0)
-                    n = 2;
-                else if ((unsigned char)c < 0x80)
-                    n = 1;
-                if (n > 0 && out)
-                    sceVfpuMemcpy((unsigned int *)out, (const unsigned int *)entry[i].s, n);
+                signed char lead = entry[i].s[0];
+                if (((lead & 0xF0) ^ 0xF0) == 0)
+                    length = 4;
+                else if (((lead & 0xE0) ^ 0xE0) == 0)
+                    length = 3;
+                else if (((lead & 0xC0) ^ 0xC0) == 0)
+                    length = 2;
+                else if ((unsigned char)lead < 0x80)
+                    length = 1;
+                if (length > 0 && out)
+                    sceVfpuMemcpy((unsigned int *)out, (const unsigned int *)entry[i].s, length);
                 break;
             }
         }
     }
-    if (len)
-        *len = n;
+    if (lengthOut)
+        *lengthOut = length;
 }
