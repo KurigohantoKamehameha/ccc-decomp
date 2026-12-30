@@ -1,6 +1,7 @@
 #ifndef GAME_MY_ROOM_H
 #define GAME_MY_ROOM_H
 
+#include "game/bool.h"
 #include "game/vec.h"
 
 typedef struct MyRoomItem {
@@ -16,6 +17,7 @@ typedef struct MyRoomItem {
 
 #include "game/layout.h"
 #include "game/my_room_param.h"
+#include "game/screen_state.h"
 
 typedef struct MyRoom {
     char pad0[0x10];
@@ -27,8 +29,7 @@ typedef struct MyRoom {
     char pad48[0x8];
     Layout background;
     Layout main;
-    char state[0x10];
-    int step;
+    ScreenState state;
     MyRoomParam param;
     Layout popup;
     char file[0xC];
@@ -55,7 +56,7 @@ typedef struct MyRoom {
     unsigned char legPickerActive;
     unsigned char viewerActive;
     unsigned char ready;
-    unsigned char iconVisible;
+    bool iconVisible;
     char pad5EA[0x2];
 } MyRoom;
 

@@ -1,3 +1,5 @@
+#include "game/system_dialog.h"
+#include "game/save_dialog_task.h"
 #include "game/chunk_funcs.h"
 #include "game/game_over.h"
 #include "game/game_over_globals.h"
@@ -50,11 +52,6 @@ void GameOverMenu_Update(GameOver *over)
     }
 }
 
-struct SaveMenu {
-    char pad0[0x48];
-    SaveDialogTask *slot;
-};
-
 void GameOverMenu_UpdateLoad(GameOver *screen)
 {
     switch (screen->loadStep) {
@@ -67,12 +64,12 @@ void GameOverMenu_UpdateLoad(GameOver *screen)
         break;
     case 1:
         if (((Mob *)screen->mob)->flags & 2) {
-            SaveDialogTask_Request((SaveDialogTask *)((SaveMenu *)g_SystemDialog)->slot, 1);
+            SaveDialogTask_Request(g_SystemDialog->saveDialog, 1);
             screen->loadStep = 10;
         }
         break;
     case 10:
-        if (SystemDialog_IsBusy((SystemDialog *)((SaveMenu *)g_SystemDialog)))
+        if (SystemDialog_IsBusy(g_SystemDialog))
             break;
         ((Mob *)screen->mob)->flags &= ~1u;
         ((Mob *)screen->loadMob)->flags &= ~1u;
@@ -85,7 +82,7 @@ void GameOverMenu_UpdateLoad(GameOver *screen)
             break;
         ((Mob *)screen->loadMob)->flags |= 1;
         Mob_Play((Mob *)(int)(((Mob *)screen->loadMob)), -1, 3, 0);
-        if (!SaveDialog_GetResult((SaveDialog *)(char *)&((SaveMenu *)g_SystemDialog)->slot->dialog, 0)) {
+        if (!SaveDialog_GetResult(&g_SystemDialog->saveDialog->dialog, 0)) {
             Save_LoadFromDialog();
             screen->step = 20;
         }

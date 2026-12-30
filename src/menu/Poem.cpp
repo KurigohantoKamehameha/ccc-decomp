@@ -149,19 +149,14 @@ void Poem_Draw(int p0)
     Layout_Draw((Layout *)(p0 + 176));
 }
 
-struct O {
-    char p[0xB0];
-    char poem[0x60];
-};
-
 void Poem_GetPartPos(Vec2W *out, void *oArg, int name)
 {
-    O *o = (O *)oArg;
+    Poem *o = (Poem *)oArg;
     struct Vec2W q;
     Layout *layout;
     q.x = 0.0f;
     q.y = 0.0f;
-    layout = (Layout *)o->poem;
+    layout = (Layout *)&o->poem;
     Layout_GetPartPos(layout, Layout_FindPart(layout, (const char *)name), (Vec2 *)&q);
     *out = q;
 }

@@ -199,64 +199,44 @@ int Shop_GetInstance(void)
     return (int)g_Shop;
 }
 
-struct Menu {
-    char pad[0x50];
-    Layout icons;
-    char widget[0x30];
-    char list[0x160];
-    Layout first;
-    Layout second;
-    char gap300[0x9B0];
-    char sequence[0x14];
-
-    struct Control {
-        char pad[0x59];
-        unsigned char active;
-    } control;
-
-    char gapD1E[0x12];
-    char label[0x90];
-    const char *part;
-};
-
-inline void tint(Menu *self, LayoutColor color)
+inline void tint(Shop *self, LayoutColor color)
 {
-    for (int i = 0; i < self->icons.partCount; ++i)
-        Layout_SetPartColor(&self->icons, i, color);
+    for (int i = 0; i < self->indicator.partCount; ++i)
+        Layout_SetPartColor(&self->indicator, i, color);
 }
 
-void Shop_Update(Menu *menu)
+void Shop_Update(Shop *menu)
 {
-    Shop_CallState(menu->sequence, menu);
-    FadeRect_Update((Rect *)menu->widget);
-    Layout_Update(&menu->first);
-    Layout_Update(&menu->second);
-    PopupDialog_Update((SvtSelect *)menu->list);
-    LayoutColor label = Layout_GetPartColorNamed(&menu->second, g_ShopShar32x3214Part);
-    ScrollBar_SetAlphaFromColor((ScrollBar *)menu->label, label.word);
+    Shop_CallState((const void *)&menu->state, menu);
+    FadeRect_Update((Rect *)&menu->fade);
+    Layout_Update(&menu->layout);
+    Layout_Update(&menu->listLayout);
+    PopupDialog_Update((SvtSelect *)&menu->dialog);
+    LayoutColor label = Layout_GetPartColorNamed(&menu->listLayout, g_ShopShar32x3214Part);
+    ScrollBar_SetAlphaFromColor((ScrollBar *)&menu->scrollBar, label.word);
     Pos2W anchor(0.0f, 0.0f);
-    Layout_GetPartPos(&menu->second, Layout_FindPart(&menu->second, g_ShopShar32x3214Part), (Vec2 *)&anchor);
-    ScrollBar_SetPos((ScrollBar *)menu->label, &anchor);
-    ScrollBar_Update((ScrollBar *)menu->label);
+    Layout_GetPartPos(&menu->listLayout, Layout_FindPart(&menu->listLayout, g_ShopShar32x3214Part), (Vec2 *)&anchor);
+    ScrollBar_SetPos((ScrollBar *)&menu->scrollBar, &anchor);
+    ScrollBar_Update((ScrollBar *)&menu->scrollBar);
 
     Pos2W pos(0.0f, 0.0f);
     LayoutColor color;
     color.word = 0;
-    if (Shop_IsState((ScreenState *)menu->sequence, Shop_UpdateTopMenu_method) ||
-        Shop_IsState((ScreenState *)menu->sequence, Shop_UpdateCategoryMenu_method)) {
-        Layout_GetPartPos(&menu->first, Layout_FindPart(&menu->first, menu->part), (Vec2 *)&pos);
-        color = Layout_GetPartColorNamed(&menu->first, menu->part);
-    } else if (Shop_IsState((ScreenState *)menu->sequence, Shop_UpdateItemList_method) ||
-               Shop_IsState((ScreenState *)menu->sequence, Shop_UpdateEquipList_method)) {
-        Layout_GetPartPos(&menu->second, Layout_FindPart(&menu->second, menu->part), (Vec2 *)&pos);
+    if (Shop_IsState((ScreenState *)&menu->state, Shop_UpdateTopMenu_method) ||
+        Shop_IsState((ScreenState *)&menu->state, Shop_UpdateCategoryMenu_method)) {
+        Layout_GetPartPos(&menu->layout, Layout_FindPart(&menu->layout, menu->cursorPart), (Vec2 *)&pos);
+        color = Layout_GetPartColorNamed(&menu->layout, menu->cursorPart);
+    } else if (Shop_IsState((ScreenState *)&menu->state, Shop_UpdateItemList_method) ||
+               Shop_IsState((ScreenState *)&menu->state, Shop_UpdateEquipList_method)) {
+        Layout_GetPartPos(&menu->listLayout, Layout_FindPart(&menu->listLayout, menu->cursorPart), (Vec2 *)&pos);
         pos.x -= 1.0f;
-        color = Layout_GetPartColorNamed(&menu->second, menu->part);
+        color = Layout_GetPartColorNamed(&menu->listLayout, menu->cursorPart);
     }
-    Layout_SetAllPartOffsets(&menu->icons, (const Vec2 *)&pos);
-    MenuIndicator_Update(&menu->icons);
+    Layout_SetAllPartOffsets(&menu->indicator, (const Vec2 *)&pos);
+    MenuIndicator_Update(&menu->indicator);
     tint(menu, color);
-    Menu::Control *control = &menu->control;
-    if (control->active == 1)
+    ShopParams *params = &menu->params;
+    if (params->f59 == 1)
         Shop_Close();
 }
 
@@ -1078,23 +1058,6 @@ void Shop_Draw(void *shopArg)
     Surface_Draw((Surface *)&shop->confirmIcon);
 }
 
-struct S {
-    char p[0x44];
-    void *vt;
-    char q[8];
-    char ind[0x60];
-    char fade[0x30];
-    char dialog[0x130];
-    char cursor[0xC], cursor2[0xC], slot[0x18];
-    char l240[0x60], l2A0[0x60];
-    Surface a300[3], a3F0[2], a490[7], a6C0[7], a8F0[7], aB20[2], aBC0[2], aC60;
-    char seq[0x74];
-    char text[0xC];
-    char bar[0x90];
-    int cursorPart, shopkeeper, fDC8, helpTab, repeatDelay;
-    unsigned char fDD4, fDD5, itemListReady, equipListReady, confirmOpen, limitBuzzed;
-};
-
 inline int NoAlpha(int c)
 {
     return ((c >> 16) & 0xFF) << 16 | ((c >> 8) & 0xFF) << 8 | (c & 0xFF);
@@ -1118,28 +1081,28 @@ inline void SetupB(Surface *surface, int id, int layer, bool vis = true)
 
 void *Shop_LoadAssets(void *menuArg)
 {
-    S *menu = (S *)menuArg;
+    Shop *menu = (Shop *)menuArg;
     Task_Ctor((Task *)menu, 0);
-    menu->vt = Shop_vtable;
-    Layout_Ctor((Layout *)menu->ind);
-    FadeRect_Ctor((FadeRect *)menu->fade, 0xC0000000, 6, 0, 0);
-    PopupDialog_Ctor((PopupDialog *)menu->dialog);
-    ListCursor_Ctor(menu->cursor);
-    ListCursor_Ctor(menu->cursor2);
-    ShopSlot_Init((ShopSlot *)menu->slot);
-    Layout_Init((Layout *)menu->l240);
-    Layout_Init((Layout *)menu->l2A0);
-    __vec_new(menu->a300, 3, 0x50, Surface_Ctor);
-    __vec_new(menu->a3F0, 2, 0x50, Surface_Ctor);
-    __vec_new(menu->a490, 7, 0x50, Surface_Ctor);
-    __vec_new(menu->a6C0, 7, 0x50, Surface_Ctor);
-    __vec_new(menu->a8F0, 7, 0x50, Surface_Ctor);
-    __vec_new(menu->aB20, 2, 0x50, Surface_Ctor);
-    __vec_new(menu->aBC0, 2, 0x50, Surface_Ctor);
-    Surface_Ctor(&menu->aC60);
-    ShopState_Ctor((StateOf<ShopParams> *)menu->seq);
-    FileBuf_Ctor((FileRef *)menu->text);
-    ScrollBar_Ctor((ScrollBar *)menu->bar);
+    menu->vtable = Shop_vtable;
+    Layout_Ctor((Layout *)&menu->indicator);
+    FadeRect_Ctor((FadeRect *)&menu->fade, 0xC0000000, 6, 0, 0);
+    PopupDialog_Ctor((PopupDialog *)&menu->dialog);
+    ListCursor_Ctor(&menu->cursor);
+    ListCursor_Ctor(&menu->cursor2);
+    ShopSlot_Init((ShopSlot *)&menu->slot);
+    Layout_Init((Layout *)&menu->layout);
+    Layout_Init((Layout *)&menu->listLayout);
+    __vec_new(menu->equipIcons, 3, 0x50, Surface_Ctor);
+    __vec_new(menu->equippedMarks, 2, 0x50, Surface_Ctor);
+    __vec_new(menu->countMarks, 7, 0x50, Surface_Ctor);
+    __vec_new(menu->listIcons, 7, 0x50, Surface_Ctor);
+    __vec_new(menu->rowBacks, 7, 0x50, Surface_Ctor);
+    __vec_new(menu->effectIcons, 2, 0x50, Surface_Ctor);
+    __vec_new(menu->skillIcons, 2, 0x50, Surface_Ctor);
+    Surface_Ctor(&menu->confirmIcon);
+    ShopState_Ctor((StateOf<ShopParams> *)&menu->state);
+    FileBuf_Ctor((FileRef *)&menu->text);
+    ScrollBar_Ctor((ScrollBar *)&menu->scrollBar);
     menu->cursorPart = 0;
     menu->shopkeeper = 0;
     menu->fDC8 = 0;
@@ -1178,42 +1141,42 @@ void *Shop_LoadAssets(void *menuArg)
     }
     Task_AddChild(g_RootTask, (Task *)menu);
     Task_SetPriority((Task *)menu, 7);
-    FileRef_Set((PopupDialog *)menu->text, (*(int *)&g_ShopFiles.text.data), g_ShopFiles.text.size);
-    Layout_Setup((Layout *)menu->l240, 0x403, 0x402, 0x130, 0, 1);
-    Layout_Setup((Layout *)menu->l2A0, 0x404, 0x403, 0x130, 0, 1);
+    FileRef_Set((PopupDialog *)&menu->text, (*(int *)&g_ShopFiles.text.data), g_ShopFiles.text.size);
+    Layout_Setup((Layout *)&menu->layout, 0x403, 0x402, 0x130, 0, 1);
+    Layout_Setup((Layout *)&menu->listLayout, 0x404, 0x403, 0x130, 0, 1);
     for (unsigned int i = 0; i < 2; i++)
-        Layout_SetPartNamed((Layout *)menu->l240, g_ShopParts[i].name, g_ShopParts[i].id);
+        Layout_SetPartNamed((Layout *)&menu->layout, g_ShopParts[i].name, g_ShopParts[i].id);
     for (unsigned int i = 0; i < 29; i++)
-        Layout_SetPartNamed((Layout *)menu->l2A0, g_ShopListParts[i].name, g_ShopListParts[i].id);
+        Layout_SetPartNamed((Layout *)&menu->listLayout, g_ShopListParts[i].name, g_ShopListParts[i].id);
     for (unsigned int i = 0; i < 1; i++)
-        Layout_ShowPartImageNamed((Layout *)menu->l240, g_ShopCursorPart[i], 0);
+        Layout_ShowPartImageNamed((Layout *)&menu->layout, g_ShopCursorPart[i], 0);
     for (unsigned int i = 0; i < 16; i++)
-        Layout_ShowPartImageNamed((Layout *)menu->l2A0, g_ShopHiddenParts[i], 0);
-    Layout_SetFlags((Layout *)menu->l240, g_LayoutHidden);
-    Layout_SetFlags((Layout *)menu->l240, g_LayoutUseKeyOffsets);
-    Layout_SetFlags((Layout *)menu->l2A0, g_LayoutHidden);
+        Layout_ShowPartImageNamed((Layout *)&menu->listLayout, g_ShopHiddenParts[i], 0);
+    Layout_SetFlags((Layout *)&menu->layout, g_LayoutHidden);
+    Layout_SetFlags((Layout *)&menu->layout, g_LayoutUseKeyOffsets);
+    Layout_SetFlags((Layout *)&menu->listLayout, g_LayoutHidden);
     Shop_SetModeImage((Shop *)menu);
     for (int i = 0; i < 3; i++)
-        Setup(&menu->a300[i], 0x1340005, 14);
+        Setup(&menu->equipIcons[i], 0x1340005, 14);
     for (int i = 0; i < 2; i++)
-        Setup(&menu->a3F0[i], 0x1340004, 14);
+        Setup(&menu->equippedMarks[i], 0x1340004, 14);
     for (int i = 0; i < 7; i++) {
-        Setup(&menu->a490[i], 0x1340042, 14);
-        Setup(&menu->a6C0[i], 0x1340006, 14);
-        Surface *surface = &menu->a8F0[i];
+        Setup(&menu->countMarks[i], 0x1340042, 14);
+        Setup(&menu->listIcons[i], 0x1340006, 14);
+        Surface *surface = &menu->rowBacks[i];
         SetupB(surface, 0x1340058, 13);
         surface->flags |= g_SurfaceAdditive;
     }
     for (int i = 0; i < 2; i++) {
-        Setup(&menu->aB20[i], 0x1340006, 14);
-        Setup(&menu->aBC0[i], 0x134000E, 14);
+        Setup(&menu->effectIcons[i], 0x1340006, 14);
+        Setup(&menu->skillIcons[i], 0x134000E, 14);
     }
-    Setup(&menu->aC60, 0x1340004, 14);
-    ScrollBar_SetupEx((ScrollBar *)menu->bar, 133.0f, 133.0f, 0xFF92C928, 0.0f, 0xFF293E00, 1, 14);
-    MenuIndicator_Init((Layout *)menu->ind);
+    Setup(&menu->confirmIcon, 0x1340004, 14);
+    ScrollBar_SetupEx((ScrollBar *)&menu->scrollBar, 133.0f, 133.0f, 0xFF92C928, 0.0f, 0xFF293E00, 1, 14);
+    MenuIndicator_Init((Layout *)&menu->indicator);
     menu->shopkeeper = Var_Get(VAR_CHAPTER);
     Shop_PlayFirstVoice((Shop *)menu);
-    Shop_SetState((ScreenState *)menu->seq, Shop_UpdateTopMenu_method, 0);
+    Shop_SetState((ScreenState *)&menu->state, Shop_UpdateTopMenu_method, 0);
     return menu;
 }
 
@@ -3221,7 +3184,7 @@ void ShopState_Dtor(void *p, int flag)
 struct O;
 typedef void (O::*Fn)();
 
-void Shop_CallState(const void *f, Menu *menu)
+void Shop_CallState(const void *f, Shop *menu)
 {
     if (*((const Fn *)f))
         (((O *)menu)->**((const Fn *)f))();
@@ -3253,11 +3216,6 @@ void Shop_SetPhase(ScreenState *screenState, int x)
     screenState->phase = x;
 }
 
-struct O {
-    char p[0x14];
-    ShopParams cur;
-};
-
 inline bool Same(const ShopParams *shopParams, const ShopParams *b)
 {
     return shopParams == b;
@@ -3268,9 +3226,9 @@ inline bool Diff(const ShopParams *shopParams, const ShopParams *b)
     return !Same(shopParams, b);
 }
 
-void Shop_SetParam(void *o, const ShopParams *shopParams)
+void Shop_SetParam(void *state, const ShopParams *shopParams)
 {
-    ShopParams *current = &((O *)o)->cur;
+    ShopParams *current = &((StateOf<ShopParams> *)state)->params;
     if (Diff(shopParams, current))
         *current = *(shopParams);
 }

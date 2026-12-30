@@ -26,6 +26,7 @@
 #include "game/save.h"
 #include "game/save_data_funcs.h"
 #include "game/save_dialog_funcs.h"
+#include "game/save_dialog_task.h"
 #include "game/save_dialog_task_funcs.h"
 #include "game/save_funcs.h"
 #include "game/save_menu_funcs.h"
@@ -295,21 +296,16 @@ void SaveMenu_Finish(SaveMenu *menu)
     menu->finished = 1;
 }
 
-typedef struct Resource {
-    char pad[0x48];
-    char *task;
-} Resource;
-
 void SaveMenu_UpdateAutoSave(SaveMenu *menu)
 {
     switch (menu->state.phase) {
     case 0:
         SaveMenu_SetPhase(&menu->state, 1);
-        SaveDialogTask_Request((SaveDialogTask *)((Resource *)g_SystemDialog)->task, 3);
+        SaveDialogTask_Request(g_SystemDialog->saveDialog, 3);
         break;
     case 1:
-        if (!SystemDialog_IsBusy((SystemDialog *)((Resource *)g_SystemDialog))) {
-            if (!SaveDialog_GetResult((SaveDialog *)(((Resource *)g_SystemDialog)->task + 0x48), 0))
+        if (!SystemDialog_IsBusy(g_SystemDialog)) {
+            if (!SaveDialog_GetResult(&g_SystemDialog->saveDialog->dialog, 0))
                 Flag_Set(FLAG_AUTO_SAVED, 1);
             SaveMenu_SetPhase(&menu->state, 2);
         }
@@ -455,11 +451,6 @@ int SaveMenu_HasTwoEntries(SaveMenu *menu)
     return 0;
 }
 
-struct Menu {
-    char p[0x48];
-    char *saveTask;
-};
-
 inline void Play(SaveMenu *saveMenu, int m, int k)
 {
     Layout_PlayMotion(&saveMenu->layout, m, 1, k);
@@ -497,7 +488,7 @@ void SaveMenu_UpdateMain(SaveMenu *menu)
                     }
                     Layout_PlayMotion(&menu->layout, SaveMenu_GetDecideMotion(menu), 1, 0);
                     Save_SetResumePoint(m, menu->resumeArea, menu->resumeEntry);
-                    SaveDialogTask_Request((SaveDialogTask *)((Menu *)g_SystemDialog)->saveTask, 0);
+                    SaveDialogTask_Request(g_SystemDialog->saveDialog, 0);
                     SaveData_SetIsClearData(0);
                     Se_Play(SE_CONFIRM);
                 } else {
@@ -507,13 +498,13 @@ void SaveMenu_UpdateMain(SaveMenu *menu)
             case 1:
                 Play(menu, SaveMenu_GetDecideMotion(menu), 0);
                 SaveMenu_SetPhase(&menu->state, 4);
-                SaveDialogTask_Request((SaveDialogTask *)((Menu *)g_SystemDialog)->saveTask, 1);
+                SaveDialogTask_Request(g_SystemDialog->saveDialog, 1);
                 Se_Play(SE_CONFIRM);
                 break;
             case 2:
                 Play(menu, SaveMenu_GetDecideMotion(menu), 0);
                 SaveMenu_SetPhase(&menu->state, 8);
-                SaveDialogTask_Request((SaveDialogTask *)((Menu *)g_SystemDialog)->saveTask, 2);
+                SaveDialogTask_Request(g_SystemDialog->saveDialog, 2);
                 Se_Play(SE_CONFIRM);
                 break;
             case 3:
@@ -544,7 +535,7 @@ void SaveMenu_UpdateMain(SaveMenu *menu)
         break;
     }
     case 2:
-        if (!SystemDialog_IsBusy((SystemDialog *)((Menu *)g_SystemDialog))) {
+        if (!SystemDialog_IsBusy(g_SystemDialog)) {
             Play(menu, SaveMenu_GetDecideMotion(menu), 1);
             SaveMenu_SetPhase(&menu->state, 3);
         }
@@ -554,8 +545,8 @@ void SaveMenu_UpdateMain(SaveMenu *menu)
             SaveMenu_SetPhase(&menu->state, 1);
         break;
     case 4:
-        if (!SystemDialog_IsBusy((SystemDialog *)((Menu *)g_SystemDialog))) {
-            if (!SaveDialog_GetResult((SaveDialog *)(((Menu *)g_SystemDialog)->saveTask + 0x48), 0)) {
+        if (!SystemDialog_IsBusy(g_SystemDialog)) {
+            if (!SaveDialog_GetResult(&g_SystemDialog->saveDialog->dialog, 0)) {
                 ScreenFx_StartFade(0, 0xFF000000, 0x10, 0);
                 Sound_FadeOutStreams(g_Sound, 0x10);
                 SaveMenu_SetPhase(&menu->state, 6);
@@ -593,7 +584,7 @@ void SaveMenu_UpdateMain(SaveMenu *menu)
         break;
     }
     case 8:
-        if (!SystemDialog_IsBusy((SystemDialog *)((Menu *)g_SystemDialog))) {
+        if (!SystemDialog_IsBusy(g_SystemDialog)) {
             Play(menu, SaveMenu_GetDecideMotion(menu), 1);
             SaveMenu_SetPhase(&menu->state, 9);
         }
@@ -693,7 +684,7 @@ void SaveMenu_UpdateTwoEntryMain(SaveMenu *saveMenu)
                 int m1 = SaveMenu_GetDecideMotion(saveMenu);
                 Layout_PlayMotion(&saveMenu->layout, m1, 1, 0);
                 SaveMenu_SetPhase(&saveMenu->state, 4);
-                SaveDialogTask_Request((SaveDialogTask *)g_SystemDialog->saveDialog, 2);
+                SaveDialogTask_Request(g_SystemDialog->saveDialog, 2);
                 Se_Play(SE_CONFIRM);
                 break;
             case 0: {
@@ -712,7 +703,7 @@ void SaveMenu_UpdateTwoEntryMain(SaveMenu *saveMenu)
                 Layout_PlayMotion(&saveMenu->layout, m2, 1, 0);
                 Se_Play(SE_CONFIRM);
                 Save_SetResumePoint(m, saveMenu->resumeArea, saveMenu->resumeEntry);
-                SaveDialogTask_Request((SaveDialogTask *)g_SystemDialog->saveDialog, 0);
+                SaveDialogTask_Request(g_SystemDialog->saveDialog, 0);
                 SaveData_SetIsClearData(0);
                 break;
             }

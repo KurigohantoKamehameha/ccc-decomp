@@ -42,7 +42,7 @@ typedef struct NameEntry {
     NameEntryParams params;
     char pad2E8[0x8];
     Vec2A cursorOffset;
-    char pad300[0x10];
+    Vec2A f300;
     int column;
     int tab;
     int prevColumn;

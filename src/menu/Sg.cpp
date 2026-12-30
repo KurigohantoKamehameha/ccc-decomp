@@ -347,11 +347,6 @@ void Sg_SetupListParts(Sg *sg)
         Layout_SetPartNamed(&sg->layout, s_chr_bg00_00, 0x258000C);
 }
 
-typedef struct RefreshListPartsView {
-    int a;
-    int b;
-} RefreshListPartsView;
-
 void Sg_RefreshListParts(Sg *sg)
 {
     int new_var;
@@ -359,7 +354,7 @@ void Sg_RefreshListParts(Sg *sg)
     for (i = 0; i < 10; i++) {
         int v = -1;
         if (IntRing_Get(&sg->rings[2], &v, i)) {
-            new_var = ((RefreshListPartsView *)g_SgListParts)[i].a;
+            new_var = (int)g_SgListParts[i][0];
             Layout_SetPartNamed(&sg->layout, (const char *)new_var, v);
         }
     }
@@ -488,14 +483,9 @@ int Sg_IsUnlocked(int state, int id)
     return 0;
 }
 
-typedef struct Item {
-    char pad[0x30];
-    int flag;
-} Item;
-
-Item *Sg_GetUnlockedEntryLayout(Sg *state, int id)
+SgItem *Sg_GetUnlockedEntryLayout(Sg *state, int id)
 {
-    Item *item = (Item *)Sg_GetEntryLayout(state, id);
+    SgItem *item = (SgItem *)Sg_GetEntryLayout(state, id);
     if (!item) {
         return 0;
     }
@@ -510,7 +500,7 @@ Item *Sg_GetUnlockedEntryLayout(Sg *state, int id)
             return item;
         }
     }
-    int flag = item->flag;
+    int flag = item->f30;
     if (flag < 0 || Flag_Get(flag)) {
         return item;
     }

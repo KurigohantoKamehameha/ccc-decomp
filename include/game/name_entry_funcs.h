@@ -4,7 +4,6 @@
 #include "game/bool.h"
 #include "game/screen_state.h"
 
-typedef struct NameEntryView NameEntryView;
 typedef struct NameEntry NameEntry;
 typedef struct NameRequest NameRequest;
 typedef struct NameScreen NameScreen;
@@ -27,7 +26,7 @@ char *NameEntry_GetPressedKanji(NameEntry *menu);
 int NameEntry_GetScrollRows(NameEntry *entry);
 const char *NameEntry_GetTabPart(NameEntry *nameEntry, int i);
 char *NameEntry_GetTableChar(NameEntry *entry, int mode);
-NameEntryView *NameEntry_Init(NameEntryView *s);
+NameEntry *NameEntry_Init(NameEntry *s);
 int NameEntry_IsDone(void);
 void NameEntry_LoadAssets(NameEntry *entry);
 void NameEntry_MoveFamilyNameCursorLeft(NameEntry *entry);

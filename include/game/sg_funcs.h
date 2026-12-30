@@ -4,7 +4,7 @@
 #include "game/bool.h"
 #include "game/screen_state.h"
 
-typedef struct Item Item;
+typedef struct SgItem SgItem;
 typedef struct Layout Layout;
 typedef struct Osioki Osioki;
 typedef struct Sg Sg;
@@ -31,7 +31,7 @@ void *Sg_GetEntryText(int sg, int row, int column);
 int Sg_GetSelectedEntry(Sg *sg);
 int Sg_GetSelectedUnlockedIndex(Sg *sg);
 int Sg_GetServantImage(Sg *sg);
-Item *Sg_GetUnlockedEntryLayout(Sg *state, int id);
+SgItem *Sg_GetUnlockedEntryLayout(Sg *state, int id);
 int Sg_GetVoiceGroup(int unused, int kind);
 int Sg_IsAllUnlocked(Sg *sg);
 int Sg_IsDone(void);

@@ -257,23 +257,18 @@ void Title_CreateMobs(Title *title)
     Task_SetPriority((Task *)title, 2);
 }
 
-struct SaveMenu {
-    char pad0[0x48];
-    SaveDialogTask *slot;
-};
-
 void Title_UpdateLoadSave(Title *shop)
 {
     switch (shop->installState) {
     case 0:
         Mob_Play(shop->mob, -1, 0, 0);
-        SaveDialogTask_Request(((SaveMenu *)g_SystemDialog)->slot, 1);
+        SaveDialogTask_Request(g_SystemDialog->saveDialog, 1);
         shop->installState = 10;
         break;
     case 10:
-        if (SystemDialog_IsBusy((SystemDialog *)((SaveMenu *)g_SystemDialog)))
+        if (SystemDialog_IsBusy(g_SystemDialog))
             break;
-        if (!SaveDialog_GetResult((SaveDialog *)(char *)&((SaveMenu *)g_SystemDialog)->slot->dialog, 0)) {
+        if (!SaveDialog_GetResult(&g_SystemDialog->saveDialog->dialog, 0)) {
             Save_LoadFromDialog();
             shop->installState = 60;
             Title_StartFade(shop, 0, 0xFF, 0x1E);
@@ -557,7 +552,7 @@ void Title_CheckInstall(Title *title)
             Se_Play(SE_CONFIRM);
             InstallEntry_Dtor(&b, 2);
         } else if (Hit(11)) {
-            SaveDialogTask_Request((SaveDialogTask *)g_SystemDialog->saveDialog, 2);
+            SaveDialogTask_Request(g_SystemDialog->saveDialog, 2);
             Se_Play(SE_CONFIRM);
             self->installState = 80;
         }

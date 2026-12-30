@@ -47,7 +47,7 @@ void SystemDialog_Dtor(SystemDialog *systemDialog, int flag)
     if (systemDialog) {
         systemDialog->vtable = (void *)SystemDialog_vtable;
         g_SystemDialog = 0;
-        systemDialog->saveDialog = (void *)0;
+        systemDialog->saveDialog = 0;
         systemDialog->msgDialog = (void *)0;
         Task_Dtor((Task *)systemDialog, 0);
         if (flag & 1)
@@ -65,7 +65,7 @@ void SystemDialog_Draw(void)
 
 void SystemDialog_UpdateDialogs(SystemDialog *systemDialog)
 {
-    SaveDialogTask_UpdateDialog((SaveDialogTask *)systemDialog->saveDialog);
+    SaveDialogTask_UpdateDialog(systemDialog->saveDialog);
     MsgDialogTask_UpdateDialog((MsgDialogTask *)systemDialog->msgDialog);
 }
 
@@ -90,7 +90,7 @@ int SystemDialog_IsBusy(SystemDialog *systemDialog)
     Req req;
     int result = 0;
     int active;
-    if (((SaveDialogTask *)systemDialog->saveDialog)->dialog.active)
+    if (systemDialog->saveDialog->dialog.active)
         result = 1;
     Src *source = ((Src *)systemDialog->msgDialog);
     req.vt = MsgDialog_vtable;

@@ -4,7 +4,6 @@
 #include "game/bool.h"
 #include "game/screen_state.h"
 
-typedef struct Menu Menu;
 typedef struct EquipParam EquipParam;
 typedef struct ItemParam ItemParam;
 typedef struct Shop Shop;
@@ -17,7 +16,7 @@ typedef struct Vec2 Vec2;
 extern "C" {
 #endif
 void Shop_ApplyTransaction(ShopSlot *slot);
-void Shop_CallState(const void *f, Menu *o);
+void Shop_CallState(const void *f, Shop *shop);
 int Shop_CanBuyEquip(EquipParam *item, int count, int *remaining);
 int Shop_CanBuyItem(ItemParam *item, int count, int *remaining);
 unsigned char Shop_CanSellEquip(int *param_1);
@@ -66,7 +65,7 @@ void Shop_SetSoldOut(int arg0, int arg1);
 void Shop_SetupEquipList(Shop *s, int motion);
 void Shop_SetupItemList(Shop *s, int motion);
 void Shop_StaticInit(void);
-void Shop_Update(Menu *menu);
+void Shop_Update(Shop *menu);
 void Shop_UpdateCategoryMenu(Shop *shop);
 void Shop_UpdateCount(Shop *s, int have, int price, int x, int y);
 void Shop_UpdateEquipList(Shop *shop);

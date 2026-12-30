@@ -223,8 +223,8 @@ void StatusMenu_Draw(StatusMenu *menu)
         StatusMenu_DrawProfile(menu);
         StatusMenu_DrawServantProfile(menu);
         StatusMenu_DrawExtraProfile(menu);
-        StatusMenu_DrawPlayerPanel((StatusMenuPanel *)&menu->player);
-        StatusMenu_DrawServantPanel((Board *)&menu->servant);
+        StatusMenu_DrawPlayerPanel(&menu->player);
+        StatusMenu_DrawServantPanel(&menu->servant);
         StatusMenu_DrawExtraPanel(&menu->extra);
     }
 }
@@ -444,37 +444,17 @@ void StatusMenu_ReleaseGauges(StatusPlayerPanel *panel)
     Gauge_Release(((char *)&panel->hpGauge));
 }
 
-struct Widget {
-    char pad[0x44];
-    virtual ~Widget();
-    virtual void draw();
-};
-
-struct Part : Widget {
-    int f48;
-    int f4C;
-};
-
-struct StatusMenuPanel {
-    Part top[2];
-    Surface back;
-    Part mid[2];
-    Part low[2];
-    Gauge left;
-    Gauge right;
-};
-
-void StatusMenu_DrawPlayerPanel(StatusMenuPanel *panel)
+void StatusMenu_DrawPlayerPanel(StatusPlayerPanel *panel)
 {
     for (int i = 0; i < 2; i++)
-        panel->top[i].draw();
-    Surface_Draw(&panel->back);
+        panel->bars[i].Draw();
+    Surface_Draw(&panel->slash);
     for (int i = 0; i < 2; i++)
-        panel->mid[i].draw();
+        panel->equipIcons[i].Draw();
     for (int i = 0; i < 2; i++)
-        panel->low[i].draw();
-    Gauge_Draw(&panel->left);
-    Gauge_Draw(&panel->right);
+        panel->equippedMarks[i].Draw();
+    Gauge_Draw(&panel->hpGauge);
+    Gauge_Draw(&panel->mpGauge);
 }
 
 static inline void ShowSurface(Surface *surface, int layer)
@@ -526,30 +506,19 @@ void StatusMenu_ReleaseServantGauges(StatusServantPanel *panel)
     Gauge_Release(((char *)&panel->hpGauge));
 }
 
-struct Board {
-    Part a[5];
-    Part b[5];
-    Part c[5];
-    Part d[5];
-    Part e[2];
-    Surface back;
-    Gauge left;
-    Gauge right;
-};
-
-void StatusMenu_DrawServantPanel(Board *board)
+void StatusMenu_DrawServantPanel(StatusServantPanel *panel)
 {
     for (int i = 0; i < 5; i++) {
-        board->a[i].draw();
-        board->b[i].draw();
-        board->c[i].draw();
-        board->d[i].draw();
+        panel->frames[i].Draw();
+        panel->statIcons[i].Draw();
+        panel->ranks[i].Draw();
+        panel->bars[i].Draw();
     }
     for (int i = 0; i < 2; i++)
-        board->e[i].draw();
-    Surface_Draw(&board->back);
-    Gauge_Draw(&board->left);
-    Gauge_Draw(&board->right);
+        panel->slashes[i].Draw();
+    Surface_Draw(&panel->skillIcon);
+    Gauge_Draw(&panel->hpGauge);
+    Gauge_Draw(&panel->mpGauge);
 }
 
 void StatusMenu_SetupExtraSurfaces(Surface *surfaces)
@@ -567,29 +536,13 @@ void StatusMenu_ReleaseExtraPanel(int arg0)
 {
 }
 
-struct Base {
-    char p[0x44];
-    virtual ~Base();
-    virtual void Update();
-};
-
-struct It : Base {
-    int a, b;
-};
-
-struct DrawExtraPanelView {
-    It items[10];
-    Surface a, b, c;
-};
-
-void StatusMenu_DrawExtraPanel(void *oArg)
+void StatusMenu_DrawExtraPanel(StatusExtraPanel *panel)
 {
-    DrawExtraPanelView *menu = (DrawExtraPanelView *)oArg;
-    Surface_Draw(&menu->a);
-    Surface_Draw(&menu->b);
-    Surface_Draw(&menu->c);
+    Surface_Draw(&panel->icon);
+    Surface_Draw(&panel->surface370);
+    Surface_Draw(&panel->surface3C0);
     for (int i = 0; i < 10; i++)
-        menu->items[i].Update();
+        panel->rows[i].Draw();
 }
 
 void StatusMenu_UpdateMain(StatusMenu *menu)

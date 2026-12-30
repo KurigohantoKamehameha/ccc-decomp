@@ -62,7 +62,7 @@ typedef struct Shop {
     ScrollBar scrollBar;
     const char *cursorPart;
     int shopkeeper;
-    char padDC8[0x4];
+    int fDC8;
     int helpTab;
     int repeatDelay;
     unsigned char fDD4;

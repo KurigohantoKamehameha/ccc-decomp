@@ -4,8 +4,6 @@
 #include "game/bool.h"
 #include "game/screen_state.h"
 
-typedef struct Menu Menu;
-typedef struct MyRoomView MyRoomView;
 typedef struct MyRoom MyRoom;
 typedef struct MyRoomParam MyRoomParam;
 
@@ -27,9 +25,9 @@ void MyRoom_CommitParam(MyRoom *myRoom);
 int MyRoom_CountCostumes(int mode);
 int MyRoom_CountExtraItems(int mode);
 int MyRoom_CountOwnedCostumes(int mode);
-Menu *MyRoom_Ctor(MyRoom *myRoom);
+MyRoom *MyRoom_Ctor(MyRoom *myRoom);
 void MyRoom_Detach(void);
-void MyRoom_Draw(MyRoomView *o);
+void MyRoom_Draw(MyRoom *o);
 void MyRoom_DrawPage0(MyRoom *myRoom);
 void MyRoom_DrawPage1(MyRoom *myRoom);
 void MyRoom_DrawPage10(MyRoom *myRoom);
@@ -67,7 +65,7 @@ void MyRoom_OpenPage5(MyRoom *myRoom);
 void MyRoom_PlayMotion(MyRoom *myRoom, int id, bool rev, bool loop);
 void MyRoom_ReturnToPage4(MyRoom *myRoom);
 void MyRoom_ReturnToPage4Alt(MyRoom *myRoom);
-void MyRoom_SetIconVisible(MyRoom *myRoom, unsigned char x);
+void MyRoom_SetIconVisible(MyRoom *myRoom, bool x);
 void MyRoom_SetParam(void *o, const MyRoomParam *myRoomParam);
 void MyRoom_SetPhase(MyRoom *myRoom, int x);
 void MyRoom_SetViewerActive(MyRoom *myRoom, unsigned char on);

@@ -1262,31 +1262,20 @@ void Osioki_SetPhase(ScreenState *screenState, int x)
     screenState->phase = x;
 }
 
-struct Msg {
-    int a;
-    int b;
-    unsigned char c;
-};
-
-inline bool operator==(const Msg &x, const Msg &y)
+inline bool operator==(const OsiokiParams &x, const OsiokiParams &y)
 {
-    return x.a == y.a && x.b == y.b && x.c == y.c;
+    return x.cursor == y.cursor && x.cursorState == y.cursorState && x.ready == y.ready;
 }
 
-struct S {
-    char pad[0x14];
-    Msg m;
-};
-
-inline bool operator!=(const Msg &x, const Msg &y)
+inline bool operator!=(const OsiokiParams &x, const OsiokiParams &y)
 {
     return !(x == y);
 }
 
 void Osioki_SetParam(void *state, const OsiokiParams *params)
 {
-    if (*((const Msg *)params) != ((S *)state)->m)
-        ((S *)state)->m = *((const Msg *)params);
+    if (*params != ((StateOf<OsiokiParams> *)state)->params)
+        ((StateOf<OsiokiParams> *)state)->params = *params;
 }
 
 bool Osioki_StateRefEquals(const ScreenState *state, const ScreenStateFunc *method)

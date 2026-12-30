@@ -6,7 +6,7 @@
 typedef struct SystemDialog {
     char pad0[0x44];
     void *vtable;
-    void *saveDialog;
+    struct SaveDialogTask *saveDialog;
     void *msgDialog;
 } SystemDialog;
 

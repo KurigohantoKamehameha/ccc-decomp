@@ -4,9 +4,8 @@
 #include "game/bool.h"
 #include "game/screen_state.h"
 
-typedef struct Board Board;
+typedef struct StatusExtraPanel StatusExtraPanel;
 typedef struct StatusMenu StatusMenu;
-typedef struct StatusMenuPanel StatusMenuPanel;
 typedef struct StatusPlayerPanel StatusPlayerPanel;
 typedef struct StatusServantPanel StatusServantPanel;
 typedef struct Surface Surface;
@@ -18,11 +17,11 @@ void StatusMenu_CallState(const void *f, StatusMenu *statusMenu);
 void StatusMenu_Close(void);
 char *StatusMenu_Ctor(char *s);
 void StatusMenu_Draw(StatusMenu *menu);
-void StatusMenu_DrawExtraPanel(void *oArg);
+void StatusMenu_DrawExtraPanel(StatusExtraPanel *panel);
 void StatusMenu_DrawExtraProfile(StatusMenu *statusMenu);
-void StatusMenu_DrawPlayerPanel(StatusMenuPanel *panel);
+void StatusMenu_DrawPlayerPanel(StatusPlayerPanel *panel);
 void StatusMenu_DrawProfile(StatusMenu *statusMenu);
-void StatusMenu_DrawServantPanel(Board *board);
+void StatusMenu_DrawServantPanel(StatusServantPanel *panel);
 void StatusMenu_DrawServantProfile(void *menu);
 void StatusMenu_Dtor(int param_1, unsigned int param_2);
 void StatusMenu_Finish(StatusMenu *menu);

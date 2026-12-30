@@ -69,36 +69,23 @@ int PoemTask_Ctor(PoemTask *poemTask)
     return (int)poemTask;
 }
 
-typedef struct Iface {
-    void *vt;
-} Iface;
-
-inline void Iface_Dtor(Iface *iface)
+inline void DestroyLightSource(PoemLightSource *lightSource)
 {
-    if (iface)
-        iface->vt = D_08A2D498;
+    if (lightSource)
+        lightSource->vtable = D_08A2D498;
 }
-
-typedef struct T {
-    char p0[0x44];
-    void *vt;
-    Iface i;
-    int pad4C;
-    Layout m50;
-    char mB0[4];
-} T;
 
 void PoemTask_Dtor(void *s, unsigned int flags)
 {
-    if ((T *)s) {
-        ((T *)s)->vt = PoemTask_vtable;
-        ((T *)s)->i.vt = PoemTask_ifaceVtable;
-        PoemTaskState_Dtor(((T *)s)->mB0, 2);
-        Layout_Delete((Layout *)(int)(&((T *)s)->m50), 2);
-        Iface_Dtor(&((T *)s)->i);
-        Task_Dtor((Task *)((T *)s), 0);
+    if ((PoemTask *)s) {
+        ((PoemTask *)s)->vtable = PoemTask_vtable;
+        ((PoemTask *)s)->lightSource.vtable = PoemTask_ifaceVtable;
+        PoemTaskState_Dtor(((PoemTask *)s)->state, 2);
+        Layout_Delete((Layout *)(int)(&((PoemTask *)s)->layout), 2);
+        DestroyLightSource(&((PoemTask *)s)->lightSource);
+        Task_Dtor((Task *)((PoemTask *)s), 0);
         if (flags & 1)
-            Mem_Free((T *)s);
+            Mem_Free((PoemTask *)s);
     }
 }
 

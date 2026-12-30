@@ -71,7 +71,7 @@ int NameEntry_Open(void)
         NameEntry *entry = 0;
         NameEntry *memory = (NameEntry *)Mem_New(sizeof(NameEntry));
         if (memory) {
-            NameEntry_Init((NameEntryView *)memory);
+            NameEntry_Init((NameEntry *)memory);
             entry = memory;
         }
         g_NameEntry = entry;
@@ -439,35 +439,22 @@ void NameEntry_DrawNick(NameEntry *menu)
     }
 }
 
-struct DrawGenderLabel {
-    int count;
-    char pad[0x18];
-    char text[1];
-};
-
-struct Menu {
-    char pad[0x60];
-    Layout layout;
-    char pad2[0x1E4];
-    void *strings;
-    char pad3[0x2BC - 0x2A8];
-    DrawGenderLabel label;
-
-    const char *text(int id) { return StringList_Find(strings, id); }
-};
+inline const char *GetText(NameEntry *entry, int id)
+{
+    return StringList_Find(entry->strings, id);
+}
 
 void NameEntry_DrawGender(NameEntry *menu)
 {
-    LayoutColor color = Layout_GetPartColorNamed(&((Menu *)menu)->layout, g_NameEntryFont01Part);
+    LayoutColor color = Layout_GetPartColorNamed(&menu->layout, g_NameEntryFont01Part);
     Pos2W pos(0.0f, 0.0f);
-    Layout_GetPartPos(
-        &((Menu *)menu)->layout, Layout_FindPart(&((Menu *)menu)->layout, g_NameEntryFont01Part), (Vec2 *)&pos);
+    Layout_GetPartPos(&menu->layout, Layout_FindPart(&menu->layout, g_NameEntryFont01Part), (Vec2 *)&pos);
     pos.y += g_LayoutTextOffsetY;
     Pos2W size(19.0f, 19.0f);
-    DrawGenderLabel *label = &((Menu *)menu)->label;
-    const char *text = ((Menu *)menu)->text(label->count == 0 ? -10 : -11);
+    NameEntryParams *params = &menu->params;
+    const char *text = GetText(menu, params->index == 0 ? -10 : -11);
     if (text) {
-        Layout_DrawText(&((Menu *)menu)->layout, (const Vec2 *)&pos, (const Vec2 *)&size, text, color.word, 0, 3);
+        Layout_DrawText(&menu->layout, (const Vec2 *)&pos, (const Vec2 *)&size, text, color.word, 0, 3);
     }
 }
 
@@ -957,7 +944,7 @@ void NameEntry_SetDefaultNames(NameScreen *screen)
     }
 }
 
-inline void Set(Vec2 *self, float a, float b)
+inline void Set(Vec2A *self, float a, float b)
 {
     self->x = a;
     self->y = b;
@@ -969,28 +956,6 @@ struct P2 {
 
 struct Ent {
     int a, b, id;
-};
-
-struct NameEntryView {
-    char p[0x44];
-    void *vt;
-    int files[6];
-    char lay[0x60];
-    char dialog[0x130];
-    char scrollBar[0x90];
-    char text[0xC];
-    char kanjiTable[0xC];
-    int kanjiRow, kanjiScroll, kanjiKey, strings;
-    char seq[0x14];
-    NameRequest req;
-    int pad2E8[2];
-    Vec2 cursorOffset;
-    int f2F8[2];
-    Vec2 f300;
-    int f308[2];
-    P2 cursor, prevCursor, savedCursor;
-    int familyCursor, givenCursor, nickCursor, error, f338, tableMode;
-    unsigned char edited, tableOpen, scrollLocked;
 };
 
 extern "C" {
@@ -1015,21 +980,21 @@ enum {
     OK
 };
 
-NameEntryView *NameEntry_Init(NameEntryView *nameEntry)
+NameEntry *NameEntry_Init(NameEntry *nameEntry)
 {
     Task_Ctor((Task *)nameEntry, 0);
-    nameEntry->vt = NameEntry_vtable;
-    NameEntryRes_Ctor(nameEntry->files);
-    Layout_Init((Layout *)nameEntry->lay);
-    PopupDialog_Ctor((PopupDialog *)nameEntry->dialog);
-    ScrollBar_Ctor((ScrollBar *)nameEntry->scrollBar);
-    FileBuf_Ctor((FileRef *)nameEntry->text);
+    nameEntry->vtable = NameEntry_vtable;
+    NameEntryRes_Ctor(&nameEntry->files);
+    Layout_Init((Layout *)&nameEntry->layout);
+    PopupDialog_Ctor((PopupDialog *)&nameEntry->dialog);
+    ScrollBar_Ctor((ScrollBar *)&nameEntry->scrollBar);
+    FileBuf_Ctor((FileRef *)&nameEntry->text);
     CharTable_Ctor(nameEntry->kanjiTable);
     nameEntry->kanjiRow = -1;
     nameEntry->kanjiScroll = 0;
     nameEntry->kanjiKey = 0;
     nameEntry->strings = 0;
-    NameEntryState_Ctor((StateOf<NameEntryParams> *)nameEntry->seq);
+    NameEntryState_Ctor((StateOf<NameEntryParams> *)&nameEntry->state);
     Set(&nameEntry->cursorOffset, 0.0f, 0.0f);
     Set(&nameEntry->f300, 0.0f, 0.0f);
     P2 z0, z1, z2;
@@ -1037,26 +1002,26 @@ NameEntryView *NameEntry_Init(NameEntryView *nameEntry)
     {
         int a = 0;
         int b = 0;
-        nameEntry->cursor.x = a;
-        nameEntry->cursor.y = b;
+        nameEntry->column = a;
+        nameEntry->tab = b;
     }
     {
         int a = 0;
         int b = 0;
-        nameEntry->prevCursor.x = a;
-        nameEntry->prevCursor.y = b;
+        nameEntry->prevColumn = a;
+        nameEntry->prevTab = b;
     }
     {
         int a = 0;
         int b = 0;
-        nameEntry->savedCursor.x = a;
-        nameEntry->savedCursor.y = b;
+        nameEntry->savedColumn = a;
+        nameEntry->savedTab = b;
     }
     nameEntry->familyCursor = 0;
     nameEntry->givenCursor = 0;
     nameEntry->nickCursor = 0;
     nameEntry->error = 0;
-    nameEntry->f338 = 0;
+    nameEntry->lastColumn = 0;
     nameEntry->tableMode = 0;
     nameEntry->edited = 0;
     nameEntry->tableOpen = 0;
@@ -1064,14 +1029,14 @@ NameEntryView *NameEntry_Init(NameEntryView *nameEntry)
     NameEntry_LoadAssets((NameEntry *)nameEntry);
     Task_AddChild(g_RootTask, (Task *)nameEntry);
     Task_SetPriority((Task *)nameEntry, 7);
-    Layout_Setup((Layout *)nameEntry->lay, 0x401, 0x401, 0x12D, 1, 1);
-    Layout_SetPartFlagsNamed((Layout *)nameEntry->lay, s_select_base_add, g_PartPulse);
-    Layout_SetPartPulseStepNamed((Layout *)nameEntry->lay, s_select_base_add, 0x20);
-    nameEntry->strings = nameEntry->files[0];
-    FileRef_Set((PopupDialog *)nameEntry->text, nameEntry->files[1], nameEntry->files[2]);
+    Layout_Setup((Layout *)&nameEntry->layout, 0x401, 0x401, 0x12D, 1, 1);
+    Layout_SetPartFlagsNamed((Layout *)&nameEntry->layout, s_select_base_add, g_PartPulse);
+    Layout_SetPartPulseStepNamed((Layout *)&nameEntry->layout, s_select_base_add, 0x20);
+    nameEntry->strings = (void *)nameEntry->files;
+    FileRef_Set((PopupDialog *)&nameEntry->text, (int)nameEntry->kanji.data, nameEntry->kanji.size);
     CharTable_Init((CharTable *)nameEntry->kanjiTable, 70);
     for (unsigned int i = 0; i < 70; i++) {
-        char *text = (char *)Chunk_Find(nameEntry->text, g_NameEntryTable[i].id);
+        char *text = (char *)Chunk_Find(&nameEntry->text, g_NameEntryTable[i].id);
         if (text) {
             int len = strlen(text);
             if (len >= 3) {
@@ -1097,25 +1062,25 @@ NameEntryView *NameEntry_Init(NameEntryView *nameEntry)
     }
     NameRequest r;
     int i;
-    r.index = nameEntry->req.index;
+    r.index = nameEntry->params.index;
     for (i = 0; i < 12; ++i)
-        r.last[i] = nameEntry->req.last[i];
+        r.last[i] = nameEntry->params.givenName[i];
     for (i = 0; i < 12; ++i)
-        r.first[i] = nameEntry->req.first[i];
+        r.first[i] = nameEntry->params.familyName[i];
     for (i = 0; i < 12; ++i)
-        r.nick[i] = nameEntry->req.nick[i];
-    r.x = nameEntry->req.x;
-    r.y = nameEntry->req.y;
+        r.nick[i] = nameEntry->params.nickName[i];
+    r.x = nameEntry->params.started;
+    r.y = nameEntry->params.finished;
     for (i = 0; i < 4; i++) {
         memcpy(&r.first[i * 2], g_NameEntryBlankChar, 2);
         memcpy(&r.last[i * 2], g_NameEntryBlankChar, 2);
         memcpy(&r.nick[i * 2], g_NameEntryBlankChar, 2);
     }
-    NameEntry_SetParam((ScreenState *)nameEntry->seq, &r);
-    ScrollBar_SetupEx((ScrollBar *)nameEntry->scrollBar, 101.0f, 0.0f, 0xFFB2E463, 0.0f, 0xFF323800, 0, 8);
-    ScrollBar_SetPos((ScrollBar *)nameEntry->scrollBar, g_NameEntryScrollBarPos);
-    ScrollBar_SetAdditive((ScrollBar *)nameEntry->scrollBar);
-    NameEntry_SetState((ScreenState *)nameEntry->seq, NameEntry_UpdateOpen_method, 0);
+    NameEntry_SetParam((ScreenState *)&nameEntry->state, &r);
+    ScrollBar_SetupEx((ScrollBar *)&nameEntry->scrollBar, 101.0f, 0.0f, 0xFFB2E463, 0.0f, 0xFF323800, 0, 8);
+    ScrollBar_SetPos((ScrollBar *)&nameEntry->scrollBar, g_NameEntryScrollBarPos);
+    ScrollBar_SetAdditive((ScrollBar *)&nameEntry->scrollBar);
+    NameEntry_SetState((ScreenState *)&nameEntry->state, NameEntry_UpdateOpen_method, 0);
     return nameEntry;
 }
 

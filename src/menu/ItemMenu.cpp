@@ -274,32 +274,6 @@ inline void Dark(Surface *self)
     self->color = (((c >> 16) & 0xFF) << 16) | (((c >> 8) & 0xFF) << 8) | (c & 0xFF);
 }
 
-struct Row {
-    Surface a, b, c, d;
-};
-
-struct Pair {
-    Surface a, b;
-};
-
-struct Data {
-    int a, b, c, d, e, f;
-    unsigned char g;
-};
-
-struct UpdateOpenView {
-    char p[0x50];
-    char l50[0x60];
-    Row row[6];
-    Pair pair[2];
-    char indicator[0x80];
-    char scrollBar[0x9C];
-    char state[0x10];
-    int phase;
-    Data d;
-    int tab;
-};
-
 inline void I13(Surface *surface, int id)
 {
     Surface_SetResource(surface, id);
@@ -348,58 +322,53 @@ inline void Fl(Surface *surface, int k)
     surface->flags |= k;
 }
 
-inline int Count(UpdateOpenView *menu)
+inline int Count(ItemMenu *menu)
 {
     return menu->tab == 0 ? ItemMenu_CountItems((ItemMenu *)menu) : ItemMenu_CountEquips((ItemMenu *)menu);
 }
 
 void ItemMenu_UpdateOpen(void *sArg)
 {
-    UpdateOpenView *menu = (UpdateOpenView *)sArg;
-    switch (menu->phase) {
+    ItemMenu *menu = (ItemMenu *)sArg;
+    switch (menu->state.phase) {
     case 0: {
-        Data *data = &menu->d;
-        if (data->g == 1)
-            ItemMenu_SetPhase((ScreenState *)menu->state, 1);
+        ItemMenuParams *data = &menu->params;
+        if (data->started == 1)
+            ItemMenu_SetPhase((ScreenState *)&menu->state, 1);
         break;
     }
     case 1: {
-        Layout_Setup((Layout *)menu->l50, 0x406, 0x406, 0x135, true, true);
+        Layout_Setup((Layout *)&menu->layout, 0x406, 0x406, 0x135, true, true);
         for (unsigned int i = 0; i < 7; i++)
-            Layout_SetPartNamed((Layout *)menu->l50, g_ItemMenuParts[i].name, g_ItemMenuParts[i].id);
+            Layout_SetPartNamed((Layout *)&menu->layout, g_ItemMenuParts[i].name, g_ItemMenuParts[i].id);
         for (unsigned int i = 0; i < 4; i++)
-            Layout_ShowPartNamed((Layout *)menu->l50, g_ItemMenuOpenParts[i], false);
-        Layout_PlayMotion((Layout *)menu->l50, 0, 0, 0);
+            Layout_ShowPartNamed((Layout *)&menu->layout, g_ItemMenuOpenParts[i], false);
+        Layout_PlayMotion((Layout *)&menu->layout, 0, 0, 0);
         for (int i = 0; i < 6; i++) {
-            K2(&menu->row[i].a, 0x1350015, 13);
-            Fl(&menu->row[i].a, g_SurfaceAdditive);
-            I13(&menu->row[i].b, 0x1340005);
-            I13(&menu->row[i].c, 0x1340004);
-            Kl(&menu->row[i].d, 0x1340044);
+            K2(&menu->rows[i].icon, 0x1350015, 13);
+            Fl(&menu->rows[i].icon, g_SurfaceAdditive);
+            I13(&menu->rows[i].icon2, 0x1340005);
+            I13(&menu->rows[i].equippedMark, 0x1340004);
+            Kl(&menu->rows[i].surfaceF0, 0x1340044);
         }
         for (int i = 0; i < 2; i++) {
-            I14(&menu->pair[i].a, 0x1340000);
-            I14(&menu->pair[i].b, 0x134000E);
+            I14(&menu->icons[i].surface0, 0x1340000);
+            I14(&menu->icons[i].surface50, 0x134000E);
         }
-        MenuIndicator_Init((Layout *)menu->indicator);
-        Layout_SetPriority((Layout *)menu->indicator, 14);
+        MenuIndicator_Init((Layout *)&menu->indicator);
+        Layout_SetPriority((Layout *)&menu->indicator, 14);
         int n = Count(menu);
         float h = (float)n;
-        ScrollBar_SetupEx((ScrollBar *)menu->scrollBar, 126.0f, h * 21.0f, 0xFFBA8914, h, 0xFF293E00, 1, 14);
-        ScrollBar_SetAdditive((ScrollBar *)menu->scrollBar);
-        ItemMenu_SetPhase((ScreenState *)menu->state, 2);
+        ScrollBar_SetupEx((ScrollBar *)&menu->scrollBar, 126.0f, h * 21.0f, 0xFFBA8914, h, 0xFF293E00, 1, 14);
+        ScrollBar_SetAdditive((ScrollBar *)&menu->scrollBar);
+        ItemMenu_SetPhase((ScreenState *)&menu->state, 2);
         break;
     }
     case 2:
-        if (Layout_IsMotionStop((Layout *)menu->l50) == 1)
-            ItemMenu_SetState((ScreenState *)menu->state, ItemMenu_UpdateMain_method, false);
+        if (Layout_IsMotionStop((Layout *)&menu->layout) == 1)
+            ItemMenu_SetState((ScreenState *)&menu->state, ItemMenu_UpdateMain_method, false);
         break;
     }
-}
-
-inline int Count(ItemMenu *itemMenu)
-{
-    return itemMenu->tab == 0 ? ItemMenu_CountItems(itemMenu) : ItemMenu_CountEquips(itemMenu);
 }
 
 inline int Min(int a, int b)
