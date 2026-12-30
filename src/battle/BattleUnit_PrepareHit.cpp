@@ -119,10 +119,10 @@ void BattleUnit_PrepareHit(BattleUnit *unit, int unused, bool flag, int slot, in
     info.reduction = flag != 0;
     if (AnyAt((foe->effects), 0x18))
         info.crit = true;
-    info.critMod = BattleUnit_GetCritMod((Actor *)unit);
+    info.critMod = BattleUnit_GetCritMod(unit);
     info.attackMod = BattleUnit_GetAttackMod(unit, slot);
     info.defenseMod = BattleUnit_GetDefenseMod(foe);
-    info.damageCut = BattleUnit_GetDamageCut((Actor *)foe);
+    info.damageCut = BattleUnit_GetDamageCut(foe);
     if (unit->GetKind() == 0x6F) {
         int m = Chara_GetMaxHp(unit->actor);
         int lost = m - Chara_GetHp(unit->actor);

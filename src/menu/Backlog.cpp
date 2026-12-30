@@ -1,3 +1,4 @@
+#include "game/text_funcs.h"
 #include "game/pad.h"
 #include "game/field_scene.h"
 #include "game/backlog.h"
@@ -28,10 +29,6 @@
 #include "game/text_buf_funcs.h"
 
 extern "C" {
-int Text_Parse(const char *, int, int, int, int, int *, int *, int, int, int *, int);
-void Text_Expand(const char *, char *, int);
-void Text_DrawFormatted(float, float, float, float, int, int, int, int, int, int, const char *, int, unsigned int, int,
-    int, int, int, int, int);
 }
 
 struct T;
@@ -125,17 +122,15 @@ Backlog *Backlog_Ctor(Backlog *backlog)
     return backlog;
 }
 
-int Mob_Delete();
-
 void Backlog_Dtor(int param_1, unsigned int param_2)
 
 {
     if (param_1 != 0) {
         *(unsigned char **)(param_1 + 0x44) = (unsigned char *)&Backlog_vtable;
         *(unsigned char *)(param_1 + 0x34) = 1;
-        if (*(int *)(param_1 + 0x48) != 0) {
-            Mob_Delete();
-        }
+        Mob *mob = *(Mob **)(param_1 + 0x48);
+        if (mob)
+            Mob_Delete(mob);
         ScrollBar_Dtor((ScrollBar *)(param_1 + 0x50), 2);
         Task_Dtor((Task *)param_1, 0);
         if ((param_2 & 1) != 0) {
@@ -367,7 +362,7 @@ void Backlog_Draw(Backlog *backlog)
             rect.y = (int)(item->mtx[13] - 8.0f);
             rect.w = 480;
             rect.h = 243;
-            GfxCmd_PushScissor(&rect, layer, pri, 0.0f, 0.0f);
+            GfxCmd_PushScissor(0.0f, 0.0f, &rect, layer, pri);
             y = item->mtx[13] + backlog->scrollOffset;
             x = item->mtx[12] - 30.0f;
             y += backlog->scroll;
@@ -414,7 +409,7 @@ void Backlog_Draw(Backlog *backlog)
             rect.y = 0;
             rect.w = 480;
             rect.h = 272;
-            GfxCmd_PushScissor(&rect, layer, pri, 0.0f, 0.0f);
+            GfxCmd_PushScissor(0.0f, 0.0f, &rect, layer, pri);
             ScrollBar_SetLayer(((ScrollBar *)&backlog->bar), layer);
             ScrollBar_SetPriority(((ScrollBar *)&backlog->bar), pri);
         }

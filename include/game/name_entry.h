@@ -1,6 +1,7 @@
 #ifndef GAME_NAME_ENTRY_H
 #define GAME_NAME_ENTRY_H
 
+#include "game/bool.h"
 #include "game/asset_buffer.h"
 #include "game/layout.h"
 #include "game/state_prop.h"
@@ -55,7 +56,7 @@ typedef struct NameEntry {
     int lastColumn;
     int tableMode;
     unsigned char edited;
-    unsigned char tableOpen;
+    bool tableOpen;
     unsigned char scrollLocked;
     char pad343[0xD];
 } NameEntry;

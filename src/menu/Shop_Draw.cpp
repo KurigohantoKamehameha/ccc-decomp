@@ -1,3 +1,4 @@
+#include "game/layout_funcs.h"
 #include "game/vec.h"
 #include "game/layout.h"
 #include "game/vec_copy.h"
@@ -19,18 +20,6 @@ struct SurfB {
 
 struct Surf : SurfB {
     char q[8];
-};
-
-struct Color {
-    int V() const { return *(const int *)this; }
-
-    unsigned char r, g, b, a;
-
-    Color() {}
-
-    Color(int x) { *(int *)this = x; }
-
-    Color(const Color &o) { *(int *)this = *(const int *)&o; }
 };
 
 struct Sub {
@@ -58,13 +47,6 @@ extern "C" {
 extern const char *g_ShopMpNoPart;
 extern char g_ShopNumberText[0x40];
 extern const char s_fmt_02d_3[1];
-bool Layout_ShowPart(void *, int, bool);
-void Layout_GetPartPos(void *, int, Vec2A *);
-int Layout_GetPartColorNamed(void *, const char *);
-void Layout_DrawText(void *, Vec2A *, Size2 *, char *, int, int, int);
-void Layout_Draw(void *);
-
-extern "C" int Layout_FindPart(Layout *layout, const char *name);
 
 void Shop_Draw(void *shopArg)
 {
@@ -98,16 +80,15 @@ void Shop_Draw(void *shopArg)
                 pos.x = 0.0f;
                 pos.y = 0.0f;
                 Vec2A *pp = &pos;
-                Layout_GetPartPos(layout, Layout_FindPart(layout, g_ShopMpNoPart), pp);
+                Layout_GetPartPos(layout, Layout_FindPart(layout, g_ShopMpNoPart), (Vec2 *)pp);
                 pos.x -= (*(Size2 *)&g_LayoutTextScale).w * 0.5f;
                 pos.y += (*(Size2 *)&g_LayoutTextScale).h * 0.75f;
-                Color c;
-                Color t(Layout_GetPartColorNamed(layout, g_ShopMpNoPart));
-                c = t;
-                int v = t.V();
+                LayoutColor c = Layout_GetPartColorNamed(layout, g_ShopMpNoPart);
+                int v = c.word;
                 memset(g_ShopNumberText, 0, 0x40);
                 sprintf(g_ShopNumberText, s_fmt_02d_3, name);
-                Layout_DrawText(layout, &pos, ((Size2 *)&g_LayoutTextScale), g_ShopNumberText, v, 16, 3);
+                Layout_DrawText(
+                    layout, (const Vec2 *)&pos, (const Vec2 *)&g_LayoutTextScale, g_ShopNumberText, v, 16, 3);
             }
         }
     }
@@ -121,7 +102,7 @@ void Shop_Draw(void *shopArg)
     Shop_DrawEquipList((Shop *)shop);
     Shop_DrawConfirm((Shop *)shop);
     FadeRect_Draw((FadeRect *)shop->fade);
-    Layout_Draw(shop->layout);
+    Layout_Draw((Layout *)shop->layout);
     Layout_Draw(layout);
     PopupDialog_Draw((PopupDialog *)shop->dialog);
     ScrollBar_Draw((ScrollBar *)shop->scrollBar);

@@ -1,3 +1,5 @@
+#include "game/hit_effect_params.h"
+#include "game/battle_unit_funcs.h"
 #include "game/battle_unit.h"
 #include "game/battle.h"
 #include "game/vec_copy.h"
@@ -7,32 +9,7 @@
 #include "game/chara_funcs.h"
 #include "game/sound_globals.h"
 
-struct Hit {
-    int frame, source, sound, bone, effect, addsEffect, action;
-    Pos3W v;
-    unsigned char applies, mode;
-
-    Hit()
-    {
-        action = -1;
-        addsEffect = -1;
-        effect = -1;
-        bone = -1;
-        frame = -1;
-        source = 0;
-        v = Pos3W(0.0f, 0.0f, 0.0f);
-        applies = 1;
-        mode = 0;
-        sound = 100;
-    }
-};
-
 extern "C" {
-struct Hud;
-
-int BattleUnit_IsActionDone(BattleUnit *);
-void BattleUnit_StartAction(BattleUnit *, int);
-void BattleUnit_StartHitEffect(BattleUnit *, Hit);
 
 inline BattleUnit *At(BattleUnit **u, int i)
 {
@@ -57,14 +34,17 @@ int Battle_UpdateRevive(Battle *battle)
                     if (BattleUnit_IsActionDone(unit)) {
                         BattleUnit_StartAction(unit, 7);
                         int dmg = (int)((float)(Chara_GetMaxHp(unit->actor) * battle->reviveHpPercent[i]) / 100.0f);
-                        BattleHud_ShowRecovery((BattleHud *)((Hud *)g_Battle->hud), unit->side, dmg, -1, 12, 0, 0, 0);
+                        BattleHud_ShowRecovery(g_Battle->hud, unit->side, dmg, -1, 12, 0, 0, 0);
                         Chara_SetHp(unit->actor, dmg);
-                        Hit hit;
+                        HitEffectParams hit;
+                        hit.sound = 100;
                         int act = 0;
                         if (unit->kind == 0x16)
                             act = 4;
+
                         hit.bone = act;
                         hit.effect = 0x103401E;
+
                         BattleUnit_StartHitEffect(unit, hit);
                     }
                 } else if (unit->state != 7)

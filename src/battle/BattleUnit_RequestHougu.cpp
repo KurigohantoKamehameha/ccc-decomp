@@ -1,3 +1,4 @@
+#include "game/chara_funcs.h"
 #include "game/battle_unit.h"
 #include "game/actor_funcs.h"
 #include "game/battle_unit_funcs.h"
@@ -10,7 +11,6 @@
 
 extern "C" {
 extern const char s_pack_btl_s_1d_hougu[1], s_pack_btl_s_hougu[1];
-int Chara_GetSlot(int);
 
 inline void PlayVoice(int id, int ch, unsigned char z, int x, int y)
 {
@@ -19,7 +19,7 @@ inline void PlayVoice(int id, int ch, unsigned char z, int x, int y)
 
 inline int Slot(BattleUnit *unit)
 {
-    return Chara_GetSlot(*(int *)((char *)unit + 0x18));
+    return (int)Chara_GetSlot(*(int *)((char *)unit + 0x18));
 }
 
 void BattleUnit_RequestHougu(BattleUnit *unit)

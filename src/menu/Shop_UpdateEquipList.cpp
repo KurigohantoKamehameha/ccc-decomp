@@ -1,3 +1,4 @@
+#include "game/menu_input_funcs.h"
 #include "game/item_param.h"
 #include "game/screen_state.h"
 #include "game/byte_flag.h"
@@ -23,12 +24,6 @@ extern "C" {
 extern const char *g_ShopShar32x3203Part, *g_ShopSharCsr01Part, *g_ShopEquipListShar32x3200Part,
     *g_ShopEquipListShar32x3200Part2;
 extern const ScreenStateFunc Shop_UpdateCategoryMenu_method;
-int MenuInput_IsUpDownPressed(void);
-bool MenuInput_IsCirclePressed(int);
-int MenuInput_IsCrossPressed(unsigned char);
-int MenuInput_IsSquarePressed(unsigned char);
-int MenuInput_ScrollList(int *, int *, int, int);
-void PopupDialog_SetSelection(void *, int);
 }
 
 inline void Off(Surface *surface)

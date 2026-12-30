@@ -1,3 +1,6 @@
+#include "game/chara_id_funcs.h"
+#include "game/battle_event_funcs.h"
+#include "game/screen_fx_funcs.h"
 #include "game/bg_field.h"
 #include "game/atrac.h"
 #include "game/actor_funcs.h"
@@ -37,10 +40,7 @@ using namespace vec_ops;
 
 extern "C" {
 extern char *g_BattleVoiceBases[1];
-void ScreenFx_SetFilterOn(bool);
-void BattleEvent_UpdateDisplay(BattleUnit *, int);
 extern int g_BattleStartVoices[1][2];
-int CharaId_IsSilentServant(int);
 }
 
 void Battle_DrawPhase4(Battle *battle)
@@ -609,10 +609,10 @@ void Battle_Draw(Battle *battle)
         for (; i < 4; i++) {
             bool iValue = At(battle->units, i) != 0;
             if ((iValue) && (!(0x2000 & battle->flags) || i == 0)) {
-                int on = 1;
+                bool on = true;
                 int c = BattleEffect_GetFieldSlot();
                 if ((*battle->units) && (*battle->units)->kind == CHARA_ARCHER && c == 1)
-                    on = 0;
+                    on = false;
                 BattleEvent_UpdateDisplay(At(battle->units, i), on);
             }
         }

@@ -42,7 +42,7 @@ void BattleHud_DrawUnitPanels(BattleHud *hud);
 void BattleHud_DrawVs(BattleHud *hud);
 void BattleHud_EndLevelUp(BattleHud *hud);
 void BattleHud_FillRect(unsigned int color, int texture, int mode, int priority, float x, float y, float width, float height);
-unsigned int BattleHud_GetCmdColor(void *context, int index, int alpha);
+LayoutColor BattleHud_GetCmdColor(BattleHud *hud, int index, int alpha);
 int BattleHud_GetDialogResult(BattleHud *battleHudView);
 int BattleHud_GetHelpKind(void);
 void BattleHud_GetHouguImages(int index, int unused, int kind, int action, int *first, int *second, int *third, const char **label);

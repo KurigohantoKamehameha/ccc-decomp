@@ -71,7 +71,7 @@ void Text_DrawFormattedVec(const Vec2 *origin, const Vec2 *scale, const Vec2 *cl
     int x = (int)clip->x;
     int y = (int)clip->y;
     Text_DrawFormatted(
-        left, top, x, y, 0, 0, 0, align, format, limit, color, width, height, 0, 0x200000, font, style, 0, 0);
+        left, top, width, height, x, y, 0, 0, 0, align, format, limit, color, 0, 0x200000, font, style, 0, 0);
 }
 
 #define false 0
@@ -977,8 +977,8 @@ int Text_Parse(const char *src, int w, int h, int wrap, int maxLine, int *width,
     return count;
 }
 
-int Text_DrawFormatted(float x, float y, int w, int h, int speed, int adv, int time, int f24, const char *str,
-    int align, int color, float sx, float sy, int blend, unsigned int f1C, int a7, int s5, int s4, int s3)
+int Text_DrawFormatted(float x, float y, float sx, float sy, int w, int h, int speed, int adv, int time, int f24,
+    const char *str, int align, int color, int blend, unsigned int f1C, int a7, int s5, int s4, int s3)
 {
     int skip = 0;
     if (str) {

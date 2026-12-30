@@ -1,3 +1,5 @@
+#include "game/chara_id_funcs.h"
+#include "game/chara_funcs.h"
 #include "game/save.h"
 #include "game/battle.h"
 #include "game/battle_hud_funcs.h"
@@ -24,22 +26,6 @@ struct Rs {
 };
 
 extern "C" {
-int Chara_GetExtraSkill(int, int, int);
-int Chara_GetMaxMp(int);
-int Chara_GetMaxHp(int);
-void Chara_AddMp(int, int);
-void Chara_AddHp(int, int);
-int Chara_GetLevel(int);
-short Chara_GetExp(int);
-short Chara_GetMoney(int);
-short Chara_GetDropRate(int);
-int Chara_GetLuck(int);
-short Chara_GetRareDropRate(int);
-int Chara_GetDropKind(int, int);
-int Chara_GetDropId(int, int);
-float Chara_GetHpPercent(int);
-int Chara_GetKind(int);
-int CharaId_IsSilentServant(int);
 void BattleHud_StartResult(struct BattleHud *, Rs *);
 }
 
@@ -113,7 +99,7 @@ inline int Kx(BattleUnit *unit)
 
 inline int Kp(Battle *battle, BattleUnit *unit)
 {
-    return Chara_GetHpPercent(((int)unit->actor)) <= 30.0f ? 2 : 1;
+    return Chara_GetHpPercent((Actor *)((int)unit->actor)) <= 30.0f ? 2 : 1;
 }
 
 void Battle_StartResult(Battle *battle)
@@ -131,22 +117,22 @@ void Battle_StartResult(Battle *battle)
         BattleUnitArray &l = battle->unitArray;
         if (l.u[0]->GetKind() == CHARA_SABER || l.u[0]->GetKind() == CHARA_CASTER ||
             l.u[0]->GetKind() == CHARA_ARCHER || l.u[0]->GetKind() == CHARA_GILGAMESH) {
-            int z0 = 0;
+            bool z0 = 0;
             for (int j = 0; j < 6; j++) {
-                int sk = Chara_GetExtraSkill(((int)l.u[0]->actor), j, z0);
+                int sk = Chara_GetExtraSkill((Actor *)((int)l.u[0]->actor), j, z0);
                 if (SkillData_Get0E(sk) == 0x1A) {
                     if (SkillData_Get12(sk) == 0x29)
                         mm = SkillData_Get10(sk);
                     else if (SkillData_Get12(sk) == 0x2C) {
                         int p = SkillData_Get10(sk);
-                        int h = Chara_GetMaxMp(((int)l.u[0]->actor));
+                        int h = Chara_GetMaxMp((Actor *)((int)l.u[0]->actor));
                         h = (int)((float)(h * p) / 100.0f);
-                        Chara_AddMp(((int)l.u[0]->actor), h);
+                        Chara_AddMp((Actor *)((int)l.u[0]->actor), h);
                     } else if (SkillData_Get12(sk) == 0x2B) {
                         int p = SkillData_Get10(sk);
-                        int h = Chara_GetMaxHp(((int)l.u[0]->actor));
+                        int h = Chara_GetMaxHp((Actor *)((int)l.u[0]->actor));
                         h = (int)((float)(h * p) / 100.0f);
-                        Chara_AddHp(((int)l.u[0]->actor), h);
+                        Chara_AddHp((Actor *)((int)l.u[0]->actor), h);
                     } else if (SkillData_Get12(sk) == 0x28)
                         zz = SkillData_Get10(sk);
                     else if (SkillData_Get12(sk) == 0x2A)
@@ -156,11 +142,11 @@ void Battle_StartResult(Battle *battle)
         }
         int l1 = 1, l0;
         if (l.u[2])
-            l1 = Chara_GetLevel(((int)l.u[2]->actor));
+            l1 = Chara_GetLevel((Actor *)((int)l.u[2]->actor));
         if (l.u[3])
-            l0 = Chara_GetLevel(((int)l.u[3]->actor));
+            l0 = Chara_GetLevel((Actor *)((int)l.u[3]->actor));
         else
-            l0 = Chara_GetLevel(((int)l.u[1]->actor));
+            l0 = Chara_GetLevel((Actor *)((int)l.u[1]->actor));
         int one = 0;
         if (l.u[2]) {
             a = 0;
@@ -178,7 +164,7 @@ void Battle_StartResult(Battle *battle)
         else
             kd = 3;
         BattleUnit *foe = l.u[1];
-        int ex = Chara_GetExp(((int)foe->actor));
+        int ex = Chara_GetExp((Actor *)((int)foe->actor));
         int v = 0;
         if (l1 < 0x63) {
             int d = l1 - l0;
@@ -195,14 +181,14 @@ void Battle_StartResult(Battle *battle)
         v = Max(v, 0);
         battle->rewardExp = v;
         battle->rewardExp = Clamp(battle->rewardExp, 0, 99999);
-        int g = (int)((float)(Chara_GetMoney(((int)l.u[1]->actor)) * 100) / 100.0f);
+        int g = (int)((float)(Chara_GetMoney((Actor *)((int)l.u[1]->actor)) * 100) / 100.0f);
         if (!Save_GetDifficulty())
             g = (int)((float)g * 125.0f / 100.0f);
         if (zz > 0)
             g = (int)((float)g * ((float)(zz + 100) / 100.0f));
         battle->rewardMoney = g;
-        int r = Chara_GetDropRate(((int)l.u[1]->actor));
-        int lk = Chara_GetLuck(((int)l.u[0]->actor));
+        int r = Chara_GetDropRate((Actor *)((int)l.u[1]->actor));
+        int lk = Chara_GetLuck((Actor *)((int)l.u[0]->actor));
         float m;
         if (!Save_GetDifficulty())
             m = 1.25f;
@@ -216,10 +202,10 @@ void Battle_StartResult(Battle *battle)
         {
             Rn rn;
             if (x >= rn.Pct()) {
-                float q = (float)Chara_GetRareDropRate(((int)l.u[1]->actor)) / 255.0f;
+                float q = (float)Chara_GetRareDropRate((Actor *)((int)l.u[1]->actor)) / 255.0f;
                 int w = (int)(q * 100.0f) >= rn.Pct();
-                int it = Chara_GetDropKind(((int)l.u[1]->actor), w);
-                int n = Clamp(Chara_GetDropId(((int)l.u[1]->actor), w), 0, 5);
+                int it = Chara_GetDropKind((Actor *)((int)l.u[1]->actor), w);
+                int n = Clamp(Chara_GetDropId((Actor *)((int)l.u[1]->actor), w), 0, 5);
                 battle->dropCategory = it;
                 battle->dropItem = n;
                 battle->dropCount = 1;
@@ -243,7 +229,7 @@ void Battle_StartResult(Battle *battle)
                 Var_AddClamp(VAR_PERFECT_WINS, 1, 0, 9999999);
             k = 0;
         } else {
-            if (Chara_GetHpPercent(((int)l.u[0]->actor)) <= 30.0f)
+            if (Chara_GetHpPercent((Actor *)((int)l.u[0]->actor)) <= 30.0f)
                 k = 2;
             else
                 k = 1;
@@ -254,7 +240,7 @@ void Battle_StartResult(Battle *battle)
             Var_AddClamp(0x2A, 1, 0, 9999999);
         Var_AddClamp(0x28, l.u[0]->totalDamage, 0, 9999999);
         Var_AddClamp(0x2E, l.u[1]->totalDamage, 0, 9999999);
-        if (Chara_GetKind(((int)l.u[1]->actor)) != 1 || CharaId_IsSilentServant(l.u[1]->kind)) {
+        if (Chara_GetKind((Actor *)((int)l.u[1]->actor)) != 1 || CharaId_IsSilentServant(l.u[1]->kind)) {
             if (k == 0)
                 BattleUnit_PlayVoice(l.u[0], 0x19, 0);
             else if (k == 1)

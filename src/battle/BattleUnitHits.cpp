@@ -620,9 +620,9 @@ typedef struct GetCritModContributions {
     int sources[2];
 } GetCritModContributions;
 
-float BattleUnit_GetCritMod(Actor *actorArg)
+float BattleUnit_GetCritMod(BattleUnit *unit)
 {
-    GetCritModActor *actor = (GetCritModActor *)actorArg;
+    GetCritModActor *actor = (GetCritModActor *)unit;
     GetCritModContributions firstGroup;
     int first = 0;
     firstGroup.count = 0;
@@ -685,9 +685,9 @@ typedef struct GetDamageCutContributions {
     int sources[2];
 } GetDamageCutContributions;
 
-int BattleUnit_GetDamageCut(Actor *actorArg)
+int BattleUnit_GetDamageCut(BattleUnit *unit)
 {
-    GetDamageCutActor *actor = (GetDamageCutActor *)actorArg;
+    GetDamageCutActor *actor = (GetDamageCutActor *)unit;
     GetDamageCutContributions firstGroup;
     int first = 0;
     firstGroup.count = 0;

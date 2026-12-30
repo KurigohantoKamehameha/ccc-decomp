@@ -2,36 +2,10 @@
 #include "game/battle.h"
 #include "game/vec_copy.h"
 #include "game/battle_funcs.h"
+#include "game/battle_unit_funcs.h"
+#include "game/hit_effect_params.h"
 #include "game/chara_funcs.h"
 #include "game/battle_hud_funcs.h"
-extern "C" {
-struct Hud;
-
-int BattleUnit_PlayVoice(BattleUnit *, int, int);
-void BattleUnit_StartAction(BattleUnit *, int);
-}
-
-struct Hit {
-    int f0, f4, f8, fC, f10, f14, f18;
-    Pos3W v;
-    unsigned char b30, b31;
-
-    Hit()
-    {
-        f18 = -1;
-        f14 = -1;
-        f0 = -1;
-        f4 = 0;
-        v = Pos3W(0.0f, 0.0f, 0.0f);
-        b30 = 1;
-        b31 = 0;
-        f8 = 100;
-        fC = 0;
-        f10 = 0x103401E;
-    }
-};
-
-extern "C" void BattleUnit_StartHitEffect(BattleUnit *, Hit);
 
 inline BattleUnit *At(BattleUnit **u, int i)
 {
@@ -47,9 +21,12 @@ void Battle_StartRevive(Battle *battle)
         for (int i = 0; i < 2; i++) {
             BattleUnit *unit = At(units, i);
             int dmg = (int)((float)(Chara_GetMaxHp(unit->actor) * battle->reviveHpPercent[i]) / 100.0f);
-            BattleHud_ShowRecovery((BattleHud *)((Hud *)g_Battle->hud), unit->side, dmg, -1, 12, 0, 0, 0);
+            BattleHud_ShowRecovery(g_Battle->hud, unit->side, dmg, -1, 12, 0, 0, 0);
             Chara_SetHp(unit->actor, dmg);
-            Hit hit;
+            HitEffectParams hit;
+            hit.sound = 100;
+            hit.bone = 0;
+            hit.effect = 0x103401E;
             BattleUnit_StartHitEffect(unit, hit);
             if (i == 0)
                 BattleUnit_PlayVoice(unit, 0x15, 0);

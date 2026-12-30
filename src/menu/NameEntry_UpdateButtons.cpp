@@ -1,3 +1,4 @@
+#include "game/menu_input_funcs.h"
 #include "game/layout.h"
 #include "game/name_entry.h"
 #include "game/name_entry_funcs.h"
@@ -11,9 +12,6 @@ inline bool Off(Pad *self)
 {
     return self->btn[1].pressed == 0;
 }
-
-int MenuInput_IsCrossPressed(bool);
-bool MenuInput_IsCirclePressed(int);
 
 int NameEntry_UpdateButtons(NameEntry *entry, int locked, int se)
 {

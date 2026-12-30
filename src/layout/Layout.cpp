@@ -36,16 +36,10 @@ void Gfx_ClearRecolorMode(void);
 void Gfx_SetRecolorMode1(void);
 }
 
-struct Color;
-extern "C" {
-void Layout_ReadPartPosColor(Layout *layout, int part, void *pos, Color *color)
+void Layout_ReadPartPosColor(Layout *layout, int part, Vec4 *pos, LayoutColor *color)
 {
-    unsigned int uVar1;
-
-    Layout_ReadPartPos3(layout, part, (Vec4 *)pos);
-    uVar1 = Layout_GetPartColor(layout, part).word;
-    *((unsigned int *)color) = uVar1;
-}
+    Layout_ReadPartPos3(layout, part, pos);
+    color->word = Layout_GetPartColor(layout, part).word;
 }
 
 Layout *Layout_Ctor(Layout *layout)

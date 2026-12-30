@@ -1,3 +1,4 @@
+#include "game/chara_funcs.h"
 #include "game/design_parts.h"
 #include "game/actor_kinds.h"
 #include "game/actor_funcs.h"
@@ -14,9 +15,7 @@ using namespace vec_ops;
 
 extern "C" {
 
-void *Chara_GetSlot(int);
-
-inline void *Slot(CharaPackInfo *info)
+inline const Actor *Slot(CharaPackInfo *info)
 {
     return Chara_GetSlot(info->secondaryId);
 }
@@ -37,7 +36,7 @@ inline void Set2(Pos3W &p, const float &x, const float &y, const float &z)
 
 inline void CopySlot(CharaPackInfo *info, void *d)
 {
-    void *q = Chara_GetSlot(info->secondaryId);
+    const void *q = Chara_GetSlot(info->secondaryId);
     memcpy(d, q, 0x20);
 }
 
@@ -71,7 +70,7 @@ void CharaPackEntry_SetupMaster(CharaPackInfo *info)
             Actor_SetRotY((Actor *)info->obj, 0);
         }
     }
-    void *src = Slot(info);
+    const void *src = Slot(info);
     memcpy(info->name, src, 0x20);
     if (info->positionDirty)
         Actor_SetPosVec((Actor *)info->obj, (Vec3W *)&info->position);

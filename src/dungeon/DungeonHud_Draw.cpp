@@ -1,3 +1,4 @@
+#include "game/layout_mob_funcs.h"
 #include "game/asset_selection.h"
 #include "game/save.h"
 #include "game/dungeon_hud.h"
@@ -12,7 +13,6 @@
 #include "game/dungeon_hud_globals.h"
 #include "game/sg_list_funcs.h"
 extern "C" {
-void LayoutMob_ShowPart(Mob *, int, unsigned char);
 
 void DungeonHud_Draw(DungeonHud *dungeonHud)
 {
@@ -26,7 +26,7 @@ void DungeonHud_Draw(DungeonHud *dungeonHud)
         int idx = LayoutMob_FindPart(((Mob *)dungeonHud->statusMob), "sg_bg");
         AssetSelection sel;
         sel = SgList_GetCurrent();
-        LayoutMob_ShowPart(((Mob *)dungeonHud->statusMob), idx, sel.unlocked);
+        LayoutMob_ShowPart(((Mob *)dungeonHud->statusMob), (void *)idx, sel.unlocked);
         Mob_Draw(((Mob *)dungeonHud->statusMob)->layout, 0, 0.0f, 0.0f);
         DungeonHud_DrawCounters(dungeonHud);
         SgEntry_Dtor(&sel, 2);

@@ -1,3 +1,4 @@
+#include "game/chara_funcs.h"
 #include "game/battle_unit.h"
 #include "game/battle.h"
 #include "game/skill_data_funcs.h"
@@ -7,8 +8,6 @@
 #include "game/battle_funcs.h"
 #include "game/battle_action_funcs.h"
 extern "C" {
-int Chara_GetSkill(int, int, unsigned char, int);
-int Chara_GetAgility(int);
 }
 
 inline bool Bt(const int (*f)[3], int i, int n)
@@ -46,17 +45,17 @@ int Battle_JudgeSkills(Battle *battle, int *act, int slot, unsigned char *out)
                 f = 1;
             if (m == 0x1F) {
                 unit = Battle_UnitAt(battle->units, i);
-                sk[i] = Chara_GetSkill(((int)unit->actor), 0xA, f, 0);
+                sk[i] = Chara_GetSkill((Actor *)((int)unit->actor), 0xA, f, 0);
             } else {
                 int k = BattleAction_GetSkillSlot(m);
                 unit = Battle_UnitAt(battle->units, i);
-                sk[i] = Chara_GetSkill(((int)unit->actor), k, f, 0);
+                sk[i] = Chara_GetSkill((Actor *)((int)unit->actor), k, f, 0);
             }
             if (sk[i] != -1) {
                 ok[i] = BattleUnit_CanUseSkill(Battle_UnitAt(battle->units, i), sk[i], slot);
                 if (ok[i]) {
                     unit = Battle_UnitAt(battle->units, i);
-                    pw[i] = (float)(Chara_GetAgility(((int)unit->actor)) * SkillData_Get1C(sk[i])) / 100.0f;
+                    pw[i] = (float)(Chara_GetAgility((Actor *)((int)unit->actor)) * SkillData_Get1C(sk[i])) / 100.0f;
                 } else
                     sk[i] = -1;
             }
@@ -121,11 +120,11 @@ int Battle_JudgeSkills(Battle *battle, int *act, int slot, unsigned char *out)
                 int k;
                 if (m == 0x1F) {
                     unit = Battle_UnitAt(battle->units, i);
-                    k = Chara_GetSkill(((int)unit->actor), 0xA, f, 0);
+                    k = Chara_GetSkill((Actor *)((int)unit->actor), 0xA, f, 0);
                 } else {
                     int m2 = BattleAction_GetSkillSlot(m);
                     unit = Battle_UnitAt(battle->units, i);
-                    k = Chara_GetSkill(((int)unit->actor), m2, f, 0);
+                    k = Chara_GetSkill((Actor *)((int)unit->actor), m2, f, 0);
                 }
                 if (k != -1) {
                     if (k == 0x24 || k == 0x97 || k == 0x157) {

@@ -1,3 +1,6 @@
+#include "game/asset_selection.h"
+#include "game/sg_entry_funcs.h"
+#include "game/area_funcs.h"
 #include "game/tex_ref.h"
 #include "game/dungeon_icon.h"
 #include "game/array_funcs.h"
@@ -66,13 +69,7 @@
 
 extern "C" {
 extern char *g_ArrayHeaderSize;
-int Area_GetFloor(int);
-int Area_UsesMotionPak4(void);
-int CharaId_IsSilentServant(int);
-int Area_UsesSecondAnkle(void);
 int Actor_OnLoadedStub(Actor *);
-extern int EnemyId_GetGroupRank(int);
-extern int EnemyId_GetRank(int);
 extern char s_chr_cmn_proc_dat_2[1], s_chr_cmn_base00_psp_Im_2[1], s_chr_cmn_base01_psp_Im_2[1], s_chr_s_0003_d_mob[1],
     s_chr_s_0003_mob[1], s_chr_s_0000_ex_dat_2[1], s_chr_s_0000_dat_2[1], s_chr_s_0004_d0_txb[1], s_chr_s_0004_txb[1],
     s_chr_s_0006_d0_txb[1], s_chr_s_0006_txb[1], s_death_arm_02d[1], s_death_body_02d[1], s_death_face_02d[1],
@@ -503,7 +500,7 @@ Actor *Chara_LoadModel(int side, int kind, int id, int slot, int charaId, bool p
             Actor_SelectAnkle(actor, 1);
         else
             Actor_SelectAnkle(actor, 0);
-    } else if (Area_UsesSecondAnkle())
+    } else if (Area_UsesSecondAnkle(scene))
         Actor_SelectAnkle(actor, 1);
     else
         Actor_SelectAnkle(actor, 0);
@@ -1746,7 +1743,7 @@ int Chara_GetSpecialSkill(Actor *actor, unsigned char skipCheck, unsigned char v
     return skill;
 }
 
-int Chara_GetSkill(Actor *actor, int index, bool skipCheck, bool variant)
+int Chara_GetSkill(Actor *actor, int index, unsigned char skipCheck, bool variant)
 {
     if (index < 10) {
         return Chara_GetMainSkill(actor, index, skipCheck, variant);
@@ -1881,16 +1878,7 @@ struct GroupFlags {
     unsigned char enabled;
 };
 
-struct GalleryGroup {
-    int group;
-    int unlockedCount;
-    int remaining;
-    GroupFlags flags;
-};
-
 extern "C" {
-extern GalleryGroup SgEntry_Get(int);
-extern void SgEntry_Dtor(GalleryGroup *, int);
 }
 
 int Chara_GetGalleryRank(int kind)
@@ -1930,9 +1918,9 @@ int Chara_GetGalleryRank(int kind)
         group = 8;
         break;
     }
-    GalleryGroup entry = SgEntry_Get(group);
-    if (entry.flags.available)
-        result = entry.unlockedCount;
+    AssetSelection entry = SgEntry_Get(group);
+    if (entry.unlocked)
+        result = entry.level;
     SgEntry_Dtor(&entry, 2);
     return result;
 }
@@ -1951,6 +1939,11 @@ static inline int AdjustRank(int value, int skipBonus, int maximum)
     if (!skipBonus && !Save_GetDifficulty() && value > 0 && value < 9)
         value++;
     return Clamp(value, 0, maximum);
+}
+
+extern "C" {
+extern int EnemyId_GetGroupRank(int);
+extern int EnemyId_GetRank(int);
 }
 
 int Chara_GetInfoRank(int source, int kind, int alternate, int maximum, int skipBonus)

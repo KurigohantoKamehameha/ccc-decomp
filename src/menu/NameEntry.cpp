@@ -1,3 +1,4 @@
+#include "game/vfpu_funcs.h"
 #include "game/name_entry.h"
 #include "game/char_table_funcs.h"
 #include "game/chara_param_funcs.h"
@@ -54,7 +55,6 @@ extern int g_NameEntryTableReady2;
 extern Pos2W g_NameEntryTablePos0;
 extern Pos2W g_NameEntryTablePos1;
 extern Pos2W g_NameEntryTablePos2;
-void Vfpu_Vec2Add(Pos2W *, const Pos2W *, const Pos2W *);
 extern ScreenStateFunc NameEntry_NoState_method;
 extern const char s_select_base_add[1], s_enter_chara[1], s_font_00_4[1];
 extern const ScreenStateFunc NameEntry_UpdateGender_method, NameEntry_UpdateName_method, NameEntry_UpdateNick_method,
@@ -236,19 +236,19 @@ void NameEntry_DrawName(NameEntry *menu)
     LayoutColor color = Layout_GetPartColorNamed(&menu->layout, g_NameEntryFont02Part);
     const char *name = label->familyName;
     if (name) {
-        Pos2 pos(0.0f, 0.0f);
+        Pos2W pos(0.0f, 0.0f);
         Layout_GetPartPos(&menu->layout, Layout_FindPart(&menu->layout, g_NameEntryFont02Part), (Vec2 *)&pos);
         pos.y += g_LayoutTextOffsetY;
-        Pos2 size(18.0f, 18.0f);
+        Pos2W size(18.0f, 18.0f);
         Layout_DrawText(&menu->layout, (const Vec2 *)&pos, (const Vec2 *)&size, name, color.word, 0, 3);
     }
     const char *value = label->givenName;
     if (value) {
-        Pos2 pos(0.0f, 0.0f);
+        Pos2W pos(0.0f, 0.0f);
         Layout_GetPartPos(&menu->layout, Layout_FindPart(&menu->layout, g_NameEntryFont02Part), (Vec2 *)&pos);
         pos.x += 80.0f;
         pos.y += g_LayoutTextOffsetY;
-        Pos2 size(18.0f, 18.0f);
+        Pos2W size(18.0f, 18.0f);
         Layout_DrawText(&menu->layout, (const Vec2 *)&pos, (const Vec2 *)&size, value, color.word, 0, 3);
     }
 }
@@ -259,10 +259,10 @@ void NameEntry_DrawNick(NameEntry *menu)
     NameEntryParams *label = (&menu->params);
     const char *text = label->nickName;
     if (text) {
-        Pos2 pos(0.0f, 0.0f);
+        Pos2W pos(0.0f, 0.0f);
         Layout_GetPartPos(&menu->layout, Layout_FindPart(&menu->layout, g_NameEntryFont03Part), (Vec2 *)&pos);
         pos.y += g_LayoutTextOffsetY;
-        Pos2 size(18.0f, 18.0f);
+        Pos2W size(18.0f, 18.0f);
         Layout_DrawText(&menu->layout, (const Vec2 *)&pos, (const Vec2 *)&size, text, color.word, 0, 3);
     }
 }
@@ -287,11 +287,11 @@ struct Menu {
 void NameEntry_DrawGender(NameEntry *menu)
 {
     LayoutColor color = Layout_GetPartColorNamed(&((Menu *)menu)->layout, g_NameEntryFont01Part);
-    Pos2 pos(0.0f, 0.0f);
+    Pos2W pos(0.0f, 0.0f);
     Layout_GetPartPos(
         &((Menu *)menu)->layout, Layout_FindPart(&((Menu *)menu)->layout, g_NameEntryFont01Part), (Vec2 *)&pos);
     pos.y += g_LayoutTextOffsetY;
-    Pos2 size(19.0f, 19.0f);
+    Pos2W size(19.0f, 19.0f);
     DrawGenderLabel *label = &((Menu *)menu)->label;
     const char *text = ((Menu *)menu)->text(label->count == 0 ? -10 : -11);
     if (text) {
@@ -1311,8 +1311,7 @@ void NameEntry_UpdateFinish(void *sArg)
 
 inline Pos2W Add(const Pos2W &a, const Pos2W &b)
 {
-    Pos2W t;
-    Vfpu_Vec2Add(&t, &a, &b);
+    Pos2W t = Vfpu_Vec2Add(&a, &b);
     return t;
 }
 
@@ -1335,7 +1334,7 @@ inline void AddP(Pos2W *delta, const Pos2W *source)
 
 void NameEntry_DrawTable(NameEntry *entry, bool a, void *b)
 {
-    LayoutColor c = Layout_GetPartColor(&entry->layout, Layout_FindPart(&entry->layout, (int)s_tab_font00));
+    LayoutColor c = Layout_GetPartColor(&entry->layout, Layout_FindPart((Layout *)(&entry->layout), s_tab_font00));
     unsigned char alpha = c.rgba[3];
     if (!entry->strings)
         return;
@@ -1355,7 +1354,7 @@ void NameEntry_DrawTable(NameEntry *entry, bool a, void *b)
         g_NameEntryTablePos2.y = 19.0f;
     }
     Pos2W p(0.0f, 0.0f);
-    Layout_GetPartPos(&entry->layout, Layout_FindPart(&entry->layout, (int)s_font_00_4), (Vec2 *)&p);
+    Layout_GetPartPos(&entry->layout, Layout_FindPart((Layout *)(&entry->layout), s_font_00_4), (Vec2 *)&p);
     p.y += g_NameEntryTablePos2.y * 0.5f - 1.0f;
     Pos2W q(p.x, p.y);
     int mode = entry->tableMode;

@@ -1,9 +1,9 @@
+#include "game/sg_funcs.h"
 #include "game/libc_funcs.h"
 #include "game/sg_chara_funcs.h"
 
 extern "C" {
 extern char g_SgCharaDatPath[];
-extern int Sg_GetCharaCode();
 extern char g_SgCharaMobPath[];
 extern char g_SgCharaTxbPath[];
 extern char g_SgCharaBinPath[];
@@ -18,7 +18,7 @@ extern char s_fmt_s_s_s_s[], s_interface_sg_2[], s_sg[], s_dat[], s_s_smot_s_s[]
 
 void *SgChara_MakeDatPath(Sg *sg, int arg1)
 {
-    int result = Sg_GetCharaCode();
+    char *result = Sg_GetCharaCode((int)sg, arg1);
     if (result == 0) {
         return 0;
     }
@@ -30,7 +30,7 @@ void *SgChara_MakeDatPath(Sg *sg, int arg1)
 
 void *SgChara_MakeMobPath(Sg *sg, int arg1)
 {
-    int result = Sg_GetCharaCode();
+    char *result = Sg_GetCharaCode((int)sg, arg1);
     if (result == 0) {
         return 0;
     }
@@ -41,7 +41,7 @@ void *SgChara_MakeMobPath(Sg *sg, int arg1)
 
 void *SgChara_MakeTxbPath(Sg *sg, int arg1)
 {
-    int result = Sg_GetCharaCode();
+    char *result = Sg_GetCharaCode((int)sg, arg1);
     if (result == 0) {
         return 0;
     }
@@ -53,7 +53,7 @@ void *SgChara_MakeTxbPath(Sg *sg, int arg1)
 
 void *SgChara_MakeBinPath(Sg *sg, int arg1)
 {
-    int result = Sg_GetCharaCode();
+    char *result = Sg_GetCharaCode((int)sg, arg1);
     if (result == 0) {
         return 0;
     }
@@ -65,7 +65,7 @@ void *SgChara_MakeBinPath(Sg *sg, int arg1)
 
 void *SgChara_MakeText1Path(Sg *sg, int arg1)
 {
-    int result = Sg_GetCharaCode();
+    char *result = Sg_GetCharaCode((int)sg, arg1);
     if (result == 0) {
         return 0;
     }
@@ -77,7 +77,7 @@ void *SgChara_MakeText1Path(Sg *sg, int arg1)
 
 void *SgChara_MakeText2Path(Sg *sg, int arg1)
 {
-    int result = Sg_GetCharaCode();
+    char *result = Sg_GetCharaCode((int)sg, arg1);
     if (result == 0) {
         return 0;
     }
@@ -89,7 +89,7 @@ void *SgChara_MakeText2Path(Sg *sg, int arg1)
 
 void *SgChara_MakeText3Path(Sg *sg, int arg1)
 {
-    int result = Sg_GetCharaCode();
+    char *result = Sg_GetCharaCode((int)sg, arg1);
     if (result == 0) {
         return 0;
     }
@@ -101,7 +101,7 @@ void *SgChara_MakeText3Path(Sg *sg, int arg1)
 
 void *SgChara_MakeText4Path(Sg *sg, int arg1)
 {
-    int result = Sg_GetCharaCode();
+    char *result = Sg_GetCharaCode((int)sg, arg1);
     if (result == 0) {
         return 0;
     }

@@ -49,8 +49,8 @@ float BattleUnit_GetAttackMod(BattleUnit *actor, int slot);
 void BattleUnit_GetBonePos(BattleUnit *unit, Vec3 *out, int arg2, void *arg3);
 int BattleUnit_GetCharaId(BattleUnit *unit);
 int BattleUnit_GetCharaKind(BattleUnit *unit);
-float BattleUnit_GetCritMod(Actor *actor);
-int BattleUnit_GetDamageCut(Actor *actor);
+float BattleUnit_GetCritMod(BattleUnit *unit);
+int BattleUnit_GetDamageCut(BattleUnit *unit);
 float BattleUnit_GetDefenseMod(BattleUnit *actor);
 int BattleUnit_GetEffects(BattleUnit *unit, int *turns, int *vals, int mode, int id);
 void BattleUnit_GetForward(BattleUnit *battleUnit, Vec3 *out);
@@ -185,6 +185,7 @@ int BattleUnit_StartFieldFade(BattleUnit *unit, int a, int b, int c);
 unsigned int BattleUnit_StartFov(BattleUnit *unit, float fov, int fovFrames, int param_4);
 int BattleUnit_StartFreeze(BattleUnit *unit, int freezeFrames, int p2);
 #ifdef __cplusplus
+int BattleUnit_ApplyHit(BattleUnit *unit, UnitHit hit, bool halved);
 void BattleUnit_StartHitEffect(BattleUnit *unit, HitEffectParams params);
 #endif
 void BattleUnit_StartMotionCamera(BattleUnit *unit, int arg1);

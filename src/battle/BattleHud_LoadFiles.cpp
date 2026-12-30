@@ -1,3 +1,4 @@
+#include "game/layout_res_funcs.h"
 #include "game/battle.h"
 #include "game/layout.h"
 #include "game/battle_hud.h"
@@ -15,7 +16,6 @@
 #include "game/battle_hud_globals.h"
 #include "game/layout_globals.h"
 extern "C" {
-int LayoutRes_Load(const char *, int, int);
 extern const char s_icon[1], s_list_font[1], s_list_no_00[1], s_stock[1], s_damage_pc[1], s_damage_enm[1],
     s_help_icon[1], s_shar_32x32_00[1], s_chain_pc[1], s_chain_no_pc[1], s_chain_enm[1], s_chain_no_enm[1],
     s_battle_interface_btl_menu_dat[1], s_battle_interface_btl_skill_window_dat[1],

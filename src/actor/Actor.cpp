@@ -63,7 +63,6 @@
 using namespace vec_ops;
 
 extern "C" {
-extern Mat4 Actor_GetWorldMatrix(Actor *);
 extern const char *g_AnkleShapeName[1];
 extern const char *g_AnkleShapeNames[2];
 extern const double g_PathTurnEpsilon;

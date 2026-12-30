@@ -111,10 +111,10 @@ unsigned int CharaData_GetScript(CharacterData *data, unsigned int *param_2, uns
     return 1;
 }
 
-int CharaData_GetMotionPak(CharacterData *data, int i, int *out, int name, bool flag, bool pooled)
+int CharaData_GetMotionPak(CharacterData *data, int i, int *out, int name, bool force, bool pooled)
 {
     int r = 1;
-    if (data && !flag && data->motionPaks[i]) {
+    if (data && !force && data->motionPaks[i]) {
         *out = (int)MotionPak_AddRef((MotionPak *)data->motionPaks[i]);
         return r;
     }

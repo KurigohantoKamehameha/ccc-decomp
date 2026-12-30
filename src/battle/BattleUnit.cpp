@@ -62,7 +62,6 @@ using namespace vec_ops;
 
 extern "C" {
 extern void BattleUnit_GetEffectMatrix(Mat4 *m, void *a);
-extern int CharaId_IsSilentServant(int);
 extern const char s_chr_s_0004_mob[1], s_chr_s_0004_1d_mob[1], s_effect_battle_eb_sp_s_efp[1],
     s_battle_interface_s_hougu_dat[1], s_battle_interface_s_hougu_mob[1], s_battle_interface_s_0001_txb[1];
 }
@@ -269,7 +268,7 @@ int BattleUnit_LoadPropPair(BattleUnit *unit, int modelFile, int motionFile)
         BattleUnit_DeleteProp((unit));
         return 0;
     }
-    if (!BattleProp_LoadMotions((BattleProp *)(unit->prop), motionFile)) {
+    if (!BattleProp_LoadMotions((BattleProp *)(unit->prop), (const char *)motionFile)) {
         BattleUnit_DeleteProp((unit));
         return 0;
     }
@@ -308,7 +307,7 @@ int BattleUnit_LoadProp(BattleUnit *state, int first, int second, float speed)
         BattleUnit_DeleteProp((state));
         return 0;
     }
-    if (second && !BattleProp_LoadMotions((BattleProp *)(state->prop), second)) {
+    if (second && !BattleProp_LoadMotions((BattleProp *)(state->prop), (const char *)second)) {
         BattleUnit_DeleteProp((state));
         return 0;
     }

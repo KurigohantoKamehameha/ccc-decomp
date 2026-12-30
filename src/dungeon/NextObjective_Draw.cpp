@@ -12,8 +12,6 @@
 
 extern "C" {
 extern const char s_next_03[1], s_font_01[1];
-void Layout_DrawTextNamed(
-    Layout *, const char *, const Pos2W *, const char *, const Pos2W *, int, unsigned int, unsigned int, unsigned char);
 }
 
 inline Pos2W Mul2(const Pos2W &a, float k)
@@ -44,7 +42,8 @@ void NextObjective_Draw(char *s)
             Layout_Draw(lay);
             const char *nm = s_font_01;
             Pos2W at = Mul2(*(((Pos2W *)&g_LayoutTextScale)), 0.5f);
-            Layout_DrawTextNamed(lay, nm, ((Pos2W *)&g_LayoutTextScale), text, &at, 0, 3, -1, 0);
+            Layout_DrawTextNamed(
+                lay, nm, (const Vec2 *)((Pos2W *)&g_LayoutTextScale), text, (const Vec2 *)&at, 0, 3, -1, 0);
         }
     }
 }

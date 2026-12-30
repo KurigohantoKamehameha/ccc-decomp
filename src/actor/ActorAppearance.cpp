@@ -350,12 +350,12 @@ void Actor_SetHands(Actor *actor, int side, int shape, unsigned char hide)
     }
 }
 
-void Actor_ShowWeapon(Actor *actor, unsigned int index, int show)
+void Actor_ShowWeapon(Actor *actor, int weapon, int show)
 {
     char *names[7] = {s_weapon_00Shape, s_weapon_01Shape, s_weapon_02Shape, s_weapon_03Shape, s_weapon_04Shape,
         s_weapon_05Shape, s_weapon_06Shape};
-    if (index < 7)
-        Model_ShowMesh(&actor->model, names[index], (show != 0) & 0xFF);
+    if ((unsigned int)weapon < 7)
+        Model_ShowMesh(&actor->model, names[weapon], (show != 0) & 0xFF);
 }
 
 template <int *names> inline void ShowOnly(Model *model, int shape)

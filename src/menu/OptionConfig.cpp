@@ -1,5 +1,6 @@
 #include "game/option_config.h"
 #include "game/option_config_funcs.h"
+#include "game/save.h"
 
 OptionConfig *OptionConfig_Ctor(OptionConfig *config)
 {
@@ -25,38 +26,15 @@ void OptionConfig_Set(OptionConfig *config, int messageSpeed, int voiceEnabled, 
     config->useSavedData = (p7 != 0);
 }
 
-struct In {
-    int messageSpeed;
-    unsigned char voiceEnabled;
-    char p5[3];
-    int bgmVolume;
-    int voiceVolume;
-    unsigned char cameraReversed;
-    char p11[3];
-    int difficulty;
-    unsigned char useSavedData;
-};
-
-struct Out {
-    int messageSpeed, voiceEnabled, bgmVolume, voiceVolume, cameraReversed, difficulty, useSavedData;
-};
-
-void OptionConfig_ToSaveConfig(OptionConfig *optionConfig, void *inArg)
+SaveConfig OptionConfig_ToSaveConfig(OptionConfig *config)
 {
-    Out *out = (Out *)optionConfig;
-    In *in = (In *)inArg;
-    int a = in->messageSpeed;
-    int b = in->voiceEnabled != 0;
-    int c = in->bgmVolume;
-    int d = in->voiceVolume;
-    int e = in->cameraReversed != 0;
-    int f = in->difficulty;
-    int g = in->useSavedData != 0;
-    out->messageSpeed = a;
-    out->voiceEnabled = b;
-    out->bgmVolume = c;
-    out->voiceVolume = d;
-    out->cameraReversed = e;
-    out->difficulty = f;
-    out->useSavedData = g;
+    SaveConfig save;
+    save.messageSpeed = config->messageSpeed;
+    save.voiceEnabled = config->voiceEnabled != 0;
+    save.bgmVolume = config->bgmVolume;
+    save.voiceVolume = config->voiceVolume;
+    save.cameraReversed = config->cameraReversed != 0;
+    save.difficulty = config->difficulty;
+    save.useSavedData = config->useSavedData != 0;
+    return save;
 }

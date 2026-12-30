@@ -1059,7 +1059,7 @@ int BattleUnit_TryAddEffect(
                         if (unit->state == 8)
                             rate = (int)((float)pct * 0.5f);
                         if (AnyAt((unit->effects), 0x16) || AnyAt((unit->effects), 0x17)) {
-                            float k = (256.0f - (float)BattleUnit_GetDamageCut((Actor *)unit)) / 256.0f;
+                            float k = (256.0f - (float)BattleUnit_GetDamageCut(unit)) / 256.0f;
                             rate = (int)((float)rate * k);
                         }
                     }

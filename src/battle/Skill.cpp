@@ -200,9 +200,9 @@ inline void Set(Hit &h, int v, SkillParams *skillParams, int t, void *c)
         h.canCrit = (unsigned char)EnemyId_IsSkill21Target((int)Chara_GetParamId((Actor *)c));
 }
 
-int Skill_Apply(void *self, void *actor, SkillParams *zzr, int *type)
+bool Skill_Apply(void *self, void *actor, SkillParams *zzr, int *type)
 {
-    int ret = 0;
+    bool ret = false;
     int d;
     int t = SkillData_Get0E(zzr->id);
     *type = t;
@@ -239,7 +239,7 @@ int Skill_Apply(void *self, void *actor, SkillParams *zzr, int *type)
                 zzr->crit = 1;
             }
         }
-        int v = Damage_CalcPhysical(self, actor, (DamageView *)&h);
+        bool v = Damage_CalcPhysical(self, actor, (DamageView *)&h);
         int a = h.hp, b = h.mp;
         zzr->hp = a;
         zzr->mp = b;
@@ -295,7 +295,7 @@ int Skill_Apply(void *self, void *actor, SkillParams *zzr, int *type)
         zzr->hp = a;
         zzr->mp = b;
         d = b;
-        ret = *type == k ? (a > 0) | (b > 0) : (a > 0);
+        ret = *type == k ? a > 0 || b > 0 : a > 0;
         if (zzr->preview) {
             a = 0;
             d = 0;

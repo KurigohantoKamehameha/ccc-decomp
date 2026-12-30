@@ -23,7 +23,6 @@ struct __attribute__((aligned(16))) VZ : Pos2W {
 
 extern const char *g_ShopFont04Part, *g_ShopFont05Part, *g_ShopItemIcon02Part, *g_ShopSharNo0100Part,
     *g_ShopSharNo0101Part, *g_ShopSharNo0104Part, *g_ShopSharNo0105Part;
-void Layout_DrawTextNamed(Layout *, const char *, Pos2W *, const char *, Pos2W *, int, int, int, unsigned char);
 }
 
 inline Pos2W DigitSize()
@@ -39,13 +38,14 @@ void Shop_DrawConfirmText(Shop *shop, int val, int b, int c, int d, int id, cons
     VZ p;
     p.x = -Text_MeasureExpanded((unsigned char *)text, -1) * g_LayoutTextOffsetY;
     Layout *layout = (Layout *)((char *)&shop->listLayout);
-    Layout_DrawTextNamed(layout, g_ShopFont04Part, (Pos2W *)&g_LayoutTextScale, text, &p, 0, 3, -1, 0);
+    Layout_DrawTextNamed(
+        layout, g_ShopFont04Part, (const Vec2 *)&g_LayoutTextScale, text, (const Vec2 *)&p, 0, 3, -1, 0);
     if (extra) {
         Pos2W e;
         e.x = 0;
         const char *n = g_ShopFont05Part;
         e.y = 0;
-        Layout_DrawTextNamed(layout, n, (Pos2W *)&g_LayoutTextScale, extra, &e, 0, 3, -1, 0);
+        Layout_DrawTextNamed(layout, n, (const Vec2 *)&g_LayoutTextScale, extra, (const Vec2 *)&e, 0, 3, -1, 0);
     }
     VZ r;
     Layout_GetPartPos(layout, Layout_FindPart(layout, g_ShopItemIcon02Part), (Vec2 *)&r);

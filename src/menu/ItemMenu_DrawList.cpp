@@ -1,3 +1,5 @@
+#include "game/layout_funcs.h"
+#include "game/mob.h"
 #include "game/item_menu.h"
 #include "game/panel_surface.h"
 #include "game/item_param.h"
@@ -15,23 +17,16 @@
 #include "game/surface_globals.h"
 #include "game/text_globals.h"
 
-union Color {
-    struct {
-        unsigned char r, g, b, a;
-    };
-
-    int v;
-};
-
 inline void SetRes(Surface *surface, int r)
 {
     Surface_SetResource(surface, r);
 }
 
-inline void SetAlpha(Surface *surface, const Color &c)
+inline void SetAlpha(Surface *surface, const LayoutColor &c)
 {
     int v = surface->color;
-    surface->color = (((c.v >> 24) & 0xFF) << 24) | (((v >> 16) & 0xFF) << 16) | (((v >> 8) & 0xFF) << 8) | (v & 0xFF);
+    surface->color =
+        ((((int)c.word >> 24) & 0xFF) << 24) | (((v >> 16) & 0xFF) << 16) | (((v >> 8) & 0xFF) << 8) | (v & 0xFF);
 }
 
 inline void SetCol(Surface *surface, int c)
@@ -56,9 +51,6 @@ struct Row {
 extern "C" {
 extern const char *g_ItemMenuFont00Part, *g_ItemMenuListSharCsr00Part, *g_ItemMenuSharX00Part, *g_ItemMenuSharNo01Part,
     *g_ItemMenuItemIcon00Part;
-void Layout_GetPartPos(void *, int, Pos2 *);
-Color Layout_GetPartColorNamed(void *, const char *);
-void Layout_DrawText(void *, const Pos2 *, const Vec2 *, const char *, unsigned int, int, int);
 extern const char g_ItemDigitImages[1];
 }
 
@@ -73,8 +65,6 @@ inline Pos2 Scale()
     return r;
 }
 
-extern "C" int Layout_FindPart(Layout *layout, const char *name);
-
 void ItemMenu_DrawList(ItemMenu *itemMenu)
 {
     ItemMenuParams *data = &(*(ItemMenuParams *)&((ItemMenu *)itemMenu)->params);
@@ -84,29 +74,35 @@ void ItemMenu_DrawList(ItemMenu *itemMenu)
     for (int i = 0; i < 6; i++)
         Hide(&((ItemMenu *)itemMenu)->rows[i].equippedMark);
     Pos2 p0(0.0f, 0.0f);
-    Layout_GetPartPos(((char *)&((ItemMenu *)itemMenu)->layout),
-        Layout_FindPart((Layout *)(((char *)&((ItemMenu *)itemMenu)->layout)), g_ItemMenuFont00Part), &p0);
+    Layout_GetPartPos((Layout *)((char *)&((ItemMenu *)itemMenu)->layout),
+        Layout_FindPart((Layout *)(((char *)&((ItemMenu *)itemMenu)->layout)), g_ItemMenuFont00Part), (Vec2 *)&p0);
     p0.x -= 8.0f;
-    Color c0 = Layout_GetPartColorNamed(((char *)&((ItemMenu *)itemMenu)->layout), g_ItemMenuFont00Part);
+    LayoutColor c0 =
+        Layout_GetPartColorNamed((Layout *)((char *)&((ItemMenu *)itemMenu)->layout), g_ItemMenuFont00Part);
     Pos2 p1(0.0f, 0.0f);
-    Layout_GetPartPos(((char *)&((ItemMenu *)itemMenu)->layout),
-        Layout_FindPart((Layout *)(((char *)&((ItemMenu *)itemMenu)->layout)), g_ItemMenuListSharCsr00Part), &p1);
-    Color c1 = Layout_GetPartColorNamed(((char *)&((ItemMenu *)itemMenu)->layout), g_ItemMenuListSharCsr00Part);
+    Layout_GetPartPos((Layout *)((char *)&((ItemMenu *)itemMenu)->layout),
+        Layout_FindPart((Layout *)(((char *)&((ItemMenu *)itemMenu)->layout)), g_ItemMenuListSharCsr00Part),
+        (Vec2 *)&p1);
+    LayoutColor c1 =
+        Layout_GetPartColorNamed((Layout *)((char *)&((ItemMenu *)itemMenu)->layout), g_ItemMenuListSharCsr00Part);
     Pos2 p2(0.0f, 0.0f);
-    Layout_GetPartPos(((char *)&((ItemMenu *)itemMenu)->layout),
-        Layout_FindPart((Layout *)(((char *)&((ItemMenu *)itemMenu)->layout)), g_ItemMenuSharX00Part), &p2);
-    Color c2 = Layout_GetPartColorNamed(((char *)&((ItemMenu *)itemMenu)->layout), g_ItemMenuSharX00Part);
+    Layout_GetPartPos((Layout *)((char *)&((ItemMenu *)itemMenu)->layout),
+        Layout_FindPart((Layout *)(((char *)&((ItemMenu *)itemMenu)->layout)), g_ItemMenuSharX00Part), (Vec2 *)&p2);
+    LayoutColor c2 =
+        Layout_GetPartColorNamed((Layout *)((char *)&((ItemMenu *)itemMenu)->layout), g_ItemMenuSharX00Part);
     Pos2 p3(0.0f, 0.0f);
-    Layout_GetPartPos(((char *)&((ItemMenu *)itemMenu)->layout),
-        Layout_FindPart((Layout *)(((char *)&((ItemMenu *)itemMenu)->layout)), g_ItemMenuSharNo01Part), &p3);
+    Layout_GetPartPos((Layout *)((char *)&((ItemMenu *)itemMenu)->layout),
+        Layout_FindPart((Layout *)(((char *)&((ItemMenu *)itemMenu)->layout)), g_ItemMenuSharNo01Part), (Vec2 *)&p3);
     p3.x += g_SmallDigitWidth;
     p3.y -= 2.0f;
-    Color c3 = Layout_GetPartColorNamed(((char *)&((ItemMenu *)itemMenu)->layout), g_ItemMenuSharNo01Part);
+    LayoutColor c3 =
+        Layout_GetPartColorNamed((Layout *)((char *)&((ItemMenu *)itemMenu)->layout), g_ItemMenuSharNo01Part);
     Pos2 p4(0.0f, 0.0f);
-    Layout_GetPartPos(((char *)&((ItemMenu *)itemMenu)->layout),
-        Layout_FindPart((Layout *)(((char *)&((ItemMenu *)itemMenu)->layout)), g_ItemMenuItemIcon00Part), &p4);
+    Layout_GetPartPos((Layout *)((char *)&((ItemMenu *)itemMenu)->layout),
+        Layout_FindPart((Layout *)(((char *)&((ItemMenu *)itemMenu)->layout)), g_ItemMenuItemIcon00Part), (Vec2 *)&p4);
     p4.x -= 2.0f;
-    Color c4 = Layout_GetPartColorNamed(((char *)&((ItemMenu *)itemMenu)->layout), g_ItemMenuItemIcon00Part);
+    LayoutColor c4 =
+        Layout_GetPartColorNamed((Layout *)((char *)&((ItemMenu *)itemMenu)->layout), g_ItemMenuItemIcon00Part);
     for (int i = 0; i < 6; i++) {
         Hide(&((ItemMenu *)itemMenu)->rows[i].icon);
         Hide(&((ItemMenu *)itemMenu)->rows[i].icon2);
@@ -114,21 +110,22 @@ void ItemMenu_DrawList(ItemMenu *itemMenu)
         Hide(&((ItemMenu *)itemMenu)->rows[i].surfaceF0);
     }
     if (n == 0)
-        Layout_DrawText(((char *)&((ItemMenu *)itemMenu)->layout), &p0, &g_LayoutTextScale, "-NO DATA-", c0.v, 16, 3);
+        Layout_DrawText((Layout *)((char *)&((ItemMenu *)itemMenu)->layout), (const Vec2 *)&p0, &g_LayoutTextScale,
+            "-NO DATA-", c0.word, 16, 3);
     else if (((ItemMenu *)itemMenu)->tab == 0) {
         for (int i = 0; i < n; i++) {
             int e = 0;
             EquipEntry *item = (EquipEntry *)ItemMenu_GetItemAt((int)((ItemMenu *)itemMenu), data->itemScroll + i, &e);
             if (!item)
                 continue;
-            int k0 = c0.v, k1 = c2.v, k2 = c3.v;
+            int k0 = c0.word, k1 = c2.word, k2 = c3.word;
             if (i == data->itemRow) {
                 k0 = (c0.a << 24) | 0x4C4C06;
                 k1 = (c2.a << 24) | 0x4C4C06;
                 k2 = (c3.a << 24) | 0x4C4C06;
             }
-            Layout_DrawText(
-                ((char *)&((ItemMenu *)itemMenu)->layout), &p0, &g_LayoutTextScale, item->param.name, k0, 0, 3);
+            Layout_DrawText((Layout *)((char *)&((ItemMenu *)itemMenu)->layout), (const Vec2 *)&p0, &g_LayoutTextScale,
+                item->param.name, k0, 0, 3);
             p0.y += 21.0f;
             (*(Pos2 *)&((ItemMenu *)itemMenu)->rows[i].icon.pos) = p1;
             SetAlpha(&((ItemMenu *)itemMenu)->rows[i].icon, c1);
@@ -154,14 +151,14 @@ void ItemMenu_DrawList(ItemMenu *itemMenu)
                 (EquipEntry *)ItemMenu_GetEquipAt((int)((ItemMenu *)itemMenu), data->equipScroll + i, (int)&e);
             if (!item)
                 continue;
-            int k0 = c0.v, k1 = c2.v, k2 = c3.v;
+            int k0 = c0.word, k1 = c2.word, k2 = c3.word;
             if (i == data->equipRow) {
                 k0 = (c0.a << 24) | 0x4C4C06;
                 k1 = (c2.a << 24) | 0x4C4C06;
                 k2 = (c3.a << 24) | 0x4C4C06;
             }
-            Layout_DrawText(
-                ((char *)&((ItemMenu *)itemMenu)->layout), &p0, &g_LayoutTextScale, item->param.name, k0, 0, 3);
+            Layout_DrawText((Layout *)((char *)&((ItemMenu *)itemMenu)->layout), (const Vec2 *)&p0, &g_LayoutTextScale,
+                item->param.name, k0, 0, 3);
             p0.y += 21.0f;
             (*(Pos2 *)&((ItemMenu *)itemMenu)->rows[i].icon.pos) = p1;
             SetAlpha(&((ItemMenu *)itemMenu)->rows[i].icon, c1);

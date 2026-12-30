@@ -69,6 +69,9 @@ Actor *Actor_GetPartnerOrLeader(Actor *actor);
 void Actor_MakePartner(const char *name);
 void Actor_ShowByName(const char *name, int show);
 
+Mat4 Actor_GetWorldMatrix(Actor *actor);
+Mat4 Actor_GetHeadMatrix(Actor *actor);
+Mat4 Actor_GetBodyMatrix(Actor *actor);
 AnyVec3 *Actor_GetPos(Actor *actor, AnyVec3 *out);
 Vec3WA *Actor_BackupPos(Actor *actor);
 void Actor_SetPos(Actor *actor, float x, float y, float z);
@@ -230,7 +233,7 @@ void Actor_SetHiShape(Actor *actor, int shown);
 void Actor_ShowCheek(Actor *actor, int show);
 void Actor_ShowGlasses(Actor *actor, int show);
 void Actor_ShowShape(Actor *actor, const char *name, int show);
-void Actor_ShowWeapon(Actor *actor, unsigned int weapon, int show);
+void Actor_ShowWeapon(Actor *actor, int weapon, int show);
 void Actor_UpdateFace(Actor *actor);
 void Actor_UpdateBlink(Actor *actor);
 void Actor_BlinkBone(Actor *actor);

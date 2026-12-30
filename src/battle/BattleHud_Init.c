@@ -1,3 +1,4 @@
+#include "game/layout_funcs.h"
 #include "game/array_funcs.h"
 #include "game/battle_hud.h"
 #include "game/scroll_bar_funcs.h"
@@ -10,13 +11,10 @@
 #include "game/surface_funcs.h"
 #include "game/fade_rect_funcs.h"
 
-int Layout_Ctor();
-int Layout_Init();
-
 BattleHud *BattleHud_Init(BattleHud *hud)
 
 {
-    Layout_Init();
+    Layout_Init((Layout *)hud);
     Layout_Init(&hud->supportLayout);
     __vec_new(hud->damageLayouts, 2, 0x60, Layout_Init);
     Layout_Init(&hud->resultLayout);

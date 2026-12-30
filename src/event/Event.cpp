@@ -124,7 +124,7 @@ void Event_Update(Event *event)
         if (g_GameState.flags & 0x20000000)
             break;
         event->script.pc = Script_RunAt(&event->script, event->script.pc);
-        script = (Script *)Field_GetScript();
+        script = Field_GetScript();
         if (script) {
             int i;
             for (i = 0; i < script->subCount; i++) {
@@ -151,7 +151,7 @@ void Event_Update(Event *event)
 
 void Event_Draw(int p0)
 {
-    int r0 = Field_GetScript();
+    int r0 = (int)Field_GetScript();
     if (!(r0 == 0)) {
         RenderTask_DrawAll(r0);
     }
@@ -512,7 +512,7 @@ void Event_HidePicture(Event *event, int id)
 
 void Event_SetPictureNegatePriority(int *arg0, int arg1)
 {
-    EventPicture *r0 = (EventPicture *)Event_FindPicture((Event *)arg0, arg1);
+    EventPicture *r0 = Event_FindPicture((Event *)arg0, arg1);
     if (r0 == 0) {
         return;
     }
@@ -721,7 +721,7 @@ int Event_HasEffectFile(Event *event, int id)
 
 void Event_PrepareScript(Event *event)
 {
-    Script *script = (Script *)Field_GetScript();
+    Script *script = Field_GetScript();
     event->script.base = script->base;
     event->script.exitCode = script->exitCode;
     event->script.owner = script->owner;

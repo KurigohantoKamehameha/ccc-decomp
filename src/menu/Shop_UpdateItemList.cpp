@@ -1,3 +1,4 @@
+#include "game/menu_input_funcs.h"
 #include "game/item_param.h"
 #include "game/screen_state.h"
 #include "game/byte_flag.h"
@@ -20,11 +21,6 @@
 extern "C" {
 
 extern const ScreenStateFunc Shop_UpdateCategoryMenu_method;
-bool MenuInput_IsCirclePressed(int);
-int MenuInput_IsCrossPressed(unsigned char);
-int MenuInput_IsSquarePressed(unsigned char);
-int MenuInput_ScrollList(int *, int *, int, int);
-void PopupDialog_SetSelection(void *, int);
 }
 
 inline void Off(Surface *surface)
@@ -207,7 +203,7 @@ void Shop_UpdateItemList(Shop *shop)
     case 8:
         shop->itemListReady = 1;
         PopupDialog_SetNoPause(&shop->dialog, 0);
-        PopupDialog_SetSelection(&shop->dialog, 1);
+        PopupDialog_SetLayer(&shop->dialog, 1);
         int id = 10;
         PopupDialog_SetMode(&shop->dialog, 1);
         PopupDialog_SetText(&shop->dialog, (const char *)Chunk_Find(&shop->text, id), 0);

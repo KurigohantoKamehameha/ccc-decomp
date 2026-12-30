@@ -72,7 +72,7 @@ int Battle_GetVsType(Battle *battle);
 int Battle_HadHouguCmd(int index);
 void Battle_HandleSuspend(void);
 int Battle_HasDeadUnit(Battle *battle);
-int Battle_HasExtraSkillAt(Battle *battle, int n);
+bool Battle_HasExtraSkillAt(Battle *battle, int n);
 int Battle_HasFoeCharaFlag(Battle *o);
 int Battle_HasFoeSkill10(void *arg0);
 int Battle_HasHouguCmd(int index, unsigned char includeUsed);

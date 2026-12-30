@@ -7,6 +7,16 @@ typedef struct HitEffectTotal {
     int count;
     int turns[2];
     int values[2];
+#ifdef __cplusplus
+    HitEffectTotal()
+    {
+        count = 0;
+        for (int i = 0; i < 2; i++) {
+            values[i] = 0;
+            turns[i] = 0;
+        }
+    }
+#endif
 } HitEffectTotal;
 
 typedef struct HitEffects {

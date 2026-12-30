@@ -1,3 +1,4 @@
+#include "game/motion_pak_funcs.h"
 #include "game/field_model.h"
 #include "game/battle_prop.h"
 #include "game/battle_prop_funcs.h"
@@ -8,7 +9,6 @@
 #include "game/uv_anim_data_funcs.h"
 
 extern "C" {
-MotionPak *MotionPak_Load(int, unsigned char);
 }
 
 BattleProp *BattleProp_Ctor(BattleProp *prop)
@@ -36,7 +36,7 @@ void BattleProp_FreeModel(BattleProp *prop)
     (*(int *)&prop->model) = 0;
 }
 
-int BattleProp_LoadMotions(BattleProp *prop, int file)
+int BattleProp_LoadMotions(BattleProp *prop, const char *file)
 {
     int i;
     if (file) {
@@ -50,15 +50,13 @@ int BattleProp_LoadMotions(BattleProp *prop, int file)
     return 0;
 }
 
-int MotionPak_Release();
-
 void BattleProp_FreeMotions(BattleProp *prop)
 {
     int i;
     if (prop->model && prop->motions) {
         for (i = 0; i < prop->motions->count; i++)
             Model_RemoveMotion((Model *)prop->model->models, (Motion *)((char *)prop->motions->motions + i * 8));
-        MotionPak_Release();
+        MotionPak_Release(prop->motions);
     }
 }
 

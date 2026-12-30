@@ -1,10 +1,9 @@
 #ifndef GAME_SELECTION_PARTS_H
 #define GAME_SELECTION_PARTS_H
 
+#include "game/layout_funcs.h"
+
 extern int g_ShopBgParts[3], g_ShopMenuFontParts[3];
-extern int Layout_FindPart(void *, int);
-extern void Layout_ResetParts(void *);
-extern void Layout_BindSwapX(void *, int, int);
 
 typedef struct Selection { int current; } Selection;
 typedef struct SelectScreen {
@@ -24,9 +23,9 @@ typedef struct SelectScreen {
 static inline void BindPart(SelectScreen *s, const int *ids, int slot, int index)
 {
     int id = ids[index];
-    int a = Layout_FindPart(s->layout, ids[slot]);
-    int b = Layout_FindPart(s->layout, id);
-    Layout_BindSwapX(s->layout, a, b);
+    int a = Layout_FindPart((Layout *)s->layout, (const char *)ids[slot]);
+    int b = Layout_FindPart((Layout *)s->layout, (const char *)id);
+    Layout_BindSwapX((Layout *)s->layout, a, b);
 }
 
 #endif

@@ -1,6 +1,8 @@
 #ifndef GAME_SCREEN_FX_FUNCS_H
 #define GAME_SCREEN_FX_FUNCS_H
 
+#include "game/bool.h"
+
 typedef struct Rect Rect;
 typedef struct ScreenBuffers ScreenBuffers;
 
@@ -24,7 +26,7 @@ int ScreenFx_IsFadeDone(void);
 int ScreenFx_IsFieldFadeDone(void);
 void ScreenFx_Reset(void);
 void ScreenFx_SaveOrRestore(int mode);
-void ScreenFx_SetFilterOn(int enabled);
+void ScreenFx_SetFilterOn(bool enabled);
 void ScreenFx_Smooth(int addr, int size, int count);
 void ScreenFx_StartFade(int a, int b, int c, int d);
 void ScreenFx_StartFieldFade(int a, int b, int c);

@@ -1,4 +1,7 @@
+#include "game/skill_funcs.h"
+#include "game/battle_unit_funcs.h"
 #include "game/battle.h"
+#include "game/hit_effect_params.h"
 #include "game/vec_copy.h"
 #include "game/battle_unit.h"
 #include "game/battle_hud_funcs.h"
@@ -7,38 +10,7 @@
 #include "game/battle_funcs.h"
 #include "game/chara_funcs.h"
 
-inline Pos3W V0()
-{
-    Pos3W z;
-    z.z = z.y = z.x = 0.0f;
-    return z;
-}
 struct Unit;
-
-struct R {
-    int frame;
-    Unit *source;
-    int sound, bone, effect, addsEffect, action;
-    Pos3W v;
-    unsigned char applies, mode;
-
-    R(const R &o)
-        : frame(o.frame), source(o.source), sound(o.sound), bone(o.bone), effect(o.effect), addsEffect(o.addsEffect),
-          action(o.action), v(o.v), applies(o.applies), mode(o.mode)
-    {
-    }
-
-    R()
-    {
-        action = -1;
-        addsEffect = -1;
-        frame = -1;
-        source = 0;
-        v = V0();
-        applies = 1;
-        mode = 0;
-    }
-};
 
 struct Fg {
     int v[7][3];
@@ -138,19 +110,6 @@ struct Sides {
 };
 
 extern "C" {
-float BattleUnit_GetMagicAttackMod(Unit *);
-float BattleUnit_GetMagicDefenseMod(Unit *);
-float BattleUnit_GetAttackMod(Unit *, int);
-float BattleUnit_GetDefenseMod(Unit *);
-float BattleUnit_GetCritMod(Unit *);
-int BattleUnit_GetDamageCut(Unit *);
-unsigned char Skill_Apply(int, int, SkillParams *, int *);
-bool BattleUnit_StealBuffs(Unit *, Unit *);
-int BattleUnit_ApplyCure(Unit *, int, int);
-int BattleUnit_TryAddEffect(Unit *, int, int, int, int, int, int, int, bool);
-void BattleUnit_ReactToHit(Unit *);
-void BattleUnit_StartHitEffect(Unit *, R);
-void BattleUnit_PlayHitEffect(Unit *);
 }
 
 inline bool Bt(const int (*f)[3], int i, int n)
@@ -190,9 +149,7 @@ inline void SetCrit(SkillParams *skillParams, const Unit *unit)
     skillParams->reduction = unit->state == 8 ? 2 : 0;
 }
 
-extern "C" int Skill_GetMpCost(int id, Actor *actor, unsigned char force);
-
-extern "C" void BattleUnit_ApplySkill(BattleUnit *unit, BattleUnit *target, R r, SkillParams a)
+extern "C" void BattleUnit_ApplySkill(BattleUnit *unit, BattleUnit *target, HitEffectParams r, SkillParams a)
 {
     SetCrit(&a, (Unit *)target);
     bool b0 = false;
@@ -209,13 +166,13 @@ extern "C" void BattleUnit_ApplySkill(BattleUnit *unit, BattleUnit *target, R r,
     }
     if (r.applies) {
         int x = ((Unit *)unit)->actor, y = ((Unit *)target)->actor;
-        a.magicAttackMod = BattleUnit_GetMagicAttackMod((Unit *)unit);
-        a.magicDefenseMod = BattleUnit_GetMagicDefenseMod((Unit *)target);
-        a.attackMod = BattleUnit_GetAttackMod((Unit *)unit, 0);
-        a.defenseMod = BattleUnit_GetDefenseMod((Unit *)target);
-        a.critMod = BattleUnit_GetCritMod((Unit *)unit);
-        a.targetCritMod = BattleUnit_GetCritMod((Unit *)target);
-        a.damageCut = BattleUnit_GetDamageCut((Unit *)target);
+        a.magicAttackMod = BattleUnit_GetMagicAttackMod(unit);
+        a.magicDefenseMod = BattleUnit_GetMagicDefenseMod(target);
+        a.attackMod = BattleUnit_GetAttackMod(unit, 0);
+        a.defenseMod = BattleUnit_GetDefenseMod(target);
+        a.critMod = BattleUnit_GetCritMod(unit);
+        a.targetCritMod = BattleUnit_GetCritMod(target);
+        a.damageCut = BattleUnit_GetDamageCut(target);
         int k24 = SkillData_Get24(a.id);
         bool b1 = false;
         if (kind == 0xF || kind == 0x20) {
@@ -258,7 +215,7 @@ extern "C" void BattleUnit_ApplySkill(BattleUnit *unit, BattleUnit *target, R r,
                 b1 = true;
             }
         }
-        unsigned char ok = Skill_Apply(x, y, &a, &kind);
+        bool ok = Skill_Apply((void *)x, (void *)y, &a, &kind);
         if (kind == 0x25 && a.hp > 0) {
             int h = (int)(float)a.hp;
             Chara_AddHp((Actor *)x, h);
@@ -267,11 +224,11 @@ extern "C" void BattleUnit_ApplySkill(BattleUnit *unit, BattleUnit *target, R r,
                 BattleHud_ShowRecovery(b->hud, ((Unit *)unit)->side, h, -1, 0xC, 0, 0, 0);
         }
         if (kind == 0x26) {
-            if (BattleUnit_StealBuffs((Unit *)target, (Unit *)unit))
+            if (BattleUnit_StealBuffs(target, (Unit *)unit))
                 ((Unit *)unit)->Mark(0x4000);
         } else if (kind == 0x27)
             k24 = 2;
-        if (BattleUnit_ApplyCure((Unit *)target, kind, k24)) {
+        if (BattleUnit_ApplyCure(target, kind, k24)) {
             if (kind == 0x27)
                 ((Unit *)unit)->Mark(0x4000);
             else {
@@ -286,8 +243,7 @@ extern "C" void BattleUnit_ApplySkill(BattleUnit *unit, BattleUnit *target, R r,
         if (r.addsEffect) {
             int c1 = SkillData_Get12(a.id), c2 = SkillData_Get14(a.id), c3 = SkillData_Get1E(a.id),
                 c4 = SkillData_Get20(a.id), c5 = SkillData_Get22(a.id);
-            BattleUnit_TryAddEffect(
-                (Unit *)target, c1, c2, c3, c4, c5, SkillData_Get24(a.id), ((Unit *)unit)->side, true);
+            BattleUnit_TryAddEffect(target, c1, c2, c3, c4, c5, SkillData_Get24(a.id), ((Unit *)unit)->side, true);
             if (kind == 0xB && a.id != 0x24) {
                 int side = 0;
                 if (((Unit *)target)->side == 0 || ((Unit *)target)->side == 2)
@@ -312,14 +268,14 @@ extern "C" void BattleUnit_ApplySkill(BattleUnit *unit, BattleUnit *target, R r,
             ((Unit *)unit)->AddDamage(a.hp);
         }
         if (a.reduction && !b0) {
-            BattleUnit_ReactToHit((Unit *)target);
+            BattleUnit_ReactToHit(target);
             ((Unit *)unit)->Mark(1);
         } else if (b1) {
-            R q;
+            HitEffectParams q;
             q.sound = -1;
             q.bone = 7;
             q.effect = 0x100700A;
-            BattleUnit_StartHitEffect((Unit *)target, q);
+            BattleUnit_StartHitEffect(target, q);
             ((Unit *)target)->reactFlags &= ~2;
             ((Unit *)unit)->Mark(2);
         }
@@ -335,7 +291,7 @@ extern "C" void BattleUnit_ApplySkill(BattleUnit *unit, BattleUnit *target, R r,
             if (b)
                 BattleHud_ShowRecovery(b->hud, ((Unit *)target)->side, -1, v, 0xC, 0, 0, 0);
             r.action = 8;
-            BattleUnit_PlayHitEffect((Unit *)target);
+            BattleUnit_PlayHitEffect(target);
             ((Unit *)unit)->Mark(1);
         }
     } else if (a.reduction)
@@ -344,5 +300,5 @@ extern "C" void BattleUnit_ApplySkill(BattleUnit *unit, BattleUnit *target, R r,
         r.action = -1;
     if (a.reduction && !b0)
         r.action = -1;
-    BattleUnit_StartHitEffect((Unit *)target, r);
+    BattleUnit_StartHitEffect(target, r);
 }

@@ -2,13 +2,14 @@
 #define GAME_OPTION_CONFIG_FUNCS_H
 
 typedef struct OptionConfig OptionConfig;
+typedef struct SaveConfig SaveConfig;
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 OptionConfig *OptionConfig_Ctor(OptionConfig *config);
 void OptionConfig_Set(OptionConfig *config, int messageSpeed, int voiceEnabled, int bgmVolume, int voiceVolume, int p5, int difficulty, int p7);
-void OptionConfig_ToSaveConfig(OptionConfig *optionConfig, void *inArg);
+SaveConfig OptionConfig_ToSaveConfig(OptionConfig *config);
 #ifdef __cplusplus
 }
 #endif

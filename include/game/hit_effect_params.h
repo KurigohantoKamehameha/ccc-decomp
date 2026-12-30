@@ -5,6 +5,17 @@
 
 struct BattleUnit;
 
+struct UnitHit {
+    int damage;
+    int action;
+    BattleUnit *source;
+    int sound;
+    int bone;
+    int effect;
+    int cmdKind;
+    int extra;
+};
+
 struct HitEffectParams {
     int frame;
     BattleUnit *source;
@@ -16,11 +27,14 @@ struct HitEffectParams {
     {
         action = -1;
         addsEffect = -1;
+        effect = -1;
+        bone = -1;
         frame = -1;
         source = 0;
         position = Pos3W(0.0f, 0.0f, 0.0f);
         applies = 1;
         mode = 0;
+        sound = 100;
     }
 };
 

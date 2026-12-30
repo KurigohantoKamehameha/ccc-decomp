@@ -1,3 +1,4 @@
+#include "game/field_funcs.h"
 #include "game/array_funcs.h"
 #include "game/actor_funcs.h"
 #include "game/script.h"
@@ -8,7 +9,6 @@
 #include "game/mem_globals.h"
 
 extern "C" {
-Script *Field_GetScript(void);
 }
 
 inline Script *NewSubScripts(Actor *actor)

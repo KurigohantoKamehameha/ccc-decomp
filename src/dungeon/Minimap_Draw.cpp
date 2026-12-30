@@ -1,3 +1,4 @@
+#include "game/gfx_cmd_funcs.h"
 #include "game/actor_flags.h"
 #include "game/angle.h"
 #include "game/actor_kinds.h"
@@ -55,8 +56,6 @@ struct Marks {
     struct Arr *ofs;
 };
 
-int GfxCmd_PushSprite(float, float, float, float, float, int, int, int, int, int, int);
-int GfxCmd_PushCallback(void (*)(void), int, int);
 extern const int g_MinimapKind0Images[2], g_MinimapKind1Images[2], g_MinimapKind4Images[2], g_MinimapDoorImages[2],
     g_MinimapKind6Images[2], g_MinimapKind7Images[2], g_MinimapKind8Images[2], g_MinimapReliefImages[2],
     g_MinimapRoadblockImages[2], g_MinimapGateImages[2], g_MinimapPlayerImages[2], g_MinimapEdgePlayerImages[2];
@@ -295,9 +294,9 @@ void Minimap_Draw(Minimap *map, Marks *marks, float X, float Y, Vec3 *center, in
                 dx = SX(dx);
                 dy = SY(dy);
                 if (kind == 2) {
-                    GfxCmd_PushCallback(Gfx_SetLinearFilter, 0, pri);
+                    GfxCmd_PushCallback((int)Gfx_SetLinearFilter, 0, pri);
                     PUSH(col, 0, 0, 0x1160006, 0, pri, dx, dy, 1.0f, 1.0f, 3.1415927f - Actor_GetYaw(actor));
-                    GfxCmd_PushCallback(Gfx_SetNearestFilter, 0, pri);
+                    GfxCmd_PushCallback((int)Gfx_SetNearestFilter, 0, pri);
                 } else if (none == actor->id) {
                     PUSH(col, 0, 0, 0x1160008, 0, pri, dx, dy, 2.0f, 2.0f, 0.0f);
                 } else {
@@ -403,7 +402,7 @@ void Minimap_Draw(Minimap *map, Marks *marks, float X, float Y, Vec3 *center, in
     }
     Actor *pl = Actor_FindByKind(ACTOR_KIND_PLAYER);
     if (pl) {
-        GfxCmd_PushCallback(Gfx_SetLinearFilter, 0, pri);
+        GfxCmd_PushCallback((int)Gfx_SetLinearFilter, 0, pri);
         if (mode == 0) {
             float ang = 3.1415927f - Actor_GetYaw(pl);
             PUSH(colA, 0, 0, g_MinimapPlayerImages[mode], 0, pri, X, Y, 1.0f, 1.0f, ang);
@@ -415,6 +414,6 @@ void Minimap_Draw(Minimap *map, Marks *marks, float X, float Y, Vec3 *center, in
             float ang = 3.1415927f - Actor_GetYaw(pl);
             PUSH(colA, 0, 0, g_MinimapEdgePlayerImages[mode], 0, pri, dx, dy, 1.0f, 1.0f, ang);
         }
-        GfxCmd_PushCallback(Gfx_SetNearestFilter, 0, pri);
+        GfxCmd_PushCallback((int)Gfx_SetNearestFilter, 0, pri);
     }
 }

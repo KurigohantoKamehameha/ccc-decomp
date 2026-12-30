@@ -1,3 +1,4 @@
+#include "game/effect_type_funcs.h"
 #include "game/battle.h"
 #include "game/battle_unit.h"
 #include "game/sound_funcs.h"
@@ -26,7 +27,6 @@ inline bool Any(BattleUnit *unit)
 }
 
 extern "C" {
-bool EffectType_TicksInPhase(int, bool);
 }
 
 struct Chan {

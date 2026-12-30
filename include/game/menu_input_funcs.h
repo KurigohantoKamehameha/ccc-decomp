@@ -9,7 +9,7 @@ typedef struct Selection Selection;
 extern "C" {
 #endif
 bool MenuInput_IsCirclePressed(int se);
-bool MenuInput_IsCrossPressed(int playSe);
+bool MenuInput_IsCrossPressed(bool playSe);
 bool MenuInput_IsDownPressed(bool playSe);
 bool MenuInput_IsDownRepeat(bool playSe);
 bool MenuInput_IsLHeld(void);

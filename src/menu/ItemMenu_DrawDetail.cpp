@@ -43,8 +43,6 @@ struct It {
 
 extern "C" {
 extern const char *g_ItemMenuFont01Part, *g_ItemMenuFont02Part, *g_ItemMenuMpNoPart, *g_ItemMenuItemHelp00Part;
-void Layout_DrawTextNamed(
-    void *, const char *, const Vec2 *, const char *, const Pos2 *, int, unsigned int, unsigned int, unsigned int);
 extern char g_ItemDetailMpText[0x40];
 extern const char s_fmt_02d_2[1];
 }
@@ -87,16 +85,16 @@ void ItemMenu_DrawDetail(ItemMenu *itemMenu)
         char *h = (char *)ItemMenu_GetItemAt((int)itemMenu, idx, &e);
         if (h) {
             if (itemMenu->helpTab == 0)
-                Layout_DrawTextNamed(((char *)&itemMenu->layout), g_ItemMenuFont01Part, &g_LayoutTextScale,
-                    ((Eq *)h)->a, &pos, 16, 3, -1, 0);
+                Layout_DrawTextNamed((Layout *)((char *)&itemMenu->layout), g_ItemMenuFont01Part, &g_LayoutTextScale,
+                    ((Eq *)h)->a, (const Vec2 *)&pos, 16, 3, -1, 0);
             else {
                 const char *t1 = h + 0x94;
                 h += 0xC4;
-                Layout_DrawTextNamed(
-                    ((char *)&itemMenu->layout), g_ItemMenuFont01Part, &g_LayoutTextScale, t1, &pos, 16, 3, -1, 0);
+                Layout_DrawTextNamed((Layout *)((char *)&itemMenu->layout), g_ItemMenuFont01Part, &g_LayoutTextScale,
+                    t1, (const Vec2 *)&pos, 16, 3, -1, 0);
                 pos.y += 21.0f;
-                Layout_DrawTextNamed(
-                    ((char *)&itemMenu->layout), g_ItemMenuFont01Part, &g_LayoutTextScale, h, &pos, 16, 3, -1, 0);
+                Layout_DrawTextNamed((Layout *)((char *)&itemMenu->layout), g_ItemMenuFont01Part, &g_LayoutTextScale, h,
+                    (const Vec2 *)&pos, 16, 3, -1, 0);
             }
         }
         mp = -1;
@@ -109,24 +107,24 @@ void ItemMenu_DrawDetail(ItemMenu *itemMenu)
                 const char *u = 0;
                 int v = 0, w = 0;
                 Equip_FormatEffectText((EquipParam *)h, (char **)&u, (const char **)&v, (const char **)&w);
-                Layout_DrawTextNamed(
-                    ((char *)&itemMenu->layout), g_ItemMenuFont01Part, &g_LayoutTextScale, t, &pos, 16, 3, -1, 0);
-                Layout_DrawTextNamed(
-                    ((char *)&itemMenu->layout), g_ItemMenuFont02Part, &g_LayoutTextScale, u, &pos, 16, 3, -1, 0);
+                Layout_DrawTextNamed((Layout *)((char *)&itemMenu->layout), g_ItemMenuFont01Part, &g_LayoutTextScale, t,
+                    (const Vec2 *)&pos, 16, 3, -1, 0);
+                Layout_DrawTextNamed((Layout *)((char *)&itemMenu->layout), g_ItemMenuFont02Part, &g_LayoutTextScale, u,
+                    (const Vec2 *)&pos, 16, 3, -1, 0);
                 pos.y = 21.0f;
                 t = (const char *)Equip_GetSkillName((EquipParam *)h);
                 Equip_GetSkillTexts((EquipParam *)h, &u, &v, &w);
-                Layout_DrawTextNamed(
-                    ((char *)&itemMenu->layout), g_ItemMenuFont01Part, &g_LayoutTextScale, t, &pos, 16, 3, -1, 0);
-                Layout_DrawTextNamed(
-                    ((char *)&itemMenu->layout), g_ItemMenuFont02Part, &g_LayoutTextScale, u, &pos, 16, 3, -1, 0);
+                Layout_DrawTextNamed((Layout *)((char *)&itemMenu->layout), g_ItemMenuFont01Part, &g_LayoutTextScale, t,
+                    (const Vec2 *)&pos, 16, 3, -1, 0);
+                Layout_DrawTextNamed((Layout *)((char *)&itemMenu->layout), g_ItemMenuFont02Part, &g_LayoutTextScale, u,
+                    (const Vec2 *)&pos, 16, 3, -1, 0);
             } else {
                 const char *t2 = h + 0x58, *t3 = h + 0x88;
-                Layout_DrawTextNamed(((char *)&itemMenu->layout), g_ItemMenuFont01Part, &g_LayoutTextScale,
-                    ((It *)h)->a, &pos, 16, 3, -1, 0);
+                Layout_DrawTextNamed((Layout *)((char *)&itemMenu->layout), g_ItemMenuFont01Part, &g_LayoutTextScale,
+                    ((It *)h)->a, (const Vec2 *)&pos, 16, 3, -1, 0);
                 pos.y += 21.0f;
-                Layout_DrawTextNamed(
-                    ((char *)&itemMenu->layout), g_ItemMenuFont01Part, &g_LayoutTextScale, t3, &pos, 16, 3, -1, 0);
+                Layout_DrawTextNamed((Layout *)((char *)&itemMenu->layout), g_ItemMenuFont01Part, &g_LayoutTextScale,
+                    t3, (const Vec2 *)&pos, 16, 3, -1, 0);
             }
             if (itemMenu->helpTab == 0)
                 mp = Equip_GetSkillData08((EquipParam *)h);

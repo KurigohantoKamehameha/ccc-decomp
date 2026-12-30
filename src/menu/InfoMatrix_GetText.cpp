@@ -1,3 +1,4 @@
+#include "game/info_matrix_funcs.h"
 #include "game/info_matrix.h"
 
 inline int Id(const InfoMatrixParams *self)
@@ -5,8 +6,6 @@ inline int Id(const InfoMatrixParams *self)
     const InfoMatrixParams *infoMatrixParams = self;
     return infoMatrixParams->chara;
 }
-
-extern "C" bool InfoMatrix_CheckRule(void *, int, int);
 
 extern "C" char *InfoMatrix_GetText(InfoMatrix *matrix, int i, int n, int m)
 {
@@ -17,8 +16,8 @@ extern "C" char *InfoMatrix_GetText(InfoMatrix *matrix, int i, int n, int m)
             return 0;
         if (m == 0) {
             int id = Id(&(*(InfoMatrixParams *)&matrix->params));
-            bool a = InfoMatrix_CheckRule(((char *)&matrix->rules), 6, id);
-            bool b = InfoMatrix_CheckRule(((char *)&matrix->rules), 7, id);
+            int a = InfoMatrix_CheckRule((MenuGroupData *)((char *)&matrix->rules), 6, id);
+            int b = InfoMatrix_CheckRule((MenuGroupData *)((char *)&matrix->rules), 7, id);
             if (a)
                 return p[i] + 0x6004;
             else if (b)
@@ -35,24 +34,24 @@ extern "C" char *InfoMatrix_GetText(InfoMatrix *matrix, int i, int n, int m)
             return 0;
         int id = Id(&(*(InfoMatrixParams *)&matrix->params));
         if (m == 0) {
-            bool a = InfoMatrix_CheckRule(((char *)&matrix->rules), 21, id);
-            bool b = InfoMatrix_CheckRule(((char *)&matrix->rules), 22, id);
+            int a = InfoMatrix_CheckRule((MenuGroupData *)((char *)&matrix->rules), 21, id);
+            int b = InfoMatrix_CheckRule((MenuGroupData *)((char *)&matrix->rules), 22, id);
             if (a)
                 return p[i] + 0x9004;
             else if (b)
                 return p[i] + 0xA804;
         }
         if (m == 1) {
-            bool a = InfoMatrix_CheckRule(((char *)&matrix->rules), 23, id);
-            bool b = InfoMatrix_CheckRule(((char *)&matrix->rules), 24, id);
+            int a = InfoMatrix_CheckRule((MenuGroupData *)((char *)&matrix->rules), 23, id);
+            int b = InfoMatrix_CheckRule((MenuGroupData *)((char *)&matrix->rules), 24, id);
             if (a)
                 return p[i] + 0xC004;
             else if (b)
                 return p[i] + 0xD804;
         }
         if (m == 2) {
-            bool a = InfoMatrix_CheckRule(((char *)&matrix->rules), 25, id);
-            bool b = InfoMatrix_CheckRule(((char *)&matrix->rules), 26, id);
+            int a = InfoMatrix_CheckRule((MenuGroupData *)((char *)&matrix->rules), 25, id);
+            int b = InfoMatrix_CheckRule((MenuGroupData *)((char *)&matrix->rules), 26, id);
             if (a)
                 return p[i] + 0xF004;
             else if (b)
@@ -66,16 +65,16 @@ extern "C" char *InfoMatrix_GetText(InfoMatrix *matrix, int i, int n, int m)
             return 0;
         int id = Id(&(*(InfoMatrixParams *)&matrix->params));
         if (m == 0) {
-            bool a = InfoMatrix_CheckRule(((char *)&matrix->rules), 12, id);
-            bool b = InfoMatrix_CheckRule(((char *)&matrix->rules), 13, id);
+            int a = InfoMatrix_CheckRule((MenuGroupData *)((char *)&matrix->rules), 12, id);
+            int b = InfoMatrix_CheckRule((MenuGroupData *)((char *)&matrix->rules), 13, id);
             if (a)
                 return p[i] + 0x12004;
             else if (b)
                 return p[i] + 0x13804;
         }
         if (m == 1) {
-            bool a = InfoMatrix_CheckRule(((char *)&matrix->rules), 14, id);
-            bool b = InfoMatrix_CheckRule(((char *)&matrix->rules), 15, id);
+            int a = InfoMatrix_CheckRule((MenuGroupData *)((char *)&matrix->rules), 14, id);
+            int b = InfoMatrix_CheckRule((MenuGroupData *)((char *)&matrix->rules), 15, id);
             if (a)
                 return p[i] + 0x15004;
             else if (b)

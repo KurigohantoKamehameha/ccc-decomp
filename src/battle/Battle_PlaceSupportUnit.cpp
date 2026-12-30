@@ -1,3 +1,4 @@
+#include "game/battle_funcs.h"
 #include "game/battle_movement.h"
 #include "game/actor.h"
 #include "game/vfpu_funcs.h"
@@ -5,7 +6,6 @@
 #include "game/battle_unit_funcs.h"
 
 extern "C" {
-void Battle_OffsetSupportPos(Battle *, const UnitPosition *, UnitPosition *, int, int);
 
 void Battle_PlaceSupportUnit(Battle *battle, int slot)
 {
@@ -34,7 +34,9 @@ void Battle_PlaceSupportUnit(Battle *battle, int slot)
     offset.x = delta.x;
     offset.y = delta.y;
     offset.z = delta.z;
-    Battle_OffsetSupportPos(battle, &offset, &position, slot == 3, 1);
+    Pos3W *direction = (Pos3W *)&offset, *place = (Pos3W *)&position;
+    bool side = slot == 3;
+    Battle_OffsetSupportPos(battle, direction, place, side, 1);
     Unit_Position(unit) = position;
     BattleUnit_SetTurnTarget(unit, 1, 1);
     Actor *actor = unit->actor;

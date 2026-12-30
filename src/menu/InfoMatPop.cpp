@@ -38,7 +38,6 @@ extern "C" {
 extern const PartId g_InfoMatPopParts[5];
 int __record_needed_destruction(int *, int *);
 extern int g_InfoMatPopGlobalDtorNode;
-extern void Layout_DrawTextNamed(void *, char *, float *, unsigned char *, Pos2 *, int, int, int, int);
 extern const char *g_InfoMatPopSharMtxIcon00Part;
 extern ScreenStateFunc InfoMatPop_NoState_method;
 extern const char s_interface_infomatpop_0000_dat[1], s_interface_infomatpop_0000_mob[1],
@@ -218,7 +217,8 @@ void InfoMatPop_Draw(void *o)
         ch = (unsigned char *)Chunk_Find(((O *)o)->text, 0);
         c.x = 0;
         c.y = g_LayoutTextOffsetY;
-        Layout_DrawTextNamed(((O *)o)->layout, s_font_00_2, ((float *)&g_LayoutTextScale), ch, &c, 0, 3, -1, 0);
+        Layout_DrawTextNamed((Layout *)(((O *)o)->layout), s_font_00_2, (const Vec2 *)((float *)&g_LayoutTextScale),
+            (const char *)ch, (const Vec2 *)&c, 0, 3, -1, 0);
     }
 }
 

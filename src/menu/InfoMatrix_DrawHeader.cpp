@@ -1,3 +1,5 @@
+#include "game/layout_funcs.h"
+#include "game/mob.h"
 #include "game/info_matrix.h"
 #include "game/vec.h"
 #include "game/layout.h"
@@ -9,17 +11,9 @@
 
 struct __attribute__((aligned(16))) A2 : Vec2 {};
 
-union Color {
-    struct {
-        unsigned char r, g, b, a;
-    };
-
-    int v;
-};
-
-inline int V(const Color *self)
+inline int V(const LayoutColor *self)
 {
-    return self->v;
+    return self->word;
 }
 
 extern "C" {
@@ -27,11 +21,7 @@ extern int g_InfoMatrixHeaderScaleReady, g_InfoMatrixHeaderSmallScaleReady, g_In
     g_InfoMatrixHeaderDigitSizeReady, g_InfoMatrixHeaderTallTextSizeReady;
 extern Vec2 g_InfoMatrixHeaderScale, g_InfoMatrixHeaderSmallScale, g_InfoMatrixHeaderTextSize,
     g_InfoMatrixHeaderDigitSize, g_InfoMatrixHeaderTallTextSize;
-void Layout_GetPartPos(Layout *, int, Vec2 *);
-Color Layout_GetPartColorNamed(Layout *, const char *);
 }
-
-extern "C" int Layout_FindPart(Layout *layout, const char *name);
 
 void InfoMatrix_DrawHeader(void *s, const char *t0, const char *t1, const char *n0, const char *n1)
 {
@@ -67,11 +57,11 @@ void InfoMatrix_DrawHeader(void *s, const char *t0, const char *t1, const char *
         pos.y = 0.0f;
         Layout_GetPartPos(&((InfoMatrix *)s)->layout170, Layout_FindPart(&((InfoMatrix *)s)->layout170, n0), &pos);
         pos.x -= g_InfoMatrixHeaderTextSize.x * 0.5f;
-        Color c, d;
+        LayoutColor c, d;
         c = Layout_GetPartColorNamed(&((InfoMatrix *)s)->layout170, n0);
         Text_DrawFormattedVec(&pos, &g_InfoMatrixHeaderScale, &g_InfoMatrixHeaderTextSize, t0, 0x1C, V(&c), 1, 0xE, 0);
         InfoMatrixParams *sub = &(*(InfoMatrixParams *)&((InfoMatrix *)s)->params);
-        Gfx_PushScissorRect(1, 0xE, 15.0f, 47.0f, 190.0f, 429.0f);
+        Gfx_PushScissorRect(15.0f, 47.0f, 190.0f, 429.0f, 1, 0xE);
         Layout_GetPartPos(&((InfoMatrix *)s)->layout170, Layout_FindPart(&((InfoMatrix *)s)->layout170, n1), &pos);
         pos.x -= g_InfoMatrixHeaderTallTextSize.x * 0.5f;
         pos.y -= sub->scroll * g_InfoMatrixHeaderTallTextSize.y;
@@ -80,7 +70,7 @@ void InfoMatrix_DrawHeader(void *s, const char *t0, const char *t1, const char *
         c.g = 0xDE;
         c.b = 0xBD;
         Text_DrawFormattedVec(
-            &pos, &g_InfoMatrixHeaderScale, &g_InfoMatrixHeaderTallTextSize, t1, 0x1C, c.v, 1, 0xE, 0);
+            &pos, &g_InfoMatrixHeaderScale, &g_InfoMatrixHeaderTallTextSize, t1, 0x1C, c.word, 1, 0xE, 0);
         ScrollBar_SetAlphaFromColor((ScrollBar *)(((char *)&((InfoMatrix *)s)->scrollBar)), V(&c));
         ScrollBar_Draw((ScrollBar *)(((char *)&((InfoMatrix *)s)->scrollBar)));
         Gfx_PushScreenScissor((void *)1, (void *)0xE);

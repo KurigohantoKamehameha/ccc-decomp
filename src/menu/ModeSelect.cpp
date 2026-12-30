@@ -1,3 +1,4 @@
+#include "game/popup_dialog_funcs.h"
 #include "game/shop.h"
 #include "game/mode_select.h"
 #include "game/chunk_funcs.h"
@@ -19,11 +20,9 @@
 #include "game/vec.h"
 
 extern "C" {
-int PopupDialog_CtorEx(int param_1, unsigned int param_2, unsigned int param_3);
 extern int g_ModeEasyParts[2];
 extern int g_ModeNormalParts[2];
 extern int g_ModeManiacParts[2];
-void PopupDialog_Draw(void *);
 extern const char s_interface_modeselect_modeselect_bin[1], s_interface_modeselect_modeselect_txb[1],
     s_interface_modeselect_modeselect_00_dat[1], s_interface_modeselect_0000_mob[1], s_shar_32x32[1], s_mode_ttl02[1],
     s_shar_icon[1];
@@ -53,9 +52,9 @@ int ModeSelect_Ctor(int menu)
     *(unsigned char **)(menu + 0x44) = (unsigned char *)&ModeSelect_vtable;
     Layout_Ctor((Layout *)(menu + 0x50));
     FileBuf_Ctor((FileRef *)(unsigned int *)(menu + 0xb0));
-    PopupDialog_CtorEx(menu + 0xc0, 2, 1);
-    *(unsigned int *)(menu + 0x48) = 0;
-    *(unsigned int *)(menu + 500) = 1;
+    PopupDialog_CtorEx((PopupDialog *)(menu + 0xc0), 2, 1);
+    *(int *)(menu + 0x48) = 0;
+    *(int *)(menu + 500) = 1;
     Task_AddChild(g_RootTask, (Task *)menu);
     ModeSelect_LoadAssets((ModeSelect *)menu);
     g_ModeSelect = (ModeSelect *)menu;
@@ -151,7 +150,7 @@ void ModeSelect_Draw(ModeSelect *select)
         }
         Mob_Draw((select->mob->layout), 0, 0, 0);
         MenuIndicator_Draw(&select->indicator);
-        PopupDialog_Draw(((char *)&select->dialog));
+        PopupDialog_Draw((PopupDialog *)((char *)&select->dialog));
         ModeSelect_DrawText(select);
     }
 }

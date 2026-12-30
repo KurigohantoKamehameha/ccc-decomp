@@ -1,3 +1,4 @@
+#include "game/vfpu_funcs.h"
 #include "game/panel_surface.h"
 #include "game/screen_state.h"
 #include "game/layout.h"
@@ -30,9 +31,9 @@ struct Ind {
     char p[0x24];
     int n;
     char q[0x18];
-    Pos2 pos;
+    Pos2W pos;
 
-    void SetPos(Pos2 v) { pos = v; }
+    void SetPos(Pos2W v) { pos = v; }
 
     void SetColor(LayoutColor c);
 };
@@ -56,12 +57,11 @@ extern const ScreenStateFunc ItemMenu_UpdateMain_method;
 extern const ScreenStateFunc ItemMenu_UpdateClose_method;
 extern const char *g_ItemMenuSharCsr00Part, *g_ItemMenuCodeIcon01Part, *g_ItemMenuSharColonPart,
     *g_ItemMenuShar32x3206Part;
-Pos2 Vfpu_Vec2Add(const Pos2 &, const Pos2 &);
 }
 
-inline Pos2 operator+(const Pos2 &a, const Pos2 &b)
+inline Pos2W operator+(const Pos2W &a, const Pos2W &b)
 {
-    return Vfpu_Vec2Add(a, b);
+    return Vfpu_Vec2Add(&a, &b);
 }
 
 inline void Ind::SetColor(LayoutColor c)
@@ -78,42 +78,42 @@ void ItemMenu_Update(ItemMenu *itemMenu)
         ItemMenu_IsState((ScreenState *)itemMenu->state, ItemMenu_UpdateClose_method))
         Layout_Update((Layout *)itemMenu->l50);
     MenuIndicator_Update((Layout *)&itemMenu->ind);
-    Pos2 out;
-    Pos2 pos(0.0f, 0.0f);
+    Pos2W out;
+    Pos2W pos(0.0f, 0.0f);
     Layout_GetPartPos(
-        (Layout *)itemMenu->l50, Layout_FindPart(itemMenu->l50, (int)g_ItemMenuSharCsr00Part), (Vec2 *)&pos);
+        (Layout *)itemMenu->l50, Layout_FindPart((Layout *)itemMenu->l50, g_ItemMenuSharCsr00Part), (Vec2 *)&pos);
     LayoutColor c = Layout_GetPartColorNamed((Layout *)itemMenu->l50, g_ItemMenuSharCsr00Part);
     Data t = itemMenu->d;
     int row = itemMenu->tab == 0 ? t.b : t.d;
-    Pos2 off(-1.0f, (float)row * 21.0f);
-    Pos2 at = Vfpu_Vec2Add(pos, off);
+    Pos2W off(-1.0f, (float)row * 21.0f);
+    Pos2W at = Vfpu_Vec2Add(&pos, &off);
     out = at;
     itemMenu->ind.pos = out;
     {
-        Pos2 z;
+        Pos2W z;
     }
     itemMenu->ind.SetColor(c);
-    Pos2 p1(0.0f, 0.0f);
+    Pos2W p1(0.0f, 0.0f);
     Layout_GetPartPos(
-        (Layout *)itemMenu->l50, Layout_FindPart(itemMenu->l50, (int)g_ItemMenuCodeIcon01Part), (Vec2 *)&p1);
+        (Layout *)itemMenu->l50, Layout_FindPart((Layout *)itemMenu->l50, g_ItemMenuCodeIcon01Part), (Vec2 *)&p1);
     LayoutColor c1 = Layout_GetPartColorNamed((Layout *)itemMenu->l50, g_ItemMenuCodeIcon01Part);
-    Pos2 p2(0.0f, 0.0f);
+    Pos2W p2(0.0f, 0.0f);
     Layout_GetPartPos(
-        (Layout *)itemMenu->l50, Layout_FindPart(itemMenu->l50, (int)g_ItemMenuSharColonPart), (Vec2 *)&p2);
+        (Layout *)itemMenu->l50, Layout_FindPart((Layout *)itemMenu->l50, g_ItemMenuSharColonPart), (Vec2 *)&p2);
     LayoutColor c2 = Layout_GetPartColorNamed((Layout *)itemMenu->l50, g_ItemMenuSharColonPart);
     for (int i = 0; i < 2; i++) {
-        (*(Pos2 *)&itemMenu->pair[i].a.pos) = p1;
+        (*(Pos2W *)&itemMenu->pair[i].a.pos) = p1;
         p1.y += 21.0f;
         SetAlpha(&itemMenu->pair[i].a, c1.word);
-        (*(Pos2 *)&itemMenu->pair[i].b.pos) = p2;
+        (*(Pos2W *)&itemMenu->pair[i].b.pos) = p2;
         p2.y += 21.0f;
         SetAlpha(&itemMenu->pair[i].b, c2.word);
     }
     LayoutColor c3 = Layout_GetPartColorNamed((Layout *)itemMenu->l50, g_ItemMenuShar32x3206Part);
     ScrollBar_SetAlphaFromColor((ScrollBar *)itemMenu->scrollBar, c3.word);
-    Pos2 p3(0.0f, 0.0f);
+    Pos2W p3(0.0f, 0.0f);
     Layout_GetPartPos(
-        (Layout *)itemMenu->l50, Layout_FindPart(itemMenu->l50, (int)g_ItemMenuShar32x3206Part), (Vec2 *)&p3);
+        (Layout *)itemMenu->l50, Layout_FindPart((Layout *)itemMenu->l50, g_ItemMenuShar32x3206Part), (Vec2 *)&p3);
     ScrollBar_SetPos((ScrollBar *)itemMenu->scrollBar, &p3);
     ScrollBar_Update((ScrollBar *)itemMenu->scrollBar);
     if (itemMenu->finished == 1)

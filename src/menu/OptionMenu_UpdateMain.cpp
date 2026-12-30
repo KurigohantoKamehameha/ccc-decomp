@@ -1,3 +1,5 @@
+#include "game/option_config_funcs.h"
+#include "game/menu_input_funcs.h"
 #include "game/screen_state.h"
 #include "game/save.h"
 #include "game/layout.h"
@@ -9,16 +11,6 @@ extern "C" {
 typedef unsigned char T;
 
 extern const ScreenStateFunc OptionMenu_UpdateClose_method;
-int MenuInput_IsCrossPressed(unsigned char);
-int MenuInput_IsSquarePressed(unsigned char);
-void OptionConfig_Set(OptionConfig *, int, int, int, int, int, int, int);
-SaveConfig OptionConfig_ToSaveConfig(OptionConfig *);
-int MenuInput_SelectUpDown(int *, int, int, unsigned char);
-int MenuInput_SelectLeftRight(int *, int, int, unsigned char, unsigned char);
-int MenuInput_SelectLeftRightRepeat(int *, int, int, unsigned char);
-int MenuInput_IsLeftPressed(int);
-int MenuInput_IsRightPressed(int);
-bool MenuInput_IsCirclePressed(int);
 }
 
 inline void Toggle(OptionMenu *optionMenu, unsigned char &v)

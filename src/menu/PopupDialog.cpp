@@ -1,3 +1,4 @@
+#include "game/vfpu_funcs.h"
 #include "game/popup_dialog.h"
 #include "game/dialog_globals.h"
 #include "game/file_buf_funcs.h"
@@ -18,7 +19,6 @@
 #include "game/vec_copy.h"
 
 extern "C" {
-extern Pos2 *Vfpu_Vec2Add(Pos2 *, const Pos2 *, const Pos2 *);
 extern const char s_shar_32x32_00_2[1], s_shar_32x32_01_2[1], s_shar_32x32_02_2[1], s_shar_32x32_03[1],
     s_shar_32x32_04[1], s_shar_32x32_05[1], s_shar_csr_00[1];
 }
@@ -172,14 +172,12 @@ int PopupDialog_Close(PopupDialog *dialog)
     return result;
 }
 
-inline Pos2 operator+(const Pos2 &a, const Pos2 &b)
+inline Pos2W operator+(const Pos2W &a, const Pos2W &b)
 {
-    Pos2 r;
-    Vfpu_Vec2Add(&r, &a, &b);
-    return r;
+    return Vfpu_Vec2Add(&a, &b);
 }
 
-inline Pos2 &operator+=(Pos2 &pos, const Pos2 &offset)
+inline Pos2W &operator+=(Pos2W &pos, const Pos2W &offset)
 {
     pos = pos + offset;
     return pos;
@@ -193,10 +191,10 @@ inline LayoutColor GetPartColor(Layout *layout, const char *part)
 void PopupDialog_PositionIcons(PopupDialog *panel)
 {
     if (panel->mode == 3 || panel->mode == 4 || panel->mode == 5 || panel->mode == 6) {
-        Pos2 pos(0.0f, 0.0f);
+        Pos2W pos(0.0f, 0.0f);
         Layout_GetPartPos(
-            &panel->layout, Layout_FindPart(&panel->layout, (int)(g_PopupDialogSharCsr00Part)), (Vec2 *)&pos);
-        Pos2 shift(0.0f, 0.0f);
+            &panel->layout, Layout_FindPart((Layout *)(&panel->layout), (g_PopupDialogSharCsr00Part)), (Vec2 *)&pos);
+        Pos2W shift(0.0f, 0.0f);
         if (panel->choice == 1)
             shift.y = 20.0f;
         Layout_SetPartOffsetNamed(&panel->layout, s_shar_32x32_02_2, (const Vec2 *)&shift);
@@ -204,8 +202,8 @@ void PopupDialog_PositionIcons(PopupDialog *panel)
         Layout_SetPriority(&panel->indicator, 14);
         Layout_SetLayer(&panel->indicator, panel->layer);
         pos += shift;
-        pos += (*(Pos2 *)&panel->offset);
-        *(Pos2 *)&panel->indicator.pos = pos;
+        pos += (*(Pos2W *)&panel->offset);
+        *(Pos2W *)&panel->indicator.pos = pos;
     }
 }
 

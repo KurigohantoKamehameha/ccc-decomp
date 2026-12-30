@@ -248,13 +248,16 @@ void Actor_UpdateLookPose(Actor *actor, unsigned char force)
     }
 }
 
-struct __attribute__((aligned(16))) M {
-    int m[12];
-    Vec3A pos;
+union M {
+    Mat4 words;
+
+    struct {
+        int m[12];
+        Vec3A pos;
+    };
 };
 
 extern "C" {
-M Actor_GetHeadMatrix(Actor *);
 }
 
 void Actor_GetHeadPos(Actor *actor, AnyVec3 *out)
@@ -265,7 +268,7 @@ void Actor_GetHeadPos(Actor *actor, AnyVec3 *out)
     }
     Vec3A v;
     M t;
-    t = Actor_GetHeadMatrix(actor);
+    t.words = Actor_GetHeadMatrix(actor);
     Vec3A *pv = &v;
     float x = t.pos.x, y = t.pos.y, z = t.pos.z;
     v.x = x;

@@ -261,6 +261,12 @@ typedef struct BattleUnit {
 
     bool HasCond(int flags) const { return (condFlags & flags) != 0; }
 
+    void SetCond(int flags) { condFlags |= flags; }
+
+    void ClearCond(int flags) { condFlags &= ~flags; }
+
+    bool HasReact(int flags) const { return (reactFlags & flags) != 0; }
+
     bool HasAilment(int flags) const { return (ailmentFlags & flags) != 0; }
 
     bool HasStatus(int status) const { return (statusMask & (1 << status)) != 0; }

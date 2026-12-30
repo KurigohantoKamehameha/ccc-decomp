@@ -1,3 +1,4 @@
+#include "game/gfx_funcs.h"
 #include "game/vec_copy.h"
 #include "game/gauge.h"
 #include "game/gauge_funcs.h"
@@ -8,7 +9,6 @@
 
 extern "C" {
 extern const TexColorVertex g_GaugeQuad[4];
-extern void Gfx_DrawPoly(TexColorVertex *, float, float, float, int, int, int, int, int);
 }
 
 Gauge *Gauge_Ctor(Gauge *gauge)
@@ -90,5 +90,5 @@ void Gauge_Draw(Gauge *gauge)
     q[2].color = gauge->color;
     q[3].color = gauge->color;
     q[3].x = (gauge->width * gauge->rate);
-    Gfx_DrawPoly(q, gauge->x, gauge->y, gauge->y, 0, 0, gauge->image, gauge->layer, gauge->priority);
+    Gfx_DrawPoly(q, gauge->x, gauge->y, 0, 0, gauge->image, gauge->layer, gauge->priority);
 }

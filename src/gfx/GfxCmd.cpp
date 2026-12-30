@@ -105,8 +105,8 @@ void GfxCmd_RunLayer(int layer, int back)
     }
 }
 
-int GfxCmd_PushSprite(int color, int blend, int flip, int texture, int layer, int priority, float centerX,
-    float centerY, float scaleX, float scaleY, float rotation)
+int GfxCmd_PushSprite(float centerX, float centerY, float scaleX, float scaleY, float rotation, int color, int blend,
+    int flip, int texture, int layer, int priority)
 {
     GfxSpriteCmd *cmd = (GfxSpriteCmd *)GfxCmd_New(0x2C);
     if (!cmd)
@@ -134,7 +134,7 @@ struct GfxBounds {
     int x0, y0, x1, y1;
 };
 
-int GfxCmd_PushScissor(Rect *rect, int layer, int priority, float dx, float dy)
+int GfxCmd_PushScissor(float dx, float dy, Rect *rect, int layer, int priority)
 {
     GfxRectCmd *cmd = (GfxRectCmd *)GfxCmd_New(0x18);
     if (cmd) {

@@ -1,4 +1,6 @@
+#include "game/battle_unit_funcs.h"
 #include "game/action_funcs.h"
+#include "game/hit_effect_params.h"
 #include "game/battle_unit.h"
 #include "game/battle.h"
 #include "game/vec_copy.h"
@@ -8,32 +10,7 @@
 #include "game/battle_funcs.h"
 #include "game/chara_funcs.h"
 
-struct R {
-    int frame;
-    BattleUnit *source;
-    int sound, bone, effect, addsEffect, action;
-    Pos3W v;
-    unsigned char applies, mode;
-
-    R(const R &o)
-        : frame(o.frame), source(o.source), sound(o.sound), bone(o.bone), effect(o.effect), addsEffect(o.addsEffect),
-          action(o.action), v(o.v), applies(o.applies), mode(o.mode)
-    {
-    }
-
-    R() {}
-};
-
 extern "C" {
-float BattleUnit_GetMagicDefenseMod(BattleUnit *);
-int BattleUnit_GetDamageCut(BattleUnit *);
-int BattleUnit_ApplyCure(BattleUnit *, int, int);
-int BattleUnit_TryAddEffect(BattleUnit *, int, int, int, int, int, int, int, bool);
-int BattleUnit_IsServant(BattleUnit *);
-int BattleUnit_PlayVoice(BattleUnit *, int, int);
-void BattleUnit_RefreshIdle(BattleUnit *);
-void BattleUnit_PlayHitEffect(BattleUnit *);
-void BattleUnit_StartHitEffect(BattleUnit *, R);
 }
 
 inline void AddC(int &a, int v)
@@ -69,7 +46,7 @@ inline int SetPos(int v)
     return r;
 }
 
-extern "C" void BattleUnit_ApplySupport(BattleUnit *unit, BattleUnit *battle, R r, Action action)
+extern "C" void BattleUnit_ApplySupport(BattleUnit *unit, BattleUnit *battle, HitEffectParams r, Action action)
 {
     unsigned int kv2801 = 1u;
     if (r.applies) {

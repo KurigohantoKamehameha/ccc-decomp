@@ -22,7 +22,7 @@ static inline int AtLeast(const int &amount, const int &minimum)
     return amount < minimum ? minimum : amount;
 }
 
-int Damage_CalcMagic(Actor *source, Actor *target, SkillDamage *hit, unsigned char drainMp)
+bool Damage_CalcMagic(Actor *source, Actor *target, SkillDamage *hit, unsigned char drainMp)
 {
     float base = Chara_GetMagic(source);
     if (base >= 128.0f)
@@ -54,7 +54,7 @@ int Damage_CalcMagic(Actor *source, Actor *target, SkillDamage *hit, unsigned ch
     } else {
         hit->hp = hp;
     }
-    int result = hp > 0;
+    bool result = hp > 0;
     if (hit->reduction)
         result = 0;
     if (hit->preview) {

@@ -1,3 +1,4 @@
+#include "game/var_funcs.h"
 #include "game/svt_select.h"
 #include "game/item_param.h"
 #include "game/chara_ids.h"
@@ -29,8 +30,6 @@ struct T {
 
 extern const ScreenStateFunc SvtSelect_UpdateMain_method;
 extern const ScreenStateFunc SvtSelect_Unload_method;
-int Var_Get(int);
-void Var_Set(int, int);
 
 inline int Level(int r)
 {

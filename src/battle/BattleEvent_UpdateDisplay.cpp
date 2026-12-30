@@ -24,7 +24,7 @@ extern "C" {
 #include "game/render_queue_globals.h"
 #include "game/chara_ids.h"
 
-void BattleEvent_UpdateDisplay(BattleUnit *unit, unsigned char submit)
+void BattleEvent_UpdateDisplay(BattleUnit *unit, bool submit)
 {
     if (unit->actor && unit->visible) {
         BattleUnit_ShowEffects(unit, 4, 1);

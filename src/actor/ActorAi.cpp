@@ -1,3 +1,4 @@
+#include "game/var_funcs.h"
 #include "game/actor.h"
 #include "game/actor_actions.h"
 #include "game/actor_fade.h"
@@ -59,7 +60,6 @@ using namespace vec_ops;
 
 extern "C" {
 extern const double g_TurnActionAngle;
-int Var_Get(int);
 extern const char s_hunt_e[1], s_mll[1];
 }
 

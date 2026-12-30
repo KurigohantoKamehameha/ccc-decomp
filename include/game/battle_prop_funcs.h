@@ -15,7 +15,7 @@ void BattleProp_FreeModel(BattleProp *prop);
 void BattleProp_FreeMotions(BattleProp *prop);
 int BattleProp_IsMotionDone(BattleProp *prop);
 int BattleProp_LoadModel(BattleProp *prop, int name, float speed);
-int BattleProp_LoadMotions(BattleProp *prop, int file);
+int BattleProp_LoadMotions(BattleProp *prop, const char *file);
 int BattleProp_LoadUvAnim(BattleProp *prop, int file);
 void BattleProp_PlayMotion(BattleProp *prop, int motion, bool loop);
 void BattleProp_PlayNextMotion(BattleProp *prop, int motion, bool loop);

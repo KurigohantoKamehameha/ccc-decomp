@@ -1,3 +1,5 @@
+#include "game/sg_list.h"
+#include "game/sg_list_funcs.h"
 #include "game/sg.h"
 #include "game/pak_funcs.h"
 #include "game/screen_state.h"
@@ -12,10 +14,6 @@
 
 extern "C" {
 
-struct T {
-    int w[0x40];
-};
-
 struct SgView {
     char p[0x50];
     char layout[0x60], layoutB0[0x60], layout110[0x60], profileLayout[0x60], profileBarLayout[0x60];
@@ -25,7 +23,7 @@ struct SgView {
     char f25C[4];
     Layout ind;
     char asset[0x32E0];
-    T t;
+    GalleryList t;
     char q[0x44];
     int openMode, openChara, savedVoice;
     char profileReady;
@@ -33,8 +31,6 @@ struct SgView {
 
 extern const ScreenStateFunc Sg_UpdateMain_method;
 extern const ScreenStateFunc Sg_Unload_method;
-T SgList_Get(void);
-void SgList_Dtor(T *, int);
 }
 
 inline void Tint3(SgView *sg, Layout *layout, LayoutColor c)
@@ -50,7 +46,7 @@ void Sg_UpdateOpen(SgView *menu)
         return;
     switch (menu->state) {
     case 0: {
-        T t = SgList_Get();
+        GalleryList t = SgList_Get();
         Pos2 p;
         menu->t = t;
         SgList_Dtor(&t, 2);
@@ -66,7 +62,7 @@ void Sg_UpdateOpen(SgView *menu)
         Layout_SetFlags(layout, g_LayoutHidden);
         Sg_SetupListParts((Sg *)menu);
         SgParams c = menu->info;
-        int v = menu->t.w[0x24 + c.entry];
+        int v = menu->t.ids[c.entry];
         SgAsset_Request(menu->asset, c.entry, v);
         MenuIndicator_Init(&menu->ind);
         LayoutColor k;

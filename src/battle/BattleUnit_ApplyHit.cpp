@@ -4,435 +4,174 @@
 #include "game/battle_hud_funcs.h"
 #include "game/hit_effects_funcs.h"
 #include "game/flag_funcs.h"
+#include "game/battle_unit_funcs.h"
 #include "game/battle_cmd_funcs.h"
 #include "game/battle_funcs.h"
 #include "game/chara_funcs.h"
 
-struct Group {
-    unsigned int flags[3];
-};
-struct BattleUnitView;
-
-struct Res {
-    int dmg, action;
-    BattleUnitView *src;
-    unsigned sound;
-    int bone, effect, slot, extra;
-};
-
-struct Id {
-    int v;
-};
-
-inline Id IdM(int a)
+inline int Clamp(const int &value, const int &low, const int &high)
 {
-    Id r;
-    r.v = a;
-    return r;
+    return value < low ? low : high < value ? high : value;
 }
 
-union Iu {
-    int v;
-    unsigned u;
-
-    void operator=(int a) { v = a; }
-};
-
-struct Sx {
-    int x;
-};
-
-struct Sa {
-    int x;
-};
-
-struct Sb {
-    int x;
-};
-
-struct Sc {
-    unsigned x;
-};
-
-struct Sd {
-    long x;
-};
-
-union Ua {
-    int x;
-    unsigned y;
-};
-
-struct Sh {
-    unsigned x : 32;
-};
-
-struct Bf {
-    int x : 32;
-};
-
-union Bits {
-    Sa sa;
-    Sb sb;
-    Sc sc;
-    Sd sd;
-    Ua ua;
-    Sh sh;
-    Bf bf;
-    int v;
-    unsigned int u;
-    long l;
-    unsigned long ul;
-    Sx s;
-
-    void Set(int m) { v |= m; }
-
-    void Clear(int m) { v &= ~m; }
-
-    bool Has(unsigned int m) const { return (u & m) != 0; }
-
-    void Set2(int m) { l |= m; }
-
-    void Clear2(int m) { s.x &= ~m; }
-
-    bool Has2(unsigned int m) const { return (u & m) != 0; }
-};
-
-struct A {
-    int frame, source;
-    Bits sound;
-    int bone, effect, addsEffect, action;
-    Pos3W v;
-    unsigned char b30, b31;
-
-    A()
-    {
-        action = -1;
-        addsEffect = -1;
-        frame = -1;
-        source = 0;
-        v = Pos3W(0.0f, 0.0f, 0.0f);
-        b30 = 1;
-        b31 = 0;
-    }
-};
-
-struct Contrib {
-    int count;
-    int turns[2];
-    int vals[2];
-
-    Contrib()
-    {
-        count = 0;
-        for (int i = 0; i < 2; i++) {
-            vals[i] = 0;
-            turns[i] = 0;
-        }
-    }
-};
-
-struct Args {
-    BattleUnitView *src, *dst;
-    int slot;
-    Contrib c0, c1, c2, c3, c4, c5, c6;
-};
-
-inline int Clamp(const int &v, const int &lo, const int &hi)
+inline void AddCharge(BattleUnit *unit, int amount)
 {
-    return v < lo ? lo : hi < v ? hi : v;
-}
-
-struct BattleUnitView {
-    void *actor;
-    BattleUnitView *foe;
-    char p8[0xC];
-    int side, kind;
-    char q[0x120];
-    int turnDamage;
-    unsigned int ailmentFlags;
-    char q3[0x38];
-    int stunTurns;
-    Group groups[7];
-    char q4[0xF50];
-    int actionAtk;
-    char q5[0x14];
-    Bits reactFlags, condFlags;
-    int chargeLevel;
-    char q6[0x108];
-    int damageTotal, hitFlags;
-};
-
-inline void Add(BattleUnitView *self, int n)
-{
-    if (self->chargeLevel < 10) {
-        self->chargeLevel += n;
-        self->chargeLevel = Clamp(self->chargeLevel, 0, 6);
+    if (unit->chargeLevel < 10) {
+        unit->chargeLevel += amount;
+        unit->chargeLevel = Clamp(unit->chargeLevel, 0, 6);
     }
 }
 
-inline bool Has(const BattleUnitView *self, unsigned int m)
-{
-    return (self->condFlags.v & m) != 0;
-}
-
-inline int N1144(const BattleUnitView *self)
-{
-    return self->chargeLevel;
-}
-
-inline void SetF(BattleUnitView *self, int m)
-{
-    self->condFlags.v |= m;
-}
-
-inline void ClF(BattleUnitView *self, int m)
-{
-    self->condFlags.v &= ~m;
-}
-
-inline void Drop(BattleUnitView *self, int m)
-{
-    if (Has(self, m))
-        ClF(self, m);
-}
-
-inline void Mv(BattleUnitView *self, int k)
-{
-    if (k == 1) {
-        SetF(self, 1);
-        if (Has(self, 2))
-            ClF(self, 2);
-    } else {
-        if (Has(self, 0x40))
-            ClF(self, 0x40);
-        SetF(self, 2);
-    }
-}
-
-inline void Mw(BattleUnitView *self, int k)
-{
-    SetF(self, k);
-    switch (k) {
-    case 1:
-        if (Has(self, 2))
-            ClF(self, 2);
-        break;
-    case 2:
-        break;
-    }
-}
-
-inline void Dr2(BattleUnitView *self, int m)
-{
-    if (!Has(self, m))
-        return;
-    ClF(self, m);
-}
-
-inline bool Hq(const BattleUnitView *self, unsigned int m)
-{
-    if (self->condFlags.v & m)
-        return true;
-    return false;
-}
-
-inline void Dr3(BattleUnitView *self, int m)
-{
-    if (Has(self, m)) {
-        ClF(self, m);
-        return;
-    }
-}
-
-inline void St(BattleUnitView *self, int m, bool on)
-{
-    if (on)
-        SetF(self, m);
-    else
-        ClF(self, m);
-}
-
-inline void Sx(BattleUnitView *self, int m)
-{
-    if (m)
-        SetF(self, m);
-}
-
-inline void Sy(BattleUnitView *self, int m)
-{
-    if (m == 0)
-        return;
-    SetF(self, m);
-}
-
-inline bool HasC(const BattleUnitView *self, unsigned int m)
-{
-    return (self->reactFlags.v & m) != 0;
-}
-
-struct CmdRow {
-    int v[67];
-};
-
-struct Cmds {
-    CmdRow c[2];
-
-    int Get(int i, int j)
-    {
-        const Cmds *t = this;
-        return t->c[i].v[j];
-    }
-};
-
-extern "C" {
-int BattleUnit_TryAddEffect(BattleUnitView *, int, int, int, int, int, int, int, bool);
-void BattleUnit_ApplyHpMpLoss(BattleUnitView *, int, int);
-void BattleUnit_PlayHitEffect(BattleUnitView *);
-void BattleUnit_StartHitEffect(BattleUnitView *, A);
-}
-
-inline bool HasAt(Group *group, int i, int j)
+inline bool HasEffect(EffectGroup *groups, int group, int effect)
 {
     int word, bit;
-    Flag_Split(j, &word, &bit);
-    return (group[i].flags[word] & (1 << bit)) != 0;
+    Flag_Split(effect, &word, &bit);
+    return (groups[group].flags[word] & (1 << bit)) != 0;
 }
 
-inline bool AnyAt(Group *group, int j)
+inline bool HasEffectInAnyGroup(EffectGroup *groups, int effect)
 {
-    int n = 0;
+    int count = 0;
     for (int i = 0; i < 7; i++)
-        if (HasAt(group, i, j))
-            n++;
-    return n > 0;
+        if (HasEffect(groups, i, effect))
+            count++;
+    return count > 0;
 }
 
-extern "C" int BattleUnit_ApplyHit(BattleUnitView *unit, Res src, bool cmp)
+inline int GetHand(const BattleSide *sides, int side, int slot)
 {
-    int res = src.action;
-    if (cmp) {
-        int d = Chara_GetAgility((Actor *)src.src->actor);
-        d -= Chara_GetAgility((Actor *)unit->actor);
-        if (d >= 0)
-            src.dmg = (int)((float)src.dmg * 9.0f * 0.125f);
-        src.dmg = (int)((float)src.dmg * 0.5f);
+    return sides[side].cmd[slot];
+}
+
+int BattleUnit_ApplyHit(BattleUnit *unit, UnitHit hit, bool halved)
+{
+    int action = hit.action;
+    if (halved) {
+        int lead = Chara_GetAgility(hit.source->actor);
+        lead -= Chara_GetAgility(unit->actor);
+        if (lead >= 0)
+            hit.damage = (int)((float)hit.damage * 9.0f * 0.125f);
+        hit.damage = (int)((float)hit.damage * 0.5f);
     }
-    Args a;
-    a.src = src.src;
-    a.dst = unit;
-    a.slot = src.slot;
-    HitEffects_Collect((HitEffects *)&a);
-    if (a.c2.count > 0) {
-        int pow = a.c2.vals[0] + a.c2.vals[1];
+    HitEffects effects;
+    effects.source = hit.source;
+    effects.target = unit;
+    effects.slot = hit.cmdKind;
+    HitEffects_Collect(&effects);
+    if (effects.stun.count > 0) {
+        int power = effects.stun.values[0] + effects.stun.values[1];
         int kind = 9, cmd = 0, who = 1, ex = 0;
-        BattleUnit_TryAddEffect(unit, kind, pow, cmd, who, a.c2.turns[0] + a.c2.turns[1], ex, src.src->side, true);
+        BattleUnit_TryAddEffect(
+            unit, kind, power, cmd, who, effects.stun.turns[0] + effects.stun.turns[1], ex, hit.source->side, true);
     }
-    if (a.c3.count > 0) {
-        int pow = a.c3.vals[0] + a.c3.vals[1];
+    if (effects.effect15.count > 0) {
+        int power = effects.effect15.values[0] + effects.effect15.values[1];
         int kind = 8, cmd = 0, who = 0, ex = 0;
-        BattleUnit_TryAddEffect(unit, kind, pow, cmd, who, a.c3.turns[0] + a.c3.turns[1], ex, src.src->side, true);
+        BattleUnit_TryAddEffect(unit, kind, power, cmd, who, effects.effect15.turns[0] + effects.effect15.turns[1], ex,
+            hit.source->side, true);
     }
-    if (a.c4.count > 0) {
-        if (src.src) {
-            Add(src.src, a.c4.turns[0] + a.c4.turns[1]);
+    if (effects.charge.count > 0) {
+        if (hit.source) {
+            AddCharge(hit.source, effects.charge.turns[0] + effects.charge.turns[1]);
         }
     }
-    if (a.c5.count > 0) {
-        int pow = a.c5.vals[0] + a.c5.vals[1];
+    if (effects.effect17.count > 0) {
+        int power = effects.effect17.values[0] + effects.effect17.values[1];
         int kind = 0x16, cmd = 0, who = 1, n = 2;
-        BattleUnit_TryAddEffect(unit, kind, pow, cmd, who, n, a.c5.turns[0] + a.c5.turns[1], src.src->side, true);
+        BattleUnit_TryAddEffect(unit, kind, power, cmd, who, n, effects.effect17.turns[0] + effects.effect17.turns[1],
+            hit.source->side, true);
     }
-    if (a.c0.count > 0) {
-        int n = (int)((float)(src.dmg * (a.c0.turns[0] + a.c0.turns[1])) / 100.0f);
-        Chara_AddHp((Actor *)src.src->actor, n);
+    if (effects.hpDrain.count > 0) {
+        int n = (int)((float)(hit.damage * (effects.hpDrain.turns[0] + effects.hpDrain.turns[1])) / 100.0f);
+        Chara_AddHp(hit.source->actor, n);
         Battle *b = Battle_Get();
         if (b)
-            BattleHud_ShowRecovery(b->hud, src.src->side, n, -1, 12, 0, 0, 0);
+            BattleHud_ShowRecovery(b->hud, hit.source->side, n, -1, 12, 0, 0, 0);
     }
     int mp = 0;
-    if (a.c1.count > 0) {
-        int n = (int)((float)(src.dmg * (a.c1.turns[0] + a.c1.turns[1])) / 100.0f);
-        Chara_AddMp((Actor *)src.src->actor, n);
+    if (effects.mpDrain.count > 0) {
+        int n = (int)((float)(hit.damage * (effects.mpDrain.turns[0] + effects.mpDrain.turns[1])) / 100.0f);
+        Chara_AddMp(hit.source->actor, n);
         mp = n;
         Battle *b = Battle_Get();
         if (b)
-            BattleHud_ShowRecovery(b->hud, src.src->side, -1, n, 12, 0, 0, 0);
+            BattleHud_ShowRecovery(b->hud, hit.source->side, -1, n, 12, 0, 0, 0);
     }
-    if (a.c6.count > 0) {
-        int pow = a.c6.vals[0] + a.c6.vals[1];
+    if (effects.effect34.count > 0) {
+        int power = effects.effect34.values[0] + effects.effect34.values[1];
         int kind = 0x11, cmd = 0, who = 0, n = 2;
-        BattleUnit_TryAddEffect(unit, kind, pow, cmd, who, n, a.c6.turns[0] + a.c6.turns[1], src.src->side, true);
+        BattleUnit_TryAddEffect(unit, kind, power, cmd, who, n, effects.effect34.turns[0] + effects.effect34.turns[1],
+            hit.source->side, true);
     }
     Battle *b = Battle_Get();
     if (b) {
         int id = -1;
-        if (src.src)
-            id = src.src->actionAtk;
+        if (hit.source)
+            id = hit.source->actionAtk;
         int e1 = AtkData_Get02(id), e2 = AtkData_Get04(id), e3 = AtkData_Get06(id), e4 = AtkData_Get08(id),
             e5 = AtkData_Get0A(id), e6 = AtkData_Get0C(id);
-        int k = BattleCmd_GetHitKind((*(Cmds *)&b->side).Get(unit->side, b->actionIdx));
-        bool ok = false;
-        if (e3 == 1 && k == 2)
-            ok = true;
-        else if (e3 == 2 && k == 1)
-            ok = true;
-        else if (e3 == 3 && k == 3)
-            ok = true;
+        int hitKind = BattleCmd_GetHitKind(GetHand(b->side, unit->side, b->actionIdx));
+        bool applies = false;
+        if (e3 == 1 && hitKind == 2)
+            applies = true;
+        else if (e3 == 2 && hitKind == 1)
+            applies = true;
+        else if (e3 == 3 && hitKind == 3)
+            applies = true;
         else if (e3 == 0)
-            ok = true;
-        if (ok && src.src)
-            BattleUnit_TryAddEffect(unit, e1, e2, e3, e4, e5, e6, src.src->side, true);
+            applies = true;
+        if (applies && hit.source)
+            BattleUnit_TryAddEffect(unit, e1, e2, e3, e4, e5, e6, hit.source->side, true);
     }
-    if (AnyAt(unit->groups, 0x18)) {
-        src.dmg = mp = 0;
-        if (src.src)
-            src.src->hitFlags |= 0x10000;
+    if (HasEffectInAnyGroup(unit->effects, 0x18)) {
+        hit.damage = mp = 0;
+        if (hit.source)
+            hit.source->hitFlags |= 0x10000;
     }
-    int dm = src.dmg;
-    if (src.src) {
-        src.src->damageTotal += dm;
-        src.src->turnDamage += dm;
+    int damage = hit.damage;
+    if (hit.source) {
+        hit.source->damageTotal += damage;
+        hit.source->turnDamage += damage;
     }
-    BattleUnit_ApplyHpMpLoss(unit, dm, mp);
-    if (Chara_GetHp((Actor *)unit->actor) <= 0)
-        unit->reactFlags.v = 0;
-    else if (src.src) {
-        SetF(src.src, 1);
-        if (Has(src.src, 2)) {
-            ClF(src.src, 2);
+    BattleUnit_ApplyHpMpLoss(unit, damage, mp);
+    if (Chara_GetHp(unit->actor) <= 0)
+        unit->reactFlags = 0;
+    else if (hit.source) {
+        hit.source->SetCond(1);
+        if (hit.source->HasCond(2)) {
+            hit.source->ClearCond(2);
         }
-        if (Has(src.src, 64)) {
-            ClF(src.src, 64);
-            SetF(src.src, 2);
+        if (hit.source->HasCond(64)) {
+            hit.source->ClearCond(64);
+            hit.source->SetCond(2);
         }
         if (b && Battle_GetChain(b) > 0)
-            SetF(src.src, 4);
+            hit.source->SetCond(4);
     }
-    bool any = AnyAt(unit->groups, 0x16);
-    if (res != -1) {
+    bool any = HasEffectInAnyGroup(unit->effects, 0x16);
+    if (action != -1) {
         if (any) {
-            res = 8;
-            src.action = res;
+            action = 8;
+            hit.action = action;
             BattleUnit_PlayHitEffect(unit);
-            if (src.src)
-                src.src->hitFlags |= 1;
+            if (hit.source)
+                hit.source->hitFlags |= 1;
         } else
-            unit->reactFlags.Set(1);
+            unit->reactFlags |= 1;
     }
-    A m;
-    m.sound.u = src.sound;
-    m.bone = src.bone;
-    m.effect = src.effect;
-    BattleUnit_StartHitEffect(unit, m);
-    if (res != -1 && unit->reactFlags.Has(2)) {
-        m.sound.u = src.sound;
-        m.bone = 7;
-        m.effect = 0x100700A;
-        BattleUnit_StartHitEffect(unit, m);
-        unit->reactFlags.Clear(2);
-        if (src.src)
-            src.src->hitFlags |= 2;
+    HitEffectParams params;
+    params.sound = hit.sound;
+    params.bone = hit.bone;
+    params.effect = hit.effect;
+    BattleUnit_StartHitEffect(unit, params);
+    if (action != -1 && unit->HasReact(2)) {
+        params.sound = hit.sound;
+        params.bone = 7;
+        params.effect = 0x100700A;
+        BattleUnit_StartHitEffect(unit, params);
+        unit->reactFlags &= ~2;
+        if (hit.source)
+            hit.source->hitFlags |= 2;
     }
-    return res;
+    return action;
 }

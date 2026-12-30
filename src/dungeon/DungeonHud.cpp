@@ -1,3 +1,5 @@
+#include "game/gfx_cmd_funcs.h"
+#include "game/number_funcs.h"
 #include "game/dungeon_hud.h"
 #include "game/actor_funcs.h"
 #include "game/actor_kinds.h"
@@ -42,12 +44,9 @@
 #include "game/vec_copy.h"
 
 extern "C" {
-extern int Number_CountDigits(int);
 extern const char *g_DungeonHudFloorDigitPart;
 extern const char *g_DungeonHudFloorPart;
 extern const int g_DungeonFloorDigits[10];
-extern void Number_DrawEx(const int *, const Pos2 *, const Pos2 *, int, int, int, int, int, int, int, int);
-void GfxCmd_PushScissor(float x, float y, struct Rect *r, int a, int b);
 }
 
 void DungeonHud_Open(void)
@@ -577,8 +576,8 @@ void DungeonHud_DrawFloorNumber(DungeonHud *dungeonHud)
             Pos2 size(19.0f, 19.0f);
             Pos2 pos(part->x, part->y);
             pos.x += size.x * 0.5f + 4.0f;
-            int z = d < 2;
-            Number_DrawEx(g_DungeonFloorDigits, &size, &pos, n, d, 0, c.word, 0, 5, z, c.word);
+            bool z = d < 2;
+            Number_DrawEx((int *)g_DungeonFloorDigits, (Vec2A *)&size, (Vec2A *)&pos, n, d, 0, c.word, 0, 5, z, c.word);
         }
     }
 }

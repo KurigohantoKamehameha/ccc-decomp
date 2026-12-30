@@ -144,7 +144,7 @@ void BattleHud_DrawHelp(void)
         }
         LayoutColor t = Layout_GetPartColor(l480, part);
         Text_DrawFormatted(
-            p.x, p.y, 15, 15, 4, 2, -1, 0x63, g_BattleHelpText, 16, t.word, 1.0f, 1.0f, 0, 0x200000, 0, 14, 0, 0);
+            p.x, p.y, 1.0f, 1.0f, 15, 15, 4, 2, -1, 0x63, g_BattleHelpText, 16, t.word, 0, 0x200000, 0, 14, 0, 0);
     }
     Layout_ShowPartNamed(l60, nm, false);
     if (g_BattleHelpMode & 2) {
@@ -155,7 +155,7 @@ void BattleHud_DrawHelp(void)
         Layout_GetPartPos(l60, part, (Vec2 *)&p);
         p.y += 8.0f;
         Text_DrawFormatted(
-            p.x, p.y, 15, 15, 4, 2, -1, 0x63, g_BattleHelpText, 16, cv, 1.0f, 1.0f, 0, 0x200000, 0, 14, 0, 0);
+            p.x, p.y, 1.0f, 1.0f, 15, 15, 4, 2, -1, 0x63, g_BattleHelpText, 16, cv, 0, 0x200000, 0, 14, 0, 0);
         Layout_ShowPartNamed(l60, nm, true);
     }
 }

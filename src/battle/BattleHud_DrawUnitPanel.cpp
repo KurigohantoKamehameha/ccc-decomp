@@ -98,7 +98,7 @@ inline bool Any(const BattleUnit *self, int k)
 
 inline void Part(Layout *layout, const char *n, Vec4 *position, LayoutColor *tint)
 {
-    Layout_GetPartPos3(layout, Layout_FindPart(layout, (int)n), position);
+    Layout_GetPartPos3(layout, Layout_FindPart((Layout *)layout, n), position);
     *tint = Layout_GetPartColorNamed(layout, n);
 }
 

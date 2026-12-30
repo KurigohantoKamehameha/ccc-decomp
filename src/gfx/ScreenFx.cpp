@@ -348,7 +348,7 @@ int ScreenFx_IsFieldFadeDone(void)
     return FieldScreen_IsFieldFadeDone();
 }
 
-void ScreenFx_SetFilterOn(int enabled)
+void ScreenFx_SetFilterOn(bool enabled)
 {
-    FieldScreen_SetFilterOn((enabled & 0xFF));
+    FieldScreen_SetFilterOn(enabled);
 }

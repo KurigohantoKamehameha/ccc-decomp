@@ -1,3 +1,4 @@
+#include "game/chara_id_funcs.h"
 #include "game/battle.h"
 #include "game/actor.h"
 #include "game/actor_funcs.h"
@@ -47,7 +48,6 @@
 #include "game/task_globals.h"
 
 extern "C" {
-void CharaId_IsSilentServant(int);
 extern int g_FoeFlagMask;
 extern char s_pack_0000_btl_vs[], s_battle_Script_camSp_dat[1], s_battle_Script_battleSeq_dat[1];
 }

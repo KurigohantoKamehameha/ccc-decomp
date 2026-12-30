@@ -1,24 +1,12 @@
+#include "game/layout_funcs.h"
 #include "game/vec_copy.h"
 #include "game/mob.h"
 #include "game/game_over.h"
 #include "game/game_over_menu_funcs.h"
 #include "game/popup_dialog_funcs.h"
 
-struct Color {
-    unsigned char b[4];
-
-    Color() {}
-
-    Color(int v) { *(int *)this = v; }
-};
-
 extern "C" {
 extern char s_cgr_01[1], s_cgr_02[1], s_csr_00[1];
-int Mob_FindPart(void *, const char *);
-int Mob_GetPartColor(void *, int);
-void Mob_SetPartColor(void *, int, int);
-void Mob_Draw(void *, float, float, int);
-void Mob_GetPartPos(void *, int, Vec3Copy *);
 
 inline void GetPos(Mob *mob, Vec3Copy *position, int part)
 {
@@ -27,7 +15,7 @@ inline void GetPos(Mob *mob, Vec3Copy *position, int part)
 
 void GameOverMenu_Draw(GameOver *gameOver)
 {
-    Color c;
+    LayoutColor c;
     Vec3Copy p;
     int part = -1;
     switch (gameOver->choice) {
@@ -39,11 +27,11 @@ void GameOverMenu_Draw(GameOver *gameOver)
         break;
     }
     if (part > -1) {
-        c = Color(Mob_GetPartColor(gameOver->mob->layout, part));
-        c.b[0] = 0xD;
-        c.b[1] = 0x30;
-        c.b[2] = 0x48;
-        Mob_SetPartColor(gameOver->mob->layout, part, *(int *)&c);
+        c = Mob_GetPartColor(gameOver->mob->layout, part);
+        c.rgba[0] = 0xD;
+        c.rgba[1] = 0x30;
+        c.rgba[2] = 0x48;
+        Mob_SetPartColor(gameOver->mob->layout, part, c);
     }
     Mob_Draw(gameOver->mob->layout, 0, 0, 0);
     if (gameOver->step == 10) {

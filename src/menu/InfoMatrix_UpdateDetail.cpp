@@ -272,7 +272,7 @@ extern "C" void InfoMatrix_UpdateDetail(InfoMatrixView *matrix)
                         LayoutColor c = Layout_GetPartColorNamed(&matrix->lB0, nm);
                         matrix->i12A0.SetC(c);
                         Pos2 p(0.0f, 0.0f);
-                        Layout_GetPartPos(&matrix->lB0, Layout_FindPart(&matrix->lB0, (int)nm), (Vec2 *)&p);
+                        Layout_GetPartPos(&matrix->lB0, Layout_FindPart((Layout *)(&matrix->lB0), nm), (Vec2 *)&p);
                         Layout_SetAllPartOffsets(&matrix->i12A0, (const Vec2 *)&p);
                         InfoMatrix_SetParam(&matrix->st, &h);
                     }

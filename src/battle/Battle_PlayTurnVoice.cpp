@@ -1,3 +1,6 @@
+#include "game/chara_id_funcs.h"
+#include "game/story_funcs.h"
+#include "game/mob.h"
 #include "game/battle_movement.h"
 #include "game/battle.h"
 #include "game/actor_funcs.h"
@@ -12,13 +15,7 @@
 #include "game/chara_ids.h"
 #include "game/story_flags.h"
 
-struct W4 {
-    int v;
-};
-
 extern "C" {
-unsigned char Story_IsEarly(void);
-int CharaId_IsSilentServant(int);
 }
 
 inline int Is4(int id)
@@ -119,8 +116,8 @@ void Battle_PlayTurnVoice(Battle *battle)
             Battle *battle = (Battle *)Battle_Get();
             int mode = 0;
             if (battle) {
-                W4 *costumes = (W4 *)&battle->costumes;
-                mode = costumes->v;
+                LayoutColor *costumes = (LayoutColor *)&battle->costumes;
+                mode = costumes->word;
             }
             if (unit) {
                 if (Is4(unit->kind) && Flag_Get(FLAG_AI_MOTIONS_OFF))

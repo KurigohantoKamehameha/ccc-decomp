@@ -1,3 +1,4 @@
+#include "game/layout_res_funcs.h"
 #include "game/time_icon.h"
 #include "game/panel_surface.h"
 #include "game/array_funcs.h"
@@ -15,7 +16,6 @@
 extern "C" {
 
 extern const char s_interface_cmn_i_con_tim_dat[1];
-extern int LayoutRes_Load(const char *, int, int);
 
 TimeIcon *TimeIcon_Ctor(TimeIcon *menu)
 {

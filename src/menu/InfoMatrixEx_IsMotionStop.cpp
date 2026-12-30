@@ -1,12 +1,9 @@
+#include "game/layout_funcs.h"
 #include "game/layout.h"
 #include "game/info_matrix.h"
 #include "game/info_matrix_ex_funcs.h"
 #include "game/layout_globals.h"
 extern "C" {
-bool Layout_IsMotionStop(Layout *);
-void Layout_ClearFlags(Layout *, int);
-void Layout_PlayMotion(Layout *, int, unsigned char, unsigned char);
-bool Layout_IsMotionStopAt(Layout *, int);
 }
 
 bool InfoMatrixEx_IsMotionStop(InfoMatrix *matrix, int step)

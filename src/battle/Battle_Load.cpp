@@ -1,3 +1,4 @@
+#include "game/chara_funcs.h"
 #include "game/battle.h"
 #include "game/vec.h"
 #include "game/actor.h"
@@ -25,12 +26,6 @@ struct H {
 };
 
 extern "C" {
-void Chara_FillMp(Actor *, unsigned char, int);
-int Chara_GetExtraSkill(Actor *, int, int);
-int Chara_GetMaxHp(Actor *);
-int Chara_GetMaxMp(Actor *);
-void Chara_SetHp(Actor *, int);
-void Chara_SetMp(Actor *, int);
 }
 
 struct Un : BattleUnit {
@@ -67,7 +62,7 @@ int Battle_Load(Battle *view)
     H *h = (H *)BattleEffect_GetField(0);
     if (h)
         FieldMap_Load(h, view->battleArea, q, p);
-    unsigned char ok[4];
+    bool ok[4];
     int snd[2];
     Vec3WA pos[4];
     snd[0] = -1;
@@ -144,7 +139,7 @@ int Battle_Load(Battle *view)
             }
             if (i == 0) {
                 if ((unit = view->unitArray.At(i), unit->kind) == 0x12) {
-                    int z = 0;
+                    bool z = 0;
                     for (int j = 0; j < 6; j++) {
                         unit = view->unitArray.At(i);
                         int k = Chara_GetExtraSkill(unit->actor, j, z);
@@ -157,7 +152,7 @@ int Battle_Load(Battle *view)
                         }
                     }
                 } else if ((unit = view->unitArray.At(i), unit->kind) == 0x11) {
-                    int z = 0;
+                    bool z = 0;
                     for (int j = 0; j < 6; j++) {
                         unit = view->unitArray.At(i);
                         int k = Chara_GetExtraSkill(unit->actor, j, z);

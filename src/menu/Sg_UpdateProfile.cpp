@@ -138,7 +138,8 @@ void Sg_UpdateProfile(Sg *sg, int arg1)
     Layout *layout;
     switch (sg->state) {
     case 0:
-        if (MenuInput_IsCrossPressed(1)) {
+        int playSe = 1;
+        if (MenuInput_IsCrossPressed(playSe)) {
             Layout_PlayMotion(&sg->profileLayout, 1, 1, 0);
             Sg_SetPhase((ScreenState *)sg->seq, 1);
         } else if (MenuInput_IsCirclePressed(-1)) {

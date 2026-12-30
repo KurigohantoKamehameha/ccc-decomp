@@ -956,15 +956,15 @@ void Field_SetEnabled(unsigned char enabled, int skip)
         FieldScene_SetEnabled((FieldScene *)scene, enabled, skip);
 }
 
-int Field_GetScript(void)
+Script *Field_GetScript(void)
 {
     FieldScene *scene;
-    int result;
+    Script *result;
 
     scene = (FieldScene *)Field_Get();
     result = 0;
     if (scene != 0) {
-        result = (int)&scene->script;
+        result = &scene->script;
     }
     return result;
 }
@@ -974,8 +974,7 @@ void Field_CopyScript(Script *script)
     Script *fieldScript;
     int taskCount;
 
-    if (script && (fieldScript = (Script *)Field_GetScript(), fieldScript != 0) && fieldScript->tasks &&
-        fieldScript->vars) {
+    if (script && (fieldScript = Field_GetScript(), fieldScript != 0) && fieldScript->tasks && fieldScript->vars) {
         script->vars = fieldScript->vars;
         script->varCount = fieldScript->varCount;
         script->tasks = fieldScript->tasks;

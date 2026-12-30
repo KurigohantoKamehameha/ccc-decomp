@@ -1,3 +1,4 @@
+#include "game/text_funcs.h"
 #include "game/shop.h"
 #include "game/pad_repeat.h"
 #include "game/choice.h"
@@ -24,8 +25,6 @@
 
 extern "C" {
 extern const char *g_ChoiceFontParts[6];
-void Text_DrawFormatted(
-    float, float, float, float, int, int, int, int, int, int, char *, int, unsigned int, int, int, int, int, int, int);
 extern const char *g_ChoiceBaseParts[1];
 }
 

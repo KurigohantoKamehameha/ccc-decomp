@@ -27,7 +27,7 @@ int Field_GetEnemyKind(void);
 int Field_GetFlags(void);
 int Field_GetInfo(void);
 int Field_GetPoint(int index, int out);
-int Field_GetScript(void);
+Script *Field_GetScript(void);
 int Field_GetScriptFlag(void);
 unsigned char Field_GetSkipNext(void);
 int Field_HasFlag(int flag);

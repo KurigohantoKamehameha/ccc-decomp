@@ -42,20 +42,20 @@ void *func_089966EC(int, int);
 extern const int D_089BE070[];
 }
 
-void Gfx_PushScissorRect(int layer, int priority, float dx, float dy, float height, float width)
+void Gfx_PushScissorRect(float dx, float dy, float height, float width, int layer, int priority)
 {
     Rect r;
     r.x = 0;
     r.y = 0;
     r.w = (int)width;
     r.h = (int)height;
-    GfxCmd_PushScissor(&r, layer, priority, dx, dy);
+    GfxCmd_PushScissor(dx, dy, &r, layer, priority);
 }
 
 void Gfx_PushScreenScissor(void *layer, void *priority)
 {
     // Original bug: height comes before width, so this leaves only 272 of the 480 columns.
-    Gfx_PushScissorRect((int)layer, (int)priority, 0.0f, 0.0f, 480.0f, 272.0f);
+    Gfx_PushScissorRect(0.0f, 0.0f, 480.0f, 272.0f, (int)layer, (int)priority);
 }
 
 void Gfx_OnVblank(void)
@@ -436,7 +436,7 @@ int Gfx_DrawRingGradient(float centerX, float centerY, float scaleX, float scale
     return 0;
 }
 
-int Gfx_DrawTriangle(TexColorVertex *src, int blend, int flip, int texture, int layer, int priority, float dx, float dy)
+int Gfx_DrawTriangle(float dx, float dy, TexColorVertex *src, int blend, int flip, int texture, int layer, int priority)
 {
     GfxPolyCmd *cmd = (GfxPolyCmd *)GfxCmd_New(0x20);
     if (cmd) {

@@ -4,6 +4,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
+int CharaId_IsSilentServant(int id);
 int CharaId_FreeSoundBank(int arg0);
 int CharaId_GetBase(int id);
 int CharaId_GetClass(int kind);

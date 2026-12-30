@@ -606,7 +606,7 @@ DungeonFloor *DungeonSelect_GetFloor(DungeonSelect *dungeonSelect, int index)
     return floor;
 }
 
-unsigned int DungeonSelect_IsFloorCleared(DungeonSelect *dungeonSelect, int index)
+bool DungeonSelect_IsFloorCleared(DungeonSelect *dungeonSelect, int index)
 {
     DungeonFloor *floor = DungeonSelect_GetFloor(dungeonSelect, index);
     if (floor) {

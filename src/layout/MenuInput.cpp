@@ -189,11 +189,11 @@ bool MenuInput_IsCirclePressed(int se)
     return 1;
 }
 
-bool MenuInput_IsCrossPressed(int playSe)
+bool MenuInput_IsCrossPressed(bool playSe)
 {
     int pressed = (g_Pad.btn[PAD_CROSS].pressed == PAD_PRESSED) & 0xFF;
     if (pressed) {
-        if (playSe & 0xFF)
+        if (playSe)
             Se_Play(SE_CANCEL);
         return 1;
     }

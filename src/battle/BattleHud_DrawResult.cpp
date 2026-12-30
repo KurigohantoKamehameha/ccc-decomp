@@ -53,8 +53,6 @@ inline int Bgr(LayoutColor c)
 
 extern "C" {
 extern const char s_fmt_s_s_2[1], s_fmt_s_2[1], s_not_an_item[1];
-void Layout_DrawTextNamed(
-    Layout *, const char *, const Vec2 *, const char *, const Pos2 *, int, unsigned int, unsigned int, unsigned int);
 }
 
 inline float Ratio(BattleHud *battleHud)
@@ -202,7 +200,7 @@ void BattleHud_DrawResult(BattleHud *hud)
         if (nm) {
             int tex = Skill_GetIcon(hud->newSkill);
             Pos2 q(0.0f, 0.0f);
-            Layout_GetPartPos(layout, Layout_FindPart(layout, (int)nm), (Vec2 *)&q);
+            Layout_GetPartPos(layout, Layout_FindPart((Layout *)layout, nm), (Vec2 *)&q);
             LayoutColor t = Layout_GetPartColorNamed(layout, nm);
             BattleHud_DrawSprite(q.x, q.y, 1.0f, 1.0f, 0.0f, t.word, 0, 0, tex, 0, 13, true, true);
         }
@@ -211,7 +209,7 @@ void BattleHud_DrawResult(BattleHud *hud)
             const char *t = ChaData_Text0(hud->newSkill);
             if (t) {
                 Pos2 at(0.0f, g_LayoutTextScale.y * 0.5f);
-                Layout_DrawTextNamed(layout, nm, &g_LayoutTextScale, t, &at, 0, 3, -1, 0);
+                Layout_DrawTextNamed(layout, nm, &g_LayoutTextScale, t, (const Vec2 *)&at, 0, 3, -1, 0);
             }
         }
     } else {

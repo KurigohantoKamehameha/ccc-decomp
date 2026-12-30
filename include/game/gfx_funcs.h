@@ -23,7 +23,7 @@ int Gfx_DrawRing(float centerX, float centerY, float scaleX, float scaleY, float
 int Gfx_DrawRingGradient(float centerX, float centerY, float scaleX, float scaleY, float radius, float radius2, int segments, int color, int color2, int blend, int texture, int layer, int priority);
 int Gfx_DrawSprite(float x, float y, float scaleX, float scaleY, float rotation, int color, int blend, int flip, int tex, int layer, int priority);
 int Gfx_DrawTiledImage(float x, float y, TexColorVertex *src, int blend, int flip, int id, int layer, int priority);
-int Gfx_DrawTriangle(TexColorVertex *src, int blend, int flip, int texture, int layer, int priority, float dx, float dy);
+int Gfx_DrawTriangle(float dx, float dy, TexColorVertex *src, int blend, int flip, int texture, int layer, int priority);
 void Gfx_EnableLight(unsigned char index, unsigned char enable);
 void Gfx_FinishList(void);
 void Gfx_FlipQuad(TexColorVertex *texColorVertex, int mode);
@@ -34,7 +34,7 @@ void Gfx_InitMatrixStack(void);
 void Gfx_OnVblank(void);
 void Gfx_PopMatrix(void);
 void Gfx_PushMatrix(Mat4 *matrix);
-void Gfx_PushScissorRect(int layer, int priority, float dx, float dy, float height, float width);
+void Gfx_PushScissorRect(float dx, float dy, float height, float width, int layer, int priority);
 void Gfx_PushScreenScissor(void *layer, void *priority);
 void Gfx_RecolorClut(void *tex, int mode, void *dst, void *src);
 void Gfx_ResetState(void);

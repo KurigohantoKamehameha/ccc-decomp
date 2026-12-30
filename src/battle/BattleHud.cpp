@@ -57,7 +57,6 @@ extern int g_BattleListFlags;
 extern const int g_HitIconImages[18];
 Vec2A BattleHud_GetMarkerPos(BattleHud *, HudMarker *);
 extern int g_BattleHelpValue;
-void Layout_ReadPartPosColor(void *, int, Pos3W *, Color *);
 extern const int g_BattleHudDigitImages[10];
 extern int g_CmdPanelFrame;
 extern const int g_BattleLogAlpha[5];
@@ -991,7 +990,7 @@ void BattleHud_DrawItemList(BattleHud *hud)
 {
     Pos3W v(0, 0, 0);
     Color c;
-    Layout_ReadPartPosColor(&hud->supportLayout, 4, &v, &c);
+    Layout_ReadPartPosColor(&hud->supportLayout, 4, (Vec4 *)&v, (LayoutColor *)&c);
     Vec2Zero a;
     Layout_GetPartPos(&hud->supportLayout, Layout_FindPart(&hud->supportLayout, s_icon), (Vec2 *)&a);
     Vec2Zero b;
@@ -2379,7 +2378,7 @@ void BattleHud_DrawSkillList(BattleHud *hud)
     v.x = 0.0f;
     v.y = 0.0f;
     v.z = 0.0f;
-    Layout_ReadPartPosColor(((char *)&hud->supportLayout), 4, (Pos3W *)&v, (Color *)&c);
+    Layout_ReadPartPosColor((Layout *)((char *)&hud->supportLayout), 4, (Vec4 *)&v, (LayoutColor *)&c);
     Pos2 icon(0.0f, 0.0f);
     Layout_GetPartPos(&hud->supportLayout, Layout_FindPart(&hud->supportLayout, s_mp), (Vec2 *)&icon);
     Pos2 cost(0.0f, 0.0f);
@@ -2414,7 +2413,7 @@ void BattleHud_DrawSkillList(BattleHud *hud)
         (*(Flags *)&g_BattleHelpMode).v = 0;
         (*(Flags *)&g_BattleHelpMode).b.k = 16;
     }
-    Layout_ReadPartPosColor(((char *)&hud->supportLayout), 0, (Pos3W *)&v, (Color *)&c);
+    Layout_ReadPartPosColor((Layout *)((char *)&hud->supportLayout), 0, (Vec4 *)&v, (LayoutColor *)&c);
     Actor *actor = hand->actor;
     int max = Chara_GetMp(actor);
     int hp = Chara_GetMaxMp(actor);
@@ -2435,7 +2434,7 @@ void BattleHud_DrawSkillList(BattleHud *hud)
     BattleHud_DrawPercentBar(bx, by, (c.a << 24) | 0xFFFFFF, 0x1F40028, 0, 0, 14, 0, fp, 0.0f);
 }
 
-unsigned int BattleHud_GetCmdColor(void *context, int index, int alpha)
+LayoutColor BattleHud_GetCmdColor(BattleHud *hud, int index, int alpha)
 {
     LayoutColor color;
     color.rgba[0] = 255;
@@ -2487,5 +2486,5 @@ unsigned int BattleHud_GetCmdColor(void *context, int index, int alpha)
         color.rgba[2] = 41;
         break;
     }
-    return color.word;
+    return color;
 }

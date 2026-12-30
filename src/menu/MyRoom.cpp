@@ -1,3 +1,4 @@
+#include "game/menu_input_funcs.h"
 #include "game/sg_funcs.h"
 #include "game/asset_buffer.h"
 #include "game/array_funcs.h"
@@ -53,10 +54,6 @@ extern const ScreenStateFunc MyRoom_CommitParam_method;
 extern const char *g_MyRoomCharaPart;
 extern const ScreenStateFunc MyRoom_LoadAssets2_method;
 extern StateOf<MyRoomParam> *MyRoomState_Ctor(StateOf<MyRoomParam> *s);
-int MenuInput_IsCrossPressed(unsigned char);
-bool MenuInput_IsCirclePressed(int);
-int MenuInput_SelectUpDownWrap(int *, int, int);
-int MenuInput_SelectLeftRightRepeat(int *, int, int, unsigned char);
 extern const char *g_MyRoomPickerFontParts[12];
 extern int g_MyRoomPickerColorParts[12];
 extern struct Vec2 g_MyRoomTextSize;
@@ -1495,7 +1492,7 @@ struct UpdateSelectC {
 #define MOVE()                                                                                                         \
     int n = MyRoom_GetItemCount((MyRoom *)c);                                                                          \
     Info t = c->sm.m;                                                                                                  \
-    MenuInput_SelectUpDownWrap(&t.a, n, 0);                                                                            \
+    MenuInput_SelectUpDownWrap((Selection *)&t.a, n, 0);                                                               \
     MyRoom_SetParam(&c->sm, (const MyRoomParam *)&t)
 #define ENTER()                                                                                                        \
     c->mode = c->page;                                                                                                 \
@@ -1906,7 +1903,7 @@ void MyRoom_UpdateSelect(UpdateSelectC *c)
             int row = 1, col = 5;
             Info t = c->sm.m;
             MenuInput_SelectLeftRightRepeat(&t.c, row, 0, 1);
-            MenuInput_SelectUpDownWrap(&t.d, col, 0);
+            MenuInput_SelectUpDownWrap((Selection *)&t.d, col, 0);
             MyRoom_SetParam(&c->sm, (const MyRoomParam *)&t);
         }
         break;
@@ -2037,7 +2034,7 @@ void MyRoom_UpdateSelect(UpdateSelectC *c)
             int row = 1, col = 5;
             Info t = c->sm.m;
             MenuInput_SelectLeftRightRepeat(&t.e, row, 0, 1);
-            MenuInput_SelectUpDownWrap(&t.f, col, 0);
+            MenuInput_SelectUpDownWrap((Selection *)&t.f, col, 0);
             MyRoom_SetParam(&c->sm, (const MyRoomParam *)&t);
         }
         break;

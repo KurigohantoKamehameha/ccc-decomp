@@ -1,3 +1,4 @@
+#include "game/battle_prop_funcs.h"
 #include "game/model.h"
 #include "game/battle.h"
 #include "game/vec.h"
@@ -30,7 +31,6 @@ struct __attribute__((aligned(16))) V4 {
 };
 
 extern char s_e_shi_M[1], s_e_shi_M_IES_CULL_NONE[1];
-void BattleProp_Update(void);
 void BattleProp_SetMatrix(int, Mat4A *);
 
 inline float Lerp(const float &a, const float &b, const float &t)
@@ -118,7 +118,7 @@ void BattleUnit_Update(BattleUnit *unit)
             BattleUnit_Show(unit, 1, 0, 0);
     }
     if (unit->prop) {
-        BattleProp_Update();
+        BattleProp_Update((BattleProp *)unit->prop);
         if (unit->kind == CHARA_KIARA) {
             Mat4A m;
             Model_GetWorldMatrixById((Model *)(&((Base *)unit->actor)->model), 0x3E7, &m);

@@ -518,7 +518,6 @@ int LookAt_IsTurnDone(ActorMotion *motion)
 }
 
 extern "C" {
-extern Mat4Rows Actor_GetHeadMatrix(Actor *);
 }
 
 inline void CopyRows(Mat4Rows *out, const Mat4Rows *matrix)
@@ -557,7 +556,7 @@ void LookAt_ReadHeadPose(ActorMotion *motion, Model *model)
     Mat4Rows *head = &motion->headMatrix;
     Vfpu_Mat4Identity(head);
     if (motion->actor && !(motion->flags & LOOK_AT_HOLD))
-        *(Mat4Rows *)head = Actor_GetHeadMatrix(motion->actor);
+        *(Mat4 *)head = Actor_GetHeadMatrix(motion->actor);
     else
         Model_GetWorldMatrixById(motion->model, LOOK_AT_BONE_HEAD, head);
     CopyHeadMatrix(&matrix, head, motion);
@@ -976,12 +975,7 @@ void LookAt_Resume(ActorMotion *motion)
     }
 }
 
-struct __attribute__((aligned(16))) UpdateMatrixWords {
-    int m[16];
-};
-
 extern "C" {
-UpdateMatrixWords Actor_GetBodyMatrix(Actor *);
 }
 
 inline void SetForward(Vec3WA &v)
@@ -1001,12 +995,12 @@ void LookAt_Update(ActorMotion *motion, const Vec3WA *pos, const Vec3WA *rot, fl
     angles.z = 0.0f;
     Vec3WA forward;
     float pitch, yaw;
-    UpdateMatrixWords matrix;
-    UpdateMatrixWords actorMatrix;
+    Mat4 matrix __attribute__((aligned(16)));
+    Mat4 actorMatrix __attribute__((aligned(16)));
     if (motion->model) {
         if (motion->actor && !(motion->flags & LOOK_AT_HOLD)) {
             actorMatrix = Actor_GetBodyMatrix(motion->actor);
-            const UpdateMatrixWords &words = actorMatrix;
+            const Mat4 &words = actorMatrix;
             matrix = words;
         } else {
             Model_GetWorldMatrixById(motion->model, LOOK_AT_BONE_BODY, &matrix);

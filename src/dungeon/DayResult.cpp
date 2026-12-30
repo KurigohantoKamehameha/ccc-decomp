@@ -1,3 +1,5 @@
+#include "game/asset_selection.h"
+#include "game/sg_list_funcs.h"
 #include "game/mob_part.h"
 #include "game/day_result.h"
 #include "game/camera_globals.h"
@@ -283,18 +285,7 @@ void DayResult_SetCharaFaces(DayResult *dayResult)
     }
 }
 
-struct Sel {
-    int group, level, value, flags;
-    ~Sel();
-};
-
 extern "C" {
-Sel SgList_GetCurrent(void);
-}
-
-inline Sel::~Sel()
-{
-    SgEntry_Dtor((AssetSelection *)this, 2);
 }
 
 inline void Set(DayResult *dayResult, const char *n, int v)
@@ -322,7 +313,7 @@ void DayResult_SetupMob(DayResult *dayResult)
     }
     DayResult_SetCharaFaces(dayResult);
     DayResult_SetNumberDigits(dayResult);
-    Sel s = SgList_GetCurrent();
+    AssetSelection s = SgList_GetCurrent();
     int a = -1, b = -1, c = -1, d = -1;
     switch (s.value) {
     case -1:
@@ -484,6 +475,7 @@ void DayResult_SetupMob(DayResult *dayResult)
     }
     Set(dayResult, "sg_00", g);
     Set(dayResult, "sg_01", f);
+    SgEntry_Dtor(&s, 2);
 }
 
 void DayResult_Update(DayResult *dayResult)

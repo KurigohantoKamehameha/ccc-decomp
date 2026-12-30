@@ -35,8 +35,6 @@ extern const ScreenStateFunc Gallery_UpdateMovie_method;
 extern const ScreenStateFunc Gallery_UpdateClose_method;
 extern const char *const g_GallerySampleParts[6];
 extern const char *g_GalleryHelp00Part, *g_GalleryHelp01Part;
-void Layout_DrawTextNamed(
-    Layout *, const char *, const Pos2 *, const char *, const Pos2 *, int, unsigned int, unsigned int, unsigned char);
 }
 
 void Gallery_Draw(GalleryScreen *screen)
@@ -78,8 +76,8 @@ void Gallery_Draw(GalleryScreen *screen)
         const char *text = (const char *)Chunk_Find(((char *)&screen->text), id);
         if (text) {
             Layout_ShowPartNamed(&screen->layout, g_GalleryHelp00Part, true);
-            Layout_DrawTextNamed(&screen->layout, g_GalleryHelp01Part, (const Pos2 *)&g_LayoutTextScale, text,
-                &Pos2(0.0f, g_LayoutTextOffsetY + 1.0f), 0, 3, 0xFFFFFFFF, 0);
+            Layout_DrawTextNamed(&screen->layout, g_GalleryHelp01Part, (const Vec2 *)&g_LayoutTextScale, text,
+                (const Vec2 *)&Pos2(0.0f, g_LayoutTextOffsetY + 1.0f), 0, 3, 0xFFFFFFFF, 0);
         } else
             Layout_ShowPartNamed(&screen->layout, g_GalleryHelp00Part, false);
         if (Gallery_IsState(&screen->state, Gallery_UpdateView_method))

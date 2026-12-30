@@ -1,3 +1,4 @@
+#include "game/menu_input_funcs.h"
 #include "game/panel_surface.h"
 #include "game/array_funcs.h"
 #include "game/item_menu.h"
@@ -34,13 +35,9 @@
 extern "C" {
 extern const PartId g_ItemMenuParts[7];
 extern const char *g_ItemMenuOpenParts[4];
-bool MenuInput_IsCrossPressed(bool);
-unsigned char MenuInput_IsLeftRightShoulderPressed(unsigned char);
-int MenuInput_IsSquarePressed(int);
 extern const char *g_ItemMenuShar32x32CsrPart;
 extern const char *g_ItemMenuItemTab00Part;
 extern const char *g_ItemMenuItemTtl02Part;
-int MenuInput_ScrollList(int *, int *, int, int);
 extern ScreenStateFunc ItemMenu_NoState_method;
 extern const ScreenStateFunc ItemMenu_UpdateOpen_method, ItemMenu_LoadAssets_method, ItemMenu_Unload_method,
     ItemMenu_ReleasePack_method, ItemMenu_Finish_method, ItemMenu_UpdateMain_method, ItemMenu_UpdateClose_method;

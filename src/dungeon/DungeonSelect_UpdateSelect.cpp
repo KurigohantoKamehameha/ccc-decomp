@@ -1,3 +1,5 @@
+#include "game/menu_input_funcs.h"
+#include "game/layout_funcs.h"
 #include "game/dungeon_select.h"
 #include "game/screen_state.h"
 #include "game/layout.h"
@@ -31,16 +33,6 @@ struct C {
 
 extern "C" {
 extern const ScreenStateFunc DungeonSelect_UpdateOpen_method;
-int Layout_PlayMotion(Layout *, int, int, int);
-void Layout_TryPlayMotion(Layout *, int, unsigned char, unsigned char);
-int Layout_IsMotionStop(Layout *);
-int Layout_IsMotionStopAt(Layout *, int);
-void Layout_ResetStep(Layout *);
-void Layout_SetStep(Layout *, int);
-int Layout_SetPartOffsetNamed(Layout *, const char *, float *);
-int MenuInput_IsCrossPressed(unsigned int);
-bool MenuInput_IsCirclePressed(int);
-int MenuInput_SelectUpDown(int *, int, int, unsigned char);
 }
 
 extern "C" void DungeonSelect_UpdateSelect(C *c)
@@ -63,7 +55,7 @@ extern "C" void DungeonSelect_UpdateSelect(C *c)
                 if (e) {
                     DungeonSelect_RefreshFloors((char *)c, g.a);
                     if (c->chapter != e->chapter) {
-                        int back = 0;
+                        bool back = 0;
                         if (e->chapter < c->chapter)
                             back = 1;
                         c->chapter = e->chapter;
@@ -118,6 +110,6 @@ extern "C" void DungeonSelect_UpdateSelect(C *c)
         }
         break;
     }
-    Layout_SetPartOffsetNamed(&c->a, "img_00", &c->scrollX);
+    Layout_SetPartOffsetNamed(&c->a, "img_00", (const Vec2 *)&c->scrollX);
     DungeonSelect_SetParam(&c->sm, &g);
 }

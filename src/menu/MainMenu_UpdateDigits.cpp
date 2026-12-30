@@ -1,3 +1,4 @@
+#include "game/layout_funcs.h"
 #include "game/layout.h"
 #include "game/save.h"
 #include "game/sg_pack_funcs.h"
@@ -5,25 +6,9 @@
 #include "game/main_menu_funcs.h"
 
 extern "C" {
-typedef union Opacity {
-    unsigned int word;
-
-    struct {
-        unsigned char : 8;
-        unsigned char : 8;
-        unsigned char : 8;
-        unsigned char alpha;
-    } channel;
-} Opacity;
 
 extern const char *g_MainMenuDigitImages[10];
 extern const char s_main_no_00_01[1], s_main_no_00_00[1];
-extern void Layout_Update(Layout *);
-extern void Layout_MulPartAlpha(Layout *, int, Opacity);
-
-extern "C" int Layout_FindPart(Layout *layout, const char *name);
-extern "C" int Layout_SetPart(Layout *layout, int part, int image);
-extern "C" int Layout_SetPartNamed(Layout *layout, const char *name, int image);
 
 void MainMenu_UpdateDigits(unsigned char *screen)
 {
@@ -42,12 +27,12 @@ void MainMenu_UpdateDigits(unsigned char *screen)
             tens = 9;
         Layout_SetPart(layout, part, (int)g_MainMenuDigitImages[tens]);
         if (!tens) {
-            Opacity dim;
-            dim.channel.alpha = 150;
+            LayoutColor dim;
+            dim.rgba[3] = 150;
             Layout_MulPartAlpha(layout, part, dim);
         } else {
-            Opacity opaque;
-            opaque.channel.alpha = 255;
+            LayoutColor opaque;
+            opaque.rgba[3] = 255;
             Layout_MulPartAlpha(layout, part, opaque);
         }
         Layout_SetPartNamed(layout, s_main_no_00_00, (int)(g_MainMenuDigitImages[value % 10]));

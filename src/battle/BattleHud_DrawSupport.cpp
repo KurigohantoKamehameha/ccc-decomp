@@ -17,7 +17,6 @@
 #include "game/mob.h"
 
 extern "C" {
-void Layout_ReadPartPosColor(void *, int, Pos3 *, LayoutColor *);
 extern const char s_shar_32x32_00[1], s_mst_mpgage[1], s_master_2[1], s_mst_mp[1], s_mp[1], s_list_no_00[1], s_icon[1],
     s_list_font[1], s_csr[1], s_shar_32x32_02[1];
 }
@@ -38,7 +37,7 @@ void BattleHud_DrawSupport(BattleHud *battleHud)
     BattleHud_FillRect(0xC8000000, -1, 0, 13, 0.0f, 0.0f, 480.0f, 272.0f);
     Pos3 v(0.0f, 0.0f, 0.0f);
     LayoutColor c;
-    Layout_ReadPartPosColor(&battleHud->supportLayout, 4, &v, &c);
+    Layout_ReadPartPosColor(&battleHud->supportLayout, 4, (Vec4 *)&v, &c);
     Layout_SetPriority(&battleHud->supportLayout, 14);
     Layout_ShowPartNamed(&battleHud->supportLayout, s_shar_32x32_00, false);
     Layout_ShowPartNamed(&battleHud->supportLayout, s_mst_mpgage, false);
@@ -109,9 +108,9 @@ void BattleHud_DrawSupport(BattleHud *battleHud)
     if (BattleHud_CountSupport(battleHud->supportKind) <= 0) {
         Pos3 w(0.0f, 0.0f, 0.0f);
         LayoutColor d;
-        Layout_ReadPartPosColor(&battleHud->supportLayout, 4, &w, &d);
+        Layout_ReadPartPosColor(&battleHud->supportLayout, 4, (Vec4 *)&w, &d);
         unsigned int k = (d.a << 24) | 0xFFFFFF;
-        Text_DrawFormatted(w.x + 60.0f, w.y + 4.0f + 8.0f, 15, 15, 4, 2, -1, 0x63, "-NO DATA-", 16, k, 1.0f, 1.0f, 0,
+        Text_DrawFormatted(w.x + 60.0f, w.y + 4.0f + 8.0f, 1.0f, 1.0f, 15, 15, 4, 2, -1, 0x63, "-NO DATA-", 16, k, 0,
             0x200000, 0, 14, 0, 0);
     }
     {
@@ -126,7 +125,7 @@ void BattleHud_DrawSupport(BattleHud *battleHud)
         BattleHud_CountSupport(battleHud->supportKind) >= 1) {
         Pos3 w(0.0f, 0.0f, 0.0f);
         LayoutColor d;
-        Layout_ReadPartPosColor(&battleHud->supportLayout, 4, &w, &d);
+        Layout_ReadPartPosColor(&battleHud->supportLayout, 4, (Vec4 *)&w, &d);
         ScrollBar_SetAlpha(&battleHud->scrollBar, d.a);
         Pos2 q(0.0f, 0.0f);
         Layout_GetPartPos(

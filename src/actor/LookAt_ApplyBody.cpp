@@ -1,3 +1,4 @@
+#include "game/actor_funcs.h"
 #include "game/actor_motion.h"
 #include "game/angle.h"
 #include "game/angle_funcs.h"
@@ -9,17 +10,12 @@
 #include "game/model_funcs.h"
 #include "game/vfpu_funcs.h"
 
-struct __attribute__((aligned(16))) MatrixWords {
-    int m[16];
-};
-
 union BodyMatrix {
-    MatrixWords words;
+    Mat4 words;
     Mat4Rows rows;
 };
 
 extern "C" {
-MatrixWords Actor_GetBodyMatrix(Actor *);
 extern const char g_BodySkipBonesJulius[1], g_BodySkipBones[1];
 }
 
@@ -48,7 +44,7 @@ void LookAt_ApplyBody(ActorMotion *motion)
         Model_GetBoneWorldMatrix(motion->model, bone, &matrix);
     } else if (motion->actor && !(motion->flags & LOOK_AT_HOLD)) {
         actorMatrix.words = Actor_GetBodyMatrix(motion->actor);
-        MatrixWords *words = &actorMatrix.words;
+        Mat4 *words = &actorMatrix.words;
         matrix.words = *words;
     } else {
         Model_GetBoneWorldMatrix(motion->model, bone, &matrix);

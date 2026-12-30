@@ -1,3 +1,4 @@
+#include "game/chara_id_funcs.h"
 #include "game/battle_fade.h"
 #include "game/action_funcs.h"
 #include "game/battle.h"
@@ -44,7 +45,6 @@
 using namespace vec_ops;
 
 extern "C" {
-int CharaId_IsSilentServant(int);
 extern const char s_skl_name_pc_2[1], s_skl_name_enm_2[1];
 }
 
@@ -1871,14 +1871,14 @@ void Battle_StartFoeHougu(Battle *battle)
     }
 }
 
-int Battle_HasExtraSkillAt(Battle *battle, int n)
+bool Battle_HasExtraSkillAt(Battle *battle, int n)
 {
     int k = Battle_UnitAt(battle->units, 1)->kind;
-    int r = 0;
+    bool r = false;
     if (n > 0 && k == 0x29) {
         BattleUnit *unit = Battle_UnitAt(battle->units, 0);
         if (unit && (unsigned char)((unit->ailmentFlags & 0x40) != 0) && (battle->extraSkillFlags & (1 << n)))
-            r = 1;
+            r = true;
     }
     return r;
 }
@@ -2140,19 +2140,11 @@ bool Battle_CanUseHougu(int i)
     return r;
 }
 
-struct UpdateHitsView {
-    int a, b, c, d, e, f, g, h;
-};
-
 struct UpdateHitsAR {
     int v[2];
 
     int At(int i) const { return v[i]; }
 };
-
-extern "C" {
-int BattleUnit_ApplyHit(BattleUnit *, UpdateHitsView, bool);
-}
 
 inline bool Has(int f, int m)
 {
@@ -2178,8 +2170,8 @@ void Battle_UpdateHits(Battle *battle)
                     m = true;
                 else if (battle->stateFlags & 2) {
                     if (!(battle->unitFlags[i] & 8)) {
-                        UpdateHitsView p = (*(UpdateHitsView *)&unit->hitDamage);
-                        id[i] = BattleUnit_ApplyHit(foe, p, Has(battle->unitFlags[i], 0x10));
+                        UnitHit hit = *(UnitHit *)&unit->hitDamage;
+                        id[i] = BattleUnit_ApplyHit(foe, hit, Has(battle->unitFlags[i], 0x10));
                         b[i] = 1;
                     } else if (i == 0) {
                         BattleUnit_CreateEffect(unit, 0x1008000, 8, 0x60, 0, 0);
@@ -2191,10 +2183,10 @@ void Battle_UpdateHits(Battle *battle)
                         battle->helpKinds[0] = 2;
                     }
                 } else {
-                    UpdateHitsView p = (*(UpdateHitsView *)&unit->hitDamage);
-                    id[i] = BattleUnit_ApplyHit(foe, p, Has(battle->unitFlags[i], 0x10));
-                    UpdateHitsView x, y;
-                    UpdateHitsView *px = &x, *py = &y;
+                    UnitHit hit = *(UnitHit *)&unit->hitDamage;
+                    id[i] = BattleUnit_ApplyHit(foe, hit, Has(battle->unitFlags[i], 0x10));
+                    UnitHit x, y;
+                    UnitHit *px = &x, *py = &y;
                     b[i] = 1;
                 }
                 if (Has(unit->condFlags, 0x80) && !m) {

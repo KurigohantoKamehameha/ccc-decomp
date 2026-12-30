@@ -1150,8 +1150,8 @@ void InfoMatrix_DrawEntry(void *s, const char *text1, const char *text2, const c
     if (text1 && text2 && part1 && part2 && part3) {
         Pos2 pos(0.0f, 0.0f);
         LayoutColor c;
-        Layout_GetPartPos(
-            &((InfoMatrix *)s)->tabLayout, Layout_FindPart(&((InfoMatrix *)s)->tabLayout, (int)part1), (Vec2 *)&pos);
+        Layout_GetPartPos(&((InfoMatrix *)s)->tabLayout,
+            Layout_FindPart((Layout *)(&((InfoMatrix *)s)->tabLayout), part1), (Vec2 *)&pos);
         pos += off1;
         pos.x -= 8.0f;
         pos.y -= 1.0f;
@@ -1168,8 +1168,8 @@ void InfoMatrix_DrawEntry(void *s, const char *text1, const char *text2, const c
         Text_DrawFormattedVec((const Vec2 *)&pos, (const Vec2 *)&g_InfoMatrixEntryScale,
             (const Vec2 *)&g_InfoMatrixEntryTextSize, text1, 28, c.word, 1, 14, 0);
         if (icon) {
-            Layout_GetPartPos(&((InfoMatrix *)s)->tabLayout, Layout_FindPart(&((InfoMatrix *)s)->tabLayout, (int)part3),
-                (Vec2 *)&pos);
+            Layout_GetPartPos(&((InfoMatrix *)s)->tabLayout,
+                Layout_FindPart((Layout *)(&((InfoMatrix *)s)->tabLayout), part3), (Vec2 *)&pos);
             pos += off3;
             c = Layout_GetPartColorNamed(&((InfoMatrix *)s)->tabLayout, part3);
             surf->Show();
@@ -1178,8 +1178,8 @@ void InfoMatrix_DrawEntry(void *s, const char *text1, const char *text2, const c
                 c.a = (int)((InfoMatrix *)s)->current.pulse;
             surf->SetCol2(c);
         }
-        Layout_GetPartPos(
-            &((InfoMatrix *)s)->tabLayout, Layout_FindPart(&((InfoMatrix *)s)->tabLayout, (int)part2), (Vec2 *)&pos);
+        Layout_GetPartPos(&((InfoMatrix *)s)->tabLayout,
+            Layout_FindPart((Layout *)(&((InfoMatrix *)s)->tabLayout), part2), (Vec2 *)&pos);
         pos += off2;
         pos.x -= 8.0f;
         c = Layout_GetPartColorNamed(&((InfoMatrix *)s)->tabLayout, part2);

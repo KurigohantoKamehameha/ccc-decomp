@@ -1,3 +1,4 @@
+#include "game/mem_funcs.h"
 #include "game/battle.h"
 #include "game/vec.h"
 #include "game/layout.h"
@@ -5,13 +6,12 @@
 #include "game/battle_unit_funcs.h"
 
 extern "C" {
-int *Mem_New(int);
 
 struct Al {};
 
 inline int *Nw(const Al &, int n)
 {
-    return Mem_New(n);
+    return (int *)Mem_New(n);
 }
 
 inline void Li2(int *p, int n, const Al &a)

@@ -62,7 +62,7 @@ inline int Range(const int &a, int b, int c)
     return Random_Range(a, b, c);
 }
 
-extern "C" int Damage_CalcPhysical(void *actor, void *b, DamageView *d)
+extern "C" bool Damage_CalcPhysical(void *actor, void *b, DamageView *d)
 {
     float zero = 0.0f;
     float atk = Chara_GetStrength((Actor *)actor);
@@ -109,7 +109,7 @@ extern "C" int Damage_CalcPhysical(void *actor, void *b, DamageView *d)
     else if (d->reduction == 2)
         v = (int)(dmg * 0.5f);
     d->damage = v;
-    int hit = v > 0;
+    bool hit = v > 0;
     if (d->reduction)
         hit = 0;
     return hit;

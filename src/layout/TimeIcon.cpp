@@ -110,7 +110,7 @@ void TimeIcon_Draw(void *sArg)
     Layout_SetPartNamed(lay, s_day_no, n + res);
     Layout_Draw(lay);
     Pos2W pos(0.0f, 0.0f);
-    Layout_GetPartPos(lay, (int)(void *)Layout_FindPart(lay, (int)g_TimeIconPart), (Vec2 *)&pos);
+    Layout_GetPartPos(lay, (int)(void *)Layout_FindPart((Layout *)lay, g_TimeIconPart), (Vec2 *)&pos);
     LayoutColor c = Layout_GetPartColorNamed(lay, g_TimeIconPart);
     int v = c.word;
     for (unsigned int i = 0; i < 3; i++) {

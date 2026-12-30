@@ -1,3 +1,4 @@
+#include "game/name_entry_funcs.h"
 #include "game/layout.h"
 #include "game/name_entry.h"
 #include "game/scroll_bar_funcs.h"
@@ -6,14 +7,8 @@
 #include "game/mob.h"
 
 extern "C" {
-extern const char NameEntry_UpdateName_method[1], NameEntry_UpdateNick_method[1], NameEntry_UpdateMessage_method[1],
-    s_tab_add[1], s_select_add00[1], s_select_add01[1], s_tab_font00[1];
-int NameEntry_IsState(void *, const char *);
-void NameEntry_DrawTable(NameEntry *, int, void *);
-const char *NameEntry_GetTabPart(NameEntry *, int);
-void NameEntry_DrawGender(NameEntry *);
-void NameEntry_DrawName(NameEntry *);
-void NameEntry_DrawNick(NameEntry *);
+extern const ScreenStateFunc NameEntry_UpdateName_method, NameEntry_UpdateNick_method, NameEntry_UpdateMessage_method;
+extern const char s_tab_add[1], s_select_add00[1], s_select_add01[1], s_tab_font00[1];
 
 inline void Tint(NameEntry *entry, const char *part)
 {
@@ -26,9 +21,9 @@ inline void Tint(NameEntry *entry, const char *part)
 
 void NameEntry_Draw(NameEntry *entry)
 {
-    if (NameEntry_IsState(((char *)&entry->state), NameEntry_UpdateName_method) ||
-        NameEntry_IsState(((char *)&entry->state), NameEntry_UpdateNick_method) ||
-        NameEntry_IsState(((char *)&entry->state), NameEntry_UpdateMessage_method))
+    if (NameEntry_IsState(&entry->state, NameEntry_UpdateName_method) ||
+        NameEntry_IsState(&entry->state, NameEntry_UpdateNick_method) ||
+        NameEntry_IsState(&entry->state, NameEntry_UpdateMessage_method))
         NameEntry_DrawTable(entry, entry->tableOpen, (&entry->cursorOffset));
     LayoutColor un;
     un.word = 0;

@@ -1,3 +1,4 @@
+#include "game/battle_hud_funcs.h"
 #include "game/battle.h"
 #include "game/battle_hud.h"
 #include "game/rng.h"
@@ -10,7 +11,6 @@
 extern "C" {
 
 extern int g_RollCmdActions[1];
-void BattleHud_OpenSupport(BattleHud *, int);
 
 inline void Play(int id, bool ch)
 {
@@ -93,7 +93,8 @@ int Battle_RollFoeCmd(Battle *battle, int side, int *act, int idx)
         } else if (Trig(((Pad *)&g_Pad)->btn[11].pressed)) {
             {
                 int v = (((BattleHud *)battle->hud)->supportFlags & 1) ^ 1;
-                BattleHud_OpenSupport(((BattleHud *)battle->hud), v != 0);
+                bool on = v != 0;
+                BattleHud_OpenSupport(((BattleHud *)battle->hud), on);
             }
             battle->side[side].pickedCmd = 0;
             Pad_Clear((PadRepeat *)((Pad *)&g_Pad));

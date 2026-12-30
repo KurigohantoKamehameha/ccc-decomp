@@ -548,7 +548,7 @@ int RenderTask_SetScissor(MobLayout *mobLayout, RenderTask *item)
     rect.h = src->h;
     float x = item->position[0].base;
     float y = item->position[1].base;
-    GfxCmd_PushScissor(&rect, mobLayout->layer, item->priority, x, y);
+    GfxCmd_PushScissor(x, y, &rect, mobLayout->layer, item->priority);
     return 1;
 }
 
