@@ -1149,6 +1149,38 @@ int Actor_HasOtherCostume(Actor *actor)
     return 0;
 }
 
+#define PAINT_LEGS(legs, altLegs, pants)                                                                               \
+    {                                                                                                                  \
+        int from, to;                                                                                                  \
+        if (bareLegs) {                                                                                                \
+            Actor_SetLegColor(actor, (const Rgba *)legs[legFrom].from, legs[color].to);                                \
+            from = pants[pantsFrom].from;                                                                              \
+            to = pants[color].to;                                                                                      \
+        } else {                                                                                                       \
+            Actor_SetLegColor(actor, (const Rgba *)altLegs[legFrom].from, altLegs[color].to);                          \
+            from = pants[pantsFrom].from;                                                                              \
+            to = pants[color].to;                                                                                      \
+        }                                                                                                              \
+        Actor_SetPantsColor(actor, (const Rgba *)from, to);                                                            \
+    }
+#define PAINT_HAND(hand) Actor_SetHandColor(actor, (const Rgba *)hand[color].from, hand[color].to);
+
+#define PAINT_LEGS(legs, altLegs, pants)                                                                               \
+    {                                                                                                                  \
+        int from, to;                                                                                                  \
+        if (bareLegs) {                                                                                                \
+            Actor_SetLegColor(actor, (const Rgba *)legs[legFrom].from, legs[color].to);                                \
+            from = pants[pantsFrom].from;                                                                              \
+            to = pants[color].to;                                                                                      \
+        } else {                                                                                                       \
+            Actor_SetLegColor(actor, (const Rgba *)altLegs[legFrom].from, altLegs[color].to);                          \
+            from = pants[pantsFrom].from;                                                                              \
+            to = pants[color].to;                                                                                      \
+        }                                                                                                              \
+        Actor_SetPantsColor(actor, (const Rgba *)from, to);                                                            \
+    }
+#define PAINT_HAND(hand) Actor_SetHandColor(actor, (const Rgba *)hand[color].from, hand[color].to);
+
 unsigned char Actor_ApplyLegColor(int id, Actor *actor)
 {
     float r, g, b;
@@ -1174,69 +1206,17 @@ unsigned char Actor_ApplyLegColor(int id, Actor *actor)
                     bareLegs = false;
                 switch (type) {
                 case 0:
-                    int from, to;
-                    if (bareLegs) {
-                        Actor_SetLegColor(
-                            actor, (const Rgba *)g_FemaleLegColors0[legFrom].from, g_FemaleLegColors0[color].to);
-                        from = g_FemalePantsColors0[pantsFrom].from;
-                        to = g_FemalePantsColors0[color].to;
-                    } else {
-                        Actor_SetLegColor(
-                            actor, (const Rgba *)g_FemaleLegAltColors0[legFrom].from, g_FemaleLegAltColors0[color].to);
-                        from = g_FemalePantsColors0[pantsFrom].from;
-                        to = g_FemalePantsColors0[color].to;
-                    }
-                    Actor_SetPantsColor(actor, (const Rgba *)from, to);
-                    break;
-                case 1: {
-                    int from, to;
-                    if (bareLegs) {
-                        Actor_SetLegColor(
-                            actor, (const Rgba *)g_FemaleLegColors1[legFrom].from, g_FemaleLegColors1[color].to);
-                        from = g_FemalePantsColors1[pantsFrom].from;
-                        to = g_FemalePantsColors1[color].to;
-                    } else {
-                        Actor_SetLegColor(
-                            actor, (const Rgba *)g_FemaleLegAltColors1[legFrom].from, g_FemaleLegAltColors1[color].to);
-                        from = g_FemalePantsColors1[pantsFrom].from;
-                        to = g_FemalePantsColors1[color].to;
-                    }
-                    Actor_SetPantsColor(actor, (const Rgba *)from, to);
-                } break;
+                    PAINT_LEGS(g_FemaleLegColors0, g_FemaleLegAltColors0, g_FemalePantsColors0) break;
+                case 1:
+                    PAINT_LEGS(g_FemaleLegColors1, g_FemaleLegAltColors1, g_FemalePantsColors1) break;
                 case 2:
                     Actor_SetPantsColor(
                         actor, (const Rgba *)g_FemalePantsColors2[pantsFrom].from, g_FemalePantsColors2[color].to);
                     break;
-                case 3: {
-                    int from, to;
-                    if (bareLegs) {
-                        Actor_SetLegColor(
-                            actor, (const Rgba *)g_FemaleLegColors3[legFrom].from, g_FemaleLegColors3[color].to);
-                        from = g_FemalePantsColors3[pantsFrom].from;
-                        to = g_FemalePantsColors3[color].to;
-                    } else {
-                        Actor_SetLegColor(
-                            actor, (const Rgba *)g_FemaleLegAltColors3[legFrom].from, g_FemaleLegAltColors3[color].to);
-                        from = g_FemalePantsColors3[pantsFrom].from;
-                        to = g_FemalePantsColors3[color].to;
-                    }
-                    Actor_SetPantsColor(actor, (const Rgba *)from, to);
-                } break;
-                case 4: {
-                    int from, to;
-                    if (bareLegs) {
-                        Actor_SetLegColor(
-                            actor, (const Rgba *)g_FemaleLegColors4[legFrom].from, g_FemaleLegColors4[color].to);
-                        from = g_FemalePantsColors4[pantsFrom].from;
-                        to = g_FemalePantsColors4[color].to;
-                    } else {
-                        Actor_SetLegColor(
-                            actor, (const Rgba *)g_FemaleLegAltColors4[legFrom].from, g_FemaleLegAltColors4[color].to);
-                        from = g_FemalePantsColors4[pantsFrom].from;
-                        to = g_FemalePantsColors4[color].to;
-                    }
-                    Actor_SetPantsColor(actor, (const Rgba *)from, to);
-                } break;
+                case 3:
+                    PAINT_LEGS(g_FemaleLegColors3, g_FemaleLegAltColors3, g_FemalePantsColors3) break;
+                case 4:
+                    PAINT_LEGS(g_FemaleLegColors4, g_FemaleLegAltColors4, g_FemalePantsColors4) break;
                 }
             } else if (actor->id == 0) {
                 int color = id - 1;
@@ -1244,17 +1224,13 @@ unsigned char Actor_ApplyLegColor(int id, Actor *actor)
                 case 0:
                     break;
                 case 1:
-                    Actor_SetHandColor(actor, (const Rgba *)g_MaleHandColors1[color].from, g_MaleHandColors1[color].to);
-                    break;
+                    PAINT_HAND(g_MaleHandColors1) break;
                 case 2:
-                    Actor_SetHandColor(actor, (const Rgba *)g_MaleHandColors2[color].from, g_MaleHandColors2[color].to);
-                    break;
+                    PAINT_HAND(g_MaleHandColors2) break;
                 case 3:
-                    Actor_SetHandColor(actor, (const Rgba *)g_MaleHandColors3[color].from, g_MaleHandColors3[color].to);
-                    break;
+                    PAINT_HAND(g_MaleHandColors3) break;
                 case 4:
-                    Actor_SetHandColor(actor, (const Rgba *)g_MaleHandColors4[color].from, g_MaleHandColors4[color].to);
-                    break;
+                    PAINT_HAND(g_MaleHandColors4) break;
                 }
             }
             Actor_SetColorIds(actor, Actor_GetGlassColorId(actor), id);
@@ -1263,6 +1239,12 @@ unsigned char Actor_ApplyLegColor(int id, Actor *actor)
     }
     return 0;
 }
+
+#undef PAINT_LEGS
+#undef PAINT_HAND
+
+#undef PAINT_LEGS
+#undef PAINT_HAND
 
 void Actor_DrawShadow(Actor *actor)
 {

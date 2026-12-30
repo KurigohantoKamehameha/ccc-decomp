@@ -1,3 +1,4 @@
+#include "game/layout_part_pos.h"
 #include "game/mob.h"
 #include "game/vfpu_funcs.h"
 #include "game/name_entry.h"
@@ -408,7 +409,7 @@ void NameEntry_DrawName(NameEntry *menu)
     const char *name = label->familyName;
     if (name) {
         Pos2W pos(0.0f, 0.0f);
-        Layout_GetPartPos(&menu->layout, Layout_FindPart(&menu->layout, g_NameEntryFont02Part), (Vec2 *)&pos);
+        Layout_ReadPartPos(&menu->layout, g_NameEntryFont02Part, pos);
         pos.y += g_LayoutTextOffsetY;
         Pos2W size(18.0f, 18.0f);
         Layout_DrawText(&menu->layout, (const Vec2 *)&pos, (const Vec2 *)&size, name, color.word, 0, 3);
@@ -416,7 +417,7 @@ void NameEntry_DrawName(NameEntry *menu)
     const char *value = label->givenName;
     if (value) {
         Pos2W pos(0.0f, 0.0f);
-        Layout_GetPartPos(&menu->layout, Layout_FindPart(&menu->layout, g_NameEntryFont02Part), (Vec2 *)&pos);
+        Layout_ReadPartPos(&menu->layout, g_NameEntryFont02Part, pos);
         pos.x += 80.0f;
         pos.y += g_LayoutTextOffsetY;
         Pos2W size(18.0f, 18.0f);
@@ -431,7 +432,7 @@ void NameEntry_DrawNick(NameEntry *menu)
     const char *text = label->nickName;
     if (text) {
         Pos2W pos(0.0f, 0.0f);
-        Layout_GetPartPos(&menu->layout, Layout_FindPart(&menu->layout, g_NameEntryFont03Part), (Vec2 *)&pos);
+        Layout_ReadPartPos(&menu->layout, g_NameEntryFont03Part, pos);
         pos.y += g_LayoutTextOffsetY;
         Pos2W size(18.0f, 18.0f);
         Layout_DrawText(&menu->layout, (const Vec2 *)&pos, (const Vec2 *)&size, text, color.word, 0, 3);
@@ -447,7 +448,7 @@ void NameEntry_DrawGender(NameEntry *menu)
 {
     LayoutColor color = Layout_GetPartColorNamed(&menu->layout, g_NameEntryFont01Part);
     Pos2W pos(0.0f, 0.0f);
-    Layout_GetPartPos(&menu->layout, Layout_FindPart(&menu->layout, g_NameEntryFont01Part), (Vec2 *)&pos);
+    Layout_ReadPartPos(&menu->layout, g_NameEntryFont01Part, pos);
     pos.y += g_LayoutTextOffsetY;
     Pos2W size(19.0f, 19.0f);
     NameEntryParams *params = &menu->params;
@@ -1638,6 +1639,26 @@ static inline void InitTablePositions()
     }
 }
 
+static inline void ClearCharacter(char *text)
+{
+    text[0] = 0;
+    text[1] = 0;
+    text[2] = 0;
+    text[3] = 0;
+}
+
+static inline void MoveToNextColumn(Pos2W &pos, Pos2W &first)
+{
+    AddP(&pos, &g_NameEntryTablePos0);
+    pos.y = first.y;
+}
+
+static inline void CopyCharacter(char *character, const char *text, int i)
+{
+    character[0] = text[i * 2];
+    character[1] = text[i * 2 + 1];
+}
+
 void NameEntry_DrawTable(NameEntry *entry, bool a, void *b)
 {
     LayoutColor c = Layout_GetPartColor(&entry->layout, Layout_FindPart(&entry->layout, s_tab_font00));
@@ -1681,17 +1702,13 @@ void NameEntry_DrawTable(NameEntry *entry, bool a, void *b)
                         int m = (entry->column - 1) % 5;
                         Pos2W w1(q.x, q.y);
                         char b1[4];
-                        b1[0] = 0;
-                        b1[1] = 0;
-                        b1[2] = 0;
-                        b1[3] = 0;
+                        ClearCharacter(b1);
                         for (int j = 0; j < 5; j++) {
                             if (m == j)
                                 SetRgb(k1, 13, 48, 72);
                             else
                                 SetRgb(k1, 255, 255, 255);
-                            b1[0] = t[j * 2];
-                            b1[1] = t[j * 2 + 1];
+                            CopyCharacter(b1, t, j);
                             Layout_DrawText(&entry->layout, (const Vec2 *)&w1, (const Vec2 *)&g_NameEntryTablePos2, b1,
                                 k1.word, 0, 3);
                             w1.x += g_NameEntryTablePos2.x;
@@ -1705,8 +1722,7 @@ void NameEntry_DrawTable(NameEntry *entry, bool a, void *b)
                 }
                 AddTo(q, g_NameEntryTablePos1);
             }
-            AddP(&q, &g_NameEntryTablePos0);
-            q.y = p.y;
+            MoveToNextColumn(q, p);
         }
     } else if (mode == 2) {
         LayoutColor k2;
@@ -1720,17 +1736,13 @@ void NameEntry_DrawTable(NameEntry *entry, bool a, void *b)
                         int m = (entry->column - 1) % 5;
                         Pos2W w2(q.x, q.y);
                         char b2[4];
-                        b2[0] = 0;
-                        b2[1] = 0;
-                        b2[2] = 0;
-                        b2[3] = 0;
+                        ClearCharacter(b2);
                         for (int j = 0; 5 > j; j++) {
                             if (j == m)
                                 SetRgb(k2, 13, 48, 72);
                             else
                                 SetRgb(k2, 255, 255, 255);
-                            b2[0] = t[j * 2];
-                            b2[1] = t[j * 2 + 1];
+                            CopyCharacter(b2, t, j);
                             Layout_DrawText(&entry->layout, (const Vec2 *)&w2, (const Vec2 *)&g_NameEntryTablePos2, b2,
                                 k2.word, 0, 3);
                             w2.x += g_NameEntryTablePos2.x;
@@ -1744,8 +1756,7 @@ void NameEntry_DrawTable(NameEntry *entry, bool a, void *b)
                 }
                 AddTo(q, g_NameEntryTablePos1);
             }
-            AddP(&q, &g_NameEntryTablePos0);
-            q.y = p.y;
+            MoveToNextColumn(q, p);
         }
     }
 }

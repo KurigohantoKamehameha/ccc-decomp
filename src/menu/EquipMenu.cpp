@@ -1,3 +1,4 @@
+#include "game/layout_part_pos.h"
 #include "game/equip_menu.h"
 #include "game/array_funcs.h"
 #include "game/asset_buffer.h"
@@ -673,8 +674,7 @@ void EquipMenu_DrawDetail(EquipMenu *equipMenu, EquipParam *equipParam)
             Layout_ShowPart(&equipMenu->layout, 0x2A, true);
             int v = Equip_GetSkillData08(equipParam);
             P2 pos(0.0f, 0.0f);
-            Layout_GetPartPos(
-                &equipMenu->layout, Layout_FindPart(&equipMenu->layout, g_EquipMenuMpNoPart), (Vec2 *)&pos);
+            Layout_ReadPartPos(&equipMenu->layout, g_EquipMenuMpNoPart, pos);
             pos.x -= g_LayoutTextScale.x * 0.5f;
             pos.y += g_LayoutTextScale.y * 0.75f;
             pos.Down(2.0f);
@@ -835,8 +835,7 @@ void EquipMenu_Update(EquipMenu *menu)
     Equip_ListOwned(slots, 5, cur->scroll);
     {
         Pos2 p(0.0f, 0.0f);
-        Layout_GetPartPos(
-            &menu->layout, Layout_FindPart((Layout *)&menu->layout, g_EquipMenuEquipIcon01Part), (Vec2 *)&p);
+        Layout_ReadPartPos(&menu->layout, g_EquipMenuEquipIcon01Part, p);
         (*(Pos2 *)&menu->countMarks[5].pos) = p;
         (*(Pos2 *)&menu->countMarks[7].pos) = p;
         LayoutColor c = Layout_GetPartColorNamed(&menu->layout, g_EquipMenuEquipIcon01Part);
@@ -845,8 +844,7 @@ void EquipMenu_Update(EquipMenu *menu)
     }
     {
         Pos2 p(0.0f, 0.0f);
-        Layout_GetPartPos(
-            &menu->layout, Layout_FindPart((Layout *)&menu->layout, g_EquipMenuEquipIcon02Part), (Vec2 *)&p);
+        Layout_ReadPartPos(&menu->layout, g_EquipMenuEquipIcon02Part, p);
         (*(Pos2 *)&menu->countMarks[6].pos) = p;
         (*(Pos2 *)&menu->countMarks[8].pos) = p;
         LayoutColor c = Layout_GetPartColorNamed(&menu->layout, g_EquipMenuEquipIcon02Part);
@@ -855,8 +853,7 @@ void EquipMenu_Update(EquipMenu *menu)
     }
     {
         Pos2 p(0.0f, 0.0f);
-        Layout_GetPartPos(
-            &menu->layout, Layout_FindPart((Layout *)&menu->layout, g_EquipMenuCodeIcon00Part), (Vec2 *)&p);
+        Layout_ReadPartPos(&menu->layout, g_EquipMenuCodeIcon00Part, p);
         (*(Pos2 *)&menu->countMarks[9].pos) = p;
         LayoutColor c = Layout_GetPartColorNamed(&menu->layout, g_EquipMenuCodeIcon00Part);
         SetAlpha(&menu->countMarks[9], c);
@@ -870,7 +867,7 @@ void EquipMenu_Update(EquipMenu *menu)
         SetB(&menu->countMarks[23], c.word);
         D5(&menu->countMarks[24], (int)c.word >> 24);
         Pos2 p(0.0f, 0.0f);
-        Layout_GetPartPos(&menu->layout, Layout_FindPart((Layout *)&menu->layout, g_EquipMenuEqpColonPart), (Vec2 *)&p);
+        Layout_ReadPartPos(&menu->layout, g_EquipMenuEqpColonPart, p);
         (*(Pos2 *)&menu->countMarks[23].pos) = p;
         p.y += 23.0f;
         (*(Pos2 *)&menu->countMarks[24].pos) = p;
@@ -885,8 +882,7 @@ void EquipMenu_Update(EquipMenu *menu)
     }
     {
         Pos2 p(0.0f, 0.0f);
-        Layout_GetPartPos(
-            &menu->layout, Layout_FindPart((Layout *)&menu->layout, g_EquipMenuScrollbarPart), (Vec2 *)&p);
+        Layout_ReadPartPos(&menu->layout, g_EquipMenuScrollbarPart, p);
         ScrollBar_SetPos(&menu->scrollBar, &p);
     }
     if (menu->finished == 1)

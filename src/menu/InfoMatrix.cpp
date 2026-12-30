@@ -1,3 +1,4 @@
+#include "game/layout_part_pos.h"
 #include "game/force_inline.h"
 #include "game/info_matrix.h"
 #include "game/array_funcs.h"
@@ -2065,8 +2066,7 @@ void InfoMatrix_Update(InfoMatrix *infoMatrix)
             Layout_GetPartPos(&infoMatrix->tabLayout, part, (Vec2 *)&p);
             p.x -= 8.0f;
             Pos2W q(0.0f, 0.0f);
-            Layout_GetPartPos(&infoMatrix->tabLayout,
-                Layout_FindPart(&infoMatrix->tabLayout, g_InfoMatrixMtxWiseup00Part), (Vec2 *)&q);
+            Layout_ReadPartPos(&infoMatrix->tabLayout, g_InfoMatrixMtxWiseup00Part, q);
             LayoutColor e = Layout_GetPartColorNamed(&infoMatrix->tabLayout, g_InfoMatrixMtxWiseup00Part);
             for (int i = 0; i < 8; i++) {
                 int k = i;
@@ -2117,7 +2117,7 @@ void InfoMatrix_Update(InfoMatrix *infoMatrix)
                 bool ruby = Text_HasRuby((char *)t);
                 const char *nm = ruby ? g_InfoMatrixFont06Part : g_InfoMatrixFont03Part;
                 Pos2W p(0.0f, 0.0f);
-                Layout_GetPartPos(&infoMatrix->tabLayout, Layout_FindPart(&infoMatrix->tabLayout, nm), (Vec2 *)&p);
+                Layout_ReadPartPos(&infoMatrix->tabLayout, nm, p);
                 p.x += -8.0f;
                 if (ruby)
                     p.y += -2.0f;
@@ -2130,7 +2130,7 @@ void InfoMatrix_Update(InfoMatrix *infoMatrix)
                 bool ruby = Text_HasRuby((char *)t);
                 const char *nm = ruby ? g_InfoMatrixFont06Part : g_InfoMatrixFont03Part;
                 Pos2W p(0.0f, 0.0f);
-                Layout_GetPartPos(&infoMatrix->tabLayout, Layout_FindPart(&infoMatrix->tabLayout, nm), (Vec2 *)&p);
+                Layout_ReadPartPos(&infoMatrix->tabLayout, nm, p);
                 p.x += -8.0f;
                 if (ruby)
                     p.y += -2.0f;
@@ -2170,8 +2170,7 @@ void InfoMatrix_Update(InfoMatrix *infoMatrix)
     {
         LayoutColor c = Layout_GetPartColorNamed(&infoMatrix->tabLayout, g_InfoMatrixMtxRank00Part);
         Pos2W p(0.0f, 0.0f);
-        Layout_GetPartPos(
-            &infoMatrix->tabLayout, Layout_FindPart(&infoMatrix->tabLayout, g_InfoMatrixMtxRank00Part), (Vec2 *)&p);
+        Layout_ReadPartPos(&infoMatrix->tabLayout, g_InfoMatrixMtxRank00Part, p);
         for (int i = 0; i < 5; i++) {
             (infoMatrix->icons[i].pos) = p;
             SetAlpha(&infoMatrix->icons[i], c);
@@ -2181,8 +2180,7 @@ void InfoMatrix_Update(InfoMatrix *infoMatrix)
     {
         LayoutColor c = Layout_GetPartColorNamed(&infoMatrix->tabLayout, g_InfoMatrixMtxCls00Part);
         Pos2W p(0.0f, 0.0f);
-        Layout_GetPartPos(
-            &infoMatrix->tabLayout, Layout_FindPart(&infoMatrix->tabLayout, g_InfoMatrixMtxCls00Part), (Vec2 *)&p);
+        Layout_ReadPartPos(&infoMatrix->tabLayout, g_InfoMatrixMtxCls00Part, p);
         (infoMatrix->matrixIcon.pos) = p;
         SetAlpha(&infoMatrix->matrixIcon, c);
     }
@@ -2206,8 +2204,7 @@ void InfoMatrix_Update(InfoMatrix *infoMatrix)
         if (InfoMatrixEx_SelectAvailableGroup(&infoMatrix->current, 0, sb->chara) ||
             InfoMatrixEx_SelectAvailableGroup(&infoMatrix->current, 1, sb->chara)) {
             Pos2W p(0.0f, 0.0f);
-            Layout_GetPartPos(&infoMatrix->tabLayout,
-                Layout_FindPart(&infoMatrix->tabLayout, g_InfoMatrixMtxWiseup01Part), (Vec2 *)&p);
+            Layout_ReadPartPos(&infoMatrix->tabLayout, g_InfoMatrixMtxWiseup01Part, p);
             p.y += 22.0f;
             Show(&infoMatrix->surfacesAE0[1]);
             (infoMatrix->surfacesAE0[1].pos) = p;
@@ -2219,8 +2216,7 @@ void InfoMatrix_Update(InfoMatrix *infoMatrix)
         if (InfoMatrixEx_SelectAvailableGroup(&infoMatrix->current, 2, sb->chara) ||
             InfoMatrixEx_SelectAvailableGroup(&infoMatrix->current, 3, sb->chara)) {
             Pos2W p(0.0f, 0.0f);
-            Layout_GetPartPos(&infoMatrix->tabLayout,
-                Layout_FindPart(&infoMatrix->tabLayout, g_InfoMatrixMtxWiseup01Part), (Vec2 *)&p);
+            Layout_ReadPartPos(&infoMatrix->tabLayout, g_InfoMatrixMtxWiseup01Part, p);
             Show(&infoMatrix->surfacesAE0[2]);
             (infoMatrix->surfacesAE0[2].pos) = p;
             LayoutColor d = c;
@@ -2231,8 +2227,7 @@ void InfoMatrix_Update(InfoMatrix *infoMatrix)
         if (InfoMatrixEx_SelectAvailableGroup(&infoMatrix->current, 6, sb->chara) ||
             InfoMatrixEx_SelectAvailableGroup(&infoMatrix->current, 7, sb->chara)) {
             Pos2W p(0.0f, 0.0f);
-            Layout_GetPartPos(&infoMatrix->tabLayout,
-                Layout_FindPart(&infoMatrix->tabLayout, g_InfoMatrixMtxWiseup01Part), (Vec2 *)&p);
+            Layout_ReadPartPos(&infoMatrix->tabLayout, g_InfoMatrixMtxWiseup01Part, p);
             p.y += 49.0f;
             Show(&infoMatrix->surfacesAE0[3]);
             (infoMatrix->surfacesAE0[3].pos) = p;
@@ -2246,8 +2241,7 @@ void InfoMatrix_Update(InfoMatrix *infoMatrix)
             InfoMatrixEx_SelectAvailableGroup(&infoMatrix->current, 10, sb->chara) ||
             InfoMatrixEx_SelectAvailableGroup(&infoMatrix->current, 11, sb->chara)) {
             Pos2W p(0.0f, 0.0f);
-            Layout_GetPartPos(&infoMatrix->tabLayout,
-                Layout_FindPart(&infoMatrix->tabLayout, g_InfoMatrixMtxWiseup01Part), (Vec2 *)&p);
+            Layout_ReadPartPos(&infoMatrix->tabLayout, g_InfoMatrixMtxWiseup01Part, p);
             p.y += 80.0f;
             Show(&infoMatrix->surfacesAE0[4]);
             (infoMatrix->surfacesAE0[4].pos) = p;
@@ -2331,8 +2325,7 @@ void InfoMatrix_Update(InfoMatrix *infoMatrix)
                 arr[i].x = (float)b;
         }
         Pos2W pos(0.0f, 0.0f);
-        Layout_GetPartPos(
-            &infoMatrix->tabLayout, Layout_FindPart(&infoMatrix->tabLayout, g_InfoMatrixMtxSkill00Part), (Vec2 *)&pos);
+        Layout_ReadPartPos(&infoMatrix->tabLayout, g_InfoMatrixMtxSkill00Part, pos);
         c = Layout_GetPartColorNamed(&infoMatrix->tabLayout, g_InfoMatrixMtxSkill00Part);
         if (InfoMatrixEx_SelectAvailableGroup(&infoMatrix->current, 21, sb->chara)) {
             Pos2W p(pos.x, pos.y);
@@ -2407,7 +2400,7 @@ void InfoMatrix_Update(InfoMatrix *infoMatrix)
         Pos2W p(0.0f, 0.0f);
         LayoutColor c;
         if (b1) {
-            Layout_GetPartPos(&infoMatrix->tabLayout, Layout_FindPart(&infoMatrix->tabLayout, n1), (Vec2 *)&p);
+            Layout_ReadPartPos(&infoMatrix->tabLayout, n1, p);
             c = Layout_GetPartColorNamed(&infoMatrix->tabLayout, n1);
             Show(&infoMatrix->surfacesFE0[0]);
             (infoMatrix->surfacesFE0[0].pos) = p;
@@ -2418,7 +2411,7 @@ void InfoMatrix_Update(InfoMatrix *infoMatrix)
         } else
             Hide(&infoMatrix->surfacesFE0[0]);
         if (b2) {
-            Layout_GetPartPos(&infoMatrix->tabLayout, Layout_FindPart(&infoMatrix->tabLayout, n2), (Vec2 *)&p);
+            Layout_ReadPartPos(&infoMatrix->tabLayout, n2, p);
             c = Layout_GetPartColorNamed(&infoMatrix->tabLayout, n2);
             Show(&infoMatrix->surfacesFE0[1]);
             (infoMatrix->surfacesFE0[1].pos) = p;
@@ -2429,7 +2422,7 @@ void InfoMatrix_Update(InfoMatrix *infoMatrix)
         } else
             Hide(&infoMatrix->surfacesFE0[1]);
         if (b3) {
-            Layout_GetPartPos(&infoMatrix->tabLayout, Layout_FindPart(&infoMatrix->tabLayout, n3), (Vec2 *)&p);
+            Layout_ReadPartPos(&infoMatrix->tabLayout, n3, p);
             c = Layout_GetPartColorNamed(&infoMatrix->tabLayout, n3);
             Show(&infoMatrix->surfacesFE0[2]);
             (infoMatrix->surfacesFE0[2].pos) = p;

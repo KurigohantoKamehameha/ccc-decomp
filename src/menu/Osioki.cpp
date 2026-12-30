@@ -1,3 +1,4 @@
+#include "game/layout_part_pos.h"
 #include "game/render_task.h"
 #include "game/osioki.h"
 #include "game/array_funcs.h"
@@ -849,7 +850,7 @@ struct __attribute__((aligned(16))) VZ : Vec2WA {
 static inline void DrawSecondListText(Osioki *osioki, Layout *layout)
 {
     VZ p;
-    Layout_GetPartPos(layout, Layout_FindPart(layout, g_OsiokiListFont00Part2), (Vec2 *)&p);
+    Layout_ReadPartPos(layout, g_OsiokiListFont00Part2, p);
     p.y += g_LayoutTextScale.y * 0.5f;
     LayoutColor c = Layout_GetPartColorNamed(layout, g_OsiokiListFont00Part2);
     int k = 1;
@@ -886,7 +887,7 @@ void Osioki_Draw(Osioki *osioki)
         if (!Layout_HasFlags(layout, g_LayoutHidden)) {
             if (osioki->mode == 4) {
                 VZ p;
-                Layout_GetPartPos(layout, Layout_FindPart(layout, g_OsiokiListFont00Part), (Vec2 *)&p);
+                Layout_ReadPartPos(layout, g_OsiokiListFont00Part, p);
                 p.y += g_LayoutTextScale.y * 0.5f;
                 LayoutColor c = Layout_GetPartColorNamed(layout, g_OsiokiListFont00Part);
                 int id = osioki->charaId * 13;
@@ -915,7 +916,7 @@ void Osioki_Draw(Osioki *osioki)
                         b = 12;
                     }
                     VZ p;
-                    Layout_GetPartPos(layout, Layout_FindPart(layout, g_OsiokiListFont01Part), (Vec2 *)&p);
+                    Layout_ReadPartPos(layout, g_OsiokiListFont01Part, p);
                     p.y += g_LayoutTextScale.y * 0.5f;
                     LayoutColor c = Layout_GetPartColorNamed(layout, g_OsiokiListFont01Part);
                     if (which == 0) {
@@ -929,7 +930,7 @@ void Osioki_Draw(Osioki *osioki)
                             layout, (const Vec2 *)&p, (const Vec2 *)((Vec2WA *)&g_LayoutTextScale), t, c.word, 0, 3);
                     {
                         VZ p;
-                        Layout_GetPartPos(layout, Layout_FindPart(layout, g_OsiokiListFont02Part), (Vec2 *)&p);
+                        Layout_ReadPartPos(layout, g_OsiokiListFont02Part, p);
                         p.y += g_LayoutTextScale.y * 0.5f;
                         LayoutColor c = Layout_GetPartColorNamed(layout, g_OsiokiListFont02Part);
                         if (which == 1) {
@@ -1374,7 +1375,7 @@ void Osioki_Update(Osioki *osioki)
         osioki->mode == 13 || osioki->mode == 14) {
         Layout *layout = &osioki->selectLayout;
         Pos2W p(0.0f, 0.0f);
-        Layout_GetPartPos(layout, Layout_FindPart(layout, s_cursor00), (Vec2 *)&p);
+        Layout_ReadPartPos(layout, s_cursor00, p);
         p.y += cur.cursor * 21.0f;
         Pos2W d(0.0f, cur.cursor * 21.0f);
         Layout_SetPartOffsetNamed(layout, s_answer, (const Vec2 *)&d);

@@ -1,3 +1,4 @@
+#include "game/layout_part_pos.h"
 #include "game/advice_funcs.h"
 #include "game/choice_funcs.h"
 #include "game/day_end_funcs.h"
@@ -92,7 +93,7 @@ void Menu_UpdateRowIcons(Panel *panel)
     int *row = &panel->row;
     LayoutColor color = Layout_GetPartColorNamed(&panel->layout, s_shar_32x32_00_5);
     Pos2 pos(0.0f, 0.0f);
-    Layout_GetPartPos(&panel->layout, Layout_FindPart(&panel->layout, g_MenuCursorPart), (Vec2 *)&pos);
+    Layout_ReadPartPos(&panel->layout, g_MenuCursorPart, pos);
     float y = pos.y + *row * 21.0f;
     panel->positionAndTint(color, pos, y);
     *(Pos2 *)&panel->icons.pos = pos;

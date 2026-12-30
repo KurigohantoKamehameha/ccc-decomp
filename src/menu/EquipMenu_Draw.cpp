@@ -1,3 +1,4 @@
+#include "game/layout_part_pos.h"
 #include "game/equip_menu.h"
 #include "game/panel_surface.h"
 #include "game/scroll_bar.h"
@@ -121,7 +122,7 @@ static inline void DrawMpPreview(
         else
             v = Equip_GetBoostedMpSlot1(cur);
     }
-    Layout_GetPartPos(&menu->layout, Layout_FindPart(&menu->layout, g_EquipMenuSharNo0601Part), (Vec2 *)&q);
+    Layout_ReadPartPos(&menu->layout, g_EquipMenuSharNo0601Part, q);
     q.x -= 12.0f;
     c = Layout_GetPartColorNamed(&menu->layout, g_EquipMenuSharNo0601Part);
     if (!Equip_IsEquipped(cur)) {
@@ -167,18 +168,28 @@ static inline void PlaceListRow(
     menu->listIcons[i + 1].Show();
 }
 
+static inline void HideListRows(EquipMenu *menu)
+{
+    for (int i = 0; i < 5; i++)
+        menu->countMarks[i].Hide();
+    for (int i = 1; i < 6; i++) {
+        menu->listIcons[i].Hide();
+        menu->listEquippedMarks[i].Hide();
+    }
+}
+
 void EquipMenu_Draw(EquipMenu *menu)
 {
     if (EquipMenu_IsState(&menu->state, EquipMenu_UpdateMain_method)) {
         EquipEntry *cur = 0;
         Pos2 pos(0.0f, 0.0f);
-        Layout_GetPartPos(&menu->layout, Layout_FindPart(&menu->layout, g_EquipMenuFont00Part), (Vec2 *)&pos);
+        Layout_ReadPartPos(&menu->layout, g_EquipMenuFont00Part, pos);
         pos.x -= 8.0f;
         LayoutColor col = Layout_GetPartColorNamed(&menu->layout, g_EquipMenuFont00Part);
         menu->listIcons[0].Hide();
         menu->listEquippedMarks[0].Hide();
         Pos2 ip(0.0f, 0.0f);
-        Layout_GetPartPos(&menu->layout, Layout_FindPart(&menu->layout, g_EquipMenuEquioIcon00Part), (Vec2 *)&ip);
+        Layout_ReadPartPos(&menu->layout, g_EquipMenuEquioIcon00Part, ip);
         LayoutColor ic = Layout_GetPartColorNamed(&menu->layout, g_EquipMenuEquioIcon00Part);
         *(Pos2 *)&menu->listIcons[0].pos = ip;
         *(Pos2 *)&menu->listEquippedMarks[0].pos = ip;
@@ -187,20 +198,15 @@ void EquipMenu_Draw(EquipMenu *menu)
         EquipMenuParams a = menu->params;
         DrawEquippedName(menu, pos, col, a);
         EquipMenuParams b = menu->params;
-        for (int i = 0; i < 5; i++)
-            menu->countMarks[i].Hide();
-        for (int i = 1; i < 6; i++) {
-            menu->listIcons[i].Hide();
-            menu->listEquippedMarks[i].Hide();
-        }
+        HideListRows(menu);
         Pos2 p0(0.0f, 0.0f);
-        Layout_GetPartPos(&menu->layout, Layout_FindPart(&menu->layout, g_EquipMenuFont03Part), (Vec2 *)&p0);
+        Layout_ReadPartPos(&menu->layout, g_EquipMenuFont03Part, p0);
         p0.x -= 8.0f;
         LayoutColor c0 = Layout_GetPartColorNamed(&menu->layout, g_EquipMenuFont03Part);
         Pos2 p1(0.0f, 0.0f);
-        Layout_GetPartPos(&menu->layout, Layout_FindPart(&menu->layout, g_EquipMenuSharX00Part2), (Vec2 *)&p1);
+        Layout_ReadPartPos(&menu->layout, g_EquipMenuSharX00Part2, p1);
         Pos2 p2(0.0f, 0.0f);
-        Layout_GetPartPos(&menu->layout, Layout_FindPart(&menu->layout, g_EquipMenuSharNo0100Part), (Vec2 *)&p2);
+        Layout_ReadPartPos(&menu->layout, g_EquipMenuSharNo0100Part, p2);
         p2.x += g_SmallDigitWidth;
         p2.y -= 2.0f;
         LayoutColor c2 = Layout_GetPartColorNamed(&menu->layout, g_EquipMenuSharNo0100Part);
@@ -210,7 +216,7 @@ void EquipMenu_Draw(EquipMenu *menu)
             Layout_DrawText(&menu->layout, (const Vec2 *)&p0, &g_LayoutTextScale, "-NO DATA-", c0.word, 0, 3);
         } else {
             Pos2 p3(0.0f, 0.0f);
-            Layout_GetPartPos(&menu->layout, Layout_FindPart(&menu->layout, g_EquipMenuEquipIcon03Part), (Vec2 *)&p3);
+            Layout_ReadPartPos(&menu->layout, g_EquipMenuEquipIcon03Part, p3);
             LayoutColor c3 = Layout_GetPartColorNamed(&menu->layout, g_EquipMenuEquipIcon03Part);
             for (int i = 0; i < n && i < 5; i++) {
                 unsigned int c = c0.word;
@@ -247,7 +253,7 @@ void EquipMenu_Draw(EquipMenu *menu)
             if (act)
                 hp = Chara_GetMaxMp(act);
             Pos2 q(0.0f, 0.0f);
-            Layout_GetPartPos(&menu->layout, Layout_FindPart(&menu->layout, g_EquipMenuSharNo0600Part), (Vec2 *)&q);
+            Layout_ReadPartPos(&menu->layout, g_EquipMenuSharNo0600Part, q);
             q.x -= 12.0f;
             LayoutColor c = Layout_GetPartColorNamed(&menu->layout, g_EquipMenuSharNo0600Part);
             DrawMpPreview(menu, cur, d, hp, q, c);
@@ -259,7 +265,7 @@ void EquipMenu_Draw(EquipMenu *menu)
         if (!EquipMenu_IsSecondListSelected(menu))
             name = g_EquipMenuCsl01Part;
         Pos2 r(0.0f, 0.0f);
-        Layout_GetPartPos(&menu->layout, Layout_FindPart(&menu->layout, name), (Vec2 *)&r);
+        Layout_ReadPartPos(&menu->layout, name, r);
         LayoutColor rc = Layout_GetPartColorNamed(&menu->layout, name);
         *(Pos2 *)&menu->indicator.pos = r;
         SetAllPartAlpha(&menu->indicator, rc);

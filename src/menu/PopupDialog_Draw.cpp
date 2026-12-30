@@ -10,6 +10,7 @@
 #include "game/popup_dialog_globals.h"
 #include "game/text_globals.h"
 #include "game/save.h"
+#include "game/layout_part_pos.h"
 #include "game/layout_funcs.h"
 #include "game/layout_parts.h"
 #include "game/menu_indicator_funcs.h"
@@ -103,19 +104,41 @@ static inline void DrawMessagesAndIcons(
             p1.x + 4.0f, p1.y - 1.0f, 1.0f, 1.0f, 0.0f, c.word, 0, 0, popupDialog->icon2, popupDialog->layer, 15);
 }
 
+static inline void ColorChoices(PopupDialog *popupDialog, Two &color)
+{
+    if (popupDialog->choice == 0) {
+        color.a = 0xFF48300D;
+        color.b = 0xFFA3B33E;
+    } else {
+        color.a = 0xFFA3B33E;
+        color.b = 0xFF48300D;
+    }
+}
+
+static inline void DimScreen(PopupDialog *popupDialog, TexColorVertex *v)
+{
+    memcpy(v, g_DialogDimQuad, sizeof(g_DialogDimQuad));
+    int a = (int)(popupDialog->fade * 102.0f);
+    for (int i = 0; i < 4; i++) {
+        unsigned char al = a;
+        v[i].color = al << 24;
+    }
+    Gfx_DrawPoly(v, 0.0f, 0.0f, 0, 0, -1, popupDialog->layer, 9);
+}
+
+static inline void SetShift(Point &shift, float half)
+{
+    shift.X(-half);
+    shift.Y(0.0f);
+}
+
 extern "C" void PopupDialog_Draw(PopupDialog *popupDialog)
 {
     if ((popupDialog->mode != 0 || (*(int *)&g_GameState) == 0) && popupDialog->mode != -1 && popupDialog->state != 0) {
         Layout *l = &popupDialog->layout;
         if (popupDialog->mode != 0 && !popupDialog->hideDim) {
             TexColorVertex v[4];
-            memcpy(v, g_DialogDimQuad, sizeof(v));
-            int a = (int)(popupDialog->fade * 102.0f);
-            for (int i = 0; i < 4; i++) {
-                unsigned char al = a;
-                v[i].color = al << 24;
-            }
-            Gfx_DrawPoly(v, 0.0f, 0.0f, 0, 0, -1, popupDialog->layer, 9);
+            DimScreen(popupDialog, v);
         }
         Layout_SetLayer(l, popupDialog->layer);
         Layout_SetPriority(l, 10);
@@ -177,20 +200,12 @@ extern "C" void PopupDialog_Draw(PopupDialog *popupDialog)
             const char *ta = (const char *)Chunk_Find(popupDialog, 0);
             const char *tb = (const char *)Chunk_Find(popupDialog, 1);
             half = Half(tb, -1);
-            if (popupDialog->choice == 0) {
-                col.a = 0xFF48300D;
-                col.b = 0xFFA3B33E;
-            } else {
-                col.a = 0xFFA3B33E;
-                col.b = 0xFF48300D;
-            }
+            ColorChoices(popupDialog, col);
             int al = 3;
-            off.X(-half);
-            off.Y(0.0f);
+            SetShift(off, half);
             Layout_DrawTextNamed(l, g_PopupDialogFont04Part, &g_LayoutTextScale, ta,
                 (const Vec2 *)&(pos = off + *(const Point *)&popupDialog->offset), 16, al, col.a, true);
-            off.X(-half);
-            off.Y(0.0f);
+            SetShift(off, half);
             Layout_DrawTextNamed(l, g_PopupDialogFont05Part, &g_LayoutTextScale, tb,
                 (const Vec2 *)&(pos = off + *(const Point *)&popupDialog->offset), 16, al, col.b, true);
             break;
@@ -221,20 +236,12 @@ extern "C" void PopupDialog_Draw(PopupDialog *popupDialog)
             const char *ta = (const char *)Chunk_Find(popupDialog, 0);
             const char *tb = (const char *)Chunk_Find(popupDialog, 1);
             float half = Half(tb, -1);
-            if (popupDialog->choice == 0) {
-                col.a = 0xFF48300D;
-                col.b = 0xFFA3B33E;
-            } else {
-                col.a = 0xFFA3B33E;
-                col.b = 0xFF48300D;
-            }
+            ColorChoices(popupDialog, col);
             int al = 3;
-            off.X(-half);
-            off.Y(0.0f);
+            SetShift(off, half);
             Layout_DrawTextNamed(l, g_PopupDialogFont04Part2, &g_LayoutTextScale, ta,
                 (const Vec2 *)&(pos = off + *(const Point *)&popupDialog->offset), 16, al, col.a, true);
-            off.X(-half);
-            off.Y(0.0f);
+            SetShift(off, half);
             Layout_DrawTextNamed(l, g_PopupDialogFont05Part2, &g_LayoutTextScale, tb,
                 (const Vec2 *)&(pos = off + *(const Point *)&popupDialog->offset), 16, al, col.b, true);
             break;

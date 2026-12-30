@@ -1,3 +1,4 @@
+#include "game/layout_part_pos.h"
 #include "game/force_inline.h"
 #include "game/item_menu.h"
 #include "game/array_funcs.h"
@@ -600,117 +601,120 @@ inline Pos2 Scale()
     return r;
 }
 
-void ItemMenu_DrawList(ItemMenu *itemMenu)
+static inline void HideRows(ItemMenu *itemMenu)
 {
-    ItemMenuParams *data = &(itemMenu->params);
-    int n = DrawListCount(itemMenu);
-    if (n > 6)
-        n = 6;
-    for (int i = 0; i < 6; i++)
-        Hide(&itemMenu->rows[i].equippedMark);
-    Pos2 p0(0.0f, 0.0f);
-    Layout_GetPartPos(&itemMenu->layout,
-        Layout_FindPart((Layout *)(((char *)&((ItemMenu *)itemMenu)->layout)), g_ItemMenuFont00Part), (Vec2 *)&p0);
-    p0.x -= 8.0f;
-    LayoutColor c0 = Layout_GetPartColorNamed(&itemMenu->layout, g_ItemMenuFont00Part);
-    Pos2 p1(0.0f, 0.0f);
-    Layout_GetPartPos(
-        (&itemMenu->layout), Layout_FindPart(&itemMenu->layout, g_ItemMenuListSharCsr00Part), (Vec2 *)&p1);
-    LayoutColor c1 = Layout_GetPartColorNamed(&itemMenu->layout, g_ItemMenuListSharCsr00Part);
-    Pos2 p2(0.0f, 0.0f);
-    Layout_GetPartPos(&itemMenu->layout,
-        Layout_FindPart((Layout *)(((char *)&((ItemMenu *)itemMenu)->layout)), g_ItemMenuSharX00Part), (Vec2 *)&p2);
-    LayoutColor c2 = Layout_GetPartColorNamed(&itemMenu->layout, g_ItemMenuSharX00Part);
-    Pos2 p3(0.0f, 0.0f);
-    Layout_GetPartPos(&itemMenu->layout,
-        Layout_FindPart((Layout *)(((char *)&((ItemMenu *)itemMenu)->layout)), g_ItemMenuSharNo01Part), (Vec2 *)&p3);
-    p3.x += g_SmallDigitWidth;
-    p3.y -= 2.0f;
-    LayoutColor c3 = Layout_GetPartColorNamed(&itemMenu->layout, g_ItemMenuSharNo01Part);
-    Pos2 p4(0.0f, 0.0f);
-    Layout_GetPartPos(&itemMenu->layout,
-        Layout_FindPart((Layout *)(((char *)&((ItemMenu *)itemMenu)->layout)), g_ItemMenuItemIcon00Part), (Vec2 *)&p4);
-    p4.x -= 2.0f;
-    LayoutColor c4 = Layout_GetPartColorNamed(&itemMenu->layout, g_ItemMenuItemIcon00Part);
     for (int i = 0; i < 6; i++) {
         Hide(&itemMenu->rows[i].icon);
         Hide(&itemMenu->rows[i].icon2);
         Hide(&itemMenu->rows[i].equippedMark);
         Hide(&itemMenu->rows[i].surfaceF0);
     }
-    if (n == 0)
-        Layout_DrawText((Layout *)((char *)&((ItemMenu *)itemMenu)->layout), (const Vec2 *)&p0, &g_LayoutTextScale,
-            "-NO DATA-", c0.word, 16, 3);
+}
+
+static inline int VisibleRowCount(ItemMenu *itemMenu)
+{
+    int count = DrawListCount(itemMenu);
+    if (count > 6)
+        count = 6;
+    return count;
+}
+
+void ItemMenu_DrawList(ItemMenu *itemMenu)
+{
+    ItemMenuParams *params = &itemMenu->params;
+    int rowCount = VisibleRowCount(itemMenu);
+    for (int i = 0; i < 6; i++)
+        Hide(&itemMenu->rows[i].equippedMark);
+    Pos2 namePos(0.0f, 0.0f);
+    Layout_ReadPartPos(&itemMenu->layout, g_ItemMenuFont00Part, namePos);
+    namePos.x -= 8.0f;
+    LayoutColor nameColor = Layout_GetPartColorNamed(&itemMenu->layout, g_ItemMenuFont00Part);
+    Pos2 iconPos(0.0f, 0.0f);
+    Layout_ReadPartPos(&itemMenu->layout, g_ItemMenuListSharCsr00Part, iconPos);
+    LayoutColor iconColor = Layout_GetPartColorNamed(&itemMenu->layout, g_ItemMenuListSharCsr00Part);
+    Pos2 markPos(0.0f, 0.0f);
+    Layout_ReadPartPos(&itemMenu->layout, g_ItemMenuSharX00Part, markPos);
+    LayoutColor markColor = Layout_GetPartColorNamed(&itemMenu->layout, g_ItemMenuSharX00Part);
+    Pos2 countPos(0.0f, 0.0f);
+    Layout_ReadPartPos(&itemMenu->layout, g_ItemMenuSharNo01Part, countPos);
+    countPos.x += g_SmallDigitWidth;
+    countPos.y -= 2.0f;
+    LayoutColor countColor = Layout_GetPartColorNamed(&itemMenu->layout, g_ItemMenuSharNo01Part);
+    Pos2 picturePos(0.0f, 0.0f);
+    Layout_ReadPartPos(&itemMenu->layout, g_ItemMenuItemIcon00Part, picturePos);
+    picturePos.x -= 2.0f;
+    LayoutColor pictureColor = Layout_GetPartColorNamed(&itemMenu->layout, g_ItemMenuItemIcon00Part);
+    HideRows(itemMenu);
+    if (rowCount == 0)
+        Layout_DrawText(
+            &itemMenu->layout, (const Vec2 *)&namePos, &g_LayoutTextScale, "-NO DATA-", nameColor.word, 16, 3);
     else if (itemMenu->tab == 0) {
-        for (int i = 0; i < n; i++) {
-            int e = 0;
-            EquipEntry *item = (EquipEntry *)ItemMenu_GetItemAt((int)((ItemMenu *)itemMenu), data->itemScroll + i, &e);
+        for (int i = 0; i < rowCount; i++) {
+            int count = 0;
+            EquipEntry *item = (EquipEntry *)ItemMenu_GetItemAt((int)itemMenu, params->itemScroll + i, &count);
             if (!item)
                 continue;
-            int k0 = c0.word, k1 = c2.word, k2 = c3.word;
-            if (i == data->itemRow) {
-                k0 = (c0.a << 24) | 0x4C4C06;
-                k1 = (c2.a << 24) | 0x4C4C06;
-                k2 = (c3.a << 24) | 0x4C4C06;
+            int k0 = nameColor.word, k1 = markColor.word, k2 = countColor.word;
+            if (i == params->itemRow) {
+                k0 = (nameColor.a << 24) | 0x4C4C06;
+                k1 = (markColor.a << 24) | 0x4C4C06;
+                k2 = (countColor.a << 24) | 0x4C4C06;
             }
-            Layout_DrawText((Layout *)((char *)&((ItemMenu *)itemMenu)->layout), (const Vec2 *)&p0, &g_LayoutTextScale,
-                item->param.name, k0, 0, 3);
-            p0.y += 21.0f;
-            (*(Pos2 *)&((ItemMenu *)itemMenu)->rows[i].icon.pos) = p1;
-            SetAlpha(&itemMenu->rows[i].icon, c1);
+            Layout_DrawText(&itemMenu->layout, (const Vec2 *)&namePos, &g_LayoutTextScale, item->param.name, k0, 0, 3);
+            namePos.y += 21.0f;
+            *(Pos2 *)&itemMenu->rows[i].icon.pos = iconPos;
+            SetAlpha(&itemMenu->rows[i].icon, iconColor);
             Show(&itemMenu->rows[i].icon);
-            p1.y += 21.0f;
-            (*(Pos2 *)&((ItemMenu *)itemMenu)->rows[i].surfaceF0.pos) = p2;
+            iconPos.y += 21.0f;
+            *(Pos2 *)&itemMenu->rows[i].surfaceF0.pos = markPos;
             SetCol(&itemMenu->rows[i].surfaceF0, k1);
             Show(&itemMenu->rows[i].surfaceF0);
-            p2.y += 21.0f;
+            markPos.y += 21.0f;
             SetRes(&itemMenu->rows[i].icon2, Item_GetIconImage(item->param.category, item->param.id));
-            (*(Pos2 *)&((ItemMenu *)itemMenu)->rows[i].icon2.pos) = p4;
-            SetAlpha(&itemMenu->rows[i].icon2, c4);
+            *(Pos2 *)&itemMenu->rows[i].icon2.pos = picturePos;
+            SetAlpha(&itemMenu->rows[i].icon2, pictureColor);
             Show(&itemMenu->rows[i].icon2);
-            p4.y += 21.0f;
-            Pos2 sc = Scale();
-            Number_DrawEx((int *)g_ItemDigitImages, (Vec2A *)&sc, (Vec2A *)&p3, e, 1, 1, k2, 1, 15, 0, 0);
-            p3.y += 21.0f;
+            picturePos.y += 21.0f;
+            Pos2 size = Scale();
+            Number_DrawEx((int *)g_ItemDigitImages, (Vec2A *)&size, (Vec2A *)&countPos, count, 1, 1, k2, 1, 15, 0, 0);
+            countPos.y += 21.0f;
         }
     } else if (itemMenu->tab == 1) {
-        for (int i = 0; i < n; i++) {
-            int e = 0;
-            EquipEntry *item =
-                (EquipEntry *)ItemMenu_GetEquipAt((int)((ItemMenu *)itemMenu), data->equipScroll + i, (int)&e);
+        for (int i = 0; i < rowCount; i++) {
+            int count = 0;
+            EquipEntry *item = (EquipEntry *)ItemMenu_GetEquipAt((int)itemMenu, params->equipScroll + i, (int)&count);
             if (!item)
                 continue;
-            int k0 = c0.word, k1 = c2.word, k2 = c3.word;
-            if (i == data->equipRow) {
-                k0 = (c0.a << 24) | 0x4C4C06;
-                k1 = (c2.a << 24) | 0x4C4C06;
-                k2 = (c3.a << 24) | 0x4C4C06;
+            int k0 = nameColor.word, k1 = markColor.word, k2 = countColor.word;
+            if (i == params->equipRow) {
+                k0 = (nameColor.a << 24) | 0x4C4C06;
+                k1 = (markColor.a << 24) | 0x4C4C06;
+                k2 = (countColor.a << 24) | 0x4C4C06;
             }
-            Layout_DrawText((Layout *)((char *)&((ItemMenu *)itemMenu)->layout), (const Vec2 *)&p0, &g_LayoutTextScale,
-                item->param.name, k0, 0, 3);
-            p0.y += 21.0f;
-            (*(Pos2 *)&((ItemMenu *)itemMenu)->rows[i].icon.pos) = p1;
-            SetAlpha(&itemMenu->rows[i].icon, c1);
+            Layout_DrawText(&itemMenu->layout, (const Vec2 *)&namePos, &g_LayoutTextScale, item->param.name, k0, 0, 3);
+            namePos.y += 21.0f;
+            *(Pos2 *)&itemMenu->rows[i].icon.pos = iconPos;
+            SetAlpha(&itemMenu->rows[i].icon, iconColor);
             Show(&itemMenu->rows[i].icon);
-            p1.y += 21.0f;
-            (*(Pos2 *)&((ItemMenu *)itemMenu)->rows[i].surfaceF0.pos) = p2;
+            iconPos.y += 21.0f;
+            *(Pos2 *)&itemMenu->rows[i].surfaceF0.pos = markPos;
             SetCol(&itemMenu->rows[i].surfaceF0, k1);
             Show(&itemMenu->rows[i].surfaceF0);
-            p2.y += 21.0f;
+            markPos.y += 21.0f;
             SetRes(&itemMenu->rows[i].icon2, 0x1340005);
-            (*(Pos2 *)&((ItemMenu *)itemMenu)->rows[i].icon2.pos) = p4;
-            SetAlpha(&itemMenu->rows[i].icon2, c4);
+            *(Pos2 *)&itemMenu->rows[i].icon2.pos = picturePos;
+            SetAlpha(&itemMenu->rows[i].icon2, pictureColor);
             Show(&itemMenu->rows[i].icon2);
             if (Equip_IsEquipped(item)) {
                 Show(&itemMenu->rows[i].equippedMark);
-                (*(Pos2 *)&((ItemMenu *)itemMenu)->rows[i].equippedMark.pos) = p4;
-                SetAlpha(&itemMenu->rows[i].equippedMark, c4);
+                *(Pos2 *)&itemMenu->rows[i].equippedMark.pos = picturePos;
+                SetAlpha(&itemMenu->rows[i].equippedMark, pictureColor);
                 Show(&itemMenu->rows[i].equippedMark);
             }
-            p4.y += 21.0f;
-            Pos2 sc = Scale();
-            Number_DrawEx((int *)g_ItemDigitImages, (Vec2A *)&sc, (Vec2A *)&p3, e, 1, 1, k2, 1, 15, 0, 0);
-            p3.y += 21.0f;
+            picturePos.y += 21.0f;
+            Pos2 size = Scale();
+            Number_DrawEx((int *)g_ItemDigitImages, (Vec2A *)&size, (Vec2A *)&countPos, count, 1, 1, k2, 1, 15, 0, 0);
+            countPos.y += 21.0f;
         }
     }
 }
@@ -783,8 +787,7 @@ FORCE_INLINE void DrawDetailMpCost(ItemMenu *itemMenu, ItemMenuParams *data, int
         if (itemMenu->helpTab == 0 && itemMenu->icons[1].surface50.image >= 0) {
             Layout_ShowPart(&itemMenu->layout, 0x1B, true);
             Pos2 p(0.0f, 0.0f);
-            Layout_GetPartPos(
-                &itemMenu->layout, Layout_FindPart((Layout *)&itemMenu->layout, g_ItemMenuMpNoPart), (Vec2 *)&p);
+            Layout_ReadPartPos(&itemMenu->layout, g_ItemMenuMpNoPart, p);
             p.x -= g_LayoutTextScale.x * 0.5f;
             p.y += g_LayoutTextScale.y * 0.75f;
             LayoutColor c = Layout_GetPartColorNamed(&itemMenu->layout, g_ItemMenuMpNoPart);
@@ -906,8 +909,7 @@ void ItemMenu_Update(ItemMenu *itemMenu)
     MenuIndicator_Update(&itemMenu->indicator);
     Pos2W out;
     Pos2W pos(0.0f, 0.0f);
-    Layout_GetPartPos(
-        &itemMenu->layout, Layout_FindPart((Layout *)&itemMenu->layout, g_ItemMenuSharCsr00Part), (Vec2 *)&pos);
+    Layout_ReadPartPos(&itemMenu->layout, g_ItemMenuSharCsr00Part, pos);
     LayoutColor c = Layout_GetPartColorNamed(&itemMenu->layout, g_ItemMenuSharCsr00Part);
     ItemMenuParams t = itemMenu->params;
     int row = itemMenu->tab == 0 ? t.itemRow : t.equipRow;
@@ -920,12 +922,10 @@ void ItemMenu_Update(ItemMenu *itemMenu)
     }
     SetPartsAlpha(&itemMenu->indicator, c);
     Pos2W p1(0.0f, 0.0f);
-    Layout_GetPartPos(
-        &itemMenu->layout, Layout_FindPart((Layout *)&itemMenu->layout, g_ItemMenuCodeIcon01Part), (Vec2 *)&p1);
+    Layout_ReadPartPos(&itemMenu->layout, g_ItemMenuCodeIcon01Part, p1);
     LayoutColor c1 = Layout_GetPartColorNamed(&itemMenu->layout, g_ItemMenuCodeIcon01Part);
     Pos2W p2(0.0f, 0.0f);
-    Layout_GetPartPos(
-        &itemMenu->layout, Layout_FindPart((Layout *)&itemMenu->layout, g_ItemMenuSharColonPart), (Vec2 *)&p2);
+    Layout_ReadPartPos(&itemMenu->layout, g_ItemMenuSharColonPart, p2);
     LayoutColor c2 = Layout_GetPartColorNamed(&itemMenu->layout, g_ItemMenuSharColonPart);
     for (int i = 0; i < 2; i++) {
         (itemMenu->icons[i].surface0.pos) = p1;
@@ -938,8 +938,7 @@ void ItemMenu_Update(ItemMenu *itemMenu)
     LayoutColor c3 = Layout_GetPartColorNamed(&itemMenu->layout, g_ItemMenuShar32x3206Part);
     ScrollBar_SetAlphaFromColor(&itemMenu->scrollBar, c3.word);
     Pos2W p3(0.0f, 0.0f);
-    Layout_GetPartPos(
-        &itemMenu->layout, Layout_FindPart((Layout *)&itemMenu->layout, g_ItemMenuShar32x3206Part), (Vec2 *)&p3);
+    Layout_ReadPartPos(&itemMenu->layout, g_ItemMenuShar32x3206Part, p3);
     ScrollBar_SetPos(&itemMenu->scrollBar, &p3);
     ScrollBar_Update(&itemMenu->scrollBar);
     if (itemMenu->finished == 1)

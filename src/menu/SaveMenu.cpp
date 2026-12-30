@@ -572,6 +572,27 @@ static inline void WaitForSaveDialog(SaveMenu *menu)
     }
 }
 
+static inline void OpenOptions(SaveMenu *menu)
+{
+    if (OptionMenu_Open(Layout_GetLayer(&menu->layout)) == 1) {
+        Layout_SetFlags(&menu->indicator, g_LayoutHidden);
+        Layout_PlayMotion(&menu->layout, 3, 1, 0);
+        SaveMenu_SetPhase(&menu->state, 15);
+    } else {
+        SaveMenu_SetPhase(&menu->state, 1);
+    }
+}
+
+static inline void WaitForTitleAnswer(SaveMenu *menu)
+{
+    if (!PopupDialog_IsOpen(&menu->dialog)) {
+        if (menu->dialog.choice == 0)
+            SaveMenu_SetPhase(&menu->state, 12);
+        else if (menu->dialog.choice == 1)
+            SaveMenu_SetPhase(&menu->state, 1);
+    }
+}
+
 void SaveMenu_UpdateMain(SaveMenu *menu)
 {
     switch (menu->state.phase) {
@@ -632,12 +653,7 @@ void SaveMenu_UpdateMain(SaveMenu *menu)
         SaveMenu_SetPhase(&menu->state, 11);
         break;
     case 11:
-        if (!PopupDialog_IsOpen(&menu->dialog)) {
-            if (menu->dialog.choice == 0)
-                SaveMenu_SetPhase(&menu->state, 12);
-            else if (menu->dialog.choice == 1)
-                SaveMenu_SetPhase(&menu->state, 1);
-        }
+        WaitForTitleAnswer(menu);
         break;
     case 12:
         menu->resetsState = 0;
@@ -649,13 +665,7 @@ void SaveMenu_UpdateMain(SaveMenu *menu)
         ReturnToTitle(menu);
         break;
     case 14:
-        if (OptionMenu_Open(Layout_GetLayer(&menu->layout)) == 1) {
-            Layout_SetFlags(&menu->indicator, g_LayoutHidden);
-            Layout_PlayMotion(&menu->layout, 3, 1, 0);
-            SaveMenu_SetPhase(&menu->state, 15);
-        } else {
-            SaveMenu_SetPhase(&menu->state, 1);
-        }
+        OpenOptions(menu);
         break;
     case 15:
         if (OptionMenu_IsReady() == 1 && Layout_IsMotionStop(&menu->layout)) {

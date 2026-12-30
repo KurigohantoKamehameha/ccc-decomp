@@ -1,3 +1,4 @@
+#include "game/layout_part_pos.h"
 #include "game/force_inline.h"
 #include "game/shop.h"
 #include "game/state_of.h"
@@ -215,7 +216,7 @@ void Shop_Update(Shop *menu)
     LayoutColor label = Layout_GetPartColorNamed(&menu->listLayout, g_ShopShar32x3214Part);
     ScrollBar_SetAlphaFromColor(&menu->scrollBar, label.word);
     Pos2W anchor(0.0f, 0.0f);
-    Layout_GetPartPos(&menu->listLayout, Layout_FindPart(&menu->listLayout, g_ShopShar32x3214Part), (Vec2 *)&anchor);
+    Layout_ReadPartPos(&menu->listLayout, g_ShopShar32x3214Part, anchor);
     ScrollBar_SetPos(&menu->scrollBar, &anchor);
     ScrollBar_Update(&menu->scrollBar);
 
@@ -224,11 +225,11 @@ void Shop_Update(Shop *menu)
     color.word = 0;
     if (Shop_IsState(&menu->state, Shop_UpdateTopMenu_method) ||
         Shop_IsState(&menu->state, Shop_UpdateCategoryMenu_method)) {
-        Layout_GetPartPos(&menu->layout, Layout_FindPart(&menu->layout, menu->cursorPart), (Vec2 *)&pos);
+        Layout_ReadPartPos(&menu->layout, menu->cursorPart, pos);
         color = Layout_GetPartColorNamed(&menu->layout, menu->cursorPart);
     } else if (Shop_IsState(&menu->state, Shop_UpdateItemList_method) ||
                Shop_IsState(&menu->state, Shop_UpdateEquipList_method)) {
-        Layout_GetPartPos(&menu->listLayout, Layout_FindPart(&menu->listLayout, menu->cursorPart), (Vec2 *)&pos);
+        Layout_ReadPartPos(&menu->listLayout, menu->cursorPart, pos);
         pos.x -= 1.0f;
         color = Layout_GetPartColorNamed(&menu->listLayout, menu->cursorPart);
     }
@@ -2330,6 +2331,42 @@ static inline void ColorSellableItemRow(
     }
 }
 
+static inline void DrawNoData(Shop *shop, const char *const &part, Pos2W &pos, LayoutColor &color)
+{
+    Layout_ReadPartPos(&shop->listLayout, part, pos);
+    color = Layout_GetPartColorNamed(&shop->listLayout, part);
+    Layout_DrawText(
+        &shop->listLayout, (const Vec2 *)&pos, (const Vec2 *)&g_LayoutTextScale, "-NO DATA-", color.word, 16, 3);
+}
+
+static inline void SubtractPartOffset(Shop *shop, const char *const &part, Pos2W &pos, V3 &offset)
+{
+    Layout_GetPartOffset3Named(&shop->listLayout, part, (Vec3W *)&offset);
+    pos.x -= offset.x;
+    pos.y -= offset.y;
+}
+
+static inline void ShowRow(Shop *shop, int i)
+{
+    Show(&shop->countMarks[i]);
+    Show(&shop->listIcons[i]);
+    Show(&shop->rowBacks[i]);
+}
+
+static inline void MoveToFirstDigit(Pos2W &pos)
+{
+    pos.x -= g_DigitWidth * 7.0f + g_DigitWidth;
+    pos.x -= 2.0f;
+    pos.y -= 2.0f;
+}
+
+static inline void PlaceInRow(Pos2W &pos, Pos2W &firstPos, int i)
+{
+    pos.x = firstPos.x;
+    pos.y = firstPos.y;
+    pos.y += i * 19.0f;
+}
+
 void Shop_DrawItemList(Shop *shop)
 {
     if (!Shop_IsState(&shop->state, Shop_UpdateItemList_method))
@@ -2337,36 +2374,27 @@ void Shop_DrawItemList(Shop *shop)
     if (!shop->itemListReady)
         return;
     Pos2W cur(0.0f, 0.0f);
-    Layout_GetPartPos(&shop->listLayout, Layout_FindPart(&shop->listLayout, g_ShopItemListSharPpt03Part), (Vec2 *)&cur);
+    Layout_ReadPartPos(&shop->listLayout, g_ShopItemListSharPpt03Part, cur);
     Pos2W ic(0.0f, 0.0f);
-    Layout_GetPartPos(&shop->listLayout, Layout_FindPart(&shop->listLayout, g_ShopItemListItemIcon03Part), (Vec2 *)&ic);
+    Layout_ReadPartPos(&shop->listLayout, g_ShopItemListItemIcon03Part, ic);
     ShopParams *shopParams = &shop->params;
     if (shopParams->selling == 0) {
         Pos2W step(-8.0f, 0.0f);
         Pos2W num(0.0f, 0.0f);
-        Layout_GetPartPos(
-            &shop->listLayout, Layout_FindPart(&shop->listLayout, g_ShopItemListSharNo0108Part), (Vec2 *)&num);
-        num.x -= g_DigitWidth * 7.0f + g_DigitWidth;
-        num.x -= 2.0f;
-        num.y -= 2.0f;
+        Layout_ReadPartPos(&shop->listLayout, g_ShopItemListSharNo0108Part, num);
+        MoveToFirstDigit(num);
         LayoutColor cn = Layout_GetPartColorNamed(&shop->listLayout, g_ShopItemListSharNo0108Part);
         Pos2W fr(0.0f, 0.0f);
-        Layout_GetPartPos(
-            &shop->listLayout, Layout_FindPart(&shop->listLayout, g_ShopItemListSharCsr03Part2), (Vec2 *)&fr);
+        Layout_ReadPartPos(&shop->listLayout, g_ShopItemListSharCsr03Part2, fr);
         V3 z;
-        Layout_GetPartOffset3Named(&shop->listLayout, g_ShopItemListSharCsr03Part2, (Vec3W *)&z);
-        fr.x -= z.x;
-        fr.y -= z.y;
+        SubtractPartOffset(shop, g_ShopItemListSharCsr03Part2, fr, z);
         int n = Shop_CountStockedItems(shop);
         if (8 <= n)
             n = 7;
         if (n <= 0) {
             Pos2W e(0.0f, 0.0f);
-            Layout_GetPartPos(
-                &shop->listLayout, Layout_FindPart(&shop->listLayout, g_ShopItemListFont06Part), (Vec2 *)&e);
-            LayoutColor ec = Layout_GetPartColorNamed(&shop->listLayout, g_ShopItemListFont06Part);
-            Layout_DrawText(&shop->listLayout, (const Vec2 *)&e, (const Vec2 *)((Pos2W *)&g_LayoutTextScale),
-                "-NO DATA-", ec.word, 16, 3);
+            LayoutColor ec;
+            DrawNoData(shop, g_ShopItemListFont06Part, e, ec);
         } else {
             ShopParams *params = shopParams;
             for (int i = 0; i < n; i++) {
@@ -2375,8 +2403,7 @@ void Shop_DrawItemList(Shop *shop)
                     Pos2W x_to;
                     Pos2W size;
                     Pos2W tp(0.0f, 0.0f);
-                    Layout_GetPartPos(
-                        &shop->listLayout, Layout_FindPart(&shop->listLayout, g_ShopItemListFont06Part), (Vec2 *)&tp);
+                    Layout_ReadPartPos(&shop->listLayout, g_ShopItemListFont06Part, tp);
                     LayoutColor c = Layout_GetPartColorNamed(&shop->listLayout, g_ShopItemListFont06Part);
                     LayoutColor c2 = cn;
                     ColorBuyableItemRow(shop, params, i, it, c, c2);
@@ -2392,15 +2419,11 @@ void Shop_DrawItemList(Shop *shop)
                         it->name, c.word, 0, 3);
                     step.y += 19.0f;
                     Pos2W np;
-                    np.x = num.x;
-                    np.y = num.y;
-                    np.y += i * 19.0f;
+                    PlaceInRow(np, num, i);
                     size = DigitSize();
                     Number_DrawEx(
                         g_ShopDigitImages, (Vec2A *)&size, (Vec2A *)&np, it->price, 6, 1, c2.word, 1, 15, 0, 0);
-                    Show(&shop->countMarks[i]);
-                    Show(&shop->listIcons[i]);
-                    Show(&shop->rowBacks[i]);
+                    ShowRow(shop, i);
                 }
             }
         }
@@ -2410,26 +2433,17 @@ void Shop_DrawItemList(Shop *shop)
             n = 7;
         Pos2W step(-8.0f, 0.0f);
         Pos2W num(0.0f, 0.0f);
-        Layout_GetPartPos(
-            &shop->listLayout, Layout_FindPart(&shop->listLayout, g_ShopItemListSharNo0108Part2), (Vec2 *)&num);
-        num.x -= g_DigitWidth * 7.0f + g_DigitWidth;
-        num.x -= 2.0f;
-        num.y -= 2.0f;
+        Layout_ReadPartPos(&shop->listLayout, g_ShopItemListSharNo0108Part2, num);
+        MoveToFirstDigit(num);
         LayoutColor cn = Layout_GetPartColorNamed(&shop->listLayout, g_ShopItemListSharNo0108Part2);
         Pos2W fr(0.0f, 0.0f);
-        Layout_GetPartPos(
-            &shop->listLayout, Layout_FindPart(&shop->listLayout, g_ShopItemListSharCsr03Part3), (Vec2 *)&fr);
+        Layout_ReadPartPos(&shop->listLayout, g_ShopItemListSharCsr03Part3, fr);
         V3 z;
-        Layout_GetPartOffset3Named(&shop->listLayout, g_ShopItemListSharCsr03Part3, (Vec3W *)&z);
-        fr.x -= z.x;
-        fr.y -= z.y;
+        SubtractPartOffset(shop, g_ShopItemListSharCsr03Part3, fr, z);
         if (n <= 0) {
             Pos2W e(0.0f, 0.0f);
-            Layout_GetPartPos(
-                &shop->listLayout, Layout_FindPart(&shop->listLayout, g_ShopItemListFont06Part2), (Vec2 *)&e);
-            LayoutColor ec = Layout_GetPartColorNamed(&shop->listLayout, g_ShopItemListFont06Part2);
-            Layout_DrawText(&shop->listLayout, (const Vec2 *)&e, (const Vec2 *)((Pos2W *)&g_LayoutTextScale),
-                "-NO DATA-", ec.word, 16, 3);
+            LayoutColor ec;
+            DrawNoData(shop, g_ShopItemListFont06Part2, e, ec);
         } else {
             for (int i = 0; i < n; i++) {
                 ItemParam *it = 0;
@@ -2438,8 +2452,7 @@ void Shop_DrawItemList(Shop *shop)
                     Pos2W x_to;
                     Pos2W size;
                     Pos2W tp(0.0f, 0.0f);
-                    Layout_GetPartPos(
-                        &shop->listLayout, Layout_FindPart(&shop->listLayout, g_ShopItemListFont06Part2), (Vec2 *)&tp);
+                    Layout_ReadPartPos(&shop->listLayout, g_ShopItemListFont06Part2, tp);
                     LayoutColor c = Layout_GetPartColorNamed(&shop->listLayout, g_ShopItemListFont06Part2);
                     LayoutColor c2 = cn;
                     ColorSellableItemRow(shop, shopParams, i, it, c, c2);
@@ -2455,15 +2468,11 @@ void Shop_DrawItemList(Shop *shop)
                         it->name, c.word, 0, 3);
                     step.y += 19.0f;
                     Pos2W np;
-                    np.x = num.x;
-                    np.y = num.y;
-                    np.y += i * 19.0f;
+                    PlaceInRow(np, num, i);
                     size = DigitSize();
                     Number_DrawEx(
                         g_ShopDigitImages, (Vec2A *)&size, (Vec2A *)&np, it->sellPrice, 6, 1, c2.word, 1, 15, 0, 0);
-                    Show(&shop->countMarks[i]);
-                    Show(&shop->listIcons[i]);
-                    Show(&shop->rowBacks[i]);
+                    ShowRow(shop, i);
                 }
             }
         }
@@ -2539,38 +2548,27 @@ void Shop_DrawEquipList(Shop *shop)
     if (!shop->equipListReady)
         return;
     Pos2W cur(0.0f, 0.0f);
-    Layout_GetPartPos(
-        &shop->listLayout, Layout_FindPart(&shop->listLayout, g_ShopEquipListSharPpt03Part), (Vec2 *)&cur);
+    Layout_ReadPartPos(&shop->listLayout, g_ShopEquipListSharPpt03Part, cur);
     Pos2W ic(0.0f, 0.0f);
-    Layout_GetPartPos(
-        &shop->listLayout, Layout_FindPart(&shop->listLayout, g_ShopEquipListItemIcon03Part), (Vec2 *)&ic);
+    Layout_ReadPartPos(&shop->listLayout, g_ShopEquipListItemIcon03Part, ic);
     ShopParams *shopParams = &shop->params;
     if (shopParams->selling == 0) {
         Pos2W step(-8.0f, 0.0f);
         Pos2W num(0.0f, 0.0f);
-        Layout_GetPartPos(
-            &shop->listLayout, Layout_FindPart(&shop->listLayout, g_ShopEquipListSharNo0108Part), (Vec2 *)&num);
-        num.x -= g_DigitWidth * 7.0f + g_DigitWidth;
-        num.x -= 2.0f;
-        num.y -= 2.0f;
+        Layout_ReadPartPos(&shop->listLayout, g_ShopEquipListSharNo0108Part, num);
+        MoveToFirstDigit(num);
         LayoutColor cn = Layout_GetPartColorNamed(&shop->listLayout, g_ShopEquipListSharNo0108Part);
         Pos2W fr(0.0f, 0.0f);
-        Layout_GetPartPos(
-            &shop->listLayout, Layout_FindPart(&shop->listLayout, g_ShopEquipListSharCsr03Part), (Vec2 *)&fr);
+        Layout_ReadPartPos(&shop->listLayout, g_ShopEquipListSharCsr03Part, fr);
         V3 z;
-        Layout_GetPartOffset3Named(&shop->listLayout, g_ShopEquipListSharCsr03Part, (Vec3W *)&z);
-        fr.x -= z.x;
-        fr.y -= z.y;
+        SubtractPartOffset(shop, g_ShopEquipListSharCsr03Part, fr, z);
         int n = Shop_CountStockedEquips(shop);
         if (n >= 8)
             n = 7;
         if (n <= 0) {
             Pos2W e(0.0f, 0.0f);
-            Layout_GetPartPos(
-                &shop->listLayout, Layout_FindPart(&shop->listLayout, g_ShopEquipListFont06Part), (Vec2 *)&e);
-            LayoutColor ec = Layout_GetPartColorNamed(&shop->listLayout, g_ShopEquipListFont06Part);
-            Layout_DrawText(&shop->listLayout, (const Vec2 *)&e, (const Vec2 *)((Pos2W *)&g_LayoutTextScale),
-                "-NO DATA-", ec.word, 16, 3);
+            LayoutColor ec;
+            DrawNoData(shop, g_ShopEquipListFont06Part, e, ec);
         } else {
             for (int i = 0; i < n; i++) {
                 EquipParam *it = (EquipParam *)Shop_GetEquipAt(shop, shopParams->scroll + i);
@@ -2578,8 +2576,7 @@ void Shop_DrawEquipList(Shop *shop)
                     Pos2W to;
                     Pos2W size;
                     Pos2W tp(0.0f, 0.0f);
-                    Layout_GetPartPos(
-                        &shop->listLayout, Layout_FindPart(&shop->listLayout, g_ShopEquipListFont06Part), (Vec2 *)&tp);
+                    Layout_ReadPartPos(&shop->listLayout, g_ShopEquipListFont06Part, tp);
                     LayoutColor c = Layout_GetPartColorNamed(&shop->listLayout, g_ShopEquipListFont06Part);
                     LayoutColor c2 = cn;
                     ColorBuyableEquipRow(shop, shopParams, i, it, c, c2);
@@ -2595,44 +2592,31 @@ void Shop_DrawEquipList(Shop *shop)
                         it->name, c.word, 0, 3);
                     step.y += 19.0f;
                     Pos2W np;
-                    np.x = num.x;
-                    np.y = num.y;
-                    np.y += i * 19.0f;
+                    PlaceInRow(np, num, i);
                     size = DigitSize();
                     Number_DrawEx(
                         g_ShopDigitImages, (Vec2A *)&size, (Vec2A *)&np, it->price, 6, 1, c2.word, 1, 15, 0, 0);
-                    Show(&shop->countMarks[i]);
-                    Show(&shop->listIcons[i]);
-                    Show(&shop->rowBacks[i]);
+                    ShowRow(shop, i);
                 }
             }
         }
     } else if (shopParams->selling == 1) {
         Pos2W step(-8.0f, 0.0f);
         Pos2W num(0.0f, 0.0f);
-        Layout_GetPartPos(
-            &shop->listLayout, Layout_FindPart(&shop->listLayout, g_ShopEquipListSharNo0108Part2), (Vec2 *)&num);
-        num.x -= g_DigitWidth * 7.0f + g_DigitWidth;
-        num.x -= 2.0f;
-        num.y -= 2.0f;
+        Layout_ReadPartPos(&shop->listLayout, g_ShopEquipListSharNo0108Part2, num);
+        MoveToFirstDigit(num);
         LayoutColor cn = Layout_GetPartColorNamed(&shop->listLayout, g_ShopEquipListSharNo0108Part2);
         Pos2W fr(0.0f, 0.0f);
-        Layout_GetPartPos(
-            &shop->listLayout, Layout_FindPart(&shop->listLayout, g_ShopEquipListSharCsr03Part2), (Vec2 *)&fr);
+        Layout_ReadPartPos(&shop->listLayout, g_ShopEquipListSharCsr03Part2, fr);
         V3 z;
-        Layout_GetPartOffset3Named(&shop->listLayout, g_ShopEquipListSharCsr03Part2, (Vec3W *)&z);
-        fr.x -= z.x;
-        fr.y -= z.y;
+        SubtractPartOffset(shop, g_ShopEquipListSharCsr03Part2, fr, z);
         int n = Equip_CountOwnedAll();
         if (n >= 8)
             n = 7;
         if (n <= 0) {
             Pos2W e(0.0f, 0.0f);
-            Layout_GetPartPos(
-                &shop->listLayout, Layout_FindPart(&shop->listLayout, g_ShopEquipListFont06Part2), (Vec2 *)&e);
-            LayoutColor ec = Layout_GetPartColorNamed(&shop->listLayout, g_ShopEquipListFont06Part2);
-            Layout_DrawText(&shop->listLayout, (const Vec2 *)&e, (const Vec2 *)((Pos2W *)&g_LayoutTextScale),
-                "-NO DATA-", ec.word, 16, 3);
+            LayoutColor ec;
+            DrawNoData(shop, g_ShopEquipListFont06Part2, e, ec);
         } else {
             for (int i = 0; i < n; i++) {
                 EquipParam *it = 0;
@@ -2641,8 +2625,7 @@ void Shop_DrawEquipList(Shop *shop)
                     Pos2W to;
                     Pos2W size;
                     Pos2W tp(0.0f, 0.0f);
-                    Layout_GetPartPos(
-                        &shop->listLayout, Layout_FindPart(&shop->listLayout, g_ShopEquipListFont06Part2), (Vec2 *)&tp);
+                    Layout_ReadPartPos(&shop->listLayout, g_ShopEquipListFont06Part2, tp);
                     LayoutColor c = Layout_GetPartColorNamed(&shop->listLayout, g_ShopEquipListFont06Part2);
                     LayoutColor c2 = cn;
                     ColorSellableEquipRow(shop, shopParams, i, it, c, c2);
@@ -2658,15 +2641,11 @@ void Shop_DrawEquipList(Shop *shop)
                         it->name, c.word, 0, 3);
                     step.y += 19.0f;
                     Pos2W np;
-                    np.x = num.x;
-                    np.y = num.y;
-                    np.y += i * 19.0f;
+                    PlaceInRow(np, num, i);
                     size = DigitSize();
                     Number_DrawEx(
                         g_ShopDigitImages, (Vec2A *)&size, (Vec2A *)&np, it->sellPrice, 6, 1, c2.word, 1, 15, 0, 0);
-                    Show(&shop->countMarks[i]);
-                    Show(&shop->listIcons[i]);
-                    Show(&shop->rowBacks[i]);
+                    ShowRow(shop, i);
                 }
             }
         }
@@ -2698,7 +2677,7 @@ void Shop_DrawConfirmText(Shop *shop, int val, int b, int c, int d, int id, cons
         Layout_DrawTextNamed(layout, n, (const Vec2 *)&g_LayoutTextScale, extra, (const Vec2 *)&e, 0, 3, -1, 0);
     }
     VZ r;
-    Layout_GetPartPos(layout, Layout_FindPart(layout, g_ShopItemIcon02Part), (Vec2 *)&r);
+    Layout_ReadPartPos(layout, g_ShopItemIcon02Part, r);
     LayoutColor cr = Layout_GetPartColorNamed(layout, g_ShopItemIcon02Part);
     shop->confirmIcon.flags &= ~g_SurfaceHidden;
     shop->confirmIcon.pos = r;
@@ -2706,23 +2685,23 @@ void Shop_DrawConfirmText(Shop *shop, int val, int b, int c, int d, int id, cons
     ShopParams *sel = &shop->params;
     Surface_SetResource(&shop->confirmIcon, Item_GetIconImage(sel->itemCategory, sel->itemId));
     VZ t;
-    Layout_GetPartPos(layout, Layout_FindPart(layout, g_ShopSharNo0100Part), (Vec2 *)&t);
+    Layout_ReadPartPos(layout, g_ShopSharNo0100Part, t);
     t.x += 8.0f;
     t.y += -2.0f;
     LayoutColor k = Layout_GetPartColorNamed(layout, g_ShopSharNo0100Part);
     Number_DrawEx(g_ShopDigitImages, (Vec2A *)(&(size = DigitSize())), (Vec2A *)&t, val, 1, 1, k.word, 1, 15, 0, 0);
-    Layout_GetPartPos(layout, Layout_FindPart(layout, g_ShopSharNo0101Part), (Vec2 *)&t);
+    Layout_ReadPartPos(layout, g_ShopSharNo0101Part, t);
     t.x += 8.0f;
     t.y += -2.0f;
     k = Layout_GetPartColorNamed(layout, g_ShopSharNo0101Part);
     Number_DrawEx(g_ShopDigitImages, (Vec2A *)(&(size = DigitSize())), (Vec2A *)&t, b, 1, 1, k.word, 1, 15, 0, 0);
-    Layout_GetPartPos(layout, Layout_FindPart(layout, g_ShopSharNo0104Part), (Vec2 *)&t);
+    Layout_ReadPartPos(layout, g_ShopSharNo0104Part, t);
     t.x -= g_DigitWidth * 7.0f + g_DigitWidth;
     t.x -= 2.0f;
     t.y -= 2.0f;
     k = Layout_GetPartColorNamed(layout, g_ShopSharNo0104Part);
     Number_DrawEx(g_ShopDigitImages, (Vec2A *)(&(size = DigitSize())), (Vec2A *)&t, c, 6, 1, k.word, 1, 15, 0, 0);
-    Layout_GetPartPos(layout, Layout_FindPart(layout, g_ShopSharNo0105Part), (Vec2 *)&t);
+    Layout_ReadPartPos(layout, g_ShopSharNo0105Part, t);
     t.x -= g_DigitWidth * 7.0f + g_DigitWidth;
     t.x -= 2.0f;
     t.y -= 2.0f;
@@ -2744,7 +2723,7 @@ static inline void DrawItemDetailText(Shop *shop, Pos2W &o, char *e)
     o.y += 20.0f;
     Layout_DrawTextNamed(layout, g_ShopFont08Part, (const Vec2 *)&g_LayoutTextScale, b, (const Vec2 *)&o, 16, 3, -1, 0);
     Pos2W p(0.0f, 0.0f);
-    Layout_GetPartPos(layout, Layout_FindPart(layout, g_ShopItemIcon04Part), (Vec2 *)&p);
+    Layout_ReadPartPos(layout, g_ShopItemIcon04Part, p);
     LayoutColor c1 = Layout_GetPartColorNamed(layout, g_ShopItemIcon04Part);
     for (int i = 0; i < 1; i++) {
         Surface *mark = &shop->effectIcons[i];
@@ -2772,10 +2751,10 @@ static inline void DrawEffectMarks(Shop *shop, Pos2W &p, const LayoutColor &c)
 
 static inline void DrawSkillAndEffectIcons(Shop *shop, Layout *layout, Pos2W &p)
 {
-    Layout_GetPartPos(layout, Layout_FindPart(layout, g_ShopItemIcon04Part), (Vec2 *)&p);
+    Layout_ReadPartPos(layout, g_ShopItemIcon04Part, p);
     LayoutColor c1 = Layout_GetPartColorNamed(layout, g_ShopItemIcon04Part);
     Pos2W q(0.0f, 0.0f);
-    Layout_GetPartPos(layout, Layout_FindPart(layout, g_ShopEqpColonPart), (Vec2 *)&q);
+    Layout_ReadPartPos(layout, g_ShopEqpColonPart, q);
     LayoutColor c2 = Layout_GetPartColorNamed(layout, g_ShopEqpColonPart);
     for (int i = 0; i < 2; i++) {
         Surface *icon = &shop->skillIcons[i];
@@ -2816,7 +2795,7 @@ void Shop_DrawDetail(Shop *shop)
             return;
         Pos2W p(0.0f, 0.0f);
         Layout *layout = &shop->listLayout;
-        Layout_GetPartPos(layout, Layout_FindPart(layout, g_ShopItemIcon04Part), (Vec2 *)&p);
+        Layout_ReadPartPos(layout, g_ShopItemIcon04Part, p);
         LayoutColor c = Layout_GetPartColorNamed(layout, g_ShopItemIcon04Part);
         DrawEffectMarks(shop, p, c);
         if (shop->helpTab == 0) {
@@ -2931,7 +2910,7 @@ static inline void DrawSelectedEquip(Shop *shop, ShopParams *sel)
         Layout_DrawTextNamed(&shop->listLayout, g_ShopEquipSlotsFont00Part, &g_LayoutTextScale, equipParam->name,
             (const Vec2 *)&u, 0, 3, -1, 0);
         DrawEquipSlotsView w;
-        Layout_GetPartPos(&shop->listLayout, Layout_FindPart(&shop->listLayout, g_ShopItemIcon01Part), (Vec2 *)&w);
+        Layout_ReadPartPos(&shop->listLayout, g_ShopItemIcon01Part, w);
         LayoutColor cw = Layout_GetPartColorNamed(&shop->listLayout, g_ShopItemIcon01Part);
         (*(Vec2WA *)&shop->equipIcons[2]) = w;
         shop->equipIcons[2].color = cw.word;
@@ -2974,7 +2953,7 @@ void Shop_DrawEquipSlots(Shop *shop)
         Layout_OverridePartColorNamed(&shop->listLayout, g_ShopSlot02Part, c);
     }
     DrawEquipSlotsView q;
-    Layout_GetPartPos(&shop->listLayout, Layout_FindPart(&shop->listLayout, g_ShopItemIcon00Part), (Vec2 *)&q);
+    Layout_ReadPartPos(&shop->listLayout, g_ShopItemIcon00Part, q);
     LayoutColor cq = Layout_GetPartColorNamed(&shop->listLayout, g_ShopItemIcon00Part);
     (*(Vec2WA *)&shop->equipIcons) = q;
     shop->equipIcons[0].color = cq.word;
@@ -2996,7 +2975,7 @@ void Shop_DrawEquipSlots(Shop *shop)
     if (actor)
         hp = Chara_GetMaxMp((Actor *)actor);
     DrawEquipSlotsView r;
-    Layout_GetPartPos(&shop->listLayout, Layout_FindPart(&shop->listLayout, g_ShopSharNo0600Part), (Vec2 *)&r);
+    Layout_ReadPartPos(&shop->listLayout, g_ShopSharNo0600Part, r);
     r.x -= 12.0f;
     LayoutColor cr = Layout_GetPartColorNamed(&shop->listLayout, g_ShopSharNo0600Part);
     if (sel->equipSlot == 0)
@@ -3004,7 +2983,7 @@ void Shop_DrawEquipSlots(Shop *shop)
     else if (sel->equipSlot == 1)
         Shop_DrawCounter(shop, (const Vec2 *)&r, hp, cr.word);
     DrawEquipSlotsView t;
-    Layout_GetPartPos(&shop->listLayout, Layout_FindPart(&shop->listLayout, g_ShopSharNo0601Part), (Vec2 *)&t);
+    Layout_ReadPartPos(&shop->listLayout, g_ShopSharNo0601Part, t);
     t.x -= 12.0f;
     LayoutColor ct = Layout_GetPartColorNamed(&shop->listLayout, g_ShopSharNo0601Part);
     EquipParam *equipParam = 0;

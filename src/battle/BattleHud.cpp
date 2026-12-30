@@ -1,3 +1,4 @@
+#include "game/layout_part_pos.h"
 #include "game/force_inline.h"
 #include "game/battle_hud.h"
 #include "game/actor.h"
@@ -2890,7 +2891,7 @@ static inline void DrawMatchupSign(BattleHud *hud, int n, int tex, LayoutColor &
 {
     p.x = 0.0f;
     p.y = 0.0f;
-    Layout_GetPartPos(&hud->cmdLayout, Layout_FindPart(&hud->cmdLayout, s_btl_sign_00), (Vec2 *)&p);
+    Layout_ReadPartPos(&hud->cmdLayout, s_btl_sign_00, p);
     p.y += n * 32.0f;
     t = Layout_GetPartColorNamed(&hud->cmdLayout, s_btl_sign_00);
     c.a = t.a;
@@ -2903,7 +2904,7 @@ static inline void ReadPlayerSupportMark(BattleHud *hud, int n, Pos3 &p, LayoutC
 {
     p.x = 0.0f;
     p.y = 0.0f;
-    Layout_GetPartPos(&hud->cmdLayout, Layout_FindPart(&hud->cmdLayout, s_cdc_icon_pc), (Vec2 *)&p);
+    Layout_ReadPartPos(&hud->cmdLayout, s_cdc_icon_pc, p);
     p.y += n * 32.0f;
     c = Layout_GetPartColorNamed(&hud->cmdLayout, s_cdc_icon_pc);
     q.x = 0.0f;
@@ -2920,7 +2921,7 @@ static inline bool DrawAttackButton(BattleHud *hud, BattleUnit *unit, Pos3 &p, L
     Layout_ShowPartNamed(&hud->cmdLayout, s_seal_01_01, fl);
     p.x = 0.0f;
     p.y = 0.0f;
-    Layout_GetPartPos(&hud->cmdLayout, Layout_FindPart(&hud->cmdLayout, g_CmdPanelIcon00Part), (Vec2 *)&p);
+    Layout_ReadPartPos(&hud->cmdLayout, g_CmdPanelIcon00Part, p);
     c = Layout_GetPartColorNamed(&hud->cmdLayout, g_CmdPanelIcon00Part);
     BattleHud_DrawSprite(p.x, p.y, 1.0f, 1.0f, 0.0f, c.word, 0, 0, 0x1F4002E, 0, 12, true, true);
     return fl;
@@ -2933,7 +2934,7 @@ static inline bool DrawBreakButton(BattleHud *hud, BattleUnit *unit, Pos3 &p, La
     Layout_ShowPartNamed(&hud->cmdLayout, s_seal_01_02, fl);
     p.x = 0.0f;
     p.y = 0.0f;
-    Layout_GetPartPos(&hud->cmdLayout, Layout_FindPart(&hud->cmdLayout, g_CmdPanelIcon02Part), (Vec2 *)&p);
+    Layout_ReadPartPos(&hud->cmdLayout, g_CmdPanelIcon02Part, p);
     c = Layout_GetPartColorNamed(&hud->cmdLayout, g_CmdPanelIcon02Part);
     BattleHud_DrawSprite(p.x, p.y, 1.0f, 1.0f, 0.0f, c.word, 0, 0, 0x1F40030, 0, 12, true, true);
     return fl;
@@ -2946,7 +2947,7 @@ static inline bool DrawGuardButton(BattleHud *hud, BattleUnit *unit, Pos3 &p, La
     Layout_ShowPartNamed(&hud->cmdLayout, s_seal_01_00, fl);
     p.x = 0.0f;
     p.y = 0.0f;
-    Layout_GetPartPos(&hud->cmdLayout, Layout_FindPart(&hud->cmdLayout, g_CmdPanelIcon01Part), (Vec2 *)&p);
+    Layout_ReadPartPos(&hud->cmdLayout, g_CmdPanelIcon01Part, p);
     c = Layout_GetPartColorNamed(&hud->cmdLayout, g_CmdPanelIcon01Part);
     BattleHud_DrawSprite(p.x, p.y, 1.0f, 1.0f, 0.0f, c.word, 0, 0, 0x1F4002F, 0, 12, true, true);
     return fl;
@@ -3782,7 +3783,7 @@ FORCE_INLINE void DrawRewards(BattleHud *hud, Pos3 &p, Layout *layout, LayoutCol
         if (nm) {
             int tex = Skill_GetIcon(hud->newSkill);
             Pos2 q(0.0f, 0.0f);
-            Layout_GetPartPos(layout, Layout_FindPart(layout, nm), (Vec2 *)&q);
+            Layout_ReadPartPos(layout, nm, q);
             LayoutColor t = Layout_GetPartColorNamed(layout, nm);
             BattleHud_DrawSprite(q.x, q.y, 1.0f, 1.0f, 0.0f, t.word, 0, 0, tex, 0, 13, true, true);
         }
@@ -3884,7 +3885,7 @@ static inline void DrawSupportOverlay(BattleHud *hud, const LayoutColor &c)
     }
     {
         Pos2 cur(0.0f, 0.0f);
-        Layout_GetPartPos(&hud->supportLayout, Layout_FindPart(&hud->supportLayout, s_csr), (Vec2 *)&cur);
+        Layout_ReadPartPos(&hud->supportLayout, s_csr, cur);
         cur.y += (float)(hud->supportRow[hud->supportKind] * 21);
         SetAlpha(&hud->indicator, c);
         (*(Pos2 *)&hud->indicator.pos) = cur;
@@ -3896,7 +3897,7 @@ static inline void DrawSupportOverlay(BattleHud *hud, const LayoutColor &c)
         Layout_ReadPartPosColor(&hud->supportLayout, 4, (Vec4 *)&w, &d);
         ScrollBar_SetAlpha(&hud->scrollBar, d.a);
         Pos2 q(0.0f, 0.0f);
-        Layout_GetPartPos(&hud->supportLayout, Layout_FindPart(&hud->supportLayout, s_shar_32x32_02), (Vec2 *)&q);
+        Layout_ReadPartPos(&hud->supportLayout, s_shar_32x32_02, q);
         ScrollBar_SetPos(&hud->scrollBar, &q);
         ScrollBar_Draw(&hud->scrollBar);
     }
@@ -3933,7 +3934,7 @@ void BattleHud_DrawSupport(BattleHud *hud)
         int z = 0;
         bool empty = true;
         Pos2 p60(0.0f, 0.0f);
-        Layout_GetPartPos(&hud->supportLayout, Layout_FindPart(&hud->supportLayout, s_mp), (Vec2 *)&p60);
+        Layout_ReadPartPos(&hud->supportLayout, s_mp, p60);
         Pos2 p70(0.0f, 0.0f);
         Layout_GetPartPos(&hud->supportLayout, Layout_FindPart(&hud->supportLayout, s_list_no_00), (Vec2 *)&p70);
         Pos2 p80(0.0f, 0.0f);

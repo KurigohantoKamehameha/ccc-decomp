@@ -1,3 +1,4 @@
+#include "game/layout_part_pos.h"
 #include "game/layout_parts.h"
 #include "game/my_room.h"
 #include "game/actor_flags.h"
@@ -577,8 +578,7 @@ void MyRoom_DrawPage0(MyRoom *myRoom)
                 if (txt2) {
                     Vec2Zero pos2;
                     LayoutColor col2;
-                    Layout_GetPartPos(
-                        &myRoom->background, Layout_FindPart(&myRoom->background, "help01"), (Vec2 *)&pos2);
+                    Layout_ReadPartPos(&myRoom->background, "help01", pos2);
                     pos2.y += g_LayoutTextScale.y * 0.5f;
                     col2 = Layout_GetPartColorNamed(&myRoom->background, "help01");
                     Layout_DrawText(
@@ -622,8 +622,7 @@ void MyRoom_DrawPage2(MyRoom *myRoom)
                 if (txt2) {
                     Vec2Zero pos2;
                     LayoutColor col2;
-                    Layout_GetPartPos(
-                        &myRoom->background, Layout_FindPart(&myRoom->background, "help01"), (Vec2 *)&pos2);
+                    Layout_ReadPartPos(&myRoom->background, "help01", pos2);
                     pos2.y += g_LayoutTextScale.y * 0.5f;
                     col2 = Layout_GetPartColorNamed(&myRoom->background, "help01");
                     Layout_DrawText(
@@ -665,8 +664,7 @@ void MyRoom_DrawPage3(MyRoom *myRoom)
                 if (txt2) {
                     Vec2Zero pos2;
                     LayoutColor col2;
-                    Layout_GetPartPos(
-                        &myRoom->background, Layout_FindPart(&myRoom->background, "help01"), (Vec2 *)&pos2);
+                    Layout_ReadPartPos(&myRoom->background, "help01", pos2);
                     pos2.y += g_LayoutTextScale.y * 0.5f;
                     col2 = Layout_GetPartColorNamed(&myRoom->background, "help01");
                     Layout_DrawText(
@@ -699,8 +697,7 @@ void MyRoom_DrawPage1(MyRoom *myRoom)
                 if (txt2) {
                     Vec2Zero pos2;
                     LayoutColor col2;
-                    Layout_GetPartPos(
-                        &myRoom->background, Layout_FindPart(&myRoom->background, "help01"), (Vec2 *)&pos2);
+                    Layout_ReadPartPos(&myRoom->background, "help01", pos2);
                     pos2.y += g_LayoutTextScale.y * 0.5f;
                     col2 = Layout_GetPartColorNamed(&myRoom->background, "help01");
                     Layout_DrawText(
@@ -740,8 +737,7 @@ void MyRoom_DrawPage4(MyRoom *myRoom)
                 if (txt2) {
                     Vec2Zero pos2;
                     LayoutColor col2;
-                    Layout_GetPartPos(
-                        &myRoom->background, Layout_FindPart(&myRoom->background, "help01"), (Vec2 *)&pos2);
+                    Layout_ReadPartPos(&myRoom->background, "help01", pos2);
                     pos2.y += g_LayoutTextScale.y * 0.5f;
                     col2 = Layout_GetPartColorNamed(&myRoom->background, "help01");
                     Layout_DrawText(
@@ -776,8 +772,7 @@ void MyRoom_DrawPage5(MyRoom *myRoom)
                 if (txt2) {
                     Vec2Zero pos2;
                     LayoutColor col2;
-                    Layout_GetPartPos(
-                        &myRoom->background, Layout_FindPart(&myRoom->background, "help01"), (Vec2 *)&pos2);
+                    Layout_ReadPartPos(&myRoom->background, "help01", pos2);
                     pos2.y += g_LayoutTextScale.y * 0.5f;
                     col2 = Layout_GetPartColorNamed(&myRoom->background, "help01");
                     Layout_DrawText(
@@ -830,8 +825,7 @@ void MyRoom_DrawPage7(MyRoom *myRoom)
                 if (txt2) {
                     Vec2Zero pos2;
                     LayoutColor col2;
-                    Layout_GetPartPos(
-                        &myRoom->background, Layout_FindPart(&myRoom->background, "help01"), (Vec2 *)&pos2);
+                    Layout_ReadPartPos(&myRoom->background, "help01", pos2);
                     pos2.y += g_LayoutTextScale.y * 0.5f;
                     col2 = Layout_GetPartColorNamed(&myRoom->background, "help01");
                     Layout_DrawText(
@@ -878,8 +872,7 @@ void MyRoom_DrawPage9(MyRoom *myRoom)
                 if (txt2) {
                     Vec2Zero pos2;
                     LayoutColor col2;
-                    Layout_GetPartPos(
-                        &myRoom->background, Layout_FindPart(&myRoom->background, "help01"), (Vec2 *)&pos2);
+                    Layout_ReadPartPos(&myRoom->background, "help01", pos2);
                     pos2.y += g_LayoutTextScale.y * 0.5f;
                     col2 = Layout_GetPartColorNamed(&myRoom->background, "help01");
                     Layout_DrawText(
@@ -2734,8 +2727,7 @@ void MyRoom_DrawPage10(MyRoom *myRoom)
                 if (txt2) {
                     Vec2Zero pos2;
                     LayoutColor col2;
-                    Layout_GetPartPos(
-                        &myRoom->background, Layout_FindPart(&myRoom->background, "help01"), (Vec2 *)&pos2);
+                    Layout_ReadPartPos(&myRoom->background, "help01", pos2);
                     pos2.y += g_LayoutTextScale.y * 0.5f;
                     col2 = Layout_GetPartColorNamed(&myRoom->background, "help01");
                     Layout_DrawText(

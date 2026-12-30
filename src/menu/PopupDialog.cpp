@@ -1,3 +1,4 @@
+#include "game/layout_part_pos.h"
 #include "game/vfpu_funcs.h"
 #include "game/popup_dialog.h"
 #include "game/dialog_globals.h"
@@ -192,7 +193,7 @@ void PopupDialog_PositionIcons(PopupDialog *panel)
 {
     if (panel->mode == 3 || panel->mode == 4 || panel->mode == 5 || panel->mode == 6) {
         Pos2W pos(0.0f, 0.0f);
-        Layout_GetPartPos(&panel->layout, Layout_FindPart(&panel->layout, g_PopupDialogSharCsr00Part), (Vec2 *)&pos);
+        Layout_ReadPartPos(&panel->layout, g_PopupDialogSharCsr00Part, pos);
         Pos2W shift(0.0f, 0.0f);
         if (panel->choice == 1)
             shift.y = 20.0f;

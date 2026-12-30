@@ -1,3 +1,4 @@
+#include "game/layout_part_pos.h"
 #include "game/option_menu.h"
 #include "game/array_funcs.h"
 #include "game/binder_funcs.h"
@@ -717,8 +718,7 @@ inline void Dark(LayoutColor &c)
 static inline void DrawOptionHelp(OptionMenu *optionMenu, int a, int b, Pos2W &pt, Pos2W &sz)
 {
     const char *text = (const char *)Chunk_Find(&optionMenu->text, optionMenu->cursor);
-    Layout_GetPartPos(
-        (Layout *)&optionMenu->layout, Layout_FindPart((Layout *)&optionMenu->layout, s_font_00_5), (Vec2 *)&pt);
+    Layout_ReadPartPos((Layout *)&optionMenu->layout, s_font_00_5, pt);
     pt.x -= 8.0f;
     Layout_DrawWrappedText((Layout *)&optionMenu->layout, (const Vec2 *)&pt, (const Vec2 *)&sz, text, a, b,
         optionMenu->helpChars, 0x50, -1, 0, 3);
@@ -744,6 +744,37 @@ static inline void DrawLayoutsAndSurfaces(OptionMenu *optionMenu)
         optionMenu->surfaces750[i].Draw();
 }
 
+static inline void DarkenPart(OptionMenu *optionMenu, const char *const &part, LayoutColor &color)
+{
+    color = Layout_GetPartColorNamed(&optionMenu->layout, part);
+    Dark(color);
+    Layout_SetPartColorNamed(&optionMenu->layout, part, color);
+}
+
+static inline void LightenPart(OptionMenu *optionMenu, const char *const &part, LayoutColor &color)
+{
+    color = Layout_GetPartColorNamed(&optionMenu->layout, part);
+    int lit = color.rgba[3] << 24 | 0x71F7FF;
+    color.word = lit;
+    Layout_SetPartColorNamed(&optionMenu->layout, part, color);
+}
+
+#define HIGHLIGHT_ROW(row, label, value)                                                                               \
+    case row: {                                                                                                        \
+        LayoutColor labelColor, valueColor;                                                                            \
+        DarkenPart(optionMenu, label, labelColor);                                                                     \
+        DarkenPart(optionMenu, value, valueColor);                                                                     \
+        break;                                                                                                         \
+    }
+
+#define HIGHLIGHT_ROW(row, label, value)                                                                               \
+    case row: {                                                                                                        \
+        LayoutColor labelColor, valueColor;                                                                            \
+        DarkenPart(optionMenu, label, labelColor);                                                                     \
+        DarkenPart(optionMenu, value, valueColor);                                                                     \
+        break;                                                                                                         \
+    }
+
 void OptionMenu_Draw(OptionMenu *optionMenu)
 {
     if (OptionMenu_IsState(&optionMenu->state, OptionMenu_UpdateOpen_method) ||
@@ -754,16 +785,13 @@ void OptionMenu_Draw(OptionMenu *optionMenu)
             Pos2W p1(0.0f, 0.0f);
             int d1 = Number_CountDigits(v1);
             if (d1 == 2) {
-                Layout_GetPartPos(&optionMenu->layout,
-                    Layout_FindPart((Layout *)&optionMenu->layout, g_OptionMenuSharNo0101Part), (Vec2 *)&p1);
+                Layout_ReadPartPos(&optionMenu->layout, g_OptionMenuSharNo0101Part, p1);
             } else if (d1 == 1) {
                 Pos2W t;
                 Pos2W a(0.0f, 0.0f);
-                Layout_GetPartPos(&optionMenu->layout,
-                    Layout_FindPart((Layout *)&optionMenu->layout, g_OptionMenuSharNo0100Part), (Vec2 *)&a);
+                Layout_ReadPartPos(&optionMenu->layout, g_OptionMenuSharNo0100Part, a);
                 Pos2W b(0.0f, 0.0f);
-                Layout_GetPartPos(&optionMenu->layout,
-                    Layout_FindPart((Layout *)&optionMenu->layout, g_OptionMenuSharNo0101Part), (Vec2 *)&b);
+                Layout_ReadPartPos(&optionMenu->layout, g_OptionMenuSharNo0101Part, b);
                 p1 = Scale(t = Add(a, b), 0.5f);
             }
             LayoutColor c1 = Layout_GetPartColorNamed(&optionMenu->layout, g_OptionMenuSharNo0101Part);
@@ -781,8 +809,7 @@ void OptionMenu_Draw(OptionMenu *optionMenu)
                 optionMenu->surfaces750[0].flags |= g_SurfaceHidden;
             } else {
                 optionMenu->surfaces750[0].flags &= ~g_SurfaceHidden;
-                Layout_GetPartPos(&optionMenu->layout,
-                    Layout_FindPart((Layout *)&optionMenu->layout, g_OptionMenuSharNo0100Part), (Vec2 *)&p1);
+                Layout_ReadPartPos(&optionMenu->layout, g_OptionMenuSharNo0100Part, p1);
                 p1 += Pos2W(-10.0f, 0.0f);
                 optionMenu->surfaces750[0].pos = p1;
                 SetFade(optionMenu->surfaces750[0], c1.word);
@@ -793,16 +820,13 @@ void OptionMenu_Draw(OptionMenu *optionMenu)
             Pos2W p2(0.0f, 0.0f);
             int d2 = Number_CountDigits(v2);
             if (d2 == 2) {
-                Layout_GetPartPos(&optionMenu->layout,
-                    Layout_FindPart((Layout *)&optionMenu->layout, g_OptionMenuSharNo0103Part), (Vec2 *)&p2);
+                Layout_ReadPartPos(&optionMenu->layout, g_OptionMenuSharNo0103Part, p2);
             } else if (d2 == 1) {
                 Pos2W t;
                 Pos2W a(0.0f, 0.0f);
-                Layout_GetPartPos(&optionMenu->layout,
-                    Layout_FindPart((Layout *)&optionMenu->layout, g_OptionMenuSharNo0102Part), (Vec2 *)&a);
+                Layout_ReadPartPos(&optionMenu->layout, g_OptionMenuSharNo0102Part, a);
                 Pos2W b(0.0f, 0.0f);
-                Layout_GetPartPos(&optionMenu->layout,
-                    Layout_FindPart((Layout *)&optionMenu->layout, g_OptionMenuSharNo0103Part), (Vec2 *)&b);
+                Layout_ReadPartPos(&optionMenu->layout, g_OptionMenuSharNo0103Part, b);
                 p2 = Scale(t = Add(a, b), 0.5f);
             }
             LayoutColor c2 = Layout_GetPartColorNamed(&optionMenu->layout, g_OptionMenuSharNo0103Part);
@@ -820,8 +844,7 @@ void OptionMenu_Draw(OptionMenu *optionMenu)
                 optionMenu->surfaces750[1].flags |= g_SurfaceHidden;
             } else {
                 optionMenu->surfaces750[1].flags &= ~g_SurfaceHidden;
-                Layout_GetPartPos(&optionMenu->layout,
-                    Layout_FindPart((Layout *)&optionMenu->layout, g_OptionMenuSharNo0102Part), (Vec2 *)&p2);
+                Layout_ReadPartPos(&optionMenu->layout, g_OptionMenuSharNo0102Part, p2);
                 p2 += Pos2W(-10.0f, 0.0f);
                 optionMenu->surfaces750[1].pos = p2;
                 SetFade(optionMenu->surfaces750[1], c2.word);
@@ -838,91 +861,44 @@ void OptionMenu_Draw(OptionMenu *optionMenu)
         }
     }
     if (optionMenu->cursor != 2) {
-        LayoutColor c = Layout_GetPartColorNamed(&optionMenu->layout, g_OptionMenuOptCsr01Part);
-        int k = c.rgba[3] << 24 | 0x71F7FF;
-        c.word = k;
-        Layout_SetPartColorNamed(&optionMenu->layout, g_OptionMenuOptCsr01Part, c);
+        LayoutColor c;
+        LightenPart(optionMenu, g_OptionMenuOptCsr01Part, c);
         PaintA(optionMenu, c);
     }
     if (optionMenu->cursor != 3) {
-        LayoutColor c = Layout_GetPartColorNamed(&optionMenu->layout, g_OptionMenuOptCsr02Part);
-        int k = c.rgba[3] << 24 | 0x71F7FF;
-        c.word = k;
-        Layout_SetPartColorNamed(&optionMenu->layout, g_OptionMenuOptCsr02Part, c);
+        LayoutColor c;
+        LightenPart(optionMenu, g_OptionMenuOptCsr02Part, c);
         PaintB(optionMenu, c);
     }
     switch (optionMenu->cursor) {
-    case 0: {
-        LayoutColor c0 = Layout_GetPartColorNamed(&optionMenu->layout, g_OptionMenuOptCgr00Part);
-        Dark(c0);
-        Layout_SetPartColorNamed(&optionMenu->layout, g_OptionMenuOptCgr00Part, c0);
-        LayoutColor c1 = Layout_GetPartColorNamed(&optionMenu->layout, g_OptionMenuOptStg00Part);
-        Dark(c1);
-        Layout_SetPartColorNamed(&optionMenu->layout, g_OptionMenuOptStg00Part, c1);
-        break;
-    }
-    case 1: {
-        LayoutColor c0 = Layout_GetPartColorNamed(&optionMenu->layout, g_OptionMenuOptCgr01Part);
-        Dark(c0);
-        Layout_SetPartColorNamed(&optionMenu->layout, g_OptionMenuOptCgr01Part, c0);
-        LayoutColor c1 = Layout_GetPartColorNamed(&optionMenu->layout, g_OptionMenuOptStg03Part);
-        Dark(c1);
-        Layout_SetPartColorNamed(&optionMenu->layout, g_OptionMenuOptStg03Part, c1);
-        break;
-    }
+        HIGHLIGHT_ROW(0, g_OptionMenuOptCgr00Part, g_OptionMenuOptStg00Part)
+        HIGHLIGHT_ROW(1, g_OptionMenuOptCgr01Part, g_OptionMenuOptStg03Part)
     case 2: {
-        LayoutColor c0 = Layout_GetPartColorNamed(&optionMenu->layout, g_OptionMenuOptCgr02Part);
-        Dark(c0);
-        Layout_SetPartColorNamed(&optionMenu->layout, g_OptionMenuOptCgr02Part, c0);
-        LayoutColor c1 = Layout_GetPartColorNamed(&optionMenu->layout, g_OptionMenuOptStg01Part);
-        Dark(c1);
-        Layout_SetPartColorNamed(&optionMenu->layout, g_OptionMenuOptStg01Part, c1);
+        LayoutColor c0, c1;
+        DarkenPart(optionMenu, g_OptionMenuOptCgr02Part, c0);
+        DarkenPart(optionMenu, g_OptionMenuOptStg01Part, c1);
         PaintA(optionMenu, c0);
         break;
     }
     case 3: {
-        LayoutColor c0 = Layout_GetPartColorNamed(&optionMenu->layout, g_OptionMenuOptCgr03Part);
-        Dark(c0);
-        Layout_SetPartColorNamed(&optionMenu->layout, g_OptionMenuOptCgr03Part, c0);
-        LayoutColor c1 = Layout_GetPartColorNamed(&optionMenu->layout, g_OptionMenuOptStg02Part);
-        Dark(c1);
-        Layout_SetPartColorNamed(&optionMenu->layout, g_OptionMenuOptStg02Part, c1);
+        LayoutColor c0, c1;
+        DarkenPart(optionMenu, g_OptionMenuOptCgr03Part, c0);
+        DarkenPart(optionMenu, g_OptionMenuOptStg02Part, c1);
         PaintB(optionMenu, c0);
         break;
     }
-    case 4: {
-        LayoutColor c0 = Layout_GetPartColorNamed(&optionMenu->layout, g_OptionMenuOptCgr04Part);
-        Dark(c0);
-        Layout_SetPartColorNamed(&optionMenu->layout, g_OptionMenuOptCgr04Part, c0);
-        LayoutColor c1 = Layout_GetPartColorNamed(&optionMenu->layout, g_OptionMenuOptStg05Part);
-        Dark(c1);
-        Layout_SetPartColorNamed(&optionMenu->layout, g_OptionMenuOptStg05Part, c1);
-        break;
-    }
-    case 5: {
-        LayoutColor c0 = Layout_GetPartColorNamed(&optionMenu->layout, g_OptionMenuOptCgr05Part);
-        Dark(c0);
-        Layout_SetPartColorNamed(&optionMenu->layout, g_OptionMenuOptCgr05Part, c0);
-        LayoutColor c1 = Layout_GetPartColorNamed(&optionMenu->layout, g_OptionMenuOptStg06Part);
-        Dark(c1);
-        Layout_SetPartColorNamed(&optionMenu->layout, g_OptionMenuOptStg06Part, c1);
-        break;
-    }
-    case 6: {
-        LayoutColor c0 = Layout_GetPartColorNamed(&optionMenu->layout, g_OptionMenuOptCgr07Part);
-        Dark(c0);
-        Layout_SetPartColorNamed(&optionMenu->layout, g_OptionMenuOptCgr07Part, c0);
-        LayoutColor c1 = Layout_GetPartColorNamed(&optionMenu->layout, g_OptionMenuOptStg07Part);
-        Dark(c1);
-        Layout_SetPartColorNamed(&optionMenu->layout, g_OptionMenuOptStg07Part, c1);
-        break;
-    }
+        HIGHLIGHT_ROW(4, g_OptionMenuOptCgr04Part, g_OptionMenuOptStg05Part)
+        HIGHLIGHT_ROW(5, g_OptionMenuOptCgr05Part, g_OptionMenuOptStg06Part)
+        HIGHLIGHT_ROW(6, g_OptionMenuOptCgr07Part, g_OptionMenuOptStg07Part)
     case 7: {
-        LayoutColor c0 = Layout_GetPartColorNamed(&optionMenu->layout, g_OptionMenuOptCgr06Part);
-        Dark(c0);
-        Layout_SetPartColorNamed(&optionMenu->layout, g_OptionMenuOptCgr06Part, c0);
+        LayoutColor c0;
+        DarkenPart(optionMenu, g_OptionMenuOptCgr06Part, c0);
         break;
     }
     }
     DrawLayoutsAndSurfaces(optionMenu);
 }
+
+#undef HIGHLIGHT_ROW
+
+#undef HIGHLIGHT_ROW

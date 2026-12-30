@@ -263,23 +263,7 @@ void DungeonLog_SetCharaFace(DungeonHud *dungeonHud, int charaId, int unused)
         image = 0x2BC;
         break;
     case 0x12:
-        switch (g_Save.chosenServantCostume) {
-        case 0:
-            image = 0x2BD;
-            break;
-        case 1:
-            image = 0x2BE;
-            break;
-        case 2:
-            image = 0x2BF;
-            break;
-        case 3:
-            image = 0x2C0;
-            break;
-        case 4:
-            image = 0x2C1;
-            break;
-        }
+        COSTUME_FACES(0x2BD)
         break;
     case 0x7:
         image = 0x2C2;
@@ -288,23 +272,7 @@ void DungeonLog_SetCharaFace(DungeonHud *dungeonHud, int charaId, int unused)
         image = 0x2C3;
         break;
     case 0x14:
-        switch (g_Save.chosenServantCostume) {
-        case 0:
-            image = 0x2C4;
-            break;
-        case 1:
-            image = 0x2C5;
-            break;
-        case 2:
-            image = 0x2C6;
-            break;
-        case 3:
-            image = 0x2C7;
-            break;
-        case 4:
-            image = 0x2C8;
-            break;
-        }
+        COSTUME_FACES(0x2C4)
         break;
     case 0x9:
         image = 0x2C9;
@@ -322,23 +290,7 @@ void DungeonLog_SetCharaFace(DungeonHud *dungeonHud, int charaId, int unused)
         image = 0x2CD;
         break;
     case 0x11:
-        switch (g_Save.chosenServantCostume) {
-        case 0:
-            image = 0x2CE;
-            break;
-        case 1:
-            image = 0x2CF;
-            break;
-        case 2:
-            image = 0x2D0;
-            break;
-        case 3:
-            image = 0x2D1;
-            break;
-        case 4:
-            image = 0x2D2;
-            break;
-        }
+        COSTUME_FACES(0x2CE)
         break;
     case 0x22:
         image = 0x2D3;
@@ -365,23 +317,7 @@ void DungeonLog_SetCharaFace(DungeonHud *dungeonHud, int charaId, int unused)
         image = 0x2D9;
         break;
     case 0x13:
-        switch (g_Save.chosenServantCostume) {
-        case 0:
-            image = 0x2DA;
-            break;
-        case 1:
-            image = 0x2DB;
-            break;
-        case 2:
-            image = 0x2DC;
-            break;
-        case 3:
-            image = 0x2DD;
-            break;
-        case 4:
-            image = 0x2DE;
-            break;
-        }
+        COSTUME_FACES(0x2DA)
         break;
     case 0xF:
         image = 0x2DF;

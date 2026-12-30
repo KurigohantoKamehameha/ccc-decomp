@@ -1879,6 +1879,24 @@ static inline void EnterZone(Actor *actor, Script *script, TriggerZone *best, Ve
     FieldTrigger_SetZone(0);
 }
 
+static inline void EnterDesignZone(Script *script, TriggerZone *zone, int id, int force)
+{
+    TriggerZone *current = (TriggerZone *)FieldTrigger_GetZone();
+    if (zone == current)
+        return;
+    int *entry = (int *)script->base + id;
+    if (current && !force) {
+        Script *sub = &script->subs[2];
+        if (sub->base + entry[2] == sub->base + *((int *)script->base + current->Id() + 2)) {
+            FieldTrigger_SetZone((int)zone);
+            return;
+        }
+    }
+    Script_PrepareSubAt(script, 2, entry[2]);
+    Script_UpdateSub(script, 2);
+    FieldTrigger_SetZone((int)zone);
+}
+
 void Actor_UpdateTriggerZone(Actor *actor, int force)
 {
     using namespace vec_ops;
@@ -1943,20 +1961,7 @@ void Actor_UpdateTriggerZone(Actor *actor, int force)
         if (!Shape_ContainsPoint((const Vec4A *)center, (const Shape *)zone, (const Vec4A *)&position))
             continue;
         if (zone->flags & DESIGN_MARKER_ZONE) {
-            TriggerZone *current = (TriggerZone *)FieldTrigger_GetZone();
-            if (zone == current)
-                continue;
-            int *entry = (int *)script->base + id;
-            if (current && !force) {
-                Script *sub = &script->subs[2];
-                if (sub->base + entry[2] == sub->base + *((int *)script->base + current->Id() + 2)) {
-                    FieldTrigger_SetZone((int)zone);
-                    continue;
-                }
-            }
-            Script_PrepareSubAt(script, 2, entry[2]);
-            Script_UpdateSub(script, 2);
-            FieldTrigger_SetZone((int)zone);
+            EnterDesignZone(script, zone, id, force);
             continue;
         }
         if (force)

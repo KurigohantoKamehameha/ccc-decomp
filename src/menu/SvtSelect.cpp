@@ -1,3 +1,4 @@
+#include "game/layout_part_pos.h"
 #include "game/svt_select.h"
 #include "game/chara_ids.h"
 #include "game/chara_param_funcs.h"
@@ -93,7 +94,7 @@ void SvtSelect_Draw(SvtSelect *dialog)
         if (text) {
             LayoutColor color = Layout_GetPartColorNamed(&dialog->layout, g_SvtSelectHelpPart);
             Pos2 pos(0.0f, 0.0f);
-            Layout_GetPartPos(&dialog->layout, Layout_FindPart(&dialog->layout, g_SvtSelectHelpPart), (Vec2 *)&pos);
+            Layout_ReadPartPos(&dialog->layout, g_SvtSelectHelpPart, pos);
             pos.y += (*(Size2 *)&g_LayoutTextScale).h * 0.5f;
             Layout_DrawText(&dialog->layout, (const Vec2 *)&pos, (const Vec2 *)((Size2 *)&g_LayoutTextScale), text,
                 color.word, 0, 3);
