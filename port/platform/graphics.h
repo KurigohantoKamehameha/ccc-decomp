@@ -18,12 +18,21 @@ typedef enum GraphicsKind {
     GRAPHICS_DEPTH
 } GraphicsKind;
 
+// What becomes of the new colour N with its alpha A on top of the old colour O.
 typedef enum GraphicsBlend {
     GRAPHICS_BLEND_OFF,
+    // N * A + O * (1 - A)
     GRAPHICS_BLEND_ALPHA,
+    // N * A + O
     GRAPHICS_BLEND_ADD,
+    // O - N * A
     GRAPHICS_BLEND_SUBTRACT,
+    // N * O
     GRAPHICS_BLEND_MULTIPLY,
+    // N * A + O * (1 - N)
+    GRAPHICS_BLEND_SCREEN,
+    // N * A - O * N
+    GRAPHICS_BLEND_INVERT,
     GRAPHICS_BLEND_COUNT
 } GraphicsBlend;
 
@@ -63,9 +72,13 @@ typedef struct GraphicsShade {
     float alphaTest;
     float alphaValue;
     float alphaMask;
-    // The texture is a picture that lost brightness when the PSP stored it.
+    // The PSP stores 5 bits of each colour, which takes a little brightness with every layer. This asks for the same loss.
     float isStored;
-    float unused;
+    // The alpha counts twice for blending.
+    float isAlphaDoubled;
+    // The GraphicsBlend: the shader already multiplies with the alpha.
+    float blend;
+    float unused[3];
     float fogColor[4];
     float environment[4];
 } GraphicsShade;

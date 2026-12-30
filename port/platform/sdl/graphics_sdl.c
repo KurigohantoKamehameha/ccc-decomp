@@ -190,6 +190,18 @@ static SDL_GPUGraphicsPipeline *MakePipeline(const GraphicsDraw *draw, int hasDe
     static const SDL_GPUCompareOp compares[COMPARE_COUNT] = {SDL_GPU_COMPAREOP_NEVER, SDL_GPU_COMPAREOP_ALWAYS, SDL_GPU_COMPAREOP_EQUAL,
         SDL_GPU_COMPAREOP_NOT_EQUAL, SDL_GPU_COMPAREOP_LESS, SDL_GPU_COMPAREOP_LESS_OR_EQUAL, SDL_GPU_COMPAREOP_GREATER,
         SDL_GPU_COMPAREOP_GREATER_OR_EQUAL};
+    static const struct {
+        SDL_GPUBlendFactor source, target;
+        SDL_GPUBlendOp operation;
+    } factors[GRAPHICS_BLEND_COUNT] = {
+        {SDL_GPU_BLENDFACTOR_ONE, SDL_GPU_BLENDFACTOR_ZERO, SDL_GPU_BLENDOP_ADD},
+        {SDL_GPU_BLENDFACTOR_ONE, SDL_GPU_BLENDFACTOR_ONE_MINUS_SRC_ALPHA, SDL_GPU_BLENDOP_ADD},
+        {SDL_GPU_BLENDFACTOR_ONE, SDL_GPU_BLENDFACTOR_ONE, SDL_GPU_BLENDOP_ADD},
+        {SDL_GPU_BLENDFACTOR_ONE, SDL_GPU_BLENDFACTOR_ONE, SDL_GPU_BLENDOP_REVERSE_SUBTRACT},
+        {SDL_GPU_BLENDFACTOR_DST_COLOR, SDL_GPU_BLENDFACTOR_ZERO, SDL_GPU_BLENDOP_ADD},
+        {SDL_GPU_BLENDFACTOR_SRC_ALPHA, SDL_GPU_BLENDFACTOR_ONE_MINUS_SRC_COLOR, SDL_GPU_BLENDOP_ADD},
+        {SDL_GPU_BLENDFACTOR_SRC_ALPHA, SDL_GPU_BLENDFACTOR_SRC_COLOR, SDL_GPU_BLENDOP_SUBTRACT},
+    };
     static const SDL_GPUVertexAttribute attributes[] = {
         {0, 0, SDL_GPU_VERTEXELEMENTFORMAT_FLOAT3, offsetof(GraphicsVertex, x)},
         {1, 0, SDL_GPU_VERTEXELEMENTFORMAT_FLOAT3, offsetof(GraphicsVertex, u)},
@@ -203,13 +215,9 @@ static SDL_GPUGraphicsPipeline *MakePipeline(const GraphicsDraw *draw, int hasDe
     SDL_GPUGraphicsPipelineCreateInfo info = {0};
     SDL_GPUGraphicsPipeline *pipeline;
     blend->enable_blend = draw->blend != GRAPHICS_BLEND_OFF;
-    blend->src_color_blendfactor =
-        draw->blend == GRAPHICS_BLEND_MULTIPLY ? SDL_GPU_BLENDFACTOR_DST_COLOR : SDL_GPU_BLENDFACTOR_SRC_ALPHA;
-    blend->dst_color_blendfactor = draw->blend == GRAPHICS_BLEND_ALPHA ? SDL_GPU_BLENDFACTOR_ONE_MINUS_SRC_ALPHA
-        : draw->blend == GRAPHICS_BLEND_MULTIPLY                       ? SDL_GPU_BLENDFACTOR_ZERO
-                                                                       : SDL_GPU_BLENDFACTOR_ONE;
-    blend->color_blend_op =
-        draw->blend == GRAPHICS_BLEND_SUBTRACT ? SDL_GPU_BLENDOP_REVERSE_SUBTRACT : SDL_GPU_BLENDOP_ADD;
+    blend->src_color_blendfactor = factors[draw->blend].source;
+    blend->dst_color_blendfactor = factors[draw->blend].target;
+    blend->color_blend_op = factors[draw->blend].operation;
     blend->src_alpha_blendfactor = SDL_GPU_BLENDFACTOR_ONE;
     blend->dst_alpha_blendfactor = SDL_GPU_BLENDFACTOR_ZERO;
     blend->alpha_blend_op = SDL_GPU_BLENDOP_ADD;

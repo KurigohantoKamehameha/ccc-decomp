@@ -353,6 +353,7 @@ static void SetUpTexture(void)
     Level levels[MAX_LEVELS];
     Fetch fetch;
     Picture *picture = 0;
+    int isCopied = 0;
     int image;
     if (Texture_UsesPalette() && Texture_IsPaletteNew()) {
         Texture_ReadPalette(s_Palette);
@@ -367,7 +368,7 @@ static void SetUpTexture(void)
     if (picture && IsStillThere(picture)) {
         image = picture == s_Target ? CopyToScratch(picture) : picture->image;
         picture->usedAt = s_Now;
-        s_Next.shade.isStored = 1;
+        isCopied = !Ge_Bits(GE_TEXTURE_FILTER, 8, 1);
         s_Next.shade.texelU = 1.0f / picture->width;
         s_Next.shade.texelV = 1.0f / picture->height;
         // The picture ends where the texture may go on.
@@ -381,6 +382,9 @@ static void SetUpTexture(void)
     }
     if (!image)
         return;
+    // Colours that come from a stored picture lose nothing when stored again as they are.
+    if (isCopied && !Ge_Bits(GE_DITHER_ON, 0, 1))
+        s_Next.shade.isStored = 0;
     s_Next.texture = image;
     s_Next.isLinear = Ge_Bits(GE_TEXTURE_FILTER, 8, 1);
     s_Next.shade.hasTexture = 1;
@@ -391,23 +395,41 @@ static void SetUpTexture(void)
 
 // Drawing
 
+#define ANY_FIXED 0xFFFFFFFFu
+
+// Every way of blending in the game's code. The numbers are the equation, the factor of the old colour and that of the new.
 static GraphicsBlend GetBlend(void)
 {
+    static const struct {
+        uint16_t mode;
+        uint32_t fixedSource, fixedTarget;
+        GraphicsBlend blend;
+        int isAlphaDoubled;
+    } blends[] = {
+        {0x032, ANY_FIXED, ANY_FIXED, GRAPHICS_BLEND_ALPHA, 0},
+        {0x0A2, ANY_FIXED, 0xFFFFFF, GRAPHICS_BLEND_ADD, 0},
+        {0x0A6, ANY_FIXED, 0xFFFFFF, GRAPHICS_BLEND_ADD, 1},
+        {0x2A2, ANY_FIXED, 0xFFFFFF, GRAPHICS_BLEND_SUBTRACT, 0},
+        {0x0A0, ANY_FIXED, 0, GRAPHICS_BLEND_MULTIPLY, 0},
+        {0x012, ANY_FIXED, ANY_FIXED, GRAPHICS_BLEND_SCREEN, 0},
+        {0x102, ANY_FIXED, ANY_FIXED, GRAPHICS_BLEND_INVERT, 0},
+        {0x0AA, 0xFFFFFF, 0, GRAPHICS_BLEND_OFF, 0},
+    };
     static int isLogged;
-    const uint32_t blend = g_Ge.regs[GE_BLEND] & 0x7FF;
-    const uint32_t fixed = g_Ge.regs[GE_BLEND_FIXED_TARGET] & 0xFFFFFF;
-    const int isOne = fixed == 0xFFFFFF;
+    const uint32_t mode = g_Ge.regs[GE_BLEND] & 0x7FF;
+    const uint32_t source = g_Ge.regs[GE_BLEND_FIXED_SOURCE] & 0xFFFFFF;
+    const uint32_t target = g_Ge.regs[GE_BLEND_FIXED_TARGET] & 0xFFFFFF;
+    size_t i;
     if (!Ge_Bits(GE_BLEND_ON, 0, 1))
         return GRAPHICS_BLEND_OFF;
-    if (blend == 0x032)
-        return GRAPHICS_BLEND_ALPHA;
-    if (blend == 0x0A2 && isOne)
-        return GRAPHICS_BLEND_ADD;
-    if (blend == 0x2A2 && isOne)
-        return GRAPHICS_BLEND_SUBTRACT;
-    if (blend == 0x0A0 && !fixed)
-        return GRAPHICS_BLEND_MULTIPLY;
-    LogOnce(&isLogged, "blending %03X is not written for graphics cards", (int)blend);
+    for (i = 0; i < sizeof(blends) / sizeof(blends[0]); i++) {
+        if (blends[i].mode == mode && (blends[i].fixedSource == ANY_FIXED || blends[i].fixedSource == source) &&
+            (blends[i].fixedTarget == ANY_FIXED || blends[i].fixedTarget == target)) {
+            s_Next.shade.isAlphaDoubled = blends[i].isAlphaDoubled;
+            return blends[i].blend;
+        }
+    }
+    LogOnce(&isLogged, "blending %03X is not written for graphics cards", (int)mode);
     return GRAPHICS_BLEND_ALPHA;
 }
 
@@ -450,6 +472,7 @@ static void Begin(void)
         stride == SCREEN_STRIDE ? SCREEN_HEIGHT : stride / 2);
     Mark(picture);
     SetTarget(picture);
+    s_Next.shade.isStored = !isClear;
     if (!isClear && Ge_Bits(GE_TEXTURE_ON, 0, 1)) {
         SetUpTexture();
         // Copying it for this has ended the drawing.
@@ -473,6 +496,7 @@ static void Begin(void)
         CheckOptions();
         s_Next.writesColor = 1;
         s_Next.blend = GetBlend();
+        s_Next.shade.blend = s_Next.blend;
         if (Ge_Bits(GE_DEPTH_TEST_ON, 0, 1)) {
             s_Next.depthTest = Ge_Bits(GE_DEPTH_TEST, 0, 3);
             s_Next.writesDepth = !Ge_Bits(GE_DEPTH_WRITE_OFF, 0, 1);

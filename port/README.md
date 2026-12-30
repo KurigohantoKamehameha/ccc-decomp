@@ -21,6 +21,7 @@ port/language.h      which language is on; it can change while the game runs
 port/platform/       what a machine has to provide: window, input, sound output, files, threads (platform.h)
 port/platform/sdl/   Windows and Linux with window, keyboard and gamepad, on SDL3
 port/platform/null/  a platform that does nothing; copy it to start a new one
+port/shaders/        what the graphics card runs; tools/build_shaders.py compiles it, only needed after a change
 port/platform/common/ files, threads and memory for POSIX systems, shared by platforms
 port/cmake/          one toolchain file per target
 port/tools/          generators and checks
@@ -75,6 +76,10 @@ save folder from the PSP (`NPJH50247DATA00`) into `save/`.
 | Q, E | L, R |
 | Enter, Backspace | Start, Select |
 | F11 or Alt+Enter, F12 | full screen, save a picture |
+
+The graphics card draws the game, at about the resolution of the screen. Until there are settings, start options change that:
+`--renderer automatic`, `vulkan`, `direct3d12` or `software` (the slow and exact one, also used when there is no suitable card), and
+`--scale N` for N times the points of the PSP's screen.
 
 A gamepad works too. The test build has no window and its own clock, so a run is always the same and as fast as the machine allows:
 

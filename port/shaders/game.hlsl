@@ -18,7 +18,9 @@ cbuffer Shade : register(b0, space3)
     float g_AlphaValue;
     float g_AlphaMask;
     float g_IsStored;
-    float g_ShadeUnused;
+    float g_IsAlphaDoubled;
+    float g_Blend;
+    float3 g_Unused2;
     float4 g_FogColor;
     float4 g_Environment;
 };
@@ -102,16 +104,36 @@ bool PassesAlpha(float alpha)
     }
 }
 
+// Multiplies with the alpha where the blending asks for it. Cutting a colour to 5 bits and widening it again makes (c - 4) / 248 of
+// c / 255 on average; without that, pictures of many faint layers get a haze.
+float4 Finish(float4 color)
+{
+    float3 light = color.rgb * color.a / 255;
+    bool isStored = g_IsStored != 0;
+    if (g_Blend == 0)
+        return isStored ? float4((color.rgb - 4) / 248, color.a / 255) : color / 255;
+    if (g_Blend == 1) {
+        float hidden = color.a / 255;
+        if (!isStored)
+            return float4(light / 255, hidden);
+        // What black cannot lose any more is taken from the picture below.
+        float3 left = max(4 - light, 0) / 248;
+        return float4(max(light - 4, 0) / 248, 1 - (1 - hidden) * 255 / 248 + 2 * min(left.r, min(left.g, left.b)));
+    }
+    // The part of the loss that depends on the picture below is not known here, so these take the usual one.
+    if (g_Blend == 2)
+        return float4((isStored ? max(light - 2.5, 0) : light) / 255, color.a / 255);
+    if (g_Blend == 3)
+        return float4((isStored ? light + 2.5 : light) / 255, color.a / 255);
+    return color / 255;
+}
+
 float4 MainPixel(Middle input) : SV_Target0
 {
     float4 color = floor(input.color + 0.5);
     if (g_HasTexture != 0) {
         float2 place = input.uvqFog.xy / input.uvqFog.z * g_Texel;
-        float4 texel = g_Texture.SampleLevel(g_Sampler, place, 0) * 255;
-        // The PSP cuts colours to 5 bits, which on average takes 4 of 255. Effects that copy the picture again and again need that.
-        if (g_IsStored != 0)
-            texel.rgb = saturate((texel.rgb - 4) / 248) * 255;
-        color = ApplyTexture(color, floor(texel + 0.5));
+        color = ApplyTexture(color, floor(g_Texture.SampleLevel(g_Sampler, place, 0) * 255 + 0.5));
     }
     color.rgb = min(color.rgb + floor(input.specular + 0.5), 255);
     if (g_HasFog != 0) {
@@ -120,5 +142,7 @@ float4 MainPixel(Middle input) : SV_Target0
     }
     if (!PassesAlpha(color.a))
         discard;
-    return color / 255;
+    if (g_IsAlphaDoubled != 0)
+        color.a = min(color.a * 2, 255);
+    return saturate(Finish(color));
 }
