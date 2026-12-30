@@ -278,6 +278,16 @@ void Poem_InitGlobal(void)
     __record_needed_destruction(&g_PoemGlobalDtorNode, (int *)&g_PoemPos);
 }
 
+extern "C" void PoemBase_Dtor(void *base, int flags)
+{
+    PoemLightSource *lightSource = (PoemLightSource *)base;
+    if (lightSource) {
+        lightSource->vtable = D_08A2D498;
+        if (flags & 1)
+            Mem_Free(lightSource);
+    }
+}
+
 void PoemGlobal_Dtor(void *p, int flag)
 {
     if (p && (flag & 1))

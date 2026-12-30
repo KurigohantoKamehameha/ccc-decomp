@@ -1,3 +1,6 @@
+#include "game/select_globals.h"
+#include "game/select_funcs.h"
+#include "game/mob_funcs.h"
 #include "game/dungeon_select.h"
 #include "game/color.h"
 #include "game/dungeon_select_funcs.h"
@@ -809,5 +812,69 @@ extern void DungeonSelect_UpdateSelect(UpdateSelectC *c)
     }
     Layout_SetPartOffsetNamed(&c->a, "img_00", (const Vec2 *)&c->scrollX);
     DungeonSelect_SetParam(&c->sm, &g);
+}
+
+extern "C" {
+typedef struct Rect {
+    float x, y;
+    int w, h;
+} Rect;
+
+typedef struct Select {
+    char pad00[0x4C];
+    Mob *mob;
+    char indicator[0x24];
+    int partCount;
+    char pad78[0x18];
+    Rect indicatorPos;
+    char padA0[0x14];
+    int row;
+    int previousRow;
+} Select;
+
+void Select_UpdateLayout(Select *select)
+{
+    int p0 = Mob_FindPart(select->mob->layout, "list_base00");
+    int p1 = Mob_FindPart(select->mob->layout, "list_nm00");
+    int p2 = Mob_FindPart(select->mob->layout, "list_font00");
+    Rect r0;
+    Rect r10, r20, r30;
+    Rect r40, r50, r60;
+    Rect r70, r80, r90;
+    Rect rA0;
+    if (select->mob->animIndex == 2) {
+        Mob_GetPartPos(select->mob->layout, p0, &r40);
+        Mob_GetPartPos(select->mob->layout, p1, &r50);
+        Mob_GetPartPos(select->mob->layout, p2, &r60);
+        Mob_GetPartPos(select->mob->layout, p0 + 4, &r10);
+        Mob_GetPartPos(select->mob->layout, p1 + 4, &r20);
+        Mob_GetPartPos(select->mob->layout, p2 + 4, &r30);
+    } else if (select->row != select->previousRow) {
+        Mob_GetPartPos(select->mob->layout, p0, &r40);
+        Mob_GetPartPos(select->mob->layout, p1, &r50);
+        Mob_GetPartPos(select->mob->layout, p2, &r60);
+        Mob_GetPartPos(select->mob->layout, p0 + 1, &r70);
+        Mob_GetPartPos(select->mob->layout, p1 + 1, &r80);
+        Mob_GetPartPos(select->mob->layout, p2 + 1, &r90);
+        Mob_GetPartPos(select->mob->layout, p0 + 4, &r10);
+        Mob_GetPartPos(select->mob->layout, p1 + 4, &r20);
+        Mob_GetPartPos(select->mob->layout, p2 + 4, &r30);
+    }
+    int p3 = Mob_FindPart(select->mob->layout, "cursor");
+    if (p3 != -1) {
+        LayoutColor c0 = Mob_GetPartColor(select->mob->layout, p3);
+        LayoutColor c1 = c0;
+        LayoutColor c2 = c0;
+        LayoutColor *pc0 = &c0;
+        LayoutColor *pc1 = &c1;
+        for (int i = 0; i < select->partCount; i++) {
+            Layout_SetPartAlpha((Layout *)select->indicator, i, c2);
+        }
+        Mob_GetPartPos(select->mob->layout, p3, &r0);
+        rA0.x = r0.x;
+        rA0.y = r0.y;
+        select->indicatorPos = rA0;
+    }
+}
 }
 }

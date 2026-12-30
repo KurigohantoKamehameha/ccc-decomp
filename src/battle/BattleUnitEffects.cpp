@@ -1,35 +1,36 @@
-#include "game/effect.h"
-#include "game/unit_events.h"
-#include "game/battle_unit_funcs.h"
-#include "game/effect_funcs.h"
-#include "game/effect_system_funcs.h"
-#include "game/list_funcs.h"
 #include "game/battle.h"
-#include "game/battle_funcs.h"
-#include "game/effect_bone_funcs.h"
-#include "game/effect_globals.h"
-#include "game/flag_funcs.h"
-#include "game/rng.h"
 #include "game/battle_cmd_funcs.h"
+#include "game/battle_funcs.h"
+#include "game/battle_hud_funcs.h"
+#include "game/battle_skills.h"
+#include "game/battle_unit.h"
+#include "game/battle_unit_funcs.h"
+#include "game/battle_unit_globals.h"
 #include "game/chara_funcs.h"
+#include "game/chara_id_funcs.h"
+#include "game/chara_ids.h"
+#include "game/effect.h"
+#include "game/effect_bone_funcs.h"
+#include "game/effect_funcs.h"
+#include "game/effect_globals.h"
+#include "game/effect_system_funcs.h"
+#include "game/effect_type_funcs.h"
+#include "game/flag_funcs.h"
+#include "game/libc_funcs.h"
+#include "game/list_funcs.h"
+#include "game/model_funcs.h"
+#include "game/rng.h"
 #include "game/sound_funcs.h"
 #include "game/sound_globals.h"
-#include "game/chara_ids.h"
-#include "game/battle_unit.h"
-#include "game/model_funcs.h"
-#include "game/battle_skills.h"
-#include "game/battle_hud_funcs.h"
+#include "game/unit_events.h"
 #include "game/vec.h"
-#include "game/vec_copy.h"
-#include "game/libc_funcs.h"
 #include "game/vec3_funcs.h"
+#include "game/vec_copy.h"
+#include "game/vfpu_funcs.h"
 
 extern "C" {
-void Vfpu_Vec3Sub(Pos3W *, const Pos3W *, const Pos3W *);
-void Vfpu_Vec3Add(Pos3W *, const Pos3W *, const Pos3W *);
-void Vfpu_Vec3Scale(Pos3W *, const Pos3W *, float);
-void Vfpu_Vec3Normalize(Pos3W *, const Pos3W *);
 float Vfpu_Sqrtf(float);
+extern const int g_StolenBuffEffects[21];
 }
 
 void BattleUnit_DeleteAllEffects(BattleUnit *unit)
@@ -247,8 +248,6 @@ inline char *Md(const BattleUnit *self)
 
 extern "C" {
 extern const M4 g_IdentityMatrix;
-M4 *sceVfpuMatrix4RotY(M4 *, const M4 *, float);
-M4 *sceVfpuMatrix4RotX(M4 *, const M4 *, float);
 }
 
 struct Rn {
@@ -485,11 +484,11 @@ M4 BattleUnit_GetEffectMatrix(BattleUnit *unit, int kind, Pos3W *out)
             Wx(p, m);
             m.w.x = m.w.y = m.w.z = 0.0f;
             if (unit->GetKind() == 9)
-                m = M4(sceVfpuMatrix4RotY(&m, &m, 1.57079637f));
+                m = M4((M4 *)sceVfpuMatrix4RotY(&m, &m, 1.57079637f));
             else if (unit->GetKind() == 0xC)
-                m = M4(sceVfpuMatrix4RotY(&m, &m, 1.57079637f));
+                m = M4((M4 *)sceVfpuMatrix4RotY(&m, &m, 1.57079637f));
             else
-                m = M4(sceVfpuMatrix4RotX(&m, &m, 1.57079637f));
+                m = M4((M4 *)sceVfpuMatrix4RotX(&m, &m, 1.57079637f));
             PutL(m, p);
         }
         break;
@@ -501,7 +500,7 @@ M4 BattleUnit_GetEffectMatrix(BattleUnit *unit, int kind, Pos3W *out)
             Pos3W p;
             Wx(p, m);
             m.w.x = m.w.y = m.w.z = 0.0f;
-            m = M4(sceVfpuMatrix4RotY(&m, &m, -1.57079637f));
+            m = M4((M4 *)sceVfpuMatrix4RotY(&m, &m, -1.57079637f));
             Put(m, p);
         }
         break;
@@ -1311,4 +1310,768 @@ void BattleUnit_TickStun(BattleUnit *unit, unsigned char all)
     }
     if (r && unit->stunTurns == 0)
         BattleUnit_DeleteEffects(unit, 4);
+}
+
+void BattleUnit_DeleteEffectById(BattleUnit *unit, int k)
+{
+    if (unit->effectHandles.size()) {
+        List<UnitEffectHandle>::iterator it = unit->effectHandles.begin();
+        while (it != unit->effectHandles.end()) {
+            UnitEffectHandle e = *it;
+            if (e.effect && (e.effect)->key == k) {
+                Effect_Delete(e.effect);
+                it = unit->effectHandles.erase(it);
+            } else
+                ++it;
+        }
+    }
+}
+
+extern void BattleUnit_PlayHitEffect(BattleUnit *unit)
+{
+    HitEffectParams hit;
+    hit.sound = 0x5E;
+    hit.bone = 0x22;
+    hit.effect = 0x31F6029;
+    BattleUnit_StartHitEffect(unit, hit);
+}
+
+bool BattleUnit_RemoveBuffs(BattleUnit *unit, int mode)
+{
+    bool r = false;
+    if (mode == 1) {
+        int ids[21];
+        int n = 0;
+        for (unsigned int k = 0; k < 21; k++)
+            if (AnyAt(unit->effects, g_BuffEffects[k]))
+                ids[n++] = g_BuffEffects[k];
+        if (n > 0) {
+            Rng g;
+            int x = g.Next() % n;
+            for (int i = 0; i < 7; i++) {
+                if (HasAt(unit->effects, i, ids[x]))
+                    r = true;
+                unit->ClearEffect(i, ids[x]);
+            }
+        }
+    } else if (mode == 2) {
+        for (unsigned int k = 0; k < 21; k++)
+            for (int i = 0; i < 7; i++) {
+                if (HasAt(unit->effects, i, g_BuffEffects[k]))
+                    r = true;
+                unit->ClearEffect(i, g_BuffEffects[k]);
+            }
+    }
+    return r;
+}
+
+inline int Get(int (*t)[35], int i, int j)
+{
+    return t[i][j];
+}
+
+bool BattleUnit_StealBuffs(BattleUnit *unit, void *arg)
+{
+    bool r = false;
+    for (unsigned int k = 0; k < 21; k++) {
+        for (int i = 0; i < 7; i++) {
+            if (HasAt(unit->effects, i, g_BuffEffects[k])) {
+                r = true;
+                BattleUnit_AddEffect((BattleUnit *)arg, g_StolenBuffEffects[k],
+                    Get(unit->effectIds, i, g_BuffEffects[k]), i, Get(unit->effectTypes, i, g_BuffEffects[k]),
+                    Get(unit->effectAmounts, i, g_BuffEffects[k]), Get(unit->effectTurns, i, g_BuffEffects[k]), 0);
+                unit->ClearEffect(i, g_BuffEffects[k]);
+            }
+        }
+    }
+    return r;
+}
+
+extern void BattleUnit_TickEffects(BattleUnit *unit, bool side)
+{
+    BattleUnit_TickAilment(unit, side);
+    BattleUnit_TickSeals(unit, side);
+    BattleUnit_TickStun(unit, side);
+    BattleUnit_TickBuffs(unit, side);
+}
+
+inline bool IsSealed(const BattleUnit *unit, int status)
+{
+    return (unit->statusMask & (1u << status)) != 0;
+}
+
+void BattleUnit_TickSeals(BattleUnit *unit, bool phase)
+{
+    if (!unit->statusMask)
+        return;
+    for (int i = 0; i < 4; ++i) {
+        if (IsSealed(unit, i)) {
+            int tick = EffectType_TicksInPhase(unit->statusTypes[i], phase);
+            int expired = 0;
+            if (tick && unit->statusTypes[i] != 3 && --unit->statusValues[i] < 0)
+                expired = 1;
+            if (expired) {
+                unit->statusMask &= ~(1u << i);
+                unit->statusValues[i] = 0;
+                unit->statusTypes[i] = 0;
+            }
+        }
+    }
+}
+
+struct Chara;
+
+inline int Shown(const BattleUnit *self, int sd)
+{
+    int r = 1;
+    if (sd && self->side != 0 && self->side != 2)
+        r = 0;
+    return r;
+}
+
+inline bool Any(BattleUnit *unit)
+{
+    for (int i = 0; i < 7; i++)
+        for (int j = 0; j < 3; j++)
+            if (unit->effects[i].flags[j])
+                return true;
+    return false;
+}
+
+struct Chan {
+    char p[0x20];
+    int f20;
+};
+
+inline void FadeBgm(Battle *battle, int n)
+{
+    Sound *snd = g_Sound;
+    Chan *chan = (Chan *)((char *)snd + 4);
+    if (chan->f20 != battle->track) {
+        Sound_StopVoice(snd, 0, n);
+        battle->trackPending = true;
+        battle->trackFade = n;
+    }
+}
+
+void BattleUnit_TickBuffs(BattleUnit *unit, bool side)
+{
+    if (Any(unit)) {
+        for (int i = 0; i < 7; i++) {
+            for (int j = 0; j < 35; j++) {
+                if (HasAt(unit->effects, i, j)) {
+                    bool act = EffectType_TicksInPhase(unit->effectTypes[i][j], side);
+                    int ended = 0;
+                    if (act) {
+                        if (j == 0x13) {
+                            int v = Chara_GetMaxHp((Actor *)((Chara *)unit->actor)) * unit->effectTurns[i][j] / 100;
+                            if (v > 0) {
+                                Chara_AddHp((Actor *)((Chara *)unit->actor), v);
+                                if (Shown(unit, side)) {
+                                    {
+                                        int one = 1;
+                                        unit->hasTickResult = one;
+                                    }
+                                    unit->tickMpLoss += v;
+                                }
+                            }
+                        } else if (j == 0x1E) {
+                            int v = Chara_GetMaxMp((Actor *)((Chara *)unit->actor)) * unit->effectTurns[i][j] / 100;
+                            if (v > 0) {
+                                Chara_AddMp((Actor *)((Chara *)unit->actor), v);
+                                if (Shown(unit, side)) {
+                                    {
+                                        int one = 1;
+                                        unit->hasTickResult = one;
+                                    }
+                                    unit->tickRecovery += v;
+                                }
+                            }
+                        }
+                        if (unit->effectTypes[i][j] != 3) {
+                            if (--unit->effectAmounts[i][j] < 0)
+                                ended = 1;
+                        }
+                    }
+                    if (ended) {
+                        if (j == 0x1B) {
+                            Battle *battle = Battle_Get();
+                            if (battle)
+                                FadeBgm(battle, 15);
+                        }
+                        unit->ClearEffect(i, j);
+                    }
+                }
+            }
+        }
+    }
+}
+
+inline bool Get(const EffectGroup *group, int q, int r)
+{
+    return (group->flags[q] & (1 << r)) != 0;
+}
+
+inline int GetI(const int *p, int k)
+{
+    return p[k];
+}
+
+inline bool K1(const BattleUnit *unit, int n, int k)
+{
+    int q, r;
+    Flag_Split(k, &q, &r);
+    return Get(&unit->effects[n], q, r);
+}
+
+inline int T1(const BattleUnit *unit, int n, int k)
+{
+    return GetI(unit->effectTypes[n], k);
+}
+
+bool BattleUnit_CureAilments(BattleUnit *unit, int kind)
+{
+    bool r = false;
+    int i, j;
+    if (kind != 0 || !(unit->ailmentFlags & 1)) {
+        r = unit->ailmentFlags != 0;
+        BattleUnit_ClearAilment(unit);
+    }
+    if (kind == 1 || kind == 2) {
+        if (!r && unit->stunTurns > 0)
+            r = true;
+        unit->stunTurns = 0;
+        BattleUnit_DeleteEffects(unit, 4);
+        if (kind == 1) {
+            for (int i = 0, *st = unit->statusTypes; i < 4; i++) {
+                if (unit->HasStatus(i) && st[i] != 3) {
+                    if (!r && unit->GetStatusMask())
+                        r = true;
+                    unit->ClearStatus(i);
+                }
+            }
+            for (j = 0; j < 7; j++) {
+                if (!K1(unit, j, 5) || T1(unit, j, 5) != 3) {
+                    if (!r && K1(unit, j, 5))
+                        r = true;
+                    unit->ClearEffect(j, 5);
+                }
+                if (!K1(unit, j, 6) || T1(unit, j, 6) != 3) {
+                    if (!r && K1(unit, j, 6))
+                        r = true;
+                    unit->ClearEffect(j, 6);
+                }
+                if (!K1(unit, j, 7) || T1(unit, j, 7) != 3) {
+                    if (!r && K1(unit, j, 7))
+                        r = true;
+                    unit->ClearEffect(j, 7);
+                }
+                if (!K1(unit, j, 8) || T1(unit, j, 8) != 3) {
+                    if (!r && K1(unit, j, 8))
+                        r = true;
+                    unit->ClearEffect(j, 8);
+                }
+                if (!K1(unit, j, 11) || T1(unit, j, 11) != 3) {
+                    if (!r && K1(unit, j, 11))
+                        r = true;
+                    unit->ClearEffect(j, 11);
+                }
+                if (!K1(unit, j, 25) || T1(unit, j, 25) != 3) {
+                    if (!r && K1(unit, j, 25))
+                        r = true;
+                    unit->ClearEffect(j, 25);
+                }
+                if (!K1(unit, j, 28) || T1(unit, j, 28) != 3) {
+                    if (!r && K1(unit, j, 28))
+                        r = true;
+                    unit->ClearEffect(j, 28);
+                }
+            }
+        } else if (kind == 2) {
+            if (!r && unit->statusMask != 0)
+                r = true;
+            unit->statusMask = 0;
+            for (i = 0; i < 4; i++) {
+                unit->statusValues[i] = 0;
+                unit->statusTypes[i] = 0;
+            }
+            for (j = 0; j < 7; j++) {
+                if (!r && K1(unit, j, 5))
+                    r = true;
+                unit->ClearEffect(j, 5);
+                if (!r && K1(unit, j, 6))
+                    r = true;
+                unit->ClearEffect(j, 6);
+                if (!r && K1(unit, j, 7))
+                    r = true;
+                unit->ClearEffect(j, 7);
+                if (!r && K1(unit, j, 8))
+                    r = true;
+                unit->ClearEffect(j, 8);
+                if (!r && K1(unit, j, 11))
+                    r = true;
+                unit->ClearEffect(j, 11);
+                if (!r && K1(unit, j, 25))
+                    r = true;
+                unit->ClearEffect(j, 25);
+                if (!r && K1(unit, j, 28))
+                    r = true;
+                unit->ClearEffect(j, 28);
+                if (!r && K1(unit, j, 5))
+                    r = true;
+            }
+        }
+    }
+    return r;
+}
+
+inline bool HasAt(EffectGroup *group, int j)
+{
+    int w, k;
+    Flag_Split(j, &w, &k);
+    return (group->flags[w] & (1 << k)) != 0;
+}
+
+extern bool BattleUnit_AddEffect(BattleUnit *unit, int op, int a, int slot, int b, int c, int threshold, int e)
+{
+    if (op <= 0 && op >= 0x3A)
+        return false;
+    if (!Chara_GetKind(unit->actor))
+        return false;
+    switch (op) {
+    case 0x34:
+        unit->SetAilment(0x40, b, c, threshold, e);
+        if (unit->side == 0) {
+            Battle *t = Battle_Get();
+            if (t)
+                Battle_RollExtraSkills(t, threshold);
+        }
+        break;
+    case 0x1:
+        unit->SetAilment(1, b, c, threshold, e);
+        break;
+    case 0x2:
+        unit->SetAilment(2, b, c, threshold, e);
+        break;
+    case 0x2F:
+        unit->SetAilment(32, b, c, threshold, e);
+        break;
+    case 0x3:
+        unit->SetAilment(4, b, c, threshold, e);
+        break;
+    case 0x4:
+        unit->SetAilment(8, b, c, threshold, e);
+        if (unit->side == 0 || unit->side == 1) {
+            Battle *t = Battle_Get();
+            if (t) {
+                int n = unit->side;
+                Rng r;
+                for (int i = 0; i < 6; i++)
+                    t->side[n].paralyzed[i] = r.Next() % 100 <= threshold;
+            }
+        }
+        break;
+    case 0x2E:
+        unit->SetAilment(0x10, b, c, threshold, e);
+        break;
+    case 0x5:
+        unit->SetStatus(0, b, c);
+        break;
+    case 0x6:
+        unit->SetStatus(1, b, c);
+        break;
+    case 0x7:
+        unit->SetStatus(2, b, c);
+        break;
+    case 0x8:
+        unit->SetStatus(3, b, c);
+        break;
+    case 0x9: {
+        unit->stunTurns = c;
+        BattleUnit_DeleteEffects(unit, 4);
+        int k = 0x206A000;
+        if (CharaId_GetBase(unit->kind) == 0x61)
+            k = 0x206A00A;
+        BattleUnit_CreateEffect(unit, k, 0, -1, 1, 4);
+    } break;
+    case 0xA:
+        Chara_SetHp(unit->actor, 0);
+        break;
+    case 0xB:
+        if (slot == 0 && HasAt(unit->effects, 5))
+            unit->ClearEffect(0, 5);
+        else
+            unit->SetEffect(slot, 0, a, b, c, threshold);
+        break;
+    case 0xC:
+        if (slot == 0 && HasAt(unit->effects, 5))
+            unit->ClearEffect(0, 5);
+        else
+            unit->SetEffect(slot, 1, a, b, c, threshold);
+        break;
+    case 0xD:
+        if (slot == 0 && HasAt(unit->effects, 6))
+            unit->ClearEffect(0, 6);
+        else
+            unit->SetEffect(slot, 2, a, b, c, threshold);
+        break;
+    case 0xE:
+        if (slot == 0 && HasAt(unit->effects, 7))
+            unit->ClearEffect(0, 7);
+        else
+            unit->SetEffect(slot, 3, a, b, c, threshold);
+        break;
+    case 0xF:
+        if (slot == 0 && HasAt(unit->effects, 8))
+            unit->ClearEffect(0, 8);
+        else
+            unit->SetEffect(slot, 4, a, b, c, threshold);
+        break;
+    case 0x14:
+        unit->SetEffect(slot, 9, a, b, c, threshold);
+        break;
+    case 0x15:
+        if (slot == 0 && HasAt(unit->effects, 11))
+            unit->ClearEffect(0, 11);
+        else
+            unit->SetEffect(slot, 10, a, b, c, threshold);
+        break;
+    case 0x17:
+        unit->SetEffect(slot, 12, a, b, c, threshold);
+        break;
+    case 0x18:
+        unit->SetEffect(slot, 13, a, b, c, threshold);
+        break;
+    case 0x19:
+        unit->SetEffect(slot, 14, a, b, c, threshold);
+        break;
+    case 0x1A:
+        unit->SetEffect(slot, 15, a, b, c, threshold);
+        break;
+    case 0x1B:
+        unit->SetEffect(slot, 16, a, b, c, threshold);
+        break;
+    case 0x27:
+        unit->SetEffect(slot, 17, a, b, c, threshold);
+        break;
+    case 0x1C:
+        if (slot == 0 && HasAt(unit->effects, 5))
+            unit->ClearEffect(0, 5);
+        else
+            unit->SetEffect(slot, 0, a, b, c, threshold);
+        if (slot == 0 && HasAt(unit->effects, 6))
+            unit->ClearEffect(0, 6);
+        else
+            unit->SetEffect(slot, 2, a, b, c, threshold);
+        unit->SetEffect(slot, 20, a, b, c, threshold);
+        break;
+    case 0x1D:
+        unit->SetEffect(slot, 19, a, b, c, threshold);
+        break;
+    case 0x1E:
+        unit->SetEffect(slot, 20, a, b, c, threshold);
+        break;
+    case 0x1F:
+        unit->SetEffect(slot, 21, a, b, c, threshold);
+        break;
+    case 0x20:
+        unit->SetEffect(slot, 22, a, b, c, threshold);
+        break;
+    case 0x21:
+        unit->SetEffect(slot, 23, a, b, c, threshold);
+        break;
+    case 0x22:
+        unit->SetEffect(slot, 24, a, b, c, threshold);
+        break;
+    case 0x23:
+        unit->SetEffect(slot, 25, a, b, c, threshold);
+        break;
+    case 0x24:
+        unit->SetEffect(slot, 26, a, b, c, threshold);
+        break;
+    case 0x25:
+        unit->SetEffect(slot, 27, a, b, c, threshold);
+        break;
+    case 0x26:
+        unit->SetEffect(slot, 28, a, b, c, threshold);
+        break;
+    case 0x31:
+        unit->SetEffect(slot, 30, a, b, c, threshold);
+        break;
+    case 0x33:
+        unit->SetEffect(slot, 31, a, b, c, threshold);
+        break;
+    case 0x35:
+        unit->SetEffect(slot, 32, a, b, c, threshold);
+        break;
+    case 0x38:
+        unit->SetEffect(slot, 33, a, b, c, threshold);
+        break;
+    case 0x32:
+        unit->SetEffect(slot, 34, a, b, c, threshold);
+        break;
+    case 0x10:
+        if (slot == 0 && HasAt(unit->effects, 0))
+            unit->ClearEffect(0, 0);
+        else if (slot == 0 && HasAt(unit->effects, 1))
+            unit->ClearEffect(0, 1);
+        else
+            unit->SetEffect(slot, 5, a, b, c, threshold);
+        break;
+    case 0x11:
+        if (slot == 0 && HasAt(unit->effects, 2))
+            unit->ClearEffect(0, 2);
+        else
+            unit->SetEffect(slot, 6, a, b, c, threshold);
+        break;
+    case 0x12:
+        if (slot == 0 && HasAt(unit->effects, 3))
+            unit->ClearEffect(0, 3);
+        else
+            unit->SetEffect(slot, 7, a, b, c, threshold);
+        break;
+    case 0x13:
+        if (slot == 0 && HasAt(unit->effects, 4))
+            unit->ClearEffect(0, 4);
+        else
+            unit->SetEffect(slot, 8, a, b, c, threshold);
+        break;
+    case 0x16:
+        if (slot == 0 && HasAt(unit->effects, 10))
+            unit->ClearEffect(0, 10);
+        else
+            unit->SetEffect(slot, 11, a, b, c, threshold);
+        break;
+    }
+    return true;
+}
+
+inline int Cnt(const BattleUnit *self, int k)
+{
+    int n = 0;
+    for (int i = 0; i < 7; i++)
+        if (K1(self, i, k))
+            n++;
+    return n;
+}
+
+inline bool AnyF(const BattleUnit *self, int k)
+{
+    return Cnt(self, k) > 0;
+}
+
+bool BattleUnit_HasEffectOp(BattleUnit *unit, int kind)
+{
+    bool r = 0;
+    if (!(kind > 0 || kind < 58) || !Chara_GetKind(unit->actor))
+        return 0;
+    switch (kind) {
+    case 1:
+        r = unit->HasAilment(1);
+        break;
+    case 2:
+        r = unit->HasAilment(2);
+        break;
+    case 3:
+        r = unit->HasAilment(4);
+        break;
+    case 4:
+        r = unit->HasAilment(8);
+        break;
+    case 47:
+        r = unit->HasAilment(0x20);
+        break;
+    case 52:
+        r = unit->HasAilment(0x40);
+        break;
+    case 5:
+        r = unit->HasStatus(0);
+        break;
+    case 6:
+        r = unit->HasStatus(1);
+        break;
+    case 7:
+        r = unit->HasStatus(2);
+        break;
+    case 8:
+        r = unit->HasStatus(3);
+        break;
+    case 9:
+        r = unit->stunTurns > 0;
+        break;
+    case 10:
+        break;
+    case 11:
+        r = AnyF(unit, 0);
+        break;
+    case 12:
+        r = AnyF(unit, 1);
+        break;
+    case 13:
+        r = AnyF(unit, 2);
+        break;
+    case 14:
+        r = AnyF(unit, 3);
+        break;
+    case 15:
+        r = AnyF(unit, 4);
+        break;
+    case 20:
+        r = AnyF(unit, 9);
+        break;
+    case 21:
+        r = AnyF(unit, 10);
+        break;
+    case 23:
+        r = AnyF(unit, 12);
+        break;
+    case 24:
+        r = AnyF(unit, 13);
+        break;
+    case 25:
+        r = AnyF(unit, 14);
+        break;
+    case 26:
+        r = AnyF(unit, 15);
+        break;
+    case 27:
+        r = AnyF(unit, 16);
+        break;
+    case 39:
+        r = AnyF(unit, 17);
+        break;
+    case 28:
+        break;
+    case 29:
+        r = AnyF(unit, 19);
+        break;
+    case 30:
+        r = AnyF(unit, 20);
+        break;
+    case 31:
+        r = AnyF(unit, 21);
+        break;
+    case 32:
+        r = AnyF(unit, 22);
+        break;
+    case 33:
+        r = AnyF(unit, 23);
+        break;
+    case 34:
+        r = AnyF(unit, 24);
+        break;
+    case 35:
+        r = AnyF(unit, 25);
+        break;
+    case 36:
+        r = AnyF(unit, 26);
+        break;
+    case 37:
+        r = AnyF(unit, 27);
+        break;
+    case 38:
+        r = AnyF(unit, 28);
+        break;
+    case 49:
+        r = AnyF(unit, 30);
+        break;
+    case 51:
+        r = AnyF(unit, 31);
+        break;
+    case 53:
+        r = AnyF(unit, 32);
+        break;
+    case 56:
+        r = AnyF(unit, 33);
+        break;
+    case 50:
+        r = AnyF(unit, 34);
+        break;
+    case 16:
+        r = AnyF(unit, 5);
+        break;
+    case 17:
+        r = AnyF(unit, 6);
+        break;
+    case 18:
+        r = AnyF(unit, 7);
+        break;
+    case 19:
+        r = AnyF(unit, 8);
+        break;
+    case 22:
+        r = AnyF(unit, 11);
+        break;
+    }
+    return r;
+}
+
+inline BattleUnit *At(BattleUnit **u, int i)
+{
+    if (i < 0 || i >= 4)
+        return 0;
+    return u[i];
+}
+
+void BattleUnit_TickAilment(BattleUnit *unit, bool side)
+{
+    if (unit->ailmentFlags) {
+        bool act = EffectType_TicksInPhase(unit->ailmentKind, side);
+        int ended = 0;
+        if (act) {
+            int loss = 0;
+            int mp = 0;
+            if (unit->HasAilment(1)) {
+                loss = (int)((float)(Chara_GetMaxHp(unit->actor) * unit->ailmentValue) / 100.0f);
+                if (Chara_GetHp(unit->actor) - loss <= 0)
+                    loss = Chara_GetHp(unit->actor) - 1;
+                mp = loss;
+            } else if (unit->HasAilment(2)) {
+                loss = (int)((float)(unit->turnDamage * unit->ailmentValue) / 100.0f);
+                if (Chara_GetHp(unit->actor) - loss <= 0)
+                    loss = Chara_GetHp(unit->actor) - 1;
+            } else if (unit->HasAilment(4) || unit->HasAilment(0x20)) {
+                loss = -1;
+                Battle *battle = Battle_Get();
+                if (battle) {
+                    BattleUnit *source = At(battle->units, unit->ailmentSource);
+                    loss = Chara_GetMagic(source->actor);
+                }
+                int v = loss == -1 ? unit->ailmentValue : (int)((float)(loss * unit->ailmentValue) * 0.0625f);
+                loss = v;
+                if (unit->HasAilment(4) && unit->ailmentStacks > 0)
+                    loss = v * unit->ailmentStacks;
+                if (Chara_GetHp(unit->actor) - loss <= 0)
+                    loss = Chara_GetHp(unit->actor) - 1;
+            }
+            if (unit->ailmentKind != 3) {
+                if (--unit->ailmentTurns < 0)
+                    ended = true;
+            }
+            if (loss > 0) {
+                BattleUnit_ApplyHpMpLoss(unit, loss, 0);
+                int show = 1;
+                if (side && unit->side != 0 && unit->side != 2)
+                    show = 0;
+                if (show) {
+                    unit->foe->hasTickResult = true;
+                    unit->foe->tickDamage += loss;
+                }
+            }
+            if (mp > 0) {
+                Chara_AddHp(unit->foe->actor, mp);
+                int show = 1;
+                if (side && unit->foe->GetSide() && unit->foe->GetSide() != 2)
+                    show = 0;
+                if (show) {
+                    unit->foe->hasTickResult = true;
+                    unit->foe->tickMpLoss += mp;
+                }
+            }
+            if (Chara_GetHp(unit->actor) <= 0)
+                Chara_SetHp(unit->actor, 1);
+        }
+        if (ended)
+            BattleUnit_ClearAilment(unit);
+    }
 }

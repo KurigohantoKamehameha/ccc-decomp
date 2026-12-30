@@ -15,6 +15,7 @@
 #include "game/layout.h"
 #include "game/layout_funcs.h"
 #include "game/layout_globals.h"
+#include "game/layout_parts.h"
 #include "game/layout_res_funcs.h"
 #include "game/level_funcs.h"
 #include "game/mem_funcs.h"
@@ -107,6 +108,12 @@ extern const char *g_StatusMenuSharNo0102Part;
 extern const char *g_StatusMenuSharNo0005Part;
 extern const char *g_StatusMenuProfileSharNo0004Part;
 extern const char *g_StatusMenuProfileStBg01Part2;
+extern const char *g_StatusMenuPositionSurfacesShar32x3200Part;
+extern const char *g_StatusMenuPositionSurfacesStBg01Part;
+extern const char *g_StatusMenuPositionSurfacesShar32x3201Part;
+extern const char *g_StatusMenuPositionSurfacesShar32x3202Part;
+extern const char *g_StatusMenuExtraProfileShar32x3200Part;
+extern const char *g_StatusMenuExtraProfileShar32x3202Part;
 extern ScreenStateFunc StatusMenu_NoState_method;
 extern const ScreenStateFunc StatusMenu_UpdateOpen_method, StatusMenu_UpdateMain_method, StatusMenu_UpdateClose_method,
     StatusMenu_LoadPack_method, StatusMenu_LoadAssets_method, StatusMenu_Unload_method, StatusMenu_ReleasePack_method,
@@ -1488,4 +1495,156 @@ void StatusMenu_SetParam(void *oArg, const void *vArg)
         signed char x = v->started;
         c->started = x;
     }
+}
+
+struct __attribute__((aligned(16))) PositionSurfacesView : Pos2W {
+    PositionSurfacesView()
+    {
+        x = 0.0f;
+        y = 0.0f;
+    }
+};
+
+inline void PositionSurfacesAlpha(Surface *surf, int c)
+{
+    int k = surf->color;
+    surf->color = (((c >> 24) & 0xFF) << 24) | (((k >> 16) & 0xFF) << 16) | (((k >> 8) & 0xFF) << 8) | (k & 0xFF);
+    surf->flags |= g_SurfaceHidden;
+}
+
+inline void Alpha3(Surface *surf, int c)
+{
+    surf->flags |= g_SurfaceHidden;
+    surf->color = (((c >> 24) & 0xFF) << 24) | (((surf->color >> 16) & 0xFF) << 16) |
+                  (((surf->color >> 8) & 0xFF) << 8) | (surf->color & 0xFF);
+}
+
+void StatusMenu_PositionSurfaces(StatusMenu *statusMenu)
+{
+    Layout *layout = (Layout *)&statusMenu->layout;
+    PositionSurfacesView a;
+    Layout_GetPartPos(
+        layout, Layout_FindPart((Layout *)layout, g_StatusMenuPositionSurfacesShar32x3200Part), (Vec2 *)&a);
+    LayoutColor c = Layout_GetPartColorNamed(layout, g_StatusMenuPositionSurfacesShar32x3200Part);
+    for (int i = 0; i < 10; i++)
+        PositionSurfacesAlpha(&statusMenu->extra.rows[i], c.word);
+    Alpha3(&statusMenu->extra.icon, c.word);
+    Alpha3(&statusMenu->extra.surface370, c.word);
+    Pos2W p;
+    p.x = a.x + 36.0f + g_LayoutTextOffsetY;
+    p.y = a.y + 129.0f;
+    PositionSurfacesView q;
+    Layout_GetPartPos(layout, Layout_FindPart((Layout *)layout, g_StatusMenuPositionSurfacesStBg01Part), (Vec2 *)&q);
+    bool last = statusMenu->row == 5;
+    PositionSurfacesView r;
+    Layout_GetPartPos(layout, Layout_FindPart((Layout *)layout, g_StatusMenuPositionSurfacesSharCsr00Part), (Vec2 *)&r);
+    if (!last) {
+        Pos2W off;
+        float x = statusMenu->column, y = statusMenu->row;
+        off.x = x * 217.0f;
+        off.y = y * 21.0f;
+        (Pos2W &)r = Add(r, off);
+        Layout_ShowPartNamed(layout, g_StatusMenuPositionSurfacesShar32x3201Part, 1);
+        Layout_ShowPartNamed(layout, g_StatusMenuPositionSurfacesShar32x3202Part, 0);
+    } else {
+        r.y = p.y;
+        Layout_ShowPartNamed(layout, g_StatusMenuPositionSurfacesShar32x3201Part, 0);
+        Layout_ShowPartNamed(layout, g_StatusMenuPositionSurfacesShar32x3202Part, 1);
+    }
+    Layout_SetAllPartOffsets(&statusMenu->indicator, (const Vec2 *)&r);
+    MenuIndicator_Update(&statusMenu->indicator);
+    SetAllPartAlpha(&statusMenu->indicator, c);
+}
+
+inline void Tint2(StatusMenu *statusMenu, LayoutColor c)
+{
+    for (int i = 0; i < statusMenu->indicator.partCount; i++)
+        Layout_SetPartAlpha((Layout *)&statusMenu->indicator, i, c);
+}
+
+inline void Show(Surface *surf)
+{
+    surf->flags &= ~g_SurfaceHidden;
+}
+
+inline void Place(Surface *surf, Pos2W *position)
+{
+    surf->flags |= g_SurfaceHidden;
+    *(Pos2W *)&surf->pos = *position;
+    position->y += 21.0f;
+}
+
+void StatusMenu_DrawExtraProfile(StatusMenu *statusMenu)
+{
+    Pos2W p(0.0f, 0.0f);
+    Layout *layout = (Layout *)&statusMenu->layout;
+    Layout_GetPartPos(layout, Layout_FindPart(layout, g_StatusMenuExtraProfileShar32x3200Part), (Vec2 *)&p);
+    LayoutColor c = Layout_GetPartColorNamed(layout, g_StatusMenuExtraProfileShar32x3200Part);
+    LayoutColor white;
+    white.word = -1;
+    white.rgba[3] = c.rgba[3];
+    LayoutColor sel;
+    sel.rgba[0] = 13;
+    sel.rgba[1] = 48;
+    sel.rgba[2] = 72;
+    sel.rgba[3] = c.rgba[3];
+    Pos2W a(p.x + 37.0f, p.y + 2.0f);
+    Pos2W t1(p.x + 56.0f, p.y + 4.0f + g_LayoutTextOffsetY);
+    Pos2W b(p.x + 254.0f, p.y + 2.0f);
+    Pos2W t2(p.x + 274.0f, p.y + 3.0f + g_LayoutTextOffsetY);
+    for (int i = 0; i < 10; i++) {
+        if ((i & 1) == 0)
+            Place(&statusMenu->extra.rows[i], &a);
+        else
+            Place(&statusMenu->extra.rows[i], &b);
+    }
+    unsigned int cur = statusMenu->column + statusMenu->row * 2;
+    int skill = -1;
+    int row = 0;
+    int count = ServantSkill_Count(0, 1);
+    for (int i = 0; i < count; i++) {
+        int id = ServantSkill_GetNth(i, 0);
+        const char *name = ChaData_Text0(id);
+        if (name) {
+            if (SkillData_Get04(id) == 3) {
+                skill = id;
+            } else {
+                Surface_SetResource((Surface *)&statusMenu->extra.rows[i], Skill_GetIcon(id));
+                int k = white.word;
+                if (i == cur)
+                    k = sel.word;
+                Show(&statusMenu->extra.rows[i]);
+                statusMenu->extra.rows[i].Draw();
+                if ((row & 1) == 0) {
+                    Layout_DrawText(layout, (const Vec2 *)&t1, (const Vec2 *)&g_LayoutTextScale, name, k, 16, 3);
+                    t1.y += 21.0f;
+                } else {
+                    Layout_DrawText(layout, (const Vec2 *)&t2, (const Vec2 *)&g_LayoutTextScale, name, k, 16, 3);
+                    t2.y += 21.0f;
+                }
+                row++;
+            }
+        }
+    }
+    if (skill >= 0) {
+        Pos2W q(0.0f, 0.0f);
+        Layout_GetPartPos(layout, Layout_FindPart(layout, g_StatusMenuExtraProfileShar32x3202Part), (Vec2 *)&q);
+        Pos2W t(q.x + 46.0f, q.y + 15.0f);
+        Pos2W u(q.x + 25.0f, q.y + 7.0f);
+        const char *text = ChaData_Text1(skill);
+        if (Text_HasRuby((char *)text) == 1)
+            t.y += 4.0f;
+        int on = statusMenu->row == 5;
+        int k = white.word;
+        if (on)
+            k = sel.word;
+        Layout_DrawFormattedText(layout, (const Vec2 *)&t, (const Vec2 *)&g_LayoutTextScale, text, 0x50, k, 16, 3);
+        int res = Skill_GetIcon(skill);
+        Surface_SetResource((Surface *)&statusMenu->extra.icon, res);
+        statusMenu->extra.icon.flags &= ~g_SurfaceHidden;
+        statusMenu->extra.icon.pos = u;
+    }
+    LayoutColor g = Layout_GetPartColorNamed(layout, g_StatusMenuPositionSurfacesSharCsr00Part);
+    Tint2(statusMenu, g);
+    MenuIndicator_Draw((Layout *)&statusMenu->indicator);
 }

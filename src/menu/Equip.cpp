@@ -193,6 +193,23 @@ int Equip_ListOwned(EquipEntry *out, int max, int skip)
     return n;
 }
 
+extern "C" unsigned int Equip_GetOwnedCount(EquipParam *equip)
+{
+    if (!equip)
+        return 0;
+    bool found = false;
+    int count = 0;
+    int n = Equip_CountOwned();
+    for (int i = 0; i < n; i++) {
+        EquipParam *owned = (EquipParam *)Equip_GetOwnedAt(i, &count);
+        if (owned && owned->category == equip->category && owned->id == equip->id) {
+            found = true;
+            break;
+        }
+    }
+    return found ? count : 0;
+}
+
 int Equip_TrySetSlot0(EquipParam *equip)
 {
     int r0 = Equip_IsNotEquipped((EquipEntry *)equip);
@@ -254,6 +271,16 @@ int Equip_GetSlot1(void)
 {
     int result = (int)Equip_Find(g_Save.equip1Category, g_Save.equip1Id);
     return result;
+}
+
+extern "C" unsigned char Equip_IsSame(EquipParam *equip, int *other)
+{
+    if (!equip || !other)
+        return 0;
+    unsigned int same = 0;
+    if (equip->category == other[0] && equip->id == other[1])
+        same = 1;
+    return same;
 }
 
 int Equip_IsNotEquipped(EquipEntry *equipEntry)

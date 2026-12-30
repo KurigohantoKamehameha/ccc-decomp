@@ -1,3 +1,4 @@
+#include "game/mob.h"
 #include "game/vfpu_funcs.h"
 #include "game/name_entry.h"
 #include "game/char_table_funcs.h"
@@ -90,6 +91,108 @@ void NameEntry_Close(void)
 int NameEntry_IsDone(void)
 {
     return (int)g_NameEntry;
+}
+
+extern "C" {
+
+extern const char s_select_base_add[1];
+extern const ScreenStateFunc NameEntry_UpdateName_method;
+extern const ScreenStateFunc NameEntry_UpdateNick_method;
+
+void NameEntry_Update(NameEntry *entry)
+{
+    NameEntry_CallState(((char *)&entry->state), entry);
+    NameEntry_UpdateListScroll((NameEntry *)entry);
+    NameEntry_UpdateTextColors(entry);
+    bool show = 0;
+    if (NameEntry_IsState(&entry->state, NameEntry_UpdateName_method) ||
+        NameEntry_IsState(&entry->state, NameEntry_UpdateNick_method)) {
+        NameEntry_SetDefaultNames((NameScreen *)entry);
+        if (entry->layout.motion != 14)
+            show = 1;
+    }
+    Layout_ShowPartNamed((Layout *)((char *)&entry->layout), s_select_base_add, show);
+    Layout_Update((Layout *)((char *)&entry->layout));
+    PopupDialog_Update((SvtSelect *)&entry->dialog);
+    ScrollBar_Update((ScrollBar *)&entry->scrollBar);
+    NameEntryParams *params = &entry->params;
+    if (params->finished)
+        NameEntry_Close();
+}
+}
+
+extern "C" {
+extern const ScreenStateFunc NameEntry_UpdateName_method, NameEntry_UpdateNick_method, NameEntry_UpdateMessage_method;
+extern const char s_tab_add[1], s_select_add00[1], s_select_add01[1], s_tab_font00[1];
+
+inline void Tint(NameEntry *entry, const char *part)
+{
+    LayoutColor c = Layout_GetPartColorNamed(&entry->layout, part);
+    c.rgba[0] = 0xD;
+    c.rgba[1] = 0x30;
+    c.rgba[2] = 0x48;
+    Layout_SetPartColorNamed(&entry->layout, part, c);
+}
+
+void NameEntry_Draw(NameEntry *entry)
+{
+    if (NameEntry_IsState(&entry->state, NameEntry_UpdateName_method) ||
+        NameEntry_IsState(&entry->state, NameEntry_UpdateNick_method) ||
+        NameEntry_IsState(&entry->state, NameEntry_UpdateMessage_method))
+        NameEntry_DrawTable(entry, entry->tableOpen, (&entry->cursorOffset));
+    LayoutColor un;
+    un.word = 0;
+    LayoutColor base = Layout_GetPartColorNamed(&entry->layout, s_tab_add);
+    if (entry->column == 0) {
+        LayoutColor a;
+        a.word = -1;
+        a.rgba[3] = base.rgba[3];
+        Layout_SetPartColorNamed(&entry->layout, s_select_add00, a);
+        LayoutColor b;
+        b.word = 0;
+        Layout_SetPartColorNamed(&entry->layout, s_select_add01, b);
+    } else {
+        LayoutColor b;
+        b.word = 0;
+        Layout_SetPartColorNamed(&entry->layout, s_select_add00, b);
+        LayoutColor a;
+        a.word = -1;
+        a.rgba[3] = base.rgba[3];
+        Layout_SetPartColorNamed(&entry->layout, s_select_add01, a);
+    }
+    const char *p1 = 0;
+    if (entry->column == 0)
+        p1 = NameEntry_GetTabPart(entry, entry->tab);
+    if (p1)
+        Tint(entry, p1);
+    const char *part = NameEntry_GetTabPart(entry, entry->prevTab);
+    if (part)
+        Tint(entry, part);
+    Layout_Draw(&entry->layout);
+    PopupDialog_Draw(&entry->dialog);
+    int cw = Layout_GetPartColorNamed(&entry->layout, s_tab_font00).word;
+    ScrollBar_SetAlphaFromColor(&entry->scrollBar, cw);
+    ScrollBar_Draw(&entry->scrollBar);
+    NameEntry_DrawGender(entry);
+    NameEntry_DrawName(entry);
+    NameEntry_DrawNick(entry);
+}
+
+extern "C" char s_interface_nameentry_msg_bin[1];
+extern "C" char s_interface_nameentry_kanji_bin[1];
+extern "C" char s_interface_nameentry_ne_all_dat[1];
+extern "C" char s_interface_nameentry_0000_mob[1];
+extern "C" char s_interface_nameentry_0000_txb[1];
+
+void NameEntry_LoadAssets(NameEntry *entry)
+{
+    NameEntryRes_Clear(&entry->files);
+    entry->files = StringList_Load((char *)&s_interface_nameentry_msg_bin);
+    if (FileRef_Load((int)&s_interface_nameentry_kanji_bin, (FileRef *)&entry->kanji, (int)&entry->kanji.size) &&
+        LayoutRes_Load((const char *)&s_interface_nameentry_ne_all_dat, 0x401, (int)1) &&
+        ResTable_Add((const char *)&s_interface_nameentry_0000_mob, 0x401))
+        TexBank_Load((char *)&s_interface_nameentry_0000_txb, 0x12D, 0);
+}
 }
 
 void NameEntry_Unload(NameEntry *entry)
@@ -210,6 +313,75 @@ void NameEntry_UpdateMessage(void *screen)
         NameEntry_RestoreState((char *)&((NameEntry *)screen)->state);
         break;
     }
+}
+
+extern "C" {
+
+inline bool Off(Pad *self)
+{
+    return self->btn[1].pressed == 0;
+}
+
+int NameEntry_UpdateButtons(NameEntry *entry, int locked, int se)
+{
+    if (MenuInput_IsCrossPressed(1)) {
+        if (entry->column != 0 || entry->tab != 3) {
+            entry->column = 0;
+            entry->tab = 3;
+        } else
+            return -1;
+    }
+    if (Off((Pad *)&g_Pad) == 1) {
+        entry->column = 0;
+        entry->tab = 4;
+        Se_Play(se);
+    }
+    entry->error = 0;
+    if (MenuInput_IsCirclePressed(-1) && entry->column == 0) {
+        if (entry->tab == 4) {
+            if (!locked) {
+                int err = -1;
+                int a = NameEntry_HasFamilyName(entry);
+                int b = NameEntry_HasGivenName(entry);
+                if (!(a | b))
+                    err = -5;
+                else {
+                    if (!a)
+                        err = -3;
+                    if (!b)
+                        err = -4;
+                }
+                if (err != -1) {
+                    entry->error = err;
+                    Se_Play(SE_REFUSED);
+                } else
+                    Se_Play(se);
+            } else {
+                if (!NameEntry_HasNick(entry)) {
+                    entry->error = -6;
+                    Se_Play(SE_REFUSED);
+                } else
+                    Se_Play(se);
+            }
+            return 1;
+        } else if (entry->tab == 3) {
+            Se_Play(SE_CANCEL);
+            return -1;
+        }
+    }
+    if (!locked) {
+        if (entry->column)
+            Layout_PlayMotion(&entry->layout, 7, 0, 0);
+        else
+            Layout_PlayMotion(&entry->layout, 8, 0, 0);
+    } else {
+        if (entry->column)
+            Layout_PlayMotion(&entry->layout, 9, 0, 0);
+        else
+            Layout_PlayMotion(&entry->layout, 10, 0, 0);
+    }
+    return 0;
+}
 }
 
 bool NameEntry_HasFamilyName(NameEntry *entry)
@@ -947,6 +1119,86 @@ NameEntryView *NameEntry_Init(NameEntryView *nameEntry)
     return nameEntry;
 }
 
+extern "C" {
+
+extern const ScreenStateFunc NameEntry_UpdateName_method;
+
+void NameEntry_UpdateGender(NameEntry *nameEntry)
+{
+    switch (nameEntry->state.phase) {
+    case 0:
+        NameEntry_SetPhase(&nameEntry->state, 1);
+        break;
+    case 1:
+        if (MenuInput_IsCirclePressed(3)) {
+            NameEntry_SetPhase(&nameEntry->state, 3);
+            NameRequest r = (*(NameRequest *)&nameEntry->params);
+            if (r.index == 0)
+                Layout_PlayMotion(&nameEntry->layout, 1, 1, 0);
+            else
+                Layout_PlayMotion(&nameEntry->layout, 4, 1, 0);
+        } else if (MenuInput_IsLPressed(0) || MenuInput_IsLeftPressed(0)) {
+            NameRequest r = (*(NameRequest *)&nameEntry->params);
+            if (r.index == 1) {
+                r.index = 0;
+                Layout_PlayMotion(&nameEntry->layout, 3, 1, 0);
+                NameEntry_SetParam(&nameEntry->state, &r);
+                NameEntry_SetPhase(&nameEntry->state, 2);
+                Se_Play(SE_CURSOR);
+            }
+        } else if (MenuInput_IsRPressed(0) || MenuInput_IsRightPressed(0)) {
+            NameRequest r = (*(NameRequest *)&nameEntry->params);
+            if (r.index == 0) {
+                r.index = 1;
+                Layout_PlayMotion(&nameEntry->layout, 2, 1, 0);
+                NameEntry_SetParam(&nameEntry->state, &r);
+                NameEntry_SetPhase(&nameEntry->state, 2);
+                Se_Play(SE_CURSOR);
+            }
+        }
+        break;
+    case 2: {
+        NameRequest r;
+        int i;
+        r.index = nameEntry->params.index;
+        for (i = 0; i < 12; ++i)
+            r.last[i] = nameEntry->params.givenName[i];
+        for (i = 0; i < 12; ++i)
+            r.first[i] = nameEntry->params.familyName[i];
+        for (i = 0; i < 12; ++i)
+            r.nick[i] = nameEntry->params.nickName[i];
+        r.x = nameEntry->params.started;
+        r.y = nameEntry->params.finished;
+        NameRequest *pr = &r;
+        int moved = 0;
+        if (MenuInput_IsLPressed(0) || MenuInput_IsLeftPressed(0)) {
+            if (r.index == 1) {
+                Layout_ReverseMotion(&nameEntry->layout);
+                r.index = 0;
+                moved = 1;
+                Se_Play(SE_CURSOR);
+            }
+        } else if (MenuInput_IsRPressed(0) || MenuInput_IsRightPressed(0)) {
+            if (r.index == 0) {
+                Layout_ReverseMotion(&nameEntry->layout);
+                moved = 1;
+                r.index = moved;
+                Se_Play(SE_CURSOR);
+            }
+        }
+        if (!moved && Layout_IsMotionStop(&nameEntry->layout) == 1)
+            NameEntry_SetPhase(&nameEntry->state, 1);
+        NameEntry_SetParam(&nameEntry->state, &r);
+        break;
+    }
+    case 3:
+        if (Layout_IsMotionStop(&nameEntry->layout) == 1)
+            NameEntry_SetState(&nameEntry->state, NameEntry_UpdateName_method, 0);
+        break;
+    }
+}
+}
+
 inline bool Hit(int i)
 {
     return g_Pad.btn[i].pressed == PAD_PRESSED;
@@ -1297,6 +1549,89 @@ void NameEntry_UpdateFinish(void *sArg)
     }
 }
 
+extern "C" {
+struct CursorPair {
+    int x, y;
+};
+
+extern const char s_tab_add[1];
+extern const ScreenStateFunc NameEntry_UpdateMessage_method;
+extern int g_NameEntryCursorReady;
+extern Vec2 g_NameEntryCursorStep;
+
+inline void SetupBar(NameEntry *entry, float x, float y, float z)
+{
+    ScrollBar_Setup((ScrollBar *)((char *)&entry->scrollBar), x, y, z, 0xFFB2E463, 0xFF323800);
+}
+
+bool NameEntry_UpdateCursor(NameEntry *entry)
+{
+    if (!NameEntry_IsState((ScreenState *)((char *)&entry->state), NameEntry_UpdateMessage_method)) {
+        if (MenuInput_IsCirclePressed(-1)) {
+            if (entry->column == 0) {
+                int y = entry->tab;
+                if (y >= 0 && y < 3) {
+                    entry->tableMode = y;
+                    Vec2WA v;
+                    v.x = 0.0f;
+                    v.y = y * 21.0f;
+                    Layout_SetPartOffsetNamed(&entry->layout, s_tab_add, (const Vec2 *)&v);
+                    (*(CursorPair *)&entry->prevColumn) = (*(CursorPair *)&entry->column);
+                    Se_Play(SE_CONFIRM);
+                    SetupBar(entry, 101.0f, 0.0f, 0.0f);
+                    return true;
+                }
+            }
+        } else if (MenuInput_IsTrianglePressed(0)) {
+            if (entry->tableMode == 3) {
+                entry->tableMode = 0;
+                (*(CursorPair *)&entry->column) = (*(CursorPair *)&entry->savedColumn);
+                SetupBar(entry, 101.0f, 0.0f, 0.0f);
+                Se_Play(6);
+                return true;
+            } else if (entry->tableMode == 0) {
+                void *t = (void *)(entry->kanjiKey = (int)(NameEntry_GetTableChar((NameEntry *)entry, 0)));
+                if (t) {
+                    CursorPair at;
+                    at.x = 0;
+                    at.y = 0;
+                    if (NameEntry_FindKanjiRow((NameEntry *)entry, (const char *)t, (unsigned int *)&at) == 1) {
+                        if (!g_NameEntryCursorReady) {
+                            g_NameEntryCursorReady = 1;
+                            g_NameEntryCursorStep.x = 19.0f;
+                            g_NameEntryCursorStep.y = 19.0f;
+                        }
+                        entry->kanjiScroll = 0;
+                        entry->tableMode = 3;
+                        int n = CharTable_GetRowLength(entry->kanjiTable, at.x);
+                        int rows = n / 20 + (n % 20 > 0);
+                        if (rows >= 6)
+                            SetupBar(entry, 101.0f, rows * 17.6f, rows);
+                        else
+                            SetupBar(entry, 101.0f, 0.0f, 0.0f);
+                        (*(CursorPair *)&entry->savedColumn) = (*(CursorPair *)&entry->column);
+                        entry->column = 1;
+                        entry->tab = 0;
+                        Se_Play(6);
+                        return true;
+                    }
+                }
+                Se_Play(SE_REFUSED);
+            }
+        } else if (MenuInput_IsCrossPressed(0)) {
+            if (entry->tableMode == 3) {
+                entry->tableMode = 0;
+                (*(CursorPair *)&entry->column) = (*(CursorPair *)&entry->savedColumn);
+                SetupBar(entry, 101.0f, 0.0f, 0.0f);
+                Se_Play(SE_CANCEL);
+                return true;
+            }
+        }
+    }
+    return false;
+}
+}
+
 inline Pos2W Add(const Pos2W &a, const Pos2W &b)
 {
     Pos2W t = Vfpu_Vec2Add(&a, &b);
@@ -1527,6 +1862,23 @@ void NameEntry_RestoreState(void *sArg)
 void NameEntry_SetPhase(ScreenState *screenState, int x)
 {
     screenState->phase = x;
+}
+
+inline bool Same(const NameRequest *nameRequest, const NameRequest *b)
+{
+    return nameRequest == b;
+}
+
+inline bool Diff(const NameRequest *nameRequest, const NameRequest *other)
+{
+    return !Same(nameRequest, other);
+}
+
+void NameEntry_SetParam(ScreenState *state, NameRequest *v)
+{
+    NameRequest *c = (NameRequest *)(state + 1);
+    if (Diff(v, c))
+        *c = *v;
 }
 
 bool NameEntry_StateRefEquals(const ScreenState *state, const ScreenStateFunc *method)

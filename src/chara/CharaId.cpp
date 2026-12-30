@@ -49,7 +49,6 @@ int CharaId_IsServantModel(int p0)
     return 1;
 }
 
-extern "C" {
 int CharaId_IsSilentServant(int p0)
 {
     if ((p0 < 47) != 0) {
@@ -59,7 +58,6 @@ int CharaId_IsSilentServant(int p0)
         return 0;
     }
     return 1;
-}
 }
 
 int CharaId_IsEnemy(int p0)
@@ -342,6 +340,23 @@ int CharaId_GetClassName(int arg0)
         return 0;
     }
     return g_ServantClassNames.names[result];
+}
+
+inline bool HasServantCam(int id)
+{
+    if (id == 0x11 || id == 0x12 || id == 0x13 || id == 0x14 || id == 0x26)
+        return true;
+    return false;
+}
+
+extern "C" int CharaId_HasAdvanceCam(int id)
+{
+    return HasServantCam(id);
+}
+
+extern "C" int CharaId_HasReturnCam(int id)
+{
+    return HasServantCam(id);
 }
 
 int CharaId_GetResourceIndex(int id)

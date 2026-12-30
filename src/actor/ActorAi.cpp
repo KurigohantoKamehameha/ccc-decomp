@@ -1,3 +1,7 @@
+#include "game/mem_globals.h"
+#include "game/design_data_funcs.h"
+#include "game/heap3_funcs.h"
+#include "game/array_funcs.h"
 #include "game/var_funcs.h"
 #include "game/actor.h"
 #include "game/actor_actions.h"
@@ -1535,6 +1539,55 @@ void Actor_ResetAi(Actor *actor)
     Rng rng;
     actor->aiRandomTimer = rng.Next() % 900 + 900;
     Actor_InitAiScript(actor);
+}
+
+extern "C" {
+}
+
+inline Script *NewSubScripts(Actor *actor)
+{
+    Script *subs = 0;
+    int count = actor->script2.subCount;
+    int block = (int)Heap3_NewArrayTagged(count * sizeof(Script) + g_ArrayHeaderSize, 1);
+    if (block) {
+        int header = g_ArrayHeaderSize;
+        subs = (Script *)func_0898854C((void *)(block + header), count, sizeof(Script), Script_Init, 0);
+    }
+    return subs;
+}
+
+void Actor_InitAiScript(Actor *actor)
+{
+    bool found = false;
+    int marker = actor->scriptMarker, none = -1;
+    Script *script = &actor->script2;
+    if (marker != none && BgField_GetDesign() &&
+        DesignData_FindScriptMarker((DesignData *)BgField_GetDesign(), actor->scriptMarker)) {
+        *script = *Field_GetScript();
+        int *base = 0;
+        base = (int *)actor->script2.base;
+        actor->aiStates = (int)((char *)base + base[actor->scriptMarker + 2]);
+        found = true;
+    }
+    if (!found) {
+        *script = actor->script;
+        actor->aiStates = (int)(actor->script2.base + *(int *)actor->aiStates);
+    }
+    actor->script2.exitCode = 0;
+    actor->script2.owner = script;
+    actor->script2.subCount = 1;
+    if (actor->async)
+        actor->script2.subs = NewSubScripts(actor);
+    else
+        actor->script2.subs = (Script *)__vec_new(0, actor->script2.subCount, sizeof(Script), Script_Init);
+    for (int i = 0; i < actor->script2.subCount; i++) {
+        actor->script2.subs[i].owner = script;
+        actor->script2.subs[i].base = actor->script2.base;
+    }
+    actor->script2.flags |= 0x40;
+    actor->script2.flags |= 0x20;
+    actor->script2.flags |= 2;
+    Actor_SetAiState(actor, 0);
 }
 
 void Actor_UpdateAiStub(Actor *actor)

@@ -1325,3 +1325,11 @@ void BattleGlobals_Dtor(void *p, int flag)
     if (p && (flag & 1))
         Mem_Free(p);
 }
+
+void Battle_DrawPhase2(Battle *battle)
+{
+    if (g_BattlePhase2Arg == 0) {
+        return;
+    }
+    Battle_DrawPhase4(battle);
+}

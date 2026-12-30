@@ -1,3 +1,4 @@
+#include "game/task_globals.h"
 #define Menu DeadEnd
 #include "game/panel_surface.h"
 #include "game/dead_end.h"
@@ -89,6 +90,26 @@ void DeadEnd_Draw(DeadEnd *end)
         return;
     }
     Surface_Draw(&end->image);
+}
+
+extern "C" StateOf<DeadEndParams> *DeadEndState_Ctor(StateOf<DeadEndParams> *s);
+extern "C" const ScreenStateFunc DeadEnd_LoadPack_method;
+
+extern "C" DeadEnd *DeadEnd_Ctor(DeadEnd *deadEnd, unsigned int frames, unsigned int kind)
+{
+    Task_Ctor((Task *)deadEnd, 0);
+    deadEnd->vtable = &DeadEnd_vtable;
+    Surface_Ctor((Surface *)((char *)deadEnd + 0x50));
+    DeadEndState_Ctor((StateOf<DeadEndParams> *)&deadEnd->state);
+    deadEnd->alpha = 0;
+    deadEnd->fadeFrames = frames;
+    deadEnd->kind = kind;
+    Task_AddChild(g_RootTask, (Task *)deadEnd);
+    Task_SetPriority((Task *)deadEnd, 7);
+    DeadEnd_SetState(&deadEnd->state, DeadEnd_LoadPack_method, false);
+    if (deadEnd->fadeFrames <= 0)
+        deadEnd->fadeFrames = 1;
+    return deadEnd;
 }
 
 void DeadEnd_Dtor(DeadEnd *end, int f)

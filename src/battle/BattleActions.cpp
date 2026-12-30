@@ -1,11 +1,12 @@
-#include "game/chara_id_funcs.h"
-#include "game/battle_fade.h"
 #include "game/action_funcs.h"
+#include "game/actor.h"
+#include "game/atrac.h"
 #include "game/battle.h"
 #include "game/battle_action_funcs.h"
 #include "game/battle_camera.h"
 #include "game/battle_cmd_funcs.h"
 #include "game/battle_effect_funcs.h"
+#include "game/battle_fade.h"
 #include "game/battle_fade_globals.h"
 #include "game/battle_funcs.h"
 #include "game/battle_globals.h"
@@ -18,16 +19,20 @@
 #include "game/camera_globals.h"
 #include "game/cha_data_funcs.h"
 #include "game/chara_funcs.h"
+#include "game/chara_id_funcs.h"
 #include "game/chara_ids.h"
 #include "game/effect_system_funcs.h"
 #include "game/flag_funcs.h"
 #include "game/game_camera_funcs.h"
+#include "game/hit_effect_params.h"
 #include "game/hud_help_funcs.h"
 #include "game/layout.h"
 #include "game/layout_funcs.h"
 #include "game/layout_globals.h"
 #include "game/libc_funcs.h"
 #include "game/list_funcs.h"
+#include "game/look_at_funcs.h"
+#include "game/new_skill_params.h"
 #include "game/player_globals.h"
 #include "game/rng.h"
 #include "game/skill_data_funcs.h"
@@ -45,7 +50,7 @@
 using namespace vec_ops;
 
 extern "C" {
-extern const char s_skl_name_pc_2[1], s_skl_name_enm_2[1];
+extern const char s_skl_name_pc_2[1], s_skl_name_enm_2[1], s_skl_name_pc[1], s_skl_name_enm[1];
 }
 
 unsigned int Battle_GetActionTime(unsigned int param_1, unsigned int *param_2)
@@ -370,6 +375,34 @@ int Battle_IsHouguFieldOver(Battle *battle)
     return over;
 }
 
+struct BattleReference {
+    Battle *pointer;
+
+    BattleReference(Battle *value) : pointer(value) {}
+};
+
+void Battle_StartHouguFieldEnd(Battle *battle)
+{
+    battle->timeFlags |= 1;
+    battle->freezeFrames = 10;
+    g_BattleFadeEffect->time = 0;
+    g_BattleFadeEffect->length = 5;
+    g_BattleFadeEffect->from = 0xFFFFFF;
+    g_BattleFadeEffect->to = -1;
+    g_BattleFadeEffect->blend = -1;
+
+    Sound *sound = g_Sound;
+    Atrac *stream = &(*(Atrac *)&sound->channels);
+    if (stream->voiceId != battle->track) {
+        BattleReference saved(battle);
+        int fadeTicks = 15;
+        Sound_StopVoice(sound, 0, 15);
+        Battle *current = saved.pointer;
+        current->trackPending = 1;
+        current->trackFade = fadeTicks;
+    }
+}
+
 inline BattleUnit **SideUnits(Battle *battle)
 {
     return battle->units;
@@ -403,6 +436,89 @@ int Battle_HasRevive(Battle *battle)
     if (battle->revived[0] || battle->revived[1])
         revive = 1;
     return revive & 0xFF;
+}
+
+void Battle_StartRevive(Battle *battle)
+{
+    BattleUnit **units = battle->units;
+    if (battle->revived[0] && battle->revived[1]) {
+        for (int i = 0; i < 2; i++) {
+            BattleUnit *unit = At(units, i);
+            int dmg = (int)((float)(Chara_GetMaxHp(unit->actor) * battle->reviveHpPercent[i]) / 100.0f);
+            BattleHud_ShowRecovery(g_Battle->hud, unit->side, dmg, -1, 12, 0, 0, 0);
+            Chara_SetHp(unit->actor, dmg);
+            HitEffectParams hit;
+            hit.sound = 100;
+            hit.bone = 0;
+            hit.effect = 0x103401E;
+            BattleUnit_StartHitEffect(unit, hit);
+            if (i == 0)
+                BattleUnit_PlayVoice(unit, 0x15, 0);
+        }
+    } else {
+        for (int i = 0; i < 2; i++)
+            if (battle->revived[i])
+                BattleUnit_StartAction(At(units, i), 6);
+    }
+}
+
+int Battle_UpdateRevive(Battle *battle)
+{
+    int res = 0;
+    int n = 0;
+    if (battle->revived[0] && battle->revived[1]) {
+        if (!Sound_IsStreamPlaying((Sound *)g_Sound, 1))
+            n = 4;
+    } else {
+        for (int i = 0; i < 4; i++) {
+            bool has = At(battle->units, i) != 0;
+            if (has) {
+                BattleUnit *unit = At(battle->units, i);
+                if (unit->state == 6 && battle->revived[i]) {
+                    if (BattleUnit_IsActionDone(unit)) {
+                        BattleUnit_StartAction(unit, 7);
+                        int dmg = (int)((float)(Chara_GetMaxHp(unit->actor) * battle->reviveHpPercent[i]) / 100.0f);
+                        BattleHud_ShowRecovery(g_Battle->hud, unit->side, dmg, -1, 12, 0, 0, 0);
+                        Chara_SetHp(unit->actor, dmg);
+                        HitEffectParams hit;
+                        hit.sound = 100;
+                        int act = 0;
+                        if (unit->kind == 0x16)
+                            act = 4;
+
+                        hit.bone = act;
+                        hit.effect = 0x103401E;
+
+                        BattleUnit_StartHitEffect(unit, hit);
+                    }
+                } else if (unit->state != 7)
+                    n++;
+            } else
+                n++;
+        }
+    }
+    if (n >= 4) {
+        battle->stateFlags &= ~0x20;
+        battle->revived[1] = 0;
+        battle->revived[0] = 0;
+        if (Battle_HasSupportAction(battle)) {
+            battle->stateFlags |= 8;
+            Battle_StartSupportAction(battle);
+        } else if (battle->extraAttacker != -1)
+            Battle_StartExtraAttack(battle);
+        else if (Battle_HasFoeSkill10(battle)) {
+            battle->stateFlags |= 0x40;
+            Battle_StartFoeSkill10(battle);
+        } else if (Battle_IsHouguFieldOver(battle)) {
+            battle->stateFlags |= 0x10;
+            Battle_StartHouguFieldEnd(battle);
+        } else if (battle->stateFlags & 0x100) {
+            battle->stateFlags &= ~0x100;
+            battle->stateFlags |= 1;
+        } else
+            res = Battle_NextAction(battle);
+    }
+    return res;
 }
 
 int Battle_HasFoeSkill10(void *arg0)
@@ -448,6 +564,64 @@ int Battle_UpdateFoeSkill10(Battle *battle)
         }
     }
     return result;
+}
+
+inline void Learn(Battle *battle, int id, bool on)
+{
+    if (id != -1) {
+        Battle_StartSkill((g_Battle), on, id);
+        int diff = strcmp(ChaData_Text0(id), ChaData_Text1(id)) != 0;
+        BattleHud *battleHud = battle->hud;
+        BattleHud_SetHelpText(battleHud, (int)ChaData_Text1(id), (void *)diff);
+        for (int i = 0; i < 2; i++) {
+            if (battle->hud->GetSlot(i)->state != -1 && battle->hud->GetSlot(i)->chain != -1)
+                battle->hud->CloseChain(i);
+        }
+    }
+}
+
+void Battle_StartExtraSkill(Battle *view)
+{
+    int id = 0x161;
+    Learn(view, id, 1);
+    BattleUnit **units = view->units;
+    BattleUnit_StartAction(units[0], 0);
+    BattleUnit *unit = units[1];
+    unit->stunTurns = 0;
+    BattleUnit_DeleteEffects(unit, 4);
+    Battle_SetChain(view, 0);
+    view->winFlags = 0;
+    view->side[0].chainPos = 0;
+    view->side[0].chainCount = 0;
+    view->side[1].chainPos = 0;
+    view->side[1].chainCount = 0;
+    if (view->actionIdx == 0)
+        view->hud->ShowTurn(1, 0, 0);
+    else
+        view->hud->ShowTurn(view->actionIdx + 1, 0, 0);
+    view->timeFlags |= 4;
+    BattleHud *hud = view->hud;
+    if (hud && hud->helpFrame < 0) {
+        int side = -1;
+        int res = -1;
+        if (view->HasState(0x100)) {
+            side = 1;
+            res = 0x1F400C8;
+        }
+        if (side != -1 && res != -1) {
+            int k = 4;
+            HudHelp_Set((HudHelp *)&hud->helpFrame, k, side, res);
+            if (side == 0) {
+                Layout_ShowPartNamed(&view->hud->helpLayout, s_skl_name_pc, 1);
+                Layout_ShowPartNamed(&view->hud->helpLayout, s_skl_name_enm, 0);
+                Layout_SetPartNamed(&view->hud->helpLayout, s_skl_name_pc, view->hud->helpPart);
+            } else if (side == 1) {
+                Layout_ShowPartNamed(&view->hud->helpLayout, s_skl_name_enm, 1);
+                Layout_ShowPartNamed(&view->hud->helpLayout, s_skl_name_pc, 0);
+                Layout_SetPartNamed(&view->hud->helpLayout, s_skl_name_enm, view->hud->helpPart);
+            }
+        }
+    }
 }
 
 int Battle_UpdateExtraSkill(Battle *battle)
@@ -1060,6 +1234,112 @@ void Battle_ResolveAction(Battle *battle)
     battle->judgeResult = -1;
 }
 
+inline bool Fl(BattleUnit *unit, int m)
+{
+    return (unit->condFlags & m) != 0;
+}
+
+int Battle_StartUnitAction(Battle *view, int idx, int arg)
+{
+    BattleUnit *unit = At(view->units, idx);
+    int res = 0;
+    BattleUnit *target;
+    view->skillSide = -1;
+    view->f458 = 0;
+    if (BattleAction_IsSkill(view->side[idx].action) || view->side[idx].action == 0x1F) {
+        view->side[idx].chainPos = 0;
+        view->side[idx].chainCount = 0;
+        Battle_SetChain(view, 0);
+        int r;
+        if (view->side[idx].action == 0x1F) {
+            r = Chara_GetSkill(unit->actor, 10, 1, 0);
+            if (idx == 0)
+                Var_AddClamp(VAR_HOUGU_USED, 1, 0, 0x98967F);
+            view->f458 = 1;
+        } else {
+            int kd = BattleAction_GetSkillSlot(view->side[idx].action);
+            r = Chara_GetSkill(unit->actor, kd, 1, 0);
+            if (idx == 0)
+                Var_AddClamp(VAR_SKILLS_USED, 1, 0, 0x98967F);
+        }
+        Battle_StartSkill(g_Battle, idx, r);
+        view->unitFlags[idx] |= 1;
+        if (!Battle_IsSkillClashFor(idx, 1)) {
+            char *t = ChaData_Text0(r);
+            bool diff = strcmp(t, ChaData_Text1(r)) != 0;
+            BattleHud_SetHelpText(view->hud, (int)ChaData_Text1(r), (void *)diff);
+        }
+        view->side[idx].skillUsed[view->actionIdx] = 1;
+        view->skillSide = idx;
+    } else {
+        int fl = view->unitFlags[idx];
+        int cmd;
+        int w = fl & 0x20;
+        bool go = false;
+        if (w)
+            go = true;
+        else if (view->helpKinds[idx] == 0)
+            go = true;
+        if (go) {
+            bool x;
+            if (Fl(unit, 0x10) && !(fl & 8))
+                x = true;
+            else
+                x = false;
+            bool y = true;
+            if (arg != 0)
+                y = w == 0;
+            cmd = view->side[idx].action;
+            if (x && y && cmd == 8) {
+                int e = idx == 0;
+                int ck = view->side[e].action;
+                target = At(view->units, e);
+                int v = Battle_GetActionTime(ck, (unsigned int *)target->actionTimes);
+                switch ((view->side[idx].chainPos - 1) % 3) {
+                case 1:
+                    view->unitFlags[idx] |= 0x20;
+                    view->helpKinds[idx] = v + 9;
+                    break;
+                case 2:
+                    view->unitFlags[idx] |= 0x20;
+                    view->helpKinds[idx] = v + 9;
+                    break;
+                }
+                cmd = view->side[idx].action;
+                view->side[idx].action = cmd;
+            }
+            res = Battle_SetUnitAction(view, idx, view->side[idx].action, 1, x, y);
+        }
+    }
+    BattleHud *battleHud = view->hud;
+    if (battleHud && battleHud->helpFrame < 0) {
+        int who = -1;
+        int part = -1;
+        int on = 0;
+        if (view->f458) {
+            who = view->GetSkillSide();
+            part = 0x1F400C9;
+            on = 1;
+        } else {
+            who = view->GetSkillSide();
+            part = 0x1F400C8;
+        }
+        if (who != -1 && part != -1) {
+            HudHelp_Set((HudHelp *)&battleHud->helpFrame, on != 0, who, part);
+            if (who == 0) {
+                Layout_ShowPartNamed((Layout *)(&view->hud->helpLayout.mob), s_skl_name_pc, 1);
+                Layout_ShowPartNamed((Layout *)(&view->hud->helpLayout.mob), s_skl_name_enm, 0);
+                Layout_SetPartNamed((Layout *)(&view->hud->helpLayout.mob), s_skl_name_pc, view->hud->helpPart);
+            } else if (who == 1) {
+                Layout_ShowPartNamed((Layout *)(&view->hud->helpLayout.mob), s_skl_name_enm, 1);
+                Layout_ShowPartNamed((Layout *)(&view->hud->helpLayout.mob), s_skl_name_pc, 0);
+                Layout_SetPartNamed((Layout *)(&view->hud->helpLayout.mob), s_skl_name_enm, view->hud->helpPart);
+            }
+        }
+    }
+    return res;
+}
+
 struct Ar {
     int v[11];
 
@@ -1255,6 +1535,105 @@ int Battle_UpdateUnitActions(Battle *battle)
     return res;
 }
 
+inline int StartSupportActionCC(BattleHud *self, int i)
+{
+    HudSlot *hudSlot = self->logSlots;
+    return hudSlot[i].state;
+}
+
+inline bool On(Battle *battle)
+{
+    return (battle->stateFlags & 8) != 0;
+}
+
+inline ActionSource GetSupport(Battle *battle, int i)
+{
+    return battle->side[i].support;
+}
+
+void Battle_StartSupportAction(Battle *battle)
+{
+    for (int i = 0; i < 4; i++) {
+        BattleUnit *unit = At(battle->units, i);
+        if (unit) {
+            if (i == 0)
+                BattleUnit_Show(unit, 1, 4, 0);
+            if (i >= 2 && i < 4)
+                Battle_PlaceSupportUnit(battle, i);
+            unit->hitCount = 0;
+            unit->damageTotal = 0;
+            unit->hitFlags = 0;
+        }
+    }
+    BattleUnit *unit, *n2;
+    for (int i = 0; i < 2; i++) {
+        unit = At(battle->units, i);
+        BattleUnit *master = unit->master;
+        if (master) {
+            int id = master->side;
+            int other = i == 0;
+            if (battle->side[i].supportAction == battle->actionIdx) {
+                int done = 0;
+                if (i == 1)
+                    Battle_ClearExtraSkillAt(battle, battle->actionIdx);
+                int c = battle->side[i].support.kind;
+                if (c >= 0 && c < 2) {
+                    if (c == 0 && i == 0)
+                        Var_CountItemUse(1);
+                    else if (c == 1 && i == 0)
+                        Var_AddClamp(0x51, 1, 0, 0x98967F);
+                    Battle_StartSupport(battle, id, battle->side[i].support);
+                    if (battle->side[i].support.kind == 1 && SkillData_Get1A(battle->side[i].support.skill)) {
+                        BattleHud *battleHud = battle->hud;
+                        if (StartSupportActionCC(battleHud, other) != -1) {
+                            battleHud->logSlots[other].kind = (-1);
+                            battleHud->logSlots[other].time = 0;
+                            battleHud->logSlots[other].state = 2;
+                            Battle_SetChain(battle, 0);
+                            battle->winFlags = 0;
+                            battle->side[other].chainPos = 0;
+                            battle->side[other].chainCount = 0;
+                            battle->judgeResult = -1;
+                        }
+                    }
+                    done = 1;
+                    battle->side[i].support.kind = -1;
+                }
+                if (done) {
+                    BattleUnit_Hold(At(battle->units, id), -1, 3, 0);
+                    battle->supportSide = i;
+                    break;
+                }
+            }
+        }
+    }
+    BattleHud *battleHud = battle->hud;
+    if (battleHud && battleHud->helpFrame < 0) {
+        if (On(battle)) {
+            int i = battle->supportSide;
+            int part = -1;
+            const ActionSource &source = GetSupport(battle, i);
+            if (source.category >= 0 && source.item >= 0)
+                part = 0x1F400CE;
+            else if (source.skill >= 0)
+                part = 0x1F400CA;
+            if (i != -1 && part != -1) {
+                int kind = 3;
+                HudHelp_Set((HudHelp *)&battleHud->helpFrame, kind, i, part);
+                if (i == 0) {
+                    Layout_ShowPartNamed(&battle->hud->helpLayout, s_skl_name_pc, 1);
+                    Layout_ShowPartNamed(&battle->hud->helpLayout, s_skl_name_enm, 0);
+                    Layout_SetPartNamed(&battle->hud->helpLayout, s_skl_name_pc, battle->hud->helpPart);
+                } else if (i == 1) {
+                    Layout_ShowPartNamed(&battle->hud->helpLayout, s_skl_name_enm, 1);
+                    Layout_ShowPartNamed(&battle->hud->helpLayout, s_skl_name_pc, 0);
+                    Layout_SetPartNamed(&battle->hud->helpLayout, s_skl_name_enm, battle->hud->helpPart);
+                }
+            }
+        }
+    }
+}
+
 inline int Cc(BattleHud *battleHud, int i)
 {
     HudSlot *hudSlot = battleHud->logSlots;
@@ -1344,6 +1723,12 @@ int Battle_NextAction(Battle *battle)
         }
     }
     return res;
+}
+
+void Battle_StartSkill(Battle *battle, int index, int id)
+{
+    NewSkillParams params;
+    BattleUnit_StartSkill(Battle_UnitAt(battle->units, index), id, params);
 }
 
 void Battle_StartSupport(Battle *battle, int index, ActionSource source)
@@ -2025,6 +2410,46 @@ void Battle_OffsetSupportPos(Battle *battle, Pos3W *dir, Pos3W *pos, bool side, 
     }
 }
 
+void Battle_PlaceSupportUnit(Battle *battle, int slot)
+{
+    if (slot < 2 || slot >= 4)
+        return;
+    BattleUnit *unit = Battle_UnitAt(battle->units, slot);
+    if (!unit)
+        return;
+    BattleUnit *baseUnit = unit->servant;
+    if (!baseUnit)
+        return;
+
+    UnitPosition reference, position, offset, delta;
+    UnitPosition *referencePos = &reference;
+    UnitPosition *basePos = &position;
+    position.x = baseUnit->position.x;
+    position.y = baseUnit->position.y;
+    position.z = baseUnit->position.z;
+    UnitPosition *difference = &delta;
+    BattleUnit *referenceUnit = baseUnit->foe;
+    reference.x = referenceUnit->position.x;
+    reference.y = referenceUnit->position.y;
+    reference.z = referenceUnit->position.z;
+    Vfpu_Vec3Sub(difference, referencePos, basePos);
+
+    offset.x = delta.x;
+    offset.y = delta.y;
+    offset.z = delta.z;
+    Pos3W *direction = (Pos3W *)&offset, *place = (Pos3W *)&position;
+    bool side = slot == 3;
+    Battle_OffsetSupportPos(battle, direction, place, side, 1);
+    Unit_Position(unit) = position;
+    BattleUnit_SetTurnTarget(unit, 1, 1);
+    Actor *actor = unit->actor;
+    if (actor) {
+        LookAt_ClearPendingFlag1(&actor->motion);
+        unit->ready = 1;
+    }
+    BattleUnit_Update(unit);
+}
+
 bool Battle_CanUseHougu(int i)
 {
     Battle *battle = (Battle_Get());
@@ -2085,6 +2510,140 @@ bool Battle_CanUseHougu(int i)
             r = Chara_GetSkill(unit->actor, 10, 1, 0) != -1;
     }
     return r;
+}
+
+inline bool Any(const int *u, int f)
+{
+    const int (*p)[3] = (const int (*)[3])u;
+    int n = 0;
+    for (int i = 0; i < 7; i++)
+        if (Bt(p, i, f))
+            n++;
+    return n > 0;
+}
+
+int Battle_JudgeSkills(Battle *battle, int *act, int slot, unsigned char *out)
+{
+    int res = -1;
+    if (BattleCmd_IsSkill(act[0]) && BattleCmd_IsSkill(act[1])) {
+        unsigned char ok[2];
+        int sk[2];
+        float pw[2];
+        for (int i = 0; i < 2; i++) {
+            ok[i] = 0;
+            sk[i] = -1;
+            pw[i] = 0.0f;
+            BattleUnit *unit;
+            int m = Battle_GetUnitActionForCmd(battle, i, act[i], 0);
+            int f = 0;
+            if (i == 1 || (unit = Battle_UnitAt(battle->units, i), Any(((int *)&unit->effects), 0x1B)))
+                f = 1;
+            if (m == 0x1F) {
+                unit = Battle_UnitAt(battle->units, i);
+                sk[i] = Chara_GetSkill((Actor *)((int)unit->actor), 0xA, f, 0);
+            } else {
+                int k = BattleAction_GetSkillSlot(m);
+                unit = Battle_UnitAt(battle->units, i);
+                sk[i] = Chara_GetSkill((Actor *)((int)unit->actor), k, f, 0);
+            }
+            if (sk[i] != -1) {
+                ok[i] = BattleUnit_CanUseSkill(Battle_UnitAt(battle->units, i), sk[i], slot);
+                if (ok[i]) {
+                    unit = Battle_UnitAt(battle->units, i);
+                    pw[i] = (float)(Chara_GetAgility((Actor *)((int)unit->actor)) * SkillData_Get1C(sk[i])) / 100.0f;
+                } else
+                    sk[i] = -1;
+            }
+        }
+        if (sk[0] == 0x24 || sk[1] == 0x24) {
+            for (int i = 0; i < 2; i++) {
+                if (sk[i] == 0x24) {
+                    int o = sk[i ? 0 : 1];
+                    if (o == 0x196) {
+                        res = i == 0 ? 0xB : 0xC;
+                        break;
+                    } else if (o == 0x157) {
+                        ok[i] = 0;
+                        battle->unitFlags[i] |= 2;
+                    } else if (SkillData_Get1A(o)) {
+                        res = i == 0 ? 9 : 0xA;
+                        break;
+                    } else {
+                        ok[i] = 0;
+                        battle->unitFlags[i] |= 2;
+                    }
+                }
+            }
+            if (res != -1)
+                return res;
+        }
+        if (sk[0] == 0x157 || sk[1] == 0x157) {
+            for (int i = 0; i < 2; i++) {
+                if (sk[i] == 0x157) {
+                    int o = sk[i ? 0 : 1];
+                    if (o == 0x24) {
+                        ok[i] = 0;
+                        battle->unitFlags[i] |= 2;
+                    } else if (o == 0x190 || o == 0x1AB) {
+                        ok[i] = 0;
+                        battle->unitFlags[i] |= 2;
+                    } else if (SkillData_Get1A(o)) {
+                        res = i == 0 ? 9 : 0xA;
+                        break;
+                    } else {
+                        ok[i] = 0;
+                        battle->unitFlags[i] |= 2;
+                    }
+                }
+            }
+            if (res != -1)
+                return res;
+        }
+        if (ok[0]) {
+            res = !ok[1] ? 5 : sk[0] == 0x2C ? 3 : sk[1] == 0x2C ? 4 : pw[0] < pw[1] ? 4 : 3;
+        } else
+            res = ok[1] ? 6 : -1;
+    } else if (BattleCmd_IsSkill(act[0]) || BattleCmd_IsSkill(act[1])) {
+        for (int i = 0; i < 2; i++) {
+            if (BattleCmd_IsSkill(act[i])) {
+                BattleUnit *unit;
+                const int *pf;
+                int m = Battle_GetUnitActionForCmd(battle, i, act[i], 0);
+                int f = 0;
+                if (i == 1 || (unit = Battle_UnitAt(battle->units, i), pf = ((int *)&unit->effects), Any(pf, 0x1B)))
+                    f = 1;
+                int k;
+                if (m == 0x1F) {
+                    unit = Battle_UnitAt(battle->units, i);
+                    k = Chara_GetSkill((Actor *)((int)unit->actor), 0xA, f, 0);
+                } else {
+                    int m2 = BattleAction_GetSkillSlot(m);
+                    unit = Battle_UnitAt(battle->units, i);
+                    k = Chara_GetSkill((Actor *)((int)unit->actor), m2, f, 0);
+                }
+                if (k != -1) {
+                    if (k == 0x24 || k == 0x97 || k == 0x157) {
+                        if (((act[i ? 0 : 1]) == 2 || (act[i ? 0 : 1]) == 3) &&
+                            BattleUnit_CanUseSkill(Battle_UnitAt(battle->units, i), k, slot))
+                            return i == 0 ? 7 : 8;
+                        battle->unitFlags[i] |= 2;
+                        *out = 1;
+                        return -1;
+                    }
+                    if (BattleUnit_CanUseSkill(Battle_UnitAt(battle->units, i), k, slot)) {
+                        if (SkillData_Get1A(k) == 1)
+                            res = i == 0 ? 5 : 6;
+                        else
+                            res = i == 0 ? 3 : 4;
+                    } else {
+                        *out = 1;
+                        res = -1;
+                    }
+                }
+            }
+        }
+    }
+    return res;
 }
 
 inline int ActionAt(const int *actions, int i)

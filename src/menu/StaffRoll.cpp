@@ -79,7 +79,20 @@ void StaffRoll_Draw(StaffRoll *roll)
 }
 
 extern const ScreenStateFunc StaffRoll_LoadPack_method;
-extern StateOf<StaffRollParams> *StaffRollState_Ctor(StateOf<StaffRollParams> *s);
+
+extern "C" {
+extern ScreenStateFunc StaffRoll_NoState_method;
+
+StateOf<StaffRollParams> *StaffRollState_Ctor(StateOf<StaffRollParams> *s)
+{
+    s->state.current = StaffRoll_NoState_method;
+    s->state.previous = StaffRoll_NoState_method;
+    s->state.phase = 0;
+    s->params.f0 = 1;
+    s->params.finished = 0;
+    return s;
+}
+}
 
 int StaffRoll_Ctor(StaffRoll *roll)
 {

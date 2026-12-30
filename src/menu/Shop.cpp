@@ -1,4 +1,5 @@
 #include "game/shop.h"
+#include "game/state_of.h"
 #include "game/actor_funcs.h"
 #include "game/actor_kinds.h"
 #include "game/array_funcs.h"
@@ -92,7 +93,7 @@ extern PartId g_ShopParts[2];
 extern PartId g_ShopListParts[29];
 extern const char *g_ShopCursorPart[1];
 extern const char *g_ShopHiddenParts[16];
-void *ShopState_Ctor(void *);
+StateOf<ShopParams> *ShopState_Ctor(StateOf<ShopParams> *s);
 extern const char *g_ShopShopTtl00Part;
 extern const char *g_ShopItemListSharPpt03Part;
 extern const char *g_ShopItemListItemIcon03Part;
@@ -1136,7 +1137,7 @@ void *Shop_LoadAssets(void *menuArg)
     __vec_new(menu->aB20, 2, 0x50, Surface_Ctor);
     __vec_new(menu->aBC0, 2, 0x50, Surface_Ctor);
     Surface_Ctor(&menu->aC60);
-    ShopState_Ctor(menu->seq);
+    ShopState_Ctor((StateOf<ShopParams> *)menu->seq);
     FileBuf_Ctor((FileRef *)menu->text);
     ScrollBar_Ctor((ScrollBar *)menu->bar);
     menu->cursorPart = 0;
@@ -3181,6 +3182,34 @@ void ShopGlobal_Dtor(void *p, int flag)
 {
     if (p && (flag & 1))
         Mem_Free(p);
+}
+
+extern "C" {
+extern const ScreenStateFunc Shop_NoState_method;
+
+StateOf<ShopParams> *ShopState_Ctor(StateOf<ShopParams> *s)
+{
+    s->state.current = Shop_NoState_method;
+    s->state.previous = Shop_NoState_method;
+    s->state.phase = 0;
+    s->params.selling = 0;
+    s->params.menuRow = 0;
+    s->params.f8 = 0;
+    s->params.fC = 0;
+    s->params.scroll = 0;
+    s->params.row = 0;
+    s->params.quantity = 1;
+    s->params.itemCategory = 0;
+    s->params.itemId = 0;
+    s->params.f24 = 0;
+    s->params.f58 = 1;
+    s->params.f59 = 0;
+    s->params.f5A = 0;
+    s->params.f5B = 0;
+    s->params.f5C = 0;
+    memset(s->params.list, 0, sizeof(s->params.list));
+    return s;
+}
 }
 
 void ShopState_Dtor(void *p, int flag)

@@ -57,6 +57,13 @@ void Bpt_Disable(void)
         Bpt_Reset((Bpt *)g_Bpt);
 }
 
+extern "C" unsigned char Bpt_IsShown(void)
+{
+    if (g_Bpt == 0 || g_Bpt->state == 2)
+        return 0;
+    return Task_IsEnabled((Task *)g_Bpt);
+}
+
 void *Bpt_Ctor(Bpt *bpt)
 {
     Task_Ctor((Task *)bpt, 0);

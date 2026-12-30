@@ -14,7 +14,7 @@ char *BattleEffectPaths_GetUnit(BattleEffectPaths *paths, int index);
 void *BattleEffectPaths_GetVsPak(void *sArg);
 BattleEffectPath *BattleEffectPaths_GetVsPath(BattleEffectPaths *paths);
 void BattleEffectPaths_SetCommon(BattleEffectPaths *paths, const char *name);
-void BattleEffectPaths_SetUnit(BattleEffectPaths *battleEffectPaths, int p1, int p2);
+void BattleEffectPaths_SetUnit(BattleEffectPaths *paths, const char *name, int index);
 void BattleEffectPaths_SetVs(BattleEffectPaths *paths, const char *name);
 #ifdef __cplusplus
 }

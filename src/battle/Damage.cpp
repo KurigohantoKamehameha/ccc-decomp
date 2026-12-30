@@ -1,3 +1,4 @@
+#include "game/libc_funcs.h"
 #include "game/action.h"
 #include "game/actor.h"
 #include "game/chara_funcs.h"
@@ -102,4 +103,117 @@ unsigned char Damage_CalcItem(
     } else if (hp > 0)
         Chara_AddHp(target, -hp);
     return result;
+}
+
+struct A;
+
+struct DamageView {
+    int preview, power;
+    bool crit;
+    int damage, mp, reduction;
+    float attackMod, defenseMod, critMod;
+    unsigned char canCrit;
+    char p25[3];
+    float multiplier;
+    int damageCut, critBonus;
+};
+
+struct Rng {
+    unsigned int s, f4;
+
+    Rng() : s(rand()) {}
+
+    unsigned short next()
+    {
+        s = s * 0x343FD + 0x269EC3;
+        return (s >> 16) & 0x7FFF;
+    }
+};
+
+inline int Clamp(int v, const int &lo, const int &hi)
+{
+    return v < lo ? lo : hi < v ? hi : v;
+}
+
+inline int ClampLow(int a, const int &b)
+{
+    return a < b ? b : a;
+}
+
+inline int Roll()
+{
+    Rng g;
+    return g.next() % 100 + 1;
+}
+
+inline float Def(A *b)
+{
+    float def = Chara_GetEndurance((Actor *)b);
+    return 512.0f - def;
+}
+
+inline void Floor(float &a, const float &b)
+{
+    float r = a;
+    if (!(b <= a))
+        r = b;
+    a = r;
+}
+
+inline int Range(const int &a, int b, int c)
+{
+    return Random_Range(a, b, c);
+}
+
+extern "C" bool Damage_CalcPhysical(void *actor, void *b, DamageView *d)
+{
+    float zero = 0.0f;
+    float atk = Chara_GetStrength((Actor *)actor);
+    if (!(atk < 128.0f))
+        atk = (atk - 128.0f) * 0.25f + 128.0f;
+    float lv = Chara_GetLevel((Actor *)actor) + atk;
+    atk = lv * Chara_GetLevel((Actor *)actor) * 0.125f + atk;
+    float def = Def((A *)b) * 0.001953125f;
+    float total = atk * def;
+    float rate = d->multiplier;
+    if (rate == -1.0f)
+        rate = d->power / 100.0f;
+    else
+        rate = d->multiplier;
+    float guard =
+        (d->attackMod + 16.0f) * 0.0625f * (16.0f - d->defenseMod) * 0.0625f * (0x100 - d->damageCut) * 0.00390625f;
+    Floor(guard, 0.0f);
+    float crit = 1.0f;
+    if (d->canCrit && !d->reduction) {
+        float k = (Chara_GetLuck((Actor *)actor) - Chara_GetAgility((Actor *)b) + 100) * 25.0f;
+        int c = Clamp((int)(k / (0x200 - Chara_GetLuck((Actor *)actor)) + d->critMod) + d->critBonus, 0, 100);
+        if (c > 0) {
+            if (Roll() <= c) {
+                d->crit = true;
+                crit = 1.5f;
+            }
+        }
+    }
+    float luck = (Chara_GetAgility((Actor *)actor) - Chara_GetAgility((Actor *)b)) * 0.5f;
+    int bot, top;
+    if (!(luck <= zero)) {
+        top = (int)(luck + 271.0f);
+        bot = 0xF0;
+    } else {
+        top = 0x10F;
+        bot = (int)(luck + 240.0f);
+    }
+    int low = 0;
+    int r = Range(low, bot, top);
+    int dmg = ClampLow((int)(rate * total * guard * crit * r * 0.00390625f), 0);
+    int v = dmg;
+    if (d->reduction == 1)
+        v = (int)(dmg / 10.0f);
+    else if (d->reduction == 2)
+        v = (int)(dmg * 0.5f);
+    d->damage = v;
+    bool hit = v > 0;
+    if (d->reduction)
+        hit = 0;
+    return hit;
 }

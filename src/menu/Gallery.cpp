@@ -34,6 +34,7 @@
 #include "game/task_globals.h"
 #include "game/tex_bank_funcs.h"
 #include "game/vec.h"
+#include "game/se_ids.h"
 
 extern "C" {
 extern int g_GallerySelectPart;
@@ -53,6 +54,11 @@ extern const ScreenStateFunc Gallery_ReleasePack_method;
 extern const ScreenStateFunc Gallery_Finish_method;
 extern const char s_movie_demo_02d_pmf[1];
 extern const char s_s_pak[1];
+extern const ScreenStateFunc Gallery_UpdatePrevPage_method;
+extern const ScreenStateFunc Gallery_UpdateNextPage_method;
+extern const ScreenStateFunc Gallery_UpdateView_method;
+extern const ScreenStateFunc Gallery_UpdateMovie_method;
+extern const ScreenStateFunc Gallery_UpdateClose_method;
 }
 
 bool Gallery_Open(void)
@@ -104,7 +110,27 @@ void Gallery_Update(GalleryScreen *screen)
 }
 
 extern const ScreenStateFunc Gallery_LoadPack_method;
-extern StateOf<GalleryScreenParams> *GalleryState_Ctor(StateOf<GalleryScreenParams> *s);
+
+extern "C" {
+extern ScreenStateFunc Gallery_NoState_method;
+
+StateOf<GalleryScreenParams> *GalleryState_Ctor(StateOf<GalleryScreenParams> *s)
+{
+    s->state.current = Gallery_NoState_method;
+    s->state.previous = Gallery_NoState_method;
+    s->state.phase = 0;
+    s->params.column = 0;
+    s->params.row = 0;
+    s->params.image = 0;
+    s->params.motion = 0;
+    s->params.option = 0;
+    s->params.index = 0;
+    s->params.voice = -1;
+    s->params.active = 1;
+    s->params.variant = 0;
+    return s;
+}
+}
 
 int Gallery_Ctor(GalleryScreen *screen)
 {
@@ -716,4 +742,81 @@ bool Gallery_IsState(ScreenState *state, ScreenStateFunc method)
     unused = method;
     copy = method;
     return Gallery_StateRefEquals(state, &copy);
+}
+
+inline int Index(const GalleryScreenParams *galleryScreenParams)
+{
+    return galleryScreenParams->column * 2 + galleryScreenParams->row;
+}
+
+void Gallery_UpdateSelect(GalleryScreen *gallery)
+{
+    GalleryScreenParams *cur = &gallery->params;
+    if (MenuInput_IsCrossPressed(1)) {
+        Gallery_SetState((ScreenState *)&gallery->state, Gallery_UpdateClose_method, false);
+    } else if (MenuInput_IsCirclePressed(-1)) {
+        int e = cur->option, idx = Index(cur);
+        if (Gallery_GetEntryPath((int)gallery, e, idx)) {
+            Se_Play(SE_CONFIRM);
+            Gallery_SetState((ScreenState *)&gallery->state, Gallery_UpdateView_method, false);
+        } else {
+            int id = Gallery_GetEntryMovie((int)gallery, e, idx);
+            if (id >= 0) {
+                Se_Play(SE_CONFIRM);
+                GalleryScreenParams t = gallery->params;
+                t.voice = id;
+                Gallery_SetParam((ScreenState *)&gallery->state, (const GalleryScreenParams *)&t);
+                Gallery_SetState((ScreenState *)&gallery->state, Gallery_UpdateMovie_method, false);
+            } else
+                Se_Play(SE_REFUSED);
+        }
+    } else {
+        bool ch = false;
+        GalleryScreenParams t = gallery->params;
+        int a = t.column, b = t.row, e = t.option;
+        if (MenuInput_IsLPressed(1)) {
+            t.image = 0;
+            t.motion = 0;
+            Gallery_SetState((ScreenState *)&gallery->state, Gallery_UpdatePrevPage_method, false);
+            if (--t.option < 0)
+                t.option = 5;
+            Gallery_SetParam((ScreenState *)&gallery->state, (const GalleryScreenParams *)&t);
+            ch = true;
+        } else if (MenuInput_IsRPressed(1)) {
+            t.image = 0;
+            t.motion = 0;
+            Gallery_SetState((ScreenState *)&gallery->state, Gallery_UpdateNextPage_method, false);
+            if (++t.option >= 6)
+                t.option = 0;
+            Gallery_SetParam((ScreenState *)&gallery->state, (const GalleryScreenParams *)&t);
+            ch = true;
+        } else {
+            if (MenuInput_SelectLeftRightRepeat(&t.column, 2, 0, 1)) {
+                if (a == 0 && t.column == 2) {
+                    Gallery_SetState((ScreenState *)&gallery->state, Gallery_UpdatePrevPage_method, false);
+                    if (--t.option < 0)
+                        t.option = 5;
+                    ch = true;
+                } else if (a == 2 && t.column == 0) {
+                    Gallery_SetState((ScreenState *)&gallery->state, Gallery_UpdateNextPage_method, false);
+                    if (++t.option >= 6)
+                        t.option = 0;
+                    ch = true;
+                }
+                Gallery_SetParam((ScreenState *)&gallery->state, (const GalleryScreenParams *)&t);
+            }
+            if (MenuInput_SelectUpDownWrap((Selection *)&t.row, 1, 0))
+                Gallery_SetParam((ScreenState *)&gallery->state, (const GalleryScreenParams *)&t);
+        }
+        if (ch) {
+            GalleryScreenParams n = gallery->params;
+            n.image = n.column;
+            n.motion = n.row;
+            n.index = n.option;
+            n.column = a;
+            n.row = b;
+            n.option = e;
+            Gallery_SetParam((ScreenState *)&gallery->state, (const GalleryScreenParams *)&n);
+        }
+    }
 }

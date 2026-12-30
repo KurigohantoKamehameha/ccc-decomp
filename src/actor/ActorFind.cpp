@@ -1,3 +1,4 @@
+#include "game/path_funcs.h"
 #include "game/actor_flag_groups.h"
 #include "game/actor_funcs.h"
 #include "game/actor_kinds.h"
@@ -321,4 +322,14 @@ Actor *Actor_FindNearestByLevel(Actor *self, float *distanceOut, int levelClass,
     if (distanceOut)
         *distanceOut = bestDistance;
     return best;
+}
+
+extern "C" Actor *Actor_FindByMotionPath(const char *path)
+{
+    char dir[256];
+    memset(dir, 0, 255);
+    Path_StripExt(path, dir);
+    Path_GetDir(dir, dir);
+    *(dir + strlen(dir + 4) - 1) = '\0';
+    return Actor_FindByName(dir + 4);
 }

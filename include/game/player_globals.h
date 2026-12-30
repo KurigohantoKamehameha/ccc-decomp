@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 extern unsigned char g_PlayerHouguStarted;
-extern Vec3 g_SavedPlayerPos;
+extern Vec3W g_SavedPlayerPos;
 extern float g_SavedPlayerYaw;
 #ifdef __cplusplus
 }

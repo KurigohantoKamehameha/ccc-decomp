@@ -78,7 +78,19 @@ void Progress_Draw(Progress *progress)
 }
 
 extern const ScreenStateFunc Progress_LoadPack_method;
-extern StateOf<ProgressParams> *ProgressState_Ctor(StateOf<ProgressParams> *s);
+
+extern "C" {
+extern ScreenStateFunc Progress_NoState_method;
+
+StateOf<ProgressParams> *ProgressState_Ctor(StateOf<ProgressParams> *s)
+{
+    s->state.current = Progress_NoState_method;
+    s->state.previous = Progress_NoState_method;
+    s->state.phase = 0;
+    s->params.finished = 0;
+    return s;
+}
+}
 
 int Progress_Ctor(Progress *progress, unsigned int kind)
 {

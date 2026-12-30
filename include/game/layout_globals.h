@@ -20,7 +20,7 @@ extern unsigned int g_PartOverrideRgb;
 extern unsigned int g_PartPulse;
 extern Vec3A g_ScreenCenter;
 extern unsigned int g_LayoutUseKeyOffsets;
-extern const char *g_PartUseKeyOffsets;
+extern unsigned int g_PartUseKeyOffsets;
 extern unsigned int g_PartBlendOverride;
 #ifdef __cplusplus
 }

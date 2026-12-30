@@ -12,7 +12,7 @@ extern "C" {
 #endif
 void DeadEnd_CallState(const void *f, DeadEnd *deadEnd);
 void DeadEnd_Close(void);
-unsigned int *DeadEnd_Ctor(DeadEnd *end, unsigned int param_2, unsigned int kind);
+DeadEnd *DeadEnd_Ctor(DeadEnd *end, unsigned int param_2, unsigned int kind);
 void DeadEnd_Draw(DeadEnd *end);
 void DeadEnd_Dtor(DeadEnd *end, int f);
 void DeadEnd_Finish(DeadEnd *end);

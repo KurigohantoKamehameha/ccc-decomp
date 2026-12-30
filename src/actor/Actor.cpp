@@ -435,6 +435,14 @@ Vec3WA *Actor_BackupPos(Actor *actor)
     return &actor->position;
 }
 
+extern "C" AnyVec3 *Actor_GetPos(Actor *actor, AnyVec3 *out)
+{
+    ((Vec3 *)out)->x = actor->pos.x;
+    ((Vec3 *)out)->y = actor->pos.y;
+    ((Vec3 *)out)->z = actor->pos.z;
+    return out;
+}
+
 void Actor_SetRotY(Actor *actor, float y)
 {
     Vec4 pos;

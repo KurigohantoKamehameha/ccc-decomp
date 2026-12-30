@@ -417,9 +417,37 @@ void Layout_SetAllPartOffsets(Layout *layout, const Vec2 *offset)
         Layout_SetPartOffset(layout, i, offset);
 }
 
+extern "C" void Layout_SetPartFlags(Layout *layout, int part, unsigned int flags)
+{
+    LayoutPart *layoutPart = Layout_GetPartInfo(layout, part);
+    if (layoutPart) {
+        layoutPart->flags |= flags;
+        if (flags & g_PartUseKeyOffsets)
+            Layout_GetPart(layout, part)->flags |= 0x200;
+        if (flags & g_PartBlendOverride) {
+            MobPart *mobPart = Layout_GetPart(layout, part);
+            mobPart->blend |= 0x100;
+        }
+    }
+}
+
 void Layout_SetPartFlagsNamed(Layout *layout, const char *name, unsigned int flags)
 {
     Layout_SetPartFlags(layout, Layout_FindPart(layout, name), flags);
+}
+
+extern "C" void Layout_ClearPartFlags(Layout *layout, int part, unsigned int flags)
+{
+    LayoutPart *layoutPart = Layout_GetPartInfo(layout, part);
+    if (layoutPart) {
+        layoutPart->flags &= ~flags;
+        if (flags & g_PartUseKeyOffsets)
+            Layout_GetPart(layout, part)->flags &= ~0x200;
+        if (flags & g_PartBlendOverride) {
+            MobPart *mobPart = Layout_GetPart(layout, part);
+            mobPart->blend &= ~0x100;
+        }
+    }
 }
 
 int Layout_HasPartFlags(Layout *layout, int part, unsigned int flags)
@@ -1164,6 +1192,16 @@ void Layout_SetMobPartImage(Layout *layout, int part, int image)
     if (!layout->mob->layout)
         return;
     Mob_SetPartImage(layout->mob->layout, part, 0, image);
+}
+
+extern "C" void Layout_InitGlobals(void)
+{
+    g_ScreenCenter.x = 240.0f;
+    g_ScreenCenter.y = 136.0f;
+    g_ScreenCenter.z = 0.0f;
+    g_LayoutTextOffsetY = 7.5f;
+    g_LayoutTextScale.x = 15.0f;
+    g_LayoutTextScale.y = 15.0f;
 }
 
 struct MobLayout;

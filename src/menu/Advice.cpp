@@ -106,7 +106,19 @@ void Advice_Draw(Advice *advice)
 }
 
 extern const ScreenStateFunc Advice_LoadPack_method;
-extern StateOf<AdviceParams> *AdviceState_Ctor(StateOf<AdviceParams> *s);
+
+extern "C" {
+extern ScreenStateFunc Advice_NoState_method;
+
+StateOf<AdviceParams> *AdviceState_Ctor(StateOf<AdviceParams> *s)
+{
+    s->state.current = Advice_NoState_method;
+    s->state.previous = Advice_NoState_method;
+    s->state.phase = 0;
+    s->params.finished = 0;
+    return s;
+}
+}
 
 int Advice_Ctor(Advice *advice)
 {

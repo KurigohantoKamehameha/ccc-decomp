@@ -1,3 +1,5 @@
+#include "game/chara_funcs.h"
+#include "game/libc_funcs.h"
 #include "game/battle.h"
 #include "game/battle_effect_funcs.h"
 #include "game/battle_effect_loader_funcs.h"
@@ -8,6 +10,63 @@
 #include "game/field_map.h"
 #include "game/field_map_funcs.h"
 #include "game/pak_funcs.h"
+
+extern "C" {
+extern const char s_pack_0000_btl_cmn_eft[1], s_pack_0001_btl_s_d_mot[1], s_pack_0001_btl_s_mot[1];
+
+inline bool IsPlayer(int id)
+{
+    if (id == 0 || id == 1)
+        return true;
+    return false;
+}
+
+inline bool IsServant(int id)
+{
+    if (id == 17 || id == 18 || id == 19 || id == 20)
+        return true;
+    return false;
+}
+
+inline bool IsSpecial(int id)
+{
+    if (id == 2 || id == 3 || id == 4 || id == 11 || id == 152)
+        return true;
+    return false;
+}
+
+inline bool SupportsVariant(int id)
+{
+    if (IsPlayer(id))
+        return true;
+    if (IsServant(id))
+        return true;
+    return IsSpecial(id);
+}
+
+void BattleEffectLoader_StartLoad(BattleEffectLoader *loader)
+{
+    char path[64];
+    loader->state = 0;
+    BattleEffectPaths *paths = &loader->paths;
+    BattleEffectPaths_SetCommon(paths, s_pack_0000_btl_cmn_eft);
+    for (int i = 0; i < 4; ++i) {
+        int id = loader->unitIds[i];
+        if (id < 0)
+            continue;
+        const char *name = (const char *)Chara_GetSlot(id);
+        if (!name)
+            continue;
+        int variant = loader->unitVariants[i];
+        memset(path, 0, sizeof(path));
+        if (SupportsVariant(id) && variant >= 0)
+            sprintf(path, s_pack_0001_btl_s_d_mot, name, variant);
+        else
+            sprintf(path, s_pack_0001_btl_s_mot, name);
+        BattleEffectPaths_SetUnit(paths, path, i);
+    }
+}
+}
 
 void BattleEffectLoader_UpdateUnitPacks(BattleEffectLoader *loader)
 {

@@ -54,6 +54,17 @@ int Dialog_LoadAssets(void)
     return 1;
 }
 
+extern "C" {
+void Dialog_Unload(void)
+{
+    FileRef_Free((FileRef *)&g_DialogText);
+    *(int *)&g_DialogText = 0;
+    *(int *)&g_DialogTextSize = 0;
+    ResTable_Remove(0x41E);
+    LayoutRes_Unload(0x41E);
+}
+}
+
 int Dialog_GetError(void)
 {
     int p;

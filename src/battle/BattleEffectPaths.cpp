@@ -26,16 +26,13 @@ void BattleEffectPaths_SetVs(BattleEffectPaths *paths, const char *name)
     BattleEffectPath_Set(&paths->second, (int)name, (int)s_pak);
 }
 
-void BattleEffectPaths_SetUnit(BattleEffectPaths *battleEffectPaths, int p1, int p2)
+void BattleEffectPaths_SetUnit(BattleEffectPaths *paths, const char *name, int index)
 {
-    int p0 = (int)battleEffectPaths;
-    if (p2 < 0) {
+    if (index < 0)
         return;
-    }
-    if ((p2 < 4) == 0) {
+    if (index >= 4)
         return;
-    }
-    BattleEffectPath_Set((BattleEffectPath *)((p0 + (p2 << 7)) + 256), p1, (int)(&s_pak));
+    BattleEffectPath_Set(&paths->entries[index], (int)name, (int)s_pak);
 }
 
 BattleEffectPath *BattleEffectPaths_GetCommon(BattleEffectPaths *paths)
