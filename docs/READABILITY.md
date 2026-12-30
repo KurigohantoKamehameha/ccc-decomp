@@ -46,14 +46,14 @@ By folder, so nobody has to look up addresses. The two halves add up to 6,361 an
 
 | Folder | Main modules | Files | Functions | Alone | types | protos | raw | unnamed | short | long | Status |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| `actor` | `Actor`, `ActorAi`, `ActorAppearance`, `LookAt`, `Player` | 35 | 345 | 20 | 36 | 49 | 90 | 207 | 192 | 3 | flags and modes named, no private views without a reason; `Actor.cpp`, `LookAt` and the AI script read from top to bottom, the rest wherever the leftover check found something |
-| `battle` | `Battle`, `BattleUnit`, `BattleHud`, `BattleActions`, `Skill` | 126 | 651 | 96 | 333 | 185 | 202 | 59 | 420 | 18 | flags and modes named, no private views without a reason; read wherever the leftover check found something; the event queues, their structs and lists have proven names |
-| `chara` | `Chara`, `CharaPack`, `CharaData`, parameter tables | 39 | 221 | 19 | 72 | 15 | 124 | 40 | 43 | 1 | flags and modes named, no private views without a reason; read wherever the leftover check found something; `Chara_LoadModel` split into steps |
-| `dungeon` | `DungeonHud`, `DungeonSelect`, `Minimap`, `DayResult` | 43 | 269 | 23 | 94 | 65 | 257 | 411 | 70 | 5 | flags and modes named, no private views without a reason; read wherever the leftover check found something |
-| `event` | `Event`, `EventRes`, `Flag`, `Story` | 30 | 172 | 23 | 25 | 11 | 115 | 67 | 44 | 0 | flags and modes named, no private views without a reason; read wherever the leftover check found something |
-| `layout` | `Layout`, `Text`, `Font`, `ScrollBar`, `MenuInput` | 53 | 334 | 28 | 63 | 25 | 113 | 78 | 58 | 1 | flags and modes named, no private views without a reason; read wherever the leftover check found something; `Text_Parse` and `Text_DrawGlyphs` only match in one piece |
-| `math` | `Mat4`, `Vec3`, `Angle`, `Geom`, `Random` | 18 | 88 | 10 | 11 | 5 | 78 | 48 | 74 | 0 | flags and modes named, no private views without a reason; read wherever the leftover check found something |
-| `menu` | `MyRoom`, `Shop`, `Osioki`, `Sg`, `NameEntry`, `InfoMatrix` and the other screens | 183 | 1274 | 115 | 474 | 360 | 435 | 936 | 327 | 22 | flags and modes named, no private views without a reason; read wherever the leftover check found something; all screens on their real types |
+| `actor` | `Actor`, `ActorAi`, `ActorAppearance`, `LookAt`, `Player` | 35 | 345 | 20 | 36 | 49 | 90 | 207 | 192 | 3 | read through; flags and modes named, no private views without a reason |
+| `battle` | `Battle`, `BattleUnit`, `BattleHud`, `BattleActions`, `Skill` | 126 | 651 | 96 | 333 | 185 | 202 | 59 | 420 | 18 | read through; flags and modes named, no private views without a reason; the event queues, their structs and lists have proven names |
+| `chara` | `Chara`, `CharaPack`, `CharaData`, parameter tables | 39 | 221 | 19 | 72 | 15 | 124 | 40 | 43 | 1 | read through; flags and modes named, no private views without a reason; `Chara_LoadModel` split into steps |
+| `dungeon` | `DungeonHud`, `DungeonSelect`, `Minimap`, `DayResult` | 43 | 269 | 23 | 94 | 65 | 257 | 411 | 70 | 5 | read through; flags and modes named, no private views without a reason |
+| `event` | `Event`, `EventRes`, `Flag`, `Story` | 30 | 172 | 23 | 25 | 11 | 115 | 67 | 44 | 0 | read through; flags and modes named, no private views without a reason |
+| `layout` | `Layout`, `Text`, `Font`, `ScrollBar`, `MenuInput` | 53 | 334 | 28 | 63 | 25 | 113 | 78 | 58 | 1 | read through; flags and modes named, no private views without a reason; `Text_Parse` and `Text_DrawGlyphs` only match in one piece |
+| `math` | `Mat4`, `Vec3`, `Angle`, `Geom`, `Random` | 18 | 88 | 10 | 11 | 5 | 78 | 48 | 74 | 0 | read through; flags and modes named, no private views without a reason |
+| `menu` | `MyRoom`, `Shop`, `Osioki`, `Sg`, `NameEntry`, `InfoMatrix` and the other screens | 183 | 1274 | 115 | 474 | 360 | 435 | 936 | 327 | 22 | read through; flags and modes named, no private views without a reason; all screens on their real types |
 
 #### Second half (lepoissonauchocolat)
 
@@ -71,10 +71,10 @@ By folder, so nobody has to look up addresses. The two halves add up to 6,361 an
 - **types**: structs a source defines for itself. **protos**: game functions a source declares itself. **raw**: raw offsets and
   decompiler names. **unnamed**: `func_...`, `D_...` and fields like `f1C`. **short**: one-letter pointer names. **long**: lines over 120
   characters.
-- State of the first half on 2026-12-30, against the start: alone 52 (334), types 416 (1,108), protos 60 (715), raw 52 (1,414),
-  unnamed 255 (1,846), short 84 (1,228), long 0 (50). Functions of 100 lines or more: 32, in the second half 33.
-- The leftover check of the first half (raw casts and offsets, decompiler names, one-letter parameters and locals) flags 319 of its
-  4,239 functions. In the second half the same check flags 627 of 3,551.
+- State of the first half on 2026-12-30, against the start: alone 52 (334), types 416 (1,108), protos 60 (715), raw 50 (1,414),
+  unnamed 254 (1,846), short 69 (1,228), long 0 (50). Functions of 100 lines or more: 32, in the second half 33.
+- The leftover check of the first half (raw casts and offsets, decompiler names, one-letter parameters and locals) flags 316 of its
+  4,241 functions. In the second half the same check flags 627 of 3,551.
 - A header belongs to whoever owns the folder of its module.
 - `Actor` had its first pass and shows the style. The commands of the AI script are in `ai_script.h`.
 
@@ -106,7 +106,7 @@ By folder, so nobody has to look up addresses. The two halves add up to 6,361 an
 7. **Name the module's own flags, modes and states** in its header. Done: the whole second half (`gfx`, `model`, `effect`, `field`, `sound`, `system` and `script`), together with every place in the
    second half that uses their numbers. The numbers of the graphics library are in `gu.h`, video memory offsets in `vram.h`. Read the
    diff after a replacement: a wrong name with the right value compiles to the same bytes, so the checks cannot see it.
-   For every folder: heap numbers (`Heap_Get(HEAP_GAME)`) are in `heap_funcs.h`, pad buttons and their states in `pad.h`, file load flags in
+   For every folder: heap numbers (`Heap_Get(HEAP_GAME)`) are in `heap_funcs.h`, pad buttons and their states in `pad_buttons.h`, file load flags in
    `file_funcs.h`, and the volume, pan and channel numbers of `Sound_*` calls in `sound.h`.
    Who an actor is (`Actor_FindByKind(ACTOR_KIND_PLAYER)`) is in `actor_kinds.h`, the bits of `aiEvents` in `ai_events.h` and the last fade step
    in `actor_fade.h`; done in both halves.
@@ -117,8 +117,8 @@ By folder, so nobody has to look up addresses. The two halves add up to 6,361 an
    First half: done in `battle.h`, `battle_unit.h`, `battle_hud.h`, `battle_param.h`, `actor_flags.h`, `fade_rect.h`, `skill_icon.h`,
    `mob.h` and others. Bare on purpose there as well: battle flags `0x8`, `0x10` and `0x1000`, ailments `0x1`, `0x2`, `0x20` and `0x40`.
 8. **Read it once more from top to bottom**, format, check, push, and update the Status column.
-   First half: every function the leftover check flagged has been read and its names corrected, module by module. Functions without a
-   flag were not read line by line, except in the files named in the Status column.
+   First half: read through on 2026-12-30. Functions that repeat another one line for line apart from names (`X_SetState`, `X_Close` and
+   the like) were read once and the copies checked by name.
    Done: the whole second half (`sound`, `system`, `model`, `effect`, `gfx`, `field` and `script`). Mistakes the original game makes are marked with `// Original bug:`, so
    a port can decide whether to keep them (`git grep "Original bug"`).
    The wrong names the second half had listed (`Chara_GetSlot`, `Sound_StopStream`, `NameEntry_IsDone` and 20 more) are corrected,

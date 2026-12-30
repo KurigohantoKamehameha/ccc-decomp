@@ -1481,3 +1481,8 @@ patch there first (`git checkout gcc-3.3.3 -- gcc`, then `git apply` the new one
 - The values of the battle event queues (`BattleUnit_Queue...`) are named after the function that reads them back
   (`BattleUnit_Run...Events`). The last value is a condition everywhere, except in `QueueShot`, where it says whether the camera animation
   plays, and `QueueHit`, where it is not known.
+- Wrong names the last read found: `CharaAssets_Release` starts a load (`CharaAssets_StartLoad`), and the costume switch in
+  `StatusMenu_GetServantTextId` used character names for costumes 0 to 4.
+- Blocks repeated through a file (`CLEAR_EVENT_LISTS`, `SET_ROW`, `COPY_NAME_PARAMS`) became macros: a macro always matches, an inline
+  helper often does not.
+- The name entry functions that copy all parameters only match when their argument is called `screen`.
