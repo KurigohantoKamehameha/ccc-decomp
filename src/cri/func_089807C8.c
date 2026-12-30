@@ -1,4 +1,5 @@
-extern const char D_08A248B0[1];
+#include "game/unsized.h"
+extern const char D_08A248B0[UNSIZED];
 extern volatile int D_08AF2548, D_08AF254C;
 extern int func_0898066C(int, int, int *);
 extern void func_08984A78(int, const char *, int);

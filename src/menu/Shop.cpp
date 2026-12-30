@@ -1,3 +1,4 @@
+#include "game/unsized.h"
 #include "game/dispatch.h"
 #include "game/layout_part_pos.h"
 #include "game/force_inline.h"
@@ -82,7 +83,7 @@ extern const char *g_ShopItemListShopTtl01Part;
 extern const char *g_ShopItemListShopCgr03Part;
 extern const char *g_ShopEquipListShopTtl01Part;
 extern const char *g_ShopEquipListShopCgr03Part;
-extern int g_ShopVoices3[1];
+extern int g_ShopVoices3[UNSIZED];
 extern const char *g_ShopCenteredTextFont01Part;
 extern const char *g_ShopCenteredTextFont02Part;
 extern const char *g_ShopFont03Part;
@@ -91,7 +92,7 @@ extern const char *g_ShopSharNo0106Part;
 extern const char *g_ShopEqpHelp01Part;
 extern PartId g_ShopParts[2];
 extern PartId g_ShopListParts[29];
-extern const char *g_ShopCursorPart[1];
+extern const char *g_ShopCursorPart[UNSIZED];
 extern const char *g_ShopHiddenParts[16];
 StateOf<ShopParams> *ShopState_Ctor(StateOf<ShopParams> *s);
 extern const char *g_ShopShopTtl00Part;
@@ -142,13 +143,14 @@ extern const char *g_ShopSharNo0600Part;
 extern const char *g_ShopSharNo0601Part;
 extern const char *g_ShopEquipSlotsFont00Part;
 extern const char *g_ShopItemIcon01Part;
-extern char s_pack_shop[1], s_pack_shop_pak[];
+extern char s_pack_shop[UNSIZED], s_pack_shop_pak[];
 extern const ScreenStateFunc Shop_UpdateTopMenu_method, Shop_UpdateCategoryMenu_method, Shop_UpdateItemList_method,
     Shop_UpdateEquipList_method;
-extern const char s_interface_shop_shop_00_all_dat[1], s_interface_shop_shop_01_all_dat[1],
-    s_interface_shop_0000_mob[1], s_interface_shop_0001_mob[1], s_interface_shop_shop_00_txb[1],
-    s_interface_shop_msg_bin[1], s_interface_shop_shopList_bin[1], s_shar_32x32_00_6[1], s_shop_cgr_05[1],
-    s_shop_cgr_07[1], s_shop_cgr_09_00[1], s_shop_cgr_06[1], s_shop_cgr_08[1], s_shop_cgr_09_01[1], s_fmt_02d_3[1];
+extern const char s_interface_shop_shop_00_all_dat[UNSIZED], s_interface_shop_shop_01_all_dat[UNSIZED],
+    s_interface_shop_0000_mob[UNSIZED], s_interface_shop_0001_mob[UNSIZED], s_interface_shop_shop_00_txb[UNSIZED],
+    s_interface_shop_msg_bin[UNSIZED], s_interface_shop_shopList_bin[UNSIZED], s_shar_32x32_00_6[UNSIZED],
+    s_shop_cgr_05[UNSIZED], s_shop_cgr_07[UNSIZED], s_shop_cgr_09_00[UNSIZED], s_shop_cgr_06[UNSIZED],
+    s_shop_cgr_08[UNSIZED], s_shop_cgr_09_01[UNSIZED], s_fmt_02d_3[UNSIZED];
 }
 
 int Shop_RequestPack(void)
@@ -629,7 +631,7 @@ void Shop_PlayRandomVoice3(Shop *shop)
     Sound_PlayVoice(g_Sound, g_ShopVoices3[i], 1, resume, 0, 0x7F);
 }
 
-extern int g_ShopVoices5[1];
+extern int g_ShopVoices5[UNSIZED];
 
 void Shop_PlayRandomVoice5(Shop *shop)
 {
@@ -3064,7 +3066,7 @@ struct GetSoldOutFlagE {
 };
 
 extern "C" {
-extern struct GetSoldOutFlagE g_SoldOutFlags[1];
+extern struct GetSoldOutFlagE g_SoldOutFlags[UNSIZED];
 }
 
 int Shop_GetSoldOutFlag(int a, int b)

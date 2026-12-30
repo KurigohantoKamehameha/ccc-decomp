@@ -1,3 +1,4 @@
+#include "game/unsized.h"
 #include "game/dispatch.h"
 #include "game/layout_part_pos.h"
 #include "game/mob.h"
@@ -47,10 +48,10 @@ extern const char *g_NameEntryFont02Part;
 extern const char *g_NameEntryFont03Part;
 extern const char *g_NameEntryFont01Part;
 extern char g_NameEntryTableChar[3];
-extern const char s_default_family_name[1];
-extern const char s_default_given_name[1];
-extern const char s_default_nick_man[1];
-extern const char s_default_nick_woman[1];
+extern const char s_default_family_name[UNSIZED];
+extern const char s_default_given_name[UNSIZED];
+extern const char s_default_nick_man[UNSIZED];
+extern const char s_default_nick_woman[UNSIZED];
 extern StateOf<NameEntryParams> *NameEntryState_Ctor(StateOf<NameEntryParams> *s);
 extern int g_NameEntryTableReady0;
 extern int g_NameEntryTableReady1;
@@ -59,11 +60,12 @@ extern Pos2W g_NameEntryTablePos0;
 extern Pos2W g_NameEntryTablePos1;
 extern Pos2W g_NameEntryTablePos2;
 extern ScreenStateFunc NameEntry_NoState_method;
-extern const char s_select_base_add[1], s_enter_chara[1], s_font_00_4[1];
+extern const char s_select_base_add[UNSIZED], s_enter_chara[UNSIZED], s_font_00_4[UNSIZED];
 extern const ScreenStateFunc NameEntry_UpdateGender_method, NameEntry_UpdateName_method, NameEntry_UpdateNick_method,
     NameEntry_UpdateConfirm_method, NameEntry_UpdateOpen_method, NameEntry_UpdateMessage_method,
     NameEntry_UpdateFinish_method;
-extern const char s_tab_font00[1], s_tab_font01[1], s_tab_font02[1], s_tab_font03[1], s_tab_font04[1];
+extern const char s_tab_font00[UNSIZED], s_tab_font01[UNSIZED], s_tab_font02[UNSIZED], s_tab_font03[UNSIZED],
+    s_tab_font04[UNSIZED];
 }
 
 int NameEntry_Open(void)
@@ -97,7 +99,7 @@ int NameEntry_IsOpen(void)
 
 extern "C" {
 
-extern const char s_select_base_add[1];
+extern const char s_select_base_add[UNSIZED];
 extern const ScreenStateFunc NameEntry_UpdateName_method;
 extern const ScreenStateFunc NameEntry_UpdateNick_method;
 
@@ -125,7 +127,7 @@ void NameEntry_Update(NameEntry *entry)
 
 extern "C" {
 extern const ScreenStateFunc NameEntry_UpdateName_method, NameEntry_UpdateNick_method, NameEntry_UpdateMessage_method;
-extern const char s_tab_add[1], s_select_add00[1], s_select_add01[1], s_tab_font00[1];
+extern const char s_tab_add[UNSIZED], s_select_add00[UNSIZED], s_select_add01[UNSIZED], s_tab_font00[UNSIZED];
 
 inline void Tint(NameEntry *entry, const char *part)
 {
@@ -180,11 +182,11 @@ void NameEntry_Draw(NameEntry *entry)
     NameEntry_DrawNick(entry);
 }
 
-extern "C" char s_interface_nameentry_msg_bin[1];
-extern "C" char s_interface_nameentry_kanji_bin[1];
-extern "C" char s_interface_nameentry_ne_all_dat[1];
-extern "C" char s_interface_nameentry_0000_mob[1];
-extern "C" char s_interface_nameentry_0000_txb[1];
+extern "C" char s_interface_nameentry_msg_bin[UNSIZED];
+extern "C" char s_interface_nameentry_kanji_bin[UNSIZED];
+extern "C" char s_interface_nameentry_ne_all_dat[UNSIZED];
+extern "C" char s_interface_nameentry_0000_mob[UNSIZED];
+extern "C" char s_interface_nameentry_0000_txb[UNSIZED];
 
 void NameEntry_LoadAssets(NameEntry *entry)
 {
@@ -1452,7 +1454,7 @@ struct CursorPair {
     int x, y;
 };
 
-extern const char s_tab_add[1];
+extern const char s_tab_add[UNSIZED];
 extern const ScreenStateFunc NameEntry_UpdateMessage_method;
 extern int g_NameEntryCursorReady;
 extern Vec2 g_NameEntryCursorStep;

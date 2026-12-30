@@ -1,3 +1,4 @@
+#include "game/unsized.h"
 #include "game/render_task.h"
 #include "game/dialog_box_funcs.h"
 #include "game/dialog_globals.h"
@@ -35,7 +36,7 @@ extern "C" {
 extern int g_NameIconReady;
 extern Surface g_NameIconSurface;
 extern int g_NameIconId;
-extern int D_08A2A37C[1];
+extern int D_08A2A37C[UNSIZED];
 void __record_needed_destruction(void *);
 void Text_Draw(
     float, float, float, float, int, int, const char *, int, unsigned int, int, unsigned int, int, int, int, int);

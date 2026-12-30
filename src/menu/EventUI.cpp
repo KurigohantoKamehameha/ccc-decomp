@@ -1,3 +1,4 @@
+#include "game/unsized.h"
 #include "game/dispatch.h"
 #include "game/event_ui.h"
 #include "game/event_ui_funcs.h"
@@ -122,8 +123,8 @@ void EventUI_Dtor(EventUI *event, int flags)
     }
 }
 
-extern char s_interface_event_event_01_dat[1];
-extern char s_interface_event_event01_mob[1];
+extern char s_interface_event_event_01_dat[UNSIZED];
+extern char s_interface_event_event01_mob[UNSIZED];
 extern const ScreenStateFunc EventUI_Unload_method;
 extern const ScreenStateFunc EventUI_UpdateOpen_method;
 

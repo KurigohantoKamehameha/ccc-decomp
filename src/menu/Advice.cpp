@@ -1,3 +1,4 @@
+#include "game/unsized.h"
 #include "game/dispatch.h"
 #include "game/mob.h"
 #include "game/advice.h"
@@ -21,7 +22,8 @@
 extern "C" {
 extern char g_AdviceGlobalDtorNode[];
 extern int __record_needed_destruction(void *);
-extern char s_interface_advice_0000_txb[1], s_interface_advice_adv_all_dat[1], s_interface_advice_0000_mob[1];
+extern char s_interface_advice_0000_txb[UNSIZED], s_interface_advice_adv_all_dat[UNSIZED],
+    s_interface_advice_0000_mob[UNSIZED];
 extern const ScreenStateFunc Advice_UpdateMotion_method, Bbc_Unload_method, Bbc_LoadAssets_method, Advice_Finish_method;
 }
 

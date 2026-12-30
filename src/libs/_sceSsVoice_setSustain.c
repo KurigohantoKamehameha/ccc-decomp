@@ -1,3 +1,4 @@
+#include "game/unsized.h"
 struct Voice
 {
   unsigned char index;
@@ -25,7 +26,7 @@ extern unsigned D_08AF4EC8;
 extern unsigned D_08AF4ECC;
 extern unsigned D_08AF4ED0;
 extern unsigned D_08AF5BD4;
-extern int D_08AF5BD8[1];
+extern int D_08AF5BD8[UNSIZED];
 extern struct Voice *func_0899E318(unsigned *, struct Voice **, unsigned *, struct Voice **, int);
 extern int sceSasSetKeyOff(int);
 extern int sceKernelLockLwMutex(void *, int, void *);

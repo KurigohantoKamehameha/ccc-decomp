@@ -1,11 +1,12 @@
+#include "game/unsized.h"
 typedef struct W W;
 extern int D_08AF2544;
 extern void *D_08AF2548;
 extern int D_08AF254C;
-extern char D_08A24438[1];
-extern char D_08A24444[1];
-extern char D_08A24498[1];
-extern char D_08A244F8[1];
+extern char D_08A24438[UNSIZED];
+extern char D_08A24444[UNSIZED];
+extern char D_08A24498[UNSIZED];
+extern char D_08A244F8[UNSIZED];
 void func_089848EC(int, const char *);
 void func_08984A78(int, const char *, int);
 void *func_08984DC8(void *, int);

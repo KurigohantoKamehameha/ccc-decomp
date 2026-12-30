@@ -1,3 +1,4 @@
+#include "game/unsized.h"
 #include "game/dispatch.h"
 #include "game/force_inline.h"
 #include "game/battle_param.h"
@@ -95,11 +96,12 @@ void BattleProp_SetMatrix(int, PropMatrix);
 #else
 void BattleProp_SetMatrix(int, Mat4A *);
 #endif
-extern const char s_chr_s_0004_mob[1], s_chr_s_0004_1d_mob[1], s_effect_battle_eb_sp_s_efp[1],
-    s_battle_interface_s_hougu_dat[1], s_battle_interface_s_hougu_mob[1], s_battle_interface_s_0001_txb[1],
-    s_pack_btl_s_1d_hougu[1], s_pack_btl_s_hougu[1], s_battle_Script_chr_s_chrAct_dat[1], s_effect_battle_eb_s_efp[1],
-    s_chr_kia_kia_skull_psp_Im[1], s_chr_kia_kia_skull_mob[1], s_chr_kia_kia_skull_Imta[1];
-extern char s_e_shi_M[1], s_e_shi_M_IES_CULL_NONE[1];
+extern const char s_chr_s_0004_mob[UNSIZED], s_chr_s_0004_1d_mob[UNSIZED], s_effect_battle_eb_sp_s_efp[UNSIZED],
+    s_battle_interface_s_hougu_dat[UNSIZED], s_battle_interface_s_hougu_mob[UNSIZED],
+    s_battle_interface_s_0001_txb[UNSIZED], s_pack_btl_s_1d_hougu[UNSIZED], s_pack_btl_s_hougu[UNSIZED],
+    s_battle_Script_chr_s_chrAct_dat[UNSIZED], s_effect_battle_eb_s_efp[UNSIZED], s_chr_kia_kia_skull_psp_Im[UNSIZED],
+    s_chr_kia_kia_skull_mob[UNSIZED], s_chr_kia_kia_skull_Imta[UNSIZED];
+extern char s_e_shi_M[UNSIZED], s_e_shi_M_IES_CULL_NONE[UNSIZED];
 }
 
 void *BattleUnit_GetMasterOrServant(BattleUnit *unit, int wantsServant)

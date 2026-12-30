@@ -1,3 +1,4 @@
+#include "game/unsized.h"
 #include "game/types.h"
 #include "game/camera_funcs.h"
 #include "game/mat4_funcs.h"
@@ -116,7 +117,7 @@ struct ClipPlane {
 };
 
 extern "C" char *g_Camera;
-extern "C" ClipPlane g_ClipPlanes[1];
+extern "C" ClipPlane g_ClipPlanes[UNSIZED];
 extern "C" void ModelClip_TransformPlane(ClipPlane *, const ClipPlane *, const Mat4 *);
 extern "C" float sqrtf(float);
 extern "C" float ModelClip_GetPlaneDistance(const Vec3 *, const ClipPlane *);

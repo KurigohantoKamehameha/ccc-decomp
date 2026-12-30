@@ -1,3 +1,4 @@
+#include "game/unsized.h"
 #include "game/force_inline.h"
 #include "game/battle_hud.h"
 #include "game/battle_param.h"
@@ -69,8 +70,9 @@ void BattleHud_DrawStatusIcons(BattleHud *hud, int who);
 void BattleHud_DrawUnitName(BattleUnit *view, int which, int pri);
 void BattleHud_DrawUnitPanel(void *sArg, int side);
 void BattleHud_DrawNumber4(int, int, int, unsigned int, int, int, int);
-extern const char s_hp_no_pc[1], s_hp_no_enm[1], s_hp_gage_pc[1], s_hp_gage_enm[1], s_mp_no_pc[1], s_mp_gage_pc[1],
-    s_extra_00[1], s_houg_icon_00[1], s_extra_01[1], s_houg_icon_01[1];
+extern const char s_hp_no_pc[UNSIZED], s_hp_no_enm[UNSIZED], s_hp_gage_pc[UNSIZED], s_hp_gage_enm[UNSIZED],
+    s_mp_no_pc[UNSIZED], s_mp_gage_pc[UNSIZED], s_extra_00[UNSIZED], s_houg_icon_00[UNSIZED], s_extra_01[UNSIZED],
+    s_houg_icon_01[UNSIZED];
 }
 
 inline bool Get(const Flags *flags, int q, int r)

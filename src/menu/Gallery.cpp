@@ -1,3 +1,4 @@
+#include "game/unsized.h"
 #include "game/dispatch.h"
 #include "game/gallery_tex_list.h"
 #include "game/atrac.h"
@@ -40,21 +41,21 @@
 extern "C" {
 extern int g_GallerySelectPart;
 extern int g_GalleryPage01Part;
-extern int g_GalleryPage1[1];
-extern int g_GalleryPage2[1];
-extern int g_GalleryPage3[1];
-extern int g_GalleryPage4[1];
-extern int g_GalleryPage5[1];
-extern int g_GalleryMovies[1];
-extern char s_pack_gallery[1];
+extern int g_GalleryPage1[UNSIZED];
+extern int g_GalleryPage2[UNSIZED];
+extern int g_GalleryPage3[UNSIZED];
+extern int g_GalleryPage4[UNSIZED];
+extern int g_GalleryPage5[UNSIZED];
+extern int g_GalleryMovies[UNSIZED];
+extern char s_pack_gallery[UNSIZED];
 extern char s_pack_gallery_pak[];
 extern const ScreenStateFunc Gallery_LoadAssets_method;
 extern const ScreenStateFunc Gallery_UpdateSelect_method;
 extern const ScreenStateFunc Gallery_Unload_method;
 extern const ScreenStateFunc Gallery_ReleasePack_method;
 extern const ScreenStateFunc Gallery_Finish_method;
-extern const char s_movie_demo_02d_pmf[1];
-extern const char s_s_pak[1];
+extern const char s_movie_demo_02d_pmf[UNSIZED];
+extern const char s_s_pak[UNSIZED];
 extern const ScreenStateFunc Gallery_UpdatePrevPage_method;
 extern const ScreenStateFunc Gallery_UpdateNextPage_method;
 extern const ScreenStateFunc Gallery_UpdateView_method;
@@ -182,10 +183,10 @@ void Gallery_LoadPack(GalleryScreen *screen)
     }
 }
 
-extern char s_interface_gallery_gallery_data_dat[1];
-extern char s_interface_gallery_gallery_mot_mob[1];
-extern char s_interface_gallery_gallery_tex_txb[1];
-extern char s_interface_gallery_msg_bin[1];
+extern char s_interface_gallery_gallery_data_dat[UNSIZED];
+extern char s_interface_gallery_gallery_mot_mob[UNSIZED];
+extern char s_interface_gallery_gallery_tex_txb[UNSIZED];
+extern char s_interface_gallery_msg_bin[UNSIZED];
 extern const ScreenStateFunc Gallery_Unload_method;
 extern const ScreenStateFunc Gallery_UpdateOpen_method;
 

@@ -1,3 +1,4 @@
+#include "game/unsized.h"
 #include "game/dispatch.h"
 #include "game/skill_icon.h"
 #include "game/field_funcs.h"
@@ -19,7 +20,7 @@
 extern "C" {
 extern const ScreenStateFunc g_SkillIconStateNone;
 void SkillIconState_Ctor(void *);
-extern char s_interface_cmn_i_con_ski_dat[1];
+extern char s_interface_cmn_i_con_ski_dat[UNSIZED];
 }
 
 bool SkillIcon_Create(void)

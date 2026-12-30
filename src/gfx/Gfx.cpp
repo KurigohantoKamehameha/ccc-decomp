@@ -1,3 +1,4 @@
+#include "game/unsized.h"
 #include "game/color.h"
 #include "game/edram_funcs.h"
 #include "game/frame_globals.h"
@@ -37,7 +38,7 @@ extern int g_ClearStencil;
 extern float g_ScreenWidth;
 extern float g_PerspectiveHeight;
 extern float g_ScreenAspect;
-extern int D_08A29810[1];
+extern int D_08A29810[UNSIZED];
 void *func_089966EC(int, int);
 extern const int D_089BE070[];
 }

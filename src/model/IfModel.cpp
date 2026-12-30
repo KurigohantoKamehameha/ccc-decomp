@@ -1,3 +1,4 @@
+#include "game/unsized.h"
 #include "game/dispatch.h"
 #include "game/if_model.h"
 #include "game/if_model_funcs.h"
@@ -19,8 +20,9 @@
 #include "game/load_screen.h"
 
 extern "C" {
-extern char s_pack_s[1], s_pack_s_pak[1];
-extern const char s_interface_ifmodel_s_txb[1], s_interface_ifmodel_s_dat[1], s_interface_ifmodel_s_mob[1];
+extern char s_pack_s[UNSIZED], s_pack_s_pak[UNSIZED];
+extern const char s_interface_ifmodel_s_txb[UNSIZED], s_interface_ifmodel_s_dat[UNSIZED],
+    s_interface_ifmodel_s_mob[UNSIZED];
 }
 
 void IfModel_Open(int index, int loop, int priority)

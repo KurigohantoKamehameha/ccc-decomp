@@ -1,3 +1,4 @@
+#include "game/unsized.h"
 #include "game/asset_selection.h"
 #include "game/chara_ids.h"
 #include "game/chara_funcs.h"
@@ -8,7 +9,7 @@
 #include "game/story_flags.h"
 
 extern "C" {
-extern int g_SgFlag71Entries[1];
+extern int g_SgFlag71Entries[UNSIZED];
 extern const int g_SgLevelFlags0[3];
 extern const int g_SgLevelFlags1[3];
 extern const int g_SgLevelFlags2[3];
@@ -21,7 +22,7 @@ extern const int g_SgLevelFlags8[3];
 extern const int g_SgLevelFlags9[3];
 extern const int g_SgLevelFlags10[3];
 extern const int g_SgLevelFlags11[3];
-extern const char s_zin_2[1];
+extern const char s_zin_2[UNSIZED];
 }
 
 AssetSelection *SgEntry_Ctor(AssetSelection *selection)

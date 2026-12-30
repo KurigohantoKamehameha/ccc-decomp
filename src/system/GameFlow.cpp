@@ -1,3 +1,4 @@
+#include "game/unsized.h"
 #include "game/dispatch.h"
 #include "game/game_flow.h"
 #include "game/game_flow_funcs.h"
@@ -9,7 +10,7 @@
 
 extern "C" {
 extern char LoadWaitState_New[];
-extern char D_08A2B520[1];
+extern char D_08A2B520[UNSIZED];
 extern void __record_needed_destruction(void *);
 }
 

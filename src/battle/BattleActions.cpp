@@ -1,3 +1,4 @@
+#include "game/unsized.h"
 #include "game/battle_param.h"
 #include "game/force_inline.h"
 #include "game/action_funcs.h"
@@ -52,7 +53,7 @@
 using namespace vec_ops;
 
 extern "C" {
-extern const char s_skl_name_pc_2[1], s_skl_name_enm_2[1], s_skl_name_pc[1], s_skl_name_enm[1];
+extern const char s_skl_name_pc_2[UNSIZED], s_skl_name_enm_2[UNSIZED], s_skl_name_pc[UNSIZED], s_skl_name_enm[UNSIZED];
 }
 
 unsigned int Battle_GetActionTime(int action, const unsigned int *times)

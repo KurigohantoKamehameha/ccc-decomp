@@ -1,3 +1,4 @@
+#include "game/unsized.h"
 typedef struct S1 S1;
 struct S1;
 struct S1
@@ -12,8 +13,8 @@ struct S1
   int f1C;
   int f20;
 };
-extern char D_08A21428[1];
-extern char D_08A21434[1];
+extern char D_08A21428[UNSIZED];
+extern char D_08A21434[UNSIZED];
 extern int func_08984A78(int, void *, int);
 extern int func_089848EC(int, void *);
 extern int criFs_InitializeLibrary(S1 *p0)

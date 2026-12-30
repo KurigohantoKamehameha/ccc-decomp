@@ -1,3 +1,4 @@
+#include "game/unsized.h"
 struct Heap { int f00, f04, f08; };
 struct Column { char pad00[0xA]; short f0A; char pad0C[0x1C]; };
 struct Cache { int index, row; };
@@ -5,7 +6,7 @@ struct Object { struct Heap *heap; struct Heap copy; int arg; char *data; int si
 struct Header { short f00; unsigned short f02; int f04, f08, f0C; unsigned short columnCount, rowLength; int rowCount; };
 struct Iff { int magic; unsigned size; };
 extern const char *D_08AF2A84;
-extern const char D_08A25D2C[1], D_08A25D88[1], D_08A25DBC[1], D_08A25DC8[1];
+extern const char D_08A25D2C[UNSIZED], D_08A25D88[UNSIZED], D_08A25DBC[UNSIZED], D_08A25DC8[UNSIZED];
 extern void *memset(void *, int, unsigned);
 extern void func_08984A78(int, const char *, int);
 extern void func_089848EC(int, const char *);

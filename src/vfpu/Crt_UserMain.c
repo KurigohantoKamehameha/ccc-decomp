@@ -1,3 +1,4 @@
+#include "game/unsized.h"
 typedef unsigned int size_t;
 typedef struct Mbstate { int count; int value; } Mbstate;
 typedef struct Rand48 { unsigned short seed[3]; unsigned short mult[3]; unsigned short add; } Rand48;
@@ -51,7 +52,7 @@ extern int user_reent_attach(int, Reent *) __attribute__((weak));
 extern void user_main_cleanup(void) __attribute__((weak));
 extern void user_main_prepare(void) __attribute__((weak));
 extern int user_main_no_exit __attribute__((weak));
-extern char D_08A2120C[1];
+extern char D_08A2120C[UNSIZED];
 void *Crt_Sbrk(int);
 size_t strlen(const char *);
 void *memset(void *, int, size_t);

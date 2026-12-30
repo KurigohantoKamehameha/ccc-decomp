@@ -1,5 +1,6 @@
+#include "game/unsized.h"
 extern int D_08AF14D8;
-extern const char D_08A239B0[1], D_08A239BC[1];
+extern const char D_08A239B0[UNSIZED], D_08A239BC[UNSIZED];
 extern void func_08984A78(int, const char *, int);
 extern void func_0897AD98(void *);
 extern void *func_0897C704(int);

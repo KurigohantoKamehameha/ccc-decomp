@@ -1,7 +1,8 @@
+#include "game/unsized.h"
 struct Info { int f00, f04; long long offset; int size, extract, f18, binder; };
 struct List { char pad00[0x1A0]; int f1A0; char pad1A4[0x1C]; };
 extern int D_08AF0F78;
-extern const char D_08A222CC[1], D_08A222A4[1];
+extern const char D_08A222CC[UNSIZED], D_08A222A4[UNSIZED];
 extern void func_08984A78(int, const char *, int);
 extern void func_089848EC(int, const char *);
 extern int func_089700CC(void);

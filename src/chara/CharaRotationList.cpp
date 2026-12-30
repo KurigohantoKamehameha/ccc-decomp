@@ -1,3 +1,4 @@
+#include "game/unsized.h"
 #include "game/chara_rotation_list.h"
 #include "game/chara_rotation_list_funcs.h"
 #include "game/chara_rotation_list_globals.h"
@@ -6,7 +7,7 @@
 #include "game/vfpu_funcs.h"
 
 extern "C" {
-extern char D_08A2D460[1];
+extern char D_08A2D460[UNSIZED];
 }
 
 void *CharaRotationList_Ctor(CharaRotationList *list)

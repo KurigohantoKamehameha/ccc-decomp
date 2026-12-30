@@ -1,8 +1,9 @@
+#include "game/unsized.h"
 struct Binder { char pad00[0x18]; int f18; };
 struct Group { char pad00[0xC]; void (*callback)(void); char pad10[8]; int f18, f1C, f20; int crc; char pad28[0x10]; int f38; unsigned size; };
 extern struct Binder *D_08AF0D30;
 extern int D_08AF0D50, D_08AF0D40, D_08AF0D48, D_08AF0D38;
-extern const char D_08A21B7C[1], D_08A21BD4[1];
+extern const char D_08A21B7C[UNSIZED], D_08A21BD4[UNSIZED];
 extern struct Group *func_0896EBD0(struct Binder *);
 extern void func_0897D498(int, int, void *);
 extern void func_0896FB7C(void);

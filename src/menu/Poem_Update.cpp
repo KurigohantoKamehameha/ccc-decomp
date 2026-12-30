@@ -1,3 +1,4 @@
+#include "game/unsized.h"
 #include "game/layout.h"
 #include "game/effect.h"
 #include "game/poem.h"
@@ -22,7 +23,7 @@ typedef struct Seq {
     int delay;
 } Seq;
 
-extern Seq g_PoemSequences[1];
+extern Seq g_PoemSequences[UNSIZED];
 
 static inline void PlayVoice(int id)
 {

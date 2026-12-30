@@ -1,3 +1,4 @@
+#include "game/unsized.h"
 typedef struct GuCtx
 {
   unsigned int *start;
@@ -95,8 +96,8 @@ int sceGeListSync(int, int);
 int sceGeDrawSync(int);
 void func_08998490(int, void *);
 void func_08998510(int, void *);
-extern const char D_08A21290[1];
-extern int D_08A26E40[1];
+extern const char D_08A21290[UNSIZED];
+extern int D_08A26E40[UNSIZED];
 int sceGuInit(void)
 {
   GeCb cb;

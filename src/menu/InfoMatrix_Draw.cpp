@@ -1,3 +1,4 @@
+#include "game/unsized.h"
 #include "game/dispatch.h"
 #include "game/force_inline.h"
 #include "game/screen_state.h"
@@ -79,7 +80,7 @@ extern "C" {
 extern const ScreenStateFunc InfoMatrix_UpdateOpen_method;
 extern const ScreenStateFunc InfoMatrix_UpdateMain_method;
 extern const ScreenStateFunc InfoMatrix_UpdateClose_method;
-extern const char s_mtx_a03[1], s_mtx_a04[1], s_mtx_a05[1], s_mtx_a01[1], s_mtx_a02[1];
+extern const char s_mtx_a03[UNSIZED], s_mtx_a04[UNSIZED], s_mtx_a05[UNSIZED], s_mtx_a01[UNSIZED], s_mtx_a02[UNSIZED];
 extern const char *g_InfoMatrixFont07Part, *g_InfoMatrixFont08Part, *g_InfoMatrixFont09Part, *g_InfoMatrixFont10Part,
     *g_InfoMatrixFont11Part, *g_InfoMatrixFont12Part, *g_InfoMatrixFont00Part, *g_InfoMatrixFont01Part,
     *g_InfoMatrixMtxWiseup08Part, *g_InfoMatrixMtxWiseup09Part, *g_InfoMatrixMtxWiseup10Part,

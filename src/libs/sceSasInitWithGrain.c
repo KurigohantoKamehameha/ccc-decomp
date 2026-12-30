@@ -1,5 +1,6 @@
+#include "game/unsized.h"
 extern int D_08AF5DF8;
-extern char D_08B6E6C0[1];
+extern char D_08B6E6C0[UNSIZED];
 extern int __sceSasInit(void *, int, int, int, int);
 extern int __sceSasSetPitch(void *, int, int);
 extern int __sceSasSetSimpleADSR(void *, int, int, int);

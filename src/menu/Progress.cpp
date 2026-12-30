@@ -1,3 +1,4 @@
+#include "game/unsized.h"
 #include "game/dispatch.h"
 #include "game/progress.h"
 #include "game/layout.h"
@@ -21,8 +22,8 @@ int __record_needed_destruction(int *, int *);
 extern int g_OptionMenuGlobalDtorNode;
 extern const ScreenStateFunc Progress_UpdateMain_method, Progress_Unload_method, Progress_LoadAssets_method,
     Progress_ReleasePack_method, Progress_Finish_method;
-extern const char s_interface_progress_pro_all_dat[1], s_interface_progress_pgst_mot_mob[1],
-    s_interface_progress_0000_txb[1];
+extern const char s_interface_progress_pro_all_dat[UNSIZED], s_interface_progress_pgst_mot_mob[UNSIZED],
+    s_interface_progress_0000_txb[UNSIZED];
 }
 
 struct T;

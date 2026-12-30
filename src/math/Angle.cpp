@@ -1,3 +1,4 @@
+#include "game/unsized.h"
 #include "game/angle.h"
 #include "game/angle_funcs.h"
 #include "game/angle_globals.h"
@@ -7,7 +8,7 @@
 extern "C" {
 extern float func_089896DC(float, float);
 extern struct Vec3 g_AngleAxis;
-extern char g_AngleAxisDtorNode[1];
+extern char g_AngleAxisDtorNode[UNSIZED];
 extern void __record_needed_destruction(void *);
 }
 

@@ -1,3 +1,4 @@
+#include "game/unsized.h"
 #include "game/render_task.h"
 #include "game/text_funcs.h"
 #include "game/shop.h"
@@ -27,7 +28,7 @@
 
 extern "C" {
 extern const char *g_ChoiceFontParts[6];
-extern const char *g_ChoiceBaseParts[1];
+extern const char *g_ChoiceBaseParts[UNSIZED];
 }
 
 struct T;

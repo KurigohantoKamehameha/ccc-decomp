@@ -1,3 +1,4 @@
+#include "game/unsized.h"
 #include "game/area_shape_funcs.h"
 #include "game/battle_bgm_funcs.h"
 #include "game/battle_funcs.h"
@@ -63,12 +64,12 @@
 #include "game/heap_funcs.h"
 
 extern "C" {
-extern char D_08A29678[1];
-extern char D_08A29688[1];
-extern char D_08A29698[1];
-extern char D_08A296AC[1];
-extern char D_08A296C0[1];
-extern char D_08A296D4[1];
+extern char D_08A29678[UNSIZED];
+extern char D_08A29688[UNSIZED];
+extern char D_08A29698[UNSIZED];
+extern char D_08A296AC[UNSIZED];
+extern char D_08A296C0[UNSIZED];
+extern char D_08A296D4[UNSIZED];
 int sceKernelDelayThread(int);
 int sceKernelExitGame(void);
 void sceKernelChangeCurrentThreadAttr(int, int);
@@ -98,7 +99,7 @@ int func_08806D18(void)
 }
 }
 
-extern const char s_cmn_init_dat[1];
+extern const char s_cmn_init_dat[UNSIZED];
 
 void Game_LoadInitData(void)
 {

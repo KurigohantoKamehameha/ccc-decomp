@@ -1,3 +1,4 @@
+#include "game/unsized.h"
 #include "game/tutorial.h"
 #include "game/battle_hud_funcs.h"
 #include "game/game_state_funcs.h"
@@ -20,8 +21,8 @@
 #include "game/tutorial_globals.h"
 
 extern "C" {
-extern char s_pack_tutorial_s[1];
-extern const char s_interface_tutorial_tutorial_s_txb[1];
+extern char s_pack_tutorial_s[UNSIZED];
+extern const char s_interface_tutorial_tutorial_s_txb[UNSIZED];
 }
 
 int Tutorial_IsOpen(void)

@@ -1,10 +1,11 @@
+#include "game/unsized.h"
 struct S1;
 struct S2;
 struct S3;
 struct S1 { char pad0[0x1C]; int f1C; };
 struct S2 { char pad0[0x1F0]; S3* f1F0; };
 struct S3 { int f0; char pad4[0x30]; int f34; };
-extern "C" char D_08A21D9C[1];
+extern "C" char D_08A21D9C[UNSIZED];
 extern "C" S1* func_08974404(int);
 extern "C" int func_08984A78(int, void*, int);
 extern "C" S2* func_08970E3C(S1*);

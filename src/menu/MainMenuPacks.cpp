@@ -1,3 +1,4 @@
+#include "game/unsized.h"
 #include "game/chara_ids.h"
 #include "game/character_assets.h"
 #include "game/libc_funcs.h"
@@ -15,7 +16,7 @@ extern char *g_MainMenuPakExt2;
 extern const char *g_PlayerPackMan;
 extern const char *g_PlayerPackWma;
 extern const char *g_PlayerPackFem;
-extern const char s_pack_mainmenu_s_02d[1], s_interface_mainmenu_main_s_02d_txb[1];
+extern const char s_pack_mainmenu_s_02d[UNSIZED], s_interface_mainmenu_main_s_02d_txb[UNSIZED];
 }
 
 bool MainMenuPacks_Create(void)

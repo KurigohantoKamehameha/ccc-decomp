@@ -1,3 +1,4 @@
+#include "game/unsized.h"
 #include "game/area_shape.h"
 #include "game/path_funcs.h"
 #include "game/actor_flag_groups.h"
@@ -19,7 +20,8 @@
 using namespace vec_ops;
 
 extern "C" {
-extern const char s_player_2[1], s_master[1], s_servant[1], s_tplayer[1], s_tmaster[1], s_tservant[1], s_talkchar[1];
+extern const char s_player_2[UNSIZED], s_master[UNSIZED], s_servant[UNSIZED], s_tplayer[UNSIZED], s_tmaster[UNSIZED],
+    s_tservant[UNSIZED], s_talkchar[UNSIZED];
 }
 
 Actor *Actor_GetPartnerOrLeader(Actor *actor)

@@ -1,4 +1,5 @@
-extern int D_08AF4A7C[1];
+#include "game/unsized.h"
+extern int D_08AF4A7C[UNSIZED];
 extern int sceKernelLockLwMutex(void *, int, void *), sceKernelUnlockLwMutex(void *, int);
 extern void _sceSsVoice_getNoteOnCommon(int, int *, int *, int *, int *, int *, int *, int *);
 extern unsigned short sceSsNote2Pitch(unsigned short, short, unsigned short, short);

@@ -1,6 +1,7 @@
+#include "game/unsized.h"
 extern int D_08AF0D30, D_08AF0D60, D_08AF0F7C, D_08AF0F78;
-extern char D_08AF1108[1], D_08AF10F4[1];
-extern const char D_08A22384[1];
+extern char D_08AF1108[UNSIZED], D_08AF10F4[UNSIZED];
+extern const char D_08A22384[UNSIZED];
 extern void func_089848EC(int, const char *);
 extern void criCs_Enter(int);
 extern void criCs_Leave(int);

@@ -1,3 +1,4 @@
+#include "game/unsized.h"
 #include "game/force_inline.h"
 #include "game/actor.h"
 #include "game/actor_funcs.h"
@@ -28,21 +29,21 @@ using namespace vec_ops;
 
 extern "C" {
 void *LookParams_Ctor(void *);
-extern char D_08A2D478[1];
+extern char D_08A2D478[UNSIZED];
 double func_089952BC(double);
-extern const int g_HeadSkipBonesSakura[1];
-extern const int g_HeadSkipBonesWomanRin[1];
-extern const int g_HeadSkipBonesJinako[1];
-extern const int g_HeadSkipBonesRani[1];
-extern const int g_HeadSkipBones6And25[1];
-extern const int g_HeadSkipBones23And27[1];
+extern const int g_HeadSkipBonesSakura[UNSIZED];
+extern const int g_HeadSkipBonesWomanRin[UNSIZED];
+extern const int g_HeadSkipBonesJinako[UNSIZED];
+extern const int g_HeadSkipBonesRani[UNSIZED];
+extern const int g_HeadSkipBones6And25[UNSIZED];
+extern const int g_HeadSkipBones23And27[UNSIZED];
 extern float D_089A8530;
 extern float D_089A8534;
 extern float D_08A282D0;
 extern float D_08A282D4;
 extern const double g_LookAtMinDistance;
-extern const char g_BodySkipBonesJulius[1];
-extern const char g_BodySkipBones[1];
+extern const char g_BodySkipBonesJulius[UNSIZED];
+extern const char g_BodySkipBones[UNSIZED];
 }
 
 struct LookDirection {

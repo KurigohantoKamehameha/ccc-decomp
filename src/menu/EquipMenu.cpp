@@ -1,3 +1,4 @@
+#include "game/unsized.h"
 #include "game/dispatch.h"
 #include "game/layout_part_pos.h"
 #include "game/equip_menu.h"
@@ -58,14 +59,14 @@ extern const char *g_EquipMenuEquipIcon01Part;
 extern const char *g_EquipMenuEquipIcon02Part;
 extern const char *g_EquipMenuCodeIcon00Part;
 extern const char *g_EquipMenuSharX00Part;
-extern char g_EquipGlobalDtorNode[1];
+extern char g_EquipGlobalDtorNode[UNSIZED];
 extern Vec2 g_EquipDetailTextSize;
 void __record_needed_destruction(void *);
 extern ScreenStateFunc EquipMenu_NoState_method;
 extern const ScreenStateFunc EquipMenu_UpdateMain_method, EquipMenu_LoadPack_method, Equip_LoadAssets_method,
     EquipMenu_Finish_method, Equip_Unload_method;
-extern char s_pack_equip[1];
-extern const char s_fmt_02d[1];
+extern char s_pack_equip[UNSIZED];
+extern const char s_fmt_02d[UNSIZED];
 }
 
 bool EquipMenu_Open(int mode, int arg)

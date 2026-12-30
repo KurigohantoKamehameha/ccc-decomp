@@ -1,3 +1,4 @@
+#include "game/unsized.h"
 #include "game/dispatch.h"
 #include "game/layout_part_pos.h"
 #include "game/sg.h"
@@ -75,17 +76,19 @@ extern Pos2W g_SgProfileScale;
 extern Pos2W g_SgProfileTextSize;
 extern Vec2 g_SgTextSize;
 extern const char *g_SgPakExt;
-extern const char s_sg_unknown_name[1], s_chr_bg00_00[1], s_select[1], s_font_00_7[1], s_font_01_2[1],
-    s_interface_sg_sgselect_dat[1], s_interface_sg_sg_prof_dat[1], s_interface_sg_sg_details_dat[1],
-    s_interface_sg_sg_cursol_dat[1], s_interface_sg_sgselect_mob[1], s_interface_sg_sg_prof_mob[1],
-    s_interface_sg_sg_details_mob[1], s_interface_sg_sg_mot_mob_2[1], s_interface_sg_sgselect_tex_txb[1],
-    s_interface_sg_0000_bin[1], s_chr_img[1];
+extern const char s_sg_unknown_name[UNSIZED], s_chr_bg00_00[UNSIZED], s_select[UNSIZED], s_font_00_7[UNSIZED],
+    s_font_01_2[UNSIZED], s_interface_sg_sgselect_dat[UNSIZED], s_interface_sg_sg_prof_dat[UNSIZED],
+    s_interface_sg_sg_details_dat[UNSIZED], s_interface_sg_sg_cursol_dat[UNSIZED], s_interface_sg_sgselect_mob[UNSIZED],
+    s_interface_sg_sg_prof_mob[UNSIZED], s_interface_sg_sg_details_mob[UNSIZED], s_interface_sg_sg_mot_mob_2[UNSIZED],
+    s_interface_sg_sgselect_tex_txb[UNSIZED], s_interface_sg_0000_bin[UNSIZED], s_chr_img[UNSIZED];
 extern ScreenStateFunc Sg_NoState_method;
-extern char s_ssg_s_dat[], s_interface_sg[], s_ssg_s_txb[], s_pack_sg[1], s_pack_sg_pak[], s_profile[1], s_sg01_a[1],
-    s_sg02_a[1], s_sg03_a[1], s_sg04_a[1], s_pack_sg_chr_kia[1], s_pack_sg_chr_ksk[1], s_pack_sg_chr_ner[1],
-    s_pack_sg_chr_emi[1], s_pack_sg_chr_tam[1], s_pack_sg_chr_gil[1], s_pack_sg_chr_mll[1], s_pack_sg_chr_eli[1],
-    s_pack_sg_chr_zin[1], s_pack_sg_chr_psl[1], s_pack_sg_chr_ran[1], s_pack_sg_chr_rin[1], s_rin[1], s_ran[1],
-    s_psl[1], s_zin[1], s_eli[1], s_mll_2[1], s_ner[1], s_emi[1], s_tam[1], s_gil[1], s_ksk[1], s_kia[1];
+extern char s_ssg_s_dat[], s_interface_sg[], s_ssg_s_txb[], s_pack_sg[UNSIZED], s_pack_sg_pak[], s_profile[UNSIZED],
+    s_sg01_a[UNSIZED], s_sg02_a[UNSIZED], s_sg03_a[UNSIZED], s_sg04_a[UNSIZED], s_pack_sg_chr_kia[UNSIZED],
+    s_pack_sg_chr_ksk[UNSIZED], s_pack_sg_chr_ner[UNSIZED], s_pack_sg_chr_emi[UNSIZED], s_pack_sg_chr_tam[UNSIZED],
+    s_pack_sg_chr_gil[UNSIZED], s_pack_sg_chr_mll[UNSIZED], s_pack_sg_chr_eli[UNSIZED], s_pack_sg_chr_zin[UNSIZED],
+    s_pack_sg_chr_psl[UNSIZED], s_pack_sg_chr_ran[UNSIZED], s_pack_sg_chr_rin[UNSIZED], s_rin[UNSIZED], s_ran[UNSIZED],
+    s_psl[UNSIZED], s_zin[UNSIZED], s_eli[UNSIZED], s_mll_2[UNSIZED], s_ner[UNSIZED], s_emi[UNSIZED], s_tam[UNSIZED],
+    s_gil[UNSIZED], s_ksk[UNSIZED], s_kia[UNSIZED];
 extern const ScreenStateFunc Sg_UpdateOpen_method, Sg_LoadAssets_method, Sg_Unload_method, Sg_ReleasePack_method,
     Sg_Finish_method, Sg_UpdateMain_method, Sg_UpdateClose_method;
 }

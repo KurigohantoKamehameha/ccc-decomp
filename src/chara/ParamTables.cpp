@@ -1,3 +1,4 @@
+#include "game/unsized.h"
 #include "game/atk_data_globals.h"
 #include "game/cha_data_globals.h"
 #include "game/chara_flag_globals.h"
@@ -16,10 +17,10 @@
 #include "game/skill_data_globals.h"
 
 extern "C" {
-extern char s_paramData_ServentParamTbl_bin[1], s_paramData_MasterParamTbl_bin[1], s_paramData_EnemyParamTbl_bin[1],
-    s_paramData_AtkDataTbl_bin[1], s_paramData_EnemyAtkTbl_bin[1], s_paramData_MySvtSkillTbl_bin[1],
-    s_paramData_ServentAtkTbl_bin[1], s_paramData_SkillDataTbl_bin[1], s_paramData_chaDataTbl_sjis[1],
-    s_paramData_chrParamEx_cpxb[1];
+extern char s_paramData_ServentParamTbl_bin[UNSIZED], s_paramData_MasterParamTbl_bin[UNSIZED],
+    s_paramData_EnemyParamTbl_bin[UNSIZED], s_paramData_AtkDataTbl_bin[UNSIZED], s_paramData_EnemyAtkTbl_bin[UNSIZED],
+    s_paramData_MySvtSkillTbl_bin[UNSIZED], s_paramData_ServentAtkTbl_bin[UNSIZED],
+    s_paramData_SkillDataTbl_bin[UNSIZED], s_paramData_chaDataTbl_sjis[UNSIZED], s_paramData_chrParamEx_cpxb[UNSIZED];
 }
 
 int Level_GetNextExp(int level)

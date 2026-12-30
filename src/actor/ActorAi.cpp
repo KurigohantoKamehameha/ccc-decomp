@@ -1,3 +1,4 @@
+#include "game/unsized.h"
 #include "game/script_state.h"
 #include "game/motion_set.h"
 #include "game/mem_globals.h"
@@ -66,7 +67,7 @@ using namespace vec_ops;
 
 extern "C" {
 extern const double g_TurnActionAngle;
-extern const char s_hunt_e[1], s_mll[1];
+extern const char s_hunt_e[UNSIZED], s_mll[UNSIZED];
 }
 
 int Actor_GetReactionAction(Actor *actor)

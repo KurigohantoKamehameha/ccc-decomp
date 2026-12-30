@@ -1,3 +1,4 @@
+#include "game/unsized.h"
 #include "game/character_data.h"
 #include "game/chara_data_flags.h"
 #include "game/save.h"
@@ -16,20 +17,20 @@
 #include "game/effect_system_funcs.h"
 
 extern "C" {
-extern const char s_chr_s_04d_1d_1d_psp_ex_Im_2[1];
-extern const char s_chr_s_04d_1d_1d_psp_Im_2[1];
-extern const char s_chr_s_04d_psp_Im_2[1];
-extern const char s_chr_s_0002_d_ex_mob_2[1];
-extern const char s_chr_s_0002_d_mob_2[1];
-extern const char s_chr_s_0002_mob_2[1];
-extern const char s_chr_s_0005_d_mob_2[1];
-extern const char s_chr_s_0005_mob_2[1];
-extern const char s_chr_s_0004_tab_2[1];
-extern const char s_chr_s_0001_d_ex_txb[1];
-extern const char s_chr_s_0001_d_txb[1];
-extern const char s_chr_s_0001_txb[1];
-extern const char s_effect_field_ef_s_ex_efp[1];
-extern const char s_effect_field_ef_s_efp[1];
+extern const char s_chr_s_04d_1d_1d_psp_ex_Im_2[UNSIZED];
+extern const char s_chr_s_04d_1d_1d_psp_Im_2[UNSIZED];
+extern const char s_chr_s_04d_psp_Im_2[UNSIZED];
+extern const char s_chr_s_0002_d_ex_mob_2[UNSIZED];
+extern const char s_chr_s_0002_d_mob_2[UNSIZED];
+extern const char s_chr_s_0002_mob_2[UNSIZED];
+extern const char s_chr_s_0005_d_mob_2[UNSIZED];
+extern const char s_chr_s_0005_mob_2[UNSIZED];
+extern const char s_chr_s_0004_tab_2[UNSIZED];
+extern const char s_chr_s_0001_d_ex_txb[UNSIZED];
+extern const char s_chr_s_0001_d_txb[UNSIZED];
+extern const char s_chr_s_0001_txb[UNSIZED];
+extern const char s_effect_field_ef_s_ex_efp[UNSIZED];
+extern const char s_effect_field_ef_s_efp[UNSIZED];
 }
 
 void Chara_LoadModelFiles(CharacterData *model, int flags, int unused, int motion, unsigned char async)

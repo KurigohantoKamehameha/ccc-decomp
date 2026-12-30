@@ -1,5 +1,6 @@
+#include "game/unsized.h"
 struct Entry { int id; char pad04[0x38]; int done; };
-extern const char D_08A235E8[1];
+extern const char D_08A235E8[UNSIZED];
 extern struct Entry *func_0897A4AC(int);
 extern int func_08979C94(int);
 extern void func_089848EC(int, const char *);

@@ -1,3 +1,4 @@
+#include "game/unsized.h"
 #include "game/dispatch.h"
 #include "game/layout_part_pos.h"
 #include "game/force_inline.h"
@@ -95,30 +96,39 @@ extern const char *g_CmdPanelIcon00Part;
 extern const char *g_CmdPanelIcon02Part;
 extern const char *g_CmdPanelIcon01Part;
 extern int g_CmdPanelPriority;
-extern const char s_fmt_s_2[1], s_fmt_d[1], s_damage_pc[1], s_damage_enm[1], s_log_pc_bg[1], s_log_enm_bg[1], s_icon[1],
-    s_list_font[1], s_list_no_00[1], s_stock[1], s_battle_interface_result_00_txb[1],
-    s_battle_interface_result_all_00_dat[1], s_cmd_pc_00[1], s_cmd_enm_00[1], s_name_02[1], s_btl_name_00[1],
-    s_btl_name_01[1], s_act_no_00[1], s_turn_no_00[1], s_turn_no_01[1], s_turn_name[1],
-    s_battle_interface_vs_btl_vs_dat[1], s_battle_interface_vs_btl_vs_mob[1], s_battle_interface_vs_btl_vs_txb[1],
-    s_shar_32x32_00[1], s_name_00[1], s_name_01[1], s_tarot01_00[1], s_tarot01_01[1], s_tarot01_02[1], s_chain_pc[1],
-    s_chain_no_pc[1], s_chain_enm[1], s_chain_no_enm[1], s_cmd_pc_01[1], s_cmd_enm_01[1], s_bst_font_pc[1],
-    s_bst_icon_pc[1], s_bst_font_enm[1], s_bst_icon_enm[1], s_bst_icon_00[1], s_bst_icon_01[1], s_mp[1], s_master_2[1],
-    s_mst_mp[1], s_mst_mpgage[1], s_dmg_no[1], s_help_icon[1], s_skl_font_pc[1], s_skl_font_enm[1], s_help_font[1],
-    s_battle_interface_btl_menu_dat[1], s_battle_interface_btl_skill_window_dat[1],
-    s_battle_interface_btl_dmg_00_dat[1], s_battle_interface_btl_dmg_01_dat[1], s_battle_interface_btl_even_dat[1],
-    s_battle_interface_btl_hel_00_dat[1], s_battle_interface_btl_hel_01_dat[1], s_battle_interface_matrix_dir_02_dat[1],
-    s_battle_interface_btl_brk_00_dat[1], s_battle_interface_btl_chain_dat[1], s_battle_interface_btl_menu_mob[1],
-    s_battle_interface_btl_menu_txb[1], s_battle_interface_matrix_dir_02_txb[1], s_battle_interface_btl_msg_bin[1],
-    s_battle_interface_btl_warning_00_dat[1], s_battle_interface_btl_warning_00_txb[1], s_shar_32x32_07[1],
-    s_btl_fgt_00[1], s_btl_fgt_01[1], s_btl_fgt_02[1], s_btl_no_01_01[1], s_btl_no_01_02[1], s_btl_no_01_03[1],
-    s_btl_no_01_04[1], s_btl_no_01_05[1], s_btl_no_01_06[1], s_btl_no_bg01[1], s_btl_no_bg02[1], s_btl_no_bg03[1],
-    s_btl_no_bg04[1], s_btl_no_bg05[1], s_btl_no_bg06[1], s_btl_sign_00[1], s_shar_32x32_01[1], s_btl_cgrbg_00_01[1],
-    s_btl_cgrbg_00_02[1], s_btl_cgrbg_00_03[1], s_btl_cgrbg_00_04[1], s_btl_cgrbg_00_05[1], s_btl_cgrbg_00_06[1],
-    s_btl_cgrbg_01_01[1], s_btl_cgrbg_01_02[1], s_btl_cgrbg_01_03[1], s_btl_cgrbg_01_04[1], s_btl_cgrbg_01_05[1],
-    s_btl_cgrbg_01_06[1], s_btl_csr_00[1], s_cdc_icon_pc[1], s_cdc_bg_pc[1], s_cdc_icon_enm[1], s_cdc_bg_enm[1],
-    s_hp_gage_pc[1], s_mp_gage_pc[1], s_hp_gage_enm[1], s_skl_bg[1], s_csr[1], s_shar_32x32_02[1], s_btl_spt_bg[1],
-    s_seal_02[1], s_seal_01_01[1], s_btl_slt_08[1], s_btl_slt_01[1], s_seal_01_02[1], s_seal_01_00[1],
-    s_btl_no_03_00[1], s_btl_spt_00[1], s_btl_spt_01[1], s_fmt_s_s_2[1], s_not_an_item[1];
+extern const char s_fmt_s_2[UNSIZED], s_fmt_d[UNSIZED], s_damage_pc[UNSIZED], s_damage_enm[UNSIZED],
+    s_log_pc_bg[UNSIZED], s_log_enm_bg[UNSIZED], s_icon[UNSIZED], s_list_font[UNSIZED], s_list_no_00[UNSIZED],
+    s_stock[UNSIZED], s_battle_interface_result_00_txb[UNSIZED], s_battle_interface_result_all_00_dat[UNSIZED],
+    s_cmd_pc_00[UNSIZED], s_cmd_enm_00[UNSIZED], s_name_02[UNSIZED], s_btl_name_00[UNSIZED], s_btl_name_01[UNSIZED],
+    s_act_no_00[UNSIZED], s_turn_no_00[UNSIZED], s_turn_no_01[UNSIZED], s_turn_name[UNSIZED],
+    s_battle_interface_vs_btl_vs_dat[UNSIZED], s_battle_interface_vs_btl_vs_mob[UNSIZED],
+    s_battle_interface_vs_btl_vs_txb[UNSIZED], s_shar_32x32_00[UNSIZED], s_name_00[UNSIZED], s_name_01[UNSIZED],
+    s_tarot01_00[UNSIZED], s_tarot01_01[UNSIZED], s_tarot01_02[UNSIZED], s_chain_pc[UNSIZED], s_chain_no_pc[UNSIZED],
+    s_chain_enm[UNSIZED], s_chain_no_enm[UNSIZED], s_cmd_pc_01[UNSIZED], s_cmd_enm_01[UNSIZED], s_bst_font_pc[UNSIZED],
+    s_bst_icon_pc[UNSIZED], s_bst_font_enm[UNSIZED], s_bst_icon_enm[UNSIZED], s_bst_icon_00[UNSIZED],
+    s_bst_icon_01[UNSIZED], s_mp[UNSIZED], s_master_2[UNSIZED], s_mst_mp[UNSIZED], s_mst_mpgage[UNSIZED],
+    s_dmg_no[UNSIZED], s_help_icon[UNSIZED], s_skl_font_pc[UNSIZED], s_skl_font_enm[UNSIZED], s_help_font[UNSIZED],
+    s_battle_interface_btl_menu_dat[UNSIZED], s_battle_interface_btl_skill_window_dat[UNSIZED],
+    s_battle_interface_btl_dmg_00_dat[UNSIZED], s_battle_interface_btl_dmg_01_dat[UNSIZED],
+    s_battle_interface_btl_even_dat[UNSIZED], s_battle_interface_btl_hel_00_dat[UNSIZED],
+    s_battle_interface_btl_hel_01_dat[UNSIZED], s_battle_interface_matrix_dir_02_dat[UNSIZED],
+    s_battle_interface_btl_brk_00_dat[UNSIZED], s_battle_interface_btl_chain_dat[UNSIZED],
+    s_battle_interface_btl_menu_mob[UNSIZED], s_battle_interface_btl_menu_txb[UNSIZED],
+    s_battle_interface_matrix_dir_02_txb[UNSIZED], s_battle_interface_btl_msg_bin[UNSIZED],
+    s_battle_interface_btl_warning_00_dat[UNSIZED], s_battle_interface_btl_warning_00_txb[UNSIZED],
+    s_shar_32x32_07[UNSIZED], s_btl_fgt_00[UNSIZED], s_btl_fgt_01[UNSIZED], s_btl_fgt_02[UNSIZED],
+    s_btl_no_01_01[UNSIZED], s_btl_no_01_02[UNSIZED], s_btl_no_01_03[UNSIZED], s_btl_no_01_04[UNSIZED],
+    s_btl_no_01_05[UNSIZED], s_btl_no_01_06[UNSIZED], s_btl_no_bg01[UNSIZED], s_btl_no_bg02[UNSIZED],
+    s_btl_no_bg03[UNSIZED], s_btl_no_bg04[UNSIZED], s_btl_no_bg05[UNSIZED], s_btl_no_bg06[UNSIZED],
+    s_btl_sign_00[UNSIZED], s_shar_32x32_01[UNSIZED], s_btl_cgrbg_00_01[UNSIZED], s_btl_cgrbg_00_02[UNSIZED],
+    s_btl_cgrbg_00_03[UNSIZED], s_btl_cgrbg_00_04[UNSIZED], s_btl_cgrbg_00_05[UNSIZED], s_btl_cgrbg_00_06[UNSIZED],
+    s_btl_cgrbg_01_01[UNSIZED], s_btl_cgrbg_01_02[UNSIZED], s_btl_cgrbg_01_03[UNSIZED], s_btl_cgrbg_01_04[UNSIZED],
+    s_btl_cgrbg_01_05[UNSIZED], s_btl_cgrbg_01_06[UNSIZED], s_btl_csr_00[UNSIZED], s_cdc_icon_pc[UNSIZED],
+    s_cdc_bg_pc[UNSIZED], s_cdc_icon_enm[UNSIZED], s_cdc_bg_enm[UNSIZED], s_hp_gage_pc[UNSIZED], s_mp_gage_pc[UNSIZED],
+    s_hp_gage_enm[UNSIZED], s_skl_bg[UNSIZED], s_csr[UNSIZED], s_shar_32x32_02[UNSIZED], s_btl_spt_bg[UNSIZED],
+    s_seal_02[UNSIZED], s_seal_01_01[UNSIZED], s_btl_slt_08[UNSIZED], s_btl_slt_01[UNSIZED], s_seal_01_02[UNSIZED],
+    s_seal_01_00[UNSIZED], s_btl_no_03_00[UNSIZED], s_btl_spt_00[UNSIZED], s_btl_spt_01[UNSIZED], s_fmt_s_s_2[UNSIZED],
+    s_not_an_item[UNSIZED];
 }
 
 void BattleHud_DrawImageRect(unsigned int color, int texture, int, int mode, int priority, float x, float y,

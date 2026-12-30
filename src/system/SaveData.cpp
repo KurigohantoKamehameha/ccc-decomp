@@ -1,3 +1,4 @@
+#include "game/unsized.h"
 #include "game/file_funcs.h"
 #include "game/font_globals.h"
 #include "game/glyph_map_funcs.h"
@@ -14,32 +15,32 @@
 #include "game/chara_ids.h"
 
 extern "C" {
-extern char g_SaveIconPaths[1];
-extern char D_08A1D0A8[1];
-extern char D_08A1D0E8[1];
-extern char D_08A1D110[1];
-extern char D_08A1D12C[1];
-extern char D_08A1D130[1];
-extern char D_08A1D134[1];
-extern char D_08A1D140[1];
-extern char D_08A1D14C[1];
-extern char D_08A1D158[1];
-extern char D_08A1D168[1];
+extern char g_SaveIconPaths[UNSIZED];
+extern char D_08A1D0A8[UNSIZED];
+extern char D_08A1D0E8[UNSIZED];
+extern char D_08A1D110[UNSIZED];
+extern char D_08A1D12C[UNSIZED];
+extern char D_08A1D130[UNSIZED];
+extern char D_08A1D134[UNSIZED];
+extern char D_08A1D140[UNSIZED];
+extern char D_08A1D14C[UNSIZED];
+extern char D_08A1D158[UNSIZED];
+extern char D_08A1D168[UNSIZED];
 extern int g_SaveTitleNamesReady;
-extern const char D_08A1D190[1];
-extern const char D_08A1D198[1];
-extern const char D_08A1D1A8[1];
-extern const char D_08A1D1B0[1];
-extern const char D_08A1D1BC[1];
-extern const char D_08A1D1C4[1];
-extern const char D_08A1D1CC[1];
-extern const char D_08A1D1D4[1];
-extern const char D_08A1D1DC[1];
-extern const char D_08A1D1E4[1];
-extern const char D_08A1D1EC[1];
-extern const char D_08A1D1F4[1];
-extern const char D_08A1D1FC[1];
-extern const char D_08A1D200[1];
+extern const char D_08A1D190[UNSIZED];
+extern const char D_08A1D198[UNSIZED];
+extern const char D_08A1D1A8[UNSIZED];
+extern const char D_08A1D1B0[UNSIZED];
+extern const char D_08A1D1BC[UNSIZED];
+extern const char D_08A1D1C4[UNSIZED];
+extern const char D_08A1D1CC[UNSIZED];
+extern const char D_08A1D1D4[UNSIZED];
+extern const char D_08A1D1DC[UNSIZED];
+extern const char D_08A1D1E4[UNSIZED];
+extern const char D_08A1D1EC[UNSIZED];
+extern const char D_08A1D1F4[UNSIZED];
+extern const char D_08A1D1FC[UNSIZED];
+extern const char D_08A1D200[UNSIZED];
 }
 
 void SaveData_SetIsClearData(unsigned char isClearData)

@@ -1,6 +1,7 @@
+#include "game/unsized.h"
 struct S1;
 struct S1 { char pad0[0xC]; int fC; };
-extern "C" char D_08A23E88[1];
+extern "C" char D_08A23E88[UNSIZED];
 extern "C" void func_089848EC(int, void*);
 extern "C" void func_0897C868(S1*);
 extern "C" void func_0897C8E0(S1*);

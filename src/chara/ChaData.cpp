@@ -1,3 +1,4 @@
+#include "game/unsized.h"
 #include "game/cha_data_funcs.h"
 #include "game/cha_data_globals.h"
 #include "game/chara_globals.h"
@@ -7,7 +8,7 @@
 #include "game/libc_funcs.h"
 
 extern "C" {
-extern char s_cmn_chr_tbl_dat[1];
+extern char s_cmn_chr_tbl_dat[UNSIZED];
 }
 
 void CharaTable_Load(void)

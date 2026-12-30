@@ -1,3 +1,4 @@
+#include "game/unsized.h"
 #include "game/reizyu.h"
 #include "game/layout.h"
 #include "game/layout_funcs.h"
@@ -59,9 +60,9 @@ void Reizyu_Draw(Reizyu *reizyu)
     Layout_Draw(&reizyu->layout);
 }
 
-extern char s_interface_reizyu_rei_00_dat[1];
-extern char s_interface_reizyu_rei_00_mob[1];
-extern char s_interface_reizyu_rei_00_txb[1];
+extern char s_interface_reizyu_rei_00_dat[UNSIZED];
+extern char s_interface_reizyu_rei_00_mob[UNSIZED];
+extern char s_interface_reizyu_rei_00_txb[UNSIZED];
 
 unsigned int *Reizyu_LoadAssets(Reizyu *reizyu, int kind)
 {

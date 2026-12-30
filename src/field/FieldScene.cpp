@@ -1,3 +1,4 @@
+#include "game/unsized.h"
 #include "game/field_scene.h"
 #include "game/actor_actions.h"
 #include "game/actor_funcs.h"
@@ -78,7 +79,7 @@
 
 extern "C" {
 extern void *__vec_new(void *, int, int, void *);
-extern char s_shab_pay_01[1], s_E_RED_01[1], s_E_RED_02[1];
+extern char s_shab_pay_01[UNSIZED], s_E_RED_01[UNSIZED], s_E_RED_02[UNSIZED];
 }
 
 void FieldScene_DestroyStub(void)

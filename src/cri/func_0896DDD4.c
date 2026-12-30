@@ -1,6 +1,7 @@
+#include "game/unsized.h"
 typedef struct Cfg { int a0, a4, a8, aC, a10, a14, a18, a1C, a20, a24, a28, a2C; } Cfg;
 typedef struct Bin { int a, b, c; } Bin;
-extern char D_08A213A8[1];
+extern char D_08A213A8[UNSIZED];
 int criFs_InitializeLibrary(Cfg *);
 int func_0896E498(Cfg *, int *);
 int func_0896F400(int, int);

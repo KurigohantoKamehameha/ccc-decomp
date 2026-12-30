@@ -1,3 +1,4 @@
+#include "game/unsized.h"
 #include "game/sound.h"
 #include "game/at3_funcs.h"
 #include "game/at3_globals.h"
@@ -749,7 +750,7 @@ struct VoiceEntry {
 };
 
 extern "C" {
-extern const struct VoiceEntry D_08A027DC[1];
+extern const struct VoiceEntry D_08A027DC[UNSIZED];
 }
 
 int Sound_PlayVoice(Sound *sound, int id, int channel, unsigned char resume, int fade, int volume)

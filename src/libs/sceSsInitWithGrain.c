@@ -1,6 +1,7 @@
+#include "game/unsized.h"
 extern int D_08A2C490;
 extern int D_08AF4A78;
-extern int D_08AF4A7C[1];
+extern int D_08AF4A7C[UNSIZED];
 extern void *D_08AF4878[0x80];
 extern const char D_08A212E8[];
 extern int sceKernelCreateLwMutex(void *, const char *, int, int, void *);

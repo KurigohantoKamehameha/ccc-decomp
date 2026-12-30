@@ -1,3 +1,4 @@
+#include "game/unsized.h"
 #include "game/dispatch.h"
 #include "game/select_globals.h"
 #include "game/select_funcs.h"
@@ -262,7 +263,7 @@ typedef struct Ent {
 } Ent;
 
 extern "C" {
-extern Ent g_DungeonSelectFloorImages[1];
+extern Ent g_DungeonSelectFloorImages[UNSIZED];
 }
 
 void DungeonSelect_RefreshFloors(char *screen, int selected)

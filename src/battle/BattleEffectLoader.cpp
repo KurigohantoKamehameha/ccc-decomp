@@ -1,3 +1,4 @@
+#include "game/unsized.h"
 #include "game/chara_funcs.h"
 #include "game/libc_funcs.h"
 #include "game/battle.h"
@@ -13,7 +14,7 @@
 #include "game/chara_ids.h"
 
 extern "C" {
-extern const char s_pack_0000_btl_cmn_eft[1], s_pack_0001_btl_s_d_mot[1], s_pack_0001_btl_s_mot[1];
+extern const char s_pack_0000_btl_cmn_eft[UNSIZED], s_pack_0001_btl_s_d_mot[UNSIZED], s_pack_0001_btl_s_mot[UNSIZED];
 
 inline bool IsPlayer(int id)
 {

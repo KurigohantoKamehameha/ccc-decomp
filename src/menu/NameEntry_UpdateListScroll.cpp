@@ -1,3 +1,4 @@
+#include "game/unsized.h"
 #include "game/screen_state.h"
 #include "game/layout.h"
 #include "game/char_table_funcs.h"
@@ -32,7 +33,7 @@ struct NameEntry {
     unsigned char scrollLocked;
 };
 
-extern const char s_tab_add[1], s_select_base_add[1];
+extern const char s_tab_add[UNSIZED], s_select_base_add[UNSIZED];
 extern const ScreenStateFunc NameEntry_UpdateMessage_method;
 }
 

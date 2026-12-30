@@ -1,3 +1,4 @@
+#include "game/unsized.h"
 #include "game/chara_assets_funcs.h"
 #include "game/chara_assets_globals.h"
 #include "game/chara_ids.h"
@@ -13,7 +14,7 @@
 extern "C" {
 extern char *g_CharaAssetsPakExt;
 extern char *g_CharaAssetsPakExt2;
-extern const char s_pack_sta_chara_pack_02d_02d[1], s_interface_chara_sta_cha_02d_02d_txb[1];
+extern const char s_pack_sta_chara_pack_02d_02d[UNSIZED], s_interface_chara_sta_cha_02d_02d_txb[UNSIZED];
 }
 
 int CharaRes_AllReady(void)

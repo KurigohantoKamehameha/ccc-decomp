@@ -1,3 +1,4 @@
+#include "game/unsized.h"
 #include "game/flow_state_globals.h"
 #include "game/heap_funcs.h"
 #include "game/load_wait_funcs.h"
@@ -5,7 +6,7 @@
 #include "game/load_wait_state_globals.h"
 
 extern "C" {
-extern char s_p_Game2_Fate_Fate_IePSPlib_System_IePSPMemory_h[1];
+extern char s_p_Game2_Fate_Fate_IePSPlib_System_IePSPMemory_h[UNSIZED];
 }
 
 inline void *operator new(unsigned int, void *p)

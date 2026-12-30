@@ -1,3 +1,4 @@
+#include "game/unsized.h"
 #include "game/dispatch.h"
 #include "game/task_globals.h"
 #define Menu DeadEnd
@@ -26,8 +27,9 @@ extern int __record_needed_destruction(void *);
 extern ScreenStateFunc DeadEnd_NoState_method;
 extern const ScreenStateFunc DeadEnd_UpdateMain_method, DeadEnd_LoadAssets_method, DeadEnd_Unload_method,
     DeadEnd_ReleasePack_method, DeadEnd_Finish_method;
-extern const char s_interface_deadend_deadend_txb[1], s_interface_deadend_badend_txb[1],
-    s_interface_deadend_neverend_txb[1], s_interface_deadend_fin_txb[1], s_interface_deadend_continued_txb[1];
+extern const char s_interface_deadend_deadend_txb[UNSIZED], s_interface_deadend_badend_txb[UNSIZED],
+    s_interface_deadend_neverend_txb[UNSIZED], s_interface_deadend_fin_txb[UNSIZED],
+    s_interface_deadend_continued_txb[UNSIZED];
 }
 
 int DeadEnd_Open(int fadeFrames, int kind)

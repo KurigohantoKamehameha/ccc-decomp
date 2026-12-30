@@ -1,3 +1,4 @@
+#include "game/unsized.h"
 #include "game/dispatch.h"
 #include "game/layout_part_pos.h"
 #include "game/render_task.h"
@@ -43,7 +44,7 @@
 #include "game/vec_copy.h"
 
 extern "C" {
-extern int g_OsiokiStages[1];
+extern int g_OsiokiStages[UNSIZED];
 extern StateOf<OsiokiParams> *OsiokiState_Ctor(StateOf<OsiokiParams> *s);
 extern char g_OsiokiPakPath[64];
 extern char g_OsiokiDatPath[];
@@ -60,12 +61,15 @@ int printf(const char *, ...);
 extern ScreenStateFunc Osioki_NoState_method;
 extern const ScreenStateFunc Osioki_UpdateMain_method, Osioki_LoadPack_method, Osioki_LoadAssets_method,
     Osioki_Unload_method, Osioki_UpdateClose_method, Osioki_UpdateOpen_method;
-extern const char s_pack_osioki[1], s_pack_osioki_s[1], s_pack_osioki_s_pak[1], s_os_hp_00[1], s_sg_bg[1], s_bg_00[1],
-    s_list_add02_01[1], s_list_add02_02[1], s_cursor00[1], s_index_d[1], s_answer[1];
-extern char s_sos_s_dat[], s_interface_osioki[], s_sos_s_txb[], s_interface_osioki_msg_bin[1],
-    s_effect_field_ef_evt_Punish_efp[1], s_interface_osioki_os_start_dat[1], s_interface_osioki_os_select_dat[1],
-    s_interface_osioki_os_cur_dat[1], s_interface_osioki_os_filter_dat[1], s_interface_osioki_os_hp_all_dat[1],
-    s_interface_osioki_os_mot_mob[1], s_interface_sg_sg_mot_mob[1], s_interface_osioki_os_select_txb[1];
+extern const char s_pack_osioki[UNSIZED], s_pack_osioki_s[UNSIZED], s_pack_osioki_s_pak[UNSIZED], s_os_hp_00[UNSIZED],
+    s_sg_bg[UNSIZED], s_bg_00[UNSIZED], s_list_add02_01[UNSIZED], s_list_add02_02[UNSIZED], s_cursor00[UNSIZED],
+    s_index_d[UNSIZED], s_answer[UNSIZED];
+extern char s_sos_s_dat[], s_interface_osioki[], s_sos_s_txb[], s_interface_osioki_msg_bin[UNSIZED],
+    s_effect_field_ef_evt_Punish_efp[UNSIZED], s_interface_osioki_os_start_dat[UNSIZED],
+    s_interface_osioki_os_select_dat[UNSIZED], s_interface_osioki_os_cur_dat[UNSIZED],
+    s_interface_osioki_os_filter_dat[UNSIZED], s_interface_osioki_os_hp_all_dat[UNSIZED],
+    s_interface_osioki_os_mot_mob[UNSIZED], s_interface_sg_sg_mot_mob[UNSIZED],
+    s_interface_osioki_os_select_txb[UNSIZED];
 }
 
 struct T;
@@ -387,7 +391,7 @@ void Osioki_Unload(Osioki *screen)
 }
 
 extern const ScreenStateFunc Osioki_Finish_method;
-extern char s_pack_osioki_pak[1];
+extern char s_pack_osioki_pak[UNSIZED];
 
 void Osioki_ReleasePack(Osioki *osioki)
 {

@@ -1,4 +1,5 @@
-extern "C" char D_08AF1534[1];
+#include "game/unsized.h"
+extern "C" char D_08AF1534[UNSIZED];
 extern "C" int D_08AF150C;
 extern "C" void func_0897E534(int);
 extern "C" void func_08984668(void*, int);

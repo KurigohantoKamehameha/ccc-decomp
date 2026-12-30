@@ -1,3 +1,4 @@
+#include "game/unsized.h"
 #include "game/day_funcs.h"
 #include "game/equip_funcs.h"
 #include "game/item_funcs.h"
@@ -10,15 +11,15 @@
 #include "game/chara_ids.h"
 
 extern "C" {
-extern int g_Flag42Items[1];
-extern int g_PlayerCostumesMale[1];
-extern int g_PlayerCostumesFemale[1];
+extern int g_Flag42Items[UNSIZED];
+extern int g_PlayerCostumesMale[UNSIZED];
+extern int g_PlayerCostumesFemale[UNSIZED];
 extern int g_ServantCostumes0;
 extern int g_ServantCostumes1;
 extern int g_ServantCostumes2;
 extern int g_ServantCostumes3;
-extern int g_RoomExtraItem0[1];
-extern int g_RoomExtraItem1[1];
+extern int g_RoomExtraItem0[UNSIZED];
+extern int g_RoomExtraItem1[UNSIZED];
 extern int g_RoomCostumes0;
 extern int g_RoomCostumes1;
 extern const int g_RoundTriggerItems[7][2];

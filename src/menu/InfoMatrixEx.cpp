@@ -1,3 +1,4 @@
+#include "game/unsized.h"
 #include "game/flag_funcs.h"
 #include "game/info_matrix.h"
 #include "game/info_matrix_ex_funcs.h"
@@ -10,7 +11,7 @@
 
 extern "C" {
 extern const int g_InfoMatrixIconImages[12];
-extern char s_mtx_cha_s[1];
+extern char s_mtx_cha_s[UNSIZED];
 }
 
 void InfoMatrixEx_SetCharacterImage(InfoMatrix *matrix, int image)

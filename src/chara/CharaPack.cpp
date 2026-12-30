@@ -1,3 +1,4 @@
+#include "game/unsized.h"
 #include "game/array_funcs.h"
 #include "game/actor_funcs.h"
 #include "game/chara_ids.h"
@@ -10,15 +11,16 @@
 #include "game/vec.h"
 
 extern "C" {
-extern const char s_pack_chara_pack_s_1d_pak[1], s_pack_chara_pack_s_1d_1d_pak[1], s_pack_chara_pack_s_d_pak[1],
-    s_pack_chara_pack_s_pak[1], s_pack_chara_pack_s_d_pak_2[1], s_pack_chara_pack_ner_2_pak[1],
-    s_pack_chara_pack_emi_2_pak[1], s_pack_chara_pack_emi_3_pak[1], s_pack_chara_pack_tam_2_pak[1],
-    s_pack_chara_pack_tam_3_pak[1], s_pack_chara_pack_rin_2_pak[1], s_pack_chara_pack_gil_2_pak[1],
-    s_pack_chara_pack_gaw_2_pak[1], s_pack_chara_pack_rob_2_pak[1], s_pack_chara_pack_s_1d_1d[1],
-    s_pack_chara_pack_s_d[1], s_pack_chara_pack_s_d_2[1], s_pack_chara_pack_ner_2[1], s_pack_chara_pack_emi_2[1],
-    s_pack_chara_pack_emi_3[1], s_pack_chara_pack_tam_2[1], s_pack_chara_pack_tam_3[1], s_pack_chara_pack_rin_2[1],
-    s_pack_chara_pack_gil_2[1], s_pack_chara_pack_gaw_2[1], s_pack_chara_pack_rob_2[1];
-extern char s_pack_chara_pack_s_1d[1], s_pack_chara_pack_s[1];
+extern const char s_pack_chara_pack_s_1d_pak[UNSIZED], s_pack_chara_pack_s_1d_1d_pak[UNSIZED],
+    s_pack_chara_pack_s_d_pak[UNSIZED], s_pack_chara_pack_s_pak[UNSIZED], s_pack_chara_pack_s_d_pak_2[UNSIZED],
+    s_pack_chara_pack_ner_2_pak[UNSIZED], s_pack_chara_pack_emi_2_pak[UNSIZED], s_pack_chara_pack_emi_3_pak[UNSIZED],
+    s_pack_chara_pack_tam_2_pak[UNSIZED], s_pack_chara_pack_tam_3_pak[UNSIZED], s_pack_chara_pack_rin_2_pak[UNSIZED],
+    s_pack_chara_pack_gil_2_pak[UNSIZED], s_pack_chara_pack_gaw_2_pak[UNSIZED], s_pack_chara_pack_rob_2_pak[UNSIZED],
+    s_pack_chara_pack_s_1d_1d[UNSIZED], s_pack_chara_pack_s_d[UNSIZED], s_pack_chara_pack_s_d_2[UNSIZED],
+    s_pack_chara_pack_ner_2[UNSIZED], s_pack_chara_pack_emi_2[UNSIZED], s_pack_chara_pack_emi_3[UNSIZED],
+    s_pack_chara_pack_tam_2[UNSIZED], s_pack_chara_pack_tam_3[UNSIZED], s_pack_chara_pack_rin_2[UNSIZED],
+    s_pack_chara_pack_gil_2[UNSIZED], s_pack_chara_pack_gaw_2[UNSIZED], s_pack_chara_pack_rob_2[UNSIZED];
+extern char s_pack_chara_pack_s_1d[UNSIZED], s_pack_chara_pack_s[UNSIZED];
 }
 
 int CharaPack_IsRequestComplete(CharaPackInfo *info)

@@ -1,5 +1,6 @@
+#include "game/unsized.h"
 struct Reader { char pad00[8]; int f08; char f0C[0xA0]; int fAC; char padB0[4]; int status; char padB8[0xC]; char lock[0x10]; int fD4, fD8, fDC, fE0; char padE4[0x1C]; int f100; };
-extern const char D_08A23ABC[1];
+extern const char D_08A23ABC[UNSIZED];
 extern struct { long long limit; } D_08AF14F8;
 extern int func_08984348(void *, int);
 extern void func_08984A78(int, const char *, int);

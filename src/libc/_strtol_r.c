@@ -1,5 +1,6 @@
+#include "game/unsized.h"
 typedef unsigned int __uint32_t;
-extern const char _ctype_[1];
+extern const char _ctype_[UNSIZED];
 typedef long time_t;
 struct timespec {
   time_t tv_sec;

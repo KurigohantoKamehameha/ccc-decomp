@@ -1,5 +1,6 @@
+#include "game/unsized.h"
 struct Groups { char pad00[0xC]; int table; char pad10[8]; int count; };
-extern const char D_08A24A68[1], D_08A24A70[1];
+extern const char D_08A24A68[UNSIZED], D_08A24A70[UNSIZED];
 extern int strlen(const char *);
 extern const char *func_08980A68(int, int, const char *);
 extern int func_08980A10(int, int, const char *);

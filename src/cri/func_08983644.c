@@ -1,4 +1,5 @@
-extern char D_08A248F8[1];
+#include "game/unsized.h"
+extern char D_08A248F8[UNSIZED];
 extern char *D_08AF2554;
 void func_08983644(int *a)
 {

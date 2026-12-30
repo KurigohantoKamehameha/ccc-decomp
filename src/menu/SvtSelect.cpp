@@ -1,3 +1,4 @@
+#include "game/unsized.h"
 #include "game/dispatch.h"
 #include "game/layout_part_pos.h"
 #include "game/svt_select.h"
@@ -41,8 +42,8 @@ extern StateOf<SvtSelectParams> *SvtSelectState_Ctor(StateOf<SvtSelectParams> *s
 extern ScreenStateFunc SvtSelect_NoState_method;
 extern const ScreenStateFunc SvtSelect_UpdateOpen_method, SvtSelect_UpdateMain_method, SvtSelect_UpdateClose_method,
     SvtSelect_LoadAssets_method, SvtSelect_Unload_method, SvtSelect_Finish_method;
-extern char s_interface_svtselect_msg_bin[1], s_interface_svtselect_svt_select_dat[1],
-    s_interface_svtselect_svt_select_mob[1], s_interface_svtselect_svt_select_txb[1];
+extern char s_interface_svtselect_msg_bin[UNSIZED], s_interface_svtselect_svt_select_dat[UNSIZED],
+    s_interface_svtselect_svt_select_mob[UNSIZED], s_interface_svtselect_svt_select_txb[UNSIZED];
 }
 
 bool SvtSelect_Open(void)

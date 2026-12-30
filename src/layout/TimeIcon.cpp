@@ -1,3 +1,4 @@
+#include "game/unsized.h"
 #include "game/dispatch.h"
 #include "game/time_icon.h"
 #include "game/array_funcs.h"
@@ -21,7 +22,7 @@
 #include "game/vec_copy.h"
 
 extern "C" {
-extern const char s_0[1], s_day_no[1], s_interface_cmn_i_con_tim_dat[1];
+extern const char s_0[UNSIZED], s_day_no[UNSIZED], s_interface_cmn_i_con_tim_dat[UNSIZED];
 }
 
 bool TimeIcon_Create(void)

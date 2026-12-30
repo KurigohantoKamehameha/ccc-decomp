@@ -1,6 +1,7 @@
+#include "game/unsized.h"
 struct Decoder { char pad00[0x24]; int limit; short f28, count; char pad2C[0x10]; int f3C, left, right; };
 extern int D_08AF2550;
-extern int D_08AF2558[1];
+extern int D_08AF2558[UNSIZED];
 extern void func_08982978(struct Decoder *, void *, int);
 
 static inline int absolute(int value)

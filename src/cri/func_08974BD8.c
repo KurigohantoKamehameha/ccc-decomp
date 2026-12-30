@@ -1,6 +1,7 @@
+#include "game/unsized.h"
 struct Part { int path, f04; long long offset; int f10, f14, binder; };
 struct Reader { int state; char pad04[0x1C]; char f20[8]; char f28[0xA0]; char fC8[0xC]; char fD4[0x48]; char f11C[0x24]; char f140[0xC]; int mode, path, f154; long long offset, f160; int binder, f16C; };
-extern const char D_08A22520[1];
+extern const char D_08A22520[UNSIZED];
 extern void func_08974A78(struct Reader *);
 extern void func_089848EC(int, const char *);
 extern int func_089745EC(struct Reader *, int);

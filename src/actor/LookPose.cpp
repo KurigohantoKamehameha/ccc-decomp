@@ -1,3 +1,4 @@
+#include "game/unsized.h"
 #include "game/look_pose.h"
 #include "game/libc_funcs.h"
 #include "game/look_pose_funcs.h"
@@ -6,8 +7,8 @@
 #include "game/vfpu_funcs.h"
 
 extern "C" {
-extern int g_LookPoseIdsA[1];
-extern int g_LookPoseIdsB[1];
+extern int g_LookPoseIdsA[UNSIZED];
+extern int g_LookPoseIdsB[UNSIZED];
 }
 
 struct LookParams {

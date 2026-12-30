@@ -1,3 +1,4 @@
+#include "game/unsized.h"
 #include "game/dispatch.h"
 #include "game/layout_part_pos.h"
 #include "game/option_menu.h"
@@ -48,11 +49,11 @@
 
 extern "C" {
 extern StateOf<OptionMenuParams> *OptionMenuState_Ctor(StateOf<OptionMenuParams> *s);
-extern int g_OptionStageImages[1];
-extern int g_OptionDifficultyImages[1];
+extern int g_OptionStageImages[UNSIZED];
+extern int g_OptionDifficultyImages[UNSIZED];
 extern const char *g_OptionBgParts[8];
 extern const char *g_OptionMenuShar32x3201Part;
-extern int g_OptionDigitImages[1];
+extern int g_OptionDigitImages[UNSIZED];
 extern const char *g_OptionMenuSharNo0101Part;
 extern const char *g_OptionMenuSharNo0100Part;
 extern const char *g_OptionMenuSharNo0103Part;
@@ -76,13 +77,13 @@ extern ScreenStateFunc OptionMenu_NoState_method;
 extern const ScreenStateFunc OptionMenu_UpdateOpen_method, OptionMenu_LoadPack_method, OptionMenu_LoadAssets_method,
     OptionMenu_Unload_method, OptionMenu_ReleasePack_method, OptionMenu_Finish_method, OptionMenu_UpdateMain_method,
     OptionMenu_UpdateClose_method;
-extern char s_pack_optionmenu[1], s_interface_option_msg_bin[1], s_interface_option_0000_dat[1],
-    s_interface_option_0001_dat[1], s_interface_option_0000_mob[1], s_interface_option_0001_mob[1],
-    s_interface_option_option_00_txb[1], s_pack_optionmenu_pak[], s_opt_stg_00[1], s_opt_stg_03[1], s_opt_stg_05[1],
-    s_opt_stg_06[1], s_opt_stg_07[1];
-extern const char s_shar_32x32_00_4[1], s_shar_32x32_01_3[1], s_shar_icon_00[1], s_shar_csr_00_3[1],
-    s_shar_no_01_00_2[1], s_shar_no_01_01[1], s_shar_no_01_02[1], s_shar_no_01_03[1], s_opt_csr_l[1], s_font_00_5[1],
-    s_opt_help_00[1];
+extern char s_pack_optionmenu[UNSIZED], s_interface_option_msg_bin[UNSIZED], s_interface_option_0000_dat[UNSIZED],
+    s_interface_option_0001_dat[UNSIZED], s_interface_option_0000_mob[UNSIZED], s_interface_option_0001_mob[UNSIZED],
+    s_interface_option_option_00_txb[UNSIZED], s_pack_optionmenu_pak[], s_opt_stg_00[UNSIZED], s_opt_stg_03[UNSIZED],
+    s_opt_stg_05[UNSIZED], s_opt_stg_06[UNSIZED], s_opt_stg_07[UNSIZED];
+extern const char s_shar_32x32_00_4[UNSIZED], s_shar_32x32_01_3[UNSIZED], s_shar_icon_00[UNSIZED],
+    s_shar_csr_00_3[UNSIZED], s_shar_no_01_00_2[UNSIZED], s_shar_no_01_01[UNSIZED], s_shar_no_01_02[UNSIZED],
+    s_shar_no_01_03[UNSIZED], s_opt_csr_l[UNSIZED], s_font_00_5[UNSIZED], s_opt_help_00[UNSIZED];
 }
 
 bool OptionMenu_Open(int layer)

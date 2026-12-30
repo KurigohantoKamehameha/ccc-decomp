@@ -1,3 +1,4 @@
+#include "game/unsized.h"
 #include "game/dispatch.h"
 #include "game/layout_part_pos.h"
 #include "game/force_inline.h"
@@ -60,7 +61,7 @@ extern const char *g_ItemMenuListSharCsr00Part;
 extern const char *g_ItemMenuSharX00Part;
 extern const char *g_ItemMenuSharNo01Part;
 extern const char *g_ItemMenuItemIcon00Part;
-extern const char g_ItemDigitImages[1];
+extern const char g_ItemDigitImages[UNSIZED];
 extern const char *g_ItemMenuFont01Part;
 extern const char *g_ItemMenuFont02Part;
 extern const char *g_ItemMenuMpNoPart;
@@ -73,9 +74,9 @@ extern const char *g_ItemMenuShar32x3206Part;
 extern ScreenStateFunc ItemMenu_NoState_method;
 extern const ScreenStateFunc ItemMenu_UpdateOpen_method, ItemMenu_LoadAssets_method, ItemMenu_Unload_method,
     ItemMenu_ReleasePack_method, ItemMenu_Finish_method, ItemMenu_UpdateMain_method, ItemMenu_UpdateClose_method;
-extern char s_pack_itemmenu[1], s_interface_item_msg_bin[1], s_interface_item_item_all_00_dat[1],
-    s_interface_item_0000_mob[1], s_interface_item_item_00_txb[1], s_pack_itemmenu_pak[];
-extern const char s_fmt_02d_2[1];
+extern char s_pack_itemmenu[UNSIZED], s_interface_item_msg_bin[UNSIZED], s_interface_item_item_all_00_dat[UNSIZED],
+    s_interface_item_0000_mob[UNSIZED], s_interface_item_item_00_txb[UNSIZED], s_pack_itemmenu_pak[];
+extern const char s_fmt_02d_2[UNSIZED];
 }
 
 bool ItemMenu_Open(void)

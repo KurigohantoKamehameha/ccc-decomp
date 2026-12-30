@@ -1,2 +1,3 @@
-extern int D_08AF1510[1];
+#include "game/unsized.h"
+extern int D_08AF1510[UNSIZED];
 int func_0897E254(int i){ int v = D_08AF1510[i]; D_08AF1510[i] = 0; return v; }

@@ -1,3 +1,4 @@
+#include "game/unsized.h"
 #include "game/dispatch.h"
 #include "game/layout_part_pos.h"
 #include "game/force_inline.h"
@@ -118,12 +119,14 @@ extern ScreenStateFunc InfoMatrix_NoState_method;
 extern const ScreenStateFunc InfoMatrix_LoadPack_method, InfoMatrix_LoadAssets_method, InfoMatrix_Unload_method,
     InfoMatrix_ReleasePack_method, InfoMatrix_Finish_method, InfoMatrix_UpdateOpen_method,
     InfoMatrix_UpdateClose_method, InfoMatrix_UpdateMain_method;
-extern char s_pack_infomatrixex[1], s_pack_infomatrixex_pak[];
-extern const char s_interface_infomatrixex_0001_dat[1], s_interface_infomatrixex_0002_dat[1],
-    s_interface_infomatrixex_0003_dat[1], s_interface_infomatrixex_0004_dat[1], s_interface_infomatrixex_0001_mob[1],
-    s_interface_infomatrixex_0002_mob[1], s_interface_infomatrixex_0003_mob[1], s_interface_infomatrixex_0004_mob[1],
-    s_interface_infomatrixex_0000_txb[1], s_interface_infomatrixex_msg_bin[1], s_main_bg[1], s_mtx_b01[1],
-    s_shar_32x32_00_3[1], s_shar_csr_00_2[1], s_font_00[1], s_mtx_slt_02[1], s_mtx_no_01[1];
+extern char s_pack_infomatrixex[UNSIZED], s_pack_infomatrixex_pak[];
+extern const char s_interface_infomatrixex_0001_dat[UNSIZED], s_interface_infomatrixex_0002_dat[UNSIZED],
+    s_interface_infomatrixex_0003_dat[UNSIZED], s_interface_infomatrixex_0004_dat[UNSIZED],
+    s_interface_infomatrixex_0001_mob[UNSIZED], s_interface_infomatrixex_0002_mob[UNSIZED],
+    s_interface_infomatrixex_0003_mob[UNSIZED], s_interface_infomatrixex_0004_mob[UNSIZED],
+    s_interface_infomatrixex_0000_txb[UNSIZED], s_interface_infomatrixex_msg_bin[UNSIZED], s_main_bg[UNSIZED],
+    s_mtx_b01[UNSIZED], s_shar_32x32_00_3[UNSIZED], s_shar_csr_00_2[UNSIZED], s_font_00[UNSIZED], s_mtx_slt_02[UNSIZED],
+    s_mtx_no_01[UNSIZED];
 }
 
 int InfoMatrix_CheckRule(MenuGroupData *data, int id, int selection)

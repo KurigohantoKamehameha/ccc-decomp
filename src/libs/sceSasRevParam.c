@@ -1,5 +1,6 @@
+#include "game/unsized.h"
 extern int D_08AF5DF8;
-extern char D_08B6E6C0[1];
+extern char D_08B6E6C0[UNSIZED];
 extern int __sceSasGetOutputmode(void *);
 extern int __sceSasRevParam(void *, int, int);
 

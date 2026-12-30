@@ -1,3 +1,4 @@
+#include "game/unsized.h"
 #include "game/effect_name_funcs.h"
 #include "game/libc_funcs.h"
 
@@ -10,7 +11,7 @@ struct EffectNamePrefix {
 
 extern "C" {
 extern char g_EffectNameBuffer[];
-extern EffectNamePrefix D_08A1F9C4[1];
+extern EffectNamePrefix D_08A1F9C4[UNSIZED];
 }
 
 void *EffectName_FindPrefix(int id)

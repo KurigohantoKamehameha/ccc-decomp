@@ -1,3 +1,4 @@
+#include "game/unsized.h"
 #include "game/battle_effect_paths.h"
 #include "game/dispatch.h"
 #include "game/force_inline.h"
@@ -82,7 +83,7 @@
 
 extern "C" {
 extern int g_FoeFlagMask;
-extern char s_pack_0000_btl_vs[], s_battle_Script_camSp_dat[1], s_battle_Script_battleSeq_dat[1];
+extern char s_pack_0000_btl_vs[], s_battle_Script_camSp_dat[UNSIZED], s_battle_Script_battleSeq_dat[UNSIZED];
 }
 
 int BattleCamera_GetMoveRow(BattleUnit *attacker, BattleUnit *target)
@@ -165,7 +166,7 @@ void Battle_RunSubScript(Battle *battle, int index)
 
 extern "C" {
 
-extern int g_RollCmdActions[1];
+extern int g_RollCmdActions[UNSIZED];
 
 inline void Play(int id, bool ch)
 {
@@ -1047,7 +1048,7 @@ struct Row {
 };
 
 extern "C" {
-extern Row g_BattleCameraPresets[1];
+extern Row g_BattleCameraPresets[UNSIZED];
 }
 
 static inline void SetupSlotCharacters(Battle *battle, bool &usesPreset)

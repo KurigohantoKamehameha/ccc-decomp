@@ -1,4 +1,5 @@
 #define State Title
+#include "game/unsized.h"
 #include "game/effect.h"
 #include "game/save_dialog_task.h"
 #include "game/camera_globals.h"
@@ -66,9 +67,10 @@ extern int g_TitleGameName;
 extern int g_TitleInstallText1;
 extern int g_TitleInstallText2;
 extern int TitleState_vtable;
-extern char s_interface_title_title_main_dat[1], s_interface_title_title_bg_dat[1], s_interface_title_0000_txb[1],
-    s_interface_title_0001_mob[1], s_interface_title_msg_bin[1], s_effect_field_ef_title_efp[1], s_GAME_DNS[1];
-extern const char s_font[1], s_list_add[1], s_press[1];
+extern char s_interface_title_title_main_dat[UNSIZED], s_interface_title_title_bg_dat[UNSIZED],
+    s_interface_title_0000_txb[UNSIZED], s_interface_title_0001_mob[UNSIZED], s_interface_title_msg_bin[UNSIZED],
+    s_effect_field_ef_title_efp[UNSIZED], s_GAME_DNS[UNSIZED];
+extern const char s_font[UNSIZED], s_list_add[UNSIZED], s_press[UNSIZED];
 }
 
 inline unsigned char Se()

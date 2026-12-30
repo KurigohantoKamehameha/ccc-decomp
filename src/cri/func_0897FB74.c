@@ -1,3 +1,4 @@
+#include "game/unsized.h"
 struct Writer
 {
   char pad00[0x88];
@@ -8,7 +9,7 @@ struct Writer
   char lock[0x1C];
   int error;
 };
-extern const char D_08A246CC[1];
+extern const char D_08A246CC[UNSIZED];
 extern int func_08984348(void *, int);
 extern void func_0898005C(int);
 extern int func_0897FF1C(int);

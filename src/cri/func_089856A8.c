@@ -1,3 +1,4 @@
+#include "game/unsized.h"
 struct Params
 {
   int model;
@@ -36,10 +37,10 @@ struct Server
 extern int D_08AF28B8;
 extern struct Server D_08AF28BC;
 extern float D_08A2740C;
-extern const char D_08A25678[1];
-extern const char D_08A256C0[1];
-extern const char D_08A25664[1];
-extern const char D_08A2570C[1];
+extern const char D_08A25678[UNSIZED];
+extern const char D_08A256C0[UNSIZED];
+extern const char D_08A25664[UNSIZED];
+extern const char D_08A2570C[UNSIZED];
 extern void func_089848EC(int, const char *);
 extern void func_08985D2C(void);
 extern void func_08984668(void *, int);

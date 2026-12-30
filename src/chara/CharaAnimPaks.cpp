@@ -1,3 +1,4 @@
+#include "game/unsized.h"
 #include "game/chara_anim_paks.h"
 #include "game/anim_arc_entry_funcs.h"
 #include "game/anim_arc_funcs.h"
@@ -16,7 +17,7 @@
 extern "C" {
 extern MaterialAnim *func_089884F8(int, int, void (*)(void *), int, void *(*)(unsigned int), int, int);
 extern void func_08988788(void *, int, int, void *, void *, int);
-extern const char s_fmt_04d[1];
+extern const char s_fmt_04d[UNSIZED];
 }
 
 CharaAnimPaks *CharaAnimPaks_Ctor(CharaAnimPaks *paks)

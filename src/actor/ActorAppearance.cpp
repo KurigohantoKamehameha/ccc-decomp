@@ -1,3 +1,4 @@
+#include "game/unsized.h"
 #include "game/model.h"
 #include "game/mob.h"
 #include "game/gfx_funcs.h"
@@ -40,29 +41,31 @@ extern int g_FaceShapeNames[4];
 extern int g_FacePartsShapeNames[4];
 extern float g_BlinkLeftAngle;
 extern float g_BlinkRightAngle;
-extern const ColorPair g_GlassColors[1];
-extern const ColorPair g_FemalePantsColors0[1];
-extern const ColorPair g_FemaleLegColors0[1];
-extern const ColorPair g_FemaleLegAltColors0[1];
-extern const ColorPair g_FemalePantsColors1[1];
-extern const ColorPair g_FemaleLegColors1[1];
-extern const ColorPair g_FemaleLegAltColors1[1];
-extern const ColorPair g_FemalePantsColors2[1];
-extern const ColorPair g_FemalePantsColors3[1];
-extern const ColorPair g_FemaleLegColors3[1];
-extern const ColorPair g_FemaleLegAltColors3[1];
-extern const ColorPair g_FemalePantsColors4[1];
-extern const ColorPair g_FemaleLegColors4[1];
-extern const ColorPair g_FemaleLegAltColors4[1];
-extern const ColorPair g_MaleHandColors1[1];
-extern const ColorPair g_MaleHandColors2[1];
-extern const ColorPair g_MaleHandColors3[1];
-extern const ColorPair g_MaleHandColors4[1];
-extern char s_glass[1], s_hand[1], s_pants[1], s_weapon_00Shape[1], s_weapon_01Shape[1], s_weapon_02Shape[1],
-    s_weapon_03Shape[1], s_weapon_04Shape[1], s_weapon_05Shape[1], s_weapon_06Shape[1], s_hair_aShape[1],
-    s_hair_bShape[1], s_hair_cShape[1], s_hiShape[], s_leg[1];
-extern const char s_L_hand_pShape[1], s_R_hand_pShape[1], s_L_hand_gShape[1], s_R_hand_gShape[1], s_L_hand_aShape[1],
-    s_R_hand_aShape[1], s_L_hand_bShape[1], s_R_hand_bShape[1], s_cheekShape[1], s_glassShape[1], s_eye[1], s_ankle[1];
+extern const ColorPair g_GlassColors[UNSIZED];
+extern const ColorPair g_FemalePantsColors0[UNSIZED];
+extern const ColorPair g_FemaleLegColors0[UNSIZED];
+extern const ColorPair g_FemaleLegAltColors0[UNSIZED];
+extern const ColorPair g_FemalePantsColors1[UNSIZED];
+extern const ColorPair g_FemaleLegColors1[UNSIZED];
+extern const ColorPair g_FemaleLegAltColors1[UNSIZED];
+extern const ColorPair g_FemalePantsColors2[UNSIZED];
+extern const ColorPair g_FemalePantsColors3[UNSIZED];
+extern const ColorPair g_FemaleLegColors3[UNSIZED];
+extern const ColorPair g_FemaleLegAltColors3[UNSIZED];
+extern const ColorPair g_FemalePantsColors4[UNSIZED];
+extern const ColorPair g_FemaleLegColors4[UNSIZED];
+extern const ColorPair g_FemaleLegAltColors4[UNSIZED];
+extern const ColorPair g_MaleHandColors1[UNSIZED];
+extern const ColorPair g_MaleHandColors2[UNSIZED];
+extern const ColorPair g_MaleHandColors3[UNSIZED];
+extern const ColorPair g_MaleHandColors4[UNSIZED];
+extern char s_glass[UNSIZED], s_hand[UNSIZED], s_pants[UNSIZED], s_weapon_00Shape[UNSIZED], s_weapon_01Shape[UNSIZED],
+    s_weapon_02Shape[UNSIZED], s_weapon_03Shape[UNSIZED], s_weapon_04Shape[UNSIZED], s_weapon_05Shape[UNSIZED],
+    s_weapon_06Shape[UNSIZED], s_hair_aShape[UNSIZED], s_hair_bShape[UNSIZED], s_hair_cShape[UNSIZED], s_hiShape[],
+    s_leg[UNSIZED];
+extern const char s_L_hand_pShape[UNSIZED], s_R_hand_pShape[UNSIZED], s_L_hand_gShape[UNSIZED],
+    s_R_hand_gShape[UNSIZED], s_L_hand_aShape[UNSIZED], s_R_hand_aShape[UNSIZED], s_L_hand_bShape[UNSIZED],
+    s_R_hand_bShape[UNSIZED], s_cheekShape[UNSIZED], s_glassShape[UNSIZED], s_eye[UNSIZED], s_ankle[UNSIZED];
 }
 
 inline void *operator new(unsigned int size)

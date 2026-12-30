@@ -1,3 +1,4 @@
+#include "game/unsized.h"
 #include "game/common_ui_funcs.h"
 #include "game/common_ui_globals.h"
 #include "game/field_obj_funcs.h"
@@ -17,14 +18,15 @@
 #include "game/vec.h"
 
 extern "C" {
-extern int g_CommonUiSounds[1];
-extern const char s_noiz[], s_noiz[1], s_interface_cmn_i_con_txb[1], s_interface_cmn_arrow_txb[1],
-    s_interface_cmn_arrow2_txb[1], s_interface_cmn_i_bpt_txb[1], s_interface_cmn_i_log_txb[1],
-    s_interface_cmn_i_con_name_txb[1], s_interface_cmn_i_con_win_dat[1], s_interface_cmn_i_con_sen_dat[1],
-    s_interface_cmn_i_con_pla_dat[1], s_interface_cmn_i_log_dat[1], s_interface_cmn_arrow_dat[1],
-    s_interface_cmn_arrow2_dat[1], s_interface_cmn_UI001_mob[1], s_interface_cmn_i_log_mob[1], s_obj_cmn_0000_dat[1],
-    s_chr_cmn_0000_mob[1], s_chr_cmn_0001_mob[1], s_chr_cmn_proc_dat[1], s_chr_cmn_base00_psp_Im[1],
-    s_chr_cmn_base01_psp_Im[1];
+extern int g_CommonUiSounds[UNSIZED];
+extern const char s_noiz[], s_noiz[UNSIZED], s_interface_cmn_i_con_txb[UNSIZED], s_interface_cmn_arrow_txb[UNSIZED],
+    s_interface_cmn_arrow2_txb[UNSIZED], s_interface_cmn_i_bpt_txb[UNSIZED], s_interface_cmn_i_log_txb[UNSIZED],
+    s_interface_cmn_i_con_name_txb[UNSIZED], s_interface_cmn_i_con_win_dat[UNSIZED],
+    s_interface_cmn_i_con_sen_dat[UNSIZED], s_interface_cmn_i_con_pla_dat[UNSIZED], s_interface_cmn_i_log_dat[UNSIZED],
+    s_interface_cmn_arrow_dat[UNSIZED], s_interface_cmn_arrow2_dat[UNSIZED], s_interface_cmn_UI001_mob[UNSIZED],
+    s_interface_cmn_i_log_mob[UNSIZED], s_obj_cmn_0000_dat[UNSIZED], s_chr_cmn_0000_mob[UNSIZED],
+    s_chr_cmn_0001_mob[UNSIZED], s_chr_cmn_proc_dat[UNSIZED], s_chr_cmn_base00_psp_Im[UNSIZED],
+    s_chr_cmn_base01_psp_Im[UNSIZED];
 }
 
 int CommonUi_GetMotionPak(int i)

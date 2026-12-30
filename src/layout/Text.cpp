@@ -1,3 +1,4 @@
+#include "game/unsized.h"
 #include "game/cha_data_funcs.h"
 #include "game/chara_id_funcs.h"
 #include "game/chara_ids.h"
@@ -25,7 +26,7 @@
 
 extern "C" {
 extern int g_TextDefaultColor;
-extern char s_RUBS[1];
+extern char s_RUBS[UNSIZED];
 }
 
 int Text_MeasureExpanded(unsigned char *text, int maxLine)

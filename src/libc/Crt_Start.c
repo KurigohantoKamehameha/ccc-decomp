@@ -1,7 +1,8 @@
+#include "game/unsized.h"
 extern unsigned int __stack_chk_guard __attribute__((weak));
 extern unsigned int sce_user_main_thread_name __attribute__((weak));
 extern int sce_user_main_thread_priority __attribute__((weak));
-extern char D_08A21200[1];
+extern char D_08A21200[UNSIZED];
 extern int D_08A29A2C __attribute__((weak));
 extern int D_08A29720 __attribute__((weak));
 int sceKernelSetCompiledSdkVersion606(int);

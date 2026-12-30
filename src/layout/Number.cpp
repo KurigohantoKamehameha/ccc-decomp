@@ -1,3 +1,4 @@
+#include "game/unsized.h"
 #include "game/dispatch.h"
 #include "game/gfx_funcs.h"
 #include "game/libc_funcs.h"
@@ -8,10 +9,10 @@
 #include "game/vec.h"
 
 extern "C" {
-extern char g_NumberDigitImages[1];
+extern char g_NumberDigitImages[UNSIZED];
 extern float g_DigitHeight;
 extern int g_PowersOfTen[7];
-extern char s_fmt_d_2[1];
+extern char s_fmt_d_2[UNSIZED];
 }
 
 bool Number_Create(void)

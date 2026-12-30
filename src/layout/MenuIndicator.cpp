@@ -1,3 +1,4 @@
+#include "game/unsized.h"
 #include "game/layout_part_pos.h"
 #include "game/advice_funcs.h"
 #include "game/choice_funcs.h"
@@ -25,7 +26,7 @@
 #include "game/vec_copy.h"
 
 extern "C" {
-extern char s_shar_32x32_00_5[1];
+extern char s_shar_32x32_00_5[UNSIZED];
 }
 
 void MenuIndicator_Init(Layout *indicator)

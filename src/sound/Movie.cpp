@@ -1,3 +1,4 @@
+#include "game/unsized.h"
 #include "game/frame_funcs.h"
 #include "game/game_flow_funcs.h"
 #include "game/heap_funcs.h"
@@ -53,7 +54,7 @@ extern int g_MovieAvcAu;
 extern int g_MovieAtracAu;
 extern int D_08ADFD40;
 extern const long long D_08A1D230;
-extern const char D_08A1D298[1];
+extern const char D_08A1D298[UNSIZED];
 extern char _ctype_[];
 int sceMpegInit(void);
 int sceMpegRingbufferQueryMemSize(int);

@@ -1,3 +1,4 @@
+#include "game/unsized.h"
 #include "game/save.h"
 #include "game/actor_funcs.h"
 #include "game/battle.h"
@@ -40,9 +41,9 @@ extern int g_Vars[256];
 extern const int g_NewGamePlusFlags[258];
 extern const unsigned long long g_PlayTimeStep;
 extern const unsigned long long g_PlayTimeMax;
-extern char g_DefaultFamilyName[1];
-extern char g_DefaultGivenName[1];
-extern char D_089A7AF8[1];
+extern char g_DefaultFamilyName[UNSIZED];
+extern char g_DefaultGivenName[UNSIZED];
+extern char D_089A7AF8[UNSIZED];
 }
 
 void Save_SetPlayer(int profile)

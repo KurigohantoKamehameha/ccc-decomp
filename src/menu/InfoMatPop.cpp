@@ -1,3 +1,4 @@
+#include "game/unsized.h"
 #include "game/dispatch.h"
 #include "game/info_mat_pop.h"
 #include "game/array_funcs.h"
@@ -42,10 +43,11 @@ int __record_needed_destruction(int *, int *);
 extern int g_InfoMatPopGlobalDtorNode;
 extern const char *g_InfoMatPopSharMtxIcon00Part;
 extern ScreenStateFunc InfoMatPop_NoState_method;
-extern const char s_interface_infomatpop_0000_dat[1], s_interface_infomatpop_0000_mob[1],
-    s_interface_infomatpop_0000_txb[1], s_interface_infomatpop_msg_bin[1], s_pack_infomatrix_pop[1],
-    s_shar_mtx_icon_00[1], s_shar_mtx_icon_01[1], s_mtx_lv_00[1], s_mtx_lv_01[1], s_pack_infomatrix_pop_pak[1];
-extern char s_font_00_2[1];
+extern const char s_interface_infomatpop_0000_dat[UNSIZED], s_interface_infomatpop_0000_mob[UNSIZED],
+    s_interface_infomatpop_0000_txb[UNSIZED], s_interface_infomatpop_msg_bin[UNSIZED], s_pack_infomatrix_pop[UNSIZED],
+    s_shar_mtx_icon_00[UNSIZED], s_shar_mtx_icon_01[UNSIZED], s_mtx_lv_00[UNSIZED], s_mtx_lv_01[UNSIZED],
+    s_pack_infomatrix_pop_pak[UNSIZED];
+extern char s_font_00_2[UNSIZED];
 extern const ScreenStateFunc InfoMatPop_UpdateOpen_method;
 }
 

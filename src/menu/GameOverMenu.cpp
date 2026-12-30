@@ -1,3 +1,4 @@
+#include "game/unsized.h"
 #include "game/system_dialog.h"
 #include "game/save_dialog_task.h"
 #include "game/chunk_funcs.h"
@@ -21,8 +22,8 @@
 #include "game/pad_buttons.h"
 
 extern "C" {
-extern const char s_csr_01[1];
-extern char s_cgr_01[1], s_cgr_02[1], s_csr_00[1];
+extern const char s_csr_01[UNSIZED];
+extern char s_cgr_01[UNSIZED], s_cgr_02[UNSIZED], s_csr_00[UNSIZED];
 }
 
 void GameOverMenu_Update(GameOver *over)

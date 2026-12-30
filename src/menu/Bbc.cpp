@@ -1,3 +1,4 @@
+#include "game/unsized.h"
 #include "game/advice.h"
 #include "game/advice_funcs.h"
 #include "game/bbc_funcs.h"
@@ -13,9 +14,9 @@ extern "C" {
 extern const ScreenStateFunc Advice_ReleasePack_method;
 }
 
-extern const char s_interface_bbc_bbc_dat[1];
-extern const char s_interface_bbc_bbc_mot_mob[1];
-extern const char s_interface_bbc_bbc_00_txb[1];
+extern const char s_interface_bbc_bbc_dat[UNSIZED];
+extern const char s_interface_bbc_bbc_mot_mob[UNSIZED];
+extern const char s_interface_bbc_bbc_00_txb[UNSIZED];
 extern const ScreenStateFunc Bbc_Unload_method;
 extern const ScreenStateFunc Advice_UpdateMotion_method;
 

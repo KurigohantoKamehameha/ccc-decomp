@@ -1,6 +1,7 @@
+#include "game/unsized.h"
 struct Object { void (**table)(void *); };
-extern struct Object *D_08AF113C[1], *D_08AF1140[1], *D_08AF1144[1];
-extern void *D_08AF1138[1];
+extern struct Object *D_08AF113C[UNSIZED], *D_08AF1140[UNSIZED], *D_08AF1144[UNSIZED];
+extern void *D_08AF1138[UNSIZED];
 extern char D_08AF1168[0xFC];
 extern int D_08AF1134;
 extern void func_08977070(void *);

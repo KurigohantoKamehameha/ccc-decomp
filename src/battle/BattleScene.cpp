@@ -1,3 +1,4 @@
+#include "game/unsized.h"
 #include "game/game_camera.h"
 #include "game/battle_param.h"
 #include "game/actor_funcs.h"
@@ -45,8 +46,8 @@
 using namespace vec_ops;
 
 extern "C" {
-extern char *g_BattleVoiceBases[1];
-extern int g_BattleStartVoices[1][2];
+extern char *g_BattleVoiceBases[UNSIZED];
+extern int g_BattleStartVoices[UNSIZED][2];
 }
 
 void Battle_DrawPhase4(Battle *battle)

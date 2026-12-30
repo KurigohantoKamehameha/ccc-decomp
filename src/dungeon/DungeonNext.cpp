@@ -1,3 +1,4 @@
+#include "game/unsized.h"
 #include "game/dungeon_next.h"
 #include "game/dungeon_next_funcs.h"
 #include "game/dungeon_next_globals.h"
@@ -18,7 +19,7 @@ struct PartImage {
 };
 
 extern PartImage g_DungeonNextParts[2];
-extern char s_interface_dungeon_i_dun_next_dat[1], s_interface_dungeon_msg_bin[1];
+extern char s_interface_dungeon_i_dun_next_dat[UNSIZED], s_interface_dungeon_msg_bin[UNSIZED];
 }
 
 bool DungeonNext_Create(void)

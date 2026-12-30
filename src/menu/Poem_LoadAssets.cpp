@@ -1,3 +1,4 @@
+#include "game/unsized.h"
 #include "game/layout.h"
 #include "game/poem.h"
 #include "game/effect_system_funcs.h"
@@ -26,7 +27,7 @@ struct Ent {
     int c;
 };
 
-extern struct Pair g_PoemTitleParts[1];
+extern struct Pair g_PoemTitleParts[UNSIZED];
 extern struct Ent g_PoemSequences[9];
 
 void Poem_LoadAssets(Poem *poem)

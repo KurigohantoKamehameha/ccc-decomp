@@ -1,3 +1,4 @@
+#include "game/unsized.h"
 #include "game/dispatch.h"
 #include "game/layout_part_pos.h"
 #include "game/status_menu.h"
@@ -72,7 +73,7 @@ extern const char *g_StatusMenuStRankBgPart;
 extern int g_StatusServantTextSizeReady;
 extern Pos2W g_StatusServantTextSize;
 extern int g_RankImages[9];
-extern int g_ServantClassImages[1];
+extern int g_ServantClassImages[UNSIZED];
 extern const char *g_StatusMenuStHpGage00Part;
 extern const char *g_StatusMenuSharNo0001Part;
 extern const char *g_StatusMenuSharNo0010Part;
@@ -94,8 +95,8 @@ extern int g_StatusProfileLineHeightReady;
 extern int D_08A2E268;
 extern float D_08A2E264;
 extern Pos2W D_08A2E270;
-extern int g_StatusProfileDigitImages[1];
-extern int g_StatusProfileDigitImages2[1];
+extern int g_StatusProfileDigitImages[UNSIZED];
+extern int g_StatusProfileDigitImages2[UNSIZED];
 extern const char *g_StatusMenuProfileStBg01Part;
 extern const char *g_StatusMenuProfileShar32x3200Part;
 extern const char *g_StatusMenuFont00Part;
@@ -120,9 +121,9 @@ extern ScreenStateFunc StatusMenu_NoState_method;
 extern const ScreenStateFunc StatusMenu_UpdateOpen_method, StatusMenu_UpdateMain_method, StatusMenu_UpdateClose_method,
     StatusMenu_LoadPack_method, StatusMenu_LoadAssets_method, StatusMenu_Unload_method, StatusMenu_ReleasePack_method,
     StatusMenu_Finish_method;
-extern char s_pack_statusmenu[1], s_interface_status_msg_bin[1], s_interface_status_0000_dat[1],
-    s_interface_status_0000_mob[1], s_interface_status_0000_txb[1], s_pack_statusmenu_pak[];
-extern const char s_st_class[1], s_st_hp_01[1], s_shar_no_00_12[1];
+extern char s_pack_statusmenu[UNSIZED], s_interface_status_msg_bin[UNSIZED], s_interface_status_0000_dat[UNSIZED],
+    s_interface_status_0000_mob[UNSIZED], s_interface_status_0000_txb[UNSIZED], s_pack_statusmenu_pak[];
+extern const char s_st_class[UNSIZED], s_st_hp_01[UNSIZED], s_shar_no_00_12[UNSIZED];
 }
 
 bool StatusMenu_Open(void)

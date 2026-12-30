@@ -1,3 +1,4 @@
+#include "game/unsized.h"
 struct Voice {
     char f00;
     signed char state;
@@ -16,7 +17,7 @@ extern int D_08A2C494;
 extern int D_08AF4EC0;
 extern struct Voice D_08AF4ED4[];
 extern int D_08AF5BD4;
-extern int D_08AF5BD8[1];
+extern int D_08AF5BD8[UNSIZED];
 extern void func_0899E5B8(void);
 extern int sceKernelLockLwMutex(void *, int, void *);
 extern int sceKernelUnlockLwMutex(void *, int);

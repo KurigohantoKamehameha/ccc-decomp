@@ -1,3 +1,4 @@
+#include "game/unsized.h"
 #include "game/actor_funcs.h"
 #include "game/effect.h"
 #include "game/effect_bone_funcs.h"
@@ -13,7 +14,7 @@
 #include "game/file_funcs.h"
 
 extern "C" {
-extern int g_LoadedEffectPacks[1];
+extern int g_LoadedEffectPacks[UNSIZED];
 extern int g_LoadedEffectPackCount;
 extern int __vec_new(void *, int, int, void *);
 }

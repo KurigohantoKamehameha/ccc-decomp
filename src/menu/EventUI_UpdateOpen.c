@@ -1,10 +1,11 @@
+#include "game/unsized.h"
 #include "game/screen_state.h"
 #include "game/layout.h"
 #include "game/part_id.h"
 #include "game/event_ui.h"
 #include "game/event_ui_funcs.h"
 #include "game/layout_funcs.h"
-extern char s_left[1], s_right[1], s_left2[1], s_right2[1];
+extern char s_left[UNSIZED], s_right[UNSIZED], s_left2[UNSIZED], s_right2[UNSIZED];
 extern const ScreenStateFunc EventUI_UpdateMain_method;
 
 static inline int ReadStep(const EventUI *eventUI, EventUIParams *request)

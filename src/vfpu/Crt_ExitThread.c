@@ -1,4 +1,5 @@
-extern char D_08A21210[1], D_08A21218[1], D_08A21244[1];
+#include "game/unsized.h"
+extern char D_08A21210[UNSIZED], D_08A21218[UNSIZED], D_08A21244[UNSIZED];
 typedef struct Reent Reent;
 extern Reent *user_reent_get(void) __attribute__((weak));
 extern int user_reent_module(Reent *) __attribute__((weak));

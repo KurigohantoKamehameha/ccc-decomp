@@ -1,5 +1,6 @@
+#include "game/unsized.h"
 extern int D_08AF14D8, D_08AF14E4, D_08AF14E8, D_08AF14EC;
-extern const char D_08A23988[1], D_08A238CC[1], D_08A23920[1], D_08A2392C[1];
+extern const char D_08A23988[UNSIZED], D_08A238CC[UNSIZED], D_08A23920[UNSIZED], D_08A2392C[UNSIZED];
 extern void func_08984A78(int, const char *, int);
 extern void func_089848EC(int, const char *);
 extern struct Loader *func_08984DC8(int, int);

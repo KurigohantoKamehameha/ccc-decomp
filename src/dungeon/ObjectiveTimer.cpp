@@ -1,3 +1,4 @@
+#include "game/unsized.h"
 #include "game/actor_funcs.h"
 #include "game/actor_kinds.h"
 #include "game/bg_field_funcs.h"
@@ -17,7 +18,7 @@
 #include "game/vfpu_funcs.h"
 
 extern "C" {
-extern const char s_next_03[1], s_font_01[1];
+extern const char s_next_03[UNSIZED], s_font_01[UNSIZED];
 }
 
 inline Pos2W Scaled(const Pos2W &pos, float factor)

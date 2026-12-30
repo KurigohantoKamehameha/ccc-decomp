@@ -1,5 +1,6 @@
+#include "game/unsized.h"
 struct Loader { char pad00[8]; int binder; char pad0C[0x200]; int f20C, f210, f214; long long needed; int status, f224, f228; void *buffer; int size, count, capacity, infos, f240, f244; char pad248[0xC]; int state; int fixedBuffer; int f25C; int f260; };
-extern const char D_08A22E28[1], D_08A22E0C[1], D_08A22D24[1], D_08A22DBC[1], D_08A22D8C[1], D_08A22D60[1];
+extern const char D_08A22E28[UNSIZED], D_08A22E0C[UNSIZED], D_08A22D24[UNSIZED], D_08A22DBC[UNSIZED], D_08A22D8C[UNSIZED], D_08A22D60[UNSIZED];
 extern struct Loader *func_089774F0(int);
 extern void func_08984A78(int, const char *, int);
 extern void func_089848EC(int, const char *);

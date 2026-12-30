@@ -1,3 +1,4 @@
+#include "game/unsized.h"
 #include "game/dispatch.h"
 #include "game/game_over.h"
 #include "game/chara_globals.h"
@@ -21,9 +22,9 @@
 #include "game/tex_bank_funcs.h"
 
 extern "C" {
-extern char s_interface_gameover_gov_00_txb[1], s_interface_gameover_gov_00_dat[1],
-    s_interface_gameover_gov_loop_00_dat[1], s_interface_gameover_gov_mot_mob[1], s_interface_gameover_gov_bin[1],
-    s_cgr_01[1], s_cgr_02[1], s_csr_00[1];
+extern char s_interface_gameover_gov_00_txb[UNSIZED], s_interface_gameover_gov_00_dat[UNSIZED],
+    s_interface_gameover_gov_loop_00_dat[UNSIZED], s_interface_gameover_gov_mot_mob[UNSIZED],
+    s_interface_gameover_gov_bin[UNSIZED], s_cgr_01[UNSIZED], s_cgr_02[UNSIZED], s_csr_00[UNSIZED];
 }
 
 void GameOver_LoadAssets(void)

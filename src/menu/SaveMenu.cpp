@@ -1,3 +1,4 @@
+#include "game/unsized.h"
 #include "game/dispatch.h"
 #include "game/force_inline.h"
 #include "game/save_menu.h"
@@ -63,8 +64,9 @@ extern ScreenStateFunc SaveMenu_NoState_method;
 extern const ScreenStateFunc SaveMenu_UpdateOpen_method, SaveMenu_Update_method, SaveMenu_LoadPack_method,
     SaveMenu_LoadAssets_method, SaveMenu_Unload_method, SaveMenu_ReleasePack_method, SaveMenu_Finish_method,
     SaveMenu_UpdateClose_method;
-extern char s_pack_savemenu[1], s_pack_savemenu_pak[], s_shar_32x32_00_5[1];
-extern const char s_interface_save_msg_bin[1], s_stm_cgr_00_00[1], s_font_00_6[1], s_stm_cgr_01_00[1];
+extern char s_pack_savemenu[UNSIZED], s_pack_savemenu_pak[], s_shar_32x32_00_5[UNSIZED];
+extern const char s_interface_save_msg_bin[UNSIZED], s_stm_cgr_00_00[UNSIZED], s_font_00_6[UNSIZED],
+    s_stm_cgr_01_00[UNSIZED];
 }
 
 bool SaveMenu_Open(int kind, int resumeArea, int resumeEntry)

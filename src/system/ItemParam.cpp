@@ -1,3 +1,4 @@
+#include "game/unsized.h"
 #include "game/item_param.h"
 #include "game/equip_globals.h"
 #include "game/file_funcs.h"
@@ -5,7 +6,7 @@
 #include "game/item_param_funcs.h"
 
 extern "C" {
-extern char s_cmn_item_param_01_bin[1], s_cmn_item_param_04_bin[1];
+extern char s_cmn_item_param_01_bin[UNSIZED], s_cmn_item_param_04_bin[UNSIZED];
 }
 
 void ItemParam_Load(void)

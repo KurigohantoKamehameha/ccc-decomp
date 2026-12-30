@@ -1,3 +1,4 @@
+#include "game/unsized.h"
 #include "game/layout.h"
 #include "game/layout_funcs.h"
 #include "game/layout_res_funcs.h"
@@ -11,8 +12,8 @@
 #include "game/tex_bank_funcs.h"
 
 extern "C" {
-extern char s_interface_reizyu_leo_rei_10_dat[1], s_interface_reizyu_leo_rei_10_mot_mob[1],
-    s_interface_reizyu_leo_rei_10_txb[1];
+extern char s_interface_reizyu_leo_rei_10_dat[UNSIZED], s_interface_reizyu_leo_rei_10_mot_mob[UNSIZED],
+    s_interface_reizyu_leo_rei_10_txb[UNSIZED];
 }
 
 bool ReizyuLeo_Open(void)

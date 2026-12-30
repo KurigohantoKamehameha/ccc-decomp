@@ -1,7 +1,8 @@
+#include "game/unsized.h"
 struct Params { int f[8]; };
 struct Config { int count; int *params; int f08, f0C, f10; };
 struct Object { int count; int params[8]; int f24[6]; int f3C, f40; void *list; int f48; };
-extern const char D_08A241B4[1], D_08A24188[1];
+extern const char D_08A241B4[UNSIZED], D_08A24188[UNSIZED];
 extern struct { int kind; } D_08AF1530;
 extern int func_0897DFD8(struct Config *);
 extern void func_08984A78(int, const char *, int);

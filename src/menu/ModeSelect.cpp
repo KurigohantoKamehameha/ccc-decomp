@@ -1,3 +1,4 @@
+#include "game/unsized.h"
 #include "game/mode_select.h"
 #include "game/chunk_funcs.h"
 #include "game/file_buf_funcs.h"
@@ -32,10 +33,10 @@ extern "C" {
 extern int g_ModeEasyParts[2];
 extern int g_ModeNormalParts[2];
 extern int g_ModeManiacParts[2];
-extern const char s_interface_modeselect_modeselect_bin[1], s_interface_modeselect_modeselect_txb[1],
-    s_interface_modeselect_modeselect_00_dat[1], s_interface_modeselect_0000_mob[1], s_shar_32x32[1], s_mode_ttl02[1],
-    s_shar_icon[1], s_shar_csr[1];
-extern char s_font_00_3[1];
+extern const char s_interface_modeselect_modeselect_bin[UNSIZED], s_interface_modeselect_modeselect_txb[UNSIZED],
+    s_interface_modeselect_modeselect_00_dat[UNSIZED], s_interface_modeselect_0000_mob[UNSIZED], s_shar_32x32[UNSIZED],
+    s_mode_ttl02[UNSIZED], s_shar_icon[UNSIZED], s_shar_csr[UNSIZED];
+extern char s_font_00_3[UNSIZED];
 }
 
 void ModeSelect_Open(void)

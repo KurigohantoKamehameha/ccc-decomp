@@ -1,6 +1,7 @@
+#include "game/unsized.h"
 struct Config { int f[10]; };
 struct Pool { char pad00[0x5C]; void *f5C; int f60; struct Config config; };
-extern const char D_08A22B84[1];
+extern const char D_08A22B84[UNSIZED];
 extern int func_08976C6C(struct Config *);
 extern void func_08984A78(int, const char *, int);
 extern void func_08984668(void *, int);

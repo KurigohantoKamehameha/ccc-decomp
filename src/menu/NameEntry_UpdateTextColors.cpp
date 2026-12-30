@@ -1,3 +1,4 @@
+#include "game/unsized.h"
 #include "game/vec.h"
 #include "game/layout.h"
 #include "game/name_entry.h"
@@ -17,7 +18,7 @@ struct P2 {
     }
 };
 
-extern const char s_tab_font00[1], s_font_00_4[1], s_select_add00[1], s_select_add01[1];
+extern const char s_tab_font00[UNSIZED], s_font_00_4[UNSIZED], s_select_add00[UNSIZED], s_select_add01[UNSIZED];
 extern int g_NameEntryColorReady0, g_NameEntryColorReady1, g_NameEntryColorReady2;
 extern Vec2 g_NameEntryColorPos0, g_NameEntryColorPos1, g_NameEntryColorPos2;
 extern const char *g_NameEntryHelp00Part;

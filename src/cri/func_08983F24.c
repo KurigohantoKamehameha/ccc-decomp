@@ -1,5 +1,6 @@
+#include "game/unsized.h"
 struct File { int memory, f4; long long size; char pad10[8]; };
-extern const char D_08A24DB8[1], D_08A24D70[1], D_08A24CD0[1], D_08A24CF4[1], D_08A24D18[1];
+extern const char D_08A24DB8[UNSIZED], D_08A24D70[UNSIZED], D_08A24CD0[UNSIZED], D_08A24CF4[UNSIZED], D_08A24D18[UNSIZED];
 extern void func_08984A78(int, const char *, int);
 extern void func_08984910(int, const char *, const char *);
 extern void func_089848EC(int, const char *);

@@ -1,7 +1,8 @@
+#include "game/unsized.h"
 typedef struct Cfg {
     int a0, a4, a8, aC, a10, a14, a18, a1C, a20, a24, a28, a2C;
 } Cfg;
-extern char D_08A21310[1], D_08A213B4[1], D_08A213DC[1], D_08A213E8[1];
+extern char D_08A21310[UNSIZED], D_08A213B4[UNSIZED], D_08A213DC[UNSIZED], D_08A213E8[UNSIZED];
 extern char *volatile D_08AF0D18;
 extern int D_08AF0CF8;
 extern void *D_08AF0CFC;

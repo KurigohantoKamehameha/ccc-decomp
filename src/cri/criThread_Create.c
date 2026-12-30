@@ -1,5 +1,6 @@
+#include "game/unsized.h"
 struct Thread { int id; void *run; void *arg; const char *name; int priority; };
-extern const char D_08A257D0[1], D_08A25830[1], D_08A25824[1], D_08A257DC[1], D_08A25800[1];
+extern const char D_08A257D0[UNSIZED], D_08A25830[UNSIZED], D_08A25824[UNSIZED], D_08A257DC[UNSIZED], D_08A25800[UNSIZED];
 extern void func_089874F4(void);
 extern void func_08984A78(int, const char *, int);
 extern void func_089848EC(int, const char *);

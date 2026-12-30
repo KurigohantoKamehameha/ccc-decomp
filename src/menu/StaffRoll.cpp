@@ -1,3 +1,4 @@
+#include "game/unsized.h"
 #include "game/dispatch.h"
 #include "game/staff_roll.h"
 #include "game/effect_funcs.h"
@@ -25,10 +26,10 @@ extern char g_StaffRollGlobalDtorNode[];
 extern int __record_needed_destruction(void *);
 extern const ScreenStateFunc StaffRoll_Unload_method, StaffRoll_LoadAssets_method, StaffRoll_ReleasePack_method,
     StaffRoll_Finish_method, StaffRoll_UpdateMain_method;
-extern char s_interface_staffroll_staffroll_dat[1], s_interface_staffroll_staffroll_font_dat[1],
-    s_interface_staffroll_staffroll_mob[1], s_interface_staffroll_staffroll_01_txb[1],
-    s_interface_staffroll_staffroll_02_txb[1], s_interface_staffroll_staffroll_03_txb[1],
-    s_effect_field_ef_staffroll_efp[1];
+extern char s_interface_staffroll_staffroll_dat[UNSIZED], s_interface_staffroll_staffroll_font_dat[UNSIZED],
+    s_interface_staffroll_staffroll_mob[UNSIZED], s_interface_staffroll_staffroll_01_txb[UNSIZED],
+    s_interface_staffroll_staffroll_02_txb[UNSIZED], s_interface_staffroll_staffroll_03_txb[UNSIZED],
+    s_effect_field_ef_staffroll_efp[UNSIZED];
 }
 
 bool StaffRoll_Open(void)

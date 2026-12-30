@@ -1,9 +1,10 @@
+#include "game/unsized.h"
 #include "game/libc_funcs.h"
 #include "game/portrait_funcs.h"
 #include "game/tex_bank_funcs.h"
 
 extern "C" {
-extern char s_fmt_s[1];
+extern char s_fmt_s[UNSIZED];
 }
 
 void Portrait_LoadTexture(int bank, int path, int unused, int option)
@@ -18,9 +19,9 @@ struct PortraitEntry {
 };
 
 extern "C" {
-extern struct PortraitEntry g_PortraitTable[1];
-extern struct PortraitEntry g_PortraitExTable[1];
-extern struct PortraitEntry g_PortraitEventTable[1];
+extern struct PortraitEntry g_PortraitTable[UNSIZED];
+extern struct PortraitEntry g_PortraitExTable[UNSIZED];
+extern struct PortraitEntry g_PortraitEventTable[UNSIZED];
 }
 
 void *Portrait_Find(int id)

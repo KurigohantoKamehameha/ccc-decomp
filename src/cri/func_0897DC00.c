@@ -1,5 +1,6 @@
+#include "game/unsized.h"
 struct Config { int path; char *name; int f08, f0C, f10, f14; void (*start)(void); int f1C; void (*stop)(void); int f24; };
-extern const char D_08A24034[1], D_08A24060[1], D_08A2406C[1], D_08A24074[1], D_08A240B4[1], D_08A240B8[1], D_08A24088[1], D_08A240D4[1];
+extern const char D_08A24034[UNSIZED], D_08A24060[UNSIZED], D_08A2406C[UNSIZED], D_08A24074[UNSIZED], D_08A240B4[UNSIZED], D_08A240B8[UNSIZED], D_08A24088[UNSIZED], D_08A240D4[UNSIZED];
 extern int func_0897DDDC(int);
 extern int func_0897DBF8(void);
 extern void func_08984A78(int, const char *, int);

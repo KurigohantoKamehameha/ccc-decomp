@@ -1,3 +1,4 @@
+#include "game/unsized.h"
 #include "game/force_inline.h"
 #include "game/sg.h"
 #include "game/atrac.h"
@@ -31,8 +32,8 @@
 
 extern "C" {
 
-extern const char s_sg01_b[1], s_sg02_b[1], s_sg03_b[1], s_sg04_a[1], s_sg04_b[1], s_point4[1], s_help[1],
-    s_fmt_s_s_3[1], s_pak_2[1];
+extern const char s_sg01_b[UNSIZED], s_sg02_b[UNSIZED], s_sg03_b[UNSIZED], s_sg04_a[UNSIZED], s_sg04_b[UNSIZED],
+    s_point4[UNSIZED], s_help[UNSIZED], s_fmt_s_s_3[UNSIZED], s_pak_2[UNSIZED];
 extern const ScreenStateFunc Sg_UpdateClose_method;
 extern unsigned int g_SgPage1TextSizeReady, g_SgPage2TextSizeReady, g_SgPage3TextSizeReady, g_SgPage4TextSizeReady;
 extern Pos2W g_SgPage1TextSize, g_SgPage2TextSize, g_SgPage3TextSize, g_SgPage4TextSize;

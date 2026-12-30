@@ -1,10 +1,11 @@
+#include "game/unsized.h"
 #include "game/actor_callback.h"
 #include "game/actor_callback_funcs.h"
 #include "game/mem_funcs.h"
 
 extern "C" {
 extern int ActorCallback_vtable;
-extern char D_08A2D488[1];
+extern char D_08A2D488[UNSIZED];
 }
 
 ActorCallback *ActorCallback_Ctor(ActorCallback *callback)

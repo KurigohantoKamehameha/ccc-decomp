@@ -1,3 +1,4 @@
+#include "game/unsized.h"
 #include "game/dispatch.h"
 #include "game/layout_part_pos.h"
 #include "game/force_inline.h"
@@ -88,27 +89,30 @@ extern const char *g_MainMenuSharNo0001Part2;
 extern const char *g_MainMenuMainMpGage00Part;
 extern const char *g_MainMenuSharNo0002Part2;
 extern const char *g_MainMenuMainMpGage01Part;
-extern int g_MainMenuDigits[1];
-extern int g_MainMenuSmallDigits[1];
+extern int g_MainMenuDigits[UNSIZED];
+extern int g_MainMenuSmallDigits[UNSIZED];
 extern const char *g_MainMenuTriggerParts[4];
 extern char g_MainMenuDtorNode[];
 extern int __record_needed_destruction(void *);
-extern char g_MainMenuSgPakName[1];
-extern char g_MainMenuSgTxbPath[1];
+extern char g_MainMenuSgPakName[UNSIZED];
+extern char g_MainMenuSgTxbPath[UNSIZED];
 extern StateOf<MainMenuParams> *MainMenuState_Ctor(StateOf<MainMenuParams> *s);
 extern const char *g_MainMenuDigitImages[10];
 extern ScreenStateFunc MainMenu_NoState_method;
-extern char s_interface_mainmenu_0000_dat[1], s_interface_mainmenu_0001_dat[1], s_interface_mainmenu_i_cur_dat[1],
-    s_interface_mainmenu_i_back_dat[1], s_interface_mainmenu_0000_mob[1], s_interface_mainmenu_0001_mob[1],
-    s_interface_mainmenu_i_cur_mob[1], s_interface_mainmenu_i_back_mob[1], s_interface_mainmenu_0000_txb[1],
-    s_interface_mainmenu_0001_txb[1], s_interface_mainmenu_0002_txb[1], s_pack_mainmenu_sg_s_02d[1],
-    s_interface_mainmenu_main_sg_s_02d_txb[1];
+extern char s_interface_mainmenu_0000_dat[UNSIZED], s_interface_mainmenu_0001_dat[UNSIZED],
+    s_interface_mainmenu_i_cur_dat[UNSIZED], s_interface_mainmenu_i_back_dat[UNSIZED],
+    s_interface_mainmenu_0000_mob[UNSIZED], s_interface_mainmenu_0001_mob[UNSIZED],
+    s_interface_mainmenu_i_cur_mob[UNSIZED], s_interface_mainmenu_i_back_mob[UNSIZED],
+    s_interface_mainmenu_0000_txb[UNSIZED], s_interface_mainmenu_0001_txb[UNSIZED],
+    s_interface_mainmenu_0002_txb[UNSIZED], s_pack_mainmenu_sg_s_02d[UNSIZED],
+    s_interface_mainmenu_main_sg_s_02d_txb[UNSIZED];
 extern const ScreenStateFunc MainMenu_UpdateMain_method, MainMenu_UpdateStatus_method, MainMenu_UpdateSg_method,
     MainMenu_UpdateEquip_method, MainMenu_UpdateItem_method, MainMenu_UpdateSave_method;
-extern const char s_shar_no_01_00[1], s_shar_no_00_00[1], s_shar_no_00_02[1], s_shar_no_00_01[1],
-    s_interface_mainmenu_help_bin[1], s_main_hp[1], s_main_mp_00[1], s_main_mp_01[1], s_main_hp_gate[1],
-    s_main_master_lv[1], s_main_no_00_00[1], s_main_no_00_01[1], s_main_money[1], s_shar_ppt[1], s_main_comp[1],
-    s_main_trigger[1], s_main_sgno[1], s_main_sg1[1], s_main_sg2[1], s_main_sg3[1], s_main_cgr_01[1];
+extern const char s_shar_no_01_00[UNSIZED], s_shar_no_00_00[UNSIZED], s_shar_no_00_02[UNSIZED],
+    s_shar_no_00_01[UNSIZED], s_interface_mainmenu_help_bin[UNSIZED], s_main_hp[UNSIZED], s_main_mp_00[UNSIZED],
+    s_main_mp_01[UNSIZED], s_main_hp_gate[UNSIZED], s_main_master_lv[UNSIZED], s_main_no_00_00[UNSIZED],
+    s_main_no_00_01[UNSIZED], s_main_money[UNSIZED], s_shar_ppt[UNSIZED], s_main_comp[UNSIZED], s_main_trigger[UNSIZED],
+    s_main_sgno[UNSIZED], s_main_sg1[UNSIZED], s_main_sg2[UNSIZED], s_main_sg3[UNSIZED], s_main_cgr_01[UNSIZED];
 }
 
 bool MainMenu_LoadAssets(void)

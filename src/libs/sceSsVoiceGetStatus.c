@@ -1,5 +1,6 @@
+#include "game/unsized.h"
 extern int D_08A2C490;
-extern int D_08AF4A7C[1];
+extern int D_08AF4A7C[UNSIZED];
 extern int sceKernelLockLwMutex(void *, int, void *);
 extern int sceKernelUnlockLwMutex(void *, int);
 extern int _sceSsVoice_getVoiceStatus(unsigned);

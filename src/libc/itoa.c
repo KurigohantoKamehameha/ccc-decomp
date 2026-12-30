@@ -1,4 +1,5 @@
-extern char D_08A2C008[1];
+#include "game/unsized.h"
+extern char D_08A2C008[UNSIZED];
 char *strrev(char *s);
 char *itoa(int n, char *s, int base)
 {

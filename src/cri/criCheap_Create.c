@@ -1,7 +1,8 @@
+#include "game/unsized.h"
 typedef struct N N;
-extern char D_08A24B70[1];
-extern char D_08A24B94[1];
-extern char D_08A24BC8[1];
+extern char D_08A24B70[UNSIZED];
+extern char D_08A24B94[UNSIZED];
+extern char D_08A24BC8[UNSIZED];
 void func_089848EC(int, const char *);
 struct N
 {

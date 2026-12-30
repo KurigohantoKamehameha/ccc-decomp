@@ -1,3 +1,4 @@
+#include "game/unsized.h"
 #include "game/motion_set.h"
 #include "game/actor.h"
 #include "game/action_funcs.h"
@@ -64,7 +65,7 @@
 using namespace vec_ops;
 
 extern "C" {
-extern const char *g_AnkleShapeName[1];
+extern const char *g_AnkleShapeName[UNSIZED];
 extern const char *g_AnkleShapeNames[2];
 extern const double g_PathTurnEpsilon;
 }

@@ -1,6 +1,7 @@
+#include "game/unsized.h"
 struct Request { int kind, id; };
 struct Info { int f[8]; int size; int f24; };
-extern const char D_08A22208[1], D_08A221AC[1], D_08A221D0[1];
+extern const char D_08A22208[UNSIZED], D_08A221AC[UNSIZED], D_08A221D0[UNSIZED];
 extern int D_08AF0D54;
 extern void func_08984A78(int, const char *, int);
 extern void func_089848EC(int, const char *);

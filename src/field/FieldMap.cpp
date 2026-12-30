@@ -1,3 +1,4 @@
+#include "game/unsized.h"
 #include "game/field_map.h"
 #include "game/area_funcs.h"
 #include "game/bg_field_funcs.h"
@@ -30,11 +31,12 @@ extern "C" {
 extern void Model_Reset(void *);
 BgFieldModel *__vec_new(void *, int, int, void *(*)(void *));
 extern int __vec_delete(int, int, int, void *, int, int);
-extern char s_pack_field_map_03d[1], s_pack_field_map_03d_pak[1];
-extern const char s_field_new_03d[1], s_field_new_03d_1000_dat[1], s_field_new_03d_0000_dat[1], s_fmt_s_s[1], s_Im[1],
-    s_floor00Shape[1], s_Imm[1], s_Imta[1], s_Impt[1], s_Imma[1], s_bin[1], s_ev_hasu_waterShape[1],
-    s_ev_hasu_under10Shape[1], s_ev_water_AShape[1], s_ev_water_BShape[1], s_ev_hasu_bg01Shape[1], s_ev_hasuShape[1],
-    s_ev_hasu_lightShape[1];
+extern char s_pack_field_map_03d[UNSIZED], s_pack_field_map_03d_pak[UNSIZED];
+extern const char s_field_new_03d[UNSIZED], s_field_new_03d_1000_dat[UNSIZED], s_field_new_03d_0000_dat[UNSIZED],
+    s_fmt_s_s[UNSIZED], s_Im[UNSIZED], s_floor00Shape[UNSIZED], s_Imm[UNSIZED], s_Imta[UNSIZED], s_Impt[UNSIZED],
+    s_Imma[UNSIZED], s_bin[UNSIZED], s_ev_hasu_waterShape[UNSIZED], s_ev_hasu_under10Shape[UNSIZED],
+    s_ev_water_AShape[UNSIZED], s_ev_water_BShape[UNSIZED], s_ev_hasu_bg01Shape[UNSIZED], s_ev_hasuShape[UNSIZED],
+    s_ev_hasu_lightShape[UNSIZED];
 }
 
 void *FieldMap_Ctor(FieldMap *map)

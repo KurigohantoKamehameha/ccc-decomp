@@ -1,3 +1,4 @@
+#include "game/unsized.h"
 #include "game/load_screen.h"
 #include "game/layout_funcs.h"
 #include "game/layout_mob_funcs.h"
@@ -14,7 +15,8 @@
 #include "game/tex_bank_funcs.h"
 
 extern "C" {
-extern char s_interface_cmn_i_load_txb[1], s_interface_cmn_i_load_dat[1], s_interface_cmn_i_load_mob[1];
+extern char s_interface_cmn_i_load_txb[UNSIZED], s_interface_cmn_i_load_dat[UNSIZED],
+    s_interface_cmn_i_load_mob[UNSIZED];
 }
 
 void LoadScreen_LoadAssets(void)

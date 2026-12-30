@@ -1,3 +1,4 @@
+#include "game/unsized.h"
 #include "game/chara_data_flags.h"
 #include "game/asset_selection.h"
 #include "game/dispatch.h"
@@ -72,17 +73,19 @@
 extern "C" {
 extern char *g_ArrayHeaderSize;
 int Actor_OnLoadedStub(Actor *);
-extern char s_chr_cmn_proc_dat_2[1], s_chr_cmn_base00_psp_Im_2[1], s_chr_cmn_base01_psp_Im_2[1], s_chr_s_0003_d_mob[1],
-    s_chr_s_0003_mob[1], s_chr_s_0000_ex_dat_2[1], s_chr_s_0000_dat_2[1], s_chr_s_0004_d0_txb[1], s_chr_s_0004_txb[1],
-    s_chr_s_0006_d0_txb[1], s_chr_s_0006_txb[1], s_death_arm_02d[1], s_death_body_02d[1], s_death_face_02d[1],
-    s_death_leg_02d[1], s_death_arm[1], s_death_body[1], s_death_face[1], s_death_leg[1], s_heart_02d[1], s_heart[1],
-    s_chr_s_cam_bnk[1];
-extern const char s_chr_s_0000_ex_dat[1], s_chr_s_0000_dat[1], s_chr_s_04d_1d_1d_psp_ex_Im[1],
-    s_chr_s_04d_1d_1d_psp_Im[1], s_chr_s_04d_psp_Im[1], s_chr_s_0002_d_ex_mob[1], s_chr_s_0002_d_mob[1],
-    s_chr_s_0002_mob[1], s_chr_s_0005_d_mob[1], s_chr_s_0005_mob[1], s_chr_s_obj_ex_dat[1], s_chr_s_obj_dat[1],
-    s_chr_s_0004_tab[1], s_shadowShape[1], s_peafowl_bShape[1], s_chr_s_0000_d_fcb[1], s_chr_s_0000_fcb[1],
-    s_chr_s_0002_d_txb[1], s_chr_s_0002_txb[1], s_chr_s_0003_d_txb[1], s_chr_s_0003_txb[1], s_chr_s_0010_d_txb[1],
-    s_chr_s_0010_txb[1], s_chr_s_0011_d_txb[1], s_chr_s_0011_txb[1];
+extern char s_chr_cmn_proc_dat_2[UNSIZED], s_chr_cmn_base00_psp_Im_2[UNSIZED], s_chr_cmn_base01_psp_Im_2[UNSIZED],
+    s_chr_s_0003_d_mob[UNSIZED], s_chr_s_0003_mob[UNSIZED], s_chr_s_0000_ex_dat_2[UNSIZED], s_chr_s_0000_dat_2[UNSIZED],
+    s_chr_s_0004_d0_txb[UNSIZED], s_chr_s_0004_txb[UNSIZED], s_chr_s_0006_d0_txb[UNSIZED], s_chr_s_0006_txb[UNSIZED],
+    s_death_arm_02d[UNSIZED], s_death_body_02d[UNSIZED], s_death_face_02d[UNSIZED], s_death_leg_02d[UNSIZED],
+    s_death_arm[UNSIZED], s_death_body[UNSIZED], s_death_face[UNSIZED], s_death_leg[UNSIZED], s_heart_02d[UNSIZED],
+    s_heart[UNSIZED], s_chr_s_cam_bnk[UNSIZED];
+extern const char s_chr_s_0000_ex_dat[UNSIZED], s_chr_s_0000_dat[UNSIZED], s_chr_s_04d_1d_1d_psp_ex_Im[UNSIZED],
+    s_chr_s_04d_1d_1d_psp_Im[UNSIZED], s_chr_s_04d_psp_Im[UNSIZED], s_chr_s_0002_d_ex_mob[UNSIZED],
+    s_chr_s_0002_d_mob[UNSIZED], s_chr_s_0002_mob[UNSIZED], s_chr_s_0005_d_mob[UNSIZED], s_chr_s_0005_mob[UNSIZED],
+    s_chr_s_obj_ex_dat[UNSIZED], s_chr_s_obj_dat[UNSIZED], s_chr_s_0004_tab[UNSIZED], s_shadowShape[UNSIZED],
+    s_peafowl_bShape[UNSIZED], s_chr_s_0000_d_fcb[UNSIZED], s_chr_s_0000_fcb[UNSIZED], s_chr_s_0002_d_txb[UNSIZED],
+    s_chr_s_0002_txb[UNSIZED], s_chr_s_0003_d_txb[UNSIZED], s_chr_s_0003_txb[UNSIZED], s_chr_s_0010_d_txb[UNSIZED],
+    s_chr_s_0010_txb[UNSIZED], s_chr_s_0011_d_txb[UNSIZED], s_chr_s_0011_txb[UNSIZED];
 }
 
 typedef struct MaterialAnimRequest {

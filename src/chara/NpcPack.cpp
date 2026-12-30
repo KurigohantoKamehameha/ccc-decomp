@@ -1,14 +1,16 @@
+#include "game/unsized.h"
 #include "game/npc_pack_funcs.h"
 #include "game/pak_funcs.h"
 #include "game/player_funcs.h"
 #include "game/save.h"
 
 extern "C" {
-extern char s_pack_chara_pack_man0_pak[1], s_pack_chara_pack_wma0_pak[1], s_pack_chara_pack_man1_pak[1],
-    s_pack_chara_pack_wma1_pak[1], s_pack_chara_pack_man2_pak[1], s_pack_chara_pack_wma2_pak[1],
-    s_pack_chara_pack_man3_pak[1], s_pack_chara_pack_wma3_pak[1], s_pack_chara_pack_man0[1], s_pack_chara_pack_wma0[1],
-    s_pack_chara_pack_man1[1], s_pack_chara_pack_wma1[1], s_pack_chara_pack_man2[1], s_pack_chara_pack_wma2[1],
-    s_pack_chara_pack_man3[1], s_pack_chara_pack_wma3[1];
+extern char s_pack_chara_pack_man0_pak[UNSIZED], s_pack_chara_pack_wma0_pak[UNSIZED],
+    s_pack_chara_pack_man1_pak[UNSIZED], s_pack_chara_pack_wma1_pak[UNSIZED], s_pack_chara_pack_man2_pak[UNSIZED],
+    s_pack_chara_pack_wma2_pak[UNSIZED], s_pack_chara_pack_man3_pak[UNSIZED], s_pack_chara_pack_wma3_pak[UNSIZED],
+    s_pack_chara_pack_man0[UNSIZED], s_pack_chara_pack_wma0[UNSIZED], s_pack_chara_pack_man1[UNSIZED],
+    s_pack_chara_pack_wma1[UNSIZED], s_pack_chara_pack_man2[UNSIZED], s_pack_chara_pack_wma2[UNSIZED],
+    s_pack_chara_pack_man3[UNSIZED], s_pack_chara_pack_wma3[UNSIZED];
 }
 
 void NpcPack_Release(void)

@@ -1,8 +1,9 @@
+#include "game/unsized.h"
 struct Pools { int loaders, groups; void *loaderPool, *groupPool; };
 extern int D_08AF143C;
 extern struct Pools *D_08AF1440;
 extern struct Pools D_08AF1444;
-extern const char D_08A23008[1], D_08A23054[1], D_08A23090[1];
+extern const char D_08A23008[UNSIZED], D_08A23054[UNSIZED], D_08A23090[UNSIZED];
 extern void func_089848EC(int, const char *);
 extern int func_08984BB0(int, int);
 extern void *func_08984BEC(int, int, char *, int);

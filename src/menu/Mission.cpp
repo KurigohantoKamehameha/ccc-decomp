@@ -1,3 +1,4 @@
+#include "game/unsized.h"
 #include "game/dispatch.h"
 #include "game/mission.h"
 #include "game/asset_buffer.h"
@@ -20,8 +21,8 @@ int __record_needed_destruction(int *, int *);
 extern int g_MissionGlobalDtorNode;
 extern ScreenStateFunc Mission_NoState_method;
 extern const ScreenStateFunc Mission_UpdateMotion_method, Mission_Unload_method, Mission_Finish_method;
-extern const char s_interface_mission_mission_dat[1], s_interface_mission_mission_mot_mob[1],
-    s_interface_mission_mission_txb[1], s_bg01[1], s_font01[1];
+extern const char s_interface_mission_mission_dat[UNSIZED], s_interface_mission_mission_mot_mob[UNSIZED],
+    s_interface_mission_mission_txb[UNSIZED], s_bg01[UNSIZED], s_font01[UNSIZED];
 }
 
 bool Mission_Open(int kind)
