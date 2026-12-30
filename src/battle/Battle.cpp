@@ -1650,6 +1650,37 @@ FORCE_INLINE void ApplyStartFlags(Battle *view)
     }
 }
 
+FORCE_INLINE BattleUnit *ChargeAtStart(Battle *view, int i, BattleUnit *unit)
+{
+    if (i == 0) {
+        if ((unit = view->unitArray.At(i), unit->kind) == 0x12) {
+            bool z = 0;
+            for (int j = 0; j < 6; j++) {
+                unit = view->unitArray.At(i);
+                int k = Chara_GetExtraSkill(unit->actor, j, z);
+                if (SkillData_Get0E(k) == 0x1B && SkillData_Get12(k) == 0x2D) {
+                    BattleUnit *unit = view->unitArray.At(i);
+                    if (unit->chargeLevel < 0xA) {
+                        unit->chargeLevel++;
+                        unit->chargeLevel = Cl6(unit->chargeLevel);
+                    }
+                }
+            }
+        } else if ((unit = view->unitArray.At(i), unit->kind) == 0x11) {
+            bool z = 0;
+            for (int j = 0; j < 6; j++) {
+                unit = view->unitArray.At(i);
+                int k = Chara_GetExtraSkill(unit->actor, j, z);
+                if (SkillData_Get0E(k) == 0x1B && SkillData_Get12(k) == 0x30) {
+                    unit = view->unitArray.At(i);
+                    unit->chainRateBonus = SkillData_Get10(k);
+                }
+            }
+        }
+    }
+    return unit;
+}
+
 int Battle_Load(Battle *view)
 {
     int res = 0;
@@ -1735,32 +1766,7 @@ int Battle_Load(Battle *view)
                 unit = view->unitArray.At(i);
                 Chara_FillMp(unit->actor, 1, 1);
             }
-            if (i == 0) {
-                if ((unit = view->unitArray.At(i), unit->kind) == 0x12) {
-                    bool z = 0;
-                    for (int j = 0; j < 6; j++) {
-                        unit = view->unitArray.At(i);
-                        int k = Chara_GetExtraSkill(unit->actor, j, z);
-                        if (SkillData_Get0E(k) == 0x1B && SkillData_Get12(k) == 0x2D) {
-                            BattleUnit *unit = view->unitArray.At(i);
-                            if (unit->chargeLevel < 0xA) {
-                                unit->chargeLevel++;
-                                unit->chargeLevel = Cl6(unit->chargeLevel);
-                            }
-                        }
-                    }
-                } else if ((unit = view->unitArray.At(i), unit->kind) == 0x11) {
-                    bool z = 0;
-                    for (int j = 0; j < 6; j++) {
-                        unit = view->unitArray.At(i);
-                        int k = Chara_GetExtraSkill(unit->actor, j, z);
-                        if (SkillData_Get0E(k) == 0x1B && SkillData_Get12(k) == 0x30) {
-                            unit = view->unitArray.At(i);
-                            unit->chainRateBonus = SkillData_Get10(k);
-                        }
-                    }
-                }
-            }
+            unit = ChargeAtStart(view, i, unit);
             if (i == 1) {
                 if ((unit = view->unitArray.At(i), unit->kind) == 0x27 ||
                     (unit = view->unitArray.At(i), unit->kind) == 0x28)

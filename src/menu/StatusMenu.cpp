@@ -1196,6 +1196,25 @@ static inline void DrawServantSkillText(
     sel = id;
 }
 
+static inline void DrawCostumeNumber(StatusMenu *statusMenu, int col, int v, Pos2W &z, Pos2W &p, LayoutColor &c)
+{
+    Layout_GetPartPos(&statusMenu->layout,
+        Layout_FindPart((Layout *)((char *)&statusMenu->layout), g_StatusMenuProfileStBg01Part2), (Vec2 *)&p);
+    z.x = 411.0f;
+    z.y = 7.0f;
+    p += z;
+    p.x += g_SmallDigitWidth;
+    p.y -= 2.0f;
+    c.word = col;
+    c.rgba[0] = 0xD8;
+    c.rgba[1] = 0xF6;
+    c.rgba[2] = 0x7E;
+    z.x = 13.0f;
+    z.y = D_089B85DC;
+    int cc = c.word;
+    Number_DrawEx(g_StatusProfileDigitImages2, (Vec2A *)&z, (Vec2A *)&p, v, 1, 1, cc, 1, 15, 0, 0);
+}
+
 extern void StatusMenu_DrawProfile(StatusMenu *statusMenu)
 {
     if (!g_StatusProfileLineHeightReady) {
@@ -1402,22 +1421,8 @@ extern void StatusMenu_DrawProfile(StatusMenu *statusMenu)
         int v = SkillData_Get08(sel);
         Pos2W z;
         Pos2W p(0.0f, 0.0f);
-        Layout_GetPartPos(&statusMenu->layout,
-            Layout_FindPart((Layout *)((char *)&statusMenu->layout), g_StatusMenuProfileStBg01Part2), (Vec2 *)&p);
-        z.x = 411.0f;
-        z.y = 7.0f;
-        p += z;
-        p.x += g_SmallDigitWidth;
-        p.y -= 2.0f;
         LayoutColor c;
-        c.word = col;
-        c.rgba[0] = 0xD8;
-        c.rgba[1] = 0xF6;
-        c.rgba[2] = 0x7E;
-        z.x = 13.0f;
-        z.y = D_089B85DC;
-        int cc = c.word;
-        Number_DrawEx(g_StatusProfileDigitImages2, (Vec2A *)&z, (Vec2A *)&p, v, 1, 1, cc, 1, 15, 0, 0);
+        DrawCostumeNumber(statusMenu, col, v, z, p, c);
     } else {
         statusMenu->extra.surface3C0.flags |= g_SurfaceHidden;
     }

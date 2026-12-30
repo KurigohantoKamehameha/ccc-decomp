@@ -922,6 +922,24 @@ inline int Resist(BattleUnit *unit, int k)
     return r;
 }
 
+static inline int AdjustEffectRate(BattleUnit *unit, int pct, int stat, BattleUnit *target, int rate)
+{
+    if (stat) {
+        if (unit->state == 8)
+            rate = (int)((float)pct * 0.5f);
+        if (AnyAt(unit->effects, 0x16) || AnyAt(unit->effects, 0x17)) {
+            float k = (256.0f - (float)BattleUnit_GetDamageCut(unit)) / 256.0f;
+            rate = (int)((float)rate * k);
+        }
+    }
+    if (target->kind == CHARA_ARCHER) {
+        float f = (float)rate;
+        float k = Boost(target->chargeLevel);
+        rate = (int)(f * k);
+    };
+    return rate;
+}
+
 int BattleUnit_TryAddEffect(
     BattleUnit *unit, int kind, int power, int cmd, int a4, int turns, int a6, int side, bool snd)
 {
@@ -1065,19 +1083,7 @@ int BattleUnit_TryAddEffect(
                     pct = (int)((float)pct * (256.0f - (float)lv) / ((float)Chara_GetLuck(unit->actor) + 256.0f));
                     pct = Clamp(pct, 0, 100);
                     int rate = pct;
-                    if (stat) {
-                        if (unit->state == 8)
-                            rate = (int)((float)pct * 0.5f);
-                        if (AnyAt(unit->effects, 0x16) || AnyAt(unit->effects, 0x17)) {
-                            float k = (256.0f - (float)BattleUnit_GetDamageCut(unit)) / 256.0f;
-                            rate = (int)((float)rate * k);
-                        }
-                    }
-                    if (target->kind == CHARA_ARCHER) {
-                        float f = (float)rate;
-                        float k = Boost(target->chargeLevel);
-                        rate = (int)(f * k);
-                    };
+                    rate = AdjustEffectRate(unit, pct, stat, target, rate);
                     Rng g;
                     res = rate >= g.Next() % 100;
                 }

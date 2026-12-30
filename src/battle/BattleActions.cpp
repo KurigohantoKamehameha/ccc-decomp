@@ -952,6 +952,23 @@ static inline void StopBlockedUnit(Battle *battle, int i, BattleUnit *unit)
         ((ResolveActionBattleHudView *)battle->hud)->Hit(i);
 }
 
+FORCE_INLINE unsigned char FindBlockedCmds(Battle *battle, bool (&done)[2], unsigned char any)
+{
+    for (int i = 0; i < 2; i++) {
+        done[i] = 0;
+        BattleUnit *unit = battle->unitArray.At(i);
+        if (!unit)
+            continue;
+        void *c = (void *)battle->side[i].cmd[battle->actionIdx];
+        CheckBlockedCmd(battle, done, i, unit, c);
+        if (done[i]) {
+            any = 1;
+            StopBlockedUnit(battle, i, unit);
+        }
+    }
+    return any;
+}
+
 void Battle_ResolveAction(Battle *battle)
 {
     bool b4 = (battle->timeFlags & BATTLE_TURN_SHOWN) != 0,
@@ -978,18 +995,7 @@ void Battle_ResolveAction(Battle *battle)
     ResetTurn(battle);
     bool done[2];
     unsigned char any = 0;
-    for (int i = 0; i < 2; i++) {
-        done[i] = 0;
-        BattleUnit *unit = battle->unitArray.At(i);
-        if (!unit)
-            continue;
-        void *c = (void *)battle->side[i].cmd[battle->actionIdx];
-        CheckBlockedCmd(battle, done, i, unit, c);
-        if (done[i]) {
-            any = 1;
-            StopBlockedUnit(battle, i, unit);
-        }
-    }
+    any = FindBlockedCmds(battle, done, any);
     if (any) {
         if (done[0] && done[1]) {
             best = 2;

@@ -489,6 +489,20 @@ inline Actor *Foe(Actor *actor)
         SAY_LINE_TEXT((lines), index);                                                                                 \
     }
 
+static inline int ChooseGoal(Actor *actor, Actor *subject)
+{
+    int done;
+    int index = AI_GOAL_HUNT_ENEMIES;
+    if (!Actor_CheckAiCondition(subject, AICOND_ENEMIES_GT, 0)) {
+        index = AI_GOAL_COLLECT_TREASURE;
+        if (!Actor_CheckAiCondition(subject, AICOND_OBJECTS_GT, 0))
+            index = Actor_IsTargetable(subject, 0) ? 2 : -1;
+    }
+    actor->aiGoal = index;
+    done = 1;
+    return done;
+}
+
 void Actor_RunAiScript(Actor *actor, int *program, int hold)
 {
     int done = 0;
@@ -552,14 +566,7 @@ void Actor_RunAiScript(Actor *actor, int *program, int hold)
                         break;
                     case -1: {
                         Actor *subject = Foe(actor);
-                        int index = AI_GOAL_HUNT_ENEMIES;
-                        if (!Actor_CheckAiCondition(subject, AICOND_ENEMIES_GT, 0)) {
-                            index = AI_GOAL_COLLECT_TREASURE;
-                            if (!Actor_CheckAiCondition(subject, AICOND_OBJECTS_GT, 0))
-                                index = Actor_IsTargetable(subject, 0) ? 2 : -1;
-                        }
-                        actor->aiGoal = index;
-                        done = 1;
+                        done = ChooseGoal(actor, subject);
                         break;
                     }
                     }
@@ -1852,6 +1859,26 @@ static inline void LeaveCurrentZone(Actor *actor, int force, Script *script, Vec
     }
 }
 
+static inline void EnterZone(Actor *actor, Script *script, TriggerZone *best, Vec3WA &position)
+{
+    RunEnterScript(script, best);
+    if (actor->kind)
+        return;
+    TriggerZone *current = (TriggerZone *)FieldTrigger_GetZone();
+    if (!current)
+        return;
+    AreaShape *area = AreaShape_FindByShape(current);
+    if (area && IsInside(area, current, &position))
+        return;
+    int leaveScript = FieldTrigger_GetZoneLeaveScript();
+    if (leaveScript) {
+        ClearPadToggle();
+        Script_RunAt(script, (int *)leaveScript);
+    }
+    FieldTrigger_SetZoneLeaveScript(0);
+    FieldTrigger_SetZone(0);
+}
+
 void Actor_UpdateTriggerZone(Actor *actor, int force)
 {
     using namespace vec_ops;
@@ -1965,22 +1992,7 @@ void Actor_UpdateTriggerZone(Actor *actor, int force)
         best = zone;
     next:
     }
-    RunEnterScript(script, best);
-    if (actor->kind)
-        return;
-    TriggerZone *current = (TriggerZone *)FieldTrigger_GetZone();
-    if (!current)
-        return;
-    AreaShape *area = AreaShape_FindByShape(current);
-    if (area && IsInside(area, current, &position))
-        return;
-    int leaveScript = FieldTrigger_GetZoneLeaveScript();
-    if (leaveScript) {
-        ClearPadToggle();
-        Script_RunAt(script, (int *)leaveScript);
-    }
-    FieldTrigger_SetZoneLeaveScript(0);
-    FieldTrigger_SetZone(0);
+    EnterZone(actor, script, best, position);
 }
 
 void Actor_EnterTriggerZone(Actor *actor)

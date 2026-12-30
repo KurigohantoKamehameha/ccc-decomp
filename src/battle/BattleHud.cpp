@@ -1979,6 +1979,21 @@ inline bool HasEffect(const BattleUnit *unit, int n, int k)
     return Get(&unit->effects[n], q, r);
 }
 
+static inline int FindAilmentIcon(BattleUnit *unit, int tex)
+{
+    if (unit->HasAilment(1))
+        tex = 0x1F4000D;
+    else if (unit->HasAilment(2))
+        tex = 0x1F4000E;
+    else if (unit->HasAilment(AILMENT_POISON))
+        tex = 0x1F40004;
+    else if (unit->HasAilment(AILMENT_PARALYSIS))
+        tex = 0x1F40005;
+    else if (unit->HasAilment(0x20))
+        tex = 0x1F400CF;
+    return tex;
+}
+
 void BattleHud_DrawStatusIcons(BattleHud *hud, int who)
 {
     Battle *battle = Battle_Get();
@@ -2013,16 +2028,7 @@ void BattleHud_DrawStatusIcons(BattleHud *hud, int who)
         return;
     if (unit->GetAilmentFlags()) {
         int tex = -1;
-        if (unit->HasAilment(1))
-            tex = 0x1F4000D;
-        else if (unit->HasAilment(2))
-            tex = 0x1F4000E;
-        else if (unit->HasAilment(AILMENT_POISON))
-            tex = 0x1F40004;
-        else if (unit->HasAilment(AILMENT_PARALYSIS))
-            tex = 0x1F40005;
-        else if (unit->HasAilment(0x20))
-            tex = 0x1F400CF;
+        tex = FindAilmentIcon(unit, tex);
         if (tex != -1) {
             BattleHud_DrawSprite(
                 (float)x, (float)y, 1.0f, 1.0f, 0.0f, (c.a << 24) | 0xFFFFFF, 0, 0, tex, 0, pri, true, true);
@@ -2880,6 +2886,72 @@ static inline void MarkPlayerCmd(BattleHud *hud, int n, int color, int icon, int
     Layout_SetPartNamed(&hud->cmdLayout, g_PlayerCmdParts[n], name);
 }
 
+static inline void DrawMatchupSign(BattleHud *hud, int n, int tex, LayoutColor &c, Pos3 &p, LayoutColor &t)
+{
+    p.x = 0.0f;
+    p.y = 0.0f;
+    Layout_GetPartPos(&hud->cmdLayout, Layout_FindPart(&hud->cmdLayout, s_btl_sign_00), (Vec2 *)&p);
+    p.y += n * 32.0f;
+    t = Layout_GetPartColorNamed(&hud->cmdLayout, s_btl_sign_00);
+    c.a = t.a;
+    if (g_CmdPanelPriority == 0)
+        g_CmdPanelPriority = Layout_GetPartPriorityNamed(&hud->cmdLayout, s_btl_sign_00);
+    BattleHud_DrawSprite(p.x, p.y, 1.0f, 1.0f, 0.0f, c.word, 0, 0, tex, 0, g_CmdPanelPriority, true, true);
+}
+
+static inline void ReadPlayerSupportMark(BattleHud *hud, int n, Pos3 &p, LayoutColor &c, Pos3 &q, LayoutColor &d)
+{
+    p.x = 0.0f;
+    p.y = 0.0f;
+    Layout_GetPartPos(&hud->cmdLayout, Layout_FindPart(&hud->cmdLayout, s_cdc_icon_pc), (Vec2 *)&p);
+    p.y += n * 32.0f;
+    c = Layout_GetPartColorNamed(&hud->cmdLayout, s_cdc_icon_pc);
+    q.x = 0.0f;
+    q.y = 0.0f;
+    Layout_GetPartPos(&hud->cmdLayout, Layout_FindPart(&hud->cmdLayout, s_cdc_bg_pc), (Vec2 *)&q);
+    q.y += n * 32.0f;
+    d = Layout_GetPartColorNamed(&hud->cmdLayout, s_cdc_bg_pc);
+}
+
+static inline bool DrawAttackButton(BattleHud *hud, BattleUnit *unit, Pos3 &p, LayoutColor &c)
+{
+    bool fl;
+    fl = unit->HasStatus(1);
+    Layout_ShowPartNamed(&hud->cmdLayout, s_seal_01_01, fl);
+    p.x = 0.0f;
+    p.y = 0.0f;
+    Layout_GetPartPos(&hud->cmdLayout, Layout_FindPart(&hud->cmdLayout, g_CmdPanelIcon00Part), (Vec2 *)&p);
+    c = Layout_GetPartColorNamed(&hud->cmdLayout, g_CmdPanelIcon00Part);
+    BattleHud_DrawSprite(p.x, p.y, 1.0f, 1.0f, 0.0f, c.word, 0, 0, 0x1F4002E, 0, 12, true, true);
+    return fl;
+}
+
+static inline bool DrawBreakButton(BattleHud *hud, BattleUnit *unit, Pos3 &p, LayoutColor &c)
+{
+    bool fl;
+    fl = unit->HasStatus(0);
+    Layout_ShowPartNamed(&hud->cmdLayout, s_seal_01_02, fl);
+    p.x = 0.0f;
+    p.y = 0.0f;
+    Layout_GetPartPos(&hud->cmdLayout, Layout_FindPart(&hud->cmdLayout, g_CmdPanelIcon02Part), (Vec2 *)&p);
+    c = Layout_GetPartColorNamed(&hud->cmdLayout, g_CmdPanelIcon02Part);
+    BattleHud_DrawSprite(p.x, p.y, 1.0f, 1.0f, 0.0f, c.word, 0, 0, 0x1F40030, 0, 12, true, true);
+    return fl;
+}
+
+static inline bool DrawGuardButton(BattleHud *hud, BattleUnit *unit, Pos3 &p, LayoutColor &c)
+{
+    bool fl;
+    fl = unit->HasStatus(2);
+    Layout_ShowPartNamed(&hud->cmdLayout, s_seal_01_00, fl);
+    p.x = 0.0f;
+    p.y = 0.0f;
+    Layout_GetPartPos(&hud->cmdLayout, Layout_FindPart(&hud->cmdLayout, g_CmdPanelIcon01Part), (Vec2 *)&p);
+    c = Layout_GetPartColorNamed(&hud->cmdLayout, g_CmdPanelIcon01Part);
+    BattleHud_DrawSprite(p.x, p.y, 1.0f, 1.0f, 0.0f, c.word, 0, 0, 0x1F4002F, 0, 12, true, true);
+    return fl;
+}
+
 extern void BattleHud_DrawCmdPanel(BattleHud *hud)
 {
     Pos3 pos;
@@ -2907,15 +2979,9 @@ extern void BattleHud_DrawCmdPanel(BattleHud *hud)
         if (i == 0) {
             on = side[0].pickedCmd == BATTLE_CMD_ATTACK;
             if (unit) {
-                fl = unit->HasStatus(1);
-                Layout_ShowPartNamed(&hud->cmdLayout, s_seal_01_01, fl);
                 Pos3 p;
-                p.x = 0.0f;
-                p.y = 0.0f;
-                Layout_GetPartPos(&hud->cmdLayout, Layout_FindPart(&hud->cmdLayout, g_CmdPanelIcon00Part), (Vec2 *)&p);
                 LayoutColor c;
-                c = Layout_GetPartColorNamed(&hud->cmdLayout, g_CmdPanelIcon00Part);
-                BattleHud_DrawSprite(p.x, p.y, 1.0f, 1.0f, 0.0f, c.word, 0, 0, 0x1F4002E, 0, 12, true, true);
+                fl = DrawAttackButton(hud, unit, p, c);
                 if (on) {
                     Layout_SetPartNamed(&hud->cmdLayout, s_btl_slt_08, 0x1F4006D);
                     Pos3 q;
@@ -2929,15 +2995,9 @@ extern void BattleHud_DrawCmdPanel(BattleHud *hud)
         } else if (i == 1) {
             on = side[0].pickedCmd == BATTLE_CMD_BREAK;
             if (unit) {
-                fl = unit->HasStatus(0);
-                Layout_ShowPartNamed(&hud->cmdLayout, s_seal_01_02, fl);
                 Pos3 p;
-                p.x = 0.0f;
-                p.y = 0.0f;
-                Layout_GetPartPos(&hud->cmdLayout, Layout_FindPart(&hud->cmdLayout, g_CmdPanelIcon02Part), (Vec2 *)&p);
                 LayoutColor c;
-                c = Layout_GetPartColorNamed(&hud->cmdLayout, g_CmdPanelIcon02Part);
-                BattleHud_DrawSprite(p.x, p.y, 1.0f, 1.0f, 0.0f, c.word, 0, 0, 0x1F40030, 0, 12, true, true);
+                fl = DrawBreakButton(hud, unit, p, c);
                 if (on) {
                     Layout_SetPartNamed(&hud->cmdLayout, s_btl_slt_08, 0x1F4006F);
                     Pos3 q;
@@ -2951,15 +3011,9 @@ extern void BattleHud_DrawCmdPanel(BattleHud *hud)
         } else if (i == 2) {
             on = side[0].pickedCmd == BATTLE_CMD_GUARD;
             if (unit) {
-                fl = unit->HasStatus(2);
-                Layout_ShowPartNamed(&hud->cmdLayout, s_seal_01_00, fl);
                 Pos3 p;
-                p.x = 0.0f;
-                p.y = 0.0f;
-                Layout_GetPartPos(&hud->cmdLayout, Layout_FindPart(&hud->cmdLayout, g_CmdPanelIcon01Part), (Vec2 *)&p);
                 LayoutColor c;
-                c = Layout_GetPartColorNamed(&hud->cmdLayout, g_CmdPanelIcon01Part);
-                BattleHud_DrawSprite(p.x, p.y, 1.0f, 1.0f, 0.0f, c.word, 0, 0, 0x1F4002F, 0, 12, true, true);
+                fl = DrawGuardButton(hud, unit, p, c);
                 if (on) {
                     Layout_SetPartNamed(&hud->cmdLayout, s_btl_slt_08, 0x1F4006E);
                     Pos3 q;
@@ -3037,19 +3091,10 @@ extern void BattleHud_DrawCmdPanel(BattleHud *hud)
             BattleUnit *v = u;
             if (j == 0) {
                 Pos3 p;
-                p.x = 0.0f;
-                p.y = 0.0f;
-                Layout_GetPartPos(&hud->cmdLayout, Layout_FindPart(&hud->cmdLayout, s_cdc_icon_pc), (Vec2 *)&p);
-                p.y += n * 32.0f;
                 LayoutColor c;
-                c = Layout_GetPartColorNamed(&hud->cmdLayout, s_cdc_icon_pc);
                 Pos3 q;
-                q.x = 0.0f;
-                q.y = 0.0f;
-                Layout_GetPartPos(&hud->cmdLayout, Layout_FindPart(&hud->cmdLayout, s_cdc_bg_pc), (Vec2 *)&q);
-                q.y += n * 32.0f;
                 LayoutColor d;
-                d = Layout_GetPartColorNamed(&hud->cmdLayout, s_cdc_bg_pc);
+                ReadPlayerSupportMark(hud, n, p, c, q, d);
                 if (miss[j]) {
                     BattleHud_DrawSprite(q.x, q.y, 1.0f, 1.0f, 0.0f, d.word, 0x100, 0, 0x1F400B3, 0, 12, true, true);
                     BattleHud_DrawSprite(p.x, p.y, 1.0f, 1.0f, 0.0f, c.word, 0, 0, 0x1F4001B, 0, 12, true, true);
@@ -3109,17 +3154,8 @@ extern void BattleHud_DrawCmdPanel(BattleHud *hud)
                 }
                 if (tex != -1) {
                     Pos3 p;
-                    p.x = 0.0f;
-                    p.y = 0.0f;
-                    Layout_GetPartPos(&hud->cmdLayout, Layout_FindPart(&hud->cmdLayout, s_btl_sign_00), (Vec2 *)&p);
-                    p.y += n * 32.0f;
                     LayoutColor t;
-                    t = Layout_GetPartColorNamed(&hud->cmdLayout, s_btl_sign_00);
-                    c.a = t.a;
-                    if (g_CmdPanelPriority == 0)
-                        g_CmdPanelPriority = Layout_GetPartPriorityNamed(&hud->cmdLayout, s_btl_sign_00);
-                    BattleHud_DrawSprite(
-                        p.x, p.y, 1.0f, 1.0f, 0.0f, c.word, 0, 0, tex, 0, g_CmdPanelPriority, true, true);
+                    DrawMatchupSign(hud, n, tex, c, p, t);
                 }
             }
             if (!hid[j] && BattleCmd_IsHougu(hand[j])) {

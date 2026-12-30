@@ -1452,6 +1452,44 @@ static inline void WaitForItemConfirm(Shop *shop)
     shop->confirmOpen = 1;
 }
 
+FORCE_INLINE void MoveItemCursor(Shop *shop)
+{
+    ShopParams *shopParams = &shop->params;
+    ItemParam *item = 0;
+    int n = 0;
+    Item_FindOwned(shopParams->itemCategory, shopParams->itemId, &item, &n);
+    bool done = false;
+    bool cancel = false;
+    if (MenuInput_IsCirclePressed(3)) {
+        done = true;
+        Se_Play(0x1BC);
+        Shop_PlayRandomVoice5(shop);
+        int k = shopParams->quantity;
+        int c = item->sellPrice;
+        c *= k;
+        Save *save = &g_Save;
+        c = save->money + c;
+        ShopSlot_Set(&shop->slot, c, shopParams->itemCategory, shopParams->itemId, -k);
+    } else if (MenuInput_IsCrossPressed(1)) {
+        done = true;
+        cancel = true;
+    } else {
+        if (item) {
+            Shop_UpdateCount(shop, n, item->sellPrice, item->category, item->id);
+            shop->confirmOpen = 1;
+        }
+    }
+    if (done) {
+        if (cancel) {
+            ShopParams r = shop->params;
+            r.itemCategory = -1;
+            r.itemId = -1;
+            Shop_SetParam(&shop->state, &r);
+        }
+        Shop_SetPhase(&shop->state, 14);
+    }
+}
+
 void Shop_UpdateItemList(Shop *shop)
 {
     for (int i = 0; i < 7; i++) {
@@ -1638,40 +1676,7 @@ void Shop_UpdateItemList(Shop *shop)
         break;
     }
     case 13: {
-        ShopParams *shopParams = &shop->params;
-        ItemParam *item = 0;
-        int n = 0;
-        Item_FindOwned(shopParams->itemCategory, shopParams->itemId, &item, &n);
-        bool done = false;
-        bool cancel = false;
-        if (MenuInput_IsCirclePressed(3)) {
-            done = true;
-            Se_Play(0x1BC);
-            Shop_PlayRandomVoice5(shop);
-            int k = shopParams->quantity;
-            int c = item->sellPrice;
-            c *= k;
-            Save *save = &g_Save;
-            c = save->money + c;
-            ShopSlot_Set(&shop->slot, c, shopParams->itemCategory, shopParams->itemId, -k);
-        } else if (MenuInput_IsCrossPressed(1)) {
-            done = true;
-            cancel = true;
-        } else {
-            if (item) {
-                Shop_UpdateCount(shop, n, item->sellPrice, item->category, item->id);
-                shop->confirmOpen = 1;
-            }
-        }
-        if (done) {
-            if (cancel) {
-                ShopParams r = shop->params;
-                r.itemCategory = -1;
-                r.itemId = -1;
-                Shop_SetParam(&shop->state, &r);
-            }
-            Shop_SetPhase(&shop->state, 14);
-        }
+        MoveItemCursor(shop);
         break;
     }
     case 14:

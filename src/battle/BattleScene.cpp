@@ -848,6 +848,24 @@ inline int PickStartVoice(Rng &g, const int *voices, int count, const int *extra
     return voice;
 }
 
+static inline int PickReadVoice(int mode, int (&e)[2], int n)
+{
+    if (mode == 1) {
+        e[0] = 0x2F16;
+        n = 1;
+    } else if (mode == 2) {
+        e[0] = 0x2F17;
+        n = 1;
+    } else if (mode == 3) {
+        e[0] = 0x2F18;
+        n = 1;
+    } else if (mode == 4) {
+        e[0] = 0x2F19;
+        n = 1;
+    }
+    return n;
+}
+
 void Battle_PlayTurnVoice(Battle *battle)
 {
     int ids[2], x[2];
@@ -982,19 +1000,7 @@ void Battle_PlayTurnVoice(Battle *battle)
                         e[0] = -1;
                         e[1] = -1;
                         int n = 0;
-                        if (mode == 1) {
-                            e[0] = 0x2F16;
-                            n = 1;
-                        } else if (mode == 2) {
-                            e[0] = 0x2F17;
-                            n = 1;
-                        } else if (mode == 3) {
-                            e[0] = 0x2F18;
-                            n = 1;
-                        } else if (mode == 4) {
-                            e[0] = 0x2F19;
-                            n = 1;
-                        }
+                        n = PickReadVoice(mode, e, n);
                         if (bd) {
                             a[0] = 0x2F0E;
                             a[1] = 0x2F0F;
