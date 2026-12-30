@@ -1,4 +1,13 @@
-target_sources(ccc_platform PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/platform_null.c ${CMAKE_CURRENT_SOURCE_DIR}/../common/posix.c
+if(WIN32)
+    # Windows has no POSIX threads or folders, so its test build takes those from SDL, as the real one does.
+    set(CMAKE_FIND_PACKAGE_TARGETS_GLOBAL ON)
+    find_package(SDL3 REQUIRED CONFIG)
+    set(NULL_SYSTEM ${CMAKE_CURRENT_SOURCE_DIR}/../sdl/system_sdl.c)
+    target_link_libraries(ccc_platform PUBLIC SDL3::SDL3)
+else()
+    set(NULL_SYSTEM ${CMAKE_CURRENT_SOURCE_DIR}/../common/posix.c)
+endif()
+target_sources(ccc_platform PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/platform_null.c ${NULL_SYSTEM}
     ${CMAKE_CURRENT_SOURCE_DIR}/../common/memory.c ${CMAKE_CURRENT_SOURCE_DIR}/../common/crash.c)
 # It uses the game's headers, so it is compiled like the game.
 target_sources(ccc_game PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/jump.cpp)
