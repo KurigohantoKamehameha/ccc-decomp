@@ -173,7 +173,7 @@ void FieldScene_Draw(int fieldScene)
         }
         BgField_DrawCurrent();
         mainMenu = (unsigned int)MainMenu_GetInstance();
-        MainMenu_Draw((MainMenuView *)mainMenu);
+        MainMenu_Draw((MainMenu *)mainMenu);
     }
 }
 

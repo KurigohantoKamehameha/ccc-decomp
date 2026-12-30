@@ -11,13 +11,16 @@ typedef struct MyRoomParam {
     int legColumn;
     int legRow;
     unsigned char finished;
-    char pad19[0x3];
+#ifdef __cplusplus
+    MyRoomParam() {}
+    MyRoomParam(const MyRoomParam &o) : cursor(o.cursor), nextCursor(o.nextCursor), glassColumn(o.glassColumn), glassRow(o.glassRow), legColumn(o.legColumn), legRow(o.legRow), finished(o.finished) {}
+#endif
 } MyRoomParam;
 
 typedef struct MyRoomPartNames {
-    int part;
-    int part2;
-    int part3;
+    const char *part;
+    const char *part2;
+    const char *part3;
 } MyRoomPartNames;
 
 #endif

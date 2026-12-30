@@ -40,7 +40,7 @@ void Gallery_UpdateMovie(Gallery *gallery);
 void Gallery_UpdateNextPage(Gallery *gallery);
 void Gallery_UpdateOpen(GalleryScreen *gallery);
 void Gallery_UpdatePrevPage(Gallery *gallery);
-void Gallery_UpdateSelect(Gallery *gallery);
+void Gallery_UpdateSelect(GalleryScreen *gallery);
 void Gallery_UpdateView(void *s);
 #ifdef __cplusplus
 bool Gallery_IsState(ScreenState *state, ScreenStateFunc method);

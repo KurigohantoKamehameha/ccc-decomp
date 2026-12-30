@@ -5,9 +5,9 @@
 
 typedef struct MyRoomItem {
     const char *name;
-    int part;
-    int part2;
-    int part3;
+    const char *part;
+    const char *part2;
+    const char *part3;
     int textId;
     int helpTextId;
     float offsetY;
@@ -15,6 +15,7 @@ typedef struct MyRoomItem {
 } MyRoomItem;
 
 #include "game/layout.h"
+#include "game/my_room_param.h"
 
 typedef struct MyRoom {
     char pad0[0x10];
@@ -28,9 +29,7 @@ typedef struct MyRoom {
     Layout main;
     char state[0x10];
     int step;
-    int param[6];
-    unsigned char finished;
-    char pad13D[0x3];
+    MyRoomParam param;
     Layout popup;
     char file[0xC];
     void *view;

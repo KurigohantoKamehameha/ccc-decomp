@@ -18,7 +18,6 @@
 #include "game/osioki_funcs.h"
 #include "game/osioki_globals.h"
 #include "game/osioki_paths_funcs.h"
-#include "game/osioki_screen.h"
 #include "game/osioki_state_funcs.h"
 #include "game/pak_funcs.h"
 #include "game/part_id.h"
@@ -282,16 +281,16 @@ void Osioki_UpdateMain(Osioki *menu)
 {
     switch (menu->mode) {
     case 0:
-        Osioki_UpdateMode0((OsiokiScreen *)menu);
+        Osioki_UpdateMode0((Osioki *)menu);
         return;
     case 1:
-        Osioki_UpdateMode1((OsiokiScreen *)menu);
+        Osioki_UpdateMode1((Osioki *)menu);
         return;
     case 2:
-        Osioki_UpdateMode2((OsiokiScreen *)menu);
+        Osioki_UpdateMode2((Osioki *)menu);
         return;
     case 3:
-        Osioki_UpdateMode3((OsiokiScreen *)menu);
+        Osioki_UpdateMode3((Osioki *)menu);
         return;
     case 4:
         Osioki_UpdateMode4(menu);
@@ -305,16 +304,16 @@ void Osioki_UpdateMain(Osioki *menu)
         Osioki_UpdateChoice(menu);
         return;
     case 9:
-        Osioki_UpdateMode9((OsiokiScreen *)menu);
+        Osioki_UpdateMode9((Osioki *)menu);
         return;
     case 10:
-        Osioki_UpdateMode10((OsiokiScreen *)menu);
+        Osioki_UpdateMode10((Osioki *)menu);
         return;
     case 11:
         Osioki_UpdateMode11(menu);
         return;
     case 12:
-        Osioki_UpdateMode12((OsiokiScreen *)menu);
+        Osioki_UpdateMode12((Osioki *)menu);
         break;
     }
 }
@@ -402,15 +401,15 @@ void Osioki_Finish(int a, int b, int c, int d)
     Osioki_Close(a, b, c, d);
 }
 
-void Osioki_UpdateMode0(OsiokiScreen *screen)
+void Osioki_UpdateMode0(Osioki *screen)
 {
     if (*(int *)((char *)screen + 0x340) == 0) {
         struct {
-            OsiokiValue next;
-            OsiokiScreen *owner;
+            OsiokiParams next;
+            Osioki *owner;
         } local;
 
-        OsiokiScreen *owner;
+        Osioki *owner;
         local.owner = screen;
         int ready = Layout_IsMotionStop((Layout *)((char *)screen + 0x50));
         owner = local.owner;
@@ -419,238 +418,209 @@ void Osioki_UpdateMode0(OsiokiScreen *screen)
             ready = Layout_IsMotionStop((Layout *)((char *)owner + 0x230));
             owner = local.owner;
             if (ready) {
-                int second = owner->property.current.fields.second;
-                local.next.fields.first = owner->property.current.fields.first;
-                unsigned char kind = owner->property.current.kind;
-                local.next.fields.second = second;
-                local.next.kind = kind;
-                local.next.enabled = 1;
-                Osioki_SetParam(&owner->property, &local.next);
+                int second = owner->params.cursorState;
+                local.next.cursor = owner->params.cursor;
+                unsigned char kind = owner->params.f9;
+                local.next.cursorState = second;
+                local.next.f9 = kind;
+                local.next.ready = 1;
+                Osioki_SetParam(&owner->state, &local.next);
             }
         }
     }
 }
 
-void Osioki_UpdateMode1(OsiokiScreen *screen)
+void Osioki_UpdateMode1(Osioki *screen)
 {
     struct {
-        OsiokiValue next;
-        OsiokiScreen *owner;
+        OsiokiParams next;
+        Osioki *owner;
     } local;
 
     local.owner = screen;
-    int ready = Layout_IsMotionStop(&screen->layout230);
-    OsiokiScreen *owner = local.owner;
+    int ready = Layout_IsMotionStop(&screen->sgLayout);
+    Osioki *owner = local.owner;
     if (ready) {
-        int second = owner->property.current.fields.second;
-        int first = owner->property.current.fields.first;
-        local.next.fields.first = first;
-        unsigned char kind = owner->property.current.kind;
-        local.next.fields.second = second;
-        local.next.kind = kind;
-        local.next.enabled = 1;
-        Osioki_SetParam(&owner->property, &local.next);
+        int second = owner->params.cursorState;
+        int first = owner->params.cursor;
+        local.next.cursor = first;
+        unsigned char kind = owner->params.f9;
+        local.next.cursorState = second;
+        local.next.f9 = kind;
+        local.next.ready = 1;
+        Osioki_SetParam(&owner->state, &local.next);
     }
 }
 
-void Osioki_UpdateMode2(OsiokiScreen *screen)
+void Osioki_UpdateMode2(Osioki *screen)
 {
     struct {
-        OsiokiValue next;
-        OsiokiScreen *owner;
+        OsiokiParams next;
+        Osioki *owner;
     } local;
 
     local.owner = screen;
-    int ready = Layout_IsMotionStop(&screen->layout230);
-    OsiokiScreen *owner = local.owner;
+    int ready = Layout_IsMotionStop(&screen->sgLayout);
+    Osioki *owner = local.owner;
     if (ready) {
-        int second = owner->property.current.fields.second;
-        int first = owner->property.current.fields.first;
-        local.next.fields.first = first;
-        unsigned char kind = owner->property.current.kind;
-        local.next.fields.second = second;
-        local.next.kind = kind;
-        local.next.enabled = 1;
-        Osioki_SetParam(&owner->property, &local.next);
+        int second = owner->params.cursorState;
+        int first = owner->params.cursor;
+        local.next.cursor = first;
+        unsigned char kind = owner->params.f9;
+        local.next.cursorState = second;
+        local.next.f9 = kind;
+        local.next.ready = 1;
+        Osioki_SetParam(&owner->state, &local.next);
     }
 }
 
-void Osioki_UpdateMode3(OsiokiScreen *screen)
+void Osioki_UpdateMode3(Osioki *screen)
 {
     struct {
-        OsiokiValue next;
-        OsiokiScreen *owner;
+        OsiokiParams next;
+        Osioki *owner;
     } local;
 
     local.owner = screen;
-    int ready = Layout_IsMotionStop(&screen->layout230);
-    OsiokiScreen *owner = local.owner;
+    int ready = Layout_IsMotionStop(&screen->sgLayout);
+    Osioki *owner = local.owner;
     if (ready) {
-        int second = owner->property.current.fields.second;
-        int first = owner->property.current.fields.first;
-        local.next.fields.first = first;
-        unsigned char kind = owner->property.current.kind;
-        local.next.fields.second = second;
-        local.next.kind = kind;
-        local.next.enabled = 1;
-        Osioki_SetParam(&owner->property, &local.next);
+        int second = owner->params.cursorState;
+        int first = owner->params.cursor;
+        local.next.cursor = first;
+        unsigned char kind = owner->params.f9;
+        local.next.cursorState = second;
+        local.next.f9 = kind;
+        local.next.ready = 1;
+        Osioki_SetParam(&owner->state, &local.next);
     }
 }
 
 void Osioki_UpdateMode4(Osioki *screen)
 {
-    Osioki_UpdateOneChoice((Screen *)screen);
+    Osioki_UpdateOneChoice((Osioki *)screen);
 }
 
 void Osioki_UpdateChoice(Osioki *osioki)
 {
     if (osioki->modeStep == 0) {
-        Osioki_UpdateTwoChoices((SelectionScreen *)osioki);
+        Osioki_UpdateTwoChoices((Osioki *)osioki);
         return;
     }
-    Osioki_UpdateOneChoice((Screen *)osioki);
+    Osioki_UpdateOneChoice((Osioki *)osioki);
 }
 
-void Osioki_UpdateMode9(OsiokiScreen *screen)
+void Osioki_UpdateMode9(Osioki *screen)
 {
     struct {
-        OsiokiValue next;
-        OsiokiScreen *owner;
+        OsiokiParams next;
+        Osioki *owner;
     } local;
 
     local.owner = screen;
-    int ready = Layout_IsMotionStop(&screen->layout1D0);
-    OsiokiScreen *owner = local.owner;
+    int ready = Layout_IsMotionStop(&screen->charaLayout);
+    Osioki *owner = local.owner;
     if (ready) {
-        int second = owner->property.current.fields.second;
-        int first = owner->property.current.fields.first;
-        local.next.fields.first = first;
-        unsigned char kind = owner->property.current.kind;
-        local.next.fields.second = second;
-        local.next.kind = kind;
-        local.next.enabled = 1;
-        Osioki_SetParam(&owner->property, &local.next);
+        int second = owner->params.cursorState;
+        int first = owner->params.cursor;
+        local.next.cursor = first;
+        unsigned char kind = owner->params.f9;
+        local.next.cursorState = second;
+        local.next.f9 = kind;
+        local.next.ready = 1;
+        Osioki_SetParam(&owner->state, &local.next);
     }
 }
 
-void Osioki_UpdateMode10(OsiokiScreen *screen)
+void Osioki_UpdateMode10(Osioki *screen)
 {
     struct {
-        OsiokiValue next;
-        OsiokiScreen *owner;
+        OsiokiParams next;
+        Osioki *owner;
     } local;
 
     local.owner = screen;
-    int ready = Layout_IsMotionStop(&screen->layout1D0);
-    OsiokiScreen *owner = local.owner;
+    int ready = Layout_IsMotionStop(&screen->charaLayout);
+    Osioki *owner = local.owner;
     if (ready) {
-        int second = owner->property.current.fields.second;
-        int first = owner->property.current.fields.first;
-        local.next.fields.first = first;
-        unsigned char kind = owner->property.current.kind;
-        local.next.fields.second = second;
-        local.next.kind = kind;
-        local.next.enabled = 1;
-        Osioki_SetParam(&owner->property, &local.next);
+        int second = owner->params.cursorState;
+        int first = owner->params.cursor;
+        local.next.cursor = first;
+        unsigned char kind = owner->params.f9;
+        local.next.cursorState = second;
+        local.next.f9 = kind;
+        local.next.ready = 1;
+        Osioki_SetParam(&owner->state, &local.next);
     }
 }
-
-typedef struct Request {
-    int a, b;
-    unsigned char c, d;
-} Request;
 
 void Osioki_UpdateMode11(Osioki *osioki)
 {
     switch (osioki->state.phase) {
     case 0:
         if (Layout_IsMotionStop(&osioki->charaLayout)) {
-            Request r;
-            r.a = osioki->params.cursor;
-            r.d = osioki->params.f9;
-            r.c = 1;
-            r.b = 10;
+            OsiokiParams r;
+            r.cursor = osioki->params.cursor;
+            r.f9 = osioki->params.f9;
+            r.ready = 1;
+            r.cursorState = 10;
             void *seq = ((char *)&osioki->state);
-            Osioki_SetParam((OsiokiProperty *)seq, (const OsiokiValue *)&r);
+            Osioki_SetParam(seq, &r);
             Osioki_SetPhase((ScreenState *)seq, 1);
         }
         break;
     case 1:
         if (MenuInput_IsCirclePressed(-1)) {
-            Request r;
-            r.a = osioki->params.cursor;
-            r.b = osioki->params.cursorState;
-            r.d = osioki->params.f9;
-            Request *rPtr = &r;
+            OsiokiParams r;
+            r.cursor = osioki->params.cursor;
+            r.cursorState = osioki->params.cursorState;
+            r.f9 = osioki->params.f9;
+            OsiokiParams *rPtr = &r;
             void *seq = 0;
-            r.c = 1;
+            r.ready = 1;
             seq = ((char *)&osioki->state);
-            Osioki_SetParam((OsiokiProperty *)seq, (const OsiokiValue *)rPtr);
+            Osioki_SetParam(seq, rPtr);
             Osioki_SetPhase((ScreenState *)seq, 3);
         }
         break;
     }
 }
 
-void Osioki_UpdateMode12(OsiokiScreen *screen)
+void Osioki_UpdateMode12(Osioki *screen)
 {
     struct {
-        OsiokiValue next;
-        OsiokiScreen *owner;
+        OsiokiParams next;
+        Osioki *owner;
     } local;
 
     local.owner = screen;
-    int ready = Layout_IsMotionStop(&screen->layout1D0);
-    OsiokiScreen *owner = local.owner;
+    int ready = Layout_IsMotionStop(&screen->charaLayout);
+    Osioki *owner = local.owner;
     if (ready) {
-        int second = owner->property.current.fields.second;
-        int first = owner->property.current.fields.first;
-        local.next.fields.first = first;
-        unsigned char kind = owner->property.current.kind;
-        local.next.fields.second = second;
-        local.next.kind = kind;
-        local.next.enabled = 1;
-        Osioki_SetParam(&owner->property, &local.next);
+        int second = owner->params.cursorState;
+        int first = owner->params.cursor;
+        local.next.cursor = first;
+        unsigned char kind = owner->params.f9;
+        local.next.cursorState = second;
+        local.next.f9 = kind;
+        local.next.ready = 1;
+        Osioki_SetParam(&owner->state, &local.next);
     }
 }
 
-typedef struct Selection {
-    int first;
-    int second;
-    unsigned char enabled;
-    unsigned char kind;
-} Selection;
-
-typedef struct Property {
-    char pad00[0x10];
-    int step;
-    Selection current;
-} Property;
-
-typedef struct Screen {
-    char pad00[0xB0];
-    Layout front;
-    Layout overlay;
-    Layout background;
-    char pad1D0[0x12C];
-    Property property;
-    char pad31C[0x608];
-    void *firstObject;
-} Screen;
-
-void Osioki_UpdateOneChoice(Screen *screen)
+void Osioki_UpdateOneChoice(Osioki *screen)
 {
     struct {
-        Selection selection;
+        OsiokiParams selection;
         Layout *volatile front;
     } local;
 
-    switch (screen->property.step) {
+    switch (screen->state.phase) {
     case 0: {
-        if (!Layout_IsMotionStop(&screen->background)) {
+        if (!Layout_IsMotionStop(&screen->filterLayout)) {
             break;
         }
-        Layout *front = &screen->front;
+        Layout *front = &screen->selectLayout;
         local.front = front;
         int ready = Layout_IsMotionStop(front);
         front = local.front;
@@ -658,22 +628,22 @@ void Osioki_UpdateOneChoice(Screen *screen)
             break;
         }
         Layout_TryPlayMotion(front, 0, 0, 0);
-        Layout_TryPlayMotion(&screen->overlay, 10, 0, 0);
-        Osioki_SetPhase((ScreenState *)&screen->property, 1);
+        Layout_TryPlayMotion(&screen->cursorLayout, 10, 0, 0);
+        Osioki_SetPhase(&screen->state, 1);
         break;
     }
     case 1: {
         if (!MenuInput_IsCirclePressed(0x223)) {
             break;
         }
-        Layout_PlayMotion(&screen->front, 4, 0, 0);
+        Layout_PlayMotion(&screen->selectLayout, 4, 0, 0);
         g_OsiokiChoice = 0;
-        Osioki_SetPhase((ScreenState *)&screen->property, 2);
-        Osioki_PlayEffect((int)screen->firstObject);
+        Osioki_SetPhase(&screen->state, 2);
+        Osioki_PlayEffect(screen->f924);
         break;
     }
     case 2: {
-        Layout *front = &screen->front;
+        Layout *front = &screen->selectLayout;
         local.front = front;
         int ready = Layout_IsMotionStop(front);
         front = local.front;
@@ -682,13 +652,13 @@ void Osioki_UpdateOneChoice(Screen *screen)
         }
         Layout_SetFlags(front, g_LayoutHidden);
         Osioki_ToggleLayoutFlags((Osioki *)screen, 0);
-        local.selection.first = screen->property.current.first;
-        local.selection.second = screen->property.current.second;
-        local.selection.kind = screen->property.current.kind;
-        local.selection.enabled = 1;
-        Property *property = &screen->property;
-        Osioki_SetParam((OsiokiProperty *)property, (const OsiokiValue *)&local.selection);
-        Osioki_SetPhase((ScreenState *)property, 3);
+        local.selection.cursor = screen->params.cursor;
+        local.selection.cursorState = screen->params.cursorState;
+        local.selection.f9 = screen->params.f9;
+        local.selection.ready = 1;
+        ScreenState *state = &screen->state;
+        Osioki_SetParam(state, &local.selection);
+        Osioki_SetPhase(state, 3);
         break;
     }
     }
@@ -703,21 +673,10 @@ void Osioki_StartClose(Osioki *osioki)
     Osioki_SetState(&osioki->state, Osioki_UpdateClose_method, 0);
 }
 
-typedef struct B B;
-
-struct B {
-    char pad[0x318];
-    unsigned char b;
-};
-
-int Osioki_GetModeDone(void *sArg)
+int Osioki_GetModeDone(void *osioki)
 {
-    B *s = (B *)sArg;
-    struct B *new_var2;
-    volatile unsigned char new_var;
-    new_var2 = &(*s);
-    new_var = (*new_var2).b;
-    return new_var;
+    volatile unsigned char ready = ((Osioki *)osioki)->params.ready;
+    return ready;
 }
 
 void Osioki_ShowOneChoice(Osioki *osioki)
@@ -1066,96 +1025,76 @@ void Osioki_UpdateOpen(Osioki *osioki)
     }
 }
 
-struct UpdateTwoChoicesSelection {
-    int index;
-    int second;
-    unsigned char enabled;
-    unsigned char kind;
+struct ChoiceParams {
+    int cursor;
+    int cursorState;
+    unsigned char ready;
+    unsigned char f9;
 };
 
-struct SelectionProperty {
-    char pad00[0x10];
-    int phase;
-    UpdateTwoChoicesSelection current;
-};
+struct FinishedChoice {
+    ChoiceParams params;
 
-struct SelectionScreen {
-    char pad00[0xB0];
-    Layout front;
-    Layout overlay;
-    Layout background;
-    char pad1D0[0x12C];
-    SelectionProperty property;
-    char pad31C[0x608];
-    void *firstObject;
-    void *secondObject;
-};
-
-struct TransitionSelection {
-    UpdateTwoChoicesSelection selection;
-
-    explicit TransitionSelection(const UpdateTwoChoicesSelection &selected)
+    explicit FinishedChoice(const OsiokiParams &o)
     {
-        selection.index = selected.index;
-        selection.second = selected.second;
-        selection.kind = selected.kind;
+        params.cursor = o.cursor;
+        params.cursorState = o.cursorState;
+        params.f9 = o.f9;
     }
 };
 
-// namespace
-
-void Osioki_UpdateTwoChoices(SelectionScreen *screen)
+void Osioki_UpdateTwoChoices(Osioki *screen)
 {
-    switch (screen->property.phase) {
+    switch (screen->state.phase) {
     case 0: {
-        if (!Layout_IsMotionStop(&screen->background)) {
+        if (!Layout_IsMotionStop(&screen->filterLayout)) {
             break;
         }
-        if (!Layout_IsMotionStop(&screen->front)) {
+        if (!Layout_IsMotionStop(&screen->selectLayout)) {
             break;
         }
-        Layout_TryPlayMotion(&screen->overlay, 10, 0, 0);
-        Layout_TryPlayMotion(&screen->front, 1, 0, 0);
-        Osioki_SetPhase((ScreenState *)&screen->property, 1);
+        Layout_TryPlayMotion(&screen->cursorLayout, 10, 0, 0);
+        Layout_TryPlayMotion(&screen->selectLayout, 1, 0, 0);
+        Osioki_SetPhase(&screen->state, 1);
         break;
     }
     case 1: {
         if (MenuInput_IsCirclePressed(0x223)) {
-            Layout_PlayMotion(&screen->front, 5, 0, 0);
-            UpdateTwoChoicesSelection *value = &screen->property.current;
-            g_OsiokiChoice = value->index;
-            Osioki_SetPhase((ScreenState *)&screen->property, 2);
-            switch (value->index) {
+            Layout_PlayMotion(&screen->selectLayout, 5, 0, 0);
+            OsiokiParams *value = &screen->params;
+            g_OsiokiChoice = value->cursor;
+            Osioki_SetPhase(&screen->state, 2);
+            switch (value->cursor) {
             case 0:
-                Osioki_PlayEffect((int)screen->firstObject);
+                Osioki_PlayEffect(screen->f924);
                 break;
             case 1:
-                Osioki_PlayEffect((int)screen->secondObject);
+                Osioki_PlayEffect((int)screen->f928);
                 break;
             }
         } else {
-            UpdateTwoChoicesSelection value;
-            value.index = screen->property.current.index;
-            value.second = screen->property.current.second;
-            value.enabled = screen->property.current.enabled;
-            value.kind = screen->property.current.kind;
+            OsiokiParams value;
+            value.cursor = screen->params.cursor;
+            value.cursorState = screen->params.cursorState;
+            value.ready = screen->params.ready;
+            value.f9 = screen->params.f9;
             if (MenuInput_SelectUpDownWrap((Selection *)&value, 1, 0)) {
-                Osioki_SetParam((OsiokiProperty *)&screen->property, (const OsiokiValue *)&value);
+                Osioki_SetParam(&screen->state, &value);
             }
         }
         break;
     }
     case 2: {
-        if (!Layout_IsMotionStop(&screen->front)) {
+        if (!Layout_IsMotionStop(&screen->selectLayout)) {
             break;
         }
-        Layout_SetFlags(&screen->front, g_LayoutHidden);
+        Layout_SetFlags(&screen->selectLayout, g_LayoutHidden);
         Osioki_ToggleLayoutFlags((Osioki *)screen, 0);
-        TransitionSelection next(screen->property.current);
-        next.selection.enabled = 1;
-        SelectionProperty *property = &screen->property;
-        Osioki_SetParam((OsiokiProperty *)property, (const OsiokiValue *)&next.selection);
-        Osioki_SetPhase((ScreenState *)property, 3);
+        FinishedChoice next(screen->params);
+        next.params.ready = 1;
+        ScreenState *state = &screen->state;
+        Osioki_SetParam(state, (const OsiokiParams *)&next.params);
+        Osioki_SetPhase(state, 3);
         break;
     }
     }
@@ -1171,7 +1110,7 @@ void Osioki_StartMode(Osioki *osioki, int kind, int modeStep, int b, int c, int 
     info.cursor = 0;
     info.ready = 0;
     char *seq = ((char *)&osioki->state);
-    Osioki_SetParam((OsiokiProperty *)seq, (const OsiokiValue *)&info);
+    Osioki_SetParam(seq, &info);
     Osioki_SetPhase((ScreenState *)seq, 0);
     osioki->mode = kind;
     osioki->modeStep = modeStep;
@@ -1336,10 +1275,10 @@ inline bool operator!=(const Msg &x, const Msg &y)
     return !(x == y);
 }
 
-void Osioki_SetParam(OsiokiProperty *osiokiProperty, const OsiokiValue *osiokiValue)
+void Osioki_SetParam(void *state, const OsiokiParams *params)
 {
-    if (*((const Msg *)osiokiValue) != ((S *)osiokiProperty)->m)
-        ((S *)osiokiProperty)->m = *((const Msg *)osiokiValue);
+    if (*((const Msg *)params) != ((S *)state)->m)
+        ((S *)state)->m = *((const Msg *)params);
 }
 
 bool Osioki_StateRefEquals(const ScreenState *state, const ScreenStateFunc *method)
@@ -1357,9 +1296,9 @@ bool Osioki_IsState(ScreenState *state, ScreenStateFunc method)
 
 void *OsiokiPaths_Ctor(void *p0Arg)
 {
-    OsiokiPaths *p0 = (OsiokiPaths *)p0Arg;
-    p0->f1E0 = 0;
-    p0->f1E1 = 0;
+    OsiokiHeart *p0 = (OsiokiHeart *)p0Arg;
+    p0->used = 0;
+    p0->done = 0;
     memset(p0, 0, 0x1E0);
     return p0;
 }

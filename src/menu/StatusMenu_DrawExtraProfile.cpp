@@ -1,3 +1,5 @@
+#include "game/status_menu.h"
+#include "game/panel_surface.h"
 #include "game/layout.h"
 #include "game/vec_copy.h"
 #include "game/cha_data_funcs.h"
@@ -14,58 +16,32 @@
 #include "game/surface_globals.h"
 
 extern "C" {
-struct Surf {
-    Pos2W pos;
-    char p[0x10];
-    int color;
-    char q[0x10];
-    int flags;
-    char r[0xC];
-    virtual void f8();
-    virtual void Draw();
-};
-
-struct Ind {
-    char p[0x24];
-    int count;
-};
-
-struct StatusMenu {
-    char p[0x50];
-    char lay[0xAC0];
-    Surf surf[10];
-    Surf icon;
-    char q[0xA0];
-    Ind ind;
-    char q2[0x68];
-    int column, row;
-};
 
 extern const char *g_StatusMenuExtraProfileShar32x3200Part, *g_StatusMenuExtraProfileShar32x3202Part;
 }
 
 inline void Tint2(StatusMenu *statusMenu, LayoutColor c)
 {
-    for (int i = 0; i < statusMenu->ind.count; i++)
-        Layout_SetPartAlpha((Layout *)&statusMenu->ind, i, c);
+    for (int i = 0; i < statusMenu->indicator.partCount; i++)
+        Layout_SetPartAlpha((Layout *)&statusMenu->indicator, i, c);
 }
 
-inline void Show(Surf *surf)
+inline void Show(Surface *surf)
 {
     surf->flags &= ~g_SurfaceHidden;
 }
 
-inline void Place(Surf *surf, Pos2W *position)
+inline void Place(Surface *surf, Pos2W *position)
 {
     surf->flags |= g_SurfaceHidden;
-    surf->pos = *position;
+    *(Pos2W *)&surf->pos = *position;
     position->y += 21.0f;
 }
 
 void StatusMenu_DrawExtraProfile(StatusMenu *statusMenu)
 {
     Pos2W p(0.0f, 0.0f);
-    Layout *layout = (Layout *)statusMenu->lay;
+    Layout *layout = (Layout *)&statusMenu->layout;
     Layout_GetPartPos(layout, Layout_FindPart(layout, g_StatusMenuExtraProfileShar32x3200Part), (Vec2 *)&p);
     LayoutColor c = Layout_GetPartColorNamed(layout, g_StatusMenuExtraProfileShar32x3200Part);
     LayoutColor white;
@@ -82,9 +58,9 @@ void StatusMenu_DrawExtraProfile(StatusMenu *statusMenu)
     Pos2W t2(p.x + 274.0f, p.y + 3.0f + g_LayoutTextOffsetY);
     for (int i = 0; i < 10; i++) {
         if ((i & 1) == 0)
-            Place(&statusMenu->surf[i], &a);
+            Place(&statusMenu->extra.rows[i], &a);
         else
-            Place(&statusMenu->surf[i], &b);
+            Place(&statusMenu->extra.rows[i], &b);
     }
     unsigned int cur = statusMenu->column + statusMenu->row * 2;
     int skill = -1;
@@ -97,12 +73,12 @@ void StatusMenu_DrawExtraProfile(StatusMenu *statusMenu)
             if (SkillData_Get04(id) == 3) {
                 skill = id;
             } else {
-                Surface_SetResource((Surface *)&statusMenu->surf[i], Skill_GetIcon(id));
+                Surface_SetResource((Surface *)&statusMenu->extra.rows[i], Skill_GetIcon(id));
                 int k = white.word;
                 if (i == cur)
                     k = sel.word;
-                Show(&statusMenu->surf[i]);
-                statusMenu->surf[i].Draw();
+                Show(&statusMenu->extra.rows[i]);
+                statusMenu->extra.rows[i].Draw();
                 if ((row & 1) == 0) {
                     Layout_DrawText(layout, (const Vec2 *)&t1, (const Vec2 *)&g_LayoutTextScale, name, k, 16, 3);
                     t1.y += 21.0f;
@@ -128,11 +104,11 @@ void StatusMenu_DrawExtraProfile(StatusMenu *statusMenu)
             k = sel.word;
         Layout_DrawFormattedText(layout, (const Vec2 *)&t, (const Vec2 *)&g_LayoutTextScale, text, 0x50, k, 16, 3);
         int res = Skill_GetIcon(skill);
-        Surface_SetResource((Surface *)&statusMenu->icon, res);
-        statusMenu->icon.flags &= ~g_SurfaceHidden;
-        statusMenu->icon.pos = u;
+        Surface_SetResource((Surface *)&statusMenu->extra.icon, res);
+        statusMenu->extra.icon.flags &= ~g_SurfaceHidden;
+        statusMenu->extra.icon.pos = u;
     }
     LayoutColor g = Layout_GetPartColorNamed(layout, g_StatusMenuPositionSurfacesSharCsr00Part);
     Tint2(statusMenu, g);
-    MenuIndicator_Draw((Layout *)&statusMenu->ind);
+    MenuIndicator_Draw((Layout *)&statusMenu->indicator);
 }

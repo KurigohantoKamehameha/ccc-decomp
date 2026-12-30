@@ -13,11 +13,11 @@ typedef struct NameEntryParams {
     char givenName[12];
     char familyName[12];
     char nickName[12];
-    unsigned char tableColumn;
-    unsigned char tableRow;
+    unsigned char started;
+    unsigned char finished;
 #ifdef __cplusplus
     NameEntryParams() {}
-    NameEntryParams(const NameEntryParams &o) { index = o.index; for (int i = 0; i < 12; i++) givenName[i] = o.givenName[i]; for (int i = 0; i < 12; i++) familyName[i] = o.familyName[i]; for (int i = 0; i < 12; i++) nickName[i] = o.nickName[i]; tableColumn = o.tableColumn; tableRow = o.tableRow; }
+    NameEntryParams(const NameEntryParams &o) { index = o.index; for (int i = 0; i < 12; i++) givenName[i] = o.givenName[i]; for (int i = 0; i < 12; i++) familyName[i] = o.familyName[i]; for (int i = 0; i < 12; i++) nickName[i] = o.nickName[i]; started = o.started; finished = o.finished; }
 #endif
 } NameEntryParams;
 

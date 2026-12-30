@@ -356,12 +356,12 @@ void MyRoom_Unload(MyRoom *myRoom)
 void MyRoom_CommitParam(MyRoom *myRoom)
 {
     struct MyRoomParam p;
-    p.cursor = myRoom->param[0];
-    p.nextCursor = myRoom->param[1];
-    p.glassColumn = myRoom->param[2];
-    p.glassRow = myRoom->param[3];
-    p.legColumn = myRoom->param[4];
-    p.legRow = myRoom->param[5];
+    p.cursor = myRoom->param.cursor;
+    p.nextCursor = myRoom->param.nextCursor;
+    p.glassColumn = myRoom->param.glassColumn;
+    p.glassRow = myRoom->param.glassRow;
+    p.legColumn = myRoom->param.legColumn;
+    p.legRow = myRoom->param.legRow;
     p.finished = 1;
     MyRoom_SetParam(myRoom->state, (const MyRoomParam *)&p);
 }
@@ -402,12 +402,12 @@ void MyRoom_StartClose(int p0)
 void MyRoom_BackToTop(MyRoom *myRoom)
 {
     struct MyRoomParam r;
-    r.cursor = myRoom->param[0];
-    r.glassColumn = myRoom->param[2];
-    r.glassRow = myRoom->param[3];
-    r.legColumn = myRoom->param[4];
-    r.legRow = myRoom->param[5];
-    r.finished = myRoom->finished;
+    r.cursor = myRoom->param.cursor;
+    r.glassColumn = myRoom->param.glassColumn;
+    r.glassRow = myRoom->param.glassRow;
+    r.legColumn = myRoom->param.legColumn;
+    r.legRow = myRoom->param.legRow;
+    r.finished = myRoom->param.finished;
     r.nextCursor = myRoom->params[0];
     MyRoom_SetParam(myRoom->state, &r);
     myRoom->page = 0;
@@ -419,12 +419,12 @@ void MyRoom_BackToTop(MyRoom *myRoom)
 void MyRoom_OpenPage1(MyRoom *myRoom)
 {
     struct MyRoomParam r;
-    r.cursor = myRoom->param[0];
-    r.glassColumn = myRoom->param[2];
-    r.glassRow = myRoom->param[3];
-    r.legColumn = myRoom->param[4];
-    r.legRow = myRoom->param[5];
-    r.finished = myRoom->finished;
+    r.cursor = myRoom->param.cursor;
+    r.glassColumn = myRoom->param.glassColumn;
+    r.glassRow = myRoom->param.glassRow;
+    r.legColumn = myRoom->param.legColumn;
+    r.legRow = myRoom->param.legRow;
+    r.finished = myRoom->param.finished;
     r.nextCursor = myRoom->params[1];
     MyRoom_SetParam(myRoom->state, &r);
     myRoom->page = 1;
@@ -435,12 +435,12 @@ void MyRoom_OpenPage1(MyRoom *myRoom)
 void MyRoom_OpenPage1Alt(MyRoom *myRoom)
 {
     struct MyRoomParam r;
-    r.cursor = myRoom->param[0];
-    r.glassColumn = myRoom->param[2];
-    r.glassRow = myRoom->param[3];
-    r.legColumn = myRoom->param[4];
-    r.legRow = myRoom->param[5];
-    r.finished = myRoom->finished;
+    r.cursor = myRoom->param.cursor;
+    r.glassColumn = myRoom->param.glassColumn;
+    r.glassRow = myRoom->param.glassRow;
+    r.legColumn = myRoom->param.legColumn;
+    r.legRow = myRoom->param.legRow;
+    r.finished = myRoom->param.finished;
     r.nextCursor = myRoom->params[1];
     MyRoom_SetParam(myRoom->state, &r);
     myRoom->page = 1;
@@ -451,12 +451,12 @@ void MyRoom_OpenPage1Alt(MyRoom *myRoom)
 void MyRoom_OpenPage2(MyRoom *myRoom)
 {
     struct MyRoomParam r;
-    r.cursor = myRoom->param[0];
-    r.glassColumn = myRoom->param[2];
-    r.glassRow = myRoom->param[3];
-    r.legColumn = myRoom->param[4];
-    r.legRow = myRoom->param[5];
-    r.finished = myRoom->finished;
+    r.cursor = myRoom->param.cursor;
+    r.glassColumn = myRoom->param.glassColumn;
+    r.glassRow = myRoom->param.glassRow;
+    r.legColumn = myRoom->param.legColumn;
+    r.legRow = myRoom->param.legRow;
+    r.finished = myRoom->param.finished;
     r.nextCursor = myRoom->params[2];
     MyRoom_SetParam(myRoom->state, (const MyRoomParam *)&r);
     myRoom->page = 2;
@@ -467,12 +467,12 @@ void MyRoom_OpenPage2(MyRoom *myRoom)
 void MyRoom_OpenPage4(MyRoom *myRoom)
 {
     struct MyRoomParam r;
-    r.cursor = myRoom->param[0];
-    r.glassColumn = myRoom->param[2];
-    r.glassRow = myRoom->param[3];
-    r.legColumn = myRoom->param[4];
-    r.legRow = myRoom->param[5];
-    r.finished = myRoom->finished;
+    r.cursor = myRoom->param.cursor;
+    r.glassColumn = myRoom->param.glassColumn;
+    r.glassRow = myRoom->param.glassRow;
+    r.legColumn = myRoom->param.legColumn;
+    r.legRow = myRoom->param.legRow;
+    r.finished = myRoom->param.finished;
     r.nextCursor = myRoom->params[4];
     MyRoom_SetParam(myRoom->state, (const MyRoomParam *)&r);
     myRoom->page = 4;
@@ -483,12 +483,12 @@ void MyRoom_OpenPage4(MyRoom *myRoom)
 void MyRoom_OpenPage5(MyRoom *myRoom)
 {
     struct MyRoomParam r;
-    r.cursor = myRoom->param[0];
-    r.glassColumn = myRoom->param[2];
-    r.glassRow = myRoom->param[3];
-    r.legColumn = myRoom->param[4];
-    r.legRow = myRoom->param[5];
-    r.finished = myRoom->finished;
+    r.cursor = myRoom->param.cursor;
+    r.glassColumn = myRoom->param.glassColumn;
+    r.glassRow = myRoom->param.glassRow;
+    r.legColumn = myRoom->param.legColumn;
+    r.legRow = myRoom->param.legRow;
+    r.finished = myRoom->param.finished;
     r.nextCursor = myRoom->params[5];
     MyRoom_SetParam(myRoom->state, (const MyRoomParam *)&r);
     myRoom->page = 5;
@@ -499,12 +499,12 @@ void MyRoom_OpenPage5(MyRoom *myRoom)
 void MyRoom_ReturnToPage4(MyRoom *myRoom)
 {
     struct MyRoomParam r;
-    r.cursor = myRoom->param[0];
-    r.glassColumn = myRoom->param[2];
-    r.glassRow = myRoom->param[3];
-    r.legColumn = myRoom->param[4];
-    r.legRow = myRoom->param[5];
-    r.finished = myRoom->finished;
+    r.cursor = myRoom->param.cursor;
+    r.glassColumn = myRoom->param.glassColumn;
+    r.glassRow = myRoom->param.glassRow;
+    r.legColumn = myRoom->param.legColumn;
+    r.legRow = myRoom->param.legRow;
+    r.finished = myRoom->param.finished;
     r.nextCursor = myRoom->params[4];
     MyRoom_SetParam(myRoom->state, (const MyRoomParam *)&r);
     myRoom->page = 4;
@@ -515,12 +515,12 @@ void MyRoom_ReturnToPage4(MyRoom *myRoom)
 void MyRoom_ReturnToPage4Alt(MyRoom *myRoom)
 {
     struct MyRoomParam r;
-    r.cursor = myRoom->param[0];
-    r.glassColumn = myRoom->param[2];
-    r.glassRow = myRoom->param[3];
-    r.legColumn = myRoom->param[4];
-    r.legRow = myRoom->param[5];
-    r.finished = myRoom->finished;
+    r.cursor = myRoom->param.cursor;
+    r.glassColumn = myRoom->param.glassColumn;
+    r.glassRow = myRoom->param.glassRow;
+    r.legColumn = myRoom->param.legColumn;
+    r.legRow = myRoom->param.legRow;
+    r.finished = myRoom->param.finished;
     r.nextCursor = myRoom->params[4];
     MyRoom_SetParam(myRoom->state, (const MyRoomParam *)&r);
     myRoom->page = 4;
@@ -531,13 +531,13 @@ void MyRoom_ReturnToPage4Alt(MyRoom *myRoom)
 void MyRoom_OpenCostumePage(MyRoom *myRoom)
 {
     struct MyRoomParam r;
-    r.cursor = myRoom->param[0];
-    r.nextCursor = myRoom->param[1];
-    r.glassColumn = myRoom->param[2];
-    r.glassRow = myRoom->param[3];
-    r.legColumn = myRoom->param[4];
-    r.legRow = myRoom->param[5];
-    r.finished = myRoom->finished;
+    r.cursor = myRoom->param.cursor;
+    r.nextCursor = myRoom->param.nextCursor;
+    r.glassColumn = myRoom->param.glassColumn;
+    r.glassRow = myRoom->param.glassRow;
+    r.legColumn = myRoom->param.legColumn;
+    r.legRow = myRoom->param.legRow;
+    r.finished = myRoom->param.finished;
     switch (g_Save.playerId) {
     case 0:
         r.nextCursor = myRoom->params[7];
@@ -556,7 +556,7 @@ void MyRoom_OpenCostumePage(MyRoom *myRoom)
 void MyRoom_DrawPage0(MyRoom *myRoom)
 {
     int i;
-    int *p124 = &myRoom->param[0];
+    int *p124 = &myRoom->param.cursor;
     struct MyRoomItem *it = myRoom->topItems;
     for (i = 0; i < myRoom->topCount; i++, it++) {
         const char *txt = (const char *)Chunk_Find((int *)(myRoom->file), it->textId);
@@ -593,7 +593,7 @@ void MyRoom_DrawPage0(MyRoom *myRoom)
 void MyRoom_DrawPage2(MyRoom *myRoom)
 {
     int i;
-    int *p124 = &myRoom->param[0];
+    int *p124 = &myRoom->param.cursor;
     struct MyRoomItem *it = myRoom->playerCostumes;
     for (i = 0; i < myRoom->playerCostumeCount; i++, it++) {
         const char *txt = (const char *)Chunk_Find((int *)(myRoom->file), it->textId);
@@ -636,7 +636,7 @@ void MyRoom_DrawPage2(MyRoom *myRoom)
 void MyRoom_DrawPage3(MyRoom *myRoom)
 {
     int i;
-    int *p124 = &myRoom->param[0];
+    int *p124 = &myRoom->param.cursor;
     struct MyRoomItem *it = myRoom->servantCostumes;
     for (i = 0; i < myRoom->servantCostumeCount; i++, it++) {
         const char *txt = (const char *)Chunk_Find((int *)(myRoom->file), it->textId);
@@ -679,7 +679,7 @@ void MyRoom_DrawPage3(MyRoom *myRoom)
 void MyRoom_DrawPage1(MyRoom *myRoom)
 {
     int i;
-    int *p124 = &myRoom->param[0];
+    int *p124 = &myRoom->param.cursor;
     for (i = 0; i < 3; i++) {
         const char *txt = (const char *)Chunk_Find((int *)(myRoom->file), i + 0xA);
         if (txt) {
@@ -715,7 +715,7 @@ void MyRoom_DrawPage1(MyRoom *myRoom)
 void MyRoom_DrawPage4(MyRoom *myRoom)
 {
     int i;
-    int *p124 = &myRoom->param[0];
+    int *p124 = &myRoom->param.cursor;
     struct MyRoomItem *it = myRoom->items3;
     for (i = 0; i < myRoom->items3Count; i++, it++) {
         const char *txt = (const char *)Chunk_Find((int *)(myRoom->file), it->textId);
@@ -756,7 +756,7 @@ void MyRoom_DrawPage4(MyRoom *myRoom)
 void MyRoom_DrawPage5(MyRoom *myRoom)
 {
     int i;
-    int *p124 = &myRoom->param[0];
+    int *p124 = &myRoom->param.cursor;
     for (i = 0; i < 3; i++) {
         const char *txt = (const char *)Chunk_Find((int *)(myRoom->file), i + 0x50);
         if (txt) {
@@ -797,7 +797,7 @@ void MyRoom_DrawPage5(MyRoom *myRoom)
 void MyRoom_DrawPage7(MyRoom *myRoom)
 {
     int i;
-    int *p124 = &myRoom->param[0];
+    int *p124 = &myRoom->param.cursor;
     struct MyRoomItem *it = myRoom->maleItems;
     for (i = 0; i < myRoom->maleItemCount; i++, it++) {
         const char *txt = (const char *)Chunk_Find((int *)(myRoom->file), it->textId);
@@ -845,7 +845,7 @@ void MyRoom_DrawPage7(MyRoom *myRoom)
 void MyRoom_DrawPage9(MyRoom *myRoom)
 {
     int i;
-    int *p124 = &myRoom->param[0];
+    int *p124 = &myRoom->param.cursor;
     struct MyRoomItem *it = myRoom->femaleItems;
     for (i = 0; i < myRoom->femaleItemCount; i++, it++) {
         const char *txt = (const char *)Chunk_Find((int *)(myRoom->file), it->textId);

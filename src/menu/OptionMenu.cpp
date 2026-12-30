@@ -138,34 +138,24 @@ typedef struct MessageSpeedRates {
     int second;
 } MessageSpeedRates;
 
-typedef struct ConfigScreen {
-    char pad00[0x874];
-    char controls[0x24];
-    MessageSpeedRates rates[4];
-    char pad8B8[4];
-    SaveConfig defaults;
-    SaveConfig current;
-} ConfigScreen;
-
 void OptionMenu_LoadConfig(OptionMenu *screen)
 {
     int saved = g_Save.config.messageSpeed;
-    memset(((ConfigScreen *)screen)->rates, 0, sizeof(((ConfigScreen *)screen)->rates));
+    memset(((OptionMenu *)screen)->speedRates, 0, sizeof(((OptionMenu *)screen)->speedRates));
     int i;
     for (i = 0; i < 4; ++i) {
         g_Save.config.messageSpeed = i;
-        MessageSpeed_GetRates(&((ConfigScreen *)screen)->rates[i].first, &((ConfigScreen *)screen)->rates[i].second);
+        MessageSpeed_GetRates(&((OptionMenu *)screen)->speedRates[i][0], &((OptionMenu *)screen)->speedRates[i][1]);
     }
     g_Save.config.messageSpeed = saved;
-    ((ConfigScreen *)screen)->current = g_Save.config;
+    ((OptionMenu *)screen)->current = g_Save.config;
     SaveConfig defaults;
     SaveConfig_SetDefaults(&defaults);
-    ((ConfigScreen *)screen)->defaults = defaults;
-    OptionConfig_Set((OptionConfig *)(((ConfigScreen *)screen)->controls),
-        ((ConfigScreen *)screen)->current.messageSpeed, ((ConfigScreen *)screen)->current.voiceEnabled,
-        ((ConfigScreen *)screen)->current.bgmVolume, ((ConfigScreen *)screen)->current.voiceVolume,
-        ((ConfigScreen *)screen)->current.cameraReversed, ((ConfigScreen *)screen)->current.difficulty,
-        ((ConfigScreen *)screen)->current.useSavedData);
+    ((OptionMenu *)screen)->defaults = defaults;
+    OptionConfig_Set((OptionConfig *)(&((OptionMenu *)screen)->config), ((OptionMenu *)screen)->current.messageSpeed,
+        ((OptionMenu *)screen)->current.voiceEnabled, ((OptionMenu *)screen)->current.bgmVolume,
+        ((OptionMenu *)screen)->current.voiceVolume, ((OptionMenu *)screen)->current.cameraReversed,
+        ((OptionMenu *)screen)->current.difficulty, ((OptionMenu *)screen)->current.useSavedData);
 }
 
 void OptionMenu_LoadPack(OptionMenu *menu)

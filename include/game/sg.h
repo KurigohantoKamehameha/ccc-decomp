@@ -7,6 +7,7 @@
 #include "game/fade_rect.h"
 #include "game/scroll_bar.h"
 #include "game/int_ring.h"
+#include "game/sg_list.h"
 
 typedef struct SgAsset {
     int pakName;
@@ -31,7 +32,8 @@ typedef struct SgLine {
 } SgLine;
 
 typedef struct SgText {
-    char pad0[0x800];
+    char pad0[0x30];
+    char body[0x7D0];
 } SgText;
 
 typedef struct SgParams {
@@ -75,11 +77,7 @@ typedef struct Sg {
     SgItem items[12];
     SgLine lines[22];
     SgText texts[5];
-    char list[4];
-    char pad35A4[0x8C];
-    int entryIds[18];
-    int entryImages[9];
-    int entryCount;
+    GalleryList list;
     IntRing rings[4];
     int mode;
     int openMode;

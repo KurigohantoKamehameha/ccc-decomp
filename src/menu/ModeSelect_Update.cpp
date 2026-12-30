@@ -1,3 +1,5 @@
+#include "game/layout_parts.h"
+#include "game/mode_select.h"
 #include "game/save.h"
 #include "game/layout.h"
 #include "game/vec_copy.h"
@@ -15,29 +17,7 @@ extern "C" {
 #include "game/mode_select_funcs.h"
 #include "game/sound_globals.h"
 
-struct Ind : Layout {
-    void Tint(LayoutColor c);
-};
-
-struct ModeSelect {
-    char p[0x34];
-    unsigned char done;
-    char q[0x13];
-    Mob *mob;
-    int f4C;
-    Ind ind;
-    char text[0x10];
-    char dialog[0x130];
-    int state, difficulty;
-};
-
 extern const char s_shar_csr[1], s_shar_32x32[1];
-}
-
-inline void Ind::Tint(LayoutColor c)
-{
-    for (int i = 0; i < partCount; i++)
-        Layout_SetPartAlpha(this, i, c);
 }
 
 inline bool Hit(int i)
@@ -69,9 +49,9 @@ void ModeSelect_Update(ModeSelect *modeSelect)
                 modeSelect->state = 11;
             } else {
                 modeSelect->state = 20;
-                PopupDialog_SetMode((PopupDialog *)modeSelect->dialog, 1);
+                PopupDialog_SetMode((PopupDialog *)&modeSelect->dialog, 1);
                 PopupDialog_SetText(
-                    (PopupDialog *)modeSelect->dialog, (const char *)Chunk_Find(modeSelect->text, 3), 0);
+                    (PopupDialog *)&modeSelect->dialog, (const char *)Chunk_Find(&modeSelect->text, 3), 0);
             }
         }
         break;
@@ -102,14 +82,14 @@ void ModeSelect_Update(ModeSelect *modeSelect)
         }
         break;
     case 20:
-        if (!PopupDialog_IsOpen((PopupDialog *)modeSelect->dialog)) {
+        if (!PopupDialog_IsOpen((PopupDialog *)&modeSelect->dialog)) {
             modeSelect->state = 21;
-            PopupDialog_SetMode((PopupDialog *)modeSelect->dialog, 2);
-            PopupDialog_SetText((PopupDialog *)modeSelect->dialog, (const char *)Chunk_Find(modeSelect->text, 4), 0);
+            PopupDialog_SetMode((PopupDialog *)&modeSelect->dialog, 2);
+            PopupDialog_SetText((PopupDialog *)&modeSelect->dialog, (const char *)Chunk_Find(&modeSelect->text, 4), 0);
         }
         break;
     case 21:
-        if (!PopupDialog_IsOpen((PopupDialog *)modeSelect->dialog))
+        if (!PopupDialog_IsOpen((PopupDialog *)&modeSelect->dialog))
             modeSelect->state = 11;
         break;
     case 30:
@@ -132,15 +112,15 @@ void ModeSelect_Update(ModeSelect *modeSelect)
         Add(p, p, off);
         Mob_SetPartPos(modeSelect->mob->layout, part, &p);
     }
-    MenuIndicator_Update(&modeSelect->ind);
-    PopupDialog_Update((SvtSelect *)modeSelect->dialog);
+    MenuIndicator_Update(&modeSelect->indicator);
+    PopupDialog_Update((SvtSelect *)&modeSelect->dialog);
     int last = Mob_FindPart(modeSelect->mob->layout, s_shar_csr);
     if (last != -1) {
         LayoutColor c = Mob_GetPartColor(modeSelect->mob->layout, last);
-        modeSelect->ind.Tint(c);
+        SetAllPartAlpha(&modeSelect->indicator, c);
         Pos3W t;
         Mob_GetPartPos(modeSelect->mob->layout, last, &t);
         Pos2W u(t.x, t.y);
-        *(Pos2W *)&modeSelect->ind.pos = u;
+        *(Pos2W *)&modeSelect->indicator.pos = u;
     }
 }

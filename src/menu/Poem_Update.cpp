@@ -65,7 +65,7 @@ void Poem_Update(Poem *poem)
     case 4:
         Layout_PlayMotion(&poem->poem, 0, 1, 0);
         Layout_ClearFlags(&poem->poem, g_LayoutHidden);
-        EffectFollow_SetTarget((int)poem->lightSource);
+        EffectFollow_SetTarget((int)&poem->lightSource);
         poem->phase++;
         break;
     case 5: {

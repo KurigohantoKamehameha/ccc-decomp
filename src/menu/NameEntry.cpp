@@ -442,8 +442,8 @@ void NameEntry_WriteFamilyNameChar(NameEntry *entry, const char *character)
         values.familyName[aI] = entry->params.familyName[aI];
     for (int aI = 0; aI <= 11; ++aI)
         values.nickName[aI] = entry->params.nickName[aI];
-    values.tableColumn = entry->params.tableColumn;
-    values.tableRow = entry->params.tableRow;
+    values.started = entry->params.started;
+    values.finished = entry->params.finished;
     next = 2 * entry->familyCursor;
     values.familyName[next] = character[0];
     values.familyName[next + 1] = character[1];
@@ -468,8 +468,8 @@ void NameEntry_WriteGivenNameChar(NameEntry *screen, const char *ch)
             full.familyName[i] = screen->params.familyName[i];
         for (i = 0; i < 12; ++i)
             full.nickName[i] = screen->params.nickName[i];
-        full.tableColumn = screen->params.tableColumn;
-        full.tableRow = screen->params.tableRow;
+        full.started = screen->params.started;
+        full.finished = screen->params.finished;
         char lead = ch[0], trail = ch[1];
         int offset = 3;
         offset *= 2;
@@ -486,8 +486,8 @@ void NameEntry_WriteGivenNameChar(NameEntry *screen, const char *ch)
         r.familyName[i] = screen->params.familyName[i];
     for (i = 0; i < 12; ++i)
         r.nickName[i] = screen->params.nickName[i];
-    r.tableColumn = screen->params.tableColumn;
-    r.tableRow = screen->params.tableRow;
+    r.started = screen->params.started;
+    r.finished = screen->params.finished;
     char lead = ch[0], trail = ch[1];
     r.givenName[2 * screen->givenCursor] = lead;
     r.givenName[2 * screen->givenCursor + 1] = trail;
@@ -513,8 +513,8 @@ void NameEntry_WriteNickChar(NameEntry *screen, const char *ch)
             full.familyName[i] = screen->params.familyName[i];
         for (i = 0; i < 12; ++i)
             full.nickName[i] = screen->params.nickName[i];
-        full.tableColumn = screen->params.tableColumn;
-        full.tableRow = screen->params.tableRow;
+        full.started = screen->params.started;
+        full.finished = screen->params.finished;
         char lead = ch[0], trail = ch[1];
         NameEntryParams *fullPtr = &full;
         full.nickName[offset] = lead;
@@ -529,8 +529,8 @@ void NameEntry_WriteNickChar(NameEntry *screen, const char *ch)
         r.familyName[i] = screen->params.familyName[i];
     for (i = 0; i < 12; ++i)
         r.nickName[i] = screen->params.nickName[i];
-    r.tableColumn = screen->params.tableColumn;
-    r.tableRow = screen->params.tableRow;
+    r.started = screen->params.started;
+    r.finished = screen->params.finished;
     char lead = ch[0], trail = ch[1];
     r.nickName[2 * screen->nickCursor] = lead;
     r.nickName[2 * screen->nickCursor + 1] = trail;
@@ -550,8 +550,8 @@ void NameEntry_DeleteFamilyNameChar(NameEntry *screen)
             request.familyName[i] = screen->params.familyName[i];
         for (i = 0; i < 12; ++i)
             request.nickName[i] = screen->params.nickName[i];
-        request.tableColumn = screen->params.tableColumn;
-        request.tableRow = screen->params.tableRow;
+        request.started = screen->params.started;
+        request.finished = screen->params.finished;
         memcpy(&request.familyName[screen->familyCursor * 2], g_NameEntryBlankChar, 2);
         --screen->familyCursor;
         screen->familyCursor = screen->familyCursor < 0 ? 0 : screen->familyCursor;
@@ -639,8 +639,8 @@ void NameEntry_MoveFamilyNameCursorRight(NameEntry *screen)
             r.familyName[i] = screen->params.familyName[i];
         for (i = 0; i < 12; ++i)
             r.nickName[i] = screen->params.nickName[i];
-        r.tableColumn = screen->params.tableColumn;
-        r.tableRow = screen->params.tableRow;
+        r.started = screen->params.started;
+        r.finished = screen->params.finished;
         ++screen->familyCursor;
         NameEntry_SetParam((ScreenState *)&screen->state, (NameRequest *)&r);
     }
@@ -659,8 +659,8 @@ void NameEntry_MoveGivenNameCursorRight(NameEntry *screen)
             r.familyName[i] = screen->params.familyName[i];
         for (i = 0; i < 12; ++i)
             r.nickName[i] = screen->params.nickName[i];
-        r.tableColumn = screen->params.tableColumn;
-        r.tableRow = screen->params.tableRow;
+        r.started = screen->params.started;
+        r.finished = screen->params.finished;
         ++screen->givenCursor;
         NameEntry_SetParam((ScreenState *)&screen->state, (NameRequest *)&r);
     }
@@ -679,8 +679,8 @@ void NameEntry_MoveNickCursorRight(NameEntry *screen)
             r.familyName[i] = screen->params.familyName[i];
         for (i = 0; i < 12; ++i)
             r.nickName[i] = screen->params.nickName[i];
-        r.tableColumn = screen->params.tableColumn;
-        r.tableRow = screen->params.tableRow;
+        r.started = screen->params.started;
+        r.finished = screen->params.finished;
         ++screen->nickCursor;
         NameEntry_SetParam((ScreenState *)&screen->state, (NameRequest *)&r);
     }
@@ -1462,8 +1462,8 @@ StateOf<NameEntryParams> *NameEntryState_Ctor(StateOf<NameEntryParams> *s)
     memset(s->params.givenName, 0, sizeof(s->params.givenName));
     memset(s->params.familyName, 0, sizeof(s->params.familyName));
     memset(s->params.nickName, 0, sizeof(s->params.nickName));
-    s->params.tableColumn = 0;
-    s->params.tableRow = 0;
+    s->params.started = 0;
+    s->params.finished = 0;
     return s;
 }
 }

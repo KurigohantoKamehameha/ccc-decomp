@@ -56,8 +56,8 @@ void NameEntry_UpdateGender(NameEntry *nameEntry)
             r.first[i] = nameEntry->params.familyName[i];
         for (i = 0; i < 12; ++i)
             r.nick[i] = nameEntry->params.nickName[i];
-        r.x = nameEntry->params.tableColumn;
-        r.y = nameEntry->params.tableRow;
+        r.x = nameEntry->params.started;
+        r.y = nameEntry->params.finished;
         NameRequest *pr = &r;
         int moved = 0;
         if (MenuInput_IsLPressed(0) || MenuInput_IsLeftPressed(0)) {

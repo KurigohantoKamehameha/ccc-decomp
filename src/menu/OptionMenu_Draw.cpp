@@ -1,3 +1,5 @@
+#include "game/option_menu.h"
+#include "game/panel_surface.h"
 #include "game/vfpu_funcs.h"
 #include "game/layout_funcs.h"
 #include "game/mob.h"
@@ -15,28 +17,6 @@
 #include "game/menu_indicator_funcs.h"
 
 extern "C" {
-struct Surf {
-    Pos2W pos;
-    char p[0x10];
-    LayoutColor color;
-    char q[0x10];
-    int flags;
-    char r[0xC];
-    virtual ~Surf();
-    virtual void Draw();
-};
-
-struct OptionMenu {
-    char p[0x50];
-    char lay[0x60], layB[0x60];
-    Surf s110[10], s430[10], s750[2];
-    char ind[0x60];
-    char text[0xC];
-    char state[0x18];
-    int messageSpeed, voiceEnabled, bgmVolume, voiceVolume;
-    char q[0xC];
-    int cursor, helpChars, rates[2];
-};
 
 extern int g_OptionDigitImages[1];
 extern const char s_font_00_5[1], s_opt_help_00[1];
@@ -79,11 +59,10 @@ inline int Alpha(int k)
     return (k >> 24) & 0xFF;
 }
 
-inline void SetFade(Surf &s, int k)
+inline void SetFade(Surface &s, int k)
 {
     int a = Alpha(k);
-    s.color.word = a << 24 | (((int)s.color.word >> 16) & 0xFF) << 16 | (((int)s.color.word >> 8) & 0xFF) << 8 |
-                   (s.color.word & 0xFF);
+    s.color = a << 24 | ((s.color >> 16) & 0xFF) << 16 | ((s.color >> 8) & 0xFF) << 8 | (s.color & 0xFF);
 }
 
 inline void SetRgb(LayoutColor &c, unsigned char r, unsigned char g, unsigned char b)
@@ -93,23 +72,23 @@ inline void SetRgb(LayoutColor &c, unsigned char r, unsigned char g, unsigned ch
     c.rgba[2] = b;
 }
 
-inline void Pc(Surf &a, const LayoutColor &c)
+inline void Pc(Surface &a, const LayoutColor &c)
 {
-    a.color.word = c.word;
+    a.color = c.word;
 }
 
 inline void PaintA(OptionMenu *optionMenu, const LayoutColor &c)
 {
-    Pc(optionMenu->s750[0], c);
+    Pc(optionMenu->surfaces750[0], c);
     for (int i = 0; i < 10; i++)
-        Pc(optionMenu->s430[i], c);
+        Pc(optionMenu->surfaces430[i], c);
 }
 
 inline void PaintB(OptionMenu *optionMenu, const LayoutColor &c)
 {
-    Pc(optionMenu->s750[1], c);
+    Pc(optionMenu->surfaces750[1], c);
     for (int i = 0; i < 10; i++)
-        Pc(optionMenu->s110[i], c);
+        Pc(optionMenu->surfaces110[i], c);
 }
 
 inline void Dark(LayoutColor &c)
@@ -121,27 +100,27 @@ inline void Dark(LayoutColor &c)
 
 void OptionMenu_Draw(OptionMenu *optionMenu)
 {
-    if (OptionMenu_IsState((ScreenState *)optionMenu->state, OptionMenu_UpdateOpen_method) ||
-        OptionMenu_IsState((ScreenState *)optionMenu->state, OptionMenu_UpdateMain_method) ||
-        OptionMenu_IsState((ScreenState *)optionMenu->state, OptionMenu_UpdateClose_method)) {
+    if (OptionMenu_IsState((ScreenState *)&optionMenu->state, OptionMenu_UpdateOpen_method) ||
+        OptionMenu_IsState((ScreenState *)&optionMenu->state, OptionMenu_UpdateMain_method) ||
+        OptionMenu_IsState((ScreenState *)&optionMenu->state, OptionMenu_UpdateClose_method)) {
         {
-            int v1 = optionMenu->bgmVolume;
+            int v1 = optionMenu->config.bgmVolume;
             Pos2W p1(0.0f, 0.0f);
             int d1 = Number_CountDigits(v1);
             if (d1 == 2) {
-                Layout_GetPartPos((Layout *)optionMenu->lay,
-                    Layout_FindPart((Layout *)optionMenu->lay, g_OptionMenuSharNo0101Part), (Vec2 *)&p1);
+                Layout_GetPartPos((Layout *)&optionMenu->layout,
+                    Layout_FindPart((Layout *)&optionMenu->layout, g_OptionMenuSharNo0101Part), (Vec2 *)&p1);
             } else if (d1 == 1) {
                 Pos2W t;
                 Pos2W a(0.0f, 0.0f);
-                Layout_GetPartPos((Layout *)optionMenu->lay,
-                    Layout_FindPart((Layout *)optionMenu->lay, g_OptionMenuSharNo0100Part), (Vec2 *)&a);
+                Layout_GetPartPos((Layout *)&optionMenu->layout,
+                    Layout_FindPart((Layout *)&optionMenu->layout, g_OptionMenuSharNo0100Part), (Vec2 *)&a);
                 Pos2W b(0.0f, 0.0f);
-                Layout_GetPartPos((Layout *)optionMenu->lay,
-                    Layout_FindPart((Layout *)optionMenu->lay, g_OptionMenuSharNo0101Part), (Vec2 *)&b);
+                Layout_GetPartPos((Layout *)&optionMenu->layout,
+                    Layout_FindPart((Layout *)&optionMenu->layout, g_OptionMenuSharNo0101Part), (Vec2 *)&b);
                 p1 = Scale(t = Add(a, b), 0.5f);
             }
-            LayoutColor c1 = Layout_GetPartColorNamed((Layout *)optionMenu->lay, g_OptionMenuSharNo0101Part);
+            LayoutColor c1 = Layout_GetPartColorNamed((Layout *)&optionMenu->layout, g_OptionMenuSharNo0101Part);
             if (v1 > 0) {
                 Pos2W z;
                 p1.x += g_SmallDigitWidth * 2.0f;
@@ -153,34 +132,34 @@ void OptionMenu_Draw(OptionMenu *optionMenu)
                     SetRgb(k, 13, 48, 72);
                 Number_DrawEx(g_OptionDigitImages, (Vec2A *)(&(z = DigitSize())), (Vec2A *)&p1, v1, d1 - 1, 1, k.word,
                     1, 15, 0, 0);
-                optionMenu->s750[0].flags |= g_SurfaceHidden;
+                optionMenu->surfaces750[0].flags |= g_SurfaceHidden;
             } else {
-                optionMenu->s750[0].flags &= ~g_SurfaceHidden;
-                Layout_GetPartPos((Layout *)optionMenu->lay,
-                    Layout_FindPart((Layout *)optionMenu->lay, g_OptionMenuSharNo0100Part), (Vec2 *)&p1);
+                optionMenu->surfaces750[0].flags &= ~g_SurfaceHidden;
+                Layout_GetPartPos((Layout *)&optionMenu->layout,
+                    Layout_FindPart((Layout *)&optionMenu->layout, g_OptionMenuSharNo0100Part), (Vec2 *)&p1);
                 p1 += Pos2W(-10.0f, 0.0f);
-                optionMenu->s750[0].pos = p1;
-                SetFade(optionMenu->s750[0], c1.word);
+                optionMenu->surfaces750[0].pos = p1;
+                SetFade(optionMenu->surfaces750[0], c1.word);
             }
         }
         {
-            int v2 = optionMenu->voiceVolume;
+            int v2 = optionMenu->config.voiceVolume;
             Pos2W p2(0.0f, 0.0f);
             int d2 = Number_CountDigits(v2);
             if (d2 == 2) {
-                Layout_GetPartPos((Layout *)optionMenu->lay,
-                    Layout_FindPart((Layout *)optionMenu->lay, g_OptionMenuSharNo0103Part), (Vec2 *)&p2);
+                Layout_GetPartPos((Layout *)&optionMenu->layout,
+                    Layout_FindPart((Layout *)&optionMenu->layout, g_OptionMenuSharNo0103Part), (Vec2 *)&p2);
             } else if (d2 == 1) {
                 Pos2W t;
                 Pos2W a(0.0f, 0.0f);
-                Layout_GetPartPos((Layout *)optionMenu->lay,
-                    Layout_FindPart((Layout *)optionMenu->lay, g_OptionMenuSharNo0102Part), (Vec2 *)&a);
+                Layout_GetPartPos((Layout *)&optionMenu->layout,
+                    Layout_FindPart((Layout *)&optionMenu->layout, g_OptionMenuSharNo0102Part), (Vec2 *)&a);
                 Pos2W b(0.0f, 0.0f);
-                Layout_GetPartPos((Layout *)optionMenu->lay,
-                    Layout_FindPart((Layout *)optionMenu->lay, g_OptionMenuSharNo0103Part), (Vec2 *)&b);
+                Layout_GetPartPos((Layout *)&optionMenu->layout,
+                    Layout_FindPart((Layout *)&optionMenu->layout, g_OptionMenuSharNo0103Part), (Vec2 *)&b);
                 p2 = Scale(t = Add(a, b), 0.5f);
             }
-            LayoutColor c2 = Layout_GetPartColorNamed((Layout *)optionMenu->lay, g_OptionMenuSharNo0103Part);
+            LayoutColor c2 = Layout_GetPartColorNamed((Layout *)&optionMenu->layout, g_OptionMenuSharNo0103Part);
             if (v2 > 0) {
                 Pos2W z;
                 p2.x += g_SmallDigitWidth * 2.0f;
@@ -192,132 +171,132 @@ void OptionMenu_Draw(OptionMenu *optionMenu)
                     SetRgb(k, 13, 48, 72);
                 Number_DrawEx(g_OptionDigitImages, (Vec2A *)(&(z = DigitSize())), (Vec2A *)&p2, v2, d2 - 1, 1, k.word,
                     1, 15, 0, 0);
-                optionMenu->s750[1].flags |= g_SurfaceHidden;
+                optionMenu->surfaces750[1].flags |= g_SurfaceHidden;
             } else {
-                optionMenu->s750[1].flags &= ~g_SurfaceHidden;
-                Layout_GetPartPos((Layout *)optionMenu->lay,
-                    Layout_FindPart((Layout *)optionMenu->lay, g_OptionMenuSharNo0102Part), (Vec2 *)&p2);
+                optionMenu->surfaces750[1].flags &= ~g_SurfaceHidden;
+                Layout_GetPartPos((Layout *)&optionMenu->layout,
+                    Layout_FindPart((Layout *)&optionMenu->layout, g_OptionMenuSharNo0102Part), (Vec2 *)&p2);
                 p2 += Pos2W(-10.0f, 0.0f);
-                optionMenu->s750[1].pos = p2;
-                SetFade(optionMenu->s750[1], c2.word);
+                optionMenu->surfaces750[1].pos = p2;
+                SetFade(optionMenu->surfaces750[1], c2.word);
             }
         }
         {
             Pos2W un;
-            int i = optionMenu->messageSpeed << 1;
-            int a = optionMenu->rates[i];
-            int b = optionMenu->rates[i + 1];
+            int i = optionMenu->config.messageSpeed << 1;
+            int a = optionMenu->speedRates[0][i];
+            int b = optionMenu->speedRates[0][i + 1];
             Pos2W pt(0.0f, 0.0f);
             Pos2W sz(g_DefaultTextSize, g_DefaultTextSize);
-            const char *text = (const char *)Chunk_Find(optionMenu->text, optionMenu->cursor);
-            Layout_GetPartPos(
-                (Layout *)optionMenu->lay, Layout_FindPart((Layout *)optionMenu->lay, s_font_00_5), (Vec2 *)&pt);
+            const char *text = (const char *)Chunk_Find(&optionMenu->text, optionMenu->cursor);
+            Layout_GetPartPos((Layout *)&optionMenu->layout,
+                Layout_FindPart((Layout *)&optionMenu->layout, s_font_00_5), (Vec2 *)&pt);
             pt.x -= 8.0f;
-            Layout_DrawWrappedText((Layout *)optionMenu->lay, (const Vec2 *)&pt, (const Vec2 *)&sz, text, a, b,
+            Layout_DrawWrappedText((Layout *)&optionMenu->layout, (const Vec2 *)&pt, (const Vec2 *)&sz, text, a, b,
                 optionMenu->helpChars, 0x50, -1, 0, 3);
             int &fr = optionMenu->helpChars;
             fr++;
             const char *nm = s_opt_help_00;
             if (optionMenu->cursor == 7)
-                Layout_ShowPartNamed((Layout *)optionMenu->lay, nm, 0);
+                Layout_ShowPartNamed((Layout *)&optionMenu->layout, nm, 0);
             else
-                Layout_ShowPartNamed((Layout *)optionMenu->lay, nm, 1);
+                Layout_ShowPartNamed((Layout *)&optionMenu->layout, nm, 1);
         }
     }
     if (optionMenu->cursor != 2) {
-        LayoutColor c = Layout_GetPartColorNamed((Layout *)optionMenu->lay, g_OptionMenuOptCsr01Part);
+        LayoutColor c = Layout_GetPartColorNamed((Layout *)&optionMenu->layout, g_OptionMenuOptCsr01Part);
         int k = c.rgba[3] << 24 | 0x71F7FF;
         c.word = k;
-        Layout_SetPartColorNamed((Layout *)optionMenu->lay, g_OptionMenuOptCsr01Part, c);
+        Layout_SetPartColorNamed((Layout *)&optionMenu->layout, g_OptionMenuOptCsr01Part, c);
         PaintA(optionMenu, c);
     }
     if (optionMenu->cursor != 3) {
-        LayoutColor c = Layout_GetPartColorNamed((Layout *)optionMenu->lay, g_OptionMenuOptCsr02Part);
+        LayoutColor c = Layout_GetPartColorNamed((Layout *)&optionMenu->layout, g_OptionMenuOptCsr02Part);
         int k = c.rgba[3] << 24 | 0x71F7FF;
         c.word = k;
-        Layout_SetPartColorNamed((Layout *)optionMenu->lay, g_OptionMenuOptCsr02Part, c);
+        Layout_SetPartColorNamed((Layout *)&optionMenu->layout, g_OptionMenuOptCsr02Part, c);
         PaintB(optionMenu, c);
     }
     switch (optionMenu->cursor) {
     case 0: {
-        LayoutColor c0 = Layout_GetPartColorNamed((Layout *)optionMenu->lay, g_OptionMenuOptCgr00Part);
+        LayoutColor c0 = Layout_GetPartColorNamed((Layout *)&optionMenu->layout, g_OptionMenuOptCgr00Part);
         Dark(c0);
-        Layout_SetPartColorNamed((Layout *)optionMenu->lay, g_OptionMenuOptCgr00Part, c0);
-        LayoutColor c1 = Layout_GetPartColorNamed((Layout *)optionMenu->lay, g_OptionMenuOptStg00Part);
+        Layout_SetPartColorNamed((Layout *)&optionMenu->layout, g_OptionMenuOptCgr00Part, c0);
+        LayoutColor c1 = Layout_GetPartColorNamed((Layout *)&optionMenu->layout, g_OptionMenuOptStg00Part);
         Dark(c1);
-        Layout_SetPartColorNamed((Layout *)optionMenu->lay, g_OptionMenuOptStg00Part, c1);
+        Layout_SetPartColorNamed((Layout *)&optionMenu->layout, g_OptionMenuOptStg00Part, c1);
         break;
     }
     case 1: {
-        LayoutColor c0 = Layout_GetPartColorNamed((Layout *)optionMenu->lay, g_OptionMenuOptCgr01Part);
+        LayoutColor c0 = Layout_GetPartColorNamed((Layout *)&optionMenu->layout, g_OptionMenuOptCgr01Part);
         Dark(c0);
-        Layout_SetPartColorNamed((Layout *)optionMenu->lay, g_OptionMenuOptCgr01Part, c0);
-        LayoutColor c1 = Layout_GetPartColorNamed((Layout *)optionMenu->lay, g_OptionMenuOptStg03Part);
+        Layout_SetPartColorNamed((Layout *)&optionMenu->layout, g_OptionMenuOptCgr01Part, c0);
+        LayoutColor c1 = Layout_GetPartColorNamed((Layout *)&optionMenu->layout, g_OptionMenuOptStg03Part);
         Dark(c1);
-        Layout_SetPartColorNamed((Layout *)optionMenu->lay, g_OptionMenuOptStg03Part, c1);
+        Layout_SetPartColorNamed((Layout *)&optionMenu->layout, g_OptionMenuOptStg03Part, c1);
         break;
     }
     case 2: {
-        LayoutColor c0 = Layout_GetPartColorNamed((Layout *)optionMenu->lay, g_OptionMenuOptCgr02Part);
+        LayoutColor c0 = Layout_GetPartColorNamed((Layout *)&optionMenu->layout, g_OptionMenuOptCgr02Part);
         Dark(c0);
-        Layout_SetPartColorNamed((Layout *)optionMenu->lay, g_OptionMenuOptCgr02Part, c0);
-        LayoutColor c1 = Layout_GetPartColorNamed((Layout *)optionMenu->lay, g_OptionMenuOptStg01Part);
+        Layout_SetPartColorNamed((Layout *)&optionMenu->layout, g_OptionMenuOptCgr02Part, c0);
+        LayoutColor c1 = Layout_GetPartColorNamed((Layout *)&optionMenu->layout, g_OptionMenuOptStg01Part);
         Dark(c1);
-        Layout_SetPartColorNamed((Layout *)optionMenu->lay, g_OptionMenuOptStg01Part, c1);
+        Layout_SetPartColorNamed((Layout *)&optionMenu->layout, g_OptionMenuOptStg01Part, c1);
         PaintA(optionMenu, c0);
         break;
     }
     case 3: {
-        LayoutColor c0 = Layout_GetPartColorNamed((Layout *)optionMenu->lay, g_OptionMenuOptCgr03Part);
+        LayoutColor c0 = Layout_GetPartColorNamed((Layout *)&optionMenu->layout, g_OptionMenuOptCgr03Part);
         Dark(c0);
-        Layout_SetPartColorNamed((Layout *)optionMenu->lay, g_OptionMenuOptCgr03Part, c0);
-        LayoutColor c1 = Layout_GetPartColorNamed((Layout *)optionMenu->lay, g_OptionMenuOptStg02Part);
+        Layout_SetPartColorNamed((Layout *)&optionMenu->layout, g_OptionMenuOptCgr03Part, c0);
+        LayoutColor c1 = Layout_GetPartColorNamed((Layout *)&optionMenu->layout, g_OptionMenuOptStg02Part);
         Dark(c1);
-        Layout_SetPartColorNamed((Layout *)optionMenu->lay, g_OptionMenuOptStg02Part, c1);
+        Layout_SetPartColorNamed((Layout *)&optionMenu->layout, g_OptionMenuOptStg02Part, c1);
         PaintB(optionMenu, c0);
         break;
     }
     case 4: {
-        LayoutColor c0 = Layout_GetPartColorNamed((Layout *)optionMenu->lay, g_OptionMenuOptCgr04Part);
+        LayoutColor c0 = Layout_GetPartColorNamed((Layout *)&optionMenu->layout, g_OptionMenuOptCgr04Part);
         Dark(c0);
-        Layout_SetPartColorNamed((Layout *)optionMenu->lay, g_OptionMenuOptCgr04Part, c0);
-        LayoutColor c1 = Layout_GetPartColorNamed((Layout *)optionMenu->lay, g_OptionMenuOptStg05Part);
+        Layout_SetPartColorNamed((Layout *)&optionMenu->layout, g_OptionMenuOptCgr04Part, c0);
+        LayoutColor c1 = Layout_GetPartColorNamed((Layout *)&optionMenu->layout, g_OptionMenuOptStg05Part);
         Dark(c1);
-        Layout_SetPartColorNamed((Layout *)optionMenu->lay, g_OptionMenuOptStg05Part, c1);
+        Layout_SetPartColorNamed((Layout *)&optionMenu->layout, g_OptionMenuOptStg05Part, c1);
         break;
     }
     case 5: {
-        LayoutColor c0 = Layout_GetPartColorNamed((Layout *)optionMenu->lay, g_OptionMenuOptCgr05Part);
+        LayoutColor c0 = Layout_GetPartColorNamed((Layout *)&optionMenu->layout, g_OptionMenuOptCgr05Part);
         Dark(c0);
-        Layout_SetPartColorNamed((Layout *)optionMenu->lay, g_OptionMenuOptCgr05Part, c0);
-        LayoutColor c1 = Layout_GetPartColorNamed((Layout *)optionMenu->lay, g_OptionMenuOptStg06Part);
+        Layout_SetPartColorNamed((Layout *)&optionMenu->layout, g_OptionMenuOptCgr05Part, c0);
+        LayoutColor c1 = Layout_GetPartColorNamed((Layout *)&optionMenu->layout, g_OptionMenuOptStg06Part);
         Dark(c1);
-        Layout_SetPartColorNamed((Layout *)optionMenu->lay, g_OptionMenuOptStg06Part, c1);
+        Layout_SetPartColorNamed((Layout *)&optionMenu->layout, g_OptionMenuOptStg06Part, c1);
         break;
     }
     case 6: {
-        LayoutColor c0 = Layout_GetPartColorNamed((Layout *)optionMenu->lay, g_OptionMenuOptCgr07Part);
+        LayoutColor c0 = Layout_GetPartColorNamed((Layout *)&optionMenu->layout, g_OptionMenuOptCgr07Part);
         Dark(c0);
-        Layout_SetPartColorNamed((Layout *)optionMenu->lay, g_OptionMenuOptCgr07Part, c0);
-        LayoutColor c1 = Layout_GetPartColorNamed((Layout *)optionMenu->lay, g_OptionMenuOptStg07Part);
+        Layout_SetPartColorNamed((Layout *)&optionMenu->layout, g_OptionMenuOptCgr07Part, c0);
+        LayoutColor c1 = Layout_GetPartColorNamed((Layout *)&optionMenu->layout, g_OptionMenuOptStg07Part);
         Dark(c1);
-        Layout_SetPartColorNamed((Layout *)optionMenu->lay, g_OptionMenuOptStg07Part, c1);
+        Layout_SetPartColorNamed((Layout *)&optionMenu->layout, g_OptionMenuOptStg07Part, c1);
         break;
     }
     case 7: {
-        LayoutColor c0 = Layout_GetPartColorNamed((Layout *)optionMenu->lay, g_OptionMenuOptCgr06Part);
+        LayoutColor c0 = Layout_GetPartColorNamed((Layout *)&optionMenu->layout, g_OptionMenuOptCgr06Part);
         Dark(c0);
-        Layout_SetPartColorNamed((Layout *)optionMenu->lay, g_OptionMenuOptCgr06Part, c0);
+        Layout_SetPartColorNamed((Layout *)&optionMenu->layout, g_OptionMenuOptCgr06Part, c0);
         break;
     }
     }
-    Layout_Draw((Layout *)optionMenu->lay);
-    Layout_Draw((Layout *)optionMenu->layB);
-    MenuIndicator_Draw((Layout *)optionMenu->ind);
+    Layout_Draw((Layout *)&optionMenu->layout);
+    Layout_Draw((Layout *)&optionMenu->layoutB0);
+    MenuIndicator_Draw((Layout *)&optionMenu->indicator);
     for (int i = 0; i < 10; i++) {
-        optionMenu->s110[i].Draw();
-        optionMenu->s430[i].Draw();
+        optionMenu->surfaces110[i].Draw();
+        optionMenu->surfaces430[i].Draw();
     }
     for (int i = 0; i < 2; i++)
-        optionMenu->s750[i].Draw();
+        optionMenu->surfaces750[i].Draw();
 }

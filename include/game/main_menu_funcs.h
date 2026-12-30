@@ -4,7 +4,6 @@
 #include "game/bool.h"
 #include "game/screen_state.h"
 
-typedef struct MainMenuView MainMenuView;
 typedef struct AssetSelection AssetSelection;
 typedef struct Layout Layout;
 typedef struct MainMenu MainMenu;
@@ -19,7 +18,7 @@ int MainMenu_CountItem(void *s, int kind, int id);
 int MainMenu_CountRoundTriggers(void *context);
 MainMenu *MainMenu_Ctor(MainMenu *menu);
 void MainMenu_DisableFieldUi(void);
-void MainMenu_Draw(MainMenuView *menu);
+void MainMenu_Draw(MainMenu *menu);
 int MainMenu_DrawCallback(int z, void *p);
 void MainMenu_DrawTextAtPart(MainMenu *hud, int id, int fallback, const char *part);
 void MainMenu_DrawWidgets(Layout *widgets);

@@ -2,15 +2,16 @@
 #define GAME_OSIOKI_H
 
 #include "game/layout.h"
+#include "game/mob_part.h"
 #include "game/state_prop.h"
 #include "game/file_ref.h"
 
-typedef struct OsiokiPaths {
-    char pad0[0x1E0];
-    unsigned char f1E0;
-    unsigned char f1E1;
+typedef struct OsiokiHeart {
+    MobPart part;
+    unsigned char used;
+    unsigned char done;
     char pad1E2[0xE];
-} OsiokiPaths;
+} OsiokiHeart;
 
 typedef struct OsiokiParams {
     int cursor;
@@ -49,7 +50,7 @@ typedef struct Osioki {
     int hpAnim;
     int hp;
     int damage;
-    OsiokiPaths hearts[3];
+    OsiokiHeart hearts[3];
     void *effectPack;
     int f924;
     int f928;

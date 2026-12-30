@@ -5,12 +5,14 @@
 
 #include "game/layout.h"
 
+#include "game/poem_light_source.h"
+
 typedef struct Poem {
     char pad0[0x34];
     unsigned char done;
     char pad35[0xF];
     void *vtable;
-    char lightSource[8];
+    PoemLightSource lightSource;
     Layout title;
     Layout poem;
     char fade[0x30];

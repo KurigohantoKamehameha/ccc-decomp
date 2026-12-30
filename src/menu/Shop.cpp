@@ -1002,38 +1002,17 @@ struct Surf : SurfB {
     char q[8];
 };
 
-struct DrawSub {
-    int kind, cur, f8, fC, scroll, row;
-    char p[0x42];
-    unsigned char f5A;
-};
-
-struct DrawView {
-    char p[0x50];
-    char indicator[0x60];
-    char fade[0x30];
-    char dialog[0x160];
-    char layout[0x60];
-    char listLayout[0x60];
-    Surf a[3], b[2], c[7], d[7], e[7], f[2], g[2];
-    char confirmIcon[0x64];
-    DrawSub sub;
-    char gap[0xD30 - 0xCC4 - 0x5C];
-    char scrollBar[0x9C];
-    int helpTab;
-};
-
 void Shop_Draw(void *shopArg)
 {
-    DrawView *shop = (DrawView *)shopArg;
-    Layout *layout = (Layout *)shop->listLayout;
+    Shop *shop = (Shop *)shopArg;
+    Layout *layout = (Layout *)&shop->listLayout;
     Layout_ShowPart(layout, 0x55, 0);
     if (!shop->helpTab) {
         int item = 0;
-        DrawSub *sub = &shop->sub;
-        if (sub->cur == 1) {
+        ShopParams *sub = &shop->params;
+        if (sub->menuRow == 1) {
             int idx = sub->scroll + sub->row;
-            if (sub->kind == 0) {
+            if (sub->selling == 0) {
                 if (sub->f5A == 1) {
                     int t;
                     if (sub->fC == 0)
@@ -1044,7 +1023,7 @@ void Shop_Draw(void *shopArg)
                 } else {
                     item = (int)Shop_GetEquipAt((Shop *)shop, idx);
                 }
-            } else if (sub->kind == 1) {
+            } else if (sub->selling == 1) {
                 int n = 0;
                 Equip_GetOwned(idx, (const EquipParam **)&item, (int)&n);
             }
@@ -1076,26 +1055,26 @@ void Shop_Draw(void *shopArg)
     Shop_DrawItemList((Shop *)shop);
     Shop_DrawEquipList((Shop *)shop);
     Shop_DrawConfirm((Shop *)shop);
-    FadeRect_Draw((FadeRect *)shop->fade);
-    Layout_Draw((Layout *)shop->layout);
+    FadeRect_Draw((FadeRect *)&shop->fade);
+    Layout_Draw((Layout *)&shop->layout);
     Layout_Draw(layout);
-    PopupDialog_Draw((PopupDialog *)shop->dialog);
-    ScrollBar_Draw((ScrollBar *)shop->scrollBar);
-    MenuIndicator_Draw((Layout *)shop->indicator);
+    PopupDialog_Draw((PopupDialog *)&shop->dialog);
+    ScrollBar_Draw((ScrollBar *)&shop->scrollBar);
+    MenuIndicator_Draw((Layout *)&shop->indicator);
     for (int i = 0; i < 3; i++)
-        shop->a[i].Draw();
+        shop->equipIcons[i].Draw();
     for (int i = 0; i < 2; i++)
-        shop->b[i].Draw();
+        shop->equippedMarks[i].Draw();
     for (int i = 0; i < 7; i++) {
-        shop->c[i].Draw();
-        shop->d[i].Draw();
-        shop->e[i].Draw();
+        shop->countMarks[i].Draw();
+        shop->listIcons[i].Draw();
+        shop->rowBacks[i].Draw();
     }
     for (int i = 0; i < 2; i++) {
-        shop->f[i].Draw();
-        shop->g[i].Draw();
+        shop->effectIcons[i].Draw();
+        shop->skillIcons[i].Draw();
     }
-    Surface_Draw((Surface *)shop->confirmIcon);
+    Surface_Draw((Surface *)&shop->confirmIcon);
 }
 
 struct S {

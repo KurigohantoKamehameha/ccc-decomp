@@ -4,7 +4,6 @@
 #include "game/bool.h"
 #include "game/screen_state.h"
 
-typedef struct SgView SgView;
 typedef struct Item Item;
 typedef struct Layout Layout;
 typedef struct Osioki Osioki;
@@ -19,7 +18,7 @@ void Sg_CallState(const void *f, Sg *sg);
 void Sg_Close(void);
 int Sg_CountUnlocked(Sg *sg);
 int Sg_Ctor(Sg *sg, unsigned int param_2, unsigned int param_3);
-void Sg_DrawProfile(SgView *screen);
+void Sg_DrawProfile(Sg *screen);
 void Sg_Dtor(Sg *sg, int f);
 int Sg_FindEntryText(int p0, int p1);
 void Sg_Finish(Sg *sg);
@@ -58,7 +57,7 @@ void Sg_Unload(Sg *sg);
 void Sg_Update(Sg *sg);
 void Sg_UpdateClose(void *oArg);
 void Sg_UpdateMain(Sg *sg);
-void Sg_UpdateOpen(SgView *menu);
+void Sg_UpdateOpen(Sg *menu);
 void Sg_UpdateProfile(Sg *sg, int arg1);
 void Sg_UpdateSelect(Sg *menu, int arg1);
 #ifdef __cplusplus

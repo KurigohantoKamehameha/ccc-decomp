@@ -6,21 +6,10 @@
 #include "game/name_entry_funcs.h"
 #include "game/scroll_bar_funcs.h"
 extern "C" {
-struct F {
-    char p[0x29];
-    unsigned char done;
-
-    bool Done() { return done; }
-};
 
 extern const char s_select_base_add[1];
 extern const ScreenStateFunc NameEntry_UpdateName_method;
 extern const ScreenStateFunc NameEntry_UpdateNick_method;
-
-inline bool Done(F *f)
-{
-    return f->done;
-}
 
 void NameEntry_Update(NameEntry *entry)
 {
@@ -38,8 +27,8 @@ void NameEntry_Update(NameEntry *entry)
     Layout_Update((Layout *)((char *)&entry->layout));
     PopupDialog_Update((SvtSelect *)&entry->dialog);
     ScrollBar_Update((ScrollBar *)&entry->scrollBar);
-    F *f = ((F *)&entry->params);
-    if (f->done)
+    NameEntryParams *params = &entry->params;
+    if (params->finished)
         NameEntry_Close();
 }
 }

@@ -10,9 +10,14 @@
 #include "game/vec.h"
 #include "game/gfx_cmd.h"
 
+inline void SetVtable(Surface *surface, void *vtable)
+{
+    *(void **)((char *)surface + 0x44) = vtable;
+}
+
 Surface *Surface_Ctor(Surface *surface)
 {
-    surface->vtable = &Surface_vtable;
+    SetVtable(surface, &Surface_vtable);
     surface->pos.x = 0.0f;
     surface->pos.y = 0.0f;
     surface->scaleX = 1.0f;
@@ -32,7 +37,7 @@ Surface *Surface_Ctor(Surface *surface)
 void Surface_Dtor(Surface *surface, int flag)
 {
     if (surface) {
-        surface->vtable = Surface_vtable;
+        SetVtable(surface, Surface_vtable);
         if (flag & 1)
             Mem_Free(surface);
     }
@@ -156,7 +161,7 @@ void Surface_AddAlwaysFlag1(void)
 
 Surface *Surface_CtorWithImage(Surface *surface, SurfacePos *pos, int id, int color, int priority, int enabled)
 {
-    surface->vtable = Surface_vtable;
+    SetVtable(surface, Surface_vtable);
     surface->pos.x = pos->x;
     surface->pos.y = pos->y;
     surface->scaleX = 1.0f;

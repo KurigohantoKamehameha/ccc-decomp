@@ -6,6 +6,7 @@
 #include "game/layout.h"
 #include "game/state_prop.h"
 #include "game/panel_surface.h"
+#include "game/gallery_tex_list.h"
 #include "game/file_ref.h"
 
 typedef struct GalleryScreenParams {
@@ -18,6 +19,11 @@ typedef struct GalleryScreenParams {
     int voice;
     unsigned char active;
     ByteFlag variant;
+#ifdef __cplusplus
+    GalleryScreenParams() {}
+    GalleryScreenParams(const GalleryScreenParams &o) : column(o.column), row(o.row), image(o.image), motion(o.motion), option(o.option), index(o.index), voice(o.voice), active(o.active), variant(o.variant) {}
+    int Index() const { return column * 2 + row; }
+#endif
 #if defined(__cplusplus) && (defined(__GNUC__) || !defined(__SNC__))
     bool operator==(const GalleryScreenParams &o) const { return column == o.column && row == o.row && image == o.image && motion == o.motion && option == o.option && index == o.index && voice == o.voice && active == o.active && variant == o.variant; }
     bool operator!=(const GalleryScreenParams &o) const { return !(*this == o); }
@@ -37,7 +43,7 @@ typedef struct GalleryScreen {
     char pad134[0xC];
     Layout indicator;
     int f1A0;
-    char textures[0x20];
+    GalleryTexList textures;
     FileRef text;
     int voiceId;
     int delay;

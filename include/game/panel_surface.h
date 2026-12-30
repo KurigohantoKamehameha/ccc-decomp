@@ -20,15 +20,6 @@ typedef Pos2W SurfacePos;
 typedef Vec2WA SurfacePos;
 #endif
 
-#ifdef __cplusplus
-// The same bytes seen as the original class, for calls through the vtable.
-struct SurfaceObject {
-    char pad0[0x44];
-    virtual ~SurfaceObject();
-    virtual void Draw();
-};
-#endif
-
 typedef struct Surface {
     SurfacePos pos;
     float scaleX;
@@ -43,12 +34,16 @@ typedef struct Surface {
     int enabled;
     int width;
     int height;
+#ifdef __cplusplus
+    virtual ~Surface();
+    virtual void Draw();
+#else
     void *vtable;
     char pad48[0x8];
+#endif
 #ifdef __cplusplus
     void Hide() { flags |= g_SurfaceHidden; }
     void Show() { flags &= ~g_SurfaceHidden; }
-    void Draw() { ((SurfaceObject *)this)->Draw(); }
 #endif
 } Surface;
 

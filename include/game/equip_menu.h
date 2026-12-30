@@ -19,6 +19,10 @@ typedef struct EquipMenuParams {
     int f14;
     unsigned char started;
     ByteFlag initialized;
+#ifdef __cplusplus
+    EquipMenuParams() {}
+    EquipMenuParams(const EquipMenuParams &o) : scroll(o.scroll), row(o.row), startScroll(o.startScroll), startRow(o.startRow), slot(o.slot), f14(o.f14), started(o.started), initialized(o.initialized) {}
+#endif
 #if defined(__cplusplus) && (defined(__GNUC__) || !defined(__SNC__))
     bool operator==(const EquipMenuParams &o) const { return scroll == o.scroll && row == o.row && startScroll == o.startScroll && startRow == o.startRow && slot == o.slot && started == o.started && initialized == o.initialized; }
     bool operator!=(const EquipMenuParams &o) const { return !(*this == o); }

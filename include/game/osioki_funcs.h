@@ -5,11 +5,7 @@
 #include "game/screen_state.h"
 
 typedef struct Osioki Osioki;
-typedef struct OsiokiProperty OsiokiProperty;
-typedef struct OsiokiScreen OsiokiScreen;
-typedef struct OsiokiValue OsiokiValue;
-typedef struct Screen Screen;
-typedef struct SelectionScreen SelectionScreen;
+typedef struct OsiokiParams OsiokiParams;
 
 #ifdef __cplusplus
 extern "C" {
@@ -48,7 +44,7 @@ void Osioki_PlayMotion12(Osioki *osioki);
 void Osioki_PlayMotion14(Osioki *osioki);
 void Osioki_ReleasePack(Osioki *osioki);
 void Osioki_SetMode(int kind, int p1, int p2, int p3);
-void Osioki_SetParam(OsiokiProperty *osiokiProperty, const OsiokiValue *osiokiValue);
+void Osioki_SetParam(void *state, const OsiokiParams *params);
 void Osioki_SetPhase(ScreenState *screenState, int x);
 
 void Osioki_ShowOneChoice(Osioki *osioki);
@@ -64,18 +60,18 @@ void Osioki_Update(Osioki *osioki);
 void Osioki_UpdateChoice(Osioki *osioki);
 void Osioki_UpdateClose(Osioki *osioki);
 void Osioki_UpdateMain(Osioki *menu);
-void Osioki_UpdateMode0(OsiokiScreen *screen);
-void Osioki_UpdateMode1(OsiokiScreen *screen);
-void Osioki_UpdateMode10(OsiokiScreen *screen);
+void Osioki_UpdateMode0(Osioki *osioki);
+void Osioki_UpdateMode1(Osioki *osioki);
+void Osioki_UpdateMode10(Osioki *osioki);
 void Osioki_UpdateMode11(Osioki *osioki);
-void Osioki_UpdateMode12(OsiokiScreen *screen);
-void Osioki_UpdateMode2(OsiokiScreen *screen);
-void Osioki_UpdateMode3(OsiokiScreen *screen);
+void Osioki_UpdateMode12(Osioki *osioki);
+void Osioki_UpdateMode2(Osioki *osioki);
+void Osioki_UpdateMode3(Osioki *osioki);
 void Osioki_UpdateMode4(Osioki *screen);
-void Osioki_UpdateMode9(OsiokiScreen *screen);
-void Osioki_UpdateOneChoice(Screen *screen);
+void Osioki_UpdateMode9(Osioki *osioki);
+void Osioki_UpdateOneChoice(Osioki *osioki);
 void Osioki_UpdateOpen(Osioki *osioki);
-void Osioki_UpdateTwoChoices(SelectionScreen *screen);
+void Osioki_UpdateTwoChoices(Osioki *osioki);
 #ifdef __cplusplus
 bool Osioki_IsState(ScreenState *state, ScreenStateFunc method);
 bool Osioki_Open(int a);

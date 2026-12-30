@@ -5,6 +5,8 @@
 
 #include "game/layout.h"
 
+#include "game/poem_light_source.h"
+
 typedef struct PoemTask {
     char pad0[0x10];
     int phase;
@@ -12,7 +14,7 @@ typedef struct PoemTask {
     unsigned char done;
     char pad35[0xF];
     void *vtable;
-    char lightSource[8];
+    PoemLightSource lightSource;
     Layout layout;
     char state[0x10];
     int step;

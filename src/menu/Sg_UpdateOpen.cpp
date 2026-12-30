@@ -14,111 +14,96 @@
 
 extern "C" {
 
-struct SgView {
-    char p[0x50];
-    char layout[0x60], layoutB0[0x60], layout110[0x60], profileLayout[0x60], profileBarLayout[0x60];
-    char seq[0x10];
-    int state;
-    SgParams info;
-    char f25C[4];
-    Layout ind;
-    char asset[0x32E0];
-    GalleryList t;
-    char q[0x44];
-    int openMode, openChara, savedVoice;
-    char profileReady;
-};
-
 extern const ScreenStateFunc Sg_UpdateMain_method;
 extern const ScreenStateFunc Sg_Unload_method;
 }
 
-inline void Tint3(SgView *sg, Layout *layout, LayoutColor c)
+inline void Tint3(Sg *sg, Layout *layout, LayoutColor c)
 {
-    for (int i = 0; i < sg->ind.partCount; i++)
+    for (int i = 0; i < sg->indicator.partCount; i++)
         Layout_OverridePartColor(layout, i, c);
 }
 
-void Sg_UpdateOpen(SgView *menu)
+void Sg_UpdateOpen(Sg *menu)
 {
-    SgParams info = menu->info;
+    SgParams info = menu->params;
     if (!info.started)
         return;
-    switch (menu->state) {
+    switch (menu->state.phase) {
     case 0: {
         GalleryList t = SgList_Get();
         Pos2 p;
-        menu->t = t;
+        menu->list = t;
         SgList_Dtor(&t, 2);
-        Layout_Setup((Layout *)menu->layout, 0x429, 0x429, 0x258, 0, 1);
-        Layout_SetLayer((Layout *)menu->layout, 2);
-        Layout *layout = (Layout *)menu->layoutB0;
+        Layout_Setup((Layout *)&menu->layout, 0x429, 0x429, 0x258, 0, 1);
+        Layout_SetLayer((Layout *)&menu->layout, 2);
+        Layout *layout = (Layout *)&menu->layoutB0;
         Layout_Setup(layout, 0x42A, 0x42A, 0x258, 0, 1);
         Layout_SetLayer(layout, 1);
         Layout_SetFlags(layout, g_LayoutHidden);
-        layout = (Layout *)menu->layout110;
+        layout = (Layout *)&menu->layout110;
         Layout_Setup(layout, 0x42B, 0x42B, 0x258, 0, 1);
         Layout_SetLayer(layout, 1);
         Layout_SetFlags(layout, g_LayoutHidden);
         Sg_SetupListParts((Sg *)menu);
-        SgParams c = menu->info;
-        int v = menu->t.ids[c.entry];
-        SgAsset_Request(menu->asset, c.entry, v);
-        MenuIndicator_Init(&menu->ind);
+        SgParams c = menu->params;
+        int v = menu->list.ids[c.entry];
+        SgAsset_Request(&menu->asset, c.entry, v);
+        MenuIndicator_Init(&menu->indicator);
         LayoutColor k;
         k.word = 0;
-        Tint3(menu, &menu->ind, k);
+        Tint3(menu, &menu->indicator, k);
         p.x = 0.0f;
         p.y = 0.0f;
-        Layout_SetAllPartOffsets(&menu->ind, (const Vec2 *)&p);
-        Layout_SetLayer(&menu->ind, 2);
-        Layout_SetPriority(&menu->ind, 14);
+        Layout_SetAllPartOffsets(&menu->indicator, (const Vec2 *)&p);
+        Layout_SetLayer(&menu->indicator, 2);
+        Layout_SetPriority(&menu->indicator, 14);
         if (menu->openMode == 0) {
-            Layout_PlayMotion((Layout *)menu->layout, 0, 0, 0);
-            Sg_SetPhase((ScreenState *)menu->seq, 1);
+            Layout_PlayMotion((Layout *)&menu->layout, 0, 0, 0);
+            Sg_SetPhase((ScreenState *)&menu->state, 1);
         } else {
             int id = menu->openChara;
             const char *name = Sg_GetCharaPakName((Sg *)menu, id);
             if (name) {
                 Pak_Request(name, 0, -1, 0, 0);
-                Layout_PlayMotion((Layout *)menu->layout, 5, 1, 0);
-                Layout_SkipToEnd((Layout *)menu->layout);
-                SgParams b = menu->info;
+                Layout_PlayMotion((Layout *)&menu->layout, 5, 1, 0);
+                Layout_SkipToEnd((Layout *)&menu->layout);
+                SgParams b = menu->params;
                 b.entry = id;
-                Sg_SetParam(menu->seq, (const SgParams *)&b);
-                Sg_SetPhase((ScreenState *)menu->seq, 2);
+                Sg_SetParam(&menu->state, (const SgParams *)&b);
+                Sg_SetPhase((ScreenState *)&menu->state, 2);
             } else {
-                Sg_SetPhase((ScreenState *)menu->seq, 10);
+                Sg_SetPhase((ScreenState *)&menu->state, 10);
             }
         }
         break;
     }
     case 1:
-        if (Layout_IsMotionStop((Layout *)menu->layout))
-            Sg_SetState((ScreenState *)menu->seq, Sg_UpdateMain_method, 0);
+        if (Layout_IsMotionStop((Layout *)&menu->layout))
+            Sg_SetState((ScreenState *)&menu->state, Sg_UpdateMain_method, 0);
         break;
     case 2:
-        if (Layout_IsMotionStop((Layout *)menu->layout) && Pak_PendingCount() == 0) {
+        if (Layout_IsMotionStop((Layout *)&menu->layout) && Pak_PendingCount() == 0) {
             if (Sg_LoadChara((Sg *)menu, menu->openChara)) {
                 menu->profileReady = 0;
-                Layout_SetFlags((Layout *)menu->profileLayout, g_LayoutHidden);
-                Sg_SetPhase((ScreenState *)menu->seq, 3);
+                Layout_SetFlags((Layout *)&menu->profileLayout, g_LayoutHidden);
+                Sg_SetPhase((ScreenState *)&menu->state, 3);
             } else {
-                Sg_SetPhase((ScreenState *)menu->seq, 10);
+                Sg_SetPhase((ScreenState *)&menu->state, 10);
             }
         }
         break;
     case 3:
-        if (Layout_IsMotionStop((Layout *)menu->profileLayout))
-            Sg_SetPhase((ScreenState *)menu->seq, 4);
+        if (Layout_IsMotionStop((Layout *)&menu->profileLayout))
+            Sg_SetPhase((ScreenState *)&menu->state, 4);
         break;
     case 4:
         menu->profileReady = 1;
-        Layout_ClearFlags((Layout *)menu->profileLayout, g_LayoutHidden);
-        Sg_SetState((ScreenState *)menu->seq, Sg_UpdateMain_method, 0);
+        Layout_ClearFlags((Layout *)&menu->profileLayout, g_LayoutHidden);
+        Sg_SetState((ScreenState *)&menu->state, Sg_UpdateMain_method, 0);
         break;
     case 10:
-        Sg_SetState((ScreenState *)menu->seq, Sg_Unload_method, 0);
+        Sg_SetState((ScreenState *)&menu->state, Sg_Unload_method, 0);
         break;
     case 5:
     case 6:

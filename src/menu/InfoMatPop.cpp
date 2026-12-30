@@ -184,41 +184,20 @@ unsigned int InfoMatPop_GetLastFlag(unsigned int param_1, unsigned int *param_2)
     return 1;
 }
 
-struct B0 {
-    char p[0x44];
-    virtual void v0();
-    virtual void v1();
-};
-
-struct B : B0 {
-    char q[0x50 - 0x48];
-};
-
-struct O {
-    char p[0x50];
-    char layout[0x60];
-    B b[4];
-    char q[0x200 - 0x1F0];
-    int phase;
-    char r[4];
-    char text[0x14];
-    int iconCount;
-};
-
 void InfoMatPop_Draw(void *o)
 {
-    if (((O *)o)->phase != 4) {
+    if (((InfoMatPop *)o)->state.phase != 4) {
         int i;
         unsigned char *ch;
         Pos2 c;
-        Layout_Draw((Layout *)(((O *)o)->layout));
-        for (i = 0; i < ((O *)o)->iconCount; i++)
-            ((O *)o)->b[i].v1();
-        ch = (unsigned char *)Chunk_Find(((O *)o)->text, 0);
+        Layout_Draw((Layout *)(&((InfoMatPop *)o)->layout));
+        for (i = 0; i < ((InfoMatPop *)o)->iconCount; i++)
+            ((InfoMatPop *)o)->icons[i].Draw();
+        ch = (unsigned char *)Chunk_Find(&((InfoMatPop *)o)->text, 0);
         c.x = 0;
         c.y = g_LayoutTextOffsetY;
-        Layout_DrawTextNamed((Layout *)(((O *)o)->layout), s_font_00_2, (const Vec2 *)((float *)&g_LayoutTextScale),
-            (const char *)ch, (const Vec2 *)&c, 0, 3, -1, 0);
+        Layout_DrawTextNamed((Layout *)(&((InfoMatPop *)o)->layout), s_font_00_2,
+            (const Vec2 *)((float *)&g_LayoutTextScale), (const char *)ch, (const Vec2 *)&c, 0, 3, -1, 0);
     }
 }
 
@@ -570,13 +549,12 @@ void InfoMatPopState_Dtor(void *p, int flag)
         Mem_Free(p);
 }
 
-struct O;
-typedef void (O::*Fn)();
+typedef void (InfoMatPop::*Fn)();
 
 void InfoMatPop_CallState(const void *f, void *o)
 {
     if (*((const Fn *)f))
-        (((O *)o)->**((const Fn *)f))();
+        (((InfoMatPop *)o)->**((const Fn *)f))();
 }
 
 void InfoMatPop_SetStateRef(ScreenState *state, const ScreenStateFunc *method, bool force)
