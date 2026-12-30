@@ -51,8 +51,10 @@ Parts of 3 to 6 can be done side by side. PC Settings gets each option when the 
 Things to know:
 
 - The PSP's screen has 480x272 points, which is 30:17 and slightly narrower than 16:9.
-- The game draws every second refresh, 30 pictures per second, and counts time in pictures. More pictures need steps in between for
-  cameras, models and effects; running the game's own loop faster would speed up the game.
+- The game draws every second refresh, 30 pictures per second, and counts time in pictures. **Decided: interpolation, not delta time.**
+  The game's own steps stay at 30 per second, and the port draws pictures between the last two steps. Objects are labelled where the
+  game draws them, so that both steps can be matched; what cannot be matched stays at 30, and camera cuts are never blended. The
+  renderer has to be designed for this from the start.
 - Blur, glow and other effects that read the screen back were made for the small picture and need their own scale.
 - Menus are built from pieces laid edge to edge. Enlarged one by one they show thin lines between them.
 - Wider pictures show parts of a scene that were never meant to be seen, and full-screen 2D pictures do not fill them.
@@ -86,7 +88,15 @@ Features these need, besides the ones under Input and Picture:
 - [ ] Quick save and quick load
 - [ ] Autosave when changing areas, in a place of its own so that it never replaces a save of the player
 - [ ] Vibration
-- [ ] A free camera on the right stick or the mouse, where the game's own camera allows it
+- [ ] A free camera on the right stick or the mouse, where the game's own camera allows it. It has to feel natural:
+  - It is the port's own code and runs on real time for every picture drawn, without the delay of interpolation.
+  - The mouse turns it directly, without smoothing or acceleration. The stick has a curve, slow near the middle and fast at the edge, and
+    speeds up and stops softly.
+  - Same speed at every frame rate. Sensitivity for each direction and inverted directions can be set.
+  - It stays out of walls and the floor, moves in quickly when something is in the way and back out slowly.
+  - The player's hand comes first: the game's camera takes over again only after a moment without input, in a soft movement.
+  - Walking follows the direction of the view and does not turn when the game's camera changes while the stick is held.
+  - Scenes, battles and fixed views keep the camera the game gives them.
 - [ ] Import and export of PSP saves. On the PSP they are encrypted, and no keys may come into the repository.
 
 The original menu is in `src/menu/OptionMenu.cpp` and `src/menu/OptionConfig.cpp`. The language has its hooks in `language.h`.
