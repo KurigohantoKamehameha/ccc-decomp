@@ -130,12 +130,10 @@ int Osioki_IsValidStage(int k)
 
 int Osioki_IsValidMode(int mode)
 {
-    if (mode < 0) {
+    if (mode < 0)
         return 0;
-    }
-    if ((mode < 15) == 0) {
+    if (!(mode < 15))
         return 0;
-    }
     return 1;
 }
 
@@ -392,17 +390,11 @@ extern char s_pack_osioki_pak[1];
 
 void Osioki_ReleasePack(Osioki *osioki)
 {
-    unsigned int path;
-    int entry;
-
     Pak_Release((int)s_pack_osioki_pak);
-    path = (unsigned int)Osioki_MakePakPath(osioki, osioki->charaId, 1);
-    entry = (int)ObjFile_FindEntry((const char *)path);
-    if (entry != 0) {
+    int path = (int)Osioki_MakePakPath(osioki, osioki->charaId, 1);
+    if (ObjFile_FindEntry((const char *)path))
         Pak_Release(path);
-    }
     Osioki_SetState(&osioki->state, Osioki_Finish_method, 0);
-    return;
 }
 
 void Osioki_Finish(int unused0, int unused1, int unused2, int unused3)
@@ -789,12 +781,10 @@ void Osioki_CreateEffect(Osioki *osioki, int kind, int unused)
 
 void Osioki_DeleteEffect(Osioki *osioki)
 {
-    Osioki *self = osioki;
-    if (self->effect == 0) {
+    if (osioki->effect == 0)
         return;
-    }
-    Effect_RequestEnd((Effect *)self->effect);
-    self->effect = 0;
+    Effect_RequestEnd((Effect *)osioki->effect);
+    osioki->effect = 0;
 }
 
 char *Osioki_MakePakPath(Osioki *osioki, int unused, unsigned char alternate)

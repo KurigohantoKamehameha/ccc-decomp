@@ -65,24 +65,17 @@ extern char s_interface_reizyu_rei_00_txb[1];
 
 unsigned int *Reizyu_LoadAssets(Reizyu *reizyu, int kind)
 {
-    void *loaded;
-    int bank;
-    Layout *layout;
-
     Task_Ctor((Task *)reizyu, 0);
-    layout = &reizyu->layout;
+    Layout *layout = &reizyu->layout;
     reizyu->vtable = &Reizyu_vtable;
     Layout_Init(layout);
-    loaded = LayoutRes_Load(s_interface_reizyu_rei_00_dat, 0x417, (int)0x1);
-    if (((loaded == 0x0) || (loaded = ResTable_Add(s_interface_reizyu_rei_00_mob, 0x417), loaded == 0x0)) ||
-        (bank = TexBank_Load(s_interface_reizyu_rei_00_txb, 0x13c, 0), bank == 0)) {
+    if (!LayoutRes_Load(s_interface_reizyu_rei_00_dat, 0x417, (int)1) ||
+        !ResTable_Add(s_interface_reizyu_rei_00_mob, 0x417) || !TexBank_Load(s_interface_reizyu_rei_00_txb, 0x13c, 0))
         return (unsigned int *)reizyu;
-    }
-    Layout_Setup(layout, 0x417, 0x417, 0x13c, '\x01', '\x01');
-    if (kind < 0) {
+    Layout_Setup(layout, 0x417, 0x417, 0x13c, 1, 1);
+    if (kind < 0)
         kind = 0;
-    }
-    Layout_PlayMotion(layout, kind, '\x01', '\0');
+    Layout_PlayMotion(layout, kind, 1, 0);
     Task_AddChild(g_RootTask, (Task *)reizyu);
     Task_SetPriority((Task *)reizyu, 7);
     return (unsigned int *)reizyu;

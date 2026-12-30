@@ -243,17 +243,12 @@ void Title_Dtor(Title *title, int f)
 
 void Title_CreateMobs(Title *title)
 {
-    unsigned int layout;
-    int mob;
-
-    layout = (unsigned int)LayoutRes_Get(0x43, 1);
-    mob = (int)Mob_CreateOrFail(1, (Script *)layout, 0xffffffff, 0, 0);
-    title->mob = (Mob *)mob;
-    **(unsigned int **)(mob + 0x1c) = 0x1b;
-    layout = (unsigned int)LayoutRes_Get(0x42, 1);
-    mob = (int)Mob_CreateOrFail(1, (Script *)layout, 0xffffffff, 0, 0);
-    title->menuMob = (Mob *)mob;
-    **(unsigned int **)(mob + 0x1c) = 0x1b;
+    Mob *mob = Mob_CreateOrFail(1, LayoutRes_Get(0x43, 1), -1, 0, 0);
+    title->mob = mob;
+    mob->packs[0] = 0x1B;
+    mob = Mob_CreateOrFail(1, LayoutRes_Get(0x42, 1), -1, 0, 0);
+    title->menuMob = mob;
+    mob->packs[0] = 0x1B;
     Task_AddChild(g_RootTask, (Task *)title);
     Task_SetPriority((Task *)title, 2);
 }

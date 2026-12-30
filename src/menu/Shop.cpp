@@ -3047,13 +3047,10 @@ int Shop_CanBuyEquip(EquipParam *item, int count, int *remaining)
 int Shop_IsSoldOut(int category, int id)
 {
     int soldOutFlag = Shop_GetSoldOutFlag(category, id);
-    if (soldOutFlag < 0) {
+    if (soldOutFlag < 0)
         return 0;
-    }
-    int soldOut = Flag_Get(soldOutFlag);
-    if (soldOut == 0) {
+    if (!Flag_Get(soldOutFlag))
         return 0;
-    }
     return 1;
 }
 
@@ -3086,10 +3083,8 @@ void Shop_SetSoldOut(int category, int id)
 
 int Shop_IsStockFull(int category, int id)
 {
-    int freeSpace = Inventory_GetFreeSpace(category, id);
-    if (freeSpace > 0) {
+    if (Inventory_GetFreeSpace(category, id) > 0)
         return 0;
-    }
     return 1;
 }
 

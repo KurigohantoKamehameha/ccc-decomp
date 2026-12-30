@@ -24,23 +24,24 @@
 #include "game/libc_funcs.h"
 #include "game/vfpu_funcs.h"
 
-void BattleUnit_QueueHit(BattleUnit *owner, int id, int a0, int b0, int c0, int a1, int b1, int c1, int extra)
+void BattleUnit_QueueHit(BattleUnit *owner, int frame, int sound, int bone, int effect, int critSound, int critBone,
+    int critEffect, int extra)
 {
     PendingEntry item;
     item.owner = owner;
-    item.id = id;
-    item.first[0] = a0;
-    item.second[0] = b0;
-    item.third[0] = c0;
-    item.first[1] = a1;
-    item.second[1] = b1;
-    item.third[1] = c1;
+    item.frame = frame;
+    item.sounds[0] = sound;
+    item.bones[0] = bone;
+    item.effects[0] = effect;
+    item.sounds[1] = critSound;
+    item.bones[1] = critBone;
+    item.effects[1] = critEffect;
     item.extra = extra;
     owner->pendingEntries.push_back(item);
 }
 
 void BattleUnit_QueueSkillHit(
-    BattleUnit *unit, int kind, int sound, int b, int effect, int action, int addsEffect, unsigned char applies)
+    BattleUnit *unit, int frame, int sound, int bone, int effect, int action, int addsEffect, unsigned char applies)
 {
     UnitMessage m;
     UnitMessageVec z;
@@ -49,15 +50,15 @@ void BattleUnit_QueueSkillHit(
     z.z = 0;
     m.position = z;
     m.mode = 0;
-    m.frame = kind;
+    m.frame = frame;
     m.source = (int)unit;
     m.sound = sound;
-    m.bone = b;
+    m.bone = bone;
     m.effect = effect;
     m.addsEffect = addsEffect;
     m.action = action;
     m.applies = applies;
-    if (kind <= 0) {
+    if (frame <= 0) {
         *(UnitMessage *)&unit->skillHitFrame = m;
         Battle *battle = Battle_Get();
         if (battle)
@@ -73,43 +74,43 @@ void BattleUnit_QueueSkillHit(
             if (!Battle_IsSkillClashFor(unit->side, 0)) {
                 i = unit->foe->side;
                 int *helpKinds = battle->helpKinds;
-                if (kind < helpKinds[i])
-                    battle->helpKinds[i] = kind;
+                if (frame < helpKinds[i])
+                    battle->helpKinds[i] = frame;
             }
         } else if (effect == 11 || effect == 12) {
             if (!Battle_IsSkillClashFor(unit->side, 1)) {
                 i = unit->foe->side;
                 int *helpKinds = battle->helpKinds;
-                if (kind - 0x89 < helpKinds[i])
-                    battle->helpKinds[i] = kind - 0x89;
+                if (frame - 0x89 < helpKinds[i])
+                    battle->helpKinds[i] = frame - 0x89;
             }
         }
     }
 }
 
-void BattleUnit_QueueShot(BattleUnit *unit, int a, int b, int c, int d, int e)
+void BattleUnit_QueueShot(BattleUnit *unit, int frame, int id, int priority, int cond, int playsCamAnim)
 {
-    if (a < 0 || c < 0)
+    if (frame < 0 || priority < 0)
         return;
-    UnitCameraEvent it;
-    it.frame = a;
-    it.a = b;
-    it.b = c;
-    it.c = d;
-    it.cond = e;
-    unit->cameraEvents.push_back(it);
+    UnitShotEvent it;
+    it.frame = frame;
+    it.id = id;
+    it.priority = priority;
+    it.cond = cond;
+    it.playsCamAnim = playsCamAnim;
+    unit->shotEvents.push_back(it);
 }
 
 int BattleUnit_RunShotEvents(BattleUnit *unit)
 {
-    if (unit && unit->cameraEvents.size()) {
-        List<UnitCameraEvent>::iterator it;
-        it = unit->cameraEvents.begin();
-        while (it != unit->cameraEvents.end()) {
+    if (unit && unit->shotEvents.size()) {
+        List<UnitShotEvent>::iterator it;
+        it = unit->shotEvents.begin();
+        while (it != unit->shotEvents.end()) {
             if ((*it).frame == unit->frame) {
-                UnitCameraEvent e = *it;
-                BattleUnit_StartShot(unit, e.a, e.b, e.c, e.cond);
-                it = unit->cameraEvents.erase(it);
+                UnitShotEvent e = *it;
+                BattleUnit_StartShot(unit, e.id, e.priority, e.cond, e.playsCamAnim);
+                it = unit->shotEvents.erase(it);
             } else
                 ++it;
         }
@@ -189,32 +190,33 @@ int BattleUnit_StartShot(BattleUnit *unit, int id, int priority, int cond, int p
     return happens;
 }
 
-void BattleUnit_QueueShake(BattleUnit *owner, int index, int value, int extra, float first, float second, int flags)
+void BattleUnit_QueueShake(
+    BattleUnit *owner, int frame, int mode, int duration, float strengthX, float strengthY, int cond)
 {
-    if (index < 0) {
+    if (frame < 0) {
         return;
     }
 
-    UnitEvent11DC item;
-    item.frame = index;
-    item.a = value;
-    item.b = extra;
-    item.x = first;
-    item.y = second;
-    item.cond = flags;
-    owner->events11DC.push_back(item);
+    UnitShakeEvent item;
+    item.frame = frame;
+    item.mode = mode;
+    item.duration = duration;
+    item.strengthX = strengthX;
+    item.strengthY = strengthY;
+    item.cond = cond;
+    owner->shakeEvents.push_back(item);
 }
 
 int BattleUnit_RunShakeEvents(BattleUnit *unit)
 {
-    if (unit->events11DC.size()) {
-        List<UnitEvent11DC>::iterator it;
-        it = unit->events11DC.begin();
-        while (it != unit->events11DC.end()) {
+    if (unit->shakeEvents.size()) {
+        List<UnitShakeEvent>::iterator it;
+        it = unit->shakeEvents.begin();
+        while (it != unit->shakeEvents.end()) {
             if ((*it).frame == unit->frame) {
-                UnitEvent11DC e = *it;
-                BattleUnit_StartShake(unit, e.a, e.b, e.x, e.y, e.cond);
-                it = unit->events11DC.erase(it);
+                UnitShakeEvent e = *it;
+                BattleUnit_StartShake(unit, e.mode, e.duration, e.strengthX, e.strengthY, e.cond);
+                it = unit->shakeEvents.erase(it);
             } else
                 ++it;
         }
@@ -235,36 +237,36 @@ int BattleUnit_StartShake(BattleUnit *unit, int mode, int duration, float streng
     return happens;
 }
 
-void BattleUnit_QueueShow(BattleUnit *owner, int index, unsigned char enabled, int kind, int extra)
+void BattleUnit_QueueShow(BattleUnit *owner, int frame, unsigned char shows, int group, int cond)
 {
-    if (index < 0) {
+    if (frame < 0) {
         return;
     }
-    if (kind < 0) {
+    if (group < 0) {
         return;
     }
-    if (kind >= 6) {
+    if (group >= 6) {
         return;
     }
 
-    UnitEvent11E0 item;
-    item.frame = index;
-    item.a = enabled;
-    item.b = kind;
-    item.cond = extra;
-    owner->events11E0.push_back(item);
+    UnitShowEvent item;
+    item.frame = frame;
+    item.shows = shows;
+    item.group = group;
+    item.cond = cond;
+    owner->showEvents.push_back(item);
 }
 
 int BattleUnit_RunShowEvents(BattleUnit *unit)
 {
-    if (unit->events11E0.size()) {
-        List<UnitEvent11E0>::iterator it;
-        it = unit->events11E0.begin();
-        while (it != unit->events11E0.end()) {
+    if (unit->showEvents.size()) {
+        List<UnitShowEvent>::iterator it;
+        it = unit->showEvents.begin();
+        while (it != unit->showEvents.end()) {
             if ((*it).frame == unit->frame) {
-                UnitEvent11E0 e = *it;
-                BattleUnit_Show(unit, e.a, e.b, e.cond);
-                it = unit->events11E0.erase(it);
+                UnitShowEvent e = *it;
+                BattleUnit_Show(unit, e.shows, e.group, e.cond);
+                it = unit->showEvents.erase(it);
             } else
                 ++it;
         }
@@ -272,12 +274,12 @@ int BattleUnit_RunShowEvents(BattleUnit *unit)
     return 0;
 }
 
-int BattleUnit_Show(BattleUnit *state, unsigned char value, int group, int kind)
+int BattleUnit_Show(BattleUnit *unit, unsigned char shows, int group, int cond)
 {
-    int ready = BattleUnit_CheckCond(state, kind);
-    if (ready) {
+    int happens = BattleUnit_CheckCond(unit, cond);
+    if (happens) {
         if (group == 0) {
-            state->visible = value;
+            unit->visible = shows;
         } else {
             BattleUnit *entries[4];
             int i = 0;
@@ -285,16 +287,16 @@ int BattleUnit_Show(BattleUnit *state, unsigned char value, int group, int kind)
                 entries[i] = 0;
                 ++i;
             } while (i < 4);
-            BattleUnit_GetTargets(state, group, entries);
+            BattleUnit_GetTargets(unit, group, entries);
             int j = 0;
             BattleUnit **cursor = entries;
             do {
                 BattleUnit *entry = *cursor;
                 if (entry) {
-                    if (entry == state) {
-                        state->visible = value;
+                    if (entry == unit) {
+                        unit->visible = shows;
                     } else {
-                        BattleUnit_Show(entry, value, 0, 0);
+                        BattleUnit_Show(entry, shows, 0, 0);
                     }
                 }
                 ++j;
@@ -302,32 +304,32 @@ int BattleUnit_Show(BattleUnit *state, unsigned char value, int group, int kind)
             } while (j < 4);
         }
     }
-    return ready;
+    return happens;
 }
 
-void BattleUnit_QueueFreeze(BattleUnit *owner, int index, int count, int extra)
+void BattleUnit_QueueFreeze(BattleUnit *owner, int frame, int freezeFrames, int cond)
 {
-    if (index < 0 || count <= 0) {
+    if (frame < 0 || freezeFrames <= 0) {
         return;
     }
 
-    UnitEvent11E8 item;
-    item.frame = index;
-    item.b = count;
-    item.cond = extra;
-    owner->events11E8.push_back(item);
+    UnitFreezeEvent item;
+    item.frame = frame;
+    item.freezeFrames = freezeFrames;
+    item.cond = cond;
+    owner->freezeEvents.push_back(item);
 }
 
 int BattleUnit_RunFreezeEvents(BattleUnit *unit)
 {
-    if (unit->events11E8.size()) {
-        List<UnitEvent11E8>::iterator it;
-        it = unit->events11E8.begin();
-        while (it != unit->events11E8.end()) {
+    if (unit->freezeEvents.size()) {
+        List<UnitFreezeEvent>::iterator it;
+        it = unit->freezeEvents.begin();
+        while (it != unit->freezeEvents.end()) {
             if ((*it).frame == unit->frame) {
-                UnitEvent11E8 e = *it;
-                BattleUnit_StartFreeze(unit, e.b, e.cond);
-                it = unit->events11E8.erase(it);
+                UnitFreezeEvent e = *it;
+                BattleUnit_StartFreeze(unit, e.freezeFrames, e.cond);
+                it = unit->freezeEvents.erase(it);
             } else
                 ++it;
         }
@@ -335,7 +337,7 @@ int BattleUnit_RunFreezeEvents(BattleUnit *unit)
     return 0;
 }
 
-int BattleUnit_StartFreeze(BattleUnit *unit, int freezeFrames, int p2)
+int BattleUnit_StartFreeze(BattleUnit *unit, int freezeFrames, int cond)
 {
     if (freezeFrames <= 0) {
         return 0;
@@ -344,39 +346,39 @@ int BattleUnit_StartFreeze(BattleUnit *unit, int freezeFrames, int p2)
     if (battle == 0) {
         return 0;
     }
-    int r1 = BattleUnit_CheckCond(unit, p2);
-    if (r1 != 0) {
+    int happens = BattleUnit_CheckCond(unit, cond);
+    if (happens != 0) {
         battle->freezeFrames = freezeFrames;
         battle->timeFlags = (battle->timeFlags | BATTLE_TIME_FROZEN);
-        return r1;
+        return happens;
     }
-    return r1;
+    return happens;
 }
 
-void BattleUnit_QueueSlow(BattleUnit *owner, int index, int count, int value, int extra)
+void BattleUnit_QueueSlow(BattleUnit *owner, int frame, int slowFrames, int slowRate, int cond)
 {
-    if (index < 0 || count <= 0) {
+    if (frame < 0 || slowFrames <= 0) {
         return;
     }
 
-    UnitEvent11EC item;
-    item.frame = index;
-    item.a = count;
-    item.b = value;
-    item.cond = extra;
-    owner->events11EC.push_back(item);
+    UnitSlowEvent item;
+    item.frame = frame;
+    item.slowFrames = slowFrames;
+    item.slowRate = slowRate;
+    item.cond = cond;
+    owner->slowEvents.push_back(item);
 }
 
 int BattleUnit_RunSlowEvents(BattleUnit *unit)
 {
-    if (unit->events11EC.size()) {
-        List<UnitEvent11EC>::iterator it;
-        it = unit->events11EC.begin();
-        while (it != unit->events11EC.end()) {
+    if (unit->slowEvents.size()) {
+        List<UnitSlowEvent>::iterator it;
+        it = unit->slowEvents.begin();
+        while (it != unit->slowEvents.end()) {
             if ((*it).frame == unit->frame) {
-                UnitEvent11EC e = *it;
-                BattleUnit_StartSlow(unit, e.a, e.b, e.cond);
-                it = unit->events11EC.erase(it);
+                UnitSlowEvent e = *it;
+                BattleUnit_StartSlow(unit, e.slowFrames, e.slowRate, e.cond);
+                it = unit->slowEvents.erase(it);
             } else {
                 ++it;
             }
@@ -385,58 +387,57 @@ int BattleUnit_RunSlowEvents(BattleUnit *unit)
     return 0;
 }
 
-int BattleUnit_StartSlow(BattleUnit *unit, int slowFrames, int slowRate, int p3)
+int BattleUnit_StartSlow(BattleUnit *unit, int slowFrames, int slowRate, int cond)
 {
     if (slowFrames <= 0) {
         return 0;
     }
-    int r0 = BattleUnit_CheckCond(unit, p3);
-    if (r0 != 0) {
+    int happens = BattleUnit_CheckCond(unit, cond);
+    if (happens != 0) {
         Battle *battle = Battle_Get();
         if (battle == 0) {
-            return r0;
+            return happens;
         }
         battle->slowFrames = slowFrames;
         battle->timeFlags = (battle->timeFlags | BATTLE_TIME_SLOW);
         battle->slowRate = slowRate;
-        return r0;
+        return happens;
     }
-    return r0;
+    return happens;
 }
 
-void BattleUnit_QueueEffect(
-    BattleUnit *owner, int index, int value, int target, int extra, int flags, int mode, int state)
+void BattleUnit_QueueEffect(BattleUnit *owner, int frame, int id, int target, int cond, int flags, int mode, int slot)
 {
-    if ((index | target) < 0) {
+    if ((frame | target) < 0) {
         return;
     }
 
     UnitEffectEvent item;
-    item.frame = index;
-    item.id = value;
+    item.frame = frame;
+    item.id = id;
     item.target = target;
-    item.cond = extra;
+    item.cond = cond;
     item.flags = flags;
     item.mode = mode;
-    item.slot = state;
+    item.slot = slot;
     item.kind = 0;
     owner->effectEvents.push_back(item);
-    if (index == owner->frame) {
+    if (frame == owner->frame) {
         BattleUnit_RunEffectEvents(owner);
     }
 }
 
-void BattleUnit_QueueEffectAt(BattleUnit *owner, int index, int value, int extra, int flags, float x, float y, float z)
+void BattleUnit_QueueEffectAt(BattleUnit *owner, int frame, int id, int cond, int flags, float x, float y, float z)
 {
-    if (index < 0) {
+    if (frame < 0) {
         return;
     }
 
     UnitEffectEvent item;
-    item.frame = index;
-    item.id = value;
+    item.frame = frame;
+    item.id = id;
     item.target = -1;
-    item.cond = extra;
+    item.cond = cond;
     item.flags = flags;
     item.mode = -1;
     item.slot = 0;
@@ -445,25 +446,25 @@ void BattleUnit_QueueEffectAt(BattleUnit *owner, int index, int value, int extra
     item.z = z;
     item.kind = 0;
     owner->effectEvents.push_back(item);
-    if (index == owner->frame) {
+    if (frame == owner->frame) {
         BattleUnit_RunEffectEvents(owner);
     }
 }
 
-void BattleUnit_QueueEffectDelete(BattleUnit *owner, int index, int value, int state, int extra)
+void BattleUnit_QueueEffectDelete(BattleUnit *owner, int frame, int id, int slot, int cond)
 {
-    if (index < 0) {
+    if (frame < 0) {
         return;
     }
 
     UnitEffectEvent item;
-    item.frame = index;
-    item.id = value;
-    item.cond = extra;
-    item.slot = state;
+    item.frame = frame;
+    item.id = id;
+    item.cond = cond;
+    item.slot = slot;
     item.kind = 1;
     owner->effectEvents.push_back(item);
-    if (index == owner->frame) {
+    if (frame == owner->frame) {
         BattleUnit_RunEffectEvents(owner);
     }
 }
@@ -478,30 +479,30 @@ int BattleUnit_DeleteEffectIf(BattleUnit *unit, int id, int cond)
     return result;
 }
 
-void BattleUnit_QueueRoll(BattleUnit *owner, int index, float amount, unsigned int value, int extra)
+void BattleUnit_QueueRoll(BattleUnit *owner, int frame, float roll, unsigned int frames, int cond)
 {
-    if ((int)(value | index) < 0) {
+    if ((int)(frames | frame) < 0) {
         return;
     }
 
-    UnitEvent11F4 item;
-    item.frame = index;
-    item.f = amount;
-    item.b = value;
-    item.cond = extra;
-    owner->events11F4.push_back(item);
+    UnitRollEvent item;
+    item.frame = frame;
+    item.roll = roll;
+    item.frames = frames;
+    item.cond = cond;
+    owner->rollEvents.push_back(item);
 }
 
 int BattleUnit_RunRollEvents(BattleUnit *unit)
 {
-    if (unit->events11F4.size()) {
-        List<UnitEvent11F4>::iterator it;
-        it = unit->events11F4.begin();
-        while (it != unit->events11F4.end()) {
+    if (unit->rollEvents.size()) {
+        List<UnitRollEvent>::iterator it;
+        it = unit->rollEvents.begin();
+        while (it != unit->rollEvents.end()) {
             if ((*it).frame == unit->frame) {
-                UnitEvent11F4 e = *it;
-                BattleUnit_StartRoll(unit, e.f, e.b, e.cond);
-                it = unit->events11F4.erase(it);
+                UnitRollEvent e = *it;
+                BattleUnit_StartRoll(unit, e.roll, e.frames, e.cond);
+                it = unit->rollEvents.erase(it);
             } else
                 ++it;
         }
@@ -523,30 +524,30 @@ int BattleUnit_StartRoll(BattleUnit *unit, float roll, int frames, int cond)
     return applies;
 }
 
-void BattleUnit_QueueFov(BattleUnit *owner, int index, float amount, unsigned int value, int extra)
+void BattleUnit_QueueFov(BattleUnit *owner, int frame, float fov, unsigned int frames, int cond)
 {
-    if ((int)(value | index) < 0) {
+    if ((int)(frames | frame) < 0) {
         return;
     }
 
-    UnitEvent11F8 item;
-    item.frame = index;
-    item.f = amount;
-    item.b = value;
-    item.cond = extra;
-    owner->events11F8.push_back(item);
+    UnitFovEvent item;
+    item.frame = frame;
+    item.fov = fov;
+    item.frames = frames;
+    item.cond = cond;
+    owner->fovEvents.push_back(item);
 }
 
 int BattleUnit_RunFovEvents(BattleUnit *unit)
 {
-    if (unit->events11F8.size()) {
-        List<UnitEvent11F8>::iterator it;
-        it = unit->events11F8.begin();
-        while (it != unit->events11F8.end()) {
+    if (unit->fovEvents.size()) {
+        List<UnitFovEvent>::iterator it;
+        it = unit->fovEvents.begin();
+        while (it != unit->fovEvents.end()) {
             if ((*it).frame == unit->frame) {
-                UnitEvent11F8 e = *it;
-                BattleUnit_StartFov(unit, e.f, e.b, e.cond);
-                it = unit->events11F8.erase(it);
+                UnitFovEvent e = *it;
+                BattleUnit_StartFov(unit, e.fov, e.frames, e.cond);
+                it = unit->fovEvents.erase(it);
             } else
                 ++it;
         }
@@ -568,27 +569,27 @@ int BattleUnit_StartFov(BattleUnit *unit, float fov, int frames, int cond)
     return result;
 }
 
-void BattleUnit_QueueNear(BattleUnit *unit, int frame, float f, int cond)
+void BattleUnit_QueueNear(BattleUnit *unit, int frame, float distance, int cond)
 {
-    if (frame < 0 || f < 0.0f)
+    if (frame < 0 || distance < 0.0f)
         return;
-    UnitEvent11FC it;
+    UnitNearEvent it;
     it.frame = frame;
-    it.f = f;
+    it.distance = distance;
     it.cond = cond;
-    unit->events11FC.push_back(it);
+    unit->nearEvents.push_back(it);
 }
 
 int BattleUnit_RunNearEvents(BattleUnit *unit)
 {
-    if (unit->events11FC.size()) {
-        List<UnitEvent11FC>::iterator it;
-        it = unit->events11FC.begin();
-        while (it != unit->events11FC.end()) {
+    if (unit->nearEvents.size()) {
+        List<UnitNearEvent>::iterator it;
+        it = unit->nearEvents.begin();
+        while (it != unit->nearEvents.end()) {
             if ((*it).frame == unit->frame) {
-                UnitEvent11FC e = *it;
-                BattleUnit_SetNear(unit, e.cond, e.f);
-                it = unit->events11FC.erase(it);
+                UnitNearEvent e = *it;
+                BattleUnit_SetNear(unit, e.cond, e.distance);
+                it = unit->nearEvents.erase(it);
             } else
                 ++it;
         }
@@ -605,27 +606,27 @@ int BattleUnit_SetNear(BattleUnit *unit, int cond, float value)
     return ret;
 }
 
-void BattleUnit_QueueFar(BattleUnit *unit, int frame, float f, int cond)
+void BattleUnit_QueueFar(BattleUnit *unit, int frame, float distance, int cond)
 {
-    if (frame < 0 || f < 0.0f)
+    if (frame < 0 || distance < 0.0f)
         return;
-    UnitEvent1200 it;
+    UnitFarEvent it;
     it.frame = frame;
-    it.f = f;
+    it.distance = distance;
     it.cond = cond;
-    unit->events1200.push_back(it);
+    unit->farEvents.push_back(it);
 }
 
 int BattleUnit_RunFarEvents(BattleUnit *unit)
 {
-    if (unit->events1200.size()) {
-        List<UnitEvent1200>::iterator it;
-        it = unit->events1200.begin();
-        while (it != unit->events1200.end()) {
+    if (unit->farEvents.size()) {
+        List<UnitFarEvent>::iterator it;
+        it = unit->farEvents.begin();
+        while (it != unit->farEvents.end()) {
             if ((*it).frame == unit->frame) {
-                UnitEvent1200 e = *it;
-                BattleUnit_SetFar(unit, e.cond, e.f);
-                it = unit->events1200.erase(it);
+                UnitFarEvent e = *it;
+                BattleUnit_SetFar(unit, e.cond, e.distance);
+                it = unit->farEvents.erase(it);
             } else
                 ++it;
         }
@@ -642,15 +643,15 @@ int BattleUnit_SetFar(BattleUnit *unit, int cond, float value)
     return ret;
 }
 
-void BattleUnit_QueueHands(BattleUnit *unit, int a, int b, int c, int d)
+void BattleUnit_QueueHands(BattleUnit *unit, int frame, int hand, int pose, int cond)
 {
-    if (a < 0 || b < 0 || c < 0)
+    if (frame < 0 || hand < 0 || pose < 0)
         return;
     UnitHandEvent it;
-    it.frame = a;
-    it.a = b;
-    it.b = c;
-    it.cond = d;
+    it.frame = frame;
+    it.hand = hand;
+    it.pose = pose;
+    it.cond = cond;
     unit->handEvents.push_back(it);
 }
 
@@ -662,7 +663,7 @@ int BattleUnit_RunHandEvents(BattleUnit *unit)
         while (it != unit->handEvents.end()) {
             if ((*it).frame == unit->frame) {
                 UnitHandEvent e = *it;
-                BattleUnit_SetHands(unit, e.a, e.b, e.cond);
+                BattleUnit_SetHands(unit, e.hand, e.pose, e.cond);
                 it = unit->handEvents.erase(it);
             } else
                 ++it;
@@ -679,15 +680,15 @@ int BattleUnit_SetHands(BattleUnit *unit, int hand, int pose, int cond)
     return 0;
 }
 
-void BattleUnit_QueueWeapon(BattleUnit *unit, int a, int b, int c, int d)
+void BattleUnit_QueueWeapon(BattleUnit *unit, int frame, int weapon, int shows, int cond)
 {
-    if (a < 0 || b < 0 || c < 0)
+    if (frame < 0 || weapon < 0 || shows < 0)
         return;
     UnitWeaponEvent it;
-    it.frame = a;
-    it.a = b;
-    it.b = c;
-    it.cond = d;
+    it.frame = frame;
+    it.weapon = weapon;
+    it.shows = shows;
+    it.cond = cond;
     unit->weaponEvents.push_back(it);
 }
 
@@ -699,7 +700,7 @@ int BattleUnit_RunWeaponEvents(BattleUnit *unit)
         while (it != unit->weaponEvents.end()) {
             if ((*it).frame == unit->frame) {
                 UnitWeaponEvent e = *it;
-                BattleUnit_ShowWeapon(unit, e.a, e.b, e.cond);
+                BattleUnit_ShowWeapon(unit, e.weapon, e.shows, e.cond);
                 it = unit->weaponEvents.erase(it);
             } else
                 ++it;
@@ -715,27 +716,27 @@ int BattleUnit_ShowWeapon(BattleUnit *unit, int weapon, int show, int cond)
     return 0;
 }
 
-void BattleUnit_QueueFace(BattleUnit *unit, int a, int b, int c)
+void BattleUnit_QueueFace(BattleUnit *unit, int frame, int kind, int cond)
 {
-    if (a < 0 || b < 0)
+    if (frame < 0 || kind < 0)
         return;
-    UnitEvent120C it;
-    it.frame = a;
-    it.b = b;
-    it.cond = c;
-    unit->events120C.push_back(it);
+    UnitFaceEvent it;
+    it.frame = frame;
+    it.face = kind;
+    it.cond = cond;
+    unit->faceEvents.push_back(it);
 }
 
 int BattleUnit_RunFaceEvents(BattleUnit *unit)
 {
-    if (unit->events120C.size()) {
-        List<UnitEvent120C>::iterator it;
-        it = unit->events120C.begin();
-        while (it != unit->events120C.end()) {
+    if (unit->faceEvents.size()) {
+        List<UnitFaceEvent>::iterator it;
+        it = unit->faceEvents.begin();
+        while (it != unit->faceEvents.end()) {
             if ((*it).frame == unit->frame) {
-                UnitEvent120C e = *it;
-                BattleUnit_SelectFace(unit, e.b, e.cond);
-                it = unit->events120C.erase(it);
+                UnitFaceEvent e = *it;
+                BattleUnit_SelectFace(unit, e.face, e.cond);
+                it = unit->faceEvents.erase(it);
             } else
                 ++it;
         }
@@ -759,27 +760,27 @@ int BattleUnit_SelectFace(BattleUnit *unit, int face, int cond)
     return 0;
 }
 
-void BattleUnit_QueueBlink(BattleUnit *unit, int a, int b, int c)
+void BattleUnit_QueueBlink(BattleUnit *unit, int frame, int mode, int cond)
 {
-    if (a < 0 || b < 0)
+    if (frame < 0 || mode < 0)
         return;
-    UnitEvent1210 it;
-    it.frame = a;
-    it.b = b;
-    it.cond = c;
-    unit->events1210.push_back(it);
+    UnitBlinkEvent it;
+    it.frame = frame;
+    it.mode = mode;
+    it.cond = cond;
+    unit->blinkEvents.push_back(it);
 }
 
 int BattleUnit_RunBlinkEvents(BattleUnit *unit)
 {
-    if (unit->events1210.size()) {
-        List<UnitEvent1210>::iterator it;
-        it = unit->events1210.begin();
-        while (it != unit->events1210.end()) {
+    if (unit->blinkEvents.size()) {
+        List<UnitBlinkEvent>::iterator it;
+        it = unit->blinkEvents.begin();
+        while (it != unit->blinkEvents.end()) {
             if ((*it).frame == unit->frame) {
-                UnitEvent1210 e = *it;
-                BattleUnit_SetBlinkMode(unit, e.b, e.cond);
-                it = unit->events1210.erase(it);
+                UnitBlinkEvent e = *it;
+                BattleUnit_SetBlinkMode(unit, e.mode, e.cond);
+                it = unit->blinkEvents.erase(it);
             } else
                 ++it;
         }
@@ -787,42 +788,42 @@ int BattleUnit_RunBlinkEvents(BattleUnit *unit)
     return 0;
 }
 
-int BattleUnit_SetBlinkMode(BattleUnit *unit, int hiMode, int p2)
+int BattleUnit_SetBlinkMode(BattleUnit *unit, int mode, int cond)
 {
-    if (hiMode < 0) {
+    if (mode < 0) {
         return 0;
     }
-    int result = BattleUnit_CheckCond(unit, p2);
-    if (result == 0) {
+    int happens = BattleUnit_CheckCond(unit, cond);
+    if (happens == 0) {
         return 0;
     }
-    Actor_SetBlinkMode(unit->actor, hiMode);
+    Actor_SetBlinkMode(unit->actor, mode);
     return 0;
 }
 
-void BattleUnit_QueueDamageNumber(BattleUnit *unit, int a, int b, int c, int d, int e)
+void BattleUnit_QueueDamageNumber(BattleUnit *unit, int frame, int kind, int x, int y, int cond)
 {
-    if (a < 0 || b < 0)
+    if (frame < 0 || kind < 0)
         return;
-    UnitEvent1214 it;
-    it.frame = a;
-    it.a = b;
-    it.b = c;
-    it.c = d;
-    it.cond = e;
-    unit->events1214.push_back(it);
+    UnitDamageNumberEvent it;
+    it.frame = frame;
+    it.kind = kind;
+    it.x = x;
+    it.y = y;
+    it.cond = cond;
+    unit->damageNumberEvents.push_back(it);
 }
 
 int BattleUnit_RunDamageNumberEvents(BattleUnit *unit)
 {
-    if (unit->events1214.size()) {
-        List<UnitEvent1214>::iterator it;
-        it = unit->events1214.begin();
-        while (it != unit->events1214.end()) {
+    if (unit->damageNumberEvents.size()) {
+        List<UnitDamageNumberEvent>::iterator it;
+        it = unit->damageNumberEvents.begin();
+        while (it != unit->damageNumberEvents.end()) {
             if ((*it).frame == unit->frame) {
-                UnitEvent1214 e = *it;
-                BattleUnit_ShowDamageNumber(unit, e.a, e.b, e.c, e.cond);
-                it = unit->events1214.erase(it);
+                UnitDamageNumberEvent e = *it;
+                BattleUnit_ShowDamageNumber(unit, e.kind, e.x, e.y, e.cond);
+                it = unit->damageNumberEvents.erase(it);
             } else
                 ++it;
         }
@@ -835,7 +836,7 @@ inline bool Busy(int *f)
     return (*f & 8) || (*f & 0x10);
 }
 
-int BattleUnit_ShowDamageNumber(BattleUnit *unit, int kind, int b, int c, int cond)
+int BattleUnit_ShowDamageNumber(BattleUnit *unit, int kind, int x, int y, int cond)
 {
     if (kind >= 0 && BattleUnit_CheckCond(unit, cond)) {
         if (!((unit->kind == 0x17 || unit->kind == 0x19 || unit->kind == 0x16) && unit->state == 0x1F) &&
@@ -848,7 +849,7 @@ int BattleUnit_ShowDamageNumber(BattleUnit *unit, int kind, int b, int c, int co
             !(unit->kind == CHARA_BB && unit->state == 0x1F)) {
             Battle *battle = Battle_Get();
             if (battle)
-                BattleHud_ShowDamage(battle->hud, unit->side, unit->damageTotal, kind, b, c, unit->hitFlags);
+                BattleHud_ShowDamage(battle->hud, unit->side, unit->damageTotal, kind, x, y, unit->hitFlags);
         }
         Battle *battle = Battle_Get();
         if (battle && !Busy(battle->unitFlags))
@@ -857,27 +858,27 @@ int BattleUnit_ShowDamageNumber(BattleUnit *unit, int kind, int b, int c, int co
     return 0;
 }
 
-void BattleUnit_QueueField(BattleUnit *unit, int frame, int b, int cond)
+void BattleUnit_QueueField(BattleUnit *unit, int frame, int slot, int cond)
 {
     if (frame < 0)
         return;
-    UnitEvent1218 it;
+    UnitFieldEvent it;
     it.frame = frame;
-    it.b = b;
+    it.slot = slot;
     it.cond = cond;
-    unit->events1218.push_back(it);
+    unit->fieldEvents.push_back(it);
 }
 
 int BattleUnit_RunFieldEvents(BattleUnit *unit)
 {
-    if (unit->events1218.size()) {
-        List<UnitEvent1218>::iterator it;
-        it = unit->events1218.begin();
-        while (it != unit->events1218.end()) {
+    if (unit->fieldEvents.size()) {
+        List<UnitFieldEvent>::iterator it;
+        it = unit->fieldEvents.begin();
+        while (it != unit->fieldEvents.end()) {
             if ((*it).frame == unit->frame) {
-                UnitEvent1218 e = *it;
-                BattleUnit_ChangeField(unit, e.b, e.cond);
-                it = unit->events1218.erase(it);
+                UnitFieldEvent e = *it;
+                BattleUnit_ChangeField(unit, e.slot, e.cond);
+                it = unit->fieldEvents.erase(it);
             } else
                 ++it;
         }
@@ -943,30 +944,30 @@ int BattleUnit_ChangeField(BattleUnit *unit, int slot, int cond)
     return 0;
 }
 
-void BattleUnit_QueueScreenFade(BattleUnit *unit, int frame, int b, int c, int d, int e, int cond)
+void BattleUnit_QueueScreenFade(BattleUnit *unit, int frame, int from, int to, int length, int mode, int cond)
 {
     if (frame < 0)
         return;
-    UnitEvent121C it;
+    UnitScreenFadeEvent it;
     it.frame = frame;
-    it.a = b;
-    it.b = c;
-    it.c = d;
-    it.d = e;
+    it.from = from;
+    it.to = to;
+    it.length = length;
+    it.mode = mode;
     it.cond = cond;
-    unit->events121C.push_back(it);
+    unit->screenFadeEvents.push_back(it);
 }
 
 int BattleUnit_RunScreenFadeEvents(BattleUnit *unit)
 {
-    if (unit->events121C.size()) {
-        List<UnitEvent121C>::iterator it;
-        it = unit->events121C.begin();
-        while (it != unit->events121C.end()) {
+    if (unit->screenFadeEvents.size()) {
+        List<UnitScreenFadeEvent>::iterator it;
+        it = unit->screenFadeEvents.begin();
+        while (it != unit->screenFadeEvents.end()) {
             if ((*it).frame == unit->frame) {
-                UnitEvent121C e = *it;
-                BattleUnit_StartScreenFade(unit, e.a, e.b, e.c, e.d, e.cond);
-                it = unit->events121C.erase(it);
+                UnitScreenFadeEvent e = *it;
+                BattleUnit_StartScreenFade(unit, e.from, e.to, e.length, e.mode, e.cond);
+                it = unit->screenFadeEvents.erase(it);
             } else
                 ++it;
         }
@@ -974,19 +975,19 @@ int BattleUnit_RunScreenFadeEvents(BattleUnit *unit)
     return 0;
 }
 
-int BattleUnit_StartScreenFade(BattleUnit *unit, int from, int b, int length, int mode, int k)
+int BattleUnit_StartScreenFade(BattleUnit *unit, int from, int to, int length, int mode, int cond)
 {
     Battle *battle = Battle_Get();
     if (battle) {
-        int act = Battle_CurAction(battle);
-        if (act == 11 || act == 12) {
-            if (act == 11 && unit->side == 0)
+        int action = Battle_CurAction(battle);
+        if (action == 11 || action == 12) {
+            if (action == 11 && unit->side == 0)
                 return 0;
-            if (act == 12 && unit->side == 1)
+            if (action == 12 && unit->side == 1)
                 return 0;
         }
     }
-    if (!BattleUnit_CheckCond(unit, k))
+    if (!BattleUnit_CheckCond(unit, cond))
         return 0;
     if (!g_BattleFadeEffect)
         return 0;
@@ -994,7 +995,7 @@ int BattleUnit_StartScreenFade(BattleUnit *unit, int from, int b, int length, in
         g_BattleFadeEffect->time = 0;
         g_BattleFadeEffect->length = length;
         g_BattleFadeEffect->from = from;
-        g_BattleFadeEffect->to = b;
+        g_BattleFadeEffect->to = to;
         g_BattleFadeEffect->blend = -1;
     } else if (mode == 1) {
         PrimFilter_SetFlags(2);
@@ -1007,28 +1008,28 @@ int BattleUnit_StartScreenFade(BattleUnit *unit, int from, int b, int length, in
     return 0;
 }
 
-void BattleUnit_QueueHold(BattleUnit *unit, int frame, int b, int c, int cond)
+void BattleUnit_QueueHold(BattleUnit *unit, int frame, int value, int group, int cond)
 {
     if (frame < 0)
         return;
-    UnitEvent1220 it;
+    UnitHoldEvent it;
     it.frame = frame;
-    it.a = b;
-    it.b = c;
+    it.value = value;
+    it.group = group;
     it.cond = cond;
-    unit->events1220.push_back(it);
+    unit->holdEvents.push_back(it);
 }
 
 int BattleUnit_RunHoldEvents(BattleUnit *unit)
 {
-    if (unit->events1220.size()) {
-        List<UnitEvent1220>::iterator it;
-        it = unit->events1220.begin();
-        while (it != unit->events1220.end()) {
+    if (unit->holdEvents.size()) {
+        List<UnitHoldEvent>::iterator it;
+        it = unit->holdEvents.begin();
+        while (it != unit->holdEvents.end()) {
             if ((*it).frame == unit->frame) {
-                UnitEvent1220 e = *it;
-                BattleUnit_Hold(unit, e.a, e.b, e.cond);
-                it = unit->events1220.erase(it);
+                UnitHoldEvent e = *it;
+                BattleUnit_Hold(unit, e.value, e.group, e.cond);
+                it = unit->holdEvents.erase(it);
             } else
                 ++it;
         }
@@ -1036,12 +1037,12 @@ int BattleUnit_RunHoldEvents(BattleUnit *unit)
     return 0;
 }
 
-int BattleUnit_Hold(BattleUnit *state, int value, int group, int kind)
+int BattleUnit_Hold(BattleUnit *unit, int value, int group, int cond)
 {
-    int ready = BattleUnit_CheckCond(state, kind);
-    if (ready) {
+    int happens = BattleUnit_CheckCond(unit, cond);
+    if (happens) {
         if (group == 0) {
-            state->held = value;
+            unit->held = value;
         } else {
             BattleUnit *entries[4];
             int i = 0;
@@ -1049,14 +1050,14 @@ int BattleUnit_Hold(BattleUnit *state, int value, int group, int kind)
                 entries[i] = 0;
                 ++i;
             } while (i < 4);
-            BattleUnit_GetTargets(state, group, entries);
+            BattleUnit_GetTargets(unit, group, entries);
             int j = 0;
             BattleUnit **cursor = entries;
             do {
                 BattleUnit *entry = *cursor;
                 if (entry) {
-                    if (entry == state) {
-                        state->held = value;
+                    if (entry == unit) {
+                        unit->held = value;
                     } else {
                         volatile int savedIndex = j;
                         BattleUnit_Hold(entry, value, 0, 0);
@@ -1071,28 +1072,28 @@ int BattleUnit_Hold(BattleUnit *state, int value, int group, int kind)
     return 0;
 }
 
-void BattleUnit_QueueFieldFade(BattleUnit *unit, int frame, int b, int c, int d)
+void BattleUnit_QueueFieldFade(BattleUnit *unit, int frame, int mode, int unusedValue, int frames)
 {
     if (frame < 0)
         return;
-    UnitEvent1224 it;
+    UnitFieldFadeEvent it;
     it.frame = frame;
-    it.a = b;
-    it.b = c;
-    it.c = d;
-    unit->events1224.push_back(it);
+    it.mode = mode;
+    it.unusedValue = unusedValue;
+    it.frames = frames;
+    unit->fieldFadeEvents.push_back(it);
 }
 
 int BattleUnit_RunFieldFadeEvents(BattleUnit *unit)
 {
-    if (unit->events1224.size()) {
-        List<UnitEvent1224>::iterator it;
-        it = unit->events1224.begin();
-        while (it != unit->events1224.end()) {
+    if (unit->fieldFadeEvents.size()) {
+        List<UnitFieldFadeEvent>::iterator it;
+        it = unit->fieldFadeEvents.begin();
+        while (it != unit->fieldFadeEvents.end()) {
             if ((*it).frame == unit->frame) {
-                UnitEvent1224 e = *it;
-                BattleUnit_StartFieldFade(unit, e.a, e.c, 0);
-                it = unit->events1224.erase(it);
+                UnitFieldFadeEvent e = *it;
+                BattleUnit_StartFieldFade(unit, e.mode, e.frames, 0);
+                it = unit->fieldFadeEvents.erase(it);
             } else
                 ++it;
         }
@@ -1132,28 +1133,28 @@ int BattleUnit_StartFieldFade(BattleUnit *unit, int mode, int frames, int cond)
     return 0;
 }
 
-void BattleUnit_QueueFade(BattleUnit *unit, int frame, int b, int c, int cond)
+void BattleUnit_QueueFade(BattleUnit *unit, int frame, int frames, int fadesIn, int cond)
 {
     if (frame < 0)
         return;
-    UnitEvent1228 it;
+    UnitFadeEvent it;
     it.frame = frame;
-    it.a = b;
-    it.b = c;
+    it.frames = frames;
+    it.fadesIn = fadesIn;
     it.cond = cond;
-    unit->events1228.push_back(it);
+    unit->fadeEvents.push_back(it);
 }
 
 int BattleUnit_RunFadeEvents(BattleUnit *unit)
 {
-    if (unit->events1228.size()) {
-        List<UnitEvent1228>::iterator it;
-        it = unit->events1228.begin();
-        while (it != unit->events1228.end()) {
+    if (unit->fadeEvents.size()) {
+        List<UnitFadeEvent>::iterator it;
+        it = unit->fadeEvents.begin();
+        while (it != unit->fadeEvents.end()) {
             if ((*it).frame == unit->frame) {
-                UnitEvent1228 e = *it;
-                BattleUnit_FadeIf(unit, e.a, e.b, e.cond);
-                it = unit->events1228.erase(it);
+                UnitFadeEvent e = *it;
+                BattleUnit_FadeIf(unit, e.frames, e.fadesIn, e.cond);
+                it = unit->fadeEvents.erase(it);
             } else
                 ++it;
         }
@@ -1171,27 +1172,27 @@ int BattleUnit_FadeIf(BattleUnit *unit, int frames, int fadesIn, int cond)
     return 0;
 }
 
-void BattleUnit_QueueActionVoice(BattleUnit *unit, int frame, int b, int cond)
+void BattleUnit_QueueActionVoice(BattleUnit *unit, int frame, int mode, int cond)
 {
     if (frame < 0)
         return;
-    UnitEvent122C it;
+    UnitActionVoiceEvent it;
     it.frame = frame;
-    it.b = b;
+    it.mode = mode;
     it.cond = cond;
-    unit->events122C.push_back(it);
+    unit->actionVoiceEvents.push_back(it);
 }
 
 int BattleUnit_RunActionVoiceEvents(BattleUnit *unit)
 {
-    if (unit->events122C.size()) {
-        List<UnitEvent122C>::iterator it;
-        it = unit->events122C.begin();
-        while (it != unit->events122C.end()) {
+    if (unit->actionVoiceEvents.size()) {
+        List<UnitActionVoiceEvent>::iterator it;
+        it = unit->actionVoiceEvents.begin();
+        while (it != unit->actionVoiceEvents.end()) {
             if ((*it).frame == unit->frame) {
-                UnitEvent122C e = *it;
-                BattleUnit_ActionVoiceIf(unit, e.b, e.cond);
-                it = unit->events122C.erase(it);
+                UnitActionVoiceEvent e = *it;
+                BattleUnit_ActionVoiceIf(unit, e.mode, e.cond);
+                it = unit->actionVoiceEvents.erase(it);
             } else
                 ++it;
         }
@@ -1199,30 +1200,30 @@ int BattleUnit_RunActionVoiceEvents(BattleUnit *unit)
     return 0;
 }
 
-int BattleUnit_ActionVoiceIf(BattleUnit *unit, int mode, int p2)
+int BattleUnit_ActionVoiceIf(BattleUnit *unit, int mode, int cond)
 {
-    int result = BattleUnit_CheckCond(unit, p2);
-    if (result == 0) {
+    int happens = BattleUnit_CheckCond(unit, cond);
+    if (happens == 0) {
         return 0;
     }
     BattleUnit_PlayActionVoice(unit, mode);
     return 0;
 }
 
-void BattleUnit_QueueMove(BattleUnit *owner, int index, int value, int extra, int flags, float x, float y, float z)
+void BattleUnit_QueueMove(BattleUnit *owner, int frame, int mode, int kind, int cond, float x, float y, float z)
 {
-    if (index < 0) {
+    if (frame < 0) {
         return;
     }
 
     UnitMoveEvent item;
-    item.frame = index;
-    item.a = value;
-    item.b = extra;
+    item.frame = frame;
+    item.mode = mode;
+    item.kind = kind;
     item.x = x;
     item.y = y;
     item.z = z;
-    item.cond = flags;
+    item.cond = cond;
     owner->moveEvents.push_back(item);
 }
 
@@ -1234,7 +1235,7 @@ int BattleUnit_RunMoveEvents(BattleUnit *unit)
         while (it != unit->moveEvents.end()) {
             if ((*it).frame == unit->frame) {
                 UnitMoveEvent e = *it;
-                BattleUnit_MoveTo(unit, e.a, e.b, e.cond, e.x, e.y, e.z);
+                BattleUnit_MoveTo(unit, e.mode, e.kind, e.cond, e.x, e.y, e.z);
                 it = unit->moveEvents.erase(it);
             } else
                 ++it;
@@ -1383,31 +1384,31 @@ int BattleUnit_MoveTo(BattleUnit *unit, int mode, int kind, int cond, float x, f
     return 0;
 }
 
-void BattleUnit_QueueZoom(BattleUnit *owner, int index, int value, float amount, int extra, int flags)
+void BattleUnit_QueueZoom(BattleUnit *owner, int frame, int mode, float amount, int frames, int cond)
 {
-    if (!owner || index < 0) {
+    if (!owner || frame < 0) {
         return;
     }
 
-    UnitEvent1234 item;
-    item.frame = index;
-    item.a = value;
-    item.f = amount;
-    item.c = extra;
-    item.cond = flags;
-    owner->events1234.push_back(item);
+    UnitZoomEvent item;
+    item.frame = frame;
+    item.mode = mode;
+    item.amount = amount;
+    item.frames = frames;
+    item.cond = cond;
+    owner->zoomEvents.push_back(item);
 }
 
 int BattleUnit_RunZoomEvents(BattleUnit *unit)
 {
-    if (unit->events1234.size()) {
-        List<UnitEvent1234>::iterator it;
-        it = unit->events1234.begin();
-        while (it != unit->events1234.end()) {
+    if (unit->zoomEvents.size()) {
+        List<UnitZoomEvent>::iterator it;
+        it = unit->zoomEvents.begin();
+        while (it != unit->zoomEvents.end()) {
             if ((*it).frame == unit->frame) {
-                UnitEvent1234 e = *it;
-                BattleUnit_SetZoom(unit, e.a, e.f, e.c, e.cond);
-                it = unit->events1234.erase(it);
+                UnitZoomEvent e = *it;
+                BattleUnit_SetZoom(unit, e.mode, e.amount, e.frames, e.cond);
+                it = unit->zoomEvents.erase(it);
             } else
                 ++it;
         }
@@ -1424,31 +1425,31 @@ void BattleUnit_SetZoom(BattleUnit *unit, int mode, float amount, int frames, in
     }
 }
 
-void BattleUnit_QueueShift(BattleUnit *owner, int index, int first, int second, int third, int extra)
+void BattleUnit_QueueShift(BattleUnit *owner, int frame, int red, int green, int blue, int cond)
 {
-    if (index < 0) {
+    if (frame < 0) {
         return;
     }
 
-    UnitEvent1238 item;
-    item.frame = index;
-    item.a = first;
-    item.b = second;
-    item.c = third;
-    item.cond = extra;
-    owner->events1238.push_back(item);
+    UnitShiftEvent item;
+    item.frame = frame;
+    item.red = red;
+    item.green = green;
+    item.blue = blue;
+    item.cond = cond;
+    owner->shiftEvents.push_back(item);
 }
 
 int BattleUnit_RunShiftEvents(BattleUnit *unit)
 {
-    if (unit->events1238.size()) {
-        List<UnitEvent1238>::iterator it;
-        it = unit->events1238.begin();
-        while (it != unit->events1238.end()) {
+    if (unit->shiftEvents.size()) {
+        List<UnitShiftEvent>::iterator it;
+        it = unit->shiftEvents.begin();
+        while (it != unit->shiftEvents.end()) {
             if ((*it).frame == unit->frame) {
-                UnitEvent1238 e = *it;
-                BattleUnit_SetShift(unit, e.a, e.b, e.c, e.cond);
-                it = unit->events1238.erase(it);
+                UnitShiftEvent e = *it;
+                BattleUnit_SetShift(unit, e.red, e.green, e.blue, e.cond);
+                it = unit->shiftEvents.erase(it);
             } else
                 ++it;
         }
@@ -1456,42 +1457,42 @@ int BattleUnit_RunShiftEvents(BattleUnit *unit)
     return 0;
 }
 
-int BattleUnit_SetShift(BattleUnit *unit, int r, int g, int b, int cond)
+int BattleUnit_SetShift(BattleUnit *unit, int red, int green, int blue, int cond)
 {
     int result = BattleUnit_CheckCond(unit, cond);
     if (result == 0) {
         return result;
     }
-    g_GameState.screenParams[7] = r;
-    g_GameState.screenParams[8] = g;
-    // Original bug: b is never used, the second value gets g as well.
-    g_GameState.screenParams[9] = g;
+    g_GameState.screenParams[7] = red;
+    g_GameState.screenParams[8] = green;
+    // Original bug: blue is never used, the second value gets green as well.
+    g_GameState.screenParams[9] = green;
     return result;
 }
 
-void BattleUnit_QueueBloom(BattleUnit *unit, int frame, int b, int c, int d, int e, int cond)
+void BattleUnit_QueueBloom(BattleUnit *unit, int frame, int first, int second, int third, int fourth, int cond)
 {
     if (frame < 0)
         return;
-    UnitEvent123C it;
+    UnitBloomEvent it;
     it.frame = frame;
-    it.a = b;
-    it.b = c;
-    it.c = d;
-    it.d = e;
+    it.first = first;
+    it.second = second;
+    it.third = third;
+    it.fourth = fourth;
     it.cond = cond;
-    unit->events123C.push_back(it);
+    unit->bloomEvents.push_back(it);
 }
 
 int BattleUnit_RunBloomEvents(BattleUnit *unit)
 {
-    if (unit->events123C.size()) {
-        List<UnitEvent123C>::iterator it = unit->events123C.begin();
-        while (it != unit->events123C.end()) {
+    if (unit->bloomEvents.size()) {
+        List<UnitBloomEvent>::iterator it = unit->bloomEvents.begin();
+        while (it != unit->bloomEvents.end()) {
             if ((*it).frame == unit->frame) {
-                UnitEvent123C e = *it;
-                BattleUnit_SetBloom(unit, e.a, e.b, e.c, e.d, e.cond);
-                it = unit->events123C.erase(it);
+                UnitBloomEvent e = *it;
+                BattleUnit_SetBloom(unit, e.first, e.second, e.third, e.fourth, e.cond);
+                it = unit->bloomEvents.erase(it);
             } else
                 ++it;
         }
@@ -1501,8 +1502,8 @@ int BattleUnit_RunBloomEvents(BattleUnit *unit)
 
 int BattleUnit_SetBloom(BattleUnit *unit, int first, int second, int third, int fourth, int cond)
 {
-    int result = BattleUnit_CheckCond(unit, cond);
-    if (result == 0) {
+    int happens = BattleUnit_CheckCond(unit, cond);
+    if (happens == 0) {
         return 0;
     }
     g_GameState.screenParams[0] = first;
@@ -1512,17 +1513,17 @@ int BattleUnit_SetBloom(BattleUnit *unit, int first, int second, int third, int 
     return 1;
 }
 
-void BattleUnit_QueueText(BattleUnit *owner, int index, const char *text, int value, int extra)
+void BattleUnit_QueueText(BattleUnit *owner, int frame, const char *text, int frames, int cond)
 {
-    if (index < 0) {
+    if (frame < 0) {
         return;
     }
 
     UnitTextEvent item;
-    item.frame = index;
+    item.frame = frame;
     strcpy(item.text, text);
-    item.value = value;
-    item.cond = extra;
+    item.frames = frames;
+    item.cond = cond;
     owner->textEvents.push_back(item);
 }
 
@@ -1533,7 +1534,7 @@ int BattleUnit_RunTextEvents(BattleUnit *owner)
         while (it != owner->textEvents.end()) {
             if ((*it).frame == owner->frame) {
                 UnitTextEvent event = *it;
-                BattleUnit_ShowText(owner, (int)event.text, event.value, event.cond);
+                BattleUnit_ShowText(owner, (int)event.text, event.frames, event.cond);
                 it = owner->textEvents.erase(it);
             } else {
                 ++it;
@@ -1554,29 +1555,29 @@ int BattleUnit_ShowText(BattleUnit *unit, int text, int frames, int cond)
     return 0;
 }
 
-void BattleUnit_QueuePropShow(BattleUnit *owner, int index, unsigned char enabled, int value, int extra)
+void BattleUnit_QueuePropShow(BattleUnit *owner, int frame, unsigned char shows, int group, int cond)
 {
-    if (index < 0) {
+    if (frame < 0) {
         return;
     }
 
-    UnitEvent1244 item;
-    item.frame = index;
-    item.a = enabled;
-    item.b = value;
-    item.cond = extra;
-    owner->events1244.push_back(item);
+    UnitPropShowEvent item;
+    item.frame = frame;
+    item.shows = shows;
+    item.group = group;
+    item.cond = cond;
+    owner->propShowEvents.push_back(item);
 }
 
 int BattleUnit_RunPropShowEvents(BattleUnit *unit)
 {
-    if (unit->events1244.size()) {
-        List<UnitEvent1244>::iterator it = unit->events1244.begin();
-        while (it != unit->events1244.end()) {
+    if (unit->propShowEvents.size()) {
+        List<UnitPropShowEvent>::iterator it = unit->propShowEvents.begin();
+        while (it != unit->propShowEvents.end()) {
             if ((*it).frame == unit->frame) {
-                UnitEvent1244 e = *it;
-                BattleUnit_ShowProp(unit, e.a, e.b, e.cond);
-                it = unit->events1244.erase(it);
+                UnitPropShowEvent e = *it;
+                BattleUnit_ShowProp(unit, e.shows, e.group, e.cond);
+                it = unit->propShowEvents.erase(it);
             } else
                 ++it;
         }
@@ -1584,12 +1585,12 @@ int BattleUnit_RunPropShowEvents(BattleUnit *unit)
     return 0;
 }
 
-int BattleUnit_ShowProp(BattleUnit *state, unsigned char value, int group, int kind)
+int BattleUnit_ShowProp(BattleUnit *unit, unsigned char shows, int group, int cond)
 {
-    int ready = BattleUnit_CheckCond(state, kind);
-    if (ready) {
+    int happens = BattleUnit_CheckCond(unit, cond);
+    if (happens) {
         if (group == 0) {
-            state->propVisible = value;
+            unit->propVisible = shows;
         } else {
             BattleUnit *entries[4];
             int i = 0;
@@ -1597,16 +1598,16 @@ int BattleUnit_ShowProp(BattleUnit *state, unsigned char value, int group, int k
                 entries[i] = 0;
                 ++i;
             } while (i < 4);
-            BattleUnit_GetTargets(state, group, entries);
+            BattleUnit_GetTargets(unit, group, entries);
             int j = 0;
             BattleUnit **cursor = entries;
             do {
                 BattleUnit *entry = *cursor;
                 if (entry) {
-                    if (entry == state) {
-                        state->propVisible = value;
+                    if (entry == unit) {
+                        unit->propVisible = shows;
                     } else {
-                        BattleUnit_ShowProp(entry, value, 0, 0);
+                        BattleUnit_ShowProp(entry, shows, 0, 0);
                     }
                 }
                 ++j;

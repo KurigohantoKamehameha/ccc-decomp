@@ -11,11 +11,10 @@ int ItemMenuIcon_Ctor(int icon)
 
 void ItemMenuIcon_Dtor(int icon, int mode)
 {
-    if (!(icon == 0)) {
-        Surface_Dtor((Surface *)((char *)icon + 80), 0x2);
-        Surface_Dtor((Surface *)icon, 0x2);
-        if (!((mode & 0x1) == 0)) {
-            Mem_Free((void *)(icon));
-        }
+    if (icon) {
+        Surface_Dtor((Surface *)((char *)icon + 80), 2);
+        Surface_Dtor((Surface *)icon, 2);
+        if (mode & 1)
+            Mem_Free((void *)icon);
     }
 }

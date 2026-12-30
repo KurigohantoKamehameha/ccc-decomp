@@ -46,14 +46,14 @@ By folder, so nobody has to look up addresses. The two halves add up to 6,361 an
 
 | Folder | Main modules | Files | Functions | Alone | types | protos | raw | unnamed | short | long | Status |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| `actor` | `Actor`, `ActorAi`, `ActorAppearance`, `LookAt`, `Player` | 35 | 345 | 20 | 36 | 49 | 90 | 207 | 192 | 3 | flags and modes named, no private views without a reason; `Actor.cpp`, `LookAt` and the AI script read through |
-| `battle` | `Battle`, `BattleUnit`, `BattleHud`, `BattleActions`, `Skill` | 126 | 651 | 96 | 333 | 185 | 202 | 59 | 420 | 18 | flags and modes named, no private views without a reason; menus, HUD and unit flags on shared types; `BattleHud`, `BattleUnit` and `Battle` not read line by line |
-| `chara` | `Chara`, `CharaPack`, `CharaData`, parameter tables | 39 | 221 | 19 | 72 | 15 | 124 | 40 | 43 | 1 | flags and modes named, no private views without a reason; done except a line by line read of `Chara.cpp` |
-| `dungeon` | `DungeonHud`, `DungeonSelect`, `Minimap`, `DayResult` | 43 | 269 | 23 | 94 | 65 | 257 | 411 | 70 | 5 | flags and modes named, no private views without a reason; done except a last read |
-| `event` | `Event`, `EventRes`, `Flag`, `Story` | 30 | 172 | 23 | 25 | 11 | 115 | 67 | 44 | 0 | flags and modes named, no private views without a reason; done except a last read |
-| `layout` | `Layout`, `Text`, `Font`, `ScrollBar`, `MenuInput` | 53 | 334 | 28 | 63 | 25 | 113 | 78 | 58 | 1 | flags and modes named, no private views without a reason; done except a last read of `Layout.cpp` and `Text.cpp` |
-| `math` | `Mat4`, `Vec3`, `Angle`, `Geom`, `Random` | 18 | 88 | 10 | 11 | 5 | 78 | 48 | 74 | 0 | flags and modes named, no private views without a reason; done |
-| `menu` | `MyRoom`, `Shop`, `Osioki`, `Sg`, `NameEntry`, `InfoMatrix` and the other screens | 183 | 1274 | 115 | 474 | 360 | 435 | 936 | 327 | 22 | flags and modes named, no private views without a reason; all screens on their real types; `Shop`, `MyRoom` and `InfoMatrix` still long, not read line by line |
+| `actor` | `Actor`, `ActorAi`, `ActorAppearance`, `LookAt`, `Player` | 35 | 345 | 20 | 36 | 49 | 90 | 207 | 192 | 3 | flags and modes named, no private views without a reason; `Actor.cpp`, `LookAt` and the AI script read from top to bottom, the rest wherever the leftover check found something |
+| `battle` | `Battle`, `BattleUnit`, `BattleHud`, `BattleActions`, `Skill` | 126 | 651 | 96 | 333 | 185 | 202 | 59 | 420 | 18 | flags and modes named, no private views without a reason; read wherever the leftover check found something; the event queues, their structs and lists have proven names |
+| `chara` | `Chara`, `CharaPack`, `CharaData`, parameter tables | 39 | 221 | 19 | 72 | 15 | 124 | 40 | 43 | 1 | flags and modes named, no private views without a reason; read wherever the leftover check found something; `Chara_LoadModel` split into steps |
+| `dungeon` | `DungeonHud`, `DungeonSelect`, `Minimap`, `DayResult` | 43 | 269 | 23 | 94 | 65 | 257 | 411 | 70 | 5 | flags and modes named, no private views without a reason; read wherever the leftover check found something |
+| `event` | `Event`, `EventRes`, `Flag`, `Story` | 30 | 172 | 23 | 25 | 11 | 115 | 67 | 44 | 0 | flags and modes named, no private views without a reason; read wherever the leftover check found something |
+| `layout` | `Layout`, `Text`, `Font`, `ScrollBar`, `MenuInput` | 53 | 334 | 28 | 63 | 25 | 113 | 78 | 58 | 1 | flags and modes named, no private views without a reason; read wherever the leftover check found something; `Text_Parse` and `Text_DrawGlyphs` only match in one piece |
+| `math` | `Mat4`, `Vec3`, `Angle`, `Geom`, `Random` | 18 | 88 | 10 | 11 | 5 | 78 | 48 | 74 | 0 | flags and modes named, no private views without a reason; read wherever the leftover check found something |
+| `menu` | `MyRoom`, `Shop`, `Osioki`, `Sg`, `NameEntry`, `InfoMatrix` and the other screens | 183 | 1274 | 115 | 474 | 360 | 435 | 936 | 327 | 22 | flags and modes named, no private views without a reason; read wherever the leftover check found something; all screens on their real types |
 
 #### Second half (lepoissonauchocolat)
 
@@ -71,8 +71,10 @@ By folder, so nobody has to look up addresses. The two halves add up to 6,361 an
 - **types**: structs a source defines for itself. **protos**: game functions a source declares itself. **raw**: raw offsets and
   decompiler names. **unnamed**: `func_...`, `D_...` and fields like `f1C`. **short**: one-letter pointer names. **long**: lines over 120
   characters.
-- State of the first half on 2026-12-30, against the start: alone 52 (334), types 424 (1,108), protos 60 (715), raw 88 (1,414),
-  unnamed 308 (1,846), short 138 (1,228), long 0 (50). The two halves are level, except for long functions (step 6).
+- State of the first half on 2026-12-30, against the start: alone 52 (334), types 416 (1,108), protos 60 (715), raw 52 (1,414),
+  unnamed 255 (1,846), short 84 (1,228), long 0 (50). Functions of 100 lines or more: 32, in the second half 33.
+- The leftover check of the first half (raw casts and offsets, decompiler names, one-letter parameters and locals) flags 319 of its
+  4,239 functions. In the second half the same check flags 627 of 3,551.
 - A header belongs to whoever owns the folder of its module.
 - `Actor` had its first pass and shows the style. The commands of the AI script are in `ai_script.h`.
 
@@ -98,9 +100,9 @@ By folder, so nobody has to look up addresses. The two halves add up to 6,361 an
    In `script`, `model`, `gfx`, `field`, `effect` and `sound` every other function over 100 lines has been tried too. Still long because
    most of their blocks only match in place: `Particle_BuildMatrix`, `Gfx_RecolorClut`, `GfxCmd_RunTiledImage`, `Model_BuildDrawLists`,
    `Proc_UpdateCollisions` and `GameCamera_UpdateFollow`. `RenderQueue_Run`, `ScriptContext_GetVarPtr` and four in `Area.cpp` are plain switches.
-   In the first half every function over 100 lines has been tried with `split_long.py`: 93 are down to 63. The rest are switches, tables
-   (`Battle_GetStoryVoice`, `CharaId_GetBase`, `InfoMatrix_GetIdEntryState`) and functions whose blocks only match in place
-   (`Text_Parse`, `Text_DrawGlyphs`, `BattleHud_DrawUnitName`, `Actor_CheckAiCondition`).
+   In the first half every function over 100 lines has been tried with `split_long.py`: 93 are down to 32. The rest are switches, state
+   machines and functions whose blocks only match in place (`Text_Parse`, `Text_DrawGlyphs`, `InfoMatrix_Draw`, `BattleUnit_GetEffectMatrix`).
+   A long `switch` that only picks numbers reads better as a table: a small macro per row always matched.
 7. **Name the module's own flags, modes and states** in its header. Done: the whole second half (`gfx`, `model`, `effect`, `field`, `sound`, `system` and `script`), together with every place in the
    second half that uses their numbers. The numbers of the graphics library are in `gu.h`, video memory offsets in `vram.h`. Read the
    diff after a replacement: a wrong name with the right value compiles to the same bytes, so the checks cannot see it.
@@ -115,7 +117,8 @@ By folder, so nobody has to look up addresses. The two halves add up to 6,361 an
    First half: done in `battle.h`, `battle_unit.h`, `battle_hud.h`, `battle_param.h`, `actor_flags.h`, `fade_rect.h`, `skill_icon.h`,
    `mob.h` and others. Bare on purpose there as well: battle flags `0x8`, `0x10` and `0x1000`, ailments `0x1`, `0x2`, `0x20` and `0x40`.
 8. **Read it once more from top to bottom**, format, check, push, and update the Status column.
-   First half: only the parts named in the Status column. A look for odd conditions and arguments covered all of it.
+   First half: every function the leftover check flagged has been read and its names corrected, module by module. Functions without a
+   flag were not read line by line, except in the files named in the Status column.
    Done: the whole second half (`sound`, `system`, `model`, `effect`, `gfx`, `field` and `script`). Mistakes the original game makes are marked with `// Original bug:`, so
    a port can decide whether to keep them (`git grep "Original bug"`).
    The wrong names the second half had listed (`Chara_GetSlot`, `Sound_StopStream`, `NameEntry_IsDone` and 20 more) are corrected,

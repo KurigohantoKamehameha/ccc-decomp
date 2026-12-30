@@ -1517,14 +1517,14 @@ void BattleUnit_PrepareHit(BattleUnit *unit, int unused, bool flag, int slot, in
     Tab *times = ((Tab *)unit->actionTimes);
     if (isCrit) {
         unit->condFlags |= UNIT_COND_CRITICAL_PENDING;
-        result.sound = entry.first[1];
-        result.bone = entry.second[1];
-        result.effect = entry.third[1];
+        result.sound = entry.sounds[1];
+        result.bone = entry.bones[1];
+        result.effect = entry.effects[1];
         unit->hitFlags |= HIT_CRITICAL;
     } else {
-        result.sound = entry.first[0];
-        result.bone = entry.second[0];
-        result.effect = entry.third[0];
+        result.sound = entry.sounds[0];
+        result.bone = entry.bones[0];
+        result.effect = entry.effects[0];
     }
     if (flag)
         unit->hitFlags |= HIT_SHIELDED;
@@ -1662,7 +1662,7 @@ int BattleUnit_TakeHit(BattleUnit *owner)
         List<PendingEntry>::iterator it;
         it = owner->pendingEntries.begin();
         while (it != owner->pendingEntries.end()) {
-            if ((*it).id == owner->frame) {
+            if ((*it).frame == owner->frame) {
                 if (battle) {
                     it = owner->pendingEntries.erase(it);
                 }
@@ -1683,7 +1683,7 @@ int BattleUnit_FindNextHit(BattleUnit *owner, PendingEntry *best)
     List<PendingEntry>::iterator it;
     it = owner->pendingEntries.begin();
     while (it != owner->pendingEntries.end()) {
-        if (best->id == -1 || (*it).id < best->id) {
+        if (best->frame == -1 || (*it).frame < best->frame) {
             *best = *it;
             found = 1;
         }

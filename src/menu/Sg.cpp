@@ -426,44 +426,26 @@ void Sg_BuildRings(Sg *sg)
 
 void Sg_RotateListForward(Sg *sg)
 {
-    unsigned char **partCursor;
-    int index;
-    unsigned char *part;
-    unsigned int image;
-
     IntRing_RotateForward(sg->rings);
     IntRing_RotateForward(&sg->rings[1]);
-    index = 0;
-    partCursor = (unsigned char **)&g_SgListParts;
-    do {
-        part = *partCursor;
-        image = 0xffffffff;
-        IntRing_Get((IntRing *)((int *)sg->rings), (int *)&image, index);
-        Layout_SetPartNamed(&sg->layout, (const char *)part, image);
-        index = index + 1;
-        partCursor = partCursor + 2;
-    } while (index < 9);
+    for (int i = 0; i < 9; i++) {
+        const char *part = ((const Entry *)g_SgListParts)[i].name;
+        int image = -1;
+        IntRing_Get(sg->rings, &image, i);
+        Layout_SetPartNamed(&sg->layout, part, image);
+    }
 }
 
 void Sg_RotateListBack(Sg *sg)
 {
-    unsigned char **partCursor;
-    int index;
-    unsigned char *part;
-    unsigned int image;
-
     IntRing_RotateBack(sg->rings);
     IntRing_RotateBack(&sg->rings[1]);
-    index = 0;
-    partCursor = (unsigned char **)&g_SgListParts;
-    do {
-        part = *partCursor;
-        image = 0xffffffff;
-        IntRing_Get((IntRing *)((int *)&sg->rings[1]), (int *)&image, index);
-        Layout_SetPartNamed(&sg->layout, (const char *)part, image);
-        index = index + 1;
-        partCursor = partCursor + 2;
-    } while (index < 9);
+    for (int i = 0; i < 9; i++) {
+        const char *part = ((const Entry *)g_SgListParts)[i].name;
+        int image = -1;
+        IntRing_Get(&sg->rings[1], &image, i);
+        Layout_SetPartNamed(&sg->layout, part, image);
+    }
 }
 
 int Sg_CountUnlocked(Sg *sg)

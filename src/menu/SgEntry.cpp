@@ -70,36 +70,25 @@ AssetSelection SgEntry_Get(int id)
 
 bool SgEntry_IsCleared(unsigned int id)
 {
-    int cleared;
-
     switch (id) {
     case 0:
-        cleared = Flag_Get(FLAG_SG_CLEARED_RIN);
-        return cleared != 0;
+        return Flag_Get(FLAG_SG_CLEARED_RIN) != 0;
     case 1:
-        cleared = Flag_Get(FLAG_SG_CLEARED_RANI);
-        return cleared != 0;
+        return Flag_Get(FLAG_SG_CLEARED_RANI) != 0;
     case 2:
-        cleared = Flag_Get(FLAG_SG_CLEARED_PASSIONLIP);
-        return cleared != 0;
+        return Flag_Get(FLAG_SG_CLEARED_PASSIONLIP) != 0;
     case 3:
-        cleared = Flag_Get(FLAG_SG_CLEARED_JINAKO);
-        return cleared != 0;
+        return Flag_Get(FLAG_SG_CLEARED_JINAKO) != 0;
     case 4:
-        cleared = Flag_Get(FLAG_SG_CLEARED_ELIZABETH);
-        return cleared != 0;
+        return Flag_Get(FLAG_SG_CLEARED_ELIZABETH) != 0;
     case 5:
-        cleared = Flag_Get(FLAG_SG_CLEARED_MELTLILITH);
-        return cleared != 0;
+        return Flag_Get(FLAG_SG_CLEARED_MELTLILITH) != 0;
     case 6:
-        cleared = Flag_Get(FLAG_SG_CLEARED_SERVANT);
-        return cleared != 0;
+        return Flag_Get(FLAG_SG_CLEARED_SERVANT) != 0;
     case 7:
-        cleared = Flag_Get(FLAG_SG_CLEARED_BB);
-        return cleared != 0;
+        return Flag_Get(FLAG_SG_CLEARED_BB) != 0;
     case 8:
-        cleared = Flag_Get(FLAG_SG_CLEARED_KIARA);
-        return cleared != 0;
+        return Flag_Get(FLAG_SG_CLEARED_KIARA) != 0;
     default:
         return false;
     }

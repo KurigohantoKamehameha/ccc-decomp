@@ -56,6 +56,7 @@ None of these are distributed here.
 | `tryfn.py DRAFTS` | Try new versions of single functions and judge each alone (`//== FunctionName`, choices as `{{name:a\|b}}`, `{{name}}` repeats one); `--diff N` shows what differs, `--keep` writes the closest |
 | `join_module.py --again MODULE` | Add functions that have their own file to the file of their module, where they match there; folders and file names are in `symbols/folders.tsv` |
 | `split_long.py --save DIR Function ...` | Move blocks of a long function into inline helpers, wherever it still matches; then fill in the names in DIR/names.txt and run `--apply DIR` |
+| `drop_casts.py FILES` | Remove casts that change nothing, wherever the function still matches |
 | `drop_unused.py FILES` | Remove inline helpers and private types that nothing in their file uses |
 | `insdiff.py NAME FILE C\|CPP` | Like `sdiff.py`, but aligned: shows only the instructions that really differ |
 | `verify_headers.py game/X.h` | Recompile every source that includes a header |

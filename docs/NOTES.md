@@ -1474,3 +1474,10 @@ patch there first (`git checkout gcc-3.3.3 -- gcc`, then `git apply` the new one
   `BattleUnit_GetBonePos` passes them now. `Chara_GetInfoRank` only matches without, so a port has to add the `kind` there.
 - `Actor_Reappear` shows the player twice and never the partner; marked as an original bug.
 - A wrong name with the right value compiles to the same bytes, so every batch of flag names was read in the diff.
+- Names of locals and parameters can change the code here as well, mostly by breaking a register tie. `BattleUnit_QueueFace` matches with
+  `kind` but not with `face` or `faceId`, `BattleHud_DrawSupport` needs its local `z`. When only a rename broke a match, try other names.
+- An `int &` output for a value that lived in a register does not match. Struct locals of a split function have to be declared in
+  the caller and passed by reference.
+- The values of the battle event queues (`BattleUnit_Queue...`) are named after the function that reads them back
+  (`BattleUnit_Run...Events`). The last value is a condition everywhere, except in `QueueShot`, where it says whether the camera animation
+  plays, and `QueueHit`, where it is not known.

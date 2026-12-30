@@ -5,40 +5,40 @@
 
 struct BattleUnit;
 
-struct UnitCameraEvent {
+struct UnitShotEvent {
     int frame;
-    int a;
-    int b;
-    int c;
+    int id;
+    int priority;
+    int cond;
+    int playsCamAnim;
+};
+
+struct UnitShakeEvent {
+    int frame;
+    int mode;
+    int duration;
+    float strengthX;
+    float strengthY;
     int cond;
 };
 
-struct UnitEvent11DC {
+struct UnitShowEvent {
     int frame;
-    int a;
-    int b;
-    float x;
-    float y;
+    unsigned char shows;
+    int group;
     int cond;
 };
 
-struct UnitEvent11E0 {
+struct UnitFreezeEvent {
     int frame;
-    unsigned char a;
-    int b;
+    int freezeFrames;
     int cond;
 };
 
-struct UnitEvent11E8 {
+struct UnitSlowEvent {
     int frame;
-    int b;
-    int cond;
-};
-
-struct UnitEvent11EC {
-    int frame;
-    int a;
-    int b;
+    int slowFrames;
+    int slowRate;
     int cond;
 };
 
@@ -56,173 +56,173 @@ struct UnitEffectEvent {
     unsigned char kind;
 };
 
-struct UnitEvent11F4 {
+struct UnitRollEvent {
     int frame;
-    float f;
-    int b;
+    float roll;
+    int frames;
     int cond;
 };
 
-struct UnitEvent11F8 {
+struct UnitFovEvent {
     int frame;
-    float f;
-    int b;
+    float fov;
+    int frames;
     int cond;
 };
 
-struct UnitEvent11FC {
+struct UnitNearEvent {
     int frame;
-    float f;
+    float distance;
     int cond;
 };
 
-struct UnitEvent1200 {
+struct UnitFarEvent {
     int frame;
-    float f;
+    float distance;
     int cond;
 };
 
 struct UnitHandEvent {
     int frame;
-    int a;
-    int b;
+    int hand;
+    int pose;
     int cond;
 };
 
 struct UnitWeaponEvent {
     int frame;
-    int a;
-    int b;
+    int weapon;
+    int shows;
     int cond;
 };
 
-struct UnitEvent120C {
+struct UnitFaceEvent {
     int frame;
-    int b;
+    int face;
     int cond;
 };
 
-struct UnitEvent1210 {
+struct UnitBlinkEvent {
     int frame;
-    int b;
+    int mode;
     int cond;
 };
 
-struct UnitEvent1214 {
+struct UnitDamageNumberEvent {
     int frame;
-    int a;
-    int b;
-    int c;
+    int kind;
+    int x;
+    int y;
     int cond;
 };
 
-struct UnitEvent1218 {
+struct UnitFieldEvent {
     int frame;
-    int b;
+    int slot;
     int cond;
 };
 
-struct UnitEvent121C {
+struct UnitScreenFadeEvent {
     int frame;
-    int a;
-    int b;
-    int c;
-    int d;
+    int from;
+    int to;
+    int length;
+    int mode;
     int cond;
 };
 
-struct UnitEvent1220 {
+struct UnitHoldEvent {
     int frame;
-    int a;
-    int b;
+    int value;
+    int group;
     int cond;
 };
 
-struct UnitEvent1224 {
+struct UnitFieldFadeEvent {
     int frame;
-    int a;
-    int b;
-    int c;
+    int mode;
+    int unusedValue;
+    int frames;
 };
 
-struct UnitEvent1228 {
+struct UnitFadeEvent {
     int frame;
-    int a;
-    int b;
+    int frames;
+    int fadesIn;
     int cond;
 };
 
-struct UnitEvent122C {
+struct UnitActionVoiceEvent {
     int frame;
-    int b;
+    int mode;
     int cond;
 };
 
 struct UnitMoveEvent {
     int frame;
-    int a;
-    int b;
+    int mode;
+    int kind;
     float x;
     float y;
     float z;
     int cond;
 };
 
-struct UnitEvent1234 {
+struct UnitZoomEvent {
     int frame;
-    int a;
-    float f;
-    int c;
+    int mode;
+    float amount;
+    int frames;
     int cond;
 };
 
-struct UnitEvent1238 {
+struct UnitShiftEvent {
     int frame;
-    int a;
-    int b;
-    int c;
+    int red;
+    int green;
+    int blue;
     int cond;
 };
 
-struct UnitEvent123C {
+struct UnitBloomEvent {
     int frame;
-    int a;
-    int b;
-    int c;
-    int d;
+    int first;
+    int second;
+    int third;
+    int fourth;
     int cond;
 };
 
 struct UnitTextEvent {
     int frame;
     char text[0x60];
-    int value;
+    int frames;
     int cond;
 };
 
-struct UnitEvent1244 {
+struct UnitPropShowEvent {
     int frame;
-    unsigned char a;
-    int b;
+    unsigned char shows;
+    int group;
     int cond;
 };
 
 struct PendingEntry {
-    int id;
+    int frame;
     BattleUnit *owner;
-    int first[2];
-    int second[2];
-    int third[2];
+    int sounds[2];
+    int bones[2];
+    int effects[2];
     int extra;
     PendingEntry()
     {
         extra = -1;
-        id = -1;
+        frame = -1;
         owner = 0;
         for (int i = 0; i < 2; ++i) {
-            third[i] = -1;
-            second[i] = -1;
-            first[i] = -1;
+            effects[i] = -1;
+            bones[i] = -1;
+            sounds[i] = -1;
         }
     }
 };

@@ -1386,24 +1386,24 @@ struct Ar {
 
 inline void Kill(BattleUnit *unit)
 {
-    List_ClearNoFail_0899F058((ListHead *)&unit->cameraEvents);
-    List_ClearNoFail_0899F0B8((ListHead *)&unit->events11DC);
-    List_ClearNoFail_0899F178((ListHead *)&unit->events11E8);
-    List_ClearNoFail_0899F298((ListHead *)&unit->events11F4);
-    List_ClearNoFail_0899F2F8((ListHead *)&unit->events11F8);
-    List_ClearNoFail_0899F358((ListHead *)&unit->events11FC);
-    List_ClearNoFail_0899F3B8((ListHead *)&unit->events1200);
-    List_ClearNoFail_0899F5F8((ListHead *)&unit->events1218);
-    List_ClearNoFail_0899F658((ListHead *)&unit->events121C);
-    List_ClearNoFail_0899F6B8((ListHead *)&unit->events1220);
-    List_ClearNoFail_0899F7D8((ListHead *)&unit->events122C);
-    List_ClearNoFail_0899F598((ListHead *)&unit->events1214);
+    List_ClearNoFail_0899F058((ListHead *)&unit->shotEvents);
+    List_ClearNoFail_0899F0B8((ListHead *)&unit->shakeEvents);
+    List_ClearNoFail_0899F178((ListHead *)&unit->freezeEvents);
+    List_ClearNoFail_0899F298((ListHead *)&unit->rollEvents);
+    List_ClearNoFail_0899F2F8((ListHead *)&unit->fovEvents);
+    List_ClearNoFail_0899F358((ListHead *)&unit->nearEvents);
+    List_ClearNoFail_0899F3B8((ListHead *)&unit->farEvents);
+    List_ClearNoFail_0899F5F8((ListHead *)&unit->fieldEvents);
+    List_ClearNoFail_0899F658((ListHead *)&unit->screenFadeEvents);
+    List_ClearNoFail_0899F6B8((ListHead *)&unit->holdEvents);
+    List_ClearNoFail_0899F7D8((ListHead *)&unit->actionVoiceEvents);
+    List_ClearNoFail_0899F598((ListHead *)&unit->damageNumberEvents);
     List_ClearNoFail_0899F238((ListHead *)&unit->effectEvents);
-    List_ClearNoFail_0899F898((ListHead *)&unit->events1234);
-    List_ClearNoFail_0899F8F8((ListHead *)&unit->events1238);
-    List_ClearNoFail_0899F958((ListHead *)&unit->events123C);
+    List_ClearNoFail_0899F898((ListHead *)&unit->zoomEvents);
+    List_ClearNoFail_0899F8F8((ListHead *)&unit->shiftEvents);
+    List_ClearNoFail_0899F958((ListHead *)&unit->bloomEvents);
     List_ClearNoFail_0899F9B8((ListHead *)&unit->textEvents);
-    List_ClearNoFail_0899FA18((ListHead *)&unit->events1244);
+    List_ClearNoFail_0899FA18((ListHead *)&unit->propShowEvents);
 }
 
 inline bool SetPos(int v)
@@ -2189,24 +2189,15 @@ void Battle_StartReturn(Battle *battle)
 {
     GameCamera_SetMode(g_Camera, 5, 0);
     g_BattleReturnFrames = 0;
-    int index = 0;
-    float speed = 4.0f;
-    BattleUnit **units = battle->units;
-    const int duration = 10;
-    unsigned int cursor = (unsigned int)battle;
-    do {
-        BattleUnit *unit = index < 0 || index >= 4 ? 0 : *units;
-        int *words = (int *)cursor;
-        words[0x338 / sizeof(int)] = 0;
-        if (!words[0x338 / sizeof(int)]) {
+    for (int i = 0; i < 2; i++) {
+        BattleUnit *unit = battle->unitArray.At(i);
+        battle->helpKinds[i] = 0;
+        if (!battle->helpKinds[i]) {
             BattleUnit_StartAction(unit, 2);
-            *(float *)((char *)unit + 0x130) = speed;
-            *(int *)((char *)unit + 0x134) = duration;
+            unit->speed = 4.0f;
+            unit->frames = 10;
         }
-        ++index;
-        ++units;
-        cursor += 4;
-    } while (index < 2);
+    }
 }
 
 struct TimerView {
@@ -2335,26 +2326,26 @@ int Battle_SetUnitAction(Battle *battle, int i, int kind, bool effect, bool now,
         unit->reactFlags |= UNIT_REACT_GUARD;
     if ((battle->unitFlags[i] & UNIT_ACTION_EVEN) || (battle->unitFlags[i] & UNIT_ACTION_BOTH_HIT) ||
         unit->HasCond(UNIT_COND_FOE_GUARDS)) {
-        List_ClearNoFail_0899F058((ListHead *)&unit->cameraEvents);
-        List_ClearNoFail_0899F0B8((ListHead *)&unit->events11DC);
-        List_ClearNoFail_0899F178((ListHead *)&unit->events11E8);
-        List_ClearNoFail_0899F298((ListHead *)&unit->events11F4);
-        List_ClearNoFail_0899F2F8((ListHead *)&unit->events11F8);
-        List_ClearNoFail_0899F358((ListHead *)&unit->events11FC);
-        List_ClearNoFail_0899F3B8((ListHead *)&unit->events1200);
-        List_ClearNoFail_0899F5F8((ListHead *)&unit->events1218);
-        List_ClearNoFail_0899F658((ListHead *)&unit->events121C);
-        List_ClearNoFail_0899F6B8((ListHead *)&unit->events1220);
-        List_ClearNoFail_0899F7D8((ListHead *)&unit->events122C);
-        List_ClearNoFail_0899F598((ListHead *)&unit->events1214);
+        List_ClearNoFail_0899F058((ListHead *)&unit->shotEvents);
+        List_ClearNoFail_0899F0B8((ListHead *)&unit->shakeEvents);
+        List_ClearNoFail_0899F178((ListHead *)&unit->freezeEvents);
+        List_ClearNoFail_0899F298((ListHead *)&unit->rollEvents);
+        List_ClearNoFail_0899F2F8((ListHead *)&unit->fovEvents);
+        List_ClearNoFail_0899F358((ListHead *)&unit->nearEvents);
+        List_ClearNoFail_0899F3B8((ListHead *)&unit->farEvents);
+        List_ClearNoFail_0899F5F8((ListHead *)&unit->fieldEvents);
+        List_ClearNoFail_0899F658((ListHead *)&unit->screenFadeEvents);
+        List_ClearNoFail_0899F6B8((ListHead *)&unit->holdEvents);
+        List_ClearNoFail_0899F7D8((ListHead *)&unit->actionVoiceEvents);
+        List_ClearNoFail_0899F598((ListHead *)&unit->damageNumberEvents);
         List_ClearNoFail_0899F238((ListHead *)&unit->effectEvents);
-        List_ClearNoFail_0899F898((ListHead *)&unit->events1234);
-        List_ClearNoFail_0899F8F8((ListHead *)&unit->events1238);
-        List_ClearNoFail_0899F958((ListHead *)&unit->events123C);
+        List_ClearNoFail_0899F898((ListHead *)&unit->zoomEvents);
+        List_ClearNoFail_0899F8F8((ListHead *)&unit->shiftEvents);
+        List_ClearNoFail_0899F958((ListHead *)&unit->bloomEvents);
         List_ClearNoFail_0899F9B8((ListHead *)&unit->textEvents);
-        List_ClearNoFail_0899FA18((ListHead *)&unit->events1244);
+        List_ClearNoFail_0899FA18((ListHead *)&unit->propShowEvents);
         if (!unit->HasCond(UNIT_COND_FOE_GUARDS))
-            List_ClearNoFail_0899F598((ListHead *)&unit->events1214);
+            List_ClearNoFail_0899F598((ListHead *)&unit->damageNumberEvents);
     }
     return r;
 }

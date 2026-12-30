@@ -28,14 +28,11 @@ void *InfoMatrixGroups_Ctor(void *memory)
 
 void InfoMatrixGroups_Dtor(int groups, int mode)
 {
-    if (groups == 0) {
-        return;
+    if (groups) {
+        InfoMatrixRules_Dtor((void *)(groups + 548), 2);
+        if (mode & 1)
+            Mem_Free((void *)groups);
     }
-    InfoMatrixRules_Dtor((void *)(groups + 548), 2);
-    if ((mode & 1) == 0) {
-        return;
-    }
-    Mem_Free((void *)(groups));
 }
 
 void InfoMatrixGroups_MarkSeen(MenuGroups *menuGroups)

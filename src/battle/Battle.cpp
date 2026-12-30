@@ -1302,24 +1302,24 @@ int Battle_GetVsType(Battle *battle)
 
 inline void Kill(BattleUnit *unit)
 {
-    List_ClearNoFail_0899F058((ListHead *)&unit->cameraEvents);
-    List_ClearNoFail_0899F0B8((ListHead *)&unit->events11DC);
-    List_ClearNoFail_0899F178((ListHead *)&unit->events11E8);
-    List_ClearNoFail_0899F298((ListHead *)&unit->events11F4);
-    List_ClearNoFail_0899F2F8((ListHead *)&unit->events11F8);
-    List_ClearNoFail_0899F358((ListHead *)&unit->events11FC);
-    List_ClearNoFail_0899F3B8((ListHead *)&unit->events1200);
-    List_ClearNoFail_0899F5F8((ListHead *)&unit->events1218);
-    List_ClearNoFail_0899F658((ListHead *)&unit->events121C);
-    List_ClearNoFail_0899F6B8((ListHead *)&unit->events1220);
-    List_ClearNoFail_0899F7D8((ListHead *)&unit->events122C);
-    List_ClearNoFail_0899F598((ListHead *)&unit->events1214);
+    List_ClearNoFail_0899F058((ListHead *)&unit->shotEvents);
+    List_ClearNoFail_0899F0B8((ListHead *)&unit->shakeEvents);
+    List_ClearNoFail_0899F178((ListHead *)&unit->freezeEvents);
+    List_ClearNoFail_0899F298((ListHead *)&unit->rollEvents);
+    List_ClearNoFail_0899F2F8((ListHead *)&unit->fovEvents);
+    List_ClearNoFail_0899F358((ListHead *)&unit->nearEvents);
+    List_ClearNoFail_0899F3B8((ListHead *)&unit->farEvents);
+    List_ClearNoFail_0899F5F8((ListHead *)&unit->fieldEvents);
+    List_ClearNoFail_0899F658((ListHead *)&unit->screenFadeEvents);
+    List_ClearNoFail_0899F6B8((ListHead *)&unit->holdEvents);
+    List_ClearNoFail_0899F7D8((ListHead *)&unit->actionVoiceEvents);
+    List_ClearNoFail_0899F598((ListHead *)&unit->damageNumberEvents);
     List_ClearNoFail_0899F238((ListHead *)&unit->effectEvents);
-    List_ClearNoFail_0899F898((ListHead *)&unit->events1234);
-    List_ClearNoFail_0899F8F8((ListHead *)&unit->events1238);
-    List_ClearNoFail_0899F958((ListHead *)&unit->events123C);
+    List_ClearNoFail_0899F898((ListHead *)&unit->zoomEvents);
+    List_ClearNoFail_0899F8F8((ListHead *)&unit->shiftEvents);
+    List_ClearNoFail_0899F958((ListHead *)&unit->bloomEvents);
     List_ClearNoFail_0899F9B8((ListHead *)&unit->textEvents);
-    List_ClearNoFail_0899FA18((ListHead *)&unit->events1244);
+    List_ClearNoFail_0899FA18((ListHead *)&unit->propShowEvents);
 }
 
 struct Step {

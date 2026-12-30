@@ -263,19 +263,16 @@ bool SgDir_IsState(ScreenState *state, ScreenStateFunc method)
 
 void SgDir_LoadAssets(SgDir *dir)
 {
-    int loaded;
-
-    if (dir->state.phase == 0) {
-        g_SgDirText.data = 0;
-        g_SgDirText.size = 0;
-        loaded = (int)LayoutRes_Load(s_interface_sg_dir_sg_dir_all_dat, 0x428, (int)1);
-        if (((loaded == 0) || (loaded = (int)ResTable_Add(s_interface_sg_dir_sg_dir_mot_mob, 0x428), loaded == 0)) ||
-            (loaded = TexBank_Load(s_interface_sg_dir_sg_dir_txb, 0x266, 0), loaded == 0)) {
-            SgDir_SetState(&dir->state, SgDir_Unload_method, 0);
-        } else {
-            Sound_LoadBank(g_Sound, 0xd);
-            SgDir_SetState(&dir->state, SgDir_UpdateOpen_method, 0);
-        }
+    if (dir->state.phase)
+        return;
+    g_SgDirText.data = 0;
+    g_SgDirText.size = 0;
+    if (!LayoutRes_Load(s_interface_sg_dir_sg_dir_all_dat, 0x428, (int)1) ||
+        !ResTable_Add(s_interface_sg_dir_sg_dir_mot_mob, 0x428) ||
+        !TexBank_Load(s_interface_sg_dir_sg_dir_txb, 0x266, 0)) {
+        SgDir_SetState(&dir->state, SgDir_Unload_method, 0);
+    } else {
+        Sound_LoadBank(g_Sound, 0xd);
+        SgDir_SetState(&dir->state, SgDir_UpdateOpen_method, 0);
     }
-    return;
 }

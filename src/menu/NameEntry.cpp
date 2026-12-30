@@ -856,8 +856,6 @@ void NameEntry_MoveFamilyNameCursorLeft(NameEntry *entry)
 
 void NameEntry_MoveGivenNameCursorLeft(NameEntry *entry)
 {
-    int newCursor;
-
     if (entry->givenCursor == 0) {
         entry->edited = 0;
     } else if (entry->givenCursor < 0) {
@@ -865,9 +863,7 @@ void NameEntry_MoveGivenNameCursorLeft(NameEntry *entry)
         return;
     }
     Se_Play(10);
-    newCursor = entry->givenCursor + -1;
-    entry->givenCursor = newCursor;
-    if (newCursor < 0) {
+    if (--entry->givenCursor < 0) {
         entry->givenCursor = 0;
         NameEntry_MoveFamilyNameCursorLeft(entry);
     }

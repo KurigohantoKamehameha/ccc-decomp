@@ -600,7 +600,7 @@ int *ScriptOp_BattleUnit(Script *script)
         MoveUnit(script, unit);
         break;
     case 82:
-        if (((Script *)unit->script)->subs->pc)
+        if (unit->script->subs->pc)
             return 0;
         script->pc += 1;
         break;
