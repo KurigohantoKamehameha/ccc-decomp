@@ -1,0 +1,15 @@
+// The language the game is shown in. It can change at any time while the game runs, so nothing may keep a text of its own:
+// ask again whenever something is drawn.
+#ifndef PORT_LANGUAGE_H
+#define PORT_LANGUAGE_H
+
+typedef enum Language {
+    LANGUAGE_JAPANESE,
+    LANGUAGE_ENGLISH,
+    LANGUAGE_COUNT
+} Language;
+
+Language Language_Get(void);
+void Language_Set(Language language);
+
+#endif

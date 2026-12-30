@@ -68,3 +68,57 @@ void Codec_Close(Codec *codec)
     avcodec_free_context(&codec->context);
     av_free(codec);
 }
+
+struct VideoCodec {
+    AVCodecContext *context;
+    AVPacket *packet;
+    AVFrame *frame;
+};
+
+VideoCodec *VideoCodec_Open(void)
+{
+    const AVCodec *decoder = avcodec_find_decoder(AV_CODEC_ID_H264);
+    VideoCodec *codec = av_mallocz(sizeof(*codec));
+    codec->context = avcodec_alloc_context3(decoder);
+    codec->packet = av_packet_alloc();
+    codec->frame = av_frame_alloc();
+    if (!decoder || avcodec_open2(codec->context, decoder, 0) < 0) {
+        VideoCodec_Close(codec);
+        return 0;
+    }
+    return codec;
+}
+
+int VideoCodec_Decode(VideoCodec *codec, const uint8_t *data, int size, CodecPicture *picture)
+{
+    AVFrame *frame = codec->frame;
+    int i;
+    codec->packet->data = (uint8_t *)data;
+    codec->packet->size = size;
+    avcodec_send_packet(codec->context, size ? codec->packet : 0);
+    if (avcodec_receive_frame(codec->context, frame) < 0 || frame->format != AV_PIX_FMT_YUV420P)
+        return 0;
+    for (i = 0; i < 3; i++) {
+        picture->planes[i] = frame->data[i];
+        picture->strides[i] = frame->linesize[i];
+    }
+    picture->width = frame->width;
+    picture->height = frame->height;
+    return 1;
+}
+
+void VideoCodec_Reset(VideoCodec *codec)
+{
+    avcodec_flush_buffers(codec->context);
+}
+
+void VideoCodec_Close(VideoCodec *codec)
+{
+    if (!codec)
+        return;
+    codec->packet->data = 0;
+    av_packet_free(&codec->packet);
+    av_frame_free(&codec->frame);
+    avcodec_free_context(&codec->context);
+    av_free(codec);
+}

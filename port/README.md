@@ -5,7 +5,7 @@ copied. Everything the game shipped with is compiled too, including its graphics
 system calls have to be replaced.
 
 **State:** on 32-bit Windows and Linux the game installs its data from a disc image once and then runs without it in a window, shows its logos and title screen and can be
-played into the prologue. Sound effects, music and voices play. There are no system dialogs, so nothing can be saved.
+played into the prologue. Sound, movies and saves work. Dungeons and battles are not tried out yet.
 
 ## Layers
 
@@ -14,7 +14,9 @@ src/                 the game, gu, CRI and sound libraries, shared with the PSP 
 port/compat/         what other compilers lack: vector unit, C++ runtime differences, a few C functions
 port/psp/            the PSP's system calls (kernel, display lists, audio, files, ...), the same for every platform
 port/install/        copies the game's data from a disc image
-port/codec/          decoders for music and voices, through a small FFmpeg or none at all
+port/codec/          decoders for music, voices and movies, through a small FFmpeg or none at all
+port/dialog/         the system's own windows: list of saves and messages, and the save files
+port/language.h      which language is on; it can change while the game runs
 port/platform/       what a machine has to provide: window, input, sound output, files, threads (platform.h)
 port/platform/sdl/   Windows and Linux with window, keyboard and gamepad, on SDL3
 port/platform/null/  a platform that does nothing; copy it to start a new one
@@ -43,7 +45,7 @@ cmake --preset windows-x86 && cmake --build --preset windows-x86      # needs Mi
 
 Point `SDL3_DIR` at SDL3's `cmake` folder when CMake does not find it.
 
-Music and voices are stored as ATRAC3plus. The port decodes them with FFmpeg 7.1 (LGPL 2.1 or later), cut down to two decoders without
+Music and voices are stored as ATRAC3plus, the movies as H.264. The port decodes them with FFmpeg 7.1 (LGPL 2.1 or later), cut down to these decoders without
 processor-specific code; it adds less than 1 MB. Without it everything still builds and runs, only silent in those places.
 
 ```
@@ -57,6 +59,9 @@ cmake --preset windows-x86 -DFFMPEG_DIR=/path/to/ffmpeg-windows
 At its first start the program asks for your own disc image (`.iso`) and copies the three files the game reads, about 1 GB, into `data/` next
 to itself. The image is not needed after that. Dropping an image on the program or `ccc --install game.iso` installs it again. The
 environment variables `CCC_DATA_FOLDER` and `CCC_SAVE_FOLDER` choose other folders.
+
+Each save is one file in `save/`, named after its place in the list (`NPJH50505DATA00.sav`). For the bonus of a finished Fate/Extra, copy its
+save folder from the PSP (`NPJH50247DATA00`) into `save/`.
 
 | Keyboard | PSP |
 |---|---|
@@ -117,9 +122,6 @@ new platform until something in `psp/` calls them.
 ## Next
 
 1. The rest of the game's pictures: compare fields, battles and models with the original.
-2. System dialogs with saves.
-3. Echo in the sound mixer.
-4. Movies.
-5. A renderer for graphics cards. It replaces `psp/raster.c` only; `ge.c` and `vertex.c` stay.
+2. A renderer for graphics cards. It replaces `psp/raster.c` only; `ge.c` and `vertex.c` stay.
 
 `psp/imports.txt` has all 170 system calls by service. A call counts as written as soon as a file in `psp/` defines it.

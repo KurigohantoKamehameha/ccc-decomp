@@ -3,6 +3,7 @@
 #include "game/save_data_params.h"
 #include "game/utility_status.h"
 
+#include "../language.h"
 #include "../psp/kernel.h"
 #include "overlay.h"
 #include "save_file.h"
@@ -78,8 +79,7 @@ typedef enum TextId {
     TEXT_COUNT
 } TextId;
 
-// The game says which language it wants: 0 is Japanese.
-static const char *const s_Texts[TEXT_COUNT][2] = {
+static const char *const s_Texts[TEXT_COUNT][LANGUAGE_COUNT] = {
     [TEXT_SAVE] = {"セーブ", "Save"},
     [TEXT_LOAD] = {"ロード", "Load"},
     [TEXT_DELETE] = {"削除", "Delete"},
@@ -116,9 +116,10 @@ typedef struct Slot {
 
 // Only one dialog can be open at a time, as on the PSP.
 static int s_Status;
-static int s_Language;
 static Step s_Step;
-static char s_Message[0x200];
+// Either one of our own texts, or one of the game's when s_GameMessage is set
+static TextId s_Message;
+static char s_GameMessage[0x200];
 static int s_HasNo;
 static int s_IsNoChosen;
 static unsigned int s_OldButtons;
@@ -136,15 +137,14 @@ static int s_ResultAfter;
 
 static const char *GetText(TextId id)
 {
-    return s_Texts[id][s_Language ? 1 : 0];
+    return s_Texts[id][Language_Get()];
 }
 
-static void Open(int language)
+static void Open(void)
 {
     PlatformPad pad;
     Platform_ReadPad(&pad);
     s_Status = UTILITY_STARTING;
-    s_Language = language;
     // What is held now belongs to the menu before.
     s_OldButtons = pad.buttons;
     s_Save = 0;
@@ -169,18 +169,19 @@ static int ShutDown(void)
     return 0;
 }
 
-static void ShowMessage(Step step, const char *text)
+static void ShowMessage(Step step, TextId text)
 {
     s_Step = step;
     s_HasNo = step == STEP_ASK;
     s_IsNoChosen = 0;
-    snprintf(s_Message, sizeof(s_Message), "%s", text);
+    s_Message = text;
+    s_GameMessage[0] = 0;
 }
 
 static void Tell(TextId text, int result)
 {
     s_ResultAfter = result;
-    ShowMessage(STEP_TELL, GetText(text));
+    ShowMessage(STEP_TELL, text);
 }
 
 static unsigned int ReadPresses(void)
@@ -205,11 +206,11 @@ static void DrawMessage(void)
 {
     const int size = 14;
     const int top = 96;
-    char lines[sizeof(s_Message)];
+    char lines[sizeof(s_GameMessage)];
     char *line = lines;
     int y = top + 16;
     Overlay_Fill(60, top, 360, 80, COLOR_BOX);
-    snprintf(lines, sizeof(lines), "%s", s_Message);
+    snprintf(lines, sizeof(lines), "%s", s_GameMessage[0] ? s_GameMessage : GetText(s_Message));
     while (line) {
         char *next = strchr(line, '\n');
         int width;
@@ -320,7 +321,7 @@ static void UpdateList(unsigned int pressed)
                                 : s_Save->mode == SAVE_DATA_LIST_LOAD ? TEXT_ASK_LOAD
                                 : s_Slots[s_Chosen].isUsed            ? TEXT_ASK_REPLACE
                                                                       : TEXT_ASK_SAVE;
-        ShowMessage(STEP_ASK, GetText(question));
+        ShowMessage(STEP_ASK, question);
         return;
     }
     if (pressed & (PAD_UP | PAD_DOWN))
@@ -387,7 +388,7 @@ static void FindSlots(void)
 
 int sceUtilitySavedataInitStart(SaveDataParams *params)
 {
-    Open(params->language);
+    Open();
     s_Save = params;
     FindSlots();
     s_Step = STEP_LIST;
@@ -436,12 +437,13 @@ int sceUtilitySavedataShutdownStart(void)
 
 int sceUtilityMsgDialogInitStart(MsgDialogParam *params)
 {
-    char number[32];
-    Open(((SaveDataParams *)params)->language);
+    Open();
     s_Dialog = params;
-    snprintf(number, sizeof(number), "%08X", (unsigned int)params->err);
-    ShowMessage(params->flags & MSG_DIALOG_YES_NO ? STEP_ASK : STEP_TELL,
-        params->mode == MSG_DIALOG_ERROR ? number : params->msg);
+    ShowMessage(params->flags & MSG_DIALOG_YES_NO ? STEP_ASK : STEP_TELL, TEXT_YES);
+    if (params->mode == MSG_DIALOG_ERROR)
+        snprintf(s_GameMessage, sizeof(s_GameMessage), "%08X", (unsigned int)params->err);
+    else
+        snprintf(s_GameMessage, sizeof(s_GameMessage), "%s", params->msg);
     s_IsNoChosen = s_HasNo && params->flags & MSG_DIALOG_DEFAULT_NO;
     return 0;
 }
@@ -479,9 +481,9 @@ int sceUtilityMsgDialogShutdownStart(void)
 // The port has everything on the disk already, so the game's data install only gets an answer.
 int sceUtilityGamedataInstallInitStart(SaveDataParams *params)
 {
-    Open(params->language);
+    Open();
     s_InstallResult = &params->result;
-    ShowMessage(STEP_TELL, GetText(TEXT_NO_INSTALL));
+    ShowMessage(STEP_TELL, TEXT_NO_INSTALL);
     return 0;
 }
 
