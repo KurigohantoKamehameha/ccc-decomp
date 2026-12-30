@@ -725,6 +725,51 @@ inline void SetFade(Surface &s, int k)
     s.color = a << 24 | ((s.color >> 16) & 0xFF) << 16 | ((s.color >> 8) & 0xFF) << 8 | (s.color & 0xFF);
 }
 
+static inline void DrawSlash(MainMenu *menu, int i, Pos &pos, LayoutColor &color)
+{
+    *(Pos *)&menu->slashes[i].pos = pos;
+    menu->slashes[i].color = color.word;
+    menu->slashes[i].Draw();
+}
+
+static inline void DrawGauge(Gauge *gauge, float rate, Pos &pos, LayoutColor &color)
+{
+    Gauge_SetRate(gauge, rate);
+    Gauge_SetPos(gauge, (const Pos2W *)&pos);
+    Gauge_SetColor(gauge, color.word);
+    Gauge_Draw(gauge);
+}
+
+static inline int FirstTextOfGroup(int group)
+{
+    int id = group + 1;
+    switch (group) {
+    case 7:
+        id = 7;
+        break;
+    case 8:
+        id = 8;
+        break;
+    case 6:
+        switch (g_Save.servantId) {
+        case CHARA_SABER:
+            id = 10;
+            break;
+        case CHARA_ARCHER:
+            id = 11;
+            break;
+        case CHARA_CASTER:
+            id = 12;
+            break;
+        case CHARA_GILGAMESH:
+            id = 13;
+            break;
+        }
+        break;
+    }
+    return id;
+}
+
 void MainMenu_Draw(MainMenu *menu)
 {
     if (menu->equipRequested == 1) {
@@ -760,31 +805,7 @@ void MainMenu_Draw(MainMenu *menu)
                 break;
             }
             int a = st.group;
-            int id = a + 1;
-            switch (a) {
-            case 7:
-                id = 7;
-                break;
-            case 8:
-                id = 8;
-                break;
-            case 6:
-                switch (g_Save.servantId) {
-                case CHARA_SABER:
-                    id = 10;
-                    break;
-                case CHARA_ARCHER:
-                    id = 11;
-                    break;
-                case CHARA_CASTER:
-                    id = 12;
-                    break;
-                case CHARA_GILGAMESH:
-                    id = 13;
-                    break;
-                }
-                break;
-            }
+            int id = FirstTextOfGroup(a);
             id *= 10;
             int fb = 9;
             int t1 = n > 0 ? id : -1;
@@ -877,9 +898,7 @@ void MainMenu_Draw(MainMenu *menu)
             LayoutColor c = Layout_GetPartColorNamed(l2, g_MainMenuSharNo0000Part);
             t.x = a.x - 42.0f;
             t.y = a.y;
-            *(Pos *)&menu->slashes[0].pos = t;
-            menu->slashes[0].color = c.word;
-            menu->slashes[0].Draw();
+            DrawSlash(menu, 0, t, c);
             a.x += -28.0f;
             a.y += 2.0f;
             t.x = 12.0f;
@@ -895,10 +914,7 @@ void MainMenu_Draw(MainMenu *menu)
             Layout_ReadPartPos(l2, g_MainMenuMainHpGatePart, p);
             LayoutColor gc = Layout_GetPartColorNamed(l2, g_MainMenuMainHpGatePart);
             float r = v1 <= 0 ? 0.0f : (float)v2 / (float)v1;
-            Gauge_SetRate(&menu->gauges[0], r);
-            Gauge_SetPos((Gauge *)&menu->gauges[0], (const Pos2W *)&p);
-            Gauge_SetColor(&menu->gauges[0], gc.word);
-            Gauge_Draw(&menu->gauges[0]);
+            DrawGauge(&menu->gauges[0], r, p, gc);
         }
         {
             int v1 = stat->maxMp, v2 = stat->mp;
@@ -909,9 +925,7 @@ void MainMenu_Draw(MainMenu *menu)
             LayoutColor c = Layout_GetPartColorNamed(l2, g_MainMenuSharNo0001Part2);
             t.x = a.x - 42.0f;
             t.y = a.y;
-            *(Pos *)&menu->slashes[1].pos = t;
-            menu->slashes[1].color = c.word;
-            menu->slashes[1].Draw();
+            DrawSlash(menu, 1, t, c);
             a.x += -28.0f;
             a.y += 2.0f;
             t.x = 12.0f;
@@ -927,10 +941,7 @@ void MainMenu_Draw(MainMenu *menu)
             Layout_ReadPartPos(l2, g_MainMenuMainMpGage00Part, p);
             LayoutColor gc = Layout_GetPartColorNamed(l2, g_MainMenuMainMpGage00Part);
             float r = v1 <= 0 ? 0.0f : (float)v2 / (float)v1;
-            Gauge_SetRate(&menu->gauges[1], r);
-            Gauge_SetPos((Gauge *)&menu->gauges[1], (const Pos2W *)&p);
-            Gauge_SetColor(&menu->gauges[1], gc.word);
-            Gauge_Draw(&menu->gauges[1]);
+            DrawGauge(&menu->gauges[1], r, p, gc);
         }
         {
             int v1 = para->maxMp, v2 = para->mp;
@@ -941,9 +952,7 @@ void MainMenu_Draw(MainMenu *menu)
             LayoutColor c = Layout_GetPartColorNamed(l2, g_MainMenuSharNo0002Part2);
             t.x = b.x - 42.0f;
             t.y = b.y;
-            *(Pos *)&menu->slashes[2].pos = t;
-            menu->slashes[2].color = c.word;
-            menu->slashes[2].Draw();
+            DrawSlash(menu, 2, t, c);
             Number_CountDigits(v1);
             a.x += -28.0f;
             a.y += 2.0f;
@@ -961,10 +970,7 @@ void MainMenu_Draw(MainMenu *menu)
             Layout_ReadPartPos(l2, g_MainMenuMainMpGage01Part, p);
             LayoutColor gc = Layout_GetPartColorNamed(l2, g_MainMenuMainMpGage01Part);
             float r = v1 <= 0 ? 0.0f : (float)v2 / (float)v1;
-            Gauge_SetRate(&menu->gauges[2], r);
-            Gauge_SetPos((Gauge *)&menu->gauges[2], (const Pos2W *)&p);
-            Gauge_SetColor(&menu->gauges[2], gc.word);
-            Gauge_Draw(&menu->gauges[2]);
+            DrawGauge(&menu->gauges[2], r, p, gc);
         }
     }
     MainMenu_PollPacks();

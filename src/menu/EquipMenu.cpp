@@ -373,6 +373,41 @@ static inline void InitSlotIcon(EquipMenu *menu, int i, Pos2 &p1)
     On(&menu->slotEquippedMarks[i]);
 }
 
+static inline void PlaySlotMotion(EquipMenu *menu, EquipMenuParams &params)
+{
+    if (params.slot == 0)
+        Layout_PlayMotion(&menu->layout, 4, 1, 0);
+    else
+        Layout_PlayMotion(&menu->layout, 3, 1, 0);
+}
+
+static inline void InitCountMark(EquipMenu *menu, int i, Pos2 &pos)
+{
+    pos.y = pos.x = 0.0f;
+    (*(Pos2 *)&menu->countMarks[i].pos) = pos;
+    SetF28(&menu->countMarks[i], 14);
+    Or(&menu->countMarks[i], g_SurfaceHidden);
+    Surface_SetResource(&menu->countMarks[i], 0x1340044);
+    On(&menu->countMarks[i]);
+}
+
+static inline void InitSkillIcon(EquipMenu *menu, int i, Pos2 &pos)
+{
+    pos.y = pos.x = 0.0f;
+    (*(Pos2 *)&menu->skillIcons[i].pos) = pos;
+    SetF28(&menu->skillIcons[i], 14);
+    Alpha(&menu->skillIcons[i], 0);
+    Surface_SetResource(&menu->skillIcons[i], 0x134000E);
+    On(&menu->skillIcons[i]);
+}
+
+static inline void ShowLockedMessage(EquipMenu *menu, int id)
+{
+    void *message = (void *)Chunk_Find(&menu->text, id);
+    if (message)
+        PopupDialog_SetText(&menu->dialog, (const char *)message, 0);
+}
+
 void EquipMenu_UpdateMain(EquipMenu *menu)
 {
     switch (menu->state.phase) {
@@ -387,12 +422,7 @@ void EquipMenu_UpdateMain(EquipMenu *menu)
             InitEquipParts(menu, v);
             for (int i = 0; i < 5; i++) {
                 Pos2 p0;
-                p0.y = p0.x = 0.0f;
-                (*(Pos2 *)&menu->countMarks[i].pos) = p0;
-                SetF28(&menu->countMarks[i], 14);
-                Or(&menu->countMarks[i], g_SurfaceHidden);
-                Surface_SetResource(&menu->countMarks[i], 0x1340044);
-                On(&menu->countMarks[i]);
+                InitCountMark(menu, i, p0);
             }
             for (int i = 0; i < 2; i++) {
                 Pos2 p1;
@@ -409,12 +439,7 @@ void EquipMenu_UpdateMain(EquipMenu *menu)
             }
             for (int i = 0; i < 2; i++) {
                 Pos2 p3;
-                p3.y = p3.x = 0.0f;
-                (*(Pos2 *)&menu->skillIcons[i].pos) = p3;
-                SetF28(&menu->skillIcons[i], 14);
-                Alpha(&menu->skillIcons[i], 0);
-                Surface_SetResource(&menu->skillIcons[i], 0x134000E);
-                On(&menu->skillIcons[i]);
+                InitSkillIcon(menu, i, p3);
             }
             for (int i = 0; i < 6; i++) {
                 Pos2 p4;
@@ -455,10 +480,7 @@ void EquipMenu_UpdateMain(EquipMenu *menu)
             int tab = p.slot;
             if (MenuInput_SelectUpDown(&tab, 1, 0, 1) && tab != p.slot) {
                 p.slot = tab;
-                if (p.slot == 0)
-                    Layout_PlayMotion(&menu->layout, 4, 1, 0);
-                else
-                    Layout_PlayMotion(&menu->layout, 3, 1, 0);
+                PlaySlotMotion(menu, p);
             }
             EquipMenu_SetParam(&menu->state, &p);
         }
@@ -491,10 +513,7 @@ void EquipMenu_UpdateMain(EquipMenu *menu)
         if (Layout_IsMotionStopAt(&menu->layout, 5) == 1) {
             Layout_ResetParts(&menu->layout);
             EquipMenuParams p = menu->params;
-            if (p.slot == 0)
-                Layout_PlayMotion(&menu->layout, 4, 1, 0);
-            else
-                Layout_PlayMotion(&menu->layout, 3, 1, 0);
+            PlaySlotMotion(menu, p);
             Layout_SkipToEnd(&menu->layout);
             Task_SetPhase(&menu->state, 2);
         }
@@ -524,18 +543,14 @@ void EquipMenu_UpdateMain(EquipMenu *menu)
                     if (!Equip_IsEquipped(it)) {
                         if (args->slot == 0) {
                             if (Equip_IsSlot0Locked()) {
-                                void *c = (void *)Chunk_Find(&menu->text, 10);
-                                if (c)
-                                    PopupDialog_SetText(&menu->dialog, (const char *)c, 0);
+                                ShowLockedMessage(menu, 10);
                             } else if (Equip_TrySetSlot0((EquipParam *)it)) {
                                 se = 24;
                                 Task_SetPhase(&menu->state, 12);
                             }
                         } else if (args->slot == 1) {
                             if (Equip_IsSlot1Locked()) {
-                                void *c = (void *)Chunk_Find(&menu->text, 11);
-                                if (c)
-                                    PopupDialog_SetText(&menu->dialog, (const char *)c, 0);
+                                ShowLockedMessage(menu, 11);
                             } else if (Equip_TrySetSlot1((EquipParam *)it)) {
                                 se = 24;
                                 Task_SetPhase(&menu->state, 12);

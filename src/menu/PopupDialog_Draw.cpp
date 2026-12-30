@@ -154,6 +154,21 @@ static inline void MoveLeftOf(PopupDialog *popupDialog, Point &pos, float half)
     pos += *(const Point *)&popupDialog->offset;
 }
 
+static inline void DrawFrame(PopupDialog *popupDialog, Layout *l)
+{
+    Layout_SetLayer(l, popupDialog->layer);
+    Layout_SetPriority(l, 10);
+    SetP(*(Point *)&popupDialog->layout.pos, *(const Point *)&popupDialog->offset);
+    Layout_Draw(l);
+}
+
+static inline void DrawIndicator(PopupDialog *popupDialog, Layout *l, LayoutColor &color)
+{
+    color = Layout_GetPartColorNamed(l, g_PopupDialogSharCsr00Part);
+    SetAllPartColor(&popupDialog->indicator, color);
+    MenuIndicator_Draw(&popupDialog->indicator);
+}
+
 extern "C" void PopupDialog_Draw(PopupDialog *popupDialog)
 {
     if ((popupDialog->mode != 0 || (*(int *)&g_GameState) == 0) && popupDialog->mode != -1 && popupDialog->state != 0) {
@@ -162,19 +177,14 @@ extern "C" void PopupDialog_Draw(PopupDialog *popupDialog)
             TexColorVertex v[4];
             DimScreen(popupDialog, v);
         }
-        Layout_SetLayer(l, popupDialog->layer);
-        Layout_SetPriority(l, 10);
-        SetP(*(Point *)&popupDialog->layout.pos, *(const Point *)&popupDialog->offset);
-        Layout_Draw(l);
-        LayoutColor c = Layout_GetPartColorNamed(l, g_PopupDialogSharCsr00Part);
-        SetAllPartColor(&popupDialog->indicator, c);
-        MenuIndicator_Draw(&popupDialog->indicator);
+        DrawFrame(popupDialog, l);
+        LayoutColor c;
+        DrawIndicator(popupDialog, l, c);
         switch (popupDialog->mode) {
         case 1: {
             float half = Half(popupDialog->messages[0], -1);
-            Point pos;
+            Point pos, off;
             const char *t = popupDialog->messages[0];
-            Point off;
             off.Set(-half, 0.0f);
             Layout_DrawTextNamed(l, g_PopupDialogFont00Part, &g_LayoutTextScale, popupDialog->messages[0],
                 (const Vec2 *)&(pos = off + *(const Point *)&popupDialog->offset), 16, 3, -1, false);
@@ -207,9 +217,8 @@ extern "C" void PopupDialog_Draw(PopupDialog *popupDialog)
         case 3:
         case 4: {
             float half = Half(popupDialog->messages[0], -1);
-            Point pos;
+            Point pos, off;
             const char *t = popupDialog->messages[0];
-            Point off;
             off.Set(-half, 0.0f);
             Two col;
             Layout_DrawTextNamed(l, g_PopupDialogFont03Part, &g_LayoutTextScale, popupDialog->messages[0],
@@ -231,8 +240,7 @@ extern "C" void PopupDialog_Draw(PopupDialog *popupDialog)
         case 6: {
             float h0 = Half(popupDialog->messages[0], 0);
             float h1 = HalfOfSecondLine(popupDialog);
-            Point pos;
-            Point off;
+            Point pos, off;
             Point p(0.0f, 0.0f);
             Layout_GetPartPos(l, Layout_FindPart((Layout *)l, g_PopupDialogFont03Part2), (Vec2 *)&p);
             Point p0(p);

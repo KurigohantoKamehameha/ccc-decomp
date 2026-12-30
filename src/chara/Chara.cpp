@@ -343,6 +343,133 @@ static inline void LoadMouthTextures(int id, Actor *data, Actor *actor)
     }
 }
 
+static inline void HideWeapons(Actor *actor)
+{
+    Actor_ShowWeapon(actor, 0, 0);
+    Actor_ShowWeapon(actor, 1, 0);
+    Actor_ShowWeapon(actor, 2, 0);
+    Actor_ShowWeapon(actor, 3, 0);
+    Actor_ShowWeapon(actor, 4, 0);
+    Actor_ShowWeapon(actor, 5, 0);
+    Actor_ShowWeapon(actor, 6, 0);
+}
+
+static inline void BuildModelPath(char *path, Actor *data, Actor *actor, const char *name, int variant)
+{
+    if (data->scriptSlot >= 0) {
+        if (actor->assetFlags & ACTOR_ASSET_EX_VERSION)
+            sprintf(path, s_chr_s_04d_1d_1d_psp_ex_Im, name, variant, data->scriptSlot, 0);
+        else
+            sprintf(path, s_chr_s_04d_1d_1d_psp_Im, name, variant, data->scriptSlot, 0);
+    } else
+        sprintf(path, s_chr_s_04d_psp_Im, name, variant);
+}
+
+static inline void BuildMotionPath(char *path, Actor *data, Actor *actor, const char *name)
+{
+    if (data->scriptSlot >= 0) {
+        if (actor->assetFlags & ACTOR_ASSET_EX_VERSION)
+            sprintf(path, s_chr_s_0002_d_ex_mob, name, data->scriptSlot);
+        else
+            sprintf(path, s_chr_s_0002_d_mob, name, data->scriptSlot);
+    } else
+        sprintf(path, s_chr_s_0002_mob, name);
+}
+
+static inline void LoadEyeTextures(int id, Actor *data, Actor *actor)
+{
+    if (actor->settings->flags & ACTOR_SETTING_EYE_TEXTURES) {
+        char buf[0x80];
+        memset(buf, 0, 0x80);
+        if (data->scriptSlot >= 0)
+            sprintf(buf, s_chr_s_0002_d_txb, Chara_GetName(id), data->scriptSlot);
+        else
+            sprintf(buf, s_chr_s_0002_txb, Chara_GetName(id));
+        ActorTextures_Load(&actor->eyeTextures, buf);
+    }
+}
+
+static inline void PosePartnerHands(int id, Actor *actor)
+{
+    switch (id) {
+    case 17:
+    case 18:
+    case 21:
+    case 22:
+    case 23:
+    case 24:
+    case 27:
+    case 28:
+    case 29:
+    case 30:
+        Actor_SetHands(actor, 0, 1, 0);
+        Actor_SetHands(actor, 1, 1, 0);
+        break;
+    }
+}
+
+static inline void AddLookAt(int side, int id, Actor *actor)
+{
+    Actor_ClearButtons(actor);
+    ActorLink *link = &g_ActorMgr[side].node;
+    Actor *leader = link->next->actor;
+    actor->owner = leader;
+    actor->nearestTarget = 0;
+    Actor_CreateLookPose(actor);
+    if (!CharaId_IsSilentServant(id))
+        Actor_InitLookAt(actor);
+}
+
+static inline void BindScripts(Actor *actor)
+{
+    for (int i = 0; i < actor->script.subCount; i++) {
+        actor->script.subs[i].owner = &actor->script;
+        actor->script.subs[i].base = actor->script.base;
+    }
+}
+
+static inline void UseBaseModel(Actor *actor)
+{
+    switch (actor->settings->baseModel) {
+    case 0:
+        Model_SetBaseModel(&actor->model, &g_CommonModelA);
+        break;
+    case 1:
+        Model_SetBaseModel(&actor->model, &g_CommonModelB);
+        break;
+    }
+}
+
+static inline void SetBaseMotions(Actor *actor)
+{
+    if (actor->settings->baseModel == 0)
+        MotionSet_SetPak(actor->motionSet, 2, CommonUi_GetMotionPak(0));
+    else if (actor->settings->baseModel == 1)
+        MotionSet_SetPak(actor->motionSet, 2, CommonUi_GetMotionPak(1));
+}
+
+static inline void SetIds(Actor *actor, int side, int kind, int id, int slot, int flags)
+{
+    actor->id = id;
+    actor->kind = kind;
+    actor->scriptSlot = kind;
+    actor->group = side;
+    actor->flags = 0;
+    actor->assetFlags = 0;
+    actor->linkId = slot;
+    actor->assetFlags |= flags;
+}
+
+static inline void HideGlasses(int id, Actor *actor)
+{
+    switch (id) {
+    case 0:
+    case 1:
+        Actor_ShowGlasses(actor, 0);
+        break;
+    }
+}
+
 Actor *Chara_LoadModel(int side, int kind, int id, int slot, int charaId, bool player, int arg6, int arg7, int unused,
     int num, int variant, bool quiet, bool force, bool alt, bool async)
 {
@@ -369,14 +496,7 @@ Actor *Chara_LoadModel(int side, int kind, int id, int slot, int charaId, bool p
         DList_InsertBefore((DListNode *)&g_ActorMgr[side].link, (DListNode *)&actor->link);
         actor->owner = &g_ActorMgr[side];
     }
-    actor->id = id;
-    actor->kind = kind;
-    actor->scriptSlot = kind;
-    actor->group = side;
-    actor->flags = 0;
-    actor->assetFlags = 0;
-    actor->linkId = slot;
-    actor->assetFlags |= flags;
+    SetIds(actor, side, kind, id, slot, flags);
     if ((g_GameState.flags) & GAME_DUNGEON)
         Actor_SetDrawDistance(actor, 23.0f);
     else
@@ -392,10 +512,7 @@ Actor *Chara_LoadModel(int side, int kind, int id, int slot, int charaId, bool p
         actor->script.subs = Scripts(actor->script.subCount);
     } else
         actor->script.subs = (Script *)__vec_new(0, actor->script.subCount, 0xE0, Script_Init);
-    for (int i = 0; i < actor->script.subCount; i++) {
-        actor->script.subs[i].owner = &actor->script;
-        actor->script.subs[i].base = actor->script.base;
-    }
+    BindScripts(actor);
     actor->script.exitCode = 0;
     actor->actions = (int *)(actor->script.base + ((int *)actor->script.base)[0]);
     actor->aiStates = (int)actor->script.base + ((int *)actor->script.base)[1];
@@ -423,13 +540,7 @@ Actor *Chara_LoadModel(int side, int kind, int id, int slot, int charaId, bool p
     if (player && kind != 0 && kind != 1)
         Chara_InitMp(actor);
     Chara_LoadModelFiles((CharacterData *)data, CharaData_GetModelFlags(actor->settings, id), 0, player, async);
-    if (data->scriptSlot >= 0) {
-        if (actor->assetFlags & ACTOR_ASSET_EX_VERSION)
-            sprintf(path, s_chr_s_04d_1d_1d_psp_ex_Im, name, variant, data->scriptSlot, 0);
-        else
-            sprintf(path, s_chr_s_04d_1d_1d_psp_Im, name, variant, data->scriptSlot, 0);
-    } else
-        sprintf(path, s_chr_s_04d_psp_Im, name, variant);
+    BuildModelPath(path, data, actor, name, variant);
     CharaData_GetModel((CharacterData *)data, &actor->model, (int)path, async);
     actor->modelVariant = variant;
     if (player)
@@ -442,20 +553,11 @@ Actor *Chara_LoadModel(int side, int kind, int id, int slot, int charaId, bool p
     actor->motionSet = MotionSet_New(&actor->model, 8, async);
     if (player)
         actor->motionSet->flags |= MOTION_SET_FADE;
-    if (data->scriptSlot >= 0) {
-        if (actor->assetFlags & ACTOR_ASSET_EX_VERSION)
-            sprintf(path, s_chr_s_0002_d_ex_mob, name, data->scriptSlot);
-        else
-            sprintf(path, s_chr_s_0002_d_mob, name, data->scriptSlot);
-    } else
-        sprintf(path, s_chr_s_0002_mob, name);
+    BuildMotionPath(path, data, actor, name);
     int out;
     CharaData_GetMotionPak((CharacterData *)data, 0, &out, (int)path, 0, async);
     MotionSet_SetPak(actor->motionSet, 0, out);
-    if (actor->settings->baseModel == 0)
-        MotionSet_SetPak(actor->motionSet, 2, CommonUi_GetMotionPak(0));
-    else if (actor->settings->baseModel == 1)
-        MotionSet_SetPak(actor->motionSet, 2, CommonUi_GetMotionPak(1));
+    SetBaseMotions(actor);
     bool second = false;
     if (force) {
         if (actor->settings->flags & ACTOR_SETTING_SECOND_MOTION_PAK)
@@ -495,14 +597,7 @@ Actor *Chara_LoadModel(int side, int kind, int id, int slot, int charaId, bool p
     memcpy(&actor->right, &m, 0x40);
     Model_Update(&actor->model);
     if (player) {
-        Actor_ClearButtons(actor);
-        ActorLink *link = &g_ActorMgr[side].node;
-        Actor *leader = link->next->actor;
-        actor->owner = leader;
-        actor->nearestTarget = 0;
-        Actor_CreateLookPose(actor);
-        if (!CharaId_IsSilentServant(id))
-            Actor_InitLookAt(actor);
+        AddLookAt(side, id, actor);
     } else if (!quiet) {
         if (LookAtNpc_HasParams(id) == 1 && !CharaId_IsSilentServant(id))
             Actor_InitLookAtNpc(actor, id);
@@ -513,35 +608,10 @@ Actor *Chara_LoadModel(int side, int kind, int id, int slot, int charaId, bool p
     }
     Model_ShowMesh(&actor->model, s_shadowShape, 0);
     Model_ShowMesh(&actor->model, s_peafowl_bShape, 0);
-    Actor_ShowWeapon(actor, 0, 0);
-    Actor_ShowWeapon(actor, 1, 0);
-    Actor_ShowWeapon(actor, 2, 0);
-    Actor_ShowWeapon(actor, 3, 0);
-    Actor_ShowWeapon(actor, 4, 0);
-    Actor_ShowWeapon(actor, 5, 0);
-    Actor_ShowWeapon(actor, 6, 0);
-    switch (id) {
-    case 0:
-    case 1:
-        Actor_ShowGlasses(actor, 0);
-        break;
-    }
+    HideWeapons(actor);
+    HideGlasses(id, actor);
     if (player) {
-        switch (id) {
-        case 17:
-        case 18:
-        case 21:
-        case 22:
-        case 23:
-        case 24:
-        case 27:
-        case 28:
-        case 29:
-        case 30:
-            Actor_SetHands(actor, 0, 1, 0);
-            Actor_SetHands(actor, 1, 1, 0);
-            break;
-        }
+        PosePartnerHands(id, actor);
     }
     Actor_SelectFace(actor, 0);
     actor->textureSet = data->script2.frameCode;
@@ -551,14 +621,7 @@ Actor *Chara_LoadModel(int side, int kind, int id, int slot, int charaId, bool p
     Actor_ShowCheek(actor, 0);
     int scene = g_GameState.area;
     SelectAnkleForArea(actor, scene);
-    switch (actor->settings->baseModel) {
-    case 0:
-        Model_SetBaseModel(&actor->model, &g_CommonModelA);
-        break;
-    case 1:
-        Model_SetBaseModel(&actor->model, &g_CommonModelB);
-        break;
-    }
+    UseBaseModel(actor);
     actor->groundNormal.x = 0.0f;
     actor->groundNormal.y = 1.0f;
     actor->groundNormal.z = 0.0f;
@@ -591,15 +654,7 @@ Actor *Chara_LoadModel(int side, int kind, int id, int slot, int charaId, bool p
             actor->model.boneListener = &actor->materialAnimCallback;
         }
     }
-    if (actor->settings->flags & ACTOR_SETTING_EYE_TEXTURES) {
-        char buf[0x80];
-        memset(buf, 0, 0x80);
-        if (data->scriptSlot >= 0)
-            sprintf(buf, s_chr_s_0002_d_txb, Chara_GetName(id), data->scriptSlot);
-        else
-            sprintf(buf, s_chr_s_0002_txb, Chara_GetName(id));
-        ActorTextures_Load(&actor->eyeTextures, buf);
-    }
+    LoadEyeTextures(id, data, actor);
     LoadMouthTextures(id, data, actor);
     LoadCostumeTextures(id, data, actor);
     if (player && (actor->settings->flags & ACTOR_SETTING_DUNGEON_ICON))

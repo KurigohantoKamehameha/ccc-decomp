@@ -2591,6 +2591,26 @@ static inline void FailSkill(Battle *battle, int i, unsigned char *usable)
     battle->unitFlags[i] |= UNIT_ACTION_NONE;
 }
 
+#define CHOSEN_SKILL(skill)                                                                                            \
+    if (m == 0x1F) {                                                                                                   \
+        unit = Battle_UnitAt(battle->units, i);                                                                        \
+        skill = Chara_GetSkill(unit->actor, 0xA, f, 0);                                                                \
+    } else {                                                                                                           \
+        int skillSlot = BattleAction_GetSkillSlot(m);                                                                  \
+        unit = Battle_UnitAt(battle->units, i);                                                                        \
+        skill = Chara_GetSkill(unit->actor, skillSlot, f, 0);                                                          \
+    }
+
+#define CHOSEN_SKILL(skill)                                                                                            \
+    if (m == 0x1F) {                                                                                                   \
+        unit = Battle_UnitAt(battle->units, i);                                                                        \
+        skill = Chara_GetSkill(unit->actor, 0xA, f, 0);                                                                \
+    } else {                                                                                                           \
+        int skillSlot = BattleAction_GetSkillSlot(m);                                                                  \
+        unit = Battle_UnitAt(battle->units, i);                                                                        \
+        skill = Chara_GetSkill(unit->actor, skillSlot, f, 0);                                                          \
+    }
+
 int Battle_JudgeSkills(Battle *battle, int *act, int slot, unsigned char *out)
 {
     int res = -1;
@@ -2607,14 +2627,7 @@ int Battle_JudgeSkills(Battle *battle, int *act, int slot, unsigned char *out)
             int f = 0;
             if (i == 1 || (unit = Battle_UnitAt(battle->units, i), Any(((int *)&unit->effects), 0x1B)))
                 f = 1;
-            if (m == 0x1F) {
-                unit = Battle_UnitAt(battle->units, i);
-                sk[i] = Chara_GetSkill((Actor *)((int)unit->actor), 0xA, f, 0);
-            } else {
-                int k = BattleAction_GetSkillSlot(m);
-                unit = Battle_UnitAt(battle->units, i);
-                sk[i] = Chara_GetSkill((Actor *)((int)unit->actor), k, f, 0);
-            }
+            CHOSEN_SKILL(sk[i])
             if (sk[i] != -1) {
                 ok[i] = BattleUnit_CanUseSkill(Battle_UnitAt(battle->units, i), sk[i], slot);
                 if (ok[i]) {
@@ -2677,14 +2690,7 @@ int Battle_JudgeSkills(Battle *battle, int *act, int slot, unsigned char *out)
                 if (i == 1 || (unit = Battle_UnitAt(battle->units, i), pf = ((int *)&unit->effects), Any(pf, 0x1B)))
                     f = 1;
                 int k;
-                if (m == 0x1F) {
-                    unit = Battle_UnitAt(battle->units, i);
-                    k = Chara_GetSkill((Actor *)((int)unit->actor), 0xA, f, 0);
-                } else {
-                    int m2 = BattleAction_GetSkillSlot(m);
-                    unit = Battle_UnitAt(battle->units, i);
-                    k = Chara_GetSkill((Actor *)((int)unit->actor), m2, f, 0);
-                }
+                CHOSEN_SKILL(k)
                 if (k != -1) {
                     if (k == 0x24 || k == 0x97 || k == 0x157) {
                         if (((act[i ? 0 : 1]) == 2 || (act[i ? 0 : 1]) == 3) &&
@@ -2706,6 +2712,10 @@ int Battle_JudgeSkills(Battle *battle, int *act, int slot, unsigned char *out)
     }
     return res;
 }
+
+#undef CHOSEN_SKILL
+
+#undef CHOSEN_SKILL
 
 inline int ActionAt(const int *actions, int i)
 {

@@ -789,73 +789,79 @@ static inline void SetNumberColor(OptionMenu *optionMenu, int row, LayoutColor &
         SetRgb(color, 13, 48, 72);
 }
 
+#define DRAW_VOLUME(setting, row, mark, onesPart, tensPart)                                                            \
+    {                                                                                                                  \
+        int volume = setting;                                                                                          \
+        Pos2W pos(0.0f, 0.0f);                                                                                         \
+        int digits = Number_CountDigits(volume);                                                                       \
+        if (digits == 2) {                                                                                             \
+            Layout_ReadPartPos(&optionMenu->layout, tensPart, pos);                                                    \
+        } else if (digits == 1) {                                                                                      \
+            Pos2W sum;                                                                                                 \
+            Pos2W onesPos(0.0f, 0.0f);                                                                                 \
+            Layout_ReadPartPos(&optionMenu->layout, onesPart, onesPos);                                                \
+            Pos2W tensPos(0.0f, 0.0f);                                                                                 \
+            Layout_ReadPartPos(&optionMenu->layout, tensPart, tensPos);                                                \
+            pos = Scale(sum = Add(onesPos, tensPos), 0.5f);                                                            \
+        }                                                                                                              \
+        LayoutColor partColor = Layout_GetPartColorNamed(&optionMenu->layout, tensPart);                               \
+        if (volume > 0) {                                                                                              \
+            Pos2W size;                                                                                                \
+            MoveToLastDigit(pos);                                                                                      \
+            LayoutColor color;                                                                                         \
+            SetNumberColor(optionMenu, row, partColor, color);                                                         \
+            Number_DrawEx(g_OptionDigitImages, (Vec2A *)(&(size = DigitSize())), (Vec2A *)&pos, volume, digits - 1, 1, \
+                color.word, 1, 15, 0, 0);                                                                              \
+            optionMenu->surfaces750[mark].flags |= g_SurfaceHidden;                                                    \
+        } else {                                                                                                       \
+            optionMenu->surfaces750[mark].flags &= ~g_SurfaceHidden;                                                   \
+            Layout_ReadPartPos(&optionMenu->layout, onesPart, pos);                                                    \
+            pos += Pos2W(-10.0f, 0.0f);                                                                                \
+            optionMenu->surfaces750[mark].pos = pos;                                                                   \
+            SetFade(optionMenu->surfaces750[mark], partColor.word);                                                    \
+        }                                                                                                              \
+    }
+
+#define DRAW_VOLUME(setting, row, mark, onesPart, tensPart)                                                            \
+    {                                                                                                                  \
+        int volume = setting;                                                                                          \
+        Pos2W pos(0.0f, 0.0f);                                                                                         \
+        int digits = Number_CountDigits(volume);                                                                       \
+        if (digits == 2) {                                                                                             \
+            Layout_ReadPartPos(&optionMenu->layout, tensPart, pos);                                                    \
+        } else if (digits == 1) {                                                                                      \
+            Pos2W sum;                                                                                                 \
+            Pos2W onesPos(0.0f, 0.0f);                                                                                 \
+            Layout_ReadPartPos(&optionMenu->layout, onesPart, onesPos);                                                \
+            Pos2W tensPos(0.0f, 0.0f);                                                                                 \
+            Layout_ReadPartPos(&optionMenu->layout, tensPart, tensPos);                                                \
+            pos = Scale(sum = Add(onesPos, tensPos), 0.5f);                                                            \
+        }                                                                                                              \
+        LayoutColor partColor = Layout_GetPartColorNamed(&optionMenu->layout, tensPart);                               \
+        if (volume > 0) {                                                                                              \
+            Pos2W size;                                                                                                \
+            MoveToLastDigit(pos);                                                                                      \
+            LayoutColor color;                                                                                         \
+            SetNumberColor(optionMenu, row, partColor, color);                                                         \
+            Number_DrawEx(g_OptionDigitImages, (Vec2A *)(&(size = DigitSize())), (Vec2A *)&pos, volume, digits - 1, 1, \
+                color.word, 1, 15, 0, 0);                                                                              \
+            optionMenu->surfaces750[mark].flags |= g_SurfaceHidden;                                                    \
+        } else {                                                                                                       \
+            optionMenu->surfaces750[mark].flags &= ~g_SurfaceHidden;                                                   \
+            Layout_ReadPartPos(&optionMenu->layout, onesPart, pos);                                                    \
+            pos += Pos2W(-10.0f, 0.0f);                                                                                \
+            optionMenu->surfaces750[mark].pos = pos;                                                                   \
+            SetFade(optionMenu->surfaces750[mark], partColor.word);                                                    \
+        }                                                                                                              \
+    }
+
 void OptionMenu_Draw(OptionMenu *optionMenu)
 {
     if (OptionMenu_IsState(&optionMenu->state, OptionMenu_UpdateOpen_method) ||
         OptionMenu_IsState(&optionMenu->state, OptionMenu_UpdateMain_method) ||
         OptionMenu_IsState(&optionMenu->state, OptionMenu_UpdateClose_method)) {
-        {
-            int v1 = optionMenu->config.bgmVolume;
-            Pos2W p1(0.0f, 0.0f);
-            int d1 = Number_CountDigits(v1);
-            if (d1 == 2) {
-                Layout_ReadPartPos(&optionMenu->layout, g_OptionMenuSharNo0101Part, p1);
-            } else if (d1 == 1) {
-                Pos2W t;
-                Pos2W a(0.0f, 0.0f);
-                Layout_ReadPartPos(&optionMenu->layout, g_OptionMenuSharNo0100Part, a);
-                Pos2W b(0.0f, 0.0f);
-                Layout_ReadPartPos(&optionMenu->layout, g_OptionMenuSharNo0101Part, b);
-                p1 = Scale(t = Add(a, b), 0.5f);
-            }
-            LayoutColor c1 = Layout_GetPartColorNamed(&optionMenu->layout, g_OptionMenuSharNo0101Part);
-            if (v1 > 0) {
-                Pos2W z;
-                MoveToLastDigit(p1);
-                LayoutColor k;
-                SetNumberColor(optionMenu, 2, c1, k);
-                Number_DrawEx(g_OptionDigitImages, (Vec2A *)(&(z = DigitSize())), (Vec2A *)&p1, v1, d1 - 1, 1, k.word,
-                    1, 15, 0, 0);
-                optionMenu->surfaces750[0].flags |= g_SurfaceHidden;
-            } else {
-                optionMenu->surfaces750[0].flags &= ~g_SurfaceHidden;
-                Layout_ReadPartPos(&optionMenu->layout, g_OptionMenuSharNo0100Part, p1);
-                p1 += Pos2W(-10.0f, 0.0f);
-                optionMenu->surfaces750[0].pos = p1;
-                SetFade(optionMenu->surfaces750[0], c1.word);
-            }
-        }
-        {
-            int v2 = optionMenu->config.voiceVolume;
-            Pos2W p2(0.0f, 0.0f);
-            int d2 = Number_CountDigits(v2);
-            if (d2 == 2) {
-                Layout_ReadPartPos(&optionMenu->layout, g_OptionMenuSharNo0103Part, p2);
-            } else if (d2 == 1) {
-                Pos2W t;
-                Pos2W a(0.0f, 0.0f);
-                Layout_ReadPartPos(&optionMenu->layout, g_OptionMenuSharNo0102Part, a);
-                Pos2W b(0.0f, 0.0f);
-                Layout_ReadPartPos(&optionMenu->layout, g_OptionMenuSharNo0103Part, b);
-                p2 = Scale(t = Add(a, b), 0.5f);
-            }
-            LayoutColor c2 = Layout_GetPartColorNamed(&optionMenu->layout, g_OptionMenuSharNo0103Part);
-            if (v2 > 0) {
-                Pos2W z;
-                MoveToLastDigit(p2);
-                LayoutColor k;
-                SetNumberColor(optionMenu, 3, c2, k);
-                Number_DrawEx(g_OptionDigitImages, (Vec2A *)(&(z = DigitSize())), (Vec2A *)&p2, v2, d2 - 1, 1, k.word,
-                    1, 15, 0, 0);
-                optionMenu->surfaces750[1].flags |= g_SurfaceHidden;
-            } else {
-                optionMenu->surfaces750[1].flags &= ~g_SurfaceHidden;
-                Layout_ReadPartPos(&optionMenu->layout, g_OptionMenuSharNo0102Part, p2);
-                p2 += Pos2W(-10.0f, 0.0f);
-                optionMenu->surfaces750[1].pos = p2;
-                SetFade(optionMenu->surfaces750[1], c2.word);
-            }
-        }
+        DRAW_VOLUME(optionMenu->config.bgmVolume, 2, 0, g_OptionMenuSharNo0100Part, g_OptionMenuSharNo0101Part)
+        DRAW_VOLUME(optionMenu->config.voiceVolume, 3, 1, g_OptionMenuSharNo0102Part, g_OptionMenuSharNo0103Part)
         {
             Pos2W un;
             int i = optionMenu->config.messageSpeed << 1;
@@ -904,6 +910,10 @@ void OptionMenu_Draw(OptionMenu *optionMenu)
     }
     DrawLayoutsAndSurfaces(optionMenu);
 }
+
+#undef DRAW_VOLUME
+
+#undef DRAW_VOLUME
 
 #undef HIGHLIGHT_ROW
 

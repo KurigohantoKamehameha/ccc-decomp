@@ -1453,7 +1453,7 @@ static inline void WaitForItemConfirm(Shop *shop)
     shop->confirmOpen = 1;
 }
 
-FORCE_INLINE void MoveItemCursor(Shop *shop)
+FORCE_INLINE void ConfirmItemSale(Shop *shop)
 {
     ShopParams *shopParams = &shop->params;
     ItemParam *item = 0;
@@ -1677,7 +1677,7 @@ void Shop_UpdateItemList(Shop *shop)
         break;
     }
     case 13: {
-        MoveItemCursor(shop);
+        ConfirmItemSale(shop);
         break;
     }
     case 14:
