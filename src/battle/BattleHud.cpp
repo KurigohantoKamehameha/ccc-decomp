@@ -734,6 +734,7 @@ void BattleHud_StartResult(BattleHud *hud, BattleResultInfo result)
     g_ResultHasMoney = hud->resultMoney > 0;
     hud->prevLevel = hud->resultLevel;
     Battle *battle = Battle_Get();
+    // Original bug: the test is the wrong way round, so the old maximums are never saved.
     if (!battle) {
         BattleUnit **units = battle->units;
         hud->prevMasterMaxMp = Chara_GetMaxMp(units[2]->actor);

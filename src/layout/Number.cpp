@@ -60,7 +60,7 @@ void Number_Draw(void *pos, int value, int width, unsigned int align, int color,
 int Number_CountDigits(int a)
 {
     char buf[32];
-    sprintf(buf, s_fmt_d_2, a);
+    return sprintf(buf, s_fmt_d_2, a);
 }
 
 void *Number_Ctor(void *p)

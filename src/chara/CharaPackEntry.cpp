@@ -150,6 +150,7 @@ void CharaPackEntry_SetupNpc(CharaPackInfo *info)
                 link->actor = info->obj;
         }
         const char *name = Chara_GetName(info->secondaryId);
+        // Original bug: a name has 5 bytes, so the copy takes the next names with it.
         memcpy(info->name, name, 0x20);
         if (info->positionDirty)
             Actor_SetPosVec(info->obj, &info->position);

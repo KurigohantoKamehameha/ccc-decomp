@@ -155,6 +155,7 @@ inline int Clamp(const int &v, const int &lo, const int &hi)
 int Battle_GetInfoRank(Battle *battle, int i, int maximum, int skipBonus)
 {
     BattleUnit *unit = battle->units[i];
+    // Original bug: unit is read here, but tested against 0 only further down.
     int id = unit->infoRank;
     int n;
     if (id != -1) {

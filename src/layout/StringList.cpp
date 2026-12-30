@@ -6,6 +6,7 @@ int StringList_Load(char *name)
 {
     int *r = (int *)File_Load(name, 0, 0, -1, 0, 0);
     r[1] = (int)(r + 2);
+    return (int)r;
 }
 
 void StringList_Free(int ptr)

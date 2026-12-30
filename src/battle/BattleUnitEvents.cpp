@@ -1477,6 +1477,7 @@ int BattleUnit_SetShift(BattleUnit *unit, int ev, int p2, int p3, int p4)
     }
     g_GameState.screenParams[7] = ev;
     g_GameState.screenParams[8] = p2;
+    // Original bug: p3 is never used, the second value gets p2 as well.
     g_GameState.screenParams[9] = p2;
     return result;
 }

@@ -233,12 +233,12 @@ void MyRoom_PlayMotion(MyRoom *myRoom, int id, bool rev, bool loop)
     }
 }
 
-void MyRoom_CheckMotionStop(MyRoom *room)
+bool MyRoom_CheckMotionStop(MyRoom *room)
 {
     if (Layout_HasFlags(&room->main, g_LayoutHidden))
-        Layout_IsMotionStop(&room->background);
+        return Layout_IsMotionStop(&room->background);
     else
-        Layout_IsMotionStop(&room->main);
+        return Layout_IsMotionStop(&room->main);
 }
 
 int MyRoom_LoadAssets(MyRoom *myRoom)

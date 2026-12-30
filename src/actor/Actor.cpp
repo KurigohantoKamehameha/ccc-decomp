@@ -1732,6 +1732,7 @@ void Actor_UpdateGround(Actor *actor)
     actor->onGround = (int)(CollisionData_RayCast((CollisionMesh *)mesh, (Vec3WA *)&from, (Vec3WA *)&to, 1, 1, &hit,
         (Vec3WA *)&actor->groundNormal, &actor->groundAttr, 0));
     if (actor->onGround) {
+        // Original bug: always true for the area; && was meant.
         if (!Event_Get() && (g_GameState.area != 0x20 || g_GameState.area != 0x21))
             actor->pos.y = hit.y;
     }

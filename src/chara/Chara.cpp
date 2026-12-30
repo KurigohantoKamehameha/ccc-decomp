@@ -609,6 +609,7 @@ void Chara_ReleaseResources(Actor *actor, unsigned char full)
     int i;
     Actor_FreeCostumePalettes(actor, actor->id);
     DetachPaletteAnims(actor);
+    // Original bug: actor is tested only after it has been used.
     if (actor) {
         actor->model.boneListener = 0;
         ActorCallback_Clear(&actor->materialAnimCallback);
@@ -883,7 +884,7 @@ void Chara_SetCharaId(Actor *actor, int charaId)
 
 int Chara_GetKind(Actor *actor)
 {
-    CharaId_Kind((int)(actor->charaId));
+    return CharaId_Kind((int)(actor->charaId));
 }
 
 void Chara_LoadAtk(AttackOwner *actor)
