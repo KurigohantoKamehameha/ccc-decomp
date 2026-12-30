@@ -20,6 +20,10 @@ static int s_PictureCount;
 static int s_IsSkipping;
 static int s_DrawFrom;
 #define BUTTON_UP 0x10
+#define BUTTON_DOWN 0x40
+#define BUTTON_CROSS 0x4000
+#define BUTTON_SELECT 1
+static uint32_t s_StorySeed;
 static int s_RepeatFrom;
 static int s_RepeatStep;
 static int s_RepeatEnd;
@@ -47,6 +51,8 @@ int Platform_Init(int argc, char **argv)
             s_Sound = fopen(argv[i + 1], "wb");
         else if (!strcmp(argv[i], "--press"))
             s_Presses = argv[i + 1];
+        else if (!strcmp(argv[i], "--story-seed"))
+            s_StorySeed = (uint32_t)atoi(argv[i + 1]);
         else if (!strcmp(argv[i], "--repeat"))
             sscanf(argv[i + 1], "%d:%d:%x:%d", &s_RepeatFrom, &s_RepeatStep, &s_RepeatButton, &s_RepeatEnd);
     }
@@ -152,6 +158,18 @@ void Platform_Present(const uint32_t *pixels, int width, int height)
     fclose(file);
 }
 
+// With --story-seed N the repeated presses vary: mostly the button itself, sometimes down for other answers cross to leave,
+// and select for a name.
+static uint32_t ChooseButton(int turn)
+{
+    uint32_t number = ((uint32_t)turn + s_StorySeed * 7919u) * 2654435761u >> 16;
+    if (number % 64 == 5)
+        return BUTTON_SELECT;
+    if (number % 16 == 0)
+        return BUTTON_CROSS;
+    return number % 16 < 4 ? BUTTON_DOWN : s_RepeatButton;
+}
+
 // --repeat 3000:20:2000 presses the button 2000 every 20 frames from frame 3000 on, and with
 // another :9000 behind it until frame 9000. In battles the attack, which is on the button up, takes turns with it.
 // --press 1500:2000,1600:40 holds the button 2000 (hexadecimal, as in sceCtrlReadBufferPositive) at frame 1500, then 40.
@@ -161,7 +179,9 @@ void Platform_ReadPad(PlatformPad *pad)
     pad->buttons = 0;
     if (s_RepeatStep && !Jump_IsWalking() && s_Frame >= s_RepeatFrom && (!s_RepeatEnd || s_Frame < s_RepeatEnd) &&
         s_Frame % s_RepeatStep < PRESS_LENGTH)
-        pad->buttons = Jump_IsFighting() && s_Frame / s_RepeatStep % 2 ? BUTTON_UP : s_RepeatButton;
+        pad->buttons = Jump_IsFighting() && s_Frame / s_RepeatStep % 2 ? BUTTON_UP
+            : s_StorySeed                                              ? ChooseButton(s_Frame / s_RepeatStep)
+                                                                       : s_RepeatButton;
     while (*at) {
         char *end;
         int frame = (int)strtol(at, &end, 10);

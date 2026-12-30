@@ -53,6 +53,7 @@ static const char *s_Battles = "";
 #define MAX_STORY_SCENES 1024
 #define STORY_IDLE_FRAMES 120
 #define LOST_FRAMES 40000
+#define MAX_VISITS 2
 #define GIVEN_ITEMS 3
 #define IDLE_FRAMES 600
 // The credits are the longest command, with about seven minutes.
@@ -77,6 +78,7 @@ struct StoryScene {
     int area;
     int scene;
     int progress;
+    int visits;
     bool isPlayed;
 };
 static StoryScene s_Story[MAX_STORY_SCENES];
@@ -407,6 +409,8 @@ static int PlayStory(int frame)
         return 0;
     }
     if (field->areaId != next->area) {
+        // Some areas send the player away at once.
+        next->isPlayed = ++next->visits >= MAX_VISITS;
         snprintf(text, sizeof(text), "story: %d, to area %d for %d", progress, next->area, next->progress);
         Platform_Log(text);
         if (next->progress != progress) {
