@@ -5,7 +5,7 @@ copied. Everything the game shipped with is compiled too, including its graphics
 system calls have to be replaced.
 
 **State:** on 32-bit Windows and Linux the game starts from the disc image in a window, shows its logos and title screen and can be
-controlled up to the start of a new game. There is no sound yet, and no system dialogs, so nothing can be saved or loaded.
+played into the prologue. Sound effects work; music and voices are silent. There are no system dialogs, so nothing can be saved.
 
 ## Layers
 
@@ -99,7 +99,7 @@ new platform until something in `psp/` calls them.
 
 1. The rest of the game's pictures: compare fields, battles and models with the original.
 2. System dialogs with saves.
-3. Sound: the mixer (`__sceSas...`), ATRAC3 decoding, output through SDL3.
+3. Sound: ATRAC3 decoding for music and voices, echo in the mixer.
 4. Movies.
 5. A renderer for graphics cards. It replaces `psp/raster.c` only; `ge.c` and `vertex.c` stay.
 

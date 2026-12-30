@@ -1,0 +1,310 @@
+// The PSP's sound mixer: up to 32 voices of compressed samples with pitch, volume and an envelope. Echo is not written yet.
+#include "kernel.h"
+
+#include <string.h>
+
+#define VOICES 32
+#define BLOCK_BYTES 16
+#define BLOCK_SAMPLES 28
+#define PITCH_ONE 0x1000
+#define VOLUME_ONE 0x1000
+#define HEIGHT_FULL 0x40000000
+#define NEVER_ENDS 0x7F
+#define ERROR_BAD_VOICE ((int)0x80420010)
+#define ERROR_BAD_GRAIN ((int)0x80420001)
+
+// The second byte of a sample block.
+enum {
+    BLOCK_LOOP_END = 3,
+    BLOCK_LOOP_START = 6,
+    BLOCK_END = 7
+};
+
+typedef enum Phase {
+    PHASE_OFF,
+    PHASE_ATTACK,
+    PHASE_DECAY,
+    PHASE_SUSTAIN,
+    PHASE_RELEASE
+} Phase;
+
+typedef struct Voice {
+    const uint8_t *data;
+    int size;
+    int loops;
+    int at;
+    int loopAt;
+    int samples[BLOCK_SAMPLES];
+    int position;
+    int step;
+    int last, previous;
+    int older;
+    int pitch;
+    int left, right;
+    int isOver;
+    Phase phase;
+    int64_t height;
+    uint32_t envelope;
+    uint32_t envelope2;
+} Voice;
+
+static Voice s_Voices[VOICES];
+static int s_Grain;
+static int s_OutputMode;
+
+int __sceSasInit(void *core, int grain, int voices, int outputMode, int rate)
+{
+    int i;
+    (void)core;
+    (void)voices;
+    (void)rate;
+    if (grain < 0x40 || grain > 0x800 || grain & 0x1F)
+        return ERROR_BAD_GRAIN;
+    memset(s_Voices, 0, sizeof(s_Voices));
+    for (i = 0; i < VOICES; i++)
+        s_Voices[i].pitch = PITCH_ONE;
+    s_Grain = grain;
+    s_OutputMode = outputMode;
+    return 0;
+}
+
+int __sceSasSetVoice(void *core, int voice, const void *data, int size, int loops)
+{
+    Voice *v = &s_Voices[voice & (VOICES - 1)];
+    (void)core;
+    v->data = data;
+    v->size = size;
+    v->loops = loops;
+    return 0;
+}
+
+int __sceSasSetPitch(void *core, int voice, int pitch)
+{
+    (void)core;
+    s_Voices[voice & (VOICES - 1)].pitch = pitch;
+    return 0;
+}
+
+int __sceSasSetVolume(void *core, int voice, int left, int right, int echoLeft, int echoRight)
+{
+    (void)core;
+    (void)echoLeft;
+    (void)echoRight;
+    s_Voices[voice & (VOICES - 1)].left = left;
+    s_Voices[voice & (VOICES - 1)].right = right;
+    return 0;
+}
+
+int __sceSasSetSimpleADSR(void *core, int voice, unsigned int first, unsigned int second)
+{
+    (void)core;
+    s_Voices[voice & (VOICES - 1)].envelope = first;
+    s_Voices[voice & (VOICES - 1)].envelope2 = second;
+    return 0;
+}
+
+int __sceSasSetKeyOn(void *core, int voice)
+{
+    Voice *v = &s_Voices[voice & (VOICES - 1)];
+    (void)core;
+    if (!v->data)
+        return ERROR_BAD_VOICE;
+    v->at = 0;
+    v->loopAt = 0;
+    v->position = BLOCK_SAMPLES;
+    v->step = 0;
+    v->last = v->previous = v->older = 0;
+    v->isOver = 0;
+    v->height = 0;
+    v->phase = PHASE_ATTACK;
+    return 0;
+}
+
+int __sceSasSetKeyOff(void *core, int voice)
+{
+    Voice *v = &s_Voices[voice & (VOICES - 1)];
+    (void)core;
+    if (v->phase != PHASE_OFF)
+        v->phase = PHASE_RELEASE;
+    return 0;
+}
+
+// One bit per voice that is silent.
+unsigned int __sceSasGetEndFlag(void *core)
+{
+    unsigned int flags = 0;
+    int i;
+    (void)core;
+    for (i = 0; i < VOICES; i++) {
+        if (s_Voices[i].phase == PHASE_OFF)
+            flags |= 1u << i;
+    }
+    return flags;
+}
+
+int __sceSasGetPauseFlag(void *core)
+{
+    (void)core;
+    return 0;
+}
+
+int __sceSasGetOutputmode(void *core)
+{
+    (void)core;
+    return s_OutputMode;
+}
+
+int __sceSasGetAllEnvelopeHeights(void *core, int *heights)
+{
+    int i;
+    (void)core;
+    for (i = 0; i < VOICES; i++)
+        heights[i] = (int)s_Voices[i].height;
+    return 0;
+}
+
+// Returns 0 after the last block.
+static int DecodeBlock(Voice *v)
+{
+    static const int filters[5][2] = {{0, 0}, {60, 0}, {115, -52}, {98, -55}, {122, -60}};
+    const uint8_t *block = v->data + v->at;
+    int shift, filter, flag, i;
+    if (v->isOver || v->at + BLOCK_BYTES > v->size)
+        return 0;
+    shift = block[0] & 15;
+    filter = block[0] >> 4 > 4 ? 4 : block[0] >> 4;
+    flag = block[1];
+    if (flag == BLOCK_END)
+        return 0;
+    if (flag == BLOCK_LOOP_START)
+        v->loopAt = v->at;
+    for (i = 0; i < BLOCK_SAMPLES; i++) {
+        int nibble = block[2 + i / 2] >> (i & 1) * 4 & 15;
+        int sample = (int16_t)(nibble << 12) >> shift;
+        sample += (v->previous * filters[filter][0] + v->older * filters[filter][1]) >> 6;
+        sample = sample < -32768 ? -32768 : sample > 32767 ? 32767 : sample;
+        v->older = v->previous;
+        v->previous = sample;
+        v->samples[i] = sample;
+    }
+    v->at += BLOCK_BYTES;
+    if (flag == BLOCK_LOOP_END && v->loops)
+        v->at = v->loopAt;
+    else if (flag == BLOCK_LOOP_END || flag == 1)
+        v->isOver = 1;
+    v->position = 0;
+    return 1;
+}
+
+// Speeds are stored like on the PlayStation: two bits of step and five bits of shift.
+static int64_t GetSpeed(unsigned int value, int base)
+{
+    value &= 0x7F;
+    if (value == NEVER_ENDS)
+        return 0;
+    return ((int64_t)(base - (int)(value & 3)) << 26 >> (value >> 2)) | 1;
+}
+
+static int64_t Shrink(int64_t height, int64_t speed)
+{
+    return height - (height * speed / HEIGHT_FULL + (speed != 0));
+}
+
+static void MoveEnvelope(Voice *v)
+{
+    unsigned int release = v->envelope2 & 31;
+    int64_t floor;
+    int64_t speed;
+    switch (v->phase) {
+    case PHASE_ATTACK:
+        speed = GetSpeed(v->envelope >> 8, 7);
+        if (v->envelope & 0x8000 && v->height > HEIGHT_FULL / 4 * 3)
+            speed /= 4;
+        v->height += speed;
+        if (v->height >= HEIGHT_FULL) {
+            v->height = HEIGHT_FULL;
+            v->phase = PHASE_DECAY;
+        }
+        break;
+    case PHASE_DECAY:
+        floor = (int64_t)((v->envelope & 15) + 1) << 26;
+        v->height = Shrink(v->height, (int64_t)HEIGHT_FULL / 2 >> (v->envelope >> 4 & 15));
+        if (v->height <= floor) {
+            v->height = floor;
+            v->phase = PHASE_SUSTAIN;
+        }
+        break;
+    case PHASE_SUSTAIN:
+        switch (v->envelope2 >> 14 & 3) {
+        case 0:
+            v->height += GetSpeed(v->envelope2 >> 6, 7);
+            break;
+        case 1:
+            v->height -= GetSpeed(v->envelope2 >> 6, 8);
+            break;
+        case 2:
+            speed = GetSpeed(v->envelope2 >> 6, 7);
+            v->height += v->height > HEIGHT_FULL / 4 * 3 ? speed / 4 : speed;
+            break;
+        default:
+            v->height = Shrink(v->height, GetSpeed(v->envelope2 >> 6, 8));
+            break;
+        }
+        break;
+    case PHASE_RELEASE:
+        if (release != 31) {
+            speed = (int64_t)HEIGHT_FULL / 2 >> release;
+            v->height = v->envelope2 & 32 ? Shrink(v->height, speed) : v->height - speed;
+        }
+        break;
+    default:
+        break;
+    }
+    if (v->height > HEIGHT_FULL)
+        v->height = HEIGHT_FULL;
+    if (v->height <= 0) {
+        v->height = 0;
+        if (v->phase != PHASE_ATTACK)
+            v->phase = PHASE_OFF;
+    }
+}
+
+static void MixVoice(Voice *v, int *mix)
+{
+    int i;
+    for (i = 0; i < s_Grain && v->phase != PHASE_OFF; i++) {
+        int next;
+        int64_t sample;
+        while (v->step >= PITCH_ONE || v->position == BLOCK_SAMPLES) {
+            if (v->position == BLOCK_SAMPLES && !DecodeBlock(v)) {
+                v->phase = PHASE_OFF;
+                v->height = 0;
+                return;
+            }
+            if (v->step < PITCH_ONE)
+                break;
+            v->last = v->samples[v->position++];
+            v->step -= PITCH_ONE;
+        }
+        next = v->position < BLOCK_SAMPLES ? v->samples[v->position] : v->last;
+        sample = v->last + ((next - v->last) * v->step >> 12);
+        sample = sample * v->height / HEIGHT_FULL;
+        mix[i * 2] += (int)(sample * v->left / VOLUME_ONE);
+        mix[i * 2 + 1] += (int)(sample * v->right / VOLUME_ONE);
+        v->step += v->pitch;
+        MoveEnvelope(v);
+    }
+}
+
+int __sceSasCore(void *core, int16_t *out)
+{
+    static int mix[0x800 * 2];
+    int i;
+    (void)core;
+    memset(mix, 0, s_Grain * 2 * sizeof(mix[0]));
+    for (i = 0; i < VOICES; i++)
+        MixVoice(&s_Voices[i], mix);
+    for (i = 0; i < s_Grain * 2; i++)
+        out[i] = mix[i] < -32768 ? -32768 : mix[i] > 32767 ? 32767 : mix[i];
+    return 0;
+}

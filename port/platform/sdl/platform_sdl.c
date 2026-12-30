@@ -9,6 +9,9 @@
 #define PICTURE_WIDTH 480
 #define PICTURE_HEIGHT 272
 #define START_SCALE 2
+#define SAMPLE_RATE 44100
+#define SOUND_FRAME 4
+#define MOST_QUEUED (SAMPLE_RATE * SOUND_FRAME / 5)
 
 // The bits of a PSP button.
 enum {
@@ -71,6 +74,8 @@ static SDL_Window *s_Window;
 static SDL_Renderer *s_Renderer;
 static SDL_Texture *s_Texture;
 static SDL_Gamepad *s_Gamepad;
+static SDL_AudioStream *s_Audio;
+static const uint8_t s_Silence[2048 * SOUND_FRAME];
 static uint32_t s_Picture[PICTURE_WIDTH * PICTURE_HEIGHT];
 static int s_IsPictureNew;
 static int s_PictureCount;
@@ -84,6 +89,7 @@ int main(int argc, char **argv)
 
 int Platform_Init(int argc, char **argv)
 {
+    const SDL_AudioSpec sound = {SDL_AUDIO_S16, 2, SAMPLE_RATE};
     int i;
     for (i = 1; i + 1 < argc; i++) {
         if (!strcmp(argv[i], "--frames"))
@@ -91,7 +97,7 @@ int Platform_Init(int argc, char **argv)
         else if (!strcmp(argv[i], "--pictures"))
             s_PictureStep = atoi(argv[i + 1]);
     }
-    if (!SDL_Init(SDL_INIT_VIDEO | SDL_INIT_GAMEPAD)) {
+    if (!SDL_Init(SDL_INIT_VIDEO | SDL_INIT_GAMEPAD | SDL_INIT_AUDIO)) {
         Platform_Log(SDL_GetError());
         return 0;
     }
@@ -104,6 +110,10 @@ int Platform_Init(int argc, char **argv)
     s_Texture =
         SDL_CreateTexture(s_Renderer, SDL_PIXELFORMAT_XBGR8888, SDL_TEXTUREACCESS_STREAMING, PICTURE_WIDTH, PICTURE_HEIGHT);
     SDL_SetTextureScaleMode(s_Texture, SDL_SCALEMODE_LINEAR);
+    // Without a sound device the game runs on in silence.
+    s_Audio = SDL_OpenAudioDeviceStream(SDL_AUDIO_DEVICE_DEFAULT_PLAYBACK, &sound, 0, 0);
+    if (s_Audio)
+        SDL_ResumeAudioStreamDevice(s_Audio);
     return s_Texture != 0;
 }
 
@@ -231,15 +241,18 @@ void Platform_ReadPad(PlatformPad *pad)
     pad->stickY = ToStick(y);
 }
 
-int Platform_OpenAudio(void)
-{
-    return 0;
-}
-
 void Platform_WriteAudio(const int16_t *samples, int frames)
 {
-    (void)samples;
-    (void)frames;
+    int queued;
+    if (!s_Audio)
+        return;
+    queued = SDL_GetAudioStreamQueued(s_Audio);
+    // The clocks of sound card and computer drift apart: skip when too much waits, begin with some silence when nothing does.
+    if (queued > MOST_QUEUED)
+        return;
+    if (!queued)
+        SDL_PutAudioStreamData(s_Audio, s_Silence, sizeof(s_Silence));
+    SDL_PutAudioStreamData(s_Audio, samples, frames * SOUND_FRAME);
 }
 
 uint64_t Platform_GetMicroseconds(void)

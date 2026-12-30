@@ -13,6 +13,7 @@ static int s_FramesLeft = -1;
 static int s_Frame;
 static const char *s_Presses = "";
 static int s_PictureStep;
+static FILE *s_Sound;
 static int s_PictureCount;
 
 int main(int argc, char **argv)
@@ -28,6 +29,8 @@ int Platform_Init(int argc, char **argv)
             s_FramesLeft = atoi(argv[i + 1]);
         else if (!strcmp(argv[i], "--pictures"))
             s_PictureStep = atoi(argv[i + 1]);
+        else if (!strcmp(argv[i], "--sound"))
+            s_Sound = fopen(argv[i + 1], "wb");
         else if (!strcmp(argv[i], "--press"))
             s_Presses = argv[i + 1];
     }
@@ -36,6 +39,8 @@ int Platform_Init(int argc, char **argv)
 
 void Platform_Shutdown(void)
 {
+    if (s_Sound)
+        fclose(s_Sound);
 }
 
 void Platform_Log(const char *text)
@@ -121,13 +126,8 @@ void Platform_ReadPad(PlatformPad *pad)
     pad->stickY = 128;
 }
 
-int Platform_OpenAudio(void)
-{
-    return 0;
-}
-
 void Platform_WriteAudio(const int16_t *samples, int frames)
 {
-    (void)samples;
-    (void)frames;
+    if (s_Sound)
+        fwrite(samples, 4, frames, s_Sound);
 }

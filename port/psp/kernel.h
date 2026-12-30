@@ -63,6 +63,8 @@ void Kernel_InitMemory(void);
 uint32_t Kernel_GetVideoMemory(void);
 int Kernel_IsGameAddress(uint32_t address);
 
+// Sends the sound that is due to the platform. Runs once per vblank.
+void Audio_Play(void);
 void Ge_LogTotals(void);
 
 int Disc_Open(const char *path);

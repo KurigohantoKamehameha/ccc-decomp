@@ -33,8 +33,7 @@ typedef struct PlatformPad {
 } PlatformPad;
 void Platform_ReadPad(PlatformPad *pad);
 
-// Sound: signed 16-bit stereo at 44100 Hz. Blocks until the samples are queued.
-int Platform_OpenAudio(void);
+// Sound: signed 16-bit stereo at 44100 Hz. Must not wait; it is called with what the last frame needs.
 void Platform_WriteAudio(const int16_t *samples, int frames);
 
 // Files. Paths use '/' and are relative to the player's game data or save folder. An absolute path is used as it is.

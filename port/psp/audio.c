@@ -1,18 +1,61 @@
-// Sound channels. They keep the right time, because threads of the game wait for them. Nothing is heard yet.
+// Sound channels. Each buffer gets its place on a common timeline; what lies in the past goes to the platform.
+#include "../platform/platform.h"
 #include "kernel.h"
+
+#include <string.h>
 
 #define CHANNELS 8
 #define SAMPLE_RATE 44100
+#define TIMELINE 0x10000
+#define VOLUME_ONE 0x8000
+// Buffers may come this late and still sound without a gap.
+#define DELAY 1024
+#define FORMAT_MONO 0x10
 #define ERROR_NO_CHANNEL ((int)0x80260005)
 
+// Positions count samples since the start of the game.
 typedef struct Channel {
     int used;
     int samples;
     int format;
-    uint64_t busyUntil;
+    int64_t start;
+    int64_t end;
 } Channel;
 
 static Channel s_Channels[CHANNELS];
+static int s_Mix[TIMELINE][2];
+static int64_t s_Played;
+
+static int64_t GetNow(void)
+{
+    return (int64_t)(Kernel_GetTime() * SAMPLE_RATE / 1000000);
+}
+
+static uint64_t GetTimeOf(int64_t position)
+{
+    return ((uint64_t)position * 1000000 + SAMPLE_RATE - 1) / SAMPLE_RATE;
+}
+
+static int16_t Limit(int value)
+{
+    return value < -32768 ? -32768 : value > 32767 ? 32767 : value;
+}
+
+void Audio_Play(void)
+{
+    static int16_t samples[TIMELINE][2];
+    int64_t end = GetNow() - DELAY;
+    int count = 0;
+    while (s_Played < end && count < TIMELINE) {
+        int *mix = s_Mix[s_Played++ & (TIMELINE - 1)];
+        samples[count][0] = Limit(mix[0]);
+        samples[count][1] = Limit(mix[1]);
+        mix[0] = mix[1] = 0;
+        count++;
+    }
+    if (count)
+        Platform_WriteAudio(samples[0], count);
+}
 
 int sceAudioChReserve(int channel, int samples, int format)
 {
@@ -22,10 +65,10 @@ int sceAudioChReserve(int channel, int samples, int format)
     }
     if (channel < 0 || channel >= CHANNELS || s_Channels[channel].used)
         return ERROR_NO_CHANNEL;
+    memset(&s_Channels[channel], 0, sizeof(s_Channels[channel]));
     s_Channels[channel].used = 1;
     s_Channels[channel].samples = samples;
     s_Channels[channel].format = format;
-    s_Channels[channel].busyUntil = 0;
     return channel;
 }
 
@@ -49,27 +92,39 @@ int sceAudioChangeChannelConfig(int channel, int format)
 
 int sceAudioGetChannelRestLength(int channel)
 {
-    uint64_t now = Kernel_GetTime();
-    uint64_t end = s_Channels[channel].busyUntil;
-    return end > now ? (int)((end - now) * SAMPLE_RATE / 1000000) : 0;
+    int64_t rest = s_Channels[channel].end - GetNow();
+    return rest > 0 ? (int)rest : 0;
+}
+
+static void AddToTimeline(const Channel *channel, int left, int right, const int16_t *data)
+{
+    int isMono = channel->format == FORMAT_MONO;
+    int i;
+    for (i = 0; i < channel->samples; i++) {
+        int64_t position = channel->start + i;
+        int *mix = s_Mix[position & (TIMELINE - 1)];
+        if (position < s_Played)
+            continue;
+        mix[0] += data[isMono ? i : i * 2] * left / VOLUME_ONE;
+        mix[1] += data[isMono ? i : i * 2 + 1] * right / VOLUME_ONE;
+    }
 }
 
 int sceAudioOutputPannedBlocking(int channel, int left, int right, const void *data)
 {
     Channel *output = &s_Channels[channel];
-    uint64_t now;
-    (void)left;
-    (void)right;
+    int64_t now;
+    // One buffer plays while the next one waits. Without data the call waits for both.
+    uint64_t ready = GetTimeOf(data ? output->start : output->end);
     Kernel_Enter();
-    while (Kernel_WaitFor(output, output->busyUntil, 0)) {
+    while (Kernel_WaitFor(output, ready, 0)) {
     }
-    // Without data the call only waits for the last buffer.
     if (!data)
         return 0;
-    now = Kernel_GetTime();
-    // One buffer plays while the next one waits.
-    output->busyUntil = (output->busyUntil && now < output->busyUntil + VBLANK_MICROSECONDS ? output->busyUntil : now) +
-                        (uint64_t)output->samples * 1000000 / SAMPLE_RATE;
+    now = GetNow();
+    output->start = output->end && now < output->end + DELAY ? output->end : now;
+    output->end = output->start + output->samples;
+    AddToTimeline(output, left, right, data);
     return output->samples;
 }
 

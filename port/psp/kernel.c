@@ -159,6 +159,7 @@ static void HandleVblank(void)
             s_VblankHandlers[i].function(i, s_VblankHandlers[i].argument);
     }
     Kernel_Wake(&s_VblankCount);
+    Audio_Play();
     if (Platform_PumpEvents())
         return;
     if (!s_CloseTime) {
