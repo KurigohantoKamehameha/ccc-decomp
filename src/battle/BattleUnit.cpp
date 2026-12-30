@@ -71,8 +71,20 @@
 
 using namespace vec_ops;
 
+#ifdef CCC_PORT
+extern "C" Mat4 BattleUnit_GetEffectMatrix(BattleUnit *unit, int kind, Pos3W *out);
+
+// On the PSP a returned struct is an output pointer. Other machines pass the two in different ways.
+inline void BattleUnit_GetEffectMatrix(Mat4 *m, BattleUnit *unit, int kind, Pos3W *out)
+{
+    *m = BattleUnit_GetEffectMatrix(unit, kind, out);
+}
+#endif
+
 extern "C" {
+#ifndef CCC_PORT
 extern void BattleUnit_GetEffectMatrix(Mat4 *m, BattleUnit *unit, int kind, Pos3W *out);
+#endif
 void BattleProp_SetMatrix(int, Mat4A *);
 extern const char s_chr_s_0004_mob[1], s_chr_s_0004_1d_mob[1], s_effect_battle_eb_sp_s_efp[1],
     s_battle_interface_s_hougu_dat[1], s_battle_interface_s_hougu_mob[1], s_battle_interface_s_0001_txb[1],

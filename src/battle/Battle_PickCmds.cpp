@@ -3,8 +3,24 @@
 #include "game/rng.h"
 #include "game/battle_funcs.h"
 #include "game/master_funcs.h"
+
+#ifdef CCC_PORT
+extern "C" void BattleUnit_PickPattern(BattlePattern *, BattleUnit *, BattleSide *, int *, int *, int *, int *);
+
+// On the PSP a returned struct is an output pointer. Other machines pass the two in different ways.
+inline BattlePattern BattleUnit_PickPattern(
+    BattleUnit *unit, BattleSide *side, int *cmd, int *slot, int *rate, int *index)
+{
+    BattlePattern pattern;
+    BattleUnit_PickPattern(&pattern, unit, side, cmd, slot, rate, index);
+    return pattern;
+}
+#endif
+
 extern "C" {
+#ifndef CCC_PORT
 BattlePattern BattleUnit_PickPattern(BattleUnit *, BattleSide *, int *, int *, int *, int *);
+#endif
 
 inline BattleUnit *At(BattleUnit **u, int i)
 {

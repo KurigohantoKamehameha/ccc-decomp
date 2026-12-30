@@ -779,9 +779,19 @@ CharacterData *Chara_LoadData(int id, unsigned int flags, int arg10, int arg0C, 
     return entry;
 }
 
+#ifdef CCC_PORT
+extern "C" DungeonIcon DungeonIcon_Find(int, int, bool, unsigned char);
+
+// On the PSP a returned struct is an output pointer. Other machines pass the two in different ways.
+inline void DungeonIcon_Find(DungeonIcon *out, int id, int key, unsigned char isEx)
+{
+    *out = DungeonIcon_Find(id, key, isEx != 0, 0);
+}
+#else
 extern "C" {
 void DungeonIcon_Find(struct DungeonIcon *, int, int, unsigned char);
 }
+#endif
 
 void Chara_LoadDungeonIcon(int id, int variant, unsigned char isEx, unsigned char async)
 {

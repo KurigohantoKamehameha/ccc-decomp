@@ -46,7 +46,19 @@ struct Point {
     Point(float px, float py) : x(px), y(py) {}
 } __attribute__((aligned(16)));
 
+#ifdef CCC_PORT
+#include "game/vfpu_funcs.h"
+
+// On the PSP a returned struct is an output pointer. Other machines pass the two in different ways.
+inline void Vfpu_Vec2Add(Point *out, const Point *a, const Point *b)
+{
+    Vec2Result sum = Vfpu_Vec2Add(a, b);
+    out->x = sum.x;
+    out->y = sum.y;
+}
+#else
 extern "C" Point *Vfpu_Vec2Add(Point *, const Point *, const Point *);
+#endif
 
 inline Point operator+(const Point &a, const Point &b)
 {

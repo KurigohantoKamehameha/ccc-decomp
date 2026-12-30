@@ -69,9 +69,15 @@ Actor *Actor_GetPartnerOrLeader(Actor *actor);
 void Actor_MakePartner(const char *name);
 void Actor_ShowByName(const char *name, int show);
 
+#ifdef CCC_PORT
+void Actor_GetWorldMatrix(Mat4 *out, Actor *actor);
+void Actor_GetHeadMatrix(Mat4 *out, Actor *actor);
+void Actor_GetBodyMatrix(Mat4 *out, Actor *actor);
+#else
 Mat4 Actor_GetWorldMatrix(Actor *actor);
 Mat4 Actor_GetHeadMatrix(Actor *actor);
 Mat4 Actor_GetBodyMatrix(Actor *actor);
+#endif
 AnyVec3 *Actor_GetPos(Actor *actor, AnyVec3 *out);
 Vec3WA *Actor_BackupPos(Actor *actor);
 void Actor_SetPos(Actor *actor, float x, float y, float z);
@@ -276,6 +282,30 @@ void Actor_ApplyFieldEffect(Action *action);
 
 #ifdef __cplusplus
 }
+
+#ifdef CCC_PORT
+// On the PSP a returned struct is an output pointer. Other machines pass the two in different ways.
+inline Mat4 Actor_GetWorldMatrix(Actor *actor)
+{
+    Mat4 matrix;
+    Actor_GetWorldMatrix(&matrix, actor);
+    return matrix;
+}
+
+inline Mat4 Actor_GetHeadMatrix(Actor *actor)
+{
+    Mat4 matrix;
+    Actor_GetHeadMatrix(&matrix, actor);
+    return matrix;
+}
+
+inline Mat4 Actor_GetBodyMatrix(Actor *actor)
+{
+    Mat4 matrix;
+    Actor_GetBodyMatrix(&matrix, actor);
+    return matrix;
+}
+#endif
 #endif
 
 #endif

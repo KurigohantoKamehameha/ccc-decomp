@@ -6,10 +6,19 @@
 #include <stdlib.h>
 #include <string.h>
 
+#define PRESS_LENGTH 6
+
 static uint64_t s_Time;
 static int s_FramesLeft = -1;
+static int s_Frame;
+static const char *s_Presses = "";
 static int s_PictureStep;
 static int s_PictureCount;
+
+int main(int argc, char **argv)
+{
+    return Port_Main(argc, argv);
+}
 
 int Platform_Init(int argc, char **argv)
 {
@@ -19,6 +28,8 @@ int Platform_Init(int argc, char **argv)
             s_FramesLeft = atoi(argv[i + 1]);
         else if (!strcmp(argv[i], "--pictures"))
             s_PictureStep = atoi(argv[i + 1]);
+        else if (!strcmp(argv[i], "--press"))
+            s_Presses = argv[i + 1];
     }
     return 1;
 }
@@ -40,6 +51,7 @@ void Platform_Fatal(const char *text)
 
 int Platform_PumpEvents(void)
 {
+    s_Frame++;
     if (s_FramesLeft > 0)
         s_FramesLeft--;
     return s_FramesLeft != 0;
@@ -92,9 +104,19 @@ void Platform_Present(const uint32_t *pixels, int width, int height)
     fclose(file);
 }
 
+// --press 1500:2000,1600:40 holds the button 2000 (hexadecimal, as in sceCtrlReadBufferPositive) at frame 1500, then 40.
 void Platform_ReadPad(PlatformPad *pad)
 {
+    const char *at = s_Presses;
     pad->buttons = 0;
+    while (*at) {
+        char *end;
+        int frame = (int)strtol(at, &end, 10);
+        uint32_t button = *end == ':' ? (uint32_t)strtoul(end + 1, &end, 16) : 0;
+        if (s_Frame >= frame && s_Frame < frame + PRESS_LENGTH)
+            pad->buttons |= button;
+        at = *end ? end + 1 : end;
+    }
     pad->stickX = 128;
     pad->stickY = 128;
 }

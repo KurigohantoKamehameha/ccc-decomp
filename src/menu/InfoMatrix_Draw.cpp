@@ -90,14 +90,27 @@ void InfoMatrix_DrawEntry(S *, char *, char *, const char *, const char *, const
     const Pos2 &, int, Surf *, int, bool);
 void InfoMatrix_DrawHeader(S *, char *, char *, const char *, const char *);
 int InfoMatrix_GetEntryState(S *, int);
+#ifndef CCC_PORT
 int Layout_GetPartColorNamed(void *, const char *);
+#endif
 void Layout_SetPartColorNamed(void *, const char *, int);
 void Layout_Draw(void *);
 }
 
+#ifdef CCC_PORT
+#include "game/mob.h"
+
+extern "C" LayoutColor Layout_GetPartColorNamed(void *, const char *);
+#endif
+
 inline void GetCol4(Color &c, void *lay, const char *name)
 {
+#ifdef CCC_PORT
+    // A union comes back in another way than an int outside the PSP.
+    c = Layout_GetPartColorNamed(lay, name).word;
+#else
     c = Layout_GetPartColorNamed(lay, name);
+#endif
 }
 
 FORCE_INLINE void DrawLayoutsAndSurfaces(InfoMatrix *infoMatrix)

@@ -10,6 +10,9 @@
 extern "C" {
 #endif
 
+// The program itself. The platform calls it from its own main, because some systems start programs in another way.
+int Port_Main(int argc, char **argv);
+
 // Start and end. Platform_Init returns 0 when the game cannot run here.
 int Platform_Init(int argc, char **argv);
 void Platform_Shutdown(void);

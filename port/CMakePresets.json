@@ -16,20 +16,29 @@
             "cacheVariables": { "CCC_LINK": "OFF" }
         },
         {
+            "name": "linux-x86-test",
+            "inherits": "base",
+            "displayName": "Linux, 32-bit, without window, for tests",
+            "toolchainFile": "${sourceDir}/cmake/linux-x86.cmake"
+        },
+        {
             "name": "linux-x86",
             "inherits": "base",
             "displayName": "Linux, 32-bit",
-            "toolchainFile": "${sourceDir}/cmake/linux-x86.cmake"
+            "toolchainFile": "${sourceDir}/cmake/linux-x86.cmake",
+            "cacheVariables": { "CCC_PLATFORM": "sdl" }
         },
         {
             "name": "windows-x86",
             "inherits": "base",
             "displayName": "Windows, 32-bit (MinGW-w64)",
-            "toolchainFile": "${sourceDir}/cmake/windows-x86.cmake"
+            "toolchainFile": "${sourceDir}/cmake/windows-x86.cmake",
+            "cacheVariables": { "CCC_PLATFORM": "sdl" }
         }
     ],
     "buildPresets": [
         { "name": "compile-only", "configurePreset": "compile-only" },
+        { "name": "linux-x86-test", "configurePreset": "linux-x86-test" },
         { "name": "linux-x86", "configurePreset": "linux-x86" },
         { "name": "windows-x86", "configurePreset": "windows-x86" }
     ]

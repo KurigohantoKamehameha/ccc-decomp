@@ -1,0 +1,140 @@
+// Files and threads through SDL3.
+#include "../platform.h"
+
+#include <SDL3/SDL.h>
+
+struct PlatformFile {
+    SDL_IOStream *stream;
+};
+
+static int IsAbsolute(const char *path)
+{
+    return path[0] == '/' || path[0] == '\\' || (path[0] && path[1] == ':');
+}
+
+static void GetPath(char *out, size_t size, PlatformFolder folder, const char *path)
+{
+    const char *root = SDL_getenv(folder == PLATFORM_FOLDER_SAVE ? "CCC_SAVE_FOLDER" : "CCC_DATA_FOLDER");
+    if (IsAbsolute(path))
+        SDL_strlcpy(out, path, size);
+    else
+        SDL_snprintf(out, size, "%s/%s", root ? root : folder == PLATFORM_FOLDER_SAVE ? "save" : ".", path);
+}
+
+static void MakeParentFolder(const char *path)
+{
+    char parent[1024];
+    char *slash;
+    SDL_strlcpy(parent, path, sizeof(parent));
+    slash = SDL_strrchr(parent, '/');
+    if (!slash)
+        return;
+    *slash = 0;
+    SDL_CreateDirectory(parent);
+}
+
+PlatformFile *Platform_Open(PlatformFolder folder, const char *path, int forWriting)
+{
+    char full[1024];
+    SDL_PathInfo info;
+    SDL_IOStream *stream;
+    PlatformFile *file;
+    GetPath(full, sizeof(full), folder, path);
+    if (forWriting)
+        MakeParentFolder(full);
+    else if (!SDL_GetPathInfo(full, &info) || info.type != SDL_PATHTYPE_FILE)
+        return 0;
+    stream = SDL_IOFromFile(full, forWriting ? "wb" : "rb");
+    if (!stream)
+        return 0;
+    file = SDL_malloc(sizeof(*file));
+    file->stream = stream;
+    return file;
+}
+
+int64_t Platform_GetSize(PlatformFile *file)
+{
+    return SDL_GetIOSize(file->stream);
+}
+
+int Platform_ReadAt(PlatformFile *file, int64_t offset, void *to, int size)
+{
+    int done = 0;
+    if (SDL_SeekIO(file->stream, offset, SDL_IO_SEEK_SET) < 0)
+        return -1;
+    while (done < size) {
+        size_t got = SDL_ReadIO(file->stream, (char *)to + done, size - done);
+        if (!got)
+            break;
+        done += (int)got;
+    }
+    return done;
+}
+
+int Platform_Write(PlatformFile *file, const void *from, int size)
+{
+    return (int)SDL_WriteIO(file->stream, from, size);
+}
+
+void Platform_Close(PlatformFile *file)
+{
+    SDL_CloseIO(file->stream);
+    SDL_free(file);
+}
+
+typedef struct ThreadStart {
+    void (*entry)(void *);
+    void *argument;
+} ThreadStart;
+
+static int SDLCALL RunThread(void *argument)
+{
+    ThreadStart start = *(ThreadStart *)argument;
+    SDL_free(argument);
+    start.entry(start.argument);
+    return 0;
+}
+
+int Platform_StartThread(void (*entry)(void *), void *argument, int stackSize)
+{
+    SDL_PropertiesID properties = SDL_CreateProperties();
+    ThreadStart *start = SDL_malloc(sizeof(*start));
+    SDL_Thread *thread;
+    start->entry = entry;
+    start->argument = argument;
+    SDL_SetPointerProperty(properties, SDL_PROP_THREAD_CREATE_ENTRY_FUNCTION_POINTER, (void *)RunThread);
+    SDL_SetPointerProperty(properties, SDL_PROP_THREAD_CREATE_USERDATA_POINTER, start);
+    SDL_SetStringProperty(properties, SDL_PROP_THREAD_CREATE_NAME_STRING, "game");
+    SDL_SetNumberProperty(properties, SDL_PROP_THREAD_CREATE_STACKSIZE_NUMBER, stackSize);
+    thread = SDL_CreateThreadWithProperties(properties);
+    SDL_DestroyProperties(properties);
+    SDL_DetachThread(thread);
+    return thread != 0;
+}
+
+struct PlatformSignal {
+    SDL_Semaphore *semaphore;
+};
+
+PlatformSignal *Platform_NewSignal(void)
+{
+    PlatformSignal *signal = SDL_malloc(sizeof(*signal));
+    signal->semaphore = SDL_CreateSemaphore(0);
+    return signal;
+}
+
+void Platform_RaiseSignal(PlatformSignal *signal)
+{
+    SDL_SignalSemaphore(signal->semaphore);
+}
+
+void Platform_WaitSignal(PlatformSignal *signal)
+{
+    SDL_WaitSemaphore(signal->semaphore);
+}
+
+void Platform_DeleteSignal(PlatformSignal *signal)
+{
+    SDL_DestroySemaphore(signal->semaphore);
+    SDL_free(signal);
+}

@@ -24,8 +24,25 @@
 #include "game/vfpu_funcs.h"
 
 extern "C" {
+#ifdef CCC_PORT
+int Text_DrawFormatted(float, float, float, float, int, int, int, int, int, int, const char *, int, int, int,
+    unsigned int, int, int, int, int);
+}
+
+// The PSP passes floats and integers separately, so there the order may differ from the function.
+inline void Text_DrawFormatted(float x, float y, int charWidth, int charHeight, int fadeSpan, int charDelay, int time,
+    int wrap, const char *text, int align, unsigned int color, int blend, float scaleX, float scaleY,
+    unsigned int image, int layer, unsigned int priority, int font, int rubyFont)
+{
+    Text_DrawFormatted(x, y, scaleX, scaleY, charWidth, charHeight, fadeSpan, charDelay, time, wrap, text, align,
+        (int)color, blend, image, layer, (int)priority, font, rubyFont);
+}
+
+extern "C" {
+#else
 extern void Text_DrawFormatted(float, float, int, int, int, int, int, int, const char *, int, unsigned int, int, float,
     float, unsigned int, int, unsigned int, int, int);
+#endif
 extern unsigned int g_PartHasKeyOffset;
 extern unsigned int g_PartResetMatrix;
 int Gfx_DrawPoly(TexColorVertex *, float, float, int, int, int, int, int);

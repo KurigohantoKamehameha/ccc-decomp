@@ -3,9 +3,19 @@
 #include "game/vec.h"
 #include "game/vfpu_funcs.h"
 
+#ifdef CCC_PORT
+extern "C" Mat4 Mat4_Inverse(Mat4 *);
+
+// On the PSP a returned struct is an output pointer. Other machines pass the two in different ways.
+inline void Mat4_Inverse(Mat4 *out, const void *in)
+{
+    *out = Mat4_Inverse((Mat4 *)in);
+}
+#else
 extern "C" {
 void Mat4_Inverse(Mat4 *, void *);
 }
+#endif
 
 struct __attribute__((aligned(16))) Mtx4 {
     int m[16];

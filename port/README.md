@@ -4,8 +4,8 @@ Builds the decompiled game for other machines than the PSP. It compiles the same
 copied. Everything the game shipped with is compiled too, including its graphics, file and sound libraries, so only the PSP's
 system calls have to be replaced.
 
-**State:** on 32-bit Linux the game starts from the disc image and shows its logos and title screen, drawn in software. There is no
-window, sound or input yet. Calls that nobody has written log their name and return 0.
+**State:** on 32-bit Windows and Linux the game starts from the disc image in a window, shows its logos and title screen and can be
+controlled up to the start of a new game. There is no sound yet, and no system dialogs, so nothing can be saved or loaded.
 
 ## Layers
 
@@ -14,6 +14,7 @@ src/                 the game, gu, CRI and sound libraries, shared with the PSP 
 port/compat/         what other compilers lack: vector unit, C++ runtime differences, a few C functions
 port/psp/            the PSP's system calls (kernel, display lists, audio, files, ...), the same for every platform
 port/platform/       what a machine has to provide: window, input, sound output, files, threads (platform.h)
+port/platform/sdl/   Windows and Linux with window, keyboard and gamepad, on SDL3
 port/platform/null/  a platform that does nothing; copy it to start a new one
 port/platform/common/ files, threads and memory for POSIX systems, shared by platforms
 port/cmake/          one toolchain file per target
@@ -33,23 +34,35 @@ You need CMake 3.20, Ninja, Python 3, GCC, and your own `bin/jp_dump.bin`.
 ```
 cd port
 cmake --preset compile-only && cmake --build --preset compile-only    # no 32-bit system libraries needed
-cmake --preset linux-x86 && cmake --build --preset linux-x86          # needs gcc-multilib g++-multilib
-cmake --preset windows-x86 && cmake --build --preset windows-x86      # needs MinGW-w64 (i686)
+cmake --preset linux-x86-test && cmake --build --preset linux-x86-test  # needs gcc-multilib g++-multilib
+cmake --preset linux-x86 && cmake --build --preset linux-x86          # and the 32-bit SDL3
+cmake --preset windows-x86 && cmake --build --preset windows-x86      # needs MinGW-w64 (i686) and SDL3 for MinGW
 ```
 
-Run it with your own disc image. The null platform has its own clock, so a run is always the same and faster than real time:
+Drop your disc image on `ccc.exe`, or start `ccc --disc game.iso`. Point `SDL3_DIR` at SDL3's `cmake` folder when CMake does not find it.
+
+| Keyboard | PSP |
+|---|---|
+| Arrow keys, W A S D | D-pad, stick |
+| I, J, K, L | Triangle, Square, Cross, Circle |
+| Q, E | L, R |
+| Enter, Backspace | Start, Select |
+| F11 or Alt+Enter, F12 | full screen, save a picture |
+
+A gamepad works too. The test build has no window and its own clock, so a run is always the same and as fast as the machine allows:
 
 ```
-build/port/linux-x86/ccc --disc game.iso --frames 3000
-build/port/linux-x86/ccc --disc game.iso --frames 3000 --pictures 100    # saves every 100th picture as picture-NNNNN.ppm
+build/port/linux-x86-test/ccc --disc game.iso --frames 3000 --pictures 100    # saves every 100th picture as picture-NNNNN.ppm
+build/port/linux-x86-test/ccc --disc game.iso --press 1500:8,1700:2000        # Start at frame 1500, Circle at frame 1700
 ```
 
 `GAME.DNS` on the image must not be encrypted. The original Japanese disc has it encrypted; the English patch does not.
 
 - `cmake --build --preset compile-only -t report` lists what the compiled code still needs from outside.
 - `python3 port/tools/test_vfpu.py` checks the translated vector code against plain mathematics.
-- `python3 port/tools/check_calls.py build/port/linux-x86` finds calls that only work with the PSP's argument registers. Run it after
+- `python3 port/tools/check_calls.py build/port/linux-x86-test` finds calls that only work with the PSP's argument registers. Run it after
   changing declarations. What it still lists is harmless.
+- `python3 port/tools/check_returns.py` finds functions that are declared with a struct result in one file and without in another.
 - The build folder contains the game's own data (`generated/data.s`). Never commit or share it, or a program built from it.
 
 ## Adding a platform
@@ -84,11 +97,10 @@ new platform until something in `psp/` calls them.
 
 ## Next
 
-1. A desktop platform on SDL3: window, buttons, sound output.
-2. The rest of the game's pictures: compare fields, battles and models with the original.
-3. Sound: the mixer (`__sceSas...`) and ATRAC3 decoding.
-4. System dialogs with saves, then movies.
-5. `platform/common/` for Windows.
-6. A renderer for graphics cards. It replaces `psp/raster.c` only; `ge.c` and `vertex.c` stay.
+1. The rest of the game's pictures: compare fields, battles and models with the original.
+2. System dialogs with saves.
+3. Sound: the mixer (`__sceSas...`), ATRAC3 decoding, output through SDL3.
+4. Movies.
+5. A renderer for graphics cards. It replaces `psp/raster.c` only; `ge.c` and `vertex.c` stay.
 
 `psp/imports.txt` has all 170 system calls by service. A call counts as written as soon as a file in `psp/` defines it.

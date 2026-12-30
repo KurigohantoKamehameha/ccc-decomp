@@ -43,7 +43,20 @@
 #include "game/actor_kinds.h"
 
 extern "C" {
+#ifdef CCC_PORT
+void CamAnim_Apply(void *, char *, float *, char *, bool, float);
+}
+
+// The PSP passes floats and integers separately, so there the order may differ from the function.
+inline void CamAnim_Apply(void *anim, char *view, float *time, char *origin, float angle, unsigned char loop)
+{
+    CamAnim_Apply(anim, view, time, origin, loop != 0, angle);
+}
+
+extern "C" {
+#else
 void CamAnim_Apply(void *, char *, float *, char *, float, unsigned char);
+#endif
 extern const double D_089B0358;
 extern const double D_089B0360;
 extern const double D_089B0368;
