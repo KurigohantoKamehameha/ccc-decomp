@@ -5,16 +5,18 @@
 #include <stdint.h>
 #include <string.h>
 
-// The "large studio", the only setting the game uses. Places are in samples.
-#define RING 0x37F0
-#define PLACE(x) ((x) * 4)
+// The "large studio", the only setting the game uses. Places are in samples. The PlayStation takes them times four.
+// PPSSPP does not, and neither do we, but nobody has measured it on a PSP.
+#define RING 0xE00
 #define ONE 0x8000
 #define IIR 0x6F60
 #define WALL (-0x5980)
 #define APF1 0x5680
 #define APF2 0x52C0
-#define APF1_BACK PLACE(0xE3)
-#define APF2_BACK PLACE(0xA9)
+#define APF1_BACK 0xE3
+#define APF2_BACK 0xA9
+// The PSP turns sounds down this far on their way in, unlike the PlayStation.
+#define INPUT_PART 4
 #define FILTER_SIZE 39
 #define FILTER_CENTER 19
 
@@ -27,10 +29,8 @@ typedef struct Side {
 } Side;
 
 static const Side s_Sides[2] = {
-    {PLACE(0xDFB), PLACE(0xB59), PLACE(0x8D9), PLACE(0x5EA), {PLACE(0xD09), PLACE(0xBD9), PLACE(0x7EC), PLACE(0x6EF)},
-        PLACE(0x31C), PLACE(0x154)},
-    {PLACE(0xB58), PLACE(0x8DA), PLACE(0x5E9), PLACE(0x31D), {PLACE(0xA3C), PLACE(0x973), PLACE(0x4B0), PLACE(0x3D2)},
-        PLACE(0x238), PLACE(0xAA)},
+    {0xDFB, 0xB59, 0x8D9, 0x5EA, {0xD09, 0xBD9, 0x7EC, 0x6EF}, 0x31C, 0x154},
+    {0xB58, 0x8DA, 0x5E9, 0x31D, {0xA3C, 0x973, 0x4B0, 0x3D2}, 0x238, 0xAA},
 };
 static const int s_CombVolumes[4] = {0x4FA8, -0x4320, 0x4510, -0x4110};
 // Every second number of the filter between the two rates; the ones between are 0 except the center, which is a half.
@@ -117,8 +117,7 @@ void Echo_Run(int left, int right, int out[2])
     int i;
     for (i = 0; i < 2; i++) {
         memmove(s_Heard[i], s_Heard[i] + 1, (FILTER_SIZE - 1) * sizeof(int));
-        // The unit takes the sound in with its sign turned.
-        s_Heard[i][FILTER_SIZE - 1] = -Limit(input[i]);
+        s_Heard[i][FILTER_SIZE - 1] = Limit(input[i]) / INPUT_PART;
     }
     if (!s_IsSecond) {
         int half[2];
