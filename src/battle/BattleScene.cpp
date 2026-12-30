@@ -656,6 +656,40 @@ struct Ls {
     }
 };
 
+#define STORY_VOICE(a, b, c, d, e, f, g, h, i, j, k, l, m, n, o, p)                                                    \
+    if (w[1] == 0x42)                                                                                                  \
+        r = a;                                                                                                         \
+    else if (w[1] == 0x44)                                                                                             \
+        r = b;                                                                                                         \
+    else if (w[1] == 0x50)                                                                                             \
+        r = c;                                                                                                         \
+    else if (w[1] == 0x4C)                                                                                             \
+        r = d;                                                                                                         \
+    else if (w[1] == 0x48)                                                                                             \
+        r = e;                                                                                                         \
+    else if (w[1] == 0x67)                                                                                             \
+        r = f;                                                                                                         \
+    else if (w[1] == 0x54)                                                                                             \
+        r = g;                                                                                                         \
+    else if (w[1] == 0x5E)                                                                                             \
+        r = h;                                                                                                         \
+    else if (w[1] == 0x62)                                                                                             \
+        r = i;                                                                                                         \
+    else if (w[1] == 0x7A)                                                                                             \
+        r = j;                                                                                                         \
+    else if (w[1] == 0x72)                                                                                             \
+        r = k;                                                                                                         \
+    else if (w[1] == 0x7D)                                                                                             \
+        r = l;                                                                                                         \
+    else if (w[1] == 0x51)                                                                                             \
+        r = m;                                                                                                         \
+    else if (w[1] == 0x55)                                                                                             \
+        r = n;                                                                                                         \
+    else if (w[1] == 0x57)                                                                                             \
+        r = o;                                                                                                         \
+    else if (w[1] == 0x66)                                                                                             \
+    r = p
+
 int Battle_GetStoryVoice(Battle *battle)
 {
     int k[2], w[2];
@@ -676,137 +710,13 @@ int Battle_GetStoryVoice(Battle *battle)
         }
     }
     if (k[0] == CHARA_SABER) {
-        if (w[1] == 0x42)
-            r = 0;
-        else if (w[1] == 0x44)
-            r = 4;
-        else if (w[1] == 0x50)
-            r = 8;
-        else if (w[1] == 0x4C)
-            r = 12;
-        else if (w[1] == 0x48)
-            r = 16;
-        else if (w[1] == 0x67)
-            r = 20;
-        else if (w[1] == 0x54)
-            r = 24;
-        else if (w[1] == 0x5E)
-            r = 29;
-        else if (w[1] == 0x62)
-            r = 33;
-        else if (w[1] == 0x7A)
-            r = 37;
-        else if (w[1] == 0x72)
-            r = 41;
-        else if (w[1] == 0x7D)
-            r = 45;
-        else if (w[1] == 0x51)
-            r = 50;
-        else if (w[1] == 0x55)
-            r = 51;
-        else if (w[1] == 0x57)
-            r = 53;
-        else if (w[1] == 0x66)
-            r = 54;
+        STORY_VOICE(0, 4, 8, 12, 16, 20, 24, 29, 33, 37, 41, 45, 50, 51, 53, 54);
     } else if (k[0] == CHARA_ARCHER) {
-        if (w[1] == 0x42)
-            r = 1;
-        else if (w[1] == 0x44)
-            r = 5;
-        else if (w[1] == 0x50)
-            r = 9;
-        else if (w[1] == 0x4C)
-            r = 13;
-        else if (w[1] == 0x48)
-            r = 17;
-        else if (w[1] == 0x67)
-            r = 21;
-        else if (w[1] == 0x54)
-            r = f ? 0x19 : 0x1A;
-        else if (w[1] == 0x5E)
-            r = 30;
-        else if (w[1] == 0x62)
-            r = 34;
-        else if (w[1] == 0x7A)
-            r = 38;
-        else if (w[1] == 0x72)
-            r = 42;
-        else if (w[1] == 0x7D)
-            r = 46;
-        else if (w[1] == 0x51)
-            r = 50;
-        else if (w[1] == 0x55)
-            r = f ? 0x33 : 0x34;
-        else if (w[1] == 0x57)
-            r = 53;
-        else if (w[1] == 0x66)
-            r = 54;
+        STORY_VOICE(1, 5, 9, 13, 17, 21, f ? 0x19 : 0x1A, 30, 34, 38, 42, 46, 50, f ? 0x33 : 0x34, 53, 54);
     } else if (k[0] == CHARA_CASTER) {
-        if (w[1] == 0x42)
-            r = 2;
-        else if (w[1] == 0x44)
-            r = 6;
-        else if (w[1] == 0x50)
-            r = 10;
-        else if (w[1] == 0x4C)
-            r = 14;
-        else if (w[1] == 0x48)
-            r = 18;
-        else if (w[1] == 0x67)
-            r = 22;
-        else if (w[1] == 0x54)
-            r = 27;
-        else if (w[1] == 0x5E)
-            r = 31;
-        else if (w[1] == 0x62)
-            r = 35;
-        else if (w[1] == 0x7A)
-            r = 39;
-        else if (w[1] == 0x72)
-            r = 43;
-        else if (w[1] == 0x7D)
-            r = 47;
-        else if (w[1] == 0x51)
-            r = 50;
-        else if (w[1] == 0x55)
-            r = 51;
-        else if (w[1] == 0x57)
-            r = 53;
-        else if (w[1] == 0x66)
-            r = 54;
+        STORY_VOICE(2, 6, 10, 14, 18, 22, 27, 31, 35, 39, 43, 47, 50, 51, 53, 54);
     } else if (k[0] == CHARA_GILGAMESH) {
-        if (w[1] == 0x42)
-            r = 3;
-        else if (w[1] == 0x44)
-            r = 7;
-        else if (w[1] == 0x50)
-            r = 11;
-        else if (w[1] == 0x4C)
-            r = 15;
-        else if (w[1] == 0x48)
-            r = 19;
-        else if (w[1] == 0x67)
-            r = 23;
-        else if (w[1] == 0x54)
-            r = 28;
-        else if (w[1] == 0x5E)
-            r = 32;
-        else if (w[1] == 0x62)
-            r = 36;
-        else if (w[1] == 0x7A)
-            r = 40;
-        else if (w[1] == 0x72)
-            r = 44;
-        else if (w[1] == 0x7D)
-            r = 48;
-        else if (w[1] == 0x51)
-            r = 50;
-        else if (w[1] == 0x55)
-            r = 51;
-        else if (w[1] == 0x57)
-            r = 53;
-        else if (w[1] == 0x66)
-            r = 54;
+        STORY_VOICE(3, 7, 11, 15, 19, 23, 28, 32, 36, 40, 44, 48, 50, 51, 53, 54);
     } else if (k[0] == CHARA_ELIZABETH_PARTNER) {
         if (w[1] == 0x76 || w[1] == 0x79 || w[1] == 0x7C || w[1] == 0x7F)
             r = 0x31;
@@ -931,6 +841,18 @@ inline int Lv(int r, const unsigned char &w)
     return r < 3 ? 0xF : w ? 0xE : 0xF;
 }
 
+inline int PickStartVoice(Rng &g, const int *voices, int count, const int *extra, int extraCount)
+{
+    int i = g.Next() % (extraCount + count);
+    int voice;
+    if (i >= count) {
+        i -= count;
+        voice = extra[i];
+    } else
+        voice = voices[i];
+    return voice;
+}
+
 void Battle_PlayTurnVoice(Battle *battle)
 {
     int ids[2], x[2];
@@ -1044,26 +966,12 @@ void Battle_PlayTurnVoice(Battle *battle)
                         if (bd) {
                             a[0] = 0x2E2C;
                             a[1] = 0x2E2D;
-                            int i = g.Next() % (n + 2);
-                            int r;
-                            if (i >= 2) {
-                                i -= 2;
-                                r = e[i];
-                            } else
-                                r = a[i];
-                            vo = r;
+                            vo = PickStartVoice(g, a, 2, e, n);
                         } else {
                             battle[0] = 0x2E2E;
                             battle[1] = 0x2E2F;
                             battle[2] = 0x2E30;
-                            int i = g.Next() % (n + 3);
-                            int r;
-                            if (i >= 3) {
-                                i -= 3;
-                                r = e[i];
-                            } else
-                                r = battle[i];
-                            vo = r;
+                            vo = PickStartVoice(g, battle, 3, e, n);
                         }
                     }
                 } else if (ids[0] == 0x12) {
@@ -1095,26 +1003,12 @@ void Battle_PlayTurnVoice(Battle *battle)
                         if (bd) {
                             a[0] = 0x2F0E;
                             a[1] = 0x2F0F;
-                            int i = g.Next() % (n + 2);
-                            int r;
-                            if (i >= 2) {
-                                i -= 2;
-                                r = e[i];
-                            } else
-                                r = a[i];
-                            vo = r;
+                            vo = PickStartVoice(g, a, 2, e, n);
                         } else {
                             battle[0] = 0x2F10;
                             battle[1] = 0x2F11;
                             battle[2] = 0x2F12;
-                            int i = g.Next() % (n + 3);
-                            int r;
-                            if (i >= 3) {
-                                i -= 3;
-                                r = e[i];
-                            } else
-                                r = battle[i];
-                            vo = r;
+                            vo = PickStartVoice(g, battle, 3, e, n);
                         }
                     }
                 } else if (ids[0] == 0x13) {
@@ -1150,27 +1044,13 @@ void Battle_PlayTurnVoice(Battle *battle)
                             a[1] = 0x2FE4;
                             a[2] = 0x2FE7;
                             a[3] = 0x2FE8;
-                            int i = g.Next() % (n + 4);
-                            int r;
-                            if (i >= 4) {
-                                i -= 4;
-                                r = e[i];
-                            } else
-                                r = a[i];
-                            vo = r;
+                            vo = PickStartVoice(g, a, 4, e, n);
                         } else {
                             battle[0] = 0x2FE7;
                             battle[1] = 0x2FE8;
                             battle[2] = 0x2FE9;
                             battle[3] = 0x2FEA;
-                            int i = g.Next() % (n + 4);
-                            int r;
-                            if (i >= 4) {
-                                i -= 4;
-                                r = e[i];
-                            } else
-                                r = battle[i];
-                            vo = r;
+                            vo = PickStartVoice(g, battle, 4, e, n);
                         }
                     }
                 } else if (ids[0] == 0x14) {
@@ -1202,25 +1082,11 @@ void Battle_PlayTurnVoice(Battle *battle)
                         if (bd) {
                             a[0] = 0x3083;
                             a[1] = 0x3084;
-                            int i = g.Next() % (n + 2);
-                            int r;
-                            if (i >= 2) {
-                                i -= 2;
-                                r = e[i];
-                            } else
-                                r = a[i];
-                            vo = r;
+                            vo = PickStartVoice(g, a, 2, e, n);
                         } else {
                             battle[0] = 0x3085;
                             battle[1] = 0x3086;
-                            int i = g.Next() % (n + 2);
-                            int r;
-                            if (i >= 2) {
-                                i -= 2;
-                                r = e[i];
-                            } else
-                                r = battle[i];
-                            vo = r;
+                            vo = PickStartVoice(g, battle, 2, e, n);
                         }
                     }
                 }

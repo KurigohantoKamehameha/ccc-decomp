@@ -314,137 +314,53 @@ int InfoMatrix_GetRules(int p0)
     return ((S1 *)&g_InfoMatrixFiles)->rules[p0];
 }
 
-bool InfoMatrix_GetNameImage(int a, int i, int *part, int *w)
+// Two entries in a row have the same name.
+#define NAME_IMAGE(first, id, size)                                                                                    \
+    case first:                                                                                                        \
+    case first + 1:                                                                                                    \
+        *image = id;                                                                                                   \
+        *width = size;                                                                                                 \
+        return 1
+
+bool InfoMatrix_GetNameImage(int unused, int entry, int *image, int *width)
 {
-    if (i < 0)
+    if (entry < 0)
         return 0;
-    switch (i) {
-    case 0:
-    case 1:
-        *part = 0x13D008E;
-        *w = 0x6D;
-        return 1;
-    case 2:
-    case 3:
-        *part = 0x13D0065;
-        *w = 0x60;
-        return 1;
-    case 4:
-    case 5:
-        *part = 0x13D0058;
-        *w = 0x53;
-        return 1;
-    case 6:
-    case 7:
-        *part = 0x13D0053;
-        *w = 0x46;
-        return 1;
-    case 8:
-    case 9:
-        *part = 0x13D0059;
-        *w = 0x53;
-        return 1;
-    case 10:
-    case 11:
-        *part = 0x13D0096;
-        *w = 0xB0;
-        return 1;
-    case 12:
-    case 13:
-        *part = 0x13D005A;
-        *w = 0x53;
-        return 1;
-    case 14:
-    case 15:
-        *part = 0x13D008F;
-        *w = 0x6D;
-        return 1;
-    case 16:
-    case 17:
-        *part = 0x13D0066;
-        *w = 0x60;
-        return 1;
-    case 18:
-    case 19:
-        *part = 0x13D006C;
-        *w = 0x7A;
-        return 1;
-    case 20:
-    case 21:
-        *part = 0x13D0067;
-        *w = 0x60;
-        return 1;
-    case 22:
-    case 23:
-        *part = 0x13D005B;
-        *w = 0x53;
-        return 1;
-    case 24:
-    case 25:
-        *part = 0x13D0090;
-        *w = 0x6D;
-        return 1;
-    case 26:
-    case 27:
-        *part = 0x13D0093;
-        *w = 0x7A;
-        return 1;
-    case 28:
-    case 29:
-        *part = 0x13D004C;
-        *w = 0x39;
-        return 1;
-    case 30:
-    case 31:
-        *part = 0x13D0091;
-        *w = 0x6D;
-        return 1;
-    case 32:
-    case 33:
-        *part = 0x13D0068;
-        *w = 0x60;
-        return 1;
+    switch (entry) {
+        NAME_IMAGE(0, 0x13D008E, 0x6D);
+        NAME_IMAGE(2, 0x13D0065, 0x60);
+        NAME_IMAGE(4, 0x13D0058, 0x53);
+        NAME_IMAGE(6, 0x13D0053, 0x46);
+        NAME_IMAGE(8, 0x13D0059, 0x53);
+        NAME_IMAGE(10, 0x13D0096, 0xB0);
+        NAME_IMAGE(12, 0x13D005A, 0x53);
+        NAME_IMAGE(14, 0x13D008F, 0x6D);
+        NAME_IMAGE(16, 0x13D0066, 0x60);
+        NAME_IMAGE(18, 0x13D006C, 0x7A);
+        NAME_IMAGE(20, 0x13D0067, 0x60);
+        NAME_IMAGE(22, 0x13D005B, 0x53);
+        NAME_IMAGE(24, 0x13D0090, 0x6D);
+        NAME_IMAGE(26, 0x13D0093, 0x7A);
+        NAME_IMAGE(28, 0x13D004C, 0x39);
+        NAME_IMAGE(30, 0x13D0091, 0x6D);
+        NAME_IMAGE(32, 0x13D0068, 0x60);
     case 35:
-        *part = 0x13D005C;
-        *w = 0x53;
+        *image = 0x13D005C;
+        *width = 0x53;
         return 1;
     case 34:
-        *part = 0x13D005D;
-        *w = 0x53;
+        *image = 0x13D005D;
+        *width = 0x53;
         return 1;
-    case 36:
-    case 37:
-        *part = 0x13D005E;
-        *w = 0x53;
-        return 1;
-    case 38:
-    case 39:
-        *part = 0x13D0069;
-        *w = 0x60;
-        return 1;
-    case 40:
-    case 41:
-        *part = 0x13D0092;
-        *w = 0x6D;
-        return 1;
-    case 42:
-    case 43:
-        *part = 0x13D0094;
-        *w = 0x7A;
-        return 1;
-    case 44:
-    case 45:
-        *part = 0x13D0054;
-        *w = 0x46;
-        return 1;
-    case 46:
-    case 47:
-        *part = 0x13D008D;
-        *w = 0x60;
-        return 1;
+        NAME_IMAGE(36, 0x13D005E, 0x53);
+        NAME_IMAGE(38, 0x13D0069, 0x60);
+        NAME_IMAGE(40, 0x13D0092, 0x6D);
+        NAME_IMAGE(42, 0x13D0094, 0x7A);
+        NAME_IMAGE(44, 0x13D0054, 0x46);
+        NAME_IMAGE(46, 0x13D008D, 0x60);
     case 48:
-        *part = 0x13D0052;
-        *w = 0x46;
+        *image = 0x13D0052;
+        *width = 0x46;
         return 1;
     }
     return 0;
@@ -843,6 +759,28 @@ inline int Same(int v)
     return k;
 }
 
+// The states of one entry come in pairs, unlocked and locked, for each of its three pages.
+// Original bug: another page falls into the next entry.
+#define ID_ENTRY(entry, first)                                                                                         \
+    case entry:                                                                                                        \
+        switch (Same(k2)) {                                                                                            \
+        case 0:                                                                                                        \
+            if (InfoMatrix_CheckRule((MenuGroupData *)matrix->rules, 21, idx))                                         \
+                return first;                                                                                          \
+            else                                                                                                       \
+                return first + 1;                                                                                      \
+        case 1:                                                                                                        \
+            if (InfoMatrix_CheckRule((MenuGroupData *)matrix->rules, 23, idx))                                         \
+                return first + 2;                                                                                      \
+            else                                                                                                       \
+                return first + 3;                                                                                      \
+        case 2:                                                                                                        \
+            if (InfoMatrix_CheckRule((MenuGroupData *)matrix->rules, 25, idx))                                         \
+                return first + 4;                                                                                      \
+            else                                                                                                       \
+                return first + 5;                                                                                      \
+        }
+
 int InfoMatrix_GetIdEntryState(InfoMatrix *matrix, int id, int sub)
 {
     HH h(matrix, id, sub);
@@ -853,150 +791,14 @@ int InfoMatrix_GetIdEntryState(InfoMatrix *matrix, int id, int sub)
     if (idx < 0)
         return 0x30;
     switch (id) {
-    case 0x24:
-        switch (Same(k2)) {
-        case 0:
-            if (InfoMatrix_CheckRule((MenuGroupData *)matrix->rules, 21, idx))
-                return 0;
-            else
-                return 1;
-        case 1:
-            if (InfoMatrix_CheckRule((MenuGroupData *)matrix->rules, 23, idx))
-                return 2;
-            else
-                return 3;
-        case 2:
-            if (InfoMatrix_CheckRule((MenuGroupData *)matrix->rules, 25, idx))
-                return 4;
-            else
-                return 5;
-        }
-    case 0x22:
-        switch (Same(k2)) {
-        case 0:
-            if (InfoMatrix_CheckRule((MenuGroupData *)matrix->rules, 21, idx))
-                return 6;
-            else
-                return 7;
-        case 1:
-            if (InfoMatrix_CheckRule((MenuGroupData *)matrix->rules, 23, idx))
-                return 8;
-            else
-                return 9;
-        case 2:
-            if (InfoMatrix_CheckRule((MenuGroupData *)matrix->rules, 25, idx))
-                return 10;
-            else
-                return 11;
-        }
-    case 0x29:
-        switch (Same(k2)) {
-        case 0:
-            if (InfoMatrix_CheckRule((MenuGroupData *)matrix->rules, 21, idx))
-                return 12;
-            else
-                return 13;
-        case 1:
-            if (InfoMatrix_CheckRule((MenuGroupData *)matrix->rules, 23, idx))
-                return 14;
-            else
-                return 15;
-        case 2:
-            if (InfoMatrix_CheckRule((MenuGroupData *)matrix->rules, 25, idx))
-                return 16;
-            else
-                return 17;
-        }
-    case 0x25:
-        switch (Same(k2)) {
-        case 0:
-            if (InfoMatrix_CheckRule((MenuGroupData *)matrix->rules, 21, idx))
-                return 18;
-            else
-                return 19;
-        case 1:
-            if (InfoMatrix_CheckRule((MenuGroupData *)matrix->rules, 23, idx))
-                return 20;
-            else
-                return 21;
-        case 2:
-            if (InfoMatrix_CheckRule((MenuGroupData *)matrix->rules, 25, idx))
-                return 22;
-            else
-                return 23;
-        }
-    case 0x23:
-        switch (Same(k2)) {
-        case 0:
-            if (InfoMatrix_CheckRule((MenuGroupData *)matrix->rules, 21, idx))
-                return 24;
-            else
-                return 25;
-        case 1:
-            if (InfoMatrix_CheckRule((MenuGroupData *)matrix->rules, 23, idx))
-                return 26;
-            else
-                return 27;
-        case 2:
-            if (InfoMatrix_CheckRule((MenuGroupData *)matrix->rules, 25, idx))
-                return 28;
-            else
-                return 29;
-        }
-    case 0x27:
-        switch (Same(k2)) {
-        case 0:
-            if (InfoMatrix_CheckRule((MenuGroupData *)matrix->rules, 21, idx))
-                return 30;
-            else
-                return 31;
-        case 1:
-            if (InfoMatrix_CheckRule((MenuGroupData *)matrix->rules, 23, idx))
-                return 32;
-            else
-                return 33;
-        case 2:
-            if (InfoMatrix_CheckRule((MenuGroupData *)matrix->rules, 25, idx))
-                return 34;
-            else
-                return 35;
-        }
-    case 0xE:
-        switch (Same(k2)) {
-        case 0:
-            if (InfoMatrix_CheckRule((MenuGroupData *)matrix->rules, 21, idx))
-                return 36;
-            else
-                return 37;
-        case 1:
-            if (InfoMatrix_CheckRule((MenuGroupData *)matrix->rules, 23, idx))
-                return 38;
-            else
-                return 39;
-        case 2:
-            if (InfoMatrix_CheckRule((MenuGroupData *)matrix->rules, 25, idx))
-                return 40;
-            else
-                return 41;
-        }
-    case 0x14:
-        switch (Same(k2)) {
-        case 0:
-            if (InfoMatrix_CheckRule((MenuGroupData *)matrix->rules, 21, idx))
-                return 42;
-            else
-                return 43;
-        case 1:
-            if (InfoMatrix_CheckRule((MenuGroupData *)matrix->rules, 23, idx))
-                return 44;
-            else
-                return 45;
-        case 2:
-            if (InfoMatrix_CheckRule((MenuGroupData *)matrix->rules, 25, idx))
-                return 46;
-            else
-                return 47;
-        }
+        ID_ENTRY(0x24, 0);
+        ID_ENTRY(0x22, 6);
+        ID_ENTRY(0x29, 12);
+        ID_ENTRY(0x25, 18);
+        ID_ENTRY(0x23, 24);
+        ID_ENTRY(0x27, 30);
+        ID_ENTRY(0xE, 36);
+        ID_ENTRY(0x14, 42);
     }
     return 0x30;
 }

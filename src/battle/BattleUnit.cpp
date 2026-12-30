@@ -1615,6 +1615,12 @@ inline BattleSide *Sd(Battle *battle, int i)
     return &battleSide[i];
 }
 
+// One of these voices at random.
+#define PICK_ACTION_VOICE(count, ...)                                                                                  \
+    int voices[count] = {__VA_ARGS__};                                                                                 \
+    int n = count;                                                                                                     \
+    id = voices[r.Next() % n]
+
 int BattleUnit_PlayActionVoice(BattleUnit *unit, int mode)
 {
     int k = unit->kind;
@@ -1627,9 +1633,7 @@ int BattleUnit_PlayActionVoice(BattleUnit *unit, int mode)
     switch (mode) {
     case 0:
         if (sv) {
-            int t[3] = {0, 1, 2};
-            int n = 3;
-            id = t[r.Next() % n];
+            PICK_ACTION_VOICE(3, 0, 1, 2);
         } else
             id = 0;
         break;
@@ -1651,9 +1655,7 @@ int BattleUnit_PlayActionVoice(BattleUnit *unit, int mode)
         break;
     case 4:
         if (sv) {
-            int t[2] = {7, 8};
-            int n = 2;
-            id = t[r.Next() % n];
+            PICK_ACTION_VOICE(2, 7, 8);
         } else
             id = 7;
         break;
@@ -1663,13 +1665,9 @@ int BattleUnit_PlayActionVoice(BattleUnit *unit, int mode)
         break;
     case 5:
         if (sv) {
-            int t[5] = {0, 1, 2, 10, 11};
-            int n = 5;
-            id = t[r.Next() % n];
+            PICK_ACTION_VOICE(5, 0, 1, 2, 10, 11);
         } else {
-            int t[2] = {10, 0};
-            int n = 2;
-            id = t[r.Next() % n];
+            PICK_ACTION_VOICE(2, 10, 0);
         }
         break;
     case 14:
@@ -1678,9 +1676,7 @@ int BattleUnit_PlayActionVoice(BattleUnit *unit, int mode)
         break;
     case 6:
         if (sv) {
-            int t[3] = {13, 14, 15};
-            int n = 3;
-            id = t[r.Next() % n];
+            PICK_ACTION_VOICE(3, 13, 14, 15);
         } else
             id = 13;
         break;
@@ -1705,13 +1701,9 @@ int BattleUnit_PlayActionVoice(BattleUnit *unit, int mode)
         if (low)
             id = 0x13;
         else if (sv) {
-            int t[3] = {16, 17, 18};
-            int n = 3;
-            id = t[r.Next() % n];
+            PICK_ACTION_VOICE(3, 16, 17, 18);
         } else {
-            int t[2] = {16, 17};
-            int n = 2;
-            id = t[r.Next() % n];
+            PICK_ACTION_VOICE(2, 16, 17);
         }
         break;
     }
@@ -1747,6 +1739,12 @@ inline int Fv(BattleUnit *unit)
         v = 0x49;
     return v;
 }
+
+// One of these voices at random.
+#define PICK_VOICE(count, ...)                                                                                         \
+    int voices[count] = {__VA_ARGS__};                                                                                 \
+    n = count;                                                                                                         \
+    v = voices[g.Next() % n]
 
 int BattleUnit_PlayVoice(BattleUnit *unit, int kind, int x)
 {
@@ -1870,26 +1868,11 @@ int BattleUnit_PlayVoice(BattleUnit *unit, int kind, int x)
         case 0xE:
             if (p) {
                 if (bd) {
-                    int a[3];
-                    a[0] = 0x48;
-                    a[1] = 0x49;
-                    a[2] = 0x4A;
-                    n = 3;
-                    v = a[g.Next() % n];
+                    PICK_VOICE(3, 0x48, 0x49, 0x4A);
                 } else if (unit->kind == CHARA_ARCHER && unit->master && unit->master->kind == 1) {
-                    int a[3];
-                    a[0] = 0x4B;
-                    a[1] = 0x4C;
-                    a[2] = 0xBE;
-                    n = 3;
-                    v = a[g.Next() % n];
+                    PICK_VOICE(3, 0x4B, 0x4C, 0xBE);
                 } else {
-                    int a[3];
-                    a[0] = 0x4B;
-                    a[1] = 0x4C;
-                    a[2] = 0x4D;
-                    n = 3;
-                    v = a[g.Next() % n];
+                    PICK_VOICE(3, 0x4B, 0x4C, 0x4D);
                 }
             } else {
                 v = Fv(unit);
@@ -1899,27 +1882,12 @@ int BattleUnit_PlayVoice(BattleUnit *unit, int kind, int x)
             if (p) {
                 if (bd) {
                     if (unit->kind == CHARA_ARCHER && unit->master && unit->master->kind == 1) {
-                        int a[3];
-                        a[0] = 0x4E;
-                        a[1] = 0x4F;
-                        a[2] = 0xBF;
-                        n = 3;
-                        v = a[g.Next() % n];
+                        PICK_VOICE(3, 0x4E, 0x4F, 0xBF);
                     } else {
-                        int a[3];
-                        a[0] = 0x4E;
-                        a[1] = 0x4F;
-                        a[2] = 0x50;
-                        n = 3;
-                        v = a[g.Next() % n];
+                        PICK_VOICE(3, 0x4E, 0x4F, 0x50);
                     }
                 } else {
-                    int a[3];
-                    a[0] = 0x51;
-                    a[1] = 0x52;
-                    a[2] = 0x53;
-                    n = 3;
-                    v = a[g.Next() % n];
+                    PICK_VOICE(3, 0x51, 0x52, 0x53);
                 }
             } else if (unit->actor->charaId == 0x67) {
                 if (!g_UnitVoicesPlayed) {
@@ -1964,21 +1932,9 @@ int BattleUnit_PlayVoice(BattleUnit *unit, int kind, int x)
         case 0x13:
             if (p) {
                 if (bd) {
-                    int a[4];
-                    a[0] = 0x14;
-                    a[1] = 0x17;
-                    a[2] = 0x16;
-                    a[3] = 0x19;
-                    n = 4;
-                    v = a[g.Next() % n];
+                    PICK_VOICE(4, 0x14, 0x17, 0x16, 0x19);
                 } else {
-                    int a[4];
-                    a[0] = 0x15;
-                    a[1] = 0x18;
-                    a[2] = 0x16;
-                    a[3] = 0x19;
-                    n = 4;
-                    v = a[g.Next() % n];
+                    PICK_VOICE(4, 0x15, 0x18, 0x16, 0x19);
                 }
             } else
                 v = Cn(g, 0x14, 0x15);
@@ -2000,17 +1956,9 @@ int BattleUnit_PlayVoice(BattleUnit *unit, int kind, int x)
         case 0x16:
             if (p) {
                 if (bd) {
-                    int a[2];
-                    a[0] = 0x1C;
-                    a[1] = 0x1E;
-                    n = 2;
-                    v = a[g.Next() % n];
+                    PICK_VOICE(2, 0x1C, 0x1E);
                 } else {
-                    int a[2];
-                    a[0] = 0x1D;
-                    a[1] = 0x1F;
-                    n = 2;
-                    v = a[g.Next() % n];
+                    PICK_VOICE(2, 0x1D, 0x1F);
                 }
             } else {
                 if (id == CHARA_ELIZABETH_PARTNER) {
@@ -2024,55 +1972,25 @@ int BattleUnit_PlayVoice(BattleUnit *unit, int kind, int x)
             if (unit->kind == CHARA_ELIZABETH_PARTNER)
                 v = 0x40;
             else if (bd) {
-                int a[2];
-                a[0] = 0x40;
-                a[1] = 0x42;
-                n = 2;
-                v = a[g.Next() % n];
+                PICK_VOICE(2, 0x40, 0x42);
             } else if (unit->kind == CHARA_SABER && unit->master && unit->master->kind == 1) {
-                int a[2];
-                a[0] = 0x41;
-                a[1] = 0x44;
-                n = 2;
-                v = a[g.Next() % n];
+                PICK_VOICE(2, 0x41, 0x44);
             } else {
-                int a[2];
-                a[0] = 0x41;
-                a[1] = 0x43;
-                n = 2;
-                v = a[g.Next() % n];
+                PICK_VOICE(2, 0x41, 0x43);
             }
             break;
         case 0x1A:
             if (unit->kind == CHARA_ELIZABETH_PARTNER) {
-                int a[4];
-                a[0] = 0xB6;
-                a[1] = 0xB7;
-                a[2] = 0xB8;
-                a[3] = 0xB9;
-                n = 4;
-                v = a[g.Next() % n];
+                PICK_VOICE(4, 0xB6, 0xB7, 0xB8, 0xB9);
             } else if (bd) {
-                int a[2];
-                a[0] = 0xB6;
-                a[1] = 0xB7;
-                n = 2;
-                v = a[g.Next() % n];
+                PICK_VOICE(2, 0xB6, 0xB7);
             } else {
-                int a[2];
-                a[0] = 0xB8;
-                a[1] = 0xB9;
-                n = 2;
-                v = a[g.Next() % n];
+                PICK_VOICE(2, 0xB8, 0xB9);
             }
             break;
         case 0x1B:
             if (unit->kind == CHARA_ELIZABETH_PARTNER) {
-                int a[2];
-                a[0] = 0xBA;
-                a[1] = 0xBB;
-                n = 2;
-                v = a[g.Next() % n];
+                PICK_VOICE(2, 0xBA, 0xBB);
             } else
                 v = bd ? 0xBA : 0xBB;
             break;

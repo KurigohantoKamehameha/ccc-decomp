@@ -1,3 +1,4 @@
+#include "game/force_inline.h"
 #include "game/battle_hud.h"
 #include "game/battle_param.h"
 #include "game/layout_funcs.h"
@@ -166,10 +167,46 @@ static inline void SetHouguIcons(int side, S *s)
     }
 }
 
+static inline void DrawChargeIcons(int side, BattleUnit *owner, int z, int alpha, int fade)
+{
+    int n = owner->chargeLevel;
+    if (n > 0) {
+        int px = Px(side);
+        int al = n < 6 ? alpha : fade;
+        bool few = n < 6;
+        if (n < 7) {
+            Ic(px, 2, Rgb(al, 0xFFFFFF), 0x1F4008A, z);
+            int tex = 0x1F40090;
+            if (few)
+                tex = n + 0x1F4008B;
+            Ic(px, 22, Rgb(al, 0xFFFFFF), tex, z);
+        } else
+            Ic(px, 2, Rgb(al, 0xFFFFFF), 0x1F4008B, z);
+    }
+}
+
+FORCE_INLINE void DrawUnitIcons(int side, S *s, BattleUnit *unit, BattleUnit *owner, int z, int alpha)
+{
+    SetHouguIcons(side, s);
+    BattleHud_DrawStatusIcons((BattleHud *)s, side);
+    int fade = s->Fade(alpha);
+    if (unit && (owner->kind == CHARA_ARCHER || owner->kind == CHARA_ARCHER_3)) {
+        DrawChargeIcons(side, owner, z, alpha, fade);
+    }
+    if (unit && owner->kind == CHARA_SABER && owner->foe && Any(owner->foe, 0x19))
+        Icon(side, fade, 0x1F400A6, z);
+    if (unit && (owner->kind == CHARA_CASTER || owner->kind == CHARA_CASTER_3) && Any(owner, 0x1B))
+        Icon(side, fade, 0x1F400A9, z);
+    if (unit && owner->foe && owner->foe->HasAilment(4) && owner->foe->ailmentStacks >= 2)
+        Icon(side, fade, 0x1F400AA, z);
+    if (unit && owner->foe && Any(owner->foe, 0x20))
+        Icon(side, fade, 0x1F400D2, z);
+}
+
 void BattleHud_DrawUnitPanel(void *sArg, int side)
 {
     S *s = (S *)sArg;
-    Battle *battle = (Battle_Get());
+    Battle *battle = Battle_Get();
     if (!battle)
         return;
     BattleUnit *unit = battle->unitArray.At(side);
@@ -266,31 +303,5 @@ void BattleHud_DrawUnitPanel(void *sArg, int side)
         else
             BattleHud_DrawPercentBar(x, y, Rgb(alpha, 0xFFFFFF), 0x1F40027, side == 1, side == 1, z, 0, mp, 0.0f);
     }
-    SetHouguIcons(side, s);
-    BattleHud_DrawStatusIcons((BattleHud *)s, side);
-    int fade = s->Fade(alpha);
-    if (unit && (owner->kind == CHARA_ARCHER || owner->kind == CHARA_ARCHER_3)) {
-        int n = owner->chargeLevel;
-        if (n > 0) {
-            int px = Px(side);
-            int al = n < 6 ? alpha : fade;
-            bool few = n < 6;
-            if (n < 7) {
-                Ic(px, 2, Rgb(al, 0xFFFFFF), 0x1F4008A, z);
-                int tex = 0x1F40090;
-                if (few)
-                    tex = n + 0x1F4008B;
-                Ic(px, 22, Rgb(al, 0xFFFFFF), tex, z);
-            } else
-                Ic(px, 2, Rgb(al, 0xFFFFFF), 0x1F4008B, z);
-        }
-    }
-    if (unit && owner->kind == CHARA_SABER && owner->foe && Any(owner->foe, 0x19))
-        Icon(side, fade, 0x1F400A6, z);
-    if (unit && (owner->kind == CHARA_CASTER || owner->kind == CHARA_CASTER_3) && Any(owner, 0x1B))
-        Icon(side, fade, 0x1F400A9, z);
-    if (unit && owner->foe && owner->foe->HasAilment(4) && owner->foe->ailmentStacks >= 2)
-        Icon(side, fade, 0x1F400AA, z);
-    if (unit && owner->foe && Any(owner->foe, 0x20))
-        Icon(side, fade, 0x1F400D2, z);
+    DrawUnitIcons(side, s, unit, owner, z, alpha);
 }

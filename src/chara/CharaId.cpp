@@ -74,123 +74,37 @@ int CharaId_IsEnemy(int p0)
     return 1;
 }
 
+// Five characters in a row share the data of the first one.
+#define CHARA_FAMILY(first)                                                                                            \
+    case first:                                                                                                        \
+    case first + 1:                                                                                                    \
+    case first + 2:                                                                                                    \
+    case first + 3:                                                                                                    \
+    case first + 4:                                                                                                    \
+        return first
+
 int CharaId_GetBase(int id)
 {
     switch (id) {
-    case 57:
-    case 58:
-    case 59:
-    case 60:
-    case 61:
-        return 57;
-    case 62:
-    case 63:
-    case 64:
-    case 65:
-    case 66:
-        return 62;
-    case 67:
-    case 68:
-    case 69:
-    case 70:
-    case 71:
-        return 67;
-    case 72:
-    case 73:
-    case 74:
-    case 75:
-    case 76:
-        return 72;
-    case 77:
-    case 78:
-    case 79:
-    case 80:
-    case 81:
-        return 77;
-    case 82:
-    case 83:
-    case 84:
-    case 85:
-    case 86:
-        return 82;
-    case 87:
-    case 88:
-    case 89:
-    case 90:
-    case 91:
-        return 87;
-    case 92:
-    case 93:
-    case 94:
-    case 95:
-    case 96:
-        return 92;
-    case 97:
-    case 98:
-    case 99:
-    case 100:
-    case 101:
-        return 97;
-    case 102:
-    case 103:
-    case 104:
-    case 105:
-    case 106:
-        return 102;
-    case 107:
-    case 108:
-    case 109:
-    case 110:
-    case 111:
-        return 107;
-    case 112:
-    case 113:
-    case 114:
-    case 115:
-    case 116:
-        return 112;
-    case 117:
-    case 118:
-    case 119:
-    case 120:
-    case 121:
-        return 117;
-    case 122:
-    case 123:
-    case 124:
-    case 125:
-    case 126:
-        return 122;
-    case 127:
-    case 128:
-    case 129:
-    case 130:
-    case 131:
-        return 127;
-    case 132:
-    case 133:
-    case 134:
-    case 135:
-    case 136:
-        return 132;
-    case 137:
-    case 138:
-    case 139:
-    case 140:
-    case 141:
-        return 137;
-    case 142:
-    case 143:
-    case 144:
-    case 145:
-    case 146:
-        return 142;
-    case 147:
-    case 148:
-    case 149:
-    case 150:
-    case 151:
-        return 147;
+        CHARA_FAMILY(57);
+        CHARA_FAMILY(62);
+        CHARA_FAMILY(67);
+        CHARA_FAMILY(72);
+        CHARA_FAMILY(77);
+        CHARA_FAMILY(82);
+        CHARA_FAMILY(87);
+        CHARA_FAMILY(92);
+        CHARA_FAMILY(97);
+        CHARA_FAMILY(102);
+        CHARA_FAMILY(107);
+        CHARA_FAMILY(112);
+        CHARA_FAMILY(117);
+        CHARA_FAMILY(122);
+        CHARA_FAMILY(127);
+        CHARA_FAMILY(132);
+        CHARA_FAMILY(137);
+        CHARA_FAMILY(142);
+        CHARA_FAMILY(147);
     case 154:
     case 158:
     case 159:

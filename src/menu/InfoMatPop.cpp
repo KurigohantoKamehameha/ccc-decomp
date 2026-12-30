@@ -247,146 +247,57 @@ void InfoMatPop_Dtor(InfoMatPop *pop, int f)
     }
 }
 
-unsigned int InfoMatPop_GetFlagTables(unsigned int param_1, unsigned int *param_2, unsigned int *param_3)
+static inline void SetSixFlags(unsigned int *flags, int a, int b, int c, int d, int e, int f)
 {
-    unsigned int uVar1;
-    if ((param_2 != (unsigned int *)0x0) && (param_3 != (unsigned int *)0x0)) {
-        *param_2 = 0xffffffff;
-        param_2[1] = 0xffffffff;
-        param_2[2] = 0xffffffff;
-        param_2[3] = 0xffffffff;
-        param_2[4] = 0xffffffff;
-        param_2[5] = 0xffffffff;
-        *param_3 = 0xffffffff;
-        param_3[1] = 0xffffffff;
-        param_3[2] = 0xffffffff;
-        param_3[3] = 0xffffffff;
-        param_3[4] = 0xffffffff;
-        param_3[5] = 0xffffffff;
-        ;
-        switch (param_1) {
+    flags[0] = a;
+    flags[1] = b;
+    flags[2] = c;
+    flags[3] = d;
+    flags[4] = e;
+    flags[5] = f;
+}
+
+unsigned int InfoMatPop_GetFlagTables(unsigned int group, unsigned int *shown, unsigned int *seen)
+{
+    if (shown != 0 && seen != 0) {
+        SetSixFlags(shown, -1, -1, -1, -1, -1, -1);
+        SetSixFlags(seen, -1, -1, -1, -1, -1, -1);
+        switch (group) {
         case 0:
-            *param_2 = 0x84e;
-            param_2[1] = 0x861;
-            param_2[2] = 0x862;
-            param_2[3] = 0x863;
-            param_2[4] = 0x894;
-            param_2[5] = 0x8dc;
-            *param_3 = 0x88c;
-            param_3[1] = 0x864;
-            param_3[2] = 0x865;
-            param_3[3] = 0x866;
-            param_3[4] = 0x89c;
-            param_3[5] = 0x8cc;
+            SetSixFlags(shown, 0x84e, 0x861, 0x862, 0x863, 0x894, 0x8dc);
+            SetSixFlags(seen, 0x88c, 0x864, 0x865, 0x866, 0x89c, 0x8cc);
             return 1;
-
         case 1:
-            *param_2 = 0x852;
-            param_2[1] = 0x86d;
-            param_2[2] = 0x86e;
-            param_2[3] = 0x86f;
-            param_2[4] = 0x896;
-            param_2[5] = 0x8de;
-            *param_3 = 0x88e;
-            param_3[1] = 0x870;
-            param_3[2] = 0x871;
-            param_3[3] = 0x872;
-            param_3[4] = 0x89e;
-            param_3[5] = 0x8ce;
+            SetSixFlags(shown, 0x852, 0x86d, 0x86e, 0x86f, 0x896, 0x8de);
+            SetSixFlags(seen, 0x88e, 0x870, 0x871, 0x872, 0x89e, 0x8ce);
             return 1;
-
         case 2:
-            *param_2 = 0x858;
-            param_2[1] = 0x87f;
-            param_2[2] = 0x880;
-            param_2[3] = 0x881;
-            param_2[4] = 0x899;
-            param_2[5] = 0x8e1;
-            *param_3 = 0x891;
-            param_3[1] = 0x882;
-            param_3[2] = 0x883;
-            param_3[3] = 0x884;
-            param_3[4] = 0x8a1;
-            param_3[5] = 0x8d1;
+            SetSixFlags(shown, 0x858, 0x87f, 0x880, 0x881, 0x899, 0x8e1);
+            SetSixFlags(seen, 0x891, 0x882, 0x883, 0x884, 0x8a1, 0x8d1);
             return 1;
-
         case 3:
-            *param_2 = 0x856;
-            param_2[1] = 0x879;
-            param_2[2] = 0x87a;
-            param_2[3] = 0x87b;
-            param_2[4] = 0x898;
-            param_2[5] = 0x8e0;
-            *param_3 = 0x890;
-            param_3[1] = 0x87c;
-            param_3[2] = 0x87d;
-            param_3[3] = 0x87e;
-            param_3[4] = 0x8a0;
-            param_3[5] = 0x8d0;
+            SetSixFlags(shown, 0x856, 0x879, 0x87a, 0x87b, 0x898, 0x8e0);
+            SetSixFlags(seen, 0x890, 0x87c, 0x87d, 0x87e, 0x8a0, 0x8d0);
             return 1;
-
         case 4:
-            *param_2 = 0x854;
-            param_2[1] = 0x873;
-            param_2[2] = 0x874;
-            param_2[3] = 0x875;
-            param_2[4] = 0x897;
-            param_2[5] = 0x8df;
-            *param_3 = 0x88f;
-            param_3[1] = 0x876;
-            param_3[2] = 0x877;
-            param_3[3] = 0x878;
-            param_3[4] = 0x89f;
-            param_3[5] = 0x8cf;
+            SetSixFlags(shown, 0x854, 0x873, 0x874, 0x875, 0x897, 0x8df);
+            SetSixFlags(seen, 0x88f, 0x876, 0x877, 0x878, 0x89f, 0x8cf);
             return 1;
-
         case 5:
-            *param_2 = 0x84c;
-            param_2[1] = 0x85b;
-            param_2[2] = 0x85c;
-            param_2[3] = 0x85d;
-            param_2[4] = 0x893;
-            param_2[5] = 0x8db;
-            *param_3 = 0x88b;
-            param_3[1] = 0x85e;
-            param_3[2] = 0x85f;
-            param_3[3] = 0x860;
-            param_3[4] = 0x89b;
-            param_3[5] = 0x8cb;
+            SetSixFlags(shown, 0x84c, 0x85b, 0x85c, 0x85d, 0x893, 0x8db);
+            SetSixFlags(seen, 0x88b, 0x85e, 0x85f, 0x860, 0x89b, 0x8cb);
             return 1;
-
         case 6:
-            *param_2 = 0x850;
-            param_2[1] = 0x867;
-            param_2[2] = 0x868;
-            param_2[3] = 0x869;
-            param_2[4] = 0x895;
-            param_2[5] = 0x8dd;
-            *param_3 = 0x88d;
-            param_3[1] = 0x86a;
-            param_3[2] = 0x86b;
-            param_3[3] = 0x86c;
-            param_3[4] = 0x89d;
-            param_3[5] = 0x8cd;
+            SetSixFlags(shown, 0x850, 0x867, 0x868, 0x869, 0x895, 0x8dd);
+            SetSixFlags(seen, 0x88d, 0x86a, 0x86b, 0x86c, 0x89d, 0x8cd);
             return 1;
-
         case 7:
-            *param_2 = 0x85a;
-            param_2[1] = 0x885;
-            param_2[2] = 0x886;
-            param_2[3] = 0x887;
-            param_2[4] = 0x89a;
-            param_2[5] = 0x8e2;
-            *param_3 = 0x892;
-            param_3[1] = 0x888;
-            param_3[2] = 0x889;
-            param_3[3] = 0x88a;
-            param_3[4] = 0x8a2;
-            param_3[5] = 0x8d2;
+            SetSixFlags(shown, 0x85a, 0x885, 0x886, 0x887, 0x89a, 0x8e2);
+            SetSixFlags(seen, 0x892, 0x888, 0x889, 0x88a, 0x8a2, 0x8d2);
             return 1;
         }
     }
-    return 4 * 0;
+    return 0;
 }
 
 inline void On(GameState *self, int f)

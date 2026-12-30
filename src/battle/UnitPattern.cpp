@@ -6,138 +6,61 @@ int UnitPattern_IsCommandAllowed(int arg0, int arg1)
     return 1;
 }
 
-int UnitPattern_GetPriority(int k)
+#define PRIORITY(id, value)                                                                                            \
+    case id:                                                                                                           \
+        priority = value;                                                                                              \
+        break
+
+int UnitPattern_GetPriority(int kind)
 {
-    int r;
-    switch (k) {
-    case 1:
-        r = 1;
-        break;
-    case 2:
-        r = 2;
-        break;
-    case 3:
-        r = 3;
-        break;
-    case 4:
-        r = 4;
-        break;
-    case 5:
-        r = 5;
-        break;
-    case 6:
-        r = 6;
-        break;
-    case 7:
-        r = 7;
-        break;
-    case 8:
-        r = 8;
-        break;
-    case 9:
-        r = 9;
-        break;
-    case 10:
-        r = 13;
-        break;
-    case 11:
-        r = 14;
-        break;
-    case 12:
-        r = 15;
-        break;
-    case 13:
-        r = 16;
-        break;
-    case 14:
-        r = 17;
-        break;
-    case 15:
-        r = 18;
-        break;
-    case 16:
-        r = 19;
-        break;
-    case 17:
-        r = 20;
-        break;
-    case 18:
-        r = 21;
-        break;
-    case 19:
-        r = 22;
-        break;
-    case 20:
-        r = 23;
-        break;
-    case 21:
-        r = 24;
-        break;
-    case 22:
-        r = 25;
-        break;
-    case 23:
-        r = 26;
-        break;
-    case 24:
-        r = 27;
-        break;
-    case 25:
-        r = 28;
-        break;
-    case 26:
-        r = 29;
-        break;
-    case 27:
-        r = 30;
-        break;
-    case 28:
-        r = 31;
-        break;
-    case 29:
-        r = 32;
-        break;
-    case 30:
-        r = 34;
-        break;
-    case 31:
-        r = 35;
-        break;
-    case 32:
-        r = 36;
-        break;
-    case 33:
-        r = 37;
-        break;
-    case 34:
-        r = 38;
-        break;
-    case 35:
-        r = 39;
-        break;
-    case 36:
-        r = 40;
-        break;
-    case 37:
-        r = 41;
-        break;
-    case 38:
-        r = 42;
-        break;
-    case 39:
-        r = 10;
-        break;
-    case 40:
-        r = 11;
-        break;
-    case 41:
-        r = 12;
-        break;
+    int priority;
+    switch (kind) {
+        PRIORITY(1, 1);
+        PRIORITY(2, 2);
+        PRIORITY(3, 3);
+        PRIORITY(4, 4);
+        PRIORITY(5, 5);
+        PRIORITY(6, 6);
+        PRIORITY(7, 7);
+        PRIORITY(8, 8);
+        PRIORITY(9, 9);
+        PRIORITY(10, 13);
+        PRIORITY(11, 14);
+        PRIORITY(12, 15);
+        PRIORITY(13, 16);
+        PRIORITY(14, 17);
+        PRIORITY(15, 18);
+        PRIORITY(16, 19);
+        PRIORITY(17, 20);
+        PRIORITY(18, 21);
+        PRIORITY(19, 22);
+        PRIORITY(20, 23);
+        PRIORITY(21, 24);
+        PRIORITY(22, 25);
+        PRIORITY(23, 26);
+        PRIORITY(24, 27);
+        PRIORITY(25, 28);
+        PRIORITY(26, 29);
+        PRIORITY(27, 30);
+        PRIORITY(28, 31);
+        PRIORITY(29, 32);
+        PRIORITY(30, 34);
+        PRIORITY(31, 35);
+        PRIORITY(32, 36);
+        PRIORITY(33, 37);
+        PRIORITY(34, 38);
+        PRIORITY(35, 39);
+        PRIORITY(36, 40);
+        PRIORITY(37, 41);
+        PRIORITY(38, 42);
+        PRIORITY(39, 10);
+        PRIORITY(40, 11);
+        PRIORITY(41, 12);
     default:
-        r = 0;
+        priority = 0;
         break;
     }
-    return r;
+    return priority;
 }
 
 unsigned int UnitPattern_CheckConds(BattleUnit *unit, unsigned int cond1, int param_3, unsigned int cond2, int param_5,

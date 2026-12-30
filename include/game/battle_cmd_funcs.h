@@ -3,6 +3,15 @@
 
 typedef struct BattleHud BattleHud;
 
+// 0x15 to 0x1F are the skill slots.
+enum BattleCmd {
+    BATTLE_CMD_NONE = 0,
+    BATTLE_CMD_ATTACK = 1,
+    BATTLE_CMD_BREAK = 2,
+    BATTLE_CMD_GUARD = 3,
+    BATTLE_CMD_HOUGU = 0x20
+};
+
 #ifdef __cplusplus
 extern "C" {
 #endif

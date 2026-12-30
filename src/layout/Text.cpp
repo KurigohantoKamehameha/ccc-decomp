@@ -1194,6 +1194,15 @@ typedef struct Font {
     int w, h;
 } Font;
 
+static inline void SetCorner(TexColorVertex &vertex, float dx, float dy, float x, float y)
+{
+    vertex.x = dx;
+    vertex.y = dy;
+    vertex.z = 0.0f;
+    vertex.x += x;
+    vertex.y += y;
+}
+
 int Text_DrawFontGlyphs(GfxTextCmd *gfxTextCmd, Font *font, int perRow, int unused, int perPage, const char *str,
     const char *end, int n, float x, float y, int first, int width)
 {
@@ -1215,8 +1224,10 @@ int Text_DrawFontGlyphs(GfxTextCmd *gfxTextCmd, Font *font, int perRow, int unus
     step = (width / count + width - 8) / count;
     if (step < 8)
         step = 8;
-    if ((gfxTextCmd->align & 0x80) && n < 4)
-        offset = width / 2 - ((count - 1) * step + 8) / 2;
+    if ((gfxTextCmd->align & 0x80) && n < 4) {
+        int span = (count - 1) * step + 8;
+        offset = width / 2 - span / 2;
+    }
     pos = (float)first;
     y += 2.0f;
     x += (float)(base + offset);
@@ -1259,26 +1270,10 @@ int Text_DrawFontGlyphs(GfxTextCmd *gfxTextCmd, Font *font, int perRow, int unus
             row = index / perRow;
             u = col * font->w;
             w = row * font->h;
-            vertex[0].x = 0.0f;
-            vertex[0].y = 0.0f;
-            vertex[0].z = 0.0f;
-            vertex[0].x += x;
-            vertex[0].y += y;
-            vertex[1].x = 8.0f;
-            vertex[1].y = 0.0f;
-            vertex[1].z = 0.0f;
-            vertex[1].x += x;
-            vertex[1].y += y;
-            vertex[2].x = 0.0f;
-            vertex[2].y = 8.0f;
-            vertex[2].z = 0.0f;
-            vertex[2].x += x;
-            vertex[2].y += y;
-            vertex[3].x = 8.0f;
-            vertex[3].y = 8.0f;
-            vertex[3].z = 0.0f;
-            vertex[3].x += x;
-            vertex[3].y += y;
+            SetCorner(vertex[0], 0.0f, 0.0f, x, y);
+            SetCorner(vertex[1], 8.0f, 0.0f, x, y);
+            SetCorner(vertex[2], 0.0f, 8.0f, x, y);
+            SetCorner(vertex[3], 8.0f, 8.0f, x, y);
             color = a << 24 | (g_TextTagColor >> 16 & 0xFF) << 16 | (g_TextTagColor >> 8 & 0xFF) << 8 |
                     (g_TextTagColor & 0xFF);
             vertex[0].color = vertex[1].color = vertex[2].color = vertex[3].color = color;
