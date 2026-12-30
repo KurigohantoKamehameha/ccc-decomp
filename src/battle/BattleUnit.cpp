@@ -82,17 +82,17 @@ extern char s_e_shi_M[1], s_e_shi_M_IES_CULL_NONE[1];
 
 void *BattleUnit_GetMasterOrServant(BattleUnit *unit, int i)
 {
-    int k = (int)unit->actor;
+    int actor = (int)unit->actor;
     void *r = 0;
     switch (i) {
     case 0:
-        if (!Chara_GetKind((Actor *)k))
+        if (!Chara_GetKind((Actor *)actor))
             r = unit;
         else
             r = unit->master;
         break;
     case 1:
-        if (!Chara_GetKind((Actor *)k))
+        if (!Chara_GetKind((Actor *)actor))
             r = unit->servant;
         else
             r = unit;
@@ -152,10 +152,10 @@ int BattleUnit_UpdateHouguLoad(BattleUnit *unit)
             TexBank_Load(buf, 0x1F7, 0);
             Layout_Setup((Layout *)(unit->layout), 0x7D9, 0x7D1, 0x1F7, 1, 1);
         }
-        int k = CharaId_GetHouguMotion(unit->kind);
-        if (k == -1)
+        int houguMotion = CharaId_GetHouguMotion(unit->kind);
+        if (houguMotion == -1)
             return 1;
-        BattleUnit_PlayVoice(unit, k, 0);
+        BattleUnit_PlayVoice(unit, houguMotion, 0);
         unit->active = 1;
     }
     return 0;
@@ -201,8 +201,8 @@ void BattleUnit_UpdateScript(BattleUnit *unit)
 void BattleUnit_GetForward(BattleUnit *battleUnit, Vec3 *out)
 {
     BattleUnit **pp = (BattleUnit **)battleUnit;
-    Mat4 m = (*(Mat4 *)&(*pp)->effectIds[4][11]);
-    float x = m.m[8], y = m.m[9], z = m.m[10];
+    Mat4 matrix = (*(Mat4 *)&(*pp)->effectIds[4][11]);
+    float x = matrix.m[8], y = matrix.m[9], z = matrix.m[10];
     out->x = x;
     out->y = y;
     out->z = z;
@@ -360,7 +360,7 @@ void BattleUnit_PlayMotion(BattleUnit *unit, int id, int mode)
     int flip = BattleMotion_IsLoop(id);
     int prev = unit->motionId;
     int show;
-    struct A *a;
+    struct A *actor;
     if (mode > 0)
         flip = mode != 1;
     show = (prev == 0x3EA) | (id == 0x3EA);
@@ -390,18 +390,18 @@ void BattleUnit_PlayMotion(BattleUnit *unit, int id, int mode)
         show = 0;
     if (prev == 0x3F2)
         show = 0;
-    a = (A *)unit->actor;
-    if (a) {
+    actor = (A *)unit->actor;
+    if (actor) {
         unit->motionId = id;
         if (flip)
-            *a->model |= 1;
+            *actor->model |= 1;
         else
-            *a->model &= ~1;
+            *actor->model &= ~1;
         if (show)
-            *a->model |= 4;
+            *actor->model |= 4;
         else
-            *a->model &= ~4;
-        MotionSet_Play((int)a->model, -1, id, a->slot, 0, 0.0f);
+            *actor->model &= ~4;
+        MotionSet_Play((int)actor->model, -1, id, actor->slot, 0, 0.0f);
     }
 }
 
@@ -658,14 +658,14 @@ int BattleUnit_GetTurnTargetPos(BattleUnit *unit, int k, void *o)
         int j = -1;
         Battle *battle = Battle_Get();
         if (battle) {
-            int e = unit->side;
-            if (e == 0 && battle->unitArray.At(2))
+            int side = unit->side;
+            if (side == 0 && battle->unitArray.At(2))
                 j = 2;
-            else if (e == 1 && battle->unitArray.At(3))
+            else if (side == 1 && battle->unitArray.At(3))
                 j = 3;
-            else if (2 == e && battle->unitArray.At(0))
+            else if (2 == side && battle->unitArray.At(0))
                 j = 0;
-            else if (e == 3 && battle->unitArray.At(1))
+            else if (side == 3 && battle->unitArray.At(1))
                 j = 1;
         }
         if (j != -1) {
@@ -854,9 +854,9 @@ unsigned int BattleUnit_IsAtNextCmdFrame(BattleUnit *unit)
 
 void BattleUnit_GetBonePos(BattleUnit *unit, Vec3 *out, int kind, void *offset)
 {
-    Mat4 m;
-    BattleUnit_GetEffectMatrix(&m, unit, kind, (Pos3W *)offset);
-    float x = m.m[12], y = m.m[13], z = m.m[14];
+    Mat4 matrix;
+    BattleUnit_GetEffectMatrix(&matrix, unit, kind, (Pos3W *)offset);
+    float x = matrix.m[12], y = matrix.m[13], z = matrix.m[14];
     out->x = x;
     out->y = y;
     out->z = z;
@@ -1306,9 +1306,9 @@ inline bool Any(BattleUnit *unit)
 
 inline int Cmd(Battle *battle, int i)
 {
-    int *p = battle->actions;
-    p += i;
-    return *p;
+    int *actions = battle->actions;
+    actions += i;
+    return *actions;
 }
 
 inline void Vis(Actor *actor, unsigned char v)
@@ -1323,26 +1323,26 @@ FORCE_INLINE void StartStepMove(BattleUnit *unit)
     (unit->moveStart) = unit->position;
     if (unit->state == 1) {
         if (!CharaId_HasAdvanceCam(unit->kind)) {
-            Pos3W p, h, n, d;
-            Pos3W *work = &d, *pp = &p;
+            Pos3W pos, h, n, d;
+            Pos3W *work = &d, *pp = &pos;
             BattleUnit_GetForward(unit, (Vec3 *)work);
             Normalize(n, d);
             Mul(h, n, unit->speed);
-            Add(p, (*(Pos3W *)&unit->position), h);
-            (*(Pos3W *)&unit->moveTarget) = p;
+            Add(pos, (*(Pos3W *)&unit->position), h);
+            (*(Pos3W *)&unit->moveTarget) = pos;
         } else
             BattleUnit_StartMotionCamera(unit, 0x3EB);
     } else if (!CharaId_HasReturnCam(unit->kind)) {
-        Pos3W p, h, m, n, d;
-        Pos3W *work = &d, *pp = &p;
+        Pos3W pos, h, m, n, d;
+        Pos3W *work = &d, *pp = &pos;
         BattleUnit_GetForward(unit, (Vec3 *)work);
         Normalize(n, d);
         m.x = -n.x;
         m.y = -n.y;
         m.z = -n.z;
         Mul(h, m, unit->speed);
-        Add(p, (*(Pos3W *)&unit->position), h);
-        (*(Pos3W *)&unit->moveTarget) = p;
+        Add(pos, (*(Pos3W *)&unit->position), h);
+        (*(Pos3W *)&unit->moveTarget) = pos;
     }
 }
 
@@ -1594,10 +1594,10 @@ int BattleUnit_PlayActionVoice(BattleUnit *unit, int mode)
                 int cur = Chara_GetHp(unit->actor);
                 if (cur < hp) {
                     int max = Chara_GetMaxHp(unit->actor);
-                    float p = BattleUnit_GetHpPercent((float)(hp - cur), (float)max);
-                    if (sv && p >= 25.0f)
+                    float hpPercent = BattleUnit_GetHpPercent((float)(hp - cur), (float)max);
+                    if (sv && hpPercent >= 25.0f)
                         low = true;
-                    else if (!sv && p >= 5.0f)
+                    else if (!sv && hpPercent >= 5.0f)
                         low = true;
                 }
             } else
@@ -1667,7 +1667,7 @@ int BattleUnit_PlayVoice(BattleUnit *unit, int kind, int x)
     int v = r;
     int id = unit->kind;
     int p = Is4(id);
-    int bd = Story_IsEarly();
+    int isEarly = Story_IsEarly();
     int n;
     if (p && Flag_Get(FLAG_AI_MOTIONS_OFF)) {
         switch (kind) {
@@ -1705,7 +1705,7 @@ int BattleUnit_PlayVoice(BattleUnit *unit, int kind, int x)
             VOICE_ROW(8, 0x37)
         case 9:
             if (p)
-                v = bd ? 0x38 : 0x39;
+                v = isEarly ? 0x38 : 0x39;
             else
                 v = 0x38;
             break;
@@ -1724,7 +1724,7 @@ int BattleUnit_PlayVoice(BattleUnit *unit, int kind, int x)
             VOICE_ROW(0x34, 0x6A)
         case 0xE:
             if (p) {
-                if (bd) {
+                if (isEarly) {
                     PICK_VOICE(3, 0x48, 0x49, 0x4A);
                 } else if (unit->kind == CHARA_ARCHER && unit->master && unit->master->kind == 1) {
                     PICK_VOICE(3, 0x4B, 0x4C, 0xBE);
@@ -1737,7 +1737,7 @@ int BattleUnit_PlayVoice(BattleUnit *unit, int kind, int x)
             break;
         case 0xF:
             if (p) {
-                if (bd) {
+                if (isEarly) {
                     if (unit->kind == CHARA_ARCHER && unit->master && unit->master->kind == 1) {
                         PICK_VOICE(3, 0x4E, 0x4F, 0xBF);
                     } else {
@@ -1776,7 +1776,7 @@ int BattleUnit_PlayVoice(BattleUnit *unit, int kind, int x)
             VOICE_ROW(0x20, unit->actor->charaId == 0x44 ? 0x9C : 0x62)
         case 0x13:
             if (p) {
-                if (bd) {
+                if (isEarly) {
                     PICK_VOICE(4, 0x14, 0x17, 0x16, 0x19);
                 } else {
                     PICK_VOICE(4, 0x15, 0x18, 0x16, 0x19);
@@ -1786,7 +1786,7 @@ int BattleUnit_PlayVoice(BattleUnit *unit, int kind, int x)
             break;
         case 0x14:
             if (p) {
-                v = bd ? 0x1A : 0x1B;
+                v = isEarly ? 0x1A : 0x1B;
             } else {
                 if (id == CHARA_ELIZABETH) {
                     v = Cn(g, 0x1A, 0xB5);
@@ -1798,7 +1798,7 @@ int BattleUnit_PlayVoice(BattleUnit *unit, int kind, int x)
             VOICE_ROW(0x15, 0x20)
         case 0x16:
             if (p) {
-                if (bd) {
+                if (isEarly) {
                     PICK_VOICE(2, 0x1C, 0x1E);
                 } else {
                     PICK_VOICE(2, 0x1D, 0x1F);
@@ -1814,7 +1814,7 @@ int BattleUnit_PlayVoice(BattleUnit *unit, int kind, int x)
         case 0x19:
             if (unit->kind == CHARA_ELIZABETH_PARTNER)
                 v = 0x40;
-            else if (bd) {
+            else if (isEarly) {
                 PICK_VOICE(2, 0x40, 0x42);
             } else if (unit->kind == CHARA_SABER && unit->master && unit->master->kind == 1) {
                 PICK_VOICE(2, 0x41, 0x44);
@@ -1825,7 +1825,7 @@ int BattleUnit_PlayVoice(BattleUnit *unit, int kind, int x)
         case 0x1A:
             if (unit->kind == CHARA_ELIZABETH_PARTNER) {
                 PICK_VOICE(4, 0xB6, 0xB7, 0xB8, 0xB9);
-            } else if (bd) {
+            } else if (isEarly) {
                 PICK_VOICE(2, 0xB6, 0xB7);
             } else {
                 PICK_VOICE(2, 0xB8, 0xB9);
@@ -1835,7 +1835,7 @@ int BattleUnit_PlayVoice(BattleUnit *unit, int kind, int x)
             if (unit->kind == CHARA_ELIZABETH_PARTNER) {
                 PICK_VOICE(2, 0xBA, 0xBB);
             } else
-                v = bd ? 0xBA : 0xBB;
+                v = isEarly ? 0xBA : 0xBB;
             break;
         }
         if (v != -1)
@@ -1919,9 +1919,9 @@ int BattleUnit_StepMove(BattleUnit *unit, int mode, int n)
         unit->position = e;
         break;
     }
-    int t = unit->moveTime;
-    int r = t >= n;
-    unit->moveTime = t + 1;
+    int moveTime = unit->moveTime;
+    int r = moveTime >= n;
+    unit->moveTime = moveTime + 1;
     return r;
 }
 
@@ -2266,12 +2266,12 @@ BattleUnit *BattleUnit_Ctor(BattleUnit *unit, int arg)
     InitList(&unit->events1244);
     unit->chainRateBonus = 0;
     InitList(&unit->messages);
-    Vec3WA *bq = &unit->skillHitPosition;
+    Vec3WA *skillHitPosition = &unit->skillHitPosition;
     unit->skillHitSound = unit->skillHitBone = unit->skillHitEffect = unit->skillHitAddsEffect = unit->skillHitAction =
         -1;
     unit->skillHitFrame = -1;
     unit->skillHitSource = 0;
-    Vs(bq);
+    Vs(skillHitPosition);
     unit->skillHitApplies = 1;
     unit->skillHitMode = 0;
     unit->support.source.kind = -1;
@@ -2318,9 +2318,9 @@ inline float Lerp(const float &a, const float &b, const float &t)
 
 inline int Flag(Battle *battle, int i)
 {
-    unsigned char *p = battle->undying;
-    p += i;
-    return *p;
+    unsigned char *undying = battle->undying;
+    undying += i;
+    return *undying;
 }
 
 void BattleUnit_Update(BattleUnit *unit)
@@ -2542,15 +2542,15 @@ inline void SetHd(BattleUnit *unit, const Hd *header)
 
 inline void Mv(BattleUnit *unit, int bit, int v)
 {
-    int k = unit->side;
-    int o = unit->ailmentStacks;
+    int side = unit->side;
+    int ailmentStacks = unit->ailmentStacks;
     BattleUnit_ClearAilment(unit);
-    unit->ailmentStacks = o;
+    unit->ailmentStacks = ailmentStacks;
     unit->ailmentFlags |= bit;
     unit->ailmentKind = 3;
     unit->ailmentTurns = -1;
     unit->ailmentValue = v;
-    unit->ailmentSource = k;
+    unit->ailmentSource = side;
 }
 
 inline const int &Rf(const int &x)
@@ -2558,22 +2558,22 @@ inline const int &Rf(const int &x)
     return x;
 }
 
-static inline void AddTrapAilment(BattleUnit *unit, Battle *bt)
+static inline void AddTrapAilment(BattleUnit *unit, Battle *battle)
 {
-    if (bt) {
+    if (battle) {
         float *pos = 0;
         Bg *field = (Bg *)BgField_Get();
         if (field)
             pos = field->f104;
         if (pos) {
             int x = (int)pos[0], y = (int)pos[1], z = (int)pos[2];
-            if (bt->flags & BATTLE_POISON_TRAP_ON) {
+            if (battle->flags & BATTLE_POISON_TRAP_ON) {
                 if (unit->side == 0)
                     Mv(unit, AILMENT_POISON, x);
-            } else if (bt->flags & BATTLE_STUN_TRAP_ON) {
+            } else if (battle->flags & BATTLE_STUN_TRAP_ON) {
                 if (unit->side == 0)
                     Mv(unit, AILMENT_PARALYSIS, y);
-            } else if (bt->flags & BATTLE_ZONE_TRAP_ON) {
+            } else if (battle->flags & BATTLE_ZONE_TRAP_ON) {
                 if (unit->side == 0 || unit->side == 1)
                     Mv(unit, AILMENT_WEAKENS_ATTACK, z);
             }
@@ -2627,10 +2627,10 @@ static inline void ReadUnitPattern(int *q, UnitPattern &e)
     e.priority = q[24];
 }
 
-void BattleUnit_Load(BattleUnit *unit, int id, int a2, int a3, int a4, int a5, int a6)
+void BattleUnit_Load(BattleUnit *unit, int id, int charaId, int a3, int a4, int a5, int a6)
 {
     unit->kind = id;
-    unit->charaId = a2;
+    unit->charaId = charaId;
     int kd;
     if (unit->side == 0)
         kd = 0;
@@ -2703,8 +2703,8 @@ void BattleUnit_Load(BattleUnit *unit, int id, int a2, int a3, int a4, int a5, i
             EffectSystem_AddPack((int)h, 0, 0);
         }
         LoadCamerasAndLowerFloaters(unit);
-        Battle *bt = Battle_Get();
-        AddTrapAilment(unit, bt);
+        Battle *battle = Battle_Get();
+        AddTrapAilment(unit, battle);
         if (unit->kind == CHARA_KIARA) {
             unit->propVisible = 1;
             BattleUnit_LoadProp(unit, (int)s_chr_kia_kia_skull_psp_Im, (int)s_chr_kia_kia_skull_mob, 0.1f);

@@ -398,9 +398,9 @@ struct FMat {
 
 void Actor_UpdateWorldMatrix(Actor *actor)
 {
-    FMat a;
-    *(Mat4 *)&a = Actor_GetWorldMatrix(actor);
-    FMat b(a.x, a.y, a.z, a.w);
+    FMat worldMatrix;
+    *(Mat4 *)&worldMatrix = Actor_GetWorldMatrix(actor);
+    FMat b(worldMatrix.x, worldMatrix.y, worldMatrix.z, worldMatrix.w);
     actor->model.matrix = *(Mat4 *)&b;
 }
 
@@ -1459,22 +1459,22 @@ void Actor_PlayMotion(Actor *actor, int motion, int mode, float frame)
     Actor_PlayMotionOf(actor, actor, motion, mode, frame);
 }
 
-inline void Transform(Pos3W &v, Mat4Axes &matrix)
+inline void Transform(Pos3W &pos, Mat4Axes &matrix)
 {
     Vec4A r, q;
-    q.x = v.x;
-    q.y = v.y;
-    q.z = v.z;
+    q.x = pos.x;
+    q.y = pos.y;
+    q.z = pos.z;
     q.w = 1.0f;
     Vfpu_Mat4TransformVec4(&r, &matrix, &q);
     if (r.w != 0.0f) {
-        v.x = r.x / r.w;
-        v.y = r.y / r.w;
-        v.z = r.z / r.w;
+        pos.x = r.x / r.w;
+        pos.y = r.y / r.w;
+        pos.z = r.z / r.w;
     } else {
-        v.x = r.x;
-        v.y = r.y;
-        v.z = r.z;
+        pos.x = r.x;
+        pos.y = r.y;
+        pos.z = r.z;
     }
 }
 
@@ -1702,11 +1702,11 @@ int Actor_GetHpMpChange(Actor *actor, int kind, int parameter, int amount, int c
     return amount;
 }
 
-inline void Set(Pos3W &v, float x, float y, float z)
+inline void Set(Pos3W &pos, float x, float y, float z)
 {
-    v.x = x;
-    v.y = y;
-    v.z = z;
+    pos.x = x;
+    pos.y = y;
+    pos.z = z;
 }
 
 void Actor_UpdateGround(Actor *actor)

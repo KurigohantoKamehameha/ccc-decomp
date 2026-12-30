@@ -142,7 +142,7 @@ inline FieldObjNode *Next(FieldObjNode *self)
 
 int Minimap_Load(MinimapMarks *minimapMarks)
 {
-    TreasureEntry *tb = Treasure_GetTable();
+    TreasureEntry *table = Treasure_GetTable();
     int n = 0;
     for (int i = 0; i < 4; i++) {
         for (FieldObjNode *node = Next(&g_FieldObjLists[i]->head); node != &g_FieldObjLists[i]->head;
@@ -165,23 +165,23 @@ int Minimap_Load(MinimapMarks *minimapMarks)
                 minimapMarks->marks[k].id = fieldObj->id;
                 ok = 1;
             } else if (FieldObj_IsTreasure(fieldObj)) {
-                if (tb) {
+                if (table) {
                     DesignMarker *marker = DesignData_FindMarker((DesignData *)BgField_GetDesign(), fieldObj->markerId);
                     if (!marker)
                         continue;
                     int id = marker->id >> 16;
                     minimapMarks->marks[k].kind = 0;
-                    minimapMarks->marks[k].id = tb[id].flagId;
+                    minimapMarks->marks[k].id = table[id].flagId;
                     ok = 1;
                 }
             } else if (FieldObj_IsRareTreasure(fieldObj)) {
-                if (tb) {
+                if (table) {
                     DesignMarker *marker = DesignData_FindMarker((DesignData *)BgField_GetDesign(), fieldObj->markerId);
                     if (!marker)
                         continue;
                     int id = marker->id >> 16;
                     minimapMarks->marks[k].kind = 1;
-                    minimapMarks->marks[k].id = tb[id].flagId;
+                    minimapMarks->marks[k].id = table[id].flagId;
                     ok = 1;
                 }
             } else if (FieldObj_IsStairs(fieldObj)) {

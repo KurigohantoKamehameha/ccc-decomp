@@ -81,12 +81,12 @@ void *Equip_GetOwnedAt(int n, int *count)
     int i, k = 0;
     for (i = base; i < end; i++) {
         if (g_Save.inv[i].count) {
-            void *e = Equip_GetByIndex(i - base);
-            if (e) {
+            void *equip = Equip_GetByIndex(i - base);
+            if (equip) {
                 if (k == n) {
                     if (count)
                         *count = g_Save.inv[i].count;
-                    return e;
+                    return equip;
                 }
                 k++;
             }
@@ -153,22 +153,22 @@ void Equip_Unload(EquipMenu *menu)
 
 int Equip_CountOwnedValid(void)
 {
-    int iVar1;
-    int iVar2;
+    int ownedCount;
+    int owned;
     int iVar3;
     int iVar4;
 
     iVar4 = 0;
-    iVar1 = Equip_CountOwned();
+    ownedCount = Equip_CountOwned();
     iVar3 = 0;
-    if (iVar3 < iVar1) {
+    if (iVar3 < ownedCount) {
         do {
-            iVar2 = (int)Equip_GetOwnedAt(iVar3, 0);
-            if (iVar2 != 0) {
+            owned = (int)Equip_GetOwnedAt(iVar3, 0);
+            if (owned != 0) {
                 iVar4 = iVar4 + 1;
             }
             iVar3 = iVar3 + 1;
-        } while (iVar3 < iVar1);
+        } while (iVar3 < ownedCount);
     }
     return iVar4;
 }
@@ -199,8 +199,8 @@ extern "C" unsigned int Equip_GetOwnedCount(EquipParam *equip)
         return 0;
     bool found = false;
     int count = 0;
-    int n = Equip_CountOwned();
-    for (int i = 0; i < n; i++) {
+    int ownedCount = Equip_CountOwned();
+    for (int i = 0; i < ownedCount; i++) {
         EquipParam *owned = (EquipParam *)Equip_GetOwnedAt(i, &count);
         if (owned && owned->category == equip->category && owned->id == equip->id) {
             found = true;
@@ -212,8 +212,8 @@ extern "C" unsigned int Equip_GetOwnedCount(EquipParam *equip)
 
 int Equip_TrySetSlot0(EquipParam *equip)
 {
-    int r0 = Equip_IsNotEquipped((EquipEntry *)equip);
-    if (r0 == 0) {
+    int isNotEquipped = Equip_IsNotEquipped((EquipEntry *)equip);
+    if (isNotEquipped == 0) {
         return 0;
     }
     int r1 = Equip_SetSlot0(equip->category, equip->id);
@@ -222,8 +222,8 @@ int Equip_TrySetSlot0(EquipParam *equip)
 
 int Equip_TrySetSlot1(EquipParam *equip)
 {
-    int r0 = Equip_IsNotEquipped((EquipEntry *)equip);
-    if (r0 == 0) {
+    int isNotEquipped = Equip_IsNotEquipped((EquipEntry *)equip);
+    if (isNotEquipped == 0) {
         return 0;
     }
     int r1 = Equip_SetSlot1(equip->category, equip->id);
@@ -288,13 +288,13 @@ int Equip_IsNotEquipped(EquipEntry *equipEntry)
     if (equipEntry == 0) {
         return 0;
     }
-    int r0 = Equip_GetSlot0();
-    int r1 = Equip_GetSlot1();
-    int r2 = Equip_IsSame((EquipParam *)r0, (int *)equipEntry);
+    int slot0 = Equip_GetSlot0();
+    int slot1 = Equip_GetSlot1();
+    int r2 = Equip_IsSame((EquipParam *)slot0, (int *)equipEntry);
     if (r2 != 0) {
         return 0;
     }
-    int r3 = Equip_IsSame((EquipParam *)r1, (int *)equipEntry);
+    int r3 = Equip_IsSame((EquipParam *)slot1, (int *)equipEntry);
     if (r3 != 0) {
         return 0;
     }
@@ -369,12 +369,12 @@ void Equip_GetSkillTexts(EquipParam *equip, const char **p1, const void *p2, con
 void Equip_FormatEffectText(EquipParam *equipParam, char **number, const char **a, const char **b)
 {
     if (equipParam) {
-        int n = equipParam->maxMp;
+        int maxMp = equipParam->maxMp;
         memset(g_EquipEffectText, 0, 0x100);
         memset(g_EquipEffectDigits, 0, 8);
         memset(g_EquipEffectWideDigits, 0, 8);
-        if (Number_CountDigits(n) == 2) {
-            sprintf(g_EquipEffectDigits, s_fmt_02d_4, n);
+        if (Number_CountDigits(maxMp) == 2) {
+            sprintf(g_EquipEffectDigits, s_fmt_02d_4, maxMp);
             g_EquipEffectDigits[0] -= '0';
             g_EquipEffectDigits[1] -= '0';
             const short *d0 = &g_FullWidthDigits[g_EquipEffectDigits[0]];
@@ -382,7 +382,7 @@ void Equip_FormatEffectText(EquipParam *equipParam, char **number, const char **
             memmove(g_EquipEffectWideDigits, d0, 2);
             memmove(g_EquipEffectWideDigits + 2, d1, 2);
         } else {
-            sprintf(g_EquipEffectDigits, s_fmt_03d, n);
+            sprintf(g_EquipEffectDigits, s_fmt_03d, maxMp);
             g_EquipEffectDigits[0] -= '0';
             g_EquipEffectDigits[1] -= '0';
             g_EquipEffectDigits[2] -= '0';
@@ -410,26 +410,26 @@ int Equip_GetSkillId(EquipParam *equip)
 
 int Equip_GetSkillData08(EquipParam *equipParam)
 {
-    int r0 = Equip_GetSkillId(equipParam);
-    if (r0 < 0) {
+    int skillId = Equip_GetSkillId(equipParam);
+    if (skillId < 0) {
         return 0;
     }
-    int r1 = SkillData_Get08(r0);
+    int r1 = SkillData_Get08(skillId);
     return r1;
 }
 
 int Equip_GetBoostedMp(EquipParam *equip, EquipParam *equipParam)
 {
-    Actor *ac = Actor_FindByKind(ACTOR_KIND_PLAYER);
-    int v;
-    if (ac == 0)
+    Actor *actor = Actor_FindByKind(ACTOR_KIND_PLAYER);
+    int maxMp;
+    if (actor == 0)
         return 0;
-    v = Chara_GetMaxMp(ac);
+    maxMp = Chara_GetMaxMp(actor);
     if (equip == 0)
-        return v;
+        return maxMp;
     if (equipParam)
-        v -= equipParam->maxMp < 0 ? 0 : equipParam->maxMp;
-    return v + equip->maxMp;
+        maxMp -= equipParam->maxMp < 0 ? 0 : equipParam->maxMp;
+    return maxMp + equip->maxMp;
 }
 
 int Equip_GetBoostedMpSlot0(EquipEntry *equipEntry)
@@ -485,12 +485,12 @@ int Equip_CountOwnedAll(void)
 
 int Equip_GetOwned(int p0, const EquipParam **equipParam, int count)
 {
-    EquipParam *p1 = (EquipParam *)equipParam;
+    EquipParam *equip = (EquipParam *)equipParam;
     int result = (int)Equip_GetOwnedAt(p0, (int *)count);
     if (result == 0) {
         return 0;
     }
-    p1->category = result;
+    equip->category = result;
     return 1;
 }
 

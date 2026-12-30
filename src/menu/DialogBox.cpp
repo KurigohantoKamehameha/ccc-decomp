@@ -37,30 +37,30 @@ typedef struct Item {
 
 int DialogBox_FindTextEnd(void *script, Item *renderTask, float *x, float *y)
 {
-    TextScroll *sc = renderTask->scroll;
+    TextScroll *scroll = renderTask->scroll;
     int m;
     int w;
     int h;
     int n;
     char *buf;
     char *text;
-    n = Text_Parse(renderTask->text, sc->width, sc->height, -1, -1, 0, 0, 0, 0, &n, 10);
+    n = Text_Parse(renderTask->text, scroll->width, scroll->height, -1, -1, 0, 0, 0, 0, &n, 10);
     text = renderTask->text;
     buf = TextBuf_Reserve(n + 1);
     buf = Text_Expand(text, buf, n + 1);
-    Text_Parse(buf, sc->width, sc->height, -1, -1, &w, &h, sc->charDelay, &m, 0, sc->width);
-    if (sc->align & 2) {
+    Text_Parse(buf, scroll->width, scroll->height, -1, -1, &w, &h, scroll->charDelay, &m, 0, scroll->width);
+    if (scroll->align & 2) {
         w >>= 1;
         *x = renderTask->x + w;
     } else {
         *x = renderTask->x + w;
     }
-    if (sc->align & 4) {
+    if (scroll->align & 4) {
         *y = renderTask->y;
         *y -= (h * 14) >> 1;
-        *y += h * sc->height;
+        *y += h * scroll->height;
     } else {
-        *y = renderTask->y + h * sc->height;
+        *y = renderTask->y + h * scroll->height;
     }
     return 1;
 }
@@ -130,9 +130,9 @@ struct Sub1 {
     } u;
 };
 
-int DialogBox_DrawText(MobLayout *mobLayout, Sub1 *a1)
+int DialogBox_DrawText(MobLayout *mobLayout, Sub1 *sub1)
 {
-    struct TextScroll *info = a1->scroll;
+    struct TextScroll *info = sub1->scroll;
     void *p;
     if (!info) {
         return 1;
@@ -143,17 +143,17 @@ int DialogBox_DrawText(MobLayout *mobLayout, Sub1 *a1)
             for (y = -1; y < 2; y++) {
                 for (x = -1; x < 2; x++) {
                     if (x || y) {
-                        Text_DrawFormatted(a1->baseX + (float)(x * 2), a1->baseY + (float)(y * 2), a1->baseScaleX,
-                            a1->baseScaleY, info->width, info->height, info->fadeSpan << 8, info->charDelay << 8,
-                            info->position, info->wrap, (const char *)a1->data, info->align | 0x40,
-                            (unsigned int)a1->u.c.a << 24, 0, a1->frame, mobLayout->layer, a1->priority, 0, 0);
+                        Text_DrawFormatted(sub1->baseX + (float)(x * 2), sub1->baseY + (float)(y * 2), sub1->baseScaleX,
+                            sub1->baseScaleY, info->width, info->height, info->fadeSpan << 8, info->charDelay << 8,
+                            info->position, info->wrap, (const char *)sub1->data, info->align | 0x40,
+                            (unsigned int)sub1->u.c.a << 24, 0, sub1->frame, mobLayout->layer, sub1->priority, 0, 0);
                     }
                 }
             }
         }
-        Text_DrawFormatted(a1->baseX, a1->baseY, a1->baseScaleX, a1->baseScaleY, info->width, info->height,
-            info->fadeSpan << 8, info->charDelay << 8, info->position, info->wrap, (const char *)a1->data,
-            info->align | 0x80, a1->u.color, 0, a1->frame, mobLayout->layer, a1->priority, 0, 0);
+        Text_DrawFormatted(sub1->baseX, sub1->baseY, sub1->baseScaleX, sub1->baseScaleY, info->width, info->height,
+            info->fadeSpan << 8, info->charDelay << 8, info->position, info->wrap, (const char *)sub1->data,
+            info->align | 0x80, sub1->u.color, 0, sub1->frame, mobLayout->layer, sub1->priority, 0, 0);
     } else {
         int lim;
         if (g_DialogTextLayer < g_DialogWindowLayer) {
@@ -161,9 +161,9 @@ int DialogBox_DrawText(MobLayout *mobLayout, Sub1 *a1)
         } else {
             lim = g_DialogTextLayer;
         }
-        Text_DrawFormatted(a1->baseX, a1->baseY, a1->baseScaleX, a1->baseScaleY, info->width, info->height,
-            info->fadeSpan << 8, info->charDelay << 8, info->position, info->wrap, (const char *)a1->data,
-            info->align | 0x80, a1->u.color, 0, a1->frame, lim + 1, a1->priority, 0, 0);
+        Text_DrawFormatted(sub1->baseX, sub1->baseY, sub1->baseScaleX, sub1->baseScaleY, info->width, info->height,
+            info->fadeSpan << 8, info->charDelay << 8, info->position, info->wrap, (const char *)sub1->data,
+            info->align | 0x80, sub1->u.color, 0, sub1->frame, lim + 1, sub1->priority, 0, 0);
     }
     p = (void *)SkillIcon_Get();
     if (p) {

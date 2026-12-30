@@ -169,17 +169,17 @@ static inline void PlaySeB(int id, bool b)
     Sound_PlaySeIndex(g_Sound, id, b ? 1 : 0, 0, 0x7F, 0x40);
 }
 
-void Beginning_Update(Beginning *a0)
+void Beginning_Update(Beginning *beginning)
 {
-    switch (a0->state) {
+    switch (beginning->state) {
     case 0:
         if (Pak_PendingCount() != 0) {
             return;
         }
-        Beginning_LoadAssets(a0);
-        a0->state = 10;
+        Beginning_LoadAssets(beginning);
+        beginning->state = 10;
     case 10:
-        switch (a0->step) {
+        switch (beginning->step) {
         case 10: {
             int s1 = 0;
             switch (Day_GetRound()) {
@@ -205,48 +205,48 @@ void Beginning_Update(Beginning *a0)
                 s1 = 6;
                 break;
             }
-            Mob_Play(a0->mob, -1, s1, 0);
+            Mob_Play(beginning->mob, -1, s1, 0);
             PlaySeB(0x1CF, false);
-            a0->step = 11;
+            beginning->step = 11;
             break;
         }
         case 11:
-            if (a0->mob->flags & MOB_ENDED) {
-                Mob_Play(a0->mob, -1, 7, 0);
-                a0->step = 12;
+            if (beginning->mob->flags & MOB_ENDED) {
+                Mob_Play(beginning->mob, -1, 7, 0);
+                beginning->step = 12;
             }
             break;
         case 12:
-            if (a0->mob->flags & MOB_ENDED) {
-                Mob_Play(a0->mob, -1, 9, 0);
-                a0->step = 13;
+            if (beginning->mob->flags & MOB_ENDED) {
+                Mob_Play(beginning->mob, -1, 9, 0);
+                beginning->step = 13;
                 PlaySeB(0x1BA, false);
             }
             break;
         case 13: {
-            int s1 = Mob_GetLength(a0->mob);
+            int s1 = Mob_GetLength(beginning->mob);
             if (s1 != 0) {
-                int s2 = a0->mob->time / 256;
-                int s3 = Beginning_GetRemainingCount(a0, Day_GetRound() - 1);
-                int d = Beginning_GetRemainingCount(a0, Day_GetRound()) - s3;
-                Hud_SetRemainingDigits(a0, (int)((float)s3 + ((float)d / (float)s1) * (float)s2));
+                int s2 = beginning->mob->time / 256;
+                int remainingCount = Beginning_GetRemainingCount(beginning, Day_GetRound() - 1);
+                int d = Beginning_GetRemainingCount(beginning, Day_GetRound()) - remainingCount;
+                Hud_SetRemainingDigits(beginning, (int)((float)remainingCount + ((float)d / (float)s1) * (float)s2));
             }
-            if (a0->mob->flags & MOB_ENDED) {
-                Mob_Play(a0->mob, -1, 8, 0);
-                a0->step = 14;
+            if (beginning->mob->flags & MOB_ENDED) {
+                Mob_Play(beginning->mob, -1, 8, 0);
+                beginning->step = 14;
             }
             break;
         }
         case 14:
-            if (a0->mob->flags & MOB_ENDED) {
-                a0->done = 1;
-                a0->state = 20;
+            if (beginning->mob->flags & MOB_ENDED) {
+                beginning->done = 1;
+                beginning->state = 20;
                 return;
             }
             break;
         }
-        Mob_Update(a0->mob);
-        Mob_UpdateParts((MobLayout *)(a0->mob->layout), 0, 0, 0);
+        Mob_Update(beginning->mob);
+        Mob_UpdateParts((MobLayout *)(beginning->mob->layout), 0, 0, 0);
         break;
     }
 }

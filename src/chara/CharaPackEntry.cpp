@@ -353,25 +353,25 @@ inline const char *GetName(CharaPackInfo *info)
 
 void CharaPackEntry_SetupMaster(CharaPackInfo *info)
 {
-    void *m = (void *)BgField_GetDesign();
+    void *design = (void *)BgField_GetDesign();
     info->obj->flags |= (ACTOR_ALWAYS_ACTIVE | ACTOR_IS_MASTER);
     if (info->role == 2)
         info->obj->flags |= ACTOR_USES_AI;
     if (info->role == 0 && ((g_GameState.flags) & GAME_RESUME_POSITION)) {
-        Pos3W p;
+        Pos3W pos;
         float x = g_Save.resumeX, y = g_Save.resumeY;
-        Pos3W *pPtr = &p;
+        Pos3W *pPtr = &pos;
         pPtr->x = x;
         float z = g_Save.resumeZ;
         pPtr->y = y;
-        p.z = z;
+        pos.z = z;
         Actor_SetPosVec(info->obj, pPtr);
         Actor_SetRotY(info->obj, g_Save.resumeYaw);
-    } else if (m) {
+    } else if (design) {
         int id = g_GameState.entryPoint;
         if (info->spawn != -1)
             id = info->spawn;
-        DesignMarker *marker = (DesignMarker *)DesignData_FindStartMarker((DesignData *)m, id);
+        DesignMarker *marker = (DesignMarker *)DesignData_FindStartMarker((DesignData *)design, id);
         if (marker) {
             Actor_SetPosVec(info->obj, marker);
             Actor_SetRotY(info->obj, marker->rotation.y);
@@ -405,9 +405,9 @@ void CharaPackEntry_SetupMaster(CharaPackInfo *info)
     Actor_SyncLookAt(info->obj);
     info->obj->footprintDelay = 4;
     if ((g_GameState.flags) & GAME_DUNGEON) {
-        Pos3W p;
-        Actor_GetPos(info->obj, &p);
-        BgField_UpdateCurrentVisibility(&p);
+        Pos3W pos;
+        Actor_GetPos(info->obj, &pos);
+        BgField_UpdateCurrentVisibility(&pos);
     }
     Actor_ResetAi(info->obj);
 }

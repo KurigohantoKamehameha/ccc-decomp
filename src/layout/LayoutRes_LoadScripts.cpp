@@ -13,39 +13,39 @@ extern "C" struct {
     LayoutResEntry *extData;
 } g_ScriptContext;
 
-int LayoutRes_LoadScripts(void *file, LayoutResEntry *mgr, int a2, int n)
+int LayoutRes_LoadScripts(void *file, LayoutResEntry *mgr, int id, int count)
 {
     Script *script;
     void *buf;
     int i;
     g_ScriptContext.extData = mgr;
-    script = (Script *)__vec_new(0, n, sizeof(Script), Script_Init);
-    buf = Mem_NewArray(n * 4);
-    memset(buf, 0, n * 4);
+    script = (Script *)__vec_new(0, count, sizeof(Script), Script_Init);
+    buf = Mem_NewArray(count * 4);
+    memset(buf, 0, count * 4);
     mgr->partNames = 0;
     Script_LoadFile(script, (const char *)file);
-    for (i = 1; i < n; i++) {
+    for (i = 1; i < count; i++) {
         memcpy(&script[i], &script[0], sizeof(Script));
         script[i].owner = &script[i];
     }
     Script_Update(&script[0], 0);
     script[0].regs[4] = 0;
     script[0].regs[5] = (int)mgr->partNames;
-    for (i = 1; i < n; i++) {
+    for (i = 1; i < count; i++) {
         Script_Update(&script[i], 0);
         script[i].regs[4] = 0;
         script[i].regs[5] = script[0].regs[5];
         script[i].flags |= SCRIPT_KEEP_FILE;
     }
-    for (i = 0; i < n; i++) {
+    for (i = 0; i < count; i++) {
         int j;
         for (j = 0; j < script[i].taskCount; j++) {
             (script[i].tasks)[j].link = -1;
         }
     }
-    mgr->id = a2;
+    mgr->id = id;
     mgr->used = (int)buf;
     mgr->scripts = (int)script;
-    mgr->count = n;
+    mgr->count = count;
     return 1;
 }

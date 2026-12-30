@@ -269,11 +269,11 @@ struct Rn {
     float F() { return (float)Next() * (1.0f / 32768.0f); }
 };
 
-inline void Copy(Pos3W &o, const Pos3W &r)
+inline void Copy(Pos3W &pos, const Pos3W &r)
 {
-    o.x = r.x;
-    o.y = r.y;
-    o.z = r.z;
+    pos.x = r.x;
+    pos.y = r.y;
+    pos.z = r.z;
 }
 
 inline Pos3W operator-(const Pos3W &a, const Pos3W &b)
@@ -347,40 +347,40 @@ inline float LengthSquared(float a)
     return a * a;
 }
 
-inline float Length(const Pos3W &d)
+inline float Length(const Pos3W &pos)
 {
-    return Vfpu_Sqrtf(LengthSquared(d.x) + LengthSquared(d.y) + LengthSquared(d.z));
+    return Vfpu_Sqrtf(LengthSquared(pos.x) + LengthSquared(pos.y) + LengthSquared(pos.z));
 }
 
-inline void Zx(Pos3W &d, const M4 &m)
+inline void Zx(Pos3W &pos, const M4 &m)
 {
     float x = m.z.x, y = m.z.y, z = m.z.z;
-    d.x = x;
-    d.y = y;
-    d.z = z;
+    pos.x = x;
+    pos.y = y;
+    pos.z = z;
 }
 
-inline void Wx(Pos3W &d, const M4 &m)
+inline void Wx(Pos3W &pos, const M4 &m)
 {
     float x = m.w.x, y = m.w.y, z = m.w.z;
-    d.x = x;
-    d.y = y;
-    d.z = z;
+    pos.x = x;
+    pos.y = y;
+    pos.z = z;
 }
 
-inline void PutL(M4 &m, const Pos3W &d)
+inline void PutL(M4 &m, const Pos3W &pos)
 {
-    float x = d.x, y = d.y, z = d.z;
+    float x = pos.x, y = pos.y, z = pos.z;
     m.w.x = x;
     m.w.y = y;
     m.w.z = z;
 }
 
-inline void Put(M4 &m, const Pos3W &d)
+inline void Put(M4 &m, const Pos3W &pos)
 {
-    m.w.x = d.x;
-    m.w.y = d.y;
-    m.w.z = d.z;
+    m.w.x = pos.x;
+    m.w.y = pos.y;
+    m.w.z = pos.z;
 }
 
 inline int Bn(int n)
@@ -562,14 +562,14 @@ M4 BattleUnit_GetEffectMatrix(BattleUnit *unit, int kind, Pos3W *out)
     case 8: {
         ReadBodyBone(unit, &m);
         Pos3W c, f, q;
-        M4 m2 = g_IdentityMatrix;
+        M4 foeMatrix = g_IdentityMatrix;
         BattleUnit *getEffectMatrixBattleUnit = unit->foe;
         if (Chara_GetKind(getEffectMatrixBattleUnit->actor) != 2)
-            Bone(unit->foe, 2, &m2);
+            Bone(unit->foe, 2, &foeMatrix);
         else
-            Bone(unit->foe, 0x384, &m2);
+            Bone(unit->foe, 0x384, &foeMatrix);
         Pos3W a, b, d;
-        PlaceBetweenUnits(m, c, f, q, m2, a, b, d);
+        PlaceBetweenUnits(m, c, f, q, foeMatrix, a, b, d);
         if (out) {
             Pos3W e, h;
             Sub(h, b, a);
@@ -1191,9 +1191,9 @@ void BattleUnit_ClearAilment(BattleUnit *unit)
     if (unit->side == 0 || unit->side == 1) {
         Battle *battle = Battle_Get();
         if (battle) {
-            int n = unit->side;
+            int side = unit->side;
             for (int i = 0; i < 6; i++)
-                battle->side[n].paralyzed[i] = 0;
+                battle->side[side].paralyzed[i] = 0;
             if (unit->side == 0)
                 battle->extraSkillFlags = 0;
         }
@@ -1443,14 +1443,14 @@ struct Chan {
     int f20;
 };
 
-inline void FadeBgm(Battle *battle, int n)
+inline void FadeBgm(Battle *battle, int trackFade)
 {
     Sound *snd = g_Sound;
     Chan *chan = (Chan *)((char *)snd + 4);
     if (chan->f20 != battle->track) {
-        Sound_StopVoice(snd, 0, n);
+        Sound_StopVoice(snd, 0, trackFade);
         battle->trackPending = true;
-        battle->trackFade = n;
+        battle->trackFade = trackFade;
     }
 }
 
@@ -1636,12 +1636,12 @@ FORCE_INLINE void AddParalysis(BattleUnit *unit, int b, int c, int threshold, in
 {
     unit->SetAilment(8, b, c, threshold, e);
     if (unit->side == 0 || unit->side == 1) {
-        Battle *t = Battle_Get();
-        if (t) {
-            int n = unit->side;
+        Battle *battle = Battle_Get();
+        if (battle) {
+            int side = unit->side;
             Rng r;
             for (int i = 0; i < 6; i++)
-                t->side[n].paralyzed[i] = r.Next() % 100 <= threshold;
+                battle->side[side].paralyzed[i] = r.Next() % 100 <= threshold;
         }
     }
 }

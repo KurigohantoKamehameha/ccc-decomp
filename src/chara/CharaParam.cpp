@@ -18,11 +18,11 @@ int EnemyParam_Copy(EnemyParam *enemyParam, int id, int unused)
     }
     size = 0x48;
     memcpy(enemyParam, g_EnemyParamTbl + (id - 0x96) * size, 0x48);
-    int hp, mp;
-    hp = enemyParam->baseHp;
+    int baseHp, mp;
+    baseHp = enemyParam->baseHp;
     mp = enemyParam->baseMp;
-    enemyParam->hp = hp;
-    enemyParam->maxHp = hp;
+    enemyParam->hp = baseHp;
+    enemyParam->maxHp = baseHp;
     enemyParam->mp = mp;
     enemyParam->maxMp = mp;
     return 1;

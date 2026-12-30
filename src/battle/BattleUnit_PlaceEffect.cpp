@@ -36,16 +36,16 @@ inline int Se(int id)
     return Sound_PlaySeIndex(g_Sound, id, a, 0, 0x7F, 0x40);
 }
 
-inline void SetPos(Effect *effect, const Vec3 &p)
+inline void SetPos(Effect *effect, const Vec3 &position)
 {
     if (effect)
-        effect->position = p;
+        effect->position = position;
 }
 
-inline void Ang(Effect *effect, const Vec3 &p)
+inline void Ang(Effect *effect, const Vec3 &rotation)
 {
     if (effect)
-        effect->rotation = p;
+        effect->rotation = rotation;
 }
 
 int BattleUnit_PlaceEffect(BattleUnit *unit, Effect *battleObject, int st, int snd, int mask)
@@ -73,17 +73,17 @@ int BattleUnit_PlaceEffect(BattleUnit *unit, Effect *battleObject, int st, int s
         break;
     }
     if (m) {
-        Mi t = BattleUnit_GetEffectMatrix(unit, st, 0);
-        Vec4A pos = t.d;
+        Mi effectMatrix = BattleUnit_GetEffectMatrix(unit, st, 0);
+        Vec4A pos = effectMatrix.d;
         Vec4A sc;
         Vec4A *ps = &sc;
         sc.x = 100.0f;
         sc.y = 100.0f;
         sc.z = 100.0f;
         sc.w = 100.0f;
-        Sc(t, sc);
-        t.d = pos;
-        Mi c = t;
+        Sc(effectMatrix, sc);
+        effectMatrix.d = pos;
+        Mi c = effectMatrix;
         if (battleObject)
             Effect_SetMatrix(battleObject, &c);
     } else if (p) {

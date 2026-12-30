@@ -147,9 +147,9 @@ unsigned char Sg_IsReady(void)
     Sg *t = g_Sg;
     if (!t)
         return 0;
-    SgParams *q = &t->params;
+    SgParams *params = &t->params;
     int r = 0;
-    if (Sg_IsState(&t->state, Sg_UpdateOpen_method) != 0 && q->started == 0)
+    if (Sg_IsState(&t->state, Sg_UpdateOpen_method) != 0 && params->started == 0)
         r = 1;
     return r;
 }
@@ -337,8 +337,8 @@ void Sg_SetupListParts(Sg *sg)
         int v = 9;
         IntRing_Set(&sg->rings[3], &v, i);
     }
-    int n = sg->list.count;
-    for (int i = 0; i < n; i++) {
+    int count = sg->list.count;
+    for (int i = 0; i < count; i++) {
         int v = sg->list.ids[i];
         IntRing_Set(&sg->rings[3], &v, last - i);
     }
@@ -890,15 +890,15 @@ char *Sg_GetCharaCode(int a, int k)
     return r;
 }
 
-inline Pos2W Add(const Pos2W &a, const Pos2W &b)
+inline Pos2W Add(const Pos2W &pos, const Pos2W &b)
 {
-    Pos2W r = Vfpu_Vec2Add(&a, &b);
+    Pos2W r = Vfpu_Vec2Add(&pos, &b);
     return r;
 }
 
-inline Pos2W Sub(const Pos2W &a, const Pos2W &b)
+inline Pos2W Sub(const Pos2W &pos, const Pos2W &b)
 {
-    Pos2W r = Vfpu_Vec2Sub(&a, &b);
+    Pos2W r = Vfpu_Vec2Sub(&pos, &b);
     return r;
 }
 
@@ -907,9 +907,9 @@ inline SgParams GetInfo(Sg *sg)
     return sg->params;
 }
 
-inline void SetPos(Layout *indicator, const Pos2W &v)
+inline void SetPos(Layout *indicator, const Pos2W &pos)
 {
-    *(Pos2W *)&indicator->pos = v;
+    *(Pos2W *)&indicator->pos = pos;
 }
 
 inline void Center(Pos2W &p, const char *t)
@@ -1026,8 +1026,8 @@ void Sg_DrawProfile(Sg *screen)
         !Sg_IsState(&screen->state, Sg_UpdateClose_method))
         return;
     SgParams cur = screen->params;
-    int n = screen->list.count;
-    int rows = n;
+    int count = screen->list.count;
+    int rows = count;
     if (rows >= 9)
         rows = 7;
     float off = rows * 10.0f;
@@ -1062,7 +1062,7 @@ void Sg_DrawProfile(Sg *screen)
         for (unsigned int i = 0; i < 9; i++)
             Layout_ShowPartNamed(&screen->layout, g_SgFrameParts[i], 0);
         int row = 0;
-        for (int i = 0; i < n; i++) {
+        for (int i = 0; i < count; i++) {
             int id = screen->list.entries[i].group;
             const char *t = (const char *)Sg_GetEntryLayout((Sg *)screen, id);
             if (t) {
@@ -1230,10 +1230,10 @@ void Sg_UpdateSelect(Sg *menu, int unused)
                 Sg_SetPhase(&menu->state, 2);
             }
         } else {
-            int n = menu->list.count;
-            if (n >= 2) {
+            int count = menu->list.count;
+            if (count >= 2) {
                 int cur0 = cur.entry;
-                int old = n - 1;
+                int old = count - 1;
                 int r = MenuInput_SelectUpDownWrap((Selection *)&cur, old, 0);
                 if (r) {
                     SgAsset_Request(&menu->asset, cur.entry, menu->list.ids[cur.entry]);
@@ -1265,9 +1265,9 @@ void Sg_UpdateSelect(Sg *menu, int unused)
         break;
     case 1: {
         Layout *layout = &menu->layout;
-        int m = menu->layout.motion;
+        int motion = menu->layout.motion;
         if (Layout_GetFrame(layout) == 5) {
-            switch (m) {
+            switch (motion) {
             case 3:
                 Sg_RefreshListParts(menu);
                 break;
@@ -1528,10 +1528,10 @@ void SgScreen_Dtor(void *screen, int flags)
         Mem_Free(screen);
 }
 
-inline void Tint3(Sg *sg, Layout *layout, LayoutColor c)
+inline void Tint3(Sg *sg, Layout *layout, LayoutColor color)
 {
     for (int i = 0; i < sg->indicator.partCount; i++)
-        Layout_OverridePartColor(layout, i, c);
+        Layout_OverridePartColor(layout, i, color);
 }
 
 void Sg_UpdateOpen(Sg *menu)
@@ -1556,9 +1556,9 @@ void Sg_UpdateOpen(Sg *menu)
         Layout_SetLayer(layout, 1);
         Layout_SetFlags(layout, g_LayoutHidden);
         Sg_SetupListParts(menu);
-        SgParams c = menu->params;
-        int v = menu->list.ids[c.entry];
-        SgAsset_Request(&menu->asset, c.entry, v);
+        SgParams params = menu->params;
+        int v = menu->list.ids[params.entry];
+        SgAsset_Request(&menu->asset, params.entry, v);
         MenuIndicator_Init(&menu->indicator);
         LayoutColor k;
         k.word = 0;

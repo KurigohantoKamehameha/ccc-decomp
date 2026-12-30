@@ -44,11 +44,11 @@ struct S1 {
     int layer;
 };
 
-void LayoutScript_SetLayer(void *p0Arg, int p1, int unused)
+void LayoutScript_SetLayer(void *p0Arg, int layer, int unused)
 {
     S1 *p0 = (S1 *)p0Arg;
     if (p0 != 0) {
-        p0->layer = p1;
+        p0->layer = layer;
         return;
     }
 }

@@ -770,23 +770,23 @@ void Battle_PlayStartVoice(Battle *battle, int who)
             }
         }
         int sp = Sp(t.kind[0]);
-        BattleUnit **us = battle->units;
+        BattleUnit **units = battle->units;
         Rng r;
         if (sp || t.kind[0] == CHARA_ELIZABETH_PARTNER || t.kind[0] == CHARA_GAWAIN || t.kind[0] == CHARA_GAWAIN_2) {
             BattleUnit *unit;
             BattleUnit *tgt = 0;
             int line = -1;
             if (who == 0) {
-                int q = Story_IsEarly();
-                if (!(Chara_GetHpPercent(us[0]->actor) < 30.0f)) {
-                    tgt = us[0];
+                int isEarly = Story_IsEarly();
+                if (!(Chara_GetHpPercent(units[0]->actor) < 30.0f)) {
+                    tgt = units[0];
                     int kd = t.kind[0];
                     if (kd == 0x26) {
                         int a[2] = {0x6A, 0x6B};
                         line = Pick(r, a, 2);
                     } else if (kd == 0x1E || kd == 0x1F)
                         line = 0x6A;
-                    else if (q) {
+                    else if (isEarly) {
                         int a[3] = {0x6A, 0x6B, 0x6C};
                         line = Pick(r, a, 3);
                     } else {
@@ -797,13 +797,13 @@ void Battle_PlayStartVoice(Battle *battle, int who)
             } else if (t.type[1] == 1 && !CharaId_IsSilentServant(t.kind[1])) {
                 line = 0x6A;
                 if (battle->flags & 8)
-                    tgt = us[1];
-                else if (us[1]->master) {
-                    tgt = r.Next() % 2 == 0 ? us[1] : us[1]->master;
+                    tgt = units[1];
+                else if (units[1]->master) {
+                    tgt = r.Next() % 2 == 0 ? units[1] : units[1]->master;
                 } else
-                    tgt = us[1];
+                    tgt = units[1];
             } else if (t.kind[1] == 0x65) {
-                unit = us[1];
+                unit = units[1];
                 if (((int *)unit)[2])
                     tgt = unit->master;
             }
@@ -999,8 +999,10 @@ void Battle_PlayTurnVoice(Battle *battle)
                             int n = 0;
                             if (mode == 1)
                                 ONE_VOICE(0x2E34)
-                                else if (mode == 2) ONE_VOICE(0x2E35) else if (mode == 3)
-                                    ONE_VOICE(0x2E36) else if (mode == 4) TWO_VOICES(0x2E37, 0x2E38) if (bd)
+                            else if (mode == 2)
+                                ONE_VOICE(0x2E35)
+                                else if (mode == 3) ONE_VOICE(0x2E36) else if (mode == 4)
+                                    TWO_VOICES(0x2E37, 0x2E38) if (bd)
                                 {
                                     a[0] = 0x2E2C;
                                     a[1] = 0x2E2D;
@@ -1047,8 +1049,10 @@ void Battle_PlayTurnVoice(Battle *battle)
                             int n = 0;
                             if (mode == 1)
                                 ONE_VOICE(0x2FEE)
-                                else if (mode == 2) TWO_VOICES(0x2FEF, 0x2FF0) else if (mode == 3)
-                                    ONE_VOICE(0x2FF1) else if (mode == 4) TWO_VOICES(0x2FF2, 0x2FF3) if (bd)
+                            else if (mode == 2)
+                                TWO_VOICES(0x2FEF, 0x2FF0)
+                                else if (mode == 3) ONE_VOICE(0x2FF1) else if (mode == 4)
+                                    TWO_VOICES(0x2FF2, 0x2FF3) if (bd)
                                 {
                                     a[0] = 0x2FE3;
                                     a[1] = 0x2FE4;
@@ -1077,8 +1081,8 @@ void Battle_PlayTurnVoice(Battle *battle)
                             if (mode == 1) {
                             } else if (mode == 2)
                                 ONE_VOICE(0x308A)
-                                else if (mode == 3) TWO_VOICES(0x308B, 0x308C) else if (mode == 4)
-                                    TWO_VOICES(0x308D, 0x308E) if (bd)
+                            else if (mode == 3)
+                                TWO_VOICES(0x308B, 0x308C) else if (mode == 4) TWO_VOICES(0x308D, 0x308E) if (bd)
                                 {
                                     a[0] = 0x3083;
                                     a[1] = 0x3084;

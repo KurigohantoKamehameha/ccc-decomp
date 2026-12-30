@@ -211,8 +211,8 @@ int GameOver_UpdateClose(void)
 
 void GameOver_Update(void)
 {
-    int r0 = GameOver_IsDone();
-    if (r0 == 0) {
+    int isDone = GameOver_IsDone();
+    if (isDone == 0) {
         return;
     }
     int r1 = (int)GameFlow_Get();

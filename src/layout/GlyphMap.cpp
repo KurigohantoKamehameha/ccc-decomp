@@ -44,10 +44,10 @@ struct T {
 
 int GlyphMap_FindIndex(Font *font, short id)
 {
-    T *t = (T *)GlyphMap_GetTable((GlyphMap *)font);
-    if (t) {
-        int n = t->n;
-        E *e = t->e;
+    T *table = (T *)GlyphMap_GetTable((GlyphMap *)font);
+    if (table) {
+        int n = table->n;
+        E *e = table->e;
         int i;
         for (i = 0; i < n; i++) {
             if (e[i].id == id)

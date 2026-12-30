@@ -523,12 +523,12 @@ int Gallery_GetPageTable(GalleryScreen *gallery, int kind, GalleryPart **list, i
 
 int Gallery_GetEntry(int a, unsigned int kind, int idx)
 {
-    int ok;
+    int pageTable;
     int r[2];
     r[0] = 0;
     r[1] = 0;
-    ok = Gallery_GetPageTable((GalleryScreen *)a, kind, (GalleryPart **)r, r + 1);
-    if (ok == 0 || idx < 0 || r[1] <= idx) {
+    pageTable = Gallery_GetPageTable((GalleryScreen *)a, kind, (GalleryPart **)r, r + 1);
+    if (pageTable == 0 || idx < 0 || r[1] <= idx) {
         return 0;
     }
     return r[0] + idx * 20;
@@ -549,12 +549,12 @@ struct S1 {
 
 int Gallery_GetEntryPath(int p0, int arg1, int arg2)
 {
-    S1 *r0 = (S1 *)Gallery_GetEntry(p0, arg1, arg2);
-    int r1 = Gallery_CheckEntryFlags(p0, (GalleryPart *)(int)r0);
+    S1 *entry = (S1 *)Gallery_GetEntry(p0, arg1, arg2);
+    int r1 = Gallery_CheckEntryFlags(p0, (GalleryPart *)(int)entry);
     if (r1 == 0) {
         return 0;
     }
-    return r0->path;
+    return entry->path;
 }
 
 int Gallery_IsEntryUnlocked(GalleryScreen *gallery, int b, int idx)
@@ -597,26 +597,27 @@ struct Rec {
 
 inline void Next(GalleryTexList *self)
 {
-    int k = self->count;
-    if (++self->current >= k)
+    int count = self->count;
+    if (++self->current >= count)
         self->current = 0;
     self->f1C = false;
 }
 
-void Gallery_UpdateView(GalleryScreen *s)
+void Gallery_UpdateView(GalleryScreen *galleryScreen)
 {
-    GalleryScreenParams *cur = &s->params;
-    switch (s->state.phase) {
+    GalleryScreenParams *cur = &galleryScreen->params;
+    switch (galleryScreen->state.phase) {
     case 0:
-        Layout_PlayMotion(&s->layout, 3, 1, 0);
-        const char *path = (const char *)Gallery_GetEntryPath((int)s, cur->option, cur->column * 2 + cur->row);
+        Layout_PlayMotion(&galleryScreen->layout, 3, 1, 0);
+        const char *path =
+            (const char *)Gallery_GetEntryPath((int)galleryScreen, cur->option, cur->column * 2 + cur->row);
         if (path)
             Pak_Request(path, 0, -1, 0, 0);
-        Gallery_SetPhase(&s->state, 1);
+        Gallery_SetPhase(&galleryScreen->state, 1);
         break;
     case 1:
-        if (Layout_IsMotionStop(&s->layout) && Pak_PendingCount() == 0) {
-            Rec *record = (Rec *)Gallery_GetEntry((int)s, cur->option, cur->column * 2 + cur->row);
+        if (Layout_IsMotionStop(&galleryScreen->layout) && Pak_PendingCount() == 0) {
+            Rec *record = (Rec *)Gallery_GetEntry((int)galleryScreen, cur->option, cur->column * 2 + cur->row);
             if (record) {
                 for (int i = 0; i < record->count; i++) {
                     const char *path = record->list[i].path;
@@ -624,51 +625,51 @@ void Gallery_UpdateView(GalleryScreen *s)
                         int tex = record->list[i].tex;
                         if (TexBank_Load((char *)path, tex, 0)) {
                             tex <<= 16;
-                            GalleryTexList_Add(&s->textures, tex, record->list[i].kind);
-                            if (s->image.image < 0) {
-                                Surface_SetResource(&s->image, tex);
-                                s->image.flags &= ~g_SurfaceHidden;
+                            GalleryTexList_Add(&galleryScreen->textures, tex, record->list[i].kind);
+                            if (galleryScreen->image.image < 0) {
+                                Surface_SetResource(&galleryScreen->image, tex);
+                                galleryScreen->image.flags &= ~g_SurfaceHidden;
                             }
                         }
                     }
                 }
             }
-            Gallery_SetPhase(&s->state, 2);
+            Gallery_SetPhase(&galleryScreen->state, 2);
         }
         break;
     case 2:
         if (MenuInput_IsCrossPressed(1))
-            Gallery_SetPhase(&s->state, 3);
+            Gallery_SetPhase(&galleryScreen->state, 3);
         else if (MenuInput_IsCirclePressed(-1)) {
-            if (s->textures.count >= 2) {
-                Next(&s->textures);
+            if (galleryScreen->textures.count >= 2) {
+                Next(&galleryScreen->textures);
                 Se_Play(6);
-                Surface_SetResource(&s->image, GalleryTexList_GetCurrent(&s->textures));
+                Surface_SetResource(&galleryScreen->image, GalleryTexList_GetCurrent(&galleryScreen->textures));
             }
         }
         break;
     case 3:
-        Layout_PlayMotion(&s->layout, 6, 1, 0);
-        Surface_SetResource(&s->image, -1);
-        s->image.flags |= g_SurfaceHidden;
-        Gallery_SetPhase(&s->state, 4);
+        Layout_PlayMotion(&galleryScreen->layout, 6, 1, 0);
+        Surface_SetResource(&galleryScreen->image, -1);
+        galleryScreen->image.flags |= g_SurfaceHidden;
+        Gallery_SetPhase(&galleryScreen->state, 4);
         break;
     case 4:
-        if (Layout_IsMotionStop(&s->layout)) {
+        if (Layout_IsMotionStop(&galleryScreen->layout)) {
             int e = cur->option, idx = cur->column * 2 + cur->row;
-            Rec *record = (Rec *)Gallery_GetEntry((int)s, e, idx);
+            Rec *record = (Rec *)Gallery_GetEntry((int)galleryScreen, e, idx);
             if (record)
                 for (int i = 0; i < record->count; i++)
                     TexBank_Free(record->list[i].tex);
-            const char *path = (const char *)Gallery_GetEntryPath((int)s, e, idx);
+            const char *path = (const char *)Gallery_GetEntryPath((int)galleryScreen, e, idx);
             if (path) {
                 char buf[128];
                 memset(buf, 0, 128);
                 sprintf(buf, s_s_pak, path);
                 Pak_Release((int)buf);
             }
-            GalleryTexList_Clear(&s->textures);
-            Gallery_SetState(&s->state, Gallery_UpdateSelect_method, false);
+            GalleryTexList_Clear(&galleryScreen->textures);
+            Gallery_SetState(&galleryScreen->state, Gallery_UpdateSelect_method, false);
         }
         break;
     }
@@ -753,12 +754,12 @@ void Gallery_UpdateSelect(GalleryScreen *gallery)
     if (MenuInput_IsCrossPressed(1)) {
         Gallery_SetState(&gallery->state, Gallery_UpdateClose_method, false);
     } else if (MenuInput_IsCirclePressed(-1)) {
-        int e = cur->option, idx = Index(cur);
-        if (Gallery_GetEntryPath((int)gallery, e, idx)) {
+        int option = cur->option, idx = Index(cur);
+        if (Gallery_GetEntryPath((int)gallery, option, idx)) {
             Se_Play(SE_CONFIRM);
             Gallery_SetState(&gallery->state, Gallery_UpdateView_method, false);
         } else {
-            int id = Gallery_GetEntryMovie((int)gallery, e, idx);
+            int id = Gallery_GetEntryMovie((int)gallery, option, idx);
             if (id >= 0) {
                 Se_Play(SE_CONFIRM);
                 GalleryScreenParams t = gallery->params;
@@ -771,7 +772,7 @@ void Gallery_UpdateSelect(GalleryScreen *gallery)
     } else {
         bool ch = false;
         GalleryScreenParams t = gallery->params;
-        int a = t.column, b = t.row, e = t.option;
+        int column = t.column, b = t.row, option = t.option;
         if (MenuInput_IsLPressed(1)) {
             t.image = 0;
             t.motion = 0;
@@ -790,12 +791,12 @@ void Gallery_UpdateSelect(GalleryScreen *gallery)
             ch = true;
         } else {
             if (MenuInput_SelectLeftRightRepeat(&t.column, 2, 0, 1)) {
-                if (a == 0 && t.column == 2) {
+                if (column == 0 && t.column == 2) {
                     Gallery_SetState(&gallery->state, Gallery_UpdatePrevPage_method, false);
                     if (--t.option < 0)
                         t.option = 5;
                     ch = true;
-                } else if (a == 2 && t.column == 0) {
+                } else if (column == 2 && t.column == 0) {
                     Gallery_SetState(&gallery->state, Gallery_UpdateNextPage_method, false);
                     if (++t.option >= 6)
                         t.option = 0;
@@ -811,9 +812,9 @@ void Gallery_UpdateSelect(GalleryScreen *gallery)
             n.image = n.column;
             n.motion = n.row;
             n.index = n.option;
-            n.column = a;
+            n.column = column;
             n.row = b;
-            n.option = e;
+            n.option = option;
             Gallery_SetParam(&gallery->state, &n);
         }
     }

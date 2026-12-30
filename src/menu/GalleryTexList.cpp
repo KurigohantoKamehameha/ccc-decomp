@@ -20,11 +20,11 @@ void GalleryTexList_Clear(GalleryTexList *list)
 
 void GalleryTexList_Add(GalleryTexList *list, int textures, unsigned char flags)
 {
-    unsigned n = list->count;
-    if (n < 4) {
-        list->textures[n] = textures;
-        list->flags[n] = flags;
-        list->count = n + 1;
+    unsigned count = list->count;
+    if (count < 4) {
+        list->textures[count] = textures;
+        list->flags[count] = flags;
+        list->count = count + 1;
     }
 }
 

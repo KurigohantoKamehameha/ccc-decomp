@@ -171,26 +171,26 @@ FORCE_INLINE void SetSkillPower(BattleUnit *unit, BattleUnit *target, SkillParam
 {
     if (kind == 0xF || kind == 0x20) {
         int p = SkillData_Get10(a.id);
-        int q = Chara_GetMagic(unit->actor);
+        int magic = Chara_GetMagic(unit->actor);
         float c = unit->chargeLevel < 7 ? (float)Min(unit->chargeLevel, 5) : 10.0f;
-        a.multiplier = (float)p * (c * ((float)q / 255.0f * 15.0f + 5.0f) + 100.0f) / 100.0f / 100.0f;
+        a.multiplier = (float)p * (c * ((float)magic / 255.0f * 15.0f + 5.0f) + 100.0f) / 100.0f / 100.0f;
     } else if (kind == 0x10) {
         int p = SkillData_Get10(a.id);
-        int sd = unit->side;
+        int side = unit->side;
         int sum = 0;
-        if (sd == 0 || sd == 1) {
+        if (side == 0 || side == 1) {
             Battle *b = Battle_Get();
             if (b) {
                 for (int j = 0; j < b->actionIdx; j++)
-                    sum += ((Sides *)b->side)->Get(sd, j);
+                    sum += ((Sides *)b->side)->Get(side, j);
             }
         }
         a.multiplier = ((float)p + (float)(p * sum) / 10.0f) / 100.0f;
     } else if (kind == 0x13) {
         int p = SkillData_Get10(a.id);
-        int mx = Chara_GetMaxHp(unit->actor);
+        int maxHp = Chara_GetMaxHp(unit->actor);
         int hp = Chara_GetHp(unit->actor);
-        a.multiplier = (float)(p + p * (mx - hp) / mx) / 100.0f;
+        a.multiplier = (float)(p + p * (maxHp - hp) / maxHp) / 100.0f;
     } else if (kind == 0x14) {
         Battle *b = Battle_Get();
         if (b)
@@ -233,11 +233,11 @@ FORCE_INLINE void MarkSkillHit(
         ((Unit *)target)->GrowStack();
     }
     if (ok && Any((Unit *)target, 0x16)) {
-        int v = Skill_GetMpCost(a.id, unit->actor, 1);
-        Chara_AddMp(target->actor, v);
+        int mpCost = Skill_GetMpCost(a.id, unit->actor, 1);
+        Chara_AddMp(target->actor, mpCost);
         Battle *b = Battle_Get();
         if (b)
-            BattleHud_ShowRecovery(b->hud, target->side, -1, v, 0xC, 0, 0, 0);
+            BattleHud_ShowRecovery(b->hud, target->side, -1, mpCost, 0xC, 0, 0, 0);
         r.action = 8;
         BattleUnit_PlayHitEffect(target);
         ((Unit *)unit)->Mark(HIT_SHIELDED);
@@ -1136,8 +1136,8 @@ void BattleUnit_GetTargets(BattleUnit *unit, int kind, BattleUnit **out)
 
 void BattleUnit_InitHp(BattleUnit *unit)
 {
-    int r0 = Chara_GetScaledMaxHp(unit->actor, 0);
-    Chara_SetMaxHp(unit->actor, r0);
+    int scaledMaxHp = Chara_GetScaledMaxHp(unit->actor, 0);
+    Chara_SetMaxHp(unit->actor, scaledMaxHp);
     Chara_FillHp(unit->actor, 0, 0);
 }
 
@@ -1509,9 +1509,9 @@ void BattleUnit_PrepareHit(BattleUnit *unit, int unused, bool flag, int slot, in
     info.defenseMod = BattleUnit_GetDefenseMod(foe);
     info.damageCut = BattleUnit_GetDamageCut(foe);
     if (unit->GetKind() == 0x6F) {
-        int m = Chara_GetMaxHp(unit->actor);
-        int lost = m - Chara_GetHp(unit->actor);
-        info.multiplier = ((float)info.power + (float)(info.power * lost) / (float)m) / 100.0f;
+        int maxHp = Chara_GetMaxHp(unit->actor);
+        int lost = maxHp - Chara_GetHp(unit->actor);
+        info.multiplier = ((float)info.power + (float)(info.power * lost) / (float)maxHp) / 100.0f;
     }
     Damage_CalcPhysical(unit->actor, foe->actor, (DamageView *)&info);
     bool hit = info.isCrit;

@@ -115,10 +115,10 @@ void DayEnd_SetDone(DayEnd *dayEnd)
 
 void DayEnd_InitGlobal(void)
 {
-    int *new_var;
-    new_var = (int *)&g_DayEndPos;
+    int *dayEndPos;
+    dayEndPos = (int *)&g_DayEndPos;
     *((int *)(((signed char *)(&g_DayEndPos)) - -0)) = 0;
-    *((int *)(((signed char *)new_var) + 4)) = 0;
+    *((int *)(((signed char *)dayEndPos) + 4)) = 0;
     __record_needed_destruction(&g_DayEndGlobalDtorNode, (int *)&g_DayEndPos);
 }
 

@@ -119,13 +119,13 @@ static inline int Hp(int kind)
     return hp;
 }
 
-static inline void Digits(TexRef *im, char *buf, int x, int y, int color, int n)
+static inline void Digits(TexRef *texRef, char *buf, int x, int y, int color, int n)
 {
     sprintf(buf, "%02d", n);
-    GfxCmd_PushSprite(
-        PT(color, 0, 0, 0x1000002 + (buf[0] - '0'), 0, 0, im->halfWidth + x, im->halfHeight + y, 1.0f, 1.0f, 0.0f));
-    GfxCmd_PushSprite(PT(
-        color, 0, 0, 0x1000002 + (buf[1] - '0'), 0, 0, im->halfWidth + (x + 10), im->halfHeight + y, 1.0f, 1.0f, 0.0f));
+    GfxCmd_PushSprite(PT(color, 0, 0, 0x1000002 + (buf[0] - '0'), 0, 0, texRef->halfWidth + x, texRef->halfHeight + y,
+        1.0f, 1.0f, 0.0f));
+    GfxCmd_PushSprite(PT(color, 0, 0, 0x1000002 + (buf[1] - '0'), 0, 0, texRef->halfWidth + (x + 10),
+        texRef->halfHeight + y, 1.0f, 1.0f, 0.0f));
 }
 
 static inline int Num0()

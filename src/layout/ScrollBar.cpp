@@ -202,7 +202,7 @@ void ScrollBar_Draw(ScrollBar *bar)
 
 void ScrollBar_Setup(ScrollBar *bar, float x, float y, float z, int b, int c)
 {
-    int r1 = ScrollBar_GetLayer(bar);
-    int r2 = ScrollBar_GetPriority(bar);
-    ScrollBar_SetupEx(bar, x, y, b, z, c, r1, r2);
+    int layer = ScrollBar_GetLayer(bar);
+    int priority = ScrollBar_GetPriority(bar);
+    ScrollBar_SetupEx(bar, x, y, b, z, c, layer, priority);
 }

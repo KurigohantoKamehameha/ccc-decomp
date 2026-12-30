@@ -67,22 +67,22 @@ unsigned int *Reizyu_LoadAssets(Reizyu *reizyu, int kind)
 {
     void *pvVar1;
     int iVar2;
-    Layout *p0;
+    Layout *layout;
 
     Task_Ctor((Task *)reizyu, 0);
-    p0 = &reizyu->layout;
+    layout = &reizyu->layout;
     reizyu->vtable = &Reizyu_vtable;
-    Layout_Init(p0);
+    Layout_Init(layout);
     pvVar1 = LayoutRes_Load(s_interface_reizyu_rei_00_dat, 0x417, (int)0x1);
     if (((pvVar1 == 0x0) || (pvVar1 = ResTable_Add(s_interface_reizyu_rei_00_mob, 0x417), pvVar1 == 0x0)) ||
         (iVar2 = TexBank_Load(s_interface_reizyu_rei_00_txb, 0x13c, 0), iVar2 == 0)) {
         return (unsigned int *)reizyu;
     }
-    Layout_Setup(p0, 0x417, 0x417, 0x13c, '\x01', '\x01');
+    Layout_Setup(layout, 0x417, 0x417, 0x13c, '\x01', '\x01');
     if (kind < 0) {
         kind = 0;
     }
-    Layout_PlayMotion(p0, kind, '\x01', '\0');
+    Layout_PlayMotion(layout, kind, '\x01', '\0');
     Task_AddChild(g_RootTask, (Task *)reizyu);
     Task_SetPriority((Task *)reizyu, 7);
     return (unsigned int *)reizyu;

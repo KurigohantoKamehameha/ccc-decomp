@@ -60,14 +60,14 @@ int Backlog_Get(void)
     return (int)g_Backlog;
 }
 
-void Backlog_SetBuffer(Backlog *p0, int p1)
+void Backlog_SetBuffer(Backlog *backlog, int p1)
 {
-    p0->state = 0;
-    p0->log = (void *)(p1);
+    backlog->state = 0;
+    backlog->log = (void *)(p1);
     if (p1 == 0) {
         return;
     }
-    Backlog_ClearLines(p0);
+    Backlog_ClearLines(backlog);
 }
 
 void Backlog_AddLine(Backlog *backlog, int text, int voice, int kind)
@@ -153,9 +153,9 @@ void Backlog_LoadMob(Backlog *backlog)
 int Backlog_Push(Backlog *backlog, int a, int b)
 {
     BacklogBuffer *buffer = (BacklogBuffer *)backlog->log;
-    int *d = (int *)buffer->lines;
-    int *e = d + buffer->capacity;
-    d[buffer->head] = a;
+    int *lines = (int *)buffer->lines;
+    int *e = lines + buffer->capacity;
+    lines[buffer->head] = a;
     e[buffer->head] = b;
     buffer->head++;
     buffer->count++;
@@ -226,8 +226,8 @@ int Backlog_IsOpen(void)
     if (r0 == 0) {
         return 0;
     }
-    int r1 = Backlog_IsShown(r0);
-    return r1;
+    int isShown = Backlog_IsShown(r0);
+    return isShown;
 }
 
 inline void PlaySe(int id, bool b, int c, int d, int e)

@@ -12,51 +12,51 @@ int TextTask_GetPos(RenderTask *renderTask)
     return ((TextScroll *)renderTask->param)->position;
 }
 
-void TextTask_SetAlign(RenderTask *renderTask, int p1)
+void TextTask_SetAlign(RenderTask *renderTask, int align)
 {
     if ((renderTask->param) != 0) {
-        ((TextScroll *)renderTask->param)->align = p1;
+        ((TextScroll *)renderTask->param)->align = align;
     } else {
     }
 }
 
-void TextTask_SetFadeSpan(RenderTask *renderTask, int p1)
+void TextTask_SetFadeSpan(RenderTask *renderTask, int fadeSpan)
 {
     if ((renderTask->param) != 0) {
-        ((TextScroll *)renderTask->param)->fadeSpan = p1;
+        ((TextScroll *)renderTask->param)->fadeSpan = fadeSpan;
     } else {
     }
 }
 
-void TextTask_SetCharDelay(RenderTask *renderTask, int p1)
+void TextTask_SetCharDelay(RenderTask *renderTask, int charDelay)
 {
     if ((renderTask->param) != 0) {
-        ((TextScroll *)renderTask->param)->charDelay = p1;
+        ((TextScroll *)renderTask->param)->charDelay = charDelay;
     } else {
     }
 }
 
-void TextTask_SetPos(RenderTask *renderTask, int p1)
+void TextTask_SetPos(RenderTask *renderTask, int position)
 {
     if ((renderTask->param) != 0) {
-        ((TextScroll *)renderTask->param)->position = p1;
+        ((TextScroll *)renderTask->param)->position = position;
     } else {
     }
 }
 
-void TextTask_SetWrap(RenderTask *renderTask, int p1)
+void TextTask_SetWrap(RenderTask *renderTask, int wrap)
 {
     if ((renderTask->param) != 0) {
-        ((TextScroll *)renderTask->param)->wrap = p1;
+        ((TextScroll *)renderTask->param)->wrap = wrap;
     } else {
     }
 }
 
-void TextTask_SetSize(RenderTask *renderTask, int a, int b)
+void TextTask_SetSize(RenderTask *renderTask, int width, int b)
 {
     struct TextScroll *scroll = ((struct TextScroll *)renderTask->param);
     if (scroll) {
-        scroll->width = a;
+        scroll->width = width;
         scroll->height = b;
     }
 }

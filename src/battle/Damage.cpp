@@ -165,7 +165,7 @@ inline int Range(const int &a, int b, int c)
     return Random_Range(a, b, c);
 }
 
-extern "C" bool Damage_CalcPhysical(void *actor, void *b, DamageView *d)
+extern "C" bool Damage_CalcPhysical(void *actor, void *b, DamageView *damageView)
 {
     float zero = 0.0f;
     float atk = Chara_GetStrength((Actor *)actor);
@@ -175,21 +175,22 @@ extern "C" bool Damage_CalcPhysical(void *actor, void *b, DamageView *d)
     atk = lv * Chara_GetLevel((Actor *)actor) * 0.125f + atk;
     float def = Def((A *)b) * 0.001953125f;
     float total = atk * def;
-    float rate = d->multiplier;
+    float rate = damageView->multiplier;
     if (rate == -1.0f)
-        rate = d->power / 100.0f;
+        rate = damageView->power / 100.0f;
     else
-        rate = d->multiplier;
-    float guard =
-        (d->attackMod + 16.0f) * 0.0625f * (16.0f - d->defenseMod) * 0.0625f * (0x100 - d->damageCut) * 0.00390625f;
+        rate = damageView->multiplier;
+    float guard = (damageView->attackMod + 16.0f) * 0.0625f * (16.0f - damageView->defenseMod) * 0.0625f *
+                  (0x100 - damageView->damageCut) * 0.00390625f;
     Floor(guard, 0.0f);
     float crit = 1.0f;
-    if (d->canCrit && !d->reduction) {
+    if (damageView->canCrit && !damageView->reduction) {
         float k = (Chara_GetLuck((Actor *)actor) - Chara_GetAgility((Actor *)b) + 100) * 25.0f;
-        int c = Clamp((int)(k / (0x200 - Chara_GetLuck((Actor *)actor)) + d->critMod) + d->critBonus, 0, 100);
+        int c = Clamp(
+            (int)(k / (0x200 - Chara_GetLuck((Actor *)actor)) + damageView->critMod) + damageView->critBonus, 0, 100);
         if (c > 0) {
             if (Roll() <= c) {
-                d->crit = true;
+                damageView->crit = true;
                 crit = 1.5f;
             }
         }
@@ -207,13 +208,13 @@ extern "C" bool Damage_CalcPhysical(void *actor, void *b, DamageView *d)
     int r = Range(low, bot, top);
     int dmg = ClampLow((int)(rate * total * guard * crit * r * 0.00390625f), 0);
     int v = dmg;
-    if (d->reduction == 1)
+    if (damageView->reduction == 1)
         v = (int)(dmg / 10.0f);
-    else if (d->reduction == 2)
+    else if (damageView->reduction == 2)
         v = (int)(dmg * 0.5f);
-    d->damage = v;
+    damageView->damage = v;
     bool hit = v > 0;
-    if (d->reduction)
+    if (damageView->reduction)
         hit = 0;
     return hit;
 }

@@ -15,14 +15,14 @@ extern char s_mtx_cha_s[1];
 
 void InfoMatrixEx_SetCharacterImage(InfoMatrix *matrix, int image)
 {
-    Layout *p0;
+    Layout *layout;
 
-    p0 = &matrix->layout;
+    layout = &matrix->layout;
     if (image < 0) {
-        Layout_ShowPartNamed(p0, s_mtx_cha_s, '\0');
+        Layout_ShowPartNamed(layout, s_mtx_cha_s, '\0');
     } else {
-        Layout_ShowPartNamed(p0, s_mtx_cha_s, '\x01');
-        Layout_SetPartNamed(p0, s_mtx_cha_s, image);
+        Layout_ShowPartNamed(layout, s_mtx_cha_s, '\x01');
+        Layout_SetPartNamed(layout, s_mtx_cha_s, image);
     }
 }
 
@@ -111,8 +111,8 @@ int InfoMatrixEx_GetResourceId(InfoMatrix *menu, int index)
 
 void InfoMatrixEx_UpdateSurface(InfoMatrix *matrix, void *arg1)
 {
-    int r0 = InfoMatrixEx_GetResourceId(matrix, (int)arg1);
-    Surface_SetResource(&matrix->matrixIcon, r0);
+    int resourceId = InfoMatrixEx_GetResourceId(matrix, (int)arg1);
+    Surface_SetResource(&matrix->matrixIcon, resourceId);
 }
 
 int InfoMatrixEx_SelectAvailableGroup(MenuGroups *groups, int id, int index)

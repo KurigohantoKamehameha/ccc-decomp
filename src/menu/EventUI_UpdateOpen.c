@@ -7,21 +7,21 @@
 extern char s_left[1], s_right[1], s_left2[1], s_right2[1];
 extern const ScreenStateFunc EventUI_UpdateMain_method;
 
-static inline int ReadStep(const EventUI *ui, EventUIParams *request)
+static inline int ReadStep(const EventUI *eventUI, EventUIParams *request)
 {
-    request->finished = ui->params.finished;
-    request->shown = ui->params.shown;
-    return ui->state.phase;
+    request->finished = eventUI->params.finished;
+    request->shown = eventUI->params.shown;
+    return eventUI->state.phase;
 }
 
-void EventUI_UpdateOpen(EventUI *ui)
+void EventUI_UpdateOpen(EventUI *eventUI)
 {
     EventUIParams request;
-    switch (ReadStep(ui, &request)) {
+    switch (ReadStep(eventUI, &request)) {
     case 0: {
-        Layout *layout = &ui->layout;
+        Layout *layout = &eventUI->layout;
         Layout_Setup(layout, 0x438, 0x438, 0x134, 0, 1);
-        Layout_SetLayer(layout, ui->partImage);
+        Layout_SetLayer(layout, eventUI->partImage);
         PartId entries[4];
         entries[0].name = s_left;
         entries[0].id = 0x134000C;
@@ -36,19 +36,19 @@ void EventUI_UpdateOpen(EventUI *ui)
             Layout_SetPartNamed(layout, entries[i].name, entries[i].id);
             ++i;
         } while (i < 4);
-        EventUI_PlayMotion(ui);
-        EventUI_SetPhase(&ui->state, 1);
+        EventUI_PlayMotion(eventUI);
+        EventUI_SetPhase(&eventUI->state, 1);
         break;
     }
     case 1:
-        if (Layout_IsMotionStop(&ui->layout)) {
+        if (Layout_IsMotionStop(&eventUI->layout)) {
             EventUIParams next;
-            next.finished = ui->params.finished;
+            next.finished = eventUI->params.finished;
             int active = 1;
             EventUIParams *out = &next;
             next.shown = active;
-            EventUI_SetParam(&ui->state, out);
-            EventUI_SetState(&ui->state, EventUI_UpdateMain_method, 0);
+            EventUI_SetParam(&eventUI->state, out);
+            EventUI_SetState(&eventUI->state, EventUI_UpdateMain_method, 0);
         }
         break;
     }

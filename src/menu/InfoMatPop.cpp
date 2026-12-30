@@ -184,20 +184,20 @@ unsigned int InfoMatPop_GetLastFlag(unsigned int param_1, unsigned int *param_2)
     return 1;
 }
 
-void InfoMatPop_Draw(InfoMatPop *o)
+void InfoMatPop_Draw(InfoMatPop *infoMatPop)
 {
-    if (o->state.phase != 4) {
+    if (infoMatPop->state.phase != 4) {
         int i;
         unsigned char *ch;
-        Pos2 c;
-        Layout_Draw(&o->layout);
-        for (i = 0; i < o->iconCount; i++)
-            o->icons[i].Draw();
-        ch = (unsigned char *)Chunk_Find(&o->text, 0);
-        c.x = 0;
-        c.y = g_LayoutTextOffsetY;
-        Layout_DrawTextNamed(&o->layout, s_font_00_2, (const Vec2 *)((float *)&g_LayoutTextScale), (const char *)ch,
-            (const Vec2 *)&c, 0, 3, -1, 0);
+        Pos2 pos;
+        Layout_Draw(&infoMatPop->layout);
+        for (i = 0; i < infoMatPop->iconCount; i++)
+            infoMatPop->icons[i].Draw();
+        ch = (unsigned char *)Chunk_Find(&infoMatPop->text, 0);
+        pos.x = 0;
+        pos.y = g_LayoutTextOffsetY;
+        Layout_DrawTextNamed(&infoMatPop->layout, s_font_00_2, (const Vec2 *)((float *)&g_LayoutTextScale),
+            (const char *)ch, (const Vec2 *)&pos, 0, 3, -1, 0);
     }
 }
 
@@ -324,20 +324,20 @@ inline int Cap(int n)
     return n;
 }
 
-static inline void StartPopup(InfoMatPop *pop, int &k, int &n)
+static inline void StartPopup(InfoMatPop *pop, int &iconCount, int &n)
 {
     for (int i = 0; i < 4; i++)
         Init(&pop->icons[i], 14);
     n = Cap(n);
     {
-        k = n;
-        for (int i = 0; i < k; i++) {
+        iconCount = n;
+        for (int i = 0; i < iconCount; i++) {
             if (n == 4)
                 Surface_SetResource(&pop->icons[i], 0x1340015);
             else
                 Surface_SetResource(&pop->icons[i], 0x1340014);
         }
-        pop->iconCount = k;
+        pop->iconCount = iconCount;
     }
     FileRef_Set((PopupDialog *)&pop->text, (*(int *)&g_InfoMatPopText.data), g_InfoMatPopText.size);
     GameState_Set(1);
@@ -467,10 +467,10 @@ void InfoMatPopState_Dtor(void *p, int flag)
 
 typedef void (InfoMatPop::*Fn)();
 
-void InfoMatPop_CallState(const void *f, InfoMatPop *o)
+void InfoMatPop_CallState(const void *f, InfoMatPop *infoMatPop)
 {
     if (*((const Fn *)f))
-        (o->**((const Fn *)f))();
+        (infoMatPop->**((const Fn *)f))();
 }
 
 void InfoMatPop_SetStateRef(ScreenState *state, const ScreenStateFunc *method, bool force)
@@ -501,8 +501,9 @@ void InfoMatPop_SetPhase(ScreenState *screenState, int x)
 
 inline void SetAlpha(Surface *surf, int a)
 {
-    int c = surf->color;
-    surf->color = (((a >> 24) & 0xFF) << 24) | (((c >> 16) & 0xFF) << 16) | (((c >> 8) & 0xFF) << 8) | (c & 0xFF);
+    int color = surf->color;
+    surf->color =
+        (((a >> 24) & 0xFF) << 24) | (((color >> 16) & 0xFF) << 16) | (((color >> 8) & 0xFF) << 8) | (color & 0xFF);
 }
 
 void InfoMatPop_Update(InfoMatPop *infoMatPop)
@@ -517,13 +518,13 @@ void InfoMatPop_Update(InfoMatPop *infoMatPop)
     Layout_GetPartPos(lay, (int)(void *)Layout_FindPart(lay, name), (Vec2 *)&pos);
     pos.x -= 8.0f;
     pos.y -= 8.0f;
-    LayoutColor a = Layout_GetPartColorNamed(lay, name);
+    LayoutColor partColor = Layout_GetPartColorNamed(lay, name);
     LayoutColor b = Layout_GetPartColorNamed(lay, s_mtx_lv_01);
     for (int i = 0; i < infoMatPop->iconCount; i++) {
         if (i == infoMatPop->iconCount - 1)
             SetAlpha(&infoMatPop->icons[i], b.word);
         else
-            SetAlpha(&infoMatPop->icons[i], a.word);
+            SetAlpha(&infoMatPop->icons[i], partColor.word);
         (*(Vec2WA *)&infoMatPop->icons[i]) = pos;
         pos.x += 14.0f;
     }

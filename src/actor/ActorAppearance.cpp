@@ -620,14 +620,14 @@ void Actor_StartTint(Actor *actor, int tintMode, int tintFrom, int tintTo, int t
     actor->tintTime = 0;
 }
 
-void Actor_StartOverlay(Actor *actor, int a, int overlayMode, int overlayFrom, int overlayTo)
+void Actor_StartOverlay(Actor *actor, int overlayLength, int overlayMode, int overlayFrom, int overlayTo)
 {
     actor->overlayState = 1;
     actor->overlayMode = overlayMode;
     actor->overlayFrom = overlayFrom;
     actor->overlayTo = overlayTo;
     actor->overlayTime = 0.0f;
-    actor->overlayLength = (float)a;
+    actor->overlayLength = (float)overlayLength;
 }
 
 void Actor_UpdateOverlay(Actor *actor)
@@ -1254,9 +1254,9 @@ void Actor_DrawShadow(Actor *actor)
     if (v > 1.0f)
         v = 1.0f;
     float alpha;
-    int *c = (int *)BgField_GetLight();
-    if (c)
-        alpha = (unsigned int)(c[12] >> 24 & 0xFF) / 255.0f;
+    int *light = (int *)BgField_GetLight();
+    if (light)
+        alpha = (unsigned int)(light[12] >> 24 & 0xFF) / 255.0f;
     GameCamera_ApplyViewport(g_Camera, 0);
     Shadow_DrawOnGround((Shadow *)self->effect, (CollisionMesh *)BgField_GetShadowCollision(),
         (int *)BgField_GetShadowSeen(), (int)(((char *)g_Camera) + 0x50), &self->right,

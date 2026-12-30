@@ -215,10 +215,10 @@ void SvtSelect_Finish(SvtSelect *select)
     SvtSelect_SetParam(&select->state, &t);
 }
 
-inline void Serv(int v)
+inline void Serv(int servantId)
 {
-    g_Save.servantId = v;
-    g_Save.chosenServantId = v;
+    g_Save.servantId = servantId;
+    g_Save.chosenServantId = servantId;
 }
 
 void SvtSelect_UpdateMain(SvtSelect *svtSelect)
@@ -450,9 +450,9 @@ void SvtSelect_UpdateClose(SvtSelect *svtSelect)
                 if (Flag_Get(t.flags[i])) {
                     int id = g_Save.playerProfile == 0 ? t.items[i][0] : t.items[i][1];
                     if (id != -1) {
-                        ItemParam *it = Item_Find(id >> 16, id & 0xFFFF);
-                        if (it)
-                            Inventory_SetCount(it->category, it->id, 1);
+                        ItemParam *item = Item_Find(id >> 16, id & 0xFFFF);
+                        if (item)
+                            Inventory_SetCount(item->category, item->id, 1);
                     }
                 }
             }
@@ -463,9 +463,9 @@ void SvtSelect_UpdateClose(SvtSelect *svtSelect)
         break;
     case 1:
         H h(svtSelect);
-        int e = Layout_IsMotionStop(&h.p->layout);
+        int isMotionStop = Layout_IsMotionStop(&h.p->layout);
         SvtSelect *svtSelect = h.p;
-        if (e)
+        if (isMotionStop)
             SvtSelect_SetState(&svtSelect->state, SvtSelect_Unload_method, 0);
         break;
     }

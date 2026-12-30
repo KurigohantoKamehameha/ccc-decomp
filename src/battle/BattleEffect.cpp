@@ -297,9 +297,9 @@ void BattleEffect_UpdateLoad(BattleEffectLoader *loader)
 {
     int r0 = Pak_PendingCount();
     if (!(r0 != 0)) {
-        int r1 = (int)ObjFile_FindDataByName((const char *)&s_effect_battle_eb_cmn_efp, 0, 0);
-        if (r1 != 0) {
-            EffectSystem_AddPack(r1, 0, 0);
+        int data = (int)ObjFile_FindDataByName((const char *)&s_effect_battle_eb_cmn_efp, 0, 0);
+        if (data != 0) {
+            EffectSystem_AddPack(data, 0, 0);
         }
         BattleEffect_RequestHouguFields();
         CharaAssets_Request();

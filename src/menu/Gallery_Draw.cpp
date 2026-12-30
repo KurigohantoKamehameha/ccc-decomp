@@ -52,17 +52,17 @@ void Gallery_Draw(GalleryScreen *screen)
             id = info.Index();
             for (unsigned int i = 0; i < 6; i++) {
                 const char *n = g_GallerySampleParts[i];
-                LayoutColor c;
-                c.a = 0x80;
+                LayoutColor color;
+                color.a = 0x80;
                 if (i == id)
-                    c.a = 0xFF;
-                Layout_SetPartAlphaNamed(&screen->layout, n, c);
+                    color.a = 0xFF;
+                Layout_SetPartAlphaNamed(&screen->layout, n, color);
             }
         } else {
             for (unsigned int j = 0; j < 6; j++) {
-                LayoutColor c;
-                c.a = 0x80;
-                Layout_SetPartAlphaNamed(&screen->layout, g_GallerySampleParts[j], c);
+                LayoutColor color;
+                color.a = 0x80;
+                Layout_SetPartAlphaNamed(&screen->layout, g_GallerySampleParts[j], color);
             }
         }
         Layout_Draw(&screen->layout);

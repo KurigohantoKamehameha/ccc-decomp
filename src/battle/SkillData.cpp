@@ -319,8 +319,8 @@ struct Rec {
 int SkillEntry_GetIfUnlocked(Item *item, int n, unsigned char any)
 {
     Rec it;
-    short a = item->id, b = item->count;
-    it.id = a;
+    short id = item->id, b = item->count;
+    it.id = id;
     it.count = b;
     int r = -1;
     if (it.id != -1) {

@@ -108,9 +108,9 @@ Select *Select_Ctor(Select *select)
 
 void Select_JumpToArea(Select *select)
 {
-    int r0 = Select_GetSelectedAreaId(select);
-    int r1 = Select_GetEntryPoint(select);
-    Field_RequestArea(r0, r1);
+    int selectedAreaId = Select_GetSelectedAreaId(select);
+    int entryPoint = Select_GetEntryPoint(select);
+    Field_RequestArea(selectedAreaId, entryPoint);
 }
 
 void Select_CreateMob(Select *select)
@@ -332,17 +332,17 @@ void Select_UpdateItemColors(Select *select)
     for (i = 0; i < 5; i++)
         col[i] = Select_GetItemColor(select, i);
     for (j = 0; j < 5; j++) {
-        LayoutColor c;
-        LayoutColor t;
-        c.word = col[j];
-        t = LayoutMob_GetPartColorNamed(select->mob, (const char *)g_SelectNameParts[j]);
-        c.rgba[3] = t.rgba[3];
-        if (c.rgba[0] == 0xFF && c.rgba[1] == 0xFF && c.rgba[2] == 0xFF) {
-            c.rgba[0] = t.rgba[0];
-            c.rgba[1] = t.rgba[1];
-            c.rgba[2] = t.rgba[2];
+        LayoutColor color;
+        LayoutColor partColor;
+        color.word = col[j];
+        partColor = LayoutMob_GetPartColorNamed(select->mob, (const char *)g_SelectNameParts[j]);
+        color.rgba[3] = partColor.rgba[3];
+        if (color.rgba[0] == 0xFF && color.rgba[1] == 0xFF && color.rgba[2] == 0xFF) {
+            color.rgba[0] = partColor.rgba[0];
+            color.rgba[1] = partColor.rgba[1];
+            color.rgba[2] = partColor.rgba[2];
         }
-        LayoutMob_SetPartColorNamed(select->mob, (const char *)g_SelectNameParts[j], c);
+        LayoutMob_SetPartColorNamed(select->mob, (const char *)g_SelectNameParts[j], color);
     }
     Mob_Draw(select->mob->layout, 0, 0.0f, 0.0f);
     for (k = 0; k < 5; k++)

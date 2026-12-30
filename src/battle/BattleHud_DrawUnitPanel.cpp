@@ -169,16 +169,16 @@ static inline void SetHouguIcons(int side, S *s)
 
 static inline void DrawChargeIcons(int side, BattleUnit *owner, int z, int alpha, int fade)
 {
-    int n = owner->chargeLevel;
-    if (n > 0) {
+    int chargeLevel = owner->chargeLevel;
+    if (chargeLevel > 0) {
         int px = Px(side);
-        int al = n < 6 ? alpha : fade;
-        bool few = n < 6;
-        if (n < 7) {
+        int al = chargeLevel < 6 ? alpha : fade;
+        bool few = chargeLevel < 6;
+        if (chargeLevel < 7) {
             Ic(px, 2, Rgb(al, 0xFFFFFF), 0x1F4008A, z);
             int tex = 0x1F40090;
             if (few)
-                tex = n + 0x1F4008B;
+                tex = chargeLevel + 0x1F4008B;
             Ic(px, 22, Rgb(al, 0xFFFFFF), tex, z);
         } else
             Ic(px, 2, Rgb(al, 0xFFFFFF), 0x1F4008B, z);
@@ -218,35 +218,35 @@ void BattleHud_DrawUnitPanel(void *sArg, int side)
     if (unit)
         BattleHud_DrawUnitName(owner, side, z);
     Vec4 pos;
-    LayoutColor c;
+    LayoutColor color;
     pos.x = 0.0f;
     pos.y = 0.0f;
     pos.z = 0.0f;
-    c.word = 0;
+    color.word = 0;
     if (side == 0)
-        Part(&s->layout, s_hp_no_pc, &pos, &c);
+        Part(&s->layout, s_hp_no_pc, &pos, &color);
     else if (side == 1)
-        Part(&s->layout, s_hp_no_enm, &pos, &c);
+        Part(&s->layout, s_hp_no_enm, &pos, &color);
     int val = 0;
     int x = (int)pos.x;
     int y = (int)pos.y;
-    unsigned int col = c.word;
+    unsigned int col = color.word;
     if (act)
         val = Chara_GetHp(act);
     if ((*(Hid *)battle->undying).At(side) || (side == 1 && (battle->flags & BATTLE_ENEMY_UNDYING)))
         val = 10000;
     BattleHud_DrawNumber4(val, x, y, col, z, 0x1340016, 12);
     pos.x = pos.y = pos.z = 0.0f;
-    c.word = 0;
+    color.word = 0;
     if (side == 0)
-        Part(&s->layout, s_hp_gage_pc, &pos, &c);
+        Part(&s->layout, s_hp_gage_pc, &pos, &color);
     else if (side == 1)
-        Part(&s->layout, s_hp_gage_enm, &pos, &c);
+        Part(&s->layout, s_hp_gage_enm, &pos, &color);
     int alpha;
     unsigned int white;
     float fx = pos.x;
     float fy = pos.y;
-    alpha = c.a;
+    alpha = color.a;
     white = (alpha << 24) | 0xFFFFFF;
     x = (int)fx;
     y = (int)fy;
@@ -278,25 +278,25 @@ void BattleHud_DrawUnitPanel(void *sArg, int side)
             hp = 0;
             m = 0;
         }
-        int md = s->cmdPanelKind;
+        int cmdPanelKind = s->cmdPanelKind;
         float mp = m;
-        if (md != 3)
+        if (cmdPanelKind != 3)
             hp = BattleUnit_Mp(0);
         else
             g_HudMpDrain = 0.0f;
-        Part(&s->layout, s_mp_no_pc, &pos, &c);
+        Part(&s->layout, s_mp_no_pc, &pos, &color);
         x = (int)pos.x;
         y = (int)pos.y;
         float gz = g_HudMpDrain;
         if (gz != 0.0f && battle->Side(0).mpUsed > 0)
-            BattleHud_DrawNumber4(hp, x, y, *(unsigned int *)&c, z, 0x1340016, 12);
+            BattleHud_DrawNumber4(hp, x, y, *(unsigned int *)&color, z, 0x1340016, 12);
         else
-            BattleHud_DrawNumber4(hp, x, y, *(unsigned int *)&c, z, 0x1340016, 12);
-        Part(&s->layout, s_mp_gage_pc, &pos, &c);
+            BattleHud_DrawNumber4(hp, x, y, *(unsigned int *)&color, z, 0x1340016, 12);
+        Part(&s->layout, s_mp_gage_pc, &pos, &color);
         x = (int)pos.x;
         y = (int)pos.y;
         float gm = g_HudMpDrain;
-        alpha = c.a;
+        alpha = color.a;
         if (gm != 0.0f)
             BattleHud_DrawPercentBar(x, y, Rgb(alpha, 0xFFFFFF), 0x1F40027, side == 1, side == 1, z,
                 Rgb(s->blinkTimer0.Val(s->blinkOn0, 128.0f, 255.0f) & 0xFF, 0xFF), mp, gm);

@@ -363,10 +363,10 @@ struct S {
 
 void *DungeonSelect_GetNewFloorChapter(int a)
 {
-    S *p = (S *)DungeonSelect_FindNewFloor((DungeonSelect *)a);
-    if (!p)
+    S *newFloor = (S *)DungeonSelect_FindNewFloor((DungeonSelect *)a);
+    if (!newFloor)
         return 0;
-    return p->v;
+    return newFloor->v;
 }
 
 struct Msg {
@@ -388,10 +388,10 @@ struct UpdateIntroEnt {
     int seenFlag;
 };
 
-inline void SetC(Layout *self, LayoutColor c)
+inline void SetC(Layout *self, LayoutColor color)
 {
     for (int i = 0; i < self->partCount; i++)
-        Layout_OverridePartColor(self, i, c);
+        Layout_OverridePartColor(self, i, color);
 }
 
 struct C {
@@ -464,12 +464,12 @@ void DungeonSelect_UpdateIntro(C *c)
     }
     case 1:
         if (Layout_IsMotionStop(&c->a) && Layout_IsMotionStop(&c->b)) {
-            void *e = DungeonSelect_GetNewFloorChapter((int)c);
-            if (e) {
+            void *newFloorChapter = DungeonSelect_GetNewFloorChapter((int)c);
+            if (newFloorChapter) {
                 PopupDialog_SetNoPause((PopupDialog *)c->d190, 1);
                 PopupDialog_SetMode((PopupDialog *)c->d190, 1);
                 PopupDialog_SetLayer((PopupDialog *)c->d190, 1);
-                PopupDialog_SetText((PopupDialog *)c->d190, (const char *)e, 0);
+                PopupDialog_SetText((PopupDialog *)c->d190, (const char *)newFloorChapter, 0);
                 Se_Play(6);
                 DungeonSelect_SetPhase((DungeonSelect *)&c->sm, 2);
             } else {
@@ -660,16 +660,16 @@ void DungeonSelect_Draw(DungeonSelect *dungeonSelect)
         unsigned int ca = 0xFFD1DB29, cb = 0xFF4C4C06;
         Layout_SetPartRgbNamed(&dungeonSelect->main, g_DungeonSelectStartPart, *(LayoutColor *)(sel.b ? &ca : &cb));
         Layout_SetPartRgbNamed(&dungeonSelect->main, g_DungeonSelectGoalPart, *(LayoutColor *)(sel.b == 0 ? &ca : &cb));
-        bool on = DungeonSelect_IsFloorCleared(dungeonSelect, sel.a);
+        bool isFloorCleared = DungeonSelect_IsFloorCleared(dungeonSelect, sel.a);
         for (unsigned int i = 0; i < 3; i++)
-            Layout_ShowPartNamed(&dungeonSelect->main, g_DungeonSelectGoalParts[i], on);
-        DungeonFloor *it = DungeonSelect_GetFloor(dungeonSelect, sel.a);
-        if (it) {
-            int n = it->fanCount;
-            if (n >= 100)
-                n = 99;
-            Digit(&dungeonSelect->main, "dun_lv01", n / 10);
-            Digit(&dungeonSelect->main, "dun_lv00", n % 10);
+            Layout_ShowPartNamed(&dungeonSelect->main, g_DungeonSelectGoalParts[i], isFloorCleared);
+        DungeonFloor *floor = DungeonSelect_GetFloor(dungeonSelect, sel.a);
+        if (floor) {
+            int fanCount = floor->fanCount;
+            if (fanCount >= 100)
+                fanCount = 99;
+            Digit(&dungeonSelect->main, "dun_lv01", fanCount / 10);
+            Digit(&dungeonSelect->main, "dun_lv00", fanCount % 10);
         }
         V2 size;
         V2 *psz = &size;
@@ -862,10 +862,10 @@ void Select_UpdateLayout(Select *select)
     }
     int p3 = Mob_FindPart(select->mob->layout, "cursor");
     if (p3 != -1) {
-        LayoutColor c0 = Mob_GetPartColor(select->mob->layout, p3);
-        LayoutColor c1 = c0;
-        LayoutColor c2 = c0;
-        LayoutColor *pc0 = &c0;
+        LayoutColor partColor = Mob_GetPartColor(select->mob->layout, p3);
+        LayoutColor c1 = partColor;
+        LayoutColor c2 = partColor;
+        LayoutColor *pc0 = &partColor;
         LayoutColor *pc1 = &c1;
         for (int i = 0; i < select->partCount; i++) {
             Layout_SetPartAlpha((Layout *)select->indicator, i, c2);

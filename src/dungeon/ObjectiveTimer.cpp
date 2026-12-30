@@ -20,9 +20,9 @@ extern "C" {
 extern const char s_next_03[1], s_font_01[1];
 }
 
-inline Pos2W Mul2(const Pos2W &a, float k)
+inline Pos2W Mul2(const Pos2W &pos, float k)
 {
-    return Vfpu_Vec2Scale(&a, k);
+    return Vfpu_Vec2Scale(&pos, k);
 }
 
 void NextObjective_Draw(char *s)
@@ -47,9 +47,9 @@ void NextObjective_Draw(char *s)
             }
             Layout_Draw(lay);
             const char *nm = s_font_01;
-            Pos2W at = Mul2(*(((Pos2W *)&g_LayoutTextScale)), 0.5f);
+            Pos2W pos = Mul2(*(((Pos2W *)&g_LayoutTextScale)), 0.5f);
             Layout_DrawTextNamed(
-                lay, nm, (const Vec2 *)((Pos2W *)&g_LayoutTextScale), text, (const Vec2 *)&at, 0, 3, -1, 0);
+                lay, nm, (const Vec2 *)((Pos2W *)&g_LayoutTextScale), text, (const Vec2 *)&pos, 0, 3, -1, 0);
         }
     }
 }

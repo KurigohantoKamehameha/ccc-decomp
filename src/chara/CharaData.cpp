@@ -82,9 +82,9 @@ struct CharacterData;
 CharacterData *CharaData_Find(int k)
 {
     for (DListNode *node = g_CharaDataList.next; node != &g_CharaDataList; node = node->next) {
-        int *d = (int *)node->data;
-        if (*d == k)
-            return (CharacterData *)d;
+        int *data = (int *)node->data;
+        if (*data == k)
+            return (CharacterData *)data;
     }
     return 0;
 }

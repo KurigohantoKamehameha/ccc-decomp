@@ -36,7 +36,7 @@ void Poem_LoadAssets(Poem *poem)
     char *tex;
     int texid;
     unsigned int i;
-    int k;
+    int kind;
     int on;
     FadeRect_FadeIn((FadeRect *)poem->fade);
     Sound_LoadBank(g_Sound, 0xB);
@@ -66,9 +66,9 @@ void Poem_LoadAssets(Poem *poem)
     Layout_SetLayer(&poem->poem, 1);
     Layout_SetFlags(&poem->poem, g_LayoutHidden);
     Layout_ShowPartNamed(&poem->poem, "light", 0);
-    k = poem->kind;
-    if (k >= 0 && (unsigned int)k < 9) {
-        poem->count = g_PoemSequences[k].b;
+    kind = poem->kind;
+    if (kind >= 0 && (unsigned int)kind < 9) {
+        poem->count = g_PoemSequences[kind].b;
     } else {
         poem->count = 0;
         poem->step = 0;

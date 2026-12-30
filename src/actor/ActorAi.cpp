@@ -2114,10 +2114,10 @@ static inline void SubThrough(Vec3WA *out, Vec3WA *from, Vec3WA *to, Vec3WA *tem
     *out = *temp;
 }
 
-static inline void NormalizeThrough(Vec3WA *out, Vec3WA *in, Vec3WA *temp)
+static inline void NormalizeThrough(Vec3WA *out, Vec3WA *source, Vec3WA *temp)
 {
     Vec3WA r;
-    Vfpu_Vec3Normalize(&r, in);
+    Vfpu_Vec3Normalize(&r, source);
     temp->x = r.x;
     temp->y = r.y;
     temp->z = r.z;
@@ -2183,18 +2183,18 @@ float Actor_GetPathDistance(Actor *actor, float r)
     Vec3Copy p;
     Vec3W q;
     Vec3W d;
-    int k;
+    int distance;
     float l;
     Actor_GetPos(actor, &p);
     q = (*(Vec3W *)&actor->aiPos);
-    k = NavGrid_GetDistance((NavGrid *)BgField_GetNavigation(), &p, &q);
-    if (k == -1 || k < 4) {
+    distance = NavGrid_GetDistance((NavGrid *)BgField_GetNavigation(), &p, &q);
+    if (distance == -1 || distance < 4) {
         GetPathDistanceSub(d, &p, &q);
         h = d;
         h.y = 0.0f;
         return Vfpu_Sqrtf(h.x * h.x + h.y * h.y + h.z * h.z) - r;
     }
-    return k * 4 - r;
+    return distance * 4 - r;
 }
 
 void Actor_SetScriptEntry(Actor *actor, int entry)
@@ -2202,11 +2202,11 @@ void Actor_SetScriptEntry(Actor *actor, int entry)
     actor->scriptEntry = entry;
 }
 
-inline void Set(Pos3W &v, const Vec3 &p)
+inline void Set(Pos3W &pos, const Vec3 &p)
 {
-    v.x = p.x;
-    v.y = p.y;
-    v.z = p.z;
+    pos.x = p.x;
+    pos.y = p.y;
+    pos.z = p.z;
 }
 
 void Actor_FollowPath(Actor *actor)

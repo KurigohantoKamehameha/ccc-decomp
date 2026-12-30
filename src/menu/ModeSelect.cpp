@@ -128,7 +128,7 @@ void ModeSelect_Unload(ModeSelect *select)
 void ModeSelect_Draw(ModeSelect *select)
 {
     if (select->state != 30) {
-        LayoutColor xc;
+        LayoutColor color;
         int *tbl = 0;
         int n = 0, i;
         switch (select->difficulty) {
@@ -149,11 +149,11 @@ void ModeSelect_Draw(ModeSelect *select)
             for (i = 0; i < n; i++) {
                 int part = Mob_FindPart(select->mob->layout, (const char *)tbl[i]);
                 if (part != -1) {
-                    xc = LayoutColor(Mob_GetPartColor(select->mob->layout, part));
-                    xc.rgba[0] = 0xD;
-                    xc.rgba[1] = 0x30;
-                    xc.rgba[2] = 0x48;
-                    Mob_SetPartColor(select->mob->layout, part, xc);
+                    color = LayoutColor(Mob_GetPartColor(select->mob->layout, part));
+                    color.rgba[0] = 0xD;
+                    color.rgba[1] = 0x30;
+                    color.rgba[2] = 0x48;
+                    Mob_SetPartColor(select->mob->layout, part, color);
                 }
             }
         }
@@ -164,10 +164,10 @@ void ModeSelect_Draw(ModeSelect *select)
     }
 }
 
-inline void tint(ModeSelect *self, LayoutColor c)
+inline void tint(ModeSelect *self, LayoutColor color)
 {
     for (int i = 0; i < self->indicator.partCount; i++) {
-        Layout_SetPartAlpha(&self->indicator, i, c);
+        Layout_SetPartAlpha(&self->indicator, i, color);
     }
 }
 
@@ -299,8 +299,8 @@ void ModeSelect_Update(ModeSelect *modeSelect)
     PopupDialog_Update((SvtSelect *)&modeSelect->dialog);
     int last = Mob_FindPart(modeSelect->mob->layout, s_shar_csr);
     if (last != -1) {
-        LayoutColor c = Mob_GetPartColor(modeSelect->mob->layout, last);
-        SetAllPartAlpha(&modeSelect->indicator, c);
+        LayoutColor partColor = Mob_GetPartColor(modeSelect->mob->layout, last);
+        SetAllPartAlpha(&modeSelect->indicator, partColor);
         Pos3W t;
         Mob_GetPartPos(modeSelect->mob->layout, last, &t);
         Pos2W u(t.x, t.y);

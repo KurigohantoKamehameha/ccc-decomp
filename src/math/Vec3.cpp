@@ -122,9 +122,9 @@ Vec3 *Vec3_Transform(Vec3 *out, Mat4 *matrix, Vec3 *vector)
     return out;
 }
 
-float Vec3_LengthSq(Vec3 *p0)
+float Vec3_LengthSq(Vec3 *pos)
 {
-    return (((p0->x * p0->x) + (p0->y * p0->y)) + (p0->z * p0->z));
+    return (((pos->x * pos->x) + (pos->y * pos->y)) + (pos->z * pos->z));
 }
 
 float Vec3_Distance(Vec3 *from, Vec3 *to)
@@ -172,12 +172,12 @@ void *Vec3_CopyIfSet(void *d, const void *s)
 void Vec3_Scale(int a, Vec3 *out, float arg2)
 {
     struct Vec4 t;
-    struct Vec3 *new_var;
+    struct Vec3 *pos;
     struct Vec4 *new_var2;
     Vfpu_Vec3Scale(&t, (const void *)a, arg2);
     new_var2 = &t;
-    new_var = out;
-    new_var->x = t.x;
+    pos = out;
+    pos->x = t.x;
     out->y = (*new_var2).y;
     out->z = (*new_var2).z;
 }
@@ -185,12 +185,12 @@ void Vec3_Scale(int a, Vec3 *out, float arg2)
 void Vec3_Add(int a, Vec3 *out, void *arg2)
 {
     struct Vec4 t;
-    struct Vec3 *new_var;
+    struct Vec3 *pos;
     struct Vec4 *new_var2;
     Vfpu_Vec3Add(&t, (const void *)a, arg2);
     new_var2 = &t;
-    new_var = out;
-    new_var->x = t.x;
+    pos = out;
+    pos->x = t.x;
     out->y = (*new_var2).y;
     out->z = (*new_var2).z;
 }
@@ -198,12 +198,12 @@ void Vec3_Add(int a, Vec3 *out, void *arg2)
 void Vec3_Sub(int a, Vec3 *out, void *arg2)
 {
     struct Vec4 t;
-    struct Vec3 *new_var;
+    struct Vec3 *pos;
     struct Vec4 *new_var2;
     Vfpu_Vec3Sub(&t, (const void *)a, arg2);
     new_var2 = &t;
-    new_var = out;
-    new_var->x = t.x;
+    pos = out;
+    pos->x = t.x;
     out->y = (*new_var2).y;
     out->z = (*new_var2).z;
 }
@@ -222,12 +222,12 @@ Vec3W *Vec3_AddTo(Vec3W *from, Vec3W *to)
 void Vec3_Normalize(int a, Vec3 *out)
 {
     struct Vec4 t;
-    struct Vec3 *new_var;
+    struct Vec3 *pos;
     struct Vec4 *new_var2;
     Vfpu_Vec3Normalize(&t, (const void *)a);
     new_var2 = &t;
-    new_var = out;
-    new_var->x = t.x;
+    pos = out;
+    pos->x = t.x;
     out->y = (*new_var2).y;
     out->z = (*new_var2).z;
 }

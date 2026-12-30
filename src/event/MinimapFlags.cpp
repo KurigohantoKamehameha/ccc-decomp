@@ -23,11 +23,11 @@ void MinimapFlags_Clear(EnemyFlag *enemyFlag)
     }
 }
 
-void MinimapFlags_Add(EnemyFlag *enemyFlag, int v, unsigned char b)
+void MinimapFlags_Add(EnemyFlag *enemyFlag, int id, unsigned char b)
 {
     for (int i = 0; i < 16; i++, enemyFlag++) {
         if (!enemyFlag->used) {
-            enemyFlag->id = v;
+            enemyFlag->id = id;
             enemyFlag->value = b;
             enemyFlag->used = 1;
             do {

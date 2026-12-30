@@ -170,14 +170,14 @@ void DungeonIcon_BuildFieldPath(char *out, int n, int kind)
         Put(out, 0x2d8);
         break;
     case 0: {
-        int k = g_Save.chosenServantId;
-        if (k == CHARA_SABER) {
+        int chosenServantId = g_Save.chosenServantId;
+        if (chosenServantId == CHARA_SABER) {
             Put(out, g_Save.chosenServantCostume + 0x2CE);
-        } else if (k == CHARA_ARCHER) {
+        } else if (chosenServantId == CHARA_ARCHER) {
             Put(out, g_Save.chosenServantCostume + 0x2BD);
-        } else if (k == CHARA_CASTER) {
+        } else if (chosenServantId == CHARA_CASTER) {
             Put(out, g_Save.chosenServantCostume + 0x2DA);
-        } else if (k == CHARA_GILGAMESH) {
+        } else if (chosenServantId == CHARA_GILGAMESH) {
             Put(out, g_Save.chosenServantCostume + 0x2C4);
         } else {
             Put(out, g_Save.chosenServantCostume + 0x2CE);

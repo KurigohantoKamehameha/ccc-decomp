@@ -57,7 +57,7 @@ inline void FromPointsSub(Vec3Copy &o, const Vec3Copy &a, const Vec3Copy &b)
     o = r;
 }
 
-Plane *Plane_FromPoints(Plane *pl, const Vec3Copy *from, const Vec3Copy *to, const Vec3Copy *center)
+Plane *Plane_FromPoints(Plane *plane, const Vec3Copy *from, const Vec3Copy *to, const Vec3Copy *center)
 {
     using namespace vec_ops_copy;
     Vec3W n;
@@ -70,11 +70,11 @@ Plane *Plane_FromPoints(Plane *pl, const Vec3Copy *from, const Vec3Copy *to, con
     Normalize(n, q);
     q = n;
     float d = q.x * from->x + q.y * from->y + q.z * from->z;
-    pl->x = q.x;
-    pl->y = q.y;
-    pl->z = q.z;
-    pl->d = -d;
-    return pl;
+    plane->x = q.x;
+    plane->y = q.y;
+    plane->z = q.z;
+    plane->d = -d;
+    return plane;
 }
 
 int Geom_SegmentVsPolygon(

@@ -37,16 +37,16 @@ inline void SetColor(Surface *surface, int color)
     surface->color = color;
 }
 
-inline void Rgb4(LayoutColor &c, int r, int g, int b)
+inline void Rgb4(LayoutColor &color, int r, int g, int b)
 {
-    c.r = r;
-    c.g = g;
-    c.b = b;
+    color.r = r;
+    color.g = g;
+    color.b = b;
 }
 
-inline void Rgb(LayoutColor &c, unsigned int v)
+inline void Rgb(LayoutColor &color, unsigned int v)
 {
-    Rgb4(c, v & 0xFF, (v >> 8) & 0xFF, (v >> 16) & 0xFF);
+    Rgb4(color, v & 0xFF, (v >> 8) & 0xFF, (v >> 16) & 0xFF);
 }
 
 inline bool Tab(const EquipMenuParams &a, int k)
@@ -90,31 +90,31 @@ static inline void DrawEquippedName(EquipMenu *menu, Pos2 &pos, const LayoutColo
 static inline void DrawSlotNames(EquipMenu *menu, const EquipMenuParams &d, Pos2 &off)
 {
     bool on = false;
-    int m = menu->layout.motion;
-    if (m == 5 || m == 6 || m == 7)
+    int motion = menu->layout.motion;
+    if (motion == 5 || motion == 6 || motion == 7)
         on = true;
-    EquipEntry *e0 = (EquipEntry *)Equip_GetSlot0();
+    EquipEntry *slot0 = (EquipEntry *)Equip_GetSlot0();
     const char *n0 = g_EquipEmptyText;
-    if (e0)
-        n0 = ((char *)&e0->param.name);
+    if (slot0)
+        n0 = ((char *)&slot0->param.name);
     Layout_DrawTextNamed(&menu->layout, g_EquipMenuFont01Part, &g_LayoutTextScale, n0, (const Vec2 *)&off, 0, 3,
         0xFF4C4C06, on ? Tab(d, 0) : false);
-    EquipEntry *e1 = (EquipEntry *)Equip_GetSlot1();
+    EquipEntry *slot1 = (EquipEntry *)Equip_GetSlot1();
     const char *n1 = g_EquipEmptyText;
-    if (e1)
-        n1 = ((char *)&e1->param.name);
+    if (slot1)
+        n1 = ((char *)&slot1->param.name);
     Layout_DrawTextNamed(&menu->layout, g_EquipMenuFont02Part, &g_LayoutTextScale, n1, (const Vec2 *)&off, 0, 3,
         0xFF4C4C06, on ? Tab(d, 1) : false);
     if (d.slot == 0)
-        EquipMenu_DrawDetail(menu, (EquipParam *)e0);
+        EquipMenu_DrawDetail(menu, (EquipParam *)slot0);
     else if (d.slot == 1)
-        EquipMenu_DrawDetail(menu, (EquipParam *)e1);
+        EquipMenu_DrawDetail(menu, (EquipParam *)slot1);
 }
 
 static inline void DrawMpPreview(
-    EquipMenu *menu, EquipEntry *cur, const EquipMenuParams &d, const int &hp, Pos2 &q, LayoutColor &c)
+    EquipMenu *menu, EquipEntry *cur, const EquipMenuParams &d, const int &hp, Pos2 &pos, LayoutColor &color)
 {
-    EquipMenu_DrawNumber(menu, (const Vec2 *)&q, hp, c.word);
+    EquipMenu_DrawNumber(menu, (const Vec2 *)&pos, hp, color.word);
     int v = 0;
     if (cur) {
         if (d.slot == 0)
@@ -122,16 +122,16 @@ static inline void DrawMpPreview(
         else
             v = Equip_GetBoostedMpSlot1(cur);
     }
-    Layout_ReadPartPos(&menu->layout, g_EquipMenuSharNo0601Part, q);
-    q.x -= 12.0f;
-    c = Layout_GetPartColorNamed(&menu->layout, g_EquipMenuSharNo0601Part);
+    Layout_ReadPartPos(&menu->layout, g_EquipMenuSharNo0601Part, pos);
+    pos.x -= 12.0f;
+    color = Layout_GetPartColorNamed(&menu->layout, g_EquipMenuSharNo0601Part);
     if (!Equip_IsEquipped(cur)) {
         if (v < hp)
-            Rgb(c, g_StatUpColor.word);
+            Rgb(color, g_StatUpColor.word);
         else if (hp < v)
-            Rgb(c, g_StatDownColor.word);
+            Rgb(color, g_StatDownColor.word);
     }
-    EquipMenu_DrawNumber(menu, (const Vec2 *)&q, v, c.word);
+    EquipMenu_DrawNumber(menu, (const Vec2 *)&pos, v, color.word);
 }
 
 static inline void DrawIconsAndDialog(EquipMenu *menu)
@@ -154,7 +154,7 @@ static inline void DrawIconsAndDialog(EquipMenu *menu)
 }
 
 static inline void PlaceListRow(
-    EquipMenu *menu, Pos2 &p0, Pos2 &p1, const Pos2 &p3, const LayoutColor &c3, const int &i, const unsigned int &c)
+    EquipMenu *menu, Pos2 &p0, Pos2 &p1, const Pos2 &p3, const LayoutColor &color, const int &i, const unsigned int &c)
 {
     p0.y += 21.0f;
     menu->countMarks[i].Show();
@@ -163,8 +163,8 @@ static inline void PlaceListRow(
     p1.y += 21.0f;
     *(Pos2 *)&menu->listIcons[i + 1].pos = p3;
     *(Pos2 *)&menu->listEquippedMarks[i + 1].pos = p3;
-    SetColor(&menu->listIcons[i + 1], c3.word);
-    SetColor(&menu->listEquippedMarks[i + 1], c3.word);
+    SetColor(&menu->listIcons[i + 1], color.word);
+    SetColor(&menu->listEquippedMarks[i + 1], color.word);
     menu->listIcons[i + 1].Show();
 }
 

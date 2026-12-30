@@ -37,17 +37,17 @@ void Random_ShuffleInts(int *values, int count)
     }
 }
 
-void Random_VecInBox(void *p0, Vec3 *p1)
+void Random_VecInBox(void *p0, Vec3 *pos)
 {
     Random_VecHalf((Vec3 *)p0);
-    Vfpu_Vec3Mul((Vec3 *)p0, (const Vec3 *)p0, p1);
+    Vfpu_Vec3Mul((Vec3 *)p0, (const Vec3 *)p0, pos);
 }
 
-void Random_VecOnSphere(Mat4A *p0, float x0)
+void Random_VecOnSphere(Mat4A *matrix, float x0)
 {
-    Random_VecHalf((Vec3 *)p0);
-    Vfpu_Vec3Normalize(p0, p0);
-    Vfpu_Vec3Scale(p0, p0, x0);
+    Random_VecHalf((Vec3 *)matrix);
+    Vfpu_Vec3Normalize(matrix, matrix);
+    Vfpu_Vec3Scale(matrix, matrix, x0);
 }
 
 void Random_VecInSphere(Vec3 *out, float *in)

@@ -516,13 +516,13 @@ void EventRes_ReplacePak(EventRes *eventRes, const char *name)
 void EventRes_AddPak(EventRes *eventRes, EventLoadList *list, int b)
 {
     int i;
-    int n = eventRes->pakCount;
-    if (n < 15) {
+    int pakCount = eventRes->pakCount;
+    if (pakCount < 15) {
         for (i = 0; i < 15; i++) {
             if (eventRes->paks[i].handle == 0) {
                 eventRes->paks[i].handle = (int)list;
                 eventRes->paks[i].id = b;
-                eventRes->pakCount = n + 1;
+                eventRes->pakCount = pakCount + 1;
                 break;
             }
         }
@@ -876,25 +876,25 @@ int EventRes_RefreshCharaPaks(EventRes *eventRes, int arg)
     int found = 0;
     int i;
     for (i = 0; i < 15; i++) {
-        int k, v;
+        int servantPakGroup, v;
         if (!strlen(eventRes->files2[i].name))
             continue;
-        k = EventRes_GetServantPakGroup(eventRes, eventRes->files2[i].id);
-        if (k == -1)
+        servantPakGroup = EventRes_GetServantPakGroup(eventRes, eventRes->files2[i].id);
+        if (servantPakGroup == -1)
             continue;
         EventRes_ReleaseById(eventRes, eventRes->files2[i].id, 0);
         EventRes_ReleasePakById(eventRes, eventRes->files2[i].id);
-        v = EventRes_GetServantPakId(eventRes, arg, k);
-        if (k < 6 || k >= 9)
+        v = EventRes_GetServantPakId(eventRes, arg, servantPakGroup);
+        if (servantPakGroup < 6 || servantPakGroup >= 9)
             continue;
         if (g_Save.chosenServantId == CHARA_SABER)
-            sprintf(buf, "ev_d_ner_%04d_%02d", k, arg);
+            sprintf(buf, "ev_d_ner_%04d_%02d", servantPakGroup, arg);
         else if (g_Save.chosenServantId == CHARA_ARCHER)
-            sprintf(buf, "ev_d_emi_%04d_%02d", k, arg);
+            sprintf(buf, "ev_d_emi_%04d_%02d", servantPakGroup, arg);
         else if (g_Save.chosenServantId == CHARA_CASTER)
-            sprintf(buf, "ev_d_tam_%04d_%02d", k, arg);
+            sprintf(buf, "ev_d_tam_%04d_%02d", servantPakGroup, arg);
         else
-            sprintf(buf, "ev_d_gil_%04d_%02d", k, arg);
+            sprintf(buf, "ev_d_gil_%04d_%02d", servantPakGroup, arg);
         if (EventRes_HasPakId(eventRes, v))
             continue;
         found = 1;
@@ -908,22 +908,22 @@ int EventRes_GetServantPakId(EventRes *unused, int base, int n)
     int r = -1;
     int k = n;
     if (k >= 6 && k < 9) {
-        int ch = g_Save.chosenServantId;
-        if (ch == 0x11) {
+        int chosenServantId = g_Save.chosenServantId;
+        if (chosenServantId == 0x11) {
             if (n == 6)
                 r = base + 25;
             else if (n == 7)
                 r = base + 30;
             else if (n == 8)
                 r = base + 35;
-        } else if (ch == 0x12) {
+        } else if (chosenServantId == 0x12) {
             if (n == 6)
                 r = base + 40;
             else if (n == 7)
                 r = base + 45;
             else if (n == 8)
                 r = base + 50;
-        } else if (ch == 0x13) {
+        } else if (chosenServantId == 0x13) {
             if (n == 6)
                 r = base + 55;
             else if (n == 7)
@@ -944,13 +944,13 @@ int EventRes_GetServantPakId(EventRes *unused, int base, int n)
 
 void EventRes_AddMotionStart(EventRes *res, int actorId, int slot, int motionId, unsigned char loop)
 {
-    int n = res->motionStartCount;
-    if (n < 15) {
-        res->motionStarts[n].actorId = actorId;
-        res->motionStarts[n].slot = slot;
-        res->motionStarts[n].motionId = motionId;
-        res->motionStarts[n].loop = loop;
-        res->motionStartCount = n + 1;
+    int motionStartCount = res->motionStartCount;
+    if (motionStartCount < 15) {
+        res->motionStarts[motionStartCount].actorId = actorId;
+        res->motionStarts[motionStartCount].slot = slot;
+        res->motionStarts[motionStartCount].motionId = motionId;
+        res->motionStarts[motionStartCount].loop = loop;
+        res->motionStartCount = motionStartCount + 1;
     }
 }
 
@@ -1013,21 +1013,21 @@ void EventRes_ReleaseAll(EventRes *eventRes, unsigned char ev)
     }
     if (eventRes->motionCount > 0) {
         for (int i = 0; i < 15; i++) {
-            int n = eventRes->motions[i].actorId;
-            if (n >= 0) {
-                Actor *actor = Actor_FindById(n);
+            int actorId = eventRes->motions[i].actorId;
+            if (actorId >= 0) {
+                Actor *actor = Actor_FindById(actorId);
                 if (actor && CharaData_Find(actor->id)) {
-                    int k = eventRes->motions[i].slot;
+                    int slot = eventRes->motions[i].slot;
                     if (ev) {
-                        for (int j = 0; j < ((MotionPak *)actor->motionSet->paks[k])->count; j++) {
-                            if (Mid(actor) == ((Motion *)((MotionPak *)actor->motionSet->paks[k])->motions)[j].id) {
-                                EventRes_AddMotionStart(eventRes, actor->id, k, Mid(actor), actor->model.loop != 0);
+                        for (int j = 0; j < ((MotionPak *)actor->motionSet->paks[slot])->count; j++) {
+                            if (Mid(actor) == ((Motion *)((MotionPak *)actor->motionSet->paks[slot])->motions)[j].id) {
+                                EventRes_AddMotionStart(eventRes, actor->id, slot, Mid(actor), actor->model.loop != 0);
                                 Model_RemoveMotion(&actor->model, actor->model.motion);
                             }
                         }
                     }
-                    MotionPak_Release((MotionPak *)actor->motionSet->paks[k]);
-                    actor->motionSet->paks[k] = 0;
+                    MotionPak_Release((MotionPak *)actor->motionSet->paks[slot]);
+                    actor->motionSet->paks[slot] = 0;
                 }
             }
             eventRes->motions[i].actorId = -1;
@@ -1133,21 +1133,21 @@ void EventRes_ReleaseById(EventRes *eventRes, int id, unsigned char ev)
     }
     if (eventRes->motionCount > 0) {
         for (int i = 0; i < 15; i++) {
-            int n = eventRes->motions[i].actorId;
-            if (n >= 0 && eventRes->motions[i].id == id) {
-                Actor *actor = Actor_FindById(n);
+            int actorId = eventRes->motions[i].actorId;
+            if (actorId >= 0 && eventRes->motions[i].id == id) {
+                Actor *actor = Actor_FindById(actorId);
                 if (actor && CharaData_Find(actor->id)) {
-                    int k = eventRes->motions[i].slot;
+                    int slot = eventRes->motions[i].slot;
                     if (ev) {
-                        for (int j = 0; j < ((MotionPak *)actor->motionSet->paks[k])->count; j++) {
-                            if (Mid(actor) == ((Motion *)((MotionPak *)actor->motionSet->paks[k])->motions)[j].id) {
-                                EventRes_AddMotionStart(eventRes, actor->id, k, Mid(actor), actor->model.loop != 0);
+                        for (int j = 0; j < ((MotionPak *)actor->motionSet->paks[slot])->count; j++) {
+                            if (Mid(actor) == ((Motion *)((MotionPak *)actor->motionSet->paks[slot])->motions)[j].id) {
+                                EventRes_AddMotionStart(eventRes, actor->id, slot, Mid(actor), actor->model.loop != 0);
                                 Model_RemoveMotion(&actor->model, actor->model.motion);
                             }
                         }
                     }
-                    MotionPak_Release((MotionPak *)actor->motionSet->paks[k]);
-                    actor->motionSet->paks[k] = 0;
+                    MotionPak_Release((MotionPak *)actor->motionSet->paks[slot]);
+                    actor->motionSet->paks[slot] = 0;
                 }
                 eventRes->motions[i].actorId = -1;
                 eventRes->motions[i].slot = -1;

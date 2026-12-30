@@ -645,8 +645,8 @@ void TitleState_Dtor(void *tArg, int f)
 
 int TitleState_Open(void)
 {
-    int r0 = TitleScene_Create();
-    if (r0 == 0) {
+    int titleScene = TitleScene_Create();
+    if (titleScene == 0) {
         return 0;
     }
     TitleScene_Open();

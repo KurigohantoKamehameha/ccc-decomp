@@ -153,9 +153,9 @@ void Minimap_Draw(Minimap *map, Marks *marks, float X, float Y, Vec3 *center, in
         return;
     DungeonMapGrid *grid = ((DungeonMapGrid *)map->grid);
     Cell *cells = ((Cell *)map->cells);
-    float ox = grid->originX, oz = grid->originZ;
+    float originX = grid->originX, oz = grid->originZ;
     int w = grid->width, h = grid->height;
-    int cx = (int)((center->x - ox) / scale);
+    int cx = (int)((center->x - originX) / scale);
     int cz = (int)((center->z - oz) / scale);
     int area = Area_GetSaveIndex(field);
     if (area == -1)
@@ -195,7 +195,7 @@ void Minimap_Draw(Minimap *map, Marks *marks, float X, float Y, Vec3 *center, in
     float cell = ftile * 0.25f;
     int ix, iz;
     if (mode == 0) {
-        ix = (int)((center->x - ox) * cell) % tile;
+        ix = (int)((center->x - originX) * cell) % tile;
         iz = (int)((center->z - oz) * cell) % tile;
     } else {
         cx = 0;
@@ -306,7 +306,7 @@ void Minimap_Draw(Minimap *map, Marks *marks, float X, float Y, Vec3 *center, in
             int kind = actor->kind;
             if (dist > 23.0f && !show && none != actor->id)
                 continue;
-            float dx = (p.x - ox) * cell;
+            float dx = (p.x - originX) * cell;
             float dy = (p.z - oz) * cell;
             if (dist > 23.0f && none != actor->id)
                 col = colB;
@@ -326,7 +326,7 @@ void Minimap_Draw(Minimap *map, Marks *marks, float X, float Y, Vec3 *center, in
             if (!FieldObj_IsEnabledId(marks->e[i].objId))
                 continue;
             MinimapMark *mark = &marks->e[i];
-            float dx = (mark->x - ox) * cell;
+            float dx = (mark->x - originX) * cell;
             float dy = (mark->z - oz) * cell;
             int col = colA;
             switch (mark->kind) {
@@ -362,13 +362,13 @@ void Minimap_Draw(Minimap *map, Marks *marks, float X, float Y, Vec3 *center, in
             case 3:
                 break;
             case 4: {
-                int gx = (int)((mark->x - ox) / scale), gz = (int)((mark->z - oz) / scale);
+                int gx = (int)((mark->x - originX) / scale), gz = (int)((mark->z - oz) / scale);
                 if (show || SaveBit_Get(area, gx, gz))
                     MARK(g_MinimapKind4Images, SX(dx), SY(dy), 0.0f);
                 break;
             }
             case 5: {
-                int gx = (int)((mark->x - ox) / scale), gz = (int)((mark->z - oz) / scale);
+                int gx = (int)((mark->x - originX) / scale), gz = (int)((mark->z - oz) / scale);
                 if (!Flag_GetDoor(mark->id) && (show || SaveBit_Get(area, gx, gz)))
                     MARK(g_MinimapDoorImages, SX(dx), SY(dy), marks->e[i].angle);
                 break;
@@ -377,7 +377,7 @@ void Minimap_Draw(Minimap *map, Marks *marks, float X, float Y, Vec3 *center, in
                 MARK(g_MinimapKind6Images, SX(dx), SY(dy), 0.0f);
                 break;
             case 7: {
-                int gx = (int)((mark->x - ox) / scale), gz = (int)((mark->z - oz) / scale);
+                int gx = (int)((mark->x - originX) / scale), gz = (int)((mark->z - oz) / scale);
                 if (show || SaveBit_Get(area, gx, gz))
                     MARK(g_MinimapKind7Images, SX(dx), SY(dy), 0.0f);
                 break;
@@ -387,7 +387,7 @@ void Minimap_Draw(Minimap *map, Marks *marks, float X, float Y, Vec3 *center, in
                     MARK(g_MinimapKind8Images, SX(dx), SY(dy), 0.0f);
                 break;
             case 9: {
-                int gx = (int)((mark->x - ox) / scale), gz = (int)((mark->z - oz) / scale);
+                int gx = (int)((mark->x - originX) / scale), gz = (int)((mark->z - oz) / scale);
                 if (SaveBit_Get(area, gx, gz) && !Flag_GetDoor(marks->e[i].id)) {
                     dx = SX(dx);
                     dy = SY(dy);
@@ -416,18 +416,18 @@ void Minimap_Draw(Minimap *map, Marks *marks, float X, float Y, Vec3 *center, in
             }
         }
     }
-    Actor *pl = Actor_FindByKind(ACTOR_KIND_PLAYER);
-    if (pl) {
+    Actor *byKind = Actor_FindByKind(ACTOR_KIND_PLAYER);
+    if (byKind) {
         GfxCmd_PushCallback((int)Gfx_SetLinearFilter, 0, pri);
         if (mode == 0) {
-            float ang = 3.1415927f - Actor_GetYaw(pl);
+            float ang = 3.1415927f - Actor_GetYaw(byKind);
             PUSH(colA, 0, 0, g_MinimapPlayerImages[mode], 0, pri, X, Y, 1.0f, 1.0f, ang);
         } else {
-            float dx = (center->x - ox) * cell;
+            float dx = (center->x - originX) * cell;
             float dy = (center->z - oz) * cell;
             dx = SX(dx);
             dy = SY(dy);
-            float ang = 3.1415927f - Actor_GetYaw(pl);
+            float ang = 3.1415927f - Actor_GetYaw(byKind);
             PUSH(colA, 0, 0, g_MinimapEdgePlayerImages[mode], 0, pri, dx, dy, 1.0f, 1.0f, ang);
         }
         GfxCmd_PushCallback((int)Gfx_SetNearestFilter, 0, pri);

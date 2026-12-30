@@ -80,7 +80,7 @@ void Battle_RollHiddenCmds(Battle *battle, int side)
 
 void Battle_PickShownCmds(Battle *battle, int side, int *out, int n)
 {
-    BattlePattern c = battle->side[side].pattern;
+    BattlePattern pattern = battle->side[side].pattern;
     bool used[6];
     used[0] = 0;
     used[1] = 0;
@@ -103,13 +103,13 @@ void Battle_PickShownCmds(Battle *battle, int side, int *out, int n)
     while (n > 0) {
         int best = 0;
         for (int i = 0; i < 6; i++)
-            if (!used[i] && best < c.rates[i])
-                best = c.rates[i];
+            if (!used[i] && best < pattern.rates[i])
+                best = pattern.rates[i];
         int k = 0;
         int cand[6];
         for (int i = 0; i < 6; i++) {
-            if (!used[i] && best == c.rates[i]) {
-                if (c.rates[i] >= g.Next() % 100) {
+            if (!used[i] && best == pattern.rates[i]) {
+                if (pattern.rates[i] >= g.Next() % 100) {
                     cand[k++] = i;
                     hit[i] = 1;
                 }
@@ -164,7 +164,7 @@ int Battle_GetInfoRank(Battle *battle, int i, int maximum, int skipBonus)
             n = id + 1;
         n = Clamp(n, 0, 9);
     } else if (unit) {
-        int a = unit->charaId, c = unit->kind;
+        int charaId = unit->charaId, c = unit->kind;
         int o = -1;
         if (i == 0) {
             BattleUnit *unit = battle->units[2];
@@ -175,7 +175,7 @@ int Battle_GetInfoRank(Battle *battle, int i, int maximum, int skipBonus)
             if (unit)
                 o = unit->kind;
         }
-        n = Chara_GetInfoRank(a, c, o, maximum, skipBonus);
+        n = Chara_GetInfoRank(charaId, c, o, maximum, skipBonus);
     } else
         n = 6;
     return n;
@@ -199,7 +199,7 @@ int Battle_TryChangeCmd(Battle *owner, int action, int *values, int index)
 
 void Battle_ResetCmds(Battle *battle)
 {
-    BattleUnitArray &l = battle->unitArray;
+    BattleUnitArray &unitArray = battle->unitArray;
     battle->actionIdx = 0;
     for (int i = 0; i < 2; i++) {
         for (int j = 0; j < 6; j++) {
@@ -214,9 +214,9 @@ void Battle_ResetCmds(Battle *battle)
         battle->side[i].extraAttackCount = 0;
         battle->side[i].chainCount = 0;
         int n = 0;
-        int has = l.At(i) != 0;
+        int has = unitArray.At(i) != 0;
         if (has) {
-            BattleUnit *unit = l.At(i);
+            BattleUnit *unit = unitArray.At(i);
             n = Chara_GetHp(unit->actor);
         }
         battle->side[i].startHp = n;
@@ -231,15 +231,15 @@ void Battle_ResetCmds(Battle *battle)
         battle->side[i].supportAction = -1;
     }
     for (int i = 0; i < 4; i++) {
-        BattleUnit *unit = l.At(i);
+        BattleUnit *unit = unitArray.At(i);
         if (unit) {
             unit->AddTurnDamage();
             memset(&unit->hasTickResult, 0, 0x10);
             if (i < 2 && unit->HasAilment(8)) {
-                int p = unit->ailmentValue;
+                int ailmentValue = unit->ailmentValue;
                 Rng g;
                 for (int j = 0; j < 6; j++)
-                    battle->side[i].paralyzed[j] = g.Next() % 100 <= p;
+                    battle->side[i].paralyzed[j] = g.Next() % 100 <= ailmentValue;
             } else if (i == 0 && unit->HasAilment(0x40))
                 Battle_RollExtraSkills(battle, unit->ailmentValue);
         }
@@ -413,11 +413,11 @@ int Battle_UpdateCmdSelect(Battle *battle)
             battle->cmdSelectStep = 0;
         return res;
     }
-    int *c = &battle->actionIdx;
+    int *actionIdx = &battle->actionIdx;
     bool ok = false;
     bool top = false;
     int v = 0;
-    if (*c >= 6) {
+    if (*actionIdx >= 6) {
         if (P54((*(Pd *)&g_Pad)) && !On(battle->hud)) {
             BattleHud_OpenCmdPanel(battle->hud, 3, 1, 0, 1);
             for (int i = 0; i < 6; i++)
@@ -428,45 +428,45 @@ int Battle_UpdateCmdSelect(Battle *battle)
     } else {
         int d = 0;
         if (!On(battle->hud))
-            d = Battle_TryChangeCmd(battle, v, ((int *)&battle->side), *c);
+            d = Battle_TryChangeCmd(battle, v, ((int *)&battle->side), *actionIdx);
         if (d)
-            *c += d;
+            *actionIdx += d;
         else
             ok = 1;
-        if (*c >= 6) {
+        if (*actionIdx >= 6) {
             top = 1;
             BattleHud_OpenCmdPanel(battle->hud, 2, 1, 0, 1);
         }
     }
     if (ok && Pad_IsFastRepeat((PadRepeat *)((Pd *)&g_Pad), 0xA) && !On(battle->hud)) {
-        if (*c < 6) {
-            if (*c == 0 && ((Iv *)&((Iv *)battle)->v[*c])->v[0x41] == 0) {
-                if (battle->side[0].supportAction == *c && ((Iv *)battle)->v[0x7F] != -1)
+        if (*actionIdx < 6) {
+            if (*actionIdx == 0 && ((Iv *)&((Iv *)battle)->v[*actionIdx])->v[0x41] == 0) {
+                if (battle->side[0].supportAction == *actionIdx && ((Iv *)battle)->v[0x7F] != -1)
                     Se(5);
             } else
                 Se(5);
-            if (BattleCmd_IsHougu(battle->side[0].cmd[*c])) {
+            if (BattleCmd_IsHougu(battle->side[0].cmd[*actionIdx])) {
                 if (battle->side[0].houguCount > 0)
                     battle->side[0].houguCount--;
             }
-            v = Battle_GetCmdMpCost(battle, v, *c);
+            v = Battle_GetCmdMpCost(battle, v, *actionIdx);
             Battle *current = Battle_Get();
             if (current)
                 Ad(current->side[0].mpUsed, -v);
-            battle->side[0].cmd[*c] = 0;
-            if (battle->side[0].supportAction == *c)
+            battle->side[0].cmd[*actionIdx] = 0;
+            if (battle->side[0].supportAction == *actionIdx)
                 ((Iv *)battle)->v[0x7F] = -1;
-            Clr(battle->hud, *c);
+            Clr(battle->hud, *actionIdx);
         }
-        *c = *c - 1;
-        *c = Low(*c);
-        if (*c == 5) {
+        *actionIdx = *actionIdx - 1;
+        *actionIdx = Low(*actionIdx);
+        if (*actionIdx == 5) {
             BattleHud_OpenCmdPanel(battle->hud, 2, 1, 1, 1);
             Se(5);
         }
     }
-    if (*c >= 6 && top) {
-        *c = 6;
+    if (*actionIdx >= 6 && top) {
+        *actionIdx = 6;
         battle->side[0].pickedCmd = 0;
     }
     return res;
@@ -713,10 +713,10 @@ inline int Judge(int *c)
 
 int Battle_JudgeCmds(Battle *battle, int *c)
 {
-    BattleUnit **us = battle->units;
-    if (Any(us[0]))
+    BattleUnit **units = battle->units;
+    if (Any(units[0]))
         return 0;
-    if (Any(us[1]))
+    if (Any(units[1]))
         return 1;
     if (BattleCmd_IsSkill(c[0]) && BattleCmd_IsSkill(c[1]))
         return -1;

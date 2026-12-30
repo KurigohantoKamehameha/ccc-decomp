@@ -169,9 +169,9 @@ int Day_GetRound(void)
 
 int Day_GetNearestRound(void)
 {
-    int v = Day_GetRound();
-    if (v != -1)
-        return v;
+    int round = Day_GetRound();
+    if (round != -1)
+        return round;
     switch (g_Save.chapter) {
     case 0x18:
         return 2;

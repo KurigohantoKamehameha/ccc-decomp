@@ -560,10 +560,10 @@ void MyRoom_DrawPage0(MyRoom *myRoom)
 {
     int i;
     int *p124 = &myRoom->param.cursor;
-    struct MyRoomItem *it = myRoom->topItems;
-    for (i = 0; i < myRoom->topCount; i++, it++) {
-        const char *txt = (const char *)Chunk_Find((int *)(myRoom->file), it->textId);
-        const char *name = it->name;
+    struct MyRoomItem *topItems = myRoom->topItems;
+    for (i = 0; i < myRoom->topCount; i++, topItems++) {
+        const char *txt = (const char *)Chunk_Find((int *)(myRoom->file), topItems->textId);
+        const char *name = topItems->name;
         if (txt && name) {
             Vec2Zero pos;
             LayoutColor col;
@@ -574,7 +574,7 @@ void MyRoom_DrawPage0(MyRoom *myRoom)
                 col.r = 0xD;
                 col.g = 0x30;
                 col.b = 0x48;
-                const char *txt2 = (const char *)Chunk_Find((int *)(myRoom->file), it->helpTextId);
+                const char *txt2 = (const char *)Chunk_Find((int *)(myRoom->file), topItems->helpTextId);
                 if (txt2) {
                     Vec2Zero pos2;
                     LayoutColor col2;
@@ -584,7 +584,7 @@ void MyRoom_DrawPage0(MyRoom *myRoom)
                     Layout_DrawText(
                         &myRoom->background, (const Vec2 *)&pos2, &g_LayoutTextScale, txt2, col2.word, 0x10, 3);
                 }
-                MyRoom_HighlightPart(myRoom, it->part, i == 0);
+                MyRoom_HighlightPart(myRoom, topItems->part, i == 0);
             }
             Layout_DrawText(&myRoom->background, (const Vec2 *)&pos, (const Vec2 *)((Vec2Zero *)&g_LayoutTextScale),
                 txt, col.word, 0x10, 3);
@@ -596,17 +596,17 @@ void MyRoom_DrawPage2(MyRoom *myRoom)
 {
     int i;
     int *p124 = &myRoom->param.cursor;
-    struct MyRoomItem *it = myRoom->playerCostumes;
-    for (i = 0; i < myRoom->playerCostumeCount; i++, it++) {
-        const char *txt = (const char *)Chunk_Find((int *)(myRoom->file), it->textId);
-        const char *name = it->name;
+    struct MyRoomItem *playerCostumes = myRoom->playerCostumes;
+    for (i = 0; i < myRoom->playerCostumeCount; i++, playerCostumes++) {
+        const char *txt = (const char *)Chunk_Find((int *)(myRoom->file), playerCostumes->textId);
+        const char *name = playerCostumes->name;
         if (txt && name) {
             Vec2Zero pos;
             LayoutColor col;
             Layout_GetPartPos(&myRoom->background, Layout_FindPart(&myRoom->background, name), (Vec2 *)&pos);
             pos.y += g_LayoutTextScale.y * 0.5f;
             col = Layout_GetPartColorNamed(&myRoom->background, name);
-            if (MyRoom_IsPlayerCostume(myRoom, it->costumeId)) {
+            if (MyRoom_IsPlayerCostume(myRoom, playerCostumes->costumeId)) {
                 col.r = 0x96;
                 col.g = 0x96;
                 col.b = 0x96;
@@ -618,7 +618,7 @@ void MyRoom_DrawPage2(MyRoom *myRoom)
             Layout_DrawText(&myRoom->background, (const Vec2 *)&pos, (const Vec2 *)((Vec2Zero *)&g_LayoutTextScale),
                 txt, col.word, 0x10, 3);
             if (*p124 == i) {
-                const char *txt2 = (const char *)Chunk_Find((int *)(myRoom->file), it->helpTextId);
+                const char *txt2 = (const char *)Chunk_Find((int *)(myRoom->file), playerCostumes->helpTextId);
                 if (txt2) {
                     Vec2Zero pos2;
                     LayoutColor col2;
@@ -628,7 +628,7 @@ void MyRoom_DrawPage2(MyRoom *myRoom)
                     Layout_DrawText(
                         &myRoom->background, (const Vec2 *)&pos2, &g_LayoutTextScale, txt2, col2.word, 0x10, 3);
                 }
-                MyRoom_HighlightPart(myRoom, it->part, false);
+                MyRoom_HighlightPart(myRoom, playerCostumes->part, false);
             }
         }
     }
@@ -715,17 +715,17 @@ void MyRoom_DrawPage4(MyRoom *myRoom)
 {
     int i;
     int *p124 = &myRoom->param.cursor;
-    struct MyRoomItem *it = myRoom->items3;
-    for (i = 0; i < myRoom->items3Count; i++, it++) {
-        const char *txt = (const char *)Chunk_Find((int *)(myRoom->file), it->textId);
-        const char *name = it->name;
+    struct MyRoomItem *items3 = myRoom->items3;
+    for (i = 0; i < myRoom->items3Count; i++, items3++) {
+        const char *txt = (const char *)Chunk_Find((int *)(myRoom->file), items3->textId);
+        const char *name = items3->name;
         if (txt && name) {
             Vec2Zero pos;
             LayoutColor col;
             Layout_GetPartPos(&myRoom->background, Layout_FindPart(&myRoom->background, name), (Vec2 *)&pos);
             pos.y += g_LayoutTextScale.y * 0.5f;
             col = Layout_GetPartColorNamed(&myRoom->background, name);
-            if (MyRoom_IsServantCostume(myRoom, it->costumeId)) {
+            if (MyRoom_IsServantCostume(myRoom, items3->costumeId)) {
                 col.r = 0x96;
                 col.g = 0x96;
                 col.b = 0x96;
@@ -733,7 +733,7 @@ void MyRoom_DrawPage4(MyRoom *myRoom)
                 col.r = 0xD;
                 col.g = 0x30;
                 col.b = 0x48;
-                const char *txt2 = (const char *)Chunk_Find((int *)(myRoom->file), it->helpTextId);
+                const char *txt2 = (const char *)Chunk_Find((int *)(myRoom->file), items3->helpTextId);
                 if (txt2) {
                     Vec2Zero pos2;
                     LayoutColor col2;
@@ -743,7 +743,7 @@ void MyRoom_DrawPage4(MyRoom *myRoom)
                     Layout_DrawText(
                         &myRoom->background, (const Vec2 *)&pos2, &g_LayoutTextScale, txt2, col2.word, 0x10, 3);
                 }
-                MyRoom_HighlightPart(myRoom, it->part, false);
+                MyRoom_HighlightPart(myRoom, items3->part, false);
             }
             Layout_DrawText(&myRoom->background, (const Vec2 *)&pos, (const Vec2 *)((Vec2Zero *)&g_LayoutTextScale),
                 txt, col.word, 0x10, 3);
@@ -795,17 +795,17 @@ void MyRoom_DrawPage7(MyRoom *myRoom)
 {
     int i;
     int *p124 = &myRoom->param.cursor;
-    struct MyRoomItem *it = myRoom->maleItems;
-    for (i = 0; i < myRoom->maleItemCount; i++, it++) {
-        const char *txt = (const char *)Chunk_Find((int *)(myRoom->file), it->textId);
-        const char *name = it->name;
+    struct MyRoomItem *maleItems = myRoom->maleItems;
+    for (i = 0; i < myRoom->maleItemCount; i++, maleItems++) {
+        const char *txt = (const char *)Chunk_Find((int *)(myRoom->file), maleItems->textId);
+        const char *name = maleItems->name;
         if (txt && name) {
             Vec2Zero pos;
             LayoutColor col;
             Layout_GetPartPos(&myRoom->background, Layout_FindPart(&myRoom->background, name), (Vec2 *)&pos);
             pos.y += g_LayoutTextScale.y * 0.5f;
             col = Layout_GetPartColorNamed(&myRoom->background, name);
-            if (MyRoom_IsPlayerItem(myRoom, it->costumeId)) {
+            if (MyRoom_IsPlayerItem(myRoom, maleItems->costumeId)) {
                 col.r = 0x96;
                 col.g = 0x96;
                 col.b = 0x96;
@@ -813,7 +813,7 @@ void MyRoom_DrawPage7(MyRoom *myRoom)
                 col.r = 0xD;
                 col.g = 0x30;
                 col.b = 0x48;
-                MyRoom_HighlightPart(myRoom, it->part, false);
+                MyRoom_HighlightPart(myRoom, maleItems->part, false);
             }
             if (!MyRoom_HasOtherCostume(myRoom) && i == myRoom->maleItemCount - 1) {
                 col.r = 0x96;
@@ -821,7 +821,7 @@ void MyRoom_DrawPage7(MyRoom *myRoom)
                 col.b = 0x96;
             }
             if (*p124 == i) {
-                const char *txt2 = (const char *)Chunk_Find((int *)(myRoom->file), it->helpTextId);
+                const char *txt2 = (const char *)Chunk_Find((int *)(myRoom->file), maleItems->helpTextId);
                 if (txt2) {
                     Vec2Zero pos2;
                     LayoutColor col2;
@@ -842,17 +842,17 @@ void MyRoom_DrawPage9(MyRoom *myRoom)
 {
     int i;
     int *p124 = &myRoom->param.cursor;
-    struct MyRoomItem *it = myRoom->femaleItems;
-    for (i = 0; i < myRoom->femaleItemCount; i++, it++) {
-        const char *txt = (const char *)Chunk_Find((int *)(myRoom->file), it->textId);
-        const char *name = it->name;
+    struct MyRoomItem *femaleItems = myRoom->femaleItems;
+    for (i = 0; i < myRoom->femaleItemCount; i++, femaleItems++) {
+        const char *txt = (const char *)Chunk_Find((int *)(myRoom->file), femaleItems->textId);
+        const char *name = femaleItems->name;
         if (txt && name) {
             Vec2Zero pos;
             LayoutColor col;
             Layout_GetPartPos(&myRoom->background, Layout_FindPart(&myRoom->background, name), (Vec2 *)&pos);
             pos.y += g_LayoutTextScale.y * 0.5f;
             col = Layout_GetPartColorNamed(&myRoom->background, name);
-            if (MyRoom_IsPlayerItem(myRoom, it->costumeId)) {
+            if (MyRoom_IsPlayerItem(myRoom, femaleItems->costumeId)) {
                 col.r = 0x96;
                 col.g = 0x96;
                 col.b = 0x96;
@@ -860,7 +860,7 @@ void MyRoom_DrawPage9(MyRoom *myRoom)
                 col.r = 0xD;
                 col.g = 0x30;
                 col.b = 0x48;
-                MyRoom_HighlightPart(myRoom, it->part, false);
+                MyRoom_HighlightPart(myRoom, femaleItems->part, false);
             }
             if (!MyRoom_HasOtherCostume(myRoom) && i == myRoom->femaleItemCount - 1) {
                 col.r = 0x96;
@@ -868,7 +868,7 @@ void MyRoom_DrawPage9(MyRoom *myRoom)
                 col.b = 0x96;
             }
             if (*p124 == i) {
-                const char *txt2 = (const char *)Chunk_Find((int *)(myRoom->file), it->helpTextId);
+                const char *txt2 = (const char *)Chunk_Find((int *)(myRoom->file), femaleItems->helpTextId);
                 if (txt2) {
                     Vec2Zero pos2;
                     LayoutColor col2;
@@ -1003,8 +1003,8 @@ int MyRoom_HasAccessory(MyRoom *myRoom)
     if (r0 == 0) {
         return 0;
     }
-    int r1 = Actor_HasAccessory((Actor *)r0);
-    return r1;
+    int hasAccessory = Actor_HasAccessory((Actor *)r0);
+    return hasAccessory;
 }
 
 int MyRoom_HasOtherCostume(MyRoom *myRoom)
@@ -1013,8 +1013,8 @@ int MyRoom_HasOtherCostume(MyRoom *myRoom)
     if (r0 == 0) {
         return 0;
     }
-    int r1 = Actor_HasOtherCostume((Actor *)r0);
-    return r1;
+    int hasOtherCostume = Actor_HasOtherCostume((Actor *)r0);
+    return hasOtherCostume;
 }
 
 void MyRoom_SetViewerActive(MyRoom *myRoom, unsigned char on)
@@ -2155,11 +2155,11 @@ void MyRoom_BuildTopItems(MyRoom *myRoom)
     myRoom->topCount = n;
 }
 
-static inline void AddOutfitEntry(MyRoom *myRoom, int &id1, int &id2, float &y, int &n)
+static inline void AddOutfitEntry(MyRoom *myRoom, int &textId, int &helpTextId, float &y, int &n)
 {
     if (MyRoom_CountOwnedCostumes(g_Save.playerId) > 0) {
-        myRoom->playerCostumes[n].textId = id1;
-        myRoom->playerCostumes[n].helpTextId = id2;
+        myRoom->playerCostumes[n].textId = textId;
+        myRoom->playerCostumes[n].helpTextId = helpTextId;
         myRoom->playerCostumes[n].name = g_MyRoomFontParts[4];
         myRoom->playerCostumes[n].part = g_MyRoomRows[4].part;
         myRoom->playerCostumes[n].part2 = g_MyRoomRows[4].part2;
@@ -2170,16 +2170,16 @@ static inline void AddOutfitEntry(MyRoom *myRoom, int &id1, int &id2, float &y, 
     } else {
         y -= 21.0f;
     }
-    id1++;
-    id2++;
+    textId++;
+    helpTextId++;
 }
 
 static inline void AddFirstPlayerCostume(
-    MyRoom *myRoom, const int &kind, const int &id1, const int &id2, float &y, int &n)
+    MyRoom *myRoom, const int &kind, const int &textId, const int &helpTextId, float &y, int &n)
 {
     if (Item_IsOwned(kind, 0)) {
-        myRoom->playerCostumes[n].textId = id1;
-        myRoom->playerCostumes[n].helpTextId = id2;
+        myRoom->playerCostumes[n].textId = textId;
+        myRoom->playerCostumes[n].helpTextId = helpTextId;
         myRoom->playerCostumes[n].name = g_MyRoomFontParts[0];
         myRoom->playerCostumes[n].part = g_MyRoomRows[0].part;
         myRoom->playerCostumes[n].part2 = g_MyRoomRows[0].part2;
@@ -2284,11 +2284,11 @@ void MyRoom_BuildPlayerCostumes(MyRoom *myRoom)
     myRoom->playerCostumeCount = n;
 }
 
-static inline void AddFirstServantCostume(MyRoom *myRoom, int kind, int id1, int id2, float &y, int &n)
+static inline void AddFirstServantCostume(MyRoom *myRoom, int kind, int textId, int helpTextId, float &y, int &n)
 {
     if (Item_IsOwned(kind, 0)) {
-        myRoom->servantCostumes[n].textId = id1;
-        myRoom->servantCostumes[n].helpTextId = id2;
+        myRoom->servantCostumes[n].textId = textId;
+        myRoom->servantCostumes[n].helpTextId = helpTextId;
         myRoom->servantCostumes[n].name = g_MyRoomFontParts[0];
         myRoom->servantCostumes[n].part = g_MyRoomRows[0].part;
         myRoom->servantCostumes[n].part2 = g_MyRoomRows[0].part2;
@@ -2301,11 +2301,11 @@ static inline void AddFirstServantCostume(MyRoom *myRoom, int kind, int id1, int
     }
 }
 
-static inline void AddSecondServantCostume(MyRoom *myRoom, int kind, int id1, int id2, float &y, int &n)
+static inline void AddSecondServantCostume(MyRoom *myRoom, int kind, int textId, int helpTextId, float &y, int &n)
 {
     if (Item_IsOwned(kind, 1) && g_Save.servantId != CHARA_GILGAMESH) {
-        myRoom->servantCostumes[n].textId = id1;
-        myRoom->servantCostumes[n].helpTextId = id2;
+        myRoom->servantCostumes[n].textId = textId;
+        myRoom->servantCostumes[n].helpTextId = helpTextId;
         myRoom->servantCostumes[n].name = g_MyRoomFontParts[1];
         myRoom->servantCostumes[n].part = g_MyRoomRows[1].part;
         myRoom->servantCostumes[n].part2 = g_MyRoomRows[1].part2;

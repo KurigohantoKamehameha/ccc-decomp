@@ -302,10 +302,10 @@ static inline void LoadCostumeTextures(int id, Actor *data, Actor *actor)
 
 static inline void SetFloorScripts(Actor *actor)
 {
-    int st = Area_GetFloor(g_GameState.area);
+    int floor = Area_GetFloor(g_GameState.area);
     {
         int *h = (int *)actor->script.base;
-        if (!st) {
+        if (!floor) {
             actor->floorScript = (int)h + h[11];
             h = (int *)actor->script.base;
         } else {
@@ -474,7 +474,7 @@ Actor *Chara_LoadModel(int side, int kind, int id, int slot, int charaId, bool p
     int num, int variant, bool quiet, bool force, bool alt, bool async)
 {
     int mode = 0, flags = 0;
-    GameState *gs = &g_GameState;
+    GameState *gameState = &g_GameState;
     char path[0x40];
     char *pp = path;
     Eq *tab[4];
@@ -1383,19 +1383,19 @@ int Chara_GetBaseId(Actor *actor)
     return r;
 }
 
-void Chara_SetLevel(Actor *actor, int v)
+void Chara_SetLevel(Actor *actor, int level)
 {
     if (!actor->data)
         return;
     switch (Chara_GetKind(actor)) {
     case 0:
-        ((MasterParam *)actor->data)->level = v;
+        ((MasterParam *)actor->data)->level = level;
         break;
     case 1:
-        ((ServantParam *)actor->data)->level = v;
+        ((ServantParam *)actor->data)->level = level;
         break;
     case 2:
-        ((EnemyParam *)actor->data)->level = v;
+        ((EnemyParam *)actor->data)->level = level;
         break;
     }
 }
@@ -1633,11 +1633,11 @@ int Chara_GetLuck(Actor *actor)
 {
     int r = -1;
     if (actor->data) {
-        int k = Chara_GetKind(actor);
-        if (k < 2) {
-            if (k > 0)
+        int kind = Chara_GetKind(actor);
+        if (kind < 2) {
+            if (kind > 0)
                 r = ((ServantParam *)actor->data)->luck;
-        } else if (k < 3) {
+        } else if (kind < 3) {
             r = ((EnemyParam *)actor->data)->luck;
         }
     }

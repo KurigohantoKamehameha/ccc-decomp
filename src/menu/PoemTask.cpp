@@ -75,17 +75,17 @@ inline void DestroyLightSource(PoemLightSource *lightSource)
         lightSource->vtable = D_08A2D498;
 }
 
-void PoemTask_Dtor(PoemTask *s, unsigned int flags)
+void PoemTask_Dtor(PoemTask *poemTask, unsigned int flags)
 {
-    if (s) {
-        s->vtable = PoemTask_vtable;
-        s->lightSource.vtable = PoemTask_ifaceVtable;
-        PoemTaskState_Dtor(s->state, 2);
-        Layout_Delete((Layout *)(int)(&s->layout), 2);
-        DestroyLightSource(&s->lightSource);
-        Task_Dtor((Task *)s, 0);
+    if (poemTask) {
+        poemTask->vtable = PoemTask_vtable;
+        poemTask->lightSource.vtable = PoemTask_ifaceVtable;
+        PoemTaskState_Dtor(poemTask->state, 2);
+        Layout_Delete((Layout *)(int)(&poemTask->layout), 2);
+        DestroyLightSource(&poemTask->lightSource);
+        Task_Dtor((Task *)poemTask, 0);
         if (flags & 1)
-            Mem_Free(s);
+            Mem_Free(poemTask);
     }
 }
 

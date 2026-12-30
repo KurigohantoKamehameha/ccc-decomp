@@ -114,8 +114,8 @@ int BattleEffectLoader_IsUnitPacksLoaded(BattleEffectLoader *loader)
 
 void BattleEffectLoader_RequestCommon(BattleEffectLoader *loader)
 {
-    int r0 = (int)BattleEffectPaths_GetCommon(&loader->paths);
-    Pak_Request((const char *)r0, 0, -1, 0, 0);
+    int common = (int)BattleEffectPaths_GetCommon(&loader->paths);
+    Pak_Request((const char *)common, 0, -1, 0, 0);
 }
 
 unsigned char BattleEffectLoader_IsCommonLoaded(BattleEffectLoader *loader)
@@ -141,8 +141,8 @@ int BattleEffectLoader_IsVsLoaded(int a)
 
 void BattleEffectLoader_ReleaseVs(BattleEffectLoader *loader)
 {
-    int r0 = (int)BattleEffectPaths_GetVsPak(&loader->paths);
-    Pak_Release(r0);
+    int vsPak = (int)BattleEffectPaths_GetVsPak(&loader->paths);
+    Pak_Release(vsPak);
 }
 
 void BattleEffectLoader_RequestField(BattleEffectLoader *loader, int map, int unused)

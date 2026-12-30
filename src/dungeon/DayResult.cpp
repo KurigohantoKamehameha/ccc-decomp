@@ -173,11 +173,11 @@ typedef struct T {
 void DayResult_SetNumberDigits(DayResult *dayResult)
 {
     char buf[16];
-    int n = Day_GetRound();
+    int round = Day_GetRound();
     int i;
     i = 0;
-    if (n >= i) {
-        i = n;
+    if (round >= i) {
+        i = round;
         if (7 < i)
             i = 7;
     }
@@ -226,9 +226,9 @@ unsigned int DayResult_GetStatColor(DayResult *dayResult, int p1)
     return r;
 }
 
-void DayResult_SetState(DayResult *dayResult, int p1)
+void DayResult_SetState(DayResult *dayResult, int nextState)
 {
-    dayResult->nextState = p1;
+    dayResult->nextState = nextState;
     dayResult->step = 0;
     dayResult->state = 0;
 }
@@ -415,97 +415,97 @@ void DayResult_Update(DayResult *dayResult)
     for (int i = 0; i < 2; i++) {
         int p = Mob_FindPart(dayResult->mob->layout, g_DayResultCompleteParts[i]);
         if (p != -1) {
-            LayoutColor c;
-            c = Mob_GetPartColor(dayResult->mob->layout, p);
+            LayoutColor color;
+            color = Mob_GetPartColor(dayResult->mob->layout, p);
             if (Item_HasRoundItem(i)) {
-                c.rgba[0] = 0xFF;
-                c.rgba[1] = 0xFF;
-                c.rgba[2] = 0x8C;
+                color.rgba[0] = 0xFF;
+                color.rgba[1] = 0xFF;
+                color.rgba[2] = 0x8C;
             } else {
-                c.rgba[0] = 0x96;
-                c.rgba[1] = 0x96;
-                c.rgba[2] = 0x96;
+                color.rgba[0] = 0x96;
+                color.rgba[1] = 0x96;
+                color.rgba[2] = 0x96;
             }
-            Mob_SetPartColor(dayResult->mob->layout, p, c);
+            Mob_SetPartColor(dayResult->mob->layout, p, color);
         }
     }
     {
         int col = DayResult_GetStatColor(dayResult, 0x34);
         int p = Mob_FindPart(dayResult->mob->layout, "day_percent_00");
         if (p != -1) {
-            LayoutColor c;
-            c = Mob_GetPartColor(dayResult->mob->layout, p);
-            c.rgba[0] = col & 0xFF;
-            c.rgba[1] = (col >> 8) & 0xFF;
-            c.rgba[2] = (col >> 16) & 0xFF;
-            Mob_SetPartColor(dayResult->mob->layout, p, c);
+            LayoutColor color;
+            color = Mob_GetPartColor(dayResult->mob->layout, p);
+            color.rgba[0] = col & 0xFF;
+            color.rgba[1] = (col >> 8) & 0xFF;
+            color.rgba[2] = (col >> 16) & 0xFF;
+            Mob_SetPartColor(dayResult->mob->layout, p, color);
         }
     }
     {
         int col = DayResult_GetStatColor(dayResult, 0x35);
         int p = Mob_FindPart(dayResult->mob->layout, "day_percent_01");
         if (p != -1) {
-            LayoutColor c;
-            c = Mob_GetPartColor(dayResult->mob->layout, p);
-            c.rgba[0] = col & 0xFF;
-            c.rgba[1] = (col >> 8) & 0xFF;
-            c.rgba[2] = (col >> 16) & 0xFF;
-            Mob_SetPartColor(dayResult->mob->layout, p, c);
+            LayoutColor color;
+            color = Mob_GetPartColor(dayResult->mob->layout, p);
+            color.rgba[0] = col & 0xFF;
+            color.rgba[1] = (col >> 8) & 0xFF;
+            color.rgba[2] = (col >> 16) & 0xFF;
+            Mob_SetPartColor(dayResult->mob->layout, p, color);
         }
     }
     {
         int col = DayResult_GetStatColor(dayResult, 0x32);
         int p = Mob_FindPart(dayResult->mob->layout, "day_percent_02");
         if (p != -1) {
-            LayoutColor c;
-            c = Mob_GetPartColor(dayResult->mob->layout, p);
-            c.rgba[0] = col & 0xFF;
-            c.rgba[1] = (col >> 8) & 0xFF;
-            c.rgba[2] = (col >> 16) & 0xFF;
-            Mob_SetPartColor(dayResult->mob->layout, p, c);
+            LayoutColor color;
+            color = Mob_GetPartColor(dayResult->mob->layout, p);
+            color.rgba[0] = col & 0xFF;
+            color.rgba[1] = (col >> 8) & 0xFF;
+            color.rgba[2] = (col >> 16) & 0xFF;
+            Mob_SetPartColor(dayResult->mob->layout, p, color);
         }
     }
     {
         int col = DayResult_GetStatColor(dayResult, 0x33);
         int p = Mob_FindPart(dayResult->mob->layout, "day_percent_03");
         if (p != -1) {
-            LayoutColor c;
-            c = Mob_GetPartColor(dayResult->mob->layout, p);
-            c.rgba[0] = col & 0xFF;
-            c.rgba[1] = (col >> 8) & 0xFF;
-            c.rgba[2] = (col >> 16) & 0xFF;
-            Mob_SetPartColor(dayResult->mob->layout, p, c);
+            LayoutColor color;
+            color = Mob_GetPartColor(dayResult->mob->layout, p);
+            color.rgba[0] = col & 0xFF;
+            color.rgba[1] = (col >> 8) & 0xFF;
+            color.rgba[2] = (col >> 16) & 0xFF;
+            Mob_SetPartColor(dayResult->mob->layout, p, color);
         }
     }
     if (DayResult_GetCharaFaces(dayResult, 0, 0)) {
         int p = Mob_FindPart(dayResult->mob->layout, (*g_DayResultFaceParts));
         if (p != -1) {
-            LayoutColor c;
-            c = Mob_GetPartColor(dayResult->mob->layout, p);
-            c.rgba[0] = 0xFF;
-            c.rgba[1] = 0xFF;
-            c.rgba[2] = 0x8C;
-            Mob_SetPartColor(dayResult->mob->layout, p, c);
+            LayoutColor color;
+            color = Mob_GetPartColor(dayResult->mob->layout, p);
+            color.rgba[0] = 0xFF;
+            color.rgba[1] = 0xFF;
+            color.rgba[2] = 0x8C;
+            Mob_SetPartColor(dayResult->mob->layout, p, color);
         }
     }
 }
 
-void DayResult_Draw(DayResult *o)
+void DayResult_Draw(DayResult *dayResult)
 {
     if (SgPack_IsLoaded()) {
-        Surface_SetResource(&o->surface, SgPack_GetImage());
+        Surface_SetResource(&dayResult->surface, SgPack_GetImage());
         Vec2W v;
-        LayoutMob_GetPartPosNamed(o->mob, g_DayResultCharaPart, (Vec4 *)&v);
+        LayoutMob_GetPartPosNamed(dayResult->mob, g_DayResultCharaPart, (Vec4 *)&v);
         v.x -= 136.0f;
-        (*(Vec2W *)&o->surface) = v;
-        LayoutColor c = LayoutMob_GetPartColorNamed(o->mob, (const char *)g_DayResultCharaPart);
-        int cur = o->surface.color;
-        o->surface.color = ((((int)c.word >> 24) & 0xFF) << 24) | (((cur >> 16) & 0xFF) << 16) |
-                           (((cur >> 8) & 0xFF) << 8) | (cur & 0xFF);
-        Surface_Draw(&o->surface);
+        (*(Vec2W *)&dayResult->surface) = v;
+        LayoutColor partColor = LayoutMob_GetPartColorNamed(dayResult->mob, (const char *)g_DayResultCharaPart);
+        int cur = dayResult->surface.color;
+        dayResult->surface.color = ((((int)partColor.word >> 24) & 0xFF) << 24) | (((cur >> 16) & 0xFF) << 16) |
+                                   (((cur >> 8) & 0xFF) << 8) | (cur & 0xFF);
+        Surface_Draw(&dayResult->surface);
     }
-    Mob_Draw(o->mob->layout, 0.0f, 0.0f, 0);
-    if (o->activeState > 0 && o->activeState < 2) {
-        DayResult_DrawStats(o);
+    Mob_Draw(dayResult->mob->layout, 0.0f, 0.0f, 0);
+    if (dayResult->activeState > 0 && dayResult->activeState < 2) {
+        DayResult_DrawStats(dayResult);
     }
 }

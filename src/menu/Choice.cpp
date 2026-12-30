@@ -63,10 +63,10 @@ void Choice_SetItem(int row, char *text, unsigned char disabled)
     }
 }
 
-void Choice_Prepare(int p0)
+void Choice_Prepare(int rowCount)
 {
     if (g_Choice != 0) {
-        g_Choice->rowCount = p0;
+        g_Choice->rowCount = rowCount;
         return;
     }
 }
@@ -149,10 +149,10 @@ void Choice_DrawAll(Choice *choice, int unused, int unused2, int unused3)
 
 struct Model;
 
-inline void tint(Choice *choice, LayoutColor c)
+inline void tint(Choice *choice, LayoutColor color)
 {
     for (int i = 0; i < choice->surface.partCount; i++) {
-        Layout_SetPartAlpha(&choice->surface, i, c);
+        Layout_SetPartAlpha(&choice->surface, i, color);
     }
 }
 
@@ -209,41 +209,41 @@ void Choice_Draw(Choice *choice, int i)
     }
 }
 
-void Choice_SetupParts(Choice *s0, int s1, int unused)
+void Choice_SetupParts(Choice *choice, int row, int unused)
 {
-    for (int zi = 0; zi < s0->rowCount; zi++) {
-        int idx = Mob_FindPart(s0->mob->layout, g_ChoiceBaseParts[zi]);
+    for (int zi = 0; zi < choice->rowCount; zi++) {
+        int idx = Mob_FindPart(choice->mob->layout, g_ChoiceBaseParts[zi]);
         if (idx >= 0) {
-            ((MobPart *)((MobLayout *)((Mob *)s0->mob)->layout)->parts)[idx].flags =
-                ((MobPart *)((MobLayout *)((Mob *)s0->mob)->layout)->parts)[idx].flags & ~RENDER_TASK_NO_IMAGE;
+            ((MobPart *)((MobLayout *)((Mob *)choice->mob)->layout)->parts)[idx].flags =
+                ((MobPart *)((MobLayout *)((Mob *)choice->mob)->layout)->parts)[idx].flags & ~RENDER_TASK_NO_IMAGE;
         }
     }
-    for (int zi = s0->rowCount; zi < 6; zi++) {
-        int idx = Mob_FindPart(s0->mob->layout, g_ChoiceBaseParts[zi]);
+    for (int zi = choice->rowCount; zi < 6; zi++) {
+        int idx = Mob_FindPart(choice->mob->layout, g_ChoiceBaseParts[zi]);
         if (idx >= 0) {
-            ((MobPart *)((MobLayout *)((Mob *)s0->mob)->layout)->parts)[idx].flags |= RENDER_TASK_NO_IMAGE;
+            ((MobPart *)((MobLayout *)((Mob *)choice->mob)->layout)->parts)[idx].flags |= RENDER_TASK_NO_IMAGE;
         }
     }
-    int root = Mob_FindPart(s0->mob->layout, "bg_00");
-    for (int zi = 0; zi < ((MobLayout *)((Mob *)s0->mob)->layout)->count; zi++) {
+    int root = Mob_FindPart(choice->mob->layout, "bg_00");
+    for (int zi = 0; zi < ((MobLayout *)((Mob *)choice->mob)->layout)->count; zi++) {
         if (root == zi) {
             continue;
         }
         Vec3A v;
         v.x = 0.0f;
         Vec3A *pk_v = &v;
-        v.y = (float)(s0->rowCount * -21 / 2);
+        v.y = (float)(choice->rowCount * -21 / 2);
         v.z = 0.0f;
-        Mob_SetPartOffset(s0->mob->layout, zi, &v);
+        Mob_SetPartOffset(choice->mob->layout, zi, &v);
     }
-    s0->row = s1;
-    Choice_PositionCursor(s0);
-    s0->step = 0;
-    s0->flags &= ~1;
-    Task_SetEnabled((Task *)s0, 1);
-    MenuIndicator_Init(&s0->surface);
-    Layout_SetPriority(&s0->surface, 0xC);
-    Layout_SetLayer(&s0->surface, 0);
+    choice->row = row;
+    Choice_PositionCursor(choice);
+    choice->step = 0;
+    choice->flags &= ~1;
+    Task_SetEnabled((Task *)choice, 1);
+    MenuIndicator_Init(&choice->surface);
+    Layout_SetPriority(&choice->surface, 0xC);
+    Layout_SetLayer(&choice->surface, 0);
 }
 
 void Choice_PositionCursor(Choice *screen)
@@ -277,55 +277,55 @@ static inline void PlaySeB(int id, bool b)
     Sound_PlaySeIndex(g_Sound, id, b ? 1 : 0, 0, 0x7F, 0x40);
 }
 
-void Choice_UpdateInput(Choice *a0)
+void Choice_UpdateInput(Choice *choice)
 {
-    switch (a0->step) {
+    switch (choice->step) {
     case 0:
-        Mob_Play((Mob *)(int)((Mob *)a0->mob), -1, 3, 0);
-        a0->step = 1;
+        Mob_Play((Mob *)(int)((Mob *)choice->mob), -1, 3, 0);
+        choice->step = 1;
         break;
     case 1:
-        if (a0->mob->time == 0x700) {
+        if (choice->mob->time == 0x700) {
             PlaySeB(0xF, false);
         }
-        if (a0->mob->time >= (a0->rowCount << 8) + 0xF00 || (a0->mob->flags & MOB_ENDED)) {
-            a0->step = 10;
+        if (choice->mob->time >= (choice->rowCount << 8) + 0xF00 || (choice->mob->flags & MOB_ENDED)) {
+            choice->step = 10;
         }
         break;
     case 10: {
         int moved = 0;
         if (Pad_Check(&g_Pad)) {
-            if (a0->disabled[a0->row]) {
+            if (choice->disabled[choice->row]) {
                 PlaySeB(7, true);
             } else {
-                a0->step = 0x14;
+                choice->step = 0x14;
                 PlaySeB(3, false);
-                Mob_Play((Mob *)(int)((Mob *)a0->mob), -1, 4, 0);
+                Mob_Play((Mob *)(int)((Mob *)choice->mob), -1, 4, 0);
             }
-        } else if (Pad_IsMenuRepeat(&g_Pad, 2) && a0->rowCount >= 2) {
-            a0->row--;
-            if (a0->row < 0) {
-                a0->row = a0->rowCount - 1;
+        } else if (Pad_IsMenuRepeat(&g_Pad, 2) && choice->rowCount >= 2) {
+            choice->row--;
+            if (choice->row < 0) {
+                choice->row = choice->rowCount - 1;
             }
             moved = 1;
-        } else if (Pad_IsMenuRepeat(&g_Pad, 4) && a0->rowCount >= 2) {
-            a0->row++;
-            if (a0->row >= a0->rowCount) {
-                a0->row = 0;
+        } else if (Pad_IsMenuRepeat(&g_Pad, 4) && choice->rowCount >= 2) {
+            choice->row++;
+            if (choice->row >= choice->rowCount) {
+                choice->row = 0;
             }
             moved = 1;
         }
         if (moved) {
-            Choice_PositionCursor(a0);
+            Choice_PositionCursor(choice);
             PlaySeB(2, true);
         }
         break;
     }
     case 0x14:
-        if (a0->mob->flags & MOB_ENDED) {
-            a0->flags |= 1;
-            Task_SetEnabled((Task *)a0, 0);
-            MenuIndicator_Release(&a0->surface);
+        if (choice->mob->flags & MOB_ENDED) {
+            choice->flags |= 1;
+            Task_SetEnabled((Task *)choice, 0);
+            MenuIndicator_Release(&choice->surface);
         }
         break;
     }

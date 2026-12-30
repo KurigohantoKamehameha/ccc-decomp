@@ -95,7 +95,7 @@ FORCE_INLINE void PushActorsApart(
             Script_RunAt(script, script->pc);
         }
     }
-    float wa = first->settings->pushWeight, wb = second->settings->pushWeight;
+    float pushWeight = first->settings->pushWeight, wb = second->settings->pushWeight;
     if (!done) {
         Vec3WA t;
         Vec3WA *pt = &t;
@@ -112,14 +112,14 @@ FORCE_INLINE void PushActorsApart(
             pa.y = first->pos.y;
             Actor_SetPosVec(first, &pa);
         } else {
-            float sum = wa + wb;
+            float sum = pushWeight + wb;
             Actor_GetPos(first, &pa);
             Actor_GetPos(second, &pb);
             Vec3WA u;
             Scale(u, dir, pen * wb / sum);
             pa += u;
             Vec3WA result;
-            Scale(result, dir, pen * wa / sum);
+            Scale(result, dir, pen * pushWeight / sum);
             Scale(u, result, -1.0f);
             pb += u;
             pa.y = first->pos.y;

@@ -74,12 +74,12 @@ void EventUI_Update(int p0)
     Layout_Update((Layout *)(p0 + 80));
 }
 
-void EventUI_Draw(EventUI *ui)
+void EventUI_Draw(EventUI *eventUI)
 {
-    ScreenState *state = &ui->state;
+    ScreenState *state = &eventUI->state;
     if (EventUI_IsState(state, EventUI_UpdateOpen_method) || EventUI_IsState(state, EventUI_UpdateMain_method) ||
         EventUI_IsState(state, EventUI_UpdateClose_method))
-        Layout_Draw(&ui->layout);
+        Layout_Draw(&eventUI->layout);
 }
 
 void EventUI_SetMotion(EventUI *event, int motion, int p2)
@@ -200,14 +200,14 @@ void EventUI_StartClose(EventUI *event)
 
 int EventUI_GetFinished(EventUI *event)
 {
-    unsigned char *new_var;
-    new_var = (unsigned char *)&event->params;
-    return (int)(*new_var);
+    unsigned char *params;
+    params = (unsigned char *)&event->params;
+    return (int)(*params);
 }
 
-int EventUI_GetReady(EventUI *ui)
+int EventUI_GetReady(EventUI *eventUI)
 {
-    EventUIParams *params = &ui->params;
+    EventUIParams *params = &eventUI->params;
     return ((unsigned char *)params)[1];
 }
 

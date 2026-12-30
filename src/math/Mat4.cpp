@@ -205,11 +205,11 @@ Mat4 *Mat4_FromAxisAngle(Mat4 *out, const void *unused, Vec4 *result, float a)
 {
     struct Vec4 t = *result;
     struct Vec4 u, w;
-    struct Mat4 m;
+    struct Mat4 matrix;
     Vfpu_Vec4Normalize(&u, &t);
     Vfpu_QuatFromAxisAngle(&w, &u, a);
-    Vfpu_QuatToMat4(&m, &w);
-    *out = m;
+    Vfpu_QuatToMat4(&matrix, &w);
+    *out = matrix;
     return out;
 }
 
@@ -291,13 +291,13 @@ void Mat4_RotateLocalZYX(Mat4 *out, Mat4 *matrix, float x, float y, float z)
     *out = *matrix;
 }
 
-Mat4 *Mat4_ScaleRow0(Mat4 *p0, Vec4A *vec4A, float x0)
+Mat4 *Mat4_ScaleRow0(Mat4 *matrix, Vec4A *vec4A, float x0)
 {
-    p0->m[0] = (vec4A->x * x0);
-    p0->m[1] = (vec4A->y * x0);
-    p0->m[2] = (vec4A->z * x0);
-    p0->m[3] = (vec4A->w * x0);
-    return p0;
+    matrix->m[0] = (vec4A->x * x0);
+    matrix->m[1] = (vec4A->y * x0);
+    matrix->m[2] = (vec4A->z * x0);
+    matrix->m[3] = (vec4A->w * x0);
+    return matrix;
 }
 
 struct ScaleRow1View;
@@ -310,14 +310,14 @@ struct ScaleRow1View {
     float m13;
 };
 
-Mat4 *Mat4_ScaleRow1(Mat4 *p0, const void *p1Arg, float x0)
+Mat4 *Mat4_ScaleRow1(Mat4 *matrix, const void *p1Arg, float x0)
 {
     ScaleRow1View *p1 = (ScaleRow1View *)p1Arg;
-    p0->m[4] = (p1->m10 * x0);
-    p0->m[5] = (p1->m11 * x0);
-    p0->m[6] = (p1->m12 * x0);
-    p0->m[7] = (p1->m13 * x0);
-    return p0;
+    matrix->m[4] = (p1->m10 * x0);
+    matrix->m[5] = (p1->m11 * x0);
+    matrix->m[6] = (p1->m12 * x0);
+    matrix->m[7] = (p1->m13 * x0);
+    return matrix;
 }
 
 struct ScaleRow2View;
@@ -330,17 +330,17 @@ struct ScaleRow2View {
     float m23;
 };
 
-Mat4 *Mat4_ScaleRow2(Mat4 *p0, const void *p1Arg, float x0)
+Mat4 *Mat4_ScaleRow2(Mat4 *matrix, const void *p1Arg, float x0)
 {
     ScaleRow2View *p1 = (ScaleRow2View *)p1Arg;
-    p0->m[8] = (p1->m20 * x0);
-    p0->m[9] = (p1->m21 * x0);
-    p0->m[10] = (p1->m22 * x0);
-    p0->m[11] = (p1->m23 * x0);
-    return p0;
+    matrix->m[8] = (p1->m20 * x0);
+    matrix->m[9] = (p1->m21 * x0);
+    matrix->m[10] = (p1->m22 * x0);
+    matrix->m[11] = (p1->m23 * x0);
+    return matrix;
 }
 
-void Mat4_RotateY(Mat4 *p0, float arg1)
+void Mat4_RotateY(Mat4 *matrix, float arg1)
 {
-    sceVfpuMatrix4RotY(p0, p0, arg1);
+    sceVfpuMatrix4RotY(matrix, matrix, arg1);
 }

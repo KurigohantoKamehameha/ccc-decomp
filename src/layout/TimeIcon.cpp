@@ -99,22 +99,22 @@ struct Info {
 void TimeIcon_Draw(void *sArg)
 {
     S *s = (S *)sArg;
-    Info st;
-    *(AssetSelection *)&st = SgList_GetCurrent();
-    if (!st.ok)
+    Info current;
+    *(AssetSelection *)&current = SgList_GetCurrent();
+    if (!current.ok)
         return;
-    if (st.busy)
+    if (current.busy)
         return;
     Layout *lay = (Layout *)s->lay;
     int res = 0x1340038;
-    int n = st.n;
+    int n = current.n;
     Layout_SetPartNamed(lay, s_0, res);
     Layout_SetPartNamed(lay, s_day_no, n + res);
     Layout_Draw(lay);
     Pos2W pos(0.0f, 0.0f);
     Layout_GetPartPos(lay, (int)(void *)Layout_FindPart((Layout *)lay, g_TimeIconPart), (Vec2 *)&pos);
-    LayoutColor c = Layout_GetPartColorNamed(lay, g_TimeIconPart);
-    int v = c.word;
+    LayoutColor partColor = Layout_GetPartColorNamed(lay, g_TimeIconPart);
+    int v = partColor.word;
     for (unsigned int i = 0; i < 3; i++) {
         if ((int)i < n)
             Surface_SetResource((Surface *)&s->surf[i], 0x100015);

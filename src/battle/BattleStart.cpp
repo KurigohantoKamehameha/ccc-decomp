@@ -4,24 +4,24 @@
 
 void BattleStart_SetFlags(int a)
 {
-    BattleParam t = Field_GetBattleParam();
+    BattleParam battleParam = Field_GetBattleParam();
     switch (a) {
     case 1:
-        t.flags |= 8;
+        battleParam.flags |= 8;
         break;
     case 2:
-        t.flags |= BATTLE_UNLOCKS_HOUGU;
+        battleParam.flags |= BATTLE_UNLOCKS_HOUGU;
         break;
     case 3:
-        t.flags |= 8 | BATTLE_AUTO;
+        battleParam.flags |= 8 | BATTLE_AUTO;
         break;
     }
-    Field_SetBattleParam(&t);
+    Field_SetBattleParam(&battleParam);
 }
 
-void BattleStart_SetParam(int a)
+void BattleStart_SetParam(int turnLimit)
 {
-    BattleParam t = Field_GetBattleParam();
-    t.turnLimit = a;
-    Field_SetBattleParam(&t);
+    BattleParam battleParam = Field_GetBattleParam();
+    battleParam.turnLimit = turnLimit;
+    Field_SetBattleParam(&battleParam);
 }

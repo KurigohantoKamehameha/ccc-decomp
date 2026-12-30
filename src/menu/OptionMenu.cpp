@@ -112,9 +112,9 @@ extern "C" void OptionMenu_Start(void)
 {
     OptionMenu *menu = g_OptionMenu;
     if (menu) {
-        OptionMenuParams p = menu->params;
-        p.started = 1;
-        OptionMenu_SetParam(&menu->state, &p);
+        OptionMenuParams params = menu->params;
+        params.started = 1;
+        OptionMenu_SetParam(&menu->state, &params);
     }
 }
 
@@ -130,7 +130,7 @@ int OptionMenu_IsReady(void)
     return OptionMenu_IsState(&g_OptionMenu->state, OptionMenu_UpdateOpen_method);
 }
 
-OptionMenu *OptionMenu_Ctor(OptionMenu *menu, int k)
+OptionMenu *OptionMenu_Ctor(OptionMenu *menu, int layer)
 {
     Task_Ctor((Task *)menu, 0);
     menu->vtable = OptionMenu_vtable;
@@ -145,7 +145,7 @@ OptionMenu *OptionMenu_Ctor(OptionMenu *menu, int k)
     OptionConfig_Ctor(&menu->config);
     menu->cursor = 0;
     menu->helpChars = 0;
-    menu->layer = k;
+    menu->layer = layer;
     Task_AddChild(g_RootTask, (Task *)menu);
     Task_SetPriority((Task *)menu, 7);
     OptionMenu_SetState(&menu->state, OptionMenu_LoadPack_method, 0);
@@ -676,10 +676,11 @@ inline int Alpha(int k)
     return (k >> 24) & 0xFF;
 }
 
-inline void SetFade(Surface &s, int k)
+inline void SetFade(Surface &surface, int k)
 {
     int a = Alpha(k);
-    s.color = a << 24 | ((s.color >> 16) & 0xFF) << 16 | ((s.color >> 8) & 0xFF) << 8 | (s.color & 0xFF);
+    surface.color =
+        a << 24 | ((surface.color >> 16) & 0xFF) << 16 | ((surface.color >> 8) & 0xFF) << 8 | (surface.color & 0xFF);
 }
 
 inline void SetRgb(LayoutColor &c, unsigned char r, unsigned char g, unsigned char b)
@@ -689,9 +690,9 @@ inline void SetRgb(LayoutColor &c, unsigned char r, unsigned char g, unsigned ch
     c.rgba[2] = b;
 }
 
-inline void Pc(Surface &a, const LayoutColor &c)
+inline void Pc(Surface &surface, const LayoutColor &c)
 {
-    a.color = c.word;
+    surface.color = c.word;
 }
 
 inline void PaintA(OptionMenu *optionMenu, const LayoutColor &c)
@@ -722,8 +723,8 @@ static inline void DrawOptionHelp(OptionMenu *optionMenu, int a, int b, Pos2W &p
     pt.x -= 8.0f;
     Layout_DrawWrappedText((Layout *)&optionMenu->layout, (const Vec2 *)&pt, (const Vec2 *)&sz, text, a, b,
         optionMenu->helpChars, 0x50, -1, 0, 3);
-    int &fr = optionMenu->helpChars;
-    fr++;
+    int &helpChars = optionMenu->helpChars;
+    helpChars++;
     const char *nm = s_opt_help_00;
     if (optionMenu->cursor == 7)
         Layout_ShowPartNamed(&optionMenu->layout, nm, 0);

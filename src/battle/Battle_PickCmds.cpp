@@ -44,9 +44,9 @@ void Battle_PickCmds(Battle *battle, int idx)
                     a[i] = -1;
                 int n = 0;
                 for (int k = 0; k < 4; k++) {
-                    int m = Master_GetEquipSkillAt(partner->actor, k, 2);
-                    if (m != -1)
-                        a[n++] = m;
+                    int equipSkill = Master_GetEquipSkillAt(partner->actor, k, 2);
+                    if (equipSkill != -1)
+                        a[n++] = equipSkill;
                 }
                 if (n > 0) {
                     Rng g;

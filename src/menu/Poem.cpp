@@ -105,21 +105,21 @@ inline void DestroyLightSource(PoemLightSource *lightSource)
         lightSource->vtable = D_08A2D498;
 }
 
-void Poem_Dtor(Poem *s, unsigned int flags)
+void Poem_Dtor(Poem *poem, unsigned int flags)
 {
-    if (s) {
-        s->vtable = Poem_vtable;
-        s->lightSource.vtable = Poem_ifaceVtable;
-        Poem_Unload(s);
+    if (poem) {
+        poem->vtable = Poem_vtable;
+        poem->lightSource.vtable = Poem_ifaceVtable;
+        Poem_Unload(poem);
         g_PoemCurrent = 0;
         Event_ClearCurrentBusy();
-        FadeRect_Dtor(s->fade, 2);
-        Layout_Delete((Layout *)(int)(&s->poem), 2);
-        Layout_Delete((Layout *)(int)(&s->title), 2);
-        DestroyLightSource(&s->lightSource);
-        Task_Dtor((Task *)((Poem *)s), 0);
+        FadeRect_Dtor(poem->fade, 2);
+        Layout_Delete((Layout *)(int)(&poem->poem), 2);
+        Layout_Delete((Layout *)(int)(&poem->title), 2);
+        DestroyLightSource(&poem->lightSource);
+        Task_Dtor((Task *)((Poem *)poem), 0);
         if (flags & 1)
-            Mem_Free(s);
+            Mem_Free(poem);
     }
 }
 
@@ -149,13 +149,13 @@ void Poem_Draw(int p0)
     Layout_Draw((Layout *)(p0 + 176));
 }
 
-void Poem_GetPartPos(Vec2W *out, Poem *o, int name)
+void Poem_GetPartPos(Vec2W *out, Poem *poem, int name)
 {
     struct Vec2W q;
     Layout *layout;
     q.x = 0.0f;
     q.y = 0.0f;
-    layout = &o->poem;
+    layout = &poem->poem;
     Layout_GetPartPos(layout, Layout_FindPart(layout, (const char *)name), (Vec2 *)&q);
     *out = q;
 }

@@ -169,9 +169,9 @@ void Layout_SetVar(Layout *layout, int var, int value)
         LayoutRes *res = LayoutRes_Find(layout->resourceId);
         if (res) {
             R<LayoutRes> saved(res);
-            int ok = LayoutRes_CreateVars(res);
+            int vars = LayoutRes_CreateVars(res);
             res = saved.p;
-            if (ok)
+            if (vars)
                 Mob_SetVar(res, var, value);
         }
     }
@@ -1070,16 +1070,16 @@ void Layout_Update(Layout *layout)
                 LayoutColor c = Layout_GetPartColor(layout, i);
                 if (c.rgba[3] >= 0xFF) {
                     unsigned int v = layoutPart->color.rgba[3];
-                    int sp = layoutPart->alphaStep;
-                    v += sp;
-                    if (sp > 0) {
+                    int alphaStep = layoutPart->alphaStep;
+                    v += alphaStep;
+                    if (alphaStep > 0) {
                         if ((unsigned)v >= layoutPart->maxAlpha) {
-                            layoutPart->alphaStep = -sp;
+                            layoutPart->alphaStep = -alphaStep;
                             v = layoutPart->maxAlpha;
                         }
-                    } else if (sp < 0) {
+                    } else if (alphaStep < 0) {
                         if ((int)v <= layoutPart->minAlpha) {
-                            layoutPart->alphaStep = -sp;
+                            layoutPart->alphaStep = -alphaStep;
                             v = layoutPart->minAlpha;
                         }
                     }
@@ -1219,23 +1219,23 @@ int Layout_DrawFrame(MobLayout *mobLayout, MobPart *mobPart, int a2, int a3, flo
     Obj3CE *a0 = (Obj3CE *)mobLayout;
     int i, count;
     void (**cbs)(struct Obj3CE *, struct MobPart *, int, int);
-    int *p;
+    int *images;
     if (!mobPart->images) {
         return 1;
     }
-    p = mobPart->images;
+    images = mobPart->images;
     {
-        int off = p[1] * 3 + 2;
-        p += off;
+        int off = images[1] * 3 + 2;
+        images += off;
     }
     cbs = a0->partCallbacks;
-    if (*p == 0) {
+    if (*images == 0) {
         return 1;
     }
     count = 0;
     for (i = 0; i < a0->partCount; i++) {
         int *q;
-        for (q = p + 1; *q != -1; q++) {
+        for (q = images + 1; *q != -1; q++) {
             struct MobPart *part = &a0->parts[*q];
             if (part->drawOrder != i)
                 continue;
@@ -1445,22 +1445,22 @@ int Layout_DrawPartA(MobLayout *mobLayout, MobPart *mobPart, int color, int no, 
             t.w = 1.0f;
             Vfpu_Mat4Translate(&w, &w, &t);
             Vfpu_Mat4Mul(&m, &m, &w);
-            float th = (float)img->height;
-            float tw = (float)img->width;
-            float cx = (float)img->halfWidth;
-            float cy = (float)img->halfHeight;
-            float off = th * fr->y / th;
-            PT(0, cx, -cy, tw, 0.0f)
-            PT(1, 0.0f, -cy, tw * 0.5f, 0.0f)
-            PT(2, -cx, -cy, 0.0f, 0.0f)
-            PT(3, cx, -fr->y, tw, th * 0.5f - off)
-            PT(4, 0.0f, -fr->y, tw * 0.5f, th * 0.5f - off)
-            PT(5, -cx, -fr->y - 15.0f, 0.0f, th * 0.5f + th * 0.5f * pos[5].y / cy)
-            PT(6, cx, -fr->y, tw, uv[3].y)
-            PT(7, -cx, 15.0f - fr->y, 0.0f, th * 0.5f + th * 0.5f * pos[7].y / cy)
-            PT(8, cx, cy, tw, th)
-            PT(9, 0.0f, cy, tw * 0.5f, th)
-            PT(10, -cx, cy, 0.0f, th)
+            float height = (float)img->height;
+            float width = (float)img->width;
+            float halfWidth = (float)img->halfWidth;
+            float halfHeight = (float)img->halfHeight;
+            float off = height * fr->y / height;
+            PT(0, halfWidth, -halfHeight, width, 0.0f)
+            PT(1, 0.0f, -halfHeight, width * 0.5f, 0.0f)
+            PT(2, -halfWidth, -halfHeight, 0.0f, 0.0f)
+            PT(3, halfWidth, -fr->y, width, height * 0.5f - off)
+            PT(4, 0.0f, -fr->y, width * 0.5f, height * 0.5f - off)
+            PT(5, -halfWidth, -fr->y - 15.0f, 0.0f, height * 0.5f + height * 0.5f * pos[5].y / halfHeight)
+            PT(6, halfWidth, -fr->y, width, uv[3].y)
+            PT(7, -halfWidth, 15.0f - fr->y, 0.0f, height * 0.5f + height * 0.5f * pos[7].y / halfHeight)
+            PT(8, halfWidth, halfHeight, width, height)
+            PT(9, 0.0f, halfHeight, width * 0.5f, height)
+            PT(10, -halfWidth, halfHeight, 0.0f, height)
             for (i = 0; i < 11; i++)
                 pos[i].w = 1.0f;
             if (pos[5].y < pos[0].y)
@@ -1555,22 +1555,22 @@ int Layout_DrawPartB(MobLayout *mobLayout, MobPart *mobPart, int color, int no, 
             t.w = 1.0f;
             Vfpu_Mat4Translate(&w, &w, &t);
             Vfpu_Mat4Mul(&m, &m, &w);
-            float th = (float)img->height;
-            float tw = (float)img->width;
-            float cx = (float)img->halfWidth;
-            float cy = (float)img->halfHeight;
-            float off = th * fr->y / th;
-            PT(0, -cx, -cy, 0.0f, 0.0f)
-            PT(1, 0.0f, -cy, tw * 0.5f, 0.0f)
-            PT(2, cx, -cy, tw, 0.0f)
-            PT(3, -cx, -fr->y, 0.0f, th * 0.5f - off)
-            PT(4, 0.0f, -fr->y, tw * 0.5f, th * 0.5f - off)
-            PT(5, cx, -fr->y - 15.0f, tw, th * 0.5f + th * 0.5f * pos[5].y / cy)
-            PT(6, -cx, -fr->y, 0.0f, uv[3].y)
-            PT(7, cx, 15.0f - fr->y, tw, th * 0.5f + th * 0.5f * pos[7].y / cy)
-            PT(8, -cx, cy, 0.0f, th)
-            PT(9, 0.0f, cy, tw * 0.5f, th)
-            PT(10, cx, cy, tw, th)
+            float height = (float)img->height;
+            float width = (float)img->width;
+            float halfWidth = (float)img->halfWidth;
+            float halfHeight = (float)img->halfHeight;
+            float off = height * fr->y / height;
+            PT(0, -halfWidth, -halfHeight, 0.0f, 0.0f)
+            PT(1, 0.0f, -halfHeight, width * 0.5f, 0.0f)
+            PT(2, halfWidth, -halfHeight, width, 0.0f)
+            PT(3, -halfWidth, -fr->y, 0.0f, height * 0.5f - off)
+            PT(4, 0.0f, -fr->y, width * 0.5f, height * 0.5f - off)
+            PT(5, halfWidth, -fr->y - 15.0f, width, height * 0.5f + height * 0.5f * pos[5].y / halfHeight)
+            PT(6, -halfWidth, -fr->y, 0.0f, uv[3].y)
+            PT(7, halfWidth, 15.0f - fr->y, width, height * 0.5f + height * 0.5f * pos[7].y / halfHeight)
+            PT(8, -halfWidth, halfHeight, 0.0f, height)
+            PT(9, 0.0f, halfHeight, width * 0.5f, height)
+            PT(10, halfWidth, halfHeight, width, height)
             if (pos[5].y < pos[0].y)
                 pos[5].y = pos[0].y;
             if (pos[7].y > pos[10].y)

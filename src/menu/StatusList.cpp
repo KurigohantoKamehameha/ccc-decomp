@@ -26,8 +26,8 @@ void StatusList_Create(void)
     if (g_StatusPool != 0) {
         return;
     }
-    int r0 = (int)FixedPool_New(0x20, 0xB);
-    g_StatusPool = r0;
+    int fixedPool = (int)FixedPool_New(0x20, 0xB);
+    g_StatusPool = fixedPool;
     DList_Init(&g_StatusList);
 }
 
@@ -59,7 +59,7 @@ void StatusList_RemoveByKey(int kind)
     }
 }
 
-FieldStatus *StatusList_Add(int a, int id, int c, int d)
+FieldStatus *StatusList_Add(int charaMsg, int id, int count, int d)
 {
     FieldStatus *fieldStatus = 0;
     DListNode *node;
@@ -82,9 +82,9 @@ FieldStatus *StatusList_Add(int a, int id, int c, int d)
     if (fieldStatus) {
         fieldStatus->kind = id;
         fieldStatus->flags = d;
-        fieldStatus->count = c;
+        fieldStatus->count = count;
         fieldStatus->timer = 0;
-        fieldStatus->charaMsg = a;
+        fieldStatus->charaMsg = charaMsg;
     }
     return fieldStatus;
 }
@@ -140,8 +140,8 @@ inline void HitB(int dmg, int col)
 inline void HitA(Actor *actor, int dmg, int col)
 {
     Chara_AddMp(actor, -dmg);
-    Vec3WA p = actor->position;
-    p.y += 0.35;
+    Vec3WA position = actor->position;
+    position.y += 0.35;
     DungeonDamage_Show(&actor->position, -dmg, -1, 0, 0);
     Se(0x50);
     Actor_StartTint(actor, 2, col, 0xFF969696, 0x18);

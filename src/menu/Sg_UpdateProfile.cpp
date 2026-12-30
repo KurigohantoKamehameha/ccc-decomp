@@ -105,8 +105,8 @@ static inline void CloseProfileWhenStopped(Sg *sg)
 static inline void ShowUnlockedPages(Sg *sg, const AssetSelection &g)
 {
     if (g.unlocked) {
-        int lv = g.level;
-        if (lv >= 3) {
+        int level = g.level;
+        if (level >= 3) {
             Layout_ShowPartNamed(&sg->profileLayout, s_sg04_a, 1);
             Layout_ShowPartNamed(&sg->profileLayout, s_sg04_b, 1);
             Layout_ShowPartNamed(&sg->profileLayout, s_point4, 1);
@@ -114,9 +114,9 @@ static inline void ShowUnlockedPages(Sg *sg, const AssetSelection &g)
             if (Sg_GetSelectedUnlockedIndex(sg) == 7)
                 Layout_ShowPartNamed(&sg->profileLayout, s_help, 0);
         }
-        if (lv >= 2)
+        if (level >= 2)
             Layout_ShowPartNamed(&sg->profileLayout, s_sg02_b, 0);
-        if (lv > 0)
+        if (level > 0)
             Layout_ShowPartNamed(&sg->profileLayout, s_sg01_b, 0);
     }
 }
@@ -143,9 +143,9 @@ static inline void HandleVoiceListInput(Sg *sg, SgParams &q)
     if (MenuInput_IsCrossPressed(1)) {
         Sg_SetPhase(&sg->state, 6);
     } else if (MenuInput_IsCirclePressed(-1)) {
-        int n = q.voiceRow;
-        if (Sg_GetEntryText((int)sg, n, 0))
-            Sg_PlayVoice(sg, n);
+        int voiceRow = q.voiceRow;
+        if (Sg_GetEntryText((int)sg, voiceRow, 0))
+            Sg_PlayVoice(sg, voiceRow);
         else
             Se_Play(SE_REFUSED);
     } else {
@@ -162,12 +162,12 @@ static inline void SetupTextScrollBar(Sg *sg)
         g_SgPage4TextSize.x = w;
         g_SgPage4TextSize.y = h;
     }
-    int n = TextField_CalcHeight((int)sg->texts[3].body, 0x1C);
-    ScrollBar_SetupEx(&sg->scrollBar, 177.0f, n * g_SgPage4TextSize.y, 0xFFBEB450, n - 7, 0xFF323232, 1, 8);
-    Pos2W o;
-    o.x = 452.0f;
-    o.y = 58.0f;
-    ScrollBar_SetPos(&sg->scrollBar, &o);
+    int height = TextField_CalcHeight((int)sg->texts[3].body, 0x1C);
+    ScrollBar_SetupEx(&sg->scrollBar, 177.0f, height * g_SgPage4TextSize.y, 0xFFBEB450, height - 7, 0xFF323232, 1, 8);
+    Pos2W pos;
+    pos.x = 452.0f;
+    pos.y = 58.0f;
+    ScrollBar_SetPos(&sg->scrollBar, &pos);
 }
 
 static inline void SetupProfileParts(Sg *sg, AssetSelection &g)
@@ -196,12 +196,12 @@ static inline void SetupPage3ScrollBar(Sg *sg, SgParams &q)
         g_SgPage3TextSize.x = w;
         g_SgPage3TextSize.y = h;
     }
-    int n = TextField_CalcHeight((int)sg->texts[2].body, 0x1C);
-    ScrollBar_SetupEx(&sg->scrollBar, 177.0f, n * g_SgPage3TextSize.y, 0xFFBEB450, n - 7, 0xFF323232, 1, 8);
-    Pos2W o;
-    o.x = 452.0f;
-    o.y = 58.0f;
-    ScrollBar_SetPos(&sg->scrollBar, &o);
+    int height = TextField_CalcHeight((int)sg->texts[2].body, 0x1C);
+    ScrollBar_SetupEx(&sg->scrollBar, 177.0f, height * g_SgPage3TextSize.y, 0xFFBEB450, height - 7, 0xFF323232, 1, 8);
+    Pos2W pos;
+    pos.x = 452.0f;
+    pos.y = 58.0f;
+    ScrollBar_SetPos(&sg->scrollBar, &pos);
     ScrollBar_SetAdditive(&sg->scrollBar);
     Sg_SetPhase(&sg->state, 18);
     q.scroll = 0;
@@ -228,10 +228,10 @@ FORCE_INLINE void HandleProfileMenuInput(Sg *sg, SgParams &q, const AssetSelecti
             }
             int n = TextField_CalcHeight((int)sg->texts[0].body, 0x1C);
             ScrollBar_SetupEx(&sg->scrollBar, 177.0f, n * g_SgPage1TextSize.y, 0xFFBEB450, n - 7, 0xFF323232, 1, 8);
-            Pos2W o;
-            o.x = 452.0f;
-            o.y = 58.0f;
-            ScrollBar_SetPos(&sg->scrollBar, &o);
+            Pos2W pos;
+            pos.x = 452.0f;
+            pos.y = 58.0f;
+            ScrollBar_SetPos(&sg->scrollBar, &pos);
             ScrollBar_SetAdditive(&sg->scrollBar);
             q.scroll = 0;
             Sg_SetPhase(&sg->state, 8);
@@ -247,10 +247,10 @@ FORCE_INLINE void HandleProfileMenuInput(Sg *sg, SgParams &q, const AssetSelecti
             }
             int n = TextField_CalcHeight((int)sg->texts[1].body, 0x1C);
             ScrollBar_SetupEx(&sg->scrollBar, 177.0f, n * g_SgPage2TextSize.y, 0xFFBEB450, n - 7, 0xFF323232, 1, 8);
-            Pos2W o;
-            o.x = 452.0f;
-            o.y = 58.0f;
-            ScrollBar_SetPos(&sg->scrollBar, &o);
+            Pos2W pos;
+            pos.x = 452.0f;
+            pos.y = 58.0f;
+            ScrollBar_SetPos(&sg->scrollBar, &pos);
             ScrollBar_SetAdditive(&sg->scrollBar);
             Sg_SetPhase(&sg->state, 13);
             q.scroll = 0;
@@ -271,8 +271,8 @@ FORCE_INLINE void HandleProfileMenuInput(Sg *sg, SgParams &q, const AssetSelecti
     } else {
         int n = g.level;
         if (n > 0) {
-            int u = Sg_GetSelectedUnlockedIndex(sg);
-            if (n == 3 && u == 8)
+            int selectedUnlockedIndex = Sg_GetSelectedUnlockedIndex(sg);
+            if (n == 3 && selectedUnlockedIndex == 8)
                 n = 4;
             MenuInput_SelectUpDownWrap((Selection *)&q.menuRow, n, 0);
         }
@@ -282,13 +282,13 @@ FORCE_INLINE void HandleProfileMenuInput(Sg *sg, SgParams &q, const AssetSelecti
 static inline void CloseVoiceList(Sg *sg)
 {
     Layout *layout = &sg->layoutB0;
-    int e = Layout_IsMotionStop(layout);
-    if (e) {
+    int isMotionStop = Layout_IsMotionStop(layout);
+    if (isMotionStop) {
         Layout_SetFlags(layout, g_LayoutHidden);
         Sg_SetPhase(&sg->state, 0);
-        int v = sg->savedVoice;
-        if (v >= 0)
-            Voice(g_Sound, v, 0, 1, 0x1E, 0x7F);
+        int savedVoice = sg->savedVoice;
+        if (savedVoice >= 0)
+            Voice(g_Sound, savedVoice, 0, 1, 0x1E, 0x7F);
     }
 }
 

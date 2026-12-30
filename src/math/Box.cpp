@@ -11,14 +11,14 @@ struct __attribute__((aligned(16))) Mtx4 {
     int m[16];
 };
 
-int Box_ContainsPoint(Vec3 *a0, Vec3 *a1, Vec3 *a2, const Mat44A *a3)
+int Box_ContainsPoint(Vec3 *a0, Vec3 *a1, Vec3 *a2, const Mat44A *matrix)
 {
     struct Mtx4 m2;
     struct Vec3 p;
     struct Mtx4 m1;
     struct Vec4A r;
     struct Vec4A v;
-    Mat4_Inverse((Mat4 *)&m1, (void *)a3);
+    Mat4_Inverse((Mat4 *)&m1, (void *)matrix);
     m2 = m1;
     v.x = a0->x;
     v.y = a0->y;

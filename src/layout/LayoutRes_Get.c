@@ -20,14 +20,14 @@ void *LayoutRes_Get(int id, int mode)
     {
         int j = 0;
         if (j < entry->count) {
-            int *u = entry->used;
+            int *used = entry->used;
             do {
-                if (*u == 0) {
-                    *u = 1;
+                if (*used == 0) {
+                    *used = 1;
                     return entry->scripts + j * 0xE0;
                 }
                 j++;
-                u++;
+                used++;
             } while (j < entry->count);
         }
     }

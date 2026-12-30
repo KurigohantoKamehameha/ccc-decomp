@@ -128,11 +128,11 @@ extern const char s_tab_add[1], s_select_add00[1], s_select_add01[1], s_tab_font
 
 inline void Tint(NameEntry *entry, const char *part)
 {
-    LayoutColor c = Layout_GetPartColorNamed(&entry->layout, part);
-    c.rgba[0] = 0xD;
-    c.rgba[1] = 0x30;
-    c.rgba[2] = 0x48;
-    Layout_SetPartColorNamed(&entry->layout, part, c);
+    LayoutColor partColor = Layout_GetPartColorNamed(&entry->layout, part);
+    partColor.rgba[0] = 0xD;
+    partColor.rgba[1] = 0x30;
+    partColor.rgba[2] = 0x48;
+    Layout_SetPartColorNamed(&entry->layout, part, partColor);
 }
 
 void NameEntry_Draw(NameEntry *entry)
@@ -386,20 +386,20 @@ int NameEntry_UpdateButtons(NameEntry *entry, int locked, int se)
 
 bool NameEntry_HasFamilyName(NameEntry *entry)
 {
-    char *p = (char *)&entry->params;
-    return memcmp(p + 16, g_NameEntryBlankName, 8) != 0;
+    char *params = (char *)&entry->params;
+    return memcmp(params + 16, g_NameEntryBlankName, 8) != 0;
 }
 
 bool NameEntry_HasGivenName(NameEntry *entry)
 {
-    char *p = (char *)&entry->params;
-    return memcmp(p + 4, g_NameEntryBlankName, 8) != 0;
+    char *params = (char *)&entry->params;
+    return memcmp(params + 4, g_NameEntryBlankName, 8) != 0;
 }
 
 bool NameEntry_HasNick(NameEntry *entry)
 {
-    char *p = (char *)&entry->params;
-    return memcmp(p + 28, g_NameEntryBlankNick, 8) != 0;
+    char *params = (char *)&entry->params;
+    return memcmp(params + 28, g_NameEntryBlankNick, 8) != 0;
 }
 
 void NameEntry_DrawName(NameEntry *menu)
@@ -468,14 +468,14 @@ char *NameEntry_GetTableChar(NameEntry *entry, int mode)
     int id = (*(int *)&entry->strings);
     if (!id)
         return 0;
-    int n = entry->column;
+    int column = entry->column;
     int page9 = entry->tab;
-    n -= 1;
-    if (n < 0)
+    column -= 1;
+    if (column < 0)
         return 0;
     int W = 5;
     int base = 0;
-    int row = n / W * W + page9;
+    int row = column / W * W + page9;
     bool ok;
     switch (mode) {
     case 0:
@@ -500,7 +500,7 @@ char *NameEntry_GetTableChar(NameEntry *entry, int mode)
     if (!t)
         return 0;
     memset(g_NameEntryTableChar, 0, 3);
-    int k = n % W * 2;
+    int k = column % W * 2;
     if (!(k < (int)strlen(t)))
         return 0;
     char *c = t;
@@ -519,23 +519,23 @@ unsigned int NameEntry_FindKanjiRow(NameEntry *entry, const char *key, unsigned 
     char want[2], got[2];
     char *s;
     unsigned int i, j;
-    void *t;
+    void *kanjiTable;
     entry->kanjiRow = -1;
     if (key) {
         memset(want, 0, 4);
         want[0] = key[0];
         want[1] = key[1];
         i = 0;
-        t = entry->kanjiTable;
+        kanjiTable = entry->kanjiTable;
         while (1) {
-            n = CharTable_GetRowCount((CharTable *)t);
+            n = CharTable_GetRowCount((CharTable *)kanjiTable);
             j = 0;
             if (n <= i)
                 break;
-            for (; n = CharTable_GetRowLength(t, i), j < n; j++) {
+            for (; n = CharTable_GetRowLength(kanjiTable, i), j < n; j++) {
                 memset(got, 0, 4);
                 s = 0;
-                if (CharTable_Get((int)t, &s, i, j) == 1) {
+                if (CharTable_Get((int)kanjiTable, &s, i, j) == 1) {
                     got[0] = s[0];
                     got[1] = s[1];
                     if (got[0] == want[0] && got[1] == want[1]) {
@@ -894,9 +894,9 @@ int NameEntry_GetScrollRows(NameEntry *entry)
     t.a = 0;
     t.b = 0;
     if (NameEntry_FindKanjiRow(entry, (const char *)entry->kanjiKey, (unsigned int *)&t) == 1) {
-        int v = CharTable_GetRowLength(entry->kanjiTable, t.a);
-        if (v >= 100)
-            r = v / 20 + (v % 20 > 0) - 5;
+        int rowLength = CharTable_GetRowLength(entry->kanjiTable, t.a);
+        if (rowLength >= 100)
+            r = rowLength / 20 + (rowLength % 20 > 0) - 5;
     }
     return r;
 }
@@ -1244,12 +1244,12 @@ void NameEntry_UpdateName(NameEntry *entry)
                 Edit(entry, first);
             }
         } else {
-            char *t = NameEntry_GetPressedKanji(entry);
-            if (t) {
+            char *pressedKanji = NameEntry_GetPressedKanji(entry);
+            if (pressedKanji) {
                 if (first)
-                    NameEntry_WriteFamilyNameChar(entry, t);
+                    NameEntry_WriteFamilyNameChar(entry, pressedKanji);
                 else
-                    NameEntry_WriteGivenNameChar(entry, t);
+                    NameEntry_WriteGivenNameChar(entry, pressedKanji);
             } else {
                 Edit(entry, first);
             }
@@ -1354,9 +1354,9 @@ void NameEntry_UpdateNick(NameEntry *menu)
                 Edit(menu);
             }
         } else {
-            char *t = NameEntry_GetPressedKanji(menu);
-            if (t) {
-                NameEntry_WriteNickChar(menu, t);
+            char *pressedKanji = NameEntry_GetPressedKanji(menu);
+            if (pressedKanji) {
+                NameEntry_WriteNickChar(menu, pressedKanji);
             } else {
                 Edit(menu);
             }
@@ -1394,8 +1394,8 @@ void NameEntry_UpdateConfirm(NameEntry *nameEntry)
         PopupDialog_SetNoPause((PopupDialog *)w, 0);
         PopupDialog_SetLayer((PopupDialog *)w, 1);
         PopupDialog_SetText((PopupDialog *)w, (const char *)t, 0);
-        Pos2W v(-96.0f, 35.0f);
-        (*(Pos2W *)&nameEntry->dialog.offset) = v;
+        Pos2W pos(-96.0f, 35.0f);
+        (*(Pos2W *)&nameEntry->dialog.offset) = pos;
         PopupDialog_SetHideDim((PopupDialog *)w, 1);
         nameEntry->dialog.yesSound = 4;
         nameEntry->dialog.noSound = 3;
@@ -1473,9 +1473,9 @@ void NameEntry_UpdateFinish(NameEntry *entry)
     case 1:
         UpdateFinishH l;
         l.p = &entry->layout;
-        int e = Layout_IsMotionStop((Layout *)l.p);
+        int isMotionStop = Layout_IsMotionStop((Layout *)l.p);
         Layout *layout = (Layout *)l.p;
-        if (e == 1) {
+        if (isMotionStop == 1) {
             Layout_SetFlags(layout, g_LayoutHidden);
             NameEntry_SetPhase(&entry->state, 2);
         }
@@ -1484,32 +1484,32 @@ void NameEntry_UpdateFinish(NameEntry *entry)
         r = (*(NameRequest *)&entry->params);
         r.y = 1;
         NameEntry_SetParam(&entry->state, &r);
-        Save *sv = &g_Save;
-        Names *nm = (Names *)sv->familyName;
+        Save *save = &g_Save;
+        Names *familyName = (Names *)save->familyName;
         Save_SetPlayer(r.index);
-        TRIM(r.first) TRIM(r.last) TRIM(r.nick) memcpy(nm->a, r.first, 12);
-        memcpy(nm->b, r.last, 12);
-        memcpy(nm->c, r.nick, 12);
+        TRIM(r.first) TRIM(r.last) TRIM(r.nick) memcpy(familyName->a, r.first, 12);
+        memcpy(familyName->b, r.last, 12);
+        memcpy(familyName->c, r.nick, 12);
         int idx = r.index != 0;
-        sv->playerId = idx;
+        save->playerId = idx;
         switch (idx) {
         case 0:
-            sv->costumePart0 = 0;
-            sv->costumePart1 = 0;
-            sv->costumePart2 = 0;
-            sv->glassColor = 0;
-            sv->legColor = 0;
+            save->costumePart0 = 0;
+            save->costumePart1 = 0;
+            save->costumePart2 = 0;
+            save->glassColor = 0;
+            save->legColor = 0;
             break;
         case 1:
-            sv->costumePart0 = 1;
-            sv->costumePart1 = 1;
-            sv->costumePart2 = 1;
-            sv->glassColor = 0;
-            sv->legColor = 0;
+            save->costumePart0 = 1;
+            save->costumePart1 = 1;
+            save->costumePart2 = 1;
+            save->glassColor = 0;
+            save->legColor = 0;
             break;
         }
-        int t = CharaParam_FindIndex(idx);
-        MasterParam_Copy((MasterParam *)&sv->masterId, t);
+        int index = CharaParam_FindIndex(idx);
+        MasterParam_Copy((MasterParam *)&save->masterId, index);
         break;
     }
 }
@@ -1568,8 +1568,8 @@ bool NameEntry_UpdateCursor(NameEntry *entry)
                         }
                         entry->kanjiScroll = 0;
                         entry->tableMode = 3;
-                        int n = CharTable_GetRowLength(entry->kanjiTable, at.x);
-                        int rows = n / 20 + (n % 20 > 0);
+                        int rowLength = CharTable_GetRowLength(entry->kanjiTable, at.x);
+                        int rows = rowLength / 20 + (rowLength % 20 > 0);
                         if (rows >= 6)
                             SetupBar(entry, 101.0f, rows * 17.6f, rows);
                         else
@@ -1597,22 +1597,22 @@ bool NameEntry_UpdateCursor(NameEntry *entry)
 }
 }
 
-inline Pos2W Add(const Pos2W &a, const Pos2W &b)
+inline Pos2W Add(const Pos2W &pos, const Pos2W &b)
 {
-    Pos2W t = Vfpu_Vec2Add(&a, &b);
+    Pos2W t = Vfpu_Vec2Add(&pos, &b);
     return t;
 }
 
-inline void AddTo(Pos2W &d, const Pos2W &b)
+inline void AddTo(Pos2W &pos, const Pos2W &b)
 {
-    d = Add(d, b);
+    pos = Add(pos, b);
 }
 
-inline void SetRgb(LayoutColor &c, int r, int g, int b)
+inline void SetRgb(LayoutColor &color, int r, int g, int b)
 {
-    c.rgba[0] = r;
-    c.rgba[1] = g;
-    c.rgba[2] = b;
+    color.rgba[0] = r;
+    color.rgba[1] = g;
+    color.rgba[2] = b;
 }
 
 inline void AddP(Pos2W *delta, const Pos2W *source)
@@ -1661,8 +1661,8 @@ static inline void CopyCharacter(char *character, const char *text, int i)
 
 void NameEntry_DrawTable(NameEntry *entry, bool a, void *b)
 {
-    LayoutColor c = Layout_GetPartColor(&entry->layout, Layout_FindPart(&entry->layout, s_tab_font00));
-    unsigned char alpha = c.rgba[3];
+    LayoutColor partColor = Layout_GetPartColor(&entry->layout, Layout_FindPart(&entry->layout, s_tab_font00));
+    unsigned char alpha = partColor.rgba[3];
     if (!entry->strings)
         return;
     InitTablePositions();
@@ -1854,11 +1854,11 @@ inline bool Diff(const NameRequest *nameRequest, const NameRequest *other)
     return !Same(nameRequest, other);
 }
 
-void NameEntry_SetParam(ScreenState *state, NameRequest *v)
+void NameEntry_SetParam(ScreenState *state, NameRequest *nameRequest)
 {
     NameRequest *c = (NameRequest *)(state + 1);
-    if (Diff(v, c))
-        *c = *v;
+    if (Diff(nameRequest, c))
+        *c = *nameRequest;
 }
 
 bool NameEntry_StateRefEquals(const ScreenState *state, const ScreenStateFunc *method)

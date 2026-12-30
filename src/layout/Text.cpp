@@ -109,8 +109,8 @@ int Text_GetNumberVar(int i)
     return g_TextNumberVars[i];
 }
 
-int Text_Draw(float x, float y, float sx, float sy, int w, int h, const char *str, int align, unsigned int color,
-    int blend, unsigned int f1C, int a7, int s5, int s4, int s3)
+int Text_Draw(float x, float y, float scaleX, float scaleY, int w, int h, const char *str, int align,
+    unsigned int color, int blend, unsigned int f1C, int a7, int s5, int font, int rubyFont)
 {
     if (str) {
         struct GfxTextCmd *cmd = (GfxTextCmd *)GfxCmd_New(0x58);
@@ -119,8 +119,8 @@ int Text_Draw(float x, float y, float sx, float sy, int w, int h, const char *st
             int i;
             GfxCmd_Push((GfxCmd *)cmd, a7, s5);
             cmd->type = 4;
-            cmd->scaleX = sx;
-            cmd->scaleY = sy;
+            cmd->scaleX = scaleX;
+            cmd->scaleY = scaleY;
             cmd->x = (float)(int)x;
             cmd->y = (float)(int)y;
             cmd->align = align;
@@ -132,8 +132,8 @@ int Text_Draw(float x, float y, float sx, float sy, int w, int h, const char *st
             cmd->time = -1;
             cmd->color = color;
             cmd->charTimes = 0;
-            cmd->font = (Font *)s4;
-            cmd->rubyFont = (Font *)s3;
+            cmd->font = (Font *)font;
+            cmd->rubyFont = (Font *)rubyFont;
             if (w == -1)
                 cmd->charWidth = 0x10;
             else
@@ -154,8 +154,8 @@ int Text_Draw(float x, float y, float sx, float sy, int w, int h, const char *st
     return 0;
 }
 
-int Text_DrawTwoColor(float x, float y, float sx, float sy, int w, int h, const char *str, int align, unsigned int col1,
-    unsigned int col2, int blend, unsigned int f1C, int s7, int s6, int s5, int s4)
+int Text_DrawTwoColor(float x, float y, float scaleX, float scaleY, int w, int h, const char *str, int align,
+    unsigned int col1, unsigned int col2, int blend, unsigned int f1C, int s7, int s6, int font, int rubyFont)
 {
     struct GfxTextCmd *cmd = (GfxTextCmd *)GfxCmd_New(0x58);
     if (cmd) {
@@ -166,8 +166,8 @@ int Text_DrawTwoColor(float x, float y, float sx, float sy, int w, int h, const 
         {
             cmd->x = (float)(int)x;
             cmd->y = (float)(int)y;
-            cmd->scaleX = sx;
-            cmd->scaleY = sy;
+            cmd->scaleX = scaleX;
+            cmd->scaleY = scaleY;
             cmd->blend = blend;
             cmd->image = f1C;
         }
@@ -178,8 +178,8 @@ int Text_DrawTwoColor(float x, float y, float sx, float sy, int w, int h, const 
         cmd->time = -1;
         cmd->color = col1;
         cmd->charTimes = 0;
-        cmd->font = (Font *)s5;
-        cmd->rubyFont = (Font *)s4;
+        cmd->font = (Font *)font;
+        cmd->rubyFont = (Font *)rubyFont;
         if (w == -1)
             cmd->charWidth = 0x10;
         else
@@ -991,8 +991,8 @@ int Text_Parse(const char *src, int w, int h, int wrap, int maxLine, int *width,
         p += 3;                                                                                                        \
         continue;
 
-int Text_DrawFormatted(float x, float y, float sx, float sy, int w, int h, int speed, int adv, int time, int f24,
-    const char *str, int align, int color, int blend, unsigned int f1C, int a7, int s5, int s4, int s3)
+int Text_DrawFormatted(float x, float y, float scaleX, float scaleY, int w, int h, int speed, int adv, int time,
+    int f24, const char *str, int align, int color, int blend, unsigned int f1C, int a7, int s5, int font, int rubyFont)
 {
     int skip = 0;
     if (str) {
@@ -1005,8 +1005,8 @@ int Text_DrawFormatted(float x, float y, float sx, float sy, int w, int h, int s
             cmd->type = 4;
             cmd->x = (float)(int)x;
             cmd->y = (float)(int)y;
-            cmd->scaleX = sx;
-            cmd->scaleY = sy;
+            cmd->scaleX = scaleX;
+            cmd->scaleY = scaleY;
             cmd->align = align;
             cmd->blend = blend;
             cmd->image = f1C;
@@ -1015,8 +1015,8 @@ int Text_DrawFormatted(float x, float y, float sx, float sy, int w, int h, int s
             cmd->charDelay = adv;
             cmd->time = time;
             cmd->color = color;
-            cmd->font = (Font *)s4;
-            cmd->rubyFont = (Font *)s3;
+            cmd->font = (Font *)font;
+            cmd->rubyFont = (Font *)rubyFont;
             if (w == -1)
                 cmd->charWidth = 0x10;
             else

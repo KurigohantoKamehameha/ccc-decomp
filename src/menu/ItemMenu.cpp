@@ -271,8 +271,8 @@ int ItemMenu_GetEquipAt(int unused, int p1, int count)
 
 inline void Dark(Surface *self)
 {
-    int c = self->color;
-    self->color = (((c >> 16) & 0xFF) << 16) | (((c >> 8) & 0xFF) << 8) | (c & 0xFF);
+    int color = self->color;
+    self->color = (((color >> 16) & 0xFF) << 16) | (((color >> 8) & 0xFF) << 8) | (color & 0xFF);
 }
 
 inline void I13(Surface *surface, int id)
@@ -291,9 +291,9 @@ inline void I14(Surface *surface, int id)
     Dark(surface);
 }
 
-inline void Kd(Surface *surface, int k)
+inline void Kd(Surface *surface, int priority)
 {
-    surface->priority = k;
+    surface->priority = priority;
 }
 
 inline void Rs(Surface *surface, int id)
@@ -379,7 +379,7 @@ inline int Min(int a, int b)
 void ItemMenu_UpdateMain(ItemMenu *menu)
 {
     int n = Count(menu);
-    ItemMenuParams t = menu->params;
+    ItemMenuParams params = menu->params;
     if (MenuInput_IsCrossPressed(true))
         ItemMenu_SetState(&menu->state, ItemMenu_UpdateClose_method, false);
     else if (MenuInput_IsLeftRightShoulderPressed(0)) {
@@ -399,22 +399,22 @@ void ItemMenu_UpdateMain(ItemMenu *menu)
     } else {
         int vis = Min(n, 6);
         if (n < 6) {
-            int x = menu->tab == 0 ? t.itemScroll : t.equipScroll;
-            int y = menu->tab == 0 ? t.itemRow : t.equipRow;
+            int x = menu->tab == 0 ? params.itemScroll : params.equipScroll;
+            int y = menu->tab == 0 ? params.itemRow : params.equipRow;
             MenuInput_ScrollList(&x, &y, n, vis);
             if (menu->tab == 0) {
-                t.itemScroll = x;
-                t.itemRow = y;
+                params.itemScroll = x;
+                params.itemRow = y;
             } else {
-                t.equipScroll = x;
-                t.equipRow = y;
+                params.equipScroll = x;
+                params.equipRow = y;
             }
         } else if (menu->tab == 0) {
             bool dir = false;
             int r = ListCursor_Update(&menu->itemCursor, n, vis, (unsigned char *)&dir);
             if (r) {
-                t.itemScroll = menu->itemCursor.index - menu->itemCursor.row;
-                t.itemRow = menu->itemCursor.row;
+                params.itemScroll = menu->itemCursor.index - menu->itemCursor.row;
+                params.itemRow = menu->itemCursor.row;
                 if (r == 2) {
                     if (dir)
                         ScrollBar_ToTop(&menu->scrollBar);
@@ -431,8 +431,8 @@ void ItemMenu_UpdateMain(ItemMenu *menu)
             bool dir = false;
             int r = ListCursor_Update(&menu->equipCursor, n, vis, (unsigned char *)&dir);
             if (r) {
-                t.equipScroll = menu->equipCursor.index - menu->equipCursor.row;
-                t.equipRow = menu->equipCursor.row;
+                params.equipScroll = menu->equipCursor.index - menu->equipCursor.row;
+                params.equipRow = menu->equipCursor.row;
                 if (r == 2) {
                     if (dir)
                         ScrollBar_ToTop(&menu->scrollBar);
@@ -447,10 +447,10 @@ void ItemMenu_UpdateMain(ItemMenu *menu)
             }
         }
     }
-    int row = menu->tab == 0 ? t.itemRow : t.equipRow;
+    int row = menu->tab == 0 ? params.itemRow : params.equipRow;
     Pos2 pos(0.0f, (float)row * 21.0f);
     Layout_SetPartOffsetNamed(&menu->layout, g_ItemMenuShar32x32CsrPart, (const Vec2 *)&pos);
-    ItemMenu_SetParam(&menu->state, &t);
+    ItemMenu_SetParam(&menu->state, &params);
 }
 
 void ItemMenu_StaticInit(void)
@@ -575,9 +575,9 @@ inline void SetAlpha(Surface *surface, const LayoutColor &c)
         ((((int)c.word >> 24) & 0xFF) << 24) | (((v >> 16) & 0xFF) << 16) | (((v >> 8) & 0xFF) << 8) | (v & 0xFF);
 }
 
-inline void SetCol(Surface *surface, int c)
+inline void SetCol(Surface *surface, int color)
 {
-    surface->color = c;
+    surface->color = color;
 }
 
 inline void Show(Surface *surface)
@@ -786,15 +786,15 @@ FORCE_INLINE void DrawDetailMpCost(ItemMenu *itemMenu, ItemMenuParams *data, int
         }
         if (itemMenu->helpTab == 0 && itemMenu->icons[1].surface50.image >= 0) {
             Layout_ShowPart(&itemMenu->layout, 0x1B, true);
-            Pos2 p(0.0f, 0.0f);
-            Layout_ReadPartPos(&itemMenu->layout, g_ItemMenuMpNoPart, p);
-            p.x -= g_LayoutTextScale.x * 0.5f;
-            p.y += g_LayoutTextScale.y * 0.75f;
-            LayoutColor c = Layout_GetPartColorNamed(&itemMenu->layout, g_ItemMenuMpNoPart);
+            Pos2 pos(0.0f, 0.0f);
+            Layout_ReadPartPos(&itemMenu->layout, g_ItemMenuMpNoPart, pos);
+            pos.x -= g_LayoutTextScale.x * 0.5f;
+            pos.y += g_LayoutTextScale.y * 0.75f;
+            LayoutColor partColor = Layout_GetPartColorNamed(&itemMenu->layout, g_ItemMenuMpNoPart);
             memset(g_ItemDetailMpText, 0, 0x40);
             sprintf(g_ItemDetailMpText, s_fmt_02d_2, mp);
-            Layout_DrawText(
-                (Layout *)&itemMenu->layout, (const Vec2 *)&p, &g_LayoutTextScale, g_ItemDetailMpText, c.word, 16, 3);
+            Layout_DrawText((Layout *)&itemMenu->layout, (const Vec2 *)&pos, &g_LayoutTextScale, g_ItemDetailMpText,
+                partColor.word, 16, 3);
         } else
             Layout_ShowPart(&itemMenu->layout, 0x1B, false);
     }
@@ -884,8 +884,9 @@ void ItemMenu_DrawDetail(ItemMenu *itemMenu)
 
 inline void SetAlpha(Surface *surface, int c)
 {
-    int v = surface->color;
-    surface->color = (((c >> 24) & 0xFF) << 24) | (((v >> 16) & 0xFF) << 16) | (((v >> 8) & 0xFF) << 8) | (v & 0xFF);
+    int color = surface->color;
+    surface->color =
+        (((c >> 24) & 0xFF) << 24) | (((color >> 16) & 0xFF) << 16) | (((color >> 8) & 0xFF) << 8) | (color & 0xFF);
 }
 
 inline Pos2W operator+(const Pos2W &a, const Pos2W &b)
@@ -893,10 +894,10 @@ inline Pos2W operator+(const Pos2W &a, const Pos2W &b)
     return Vfpu_Vec2Add(&a, &b);
 }
 
-inline void SetPartsAlpha(Layout *layout, LayoutColor c)
+inline void SetPartsAlpha(Layout *layout, LayoutColor color)
 {
     for (int i = 0; i < layout->partCount; i++)
-        Layout_SetPartAlpha(layout, i, c);
+        Layout_SetPartAlpha(layout, i, color);
 }
 
 void ItemMenu_Update(ItemMenu *itemMenu)
@@ -911,8 +912,8 @@ void ItemMenu_Update(ItemMenu *itemMenu)
     Pos2W pos(0.0f, 0.0f);
     Layout_ReadPartPos(&itemMenu->layout, g_ItemMenuSharCsr00Part, pos);
     LayoutColor c = Layout_GetPartColorNamed(&itemMenu->layout, g_ItemMenuSharCsr00Part);
-    ItemMenuParams t = itemMenu->params;
-    int row = itemMenu->tab == 0 ? t.itemRow : t.equipRow;
+    ItemMenuParams params = itemMenu->params;
+    int row = itemMenu->tab == 0 ? params.itemRow : params.equipRow;
     Pos2W off(-1.0f, (float)row * 21.0f);
     Pos2W at = Vfpu_Vec2Add(&pos, &off);
     out = at;

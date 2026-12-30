@@ -158,8 +158,8 @@ int LayoutRes_ReturnCopy(int id, Script *copy)
         return;
     {
         int j = 0;
-        int n = res->count;
-        for (; j < n; j++) {
+        int count = res->count;
+        for (; j < count; j++) {
             if (&res->scripts[j] == (void *)copy) {
                 res->used[j] = 0;
                 res->scripts[j].reg0 = 0;

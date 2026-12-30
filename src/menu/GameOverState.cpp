@@ -51,8 +51,8 @@ void GameOverState_Dtor(void *tArg, int f)
 
 int GameOverState_Open(void)
 {
-    int r0 = GameOver_Create();
-    if (r0 == 0) {
+    int gameOver = GameOver_Create();
+    if (gameOver == 0) {
         return 0;
     }
     GameOver_Open();

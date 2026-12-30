@@ -120,9 +120,9 @@ void GameOverMenu_UpdateMain(GameOver *gameOver)
         break;
     case 1:
         if (gameOver->mob->flags & MOB_ENDED) {
-            int p = Mob_FindPart(gameOver->mob->layout, s_csr_01);
-            if (p != -1)
-                Mob_SetPartImage(gameOver->mob->layout, p, 0, -1);
+            int part = Mob_FindPart(gameOver->mob->layout, s_csr_01);
+            if (part != -1)
+                Mob_SetPartImage(gameOver->mob->layout, part, 0, -1);
             gameOver->mob->flags |= MOB_LOOPS;
             Mob_Play(gameOver->mob, -1, 0, 0);
             gameOver->loadMob->flags |= MOB_LOOPS;
@@ -169,8 +169,8 @@ void GameOverMenu_UpdateMain(GameOver *gameOver)
         gameOver->step = 0x15;
         gameOver->mob->flags &= ~MOB_LOOPS;
         Mob_Play(gameOver->mob, -1, 1, 0);
-        int n = Mob_GetLength(gameOver->mob);
-        Sound_StopVoice(g_Sound, 0, n);
+        int length = Mob_GetLength(gameOver->mob);
+        Sound_StopVoice(g_Sound, 0, length);
         break;
     case 21:
         if (gameOver->mob->flags & MOB_ENDED)
@@ -186,7 +186,7 @@ inline void GetPos(Mob *mob, Vec3Copy *position, int part)
 
 void GameOverMenu_Draw(GameOver *gameOver)
 {
-    LayoutColor c;
+    LayoutColor partColor;
     Vec3Copy p;
     int part = -1;
     switch (gameOver->choice) {
@@ -198,11 +198,11 @@ void GameOverMenu_Draw(GameOver *gameOver)
         break;
     }
     if (part > -1) {
-        c = Mob_GetPartColor(gameOver->mob->layout, part);
-        c.rgba[0] = 0xD;
-        c.rgba[1] = 0x30;
-        c.rgba[2] = 0x48;
-        Mob_SetPartColor(gameOver->mob->layout, part, c);
+        partColor = Mob_GetPartColor(gameOver->mob->layout, part);
+        partColor.rgba[0] = 0xD;
+        partColor.rgba[1] = 0x30;
+        partColor.rgba[2] = 0x48;
+        Mob_SetPartColor(gameOver->mob->layout, part, partColor);
     }
     Mob_Draw(gameOver->mob->layout, 0, 0, 0);
     if (gameOver->step == 10) {

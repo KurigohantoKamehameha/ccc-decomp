@@ -39,7 +39,8 @@ void BattleUnit_QueueHit(BattleUnit *owner, int id, int a0, int b0, int c0, int 
     owner->pendingEntries.push_back(item);
 }
 
-void BattleUnit_QueueSkillHit(BattleUnit *unit, int kind, int a, int b, int c, int d, int e, unsigned char f)
+void BattleUnit_QueueSkillHit(
+    BattleUnit *unit, int kind, int sound, int b, int effect, int action, int addsEffect, unsigned char applies)
 {
     UnitMessage m;
     UnitMessageVec z;
@@ -50,37 +51,37 @@ void BattleUnit_QueueSkillHit(BattleUnit *unit, int kind, int a, int b, int c, i
     m.mode = 0;
     m.frame = kind;
     m.source = (int)unit;
-    m.sound = a;
+    m.sound = sound;
     m.bone = b;
-    m.effect = c;
-    m.addsEffect = e;
-    m.action = d;
-    m.applies = f;
+    m.effect = effect;
+    m.addsEffect = addsEffect;
+    m.action = action;
+    m.applies = applies;
     if (kind <= 0) {
         *(UnitMessage *)&unit->skillHitFrame = m;
-        Battle *bt = Battle_Get();
-        if (bt)
-            Battle_ApplySkillHit(bt, unit);
+        Battle *battle = Battle_Get();
+        if (battle)
+            Battle_ApplySkillHit(battle, unit);
     } else
         unit->messages.push_back(m);
-    Battle *bt = Battle_Get();
-    if (bt) {
+    Battle *battle = Battle_Get();
+    if (battle) {
         int i;
-        int *cmds = bt->actions;
-        int c = bt->actionIdx[cmds];
-        if (c == 9 || c == 10) {
+        int *cmds = battle->actions;
+        int effect = battle->actionIdx[cmds];
+        if (effect == 9 || effect == 10) {
             if (!Battle_IsSkillClashFor(unit->side, 0)) {
                 i = unit->foe->side;
-                int *v = bt->helpKinds;
-                if (kind < v[i])
-                    bt->helpKinds[i] = kind;
+                int *helpKinds = battle->helpKinds;
+                if (kind < helpKinds[i])
+                    battle->helpKinds[i] = kind;
             }
-        } else if (c == 11 || c == 12) {
+        } else if (effect == 11 || effect == 12) {
             if (!Battle_IsSkillClashFor(unit->side, 1)) {
                 i = unit->foe->side;
-                int *v = bt->helpKinds;
-                if (kind - 0x89 < v[i])
-                    bt->helpKinds[i] = kind - 0x89;
+                int *helpKinds = battle->helpKinds;
+                if (kind - 0x89 < helpKinds[i])
+                    battle->helpKinds[i] = kind - 0x89;
             }
         }
     }
@@ -116,13 +117,13 @@ int BattleUnit_RunShotEvents(BattleUnit *unit)
     return 0;
 }
 
-inline void Set(GameCamera *self, int id, bool a, const Vec3W &pos, float ang)
+inline void Set(GameCamera *self, int id, bool camAnimLoop, const Vec3W &pos, float ang)
 {
     GameCamera_SetMode(self, 12, 0);
     self->camAnim = id;
     self->camAnimTime = 0.0f;
     self->camAnimPaused = false;
-    self->camAnimLoop = a;
+    self->camAnimLoop = camAnimLoop;
     self->moveTarget = pos;
     self->moveYaw = ang;
     self->moveScale = 1.0f;
@@ -133,8 +134,9 @@ int BattleUnit_StartShot(BattleUnit *unit, int id, int pri, int c, int d)
 {
     Battle *battle = (Battle_Get());
     if (battle) {
-        int k = battle->GetAction(battle->actionIdx);
-        if ((k == 0xB || k == 0xC) && ((k == 0xB && unit->side == 0) || (k == 0xC && unit->side == 1)))
+        int action = battle->GetAction(battle->actionIdx);
+        if ((action == 0xB || action == 0xC) &&
+            ((action == 0xB && unit->side == 0) || (action == 0xC && unit->side == 1)))
             return 0;
     }
     int cur = g_Camera->shotPriority;
@@ -144,11 +146,11 @@ int BattleUnit_StartShot(BattleUnit *unit, int id, int pri, int c, int d)
             g_Camera->shotPriority = pri;
             if (d) {
                 Pos3 dir;
-                Pos3 v(0.0f, 0.0f, 1.0f);
+                Pos3 pos(0.0f, 0.0f, 1.0f);
                 GameCamera *cam = g_Camera;
                 int n = (int)CamBank_Find((CamBank *)unit->camBank, id);
                 BattleUnit_GetForward(unit, (Vec3 *)&dir);
-                Set(cam, n, false, *(Vec3W *)&unit->position, Vec3_YawDiff(&v, &dir));
+                Set(cam, n, false, *(Vec3W *)&unit->position, Vec3_YawDiff(&pos, &dir));
                 if (unit->side >= 2)
                     BattleUnit_SetTurnTarget(unit, 0, 0);
             } else {
@@ -159,11 +161,11 @@ int BattleUnit_StartShot(BattleUnit *unit, int id, int pri, int c, int d)
                         if (rec.freezeFrames > 0) {
                             battle->freezeFrames = rec.freezeFrames;
                             battle->timeFlags |= BATTLE_TIME_FROZEN;
-                            int t = rec.delay;
-                            int sd = unit->side;
-                            battle->nextShotDelay = t;
+                            int delay = rec.delay;
+                            int side = unit->side;
+                            battle->nextShotDelay = delay;
                             battle->nextShotId = id;
-                            battle->nextShotUnit = sd;
+                            battle->nextShotUnit = side;
                         } else {
                             battle->shotUnit = unit;
                             if (id >= 0) {
@@ -338,14 +340,14 @@ int BattleUnit_StartFreeze(BattleUnit *unit, int freezeFrames, int p2)
     if (freezeFrames <= 0) {
         return 0;
     }
-    Battle *r0 = Battle_Get();
-    if (r0 == 0) {
+    Battle *battle = Battle_Get();
+    if (battle == 0) {
         return 0;
     }
     int r1 = BattleUnit_CheckCond(unit, p2);
     if (r1 != 0) {
-        r0->freezeFrames = freezeFrames;
-        r0->timeFlags = (r0->timeFlags | BATTLE_TIME_FROZEN);
+        battle->freezeFrames = freezeFrames;
+        battle->timeFlags = (battle->timeFlags | BATTLE_TIME_FROZEN);
         return r1;
     }
     return r1;
@@ -390,13 +392,13 @@ int BattleUnit_StartSlow(BattleUnit *unit, int slowFrames, int slowRate, int p3)
     }
     int r0 = BattleUnit_CheckCond(unit, p3);
     if (r0 != 0) {
-        Battle *r1 = Battle_Get();
-        if (r1 == 0) {
+        Battle *battle = Battle_Get();
+        if (battle == 0) {
             return r0;
         }
-        r1->slowFrames = slowFrames;
-        r1->timeFlags = (r1->timeFlags | BATTLE_TIME_SLOW);
-        r1->slowRate = slowRate;
+        battle->slowFrames = slowFrames;
+        battle->timeFlags = (battle->timeFlags | BATTLE_TIME_SLOW);
+        battle->slowRate = slowRate;
         return r0;
     }
     return r0;
@@ -924,9 +926,9 @@ int BattleUnit_ChangeField(BattleUnit *unit, int a, int b)
                             unit->foe->ClearEffect(0, 0x1B);
                     }
                 }
-                void *p = (void *)BattleEffect_GetField(kk);
-                if (p)
-                    FieldMap_RestoreBloom((FieldMap *)p);
+                void *field = (void *)BattleEffect_GetField(kk);
+                if (field)
+                    FieldMap_RestoreBloom((FieldMap *)field);
                 Battle_BindFieldTint(bt);
                 if (a != -1) {
                     if (unit->side == 0 && k == 1)
@@ -972,11 +974,11 @@ int BattleUnit_RunScreenFadeEvents(BattleUnit *unit)
     return 0;
 }
 
-int BattleUnit_StartScreenFade(BattleUnit *unit, int a, int b, int c, int mode, int k)
+int BattleUnit_StartScreenFade(BattleUnit *unit, int from, int b, int length, int mode, int k)
 {
-    Battle *bt = Battle_Get();
-    if (bt) {
-        int act = Battle_CurAction(bt);
+    Battle *battle = Battle_Get();
+    if (battle) {
+        int act = Battle_CurAction(battle);
         if (act == 11 || act == 12) {
             if (act == 11 && unit->side == 0)
                 return 0;
@@ -990,14 +992,14 @@ int BattleUnit_StartScreenFade(BattleUnit *unit, int a, int b, int c, int mode, 
         return 0;
     if (mode == 0) {
         g_BattleFadeEffect->time = 0;
-        g_BattleFadeEffect->length = c;
-        g_BattleFadeEffect->from = a;
+        g_BattleFadeEffect->length = length;
+        g_BattleFadeEffect->from = from;
         g_BattleFadeEffect->to = b;
         g_BattleFadeEffect->blend = -1;
     } else if (mode == 1) {
         PrimFilter_SetFlags(2);
         g_BattleFadeEffect->time = 0;
-        g_BattleFadeEffect->length = c;
+        g_BattleFadeEffect->length = length;
         g_BattleFadeEffect->from = -1;
         g_BattleFadeEffect->to = 0xFFFFFF;
         g_BattleFadeEffect->blend = 0x10003;
@@ -1100,12 +1102,12 @@ int BattleUnit_RunFieldFadeEvents(BattleUnit *unit)
 
 int BattleUnit_StartFieldFade(BattleUnit *unit, int a, int b, int c)
 {
-    Battle *bt = Battle_Get();
-    if (!bt) {
+    Battle *battle = Battle_Get();
+    if (!battle) {
         return 0;
     }
     {
-        int act = Battle_CurAction(bt);
+        int act = Battle_CurAction(battle);
         if (act == 11 || act == 12) {
             if (act == 11 && unit->side == 0) {
                 return 0;
@@ -1274,20 +1276,20 @@ struct MoveToBattle {
 
 inline void Normalize(Pos3 &d, const Pos3 &a)
 {
-    Pos3 t;
-    Vfpu_Vec3Normalize(&t, &a);
-    d.x = t.x;
-    d.y = t.y;
-    d.z = t.z;
+    Pos3 pos;
+    Vfpu_Vec3Normalize(&pos, &a);
+    d.x = pos.x;
+    d.y = pos.y;
+    d.z = pos.z;
 }
 
 inline void Scale(Pos3 &d, const Pos3 &a, float k)
 {
-    Pos3 t;
-    Vfpu_Vec3Scale(&t, &a, k);
-    d.x = t.x;
-    d.y = t.y;
-    d.z = t.z;
+    Pos3 pos;
+    Vfpu_Vec3Scale(&pos, &a, k);
+    d.x = pos.x;
+    d.y = pos.y;
+    d.z = pos.z;
 }
 
 inline void Add(Pos3 &d, const Pos3 &a, const Pos3 &b)
@@ -1305,8 +1307,8 @@ int BattleUnit_MoveTo(BattleUnit *unit, int mode, int kind, int id, float x, flo
 {
     MoveToBattle *battle = (MoveToBattle *)Battle_Get();
     if (battle) {
-        int k = battle->At(battle->actionIdx);
-        if ((k == 0xB || k == 0xC) && ((k == 0xB && unit->side == 0) || (k == 0xC && unit->side == 1)))
+        int At = battle->At(battle->actionIdx);
+        if ((At == 0xB || At == 0xC) && ((At == 0xB && unit->side == 0) || (At == 0xC && unit->side == 1)))
             return 0;
     }
     if (!BattleUnit_CheckCond(unit, id))

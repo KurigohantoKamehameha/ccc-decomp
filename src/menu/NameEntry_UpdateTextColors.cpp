@@ -69,9 +69,9 @@ void NameEntry_UpdateTextColors(NameEntry *entry)
         if (entry->tableMode == 3) {
             P2 at;
             if (NameEntry_FindKanjiRow(entry, (const char *)(*(void **)&entry->kanjiKey), (unsigned int *)&at) == 1) {
-                int n = CharTable_GetRowLength(&entry->kanjiTable, at.x);
+                int rowLength = CharTable_GetRowLength(&entry->kanjiTable, at.x);
                 int total = 0, col = 0, row = 0;
-                for (int i = entry->kanjiScroll * 20 + 1; i < n; i++) {
+                for (int i = entry->kanjiScroll * 20 + 1; i < rowLength; i++) {
                     char buf[4];
                     char *ch = 0;
                     if (CharTable_Get((int)&entry->kanjiTable, &ch, at.x, i) == 1) {

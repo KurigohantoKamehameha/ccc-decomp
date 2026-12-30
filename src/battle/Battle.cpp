@@ -128,8 +128,8 @@ void Battle_SetupTurn(Battle *view)
         for (int i = 0; i < 4; i++) {
             bool has = At(view->units, i) != 0;
             if (has) {
-                BattleUnit *ew = At(view->units, i);
-                Actor_SetBlinkMode(ew->actor, 2);
+                BattleUnit *unit = At(view->units, i);
+                Actor_SetBlinkMode(unit->actor, 2);
             }
         }
     } else {
@@ -145,8 +145,8 @@ void Battle_SetupTurn(Battle *view)
         for (int i = 0; i < 4; i++) {
             bool has = 0 != At(view->units, i);
             if (has) {
-                BattleUnit *ew = At(view->units, i);
-                Actor_SetBlinkMode(ew->actor, 0);
+                BattleUnit *unit = At(view->units, i);
+                Actor_SetBlinkMode(unit->actor, 0);
             }
         }
     }
@@ -344,14 +344,14 @@ void Battle_ReleaseMemory(void)
 
 void Battle_HandleSuspend(void)
 {
-    unsigned char a = g_BattleSuspendRequested, b = g_BattleResumeRequested;
+    unsigned char battleSuspendRequested = g_BattleSuspendRequested, b = g_BattleResumeRequested;
     g_BattleSuspendRequested = 0;
     g_BattleResumeRequested = 0;
     void *battle = Battle_Get();
     if (battle) {
         if (b)
             Battle_OnResume((Battle *)battle);
-        else if (a || g_BattleSuspended)
+        else if (battleSuspendRequested || g_BattleSuspended)
             Battle_OnSuspend((Battle *)battle);
     }
 }
@@ -396,15 +396,15 @@ int Battle_IsKind2FPair(void)
 
 int Battle_ShowsTurnLimit(void)
 {
-    Battle *r0 = Battle_Get();
-    if (r0 == 0) {
+    Battle *battle = Battle_Get();
+    if (battle == 0) {
         return 0;
     }
-    if (r0->turnLimit <= 0) {
+    if (battle->turnLimit <= 0) {
         return 0;
     }
-    int r1 = Battle_IsAutoBattle();
-    if (r1 != 0) {
+    int isAutoBattle = Battle_IsAutoBattle();
+    if (isAutoBattle != 0) {
         return 0;
     }
     return 1;
@@ -468,10 +468,10 @@ bool Battle_New(BattleParam *battleParam)
     if (!g_Battle) {
         Battle_NewStub();
         Battle *r = 0;
-        Battle *p = (Battle *)Mem_New(sizeof(Battle));
-        if (p) {
-            Battle_Ctor(p, (int)battleParam);
-            r = p;
+        Battle *battle = (Battle *)Mem_New(sizeof(Battle));
+        if (battle) {
+            Battle_Ctor(battle, (int)battleParam);
+            r = battle;
         }
         g_Battle = r;
     }
@@ -919,12 +919,12 @@ bool Battle_CheckDown(Battle *battle, bool quick)
             n++;
             if (!quick && i == 1 && 1 == n) {
                 unit = l.At(i);
-                int v = EnemyId_GetKillCount(unit->kind);
-                if (v != -1) {
+                int killCount = EnemyId_GetKillCount(unit->kind);
+                if (killCount != -1) {
                     BattleUnit *unit = l.At(i);
                     if (unit) {
                         up = EnemyId_GetRank(BattleUnit_GetCharaId(unit), unit->kind) <
-                             (EnemyId_GetRankForKills(BattleUnit_GetCharaId(unit), v + 1));
+                             (EnemyId_GetRankForKills(BattleUnit_GetCharaId(unit), killCount + 1));
                     }
                 }
             }
@@ -1268,19 +1268,19 @@ inline int Both(Battle *battle, int *k, Actor *actor)
 int Battle_GetVsType(Battle *battle)
 {
     int kinds[4];
-    BattleUnit **us = battle->units;
+    BattleUnit **units = battle->units;
     BattleUnit *u;
     int k;
     for (int i = 0; i < 4; i++) {
         k = -1;
-        if (Has(us, i)) {
-            u = At(us, i);
+        if (Has(units, i)) {
+            u = At(units, i);
             k = u->kind;
         }
         kinds[i] = k;
     }
-    BattleUnit *unit = us[0];
-    BattleUnit *c = us[1];
+    BattleUnit *unit = units[0];
+    BattleUnit *c = units[1];
     int ka = -1;
     if (unit)
         ka = Chara_GetKind(unit->actor);
@@ -1403,9 +1403,9 @@ FORCE_INLINE void UpdateRunningBattle(Battle *battle, int v)
 {
     Script_Update((Script *)battle->script, 1);
     if (v != 3) {
-        int t = BattleEffect_GetField(v);
-        if (t)
-            FieldMap_Update((FieldMapView *)t);
+        int field = BattleEffect_GetField(v);
+        if (field)
+            FieldMap_Update((FieldMapView *)field);
     }
     for (int i = 0; i < 4; i++)
         if (battle->unitArray.Has(i))
@@ -1499,10 +1499,10 @@ void Battle_Update(Battle *battle)
             }
             stop = 1;
         } else if (battle->timeFlags & BATTLE_TIME_SLOW) {
-            int n = --battle->slowFrames;
-            if (n < 0)
+            int slowFrames = --battle->slowFrames;
+            if (slowFrames < 0)
                 battle->timeFlags &= ~BATTLE_TIME_SLOW;
-            else if (n % battle->slowRate)
+            else if (slowFrames % battle->slowRate)
                 stop = 1;
         }
         if (battle->stateFlags & BATTLE_STEP_HOUGU_FIELD_END)
@@ -1722,14 +1722,14 @@ int Battle_Load(Battle *view)
     BattleEffect_SetHouguFieldIds(snd, n);
     Battle_LoadStub(view);
     Battle_GetUnitPositions(view, 3, (UnitPosition *)pos);
-    FieldMap *h2 = (FieldMap *)BattleEffect_GetField(0);
+    FieldMap *field = (FieldMap *)BattleEffect_GetField(0);
     for (int i = 0; i < 4; i++) {
         int has = view->unitArray.At(i) != 0;
         if (has) {
             BattleUnit *unit;
-            if (h2) {
+            if (field) {
                 unit = view->unitArray.At(i);
-                unit->fieldLink = (int)h2->extraFile;
+                unit->fieldLink = (int)field->extraFile;
             }
             unit = view->unitArray.At(i);
             unit->position = pos[i];
@@ -1813,7 +1813,7 @@ static inline void ScaleExpByLevel(int aa, int l1, int l0, int ex, int &v)
 }
 
 static inline void FillBattleResult(
-    Battle *battle, BattleResultInfo &z, BattleUnitArray &l, int l1, int one, int kd, int m1)
+    Battle *battle, BattleResultInfo &z, BattleUnitArray &l, int level, int one, int kind, int m1)
 {
     for (int i = 0; i < 4; i++) {
         BattleUnit *unit = l.At(i);
@@ -1845,13 +1845,13 @@ static inline void FillBattleResult(
         else if (k == 2)
             BattleUnit_PlayVoice(l.u[0], 0x1B, 0);
     }
-    z.level = l1;
+    z.level = level;
     z.exp = battle->rewardExp;
     z.money = battle->rewardMoney;
     z.dropCategory = battle->dropCategory;
     z.dropItem = battle->dropItem;
     z.dropCount = one;
-    z.kind = kd;
+    z.kind = kind;
     BattleHud_StartResult(battle->hud, z);
 }
 
@@ -1881,62 +1881,62 @@ void Battle_StartResult(Battle *battle)
         mm = 0;
         aa = 0;
         zz = 0;
-        BattleUnitArray &l = battle->unitArray;
-        if (l.u[0]->GetKind() == CHARA_SABER || l.u[0]->GetKind() == CHARA_CASTER ||
-            l.u[0]->GetKind() == CHARA_ARCHER || l.u[0]->GetKind() == CHARA_GILGAMESH) {
+        BattleUnitArray &unitArray = battle->unitArray;
+        if (unitArray.u[0]->GetKind() == CHARA_SABER || unitArray.u[0]->GetKind() == CHARA_CASTER ||
+            unitArray.u[0]->GetKind() == CHARA_ARCHER || unitArray.u[0]->GetKind() == CHARA_GILGAMESH) {
             bool z0 = 0;
             for (int j = 0; j < 6; j++) {
-                int sk = Chara_GetExtraSkill(l.u[0]->actor, j, z0);
-                if (SkillData_Get0E(sk) == 0x1A) {
-                    if (SkillData_Get12(sk) == 0x29)
-                        mm = SkillData_Get10(sk);
-                    else if (SkillData_Get12(sk) == 0x2C) {
-                        int p = SkillData_Get10(sk);
-                        int h = Chara_GetMaxMp(l.u[0]->actor);
+                int extraSkill = Chara_GetExtraSkill(unitArray.u[0]->actor, j, z0);
+                if (SkillData_Get0E(extraSkill) == 0x1A) {
+                    if (SkillData_Get12(extraSkill) == 0x29)
+                        mm = SkillData_Get10(extraSkill);
+                    else if (SkillData_Get12(extraSkill) == 0x2C) {
+                        int p = SkillData_Get10(extraSkill);
+                        int h = Chara_GetMaxMp(unitArray.u[0]->actor);
                         h = (int)((float)(h * p) / 100.0f);
-                        Chara_AddMp(l.u[0]->actor, h);
-                    } else if (SkillData_Get12(sk) == 0x2B) {
-                        int p = SkillData_Get10(sk);
-                        int h = Chara_GetMaxHp(l.u[0]->actor);
+                        Chara_AddMp(unitArray.u[0]->actor, h);
+                    } else if (SkillData_Get12(extraSkill) == 0x2B) {
+                        int p = SkillData_Get10(extraSkill);
+                        int h = Chara_GetMaxHp(unitArray.u[0]->actor);
                         h = (int)((float)(h * p) / 100.0f);
-                        Chara_AddHp(l.u[0]->actor, h);
-                    } else if (SkillData_Get12(sk) == 0x28)
-                        zz = SkillData_Get10(sk);
-                    else if (SkillData_Get12(sk) == 0x2A)
-                        aa = SkillData_Get10(sk);
+                        Chara_AddHp(unitArray.u[0]->actor, h);
+                    } else if (SkillData_Get12(extraSkill) == 0x28)
+                        zz = SkillData_Get10(extraSkill);
+                    else if (SkillData_Get12(extraSkill) == 0x2A)
+                        aa = SkillData_Get10(extraSkill);
                 }
             }
         }
         int l1 = 1, l0;
-        if (l.u[2])
-            l1 = Chara_GetLevel(l.u[2]->actor);
-        if (l.u[3])
-            l0 = Chara_GetLevel(l.u[3]->actor);
+        if (unitArray.u[2])
+            l1 = Chara_GetLevel(unitArray.u[2]->actor);
+        if (unitArray.u[3])
+            l0 = Chara_GetLevel(unitArray.u[3]->actor);
         else
-            l0 = Chara_GetLevel(l.u[1]->actor);
+            l0 = Chara_GetLevel(unitArray.u[1]->actor);
         int one = 0;
-        if (l.u[2]) {
+        if (unitArray.u[2]) {
             a = 0;
             b = 0;
-            Master_GetEquipMpEffects(l.u[2]->actor, &a, &b, 0);
-            one = l.u[2]->kind == 1;
+            Master_GetEquipMpEffects(unitArray.u[2]->actor, &a, &b, 0);
+            one = unitArray.u[2]->kind == 1;
         }
-        int kd = GetResultRow(l.u[0]);
-        BattleUnit *foe = l.u[1];
-        int ex = Chara_GetExp(foe->actor);
+        int resultRow = GetResultRow(unitArray.u[0]);
+        BattleUnit *foe = unitArray.u[1];
+        int exp = Chara_GetExp(foe->actor);
         int v = 0;
-        ScaleExpByLevel(aa, l1, l0, ex, v);
+        ScaleExpByLevel(aa, l1, l0, exp, v);
         v = Max(v, 0);
         battle->rewardExp = v;
         battle->rewardExp = Clamp(battle->rewardExp, 0, 99999);
-        int g = (int)((float)(Chara_GetMoney(l.u[1]->actor) * 100) / 100.0f);
+        int g = (int)((float)(Chara_GetMoney(unitArray.u[1]->actor) * 100) / 100.0f);
         if (!Save_GetDifficulty())
             g = (int)((float)g * 125.0f / 100.0f);
         if (zz > 0)
             g = (int)((float)g * ((float)(zz + 100) / 100.0f));
         battle->rewardMoney = g;
-        int r = Chara_GetDropRate(l.u[1]->actor);
-        int lk = Chara_GetLuck(l.u[0]->actor);
+        int r = Chara_GetDropRate(unitArray.u[1]->actor);
+        int luck = Chara_GetLuck(unitArray.u[0]->actor);
         float m;
         if (!Save_GetDifficulty())
             m = 1.25f;
@@ -1944,29 +1944,29 @@ void Battle_StartResult(Battle *battle)
             m = 1.0f;
         int x;
         {
-            int y = (int)((float)(r * (lk + 0xFF)) / 255.0f * (float)(mm + 100) / 100.0f * m);
+            int y = (int)((float)(r * (luck + 0xFF)) / 255.0f * (float)(mm + 100) / 100.0f * m);
             x = Clamp(y, 0, 100);
         }
         {
-            Rng rn;
-            if (x >= RollPercent(rn)) {
-                float q = (float)Chara_GetRareDropRate(l.u[1]->actor) / 255.0f;
-                int w = (int)(q * 100.0f) >= RollPercent(rn);
-                int it = Chara_GetDropKind(l.u[1]->actor, w);
-                int n = Clamp(Chara_GetDropId(l.u[1]->actor, w), 0, 5);
-                battle->dropCategory = it;
+            Rng rng;
+            if (x >= RollPercent(rng)) {
+                float q = (float)Chara_GetRareDropRate(unitArray.u[1]->actor) / 255.0f;
+                int w = (int)(q * 100.0f) >= RollPercent(rng);
+                int dropKind = Chara_GetDropKind(unitArray.u[1]->actor, w);
+                int n = Clamp(Chara_GetDropId(unitArray.u[1]->actor, w), 0, 5);
+                battle->dropCategory = dropKind;
                 battle->dropItem = n;
                 battle->dropCount = 1;
                 if (battle->dropCategory != -1 && battle->dropItem != -1 && battle->dropCount > 0)
                     Inventory_Add(battle->dropCategory, battle->dropItem, battle->dropCount);
             }
         }
-        int m1 = EnemyId_GetIndex(l.u[1]->kind);
-        if (m1 != -1) {
-            g_Save.enemyKills[m1]++;
-            g_Save.enemyKills[m1] = Clamp(g_Save.enemyKills[m1], 0, 255);
+        int index = EnemyId_GetIndex(unitArray.u[1]->kind);
+        if (index != -1) {
+            g_Save.enemyKills[index]++;
+            g_Save.enemyKills[index] = Clamp(g_Save.enemyKills[index], 0, 255);
         }
-        FillBattleResult(battle, z, l, l1, one, kd, m1);
+        FillBattleResult(battle, z, unitArray, l1, one, resultRow, index);
     }
 }
 

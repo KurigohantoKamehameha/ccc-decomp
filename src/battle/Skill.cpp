@@ -182,9 +182,9 @@ inline void Hit::Fill(SkillParams *skillParams)
     skill = SkillData_Get10(skillParams->id);
 }
 
-inline void Set(Hit &h, int v, SkillParams *skillParams, int t, void *c)
+inline void Set(Hit &h, int skill, SkillParams *skillParams, int t, void *c)
 {
-    h.skill = v;
+    h.skill = skill;
     h.reduction = skillParams->reduction ? 2 : 0;
     h.preview = skillParams->preview;
     h.canCrit = 0;
@@ -201,11 +201,11 @@ static inline void SetupHit(void *actor, SkillParams *zzr, int *type, int want, 
 {
     int *tp = type;
     h.skill = SkillData_Get10(zzr->id);
-    int fl = zzr->reduction;
-    unsigned char f0 = zzr->preview;
+    int reduction = zzr->reduction;
+    unsigned char preview = zzr->preview;
     int kind = *tp;
     int md = 0;
-    if (fl)
+    if (reduction)
         md = 2;
     h.reduction = md;
     h.preview = zzr->preview;
@@ -241,11 +241,11 @@ bool Skill_Apply(void *self, void *actor, SkillParams *zzr, int *type)
         int want = 0x21;
         Hit h;
         SetupHit(actor, zzr, type, want, h);
-        bool v = Damage_CalcPhysical(self, actor, (DamageView *)&h);
+        bool physical = Damage_CalcPhysical(self, actor, (DamageView *)&h);
         int a = h.hp, b = h.mp;
         zzr->hp = a;
         zzr->mp = b;
-        ret = v;
+        ret = physical;
         if (h.preview) {
             a = 0;
             b = 0;

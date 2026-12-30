@@ -235,12 +235,12 @@ void SaveMenu_LoadAssets(SaveMenu *menu)
 
 void SaveMenu_Update(SaveMenu *menu)
 {
-    int m = menu->view;
-    if (m == 1)
+    int view = menu->view;
+    if (view == 1)
         SaveMenu_UpdateMain(menu);
-    else if (m == 0)
+    else if (view == 0)
         SaveMenu_UpdateTwoEntryMain(menu);
-    else if (m == 2)
+    else if (view == 2)
         SaveMenu_UpdateAutoSave(menu);
 }
 
@@ -320,8 +320,8 @@ void SaveMenu_UpdateAutoSave(SaveMenu *menu)
 void SaveMenu_MoveCursorPart(SaveMenu *menu)
 {
     Vec4 v;
-    int *n = &menu->params.cursor;
-    float y = *n * 21.0f;
+    int *cursor = &menu->params.cursor;
+    float y = *cursor * 21.0f;
     v.x = 0.0f;
     v.y = y;
     Layout_SetPartOffsetNamed(&menu->layout, s_shar_32x32_00_5, (const Vec2 *)&v);
@@ -513,11 +513,11 @@ FORCE_INLINE void HandleSaveMenuInput(SaveMenu *menu)
         Se_Play(SE_CANCEL);
     } else {
         int old = r.cursor;
-        int k = MenuInput_SelectUpDownWrap((Selection *)&r.cursor, menu->entryCount, 0);
+        int moved = MenuInput_SelectUpDownWrap((Selection *)&r.cursor, menu->entryCount, 0);
         if (old != r.cursor) {
-            if (k == 1)
+            if (moved == 1)
                 Layout_PlayMotion(&menu->layout, 2, 1, 0);
-            else if (k == 2)
+            else if (moved == 2)
                 Layout_PlayMotion(&menu->layout, 1, 1, 0);
         }
     }
@@ -877,12 +877,12 @@ void SaveMenu_Draw(SaveMenu *menu)
     while (i <= 4) {
         if (i == *sel) {
             const char *name = g_SaveMenuSelectedParts[i];
-            LayoutColor c = Layout_GetPartColorNamed(&menu->layout, name);
-            if (!(c.rgba[0] == 0x96 && c.rgba[1] == 0x96 && c.rgba[2] == 0x96)) {
-                c.rgba[0] = 0xD;
-                c.rgba[1] = 0x30;
-                c.rgba[2] = 0x48;
-                Layout_SetPartColorNamed(&menu->layout, name, c);
+            LayoutColor color = Layout_GetPartColorNamed(&menu->layout, name);
+            if (!(color.rgba[0] == 0x96 && color.rgba[1] == 0x96 && color.rgba[2] == 0x96)) {
+                color.rgba[0] = 0xD;
+                color.rgba[1] = 0x30;
+                color.rgba[2] = 0x48;
+                Layout_SetPartColorNamed(&menu->layout, name, color);
             }
             break;
         }
@@ -891,12 +891,12 @@ void SaveMenu_Draw(SaveMenu *menu)
     for (unsigned int i = 0; i <= 4; ++i) {
         if (i == *sel) {
             const char *name = g_SaveMenuParts[i];
-            LayoutColor c = Layout_GetPartColorNamed(&menu->layout, name);
-            if (!(c.rgba[0] == 0x96 && c.rgba[1] == 0x96 && c.rgba[2] == 0x96)) {
-                c.rgba[0] = 0xD;
-                c.rgba[1] = 0x30;
-                c.rgba[2] = 0x48;
-                Layout_SetPartColorNamed(&menu->layout, name, c);
+            LayoutColor color = Layout_GetPartColorNamed(&menu->layout, name);
+            if (!(color.rgba[0] == 0x96 && color.rgba[1] == 0x96 && color.rgba[2] == 0x96)) {
+                color.rgba[0] = 0xD;
+                color.rgba[1] = 0x30;
+                color.rgba[2] = 0x48;
+                Layout_SetPartColorNamed(&menu->layout, name, color);
             }
             break;
         }
@@ -909,8 +909,8 @@ void SaveMenu_Draw(SaveMenu *menu)
     if (g_SystemDialog && !SystemDialog_IsBusy(g_SystemDialog)) {
         int k = *sel;
         Vec2A p;
-        LayoutColor c = Layout_GetPartRgbOverride(&menu->layout, Layout_FindPart(&menu->layout, s_stm_cgr_00_00));
-        if (c.rgba[0] == 0x96 && c.rgba[1] == 0x96 && c.rgba[2] == 0x96 && k == 0)
+        LayoutColor color = Layout_GetPartRgbOverride(&menu->layout, Layout_FindPart(&menu->layout, s_stm_cgr_00_00));
+        if (color.rgba[0] == 0x96 && color.rgba[1] == 0x96 && color.rgba[2] == 0x96 && k == 0)
             k = 5;
         if (SaveMenu_HasTwoEntries(menu) && k == 1)
             k = 2;
@@ -950,12 +950,12 @@ void SaveMenu_UpdateOpen(SaveMenu *menu)
             FadeRect_SetDuration(&menu->fade, Layout_GetLayer(&menu->layout));
         }
         if (!SaveMenu_CanSaveHere(menu)) {
-            LayoutColor c;
-            c.word = 0xFF969696;
+            LayoutColor color;
+            color.word = 0xFF969696;
             int part = Layout_FindPart(&menu->layout, s_stm_cgr_00_00);
 
-            Layout_OverridePartRgb(&menu->layout, part, c);
-            Layout_OverridePartRgb(&menu->layout, Layout_FindPart(&menu->layout, s_stm_cgr_01_00), c);
+            Layout_OverridePartRgb(&menu->layout, part, color);
+            Layout_OverridePartRgb(&menu->layout, Layout_FindPart(&menu->layout, s_stm_cgr_01_00), color);
         }
         Layout_PlayMotion(&menu->layout, 0, 1, 0);
         MenuIndicator_Init(&menu->indicator);

@@ -96,10 +96,10 @@ inline void SubC(Pos3W &o, const Pos3W &a, const Pos3W &b)
     o.z = ((Fv *)&r)->v[2];
 }
 
-inline void Get(Pos3W &o, Unit *unit, Mtx &m)
+inline void Get(Pos3W &pos, Unit *unit, Mtx &m)
 {
     Bone(unit, m);
-    Copy(o, m.pos);
+    Copy(pos, m.pos);
 }
 
 inline Unit *Uls2(Unit **b, int i)
@@ -112,12 +112,12 @@ void Battle_GetAxis(Battle *battle, Pos3W *dir, Pos3W *mid)
     Pos3W sum, half, n;
     Pos3W *ps = &sum;
     Mtx m;
-    Pos3W p0, p1;
-    Pos3W *w0 = &p0;
-    Ls &us = battle->units;
+    Pos3W pos, p1;
+    Pos3W *w0 = &pos;
+    Ls &units = battle->units;
     Unit *foe;
     int z0 = 0, z1 = 1;
-    Get(p0, Uls2(battle->units.u, 0), m);
+    Get(pos, Uls2(battle->units.u, 0), m);
     foe = Uls2(battle->units.u, 1);
     Get(p1, foe, m);
     Pos3W *w1 = &p1;
@@ -128,8 +128,8 @@ void Battle_GetAxis(Battle *battle, Pos3W *dir, Pos3W *mid)
     Add(sum, *w1, half);
     *mid = sum;
     if (foe) {
-        int k = foe->kind;
-        if (k == 0x70 || k == 0x71 || k == 0x72 || k == 0x73 || k == 0x74) {
+        int kind = foe->kind;
+        if (kind == 0x70 || kind == 0x71 || kind == 0x72 || kind == 0x73 || kind == 0x74) {
             Pos3W half2, n2;
             Normalize(n2, *dir);
             Mul(half2, n2, 0.6f);
