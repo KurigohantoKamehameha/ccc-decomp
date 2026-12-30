@@ -1,0 +1,83 @@
+# Plan for the port
+
+What the owner wants from the port and in which order. Read this before starting on anything in `port/`, and claim a part with the
+owner first. Tick a box only when it works in the running program.
+
+**Ask the owner before adding a feature or an option that is not listed here.**
+
+## Rules for all of it
+
+- Lightweight and portable. The 32-bit PC version is the base of every later port, older consoles included.
+- Operating system and library code only in `platform/<name>/`, behind `platform.h`. A platform that lacks something (a keyboard, a second
+  monitor, a renderer) says so, and the option is greyed out or left away.
+- The PSP build stays byte-identical. Changes in `src/` go behind `CCC_PORT`.
+- Settings are saved in a file of their own, not in the game's saves, and without assuming a byte order.
+- No game data in the repository, and none in a program that is handed out.
+
+## Order
+
+1. [ ] The whole Japanese game playable from start to finish
+2. [ ] Renderer for graphics cards
+3. [ ] Keyboard, mouse and text input; button symbols
+4. [ ] PC Settings
+5. [ ] Better 2D pictures, font and movies
+6. [ ] English, and changing the language in the game
+7. [ ] Installer; game data out of the executable
+8. [ ] 64-bit, then macOS
+
+Parts of 3 to 6 can be done side by side. PC Settings gets each option when the feature behind it works; there are no options without effect.
+
+## Input
+
+- [ ] Proper keyboard and mouse control everywhere: the field, menus, battles, dungeons, dialogs. Today the keys and two mouse buttons
+      only stand in for PSP buttons.
+- [ ] Mouse in menus: pointing selects, left click confirms, right click goes back, the wheel scrolls.
+- [ ] Typing with the system's own input methods (Windows IME for Japanese, and every other keyboard layout) wherever the game asks for text.
+- [ ] The on-screen keyboard depends on the device in use: with a keyboard the player types and it does not appear, with a controller it
+      appears as in the original.
+- [ ] Button symbols for PlayStation, Xbox, and mouse and keyboard. They follow the device used last, also inside texts and tutorials.
+
+## Picture
+
+- [ ] 3D drawn at the output resolution, 4K included.
+- [ ] 2D pictures enlarged: replacement pictures made beforehand by an optional AI step in the installer, a light filter for everyone else.
+- [ ] A sharp font for text, and Anime4K for movies.
+- [ ] Any resolution. It follows the monitor by itself and can be changed.
+- [ ] Any aspect ratio: 16:9, 16:10, 4:3, 3:2, ultrawide and others. It follows the monitor by itself and can be changed. 16:9 is the
+      original, comes first in the list and is the recommended one. Black bars fill the rest where picture and monitor differ.
+- [ ] 60 and 120 frames per second.
+- [ ] Choice of renderer: Vulkan, OpenGL and others.
+
+Things to know:
+
+- The PSP's screen has 480x272 points, which is 30:17 and slightly narrower than 16:9.
+- The game draws every second refresh, 30 pictures per second, and counts time in pictures. More pictures need steps in between for
+  cameras, models and effects; running the game's own loop faster would speed up the game.
+- Blur, glow and other effects that read the screen back were made for the small picture and need their own scale.
+- Menus are built from pieces laid edge to edge. Enlarged one by one they show thin lines between them.
+- Wider pictures show parts of a scene that were never meant to be seen, and full-screen 2D pictures do not fill them.
+
+## PC Settings
+
+An entry "PC Settings" in the game's own Options menu, drawn by the game itself, so that it looks as if the original developers had made it.
+
+- [ ] It opens a list of categories: Display, Graphics, Performance, Audio, Controls, Buttons and keys, System. Each opens its own page.
+- [ ] It reuses the game's menu pages, fonts, cursor, animations, sounds and button prompts.
+- [ ] Kinds of entries: on/off, choices, sliders, section headers, greyed-out options, long scrolling lists, reset to default, and
+      changing buttons and keys.
+- [ ] It works with controller, keyboard and mouse. Left click confirms, right click goes back, and the prompts on the screen match the
+      device in use.
+
+Options asked for:
+
+| Category | Options |
+|---|---|
+| Display | monitor, resolution, aspect ratio |
+| Graphics | renderer (Vulkan, OpenGL, ...), graphics card, 3D resolution, enlarging of 2D pictures |
+| Performance | 30, 60 or 120 frames per second |
+| Audio | output device |
+| Controls | button symbols: automatic, PlayStation, Xbox, keyboard and mouse |
+| Buttons and keys | changing every button and key |
+| System | language, changed without a restart |
+
+The original menu is in `src/menu/OptionMenu.cpp` and `src/menu/OptionConfig.cpp`. The language has its hooks in `language.h`.

@@ -43,7 +43,7 @@ loops only match with `-O3`, and every `-O2` match tested also matches with `-O3
 - `symbols/matches.tsv` has one line per function, so a file can have many lines.
 
 ## The port
-- `port/` builds the same sources for other machines; read port/README.md first. Code there is normal C and C++ without matching rules.
+- `port/` builds the same sources for other machines; read port/README.md first and port/ROADMAP.md for what is planned. Code there is normal C and C++ without matching rules.
 - `CCC_PORT` is only defined in the port. Use it in `src/` where the original code cannot work elsewhere, and keep the PSP side as it was.
 - Virtual functions, method pointers and constructors with an original name go through the macros of `include/game/dispatch.h`.
 

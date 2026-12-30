@@ -8,6 +8,7 @@
 //   --progress NUMBER         changes the place in the story: chapter * 1000 + scene
 //   --run FRAME:PLACE         runs the area's script from a place in it, in hexadecimal
 //   --hidden                  leaves characters away whom the story has hidden
+//   --items                   gives three of every item and costume
 //   --win                     leaves every enemy with a single hit point
 //   --skills                  turns attacks into skills and code casts, and nobody gets weaker
 //   --flag FLAG:VALUE         sets a flag of the story on the way to an area, in hexadecimal

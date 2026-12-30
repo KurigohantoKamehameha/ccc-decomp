@@ -5,7 +5,8 @@ copied. Everything the game shipped with is compiled too, including its graphics
 system calls have to be replaced.
 
 **State:** on 32-bit Windows and Linux the game installs its data from a disc image once and then runs without it in a window, shows its logos and title screen and can be
-played into the prologue. Sound, movies and saves work. Dungeons and battles are not tried out yet.
+played into the prologue. Sound, movies and saves work. Every scene, dungeon and boss was run by the test build; nobody has played it from
+start to finish yet. What comes next is in [ROADMAP.md](ROADMAP.md).
 
 ## Layers
 
@@ -124,7 +125,7 @@ new platform until something in `psp/` calls them.
 
 ## Next
 
-1. The rest of the game's pictures: compare fields, battles and models with the original.
-2. A renderer for graphics cards. It replaces `psp/raster.c` only; `ge.c` and `vertex.c` stay.
+The plan, with everything the owner has asked for, is in [ROADMAP.md](ROADMAP.md). A renderer for graphics cards replaces `psp/raster.c`
+only; `ge.c` and `vertex.c` stay.
 
 `psp/imports.txt` has all 170 system calls by service. A call counts as written as soon as a file in `psp/` defines it.

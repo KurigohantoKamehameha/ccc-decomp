@@ -20,6 +20,9 @@
 #include "game/field_scene.h"
 #include "game/file_funcs.h"
 #include "game/heap_funcs.h"
+#include "game/inventory_funcs.h"
+#include "game/item_funcs.h"
+#include "game/item_param.h"
 #include "game/save.h"
 #include "game/save_funcs.h"
 #include "game/battle_funcs.h"
@@ -37,6 +40,7 @@ static const char *s_Areas = "";
 static const char *s_Runs;
 static bool s_IsWinning;
 static bool s_IsHiding;
+static bool s_HasItems;
 static bool s_UsesSkills;
 static const char *s_Flags;
 static const char *s_Battles = "";
@@ -46,6 +50,7 @@ static const char *s_Battles = "";
 #define SKILL_SLOTS 12
 #define SKILL_COUNT 530
 #define MAX_SCENES 256
+#define GIVEN_ITEMS 3
 #define IDLE_FRAMES 600
 // The credits are the longest command, with about seven minutes.
 #define STUCK_FRAMES 18000
@@ -72,6 +77,7 @@ void Jump_ReadArguments(int argc, char **argv)
         s_IsWinning |= !strcmp(argv[i], "--win");
         s_UsesSkills |= !strcmp(argv[i], "--skills");
         s_IsHiding |= !strcmp(argv[i], "--hidden");
+        s_HasItems |= !strcmp(argv[i], "--items");
     }
     for (i = 1; i + 1 < argc; i++) {
         if (!strcmp(argv[i], "--area"))
@@ -345,6 +351,10 @@ int Jump_Update(int frame)
             continue;
         snprintf(text, sizeof(text), "test: area %d, entry %d%s", area, entry, Field_Get() ? "" : ", but no field is open");
         Platform_Log(text);
+        for (int i = 0; s_HasItems && i < Item_Count(); i++) {
+            ItemParam *item = Item_GetByIndex(i);
+            Inventory_Add(item->category, item->id, GIVEN_ITEMS);
+        }
         Var_Set(VAR_SHINJI_COSTUME, 0);
         if (s_Progress >= LATE_PROGRESS)
             Var_Set(VAR_RIN_COSTUME, 0);
