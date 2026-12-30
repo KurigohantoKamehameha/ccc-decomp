@@ -642,6 +642,7 @@ void Actor_Reappear(Actor *actor)
     actor->stateFlags &= ~ACTOR_STATE_INVISIBLE;
     Actor_SpawnReappearEffect(actor);
     if (actor->partner && (actor->partner->stateFlags & (ACTOR_STATE_INVISIBLE | ACTOR_STATE_UNTARGETABLE))) {
+        // Original bug: the player is shown again here, not the partner.
         Actor_StartFade(actor, 1, -1, 4);
         actor->stateFlags &= ~ACTOR_STATE_INVISIBLE;
         Actor_SpawnReappearEffect(actor->partner);
@@ -711,11 +712,9 @@ void Actor_UpdateAnimPaks(Actor *actor)
     CharaAnimPaks_UpdateStub(&actor->animPaks);
 }
 
-typedef struct SelectAnkleModel SelectAnkleModel;
-
-int Actor_SelectAnkle(Actor *object, int selection)
+int Actor_SelectAnkle(Actor *actor, int selection)
 {
-    int kind = object->id;
+    int kind = actor->id;
     const char **names;
     int count;
     if (kind >= 0 && kind < 2) {
@@ -731,13 +730,13 @@ int Actor_SelectAnkle(Actor *object, int selection)
     if (i < count) {
         const char **cursor = names;
         do {
-            Model_ShowMesh((Model *)((SelectAnkleModel *)&object->model.flags), names[i], 0);
+            Model_ShowMesh(&actor->model, names[i], 0);
             ++i;
             ++cursor;
         } while (i < count);
     }
     int shown = 1;
-    Model_ShowMesh((Model *)((SelectAnkleModel *)&object->model.flags), names[selection], 1);
+    Model_ShowMesh(&actor->model, names[selection], 1);
     return shown;
 }
 
@@ -757,7 +756,7 @@ void Actor_AddHitId(Actor *actor, int v)
         actor->hitIdCount = 0;
 }
 
-void Actor_SetPosByName(Actor *self, const char *name, float speed, int flags)
+void Actor_FollowFieldPath(Actor *self, const char *name, float speed, int flags)
 {
     int id = Field_FindPoint((int)name);
     int scratch;

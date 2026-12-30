@@ -76,7 +76,7 @@ AnyVec3 *Actor_GetPos(Actor *actor, AnyVec3 *out);
 Vec3WA *Actor_BackupPos(Actor *actor);
 void Actor_SetPos(Actor *actor, float x, float y, float z);
 void Actor_SetPosVec(Actor *actor, const AnyVec3 *position);
-void Actor_SetPosByName(Actor *actor, const char *pointName, float speed, int flags);
+void Actor_FollowFieldPath(Actor *actor, const char *pointName, float speed, int flags);
 AnyVec3 *Actor_ResolvePosition(Actor *actor, int kind, AnyVec3 *out, float x, float y, float z);
 float Actor_GetYaw(Actor *actor);
 AnyVec3 *Actor_GetRotation(Actor *actor);

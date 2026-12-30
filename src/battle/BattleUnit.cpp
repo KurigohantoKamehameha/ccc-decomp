@@ -71,7 +71,7 @@
 using namespace vec_ops;
 
 extern "C" {
-extern void BattleUnit_GetEffectMatrix(Mat4 *m, void *a);
+extern void BattleUnit_GetEffectMatrix(Mat4 *m, BattleUnit *unit, int kind, Pos3W *out);
 void BattleProp_SetMatrix(int, Mat4A *);
 extern const char s_chr_s_0004_mob[1], s_chr_s_0004_1d_mob[1], s_effect_battle_eb_sp_s_efp[1],
     s_battle_interface_s_hougu_dat[1], s_battle_interface_s_hougu_mob[1], s_battle_interface_s_0001_txb[1],
@@ -888,10 +888,10 @@ unsigned int BattleUnit_IsAtNextCmdFrame(BattleUnit *unit)
     return hit;
 }
 
-void BattleUnit_GetBonePos(BattleUnit *unit, Vec3 *out, int arg2, void *arg3)
+void BattleUnit_GetBonePos(BattleUnit *unit, Vec3 *out, int kind, void *offset)
 {
     Mat4 m;
-    BattleUnit_GetEffectMatrix(&m, unit);
+    BattleUnit_GetEffectMatrix(&m, unit, kind, (Pos3W *)offset);
     float x = m.m[12], y = m.m[13], z = m.m[14];
     out->x = x;
     out->y = y;

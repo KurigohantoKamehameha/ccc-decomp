@@ -46,7 +46,7 @@ int BattleUnit_GetActionForCmd(BattleUnit *unit, int command, int variant);
 int BattleUnit_GetAtkForAction(BattleUnit *battle, int action);
 int BattleUnit_GetAtkId(BattleUnit *unit, int idx);
 float BattleUnit_GetAttackMod(BattleUnit *actor, int slot);
-void BattleUnit_GetBonePos(BattleUnit *unit, Vec3 *out, int arg2, void *arg3);
+void BattleUnit_GetBonePos(BattleUnit *unit, Vec3 *out, int kind, void *offset);
 int BattleUnit_GetCharaId(BattleUnit *unit);
 int BattleUnit_GetCharaKind(BattleUnit *unit);
 float BattleUnit_GetCritMod(BattleUnit *unit);

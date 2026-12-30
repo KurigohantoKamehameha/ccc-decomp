@@ -1953,6 +1953,8 @@ static inline int AdjustRank(int value, int skipBonus, int maximum)
     return Clamp(value, 0, maximum);
 }
 
+// Original bug: both take the kind as a second argument. It is not passed in Chara_GetInfoRank,
+// which works only because the register still holds it; a port has to pass kind.
 extern "C" {
 extern int EnemyId_GetGroupRank(int);
 extern int EnemyId_GetRank(int);

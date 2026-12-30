@@ -1463,3 +1463,14 @@ patch there first (`git checkout gcc-3.3.3 -- gcc`, then `git apply` the new one
 - For the port: give `failed` the value 0 there. It costs the match, but the original always behaves that way.
 - It was found with a random generator for the control flow of the few lines that differed (about 200 drafts per second), after
   hand-written variants had not found it.
+
+## First half made readable (2026-12-30)
+
+- All 8 folders of the first half now use the shared types. Long functions are split with `tools/split_long.py`, which only keeps a
+  helper when the function still matches.
+- Wrong names found on the way: `PopupDialog_SetSelection` (is `PopupDialog_SetLayer`), `Actor_SetPosByName` (is `Actor_FollowFieldPath`)
+  and 23 more. In `BattleScene.cpp` the camera's eye was called focus and its target position.
+- Two calls passed fewer arguments than the function takes and worked because the register still held the value.
+  `BattleUnit_GetBonePos` passes them now. `Chara_GetInfoRank` only matches without, so a port has to add the `kind` there.
+- `Actor_Reappear` shows the player twice and never the partner; marked as an original bug.
+- A wrong name with the right value compiles to the same bytes, so every batch of flag names was read in the diff.

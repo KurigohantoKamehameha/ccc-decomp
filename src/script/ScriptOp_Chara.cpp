@@ -820,7 +820,7 @@ FORCE_INLINE void FollowPath(Script *script, int *pc)
     int pathSize = strlen(script->str) + 1;
     script->pc = pathName + STRING_WORDS(pathSize);
     if (actor)
-        Actor_SetPosByName(actor, (const char *)pathName, *(float *)script->pc, script->pc[1]);
+        Actor_FollowFieldPath(actor, (const char *)pathName, *(float *)script->pc, script->pc[1]);
     script->pc += 2;
 }
 

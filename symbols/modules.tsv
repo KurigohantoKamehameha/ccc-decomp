@@ -239,7 +239,7 @@
 0880B878	Actor_SelectAnkle	chara
 0880B988	Actor_HasHitId	chara
 0880B9B4	Actor_AddHitId	chara
-0880B9E0	Actor_SetPosByName	chara
+0880B9E0	Actor_FollowFieldPath	chara
 0880BA80	Actor_ClearFollow	chara
 0880BA88	Actor_IsFollowDone	chara
 0880BAA8	Actor_StartTint	chara
