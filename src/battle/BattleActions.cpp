@@ -2695,10 +2695,7 @@ int Battle_JudgeSkills(Battle *battle, int *act, int slot, unsigned char *out)
                         return -1;
                     }
                     if (BattleUnit_CanUseSkill(Battle_UnitAt(battle->units, i), k, slot)) {
-                        if (SkillData_Get1A(k) == 1)
-                            res = i == 0 ? 5 : 6;
-                        else
-                            res = i == 0 ? 3 : 4;
+                        res = SkillData_Get1A(k) == 1 ? (i == 0 ? 5 : 6) : (i == 0 ? 3 : 4);
                     } else {
                         *out = 1;
                         res = -1;

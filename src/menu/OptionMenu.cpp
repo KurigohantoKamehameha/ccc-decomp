@@ -775,6 +775,20 @@ static inline void LightenPart(OptionMenu *optionMenu, const char *const &part, 
         break;                                                                                                         \
     }
 
+static inline void MoveToLastDigit(Pos2W &pos)
+{
+    pos.x += g_SmallDigitWidth * 2.0f;
+    pos.x -= 3.0f;
+    pos.y -= 2.0f;
+}
+
+static inline void SetNumberColor(OptionMenu *optionMenu, int row, LayoutColor &partColor, LayoutColor &color)
+{
+    color.word = partColor.word;
+    if (optionMenu->cursor == row)
+        SetRgb(color, 13, 48, 72);
+}
+
 void OptionMenu_Draw(OptionMenu *optionMenu)
 {
     if (OptionMenu_IsState(&optionMenu->state, OptionMenu_UpdateOpen_method) ||
@@ -797,13 +811,9 @@ void OptionMenu_Draw(OptionMenu *optionMenu)
             LayoutColor c1 = Layout_GetPartColorNamed(&optionMenu->layout, g_OptionMenuSharNo0101Part);
             if (v1 > 0) {
                 Pos2W z;
-                p1.x += g_SmallDigitWidth * 2.0f;
-                p1.x -= 3.0f;
-                p1.y -= 2.0f;
+                MoveToLastDigit(p1);
                 LayoutColor k;
-                k.word = c1.word;
-                if (optionMenu->cursor == 2)
-                    SetRgb(k, 13, 48, 72);
+                SetNumberColor(optionMenu, 2, c1, k);
                 Number_DrawEx(g_OptionDigitImages, (Vec2A *)(&(z = DigitSize())), (Vec2A *)&p1, v1, d1 - 1, 1, k.word,
                     1, 15, 0, 0);
                 optionMenu->surfaces750[0].flags |= g_SurfaceHidden;
@@ -832,13 +842,9 @@ void OptionMenu_Draw(OptionMenu *optionMenu)
             LayoutColor c2 = Layout_GetPartColorNamed(&optionMenu->layout, g_OptionMenuSharNo0103Part);
             if (v2 > 0) {
                 Pos2W z;
-                p2.x += g_SmallDigitWidth * 2.0f;
-                p2.x -= 3.0f;
-                p2.y -= 2.0f;
+                MoveToLastDigit(p2);
                 LayoutColor k;
-                k.word = c2.word;
-                if (optionMenu->cursor == 3)
-                    SetRgb(k, 13, 48, 72);
+                SetNumberColor(optionMenu, 3, c2, k);
                 Number_DrawEx(g_OptionDigitImages, (Vec2A *)(&(z = DigitSize())), (Vec2A *)&p2, v2, d2 - 1, 1, k.word,
                     1, 15, 0, 0);
                 optionMenu->surfaces750[1].flags |= g_SurfaceHidden;

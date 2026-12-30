@@ -818,17 +818,22 @@ static inline void LimitAlpha(LayoutColor &color)
         color.rgba[3] = 0x96;
 }
 
+static inline void InitServantTextSize()
+{
+    if (!g_StatusServantTextSizeReady) {
+        g_StatusServantTextSizeReady = 1;
+        g_StatusServantTextSize.x = 12.0f;
+        g_StatusServantTextSize.y = 12.0f;
+    }
+}
+
 void StatusMenu_DrawServantProfile(void *menu)
 {
     StatusMenu *drawServantProfile = (StatusMenu *)menu;
     Save *save = &g_Save;
     StatusMenu_GetServantTextId(menu, save->servantId, save->servantCostume);
     Para *para = (Para *)&save->servantParam;
-    if (!g_StatusServantTextSizeReady) {
-        g_StatusServantTextSizeReady = 1;
-        g_StatusServantTextSize.x = 12.0f;
-        g_StatusServantTextSize.y = 12.0f;
-    }
+    InitServantTextSize();
     {
         int now = para->hp;
         {

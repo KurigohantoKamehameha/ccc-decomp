@@ -2367,6 +2367,18 @@ static inline void PlaceInRow(Pos2W &pos, Pos2W &firstPos, int i)
     pos.y += i * 19.0f;
 }
 
+static inline void DrawRowName(Shop *shop, const char *name, LayoutColor &color, Pos2W &pos, Pos2W &shift)
+{
+    Layout_DrawText(&shop->listLayout, (const Vec2 *)&pos, (const Vec2 *)&g_LayoutTextScale, name, color.word, 0, 3);
+    shift.y += 19.0f;
+}
+
+static inline void PlaceDown(Surface *surface, Pos2W &pos)
+{
+    SetPos(surface, pos);
+    pos.y += 19.0f;
+}
+
 void Shop_DrawItemList(Shop *shop)
 {
     if (!Shop_IsState(&shop->state, Shop_UpdateItemList_method))
@@ -2400,24 +2412,19 @@ void Shop_DrawItemList(Shop *shop)
             for (int i = 0; i < n; i++) {
                 ItemParam *it = (ItemParam *)Shop_GetItemAt(shop, params->scroll + i);
                 if (it) {
-                    Pos2W x_to;
+                    Pos2W textPos;
                     Pos2W size;
                     Pos2W tp(0.0f, 0.0f);
                     Layout_ReadPartPos(&shop->listLayout, g_ShopItemListFont06Part, tp);
                     LayoutColor c = Layout_GetPartColorNamed(&shop->listLayout, g_ShopItemListFont06Part);
                     LayoutColor c2 = cn;
                     ColorBuyableItemRow(shop, params, i, it, c, c2);
-                    SetPos(&shop->countMarks[i], cur);
-                    cur.y += 19.0f;
+                    PlaceDown(&shop->countMarks[i], cur);
                     Surface_SetResource(&shop->listIcons[i], Item_GetIconImage(it->category, it->id));
-                    SetPos(&shop->listIcons[i], ic);
-                    ic.y += 19.0f;
-                    SetPos(&shop->rowBacks[i], fr);
-                    fr.y += 19.0f;
-                    x_to = Add(tp, step);
-                    Layout_DrawText(&shop->listLayout, (const Vec2 *)&x_to, (const Vec2 *)((Pos2W *)&g_LayoutTextScale),
-                        it->name, c.word, 0, 3);
-                    step.y += 19.0f;
+                    PlaceDown(&shop->listIcons[i], ic);
+                    PlaceDown(&shop->rowBacks[i], fr);
+                    textPos = Add(tp, step);
+                    DrawRowName(shop, it->name, c, textPos, step);
                     Pos2W np;
                     PlaceInRow(np, num, i);
                     size = DigitSize();
@@ -2449,24 +2456,19 @@ void Shop_DrawItemList(Shop *shop)
                 ItemParam *it = 0;
                 int qty = 0;
                 if (Item_GetOwned(shopParams->scroll + i, &it, &qty)) {
-                    Pos2W x_to;
+                    Pos2W textPos;
                     Pos2W size;
                     Pos2W tp(0.0f, 0.0f);
                     Layout_ReadPartPos(&shop->listLayout, g_ShopItemListFont06Part2, tp);
                     LayoutColor c = Layout_GetPartColorNamed(&shop->listLayout, g_ShopItemListFont06Part2);
                     LayoutColor c2 = cn;
                     ColorSellableItemRow(shop, shopParams, i, it, c, c2);
-                    SetPos(&shop->countMarks[i], cur);
-                    cur.y += 19.0f;
+                    PlaceDown(&shop->countMarks[i], cur);
                     Surface_SetResource(&shop->listIcons[i], Item_GetIconImage(it->category, it->id));
-                    SetPos(&shop->listIcons[i], ic);
-                    ic.y += 19.0f;
-                    SetPos(&shop->rowBacks[i], fr);
-                    fr.y += 19.0f;
-                    x_to = Add(tp, step);
-                    Layout_DrawText(&shop->listLayout, (const Vec2 *)&x_to, (const Vec2 *)((Pos2W *)&g_LayoutTextScale),
-                        it->name, c.word, 0, 3);
-                    step.y += 19.0f;
+                    PlaceDown(&shop->listIcons[i], ic);
+                    PlaceDown(&shop->rowBacks[i], fr);
+                    textPos = Add(tp, step);
+                    DrawRowName(shop, it->name, c, textPos, step);
                     Pos2W np;
                     PlaceInRow(np, num, i);
                     size = DigitSize();
@@ -2573,24 +2575,19 @@ void Shop_DrawEquipList(Shop *shop)
             for (int i = 0; i < n; i++) {
                 EquipParam *it = (EquipParam *)Shop_GetEquipAt(shop, shopParams->scroll + i);
                 if (it) {
-                    Pos2W to;
+                    Pos2W textPos;
                     Pos2W size;
                     Pos2W tp(0.0f, 0.0f);
                     Layout_ReadPartPos(&shop->listLayout, g_ShopEquipListFont06Part, tp);
                     LayoutColor c = Layout_GetPartColorNamed(&shop->listLayout, g_ShopEquipListFont06Part);
                     LayoutColor c2 = cn;
                     ColorBuyableEquipRow(shop, shopParams, i, it, c, c2);
-                    SetPos(&shop->countMarks[i], cur);
-                    cur.y += 19.0f;
+                    PlaceDown(&shop->countMarks[i], cur);
                     Surface_SetResource(&shop->listIcons[i], 0x1340005);
-                    SetPos(&shop->listIcons[i], ic);
-                    ic.y += 19.0f;
-                    SetPos(&shop->rowBacks[i], fr);
-                    fr.y += 19.0f;
-                    to = Add(tp, step);
-                    Layout_DrawText(&shop->listLayout, (const Vec2 *)&to, (const Vec2 *)((Pos2W *)&g_LayoutTextScale),
-                        it->name, c.word, 0, 3);
-                    step.y += 19.0f;
+                    PlaceDown(&shop->listIcons[i], ic);
+                    PlaceDown(&shop->rowBacks[i], fr);
+                    textPos = Add(tp, step);
+                    DrawRowName(shop, it->name, c, textPos, step);
                     Pos2W np;
                     PlaceInRow(np, num, i);
                     size = DigitSize();
@@ -2622,24 +2619,19 @@ void Shop_DrawEquipList(Shop *shop)
                 EquipParam *it = 0;
                 int qty = 0;
                 if (Equip_GetOwned(shopParams->scroll + i, &it, (int)&qty)) {
-                    Pos2W to;
+                    Pos2W textPos;
                     Pos2W size;
                     Pos2W tp(0.0f, 0.0f);
                     Layout_ReadPartPos(&shop->listLayout, g_ShopEquipListFont06Part2, tp);
                     LayoutColor c = Layout_GetPartColorNamed(&shop->listLayout, g_ShopEquipListFont06Part2);
                     LayoutColor c2 = cn;
                     ColorSellableEquipRow(shop, shopParams, i, it, c, c2);
-                    SetPos(&shop->countMarks[i], cur);
-                    cur.y += 19.0f;
+                    PlaceDown(&shop->countMarks[i], cur);
                     Surface_SetResource(&shop->listIcons[i], 0x1340005);
-                    SetPos(&shop->listIcons[i], ic);
-                    ic.y += 19.0f;
-                    SetPos(&shop->rowBacks[i], fr);
-                    fr.y += 19.0f;
-                    to = Add(tp, step);
-                    Layout_DrawText(&shop->listLayout, (const Vec2 *)&to, (const Vec2 *)((Pos2W *)&g_LayoutTextScale),
-                        it->name, c.word, 0, 3);
-                    step.y += 19.0f;
+                    PlaceDown(&shop->listIcons[i], ic);
+                    PlaceDown(&shop->rowBacks[i], fr);
+                    textPos = Add(tp, step);
+                    DrawRowName(shop, it->name, c, textPos, step);
                     Pos2W np;
                     PlaceInRow(np, num, i);
                     size = DigitSize();
