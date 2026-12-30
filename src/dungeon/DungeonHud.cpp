@@ -1,10 +1,9 @@
-#include "game/gfx_cmd_funcs.h"
-#include "game/number_funcs.h"
 #include "game/dungeon_hud.h"
 #include "game/actor_funcs.h"
 #include "game/actor_kinds.h"
 #include "game/area_funcs.h"
 #include "game/array_funcs.h"
+#include "game/asset_selection.h"
 #include "game/bg_field_funcs.h"
 #include "game/chara_globals.h"
 #include "game/chara_ids.h"
@@ -14,6 +13,7 @@
 #include "game/event_funcs.h"
 #include "game/file_buf_funcs.h"
 #include "game/game_flags.h"
+#include "game/gfx_cmd_funcs.h"
 #include "game/gfx_funcs.h"
 #include "game/gfx_vertex.h"
 #include "game/layout_funcs.h"
@@ -26,12 +26,15 @@
 #include "game/mob_funcs.h"
 #include "game/mob_layout.h"
 #include "game/mob_part.h"
+#include "game/number_funcs.h"
 #include "game/pad.h"
 #include "game/panel_surface.h"
 #include "game/popup_dialog_funcs.h"
 #include "game/rect.h"
 #include "game/res_table_funcs.h"
 #include "game/save.h"
+#include "game/sg_entry_funcs.h"
+#include "game/sg_list_funcs.h"
 #include "game/shop.h"
 #include "game/sound_funcs.h"
 #include "game/sound_globals.h"
@@ -705,4 +708,37 @@ void DungeonHud_DrawMinimap(DungeonHud *dungeonHud)
         r.h = 272;
         GfxCmd_PushScissor(0.0f, 0.0f, &r, 0, 6);
     }
+}
+
+void DungeonHud_Draw(DungeonHud *dungeonHud)
+{
+    if (!(g_GameState.flags & GAME_FIELD_ACTIVE))
+        return;
+    if (!(dungeonHud->flags & 1))
+        return;
+    if (dungeonHud->flags & 0x20)
+        return;
+    if (!(dungeonHud->flags & 4)) {
+        int idx = LayoutMob_FindPart(((Mob *)dungeonHud->statusMob), "sg_bg");
+        AssetSelection sel;
+        sel = SgList_GetCurrent();
+        LayoutMob_ShowPart(((Mob *)dungeonHud->statusMob), (void *)idx, sel.unlocked);
+        Mob_Draw(((Mob *)dungeonHud->statusMob)->layout, 0, 0.0f, 0.0f);
+        DungeonHud_DrawCounters(dungeonHud);
+        SgEntry_Dtor(&sel, 2);
+    }
+    if (!(dungeonHud->flags & 0x10)) {
+        DungeonLog_Draw(dungeonHud);
+        DungeonHud_DrawMessage(dungeonHud);
+    }
+    if (dungeonHud->flags & 4)
+        return;
+    if (dungeonHud->flags & 8) {
+        if (!Event_IsActive() && !(dungeonHud->flags & 2))
+            DungeonHud_DrawOverlay(dungeonHud);
+    } else if (!(dungeonHud->flags & 2)) {
+        DungeonHud_DrawMinimap(dungeonHud);
+    }
+    DungeonHud_DrawFloorNumber(dungeonHud);
+    DungeonHud_DrawSgIcons(dungeonHud);
 }

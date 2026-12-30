@@ -93,6 +93,7 @@ extern int __record_needed_destruction(void *);
 extern char g_MainMenuSgPakName[1];
 extern char g_MainMenuSgTxbPath[1];
 extern StateOf<MainMenuParams> *MainMenuState_Ctor(StateOf<MainMenuParams> *s);
+extern const char *g_MainMenuDigitImages[10];
 extern ScreenStateFunc MainMenu_NoState_method;
 extern char s_interface_mainmenu_0000_dat[1], s_interface_mainmenu_0001_dat[1], s_interface_mainmenu_i_cur_dat[1],
     s_interface_mainmenu_i_back_dat[1], s_interface_mainmenu_0000_mob[1], s_interface_mainmenu_0001_mob[1],
@@ -1382,4 +1383,35 @@ MainMenu *MainMenu_Ctor(MainMenu *menu)
     t = u;
     MainMenu_SetStateRef((ScreenState *)&menu->state, (const ScreenStateFunc *)&t, 0);
     return menu;
+}
+
+void MainMenu_UpdateDigits(unsigned char *screen)
+{
+    MainMenu_CallState(screen + 0x4B4, screen);
+    Layout_Update((Layout *)(screen + 0x180));
+    MainMenu_UpdateWidgets((Layout *)screen);
+    if (screen[0x49C] == 1) {
+        short *stats = ((short *)&g_Save.masterId);
+        int value = stats[1];
+        Layout *layout = (Layout *)(screen + 0x120);
+        int part = Layout_FindPart(layout, s_main_no_00_01);
+        int tens = value / 10;
+        if (tens < 0)
+            tens = 0;
+        else if (tens >= 10)
+            tens = 9;
+        Layout_SetPart(layout, part, (int)g_MainMenuDigitImages[tens]);
+        if (!tens) {
+            LayoutColor dim;
+            dim.rgba[3] = 150;
+            Layout_MulPartAlpha(layout, part, dim);
+        } else {
+            LayoutColor opaque;
+            opaque.rgba[3] = 255;
+            Layout_MulPartAlpha(layout, part, opaque);
+        }
+        Layout_SetPartNamed(layout, s_main_no_00_00, (int)(g_MainMenuDigitImages[value % 10]));
+    }
+    MainMenuPacks_Update();
+    SgPack_Update();
 }

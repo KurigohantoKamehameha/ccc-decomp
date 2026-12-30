@@ -1,15 +1,13 @@
-#include "game/motion_pak_funcs.h"
-#include "game/field_model.h"
 #include "game/battle_prop.h"
 #include "game/battle_prop_funcs.h"
+#include "game/chara_pack_entry.h"
+#include "game/field_model.h"
 #include "game/field_model_funcs.h"
 #include "game/mem_funcs.h"
 #include "game/model.h"
 #include "game/model_funcs.h"
+#include "game/motion_pak_funcs.h"
 #include "game/uv_anim_data_funcs.h"
-
-extern "C" {
-}
 
 BattleProp *BattleProp_Ctor(BattleProp *prop)
 {
@@ -192,5 +190,28 @@ void BattleProp_Draw(BattleProp *prop)
                 Model_Draw((Model *)fieldModelInstance);
         }
         prop->updated = 0;
+    }
+}
+
+int BattleProp_LoadModel(BattleProp *prop, int name, float speed)
+{
+    prop->model = (FieldModel *)FieldModel_New((char *)name, 1, 0, 0, speed);
+    return prop->model != 0;
+}
+
+void BattleProp_PlayMotion(BattleProp *prop, int motion, bool loop)
+{
+    if (prop->model && prop->model->models) {
+        int next = 0;
+        bool loopFlag = loop != 0;
+        Model_PlayMotion((Model *)prop->model->models, 1, motion, loopFlag, next, 0.0f);
+    }
+}
+
+void BattleProp_PlayNextMotion(BattleProp *prop, int motion, bool loop)
+{
+    if (prop->model && prop->model->models) {
+        bool loopFlag = loop != 0;
+        Model_PlayMotion((Model *)prop->model->models, 0, motion, loopFlag, 1, 0.0f);
     }
 }

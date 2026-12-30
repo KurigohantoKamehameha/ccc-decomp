@@ -13,13 +13,13 @@
 #include "game/sound_funcs.h"
 #include "game/sound_globals.h"
 #include "game/task_funcs.h"
+#include "game/task_globals.h"
 #include "game/tex_bank_funcs.h"
 
 extern "C" {
-extern const ScreenStateFunc DayEnd_OpenedStub_method;
-extern const ScreenStateFunc DayEnd_SetDone_method;
 int __record_needed_destruction(int *, int *);
 extern int g_DayEndGlobalDtorNode;
+extern const ScreenStateFunc DayEnd_OpenedStub_method, DayEnd_SetDone_method, DayEnd_LoadAssets_method;
 extern ScreenStateFunc DayEnd_NoState_method;
 }
 
@@ -188,4 +188,18 @@ bool DayEnd_IsState(ScreenState *state, ScreenStateFunc method)
     unused = method;
     copy = method;
     return DayEnd_StateRefEquals(state, &copy);
+}
+
+DayEnd *DayEnd_Ctor(DayEnd *dayEnd)
+{
+    Task_Ctor((Task *)dayEnd, 0);
+    dayEnd->vtable = &DayEnd_vtable;
+    Layout_Init(&dayEnd->layout);
+    DayEndState_Ctor((ScreenState *)dayEnd->state);
+    dayEnd->seHandle = 0;
+    dayEnd->finished = 0;
+    Task_AddChild(g_RootTask, (Task *)dayEnd);
+    Task_SetPriority((Task *)dayEnd, 7);
+    DayEnd_SetState((ScreenState *)dayEnd->state, DayEnd_LoadAssets_method, false);
+    return dayEnd;
 }

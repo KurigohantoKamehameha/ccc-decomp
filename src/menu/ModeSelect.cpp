@@ -1,5 +1,3 @@
-#include "game/popup_dialog_funcs.h"
-#include "game/shop.h"
 #include "game/mode_select.h"
 #include "game/chunk_funcs.h"
 #include "game/file_buf_funcs.h"
@@ -12,7 +10,9 @@
 #include "game/mob_funcs.h"
 #include "game/mode_select_funcs.h"
 #include "game/mode_select_globals.h"
+#include "game/popup_dialog_funcs.h"
 #include "game/res_table_funcs.h"
+#include "game/shop.h"
 #include "game/task_funcs.h"
 #include "game/task_globals.h"
 #include "game/tex_bank_funcs.h"
@@ -177,4 +177,19 @@ void ModeSelect_DrawText(ModeSelect *card)
     const float scale = 1.0f;
     Text_Draw(x, y, scale, scale, 15, 0x12, (const char *)Chunk_Find((char *)&card->text, card->difficulty), 0,
         color.word, 0, 0x200000, 0, 0xB, 0, 0);
+}
+
+void ModeSelect_Dtor(ModeSelect *select, int f)
+{
+    if (select) {
+        select->vtable = (void *)ModeSelect_vtable;
+        ModeSelect_Unload(select);
+        g_ModeSelect = 0;
+        PopupDialog_Dtor(&select->dialog, 2);
+        FileBuf_Dtor((int)((char *)&select->text), 2);
+        Layout_Dtor(&select->indicator, 2);
+        Task_Dtor((Task *)select, 0);
+        if (f & 1)
+            Mem_Free(select);
+    }
 }

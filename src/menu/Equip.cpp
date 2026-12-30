@@ -1,5 +1,3 @@
-#include "game/number_funcs.h"
-#include "game/shop_funcs.h"
 #include "game/actor_funcs.h"
 #include "game/actor_kinds.h"
 #include "game/cha_data_funcs.h"
@@ -19,10 +17,12 @@
 #include "game/master_funcs.h"
 #include "game/mem_funcs.h"
 #include "game/menu_indicator_funcs.h"
+#include "game/number_funcs.h"
 #include "game/pak_funcs.h"
 #include "game/res_table_funcs.h"
 #include "game/save.h"
 #include "game/screen_state.h"
+#include "game/shop_funcs.h"
 #include "game/skill_data_funcs.h"
 #include "game/skill_funcs.h"
 #include "game/story_flags.h"
@@ -33,11 +33,10 @@ extern "C" {
 extern char g_EquipEffectText[0x100];
 extern char g_EquipEffectDigits[8];
 extern char g_EquipEffectWideDigits[8];
-extern const char s_master_mp_up_fmt[1];
 extern short *g_FullWidthDigits;
+extern const char s_master_mp_up_fmt[1], s_interface_equip_msg_bin[1], s_interface_equip_equip_all_00_dat[1],
+    s_interface_equip_0000_mob[1], s_interface_equip_equip_00_txb[1], s_fmt_02d_4[1], s_fmt_03d[1];
 extern char s_pack_equip[], s_pack_equip_pak[];
-extern const char s_interface_equip_msg_bin[1], s_interface_equip_equip_all_00_dat[1], s_interface_equip_0000_mob[1],
-    s_interface_equip_equip_00_txb[1], s_fmt_02d_4[1], s_fmt_03d[1];
 extern const ScreenStateFunc Equip_Unload_method, EquipMenu_UpdateMain_method, EquipMenu_ReleasePack_method;
 }
 
@@ -502,4 +501,17 @@ void EquipGlobal_Dtor(void *p, int flag)
 {
     if (p && (flag & 1))
         Mem_Free(p);
+}
+
+bool Equip_SetSlot1(int equip1Category, int equip1Id)
+{
+    Actor *act;
+    if (Equip_IsSlot1Locked())
+        return 0;
+    g_Save.equip1Category = equip1Category;
+    g_Save.equip1Id = equip1Id;
+    act = Actor_FindByKind(ACTOR_KIND_PLAYER);
+    if (act)
+        Master_SetEquip(act, 1, equip1Category, equip1Id, (g_GameState.flags & GAME_DUNGEON) != 0);
+    return 1;
 }

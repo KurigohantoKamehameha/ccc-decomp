@@ -1,4 +1,5 @@
 #include "game/battle_unit.h"
+#include "game/action_funcs.h"
 #include "game/actor.h"
 #include "game/actor_funcs.h"
 #include "game/battle.h"
@@ -23,6 +24,7 @@
 #include "game/flag_funcs.h"
 #include "game/game_camera.h"
 #include "game/game_camera_funcs.h"
+#include "game/hit_effect_params.h"
 #include "game/inventory_funcs.h"
 #include "game/item_funcs.h"
 #include "game/layout.h"
@@ -30,7 +32,9 @@
 #include "game/layout_res_funcs.h"
 #include "game/libc_funcs.h"
 #include "game/list_funcs.h"
+#include "game/load_screen_funcs.h"
 #include "game/look_at_funcs.h"
+#include "game/mat4_funcs.h"
 #include "game/mem_funcs.h"
 #include "game/model.h"
 #include "game/model_funcs.h"
@@ -55,6 +59,7 @@
 #include "game/types.h"
 #include "game/vec.h"
 #include "game/vec3_funcs.h"
+#include "game/vec_copy.h"
 #include "game/vec_ops.h"
 #include "game/vfpu_funcs.h"
 
@@ -62,8 +67,11 @@ using namespace vec_ops;
 
 extern "C" {
 extern void BattleUnit_GetEffectMatrix(Mat4 *m, void *a);
+void BattleProp_SetMatrix(int, Mat4A *);
 extern const char s_chr_s_0004_mob[1], s_chr_s_0004_1d_mob[1], s_effect_battle_eb_sp_s_efp[1],
-    s_battle_interface_s_hougu_dat[1], s_battle_interface_s_hougu_mob[1], s_battle_interface_s_0001_txb[1];
+    s_battle_interface_s_hougu_dat[1], s_battle_interface_s_hougu_mob[1], s_battle_interface_s_0001_txb[1],
+    s_pack_btl_s_1d_hougu[1], s_pack_btl_s_hougu[1];
+extern char s_e_shi_M[1], s_e_shi_M_IES_CULL_NONE[1];
 }
 
 void *BattleUnit_GetMasterOrServant(BattleUnit *unit, int i)
@@ -2199,6 +2207,464 @@ void BattleUnit_UpdateTurn(BattleUnit *state)
             } else if (state->turnMode == 3) {
                 state->turnMode = 1;
             }
+        }
+    }
+}
+
+inline void AddC(int &a, int v)
+{
+    a += v;
+}
+
+inline bool Any(BattleUnit *unit, int f)
+{
+    int n = 0;
+    for (int i = 0; i < 7; i++)
+        if (Bt((const int (*)[3])((int *)&unit->effects), i, f))
+            n++;
+    return n > 0;
+}
+
+struct ActionBytes {
+    unsigned char v[0x44];
+};
+
+inline int SetPos(int v)
+{
+    int r = -1;
+    if (v > 0)
+        r = v;
+    return r;
+}
+
+extern "C" {
+extern void BattleUnit_ApplySupport(BattleUnit *unit, BattleUnit *battle, HitEffectParams r, Action action)
+{
+    unsigned int kv2801 = 1u;
+    if (r.applies) {
+        Actor *x = unit->actor, *y = battle->actor;
+        action.resistance = BattleUnit_GetMagicDefenseMod(battle);
+        action.defense = BattleUnit_GetDamageCut(battle);
+        int aid = -1;
+        unsigned char ok = Action_Apply(x, y, &action, &aid);
+        if (BattleUnit_ApplyCure(battle, aid, action.effects[5])) {
+            int side = 0;
+            if (battle->side == 0 || battle->side == 2)
+                side = 1;
+            Battle *bt = Battle_Get();
+            if (bt)
+                BattleHud_ShowDamage(bt->hud, side, -1, 0xC, 0, 0, 0x4000);
+        }
+        if (battle->hitFlags)
+            action.recovery = 1;
+        if (r.addsEffect) {
+            int zkd = action.effects[0];
+            if (BattleUnit_TryAddEffect(battle, zkd, action.effects[1], action.effects[2], action.effects[3],
+                    action.effects[4], action.effects[5], unit->side, kv2801) &&
+                zkd == 9 && BattleUnit_IsServant(unit->servant))
+                BattleUnit_PlayVoice(unit->servant, 0x16, 0);
+            if (aid == 0xB) {
+                int side = 0;
+                if (battle->side == 0 || battle->side == 2)
+                    side = 1;
+                Battle *bt = Battle_Get();
+                if (bt)
+                    BattleHud_ShowDamage(bt->hud, side, -1, 0xC, 0, 0, unit->hitFlags);
+            }
+        }
+        if (!ok)
+            r.action = -1;
+        else if (!((ActionBytes *)&action)->v[0x20] && Any(battle, 0x18))
+            action.hp = 0;
+        if (aid == 0x22) {
+            unit->damageTotal += action.mp;
+            unit->hitFlags |= 0x20000;
+        } else
+            unit->damageTotal += action.hp;
+        if (!((ActionBytes *)&action)->v[0x20])
+            AddC(unit->turnDamage, action.hp);
+        if (((ActionBytes *)&action)->v[0x20]) {
+            int d = SetPos(action.hp), e = SetPos(action.mp);
+            Battle *bt = Battle_Get();
+            if (bt)
+                BattleHud_ShowRecovery(bt->hud, battle->side, d, e, 0xC, 0, 0, battle->hitFlags);
+            battle->hitCount = 0;
+            battle->damageTotal = 0;
+            battle->hitFlags = 0;
+            if (d > 0)
+                BattleUnit_RefreshIdle(battle);
+        } else if (ok && action.source.kind == ACTION_SOURCE_SKILL && Any(battle, 0x16)) {
+            int v = Skill_GetMpCost(action.source.skill, unit->actor, 1);
+            Chara_AddMp(battle->actor, v);
+            Battle *bt = Battle_Get();
+            if (bt)
+                BattleHud_ShowRecovery(bt->hud, battle->side, -1, v, 0xC, 0, 0, 0);
+            r.action = 8;
+            BattleUnit_PlayHitEffect(battle);
+            unit->hitFlags |= 1;
+        }
+        int k = unit->side;
+        if ((k == 2 && battle->side == 0) || (k == 3 && battle->side == 1)) {
+            if (BattleUnit_IsServant(battle))
+                BattleUnit_PlayVoice(battle, 0x14, 0);
+        }
+    }
+    BattleUnit_StartHitEffect(battle, r);
+}
+}
+
+inline void PlayVoice(int id, int ch, unsigned char z, int x, int y)
+{
+    Sound_PlayVoice(g_Sound, id, ch, z, x, y);
+}
+
+inline int Slot(BattleUnit *unit)
+{
+    return (int)Chara_GetSlot(*(int *)((char *)unit + 0x18));
+}
+
+void BattleUnit_RequestHougu(BattleUnit *unit)
+{
+    char path[0x100];
+    BattleUnit_ReleaseHougu(unit);
+    int n = -1;
+    if (((int)unit->actor))
+        n = Actor_GetVariant(unit->actor);
+    if (n < 0) {
+        if (unit->kind == CHARA_CASTER_3)
+            sprintf(path, s_pack_btl_s_1d_hougu, Chara_GetSlot(0x13), 1);
+        else if (unit->kind == CHARA_ARCHER_3)
+            sprintf(path, s_pack_btl_s_1d_hougu, Chara_GetSlot(0x12), 1);
+        else {
+            sprintf(path, s_pack_btl_s_hougu, Slot(unit), n);
+        }
+    } else {
+        sprintf(path, s_pack_btl_s_1d_hougu, Slot(unit), n);
+    }
+    LoadScreen_SetMode(0);
+    Pak_Request(path, 0x200, -1, 0, 0);
+    unit->active = 0;
+    if (unit->kind == CHARA_SABER)
+        PlayVoice(0x33, 0, 0, 0, 0x7F);
+    else if (unit->kind == CHARA_ARCHER || unit->kind == CHARA_ARCHER_3)
+        PlayVoice(0x32, 0, 0, 0, 0x7F);
+    else if (unit->kind == CHARA_CASTER || unit->kind == CHARA_CASTER_3)
+        PlayVoice(0x34, 0, 0, 0, 0x7F);
+    else if (unit->kind == CHARA_GILGAMESH)
+        PlayVoice(0x25, 0, 0, 0, 0x7F);
+}
+
+void BattleUnit_ResetWeapons(BattleUnit *unit, int arg1)
+{
+    BattleUnit *unitValue = unit;
+    BattleUnit *unitValueValue = unitValue;
+    int q_kind = unitValue->kind;
+    if (q_kind == CHARA_ARCHER) {
+        Actor_ShowWeapon(((Actor *)unitValue->actor), 0, 0);
+        Actor_ShowWeapon((Actor *)unitValueValue->actor, 1, 1);
+        Actor_ShowWeapon((Actor *)unitValueValue->actor, 2, 1);
+        Actor_ShowWeapon((Actor *)unitValueValue->actor, 3, 0);
+        Actor_ShowWeapon((Actor *)unitValueValue->actor, 4, 0);
+        Actor_ShowWeapon((Actor *)unitValueValue->actor, 5, 0);
+        Actor_ShowWeapon((Actor *)unitValueValue->actor, 6, 0);
+    } else if (q_kind == CHARA_GILGAMESH) {
+        Actor_ShowWeapon(((Actor *)unitValue->actor), 0, 0);
+        Actor_ShowWeapon((Actor *)unitValueValue->actor, 1, 0);
+        Actor_ShowWeapon((Actor *)unitValueValue->actor, 2, 0);
+        Actor_ShowWeapon((Actor *)unitValueValue->actor, 3, 0);
+        Actor_ShowWeapon((Actor *)unitValueValue->actor, 4, 0);
+        Actor_ShowWeapon((Actor *)unitValueValue->actor, 5, 0);
+        Actor_ShowWeapon((Actor *)unitValueValue->actor, 6, 0);
+    } else if (q_kind == CHARA_KARNA) {
+        Actor_ShowWeapon(((Actor *)unitValue->actor), 2, 0);
+    } else if (q_kind == 22) {
+        Actor_ShowWeapon(((Actor *)unitValue->actor), 0, 1);
+        Actor_ShowWeapon((Actor *)unitValueValue->actor, 1, 1);
+        Actor_ShowWeapon((Actor *)unitValueValue->actor, 2, 0);
+    } else if (Chara_GetKind(((Actor *)unitValue->actor)) == 1) {
+        Actor_ShowWeapon((Actor *)unitValueValue->actor, 0, 1);
+        Actor_ShowWeapon((Actor *)unitValueValue->actor, 1, 1);
+        Actor_ShowWeapon((Actor *)unitValueValue->actor, 2, 1);
+    }
+    Actor_SetHands((Actor *)unitValueValue->actor, 0, 1, 0);
+    Actor_SetHands((Actor *)unitValueValue->actor, 1, 1, 0);
+    if (Chara_GetKind((Actor *)unitValueValue->actor) != 2) {
+        int enable = 0;
+        if (unitValueValue->kind != 22 && unitValueValue->kind != 8)
+            enable = 1;
+        if ((unsigned char)enable)
+            Actor_SelectFace((Actor *)unitValueValue->actor, 1);
+    }
+}
+
+struct Al {};
+
+inline int *Nw(const Al &, int n)
+{
+    return (int *)Mem_New(n);
+}
+
+inline void Li2(int *p, int n, const Al &a)
+{
+    *p = 0;
+    int k = n;
+    int *q = Nw(Al(), k);
+    q[0] = (int)q;
+    q[1] = (int)q;
+    *p = (int)q;
+}
+
+inline void Li(int *p, int n)
+{
+    Li2(p, n, Al());
+}
+
+inline void SetV(Vec3WA &o, float x, float y, float z)
+{
+    Vec3WA t;
+    t.x = x;
+    t.y = y;
+    t.z = z;
+    o = t;
+}
+
+inline Vec3WA Vz(float x, float y, float z)
+{
+    Vec3WA t;
+    t.x = x;
+    t.y = y;
+    t.z = z;
+    return t;
+}
+
+inline void Vs(Vec3WA *result)
+{
+    Vec3WA t;
+    t.x = t.y = t.z = 0.0f;
+    *result = t;
+}
+
+inline void Vr(Vec3WA &q)
+{
+    Vec3WA t;
+    t.x = t.y = t.z = 0.0f;
+    q = t;
+}
+
+struct Q {
+    int n;
+    char p[0x18];
+    Vec3WA v;
+};
+
+inline void Vx(int *p, int n)
+{
+    Q *q = (Q *)p;
+    q->n = n;
+    Vec3WA t;
+    t.x = t.y = t.z = 0.0f;
+    q->v = t;
+}
+
+BattleUnit *BattleUnit_Ctor(BattleUnit *unit, int arg)
+{
+    unit->actor = 0;
+    unit->foe = 0;
+    unit->master = 0;
+    unit->servant = 0;
+    unit->prop = 0;
+    unit->params.preview = 0;
+    unit->params.id = -1;
+    unit->params.crit = 0;
+    unit->params.hp = unit->params.mp = 0;
+    unit->params.reduction = 0;
+    unit->params.magicAttackMod = unit->params.magicDefenseMod = 0.0f;
+    unit->params.attackMod = unit->params.defenseMod = unit->params.critMod = unit->params.targetCritMod = 0.0f;
+    unit->params.damageCut = unit->params.startHp = 0;
+    unit->params.multiplier = -1.0f;
+    Li(&unit->pendingEntries, 0x2C);
+    unit->hitSource = unit->hitDamage = 0;
+    unit->hitAction = -1;
+    unit->hitSound = unit->hitBone = unit->hitEffect = -1;
+    unit->hitCmdKind = 0;
+    unit->script = (void *)(unit->hitExtra = 0);
+    unit->houguCond1 = unit->houguJoin1 = unit->houguCond2 = unit->houguJoin2 = unit->houguCond3 = unit->houguValue1 =
+        unit->houguValue2 = unit->houguValue3 = 0;
+    Li(&unit->patterns, 0x6C);
+    Li(&unit->cameraEvents, 0x1C);
+    Li(&unit->events11DC, 0x20);
+    Li(&unit->events11E0, 0x18);
+    Li(&unit->events11E8, 0x14);
+    Li(&unit->events11EC, 0x18);
+    Li(&unit->effectEvents, 0x34);
+    Li(&unit->events11F4, 0x18);
+    Li(&unit->events11F8, 0x18);
+    Li(&unit->events11FC, 0x14);
+    Li(&unit->events1200, 0x14);
+    Li(&unit->handEvents, 0x18);
+    Li(&unit->weaponEvents, 0x18);
+    Li(&unit->events120C, 0x14);
+    Li(&unit->events1210, 0x14);
+    Li(&unit->events1214, 0x1C);
+    Li(&unit->events1218, 0x14);
+    Li(&unit->events121C, 0x20);
+    Li(&unit->events1220, 0x18);
+    Li(&unit->events1224, 0x18);
+    Li(&unit->events1228, 0x18);
+    Li(&unit->events122C, 0x14);
+    Li(&unit->moveEvents, 0x24);
+    Li(&unit->events1234, 0x1C);
+    Li(&unit->events1238, 0x1C);
+    Li(&unit->events123C, 0x20);
+    Li(&unit->textEvents, 0x74);
+    Li(&unit->events1244, 0x18);
+    unit->chainRateBonus = 0;
+    Li(&unit->messages, 0x50);
+    Vec3WA *bq = &unit->skillHitPosition;
+    unit->skillHitSound = unit->skillHitBone = unit->skillHitEffect = unit->skillHitAddsEffect = unit->skillHitAction =
+        -1;
+    unit->skillHitFrame = -1;
+    unit->skillHitSource = 0;
+    Vs(bq);
+    unit->skillHitApplies = 1;
+    unit->skillHitMode = 0;
+    unit->support.source.kind = -1;
+    unit->support.source.category = unit->support.source.item = unit->support.source.skill = -1;
+    unit->support.preview = 0;
+    unit->support.hp = unit->support.mp = 0;
+    unit->support.recovery = unit->support.reduction = 0;
+    unit->support.defense = 0;
+    unit->support.effects[0] = unit->support.effects[1] = unit->support.effects[2] = unit->support.effects[3] =
+        unit->support.effects[4] = unit->support.effects[5] = 0;
+    unit->support.resistance = 0.0f;
+    unit->houguPack = 0;
+    Layout_Init((Layout *)((int *)unit->layout));
+    unit->downed = 0;
+    Li(&unit->files, 0xC);
+    Li(&unit->effectHandles, 0x1C);
+    unit->fieldLink = 0;
+    unit->patternIndex = -1;
+    BattleUnit_Reset(unit, arg);
+    return unit;
+}
+
+struct Base {
+    char p0[0x3F0];
+    int model;
+    char p3F4[0x140];
+    unsigned char alpha;
+    char p535[0x16CF];
+    virtual void Tick();
+};
+
+struct __attribute__((aligned(16))) V4 {
+    float x, y, z, w;
+
+    V4() {}
+
+    V4(float f) : x(f), y(f), z(f), w(f) {}
+};
+
+inline float Lerp(const float &a, const float &b, const float &t)
+{
+    return a + (b - a) * t;
+}
+
+inline int Flag(Battle *battle, int i)
+{
+    unsigned char *p = battle->undying;
+    p += i;
+    return *p;
+}
+
+void BattleUnit_Update(BattleUnit *unit)
+{
+    int run = 0;
+    if (unit->held > 0) {
+        unit->held--;
+        run = 1;
+    } else if (unit->held < 0)
+        run = 1;
+    if (((Base *)unit->actor) && !run) {
+        BattleUnit_UpdateIdleMotion(unit);
+        BattleUnit_UpdateTransform(unit);
+        ((Base *)unit->actor)->Tick();
+        BattleUnit_UpdateEffects(unit);
+        unit->frame++;
+    }
+    if (unit->fadeFlags) {
+        Battle *battle = Battle_Get();
+        if (!battle || !Flag(battle, unit->side)) {
+            float t = 1.0f;
+            if (unit->fadeFrames == 0) {
+                if (unit->fadeFlags & 1) {
+                    Model *model = (Model *)&((Base *)unit->actor)->model;
+                    model->alpha = 0xFF;
+                    model->flags |= 0x40;
+                } else if (unit->fadeFlags & 2) {
+                    Model *model = (Model *)&((Base *)unit->actor)->model;
+                    model->alpha = 0;
+                    model->flags |= 0x40;
+                }
+                unit->fadeFlags = 0;
+            } else {
+                float k = (float)unit->fadeFrame / (float)unit->fadeFrames;
+                if (unit->fadeFlags & 1)
+                    t = Lerp(0.0f, 1.0f, k);
+                else if (unit->fadeFlags & 2)
+                    t = Lerp(1.0f, 0.0f, k);
+                switch (unit->fadeKind) {
+                case 0:
+                    Model *model = (Model *)&((Base *)unit->actor)->model;
+                    model->alpha = (int)(t * 255.0f);
+                    model->flags |= 0x40;
+                    break;
+                case 1:
+                    unsigned char c = (int)(t * 255.0f);
+                    switch (unit->kind) {
+                    case 0x93:
+                    case 0x94:
+                    case 0x95:
+                    case 0x96:
+                    case 0x97:
+                        Model_SetMaterialAlphaByName((Model *)(&((Base *)unit->actor)->model), (int)s_e_shi_M, c);
+                        Model_SetMaterialAlphaByName(
+                            (Model *)(&((Base *)unit->actor)->model), (int)s_e_shi_M_IES_CULL_NONE, c);
+                    }
+                    break;
+                }
+                unit->fadeFrame++;
+                if (unit->fadeFrames < unit->fadeFrame)
+                    unit->fadeFlags = 0;
+            }
+        }
+    }
+    if ((unit->kind == CHARA_ARCHER || unit->kind == CHARA_ARCHER_3) && unit->state == 0x1F)
+        Layout_Update((Layout *)((int *)unit->layout));
+    if (unit->kind == CHARA_ARCHER && unit->state == 0x1C) {
+        if (unit->frame == 0x89 || unit->frame == 0x8B || unit->frame == 0x8D) {
+            if (Battle_IsSkillClashFor(unit->side, 0) || Battle_IsExtraAttackFor(unit->side))
+                BattleUnit_CreateEffect(unit, 0x1002000, 0x19, -1, 0, 0);
+        }
+        if (unit->frame == 0x88 && Battle_IsSkillClashFor(unit->side, (int)((void *)1)))
+            BattleUnit_Show(unit, 1, 0, 0);
+    }
+    if (unit->prop) {
+        BattleProp_Update((BattleProp *)unit->prop);
+        if (unit->kind == CHARA_KIARA) {
+            Mat4A m;
+            Model_GetWorldMatrixById((Model *)(&((Base *)unit->actor)->model), 0x3E7, &m);
+            Mat4A o;
+            Mat4_Set(&o, m.m[0], m.m[1], m.m[2], m.m[3], m.m[4], m.m[5], m.m[6], m.m[7], m.m[8], m.m[9], m.m[10],
+                m.m[11], m.m[12], m.m[13], m.m[14], m.m[15]);
+            V4 v(10.0f);
+            Mat4A q;
+            Vfpu_Mat4Identity(&q);
+            q.m[0] = v.x;
+            q.m[5] = v.y;
+            q.m[10] = v.z;
+            Vfpu_Mat4Mul(&o, &m, &q);
+            BattleProp_SetMatrix(unit->prop, &o);
         }
     }
 }

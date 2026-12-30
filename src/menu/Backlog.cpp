@@ -1,12 +1,10 @@
-#include "game/text_funcs.h"
-#include "game/pad.h"
-#include "game/field_scene.h"
 #include "game/backlog.h"
 #include "game/backlog_buffer.h"
 #include "game/backlog_funcs.h"
 #include "game/backlog_globals.h"
 #include "game/effect_system_funcs.h"
 #include "game/field_funcs.h"
+#include "game/field_scene.h"
 #include "game/frame_funcs.h"
 #include "game/gfx_cmd_funcs.h"
 #include "game/layout_funcs.h"
@@ -16,6 +14,7 @@
 #include "game/mob_funcs.h"
 #include "game/mob_layout.h"
 #include "game/mob_part.h"
+#include "game/pad.h"
 #include "game/pad_funcs.h"
 #include "game/rect.h"
 #include "game/save.h"
@@ -27,9 +26,8 @@
 #include "game/task_funcs.h"
 #include "game/task_globals.h"
 #include "game/text_buf_funcs.h"
-
-extern "C" {
-}
+#include "game/text_funcs.h"
+#include "game/vec.h"
 
 struct T;
 
@@ -415,4 +413,127 @@ void Backlog_Draw(Backlog *backlog)
         }
         ScrollBar_Draw(((ScrollBar *)&backlog->bar));
     }
+}
+
+extern int Backlog_AddBreak(Backlog *p0, int p1)
+{
+    int r0 = Backlog_Push(p0, 0, 0);
+    if (p1 == 0) {
+        return r0;
+    }
+    p0->state = 0x2;
+    return r0;
+}
+
+struct OpenRes {
+    char pad00[0x780];
+    unsigned int part4Flags;
+    char pad784[0x1DC];
+    unsigned int part5Flags;
+};
+
+struct Lay {
+    char pad00[0x88];
+    OpenRes *res;
+};
+
+struct Lo {
+    unsigned int f00;
+    Lay *lay;
+};
+
+static inline void PlaySe(int id, bool ch)
+{
+    Sound_PlaySeIndex((Sound *)g_Sound, id, ch, 0, 0x7F, 0x40);
+}
+
+void Backlog_Open(Backlog *backlog)
+{
+    if (!((BacklogBuffer *)backlog->log))
+        return;
+    int n = ((BacklogBuffer *)backlog->log)->count;
+    switch (backlog->state) {
+    case 1:
+        if (n - 1 <= 0)
+            return;
+        break;
+    case 2:
+        if (n - 2 <= 0)
+            return;
+        break;
+    default:
+        if (!n)
+            return;
+        break;
+    }
+    Field_SetFlag(FIELD_BACKLOG_OPEN);
+    (*(int *)&g_GameState) = 1;
+    EffectSystem_SetPaused(1);
+    backlog->step = 10;
+    backlog->scrollMax = 0.0f;
+    BacklogBuffer *log = ((BacklogBuffer *)backlog->log);
+    const char **lines = log->lines;
+    int idx, cnt;
+    switch (backlog->state) {
+    case 1: {
+        int v = log->count;
+        idx = log->head - 2;
+        cnt = v - 1;
+        break;
+    }
+    case 2:
+        idx = log->head - 3;
+        cnt = log->count - 2;
+        break;
+    default:
+        cnt = log->count;
+        idx = log->head - 1;
+        break;
+    }
+    for (int i = 0; i < cnt; i++, idx--) {
+        const char **p = &lines[idx & (((BacklogBuffer *)backlog->log)->capacity - 1)];
+        if (*p) {
+            int lc = 0;
+            int len;
+            len = Text_Parse(*p, -1, -1, -1, -1, 0, &lc, 0, 0, &len, 10);
+            Text_Expand(*p, TextBuf_Reserve(len + 1), len + 1);
+            backlog->scrollMax += lc;
+        } else {
+            backlog->scrollMax += 1.0f;
+        }
+    }
+    float u = 0.0f, h, z;
+    float t = backlog->scrollMax;
+    if (t <= 9.0f) {
+        z = 0.0f;
+        u = z + 1.0f;
+        backlog->scrollMax = z;
+        h = t;
+        h *= 24.0f;
+    } else {
+        z = t - 9.0f;
+        u = z + 1.0f;
+        backlog->scrollMax = z;
+        h = 9.0f;
+        h *= 24.0f;
+    }
+    Vec4 p;
+    p.x = 468.0f;
+    p.y = 28.0f;
+    ScrollBar_Setup((ScrollBar *)backlog->bar, 216.0f, t * 24.0f, u, 0xFF7BA100, 0xFF2C3312);
+    Vec4 *pp = &p;
+    ScrollBar_SetPriority((ScrollBar *)backlog->bar, 0xD);
+    ScrollBar_SetPos((ScrollBar *)backlog->bar, pp);
+    ScrollBar_ToEnd((ScrollBar *)backlog->bar);
+    backlog->scrollMax *= 24.0f;
+    backlog->scroll = h;
+    backlog->lineHeight = 16.0f;
+    backlog->scrollOffset = 0.0f;
+    if (backlog->scrollMax <= 9.0f) {
+        ((Lo *)backlog->mob)->lay->res->part4Flags |= 4;
+    } else {
+        ((Lo *)backlog->mob)->lay->res->part4Flags &= ~4;
+    }
+    ((Lo *)backlog->mob)->lay->res->part5Flags |= 4;
+    PlaySe(0, false);
 }

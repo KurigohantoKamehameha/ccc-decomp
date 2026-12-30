@@ -1,4 +1,3 @@
-#include "game/collision_data_funcs.h"
 #include "game/actor.h"
 #include "game/action_funcs.h"
 #include "game/actor_actions.h"
@@ -23,6 +22,7 @@
 #include "game/chara_ids.h"
 #include "game/chara_rotation_list_funcs.h"
 #include "game/chara_sound_funcs.h"
+#include "game/collision_data_funcs.h"
 #include "game/collision_group_funcs.h"
 #include "game/d_list_funcs.h"
 #include "game/design_data_funcs.h"

@@ -1,10 +1,12 @@
 #include "game/tutorial.h"
 #include "game/battle_hud_funcs.h"
 #include "game/game_state_funcs.h"
+#include "game/gfx_funcs.h"
 #include "game/libc_funcs.h"
 #include "game/load_screen_funcs.h"
 #include "game/mem_funcs.h"
 #include "game/obj_file_funcs.h"
+#include "game/pack_file_funcs.h"
 #include "game/pad.h"
 #include "game/pak_funcs.h"
 #include "game/screen_fx_funcs.h"
@@ -12,13 +14,14 @@
 #include "game/sound_globals.h"
 #include "game/task_funcs.h"
 #include "game/task_globals.h"
+#include "game/tex_bank.h"
 #include "game/tex_bank_funcs.h"
 #include "game/tutorial_funcs.h"
 #include "game/tutorial_globals.h"
-#include "game/gfx_funcs.h"
 
 extern "C" {
 extern char s_pack_tutorial_s[1];
+extern const char s_interface_tutorial_tutorial_s_txb[1];
 }
 
 int Tutorial_IsOpen(void)
@@ -240,4 +243,17 @@ void Tutorial_Update(Tutorial *tutorial)
         tutorial->fadeTime = Clamp(tutorial->fadeTime, 0, 10);
         tutorial->fadeColor = Lerp(tutorial->fadeFrom, tutorial->fadeTo, 10, tutorial->fadeTime);
     }
+}
+
+int Tutorial_LoadAssets(Tutorial *self)
+{
+    char path[256];
+    if (Pak_PendingCount() == 0) {
+        sprintf(path, s_interface_tutorial_tutorial_s_txb, g_TutorialNames[self->tutorialId]);
+        TexBank_Load(path, 0x13A, 0);
+        self->pageCount = (int)PackFile_GetCount((ObjFilePack *)(TexBank_Get(0x13A)->file));
+        LoadScreen_SetMode(0);
+        return 1;
+    }
+    return 0;
 }

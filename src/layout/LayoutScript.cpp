@@ -1,7 +1,8 @@
-#include "game/mob_part.h"
 #include "game/layout_funcs.h"
 #include "game/layout_script_funcs.h"
 #include "game/mob_funcs.h"
+#include "game/mob_part.h"
+#include "game/sg_funcs.h"
 
 int LayoutScript_GetPartCount(Script *script)
 {
@@ -76,4 +77,9 @@ void LayoutScript_SetPartPriority(int p0, int p1, int p2)
         return;
     }
     Mob_SetPartPriority((Script *)p0, p1, p2);
+}
+
+extern void LayoutScript_ShowPartNamed(Layout *script, int id, bool on)
+{
+    LayoutScript_ShowPart(script, (void *)LayoutScript_FindPart((Script *)script, (const char *)id), on);
 }

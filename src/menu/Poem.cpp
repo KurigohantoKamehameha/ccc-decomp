@@ -1,5 +1,7 @@
 #include "game/poem.h"
 #include "game/asset_buffer.h"
+#include "game/effect.h"
+#include "game/effect_globals.h"
 #include "game/effect_system_funcs.h"
 #include "game/event_funcs.h"
 #include "game/fade_rect_funcs.h"
@@ -31,6 +33,8 @@ extern char g_PoemMobPath[];
 extern char g_PoemTxbPath[];
 int __record_needed_destruction(int *, int *);
 extern int g_PoemGlobalDtorNode;
+extern char EffectFollow_Init[];
+extern char EffectFollow_Update[];
 extern ScreenStateFunc PoemTask_NoState_method;
 }
 
@@ -181,6 +185,23 @@ void Poem_GetLightPos(Vec2W *out, int a)
     struct Vec2W q;
     Poem_GetPartPos(&q, (void *)a, (int)"light");
     *out = q;
+}
+
+void Poem_UpdateLight(Poem *poem)
+{
+    if (Layout_GetFrame(&poem->poem) % 5 == 0) {
+        LayoutColor r;
+        Effect *effect;
+        r = Layout_GetPartColorNamed(&poem->poem, "light");
+        if (r.a && (effect = EffectSystem_Create(0x2032230, 1))) {
+            effect->flags |= 0x4000;
+            effect->updateCallback = EffectFollow_Update;
+            effect->updateArg = poem;
+            effect->drawCallback = EffectFollow_Init;
+            effect->drawArg = (int)poem;
+            effect->callbackFlags |= g_EffectCallbackAfterFlag;
+        }
+    }
 }
 
 void *Poem_MakeDatPath(Poem *p0)

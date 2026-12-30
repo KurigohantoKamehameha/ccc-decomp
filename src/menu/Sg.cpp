@@ -1,23 +1,24 @@
-#include "game/menu_input_funcs.h"
-#include "game/gfx_funcs.h"
-#include "game/vfpu_funcs.h"
-#include "game/osioki.h"
-#include "game/sg_files.h"
-#include "game/sg_lines_funcs.h"
 #include "game/sg.h"
+#include "game/array_funcs.h"
 #include "game/chara_ids.h"
 #include "game/event_funcs.h"
 #include "game/fade_rect_funcs.h"
 #include "game/file_funcs.h"
 #include "game/file_ref_funcs.h"
 #include "game/flag_funcs.h"
+#include "game/gfx_funcs.h"
 #include "game/int_ring_funcs.h"
 #include "game/layout.h"
 #include "game/layout_funcs.h"
 #include "game/layout_globals.h"
 #include "game/layout_res_funcs.h"
 #include "game/libc_funcs.h"
+#include "game/load_screen_funcs.h"
 #include "game/mem_funcs.h"
+#include "game/menu_indicator_funcs.h"
+#include "game/menu_input_funcs.h"
+#include "game/osioki.h"
+#include "game/osioki_funcs.h"
 #include "game/pak_funcs.h"
 #include "game/res_table_funcs.h"
 #include "game/save.h"
@@ -27,29 +28,32 @@
 #include "game/sg_asset_funcs.h"
 #include "game/sg_chara_funcs.h"
 #include "game/sg_entry_funcs.h"
+#include "game/sg_files.h"
 #include "game/sg_funcs.h"
 #include "game/sg_globals.h"
+#include "game/sg_item_funcs.h"
+#include "game/sg_lines_funcs.h"
 #include "game/sg_list_funcs.h"
 #include "game/sg_screen_funcs.h"
 #include "game/sg_state_funcs.h"
+#include "game/sg_text_funcs.h"
 #include "game/sound_funcs.h"
 #include "game/sound_globals.h"
 #include "game/state_of.h"
 #include "game/state_prop.h"
 #include "game/story_flags.h"
 #include "game/task_funcs.h"
+#include "game/task_globals.h"
 #include "game/tex_bank_funcs.h"
 #include "game/text_funcs.h"
 #include "game/text_globals.h"
 #include "game/vec.h"
 #include "game/vec_copy.h"
-#include "game/menu_indicator_funcs.h"
-#include "game/osioki_funcs.h"
+#include "game/vfpu_funcs.h"
 
 extern "C" {
 extern char g_SgDatPath[];
 extern char g_SgTxbPath[];
-extern const char s_sg_unknown_name[1];
 extern const char *g_SgSelect00Part;
 extern const char *g_SgCursol00Part;
 extern const char *g_SgFont00Part;
@@ -63,6 +67,11 @@ extern int g_SgProfileTextSizeReady;
 extern Pos2W g_SgProfileScale;
 extern Pos2W g_SgProfileTextSize;
 extern Vec2 g_SgTextSize;
+extern const char s_sg_unknown_name[1], s_chr_bg00_00[1], s_select[1], s_font_00_7[1], s_font_01_2[1],
+    s_interface_sg_sgselect_dat[1], s_interface_sg_sg_prof_dat[1], s_interface_sg_sg_details_dat[1],
+    s_interface_sg_sg_cursol_dat[1], s_interface_sg_sgselect_mob[1], s_interface_sg_sg_prof_mob[1],
+    s_interface_sg_sg_details_mob[1], s_interface_sg_sg_mot_mob_2[1], s_interface_sg_sgselect_tex_txb[1],
+    s_interface_sg_0000_bin[1], s_chr_img[1];
 extern ScreenStateFunc Sg_NoState_method;
 extern char s_ssg_s_dat[], s_interface_sg[], s_ssg_s_txb[], s_pack_sg[1], s_pack_sg_pak[], s_profile[1], s_sg01_a[1],
     s_sg02_a[1], s_sg03_a[1], s_sg04_a[1], s_pack_sg_chr_kia[1], s_pack_sg_chr_ksk[1], s_pack_sg_chr_ner[1],
@@ -71,10 +80,6 @@ extern char s_ssg_s_dat[], s_interface_sg[], s_ssg_s_txb[], s_pack_sg[1], s_pack
     s_psl[1], s_zin[1], s_eli[1], s_mll_2[1], s_ner[1], s_emi[1], s_tam[1], s_gil[1], s_ksk[1], s_kia[1];
 extern const ScreenStateFunc Sg_UpdateOpen_method, Sg_LoadAssets_method, Sg_Unload_method, Sg_ReleasePack_method,
     Sg_Finish_method, Sg_UpdateMain_method, Sg_UpdateClose_method;
-extern const char s_chr_bg00_00[1], s_select[1], s_font_00_7[1], s_font_01_2[1], s_interface_sg_sgselect_dat[1],
-    s_interface_sg_sg_prof_dat[1], s_interface_sg_sg_details_dat[1], s_interface_sg_sg_cursol_dat[1],
-    s_interface_sg_sgselect_mob[1], s_interface_sg_sg_prof_mob[1], s_interface_sg_sg_details_mob[1],
-    s_interface_sg_sg_mot_mob_2[1], s_interface_sg_sgselect_tex_txb[1], s_interface_sg_0000_bin[1], s_chr_img[1];
 }
 
 void *Sg_MakeDatPath(Osioki *osioki, int arg1)
@@ -1537,4 +1542,43 @@ bool Sg_IsState(ScreenState *state, ScreenStateFunc method)
     unused = method;
     copy = method;
     return Sg_StateRefEquals(state, &copy);
+}
+
+extern const ScreenStateFunc Sg_LoadPack_method;
+extern StateOf<SgParams> *SgState_Ctor(StateOf<SgParams> *s);
+
+int Sg_Ctor(Sg *sg, unsigned int param_2, unsigned int param_3)
+{
+    Task_Ctor((Task *)sg, 0);
+    sg->vtable = &Sg_vtable;
+    Layout_Init((Layout *)((char *)&sg->layout));
+    Layout_Init((Layout *)((char *)&sg->layoutB0));
+    Layout_Init((Layout *)((char *)&sg->layout110));
+    Layout_Init((Layout *)((char *)&sg->profileLayout));
+    Layout_Init((Layout *)((char *)&sg->profileBarLayout));
+    SgState_Ctor((StateOf<SgParams> *)&sg->state);
+    Layout_Ctor((Layout *)((char *)&sg->indicator));
+    SgAsset_Init(&sg->asset);
+    FadeRect_Ctor(&sg->fade, 0xb4000000, 3, 1, 0);
+    ScrollBar_Ctor(&sg->scrollBar);
+    __vec_new((char *)sg->items, 0xc, 0x60, SgItem_Ctor);
+    SgLines_Ctor(sg->lines);
+    __vec_new((char *)sg->texts, 5, 0x800, SgText_Ctor);
+    SgList_Ctor((GalleryList *)sg->list);
+    IntRing_Ctor((char *)sg->rings);
+    IntRing_Ctor((char *)&sg->rings[1]);
+    g_RootTask = g_RootTask;
+    IntRing_Ctor((char *)&sg->rings[2]);
+    IntRing_Ctor((char *)&sg->rings[3]);
+    sg->mode = 0;
+    sg->openMode = param_2;
+    sg->openChara = param_3;
+    sg->savedVoice = 0xffffffff;
+    sg->profileReady = 1;
+    Event_SetCurrentBusy();
+    Task_AddChild(g_RootTask, (Task *)sg);
+    Task_SetPriority((Task *)sg, 7);
+    Sg_SetState(&sg->state, Sg_LoadPack_method, 0);
+    LoadScreen_SetMode(0);
+    return (int)sg;
 }

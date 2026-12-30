@@ -340,3 +340,8 @@ Mat4 *Mat4_ScaleRow2(Mat4 *p0, const void *p1Arg, float x0)
     p0->m[11] = (p1->m23 * x0);
     return p0;
 }
+
+void Mat4_RotateY(Mat4 *p0, float arg1)
+{
+    sceVfpuMatrix4RotY(p0, p0, arg1);
+}

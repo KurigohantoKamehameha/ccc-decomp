@@ -1,4 +1,5 @@
 #include "game/event_res.h"
+#include "game/actor.h"
 #include "game/actor_funcs.h"
 #include "game/array_funcs.h"
 #include "game/battle_skills.h"
@@ -38,6 +39,7 @@
 #include "game/motion_pak.h"
 #include "game/motion_pak_funcs.h"
 #include "game/motion_set.h"
+#include "game/motion_set_funcs.h"
 #include "game/pak_funcs.h"
 #include "game/save.h"
 #include "game/sound_bank_funcs.h"
@@ -1069,5 +1071,18 @@ void EventRes_ReleaseActors(EventRes *res)
         int id = res->actors[i].handle;
         if (id >= 0)
             FieldEffect_DeleteByTarget((int)Actor_FindById(id));
+    }
+}
+
+void EventRes_AttachMotions(EventRes *eventRes, Actor *actor)
+{
+    int i;
+    for (i = 0; i < 15; i++) {
+        if (eventRes->motions[i].actorId == actor->id) {
+            int v;
+            CharaData_GetMotionPak(CharaData_Find(eventRes->motions[i].actorId), eventRes->motions[i].slot, &v,
+                (int)eventRes->motions[i].name, 0, 0);
+            MotionSet_SetPak(actor->motionSet, eventRes->motions[i].slot, v);
+        }
     }
 }

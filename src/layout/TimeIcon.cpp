@@ -13,12 +13,14 @@
 #include "game/surface_funcs.h"
 #include "game/surface_globals.h"
 #include "game/task_funcs.h"
+#include "game/task_globals.h"
 #include "game/time_icon_funcs.h"
 #include "game/time_icon_globals.h"
+#include "game/vec.h"
 #include "game/vec_copy.h"
 
 extern "C" {
-extern const char s_0[1], s_day_no[1];
+extern const char s_0[1], s_day_no[1], s_interface_cmn_i_con_tim_dat[1];
 }
 
 bool TimeIcon_Create(void)
@@ -159,4 +161,33 @@ void TimeIcon_HideNow(TimeIcon *icon)
     Layout_SetFlags(&icon->layout, g_LayoutHidden);
     for (i = 0, digit = icon->digits; i < 3; i++, digit++)
         digit->flags |= g_SurfaceHidden;
+}
+
+TimeIcon *TimeIcon_Ctor(TimeIcon *menu)
+{
+    Task_Ctor((Task *)((TimeIcon *)menu), 0);
+    ((TimeIcon *)menu)->vtable = TimeIcon_vtable;
+    Layout *layout = &((TimeIcon *)menu)->layout;
+    Layout_Init(layout);
+    __vec_new(((TimeIcon *)menu)->digits, 3, sizeof(Surface), Surface_Ctor);
+    if (!LayoutRes_Load(s_interface_cmn_i_con_tim_dat, 33, 1))
+        return ((TimeIcon *)menu);
+    Layout_Setup(layout, 33, 0, 16, 1, 1);
+    Layout_ShowPartNamed(layout, g_TimeIconPart, 0);
+    Layout_SetFlags(layout, g_LayoutHidden);
+    unsigned i;
+    for (i = 0; i < 3; ++i) {
+        Surface *icon = &((TimeIcon *)menu)->digits[i];
+        Vec2A origin;
+        origin.x = 0.0f;
+        origin.y = 0.0f;
+        (*(Vec2A *)&icon->pos) = origin;
+        icon->priority = 7;
+        icon->flags |= g_SurfaceHidden;
+        Surface_SetResource((Surface *)icon, 0x100014);
+        icon->enabled = 1;
+    }
+    Task_AddChild((Task *)g_RootTask, (Task *)((TimeIcon *)menu));
+    Task_SetPriority((Task *)((TimeIcon *)menu), 7);
+    return ((TimeIcon *)menu);
 }

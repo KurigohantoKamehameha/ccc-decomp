@@ -1,7 +1,5 @@
-#include "game/render_task.h"
-#include "game/texture.h"
-#include "game/array_funcs.h"
 #include "game/layout.h"
+#include "game/array_funcs.h"
 #include "game/gfx_cmd_funcs.h"
 #include "game/gfx_vertex.h"
 #include "game/layout_bind_funcs.h"
@@ -16,8 +14,11 @@
 #include "game/mob_funcs.h"
 #include "game/mob_layout.h"
 #include "game/mob_part.h"
+#include "game/render_task.h"
+#include "game/selection_parts.h"
 #include "game/tex_bank_funcs.h"
 #include "game/tex_ref.h"
+#include "game/texture.h"
 #include "game/vec.h"
 #include "game/vec_copy.h"
 #include "game/vfpu_funcs.h"
@@ -1825,4 +1826,82 @@ int Layout_DrawPart(MobLayout *o, MobPart *e, int color, int no, float x, float 
         }
     }
     return 1;
+}
+
+extern bool Layout_ShowPartImage(Layout *layout, int part, bool show)
+{
+    LayoutPart *p = Layout_GetPartInfo(layout, part);
+    if (!p)
+        return false;
+    if (show == 1)
+        Layout_SetMobPartImage(layout, part, p->image);
+    else
+        Layout_SetMobPartImage(layout, part, -1);
+    return true;
+}
+
+extern bool Layout_ShowPart(Layout *layout, int part, bool show)
+{
+    MobPart *task = Layout_GetPart(layout, part);
+    if (!task)
+        return false;
+    if (show == true)
+        task->flags &= ~4;
+    else
+        task->flags |= 4;
+    return true;
+}
+
+static inline Pos2W Scaled(const Vec2A &v, float factor)
+{
+    return Vfpu_Vec2Scale(&v, factor);
+}
+
+void Layout_SetPartScale(Layout *layout, int part, const Vec2A *scale)
+{
+    if (layout->mob) {
+        Script *script = layout->mob->layout;
+        Pos2W v = Scaled(*scale, 100.0f);
+        Mob_SetPartScale(script, part, (Vec2A *)&v);
+    }
+}
+
+inline Pos2W operator+(const Pos2W &a, const Pos2W &b)
+{
+    return Vfpu_Vec2Add(&a, &b);
+}
+
+extern void Layout_DrawTextNamed(Layout *layout, const char *part, const Vec2 *size, const char *text,
+    const Vec2 *offset, int limit, unsigned int priority, unsigned int color, bool tint)
+{
+    int index = Layout_FindPart((Layout *)layout, (part));
+    if (index < 0) {
+        return;
+    }
+    Pos2W pos(0.0f, 0.0f);
+    Layout_GetPartPos(layout, index, (Vec2 *)&pos);
+    pos = pos + *(const Pos2W *)offset;
+    LayoutColor shade;
+    LayoutColor current;
+    unsigned int rgba = color;
+    if (!tint) {
+        shade = Layout_GetPartColor(layout, index);
+        rgba = shade.word;
+    } else {
+        current = Layout_GetPartColor(layout, index);
+        rgba = (current.rgba[3] << 24) | (((rgba >> 16) & 0xFF) << 16) | (((rgba >> 8) & 0xFF) << 8) | (rgba & 0xFF);
+    }
+    Layout_DrawText(layout, (const Vec2 *)&pos, (const Vec2 *)size, text, rgba, limit, priority);
+}
+
+bool Layout_CreateMobFromScript(Layout *layout, Script *script, int packId)
+{
+    if (!script)
+        return false;
+    Mob *mob = Mob_CreateOrFail(1, script, -1, 0, 0);
+    if (!mob)
+        return false;
+    layout->mob = mob;
+    *mob->packs = packId;
+    return true;
 }

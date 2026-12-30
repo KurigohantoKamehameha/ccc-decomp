@@ -1,6 +1,7 @@
-#include "game/sg_dir_state_funcs.h"
 #include "game/poem_task.h"
+#include "game/effect.h"
 #include "game/effect_follow_funcs.h"
+#include "game/effect_globals.h"
 #include "game/effect_system_funcs.h"
 #include "game/file_funcs.h"
 #include "game/layout.h"
@@ -15,14 +16,14 @@
 #include "game/poem_task_state_funcs.h"
 #include "game/res_table_funcs.h"
 #include "game/screen_state.h"
+#include "game/sg_dir_state_funcs.h"
 #include "game/task_funcs.h"
 #include "game/task_globals.h"
 #include "game/tex_bank_funcs.h"
 #include "game/vec.h"
 
 extern "C" {
-extern const ScreenStateFunc Poem_LoadAssets2_method;
-extern const ScreenStateFunc PoemTask_SetDone_method;
+extern const ScreenStateFunc Poem_LoadAssets2_method, PoemTask_SetDone_method;
 }
 
 void PoemTask_Update(PoemTask *poemTask)
@@ -141,6 +142,23 @@ void PoemTask_Unload(PoemTask *poemTask)
 void PoemTask_SetDone(PoemTask *poemTask)
 {
     poemTask->finished = 1;
+}
+
+void PoemTask_SpawnLight(PoemTask *poemTask)
+{
+    if (Layout_GetFrame(&poemTask->layout) % 2 == 0) {
+        LayoutColor r;
+        Effect *effect;
+        r = Layout_GetPartColorNamed(&poemTask->layout, "light");
+        if (r.a && (effect = EffectSystem_Create(0x20C8032, 1))) {
+            effect->flags |= 0x4000;
+            effect->updateCallback = EffectFollow_Update;
+            effect->updateArg = poemTask;
+            effect->drawCallback = EffectFollow_Init;
+            effect->drawArg = (int)poemTask;
+            effect->callbackFlags |= g_EffectCallbackAfterFlag;
+        }
+    }
 }
 
 struct O;
