@@ -9,7 +9,7 @@ extern void func_0897BF90(struct Reader *);
 extern void func_0897DFBC(int, void *);
 extern void func_0897AF5C(struct Reader *);
 
-int func_0897B460(struct Reader *reader, long long offset, int size, int buffer, int limit)
+int func_0897B460(struct Reader *reader, int unused, long long offset, int size, int buffer, int limit)
 {
     int result, status;
     if (func_08984348(reader->lock, 1) == 1) {

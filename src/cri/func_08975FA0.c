@@ -1,2 +1,2 @@
-struct P { int a, b, c, d, e, f; short x; }; struct S { char p[0xD4]; int fD4; char q[0x140-0xD8]; int f140, f144, f148; }; void func_0898317C(int*, int); void func_089831A4(int*, int*, struct P*, int);
-void func_08975FA0(struct S* s, int a, int b, int c, int d, int e, int g){ struct P p; int buf[4]; p.a = a; p.b = b; p.c = 0; p.d = d; p.e = e; p.f = 0; p.x = 0x4650; buf[0] = s->f140; buf[1] = s->f144; buf[2] = s->f148; func_0898317C(buf, c); func_089831A4(&s->fD4, buf, &p, g); }
+struct P { int a, b, c, d, e, f; short x; }; struct S { char p[0xD4]; int fD4; char q[0x140-0xD8]; int f140, f144, f148; }; void func_0898317C(int*, int); int func_089831A4(int*, int*, struct P*, int);
+int func_08975FA0(struct S* s, int a, int b, int c, int d, int e, int g){ struct P p; int buf[4]; p.a = a; p.b = b; p.c = 0; p.d = d; p.e = e; p.f = 0; p.x = 0x4650; buf[0] = s->f140; buf[1] = s->f144; buf[2] = s->f148; func_0898317C(buf, c); return func_089831A4(&s->fD4, buf, &p, g); }

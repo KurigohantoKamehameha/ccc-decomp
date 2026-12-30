@@ -23,7 +23,7 @@ typedef struct FileBuffer FileBuffer;
 #ifdef __cplusplus
 extern "C" {
 #endif
-void File_DecodeText(void);
+void File_DecodeText(int format, int a, int b);
 int File_Free(void *ptr);
 void File_FreeBuffer(FileBuffer *fileBuffer, void *ptr);
 int File_GetReadSize(int loader);

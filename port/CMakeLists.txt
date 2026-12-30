@@ -32,6 +32,9 @@ list(FILTER RUNTIME_SOURCES EXCLUDE REGEX "/func_(08988028|08988230)\\.cpp$")
 list(APPEND GAME_SOURCES ${RUNTIME_SOURCES} ${CCC_ROOT}/src/libc/func_08987B04.c ${CCC_ROOT}/src/libc/func_08987D10.c
     ${CCC_ROOT}/src/libc/func_08987BA8.c)
 
+# The names of unnamed data come from the sources that use them.
+set(NAMING_SOURCES ${GAME_SOURCES})
+
 # Code written for the PSP's vector unit is translated.
 file(GLOB VFPU_SOURCES CONFIGURE_DEPENDS ${CCC_ROOT}/src/vfpu/*.c ${CCC_ROOT}/src/vfpu/*.cpp)
 list(FILTER VFPU_SOURCES EXCLUDE REGEX "/(Crt_.*|__.*|sceVfpuMem.*|Vfpu_Vec2(Add|Sub|Scale))\\.c$")
@@ -49,7 +52,8 @@ if(WIN32 OR APPLE)
 endif()
 add_custom_command(OUTPUT ${GEN}/data.s
     COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tools/gen_data.py ${CCC_EXECUTABLE} ${GEN}/data.s ${DATA_FLAGS}
-    DEPENDS ${CCC_EXECUTABLE} ${CCC_ROOT}/symbols/symbol_addrs.txt ${CCC_ROOT}/symbols/matches.tsv tools/gen_data.py VERBATIM)
+    DEPENDS ${CCC_EXECUTABLE} ${CCC_ROOT}/symbols/symbol_addrs.txt ${CCC_ROOT}/symbols/matches.tsv tools/gen_data.py
+            ${NAMING_SOURCES} VERBATIM)
 
 add_library(ccc_game OBJECT ${GAME_SOURCES} ${GEN}/data.s compat/gu_matrix.c compat/libc.c compat/vector.cpp)
 target_include_directories(ccc_game PRIVATE ${CCC_ROOT}/include compat)

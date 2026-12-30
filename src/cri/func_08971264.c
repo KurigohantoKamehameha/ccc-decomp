@@ -4,7 +4,7 @@ typedef struct { int f0; int a[5]; int f18; int f1C; int f20[105]; int f1C4; int
 typedef struct { int a[5]; int f14, f18, f1C, f20; int c[6]; union { G *g; K *k; } f3C; } B;
 extern void func_0897109C(int, int *, int, H *); extern void func_0897AEAC(int, int, int);
 extern void func_0897AF9C(int, int, int, long long, long long, int, long long);
-extern int func_0897524C(int *), func_08975774(int *), func_08975F3C(int *), func_08975F98(int *), func_089711C8(K *), func_08970888(void);
+extern int func_0897524C(int *), func_08975774(int *), func_08975F3C(int *), func_08975F98(int *), func_089711C8(K *), func_08970888(B *);
 extern void func_08970EB4(int, int);
 void func_08971264(B *b)
 {
@@ -13,7 +13,7 @@ void func_08971264(B *b)
         if (b->f20 == 5) return;
         k = b->f3C.k;
         if (k->f1F0 != 0) {
-            if (func_08970888() != 0) return;
+            if (func_08970888(b) != 0) return;
             if (k->f1EC & 1) { k->f1EC &= ~1; b->f20 = 2; return; }
         }
         while (func_0897524C(k->f20) != 0) ;

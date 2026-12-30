@@ -11,6 +11,9 @@
 #define PORT_THREAD_LOCAL __thread
 #endif
 
+// The game's heaps have to lie where graphics commands can reach them (port/psp/memory.c).
+#define memalign Psp_Memalign
+
 #define __builtin_allegrex_abs_s(x) __builtin_fabsf(x)
 #define __builtin_allegrex_sqrt_s(x) __builtin_sqrtf(x)
 #define __builtin_allegrex_min(a, b) ((a) < (b) ? (a) : (b))

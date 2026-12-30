@@ -3,12 +3,12 @@ struct S
 {
   int f0;
 };
-int func_0897B170(int, long long, long long, long long, long long);
+int func_0897B170(int, long long, long long, int, long long);
 int func_0897E820(int, int);
-long long func_0897C370(int, unsigned *);
-long long func_0897EC10(struct S *s, long long a, long long b, long long c, long long d)
+long long func_0897C370(int, long long *);
+long long func_0897EC10(struct S *s, long long a, long long b, int c, long long d)
 {
-  unsigned tmp;
+  long long tmp;
   long long r;
   if (b == 0)
   {
@@ -23,6 +23,6 @@ long long func_0897EC10(struct S *s, long long a, long long b, long long c, long
     return -1;
   }
   func_0897C370(s->f0, &tmp);
-  r = tmp;
+  r = (unsigned)tmp;
   return r;
 }

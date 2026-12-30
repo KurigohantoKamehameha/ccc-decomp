@@ -32,10 +32,9 @@ void Mem_FreeHeap3(void *ptr)
     Heap_FreeOrFail(Heap_Get(HEAP_GAME), ptr);
 }
 
-// Has no return: the caller finds the result of Heap_NewOrFail still in the register.
 void *Mem_NewFromHeap(int heap, unsigned int size, int align)
 {
-    Heap_NewOrFail(Heap_Get(heap), size, 1, align, "p:/Game2/Fate/Fate/IePSPlib/IePSPAllocMng.cpp", 0x123);
+    return Heap_NewOrFail(Heap_Get(heap), size, 1, align, "p:/Game2/Fate/Fate/IePSPlib/IePSPAllocMng.cpp", 0x123);
 }
 
 void Mem_InitHeapsStub(void)

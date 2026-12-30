@@ -13,7 +13,7 @@ extern void func_0897F2D0(void *, int, void (*)(struct Loader *), struct Loader 
 extern void func_0897BDD8(struct Loader *);
 extern const char D_08A23D74[], D_08A23D68[], D_08A23C74[], D_08A23CB4[], D_08A23D08[], D_08A23D44[];
 
-int func_0897B98C(struct Loader *loader, int unused, long long offset, int size, void *buffer, int bufferSize)
+int func_0897B98C(struct Loader *loader, long long offset, int size, void *buffer, int bufferSize)
 {
     int needsExtract, work, canStream, isHint, result;
     if (loader->state == 1) {

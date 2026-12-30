@@ -10,12 +10,12 @@ extern "C" {
 void func_089748D0(void *, int);
 void func_08981110(void *);
 int func_08981948(void *);
-int func_0898295C(int, int, int, int);
-void func_08974A78(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+int func_0898295C(int);
+void func_08974A78(void *arg0) {
     if (M2C_FIELD(arg0, s32 *, 0x14) == 0) {
 
     } else {
-        func_0898295C((s32) (arg0 + 0xD4), arg1, arg2, arg3);
+        func_0898295C((s32) (arg0 + 0xD4));
         func_089748D0(arg0, 1);
     }
     if (M2C_FIELD(arg0, s32 *, 0x1C) == 0) {

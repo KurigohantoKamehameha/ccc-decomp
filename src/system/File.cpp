@@ -29,7 +29,10 @@ void func_0897C300(void *, int *);
 void func_0896E640(void);
 void sceKernelDelayThread(int);
 void sceKernelCheckCallback(void);
-extern int func_08984870();
+extern int func_08984870(int, int, int);
+#ifdef CCC_PORT
+void Psp_LogError(const char *text);
+#endif
 void func_0897C370(int, long long *);
 extern void func_0897C1E8(int);
 }
@@ -196,9 +199,13 @@ int File_Free(void *ptr)
     return -1;
 }
 
-void File_DecodeText(void)
+void File_DecodeText(int format, int a, int b)
 {
-    func_08984870();
+#ifdef CCC_PORT
+    Psp_LogError((const char *)func_08984870(format, a, b));
+#else
+    func_08984870(format, a, b);
+#endif
 }
 
 int File_ReadAsync(int fd, const char *name, int buffer, int offset, unsigned int size, int wait)

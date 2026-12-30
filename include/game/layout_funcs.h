@@ -48,7 +48,7 @@ int Mob_GetPartImage(Script *script, int part, int index);
 int Mob_FindPart(Script *script, const char *name);
 LayoutColor Mob_GetPartColor(Script *script, int part);
 void Mob_SetPartColor(Script *script, int part, LayoutColor color);
-int LayoutRes_ReturnCopy(int id, Script *copy);
+void LayoutRes_ReturnCopy(int id, Script *copy);
 Script *LayoutRes_Get(int id, int shared);
 LayoutRes *LayoutRes_Find(int id);
 int LayoutRes_CreateVars(LayoutRes *res);

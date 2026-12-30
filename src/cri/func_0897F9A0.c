@@ -10,7 +10,7 @@ extern int func_0897FF2C(int);
 extern void func_0897FB74(void);
 extern void func_0897F2D0(int *, int, void (*)(void), struct Writer *);
 
-int func_0897F9A0(struct Writer *writer, int unused, long long offset, long long size, int buffer, long long limit)
+int func_0897F9A0(struct Writer *writer, long long offset, long long size, int buffer, long long limit)
 {
     int result;
     if (writer->status == 1) {

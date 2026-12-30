@@ -14,7 +14,7 @@ extern "C" {
 int Platform_Init(int argc, char **argv);
 void Platform_Shutdown(void);
 void Platform_Log(const char *text);
-void Platform_Fatal(const char *text);
+void Platform_Fatal(const char *text) __attribute__((noreturn));
 
 // Window and frames. PumpEvents returns 0 once the player closes the game.
 int Platform_PumpEvents(void);
@@ -33,7 +33,7 @@ void Platform_ReadPad(PlatformPad *pad);
 int Platform_OpenAudio(void);
 void Platform_WriteAudio(const int16_t *samples, int frames);
 
-// Files. Paths use '/' and are relative to the player's game data or save folder.
+// Files. Paths use '/' and are relative to the player's game data or save folder. An absolute path is used as it is.
 typedef enum PlatformFolder {
     PLATFORM_FOLDER_DATA,
     PLATFORM_FOLDER_SAVE
@@ -45,21 +45,24 @@ int Platform_ReadAt(PlatformFile *file, int64_t offset, void *to, int size);
 int Platform_Write(PlatformFile *file, const void *from, int size);
 void Platform_Close(PlatformFile *file);
 
-// Time and threads.
+// Time. Sleep may return early.
 uint64_t Platform_GetMicroseconds(void);
 void Platform_Sleep(uint32_t microseconds);
-typedef struct PlatformThread PlatformThread;
-typedef struct PlatformMutex PlatformMutex;
-typedef struct PlatformCondition PlatformCondition;
-PlatformThread *Platform_StartThread(void (*entry)(void *), void *argument, int stackSize);
-void Platform_JoinThread(PlatformThread *thread);
-PlatformMutex *Platform_NewMutex(void);
-void Platform_Lock(PlatformMutex *mutex);
-void Platform_Unlock(PlatformMutex *mutex);
-PlatformCondition *Platform_NewCondition(void);
-// Returns 0 when the time ran out. A negative time waits forever.
-int Platform_Wait(PlatformCondition *condition, PlatformMutex *mutex, int64_t microseconds);
-void Platform_WakeAll(PlatformCondition *condition);
+typedef struct PlatformDate {
+    int year, month, day, hour, minute, second;
+} PlatformDate;
+void Platform_GetLocalDate(PlatformDate *date);
+
+// Threads. The PSP layer lets only one of them run at a time, so a signal that is raised once and waited for once is enough.
+typedef struct PlatformSignal PlatformSignal;
+int Platform_StartThread(void (*entry)(void *), void *argument, int stackSize);
+PlatformSignal *Platform_NewSignal(void);
+void Platform_RaiseSignal(PlatformSignal *signal);
+void Platform_WaitSignal(PlatformSignal *signal);
+void Platform_DeleteSignal(PlatformSignal *signal);
+
+// Memory at a fixed address, filled with zeros. Graphics commands hold 28-bit addresses. Returns 0 when the place is taken.
+void *Platform_ReserveMemory(uint32_t address, uint32_t size);
 
 #ifdef __cplusplus
 }

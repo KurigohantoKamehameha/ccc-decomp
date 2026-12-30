@@ -4,8 +4,8 @@ Builds the decompiled game for other machines than the PSP. It compiles the same
 copied. Everything the game shipped with is compiled too, including its graphics, file and sound libraries, so only the PSP's
 system calls have to be replaced.
 
-**State:** everything compiles and links for 32-bit x86. The system calls are stand-ins that log their name and return 0, so there is nothing
-to see yet.
+**State:** on 32-bit Linux the game starts, loads its files from the disc image and runs its main loop with the title sequence. It
+draws into the void: there is no window, picture, sound or input yet. Calls that nobody has written log their name and return 0.
 
 ## Layers
 
@@ -15,6 +15,7 @@ port/compat/         what other compilers lack: vector unit, C++ runtime differe
 port/psp/            the PSP's system calls (kernel, display lists, audio, files, ...), the same for every platform
 port/platform/       what a machine has to provide: window, input, sound output, files, threads (platform.h)
 port/platform/null/  a platform that does nothing; copy it to start a new one
+port/platform/common/ files, threads and memory for POSIX systems, shared by platforms
 port/cmake/          one toolchain file per target
 port/tools/          generators and checks
 ```
@@ -36,8 +37,18 @@ cmake --preset linux-x86 && cmake --build --preset linux-x86          # needs gc
 cmake --preset windows-x86 && cmake --build --preset windows-x86      # needs MinGW-w64 (i686)
 ```
 
+Run it with your own disc image. The null platform has its own clock, so a run is always the same and faster than real time:
+
+```
+build/port/linux-x86/ccc --disc game.iso --frames 3000
+```
+
+`GAME.DNS` on the image must not be encrypted. The original Japanese disc has it encrypted; the English patch does not.
+
 - `cmake --build --preset compile-only -t report` lists what the compiled code still needs from outside.
 - `python3 port/tools/test_vfpu.py` checks the translated vector code against plain mathematics.
+- `python3 port/tools/check_calls.py build/port/linux-x86` finds calls that only work with the PSP's argument registers. Run it after
+  changing declarations. What it still lists is harmless.
 - The build folder contains the game's own data (`generated/data.s`). Never commit or share it, or a program built from it.
 
 ## Adding a platform
@@ -57,6 +68,9 @@ new platform until something in `psp/` calls them.
   `include/game/dispatch.h` reads them by hand. New code must use its macros, never a bare `virtual` or `->*`.
 - **Private names.** Many files have their own class or inline helper with the same name. `-fno-weak` keeps them apart; without it the
   linker keeps one of them and uses it everywhere.
+- **Threads.** The PSP has one processor. `psp/kernel.c` lets one thread run at a time, by the PSP's priorities, and switches only
+  inside system calls. The game relies on that, so do not call it from threads of the platform.
+- **Memory.** Graphics commands hold 28-bit addresses. The heaps and video memory lie at fixed places below 256 MB.
 - **`new` can return null** and the code expects that, hence `-fcheck-new`.
 - **`rand`** is the original generator, because results depend on it.
 
@@ -69,9 +83,10 @@ new platform until something in `psp/` calls them.
 
 ## Next
 
-1. `psp/`: kernel (threads, semaphores, event flags, time, memory) and files. The game then starts and loads its data.
-2. `psp/`: display lists. The game writes them itself, so this is an interpreter for the PSP's graphics commands.
-3. A desktop platform with window and input: title screen.
-4. Sound output, the mixer and ATRAC3; saves; movies.
+1. `psp/ge.c`: draw. It already follows the lists; the commands have to be turned into pictures.
+2. A desktop platform with window and input: title screen.
+3. Sound: the mixer (`__sceSas...`), ATRAC3 decoding, output.
+4. System dialogs with saves, then movies.
+5. `platform/common/` for Windows.
 
 `psp/imports.txt` has all 170 system calls by service. A call counts as written as soon as a file in `psp/` defines it.

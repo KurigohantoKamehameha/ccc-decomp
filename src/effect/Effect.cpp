@@ -23,7 +23,7 @@
 
 extern "C" {
 unsigned char func_089560A4(int);
-extern int EffectLists_Delete();
+void EffectLists_Delete(int);
 }
 
 unsigned int Effect_NeedsUnitMatrix(int id, int kind)
@@ -395,7 +395,7 @@ void Effect_Delete(Effect *effect)
         effect->boneFlags = 0;
         effect->callbackFlags = 0;
     }
-    EffectLists_Delete();
+    EffectLists_Delete((int)effect);
 }
 
 void Effect_RequestEnd(Effect *effect)

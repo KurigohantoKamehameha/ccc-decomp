@@ -142,7 +142,7 @@ typedef struct Res {
     int vars;
 } Res;
 
-int LayoutRes_ReturnCopy(int id, Script *copy)
+void LayoutRes_ReturnCopy(int id, Script *copy)
 {
     int i;
     Res *res;

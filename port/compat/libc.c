@@ -42,9 +42,14 @@ double func_089952BC(double a)
     return -a;
 }
 
-// Start-up of the original program, done by main.c and the new compiler.
+// The original start-up code, called at the beginning of Game_Main: runs the constructors of the game's global objects.
+extern void (*const g_PortConstructors[])(void);
+
 void func_08988230(void)
 {
+    int i;
+    for (i = 0; g_PortConstructors[i]; i++)
+        g_PortConstructors[i]();
 }
 
 // Written once and never read, so the original linker dropped it.

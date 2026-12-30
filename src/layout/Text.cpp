@@ -203,7 +203,12 @@ int Text_DrawTwoColor(float x, float y, float scaleX, float scaleY, int charWidt
     return 0;
 }
 
+#ifdef CCC_PORT
+extern int g_Vars[];
+#define VARS g_Vars
+#else
 #define VARS ((int *)0x08B2924C)
+#endif
 #define SJIS(c)                                                                                                        \
     (((unsigned char)(c) >= 0x81 && (unsigned char)(c) < 0xA0) ||                                                      \
         ((unsigned char)(c) >= 0xE0 && (unsigned char)(c) < 0xFD))

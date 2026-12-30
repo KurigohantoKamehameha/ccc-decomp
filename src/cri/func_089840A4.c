@@ -1,6 +1,6 @@
 void func_08984614(void*, int, const void*, int);
 struct S { char* f0; int f4; long long f8; long long f10; };
-int func_089840A4(struct S* s, int unused, long long off, long long n, void* dst, long long size){
+int func_089840A4(struct S* s, long long off, long long n, void* dst, long long size){
  long long lim, cnt;
  s->f10 = 0;
  lim = size; if (size >= n) lim = n;

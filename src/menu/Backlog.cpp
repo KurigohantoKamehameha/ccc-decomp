@@ -164,6 +164,9 @@ int Backlog_Push(Backlog *backlog, int a, int b)
     buffer->head &= buffer->capacity - 1;
     backlog->state = 1;
     // Original bug: returns nothing, though Backlog_AddBreak passes the result on.
+#ifdef CCC_PORT
+    return 0;
+#endif
 }
 
 void Backlog_Create(void)

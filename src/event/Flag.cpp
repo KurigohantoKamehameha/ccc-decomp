@@ -6,7 +6,11 @@
 #include "game/story_vars.h"
 #include "game/var_funcs.h"
 
+#ifdef CCC_PORT
+extern unsigned int g_Flags[256];
+#else
 #define g_Flags ((unsigned int *)0x08B28E4C)
+#endif
 
 void Flag_Set(int id, int enabled)
 {
