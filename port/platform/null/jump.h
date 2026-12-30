@@ -7,6 +7,8 @@
 //   --servant ID:LEVEL        changes the partner on the way to an area
 //   --progress NUMBER         changes the place in the story: chapter * 1000 + scene
 //   --run FRAME:PLACE         runs the area's script from a place in it, in hexadecimal
+//   --hidden                  leaves characters away whom the story has hidden
+//   --win                     leaves every enemy with a single hit point
 //   --flag FLAG:VALUE         sets a flag of the story on the way to an area, in hexadecimal
 //   --enemy ID                changes who the battle is against
 // Areas, battles, runs and flags can be lists with commas.
@@ -16,6 +18,7 @@ extern "C" {
 void Jump_ReadArguments(int argc, char **argv);
 // Returns 0 when there is nothing left to do.
 int Jump_Update(int frame);
+int Jump_IsFighting(void);
 #ifdef __cplusplus
 }
 #endif

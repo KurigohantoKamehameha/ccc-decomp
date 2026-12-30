@@ -226,10 +226,12 @@ void Kernel_Run(int (*entry)(int, void *), int priority, int stackSize)
 
 void Kernel_Exit(void)
 {
+    // The main thread forgets the current one as soon as it is on.
+    Thread *self = s_Current;
     s_Ended = 1;
     Platform_RaiseSignal(s_MainTurn);
     for (;;)
-        Platform_WaitSignal(s_Current->turn);
+        Platform_WaitSignal(self->turn);
 }
 
 void Kernel_LogThreads(void)

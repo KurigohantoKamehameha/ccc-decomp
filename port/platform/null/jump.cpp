@@ -5,6 +5,8 @@
 #include "game/actor.h"
 #include "game/chara_ids.h"
 #include "game/battle.h"
+#include "game/battle_unit.h"
+#include "game/chara_funcs.h"
 #include "game/actor_flags.h"
 #include "game/actor_funcs.h"
 #include "game/actor_kinds.h"
@@ -32,6 +34,8 @@
 
 static const char *s_Areas = "";
 static const char *s_Runs;
+static bool s_IsWinning;
+static bool s_IsHiding;
 static const char *s_Flags;
 static const char *s_Battles = "";
 
@@ -57,6 +61,10 @@ static int s_IdleFrames;
 void Jump_ReadArguments(int argc, char **argv)
 {
     int i;
+    for (i = 1; i < argc; i++) {
+        s_IsWinning |= !strcmp(argv[i], "--win");
+        s_IsHiding |= !strcmp(argv[i], "--hidden");
+    }
     for (i = 1; i + 1 < argc; i++) {
         if (!strcmp(argv[i], "--area"))
             s_Areas = argv[i + 1];
@@ -175,8 +183,14 @@ static int PlayScene(int frame)
         Platform_Log(text);
         if (s_Scene >= s_SceneCount)
             return 0;
-        ShowCast();
-        Script_PrepareSubAt(&field->script, FREE_SCRIPT, s_Scenes[s_Scene]);
+        // Some areas start their scene by themselves when the story has come that far.
+        if (Event_Get()) {
+            Platform_Log("test: a scene is already playing");
+        } else {
+            if (!s_IsHiding)
+                ShowCast();
+            Script_PrepareSubAt(&field->script, FREE_SCRIPT, s_Scenes[s_Scene]);
+        }
     }
     if (!field || field->state != FIELD_STATE_RUNNING || Event_Get() || Battle_Get())
         s_IdleFrames = 0;
@@ -243,6 +257,11 @@ static void LogBattle(int frame)
         snprintf(text, sizeof(text), "test: battle over at frame %d, outcome %d", frame, Field_GetBattleParam().outcome);
         Platform_Log(text);
     }
+    if (battle && s_IsWinning) {
+        BattleUnit *enemy = battle->unitArray.u[1];
+        if (enemy && enemy->actor && Chara_GetHp(enemy->actor) > 1)
+            Chara_SetHp(enemy->actor, 1);
+    }
     s_WasOpen = battle != 0;
 }
 
@@ -260,7 +279,8 @@ int Jump_Update(int frame)
             continue;
         snprintf(text, sizeof(text), "test: area %d, entry %d%s", area, entry, Field_Get() ? "" : ", but no field is open");
         Platform_Log(text);
-        Var_Set(VAR_SHINJI_COSTUME, 0);
+        for (int costume = VAR_RIN_COSTUME; costume <= VAR_LEO_COSTUME; costume++)
+            Var_Set(costume, 0);
         if (s_Servant) {
             g_Save.servantLevel = s_ServantLevel;
             Save_SetServant(s_Servant);
@@ -292,4 +312,9 @@ int Jump_Update(int frame)
         Field_StartBattle((int)player, (int)enemy, s_Enemy >= 0 ? BATTLE_UNLOCKS_HOUGU : 0, 0, 0.0f);
     }
     return !s_SceneStart || frame < s_SceneStart || PlayScene(frame);
+}
+
+int Jump_IsFighting(void)
+{
+    return Battle_Get() != 0;
 }
