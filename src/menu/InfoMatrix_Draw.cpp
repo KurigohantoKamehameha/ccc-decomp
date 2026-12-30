@@ -97,7 +97,7 @@ inline void GetCol4(Color &c, void *lay, const char *name)
     c = Layout_GetPartColorNamed(lay, name);
 }
 
-extern "C" void InfoMatrix_Draw(void *s)
+extern "C" void InfoMatrix_Draw(InfoMatrix *s)
 {
     if (InfoMatrix_IsState(((S *)s)->seq, InfoMatrix_UpdateOpen_method) ||
         InfoMatrix_IsState(((S *)s)->seq, InfoMatrix_UpdateMain_method) ||

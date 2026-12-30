@@ -1,5 +1,5 @@
-#include "game/asset_buffer.h"
 #include "game/mission.h"
+#include "game/asset_buffer.h"
 #include "game/layout.h"
 #include "game/layout_funcs.h"
 #include "game/layout_res_funcs.h"
@@ -21,6 +21,22 @@ extern ScreenStateFunc Mission_NoState_method;
 extern const ScreenStateFunc Mission_UpdateMotion_method, Mission_Unload_method, Mission_Finish_method;
 extern const char s_interface_mission_mission_dat[1], s_interface_mission_mission_mot_mob[1],
     s_interface_mission_mission_txb[1], s_bg01[1], s_font01[1];
+}
+
+bool Mission_Open(int a)
+{
+    if (!g_Mission) {
+        g_MissionText.data = 0;
+        g_MissionText.size = 0;
+        Mission *r = 0;
+        Mission *p = (Mission *)Mem_New(0xE0);
+        if (p) {
+            Mission_Ctor((Mission *)p, a);
+            r = p;
+        }
+        g_Mission = r;
+    }
+    return g_Mission != 0;
 }
 
 void Mission_Close(void)

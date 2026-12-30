@@ -4054,6 +4054,7 @@ src/layout/ScrollBarState.cpp	0889C924	SNC 1.2.7503.0	-O2 CPP
 src/layout/ScrollBarState.cpp	0889C980	SNC 1.2.7503.0	-O2 CPP
 src/layout/ScrollBarState.cpp	0889CDE4	SNC 1.2.7503.0	-O2 CPP
 src/layout/ScrollBarState.cpp	0889CE90	SNC 1.2.7503.0	-O2 CPP
+src/layout/SkillIcon.cpp	0888E6E0	SNC 1.2.7503.0	-O2 CPP
 src/layout/SkillIcon.cpp	0888E758	SNC 1.2.7503.0	-O2 CPP
 src/layout/SkillIcon.cpp	0888E764	SNC 1.2.7503.0	-O2 CPP
 src/layout/SkillIcon.cpp	0888E774	SNC 1.2.7503.0	-O2 CPP
@@ -4075,7 +4076,6 @@ src/layout/SkillIcon.cpp	089A1C04	SNC 1.2.7503.0	-O2 CPP
 src/layout/SkillIcon.cpp	089A1C84	SNC 1.2.7503.0	-O2 CPP
 src/layout/SkillIconState.cpp	089A1B34	SNC 1.2.7503.0	-O2 CPP
 src/layout/SkillIconState.cpp	089A1B70	SNC 1.2.7503.0	-O2 CPP
-src/layout/SkillIcon_Create.cpp	0888E6E0	SNC 1.2.7503.0	-O2 CPP
 src/layout/Str.cpp	0880F954	SNC 1.2.7503.0	-O2 CPP
 src/layout/Str.cpp	088E0DEC	SNC 1.2.7503.0	-O2 CPP
 src/layout/Str.cpp	088E1C10	SNC 1.2.7503.0	-O2 CPP
@@ -4801,12 +4801,16 @@ src/menu/InfoMatrix.cpp	0887D65C	SNC 1.2.7503.0	-O2 CPP
 src/menu/InfoMatrix.cpp	0887D730	SNC 1.2.7503.0	-O2 CPP
 src/menu/InfoMatrix.cpp	0887D79C	SNC 1.2.7503.0	-O2 CPP
 src/menu/InfoMatrix.cpp	0887D7E0	SNC 1.2.7503.0	-O2 CPP
+src/menu/InfoMatrix.cpp	0887D80C	SNC 1.2.7503.0	-O2 CPP
 src/menu/InfoMatrix.cpp	0887DB1C	SNC 1.2.7503.0	-O2 CPP
 src/menu/InfoMatrix.cpp	0887E1DC	SNC 1.2.7503.0	-O2 CPP
 src/menu/InfoMatrix.cpp	0887E258	SNC 1.2.7503.0	-O2 CPP
 src/menu/InfoMatrix.cpp	0887E2B8	SNC 1.2.7503.0	-O2 CPP
 src/menu/InfoMatrix.cpp	08882DFC	SNC 1.2.7503.0	-O2 CPP
+src/menu/InfoMatrix.cpp	08883168	SNC 1.2.7503.0	-O2 CPP
 src/menu/InfoMatrix.cpp	08883864	SNC 1.2.7503.0	-O2 CPP
+src/menu/InfoMatrix.cpp	08883ABC	SNC 1.2.7503.0	-O2 CPP
+src/menu/InfoMatrix.cpp	088846D4	SNC 1.2.7503.0	-O2 CPP
 src/menu/InfoMatrix.cpp	08884C1C	SNC 1.2.7503.0	-O2 CPP
 src/menu/InfoMatrix.cpp	08885138	SNC 1.2.7503.0	-O2 CPP
 src/menu/InfoMatrix.cpp	088857FC	SNC 1.2.7503.0	-O2 CPP
@@ -4834,18 +4838,16 @@ src/menu/InfoMatrixGroups.cpp	08885AF4	SNC 1.2.7503.0	-O2 CPP
 src/menu/InfoMatrixRules.cpp	0887BD88	SNC 1.2.7503.0	-O2 CPP
 src/menu/InfoMatrixRules.cpp	0887BDC0	SNC 1.2.7503.0	-O2 CPP
 src/menu/InfoMatrix_Draw.cpp	08881224	SNC 1.2.7503.0	-O2 CPP
-src/menu/InfoMatrix_DrawHeader.cpp	0887D80C	SNC 1.2.7503.0	-O2 CPP
 src/menu/InfoMatrix_Finish.c	0887CDFC	SNC 1.2.7503.0	-O2
-src/menu/InfoMatrix_GetText.cpp	088846D4	SNC 1.2.7503.0	-O2 CPP
 src/menu/InfoMatrix_Update.cpp	0887E944	SNC 1.2.7503.0	-O2 CPP
-src/menu/InfoMatrix_UpdateDetail.cpp	08883ABC	SNC 1.2.7503.0	-O2 CPP
-src/menu/InfoMatrix_UpdateOpen.cpp	08883168	SNC 1.2.7503.0	-O2 CPP
 src/menu/InfoRank_RollShownCount.cpp	08833CA8	SNC 1.2.7503.0	-O2 CPP
+src/menu/ItemMenu.cpp	08887000	SNC 1.2.7503.0	-O2 CPP
 src/menu/ItemMenu.cpp	08887078	SNC 1.2.7503.0	-O2 CPP
 src/menu/ItemMenu.cpp	08887098	SNC 1.2.7503.0	-O2 CPP
 src/menu/ItemMenu.cpp	08887100	SNC 1.2.7503.0	-O2 CPP
 src/menu/ItemMenu.cpp	08887110	SNC 1.2.7503.0	-O2 CPP
 src/menu/ItemMenu.cpp	08887584	SNC 1.2.7503.0	-O2 CPP
+src/menu/ItemMenu.cpp	08887670	SNC 1.2.7503.0	-O2 CPP
 src/menu/ItemMenu.cpp	08887758	SNC 1.2.7503.0	-O2 CPP
 src/menu/ItemMenu.cpp	08887848	SNC 1.2.7503.0	-O2 CPP
 src/menu/ItemMenu.cpp	088878D0	SNC 1.2.7503.0	-O2 CPP
@@ -4859,6 +4861,8 @@ src/menu/ItemMenu.cpp	08887B98	SNC 1.2.7503.0	-O2 CPP
 src/menu/ItemMenu.cpp	08887BB8	SNC 1.2.7503.0	-O2 CPP
 src/menu/ItemMenu.cpp	08887BD8	SNC 1.2.7503.0	-O2 CPP
 src/menu/ItemMenu.cpp	08888004	SNC 1.2.7503.0	-O2 CPP
+src/menu/ItemMenu.cpp	08888450	SNC 1.2.7503.0	-O2 CPP
+src/menu/ItemMenu.cpp	08888E24	SNC 1.2.7503.0	-O2 CPP
 src/menu/ItemMenu.cpp	08889530	SNC 1.2.7503.0	-O2 CPP
 src/menu/ItemMenu.cpp	089A1400	SNC 1.2.7503.0	-O2 CPP
 src/menu/ItemMenu.cpp	089A1458	SNC 1.2.7503.0	-O2 CPP
@@ -4873,10 +4877,6 @@ src/menu/ItemMenuIcon.cpp	089A12C0	SNC 1.2.7503.0	-O2 CPP
 src/menu/ItemMenuIcon.cpp	089A13A4	SNC 1.2.7503.0	-O2 CPP
 src/menu/ItemMenuRow.cpp	089A12F0	SNC 1.2.7503.0	-O2 CPP
 src/menu/ItemMenuRow.cpp	089A1330	SNC 1.2.7503.0	-O2 CPP
-src/menu/ItemMenu_Ctor.c	08887670	SNC 1.2.7503.0	-O2
-src/menu/ItemMenu_DrawDetail.cpp	08888E24	SNC 1.2.7503.0	-O2 CPP
-src/menu/ItemMenu_DrawList.cpp	08888450	SNC 1.2.7503.0	-O2 CPP
-src/menu/ItemMenu_Open.cpp	08887000	SNC 1.2.7503.0	-O2 CPP
 src/menu/ItemMenu_Update.cpp	08887150	SNC 1.2.7503.0	-O2 CPP
 src/menu/MainMenu.cpp	08889AAC	SNC 1.2.7503.0	-O2 CPP
 src/menu/MainMenu.cpp	08889C18	SNC 1.2.7503.0	-O2 CPP
@@ -4955,6 +4955,7 @@ src/menu/MainMenuSgPage.cpp	0888B3B8	SNC 1.2.7503.0	-O2 CPP
 src/menu/MainMenuStatusPage.cpp	0888B378	SNC 1.2.7503.0	-O2 CPP
 src/menu/MainMenuStatusPage.cpp	0888B380	SNC 1.2.7503.0	-O2 CPP
 src/menu/MainMenuStatusPage.cpp	0888B388	SNC 1.2.7503.0	-O2 CPP
+src/menu/Mission.cpp	0888D61C	SNC 1.2.7503.0	-O2 CPP
 src/menu/Mission.cpp	0888D6A0	SNC 1.2.7503.0	-O2 CPP
 src/menu/Mission.cpp	0888D6C0	SNC 1.2.7503.0	-O2 CPP
 src/menu/Mission.cpp	0888D6D0	SNC 1.2.7503.0	-O2 CPP
@@ -4975,7 +4976,6 @@ src/menu/Mission.cpp	089A1A74	SNC 1.2.7503.0	-O2 CPP
 src/menu/Mission.cpp	089A1AB4	SNC 1.2.7503.0	-O2 CPP
 src/menu/Mission.cpp	089A1ABC	SNC 1.2.7503.0	-O2 CPP
 src/menu/Mission.cpp	089A1AF8	SNC 1.2.7503.0	-O2 CPP
-src/menu/Mission_Open.cpp	0888D61C	SNC 1.2.7503.0	-O2 CPP
 src/menu/ModeSelect.cpp	0888DACC	SNC 1.2.7503.0	-O2 CPP
 src/menu/ModeSelect.cpp	0888DB0C	SNC 1.2.7503.0	-O2 CPP
 src/menu/ModeSelect.cpp	0888DB1C	SNC 1.2.7503.0	-O2 CPP
@@ -5125,6 +5125,7 @@ src/menu/NameEntry_UpdateTextColors.cpp	08892DA4	SNC 1.2.7503.0	-O2 CPP
 src/menu/OptionConfig.cpp	088950E8	SNC 1.2.7503.0	-O2 CPP
 src/menu/OptionConfig.cpp	08895118	SNC 1.2.7503.0	-O2 CPP
 src/menu/OptionConfig.cpp	08895144	SNC 1.2.7503.0	-O2 CPP
+src/menu/OptionMenu.cpp	08894760	SNC 1.2.7503.0	-O2 CPP
 src/menu/OptionMenu.cpp	088947E8	SNC 1.2.7503.0	-O2 CPP
 src/menu/OptionMenu.cpp	08894850	SNC 1.2.7503.0	-O2 CPP
 src/menu/OptionMenu.cpp	08894860	SNC 1.2.7503.0	-O2 CPP
@@ -5139,7 +5140,9 @@ src/menu/OptionMenu.cpp	08894F14	SNC 1.2.7503.0	-O2 CPP
 src/menu/OptionMenu.cpp	08894F54	SNC 1.2.7503.0	-O2 CPP
 src/menu/OptionMenu.cpp	08894F84	SNC 1.2.7503.0	-O2 CPP
 src/menu/OptionMenu.cpp	08895094	SNC 1.2.7503.0	-O2 CPP
+src/menu/OptionMenu.cpp	0889518C	SNC 1.2.7503.0	-O2 CPP
 src/menu/OptionMenu.cpp	088965D4	SNC 1.2.7503.0	-O2 CPP
+src/menu/OptionMenu.cpp	088969EC	SNC 1.2.7503.0	-O2 CPP
 src/menu/OptionMenu.cpp	08896FC0	SNC 1.2.7503.0	-O2 CPP
 src/menu/OptionMenu.cpp	089A24F8	SNC 1.2.7503.0	-O2 CPP
 src/menu/OptionMenu.cpp	089A2538	SNC 1.2.7503.0	-O2 CPP
@@ -5152,10 +5155,7 @@ src/menu/OptionMenu.cpp	089A26F8	SNC 1.2.7503.0	-O2 CPP
 src/menu/OptionMenu.cpp	089A2734	SNC 1.2.7503.0	-O2 CPP
 src/menu/OptionMenu.cpp	089A2770	SNC 1.2.7503.0	-O2 CPP
 src/menu/OptionMenu_Draw.cpp	08895750	SNC 1.2.7503.0	-O2 CPP
-src/menu/OptionMenu_Open.cpp	08894760	SNC 1.2.7503.0	-O2 CPP
 src/menu/OptionMenu_Start.c	08894808	SNC 1.2.7503.0	-O2
-src/menu/OptionMenu_Update.cpp	0889518C	SNC 1.2.7503.0	-O2 CPP
-src/menu/OptionMenu_UpdateMain.cpp	088969EC	SNC 1.2.7503.0	-O2 CPP
 src/menu/Osioki.cpp	088976E8	SNC 1.2.7503.0	-O2 CPP
 src/menu/Osioki.cpp	08897778	SNC 1.2.7503.0	-O2 CPP
 src/menu/Osioki.cpp	08897798	SNC 1.2.7503.0	-O2 CPP
@@ -5419,12 +5419,14 @@ src/menu/SgChara.cpp	0889F2B8	SNC 1.2.7503.0	-O2 CPP
 src/menu/SgChara.cpp	0889F34C	SNC 1.2.7503.0	-O2 CPP
 src/menu/SgChara.cpp	0889F3E0	SNC 1.2.7503.0	-O2 CPP
 src/menu/SgChara.cpp	0889F474	SNC 1.2.7503.0	-O2 CPP
+src/menu/SgDir.cpp	088A366C	SNC 1.2.7503.0	-O2 CPP
 src/menu/SgDir.cpp	088A36F0	SNC 1.2.7503.0	-O2 CPP
 src/menu/SgDir.cpp	088A3710	SNC 1.2.7503.0	-O2 CPP
 src/menu/SgDir.cpp	088A3720	SNC 1.2.7503.0	-O2 CPP
 src/menu/SgDir.cpp	088A37B8	SNC 1.2.7503.0	-O2 CPP
 src/menu/SgDir.cpp	088A37D4	SNC 1.2.7503.0	-O2 CPP
 src/menu/SgDir.cpp	088A38B0	SNC 1.2.7503.0	-O2 CPP
+src/menu/SgDir.cpp	088A3950	SNC 1.2.7503.0	-O2 CPP
 src/menu/SgDir.cpp	088A3A14	SNC 1.2.7503.0	-O2 CPP
 src/menu/SgDir.cpp	088A3A1C	SNC 1.2.7503.0	-O2 CPP
 src/menu/SgDir.cpp	088A3A9C	SNC 1.2.7503.0	-O2 CPP
@@ -5440,8 +5442,6 @@ src/menu/SgDir.cpp	089A3694	SNC 1.2.7503.0	-O2 CPP
 src/menu/SgDir.cpp	089A36D4	SNC 1.2.7503.0	-O2 CPP
 src/menu/SgDir.cpp	089A36DC	SNC 1.2.7503.0	-O2 CPP
 src/menu/SgDir.cpp	089A3718	SNC 1.2.7503.0	-O2 CPP
-src/menu/SgDir_LoadAssets.cpp	088A3950	SNC 1.2.7503.0	-O2 CPP
-src/menu/SgDir_Open.cpp	088A366C	SNC 1.2.7503.0	-O2 CPP
 src/menu/SgEntry.cpp	088A3D24	SNC 1.2.7503.0	-O2 CPP
 src/menu/SgEntry.cpp	088A3D44	SNC 1.2.7503.0	-O2 CPP
 src/menu/SgEntry.cpp	088A3FB4	SNC 1.2.7503.0	-O2 CPP
@@ -5504,6 +5504,8 @@ src/menu/Shop.cpp	088A76D8	SNC 1.2.7503.0	-O3 CPP
 src/menu/Shop.cpp	088A7758	SNC 1.2.7503.0	-O3 CPP
 src/menu/Shop.cpp	088A77D8	SNC 1.2.7503.0	-O3 CPP
 src/menu/Shop.cpp	088A7828	SNC 1.2.7503.0	-O3 CPP
+src/menu/Shop.cpp	088A78D8	SNC 1.2.7503.0	-O3 CPP
+src/menu/Shop.cpp	088A7B24	SNC 1.2.7503.0	-O3 CPP
 src/menu/Shop.cpp	088A7D70	SNC 1.2.7503.0	-O3 CPP
 src/menu/Shop.cpp	088A7E28	SNC 1.2.7503.0	-O3 CPP
 src/menu/Shop.cpp	088A7FF4	SNC 1.2.7503.0	-O3 CPP
@@ -5512,12 +5514,19 @@ src/menu/Shop.cpp	088A81CC	SNC 1.2.7503.0	-O3 CPP
 src/menu/Shop.cpp	088A832C	SNC 1.2.7503.0	-O3 CPP
 src/menu/Shop.cpp	088A847C	SNC 1.2.7503.0	-O3 CPP
 src/menu/Shop.cpp	088A86F8	SNC 1.2.7503.0	-O3 CPP
+src/menu/Shop.cpp	088A878C	SNC 1.2.7503.0	-O3 CPP
+src/menu/Shop.cpp	088A8824	SNC 1.2.7503.0	-O3 CPP
 src/menu/Shop.cpp	088A8BE0	SNC 1.2.7503.0	-O3 CPP
 src/menu/Shop.cpp	088A93B8	SNC 1.2.7503.0	-O3 CPP
 src/menu/Shop.cpp	088A9A38	SNC 1.2.7503.0	-O3 CPP
+src/menu/Shop.cpp	088AA0F8	SNC 1.2.7503.0	-O3 CPP
+src/menu/Shop.cpp	088AAF94	SNC 1.2.7503.0	-O3 CPP
 src/menu/Shop.cpp	088AC744	SNC 1.2.7503.0	-O3 CPP
 src/menu/Shop.cpp	088AC9C4	SNC 1.2.7503.0	-O3 CPP
 src/menu/Shop.cpp	088AD59C	SNC 1.2.7503.0	-O3 CPP
+src/menu/Shop.cpp	088AE14C	SNC 1.2.7503.0	-O3 CPP
+src/menu/Shop.cpp	088AE730	SNC 1.2.7503.0	-O3 CPP
+src/menu/Shop.cpp	088AEFE0	SNC 1.2.7503.0	-O3 CPP
 src/menu/Shop.cpp	088AF66C	SNC 1.2.7503.0	-O3 CPP
 src/menu/Shop.cpp	088BCED4	SNC 1.2.7503.0	-O3 CPP
 src/menu/Shop.cpp	088BCF84	SNC 1.2.7503.0	-O3 CPP
@@ -5545,15 +5554,6 @@ src/menu/ShopScreen_Dtor.cpp	088A5C30	SNC 1.2.7503.0	-O2 CPP
 src/menu/ShopSlot.cpp	088A875C	SNC 1.2.7503.0	-O2 CPP
 src/menu/ShopSlot.cpp	088A8778	SNC 1.2.7503.0	-O2 CPP
 src/menu/ShopState_Ctor.cpp	089A39E8	SNC 1.2.7503.0	-O2 CPP
-src/menu/Shop_ApplyTransaction.cpp	088A878C	SNC 1.2.7503.0	-O2 CPP
-src/menu/Shop_Draw.cpp	088A8824	SNC 1.2.7503.0	-O2 CPP
-src/menu/Shop_DrawCategoryMenu.cpp	088A7B24	SNC 1.2.7503.0	-O2 CPP
-src/menu/Shop_DrawConfirmText.cpp	088AE14C	SNC 1.2.7503.0	-O2 CPP
-src/menu/Shop_DrawDetail.cpp	088AE730	SNC 1.2.7503.0	-O2 CPP
-src/menu/Shop_DrawEquipSlots.cpp	088AEFE0	SNC 1.2.7503.0	-O2 CPP
-src/menu/Shop_DrawTopMenu.cpp	088A78D8	SNC 1.2.7503.0	-O2 CPP
-src/menu/Shop_UpdateEquipList.cpp	088AAF94	SNC 1.2.7503.0	-O2 CPP
-src/menu/Shop_UpdateItemList.cpp	088AA0F8	SNC 1.2.7503.0	-O2 CPP
 src/menu/StaffRoll.cpp	088AF6A8	SNC 1.2.7503.0	-O2 CPP
 src/menu/StaffRoll.cpp	088AF710	SNC 1.2.7503.0	-O2 CPP
 src/menu/StaffRoll.cpp	088AF730	SNC 1.2.7503.0	-O2 CPP
@@ -5583,6 +5583,7 @@ src/menu/StatusList.cpp	08966A2C	SNC 1.2.7503.0	-O3 CPP
 src/menu/StatusList.cpp	08966A9C	SNC 1.2.7503.0	-O3 CPP
 src/menu/StatusList.cpp	08966B80	SNC 1.2.7503.0	-O3 CPP
 src/menu/StatusList.cpp	08966FC8	SNC 1.2.7503.0	-O3 CPP
+src/menu/StatusMenu.cpp	088AFF14	SNC 1.2.7503.0	-O2 CPP
 src/menu/StatusMenu.cpp	088AFF8C	SNC 1.2.7503.0	-O2 CPP
 src/menu/StatusMenu.cpp	088AFFAC	SNC 1.2.7503.0	-O2 CPP
 src/menu/StatusMenu.cpp	088AFFE0	SNC 1.2.7503.0	-O2 CPP
@@ -5607,7 +5608,9 @@ src/menu/StatusMenu.cpp	088B176C	SNC 1.2.7503.0	-O2 CPP
 src/menu/StatusMenu.cpp	088B18E8	SNC 1.2.7503.0	-O2 CPP
 src/menu/StatusMenu.cpp	088B18F0	SNC 1.2.7503.0	-O2 CPP
 src/menu/StatusMenu.cpp	088B1970	SNC 1.2.7503.0	-O2 CPP
+src/menu/StatusMenu.cpp	088B1C48	SNC 1.2.7503.0	-O2 CPP
 src/menu/StatusMenu.cpp	088B2090	SNC 1.2.7503.0	-O2 CPP
+src/menu/StatusMenu.cpp	088B2488	SNC 1.2.7503.0	-O2 CPP
 src/menu/StatusMenu.cpp	088B3518	SNC 1.2.7503.0	-O2 CPP
 src/menu/StatusMenu.cpp	088B4610	SNC 1.2.7503.0	-O2 CPP
 src/menu/StatusMenu.cpp	088B4798	SNC 1.2.7503.0	-O2 CPP
@@ -5617,15 +5620,12 @@ src/menu/StatusMenu.cpp	089A3FC8	SNC 1.2.7503.0	-O2 CPP
 src/menu/StatusMenu.cpp	089A4030	SNC 1.2.7503.0	-O2 CPP
 src/menu/StatusMenu.cpp	089A40B0	SNC 1.2.7503.0	-O2 CPP
 src/menu/StatusMenu.cpp	089A40F0	SNC 1.2.7503.0	-O2 CPP
+src/menu/StatusMenu.cpp	089A40F8	SNC 1.2.7503.0	-O2 CPP
 src/menu/StatusMenu.cpp	089A4130	SNC 1.2.7503.0	-O2 CPP
 src/menu/StatusMenu.cpp	089A416C	SNC 1.2.7503.0	-O2 CPP
 src/menu/StatusMenu_DrawExtraProfile.cpp	088B40AC	SNC 1.2.7503.0	-O2 CPP
-src/menu/StatusMenu_DrawProfile.cpp	088B2488	SNC 1.2.7503.0	-O2 CPP
-src/menu/StatusMenu_Open.cpp	088AFF14	SNC 1.2.7503.0	-O2 CPP
 src/menu/StatusMenu_PositionSurfaces.cpp	088B0BDC	SNC 1.2.7503.0	-O2 CPP
-src/menu/StatusMenu_SetParam.cpp	089A40F8	SNC 1.2.7503.0	-O2 CPP
 src/menu/StatusMenu_SetupSurfaces.cpp	088B0F68	SNC 1.2.7503.0	-O2 CPP
-src/menu/StatusMenu_UpdatePlayerPanel.cpp	088B1C48	SNC 1.2.7503.0	-O2 CPP
 src/menu/SvtSelect.cpp	088A4AA4	SNC 1.2.7503.0	-O2 CPP
 src/menu/SvtSelect.cpp	088A4B0C	SNC 1.2.7503.0	-O2 CPP
 src/menu/SvtSelect.cpp	088A4B2C	SNC 1.2.7503.0	-O2 CPP

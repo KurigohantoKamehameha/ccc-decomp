@@ -1,6 +1,7 @@
 #ifndef GAME_SHOP_H
 #define GAME_SHOP_H
 
+#include "game/shop_slot.h"
 #include "game/byte_flag.h"
 #include "game/layout.h"
 #include "game/state_prop.h"
@@ -31,10 +32,6 @@ typedef struct ShopParams {
     ByteFlag f5C;
 } ShopParams;
 
-typedef struct ShopSlot {
-    char pad0[0x18];
-} ShopSlot;
-
 typedef struct Shop {
     char pad0[0x34];
     unsigned char done;
@@ -48,6 +45,7 @@ typedef struct Shop {
     ListCursor cursor;
     ListCursor cursor2;
     ShopSlot slot;
+    char padSlot[0x8];
     Layout layout;
     Layout listLayout;
     Surface equipIcons[3];

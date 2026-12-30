@@ -1,13 +1,17 @@
-#include "game/vfpu_funcs.h"
-#include "game/layout_res_funcs.h"
-#include "game/array_funcs.h"
 #include "game/shop.h"
+#include "game/actor_funcs.h"
+#include "game/actor_kinds.h"
+#include "game/array_funcs.h"
 #include "game/byte_flag.h"
+#include "game/chara_funcs.h"
 #include "game/chara_ids.h"
 #include "game/chunk_funcs.h"
+#include "game/command_funcs.h"
 #include "game/day_result_globals.h"
 #include "game/dungeon_menu_globals.h"
 #include "game/equip_funcs.h"
+#include "game/equip_globals.h"
+#include "game/equip_menu_globals.h"
 #include "game/fade_rect_funcs.h"
 #include "game/field_funcs.h"
 #include "game/file_buf_funcs.h"
@@ -21,6 +25,7 @@
 #include "game/layout.h"
 #include "game/layout_funcs.h"
 #include "game/layout_globals.h"
+#include "game/layout_res_funcs.h"
 #include "game/libc_funcs.h"
 #include "game/list_cursor_funcs.h"
 #include "game/mem_funcs.h"
@@ -28,6 +33,7 @@
 #include "game/menu_input_funcs.h"
 #include "game/mob.h"
 #include "game/mob_funcs.h"
+#include "game/money_funcs.h"
 #include "game/number_funcs.h"
 #include "game/pak_funcs.h"
 #include "game/panel_surface.h"
@@ -45,6 +51,7 @@
 #include "game/shop_globals.h"
 #include "game/shop_panel_funcs.h"
 #include "game/shop_request.h"
+#include "game/shop_slot.h"
 #include "game/shop_slot_funcs.h"
 #include "game/shop_state_funcs.h"
 #include "game/sound_funcs.h"
@@ -61,6 +68,7 @@
 #include "game/var_funcs.h"
 #include "game/vec.h"
 #include "game/vec_copy.h"
+#include "game/vfpu_funcs.h"
 
 extern "C" {
 extern const char *g_ShopShar32x3214Part;
@@ -101,12 +109,42 @@ extern const char *g_ShopEquipListSharCsr03Part2;
 extern const char *g_ShopEquipListFont06Part2;
 int __record_needed_destruction(int *, int *);
 extern int g_ShopGlobalDtorNode;
+extern const char *g_ShopTopMenuFont00Part;
+extern const char *g_ShopTopMenuFont01Part;
+extern const char *g_ShopTopMenuFont02Part;
+extern const char *g_ShopCategoryMenuFont00Part;
+extern const char *g_ShopCategoryMenuFont01Part;
+extern const char *g_ShopCategoryMenuFont02Part;
+extern const char *g_ShopMpNoPart;
+extern char g_ShopNumberText[0x40];
+extern const char *g_ShopShar32x3203Part;
+extern const char *g_ShopSharCsr01Part;
+extern const char *g_ShopEquipListShar32x3200Part;
+extern const char *g_ShopEquipListShar32x3200Part2;
+extern const char *g_ShopFont04Part;
+extern const char *g_ShopFont05Part;
+extern const char *g_ShopItemIcon02Part;
+extern const char *g_ShopSharNo0100Part;
+extern const char *g_ShopSharNo0101Part;
+extern const char *g_ShopSharNo0104Part;
+extern const char *g_ShopSharNo0105Part;
+extern const char *g_ShopItemIcon04Part;
+extern const char *g_ShopEqpColonPart;
+extern const char *g_ShopFont08Part;
+extern const char *g_ShopFont09Part;
+extern const char *g_ShopFont07Part;
+extern const char *g_ShopItemIcon00Part;
+extern const char *g_ShopSharNo0600Part;
+extern const char *g_ShopSharNo0601Part;
+extern const char *g_ShopEquipSlotsFont00Part;
+extern const char *g_ShopItemIcon01Part;
 extern char s_pack_shop[1], s_pack_shop_pak[];
 extern const ScreenStateFunc Shop_UpdateTopMenu_method, Shop_UpdateCategoryMenu_method, Shop_UpdateItemList_method,
     Shop_UpdateEquipList_method;
 extern const char s_interface_shop_shop_00_all_dat[1], s_interface_shop_shop_01_all_dat[1],
     s_interface_shop_0000_mob[1], s_interface_shop_0001_mob[1], s_interface_shop_shop_00_txb[1],
-    s_interface_shop_msg_bin[1], s_interface_shop_shopList_bin[1], s_shar_32x32_00_6[1];
+    s_interface_shop_msg_bin[1], s_interface_shop_shopList_bin[1], s_shar_32x32_00_6[1], s_shop_cgr_05[1],
+    s_shop_cgr_07[1], s_shop_cgr_09_00[1], s_shop_cgr_06[1], s_shop_cgr_08[1], s_shop_cgr_09_01[1], s_fmt_02d_3[1];
 }
 
 int Shop_RequestPack(void)
@@ -1902,4 +1940,1289 @@ bool Shop_IsPrevState(ScreenState *state, ScreenStateFunc method)
     unused = method;
     copy = method;
     return Shop_PrevStateRefEquals(state, &copy);
+}
+
+inline void Item(Layout *lay, const char *const &name, const Size2 *size, const char *text, int on, const char *part)
+{
+    int color = on ? 0xFF48300D : -1;
+    Pos2 p(0, 0);
+    Layout_DrawTextNamed(lay, name, (const Vec2 *)size, text, (const Vec2 *)&p, 0, 3, color, 1);
+    if (on) {
+        LayoutColor tint;
+        tint.word = color;
+        Layout_SetPartRgbNamed(lay, part, tint);
+    }
+}
+
+inline void Item2(Layout *lay, const char *const &name, const Size2 *size, const char *text, int on, const char *part)
+{
+    int color = on ? 0xFF48300D : -1;
+    Pos2 p(0, 0);
+    Layout_DrawTextNamed(lay, name, (const Vec2 *)size, text, (const Vec2 *)&p, 0, 3, color, 1);
+    if (on) {
+        LayoutColor tint;
+        tint.word = color;
+        Layout_SetPartColorNamed(lay, part, tint);
+    }
+}
+
+void Shop_DrawTopMenu(Shop *shop)
+{
+    if (Shop_IsState(&shop->state, Shop_UpdateTopMenu_method)) {
+        int *sel = ((int *)&shop->params);
+        const char *text = (const char *)Chunk_Find(((char *)&shop->text), 0);
+        if (text)
+            Item(&shop->layout, g_ShopTopMenuFont00Part, (const Size2 *)&g_LayoutTextScale, text, sel[0] == 0,
+                s_shop_cgr_05);
+        text = (const char *)Chunk_Find(((char *)&shop->text), 1);
+        if (text)
+            Item2(&shop->layout, g_ShopTopMenuFont01Part, (const Size2 *)&g_LayoutTextScale, text, sel[0] == 1,
+                s_shop_cgr_07);
+        text = (const char *)Chunk_Find(((char *)&shop->text), 2);
+        if (text)
+            Item2(&shop->layout, g_ShopTopMenuFont02Part, (const Size2 *)&g_LayoutTextScale, text, sel[0] == 2,
+                s_shop_cgr_09_00);
+    }
+}
+
+void Shop_DrawCategoryMenu(Shop *shop)
+{
+    if (Shop_IsState(&shop->state, Shop_UpdateCategoryMenu_method)) {
+        int *sel = ((int *)&shop->params);
+        const char *text = (const char *)Chunk_Find(((char *)&shop->text), 3);
+        if (text)
+            Item(&shop->layout, g_ShopCategoryMenuFont00Part, (const Size2 *)&g_LayoutTextScale, text, sel[1] == 0,
+                s_shop_cgr_06);
+        text = (const char *)Chunk_Find(((char *)&shop->text), 4);
+        if (text)
+            Item(&shop->layout, g_ShopCategoryMenuFont01Part, (const Size2 *)&g_LayoutTextScale, text, sel[1] == 1,
+                s_shop_cgr_08);
+        text = (const char *)Chunk_Find(((char *)&shop->text), 2);
+        if (text)
+            Item(&shop->layout, g_ShopCategoryMenuFont02Part, (const Size2 *)&g_LayoutTextScale, text, sel[1] == 2,
+                s_shop_cgr_09_01);
+    }
+}
+
+void Shop_ApplyTransaction(ShopSlot *slot)
+{
+    if (slot->category >= 0 && slot->id >= 0) {
+        int change = slot->money - g_Save.money;
+        Money_Add(change);
+        Inventory_Add(slot->category, slot->id, slot->count);
+        Var_AddClamp(VAR_MONEY_SPENT, abs(change), 0, 0x7FFFFFFE);
+        slot->category = -1;
+        slot->id = -1;
+        slot->count = 0;
+        slot->money = 0;
+    }
+}
+
+struct SurfB {
+    char p[0x44];
+    virtual ~SurfB();
+    virtual void Draw();
+};
+
+struct Surf : SurfB {
+    char q[8];
+};
+
+struct DrawSub {
+    int kind, cur, f8, fC, scroll, row;
+    char p[0x42];
+    unsigned char f5A;
+};
+
+struct DrawView {
+    char p[0x50];
+    char indicator[0x60];
+    char fade[0x30];
+    char dialog[0x160];
+    char layout[0x60];
+    char listLayout[0x60];
+    Surf a[3], b[2], c[7], d[7], e[7], f[2], g[2];
+    char confirmIcon[0x64];
+    DrawSub sub;
+    char gap[0xD30 - 0xCC4 - 0x5C];
+    char scrollBar[0x9C];
+    int helpTab;
+};
+
+void Shop_Draw(void *shopArg)
+{
+    DrawView *shop = (DrawView *)shopArg;
+    Layout *layout = (Layout *)shop->listLayout;
+    Layout_ShowPart(layout, 0x55, 0);
+    if (!shop->helpTab) {
+        int item = 0;
+        DrawSub *sub = &shop->sub;
+        if (sub->cur == 1) {
+            int idx = sub->scroll + sub->row;
+            if (sub->kind == 0) {
+                if (sub->f5A == 1) {
+                    int t;
+                    if (sub->fC == 0)
+                        t = Equip_GetSlot0();
+                    else
+                        t = Equip_GetSlot1();
+                    item = t;
+                } else {
+                    item = (int)Shop_GetEquipAt((Shop *)shop, idx);
+                }
+            } else if (sub->kind == 1) {
+                int n = 0;
+                Equip_GetOwned(idx, (const EquipParam **)&item, (int)&n);
+            }
+            if (Equip_GetSkillName((EquipParam *)item)) {
+                Layout_ShowPart(layout, 0x55, 1);
+                const char *name = (const char *)Equip_GetSkillData08((EquipParam *)item);
+                Vec2A pos;
+                pos.x = 0.0f;
+                pos.y = 0.0f;
+                Vec2A *pp = &pos;
+                Layout_GetPartPos(layout, Layout_FindPart(layout, g_ShopMpNoPart), (Vec2 *)pp);
+                pos.x -= (*(Size2 *)&g_LayoutTextScale).w * 0.5f;
+                pos.y += (*(Size2 *)&g_LayoutTextScale).h * 0.75f;
+                LayoutColor c = Layout_GetPartColorNamed(layout, g_ShopMpNoPart);
+                int v = c.word;
+                memset(g_ShopNumberText, 0, 0x40);
+                sprintf(g_ShopNumberText, s_fmt_02d_3, name);
+                Layout_DrawText(
+                    layout, (const Vec2 *)&pos, (const Vec2 *)&g_LayoutTextScale, g_ShopNumberText, v, 16, 3);
+            }
+        }
+    }
+    Shop_DrawMoney((Shop *)shop);
+    Shop_DrawOwnedCount((Shop *)shop);
+    Shop_DrawCenteredText((Shop *)shop);
+    Shop_DrawDetail((Shop *)shop);
+    Shop_DrawTopMenu((Shop *)shop);
+    Shop_DrawCategoryMenu((Shop *)shop);
+    Shop_DrawItemList((Shop *)shop);
+    Shop_DrawEquipList((Shop *)shop);
+    Shop_DrawConfirm((Shop *)shop);
+    FadeRect_Draw((FadeRect *)shop->fade);
+    Layout_Draw((Layout *)shop->layout);
+    Layout_Draw(layout);
+    PopupDialog_Draw((PopupDialog *)shop->dialog);
+    ScrollBar_Draw((ScrollBar *)shop->scrollBar);
+    MenuIndicator_Draw((Layout *)shop->indicator);
+    for (int i = 0; i < 3; i++)
+        shop->a[i].Draw();
+    for (int i = 0; i < 2; i++)
+        shop->b[i].Draw();
+    for (int i = 0; i < 7; i++) {
+        shop->c[i].Draw();
+        shop->d[i].Draw();
+        shop->e[i].Draw();
+    }
+    for (int i = 0; i < 2; i++) {
+        shop->f[i].Draw();
+        shop->g[i].Draw();
+    }
+    Surface_Draw((Surface *)shop->confirmIcon);
+}
+
+inline void UpdateItemListOff(Surface *surface)
+{
+    surface->flags |= g_SurfaceHidden;
+}
+
+void Shop_UpdateItemList(Shop *shop)
+{
+    for (int i = 0; i < 7; i++) {
+        UpdateItemListOff(&shop->countMarks[i]);
+        UpdateItemListOff(&shop->listIcons[i]);
+        UpdateItemListOff(&shop->rowBacks[i]);
+    }
+    shop->itemListReady = 0;
+    shop->confirmOpen = 0;
+    switch (shop->state.phase) {
+    case 0:
+        Shop_SetupItemList(shop, 0);
+        Shop_SetPhase(&shop->state, 2);
+        break;
+    case 1:
+        Shop_SetupItemList(shop, 4);
+        Shop_SetPhase(&shop->state, 2);
+        Shop_ApplyTransaction(&shop->slot);
+        break;
+    case 2:
+        shop->itemListReady = 1;
+        if (Layout_IsMotionStop(&shop->listLayout)) {
+            ShopParams *shopParams = &shop->params;
+            if (shopParams->selling == 0)
+                Shop_SetPhase(&shop->state, 3);
+            else
+                Shop_SetPhase(&shop->state, 4);
+        }
+        break;
+    case 3: {
+        shop->itemListReady = 1;
+        ShopParams r = shop->params;
+        if (MenuInput_IsCirclePressed(-1)) {
+            ItemParam *it = (ItemParam *)Shop_GetItemAt(shop, r.scroll + r.row);
+            if (it) {
+                if (Shop_IsItemEntryKind2(shop, (ItemParam *)it) == 1) {
+                    Se_Play(SE_REFUSED);
+                    Shop_SetPhase(&shop->state, 8);
+                } else if (Shop_CanBuyItem((ItemParam *)it, r.quantity, 0) == 1) {
+                    ItemParam *item = 0;
+                    int n = 0;
+                    Item_FindOwned(it->category, it->id, (const ItemParam **)&item, &n);
+                    if (n < 99) {
+                        r.itemCategory = it->category;
+                        r.itemId = it->id;
+                        r.quantity = 1;
+                        Se_Play(SE_CONFIRM);
+                        Shop_SetPhase(&shop->state, 6);
+                    }
+                } else {
+                    if (!Shop_IsStockFull(it->category, it->id) && !Shop_IsSoldOut(it->category, it->id))
+                        Shop_PlayCharacterVoice(shop);
+                    Se_Play(SE_REFUSED);
+                }
+            }
+        } else if (MenuInput_IsCrossPressed(1)) {
+            Shop_SetPhase(&shop->state, 5);
+            r.itemCategory = -1;
+            r.itemId = -1;
+        } else if (MenuInput_IsSquarePressed(1)) {
+            shop->helpTab = !shop->helpTab;
+            Shop_SetModeImage(shop);
+        } else {
+            int n = Shop_CountOwnedItems(shop);
+            int m = n;
+            if (m >= 8)
+                m = 7;
+            if (n < 7) {
+                MenuInput_ScrollList(&r.scroll, &r.row, n, m);
+            } else {
+                unsigned char hit = 0;
+                unsigned int k = ListCursor_Update(&shop->cursor, n, m, &hit);
+                if (k) {
+                    r.scroll = shop->cursor.index - shop->cursor.row;
+                    r.row = shop->cursor.row;
+                    if (k == 2) {
+                        if (hit)
+                            ScrollBar_ToTop(&shop->scrollBar);
+                        else
+                            ScrollBar_ScrollDown(&shop->scrollBar, 1);
+                    } else if (k == 1) {
+                        if (hit)
+                            ScrollBar_ToEnd(&shop->scrollBar);
+                        else
+                            ScrollBar_ScrollUp(&shop->scrollBar, 1);
+                    }
+                }
+            }
+        }
+        Shop_SetParam(&shop->state, &r);
+        Pos2 p(0.0f, r.row * 19.0f);
+        Layout_SetPartOffsetNamed(&shop->listLayout, g_ShopShar32x3212Part, (const Vec2 *)&p);
+        Layout_SetPartOffsetNamed(&shop->listLayout, shop->cursorPart, (const Vec2 *)&p);
+        break;
+    }
+    case 4: {
+        shop->itemListReady = 1;
+        ShopParams r = shop->params;
+        if (MenuInput_IsCirclePressed(-1)) {
+            ItemParam *it = 0;
+            int n = 0;
+            if (Item_GetOwned(r.scroll + r.row, (const ItemParam **)&it, &n)) {
+                if (Shop_CanSellItem((ItemParam *)it) == 1) {
+                    r.itemCategory = it->category;
+                    r.itemId = it->id;
+                    r.quantity = 1;
+                    Se_Play(SE_CONFIRM);
+                    Shop_SetPhase(&shop->state, 6);
+                } else {
+                    Se_Play(SE_REFUSED);
+                }
+            }
+        } else if (MenuInput_IsCrossPressed(1)) {
+            Shop_SetPhase(&shop->state, 5);
+            r.itemCategory = -1;
+            r.itemId = -1;
+        } else if (MenuInput_IsSquarePressed(1)) {
+            shop->helpTab = !shop->helpTab;
+            Shop_SetModeImage(shop);
+        } else {
+            int n = Item_CountOwned();
+            int m = n;
+            if (m >= 8)
+                m = 7;
+            if (n < 7) {
+                MenuInput_ScrollList(&r.scroll, &r.row, n, m);
+            } else {
+                unsigned char hit = 0;
+                unsigned int k = ListCursor_Update(&shop->cursor, n, m, &hit);
+                if (k) {
+                    r.scroll = shop->cursor.index - shop->cursor.row;
+                    r.row = shop->cursor.row;
+                    if (k == 2) {
+                        if (hit)
+                            ScrollBar_ToTop(&shop->scrollBar);
+                        else
+                            ScrollBar_ScrollDown(&shop->scrollBar, 1);
+                    } else if (k == 1) {
+                        if (hit)
+                            ScrollBar_ToEnd(&shop->scrollBar);
+                        else
+                            ScrollBar_ScrollUp(&shop->scrollBar, 1);
+                    }
+                }
+            }
+        }
+        Shop_SetParam(&shop->state, &r);
+        Pos2 p(0.0f, r.row * 19.0f);
+        Layout_SetPartOffsetNamed(&shop->listLayout, g_ShopShar32x3212Part, (const Vec2 *)&p);
+        Layout_SetPartOffsetNamed(&shop->listLayout, shop->cursorPart, (const Vec2 *)&p);
+        break;
+    }
+    case 5:
+        shop->itemListReady = 1;
+        Layout_PlayMotion(&shop->listLayout, 9, 1, 0);
+        Shop_SetPhase(&shop->state, 7);
+        break;
+    case 6:
+        shop->itemListReady = 1;
+        Layout_PlayMotion(&shop->listLayout, 5, 1, 0);
+        Shop_SetPhase(&shop->state, 7);
+        break;
+    case 7:
+        shop->itemListReady = 1;
+        if (Layout_IsMotionStop(&shop->listLayout)) {
+            ShopParams *shopParams = &shop->params;
+            if (shopParams->itemCategory < 0 && shopParams->itemId < 0)
+                Shop_SetState(&shop->state, Shop_UpdateCategoryMenu_method, 0);
+            else
+                Shop_SetPhase(&shop->state, 10);
+        }
+        break;
+    case 8:
+        shop->itemListReady = 1;
+        PopupDialog_SetNoPause(&shop->dialog, 0);
+        PopupDialog_SetLayer(&shop->dialog, 1);
+        int id = 10;
+        PopupDialog_SetMode(&shop->dialog, 1);
+        PopupDialog_SetText(&shop->dialog, (const char *)Chunk_Find(&shop->text, id), 0);
+        Shop_SetPhase(&shop->state, 9);
+        break;
+    case 9:
+        shop->itemListReady = 1;
+        if (!shop->dialog.state)
+            Shop_SetPhase(&shop->state, 3);
+        break;
+    case 10:
+        Layout_PlayMotion(&shop->listLayout, 1, 1, 0);
+        Shop_SetPhase(&shop->state, 11);
+        const char *mark = g_ShopSharCsr02Part;
+        shop->limitBuzzed = 0;
+        shop->cursorPart = mark;
+        break;
+    case 11:
+        if (Layout_IsMotionStop(&shop->listLayout)) {
+            ShopParams *shopParams = &shop->params;
+            if (shopParams->selling == 0)
+                Shop_SetPhase(&shop->state, 12);
+            else
+                Shop_SetPhase(&shop->state, 13);
+        }
+        shop->confirmOpen = 1;
+        break;
+    case 12: {
+        ShopParams *shopParams = &shop->params;
+        ItemParam *item = 0;
+        int n = 0;
+        Item_FindOwned(shopParams->itemCategory, shopParams->itemId, (const ItemParam **)&item, &n);
+        bool done = false;
+        bool cancel = false;
+        if (MenuInput_IsCirclePressed(-1)) {
+            int cost;
+            done = true;
+            cost = 0;
+            if (Shop_CanBuyItem((ItemParam *)item, shopParams->quantity, &cost) == 1) {
+                Se_Play(0x1BC);
+                Shop_PlayRandomVoice3(shop);
+                Shop_SetSoldOut(shopParams->itemCategory, shopParams->itemId);
+                ShopSlot_Set(&shop->slot, cost, shopParams->itemCategory, shopParams->itemId, shopParams->quantity);
+            }
+        } else if (MenuInput_IsCrossPressed(1)) {
+            done = true;
+            cancel = true;
+        } else {
+            if (item) {
+                int old = shopParams->quantity;
+                Shop_UpdateCount(shop, n, item->price, item->category, item->id);
+                ShopParams r = shop->params;
+                int cnt = r.quantity;
+                if (g_Save.money - item->price * cnt < 0)
+                    r.quantity = old;
+                Shop_SetParam(&shop->state, &r);
+                shop->confirmOpen = 1;
+            }
+        }
+        if (done) {
+            if (cancel) {
+                ShopParams r = shop->params;
+                r.itemCategory = -1;
+                r.itemId = -1;
+                Shop_SetParam(&shop->state, &r);
+            }
+            Shop_SetPhase(&shop->state, 14);
+        }
+        break;
+    }
+    case 13: {
+        ShopParams *shopParams = &shop->params;
+        ItemParam *item = 0;
+        int n = 0;
+        Item_FindOwned(shopParams->itemCategory, shopParams->itemId, (const ItemParam **)&item, &n);
+        bool done = false;
+        bool cancel = false;
+        if (MenuInput_IsCirclePressed(3)) {
+            done = true;
+            Se_Play(0x1BC);
+            Shop_PlayRandomVoice5(shop);
+            int k = shopParams->quantity;
+            int c = item->sellPrice;
+            c *= k;
+            Save *save = &g_Save;
+            c = save->money + c;
+            ShopSlot_Set(&shop->slot, c, shopParams->itemCategory, shopParams->itemId, -k);
+        } else if (MenuInput_IsCrossPressed(1)) {
+            done = true;
+            cancel = true;
+        } else {
+            if (item) {
+                Shop_UpdateCount(shop, n, item->sellPrice, item->category, item->id);
+                shop->confirmOpen = 1;
+            }
+        }
+        if (done) {
+            if (cancel) {
+                ShopParams r = shop->params;
+                r.itemCategory = -1;
+                r.itemId = -1;
+                Shop_SetParam(&shop->state, &r);
+            }
+            Shop_SetPhase(&shop->state, 14);
+        }
+        break;
+    }
+    case 14:
+        shop->confirmOpen = 1;
+        Layout_PlayMotion(&shop->listLayout, 6, 1, 0);
+        Shop_SetPhase(&shop->state, 15);
+        break;
+    case 15:
+        shop->confirmOpen = 1;
+        if (Layout_IsMotionStop(&shop->listLayout)) {
+            ShopParams r = shop->params;
+            r.itemCategory = -1;
+            r.itemId = -1;
+            r.quantity = 1;
+            Shop_SetParam(&shop->state, &r);
+            Shop_SetPhase(&shop->state, 1);
+        }
+        break;
+    }
+}
+
+inline void UpdateEquipListOff(Surface *surface)
+{
+    surface->flags |= g_SurfaceHidden;
+}
+
+void Shop_UpdateEquipList(Shop *shop)
+{
+    for (int i = 0; i < 7; i++) {
+        UpdateEquipListOff(&shop->countMarks[i]);
+        UpdateEquipListOff(&shop->listIcons[i]);
+        UpdateEquipListOff(&shop->rowBacks[i]);
+    }
+    for (int i = 0; i < 3; i++)
+        UpdateEquipListOff(&shop->equipIcons[i]);
+    for (int i = 0; i < 2; i++)
+        UpdateEquipListOff(&shop->equippedMarks[i]);
+    Layout_ClearPartColorOverrideNamed(&shop->listLayout, g_ShopSlot01Part);
+    Layout_ClearPartColorOverrideNamed(&shop->listLayout, g_ShopSlot02Part);
+    shop->equipListReady = 0;
+    shop->confirmOpen = 0;
+    switch (shop->state.phase) {
+    case 0:
+        Shop_SetupEquipList(shop, 0);
+        Shop_SetPhase(&shop->state, 2);
+        break;
+    case 1:
+        Shop_SetupEquipList(shop, 4);
+        Shop_SetPhase(&shop->state, 2);
+        Shop_ApplyTransaction(&shop->slot);
+        break;
+    case 2:
+        shop->equipListReady = 1;
+        if (Layout_IsMotionStop(&shop->listLayout)) {
+            ShopParams *shopParams = &shop->params;
+            if (shopParams->selling == 0)
+                Shop_SetPhase(&shop->state, 3);
+            else
+                Shop_SetPhase(&shop->state, 4);
+        }
+        break;
+    case 3: {
+        shop->equipListReady = 1;
+        ShopParams r = shop->params;
+        if (MenuInput_IsCirclePressed(-1)) {
+            EquipParam *it = (EquipParam *)Shop_GetEquipAt(shop, r.scroll + r.row);
+            if (it) {
+                if (Shop_CanBuyEquip((EquipParam *)it, r.quantity, 0) == 1) {
+                    EquipParam *item = 0;
+                    int n = 0;
+                    Equip_FindOwned(it->category, it->id, (const EquipParam **)&item, &n);
+                    if (n < 99) {
+                        r.itemCategory = it->category;
+                        r.itemId = it->id;
+                        r.quantity = 1;
+                        Se_Play(SE_CONFIRM);
+                        Shop_SetPhase(&shop->state, 6);
+                    }
+                } else {
+                    if (!Shop_IsStockFull(it->category, it->id) && !Shop_IsSoldOut(it->category, it->id))
+                        Shop_PlayCharacterVoice(shop);
+                    Se_Play(SE_REFUSED);
+                }
+            }
+        } else if (MenuInput_IsCrossPressed(1)) {
+            Shop_SetPhase(&shop->state, 5);
+            r.itemCategory = -1;
+            r.itemId = -1;
+        } else if (MenuInput_IsSquarePressed(1)) {
+            shop->helpTab = !shop->helpTab;
+            Shop_SetModeImage(shop);
+        } else {
+            int n = Shop_CountOwnedEquips(shop);
+            int m = n;
+            if (m >= 8)
+                m = 7;
+            if (n < 7) {
+                MenuInput_ScrollList(&r.scroll, &r.row, n, m);
+            } else {
+                unsigned char hit = 0;
+                unsigned int k = ListCursor_Update(&shop->cursor2, n, m, &hit);
+                if (k) {
+                    r.scroll = shop->cursor2.index - shop->cursor2.row;
+                    r.row = shop->cursor2.row;
+                    if (k == 2) {
+                        if (hit)
+                            ScrollBar_ToTop(&shop->scrollBar);
+                        else
+                            ScrollBar_ScrollDown(&shop->scrollBar, 1);
+                    } else if (k == 1) {
+                        if (hit)
+                            ScrollBar_ToEnd(&shop->scrollBar);
+                        else
+                            ScrollBar_ScrollUp(&shop->scrollBar, 1);
+                    }
+                }
+            }
+        }
+        Shop_SetParam(&shop->state, &r);
+        Pos2 p(0.0f, r.row * 19.0f);
+        Layout_SetPartOffsetNamed(&shop->listLayout, g_ShopShar32x3212Part, (const Vec2 *)&p);
+        Layout_SetPartOffsetNamed(&shop->listLayout, shop->cursorPart, (const Vec2 *)&p);
+        break;
+    }
+    case 4: {
+        shop->equipListReady = 1;
+        ShopParams r = shop->params;
+        if (MenuInput_IsCirclePressed(-1)) {
+            EquipParam *it = 0;
+            int n = 0;
+            if (Equip_GetOwned(r.scroll + r.row, (const EquipParam **)&it, (int)&n)) {
+                if (Shop_CanSellEquip((int *)it)) {
+                    r.itemCategory = it->category;
+                    r.itemId = it->id;
+                    r.quantity = 1;
+                    Se_Play(SE_CONFIRM);
+                    Shop_SetPhase(&shop->state, 6);
+                } else {
+                    Se_Play(SE_REFUSED);
+                }
+            }
+        } else if (MenuInput_IsCrossPressed(1)) {
+            Shop_SetPhase(&shop->state, 5);
+            r.itemCategory = -1;
+            r.itemId = -1;
+            r.quantity = 1;
+        } else if (MenuInput_IsSquarePressed(1)) {
+            shop->helpTab = !shop->helpTab;
+            Shop_SetModeImage(shop);
+        } else {
+            int n = Equip_CountOwnedAll();
+            int m = n;
+            if (m >= 8)
+                m = 7;
+            if (n < 7) {
+                MenuInput_ScrollList(&r.scroll, &r.row, n, m);
+            } else {
+                unsigned char hit = 0;
+                unsigned int k = ListCursor_Update(&shop->cursor2, n, m, &hit);
+                if (k) {
+                    r.scroll = shop->cursor2.index - shop->cursor2.row;
+                    r.row = shop->cursor2.row;
+                    if (k == 2) {
+                        if (hit)
+                            ScrollBar_ToTop(&shop->scrollBar);
+                        else
+                            ScrollBar_ScrollDown(&shop->scrollBar, 1);
+                    } else if (k == 1) {
+                        if (hit)
+                            ScrollBar_ToEnd(&shop->scrollBar);
+                        else
+                            ScrollBar_ScrollUp(&shop->scrollBar, 1);
+                    }
+                }
+            }
+        }
+        Shop_SetParam(&shop->state, &r);
+        Pos2 p(0.0f, r.row * 19.0f);
+        Layout_SetPartOffsetNamed(&shop->listLayout, g_ShopShar32x3212Part, (const Vec2 *)&p);
+        Layout_SetPartOffsetNamed(&shop->listLayout, shop->cursorPart, (const Vec2 *)&p);
+        break;
+    }
+    case 5:
+        shop->equipListReady = 1;
+        Layout_PlayMotion(&shop->listLayout, 9, 1, 0);
+        Shop_SetPhase(&shop->state, 7);
+        break;
+    case 6:
+        shop->equipListReady = 1;
+        Layout_PlayMotion(&shop->listLayout, 5, 1, 0);
+        Shop_SetPhase(&shop->state, 7);
+        break;
+    case 7:
+        shop->equipListReady = 1;
+        if (Layout_IsMotionStop(&shop->listLayout)) {
+            ShopParams *shopParams = &shop->params;
+            if (shopParams->itemCategory < 0 && shopParams->itemId < 0)
+                Shop_SetState(&shop->state, Shop_UpdateCategoryMenu_method, 0);
+            else
+                Shop_SetPhase(&shop->state, 8);
+        }
+        break;
+    case 8: {
+        Layout_PlayMotion(&shop->listLayout, 1, 1, 0);
+        Shop_SetPhase(&shop->state, 9);
+        const char *mark = g_ShopSharCsr02Part;
+        shop->limitBuzzed = 0;
+        shop->cursorPart = mark;
+        break;
+    }
+    case 9:
+        if (Layout_IsMotionStop(&shop->listLayout)) {
+            ShopParams *shopParams = &shop->params;
+            if (shopParams->selling == 0)
+                Shop_SetPhase(&shop->state, 10);
+            else
+                Shop_SetPhase(&shop->state, 11);
+        }
+        shop->confirmOpen = 1;
+        break;
+    case 10: {
+        ShopParams r = shop->params;
+        EquipParam *item = 0;
+        int n = 0;
+        Equip_FindOwned(r.itemCategory, r.itemId, (const EquipParam **)&item, &n);
+        bool done = false;
+        bool cancel = false;
+        if (item) {
+            if (MenuInput_IsCirclePressed(-1)) {
+                int cost;
+                done = true;
+                cost = 0;
+                if (Shop_CanBuyEquip((EquipParam *)item, r.quantity, &cost) == 1) {
+                    Se_Play(0x1BC);
+                    Shop_PlayRandomVoice3(shop);
+                    Shop_SetSoldOut(r.itemCategory, r.itemId);
+                    ShopSlot_Set(&shop->slot, cost, r.itemCategory, r.itemId, r.quantity);
+                }
+            } else if (MenuInput_IsCrossPressed(1)) {
+                done = true;
+                cancel = true;
+            } else {
+                int old = r.quantity;
+                Shop_UpdateCount(shop, n, item->price, item->category, item->id);
+                ShopParams t = shop->params;
+                int cnt = t.quantity;
+                if (g_Save.money - item->price * cnt < 0)
+                    t.quantity = old;
+                Shop_SetParam(&shop->state, &t);
+                shop->confirmOpen = 1;
+            }
+        }
+        if (done) {
+            if (cancel == true) {
+                ShopParams r = shop->params;
+                r.itemCategory = -1;
+                r.itemId = -1;
+                Shop_SetParam(&shop->state, &r);
+            }
+            Shop_SetPhase(&shop->state, 12);
+        }
+        break;
+    }
+    case 11: {
+        EquipParam *item = 0;
+        ShopParams *shopParams = &shop->params;
+        int n = 0;
+        Equip_FindOwned(shopParams->itemCategory, shopParams->itemId, (const EquipParam **)&item, &n);
+        if (Equip_IsEquipped((EquipEntry *)item))
+            n--;
+        bool done = false;
+        bool cancel = false;
+        if (item) {
+            if (MenuInput_IsCirclePressed(3)) {
+                done = true;
+                Se_Play(0x1BC);
+                Shop_PlayRandomVoice5(shop);
+                int k = shopParams->quantity;
+                int c = item->sellPrice;
+                c *= k;
+                Save *save = &g_Save;
+                c = save->money + c;
+                ShopSlot_Set(&shop->slot, c, shopParams->itemCategory, shopParams->itemId, -k);
+            } else if (MenuInput_IsCrossPressed(1)) {
+                done = true;
+                cancel = true;
+            } else {
+                Shop_UpdateCount(shop, n, item->sellPrice, item->category, item->id);
+                shop->confirmOpen = 1;
+            }
+        }
+        if (done) {
+            if (cancel) {
+                ShopParams r = shop->params;
+                r.itemCategory = -1;
+                r.itemId = -1;
+                Shop_SetParam(&shop->state, &r);
+            }
+            Shop_SetPhase(&shop->state, 12);
+        }
+        break;
+    }
+    case 12:
+        shop->confirmOpen = 1;
+        Layout_PlayMotion(&shop->listLayout, 6, 1, 0);
+        Shop_SetPhase(&shop->state, 13);
+        break;
+    case 13:
+        shop->confirmOpen = 1;
+        if (Layout_IsMotionStop(&shop->listLayout)) {
+            ShopParams r = shop->params;
+            if (r.selling == 0 && (r.itemCategory | r.itemId) >= 0) {
+                Shop_ApplyTransaction(&shop->slot);
+                Shop_SetPhase(&shop->state, 14);
+                r.quantity = 1;
+                Shop_SetParam(&shop->state, &r);
+            } else {
+                Shop_SetPhase(&shop->state, 1);
+                r.itemCategory = -1;
+                r.itemId = -1;
+                r.quantity = 1;
+                Shop_SetParam(&shop->state, &r);
+            }
+        }
+        break;
+    case 14: {
+        ShopParams r = shop->params;
+        r.f8 = 0;
+        Shop_SetParam(&shop->state, &r);
+        Pos2 p(0.0f, r.f8 * 19.0f);
+        Layout_SetPartOffsetNamed(&shop->listLayout, g_ShopShar32x3203Part, (const Vec2 *)&p);
+        shop->cursorPart = g_ShopSharCsr01Part;
+        Layout_SetPartOffsetNamed(&shop->listLayout, shop->cursorPart, (const Vec2 *)&p);
+        Layout_PlayMotion(&shop->listLayout, 2, 1, 0);
+        Shop_SetPhase(&shop->state, 15);
+        break;
+    }
+    case 15:
+        if (Layout_IsMotionStop(&shop->listLayout))
+            Shop_SetPhase(&shop->state, 16);
+        break;
+    case 16: {
+        ShopParams r = shop->params;
+        if (MenuInput_IsCirclePressed(3)) {
+            if (r.f8 == 0)
+                Shop_SetPhase(&shop->state, 17);
+            else
+                Shop_SetPhase(&shop->state, 18);
+        } else if (MenuInput_IsCrossPressed(1)) {
+            r.f8 = 1;
+        } else if (MenuInput_IsUpDownPressed()) {
+            r.f8 = !r.f8;
+        }
+        Shop_SetParam(&shop->state, &r);
+        Pos2 p(0.0f, r.f8 * 19.0f);
+        Layout_SetPartOffsetNamed(&shop->listLayout, g_ShopShar32x3203Part, (const Vec2 *)&p);
+        Layout_SetPartOffsetNamed(&shop->listLayout, shop->cursorPart, (const Vec2 *)&p);
+        break;
+    }
+    case 17:
+        Layout_PlayMotion(&shop->listLayout, 7, 1, 0);
+        Shop_SetPhase(&shop->state, 19);
+        break;
+    case 18:
+        Layout_PlayMotion(&shop->listLayout, 2, 1, 1);
+        Shop_SetPhase(&shop->state, 20);
+        break;
+    case 19:
+        if (Layout_IsMotionStopAt(&shop->listLayout, 7)) {
+            ShopParams *shopParams = &shop->params;
+            if (shopParams->f8 == 0)
+                Shop_SetPhase(&shop->state, 21);
+            else
+                Shop_SetPhase(&shop->state, 1);
+        }
+        break;
+    case 20:
+        if (Layout_IsMotionStopAt(&shop->listLayout, 2))
+            Shop_SetPhase(&shop->state, 1);
+        break;
+    case 21: {
+        ShopParams r = shop->params;
+        r.fC = 0;
+        r.f5A = 1;
+        Shop_SetParam(&shop->state, &r);
+        shop->cursorPart = g_ShopSharCsr00Part;
+        Pos2 p(0.0f, r.fC * 23.0f);
+        Layout_SetPartOffsetNamed(&shop->listLayout, g_ShopEquipListShar32x3200Part, (const Vec2 *)&p);
+        Layout_SetPartOffsetNamed(&shop->listLayout, shop->cursorPart, (const Vec2 *)&p);
+        Layout_PlayMotion(&shop->listLayout, 3, 1, 0);
+        Shop_SetPhase(&shop->state, 22);
+        break;
+    }
+    case 22:
+        Shop_DrawEquipSlots(shop);
+        if (Layout_IsMotionStop(&shop->listLayout))
+            Shop_SetPhase(&shop->state, 23);
+        break;
+    case 23:
+        if (MenuInput_IsCirclePressed(-1)) {
+            ShopParams *shopParams = &shop->params;
+            int sel = shopParams->fC;
+            EquipParam *item = 0;
+            int n = 0;
+            Equip_FindOwned(shopParams->itemCategory, shopParams->itemId, (const EquipParam **)&item, &n);
+            int se = 0x18;
+            if (item) {
+                if (sel == 0) {
+                    if (Equip_IsNotEquipped((EquipEntry *)item)) {
+                        if (Equip_SetSlot0(shopParams->itemCategory, shopParams->itemId))
+                            Shop_SetPhase(&shop->state, 24);
+                        else
+                            se = 7;
+                    } else {
+                        se = 7;
+                    }
+                } else if (sel == 1) {
+                    if (Equip_IsNotEquipped((EquipEntry *)item)) {
+                        if (Equip_SetSlot1(shopParams->itemCategory, shopParams->itemId))
+                            Shop_SetPhase(&shop->state, 24);
+                        else
+                            se = 7;
+                    } else {
+                        se = 7;
+                    }
+                }
+            }
+            Se_Play(se);
+        } else if (MenuInput_IsCrossPressed(1)) {
+            Shop_SetPhase(&shop->state, 24);
+        } else if (MenuInput_IsSquarePressed(1)) {
+            shop->helpTab = !shop->helpTab;
+            Shop_SetModeImage(shop);
+        } else {
+            ShopParams r = shop->params;
+            if (MenuInput_IsUpDownPressed())
+                r.fC = !r.fC;
+            Shop_SetParam(&shop->state, &r);
+            ShopParams *shopParams = &shop->params;
+            Pos2 p(0.0f, shopParams->fC * 23.0f);
+            Layout_SetPartOffsetNamed(&shop->listLayout, g_ShopEquipListShar32x3200Part2, (const Vec2 *)&p);
+            Layout_SetPartOffsetNamed(&shop->listLayout, shop->cursorPart, (const Vec2 *)&p);
+        }
+        Shop_DrawEquipSlots(shop);
+        break;
+    case 24:
+        Shop_DrawEquipSlots(shop);
+        if (--shop->repeatDelay < 0) {
+            Layout_PlayMotion(&shop->listLayout, 8, 1, 0);
+            Shop_SetPhase(&shop->state, 25);
+            shop->repeatDelay = 4;
+        }
+        break;
+    case 25:
+        if (Layout_IsMotionStop(&shop->listLayout)) {
+            ShopParams r = shop->params;
+            r.f5A = 0;
+            r.itemCategory = -1;
+            r.itemId = -1;
+            r.quantity = 1;
+            Shop_SetParam(&shop->state, &r);
+            Shop_SetPhase(&shop->state, 1);
+        } else {
+            Shop_DrawEquipSlots(shop);
+        }
+        break;
+    }
+}
+
+struct __attribute__((aligned(16))) VZ : Pos2W {
+    VZ()
+    {
+        x = 0.0f;
+        y = 0.0f;
+    }
+};
+
+inline Pos2W DigitSize()
+{
+    Pos2W r(g_SmallDigitWidth, D_089B85DC);
+    return r;
+}
+
+void Shop_DrawConfirmText(Shop *shop, int val, int b, int c, int d, int id, const char *extra)
+{
+    const char *text = (const char *)Chunk_Find(((char *)&shop->text), id);
+    Pos2W size;
+    VZ p;
+    p.x = -Text_MeasureExpanded((unsigned char *)text, -1) * g_LayoutTextOffsetY;
+    Layout *layout = (Layout *)((char *)&shop->listLayout);
+    Layout_DrawTextNamed(
+        layout, g_ShopFont04Part, (const Vec2 *)&g_LayoutTextScale, text, (const Vec2 *)&p, 0, 3, -1, 0);
+    if (extra) {
+        Pos2W e;
+        e.x = 0;
+        const char *n = g_ShopFont05Part;
+        e.y = 0;
+        Layout_DrawTextNamed(layout, n, (const Vec2 *)&g_LayoutTextScale, extra, (const Vec2 *)&e, 0, 3, -1, 0);
+    }
+    VZ r;
+    Layout_GetPartPos(layout, Layout_FindPart(layout, g_ShopItemIcon02Part), (Vec2 *)&r);
+    LayoutColor cr = Layout_GetPartColorNamed(layout, g_ShopItemIcon02Part);
+    shop->confirmIcon.flags &= ~g_SurfaceHidden;
+    shop->confirmIcon.pos = r;
+    shop->confirmIcon.color = cr.word;
+    ShopParams *sel = ((ShopParams *)&shop->params);
+    Surface_SetResource(&shop->confirmIcon, Item_GetIconImage(sel->itemCategory, sel->itemId));
+    VZ t;
+    Layout_GetPartPos(layout, Layout_FindPart(layout, g_ShopSharNo0100Part), (Vec2 *)&t);
+    t.x += 8.0f;
+    t.y += -2.0f;
+    LayoutColor k = Layout_GetPartColorNamed(layout, g_ShopSharNo0100Part);
+    Number_DrawEx(g_ShopDigitImages, (Vec2A *)(&(size = DigitSize())), (Vec2A *)&t, val, 1, 1, k.word, 1, 15, 0, 0);
+    Layout_GetPartPos(layout, Layout_FindPart(layout, g_ShopSharNo0101Part), (Vec2 *)&t);
+    t.x += 8.0f;
+    t.y += -2.0f;
+    k = Layout_GetPartColorNamed(layout, g_ShopSharNo0101Part);
+    Number_DrawEx(g_ShopDigitImages, (Vec2A *)(&(size = DigitSize())), (Vec2A *)&t, b, 1, 1, k.word, 1, 15, 0, 0);
+    Layout_GetPartPos(layout, Layout_FindPart(layout, g_ShopSharNo0104Part), (Vec2 *)&t);
+    t.x -= g_DigitWidth * 7.0f + g_DigitWidth;
+    t.x -= 2.0f;
+    t.y -= 2.0f;
+    k = Layout_GetPartColorNamed(layout, g_ShopSharNo0104Part);
+    Number_DrawEx(g_ShopDigitImages, (Vec2A *)(&(size = DigitSize())), (Vec2A *)&t, c, 6, 1, k.word, 1, 15, 0, 0);
+    Layout_GetPartPos(layout, Layout_FindPart(layout, g_ShopSharNo0105Part), (Vec2 *)&t);
+    t.x -= g_DigitWidth * 7.0f + g_DigitWidth;
+    t.x -= 2.0f;
+    t.y -= 2.0f;
+    k = Layout_GetPartColorNamed(layout, g_ShopSharNo0105Part);
+    Number_DrawEx(g_ShopDigitImages, (Vec2A *)(&(size = DigitSize())), (Vec2A *)&t, d, 6, 1, k.word, 1, 15, 0, 0);
+}
+
+inline int Fade(int c, int k)
+{
+    return ((k >> 24) & 0xFF) << 24 | ((c >> 16) & 0xFF) << 16 | ((c >> 8) & 0xFF) << 8 | (c & 0xFF);
+}
+
+void Shop_DrawDetail(Shop *shop)
+{
+    for (int i = 0; i < 2; i++) {
+        Surface *icon = &shop->effectIcons[i];
+        Surface *mark = &shop->skillIcons[i];
+        icon->color = NoAlpha(icon->color);
+        mark->color = NoAlpha(mark->color);
+    }
+    if (!Shop_IsState(&shop->state, Shop_UpdateItemList_method) &&
+        !Shop_IsState(&shop->state, Shop_UpdateEquipList_method))
+        return;
+    ShopParams *params = &shop->params;
+    int idx = params->row + params->scroll;
+    Pos2W o(-8.0f, 0.0f);
+    if (params->menuRow == 0) {
+        char *e = 0;
+        int n;
+        if (params->selling == 0) {
+            e = (char *)Shop_GetItemAt(shop, idx);
+        } else if (params->selling == 1) {
+            n = 0;
+            Item_GetOwned(params->scroll + params->row, (const ItemParam **)&e, &n);
+        }
+        if (!e)
+            return;
+        Pos2W p(0.0f, 0.0f);
+        Layout *layout = (Layout *)((char *)&shop->listLayout);
+        Layout_GetPartPos(layout, Layout_FindPart(layout, g_ShopItemIcon04Part), (Vec2 *)&p);
+        LayoutColor c = Layout_GetPartColorNamed(layout, g_ShopItemIcon04Part);
+        for (int i = 0; i < 1; i++) {
+            int id = -1;
+            if (shop->helpTab == 0)
+                id = 0x1340011;
+            else if (shop->helpTab == 1)
+                id = 0x1340012;
+            Surface *mark = &shop->effectIcons[i];
+            Surface_SetResource(mark, id);
+            mark->color = Fade(mark->color, c.word);
+            mark->pos = p;
+            p.y += 19.0f;
+        }
+        if (shop->helpTab == 0) {
+            Layout_DrawTextNamed(
+                layout, g_ShopFont08Part, (const Vec2 *)&g_LayoutTextScale, e + 0x64, (const Vec2 *)&o, 16, 3, -1, 0);
+        } else if (shop->helpTab == 1) {
+            const char *a = e + 0x94;
+            const char *b = e + 0xC4;
+            Layout_DrawTextNamed(
+                layout, g_ShopFont08Part, (const Vec2 *)&g_LayoutTextScale, a, (const Vec2 *)&o, 16, 3, -1, 0);
+            o.y += 20.0f;
+            Layout_DrawTextNamed(
+                layout, g_ShopFont08Part, (const Vec2 *)&g_LayoutTextScale, b, (const Vec2 *)&o, 16, 3, -1, 0);
+        }
+    } else if (params->menuRow == 1) {
+        char *e = 0;
+        int n;
+        if (params->f5A) {
+            if (params->fC == 0)
+                e = (char *)Equip_GetSlot0();
+            else if (params->fC == 1)
+                e = (char *)Equip_GetSlot1();
+        } else if (params->selling == 0) {
+            e = (char *)Shop_GetEquipAt(shop, idx);
+        } else if (params->selling == 1) {
+            n = 0;
+            Equip_GetOwned(params->scroll + params->row, (const EquipParam **)&e, (int)&n);
+        }
+        if (!e)
+            return;
+        int a = -1;
+        int b = -1;
+        Equip_GetEffectIcons((EquipParam *)e, shop->helpTab, &a, &b);
+        if (shop->helpTab == 1) {
+            Surface_SetResource(&shop->effectIcons[0], a);
+            Surface_SetResource(&shop->effectIcons[1], b);
+        } else {
+            Surface_SetResource(&shop->effectIcons[0], b);
+            Surface_SetResource(&shop->effectIcons[1], a);
+        }
+        int c = -1;
+        int d = -1;
+        Equip_GetSkillIcons((EquipParam *)e, shop->helpTab, (unsigned int *)&c, (unsigned int *)&d);
+        Surface_SetResource(&shop->skillIcons[0], c);
+        Surface_SetResource(&shop->skillIcons[1], d);
+        if (shop->helpTab == 0) {
+            const char *t = (const char *)Command_FormatBoostMp((EquipParam *)e);
+            const char *x = 0;
+            const char *y = 0;
+            const char *z = 0;
+            Equip_FormatEffectText((EquipParam *)e, (char **)&x, &y, &z);
+            Layout *layout = (Layout *)((char *)&shop->listLayout);
+            Layout_DrawTextNamed(
+                layout, g_ShopFont08Part, (const Vec2 *)&g_LayoutTextScale, t, (const Vec2 *)&o, 16, 3, -1, 0);
+            Layout_DrawTextNamed(
+                layout, g_ShopFont09Part, (const Vec2 *)&g_LayoutTextScale, x, (const Vec2 *)&o, 16, 3, -1, 0);
+            o.y = 20.0f;
+            t = (const char *)Equip_GetSkillName((EquipParam *)e);
+            Equip_GetSkillTexts((EquipParam *)e, &x, &y, &z);
+            Layout_DrawTextNamed(
+                layout, g_ShopFont08Part, (const Vec2 *)&g_LayoutTextScale, t, (const Vec2 *)&o, 16, 3, -1, 0);
+            Layout_DrawTextNamed(
+                layout, g_ShopFont09Part, (const Vec2 *)&g_LayoutTextScale, x, (const Vec2 *)&o, 16, 3, -1, 0);
+            Pos2W p(0.0f, 0.0f);
+            Layout_GetPartPos(layout, Layout_FindPart(layout, g_ShopItemIcon04Part), (Vec2 *)&p);
+            LayoutColor c1 = Layout_GetPartColorNamed(layout, g_ShopItemIcon04Part);
+            Pos2W q(0.0f, 0.0f);
+            Layout_GetPartPos(layout, Layout_FindPart(layout, g_ShopEqpColonPart), (Vec2 *)&q);
+            LayoutColor c2 = Layout_GetPartColorNamed(layout, g_ShopEqpColonPart);
+            for (int i = 0; i < 2; i++) {
+                Surface *icon = &shop->skillIcons[i];
+                icon->color = Fade(icon->color, c2.word);
+                icon->pos = q;
+                q.y += 20.0f;
+                Surface *mark = &shop->effectIcons[i];
+                mark->color = Fade(mark->color, c1.word);
+                mark->pos = p;
+                p.y += 20.0f;
+            }
+        } else if (shop->helpTab == 1) {
+            const char *a = e + 0x58;
+            const char *b = e + 0x88;
+            Layout *layout = (Layout *)((char *)&shop->listLayout);
+            Layout_DrawTextNamed(
+                layout, g_ShopFont08Part, (const Vec2 *)&g_LayoutTextScale, a, (const Vec2 *)&o, 16, 3, -1, 0);
+            o.y += 20.0f;
+            Layout_DrawTextNamed(
+                layout, g_ShopFont08Part, (const Vec2 *)&g_LayoutTextScale, b, (const Vec2 *)&o, 16, 3, -1, 0);
+            Pos2W p(0.0f, 0.0f);
+            Layout_GetPartPos(layout, Layout_FindPart(layout, g_ShopItemIcon04Part), (Vec2 *)&p);
+            LayoutColor c1 = Layout_GetPartColorNamed(layout, g_ShopItemIcon04Part);
+            for (int i = 0; i < 1; i++) {
+                Surface *mark = &shop->effectIcons[i];
+                mark->color = Fade(mark->color, c1.word);
+                mark->pos = p;
+                p.y += 19.0f;
+            }
+        }
+    }
+}
+
+struct __attribute__((aligned(16))) DrawEquipSlotsView : Vec2WA {
+    DrawEquipSlotsView()
+    {
+        x = 0.0f;
+        y = 0.0f;
+    }
+
+    DrawEquipSlotsView(float a, float b)
+    {
+        x = a;
+        y = b;
+    }
+};
+
+struct __attribute__((aligned(16))) VN : Vec2WA {
+    VN(float a, float b)
+    {
+        x = a;
+        y = b;
+    }
+};
+
+inline void SetRgb(LayoutColor &c, int r, int g, int b)
+{
+    c.rgba[0] = r;
+    c.rgba[1] = g;
+    c.rgba[2] = b;
+}
+
+inline void Rgb(LayoutColor &c, unsigned int v)
+{
+    SetRgb(c, v & 0xFF, (v >> 8) & 0xFF, (v >> 16) & 0xFF);
+}
+
+void Shop_DrawEquipSlots(Shop *shop)
+{
+    ShopParams *sel = (ShopParams *)&shop->params;
+    EquipParam *e1 = (EquipParam *)Equip_GetSlot0();
+    EquipParam *e2 = (EquipParam *)Equip_GetSlot1();
+    const char *n1 = e1 ? e1->name : g_EquipSlotEmptyText;
+    const char *n2 = e2 ? e2->name : g_EquipSlotEmptyText;
+    Equip_GetOwnedCount((EquipParam *)e1);
+    Equip_GetOwnedCount((EquipParam *)e2);
+    int cur = sel->fC;
+    bool first = cur == 0;
+    bool second = cur == 1;
+    DrawEquipSlotsView p;
+    Layout_DrawTextNamed(&shop->listLayout, g_ShopFont07Part, (const Vec2 *)&g_LayoutTextScale, n1, (const Vec2 *)&p, 0,
+        3, first ? 0xFF48300D : -1, 1);
+    p.y += 23.0f;
+    Layout_DrawTextNamed(&shop->listLayout, g_ShopFont07Part, (const Vec2 *)&g_LayoutTextScale, n2, (const Vec2 *)&p, 0,
+        3, second ? 0xFF48300D : -1, 1);
+    if (first) {
+        LayoutColor c = Layout_GetPartColorNamed(&shop->listLayout, g_ShopSlot01Part);
+        c.rgba[0] = 13;
+        c.rgba[1] = 48;
+        c.rgba[2] = 72;
+        c.rgba[3] = 255;
+        Layout_OverridePartColorNamed(&shop->listLayout, g_ShopSlot01Part, c);
+    }
+    if (second) {
+        LayoutColor c = Layout_GetPartColorNamed(&shop->listLayout, g_ShopSlot02Part);
+        c.rgba[0] = 13;
+        c.rgba[1] = 48;
+        c.rgba[2] = 72;
+        c.rgba[3] = 255;
+        Layout_OverridePartColorNamed(&shop->listLayout, g_ShopSlot02Part, c);
+    }
+    DrawEquipSlotsView q;
+    Layout_GetPartPos(
+        &shop->listLayout, Layout_FindPart((Layout *)(&shop->listLayout), g_ShopItemIcon00Part), (Vec2 *)&q);
+    LayoutColor cq = Layout_GetPartColorNamed(&shop->listLayout, g_ShopItemIcon00Part);
+    (*(Vec2WA *)&shop->equipIcons) = q;
+    shop->equipIcons[0].color = cq.word;
+    shop->equipIcons[0].flags &= ~g_SurfaceHidden;
+    (*(Vec2WA *)&shop->equippedMarks) = q;
+    shop->equippedMarks[0].color = cq.word;
+    if (Equip_GetSlot0())
+        shop->equippedMarks[0].flags &= ~g_SurfaceHidden;
+    q.y += 23.0f;
+    (*(Vec2WA *)&shop->equipIcons[1]) = q;
+    shop->equipIcons[1].color = cq.word;
+    shop->equipIcons[1].flags &= ~g_SurfaceHidden;
+    (*(Vec2WA *)&shop->equippedMarks[1]) = q;
+    shop->equippedMarks[1].color = cq.word;
+    if (Equip_GetSlot1())
+        shop->equippedMarks[1].flags &= ~g_SurfaceHidden;
+    int hp = 0;
+    void *actor = Actor_FindByKind(ACTOR_KIND_PLAYER);
+    if (actor)
+        hp = Chara_GetMaxMp((Actor *)actor);
+    DrawEquipSlotsView r;
+    Layout_GetPartPos(
+        &shop->listLayout, Layout_FindPart((Layout *)(&shop->listLayout), g_ShopSharNo0600Part), (Vec2 *)&r);
+    r.x -= 12.0f;
+    LayoutColor cr = Layout_GetPartColorNamed(&shop->listLayout, g_ShopSharNo0600Part);
+    if (sel->fC == 0)
+        Shop_DrawCounter(shop, (const Vec2 *)&r, hp, cr.word);
+    else if (sel->fC == 1)
+        Shop_DrawCounter(shop, (const Vec2 *)&r, hp, cr.word);
+    DrawEquipSlotsView t;
+    Layout_GetPartPos(
+        &shop->listLayout, Layout_FindPart((Layout *)(&shop->listLayout), g_ShopSharNo0601Part), (Vec2 *)&t);
+    t.x -= 12.0f;
+    LayoutColor ct = Layout_GetPartColorNamed(&shop->listLayout, g_ShopSharNo0601Part);
+    EquipParam *equipParam = 0;
+    int qty = 0;
+    Equip_FindOwned(sel->itemCategory, sel->itemId, (const EquipParam **)&equipParam, &qty);
+    if (equipParam) {
+        int n;
+        if (sel->fC == 0)
+            n = Equip_GetBoostedMpSlot0((EquipEntry *)equipParam);
+        else
+            n = Equip_GetBoostedMpSlot1((EquipEntry *)equipParam);
+        if (!Equip_IsEquipped((EquipEntry *)equipParam)) {
+            if (n < hp)
+                Rgb(ct, (*(unsigned int *)&g_StatUpColor));
+            else if (hp < n)
+                Rgb(ct, (*(unsigned int *)&g_StatDownColor));
+        }
+        Shop_DrawCounter(shop, (const Vec2 *)&t, n, ct.word);
+    }
+    {
+        EquipParam *equipParam = 0;
+        int qty2 = 0;
+        if (Equip_FindOwned(sel->itemCategory, sel->itemId, (const EquipParam **)&equipParam, &qty2)) {
+            VN u(-8.0f, 0.0f);
+            Layout_DrawTextNamed(&shop->listLayout, g_ShopEquipSlotsFont00Part, (const Vec2 *)&g_LayoutTextScale,
+                equipParam->name, (const Vec2 *)&u, 0, 3, -1, 0);
+            DrawEquipSlotsView w;
+            Layout_GetPartPos(
+                &shop->listLayout, Layout_FindPart((Layout *)(&shop->listLayout), g_ShopItemIcon01Part), (Vec2 *)&w);
+            LayoutColor cw = Layout_GetPartColorNamed(&shop->listLayout, g_ShopItemIcon01Part);
+            (*(Vec2WA *)&shop->equipIcons[2]) = w;
+            shop->equipIcons[2].color = cw.word;
+            shop->equipIcons[2].flags &= ~g_SurfaceHidden;
+        }
+    }
 }

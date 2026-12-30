@@ -4,7 +4,6 @@
 #include "game/bool.h"
 #include "game/screen_state.h"
 
-typedef struct InfoMatrixView InfoMatrixView;
 typedef struct InfoMatrix InfoMatrix;
 typedef struct InfoMatrixParams InfoMatrixParams;
 typedef struct MenuGroupData MenuGroupData;
@@ -19,8 +18,8 @@ void InfoMatrix_CallState(const void *f, void *o);
 int InfoMatrix_CheckRule(MenuGroupData *data, int id, int selection);
 void InfoMatrix_Close(void);
 void InfoMatrix_Dispose(InfoMatrix *matrix, unsigned int param_2);
-void InfoMatrix_Draw(void *s);
-void InfoMatrix_DrawHeader(void *s, const char *t0, const char *t1, const char *n0, const char *n1);
+void InfoMatrix_Draw(InfoMatrix *matrix);
+void InfoMatrix_DrawHeader(InfoMatrix *matrix, const char *t0, const char *t1, const char *n0, const char *n1);
 void InfoMatrix_Finish(InfoMatrix *matrix);
 int InfoMatrix_Get(void);
 unsigned int InfoMatrix_GetCharaName(InfoMatrix *matrix, int chara);
@@ -56,10 +55,10 @@ void InfoMatrix_UpdateDetail(InfoMatrix *matrix);
 int InfoMatrix_UpdateLevel(InfoMatrix *matrix);
 void InfoMatrix_UpdateList(InfoMatrix *screen);
 void InfoMatrix_UpdateMain(InfoMatrix *matrix);
-void InfoMatrix_UpdateOpen(InfoMatrixView *matrix);
+void InfoMatrix_UpdateOpen(InfoMatrix *matrix);
 void InfoMatrix_UpdatePulse(void *oArg);
 #ifdef __cplusplus
-void InfoMatrix_DrawEntry(void *s, const char *text1, const char *text2, const char *part1, const char *part2, const char *part3, const Pos2 &off1, const Pos2 &off2, const Pos2 &off3, int unused, Surface *surf, bool icon, bool sel);
+void InfoMatrix_DrawEntry(InfoMatrix *matrix, const char *text1, const char *text2, const char *part1, const char *part2, const char *part3, const Pos2 &off1, const Pos2 &off2, const Pos2 &off3, int unused, Surface *surf, bool icon, bool sel);
 bool InfoMatrix_GetNameImage(int a, int i, int *part, int *w);
 void InfoMatrix_GetTabNames(void *groups, int idx, int kind, char **n0, bool *b0, char **n1, bool *b1, char **n2, bool *b2);
 bool InfoMatrix_IsState(ScreenState *state, ScreenStateFunc method);

@@ -1,5 +1,5 @@
-#include "game/array_funcs.h"
 #include "game/option_menu.h"
+#include "game/array_funcs.h"
 #include "game/binder_funcs.h"
 #include "game/file_buf_funcs.h"
 #include "game/file_ref_funcs.h"
@@ -10,6 +10,7 @@
 #include "game/libc_funcs.h"
 #include "game/mem_funcs.h"
 #include "game/menu_indicator_funcs.h"
+#include "game/menu_input_funcs.h"
 #include "game/message_speed_funcs.h"
 #include "game/option_config_funcs.h"
 #include "game/option_menu_funcs.h"
@@ -17,34 +18,59 @@
 #include "game/option_menu_globals.h"
 #include "game/option_menu_state_funcs.h"
 #include "game/pak_funcs.h"
+#include "game/panel_surface.h"
 #include "game/part_id.h"
 #include "game/res_table_funcs.h"
 #include "game/save.h"
 #include "game/save_config_funcs.h"
 #include "game/screen_state.h"
+#include "game/se_funcs.h"
+#include "game/selection_parts.h"
 #include "game/sound_funcs.h"
 #include "game/sound_globals.h"
 #include "game/state_of.h"
 #include "game/state_prop.h"
 #include "game/surface_funcs.h"
+#include "game/surface_globals.h"
 #include "game/surface_setup.h"
 #include "game/task_funcs.h"
 #include "game/task_globals.h"
 #include "game/tex_bank_funcs.h"
+#include "game/vec_copy.h"
+#include "game/vfpu_funcs.h"
 
 extern "C" {
 extern StateOf<OptionMenuParams> *OptionMenuState_Ctor(StateOf<OptionMenuParams> *s);
 extern int g_OptionStageImages[1];
 extern int g_OptionDifficultyImages[1];
+extern const char *g_OptionBgParts[8];
+extern const char *g_OptionMenuShar32x3201Part;
 extern ScreenStateFunc OptionMenu_NoState_method;
 extern const ScreenStateFunc OptionMenu_UpdateOpen_method, OptionMenu_LoadPack_method, OptionMenu_LoadAssets_method,
-    OptionMenu_Unload_method, OptionMenu_ReleasePack_method, OptionMenu_Finish_method, OptionMenu_UpdateMain_method;
+    OptionMenu_Unload_method, OptionMenu_ReleasePack_method, OptionMenu_Finish_method, OptionMenu_UpdateMain_method,
+    OptionMenu_UpdateClose_method;
 extern char s_pack_optionmenu[1], s_interface_option_msg_bin[1], s_interface_option_0000_dat[1],
     s_interface_option_0001_dat[1], s_interface_option_0000_mob[1], s_interface_option_0001_mob[1],
     s_interface_option_option_00_txb[1], s_pack_optionmenu_pak[], s_opt_stg_00[1], s_opt_stg_03[1], s_opt_stg_05[1],
     s_opt_stg_06[1], s_opt_stg_07[1];
 extern const char s_shar_32x32_00_4[1], s_shar_32x32_01_3[1], s_shar_icon_00[1], s_shar_csr_00_3[1],
     s_shar_no_01_00_2[1], s_shar_no_01_01[1], s_shar_no_01_02[1], s_shar_no_01_03[1], s_opt_csr_l[1];
+}
+
+bool OptionMenu_Open(int a)
+{
+    if (!g_OptionMenu) {
+        OptionMenu *r = 0;
+        OptionMenu *p = (OptionMenu *)Mem_New(0x900);
+        if (p) {
+            OptionMenu_Ctor((OptionMenu *)p, a);
+            r = p;
+        }
+        g_OptionMenu = r;
+        g_OptionMenuText.data = 0;
+        g_OptionMenuText.size = 0;
+    }
+    return g_OptionMenu != 0;
 }
 
 void OptionMenu_Close(void)
@@ -379,4 +405,224 @@ void OptionMenuGlobal_Dtor(void *p, int flag)
 {
     if (p && (flag & 1))
         Mem_Free(p);
+}
+
+inline void Tint(Layout *layout, LayoutColor c)
+{
+    for (int i = 0; i < layout->partCount; i++)
+        Layout_SetPartAlpha((Layout *)layout, i, c);
+}
+
+inline int Min(int a, int b)
+{
+    return a < b ? a : b;
+}
+
+inline Pos2W Add(const Pos2W &a, const Pos2W &b)
+{
+    Pos2W r = Vfpu_Vec2Add(&a, &b);
+    return r;
+}
+
+inline int Fade(int c, int k)
+{
+    return ((k >> 24) & 0xFF) << 24 | ((c >> 16) & 0xFF) << 16 | ((c >> 8) & 0xFF) << 8 | (c & 0xFF);
+}
+
+extern void OptionMenu_Update(OptionMenu *optionMenu)
+{
+    OptionMenu_CallState(((char *)&optionMenu->state), optionMenu);
+    Layout *l = &optionMenu->layout;
+    Layout_Update((Layout *)l);
+    Pos2W a(0.0f, 0.0f);
+    Layout_GetPartPos((Layout *)l, Layout_FindPart((Layout *)l, g_OptionBgParts[0]), (Vec2 *)&a);
+    const char *name = optionMenu->cursor[g_OptionBgParts];
+    Pos2W b(0.0f, 0.0f);
+    Layout_GetPartPos((Layout *)l, Layout_FindPart((Layout *)l, name), (Vec2 *)&b);
+    Pos2W d(b.x, b.y - a.y);
+    Pos2W e(0.0f, 0.0f);
+    Layout_GetPartPos((Layout *)l, Layout_FindPart((Layout *)l, g_OptionMenuShar32x3201Part), (Vec2 *)&e);
+    e = Add(e, d);
+    Layout_SetPartPos((Layout *)l, Layout_FindPart((Layout *)l, g_OptionMenuShar32x3201Part), (const Vec2 *)&e);
+    Pos2W f(0.0f, 0.0f);
+    Layout_GetPartPos((Layout *)l, Layout_FindPart((Layout *)l, s_shar_csr_00_3), (Vec2 *)&f);
+    f.y = b.y + 2.0f;
+    LayoutColor c = Layout_GetPartColor((Layout *)l, Layout_FindPart((Layout *)l, name));
+    MenuIndicator_Update((Layout *)&optionMenu->indicator);
+    (*(Pos2W *)&optionMenu->indicator.pos) = f;
+    Tint(&optionMenu->indicator, c);
+    int row = Min(6, optionMenu->cursor);
+    Pos2W g(0.0f, 0.0f);
+    Layout_GetPartPos((Layout *)l, Layout_FindPart((Layout *)l, s_opt_csr_l), (Vec2 *)&g);
+    g.y += row * 21.0f;
+    Layout_SetAllPartOffsets((Layout *)&optionMenu->layoutB0, (const Vec2 *)&g);
+    if (optionMenu->cursor >= 7)
+        Layout_SetFlags((Layout *)&optionMenu->layoutB0, g_LayoutHidden);
+    else
+        Layout_ClearFlags((Layout *)&optionMenu->layoutB0, g_LayoutHidden);
+    Layout_Update((Layout *)&optionMenu->layoutB0);
+    LayoutColor k = Layout_GetPartColorNamed((Layout *)l, s_opt_csr_l);
+    for (int i = 0; i < optionMenu->layoutB0.partCount; i++)
+        Layout_SetPartColor((Layout *)&optionMenu->layoutB0, i, k);
+    int n = optionMenu->config.bgmVolume;
+    int i = 0;
+    Surface *v = ((Surface *)&optionMenu->surfaces430);
+    do {
+        v->flags |= g_SurfaceHidden;
+        i++;
+        v++;
+    } while (i < 10);
+    Pos2W h(0.0f, 0.0f);
+    Layout_GetPartPos((Layout *)l, Layout_FindPart((Layout *)l, g_OptionMenuOptCsr01Part), (Vec2 *)&h);
+    LayoutColor hc = Layout_GetPartColorNamed((Layout *)l, g_OptionMenuOptCsr01Part);
+    for (int i = 0; i < n; i++) {
+        Surface *v = (Surface *)&optionMenu->surfaces430[i];
+        v->flags &= ~g_SurfaceHidden;
+        v->color = Fade(v->color, hc.word);
+        v->pos = h;
+        h.x += 11.0f;
+    }
+    n = optionMenu->config.voiceVolume;
+    {
+        int i = 0;
+        Surface *v = ((Surface *)&optionMenu->surfaces110);
+        do {
+            v->flags |= g_SurfaceHidden;
+            i++;
+            v++;
+        } while (i < 10);
+    }
+    Pos2W g2(0.0f, 0.0f);
+    Layout_GetPartPos((Layout *)l, Layout_FindPart((Layout *)l, g_OptionMenuOptCsr02Part), (Vec2 *)&g2);
+    LayoutColor hd = Layout_GetPartColorNamed((Layout *)l, g_OptionMenuOptCsr02Part);
+    for (int i = 0; i < n; i++) {
+        Surface *v = (Surface *)&optionMenu->surfaces110[i];
+        v->flags &= ~g_SurfaceHidden;
+        v->color = Fade(v->color, hd.word);
+        v->pos = g2;
+        g2.x += 11.0f;
+    }
+    OptionMenuParams *ff = (OptionMenuParams *)&optionMenu->params;
+    if (ff->finished.v == 1)
+        OptionMenu_Close();
+}
+
+inline void Toggle(OptionMenu *optionMenu, unsigned char &v)
+{
+    if (MenuInput_IsLeftPressed(1)) {
+        Layout_PlayMotion(&optionMenu->layoutB0, 0, 1, 0);
+        v = !v;
+    } else if (MenuInput_IsRightPressed(1)) {
+        Layout_PlayMotion(&optionMenu->layoutB0, 1, 1, 0);
+        v = !v;
+    }
+}
+
+inline void Pick(OptionMenu *optionMenu, int *v, int n)
+{
+    int r = MenuInput_SelectLeftRight(v, n, 0, 1, 1);
+    if (r == 3) {
+        Layout_PlayMotion(&optionMenu->layoutB0, 0, 1, 0);
+        optionMenu->helpChars = 0;
+    } else if (r == 4) {
+        Layout_PlayMotion(&optionMenu->layoutB0, 1, 1, 0);
+        optionMenu->helpChars = 0;
+    }
+}
+
+void OptionMenu_UpdateMain(OptionMenu *optionMenu)
+{
+    if (MenuInput_IsCrossPressed(1)) {
+        OptionMenu_SetState(&optionMenu->state, OptionMenu_UpdateClose_method, 0);
+        OptionMenu_ApplyVolume(optionMenu, &optionMenu->current);
+    } else if (MenuInput_IsSquarePressed(1)) {
+        OptionConfig *optionConfig = &optionMenu->config;
+        OptionConfig_Set(optionConfig, optionMenu->defaults.messageSpeed, optionMenu->defaults.voiceEnabled,
+            optionMenu->defaults.bgmVolume, optionMenu->defaults.voiceVolume, optionMenu->defaults.cameraReversed,
+            optionMenu->defaults.difficulty, optionMenu->defaults.useSavedData);
+        {
+            SaveConfig c;
+            c = OptionConfig_ToSaveConfig(&optionMenu->config);
+            OptionMenu_ApplyVolume(optionMenu, &c);
+        }
+    } else {
+        int old = optionMenu->cursor;
+        if (MenuInput_SelectUpDown(&optionMenu->cursor, 7, 0, 1) && old != optionMenu->cursor)
+            optionMenu->helpChars = 0;
+        OptionConfig *optionConfig;
+        int prev;
+        switch (optionMenu->cursor) {
+        case 0:
+            Pick(optionMenu, &optionMenu->config.messageSpeed, 3);
+            break;
+        case 1:
+            Toggle(optionMenu, optionMenu->config.voiceEnabled);
+            break;
+        case 2: {
+            prev = optionMenu->config.bgmVolume;
+            int r = MenuInput_SelectLeftRightRepeat(&optionMenu->config.bgmVolume, 10, 0, 0);
+            if (prev != optionMenu->config.bgmVolume) {
+                if (r == 3) {
+                    Se_Play(10);
+                    Layout_PlayMotion(&optionMenu->layoutB0, 0, 1, 0);
+                } else if (r == 4) {
+                    Se_Play(9);
+                    Layout_PlayMotion(&optionMenu->layoutB0, 1, 1, 0);
+                }
+                {
+                    SaveConfig c;
+                    c = OptionConfig_ToSaveConfig(&optionMenu->config);
+                    OptionMenu_ApplyVolume(optionMenu, &c);
+                }
+            }
+            break;
+        }
+        case 3: {
+            prev = optionMenu->config.voiceVolume;
+            int r = MenuInput_SelectLeftRightRepeat(&optionMenu->config.voiceVolume, 10, 0, 0);
+            if (prev != optionMenu->config.voiceVolume) {
+                int up = 0, down = 0;
+                if (r == 3) {
+                    down = 1;
+                    Layout_PlayMotion(&optionMenu->layoutB0, 0, 1, 0);
+                } else if (r == 4) {
+                    up = 1;
+                    Layout_PlayMotion(&optionMenu->layoutB0, 1, 1, 0);
+                }
+                {
+                    SaveConfig c;
+                    c = OptionConfig_ToSaveConfig(&optionMenu->config);
+                    OptionMenu_ApplyVolume(optionMenu, &c);
+                }
+                if (up == 1)
+                    Se_Play(9);
+                if (down == 1)
+                    Se_Play(10);
+            }
+            break;
+        }
+        case 4:
+            Toggle(optionMenu, optionMenu->config.cameraReversed);
+            break;
+        case 5:
+            Pick(optionMenu, &optionMenu->config.difficulty, 2);
+            break;
+        case 6:
+            Toggle(optionMenu, optionMenu->config.useSavedData);
+            break;
+        case 7:
+            if (MenuInput_IsCirclePressed(-1)) {
+                {
+                    SaveConfig c;
+                    g_Save.config = OptionConfig_ToSaveConfig(&optionMenu->config);
+                    c = OptionConfig_ToSaveConfig(&optionMenu->config);
+                    OptionMenu_ApplyVolume(optionMenu, &c);
+                }
+                OptionMenu_SetState(&optionMenu->state, OptionMenu_UpdateClose_method, 0);
+                Se_Play(4);
+            }
+            break;
+        }
+    }
+    OptionMenu_SetStageParts(optionMenu);
 }

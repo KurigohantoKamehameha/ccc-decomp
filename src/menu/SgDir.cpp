@@ -1,5 +1,5 @@
-#include "game/array_funcs.h"
 #include "game/sg_dir.h"
+#include "game/array_funcs.h"
 #include "game/file_buf_funcs.h"
 #include "game/layout.h"
 #include "game/layout_funcs.h"
@@ -28,6 +28,24 @@ extern ScreenStateFunc SgDir_NoState_method;
 extern const ScreenStateFunc SgDir_UpdateOpen_method, SgDir_UpdateMain_method, SgDir_UpdateClose_method,
     SgDir_LoadAssets_method, SgDir_Unload_method, SgDir_Finish_method;
 extern const char s_shar_32x32_01_4[1], s_shar_32x32_02_3[1], s_shar_32x32_03_2[1], s_sg_lv_00[1], s_sg_lv_01[1];
+extern char s_interface_sg_dir_sg_dir_all_dat[1], s_interface_sg_dir_sg_dir_mot_mob[1],
+    s_interface_sg_dir_sg_dir_txb[1];
+}
+
+bool SgDir_Open(int selection)
+{
+    if (!g_SgDir) {
+        g_SgDirText.data = 0;
+        g_SgDirText.size = 0;
+        SgDir *r = 0;
+        SgDir *p = (SgDir *)Mem_New(0x220);
+        if (p) {
+            SgDir_Ctor((SgDir *)p, selection);
+            r = p;
+        }
+        g_SgDir = r;
+    }
+    return g_SgDir != 0;
 }
 
 void SgDir_Close(void)
@@ -241,4 +259,23 @@ bool SgDir_IsState(ScreenState *state, ScreenStateFunc method)
     unused = method;
     copy = method;
     return SgDir_StateRefEquals(state, &copy);
+}
+
+void SgDir_LoadAssets(SgDir *dir)
+{
+    int iVar1;
+
+    if (dir->state.phase == 0) {
+        g_SgDirText.data = 0;
+        g_SgDirText.size = 0;
+        iVar1 = (int)LayoutRes_Load(s_interface_sg_dir_sg_dir_all_dat, 0x428, (int)1);
+        if (((iVar1 == 0) || (iVar1 = (int)ResTable_Add(s_interface_sg_dir_sg_dir_mot_mob, 0x428), iVar1 == 0)) ||
+            (iVar1 = TexBank_Load(s_interface_sg_dir_sg_dir_txb, 0x266, 0), iVar1 == 0)) {
+            SgDir_SetState(&dir->state, SgDir_Unload_method, 0);
+        } else {
+            Sound_LoadBank(g_Sound, 0xd);
+            SgDir_SetState(&dir->state, SgDir_UpdateOpen_method, 0);
+        }
+    }
+    return;
 }

@@ -1,6 +1,6 @@
-#include "game/field_scene.h"
 #include "game/skill_icon.h"
 #include "game/field_funcs.h"
+#include "game/field_scene.h"
 #include "game/game_ui_funcs.h"
 #include "game/layout.h"
 #include "game/layout_funcs.h"
@@ -19,6 +19,22 @@ extern "C" {
 extern const ScreenStateFunc g_SkillIconStateNone;
 void SkillIconState_Ctor(void *);
 extern char s_interface_cmn_i_con_ski_dat[1];
+}
+
+bool SkillIcon_Create(void)
+{
+    if (!g_SkillIcon) {
+        SkillIcon *r = 0;
+        SkillIcon *p = (SkillIcon *)Mem_New(0xD0);
+        if (p) {
+            SkillIcon_Ctor(p);
+            r = p;
+        }
+        g_SkillIcon = r;
+        g_SkillIconText.data = 0;
+        g_SkillIconText.size = 0;
+    }
+    return g_SkillIcon != 0;
 }
 
 int SkillIcon_Get(void)
