@@ -7,6 +7,7 @@
 #include <string.h>
 
 #define PRESS_LENGTH 6
+#define DRAWN_BEFORE 4
 
 static uint64_t s_Time;
 static int s_FramesLeft = -1;
@@ -15,6 +16,7 @@ static const char *s_Presses = "";
 static int s_PictureStep;
 static FILE *s_Sound;
 static int s_PictureCount;
+static int s_IsSkipping;
 
 int main(int argc, char **argv)
 {
@@ -24,6 +26,8 @@ int main(int argc, char **argv)
 int Platform_Init(int argc, char **argv)
 {
     int i;
+    for (i = 1; i < argc; i++)
+        s_IsSkipping |= !strcmp(argv[i], "--skip");
     for (i = 1; i + 1 < argc; i++) {
         if (!strcmp(argv[i], "--frames"))
             s_FramesLeft = atoi(argv[i + 1]);
@@ -86,6 +90,14 @@ void Platform_GetDrawableSize(int *width, int *height)
 {
     *width = 480;
     *height = 272;
+}
+
+// With --skip only the pictures to save are drawn, and a few before them, which some effects build on.
+int Platform_WantsPicture(void)
+{
+    if (!s_IsSkipping)
+        return 1;
+    return s_PictureStep && (s_PictureCount + DRAWN_BEFORE) % s_PictureStep <= DRAWN_BEFORE;
 }
 
 // Saves every so many pictures as picture-NNNNN.ppm in the current folder.

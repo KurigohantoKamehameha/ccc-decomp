@@ -194,6 +194,11 @@ int Platform_PumpEvents(void)
     return s_FramesLeft != 0;
 }
 
+int Platform_WantsPicture(void)
+{
+    return 1;
+}
+
 void Platform_Present(const uint32_t *pixels, int width, int height)
 {
     memcpy(s_Picture, pixels, width * height * sizeof(*pixels));

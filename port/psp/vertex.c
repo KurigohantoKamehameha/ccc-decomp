@@ -1,4 +1,5 @@
 // Reads the game's vertices, moves them through the matrices, lights them and cuts what lies behind the camera.
+#include "../platform/platform.h"
 #include "ge.h"
 #include "kernel.h"
 
@@ -484,12 +485,13 @@ static uint32_t GetIndex(const void *indices, int i)
 void Vertex_Draw(int primitive, int count)
 {
     static const int indexSizes[4] = {0, 1, 2, 4};
+    const int isWanted = Platform_WantsPicture();
     const void *indices;
     GeVertex a, b;
     int i;
     ReadFormat();
     indices = Ge_GetPointer(g_Ge.indices);
-    for (i = 0; i < count; i++) {
+    for (i = 0; i < count && isWanted; i++) {
         Raw raw;
         ReadVertex(GetIndex(indices, i), &raw);
         Process(&raw, &s_Vertices[i]);
@@ -498,6 +500,8 @@ void Vertex_Draw(int primitive, int count)
         g_Ge.indices += count * indexSizes[s_Format.index];
     else
         g_Ge.vertices += count * s_Format.size * s_Format.morphCount;
+    if (!isWanted)
+        return;
     Raster_Begin();
     switch (primitive) {
     case 0:

@@ -23,6 +23,8 @@ void Platform_Fatal(const char *text) __attribute__((noreturn));
 int Platform_PumpEvents(void);
 void Platform_GetDrawableSize(int *width, int *height);
 // Shows a finished picture: rows from the top, red in the lowest byte of a pixel, the highest byte means nothing.
+// Returns 0 when nobody will see the picture being drawn, so that it can be skipped.
+int Platform_WantsPicture(void);
 void Platform_Present(const uint32_t *pixels, int width, int height);
 
 // Input, already mapped to PSP buttons (the bits of sceCtrlReadBufferPositive). The stick runs from 0 to 255, centre 128.
