@@ -1,0 +1,68 @@
+"""Compiles the port's own code for a 64-bit machine, without linking, and lists what would not survive it.
+
+usage: python3 port/tools/check_portable.py BUILD_FOLDER [--bytes]
+
+--bytes also lists the places that read numbers straight from memory, which depend on the byte order.
+"""
+
+import collections
+import json
+import re
+import shlex
+import subprocess
+import sys
+from pathlib import Path
+
+PORT = Path(__file__).resolve().parent.parent
+FLAGS = ["-m64", "-fsyntax-only", "-Wpointer-to-int-cast", "-Wint-to-pointer-cast"]
+WITH_VALUE = {"-o", "-MF", "-MT"}
+WITHOUT = {"-MD", "-m32", "-c"}
+
+
+def commands(build):
+    out = subprocess.run(["ninja", "-C", str(build), "-t", "compdb"], capture_output=True, text=True, check=True).stdout
+    seen = set()
+    for entry in json.loads(out):
+        path = Path(entry["file"]).resolve()
+        if path.suffix in (".c", ".cpp") and PORT in path.parents and " -c " in entry["command"] and path not in seen:
+            seen.add(path)
+            yield path, entry["directory"], shlex.split(entry["command"])
+
+
+def check(path, folder, command, flags):
+    compiler = "g++" if path.suffix == ".cpp" else "gcc"
+    arguments, words = [], iter(command[1:])
+    for word in words:
+        if word in WITH_VALUE:
+            next(words, None)
+        elif word not in WITHOUT:
+            arguments.append(word)
+    run = subprocess.run(["/usr/bin/" + compiler] + arguments + flags, cwd=folder, capture_output=True, text=True)
+    return re.findall(r"^(\S+?):(\d+):\d+: (?:fatal )?(?:error|warning): (.*)$", run.stderr, re.M)
+
+
+def main():
+    if len(sys.argv) < 2:
+        sys.exit(__doc__)
+    flags = FLAGS + (["-Wcast-align=strict"] if "--bytes" in sys.argv else [])
+    found = collections.OrderedDict()
+    count = 0
+    for path, folder, command in commands(Path(sys.argv[1])):
+        count += 1
+        for file, line, text in check(path, folder, command, flags):
+            found[(file, int(line), text)] = True
+    for path in sorted(PORT.glob("psp/*.[ch]")):
+        if path.name in ("address.h", "memory.c"):
+            continue
+        for number, line in enumerate(path.read_text().splitlines(), 1):
+            if "uintptr_t" in line:
+                found[(str(path), number, "an address changed by hand, use address.h")] = True
+    for file, line, text in found:
+        name = Path(folder, file).resolve()
+        print(f"{name.relative_to(PORT.parent) if PORT.parent in name.parents else name}:{line}: {text}")
+    print(f"{count} files checked, {len(found)} places")
+    return 1 if found else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

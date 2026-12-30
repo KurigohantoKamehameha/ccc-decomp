@@ -86,7 +86,7 @@ static void Release(uint32_t address)
 // The game's C library function: its heaps come from here. compat.h renames it, as the machine's own would give a high address.
 void *Psp_Memalign(unsigned int alignment, unsigned int size)
 {
-    return (void *)(uintptr_t)Take(size, alignment);
+    return Address_Get(Take(size, alignment));
 }
 
 int sceKernelAllocPartitionMemory(int partition, const char *name, int type, unsigned int size, unsigned int alignment)
@@ -116,7 +116,7 @@ int sceKernelFreePartitionMemory(int id)
 void *sceKernelGetBlockHeadAddr(int id)
 {
     Block *block = Kernel_FindObject(KERNEL_BLOCK, id);
-    return block ? (void *)(uintptr_t)block->address : 0;
+    return block ? Address_Get(block->address) : 0;
 }
 
 // 4 MB the system lends to the game while no system dialog needs them.
@@ -125,7 +125,7 @@ int sceKernelVolatileMemLock(int type, void **address, int *size)
     (void)type;
     if (!s_Volatile)
         s_Volatile = Take(VOLATILE_SIZE, 64);
-    *address = (void *)(uintptr_t)s_Volatile;
+    *address = Address_Get(s_Volatile);
     *size = VOLATILE_SIZE;
     return s_Volatile ? 0 : KERNEL_ERROR_NO_MEMORY;
 }

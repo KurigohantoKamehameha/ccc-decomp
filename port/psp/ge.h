@@ -3,6 +3,8 @@
 #ifndef PORT_GE_H
 #define PORT_GE_H
 
+#include "address.h"
+
 #include <stdint.h>
 
 // Register numbers are the command numbers of the display lists.
@@ -178,7 +180,7 @@ static inline void *Ge_GetPointer(uint32_t address)
     address &= 0x0FFFFFFF;
     if (address >> 24 == 4)
         address &= 0x041FFFFF;
-    return (void *)(uintptr_t)address;
+    return Address_Get(address);
 }
 
 // Red in the lowest byte, alpha in the highest.

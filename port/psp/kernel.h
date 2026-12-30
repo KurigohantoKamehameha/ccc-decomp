@@ -2,6 +2,8 @@
 #ifndef PORT_KERNEL_H
 #define PORT_KERNEL_H
 
+#include "address.h"
+
 #include <stdint.h>
 
 #define KERNEL_ERROR_NO_MEMORY ((int)0x80020190)

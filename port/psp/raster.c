@@ -370,7 +370,7 @@ static void SetUpTexture(void)
             level->stride = level->stride * bits[format] / 8;
         level->width = 1 << Ge_Bits(GE_TEXTURE_SIZE + i, 0, 4);
         level->height = 1 << Ge_Bits(GE_TEXTURE_SIZE + i, 8, 4);
-        if (!Kernel_IsGameAddress((uint32_t)(uintptr_t)level->pixels)) {
+        if (!Kernel_IsGameAddress(Address_Of(level->pixels))) {
             if (!i)
                 s_Next.hasTexture = 0;
             else
@@ -1175,7 +1175,7 @@ void Raster_Copy(void)
     int height = Ge_Bits(GE_COPY_SIZE, 10, 10) + 1;
     const uint8_t *from = Ge_GetPointer(Ge_Bits(GE_COPY_SOURCE, 0, 24) | Ge_Bits(GE_COPY_SOURCE_STRIDE, 16, 8) << 24);
     uint8_t *to = Ge_GetPointer(Ge_Bits(GE_COPY_TARGET, 0, 24) | Ge_Bits(GE_COPY_TARGET_STRIDE, 16, 8) << 24);
-    if (!Kernel_IsGameAddress((uint32_t)(uintptr_t)from) || !Kernel_IsGameAddress((uint32_t)(uintptr_t)to))
+    if (!Kernel_IsGameAddress(Address_Of(from)) || !Kernel_IsGameAddress(Address_Of(to)))
         return;
     Raster_Flush();
     from += Ge_Bits(GE_COPY_SOURCE_POSITION, 10, 10) * fromStride + Ge_Bits(GE_COPY_SOURCE_POSITION, 0, 10) * size;

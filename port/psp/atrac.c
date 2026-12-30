@@ -286,7 +286,7 @@ int sceAtracGetBufferInfoForResetting(int id, unsigned int sample, unsigned int 
     needed = sound->dataStart + ((sample + sound->start) / sound->blockSamples + 1) * sound->blockSize + LOAD_SIZE;
     if (needed > sound->size)
         needed = sound->size;
-    areas[0] = (unsigned int)(uintptr_t)(sound->file + sound->loaded);
+    areas[0] = Address_Of(sound->file + sound->loaded);
     areas[1] = areas[2] = needed > sound->loaded ? needed - sound->loaded : 0;
     areas[3] = sound->loaded;
     return 0;

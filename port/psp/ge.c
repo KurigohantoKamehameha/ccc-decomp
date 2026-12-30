@@ -59,7 +59,7 @@ static uint32_t ReadCommand(uint32_t address)
         Kernel_Log("display list at %08X", (unsigned int)address);
         Platform_Fatal("a display list left the game's memory");
     }
-    return *(const uint32_t *)(uintptr_t)address;
+    return *(const uint32_t *)Address_Get(address);
 }
 
 static void Call(GeList *list, uint32_t target)
@@ -85,7 +85,7 @@ static void HandleSignal(GeList *list, uint32_t signal, uint32_t end)
     case SIGNAL_CONTINUE:
     case SIGNAL_PAUSE:
         if (list->hasCallbacks && s_Callbacks.signal)
-            Kernel_RunInterrupt(s_Callbacks.signal, signal & 0xFFFF, s_Callbacks.signalArgument, (void *)(uintptr_t)list->at);
+            Kernel_RunInterrupt(s_Callbacks.signal, signal & 0xFFFF, s_Callbacks.signalArgument, Address_Get(list->at));
         break;
     case SIGNAL_JUMP:
         list->at = target;
@@ -147,7 +147,7 @@ static void RunList(GeList *list)
                 list->done = 1;
                 if (list->hasCallbacks && s_Callbacks.finish)
                     Kernel_RunInterrupt(
-                        s_Callbacks.finish, previous & 0xFFFF, s_Callbacks.finishArgument, (void *)(uintptr_t)list->at);
+                        s_Callbacks.finish, previous & 0xFFFF, s_Callbacks.finishArgument, Address_Get(list->at));
             }
             break;
         case GE_PRIMITIVE:
@@ -197,7 +197,7 @@ static void RunList(GeList *list)
 
 void *sceGeEdramGetAddr(void)
 {
-    return (void *)(uintptr_t)Kernel_GetVideoMemory();
+    return Address_Get(Kernel_GetVideoMemory());
 }
 
 int sceGeSetCallback(const GeCallbacks *callbacks)
@@ -219,8 +219,8 @@ int sceGeListEnQueue(const void *start, const void *stall, int callbacks, void *
     GeList *list = &s_Lists[id];
     (void)option;
     memset(list, 0, sizeof(*list));
-    list->at = (uint32_t)(uintptr_t)start;
-    list->stall = (uint32_t)(uintptr_t)stall;
+    list->at = Address_Of(start);
+    list->stall = Address_Of(stall);
     list->hasCallbacks = callbacks >= 0;
     RunList(list);
     Kernel_Enter();
@@ -231,7 +231,7 @@ int sceGeListUpdateStallAddr(int id, const void *stall)
 {
     if (id < FIRST_LIST || id >= FIRST_LIST + MAX_LISTS)
         return ERROR_BAD_LIST;
-    s_Lists[id - FIRST_LIST].stall = (uint32_t)(uintptr_t)stall;
+    s_Lists[id - FIRST_LIST].stall = Address_Of(stall);
     RunList(&s_Lists[id - FIRST_LIST]);
     Kernel_Enter();
     return 0;

@@ -14,6 +14,37 @@ owner first. Tick a box only when it works in the running program.
 - Settings are saved in a file of their own, not in the game's saves, and without assuming a byte order.
 - No game data in the repository, and none in a program that is handed out.
 
+## Made to run everywhere
+
+The 64-bit step stays late in the order, but nothing new may make it harder. For all new code from now on:
+
+- **Pointers:** never keep one in an `int`. The game's 32-bit addresses change to pointers and back only in `psp/address.h`.
+- **Check:** `python3 port/tools/check_portable.py BUILD_FOLDER` compiles the port's own code for 64 bit and must report 0 places. With
+  `--bytes` it also lists where numbers are read straight from memory; that list may only get shorter.
+- **Files:** saves and settings have one format on every system, built from bytes, without addresses and with a version number, so that they
+  can be carried from one machine to another. Old versions stay readable.
+- **Processor:** no assembly and nothing that only x86 has. Faster versions for one processor are extra and optional, with the plain C one
+  always there. Never rely on `char` being signed, on reading unaligned numbers, or on the size of `long`.
+- **Same results everywhere:** no `-ffast-math`, and the game's own random numbers and vector code.
+- **Compilers:** GCC today; Clang has to work for Macs, phones and newer consoles.
+- **Everything optional can be missing:** FFmpeg, online achievements, vibration, keyboard, mouse, a second monitor, a graphics card.
+
+Still to do:
+
+- [ ] Clang: another way than `-fno-weak` to keep private names with the same name apart, for example by giving each file its own names
+- [ ] A test in the build that compares the sizes and places of the game's structures with the PSP's. 32-bit PCs need `-malign-double` for
+      them, and ARM processors need `-fsigned-char`.
+- [ ] Files of the game that hold 4-byte pointers: change them while loading, in one place
+- [ ] Pointers kept in `int` in `src/`, folder by folder, with a type of their own instead of many small exceptions
+- [ ] Renderer behind a small interface, with a simple one for old graphics chips and today's software renderer always as a fallback.
+      Shaders in one source for all.
+- [ ] Budgets for memory and processor time, measured now and then, for small machines; settings for texture size and effects to reach them
+- [ ] Folders where each system expects them, names in UTF-8 and in the exact case, and a portable mode with everything next to the program
+- [ ] Every action possible with a gamepad alone, with the keyboard alone, and later with touch
+- [ ] Texts, buttons and margins that also fit small screens and televisions
+- [ ] Runs with the sanitizers of the compiler, which find mistakes that only show on other machines
+- [ ] Automatic builds for each system of everything that needs no game data
+
 ## Order
 
 1. [ ] The whole Japanese game playable from start to finish
