@@ -1,6 +1,7 @@
 // A platform without window, sound or input, for tests and as the template for a new one.
 // Its clock only moves when the game waits, so a run is the same every time and as fast as the machine allows.
 #include "../platform.h"
+#include "jump.h"
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -27,6 +28,7 @@ int main(int argc, char **argv)
 int Platform_Init(int argc, char **argv)
 {
     int i;
+    Jump_ReadArguments(argc, argv);
     for (i = 1; i < argc; i++)
         s_IsSkipping |= !strcmp(argv[i], "--skip");
     for (i = 1; i + 1 < argc; i++) {
@@ -64,6 +66,7 @@ void Platform_Fatal(const char *text)
 int Platform_PumpEvents(void)
 {
     s_Frame++;
+    Jump_Update(s_Frame);
     if (s_FramesLeft > 0)
         s_FramesLeft--;
     return s_FramesLeft != 0;

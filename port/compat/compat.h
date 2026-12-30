@@ -25,4 +25,19 @@
 #define __builtin_allegrex_ins(to, from, pos, size)                                                                    \
     (((unsigned int)(to) & ~(PORT_BITS(size) << (pos))) | (((unsigned int)(from) & PORT_BITS(size)) << (pos)))
 
+// Where x86 stops with an error and the PSP carries on, the game's code has to carry on too:
+// - vectors marked as aligned to 16 bytes also lie in places that are not, such as FixedPool and script data;
+// - a division by zero gives a quotient of -1 (1 for a negative number) and the number itself as the remainder.
+// Other processors do not stop at either. "ds" keeps the assembler from expanding the macro inside itself.
+#if (defined(__i386__) || defined(__x86_64__)) && !defined(__ASSEMBLER__)
+__asm__(".ifndef port_moves\n.set port_moves, 1\n"
+        ".macro movaps operands:vararg\n movups \\operands\n.endm\n"
+        ".macro movdqa operands:vararg\n movdqu \\operands\n.endm\n"
+        ".macro idivl by:vararg\n cmpl $0, \\by\n jne 771f\n movl %eax, %edx\n sarl $31, %eax\n andl $2, %eax\n"
+        " decl %eax\n jmp 772f\n771: ds idivl \\by\n772:\n.endm\n"
+        ".macro divl by:vararg\n cmpl $0, \\by\n jne 771f\n movl %eax, %edx\n movl $-1, %eax\n jmp 772f\n"
+        "771: ds divl \\by\n772:\n.endm\n"
+        ".endif\n");
+#endif
+
 #endif

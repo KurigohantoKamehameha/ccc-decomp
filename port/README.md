@@ -29,6 +29,8 @@ Three rules keep it portable:
 
 - Only `platform/<name>/` may include headers of an operating system or a library such as SDL.
 - `psp/` talks to the machine through `platform.h` only.
+- Port code that reads or writes files does not assume a byte order: numbers are put together from bytes, lowest first, as in
+  `dialog/save_file.c`. Ports to older consoles may follow, and some of them store the highest byte first.
 - Differences in `src/` go behind `CCC_PORT`, and the PSP build must stay identical.
 
 ## Building
