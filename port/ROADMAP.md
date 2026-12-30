@@ -97,6 +97,8 @@ Features these need, besides the ones under Input and Picture:
   - The player's hand comes first: the game's camera takes over again only after a moment without input, in a soft movement.
   - Walking follows the direction of the view and does not turn when the game's camera changes while the stick is held.
   - Scenes, battles and fixed views keep the camera the game gives them.
+  - It never shows what was not built: missing walls, empty space, the back of the scenery. Each area gets limits for turning, tilting and
+    distance, and the camera slows down softly before it reaches them. An area where that leaves too little keeps the original camera.
 - [ ] Import and export of PSP saves. On the PSP they are encrypted, and no keys may come into the repository.
 
 The original menu is in `src/menu/OptionMenu.cpp` and `src/menu/OptionConfig.cpp`. The language has its hooks in `language.h`.
