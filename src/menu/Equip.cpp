@@ -101,7 +101,7 @@ void Equip_RequestPack(void)
         return;
     }
     g_EquipPackRequested = (g_EquipPackRequested + 1);
-    Pak_Request((char *)((&s_pack_equip)), 0, -1, 0, 0);
+    Pak_Request((char *)(&s_pack_equip), 0, -1, 0, 0);
 }
 
 void Equip_ReleasePack(void)
@@ -496,7 +496,7 @@ int Equip_GetOwned(int p0, const EquipParam **equipParam, int count)
 
 int Equip_FindOwned(int group, int id, const EquipParam **entry, int *quantity)
 {
-    const EquipParam *selected = (const EquipParam *)Equip_Find(group, id);
+    const EquipParam *selected = Equip_Find(group, id);
     if (selected == 0) {
         *entry = selected;
         *quantity = 0;

@@ -28,7 +28,7 @@ bool TitleScene_Create(void)
 
 void TitleScene_Destroy(void)
 {
-    if (((Task *)g_TitleScene)) {
+    if (g_TitleScene) {
         delete ((Task *)g_TitleScene);
         g_TitleScene = 0;
     }
@@ -43,7 +43,7 @@ void TitleScene_Open(void)
 int TitleScene_UpdateOpen(int arg0, int arg1, int arg2, int arg3)
 {
     if (g_TitleScene)
-        return TitleScene_IsPackReady((TitleScene *)g_TitleScene);
+        return TitleScene_IsPackReady(g_TitleScene);
     return 0;
 }
 

@@ -28,7 +28,7 @@ void StatusList_Create(void)
     }
     int r0 = (int)FixedPool_New(0x20, 0xB);
     g_StatusPool = r0;
-    DList_Init((DListNode *)(&g_StatusList));
+    DList_Init(&g_StatusList);
 }
 
 void StatusList_Destroy(void)
@@ -36,7 +36,7 @@ void StatusList_Destroy(void)
     if (g_StatusPool == 0) {
         return;
     }
-    DList_Init((DListNode *)(&g_StatusList));
+    DList_Init(&g_StatusList);
     FixedPool_Delete((void *)g_StatusPool);
     g_StatusPool = 0;
 }
@@ -122,7 +122,7 @@ int StatusList_GetFlags(void)
 
 inline void Se(int id, bool f = false)
 {
-    Sound_PlaySeIndex((Sound *)g_Sound, id, f, 0, 0x7F, 0x40);
+    Sound_PlaySeIndex(g_Sound, id, f, 0, 0x7F, 0x40);
 }
 
 inline void HitB(int dmg, int col)

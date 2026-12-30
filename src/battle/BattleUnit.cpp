@@ -126,7 +126,7 @@ int BattleUnit_UpdateHouguLoad(BattleUnit *unit)
         BattleEffect_LoadHouguFields();
         int n = -1;
         if (unit->actor)
-            n = Actor_GetVariant((unit->actor));
+            n = Actor_GetVariant(unit->actor);
         int id = unit->GetKind();
         if (unit->kind == CHARA_CASTER_3) {
             id = 0x13;
@@ -140,7 +140,7 @@ int BattleUnit_UpdateHouguLoad(BattleUnit *unit)
         else
             sprintf(buf, s_chr_s_0004_1d_mob, Chara_GetName(id), n);
         int h = (int)MotionPak_Load(buf, 0);
-        MotionSet_SetPak((unit->actor->motionSet), 3, h);
+        MotionSet_SetPak(unit->actor->motionSet, 3, h);
         sprintf(buf, s_effect_battle_eb_sp_s_efp, Chara_GetName(id));
         void *p = (void *)(unit->houguPack = (int)ObjFile_FindDataByName(buf, 0, 0));
         if (p)
@@ -167,7 +167,7 @@ void BattleUnit_ReleaseHougu(BattleUnit *unit)
 {
     if (unit->actor->motionSet->paks[3]) {
         MotionPak_Release((MotionPak *)(unit->actor->motionSet->paks[3]));
-        MotionSet_SetPak((unit->actor->motionSet), 3, 0);
+        MotionSet_SetPak(unit->actor->motionSet, 3, 0);
         unit->actor->motionSet->paks[3] = 0;
     }
     if (unit->houguPack) {
@@ -279,11 +279,11 @@ int BattleUnit_LoadPropPair(BattleUnit *unit, int modelFile, int motionFile)
     if (!unit->prop)
         return 0;
     if (!BattleProp_LoadModel((BattleProp *)(unit->prop), modelFile, 0.01f)) {
-        BattleUnit_DeleteProp((unit));
+        BattleUnit_DeleteProp(unit);
         return 0;
     }
     if (!BattleProp_LoadMotions((BattleProp *)(unit->prop), (const char *)motionFile)) {
-        BattleUnit_DeleteProp((unit));
+        BattleUnit_DeleteProp(unit);
         return 0;
     }
     return 1;
@@ -318,11 +318,11 @@ int BattleUnit_LoadProp(BattleUnit *state, int first, int second, float speed)
         return 0;
     }
     if (!BattleProp_LoadModel((BattleProp *)data, first, speed)) {
-        BattleUnit_DeleteProp((state));
+        BattleUnit_DeleteProp(state);
         return 0;
     }
     if (second && !BattleProp_LoadMotions((BattleProp *)(state->prop), (const char *)second)) {
-        BattleUnit_DeleteProp((state));
+        BattleUnit_DeleteProp(state);
         return 0;
     }
     return 1;
@@ -641,7 +641,7 @@ void BattleUnit_StartTurn(BattleUnit *unit, int target, unsigned char track, int
     Vfpu_Vec3Normalize(&first, &facing);
     const Vec3A *start = &current;
     Copy(current, first);
-    Vfpu_Vec3Sub(&delta, &point, (const Vec3A *)Actor_BackupPos(unit->actor));
+    Vfpu_Vec3Sub(&delta, &point, Actor_BackupPos(unit->actor));
     Copy(desired, delta);
     Vfpu_Vec3Normalize(&second, &desired);
     Copy(normalized, second);
@@ -1356,7 +1356,7 @@ void BattleUnit_StartSupport(BattleUnit *unit, Action action)
         int effect = SkillData_Get28(skill);
         if (effect != -1)
             BattleUnit_PlayVoice(unit, effect, 0);
-        const char *first = (const char *)ChaData_Text0(skill);
+        const char *first = ChaData_Text0(skill);
         const char *second = ChaData_Text1(skill);
         int different = strcmp(first, second) != 0;
         Battle *battle = Battle_Get();
@@ -1415,7 +1415,7 @@ FORCE_INLINE void StartStepMove(BattleUnit *unit)
 {
     unit->moveTime = 0;
     unit->moveLength = unit->frames;
-    (*(Pos3W *)&unit->moveStart) = (*(Pos3W *)&unit->position);
+    (unit->moveStart) = unit->position;
     if (unit->state == 1) {
         if (!CharaId_HasAdvanceCam(unit->kind)) {
             Pos3W p, h, n, d;
@@ -1470,7 +1470,7 @@ static inline void PlayStateMotionAndVoice(BattleUnit *unit, int arg)
 FORCE_INLINE void PrepareStateChange(BattleUnit *unit, int st)
 {
     if (unit->positionSaved && unit->state != st && Battle_Get()) {
-        (*(Pos3W *)&unit->position) = (*(Pos3W *)&unit->savedPosition);
+        (unit->position) = unit->savedPosition;
         BattleUnit_SetTurnTarget(unit, 1, 1);
         unit->positionSaved = 0;
     }
@@ -1531,7 +1531,7 @@ FORCE_INLINE void PrepareStateChange(BattleUnit *unit, int st)
         t.y = 0.0f;
         t.z = 0.0f;
         (*(Pos3W *)&unit->rotation) = t;
-        Actor_SetRotationVec(unit->actor, (Pos3W *)&unit->rotation);
+        Actor_SetRotationVec(unit->actor, &unit->rotation);
         BattleUnit_SetTurnTarget(unit, 0, 0);
         BattleUnit_Update(unit);
     }
@@ -2096,7 +2096,7 @@ int BattleUnit_IsAlive(BattleUnit *unit)
 {
     int ret = 0;
     if (unit != 0) {
-        int r0 = Chara_GetHp((Actor *)(*(int *)&unit->actor));
+        int r0 = Chara_GetHp(unit->actor);
         ret = (0 < r0);
     }
     return ret;
@@ -2159,7 +2159,7 @@ inline bool Any(BattleUnit *unit, int f)
 {
     int n = 0;
     for (int i = 0; i < 7; i++)
-        if (Bt((const int (*)[3])((int *)&unit->effects), i, f))
+        if (Bt((const int (*)[3])(&unit->effects), i, f))
             n++;
     return n > 0;
 }
@@ -2299,40 +2299,40 @@ void BattleUnit_ResetWeapons(BattleUnit *unit, int arg1)
     BattleUnit *unitValueValue = unitValue;
     int q_kind = unitValue->kind;
     if (q_kind == CHARA_ARCHER) {
-        Actor_ShowWeapon(((Actor *)unitValue->actor), 0, 0);
-        Actor_ShowWeapon((Actor *)unitValueValue->actor, 1, 1);
-        Actor_ShowWeapon((Actor *)unitValueValue->actor, 2, 1);
-        Actor_ShowWeapon((Actor *)unitValueValue->actor, 3, 0);
-        Actor_ShowWeapon((Actor *)unitValueValue->actor, 4, 0);
-        Actor_ShowWeapon((Actor *)unitValueValue->actor, 5, 0);
-        Actor_ShowWeapon((Actor *)unitValueValue->actor, 6, 0);
+        Actor_ShowWeapon(unitValue->actor, 0, 0);
+        Actor_ShowWeapon(unitValueValue->actor, 1, 1);
+        Actor_ShowWeapon(unitValueValue->actor, 2, 1);
+        Actor_ShowWeapon(unitValueValue->actor, 3, 0);
+        Actor_ShowWeapon(unitValueValue->actor, 4, 0);
+        Actor_ShowWeapon(unitValueValue->actor, 5, 0);
+        Actor_ShowWeapon(unitValueValue->actor, 6, 0);
     } else if (q_kind == CHARA_GILGAMESH) {
-        Actor_ShowWeapon(((Actor *)unitValue->actor), 0, 0);
-        Actor_ShowWeapon((Actor *)unitValueValue->actor, 1, 0);
-        Actor_ShowWeapon((Actor *)unitValueValue->actor, 2, 0);
-        Actor_ShowWeapon((Actor *)unitValueValue->actor, 3, 0);
-        Actor_ShowWeapon((Actor *)unitValueValue->actor, 4, 0);
-        Actor_ShowWeapon((Actor *)unitValueValue->actor, 5, 0);
-        Actor_ShowWeapon((Actor *)unitValueValue->actor, 6, 0);
+        Actor_ShowWeapon(unitValue->actor, 0, 0);
+        Actor_ShowWeapon(unitValueValue->actor, 1, 0);
+        Actor_ShowWeapon(unitValueValue->actor, 2, 0);
+        Actor_ShowWeapon(unitValueValue->actor, 3, 0);
+        Actor_ShowWeapon(unitValueValue->actor, 4, 0);
+        Actor_ShowWeapon(unitValueValue->actor, 5, 0);
+        Actor_ShowWeapon(unitValueValue->actor, 6, 0);
     } else if (q_kind == CHARA_KARNA) {
-        Actor_ShowWeapon(((Actor *)unitValue->actor), 2, 0);
+        Actor_ShowWeapon(unitValue->actor, 2, 0);
     } else if (q_kind == 22) {
-        Actor_ShowWeapon(((Actor *)unitValue->actor), 0, 1);
-        Actor_ShowWeapon((Actor *)unitValueValue->actor, 1, 1);
-        Actor_ShowWeapon((Actor *)unitValueValue->actor, 2, 0);
-    } else if (Chara_GetKind(((Actor *)unitValue->actor)) == 1) {
-        Actor_ShowWeapon((Actor *)unitValueValue->actor, 0, 1);
-        Actor_ShowWeapon((Actor *)unitValueValue->actor, 1, 1);
-        Actor_ShowWeapon((Actor *)unitValueValue->actor, 2, 1);
+        Actor_ShowWeapon(unitValue->actor, 0, 1);
+        Actor_ShowWeapon(unitValueValue->actor, 1, 1);
+        Actor_ShowWeapon(unitValueValue->actor, 2, 0);
+    } else if (Chara_GetKind(unitValue->actor) == 1) {
+        Actor_ShowWeapon(unitValueValue->actor, 0, 1);
+        Actor_ShowWeapon(unitValueValue->actor, 1, 1);
+        Actor_ShowWeapon(unitValueValue->actor, 2, 1);
     }
-    Actor_SetHands((Actor *)unitValueValue->actor, 0, 1, 0);
-    Actor_SetHands((Actor *)unitValueValue->actor, 1, 1, 0);
-    if (Chara_GetKind((Actor *)unitValueValue->actor) != 2) {
+    Actor_SetHands(unitValueValue->actor, 0, 1, 0);
+    Actor_SetHands(unitValueValue->actor, 1, 1, 0);
+    if (Chara_GetKind(unitValueValue->actor) != 2) {
         int enable = 0;
         if (unitValueValue->kind != 22 && unitValueValue->kind != 8)
             enable = 1;
         if ((unsigned char)enable)
-            Actor_SelectFace((Actor *)unitValueValue->actor, 1);
+            Actor_SelectFace(unitValueValue->actor, 1);
     }
 }
 
@@ -2484,7 +2484,7 @@ void BattleUnit_Update(BattleUnit *unit)
         run = 1;
     } else if (unit->held < 0)
         run = 1;
-    if (((Base *)unit->actor) && !run) {
+    if (unit->actor && !run) {
         BattleUnit_UpdateIdleMotion(unit);
         BattleUnit_UpdateTransform(unit);
         ((Base *)unit->actor)->Tick();
@@ -2497,11 +2497,11 @@ void BattleUnit_Update(BattleUnit *unit)
             float t = 1.0f;
             if (unit->fadeFrames == 0) {
                 if (unit->fadeFlags & UNIT_FADES_IN) {
-                    Model *model = (Model *)&((Base *)unit->actor)->model;
+                    Model *model = &unit->actor->model;
                     model->alpha = 0xFF;
                     model->flags |= MODEL_ALPHA_SET;
                 } else if (unit->fadeFlags & UNIT_FADES_OUT) {
-                    Model *model = (Model *)&((Base *)unit->actor)->model;
+                    Model *model = &unit->actor->model;
                     model->alpha = 0;
                     model->flags |= MODEL_ALPHA_SET;
                 }
@@ -2514,7 +2514,7 @@ void BattleUnit_Update(BattleUnit *unit)
                     t = Lerp(1.0f, 0.0f, k);
                 switch (unit->fadeKind) {
                 case 0:
-                    Model *model = (Model *)&((Base *)unit->actor)->model;
+                    Model *model = &unit->actor->model;
                     model->alpha = (int)(t * 255.0f);
                     model->flags |= MODEL_ALPHA_SET;
                     break;
@@ -2526,9 +2526,8 @@ void BattleUnit_Update(BattleUnit *unit)
                     case 0x95:
                     case 0x96:
                     case 0x97:
-                        Model_SetMaterialAlphaByName((Model *)(&((Base *)unit->actor)->model), (int)s_e_shi_M, c);
-                        Model_SetMaterialAlphaByName(
-                            (Model *)(&((Base *)unit->actor)->model), (int)s_e_shi_M_IES_CULL_NONE, c);
+                        Model_SetMaterialAlphaByName(&unit->actor->model, (int)s_e_shi_M, c);
+                        Model_SetMaterialAlphaByName(&unit->actor->model, (int)s_e_shi_M_IES_CULL_NONE, c);
                     }
                     break;
                 }
@@ -2545,14 +2544,14 @@ void BattleUnit_Update(BattleUnit *unit)
             if (Battle_IsSkillClashFor(unit->side, 0) || Battle_IsExtraAttackFor(unit->side))
                 BattleUnit_CreateEffect(unit, 0x1002000, 0x19, -1, 0, 0);
         }
-        if (unit->frame == 0x88 && Battle_IsSkillClashFor(unit->side, (int)((void *)1)))
+        if (unit->frame == 0x88 && Battle_IsSkillClashFor(unit->side, 1))
             BattleUnit_Show(unit, 1, 0, 0);
     }
     if (unit->prop) {
         BattleProp_Update((BattleProp *)unit->prop);
         if (unit->kind == CHARA_KIARA) {
             Mat4A m;
-            Model_GetWorldMatrixById((Model *)(&((Base *)unit->actor)->model), 0x3E7, &m);
+            Model_GetWorldMatrixById(&unit->actor->model, 0x3E7, &m);
             Mat4A o;
             Mat4_Set(&o, m.m[0], m.m[1], m.m[2], m.m[3], m.m[4], m.m[5], m.m[6], m.m[7], m.m[8], m.m[9], m.m[10],
                 m.m[11], m.m[12], m.m[13], m.m[14], m.m[15]);
@@ -2624,7 +2623,7 @@ void BattleUnit_Dtor(BattleUnit *unit, int f)
         DestroyList<List_ClearNoFail_0899FE38>(&unit->patterns);
     DestroyList<List_ClearNoFail_0899EFF8>(&unit->pendingEntries);
     if (f & 1)
-        delete (BattleUnit *)unit;
+        delete unit;
 }
 
 void BattleUnit_Release(BattleUnit *unit)

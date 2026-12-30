@@ -33,40 +33,40 @@ void SgPack_Delete(void)
     if (g_SgPack == 0) {
         return;
     }
-    SgPack_Dtor((void *)g_SgPack, 3);
+    SgPack_Dtor(g_SgPack, 3);
     g_SgPack = 0;
 }
 
 void SgPack_Update(void)
 {
     if (g_SgPack)
-        SgPack_UpdateLoad((SgPack *)g_SgPack);
+        SgPack_UpdateLoad(g_SgPack);
 }
 
 int SgPack_Request(void)
 {
     if (g_SgPack)
-        return SgPack_StartLoad((SgPack *)g_SgPack);
+        return SgPack_StartLoad(g_SgPack);
     return 0;
 }
 
 void SgPack_Release(void)
 {
     if (g_SgPack)
-        SgPack_Free((SgPack *)g_SgPack);
+        SgPack_Free(g_SgPack);
 }
 
 int SgPack_IsLoaded(void)
 {
     if (g_SgPack)
-        return SgPack_IsReady((SgPack *)g_SgPack);
+        return SgPack_IsReady(g_SgPack);
     return 0;
 }
 
 int SgPack_GetImage(void)
 {
     if (g_SgPack)
-        return SgPack_GetImageId((SgPack *)g_SgPack);
+        return SgPack_GetImageId(g_SgPack);
     return -1;
 }
 
@@ -75,7 +75,7 @@ void *SgPack_Ctor(SgPack *pack)
     pack->imageId = -1;
     pack->state = 0;
     memset(pack, 0, 0x80);
-    memset((SgPack *)((char *)&pack->texturePath), 0, 0x80);
+    memset(&pack->texturePath, 0, 0x80);
     return pack;
 }
 

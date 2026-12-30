@@ -66,7 +66,7 @@ inline void operator+=(Vec3WA &a, const Vec3WA &b)
 static inline void GetCollisionCircles(
     Actor *first, Actor *second, Vec3WA &pa, Vec3WA &pb, Mat &mt, float &ra, float &rb)
 {
-    if ((*(int *)&g_GameState.flags) & GAME_DUNGEON) {
+    if ((g_GameState.flags) & GAME_DUNGEON) {
         Model_GetWorldMatrixById(&first->model, Actor_GetCollisionNode(first), &mt);
         pa.x = mt.w.x;
         pa.y = 0.0f;
@@ -89,7 +89,7 @@ FORCE_INLINE void PushActorsApart(
     Actor *first, Actor *second, Vec3WA &pa, Vec3WA &pb, Vec3WA &dir, const float &pen, const bool &done)
 {
     if (second->scriptEntry != -1 && first->kind == ACTOR_KIND_PLAYER) {
-        Script *script = (Script *)Field_GetScript();
+        Script *script = Field_GetScript();
         if (script) {
             Script_PrepareSub(script, second->scriptEntry);
             Script_RunAt(script, script->pc);
@@ -196,9 +196,9 @@ void ActorMgr_CollideActors(void)
                     GetCollisionCircles(first, second, pa, pb, mt, ra, rb);
                     if (!Sphere_GetOverlap((const Vec3Copy *)&pa, (const Vec3Copy *)&pb, ra, rb, &pen))
                         continue;
-                    if (Actor_IsTargetable(first, 0) && Actor_IsTargetable(second, 0) &&
-                        ((*(int *)&g_GameState.flags) & 1) && !((*(int *)&g_GameState.flags) & GAME_BATTLE_PENDING) &&
-                        i == 0 && first->kind == ACTOR_KIND_PLAYER && i != j) {
+                    if (Actor_IsTargetable(first, 0) && Actor_IsTargetable(second, 0) && ((g_GameState.flags) & 1) &&
+                        !((g_GameState.flags) & GAME_BATTLE_PENDING) && i == 0 && first->kind == ACTOR_KIND_PLAYER &&
+                        i != j) {
                         if (Field_HasFlag(FIELD_NO_TOUCH_BATTLES))
                             continue;
                         if (first->blinkTime)

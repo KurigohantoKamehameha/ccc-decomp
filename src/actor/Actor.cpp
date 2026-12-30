@@ -115,7 +115,7 @@ void Actor_SpawnReappearEffect(Actor *actor)
         matrix.m[3][1] -= world.m[3][1];
         matrix.m[3][2] -= world.m[3][2];
         Effect_SetMatrix(effect, &matrix);
-        effect->updateCallback = (void *)FieldEffect_FollowActor;
+        effect->updateCallback = FieldEffect_FollowActor;
         effect->updateArg = actor;
     }
 }
@@ -241,7 +241,7 @@ void Actor_UpdateMovement(Actor *actor)
             }
             if (actor->moveFlags & ACTOR_MOVE_POSITION) {
                 actor->moveFlags &= ~ACTOR_MOVE_POSITION;
-                Actor_SetPosVec(actor, (Vec3W *)&actor->goal);
+                Actor_SetPosVec(actor, &actor->goal);
             }
             actor->moving = 0;
         }
@@ -249,7 +249,7 @@ void Actor_UpdateMovement(Actor *actor)
     float height = 3.0f;
     AreaShape *area = AreaShape_FindByActor(actor);
     if (area && area->shape)
-        height = ((DesignMarker *)area->shape)->height;
+        height = area->shape->height;
     if (((actor->options & 1) && (actor->options & ~1) == 0) || actor->motion.ignoreRange == 1)
         LookAt_Unhold(lookAt);
     else {
@@ -261,7 +261,7 @@ void Actor_UpdateMovement(Actor *actor)
     else
         LookAt_ClearTurning(lookAt);
     Actor_GetHeadPos(actor, &head);
-    LookAt_Update(lookAt, &head, (const Vec3WA *)((Vec3W *)&actor->rot), height);
+    LookAt_Update(lookAt, &head, &actor->rot, height);
     Effect *effect = actor->fx;
     if (effect)
         effect->color.w = actor->model.alpha / 255.0f;
@@ -384,7 +384,7 @@ void Actor_SetRotation(Actor *actor, const AnyVec3 *rotation)
     sceVfpuMatrix4RotY(&matrix, &matrix, actor->rot.y);
     sceVfpuMatrix4RotZ(&matrix, &matrix, actor->rot.z);
     Vfpu_Mat4Translate(&matrix, &matrix, &pos);
-    memcpy((Mat44 *)&actor->right, &matrix, sizeof(matrix));
+    memcpy(&actor->right, &matrix, sizeof(matrix));
     Actor_UpdateWorldMatrix(actor);
 }
 
@@ -458,7 +458,7 @@ void Actor_SetRotY(Actor *actor, float y)
     sceVfpuMatrix4RotY(&matrix, &matrix, actor->rot.y);
     sceVfpuMatrix4RotZ(&matrix, &matrix, actor->rot.z);
     Vfpu_Mat4Translate(&matrix, &matrix, &pos);
-    memcpy((Mat44 *)&actor->right, &matrix, sizeof(matrix));
+    memcpy(&actor->right, &matrix, sizeof(matrix));
     Actor_UpdateWorldMatrix(actor);
 }
 
@@ -466,7 +466,7 @@ AnyVec3 *Actor_GetRotation(Actor *actor)
 {
     if (actor->rot.x == 0.0f && actor->rot.z == 0.0f)
         actor->rot.y = sceVfpuScalarAtan2(actor->forward.x, actor->forward.z);
-    return ((Vec3 *)&actor->rot);
+    return &actor->rot;
 }
 
 int Actor_GetBoneMatrix(Actor *actor, int id, void *dst)
@@ -627,7 +627,7 @@ void Actor_PlayFootstep(Actor *actor, int stepped)
         int sound = 49;
         if (actor->stateFlags & ACTOR_STATE_SECOND_FOOT_RAISED)
             sound = 50;
-        Sound_PlaySeAtPos((int)g_Sound, sound, (Vec3 *)&actor->position, 5.0f, 24.0f, 1.0f, 0.5f);
+        Sound_PlaySeAtPos((int)g_Sound, sound, &actor->position, 5.0f, 24.0f, 1.0f, 0.5f);
     } else {
         if ((g_GameState.flags & GAME_DUNGEON) && Chara_GetKind(actor) == 2)
             return;

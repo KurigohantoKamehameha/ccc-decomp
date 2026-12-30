@@ -414,7 +414,7 @@ void Battle_StartBgm(Battle *battle)
     int track = BattleBgm_Find((int)battle->battleArea, second, first);
     if (battle->savedTrack != track) {
         int pan = 0;
-        Sound_PlayVoice(g_Sound, (int)((char *)track), 0, pan, 0, 0x7F);
+        Sound_PlayVoice(g_Sound, track, 0, pan, 0, 0x7F);
     } else {
         battle->savedTrack = -1;
     }
@@ -553,21 +553,21 @@ void Battle_RunUnitEvents(Battle *battle)
             BattleUnit_RunFaceEvents(saved.unit);
             BattleUnit_RunBlinkEvents(saved.unit);
             BattleUnit_RunDamageNumberEvents(saved.unit);
-            BattleUnit_RunFieldEvents((&saved)->unit);
-            BattleUnit_RunScreenFadeEvents((&saved)->unit);
-            BattleUnit_RunHoldEvents((&saved)->unit);
-            BattleUnit_RunFieldFadeEvents((&saved)->unit);
-            BattleUnit_RunFadeEvents((&saved)->unit);
-            BattleUnit_RunActionVoiceEvents((&saved)->unit);
-            BattleUnit_RunMoveEvents((&saved)->unit);
-            BattleUnit_RunZoomEvents((&saved)->unit);
-            BattleUnit_RunShiftEvents((&saved)->unit);
+            BattleUnit_RunFieldEvents(saved.unit);
+            BattleUnit_RunScreenFadeEvents(saved.unit);
+            BattleUnit_RunHoldEvents(saved.unit);
+            BattleUnit_RunFieldFadeEvents(saved.unit);
+            BattleUnit_RunFadeEvents(saved.unit);
+            BattleUnit_RunActionVoiceEvents(saved.unit);
+            BattleUnit_RunMoveEvents(saved.unit);
+            BattleUnit_RunZoomEvents(saved.unit);
+            BattleUnit_RunShiftEvents(saved.unit);
             BattleUnit_RunBloomEvents(saved.unit);
             UnitStep *savedPtr = &saved;
             BattleUnit_RunTextEvents(savedPtr->unit);
-            BattleUnit_RunPropShowEvents((&saved)->unit);
+            BattleUnit_RunPropShowEvents(saved.unit);
             slots = saved.slots;
-            index = (&saved)->index;
+            index = saved.index;
         }
         index += 1;
         slots += 1;
@@ -584,7 +584,7 @@ void Battle_PlaceUnits(Battle *battle, int mode)
         if (unit) {
             Unit_Position(unit) = positions[i];
             BattleUnit_SetTurnTarget(unit, 1, 1);
-            Actor *actor = (Actor *)unit->actor;
+            Actor *actor = unit->actor;
             if (actor) {
                 LookAt_ClearPendingFlag1(&actor->motion);
                 unit->ready = 1;
@@ -610,7 +610,7 @@ void Battle_Draw(Battle *battle)
         int i = 0;
         for (; i < 4; i++) {
             bool iValue = At(battle->units, i) != 0;
-            if ((iValue) && (!(0x2000 & battle->flags) || i == 0)) {
+            if (iValue && (!(0x2000 & battle->flags) || i == 0)) {
                 bool on = true;
                 int c = BattleEffect_GetFieldSlot();
                 if ((*battle->units) && (*battle->units)->kind == CHARA_ARCHER && c == 1)
@@ -927,7 +927,7 @@ void Battle_PlayTurnVoice(Battle *battle)
             int k = 0;
             if (unit)
                 k = Actor_CompareLevel(unit->actor, l.u[1]->actor);
-            Battle *battle = (Battle *)Battle_Get();
+            Battle *battle = Battle_Get();
             int mode = 0;
             if (battle) {
                 LayoutColor *costumes = (LayoutColor *)&battle->costumes;

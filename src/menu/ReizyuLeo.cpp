@@ -85,7 +85,7 @@ int ReizyuLeo_LoadAssets(int param_1)
 void ReizyuLeo_Dtor(ReizyuLeo *leo, int f)
 {
     if (leo) {
-        leo->vtable = (void *)ReizyuLeo_vtable;
+        leo->vtable = ReizyuLeo_vtable;
         Layout_Release(&leo->layout);
         TexBank_Free(0x146);
         ResTable_Remove(0x446);

@@ -49,7 +49,7 @@ void DeadEnd_Close(void)
     if (g_DeadEnd) {
         g_DeadEnd->done = 1;
         g_DeadEnd = 0;
-        (*(unsigned *)&g_GameState.flags) &= ~GAME_SCREEN_OPEN;
+        (g_GameState.flags) &= ~GAME_SCREEN_OPEN;
     }
 }
 
@@ -66,13 +66,13 @@ void DeadEnd_StartClose(DeadEnd *end)
     struct DeadEndParams t;
     t.busy = 0;
     t.finished.v = end->params.finished;
-    DeadEnd_SetParam(((char *)&end->state), (const DeadEndParams *)&t);
+    DeadEnd_SetParam(&end->state, &t);
 }
 
 void DeadEnd_Update(DeadEnd *end)
 {
     DeadEndParams *params;
-    DeadEnd_CallState(((char *)&end->state), end);
+    DeadEnd_CallState(&end->state, end);
     params = &end->params;
     if (params->finished == 1) {
         DeadEnd_Close();
@@ -116,7 +116,7 @@ void DeadEnd_Dtor(DeadEnd *end, int f)
 {
     if (end) {
         end->vtable = DeadEnd_vtable;
-        DeadEndState_Dtor(((char *)&end->state), 2);
+        DeadEndState_Dtor(&end->state, 2);
         Surface_Dtor(&end->image, 2);
         Task_Dtor((Task *)end, 0);
         if (f & 1)
@@ -151,9 +151,9 @@ void DeadEnd_LoadAssets(DeadEnd *menu)
             reason = 4;
         }
         if (!TexBank_Load((char *)paths[reason], 0x193, 0)) {
-            DeadEnd_SetState((ScreenState *)&menu->state, DeadEnd_Unload_method, 0);
+            DeadEnd_SetState(&menu->state, DeadEnd_Unload_method, 0);
         }
-        DeadEnd_SetPhase((ScreenState *)&menu->state, 1);
+        DeadEnd_SetPhase(&menu->state, 1);
         break;
     }
     case 1: {
@@ -161,12 +161,12 @@ void DeadEnd_LoadAssets(DeadEnd *menu)
         origin.x = 0.0f;
         origin.y = 0.0f;
         (*(Vec2A *)&menu->image.pos) = origin;
-        Surface_SetResource((Surface *)&menu->image, 0x1930000);
+        Surface_SetResource(&menu->image, 0x1930000);
         menu->image.color = 0xFFFFFFFFu;
         menu->image.color &= 0x00FFFFFFu;
         menu->image.enabled = 1;
         menu->image.layer = 1;
-        DeadEnd_SetState((ScreenState *)&menu->state, DeadEnd_UpdateMain_method, 0);
+        DeadEnd_SetState(&menu->state, DeadEnd_UpdateMain_method, 0);
         break;
     }
     }
@@ -188,7 +188,7 @@ void DeadEnd_Finish(DeadEnd *end)
     struct DeadEndParams t;
     t.busy = end->params.busy;
     t.finished.v = true;
-    DeadEnd_SetParam(((char *)&end->state), (const DeadEndParams *)&t);
+    DeadEnd_SetParam(&end->state, &t);
 }
 
 void DeadEnd_UpdateImage(DeadEnd *end)

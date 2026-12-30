@@ -103,7 +103,7 @@ int EnemyId_GetRankForKills(int id, int n)
     EnemyParam p;
     int r = 0;
     int a = 0, b = 0, c = 0, d = 0, e = 0, f = 0, g = 0, h = 0, i = 0;
-    if (CharaId_Kind(id) == 2 && EnemyParam_Copy((EnemyParam *)&p, id, 1)) {
+    if (CharaId_Kind(id) == 2 && EnemyParam_Copy(&p, id, 1)) {
         a = p.killRanks[0];
         b = p.killRanks[1];
         c = p.killRanks[2];

@@ -16,8 +16,8 @@ typedef struct Mob Mob;
 typedef struct ShopParams {
     int selling;
     int menuRow;
-    int f8;
-    int fC;
+    int keepSelected;
+    int equipSlot;
     int scroll;
     int row;
     int quantity;
@@ -26,10 +26,10 @@ typedef struct ShopParams {
     int f24;
     signed char list[48];
     unsigned char f58;
-    unsigned char f59;
-    unsigned char f5A;
-    unsigned char f5B;
-    ByteFlag f5C;
+    unsigned char closing;
+    unsigned char choosingSlot;
+    unsigned char leaving;
+    ByteFlag leavingCategory;
 } ShopParams;
 
 typedef struct Shop {

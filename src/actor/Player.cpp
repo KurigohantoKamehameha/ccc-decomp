@@ -71,7 +71,7 @@ extern "C" void Player_ReleaseModel(void)
             g_SavedPlayerPos = pos;
             g_SavedPlayerYaw = Actor_GetYaw(player);
             Chara_ReleaseResources(player, 1);
-            CharacterData *entry = (CharacterData *)CharaData_Find(id);
+            CharacterData *entry = CharaData_Find(id);
             if (entry) {
                 CharaData_Free(entry);
                 CharaPack_ReleaseByCharaId(id);
@@ -88,7 +88,7 @@ void Player_LoadModel(int model)
         Actor *actor = Chara_LoadModel(0, 0, id, -1, -1, 1, 0, save->servantLevel, 0, model, 1, 0, 0, 0, 0);
         if (actor) {
             Actor *other;
-            Actor_SetPosVec(actor, ((char *)&g_SavedPlayerPos));
+            Actor_SetPosVec(actor, &g_SavedPlayerPos);
             Actor_SetRotY(actor, g_SavedPlayerYaw);
             other = Actor_FindByKind(ACTOR_KIND_SERVANT);
             if (other) {
@@ -103,7 +103,7 @@ void Player_LoadModel(int model)
 
 int Player_UseItem(int category, int index)
 {
-    ItemParam *item = (ItemParam *)Item_Find(category, index);
+    ItemParam *item = Item_Find(category, index);
     if (item) {
         Actor_FindByKind(ACTOR_KIND_PLAYER);
         EmptyAction action;

@@ -25,7 +25,7 @@
 
 void BattleMenu_Dtor(struct BattleHud *screen, unsigned int flags)
 {
-    if (screen != (void *)0x0) {
+    if (screen != 0x0) {
         BattleMenu_Unload(screen);
         __vec_delete(screen->scrollStates, 3, 0x40, ScrollBarState_Dtor, 0, 0);
         ScrollBar_Dtor(&screen->scrollBar, 2);
@@ -59,18 +59,18 @@ void BattleMenu_Unload(BattleHud *hud)
     MenuIndicator_Release(&hud->indicator);
     ScrollBar_Release(&hud->scrollBar);
     BattleHud_SetHelpText(hud, 0, 0);
-    Layout_Release(((Layout *)&(*(Layout *)&hud->helpLayout)));
-    Layout_Release(((Layout *)&(*(Layout *)&hud->l420)));
-    Layout_Release(((Layout *)&(*(Layout *)&hud->cmdLayout)));
-    Layout_Release(((Layout *)&(*(Layout *)&hud->supportLayout)));
+    Layout_Release(&hud->helpLayout);
+    Layout_Release(&hud->l420);
+    Layout_Release(&hud->cmdLayout);
+    Layout_Release(&hud->supportLayout);
     for (i = 0; i < 2; i++) {
-        Layout_Release((Layout *)(&((Layout *)hud->damageLayouts)[i]));
-        Layout_Release((Layout *)(&((Layout *)hud->recoveryLayouts)[i]));
+        Layout_Release(&hud->damageLayouts[i]);
+        Layout_Release(&hud->recoveryLayouts[i]);
     }
-    Layout_Release(((Layout *)&(*(Layout *)&hud->resultLayout)));
-    Layout_Release(((Layout *)&(*(Layout *)&hud->evenLayout)));
-    Layout_Release(((Layout *)&(*(Layout *)&hud->turnLimitLayout)));
-    Layout_Release(((Layout *)&(*(Layout *)&hud->l3C0)));
+    Layout_Release(&hud->resultLayout);
+    Layout_Release(&hud->evenLayout);
+    Layout_Release(&hud->turnLimitLayout);
+    Layout_Release(&hud->l3C0);
     FileBuf_Release((FileBuffer *)hud->text);
     battle = Battle_Get();
     if (battle && battle->turnLimit > 0)

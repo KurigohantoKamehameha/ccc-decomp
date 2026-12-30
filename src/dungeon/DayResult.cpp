@@ -41,12 +41,12 @@ struct C : Task {
 
 void DayResult_Unload(void)
 {
-    if (((C *)g_DayResult)) {
+    if (g_DayResult) {
         SgPack_Release();
         LayoutRes_Unload(0x36);
         TexBank_Free(0x11B);
         ResTable_Remove(0x17);
-        Mob_Delete((Mob *)((C *)g_DayResult)->mob);
+        Mob_Delete(g_DayResult->mob);
         delete ((C *)g_DayResult);
         g_DayResult = 0;
     }
@@ -92,7 +92,7 @@ DayResult *DayResult_Ctor(DayResult *result)
 void DayResult_Dtor(DayResult *dayResult, int f)
 {
     if (dayResult) {
-        dayResult->vtable = (void *)DayResult_vtable;
+        dayResult->vtable = DayResult_vtable;
         FileBuf_Release((FileBuffer *)((char *)dayResult + 0xB8));
         FileBuf_Dtor((int)((char *)dayResult + 0xB8), 2);
         Surface_Dtor((Surface *)((char *)dayResult + 0x50), 2);
@@ -240,14 +240,14 @@ typedef struct O {
 
 void DayResult_DrawTextAtPart(DayResult *dayResult, void *oArg, int x, int y, const char *name, int s, int c)
 {
-    void *u = (void *)dayResult;
+    void *u = dayResult;
     O *o = (O *)oArg;
     int i = Mob_FindPart((Script *)o->mdl, name);
     MobPart *it;
     Vec4 p;
     if (i == -1)
         return;
-    it = &((MobPart *)o->mdl->parts)[i];
+    it = &(o->mdl->parts)[i];
     p.x = it->baseX + x + 8.0f;
     p.y = it->baseY + y - 2.0f;
     Number_Draw(&p, s, 1, 1,
@@ -260,10 +260,10 @@ unsigned int DayResult_GetCharaFaces(DayResult *dayResult, unsigned int *param_2
     int new_var;
     Day_GetRound();
     new_var = 0;
-    if (param_2 != (unsigned int *)0x0) {
+    if (param_2 != 0x0) {
         *param_2 = 0xffffffff;
     }
-    if (param_3 != (unsigned int *)0x0) {
+    if (param_3 != 0x0) {
         *param_3 = 0xffffffff;
     }
     return new_var;
@@ -289,14 +289,14 @@ void DayResult_SetCharaFaces(DayResult *dayResult)
 
 inline void Set(DayResult *dayResult, const char *n, int v)
 {
-    Layout_SetMobPartImage((Layout *)(&dayResult->mob), LayoutMob_FindPart((dayResult->mob), n), v);
+    Layout_SetMobPartImage((Layout *)(&dayResult->mob), LayoutMob_FindPart(dayResult->mob, n), v);
 }
 
 static inline void CreateResultMob(DayResult *dayResult)
 {
     int i, p;
     FileBuf_Load((FileRef *)&dayResult->file, (int)"interface/dayresult/d_result.bin");
-    dayResult->mob = (Mob *)((void *)(Mob_CreateOrFail(1, LayoutRes_Get(0x36, 1), -1, 0, 0)));
+    dayResult->mob = ((Mob_CreateOrFail(1, LayoutRes_Get(0x36, 1), -1, 0, 0)));
     ((Mob *)(dayResult->mob)->packs)->flags = 0x17;
     Task_AddChild(g_RootTask, (Task *)dayResult);
     Task_SetPriority((Task *)dayResult, 7);
@@ -500,10 +500,10 @@ void DayResult_Update(DayResult *dayResult)
         DayResult_UpdateClose(dayResult);
         break;
     }
-    Mob_Update((dayResult->mob));
+    Mob_Update(dayResult->mob);
     Mob_UpdateParts((MobLayout *)(dayResult->mob->layout), 0, 0, 0);
     for (int i = 0; i < 2; i++) {
-        int p = Mob_FindPart((Script *)(MobLayout *)(dayResult->mob->layout), g_DayResultCompleteParts[i]);
+        int p = Mob_FindPart(dayResult->mob->layout, g_DayResultCompleteParts[i]);
         if (p != -1) {
             LayoutColor c;
             c = Mob_GetPartColor(dayResult->mob->layout, p);
@@ -521,7 +521,7 @@ void DayResult_Update(DayResult *dayResult)
     }
     {
         int col = DayResult_GetStatColor(dayResult, 0x34);
-        int p = Mob_FindPart((Script *)(MobLayout *)(dayResult->mob->layout), "day_percent_00");
+        int p = Mob_FindPart(dayResult->mob->layout, "day_percent_00");
         if (p != -1) {
             LayoutColor c;
             c = Mob_GetPartColor(dayResult->mob->layout, p);
@@ -533,7 +533,7 @@ void DayResult_Update(DayResult *dayResult)
     }
     {
         int col = DayResult_GetStatColor(dayResult, 0x35);
-        int p = Mob_FindPart((Script *)(MobLayout *)(dayResult->mob->layout), "day_percent_01");
+        int p = Mob_FindPart(dayResult->mob->layout, "day_percent_01");
         if (p != -1) {
             LayoutColor c;
             c = Mob_GetPartColor(dayResult->mob->layout, p);
@@ -545,7 +545,7 @@ void DayResult_Update(DayResult *dayResult)
     }
     {
         int col = DayResult_GetStatColor(dayResult, 0x32);
-        int p = Mob_FindPart((Script *)(MobLayout *)(dayResult->mob->layout), "day_percent_02");
+        int p = Mob_FindPart(dayResult->mob->layout, "day_percent_02");
         if (p != -1) {
             LayoutColor c;
             c = Mob_GetPartColor(dayResult->mob->layout, p);
@@ -557,7 +557,7 @@ void DayResult_Update(DayResult *dayResult)
     }
     {
         int col = DayResult_GetStatColor(dayResult, 0x33);
-        int p = Mob_FindPart((Script *)(MobLayout *)(dayResult->mob->layout), "day_percent_03");
+        int p = Mob_FindPart(dayResult->mob->layout, "day_percent_03");
         if (p != -1) {
             LayoutColor c;
             c = Mob_GetPartColor(dayResult->mob->layout, p);
@@ -568,7 +568,7 @@ void DayResult_Update(DayResult *dayResult)
         }
     }
     if (DayResult_GetCharaFaces(dayResult, 0, 0)) {
-        int p = Mob_FindPart((Script *)(MobLayout *)(dayResult->mob->layout), (*(const char **)g_DayResultFaceParts));
+        int p = Mob_FindPart(dayResult->mob->layout, (*g_DayResultFaceParts));
         if (p != -1) {
             LayoutColor c;
             c = Mob_GetPartColor(dayResult->mob->layout, p);

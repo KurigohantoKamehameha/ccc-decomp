@@ -11,7 +11,7 @@ extern "C" {
 
 int MasterParam_Copy(MasterParam *param, int index)
 {
-    memcpy(param, (const void *)(g_MasterParamTbl + index * 0x12), 0x12);
+    memcpy(param, (g_MasterParamTbl + index * 0x12), 0x12);
     param->maxMp = param->mp = param->baseMp;
     return 1;
 }

@@ -360,8 +360,7 @@ void BattleHud_DrawSkillRow(int iconX, int iconY, int nameX, int nameY, int cost
     int icon = Skill_GetIcon(skill);
     int offset = row * 21;
     BattleHud_DrawSprite(iconX, iconY + offset, 1.0f, 1.0f, 0.0f, iconColor, 0, 0, icon, 0, 15, 1, 1);
-    Text_Draw(nameX, nameY + offset + 8, 1.0f, 1.0f, 15, 15, (const char *)ChaData_Text0(skill), 16, color, 0, 0x200000,
-        0, 15, 0, 0);
+    Text_Draw(nameX, nameY + offset + 8, 1.0f, 1.0f, 15, 15, ChaData_Text0(skill), 16, color, 0, 0x200000, 0, 15, 0, 0);
     int cost = Skill_GetMpCost(skill, actor, 0);
     BattleHud_DrawFourDigits(cost, costX, costY + offset, color, 15);
     if (selected) {
@@ -731,7 +730,7 @@ inline bool IsZero(int v)
 int BattleHud_UpdateResultEnd(BattleHud *hud)
 {
     if (hud->resultState == 4) {
-        Pad *pad = (&g_Pad);
+        Pad *pad = &g_Pad;
         if (IsZero(pad->btn[PAD_CIRCLE].pressed) || IsZero(pad->btn[PAD_CROSS].pressed)) {
             int on = 1;
             Sound_PlaySeIndex(g_Sound, 4, on, 0, 0x7F, 0x40);
@@ -1688,13 +1687,13 @@ bool BattleHud_LoadVs(BattleHud *hud)
     BattleUnit *u3 = At(battle->units, 3);
     int a = -1, as = -1;
 
-    if (u3 && (u3->actor)) {
+    if (u3 && u3->actor) {
         a = u3->actor->id;
         as = u3->actor->charaId;
     }
     BattleUnit *u1 = At(battle->units, 1);
     int c = -1, cs = -1;
-    if (u1 && (u1->actor)) {
+    if (u1 && u1->actor) {
         c = u1->actor->id;
         cs = u1->actor->charaId;
     }
@@ -1900,7 +1899,7 @@ void BattleHud_DrawLog(BattleHud *hud)
             c.a = alpha;
             sc.x = k;
             sc.y = k;
-            Layout_SetPartScale(&hud->cmdLayout, p, (const Vec2A *)&sc);
+            Layout_SetPartScale(&hud->cmdLayout, p, &sc);
             Layout_SetPartColor(&hud->cmdLayout, p, c);
             Layout_SetPart(&hud->cmdLayout, p, tex);
         } else
@@ -2221,7 +2220,7 @@ LayoutColor BattleHud_GetCmdColor(BattleHud *hud, int index, int alpha)
 int BattleHud_DrawSprite(float x, float y, float sx, float sy, float angle, unsigned color, int a, int b, int id,
     int layer, int priority, unsigned char right, unsigned char down)
 {
-    TexRef *sprite = (TexRef *)TexBank_GetImage(id);
+    TexRef *sprite = TexBank_GetImage(id);
     if (!sprite)
         return 0;
     int dx, dy;
@@ -2401,7 +2400,7 @@ void BattleHud_FillRect(
         quad[2].y = y + height;
         quad[3].x = x + width;
         quad[3].y = y + height;
-        Gfx_DrawPoly((TexColorVertex *)quad, 0.0f, 0.0f, mode, 0, texture, 0, priority);
+        Gfx_DrawPoly(quad, 0.0f, 0.0f, mode, 0, texture, 0, priority);
     } else if (texture == 0x10003) {
         float step = 17.066668f;
         for (int i = 0; i < 15; i++) {
@@ -2423,7 +2422,7 @@ void BattleHud_FillRect(
             quad[2].v = 128.0f;
             quad[3].u = quad[2].u + step;
             quad[3].v = 128.0f;
-            Gfx_DrawPoly((TexColorVertex *)quad, 0.0f, 0.0f, mode, 0, texture, 0, priority);
+            Gfx_DrawPoly(quad, 0.0f, 0.0f, mode, 0, texture, 0, priority);
         }
     }
 }
@@ -2520,7 +2519,7 @@ void BattleHud_DrawHelp(void)
         int stage = BattleHud_GetHelpKind();
         if (stage == 0 || stage == 6)
             c.a = 255;
-        Digits_Split5(*(HelpNumber *)&g_BattleHelpValue, d);
+        Digits_Split5(g_BattleHelpValue, d);
         for (int i = 0; 5 > i; i++) {
             if (i == 0) {
                 if (d[i] <= 0)
@@ -2567,7 +2566,7 @@ void BattleHud_DrawHelp(void)
             hud->msg.frame++;
         break;
     case 2:
-        HudHelp_Clear((HudHelp *)&hud->msg);
+        HudHelp_Clear(&hud->msg);
         Layout_SetFlags(l480, g_LayoutHidden);
         break;
     }
@@ -2631,7 +2630,7 @@ FORCE_INLINE void LoadLayoutsAndTextures(BattleHud *hud)
     Layout_ShowPartNamed(&hud->helpLayout, s_chain_enm, false);
     Layout_ShowPartNamed(&hud->helpLayout, s_chain_no_enm, false);
     for (int xi = 0; xi < 2; xi++) {
-        Surface *surface = (Surface *)&hud->damageSurfaces[xi];
+        Surface *surface = &hud->damageSurfaces[xi];
         surface->priority = 7;
         surface->enabled = 1;
         Surface_SetResource(surface, 0x1F40096);
@@ -3677,7 +3676,7 @@ static inline void DrawParamPage(BattleHud *hud)
         {
             Battle *battle = Battle_Get();
             if (battle)
-                st.b = Chara_GetMaxMp(At((BattleUnit *)battle->units, 2)->actor);
+                st.b = Chara_GetMaxMp(At(battle->units, 2)->actor);
         }
         BattleHud_DrawResultRow(hud, (int *)&st, 0);
         st.a = hud->prevMaxHp;
@@ -3685,7 +3684,7 @@ static inline void DrawParamPage(BattleHud *hud)
         {
             Battle *battle = Battle_Get();
             if (battle)
-                st.b = Chara_GetMaxHp(At((BattleUnit *)battle->units, 0)->actor);
+                st.b = Chara_GetMaxHp(At(battle->units, 0)->actor);
         }
         BattleHud_DrawResultRow(hud, (int *)&st, 1);
         st.a = hud->prevMaxMp;
@@ -3693,7 +3692,7 @@ static inline void DrawParamPage(BattleHud *hud)
         {
             Battle *battle = Battle_Get();
             if (battle)
-                st.b = Chara_GetMaxMp(At((BattleUnit *)battle->units, 0)->actor);
+                st.b = Chara_GetMaxMp(At(battle->units, 0)->actor);
         }
         BattleHud_DrawResultRow(hud, (int *)&st, 2);
         st.a = hud->oldParamPoints;
@@ -3708,7 +3707,7 @@ FORCE_INLINE void DrawRewards(BattleHud *hud, Pos3 &p, Layout *layout, LayoutCol
     if (hud->dropCategory != -1 && hud->dropItem != -1) {
         char buf[0x100];
         int tex;
-        ItemParam *it = (ItemParam *)Item_Find(hud->dropCategory, hud->dropItem);
+        ItemParam *it = Item_Find(hud->dropCategory, hud->dropItem);
         if (it) {
             tex = 0x1340006;
             sprintf(buf, s_fmt_s_2, it->name);
@@ -3786,7 +3785,7 @@ void BattleHud_DrawResult(BattleHud *hud)
     Layout_ReadPartPos3(layout, g_ResultParts[4], (Vec4 *)&p);
     LayoutColor c = Layout_GetPartColor(layout, g_ResultParts[4]);
     char name[0x100];
-    sprintf(name, s_fmt_s_s_2, g_Save.familyName, ((char *)&g_Save.givenName));
+    sprintf(name, s_fmt_s_s_2, g_Save.familyName, &g_Save.givenName);
     Text_Draw(p.x - 8.0f, p.y, 1.0f, 1.0f, 15, 15, name, 0, (c.a << 24) | 0xFFFFFF, 0, 0x200000, 0, 13, 0, 0);
     int r = CharaAssets_GetPlayerImage();
     if (r != -1) {

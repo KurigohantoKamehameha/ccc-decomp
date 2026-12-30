@@ -38,11 +38,11 @@ extern "C" void DungeonHud_DrawSgIcons(DungeonHud *dungeonHud)
     AssetSelection s;
     s = SgList_GetCurrent();
     if (!s.unlocked) {
-        SgEntry_Dtor((AssetSelection *)&s, 2);
+        SgEntry_Dtor(&s, 2);
         return;
     }
     if (s.cleared) {
-        SgEntry_Dtor((AssetSelection *)&s, 2);
+        SgEntry_Dtor(&s, 2);
         return;
     }
     int n = s.level;
@@ -60,5 +60,5 @@ extern "C" void DungeonHud_DrawSgIcons(DungeonHud *dungeonHud)
         dungeonHud->items[i].v1();
         p.x += 13.0f;
     }
-    SgEntry_Dtor((AssetSelection *)&s, 2);
+    SgEntry_Dtor(&s, 2);
 }

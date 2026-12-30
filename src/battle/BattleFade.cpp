@@ -11,7 +11,7 @@ void *BattleFade_Ctor(BattleFade *fade)
     fade->from = 0;
     fade->to = 0;
     fade->color = 0;
-    g_BattleFadeEffect = (BattleFade *)fade;
+    g_BattleFadeEffect = fade;
     return fade;
 }
 

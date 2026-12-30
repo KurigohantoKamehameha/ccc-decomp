@@ -234,7 +234,7 @@ void Battle_ResetCmds(Battle *battle)
         BattleUnit *unit = l.At(i);
         if (unit) {
             unit->AddTurnDamage();
-            memset((&unit->hasTickResult), 0, 0x10);
+            memset(&unit->hasTickResult, 0, 0x10);
             if (i < 2 && unit->HasAilment(8)) {
                 int p = unit->ailmentValue;
                 Rng g;
@@ -383,7 +383,7 @@ inline int Low(int v)
 int Battle_UpdateCmdSelect(Battle *battle)
 {
     int res = 0;
-    if (!(battle->hud))
+    if (!battle->hud)
         return res;
     if (BattleHud_IsCmdPanelDone(battle->hud))
         return 1;
@@ -395,7 +395,7 @@ int Battle_UpdateCmdSelect(Battle *battle)
             if (battle->actionIdx >= 6)
                 Se(7);
             else if (Battle_IsFoeFlagged() == 1 && !On(battle->hud)) {
-                BattleHud_OpenDialog((BattleHud *)battle->hud);
+                BattleHud_OpenDialog(battle->hud);
                 battle->cmdSelectStep++;
                 return res;
             } else if (!Battle_IsFoeFlagged() && !On(battle->hud))
@@ -419,7 +419,7 @@ int Battle_UpdateCmdSelect(Battle *battle)
     int v = 0;
     if (*c >= 6) {
         if (P54((*(Pd *)&g_Pad)) && !On(battle->hud)) {
-            BattleHud_OpenCmdPanel((battle->hud), 3, 1, 0, 1);
+            BattleHud_OpenCmdPanel(battle->hud, 3, 1, 0, 1);
             for (int i = 0; i < 6; i++)
                 Battle_ResolveFoeCmd(battle, ((int *)&battle->side), (BattleCmds *)&battle->side[1].cmd[0], i);
             Se(4);
@@ -435,7 +435,7 @@ int Battle_UpdateCmdSelect(Battle *battle)
             ok = 1;
         if (*c >= 6) {
             top = 1;
-            BattleHud_OpenCmdPanel((battle->hud), 2, 1, 0, 1);
+            BattleHud_OpenCmdPanel(battle->hud, 2, 1, 0, 1);
         }
     }
     if (ok && Pad_IsFastRepeat((PadRepeat *)((Pd *)&g_Pad), 0xA) && !On(battle->hud)) {
@@ -461,7 +461,7 @@ int Battle_UpdateCmdSelect(Battle *battle)
         *c = *c - 1;
         *c = Low(*c);
         if (*c == 5) {
-            BattleHud_OpenCmdPanel((battle->hud), 2, 1, 1, 1);
+            BattleHud_OpenCmdPanel(battle->hud, 2, 1, 1, 1);
             Se(5);
         }
     }
@@ -750,7 +750,7 @@ void Battle_JudgeNextCmds(Battle *battle)
     int i = 0;
     int *cmds = battle->actions;
     for (; i < 2; i += 1) {
-        if (Battle_IsThirdInChain((Battle *)battle, i))
+        if (Battle_IsThirdInChain(battle, i))
             return;
         if (At2(cmds, battle->actionIdx) == 7)
             return;

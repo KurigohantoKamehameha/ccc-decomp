@@ -71,7 +71,7 @@ int NameEntry_Open(void)
         NameEntry *entry = 0;
         NameEntry *memory = (NameEntry *)Mem_New(sizeof(NameEntry));
         if (memory) {
-            NameEntry_Init((NameEntry *)memory);
+            NameEntry_Init(memory);
             entry = memory;
         }
         g_NameEntry = entry;
@@ -101,8 +101,8 @@ extern const ScreenStateFunc NameEntry_UpdateNick_method;
 
 void NameEntry_Update(NameEntry *entry)
 {
-    NameEntry_CallState(((char *)&entry->state), entry);
-    NameEntry_UpdateListScroll((NameEntry *)entry);
+    NameEntry_CallState(&entry->state, entry);
+    NameEntry_UpdateListScroll(entry);
     NameEntry_UpdateTextColors(entry);
     bool show = 0;
     if (NameEntry_IsState(&entry->state, NameEntry_UpdateName_method) ||
@@ -111,10 +111,10 @@ void NameEntry_Update(NameEntry *entry)
         if (entry->layout.motion != 14)
             show = 1;
     }
-    Layout_ShowPartNamed((Layout *)((char *)&entry->layout), s_select_base_add, show);
-    Layout_Update((Layout *)((char *)&entry->layout));
+    Layout_ShowPartNamed(&entry->layout, s_select_base_add, show);
+    Layout_Update(&entry->layout);
     PopupDialog_Update((SvtSelect *)&entry->dialog);
-    ScrollBar_Update((ScrollBar *)&entry->scrollBar);
+    ScrollBar_Update(&entry->scrollBar);
     NameEntryParams *params = &entry->params;
     if (params->finished)
         NameEntry_Close();
@@ -139,7 +139,7 @@ void NameEntry_Draw(NameEntry *entry)
     if (NameEntry_IsState(&entry->state, NameEntry_UpdateName_method) ||
         NameEntry_IsState(&entry->state, NameEntry_UpdateNick_method) ||
         NameEntry_IsState(&entry->state, NameEntry_UpdateMessage_method))
-        NameEntry_DrawTable(entry, entry->tableOpen, (&entry->cursorOffset));
+        NameEntry_DrawTable(entry, entry->tableOpen, &entry->cursorOffset);
     LayoutColor un;
     un.word = 0;
     LayoutColor base = Layout_GetPartColorNamed(&entry->layout, s_tab_add);
@@ -230,7 +230,7 @@ void NameEntry_Dtor(char *self, int flags)
         H h(q, g);
         q = NameEntry_vtable;
         ((Scr *)v)->vtable = q;
-        char *a = (char *)v + 0x1F0;
+        char *a = v + 0x1F0;
         ScrollBar_Release((ScrollBar *)a);
         q = h.self;
         char *c = q + 0x28C;
@@ -331,7 +331,7 @@ int NameEntry_UpdateButtons(NameEntry *entry, int locked, int se)
         } else
             return -1;
     }
-    if (Off((Pad *)&g_Pad) == 1) {
+    if (Off(&g_Pad) == 1) {
         entry->column = 0;
         entry->tab = 4;
         Se_Play(se);
@@ -404,7 +404,7 @@ bool NameEntry_HasNick(NameEntry *entry)
 
 void NameEntry_DrawName(NameEntry *menu)
 {
-    NameEntryParams *label = (&menu->params);
+    NameEntryParams *label = &menu->params;
     LayoutColor color = Layout_GetPartColorNamed(&menu->layout, g_NameEntryFont02Part);
     const char *name = label->familyName;
     if (name) {
@@ -428,7 +428,7 @@ void NameEntry_DrawName(NameEntry *menu)
 void NameEntry_DrawNick(NameEntry *menu)
 {
     LayoutColor color = Layout_GetPartColorNamed(&menu->layout, g_NameEntryFont03Part);
-    NameEntryParams *label = (&menu->params);
+    NameEntryParams *label = &menu->params;
     const char *text = label->nickName;
     if (text) {
         Pos2W pos(0.0f, 0.0f);
@@ -1014,10 +1014,10 @@ NameEntry *NameEntry_Init(NameEntry *nameEntry)
     Task_Ctor((Task *)nameEntry, 0);
     nameEntry->vtable = NameEntry_vtable;
     NameEntryRes_Ctor(&nameEntry->files);
-    Layout_Init((Layout *)&nameEntry->layout);
-    PopupDialog_Ctor((PopupDialog *)&nameEntry->dialog);
-    ScrollBar_Ctor((ScrollBar *)&nameEntry->scrollBar);
-    FileBuf_Ctor((FileRef *)&nameEntry->text);
+    Layout_Init(&nameEntry->layout);
+    PopupDialog_Ctor(&nameEntry->dialog);
+    ScrollBar_Ctor(&nameEntry->scrollBar);
+    FileBuf_Ctor(&nameEntry->text);
     CharTable_Ctor(nameEntry->kanjiTable);
     nameEntry->kanjiRow = -1;
     nameEntry->kanjiScroll = 0;
@@ -1055,12 +1055,12 @@ NameEntry *NameEntry_Init(NameEntry *nameEntry)
     nameEntry->edited = 0;
     nameEntry->tableOpen = 0;
     nameEntry->scrollLocked = 0;
-    NameEntry_LoadAssets((NameEntry *)nameEntry);
+    NameEntry_LoadAssets(nameEntry);
     Task_AddChild(g_RootTask, (Task *)nameEntry);
     Task_SetPriority((Task *)nameEntry, 7);
-    Layout_Setup((Layout *)&nameEntry->layout, 0x401, 0x401, 0x12D, 1, 1);
-    Layout_SetPartFlagsNamed((Layout *)&nameEntry->layout, s_select_base_add, g_PartPulse);
-    Layout_SetPartPulseStepNamed((Layout *)&nameEntry->layout, s_select_base_add, 0x20);
+    Layout_Setup(&nameEntry->layout, 0x401, 0x401, 0x12D, 1, 1);
+    Layout_SetPartFlagsNamed(&nameEntry->layout, s_select_base_add, g_PartPulse);
+    Layout_SetPartPulseStepNamed(&nameEntry->layout, s_select_base_add, 0x20);
     nameEntry->strings = (void *)nameEntry->files;
     FileRef_Set((PopupDialog *)&nameEntry->text, (int)nameEntry->kanji.data, nameEntry->kanji.size);
     CharTable_Init((CharTable *)nameEntry->kanjiTable, 70);
@@ -1081,11 +1081,11 @@ NameEntry *NameEntry_Init(NameEntry *nameEntry)
         memcpy(&r.last[i * 2], g_NameEntryBlankChar, 2);
         memcpy(&r.nick[i * 2], g_NameEntryBlankChar, 2);
     }
-    NameEntry_SetParam((ScreenState *)&nameEntry->state, &r);
-    ScrollBar_SetupEx((ScrollBar *)&nameEntry->scrollBar, 101.0f, 0.0f, 0xFFB2E463, 0.0f, 0xFF323800, 0, 8);
-    ScrollBar_SetPos((ScrollBar *)&nameEntry->scrollBar, g_NameEntryScrollBarPos);
-    ScrollBar_SetAdditive((ScrollBar *)&nameEntry->scrollBar);
-    NameEntry_SetState((ScreenState *)&nameEntry->state, NameEntry_UpdateOpen_method, 0);
+    NameEntry_SetParam(&nameEntry->state, &r);
+    ScrollBar_SetupEx(&nameEntry->scrollBar, 101.0f, 0.0f, 0xFFB2E463, 0.0f, 0xFF323800, 0, 8);
+    ScrollBar_SetPos(&nameEntry->scrollBar, g_NameEntryScrollBarPos);
+    ScrollBar_SetAdditive(&nameEntry->scrollBar);
+    NameEntry_SetState(&nameEntry->state, NameEntry_UpdateOpen_method, 0);
     return nameEntry;
 }
 
@@ -1178,29 +1178,29 @@ inline void Edit(NameEntry *menu, bool &first)
 {
     if (Hit(11) == 1) {
         if (first)
-            NameEntry_DeleteFamilyNameChar((NameEntry *)menu);
+            NameEntry_DeleteFamilyNameChar(menu);
         else
             NameEntry_DeleteGivenNameChar((NameScreen *)menu);
     } else if (Hit(6) == 1) {
         if (first)
-            NameEntry_MoveFamilyNameCursorLeft((NameEntry *)menu);
+            NameEntry_MoveFamilyNameCursorLeft(menu);
         else
-            NameEntry_MoveGivenNameCursorLeft((NameEntry *)menu);
+            NameEntry_MoveGivenNameCursorLeft(menu);
     } else if (Hit(7) == 1) {
         if (first)
-            NameEntry_MoveFamilyNameCursorRight((NameEntry *)menu);
+            NameEntry_MoveFamilyNameCursorRight(menu);
         else
-            NameEntry_MoveGivenNameCursorRight((NameEntry *)menu);
+            NameEntry_MoveGivenNameCursorRight(menu);
     } else {
-        int r = NameEntry_UpdateButtons((NameEntry *)menu, 0, 3);
+        int r = NameEntry_UpdateButtons(menu, 0, 3);
         if (r) {
             if (r > 0) {
                 if (menu->error < 0)
-                    NameEntry_SetPhase((ScreenState *)&menu->state, 3);
+                    NameEntry_SetPhase(&menu->state, 3);
                 else
-                    NameEntry_SetPhase((ScreenState *)&menu->state, 4);
+                    NameEntry_SetPhase(&menu->state, 4);
             } else {
-                NameEntry_SetPhase((ScreenState *)&menu->state, 5);
+                NameEntry_SetPhase(&menu->state, 5);
             }
         }
     }
@@ -1388,7 +1388,7 @@ void NameEntry_UpdateNick(NameEntry *menu)
 
 void NameEntry_UpdateConfirm(NameEntry *nameEntry)
 {
-    switch ((*(unsigned int *)&nameEntry->state.phase)) {
+    switch (nameEntry->state.phase) {
     case 0:
         Layout *layout = &nameEntry->layout;
         Layout_ShowPartNamed(layout, s_select_base_add, 0);
@@ -1473,7 +1473,7 @@ void NameEntry_UpdateFinish(void *sArg)
     switch (entry->state.phase) {
     case 0:
         Layout_PlayMotion(&entry->layout, 6, 0, 0);
-        NameEntry_SetPhase((ScreenState *)&entry->state, 1);
+        NameEntry_SetPhase(&entry->state, 1);
         break;
     case 1:
         UpdateFinishH l;
@@ -1482,7 +1482,7 @@ void NameEntry_UpdateFinish(void *sArg)
         Layout *layout = (Layout *)l.p;
         if (e == 1) {
             Layout_SetFlags(layout, g_LayoutHidden);
-            NameEntry_SetPhase((ScreenState *)&entry->state, 2);
+            NameEntry_SetPhase(&entry->state, 2);
         }
         break;
     case 2:
@@ -1531,12 +1531,12 @@ extern Vec2 g_NameEntryCursorStep;
 
 inline void SetupBar(NameEntry *entry, float x, float y, float z)
 {
-    ScrollBar_Setup((ScrollBar *)((char *)&entry->scrollBar), x, y, z, 0xFFB2E463, 0xFF323800);
+    ScrollBar_Setup(&entry->scrollBar, x, y, z, 0xFFB2E463, 0xFF323800);
 }
 
 bool NameEntry_UpdateCursor(NameEntry *entry)
 {
-    if (!NameEntry_IsState((ScreenState *)((char *)&entry->state), NameEntry_UpdateMessage_method)) {
+    if (!NameEntry_IsState(&entry->state, NameEntry_UpdateMessage_method)) {
         if (MenuInput_IsCirclePressed(-1)) {
             if (entry->column == 0) {
                 int y = entry->tab;
@@ -1646,7 +1646,7 @@ static inline void InitTablePositions()
 
 void NameEntry_DrawTable(NameEntry *entry, bool a, void *b)
 {
-    LayoutColor c = Layout_GetPartColor(&entry->layout, Layout_FindPart((Layout *)(&entry->layout), s_tab_font00));
+    LayoutColor c = Layout_GetPartColor(&entry->layout, Layout_FindPart(&entry->layout, s_tab_font00));
     unsigned char alpha = c.rgba[3];
     if (!entry->strings)
         return;

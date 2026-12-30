@@ -200,7 +200,7 @@ Title *Title_Ctor(Title *state)
 {
     Task_Ctor((Task *)state, 0);
     state->vtable = Title_vtable;
-    void *buffer = (char *)&state->text;
+    void *buffer = &state->text;
     FileBuf_Ctor((FileRef *)buffer);
     state->mob = 0;
     state->menuMob = 0;
@@ -232,7 +232,7 @@ Title *Title_Ctor(Title *state)
 void Title_Dtor(Title *title, int f)
 {
     if (title) {
-        title->vtable = (void *)Title_vtable;
+        title->vtable = Title_vtable;
         Title_DeleteEffects(title);
         FileBuf_Dtor((int)((char *)&title->text), 2);
         Task_Dtor((Task *)title, 0);
@@ -342,7 +342,7 @@ void Title_PlayCursorMotion(Title *title, int a, int b)
     else if (a == 1 && b == 0)
         c = 4;
     if (c >= 0)
-        Mob_Play((Mob *)(*(int *)&title->mob), -1, c, 0);
+        Mob_Play(title->mob, -1, c, 0);
 }
 
 typedef struct DrawPressStartMob DrawPressStartMob;
@@ -358,19 +358,19 @@ void Title_DrawPressStart(Title *title)
         alpha = 0.4f * (frame - 20) / 20.0f + 0.6f;
     }
     {
-        int part = Mob_FindPart((title->mob->layout), s_list_add);
+        int part = Mob_FindPart(title->mob->layout, s_list_add);
         if (part) {
-            color = Mob_GetPartColor((title->mob->layout), part);
+            color = Mob_GetPartColor(title->mob->layout, part);
             color.rgba[3] = (unsigned char)(int)(color.rgba[3] * alpha);
-            Mob_SetPartColor((title->mob->layout), part, color);
+            Mob_SetPartColor(title->mob->layout, part, color);
         }
     }
     {
-        int part = Mob_FindPart((title->mob->layout), s_press);
+        int part = Mob_FindPart(title->mob->layout, s_press);
         if (part) {
-            color = Mob_GetPartColor((title->mob->layout), part);
+            color = Mob_GetPartColor(title->mob->layout, part);
             color.rgba[3] = (unsigned char)(int)(color.rgba[3] * alpha);
-            Mob_SetPartColor((title->mob->layout), part, color);
+            Mob_SetPartColor(title->mob->layout, part, color);
         }
     }
 }
@@ -710,7 +710,7 @@ void *TitleState_New(void)
 
 void Title_RequestPack(void)
 {
-    Pak_Request((char *)(("pack/title")), 0, -1, 0, 0);
+    Pak_Request("pack/title", 0, -1, 0, 0);
     g_GameState.flags = 0;
     Flag_Set(0x1B, 0);
 }

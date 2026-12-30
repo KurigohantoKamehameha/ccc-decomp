@@ -101,7 +101,7 @@ void Chara_LoadModelFiles(CharacterData *model, int flags, int unused, int motio
                     model->texBank = Mem_New(0x10);
                 TexPack_Load(path, (ActorTextures *)model->texBank, async);
             }
-            if (((*(int *)&g_GameState.flags) & GAME_DUNGEON) && (model->flags & CHARA_DATA_EFFECT_PACK)) {
+            if (((g_GameState.flags) & GAME_DUNGEON) && (model->flags & CHARA_DATA_EFFECT_PACK)) {
                 if (model->flags & CHARA_DATA_EX_VERSION)
                     sprintf(path, s_effect_field_ef_s_ex_efp, base);
                 else

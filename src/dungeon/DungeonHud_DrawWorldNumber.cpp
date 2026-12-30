@@ -31,7 +31,7 @@ void DungeonHud_DrawWorldNumber(int a, Vec3WA *pos, int c, int d, int e, int f, 
     back[0] = 0xFF2D00E9;
     back[1] = 0xFF00E1E9;
     back[2] = 0xFFE9A000;
-    Camera *cam = ((Camera *)&g_Camera->camera);
+    Camera *cam = &g_Camera->camera;
     fore[0] = 0xFF3E008B;
     fore[1] = 0xFF004659;
     fore[2] = 0xFF3E008B;

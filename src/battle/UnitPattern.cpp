@@ -71,9 +71,9 @@ unsigned int UnitPattern_CheckConds(BattleUnit *unit, unsigned int cond1, int pa
     int iVar3;
     unsigned int uVar4;
 
-    iVar1 = BattleUnit_CheckPatternCond((BattleUnit *)((unsigned int *)unit), cond1, value1);
-    iVar2 = BattleUnit_CheckPatternCond((BattleUnit *)((unsigned int *)unit), cond2, value2);
-    iVar3 = BattleUnit_CheckPatternCond((BattleUnit *)((unsigned int *)unit), type, uStackX_0);
+    iVar1 = BattleUnit_CheckPatternCond(unit, cond1, value1);
+    iVar2 = BattleUnit_CheckPatternCond(unit, cond2, value2);
+    iVar3 = BattleUnit_CheckPatternCond(unit, type, uStackX_0);
     uVar4 = 0;
     if (param_3 == 0) {
         if (iVar1 != 0 || iVar2 != 0) {

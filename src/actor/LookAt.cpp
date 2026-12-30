@@ -1077,7 +1077,7 @@ void LookAt_Update(ActorMotion *motion, const Vec3WA *pos, const Vec3WA *rot, fl
         } else {
             Model_GetWorldMatrixById(motion->model, LOOK_AT_BONE_BODY, &matrix);
         }
-        angles.x = Mat4_GetPitch((const Mat4 *)&matrix);
+        angles.x = Mat4_GetPitch(&matrix);
         angles.y = Mat4_GetYaw(&matrix);
     }
     LookAt_UpdateTarget(motion, (const Pos3W *)pos, (const Pos3W *)&angles);

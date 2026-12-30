@@ -81,7 +81,7 @@ void LayoutRes_FreeSlot(int i)
     struct LayoutResEntry *entry = &g_LayoutRes[i];
     if (entry->scripts) {
         if (entry->partNames) {
-            Mem_FreeHeap3((void *)entry->partNames);
+            Mem_FreeHeap3(entry->partNames);
             entry->partNames = 0;
         }
         if (entry->vars) {
@@ -181,14 +181,14 @@ typedef struct E {
 int LayoutRes_CreateVars(LayoutRes *res)
 {
     int i;
-    if (((LayoutResEntry *)res)->vars)
+    if (res->vars)
         return 1;
     ((LayoutResEntry *)res)->vars = (int)Mem_NewArray(((E *)((LayoutResEntry *)res)->scripts)->taskCount * 4);
     if (((LayoutResEntry *)res)->vars == 0)
         return 0;
-    memset((void *)((LayoutResEntry *)res)->vars, 0, ((E *)((LayoutResEntry *)res)->scripts)->taskCount * 4);
+    memset((void *)((LayoutResEntry *)res)->vars, 0, res->scripts->taskCount * 4);
     ((E *)((LayoutResEntry *)res)->scripts)->varBase = (void *)((LayoutResEntry *)res)->vars;
-    for (i = 1; i < ((LayoutResEntry *)res)->count; i++) {
+    for (i = 1; i < res->count; i++) {
         ((E *)((LayoutResEntry *)res)->scripts)[i].varBase = ((E *)((LayoutResEntry *)res)->scripts)[0].varBase;
     }
     return 1;

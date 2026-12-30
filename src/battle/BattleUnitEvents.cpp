@@ -118,7 +118,7 @@ int BattleUnit_RunShotEvents(BattleUnit *unit)
 
 inline void Set(GameCamera *self, int id, bool a, const Vec3W &pos, float ang)
 {
-    GameCamera_SetMode((GameCamera *)self, 12, 0);
+    GameCamera_SetMode(self, 12, 0);
     self->camAnim = id;
     self->camAnimTime = 0.0f;
     self->camAnimPaused = false;
@@ -137,15 +137,15 @@ int BattleUnit_StartShot(BattleUnit *unit, int id, int pri, int c, int d)
         if ((k == 0xB || k == 0xC) && ((k == 0xB && unit->side == 0) || (k == 0xC && unit->side == 1)))
             return 0;
     }
-    int cur = ((GameCamera *)g_Camera)->shotPriority;
+    int cur = g_Camera->shotPriority;
     int r = BattleUnit_CheckCond(unit, c);
     if (cur == -1 || cur >= pri) {
         if (r) {
-            ((GameCamera *)g_Camera)->shotPriority = pri;
+            g_Camera->shotPriority = pri;
             if (d) {
                 Pos3 dir;
                 Pos3 v(0.0f, 0.0f, 1.0f);
-                GameCamera *cam = ((GameCamera *)g_Camera);
+                GameCamera *cam = g_Camera;
                 int n = (int)CamBank_Find((CamBank *)unit->camBank, id);
                 BattleUnit_GetForward(unit, (Vec3 *)&dir);
                 Set(cam, n, false, *(Vec3W *)&unit->position, Vec3_YawDiff(&v, &dir));
@@ -167,18 +167,18 @@ int BattleUnit_StartShot(BattleUnit *unit, int id, int pri, int c, int d)
                         } else {
                             battle->shotUnit = unit;
                             if (id >= 0) {
-                                GameCamera_SetMode(((GameCamera *)g_Camera), 7, 0);
-                                GameCamera_StartShot(((GameCamera *)g_Camera), id);
+                                GameCamera_SetMode(g_Camera, 7, 0);
+                                GameCamera_StartShot(g_Camera, id);
                             } else {
-                                GameCamera_SetMode(((GameCamera *)g_Camera), 2, 0);
-                                GameCamera_SetViewMode(((GameCamera *)g_Camera), 1, 1);
-                                GameCamera_SetBattleMode(((GameCamera *)g_Camera), 3);
+                                GameCamera_SetMode(g_Camera, 2, 0);
+                                GameCamera_SetViewMode(g_Camera, 1, 1);
+                                GameCamera_SetBattleMode(g_Camera, 3);
                             }
                         }
                     } else {
-                        GameCamera_SetMode(((GameCamera *)g_Camera), 2, 0);
-                        GameCamera_SetViewMode(((GameCamera *)g_Camera), 1, 1);
-                        GameCamera_SetBattleMode(((GameCamera *)g_Camera), 3);
+                        GameCamera_SetMode(g_Camera, 2, 0);
+                        GameCamera_SetViewMode(g_Camera, 1, 1);
+                        GameCamera_SetBattleMode(g_Camera, 3);
                     }
                 }
             }
@@ -227,7 +227,7 @@ int BattleUnit_StartShake(BattleUnit *unit, int mode, int duration, float c, flo
     int r;
     if (!Battle_Get())
         return 0;
-    r = BattleUnit_CheckCond((BattleUnit *)((O *)unit), cond);
+    r = BattleUnit_CheckCond(unit, cond);
     if (r)
         GameCamera_StartShake(g_Camera, mode, duration, c, d);
     return r;
@@ -936,8 +936,8 @@ int BattleUnit_ChangeField(BattleUnit *unit, int a, int b)
                                     battle->timeFlags |= BATTLE_FOE_CHARGE_BROKEN;
                             }
                         }
-                        if ((unit->foe)->HasEffect(0, 0x1B))
-                            (unit->foe)->ClearEffect(0, 0x1B);
+                        if (unit->foe->HasEffect(0, 0x1B))
+                            unit->foe->ClearEffect(0, 0x1B);
                     }
                 }
                 void *p = (void *)BattleEffect_GetField(kk);
@@ -1248,7 +1248,7 @@ int BattleUnit_RunMoveEvents(BattleUnit *unit)
         while (it != unit->moveEvents.end()) {
             if ((*it).frame == unit->frame) {
                 UnitMoveEvent e = *it;
-                BattleUnit_MoveTo((BattleUnit *)unit, e.a, e.b, e.cond, e.x, e.y, e.z);
+                BattleUnit_MoveTo(unit, e.a, e.b, e.cond, e.x, e.y, e.z);
                 it = unit->moveEvents.erase(it);
             } else
                 ++it;
@@ -1325,7 +1325,7 @@ int BattleUnit_MoveTo(BattleUnit *unit, int mode, int kind, int id, float x, flo
         if ((k == 0xB || k == 0xC) && ((k == 0xB && unit->side == 0) || (k == 0xC && unit->side == 1)))
             return 0;
     }
-    if (!BattleUnit_CheckCond((BattleUnit *)unit, id))
+    if (!BattleUnit_CheckCond(unit, id))
         return 0;
     if (!battle)
         return 0;
@@ -1333,7 +1333,7 @@ int BattleUnit_MoveTo(BattleUnit *unit, int mode, int kind, int id, float x, flo
         if (kind == 0) {
             Pos3 p(x, y, z);
             (*(Pos3 *)&unit->position) = p;
-            BattleUnit_Update((BattleUnit *)unit);
+            BattleUnit_Update(unit);
         } else if (kind == 2) {
             Pos3 dir, off, side, n, fwd, pos;
             BattleUnit_GetForward((BattleUnit *)unit, (Vec3 *)&dir);
@@ -1355,13 +1355,13 @@ int BattleUnit_MoveTo(BattleUnit *unit, int mode, int kind, int id, float x, flo
                 BattleUnit *master = unit->master;
                 if (master) {
                     (*(Pos3 *)&master->position) = pos;
-                    BattleUnit_Update((BattleUnit *)master);
+                    BattleUnit_Update(master);
                 }
             } else if (kk == 2) {
                 BattleUnit *servant = unit->servant;
                 if (servant) {
                     (*(Pos3 *)&servant->position) = pos;
-                    BattleUnit_Update((BattleUnit *)servant);
+                    BattleUnit_Update(servant);
                 }
             }
         } else if (kind == 1) {
@@ -1381,7 +1381,7 @@ int BattleUnit_MoveTo(BattleUnit *unit, int mode, int kind, int id, float x, flo
             Add(pos, *pp, n);
             pos.y += y;
             (*(Pos3 *)&F4(unit)->position) = pos;
-            BattleUnit_Update((BattleUnit *)unit->foe);
+            BattleUnit_Update(unit->foe);
         }
     } else if (mode == 1 || mode == 2) {
         Pos3 p0, p1;
@@ -1390,8 +1390,8 @@ int BattleUnit_MoveTo(BattleUnit *unit, int mode, int kind, int id, float x, flo
         BattleUnit **sd = battle->side;
         (*(Pos3 *)&sd[0]->position) = *q0;
         (*(Pos3 *)&sd[1]->position) = *q1;
-        BattleUnit_Update((BattleUnit *)sd[0]);
-        BattleUnit_Update((BattleUnit *)sd[1]);
+        BattleUnit_Update(sd[0]);
+        BattleUnit_Update(sd[1]);
     }
     return 0;
 }
@@ -1533,7 +1533,7 @@ void BattleUnit_QueueText(BattleUnit *owner, int index, const char *text, int va
 
     UnitTextEvent item;
     item.frame = index;
-    strcpy((char *)item.text, text);
+    strcpy(item.text, text);
     item.value = value;
     item.cond = extra;
     owner->textEvents.push_back(item);
@@ -1559,7 +1559,7 @@ int BattleUnit_RunTextEvents(BattleUnit *owner)
 int BattleUnit_ShowText(BattleUnit *unit, int text, int frames, int cond)
 {
     if (BattleUnit_CheckCond(unit, cond)) {
-        BattleHud *hud = (BattleHud *)Battle_GetHud();
+        BattleHud *hud = Battle_GetHud();
         if (hud)
             BattleHud_ShowText(hud, text, frames);
         return 1;

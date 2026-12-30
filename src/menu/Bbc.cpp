@@ -50,7 +50,7 @@ void Bbc_LoadAssets(Advice *menu)
 
 void Bbc_Unload(Advice *advice)
 {
-    Layout_Release((Layout *)(void *)(((char *)&advice->layout)));
+    Layout_Release(&advice->layout);
     TexBank_Free(0x194);
     ResTable_Remove(0x444);
     LayoutRes_Unload(0x444);

@@ -32,7 +32,7 @@ int Tutorial_IsOpen(void)
 int Tutorial_IsLoaded(void)
 {
     if (g_Tutorial != 0) {
-        int result = Tutorial_IsReady((Tutorial *)g_Tutorial);
+        int result = Tutorial_IsReady(g_Tutorial);
         return (result & 0xFF);
     }
     return 1;
@@ -160,7 +160,7 @@ inline bool Hit(int i)
 
 inline void Play(int id, bool ch)
 {
-    Sound_PlaySeIndex((Sound *)g_Sound, id, ch, 0, 0x7F, 0x40);
+    Sound_PlaySeIndex(g_Sound, id, ch, 0, 0x7F, 0x40);
 }
 
 inline int Clamp(const int &v, const int &lo, const int &hi)

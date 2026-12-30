@@ -170,7 +170,7 @@ void TriggerGet_Update(TriggerGet *triggerGet)
     case 10:
         switch (triggerGet->step) {
         case 10:
-            Mob_Play((triggerGet->mob), -1, 0, 0);
+            Mob_Play(triggerGet->mob, -1, 0, 0);
             triggerGet->step = 11;
             break;
         case 11:
@@ -179,7 +179,7 @@ void TriggerGet_Update(TriggerGet *triggerGet)
             break;
         case 12:
             if (Idle()) {
-                Mob_Play((triggerGet->mob), -1, 1, 0);
+                Mob_Play(triggerGet->mob, -1, 1, 0);
                 triggerGet->step = 13;
             }
             break;
@@ -191,7 +191,7 @@ void TriggerGet_Update(TriggerGet *triggerGet)
             }
             break;
         }
-        Mob_Update((triggerGet->mob));
+        Mob_Update(triggerGet->mob);
         Mob_UpdateParts((MobLayout *)(triggerGet->mob->layout), 0, 0, 0);
         if (triggerGet->step == 11)
             TriggerGet_PlaySe(triggerGet);

@@ -248,12 +248,12 @@ void Backlog_Update(Backlog *backlog)
     case 10:
         Frame_SetEffectsBeforeUi(1);
         backlog->step = 11;
-        Mob_Play(((Mob *)backlog->mob), -1, 2, 0);
+        Mob_Play(backlog->mob, -1, 2, 0);
         break;
     case 11:
-        if (((Mob *)backlog->mob)->flags & MOB_ENDED) {
-            ((Mob *)backlog->mob)->flags |= MOB_LOOPS;
-            Mob_Play(((Mob *)backlog->mob), -1, 0, 0);
+        if (backlog->mob->flags & MOB_ENDED) {
+            backlog->mob->flags |= MOB_LOOPS;
+            Mob_Play(backlog->mob, -1, 0, 0);
             backlog->step = 20;
         }
         break;
@@ -263,8 +263,8 @@ void Backlog_Update(Backlog *backlog)
         Pad *pad = &g_Pad;
         if (Released(pad, 11) || Released(pad, 10)) {
             backlog->step = 30;
-            ((Mob *)backlog->mob)->flags &= ~MOB_LOOPS;
-            Mob_Play(((Mob *)backlog->mob), -1, 1, 0);
+            backlog->mob->flags &= ~MOB_LOOPS;
+            Mob_Play(backlog->mob, -1, 1, 0);
             PlaySe(5, 0, 0, 0x7F, 0x40);
         } else if (Pad_IsFastRepeat((PadRepeat *)pad, 2)) {
             dir = -1;
@@ -301,7 +301,7 @@ void Backlog_Update(Backlog *backlog)
         break;
     }
     case 30:
-        if (((Mob *)backlog->mob)->flags & MOB_ENDED)
+        if (backlog->mob->flags & MOB_ENDED)
             backlog->step = 31;
         break;
     case 31:
@@ -311,7 +311,7 @@ void Backlog_Update(Backlog *backlog)
         Frame_SetEffectsBeforeUi(0);
         return;
     }
-    Mob_Update((Mob *)backlog->mob);
+    Mob_Update(backlog->mob);
     Mob_UpdateParts(((MobLayout *)((Mob *)backlog->mob)->layout), 0, 0, 0);
     ScrollBar_Update((ScrollBar *)backlog->bar);
     MobPart *it = &((MobPart *)((MobLayout *)((Mob *)backlog->mob)->layout)->parts)[3];
@@ -331,7 +331,7 @@ void Backlog_Draw(Backlog *backlog)
     if (Field_HasFlag(FIELD_BACKLOG_OPEN)) {
         int layer = 4;
         int pri = 1;
-        if (((BacklogBuffer *)backlog->log)) {
+        if (backlog->log) {
             Rect rect;
             MobPart *item;
             const char **text;
@@ -436,12 +436,12 @@ struct Lo {
 
 static inline void PlaySe(int id, bool ch)
 {
-    Sound_PlaySeIndex((Sound *)g_Sound, id, ch, 0, 0x7F, 0x40);
+    Sound_PlaySeIndex(g_Sound, id, ch, 0, 0x7F, 0x40);
 }
 
 void Backlog_Open(Backlog *backlog)
 {
-    if (!((BacklogBuffer *)backlog->log))
+    if (!backlog->log)
         return;
     int n = ((BacklogBuffer *)backlog->log)->count;
     switch (backlog->state) {

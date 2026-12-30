@@ -13,7 +13,7 @@ struct S1 {
 
 int PropTable_Get(int p0)
 {
-    if (((S1 *)g_PropModels) == 0) {
+    if ((g_PropModels) == 0) {
         return 0;
     }
     return ((S1 *)g_PropModels)->props[p0];
@@ -36,7 +36,7 @@ void PropTable_Destroy(void)
 {
     int iVar1;
     int iVar2;
-    if (g_PropModels != ((void *)0x0)) {
+    if (g_PropModels != (0x0)) {
         iVar2 = 0;
         if (!g_PropCount) {
         }

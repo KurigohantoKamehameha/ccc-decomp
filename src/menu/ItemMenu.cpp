@@ -112,7 +112,7 @@ void ItemMenu_Start(void)
         p.f10 = itemMenu->params.f10;
         p.f14 = itemMenu->params.f14;
         p.started.v = 1;
-        ItemMenu_SetParam(((char *)&itemMenu->state), (const ItemMenuParams *)&p);
+        ItemMenu_SetParam(&itemMenu->state, &p);
     }
 }
 
@@ -139,30 +139,30 @@ void ItemMenu_Draw(ItemMenu *itemMenu)
     {
         int j;
         for (j = 0; j < 6; j++) {
-            Surface_Draw((&itemMenu->rows[j].icon));
-            Surface_Draw((&itemMenu->rows[j].surfaceF0));
-            Surface_Draw((&itemMenu->rows[j].icon2));
-            Surface_Draw((&itemMenu->rows[j].equippedMark));
+            Surface_Draw(&itemMenu->rows[j].icon);
+            Surface_Draw(&itemMenu->rows[j].surfaceF0);
+            Surface_Draw(&itemMenu->rows[j].icon2);
+            Surface_Draw(&itemMenu->rows[j].equippedMark);
         }
     }
     for (i = 0; i < 2; i++) {
-        Surface_Draw((&itemMenu->icons[i].surface0));
-        Surface_Draw((&itemMenu->icons[i].surface50));
+        Surface_Draw(&itemMenu->icons[i].surface0);
+        Surface_Draw(&itemMenu->icons[i].surface50);
     }
 }
 
 void ItemMenu_Dtor(ItemMenu *menu, int f)
 {
     if (menu) {
-        menu->vtable = (void *)ItemMenu_vtable;
-        ItemMenuState_Dtor(((char *)&menu->state), 2);
+        menu->vtable = ItemMenu_vtable;
+        ItemMenuState_Dtor(&menu->state, 2);
         FileBuf_Dtor((int)((char *)&menu->text), 2);
         ScrollBar_Dtor(&menu->scrollBar, 2);
-        ListCursor_Dtor(((char *)&menu->equipCursor), 2);
-        ListCursor_Dtor(((char *)&menu->itemCursor), 2);
+        ListCursor_Dtor(&menu->equipCursor, 2);
+        ListCursor_Dtor(&menu->itemCursor, 2);
         Layout_Dtor(&menu->indicator, 2);
-        __vec_delete(((char *)&menu->icons), 2, 0xA0, ItemMenuIcon_Dtor, 0, 0);
-        __vec_delete(((char *)&menu->rows), 6, 0x140, ItemMenuRow_Dtor, 0, 0);
+        __vec_delete(&menu->icons, 2, 0xA0, ItemMenuIcon_Dtor, 0, 0);
+        __vec_delete(&menu->rows, 6, 0x140, ItemMenuRow_Dtor, 0, 0);
         Layout_Delete(&menu->layout, 2);
         Task_Dtor((Task *)menu, 0);
         if (f & 1)
@@ -228,7 +228,7 @@ void ItemMenu_Unload(ItemMenu *menu)
 {
     ScrollBar_Release(&menu->scrollBar);
     MenuIndicator_Release(&menu->indicator);
-    Layout_Release((Layout *)(void *)(((char *)&menu->layout)));
+    Layout_Release(&menu->layout);
     FileRef_Free((FileRef *)(&g_ItemMenuText));
     TexBank_Free(0x135);
     ResTable_Remove(0x406);
@@ -238,7 +238,7 @@ void ItemMenu_Unload(ItemMenu *menu)
 
 void ItemMenu_ReleasePack(ItemMenu *menu)
 {
-    Pak_Release((int)((&s_pack_itemmenu_pak)));
+    Pak_Release((int)(&s_pack_itemmenu_pak));
     ItemMenu_SetState(&menu->state, ItemMenu_Finish_method, 0);
 }
 
@@ -325,7 +325,7 @@ inline void Fl(Surface *surface, int k)
 
 inline int Count(ItemMenu *menu)
 {
-    return menu->tab == 0 ? ItemMenu_CountItems((ItemMenu *)menu) : ItemMenu_CountEquips((ItemMenu *)menu);
+    return menu->tab == 0 ? ItemMenu_CountItems(menu) : ItemMenu_CountEquips(menu);
 }
 
 void ItemMenu_UpdateOpen(void *sArg)
@@ -335,16 +335,16 @@ void ItemMenu_UpdateOpen(void *sArg)
     case 0: {
         ItemMenuParams *data = &menu->params;
         if (data->started == 1)
-            ItemMenu_SetPhase((ScreenState *)&menu->state, 1);
+            ItemMenu_SetPhase(&menu->state, 1);
         break;
     }
     case 1: {
-        Layout_Setup((Layout *)&menu->layout, 0x406, 0x406, 0x135, true, true);
+        Layout_Setup(&menu->layout, 0x406, 0x406, 0x135, true, true);
         for (unsigned int i = 0; i < 7; i++)
-            Layout_SetPartNamed((Layout *)&menu->layout, g_ItemMenuParts[i].name, g_ItemMenuParts[i].id);
+            Layout_SetPartNamed(&menu->layout, g_ItemMenuParts[i].name, g_ItemMenuParts[i].id);
         for (unsigned int i = 0; i < 4; i++)
-            Layout_ShowPartNamed((Layout *)&menu->layout, g_ItemMenuOpenParts[i], false);
-        Layout_PlayMotion((Layout *)&menu->layout, 0, 0, 0);
+            Layout_ShowPartNamed(&menu->layout, g_ItemMenuOpenParts[i], false);
+        Layout_PlayMotion(&menu->layout, 0, 0, 0);
         for (int i = 0; i < 6; i++) {
             K2(&menu->rows[i].icon, 0x1350015, 13);
             Fl(&menu->rows[i].icon, g_SurfaceAdditive);
@@ -356,18 +356,18 @@ void ItemMenu_UpdateOpen(void *sArg)
             I14(&menu->icons[i].surface0, 0x1340000);
             I14(&menu->icons[i].surface50, 0x134000E);
         }
-        MenuIndicator_Init((Layout *)&menu->indicator);
-        Layout_SetPriority((Layout *)&menu->indicator, 14);
+        MenuIndicator_Init(&menu->indicator);
+        Layout_SetPriority(&menu->indicator, 14);
         int n = Count(menu);
         float h = (float)n;
-        ScrollBar_SetupEx((ScrollBar *)&menu->scrollBar, 126.0f, h * 21.0f, 0xFFBA8914, h, 0xFF293E00, 1, 14);
-        ScrollBar_SetAdditive((ScrollBar *)&menu->scrollBar);
-        ItemMenu_SetPhase((ScreenState *)&menu->state, 2);
+        ScrollBar_SetupEx(&menu->scrollBar, 126.0f, h * 21.0f, 0xFFBA8914, h, 0xFF293E00, 1, 14);
+        ScrollBar_SetAdditive(&menu->scrollBar);
+        ItemMenu_SetPhase(&menu->state, 2);
         break;
     }
     case 2:
-        if (Layout_IsMotionStop((Layout *)&menu->layout) == 1)
-            ItemMenu_SetState((ScreenState *)&menu->state, ItemMenu_UpdateMain_method, false);
+        if (Layout_IsMotionStop(&menu->layout) == 1)
+            ItemMenu_SetState(&menu->state, ItemMenu_UpdateMain_method, false);
         break;
     }
 }
@@ -389,11 +389,11 @@ void ItemMenu_UpdateMain(ItemMenu *menu)
         Layout_SetPartNamed(&menu->layout, g_ItemMenuItemTab00Part, menu->tab == 0 ? 0x1350008 : 0x1350009);
         Layout_SetPartNamed(&menu->layout, g_ItemMenuItemTtl02Part, menu->tab == 0 ? 0x135000C : 0x135000D);
         if (!menu->scrollBar.hasSaved) {
-            ScrollBar_SaveState((&menu->scrollBar));
+            ScrollBar_SaveState(&menu->scrollBar);
             int c = Count(menu);
-            ScrollBar_SetupEx((&menu->scrollBar), 126.0f, (float)c * 21.0f, 0xFFBA8914, (float)c, 0xFF211803, 1, 14);
+            ScrollBar_SetupEx(&menu->scrollBar, 126.0f, (float)c * 21.0f, 0xFFBA8914, (float)c, 0xFF211803, 1, 14);
         } else
-            ScrollBar_SwapState((&menu->scrollBar));
+            ScrollBar_SwapState(&menu->scrollBar);
     } else if (MenuInput_IsSquarePressed(0)) {
         menu->helpTab = menu->helpTab == 0;
         Se_Play(0x1F);
@@ -418,14 +418,14 @@ void ItemMenu_UpdateMain(ItemMenu *menu)
                 t.itemRow = menu->itemCursor.row;
                 if (r == 2) {
                     if (dir)
-                        ScrollBar_ToTop((&menu->scrollBar));
+                        ScrollBar_ToTop(&menu->scrollBar);
                     else
-                        ScrollBar_ScrollDown((&menu->scrollBar), true);
+                        ScrollBar_ScrollDown(&menu->scrollBar, true);
                 } else if (r == 1) {
                     if (dir)
-                        ScrollBar_ToEnd((&menu->scrollBar));
+                        ScrollBar_ToEnd(&menu->scrollBar);
                     else
-                        ScrollBar_ScrollUp((&menu->scrollBar), true);
+                        ScrollBar_ScrollUp(&menu->scrollBar, true);
                 }
             }
         } else {
@@ -436,14 +436,14 @@ void ItemMenu_UpdateMain(ItemMenu *menu)
                 t.equipRow = menu->equipCursor.row;
                 if (r == 2) {
                     if (dir)
-                        ScrollBar_ToTop((&menu->scrollBar));
+                        ScrollBar_ToTop(&menu->scrollBar);
                     else
-                        ScrollBar_ScrollDown((&menu->scrollBar), true);
+                        ScrollBar_ScrollDown(&menu->scrollBar, true);
                 } else if (r == 1) {
                     if (dir)
-                        ScrollBar_ToEnd((&menu->scrollBar));
+                        ScrollBar_ToEnd(&menu->scrollBar);
                     else
-                        ScrollBar_ScrollUp((&menu->scrollBar), true);
+                        ScrollBar_ScrollUp(&menu->scrollBar, true);
                 }
             }
         }
@@ -451,7 +451,7 @@ void ItemMenu_UpdateMain(ItemMenu *menu)
     int row = menu->tab == 0 ? t.itemRow : t.equipRow;
     Pos2 pos(0.0f, (float)row * 21.0f);
     Layout_SetPartOffsetNamed(&menu->layout, g_ItemMenuShar32x32CsrPart, (const Vec2 *)&pos);
-    ItemMenu_SetParam(((char *)&menu->state), &t);
+    ItemMenu_SetParam(&menu->state, &t);
 }
 
 void ItemMenu_StaticInit(void)
@@ -546,12 +546,12 @@ int ItemMenu_Ctor(ItemMenu *menu)
 {
     Task_Ctor((Task *)menu, 0);
     menu->vtable = &ItemMenu_vtable;
-    Layout_Init((Layout *)((char *)&menu->layout));
-    __vec_new((char *)menu->rows, 6, 0x140, ItemMenuRow_Ctor);
-    __vec_new((char *)menu->icons, 2, 0xa0, ItemMenuIcon_Ctor);
-    Layout_Ctor((Layout *)((char *)&menu->indicator));
-    ListCursor_Ctor((char *)&menu->itemCursor);
-    ListCursor_Ctor((char *)&menu->equipCursor);
+    Layout_Init(&menu->layout);
+    __vec_new(menu->rows, 6, 0x140, ItemMenuRow_Ctor);
+    __vec_new(menu->icons, 2, 0xa0, ItemMenuIcon_Ctor);
+    Layout_Ctor(&menu->indicator);
+    ListCursor_Ctor(&menu->itemCursor);
+    ListCursor_Ctor(&menu->equipCursor);
     ScrollBar_Ctor(&menu->scrollBar);
     FileBuf_Ctor(&menu->text);
     ItemMenuState_Ctor((StateOf<ItemMenuParams> *)&menu->state);
@@ -593,7 +593,7 @@ inline void Hide(Surface *surface)
 
 inline int DrawListCount(ItemMenu *itemMenu)
 {
-    return itemMenu->tab == 0 ? ItemMenu_CountItems((ItemMenu *)itemMenu) : ItemMenu_CountEquips((ItemMenu *)itemMenu);
+    return itemMenu->tab == 0 ? ItemMenu_CountItems(itemMenu) : ItemMenu_CountEquips(itemMenu);
 }
 
 inline Pos2 Scale()
@@ -604,52 +604,46 @@ inline Pos2 Scale()
 
 void ItemMenu_DrawList(ItemMenu *itemMenu)
 {
-    ItemMenuParams *data = &(*(ItemMenuParams *)&((ItemMenu *)itemMenu)->params);
-    int n = DrawListCount((ItemMenu *)itemMenu);
+    ItemMenuParams *data = &(itemMenu->params);
+    int n = DrawListCount(itemMenu);
     if (n > 6)
         n = 6;
     for (int i = 0; i < 6; i++)
-        Hide(&((ItemMenu *)itemMenu)->rows[i].equippedMark);
+        Hide(&itemMenu->rows[i].equippedMark);
     Pos2 p0(0.0f, 0.0f);
-    Layout_GetPartPos((Layout *)((char *)&((ItemMenu *)itemMenu)->layout),
+    Layout_GetPartPos(&itemMenu->layout,
         Layout_FindPart((Layout *)(((char *)&((ItemMenu *)itemMenu)->layout)), g_ItemMenuFont00Part), (Vec2 *)&p0);
     p0.x -= 8.0f;
-    LayoutColor c0 =
-        Layout_GetPartColorNamed((Layout *)((char *)&((ItemMenu *)itemMenu)->layout), g_ItemMenuFont00Part);
+    LayoutColor c0 = Layout_GetPartColorNamed(&itemMenu->layout, g_ItemMenuFont00Part);
     Pos2 p1(0.0f, 0.0f);
-    Layout_GetPartPos((Layout *)((char *)&((ItemMenu *)itemMenu)->layout),
-        Layout_FindPart((Layout *)(((char *)&((ItemMenu *)itemMenu)->layout)), g_ItemMenuListSharCsr00Part),
-        (Vec2 *)&p1);
-    LayoutColor c1 =
-        Layout_GetPartColorNamed((Layout *)((char *)&((ItemMenu *)itemMenu)->layout), g_ItemMenuListSharCsr00Part);
+    Layout_GetPartPos(
+        (&itemMenu->layout), Layout_FindPart(&itemMenu->layout, g_ItemMenuListSharCsr00Part), (Vec2 *)&p1);
+    LayoutColor c1 = Layout_GetPartColorNamed(&itemMenu->layout, g_ItemMenuListSharCsr00Part);
     Pos2 p2(0.0f, 0.0f);
-    Layout_GetPartPos((Layout *)((char *)&((ItemMenu *)itemMenu)->layout),
+    Layout_GetPartPos(&itemMenu->layout,
         Layout_FindPart((Layout *)(((char *)&((ItemMenu *)itemMenu)->layout)), g_ItemMenuSharX00Part), (Vec2 *)&p2);
-    LayoutColor c2 =
-        Layout_GetPartColorNamed((Layout *)((char *)&((ItemMenu *)itemMenu)->layout), g_ItemMenuSharX00Part);
+    LayoutColor c2 = Layout_GetPartColorNamed(&itemMenu->layout, g_ItemMenuSharX00Part);
     Pos2 p3(0.0f, 0.0f);
-    Layout_GetPartPos((Layout *)((char *)&((ItemMenu *)itemMenu)->layout),
+    Layout_GetPartPos(&itemMenu->layout,
         Layout_FindPart((Layout *)(((char *)&((ItemMenu *)itemMenu)->layout)), g_ItemMenuSharNo01Part), (Vec2 *)&p3);
     p3.x += g_SmallDigitWidth;
     p3.y -= 2.0f;
-    LayoutColor c3 =
-        Layout_GetPartColorNamed((Layout *)((char *)&((ItemMenu *)itemMenu)->layout), g_ItemMenuSharNo01Part);
+    LayoutColor c3 = Layout_GetPartColorNamed(&itemMenu->layout, g_ItemMenuSharNo01Part);
     Pos2 p4(0.0f, 0.0f);
-    Layout_GetPartPos((Layout *)((char *)&((ItemMenu *)itemMenu)->layout),
+    Layout_GetPartPos(&itemMenu->layout,
         Layout_FindPart((Layout *)(((char *)&((ItemMenu *)itemMenu)->layout)), g_ItemMenuItemIcon00Part), (Vec2 *)&p4);
     p4.x -= 2.0f;
-    LayoutColor c4 =
-        Layout_GetPartColorNamed((Layout *)((char *)&((ItemMenu *)itemMenu)->layout), g_ItemMenuItemIcon00Part);
+    LayoutColor c4 = Layout_GetPartColorNamed(&itemMenu->layout, g_ItemMenuItemIcon00Part);
     for (int i = 0; i < 6; i++) {
-        Hide(&((ItemMenu *)itemMenu)->rows[i].icon);
-        Hide(&((ItemMenu *)itemMenu)->rows[i].icon2);
-        Hide(&((ItemMenu *)itemMenu)->rows[i].equippedMark);
-        Hide(&((ItemMenu *)itemMenu)->rows[i].surfaceF0);
+        Hide(&itemMenu->rows[i].icon);
+        Hide(&itemMenu->rows[i].icon2);
+        Hide(&itemMenu->rows[i].equippedMark);
+        Hide(&itemMenu->rows[i].surfaceF0);
     }
     if (n == 0)
         Layout_DrawText((Layout *)((char *)&((ItemMenu *)itemMenu)->layout), (const Vec2 *)&p0, &g_LayoutTextScale,
             "-NO DATA-", c0.word, 16, 3);
-    else if (((ItemMenu *)itemMenu)->tab == 0) {
+    else if (itemMenu->tab == 0) {
         for (int i = 0; i < n; i++) {
             int e = 0;
             EquipEntry *item = (EquipEntry *)ItemMenu_GetItemAt((int)((ItemMenu *)itemMenu), data->itemScroll + i, &e);
@@ -665,23 +659,23 @@ void ItemMenu_DrawList(ItemMenu *itemMenu)
                 item->param.name, k0, 0, 3);
             p0.y += 21.0f;
             (*(Pos2 *)&((ItemMenu *)itemMenu)->rows[i].icon.pos) = p1;
-            SetAlpha(&((ItemMenu *)itemMenu)->rows[i].icon, c1);
-            Show(&((ItemMenu *)itemMenu)->rows[i].icon);
+            SetAlpha(&itemMenu->rows[i].icon, c1);
+            Show(&itemMenu->rows[i].icon);
             p1.y += 21.0f;
             (*(Pos2 *)&((ItemMenu *)itemMenu)->rows[i].surfaceF0.pos) = p2;
-            SetCol(&((ItemMenu *)itemMenu)->rows[i].surfaceF0, k1);
-            Show(&((ItemMenu *)itemMenu)->rows[i].surfaceF0);
+            SetCol(&itemMenu->rows[i].surfaceF0, k1);
+            Show(&itemMenu->rows[i].surfaceF0);
             p2.y += 21.0f;
-            SetRes(&((ItemMenu *)itemMenu)->rows[i].icon2, Item_GetIconImage(item->param.category, item->param.id));
+            SetRes(&itemMenu->rows[i].icon2, Item_GetIconImage(item->param.category, item->param.id));
             (*(Pos2 *)&((ItemMenu *)itemMenu)->rows[i].icon2.pos) = p4;
-            SetAlpha(&((ItemMenu *)itemMenu)->rows[i].icon2, c4);
-            Show(&((ItemMenu *)itemMenu)->rows[i].icon2);
+            SetAlpha(&itemMenu->rows[i].icon2, c4);
+            Show(&itemMenu->rows[i].icon2);
             p4.y += 21.0f;
             Pos2 sc = Scale();
             Number_DrawEx((int *)g_ItemDigitImages, (Vec2A *)&sc, (Vec2A *)&p3, e, 1, 1, k2, 1, 15, 0, 0);
             p3.y += 21.0f;
         }
-    } else if (((ItemMenu *)itemMenu)->tab == 1) {
+    } else if (itemMenu->tab == 1) {
         for (int i = 0; i < n; i++) {
             int e = 0;
             EquipEntry *item =
@@ -698,22 +692,22 @@ void ItemMenu_DrawList(ItemMenu *itemMenu)
                 item->param.name, k0, 0, 3);
             p0.y += 21.0f;
             (*(Pos2 *)&((ItemMenu *)itemMenu)->rows[i].icon.pos) = p1;
-            SetAlpha(&((ItemMenu *)itemMenu)->rows[i].icon, c1);
-            Show(&((ItemMenu *)itemMenu)->rows[i].icon);
+            SetAlpha(&itemMenu->rows[i].icon, c1);
+            Show(&itemMenu->rows[i].icon);
             p1.y += 21.0f;
             (*(Pos2 *)&((ItemMenu *)itemMenu)->rows[i].surfaceF0.pos) = p2;
-            SetCol(&((ItemMenu *)itemMenu)->rows[i].surfaceF0, k1);
-            Show(&((ItemMenu *)itemMenu)->rows[i].surfaceF0);
+            SetCol(&itemMenu->rows[i].surfaceF0, k1);
+            Show(&itemMenu->rows[i].surfaceF0);
             p2.y += 21.0f;
-            SetRes(&((ItemMenu *)itemMenu)->rows[i].icon2, 0x1340005);
+            SetRes(&itemMenu->rows[i].icon2, 0x1340005);
             (*(Pos2 *)&((ItemMenu *)itemMenu)->rows[i].icon2.pos) = p4;
-            SetAlpha(&((ItemMenu *)itemMenu)->rows[i].icon2, c4);
-            Show(&((ItemMenu *)itemMenu)->rows[i].icon2);
-            if (Equip_IsEquipped((EquipEntry *)item)) {
-                Show(&((ItemMenu *)itemMenu)->rows[i].equippedMark);
+            SetAlpha(&itemMenu->rows[i].icon2, c4);
+            Show(&itemMenu->rows[i].icon2);
+            if (Equip_IsEquipped(item)) {
+                Show(&itemMenu->rows[i].equippedMark);
                 (*(Pos2 *)&((ItemMenu *)itemMenu)->rows[i].equippedMark.pos) = p4;
-                SetAlpha(&((ItemMenu *)itemMenu)->rows[i].equippedMark, c4);
-                Show(&((ItemMenu *)itemMenu)->rows[i].equippedMark);
+                SetAlpha(&itemMenu->rows[i].equippedMark, c4);
+                Show(&itemMenu->rows[i].equippedMark);
             }
             p4.y += 21.0f;
             Pos2 sc = Scale();
@@ -761,7 +755,7 @@ inline int Res(int m)
 FORCE_INLINE void DrawDetailMpCost(ItemMenu *itemMenu, ItemMenuParams *data, int mp)
 {
     if (mp < 0) {
-        Layout_ShowPart((Layout *)&itemMenu->layout, 0x1B, false);
+        Layout_ShowPart(&itemMenu->layout, 0x1B, false);
         for (int i = 0; i < 2; i++)
             DrawDetailHide(&itemMenu->icons[i].surface0);
         if (itemMenu->tab == 0 && ItemMenu_CountItems(itemMenu) > 0) {
@@ -789,25 +783,25 @@ FORCE_INLINE void DrawDetailMpCost(ItemMenu *itemMenu, ItemMenuParams *data, int
             }
         }
         if (itemMenu->helpTab == 0 && itemMenu->icons[1].surface50.image >= 0) {
-            Layout_ShowPart((Layout *)&itemMenu->layout, 0x1B, true);
+            Layout_ShowPart(&itemMenu->layout, 0x1B, true);
             Pos2 p(0.0f, 0.0f);
-            Layout_GetPartPos((Layout *)&itemMenu->layout,
-                Layout_FindPart((Layout *)&itemMenu->layout, g_ItemMenuMpNoPart), (Vec2 *)&p);
+            Layout_GetPartPos(
+                &itemMenu->layout, Layout_FindPart((Layout *)&itemMenu->layout, g_ItemMenuMpNoPart), (Vec2 *)&p);
             p.x -= g_LayoutTextScale.x * 0.5f;
             p.y += g_LayoutTextScale.y * 0.75f;
-            LayoutColor c = Layout_GetPartColorNamed((Layout *)&itemMenu->layout, g_ItemMenuMpNoPart);
+            LayoutColor c = Layout_GetPartColorNamed(&itemMenu->layout, g_ItemMenuMpNoPart);
             memset(g_ItemDetailMpText, 0, 0x40);
             sprintf(g_ItemDetailMpText, s_fmt_02d_2, mp);
             Layout_DrawText(
                 (Layout *)&itemMenu->layout, (const Vec2 *)&p, &g_LayoutTextScale, g_ItemDetailMpText, c.word, 16, 3);
         } else
-            Layout_ShowPart((Layout *)&itemMenu->layout, 0x1B, false);
+            Layout_ShowPart(&itemMenu->layout, 0x1B, false);
     }
 }
 
 void ItemMenu_DrawDetail(ItemMenu *itemMenu)
 {
-    ItemMenuParams *data = (ItemMenuParams *)&itemMenu->params;
+    ItemMenuParams *data = &itemMenu->params;
     Pos2 pos;
     Pos2 *pp = &pos;
     int x, y;
@@ -833,16 +827,16 @@ void ItemMenu_DrawDetail(ItemMenu *itemMenu)
         char *h = (char *)ItemMenu_GetItemAt((int)itemMenu, idx, &e);
         if (h) {
             if (itemMenu->helpTab == 0)
-                Layout_DrawTextNamed((Layout *)((char *)&itemMenu->layout), g_ItemMenuFont01Part, &g_LayoutTextScale,
-                    ((Eq *)h)->a, (const Vec2 *)&pos, 16, 3, -1, 0);
+                Layout_DrawTextNamed(&itemMenu->layout, g_ItemMenuFont01Part, &g_LayoutTextScale, ((Eq *)h)->a,
+                    (const Vec2 *)&pos, 16, 3, -1, 0);
             else {
                 const char *t1 = h + 0x94;
                 h += 0xC4;
-                Layout_DrawTextNamed((Layout *)((char *)&itemMenu->layout), g_ItemMenuFont01Part, &g_LayoutTextScale,
-                    t1, (const Vec2 *)&pos, 16, 3, -1, 0);
+                Layout_DrawTextNamed(
+                    &itemMenu->layout, g_ItemMenuFont01Part, &g_LayoutTextScale, t1, (const Vec2 *)&pos, 16, 3, -1, 0);
                 pos.y += 21.0f;
-                Layout_DrawTextNamed((Layout *)((char *)&itemMenu->layout), g_ItemMenuFont01Part, &g_LayoutTextScale, h,
-                    (const Vec2 *)&pos, 16, 3, -1, 0);
+                Layout_DrawTextNamed(
+                    &itemMenu->layout, g_ItemMenuFont01Part, &g_LayoutTextScale, h, (const Vec2 *)&pos, 16, 3, -1, 0);
             }
         }
         mp = -1;
@@ -855,24 +849,24 @@ void ItemMenu_DrawDetail(ItemMenu *itemMenu)
                 const char *u = 0;
                 int v = 0, w = 0;
                 Equip_FormatEffectText((EquipParam *)h, (char **)&u, (const char **)&v, (const char **)&w);
-                Layout_DrawTextNamed((Layout *)((char *)&itemMenu->layout), g_ItemMenuFont01Part, &g_LayoutTextScale, t,
-                    (const Vec2 *)&pos, 16, 3, -1, 0);
-                Layout_DrawTextNamed((Layout *)((char *)&itemMenu->layout), g_ItemMenuFont02Part, &g_LayoutTextScale, u,
-                    (const Vec2 *)&pos, 16, 3, -1, 0);
+                Layout_DrawTextNamed(
+                    &itemMenu->layout, g_ItemMenuFont01Part, &g_LayoutTextScale, t, (const Vec2 *)&pos, 16, 3, -1, 0);
+                Layout_DrawTextNamed(
+                    &itemMenu->layout, g_ItemMenuFont02Part, &g_LayoutTextScale, u, (const Vec2 *)&pos, 16, 3, -1, 0);
                 pos.y = 21.0f;
                 t = (const char *)Equip_GetSkillName((EquipParam *)h);
                 Equip_GetSkillTexts((EquipParam *)h, &u, &v, &w);
-                Layout_DrawTextNamed((Layout *)((char *)&itemMenu->layout), g_ItemMenuFont01Part, &g_LayoutTextScale, t,
-                    (const Vec2 *)&pos, 16, 3, -1, 0);
-                Layout_DrawTextNamed((Layout *)((char *)&itemMenu->layout), g_ItemMenuFont02Part, &g_LayoutTextScale, u,
-                    (const Vec2 *)&pos, 16, 3, -1, 0);
+                Layout_DrawTextNamed(
+                    &itemMenu->layout, g_ItemMenuFont01Part, &g_LayoutTextScale, t, (const Vec2 *)&pos, 16, 3, -1, 0);
+                Layout_DrawTextNamed(
+                    &itemMenu->layout, g_ItemMenuFont02Part, &g_LayoutTextScale, u, (const Vec2 *)&pos, 16, 3, -1, 0);
             } else {
                 const char *t2 = h + 0x58, *t3 = h + 0x88;
-                Layout_DrawTextNamed((Layout *)((char *)&itemMenu->layout), g_ItemMenuFont01Part, &g_LayoutTextScale,
-                    ((It *)h)->a, (const Vec2 *)&pos, 16, 3, -1, 0);
+                Layout_DrawTextNamed(&itemMenu->layout, g_ItemMenuFont01Part, &g_LayoutTextScale, ((It *)h)->a,
+                    (const Vec2 *)&pos, 16, 3, -1, 0);
                 pos.y += 21.0f;
-                Layout_DrawTextNamed((Layout *)((char *)&itemMenu->layout), g_ItemMenuFont01Part, &g_LayoutTextScale,
-                    t3, (const Vec2 *)&pos, 16, 3, -1, 0);
+                Layout_DrawTextNamed(
+                    &itemMenu->layout, g_ItemMenuFont01Part, &g_LayoutTextScale, t3, (const Vec2 *)&pos, 16, 3, -1, 0);
             }
             if (itemMenu->helpTab == 0)
                 mp = Equip_GetSkillData08((EquipParam *)h);
@@ -882,9 +876,9 @@ void ItemMenu_DrawDetail(ItemMenu *itemMenu)
     }
     DrawDetailMpCost(itemMenu, data, mp);
     if (itemMenu->helpTab == 0)
-        Layout_SetPartNamed((Layout *)&itemMenu->layout, g_ItemMenuItemHelp00Part, 0x1350005);
+        Layout_SetPartNamed(&itemMenu->layout, g_ItemMenuItemHelp00Part, 0x1350005);
     else if (itemMenu->helpTab == 1)
-        Layout_SetPartNamed((Layout *)&itemMenu->layout, g_ItemMenuItemHelp00Part, 0x1350006);
+        Layout_SetPartNamed(&itemMenu->layout, g_ItemMenuItemHelp00Part, 0x1350006);
 }
 
 inline void SetAlpha(Surface *surface, int c)
@@ -907,16 +901,16 @@ inline void SetPartsAlpha(Layout *layout, LayoutColor c)
 void ItemMenu_Update(ItemMenu *itemMenu)
 {
     ItemMenu_CallState(&itemMenu->state, itemMenu);
-    if (ItemMenu_IsState((ScreenState *)&itemMenu->state, ItemMenu_UpdateOpen_method) ||
-        ItemMenu_IsState((ScreenState *)&itemMenu->state, ItemMenu_UpdateMain_method) ||
-        ItemMenu_IsState((ScreenState *)&itemMenu->state, ItemMenu_UpdateClose_method))
-        Layout_Update((Layout *)&itemMenu->layout);
-    MenuIndicator_Update((Layout *)&itemMenu->indicator);
+    if (ItemMenu_IsState(&itemMenu->state, ItemMenu_UpdateOpen_method) ||
+        ItemMenu_IsState(&itemMenu->state, ItemMenu_UpdateMain_method) ||
+        ItemMenu_IsState(&itemMenu->state, ItemMenu_UpdateClose_method))
+        Layout_Update(&itemMenu->layout);
+    MenuIndicator_Update(&itemMenu->indicator);
     Pos2W out;
     Pos2W pos(0.0f, 0.0f);
-    Layout_GetPartPos((Layout *)&itemMenu->layout,
-        Layout_FindPart((Layout *)&itemMenu->layout, g_ItemMenuSharCsr00Part), (Vec2 *)&pos);
-    LayoutColor c = Layout_GetPartColorNamed((Layout *)&itemMenu->layout, g_ItemMenuSharCsr00Part);
+    Layout_GetPartPos(
+        &itemMenu->layout, Layout_FindPart((Layout *)&itemMenu->layout, g_ItemMenuSharCsr00Part), (Vec2 *)&pos);
+    LayoutColor c = Layout_GetPartColorNamed(&itemMenu->layout, g_ItemMenuSharCsr00Part);
     ItemMenuParams t = itemMenu->params;
     int row = itemMenu->tab == 0 ? t.itemRow : t.equipRow;
     Pos2W off(-1.0f, (float)row * 21.0f);
@@ -928,28 +922,28 @@ void ItemMenu_Update(ItemMenu *itemMenu)
     }
     SetPartsAlpha(&itemMenu->indicator, c);
     Pos2W p1(0.0f, 0.0f);
-    Layout_GetPartPos((Layout *)&itemMenu->layout,
-        Layout_FindPart((Layout *)&itemMenu->layout, g_ItemMenuCodeIcon01Part), (Vec2 *)&p1);
-    LayoutColor c1 = Layout_GetPartColorNamed((Layout *)&itemMenu->layout, g_ItemMenuCodeIcon01Part);
+    Layout_GetPartPos(
+        &itemMenu->layout, Layout_FindPart((Layout *)&itemMenu->layout, g_ItemMenuCodeIcon01Part), (Vec2 *)&p1);
+    LayoutColor c1 = Layout_GetPartColorNamed(&itemMenu->layout, g_ItemMenuCodeIcon01Part);
     Pos2W p2(0.0f, 0.0f);
-    Layout_GetPartPos((Layout *)&itemMenu->layout,
-        Layout_FindPart((Layout *)&itemMenu->layout, g_ItemMenuSharColonPart), (Vec2 *)&p2);
-    LayoutColor c2 = Layout_GetPartColorNamed((Layout *)&itemMenu->layout, g_ItemMenuSharColonPart);
+    Layout_GetPartPos(
+        &itemMenu->layout, Layout_FindPart((Layout *)&itemMenu->layout, g_ItemMenuSharColonPart), (Vec2 *)&p2);
+    LayoutColor c2 = Layout_GetPartColorNamed(&itemMenu->layout, g_ItemMenuSharColonPart);
     for (int i = 0; i < 2; i++) {
-        (*(Pos2W *)&itemMenu->icons[i].surface0.pos) = p1;
+        (itemMenu->icons[i].surface0.pos) = p1;
         p1.y += 21.0f;
         SetAlpha(&itemMenu->icons[i].surface0, c1.word);
-        (*(Pos2W *)&itemMenu->icons[i].surface50.pos) = p2;
+        (itemMenu->icons[i].surface50.pos) = p2;
         p2.y += 21.0f;
         SetAlpha(&itemMenu->icons[i].surface50, c2.word);
     }
-    LayoutColor c3 = Layout_GetPartColorNamed((Layout *)&itemMenu->layout, g_ItemMenuShar32x3206Part);
-    ScrollBar_SetAlphaFromColor((ScrollBar *)&itemMenu->scrollBar, c3.word);
+    LayoutColor c3 = Layout_GetPartColorNamed(&itemMenu->layout, g_ItemMenuShar32x3206Part);
+    ScrollBar_SetAlphaFromColor(&itemMenu->scrollBar, c3.word);
     Pos2W p3(0.0f, 0.0f);
-    Layout_GetPartPos((Layout *)&itemMenu->layout,
-        Layout_FindPart((Layout *)&itemMenu->layout, g_ItemMenuShar32x3206Part), (Vec2 *)&p3);
-    ScrollBar_SetPos((ScrollBar *)&itemMenu->scrollBar, &p3);
-    ScrollBar_Update((ScrollBar *)&itemMenu->scrollBar);
+    Layout_GetPartPos(
+        &itemMenu->layout, Layout_FindPart((Layout *)&itemMenu->layout, g_ItemMenuShar32x3206Part), (Vec2 *)&p3);
+    ScrollBar_SetPos(&itemMenu->scrollBar, &p3);
+    ScrollBar_Update(&itemMenu->scrollBar);
     if (itemMenu->finished == 1)
         ItemMenu_Close();
 }

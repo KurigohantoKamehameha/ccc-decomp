@@ -34,7 +34,7 @@ void GameOverMenu_Update(GameOver *over)
         GameOverMenu_UpdateLoad(over);
         break;
     case 2: {
-        void *layout = ((char *)&over->dialog);
+        void *layout = &over->dialog;
         PopupDialog_Update((SvtSelect *)layout);
         if (!PopupDialog_IsOpen((PopupDialog *)layout)) {
             if (!over->dialog.choice)
@@ -44,10 +44,10 @@ void GameOverMenu_Update(GameOver *over)
         break;
     }
     }
-    Mob_Update((Mob *)(*(Mob **)&over->mob));
+    Mob_Update(over->mob);
     Mob_UpdateParts((MobLayout *)((*(Mob **)&over->mob)->layout), 0, 0, 0);
     if (over->step == 10) {
-        Mob_Update((Mob *)(*(Mob **)&over->loadMob));
+        Mob_Update(over->loadMob);
         Mob_UpdateParts((MobLayout *)((*(Mob **)&over->loadMob)->layout), 0, 0, 0);
     }
 }
@@ -56,14 +56,14 @@ void GameOverMenu_UpdateLoad(GameOver *screen)
 {
     switch (screen->loadStep) {
     case 0:
-        ((Mob *)screen->mob)->flags &= ~1u;
-        ((Mob *)screen->loadMob)->flags &= ~1u;
+        screen->mob->flags &= ~1u;
+        screen->loadMob->flags &= ~1u;
         Mob_Play((Mob *)(int)(((Mob *)screen->mob)), -1, 4, 0);
         Mob_Play((Mob *)(int)(((Mob *)screen->loadMob)), -1, 5, 0);
         screen->loadStep = 1;
         break;
     case 1:
-        if (((Mob *)screen->mob)->flags & MOB_ENDED) {
+        if (screen->mob->flags & MOB_ENDED) {
             SaveDialogTask_Request(g_SystemDialog->saveDialog, 1);
             screen->loadStep = 10;
         }
@@ -71,16 +71,16 @@ void GameOverMenu_UpdateLoad(GameOver *screen)
     case 10:
         if (SystemDialog_IsBusy(g_SystemDialog))
             break;
-        ((Mob *)screen->mob)->flags &= ~1u;
-        ((Mob *)screen->loadMob)->flags &= ~1u;
+        screen->mob->flags &= ~1u;
+        screen->loadMob->flags &= ~1u;
         Mob_Play((Mob *)(int)(((Mob *)screen->mob)), -1, 4, 1);
         Mob_Play((Mob *)(int)(((Mob *)screen->loadMob)), -1, 5, 1);
         screen->loadStep = 11;
         break;
     case 11:
-        if (!(((Mob *)screen->mob)->flags & MOB_ENDED))
+        if (!(screen->mob->flags & MOB_ENDED))
             break;
-        ((Mob *)screen->loadMob)->flags |= MOB_LOOPS;
+        screen->loadMob->flags |= MOB_LOOPS;
         Mob_Play((Mob *)(int)(((Mob *)screen->loadMob)), -1, 3, 0);
         if (!SaveDialog_GetResult(&g_SystemDialog->saveDialog->dialog, 0)) {
             Save_LoadFromDialog();
@@ -104,7 +104,7 @@ extern Pad g_Pad;
 
 inline void Play(int id, bool ch)
 {
-    Sound_PlaySeIndex((Sound *)g_Sound, id, ch, 0, 0x7F, 0x40);
+    Sound_PlaySeIndex(g_Sound, id, ch, 0, 0x7F, 0x40);
 }
 
 void GameOverMenu_UpdateMain(GameOver *gameOver)
@@ -112,7 +112,7 @@ void GameOverMenu_UpdateMain(GameOver *gameOver)
     switch (gameOver->step) {
     case 0:
         Mob_Play(gameOver->mob, -1, 2, 0);
-        if (!Sound_IsVoicePlaying((Sound *)g_Sound, 0x2E)) {
+        if (!Sound_IsVoicePlaying(g_Sound, 0x2E)) {
             unsigned char z = 0;
             Sound_PlayVoice(g_Sound, 0x2E, 0, z, 0, 0x7F);
         }
@@ -170,7 +170,7 @@ void GameOverMenu_UpdateMain(GameOver *gameOver)
         gameOver->mob->flags &= ~MOB_LOOPS;
         Mob_Play(gameOver->mob, -1, 1, 0);
         int n = Mob_GetLength(gameOver->mob);
-        Sound_StopVoice((Sound *)g_Sound, 0, n);
+        Sound_StopVoice(g_Sound, 0, n);
         break;
     case 21:
         if (gameOver->mob->flags & MOB_ENDED)

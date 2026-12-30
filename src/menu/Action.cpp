@@ -13,7 +13,7 @@ void Action_GetTargets(ActionSource source, int *targetKind, int *target)
     case ACTION_SOURCE_ITEM: {
         if (source.category == -1 || source.item == -1)
             break;
-        ItemParam *item = (ItemParam *)Item_Find(source.category, source.item);
+        ItemParam *item = Item_Find(source.category, source.item);
         if (item) {
             *targetKind = item->targetKind;
             *target = item->target;
@@ -40,7 +40,7 @@ unsigned char Action_Apply(Actor *source, Actor *target, Action *action, int *mo
         ItemParam *item;
         if (action->source.category == -1 || action->source.item == -1)
             break;
-        item = (ItemParam *)Item_Find(action->source.category, action->source.item);
+        item = Item_Find(action->source.category, action->source.item);
         if (!item || item->effectOp == -1)
             break;
         *mode = item->effectOp;

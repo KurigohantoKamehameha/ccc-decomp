@@ -114,7 +114,7 @@ bool LayoutMob_ShowPartNamed(Mob *mob, int id, bool on)
 
 bool LayoutMob_ShowPart(Mob *mob, void *part, bool on)
 {
-    struct MobPart *mobPart = (MobPart *)LayoutMob_GetPart(mob, (int)part);
+    struct MobPart *mobPart = LayoutMob_GetPart(mob, (int)part);
     if (!mobPart)
         return false;
     if (on == true)

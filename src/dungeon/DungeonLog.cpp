@@ -85,7 +85,7 @@ void DungeonLog_Draw(DungeonHud *dungeonHud)
     if ((((int)g_GameState.flags) & GAME_FIELD_ACTIVE) && dungeonHud->lineVisible) {
         int i, n;
         MobPart *part;
-        Mob_Draw((Script *)((MobLayout *)((Mob *)dungeonHud->logMob)->layout), 0.0f, 0.0f, 0);
+        Mob_Draw(dungeonHud->logMob->layout, 0.0f, 0.0f, 0);
         part = ((MobPart *)((MobLayout *)((Mob *)dungeonHud->logMob)->layout)->parts);
         part[3].frame = -1;
         part += 3;
@@ -96,8 +96,8 @@ void DungeonLog_Draw(DungeonHud *dungeonHud)
                 j = (dungeonHud->lineIndex - i) & 1;
             if (dungeonHud->lines[j][0]) {
                 Text_Draw(part->mtx[12], part->mtx[13] + (float)(i * 17) + 8.0f, part->baseScaleX, part->baseScaleY,
-                    0xF, 0x16, (const char *)dungeonHud->lines[j], 0, part->color.word, part->blend, 0x200000,
-                    ((MobLayout *)((Mob *)dungeonHud->logMob)->layout)->layer, part->priority, 0, 0);
+                    0xF, 0x16, dungeonHud->lines[j], 0, part->color.word, part->blend, 0x200000,
+                    dungeonHud->logMob->layout->layer, part->priority, 0, 0);
             }
         }
     }
@@ -117,7 +117,7 @@ typedef struct Log {
 void DungeonLog_PushCharaMsg(void *lArg, int id, int arg2)
 {
     Log *log = (Log *)lArg;
-    sprintf(log->msg[log->head], s_dungeon_log_fmt, ChaData_Text0(id), Chunk_Find((int *)log->chunk, 0));
+    sprintf(log->msg[log->head], s_dungeon_log_fmt, ChaData_Text0(id), Chunk_Find(log->chunk, 0));
     log->ids[log->head] = Skill_GetIcon(id);
     log->head++;
     log->count++;
@@ -139,12 +139,12 @@ void DungeonLog_Update(DungeonHud *dungeonHud)
             PlayVoice(dungeonHud->lineVoice, 0);
         if (!g_Save.config.voiceEnabled && dungeonHud->lineTime < 0)
             dungeonHud->lineTimer = 90;
-        Mob_Play(((Mob *)dungeonHud->logMob), -1, 4, 0);
+        Mob_Play(dungeonHud->logMob, -1, 4, 0);
         dungeonHud->lineVisible++;
     case 1:
-        Mob_Update(((Mob *)dungeonHud->logMob));
+        Mob_Update(dungeonHud->logMob);
         Mob_UpdateParts((MobLayout *)(((Mob *)dungeonHud->logMob)->layout), 0, 0, 0);
-        if (((Mob *)dungeonHud->logMob)->flags & MOB_ENDED) {
+        if (dungeonHud->logMob->flags & MOB_ENDED) {
             dungeonHud->logLineTime = 0;
             dungeonHud->lineVisible++;
         }
@@ -185,7 +185,7 @@ void DungeonLog_Update(DungeonHud *dungeonHud)
                 break;
             if (playing)
                 break;
-            Mob_Play(((Mob *)dungeonHud->logMob), -1, 5, 0);
+            Mob_Play(dungeonHud->logMob, -1, 5, 0);
             dungeonHud->lineVisible++;
         } else {
             int done = 0;
@@ -207,9 +207,9 @@ void DungeonLog_Update(DungeonHud *dungeonHud)
         break;
     }
     case 3:
-        Mob_Update(((Mob *)dungeonHud->logMob));
+        Mob_Update(dungeonHud->logMob);
         Mob_UpdateParts((MobLayout *)(((Mob *)dungeonHud->logMob)->layout), 0, 0, 0);
-        if (((Mob *)dungeonHud->logMob)->flags & MOB_ENDED) {
+        if (dungeonHud->logMob->flags & MOB_ENDED) {
             dungeonHud->lineVisible = 0;
             dungeonHud->lineIndex = 0;
             dungeonHud->lineCount = 0;
@@ -369,9 +369,9 @@ void DungeonLog_SetCharaFace(DungeonHud *dungeonHud, int a1, int arg2)
     }
     if (s2 != -1) {
         int packed = (s2 << 16) | s1;
-        Mob_SetPartFrame(((struct Mob *)dungeonHud->logMob)->layout, 1, packed >> 16);
-        Mob_SetPartFrame(((struct Mob *)dungeonHud->logMob)->layout, 2, packed >> 16);
-        Mob_SetPartImage(((struct Mob *)dungeonHud->logMob)->layout, 1, 0, packed);
-        Mob_SetPartImage(((struct Mob *)dungeonHud->logMob)->layout, 2, 0, packed);
+        Mob_SetPartFrame(dungeonHud->logMob->layout, 1, packed >> 16);
+        Mob_SetPartFrame(dungeonHud->logMob->layout, 2, packed >> 16);
+        Mob_SetPartImage(dungeonHud->logMob->layout, 1, 0, packed);
+        Mob_SetPartImage(dungeonHud->logMob->layout, 2, 0, packed);
     }
 }

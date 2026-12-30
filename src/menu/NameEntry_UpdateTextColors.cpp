@@ -47,7 +47,7 @@ extern "C" int Layout_FindPart(Layout *layout, const char *name);
 void NameEntry_UpdateTextColors(NameEntry *entry)
 {
     unsigned char al = Layout_GetPartColor(&entry->layout, Layout_FindPart(&entry->layout, s_tab_font00)).rgba[3];
-    if ((*(int *)&entry->strings)) {
+    if (entry->strings) {
         if (!g_NameEntryColorReady0) {
             g_NameEntryColorReady0 = 1;
             g_NameEntryColorPos0.x = 98.0f;
@@ -69,7 +69,7 @@ void NameEntry_UpdateTextColors(NameEntry *entry)
         if (entry->tableMode == 3) {
             P2 at;
             if (NameEntry_FindKanjiRow(entry, (const char *)(*(void **)&entry->kanjiKey), (unsigned int *)&at) == 1) {
-                int n = CharTable_GetRowLength(((char *)&entry->kanjiTable), at.x);
+                int n = CharTable_GetRowLength(&entry->kanjiTable, at.x);
                 int total = 0, col = 0, row = 0;
                 for (int i = entry->kanjiScroll * 20 + 1; i < n; i++) {
                     char buf[4];

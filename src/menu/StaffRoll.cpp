@@ -72,10 +72,10 @@ void StaffRoll_Update(StaffRoll *roll)
 
 void StaffRoll_Draw(StaffRoll *roll)
 {
-    Layout_NegatePriorities((Layout *)((char *)&roll->layout));
-    Layout_Draw((Layout *)((char *)&roll->layout));
-    Layout_RestorePriorities((Layout *)((char *)&roll->layout));
-    Layout_Draw((Layout *)((char *)&roll->layoutB0));
+    Layout_NegatePriorities(&roll->layout);
+    Layout_Draw(&roll->layout);
+    Layout_RestorePriorities(&roll->layout);
+    Layout_Draw(&roll->layoutB0);
 }
 
 extern const ScreenStateFunc StaffRoll_LoadPack_method;
@@ -115,8 +115,8 @@ int StaffRoll_Ctor(StaffRoll *roll)
 void StaffRoll_Dtor(StaffRoll *roll, int f)
 {
     if (roll) {
-        roll->vtable = (void *)StaffRoll_vtable;
-        StaffRollState_Dtor(((char *)&roll->state), 2);
+        roll->vtable = StaffRoll_vtable;
+        StaffRollState_Dtor(&roll->state, 2);
         Layout_Delete(&roll->layoutB0, 2);
         Layout_Delete(&roll->layout, 2);
         Task_Dtor((Task *)roll, 0);
@@ -184,7 +184,7 @@ void StaffRoll_Finish(StaffRoll *roll)
     struct StaffRollParams t;
     t.f0 = roll->params.f0;
     t.finished.v = true;
-    StaffRoll_SetParam(((char *)&roll->state), (const StaffRollParams *)&t);
+    StaffRoll_SetParam(&roll->state, &t);
 }
 
 struct Ent {
@@ -245,7 +245,7 @@ void StaffRoll_LoadAssets(StaffRoll *roll)
 void StaffRoll_StaticInit(void)
 {
     g_StaffRollEffectPack = 0;
-    __record_needed_destruction((&g_StaffRollGlobalDtorNode));
+    __record_needed_destruction(&g_StaffRollGlobalDtorNode);
 }
 
 void StaffRollGlobal_Dtor(void *p, int flag)

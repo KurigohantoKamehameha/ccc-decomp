@@ -22,7 +22,7 @@ bool Number_Create(void)
             Number_Ctor(created);
             number = created;
         }
-        g_Number = (Number *)number;
+        g_Number = number;
     }
     return g_Number != 0;
 }

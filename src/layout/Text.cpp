@@ -35,7 +35,7 @@ int Text_MeasureExpanded(unsigned char *text, int maxLine)
     if (text == 0)
         return 0;
     length = Text_Parse((char *)text, -1, -1, -1, -1, 0, 0, 0, 0, &length, 10);
-    expanded = (char *)TextBuf_Reserve(length + 1);
+    expanded = TextBuf_Reserve(length + 1);
     expanded = (char *)Text_Expand((char *)text, expanded, length + 1);
     return Text_Parse(expanded, -1, -1, -1, maxLine, 0, 0, 0, 0, 0, 10);
 }
@@ -82,11 +82,11 @@ bool Text_HasRuby(char *param_1)
 {
     char *pcVar1;
 
-    if (param_1 == (char *)0x0) {
+    if (param_1 == 0x0) {
         return false;
     }
-    pcVar1 = (char *)strstr(param_1, s_RUBS);
-    return pcVar1 != (char *)0x0;
+    pcVar1 = strstr(param_1, s_RUBS);
+    return pcVar1 != 0x0;
 }
 
 void Text_CopyBytes(char *d, const char *s, int n)
@@ -142,11 +142,11 @@ int Text_Draw(float x, float y, float sx, float sy, int w, int h, const char *st
                 cmd->charHeight = 0x18;
             else
                 cmd->charHeight = h;
-            cmd->glyphCount = Text_Parse((char *)str, cmd->charWidth, cmd->charHeight, -1, -1, 0, 0, 0, 0, &len, 10);
-            cmd->text = Text_Expand((char *)str, 0, len + 1);
+            cmd->glyphCount = Text_Parse(str, cmd->charWidth, cmd->charHeight, -1, -1, 0, 0, 0, 0, &len, 10);
+            cmd->text = Text_Expand(str, 0, len + 1);
             cmd->vertices = sceGuGetMemory(cmd->glyphCount * 0x60);
             for (i = 0; i < cmd->glyphCount * 4; i++) {
-                ((struct TexColorVertex *)cmd->vertices)[i].color = color;
+                (cmd->vertices)[i].color = color;
             }
             return 1;
         }
@@ -188,8 +188,8 @@ int Text_DrawTwoColor(float x, float y, float sx, float sy, int w, int h, const 
             cmd->charHeight = 0x18;
         else
             cmd->charHeight = h;
-        cmd->glyphCount = Text_Parse((char *)str, 0x10, 0x18, -1, -1, 0, 0, 0, 0, &len, 10);
-        cmd->text = Text_Expand((char *)str, 0, len + 1);
+        cmd->glyphCount = Text_Parse(str, 0x10, 0x18, -1, -1, 0, 0, 0, 0, &len, 10);
+        cmd->text = Text_Expand(str, 0, len + 1);
         cmd->vertices = sceGuGetMemory(cmd->glyphCount * 0x60);
         for (i = 0; i < cmd->glyphCount * 4; i += 4) {
             cmd->vertices[i].color = col1;

@@ -30,7 +30,7 @@ void PoemTask_Update(PoemTask *poemTask)
 {
     ScreenState *screenState = ((ScreenState *)&poemTask->state);
     PoemTask_CallState(screenState, poemTask);
-    if (PoemTask_IsState((ScreenState *)screenState, PoemTask_UpdateOpen_method))
+    if (PoemTask_IsState(screenState, PoemTask_UpdateOpen_method))
         Layout_Update(&poemTask->layout);
     if (poemTask->finished == 1)
         Poem_Close();
@@ -77,7 +77,7 @@ inline void DestroyLightSource(PoemLightSource *lightSource)
 
 void PoemTask_Dtor(void *s, unsigned int flags)
 {
-    if ((PoemTask *)s) {
+    if (s) {
         ((PoemTask *)s)->vtable = PoemTask_vtable;
         ((PoemTask *)s)->lightSource.vtable = PoemTask_ifaceVtable;
         PoemTaskState_Dtor(((PoemTask *)s)->state, 2);
@@ -85,7 +85,7 @@ void PoemTask_Dtor(void *s, unsigned int flags)
         DestroyLightSource(&((PoemTask *)s)->lightSource);
         Task_Dtor((Task *)((PoemTask *)s), 0);
         if (flags & 1)
-            Mem_Free((PoemTask *)s);
+            Mem_Free(s);
     }
 }
 

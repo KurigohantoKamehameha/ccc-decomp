@@ -44,11 +44,11 @@ int TimeIcon_Get(void)
 
 void TimeIcon_Hide(TimeIcon *icon)
 {
-    int result = Layout_HasFlags((Layout *)((char *)&icon->layout), g_LayoutHidden);
+    int result = Layout_HasFlags(&icon->layout, g_LayoutHidden);
     if (result != 0) {
         return;
     }
-    Layout_PlayMotion((Layout *)((char *)&icon->layout), 0xD, 1, 0);
+    Layout_PlayMotion(&icon->layout, 0xD, 1, 0);
 }
 
 void TimeIcon_Update(TimeIcon *icon)
@@ -131,10 +131,10 @@ void TimeIcon_Draw(void *sArg)
 void TimeIcon_Dtor(TimeIcon *icon, int f)
 {
     if (icon) {
-        icon->vtable = (void *)TimeIcon_vtable;
+        icon->vtable = TimeIcon_vtable;
         Layout_Release(&icon->layout);
         LayoutRes_Unload(0x21);
-        __vec_delete(((char *)&icon->digits), 3, 0x50, Surface_Dtor, 0, 0);
+        __vec_delete(&icon->digits, 3, 0x50, Surface_Dtor, 0, 0);
         Layout_Delete(&icon->layout, 2);
         Task_Dtor((Task *)icon, 0);
         if (f & 1)
@@ -166,28 +166,28 @@ void TimeIcon_HideNow(TimeIcon *icon)
 TimeIcon *TimeIcon_Ctor(TimeIcon *menu)
 {
     Task_Ctor((Task *)((TimeIcon *)menu), 0);
-    ((TimeIcon *)menu)->vtable = TimeIcon_vtable;
-    Layout *layout = &((TimeIcon *)menu)->layout;
+    menu->vtable = TimeIcon_vtable;
+    Layout *layout = &menu->layout;
     Layout_Init(layout);
-    __vec_new(((TimeIcon *)menu)->digits, 3, sizeof(Surface), Surface_Ctor);
+    __vec_new(menu->digits, 3, sizeof(Surface), Surface_Ctor);
     if (!LayoutRes_Load(s_interface_cmn_i_con_tim_dat, 33, 1))
-        return ((TimeIcon *)menu);
+        return menu;
     Layout_Setup(layout, 33, 0, 16, 1, 1);
     Layout_ShowPartNamed(layout, g_TimeIconPart, 0);
     Layout_SetFlags(layout, g_LayoutHidden);
     unsigned i;
     for (i = 0; i < 3; ++i) {
-        Surface *icon = &((TimeIcon *)menu)->digits[i];
+        Surface *icon = &menu->digits[i];
         Vec2A origin;
         origin.x = 0.0f;
         origin.y = 0.0f;
         (*(Vec2A *)&icon->pos) = origin;
         icon->priority = 7;
         icon->flags |= g_SurfaceHidden;
-        Surface_SetResource((Surface *)icon, 0x100014);
+        Surface_SetResource(icon, 0x100014);
         icon->enabled = 1;
     }
     Task_AddChild((Task *)g_RootTask, (Task *)((TimeIcon *)menu));
     Task_SetPriority((Task *)((TimeIcon *)menu), 7);
-    return ((TimeIcon *)menu);
+    return menu;
 }

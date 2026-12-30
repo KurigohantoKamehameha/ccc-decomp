@@ -50,7 +50,7 @@ void Choice_Close(void)
     if (g_Choice == 0) {
         return;
     }
-    Mob_Delete((Mob *)g_Choice->mob);
+    Mob_Delete(g_Choice->mob);
     g_Choice->done = 0x1;
     g_Choice = 0;
 }
@@ -130,7 +130,7 @@ void Choice_Dtor(Choice *choice, int f)
 
 void Choice_LoadAssets(Choice *choice)
 {
-    Mob *mob = Mob_CreateOrFail(1, (Script *)LayoutRes_Get(0x41, 1), -1, 0, 0);
+    Mob *mob = Mob_CreateOrFail(1, LayoutRes_Get(0x41, 1), -1, 0, 0);
     choice->mob = mob;
     mob->packs[0] = 0x18;
     Task_AddChild(g_RootTask, (Task *)choice);
@@ -152,7 +152,7 @@ struct Model;
 inline void tint(Choice *choice, LayoutColor c)
 {
     for (int i = 0; i < choice->surface.partCount; i++) {
-        Layout_SetPartAlpha((Layout *)(Layout *)&choice->surface, i, c);
+        Layout_SetPartAlpha(&choice->surface, i, c);
     }
 }
 
@@ -163,11 +163,11 @@ void Choice_Update(Choice *card)
     if ((*(void **)&g_GameState)) {
         return;
     }
-    Choice_UpdateInput((Choice *)card);
+    Choice_UpdateInput(card);
     Mob_Update(card->mob);
     RenderTask_UpdateAll((MobLayout *)card->mob->layout);
     Mob_UpdateParts((MobLayout *)card->mob->layout, 0, 0, 0);
-    MenuIndicator_Update((Layout *)(Layout *)&card->surface);
+    MenuIndicator_Update(&card->surface);
     int part = Mob_FindPart(card->mob->layout, "cursor");
     if (part == -1) {
         return;
@@ -212,19 +212,19 @@ void Choice_Draw(Choice *choice, int i)
 void Choice_SetupParts(Choice *s0, int s1, int arg2)
 {
     for (int zi = 0; zi < s0->rowCount; zi++) {
-        int idx = Mob_FindPart((Script *)((MobLayout *)((Mob *)s0->mob)->layout), g_ChoiceBaseParts[zi]);
+        int idx = Mob_FindPart(s0->mob->layout, g_ChoiceBaseParts[zi]);
         if (idx >= 0) {
             ((MobPart *)((MobLayout *)((Mob *)s0->mob)->layout)->parts)[idx].flags =
                 ((MobPart *)((MobLayout *)((Mob *)s0->mob)->layout)->parts)[idx].flags & ~RENDER_TASK_NO_IMAGE;
         }
     }
     for (int zi = s0->rowCount; zi < 6; zi++) {
-        int idx = Mob_FindPart((Script *)((MobLayout *)((Mob *)s0->mob)->layout), g_ChoiceBaseParts[zi]);
+        int idx = Mob_FindPart(s0->mob->layout, g_ChoiceBaseParts[zi]);
         if (idx >= 0) {
             ((MobPart *)((MobLayout *)((Mob *)s0->mob)->layout)->parts)[idx].flags |= RENDER_TASK_NO_IMAGE;
         }
     }
-    int root = Mob_FindPart((Script *)((MobLayout *)((Mob *)s0->mob)->layout), "bg_00");
+    int root = Mob_FindPart(s0->mob->layout, "bg_00");
     for (int zi = 0; zi < ((MobLayout *)((Mob *)s0->mob)->layout)->count; zi++) {
         if (root == zi) {
             continue;
@@ -234,7 +234,7 @@ void Choice_SetupParts(Choice *s0, int s1, int arg2)
         Vec3A *pk_v = &v;
         v.y = (float)(s0->rowCount * -21 / 2);
         v.z = 0.0f;
-        Mob_SetPartOffset((Script *)((MobLayout *)((Mob *)s0->mob)->layout), zi, &v);
+        Mob_SetPartOffset(s0->mob->layout, zi, &v);
     }
     s0->row = s1;
     Choice_PositionCursor(s0);
@@ -249,18 +249,18 @@ void Choice_SetupParts(Choice *s0, int s1, int arg2)
 void Choice_PositionCursor(Choice *screen)
 {
     Vec4 position;
-    int part = Mob_FindPart((Script *)(((Mob *)screen->mob)->layout), "list_add");
+    int part = Mob_FindPart(screen->mob->layout, "list_add");
     position.x = 0.0f;
     position.y = (float)screen->row * 21.0f - (float)(screen->rowCount * 21 / 2);
     position.z = 0.0f;
     if (part != -1)
-        Mob_SetPartOffset((Script *)(((Mob *)screen->mob)->layout), part, &position);
-    part = Mob_FindPart((Script *)(((Mob *)screen->mob)->layout), "answer");
+        Mob_SetPartOffset(screen->mob->layout, part, &position);
+    part = Mob_FindPart(screen->mob->layout, "answer");
     if (part != -1)
-        Mob_SetPartOffset((Script *)(((Mob *)screen->mob)->layout), part, &position);
-    part = Mob_FindPart((Script *)(((Mob *)screen->mob)->layout), "cursor");
+        Mob_SetPartOffset(screen->mob->layout, part, &position);
+    part = Mob_FindPart(screen->mob->layout, "cursor");
     if (part != -1)
-        Mob_SetPartOffset((Script *)(((Mob *)screen->mob)->layout), part, &position);
+        Mob_SetPartOffset(screen->mob->layout, part, &position);
 }
 
 extern "C" {
@@ -285,10 +285,10 @@ void Choice_UpdateInput(Choice *a0)
         a0->step = 1;
         break;
     case 1:
-        if (((Mob *)a0->mob)->time == 0x700) {
+        if (a0->mob->time == 0x700) {
             PlaySeB(0xF, false);
         }
-        if (((Mob *)a0->mob)->time >= (a0->rowCount << 8) + 0xF00 || (((Mob *)a0->mob)->flags & MOB_ENDED)) {
+        if (a0->mob->time >= (a0->rowCount << 8) + 0xF00 || (a0->mob->flags & MOB_ENDED)) {
             a0->step = 10;
         }
         break;
@@ -322,10 +322,10 @@ void Choice_UpdateInput(Choice *a0)
         break;
     }
     case 0x14:
-        if (((Mob *)a0->mob)->flags & MOB_ENDED) {
+        if (a0->mob->flags & MOB_ENDED) {
             a0->flags |= 1;
             Task_SetEnabled((Task *)a0, 0);
-            MenuIndicator_Release((Layout *)((int *)&a0->surface));
+            MenuIndicator_Release(&a0->surface);
         }
         break;
     }

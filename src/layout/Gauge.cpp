@@ -59,7 +59,7 @@ void Gauge_SetImage(Gauge *gauge, int image)
 void Gauge_SetPos(Gauge *gauge, const Pos2W *pos2W)
 {
     Pos2W *delta = (Pos2W *)gauge;
-    const Pos2W *s = (const Pos2W *)pos2W;
+    const Pos2W *s = pos2W;
     *delta = *s;
 }
 

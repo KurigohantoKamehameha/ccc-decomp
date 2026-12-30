@@ -101,7 +101,7 @@ void DayEnd_StartOpen(DayEnd *dayEnd)
 void DayEnd_Unload(int p0)
 {
     Layout_Release((Layout *)(void *)((p0 + 80)));
-    Sound_FreeBank((Sound *)g_Sound, 0x7);
+    Sound_FreeBank(g_Sound, 0x7);
     TexBank_Free(0x271);
     ResTable_Remove(0x43D);
     LayoutRes_Unload(0x43D);

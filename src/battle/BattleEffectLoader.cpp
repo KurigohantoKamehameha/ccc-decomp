@@ -147,7 +147,7 @@ int BattleEffectLoader_IsVsLoaded(int a)
 
 void BattleEffectLoader_ReleaseVs(BattleEffectLoader *loader)
 {
-    int r0 = (int)BattleEffectPaths_GetVsPak(((char *)&loader->paths));
+    int r0 = (int)BattleEffectPaths_GetVsPak(&loader->paths);
     Pak_Release(r0);
 }
 

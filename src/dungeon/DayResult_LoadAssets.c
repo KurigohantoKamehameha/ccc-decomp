@@ -28,15 +28,15 @@ void DayResult_LoadAssets(void)
     ResTable_Add("interface/dayresult/0000.mob", 0x17);
     iVar1 = LayoutRes_Get(0x36, 1);
     Mob_MoveRootParts(iVar1, local_20);
-    pvVar2 = (void *)LayoutRes_Get(0x36, 1);
+    pvVar2 = LayoutRes_Get(0x36, 1);
     Mob_SetFrame(pvVar2, 0x11b);
-    pvVar2 = (void *)LayoutRes_Get(0x36, 1);
+    pvVar2 = LayoutRes_Get(0x36, 1);
     Mob_SetPriority(pvVar2, 0);
-    pvVar2 = (void *)LayoutRes_Get(0x36, 1);
+    pvVar2 = LayoutRes_Get(0x36, 1);
     LayoutScript_SetLayer(pvVar2, 1);
-    pvVar2 = (void *)0x0;
+    pvVar2 = 0x0;
     p0 = Mem_New(0xd0);
-    if (p0 != (void *)0x0) {
+    if (p0 != 0x0) {
         DayResult_Ctor(p0);
         pvVar2 = p0;
     }

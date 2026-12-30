@@ -53,7 +53,7 @@ struct C : Task {
 
 void DungeonDamage_Close(void)
 {
-    if (((C *)g_DungeonDamage)) {
+    if (g_DungeonDamage) {
         LayoutRes_Unload(0x3F);
         for (int i = 0; i < 5; i++)
             Mob_Delete((Mob *)((C *)g_DungeonDamage)->e[i].mob);

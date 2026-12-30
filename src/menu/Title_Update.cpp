@@ -26,10 +26,10 @@ void Title_Update(void *titleArg)
         Title_UpdateMenu(title);
         break;
     case 1:
-        Title_UpdateLoadSave((Title *)title);
+        Title_UpdateLoadSave(title);
         break;
     case 2:
-        Title_CheckInstall((Title *)title);
+        Title_CheckInstall(title);
         break;
     }
     if (title->state == 0) {
@@ -65,7 +65,7 @@ void Title_Update(void *titleArg)
     if (!(title->state == 1 || title->state == 2)) {
         Mob_Update(title->menuMob);
         Mob_UpdateParts((MobLayout *)title->menuMob->layout, 0, 0, 0);
-        Title_DrawPressStart((Title *)title);
+        Title_DrawPressStart(title);
     }
     if (++title->blinkFrame == 0x28)
         title->blinkFrame = 0;

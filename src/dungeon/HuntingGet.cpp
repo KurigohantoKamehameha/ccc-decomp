@@ -116,18 +116,18 @@ void HuntingGet_Unload(HuntingGet *huntingGet)
 
 static inline void Se(int id, char v = 0)
 {
-    Sound_PlaySeIndex((Sound *)g_Sound, id, v, 0, 0x7F, 0x40);
+    Sound_PlaySeIndex(g_Sound, id, v, 0, 0x7F, 0x40);
 }
 
 void HuntingGet_PlaySe(HuntingGet *huntingGet)
 {
     switch (huntingGet->state) {
     case 0:
-        if (((Mob *)huntingGet->mob)->time == 0x1B00)
+        if (huntingGet->mob->time == 0x1B00)
             Se(0x4D);
         break;
     case 1:
-        if (((Mob *)huntingGet->mob)->time == 0x1E00)
+        if (huntingGet->mob->time == 0x1E00)
             Se(0x22);
         break;
     }
@@ -136,7 +136,7 @@ void HuntingGet_PlaySe(HuntingGet *huntingGet)
 void HuntingGet_Draw(HuntingGet *huntingGet)
 {
     if (huntingGet->phase == 10)
-        Mob_Draw(((struct Mob *)huntingGet->mob)->layout, 0.0f, 0.0f, 0);
+        Mob_Draw(huntingGet->mob->layout, 0.0f, 0.0f, 0);
 }
 
 inline bool Idle()
@@ -155,11 +155,11 @@ void HuntingGet_Update(HuntingGet *huntingGet)
     case 10:
         switch (huntingGet->step) {
         case 10:
-            Mob_Play(((Mob *)huntingGet->mob), -1, HuntingGet_GetMotion(huntingGet, 0), 0);
+            Mob_Play(huntingGet->mob, -1, HuntingGet_GetMotion(huntingGet, 0), 0);
             huntingGet->step = 11;
             break;
         case 11:
-            if (((Mob *)huntingGet->mob)->flags & MOB_ENDED)
+            if (huntingGet->mob->flags & MOB_ENDED)
                 huntingGet->step = 12;
             break;
         case 12: {
@@ -169,20 +169,20 @@ void HuntingGet_Update(HuntingGet *huntingGet)
             if (g_HuntingGet->flags & 2)
                 go = true;
             if (go) {
-                Mob_Play(((Mob *)huntingGet->mob), -1, HuntingGet_GetMotion(huntingGet, 1), 0);
+                Mob_Play(huntingGet->mob, -1, HuntingGet_GetMotion(huntingGet, 1), 0);
                 huntingGet->step = 13;
             }
             break;
         }
         case 13:
-            if (((Mob *)huntingGet->mob)->flags & MOB_ENDED) {
+            if (huntingGet->mob->flags & MOB_ENDED) {
                 huntingGet->done = 1;
                 huntingGet->phase = 20;
                 return;
             }
             break;
         }
-        Mob_Update(((Mob *)huntingGet->mob));
+        Mob_Update(huntingGet->mob);
         Mob_UpdateParts((MobLayout *)(((Mob *)huntingGet->mob)->layout), 0, 0, 0);
         if (huntingGet->step == 11)
             HuntingGet_PlaySe(huntingGet);

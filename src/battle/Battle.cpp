@@ -90,8 +90,8 @@ int BattleCamera_GetMoveRow(BattleUnit *battleUnit, BattleUnit *battleUnit2)
         r = 0;
     {
         int v = r;
-        if ((BattleUnit *)battleUnit) {
-            if (((BattleUnit *)battleUnit)->kind == CHARA_ARCHER || ((BattleUnit *)battleUnit)->kind == CHARA_GILGAMESH)
+        if (battleUnit) {
+            if (battleUnit->kind == CHARA_ARCHER || battleUnit->kind == CHARA_GILGAMESH)
                 v = r + 1;
         }
         return v;
@@ -120,9 +120,9 @@ void Battle_SetupTurn(Battle *view)
             Battle_PickCmds(view, 0);
         Battle_PlaceForTurn(view);
         if (!view->turn) {
-            BattleHud_OpenCmdPanel((BattleHud *)((Hud *)view->hud), 3, 1, 0, 1);
+            BattleHud_OpenCmdPanel(view->hud, 3, 1, 0, 1);
             while (!Layout_IsMotionStop((Layout *)((Hud *)view->hud)))
-                BattleHud_Update((BattleHud *)((Hud *)view->hud));
+                BattleHud_Update(view->hud);
         }
         for (int i = 0; i < 4; i++) {
             bool has = At(view->units, i) != 0;
@@ -136,11 +136,11 @@ void Battle_SetupTurn(Battle *view)
         GameCamera_SetMode(g_Camera, 0xB, 0);
         BattleUnit_Show(*view->units, 1, 4, 0);
         if (!view->turn) {
-            BattleHud_OpenCmdPanel((BattleHud *)((Hud *)view->hud), 0, 1, 0, 1);
+            BattleHud_OpenCmdPanel(view->hud, 0, 1, 0, 1);
             if (1 == Chara_GetKind(At(view->units, 1)->actor))
                 CharaId_IsSilentServant(At(view->units, 1)->kind);
         } else
-            BattleHud_OpenCmdPanel((BattleHud *)((Hud *)view->hud), 1, 1, 0, 1);
+            BattleHud_OpenCmdPanel(view->hud, 1, 1, 0, 1);
         for (int i = 0; i < 4; i++) {
             bool has = 0 != At(view->units, i);
             if (has) {
@@ -167,7 +167,7 @@ extern int g_RollCmdActions[1];
 
 inline void Play(int id, bool ch)
 {
-    Sound_PlaySeIndex((Sound *)g_Sound, id, ch, 0, 0x7F, 0x40);
+    Sound_PlaySeIndex(g_Sound, id, ch, 0, 0x7F, 0x40);
 }
 
 inline void AddMp(Battle *battle, int i, int d)
@@ -219,12 +219,12 @@ int Battle_RollFoeCmd(Battle *battle, int side, int *act, int idx)
             r = 1;
         }
     } else {
-        BattleCmd_ChangeByInput(&battle->side[side].pickedCmd, ((BattleHud *)battle->hud));
-        if (Trig(((Pad *)&g_Pad)->btn[7].pressed)) {
-            Battle_SetCmdRolling(battle, (unsigned char)((void *)1));
+        BattleCmd_ChangeByInput(&battle->side[side].pickedCmd, battle->hud);
+        if (Trig(g_Pad.btn[7].pressed)) {
+            Battle_SetCmdRolling(battle, (unsigned char)(1));
             Battle_StartCmdRollTimer(battle, 2);
             back = 1;
-        } else if (Trig(((Pad *)&g_Pad)->btn[9].pressed)) {
+        } else if (Trig(g_Pad.btn[9].pressed)) {
             switch (battle->side[side].pickedCmd) {
             case 1:
                 r = used = 1;
@@ -243,11 +243,11 @@ int Battle_RollFoeCmd(Battle *battle, int side, int *act, int idx)
                     r = 1;
                 break;
             }
-        } else if (Trig(((Pad *)&g_Pad)->btn[11].pressed)) {
+        } else if (Trig(g_Pad.btn[11].pressed)) {
             {
-                int v = (((BattleHud *)battle->hud)->supportFlags & HUD_SUPPORT_OPEN) ^ 1;
+                int v = (battle->hud->supportFlags & HUD_SUPPORT_OPEN) ^ 1;
                 bool on = v != 0;
-                BattleHud_OpenSupport(((BattleHud *)battle->hud), on);
+                BattleHud_OpenSupport(battle->hud, on);
             }
             battle->side[side].pickedCmd = 0;
             Pad_Clear((PadRepeat *)((Pad *)&g_Pad));
@@ -422,14 +422,14 @@ bool Battle_IsFoeFlagged(void)
     int type = BattleUnit_GetCharaKind(unit);
     if (type == 1) {
         ServantParam servant;
-        ServantParam_Ctor((ServantParam *)&servant);
-        if (ServantParam_Copy((ServantParam *)&servant, BattleUnit_GetCharaId(unit), -1)) {
+        ServantParam_Ctor(&servant);
+        if (ServantParam_Copy(&servant, BattleUnit_GetCharaId(unit), -1)) {
             if (servant.rewardFlags & g_FoeFlagMask)
                 return 1;
         }
     } else if (type == 2) {
         EnemyParam enemy;
-        if (EnemyParam_Copy((EnemyParam *)&enemy, BattleUnit_GetCharaId(unit), 1)) {
+        if (EnemyParam_Copy(&enemy, BattleUnit_GetCharaId(unit), 1)) {
             if (enemy.flags & g_FoeFlagMask)
                 return 1;
         }
@@ -572,7 +572,7 @@ void Battle_Enter(Battle *battle)
         ((EnterB *)battle)->sub[i].b = -1;
     }
     new X18;
-    ((EnterB *)battle)->startVoice = -1;
+    battle->startVoice = -1;
 }
 
 void Battle_StartEffectLoad(Battle *battle)
@@ -713,7 +713,7 @@ void Battle_ResetToStart(Battle *battle)
 {
     BattleUnit *side = ((BattleUnit *)battle->units);
     BattleUnit_SetState((BattleUnit *)side->actor, 0, 0);
-    BattleUnit_SetState((BattleUnit *)side->foe, 0, 0);
+    BattleUnit_SetState(side->foe, 0, 0);
     BattleUnit_Show((BattleUnit *)side->actor, 0, 3, 0);
     BattleUnit_Show((BattleUnit *)side->actor, 1, 2, 0);
     BattleUnit_Show((BattleUnit *)side->actor, 0, 0, 0);
@@ -778,7 +778,7 @@ void Battle_Exit(Battle *battle, int f)
         BattleEffect_Close();
         Battle_ReleaseMemory();
         Battle_ClearGlobal();
-        Task_Dtor((Task *)(battle), 0);
+        Task_Dtor(battle, 0);
         if (f & 1)
             Mem_Free(battle);
     }
@@ -861,7 +861,7 @@ void Battle_Cleanup(Battle *battle)
     if (!(battle->flags & BATTLE_KEEPS_MUSIC)) {
         if (battle->savedTrack != -1) {
             int play = 1;
-            Sound_PlayVoice(g_Sound, (int)(char *)(battle->savedTrack), 0, play, (int)(void *)(30), 127);
+            Sound_PlayVoice(g_Sound, battle->savedTrack, 0, play, 30, 127);
         }
     } else {
         Sound_StopVoice(g_Sound, 0, 0);
@@ -1511,7 +1511,7 @@ void Battle_Update(Battle *battle)
         }
         if (battle->stateFlags & BATTLE_STEP_HOUGU_FIELD_END)
             Battle_EndHouguField(battle);
-        BattleFade_Update((BattleFade *)g_BattleFadeEffect);
+        BattleFade_Update(g_BattleFadeEffect);
         int v = BattleEffect_GetFieldSlot();
         if (stop) {
             if (!((unsigned char *)battle)[0x34] && v != 3 && !Game_IsCatchUpStep()) {
@@ -1657,7 +1657,7 @@ FORCE_INLINE void ApplyStartFlags(Battle *view)
 int Battle_Load(Battle *view)
 {
     int res = 0;
-    (&g_GameState)->flags |= GAME_DUNGEON;
+    g_GameState.flags |= GAME_DUNGEON;
     bool q = Has(view, 0x10), p = (view->flags & 8) != 0;
     BattleEffect_SetFieldSlot(0);
     BattleEffect_SetBaseFieldSlot(0);
@@ -2034,7 +2034,7 @@ void BattleField_ShowShape(int param_1, unsigned int name, unsigned char param_3
     new_var2 = BattleEffect_GetField(0);
     new_var = (int *)new_var2;
     piVar1 = new_var;
-    if (piVar1 != (int *)0x0) {
+    if (piVar1 != 0x0) {
         Model_ShowMesh((Model *)(((*piVar1) + (param_1 * 0x6c0)) + 0x10), (const char *)name, (0, param_3));
     }
     return;
@@ -2045,7 +2045,7 @@ void HouguField_ShowShape(int param_1, unsigned int name, unsigned char show)
     int *piVar1;
 
     piVar1 = (int *)BattleEffect_GetField(1);
-    if (piVar1 != (int *)0x0) {
+    if (piVar1 != 0x0) {
         Model_ShowMesh((Model *)(*piVar1 + param_1 * 0x6c0 + 0x10), (const char *)name, show);
     }
     return;

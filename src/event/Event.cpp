@@ -839,7 +839,7 @@ void *Event_Ctor(void *o, int a)
     for (i = 0; i < 20; i++)
         ((CtorView *)o)->hiddenActors[i] = CtorH(-1);
     Event_PrepareScript((Event *)((CtorView *)o));
-    return ((CtorView *)o);
+    return o;
 }
 
 void Event_Dtor(int p0, int p1)
@@ -937,7 +937,7 @@ void Event_LoadFiles(EventRes *eventRes)
                 EventRes_AddPicture(eventRes, cmd->data, key);
                 break;
             case 1:
-                EventRes_AddTexture(eventRes, (const char *)cmd->data, key);
+                EventRes_AddTexture(eventRes, cmd->data, key);
                 break;
             case 3:
                 EventRes_AddMotion(eventRes, cmd->data, key);
@@ -1009,7 +1009,7 @@ void Event_LoadFiles2(EventRes *eventRes)
                 EventRes_AddPicture(eventRes, cmd->data, key);
                 break;
             case 1:
-                EventRes_AddTexture(eventRes, (const char *)cmd->data, key);
+                EventRes_AddTexture(eventRes, cmd->data, key);
                 break;
             case 3:
                 EventRes_AddMotion(eventRes, cmd->data, key);
@@ -1071,7 +1071,7 @@ void Event_LoadFilesById(EventRes *eventRes, int id)
                 EventRes_AddPicture(eventRes, cmd->data, key);
                 break;
             case 1:
-                EventRes_AddTexture(eventRes, (const char *)cmd->data, key);
+                EventRes_AddTexture(eventRes, cmd->data, key);
                 break;
             case 3:
                 EventRes_AddMotion(eventRes, cmd->data, key);
@@ -1227,7 +1227,7 @@ void Event_RestoreActors(Event *event)
                 actor->scriptEntry = s;
                 Actor_SetPosVec(actor, &pos);
                 Actor_SetRotationVec(actor, &rot);
-                if (!((Q *)event)->keepActorsVisible)
+                if (!event->keepActorsVisible)
                     Actor_ShowByName(Chara_GetName(((Q *)event)->e[i].id), 0);
             }
         } else {
@@ -1257,9 +1257,9 @@ void MoveSelect_LoadAssets(void)
     ResTable_Add("interface/select/i_select.mob", 0x18);
     iVar1 = (int)LayoutRes_Get(0x41, 1);
     Mob_MoveRootParts((Script *)iVar1, (const Vec3A *)local_20);
-    pvVar2 = (void *)LayoutRes_Get(0x41, 1);
+    pvVar2 = LayoutRes_Get(0x41, 1);
     Mob_SetFrame((Script *)pvVar2, 0x112);
-    pvVar2 = (void *)LayoutRes_Get(0x41, 1);
+    pvVar2 = LayoutRes_Get(0x41, 1);
     Mob_SetPriority((Script *)pvVar2, 0xc);
     return;
 }

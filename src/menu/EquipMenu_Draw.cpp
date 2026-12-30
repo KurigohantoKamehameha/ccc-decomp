@@ -149,7 +149,7 @@ static inline void DrawIconsAndDialog(EquipMenu *menu)
     }
     for (int i = 0; i < 2; i++)
         menu->skillIcons[i].Draw();
-    PopupDialog_Draw((PopupDialog *)&menu->dialog);
+    PopupDialog_Draw(&menu->dialog);
 }
 
 static inline void PlaceListRow(
@@ -169,7 +169,7 @@ static inline void PlaceListRow(
 
 void EquipMenu_Draw(EquipMenu *menu)
 {
-    if (EquipMenu_IsState((ScreenState *)&menu->state, EquipMenu_UpdateMain_method)) {
+    if (EquipMenu_IsState(&menu->state, EquipMenu_UpdateMain_method)) {
         EquipEntry *cur = 0;
         Pos2 pos(0.0f, 0.0f);
         Layout_GetPartPos(&menu->layout, Layout_FindPart(&menu->layout, g_EquipMenuFont00Part), (Vec2 *)&pos);

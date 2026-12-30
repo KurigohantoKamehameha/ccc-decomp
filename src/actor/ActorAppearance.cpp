@@ -607,7 +607,7 @@ struct PartFade : ColorFade {
 
 void Actor_UpdatePartFades(Actor *actor)
 {
-    if ((PartFade *)actor->partFades) {
+    if (actor->partFades) {
         for (int i = 0; i < actor->partFadeCount; i++) {
             PartFade *fade = &((PartFade *)actor->partFades)[i];
             fade->Step();
@@ -1280,7 +1280,7 @@ void Actor_DrawShadow(Actor *actor)
     int *c = (int *)BgField_GetLight();
     if (c)
         alpha = (unsigned int)(c[12] >> 24 & 0xFF) / 255.0f;
-    GameCamera_ApplyViewport((GameCamera *)((char *)g_Camera), 0);
+    GameCamera_ApplyViewport(g_Camera, 0);
     Shadow_DrawOnGround((Shadow *)self->effect, (CollisionMesh *)BgField_GetShadowCollision(),
         (int *)BgField_GetShadowSeen(), (int)(((char *)g_Camera) + 0x50), &self->right,
         self->model.alpha / 255.0f * alpha * (v * v));
@@ -1348,8 +1348,7 @@ void Actor_UpdateLightTint(Actor *actor)
     } else {
         ActorColor mixed;
         int usable = 1;
-        FieldObj *obj =
-            FieldObj_FindNearest((Vec3WA *)((Vec3A *)&actor->position), 0x40001000, FIELD_OBJ_DISABLED, &dist);
+        FieldObj *obj = FieldObj_FindNearest(&actor->position, 0x40001000, FIELD_OBJ_DISABLED, &dist);
         if (obj) {
             int flags = obj->flags;
             if ((flags & FIELD_OBJ_TREASURE) && (flags & FIELD_OBJ_USED))

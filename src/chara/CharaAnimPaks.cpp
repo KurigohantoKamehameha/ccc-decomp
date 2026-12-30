@@ -35,7 +35,7 @@ void CharaAnimPaks_Dtor(CharaAnimPaks *paks, int p1)
     if ((p1 & 1) == 0) {
         return;
     }
-    Mem_Free((void *)(paks));
+    Mem_Free(paks);
 }
 
 struct E {
@@ -47,14 +47,14 @@ struct E {
 
 inline E *Data(CharaAnimPaks *paks)
 {
-    if (((E *)paks->anims))
+    if (paks->anims)
         return ((E *)paks->anims);
     return 0;
 }
 
 void CharaAnimPaks_Release(CharaAnimPaks *paks)
 {
-    if (((E *)paks->anims)) {
+    if (paks->anims) {
         delete[] Data(paks);
         paks->anims = 0;
     }
@@ -103,10 +103,10 @@ inline Entry::~Entry()
 
 MaterialAnim *CharaAnimPaks_Find(CharaAnimPaks *paks, int id)
 {
-    if (!(*(int *)&paks->file))
+    if (!paks->file)
         return 0;
     Dir st;
-    if (!AnimArc_ReadHeader((const void *)(*(int *)&paks->file), &st))
+    if (!AnimArc_ReadHeader(paks->file, &st))
         return 0;
     char name[8];
     memset(name, 0, 8);
@@ -114,7 +114,7 @@ MaterialAnim *CharaAnimPaks_Find(CharaAnimPaks *paks, int id)
     int n = CharaAnimPaks_GetCount(paks);
     for (int i = 0; i < n; i++) {
         Entry e;
-        if (AnimArc_GetEntry((void *)(*(int *)&paks->file), &e, i)) {
+        if (AnimArc_GetEntry(paks->file, &e, i)) {
             char *p = Str_FindLastChar(e.name, '/');
             if (p && !strncmp(name, p + 1, 4))
                 return (MaterialAnim *)(&((CharaAnim *)paks->anims)[i]);

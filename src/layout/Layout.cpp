@@ -1266,35 +1266,35 @@ int Layout_GetPartOffset(MobLayout *mobLayout, int a1, RenderTask *renderTask, f
     float *t2 = (float *)(((RenderTask *)renderTask)->data);
     struct MobKey *f50 = ((struct MobKey *)mobLayout->keys);
     int flag = 0;
-    if (((RenderTask *)renderTask)->parent != -1) {
-        a3[1] += (float)((struct MobPart *)mobLayout->parts)[((RenderTask *)renderTask)->parent].childOffsetY;
-        flag = ((struct MobPart *)mobLayout->parts)[((RenderTask *)renderTask)->parent].flags & RENDER_TASK_KEY_APPLIED;
+    if (renderTask->parent != -1) {
+        a3[1] += (float)(mobLayout->parts)[renderTask->parent].childOffsetY;
+        flag = (mobLayout->parts)[renderTask->parent].flags & RENDER_TASK_KEY_APPLIED;
     }
     if (f50) {
         struct MobKey *key = &f50[a1];
-        if (((key->flags & MOB_KEY_CHANGED) | flag) || (((RenderTask *)renderTask)->flags & RENDER_TASK_ALWAYS_KEYED)) {
+        if (((key->flags & MOB_KEY_CHANGED) | flag) || (renderTask->flags & RENDER_TASK_ALWAYS_KEYED)) {
             if (key->rotX != 0.0f) {
                 t1[0] += key->rotX;
-                ((RenderTask *)renderTask)->rotation[0].flags |= TASK_TRACK_USED;
+                renderTask->rotation[0].flags |= TASK_TRACK_USED;
             }
             if (key->rotY != 0.0f) {
                 t1[1] += key->rotY;
-                ((RenderTask *)renderTask)->rotation[1].flags |= TASK_TRACK_USED;
+                renderTask->rotation[1].flags |= TASK_TRACK_USED;
             }
             if (key->rotZ != 0.0f) {
                 t1[2] += key->rotZ;
-                ((RenderTask *)renderTask)->rotation[2].flags |= TASK_TRACK_USED;
+                renderTask->rotation[2].flags |= TASK_TRACK_USED;
             }
             a3[0] += key->x;
             a3[1] += key->y;
-            if (((RenderTask *)renderTask)->flags & RENDER_TASK_HAS_OFFSET) {
-                a3[0] += ((RenderTask *)renderTask)->position[0].offset;
-                a3[1] += ((RenderTask *)renderTask)->position[1].offset;
+            if (renderTask->flags & RENDER_TASK_HAS_OFFSET) {
+                a3[0] += renderTask->position[0].offset;
+                a3[1] += renderTask->position[1].offset;
             }
             t0[0] += key->scaleX;
             t0[1] += key->scaleY;
-            ((RenderTask *)renderTask)->scale[0].flags |= TASK_TRACK_USED;
-            ((RenderTask *)renderTask)->scale[1].flags |= TASK_TRACK_USED;
+            renderTask->scale[0].flags |= TASK_TRACK_USED;
+            renderTask->scale[1].flags |= TASK_TRACK_USED;
             key->flags &= ~MOB_KEY_CHANGED;
             flag = 1;
         }
@@ -1303,7 +1303,7 @@ int Layout_GetPartOffset(MobLayout *mobLayout, int a1, RenderTask *renderTask, f
     }
     if (*t2 != 0.0f) {
         t1[2] += *t2;
-        ((RenderTask *)renderTask)->rotation[2].flags |= TASK_TRACK_USED;
+        renderTask->rotation[2].flags |= TASK_TRACK_USED;
     }
     return flag;
 }
@@ -1580,7 +1580,7 @@ int Layout_DrawPartB(MobLayout *mobLayout, MobPart *mobPart, int color, int no, 
             t.w = 1.0f;
             Vfpu_Mat4Translate(&r, &r, &t);
             Vfpu_Mat4Mul(&pm, &pm, &r);
-            memcpy(&q, ((Mat44A *)&par->mtx), sizeof(Mat44A));
+            memcpy(&q, &par->mtx, sizeof(Mat44A));
             if (((Cam *)g_LayoutCamera)->scale != 1.0f)
                 Vfpu_Mat4Mul(&q, &g_LayoutCameraMatrix, &q);
             q.m[3][0] = 0.0f;
@@ -1902,7 +1902,7 @@ inline Pos2W operator+(const Pos2W &a, const Pos2W &b)
 extern void Layout_DrawTextNamed(Layout *layout, const char *part, const Vec2 *size, const char *text,
     const Vec2 *offset, int limit, unsigned int priority, unsigned int color, bool tint)
 {
-    int index = Layout_FindPart((Layout *)layout, (part));
+    int index = Layout_FindPart(layout, part);
     if (index < 0) {
         return;
     }

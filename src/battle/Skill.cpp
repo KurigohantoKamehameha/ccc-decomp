@@ -271,7 +271,7 @@ bool Skill_Apply(void *self, void *actor, SkillParams *zzr, int *type)
         break;
     case 20: {
         float atk = (float)(zzr->startHp * SkillData_Get10(zzr->id)) / 100.0f;
-        float eva = -*(float *)(int *)&zzr->targetCritMod;
+        float eva = -zzr->targetCritMod;
         int lo = ClampR((int)(256.0f - (float)Chara_GetLuck((Actor *)actor) * 0.5f + eva), 0, 256);
         int span = 257 - lo;
         Rng g;

@@ -105,7 +105,7 @@ bool SgAsset_Request(void *assetArg, int kind, int who)
         Pak_ReleaseByName((int)asset->pakName);
         Pak_Release((int)asset->pakName);
     }
-    SgAsset_Release((SgAsset *)asset);
+    SgAsset_Release(asset);
     asset->kind = kind;
     switch (who) {
     case 0:

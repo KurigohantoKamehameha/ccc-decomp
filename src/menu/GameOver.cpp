@@ -41,18 +41,18 @@ void GameOver_LoadAssets(void)
     LayoutRes_Load(s_interface_gameover_gov_loop_00_dat, 0x3E, (int)1);
     ResTable_Add(s_interface_gameover_gov_mot_mob, 0x1A);
 
-    layout = (void *)LayoutRes_Get(0x3D, 1);
+    layout = LayoutRes_Get(0x3D, 1);
     Mob_MoveRootParts((Script *)layout, (const Vec3A *)position);
-    layout = (void *)LayoutRes_Get(0x3D, 1);
+    layout = LayoutRes_Get(0x3D, 1);
     Mob_SetFrame((Script *)layout, 0x114);
-    layout = (void *)LayoutRes_Get(0x3D, 1);
+    layout = LayoutRes_Get(0x3D, 1);
     Mob_SetPriority((Script *)layout, 0xB);
 
-    layout = (void *)LayoutRes_Get(0x3E, 1);
+    layout = LayoutRes_Get(0x3E, 1);
     Mob_MoveRootParts((Script *)layout, (const Vec3A *)position);
-    layout = (void *)LayoutRes_Get(0x3E, 1);
+    layout = LayoutRes_Get(0x3E, 1);
     Mob_SetFrame((Script *)layout, 0x114);
-    layout = (void *)LayoutRes_Get(0x3E, 1);
+    layout = LayoutRes_Get(0x3E, 1);
     Mob_SetPriority((Script *)layout, 0xB);
 
     state = 0;
@@ -84,13 +84,13 @@ struct C : B {
 
 void GameOver_Unload(void)
 {
-    if (((C *)g_GameOverScreen)) {
+    if (g_GameOverScreen) {
         LayoutRes_Unload(0x3D);
         LayoutRes_Unload(0x3E);
         TexBank_Free(0x114);
         ResTable_Remove(0x1A);
-        Mob_Delete((Mob *)((C *)g_GameOverScreen)->mob);
-        Mob_Delete((Mob *)((C *)g_GameOverScreen)->loadMob);
+        Mob_Delete(g_GameOverScreen->mob);
+        Mob_Delete(g_GameOverScreen->loadMob);
         delete ((C *)g_GameOverScreen);
         g_GameOverScreen = 0;
         GameUi_SetNamePlateLayer(-1);
@@ -116,8 +116,8 @@ void *GameOver_Ctor(GameOver *over)
 {
     Task_Ctor((Task *)over, 0);
     over->vtable = &GameOver_vtable;
-    PopupDialog_CtorEx((PopupDialog *)(void *)((char *)&over->dialog), 3, 1);
-    FileBuf_Ctor((FileRef *)(void *)((char *)&over->text));
+    PopupDialog_CtorEx(&over->dialog, 3, 1);
+    FileBuf_Ctor(&over->text);
     over->mob = 0;
     over->flags = 0;
     over->step = 0;
@@ -129,7 +129,7 @@ void *GameOver_Ctor(GameOver *over)
 void GameOver_Dtor(GameOver *over, int f)
 {
     if (over) {
-        over->vtable = (void *)GameOver_vtable;
+        over->vtable = GameOver_vtable;
         FileBuf_Release((FileBuffer *)&over->text);
         FileBuf_Dtor((int)((char *)&over->text), 2);
         PopupDialog_Dtor(&over->dialog, 2);
@@ -177,7 +177,7 @@ bool GameOver_Create(void)
 
 void GameOver_Destroy(void)
 {
-    if (((Task *)g_GameOver)) {
+    if (g_GameOver) {
         delete ((Task *)g_GameOver);
         g_GameOver = 0;
     }
@@ -225,7 +225,7 @@ void GameOver_Draw(void)
 
 void GameOver_RequestPack(void)
 {
-    Pak_Request((const char *)("pack/gameover"), 0, -1, 0, 0);
+    Pak_Request("pack/gameover", 0, -1, 0, 0);
 }
 
 int GameOver_LoadIfReady(void *arg0)

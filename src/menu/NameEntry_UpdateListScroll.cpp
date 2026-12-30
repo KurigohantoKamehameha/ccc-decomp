@@ -95,15 +95,15 @@ void NameEntry_UpdateListScroll(NameEntry *entry)
         return;
     if (entry->tableOpen != 1)
         return;
-    int up = ((int *)&g_Pad.f0)[9] == 0;
+    int up = (&g_Pad.f0)[9] == 0;
     int upR = Pad_IsMenuRepeat((PadRepeat *)&g_Pad, 3);
-    int dn = ((int *)&g_Pad.f0)[13] == 0;
+    int dn = (&g_Pad.f0)[13] == 0;
     int dnR = Pad_IsMenuRepeat((PadRepeat *)&g_Pad, 5);
     int old = entry->cur.row;
     MoveBetweenRows(entry, up, upR, dn, dnR, old);
-    int right = ((int *)&g_Pad.f0)[11] == 0;
+    int right = (&g_Pad.f0)[11] == 0;
     int rightR = Pad_IsMenuRepeat((PadRepeat *)&g_Pad, 4);
-    int left = ((int *)&g_Pad.f0)[7] == 0;
+    int left = (&g_Pad.f0)[7] == 0;
     int leftR = Pad_IsMenuRepeat((PadRepeat *)&g_Pad, 2);
     int col = entry->cur.col;
     int moved = 0;
@@ -122,7 +122,7 @@ void NameEntry_UpdateListScroll(NameEntry *entry)
                     if (CharTable_GetRowLength(entry->kanjiTable, r[0]) >= 100) {
                         if (entry->cur.col >= 4) {
                             entry->kanjiScroll++;
-                            int max = NameEntry_GetScrollRows((NameEntry *)entry);
+                            int max = NameEntry_GetScrollRows(entry);
                             if (max < entry->kanjiScroll) {
                                 if (right) {
                                     entry->cur.col = 0;
@@ -162,7 +162,7 @@ void NameEntry_UpdateListScroll(NameEntry *entry)
                     if (entry->kanjiScroll < 0) {
                         if (left) {
                             entry->cur.col = 4;
-                            entry->kanjiScroll = NameEntry_GetScrollRows((NameEntry *)entry);
+                            entry->kanjiScroll = NameEntry_GetScrollRows(entry);
                             ScrollBar_ToEnd((ScrollBar *)bar);
                         } else {
                             entry->kanjiScroll = 0;

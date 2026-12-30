@@ -290,9 +290,9 @@ inline float GetTimeLeft(const Actor *actor)
 {
     if (!actor->model.motion)
         return 0.0f;
-    if (!(actor->model.frame < Motion_GetLength((Motion *)actor->model.motion)))
+    if (!(actor->model.frame < Motion_GetLength(actor->model.motion)))
         return 0.0f;
-    return Motion_GetLength((Motion *)actor->model.motion) - actor->model.frame;
+    return Motion_GetLength(actor->model.motion) - actor->model.frame;
 }
 
 inline bool IsPressed(const PadButton &button)
@@ -302,7 +302,7 @@ inline bool IsPressed(const PadButton &button)
 
 inline void PlaySe(int id, bool ch)
 {
-    Sound_PlaySeIndex((Sound *)g_Sound, id, ch, 0, 0x7F, 0x40);
+    Sound_PlaySeIndex(g_Sound, id, ch, 0, 0x7F, 0x40);
 }
 
 inline int GetWalkOrRun(Actor *actor)
@@ -1629,7 +1629,7 @@ void Actor_ResetAiDash(Actor *actor)
 {
     actor->dashTimer = PickDashDelay(actor->aiParams);
     actor->aiFlags &= ~ACTOR_AI_DASH;
-    if ((void *)actor->fx) {
+    if (actor->fx) {
         FieldEffect_Delete((int)((void *)actor->fx));
         actor->fx = 0;
     }
@@ -1708,7 +1708,7 @@ inline int PickInRange(int max, int min)
 
 void Actor_UpdateAi(Actor *actor)
 {
-    if (!((*(int *)&g_GameState.flags) & GAME_DUNGEON))
+    if (!((g_GameState.flags) & GAME_DUNGEON))
         return;
     if (!(actor->flags & ACTOR_ALWAYS_ACTIVE) && (actor->fadeStep == ACTOR_FADE_STEPS || (actor->flags & ACTOR_CULLED)))
         return;
@@ -1855,7 +1855,7 @@ static inline void LeaveCurrentZone(Actor *actor, int force, Script *script, Vec
 void Actor_UpdateTriggerZone(Actor *actor, int force)
 {
     using namespace vec_ops;
-    Script *script = (Script *)Field_GetScript();
+    Script *script = Field_GetScript();
     int hasDesign = BgField_GetDesign();
     TriggerZone *best = 0;
     float nearest = 999999.9f;
@@ -1985,7 +1985,7 @@ void Actor_UpdateTriggerZone(Actor *actor, int force)
 
 void Actor_EnterTriggerZone(Actor *actor)
 {
-    Script *script = (Script *)Field_GetScript();
+    Script *script = Field_GetScript();
     int hasDesign = BgField_GetDesign();
     if (actor->stateFlags & ACTOR_STATE_BUSY)
         return;
@@ -2056,7 +2056,7 @@ void Actor_SwapWithPartner(const AnyVec3 *source, const AnyVec3 *target, Actor *
         Sub(toPartner, *(const Pos3W *)source, *(Pos3W *)&actor->partner->position);
         if (LengthSquared(toActor) < LengthSquared(toPartner)) {
             Pos3W delta = *(Pos3W *)&actor->partner->position;
-            Actor_SetPosVec(actor->partner, (Pos3W *)&actor->position);
+            Actor_SetPosVec(actor->partner, &actor->position);
             Actor_SetPosVec(actor, &delta);
             Sub(t, *(const Pos3W *)target, *(Pos3W *)&actor->position);
             delta = t;
@@ -2133,7 +2133,7 @@ int Actor_IsTargetInView(Actor *actor, float fov)
     Vec3WA forward;
     Vec3WA toGoal;
     Actor_GetPos(actor, &forward);
-    toGoal = *(Vec3WA *)&actor->aiPos;
+    toGoal = actor->aiPos;
     toGoal.y += 2.0f;
     SubThrough(&toGoal, &toGoal, &forward, &temp);
     NormalizeThrough(&toGoal, &toGoal, &temp);

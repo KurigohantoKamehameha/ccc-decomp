@@ -211,7 +211,7 @@ int Osioki_IsBusy(void)
     if (g_Osioki == 0) {
         return 0;
     }
-    int result = Osioki_GetModeDone((void *)g_Osioki);
+    int result = Osioki_GetModeDone(g_Osioki);
     return ((unsigned int)result < 1);
 }
 
@@ -221,15 +221,15 @@ void *Osioki_Ctor(void *oArg, int k)
     int i;
     Task_Ctor((Task *)osioki, 0);
     osioki->vtable = Osioki_vtable;
-    Layout_Init((Layout *)((char *)&osioki->startLayout));
-    Layout_Init((Layout *)((char *)&osioki->selectLayout));
-    Layout_Init((Layout *)((char *)&osioki->cursorLayout));
-    Layout_Init((Layout *)((char *)&osioki->filterLayout));
-    Layout_Init((Layout *)((char *)&osioki->charaLayout));
-    Layout_Init((Layout *)((char *)&osioki->sgLayout));
-    Layout_Init((Layout *)((char *)&osioki->hpLayout));
-    FileBuf_Ctor((FileRef *)((char *)&osioki->text));
-    OsiokiState_Ctor((StateOf<OsiokiParams> *)((char *)&osioki->state));
+    Layout_Init(&osioki->startLayout);
+    Layout_Init(&osioki->selectLayout);
+    Layout_Init(&osioki->cursorLayout);
+    Layout_Init(&osioki->filterLayout);
+    Layout_Init(&osioki->charaLayout);
+    Layout_Init(&osioki->sgLayout);
+    Layout_Init(&osioki->hpLayout);
+    FileBuf_Ctor(&osioki->text);
+    OsiokiState_Ctor((StateOf<OsiokiParams> *)(&osioki->state));
     osioki->mode = -1;
     osioki->modeStep = 0;
     osioki->charaId = k;
@@ -239,7 +239,7 @@ void *Osioki_Ctor(void *oArg, int k)
     osioki->hpAnim = -1;
     osioki->hp = 3;
     osioki->damage = 0;
-    __vec_new(((char *)&osioki->hearts), 3, 0x1F0, OsiokiPaths_Ctor);
+    __vec_new(&osioki->hearts, 3, 0x1F0, OsiokiPaths_Ctor);
     osioki->effectPack = 0;
     osioki->f924 = 6;
     osioki->f928 = 6;
@@ -247,7 +247,7 @@ void *Osioki_Ctor(void *oArg, int k)
     osioki->openedEffects = 0;
     Task_AddChild(g_RootTask, (Task *)osioki);
     Task_SetPriority((Task *)osioki, 7);
-    Osioki_SetState((ScreenState *)((char *)&osioki->state), Osioki_LoadPack_method, 0);
+    Osioki_SetState(&osioki->state, Osioki_LoadPack_method, 0);
     g_OsiokiHp = osioki->hp;
     return osioki;
 }
@@ -255,8 +255,8 @@ void *Osioki_Ctor(void *oArg, int k)
 void Osioki_Dtor(Osioki *osioki, int f)
 {
     if (osioki) {
-        osioki->vtable = (void *)Osioki_vtable;
-        OsiokiState_Dtor(((char *)&osioki->state), 2);
+        osioki->vtable = Osioki_vtable;
+        OsiokiState_Dtor(&osioki->state, 2);
         FileBuf_Dtor((int)((char *)&osioki->text), 2);
         Layout_Delete(&osioki->hpLayout, 2);
         Layout_Delete(&osioki->sgLayout, 2);
@@ -290,16 +290,16 @@ void Osioki_UpdateMain(Osioki *menu)
 {
     switch (menu->mode) {
     case 0:
-        Osioki_UpdateMode0((Osioki *)menu);
+        Osioki_UpdateMode0(menu);
         return;
     case 1:
-        Osioki_UpdateMode1((Osioki *)menu);
+        Osioki_UpdateMode1(menu);
         return;
     case 2:
-        Osioki_UpdateMode2((Osioki *)menu);
+        Osioki_UpdateMode2(menu);
         return;
     case 3:
-        Osioki_UpdateMode3((Osioki *)menu);
+        Osioki_UpdateMode3(menu);
         return;
     case 4:
         Osioki_UpdateMode4(menu);
@@ -313,16 +313,16 @@ void Osioki_UpdateMain(Osioki *menu)
         Osioki_UpdateChoice(menu);
         return;
     case 9:
-        Osioki_UpdateMode9((Osioki *)menu);
+        Osioki_UpdateMode9(menu);
         return;
     case 10:
-        Osioki_UpdateMode10((Osioki *)menu);
+        Osioki_UpdateMode10(menu);
         return;
     case 11:
         Osioki_UpdateMode11(menu);
         return;
     case 12:
-        Osioki_UpdateMode12((Osioki *)menu);
+        Osioki_UpdateMode12(menu);
         break;
     }
 }
@@ -353,13 +353,13 @@ extern const ScreenStateFunc Osioki_ReleasePack_method;
 void Osioki_Unload(Osioki *screen)
 
 {
-    Layout_Release((Layout *)(void *)((char *)&screen->startLayout));
-    Layout_Release((Layout *)(void *)((char *)&screen->cursorLayout));
-    Layout_Release((Layout *)(void *)((char *)&screen->selectLayout));
-    Layout_Release((Layout *)(void *)((char *)&screen->filterLayout));
-    Layout_Release((Layout *)(void *)((char *)&screen->charaLayout));
-    Layout_Release((Layout *)(void *)((char *)&screen->sgLayout));
-    Layout_Release((Layout *)(void *)((char *)&screen->hpLayout));
+    Layout_Release(&screen->startLayout);
+    Layout_Release(&screen->cursorLayout);
+    Layout_Release(&screen->selectLayout);
+    Layout_Release(&screen->filterLayout);
+    Layout_Release(&screen->charaLayout);
+    Layout_Release(&screen->sgLayout);
+    Layout_Release(&screen->hpLayout);
     if (screen->effectPack) {
         EffectSystem_RemovePack((int)screen->effectPack);
         File_Free(screen->effectPack);
@@ -384,7 +384,7 @@ void Osioki_Unload(Osioki *screen)
     LayoutRes_Unload(0x432);
     ((int *)&g_OsiokiText)[0] = 0;
     ((int *)&g_OsiokiText)[1] = 0;
-    Osioki_SetState((ScreenState *)(void *)((char *)&screen->state), Osioki_ReleasePack_method, '\0');
+    Osioki_SetState(&screen->state, Osioki_ReleasePack_method, '\0');
 }
 
 extern const ScreenStateFunc Osioki_Finish_method;
@@ -507,16 +507,16 @@ void Osioki_UpdateMode3(Osioki *screen)
 
 void Osioki_UpdateMode4(Osioki *screen)
 {
-    Osioki_UpdateOneChoice((Osioki *)screen);
+    Osioki_UpdateOneChoice(screen);
 }
 
 void Osioki_UpdateChoice(Osioki *osioki)
 {
     if (osioki->modeStep == 0) {
-        Osioki_UpdateTwoChoices((Osioki *)osioki);
+        Osioki_UpdateTwoChoices(osioki);
         return;
     }
-    Osioki_UpdateOneChoice((Osioki *)osioki);
+    Osioki_UpdateOneChoice(osioki);
 }
 
 void Osioki_UpdateMode9(Osioki *screen)
@@ -573,7 +573,7 @@ void Osioki_UpdateMode11(Osioki *osioki)
             r.f9 = osioki->params.f9;
             r.ready = 1;
             r.cursorState = 10;
-            void *seq = ((char *)&osioki->state);
+            void *seq = &osioki->state;
             Osioki_SetParam(seq, &r);
             Osioki_SetPhase((ScreenState *)seq, 1);
         }
@@ -587,7 +587,7 @@ void Osioki_UpdateMode11(Osioki *osioki)
             OsiokiParams *rPtr = &r;
             void *seq = 0;
             r.ready = 1;
-            seq = ((char *)&osioki->state);
+            seq = &osioki->state;
             Osioki_SetParam(seq, rPtr);
             Osioki_SetPhase((ScreenState *)seq, 3);
         }
@@ -660,7 +660,7 @@ void Osioki_UpdateOneChoice(Osioki *screen)
             break;
         }
         Layout_SetFlags(front, g_LayoutHidden);
-        Osioki_ToggleLayoutFlags((Osioki *)screen, 0);
+        Osioki_ToggleLayoutFlags(screen, 0);
         local.selection.cursor = screen->params.cursor;
         local.selection.cursorState = screen->params.cursorState;
         local.selection.f9 = screen->params.f9;
@@ -690,31 +690,31 @@ int Osioki_GetModeDone(void *osioki)
 
 void Osioki_ShowOneChoice(Osioki *osioki)
 {
-    Layout_ClearFlags((Layout *)((char *)&osioki->filterLayout), g_LayoutHidden);
-    Layout_ClearFlags((Layout *)((char *)&osioki->selectLayout), g_LayoutHidden);
-    Layout_ClearFlags((Layout *)((char *)&osioki->cursorLayout), g_LayoutHidden);
-    Layout_PlayMotion((Layout *)((char *)&osioki->filterLayout), 0xB, 0, 0);
-    Layout_PlayMotion((Layout *)((char *)&osioki->selectLayout), 2, 0, 0);
+    Layout_ClearFlags(&osioki->filterLayout, g_LayoutHidden);
+    Layout_ClearFlags(&osioki->selectLayout, g_LayoutHidden);
+    Layout_ClearFlags(&osioki->cursorLayout, g_LayoutHidden);
+    Layout_PlayMotion(&osioki->filterLayout, 0xB, 0, 0);
+    Layout_PlayMotion(&osioki->selectLayout, 2, 0, 0);
 }
 
 void Osioki_ShowTwoChoices(Osioki *osioki)
 {
-    Layout_ClearFlags((Layout *)((char *)&osioki->filterLayout), g_LayoutHidden);
-    Layout_ClearFlags((Layout *)((char *)&osioki->selectLayout), g_LayoutHidden);
-    Layout_ClearFlags((Layout *)((char *)&osioki->cursorLayout), g_LayoutHidden);
-    Layout_PlayMotion((Layout *)((char *)&osioki->filterLayout), 0xB, 0, 0);
-    Layout_PlayMotion((Layout *)((char *)&osioki->selectLayout), 3, 0, 0);
+    Layout_ClearFlags(&osioki->filterLayout, g_LayoutHidden);
+    Layout_ClearFlags(&osioki->selectLayout, g_LayoutHidden);
+    Layout_ClearFlags(&osioki->cursorLayout, g_LayoutHidden);
+    Layout_PlayMotion(&osioki->filterLayout, 0xB, 0, 0);
+    Layout_PlayMotion(&osioki->selectLayout, 3, 0, 0);
 }
 
 void Osioki_PlayMotion12(Osioki *osioki)
 {
-    Layout_ClearFlags((Layout *)((char *)&osioki->hpLayout), g_LayoutHidden);
-    Layout_PlayMotion((Layout *)((char *)&osioki->hpLayout), 0xC, 1, 0);
+    Layout_ClearFlags(&osioki->hpLayout, g_LayoutHidden);
+    Layout_PlayMotion(&osioki->hpLayout, 0xC, 1, 0);
 }
 
 void Osioki_PlayMotion14(Osioki *osioki)
 {
-    Layout_PlayMotion((Layout *)((char *)&osioki->hpLayout), 0xE, 1, 0);
+    Layout_PlayMotion(&osioki->hpLayout, 0xE, 1, 0);
 }
 
 int Osioki_IsHpMotionDone(Osioki *osioki)
@@ -818,9 +818,9 @@ void *Osioki_MakeDatPath(Osioki *osioki, int arg1)
     if (result == 0) {
         return 0;
     }
-    memset((&g_OsiokiDatPath), 0, 0x40);
-    sprintf((char *)(&g_OsiokiDatPath), (const char *)(&s_sos_s_dat), (&s_interface_osioki), result);
-    return (&g_OsiokiDatPath);
+    memset(&g_OsiokiDatPath, 0, 0x40);
+    sprintf((char *)(&g_OsiokiDatPath), (const char *)(&s_sos_s_dat), &s_interface_osioki, result);
+    return &g_OsiokiDatPath;
 }
 
 void *Osioki_MakeTxbPath(Osioki *osioki, int arg1)
@@ -829,14 +829,14 @@ void *Osioki_MakeTxbPath(Osioki *osioki, int arg1)
     if (result == 0) {
         return 0;
     }
-    memset((&g_OsiokiTxbPath), 0, 0x40);
-    sprintf((char *)(&g_OsiokiTxbPath), (const char *)(&s_sos_s_txb), (&s_interface_osioki), result);
-    return (&g_OsiokiTxbPath);
+    memset(&g_OsiokiTxbPath, 0, 0x40);
+    sprintf((char *)(&g_OsiokiTxbPath), (const char *)(&s_sos_s_txb), &s_interface_osioki, result);
+    return &g_OsiokiTxbPath;
 }
 
 const char *Osioki_GetCharaCode(Osioki *osioki, int arg1)
 {
-    return SgEntry_GetCharaCode((int)(*(void **)&osioki->charaId));
+    return SgEntry_GetCharaCode((int)(osioki->charaId));
 }
 
 struct __attribute__((aligned(16))) VZ : Vec2WA {
@@ -1102,7 +1102,7 @@ void Osioki_UpdateTwoChoices(Osioki *screen)
             break;
         }
         Layout_SetFlags(&screen->selectLayout, g_LayoutHidden);
-        Osioki_ToggleLayoutFlags((Osioki *)screen, 0);
+        Osioki_ToggleLayoutFlags(screen, 0);
         FinishedChoice next(screen->params);
         next.params.ready = 1;
         ScreenState *state = &screen->state;
@@ -1132,7 +1132,7 @@ void Osioki_StartMode(Osioki *osioki, int kind, int modeStep, int b, int c, int 
     osioki->f928 = c;
     switch (kind) {
     case 0: {
-        Layout *layout = (Layout *)((char *)&osioki->startLayout);
+        Layout *layout = &osioki->startLayout;
         Layout_ClearFlags(layout, (unsigned int)g_LayoutHidden);
         Layout_PlayMotion(layout, 15, 0, 0);
         Layout_ShowPartNamed(&osioki->selectLayout, s_bg_00, 0);
@@ -1171,7 +1171,7 @@ void Osioki_StartMode(Osioki *osioki, int kind, int modeStep, int b, int c, int 
         Layout_SetFlags(&osioki->filterLayout, (unsigned int)g_LayoutHidden);
         Layout_SetFlags(&osioki->selectLayout, (unsigned int)g_LayoutHidden);
         Layout_SetFlags(&osioki->cursorLayout, (unsigned int)g_LayoutHidden);
-        Layout *layout = (Layout *)((char *)&osioki->charaLayout);
+        Layout *layout = &osioki->charaLayout;
         Layout_ClearFlags(layout, (unsigned int)g_LayoutHidden);
         Layout_PlayMotion(layout, 7, 0, 0);
         break;
@@ -1180,7 +1180,7 @@ void Osioki_StartMode(Osioki *osioki, int kind, int modeStep, int b, int c, int 
         Layout_SetFlags(&osioki->filterLayout, (unsigned int)g_LayoutHidden);
         Layout_SetFlags(&osioki->selectLayout, (unsigned int)g_LayoutHidden);
         Layout_SetFlags(&osioki->cursorLayout, (unsigned int)g_LayoutHidden);
-        Layout *layout = (Layout *)((char *)&osioki->charaLayout);
+        Layout *layout = &osioki->charaLayout;
         Layout_ClearFlags(layout, (unsigned int)g_LayoutHidden);
         Layout_PlayMotion(layout, 8, 0, 0);
         break;
@@ -1189,7 +1189,7 @@ void Osioki_StartMode(Osioki *osioki, int kind, int modeStep, int b, int c, int 
         Layout_SetFlags(&osioki->filterLayout, (unsigned int)g_LayoutHidden);
         Layout_SetFlags(&osioki->selectLayout, (unsigned int)g_LayoutHidden);
         Layout_SetFlags(&osioki->cursorLayout, (unsigned int)g_LayoutHidden);
-        Layout *layout = (Layout *)((char *)&osioki->charaLayout);
+        Layout *layout = &osioki->charaLayout;
         Layout_ClearFlags(layout, (unsigned int)g_LayoutHidden);
         Layout_PlayMotion(layout, 16, 0, 0);
         break;
@@ -1198,7 +1198,7 @@ void Osioki_StartMode(Osioki *osioki, int kind, int modeStep, int b, int c, int 
         Layout_SetFlags(&osioki->filterLayout, (unsigned int)g_LayoutHidden);
         Layout_SetFlags(&osioki->selectLayout, (unsigned int)g_LayoutHidden);
         Layout_SetFlags(&osioki->cursorLayout, (unsigned int)g_LayoutHidden);
-        Layout *layout = (Layout *)((char *)&osioki->charaLayout);
+        Layout *layout = &osioki->charaLayout;
         Layout_ClearFlags(layout, (unsigned int)g_LayoutHidden);
         Layout_PlayMotion(layout, 9, 0, 0);
         break;
@@ -1329,15 +1329,15 @@ void Osioki_Update(Osioki *osioki)
 {
     if (!Backlog_IsOpen())
         Osioki_CallState(&osioki->state, osioki);
-    Layout_Update((Layout *)&osioki->sgLayout);
-    Layout_Update((Layout *)&osioki->charaLayout);
-    Layout_Update((Layout *)&osioki->filterLayout);
-    Layout_Update((Layout *)&osioki->selectLayout);
-    Layout_Update((Layout *)&osioki->cursorLayout);
-    Layout_Update((Layout *)&osioki->startLayout);
-    Layout_Update((Layout *)&osioki->hpLayout);
+    Layout_Update(&osioki->sgLayout);
+    Layout_Update(&osioki->charaLayout);
+    Layout_Update(&osioki->filterLayout);
+    Layout_Update(&osioki->selectLayout);
+    Layout_Update(&osioki->cursorLayout);
+    Layout_Update(&osioki->startLayout);
+    Layout_Update(&osioki->hpLayout);
     if (osioki->hpAnim == 0) {
-        void *h = Layout_GetMob((Layout *)&osioki->hpLayout);
+        void *h = Layout_GetMob(&osioki->hpLayout);
         if (h) {
             MobPart *part = (MobPart *)LayoutMob_GetPartNamed((Mob *)h, s_os_hp_00);
             if (part) {
@@ -1357,7 +1357,7 @@ void Osioki_Update(Osioki *osioki)
                 }
             }
         }
-        if (Layout_IsMotionStop((Layout *)&osioki->hpLayout)) {
+        if (Layout_IsMotionStop(&osioki->hpLayout)) {
             osioki->hpAnim = -1;
             for (unsigned int i = 0; i < 3; i++) {
                 if (osioki->hearts[i].used)
@@ -1365,7 +1365,7 @@ void Osioki_Update(Osioki *osioki)
             }
         }
     }
-    void *h = Layout_GetMob((Layout *)&osioki->hpLayout);
+    void *h = Layout_GetMob(&osioki->hpLayout);
     if (h) {
         Apply(h, &osioki->hearts[0], g_OsiokiOsHp01Part);
         Apply(h, &osioki->hearts[1], g_OsiokiOsHp02Part);
@@ -1374,7 +1374,7 @@ void Osioki_Update(Osioki *osioki)
     OsiokiParams cur(osioki->params);
     if (osioki->mode == 4 || osioki->mode == 5 || osioki->mode == 6 || osioki->mode == 7 || osioki->mode == 8 ||
         osioki->mode == 13 || osioki->mode == 14) {
-        Layout *layout = (Layout *)&osioki->selectLayout;
+        Layout *layout = &osioki->selectLayout;
         Pos2W p(0.0f, 0.0f);
         Layout_GetPartPos(layout, Layout_FindPart(layout, s_cursor00), (Vec2 *)&p);
         p.y += cur.cursor * 21.0f;

@@ -71,18 +71,18 @@ void DungeonHud_Open(void)
     LayoutRes_Load("interface/dungeon/i_dun_mass.dat", 0x2A, (int)1);
     ResTable_Add("interface/dungeon/i_dun.mob", 0x14);
 
-    layout = (void *)LayoutRes_Get(0x29, 1);
+    layout = LayoutRes_Get(0x29, 1);
     Mob_MoveRootParts((Script *)layout, (const Vec3A *)position);
-    layout = (void *)LayoutRes_Get(0x29, 1);
+    layout = LayoutRes_Get(0x29, 1);
     Mob_SetFrame((Script *)layout, 0x19);
-    layout = (void *)LayoutRes_Get(0x29, 1);
+    layout = LayoutRes_Get(0x29, 1);
     Mob_SetPriority((Script *)layout, 6);
 
-    layout = (void *)LayoutRes_Get(0x2A, 1);
+    layout = LayoutRes_Get(0x2A, 1);
     Mob_MoveRootParts((Script *)layout, (const Vec3A *)position);
-    layout = (void *)LayoutRes_Get(0x2A, 1);
+    layout = LayoutRes_Get(0x2A, 1);
     Mob_SetFrame((Script *)layout, 0x19);
-    layout = (void *)LayoutRes_Get(0x2A, 1);
+    layout = LayoutRes_Get(0x2A, 1);
     Mob_SetPriority((Script *)layout, 5);
 
     hud = 0;
@@ -108,15 +108,15 @@ struct C : Task {
 
 void DungeonHud_Close(void)
 {
-    if (((C *)g_DungeonHud)) {
+    if (g_DungeonHud) {
         LayoutRes_Unload(0x29);
         LayoutRes_Unload(0x2A);
         TexBank_Free(0x19);
         TexBank_Free(0x1C);
         TexBank_Free(0x116);
         ResTable_Remove(0x14);
-        Mob_Delete((Mob *)((C *)g_DungeonHud)->statusMob);
-        Mob_Delete((Mob *)((C *)g_DungeonHud)->logMob);
+        Mob_Delete(g_DungeonHud->statusMob);
+        Mob_Delete(g_DungeonHud->logMob);
         delete ((C *)g_DungeonHud);
         g_DungeonHud = 0;
     }
@@ -290,7 +290,7 @@ void DungeonHud_PushCharaMsg(int p0)
     if (g_DungeonHud == 0) {
         return;
     }
-    DungeonLog_PushCharaMsg((void *)g_DungeonHud, p0, p0);
+    DungeonLog_PushCharaMsg(g_DungeonHud, p0, p0);
 }
 
 int DungeonHud_IsTalking(void)
@@ -407,7 +407,7 @@ void *DungeonHud_Ctor(void *o)
         Surface_SetResource(it, 0x100014);
         it->enabled = 1;
     }
-    return ((Obj *)o);
+    return o;
 }
 
 void DungeonHud_Dtor(DungeonHud *dungeonHud, int flags)
@@ -418,7 +418,7 @@ void DungeonHud_Dtor(DungeonHud *dungeonHud, int flags)
         Minimap_Release((MinimapMarks *)&dungeonHud->minimapFlags);
         PopupDialog_Dtor((PopupDialog *)dungeonHud->messagePopup, 2);
         FileBuf_Dtor((int)&dungeonHud->text, 2);
-        __vec_delete(dungeonHud->items, 3, sizeof(Surface), (void *)Surface_Dtor, 0, 0);
+        __vec_delete(dungeonHud->items, 3, sizeof(Surface), Surface_Dtor, 0, 0);
         Task_Dtor((Task *)dungeonHud, 0);
         if (flags & 1)
             Mem_Free(dungeonHud);
@@ -456,12 +456,12 @@ void DungeonHud_Update(DungeonHud *dungeonHud)
             dungeonHud->flags ^= DUNGEON_HUD_MAP_TOGGLED_OFF;
             ((Holder *)(g_DungeonHud->statusMob))->map->data->flags ^= 4;
         }
-        Mob_Update((dungeonHud->logMob));
+        Mob_Update(dungeonHud->logMob);
         DungeonLog_Update(dungeonHud);
         DungeonHud_UpdateMessage(dungeonHud);
     }
     if ((dungeonHud->flags & DUNGEON_HUD_NO_STATUS) == 0) {
-        Mob_Update((dungeonHud->statusMob));
+        Mob_Update(dungeonHud->statusMob);
         DungeonHud_UpdateGauges(dungeonHud);
         Mob_UpdateParts((MobLayout *)(dungeonHud->statusMob->layout), 0, 0, 0);
     }
@@ -720,11 +720,11 @@ void DungeonHud_Draw(DungeonHud *dungeonHud)
     if (dungeonHud->flags & DUNGEON_HUD_SUSPENDED)
         return;
     if (!(dungeonHud->flags & DUNGEON_HUD_NO_STATUS)) {
-        int idx = LayoutMob_FindPart(((Mob *)dungeonHud->statusMob), "sg_bg");
+        int idx = LayoutMob_FindPart(dungeonHud->statusMob, "sg_bg");
         AssetSelection sel;
         sel = SgList_GetCurrent();
         LayoutMob_ShowPart(((Mob *)dungeonHud->statusMob), (void *)idx, sel.unlocked);
-        Mob_Draw(((Mob *)dungeonHud->statusMob)->layout, 0, 0.0f, 0.0f);
+        Mob_Draw(dungeonHud->statusMob->layout, 0, 0.0f, 0.0f);
         DungeonHud_DrawCounters(dungeonHud);
         SgEntry_Dtor(&sel, 2);
     }

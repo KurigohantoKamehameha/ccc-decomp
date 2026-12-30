@@ -31,7 +31,7 @@ bool Mission_Open(int a)
         Mission *r = 0;
         Mission *p = (Mission *)Mem_New(0xE0);
         if (p) {
-            Mission_Ctor((Mission *)p, a);
+            Mission_Ctor(p, a);
             r = p;
         }
         g_Mission = r;
@@ -73,7 +73,7 @@ int Mission_Ctor(Mission *mission, unsigned int kind)
 {
     Task_Ctor((Task *)mission, 0);
     mission->vtable = &Mission_vtable;
-    Layout_Init((Layout *)((char *)&mission->layout));
+    Layout_Init(&mission->layout);
     MissionState_Ctor(&mission->state);
     mission->kind = kind;
     mission->fCC = 0;
@@ -88,7 +88,7 @@ void Mission_Dtor(Mission *mission, int f)
 {
     if (mission) {
         mission->vtable = Mission_vtable;
-        MissionState_Dtor(((char *)&mission->state), 2);
+        MissionState_Dtor(&mission->state, 2);
         Layout_Delete(&mission->layout, 2);
         Task_Dtor((Task *)mission, 0);
         if (f & 1)
@@ -102,8 +102,8 @@ void Mission_LoadAssets(Mission *mission)
     char *request;
     if (mission->state.phase)
         return;
-    assets = (&g_MissionText);
-    (&g_MissionText)->data = 0;
+    assets = &g_MissionText;
+    g_MissionText.data = 0;
     assets->size = 0;
 
     int loaded = (int)LayoutRes_Load(s_interface_mission_mission_dat, 0x43E, (int)1);
@@ -150,7 +150,7 @@ void Mission_UpdateMotion(Mission *menu)
 
 void Mission_Unload(Mission *mission)
 {
-    Layout_Release((Layout *)(void *)(((char *)&mission->layout)));
+    Layout_Release(&mission->layout);
     TexBank_Free(0x272);
     ResTable_Remove(0x43E);
     LayoutRes_Unload(0x43E);

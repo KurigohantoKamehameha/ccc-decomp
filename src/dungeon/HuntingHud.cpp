@@ -24,7 +24,7 @@ struct C : Task {
 
 void HuntingHud_Close(void)
 {
-    if (((C *)g_HuntingHud)) {
+    if (g_HuntingHud) {
         TexBank_Free(0x100);
         delete ((C *)g_HuntingHud);
         g_HuntingHud = 0;

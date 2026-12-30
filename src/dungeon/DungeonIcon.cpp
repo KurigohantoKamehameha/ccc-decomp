@@ -34,7 +34,7 @@ DungeonIcon DungeonIcon_Find(int id, int key, bool alt, unsigned char arg3)
     if (alt) {
         for (unsigned int i = 0; i < 4; i++) {
             const DungeonIcon *dungeonIcon = &g_DungeonIconsEx[i];
-            if (dungeonIcon->kind == id && (*(int *)&dungeonIcon->flags) == key) {
+            if (dungeonIcon->kind == id && (dungeonIcon->flags) == key) {
                 r = g_DungeonIconsEx[i];
                 break;
             }
@@ -42,7 +42,7 @@ DungeonIcon DungeonIcon_Find(int id, int key, bool alt, unsigned char arg3)
     } else {
         for (unsigned int i = 0; i < 36; i++) {
             const DungeonIcon *dungeonIcon = &g_DungeonIcons[i];
-            if (dungeonIcon->kind == id && (*(int *)&dungeonIcon->flags) == key) {
+            if (dungeonIcon->kind == id && (dungeonIcon->flags) == key) {
                 r = g_DungeonIcons[i];
                 break;
             }
@@ -87,7 +87,7 @@ int DungeonIcon_FindIdByPath(const char *path)
 
     unsigned int firstIndex = 0;
     do {
-        const DungeonIcon *current = (const DungeonIcon *)&g_DungeonIcons[firstIndex];
+        const DungeonIcon *current = &g_DungeonIcons[firstIndex];
         if (strcmp(name, current->name) == 0) {
             result = current->id;
             break;
@@ -97,7 +97,7 @@ int DungeonIcon_FindIdByPath(const char *path)
 
     unsigned int secondIndex = 0;
     do {
-        const DungeonIcon *current = (const DungeonIcon *)&g_DungeonIconsEx[secondIndex];
+        const DungeonIcon *current = &g_DungeonIconsEx[secondIndex];
         if (strcmp(name, current->name) == 0) {
             result = current->id;
             break;

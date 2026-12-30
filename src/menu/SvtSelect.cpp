@@ -88,7 +88,7 @@ void SvtSelect_Draw(SvtSelect *dialog)
         SvtSelect_IsState(state, SvtSelect_UpdateClose_method)) {
         Layout_Draw(&dialog->layout);
         PopupDialog_Draw(&dialog->dialog);
-        SvtSelectParams *ref = (&dialog->params);
+        SvtSelectParams *ref = &dialog->params;
         const char *text = (const char *)(Chunk_Find((int *)(((char *)&dialog->text)), ref->cursor));
         if (text) {
             LayoutColor color = Layout_GetPartColorNamed(&dialog->layout, g_SvtSelectHelpPart);
@@ -123,7 +123,7 @@ void SvtSelect_Dtor(SvtSelect *select, unsigned int flags)
         g_GameState.flags &= ~GAME_SCREEN_OPEN;
         PopupDialog_Dtor(&select->dialog, 2);
         FileBuf_Dtor((int)((char *)&select->text), 2);
-        SvtSelectState_Dtor(((char *)&select->state), 2);
+        SvtSelectState_Dtor(&select->state, 2);
         Layout_Delete(&select->layout, 2);
         Task_Dtor((Task *)select, 0);
         if (flags & 1)
@@ -211,7 +211,7 @@ void SvtSelect_Finish(SvtSelect *select)
     struct SvtSelectParams t;
     t.cursor = select->params.cursor;
     t.finished.v = true;
-    SvtSelect_SetParam(((char *)&select->state), (const SvtSelectParams *)&t);
+    SvtSelect_SetParam(&select->state, &t);
 }
 
 inline void Serv(int v)
@@ -260,7 +260,7 @@ void SvtSelect_UpdateMain(SvtSelect *svtSelect)
             int r = MenuInput_SelectUpDownWrap((Selection *)&cur, 3, 0);
             if (r == 2) {
                 info.cursor = cur;
-                SvtSelect_SetParam(&svtSelect->state, (const SvtSelectParams *)&info);
+                SvtSelect_SetParam(&svtSelect->state, &info);
                 if (prev == 0 && cur == 1)
                     Layout_PlayMotion(&svtSelect->layout, 1, 1, 0);
                 else if (prev == 1 && cur == 2)
@@ -271,7 +271,7 @@ void SvtSelect_UpdateMain(SvtSelect *svtSelect)
                     Layout_PlayMotion(&svtSelect->layout, 4, 1, 0);
             } else if (r == 1) {
                 info.cursor = cur;
-                SvtSelect_SetParam(&svtSelect->state, (const SvtSelectParams *)&info);
+                SvtSelect_SetParam(&svtSelect->state, &info);
                 if (prev == 0 && cur == 3)
                     Layout_PlayMotion(&svtSelect->layout, 5, 1, 0);
                 else if (prev == 3 && cur == 2)
@@ -450,15 +450,15 @@ void SvtSelect_UpdateClose(void *sArg)
                 if (Flag_Get(t.flags[i])) {
                     int id = g_Save.playerProfile == 0 ? t.items[i][0] : t.items[i][1];
                     if (id != -1) {
-                        ItemParam *it = (ItemParam *)Item_Find(id >> 16, id & 0xFFFF);
+                        ItemParam *it = Item_Find(id >> 16, id & 0xFFFF);
                         if (it)
                             Inventory_SetCount(it->category, it->id, 1);
                     }
                 }
             }
-            SvtSelect_SetPhase((ScreenState *)&svtSelect->state, 1);
+            SvtSelect_SetPhase(&svtSelect->state, 1);
         } else {
-            SvtSelect_SetState((ScreenState *)&svtSelect->state, SvtSelect_UpdateMain_method, 0);
+            SvtSelect_SetState(&svtSelect->state, SvtSelect_UpdateMain_method, 0);
         }
         break;
     case 1:
@@ -466,7 +466,7 @@ void SvtSelect_UpdateClose(void *sArg)
         int e = Layout_IsMotionStop(&h.p->layout);
         SvtSelect *svtSelect = h.p;
         if (e)
-            SvtSelect_SetState((ScreenState *)&svtSelect->state, SvtSelect_Unload_method, 0);
+            SvtSelect_SetState(&svtSelect->state, SvtSelect_Unload_method, 0);
         break;
     }
 }

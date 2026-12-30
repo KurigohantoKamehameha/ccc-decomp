@@ -97,7 +97,7 @@ int DungeonNext_Ctor(DungeonNext *dungeonNext)
 void DungeonNext_Dtor(DungeonNext *next, int f)
 {
     if (next) {
-        next->vtable = (void *)DungeonNext_vtable;
+        next->vtable = DungeonNext_vtable;
         FileBuf_Release((FileBuffer *)&next->text);
         Layout_Release(&next->layout);
         FileRef_Free((FileRef *)&next->textData);

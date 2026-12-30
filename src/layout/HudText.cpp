@@ -35,13 +35,13 @@ void Hud_SetRemainingDigits(Beginning *beginning, int n)
     char buf[0x20];
     int p;
     sprintf(buf, "%03d", n);
-    p = Mob_FindPart((Script *)(((Beginning *)beginning)->mob->layout), "rem_no00");
+    p = Mob_FindPart(beginning->mob->layout, "rem_no00");
     if (p != -1)
-        Mob_SetPartImage((Script *)(((Beginning *)beginning)->mob->layout), p, 0, digits[buf[0] - '0']);
-    p = Mob_FindPart((Script *)(((Beginning *)beginning)->mob->layout), "rem_no01");
+        Mob_SetPartImage(beginning->mob->layout, p, 0, digits[buf[0] - '0']);
+    p = Mob_FindPart(beginning->mob->layout, "rem_no01");
     if (p != -1)
-        Mob_SetPartImage((Script *)(((Beginning *)beginning)->mob->layout), p, 0, digits[buf[1] - '0']);
-    p = Mob_FindPart((Script *)(((Beginning *)beginning)->mob->layout), "rem_no02");
+        Mob_SetPartImage(beginning->mob->layout, p, 0, digits[buf[1] - '0']);
+    p = Mob_FindPart(beginning->mob->layout, "rem_no02");
     if (p != -1)
-        Mob_SetPartImage((Script *)(((Beginning *)beginning)->mob->layout), p, 0, digits[buf[2] - '0']);
+        Mob_SetPartImage(beginning->mob->layout, p, 0, digits[buf[2] - '0']);
 }

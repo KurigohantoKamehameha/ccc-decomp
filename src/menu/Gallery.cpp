@@ -93,7 +93,7 @@ void Gallery_Update(GalleryScreen *screen)
     float position[4];
     Layout *layout;
     GalleryScreenParams *data;
-    Gallery_CallState(((char *)&screen->state), screen);
+    Gallery_CallState(&screen->state, screen);
     layout = &screen->layout;
     Layout_Update(layout);
     data = &screen->params;
@@ -141,7 +141,7 @@ int Gallery_Ctor(GalleryScreen *screen)
     GalleryState_Ctor((StateOf<GalleryScreenParams> *)&screen->state);
     Layout_Ctor(&screen->indicator);
     screen->f1A0 = 0;
-    GalleryTexList_Ctor((char *)&screen->textures);
+    GalleryTexList_Ctor(&screen->textures);
     FileBuf_Ctor(&screen->text);
     screen->voiceId = 0xffffffff;
     screen->delay = 0;
@@ -155,10 +155,10 @@ int Gallery_Ctor(GalleryScreen *screen)
 void Gallery_Dtor(GalleryScreen *screen, int f)
 {
     if (screen) {
-        screen->vtable = (void *)Gallery_vtable;
+        screen->vtable = Gallery_vtable;
         FileBuf_Dtor((int)((char *)&screen->text), 2);
         Layout_Dtor(&screen->indicator, 2);
-        GalleryState_Dtor(((char *)&screen->state), 2);
+        GalleryState_Dtor(&screen->state, 2);
         Surface_Dtor(&screen->image, 2);
         Layout_Delete(&screen->layout, 2);
         Task_Dtor((Task *)screen, 0);
@@ -190,8 +190,8 @@ extern const ScreenStateFunc Gallery_UpdateOpen_method;
 
 void Gallery_LoadAssets(char *s)
 {
-    AssetBuffer *assets = (&g_GalleryText);
-    (&g_GalleryText)->data = 0;
+    AssetBuffer *assets = &g_GalleryText;
+    g_GalleryText.data = 0;
     assets->size = 0;
     int loaded = (int)LayoutRes_Load(s_interface_gallery_gallery_data_dat, 0x448, (int)1);
     void *task = s + 0x100;
@@ -200,7 +200,7 @@ void Gallery_LoadAssets(char *s)
         Gallery_SetState((ScreenState *)task, Gallery_Unload_method, 0);
     if (!FileRef_Load((int)s_interface_gallery_msg_bin, (FileRef *)&assets->data, (int)&assets->size))
         Gallery_SetState((ScreenState *)task, Gallery_Unload_method, 0);
-    FileRef_Set((PopupDialog *)(s + 0x1C4), (int)((&g_GalleryText)->data), (int)assets->size);
+    FileRef_Set((PopupDialog *)(s + 0x1C4), (int)(g_GalleryText.data), (int)assets->size);
     Gallery_SetState((ScreenState *)task, Gallery_UpdateOpen_method, 0);
 }
 
@@ -231,7 +231,7 @@ void Gallery_UpdateOpen(GalleryScreen *gallery)
         origin.y = origin.x = 0.0f;
         (*(Vec2A *)&gallery->image) = origin;
         gallery->image.priority = 14;
-        Surface_SetResource((Surface *)(Vec2A *)&gallery->image, -1);
+        Surface_SetResource(&gallery->image, -1);
         gallery->image.enabled = 1;
         gallery->image.flags |= g_SurfaceHidden;
         Layout_Setup(&gallery->layout, 0x448, 0x447, 0x2EE, 1, 1);
@@ -244,13 +244,13 @@ void Gallery_UpdateOpen(GalleryScreen *gallery)
         } while (i < 5);
         Gallery_SetPage(gallery, 0);
         Layout_PlayMotion(&gallery->layout, 0, 1, 0);
-        Gallery_SetPhase((ScreenState *)((char *)&gallery->state), 1);
+        Gallery_SetPhase(&gallery->state, 1);
         break;
     }
     case 1:
         if (Layout_IsMotionStop(&gallery->layout)) {
             Layout_TryPlayMotion(&gallery->layout, 1, 1, 0);
-            Gallery_SetState((ScreenState *)((char *)&gallery->state), Gallery_UpdateSelect_method, 0);
+            Gallery_SetState(&gallery->state, Gallery_UpdateSelect_method, 0);
         }
         break;
     }
@@ -284,7 +284,7 @@ void Gallery_Unload(GalleryScreen *gallery)
 
 void Gallery_ReleasePack(GalleryScreen *screen)
 {
-    Pak_Release((int)((&s_pack_gallery_pak)));
+    Pak_Release((int)(&s_pack_gallery_pak));
     Gallery_SetState(&screen->state, Gallery_Finish_method, 0);
 }
 
@@ -300,7 +300,7 @@ void Gallery_Finish(GalleryScreen *screen)
     p.voice = screen->params.voice;
     p.active = screen->params.active;
     p.variant.v = 1;
-    Gallery_SetParam(&screen->state, (const GalleryScreenParams *)&p);
+    Gallery_SetParam(&screen->state, &p);
 }
 
 struct TransitionSelection {
@@ -753,20 +753,20 @@ void Gallery_UpdateSelect(GalleryScreen *gallery)
 {
     GalleryScreenParams *cur = &gallery->params;
     if (MenuInput_IsCrossPressed(1)) {
-        Gallery_SetState((ScreenState *)&gallery->state, Gallery_UpdateClose_method, false);
+        Gallery_SetState(&gallery->state, Gallery_UpdateClose_method, false);
     } else if (MenuInput_IsCirclePressed(-1)) {
         int e = cur->option, idx = Index(cur);
         if (Gallery_GetEntryPath((int)gallery, e, idx)) {
             Se_Play(SE_CONFIRM);
-            Gallery_SetState((ScreenState *)&gallery->state, Gallery_UpdateView_method, false);
+            Gallery_SetState(&gallery->state, Gallery_UpdateView_method, false);
         } else {
             int id = Gallery_GetEntryMovie((int)gallery, e, idx);
             if (id >= 0) {
                 Se_Play(SE_CONFIRM);
                 GalleryScreenParams t = gallery->params;
                 t.voice = id;
-                Gallery_SetParam((ScreenState *)&gallery->state, (const GalleryScreenParams *)&t);
-                Gallery_SetState((ScreenState *)&gallery->state, Gallery_UpdateMovie_method, false);
+                Gallery_SetParam(&gallery->state, &t);
+                Gallery_SetState(&gallery->state, Gallery_UpdateMovie_method, false);
             } else
                 Se_Play(SE_REFUSED);
         }
@@ -777,36 +777,36 @@ void Gallery_UpdateSelect(GalleryScreen *gallery)
         if (MenuInput_IsLPressed(1)) {
             t.image = 0;
             t.motion = 0;
-            Gallery_SetState((ScreenState *)&gallery->state, Gallery_UpdatePrevPage_method, false);
+            Gallery_SetState(&gallery->state, Gallery_UpdatePrevPage_method, false);
             if (--t.option < 0)
                 t.option = 5;
-            Gallery_SetParam((ScreenState *)&gallery->state, (const GalleryScreenParams *)&t);
+            Gallery_SetParam(&gallery->state, &t);
             ch = true;
         } else if (MenuInput_IsRPressed(1)) {
             t.image = 0;
             t.motion = 0;
-            Gallery_SetState((ScreenState *)&gallery->state, Gallery_UpdateNextPage_method, false);
+            Gallery_SetState(&gallery->state, Gallery_UpdateNextPage_method, false);
             if (++t.option >= 6)
                 t.option = 0;
-            Gallery_SetParam((ScreenState *)&gallery->state, (const GalleryScreenParams *)&t);
+            Gallery_SetParam(&gallery->state, &t);
             ch = true;
         } else {
             if (MenuInput_SelectLeftRightRepeat(&t.column, 2, 0, 1)) {
                 if (a == 0 && t.column == 2) {
-                    Gallery_SetState((ScreenState *)&gallery->state, Gallery_UpdatePrevPage_method, false);
+                    Gallery_SetState(&gallery->state, Gallery_UpdatePrevPage_method, false);
                     if (--t.option < 0)
                         t.option = 5;
                     ch = true;
                 } else if (a == 2 && t.column == 0) {
-                    Gallery_SetState((ScreenState *)&gallery->state, Gallery_UpdateNextPage_method, false);
+                    Gallery_SetState(&gallery->state, Gallery_UpdateNextPage_method, false);
                     if (++t.option >= 6)
                         t.option = 0;
                     ch = true;
                 }
-                Gallery_SetParam((ScreenState *)&gallery->state, (const GalleryScreenParams *)&t);
+                Gallery_SetParam(&gallery->state, &t);
             }
             if (MenuInput_SelectUpDownWrap((Selection *)&t.row, 1, 0))
-                Gallery_SetParam((ScreenState *)&gallery->state, (const GalleryScreenParams *)&t);
+                Gallery_SetParam(&gallery->state, &t);
         }
         if (ch) {
             GalleryScreenParams n = gallery->params;
@@ -816,7 +816,7 @@ void Gallery_UpdateSelect(GalleryScreen *gallery)
             n.column = a;
             n.row = b;
             n.option = e;
-            Gallery_SetParam((ScreenState *)&gallery->state, (const GalleryScreenParams *)&n);
+            Gallery_SetParam(&gallery->state, &n);
         }
     }
 }

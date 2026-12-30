@@ -37,47 +37,47 @@ void MainMenuPacks_Delete(void)
     if (g_MainMenuPacks == 0) {
         return;
     }
-    MainMenuPacks_Dtor((void *)g_MainMenuPacks, 3);
+    MainMenuPacks_Dtor(g_MainMenuPacks, 3);
     g_MainMenuPacks = 0;
 }
 
 void MainMenuPacks_Update(void)
 {
     if (g_MainMenuPacks)
-        MainMenuPacks_UpdateLoad((CharacterAssets *)g_MainMenuPacks);
+        MainMenuPacks_UpdateLoad(g_MainMenuPacks);
 }
 
 int MainMenuPacks_Request(void)
 {
     if (g_MainMenuPacks)
-        return MainMenuPacks_StartLoad((CharacterAssets *)g_MainMenuPacks);
+        return MainMenuPacks_StartLoad(g_MainMenuPacks);
     return 0;
 }
 
 void MainMenuPacks_Release(void)
 {
     if (g_MainMenuPacks)
-        MainMenuPacks_Unload((CharacterAssets *)g_MainMenuPacks);
+        MainMenuPacks_Unload(g_MainMenuPacks);
 }
 
 int MainMenuPacks_IsLoaded(void)
 {
     if (g_MainMenuPacks)
-        return MainMenuPacks_IsReady((CharacterAssets *)g_MainMenuPacks);
+        return MainMenuPacks_IsReady(g_MainMenuPacks);
     return 0;
 }
 
 int MainMenuPacks_GetPartnerImage(void)
 {
     if (g_MainMenuPacks)
-        return MainMenuPacks_GetPartnerId((CharacterAssets *)g_MainMenuPacks);
+        return MainMenuPacks_GetPartnerId(g_MainMenuPacks);
     return -1;
 }
 
 int MainMenuPacks_GetPlayerImage(void)
 {
     if (g_MainMenuPacks)
-        return MainMenuPacks_GetPlayerId((CharacterAssets *)g_MainMenuPacks);
+        return MainMenuPacks_GetPlayerId(g_MainMenuPacks);
     return -1;
 }
 
@@ -87,9 +87,9 @@ void *MainMenuPacks_Ctor(CharacterAssets *assets)
     assets->partnerId = -1;
     assets->state = 0;
     memset(assets, 0, 0x80);
-    memset((CharacterAssets *)((char *)&assets->playerTexture), 0, 0x80);
-    memset((CharacterAssets *)((char *)&assets->partnerPack), 0, 0x80);
-    memset((CharacterAssets *)((char *)&assets->partnerTexture), 0, 0x80);
+    memset(&assets->playerTexture, 0, 0x80);
+    memset(&assets->partnerPack, 0, 0x80);
+    memset(&assets->partnerTexture, 0, 0x80);
     return assets;
 }
 
@@ -138,14 +138,14 @@ void MainMenuPacks_Unload(CharacterAssets *assets)
     TexBank_Free((*(int *)&assets->playerId) >> 16);
     memset(a, 0, 0x80);
     n = strlen(((char *)&assets->playerPack));
-    memcpy(a, ((char *)&assets->playerPack), n);
+    memcpy(a, &assets->playerPack, n);
     s = g_MainMenuPakExt;
     memcpy(a + n, s, strlen(s));
     Pak_ReleaseByName((int)a);
     Pak_Release((int)a);
     memset(b, 0, 0x80);
     n = strlen(((char *)&assets->partnerPack));
-    memcpy(b, ((char *)&assets->partnerPack), n);
+    memcpy(b, &assets->partnerPack, n);
     {
         char *d = b + n;
         s = g_MainMenuPakExt2;
@@ -153,10 +153,10 @@ void MainMenuPacks_Unload(CharacterAssets *assets)
     }
     Pak_ReleaseByName((int)b);
     Pak_Release((int)b);
-    memset(((char *)&assets->partnerTexture), 0, 0x80);
-    memset(((char *)&assets->partnerPack), 0, 0x80);
-    memset(((char *)&assets->playerTexture), 0, 0x80);
-    memset(((char *)&assets->playerPack), 0, 0x80);
+    memset(&assets->partnerTexture, 0, 0x80);
+    memset(&assets->partnerPack, 0, 0x80);
+    memset(&assets->playerTexture, 0, 0x80);
+    memset(&assets->playerPack, 0, 0x80);
     assets->state = 0;
 }
 

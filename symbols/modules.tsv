@@ -2270,8 +2270,8 @@
 088A60E4	Shop_SelectPrev	ui/shop
 088A6330	ShopPanel_SelectNext	ui/shop
 088A668C	ShopPanel_SelectPrev	ui/shop
-088A69E4	Shop_CountOwnedItems	ui/shop
-088A6A84	Shop_CountOwnedEquips	ui/shop
+088A69E4	Shop_CountStockedItems	ui/shop
+088A6A84	Shop_CountStockedEquips	ui/shop
 088A6B24	Shop_GetItemAt	ui/shop
 088A6C00	Shop_GetEquipAt	ui/shop
 088A6CDC	Shop_IsEntryAvailable	ui/shop

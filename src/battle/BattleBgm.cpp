@@ -19,7 +19,7 @@ void BattleBgm_FreeTable(void)
     if (g_BattleBgmTable == 0) {
         return;
     }
-    File_Free((void *)g_BattleBgmTable);
+    File_Free(g_BattleBgmTable);
     g_BattleBgmTable = 0;
 }
 
@@ -33,7 +33,7 @@ inline int E2(int a, int b)
 
 int BattleBgm_Find(int pa, int pb, int pc)
 {
-    BattleBgmEntry *entry = (BattleBgmEntry *)g_BattleBgmTable;
+    BattleBgmEntry *entry = g_BattleBgmTable;
     if (!entry)
         return -1;
     int x = 1, y = 1, z = 1;

@@ -98,8 +98,8 @@ void *EventUI_Ctor(EventUI *event)
 {
     Task_Ctor((Task *)event, 0);
     event->vtable = &EventUI_vtable;
-    Layout_Init((Layout *)(void *)((char *)&event->layout));
-    EventUIState_Ctor((StateOf<EventUIParams> *)(void *)((char *)&event->state));
+    Layout_Init(&event->layout);
+    EventUIState_Ctor((StateOf<EventUIParams> *)(&event->state));
     event->image = 0;
     event->motion = 0;
     event->partImage = 0;
@@ -113,7 +113,7 @@ void EventUI_Dtor(EventUI *event, int f)
 {
     if (event) {
         event->vtable = EventUI_vtable;
-        EventUIState_Dtor(((char *)&event->state), 2);
+        EventUIState_Dtor(&event->state, 2);
         Layout_Delete(&event->layout, 2);
         Task_Dtor((Task *)event, 0);
         if (f & 1)
@@ -131,7 +131,7 @@ void EventUI_UpdateLoading(EventUI *event)
     switch (event->state.phase) {
     case 0: {
         int loaded = (int)LayoutRes_Load(s_interface_event_event_01_dat, 0x438, (int)1);
-        void *seq = ((char *)&event->state);
+        void *seq = &event->state;
         if (!loaded || !ResTable_Add(s_interface_event_event01_mob, 0x438)) {
             EventUI_SetState((ScreenState *)seq, EventUI_Unload_method, 0);
             break;
@@ -162,7 +162,7 @@ void EventUI_UpdateClose(EventUI *event)
 
 void EventUI_Unload(EventUI *event)
 {
-    Layout_Release((Layout *)(void *)(((char *)&event->layout)));
+    Layout_Release(&event->layout);
     ResTable_Remove(0x438);
     LayoutRes_Unload(0x438);
     EventUI_SetState(&event->state, EventUI_Finish_method, 0);
@@ -173,7 +173,7 @@ void EventUI_Finish(EventUI *event)
     struct EventUIParams t;
     t.shown.v = event->params.shown;
     t.finished = true;
-    EventUI_SetParam(((char *)&event->state), (const EventUIParams *)&t);
+    EventUI_SetParam(&event->state, &t);
 }
 
 void EventUI_StartOpen(EventUI *event, int image, int partImage, int arg3)
@@ -185,7 +185,7 @@ void EventUI_StartOpen(EventUI *event, int image, int partImage, int arg3)
     event->partImage = partImage;
     t.finished = 0;
     t.shown.v = 0;
-    EventUI_SetParam(((char *)&event->state), (const EventUIParams *)&t);
+    EventUI_SetParam(&event->state, &t);
     EventUI_SetState(&event->state, EventUI_UpdateLoading_method, 0);
 }
 

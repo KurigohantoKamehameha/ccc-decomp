@@ -53,47 +53,47 @@ void CharaAssets_Delete(void)
     if (g_CharaAssets == 0) {
         return;
     }
-    CharaAssets_Dtor((void *)g_CharaAssets, 3);
+    CharaAssets_Dtor(g_CharaAssets, 3);
     g_CharaAssets = 0;
 }
 
 void CharaAssets_Update(void)
 {
     if (g_CharaAssets)
-        CharaAssets_UpdateLoad((CharacterAssets *)g_CharaAssets);
+        CharaAssets_UpdateLoad(g_CharaAssets);
 }
 
 int CharaAssets_Request(void)
 {
     if (g_CharaAssets)
-        return CharaAssets_Release((CharacterAssets *)g_CharaAssets);
+        return CharaAssets_Release(g_CharaAssets);
     return 0;
 }
 
 void CharaAssets_Free(void)
 {
     if (g_CharaAssets)
-        CharaAssets_FreeAll((CharacterAssets *)g_CharaAssets);
+        CharaAssets_FreeAll(g_CharaAssets);
 }
 
 int CharaAssets_IsLoaded(void)
 {
     if (g_CharaAssets)
-        return CharaAssets_IsReady((CharacterAssets *)g_CharaAssets);
+        return CharaAssets_IsReady(g_CharaAssets);
     return 0;
 }
 
 int CharaAssets_GetPartnerImage(void)
 {
     if (g_CharaAssets)
-        return CharaAssets_GetPartnerId((CharacterAssets *)g_CharaAssets);
+        return CharaAssets_GetPartnerId(g_CharaAssets);
     return -1;
 }
 
 int CharaAssets_GetPlayerImage(void)
 {
     if (g_CharaAssets)
-        return CharaAssets_GetPlayerId((CharacterAssets *)g_CharaAssets);
+        return CharaAssets_GetPlayerId(g_CharaAssets);
     return -1;
 }
 
@@ -103,9 +103,9 @@ void *CharaAssets_Ctor(CharacterAssets *assets)
     assets->partnerId = -1;
     assets->state = 0;
     memset(assets, 0, 0x80);
-    memset((CharacterAssets *)((char *)&assets->playerTexture), 0, 0x80);
-    memset((CharacterAssets *)((char *)&assets->partnerPack), 0, 0x80);
-    memset((CharacterAssets *)((char *)&assets->partnerTexture), 0, 0x80);
+    memset(&assets->playerTexture, 0, 0x80);
+    memset(&assets->partnerPack, 0, 0x80);
+    memset(&assets->partnerTexture, 0, 0x80);
     return assets;
 }
 
@@ -149,14 +149,14 @@ void CharaAssets_FreeAll(CharacterAssets *assets)
     TexBank_Free((*(int *)&assets->playerId) >> 16);
     memset(a, 0, 0x80);
     n = strlen(((char *)&assets->playerPack));
-    memcpy(a, ((char *)&assets->playerPack), n);
+    memcpy(a, &assets->playerPack, n);
     s = g_CharaAssetsPakExt;
     memcpy(a + n, s, strlen(s));
     Pak_ReleaseByName((int)a);
     Pak_Release((int)a);
     memset(b, 0, 0x80);
     n = strlen(((char *)&assets->partnerPack));
-    memcpy(b, ((char *)&assets->partnerPack), n);
+    memcpy(b, &assets->partnerPack, n);
     {
         char *d = b + n;
         s = g_CharaAssetsPakExt2;
@@ -164,10 +164,10 @@ void CharaAssets_FreeAll(CharacterAssets *assets)
     }
     Pak_ReleaseByName((int)b);
     Pak_Release((int)b);
-    memset(((char *)&assets->partnerTexture), 0, 0x80);
-    memset(((char *)&assets->partnerPack), 0, 0x80);
-    memset(((char *)&assets->playerTexture), 0, 0x80);
-    memset(((char *)&assets->playerPack), 0, 0x80);
+    memset(&assets->partnerTexture, 0, 0x80);
+    memset(&assets->partnerPack, 0, 0x80);
+    memset(&assets->playerTexture, 0, 0x80);
+    memset(&assets->playerPack, 0, 0x80);
     assets->state = 0;
 }
 

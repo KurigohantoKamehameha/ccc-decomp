@@ -88,7 +88,7 @@ struct G {
 
 void InfoMatrixGroups_Setup(MenuGroups *groups, int *a, int *b, int id)
 {
-    ((G *)groups)->f8C = 0;
+    groups->f8C = 0;
     for (int i = 0; i < 6; i++)
         ((G *)groups)->f0[i] = a[i];
     ((G *)groups)->Add(0, b);
@@ -97,7 +97,7 @@ void InfoMatrixGroups_Setup(MenuGroups *groups, int *a, int *b, int id)
     ((G *)groups)->Add(3, b);
     ((G *)groups)->Add(4, b);
     ((G *)groups)->Add(5, b);
-    ((G *)groups)->flagCount = 0;
+    groups->flagCount = 0;
     ((G *)groups)->lastFlag = -1;
     if (InfoMatPop_GetLastFlag(InfoMatPop_IndexToId(id), (unsigned int *)(&((G *)groups)->lastFlag)) &&
         !Flag_Get(((G *)groups)->lastFlag)) {

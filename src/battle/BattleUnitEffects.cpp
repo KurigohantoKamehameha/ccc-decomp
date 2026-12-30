@@ -81,7 +81,7 @@ void BattleUnit_CreateEffect(BattleUnit *unit, int id, int slot, int target, int
     }
     Effect *object = 0;
     if (id != -1)
-        object = (Effect *)EffectSystem_Create(id, 1);
+        object = EffectSystem_Create(id, 1);
     if (object) {
         object->bone = slot;
         object->target = unit->actor;
@@ -96,19 +96,19 @@ void BattleUnit_CreateEffect(BattleUnit *unit, int id, int slot, int target, int
         } else if (mode == 2) {
             event.flags |= UNIT_EFFECT_MOVES_PARTICLES;
             object->callbackFlags |= g_EffectCallbackAfterFlag;
-            object->updateCallback = (void *)EffectBone_MoveParticles;
+            object->updateCallback = EffectBone_MoveParticles;
             object->updateArg = 0;
         } else if (mode == 3) {
             event.flags |= UNIT_EFFECT_FOLLOWS_ACTOR;
-            object->updateCallback = (void *)EffectBone_FollowActor;
+            object->updateCallback = EffectBone_FollowActor;
             object->updateArg = 0;
         } else if (mode == 4) {
             event.flags |= UNIT_EFFECT_FOLLOWS_BONE;
-            object->updateCallback = (void *)EffectBone_Follow;
+            object->updateCallback = EffectBone_Follow;
             object->updateArg = 0;
         } else if (mode == 5) {
             event.flags |= UNIT_EFFECT_PLACED_ON_BONE;
-            object->updateCallback = (void *)EffectBone_Place;
+            object->updateCallback = EffectBone_Place;
             object->updateArg = 0;
         }
         Battle *battle = Battle_Get();
@@ -139,7 +139,7 @@ void BattleUnit_CreateEffectAt(BattleUnit *unit, int id, int, int flags, float x
     }
     Effect *object = 0;
     if (id != -1)
-        object = (Effect *)EffectSystem_Create(id, 1);
+        object = EffectSystem_Create(id, 1);
     if (object) {
         object->bone = -1;
         object->target = 0;
@@ -784,22 +784,22 @@ int BattleUnit_GetEffects(BattleUnit *unit, int *turns, int *vals, int mode, int
         vals[i] = 0;
         turns[i] = 0;
     }
-    if (Has((unit->effects), 0, id)) {
+    if (Has(unit->effects, 0, id)) {
         turns[0] = unit->GetEffectTurns(0, id);
         vals[0] = unit->GetEffectId(0, id);
         n = 1;
     }
-    if ((mode == 1 || mode == -1) && Has((unit->effects), 2, id)) {
+    if ((mode == 1 || mode == -1) && Has(unit->effects, 2, id)) {
         turns[n] = unit->GetEffectTurns(2, id);
         vals[n] = unit->GetEffectId(2, id);
         n++;
     }
-    if ((mode == 2 || mode == -1) && Has((unit->effects), 1, id)) {
+    if ((mode == 2 || mode == -1) && Has(unit->effects, 1, id)) {
         turns[n] = unit->GetEffectTurns(1, id);
         vals[n] = unit->GetEffectId(1, id);
         n++;
     }
-    if ((mode == 3 || mode == -1) && Has((unit->effects), 3, id)) {
+    if ((mode == 3 || mode == -1) && Has(unit->effects, 3, id)) {
         turns[n] = unit->GetEffectTurns(3, id);
         vals[n] = unit->GetEffectId(3, id);
         n++;
@@ -1051,7 +1051,7 @@ int BattleUnit_TryAddEffect(
                     immune = true;
                 break;
             }
-            if (pct > 0 && !immune && Has0((unit->effects), 0x1F)) {
+            if (pct > 0 && !immune && Has0(unit->effects, 0x1F)) {
                 res = 0;
                 target->hitFlags |= HIT_EFFECT_BLOCKED;
             } else if (pct > 0 && !immune) {
@@ -1068,7 +1068,7 @@ int BattleUnit_TryAddEffect(
                     if (stat) {
                         if (unit->state == 8)
                             rate = (int)((float)pct * 0.5f);
-                        if (AnyAt((unit->effects), 0x16) || AnyAt((unit->effects), 0x17)) {
+                        if (AnyAt(unit->effects, 0x16) || AnyAt(unit->effects, 0x17)) {
                             float k = (256.0f - (float)BattleUnit_GetDamageCut(unit)) / 256.0f;
                             rate = (int)((float)rate * k);
                         }
@@ -1176,7 +1176,7 @@ int BattleUnit_StartEffect(BattleUnit *unit, int id, int slot, int target, int m
     if (result) {
         BattleUnit_CreateEffect(unit, id, slot, target, mode, 0);
         if (Effect_NeedsUnitMatrix(id, unit->kind))
-            Model_GetWorldMatrixById((Model *)&((Actor *)unit->actor)->model, 0, unit->effectMatrix);
+            Model_GetWorldMatrixById(&unit->actor->model, 0, unit->effectMatrix);
     }
     return result;
 }
@@ -1187,7 +1187,7 @@ int BattleUnit_StartEffectAt(BattleUnit *unit, int id, int slot, int cond, float
     if (result) {
         BattleUnit_CreateEffectAt(unit, id, slot, 0, x, y, z);
         if (Effect_NeedsUnitMatrix(id, unit->kind))
-            Model_GetWorldMatrixById((Model *)&((Actor *)unit->actor)->model, 0, unit->effectMatrix);
+            Model_GetWorldMatrixById(&unit->actor->model, 0, unit->effectMatrix);
     }
     return result;
 }
@@ -1295,7 +1295,7 @@ void BattleUnit_ShowTickResult(BattleUnit *update)
         changed = 1;
     }
     if (changed) {
-        BattleUnit_CreateEffect((BattleUnit *)update, 0x119000A, 0, 105, 0, 0);
+        BattleUnit_CreateEffect(update, 0x119000A, 0, 105, 0, 0);
     }
 }
 
@@ -1329,7 +1329,7 @@ void BattleUnit_DeleteEffectById(BattleUnit *unit, int k)
         List<UnitEffectHandle>::iterator it = unit->effectHandles.begin();
         while (it != unit->effectHandles.end()) {
             UnitEffectHandle e = *it;
-            if (e.effect && (e.effect)->key == k) {
+            if (e.effect && e.effect->key == k) {
                 Effect_Delete(e.effect);
                 it = unit->effectHandles.erase(it);
             } else
@@ -1475,9 +1475,9 @@ void BattleUnit_TickBuffs(BattleUnit *unit, bool side)
                     int ended = 0;
                     if (act) {
                         if (j == 0x13) {
-                            int v = Chara_GetMaxHp((Actor *)((Chara *)unit->actor)) * unit->effectTurns[i][j] / 100;
+                            int v = Chara_GetMaxHp(unit->actor) * unit->effectTurns[i][j] / 100;
                             if (v > 0) {
-                                Chara_AddHp((Actor *)((Chara *)unit->actor), v);
+                                Chara_AddHp(unit->actor, v);
                                 if (Shown(unit, side)) {
                                     {
                                         int one = 1;
@@ -1487,9 +1487,9 @@ void BattleUnit_TickBuffs(BattleUnit *unit, bool side)
                                 }
                             }
                         } else if (j == 0x1E) {
-                            int v = Chara_GetMaxMp((Actor *)((Chara *)unit->actor)) * unit->effectTurns[i][j] / 100;
+                            int v = Chara_GetMaxMp(unit->actor) * unit->effectTurns[i][j] / 100;
                             if (v > 0) {
-                                Chara_AddMp((Actor *)((Chara *)unit->actor), v);
+                                Chara_AddMp(unit->actor, v);
                                 if (Shown(unit, side)) {
                                     {
                                         int one = 1;

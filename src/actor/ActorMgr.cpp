@@ -158,7 +158,7 @@ void ActorMgr_UpdateReactions(void)
                     actor->action = k;
                     ScriptContext_SetActor(actor);
                     Actor_ApplyAction(actor);
-                    Script_Update((Script *)&actor->script, 1);
+                    Script_Update(&actor->script, 1);
                     Actor_UpdateSteering(actor);
                 }
                 next = next->next;

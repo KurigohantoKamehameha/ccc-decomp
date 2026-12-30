@@ -28,7 +28,7 @@ inline Pos2W Mul2(const Pos2W &a, float k)
 void NextObjective_Draw(char *s)
 {
     Layout *lay = (Layout *)(s + 0x50);
-    if (!Layout_HasFlags(lay, (*(int *)&g_LayoutHidden))) {
+    if (!Layout_HasFlags(lay, g_LayoutHidden)) {
         int id = g_Save.objective;
         char *text = (char *)Chunk_Find(s + 0xB8, id);
         if (text) {

@@ -15,12 +15,12 @@ void NamePlate_SetLayer(int layer)
     MobLayout *layout;
     g_NamePlateLayer = layer;
     if (layer <= 0) {
-        ((MobLayout *)LayoutRes_Get(0x20, 1))->layer = 0;
+        (LayoutRes_Get(0x20, 1))->layer = 0;
         layout = (MobLayout *)LayoutRes_Get(0x23, 0);
         if (layout)
             layout->layer = 0;
     } else {
-        ((MobLayout *)LayoutRes_Get(0x20, 1))->layer = layer;
+        (LayoutRes_Get(0x20, 1))->layer = layer;
         layout = (MobLayout *)LayoutRes_Get(0x23, 1);
         if (layout)
             layout->layer = layer;

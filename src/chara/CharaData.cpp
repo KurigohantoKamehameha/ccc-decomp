@@ -50,7 +50,7 @@ void CharaData_Free(CharacterData *data)
     int i;
     File_Free(data->file);
     Model_Unload((Model *)&data->resource);
-    if ((*(void **)&data->f18))
+    if (data->f18)
         File_Free((*(void **)&data->f18));
     for (i = 0; i < 8; i++)
         if (((void **)&data->motionPaks)[i])

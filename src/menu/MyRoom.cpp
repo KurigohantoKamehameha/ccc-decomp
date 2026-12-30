@@ -286,31 +286,31 @@ void MyRoom_LoadAssets2(MyRoom *myRoom)
         g_MyRoomPos.data = 0;
         g_MyRoomPos.size = 0;
         if (MyRoom_LoadAssets(myRoom) == 0) {
-            MyRoom_SetState((ScreenState *)&myRoom->state, MyRoom_Unload_method, 0);
+            MyRoom_SetState(&myRoom->state, MyRoom_Unload_method, 0);
             return;
         }
         if (LayoutRes_Load("interface/myroom/myroom_all.dat", 0x442, 1) == 0 ||
             LayoutRes_Load("interface/myroom/myroom_curtain.dat", 0x445, 1) == 0 ||
             ResTable_Add("interface/myroom/myroom_mot.mob", 0x442) == 0 ||
             TexBank_Load("interface/myroom/myroom.txb", 0x299, 0) == 0) {
-            MyRoom_SetState((ScreenState *)&myRoom->state, MyRoom_Unload_method, 0);
+            MyRoom_SetState(&myRoom->state, MyRoom_Unload_method, 0);
             break;
         }
         if (LayoutRes_CenterScripts(0x442) != 0 && LayoutRes_CenterScripts(0x445) != 0) {
-            Sound_LoadBank((Sound *)g_Sound, 4);
-            Sound_LoadBank((Sound *)g_Sound, 0x58);
+            Sound_LoadBank(g_Sound, 4);
+            Sound_LoadBank(g_Sound, 0x58);
             MyRoom_SetPhase((MyRoom *)&myRoom->state, 1);
             break;
         }
-        MyRoom_SetState((ScreenState *)&myRoom->state, MyRoom_Unload_method, 0);
+        MyRoom_SetState(&myRoom->state, MyRoom_Unload_method, 0);
         return;
     case 1:
         if (FileRef_Load((int)"interface/myroom/msg.bin", (FileRef *)&g_MyRoomPos.data, (int)&g_MyRoomPos.size) == 0) {
-            MyRoom_SetState((ScreenState *)&myRoom->state, MyRoom_Unload_method, 0);
+            MyRoom_SetState(&myRoom->state, MyRoom_Unload_method, 0);
             break;
         }
         FileRef_Set((PopupDialog *)myRoom->file, (int)g_MyRoomPos.data, g_MyRoomPos.size);
-        MyRoom_SetState((ScreenState *)&myRoom->state, MyRoom_UpdateOpen_method, 0);
+        MyRoom_SetState(&myRoom->state, MyRoom_UpdateOpen_method, 0);
         return;
     }
 }
@@ -318,7 +318,7 @@ void MyRoom_LoadAssets2(MyRoom *myRoom)
 void MyRoom_StartOpen(MyRoom *myRoom)
 {
     if (myRoom->state.phase == 0)
-        MyRoom_SetState((ScreenState *)&myRoom->state, MyRoom_Unload_method, 0);
+        MyRoom_SetState(&myRoom->state, MyRoom_Unload_method, 0);
 }
 
 struct B {
@@ -345,14 +345,14 @@ void MyRoom_Unload(MyRoom *myRoom)
     g_MyRoomPos.data = 0;
     g_MyRoomPos.size = 0;
     FileRef_Free((FileRef *)&g_MyRoomPos);
-    Sound_FreeBank((Sound *)g_Sound, 4);
-    Sound_FreeBank((Sound *)g_Sound, 0x58);
+    Sound_FreeBank(g_Sound, 4);
+    Sound_FreeBank(g_Sound, 0x58);
     MyRoom_FreeTexBank(myRoom);
     TexBank_Free(0x299);
     ResTable_Remove(0x442);
     LayoutRes_Unload(0x445);
     LayoutRes_Unload(0x442);
-    MyRoom_SetState((ScreenState *)&myRoom->state, MyRoom_CommitParam_method, 0);
+    MyRoom_SetState(&myRoom->state, MyRoom_CommitParam_method, 0);
 }
 
 void MyRoom_CommitParam(MyRoom *myRoom)
@@ -365,7 +365,7 @@ void MyRoom_CommitParam(MyRoom *myRoom)
     p.legColumn = myRoom->param.legColumn;
     p.legRow = myRoom->param.legRow;
     p.finished = 1;
-    MyRoom_SetParam(&myRoom->state, (const MyRoomParam *)&p);
+    MyRoom_SetParam(&myRoom->state, &p);
 }
 
 int MyRoom_HasFlag4A(MyRoom *myRoom)
@@ -460,7 +460,7 @@ void MyRoom_OpenPage2(MyRoom *myRoom)
     r.legRow = myRoom->param.legRow;
     r.finished = myRoom->param.finished;
     r.nextCursor = myRoom->params[2];
-    MyRoom_SetParam(&myRoom->state, (const MyRoomParam *)&r);
+    MyRoom_SetParam(&myRoom->state, &r);
     myRoom->page = 2;
     Layout_PlayMotion(&myRoom->background, 11, 1, 0);
     MyRoom_SetPhase((MyRoom *)&myRoom->state, 14);
@@ -476,7 +476,7 @@ void MyRoom_OpenPage4(MyRoom *myRoom)
     r.legRow = myRoom->param.legRow;
     r.finished = myRoom->param.finished;
     r.nextCursor = myRoom->params[4];
-    MyRoom_SetParam(&myRoom->state, (const MyRoomParam *)&r);
+    MyRoom_SetParam(&myRoom->state, &r);
     myRoom->page = 4;
     Layout_PlayMotion(&myRoom->background, 13, 1, 0);
     MyRoom_SetPhase((MyRoom *)&myRoom->state, 17);
@@ -492,7 +492,7 @@ void MyRoom_OpenPage5(MyRoom *myRoom)
     r.legRow = myRoom->param.legRow;
     r.finished = myRoom->param.finished;
     r.nextCursor = myRoom->params[5];
-    MyRoom_SetParam(&myRoom->state, (const MyRoomParam *)&r);
+    MyRoom_SetParam(&myRoom->state, &r);
     myRoom->page = 5;
     Layout_PlayMotion(&myRoom->background, 15, 1, 0);
     MyRoom_SetPhase((MyRoom *)&myRoom->state, 20);
@@ -508,7 +508,7 @@ void MyRoom_ReturnToPage4(MyRoom *myRoom)
     r.legRow = myRoom->param.legRow;
     r.finished = myRoom->param.finished;
     r.nextCursor = myRoom->params[4];
-    MyRoom_SetParam(&myRoom->state, (const MyRoomParam *)&r);
+    MyRoom_SetParam(&myRoom->state, &r);
     myRoom->page = 4;
     Layout_PlayMotion(&myRoom->background, 17, 1, 0);
     MyRoom_SetPhase((MyRoom *)&myRoom->state, 23);
@@ -524,7 +524,7 @@ void MyRoom_ReturnToPage4Alt(MyRoom *myRoom)
     r.legRow = myRoom->param.legRow;
     r.finished = myRoom->param.finished;
     r.nextCursor = myRoom->params[4];
-    MyRoom_SetParam(&myRoom->state, (const MyRoomParam *)&r);
+    MyRoom_SetParam(&myRoom->state, &r);
     myRoom->page = 4;
     Layout_PlayMotion(&myRoom->background, 17, 1, 0);
     MyRoom_SetPhase((MyRoom *)&myRoom->state, 23);
@@ -581,10 +581,10 @@ void MyRoom_DrawPage0(MyRoom *myRoom)
                         &myRoom->background, Layout_FindPart(&myRoom->background, "help01"), (Vec2 *)&pos2);
                     pos2.y += g_LayoutTextScale.y * 0.5f;
                     col2 = Layout_GetPartColorNamed(&myRoom->background, "help01");
-                    Layout_DrawText(&myRoom->background, (const Vec2 *)&pos2,
-                        (const Vec2 *)((Vec2Zero *)&g_LayoutTextScale), txt2, col2.word, 0x10, 3);
+                    Layout_DrawText(
+                        &myRoom->background, (const Vec2 *)&pos2, &g_LayoutTextScale, txt2, col2.word, 0x10, 3);
                 }
-                MyRoom_HighlightPart(myRoom, (const char *)it->part, i == 0);
+                MyRoom_HighlightPart(myRoom, it->part, i == 0);
             }
             Layout_DrawText(&myRoom->background, (const Vec2 *)&pos, (const Vec2 *)((Vec2Zero *)&g_LayoutTextScale),
                 txt, col.word, 0x10, 3);
@@ -626,10 +626,10 @@ void MyRoom_DrawPage2(MyRoom *myRoom)
                         &myRoom->background, Layout_FindPart(&myRoom->background, "help01"), (Vec2 *)&pos2);
                     pos2.y += g_LayoutTextScale.y * 0.5f;
                     col2 = Layout_GetPartColorNamed(&myRoom->background, "help01");
-                    Layout_DrawText(&myRoom->background, (const Vec2 *)&pos2,
-                        (const Vec2 *)((Vec2Zero *)&g_LayoutTextScale), txt2, col2.word, 0x10, 3);
+                    Layout_DrawText(
+                        &myRoom->background, (const Vec2 *)&pos2, &g_LayoutTextScale, txt2, col2.word, 0x10, 3);
                 }
-                MyRoom_HighlightPart(myRoom, (const char *)it->part, false);
+                MyRoom_HighlightPart(myRoom, it->part, false);
             }
         }
     }
@@ -669,10 +669,10 @@ void MyRoom_DrawPage3(MyRoom *myRoom)
                         &myRoom->background, Layout_FindPart(&myRoom->background, "help01"), (Vec2 *)&pos2);
                     pos2.y += g_LayoutTextScale.y * 0.5f;
                     col2 = Layout_GetPartColorNamed(&myRoom->background, "help01");
-                    Layout_DrawText(&myRoom->background, (const Vec2 *)&pos2,
-                        (const Vec2 *)((Vec2Zero *)&g_LayoutTextScale), txt2, col2.word, 0x10, 3);
+                    Layout_DrawText(
+                        &myRoom->background, (const Vec2 *)&pos2, &g_LayoutTextScale, txt2, col2.word, 0x10, 3);
                 }
-                MyRoom_HighlightPart(myRoom, (const char *)it->part, false);
+                MyRoom_HighlightPart(myRoom, it->part, false);
             }
         }
     }
@@ -688,7 +688,7 @@ void MyRoom_DrawPage1(MyRoom *myRoom)
             Vec2Zero pos;
             LayoutColor col;
             Layout_GetPartPos(
-                &myRoom->background, Layout_FindPart(&myRoom->background, (g_MyRoomFontParts[i])), (Vec2 *)&pos);
+                &myRoom->background, Layout_FindPart(&myRoom->background, g_MyRoomFontParts[i]), (Vec2 *)&pos);
             pos.y += g_LayoutTextScale.y * 0.5f;
             col = Layout_GetPartColorNamed(&myRoom->background, g_MyRoomFontParts[i]);
             if (*p124 == i) {
@@ -703,10 +703,10 @@ void MyRoom_DrawPage1(MyRoom *myRoom)
                         &myRoom->background, Layout_FindPart(&myRoom->background, "help01"), (Vec2 *)&pos2);
                     pos2.y += g_LayoutTextScale.y * 0.5f;
                     col2 = Layout_GetPartColorNamed(&myRoom->background, "help01");
-                    Layout_DrawText(&myRoom->background, (const Vec2 *)&pos2,
-                        (const Vec2 *)((Vec2Zero *)&g_LayoutTextScale), txt2, col2.word, 0x10, 3);
+                    Layout_DrawText(
+                        &myRoom->background, (const Vec2 *)&pos2, &g_LayoutTextScale, txt2, col2.word, 0x10, 3);
                 }
-                MyRoom_HighlightPart(myRoom, (const char *)g_MyRoomRows[i].part, false);
+                MyRoom_HighlightPart(myRoom, g_MyRoomRows[i].part, false);
             }
             Layout_DrawText(&myRoom->background, (const Vec2 *)&pos, (const Vec2 *)((Vec2Zero *)&g_LayoutTextScale),
                 txt, col.word, 0x10, 3);
@@ -744,10 +744,10 @@ void MyRoom_DrawPage4(MyRoom *myRoom)
                         &myRoom->background, Layout_FindPart(&myRoom->background, "help01"), (Vec2 *)&pos2);
                     pos2.y += g_LayoutTextScale.y * 0.5f;
                     col2 = Layout_GetPartColorNamed(&myRoom->background, "help01");
-                    Layout_DrawText(&myRoom->background, (const Vec2 *)&pos2,
-                        (const Vec2 *)((Vec2Zero *)&g_LayoutTextScale), txt2, col2.word, 0x10, 3);
+                    Layout_DrawText(
+                        &myRoom->background, (const Vec2 *)&pos2, &g_LayoutTextScale, txt2, col2.word, 0x10, 3);
                 }
-                MyRoom_HighlightPart(myRoom, (const char *)it->part, false);
+                MyRoom_HighlightPart(myRoom, it->part, false);
             }
             Layout_DrawText(&myRoom->background, (const Vec2 *)&pos, (const Vec2 *)((Vec2Zero *)&g_LayoutTextScale),
                 txt, col.word, 0x10, 3);
@@ -765,7 +765,7 @@ void MyRoom_DrawPage5(MyRoom *myRoom)
             Vec2Zero pos;
             LayoutColor col;
             Layout_GetPartPos(
-                &myRoom->background, Layout_FindPart(&myRoom->background, (g_MyRoomFontParts[i])), (Vec2 *)&pos);
+                &myRoom->background, Layout_FindPart(&myRoom->background, g_MyRoomFontParts[i]), (Vec2 *)&pos);
             pos.y += g_LayoutTextScale.y * 0.5f;
             col = Layout_GetPartColorNamed(&myRoom->background, g_MyRoomFontParts[i]);
             if (*p124 == i) {
@@ -780,10 +780,10 @@ void MyRoom_DrawPage5(MyRoom *myRoom)
                         &myRoom->background, Layout_FindPart(&myRoom->background, "help01"), (Vec2 *)&pos2);
                     pos2.y += g_LayoutTextScale.y * 0.5f;
                     col2 = Layout_GetPartColorNamed(&myRoom->background, "help01");
-                    Layout_DrawText(&myRoom->background, (const Vec2 *)&pos2,
-                        (const Vec2 *)((Vec2Zero *)&g_LayoutTextScale), txt2, col2.word, 0x10, 3);
+                    Layout_DrawText(
+                        &myRoom->background, (const Vec2 *)&pos2, &g_LayoutTextScale, txt2, col2.word, 0x10, 3);
                 }
-                MyRoom_HighlightPart(myRoom, (const char *)g_MyRoomRows[i].part, false);
+                MyRoom_HighlightPart(myRoom, g_MyRoomRows[i].part, false);
             }
             if (!MyRoom_HasAccessory(myRoom) && i == 2) {
                 col.r = 0x96;
@@ -818,7 +818,7 @@ void MyRoom_DrawPage7(MyRoom *myRoom)
                 col.r = 0xD;
                 col.g = 0x30;
                 col.b = 0x48;
-                MyRoom_HighlightPart(myRoom, (const char *)it->part, false);
+                MyRoom_HighlightPart(myRoom, it->part, false);
             }
             if (!MyRoom_HasOtherCostume(myRoom) && i == myRoom->maleItemCount - 1) {
                 col.r = 0x96;
@@ -834,8 +834,8 @@ void MyRoom_DrawPage7(MyRoom *myRoom)
                         &myRoom->background, Layout_FindPart(&myRoom->background, "help01"), (Vec2 *)&pos2);
                     pos2.y += g_LayoutTextScale.y * 0.5f;
                     col2 = Layout_GetPartColorNamed(&myRoom->background, "help01");
-                    Layout_DrawText(&myRoom->background, (const Vec2 *)&pos2,
-                        (const Vec2 *)((Vec2Zero *)&g_LayoutTextScale), txt2, col2.word, 0x10, 3);
+                    Layout_DrawText(
+                        &myRoom->background, (const Vec2 *)&pos2, &g_LayoutTextScale, txt2, col2.word, 0x10, 3);
                 }
             }
             Layout_DrawText(&myRoom->background, (const Vec2 *)&pos, (const Vec2 *)((Vec2Zero *)&g_LayoutTextScale),
@@ -866,7 +866,7 @@ void MyRoom_DrawPage9(MyRoom *myRoom)
                 col.r = 0xD;
                 col.g = 0x30;
                 col.b = 0x48;
-                MyRoom_HighlightPart(myRoom, (const char *)it->part, false);
+                MyRoom_HighlightPart(myRoom, it->part, false);
             }
             if (!MyRoom_HasOtherCostume(myRoom) && i == myRoom->femaleItemCount - 1) {
                 col.r = 0x96;
@@ -882,8 +882,8 @@ void MyRoom_DrawPage9(MyRoom *myRoom)
                         &myRoom->background, Layout_FindPart(&myRoom->background, "help01"), (Vec2 *)&pos2);
                     pos2.y += g_LayoutTextScale.y * 0.5f;
                     col2 = Layout_GetPartColorNamed(&myRoom->background, "help01");
-                    Layout_DrawText(&myRoom->background, (const Vec2 *)&pos2,
-                        (const Vec2 *)((Vec2Zero *)&g_LayoutTextScale), txt2, col2.word, 0x10, 3);
+                    Layout_DrawText(
+                        &myRoom->background, (const Vec2 *)&pos2, &g_LayoutTextScale, txt2, col2.word, 0x10, 3);
                 }
             }
             Layout_DrawText(&myRoom->background, (const Vec2 *)&pos, (const Vec2 *)((Vec2Zero *)&g_LayoutTextScale),
@@ -1153,57 +1153,57 @@ void MyRoom_Draw(MyRoom *o)
     }
     if (!TexBank_Get(bank))
         part = -1;
-    Layout_SetPartNamed((Layout *)&o->background, g_MyRoomCharaPart, part);
+    Layout_SetPartNamed(&o->background, g_MyRoomCharaPart, part);
     if (o->mode == 3)
-        Layout_ShowPartNamed((Layout *)&o->background, g_MyRoomCharaPart, 1);
+        Layout_ShowPartNamed(&o->background, g_MyRoomCharaPart, 1);
     else
-        Layout_ShowPartNamed((Layout *)&o->background, g_MyRoomCharaPart, 0);
+        Layout_ShowPartNamed(&o->background, g_MyRoomCharaPart, 0);
     Pos2W pos(0.0f, 0.0f);
     Layout_GetPartPos((Layout *)&o->background, Layout_FindPart((Layout *)&o->background, "cursor"), (Vec2 *)&pos);
     PlacePopupAtCursor(o, off, pos);
-    LayoutColor color = Layout_GetPartColorNamed((Layout *)&o->background, "cursor");
+    LayoutColor color = Layout_GetPartColorNamed(&o->background, "cursor");
     SetAllPartColor(&o->popup, color);
     switch (o->mode) {
     case 0:
-        MyRoom_DrawPage0((MyRoom *)o);
+        MyRoom_DrawPage0(o);
         break;
     case 2:
-        MyRoom_DrawPage2((MyRoom *)o);
+        MyRoom_DrawPage2(o);
         break;
     case 3:
-        MyRoom_DrawPage3((MyRoom *)o);
+        MyRoom_DrawPage3(o);
         break;
     case 1:
-        MyRoom_DrawPage1((MyRoom *)o);
+        MyRoom_DrawPage1(o);
         break;
     case 4:
-        MyRoom_DrawPage4((MyRoom *)o);
+        MyRoom_DrawPage4(o);
         break;
     case 5:
-        MyRoom_DrawPage5((MyRoom *)o);
+        MyRoom_DrawPage5(o);
         break;
     case 7:
-        MyRoom_DrawPage7((MyRoom *)o);
+        MyRoom_DrawPage7(o);
         break;
     case 9:
-        MyRoom_DrawPage9((MyRoom *)o);
+        MyRoom_DrawPage9(o);
         break;
     case 6:
     case 8:
     case 10:
-        MyRoom_DrawPage10((MyRoom *)o);
+        MyRoom_DrawPage10(o);
         break;
     }
-    Layout_ShowPartNamed((Layout *)&o->background, "icon", o->iconVisible);
+    Layout_ShowPartNamed(&o->background, "icon", o->iconVisible);
     if (o->viewerActive) {
-        Layout_NegatePriorities((Layout *)&o->background);
-        Layout_Draw((Layout *)&o->background);
-        Layout_RestorePriorities((Layout *)&o->background);
+        Layout_NegatePriorities(&o->background);
+        Layout_Draw(&o->background);
+        Layout_RestorePriorities(&o->background);
     } else {
-        Layout_Draw((Layout *)&o->background);
+        Layout_Draw(&o->background);
     }
-    Layout_Draw((Layout *)&o->main);
-    MenuIndicator_Draw((Layout *)&o->popup);
+    Layout_Draw(&o->main);
+    MenuIndicator_Draw(&o->popup);
 }
 
 inline void ClearItem(MyRoomItem *item)
@@ -1219,20 +1219,20 @@ inline void ClearItem(MyRoomItem *item)
 }
 
 #define CLEAR_ITEMS(arr, n)                                                                                            \
-    for (unsigned int i = 0; i < (n); i++) {                                                                           \
+    for (unsigned int i = 0; i < n; i++) {                                                                             \
         ClearItem(&(arr)[i]);                                                                                          \
     }
 
 MyRoom *MyRoom_Ctor(MyRoom *myRoom)
 {
-    MyRoom *menu = (MyRoom *)myRoom;
+    MyRoom *menu = myRoom;
     Task_Ctor((Task *)menu, 0);
     menu->vtable = MyRoom_vtable;
-    Layout_Init((Layout *)&menu->background);
-    Layout_Init((Layout *)&menu->main);
+    Layout_Init(&menu->background);
+    Layout_Init(&menu->main);
     void *p110 = &menu->state;
     MyRoomState_Ctor((StateOf<MyRoomParam> *)p110);
-    Layout_Ctor((Layout *)&menu->popup);
+    Layout_Ctor(&menu->popup);
     FileBuf_Ctor((FileRef *)menu->file);
     menu->view = 0;
     menu->mode = 0;
@@ -1266,12 +1266,12 @@ MyRoom *MyRoom_Ctor(MyRoom *myRoom)
     for (unsigned int i = 0; i < 0xB; i++) {
         menu->params[i] = 0;
     }
-    MyRoom_BuildTopItems((MyRoom *)menu);
-    MyRoom_BuildPlayerCostumes((MyRoom *)menu);
-    MyRoom_BuildServantCostumes((MyRoom *)menu);
-    MyRoom_BuildItems3((MyRoom *)menu);
-    MyRoom_BuildItemsMale((MyRoom *)menu);
-    MyRoom_BuildItemsFemale((MyRoom *)menu);
+    MyRoom_BuildTopItems(menu);
+    MyRoom_BuildPlayerCostumes(menu);
+    MyRoom_BuildServantCostumes(menu);
+    MyRoom_BuildItems3(menu);
+    MyRoom_BuildItemsMale(menu);
+    MyRoom_BuildItemsFemale(menu);
     Task_AddChild((Task *)g_RootTask, (Task *)menu);
     Task_SetPriority((Task *)menu, 2);
     MyRoom_SetState((ScreenState *)p110, MyRoom_LoadAssets2_method, 0);
@@ -1281,7 +1281,7 @@ MyRoom *MyRoom_Ctor(MyRoom *myRoom)
 inline void SetC(Layout *self, LayoutColor c)
 {
     for (int i = 0; i < self->partCount; i++)
-        Layout_OverridePartColor((Layout *)self, i, c);
+        Layout_OverridePartColor(self, i, c);
 }
 
 struct Obj {
@@ -1300,57 +1300,57 @@ void MyRoom_UpdateOpen(MyRoom *c)
     case 0: {
         Vec2A p;
         c->view = new Obj;
-        Layout_Setup((Layout *)&c->background, 0x442, 0x442, 0x299, 0, true);
-        Layout_PlayMotion((Layout *)&c->background, 0, 1, 0);
+        Layout_Setup(&c->background, 0x442, 0x442, 0x299, 0, true);
+        Layout_PlayMotion(&c->background, 0, 1, 0);
         NamedId t[5] = {{"tonedown", 0x134000C}, {"title02", 0x134000C}, {"list_add", 0x134000C}, {"help00", 0x1340011},
             {"chr_bg", 0x134000C}};
         for (int i = 0; i < sizeof(t) / sizeof(t[0]); i++)
-            Layout_SetPartNamed((Layout *)&c->background, t[i].name, t[i].id);
-        Layout_SetPartNamed((Layout *)&c->background, "list_nm04", 0x2990001);
+            Layout_SetPartNamed(&c->background, t[i].name, t[i].id);
+        Layout_SetPartNamed(&c->background, "list_nm04", 0x2990001);
         if (g_Save.playerId == 1) {
-            Layout_SetPartSlotNamed((Layout *)&c->background, "list_nm00", 0x2990019, 5);
-            Layout_SetPartSlotNamed((Layout *)&c->background, "list_nm01", 0x2990019, 3);
-            Layout_SetPartSlotNamed((Layout *)&c->background, "list_nm01", 0x2990019, 5);
-            Layout_SetPartSlotNamed((Layout *)&c->background, "list_nm02", 0x2990019, 4);
-            Layout_SetPartSlotNamed((Layout *)&c->background, "list_nm03", 0x2990019, 2);
-            Layout_SetPartSlotNamed((Layout *)&c->background, "list_nm04", 0x2990019, 3);
+            Layout_SetPartSlotNamed(&c->background, "list_nm00", 0x2990019, 5);
+            Layout_SetPartSlotNamed(&c->background, "list_nm01", 0x2990019, 3);
+            Layout_SetPartSlotNamed(&c->background, "list_nm01", 0x2990019, 5);
+            Layout_SetPartSlotNamed(&c->background, "list_nm02", 0x2990019, 4);
+            Layout_SetPartSlotNamed(&c->background, "list_nm03", 0x2990019, 2);
+            Layout_SetPartSlotNamed(&c->background, "list_nm04", 0x2990019, 3);
         }
-        Layout_Setup((Layout *)&c->main, 0x445, 0x442, 0x299, 0, true);
+        Layout_Setup(&c->main, 0x445, 0x442, 0x299, 0, true);
         switch (g_Save.servantId) {
         case CHARA_SABER:
-            Layout_SetPartNamed((Layout *)&c->main, "chara1", 0x299003C);
-            Layout_SetPartNamed((Layout *)&c->main, "chara2", 0x299003D);
+            Layout_SetPartNamed(&c->main, "chara1", 0x299003C);
+            Layout_SetPartNamed(&c->main, "chara2", 0x299003D);
             break;
         case CHARA_ARCHER:
-            Layout_SetPartNamed((Layout *)&c->main, "chara1", 0x2990038);
-            Layout_SetPartNamed((Layout *)&c->main, "chara2", 0x2990039);
+            Layout_SetPartNamed(&c->main, "chara1", 0x2990038);
+            Layout_SetPartNamed(&c->main, "chara2", 0x2990039);
             break;
         case CHARA_CASTER:
-            Layout_SetPartNamed((Layout *)&c->main, "chara1", 0x299003E);
-            Layout_SetPartNamed((Layout *)&c->main, "chara2", 0x299003F);
+            Layout_SetPartNamed(&c->main, "chara1", 0x299003E);
+            Layout_SetPartNamed(&c->main, "chara2", 0x299003F);
             break;
         case CHARA_GILGAMESH:
-            Layout_SetPartNamed((Layout *)&c->main, "chara1", 0x299003A);
-            Layout_SetPartNamed((Layout *)&c->main, "chara2", 0x299003B);
+            Layout_SetPartNamed(&c->main, "chara1", 0x299003A);
+            Layout_SetPartNamed(&c->main, "chara2", 0x299003B);
             break;
         }
-        Layout_SetLayer((Layout *)&c->main, 1);
-        Layout_SetFlags((Layout *)&c->main, g_LayoutHidden);
-        MenuIndicator_Init((Layout *)&c->popup);
+        Layout_SetLayer(&c->main, 1);
+        Layout_SetFlags(&c->main, g_LayoutHidden);
+        MenuIndicator_Init(&c->popup);
         LayoutColor k;
         k.word = 0;
         SetC(&c->popup, k);
         p.x = 0.0f;
         p.y = 0.0f;
         Layout_SetAllPartOffsets((Layout *)&c->popup, (const Vec2 *)&p);
-        Layout_SetPriority((Layout *)&c->popup, 0xE);
+        Layout_SetPriority(&c->popup, 0xE);
         MyRoom_SetPhase((MyRoom *)&c->state, 1);
         break;
     }
     case 1:
-        if (Layout_IsMotionStop((Layout *)&c->background)) {
+        if (Layout_IsMotionStop(&c->background)) {
             c->ready = 1;
-            MyRoom_SetState((ScreenState *)&c->state, MyRoom_UpdateSelect_method, 0);
+            MyRoom_SetState(&c->state, MyRoom_UpdateSelect_method, 0);
         }
         break;
     }
@@ -1360,7 +1360,7 @@ void MyRoom_UpdateOpen(MyRoom *c)
 #define PLAY(m, r) Layout_PlayMotion(&c->background, m, 1, r)
 #define STATE(n) MyRoom_SetPhase((MyRoom *)&c->state, n)
 #define MOVE()                                                                                                         \
-    int n = MyRoom_GetItemCount((MyRoom *)c);                                                                          \
+    int n = MyRoom_GetItemCount(c);                                                                                    \
     MyRoomParam t = c->param;                                                                                          \
     MenuInput_SelectUpDownWrap((Selection *)&t.cursor, n, 0);                                                          \
     MyRoom_SetParam(&c->state, (const MyRoomParam *)&t)
@@ -1940,7 +1940,7 @@ void MyRoom_UpdateSelect(MyRoom *c)
         if (Layout_GetFrame(&c->background) == 5) {
             c->mode = c->page;
             MyRoomParam t = c->param;
-            MyRoom_SetParam(&c->state, (const MyRoomParam *)&t);
+            MyRoom_SetParam(&c->state, &t);
             c->result = c->pendingResult;
             c->legPickerActive = 1;
         }
@@ -1949,7 +1949,7 @@ void MyRoom_UpdateSelect(MyRoom *c)
         break;
     case 25:
         if (MenuInput_IsCrossPressed(1)) {
-            MyRoom_OpenCostumePage((MyRoom *)c);
+            MyRoom_OpenCostumePage(c);
         } else if (MenuInput_IsCirclePressed(-1)) {
             ChooseLegColor(c);
         } else {
@@ -1957,7 +1957,7 @@ void MyRoom_UpdateSelect(MyRoom *c)
             MyRoomParam t = c->param;
             MenuInput_SelectLeftRightRepeat(&t.legColumn, row, 0, 1);
             MenuInput_SelectUpDownWrap((Selection *)&t.legRow, col, 0);
-            MyRoom_SetParam(&c->state, (const MyRoomParam *)&t);
+            MyRoom_SetParam(&c->state, &t);
         }
         break;
     case 26:
@@ -2738,8 +2738,8 @@ void MyRoom_DrawPage10(MyRoom *myRoom)
                         &myRoom->background, Layout_FindPart(&myRoom->background, "help01"), (Vec2 *)&pos2);
                     pos2.y += g_LayoutTextScale.y * 0.5f;
                     col2 = Layout_GetPartColorNamed(&myRoom->background, "help01");
-                    Layout_DrawText(&myRoom->background, (const Vec2 *)&pos2,
-                        (const Vec2 *)((Vec2Zero *)&g_LayoutTextScale), txt2, col2.word, 0x10, 3);
+                    Layout_DrawText(
+                        &myRoom->background, (const Vec2 *)&pos2, &g_LayoutTextScale, txt2, col2.word, 0x10, 3);
                 }
             }
             Layout_DrawText(&myRoom->background, (const Vec2 *)&pos, (const Vec2 *)((Vec2Zero *)&g_LayoutTextScale),
@@ -2888,9 +2888,9 @@ struct Vec2WAView : Vec2WA {
 inline void HideAll(MyRoom *myRoom)
 {
     for (unsigned int i = 0; i < 6; i++) {
-        Layout_ShowPartNamed(&myRoom->background, ((MyRoomPartNames *)g_MyRoomRows)[i].part, 0);
-        Layout_ShowPartNamed(&myRoom->background, ((MyRoomPartNames *)g_MyRoomRows)[i].part2, 0);
-        Layout_ShowPartNamed(&myRoom->background, ((MyRoomPartNames *)g_MyRoomRows)[i].part3, 0);
+        Layout_ShowPartNamed(&myRoom->background, (g_MyRoomRows)[i].part, 0);
+        Layout_ShowPartNamed(&myRoom->background, (g_MyRoomRows)[i].part2, 0);
+        Layout_ShowPartNamed(&myRoom->background, (g_MyRoomRows)[i].part3, 0);
     }
 }
 
@@ -2914,26 +2914,26 @@ void MyRoom_Update(MyRoom *myRoom)
     if (!Backlog_IsOpen())
         MyRoom_CallState(&myRoom->state, myRoom);
     MyRoomParam off = myRoom->param;
-    if (MyRoom_IsState((ScreenState *)&myRoom->state, (*(const ScreenStateFunc *)&MyRoom_UpdateOpen_method)) ||
-        MyRoom_IsState((ScreenState *)&myRoom->state, MyRoom_UpdateSelect_method) ||
-        MyRoom_IsState((ScreenState *)&myRoom->state, MyRoom_StartOpen_method)) {
+    if (MyRoom_IsState(&myRoom->state, MyRoom_UpdateOpen_method) ||
+        MyRoom_IsState(&myRoom->state, MyRoom_UpdateSelect_method) ||
+        MyRoom_IsState(&myRoom->state, MyRoom_StartOpen_method)) {
         if (myRoom->glassPickerActive == 1) {
             Vec2WAView p(off.glassColumn * 145.0f, off.glassRow * 21.0f);
-            Layout_SetPartOffsetNamed(&myRoom->background, ("list_add"), (const Vec2 *)&p);
+            Layout_SetPartOffsetNamed(&myRoom->background, "list_add", (const Vec2 *)&p);
         } else if (myRoom->legPickerActive == 1) {
             Vec2WAView p(off.legColumn * 145.0f, off.legRow * 21.0f);
-            Layout_SetPartOffsetNamed(&myRoom->background, ("list_add"), (const Vec2 *)&p);
+            Layout_SetPartOffsetNamed(&myRoom->background, "list_add", (const Vec2 *)&p);
         } else {
             Vec2WAView p(0.0f, off.cursor * 21.0f);
-            Layout_SetPartOffsetNamed(&myRoom->background, ("list_add"), (const Vec2 *)&p);
+            Layout_SetPartOffsetNamed(&myRoom->background, "list_add", (const Vec2 *)&p);
         }
         for (unsigned int i = 0; i < 6; i++) {
-            Layout_ShowPartNamed(&myRoom->background, ((MyRoomPartNames *)g_MyRoomRows)[i].part, 1);
-            Layout_ResetPartOffsetNamed(&myRoom->background, ((MyRoomPartNames *)g_MyRoomRows)[i].part);
-            Layout_ShowPartNamed(&myRoom->background, ((MyRoomPartNames *)g_MyRoomRows)[i].part2, 1);
-            Layout_ResetPartOffsetNamed(&myRoom->background, ((MyRoomPartNames *)g_MyRoomRows)[i].part2);
-            Layout_ShowPartNamed(&myRoom->background, ((MyRoomPartNames *)g_MyRoomRows)[i].part3, 1);
-            Layout_ResetPartOffsetNamed(&myRoom->background, ((MyRoomPartNames *)g_MyRoomRows)[i].part3);
+            Layout_ShowPartNamed(&myRoom->background, (g_MyRoomRows)[i].part, 1);
+            Layout_ResetPartOffsetNamed(&myRoom->background, (g_MyRoomRows)[i].part);
+            Layout_ShowPartNamed(&myRoom->background, (g_MyRoomRows)[i].part2, 1);
+            Layout_ResetPartOffsetNamed(&myRoom->background, (g_MyRoomRows)[i].part2);
+            Layout_ShowPartNamed(&myRoom->background, (g_MyRoomRows)[i].part3, 1);
+            Layout_ResetPartOffsetNamed(&myRoom->background, (g_MyRoomRows)[i].part3);
         }
         switch (myRoom->mode) {
         case 0:
@@ -2963,8 +2963,8 @@ void MyRoom_Update(MyRoom *myRoom)
         }
     }
     Layout_Update(&myRoom->background);
-    Layout_Update((Layout *)&myRoom->main);
-    MenuIndicator_Update((Layout *)&myRoom->popup);
+    Layout_Update(&myRoom->main);
+    MenuIndicator_Update(&myRoom->popup);
     if (off.finished == 1)
         MyRoom_Detach();
 }

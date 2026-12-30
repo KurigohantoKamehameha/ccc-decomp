@@ -63,7 +63,7 @@ void Progress_Update(Progress *progress)
     if (Progress_IsState((ScreenState *)state, Progress_UpdateMain_method) != 0) {
         Layout_Update(&progress->layout);
     }
-    ProgressParams *progressParams = (&progress->params);
+    ProgressParams *progressParams = &progress->params;
     if (progressParams->finished.v == 1)
         Progress_Close();
 }
@@ -109,7 +109,7 @@ void Progress_Dtor(Progress *progress, int f)
 {
     if (progress) {
         progress->vtable = Progress_vtable;
-        ProgressState_Dtor(((char *)&progress->state), 2);
+        ProgressState_Dtor(&progress->state, 2);
         Layout_Delete(&progress->layout, 2);
         Task_Dtor((Task *)progress, 0);
         if (f & 1)
@@ -200,7 +200,7 @@ void Progress_LoadAssets(Progress *menu)
 
 void Progress_Unload(Progress *progress)
 {
-    Layout_Release((Layout *)(void *)(((char *)&progress->layout)));
+    Layout_Release(&progress->layout);
     TexBank_Free(0x192);
     ResTable_Remove(0x443);
     LayoutRes_Unload(0x443);

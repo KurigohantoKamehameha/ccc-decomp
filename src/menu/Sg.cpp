@@ -95,8 +95,8 @@ void *Sg_MakeDatPath(Osioki *osioki, int arg1)
     if (result == 0) {
         return 0;
     }
-    memset((&g_SgDatPath), 0, 0x40);
-    sprintf((char *)(&g_SgDatPath), (const char *)(&s_ssg_s_dat), (&s_interface_sg), result);
+    memset(&g_SgDatPath, 0, 0x40);
+    sprintf((char *)(&g_SgDatPath), (const char *)(&s_ssg_s_dat), &s_interface_sg, result);
     return (&g_SgDatPath);
 }
 
@@ -107,8 +107,8 @@ void *Sg_MakeTxbPath(Osioki *osioki, int arg1)
     if (result == 0) {
         return 0;
     }
-    memset((&g_SgTxbPath), 0, 0x40);
-    sprintf((char *)(&g_SgTxbPath), (const char *)(&s_ssg_s_txb), (&s_interface_sg), result);
+    memset(&g_SgTxbPath, 0, 0x40);
+    sprintf((char *)(&g_SgTxbPath), (const char *)(&s_ssg_s_txb), &s_interface_sg, result);
     return (&g_SgTxbPath);
 }
 
@@ -118,10 +118,10 @@ bool Sg_Open(int a, int b)
         Sg *r = 0;
         Sg *p = (Sg *)Mem_New(0x3700);
         if (p) {
-            Sg_Ctor((Sg *)p, a, b);
+            Sg_Ctor(p, a, b);
             r = p;
         }
-        g_Sg = (Sg *)r;
+        g_Sg = r;
     }
     return g_Sg != 0;
 }
@@ -143,12 +143,12 @@ typedef struct Q Q;
 
 unsigned char Sg_IsReady(void)
 {
-    Sg *t = (Sg *)g_Sg;
+    Sg *t = g_Sg;
     if (!t)
         return 0;
     SgParams *q = &t->params;
     int r = 0;
-    if (Sg_IsState((ScreenState *)&t->state, Sg_UpdateOpen_method) != 0 && q->started == 0)
+    if (Sg_IsState(&t->state, Sg_UpdateOpen_method) != 0 && q->started == 0)
         r = 1;
     return r;
 }
@@ -175,7 +175,7 @@ void Sg_Start(void)
 void Sg_Dtor(Sg *sg, int f)
 {
     if (sg) {
-        sg->vtable = (void *)Sg_vtable;
+        sg->vtable = Sg_vtable;
         Event_ClearCurrentBusy();
         IntRing_Dtor(&sg->rings[3], 2);
         IntRing_Dtor(&sg->rings[2], 2);
@@ -183,8 +183,8 @@ void Sg_Dtor(Sg *sg, int f)
         IntRing_Dtor((IntRing *)&sg->rings, 2);
         SgList_Dtor(&sg->list, 2);
         ScrollBar_Dtor(&sg->scrollBar, 2);
-        FadeRect_Dtor(((char *)&sg->fade), 2);
-        SgScreen_Dtor(((char *)&sg->asset), 2);
+        FadeRect_Dtor(&sg->fade, 2);
+        SgScreen_Dtor(&sg->asset, 2);
         Layout_Dtor(&sg->indicator, 2);
         SgState_Dtor(&sg->state, 2);
         Layout_Delete(&sg->profileBarLayout, 2);
@@ -245,25 +245,25 @@ void Sg_UpdateClose(void *oArg)
 void Sg_Unload(Sg *sg)
 {
     ScrollBar_Release(&sg->scrollBar);
-    IntRing_Clear(((char *)&sg->rings[3]));
-    IntRing_Clear(((char *)&sg->rings[2]));
-    IntRing_Clear(((char *)&sg->rings));
-    IntRing_Clear(((char *)&sg->rings[1]));
+    IntRing_Clear(&sg->rings[3]);
+    IntRing_Clear(&sg->rings[2]);
+    IntRing_Clear(&sg->rings);
+    IntRing_Clear(&sg->rings[1]);
     Layout_Release(&sg->layout110);
     Layout_Release(&sg->layoutB0);
     Layout_Release(&sg->layout);
-    File_Free((void *)(&g_SgFiles)->records.data);
+    File_Free(g_SgFiles.records.data);
     FileRef_Free((FileRef *)(&g_SgFiles));
-    (&g_SgFiles)->general.data = 0;
-    (&g_SgFiles)->general.size = 0;
-    (&g_SgFiles)->records.data = 0;
-    (&g_SgFiles)->records.size = 0;
-    (&g_SgFiles)->lines.data = 0;
-    (&g_SgFiles)->lines.size = 0;
+    g_SgFiles.general.data = 0;
+    g_SgFiles.general.size = 0;
+    g_SgFiles.records.data = 0;
+    g_SgFiles.records.size = 0;
+    g_SgFiles.lines.data = 0;
+    g_SgFiles.lines.size = 0;
     for (unsigned int i = 0; i < 5; i++)
-        (&g_SgFiles)->text[i] = 0;
+        g_SgFiles.text[i] = 0;
     for (unsigned int i = 0; i < 5; i++)
-        (&g_SgFiles)->size[i] = 0;
+        g_SgFiles.size[i] = 0;
     TexBank_Free(0x258);
     ResTable_Remove(0x42D);
     ResTable_Remove(0x42B);
@@ -278,7 +278,7 @@ void Sg_Unload(Sg *sg)
 
 void Sg_ReleasePack(Sg *sg)
 {
-    Pak_Release((int)((&s_pack_sg_pak)));
+    Pak_Release((int)(&s_pack_sg_pak));
     Sg_SetState(&sg->state, Sg_Finish_method, 0);
 }
 
@@ -294,7 +294,7 @@ void Sg_Finish(Sg *sg)
     p.f16 = sg->params.f16;
     p.imageShown = sg->params.imageShown;
     p.finished = 1;
-    Sg_SetParam(&sg->state, (const SgParams *)&p);
+    Sg_SetParam(&sg->state, &p);
 }
 
 struct Entry {
@@ -392,7 +392,7 @@ void Sg_BuildRings(Sg *sg)
 {
     int n, k;
     Sg_GetServantImage(sg);
-    IntRing_Clear(((char *)&sg->rings));
+    IntRing_Clear(&sg->rings);
     IntRing_NewOrFail((IntRing *)&sg->rings, 9);
     for (int i = 0; i < 9; i++) {
         int id = 0x2580001;
@@ -409,7 +409,7 @@ void Sg_BuildRings(Sg *sg)
             k++;
         }
     }
-    IntRing_Clear(((char *)&sg->rings[1]));
+    IntRing_Clear(&sg->rings[1]);
     IntRing_NewOrFail(&sg->rings[1], 9);
     for (int i = 0; i < 9; i++) {
         int id = 0x2580001;
@@ -431,8 +431,8 @@ void Sg_RotateListForward(Sg *sg)
     unsigned char *puVar3;
     unsigned int local_20;
 
-    IntRing_RotateForward((IntRing *)((int *)sg->rings));
-    IntRing_RotateForward((IntRing *)((int *)&sg->rings[1]));
+    IntRing_RotateForward(sg->rings);
+    IntRing_RotateForward(&sg->rings[1]);
     iVar2 = 0;
     ppuVar1 = (unsigned char **)&g_SgListParts;
     do {
@@ -452,8 +452,8 @@ void Sg_RotateListBack(Sg *sg)
     unsigned char *puVar3;
     unsigned int local_20;
 
-    IntRing_RotateBack((IntRing *)((int *)sg->rings));
-    IntRing_RotateBack((IntRing *)((int *)&sg->rings[1]));
+    IntRing_RotateBack(sg->rings);
+    IntRing_RotateBack(&sg->rings[1]);
     iVar2 = 0;
     ppuVar1 = (unsigned char **)&g_SgListParts;
     do {
@@ -664,7 +664,7 @@ int Sg_GetEntryImage(Sg *sg, int k)
 
 int Sg_GetSelectedUnlockedIndex(Sg *sg)
 {
-    SgParams *sgParams = (&sg->params);
+    SgParams *sgParams = &sg->params;
     unsigned k = sgParams->entry;
     if ((int)k < 0)
         return 9;
@@ -681,7 +681,7 @@ int Sg_GetSelectedUnlockedIndex(Sg *sg)
 
 int Sg_GetSelectedEntry(Sg *sg)
 {
-    SgParams *sgParams = (&sg->params);
+    SgParams *sgParams = &sg->params;
     unsigned k = sgParams->entry;
     if ((int)k < 0)
         return 9;
@@ -699,7 +699,7 @@ int Sg_GetSelectedEntry(Sg *sg)
 void Sg_PositionProfileIcons(Sg *panel)
 {
     const char *part = 0;
-    SgParams *state = (&panel->params);
+    SgParams *state = &panel->params;
     switch (state->menuRow) {
     case 0:
         part = s_profile;
@@ -804,7 +804,7 @@ struct MenuState;
 
 char *Sg_GetCharaPakName(Sg *menu, int entry)
 {
-    if (Sg_IsUnlocked((int)((MenuState *)menu), entry) != 0) {
+    if (Sg_IsUnlocked((int)(menu), entry) != 0) {
         switch (entry) {
         case 8:
             return s_pack_sg_chr_kia;
@@ -940,7 +940,7 @@ static inline void DrawProfileLayouts(Sg *screen)
     Layout_Draw(&screen->layout);
     if (screen->mode == 1) {
         Layout_Draw(&screen->profileLayout);
-        Sg_PositionProfileIcons((Sg *)screen);
+        Sg_PositionProfileIcons(screen);
         if (screen->profileReady)
             Layout_Draw(&screen->profileBarLayout);
     }
@@ -962,9 +962,8 @@ void Sg_DrawProfile(Sg *screen)
 {
     if (!GetInfo(screen).started)
         return;
-    if (!Sg_IsState((ScreenState *)&screen->state, Sg_UpdateOpen_method) &&
-        !Sg_IsState((ScreenState *)&screen->state, Sg_UpdateMain_method) &&
-        !Sg_IsState((ScreenState *)&screen->state, Sg_UpdateClose_method))
+    if (!Sg_IsState(&screen->state, Sg_UpdateOpen_method) && !Sg_IsState(&screen->state, Sg_UpdateMain_method) &&
+        !Sg_IsState(&screen->state, Sg_UpdateClose_method))
         return;
     SgParams cur = screen->params;
     int n = screen->list.count;
@@ -991,7 +990,7 @@ void Sg_DrawProfile(Sg *screen)
         SetAllPartColor(&screen->indicator, c);
         MenuIndicator_Draw(&screen->indicator);
     }
-    FadeRect_Draw((FadeRect *)&screen->fade);
+    FadeRect_Draw(&screen->fade);
     Pos2W size(g_DefaultTextSize, g_DefaultTextSize);
     {
         Pos2W p(0.0f, 0.0f);
@@ -1023,13 +1022,13 @@ void Sg_DrawProfile(Sg *screen)
     }
     for (unsigned int i = 0; i < 10; i++)
         Layout_ShowPartNamed(&screen->profileLayout, g_SgProfileParts[i], 1);
-    Layout_ClearFlags(&screen->profileBarLayout, (unsigned int)((const char *)g_LayoutHidden));
+    Layout_ClearFlags(&screen->profileBarLayout, (unsigned int)(g_LayoutHidden));
     if (screen->mode == 1) {
         LayoutColor c = Layout_GetPartColorNamed(&screen->layoutB0, g_SgProfileFontParts[0]);
         if (c.rgba[3] && !cur.menuRow) {
             for (unsigned int i = 0; i < 10; i++)
                 Layout_ShowPartNamed(&screen->profileLayout, g_SgProfileParts[i], 0);
-            Layout_SetFlags(&screen->profileBarLayout, (unsigned int)((const char *)g_LayoutHidden));
+            Layout_SetFlags(&screen->profileBarLayout, (unsigned int)(g_LayoutHidden));
         }
         for (unsigned int i = 0; i < 11; i++) {
             Pos2W r;
@@ -1087,8 +1086,8 @@ void Sg_DrawProfile(Sg *screen)
             LayoutColor k = Layout_GetPartColorNamed(&screen->layout110, n2);
             Text_DrawFormattedVec((const Vec2 *)&p, (const Vec2 *)&g_SgProfileScale, (const Vec2 *)&g_SgProfileTextSize,
                 body, 28, k.word, 1, 14, 0);
-            ScrollBar_SetBarColor((ScrollBar *)&screen->scrollBar, k.word);
-            ScrollBar_Draw((ScrollBar *)&screen->scrollBar);
+            ScrollBar_SetBarColor(&screen->scrollBar, k.word);
+            ScrollBar_Draw(&screen->scrollBar);
             Gfx_PushScreenScissor((void *)1, (void *)14);
             break;
         case 1: {
@@ -1102,8 +1101,8 @@ void Sg_DrawProfile(Sg *screen)
             LayoutColor k = Layout_GetPartColorNamed(&screen->layout110, n2);
             Text_DrawFormattedVec((const Vec2 *)&p, (const Vec2 *)&g_SgProfileScale, (const Vec2 *)&g_SgProfileTextSize,
                 body, 28, k.word, 1, 14, 0);
-            ScrollBar_SetBarColor((ScrollBar *)&screen->scrollBar, k.word);
-            ScrollBar_Draw((ScrollBar *)&screen->scrollBar);
+            ScrollBar_SetBarColor(&screen->scrollBar, k.word);
+            ScrollBar_Draw(&screen->scrollBar);
             Gfx_PushScreenScissor((void *)1, (void *)14);
             break;
         }
@@ -1118,8 +1117,8 @@ void Sg_DrawProfile(Sg *screen)
             LayoutColor k = Layout_GetPartColorNamed(&screen->layout110, n2);
             Text_DrawFormattedVec((const Vec2 *)&p, (const Vec2 *)&g_SgProfileScale, (const Vec2 *)&g_SgProfileTextSize,
                 body, 28, k.word, 1, 14, 0);
-            ScrollBar_SetBarColor((ScrollBar *)&screen->scrollBar, k.word);
-            ScrollBar_Draw((ScrollBar *)&screen->scrollBar);
+            ScrollBar_SetBarColor(&screen->scrollBar, k.word);
+            ScrollBar_Draw(&screen->scrollBar);
             Gfx_PushScreenScissor((void *)1, (void *)14);
             break;
         }
@@ -1134,8 +1133,8 @@ void Sg_DrawProfile(Sg *screen)
             LayoutColor k = Layout_GetPartColorNamed(&screen->layout110, n2);
             Text_DrawFormattedVec((const Vec2 *)&p, (const Vec2 *)&g_SgProfileScale, (const Vec2 *)&g_SgProfileTextSize,
                 body, 28, k.word, 1, 14, 0);
-            ScrollBar_SetBarColor((ScrollBar *)&screen->scrollBar, k.word);
-            ScrollBar_Draw((ScrollBar *)&screen->scrollBar);
+            ScrollBar_SetBarColor(&screen->scrollBar, k.word);
+            ScrollBar_Draw(&screen->scrollBar);
             Gfx_PushScreenScissor((void *)1, (void *)14);
             break;
         }
@@ -1359,13 +1358,13 @@ bool Sg_LoadChara(Sg *sg, int id)
         Layout_SetFlags(layout, g_LayoutHidden);
         Layout_TryPlayMotion(layout, 6, 1, 0);
         SgLines_Clear((SgLine(*)[2])sg->lines);
-        memcpy(((char *)&sg->lines), sgFiles->lines.data, sgFiles->lines.size);
-        memcpy(((char *)&sg->texts), sgFiles->text[0], sgFiles->size[0]);
-        memcpy(((char *)&sg->texts[1]), sgFiles->text[1], sgFiles->size[1]);
-        memcpy(((char *)&sg->texts[2]), sgFiles->text[2], sgFiles->size[2]);
-        memcpy(((char *)&sg->texts[3]), sgFiles->text[3], sgFiles->size[3]);
+        memcpy(&sg->lines, sgFiles->lines.data, sgFiles->lines.size);
+        memcpy(&sg->texts, sgFiles->text[0], sgFiles->size[0]);
+        memcpy(&sg->texts[1], sgFiles->text[1], sgFiles->size[1]);
+        memcpy(&sg->texts[2], sgFiles->text[2], sgFiles->size[2]);
+        memcpy(&sg->texts[3], sgFiles->text[3], sgFiles->size[3]);
         if (sgFiles->text[4] && sgFiles->size[4])
-            memcpy(((char *)&sg->texts[4]), sgFiles->text[4], sgFiles->size[4]);
+            memcpy(&sg->texts[4], sgFiles->text[4], sgFiles->size[4]);
         sg->mode = 1;
         Layout_ClearFlags(layout, g_LayoutHidden);
         return 1;
@@ -1475,25 +1474,25 @@ int Sg_Ctor(Sg *sg, unsigned int param_2, unsigned int param_3)
 {
     Task_Ctor((Task *)sg, 0);
     sg->vtable = &Sg_vtable;
-    Layout_Init((Layout *)((char *)&sg->layout));
-    Layout_Init((Layout *)((char *)&sg->layoutB0));
-    Layout_Init((Layout *)((char *)&sg->layout110));
-    Layout_Init((Layout *)((char *)&sg->profileLayout));
-    Layout_Init((Layout *)((char *)&sg->profileBarLayout));
+    Layout_Init(&sg->layout);
+    Layout_Init(&sg->layoutB0);
+    Layout_Init(&sg->layout110);
+    Layout_Init(&sg->profileLayout);
+    Layout_Init(&sg->profileBarLayout);
     SgState_Ctor((StateOf<SgParams> *)&sg->state);
-    Layout_Ctor((Layout *)((char *)&sg->indicator));
+    Layout_Ctor(&sg->indicator);
     SgAsset_Init(&sg->asset);
     FadeRect_Ctor(&sg->fade, 0xb4000000, 3, 1, 0);
     ScrollBar_Ctor(&sg->scrollBar);
-    __vec_new((char *)sg->items, 0xc, 0x60, SgItem_Ctor);
+    __vec_new(sg->items, 0xc, 0x60, SgItem_Ctor);
     SgLines_Ctor(sg->lines);
-    __vec_new((char *)sg->texts, 5, 0x800, SgText_Ctor);
+    __vec_new(sg->texts, 5, 0x800, SgText_Ctor);
     SgList_Ctor(&sg->list);
-    IntRing_Ctor((char *)sg->rings);
-    IntRing_Ctor((char *)&sg->rings[1]);
+    IntRing_Ctor(sg->rings);
+    IntRing_Ctor(&sg->rings[1]);
     g_RootTask = g_RootTask;
-    IntRing_Ctor((char *)&sg->rings[2]);
-    IntRing_Ctor((char *)&sg->rings[3]);
+    IntRing_Ctor(&sg->rings[2]);
+    IntRing_Ctor(&sg->rings[3]);
     sg->mode = 0;
     sg->openMode = param_2;
     sg->openChara = param_3;
@@ -1554,17 +1553,17 @@ void Sg_UpdateOpen(Sg *menu)
         Pos2 p;
         menu->list = t;
         SgList_Dtor(&t, 2);
-        Layout_Setup((Layout *)&menu->layout, 0x429, 0x429, 0x258, 0, 1);
-        Layout_SetLayer((Layout *)&menu->layout, 2);
-        Layout *layout = (Layout *)&menu->layoutB0;
+        Layout_Setup(&menu->layout, 0x429, 0x429, 0x258, 0, 1);
+        Layout_SetLayer(&menu->layout, 2);
+        Layout *layout = &menu->layoutB0;
         Layout_Setup(layout, 0x42A, 0x42A, 0x258, 0, 1);
         Layout_SetLayer(layout, 1);
         Layout_SetFlags(layout, g_LayoutHidden);
-        layout = (Layout *)&menu->layout110;
+        layout = &menu->layout110;
         Layout_Setup(layout, 0x42B, 0x42B, 0x258, 0, 1);
         Layout_SetLayer(layout, 1);
         Layout_SetFlags(layout, g_LayoutHidden);
-        Sg_SetupListParts((Sg *)menu);
+        Sg_SetupListParts(menu);
         SgParams c = menu->params;
         int v = menu->list.ids[c.entry];
         SgAsset_Request(&menu->asset, c.entry, v);
@@ -1578,51 +1577,51 @@ void Sg_UpdateOpen(Sg *menu)
         Layout_SetLayer(&menu->indicator, 2);
         Layout_SetPriority(&menu->indicator, 14);
         if (menu->openMode == 0) {
-            Layout_PlayMotion((Layout *)&menu->layout, 0, 0, 0);
-            Sg_SetPhase((ScreenState *)&menu->state, 1);
+            Layout_PlayMotion(&menu->layout, 0, 0, 0);
+            Sg_SetPhase(&menu->state, 1);
         } else {
             int id = menu->openChara;
-            const char *name = Sg_GetCharaPakName((Sg *)menu, id);
+            const char *name = Sg_GetCharaPakName(menu, id);
             if (name) {
                 Pak_Request(name, 0, -1, 0, 0);
-                Layout_PlayMotion((Layout *)&menu->layout, 5, 1, 0);
-                Layout_SkipToEnd((Layout *)&menu->layout);
+                Layout_PlayMotion(&menu->layout, 5, 1, 0);
+                Layout_SkipToEnd(&menu->layout);
                 SgParams b = menu->params;
                 b.entry = id;
-                Sg_SetParam(&menu->state, (const SgParams *)&b);
-                Sg_SetPhase((ScreenState *)&menu->state, 2);
+                Sg_SetParam(&menu->state, &b);
+                Sg_SetPhase(&menu->state, 2);
             } else {
-                Sg_SetPhase((ScreenState *)&menu->state, 10);
+                Sg_SetPhase(&menu->state, 10);
             }
         }
         break;
     }
     case 1:
-        if (Layout_IsMotionStop((Layout *)&menu->layout))
-            Sg_SetState((ScreenState *)&menu->state, Sg_UpdateMain_method, 0);
+        if (Layout_IsMotionStop(&menu->layout))
+            Sg_SetState(&menu->state, Sg_UpdateMain_method, 0);
         break;
     case 2:
-        if (Layout_IsMotionStop((Layout *)&menu->layout) && Pak_PendingCount() == 0) {
-            if (Sg_LoadChara((Sg *)menu, menu->openChara)) {
+        if (Layout_IsMotionStop(&menu->layout) && Pak_PendingCount() == 0) {
+            if (Sg_LoadChara(menu, menu->openChara)) {
                 menu->profileReady = 0;
-                Layout_SetFlags((Layout *)&menu->profileLayout, g_LayoutHidden);
-                Sg_SetPhase((ScreenState *)&menu->state, 3);
+                Layout_SetFlags(&menu->profileLayout, g_LayoutHidden);
+                Sg_SetPhase(&menu->state, 3);
             } else {
-                Sg_SetPhase((ScreenState *)&menu->state, 10);
+                Sg_SetPhase(&menu->state, 10);
             }
         }
         break;
     case 3:
-        if (Layout_IsMotionStop((Layout *)&menu->profileLayout))
-            Sg_SetPhase((ScreenState *)&menu->state, 4);
+        if (Layout_IsMotionStop(&menu->profileLayout))
+            Sg_SetPhase(&menu->state, 4);
         break;
     case 4:
         menu->profileReady = 1;
-        Layout_ClearFlags((Layout *)&menu->profileLayout, g_LayoutHidden);
-        Sg_SetState((ScreenState *)&menu->state, Sg_UpdateMain_method, 0);
+        Layout_ClearFlags(&menu->profileLayout, g_LayoutHidden);
+        Sg_SetState(&menu->state, Sg_UpdateMain_method, 0);
         break;
     case 10:
-        Sg_SetState((ScreenState *)&menu->state, Sg_Unload_method, 0);
+        Sg_SetState(&menu->state, Sg_Unload_method, 0);
         break;
     case 5:
     case 6:

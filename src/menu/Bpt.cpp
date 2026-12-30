@@ -42,19 +42,19 @@ void Bpt_Open(int p0, int p1)
     if (g_Bpt == 0) {
         return;
     }
-    Bpt_Start((Bpt *)g_Bpt, p0, p1, p1);
+    Bpt_Start(g_Bpt, p0, p1, p1);
 }
 
 void Bpt_Close(void)
 {
     if (g_Bpt)
-        Bpt_StartClose((Bpt *)g_Bpt);
+        Bpt_StartClose(g_Bpt);
 }
 
 void Bpt_Disable(void)
 {
     if (g_Bpt)
-        Bpt_Reset((Bpt *)g_Bpt);
+        Bpt_Reset(g_Bpt);
 }
 
 extern "C" unsigned char Bpt_IsShown(void)
@@ -158,9 +158,9 @@ void Bpt_Draw(Bpt *bpt)
 {
     int tex = -1;
     Image *im = 0;
-    if (!((const char *)bpt->text) || Event_IsActive())
+    if (!(bpt->text) || Event_IsActive())
         return;
-    if (!((*(int *)&g_GameState.flags) & GAME_FIELD_ACTIVE) || g_GameState.pauseMode != 0)
+    if (!((g_GameState.flags) & GAME_FIELD_ACTIVE) || g_GameState.pauseMode != 0)
         return;
     Actor *actor = Actor_FindById(g_Save.playerId);
     if (actor && actor->action == 24)

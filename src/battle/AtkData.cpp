@@ -141,6 +141,6 @@ unsigned int EnemyAtk_Get(unsigned int *param_1, int param_2)
         return 0;
     }
     new_var = -0x96;
-    memcpy(param_1, (void *)(g_EnemyAtkTbl + ((param_2 + new_var) * 0x36)), 0x36);
+    memcpy(param_1, (g_EnemyAtkTbl + ((param_2 + new_var) * 0x36)), 0x36);
     return 1;
 }

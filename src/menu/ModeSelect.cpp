@@ -96,20 +96,20 @@ void ModeSelect_LoadAssets(ModeSelect *menu)
     Layout_SetPriority(scene, 0xB);
     Layout_SetLayer(scene, 0);
 
-    int part = Mob_FindPart((menu->mob->layout), s_shar_32x32);
+    int part = Mob_FindPart(menu->mob->layout, s_shar_32x32);
     if (part != -1) {
-        Mob_SetPartFrame((menu->mob->layout), part, 0x134);
-        Mob_SetPartImage((menu->mob->layout), part, 0, 0x134000C);
+        Mob_SetPartFrame(menu->mob->layout, part, 0x134);
+        Mob_SetPartImage(menu->mob->layout, part, 0, 0x134000C);
     }
-    part = Mob_FindPart((menu->mob->layout), s_mode_ttl02);
+    part = Mob_FindPart(menu->mob->layout, s_mode_ttl02);
     if (part != -1) {
-        Mob_SetPartFrame((menu->mob->layout), part, 0x134);
-        Mob_SetPartImage((menu->mob->layout), part, 0, 0x134000C);
+        Mob_SetPartFrame(menu->mob->layout, part, 0x134);
+        Mob_SetPartImage(menu->mob->layout, part, 0, 0x134000C);
     }
-    part = Mob_FindPart((menu->mob->layout), s_shar_icon);
+    part = Mob_FindPart(menu->mob->layout, s_shar_icon);
     if (part != -1) {
-        Mob_SetPartFrame((menu->mob->layout), part, 0x134);
-        Mob_SetPartImage((menu->mob->layout), part, 0, 0x1340011);
+        Mob_SetPartFrame(menu->mob->layout, part, 0x134);
+        Mob_SetPartImage(menu->mob->layout, part, 0, 0x1340011);
     }
 }
 
@@ -120,8 +120,8 @@ void ModeSelect_Unload(ModeSelect *select)
     LayoutRes_Unload(0x4B);
     TexBank_Free(0x105);
     ResTable_Remove(0x22);
-    if (!((*(int *)&select->mob) == 0)) {
-        Mob_Delete((Mob *)(*(int *)&select->mob));
+    if (!((select->mob) == 0)) {
+        Mob_Delete(select->mob);
     }
 }
 
@@ -147,19 +147,19 @@ void ModeSelect_Draw(ModeSelect *select)
         }
         if (tbl) {
             for (i = 0; i < n; i++) {
-                int part = Mob_FindPart((select->mob->layout), (const char *)tbl[i]);
+                int part = Mob_FindPart(select->mob->layout, (const char *)tbl[i]);
                 if (part != -1) {
-                    xc = LayoutColor(Mob_GetPartColor((select->mob->layout), part));
+                    xc = LayoutColor(Mob_GetPartColor(select->mob->layout, part));
                     xc.rgba[0] = 0xD;
                     xc.rgba[1] = 0x30;
                     xc.rgba[2] = 0x48;
-                    Mob_SetPartColor((select->mob->layout), part, xc);
+                    Mob_SetPartColor(select->mob->layout, part, xc);
                 }
             }
         }
-        Mob_Draw((select->mob->layout), 0, 0, 0);
+        Mob_Draw(select->mob->layout, 0, 0, 0);
         MenuIndicator_Draw(&select->indicator);
-        PopupDialog_Draw((PopupDialog *)((char *)&select->dialog));
+        PopupDialog_Draw(&select->dialog);
         ModeSelect_DrawText(select);
     }
 }
@@ -191,7 +191,7 @@ void ModeSelect_DrawText(ModeSelect *card)
 void ModeSelect_Dtor(ModeSelect *select, int f)
 {
     if (select) {
-        select->vtable = (void *)ModeSelect_vtable;
+        select->vtable = ModeSelect_vtable;
         ModeSelect_Unload(select);
         g_ModeSelect = 0;
         PopupDialog_Dtor(&select->dialog, 2);
@@ -210,7 +210,7 @@ inline bool Hit(int i)
 
 inline void Play(int id, bool ch)
 {
-    Sound_PlaySeIndex((Sound *)g_Sound, id, ch, 0, 0x7F, 0x40);
+    Sound_PlaySeIndex(g_Sound, id, ch, 0, 0x7F, 0x40);
 }
 
 inline void Add(Pos3W &d, Pos3W &a, Pos3W &b)
@@ -232,7 +232,7 @@ void ModeSelect_Update(ModeSelect *modeSelect)
                 modeSelect->state = 11;
             } else {
                 modeSelect->state = 20;
-                PopupDialog_SetMode((PopupDialog *)&modeSelect->dialog, 1);
+                PopupDialog_SetMode(&modeSelect->dialog, 1);
                 PopupDialog_SetText(
                     (PopupDialog *)&modeSelect->dialog, (const char *)Chunk_Find(&modeSelect->text, 3), 0);
             }
@@ -265,14 +265,14 @@ void ModeSelect_Update(ModeSelect *modeSelect)
         }
         break;
     case 20:
-        if (!PopupDialog_IsOpen((PopupDialog *)&modeSelect->dialog)) {
+        if (!PopupDialog_IsOpen(&modeSelect->dialog)) {
             modeSelect->state = 21;
-            PopupDialog_SetMode((PopupDialog *)&modeSelect->dialog, 2);
+            PopupDialog_SetMode(&modeSelect->dialog, 2);
             PopupDialog_SetText((PopupDialog *)&modeSelect->dialog, (const char *)Chunk_Find(&modeSelect->text, 4), 0);
         }
         break;
     case 21:
-        if (!PopupDialog_IsOpen((PopupDialog *)&modeSelect->dialog))
+        if (!PopupDialog_IsOpen(&modeSelect->dialog))
             modeSelect->state = 11;
         break;
     case 30:

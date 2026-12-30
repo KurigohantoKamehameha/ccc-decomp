@@ -119,7 +119,7 @@ void TriggerUse_Update(TriggerUse *triggerUse)
     case 10:
         switch (triggerUse->step) {
         case 10:
-            Mob_Play((triggerUse->mob), -1, 0, 0);
+            Mob_Play(triggerUse->mob, -1, 0, 0);
             triggerUse->step = 11;
             break;
         case 11:
@@ -130,7 +130,7 @@ void TriggerUse_Update(TriggerUse *triggerUse)
             }
             break;
         }
-        Mob_Update((triggerUse->mob));
+        Mob_Update(triggerUse->mob);
         Mob_UpdateParts((MobLayout *)(triggerUse->mob->layout), 0, 0, 0);
         TriggerUse_PlaySe(triggerUse);
         break;

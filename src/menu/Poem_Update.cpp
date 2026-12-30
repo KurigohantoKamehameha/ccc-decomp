@@ -35,15 +35,15 @@ void Poem_Update(Poem *poem)
     switch (poem->phase) {
     case 0:
         poem->startEffect = EffectSystem_Create(0x203203C, 1);
-        if (((Effect *)poem->startEffect)) {
+        if (poem->startEffect) {
             ((Effect *)poem->startEffect)->flags |= EFFECT_DRAWN_BACK;
         }
         Se_Play(0x21F);
         poem->phase++;
         break;
     case 1:
-        if (((Effect *)poem->startEffect)) {
-            if (!EffectSystem_IsAlive((int)((Effect *)poem->startEffect))) {
+        if (poem->startEffect) {
+            if (!EffectSystem_IsAlive((int)(poem->startEffect))) {
                 poem->startEffect = 0;
                 poem->phase++;
             }
@@ -93,7 +93,7 @@ void Poem_Update(Poem *poem)
         if (--poem->delay == 0) {
             poem->delay = -1;
             PlayVoice(poem->voice);
-        } else if (!Sound_IsStreamPlaying((Sound *)g_Sound, 1) && Layout_IsMotionStop(&poem->poem)) {
+        } else if (!Sound_IsStreamPlaying(g_Sound, 1) && Layout_IsMotionStop(&poem->poem)) {
             poem->phase = 5;
         }
         Poem_UpdateLight(poem);

@@ -21,9 +21,9 @@ void *CharaRotationList_Ctor(CharaRotationList *list)
 void CharaRotationList_Dtor(CharaRotationList *list, int f)
 {
     if (list) {
-        list->vtable = (void *)CharaRotationList_vtable;
+        list->vtable = CharaRotationList_vtable;
         CharaRotationList_Clear(list);
-        list->vtable = (void *)D_08A2D460;
+        list->vtable = D_08A2D460;
         if (f & 1)
             Mem_Free(list);
     }
@@ -33,7 +33,7 @@ void CharaRotationList_Clear(void *p0Arg)
 {
     CharaRotationList *p0 = (CharaRotationList *)p0Arg;
     if (!(p0->entries == 0)) {
-        Mem_FreeHeap3((void *)p0->entries);
+        Mem_FreeHeap3(p0->entries);
         p0->entries = 0;
     }
     p0->count = 0;

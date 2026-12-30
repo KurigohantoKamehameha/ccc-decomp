@@ -76,7 +76,7 @@ void Gallery_Draw(GalleryScreen *screen)
         const char *text = (const char *)Chunk_Find(((char *)&screen->text), id);
         if (text) {
             Layout_ShowPartNamed(&screen->layout, g_GalleryHelp00Part, true);
-            Layout_DrawTextNamed(&screen->layout, g_GalleryHelp01Part, (const Vec2 *)&g_LayoutTextScale, text,
+            Layout_DrawTextNamed(&screen->layout, g_GalleryHelp01Part, &g_LayoutTextScale, text,
                 (const Vec2 *)&Pos2(0.0f, g_LayoutTextOffsetY + 1.0f), 0, 3, 0xFFFFFFFF, 0);
         } else
             Layout_ShowPartNamed(&screen->layout, g_GalleryHelp00Part, false);

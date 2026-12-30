@@ -40,7 +40,7 @@ bool SgDir_Open(int selection)
         SgDir *r = 0;
         SgDir *p = (SgDir *)Mem_New(0x220);
         if (p) {
-            SgDir_Ctor((SgDir *)p, selection);
+            SgDir_Ctor(p, selection);
             r = p;
         }
         g_SgDir = r;
@@ -81,10 +81,10 @@ void SgDir_Draw(SgDir *dir)
 SgDir *SgDir_Ctor(SgDir *menu, int selection)
 {
     Task_Ctor((Task *)menu, 0);
-    menu->vtable = (void *)SgDir_vtable;
+    menu->vtable = SgDir_vtable;
     Layout_Init(&menu->layout);
     __vec_new(menu->icons, 4, sizeof(Surface), Surface_Ctor);
-    void *sequence = ((char *)&menu->state);
+    void *sequence = &menu->state;
     SgDirState_Ctor((ScreenState *)sequence);
     FileBuf_Ctor(&menu->text);
 
@@ -105,10 +105,10 @@ SgDir *SgDir_Ctor(SgDir *menu, int selection)
 void SgDir_Dtor(SgDir *dir, int f)
 {
     if (dir) {
-        dir->vtable = (void *)SgDir_vtable;
+        dir->vtable = SgDir_vtable;
         FileBuf_Dtor((int)((char *)&dir->text), 2);
-        SgDirState_Dtor(((char *)&dir->state), 2);
-        __vec_delete(((char *)&dir->icons), 4, 0x50, Surface_Dtor, 0, 0);
+        SgDirState_Dtor(&dir->state, 2);
+        __vec_delete(&dir->icons, 4, 0x50, Surface_Dtor, 0, 0);
         Layout_Delete(&dir->layout, 2);
         Task_Dtor((Task *)dir, 0);
         if (f & 1)
@@ -136,8 +136,8 @@ void SgDir_UpdateClose(SgDir *dir)
 
 void SgDir_Unload(SgDir *dir)
 {
-    Layout_Release((Layout *)(void *)(((char *)&dir->layout)));
-    Sound_FreeBank((Sound *)g_Sound, 0xD);
+    Layout_Release(&dir->layout);
+    Sound_FreeBank(g_Sound, 0xD);
     TexBank_Free(0x266);
     ResTable_Remove(0x428);
     LayoutRes_Unload(0x428);

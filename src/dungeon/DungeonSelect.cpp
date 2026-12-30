@@ -236,7 +236,7 @@ void DungeonSelect_Unload(DungeonSelect *dungeonSelect)
 
 void DungeonSelect_ReleasePack(int p0)
 {
-    Pak_Release((int)(("pack/dungeon_select.pak")));
+    Pak_Release((int)("pack/dungeon_select.pak"));
     DungeonSelect_SetState((ScreenState *)(p0 + 272), DungeonSelect_CommitSelection_method, 0);
 }
 
@@ -351,7 +351,7 @@ void *DungeonSelect_FindNewFloor(DungeonSelect *dungeonSelect)
     for (i = 0; i < dungeonSelect->entryCount; i++) {
         E *e = &((E *)dungeonSelect->entries)[i];
         if (Flag_Get(e->openFlag) && !Flag_Get(e->seenFlag))
-            return &((E *)dungeonSelect->entries)[i];
+            return &(dungeonSelect->entries)[i];
     }
     return 0;
 }
@@ -684,7 +684,7 @@ void DungeonSelect_Draw(DungeonSelect *dungeonSelect)
             p.x = 0.0f;
             p.y = 0.0f;
             Vec2WA *pp = &p;
-            int id = Layout_FindPart((Layout *)(&dungeonSelect->main), "sent_font");
+            int id = Layout_FindPart(&dungeonSelect->main, "sent_font");
             Layout_GetPartPos(&dungeonSelect->main, id, (Vec2 *)pp);
             V2 t;
             V2 *pt = &t;
@@ -703,7 +703,7 @@ void DungeonSelect_Draw(DungeonSelect *dungeonSelect)
         Layout_Draw(&dungeonSelect->background);
         Layout_Draw(&dungeonSelect->main);
         {
-            int id = Layout_FindPart((Layout *)(&dungeonSelect->main), "point_select01");
+            int id = Layout_FindPart(&dungeonSelect->main, "point_select01");
             Vec2WA q;
             q.x = 0.0f;
             q.y = 0.0f;
@@ -720,7 +720,7 @@ void DungeonSelect_Draw(DungeonSelect *dungeonSelect)
             for (int i = 0; i < dungeonSelect->popup.partCount; i++)
                 Layout_SetPartColor(&dungeonSelect->popup, i, d);
         }
-        MenuIndicator_Draw((Layout *)&dungeonSelect->popup);
+        MenuIndicator_Draw(&dungeonSelect->popup);
     }
 }
 

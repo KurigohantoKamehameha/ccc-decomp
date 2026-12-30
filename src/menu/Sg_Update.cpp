@@ -12,7 +12,7 @@
 extern "C" {
 void Sg_Update(Sg *sg)
 {
-    Sg_CallState(((char *)&sg->state), sg);
+    Sg_CallState(&sg->state, sg);
     FadeRect_Update((Rect *)&sg->fade);
     Layout_Update(&sg->layout);
     Layout_Update(&sg->layoutB0);
@@ -28,7 +28,7 @@ void Sg_Update(Sg *sg)
                 h = 0;
             int r = MenuInput_SelectUpDown(&st.scroll, h, 0, 0);
             if (r) {
-                Sg_SetParam(((char *)&sg->state), &st);
+                Sg_SetParam(&sg->state, &st);
                 if (r == 1)
                     ScrollBar_ScrollUp(&sg->scrollBar, 1);
                 else if (r == 2)

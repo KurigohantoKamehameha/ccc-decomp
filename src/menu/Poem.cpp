@@ -107,7 +107,7 @@ inline void DestroyLightSource(PoemLightSource *lightSource)
 
 void Poem_Dtor(void *s, unsigned int flags)
 {
-    if ((Poem *)s) {
+    if (s) {
         ((Poem *)s)->vtable = Poem_vtable;
         ((Poem *)s)->lightSource.vtable = Poem_ifaceVtable;
         Poem_Unload((Poem *)s);
@@ -119,7 +119,7 @@ void Poem_Dtor(void *s, unsigned int flags)
         DestroyLightSource(&((Poem *)s)->lightSource);
         Task_Dtor((Task *)((Poem *)s), 0);
         if (flags & 1)
-            Mem_Free((Poem *)s);
+            Mem_Free(s);
     }
 }
 
@@ -156,7 +156,7 @@ void Poem_GetPartPos(Vec2W *out, void *oArg, int name)
     Layout *layout;
     q.x = 0.0f;
     q.y = 0.0f;
-    layout = (Layout *)&o->poem;
+    layout = &o->poem;
     Layout_GetPartPos(layout, Layout_FindPart(layout, (const char *)name), (Vec2 *)&q);
     *out = q;
 }
@@ -193,9 +193,9 @@ void *Poem_MakeDatPath(Poem *p0)
     if ((p0->kind < 9) == 0) {
         return 0;
     }
-    memset((&g_PoemDatPath), 0, 0x80);
-    sprintf((char *)(&g_PoemDatPath), (const char *)("%spoem_%02d.dat"), ("interface/poem/"), p0->kind);
-    return (&g_PoemDatPath);
+    memset(&g_PoemDatPath, 0, 0x80);
+    sprintf((char *)(&g_PoemDatPath), (const char *)("%spoem_%02d.dat"), "interface/poem/", p0->kind);
+    return &g_PoemDatPath;
 }
 
 void *Poem_MakeMobPath(Poem *p0)
@@ -206,9 +206,9 @@ void *Poem_MakeMobPath(Poem *p0)
     if ((p0->kind < 9) == 0) {
         return 0;
     }
-    memset((&g_PoemMobPath), 0, 0x80);
-    sprintf((char *)(&g_PoemMobPath), (const char *)("%spoem_%02d.mob"), ("interface/poem/"), p0->kind);
-    return (&g_PoemMobPath);
+    memset(&g_PoemMobPath, 0, 0x80);
+    sprintf((char *)(&g_PoemMobPath), (const char *)("%spoem_%02d.mob"), "interface/poem/", p0->kind);
+    return &g_PoemMobPath;
 }
 
 void *Poem_MakeTxbPath(Poem *p0)
@@ -219,9 +219,9 @@ void *Poem_MakeTxbPath(Poem *p0)
     if ((p0->kind < 9) == 0) {
         return 0;
     }
-    memset((&g_PoemTxbPath), 0, 0x80);
-    sprintf((char *)(&g_PoemTxbPath), (const char *)("%scpt_%02d.txb"), ("interface/poem/"), p0->kind);
-    return (&g_PoemTxbPath);
+    memset(&g_PoemTxbPath, 0, 0x80);
+    sprintf((char *)(&g_PoemTxbPath), (const char *)("%scpt_%02d.txb"), "interface/poem/", p0->kind);
+    return &g_PoemTxbPath;
 }
 
 int Poem_GetTextId(Poem *poem)

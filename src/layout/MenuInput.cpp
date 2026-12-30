@@ -119,14 +119,14 @@ int MenuInput_SelectUpDownWrap(Selection *position, int max, int min)
         if (*((int *)position) > max)
             *((int *)position) = min;
         result = 2;
-        if (*(volatile int *)((int *)position) != old)
+        if (*(volatile int *)(position) != old)
             Se_Play(SE_CURSOR);
     } else if (prev) {
         --*((int *)position);
         if (*((int *)position) < 0)
             *((int *)position) = max;
         result = 1;
-        if (*(volatile int *)((int *)position) != old)
+        if (*(volatile int *)(position) != old)
             Se_Play(SE_CURSOR);
     }
     return result;
@@ -289,10 +289,8 @@ bool MenuInput_IsRPressed(bool playSe)
 
 bool MenuInput_IsUpRepeat(bool playSe)
 {
-    bool r = ((unsigned char)(((Pad *)&g_Pad)->btn[2].pressed == 0) ||
-                 Pad_IsFastRepeat((PadRepeat *)((Pad *)&g_Pad), 2) != 0)
-                 ? 1
-                 : 0;
+    bool r =
+        ((unsigned char)(g_Pad.btn[2].pressed == 0) || Pad_IsFastRepeat((PadRepeat *)((Pad *)&g_Pad), 2) != 0) ? 1 : 0;
     if (r && playSe)
         Se_Play(SE_CURSOR);
     return r;
@@ -300,10 +298,8 @@ bool MenuInput_IsUpRepeat(bool playSe)
 
 bool MenuInput_IsDownRepeat(bool playSe)
 {
-    bool r = ((unsigned char)(((Pad *)&g_Pad)->btn[4].pressed == 0) ||
-                 Pad_IsFastRepeat((PadRepeat *)((Pad *)&g_Pad), 4) != 0)
-                 ? 1
-                 : 0;
+    bool r =
+        ((unsigned char)(g_Pad.btn[4].pressed == 0) || Pad_IsFastRepeat((PadRepeat *)((Pad *)&g_Pad), 4) != 0) ? 1 : 0;
     if (r && playSe)
         Se_Play(SE_CURSOR);
     return r;
@@ -311,10 +307,8 @@ bool MenuInput_IsDownRepeat(bool playSe)
 
 bool MenuInput_IsLeftRepeat(bool playSe)
 {
-    bool r = ((unsigned char)(((Pad *)&g_Pad)->btn[5].pressed == 0) ||
-                 Pad_IsFastRepeat((PadRepeat *)((Pad *)&g_Pad), 5) != 0)
-                 ? 1
-                 : 0;
+    bool r =
+        ((unsigned char)(g_Pad.btn[5].pressed == 0) || Pad_IsFastRepeat((PadRepeat *)((Pad *)&g_Pad), 5) != 0) ? 1 : 0;
     if (r && playSe)
         Se_Play(SE_CURSOR);
     return r;
@@ -322,10 +316,8 @@ bool MenuInput_IsLeftRepeat(bool playSe)
 
 bool MenuInput_IsRightRepeat(bool playSe)
 {
-    bool r = ((unsigned char)(((Pad *)&g_Pad)->btn[3].pressed == 0) ||
-                 Pad_IsFastRepeat((PadRepeat *)((Pad *)&g_Pad), 3) != 0)
-                 ? 1
-                 : 0;
+    bool r =
+        ((unsigned char)(g_Pad.btn[3].pressed == 0) || Pad_IsFastRepeat((PadRepeat *)((Pad *)&g_Pad), 3) != 0) ? 1 : 0;
     if (r && playSe)
         Se_Play(SE_CURSOR);
     return r;

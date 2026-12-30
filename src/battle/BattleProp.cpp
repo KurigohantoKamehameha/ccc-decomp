@@ -27,11 +27,11 @@ void BattleProp_Dtor(void *p, int flag)
 
 void BattleProp_FreeModel(BattleProp *prop)
 {
-    if ((*(int *)&prop->model) == 0) {
+    if ((prop->model) == 0) {
         return;
     }
-    FieldModel_Delete((FieldModel *)(*(int *)&prop->model));
-    (*(int *)&prop->model) = 0;
+    FieldModel_Delete(prop->model);
+    (prop->model) = 0;
 }
 
 int BattleProp_LoadMotions(BattleProp *prop, const char *file)
@@ -95,7 +95,7 @@ void BattleProp_ResetMotion(BattleProp **battleProp)
 {
     struct BattleProp *prop = *battleProp;
     if (prop) {
-        struct FieldModel *model = ((struct FieldModel *)prop->model);
+        struct FieldModel *model = prop->model;
         if (model) {
             model->paletteAnim.colors[4] = 0;
             model->paletteAnim.colors[5] = 0;
@@ -139,7 +139,7 @@ struct List {
 extern "C" {
 void BattleProp_SetMatrix(BattleProp *prop, Mat src)
 {
-    if (((List *)prop->model))
+    if (prop->model)
         for (int i = 0; i < ((List *)prop->model)->count; i++) {
             Item *it = ((List *)prop->model)->At(i);
             if (it)
@@ -183,9 +183,9 @@ void BattleProp_Update(BattleProp *prop)
 void BattleProp_Draw(BattleProp *prop)
 {
     int i;
-    if (((FieldModel *)prop->model) && prop->visible) {
-        for (i = 0; i < ((FieldModel *)prop->model)->modelCount; i++) {
-            FieldModelInstance *fieldModelInstance = (FieldModelInstance *)(&((FieldModel *)prop->model)->models[i]);
+    if (prop->model && prop->visible) {
+        for (i = 0; i < prop->model->modelCount; i++) {
+            FieldModelInstance *fieldModelInstance = &prop->model->models[i];
             if (fieldModelInstance)
                 Model_Draw((Model *)fieldModelInstance);
         }

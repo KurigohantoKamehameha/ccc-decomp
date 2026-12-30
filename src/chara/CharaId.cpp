@@ -289,7 +289,7 @@ int CharaId_GetResourceIndex(int id)
         break;
     }
     case 2: {
-        if (EnemyParam_Copy((EnemyParam *)&enemy, id, 1))
+        if (EnemyParam_Copy(&enemy, id, 1))
             result = enemy.resourceIndex;
         break;
     }
@@ -420,7 +420,7 @@ int CharaId_LoadSoundBank(int arg0)
     int ret = 0;
     int r0 = CharaId_GetSoundBank(arg0);
     if (r0 != -1) {
-        Sound_LoadBank((Sound *)g_Sound, r0);
+        Sound_LoadBank(g_Sound, r0);
         ret = 1;
     }
     return ret;
@@ -431,7 +431,7 @@ int CharaId_FreeSoundBank(int arg0)
     int ret = 0;
     int r0 = CharaId_GetSoundBank(arg0);
     if (r0 != -1) {
-        Sound_FreeBank((Sound *)g_Sound, r0);
+        Sound_FreeBank(g_Sound, r0);
         ret = 1;
     }
     return ret;

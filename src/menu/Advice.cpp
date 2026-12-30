@@ -36,9 +36,9 @@ void Advice_LoadAssets(Advice *advice)
     mode = 0x1E;
     ResTable_Add(s_interface_advice_0000_mob, 0x1E);
     Mob_MoveRootParts((Script *)(void *)LayoutRes_Get(0x46, 1), (const Vec3A *)pos);
-    Mob_SetFrame((Script *)(void *)LayoutRes_Get(0x46, 1), 0x10A);
-    Mob_SetPriority((Script *)(void *)LayoutRes_Get(0x46, 1), 11);
-    Mob *task = Mob_CreateOrFail(1, (Script *)(void *)LayoutRes_Get(0x46, 1), -1, 0, 0);
+    Mob_SetFrame(LayoutRes_Get(0x46, 1), 0x10A);
+    Mob_SetPriority(LayoutRes_Get(0x46, 1), 11);
+    Mob *task = Mob_CreateOrFail(1, LayoutRes_Get(0x46, 1), -1, 0, 0);
     advice->mob = task;
     *task->packs = mode;
 }
@@ -48,10 +48,10 @@ void Advice_Unload(Advice *advice)
     LayoutRes_Unload(0x46);
     TexBank_Free(0x10A);
     ResTable_Remove(0x1E);
-    if ((*(int *)&advice->mob) == 0) {
+    if ((advice->mob) == 0) {
         return;
     }
-    Mob_Delete((Mob *)(*(int *)&advice->mob));
+    Mob_Delete(advice->mob);
 }
 
 bool Advice_Open(void)
@@ -91,7 +91,7 @@ void Advice_Update(Advice *advice)
     if (Advice_IsState((ScreenState *)state, Advice_UpdateMotion_method) != 0) {
         Layout_Update(&advice->layout);
     }
-    AdviceParams *adviceParams = (&advice->params);
+    AdviceParams *adviceParams = &advice->params;
     if (adviceParams->finished.v == 1)
         Advice_Close();
 }
@@ -136,7 +136,7 @@ void Advice_Dtor(Advice *advice, int f)
 {
     if (advice) {
         advice->vtable = Advice_vtable;
-        AdviceState_Dtor(((char *)&advice->state), 2);
+        AdviceState_Dtor(&advice->state, 2);
         Layout_Delete(&advice->layout, 2);
         Task_Dtor((Task *)advice, 0);
         if (f & 1)

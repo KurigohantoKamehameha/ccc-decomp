@@ -45,12 +45,12 @@ int CharaParam_GetId(int id)
             result = first.id;
         break;
     case 1:
-        ServantParam_Ctor((ServantParam *)&servant);
-        if (ServantParam_Copy((ServantParam *)&servant, id, g_Save.servantLevel))
+        ServantParam_Ctor(&servant);
+        if (ServantParam_Copy(&servant, id, g_Save.servantLevel))
             result = servant.id;
         break;
     case 2:
-        if (EnemyParam_Copy((EnemyParam *)&other, id, 1))
+        if (EnemyParam_Copy(&other, id, 1))
             result = other.id;
         break;
     }

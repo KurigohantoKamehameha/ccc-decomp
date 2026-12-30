@@ -167,9 +167,9 @@ struct T {
 
 void *Vec3_CopyIfSet(void *d, const void *s)
 {
-    if ((const T *)s)
+    if (s)
         *((T *)d) = *((const T *)s);
-    return ((T *)d);
+    return d;
 }
 
 void Vec3_Scale(int a, Vec3 *out, float arg2)

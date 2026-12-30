@@ -40,7 +40,7 @@ int LayoutRes_LoadScripts(void *file, LayoutResEntry *mgr, int a2, int n)
     for (i = 0; i < n; i++) {
         int j;
         for (j = 0; j < script[i].taskCount; j++) {
-            ((RenderTask *)script[i].tasks)[j].link = -1;
+            (script[i].tasks)[j].link = -1;
         }
     }
     mgr->id = a2;

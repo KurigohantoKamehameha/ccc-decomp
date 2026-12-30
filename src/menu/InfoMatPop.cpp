@@ -49,8 +49,8 @@ extern const ScreenStateFunc InfoMatPop_UpdateOpen_method;
 
 unsigned char InfoMatPop_LoadAssets(void)
 {
-    AssetBuffer *assets = (&g_InfoMatPopText);
-    (&g_InfoMatPopText)->data = 0;
+    AssetBuffer *assets = &g_InfoMatPopText;
+    g_InfoMatPopText.data = 0;
     assets->size = 0;
     if (!LayoutRes_Load(s_interface_infomatpop_0000_dat, 0x412, (int)1))
         return 0;
@@ -180,7 +180,7 @@ unsigned int InfoMatPop_GetLastFlag(unsigned int param_1, unsigned int *param_2)
     if ((iVar1 < 0) || ((iVar1 = InfoMatPop_GetFlagTables(iVar1, auStack_40, auStack_28), iVar1 == 0))) {
         return 0;
     }
-    *param_2 = *(&local_14);
+    *param_2 = local_14;
     return 1;
 }
 
@@ -204,10 +204,10 @@ void InfoMatPop_Draw(void *o)
 InfoMatPop *InfoMatPop_Ctor(InfoMatPop *menu, int kind, int selection, int arg)
 {
     Task_Ctor((Task *)menu, 0);
-    menu->vtable = (void *)InfoMatPop_vtable;
+    menu->vtable = InfoMatPop_vtable;
     Layout_Init(&menu->layout);
     __vec_new(menu->icons, 4, sizeof(Surface), Surface_Ctor);
-    void *sequence = ((char *)&menu->state);
+    void *sequence = &menu->state;
     InfoMatPopState_Ctor((ScreenState *)sequence);
     FileBuf_Ctor(&menu->text);
 
@@ -236,10 +236,10 @@ InfoMatPop *InfoMatPop_Ctor(InfoMatPop *menu, int kind, int selection, int arg)
 void InfoMatPop_Dtor(InfoMatPop *pop, int f)
 {
     if (pop) {
-        pop->vtable = (void *)InfoMatPop_vtable;
+        pop->vtable = InfoMatPop_vtable;
         FileBuf_Dtor((int)((char *)&pop->text), 2);
-        InfoMatPopState_Dtor(((char *)&pop->state), 2);
-        __vec_delete(((char *)&pop->icons), 4, 0x50, Surface_Dtor, 0, 0);
+        InfoMatPopState_Dtor(&pop->state, 2);
+        __vec_delete(&pop->icons, 4, 0x50, Surface_Dtor, 0, 0);
         Layout_Delete(&pop->layout, 2);
         Task_Dtor((Task *)pop, 0);
         if (f & 1)
@@ -507,7 +507,7 @@ inline void SetAlpha(Surface *surf, int a)
 
 void InfoMatPop_Update(InfoMatPop *infoMatPop)
 {
-    InfoMatPop_CallState(((char *)&infoMatPop->state), infoMatPop);
+    InfoMatPop_CallState(&infoMatPop->state, infoMatPop);
     Layout *lay = &infoMatPop->layout;
     Layout_Update(lay);
     const char *name = g_InfoMatPopSharMtxIcon00Part;

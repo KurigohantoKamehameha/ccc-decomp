@@ -206,26 +206,26 @@ void Beginning_Update(Beginning *a0)
                 s1 = 6;
                 break;
             }
-            Mob_Play((a0->mob), -1, s1, 0);
+            Mob_Play(a0->mob, -1, s1, 0);
             PlaySeB(0x1CF, false);
             a0->step = 11;
             break;
         }
         case 11:
             if (a0->mob->flags & MOB_ENDED) {
-                Mob_Play((a0->mob), -1, 7, 0);
+                Mob_Play(a0->mob, -1, 7, 0);
                 a0->step = 12;
             }
             break;
         case 12:
             if (a0->mob->flags & MOB_ENDED) {
-                Mob_Play((a0->mob), -1, 9, 0);
+                Mob_Play(a0->mob, -1, 9, 0);
                 a0->step = 13;
                 PlaySeB(0x1BA, false);
             }
             break;
         case 13: {
-            int s1 = Mob_GetLength((a0->mob));
+            int s1 = Mob_GetLength(a0->mob);
             if (s1 != 0) {
                 int s2 = a0->mob->time / 256;
                 int s3 = Beginning_GetRemainingCount(a0, Day_GetRound() - 1);
@@ -233,7 +233,7 @@ void Beginning_Update(Beginning *a0)
                 Hud_SetRemainingDigits(a0, (int)((float)s3 + ((float)d / (float)s1) * (float)s2));
             }
             if (a0->mob->flags & MOB_ENDED) {
-                Mob_Play((a0->mob), -1, 8, 0);
+                Mob_Play(a0->mob, -1, 8, 0);
                 a0->step = 14;
             }
             break;
@@ -246,7 +246,7 @@ void Beginning_Update(Beginning *a0)
             }
             break;
         }
-        Mob_Update((a0->mob));
+        Mob_Update(a0->mob);
         Mob_UpdateParts((MobLayout *)(a0->mob->layout), 0, 0, 0);
         break;
     }

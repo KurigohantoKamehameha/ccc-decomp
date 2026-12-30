@@ -275,8 +275,8 @@ void SaveMenu_Unload(SaveMenu *menu)
     request.f4 = menu->params.f4;
     request.initialized = 0;
     request.f9.v = 0;
-    job = ((char *)&menu->state);
-    SaveMenu_SetParam(job, (const SaveMenuParams *)&request);
+    job = &menu->state;
+    SaveMenu_SetParam(job, &request);
     MenuIndicator_Release(&menu->indicator);
     Layout_Release(&menu->layout);
     FileRef_Free((FileRef *)((char *)&g_SaveMenuText));
@@ -288,7 +288,7 @@ void SaveMenu_Unload(SaveMenu *menu)
 
 void SaveMenu_ReleasePack(SaveMenu *menu)
 {
-    Pak_Release((int)((&s_pack_savemenu_pak)));
+    Pak_Release((int)(&s_pack_savemenu_pak));
     SaveMenu_SetState(&menu->state, SaveMenu_Finish_method, 0);
 }
 
@@ -899,8 +899,7 @@ void SaveMenu_Draw(SaveMenu *menu)
     if (g_SystemDialog && !SystemDialog_IsBusy(g_SystemDialog)) {
         int k = *sel;
         Vec2A p;
-        LayoutColor c =
-            Layout_GetPartRgbOverride(&menu->layout, Layout_FindPart((Layout *)(&menu->layout), s_stm_cgr_00_00));
+        LayoutColor c = Layout_GetPartRgbOverride(&menu->layout, Layout_FindPart(&menu->layout, s_stm_cgr_00_00));
         if (c.rgba[0] == 0x96 && c.rgba[1] == 0x96 && c.rgba[2] == 0x96 && k == 0)
             k = 5;
         if (SaveMenu_HasTwoEntries(menu) && k == 1)

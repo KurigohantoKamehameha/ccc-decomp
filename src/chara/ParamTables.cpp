@@ -58,16 +58,16 @@ void ParamTables_Load(void)
 void ParamTables_Free(void)
 {
     g_CharaFlagCount = 0;
-    File_Free((void *)g_CharaFlagTbl);
-    File_Free((void *)g_ServantParamTbl);
-    File_Free((void *)g_MasterParamTbl);
-    File_Free((void *)g_EnemyParamTbl);
-    File_Free((void *)g_AtkDataTbl);
-    File_Free((void *)g_EnemyAtkTbl);
-    File_Free((void *)g_MySvtSkillTbl);
-    File_Free((void *)g_ServantAtkTbl);
-    File_Free((void *)g_SkillDataTbl);
-    File_Free((void *)g_ChaDataText);
+    File_Free(g_CharaFlagTbl);
+    File_Free(g_ServantParamTbl);
+    File_Free(g_MasterParamTbl);
+    File_Free(g_EnemyParamTbl);
+    File_Free(g_AtkDataTbl);
+    File_Free(g_EnemyAtkTbl);
+    File_Free(g_MySvtSkillTbl);
+    File_Free(g_ServantAtkTbl);
+    File_Free(g_SkillDataTbl);
+    File_Free(g_ChaDataText);
 }
 
 struct P2 {

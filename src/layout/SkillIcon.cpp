@@ -141,7 +141,7 @@ SkillIcon *SkillIcon_Ctor(SkillIcon *icon)
     Task_Ctor((Task *)icon, 0);
     icon->vtable = SkillIcon_vtable;
     Layout_Init(&icon->layout);
-    SkillIconState_Ctor(((char *)&icon->state));
+    SkillIconState_Ctor(&icon->state);
     icon->flags = 0;
     Task_AddChild(g_RootTask, (Task *)icon);
     Task_SetPriority((Task *)icon, 7);
@@ -159,10 +159,10 @@ SkillIcon *SkillIcon_Ctor(SkillIcon *icon)
 void SkillIcon_Dtor(SkillIcon *icon, int f)
 {
     if (icon) {
-        icon->vtable = (void *)SkillIcon_vtable;
+        icon->vtable = SkillIcon_vtable;
         Layout_Release(&icon->layout);
         LayoutRes_Unload(0x22);
-        SkillIconState_Dtor(((char *)&icon->state), 2);
+        SkillIconState_Dtor(&icon->state, 2);
         Layout_Delete((Layout *)(int)(((char *)&icon->layout)), 2);
         Task_Dtor((Task *)icon, 0);
         if (f & 1)

@@ -17,7 +17,7 @@ void InfoMatrixEx_SetCharacterImage(InfoMatrix *matrix, int image)
 {
     Layout *p0;
 
-    p0 = (Layout *)((void *)((char *)&matrix->layout));
+    p0 = &matrix->layout;
     if (image < 0) {
         Layout_ShowPartNamed(p0, s_mtx_cha_s, '\0');
     } else {

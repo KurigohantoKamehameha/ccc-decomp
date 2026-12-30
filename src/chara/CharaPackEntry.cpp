@@ -278,14 +278,14 @@ void CharaPackEntry_SetupServant(CharaPackInfo *info)
         }
         memcpy(info->name, Chara_GetName(info->secondaryId), 0x20);
         if (info->positionDirty)
-            Actor_SetPosVec(info->obj, (Vec3W *)&info->position);
+            Actor_SetPosVec(info->obj, &info->position);
         if (g_GameState.flags & GAME_DUNGEON)
             Chara_FillMp(info->obj, 1, 0);
         else
             Chara_FillMp(info->obj, 0, 0);
         if (info->obj->id == CHARA_ELIZABETH_PARTNER) {
             info->obj->charaId = 0x40;
-            Chara_InitParams(info->obj, 1, ((Eq *)info->obj->data), 1);
+            Chara_InitParams(info->obj, 1, info->obj->data, 1);
             Chara_RecalcMaxMp(info->obj, 0);
             Chara_FillMp(info->obj, 1, 0);
         }
@@ -314,9 +314,9 @@ void CharaPackEntry_SetupServant(CharaPackInfo *info)
         }
         memcpy(info->name, Chara_GetName(info->secondaryId), 0x20);
         if (info->positionDirty)
-            Actor_SetPosVec(info->obj, (Vec3W *)&info->position);
+            Actor_SetPosVec(info->obj, &info->position);
         if (info->rotationDirty)
-            Actor_SetRotationVec(info->obj, (Vec3W *)&info->rotation);
+            Actor_SetRotationVec(info->obj, &info->rotation);
         g_GameState.flags &= ~GAME_RESUME_POSITION;
     }
 }
@@ -357,7 +357,7 @@ void CharaPackEntry_SetupMaster(CharaPackInfo *info)
     info->obj->flags |= (ACTOR_ALWAYS_ACTIVE | ACTOR_IS_MASTER);
     if (info->role == 2)
         info->obj->flags |= ACTOR_USES_AI;
-    if (info->role == 0 && ((*(int *)&g_GameState.flags) & GAME_RESUME_POSITION)) {
+    if (info->role == 0 && ((g_GameState.flags) & GAME_RESUME_POSITION)) {
         Pos3W p;
         float x = g_Save.resumeX, y = g_Save.resumeY;
         Pos3W *pPtr = &p;
@@ -384,9 +384,9 @@ void CharaPackEntry_SetupMaster(CharaPackInfo *info)
     const void *src = GetName(info);
     memcpy(info->name, src, 0x20);
     if (info->positionDirty)
-        Actor_SetPosVec(info->obj, (Vec3W *)&info->position);
+        Actor_SetPosVec(info->obj, &info->position);
     if (info->rotationDirty)
-        Actor_SetRotationVec(info->obj, (Vec3W *)&info->rotation);
+        Actor_SetRotationVec(info->obj, &info->rotation);
     if (info->role == 0) {
         Actor *actor = Actor_FindByKind(ACTOR_KIND_SERVANT);
         if (actor) {
@@ -404,7 +404,7 @@ void CharaPackEntry_SetupMaster(CharaPackInfo *info)
     }
     Actor_SyncLookAt(info->obj);
     info->obj->footprintDelay = 4;
-    if ((*(int *)&g_GameState.flags) & GAME_DUNGEON) {
+    if ((g_GameState.flags) & GAME_DUNGEON) {
         Pos3W p;
         Actor_GetPos(info->obj, &p);
         BgField_UpdateCurrentVisibility(&p);

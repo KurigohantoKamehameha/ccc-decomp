@@ -42,9 +42,9 @@ void Select_LoadAssets(void)
     g_SelectText = StringList_Load("interface/select/i_move.bin");
     LayoutRes_Load("interface/select/i_move.dat", 0x33, (int)1);
     Mob_MoveRootParts((Script *)(void *)LayoutRes_Get(0x33, 1), (const Vec3A *)position);
-    Mob_SetFrame((Script *)(void *)LayoutRes_Get(0x33, 1), 0x112);
-    Mob_SetPriority((Script *)(void *)LayoutRes_Get(0x33, 1), 0);
-    Mob_SetPartFlags((Script *)(void *)LayoutRes_Get(0x33, 1), 0x200);
+    Mob_SetFrame(LayoutRes_Get(0x33, 1), 0x112);
+    Mob_SetPriority(LayoutRes_Get(0x33, 1), 0);
+    Mob_SetPartFlags(LayoutRes_Get(0x33, 1), 0x200);
 }
 
 void Select_Open(void)
@@ -70,7 +70,7 @@ struct S1 {
 
 void Select_Close(void)
 {
-    if (!(((S1 *)g_Select) == 0)) {
+    if (!((g_Select) == 0)) {
         Mob_Delete((Mob *)((S1 *)g_Select)->mob);
         MenuIndicator_Release((Layout *)((char *)((S1 *)g_Select) + 80));
         ((S1 *)g_Select)->done = 0x1;
@@ -208,7 +208,7 @@ void Select_PositionCursor(Select *screen, int play)
     Vec4 position;
     int part;
     if (play)
-        Mob_Play((screen->mob), -1, 0, 0);
+        Mob_Play(screen->mob, -1, 0, 0);
     part = Mob_FindPart(screen->mob->layout, "list_add");
     position.x = 0.0f;
     position.y = (float)screen->row * 21.0f;
@@ -231,7 +231,7 @@ int Select_GetItemColor(Select *select, int id)
 
 void Select_DrawTextAtPart(Select *select, Mob *mob, int x, int y, const char *name, const char *text, int rgb)
 {
-    int i = Mob_FindPart((Script *)((MobLayout *)mob->layout), name);
+    int i = Mob_FindPart(mob->layout, name);
     if (i == -1)
         return;
     {
@@ -313,7 +313,7 @@ void Select_Update(Select *select)
         }
         break;
     }
-    Mob_Update((select->mob));
+    Mob_Update(select->mob);
     RenderTask_UpdateAll((MobLayout *)(select->mob->layout));
     Mob_UpdateParts((MobLayout *)(select->mob->layout), 0, 0, 0);
     MenuIndicator_Update((Layout *)select->indicator);
@@ -341,14 +341,14 @@ void Select_UpdateItemColors(Select *select)
         LayoutColor c;
         LayoutColor t;
         c.word = col[j];
-        t = LayoutMob_GetPartColorNamed((select->mob), (const char *)g_SelectNameParts[j]);
+        t = LayoutMob_GetPartColorNamed(select->mob, (const char *)g_SelectNameParts[j]);
         c.rgba[3] = t.rgba[3];
         if (c.rgba[0] == 0xFF && c.rgba[1] == 0xFF && c.rgba[2] == 0xFF) {
             c.rgba[0] = t.rgba[0];
             c.rgba[1] = t.rgba[1];
             c.rgba[2] = t.rgba[2];
         }
-        LayoutMob_SetPartColorNamed((select->mob), (const char *)g_SelectNameParts[j], c);
+        LayoutMob_SetPartColorNamed(select->mob, (const char *)g_SelectNameParts[j], c);
     }
     Mob_Draw(select->mob->layout, 0, 0.0f, 0.0f);
     for (k = 0; k < 5; k++)

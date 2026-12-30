@@ -205,17 +205,17 @@ inline int IsBlending(const Actor *actor)
 
 inline Mat4 GetHeadBone(const Actor *actor)
 {
-    return *(const Mat4 *)&actor->motion.headBone;
+    return *&actor->motion.headBone;
 }
 
 inline Mat4 GetBodyBone(const Actor *actor)
 {
-    return *(const Mat4 *)&actor->motion.bodyBone;
+    return *&actor->motion.bodyBone;
 }
 
 inline Mat4 GetBone3(const Actor *actor)
 {
-    return *(const Mat4 *)&actor->motion.bone3;
+    return *&actor->motion.bone3;
 }
 
 void Actor_UpdateLookPose(Actor *actor, unsigned char force)
@@ -242,8 +242,7 @@ void Actor_UpdateLookPose(Actor *actor, unsigned char force)
             Mat4 head, body, bone3;
             head = GetHeadBone(actor);
             body = GetBodyBone(actor);
-            LookPose_Update(
-                actor->lookPose, (Mat4 *)&head, (Mat4 *)&body, (Mat4 *)(&(bone3 = GetBone3(actor))), motionId, force);
+            LookPose_Update(actor->lookPose, &head, &body, (&(bone3 = GetBone3(actor))), motionId, force);
         }
     }
 }

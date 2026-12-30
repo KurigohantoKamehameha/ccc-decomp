@@ -127,7 +127,7 @@ void Minimap_SetEnemyFlag(int a, int b, unsigned char v)
 {
     MinimapMark *minimapMark;
     if (!g_MinimapLoaded) {
-        MinimapFlags_Add((EnemyFlag *)&g_EnemyFlags, b, v);
+        MinimapFlags_Add(&g_EnemyFlags, b, v);
     } else {
         minimapMark = (MinimapMark *)Minimap_FindEnemyFlag((MinimapMarks *)a, b);
         if (minimapMark)
@@ -142,11 +142,11 @@ inline FieldObjNode *Next(FieldObjNode *self)
 
 int Minimap_Load(MinimapMarks *minimapMarks)
 {
-    TreasureEntry *tb = (TreasureEntry *)Treasure_GetTable();
+    TreasureEntry *tb = Treasure_GetTable();
     int n = 0;
     for (int i = 0; i < 4; i++) {
-        for (FieldObjNode *node = Next(&(*(FieldObjNode *)&g_FieldObjLists[i]->head));
-            node != ((FieldObjNode *)&g_FieldObjLists[i]->head); node = node->next) {
+        for (FieldObjNode *node = Next(&g_FieldObjLists[i]->head); node != &g_FieldObjLists[i]->head;
+            node = node->next) {
             if (FieldObj_IsMinimapIcon(node->obj))
                 n++;
         }
@@ -155,8 +155,8 @@ int Minimap_Load(MinimapMarks *minimapMarks)
     memset(minimapMarks->marks, 0, n * sizeof(MinimapMark));
     int k = 0;
     for (int i = 0; i < 4; i++) {
-        for (FieldObjNode *node = Next(&(*(FieldObjNode *)&g_FieldObjLists[i]->head));
-            node != ((FieldObjNode *)&g_FieldObjLists[i]->head); node = node->next) {
+        for (FieldObjNode *node = Next(&g_FieldObjLists[i]->head); node != &g_FieldObjLists[i]->head;
+            node = node->next) {
             FieldObj *fieldObj = node->obj;
             int ok = 0;
             int en = 0;
@@ -235,6 +235,6 @@ int Minimap_Load(MinimapMarks *minimapMarks)
 
 void Minimap_InitGlobal(void)
 {
-    MinimapFlags_Ctor((&g_EnemyFlags));
-    __record_needed_destruction((&g_MinimapGlobalDtorNode));
+    MinimapFlags_Ctor(&g_EnemyFlags);
+    __record_needed_destruction(&g_MinimapGlobalDtorNode);
 }

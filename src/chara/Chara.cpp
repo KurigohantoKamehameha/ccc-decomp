@@ -95,7 +95,7 @@ void Chara_SetMaterialAnimById(Actor *owner, Model *model, void *request)
     unsigned int mask;
     unsigned char loop;
 
-    if (!owner || !model || !((MaterialAnimRequest *)request))
+    if (!owner || !model || !request)
         return;
     anim = CharaAnimPaks_Find(&owner->animPaks, ((MaterialAnimRequest *)request)->id);
     if (anim) {
@@ -121,7 +121,7 @@ struct T;
 
 void Chara_InitCommon(void)
 {
-    if (!((T *)g_CharaTask)) {
+    if (!g_CharaTask) {
         T *r = 0;
         T *p = (T *)Mem_New(0x140);
         if (p) {
@@ -154,9 +154,9 @@ struct C : B {
 
 void Chara_ReleaseCommon(void)
 {
-    if (((C *)g_CharaTask)) {
-        Model_Unload((Model *)((char *)&g_CommonModelB));
-        Model_Unload((Model *)((char *)&g_CommonModelA));
+    if (g_CharaTask) {
+        Model_Unload(&g_CommonModelB);
+        Model_Unload(&g_CommonModelA);
         ActorMgr_ClearHiddenRequests();
         ActorMgr_ReleaseActors();
         ScriptTask_Release((ScriptTask *)((C *)g_CharaTask));
@@ -377,7 +377,7 @@ Actor *Chara_LoadModel(int side, int kind, int id, int slot, int charaId, bool p
     actor->assetFlags = 0;
     actor->linkId = slot;
     actor->assetFlags |= flags;
-    if ((*(int *)&g_GameState.flags) & GAME_DUNGEON)
+    if ((g_GameState.flags) & GAME_DUNGEON)
         Actor_SetDrawDistance(actor, 23.0f);
     else
         Actor_SetDrawDistance(actor, 16.0f);
@@ -394,7 +394,7 @@ Actor *Chara_LoadModel(int side, int kind, int id, int slot, int charaId, bool p
         actor->script.subs = (Script *)__vec_new(0, actor->script.subCount, 0xE0, Script_Init);
     for (int i = 0; i < actor->script.subCount; i++) {
         actor->script.subs[i].owner = &actor->script;
-        actor->script.subs[i].base = (char *)actor->script.base;
+        actor->script.subs[i].base = actor->script.base;
     }
     actor->script.exitCode = 0;
     actor->actions = (int *)(actor->script.base + ((int *)actor->script.base)[0]);
@@ -484,15 +484,15 @@ Actor *Chara_LoadModel(int side, int kind, int id, int slot, int charaId, bool p
         MotionSet_SetUvAnims(actor->motionSet, (int)actor->attachment);
     }
     if (variant == 2 || variant == 3)
-        actor->textures = (void *)Chara_LoadTextures(id, num, variant, &actor->model, async);
-    if (!((*(int *)&g_GameState.flags) & GAME_DUNGEON) || ((*(int *)&g_GameState.flags) & GAME_DUNGEON_SHADOWS))
-        actor->effect = (void *)Shadow_Create(&actor->model);
+        actor->textures = Chara_LoadTextures(id, num, variant, &actor->model, async);
+    if (!((g_GameState.flags) & GAME_DUNGEON) || ((g_GameState.flags) & GAME_DUNGEON_SHADOWS))
+        actor->effect = Shadow_Create(&actor->model);
     actor->model.position.x = 0.0f;
     actor->model.position.y = 0.0f;
     actor->model.position.z = 0.0f;
     Mat m;
     Vfpu_Mat4Identity(&m);
-    memcpy((Mat *)&actor->right, &m, 0x40);
+    memcpy(&actor->right, &m, 0x40);
     Model_Update(&actor->model);
     if (player) {
         Actor_ClearButtons(actor);
@@ -544,7 +544,7 @@ Actor *Chara_LoadModel(int side, int kind, int id, int slot, int charaId, bool p
         }
     }
     Actor_SelectFace(actor, 0);
-    actor->textureSet = (void *)data->script2.frameCode;
+    actor->textureSet = data->script2.frameCode;
     Actor_SetBlinkMode(actor, 0);
     Model_GetWorldMatrixById(&actor->model, 0x10, &m);
     actor->footRestHeight = m.w.y;
@@ -553,10 +553,10 @@ Actor *Chara_LoadModel(int side, int kind, int id, int slot, int charaId, bool p
     SelectAnkleForArea(actor, scene);
     switch (actor->settings->baseModel) {
     case 0:
-        Model_SetBaseModel(&actor->model, (Model *)((char *)&g_CommonModelA));
+        Model_SetBaseModel(&actor->model, &g_CommonModelA);
         break;
     case 1:
-        Model_SetBaseModel(&actor->model, (Model *)((char *)&g_CommonModelB));
+        Model_SetBaseModel(&actor->model, &g_CommonModelB);
         break;
     }
     actor->groundNormal.x = 0.0f;
@@ -713,7 +713,7 @@ CharacterData *Chara_LoadData(int id, unsigned int flags, int arg10, int arg0C, 
     entry->f18 = 0;
     entry->effectPack = 0;
     entry->group = CharaId_GetBase(id);
-    DList_InsertBefore((DListNode *)((char *)&g_CharaDataList), &entry->node);
+    DList_InsertBefore(&g_CharaDataList, &entry->node);
     if (entry->flags & CHARA_DATA_EX_VERSION)
         sprintf(path, s_chr_s_0000_ex_dat_2, g_CharaNames[CharaId_GetBase(id)]);
     else
@@ -807,7 +807,7 @@ void Chara_SetDeathTextures(void *set, int index)
 {
     char name[256];
     int part, i;
-    if (!((DeathTextures *)set))
+    if (!set)
         return;
     switch (((DeathTextures *)set)->variant) {
     case 2:
@@ -897,7 +897,7 @@ void Chara_SetCharaId(Actor *actor, int charaId)
         return;
     }
     actor->charaId = charaId;
-    Chara_InitParams(actor, 1, (void *)(*(int *)&actor->data), 1);
+    Chara_InitParams(actor, 1, actor->data, 1);
     Chara_RecalcMaxMp(actor, 0);
     Chara_FillMp(actor, 1, 0);
 }

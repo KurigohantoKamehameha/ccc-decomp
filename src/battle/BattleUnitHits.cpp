@@ -171,12 +171,12 @@ FORCE_INLINE void SetSkillPower(BattleUnit *unit, BattleUnit *target, SkillParam
 {
     if (kind == 0xF || kind == 0x20) {
         int p = SkillData_Get10(a.id);
-        int q = Chara_GetMagic((Actor *)(((Unit *)unit)->actor));
-        float c = ((Unit *)unit)->chargeLevel < 7 ? (float)Min(((Unit *)unit)->chargeLevel, 5) : 10.0f;
+        int q = Chara_GetMagic(unit->actor);
+        float c = unit->chargeLevel < 7 ? (float)Min(unit->chargeLevel, 5) : 10.0f;
         a.multiplier = (float)p * (c * ((float)q / 255.0f * 15.0f + 5.0f) + 100.0f) / 100.0f / 100.0f;
     } else if (kind == 0x10) {
         int p = SkillData_Get10(a.id);
-        int sd = ((Unit *)unit)->side;
+        int sd = unit->side;
         int sum = 0;
         if (sd == 0 || sd == 1) {
             Battle *b = Battle_Get();
@@ -188,8 +188,8 @@ FORCE_INLINE void SetSkillPower(BattleUnit *unit, BattleUnit *target, SkillParam
         a.multiplier = ((float)p + (float)(p * sum) / 10.0f) / 100.0f;
     } else if (kind == 0x13) {
         int p = SkillData_Get10(a.id);
-        int mx = Chara_GetMaxHp((Actor *)(((Unit *)unit)->actor));
-        int hp = Chara_GetHp((Actor *)(((Unit *)unit)->actor));
+        int mx = Chara_GetMaxHp(unit->actor);
+        int hp = Chara_GetHp(unit->actor);
         a.multiplier = (float)(p + p * (mx - hp) / mx) / 100.0f;
     } else if (kind == 0x14) {
         Battle *b = Battle_Get();
@@ -210,17 +210,17 @@ static inline void AddSkillEffect(
     if (r.addsEffect) {
         int c1 = SkillData_Get12(a.id), c2 = SkillData_Get14(a.id), c3 = SkillData_Get1E(a.id),
             c4 = SkillData_Get20(a.id), c5 = SkillData_Get22(a.id);
-        BattleUnit_TryAddEffect(target, c1, c2, c3, c4, c5, SkillData_Get24(a.id), ((Unit *)unit)->side, true);
+        BattleUnit_TryAddEffect(target, c1, c2, c3, c4, c5, SkillData_Get24(a.id), unit->side, true);
         if (kind == 0xB && a.id != 0x24) {
             int side = 0;
-            if (((Unit *)target)->side == 0 || ((Unit *)target)->side == 2)
+            if (target->side == 0 || target->side == 2)
                 side = 1;
             Battle *b = Battle_Get();
             if (b)
-                BattleHud_ShowDamage(b->hud, side, -1, 0xC, 0, 0, ((Unit *)unit)->hitFlags);
+                BattleHud_ShowDamage(b->hud, side, -1, 0xC, 0, 0, unit->hitFlags);
         }
         if (a.id == 0x24)
-            ((Unit *)unit)->foe->hitFlags |= HIT_NO_EFFECT;
+            unit->foe->hitFlags |= HIT_NO_EFFECT;
     }
 }
 
@@ -229,15 +229,15 @@ FORCE_INLINE void MarkSkillHit(
 {
     if (a.crit)
         ((Unit *)unit)->Mark(HIT_CRITICAL);
-    if (a.id == 0x199 && Has(((Unit *)target)->ailmentFlags, AILMENT_POISON)) {
+    if (a.id == 0x199 && Has(target->ailmentFlags, AILMENT_POISON)) {
         ((Unit *)target)->GrowStack();
     }
     if (ok && Any((Unit *)target, 0x16)) {
-        int v = Skill_GetMpCost(a.id, (Actor *)(((Unit *)unit)->actor), 1);
-        Chara_AddMp((Actor *)(((Unit *)target)->actor), v);
+        int v = Skill_GetMpCost(a.id, unit->actor, 1);
+        Chara_AddMp(target->actor, v);
         Battle *b = Battle_Get();
         if (b)
-            BattleHud_ShowRecovery(b->hud, ((Unit *)target)->side, -1, v, 0xC, 0, 0, 0);
+            BattleHud_ShowRecovery(b->hud, target->side, -1, v, 0xC, 0, 0, 0);
         r.action = 8;
         BattleUnit_PlayHitEffect(target);
         ((Unit *)unit)->Mark(HIT_SHIELDED);
@@ -285,10 +285,10 @@ extern void BattleUnit_ApplySkill(BattleUnit *unit, BattleUnit *target, HitEffec
             Chara_AddHp((Actor *)x, h);
             Battle *b = Battle_Get();
             if (b)
-                BattleHud_ShowRecovery(b->hud, ((Unit *)unit)->side, h, -1, 0xC, 0, 0, 0);
+                BattleHud_ShowRecovery(b->hud, unit->side, h, -1, 0xC, 0, 0, 0);
         }
         if (kind == 0x26) {
-            if (BattleUnit_StealBuffs(target, (Unit *)unit))
+            if (BattleUnit_StealBuffs(target, unit))
                 ((Unit *)unit)->Mark(0x4000);
         } else if (kind == 0x27)
             k24 = 2;
@@ -297,7 +297,7 @@ extern void BattleUnit_ApplySkill(BattleUnit *unit, BattleUnit *target, HitEffec
                 ((Unit *)unit)->Mark(0x4000);
             else {
                 int side = 0;
-                if (((Unit *)target)->side == 0 || ((Unit *)target)->side == 2)
+                if (target->side == 0 || target->side == 2)
                     side = 1;
                 Battle *b = Battle_Get();
                 if (b)
@@ -326,7 +326,7 @@ extern void BattleUnit_ApplySkill(BattleUnit *unit, BattleUnit *target, HitEffec
             q.bone = 7;
             q.effect = 0x100700A;
             BattleUnit_StartHitEffect(target, q);
-            ((Unit *)target)->reactFlags &= ~UNIT_REACT_GUARD;
+            target->reactFlags &= ~UNIT_REACT_GUARD;
             ((Unit *)unit)->Mark(HIT_BREAKS_GUARD);
         }
         MarkSkillHit(unit, target, r, a, ok);
@@ -396,7 +396,7 @@ int BattleUnit_GetAtkForAction(BattleUnit *battle, int action)
         break;
     }
     if (script != -1) {
-        result = BattleUnit_GetAtkId((BattleUnit *)((BattleScript *)battle), script);
+        result = BattleUnit_GetAtkId(battle, script);
     }
     return result;
 }
@@ -443,10 +443,10 @@ int BattleUnit_GetAtkId(BattleUnit *unit, int idx)
     short *b = 0;
     switch (Chara_GetKind(unit->actor)) {
     case 1:
-        a = (short *)unit->actor->skillTable;
+        a = unit->actor->skillTable;
         break;
     case 2:
-        b = (short *)unit->actor->skillTable;
+        b = unit->actor->skillTable;
         break;
     }
     if (!a && !b)
@@ -1092,7 +1092,7 @@ int BattleUnit_CanUseSkill(BattleUnit *state, int skill, int slot)
     case 9:
         if (slot >= 0) {
             BattleSide *sides = battle->side;
-            unsigned char *flags = (unsigned char *)sides[state->side].skillUsed;
+            unsigned char *flags = sides[state->side].skillUsed;
             if (flags[slot])
                 allowed = 1;
             else {
@@ -1222,9 +1222,9 @@ void BattleUnit_GetTargets(BattleUnit *unit, int kind, BattleUnit **out)
 
 void BattleUnit_InitHp(BattleUnit *unit)
 {
-    int r0 = Chara_GetScaledMaxHp((Actor *)(*(int *)&unit->actor), 0);
-    Chara_SetMaxHp((Actor *)(*(int *)&unit->actor), r0);
-    Chara_FillHp((Actor *)(*(int *)&unit->actor), 0, 0);
+    int r0 = Chara_GetScaledMaxHp(unit->actor, 0);
+    Chara_SetMaxHp(unit->actor, r0);
+    Chara_FillHp(unit->actor, 0, 0);
 }
 
 typedef struct S1 S1;
@@ -1595,7 +1595,7 @@ void BattleUnit_PrepareHit(BattleUnit *unit, int unused, bool flag, int slot, in
     Info info;
     info.power = AtkData_Get00(F1124(unit));
     info.reduction = flag != 0;
-    if (AnyAt((foe->effects), 0x18))
+    if (AnyAt(foe->effects, 0x18))
         info.crit = true;
     info.critMod = BattleUnit_GetCritMod(unit);
     info.attackMod = BattleUnit_GetAttackMod(unit, slot);
