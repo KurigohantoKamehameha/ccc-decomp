@@ -846,6 +846,28 @@ struct __attribute__((aligned(16))) VZ : Vec2WA {
     }
 };
 
+static inline void DrawSecondListText(Osioki *osioki, Layout *layout)
+{
+    VZ p;
+    Layout_GetPartPos(layout, Layout_FindPart(layout, g_OsiokiListFont00Part2), (Vec2 *)&p);
+    p.y += g_LayoutTextScale.y * 0.5f;
+    LayoutColor c = Layout_GetPartColorNamed(layout, g_OsiokiListFont00Part2);
+    int k = 1;
+    if (osioki->mode == 6)
+        k = 3;
+    else if (osioki->mode == 7)
+        k = 5;
+    else if (osioki->mode == 8)
+        k = 7;
+    else if (osioki->mode == 13)
+        k = 9;
+    else if (osioki->mode == 14)
+        k = 11;
+    const char *t = (const char *)Chunk_Find(((char *)&osioki->text), osioki->charaId * 13 + k);
+    if (t)
+        Layout_DrawText(layout, (const Vec2 *)&p, (const Vec2 *)((Vec2WA *)&g_LayoutTextScale), t, c.word, 0, 3);
+}
+
 void Osioki_Draw(Osioki *osioki)
 {
     OsiokiParams prev(g_Osioki->params);
@@ -921,25 +943,7 @@ void Osioki_Draw(Osioki *osioki)
                                 c.word, 0, 3);
                     }
                 } else {
-                    VZ p;
-                    Layout_GetPartPos(layout, Layout_FindPart(layout, g_OsiokiListFont00Part2), (Vec2 *)&p);
-                    p.y += g_LayoutTextScale.y * 0.5f;
-                    LayoutColor c = Layout_GetPartColorNamed(layout, g_OsiokiListFont00Part2);
-                    int k = 1;
-                    if (osioki->mode == 6)
-                        k = 3;
-                    else if (osioki->mode == 7)
-                        k = 5;
-                    else if (osioki->mode == 8)
-                        k = 7;
-                    else if (osioki->mode == 13)
-                        k = 9;
-                    else if (osioki->mode == 14)
-                        k = 11;
-                    const char *t = (const char *)Chunk_Find(((char *)&osioki->text), osioki->charaId * 13 + k);
-                    if (t)
-                        Layout_DrawText(
-                            layout, (const Vec2 *)&p, (const Vec2 *)((Vec2WA *)&g_LayoutTextScale), t, c.word, 0, 3);
+                    DrawSecondListText(osioki, layout);
                 }
             }
             LayoutColor cc = Layout_GetPartColorNamed(layout, s_cursor00);

@@ -521,6 +521,28 @@ docs/NOTES.md has findings from earlier sessions (sessions 30, 36, 37, 38 are th
   - Code after an endless loop with no epilogue is a separate function; split it in symbols/symbol_addrs.txt and
     symbols/modules.tsv, then run tools/split.sh (Game_Main and func_0896C9EC).
 
+### Found while the first half was made readable
+
+- A comparison passed to a `bool` parameter gives `sltu` and `andi 0xFF`. Stored in a `bool` local first, or returned by an inline `bool`
+  helper with an early return, it gives no `andi`. An `int` or `unsigned char` passed as `bool` gives `sltu` and `andi`.
+- `1` passed as `int` shares one saved register with `return 1` and `== 1`; passed as `bool` it does not. `int playSe = 1; f(playSe);`
+  brings the sharing back.
+- Braces around a single `return` (`if (x) { return 1; } else { return 0; }`) move the block to the end of the function.
+- C code of the form `char zero = 0; ... return 1; return zero;` was an inline `bool` helper with an early return.
+- The order of `int` and `float` parameters in a prototype changes the scheduling, though not the registers. If a caller only matches
+  with another order, the header is wrong, not the caller.
+- Structs with `unsigned char` members that are copied byte by byte have a memberwise copy constructor; a plain copy moves words.
+- `*(LayoutColor *)&x` forces x onto the stack; use a real `LayoutColor` local. Temporaries of structs passed by value come after all
+  locals in the frame, and the locals of an inlined helper come last.
+- `const X &` in an inline helper makes the address of a local a pointer that is kept over a loop.
+- A function with an extra first `out` pointer usually returns a struct.
+- Virtual calls through a cast to another class compute the address once more than calls on the real type. The vtable pointer sits
+  where the first virtual function is declared.
+- `*(dir + strlen(dir + 4) - 1)` and `dir[strlen(dir + 4) - 1]` fold the address differently.
+- A function that no longer matches after joining its module may only need the other optimisation level for the whole module.
+- A block moved into an inline helper keeps the code when its locals are plain values. Vector and color locals move in the frame, so
+  drawing code often has to stay in one piece (`tools/split_long.py` tries all blocks).
+
 ## Compiler settings (from the ProDG for PSP compiler manual)
 - `-O2` is shorthand for a set of per-function control variables: alias=3, callmod=1, constp=2,
   copyp=2, fcm=1, flow=1, inllev=0, mopt=3, reg=1, sched=2, unroll=0, xopt=2, zone=1. `-O3` only

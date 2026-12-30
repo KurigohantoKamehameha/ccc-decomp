@@ -287,6 +287,37 @@ inline void Alpha(Surface *surface, int a)
                      (surface->color & 0xFF);
 }
 
+static inline void MoveEquipCursor(EquipMenu *menu)
+{
+    EquipMenuParams p = menu->params;
+    int n = Equip_CountOwnedValid();
+    int m = 5;
+    if (n < 5)
+        m = n;
+    if (m < 5) {
+        MenuInput_ScrollList(&p.scroll, &p.row, n, m);
+    } else {
+        bool wrap = false;
+        int r = ListCursor_Update(&menu->cursor, n, m, (unsigned char *)&wrap);
+        if (r) {
+            p.scroll = menu->cursor.index - menu->cursor.row;
+            p.row = menu->cursor.row;
+            if (r == 2) {
+                if (wrap)
+                    ScrollBar_ToTop(&menu->scrollBar);
+                else
+                    ScrollBar_ScrollDown(&menu->scrollBar, 1);
+            } else if (r == 1) {
+                if (wrap)
+                    ScrollBar_ToEnd(&menu->scrollBar);
+                else
+                    ScrollBar_ScrollUp(&menu->scrollBar, 1);
+            }
+        }
+    }
+    EquipMenu_SetParam(&menu->state, (const EquipMenuParams *)&p);
+}
+
 void EquipMenu_UpdateMain(EquipMenu *menu)
 {
     switch (menu->state.phase) {
@@ -520,33 +551,7 @@ void EquipMenu_UpdateMain(EquipMenu *menu)
                 Task_SetPhase(&menu->state, 12);
             }
             {
-                EquipMenuParams p = menu->params;
-                int n = Equip_CountOwnedValid();
-                int m = 5;
-                if (n < 5)
-                    m = n;
-                if (m < 5) {
-                    MenuInput_ScrollList(&p.scroll, &p.row, n, m);
-                } else {
-                    bool wrap = false;
-                    int r = ListCursor_Update(&menu->cursor, n, m, (unsigned char *)&wrap);
-                    if (r) {
-                        p.scroll = menu->cursor.index - menu->cursor.row;
-                        p.row = menu->cursor.row;
-                        if (r == 2) {
-                            if (wrap)
-                                ScrollBar_ToTop(&menu->scrollBar);
-                            else
-                                ScrollBar_ScrollDown(&menu->scrollBar, 1);
-                        } else if (r == 1) {
-                            if (wrap)
-                                ScrollBar_ToEnd(&menu->scrollBar);
-                            else
-                                ScrollBar_ScrollUp(&menu->scrollBar, 1);
-                        }
-                    }
-                }
-                EquipMenu_SetParam(&menu->state, (const EquipMenuParams *)&p);
+                MoveEquipCursor(menu);
             }
         }
         break;

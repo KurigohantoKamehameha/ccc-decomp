@@ -728,6 +728,50 @@ inline void SetA(Surface *surface, int c)
     surface->color = (((c >> 24) & 0xFF) << 24) | (((k >> 16) & 0xFF) << 16) | (((k >> 8) & 0xFF) << 8) | (k & 0xFF);
 }
 
+static inline void DrawOutfitName(StatusMenu *drawServantProfile, Save *save)
+{
+    Pos2W p(0.0f, 0.0f);
+    Layout_GetPartPos(&drawServantProfile->layout,
+        Layout_FindPart((Layout *)((char *)&drawServantProfile->layout), g_StatusMenuFont03Part), (Vec2 *)&p);
+    LayoutColor c = Layout_GetPartColorNamed(&drawServantProfile->layout, g_StatusMenuFont03Part);
+    c.rgba[0] = 0xF0;
+    c.rgba[1] = 0xF0;
+    c.rgba[2] = 0xF0;
+    int id = -1;
+    if (drawServantProfile->shownPage == 0) {
+        switch (save->playerId) {
+        case 0:
+            id = save->playerOutfit + 0x64;
+            break;
+        case 1:
+            id = save->playerOutfit + 0x68;
+            break;
+        }
+    } else if (drawServantProfile->shownPage == 1) {
+        switch (save->servantId) {
+        case CHARA_SABER:
+            id = save->servantCostume;
+            break;
+        case CHARA_ARCHER:
+            id = save->servantCostume + 5;
+            break;
+        case CHARA_CASTER:
+            id = save->servantCostume + 10;
+            break;
+        case CHARA_GILGAMESH:
+            id = save->servantCostume + 15;
+            break;
+        case CHARA_ELIZABETH_PARTNER:
+            id = 20;
+            break;
+        }
+    }
+    const char *text = (const char *)Chunk_Find(((char *)&drawServantProfile->text), id);
+    if (text)
+        Layout_DrawText(&drawServantProfile->layout, (const Vec2 *)&p, (const Vec2 *)((Pos2W *)&g_LayoutTextScale),
+            text, c.word, 16, 3);
+}
+
 void StatusMenu_DrawServantProfile(void *menu)
 {
     StatusMenu *drawServantProfile = (StatusMenu *)menu;
@@ -889,46 +933,7 @@ void StatusMenu_DrawServantProfile(void *menu)
         SetA(&drawServantProfile->servant.skillIcon, c.word);
     }
     {
-        Pos2W p(0.0f, 0.0f);
-        Layout_GetPartPos(&drawServantProfile->layout,
-            Layout_FindPart((Layout *)((char *)&drawServantProfile->layout), g_StatusMenuFont03Part), (Vec2 *)&p);
-        LayoutColor c = Layout_GetPartColorNamed(&drawServantProfile->layout, g_StatusMenuFont03Part);
-        c.rgba[0] = 0xF0;
-        c.rgba[1] = 0xF0;
-        c.rgba[2] = 0xF0;
-        int id = -1;
-        if (drawServantProfile->shownPage == 0) {
-            switch (save->playerId) {
-            case 0:
-                id = save->playerOutfit + 0x64;
-                break;
-            case 1:
-                id = save->playerOutfit + 0x68;
-                break;
-            }
-        } else if (drawServantProfile->shownPage == 1) {
-            switch (save->servantId) {
-            case CHARA_SABER:
-                id = save->servantCostume;
-                break;
-            case CHARA_ARCHER:
-                id = save->servantCostume + 5;
-                break;
-            case CHARA_CASTER:
-                id = save->servantCostume + 10;
-                break;
-            case CHARA_GILGAMESH:
-                id = save->servantCostume + 15;
-                break;
-            case CHARA_ELIZABETH_PARTNER:
-                id = 20;
-                break;
-            }
-        }
-        const char *text = (const char *)Chunk_Find(((char *)&drawServantProfile->text), id);
-        if (text)
-            Layout_DrawText(&drawServantProfile->layout, (const Vec2 *)&p, (const Vec2 *)((Pos2W *)&g_LayoutTextScale),
-                text, c.word, 16, 3);
+        DrawOutfitName(drawServantProfile, save);
     }
 }
 
@@ -1177,6 +1182,24 @@ inline void SetFade(Surface &s, int k)
     s.color = a << 24 | ((s.color >> 16) & 0xFF) << 16 | ((s.color >> 8) & 0xFF) << 8 | (s.color & 0xFF);
 }
 
+static inline void DrawServantSkillText(
+    StatusMenu *statusMenu, const Pos2W &p1, Pos2W &p2, Pos2W &p3, const TintColor &w, int &sel, const int &id)
+{
+    const char *t1 = ChaData_Text2(id);
+    Layout_DrawText((Layout *)((char *)&statusMenu->layout), (const Vec2 *)&p2, (const Vec2 *)&g_LayoutTextScale, t1,
+        w.word, 16, 3);
+    const char *t2 = ChaData_Text3(id);
+    Layout_DrawText((Layout *)((char *)&statusMenu->layout), (const Vec2 *)&p3, (const Vec2 *)&g_LayoutTextScale, t2,
+        w.word, 16, 3);
+    if (t1 || t2) {
+        int res = Skill_GetIcon(id);
+        Surface_SetResource((Surface *)&statusMenu->extra.surface370, res);
+        statusMenu->extra.surface370.pos = p1;
+        statusMenu->extra.surface370.flags &= ~g_SurfaceHidden;
+    }
+    sel = id;
+}
+
 extern void StatusMenu_DrawProfile(StatusMenu *statusMenu)
 {
     if (!g_StatusProfileLineHeightReady) {
@@ -1368,19 +1391,7 @@ extern void StatusMenu_DrawProfile(StatusMenu *statusMenu)
             k--;
         if (n < k) {
             int id = ServantSkill_GetNth(n, 0);
-            const char *t1 = ChaData_Text2(id);
-            Layout_DrawText((Layout *)((char *)&statusMenu->layout), (const Vec2 *)&p2,
-                (const Vec2 *)&g_LayoutTextScale, t1, w.word, 16, 3);
-            const char *t2 = ChaData_Text3(id);
-            Layout_DrawText((Layout *)((char *)&statusMenu->layout), (const Vec2 *)&p3,
-                (const Vec2 *)&g_LayoutTextScale, t2, w.word, 16, 3);
-            if (t1 || t2) {
-                int res = Skill_GetIcon(id);
-                Surface_SetResource((Surface *)&statusMenu->extra.surface370, res);
-                statusMenu->extra.surface370.pos = p1;
-                statusMenu->extra.surface370.flags &= ~g_SurfaceHidden;
-            }
-            sel = id;
+            DrawServantSkillText(statusMenu, p1, p2, p3, w, sel, id);
         }
     }
     {

@@ -965,6 +965,25 @@ inline int Mid(Actor *actor)
     return -1;
 }
 
+static inline void ReleaseAllActors(EventRes *eventRes)
+{
+    if (eventRes->actorCount > 0) {
+        for (int i = 0; i < 7; i++) {
+            if (eventRes->actors[i].handle >= 0) {
+                Actor *actor = (Actor *)Actor_FindById(eventRes->actors[i].handle);
+                if (actor)
+                    Chara_ReleaseResources((Actor *)actor, 1);
+                void *d = CharaData_Find(eventRes->actors[i].handle);
+                if (d)
+                    CharaData_Free((CharacterData *)d);
+                CharaPack_ReleaseByCharaId(eventRes->actors[i].handle);
+                eventRes->actors[i].handle = -1;
+            }
+        }
+        eventRes->actorCount = 0;
+    }
+}
+
 void EventRes_ReleaseAll(EventRes *eventRes, unsigned char ev)
 {
     if (eventRes->camBankCount > 0) {
@@ -1051,21 +1070,7 @@ void EventRes_ReleaseAll(EventRes *eventRes, unsigned char ev)
         }
         eventRes->modelCount = 0;
     }
-    if (eventRes->actorCount > 0) {
-        for (int i = 0; i < 7; i++) {
-            if (eventRes->actors[i].handle >= 0) {
-                Actor *actor = (Actor *)Actor_FindById(eventRes->actors[i].handle);
-                if (actor)
-                    Chara_ReleaseResources((Actor *)actor, 1);
-                void *d = CharaData_Find(eventRes->actors[i].handle);
-                if (d)
-                    CharaData_Free((CharacterData *)d);
-                CharaPack_ReleaseByCharaId(eventRes->actors[i].handle);
-                eventRes->actors[i].handle = -1;
-            }
-        }
-        eventRes->actorCount = 0;
-    }
+    ReleaseAllActors(eventRes);
     for (int i = 0; i < 15; i++) {
         if (eventRes->paks[i].handle) {
             File_Free((void *)eventRes->paks[i].handle);
@@ -1077,6 +1082,25 @@ void EventRes_ReleaseAll(EventRes *eventRes, unsigned char ev)
     for (int i = 0; i < 15; i++) {
         memset(eventRes->pakNames[i].name, 0, 0x80);
         eventRes->pakNames[i].id = -1;
+    }
+}
+
+static inline void ReleaseActorsById(EventRes *eventRes, int id)
+{
+    if (eventRes->actorCount > 0) {
+        for (int i = 0; i < 7; i++) {
+            if (eventRes->actors[i].handle >= 0 && eventRes->actors[i].id == id) {
+                Actor *actor = (Actor *)Actor_FindById(eventRes->actors[i].handle);
+                if (actor)
+                    Chara_ReleaseResources((Actor *)actor, 1);
+                void *d = CharaData_Find(eventRes->actors[i].handle);
+                if (d)
+                    CharaData_Free((CharacterData *)d);
+                CharaPack_ReleaseByCharaId(eventRes->actors[i].handle);
+                eventRes->actors[i].handle = -1;
+                eventRes->actorCount--;
+            }
+        }
     }
 }
 
@@ -1166,21 +1190,7 @@ void EventRes_ReleaseById(EventRes *eventRes, int id, unsigned char ev)
             }
         }
     }
-    if (eventRes->actorCount > 0) {
-        for (int i = 0; i < 7; i++) {
-            if (eventRes->actors[i].handle >= 0 && eventRes->actors[i].id == id) {
-                Actor *actor = (Actor *)Actor_FindById(eventRes->actors[i].handle);
-                if (actor)
-                    Chara_ReleaseResources((Actor *)actor, 1);
-                void *d = CharaData_Find(eventRes->actors[i].handle);
-                if (d)
-                    CharaData_Free((CharacterData *)d);
-                CharaPack_ReleaseByCharaId(eventRes->actors[i].handle);
-                eventRes->actors[i].handle = -1;
-                eventRes->actorCount--;
-            }
-        }
-    }
+    ReleaseActorsById(eventRes, id);
     for (int i = 0; i < 15; i++) {
         if (eventRes->paks[i].handle && eventRes->paks[i].id == id) {
             File_Free((void *)eventRes->paks[i].handle);

@@ -49,19 +49,29 @@ inline bool Same(const Pos &a, const Pos &b)
     return a.row == b.row && a.col == b.col;
 }
 
-void NameEntry_UpdateListScroll(NameEntry *entry)
+static inline void ShowCursorMove(NameEntry *entry, int old, int moved)
 {
-    if (NameEntry_IsState((ScreenState *)entry->seq, NameEntry_UpdateMessage_method))
-        return;
-    if (entry->scrollLocked)
-        return;
-    if (entry->tableOpen != 1)
-        return;
-    int up = ((int *)&g_Pad.f0)[9] == 0;
-    int upR = Pad_IsMenuRepeat((PadRepeat *)&g_Pad, 3);
-    int dn = ((int *)&g_Pad.f0)[13] == 0;
-    int dnR = Pad_IsMenuRepeat((PadRepeat *)&g_Pad, 5);
-    int old = entry->cur.row;
+    if (moved == 1)
+        Se_Play(SE_CURSOR);
+    if (old == 0 && entry->cur.row != 0) {
+        int d = entry->lastColumn - entry->cur.col;
+        if (d < 0)
+            ScrollBar_ScrollDown((ScrollBar *)entry->bar, Abs(d));
+        else if (d > 0)
+            ScrollBar_ScrollUp((ScrollBar *)entry->bar, Abs(d));
+        entry->lastColumn = entry->cur.col;
+    }
+    if (old != 0 && entry->cur.row == 0)
+        entry->lastColumn = entry->cur.col;
+    if (Same(entry->prev, entry->cur))
+        Layout_ShowPartNamed(&entry->lay, s_tab_add, 0);
+    else
+        Layout_ShowPartNamed(&entry->lay, s_tab_add, 1);
+    Layout_SetPartOffsetNamed(&entry->lay, s_select_base_add, (const Vec2 *)entry->cursorOffset);
+}
+
+static inline void MoveBetweenRows(NameEntry *entry, int up, int upR, int dn, int dnR, int old)
+{
     if (up | upR) {
         int v = old + 1;
         entry->cur.row = v;
@@ -75,6 +85,22 @@ void NameEntry_UpdateListScroll(NameEntry *entry)
     }
     if (old != entry->cur.row)
         Se_Play(SE_CURSOR);
+}
+
+void NameEntry_UpdateListScroll(NameEntry *entry)
+{
+    if (NameEntry_IsState((ScreenState *)entry->seq, NameEntry_UpdateMessage_method))
+        return;
+    if (entry->scrollLocked)
+        return;
+    if (entry->tableOpen != 1)
+        return;
+    int up = ((int *)&g_Pad.f0)[9] == 0;
+    int upR = Pad_IsMenuRepeat((PadRepeat *)&g_Pad, 3);
+    int dn = ((int *)&g_Pad.f0)[13] == 0;
+    int dnR = Pad_IsMenuRepeat((PadRepeat *)&g_Pad, 5);
+    int old = entry->cur.row;
+    MoveBetweenRows(entry, up, upR, dn, dnR, old);
     int right = ((int *)&g_Pad.f0)[11] == 0;
     int rightR = Pad_IsMenuRepeat((PadRepeat *)&g_Pad, 4);
     int left = ((int *)&g_Pad.f0)[7] == 0;
@@ -154,21 +180,5 @@ void NameEntry_UpdateListScroll(NameEntry *entry)
     }
     if (col != entry->cur.col)
         moved = 1;
-    if (moved == 1)
-        Se_Play(SE_CURSOR);
-    if (old == 0 && entry->cur.row != 0) {
-        int d = entry->lastColumn - entry->cur.col;
-        if (d < 0)
-            ScrollBar_ScrollDown((ScrollBar *)entry->bar, Abs(d));
-        else if (d > 0)
-            ScrollBar_ScrollUp((ScrollBar *)entry->bar, Abs(d));
-        entry->lastColumn = entry->cur.col;
-    }
-    if (old != 0 && entry->cur.row == 0)
-        entry->lastColumn = entry->cur.col;
-    if (Same(entry->prev, entry->cur))
-        Layout_ShowPartNamed(&entry->lay, s_tab_add, 0);
-    else
-        Layout_ShowPartNamed(&entry->lay, s_tab_add, 1);
-    Layout_SetPartOffsetNamed(&entry->lay, s_select_base_add, (const Vec2 *)entry->cursorOffset);
+    ShowCursorMove(entry, old, moved);
 }

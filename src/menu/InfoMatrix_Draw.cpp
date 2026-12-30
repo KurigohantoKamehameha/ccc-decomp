@@ -1,3 +1,4 @@
+#include "game/force_inline.h"
 #include "game/screen_state.h"
 #include "game/layout.h"
 #include "game/state_prop.h"
@@ -95,6 +96,33 @@ void Layout_Draw(void *);
 inline void GetCol4(Color &c, void *lay, const char *name)
 {
     c = Layout_GetPartColorNamed(lay, name);
+}
+
+FORCE_INLINE void DrawLayoutsAndSurfaces(InfoMatrix *s)
+{
+    Layout_Draw(&((S *)s)->l110);
+    Layout_Draw(&((S *)s)->l50);
+    Layout_Draw(&((S *)s)->lB0);
+    Layout_Draw(&((S *)s)->l170);
+    MenuIndicator_Draw(&((S *)s)->f1240);
+    MenuIndicator_Draw(&((S *)s)->f12A0);
+    for (int i = 0; i < 8; i++)
+        ((S *)s)->f1D0[i].v1();
+    for (int i = 0; i < 8; i++)
+        ((S *)s)->f450[i].v1();
+    for (int i = 0; i < 5; i++)
+        ((S *)s)->f6D0[i].v1();
+    for (int i = 0; i < 8; i++)
+        ((S *)s)->f860[i].v1();
+    for (int i = 0; i < 13; i++)
+        ((S *)s)->fAE0[i].v1();
+    for (int i = 0; i < 3; i++)
+        ((S *)s)->surfacesEF0[i].v1();
+    for (int i = 0; i < 3; i++)
+        ((S *)s)->surfacesFE0[i].v1();
+    Surface_Draw((Surface *)(((S *)s)->f10D0));
+    for (int i = 0; i < 3; i++)
+        ((S *)s)->f1120[i].v1();
 }
 
 extern "C" void InfoMatrix_Draw(InfoMatrix *s)
@@ -470,28 +498,6 @@ extern "C" void InfoMatrix_Draw(InfoMatrix *s)
                 }
             }
         }
-        Layout_Draw(&((S *)s)->l110);
-        Layout_Draw(&((S *)s)->l50);
-        Layout_Draw(&((S *)s)->lB0);
-        Layout_Draw(&((S *)s)->l170);
-        MenuIndicator_Draw(&((S *)s)->f1240);
-        MenuIndicator_Draw(&((S *)s)->f12A0);
-        for (int i = 0; i < 8; i++)
-            ((S *)s)->f1D0[i].v1();
-        for (int i = 0; i < 8; i++)
-            ((S *)s)->f450[i].v1();
-        for (int i = 0; i < 5; i++)
-            ((S *)s)->f6D0[i].v1();
-        for (int i = 0; i < 8; i++)
-            ((S *)s)->f860[i].v1();
-        for (int i = 0; i < 13; i++)
-            ((S *)s)->fAE0[i].v1();
-        for (int i = 0; i < 3; i++)
-            ((S *)s)->surfacesEF0[i].v1();
-        for (int i = 0; i < 3; i++)
-            ((S *)s)->surfacesFE0[i].v1();
-        Surface_Draw((Surface *)(((S *)s)->f10D0));
-        for (int i = 0; i < 3; i++)
-            ((S *)s)->f1120[i].v1();
+        DrawLayoutsAndSurfaces(s);
     }
 }

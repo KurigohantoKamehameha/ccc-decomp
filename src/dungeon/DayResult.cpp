@@ -292,7 +292,7 @@ inline void Set(DayResult *dayResult, const char *n, int v)
     Layout_SetMobPartImage((Layout *)(&dayResult->mob), LayoutMob_FindPart((dayResult->mob), n), v);
 }
 
-void DayResult_SetupMob(DayResult *dayResult)
+static inline void CreateResultMob(DayResult *dayResult)
 {
     int i, p;
     FileBuf_Load((FileRef *)&dayResult->file, (int)"interface/dayresult/d_result.bin");
@@ -312,6 +312,11 @@ void DayResult_SetupMob(DayResult *dayResult)
     }
     DayResult_SetCharaFaces(dayResult);
     DayResult_SetNumberDigits(dayResult);
+}
+
+void DayResult_SetupMob(DayResult *dayResult)
+{
+    CreateResultMob(dayResult);
     AssetSelection s = SgList_GetCurrent();
     int a = -1, b = -1, c = -1, d = -1;
     switch (s.value) {

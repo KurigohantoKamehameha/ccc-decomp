@@ -1,3 +1,4 @@
+#include "game/force_inline.h"
 #include "game/actor.h"
 #include "game/actor_contributions.h"
 #include "game/atk_data_funcs.h"
@@ -166,6 +167,83 @@ inline void SetCrit(SkillParams *skillParams, const Unit *unit)
     skillParams->reduction = unit->state == 8 ? 2 : 0;
 }
 
+FORCE_INLINE void SetSkillPower(BattleUnit *unit, BattleUnit *target, SkillParams &a, int kind)
+{
+    if (kind == 0xF || kind == 0x20) {
+        int p = SkillData_Get10(a.id);
+        int q = Chara_GetMagic((Actor *)(((Unit *)unit)->actor));
+        float c = ((Unit *)unit)->chargeLevel < 7 ? (float)Min(((Unit *)unit)->chargeLevel, 5) : 10.0f;
+        a.multiplier = (float)p * (c * ((float)q / 255.0f * 15.0f + 5.0f) + 100.0f) / 100.0f / 100.0f;
+    } else if (kind == 0x10) {
+        int p = SkillData_Get10(a.id);
+        int sd = ((Unit *)unit)->side;
+        int sum = 0;
+        if (sd == 0 || sd == 1) {
+            Battle *b = Battle_Get();
+            if (b) {
+                for (int j = 0; j < b->actionIdx; j++)
+                    sum += ((Sides *)b->side)->Get(sd, j);
+            }
+        }
+        a.multiplier = ((float)p + (float)(p * sum) / 10.0f) / 100.0f;
+    } else if (kind == 0x13) {
+        int p = SkillData_Get10(a.id);
+        int mx = Chara_GetMaxHp((Actor *)(((Unit *)unit)->actor));
+        int hp = Chara_GetHp((Actor *)(((Unit *)unit)->actor));
+        a.multiplier = (float)(p + p * (mx - hp) / mx) / 100.0f;
+    } else if (kind == 0x14) {
+        Battle *b = Battle_Get();
+        if (b)
+            a.startHp = ((Sides *)b->side)->F4(((Unit *)target)->side);
+    } else if (kind == 0x18) {
+        ((Unit *)unit)->Mark(0x10);
+        ((Unit *)target)->Clear(0, 0x14);
+    } else if (kind == 0x1C) {
+        int p = SkillData_Get10(a.id);
+        ((Unit *)unit)->AddCombo(p);
+    }
+}
+
+static inline void AddSkillEffect(
+    BattleUnit *unit, BattleUnit *target, const HitEffectParams &r, const SkillParams &a, const int &kind)
+{
+    if (r.addsEffect) {
+        int c1 = SkillData_Get12(a.id), c2 = SkillData_Get14(a.id), c3 = SkillData_Get1E(a.id),
+            c4 = SkillData_Get20(a.id), c5 = SkillData_Get22(a.id);
+        BattleUnit_TryAddEffect(target, c1, c2, c3, c4, c5, SkillData_Get24(a.id), ((Unit *)unit)->side, true);
+        if (kind == 0xB && a.id != 0x24) {
+            int side = 0;
+            if (((Unit *)target)->side == 0 || ((Unit *)target)->side == 2)
+                side = 1;
+            Battle *b = Battle_Get();
+            if (b)
+                BattleHud_ShowDamage(b->hud, side, -1, 0xC, 0, 0, ((Unit *)unit)->hitFlags);
+        }
+        if (a.id == 0x24)
+            ((Unit *)unit)->foe->hitFlags |= HIT_NO_EFFECT;
+    }
+}
+
+FORCE_INLINE void MarkSkillHit(
+    BattleUnit *unit, BattleUnit *target, HitEffectParams &r, const SkillParams &a, const bool &ok)
+{
+    if (a.crit)
+        ((Unit *)unit)->Mark(HIT_CRITICAL);
+    if (a.id == 0x199 && Has(((Unit *)target)->ailmentFlags, AILMENT_POISON)) {
+        ((Unit *)target)->GrowStack();
+    }
+    if (ok && Any((Unit *)target, 0x16)) {
+        int v = Skill_GetMpCost(a.id, (Actor *)(((Unit *)unit)->actor), 1);
+        Chara_AddMp((Actor *)(((Unit *)target)->actor), v);
+        Battle *b = Battle_Get();
+        if (b)
+            BattleHud_ShowRecovery(b->hud, ((Unit *)target)->side, -1, v, 0xC, 0, 0, 0);
+        r.action = 8;
+        BattleUnit_PlayHitEffect(target);
+        ((Unit *)unit)->Mark(HIT_SHIELDED);
+    }
+}
+
 extern "C" {
 extern void BattleUnit_ApplySkill(BattleUnit *unit, BattleUnit *target, HitEffectParams r, SkillParams a)
 {
@@ -193,39 +271,7 @@ extern void BattleUnit_ApplySkill(BattleUnit *unit, BattleUnit *target, HitEffec
         a.damageCut = BattleUnit_GetDamageCut(target);
         int k24 = SkillData_Get24(a.id);
         bool b1 = false;
-        if (kind == 0xF || kind == 0x20) {
-            int p = SkillData_Get10(a.id);
-            int q = Chara_GetMagic((Actor *)(((Unit *)unit)->actor));
-            float c = ((Unit *)unit)->chargeLevel < 7 ? (float)Min(((Unit *)unit)->chargeLevel, 5) : 10.0f;
-            a.multiplier = (float)p * (c * ((float)q / 255.0f * 15.0f + 5.0f) + 100.0f) / 100.0f / 100.0f;
-        } else if (kind == 0x10) {
-            int p = SkillData_Get10(a.id);
-            int sd = ((Unit *)unit)->side;
-            int sum = 0;
-            if (sd == 0 || sd == 1) {
-                Battle *b = Battle_Get();
-                if (b) {
-                    for (int j = 0; j < b->actionIdx; j++)
-                        sum += ((Sides *)b->side)->Get(sd, j);
-                }
-            }
-            a.multiplier = ((float)p + (float)(p * sum) / 10.0f) / 100.0f;
-        } else if (kind == 0x13) {
-            int p = SkillData_Get10(a.id);
-            int mx = Chara_GetMaxHp((Actor *)(((Unit *)unit)->actor));
-            int hp = Chara_GetHp((Actor *)(((Unit *)unit)->actor));
-            a.multiplier = (float)(p + p * (mx - hp) / mx) / 100.0f;
-        } else if (kind == 0x14) {
-            Battle *b = Battle_Get();
-            if (b)
-                a.startHp = ((Sides *)b->side)->F4(((Unit *)target)->side);
-        } else if (kind == 0x18) {
-            ((Unit *)unit)->Mark(0x10);
-            ((Unit *)target)->Clear(0, 0x14);
-        } else if (kind == 0x1C) {
-            int p = SkillData_Get10(a.id);
-            ((Unit *)unit)->AddCombo(p);
-        }
+        SetSkillPower(unit, target, a, kind);
         if (kind == 0x14 || kind == 0x15 || kind == 0x18 || kind == 0x1E || kind == 0x1F || kind == 0x20 ||
             kind == 0x21) {
             if (a.reduction) {
@@ -258,21 +304,7 @@ extern void BattleUnit_ApplySkill(BattleUnit *unit, BattleUnit *target, HitEffec
                     BattleHud_ShowDamage(b->hud, side, -1, 0xC, 0, 0, 0x4000);
             }
         }
-        if (r.addsEffect) {
-            int c1 = SkillData_Get12(a.id), c2 = SkillData_Get14(a.id), c3 = SkillData_Get1E(a.id),
-                c4 = SkillData_Get20(a.id), c5 = SkillData_Get22(a.id);
-            BattleUnit_TryAddEffect(target, c1, c2, c3, c4, c5, SkillData_Get24(a.id), ((Unit *)unit)->side, true);
-            if (kind == 0xB && a.id != 0x24) {
-                int side = 0;
-                if (((Unit *)target)->side == 0 || ((Unit *)target)->side == 2)
-                    side = 1;
-                Battle *b = Battle_Get();
-                if (b)
-                    BattleHud_ShowDamage(b->hud, side, -1, 0xC, 0, 0, ((Unit *)unit)->hitFlags);
-            }
-            if (a.id == 0x24)
-                ((Unit *)unit)->foe->hitFlags |= HIT_NO_EFFECT;
-        }
+        AddSkillEffect(unit, target, r, a, kind);
         if (!ok)
             r.action = -1;
         if (Any((Unit *)target, 0x18) && !b2) {
@@ -287,7 +319,7 @@ extern void BattleUnit_ApplySkill(BattleUnit *unit, BattleUnit *target, HitEffec
         }
         if (a.reduction && !b0) {
             BattleUnit_ReactToHit(target);
-            ((Unit *)unit)->Mark(1);
+            ((Unit *)unit)->Mark(HIT_SHIELDED);
         } else if (b1) {
             HitEffectParams q;
             q.sound = -1;
@@ -295,23 +327,9 @@ extern void BattleUnit_ApplySkill(BattleUnit *unit, BattleUnit *target, HitEffec
             q.effect = 0x100700A;
             BattleUnit_StartHitEffect(target, q);
             ((Unit *)target)->reactFlags &= ~UNIT_REACT_GUARD;
-            ((Unit *)unit)->Mark(2);
+            ((Unit *)unit)->Mark(HIT_BREAKS_GUARD);
         }
-        if (a.crit)
-            ((Unit *)unit)->Mark(4);
-        if (a.id == 0x199 && Has(((Unit *)target)->ailmentFlags, AILMENT_POISON)) {
-            ((Unit *)target)->GrowStack();
-        }
-        if (ok && Any((Unit *)target, 0x16)) {
-            int v = Skill_GetMpCost(a.id, (Actor *)(((Unit *)unit)->actor), 1);
-            Chara_AddMp((Actor *)(((Unit *)target)->actor), v);
-            Battle *b = Battle_Get();
-            if (b)
-                BattleHud_ShowRecovery(b->hud, ((Unit *)target)->side, -1, v, 0xC, 0, 0, 0);
-            r.action = 8;
-            BattleUnit_PlayHitEffect(target);
-            ((Unit *)unit)->Mark(1);
-        }
+        MarkSkillHit(unit, target, r, a, ok);
     } else if (a.reduction)
         r.action = -1;
     if (Any((Unit *)target, 0x18) && !b2)
@@ -1324,6 +1342,47 @@ inline int GetHand(const BattleSide *sides, int side, int slot)
     return sides[side].cmd[slot];
 }
 
+static inline void AddAttackEffect(BattleUnit *unit, const UnitHit &hit, Battle *b)
+{
+    if (b) {
+        int id = -1;
+        if (hit.source)
+            id = hit.source->actionAtk;
+        int e1 = AtkData_Get02(id), e2 = AtkData_Get04(id), e3 = AtkData_Get06(id), e4 = AtkData_Get08(id),
+            e5 = AtkData_Get0A(id), e6 = AtkData_Get0C(id);
+        int hitKind = BattleCmd_GetHitKind(GetHand(b->side, unit->side, b->actionIdx));
+        bool applies = false;
+        if (e3 == 1 && hitKind == 2)
+            applies = true;
+        else if (e3 == 2 && hitKind == 1)
+            applies = true;
+        else if (e3 == 3 && hitKind == 3)
+            applies = true;
+        else if (e3 == 0)
+            applies = true;
+        if (applies && hit.source)
+            BattleUnit_TryAddEffect(unit, e1, e2, e3, e4, e5, e6, hit.source->side, true);
+    }
+}
+
+static inline void MarkHitConditions(BattleUnit *unit, const UnitHit &hit, Battle *b)
+{
+    if (Chara_GetHp(unit->actor) <= 0)
+        unit->reactFlags = 0;
+    else if (hit.source) {
+        hit.source->SetCond(UNIT_COND_HIT);
+        if (hit.source->HasCond(UNIT_COND_CRITICAL_HIT)) {
+            hit.source->ClearCond(UNIT_COND_CRITICAL_HIT);
+        }
+        if (hit.source->HasCond(UNIT_COND_CRITICAL_PENDING)) {
+            hit.source->ClearCond(UNIT_COND_CRITICAL_PENDING);
+            hit.source->SetCond(UNIT_COND_CRITICAL_HIT);
+        }
+        if (b && Battle_GetChain(b) > 0)
+            hit.source->SetCond(UNIT_COND_CHAINED);
+    }
+}
+
 int BattleUnit_ApplyHit(BattleUnit *unit, UnitHit hit, bool halved)
 {
     int action = hit.action;
@@ -1385,25 +1444,7 @@ int BattleUnit_ApplyHit(BattleUnit *unit, UnitHit hit, bool halved)
             hit.source->side, true);
     }
     Battle *b = Battle_Get();
-    if (b) {
-        int id = -1;
-        if (hit.source)
-            id = hit.source->actionAtk;
-        int e1 = AtkData_Get02(id), e2 = AtkData_Get04(id), e3 = AtkData_Get06(id), e4 = AtkData_Get08(id),
-            e5 = AtkData_Get0A(id), e6 = AtkData_Get0C(id);
-        int hitKind = BattleCmd_GetHitKind(GetHand(b->side, unit->side, b->actionIdx));
-        bool applies = false;
-        if (e3 == 1 && hitKind == 2)
-            applies = true;
-        else if (e3 == 2 && hitKind == 1)
-            applies = true;
-        else if (e3 == 3 && hitKind == 3)
-            applies = true;
-        else if (e3 == 0)
-            applies = true;
-        if (applies && hit.source)
-            BattleUnit_TryAddEffect(unit, e1, e2, e3, e4, e5, e6, hit.source->side, true);
-    }
+    AddAttackEffect(unit, hit, b);
     if (HasEffectInAnyGroup(unit->effects, 0x18)) {
         hit.damage = mp = 0;
         if (hit.source)
@@ -1415,20 +1456,7 @@ int BattleUnit_ApplyHit(BattleUnit *unit, UnitHit hit, bool halved)
         hit.source->turnDamage += damage;
     }
     BattleUnit_ApplyHpMpLoss(unit, damage, mp);
-    if (Chara_GetHp(unit->actor) <= 0)
-        unit->reactFlags = 0;
-    else if (hit.source) {
-        hit.source->SetCond(UNIT_COND_HIT);
-        if (hit.source->HasCond(UNIT_COND_CRITICAL_HIT)) {
-            hit.source->ClearCond(UNIT_COND_CRITICAL_HIT);
-        }
-        if (hit.source->HasCond(UNIT_COND_CRITICAL_PENDING)) {
-            hit.source->ClearCond(UNIT_COND_CRITICAL_PENDING);
-            hit.source->SetCond(UNIT_COND_CRITICAL_HIT);
-        }
-        if (b && Battle_GetChain(b) > 0)
-            hit.source->SetCond(UNIT_COND_CHAINED);
-    }
+    MarkHitConditions(unit, hit, b);
     bool any = HasEffectInAnyGroup(unit->effects, 0x16);
     if (action != -1) {
         if (any) {

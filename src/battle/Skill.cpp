@@ -201,6 +201,33 @@ inline void Set(Hit &h, int v, SkillParams *skillParams, int t, void *c)
         h.canCrit = (unsigned char)EnemyId_IsSkill21Target((int)Chara_GetParamId((Actor *)c));
 }
 
+static inline void SetupHit(void *actor, SkillParams *zzr, int *type, int want, Hit &h)
+{
+    int *tp = type;
+    h.skill = SkillData_Get10(zzr->id);
+    int fl = zzr->reduction;
+    unsigned char f0 = zzr->preview;
+    int kind = *tp;
+    int md = 0;
+    if (fl)
+        md = 2;
+    h.reduction = md;
+    h.preview = zzr->preview;
+    h.canCrit = 0;
+    h.attackMod = zzr->attackMod;
+    h.defenseMod = zzr->defenseMod;
+    h.critMod = zzr->critMod;
+    h.multiplier = zzr->multiplier;
+    h.damageCut = zzr->damageCut;
+    if (kind == want) {
+        h.canCrit = (unsigned char)EnemyId_IsSkill21Target((int)Chara_GetParamId((Actor *)actor));
+        if (h.canCrit == 1) {
+            h.critBonus = 100;
+            zzr->crit = 1;
+        }
+    }
+}
+
 bool Skill_Apply(void *self, void *actor, SkillParams *zzr, int *type)
 {
     bool ret = false;
@@ -217,29 +244,7 @@ bool Skill_Apply(void *self, void *actor, SkillParams *zzr, int *type)
     case 37: {
         int want = 0x21;
         Hit h;
-        int *tp = type;
-        h.skill = SkillData_Get10(zzr->id);
-        int fl = zzr->reduction;
-        unsigned char f0 = zzr->preview;
-        int kind = *tp;
-        int md = 0;
-        if (fl)
-            md = 2;
-        h.reduction = md;
-        h.preview = zzr->preview;
-        h.canCrit = 0;
-        h.attackMod = zzr->attackMod;
-        h.defenseMod = zzr->defenseMod;
-        h.critMod = zzr->critMod;
-        h.multiplier = zzr->multiplier;
-        h.damageCut = zzr->damageCut;
-        if (kind == want) {
-            h.canCrit = (unsigned char)EnemyId_IsSkill21Target((int)Chara_GetParamId((Actor *)actor));
-            if (h.canCrit == 1) {
-                h.critBonus = 100;
-                zzr->crit = 1;
-            }
-        }
+        SetupHit(actor, zzr, type, want, h);
         bool v = Damage_CalcPhysical(self, actor, (DamageView *)&h);
         int a = h.hp, b = h.mp;
         zzr->hp = a;

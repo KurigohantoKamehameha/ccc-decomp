@@ -110,31 +110,9 @@ By folder, so nobody has to look up addresses. The two halves add up to 6,361 an
 8. **Read it once more from top to bottom**, format, check, push, and update the Status column.
    Done: the whole second half (`sound`, `system`, `model`, `effect`, `gfx`, `field` and `script`). Mistakes the original game makes are marked with `// Original bug:`, so
    a port can decide whether to keep them (`git grep "Original bug"`).
-   Wrong names left as they are, because files of the first half use them (correct them when that file is read through):
-
-   | Name | What it really is |
-   |---|---|
-   | `Sound_StopStream` | stops the sound effects, not the streams |
-   | `SoundEffect.cue`, `SoundEffect.priority` | program and tone |
-   | `Debug_CallPrintHook`, `Debug_SetPrintHook`, `g_DebugPrintHook` | the callback for power events |
-   | `UvAnimData_LoadFileMode4` | loads at the end of the heap (`UvAnimData_LoadAtHeapEnd`) |
-   | `D_08B29654` | the Y position to resume at |
-   | `D_089BE5A8` | the flag bit of a material animation that must not loop |
-   | `Gfx_SetRecolorMode1`, `2`, `3` | recolor by filling, sepia and gray |
-   | `FieldTrap_*Stan*` | the stun trap |
-   | `FieldObj_IsEnemyFlag` | gives the id of the enemy flag, or -1 |
-   | `slot` of `Mob_Play` in `layout_funcs.h` | the animation id |
-   | `Bpt_IsDone` | starts closing the screen and returns nothing |
-   | `NameEntry_IsDone`, `Reizyu_IsDone`, `ReizyuLeo_IsDone` | not zero while the screen is still open |
-   | `Chara_GetSlot` | gives the name of the character |
-   | `Chara_SetParamLevel` | sets the character id |
-   | `DialogBox_DrawFullScreenArrow` | draws nothing, finds the end of the text |
-   | `Event_FormatPakName` | also requests the pack |
-   | `Actor_UpdateMouth` | updates the eyes as well |
-
-   Found in the first half on the way: `BattleUnit_SetShift` stores `p2` twice and never uses `p3`, and `Flag_SetShield` writes
-   the same flags as `Flag_SetShieldLv1`. `MyRoom_CheckMotionStop` returns nothing by its text, but `ScriptOp_Game` uses what
-   `Layout_IsMotionStop` left behind as its result, so a port has to return it.
+   The wrong names the second half had listed (`Chara_GetSlot`, `Sound_StopStream`, `NameEntry_IsDone` and 20 more) are corrected,
+   and the functions that returned nothing although their callers use the result return it now (`MyRoom_CheckMotionStop`, `Chara_GetKind`,
+   `Number_CountDigits`, `StringList_Load`); `Backlog_Push` really returns nothing.
 
 ### When a module is done
 

@@ -715,6 +715,23 @@ inline void Dark(LayoutColor &c)
     c.rgba[2] = 72;
 }
 
+static inline void DrawOptionHelp(OptionMenu *optionMenu, int a, int b, Pos2W &pt, Pos2W &sz)
+{
+    const char *text = (const char *)Chunk_Find(&optionMenu->text, optionMenu->cursor);
+    Layout_GetPartPos(
+        (Layout *)&optionMenu->layout, Layout_FindPart((Layout *)&optionMenu->layout, s_font_00_5), (Vec2 *)&pt);
+    pt.x -= 8.0f;
+    Layout_DrawWrappedText((Layout *)&optionMenu->layout, (const Vec2 *)&pt, (const Vec2 *)&sz, text, a, b,
+        optionMenu->helpChars, 0x50, -1, 0, 3);
+    int &fr = optionMenu->helpChars;
+    fr++;
+    const char *nm = s_opt_help_00;
+    if (optionMenu->cursor == 7)
+        Layout_ShowPartNamed((Layout *)&optionMenu->layout, nm, 0);
+    else
+        Layout_ShowPartNamed((Layout *)&optionMenu->layout, nm, 1);
+}
+
 void OptionMenu_Draw(OptionMenu *optionMenu)
 {
     if (OptionMenu_IsState((ScreenState *)&optionMenu->state, OptionMenu_UpdateOpen_method) ||
@@ -805,19 +822,7 @@ void OptionMenu_Draw(OptionMenu *optionMenu)
             int b = optionMenu->speedRates[0][i + 1];
             Pos2W pt(0.0f, 0.0f);
             Pos2W sz(g_DefaultTextSize, g_DefaultTextSize);
-            const char *text = (const char *)Chunk_Find(&optionMenu->text, optionMenu->cursor);
-            Layout_GetPartPos((Layout *)&optionMenu->layout,
-                Layout_FindPart((Layout *)&optionMenu->layout, s_font_00_5), (Vec2 *)&pt);
-            pt.x -= 8.0f;
-            Layout_DrawWrappedText((Layout *)&optionMenu->layout, (const Vec2 *)&pt, (const Vec2 *)&sz, text, a, b,
-                optionMenu->helpChars, 0x50, -1, 0, 3);
-            int &fr = optionMenu->helpChars;
-            fr++;
-            const char *nm = s_opt_help_00;
-            if (optionMenu->cursor == 7)
-                Layout_ShowPartNamed((Layout *)&optionMenu->layout, nm, 0);
-            else
-                Layout_ShowPartNamed((Layout *)&optionMenu->layout, nm, 1);
+            DrawOptionHelp(optionMenu, a, b, pt, sz);
         }
     }
     if (optionMenu->cursor != 2) {

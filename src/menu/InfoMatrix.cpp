@@ -1,3 +1,4 @@
+#include "game/force_inline.h"
 #include "game/info_matrix.h"
 #include "game/array_funcs.h"
 #include "game/asset_selection.h"
@@ -1582,32 +1583,8 @@ inline void OverrideAllPartColors(Layout *layout, LayoutColor color)
         Layout_OverridePartColor(layout, i, color);
 }
 
-void InfoMatrix_UpdateOpen(InfoMatrix *matrix)
+FORCE_INLINE void InitIndicatorsAndIcons(InfoMatrix *matrix, Pos2 &p, const LayoutColor &c)
 {
-    Layout_Setup(&matrix->layout, 0x41F, 0x420, 0x13D, 0, true);
-    Layout_SetFlags(&matrix->layout, g_LayoutHidden);
-    for (int i = 0; i < sizeof(g_InfoMatrixParts) / sizeof(g_InfoMatrixParts[0]); i++)
-        Layout_SetPartNamed(&matrix->layout, g_InfoMatrixParts[i].name, g_InfoMatrixParts[i].id);
-    Layout_Setup(&matrix->tabLayout, 0x420, 0x421, 0x13D, 0, true);
-    Layout_SetFlags(&matrix->tabLayout, g_LayoutHidden);
-    for (int i = 0; i < sizeof(g_InfoMatrixTabBarParts) / sizeof(g_InfoMatrixTabBarParts[0]); i++)
-        Layout_SetPartNamed(&matrix->tabLayout, g_InfoMatrixTabBarParts[i].name, g_InfoMatrixTabBarParts[i].id);
-    for (int i = 0; i < sizeof(g_InfoMatrixOpenParts) / sizeof(g_InfoMatrixOpenParts[0]); i++)
-        Layout_ClearPartImageNamed(&matrix->tabLayout, g_InfoMatrixOpenParts[i]);
-    Layout_Setup(&matrix->mainLayout, 0x421, 0x422, 0x13D, 0, true);
-    Layout_SetFlags(&matrix->mainLayout, g_LayoutHidden);
-    for (int i = 0; i < sizeof(g_InfoMatrixMainParts) / sizeof(g_InfoMatrixMainParts[0]); i++)
-        Layout_SetPartNamed(&matrix->mainLayout, g_InfoMatrixMainParts[i].name, g_InfoMatrixMainParts[i].id);
-    Layout_Setup(&matrix->layout170, 0x422, 0x423, 0x13D, 0, true);
-    Layout_SetFlags(&matrix->layout170, g_LayoutHidden);
-    Layout_SetLayer(&matrix->layout170, 1);
-    for (int i = 0; i < sizeof(g_InfoMatrix170Parts) / sizeof(g_InfoMatrix170Parts[0]); i++)
-        Layout_SetPartNamed(&matrix->layout170, g_InfoMatrix170Parts[i].name, g_InfoMatrix170Parts[i].id);
-    Pos2 p;
-    LayoutColor c;
-    MenuIndicator_Init(&matrix->indicator1240);
-    c.word = 0;
-    OverrideAllPartColors(&matrix->indicator1240, c);
     p.x = 0.0f;
     p.y = 0.0f;
     Layout_SetAllPartOffsets(&matrix->indicator1240, (const Vec2 *)&p);
@@ -1678,6 +1655,35 @@ void InfoMatrix_UpdateOpen(InfoMatrix *matrix)
         Surface_SetResource(surface, -1);
         SetAlphaI(surface, 0);
     }
+}
+
+void InfoMatrix_UpdateOpen(InfoMatrix *matrix)
+{
+    Layout_Setup(&matrix->layout, 0x41F, 0x420, 0x13D, 0, true);
+    Layout_SetFlags(&matrix->layout, g_LayoutHidden);
+    for (int i = 0; i < sizeof(g_InfoMatrixParts) / sizeof(g_InfoMatrixParts[0]); i++)
+        Layout_SetPartNamed(&matrix->layout, g_InfoMatrixParts[i].name, g_InfoMatrixParts[i].id);
+    Layout_Setup(&matrix->tabLayout, 0x420, 0x421, 0x13D, 0, true);
+    Layout_SetFlags(&matrix->tabLayout, g_LayoutHidden);
+    for (int i = 0; i < sizeof(g_InfoMatrixTabBarParts) / sizeof(g_InfoMatrixTabBarParts[0]); i++)
+        Layout_SetPartNamed(&matrix->tabLayout, g_InfoMatrixTabBarParts[i].name, g_InfoMatrixTabBarParts[i].id);
+    for (int i = 0; i < sizeof(g_InfoMatrixOpenParts) / sizeof(g_InfoMatrixOpenParts[0]); i++)
+        Layout_ClearPartImageNamed(&matrix->tabLayout, g_InfoMatrixOpenParts[i]);
+    Layout_Setup(&matrix->mainLayout, 0x421, 0x422, 0x13D, 0, true);
+    Layout_SetFlags(&matrix->mainLayout, g_LayoutHidden);
+    for (int i = 0; i < sizeof(g_InfoMatrixMainParts) / sizeof(g_InfoMatrixMainParts[0]); i++)
+        Layout_SetPartNamed(&matrix->mainLayout, g_InfoMatrixMainParts[i].name, g_InfoMatrixMainParts[i].id);
+    Layout_Setup(&matrix->layout170, 0x422, 0x423, 0x13D, 0, true);
+    Layout_SetFlags(&matrix->layout170, g_LayoutHidden);
+    Layout_SetLayer(&matrix->layout170, 1);
+    for (int i = 0; i < sizeof(g_InfoMatrix170Parts) / sizeof(g_InfoMatrix170Parts[0]); i++)
+        Layout_SetPartNamed(&matrix->layout170, g_InfoMatrix170Parts[i].name, g_InfoMatrix170Parts[i].id);
+    Pos2 p;
+    LayoutColor c;
+    MenuIndicator_Init(&matrix->indicator1240);
+    c.word = 0;
+    OverrideAllPartColors(&matrix->indicator1240, c);
+    InitIndicatorsAndIcons(matrix, p, c);
     if (matrix->openedFromGame == 0) {
         matrix->openStep = 1;
         InfoMatrix_SelectChara(matrix, 0);
@@ -1704,22 +1710,101 @@ void InfoMatrix_UpdateOpen(InfoMatrix *matrix)
     InfoMatrix_SetState(&matrix->state, InfoMatrix_UpdateMain_method, 0);
 }
 
+static inline void WaitForDetailClose(InfoMatrix *matrix)
+{
+    if (matrix->tab == 0) {
+        if (InfoMatrixEx_IsMotionStop(matrix, 6)) {
+            matrix->openStep = 1;
+            matrix->tab = 0;
+            InfoMatrix_SetPhase(&matrix->state, 2);
+        }
+    } else if (matrix->tab == 1 || matrix->tab == 2) {
+        if (InfoMatrixEx_IsMotionStop(matrix, 8)) {
+            matrix->openStep = 1;
+            matrix->tab = 0;
+            InfoMatrix_SetPhase(&matrix->state, 2);
+        }
+    } else if (matrix->tab == 3) {
+        if (InfoMatrixEx_IsMotionStop(matrix, 7)) {
+            matrix->openStep = 1;
+            matrix->tab = 0;
+            InfoMatrix_SetPhase(&matrix->state, 2);
+        }
+    }
+}
+
+static inline void WaitForTabMotion(InfoMatrix *matrix)
+{
+    if (matrix->tab == 0) {
+        if (InfoMatrixEx_IsMotionStop(matrix, 5))
+            matrix->tabMoving = false;
+    } else if (matrix->tab == 1) {
+        if (InfoMatrixEx_IsMotionStop(matrix, 10))
+            matrix->tabMoving = false;
+    } else if (matrix->tab == 2) {
+        if (InfoMatrixEx_IsMotionStop(matrix, 10))
+            matrix->tabMoving = false;
+    } else if (matrix->tab == 3) {
+        if (InfoMatrixEx_IsMotionStop(matrix, 11))
+            matrix->tabMoving = false;
+    }
+}
+
+static inline void PlayTabMotion(InfoMatrix *matrix)
+{
+    if (matrix->tab == 0) {
+        InfoMatrix_PlayPanelMotion(matrix, 5);
+        matrix->tabMoving = true;
+    } else if (matrix->tab == 1) {
+        InfoMatrix_PlayPanelMotion(matrix, 10);
+        matrix->tabMoving = true;
+    } else if (matrix->tab == 2) {
+        InfoMatrix_PlayPanelMotion(matrix, 10);
+        matrix->tabMoving = true;
+    } else if (matrix->tab == 3) {
+        InfoMatrix_PlayPanelMotion(matrix, 11);
+        matrix->tabMoving = true;
+    }
+}
+
+static inline void OpenSlotText(InfoMatrix *matrix, InfoMatrixParams &params)
+{
+    ScreenState *state = &matrix->state;
+    params.scroll = 0;
+    InfoMatrix_SetParam(state, &params);
+    Layout *l = &matrix->layout170;
+    Layout_ClearFlags(l, g_LayoutHidden);
+    Layout_PlayMotion(l, 0, 1, 0);
+    int id = 0x13D0005;
+    if (params.slot == 1)
+        id = 0x13D0006;
+    else if (params.slot == 2)
+        id = 0x13D0007;
+    Layout_SetPartNamed(l, s_mtx_b01, id);
+    InfoMatrix_SetPhase(state, 6);
+}
+
+static inline void StartDetail(InfoMatrix *matrix, InfoMatrixParams &params)
+{
+    ScreenState *state = &matrix->state;
+    if (!params.fD) {
+        InfoMatrix_SetPhase(state, 2);
+    } else {
+        Layout_ClearFlags(&matrix->tabLayout, g_LayoutHidden);
+        Layout_ClearFlags(&matrix->mainLayout, g_LayoutHidden);
+        params.fD = false;
+        InfoMatrix_SetParam(state, &params);
+        InfoMatrix_PlayPanelMotion(matrix, 0);
+        InfoMatrix_SetPhase(state, 1);
+    }
+}
+
 void InfoMatrix_UpdateDetail(InfoMatrix *matrix)
 {
     switch (matrix->state.phase) {
     case 0: {
         InfoMatrixParams params = matrix->params;
-        ScreenState *state = &matrix->state;
-        if (!params.fD) {
-            InfoMatrix_SetPhase(state, 2);
-        } else {
-            Layout_ClearFlags(&matrix->tabLayout, g_LayoutHidden);
-            Layout_ClearFlags(&matrix->mainLayout, g_LayoutHidden);
-            params.fD = false;
-            InfoMatrix_SetParam(state, &params);
-            InfoMatrix_PlayPanelMotion(matrix, 0);
-            InfoMatrix_SetPhase(state, 1);
-        }
+        StartDetail(matrix, params);
         break;
     }
     case 1:
@@ -1730,19 +1815,7 @@ void InfoMatrix_UpdateDetail(InfoMatrix *matrix)
         break;
     case 2: {
         if (matrix->tabMoving == true) {
-            if (matrix->tab == 0) {
-                if (InfoMatrixEx_IsMotionStop(matrix, 5))
-                    matrix->tabMoving = false;
-            } else if (matrix->tab == 1) {
-                if (InfoMatrixEx_IsMotionStop(matrix, 10))
-                    matrix->tabMoving = false;
-            } else if (matrix->tab == 2) {
-                if (InfoMatrixEx_IsMotionStop(matrix, 10))
-                    matrix->tabMoving = false;
-            } else if (matrix->tab == 3) {
-                if (InfoMatrixEx_IsMotionStop(matrix, 11))
-                    matrix->tabMoving = false;
-            }
+            WaitForTabMotion(matrix);
         } else if (MenuInput_IsCirclePressed(-1)) {
             int se = 7;
             void *obj = matrix->texts;
@@ -1845,19 +1918,7 @@ void InfoMatrix_UpdateDetail(InfoMatrix *matrix)
                         params.scroll = 0;
                         params.slot = 0;
                         InfoMatrix_SetTabImages(matrix);
-                        if (matrix->tab == 0) {
-                            InfoMatrix_PlayPanelMotion(matrix, 5);
-                            matrix->tabMoving = true;
-                        } else if (matrix->tab == 1) {
-                            InfoMatrix_PlayPanelMotion(matrix, 10);
-                            matrix->tabMoving = true;
-                        } else if (matrix->tab == 2) {
-                            InfoMatrix_PlayPanelMotion(matrix, 10);
-                            matrix->tabMoving = true;
-                        } else if (matrix->tab == 3) {
-                            InfoMatrix_PlayPanelMotion(matrix, 11);
-                            matrix->tabMoving = true;
-                        }
+                        PlayTabMotion(matrix);
                         InfoMatrix_SetParam(&matrix->state, &params);
                     }
                     if (matrix->tab != 0) {
@@ -1911,41 +1972,11 @@ void InfoMatrix_UpdateDetail(InfoMatrix *matrix)
         break;
     }
     case 4:
-        if (matrix->tab == 0) {
-            if (InfoMatrixEx_IsMotionStop(matrix, 6)) {
-                matrix->openStep = 1;
-                matrix->tab = 0;
-                InfoMatrix_SetPhase(&matrix->state, 2);
-            }
-        } else if (matrix->tab == 1 || matrix->tab == 2) {
-            if (InfoMatrixEx_IsMotionStop(matrix, 8)) {
-                matrix->openStep = 1;
-                matrix->tab = 0;
-                InfoMatrix_SetPhase(&matrix->state, 2);
-            }
-        } else if (matrix->tab == 3) {
-            if (InfoMatrixEx_IsMotionStop(matrix, 7)) {
-                matrix->openStep = 1;
-                matrix->tab = 0;
-                InfoMatrix_SetPhase(&matrix->state, 2);
-            }
-        }
+        WaitForDetailClose(matrix);
         break;
     case 5: {
         InfoMatrixParams params = matrix->params;
-        ScreenState *state = &matrix->state;
-        params.scroll = 0;
-        InfoMatrix_SetParam(state, &params);
-        Layout *l = &matrix->layout170;
-        Layout_ClearFlags(l, g_LayoutHidden);
-        Layout_PlayMotion(l, 0, 1, 0);
-        int id = 0x13D0005;
-        if (params.slot == 1)
-            id = 0x13D0006;
-        else if (params.slot == 2)
-            id = 0x13D0007;
-        Layout_SetPartNamed(l, s_mtx_b01, id);
-        InfoMatrix_SetPhase(state, 6);
+        OpenSlotText(matrix, params);
         break;
     }
     case 6:
@@ -2114,6 +2145,23 @@ inline int CurId(InfoMatrix *infoMatrix)
     return r.chara;
 }
 
+static inline void ShowCharaIcons(InfoMatrix *infoMatrix, InfoMatrixParams *sb, const LayoutColor &c, Pos2W &p)
+{
+    for (int i = 0; i < 8; i++) {
+        if (InfoMatrix_IsCharaKnown(infoMatrix, i) == 1)
+            Surface_SetResource(&infoMatrix->charaIcons[i], g_InfoMatrixCharaImages[i]);
+        else
+            Surface_SetResource(&infoMatrix->charaIcons[i], 0x13D0071);
+        Show(&infoMatrix->charaIcons[i]);
+        int col = c.word;
+        if (i == sb->chara)
+            col = Rgba(0x0D, 0x30, 0x48, c.a);
+        SetCol(&infoMatrix->charaIcons[i], col);
+        (*(Pos2W *)&infoMatrix->charaIcons[i].pos) = p;
+        p.y += 21.0f;
+    }
+}
+
 void InfoMatrix_Update(InfoMatrix *infoMatrix)
 {
     InfoMatrix_CallState(&infoMatrix->state, infoMatrix);
@@ -2276,19 +2324,7 @@ void InfoMatrix_Update(InfoMatrix *infoMatrix)
         Layout_GetPartPos(&infoMatrix->tabLayout, part, (Vec2 *)&p);
         for (int i = 0; i < 8; i++)
             Hide(&infoMatrix->charaIcons[i]);
-        for (int i = 0; i < 8; i++) {
-            if (InfoMatrix_IsCharaKnown(infoMatrix, i) == 1)
-                Surface_SetResource(&infoMatrix->charaIcons[i], g_InfoMatrixCharaImages[i]);
-            else
-                Surface_SetResource(&infoMatrix->charaIcons[i], 0x13D0071);
-            Show(&infoMatrix->charaIcons[i]);
-            int col = c.word;
-            if (i == sb->chara)
-                col = Rgba(0x0D, 0x30, 0x48, c.a);
-            SetCol(&infoMatrix->charaIcons[i], col);
-            (*(Pos2W *)&infoMatrix->charaIcons[i].pos) = p;
-            p.y += 21.0f;
-        }
+        ShowCharaIcons(infoMatrix, sb, c, p);
     }
     {
         int part = Layout_FindPart((Layout *)(&infoMatrix->tabLayout), s_mtx_no_01);

@@ -217,54 +217,59 @@ inline int Pressed(int n)
     return r;
 }
 
+static inline void PlayOpenMotion(PopupDialogView *view)
+{
+    if (!view->motionStarted) {
+        switch (view->mode) {
+        case 0:
+        case 1:
+        case 2:
+            Layout_PlayMotion(&view->layout, 0, 1, 0);
+            view->motionStarted = true;
+            break;
+        case 3:
+        case 4:
+            Layout_PlayMotion(&view->layout, 1, 1, 0);
+            view->motionStarted = true;
+            break;
+        case 5:
+        case 6:
+            Layout_PlayMotion(&view->layout, 2, 1, 0);
+            view->motionStarted = true;
+            break;
+        }
+    } else {
+        switch (view->mode) {
+        case 0:
+        case 1:
+        case 2:
+            if (Layout_IsMotionStopAt(&view->layout, 0) == 1)
+                view->state = 2;
+            break;
+        case 3:
+        case 4:
+            if (Layout_IsMotionStopAt(&view->layout, 1) == 1)
+                view->state = 2;
+            break;
+        case 5:
+        case 6:
+            if (Layout_IsMotionStopAt(&view->layout, 2) == 1)
+                view->state = 2;
+            break;
+        }
+        view->fade += 0.25f;
+        if (!(view->fade < 1.0f))
+            view->fade = 1.0f;
+    }
+}
+
 void PopupDialog_Update(SvtSelect *svtSelect)
 {
     PopupDialogView *view = (PopupDialogView *)svtSelect;
     if (view->mode != -1) {
         switch (view->state) {
         case 1:
-            if (!view->motionStarted) {
-                switch (view->mode) {
-                case 0:
-                case 1:
-                case 2:
-                    Layout_PlayMotion(&view->layout, 0, 1, 0);
-                    view->motionStarted = true;
-                    break;
-                case 3:
-                case 4:
-                    Layout_PlayMotion(&view->layout, 1, 1, 0);
-                    view->motionStarted = true;
-                    break;
-                case 5:
-                case 6:
-                    Layout_PlayMotion(&view->layout, 2, 1, 0);
-                    view->motionStarted = true;
-                    break;
-                }
-            } else {
-                switch (view->mode) {
-                case 0:
-                case 1:
-                case 2:
-                    if (Layout_IsMotionStopAt(&view->layout, 0) == 1)
-                        view->state = 2;
-                    break;
-                case 3:
-                case 4:
-                    if (Layout_IsMotionStopAt(&view->layout, 1) == 1)
-                        view->state = 2;
-                    break;
-                case 5:
-                case 6:
-                    if (Layout_IsMotionStopAt(&view->layout, 2) == 1)
-                        view->state = 2;
-                    break;
-                }
-                view->fade += 0.25f;
-                if (!(view->fade < 1.0f))
-                    view->fade = 1.0f;
-            }
+            PlayOpenMotion(view);
             break;
         case 2:
             if (view->mode == 3 || view->mode == 4 || view->mode == 5 || view->mode == 6) {

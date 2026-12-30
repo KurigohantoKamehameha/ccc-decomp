@@ -55,6 +55,8 @@ None of these are distributed here.
 | `rewrite.py DRAFTS` | Replace functions by new versions (`//== FunctionName`, with `<<<a\|\|\|b>>>` variants), only where they still match |
 | `tryfn.py DRAFTS` | Try new versions of single functions and judge each alone (`//== FunctionName`, choices as `{{name:a\|b}}`, `{{name}}` repeats one); `--diff N` shows what differs, `--keep` writes the closest |
 | `join_module.py --again MODULE` | Add functions that have their own file to the file of their module, where they match there; folders and file names are in `symbols/folders.tsv` |
+| `split_long.py --save DIR Function ...` | Move blocks of a long function into inline helpers, wherever it still matches; then fill in the names in DIR/names.txt and run `--apply DIR` |
+| `drop_unused.py FILES` | Remove inline helpers and private types that nothing in their file uses |
 | `insdiff.py NAME FILE C\|CPP` | Like `sdiff.py`, but aligned: shows only the instructions that really differ |
 | `verify_headers.py game/X.h` | Recompile every source that includes a header |
 | `guard.py` | Reject fake matches, long or block comments and "alloc" names |
@@ -122,6 +124,9 @@ It writes one C file per function, using the prototypes of the functions already
 | `adopt_types.py`, `adopt_vectors.py`, `adopt_battle.py`, `adopt_layout.py` | Move private structs onto the shared headers |
 | `adopt_class.py game/X.h TYPE --prefix Module_` | Move a whole module onto one shared struct (members, casts, methods in `...View` structs); `--list FILE [FROM TO]` (addresses in hex; lines `HEADER TYPE PREFIX GLOBAL`) runs many modules at once, leaves the headers alone and prints why a source was refused. Read the result: the prefix does not prove what the object is |
 | `share_types.py` | Replace private copies of small helper types (vectors, `Rng`, `PartId`, method pointers) by the shared ones; `--wide` tries every shared struct and needs a review by hand |
+| `use_headers.py`, `share_records.py` | Replace private prototypes and private structs by the shared ones, keeping each step only where the source still matches |
+| `chains.py`, `free_methods.py` | Move nested private views onto shared structs by offset, and methods of private views into inline functions |
+| `tweak.py`, `cparse.py` | Used by the tools above; nothing to run |
 | `adopt_globals.py game/X.h g_Name=TYPE -- files` | Move sources that declare a shared global with a private struct onto the header |
 | `tidy.py files` | Lay out generated one-line functions and name their parameters from the code around them |
 | `raw_fields.py files` | Turn raw offsets through an untyped first parameter into fields of the module's struct |

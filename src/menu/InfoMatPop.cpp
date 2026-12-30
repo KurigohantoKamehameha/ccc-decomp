@@ -413,6 +413,27 @@ inline int Cap(int n)
     return n;
 }
 
+static inline void StartPopup(InfoMatPop *pop, int &k, int &n)
+{
+    for (int i = 0; i < 4; i++)
+        Init(&pop->icons[i], 14);
+    n = Cap(n);
+    {
+        k = n;
+        for (int i = 0; i < k; i++) {
+            if (n == 4)
+                Surface_SetResource(&pop->icons[i], 0x1340015);
+            else
+                Surface_SetResource(&pop->icons[i], 0x1340014);
+        }
+        pop->iconCount = k;
+    }
+    FileRef_Set((PopupDialog *)&pop->text, (*(int *)&g_InfoMatPopText.data), g_InfoMatPopText.size);
+    GameState_Set(1);
+    On(&g_GameState, 0x20000000);
+    InfoMatPop_SetPhase(&pop->state, 3);
+}
+
 void InfoMatPop_UpdateOpen(InfoMatPop *pop)
 {
     switch (pop->state.phase) {
@@ -463,23 +484,7 @@ void InfoMatPop_UpdateOpen(InfoMatPop *pop)
             Layout_SetPartNamed(&pop->layout, s_mtx_lv_01, 0x1390005);
             break;
         }
-        for (int i = 0; i < 4; i++)
-            Init(&pop->icons[i], 14);
-        n = Cap(n);
-        {
-            k = n;
-            for (int i = 0; i < k; i++) {
-                if (n == 4)
-                    Surface_SetResource(&pop->icons[i], 0x1340015);
-                else
-                    Surface_SetResource(&pop->icons[i], 0x1340014);
-            }
-            pop->iconCount = k;
-        }
-        FileRef_Set((PopupDialog *)&pop->text, (*(int *)&g_InfoMatPopText.data), g_InfoMatPopText.size);
-        GameState_Set(1);
-        On(&g_GameState, 0x20000000);
-        InfoMatPop_SetPhase(&pop->state, 3);
+        StartPopup(pop, k, n);
         break;
     }
     case 3:

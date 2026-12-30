@@ -980,6 +980,35 @@ enum {
     OK
 };
 
+static inline void FillKanjiTable(NameEntry *nameEntry)
+{
+    for (unsigned int i = 0; i < 70; i++) {
+        char *text = (char *)Chunk_Find(&nameEntry->text, g_NameEntryTable[i].id);
+        if (text) {
+            int len = strlen(text);
+            if (len >= 3) {
+                int k;
+                int count = 0, used = 0;
+                const char *p = text;
+                while (len - used != 0) {
+                    k = Length(*p);
+                    used += k;
+                    p += k;
+                    count++;
+                }
+                if (Table_NewRowOrFail((int *)nameEntry->kanjiTable, i, count) == 1) {
+                    char *q = text;
+                    for (int j = 0; j < count; j++) {
+                        int k = Length(*q);
+                        CharTable_Set((int)nameEntry->kanjiTable, &q, i, j);
+                        q += k;
+                    }
+                }
+            }
+        }
+    }
+}
+
 NameEntry *NameEntry_Init(NameEntry *nameEntry)
 {
     Task_Ctor((Task *)nameEntry, 0);
@@ -1035,31 +1064,7 @@ NameEntry *NameEntry_Init(NameEntry *nameEntry)
     nameEntry->strings = (void *)nameEntry->files;
     FileRef_Set((PopupDialog *)&nameEntry->text, (int)nameEntry->kanji.data, nameEntry->kanji.size);
     CharTable_Init((CharTable *)nameEntry->kanjiTable, 70);
-    for (unsigned int i = 0; i < 70; i++) {
-        char *text = (char *)Chunk_Find(&nameEntry->text, g_NameEntryTable[i].id);
-        if (text) {
-            int len = strlen(text);
-            if (len >= 3) {
-                int k;
-                int count = 0, used = 0;
-                const char *p = text;
-                while (len - used != 0) {
-                    k = Length(*p);
-                    used += k;
-                    p += k;
-                    count++;
-                }
-                if (Table_NewRowOrFail((int *)nameEntry->kanjiTable, i, count) == 1) {
-                    char *q = text;
-                    for (int j = 0; j < count; j++) {
-                        int k = Length(*q);
-                        CharTable_Set((int)nameEntry->kanjiTable, &q, i, j);
-                        q += k;
-                    }
-                }
-            }
-        }
-    }
+    FillKanjiTable(nameEntry);
     NameRequest r;
     int i;
     r.index = nameEntry->params.index;
@@ -1620,12 +1625,8 @@ inline void AddP(Pos2W *delta, const Pos2W *source)
     *delta = Add(*delta, *source);
 }
 
-void NameEntry_DrawTable(NameEntry *entry, bool a, void *b)
+static inline void InitTablePositions()
 {
-    LayoutColor c = Layout_GetPartColor(&entry->layout, Layout_FindPart((Layout *)(&entry->layout), s_tab_font00));
-    unsigned char alpha = c.rgba[3];
-    if (!entry->strings)
-        return;
     if (!g_NameEntryTableReady0) {
         g_NameEntryTableReady0 = 1;
         g_NameEntryTablePos0.x = 98.0f;
@@ -1641,6 +1642,15 @@ void NameEntry_DrawTable(NameEntry *entry, bool a, void *b)
         g_NameEntryTablePos2.x = 19.0f;
         g_NameEntryTablePos2.y = 19.0f;
     }
+}
+
+void NameEntry_DrawTable(NameEntry *entry, bool a, void *b)
+{
+    LayoutColor c = Layout_GetPartColor(&entry->layout, Layout_FindPart((Layout *)(&entry->layout), s_tab_font00));
+    unsigned char alpha = c.rgba[3];
+    if (!entry->strings)
+        return;
+    InitTablePositions();
     Pos2W p(0.0f, 0.0f);
     Layout_GetPartPos(&entry->layout, Layout_FindPart((Layout *)(&entry->layout), s_font_00_4), (Vec2 *)&p);
     p.y += g_NameEntryTablePos2.y * 0.5f - 1.0f;

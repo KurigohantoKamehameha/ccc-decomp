@@ -59,6 +59,99 @@ inline Pos2 Size9()
     return r;
 }
 
+static inline void DrawEquippedName(EquipMenu *menu, Pos2 &pos, const LayoutColor &col, const EquipMenuParams &a)
+{
+    if (a.slot == 0) {
+        const char *name = g_EquipSlotEmptyText;
+        EquipEntry *entry = (EquipEntry *)Equip_GetSlot0();
+        unsigned int c = col.word;
+        if (entry) {
+            name = ((char *)&entry->param.name);
+            menu->listIcons[0].Show();
+            if (Equip_IsEquipped(entry))
+                menu->listEquippedMarks[0].Show();
+        }
+        Layout_DrawText(&menu->layout, (const Vec2 *)&pos, (const Vec2 *)&g_LayoutTextScale, name, c, 0, 3);
+    } else if (a.slot == 1) {
+        const char *name = g_EquipSlotEmptyText;
+        EquipEntry *entry = (EquipEntry *)Equip_GetSlot1();
+        unsigned int c = col.word;
+        if (entry) {
+            name = ((char *)&entry->param.name);
+            menu->listIcons[0].Show();
+            if (Equip_IsEquipped(entry))
+                menu->listEquippedMarks[0].Show();
+        }
+        Layout_DrawText(&menu->layout, (const Vec2 *)&pos, (const Vec2 *)&g_LayoutTextScale, name, c, 0, 3);
+    }
+}
+
+static inline void DrawSlotNames(EquipMenu *menu, const EquipMenuParams &d, Pos2 &off)
+{
+    bool on = false;
+    int m = menu->layout.motion;
+    if (m == 5 || m == 6 || m == 7)
+        on = true;
+    EquipEntry *e0 = (EquipEntry *)Equip_GetSlot0();
+    const char *n0 = g_EquipEmptyText;
+    if (e0)
+        n0 = ((char *)&e0->param.name);
+    Layout_DrawTextNamed(&menu->layout, g_EquipMenuFont01Part, (const Vec2 *)&g_LayoutTextScale, n0, (const Vec2 *)&off,
+        0, 3, 0xFF4C4C06, on ? Tab(d, 0) : false);
+    EquipEntry *e1 = (EquipEntry *)Equip_GetSlot1();
+    const char *n1 = g_EquipEmptyText;
+    if (e1)
+        n1 = ((char *)&e1->param.name);
+    Layout_DrawTextNamed(&menu->layout, g_EquipMenuFont02Part, (const Vec2 *)&g_LayoutTextScale, n1, (const Vec2 *)&off,
+        0, 3, 0xFF4C4C06, on ? Tab(d, 1) : false);
+    if (d.slot == 0)
+        EquipMenu_DrawDetail((EquipMenu *)menu, (EquipParam *)e0);
+    else if (d.slot == 1)
+        EquipMenu_DrawDetail((EquipMenu *)menu, (EquipParam *)e1);
+}
+
+static inline void DrawMpPreview(
+    EquipMenu *menu, EquipEntry *cur, const EquipMenuParams &d, const int &hp, Pos2 &q, LayoutColor &c)
+{
+    EquipMenu_DrawNumber(menu, (const Vec2 *)&q, hp, c.word);
+    int v = 0;
+    if (cur) {
+        if (d.slot == 0)
+            v = Equip_GetBoostedMpSlot0(cur);
+        else
+            v = Equip_GetBoostedMpSlot1(cur);
+    }
+    Layout_GetPartPos(&menu->layout, Layout_FindPart(&menu->layout, g_EquipMenuSharNo0601Part), (Vec2 *)&q);
+    q.x -= 12.0f;
+    c = Layout_GetPartColorNamed(&menu->layout, g_EquipMenuSharNo0601Part);
+    if (!Equip_IsEquipped(cur)) {
+        if (v < hp)
+            Rgb(c, g_StatUpColor.word);
+        else if (hp < v)
+            Rgb(c, g_StatDownColor.word);
+    }
+    EquipMenu_DrawNumber(menu, (const Vec2 *)&q, v, c.word);
+}
+
+static inline void DrawIconsAndDialog(EquipMenu *menu)
+{
+    for (int i = 0; i < 5; i++)
+        menu->countMarks[i].Draw();
+    for (int i = 0; i < 2; i++) {
+        menu->slotIcons[i].Draw();
+        menu->slotEquippedMarks[i].Draw();
+    }
+    for (int i = 0; i < 2; i++)
+        menu->effectIcons[i].Draw();
+    for (int i = 0; i < 6; i++) {
+        menu->listIcons[i].Draw();
+        menu->listEquippedMarks[i].Draw();
+    }
+    for (int i = 0; i < 2; i++)
+        menu->skillIcons[i].Draw();
+    PopupDialog_Draw((PopupDialog *)&menu->dialog);
+}
+
 void EquipMenu_Draw(EquipMenu *menu)
 {
     if (EquipMenu_IsState((ScreenState *)&menu->state, EquipMenu_UpdateMain_method)) {
@@ -77,29 +170,7 @@ void EquipMenu_Draw(EquipMenu *menu)
         SetColor(&menu->listIcons[0], ic.word);
         SetColor(&menu->listEquippedMarks[0], ic.word);
         EquipMenuParams a = menu->params;
-        if (a.slot == 0) {
-            const char *name = g_EquipSlotEmptyText;
-            EquipEntry *entry = (EquipEntry *)Equip_GetSlot0();
-            unsigned int c = col.word;
-            if (entry) {
-                name = ((char *)&entry->param.name);
-                menu->listIcons[0].Show();
-                if (Equip_IsEquipped(entry))
-                    menu->listEquippedMarks[0].Show();
-            }
-            Layout_DrawText(&menu->layout, (const Vec2 *)&pos, (const Vec2 *)&g_LayoutTextScale, name, c, 0, 3);
-        } else if (a.slot == 1) {
-            const char *name = g_EquipSlotEmptyText;
-            EquipEntry *entry = (EquipEntry *)Equip_GetSlot1();
-            unsigned int c = col.word;
-            if (entry) {
-                name = ((char *)&entry->param.name);
-                menu->listIcons[0].Show();
-                if (Equip_IsEquipped(entry))
-                    menu->listEquippedMarks[0].Show();
-            }
-            Layout_DrawText(&menu->layout, (const Vec2 *)&pos, (const Vec2 *)&g_LayoutTextScale, name, c, 0, 3);
-        }
+        DrawEquippedName(menu, pos, col, a);
         EquipMenuParams b = menu->params;
         for (int i = 0; i < 5; i++)
             menu->countMarks[i].Hide();
@@ -163,26 +234,7 @@ void EquipMenu_Draw(EquipMenu *menu)
         if (EquipMenu_IsFirstListSelected((EquipMenu *)menu) == 1) {
             EquipMenuParams d = menu->params;
             Pos2 off(-8.0f, 0.0f);
-            bool on = false;
-            int m = menu->layout.motion;
-            if (m == 5 || m == 6 || m == 7)
-                on = true;
-            EquipEntry *e0 = (EquipEntry *)Equip_GetSlot0();
-            const char *n0 = g_EquipEmptyText;
-            if (e0)
-                n0 = ((char *)&e0->param.name);
-            Layout_DrawTextNamed(&menu->layout, g_EquipMenuFont01Part, (const Vec2 *)&g_LayoutTextScale, n0,
-                (const Vec2 *)&off, 0, 3, 0xFF4C4C06, on ? Tab(d, 0) : false);
-            EquipEntry *e1 = (EquipEntry *)Equip_GetSlot1();
-            const char *n1 = g_EquipEmptyText;
-            if (e1)
-                n1 = ((char *)&e1->param.name);
-            Layout_DrawTextNamed(&menu->layout, g_EquipMenuFont02Part, (const Vec2 *)&g_LayoutTextScale, n1,
-                (const Vec2 *)&off, 0, 3, 0xFF4C4C06, on ? Tab(d, 1) : false);
-            if (d.slot == 0)
-                EquipMenu_DrawDetail((EquipMenu *)menu, (EquipParam *)e0);
-            else if (d.slot == 1)
-                EquipMenu_DrawDetail((EquipMenu *)menu, (EquipParam *)e1);
+            DrawSlotNames(menu, d, off);
         }
         if (EquipMenu_IsSecondListSelected((EquipMenu *)menu) == 1) {
             EquipMenuParams d = menu->params;
@@ -194,24 +246,7 @@ void EquipMenu_Draw(EquipMenu *menu)
             Layout_GetPartPos(&menu->layout, Layout_FindPart(&menu->layout, g_EquipMenuSharNo0600Part), (Vec2 *)&q);
             q.x -= 12.0f;
             LayoutColor c = Layout_GetPartColorNamed(&menu->layout, g_EquipMenuSharNo0600Part);
-            EquipMenu_DrawNumber(menu, (const Vec2 *)&q, hp, c.word);
-            int v = 0;
-            if (cur) {
-                if (d.slot == 0)
-                    v = Equip_GetBoostedMpSlot0(cur);
-                else
-                    v = Equip_GetBoostedMpSlot1(cur);
-            }
-            Layout_GetPartPos(&menu->layout, Layout_FindPart(&menu->layout, g_EquipMenuSharNo0601Part), (Vec2 *)&q);
-            q.x -= 12.0f;
-            c = Layout_GetPartColorNamed(&menu->layout, g_EquipMenuSharNo0601Part);
-            if (!Equip_IsEquipped(cur)) {
-                if (v < hp)
-                    Rgb(c, g_StatUpColor.word);
-                else if (hp < v)
-                    Rgb(c, g_StatDownColor.word);
-            }
-            EquipMenu_DrawNumber(menu, (const Vec2 *)&q, v, c.word);
+            DrawMpPreview(menu, cur, d, hp, q, c);
         }
     }
     Layout_Draw(&menu->layout);
@@ -229,19 +264,5 @@ void EquipMenu_Draw(EquipMenu *menu)
         ScrollBar_SetAlphaFromColor((ScrollBar *)&menu->scrollBar, bc.word);
         ScrollBar_Draw((ScrollBar *)&menu->scrollBar);
     }
-    for (int i = 0; i < 5; i++)
-        menu->countMarks[i].Draw();
-    for (int i = 0; i < 2; i++) {
-        menu->slotIcons[i].Draw();
-        menu->slotEquippedMarks[i].Draw();
-    }
-    for (int i = 0; i < 2; i++)
-        menu->effectIcons[i].Draw();
-    for (int i = 0; i < 6; i++) {
-        menu->listIcons[i].Draw();
-        menu->listEquippedMarks[i].Draw();
-    }
-    for (int i = 0; i < 2; i++)
-        menu->skillIcons[i].Draw();
-    PopupDialog_Draw((PopupDialog *)&menu->dialog);
+    DrawIconsAndDialog(menu);
 }

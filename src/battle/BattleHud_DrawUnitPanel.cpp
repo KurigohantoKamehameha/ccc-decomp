@@ -143,6 +143,27 @@ inline void Icon(int side, int a, int tex, int z)
     BattleHud_DrawSprite(px, 2.0f, 1.0f, 1.0f, 0.0f, (a << 24) | 0xFFFFFF, 0, 0, tex, 0, z, 1, 1);
 }
 
+static inline void SetHouguIcons(int side, S *s)
+{
+    if (Battle_CanUnitUseHougu(side)) {
+        if (side == 0) {
+            Layout_SetPartNamed(&s->layout, s_extra_00, 0x1F40023);
+            Layout_SetPartNamed(&s->layout, s_houg_icon_00, 0x1F40033);
+        } else if (side == 1) {
+            Layout_SetPartNamed(&s->layout, s_extra_01, 0x1F40023);
+            Layout_SetPartNamed(&s->layout, s_houg_icon_01, 0x1F40033);
+        }
+    } else {
+        if (side == 0) {
+            Layout_SetPartNamed(&s->layout, s_extra_00, -1);
+            Layout_SetPartNamed(&s->layout, s_houg_icon_00, -1);
+        } else if (side == 1) {
+            Layout_SetPartNamed(&s->layout, s_extra_01, -1);
+            Layout_SetPartNamed(&s->layout, s_houg_icon_01, -1);
+        }
+    }
+}
+
 void BattleHud_DrawUnitPanel(void *sArg, int side)
 {
     S *s = (S *)sArg;
@@ -243,23 +264,7 @@ void BattleHud_DrawUnitPanel(void *sArg, int side)
         else
             BattleHud_DrawPercentBar(x, y, Rgb(alpha, 0xFFFFFF), 0x1F40027, side == 1, side == 1, z, 0, mp, 0.0f);
     }
-    if (Battle_CanUnitUseHougu(side)) {
-        if (side == 0) {
-            Layout_SetPartNamed(&s->layout, s_extra_00, 0x1F40023);
-            Layout_SetPartNamed(&s->layout, s_houg_icon_00, 0x1F40033);
-        } else if (side == 1) {
-            Layout_SetPartNamed(&s->layout, s_extra_01, 0x1F40023);
-            Layout_SetPartNamed(&s->layout, s_houg_icon_01, 0x1F40033);
-        }
-    } else {
-        if (side == 0) {
-            Layout_SetPartNamed(&s->layout, s_extra_00, -1);
-            Layout_SetPartNamed(&s->layout, s_houg_icon_00, -1);
-        } else if (side == 1) {
-            Layout_SetPartNamed(&s->layout, s_extra_01, -1);
-            Layout_SetPartNamed(&s->layout, s_houg_icon_01, -1);
-        }
-    }
+    SetHouguIcons(side, s);
     BattleHud_DrawStatusIcons((BattleHud *)s, side);
     int fade = s->Fade(alpha);
     if (unit && (owner->kind == CHARA_ARCHER || owner->kind == CHARA_ARCHER_3)) {

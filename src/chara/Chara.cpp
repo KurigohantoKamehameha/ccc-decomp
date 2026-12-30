@@ -277,6 +277,46 @@ inline Script *Scripts(int n)
     return script;
 }
 
+static inline void LoadCostumeTextures(int id, Actor *data, Actor *actor)
+{
+    if (actor->settings->flags & ACTOR_SETTING_COSTUME_TEXTURES) {
+        char buf[0x80];
+        memset(buf, 0, 0x80);
+        if (data->scriptSlot >= 0)
+            sprintf(buf, s_chr_s_0010_d_txb, Chara_GetName(id), data->scriptSlot);
+        else
+            sprintf(buf, s_chr_s_0010_txb, Chara_GetName(id));
+        ActorTextures_Load(&actor->costumeTextures, buf);
+        actor->costumeTextures.mode = 0;
+    } else if (actor->settings->flags & ACTOR_SETTING_COSTUME_TEXTURES_ALT) {
+        char buf[0x80];
+        memset(buf, 0, 0x80);
+        if (data->scriptSlot >= 0)
+            sprintf(buf, s_chr_s_0011_d_txb, Chara_GetName(id), data->scriptSlot);
+        else
+            sprintf(buf, s_chr_s_0011_txb, Chara_GetName(id));
+        ActorTextures_Load(&actor->costumeTextures, buf);
+        actor->costumeTextures.mode = (void *)1;
+    }
+}
+
+static inline void SetFloorScripts(Actor *actor)
+{
+    int st = Area_GetFloor(g_GameState.area);
+    {
+        int *h = (int *)actor->script.base;
+        if (!st) {
+            actor->floorScript = (int)h + h[11];
+            h = (int *)actor->script.base;
+        } else {
+            actor->floorScript = (int)h + h[12];
+            h = (int *)actor->script.base;
+        }
+        int p = h[13];
+        actor->aiScript = (int)h + p;
+    }
+}
+
 Actor *Chara_LoadModel(int side, int kind, int id, int slot, int charaId, bool player, int arg6, int arg7, int arg8,
     int num, int variant, bool quiet, bool force, bool alt, bool async)
 {
@@ -341,19 +381,7 @@ Actor *Chara_LoadModel(int side, int kind, int id, int slot, int charaId, bool p
     tab[1] = (Eq *)((int)actor->script.base + ((int *)actor->script.base)[7]);
     tab[2] = (Eq *)((int)actor->script.base + ((int *)actor->script.base)[8]);
     tab[3] = (Eq *)((int)actor->script.base + ((int *)actor->script.base)[9]);
-    int st = Area_GetFloor(g_GameState.area);
-    {
-        int *h = (int *)actor->script.base;
-        if (!st) {
-            actor->floorScript = (int)h + h[11];
-            h = (int *)actor->script.base;
-        } else {
-            actor->floorScript = (int)h + h[12];
-            h = (int *)actor->script.base;
-        }
-        int p = h[13];
-        actor->aiScript = (int)h + p;
-    }
+    SetFloorScripts(actor);
     actor->f1BA4 = (int)actor->script.base + ((int *)actor->script.base)[14];
     if (player) {
         Actor_ResetAiScript(actor, (const int *)actor->floorScript);
@@ -563,25 +591,7 @@ Actor *Chara_LoadModel(int side, int kind, int id, int slot, int charaId, bool p
             sprintf(buf, s_chr_s_0003_txb, Chara_GetName(id));
         ActorTextures_Load(&actor->mouthTextures, buf);
     }
-    if (actor->settings->flags & ACTOR_SETTING_COSTUME_TEXTURES) {
-        char buf[0x80];
-        memset(buf, 0, 0x80);
-        if (data->scriptSlot >= 0)
-            sprintf(buf, s_chr_s_0010_d_txb, Chara_GetName(id), data->scriptSlot);
-        else
-            sprintf(buf, s_chr_s_0010_txb, Chara_GetName(id));
-        ActorTextures_Load(&actor->costumeTextures, buf);
-        actor->costumeTextures.mode = 0;
-    } else if (actor->settings->flags & ACTOR_SETTING_COSTUME_TEXTURES_ALT) {
-        char buf[0x80];
-        memset(buf, 0, 0x80);
-        if (data->scriptSlot >= 0)
-            sprintf(buf, s_chr_s_0011_d_txb, Chara_GetName(id), data->scriptSlot);
-        else
-            sprintf(buf, s_chr_s_0011_txb, Chara_GetName(id));
-        ActorTextures_Load(&actor->costumeTextures, buf);
-        actor->costumeTextures.mode = (void *)1;
-    }
+    LoadCostumeTextures(id, data, actor);
     if (player && (actor->settings->flags & ACTOR_SETTING_DUNGEON_ICON))
         Chara_LoadDungeonIcon(actor->id, actor->variant, (actor->assetFlags & 2) != 0, async);
     Actor_InitCostume(actor, id, g_Save.costumePart0, g_Save.costumePart1, g_Save.costumePart2, g_Save.glassColor,

@@ -1,3 +1,4 @@
+#include "game/force_inline.h"
 #include "game/save_menu.h"
 #include "game/byte_flag.h"
 #include "game/chunk_funcs.h"
@@ -461,6 +462,102 @@ inline int Test(SaveMenu *saveMenu, int m)
     return Layout_IsMotionStopAt(&saveMenu->layout, m);
 }
 
+FORCE_INLINE void HandleSaveMenuInput(SaveMenu *menu)
+{
+    SaveMenuParams r = menu->params;
+    if (MenuInput_IsCirclePressed(-1)) {
+        switch (r.cursor) {
+        case 0:
+            if (SaveMenu_CanSaveHere(menu)) {
+                SaveMenu_SetPhase(&menu->state, 2);
+                int m = 1;
+                if (menu->mode == 2)
+                    m = 0;
+                else if (menu->mode == 3) {
+                    m = 2;
+                    SaveData_SetIsClearData(1);
+                }
+                Layout_PlayMotion(&menu->layout, SaveMenu_GetDecideMotion(menu), 1, 0);
+                Save_SetResumePoint(m, menu->resumeArea, menu->resumeEntry);
+                SaveDialogTask_Request(g_SystemDialog->saveDialog, 0);
+                SaveData_SetIsClearData(0);
+                Se_Play(SE_CONFIRM);
+            } else {
+                Se_Play(SE_REFUSED);
+            }
+            break;
+        case 1:
+            Play(menu, SaveMenu_GetDecideMotion(menu), 0);
+            SaveMenu_SetPhase(&menu->state, 4);
+            SaveDialogTask_Request(g_SystemDialog->saveDialog, 1);
+            Se_Play(SE_CONFIRM);
+            break;
+        case 2:
+            Play(menu, SaveMenu_GetDecideMotion(menu), 0);
+            SaveMenu_SetPhase(&menu->state, 8);
+            SaveDialogTask_Request(g_SystemDialog->saveDialog, 2);
+            Se_Play(SE_CONFIRM);
+            break;
+        case 3:
+            SaveMenu_SetPhase(&menu->state, 14);
+            Se_Play(SE_CONFIRM);
+            break;
+        case 4:
+            SaveMenu_SetPhase(&menu->state, 10);
+            Se_Play(SE_CONFIRM);
+            break;
+        }
+    } else if (MenuInput_IsCrossPressed(0)) {
+        r.initialized = 0;
+        SaveMenu_SetState(&menu->state, SaveMenu_UpdateClose_method, 0);
+        Se_Play(SE_CANCEL);
+    } else {
+        int old = r.cursor;
+        int k = MenuInput_SelectUpDownWrap((Selection *)&r.cursor, menu->entryCount, 0);
+        if (old != r.cursor) {
+            if (k == 1)
+                Layout_PlayMotion(&menu->layout, 2, 1, 0);
+            else if (k == 2)
+                Layout_PlayMotion(&menu->layout, 1, 1, 0);
+        }
+    }
+    SaveMenu_SetParam(&menu->state, &r);
+    SaveMenu_MoveCursorPart(menu);
+}
+
+static inline void ReturnToTitle(SaveMenu *menu)
+{
+    if (ScreenFx_IsFadeDone()) {
+        Sound_StopEffects(g_Sound);
+        MainMenu_ResetAndReleaseEquip();
+        GameFlow_RequestNext((GameFlow *)GameFlow_Get());
+        bool ok = false;
+        if (menu->mode == 4)
+            ok = true;
+        else if (!MainMenu_IsSaveFinished())
+            ok = true;
+        if (ok == true) {
+            menu->finishCallback = GameState_SetTitleFlag;
+            SaveMenu_SetState(&menu->state, SaveMenu_Unload_method, 0);
+        }
+    }
+}
+
+static inline void FinishAfterLoad(SaveMenu *menu)
+{
+    bool ok = false;
+    if (menu->mode == 4) {
+        ok = true;
+        menu->resetsState = 0;
+    } else if (!MainMenu_IsSaveFinished()) {
+        ok = true;
+    }
+    if (ok == true) {
+        menu->finishCallback = GameState_SetLoadFlag;
+        SaveMenu_SetState(&menu->state, SaveMenu_Unload_method, 0);
+    }
+}
+
 void SaveMenu_UpdateMain(SaveMenu *menu)
 {
     switch (menu->state.phase) {
@@ -473,65 +570,7 @@ void SaveMenu_UpdateMain(SaveMenu *menu)
         break;
     }
     case 1: {
-        SaveMenuParams r = menu->params;
-        if (MenuInput_IsCirclePressed(-1)) {
-            switch (r.cursor) {
-            case 0:
-                if (SaveMenu_CanSaveHere(menu)) {
-                    SaveMenu_SetPhase(&menu->state, 2);
-                    int m = 1;
-                    if (menu->mode == 2)
-                        m = 0;
-                    else if (menu->mode == 3) {
-                        m = 2;
-                        SaveData_SetIsClearData(1);
-                    }
-                    Layout_PlayMotion(&menu->layout, SaveMenu_GetDecideMotion(menu), 1, 0);
-                    Save_SetResumePoint(m, menu->resumeArea, menu->resumeEntry);
-                    SaveDialogTask_Request(g_SystemDialog->saveDialog, 0);
-                    SaveData_SetIsClearData(0);
-                    Se_Play(SE_CONFIRM);
-                } else {
-                    Se_Play(SE_REFUSED);
-                }
-                break;
-            case 1:
-                Play(menu, SaveMenu_GetDecideMotion(menu), 0);
-                SaveMenu_SetPhase(&menu->state, 4);
-                SaveDialogTask_Request(g_SystemDialog->saveDialog, 1);
-                Se_Play(SE_CONFIRM);
-                break;
-            case 2:
-                Play(menu, SaveMenu_GetDecideMotion(menu), 0);
-                SaveMenu_SetPhase(&menu->state, 8);
-                SaveDialogTask_Request(g_SystemDialog->saveDialog, 2);
-                Se_Play(SE_CONFIRM);
-                break;
-            case 3:
-                SaveMenu_SetPhase(&menu->state, 14);
-                Se_Play(SE_CONFIRM);
-                break;
-            case 4:
-                SaveMenu_SetPhase(&menu->state, 10);
-                Se_Play(SE_CONFIRM);
-                break;
-            }
-        } else if (MenuInput_IsCrossPressed(0)) {
-            r.initialized = 0;
-            SaveMenu_SetState(&menu->state, SaveMenu_UpdateClose_method, 0);
-            Se_Play(SE_CANCEL);
-        } else {
-            int old = r.cursor;
-            int k = MenuInput_SelectUpDownWrap((Selection *)&r.cursor, menu->entryCount, 0);
-            if (old != r.cursor) {
-                if (k == 1)
-                    Layout_PlayMotion(&menu->layout, 2, 1, 0);
-                else if (k == 2)
-                    Layout_PlayMotion(&menu->layout, 1, 1, 0);
-            }
-        }
-        SaveMenu_SetParam(&menu->state, &r);
-        SaveMenu_MoveCursorPart(menu);
+        HandleSaveMenuInput(menu);
         break;
     }
     case 2:
@@ -570,17 +609,7 @@ void SaveMenu_UpdateMain(SaveMenu *menu)
         }
         break;
     case 7: {
-        bool ok = false;
-        if (menu->mode == 4) {
-            ok = true;
-            menu->resetsState = 0;
-        } else if (!MainMenu_IsSaveFinished()) {
-            ok = true;
-        }
-        if (ok == true) {
-            menu->finishCallback = GameState_SetLoadFlag;
-            SaveMenu_SetState(&menu->state, SaveMenu_Unload_method, 0);
-        }
+        FinishAfterLoad(menu);
         break;
     }
     case 8:
@@ -612,20 +641,7 @@ void SaveMenu_UpdateMain(SaveMenu *menu)
         SaveMenu_SetPhase(&menu->state, 13);
         break;
     case 13:
-        if (ScreenFx_IsFadeDone()) {
-            Sound_StopEffects(g_Sound);
-            MainMenu_ResetAndReleaseEquip();
-            GameFlow_RequestNext((GameFlow *)GameFlow_Get());
-            bool ok = false;
-            if (menu->mode == 4)
-                ok = true;
-            else if (!MainMenu_IsSaveFinished())
-                ok = true;
-            if (ok == true) {
-                menu->finishCallback = GameState_SetTitleFlag;
-                SaveMenu_SetState(&menu->state, SaveMenu_Unload_method, 0);
-            }
-        }
+        ReturnToTitle(menu);
         break;
     case 14:
         if (OptionMenu_Open(Layout_GetLayer(&menu->layout)) == 1) {

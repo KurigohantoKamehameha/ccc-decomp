@@ -1817,6 +1817,39 @@ inline void Distance(Vec3WA &out, const Vec3WA &a, const Vec3WA &b)
     out = t;
 }
 
+static inline void RunEnterScript(Script *script, TriggerZone *best)
+{
+    if (best) {
+        short id = best->Id();
+        if (FieldTrigger_GetLastId() != id) {
+            ClearPadToggle();
+            FieldTrigger_SetCurrent((int)best, id);
+            Script_PrepareSubAt(script, 1, *((int *)script->base + id + 2));
+            Script_UpdateSub(script, 1);
+            if (Event_IsActive()) {
+                FieldTrigger_SetLastId(-1);
+                FieldTrigger_SetScriptValue(0);
+            }
+        }
+    }
+}
+
+static inline void LeaveCurrentZone(Actor *actor, int force, Script *script, Vec3WA &unused, Vec3WA &position)
+{
+    if (actor->kind == ACTOR_KIND_PLAYER && !force) {
+        TriggerZone *current = (TriggerZone *)FieldTrigger_GetCurrentAndScript(&unused);
+        if (current) {
+            AreaShape *area = AreaShape_FindByShape(current);
+            if (!area || !IsInside(area, current, &position)) {
+                int leaveScript = FieldTrigger_GetLeaveScript();
+                if (leaveScript)
+                    Script_RunAt(script, (int *)leaveScript);
+                FieldTrigger_ClearCurrent();
+            }
+        }
+    }
+}
+
 void Actor_UpdateTriggerZone(Actor *actor, int force)
 {
     using namespace vec_ops;
@@ -1855,18 +1888,7 @@ void Actor_UpdateTriggerZone(Actor *actor, int force)
             return;
         }
     }
-    if (actor->kind == ACTOR_KIND_PLAYER && !force) {
-        TriggerZone *current = (TriggerZone *)FieldTrigger_GetCurrentAndScript(&unused);
-        if (current) {
-            AreaShape *area = AreaShape_FindByShape(current);
-            if (!area || !IsInside(area, current, &position)) {
-                int leaveScript = FieldTrigger_GetLeaveScript();
-                if (leaveScript)
-                    Script_RunAt(script, (int *)leaveScript);
-                FieldTrigger_ClearCurrent();
-            }
-        }
-    }
+    LeaveCurrentZone(actor, force, script, unused, position);
     for (AreaShapeNode *node = (*(AreaShapeNode *)&g_AreaShapeList).next; node != ((AreaShapeNode *)&g_AreaShapeList);
         node = node->next) {
         AreaShape *area = node->shape;
@@ -1941,19 +1963,7 @@ void Actor_UpdateTriggerZone(Actor *actor, int force)
         best = zone;
     next:
     }
-    if (best) {
-        short id = best->Id();
-        if (FieldTrigger_GetLastId() != id) {
-            ClearPadToggle();
-            FieldTrigger_SetCurrent((int)best, id);
-            Script_PrepareSubAt(script, 1, *((int *)script->base + id + 2));
-            Script_UpdateSub(script, 1);
-            if (Event_IsActive()) {
-                FieldTrigger_SetLastId(-1);
-                FieldTrigger_SetScriptValue(0);
-            }
-        }
-    }
+    RunEnterScript(script, best);
     if (actor->kind)
         return;
     TriggerZone *current = (TriggerZone *)FieldTrigger_GetZone();

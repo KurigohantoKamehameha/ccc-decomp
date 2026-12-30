@@ -78,21 +78,31 @@ inline void Help(SgParams &q, signed char n)
     q.textPage = n;
 }
 
-void Sg_UpdateProfile(Sg *sg, int arg1)
+static inline void CloseProfileWhenStopped(Sg *sg)
 {
-    SgParams q = sg->params;
-    AssetSelection g = SgEntry_Get(Sg_GetSelectedEntry(sg));
-    if (Flag_Get(FLAG_GAME_CLEARED) && SgEntry_IsUnlockedByFlag71(Current(sg))) {
-        g.unlocked = 1;
-        g.level = 3;
-        g.cleared = 1;
+    if (Layout_IsMotionStop(&sg->profileLayout)) {
+        if (sg->openMode == 1) {
+            Sg_SetState((ScreenState *)&sg->state, Sg_UpdateClose_method, 0);
+        } else {
+            Layout_PlayMotion(&sg->layout, 0, 1, 0);
+            Sg_SetPhase((ScreenState *)&sg->state, 2);
+        }
+        Layout_Release(&sg->profileBarLayout);
+        Layout_Release(&sg->profileLayout);
+        FreePool(&g_SgFiles);
+        TexBank_Free(0x265);
+        ResTable_Remove(0x42C);
+        LayoutRes_Unload(0x42C);
+        const char *name = Sg_GetCharaPakName(sg, Sg_GetSelectedUnlockedIndex(sg));
+        char buf[0x80];
+        memset(buf, 0, 0x80);
+        sprintf(buf, s_fmt_s_s_3, name, s_pak_2);
+        Pak_Release((int)buf);
     }
-    Layout_ShowPartNamed(&sg->profileLayout, s_sg01_b, 1);
-    Layout_ShowPartNamed(&sg->profileLayout, s_sg02_b, 1);
-    Layout_ShowPartNamed(&sg->profileLayout, s_sg03_b, 1);
-    Layout_ShowPartNamed(&sg->profileLayout, s_sg04_a, 0);
-    Layout_ShowPartNamed(&sg->profileLayout, s_sg04_b, 0);
-    Layout_ShowPartNamed(&sg->profileLayout, s_point4, 0);
+}
+
+static inline void ShowUnlockedPages(Sg *sg, const AssetSelection &g)
+{
     if (g.unlocked) {
         int lv = g.level;
         if (lv >= 3) {
@@ -108,7 +118,80 @@ void Sg_UpdateProfile(Sg *sg, int arg1)
         if (lv > 0)
             Layout_ShowPartNamed(&sg->profileLayout, s_sg01_b, 0);
     }
+}
+
+static inline void OpenVoiceList(Sg *sg, SgParams &q)
+{
+    q.menuRow = 0;
+    q.voiceRow = 0;
+    q.scroll = 0;
+    q.textPage = -1;
+    Layout_PlayMotion(&sg->layoutB0, 0, 1, 0);
+    Layout_ClearFlags(&sg->layoutB0, g_LayoutHidden);
+    FadeRect_FadeIn((FadeRect *)&sg->fade);
+    Sg_SetPhase((ScreenState *)&sg->state, 4);
+    {
+        Atrac *atrac = &(*(Atrac *)&g_Sound->channels);
+        sg->savedVoice = atrac->voiceId;
+    }
+    Sound_StopVoice(g_Sound, 0, 0x1E);
+}
+
+static inline void HandleVoiceListInput(Sg *sg, SgParams &q)
+{
+    if (MenuInput_IsCrossPressed(1)) {
+        Sg_SetPhase((ScreenState *)&sg->state, 6);
+    } else if (MenuInput_IsCirclePressed(-1)) {
+        int n = q.voiceRow;
+        if (Sg_GetEntryText((int)sg, n, 0))
+            Sg_PlayVoice(sg, n);
+        else
+            Se_Play(SE_REFUSED);
+    } else {
+        MenuInput_SelectUpDownWrap((Selection *)&q.voiceRow, 10, 0);
+    }
+}
+
+static inline void SetupTextScrollBar(Sg *sg)
+{
+    if (!g_SgPage4TextSizeReady) {
+        float w = g_DefaultTextSize;
+        float h = w + 12.0f;
+        g_SgPage4TextSizeReady = 1;
+        g_SgPage4TextSize.x = w;
+        g_SgPage4TextSize.y = h;
+    }
+    int n = TextField_CalcHeight((int)sg->texts[3].body, 0x1C);
+    ScrollBar_SetupEx(
+        (ScrollBar *)&sg->scrollBar, 177.0f, n * g_SgPage4TextSize.y, 0xFFBEB450, n - 7, 0xFF323232, 1, 8);
+    Pos2W o;
+    o.x = 452.0f;
+    o.y = 58.0f;
+    ScrollBar_SetPos((ScrollBar *)&sg->scrollBar, &o);
+}
+
+static inline void SetupProfileParts(Sg *sg, AssetSelection &g)
+{
+    if (Flag_Get(FLAG_GAME_CLEARED) && SgEntry_IsUnlockedByFlag71(Current(sg))) {
+        g.unlocked = 1;
+        g.level = 3;
+        g.cleared = 1;
+    }
+    Layout_ShowPartNamed(&sg->profileLayout, s_sg01_b, 1);
+    Layout_ShowPartNamed(&sg->profileLayout, s_sg02_b, 1);
+    Layout_ShowPartNamed(&sg->profileLayout, s_sg03_b, 1);
+    Layout_ShowPartNamed(&sg->profileLayout, s_sg04_a, 0);
+    Layout_ShowPartNamed(&sg->profileLayout, s_sg04_b, 0);
+    Layout_ShowPartNamed(&sg->profileLayout, s_point4, 0);
+    ShowUnlockedPages(sg, g);
     Layout *layout;
+}
+
+void Sg_UpdateProfile(Sg *sg, int arg1)
+{
+    SgParams q = sg->params;
+    AssetSelection g = SgEntry_Get(Sg_GetSelectedEntry(sg));
+    SetupProfileParts(sg, g);
     switch (sg->state.phase) {
     case 0:
         int playSe = 1;
@@ -182,20 +265,7 @@ void Sg_UpdateProfile(Sg *sg, int arg1)
                 break;
             }
             case 4: {
-                if (!g_SgPage4TextSizeReady) {
-                    float w = g_DefaultTextSize;
-                    float h = w + 12.0f;
-                    g_SgPage4TextSizeReady = 1;
-                    g_SgPage4TextSize.x = w;
-                    g_SgPage4TextSize.y = h;
-                }
-                int n = TextField_CalcHeight((int)sg->texts[3].body, 0x1C);
-                ScrollBar_SetupEx(
-                    (ScrollBar *)&sg->scrollBar, 177.0f, n * g_SgPage4TextSize.y, 0xFFBEB450, n - 7, 0xFF323232, 1, 8);
-                Pos2W o;
-                o.x = 452.0f;
-                o.y = 58.0f;
-                ScrollBar_SetPos((ScrollBar *)&sg->scrollBar, &o);
+                SetupTextScrollBar(sg);
                 ScrollBar_SetAdditive((ScrollBar *)&sg->scrollBar);
                 Sg_SetPhase((ScreenState *)&sg->state, 23);
                 q.scroll = 0;
@@ -213,25 +283,7 @@ void Sg_UpdateProfile(Sg *sg, int arg1)
         }
         break;
     case 1:
-        if (Layout_IsMotionStop(&sg->profileLayout)) {
-            if (sg->openMode == 1) {
-                Sg_SetState((ScreenState *)&sg->state, Sg_UpdateClose_method, 0);
-            } else {
-                Layout_PlayMotion(&sg->layout, 0, 1, 0);
-                Sg_SetPhase((ScreenState *)&sg->state, 2);
-            }
-            Layout_Release(&sg->profileBarLayout);
-            Layout_Release(&sg->profileLayout);
-            FreePool(&g_SgFiles);
-            TexBank_Free(0x265);
-            ResTable_Remove(0x42C);
-            LayoutRes_Unload(0x42C);
-            const char *name = Sg_GetCharaPakName(sg, Sg_GetSelectedUnlockedIndex(sg));
-            char buf[0x80];
-            memset(buf, 0, 0x80);
-            sprintf(buf, s_fmt_s_s_3, name, s_pak_2);
-            Pak_Release((int)buf);
-        }
+        CloseProfileWhenStopped(sg);
         break;
     case 2:
         if (Layout_IsMotionStop(&sg->layout)) {
@@ -241,36 +293,14 @@ void Sg_UpdateProfile(Sg *sg, int arg1)
         }
         break;
     case 3:
-        q.menuRow = 0;
-        q.voiceRow = 0;
-        q.scroll = 0;
-        q.textPage = -1;
-        Layout_PlayMotion(&sg->layoutB0, 0, 1, 0);
-        Layout_ClearFlags(&sg->layoutB0, g_LayoutHidden);
-        FadeRect_FadeIn((FadeRect *)&sg->fade);
-        Sg_SetPhase((ScreenState *)&sg->state, 4);
-        {
-            Atrac *atrac = &(*(Atrac *)&g_Sound->channels);
-            sg->savedVoice = atrac->voiceId;
-        }
-        Sound_StopVoice(g_Sound, 0, 0x1E);
+        OpenVoiceList(sg, q);
         break;
     case 4:
         if (Layout_IsMotionStop(&sg->layoutB0))
             Sg_SetPhase((ScreenState *)&sg->state, 5);
         break;
     case 5:
-        if (MenuInput_IsCrossPressed(1)) {
-            Sg_SetPhase((ScreenState *)&sg->state, 6);
-        } else if (MenuInput_IsCirclePressed(-1)) {
-            int n = q.voiceRow;
-            if (Sg_GetEntryText((int)sg, n, 0))
-                Sg_PlayVoice(sg, n);
-            else
-                Se_Play(SE_REFUSED);
-        } else {
-            MenuInput_SelectUpDownWrap((Selection *)&q.voiceRow, 10, 0);
-        }
+        HandleVoiceListInput(sg, q);
         break;
     case 6:
         Layout_PlayMotion(&sg->layoutB0, 1, 1, 0);

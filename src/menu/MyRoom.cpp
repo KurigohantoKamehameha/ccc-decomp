@@ -1088,6 +1088,22 @@ static inline void SetPos(Layout *layout, const Pos2W &pos)
         }                                                                                                              \
     }
 
+static inline void PlacePopupAtCursor(MyRoom *o, const MyRoomParam &off, Pos2W &pos)
+{
+    if (o->glassPickerActive == 1) {
+        pos.x += off.glassColumn * 145.0f;
+        pos.y += off.glassRow * 21.0f;
+        SetPos(&o->popup, pos);
+    } else if (o->legPickerActive == 1) {
+        pos.x += off.legColumn * 145.0f;
+        pos.y += off.legRow * 21.0f;
+        SetPos(&o->popup, pos);
+    } else {
+        pos.y += off.cursor * 21.0f;
+        SetPos(&o->popup, pos);
+    }
+}
+
 void MyRoom_Draw(MyRoom *o)
 {
     MyRoomParam off = o->param;
@@ -1144,18 +1160,7 @@ void MyRoom_Draw(MyRoom *o)
         Layout_ShowPartNamed((Layout *)&o->background, g_MyRoomCharaPart, 0);
     Pos2W pos(0.0f, 0.0f);
     Layout_GetPartPos((Layout *)&o->background, Layout_FindPart((Layout *)&o->background, "cursor"), (Vec2 *)&pos);
-    if (o->glassPickerActive == 1) {
-        pos.x += off.glassColumn * 145.0f;
-        pos.y += off.glassRow * 21.0f;
-        SetPos(&o->popup, pos);
-    } else if (o->legPickerActive == 1) {
-        pos.x += off.legColumn * 145.0f;
-        pos.y += off.legRow * 21.0f;
-        SetPos(&o->popup, pos);
-    } else {
-        pos.y += off.cursor * 21.0f;
-        SetPos(&o->popup, pos);
-    }
+    PlacePopupAtCursor(o, off, pos);
     LayoutColor color = Layout_GetPartColorNamed((Layout *)&o->background, "cursor");
     SetAllPartColor(&o->popup, color);
     switch (o->mode) {
@@ -1396,6 +1401,111 @@ void MyRoom_UpdateOpen(MyRoom *c)
     } else {                                                                                                           \
         Se_Play(SE_REFUSED);                                                                                           \
     }
+
+static inline void LoadChosenOutfit(MyRoom *c)
+{
+    if (Pak_IsIdle()) {
+        const MyRoomParam &t = c->param;
+        switch (c->playerCostumes[t.cursor].costumeId) {
+        case 8:
+            Player_LoadModel(0);
+            break;
+        case 9:
+            Player_LoadModel(1);
+            break;
+        case 10:
+            Player_LoadModel(2);
+            break;
+        case 11:
+            Player_LoadModel(3);
+            break;
+        }
+        int id = g_Save.playerId;
+        if (id != -1) {
+            Actor *act = Actor_FindById(id);
+            if (act) {
+                Actor_SetShapeEnabled(act, 0);
+                DRESS();
+            }
+        }
+        STATE(0);
+    }
+}
+
+static inline void SelectTopItem(MyRoom *c, MyRoomParam &t)
+{
+    int cmd = c->topItems[t.cursor].costumeId;
+    if (cmd == 0) {
+        PLAY(5, 0);
+        STATE(3);
+    } else if (cmd == 1) {
+        c->params[0] = t.cursor;
+        c->page = 1;
+        PLAY(1, 0);
+        STATE(1);
+        t.nextCursor = c->params[1];
+        MyRoom_SetParam(&c->state, (const MyRoomParam *)&t);
+    } else if (cmd == 2) {
+        PLAY(5, 0);
+        STATE(3);
+    } else if (cmd == 4) {
+        MyRoom_StartClose((int)c);
+    } else if (cmd == 3) {
+        PLAY(5, 0);
+        STATE(5);
+    }
+    c->pendingResult = cmd;
+    Se_Play(SE_CONFIRM);
+}
+
+static inline void SelectCostumeGroup(MyRoom *c, MyRoomParam &t)
+{
+    if (t.cursor == 0) {
+        c->params[1] = t.cursor;
+        c->page = 2;
+        c->pendingResult = 5;
+        PLAY(2, 0);
+        STATE(1);
+        t.nextCursor = c->params[2];
+        MyRoom_SetParam(&c->state, (const MyRoomParam *)&t);
+    } else if (t.cursor == 1) {
+        c->params[1] = t.cursor;
+        c->page = 3;
+        c->pendingResult = 6;
+        PLAY(2, 0);
+        Layout_SetPartSlotNamed(&c->background, "list_nm04", 0x2990000, 2);
+        STATE(1);
+        t.nextCursor = c->params[3];
+        MyRoom_SetParam(&c->state, (const MyRoomParam *)&t);
+    } else if (t.cursor == 2) {
+        MyRoom_BackToTop((MyRoom *)c);
+    }
+    Se_Play(SE_CONFIRM);
+}
+
+static inline void SelectAccessoryGroup(MyRoom *c, MyRoomParam &t, int cmd)
+{
+    if (cmd == 0x14) {
+        c->page = 5;
+        PLAY(0xC, 0);
+        STATE(0xF);
+        c->params[4] = t.cursor;
+        t.nextCursor = c->params[5];
+    } else if (cmd == 0x15) {
+        c->page = 7;
+        PLAY(0x10, 0);
+        STATE(0x15);
+        c->params[4] = t.cursor;
+        t.nextCursor = c->params[7];
+    } else if (cmd == 0x16) {
+        c->page = 9;
+        PLAY(0x10, 0);
+        STATE(0x15);
+        c->params[4] = t.cursor;
+        t.nextCursor = c->params[9];
+    }
+}
+
 extern "C" {
 void MyRoom_UpdateSelect(MyRoom *c)
 {
@@ -1422,52 +1532,11 @@ void MyRoom_UpdateSelect(MyRoom *c)
             MyRoomParam t = c->param;
             switch (c->mode) {
             case 0: {
-                int cmd = c->topItems[t.cursor].costumeId;
-                if (cmd == 0) {
-                    PLAY(5, 0);
-                    STATE(3);
-                } else if (cmd == 1) {
-                    c->params[0] = t.cursor;
-                    c->page = 1;
-                    PLAY(1, 0);
-                    STATE(1);
-                    t.nextCursor = c->params[1];
-                    MyRoom_SetParam(&c->state, (const MyRoomParam *)&t);
-                } else if (cmd == 2) {
-                    PLAY(5, 0);
-                    STATE(3);
-                } else if (cmd == 4) {
-                    MyRoom_StartClose((int)c);
-                } else if (cmd == 3) {
-                    PLAY(5, 0);
-                    STATE(5);
-                }
-                c->pendingResult = cmd;
-                Se_Play(SE_CONFIRM);
+                SelectTopItem(c, t);
                 break;
             }
             case 1:
-                if (t.cursor == 0) {
-                    c->params[1] = t.cursor;
-                    c->page = 2;
-                    c->pendingResult = 5;
-                    PLAY(2, 0);
-                    STATE(1);
-                    t.nextCursor = c->params[2];
-                    MyRoom_SetParam(&c->state, (const MyRoomParam *)&t);
-                } else if (t.cursor == 1) {
-                    c->params[1] = t.cursor;
-                    c->page = 3;
-                    c->pendingResult = 6;
-                    PLAY(2, 0);
-                    Layout_SetPartSlotNamed(&c->background, "list_nm04", 0x2990000, 2);
-                    STATE(1);
-                    t.nextCursor = c->params[3];
-                    MyRoom_SetParam(&c->state, (const MyRoomParam *)&t);
-                } else if (t.cursor == 2) {
-                    MyRoom_BackToTop((MyRoom *)c);
-                }
-                Se_Play(SE_CONFIRM);
+                SelectCostumeGroup(c, t);
                 break;
             case 2: {
                 int cmd = c->playerCostumes[t.cursor].costumeId;
@@ -1602,32 +1671,7 @@ void MyRoom_UpdateSelect(MyRoom *c)
         break;
     }
     case 11:
-        if (Pak_IsIdle()) {
-            const MyRoomParam &t = c->param;
-            switch (c->playerCostumes[t.cursor].costumeId) {
-            case 8:
-                Player_LoadModel(0);
-                break;
-            case 9:
-                Player_LoadModel(1);
-                break;
-            case 10:
-                Player_LoadModel(2);
-                break;
-            case 11:
-                Player_LoadModel(3);
-                break;
-            }
-            int id = g_Save.playerId;
-            if (id != -1) {
-                Actor *act = Actor_FindById(id);
-                if (act) {
-                    Actor_SetShapeEnabled(act, 0);
-                    DRESS();
-                }
-            }
-            STATE(0);
-        }
+        LoadChosenOutfit(c);
         break;
     case 12:
         if (Layout_GetFrame(&c->background) == 5) {
@@ -1646,25 +1690,7 @@ void MyRoom_UpdateSelect(MyRoom *c)
             MyRoom_GetItemCount((MyRoom *)c);
             MyRoomParam t = c->param;
             int cmd = c->items3[t.cursor].costumeId;
-            if (cmd == 0x14) {
-                c->page = 5;
-                PLAY(0xC, 0);
-                STATE(0xF);
-                c->params[4] = t.cursor;
-                t.nextCursor = c->params[5];
-            } else if (cmd == 0x15) {
-                c->page = 7;
-                PLAY(0x10, 0);
-                STATE(0x15);
-                c->params[4] = t.cursor;
-                t.nextCursor = c->params[7];
-            } else if (cmd == 0x16) {
-                c->page = 9;
-                PLAY(0x10, 0);
-                STATE(0x15);
-                c->params[4] = t.cursor;
-                t.nextCursor = c->params[9];
-            }
+            SelectAccessoryGroup(c, t, cmd);
             MyRoom_SetParam(&c->state, (const MyRoomParam *)&t);
             c->pendingResult = cmd;
             Se_Play(SE_CONFIRM);
@@ -2106,6 +2132,43 @@ void MyRoom_BuildTopItems(MyRoom *myRoom)
     myRoom->topCount = n;
 }
 
+static inline void AddOutfitEntry(MyRoom *myRoom, int &id1, int &id2, float &y, int &n)
+{
+    if (MyRoom_CountOwnedCostumes(g_Save.playerId) > 0) {
+        myRoom->playerCostumes[n].textId = id1;
+        myRoom->playerCostumes[n].helpTextId = id2;
+        myRoom->playerCostumes[n].name = g_MyRoomFontParts[4];
+        myRoom->playerCostumes[n].part = g_MyRoomRows[4].part;
+        myRoom->playerCostumes[n].part2 = g_MyRoomRows[4].part2;
+        myRoom->playerCostumes[n].part3 = g_MyRoomRows[4].part3;
+        myRoom->playerCostumes[n].offsetY = y;
+        myRoom->playerCostumes[n].costumeId = 0xC;
+        n++;
+    } else {
+        y -= 21.0f;
+    }
+    id1++;
+    id2++;
+}
+
+static inline void AddFirstPlayerCostume(
+    MyRoom *myRoom, const int &kind, const int &id1, const int &id2, float &y, int &n)
+{
+    if (Item_IsOwned(kind, 0)) {
+        myRoom->playerCostumes[n].textId = id1;
+        myRoom->playerCostumes[n].helpTextId = id2;
+        myRoom->playerCostumes[n].name = g_MyRoomFontParts[0];
+        myRoom->playerCostumes[n].part = g_MyRoomRows[0].part;
+        myRoom->playerCostumes[n].part2 = g_MyRoomRows[0].part2;
+        myRoom->playerCostumes[n].part3 = g_MyRoomRows[0].part3;
+        myRoom->playerCostumes[n].offsetY = y;
+        myRoom->playerCostumes[n].costumeId = 8;
+        n++;
+    } else {
+        y -= 21.0f;
+    }
+}
+
 void MyRoom_BuildPlayerCostumes(MyRoom *myRoom)
 {
     int kind, id1, id2;
@@ -2130,19 +2193,7 @@ void MyRoom_BuildPlayerCostumes(MyRoom *myRoom)
     }
     y = 0.0f;
     n = 0;
-    if (Item_IsOwned(kind, 0)) {
-        myRoom->playerCostumes[n].textId = id1;
-        myRoom->playerCostumes[n].helpTextId = id2;
-        myRoom->playerCostumes[n].name = g_MyRoomFontParts[0];
-        myRoom->playerCostumes[n].part = g_MyRoomRows[0].part;
-        myRoom->playerCostumes[n].part2 = g_MyRoomRows[0].part2;
-        myRoom->playerCostumes[n].part3 = g_MyRoomRows[0].part3;
-        myRoom->playerCostumes[n].offsetY = y;
-        myRoom->playerCostumes[n].costumeId = 8;
-        n++;
-    } else {
-        y -= 21.0f;
-    }
+    AddFirstPlayerCostume(myRoom, kind, id1, id2, y, n);
     id1++;
     id2++;
     if (Item_IsOwned(kind, 1)) {
@@ -2192,38 +2243,10 @@ void MyRoom_BuildPlayerCostumes(MyRoom *myRoom)
     id2++;
     switch (g_Save.playerId) {
     case 0:
-        if (MyRoom_CountOwnedCostumes(g_Save.playerId) > 0) {
-            myRoom->playerCostumes[n].textId = id1;
-            myRoom->playerCostumes[n].helpTextId = id2;
-            myRoom->playerCostumes[n].name = g_MyRoomFontParts[4];
-            myRoom->playerCostumes[n].part = g_MyRoomRows[4].part;
-            myRoom->playerCostumes[n].part2 = g_MyRoomRows[4].part2;
-            myRoom->playerCostumes[n].part3 = g_MyRoomRows[4].part3;
-            myRoom->playerCostumes[n].offsetY = y;
-            myRoom->playerCostumes[n].costumeId = 0xC;
-            n++;
-        } else {
-            y -= 21.0f;
-        }
-        id1++;
-        id2++;
+        AddOutfitEntry(myRoom, id1, id2, y, n);
         break;
     case 1:
-        if (MyRoom_CountOwnedCostumes(g_Save.playerId) > 0) {
-            myRoom->playerCostumes[n].textId = id1;
-            myRoom->playerCostumes[n].helpTextId = id2;
-            myRoom->playerCostumes[n].name = g_MyRoomFontParts[4];
-            myRoom->playerCostumes[n].part = g_MyRoomRows[4].part;
-            myRoom->playerCostumes[n].part2 = g_MyRoomRows[4].part2;
-            myRoom->playerCostumes[n].part3 = g_MyRoomRows[4].part3;
-            myRoom->playerCostumes[n].offsetY = y;
-            myRoom->playerCostumes[n].costumeId = 0xC;
-            n++;
-        } else {
-            y -= 21.0f;
-        }
-        id1++;
-        id2++;
+        AddOutfitEntry(myRoom, id1, id2, y, n);
         break;
     }
     myRoom->playerCostumes[n].textId = id1;
@@ -2236,6 +2259,40 @@ void MyRoom_BuildPlayerCostumes(MyRoom *myRoom)
     myRoom->playerCostumes[n].costumeId = 0xD;
     n++;
     myRoom->playerCostumeCount = n;
+}
+
+static inline void AddFirstServantCostume(MyRoom *myRoom, int kind, int id1, int id2, float &y, int &n)
+{
+    if (Item_IsOwned(kind, 0)) {
+        myRoom->servantCostumes[n].textId = id1;
+        myRoom->servantCostumes[n].helpTextId = id2;
+        myRoom->servantCostumes[n].name = g_MyRoomFontParts[0];
+        myRoom->servantCostumes[n].part = g_MyRoomRows[0].part;
+        myRoom->servantCostumes[n].part2 = g_MyRoomRows[0].part2;
+        myRoom->servantCostumes[n].part3 = g_MyRoomRows[0].part3;
+        myRoom->servantCostumes[n].offsetY = y;
+        myRoom->servantCostumes[n].costumeId = 0xE;
+        n++;
+    } else {
+        y -= 21.0f;
+    }
+}
+
+static inline void AddSecondServantCostume(MyRoom *myRoom, int kind, int id1, int id2, float &y, int &n)
+{
+    if (Item_IsOwned(kind, 1) && g_Save.servantId != CHARA_GILGAMESH) {
+        myRoom->servantCostumes[n].textId = id1;
+        myRoom->servantCostumes[n].helpTextId = id2;
+        myRoom->servantCostumes[n].name = g_MyRoomFontParts[1];
+        myRoom->servantCostumes[n].part = g_MyRoomRows[1].part;
+        myRoom->servantCostumes[n].part2 = g_MyRoomRows[1].part2;
+        myRoom->servantCostumes[n].part3 = g_MyRoomRows[1].part3;
+        myRoom->servantCostumes[n].offsetY = y;
+        myRoom->servantCostumes[n].costumeId = 0xF;
+        n++;
+    } else {
+        y -= 21.0f;
+    }
 }
 
 void MyRoom_BuildServantCostumes(MyRoom *myRoom)
@@ -2272,34 +2329,10 @@ void MyRoom_BuildServantCostumes(MyRoom *myRoom)
     }
     y = 0.0f;
     n = 0;
-    if (Item_IsOwned(kind, 0)) {
-        myRoom->servantCostumes[n].textId = id1;
-        myRoom->servantCostumes[n].helpTextId = id2;
-        myRoom->servantCostumes[n].name = g_MyRoomFontParts[0];
-        myRoom->servantCostumes[n].part = g_MyRoomRows[0].part;
-        myRoom->servantCostumes[n].part2 = g_MyRoomRows[0].part2;
-        myRoom->servantCostumes[n].part3 = g_MyRoomRows[0].part3;
-        myRoom->servantCostumes[n].offsetY = y;
-        myRoom->servantCostumes[n].costumeId = 0xE;
-        n++;
-    } else {
-        y -= 21.0f;
-    }
+    AddFirstServantCostume(myRoom, kind, id1, id2, y, n);
     id1++;
     id2++;
-    if (Item_IsOwned(kind, 1) && g_Save.servantId != CHARA_GILGAMESH) {
-        myRoom->servantCostumes[n].textId = id1;
-        myRoom->servantCostumes[n].helpTextId = id2;
-        myRoom->servantCostumes[n].name = g_MyRoomFontParts[1];
-        myRoom->servantCostumes[n].part = g_MyRoomRows[1].part;
-        myRoom->servantCostumes[n].part2 = g_MyRoomRows[1].part2;
-        myRoom->servantCostumes[n].part3 = g_MyRoomRows[1].part3;
-        myRoom->servantCostumes[n].offsetY = y;
-        myRoom->servantCostumes[n].costumeId = 0xF;
-        n++;
-    } else {
-        y -= 21.0f;
-    }
+    AddSecondServantCostume(myRoom, kind, id1, id2, y, n);
     id1++;
     id2++;
     if (Item_IsOwned(kind, 2)) {

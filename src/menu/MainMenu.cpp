@@ -1,3 +1,4 @@
+#include "game/force_inline.h"
 #include "game/main_menu.h"
 #include "game/array_funcs.h"
 #include "game/asset_selection.h"
@@ -973,6 +974,95 @@ struct Pair {
     float b;
 };
 
+FORCE_INLINE void StartMainPage(void *menu, int one, Pair &t)
+{
+    if (t.a == -1) {
+        MainMenu_ResetSelection(((char *)&((MainMenu *)menu)->mainLayout));
+        Layout_ResetParts((Layout *)(((char *)&((MainMenu *)menu)->mainLayout)));
+        Layout_PlayMotion((Layout *)(((char *)&((MainMenu *)menu)->mainLayout)), 0, 1, 0);
+        for (unsigned int i = 0; i < 4; i++)
+            Layout_ShowPartNamed(
+                (Layout *)(((char *)&((MainMenu *)menu)->textLayout)), g_MainMenuTriggerParts[i], true);
+        Layout_PlayMotion((Layout *)(((char *)&((MainMenu *)menu)->textLayout)), 0, 1, 0);
+        Layout_ClearFade((Layout *)(((char *)&((MainMenu *)menu)->textLayout)));
+        switch (MainMenu_CountRoundTriggers((MainMenu *)menu)) {
+        case 0:
+            Layout_ShowPartNamed(
+                (Layout *)(((char *)&((MainMenu *)menu)->textLayout)), g_MainMenuTriggerParts[1], true);
+            Layout_ShowPartNamed(
+                (Layout *)(((char *)&((MainMenu *)menu)->textLayout)), g_MainMenuTriggerParts[3], true);
+            Layout_ShowPartNamed(
+                (Layout *)(((char *)&((MainMenu *)menu)->textLayout)), g_MainMenuTriggerParts[0], false);
+            Layout_ShowPartNamed(
+                (Layout *)(((char *)&((MainMenu *)menu)->textLayout)), g_MainMenuTriggerParts[2], false);
+            break;
+        case 1:
+            Layout_ShowPartNamed(
+                (Layout *)(((char *)&((MainMenu *)menu)->textLayout)), g_MainMenuTriggerParts[0], true);
+            Layout_ShowPartNamed(
+                (Layout *)(((char *)&((MainMenu *)menu)->textLayout)), g_MainMenuTriggerParts[3], true);
+            Layout_ShowPartNamed(
+                (Layout *)(((char *)&((MainMenu *)menu)->textLayout)), g_MainMenuTriggerParts[1], false);
+            Layout_ShowPartNamed(
+                (Layout *)(((char *)&((MainMenu *)menu)->textLayout)), g_MainMenuTriggerParts[2], false);
+            break;
+        case 2:
+            Layout_ShowPartNamed(
+                (Layout *)(((char *)&((MainMenu *)menu)->textLayout)), g_MainMenuTriggerParts[0], true);
+            Layout_ShowPartNamed(
+                (Layout *)(((char *)&((MainMenu *)menu)->textLayout)), g_MainMenuTriggerParts[2], true);
+            Layout_ShowPartNamed(
+                (Layout *)(((char *)&((MainMenu *)menu)->textLayout)), g_MainMenuTriggerParts[1], false);
+            Layout_ShowPartNamed(
+                (Layout *)(((char *)&((MainMenu *)menu)->textLayout)), g_MainMenuTriggerParts[3], false);
+            break;
+        }
+        t.a = 0;
+        MainMenu_SetParam(&(*(ScreenState *)&((MainMenu *)menu)->state), (const MainMenuParams *)&t);
+        MainMenu_SetPhase((ScreenState *)(&(*(ScreenState *)&((MainMenu *)menu)->state)), 1);
+        Se_Play(0);
+    } else if (((MainMenu *)menu)->saveFinished == one)
+        MainMenu_ResetAndReleaseEquip();
+    else {
+        t.a = 0;
+        MainMenu_SetParam(&(*(ScreenState *)&((MainMenu *)menu)->state), (const MainMenuParams *)&t);
+        MainMenu_SetPhase((ScreenState *)(&(*(ScreenState *)&((MainMenu *)menu)->state)), 3);
+    }
+}
+
+static inline void PlaySelectionMotion(void *menu, int sel, int r)
+{
+    if (sel != ((MainMenu *)menu)->selection) {
+        unsigned int limit = 1;
+        int dir = -1, m = -1;
+        if (r == limit)
+            dir = 0;
+        else if (r == 2)
+            dir = 1;
+        int now = sel;
+        switch (now) {
+        case 0:
+            m = 2;
+            break;
+        case 1:
+            m = 3;
+            break;
+        case 2:
+            m = 4;
+            break;
+        case 3:
+            m = 5;
+            break;
+        case 4:
+            m = 6;
+            break;
+        }
+        ((MainMenu *)menu)->selection = now;
+        Layout_PlayMotion((Layout *)(((char *)&((MainMenu *)menu)->mainLayout)), m, 1, 0);
+        ((MainMenu *)menu)->moveDir = dir;
+    }
+}
+
 void MainMenu_UpdateMain(void *menu)
 {
     switch (((MainMenu *)menu)->state.phase) {
@@ -981,58 +1071,7 @@ void MainMenu_UpdateMain(void *menu)
         if (((MainMenu *)menu)->equipRequested == one) {
             MainMenu_DisableFieldUi();
             Pair t = (*(Pair *)&((MainMenu *)menu)->params);
-            if (t.a == -1) {
-                MainMenu_ResetSelection(((char *)&((MainMenu *)menu)->mainLayout));
-                Layout_ResetParts((Layout *)(((char *)&((MainMenu *)menu)->mainLayout)));
-                Layout_PlayMotion((Layout *)(((char *)&((MainMenu *)menu)->mainLayout)), 0, 1, 0);
-                for (unsigned int i = 0; i < 4; i++)
-                    Layout_ShowPartNamed(
-                        (Layout *)(((char *)&((MainMenu *)menu)->textLayout)), g_MainMenuTriggerParts[i], true);
-                Layout_PlayMotion((Layout *)(((char *)&((MainMenu *)menu)->textLayout)), 0, 1, 0);
-                Layout_ClearFade((Layout *)(((char *)&((MainMenu *)menu)->textLayout)));
-                switch (MainMenu_CountRoundTriggers((MainMenu *)menu)) {
-                case 0:
-                    Layout_ShowPartNamed(
-                        (Layout *)(((char *)&((MainMenu *)menu)->textLayout)), g_MainMenuTriggerParts[1], true);
-                    Layout_ShowPartNamed(
-                        (Layout *)(((char *)&((MainMenu *)menu)->textLayout)), g_MainMenuTriggerParts[3], true);
-                    Layout_ShowPartNamed(
-                        (Layout *)(((char *)&((MainMenu *)menu)->textLayout)), g_MainMenuTriggerParts[0], false);
-                    Layout_ShowPartNamed(
-                        (Layout *)(((char *)&((MainMenu *)menu)->textLayout)), g_MainMenuTriggerParts[2], false);
-                    break;
-                case 1:
-                    Layout_ShowPartNamed(
-                        (Layout *)(((char *)&((MainMenu *)menu)->textLayout)), g_MainMenuTriggerParts[0], true);
-                    Layout_ShowPartNamed(
-                        (Layout *)(((char *)&((MainMenu *)menu)->textLayout)), g_MainMenuTriggerParts[3], true);
-                    Layout_ShowPartNamed(
-                        (Layout *)(((char *)&((MainMenu *)menu)->textLayout)), g_MainMenuTriggerParts[1], false);
-                    Layout_ShowPartNamed(
-                        (Layout *)(((char *)&((MainMenu *)menu)->textLayout)), g_MainMenuTriggerParts[2], false);
-                    break;
-                case 2:
-                    Layout_ShowPartNamed(
-                        (Layout *)(((char *)&((MainMenu *)menu)->textLayout)), g_MainMenuTriggerParts[0], true);
-                    Layout_ShowPartNamed(
-                        (Layout *)(((char *)&((MainMenu *)menu)->textLayout)), g_MainMenuTriggerParts[2], true);
-                    Layout_ShowPartNamed(
-                        (Layout *)(((char *)&((MainMenu *)menu)->textLayout)), g_MainMenuTriggerParts[1], false);
-                    Layout_ShowPartNamed(
-                        (Layout *)(((char *)&((MainMenu *)menu)->textLayout)), g_MainMenuTriggerParts[3], false);
-                    break;
-                }
-                t.a = 0;
-                MainMenu_SetParam(&(*(ScreenState *)&((MainMenu *)menu)->state), (const MainMenuParams *)&t);
-                MainMenu_SetPhase((ScreenState *)(&(*(ScreenState *)&((MainMenu *)menu)->state)), 1);
-                Se_Play(0);
-            } else if (((MainMenu *)menu)->saveFinished == one)
-                MainMenu_ResetAndReleaseEquip();
-            else {
-                t.a = 0;
-                MainMenu_SetParam(&(*(ScreenState *)&((MainMenu *)menu)->state), (const MainMenuParams *)&t);
-                MainMenu_SetPhase((ScreenState *)(&(*(ScreenState *)&((MainMenu *)menu)->state)), 3);
-            }
+            StartMainPage(menu, one, t);
         }
         break;
     case 1:
@@ -1089,35 +1128,7 @@ void MainMenu_UpdateMain(void *menu)
         } else {
             int sel = ((MainMenu *)menu)->selection;
             int r = MenuInput_SelectUpDownWrap((Selection *)&sel, 4, 0);
-            if (sel != ((MainMenu *)menu)->selection) {
-                unsigned int limit = 1;
-                int dir = -1, m = -1;
-                if (r == limit)
-                    dir = 0;
-                else if (r == 2)
-                    dir = 1;
-                int now = sel;
-                switch (now) {
-                case 0:
-                    m = 2;
-                    break;
-                case 1:
-                    m = 3;
-                    break;
-                case 2:
-                    m = 4;
-                    break;
-                case 3:
-                    m = 5;
-                    break;
-                case 4:
-                    m = 6;
-                    break;
-                }
-                ((MainMenu *)menu)->selection = now;
-                Layout_PlayMotion((Layout *)(((char *)&((MainMenu *)menu)->mainLayout)), m, 1, 0);
-                ((MainMenu *)menu)->moveDir = dir;
-            }
+            PlaySelectionMotion(menu, sel, r);
         }
         break;
     case 4:

@@ -1,3 +1,4 @@
+#include "game/force_inline.h"
 #include "game/battle_param.h"
 #include "game/battle_unit.h"
 #include "game/action_funcs.h"
@@ -1410,17 +1411,64 @@ inline void Vis(Actor *actor, unsigned char v)
     actor->model.motionPaused = v;
 }
 
-void BattleUnit_SetState(BattleUnit *unit, int st, int arg)
+FORCE_INLINE void StartStepMove(BattleUnit *unit)
 {
-    if (st < 0 || st >= 0x29)
-        return;
-    if ((st == 1 || st == 2) && (unit->kind == CHARA_KIARA || unit->kind == CHARA_BB))
-        return;
+    unit->moveTime = 0;
+    unit->moveLength = unit->frames;
+    (*(Pos3W *)&unit->moveStart) = (*(Pos3W *)&unit->position);
+    if (unit->state == 1) {
+        if (!CharaId_HasAdvanceCam(unit->kind)) {
+            Pos3W p, h, n, d;
+            Pos3W *work = &d, *pp = &p;
+            BattleUnit_GetForward(unit, (Vec3 *)work);
+            Normalize(n, d);
+            Mul(h, n, unit->speed);
+            Add(p, (*(Pos3W *)&unit->position), h);
+            (*(Pos3W *)&unit->moveTarget) = p;
+        } else
+            BattleUnit_StartMotionCamera(unit, 0x3EB);
+    } else if (!CharaId_HasReturnCam(unit->kind)) {
+        Pos3W p, h, m, n, d;
+        Pos3W *work = &d, *pp = &p;
+        BattleUnit_GetForward(unit, (Vec3 *)work);
+        Normalize(n, d);
+        m.x = -n.x;
+        m.y = -n.y;
+        m.z = -n.z;
+        Mul(h, m, unit->speed);
+        Add(p, (*(Pos3W *)&unit->position), h);
+        (*(Pos3W *)&unit->moveTarget) = p;
+    }
+}
 
-    if (unit->kind == 0x19 && unit->master && unit->master->kind == 6 && unit->state == 0x1F)
-        BattleUnit_Show(unit->master, 0, 0, 0);
-    if (unit->kind == CHARA_CU_CHULAINN && unit->state == 0x1F && unit->foe)
-        BattleUnit_ClearEvents(unit->foe, 0);
+static inline void PlayStateMotionAndVoice(BattleUnit *unit, int arg)
+{
+    int ac = arg;
+    if (ac == 0)
+        ac = BattleUnit_PlayStateMotion(unit, unit->state);
+    if (ac != 0x3E8)
+        BattleUnit_PlayMotion(unit, ac, 0);
+    Vis(unit->actor, 0);
+    if (unit->state >= 0x24 && unit->state < 0x29)
+        BattleUnit_Update(unit);
+    if (unit->state == 4 && BattleUnit_IsServant(unit) && !Any(unit))
+        BattleUnit_PlayActionVoice(unit, 7);
+    else if (unit->state == 7 && BattleUnit_IsServant(unit))
+        BattleUnit_PlayVoice(unit, 0x15, 0);
+    else if (unit->state == 6)
+        BattleUnit_PlayVoice(unit, 9, 0);
+    if (unit->state == 4 || unit->state == 5)
+        Actor_SetBlinkMode(unit->actor, 1);
+    else if (unit->lastState == 4 || unit->state == 5) {
+        if (Battle_Get())
+            Actor_SetBlinkMode(unit->actor, 2);
+        else
+            Actor_SetBlinkMode(unit->actor, 0);
+    }
+}
+
+FORCE_INLINE void PrepareStateChange(BattleUnit *unit, int st)
+{
     if (unit->positionSaved && unit->state != st && Battle_Get()) {
         (*(Pos3W *)&unit->position) = (*(Pos3W *)&unit->savedPosition);
         BattleUnit_SetTurnTarget(unit, 1, 1);
@@ -1487,6 +1535,20 @@ void BattleUnit_SetState(BattleUnit *unit, int st, int arg)
         BattleUnit_SetTurnTarget(unit, 0, 0);
         BattleUnit_Update(unit);
     }
+}
+
+void BattleUnit_SetState(BattleUnit *unit, int st, int arg)
+{
+    if (st < 0 || st >= 0x29)
+        return;
+    if ((st == 1 || st == 2) && (unit->kind == CHARA_KIARA || unit->kind == CHARA_BB))
+        return;
+
+    if (unit->kind == 0x19 && unit->master && unit->master->kind == 6 && unit->state == 0x1F)
+        BattleUnit_Show(unit->master, 0, 0, 0);
+    if (unit->kind == CHARA_CU_CHULAINN && unit->state == 0x1F && unit->foe)
+        BattleUnit_ClearEvents(unit->foe, 0);
+    PrepareStateChange(unit, st);
     if (unit->kind == CHARA_ARCHER && st == 0x1C) {
         Battle *battle = Battle_Get();
         if (battle) {
@@ -1533,32 +1595,7 @@ void BattleUnit_SetState(BattleUnit *unit, int st, int arg)
     switch (st) {
     case 1:
     case 2:
-        unit->moveTime = 0;
-        unit->moveLength = unit->frames;
-        (*(Pos3W *)&unit->moveStart) = (*(Pos3W *)&unit->position);
-        if (unit->state == 1) {
-            if (!CharaId_HasAdvanceCam(unit->kind)) {
-                Pos3W p, h, n, d;
-                Pos3W *work = &d, *pp = &p;
-                BattleUnit_GetForward(unit, (Vec3 *)work);
-                Normalize(n, d);
-                Mul(h, n, unit->speed);
-                Add(p, (*(Pos3W *)&unit->position), h);
-                (*(Pos3W *)&unit->moveTarget) = p;
-            } else
-                BattleUnit_StartMotionCamera(unit, 0x3EB);
-        } else if (!CharaId_HasReturnCam(unit->kind)) {
-            Pos3W p, h, m, n, d;
-            Pos3W *work = &d, *pp = &p;
-            BattleUnit_GetForward(unit, (Vec3 *)work);
-            Normalize(n, d);
-            m.x = -n.x;
-            m.y = -n.y;
-            m.z = -n.z;
-            Mul(h, m, unit->speed);
-            Add(p, (*(Pos3W *)&unit->position), h);
-            (*(Pos3W *)&unit->moveTarget) = p;
-        }
+        StartStepMove(unit);
     case 3:
         break;
     case 6:
@@ -1569,28 +1606,7 @@ void BattleUnit_SetState(BattleUnit *unit, int st, int arg)
             BattleUnit_CreateEffect(unit, 0x336601E, 0, -1, 1, 4);
         break;
     }
-    int ac = arg;
-    if (ac == 0)
-        ac = BattleUnit_PlayStateMotion(unit, unit->state);
-    if (ac != 0x3E8)
-        BattleUnit_PlayMotion(unit, ac, 0);
-    Vis(unit->actor, 0);
-    if (unit->state >= 0x24 && unit->state < 0x29)
-        BattleUnit_Update(unit);
-    if (unit->state == 4 && BattleUnit_IsServant(unit) && !Any(unit))
-        BattleUnit_PlayActionVoice(unit, 7);
-    else if (unit->state == 7 && BattleUnit_IsServant(unit))
-        BattleUnit_PlayVoice(unit, 0x15, 0);
-    else if (unit->state == 6)
-        BattleUnit_PlayVoice(unit, 9, 0);
-    if (unit->state == 4 || unit->state == 5)
-        Actor_SetBlinkMode(unit->actor, 1);
-    else if (unit->lastState == 4 || unit->state == 5) {
-        if (Battle_Get())
-            Actor_SetBlinkMode(unit->actor, 2);
-        else
-            Actor_SetBlinkMode(unit->actor, 0);
-    }
+    PlayStateMotionAndVoice(unit, arg);
 }
 
 inline BattleSide *Sd(Battle *battle, int i)
@@ -2778,6 +2794,75 @@ inline const int &Rf(const int &x)
     return x;
 }
 
+static inline void AddTrapAilment(BattleUnit *unit, Battle *bt)
+{
+    if (bt) {
+        float *pos = 0;
+        Bg *field = (Bg *)BgField_Get();
+        if (field)
+            pos = field->f104;
+        if (pos) {
+            int x = (int)pos[0], y = (int)pos[1], z = (int)pos[2];
+            if (bt->flags & BATTLE_POISON_TRAP_ON) {
+                if (unit->side == 0)
+                    Mv(unit, AILMENT_POISON, x);
+            } else if (bt->flags & BATTLE_STUN_TRAP_ON) {
+                if (unit->side == 0)
+                    Mv(unit, AILMENT_PARALYSIS, y);
+            } else if (bt->flags & BATTLE_ZONE_TRAP_ON) {
+                if (unit->side == 0 || unit->side == 1)
+                    Mv(unit, AILMENT_WEAKENS_ATTACK, z);
+            }
+        }
+    }
+}
+
+static inline void LoadCamerasAndLowerFloaters(BattleUnit *unit)
+{
+    Chara_LoadCamBank(unit);
+    {
+        int n = unit->kind;
+        if (n == 0x39 || n == 0x3A || n == 0x3B || n == 0x3C || n == 0x3D) {
+            Actor_SetPos(unit->actor, 0.0f, -0.3f, 0.0f);
+        } else if (n == 0x43 || n == 0x44 || n == 0x45 || n == 0x46 || n == 0x47) {
+            Actor_SetPos(unit->actor, 0.0f, -0.3f, 0.0f);
+        } else if (n == 0x4D || n == 0x4E || n == 0x4F || n == 0x50 || n == 0x51) {
+            Actor_SetPos(unit->actor, 0.0f, -0.3f, 0.0f);
+        } else if (n == 0x35) {
+            Actor_SetPos(unit->actor, 0.0f, -0.3f, 0.0f);
+        }
+    }
+}
+
+static inline void ReadUnitPattern(int *q, UnitPattern &e)
+{
+    e.f0 = q[0];
+    e.f4 = q[1];
+    e.f8 = q[2];
+    e.commands[0] = q[3];
+    e.rates[0] = q[4];
+    e.commands[1] = q[5];
+    e.rates[1] = q[6];
+    e.commands[2] = q[7];
+    e.rates[2] = q[8];
+    e.commands[3] = q[9];
+    e.rates[3] = q[10];
+    e.commands[4] = q[11];
+    e.rates[4] = q[12];
+    e.commands[5] = q[13];
+    e.rates[5] = q[14];
+    e.cond.a = q[15];
+    e.cond.b = q[16];
+    e.cond.c = q[17];
+    e.cond.d = q[18];
+    e.cond.e = q[19];
+    e.cond.f = q[20];
+    e.cond.g = q[21];
+    e.cond.h = q[22];
+    e.weight = q[23];
+    e.priority = q[24];
+}
+
 void BattleUnit_Load(BattleUnit *unit, int id, int a2, int a3, int a4, int a5, int a6)
 {
     unit->kind = id;
@@ -2834,31 +2919,7 @@ void BattleUnit_Load(BattleUnit *unit, int id, int a2, int a3, int a4, int a5, i
                 SetHd(unit, (Hd *)p);
                 while (*q != -1) {
                     UnitPattern e;
-                    e.f0 = q[0];
-                    e.f4 = q[1];
-                    e.f8 = q[2];
-                    e.commands[0] = q[3];
-                    e.rates[0] = q[4];
-                    e.commands[1] = q[5];
-                    e.rates[1] = q[6];
-                    e.commands[2] = q[7];
-                    e.rates[2] = q[8];
-                    e.commands[3] = q[9];
-                    e.rates[3] = q[10];
-                    e.commands[4] = q[11];
-                    e.rates[4] = q[12];
-                    e.commands[5] = q[13];
-                    e.rates[5] = q[14];
-                    e.cond.a = q[15];
-                    e.cond.b = q[16];
-                    e.cond.c = q[17];
-                    e.cond.d = q[18];
-                    e.cond.e = q[19];
-                    e.cond.f = q[20];
-                    e.cond.g = q[21];
-                    e.cond.h = q[22];
-                    e.weight = q[23];
-                    e.priority = q[24];
+                    ReadUnitPattern(q, e);
                     unit->patterns.push_back(e);
                     q += 25;
                 }
@@ -2877,39 +2938,9 @@ void BattleUnit_Load(BattleUnit *unit, int id, int a2, int a3, int a4, int a5, i
             unit->files.push_back(h);
             EffectSystem_AddPack((int)h, 0, 0);
         }
-        Chara_LoadCamBank(unit);
-        {
-            int n = unit->kind;
-            if (n == 0x39 || n == 0x3A || n == 0x3B || n == 0x3C || n == 0x3D) {
-                Actor_SetPos(unit->actor, 0.0f, -0.3f, 0.0f);
-            } else if (n == 0x43 || n == 0x44 || n == 0x45 || n == 0x46 || n == 0x47) {
-                Actor_SetPos(unit->actor, 0.0f, -0.3f, 0.0f);
-            } else if (n == 0x4D || n == 0x4E || n == 0x4F || n == 0x50 || n == 0x51) {
-                Actor_SetPos(unit->actor, 0.0f, -0.3f, 0.0f);
-            } else if (n == 0x35) {
-                Actor_SetPos(unit->actor, 0.0f, -0.3f, 0.0f);
-            }
-        }
+        LoadCamerasAndLowerFloaters(unit);
         Battle *bt = Battle_Get();
-        if (bt) {
-            float *pos = 0;
-            Bg *field = (Bg *)BgField_Get();
-            if (field)
-                pos = field->f104;
-            if (pos) {
-                int x = (int)pos[0], y = (int)pos[1], z = (int)pos[2];
-                if (bt->flags & BATTLE_POISON_TRAP_ON) {
-                    if (unit->side == 0)
-                        Mv(unit, 4, x);
-                } else if (bt->flags & BATTLE_STUN_TRAP_ON) {
-                    if (unit->side == 0)
-                        Mv(unit, 8, y);
-                } else if (bt->flags & BATTLE_ZONE_TRAP_ON) {
-                    if (unit->side == 0 || unit->side == 1)
-                        Mv(unit, 0x10, z);
-                }
-            }
-        }
+        AddTrapAilment(unit, bt);
         if (unit->kind == CHARA_KIARA) {
             unit->propVisible = 1;
             BattleUnit_LoadProp(unit, (int)s_chr_kia_kia_skull_psp_Im, (int)s_chr_kia_kia_skull_mob, 0.1f);

@@ -1,3 +1,4 @@
+#include "game/force_inline.h"
 #include "game/item_menu.h"
 #include "game/array_funcs.h"
 #include "game/command_funcs.h"
@@ -757,6 +758,53 @@ inline int Res(int m)
     return r;
 }
 
+FORCE_INLINE void DrawDetailMpCost(ItemMenu *itemMenu, ItemMenuParams *data, int mp)
+{
+    if (mp < 0) {
+        Layout_ShowPart((Layout *)&itemMenu->layout, 0x1B, false);
+        for (int i = 0; i < 2; i++)
+            DrawDetailHide(&itemMenu->icons[i].surface0);
+        if (itemMenu->tab == 0 && ItemMenu_CountItems(itemMenu) > 0) {
+            DrawDetailSetRes(&itemMenu->icons[0].surface0, Res(itemMenu->helpTab));
+            itemMenu->icons[0].surface0.flags &= ~g_SurfaceHidden;
+        }
+    } else {
+        for (int i = 0; i < 2; i++) {
+            DrawDetailShow(&itemMenu->icons[i].surface0);
+            if (itemMenu->tab == 0)
+                DrawDetailSetRes(&itemMenu->icons[i].surface0, Res(itemMenu->helpTab));
+        }
+        if (itemMenu->tab == 1) {
+            int j = data->equipScroll + data->equipRow;
+            int e = 0;
+            char *h = (char *)ItemMenu_GetEquipAt((int)itemMenu, j, (int)&e);
+            int a = -1, b = -1;
+            Equip_GetEffectIcons((EquipParam *)h, itemMenu->helpTab, &a, &b);
+            if (itemMenu->helpTab == 1) {
+                Surface_SetResource(&itemMenu->icons[0].surface0, a);
+                Surface_SetResource(&itemMenu->icons[1].surface0, b);
+            } else {
+                Surface_SetResource(&itemMenu->icons[0].surface0, b);
+                Surface_SetResource(&itemMenu->icons[1].surface0, a);
+            }
+        }
+        if (itemMenu->helpTab == 0 && itemMenu->icons[1].surface50.image >= 0) {
+            Layout_ShowPart((Layout *)&itemMenu->layout, 0x1B, true);
+            Pos2 p(0.0f, 0.0f);
+            Layout_GetPartPos((Layout *)&itemMenu->layout,
+                Layout_FindPart((Layout *)&itemMenu->layout, g_ItemMenuMpNoPart), (Vec2 *)&p);
+            p.x -= g_LayoutTextScale.x * 0.5f;
+            p.y += g_LayoutTextScale.y * 0.75f;
+            LayoutColor c = Layout_GetPartColorNamed((Layout *)&itemMenu->layout, g_ItemMenuMpNoPart);
+            memset(g_ItemDetailMpText, 0, 0x40);
+            sprintf(g_ItemDetailMpText, s_fmt_02d_2, mp);
+            Layout_DrawText(
+                (Layout *)&itemMenu->layout, (const Vec2 *)&p, &g_LayoutTextScale, g_ItemDetailMpText, c.word, 16, 3);
+        } else
+            Layout_ShowPart((Layout *)&itemMenu->layout, 0x1B, false);
+    }
+}
+
 void ItemMenu_DrawDetail(ItemMenu *itemMenu)
 {
     ItemMenuParams *data = (ItemMenuParams *)&itemMenu->params;
@@ -832,49 +880,7 @@ void ItemMenu_DrawDetail(ItemMenu *itemMenu)
         if (ItemMenu_CountEquips(itemMenu) <= 0)
             mp = -1;
     }
-    if (mp < 0) {
-        Layout_ShowPart((Layout *)&itemMenu->layout, 0x1B, false);
-        for (int i = 0; i < 2; i++)
-            DrawDetailHide(&itemMenu->icons[i].surface0);
-        if (itemMenu->tab == 0 && ItemMenu_CountItems(itemMenu) > 0) {
-            DrawDetailSetRes(&itemMenu->icons[0].surface0, Res(itemMenu->helpTab));
-            itemMenu->icons[0].surface0.flags &= ~g_SurfaceHidden;
-        }
-    } else {
-        for (int i = 0; i < 2; i++) {
-            DrawDetailShow(&itemMenu->icons[i].surface0);
-            if (itemMenu->tab == 0)
-                DrawDetailSetRes(&itemMenu->icons[i].surface0, Res(itemMenu->helpTab));
-        }
-        if (itemMenu->tab == 1) {
-            int j = data->equipScroll + data->equipRow;
-            int e = 0;
-            char *h = (char *)ItemMenu_GetEquipAt((int)itemMenu, j, (int)&e);
-            int a = -1, b = -1;
-            Equip_GetEffectIcons((EquipParam *)h, itemMenu->helpTab, &a, &b);
-            if (itemMenu->helpTab == 1) {
-                Surface_SetResource(&itemMenu->icons[0].surface0, a);
-                Surface_SetResource(&itemMenu->icons[1].surface0, b);
-            } else {
-                Surface_SetResource(&itemMenu->icons[0].surface0, b);
-                Surface_SetResource(&itemMenu->icons[1].surface0, a);
-            }
-        }
-        if (itemMenu->helpTab == 0 && itemMenu->icons[1].surface50.image >= 0) {
-            Layout_ShowPart((Layout *)&itemMenu->layout, 0x1B, true);
-            Pos2 p(0.0f, 0.0f);
-            Layout_GetPartPos((Layout *)&itemMenu->layout,
-                Layout_FindPart((Layout *)&itemMenu->layout, g_ItemMenuMpNoPart), (Vec2 *)&p);
-            p.x -= g_LayoutTextScale.x * 0.5f;
-            p.y += g_LayoutTextScale.y * 0.75f;
-            LayoutColor c = Layout_GetPartColorNamed((Layout *)&itemMenu->layout, g_ItemMenuMpNoPart);
-            memset(g_ItemDetailMpText, 0, 0x40);
-            sprintf(g_ItemDetailMpText, s_fmt_02d_2, mp);
-            Layout_DrawText(
-                (Layout *)&itemMenu->layout, (const Vec2 *)&p, &g_LayoutTextScale, g_ItemDetailMpText, c.word, 16, 3);
-        } else
-            Layout_ShowPart((Layout *)&itemMenu->layout, 0x1B, false);
-    }
+    DrawDetailMpCost(itemMenu, data, mp);
     if (itemMenu->helpTab == 0)
         Layout_SetPartNamed((Layout *)&itemMenu->layout, g_ItemMenuItemHelp00Part, 0x1350005);
     else if (itemMenu->helpTab == 1)
