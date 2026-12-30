@@ -1506,6 +1506,85 @@ static inline void SelectAccessoryGroup(MyRoom *c, MyRoomParam &t, int cmd)
     }
 }
 
+static inline void OpenAccessoryPage(MyRoom *c, const MyRoomParam &t)
+{
+    if (MyRoom_HasAccessory((MyRoom *)c)) {
+        c->page = 6;
+        PLAY(0xE, 0);
+        STATE(0x12);
+        c->pendingResult = 0x19;
+        c->params[5] = t.cursor;
+        Se_Play(SE_CONFIRM);
+    } else {
+        Se_Play(SE_REFUSED);
+    }
+}
+
+static inline void ChooseGlassColor(MyRoom *c)
+{
+    const MyRoomParam &t = c->param;
+    int no = t.glassColumn * 6 + t.glassRow + 1;
+    int ok = 0;
+    Actor *act = Actor_FindById(g_Save.playerId);
+    if (act && no != Actor_GetGlassColorId(act) && Actor_ApplyGlassColor(no, act)) {
+        g_Save.glassColor = no;
+        ok = 1;
+    }
+    if (ok)
+        Se_Play(SE_CONFIRM);
+}
+
+static inline void ChooseLegColor(MyRoom *c)
+{
+    const MyRoomParam &t = c->param;
+    int no = t.legColumn * 6 + t.legRow + 1;
+    int ok = 0;
+    Actor *act = Actor_FindById(g_Save.playerId);
+    if (act && no != Actor_GetLegColorId(act) && Actor_ApplyLegColor(no, act)) {
+        g_Save.legColor = no;
+        ok = 1;
+    }
+    if (ok)
+        Se_Play(SE_CONFIRM);
+}
+
+static inline void PutOnAccessory(MyRoom *c, const MyRoomParam &t)
+{
+    c->page = 5;
+    g_Save.accessoryFlags |= 1;
+    Actor *act = Actor_FindById(g_Save.playerId);
+    if (act)
+        Actor_SetAccessoryFlags(act, g_Save.accessoryFlags, g_Save.accessoryFlags2);
+    c->pendingResult = 0x17;
+    c->params[5] = t.cursor;
+    Se_Play(0x18);
+}
+
+static inline void TakeOffAccessory(MyRoom *c, const MyRoomParam &t)
+{
+    c->page = 5;
+    g_Save.accessoryFlags &= ~1;
+    Actor *act = Actor_FindById(g_Save.playerId);
+    if (act)
+        Actor_SetAccessoryFlags(act, g_Save.accessoryFlags, g_Save.accessoryFlags2);
+    c->pendingResult = 0x18;
+    c->params[5] = t.cursor;
+    Se_Play(0x18);
+}
+
+static inline void LeaveMyRoom(MyRoom *c, int cmd)
+{
+    if (cmd == 0x13) {
+        MyRoom_OpenPage1Alt((MyRoom *)c);
+    } else {
+        c->changed = 1;
+        PLAY(6, 0);
+        STATE(7);
+    }
+    c->pendingResult = cmd;
+    Se_Play(SE_CONFIRM);
+}
+
 extern "C" {
 void MyRoom_UpdateSelect(MyRoom *c)
 {
@@ -1572,15 +1651,7 @@ void MyRoom_UpdateSelect(MyRoom *c)
                     Se_Play(SE_REFUSED);
                     return;
                 }
-                if (cmd == 0x13) {
-                    MyRoom_OpenPage1Alt((MyRoom *)c);
-                } else {
-                    c->changed = 1;
-                    PLAY(6, 0);
-                    STATE(7);
-                }
-                c->pendingResult = cmd;
-                Se_Play(SE_CONFIRM);
+                LeaveMyRoom(c, cmd);
                 break;
             }
             }
@@ -1720,38 +1791,15 @@ void MyRoom_UpdateSelect(MyRoom *c)
             MyRoomParam t = c->param;
             switch (t.cursor) {
             case 0: {
-                c->page = 5;
-                g_Save.accessoryFlags |= 1;
-                Actor *act = Actor_FindById(g_Save.playerId);
-                if (act)
-                    Actor_SetAccessoryFlags(act, g_Save.accessoryFlags, g_Save.accessoryFlags2);
-                c->pendingResult = 0x17;
-                c->params[5] = t.cursor;
-                Se_Play(0x18);
+                PutOnAccessory(c, t);
                 break;
             }
             case 1: {
-                c->page = 5;
-                g_Save.accessoryFlags &= ~1;
-                Actor *act = Actor_FindById(g_Save.playerId);
-                if (act)
-                    Actor_SetAccessoryFlags(act, g_Save.accessoryFlags, g_Save.accessoryFlags2);
-                c->pendingResult = 0x18;
-                c->params[5] = t.cursor;
-                Se_Play(0x18);
+                TakeOffAccessory(c, t);
                 break;
             }
             case 2:
-                if (MyRoom_HasAccessory((MyRoom *)c)) {
-                    c->page = 6;
-                    PLAY(0xE, 0);
-                    STATE(0x12);
-                    c->pendingResult = 0x19;
-                    c->params[5] = t.cursor;
-                    Se_Play(SE_CONFIRM);
-                } else {
-                    Se_Play(SE_REFUSED);
-                }
+                OpenAccessoryPage(c, t);
                 break;
             }
             MyRoom_SetParam(&c->state, (const MyRoomParam *)&t);
@@ -1781,16 +1829,7 @@ void MyRoom_UpdateSelect(MyRoom *c)
         if (MenuInput_IsCrossPressed(1)) {
             MyRoom_OpenPage5((MyRoom *)c);
         } else if (MenuInput_IsCirclePressed(-1)) {
-            const MyRoomParam &t = c->param;
-            int no = t.glassColumn * 6 + t.glassRow + 1;
-            int ok = 0;
-            Actor *act = Actor_FindById(g_Save.playerId);
-            if (act && no != Actor_GetGlassColorId(act) && Actor_ApplyGlassColor(no, act)) {
-                g_Save.glassColor = no;
-                ok = 1;
-            }
-            if (ok)
-                Se_Play(SE_CONFIRM);
+            ChooseGlassColor(c);
         } else {
             int row = 1, col = 5;
             MyRoomParam t = c->param;
@@ -1912,16 +1951,7 @@ void MyRoom_UpdateSelect(MyRoom *c)
         if (MenuInput_IsCrossPressed(1)) {
             MyRoom_OpenCostumePage((MyRoom *)c);
         } else if (MenuInput_IsCirclePressed(-1)) {
-            const MyRoomParam &t = c->param;
-            int no = t.legColumn * 6 + t.legRow + 1;
-            int ok = 0;
-            Actor *act = Actor_FindById(g_Save.playerId);
-            if (act && no != Actor_GetLegColorId(act) && Actor_ApplyLegColor(no, act)) {
-                g_Save.legColor = no;
-                ok = 1;
-            }
-            if (ok)
-                Se_Play(SE_CONFIRM);
+            ChooseLegColor(c);
         } else {
             int row = 1, col = 5;
             MyRoomParam t = c->param;

@@ -558,6 +558,20 @@ static inline void FinishAfterLoad(SaveMenu *menu)
     }
 }
 
+static inline void WaitForSaveDialog(SaveMenu *menu)
+{
+    if (!SystemDialog_IsBusy(g_SystemDialog)) {
+        if (!SaveDialog_GetResult(&g_SystemDialog->saveDialog->dialog, 0)) {
+            ScreenFx_StartFade(0, 0xFF000000, 0x10, 0);
+            Sound_FadeOutStreams(g_Sound, 0x10);
+            SaveMenu_SetPhase(&menu->state, 6);
+        } else {
+            Play(menu, SaveMenu_GetDecideMotion(menu), 1);
+            SaveMenu_SetPhase(&menu->state, 5);
+        }
+    }
+}
+
 void SaveMenu_UpdateMain(SaveMenu *menu)
 {
     switch (menu->state.phase) {
@@ -584,16 +598,7 @@ void SaveMenu_UpdateMain(SaveMenu *menu)
             SaveMenu_SetPhase(&menu->state, 1);
         break;
     case 4:
-        if (!SystemDialog_IsBusy(g_SystemDialog)) {
-            if (!SaveDialog_GetResult(&g_SystemDialog->saveDialog->dialog, 0)) {
-                ScreenFx_StartFade(0, 0xFF000000, 0x10, 0);
-                Sound_FadeOutStreams(g_Sound, 0x10);
-                SaveMenu_SetPhase(&menu->state, 6);
-            } else {
-                Play(menu, SaveMenu_GetDecideMotion(menu), 1);
-                SaveMenu_SetPhase(&menu->state, 5);
-            }
-        }
+        WaitForSaveDialog(menu);
         break;
     case 5:
         if (Layout_IsMotionStop(&menu->layout))

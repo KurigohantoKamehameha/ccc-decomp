@@ -218,6 +218,19 @@ void DungeonLog_Update(DungeonHud *dungeonHud)
     }
 }
 
+static inline void PickSakuraFace(int &s2, int &s1)
+{
+    s2 = 0x2D7;
+    {
+        int v = Var_Get(VAR_SAKURA_COSTUME);
+        if (v == 1) {
+            s1 = 1;
+        } else if (v == 2 || v == 3) {
+            s1 = 2;
+        }
+    }
+}
+
 void DungeonLog_SetCharaFace(DungeonHud *dungeonHud, int a1, int arg2)
 {
     int s2 = -1;
@@ -323,15 +336,7 @@ void DungeonLog_SetCharaFace(DungeonHud *dungeonHud, int a1, int arg2)
         s2 = 0x2D6;
         break;
     case 0x98:
-        s2 = 0x2D7;
-        {
-            int v = Var_Get(VAR_SAKURA_COSTUME);
-            if (v == 1) {
-                s1 = 1;
-            } else if (v == 2 || v == 3) {
-                s1 = 2;
-            }
-        }
+        PickSakuraFace(s2, s1);
         break;
     case 0x19:
         s2 = 0x2D8;

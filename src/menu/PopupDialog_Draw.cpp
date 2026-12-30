@@ -89,6 +89,20 @@ inline float Half(const char *t, int line)
     return Text_Measure(t, g_DefaultTextSize, line) >> 1;
 }
 
+static inline void DrawMessagesAndIcons(
+    PopupDialog *popupDialog, Layout *l, const LayoutColor &c, Point &p0, Point &p1, Point &sz)
+{
+    Layout_DrawText(l, (const Vec2 *)&p0, (const Vec2 *)&sz, popupDialog->messages[0], c.word, 16, 3);
+    Layout_DrawText(l, (const Vec2 *)&p1, (const Vec2 *)((const Vec2 *)&g_LayoutTextScale), popupDialog->messages[1],
+        c.word, 16, 3);
+    if (popupDialog->icon1 != -1)
+        Gfx_DrawSprite(
+            p0.x + 4.0f, p0.y - 1.0f, 1.0f, 1.0f, 0.0f, c.word, 0, 0, popupDialog->icon1, popupDialog->layer, 15);
+    if (popupDialog->icon2 != -1)
+        Gfx_DrawSprite(
+            p1.x + 4.0f, p1.y - 1.0f, 1.0f, 1.0f, 0.0f, c.word, 0, 0, popupDialog->icon2, popupDialog->layer, 15);
+}
+
 extern "C" void PopupDialog_Draw(PopupDialog *popupDialog)
 {
     if ((popupDialog->mode != 0 || (*(int *)&g_GameState) == 0) && popupDialog->mode != -1 && popupDialog->state != 0) {
@@ -147,15 +161,7 @@ extern "C" void PopupDialog_Draw(PopupDialog *popupDialog)
             p0 += *(const Point *)&popupDialog->offset;
             p1 += *(const Point *)&popupDialog->offset;
             Point sz(g_LayoutTextScale.x, p1.y - p0.y);
-            Layout_DrawText(l, (const Vec2 *)&p0, (const Vec2 *)&sz, popupDialog->messages[0], c.word, 16, 3);
-            Layout_DrawText(l, (const Vec2 *)&p1, (const Vec2 *)((const Vec2 *)&g_LayoutTextScale),
-                popupDialog->messages[1], c.word, 16, 3);
-            if (popupDialog->icon1 != -1)
-                Gfx_DrawSprite(p0.x + 4.0f, p0.y - 1.0f, 1.0f, 1.0f, 0.0f, c.word, 0, 0, popupDialog->icon1,
-                    popupDialog->layer, 15);
-            if (popupDialog->icon2 != -1)
-                Gfx_DrawSprite(p1.x + 4.0f, p1.y - 1.0f, 1.0f, 1.0f, 0.0f, c.word, 0, 0, popupDialog->icon2,
-                    popupDialog->layer, 15);
+            DrawMessagesAndIcons(popupDialog, l, c, p0, p1, sz);
             break;
         }
         case 3:

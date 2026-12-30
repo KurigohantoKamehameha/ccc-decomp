@@ -152,6 +152,21 @@ static inline void DrawIconsAndDialog(EquipMenu *menu)
     PopupDialog_Draw((PopupDialog *)&menu->dialog);
 }
 
+static inline void PlaceListRow(
+    EquipMenu *menu, Pos2 &p0, Pos2 &p1, const Pos2 &p3, const LayoutColor &c3, const int &i, const unsigned int &c)
+{
+    p0.y += 21.0f;
+    menu->countMarks[i].Show();
+    *(Pos2 *)&menu->countMarks[i].pos = p1;
+    SetColor(&menu->countMarks[i], c);
+    p1.y += 21.0f;
+    *(Pos2 *)&menu->listIcons[i + 1].pos = p3;
+    *(Pos2 *)&menu->listEquippedMarks[i + 1].pos = p3;
+    SetColor(&menu->listIcons[i + 1], c3.word);
+    SetColor(&menu->listEquippedMarks[i + 1], c3.word);
+    menu->listIcons[i + 1].Show();
+}
+
 void EquipMenu_Draw(EquipMenu *menu)
 {
     if (EquipMenu_IsState((ScreenState *)&menu->state, EquipMenu_UpdateMain_method)) {
@@ -204,16 +219,7 @@ void EquipMenu_Draw(EquipMenu *menu)
                     c = ((c0.a << 24) | 0x4C4C06);
                 Layout_DrawText(&menu->layout, (const Vec2 *)&p0, (const Vec2 *)&g_LayoutTextScale,
                     ((char *)&items[i].param.name), c, 0, 3);
-                p0.y += 21.0f;
-                menu->countMarks[i].Show();
-                *(Pos2 *)&menu->countMarks[i].pos = p1;
-                SetColor(&menu->countMarks[i], c);
-                p1.y += 21.0f;
-                *(Pos2 *)&menu->listIcons[i + 1].pos = p3;
-                *(Pos2 *)&menu->listEquippedMarks[i + 1].pos = p3;
-                SetColor(&menu->listIcons[i + 1], c3.word);
-                SetColor(&menu->listEquippedMarks[i + 1], c3.word);
-                menu->listIcons[i + 1].Show();
+                PlaceListRow(menu, p0, p1, p3, c3, i, c);
                 if (!Equip_IsNotEquipped(&items[i]))
                     menu->listEquippedMarks[i + 1].Show();
                 p3.y += 21.0f;

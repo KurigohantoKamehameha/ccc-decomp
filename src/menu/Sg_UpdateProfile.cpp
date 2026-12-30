@@ -1,3 +1,4 @@
+#include "game/force_inline.h"
 #include "game/sg.h"
 #include "game/atrac.h"
 #include "game/sg_files.h"
@@ -187,6 +188,114 @@ static inline void SetupProfileParts(Sg *sg, AssetSelection &g)
     Layout *layout;
 }
 
+static inline void SetupPage3ScrollBar(Sg *sg, SgParams &q)
+{
+    if (!g_SgPage3TextSizeReady) {
+        float w = g_DefaultTextSize;
+        float h = w + 12.0f;
+        g_SgPage3TextSizeReady = 1;
+        g_SgPage3TextSize.x = w;
+        g_SgPage3TextSize.y = h;
+    }
+    int n = TextField_CalcHeight((int)sg->texts[2].body, 0x1C);
+    ScrollBar_SetupEx(
+        (ScrollBar *)&sg->scrollBar, 177.0f, n * g_SgPage3TextSize.y, 0xFFBEB450, n - 7, 0xFF323232, 1, 8);
+    Pos2W o;
+    o.x = 452.0f;
+    o.y = 58.0f;
+    ScrollBar_SetPos((ScrollBar *)&sg->scrollBar, &o);
+    ScrollBar_SetAdditive((ScrollBar *)&sg->scrollBar);
+    Sg_SetPhase((ScreenState *)&sg->state, 18);
+    q.scroll = 0;
+}
+
+FORCE_INLINE void HandleProfileMenuInput(Sg *sg, SgParams &q, const AssetSelection &g, const int &playSe)
+{
+    if (MenuInput_IsCrossPressed(playSe)) {
+        Layout_PlayMotion(&sg->profileLayout, 1, 1, 0);
+        Sg_SetPhase((ScreenState *)&sg->state, 1);
+    } else if (MenuInput_IsCirclePressed(-1)) {
+        Se_Play(SE_CONFIRM);
+        switch (q.menuRow) {
+        case 0:
+            Sg_SetPhase((ScreenState *)&sg->state, 3);
+            break;
+        case 1: {
+            if (!g_SgPage1TextSizeReady) {
+                float w = g_DefaultTextSize;
+                float h = w + 12.0f;
+                g_SgPage1TextSizeReady = 1;
+                g_SgPage1TextSize.x = w;
+                g_SgPage1TextSize.y = h;
+            }
+            int n = TextField_CalcHeight((int)sg->texts[0].body, 0x1C);
+            ScrollBar_SetupEx(
+                (ScrollBar *)&sg->scrollBar, 177.0f, n * g_SgPage1TextSize.y, 0xFFBEB450, n - 7, 0xFF323232, 1, 8);
+            Pos2W o;
+            o.x = 452.0f;
+            o.y = 58.0f;
+            ScrollBar_SetPos((ScrollBar *)&sg->scrollBar, &o);
+            ScrollBar_SetAdditive((ScrollBar *)&sg->scrollBar);
+            q.scroll = 0;
+            Sg_SetPhase((ScreenState *)&sg->state, 8);
+            break;
+        }
+        case 2: {
+            if (!g_SgPage2TextSizeReady) {
+                float w = g_DefaultTextSize;
+                float h = w + 12.0f;
+                g_SgPage2TextSizeReady = 1;
+                g_SgPage2TextSize.x = w;
+                g_SgPage2TextSize.y = h;
+            }
+            int n = TextField_CalcHeight((int)sg->texts[1].body, 0x1C);
+            ScrollBar_SetupEx(
+                (ScrollBar *)&sg->scrollBar, 177.0f, n * g_SgPage2TextSize.y, 0xFFBEB450, n - 7, 0xFF323232, 1, 8);
+            Pos2W o;
+            o.x = 452.0f;
+            o.y = 58.0f;
+            ScrollBar_SetPos((ScrollBar *)&sg->scrollBar, &o);
+            ScrollBar_SetAdditive((ScrollBar *)&sg->scrollBar);
+            Sg_SetPhase((ScreenState *)&sg->state, 13);
+            q.scroll = 0;
+            break;
+        }
+        case 3: {
+            SetupPage3ScrollBar(sg, q);
+            break;
+        }
+        case 4: {
+            SetupTextScrollBar(sg);
+            ScrollBar_SetAdditive((ScrollBar *)&sg->scrollBar);
+            Sg_SetPhase((ScreenState *)&sg->state, 23);
+            q.scroll = 0;
+            break;
+        }
+        }
+    } else {
+        int n = g.level;
+        if (n > 0) {
+            int u = Sg_GetSelectedUnlockedIndex(sg);
+            if (n == 3 && u == 8)
+                n = 4;
+            MenuInput_SelectUpDownWrap((Selection *)&q.menuRow, n, 0);
+        }
+    }
+}
+
+static inline void CloseVoiceList(Sg *sg)
+{
+    Layout *layout = &sg->layoutB0;
+    int e = Layout_IsMotionStop(layout);
+    if (e) {
+        Layout_SetFlags(layout, g_LayoutHidden);
+        Sg_SetPhase((ScreenState *)&sg->state, 0);
+        int v = sg->savedVoice;
+        if (v >= 0)
+            Voice(g_Sound, v, 0, 1, 0x1E, 0x7F);
+    }
+}
+
 void Sg_UpdateProfile(Sg *sg, int arg1)
 {
     SgParams q = sg->params;
@@ -195,92 +304,7 @@ void Sg_UpdateProfile(Sg *sg, int arg1)
     switch (sg->state.phase) {
     case 0:
         int playSe = 1;
-        if (MenuInput_IsCrossPressed(playSe)) {
-            Layout_PlayMotion(&sg->profileLayout, 1, 1, 0);
-            Sg_SetPhase((ScreenState *)&sg->state, 1);
-        } else if (MenuInput_IsCirclePressed(-1)) {
-            Se_Play(SE_CONFIRM);
-            switch (q.menuRow) {
-            case 0:
-                Sg_SetPhase((ScreenState *)&sg->state, 3);
-                break;
-            case 1: {
-                if (!g_SgPage1TextSizeReady) {
-                    float w = g_DefaultTextSize;
-                    float h = w + 12.0f;
-                    g_SgPage1TextSizeReady = 1;
-                    g_SgPage1TextSize.x = w;
-                    g_SgPage1TextSize.y = h;
-                }
-                int n = TextField_CalcHeight((int)sg->texts[0].body, 0x1C);
-                ScrollBar_SetupEx(
-                    (ScrollBar *)&sg->scrollBar, 177.0f, n * g_SgPage1TextSize.y, 0xFFBEB450, n - 7, 0xFF323232, 1, 8);
-                Pos2W o;
-                o.x = 452.0f;
-                o.y = 58.0f;
-                ScrollBar_SetPos((ScrollBar *)&sg->scrollBar, &o);
-                ScrollBar_SetAdditive((ScrollBar *)&sg->scrollBar);
-                q.scroll = 0;
-                Sg_SetPhase((ScreenState *)&sg->state, 8);
-                break;
-            }
-            case 2: {
-                if (!g_SgPage2TextSizeReady) {
-                    float w = g_DefaultTextSize;
-                    float h = w + 12.0f;
-                    g_SgPage2TextSizeReady = 1;
-                    g_SgPage2TextSize.x = w;
-                    g_SgPage2TextSize.y = h;
-                }
-                int n = TextField_CalcHeight((int)sg->texts[1].body, 0x1C);
-                ScrollBar_SetupEx(
-                    (ScrollBar *)&sg->scrollBar, 177.0f, n * g_SgPage2TextSize.y, 0xFFBEB450, n - 7, 0xFF323232, 1, 8);
-                Pos2W o;
-                o.x = 452.0f;
-                o.y = 58.0f;
-                ScrollBar_SetPos((ScrollBar *)&sg->scrollBar, &o);
-                ScrollBar_SetAdditive((ScrollBar *)&sg->scrollBar);
-                Sg_SetPhase((ScreenState *)&sg->state, 13);
-                q.scroll = 0;
-                break;
-            }
-            case 3: {
-                if (!g_SgPage3TextSizeReady) {
-                    float w = g_DefaultTextSize;
-                    float h = w + 12.0f;
-                    g_SgPage3TextSizeReady = 1;
-                    g_SgPage3TextSize.x = w;
-                    g_SgPage3TextSize.y = h;
-                }
-                int n = TextField_CalcHeight((int)sg->texts[2].body, 0x1C);
-                ScrollBar_SetupEx(
-                    (ScrollBar *)&sg->scrollBar, 177.0f, n * g_SgPage3TextSize.y, 0xFFBEB450, n - 7, 0xFF323232, 1, 8);
-                Pos2W o;
-                o.x = 452.0f;
-                o.y = 58.0f;
-                ScrollBar_SetPos((ScrollBar *)&sg->scrollBar, &o);
-                ScrollBar_SetAdditive((ScrollBar *)&sg->scrollBar);
-                Sg_SetPhase((ScreenState *)&sg->state, 18);
-                q.scroll = 0;
-                break;
-            }
-            case 4: {
-                SetupTextScrollBar(sg);
-                ScrollBar_SetAdditive((ScrollBar *)&sg->scrollBar);
-                Sg_SetPhase((ScreenState *)&sg->state, 23);
-                q.scroll = 0;
-                break;
-            }
-            }
-        } else {
-            int n = g.level;
-            if (n > 0) {
-                int u = Sg_GetSelectedUnlockedIndex(sg);
-                if (n == 3 && u == 8)
-                    n = 4;
-                MenuInput_SelectUpDownWrap((Selection *)&q.menuRow, n, 0);
-            }
-        }
+        HandleProfileMenuInput(sg, q, g, playSe);
         break;
     case 1:
         CloseProfileWhenStopped(sg);
@@ -309,15 +333,7 @@ void Sg_UpdateProfile(Sg *sg, int arg1)
         break;
     case 7: {
         {
-            Layout *layout = &sg->layoutB0;
-            int e = Layout_IsMotionStop(layout);
-            if (e) {
-                Layout_SetFlags(layout, g_LayoutHidden);
-                Sg_SetPhase((ScreenState *)&sg->state, 0);
-                int v = sg->savedVoice;
-                if (v >= 0)
-                    Voice(g_Sound, v, 0, 1, 0x1E, 0x7F);
-            }
+            CloseVoiceList(sg);
         }
         break;
     }

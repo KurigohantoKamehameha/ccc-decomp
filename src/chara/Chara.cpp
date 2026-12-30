@@ -317,6 +317,32 @@ static inline void SetFloorScripts(Actor *actor)
     }
 }
 
+static inline void SelectAnkleForArea(Actor *actor, int scene)
+{
+    if (actor->id == 15) {
+        if (scene == 0x1F)
+            Actor_SelectAnkle(actor, 1);
+        else
+            Actor_SelectAnkle(actor, 0);
+    } else if (Area_UsesSecondAnkle(scene))
+        Actor_SelectAnkle(actor, 1);
+    else
+        Actor_SelectAnkle(actor, 0);
+}
+
+static inline void LoadMouthTextures(int id, Actor *data, Actor *actor)
+{
+    if (actor->settings->flags & ACTOR_SETTING_MOUTH_TEXTURES) {
+        char buf[0x80];
+        memset(buf, 0, 0x80);
+        if (data->scriptSlot >= 0)
+            sprintf(buf, s_chr_s_0003_d_txb, Chara_GetName(id), data->scriptSlot);
+        else
+            sprintf(buf, s_chr_s_0003_txb, Chara_GetName(id));
+        ActorTextures_Load(&actor->mouthTextures, buf);
+    }
+}
+
 Actor *Chara_LoadModel(int side, int kind, int id, int slot, int charaId, bool player, int arg6, int arg7, int arg8,
     int num, int variant, bool quiet, bool force, bool alt, bool async)
 {
@@ -524,15 +550,7 @@ Actor *Chara_LoadModel(int side, int kind, int id, int slot, int charaId, bool p
     actor->footRestHeight = m.w.y;
     Actor_ShowCheek(actor, 0);
     int scene = g_GameState.area;
-    if (actor->id == 15) {
-        if (scene == 0x1F)
-            Actor_SelectAnkle(actor, 1);
-        else
-            Actor_SelectAnkle(actor, 0);
-    } else if (Area_UsesSecondAnkle(scene))
-        Actor_SelectAnkle(actor, 1);
-    else
-        Actor_SelectAnkle(actor, 0);
+    SelectAnkleForArea(actor, scene);
     switch (actor->settings->baseModel) {
     case 0:
         Model_SetBaseModel(&actor->model, (Model *)((char *)&g_CommonModelA));
@@ -582,15 +600,7 @@ Actor *Chara_LoadModel(int side, int kind, int id, int slot, int charaId, bool p
             sprintf(buf, s_chr_s_0002_txb, Chara_GetName(id));
         ActorTextures_Load(&actor->eyeTextures, buf);
     }
-    if (actor->settings->flags & ACTOR_SETTING_MOUTH_TEXTURES) {
-        char buf[0x80];
-        memset(buf, 0, 0x80);
-        if (data->scriptSlot >= 0)
-            sprintf(buf, s_chr_s_0003_d_txb, Chara_GetName(id), data->scriptSlot);
-        else
-            sprintf(buf, s_chr_s_0003_txb, Chara_GetName(id));
-        ActorTextures_Load(&actor->mouthTextures, buf);
-    }
+    LoadMouthTextures(id, data, actor);
     LoadCostumeTextures(id, data, actor);
     if (player && (actor->settings->flags & ACTOR_SETTING_DUNGEON_ICON))
         Chara_LoadDungeonIcon(actor->id, actor->variant, (actor->assetFlags & 2) != 0, async);

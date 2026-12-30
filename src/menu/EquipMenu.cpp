@@ -318,6 +318,62 @@ static inline void MoveEquipCursor(EquipMenu *menu)
     EquipMenu_SetParam(&menu->state, (const EquipMenuParams *)&p);
 }
 
+static inline void UnequipSelectedSlot(EquipMenu *menu)
+{
+    int se = 7;
+    const EquipMenuParams *args = &menu->params;
+    if (args->slot == 0 && Equip_GetSlot0()) {
+        Equip_ClearSlot0();
+        se = 5;
+    } else if (args->slot == 1 && Equip_GetSlot1()) {
+        Equip_ClearSlot1();
+        se = 5;
+    }
+    Se_Play(se);
+}
+
+static inline void InitListRow(EquipMenu *menu, int i, Pos2 &p4)
+{
+    p4.y = p4.x = 0.0f;
+    (*(Pos2 *)&menu->listIcons[i].pos) = p4;
+    SetF28(&menu->listIcons[i], 14);
+    Or(&menu->listIcons[i], g_SurfaceHidden);
+    Surface_SetResource(&menu->listIcons[i], 0x1340005);
+    On(&menu->listIcons[i]);
+    (*(Pos2 *)&menu->listEquippedMarks[i].pos) = p4;
+    SetF28(&menu->listEquippedMarks[i], 14);
+    Or(&menu->listEquippedMarks[i], g_SurfaceHidden);
+    Surface_SetResource(&menu->listEquippedMarks[i], 0x1340004);
+    On(&menu->listEquippedMarks[i]);
+}
+
+static inline void InitEquipParts(EquipMenu *menu, Pos2 &v)
+{
+    Layout_SetPartOffset(&menu->layout, 0x2A, (const Vec2 *)&v);
+    for (unsigned int i = 0; i < 13; i++)
+        Layout_SetPartNamed(&menu->layout, g_EquipMenuParts[i].name, g_EquipMenuParts[i].id);
+    if (g_EquipMenuPartsReady == 0) {
+        g_EquipMenuPartsReady = 1;
+        g_EquipFontParts[12] = g_EquipMenuEqpColonPart;
+    }
+    for (unsigned int i = 0; i < 13; i++)
+        Layout_ShowPartImageNamed(&menu->layout, g_EquipFontParts[i], 0);
+    MenuIndicator_Init(&menu->indicator);
+}
+
+static inline void InitSlotIcon(EquipMenu *menu, int i, Pos2 &p1)
+{
+    p1.y = p1.x = 0.0f;
+    (*(Pos2 *)&menu->slotIcons[i].pos) = p1;
+    SetF28(&menu->slotIcons[i], 14);
+    Surface_SetResource(&menu->slotIcons[i], 0x1340005);
+    On(&menu->slotIcons[i]);
+    (*(Pos2 *)&menu->slotEquippedMarks[i].pos) = p1;
+    SetF28(&menu->slotEquippedMarks[i], 15);
+    Surface_SetResource(&menu->slotEquippedMarks[i], 0x1340004);
+    On(&menu->slotEquippedMarks[i]);
+}
+
 void EquipMenu_UpdateMain(EquipMenu *menu)
 {
     switch (menu->state.phase) {
@@ -329,16 +385,7 @@ void EquipMenu_UpdateMain(EquipMenu *menu)
             Layout_Setup(&menu->layout, 0x413, 0x413, 0x132, 1, 1);
             Layout_SetFlags(&menu->layout, (unsigned int)g_PartUseKeyOffsets);
             Pos2 v(0.0f, -2.0f);
-            Layout_SetPartOffset(&menu->layout, 0x2A, (const Vec2 *)&v);
-            for (unsigned int i = 0; i < 13; i++)
-                Layout_SetPartNamed(&menu->layout, g_EquipMenuParts[i].name, g_EquipMenuParts[i].id);
-            if (g_EquipMenuPartsReady == 0) {
-                g_EquipMenuPartsReady = 1;
-                g_EquipFontParts[12] = g_EquipMenuEqpColonPart;
-            }
-            for (unsigned int i = 0; i < 13; i++)
-                Layout_ShowPartImageNamed(&menu->layout, g_EquipFontParts[i], 0);
-            MenuIndicator_Init(&menu->indicator);
+            InitEquipParts(menu, v);
             for (int i = 0; i < 5; i++) {
                 Pos2 p0;
                 p0.y = p0.x = 0.0f;
@@ -350,15 +397,7 @@ void EquipMenu_UpdateMain(EquipMenu *menu)
             }
             for (int i = 0; i < 2; i++) {
                 Pos2 p1;
-                p1.y = p1.x = 0.0f;
-                (*(Pos2 *)&menu->slotIcons[i].pos) = p1;
-                SetF28(&menu->slotIcons[i], 14);
-                Surface_SetResource(&menu->slotIcons[i], 0x1340005);
-                On(&menu->slotIcons[i]);
-                (*(Pos2 *)&menu->slotEquippedMarks[i].pos) = p1;
-                SetF28(&menu->slotEquippedMarks[i], 15);
-                Surface_SetResource(&menu->slotEquippedMarks[i], 0x1340004);
-                On(&menu->slotEquippedMarks[i]);
+                InitSlotIcon(menu, i, p1);
             }
             for (int i = 0; i < 2; i++) {
                 Surface &f = menu->effectIcons[i];
@@ -380,17 +419,7 @@ void EquipMenu_UpdateMain(EquipMenu *menu)
             }
             for (int i = 0; i < 6; i++) {
                 Pos2 p4;
-                p4.y = p4.x = 0.0f;
-                (*(Pos2 *)&menu->listIcons[i].pos) = p4;
-                SetF28(&menu->listIcons[i], 14);
-                Or(&menu->listIcons[i], g_SurfaceHidden);
-                Surface_SetResource(&menu->listIcons[i], 0x1340005);
-                On(&menu->listIcons[i]);
-                (*(Pos2 *)&menu->listEquippedMarks[i].pos) = p4;
-                SetF28(&menu->listEquippedMarks[i], 14);
-                Or(&menu->listEquippedMarks[i], g_SurfaceHidden);
-                Surface_SetResource(&menu->listEquippedMarks[i], 0x1340004);
-                On(&menu->listEquippedMarks[i]);
+                InitListRow(menu, i, p4);
             }
             ScrollBar_SetAdditive(&menu->scrollBar);
             EquipMenu_UpdateTab(menu);
@@ -414,16 +443,7 @@ void EquipMenu_UpdateMain(EquipMenu *menu)
             ListCursor_Reset(&menu->cursor);
             Task_SetPhase(&menu->state, 5);
         } else if (MenuInput_IsTrianglePressed(0)) {
-            int se = 7;
-            const EquipMenuParams *args = &menu->params;
-            if (args->slot == 0 && Equip_GetSlot0()) {
-                Equip_ClearSlot0();
-                se = 5;
-            } else if (args->slot == 1 && Equip_GetSlot1()) {
-                Equip_ClearSlot1();
-                se = 5;
-            }
-            Se_Play(se);
+            UnequipSelectedSlot(menu);
         } else if (MenuInput_IsSquarePressed(0)) {
             menu->helpTab = menu->helpTab == 0;
             EquipMenu_UpdateTab(menu);

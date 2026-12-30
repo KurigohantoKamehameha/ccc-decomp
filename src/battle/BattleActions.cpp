@@ -918,6 +918,49 @@ FORCE_INLINE void UpdateChains(Battle *battle, int best)
     battle->judgeResult = -1;
 }
 
+static inline void ResetTurn(Battle *battle)
+{
+    for (int i = 0; i < 2; i++) {
+        BattleUnit *unit = battle->unitArray.At(i);
+        if (unit) {
+            BattleUnit_ClearHits(unit);
+            unit->reactFlags = 0;
+            unit->condFlags = 0;
+        }
+        battle->side[i].acting = 0;
+        battle->unitFlags[i] = 0;
+        battle->helpKinds[i] = 0;
+    }
+}
+
+static inline void LetFoeActFirst(Battle *battle, int (&ids)[2])
+{
+    BattleUnit_StartAction(Gr(battle->unitArray.u, 1), 0);
+    BattleUnit_UpdateScript(Gr(battle->unitArray.u, 1));
+    BattleUnit_Update(Gr(battle->unitArray.u, 1));
+    if (ids[0] == 8)
+        BattleUnit_StartAction(Gr(battle->unitArray.u, 0), 8);
+    else {
+        BattleUnit_StartAction(Gr(battle->unitArray.u, 0), 0);
+        battle->unitFlags[0] |= UNIT_ACTION_WAITS_FOR_FOE;
+    }
+}
+
+static inline void StopBlockedUnit(Battle *battle, int i, BattleUnit *unit)
+{
+    BattleUnit_StartAction(unit, 0);
+    if (i == 0 && (battle->winFlags & 1)) {
+        Battle_SetChain(battle, 0);
+        battle->winFlags &= ~1;
+    } else if (i == 1 && (battle->winFlags & 2)) {
+        Battle_SetChain(battle, 0);
+        battle->winFlags &= ~2;
+    }
+    if (((ResolveActionBattleHudView *)battle->hud)->Ge(i).state != -1 &&
+        ((ResolveActionBattleHudView *)battle->hud)->Ge(i).chain != -1)
+        ((ResolveActionBattleHudView *)battle->hud)->Hit(i);
+}
+
 void Battle_ResolveAction(Battle *battle)
 {
     bool b4 = (battle->timeFlags & BATTLE_TURN_SHOWN) != 0,
@@ -941,17 +984,7 @@ void Battle_ResolveAction(Battle *battle)
         else
             ((ResolveActionBattleHudView *)battle->hud)->One(battle->actionIdx + 1, 0, 0);
     }
-    for (int i = 0; i < 2; i++) {
-        BattleUnit *unit = battle->unitArray.At(i);
-        if (unit) {
-            BattleUnit_ClearHits(unit);
-            unit->reactFlags = 0;
-            unit->condFlags = 0;
-        }
-        battle->side[i].acting = 0;
-        battle->unitFlags[i] = 0;
-        battle->helpKinds[i] = 0;
-    }
+    ResetTurn(battle);
     bool done[2];
     unsigned char any = 0;
     for (int i = 0; i < 2; i++) {
@@ -963,17 +996,7 @@ void Battle_ResolveAction(Battle *battle)
         CheckBlockedCmd(battle, done, i, unit, c);
         if (done[i]) {
             any = 1;
-            BattleUnit_StartAction(unit, 0);
-            if (i == 0 && (battle->winFlags & 1)) {
-                Battle_SetChain(battle, 0);
-                battle->winFlags &= ~1;
-            } else if (i == 1 && (battle->winFlags & 2)) {
-                Battle_SetChain(battle, 0);
-                battle->winFlags &= ~2;
-            }
-            if (((ResolveActionBattleHudView *)battle->hud)->Ge(i).state != -1 &&
-                ((ResolveActionBattleHudView *)battle->hud)->Ge(i).chain != -1)
-                ((ResolveActionBattleHudView *)battle->hud)->Hit(i);
+            StopBlockedUnit(battle, i, unit);
         }
     }
     if (any) {
@@ -1129,15 +1152,7 @@ void Battle_ResolveAction(Battle *battle)
                 BattleUnitArray &l = battle->unitArray;
                 l.u[1]->condFlags |= UNIT_COND_ACTION_LANDS;
             }
-            BattleUnit_StartAction(Gr(battle->unitArray.u, 1), 0);
-            BattleUnit_UpdateScript(Gr(battle->unitArray.u, 1));
-            BattleUnit_Update(Gr(battle->unitArray.u, 1));
-            if (ids[0] == 8)
-                BattleUnit_StartAction(Gr(battle->unitArray.u, 0), 8);
-            else {
-                BattleUnit_StartAction(Gr(battle->unitArray.u, 0), 0);
-                battle->unitFlags[0] |= UNIT_ACTION_WAITS_FOR_FOE;
-            }
+            LetFoeActFirst(battle, ids);
         } else if (r == 6) {
             {
                 BattleUnitArray &l = battle->unitArray;
@@ -1437,6 +1452,35 @@ static inline void StartCounterAction(Battle *battle, int i)
         battle->side[i].skillUsed[battle->actionIdx] = 1;
 }
 
+static inline void StartOrFinishAction(Battle *battle, int i, int fl, BattleUnit *unit)
+{
+    int e2;
+    int e1 = fl & UNIT_ACTION_STARTED;
+    if (!e1 && (e2 = fl & UNIT_ACTION_NONE, !e2) && battle->helpKinds[i] <= 0) {
+        if (Battle_StartUnitAction(battle, i, 0)) {
+            int v = BattleCmd_GetHitKind(battle->side[i].cmd[battle->actionIdx]);
+            Battle_PrepareUnitHit(battle, i, v, battle->side[i].chainPos);
+        }
+    } else if ((fl & UNIT_ACTION_NONE) || (fl & UNIT_ACTION_STARTED)) {
+        if (BattleUnit_IsActionDone(unit))
+            battle->unitFlags[i] |= UNIT_ACTION_DONE;
+    }
+}
+
+static inline void EndUnitActions(Battle *battle)
+{
+    battle->stateFlags &= ~BATTLE_STEP_UNIT_ACTIONS;
+    battle->extraAttacker = -1;
+    for (int j = 0; j < 2; j++)
+        if (Battle_IsThirdInChain((Battle *)battle, j)) {
+            battle->extraAttacker = j;
+            break;
+        }
+    int k = BattleEffect_GetFieldSlot();
+    if (battle->actionIdx + 1 >= 6 && (k == 1 || k == 2))
+        battle->houguFieldTurns--;
+}
+
 int Battle_UpdateUnitActions(Battle *battle)
 {
     int res = 0;
@@ -1514,17 +1558,7 @@ int Battle_UpdateUnitActions(Battle *battle)
             if (k)
                 BattleUnit_ReactToHit(unit);
         } else {
-            int e2;
-            int e1 = fl & UNIT_ACTION_STARTED;
-            if (!e1 && (e2 = fl & UNIT_ACTION_NONE, !e2) && battle->helpKinds[i] <= 0) {
-                if (Battle_StartUnitAction(battle, i, 0)) {
-                    int v = BattleCmd_GetHitKind(battle->side[i].cmd[battle->actionIdx]);
-                    Battle_PrepareUnitHit(battle, i, v, battle->side[i].chainPos);
-                }
-            } else if ((fl & UNIT_ACTION_NONE) || (fl & UNIT_ACTION_STARTED)) {
-                if (BattleUnit_IsActionDone(unit))
-                    battle->unitFlags[i] |= UNIT_ACTION_DONE;
-            }
+            StartOrFinishAction(battle, i, fl, unit);
         }
     }
     int n = 0;
@@ -1542,16 +1576,7 @@ int Battle_UpdateUnitActions(Battle *battle)
         if (b5)
             GameCamera_StartKeyShot((GameCameraView *)g_Camera, Battle_UnitAt(battle->units, 0)->kind);
         if (!Battle_CheckDown(battle, 0)) {
-            battle->stateFlags &= ~BATTLE_STEP_UNIT_ACTIONS;
-            battle->extraAttacker = -1;
-            for (int j = 0; j < 2; j++)
-                if (Battle_IsThirdInChain((Battle *)battle, j)) {
-                    battle->extraAttacker = j;
-                    break;
-                }
-            int k = BattleEffect_GetFieldSlot();
-            if (battle->actionIdx + 1 >= 6 && (k == 1 || k == 2))
-                battle->houguFieldTurns--;
+            EndUnitActions(battle);
             if (Battle_HasRevive(battle)) {
                 battle->stateFlags |= BATTLE_STEP_REVIVE;
                 Battle_StartRevive(battle);

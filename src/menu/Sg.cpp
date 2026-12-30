@@ -919,6 +919,45 @@ inline void Center(Pos2W &p, const char *t)
     p.x += g_DefaultTextSize;
 }
 
+static inline void InitProfileTextScale()
+{
+    if (!g_SgProfileScaleReady) {
+        g_SgProfileScaleReady = 1;
+        g_SgProfileScale.x = 1.0f;
+        g_SgProfileScale.y = 1.0f;
+    }
+    if (!g_SgProfileTextSizeReady) {
+        g_SgProfileTextSizeReady = 1;
+        g_SgProfileTextSize.x = g_DefaultTextSize;
+        g_SgProfileTextSize.y = g_DefaultTextSize;
+    }
+}
+
+static inline void DrawProfileLayouts(Sg *screen)
+{
+    Layout_Draw(&screen->layout110);
+    Layout_Draw(&screen->layoutB0);
+    Layout_Draw(&screen->layout);
+    if (screen->mode == 1) {
+        Layout_Draw(&screen->profileLayout);
+        Sg_PositionProfileIcons((Sg *)screen);
+        if (screen->profileReady)
+            Layout_Draw(&screen->profileBarLayout);
+    }
+}
+
+static inline void PlaceListFrame(Sg *screen, float off, Pos2W &p, int &row, Pos2W &r)
+{
+    Layout_GetPartPos(&screen->layout, Layout_FindPart((Layout *)(&screen->layout), g_SgFrameParts[row]), (Vec2 *)&r);
+    r.y -= off;
+    r.y += row * 21.0f;
+    Layout_SetPartPos(
+        &screen->layout, Layout_FindPart((Layout *)(&screen->layout), g_SgFrameParts[row]), (const Vec2 *)&r);
+    Layout_ShowPartNamed(&screen->layout, g_SgFrameParts[row], 1);
+    p.y += 21.0f;
+    row++;
+}
+
 void Sg_DrawProfile(Sg *screen)
 {
     if (!GetInfo(screen).started)
@@ -978,15 +1017,7 @@ void Sg_DrawProfile(Sg *screen)
                 Center(q, t);
                 Layout_DrawText(&screen->layout, (const Vec2 *)&q, (const Vec2 *)&size, t, col, 0, 3);
                 Pos2W r(0.0f, 0.0f);
-                Layout_GetPartPos(
-                    &screen->layout, Layout_FindPart((Layout *)(&screen->layout), g_SgFrameParts[row]), (Vec2 *)&r);
-                r.y -= off;
-                r.y += row * 21.0f;
-                Layout_SetPartPos(&screen->layout, Layout_FindPart((Layout *)(&screen->layout), g_SgFrameParts[row]),
-                    (const Vec2 *)&r);
-                Layout_ShowPartNamed(&screen->layout, g_SgFrameParts[row], 1);
-                p.y += 21.0f;
-                row++;
+                PlaceListFrame(screen, off, p, row, r);
             }
         }
     }
@@ -1040,16 +1071,7 @@ void Sg_DrawProfile(Sg *screen)
             Layout_DrawTextNamed(&screen->layoutB0, nm, (const Vec2 *)&size, t, (const Vec2 *)&p, 16, 3, col, 1);
         }
         SgParams *in = &screen->params;
-        if (!g_SgProfileScaleReady) {
-            g_SgProfileScaleReady = 1;
-            g_SgProfileScale.x = 1.0f;
-            g_SgProfileScale.y = 1.0f;
-        }
-        if (!g_SgProfileTextSizeReady) {
-            g_SgProfileTextSizeReady = 1;
-            g_SgProfileTextSize.x = g_DefaultTextSize;
-            g_SgProfileTextSize.y = g_DefaultTextSize;
-        }
+        InitProfileTextScale();
         const char *n1 = s_font_00_7;
         const char *n2 = s_font_01_2;
         Pos2W z(0.0f, 0.0f);
@@ -1119,15 +1141,7 @@ void Sg_DrawProfile(Sg *screen)
         }
         }
     }
-    Layout_Draw(&screen->layout110);
-    Layout_Draw(&screen->layoutB0);
-    Layout_Draw(&screen->layout);
-    if (screen->mode == 1) {
-        Layout_Draw(&screen->profileLayout);
-        Sg_PositionProfileIcons((Sg *)screen);
-        if (screen->profileReady)
-            Layout_Draw(&screen->profileBarLayout);
-    }
+    DrawProfileLayouts(screen);
 }
 
 void Sg_LoadAssets(Sg *menu)

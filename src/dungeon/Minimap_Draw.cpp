@@ -104,6 +104,48 @@ static inline void SetColor(TexColorVertex *vertex, int color)
 #define SY(v) ((v) - pz + Y - fz)
 #define MARK(tbl, x, y, ang) PUSH(col, 0, 0, tbl[mode], 0, pri, x, y, 1.0f, 1.0f, ang)
 
+static inline void DrawTile(int field, int pri, int area, TexColorVertex (&qa)[4], TexColorVertex (&qb)[4], int show,
+    int x, int y, float dx, float dy)
+{
+    int seen;
+    if (field == 0x6F)
+        seen = SaveBit_Get(area, x, y - 1);
+    else
+        seen = SaveBit_Get(area, x, y);
+    if (seen || show) {
+        if (seen)
+            POLY(qa, 0, 0, -1, 0, pri, dx, dy);
+        else
+            POLY(qb, 0, 0, -1, 0, pri, dx, dy);
+    }
+}
+
+static inline void DrawActorMark(int pri, int none, Actor *actor, int col, int kind, float dx, float dy)
+{
+    if (kind == 2) {
+        GfxCmd_PushCallback((int)Gfx_SetLinearFilter, 0, pri);
+        PUSH(col, 0, 0, 0x1160006, 0, pri, dx, dy, 1.0f, 1.0f, 3.1415927f - Actor_GetYaw(actor));
+        GfxCmd_PushCallback((int)Gfx_SetNearestFilter, 0, pri);
+    } else if (none == actor->id) {
+        PUSH(col, 0, 0, 0x1160008, 0, pri, dx, dy, 2.0f, 2.0f, 0.0f);
+    } else {
+        PUSH(col, 0, 0, 0x1160008, 0, pri, dx, dy, 1.0f, 1.0f, 0.0f);
+    }
+}
+
+static inline void DrawTilePart(int pri, int colA, int colB, File **files, float dx, float dy, Part *part, int seen)
+{
+    File *file = files[part->file];
+    float ang = -part->angle;
+    int tex = -1;
+    if (file->tex != -1)
+        tex = file->tex | 0x1160000;
+    if (seen)
+        PUSH(colA, 0, 0, tex, 0, pri, dx, dy, 1.0f, 1.0f, ang);
+    else
+        PUSH(colB, 0, 0, tex, 0, pri, dx, dy, 1.0f, 1.0f, ang);
+}
+
 void Minimap_Draw(Minimap *map, Marks *marks, float X, float Y, Vec3 *center, int field, float scale, int radius,
     int alpha, int pri, int mode)
 {
@@ -179,17 +221,7 @@ void Minimap_Draw(Minimap *map, Marks *marks, float X, float Y, Vec3 *center, in
                 int n = cl->n;
                 for (int k = 0; k < n; k++) {
                     if (tiles[cl->idx[k]].part) {
-                        int seen;
-                        if (field == 0x6F)
-                            seen = SaveBit_Get(area, x, y - 1);
-                        else
-                            seen = SaveBit_Get(area, x, y);
-                        if (seen || show) {
-                            if (seen)
-                                POLY(qa, 0, 0, -1, 0, pri, dx, dy);
-                            else
-                                POLY(qb, 0, 0, -1, 0, pri, dx, dy);
-                        }
+                        DrawTile(field, pri, area, qa, qb, show, x, y, dx, dy);
                     }
                 }
             }
@@ -243,15 +275,7 @@ void Minimap_Draw(Minimap *map, Marks *marks, float X, float Y, Vec3 *center, in
                                     POLY(q, 0, 0, id, 0, pri, dx, dy);
                                 }
                             } else {
-                                File *file = files[part->file];
-                                float ang = -part->angle;
-                                int tex = -1;
-                                if (file->tex != -1)
-                                    tex = file->tex | 0x1160000;
-                                if (seen)
-                                    PUSH(colA, 0, 0, tex, 0, pri, dx, dy, 1.0f, 1.0f, ang);
-                                else
-                                    PUSH(colB, 0, 0, tex, 0, pri, dx, dy, 1.0f, 1.0f, ang);
+                                DrawTilePart(pri, colA, colB, files, dx, dy, part, seen);
                             }
                         }
                     }
@@ -293,15 +317,7 @@ void Minimap_Draw(Minimap *map, Marks *marks, float X, float Y, Vec3 *center, in
                 kind = actor->kind;
                 dx = SX(dx);
                 dy = SY(dy);
-                if (kind == 2) {
-                    GfxCmd_PushCallback((int)Gfx_SetLinearFilter, 0, pri);
-                    PUSH(col, 0, 0, 0x1160006, 0, pri, dx, dy, 1.0f, 1.0f, 3.1415927f - Actor_GetYaw(actor));
-                    GfxCmd_PushCallback((int)Gfx_SetNearestFilter, 0, pri);
-                } else if (none == actor->id) {
-                    PUSH(col, 0, 0, 0x1160008, 0, pri, dx, dy, 2.0f, 2.0f, 0.0f);
-                } else {
-                    PUSH(col, 0, 0, 0x1160008, 0, pri, dx, dy, 1.0f, 1.0f, 0.0f);
-                }
+                DrawActorMark(pri, none, actor, col, kind, dx, dy);
             }
         }
     }

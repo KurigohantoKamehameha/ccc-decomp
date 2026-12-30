@@ -732,6 +732,19 @@ static inline void DrawOptionHelp(OptionMenu *optionMenu, int a, int b, Pos2W &p
         Layout_ShowPartNamed((Layout *)&optionMenu->layout, nm, 1);
 }
 
+static inline void DrawLayoutsAndSurfaces(OptionMenu *optionMenu)
+{
+    Layout_Draw((Layout *)&optionMenu->layout);
+    Layout_Draw((Layout *)&optionMenu->layoutB0);
+    MenuIndicator_Draw((Layout *)&optionMenu->indicator);
+    for (int i = 0; i < 10; i++) {
+        optionMenu->surfaces110[i].Draw();
+        optionMenu->surfaces430[i].Draw();
+    }
+    for (int i = 0; i < 2; i++)
+        optionMenu->surfaces750[i].Draw();
+}
+
 void OptionMenu_Draw(OptionMenu *optionMenu)
 {
     if (OptionMenu_IsState((ScreenState *)&optionMenu->state, OptionMenu_UpdateOpen_method) ||
@@ -912,13 +925,5 @@ void OptionMenu_Draw(OptionMenu *optionMenu)
         break;
     }
     }
-    Layout_Draw((Layout *)&optionMenu->layout);
-    Layout_Draw((Layout *)&optionMenu->layoutB0);
-    MenuIndicator_Draw((Layout *)&optionMenu->indicator);
-    for (int i = 0; i < 10; i++) {
-        optionMenu->surfaces110[i].Draw();
-        optionMenu->surfaces430[i].Draw();
-    }
-    for (int i = 0; i < 2; i++)
-        optionMenu->surfaces750[i].Draw();
+    DrawLayoutsAndSurfaces(optionMenu);
 }

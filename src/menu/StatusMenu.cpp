@@ -772,6 +772,21 @@ static inline void DrawOutfitName(StatusMenu *drawServantProfile, Save *save)
             text, c.word, 16, 3);
 }
 
+static inline void DrawServantRanks(Para *para, Pos2W &p, const LayoutColor &c, const LayoutColor &d, Pos2W &z)
+{
+    p.x -= z.x * 1.5f;
+    Number_DrawEx(g_ServantClassImages, (Vec2A *)&z, (Vec2A *)&p, para->strength, 2, 0, c.word, 1, 15, 1, d.word);
+    p.y += 22.0f;
+    Number_DrawEx(g_ServantClassImages, (Vec2A *)&z, (Vec2A *)&p, para->endurance, 2, 0, c.word, 1, 15, 1, d.word);
+    p.y += 22.0f;
+    Number_DrawEx(g_ServantClassImages, (Vec2A *)&z, (Vec2A *)&p, para->agility, 2, 0, c.word, 1, 15, 1, d.word);
+    p.y += 22.0f;
+    Number_DrawEx(g_ServantClassImages, (Vec2A *)&z, (Vec2A *)&p, para->magic, 2, 0, c.word, 1, 15, 1, d.word);
+    p.y += 22.0f;
+    Number_DrawEx(g_ServantClassImages, (Vec2A *)&z, (Vec2A *)&p, para->luck, 2, 0, c.word, 1, 15, 1, d.word);
+    p.y += 22.0f;
+}
+
 void StatusMenu_DrawServantProfile(void *menu)
 {
     StatusMenu *drawServantProfile = (StatusMenu *)menu;
@@ -912,17 +927,7 @@ void StatusMenu_DrawServantProfile(void *menu)
         if (d.rgba[3] > 0x96)
             d.rgba[3] = 0x96;
         Pos2W z(12.0f, 12.0f);
-        p.x -= z.x * 1.5f;
-        Number_DrawEx(g_ServantClassImages, (Vec2A *)&z, (Vec2A *)&p, para->strength, 2, 0, c.word, 1, 15, 1, d.word);
-        p.y += 22.0f;
-        Number_DrawEx(g_ServantClassImages, (Vec2A *)&z, (Vec2A *)&p, para->endurance, 2, 0, c.word, 1, 15, 1, d.word);
-        p.y += 22.0f;
-        Number_DrawEx(g_ServantClassImages, (Vec2A *)&z, (Vec2A *)&p, para->agility, 2, 0, c.word, 1, 15, 1, d.word);
-        p.y += 22.0f;
-        Number_DrawEx(g_ServantClassImages, (Vec2A *)&z, (Vec2A *)&p, para->magic, 2, 0, c.word, 1, 15, 1, d.word);
-        p.y += 22.0f;
-        Number_DrawEx(g_ServantClassImages, (Vec2A *)&z, (Vec2A *)&p, para->luck, 2, 0, c.word, 1, 15, 1, d.word);
-        p.y += 22.0f;
+        DrawServantRanks(para, p, c, d, z);
     }
     {
         Pos2W p(0.0f, 0.0f);

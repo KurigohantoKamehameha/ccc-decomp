@@ -1,3 +1,4 @@
+#include "game/force_inline.h"
 #include "game/battle.h"
 #include "game/battle_cmd_funcs.h"
 #include "game/battle_funcs.h"
@@ -402,6 +403,21 @@ inline void Mh2(Pos3W &o, const Pos3W &a, float k)
     Copy(o, r);
 }
 
+FORCE_INLINE void PlaceBetweenUnits(M4 &m, Pos3W &c, Pos3W &f, Pos3W &q, M4 &m2, Pos3W &a, Pos3W &b, Pos3W &d)
+{
+    Wx(a, m);
+    Wx(b, m2);
+    Sub(d, a, b);
+    float len = Length(d);
+    NrmTo(q, d);
+    Mh2(f, q, len);
+    Add(c, b, f);
+    a = c;
+    m.w.x = a.x;
+    m.w.y = 0.0f;
+    m.w.z = a.z;
+}
+
 extern "C" {
 M4 BattleUnit_GetEffectMatrix(BattleUnit *unit, int kind, Pos3W *out)
 {
@@ -546,17 +562,7 @@ M4 BattleUnit_GetEffectMatrix(BattleUnit *unit, int kind, Pos3W *out)
         else
             Bone(unit->foe, 0x384, &m2);
         Pos3W a, b, d;
-        Wx(a, m);
-        Wx(b, m2);
-        Sub(d, a, b);
-        float len = Length(d);
-        NrmTo(q, d);
-        Mh2(f, q, len);
-        Add(c, b, f);
-        a = c;
-        m.w.x = a.x;
-        m.w.y = 0.0f;
-        m.w.z = a.z;
+        PlaceBetweenUnits(m, c, f, q, m2, a, b, d);
         if (out) {
             Pos3W e, h;
             Sub(h, b, a);
@@ -1632,6 +1638,33 @@ inline bool HasAt(EffectGroup *group, int j)
     return (group->flags[w] & (1 << k)) != 0;
 }
 
+FORCE_INLINE void AddParalysis(BattleUnit *unit, int b, int c, int threshold, int e)
+{
+    unit->SetAilment(8, b, c, threshold, e);
+    if (unit->side == 0 || unit->side == 1) {
+        Battle *t = Battle_Get();
+        if (t) {
+            int n = unit->side;
+            Rng r;
+            for (int i = 0; i < 6; i++)
+                t->side[n].paralyzed[i] = r.Next() % 100 <= threshold;
+        }
+    }
+}
+
+FORCE_INLINE void AddAllStatChange(BattleUnit *unit, int a, int slot, int b, int c, int threshold)
+{
+    if (slot == 0 && HasAt(unit->effects, 5))
+        unit->ClearEffect(0, 5);
+    else
+        unit->SetEffect(slot, 0, a, b, c, threshold);
+    if (slot == 0 && HasAt(unit->effects, 6))
+        unit->ClearEffect(0, 6);
+    else
+        unit->SetEffect(slot, 2, a, b, c, threshold);
+    unit->SetEffect(slot, 20, a, b, c, threshold);
+}
+
 extern bool BattleUnit_AddEffect(BattleUnit *unit, int op, int a, int slot, int b, int c, int threshold, int e)
 {
     if (op <= 0 && op >= 0x3A)
@@ -1660,16 +1693,7 @@ extern bool BattleUnit_AddEffect(BattleUnit *unit, int op, int a, int slot, int 
         unit->SetAilment(4, b, c, threshold, e);
         break;
     case 0x4:
-        unit->SetAilment(8, b, c, threshold, e);
-        if (unit->side == 0 || unit->side == 1) {
-            Battle *t = Battle_Get();
-            if (t) {
-                int n = unit->side;
-                Rng r;
-                for (int i = 0; i < 6; i++)
-                    t->side[n].paralyzed[i] = r.Next() % 100 <= threshold;
-            }
-        }
+        AddParalysis(unit, b, c, threshold, e);
         break;
     case 0x2E:
         unit->SetAilment(0x10, b, c, threshold, e);
@@ -1755,15 +1779,7 @@ extern bool BattleUnit_AddEffect(BattleUnit *unit, int op, int a, int slot, int 
         unit->SetEffect(slot, 17, a, b, c, threshold);
         break;
     case 0x1C:
-        if (slot == 0 && HasAt(unit->effects, 5))
-            unit->ClearEffect(0, 5);
-        else
-            unit->SetEffect(slot, 0, a, b, c, threshold);
-        if (slot == 0 && HasAt(unit->effects, 6))
-            unit->ClearEffect(0, 6);
-        else
-            unit->SetEffect(slot, 2, a, b, c, threshold);
-        unit->SetEffect(slot, 20, a, b, c, threshold);
+        AddAllStatChange(unit, a, slot, b, c, threshold);
         break;
     case 0x1D:
         unit->SetEffect(slot, 19, a, b, c, threshold);

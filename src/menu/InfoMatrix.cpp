@@ -1799,6 +1799,44 @@ static inline void StartDetail(InfoMatrix *matrix, InfoMatrixParams &params)
     }
 }
 
+static inline void StartDetailClose(InfoMatrix *matrix)
+{
+    ScreenState *state = &matrix->state;
+    if (matrix->tab == 0)
+        InfoMatrix_PlayPanelMotion(matrix, 6);
+    else if (matrix->tab == 1 || matrix->tab == 2)
+        InfoMatrix_PlayPanelMotion(matrix, 8);
+    else if (matrix->tab == 3)
+        InfoMatrix_PlayPanelMotion(matrix, 7);
+    InfoMatrixGroups_MarkSeen(&matrix->current);
+    InfoMatrix_SetPhase(state, 4);
+}
+
+static inline void SetupDetailScrollBar(InfoMatrix *matrix, InfoMatrixParams *shown, int k)
+{
+    const InfoMatrixParams *t = shown;
+    if (!g_InfoMatrixDetailTextSizeReady) {
+        g_InfoMatrixDetailTextSizeReady = 1;
+        g_InfoMatrixDetailTextSize.x = g_DefaultTextSize;
+        g_InfoMatrixDetailTextSize.y = g_DefaultTextSize + 12.0f;
+    }
+    int h1 = TextField_CalcHeight((int)InfoMatrix_GetText(matrix, k, matrix->tab, t->slot), 28);
+    ScrollBar_SetupEx(
+        &matrix->scrollBar, 177.0f, h1 * g_InfoMatrixDetailTextSize.y, 0xFFBEB450, h1 - 7, 0xFF323232, 1, 8);
+}
+
+static inline void ResetDetailScrollBar(InfoMatrix *matrix, const InfoMatrixParams &params)
+{
+    if (!g_InfoMatrixDetailTextSize2Ready) {
+        g_InfoMatrixDetailTextSize2Ready = 1;
+        g_InfoMatrixDetailTextSize2.x = g_DefaultTextSize;
+        g_InfoMatrixDetailTextSize2.y = g_DefaultTextSize + 12.0f;
+    }
+    int h1 = TextField_CalcHeight((int)InfoMatrix_GetText(matrix, params.chara, matrix->tab, params.slot), 28);
+    ScrollBar_SetupEx(
+        &matrix->scrollBar, 177.0f, h1 * g_InfoMatrixDetailTextSize2.y, 0xFFBEB450, h1 - 7, 0xFF323232, 1, 8);
+}
+
 void InfoMatrix_UpdateDetail(InfoMatrix *matrix)
 {
     switch (matrix->state.phase) {
@@ -1886,15 +1924,7 @@ void InfoMatrix_UpdateDetail(InfoMatrix *matrix)
                             matrix->viewMode = 1;
                             InfoMatrix_SetPhase(&matrix->state, 5);
                             se = 0x2C;
-                            const InfoMatrixParams *t = shown;
-                            if (!g_InfoMatrixDetailTextSizeReady) {
-                                g_InfoMatrixDetailTextSizeReady = 1;
-                                g_InfoMatrixDetailTextSize.x = g_DefaultTextSize;
-                                g_InfoMatrixDetailTextSize.y = g_DefaultTextSize + 12.0f;
-                            }
-                            int h1 = TextField_CalcHeight((int)InfoMatrix_GetText(matrix, k, matrix->tab, t->slot), 28);
-                            ScrollBar_SetupEx(&matrix->scrollBar, 177.0f, h1 * g_InfoMatrixDetailTextSize.y, 0xFFBEB450,
-                                h1 - 7, 0xFF323232, 1, 8);
+                            SetupDetailScrollBar(matrix, shown, k);
                             Pos2 pos(452.0f, 58.0f);
                             ScrollBar_SetPos(&matrix->scrollBar, &pos);
                             ScrollBar_SetAdditive(&matrix->scrollBar);
@@ -1930,15 +1960,7 @@ void InfoMatrix_UpdateDetail(InfoMatrix *matrix)
                         }
                         InfoMatrixParams params = matrix->params;
                         if (MenuInput_SelectUpDown(&params.slot, cnt, 0, true)) {
-                            if (!g_InfoMatrixDetailTextSize2Ready) {
-                                g_InfoMatrixDetailTextSize2Ready = 1;
-                                g_InfoMatrixDetailTextSize2.x = g_DefaultTextSize;
-                                g_InfoMatrixDetailTextSize2.y = g_DefaultTextSize + 12.0f;
-                            }
-                            int h1 = TextField_CalcHeight(
-                                (int)InfoMatrix_GetText(matrix, params.chara, matrix->tab, params.slot), 28);
-                            ScrollBar_SetupEx(&matrix->scrollBar, 177.0f, h1 * g_InfoMatrixDetailTextSize2.y,
-                                0xFFBEB450, h1 - 7, 0xFF323232, 1, 8);
+                            ResetDetailScrollBar(matrix, params);
                             Pos2 pos(452.0f, 58.0f);
                             ScrollBar_SetPos(&matrix->scrollBar, &pos);
                             ScrollBar_SetAdditive(&matrix->scrollBar);
@@ -1960,15 +1982,7 @@ void InfoMatrix_UpdateDetail(InfoMatrix *matrix)
         break;
     }
     case 3: {
-        ScreenState *state = &matrix->state;
-        if (matrix->tab == 0)
-            InfoMatrix_PlayPanelMotion(matrix, 6);
-        else if (matrix->tab == 1 || matrix->tab == 2)
-            InfoMatrix_PlayPanelMotion(matrix, 8);
-        else if (matrix->tab == 3)
-            InfoMatrix_PlayPanelMotion(matrix, 7);
-        InfoMatrixGroups_MarkSeen(&matrix->current);
-        InfoMatrix_SetPhase(state, 4);
+        StartDetailClose(matrix);
         break;
     }
     case 4:
@@ -2162,6 +2176,41 @@ static inline void ShowCharaIcons(InfoMatrix *infoMatrix, InfoMatrixParams *sb, 
     }
 }
 
+static inline void ShowCharaNumbers(InfoMatrix *infoMatrix, InfoMatrixParams *sb, const LayoutColor &c, Pos2W &p)
+{
+    for (int i = 0; i < 8; i++) {
+        Show(&infoMatrix->numbers[i]);
+        int col = c.word;
+        if (i == sb->chara)
+            col = Rgba(0x0D, 0x30, 0x48, c.a);
+        SetCol(&infoMatrix->numbers[i], col);
+        (*(Pos2W *)&infoMatrix->numbers[i].pos) = p;
+        p.y += 21.0f;
+    }
+}
+
+static inline void DrawThirdRuleLine(InfoMatrix *infoMatrix, int id, Pos2W &v, LayoutColor &c3)
+{
+    c3.r = c3.g = c3.b = 0xF0;
+    if (InfoMatrix_CheckRule((MenuGroupData *)infoMatrix->rules, 8, id))
+        Layout_DrawTextNamed(&infoMatrix->tabLayout, g_InfoMatrixFont04Part, (const Vec2 *)&g_InfoMatrixTextSize,
+            infoMatrix->lines[2], (const Vec2 *)&v, 0x40, 3, c3.word, true);
+    else if (InfoMatrix_CheckRule((MenuGroupData *)infoMatrix->rules, 9, id))
+        Layout_DrawTextNamed(&infoMatrix->tabLayout, g_InfoMatrixFont04Part, (const Vec2 *)&g_InfoMatrixTextSize,
+            infoMatrix->lines[3], (const Vec2 *)&v, 0x40, 3, c3.word, true);
+}
+
+static inline void DrawFourthRuleLine(InfoMatrix *infoMatrix, int id, Pos2W &v, LayoutColor &c4)
+{
+    c4.r = c4.g = c4.b = 0xF0;
+    if (InfoMatrix_CheckRule((MenuGroupData *)infoMatrix->rules, 10, id))
+        Layout_DrawTextNamed(&infoMatrix->tabLayout, g_InfoMatrixFont05Part, (const Vec2 *)&g_InfoMatrixTextSize,
+            infoMatrix->lines[4], (const Vec2 *)&v, 0x40, 3, c4.word, true);
+    else if (InfoMatrix_CheckRule((MenuGroupData *)infoMatrix->rules, 11, id))
+        Layout_DrawTextNamed(&infoMatrix->tabLayout, g_InfoMatrixFont05Part, (const Vec2 *)&g_InfoMatrixTextSize,
+            infoMatrix->lines[5], (const Vec2 *)&v, 0x40, 3, c4.word, true);
+}
+
 void InfoMatrix_Update(InfoMatrix *infoMatrix)
 {
     InfoMatrix_CallState(&infoMatrix->state, infoMatrix);
@@ -2293,27 +2342,11 @@ void InfoMatrix_Update(InfoMatrix *infoMatrix)
             }
             {
                 LayoutColor c3 = Layout_GetPartColorNamed(&infoMatrix->tabLayout, g_InfoMatrixFont04Part);
-                c3.r = c3.g = c3.b = 0xF0;
-                if (InfoMatrix_CheckRule((MenuGroupData *)infoMatrix->rules, 8, id))
-                    Layout_DrawTextNamed(&infoMatrix->tabLayout, g_InfoMatrixFont04Part,
-                        (const Vec2 *)&g_InfoMatrixTextSize, infoMatrix->lines[2], (const Vec2 *)&v, 0x40, 3, c3.word,
-                        true);
-                else if (InfoMatrix_CheckRule((MenuGroupData *)infoMatrix->rules, 9, id))
-                    Layout_DrawTextNamed(&infoMatrix->tabLayout, g_InfoMatrixFont04Part,
-                        (const Vec2 *)&g_InfoMatrixTextSize, infoMatrix->lines[3], (const Vec2 *)&v, 0x40, 3, c3.word,
-                        true);
+                DrawThirdRuleLine(infoMatrix, id, v, c3);
             }
             {
                 LayoutColor c4 = Layout_GetPartColorNamed(&infoMatrix->tabLayout, g_InfoMatrixFont05Part);
-                c4.r = c4.g = c4.b = 0xF0;
-                if (InfoMatrix_CheckRule((MenuGroupData *)infoMatrix->rules, 10, id))
-                    Layout_DrawTextNamed(&infoMatrix->tabLayout, g_InfoMatrixFont05Part,
-                        (const Vec2 *)&g_InfoMatrixTextSize, infoMatrix->lines[4], (const Vec2 *)&v, 0x40, 3, c4.word,
-                        true);
-                else if (InfoMatrix_CheckRule((MenuGroupData *)infoMatrix->rules, 11, id))
-                    Layout_DrawTextNamed(&infoMatrix->tabLayout, g_InfoMatrixFont05Part,
-                        (const Vec2 *)&g_InfoMatrixTextSize, infoMatrix->lines[5], (const Vec2 *)&v, 0x40, 3, c4.word,
-                        true);
+                DrawFourthRuleLine(infoMatrix, id, v, c4);
             }
         }
     }
@@ -2333,15 +2366,7 @@ void InfoMatrix_Update(InfoMatrix *infoMatrix)
         Layout_GetPartPos(&infoMatrix->tabLayout, part, (Vec2 *)&p);
         for (int i = 0; i < 8; i++)
             Hide(&infoMatrix->numbers[i]);
-        for (int i = 0; i < 8; i++) {
-            Show(&infoMatrix->numbers[i]);
-            int col = c.word;
-            if (i == sb->chara)
-                col = Rgba(0x0D, 0x30, 0x48, c.a);
-            SetCol(&infoMatrix->numbers[i], col);
-            (*(Pos2W *)&infoMatrix->numbers[i].pos) = p;
-            p.y += 21.0f;
-        }
+        ShowCharaNumbers(infoMatrix, sb, c, p);
     }
     {
         LayoutColor c = Layout_GetPartColorNamed(&infoMatrix->tabLayout, g_InfoMatrixMtxRank00Part);

@@ -3128,6 +3128,34 @@ static inline void ClearCmdParts(BattleHud *hud, Pos3 &pos, LayoutColor &col, Ba
             0x1F400AB, 0, 12, true, true);
 }
 
+static inline void ColorEnemyCmd(BattleHud *hud, int n, int res, LayoutColor &c)
+{
+    c = Layout_GetPartColorNamed((Layout *)hud, g_EnemyCmdBgParts[n]);
+    if (res == 0)
+        c = BattleHud_GetCmdColor(hud, 2, c.a);
+    else if (res == 1)
+        c = BattleHud_GetCmdColor(hud, 1, c.a);
+    else if (res == 2)
+        c = BattleHud_GetCmdColor(hud, 3, c.a);
+    else
+        c = BattleHud_GetCmdColor(hud, 4, c.a);
+    Layout_SetPartColorNamed((Layout *)hud, g_EnemyCmdBgParts[n], c);
+}
+
+static inline void ColorPlayerCmd(BattleHud *hud, int n, int res, LayoutColor &c)
+{
+    c = Layout_GetPartColorNamed((Layout *)hud, g_PlayerCmdBgParts[n]);
+    if (res == 0)
+        c = BattleHud_GetCmdColor(hud, 1, c.a);
+    else if (res == 1)
+        c = BattleHud_GetCmdColor(hud, 2, c.a);
+    else if (res == 2)
+        c = BattleHud_GetCmdColor(hud, 3, c.a);
+    else
+        c = BattleHud_GetCmdColor(hud, 4, c.a);
+    Layout_SetPartColorNamed((Layout *)hud, g_PlayerCmdBgParts[n], c);
+}
+
 extern void BattleHud_DrawCmdPanel(BattleHud *hud)
 {
     Pos3 pos;
@@ -3405,16 +3433,7 @@ extern void BattleHud_DrawCmdPanel(BattleHud *hud)
             } else {
                 if (j == 1) {
                     LayoutColor c;
-                    c = Layout_GetPartColorNamed((Layout *)hud, g_EnemyCmdBgParts[n]);
-                    if (res == 0)
-                        c = BattleHud_GetCmdColor(hud, 2, c.a);
-                    else if (res == 1)
-                        c = BattleHud_GetCmdColor(hud, 1, c.a);
-                    else if (res == 2)
-                        c = BattleHud_GetCmdColor(hud, 3, c.a);
-                    else
-                        c = BattleHud_GetCmdColor(hud, 4, c.a);
-                    Layout_SetPartColorNamed((Layout *)hud, g_EnemyCmdBgParts[n], c);
+                    ColorEnemyCmd(hud, n, res, c);
                     if (hid[1]) {
                         Layout_SetPartNamed((Layout *)hud, g_EnemyCmdIconParts[n], 0x1F40045);
                         Layout_SetPartNamed((Layout *)hud, g_EnemyCmdParts[n], 0x1F400BB);
@@ -3440,16 +3459,7 @@ extern void BattleHud_DrawCmdPanel(BattleHud *hud)
                     }
                 } else if (j == 0) {
                     LayoutColor c;
-                    c = Layout_GetPartColorNamed((Layout *)hud, g_PlayerCmdBgParts[n]);
-                    if (res == 0)
-                        c = BattleHud_GetCmdColor(hud, 1, c.a);
-                    else if (res == 1)
-                        c = BattleHud_GetCmdColor(hud, 2, c.a);
-                    else if (res == 2)
-                        c = BattleHud_GetCmdColor(hud, 3, c.a);
-                    else
-                        c = BattleHud_GetCmdColor(hud, 4, c.a);
-                    Layout_SetPartColorNamed((Layout *)hud, g_PlayerCmdBgParts[n], c);
+                    ColorPlayerCmd(hud, n, res, c);
                     if (hid[0]) {
                         Layout_SetPartNamed((Layout *)hud, g_PlayerCmdIconParts[n], 0x1F40045);
                         Layout_SetPartNamed((Layout *)hud, g_PlayerCmdParts[n], 0x1F400BB);
@@ -3678,6 +3688,34 @@ static inline void UpdateSupportLayout(BattleHud *battleHud)
     ScrollBar_Update(&battleHud->scrollBar);
 }
 
+static inline void CheckSupportCost(Battle *battle, int id, bool &over, int &cost, int &can)
+{
+    if (SkillData_Get04(id) == 3)
+        can = Battle_CanUseHougu(0);
+    if (can) {
+        SpendMp(battle, -Battle_GetCmdMpCost(battle, 0, battle->actionIdx));
+        if (BattleCmd_IsHougu(AtI(battle->side[0].cmd, battle->actionIdx)) && battle->side[0].houguCount > 0)
+            battle->side[0].houguCount--;
+    }
+    if (BattleUnit_Mp(0) - cost < 0) {
+        cost = 0;
+        over = true;
+    }
+}
+
+static inline void SwitchSupportKind(BattleHud *battleHud)
+{
+    if (IsPressed(PAD_L) || IsPressed(PAD_LEFT)) {
+        if (--battleHud->supportKind < 0)
+            battleHud->supportKind = 2;
+    } else if (IsPressed(PAD_R) || IsPressed(PAD_RIGHT)) {
+        if (++battleHud->supportKind >= 3)
+            battleHud->supportKind = 0;
+    }
+    g_BattleHelpVisible = 0;
+    UpdateSupportPlay(15, false);
+}
+
 void BattleHud_UpdateSupport(BattleHud *battleHud)
 {
     g_HudMpDrain = 0.0f;
@@ -3690,15 +3728,7 @@ void BattleHud_UpdateSupport(BattleHud *battleHud)
                 UpdateSupportPlay(5, true);
             } else if (IsPressed(PAD_L) || IsPressed(PAD_R) || IsPressed(PAD_LEFT) || IsPressed(PAD_RIGHT)) {
                 ScrollBarState *old = &battleHud->scrollStates[n];
-                if (IsPressed(PAD_L) || IsPressed(PAD_LEFT)) {
-                    if (--battleHud->supportKind < 0)
-                        battleHud->supportKind = 2;
-                } else if (IsPressed(PAD_R) || IsPressed(PAD_RIGHT)) {
-                    if (++battleHud->supportKind >= 3)
-                        battleHud->supportKind = 0;
-                }
-                g_BattleHelpVisible = 0;
-                UpdateSupportPlay(15, false);
+                SwitchSupportKind(battleHud);
                 Vec2A p;
                 p.x = 0.0f;
                 p.y = battleHud->supportRow[battleHud->supportKind] * 21;
@@ -3733,18 +3763,7 @@ void BattleHud_UpdateSupport(BattleHud *battleHud)
                                 bool over = false;
                                 int cost = Skill_GetMpCost(id, unit->actor, false);
                                 int can = 1;
-                                if (SkillData_Get04(id) == 3)
-                                    can = Battle_CanUseHougu(0);
-                                if (can) {
-                                    SpendMp(battle, -Battle_GetCmdMpCost(battle, 0, battle->actionIdx));
-                                    if (BattleCmd_IsHougu(AtI(battle->side[0].cmd, battle->actionIdx)) &&
-                                        battle->side[0].houguCount > 0)
-                                        battle->side[0].houguCount--;
-                                }
-                                if (BattleUnit_Mp(0) - cost < 0) {
-                                    cost = 0;
-                                    over = true;
-                                }
+                                CheckSupportCost(battle, id, over, cost, can);
                                 if (can) {
                                     int kind = 0x20;
                                     if (SkillData_Get04(id) != 3)

@@ -93,6 +93,33 @@ static inline void GetFloor(int *mode, int *sub)
     }
 }
 
+static inline void BuildServantBustPath(char *p, const int &mode, const int &sub)
+{
+    if (mode == 17) {
+        sprintf(p, (const char *)BustTex_GetPath(0x5A), sub);
+    } else if (mode == 18) {
+        sprintf(p, (const char *)BustTex_GetPath(0x5B), sub);
+    } else if (mode == 19) {
+        sprintf(p, (const char *)BustTex_GetPath(0x5C), sub);
+    } else {
+        sprintf(p, (const char *)BustTex_GetPath(0x7F), sub);
+    }
+}
+
+static inline void BuildServantCostumePath(char *p, int &mode)
+{
+    mode = g_Save.servantId;
+    if (mode == 17) {
+        sprintf(p, "chr/%s/0005_%d.mob.txb", "ner", g_Save.servantCostume);
+    } else if (mode == 18) {
+        sprintf(p, "chr/%s/0005_%d.mob.txb", "emi", g_Save.servantCostume);
+    } else if (mode == 19) {
+        sprintf(p, "chr/%s/0005_%d.mob.txb", "tam", g_Save.servantCostume);
+    } else {
+        sprintf(p, "chr/%s/0005_%d.mob.txb", "gil", g_Save.servantCostume);
+    }
+}
+
 void BustTex_BuildFieldPath(char *p, unsigned int size, int kind)
 {
     int mode, sub;
@@ -100,15 +127,7 @@ void BustTex_BuildFieldPath(char *p, unsigned int size, int kind)
     memset(p, 0, size);
     switch (kind) {
     case 0:
-        if (mode == 17) {
-            sprintf(p, (const char *)BustTex_GetPath(0x5A), sub);
-        } else if (mode == 18) {
-            sprintf(p, (const char *)BustTex_GetPath(0x5B), sub);
-        } else if (mode == 19) {
-            sprintf(p, (const char *)BustTex_GetPath(0x5C), sub);
-        } else {
-            sprintf(p, (const char *)BustTex_GetPath(0x7F), sub);
-        }
+        BuildServantBustPath(p, mode, sub);
         break;
     case 1:
         sprintf(p, (const char *)BustTex_GetPath(0x69), Var_Get(VAR_SAKURA_COSTUME));
@@ -228,16 +247,7 @@ void BustTex_BuildFieldPath(char *p, unsigned int size, int kind)
         sprintf(p, "%s", BustTex_GetPath(0x6C));
         break;
     case 40:
-        mode = g_Save.servantId;
-        if (mode == 17) {
-            sprintf(p, "chr/%s/0005_%d.mob.txb", "ner", g_Save.servantCostume);
-        } else if (mode == 18) {
-            sprintf(p, "chr/%s/0005_%d.mob.txb", "emi", g_Save.servantCostume);
-        } else if (mode == 19) {
-            sprintf(p, "chr/%s/0005_%d.mob.txb", "tam", g_Save.servantCostume);
-        } else {
-            sprintf(p, "chr/%s/0005_%d.mob.txb", "gil", g_Save.servantCostume);
-        }
+        BuildServantCostumePath(p, mode);
     case 41:
         break;
     case 42:

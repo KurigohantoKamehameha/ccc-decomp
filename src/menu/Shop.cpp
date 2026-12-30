@@ -1435,6 +1435,70 @@ static inline void MoveItemCursor(Shop *shop, ShopParams &r, int n, int m, unsig
     }
 }
 
+static inline void ChooseItemToSell(Shop *shop, ShopParams &r, ItemParam *&it, int &n)
+{
+    if (Item_GetOwned(r.scroll + r.row, (const ItemParam **)&it, &n)) {
+        if (Shop_CanSellItem((ItemParam *)it) == 1) {
+            r.itemCategory = it->category;
+            r.itemId = it->id;
+            r.quantity = 1;
+            Se_Play(SE_CONFIRM);
+            Shop_SetPhase(&shop->state, 6);
+        } else {
+            Se_Play(SE_REFUSED);
+        }
+    }
+}
+
+static inline void LeaveItemConfirm(Shop *shop)
+{
+    shop->confirmOpen = 1;
+    if (Layout_IsMotionStop(&shop->listLayout)) {
+        ShopParams r = shop->params;
+        r.itemCategory = -1;
+        r.itemId = -1;
+        r.quantity = 1;
+        Shop_SetParam(&shop->state, &r);
+        Shop_SetPhase(&shop->state, 1);
+    }
+}
+
+static inline void WaitForItemListOpen(Shop *shop)
+{
+    shop->itemListReady = 1;
+    if (Layout_IsMotionStop(&shop->listLayout)) {
+        ShopParams *shopParams = &shop->params;
+        if (shopParams->selling == 0)
+            Shop_SetPhase(&shop->state, 3);
+        else
+            Shop_SetPhase(&shop->state, 4);
+    }
+}
+
+static inline void WaitForItemListMotion(Shop *shop)
+{
+    shop->itemListReady = 1;
+    if (Layout_IsMotionStop(&shop->listLayout)) {
+        ShopParams *shopParams = &shop->params;
+        if (shopParams->itemCategory < 0 && shopParams->itemId < 0)
+            Shop_SetState(&shop->state, Shop_UpdateCategoryMenu_method, 0);
+        else
+            Shop_SetPhase(&shop->state, 10);
+    }
+}
+
+static inline void WaitForItemConfirm(Shop *shop)
+{
+    if (Layout_IsMotionStop(&shop->listLayout)) {
+        ShopParams *shopParams = &shop->params;
+        if (shopParams->selling == 0)
+            Shop_SetPhase(&shop->state, 12);
+        else
+            Shop_SetPhase(&shop->state, 13);
+    }
+    shop->confirmOpen = 1;
+}
+
 void Shop_UpdateItemList(Shop *shop)
 {
     for (int i = 0; i < 7; i++) {
@@ -1455,14 +1519,7 @@ void Shop_UpdateItemList(Shop *shop)
         Shop_ApplyTransaction(&shop->slot);
         break;
     case 2:
-        shop->itemListReady = 1;
-        if (Layout_IsMotionStop(&shop->listLayout)) {
-            ShopParams *shopParams = &shop->params;
-            if (shopParams->selling == 0)
-                Shop_SetPhase(&shop->state, 3);
-            else
-                Shop_SetPhase(&shop->state, 4);
-        }
+        WaitForItemListOpen(shop);
         break;
     case 3: {
         shop->itemListReady = 1;
@@ -1521,17 +1578,7 @@ void Shop_UpdateItemList(Shop *shop)
         if (MenuInput_IsCirclePressed(-1)) {
             ItemParam *it = 0;
             int n = 0;
-            if (Item_GetOwned(r.scroll + r.row, (const ItemParam **)&it, &n)) {
-                if (Shop_CanSellItem((ItemParam *)it) == 1) {
-                    r.itemCategory = it->category;
-                    r.itemId = it->id;
-                    r.quantity = 1;
-                    Se_Play(SE_CONFIRM);
-                    Shop_SetPhase(&shop->state, 6);
-                } else {
-                    Se_Play(SE_REFUSED);
-                }
-            }
+            ChooseItemToSell(shop, r, it, n);
         } else if (MenuInput_IsCrossPressed(1)) {
             Shop_SetPhase(&shop->state, 5);
             r.itemCategory = -1;
@@ -1568,14 +1615,7 @@ void Shop_UpdateItemList(Shop *shop)
         Shop_SetPhase(&shop->state, 7);
         break;
     case 7:
-        shop->itemListReady = 1;
-        if (Layout_IsMotionStop(&shop->listLayout)) {
-            ShopParams *shopParams = &shop->params;
-            if (shopParams->itemCategory < 0 && shopParams->itemId < 0)
-                Shop_SetState(&shop->state, Shop_UpdateCategoryMenu_method, 0);
-            else
-                Shop_SetPhase(&shop->state, 10);
-        }
+        WaitForItemListMotion(shop);
         break;
     case 8:
         shop->itemListReady = 1;
@@ -1599,14 +1639,7 @@ void Shop_UpdateItemList(Shop *shop)
         shop->cursorPart = mark;
         break;
     case 11:
-        if (Layout_IsMotionStop(&shop->listLayout)) {
-            ShopParams *shopParams = &shop->params;
-            if (shopParams->selling == 0)
-                Shop_SetPhase(&shop->state, 12);
-            else
-                Shop_SetPhase(&shop->state, 13);
-        }
-        shop->confirmOpen = 1;
+        WaitForItemConfirm(shop);
         break;
     case 12: {
         ShopParams *shopParams = &shop->params;
@@ -1694,15 +1727,7 @@ void Shop_UpdateItemList(Shop *shop)
         Shop_SetPhase(&shop->state, 15);
         break;
     case 15:
-        shop->confirmOpen = 1;
-        if (Layout_IsMotionStop(&shop->listLayout)) {
-            ShopParams r = shop->params;
-            r.itemCategory = -1;
-            r.itemId = -1;
-            r.quantity = 1;
-            Shop_SetParam(&shop->state, &r);
-            Shop_SetPhase(&shop->state, 1);
-        }
+        LeaveItemConfirm(shop);
         break;
     }
 }
@@ -1829,6 +1854,85 @@ static inline void HideEquipList(Shop *shop)
     shop->confirmOpen = 0;
 }
 
+FORCE_INLINE void OpenEquipSlots(Shop *shop)
+{
+    ShopParams r = shop->params;
+    r.fC = 0;
+    r.f5A = 1;
+    Shop_SetParam(&shop->state, &r);
+    shop->cursorPart = g_ShopSharCsr00Part;
+    Pos2 p(0.0f, r.fC * 23.0f);
+    Layout_SetPartOffsetNamed(&shop->listLayout, g_ShopEquipListShar32x3200Part, (const Vec2 *)&p);
+    Layout_SetPartOffsetNamed(&shop->listLayout, shop->cursorPart, (const Vec2 *)&p);
+    Layout_PlayMotion(&shop->listLayout, 3, 1, 0);
+    Shop_SetPhase(&shop->state, 22);
+}
+
+static inline void ChooseEquipToSell(Shop *shop, ShopParams &r, EquipParam *&it, int &n)
+{
+    if (Equip_GetOwned(r.scroll + r.row, (const EquipParam **)&it, (int)&n)) {
+        if (Shop_CanSellEquip((int *)it)) {
+            r.itemCategory = it->category;
+            r.itemId = it->id;
+            r.quantity = 1;
+            Se_Play(SE_CONFIRM);
+            Shop_SetPhase(&shop->state, 6);
+        } else {
+            Se_Play(SE_REFUSED);
+        }
+    }
+}
+
+static inline void HandleEquipYesNo(Shop *shop, ShopParams &r)
+{
+    if (MenuInput_IsCirclePressed(3)) {
+        if (r.f8 == 0)
+            Shop_SetPhase(&shop->state, 17);
+        else
+            Shop_SetPhase(&shop->state, 18);
+    } else if (MenuInput_IsCrossPressed(1)) {
+        r.f8 = 1;
+    } else if (MenuInput_IsUpDownPressed()) {
+        r.f8 = !r.f8;
+    }
+}
+
+static inline void WaitForEquipListOpen(Shop *shop)
+{
+    shop->equipListReady = 1;
+    if (Layout_IsMotionStop(&shop->listLayout)) {
+        ShopParams *shopParams = &shop->params;
+        if (shopParams->selling == 0)
+            Shop_SetPhase(&shop->state, 3);
+        else
+            Shop_SetPhase(&shop->state, 4);
+    }
+}
+
+static inline void WaitForEquipListMotion(Shop *shop)
+{
+    shop->equipListReady = 1;
+    if (Layout_IsMotionStop(&shop->listLayout)) {
+        ShopParams *shopParams = &shop->params;
+        if (shopParams->itemCategory < 0 && shopParams->itemId < 0)
+            Shop_SetState(&shop->state, Shop_UpdateCategoryMenu_method, 0);
+        else
+            Shop_SetPhase(&shop->state, 8);
+    }
+}
+
+static inline void WaitForEquipConfirm(Shop *shop)
+{
+    if (Layout_IsMotionStop(&shop->listLayout)) {
+        ShopParams *shopParams = &shop->params;
+        if (shopParams->selling == 0)
+            Shop_SetPhase(&shop->state, 10);
+        else
+            Shop_SetPhase(&shop->state, 11);
+    }
+    shop->confirmOpen = 1;
+}
+
 void Shop_UpdateEquipList(Shop *shop)
 {
     HideEquipList(shop);
@@ -1843,14 +1947,7 @@ void Shop_UpdateEquipList(Shop *shop)
         Shop_ApplyTransaction(&shop->slot);
         break;
     case 2:
-        shop->equipListReady = 1;
-        if (Layout_IsMotionStop(&shop->listLayout)) {
-            ShopParams *shopParams = &shop->params;
-            if (shopParams->selling == 0)
-                Shop_SetPhase(&shop->state, 3);
-            else
-                Shop_SetPhase(&shop->state, 4);
-        }
+        WaitForEquipListOpen(shop);
         break;
     case 3: {
         shop->equipListReady = 1;
@@ -1906,17 +2003,7 @@ void Shop_UpdateEquipList(Shop *shop)
         if (MenuInput_IsCirclePressed(-1)) {
             EquipParam *it = 0;
             int n = 0;
-            if (Equip_GetOwned(r.scroll + r.row, (const EquipParam **)&it, (int)&n)) {
-                if (Shop_CanSellEquip((int *)it)) {
-                    r.itemCategory = it->category;
-                    r.itemId = it->id;
-                    r.quantity = 1;
-                    Se_Play(SE_CONFIRM);
-                    Shop_SetPhase(&shop->state, 6);
-                } else {
-                    Se_Play(SE_REFUSED);
-                }
-            }
+            ChooseEquipToSell(shop, r, it, n);
         } else if (MenuInput_IsCrossPressed(1)) {
             Shop_SetPhase(&shop->state, 5);
             r.itemCategory = -1;
@@ -1954,14 +2041,7 @@ void Shop_UpdateEquipList(Shop *shop)
         Shop_SetPhase(&shop->state, 7);
         break;
     case 7:
-        shop->equipListReady = 1;
-        if (Layout_IsMotionStop(&shop->listLayout)) {
-            ShopParams *shopParams = &shop->params;
-            if (shopParams->itemCategory < 0 && shopParams->itemId < 0)
-                Shop_SetState(&shop->state, Shop_UpdateCategoryMenu_method, 0);
-            else
-                Shop_SetPhase(&shop->state, 8);
-        }
+        WaitForEquipListMotion(shop);
         break;
     case 8: {
         Layout_PlayMotion(&shop->listLayout, 1, 1, 0);
@@ -1972,14 +2052,7 @@ void Shop_UpdateEquipList(Shop *shop)
         break;
     }
     case 9:
-        if (Layout_IsMotionStop(&shop->listLayout)) {
-            ShopParams *shopParams = &shop->params;
-            if (shopParams->selling == 0)
-                Shop_SetPhase(&shop->state, 10);
-            else
-                Shop_SetPhase(&shop->state, 11);
-        }
-        shop->confirmOpen = 1;
+        WaitForEquipConfirm(shop);
         break;
     case 10: {
         ShopParams r = shop->params;
@@ -2093,16 +2166,7 @@ void Shop_UpdateEquipList(Shop *shop)
         break;
     case 16: {
         ShopParams r = shop->params;
-        if (MenuInput_IsCirclePressed(3)) {
-            if (r.f8 == 0)
-                Shop_SetPhase(&shop->state, 17);
-            else
-                Shop_SetPhase(&shop->state, 18);
-        } else if (MenuInput_IsCrossPressed(1)) {
-            r.f8 = 1;
-        } else if (MenuInput_IsUpDownPressed()) {
-            r.f8 = !r.f8;
-        }
+        HandleEquipYesNo(shop, r);
         Shop_SetParam(&shop->state, &r);
         Pos2 p(0.0f, r.f8 * 19.0f);
         Layout_SetPartOffsetNamed(&shop->listLayout, g_ShopShar32x3203Part, (const Vec2 *)&p);
@@ -2131,16 +2195,7 @@ void Shop_UpdateEquipList(Shop *shop)
             Shop_SetPhase(&shop->state, 1);
         break;
     case 21: {
-        ShopParams r = shop->params;
-        r.fC = 0;
-        r.f5A = 1;
-        Shop_SetParam(&shop->state, &r);
-        shop->cursorPart = g_ShopSharCsr00Part;
-        Pos2 p(0.0f, r.fC * 23.0f);
-        Layout_SetPartOffsetNamed(&shop->listLayout, g_ShopEquipListShar32x3200Part, (const Vec2 *)&p);
-        Layout_SetPartOffsetNamed(&shop->listLayout, shop->cursorPart, (const Vec2 *)&p);
-        Layout_PlayMotion(&shop->listLayout, 3, 1, 0);
-        Shop_SetPhase(&shop->state, 22);
+        OpenEquipSlots(shop);
         break;
     }
     case 22:
