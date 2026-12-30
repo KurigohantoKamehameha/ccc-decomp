@@ -44,10 +44,15 @@ extern int g_GalleryPage3[1];
 extern int g_GalleryPage4[1];
 extern int g_GalleryPage5[1];
 extern int g_GalleryMovies[1];
-extern char s_pack_gallery[1], s_pack_gallery_pak[];
-extern const ScreenStateFunc Gallery_LoadAssets_method, Gallery_UpdateSelect_method, Gallery_Unload_method,
-    Gallery_ReleasePack_method, Gallery_Finish_method;
-extern const char s_movie_demo_02d_pmf[1], s_s_pak[1];
+extern char s_pack_gallery[1];
+extern char s_pack_gallery_pak[];
+extern const ScreenStateFunc Gallery_LoadAssets_method;
+extern const ScreenStateFunc Gallery_UpdateSelect_method;
+extern const ScreenStateFunc Gallery_Unload_method;
+extern const ScreenStateFunc Gallery_ReleasePack_method;
+extern const ScreenStateFunc Gallery_Finish_method;
+extern const char s_movie_demo_02d_pmf[1];
+extern const char s_s_pak[1];
 }
 
 bool Gallery_Open(void)

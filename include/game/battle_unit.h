@@ -6,6 +6,10 @@
 #include "game/flag_funcs.h"
 #include "game/vec.h"
 
+#ifdef __cplusplus
+#include "game/unit_events.h"
+#endif
+
 #ifndef UNIT_LIST
 #define UNIT_LIST(type, name) int name
 #endif

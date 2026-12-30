@@ -3,11 +3,9 @@
 
 #include "game/bool.h"
 
-extern "C" {
 #include "game/actor.h"
 #include "game/battle_unit.h"
 #include "game/flag_funcs.h"
-}
 
 struct Effects { EffectGroup groups[7]; };
 

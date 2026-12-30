@@ -28,11 +28,6 @@
 #include "game/story_flags.h"
 
 extern "C" {
-enum E4 {
-    E40,
-    E41
-};
-
 struct Q {
     int a, b, c, d, e;
     unsigned char f, g, h;

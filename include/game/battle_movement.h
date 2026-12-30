@@ -1,9 +1,9 @@
 #ifndef GAME_BATTLE_MOVEMENT_H
 #define GAME_BATTLE_MOVEMENT_H
 
-extern "C" {
 #include "game/battle.h"
 
+extern "C" {
 struct __attribute__((aligned(16))) UnitPosition {
     float x, y, z;
     UnitPosition() {}

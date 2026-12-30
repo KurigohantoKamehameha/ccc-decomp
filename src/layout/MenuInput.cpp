@@ -287,10 +287,6 @@ bool MenuInput_IsRPressed(bool playSe)
     return pressed;
 }
 
-struct Slot {
-    int a, n;
-};
-
 bool MenuInput_IsUpRepeat(bool playSe)
 {
     bool r = ((unsigned char)(((Pad *)&g_Pad)->btn[2].pressed == 0) ||

@@ -59,15 +59,9 @@ void BattleEffectLoader_RequestCommon(BattleEffectLoader *loader)
     Pak_Request((const char *)r0, 0, -1, 0, 0);
 }
 
-struct S {
-    char pad[0x3AC];
-    unsigned char v;
-};
-
-unsigned char BattleEffectLoader_IsCommonLoaded(void *sArg)
+unsigned char BattleEffectLoader_IsCommonLoaded(BattleEffectLoader *loader)
 {
-    S *s = (S *)sArg;
-    return s->v;
+    return loader->commonLoaded;
 }
 
 void BattleEffectLoader_ReopenPacks(BattleEffectLoader *loader)
@@ -98,59 +92,41 @@ void BattleEffectLoader_ReleaseVs(BattleEffectLoader *loader)
     Pak_Release(r0);
 }
 
-struct S1 {
-    char pad0[0x390];
-    int fields;
-};
-
-void BattleEffectLoader_RequestField(void *p0Arg, int map, int arg2)
+void BattleEffectLoader_RequestField(BattleEffectLoader *loader, int map, int arg2)
 {
-    S1 *p0 = (S1 *)p0Arg;
-    if (p0->fields == 0) {
+    if (loader->fields[0] == 0) {
         return;
     }
-    FieldMap_RequestPak((FieldMap *)p0->fields, map);
+    FieldMap_RequestPak(loader->fields[0], map);
 }
 
-typedef struct O {
-    char p[0x390];
-    void *slot[3];
-} O;
-
-void BattleEffectLoader_RequestHouguFields(void *loader)
+void BattleEffectLoader_RequestHouguFields(BattleEffectLoader *loader)
 {
     int i;
     int k;
     for (i = 1; i < 3; i++) {
-        if (((O *)loader)->slot[i] && (k = BattleEffectLoader_FindHouguFieldId((int)((O *)loader), i != 1)) != -1)
-            FieldMap_RequestPak((FieldMap *)(((O *)loader)->slot[i]), k);
+        if (loader->fields[i] && (k = BattleEffectLoader_FindHouguFieldId((int)loader, i != 1)) != -1)
+            FieldMap_RequestPak(loader->fields[i], k);
     }
 }
 
-void BattleEffectLoader_ReleaseField(void *p0Arg)
+void BattleEffectLoader_ReleaseField(BattleEffectLoader *loader)
 {
-    S1 *p0 = (S1 *)p0Arg;
-    if (p0->fields == 0) {
+    if (loader->fields[0] == 0) {
         return;
     }
-    FieldMap_ReleasePak((FieldMap *)p0->fields);
+    FieldMap_ReleasePak(loader->fields[0]);
 }
 
-struct GetFieldView {
-    char pad0[0x390];
-    int fields[1];
-};
-
-int BattleEffectLoader_GetField(void *p0Arg, int p1, int arg2)
+int BattleEffectLoader_GetField(BattleEffectLoader *loader, int slot, int arg2)
 {
-    GetFieldView *p0 = (GetFieldView *)p0Arg;
-    if (p1 < 0) {
+    if (slot < 0) {
         return 0;
     }
-    if ((p1 < 3) == 0) {
+    if ((slot < 3) == 0) {
         return 0;
     }
-    return p0->fields[p1];
+    return (int)loader->fields[slot];
 }
 
 unsigned int BattleEffectLoader_GetFieldId(BattleEffectLoader *loader)
@@ -168,48 +144,24 @@ unsigned int BattleEffectLoader_GetFieldId(BattleEffectLoader *loader)
     return -1;
 }
 
-struct GetFieldSlotView {
-    char pad[0x39C];
-    int v;
-};
-
-int BattleEffectLoader_GetFieldSlot(void *sArg)
+int BattleEffectLoader_GetFieldSlot(BattleEffectLoader *loader)
 {
-    GetFieldSlotView *loader = (GetFieldSlotView *)sArg;
-    return loader->v;
+    return loader->fieldSlot;
 }
 
-struct GetBaseFieldSlotView {
-    char pad[0x3A0];
-    int v;
-};
-
-int BattleEffectLoader_GetBaseFieldSlot(void *sArg)
+int BattleEffectLoader_GetBaseFieldSlot(BattleEffectLoader *loader)
 {
-    GetBaseFieldSlotView *loader = (GetBaseFieldSlotView *)sArg;
-    return loader->v;
+    return loader->baseFieldSlot;
 }
 
-struct SetFieldSlotView {
-    char pad[0x39C];
-    int v;
-};
-
-void BattleEffectLoader_SetFieldSlot(void *sArg, int x, int arg2)
+void BattleEffectLoader_SetFieldSlot(BattleEffectLoader *loader, int slot, int arg2)
 {
-    SetFieldSlotView *loader = (SetFieldSlotView *)sArg;
-    loader->v = x;
+    loader->fieldSlot = slot;
 }
 
-struct SetBaseFieldSlotView {
-    char pad[0x3A0];
-    int v;
-};
-
-void BattleEffectLoader_SetBaseFieldSlot(void *sArg, int x, int arg2)
+void BattleEffectLoader_SetBaseFieldSlot(BattleEffectLoader *loader, int slot, int arg2)
 {
-    SetBaseFieldSlotView *loader = (SetBaseFieldSlotView *)sArg;
-    loader->v = x;
+    loader->baseFieldSlot = slot;
 }
 
 void BattleEffectLoader_SetHouguFieldIds(BattleEffectLoader *loader, int *ids, unsigned int count, int unused)
@@ -222,26 +174,19 @@ void BattleEffectLoader_SetHouguFieldIds(BattleEffectLoader *loader, int *ids, u
     }
 }
 
-typedef struct LoadHouguFieldsView {
-    char p[0x3A4];
-    int ids[2];
-    char x;
-    unsigned char done;
-} LoadHouguFieldsView;
-
-void BattleEffectLoader_LoadHouguFields(void *s)
+void BattleEffectLoader_LoadHouguFields(BattleEffectLoader *loader)
 {
-    if (!((LoadHouguFieldsView *)s)->done) {
+    if (!loader->houguFieldsLoaded) {
         unsigned int i;
         void *p;
         for (i = 0; i < 2; i++) {
-            int id = ((LoadHouguFieldsView *)s)->ids[i];
+            int id = loader->houguFieldIds[i];
             if (id >= 0) {
                 if (id == 0xAA || id == 0xAB || id == 0xAC || id == 0xAD || id == 0xAE || id == 0xAF) {
                     BattleEffect_SetFieldSlot(i + 1);
                     p = (void *)BattleEffect_GetField(i + 1);
                     if (p)
-                        FieldMap_Load(p, ((LoadHouguFieldsView *)s)->ids[i], 0, 0);
+                        FieldMap_Load(p, loader->houguFieldIds[i], 0, 0);
                 }
             }
         }
@@ -249,25 +194,20 @@ void BattleEffectLoader_LoadHouguFields(void *s)
         p = (void *)BattleEffect_GetField(0);
         if (p)
             FieldMap_RestoreBloom((FieldMap *)p);
-        ((LoadHouguFieldsView *)s)->done = 1;
+        loader->houguFieldsLoaded = 1;
     }
 }
-
-typedef struct Slots {
-    char p[8];
-    int id[4];
-} Slots;
 
 short BattleEffectLoader_FindHouguFieldId(int unused, int slot)
 {
     Battle *battle = Battle_Get();
-    Slots *slots;
+    int *id;
     int i;
     if (battle) {
         int *p;
-        slots = ((Slots *)&battle->battleId);
+        id = &battle->battleId;
         i = 0;
-        p = slots->id;
+        p = id + 2;
         for (; i < 4; i++, p++) {
             int id = *p;
             if (id != -1 && i == slot) {

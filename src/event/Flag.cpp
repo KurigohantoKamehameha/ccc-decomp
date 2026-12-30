@@ -2,6 +2,9 @@
 #include "game/flag_funcs.h"
 #include "game/flag_ranges.h"
 #include "game/save.h"
+#include "game/story_funcs.h"
+#include "game/story_vars.h"
+#include "game/var_funcs.h"
 
 #define g_Flags ((unsigned int *)0x08B28E4C)
 
@@ -195,4 +198,12 @@ void Flag_Split(unsigned int id, int *index, int *bit)
 void Flag_SetObject(int index, int enabled)
 {
     Flag_Set(index + FLAGS_OBJECT, enabled);
+}
+
+bool Story_IsEarly(void)
+{
+    bool early = true;
+    if (Var_Get(VAR_STORY_PROGRESS) >= 0x11DA)
+        early = false;
+    return early;
 }

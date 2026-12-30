@@ -3,6 +3,7 @@
 
 #include "game/bool.h"
 
+typedef struct BattleEffectLoader BattleEffectLoader;
 typedef struct BattleEffects BattleEffects;
 typedef struct Config Config;
 typedef struct Owner Owner;
@@ -12,7 +13,7 @@ extern "C" {
 #endif
 void BattleEffect_Close(void);
 Owner *BattleEffect_Ctor(Owner *owner, Config *config);
-void BattleEffect_Dtor(BattleEffects *effects, int flags);
+void BattleEffect_Dtor(BattleEffectLoader *effects, int flags);
 int BattleEffect_GetBaseFieldSlot(void);
 int BattleEffect_GetField(int p0);
 int BattleEffect_GetFieldId(void);
@@ -36,7 +37,7 @@ void BattleEffect_SetHouguFieldIds(int p0, int p1);
 void BattleEffect_StartLoad(void);
 void BattleEffect_Trap(void);
 void BattleEffect_UpdateCurrentLoad(void);
-void BattleEffect_UpdateLoad(void *p0Arg);
+void BattleEffect_UpdateLoad(BattleEffectLoader *loader);
 void BattleEffect_UpdateUnitPacks(void);
 #ifdef __cplusplus
 bool BattleEffect_Open(int config);

@@ -88,11 +88,6 @@ FieldStatus *StatusList_Add(int a, int id, int c, int d)
     return fieldStatus;
 }
 
-inline void *inline_fn()
-{
-    return *((void **)(((signed char *)(&g_StatusList)) + 4));
-}
-
 int StatusList_GetFlags(void)
 {
     int flags = 0;

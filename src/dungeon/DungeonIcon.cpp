@@ -8,6 +8,24 @@
 #include "game/path_funcs.h"
 #include "game/save.h"
 
+struct S1 {
+    int id;
+    int f4;
+    int f8;
+    int fC;
+    int f10;
+};
+
+void DungeonIconEntry_Ctor(void *p0Arg)
+{
+    S1 *p0 = (S1 *)p0Arg;
+    p0->id = -1;
+    p0->f4 = -1;
+    p0->f8 = 0;
+    p0->fC = 0;
+    p0->f10 = 0;
+}
+
 extern "C" {
 DungeonIcon DungeonIcon_Find(int id, int key, bool alt, unsigned char arg3)
 {

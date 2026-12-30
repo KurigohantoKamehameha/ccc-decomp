@@ -2,6 +2,7 @@
 #include "game/action_funcs.h"
 #include "game/actor.h"
 #include "game/actor_funcs.h"
+#include "game/array_funcs.h"
 #include "game/battle.h"
 #include "game/battle_effect_funcs.h"
 #include "game/battle_fade_globals.h"
@@ -12,6 +13,7 @@
 #include "game/battle_skills.h"
 #include "game/battle_unit_funcs.h"
 #include "game/battle_unit_globals.h"
+#include "game/bg_field_funcs.h"
 #include "game/cam_bank_funcs.h"
 #include "game/camera_globals.h"
 #include "game/cha_data_funcs.h"
@@ -57,6 +59,7 @@
 #include "game/story_funcs.h"
 #include "game/tex_bank_funcs.h"
 #include "game/types.h"
+#include "game/unit_events.h"
 #include "game/vec.h"
 #include "game/vec3_funcs.h"
 #include "game/vec_copy.h"
@@ -70,7 +73,8 @@ extern void BattleUnit_GetEffectMatrix(Mat4 *m, void *a);
 void BattleProp_SetMatrix(int, Mat4A *);
 extern const char s_chr_s_0004_mob[1], s_chr_s_0004_1d_mob[1], s_effect_battle_eb_sp_s_efp[1],
     s_battle_interface_s_hougu_dat[1], s_battle_interface_s_hougu_mob[1], s_battle_interface_s_0001_txb[1],
-    s_pack_btl_s_1d_hougu[1], s_pack_btl_s_hougu[1];
+    s_pack_btl_s_1d_hougu[1], s_pack_btl_s_hougu[1], s_battle_Script_chr_s_chrAct_dat[1], s_effect_battle_eb_s_efp[1],
+    s_chr_kia_kia_skull_psp_Im[1], s_chr_kia_kia_skull_mob[1], s_chr_kia_kia_skull_Imta[1];
 extern char s_e_shi_M[1], s_e_shi_M_IES_CULL_NONE[1];
 }
 
@@ -938,7 +942,7 @@ void BattleUnit_ClearEvents(BattleUnit *action, int arg1)
         BattleUnit_ChangeField(action, -1, 0);
     }
 
-    ((int *)g_BattleFadeEffect)[1] = ((int *)g_BattleFadeEffect)[0] = -1;
+    g_BattleFadeEffect->time = g_BattleFadeEffect->length = -1;
 
     BattleUnit_Hold(action, 0, 0, 0);
     BattleUnit_Hold(action, 0, 1, 0);
@@ -2397,44 +2401,26 @@ void BattleUnit_ResetWeapons(BattleUnit *unit, int arg1)
     }
 }
 
-struct Al {};
+struct ListMem {};
 
-inline int *Nw(const Al &, int n)
+inline void *NewNode(const ListMem &, int size)
 {
-    return (int *)Mem_New(n);
+    return Mem_New(size);
 }
 
-inline void Li2(int *p, int n, const Al &a)
+template <class T> inline void InitList(List<T> *list, const ListMem &)
 {
-    *p = 0;
-    int k = n;
-    int *q = Nw(Al(), k);
-    q[0] = (int)q;
-    q[1] = (int)q;
-    *p = (int)q;
+    list->head = 0;
+    int size = sizeof(TNode<T>);
+    TNode<T> *node = (TNode<T> *)NewNode(ListMem(), size);
+    node->next = node;
+    node->prev = node;
+    list->head = node;
 }
 
-inline void Li(int *p, int n)
+template <class T> inline void InitList(List<T> *list)
 {
-    Li2(p, n, Al());
-}
-
-inline void SetV(Vec3WA &o, float x, float y, float z)
-{
-    Vec3WA t;
-    t.x = x;
-    t.y = y;
-    t.z = z;
-    o = t;
-}
-
-inline Vec3WA Vz(float x, float y, float z)
-{
-    Vec3WA t;
-    t.x = x;
-    t.y = y;
-    t.z = z;
-    return t;
+    InitList(list, ListMem());
 }
 
 inline void Vs(Vec3WA *result)
@@ -2442,28 +2428,6 @@ inline void Vs(Vec3WA *result)
     Vec3WA t;
     t.x = t.y = t.z = 0.0f;
     *result = t;
-}
-
-inline void Vr(Vec3WA &q)
-{
-    Vec3WA t;
-    t.x = t.y = t.z = 0.0f;
-    q = t;
-}
-
-struct Q {
-    int n;
-    char p[0x18];
-    Vec3WA v;
-};
-
-inline void Vx(int *p, int n)
-{
-    Q *q = (Q *)p;
-    q->n = n;
-    Vec3WA t;
-    t.x = t.y = t.z = 0.0f;
-    q->v = t;
 }
 
 BattleUnit *BattleUnit_Ctor(BattleUnit *unit, int arg)
@@ -2482,7 +2446,7 @@ BattleUnit *BattleUnit_Ctor(BattleUnit *unit, int arg)
     unit->params.attackMod = unit->params.defenseMod = unit->params.critMod = unit->params.targetCritMod = 0.0f;
     unit->params.damageCut = unit->params.startHp = 0;
     unit->params.multiplier = -1.0f;
-    Li(&unit->pendingEntries, 0x2C);
+    InitList(&unit->pendingEntries);
     unit->hitSource = unit->hitDamage = 0;
     unit->hitAction = -1;
     unit->hitSound = unit->hitBone = unit->hitEffect = -1;
@@ -2490,36 +2454,36 @@ BattleUnit *BattleUnit_Ctor(BattleUnit *unit, int arg)
     unit->script = (void *)(unit->hitExtra = 0);
     unit->houguCond1 = unit->houguJoin1 = unit->houguCond2 = unit->houguJoin2 = unit->houguCond3 = unit->houguValue1 =
         unit->houguValue2 = unit->houguValue3 = 0;
-    Li(&unit->patterns, 0x6C);
-    Li(&unit->cameraEvents, 0x1C);
-    Li(&unit->events11DC, 0x20);
-    Li(&unit->events11E0, 0x18);
-    Li(&unit->events11E8, 0x14);
-    Li(&unit->events11EC, 0x18);
-    Li(&unit->effectEvents, 0x34);
-    Li(&unit->events11F4, 0x18);
-    Li(&unit->events11F8, 0x18);
-    Li(&unit->events11FC, 0x14);
-    Li(&unit->events1200, 0x14);
-    Li(&unit->handEvents, 0x18);
-    Li(&unit->weaponEvents, 0x18);
-    Li(&unit->events120C, 0x14);
-    Li(&unit->events1210, 0x14);
-    Li(&unit->events1214, 0x1C);
-    Li(&unit->events1218, 0x14);
-    Li(&unit->events121C, 0x20);
-    Li(&unit->events1220, 0x18);
-    Li(&unit->events1224, 0x18);
-    Li(&unit->events1228, 0x18);
-    Li(&unit->events122C, 0x14);
-    Li(&unit->moveEvents, 0x24);
-    Li(&unit->events1234, 0x1C);
-    Li(&unit->events1238, 0x1C);
-    Li(&unit->events123C, 0x20);
-    Li(&unit->textEvents, 0x74);
-    Li(&unit->events1244, 0x18);
+    InitList(&unit->patterns);
+    InitList(&unit->cameraEvents);
+    InitList(&unit->events11DC);
+    InitList(&unit->events11E0);
+    InitList(&unit->events11E8);
+    InitList(&unit->events11EC);
+    InitList(&unit->effectEvents);
+    InitList(&unit->events11F4);
+    InitList(&unit->events11F8);
+    InitList(&unit->events11FC);
+    InitList(&unit->events1200);
+    InitList(&unit->handEvents);
+    InitList(&unit->weaponEvents);
+    InitList(&unit->events120C);
+    InitList(&unit->events1210);
+    InitList(&unit->events1214);
+    InitList(&unit->events1218);
+    InitList(&unit->events121C);
+    InitList(&unit->events1220);
+    InitList(&unit->events1224);
+    InitList(&unit->events1228);
+    InitList(&unit->events122C);
+    InitList(&unit->moveEvents);
+    InitList(&unit->events1234);
+    InitList(&unit->events1238);
+    InitList(&unit->events123C);
+    InitList(&unit->textEvents);
+    InitList(&unit->events1244);
     unit->chainRateBonus = 0;
-    Li(&unit->messages, 0x50);
+    InitList(&unit->messages);
     Vec3WA *bq = &unit->skillHitPosition;
     unit->skillHitSound = unit->skillHitBone = unit->skillHitEffect = unit->skillHitAddsEffect = unit->skillHitAction =
         -1;
@@ -2540,8 +2504,8 @@ BattleUnit *BattleUnit_Ctor(BattleUnit *unit, int arg)
     unit->houguPack = 0;
     Layout_Init((Layout *)((int *)unit->layout));
     unit->downed = 0;
-    Li(&unit->files, 0xC);
-    Li(&unit->effectHandles, 0x1C);
+    InitList(&unit->files);
+    InitList(&unit->effectHandles);
     unit->fieldLink = 0;
     unit->patternIndex = -1;
     BattleUnit_Reset(unit, arg);
@@ -2666,5 +2630,293 @@ void BattleUnit_Update(BattleUnit *unit)
             Vfpu_Mat4Mul(&o, &m, &q);
             BattleProp_SetMatrix(unit->prop, &o);
         }
+    }
+}
+
+template <class T> inline T *GetHead(T *const &head)
+{
+    if (head)
+        return head;
+    return 0;
+}
+
+template <void (*Clear)(ListHead *), class T> inline void DestroyList(List<T> *list)
+{
+    if (list) {
+        Clear((ListHead *)list);
+        if (list->head)
+            Mem_Free(GetHead(list->head));
+    }
+}
+
+void BattleUnit_Dtor(BattleUnit *unit, int f)
+{
+    if (!unit)
+        return;
+    BattleUnit_Release(unit);
+    DestroyList<List_ClearNoFail_0899FEF8>(&unit->effectHandles);
+    DestroyList<List_ClearNoFail_0899FE98>(&unit->files);
+    Layout_Delete((Layout *)unit->layout, 2);
+    DestroyList<List_ClearNoFail_0899FA78>(&unit->messages);
+    DestroyList<List_ClearNoFail_0899FA18>(&unit->events1244);
+    DestroyList<List_ClearNoFail_0899F9B8>(&unit->textEvents);
+    DestroyList<List_ClearNoFail_0899F958>(&unit->events123C);
+    DestroyList<List_ClearNoFail_0899F8F8>(&unit->events1238);
+    DestroyList<List_ClearNoFail_0899F898>(&unit->events1234);
+    DestroyList<List_ClearNoFail_0899F838>(&unit->moveEvents);
+    DestroyList<List_ClearNoFail_0899F7D8>(&unit->events122C);
+    DestroyList<List_ClearNoFail_0899F778>(&unit->events1228);
+    DestroyList<List_ClearNoFail_0899F718>(&unit->events1224);
+    DestroyList<List_ClearNoFail_0899F6B8>(&unit->events1220);
+    DestroyList<List_ClearNoFail_0899F658>(&unit->events121C);
+    DestroyList<List_ClearNoFail_0899F5F8>(&unit->events1218);
+    DestroyList<List_ClearNoFail_0899F598>(&unit->events1214);
+    DestroyList<List_ClearNoFail_0899F538>(&unit->events1210);
+    DestroyList<List_ClearNoFail_0899F4D8>(&unit->events120C);
+    DestroyList<List_ClearNoFail_0899F478>(&unit->weaponEvents);
+    DestroyList<List_ClearNoFail_0899F418>(&unit->handEvents);
+    DestroyList<List_ClearNoFail_0899F3B8>(&unit->events1200);
+    DestroyList<List_ClearNoFail_0899F358>(&unit->events11FC);
+    DestroyList<List_ClearNoFail_0899F2F8>(&unit->events11F8);
+    DestroyList<List_ClearNoFail_0899F298>(&unit->events11F4);
+    DestroyList<List_ClearNoFail_0899F238>(&unit->effectEvents);
+    DestroyList<List_ClearNoFail_0899F1D8>(&unit->events11EC);
+    DestroyList<List_ClearNoFail_0899F178>(&unit->events11E8);
+    DestroyList<List_ClearNoFail_0899F118>(&unit->events11E0);
+    DestroyList<List_ClearNoFail_0899F0B8>(&unit->events11DC);
+    DestroyList<List_ClearNoFail_0899F058>(&unit->cameraEvents);
+    if (&unit->infoRank)
+        DestroyList<List_ClearNoFail_0899FE38>(&unit->patterns);
+    DestroyList<List_ClearNoFail_0899EFF8>(&unit->pendingEntries);
+    if (f & 1)
+        delete (BattleUnit *)unit;
+}
+
+void BattleUnit_Release(BattleUnit *unit)
+{
+    BattleUnit_ReleaseHougu(unit);
+    BattleUnit_FreeCamBank(unit);
+    BattleUnit_DeleteAllEffects(unit);
+    List<BattleFilePtr>::iterator it;
+    it = unit->files.begin();
+    while (it != unit->files.end()) {
+        struct BattleFile *file = *it;
+        EffectSystem_RemovePack((int)file);
+        File_Free(file);
+        it = unit->files.erase(it);
+    }
+    List_ClearNoFail_0899FE98((ListHead *)&unit->files);
+    Actor_ShowWeapon(unit->actor, 0, 0);
+    Actor_ShowWeapon(unit->actor, 1, 0);
+    Actor_ShowWeapon(unit->actor, 2, 0);
+    Actor_ShowWeapon(unit->actor, 3, 0);
+    Actor_ShowWeapon(unit->actor, 4, 0);
+    Actor_ShowWeapon(unit->actor, 5, 0);
+    Actor_ShowWeapon(unit->actor, 6, 0);
+    if (unit->script) {
+        Script_Dtor((Script *)unit->script, 3);
+        unit->script = 0;
+    }
+    BattleUnit_DeleteProp(unit);
+    if (unit->prop) {
+        BattleProp_Dtor((void *)unit->prop, 3);
+        unit->prop = 0;
+    }
+    Chara_ReleaseMotion(unit->actor);
+    if (unit->actor->skillTable) {
+        Mem_Free(unit->actor->skillTable);
+        unit->actor->skillTable = 0;
+    }
+    Chara_ReleaseResources(unit->actor, 0);
+    unit->actor = 0;
+}
+
+struct Hd {
+    int a, b, c, d, e, f, g, h, i;
+};
+
+struct Sc : Script {
+    Sc() { Script_Init(this); }
+
+    void *operator new(unsigned int n) { return Mem_New(n); }
+};
+
+struct Bg {
+    char pad0[0x104];
+    float f104[3];
+};
+
+inline void SetHd(BattleUnit *unit, const Hd *header)
+{
+    unit->infoRank = header->a;
+    unit->houguCond1 = header->b;
+    unit->houguJoin1 = header->c;
+    unit->houguCond2 = header->d;
+    unit->houguJoin2 = header->e;
+    unit->houguCond3 = header->f;
+    unit->houguValue1 = header->g;
+    unit->houguValue2 = header->h;
+    unit->houguValue3 = header->i;
+}
+
+inline void Mv(BattleUnit *unit, int bit, int v)
+{
+    int k = unit->side;
+    int o = unit->ailmentStacks;
+    BattleUnit_ClearAilment(unit);
+    unit->ailmentStacks = o;
+    unit->ailmentFlags |= bit;
+    unit->ailmentKind = 3;
+    unit->ailmentTurns = -1;
+    unit->ailmentValue = v;
+    unit->ailmentSource = k;
+}
+
+inline const int &Rf(const int &x)
+{
+    return x;
+}
+
+void BattleUnit_Load(BattleUnit *unit, int id, int a2, int a3, int a4, int a5, int a6)
+{
+    unit->kind = id;
+    unit->charaId = a2;
+    int kd;
+    if (unit->side == 0)
+        kd = 0;
+    else if (unit->side == 1)
+        kd = 2;
+    else if (unit->side == 2)
+        kd = 1;
+    else if (unit->side == 3)
+        kd = 3;
+    else
+        kd = 4;
+    Actor *actor = Chara_LoadModel(0, kd, Rf(unit->kind), -1, Rf(unit->charaId), 0, a3, a4, 0, a5, a6, 0, 0, 0, 0);
+    if (actor) {
+        unit->actor = actor;
+        Chara_LoadAtk((AttackOwner *)actor);
+        Chara_LoadMotion(unit->actor);
+        if (unit->side < 2)
+            unit->role = unit->kind < 0x2F ? 1 : 3;
+        else if (unit->side < 4)
+            unit->role = 2;
+        unit->baseId = Chara_GetBaseId(unit->actor);
+        unit->visible = unit->role != 2;
+        unit->script = new Sc;
+        char buf[0x100];
+        sprintf(buf, s_battle_Script_chr_s_chrAct_dat, Chara_GetSlot(CharaId_GetBase(unit->kind)));
+        Script_LoadFile(((Script *)unit->script), buf);
+        ((Script *)unit->script)->pc = (int *)((Script *)unit->script)->file;
+        ((Script *)unit->script)->varCount = 2;
+        ((Script *)unit->script)->vars = (int *)Mem_NewArray(((Script *)unit->script)->varCount * 4);
+        ((Script *)unit->script)->vars[0] = unit->side;
+        unit->actions = (int *)(((Script *)unit->script)->base + ((int *)((Script *)unit->script)->base)[2]);
+        unit->actionTimes = (int)(((Script *)unit->script)->base + ((int *)((Script *)unit->script)->base)[3]);
+        unit->skills = (int *)(((Script *)unit->script)->base + ((int *)((Script *)unit->script)->base)[4]);
+        unit->items = (int *)(((Script *)unit->script)->base + ((int *)((Script *)unit->script)->base)[5]);
+        ((Script *)unit->script)->subCount = 2;
+        ((Script *)unit->script)->subs = (Script *)__vec_new(0, ((Script *)unit->script)->subCount, 0xE0, Script_Init);
+        for (int i = 0; i < ((Script *)unit->script)->subCount; i++) {
+            ((Script *)unit->script)->subs[i].owner = ((Script *)unit->script);
+            ((Script *)unit->script)->subs[i].base = ((Script *)unit->script)->base;
+        }
+        BattleUnit_StartAction(unit, 0);
+        Script_Update(((Script *)unit->script), 1);
+        if (Chara_GetKind(unit->actor) == 1 || Chara_GetKind(unit->actor) == 2) {
+            int x = CharaId_GetResourceIndex(unit->charaId) + 6;
+            int *q = ((int *)((Script *)unit->script)->base);
+            q = (int *)((char *)q + q[x]);
+            if (q) {
+                const int *p = q;
+                q += 9;
+                SetHd(unit, (Hd *)p);
+                while (*q != -1) {
+                    UnitPattern e;
+                    e.f0 = q[0];
+                    e.f4 = q[1];
+                    e.f8 = q[2];
+                    e.commands[0] = q[3];
+                    e.rates[0] = q[4];
+                    e.commands[1] = q[5];
+                    e.rates[1] = q[6];
+                    e.commands[2] = q[7];
+                    e.rates[2] = q[8];
+                    e.commands[3] = q[9];
+                    e.rates[3] = q[10];
+                    e.commands[4] = q[11];
+                    e.rates[4] = q[12];
+                    e.commands[5] = q[13];
+                    e.rates[5] = q[14];
+                    e.cond.a = q[15];
+                    e.cond.b = q[16];
+                    e.cond.c = q[17];
+                    e.cond.d = q[18];
+                    e.cond.e = q[19];
+                    e.cond.f = q[20];
+                    e.cond.g = q[21];
+                    e.cond.h = q[22];
+                    e.weight = q[23];
+                    e.priority = q[24];
+                    unit->patterns.push_back(e);
+                    q += 25;
+                }
+            }
+        }
+        BattleUnit_SetTurnTarget(unit, 1, 1);
+        if (unit->side == 1)
+            BattleUnit_InitHp(unit);
+        BattleUnit_InitMp(unit);
+        BattleUnit_ResetWeapons(unit, 0);
+        List_ClearNoFail_0899FE98((ListHead *)&unit->files);
+        {
+            char b2[0x100];
+            sprintf(b2, s_effect_battle_eb_s_efp, Chara_GetSlot(unit->kind));
+            BattleFilePtr h = (BattleFilePtr)File_Load(b2, 0, 0, -1, 0, 0);
+            unit->files.push_back(h);
+            EffectSystem_AddPack((int)h, 0, 0);
+        }
+        Chara_LoadCamBank(unit);
+        {
+            int n = unit->kind;
+            if (n == 0x39 || n == 0x3A || n == 0x3B || n == 0x3C || n == 0x3D) {
+                Actor_SetPos(unit->actor, 0.0f, -0.3f, 0.0f);
+            } else if (n == 0x43 || n == 0x44 || n == 0x45 || n == 0x46 || n == 0x47) {
+                Actor_SetPos(unit->actor, 0.0f, -0.3f, 0.0f);
+            } else if (n == 0x4D || n == 0x4E || n == 0x4F || n == 0x50 || n == 0x51) {
+                Actor_SetPos(unit->actor, 0.0f, -0.3f, 0.0f);
+            } else if (n == 0x35) {
+                Actor_SetPos(unit->actor, 0.0f, -0.3f, 0.0f);
+            }
+        }
+        Battle *bt = Battle_Get();
+        if (bt) {
+            float *pos = 0;
+            Bg *field = (Bg *)BgField_Get();
+            if (field)
+                pos = field->f104;
+            if (pos) {
+                int x = (int)pos[0], y = (int)pos[1], z = (int)pos[2];
+                if (bt->flags & 0x40000) {
+                    if (unit->side == 0)
+                        Mv(unit, 4, x);
+                } else if (bt->flags & 0x80000) {
+                    if (unit->side == 0)
+                        Mv(unit, 8, y);
+                } else if (bt->flags & 0x100000) {
+                    if (unit->side == 0 || unit->side == 1)
+                        Mv(unit, 0x10, z);
+                }
+            }
+        }
+        if (unit->kind == CHARA_KIARA) {
+            unit->propVisible = 1;
+            BattleUnit_LoadProp(unit, (int)s_chr_kia_kia_skull_psp_Im, (int)s_chr_kia_kia_skull_mob, 0.1f);
+            BattleProp_LoadUvAnim((BattleProp *)unit->prop, (int)s_chr_kia_kia_skull_Imta);
+            BattleProp_PlayMotion((BattleProp *)unit->prop, 0, 1);
+            BattleUnit_CreateEffect(unit, 0x335200F, 999, -1, 4, 0x100);
+        }
+        if (a6 == 2 && unit->kind == CHARA_ROBIN)
+            Chara_SetDeathTextures(actor->textures, 1);
     }
 }

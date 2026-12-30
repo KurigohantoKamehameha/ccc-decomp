@@ -137,11 +137,6 @@ void Backlog_Dtor(int param_1, unsigned int param_2)
     }
 }
 
-struct F {
-    int flags;
-    int frame;
-};
-
 void Backlog_LoadMob(Backlog *backlog)
 {
     MobLayout *layout = (MobLayout *)LayoutRes_Get(0x25, 1);
@@ -232,11 +227,6 @@ int Backlog_IsOpen(void)
     int r1 = Backlog_IsShown(r0);
     return r1;
 }
-
-struct Btn {
-    int held;
-    int pressed;
-};
 
 inline void PlaySe(int id, bool b, int c, int d, int e)
 {

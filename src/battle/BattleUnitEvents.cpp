@@ -988,15 +988,6 @@ int BattleUnit_RunScreenFadeEvents(BattleUnit *unit)
     return 0;
 }
 
-struct G {
-    int length;
-    int time;
-    int from;
-    int to;
-    int color;
-    int blend;
-};
-
 int BattleUnit_StartScreenFade(BattleUnit *unit, int a, int b, int c, int mode, int k)
 {
     Battle *bt = Battle_Get();
@@ -1011,21 +1002,21 @@ int BattleUnit_StartScreenFade(BattleUnit *unit, int a, int b, int c, int mode, 
     }
     if (!BattleUnit_CheckCond(unit, k))
         return 0;
-    if (!((G *)g_BattleFadeEffect))
+    if (!g_BattleFadeEffect)
         return 0;
     if (mode == 0) {
-        ((G *)g_BattleFadeEffect)->time = 0;
-        ((G *)g_BattleFadeEffect)->length = c;
-        ((G *)g_BattleFadeEffect)->from = a;
-        ((G *)g_BattleFadeEffect)->to = b;
-        ((G *)g_BattleFadeEffect)->blend = -1;
+        g_BattleFadeEffect->time = 0;
+        g_BattleFadeEffect->length = c;
+        g_BattleFadeEffect->from = a;
+        g_BattleFadeEffect->to = b;
+        g_BattleFadeEffect->blend = -1;
     } else if (mode == 1) {
         PrimFilter_SetFlags(2);
-        ((G *)g_BattleFadeEffect)->time = 0;
-        ((G *)g_BattleFadeEffect)->length = c;
-        ((G *)g_BattleFadeEffect)->from = -1;
-        ((G *)g_BattleFadeEffect)->to = 0xFFFFFF;
-        ((G *)g_BattleFadeEffect)->blend = 0x10003;
+        g_BattleFadeEffect->time = 0;
+        g_BattleFadeEffect->length = c;
+        g_BattleFadeEffect->from = -1;
+        g_BattleFadeEffect->to = 0xFFFFFF;
+        g_BattleFadeEffect->blend = 0x10003;
     }
     return 0;
 }
@@ -1264,11 +1255,6 @@ int BattleUnit_RunMoveEvents(BattleUnit *unit)
         }
     }
     return 0;
-}
-
-inline void SetP(BattleUnit *battleUnit, const Pos3 &v)
-{
-    (*(Pos3 *)&battleUnit->position) = v;
 }
 
 inline int K(const BattleUnit *battleUnit)

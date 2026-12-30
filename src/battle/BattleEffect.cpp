@@ -1,3 +1,4 @@
+#include "game/battle_effect_paths.h"
 #include "game/battle_effect_funcs.h"
 #include "game/battle_effect_loader_funcs.h"
 #include "game/battle_effect_loader_globals.h"
@@ -33,7 +34,7 @@ void BattleEffect_Close(void)
     if (g_BattleEffectLoader == 0) {
         return;
     }
-    BattleEffect_Dtor((BattleEffects *)g_BattleEffectLoader, 3);
+    BattleEffect_Dtor(g_BattleEffectLoader, 3);
     g_BattleEffectLoader = 0;
 }
 
@@ -105,7 +106,7 @@ void BattleEffect_RequestField(int map)
     if (g_BattleEffectLoader == 0) {
         return;
     }
-    BattleEffectLoader_RequestField((void *)g_BattleEffectLoader, map, map);
+    BattleEffectLoader_RequestField(g_BattleEffectLoader, map, map);
 }
 
 void BattleEffect_RequestHouguFields(void)
@@ -139,7 +140,7 @@ int BattleEffect_GetField(int p0)
     if (g_BattleEffectLoader == 0) {
         return 0;
     }
-    int result = BattleEffectLoader_GetField((void *)g_BattleEffectLoader, p0, p0);
+    int result = BattleEffectLoader_GetField(g_BattleEffectLoader, p0, p0);
     return result;
 }
 
@@ -183,7 +184,7 @@ void BattleEffect_SetFieldSlot(int p0)
     if (g_BattleEffectLoader == 0) {
         return;
     }
-    BattleEffectLoader_SetFieldSlot((void *)g_BattleEffectLoader, p0, p0);
+    BattleEffectLoader_SetFieldSlot(g_BattleEffectLoader, p0, p0);
 }
 
 void BattleEffect_SetBaseFieldSlot(int p0)
@@ -191,7 +192,7 @@ void BattleEffect_SetBaseFieldSlot(int p0)
     if (g_BattleEffectLoader == 0) {
         return;
     }
-    BattleEffectLoader_SetBaseFieldSlot((void *)g_BattleEffectLoader, p0, p0);
+    BattleEffectLoader_SetBaseFieldSlot(g_BattleEffectLoader, p0, p0);
 }
 
 inline void *operator new(unsigned int size)
@@ -270,24 +271,17 @@ struct Particle {
     virtual ~Particle();
 };
 
-struct BattleEffects {
-    char pad00[0x8C];
-    char pak[0x40];
-    char padCC[0x2C4];
-    Particle *slots[3];
-};
-
-void BattleEffect_Dtor(BattleEffects *effects, int flags)
+void BattleEffect_Dtor(BattleEffectLoader *effects, int flags)
 {
     if (!effects)
         return;
 
     int i = 0;
     do {
-        Particle *particle = effects->slots[i];
+        Particle *particle = (Particle *)effects->fields[i];
         if (particle) {
             delete particle;
-            effects->slots[i] = 0;
+            effects->fields[i] = 0;
         }
         ++i;
     } while (i < 3);
@@ -298,21 +292,15 @@ void BattleEffect_Dtor(BattleEffects *effects, int flags)
 
     BattleEffect_ReleaseHouguFields();
     BattleEffect_ReleaseField();
-    Pak_Release((int)BattleEffectPaths_GetCommonPak(effects->pak));
+    Pak_Release((int)BattleEffectPaths_GetCommonPak(&effects->paths));
     ObjFile_ReleaseByFlags(0x40000u, 0);
     ObjFile_ReleaseFlag10();
     if (flags & 1)
         Mem_Free(effects);
 }
 
-struct S1 {
-    char pad0[0x3AC];
-    unsigned char loaded;
-};
-
-void BattleEffect_UpdateLoad(void *p0Arg)
+void BattleEffect_UpdateLoad(BattleEffectLoader *loader)
 {
-    S1 *p0 = (S1 *)p0Arg;
     int r0 = Pak_PendingCount();
     if (!(r0 != 0)) {
         int r1 = (int)ObjFile_FindDataByName((const char *)(&s_effect_battle_eb_cmn_efp), 0, 0);
@@ -322,6 +310,6 @@ void BattleEffect_UpdateLoad(void *p0Arg)
         BattleEffect_RequestHouguFields();
         CharaAssets_Request();
         CharaAssets_Update();
-        p0->loaded = 1;
+        loader->commonLoaded = 1;
     }
 }

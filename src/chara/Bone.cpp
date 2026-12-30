@@ -1,4 +1,5 @@
 #include "game/bone_funcs.h"
+#include "game/bone_ref_funcs.h"
 #include "game/model_funcs.h"
 #include "game/vfpu_funcs.h"
 
@@ -41,4 +42,22 @@ unsigned int Bone_LoadPositionOrZero(void *param_1, int param_2, int param_3)
     Vfpu_Vec3Set(param_1, 0.0, 0.0, 0.0);
     Bone_LoadPosition((int)param_1, param_2, param_3);
     return 1;
+}
+
+struct S1;
+
+struct S1 {
+    int model;
+};
+
+int BoneRef_IsValid(void *p0Arg)
+{
+    S1 *p0 = (S1 *)p0Arg;
+    if (p0 == 0) {
+        return 0;
+    }
+    if (p0->model == 0) {
+        return 0;
+    }
+    return 0x1;
 }

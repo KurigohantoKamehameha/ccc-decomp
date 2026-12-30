@@ -5,13 +5,17 @@
 
 typedef struct Actor Actor;
 typedef struct BattleHud BattleHud;
+typedef struct HudMarker HudMarker;
 typedef struct BattleUnit BattleUnit;
+typedef struct BattleResultInfo BattleResultInfo;
 typedef struct Item Item;
 typedef struct Layout Layout;
 typedef union LayoutColor LayoutColor;
 typedef struct Vec3W Vec3W;
 
 #ifdef __cplusplus
+struct Pos2W;
+
 extern "C" {
 #endif
 void BattleHud_CheckNewSkill(BattleHud *hud);
@@ -42,6 +46,10 @@ void BattleHud_DrawUnitPanels(BattleHud *hud);
 void BattleHud_DrawVs(BattleHud *hud);
 void BattleHud_EndLevelUp(BattleHud *hud);
 void BattleHud_FillRect(unsigned int color, int texture, int mode, int priority, float x, float y, float width, float height);
+#ifdef __cplusplus
+void BattleHud_StartResult(BattleHud *hud, BattleResultInfo result);
+Pos2W BattleHud_GetMarkerPos(BattleHud *hud, HudMarker marker);
+#endif
 LayoutColor BattleHud_GetCmdColor(BattleHud *hud, int index, int alpha);
 int BattleHud_GetDialogResult(BattleHud *battleHudView);
 int BattleHud_GetHelpKind(void);

@@ -20,12 +20,14 @@
 #include "game/osioki.h"
 #include "game/osioki_funcs.h"
 #include "game/pak_funcs.h"
+#include "game/part_id.h"
 #include "game/res_table_funcs.h"
 #include "game/save.h"
 #include "game/screen_state.h"
 #include "game/scroll_bar_funcs.h"
 #include "game/selection_parts.h"
 #include "game/sg_asset_funcs.h"
+#include "game/sg_asset_globals.h"
 #include "game/sg_chara_funcs.h"
 #include "game/sg_entry_funcs.h"
 #include "game/sg_files.h"
@@ -67,6 +69,7 @@ extern int g_SgProfileTextSizeReady;
 extern Pos2W g_SgProfileScale;
 extern Pos2W g_SgProfileTextSize;
 extern Vec2 g_SgTextSize;
+extern const char *g_SgPakExt;
 extern const char s_sg_unknown_name[1], s_chr_bg00_00[1], s_select[1], s_font_00_7[1], s_font_01_2[1],
     s_interface_sg_sgselect_dat[1], s_interface_sg_sg_prof_dat[1], s_interface_sg_sg_details_dat[1],
     s_interface_sg_sg_cursol_dat[1], s_interface_sg_sgselect_mob[1], s_interface_sg_sg_prof_mob[1],
@@ -311,26 +314,6 @@ struct Entry {
     const char *name;
     int x;
 };
-
-inline int ItemAt(Sg *sg, int j)
-{
-    return ((int *)&sg->entryImages)[j];
-}
-
-inline int ItemC(const Sg *sg, int j)
-{
-    return ((int *)&sg->entryImages)[j];
-}
-
-inline int &ItemR(Sg *s, int j)
-{
-    return ((int *)&s->entryImages)[j];
-}
-
-inline int ItemU(Sg *sg, unsigned int j)
-{
-    return ((int *)&sg->entryImages)[j];
-}
 
 void Sg_SetupListParts(Sg *sg)
 {
@@ -1581,4 +1564,34 @@ int Sg_Ctor(Sg *sg, unsigned int param_2, unsigned int param_3)
     Sg_SetState(&sg->state, Sg_LoadPack_method, 0);
     LoadScreen_SetMode(0);
     return (int)sg;
+}
+
+static inline void ReleasePak(const char *name)
+{
+    char path[256];
+    memset(path, 0, sizeof(path));
+    unsigned int length = strlen(name);
+    memcpy(path, name, length);
+    char *end = path + length;
+    const char *extension = g_SgPakExt;
+    memcpy(end, extension, strlen(extension));
+    Pak_Release((int)(path));
+}
+
+void SgScreen_Dtor(void *screen, int flags)
+{
+    if (!screen)
+        return;
+    SgAsset_Release((SgAsset *)screen);
+    for (int i = 11; i >= 0; --i) {
+        TexBank_Free(0x259 + i);
+    }
+    for (int i = 7; i >= 0; --i) {
+        ReleasePak(g_SgSpecialPaks[i].name);
+    }
+    for (int i = 3; i >= 0; --i) {
+        ReleasePak(g_SgServantPaks[i].name);
+    }
+    if (flags & 1)
+        Mem_Free(screen);
 }

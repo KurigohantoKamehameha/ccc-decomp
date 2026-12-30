@@ -996,11 +996,6 @@ void Layout_ApplySwapAlpha(Layout *layout, LayoutBind *bind)
     }
 }
 
-inline MobKey *Keys(Script *script)
-{
-    return (MobKey *)script->regs[0];
-}
-
 inline void SetB(LayoutPart *layoutPart, unsigned int v)
 {
     layoutPart->color.rgba[3] = v & 0xFF;
@@ -1703,11 +1698,6 @@ int Layout_DrawPartB(MobLayout *mobLayout, MobPart *mobPart, int color, int no, 
     return 1;
 }
 
-struct ImgC {
-    char p[0x14];
-    int flags;
-};
-
 inline void DrawQuad(
     TexColorVertex *vertex, TexRef *img, int id, MobLayout *layout, MobPart *part, int a, float x, float y)
 {
@@ -1904,4 +1894,30 @@ bool Layout_CreateMobFromScript(Layout *layout, Script *script, int packId)
     layout->mob = mob;
     *mob->packs = packId;
     return true;
+}
+
+LayoutPart *LayoutPart_Ctor(LayoutPart *layoutPart)
+{
+    int none = -1;
+    layoutPart->x = 0.0f;
+    layoutPart->y = 0.0f;
+    layoutPart->z = 0.0f;
+    layoutPart->image = none;
+    layoutPart->flags = 0;
+    layoutPart->f24 = none;
+    layoutPart->alphaStep = 0;
+    layoutPart->startColor.word = none;
+    layoutPart->color.word = none;
+    layoutPart->targetColor.word = none;
+    layoutPart->maxAlpha = 0xFF;
+    layoutPart->minAlpha = 0;
+    return layoutPart;
+}
+
+LayoutBind *LayoutBind_Ctor(LayoutBind *layoutBind)
+{
+    layoutBind->first = -1;
+    layoutBind->second = -1;
+    layoutBind->kind = -1;
+    return layoutBind;
 }

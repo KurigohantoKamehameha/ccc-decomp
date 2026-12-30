@@ -26,11 +26,16 @@
 #include "game/file_funcs.h"
 #include "game/game_camera.h"
 #include "game/game_camera_funcs.h"
+#include "game/layout_funcs.h"
+#include "game/layout_res_funcs.h"
 #include "game/libc_funcs.h"
 #include "game/mem_funcs.h"
+#include "game/mob_funcs.h"
+#include "game/move_select_funcs.h"
 #include "game/pak_funcs.h"
 #include "game/path_funcs.h"
 #include "game/render_task_funcs.h"
+#include "game/res_table_funcs.h"
 #include "game/save.h"
 #include "game/script.h"
 #include "game/script_context_globals.h"
@@ -39,6 +44,7 @@
 #include "game/story_vars.h"
 #include "game/surface_funcs.h"
 #include "game/surface_globals.h"
+#include "game/tex_bank_funcs.h"
 #include "game/var_funcs.h"
 #include "game/vec.h"
 
@@ -1235,4 +1241,25 @@ void Event_RestoreActors(Event *event)
         ((Q *)event)->e[i] = E(-1, 0, -1);
     }
     ((Q *)event)->n = 0;
+}
+
+void MoveSelect_LoadAssets(void)
+{
+    int iVar1;
+    void *pvVar2;
+    float local_20[4];
+
+    local_20[0] = 240.0;
+    local_20[1] = 136.0;
+    local_20[2] = 0.0;
+    LayoutRes_Load("interface/select/i_select.dat", 0x41, (int)0x1);
+    TexBank_Load("interface/select/i_select.txb", 0x112, 0);
+    ResTable_Add("interface/select/i_select.mob", 0x18);
+    iVar1 = (int)LayoutRes_Get(0x41, 1);
+    Mob_MoveRootParts((Script *)iVar1, (const Vec3A *)local_20);
+    pvVar2 = (void *)LayoutRes_Get(0x41, 1);
+    Mob_SetFrame((Script *)pvVar2, 0x112);
+    pvVar2 = (void *)LayoutRes_Get(0x41, 1);
+    Mob_SetPriority((Script *)pvVar2, 0xc);
+    return;
 }

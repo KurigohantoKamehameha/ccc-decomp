@@ -16,11 +16,11 @@ void NameEntry_UpdateGender(NameEntry *nameEntry)
 {
     switch (nameEntry->state.phase) {
     case 0:
-        NameEntry_SetPhase((ScreenState *)((char *)&nameEntry->state), 1);
+        NameEntry_SetPhase(&nameEntry->state, 1);
         break;
     case 1:
         if (MenuInput_IsCirclePressed(3)) {
-            NameEntry_SetPhase((ScreenState *)((char *)&nameEntry->state), 3);
+            NameEntry_SetPhase(&nameEntry->state, 3);
             NameRequest r = (*(NameRequest *)&nameEntry->params);
             if (r.index == 0)
                 Layout_PlayMotion(&nameEntry->layout, 1, 1, 0);
@@ -31,8 +31,8 @@ void NameEntry_UpdateGender(NameEntry *nameEntry)
             if (r.index == 1) {
                 r.index = 0;
                 Layout_PlayMotion(&nameEntry->layout, 3, 1, 0);
-                NameEntry_SetParam((NameEntry *)((char *)&nameEntry->state), &r);
-                NameEntry_SetPhase((ScreenState *)((char *)&nameEntry->state), 2);
+                NameEntry_SetParam(&nameEntry->state, &r);
+                NameEntry_SetPhase(&nameEntry->state, 2);
                 Se_Play(SE_CURSOR);
             }
         } else if (MenuInput_IsRPressed(0) || MenuInput_IsRightPressed(0)) {
@@ -40,8 +40,8 @@ void NameEntry_UpdateGender(NameEntry *nameEntry)
             if (r.index == 0) {
                 r.index = 1;
                 Layout_PlayMotion(&nameEntry->layout, 2, 1, 0);
-                NameEntry_SetParam((NameEntry *)((char *)&nameEntry->state), &r);
-                NameEntry_SetPhase((ScreenState *)((char *)&nameEntry->state), 2);
+                NameEntry_SetParam(&nameEntry->state, &r);
+                NameEntry_SetPhase(&nameEntry->state, 2);
                 Se_Play(SE_CURSOR);
             }
         }
@@ -76,13 +76,13 @@ void NameEntry_UpdateGender(NameEntry *nameEntry)
             }
         }
         if (!moved && Layout_IsMotionStop(&nameEntry->layout) == 1)
-            NameEntry_SetPhase((ScreenState *)((char *)&nameEntry->state), 1);
-        NameEntry_SetParam((NameEntry *)((char *)&nameEntry->state), &r);
+            NameEntry_SetPhase(&nameEntry->state, 1);
+        NameEntry_SetParam(&nameEntry->state, &r);
         break;
     }
     case 3:
         if (Layout_IsMotionStop(&nameEntry->layout) == 1)
-            NameEntry_SetState((ScreenState *)((char *)&nameEntry->state), NameEntry_UpdateName_method, 0);
+            NameEntry_SetState(&nameEntry->state, NameEntry_UpdateName_method, 0);
         break;
     }
 }

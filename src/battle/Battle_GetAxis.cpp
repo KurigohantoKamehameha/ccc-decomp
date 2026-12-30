@@ -10,30 +10,11 @@ struct Fv {
     float v[3];
 };
 
-inline float LenV(const Pos3W &d)
-{
-    float x = d.x, y = d.y, z = d.z;
-    return Vfpu_Sqrtf(x * x + y * y + z * z);
-}
-
-inline void Zr(Pos3W &v)
-{
-    v.x = v.y = v.z = 0.0f;
-}
-
 inline void Mul(Pos3W &o, const Pos3W &a, float k)
 {
     const Pos3W *q = &a;
     Pos3W r;
     Vfpu_Vec3Scale(&r, q, k);
-    Copy(o, r);
-}
-
-inline void Div(Pos3W &o, const Pos3W &a, float k)
-{
-    const Pos3W *result = &a;
-    Pos3W r;
-    Vfpu_Vec3Scale(&r, result, 1.0f / k);
     Copy(o, r);
 }
 
@@ -90,70 +71,8 @@ inline void MulH(Pos3W &o, const Pos3W &a, float k)
     Copy(o, r);
 }
 
-inline void Set3(Pos3W &o, Pos3W p)
-{
-    o.x = p.x;
-    o.y = p.y;
-    o.z = p.z;
-}
-
-inline float Sq(float x)
-{
-    return x * x;
-}
-
-inline void SubP(Pos3W *out, const Pos3W &a, const Pos3W &b)
-{
-    Pos3W r;
-    Vfpu_Vec3Sub(&r, &a, &b);
-    out->x = r.x;
-    out->y = r.y;
-    out->z = r.z;
-}
-
-inline float LenA(const Pos3W *vector)
-{
-    float x = vector->x, y = vector->y, z = vector->z;
-    return Vfpu_Sqrtf(x * x + y * y + z * z);
-}
-
-inline float LenB(const Pos3W &v)
-{
-    float s = v.x * v.x;
-    s += v.y * v.y;
-    s += v.z * v.z;
-    return Vfpu_Sqrtf(s);
-}
-
-inline float Len2(float x, float y, float z)
-{
-    return Vfpu_Sqrtf(x * x + y * y + z * z);
-}
-
 inline void Bone(Unit *unit, Mtx &m)
 {
-    if (!unit) {
-        m.pos.x = m.pos.y = m.pos.z = 0.0f;
-    } else
-        Model_GetWorldMatrixById(&unit->actor->model, 0, &m);
-}
-
-inline void Bn2(Unit *unit, Mtx *matrix)
-{
-    if (!unit) {
-        matrix->pos.x = matrix->pos.y = matrix->pos.z = 0.0f;
-    } else
-        Model_GetWorldMatrixById(&unit->actor->model, 0, matrix);
-}
-
-inline Unit *At(Unit **u, int i)
-{
-    return u[i];
-}
-
-inline void Gb(Unit **us, int i, Mtx &m)
-{
-    Unit *unit = us[i];
     if (!unit) {
         m.pos.x = m.pos.y = m.pos.z = 0.0f;
     } else
@@ -168,27 +87,6 @@ inline void Mtx::Bn(Unit *unit)
         Model_GetWorldMatrixById(&unit->actor->model, 0, this);
 }
 
-inline bool Kd(Unit *unit)
-{
-    int k = unit->kind;
-    if (k == 0x70 || k == 0x71 || k == 0x72 || k == 0x73 || k == 0x74)
-        return true;
-    return false;
-}
-
-inline Pos3W &Bo(Unit *unit, Mtx &m)
-{
-    Bone(unit, m);
-    return m.pos;
-}
-
-inline Pos3W SubV(const Pos3W &a, const Pos3W &b)
-{
-    Pos3W r;
-    Vfpu_Vec3Sub(&r, &a, &b);
-    return r;
-}
-
 inline void SubC(Pos3W &o, const Pos3W &a, const Pos3W &b)
 {
     Pos3W r;
@@ -198,58 +96,14 @@ inline void SubC(Pos3W &o, const Pos3W &a, const Pos3W &b)
     o.z = ((Fv *)&r)->v[2];
 }
 
-inline float LenC(const Pos3W &d)
-{
-    float x = d.x * d.x, y = d.y * d.y, z = d.z * d.z;
-    return Vfpu_Sqrtf(x + y + z);
-}
-
 inline void Get(Pos3W &o, Unit *unit, Mtx &m)
 {
     Bone(unit, m);
     Copy(o, m.pos);
 }
 
-inline void GetB(Pos3W &o, Battle *battle, int i, Mtx &m)
-{
-    Unit *unit = battle->units.u[i];
-    Bone(unit, m);
-    Copy(o, m.pos);
-}
-
-inline void GetL(Pos3W &o, Ls &b, int i, Mtx &m)
-{
-    Unit *unit = b.u[i];
-    Bone(unit, m);
-    Copy(o, m.pos);
-}
-
-inline void GetU(Pos3W &o, Unit **b, int i, Mtx &m)
-{
-    Unit *unit = b[i];
-    Bone(unit, m);
-    Copy(o, m.pos);
-}
-
-inline Unit *Ubp(Battle *battle, int i)
-{
-    return battle->units.u[i];
-}
-
-inline Unit *Uls(Ls *units, int i)
-{
-    return units->u[i];
-}
-
 inline Unit *Uls2(Unit **b, int i)
 {
-    return b[i];
-}
-
-inline Unit *Uck(Unit **b, int i)
-{
-    if (i < 0 || i >= 4)
-        return 0;
     return b[i];
 }
 

@@ -78,18 +78,6 @@ void Battle_RollHiddenCmds(Battle *battle, int side)
     }
 }
 
-struct PickShownCmdsRng {
-    unsigned long s;
-
-    PickShownCmdsRng() : s(rand()) {}
-
-    unsigned short next()
-    {
-        s = s * 0x343FD + 0x269EC3;
-        return (s >> 16) & 0x7FFF;
-    }
-};
-
 void Battle_PickShownCmds(Battle *battle, int side, int *out, int n)
 {
     BattlePattern c = battle->side[side].pattern;
@@ -110,7 +98,7 @@ void Battle_PickShownCmds(Battle *battle, int side, int *out, int n)
     int total = 0;
     for (int i = 0; i < 6; i++)
         out[i] = -1;
-    PickShownCmdsRng g;
+    Rng g;
     int pos = 0;
     while (n > 0) {
         int best = 0;
@@ -121,7 +109,7 @@ void Battle_PickShownCmds(Battle *battle, int side, int *out, int n)
         int cand[6];
         for (int i = 0; i < 6; i++) {
             if (!used[i] && best == c.rates[i]) {
-                if (c.rates[i] >= g.next() % 100) {
+                if (c.rates[i] >= g.Next() % 100) {
                     cand[k++] = i;
                     hit[i] = 1;
                 }

@@ -2,6 +2,9 @@
 #include "game/area_funcs.h"
 #include "game/chara_data_funcs.h"
 #include "game/chara_data_globals.h"
+#include "game/chara_flag.h"
+#include "game/chara_flag_funcs.h"
+#include "game/chara_flag_globals.h"
 #include "game/character_data.h"
 #include "game/d_list_funcs.h"
 #include "game/effect_system_funcs.h"
@@ -168,4 +171,16 @@ int CharaData_GetModel(CharacterData *data, Model *model, int path, int tagged)
     }
     Model_Load((unsigned int *)model, path, 0, tag);
     return 1;
+}
+
+void *CharaFlag_Find(int id)
+{
+    int i;
+    if (g_CharaFlagTbl) {
+        for (i = 0; i < (*(int *)&g_CharaFlagCount); i++) {
+            if (g_CharaFlagTbl[i].id == id)
+                return &g_CharaFlagTbl[i];
+        }
+    }
+    return 0;
 }

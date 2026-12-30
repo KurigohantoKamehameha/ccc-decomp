@@ -351,26 +351,6 @@ inline const Actor *Slot(CharaPackInfo *info)
     return Chara_GetSlot(info->secondaryId);
 }
 
-inline void Set(Pos3W *p, float x, float y, float z)
-{
-    p->x = x;
-    p->y = y;
-    p->z = z;
-}
-
-inline void Set2(Pos3W &p, const float &x, const float &y, const float &z)
-{
-    p.x = x;
-    p.y = y;
-    p.z = z;
-}
-
-inline void CopySlot(CharaPackInfo *info, void *d)
-{
-    const void *q = Chara_GetSlot(info->secondaryId);
-    memcpy(d, q, 0x20);
-}
-
 void CharaPackEntry_SetupMaster(CharaPackInfo *info)
 {
     void *m = (void *)BgField_GetDesign();

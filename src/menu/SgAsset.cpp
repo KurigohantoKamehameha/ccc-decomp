@@ -91,13 +91,6 @@ struct Ent {
     const char *tex;
 };
 
-inline void Set(SgAsset *self, const Ent *entry, int id)
-{
-    self->pakName = (int)entry->pak;
-    self->txbName = (int)entry->tex;
-    self->bank = id;
-}
-
 extern "C" {
 extern const Ent g_SgSpecialPaks[8];
 extern const Ent g_SgServantPaks[4];

@@ -60,7 +60,7 @@ extern const char s_select_base_add[1], s_enter_chara[1], s_font_00_4[1];
 extern const ScreenStateFunc NameEntry_UpdateGender_method, NameEntry_UpdateName_method, NameEntry_UpdateNick_method,
     NameEntry_UpdateConfirm_method, NameEntry_UpdateOpen_method, NameEntry_UpdateMessage_method,
     NameEntry_UpdateFinish_method;
-extern char s_tab_font00[1], s_tab_font01[1], s_tab_font02[1], s_tab_font03[1], s_tab_font04[1];
+extern const char s_tab_font00[1], s_tab_font01[1], s_tab_font02[1], s_tab_font03[1], s_tab_font04[1];
 }
 
 int NameEntry_Open(void)
@@ -448,7 +448,7 @@ void NameEntry_WriteFamilyNameChar(NameEntry *entry, const char *character)
     values.familyName[next] = character[0];
     values.familyName[next + 1] = character[1];
     ++entry->familyCursor;
-    NameEntry_SetParam((NameEntry *)&entry->state, (NameRequest *)&values);
+    NameEntry_SetParam(&entry->state, (NameRequest *)&values);
 }
 
 void NameEntry_WriteGivenNameChar(NameEntry *screen, const char *ch)
@@ -476,7 +476,7 @@ void NameEntry_WriteGivenNameChar(NameEntry *screen, const char *ch)
         NameEntryParams *fullPtr = &full;
         full.givenName[offset] = lead;
         full.givenName[offset + 1] = trail;
-        NameEntry_SetParam((NameEntry *)&screen->state, (NameRequest *)fullPtr);
+        NameEntry_SetParam((ScreenState *)&screen->state, (NameRequest *)fullPtr);
         return;
     }
     r.index = screen->params.index;
@@ -492,7 +492,7 @@ void NameEntry_WriteGivenNameChar(NameEntry *screen, const char *ch)
     r.givenName[2 * screen->givenCursor] = lead;
     r.givenName[2 * screen->givenCursor + 1] = trail;
     screen->givenCursor = next;
-    NameEntry_SetParam((NameEntry *)&screen->state, (NameRequest *)&r);
+    NameEntry_SetParam((ScreenState *)&screen->state, (NameRequest *)&r);
 }
 
 void NameEntry_WriteNickChar(NameEntry *screen, const char *ch)
@@ -519,7 +519,7 @@ void NameEntry_WriteNickChar(NameEntry *screen, const char *ch)
         NameEntryParams *fullPtr = &full;
         full.nickName[offset] = lead;
         full.nickName[1 + offset] = trail;
-        NameEntry_SetParam((NameEntry *)&screen->state, (NameRequest *)fullPtr);
+        NameEntry_SetParam((ScreenState *)&screen->state, (NameRequest *)fullPtr);
         return;
     }
     r.index = screen->params.index;
@@ -535,7 +535,7 @@ void NameEntry_WriteNickChar(NameEntry *screen, const char *ch)
     r.nickName[2 * screen->nickCursor] = lead;
     r.nickName[2 * screen->nickCursor + 1] = trail;
     screen->nickCursor = next;
-    NameEntry_SetParam((NameEntry *)&screen->state, (NameRequest *)&r);
+    NameEntry_SetParam((ScreenState *)&screen->state, (NameRequest *)&r);
 }
 
 void NameEntry_DeleteFamilyNameChar(NameEntry *screen)
@@ -555,7 +555,7 @@ void NameEntry_DeleteFamilyNameChar(NameEntry *screen)
         memcpy(&request.familyName[screen->familyCursor * 2], g_NameEntryBlankChar, 2);
         --screen->familyCursor;
         screen->familyCursor = screen->familyCursor < 0 ? 0 : screen->familyCursor;
-        NameEntry_SetParam((NameEntry *)&screen->state, (NameRequest *)&request);
+        NameEntry_SetParam((ScreenState *)&screen->state, (NameRequest *)&request);
         Se_Play(SE_CANCEL);
     }
 }
@@ -589,7 +589,7 @@ void NameEntry_DeleteGivenNameChar(NameScreen *screen)
             memcpy(&request.last[screen->last * 2], g_NameEntryBlankChar, 2);
             --screen->last;
         }
-        NameEntry_SetParam((NameEntry *)screen->state, &request);
+        NameEntry_SetParam((ScreenState *)screen->state, &request);
         Se_Play(SE_CANCEL);
     }
 }
@@ -616,7 +616,7 @@ void NameEntry_DeleteNickChar(NameScreen *screen)
             memcpy(&request.nick[screen->nick * 2], g_NameEntryBlankChar, 2);
             --screen->nick;
         }
-        NameEntry_SetParam((NameEntry *)screen->state, &request);
+        NameEntry_SetParam((ScreenState *)screen->state, &request);
         Se_Play(SE_CANCEL);
     }
 }
@@ -642,7 +642,7 @@ void NameEntry_MoveFamilyNameCursorRight(NameEntry *screen)
         r.tableColumn = screen->params.tableColumn;
         r.tableRow = screen->params.tableRow;
         ++screen->familyCursor;
-        NameEntry_SetParam((NameEntry *)&screen->state, (NameRequest *)&r);
+        NameEntry_SetParam((ScreenState *)&screen->state, (NameRequest *)&r);
     }
 }
 
@@ -662,7 +662,7 @@ void NameEntry_MoveGivenNameCursorRight(NameEntry *screen)
         r.tableColumn = screen->params.tableColumn;
         r.tableRow = screen->params.tableRow;
         ++screen->givenCursor;
-        NameEntry_SetParam((NameEntry *)&screen->state, (NameRequest *)&r);
+        NameEntry_SetParam((ScreenState *)&screen->state, (NameRequest *)&r);
     }
 }
 
@@ -682,7 +682,7 @@ void NameEntry_MoveNickCursorRight(NameEntry *screen)
         r.tableColumn = screen->params.tableColumn;
         r.tableRow = screen->params.tableRow;
         ++screen->nickCursor;
-        NameEntry_SetParam((NameEntry *)&screen->state, (NameRequest *)&r);
+        NameEntry_SetParam((ScreenState *)&screen->state, (NameRequest *)&r);
     }
 }
 
@@ -742,9 +742,9 @@ int NameEntry_GetScrollRows(NameEntry *entry)
     return r;
 }
 
-char *NameEntry_GetTabPart(NameEntry *nameEntry, int i)
+const char *NameEntry_GetTabPart(NameEntry *nameEntry, int i)
 {
-    char *r = 0;
+    const char *r = 0;
     switch (i) {
     case 0:
         return s_tab_font00;
@@ -780,7 +780,7 @@ void NameEntry_SetDefaultNames(NameScreen *screen)
             sprintf(request.nick, s_default_nick_man);
         else
             sprintf(request.nick, s_default_nick_woman);
-        NameEntry_SetParam((NameEntry *)screen->state, &request);
+        NameEntry_SetParam((ScreenState *)screen->state, &request);
         NameEntry_SetState((ScreenState *)screen->state, NameEntry_UpdateConfirm_method, 0);
     }
 }
@@ -939,7 +939,7 @@ NameEntryView *NameEntry_Init(NameEntryView *nameEntry)
         memcpy(&r.last[i * 2], g_NameEntryBlankChar, 2);
         memcpy(&r.nick[i * 2], g_NameEntryBlankChar, 2);
     }
-    NameEntry_SetParam((NameEntry *)nameEntry->seq, &r);
+    NameEntry_SetParam((ScreenState *)nameEntry->seq, &r);
     ScrollBar_SetupEx((ScrollBar *)nameEntry->scrollBar, 101.0f, 0.0f, 0xFFB2E463, 0.0f, 0xFF323800, 0, 8);
     ScrollBar_SetPos((ScrollBar *)nameEntry->scrollBar, g_NameEntryScrollBarPos);
     ScrollBar_SetAdditive((ScrollBar *)nameEntry->scrollBar);
@@ -1203,7 +1203,7 @@ void NameEntry_UpdateConfirm(NameEntry *nameEntry)
         NameEntry_SetPhase((ScreenState *)seq, 5);
         NameRequest r = (*(NameRequest *)&nameEntry->params);
         r.x = 1;
-        NameEntry_SetParam((NameEntry *)seq, &r);
+        NameEntry_SetParam((ScreenState *)seq, &r);
         break;
     case 4:
         if (Layout_IsMotionStop(&nameEntry->layout) == 1)
@@ -1218,7 +1218,7 @@ void NameEntry_UpdateConfirm(NameEntry *nameEntry)
             Layout_ShowPartNamed(&nameEntry->layout, s_select_base_add, 1);
             NameEntry_SetState(&nameEntry->state, NameEntry_UpdateNick_method, 0);
         }
-        NameEntry_SetParam((NameEntry *)&nameEntry->state, &r);
+        NameEntry_SetParam(&nameEntry->state, &r);
         break;
     }
     }
@@ -1235,18 +1235,6 @@ struct UpdateFinishH {
 
     UpdateFinishH(Layout *q) : p(q) {}
 };
-
-inline void Trim(char *s)
-{
-    int i = strlen(s) - 2;
-    while (i >= 0) {
-        if (memcmp(s + i, g_NameEntryBlankChar, 2) != 0)
-            break;
-        s[i] = 0;
-        s[i + 1] = 0;
-        i -= 2;
-    }
-}
 
 #define TRIM(s)                                                                                                        \
     for (int i = strlen(s) - 2; i >= 0; i -= 2) {                                                                      \
@@ -1278,7 +1266,7 @@ void NameEntry_UpdateFinish(void *sArg)
     case 2:
         r = (*(NameRequest *)&entry->params);
         r.y = 1;
-        NameEntry_SetParam((NameEntry *)&entry->state, &r);
+        NameEntry_SetParam(&entry->state, &r);
         Save *sv = &g_Save;
         Names *nm = (Names *)sv->familyName;
         Save_SetPlayer(r.index);

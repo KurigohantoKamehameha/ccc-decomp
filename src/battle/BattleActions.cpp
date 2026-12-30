@@ -85,7 +85,7 @@ unsigned int Battle_GetActionTime(unsigned int param_1, unsigned int *param_2)
     }
 }
 
-struct T {
+struct TalkPair {
     int kind[2];
     int type[2];
 };
@@ -93,8 +93,8 @@ struct T {
 void Battle_PlayExtraAttackTalk(int act, int who, BattleUnit *self, BattleUnit *other)
 {
     if (self && other) {
-        T z_t;
-        T *w2 = &z_t;
+        TalkPair pair;
+        TalkPair *w2 = &pair;
         int o = who == 0;
         w2->kind[who] = self->kind;
         w2->kind[o] = other->kind;
@@ -102,11 +102,11 @@ void Battle_PlayExtraAttackTalk(int act, int who, BattleUnit *self, BattleUnit *
         w2->type[o] = Chara_GetKind(other->actor);
         BattleUnit *tgt = 0;
         int msg = -1;
-        if (z_t.type[0] == 1 && !CharaId_IsSilentServant(z_t.kind[0])) {
+        if (pair.type[0] == 1 && !CharaId_IsSilentServant(pair.kind[0])) {
             Rng er;
             if (who == 0) {
                 int sel = -1;
-                if (z_t.type[1] == 1) {
+                if (pair.type[1] == 1) {
                     if (act == 2 && er.Next() % 2 == 0)
                         sel = 0;
                     else if (other->master) {
@@ -117,7 +117,7 @@ void Battle_PlayExtraAttackTalk(int act, int who, BattleUnit *self, BattleUnit *
                         }
                     } else if (BattleUnit_IsServant(other))
                         sel = 2;
-                } else if (z_t.kind[1] == 0x65 && other->master) {
+                } else if (pair.kind[1] == 0x65 && other->master) {
                     int x = 0;
                     if (act != 2 || er.Next() % 2)
                         x = 1;
@@ -135,7 +135,7 @@ void Battle_PlayExtraAttackTalk(int act, int who, BattleUnit *self, BattleUnit *
                 }
             } else if (who == 1) {
                 int sel;
-                if (z_t.type[1] == 1) {
+                if (pair.type[1] == 1) {
                     if (self->master) {
                         sel = (BattleUnit_IsServant(self)) ? er.Next() % 2 : 0;
                     } else {
@@ -143,7 +143,7 @@ void Battle_PlayExtraAttackTalk(int act, int who, BattleUnit *self, BattleUnit *
                     }
                 } else {
                     sel = 0;
-                    if (z_t.kind[1] == 0x65 && other->master)
+                    if (pair.kind[1] == 0x65 && other->master)
                         sel = 1;
                 }
                 if (sel == 0) {
@@ -389,11 +389,11 @@ void Battle_EndHouguField(Battle *battle)
         BattleEffect_SetBaseFieldSlot(0);
         BattleEffect_RestoreFieldBloom(0);
         Battle_BindFieldTint(battle);
-        ((BattleFade *)g_BattleFadeEffect)->time = 0;
-        ((BattleFade *)g_BattleFadeEffect)->length = 5;
-        ((BattleFade *)g_BattleFadeEffect)->from = -1;
-        ((BattleFade *)g_BattleFadeEffect)->to = 0xFFFFFF;
-        ((BattleFade *)g_BattleFadeEffect)->blend = -1;
+        g_BattleFadeEffect->time = 0;
+        g_BattleFadeEffect->length = 5;
+        g_BattleFadeEffect->from = -1;
+        g_BattleFadeEffect->to = 0xFFFFFF;
+        g_BattleFadeEffect->blend = -1;
     }
 }
 
@@ -410,15 +410,11 @@ int Battle_HasFoeSkill10(void *arg0)
     return 0;
 }
 
-struct Units {
-    BattleUnit *me, *foe, *c, *d;
-};
-
 void Battle_StartFoeSkill10(Battle *battle)
 {
     g_FoeSkill10Used = 1;
-    Units *units = ((Units *)battle->units);
-    int id = Chara_GetSkill(units->foe->actor, 10, 1, 0);
+    BattleUnit **units = battle->units;
+    int id = Chara_GetSkill(units[1]->actor, 10, 1, 0);
     if (id != -1) {
         Battle_StartSkill(g_Battle, 1, id);
         int diff = strcmp(ChaData_Text0(id), ChaData_Text1(id)) != 0;
@@ -427,10 +423,10 @@ void Battle_StartFoeSkill10(Battle *battle)
             if (battle->hud->GetSlot(i)->state != -1 && battle->hud->GetSlot(i)->chain != -1)
                 battle->hud->CloseChain(i);
         }
-        BattleUnit_StartAction(units->me, 0);
-        units->me->ClearEffect(0, 0x18);
-        units->me->ClearEffect(0, 0x16);
-        units->foe->ClearStun();
+        BattleUnit_StartAction(units[0], 0);
+        units[0]->ClearEffect(0, 0x18);
+        units[0]->ClearEffect(0, 0x16);
+        units[1]->ClearStun();
     }
 }
 
@@ -471,15 +467,11 @@ int Battle_UpdateExtraSkill(Battle *battle)
     return r;
 }
 
-struct Turns {
-    HudTurn v[2];
-};
-
-inline int At(const Turns *self, int i)
+inline int At(const HudTurn *turns, int i)
 {
     if (i < 0 || (unsigned int)i >= 2)
         return 0;
-    return self->v[i].id;
+    return turns[i].id;
 }
 
 struct ResolveActionBattleHudView : BattleHud {
@@ -493,7 +485,7 @@ struct ResolveActionBattleHudView : BattleHud {
         return p.id;
     }
 
-    int Gw(int i) const { return At((const Turns *)logTurns, i); }
+    int Gw(int i) const { return At(logTurns, i); }
 
     int Gx(int i) const { return i < 0 || (unsigned int)i >= 2 ? 0 : logTurns[i].id; }
 
@@ -1628,8 +1620,6 @@ int Battle_IsHouguForeseen(void)
     return r;
 }
 
-Side;
-
 int Battle_IsHouguComing(void)
 {
     Battle *battle = Battle_Get();
@@ -1668,30 +1658,14 @@ int Battle_IsPlayerHouguDone(Battle *battle)
     return r;
 }
 
-struct P {
-    int f0;
-};
-
-struct Sub {
-    struct P *p;
-};
-
-struct O {
-    char p[0x54];
-    int flags;
-    char q[0xF4 - 0x58];
-    struct Sub units;
-};
-
-unsigned char Battle_PlayerCanUseHougu(void *oArg)
+unsigned char Battle_PlayerCanUseHougu(Battle *battle)
 {
-    O *o = (O *)oArg;
     int r;
     g_PlayerHouguStarted = 0;
     r = 0;
-    if (o->flags & 0x2000) {
-        struct Sub *units = &o->units;
-        if (Chara_GetSkill((Actor *)units->p->f0, 10, 1, 0) != -1)
+    if (battle->flags & 0x2000) {
+        BattleUnit **units = battle->units;
+        if (Chara_GetSkill(units[0]->actor, 10, 1, 0) != -1)
             r = 1;
     }
     return r;
@@ -1717,18 +1691,6 @@ struct MovingUnit {
     int frames;
 };
 
-struct Random {
-    unsigned state;
-
-    Random() : state(rand()) {}
-
-    unsigned short Next()
-    {
-        state = state * 0x343FDu + 0x269EC3u;
-        return (state >> 16) & 0x7FFF;
-    }
-};
-
 void Battle_StartApproach(Battle *battle)
 {
     BattleUnit **units = battle->units;
@@ -1746,7 +1708,7 @@ void Battle_StartApproach(Battle *battle)
         return;
     BattleUnit *selected = 0;
     if (BattleUnit_IsServant(units[1])) {
-        Random random;
+        Rng random;
         if (random.Next() % 3 == 0) {
             if (Chara_GetHpPercent(units[1]->actor) >= 30.0f)
                 selected = units[1];
@@ -1947,21 +1909,6 @@ int Battle_SetUnitAction(Battle *battle, int i, int kind, bool effect, bool now,
     return r;
 }
 
-struct Side2 {
-    int cmd[6];
-    char p[0xA4];
-    int action;
-    char q[0x10];
-    int chainCount;
-    char r[0x38];
-
-    int Cmd(int i)
-    {
-        int *c = cmd;
-        return c[i];
-    }
-};
-
 void Battle_SelectUnitAction(Battle *battle, int i, unsigned char c, unsigned char d)
 {
     int o = 0;
@@ -2140,11 +2087,10 @@ bool Battle_CanUseHougu(int i)
     return r;
 }
 
-struct UpdateHitsAR {
-    int v[2];
-
-    int At(int i) const { return v[i]; }
-};
+inline int ActionAt(const int *actions, int i)
+{
+    return actions[i];
+}
 
 inline bool Has(int f, int m)
 {
@@ -2165,8 +2111,8 @@ void Battle_UpdateHits(Battle *battle)
         if (unit) {
             if (BattleUnit_TakeHit(unit)) {
                 bool m = false;
-                if ((*(UpdateHitsAR *)battle->actions).At(battle->actionIdx) == 7 ||
-                    (*(UpdateHitsAR *)battle->actions).At(battle->actionIdx) == 8)
+                if (ActionAt(battle->actions, battle->actionIdx) == 7 ||
+                    ActionAt(battle->actions, battle->actionIdx) == 8)
                     m = true;
                 else if (battle->stateFlags & 2) {
                     if (!(battle->unitFlags[i] & 8)) {

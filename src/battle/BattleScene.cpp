@@ -1,32 +1,36 @@
-#include "game/chara_id_funcs.h"
-#include "game/battle_event_funcs.h"
-#include "game/screen_fx_funcs.h"
-#include "game/bg_field.h"
-#include "game/atrac.h"
 #include "game/actor_funcs.h"
+#include "game/atrac.h"
 #include "game/battle.h"
 #include "game/battle_bgm_funcs.h"
 #include "game/battle_effect_funcs.h"
+#include "game/battle_event_funcs.h"
 #include "game/battle_fade_funcs.h"
 #include "game/battle_fade_globals.h"
 #include "game/battle_funcs.h"
 #include "game/battle_globals.h"
+#include "game/battle_globals_funcs.h"
 #include "game/battle_hud_funcs.h"
 #include "game/battle_movement.h"
 #include "game/battle_unit.h"
 #include "game/battle_unit_funcs.h"
+#include "game/bg_field.h"
 #include "game/camera_globals.h"
 #include "game/chara_funcs.h"
+#include "game/chara_id_funcs.h"
 #include "game/chara_ids.h"
 #include "game/chara_sound_funcs.h"
 #include "game/effect_funcs.h"
 #include "game/effect_system_funcs.h"
 #include "game/flag_funcs.h"
 #include "game/game_camera_funcs.h"
+#include "game/libc_funcs.h"
 #include "game/look_at_funcs.h"
+#include "game/mem_funcs.h"
+#include "game/mob.h"
 #include "game/render_task_funcs.h"
 #include "game/rng.h"
 #include "game/screen_break_funcs.h"
+#include "game/screen_fx_funcs.h"
 #include "game/sound_funcs.h"
 #include "game/sound_globals.h"
 #include "game/story_flags.h"
@@ -236,11 +240,6 @@ int Battle_IsVoicePlaying(Battle *battle)
     return 0;
 }
 
-struct Combatant {
-    char pad00[0x1B90];
-    int character;
-};
-
 int Battle_GetPairVoice(Battle *battle, int arg1)
 {
     int result = -1;
@@ -251,8 +250,8 @@ int Battle_GetPairVoice(Battle *battle, int arg1)
             BattleUnit *unit = Battle_UnitAt(units, i);
             kind[i] = unit->kind;
             unit = Battle_UnitAt(units, i);
-            Combatant *actor = (Combatant *)unit->actor;
-            character[i] = actor->character;
+            Actor *actor = unit->actor;
+            character[i] = actor->charaId;
         } else {
             kind[i] = -1;
             character[i] = -1;
@@ -621,7 +620,7 @@ void Battle_Draw(Battle *battle)
             battle->endFadeStarted = 1;
             Sound_PlaySeIndex(g_Sound, 0x34, z, 0, 0x7F, 0x40);
         }
-        BattleFade_Draw((BattleFade *)g_BattleFadeEffect);
+        BattleFade_Draw(g_BattleFadeEffect);
     }
 }
 
@@ -906,4 +905,423 @@ void Battle_PlayStartVoice(Battle *battle, int who)
             }
         }
     }
+}
+
+inline int Is4(int id)
+{
+    if (id == CHARA_SABER || id == CHARA_ARCHER || id == CHARA_CASTER || id == CHARA_GILGAMESH)
+        return 1;
+    return 0;
+}
+
+inline unsigned char Is5(int id)
+{
+    int r = 0;
+    if (id == CHARA_SABER || id == CHARA_ARCHER || id == CHARA_CASTER || id == CHARA_GILGAMESH ||
+        id == CHARA_ELIZABETH_PARTNER)
+        r = 1;
+    return r;
+}
+
+inline int Lv(int r, const unsigned char &w)
+{
+    return r < 3 ? 0xF : w ? 0xE : 0xF;
+}
+
+void Battle_PlayTurnVoice(Battle *battle)
+{
+    int ids[2], x[2];
+    unsigned char low[2];
+    int kd[2];
+    int v = -1;
+    BattleUnit *who = 0;
+    BattleUnitArray &l = battle->unitArray;
+    int arg = 0;
+    for (int i = 0; i < 2; i++) {
+        ids[i] = -1;
+        x[i] = -1;
+        low[i] = 0;
+        kd[i] = -1;
+        BattleUnit *unit = l.At(i);
+        if (unit) {
+            ids[i] = unit->kind;
+            x[i] = unit->actor->charaId;
+            low[i] = Chara_GetHpPercent(unit->actor) >= 50.0f;
+            kd[i] = Chara_GetKind(unit->actor);
+        }
+    }
+    unsigned char pl = Is5(ids[0]);
+    unsigned char bd = Story_IsEarly();
+    bool has = l.u[1]->master != 0;
+    int half = 0;
+    Rng g;
+    if (!pl)
+        return;
+    if (!battle->turn) {
+        Battle_PlayVoice(battle, 0, 0);
+        if (battle->startVoice != -1)
+            return;
+    }
+    if (x[1] == 0x6E && !battle->turn)
+        half = g.Next() % 2 == 0;
+    char z = 0;
+    if (x[1] == 0xFB && !battle->turn) {
+        who = l.u[0];
+        v = 0x2F;
+    } else if (x[1] == 0x43 && !battle->turn) {
+        who = l.u[0];
+        v = 0x30;
+    } else if ((x[1] == 0xF8 || x[1] == 0xFA) && !battle->turn) {
+        who = l.u[0];
+        v = 0x31;
+    } else if (x[1] == 0xC2 && !battle->turn && l.u[1]->GetMaster()) {
+        who = l.u[1]->GetMaster();
+        v = 0x34;
+    } else if (half) {
+        who = l.u[0];
+        v = 0x33;
+    } else if (Battle_IsHouguComing()) {
+        who = l.u[1];
+        v = 0x20;
+    } else if (Battle_HadHouguCmd(1)) {
+        who = l.u[1];
+        v = 0x1F;
+        battle->voiceFlags |= 0x10;
+    } else if (Battle_IsHouguForeseen() && !(battle->voiceFlags & 4)) {
+        who = l.u[0];
+        v = 0x10;
+        battle->voiceFlags |= 4;
+    } else if (Battle_CanUnitUseHougu(0) && !(battle->voiceFlags & 8)) {
+        who = l.u[0];
+        v = 0x11;
+        battle->voiceFlags |= 8;
+    } else if (!battle->turn) {
+        if (g.Next() % 3 != 0) {
+            BattleUnit *unit = l.u[0];
+            int vo = -1;
+            int k = 0;
+            if (unit)
+                k = Actor_CompareLevel(unit->actor, l.u[1]->actor);
+            Battle *battle = (Battle *)Battle_Get();
+            int mode = 0;
+            if (battle) {
+                LayoutColor *costumes = (LayoutColor *)&battle->costumes;
+                mode = costumes->word;
+            }
+            if (unit) {
+                if (Is4(unit->kind) && Flag_Get(FLAG_AI_MOTIONS_OFF))
+                    vo = -1;
+                else if (ids[0] == 0x11) {
+                    if (k == 0 && kd[1] != 1)
+                        vo = 0x2E31;
+                    else if (k == 2 && kd[1] != 1) {
+                        int r = 0x2E33;
+                        if (bd)
+                            r = 0x2E32;
+                        vo = r;
+                    } else {
+                        int e[2], a[2], battle[3];
+                        e[0] = -1;
+                        e[1] = -1;
+                        int n = 0;
+                        if (mode == 1) {
+                            e[0] = 0x2E34;
+                            n = 1;
+                        } else if (mode == 2) {
+                            e[0] = 0x2E35;
+                            n = 1;
+                        } else if (mode == 3) {
+                            e[0] = 0x2E36;
+                            n = 1;
+                        } else if (mode == 4) {
+                            e[0] = 0x2E37;
+                            e[1] = 0x2E38;
+                            n = 2;
+                        }
+                        if (bd) {
+                            a[0] = 0x2E2C;
+                            a[1] = 0x2E2D;
+                            int i = g.Next() % (n + 2);
+                            int r;
+                            if (i >= 2) {
+                                i -= 2;
+                                r = e[i];
+                            } else
+                                r = a[i];
+                            vo = r;
+                        } else {
+                            battle[0] = 0x2E2E;
+                            battle[1] = 0x2E2F;
+                            battle[2] = 0x2E30;
+                            int i = g.Next() % (n + 3);
+                            int r;
+                            if (i >= 3) {
+                                i -= 3;
+                                r = e[i];
+                            } else
+                                r = battle[i];
+                            vo = r;
+                        }
+                    }
+                } else if (ids[0] == 0x12) {
+                    if (k == 0 && kd[1] != 1)
+                        vo = 0x2F13;
+                    else if (k == 2 && kd[1] != 1) {
+                        int r = 0x2F15;
+                        if (bd)
+                            r = 0x2F14;
+                        vo = r;
+                    } else {
+                        int e[2], a[2], battle[3];
+                        e[0] = -1;
+                        e[1] = -1;
+                        int n = 0;
+                        if (mode == 1) {
+                            e[0] = 0x2F16;
+                            n = 1;
+                        } else if (mode == 2) {
+                            e[0] = 0x2F17;
+                            n = 1;
+                        } else if (mode == 3) {
+                            e[0] = 0x2F18;
+                            n = 1;
+                        } else if (mode == 4) {
+                            e[0] = 0x2F19;
+                            n = 1;
+                        }
+                        if (bd) {
+                            a[0] = 0x2F0E;
+                            a[1] = 0x2F0F;
+                            int i = g.Next() % (n + 2);
+                            int r;
+                            if (i >= 2) {
+                                i -= 2;
+                                r = e[i];
+                            } else
+                                r = a[i];
+                            vo = r;
+                        } else {
+                            battle[0] = 0x2F10;
+                            battle[1] = 0x2F11;
+                            battle[2] = 0x2F12;
+                            int i = g.Next() % (n + 3);
+                            int r;
+                            if (i >= 3) {
+                                i -= 3;
+                                r = e[i];
+                            } else
+                                r = battle[i];
+                            vo = r;
+                        }
+                    }
+                } else if (ids[0] == 0x13) {
+                    if (k == 0 && kd[1] != 1)
+                        vo = 0x2FEB;
+                    else if (k == 2 && kd[1] != 1) {
+                        int r = 0x2FED;
+                        if (bd)
+                            r = 0x2FEC;
+                        vo = r;
+                    } else {
+                        int e[2], a[4], battle[4];
+                        e[0] = -1;
+                        e[1] = -1;
+                        int n = 0;
+                        if (mode == 1) {
+                            e[0] = 0x2FEE;
+                            n = 1;
+                        } else if (mode == 2) {
+                            e[0] = 0x2FEF;
+                            e[1] = 0x2FF0;
+                            n = 2;
+                        } else if (mode == 3) {
+                            e[0] = 0x2FF1;
+                            n = 1;
+                        } else if (mode == 4) {
+                            e[0] = 0x2FF2;
+                            e[1] = 0x2FF3;
+                            n = 2;
+                        }
+                        if (bd) {
+                            a[0] = 0x2FE3;
+                            a[1] = 0x2FE4;
+                            a[2] = 0x2FE7;
+                            a[3] = 0x2FE8;
+                            int i = g.Next() % (n + 4);
+                            int r;
+                            if (i >= 4) {
+                                i -= 4;
+                                r = e[i];
+                            } else
+                                r = a[i];
+                            vo = r;
+                        } else {
+                            battle[0] = 0x2FE7;
+                            battle[1] = 0x2FE8;
+                            battle[2] = 0x2FE9;
+                            battle[3] = 0x2FEA;
+                            int i = g.Next() % (n + 4);
+                            int r;
+                            if (i >= 4) {
+                                i -= 4;
+                                r = e[i];
+                            } else
+                                r = battle[i];
+                            vo = r;
+                        }
+                    }
+                } else if (ids[0] == 0x14) {
+                    if (k == 0 && kd[1] != 1)
+                        vo = 0x3087;
+                    else if (k == 2 && kd[1] != 1) {
+                        int r = 0x3089;
+                        if (bd)
+                            r = 0x3088;
+                        vo = r;
+                    } else {
+                        int e[2], a[2], battle[2];
+                        e[0] = -1;
+                        e[1] = -1;
+                        int n = 0;
+                        if (mode == 1) {
+                        } else if (mode == 2) {
+                            e[0] = 0x308A;
+                            n = 1;
+                        } else if (mode == 3) {
+                            e[0] = 0x308B;
+                            e[1] = 0x308C;
+                            n = 2;
+                        } else if (mode == 4) {
+                            e[0] = 0x308D;
+                            e[1] = 0x308E;
+                            n = 2;
+                        }
+                        if (bd) {
+                            a[0] = 0x3083;
+                            a[1] = 0x3084;
+                            int i = g.Next() % (n + 2);
+                            int r;
+                            if (i >= 2) {
+                                i -= 2;
+                                r = e[i];
+                            } else
+                                r = a[i];
+                            vo = r;
+                        } else {
+                            battle[0] = 0x3085;
+                            battle[1] = 0x3086;
+                            int i = g.Next() % (n + 2);
+                            int r;
+                            if (i >= 2) {
+                                i -= 2;
+                                r = e[i];
+                            } else
+                                r = battle[i];
+                            vo = r;
+                        }
+                    }
+                }
+            }
+            if (vo != -1) {
+                Sound_PlayVoice(g_Sound, vo, 1, z, 0, 0x7F);
+            }
+        }
+        return;
+    } else if (kd[1] == 1 && !CharaId_IsSilentServant(ids[1])) {
+        int w = -1;
+        if (8 & battle->flags) {
+            if (low[1] && !(battle->voiceFlags & 1)) {
+                w = 0;
+                battle->voiceFlags |= 1;
+            } else if (!low[1] && !(battle->voiceFlags & 2)) {
+                w = 1;
+                battle->voiceFlags |= 2;
+                arg = 0;
+            }
+        }
+        if (w != -1) {
+            who = l.u[1];
+            if (w == 0)
+                v = 0x1D;
+            else if (w == 1)
+                v = 0x1E;
+        } else if (g.Next() % 2 == 0) {
+            who = l.u[0];
+            v = Lv(Battle_GetInfoRank(battle, 1, 3, 1), low[0]);
+        } else {
+            v = low[1] ? 0xE : 0xF;
+            if (has) {
+                if ((g.Next() % 2) == 0)
+                    who = l.u[1];
+                else
+                    who = l.u[1]->master;
+            } else
+                who = l.u[1];
+        }
+    } else {
+        int self = 1;
+        if (ids[1] == 0x65 && has) {
+            if (g.Next() % 2 == 0)
+                self = 1;
+            else {
+                self = 0;
+                int t = 0xF;
+                if (low[1])
+                    t = 0xE;
+                BattleUnit *unit = l.u[1];
+                who = unit->master;
+                v = t;
+            }
+        }
+        if (self) {
+            who = l.u[0];
+            v = low[0] ? 0xE : 0xF;
+        }
+    }
+    if (who && v != -1) {
+        if (Is4(who->kind) && Flag_Get(FLAG_AI_MOTIONS_OFF))
+            return;
+        BattleUnit_PlayVoice(who, v, arg);
+    }
+}
+
+void Battle_DrawPhase(Battle *battle)
+{
+    switch (battle->phase) {
+    case 0:
+        return;
+    case 1:
+        Battle_DrawVs(battle);
+        return;
+    case 2:
+        Battle_DrawPhase2(battle);
+        return;
+    case 3:
+        Battle_DrawPhase3(battle);
+        return;
+    case 4:
+        Battle_DrawPhase4(battle);
+        return;
+    case 5:
+        Battle_DrawPhase5(battle);
+        return;
+    case 6:
+        Battle_DrawPhase6(battle);
+        return;
+    case 7:
+        Battle_DrawPhase7(battle);
+        return;
+    case 8:
+        Battle_DrawPhase8(battle);
+        return;
+    case 9:
+        Battle_DrawPhase9(battle);
+        break;
+    }
+}
+
+void BattleGlobals_Dtor(void *p, int flag)
+{
+    if (p && (flag & 1))
+        Mem_Free(p);
 }

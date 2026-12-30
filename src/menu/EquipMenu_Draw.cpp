@@ -86,10 +86,6 @@ struct EquipMenu {
     int helpTab, savedScroll, savedRow, repeatDelay;
 };
 
-struct Handler {
-    int a, b, c;
-};
-
 extern "C" {
 extern const ScreenStateFunc EquipMenu_UpdateMain_method;
 extern const char *g_EquipMenuFont00Part, *g_EquipMenuEquioIcon00Part, *g_EquipMenuFont03Part, *g_EquipMenuSharX00Part2,

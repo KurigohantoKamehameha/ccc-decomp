@@ -388,19 +388,6 @@ struct T {
     int items[2][2];
 };
 
-inline int Level(int r)
-{
-    if (r == CHARA_SABER && Var_Get(VAR_SABER_CLEAR_LEVEL) > 0)
-        return Var_Get(VAR_SABER_CLEAR_LEVEL);
-    if (r == CHARA_ARCHER && Var_Get(VAR_ARCHER_CLEAR_LEVEL) > 0)
-        return Var_Get(VAR_ARCHER_CLEAR_LEVEL);
-    if (r == CHARA_CASTER && Var_Get(VAR_CASTER_CLEAR_LEVEL) > 0)
-        return Var_Get(VAR_CASTER_CLEAR_LEVEL);
-    if (r == CHARA_GILGAMESH && Var_Get(VAR_GILGAMESH_CLEAR_LEVEL) > 0)
-        return Var_Get(VAR_GILGAMESH_CLEAR_LEVEL);
-    return 0;
-}
-
 void SvtSelect_UpdateClose(void *sArg)
 {
     SvtSelect *svtSelect = (SvtSelect *)sArg;

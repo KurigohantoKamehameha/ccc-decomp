@@ -1,6 +1,6 @@
 #include "game/battle_funcs.h"
 
-extern "C" unsigned char g_BattlePhase2Arg;
+#include "game/battle_globals.h"
 
 void Battle_DrawPhase2(Battle *battle)
 {

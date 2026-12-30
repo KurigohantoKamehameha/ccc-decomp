@@ -12,21 +12,11 @@
 #include "game/menu_indicator_funcs.h"
 #include "game/equip_menu_globals.h"
 
-inline int Pack(int r, int g, int b, int a)
-{
-    return (a << 24) | (r << 16) | (g << 8) | b;
-}
-
 inline void SetAlpha(Surface *surface, const LayoutColor &c)
 {
     int v = surface->color;
     surface->color =
         ((((int)c.word >> 24) & 0xFF) << 24) | (((v >> 16) & 0xFF) << 16) | (((v >> 8) & 0xFF) << 8) | (v & 0xFF);
-}
-
-inline void SetA(Surface *surface, int a)
-{
-    surface->color = Pack((surface->color >> 16) & 0xFF, (surface->color >> 8) & 0xFF, surface->color & 0xFF, a);
 }
 
 inline void SetIf(Surface *surface, int on, const LayoutColor &c)
@@ -48,15 +38,6 @@ inline void SetIf(Surface *surface, int on, const LayoutColor &c)
     }
 }
 
-inline void SetIf2(Surface *surface, bool on, const LayoutColor &c)
-{
-    int v = surface->color;
-    int a = 0;
-    if (on)
-        a = ((int)c.word >> 24) & 0xFF;
-    surface->color = (a << 24) | (((v >> 16) & 0xFF) << 16) | (((v >> 8) & 0xFF) << 8) | (v & 0xFF);
-}
-
 inline void SetB(Surface *surface, int c)
 {
     int v = surface->color;
@@ -67,74 +48,10 @@ inline void SetB(Surface *surface, int c)
     surface->color = a;
 }
 
-inline void SetC(Surface *surface, LayoutColor c)
-{
-    int v = surface->color;
-    int a = (((int)c.word >> 24) & 0xFF) << 24;
-    a |= ((v >> 16) & 0xFF) << 16;
-    a |= ((v >> 8) & 0xFF) << 8;
-    a |= v & 0xFF;
-    surface->color = a;
-}
-
-inline void D1(Surface *surface, const LayoutColor &c)
-{
-    int a = ((int)c.word >> 24) & 0xFF;
-    int v = surface->color;
-    surface->color = (a << 24) | (((v >> 16) & 0xFF) << 16) | (((v >> 8) & 0xFF) << 8) | (v & 0xFF);
-}
-
-inline void D2(Surface *surface, LayoutColor c)
-{
-    int v = surface->color;
-    surface->color =
-        ((((int)c.word >> 24) & 0xFF) << 24) | (((v >> 16) & 0xFF) << 16) | (((v >> 8) & 0xFF) << 8) | (v & 0xFF);
-}
-
-inline void D3(Surface *surface, int c)
-{
-    int v = surface->color;
-    surface->color = (((c >> 24) & 0xFF) << 24) | (((v >> 16) & 0xFF) << 16) | (((v >> 8) & 0xFF) << 8) | (v & 0xFF);
-}
-
-inline void D4(Surface *surface, int a)
-{
-    int v = surface->color;
-    int r = ((a & 0xFF) << 24);
-    r |= ((v >> 16) & 0xFF) << 16;
-    r |= ((v >> 8) & 0xFF) << 8;
-    r |= v & 0xFF;
-    surface->color = r;
-}
-
 inline void D5(Surface *surface, int a)
 {
     surface->color = ((a & 0xFF) << 24) | (((surface->color >> 16) & 0xFF) << 16) |
                      (((surface->color >> 8) & 0xFF) << 8) | (surface->color & 0xFF);
-}
-
-inline void D6(Surface *surface, const LayoutColor &c)
-{
-    D4(surface, (int)c.word >> 24);
-}
-
-inline void D7(Surface *surface, const LayoutColor &c)
-{
-    D5(surface, (int)c.word >> 24);
-}
-
-inline void D8(Surface *surface, const LayoutColor &c)
-{
-    int v = surface->color;
-    LayoutColor t = c;
-    surface->color =
-        ((((int)t.word >> 24) & 0xFF) << 24) | (((v >> 16) & 0xFF) << 16) | (((v >> 8) & 0xFF) << 8) | (v & 0xFF);
-}
-
-inline void SetAlphaI(Surface *surface, int a)
-{
-    int v = surface->color;
-    surface->color = ((a & 0xFF) << 24) | (((v >> 16) & 0xFF) << 16) | (((v >> 8) & 0xFF) << 8) | (v & 0xFF);
 }
 
 extern "C" {

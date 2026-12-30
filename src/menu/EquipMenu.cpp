@@ -249,16 +249,6 @@ void EquipMenu_UpdateTab(EquipMenu *menu)
         Layout_SetPartNamed(&menu->layout, (const char *)g_EquipMenuEqpHelp02Part, 0x1320009);
 }
 
-inline unsigned int Rgba(int r, int g, int b, int a)
-{
-    return (a << 24) | (b << 16) | (g << 8) | r;
-}
-
-inline void SetPos(Surface *surface, const Pos2 &p)
-{
-    (*(Pos2 *)&surface->pos) = p;
-}
-
 inline void SetF28(Surface *surface, int a)
 {
     surface->priority = a;
@@ -586,11 +576,6 @@ inline int Id(const EquipMenuParams *equipMenuParams)
 {
     const EquipMenuParams *params = equipMenuParams;
     return params->scroll;
-}
-
-inline EquipMenuParams Cp(const EquipMenuParams *equipMenuParams)
-{
-    return *equipMenuParams;
 }
 
 extern "C" {

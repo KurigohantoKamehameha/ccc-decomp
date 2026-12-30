@@ -1,3 +1,4 @@
+#include "game/battle_hud.h"
 #include "game/battle_cmd_funcs.h"
 #include "game/pad.h"
 #include "game/rng.h"
@@ -113,30 +114,23 @@ unsigned char BattleCmd_IsPressed(int k)
     return r;
 }
 
-typedef struct BattleCmdView {
-    char pad[0x7CD];
-    unsigned char active;
-    char gap7CE[0xA];
-    float time;
-} BattleCmdView;
-
-int BattleCmd_ReadInput(int *out, BattleCmdView *cmd)
+int BattleCmd_ReadInput(int *out, BattleHud *hud)
 {
     int done = 0;
     if (BattleCmd_IsPressed(1)) {
         done = 1;
         *out = done;
-        ((BattleCmdView *)cmd)->active = 0;
-        ((BattleCmdView *)cmd)->time = 0.0f;
+        hud->blinkOn[1] = 0;
+        hud->blinkTimer[1] = 0.0f;
     } else if (BattleCmd_IsPressed(2)) {
         *out = 2;
-        ((BattleCmdView *)cmd)->active = 0;
-        ((BattleCmdView *)cmd)->time = 0.0f;
+        hud->blinkOn[1] = 0;
+        hud->blinkTimer[1] = 0.0f;
         done = 1;
     } else if (BattleCmd_IsPressed(3)) {
         *out = 3;
-        ((BattleCmdView *)cmd)->active = 0;
-        ((BattleCmdView *)cmd)->time = 0.0f;
+        hud->blinkOn[1] = 0;
+        hud->blinkTimer[1] = 0.0f;
         done = 1;
     }
     if (done) {
@@ -151,16 +145,16 @@ void BattleCmd_ChangeByInput(int *st, BattleHud *battleHud)
 {
     int s = *st;
     if (s == 0)
-        BattleCmd_ReadInput(st, (BattleCmdView *)battleHud);
+        BattleCmd_ReadInput(st, battleHud);
     else if (s == 1) {
         if (!BattleCmd_IsPressed(s))
-            BattleCmd_ReadInput(st, (BattleCmdView *)battleHud);
+            BattleCmd_ReadInput(st, battleHud);
     } else if (s == 2) {
         if (!BattleCmd_IsPressed(s))
-            BattleCmd_ReadInput(st, (BattleCmdView *)battleHud);
+            BattleCmd_ReadInput(st, battleHud);
     } else if (s == 3) {
         if (!BattleCmd_IsPressed(s))
-            BattleCmd_ReadInput(st, (BattleCmdView *)battleHud);
+            BattleCmd_ReadInput(st, battleHud);
     }
 }
 
@@ -214,15 +208,9 @@ int BattleCmd_IsNone(int p0)
     return ((unsigned int)p0 < 1);
 }
 
-struct S {
-    char pad[0x15];
-    char v[4];
-};
-
-void *BattleCmd_FromSkillSlot(void *sArg)
+int BattleCmd_FromSkillSlot(int slot)
 {
-    S *s = (S *)sArg;
-    return s->v;
+    return slot + 0x15;
 }
 
 unsigned int BattleCmd_MatchesFilter(int param_1, int param_2)

@@ -846,11 +846,6 @@ bool SaveMenu_IsState(ScreenState *state, ScreenStateFunc method)
     return SaveMenu_StateRefEquals(state, &copy);
 }
 
-inline bool IsGray(LayoutColor color)
-{
-    return color.rgba[0] == 0x96 && color.rgba[1] == 0x96 && color.rgba[2] == 0x96;
-}
-
 void SaveMenu_Draw(SaveMenu *menu)
 {
     if (menu->mode == 4)

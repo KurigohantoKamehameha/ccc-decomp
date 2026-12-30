@@ -286,11 +286,6 @@ void MainMenu_SetupLayouts(MainMenu *menu)
     }
 }
 
-struct Sub {
-    char p[0x340];
-    struct Gauge l[3];
-};
-
 void MainMenu_Release(MainMenu *menu)
 {
     FileBuf_Release((FileBuffer *)&menu->text);
@@ -685,18 +680,6 @@ struct __attribute__((aligned(16))) Pos {
     }
 };
 
-inline void Set(Pos *self, float a, float b)
-{
-    self->x = a;
-    self->y = b;
-}
-
-inline void Copy(Pos *self, const Pos &o)
-{
-    self->x = o.x;
-    self->y = o.y;
-}
-
 struct Surf0 {
     Pos pos;
     char p[0x10];
@@ -1022,11 +1005,6 @@ struct Pair {
     int a;
     float b;
 };
-
-inline bool Is(const MainMenu *mainMenu, int k)
-{
-    return mainMenu->selection == k;
-}
 
 void MainMenu_UpdateMain(void *menu)
 {

@@ -1,6 +1,8 @@
 #include "game/chara_assets_funcs.h"
 #include "game/chara_assets_globals.h"
 #include "game/chara_ids.h"
+#include "game/chara_pack_entry.h"
+#include "game/chara_res_funcs.h"
 #include "game/character_assets.h"
 #include "game/libc_funcs.h"
 #include "game/mem_funcs.h"
@@ -12,6 +14,24 @@ extern "C" {
 extern char *g_CharaAssetsPakExt;
 extern char *g_CharaAssetsPakExt2;
 extern const char s_pack_sta_chara_pack_02d_02d[1], s_interface_chara_sta_cha_02d_02d_txb[1];
+}
+
+int CharaRes_AllReady(void)
+{
+    CharaPackEntry *entry = 0;
+    int ready = 1;
+    int i = 0;
+    CharaPackEntry *cursor = g_CharaPackEntries + i;
+    do {
+        entry = cursor;
+        if (entry->fields.data && !entry->fields.ready) {
+            ready = 0;
+            break;
+        }
+        ++i;
+        ++cursor;
+    } while (i < 50);
+    return ready;
 }
 
 bool CharaAssets_Create(void)

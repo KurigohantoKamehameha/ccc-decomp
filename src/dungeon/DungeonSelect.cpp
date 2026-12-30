@@ -391,11 +391,6 @@ inline void SetC(Layout *self, LayoutColor c)
         Layout_OverridePartColor(self, i, c);
 }
 
-inline void Fill(Layout *self, LayoutColor c)
-{
-    SetC(self, c);
-}
-
 struct C {
     char p[80];
     Layout a, b;

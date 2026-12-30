@@ -14,10 +14,15 @@
 #include "game/effect_system_funcs.h"
 #include "game/event.h"
 #include "game/event_actor_funcs.h"
+#include "game/event_actor_restore_funcs.h"
 #include "game/event_cam_bank_funcs.h"
 #include "game/event_effect_file_funcs.h"
 #include "game/event_file.h"
 #include "game/event_funcs.h"
+#include "game/event_hidden_actor_funcs.h"
+#include "game/event_model.h"
+#include "game/event_model_funcs.h"
+#include "game/event_model_globals.h"
 #include "game/event_model_slot_funcs.h"
 #include "game/event_motion_funcs.h"
 #include "game/event_motion_start_funcs.h"
@@ -32,8 +37,13 @@
 #include "game/field_effect_funcs.h"
 #include "game/file_funcs.h"
 #include "game/game_camera.h"
+#include "game/if_model_funcs.h"
+#include "game/layout_funcs.h"
+#include "game/layout_res_funcs.h"
 #include "game/libc_funcs.h"
 #include "game/mem_funcs.h"
+#include "game/mob.h"
+#include "game/mob_funcs.h"
 #include "game/model_funcs.h"
 #include "game/motion.h"
 #include "game/motion_pak.h"
@@ -41,16 +51,153 @@
 #include "game/motion_set.h"
 #include "game/motion_set_funcs.h"
 #include "game/pak_funcs.h"
+#include "game/path_funcs.h"
+#include "game/res_table_funcs.h"
 #include "game/save.h"
 #include "game/sound_bank_funcs.h"
 #include "game/sound_funcs.h"
 #include "game/sound_globals.h"
 #include "game/story_vars.h"
+#include "game/surface_funcs.h"
 #include "game/surface_globals.h"
 #include "game/task.h"
+#include "game/task_funcs.h"
+#include "game/task_globals.h"
 #include "game/tex_bank_funcs.h"
 #include "game/var_funcs.h"
 #include "game/vec.h"
+
+EventModel *EventModel_Ctor(EventModel *model, int texBank, int layoutRes, int resTable, int motion)
+{
+    Task_Ctor((Task *)model, 0);
+    model->vtable = EventModel_vtable;
+    model->obj = 0;
+    model->state = 0;
+    model->texBank = texBank;
+    model->layoutRes = layoutRes;
+    model->resTable = resTable;
+    model->motion = motion;
+    memset(model->path, 0, sizeof(model->path));
+    Task_AddChild((Task *)g_RootTask, (Task *)model);
+    return model;
+}
+
+void EventModel_Dtor(EventModel *eventModel, int f)
+{
+    if (eventModel) {
+        eventModel->vtable = (void *)EventModel_vtable;
+        EventModel_ReleasePak(eventModel);
+        Task_Dtor((Task *)eventModel, 0);
+        if (f & 1)
+            Mem_Free(eventModel);
+    }
+}
+
+void EventModel_Update(EventModel *eventModel)
+{
+    switch (eventModel->state) {
+    case 0:
+        break;
+    case 1:
+        EventModel_RequestPak(eventModel);
+        eventModel->state = 2;
+        break;
+    case 2:
+        if (EventModel_IsPakReady(eventModel))
+            eventModel->state = 0;
+        break;
+    case 3:
+        Mob_Update(((Mob *)eventModel->obj));
+        Mob_UpdateParts((MobLayout *)(int)(((Mob *)eventModel->obj)->layout), 0, 0, 0);
+        break;
+    case 4:
+        EventModel_FreePak(eventModel);
+        break;
+    }
+}
+
+struct B {
+    int x;
+    void *p;
+};
+
+void EventModel_Draw(EventModel *eventModel)
+{
+    if (eventModel->state == 3)
+        Mob_Draw((Script *)(((struct B *)eventModel->obj)->p), 0.0f, 0.0f, 0);
+}
+
+void EventModel_SetPath(EventModel *model, const char *path)
+{
+    memcpy(model->path, path, strlen(path));
+    model->state = 1;
+}
+
+int EventModel_Play(EventModel *eventModel)
+{
+    IfModel_LoadAssets2(eventModel);
+    int r1 = Mob_Play((Mob *)eventModel->obj, -1, 0, 0);
+    eventModel->state = 0x3;
+    return r1;
+}
+
+struct S2;
+
+struct S2 {
+    int flags;
+};
+
+int EventModel_IsDone(EventModel *eventModel)
+{
+    if (eventModel->state != 0x3) {
+        return 0;
+    }
+    if ((((S2 *)eventModel->obj)->flags & 0x2) == 0) {
+        return 0;
+    }
+    return 0x1;
+}
+
+void EventModel_Release(EventModel *eventModel)
+{
+    LayoutRes_Unload(eventModel->layoutRes);
+    TexBank_Free(eventModel->texBank);
+    ResTable_Remove(eventModel->resTable);
+    if (((int)eventModel->obj) == 0) {
+        return;
+    }
+    Mob_Delete((Mob *)eventModel->obj);
+}
+
+void EventModel_ReleasePak(EventModel *eventModel)
+{
+    EventModel_FreePak(eventModel);
+    eventModel->done = 0x1;
+}
+
+void EventModel_RequestPak(EventModel *eventModel)
+{
+    int param_1 = (int)eventModel;
+    unsigned char auStack_110[256];
+
+    memset((unsigned int *)auStack_110, 0, 0xff);
+    Path_StripExt((const char *)(void *)(param_1 + 0x6c), (char *)auStack_110);
+    Pak_Request((char *)auStack_110, 0, 0xffffffff, 0, 0);
+}
+
+int EventModel_IsPakReady(EventModel *eventModel)
+{
+    if (!Pak_PendingCount())
+        return 1;
+    return 0;
+}
+
+void EventModel_FreePak(EventModel *eventModel)
+{
+    int p0 = (int)eventModel;
+    Pak_ReleaseByName((p0 + 108));
+    Pak_Release((p0 + 108));
+}
 
 EventRes *EventRes_Ctor(EventRes *eventRes)
 {
@@ -818,20 +965,6 @@ inline int Mid(Actor *actor)
     return -1;
 }
 
-inline void Del(Task *&p)
-{
-    if (p) {
-        delete p;
-        p = 0;
-    }
-}
-
-inline void Del2(Task *task)
-{
-    if (task)
-        delete task;
-}
-
 void EventRes_ReleaseAll(EventRes *eventRes, unsigned char ev)
 {
     if (eventRes->camBankCount > 0) {
@@ -1085,4 +1218,131 @@ void EventRes_AttachMotions(EventRes *eventRes, Actor *actor)
             MotionSet_SetPak(actor->motionSet, eventRes->motions[i].slot, v);
         }
     }
+}
+
+EventMotionStart *EventMotionStart_Ctor(EventMotionStart *eventMotionStart)
+{
+    eventMotionStart->actorId = -1;
+    eventMotionStart->slot = -1;
+    eventMotionStart->motionId = -1;
+    eventMotionStart->loop = 0;
+    return eventMotionStart;
+}
+
+void *EventActor_Ctor(void *memory)
+{
+    EventHandle *actor = (EventHandle *)memory;
+    actor->handle = -1;
+    actor->id = -1;
+    return actor;
+}
+
+EventHandle *EventCamBank_Ctor(EventHandle *eventHandle)
+{
+    eventHandle->handle = 0;
+    eventHandle->id = -1;
+    return eventHandle;
+}
+
+EventMotion *EventMotion_Ctor(EventMotion *eventMotion)
+{
+    eventMotion->slot = -1;
+    eventMotion->actorId = -1;
+    eventMotion->id = -1;
+    return eventMotion;
+}
+
+void *EventModelSlot_Ctor(void *arg0)
+{
+    (*(int *)((char *)arg0 + 0)) = -1;
+    (*(int *)((char *)arg0 + 4)) = 0;
+    (*(int *)((char *)arg0 + 8)) = -1;
+    return arg0;
+}
+
+EventEffectFile *EventEffectFile_Ctor(EventEffectFile *eventEffectFile)
+{
+    eventEffectFile->pak = -1;
+    eventEffectFile->data = 0;
+    eventEffectFile->id = -1;
+    return eventEffectFile;
+}
+
+void *EventPicture_Ctor(void *memory)
+{
+    EventPicture *picture = (EventPicture *)memory;
+    picture->bank = -1;
+    Surface_Ctor(&picture->surface);
+    picture->id = -1;
+    picture->negatePriority = 0;
+    return picture;
+}
+
+void EventPicture_Dtor(int arg0, int arg1)
+{
+    if (arg0 != 0) {
+        Surface_Dtor((Surface *)(arg0 + 0x10), 2);
+        if (arg1 & 1) {
+            Mem_Free((void *)(arg0));
+        }
+    }
+}
+
+void *EventTexture_Ctor(void *memory)
+{
+    EventHandle *texture = (EventHandle *)memory;
+    texture->handle = -1;
+    texture->id = -1;
+    return texture;
+}
+
+EventHandle *EventSoundBank_Ctor(EventHandle *eventHandle)
+{
+    eventHandle->handle = -1;
+    eventHandle->id = -1;
+    return eventHandle;
+}
+
+EventHandle *EventPak_Ctor(EventHandle *eventHandle)
+{
+    eventHandle->handle = 0;
+    eventHandle->id = -1;
+    return eventHandle;
+}
+
+void *EventPakName_Ctor(void *memory)
+{
+    EventPakName *name = (EventPakName *)memory;
+    name->id = -1;
+    return name;
+}
+
+EventFile *EventPakRequest_Ctor(EventFile *eventFile)
+{
+    eventFile->deferred = 0;
+    eventFile->id = -1;
+    return eventFile;
+}
+
+int *EventHiddenActor_Ctor(int *arg0)
+{
+    *arg0 = -1;
+    return arg0;
+}
+
+struct S1;
+
+struct S1 {
+    int actorId;
+    int level;
+    int who;
+};
+
+void *EventActorRestore_Ctor(void *p0Arg)
+{
+    S1 *p0 = (S1 *)p0Arg;
+    p0->actorId = -1;
+    p0->level = 0;
+    p0->who = -1;
+    return p0;
 }

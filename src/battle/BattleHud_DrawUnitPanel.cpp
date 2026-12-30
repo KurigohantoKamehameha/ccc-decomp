@@ -66,8 +66,8 @@ void BattleHud_DrawStatusIcons(BattleHud *hud, int who);
 void BattleHud_DrawUnitName(BattleUnit *view, int which, int pri);
 void BattleHud_DrawUnitPanel(void *sArg, int side);
 void BattleHud_DrawNumber4(int, int, int, unsigned int, int, int, int);
-extern const char s_hp_no_pc[12], s_hp_no_enm[12], s_hp_gage_pc[12], s_hp_gage_enm[12], s_mp_no_pc[12],
-    s_mp_gage_pc[12], s_extra_00[12], s_houg_icon_00[12], s_extra_01[12], s_houg_icon_01[12];
+extern const char s_hp_no_pc[1], s_hp_no_enm[1], s_hp_gage_pc[1], s_hp_gage_enm[1], s_mp_no_pc[1], s_mp_gage_pc[1],
+    s_extra_00[1], s_houg_icon_00[1], s_extra_01[1], s_houg_icon_01[1];
 }
 
 inline bool Get(const Flags *flags, int q, int r)

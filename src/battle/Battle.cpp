@@ -1,14 +1,19 @@
+#include "game/rng.h"
+#include "game/field_map.h"
 #include "game/battle.h"
 #include "game/actor.h"
 #include "game/actor_funcs.h"
 #include "game/actor_params.h"
 #include "game/array_funcs.h"
 #include "game/battle_camera.h"
+#include "game/battle_camera_funcs.h"
 #include "game/battle_cmd_funcs.h"
 #include "game/battle_effect_funcs.h"
 #include "game/battle_effect_paths_funcs.h"
+#include "game/battle_event_funcs.h"
 #include "game/battle_fade_funcs.h"
 #include "game/battle_fade_globals.h"
+#include "game/battle_field_funcs.h"
 #include "game/battle_funcs.h"
 #include "game/battle_globals.h"
 #include "game/battle_hud.h"
@@ -17,6 +22,7 @@
 #include "game/battle_menu_funcs.h"
 #include "game/battle_movement.h"
 #include "game/battle_param.h"
+#include "game/battle_prop_funcs.h"
 #include "game/battle_side_funcs.h"
 #include "game/battle_start_funcs.h"
 #include "game/battle_unit.h"
@@ -38,6 +44,7 @@
 #include "game/game_flags.h"
 #include "game/game_funcs.h"
 #include "game/game_state_funcs.h"
+#include "game/hougu_field_funcs.h"
 #include "game/inventory_funcs.h"
 #include "game/layout.h"
 #include "game/layout_funcs.h"
@@ -45,7 +52,10 @@
 #include "game/list_funcs.h"
 #include "game/master_funcs.h"
 #include "game/mem_funcs.h"
+#include "game/model_funcs.h"
 #include "game/pak_funcs.h"
+#include "game/render_queue_funcs.h"
+#include "game/render_queue_globals.h"
 #include "game/save.h"
 #include "game/save_funcs.h"
 #include "game/screen_fx_funcs.h"
@@ -59,12 +69,28 @@
 #include "game/story_vars.h"
 #include "game/task_funcs.h"
 #include "game/task_globals.h"
+#include "game/unit_events.h"
 #include "game/var_funcs.h"
 #include "game/vec.h"
 
 extern "C" {
 extern int g_FoeFlagMask;
 extern char s_pack_0000_btl_vs[], s_battle_Script_camSp_dat[1], s_battle_Script_battleSeq_dat[1];
+}
+
+int BattleCamera_GetMoveRow(BattleUnit *battleUnit, BattleUnit *battleUnit2)
+{
+    int r = 2;
+    if (Chara_GetKind((Actor *)(*((int *)battleUnit2))) == 1)
+        r = 0;
+    {
+        int v = r;
+        if ((BattleUnit *)battleUnit) {
+            if (((BattleUnit *)battleUnit)->kind == CHARA_ARCHER || ((BattleUnit *)battleUnit)->kind == CHARA_GILGAMESH)
+                v = r + 1;
+        }
+        return v;
+    }
 }
 
 struct Hud;
@@ -124,28 +150,10 @@ typedef struct C C;
 
 typedef struct B B;
 
-typedef struct S S;
-
-struct C {
-    char pad[0x8];
-    int a[1];
-};
-
-struct B {
-    char pad[0x44];
-    struct C *c;
-};
-
-struct S {
-    char pad[0xE0];
-    struct B *b;
-};
-
-void Battle_RunSubScript(void *sArg, int i)
+void Battle_RunSubScript(Battle *battle, int i)
 {
-    S *s = (S *)sArg;
-    int *new_var;
-    Script_PrepareSub((Script *)s->b, (new_var = s->b->c->a)[i]);
+    int *entries;
+    Script_PrepareSub((Script *)battle->script, (entries = (int *)((Script *)battle->script)->base + 2)[i]);
 }
 
 inline BattleUnit *Get(BattleUnit **v, int i)
@@ -342,19 +350,17 @@ BattleUnit *Battle_GetPlayerUnit(int arg0)
     return 0;
 }
 
-struct T;
-
 bool Battle_New(BattleParam *battleParam)
 {
     if (!g_Battle) {
         Battle_NewStub();
-        T *r = 0;
-        T *p = (T *)Mem_New(0x45C);
+        Battle *r = 0;
+        Battle *p = (Battle *)Mem_New(sizeof(Battle));
         if (p) {
-            Battle_Ctor((Battle *)p, (int)battleParam);
+            Battle_Ctor(p, (int)battleParam);
             r = p;
         }
-        g_Battle = (Battle *)r;
+        g_Battle = r;
     }
     return g_Battle != 0;
 }
@@ -583,20 +589,10 @@ int Battle_IsMainPair(Battle *battle)
     return 0;
 }
 
-struct K2 {
-    char pad[0x18];
-    int t;
-};
-
-struct KS {
-    int x;
-    struct K2 *k;
-};
-
 unsigned char Battle_IsKind27LastTurn(Battle *battle)
 {
-    struct KS *units = ((struct KS *)&battle->units);
-    return units->k->t == CHARA_BB && battle->turn == 10;
+    BattleUnit **units = battle->units;
+    return units[1]->kind == CHARA_BB && battle->turn == 10;
 }
 
 void Battle_ResetToStart(Battle *battle)
@@ -611,21 +607,15 @@ void Battle_ResetToStart(Battle *battle)
     Battle_PlaceUnits(battle, 2);
 }
 
-struct RequestDeleteView {
-    char pad[0x34];
-    unsigned char v;
-};
-
-void Battle_RequestDelete(void *sArg)
+void Battle_RequestDelete(Task *task)
 {
-    RequestDeleteView *battle = (RequestDeleteView *)sArg;
-    battle->v = 1;
+    task->pad0[0x34] = 1;
 }
 
 void Battle_Finish(int p0)
 {
     Battle_DecideResult((Battle *)p0);
-    Battle_RunSubScript((void *)p0, 6);
+    Battle_RunSubScript((Battle *)p0, 6);
 }
 
 int Battle_TakeNextShot(Battle *battle)
@@ -635,22 +625,17 @@ int Battle_TakeNextShot(Battle *battle)
     return shot;
 }
 
-struct T {
-    char p0[0x44];
-    void *vt;
-};
-
-void Battle_Exit(void *battle, int f)
+void Battle_Exit(Battle *battle, int f)
 {
-    if ((T *)battle) {
-        ((T *)battle)->vt = (void *)Battle_vtable;
-        Battle_Cleanup((Battle *)((T *)battle));
+    if (battle) {
+        *(void **)((char *)battle + 0x44) = (void *)Battle_vtable;
+        Battle_Cleanup(battle);
         BattleEffect_Close();
         Battle_ReleaseMemory();
         Battle_ClearGlobal();
-        Task_Dtor((Task *)((T *)battle), 0);
+        Task_Dtor((Task *)(battle), 0);
         if (f & 1)
-            Mem_Free((T *)battle);
+            Mem_Free(battle);
     }
 }
 
@@ -1375,34 +1360,26 @@ void Battle_Update(Battle *battle)
     }
 }
 
-struct Side {
-    int w[67];
-
-    Side() { BattleSide_Ctor((BattleSide *)this); }
-
-    ~Side() { BattleSide_Dtor((BattleSide *)this, 2); }
-};
-
-inline Side *Ptr(Battle *battle, int i)
+inline BattleSideCopy *Ptr(Battle *battle, int i)
 {
-    Side *side = ((Side *)&battle->side);
+    BattleSideCopy *side = ((BattleSideCopy *)&battle->side);
     return side + i;
 }
 
-inline Side GetSide(Battle *battle, int i)
+inline BattleSideCopy GetSide(Battle *battle, int i)
 {
     if (i >= 0 && i < 2)
         return *Ptr(battle, i);
-    Side t;
+    BattleSideCopy t;
     return t;
 }
 
-extern Side Battle_GetSide(int i)
+extern BattleSideCopy Battle_GetSide(int i)
 {
     Battle *b = Battle_Get();
     if (b)
         return GetSide(b, i);
-    Side t;
+    BattleSideCopy t;
     return t;
 }
 
@@ -1418,11 +1395,6 @@ inline bool Has(const Battle *self, int m)
 {
     return (self->flags & m) != 0;
 }
-
-struct H {
-    char pad0[0x74];
-    int link;
-};
 
 struct Un : BattleUnit {
     Un(int i) { BattleUnit_Ctor(this, i); }
@@ -1455,7 +1427,7 @@ int Battle_Load(Battle *view)
     bool q = Has(view, 0x10), p = (view->flags & 8) != 0;
     BattleEffect_SetFieldSlot(0);
     BattleEffect_SetBaseFieldSlot(0);
-    H *h = (H *)BattleEffect_GetField(0);
+    FieldMap *h = (FieldMap *)BattleEffect_GetField(0);
     if (h)
         FieldMap_Load(h, view->battleArea, q, p);
     bool ok[4];
@@ -1489,14 +1461,14 @@ int Battle_Load(Battle *view)
     BattleEffect_SetHouguFieldIds((int)snd, n);
     Battle_LoadStub(view);
     Battle_GetUnitPositions(view, 3, (UnitPosition *)pos);
-    H *h2 = (H *)BattleEffect_GetField(0);
+    FieldMap *h2 = (FieldMap *)BattleEffect_GetField(0);
     for (int i = 0; i < 4; i++) {
         int has = view->unitArray.At(i) != 0;
         if (has) {
             BattleUnit *unit;
             if (h2) {
                 unit = view->unitArray.At(i);
-                unit->fieldLink = h2->link;
+                unit->fieldLink = (int)h2->extraFile;
             }
             unit = view->unitArray.At(i);
             unit->position = pos[i];
@@ -1622,69 +1594,14 @@ int Battle_Load(Battle *view)
     return res;
 }
 
-template <class T> inline const T &ClT(const T &v, const T &lo, const T &hi)
+inline int RollPercent(Rng &rng)
 {
-    return v < lo ? lo : hi < v ? hi : v;
+    return rng.Next() % 100 + 1;
 }
-
-struct Rs {
-    int a, b, c, d, e, f, g;
-};
-
-extern "C" {
-void BattleHud_StartResult(struct BattleHud *, Rs *);
-}
-
-struct Rn {
-    unsigned seed;
-
-    Rn() { seed = rand(); }
-
-    unsigned short Next()
-    {
-        seed = seed * 0x343FD + 0x269EC3;
-        return (seed >> 16) & 0x7FFF;
-    }
-
-    int Pct() { return Next() % 100 + 1; }
-};
 
 inline int Max(const int &a, const int &b)
 {
     return a < b ? b : a;
-}
-
-inline int Clv(int v, int lo, int hi)
-{
-    return v < lo ? lo : hi < v ? hi : v;
-}
-
-inline int Mx2(const int &a, const int &b)
-{
-    return b > a ? b : a;
-}
-
-inline int Mxv(int a, int b)
-{
-    return Max(a, b);
-}
-
-inline void Inc(int &r, int a, int lo, int hi)
-{
-    r += a;
-    r = ClT(r, lo, hi);
-}
-
-inline bool Sv5(const BattleUnit &u)
-{
-    return u.GetKind() == CHARA_SABER || u.GetKind() == CHARA_CASTER || u.GetKind() == CHARA_ARCHER ||
-           u.GetKind() == CHARA_GILGAMESH;
-}
-
-inline bool Sv4(BattleUnit *unit)
-{
-    return unit->GetKind() == CHARA_SABER || unit->GetKind() == CHARA_CASTER || unit->GetKind() == CHARA_ARCHER ||
-           unit->GetKind() == CHARA_GILGAMESH;
 }
 
 inline int Clamp(const int &v, const int &lo, const int &hi)
@@ -1692,25 +1609,9 @@ inline int Clamp(const int &v, const int &lo, const int &hi)
     return v < lo ? lo : hi < v ? hi : v;
 }
 
-inline int Kx(BattleUnit *unit)
-{
-    if (unit->GetKind() == CHARA_SABER)
-        return 0;
-    if (unit->GetKind() == CHARA_ARCHER)
-        return 1;
-    if (unit->GetKind() == CHARA_CASTER)
-        return 2;
-    return 3;
-}
-
-inline int Kp(Battle *battle, BattleUnit *unit)
-{
-    return Chara_GetHpPercent((Actor *)((int)unit->actor)) <= 30.0f ? 2 : 1;
-}
-
 void Battle_StartResult(Battle *battle)
 {
-    Rs z;
+    BattleResultInfo z;
     int a, b;
     battle->phase = 8;
     BattleHud_SetHelpText(battle->hud, 0, 0);
@@ -1806,10 +1707,10 @@ void Battle_StartResult(Battle *battle)
             x = Clamp(y, 0, 100);
         }
         {
-            Rn rn;
-            if (x >= rn.Pct()) {
+            Rng rn;
+            if (x >= RollPercent(rn)) {
                 float q = (float)Chara_GetRareDropRate((Actor *)((int)l.u[1]->actor)) / 255.0f;
-                int w = (int)(q * 100.0f) >= rn.Pct();
+                int w = (int)(q * 100.0f) >= RollPercent(rn);
                 int it = Chara_GetDropKind((Actor *)((int)l.u[1]->actor), w);
                 int n = Clamp(Chara_GetDropId((Actor *)((int)l.u[1]->actor), w), 0, 5);
                 battle->dropCategory = it;
@@ -1854,14 +1755,14 @@ void Battle_StartResult(Battle *battle)
             else if (k == 2)
                 BattleUnit_PlayVoice(l.u[0], 0x1B, 0);
         }
-        z.a = l1;
-        z.b = battle->rewardExp;
-        z.c = battle->rewardMoney;
-        z.d = battle->dropCategory;
-        z.e = battle->dropItem;
-        z.f = one;
-        z.g = kd;
-        BattleHud_StartResult(battle->hud, &z);
+        z.level = l1;
+        z.exp = battle->rewardExp;
+        z.money = battle->rewardMoney;
+        z.dropCategory = battle->dropCategory;
+        z.dropItem = battle->dropItem;
+        z.dropCount = one;
+        z.kind = kd;
+        BattleHud_StartResult(battle->hud, z);
     }
 }
 
@@ -1873,4 +1774,77 @@ void Battle_StartFromField(Actor *actor, Actor *actor2, int a2, int a3, int a4, 
     GameState_Set(0);
     BattleParam param = Field_GetBattleParam();
     Battle_New(&param);
+}
+
+struct EventActor {
+    char pad00[0x1C04];
+    virtual void Refresh();
+    virtual void Draw();
+};
+
+struct DrawCommand {
+    int op;
+    void (*callback)(int);
+    int actor;
+};
+
+void BattleEvent_UpdateDisplay(BattleUnit *unit, bool submit)
+{
+    if (unit->actor && unit->visible) {
+        BattleUnit_ShowEffects(unit, 4, 1);
+        ((EventActor *)unit->actor)->Draw();
+        if (submit && BattleUnit_HasShadow(unit->state, unit->kind)) {
+            RenderQueue_Select(1);
+            int actor = (int)unit->actor;
+            DrawCommand *cmd = (DrawCommand *)*g_RenderQueue;
+            cmd->op = 27;
+            cmd->callback = BattleUnit_DrawShadow;
+            cmd->actor = actor;
+            *g_RenderQueue += sizeof(DrawCommand);
+            *(int *)*g_RenderQueue = 0;
+        }
+    } else if (!unit->visible) {
+        BattleUnit_ShowEffects(unit, 4, 0);
+    }
+    if ((unit->kind == CHARA_ARCHER || unit->kind == CHARA_ARCHER_3) && unit->state == 31) {
+        Battle *battle = Battle_Get();
+        if (!battle || ((unsigned char *)battle)[0x48])
+            Layout_Draw((Layout *)unit->layout);
+    }
+    if (unit->prop) {
+        int enabled = 1;
+        if (unit->kind == CHARA_KIARA && (!unit->visible || !unit->propVisible))
+            enabled = 0;
+        if (enabled) {
+            BattleUnit_ShowEffects(unit, 0x100, 1);
+            BattleProp_Draw((BattleProp *)unit->prop);
+        } else {
+            BattleUnit_ShowEffects(unit, 0x100, 0);
+        }
+    }
+}
+
+void BattleField_ShowShape(int param_1, unsigned int name, unsigned char param_3)
+{
+    unsigned int new_var2;
+    int *new_var;
+    int *piVar1;
+    new_var2 = BattleEffect_GetField(0);
+    new_var = (int *)new_var2;
+    piVar1 = new_var;
+    if (piVar1 != (int *)0x0) {
+        Model_ShowMesh((Model *)(((*piVar1) + (param_1 * 0x6c0)) + 0x10), (const char *)name, (0, param_3));
+    }
+    return;
+}
+
+void HouguField_ShowShape(int param_1, unsigned int name, unsigned char show)
+{
+    int *piVar1;
+
+    piVar1 = (int *)BattleEffect_GetField(1);
+    if (piVar1 != (int *)0x0) {
+        Model_ShowMesh((Model *)(*piVar1 + param_1 * 0x6c0 + 0x10), (const char *)name, show);
+    }
+    return;
 }

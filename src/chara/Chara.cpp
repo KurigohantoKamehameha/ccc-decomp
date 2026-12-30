@@ -664,11 +664,6 @@ void Chara_ReleaseResources(Actor *actor, unsigned char full)
     Actor_Dtor(actor, 3);
 }
 
-inline void *operator new(unsigned int, void *p)
-{
-    return p;
-}
-
 CharacterData *Chara_LoadData(int id, unsigned int flags, int arg10, int arg0C, unsigned char mode)
 {
     char path[64];
@@ -1872,11 +1867,6 @@ int Chara_GetLevel(Actor *actor)
     }
     return id;
 }
-
-struct GroupFlags {
-    unsigned char available;
-    unsigned char enabled;
-};
 
 extern "C" {
 }

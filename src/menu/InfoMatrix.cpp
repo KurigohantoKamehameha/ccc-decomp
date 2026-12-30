@@ -1312,14 +1312,6 @@ void InfoMatrix_PlayPanelMotion(InfoMatrix *matrix, int step)
 
 struct Groups;
 
-inline bool Any(Groups *groups, const int *t, int n, int idx)
-{
-    for (int i = 0; i < n; i++)
-        if (InfoMatrixEx_SelectAvailableGroup((MenuGroups *)groups, t[i], idx))
-            return true;
-    return false;
-}
-
 void InfoMatrix_GetTabNames(
     void *groups, int idx, int kind, char **n0, bool *b0, char **n1, bool *b1, char **n2, bool *b2)
 {
@@ -1545,14 +1537,6 @@ void InfoMatrix_DrawHeader(InfoMatrix *matrix, const char *t0, const char *t1, c
 inline void SetRes(Surface *surface, int r)
 {
     Surface_SetResource(surface, r);
-}
-
-inline void SetFirst(Surface *surface, int i)
-{
-    if (i == 0)
-        Surface_SetResource(surface, 0x13D006F);
-    else
-        Surface_SetResource(surface, 0x13D0070);
 }
 
 inline void Init(Surface *surface)

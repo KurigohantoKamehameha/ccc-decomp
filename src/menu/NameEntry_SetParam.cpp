@@ -1,9 +1,5 @@
+#include "game/name_entry_funcs.h"
 #include "game/name_request.h"
-
-struct NameEntryView {
-    char p[0x14];
-    NameRequest cur;
-};
 
 inline bool Same(const NameRequest *nameRequest, const NameRequest *b)
 {
@@ -15,9 +11,9 @@ inline bool Diff(const NameRequest *nameRequest, const NameRequest *other)
     return !Same(nameRequest, other);
 }
 
-extern "C" void NameEntry_SetParam(NameEntryView *o, NameRequest *v)
+void NameEntry_SetParam(ScreenState *state, NameRequest *v)
 {
-    NameRequest *c = &o->cur;
+    NameRequest *c = (NameRequest *)(state + 1);
     if (Diff(v, c))
         *c = *v;
 }

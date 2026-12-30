@@ -4,7 +4,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern signed char g_BattlePhase2Arg;
+extern unsigned char g_BattlePhase2Arg;
 extern unsigned char g_BattleResumeRequested;
 extern int g_BattleReturnFrames;
 extern unsigned char g_BattleSuspendRequested;

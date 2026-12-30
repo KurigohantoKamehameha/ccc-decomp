@@ -519,16 +519,6 @@ int LookAt_IsTurnDone(ActorMotion *motion)
     return done & 0xFF;
 }
 
-inline void CopyRows(Mat4Rows *out, const Mat4Rows *matrix)
-{
-    if (matrix) {
-        out->x = matrix->x;
-        out->y = matrix->y;
-        out->z = matrix->z;
-        out->w = matrix->w;
-    }
-}
-
 inline void UpdateAngle(ActorMotion *motion, float &headAngle, float &origin, float angle)
 {
     if (!(Angle_AbsDiff(angle, headAngle) < 1.5f) || (motion->flags & LOOK_AT_HOLD) || motion->ignoreRange) {
@@ -706,11 +696,6 @@ int LookAt_IsBodyAllowed(ActorMotion *motion)
     if (!allowed)
         LookAt_ReadBodyYaw(motion);
     return allowed;
-}
-
-inline int IsLookAtId(const int &id)
-{
-    return id < 0x39 || id >= 0x98;
 }
 
 int LookAt_IsActive(ActorMotion *motion)

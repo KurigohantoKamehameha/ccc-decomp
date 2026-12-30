@@ -4,9 +4,12 @@
 #include "game/enemy_atk_globals.h"
 #include "game/enemy_param_globals.h"
 #include "game/file_funcs.h"
+#include "game/level_data_funcs.h"
+#include "game/level_funcs.h"
 #include "game/master_param_globals.h"
 #include "game/param_tables_funcs.h"
 #include "game/param_tables_globals.h"
+#include "game/resident_data_funcs.h"
 #include "game/servant_atk_globals.h"
 #include "game/servant_param_globals.h"
 #include "game/servant_skill_globals.h"
@@ -17,6 +20,14 @@ extern char s_paramData_ServentParamTbl_bin[1], s_paramData_MasterParamTbl_bin[1
     s_paramData_AtkDataTbl_bin[1], s_paramData_EnemyAtkTbl_bin[1], s_paramData_MySvtSkillTbl_bin[1],
     s_paramData_ServentAtkTbl_bin[1], s_paramData_SkillDataTbl_bin[1], s_paramData_chaDataTbl_sjis[1],
     s_paramData_chrParamEx_cpxb[1];
+}
+
+int Level_GetNextExp(int arg0)
+{
+    if (arg0 < 0x63) {
+        return arg0 * arg0 * 0xA;
+    }
+    return 0;
 }
 
 void ParamTables_Load(void)
@@ -57,4 +68,35 @@ void ParamTables_Free(void)
     File_Free((void *)g_ServantAtkTbl);
     File_Free((void *)g_SkillDataTbl);
     File_Free((void *)g_ChaDataText);
+}
+
+struct P2 {
+    int a;
+    int b;
+};
+
+extern "C" {
+extern struct P2 g_LevelSoundBanks;
+extern struct P2 g_LevelEffects;
+}
+
+void LevelData_InitGlobal(void)
+{
+    g_LevelSoundBanks.a = 0;
+    g_LevelSoundBanks.b = 0;
+    g_LevelEffects.a = 0;
+    g_LevelEffects.b = 0;
+}
+
+extern "C" {
+extern struct P2 g_ResidentEffects;
+extern struct P2 g_ResidentSoundBanks;
+}
+
+void ResidentData_InitGlobal(void)
+{
+    g_ResidentEffects.a = 0;
+    g_ResidentEffects.b = 0;
+    g_ResidentSoundBanks.a = 0;
+    g_ResidentSoundBanks.b = 0;
 }

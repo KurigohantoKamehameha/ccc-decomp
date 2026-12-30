@@ -1289,16 +1289,6 @@ void BattleUnit_ShowTickResult(BattleUnit *update)
     }
 }
 
-inline bool IsStunned(const BattleUnit *unit)
-{
-    return unit->stunTurns > 0;
-}
-
-inline void TakeTurn(BattleUnit *unit)
-{
-    unit->stunTurns--;
-}
-
 inline void Decrement(int &value)
 {
     value--;

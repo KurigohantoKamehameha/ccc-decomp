@@ -7,11 +7,6 @@ struct X {
     int flags;
 };
 
-struct Y {
-    char p[0x18];
-    int kind;
-};
-
 int Battle_HasFoeCharaFlag(struct Battle *battle)
 {
     struct BattleUnit *unit = ((struct BattleUnit *)&battle->units);

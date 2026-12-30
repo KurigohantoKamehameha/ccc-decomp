@@ -6,6 +6,16 @@
 #include "game/panel_surface.h"
 #include "game/scroll_bar.h"
 
+typedef struct BattleResultInfo {
+    int level;
+    int exp;
+    int money;
+    int dropCategory;
+    int dropItem;
+    int dropCount;
+    int kind;
+} BattleResultInfo;
+
 typedef struct HudMarker {
     unsigned char on;
     int unit;

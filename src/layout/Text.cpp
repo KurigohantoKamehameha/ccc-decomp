@@ -4,6 +4,7 @@
 #include "game/flag_funcs.h"
 #include "game/font_globals.h"
 #include "game/gfx_cmd_funcs.h"
+#include "game/gfx_cmd_globals.h"
 #include "game/gfx_cmds.h"
 #include "game/gfx_funcs.h"
 #include "game/gfx_vertex.h"
@@ -17,6 +18,7 @@
 #include "game/tex_bank_funcs.h"
 #include "game/tex_ref.h"
 #include "game/text_buf_funcs.h"
+#include "game/text_field_funcs.h"
 #include "game/text_funcs.h"
 #include "game/text_globals.h"
 #include "game/vec.h"
@@ -1716,4 +1718,24 @@ int Text_DrawGlyphs(GfxTextCmd *o)
     if (o->scaleX != 1.0f || o->scaleY != 1.0f)
         sceGuTexFilter(0, 0);
     return 1;
+}
+
+unsigned int TextField_CalcHeight(int src, unsigned int wrap)
+{
+    unsigned int local_10;
+
+    if (src == 0) {
+        return 0;
+    }
+    local_10 = 0;
+    Text_Parse((char *)src, 0xf, 0xf, wrap, 0xffffffff, 0, (int *)&local_10, 0, 0, 0, 10);
+    return local_10;
+}
+
+char *TextBuf_Reserve(int n)
+{
+    n = (n + 3) & ~3;
+    if (g_GfxCmdBufferUsed + n < g_GfxCmdBufferSize)
+        return g_GfxCmdBuffer + g_GfxCmdBufferUsed;
+    return 0;
 }

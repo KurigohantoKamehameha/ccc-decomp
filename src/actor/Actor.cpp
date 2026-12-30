@@ -838,11 +838,6 @@ void Actor_PruneStepEffects(Actor *actor)
     }
 }
 
-inline bool Live(ActorEffect *actorEffect)
-{
-    return actorEffect->data && actorEffect->list && actorEffect->pack;
-}
-
 inline bool Live7(ActorEffect *actorEffect)
 {
     if (!actorEffect)
@@ -1787,4 +1782,15 @@ void Actor_UpdateGround(Actor *actor)
         actor->position.y = actor->pos.y;
         actor->position.z = actor->pos.z;
     }
+}
+
+struct R {
+    void *effect;
+};
+
+void *ActorRef_Ctor(void *rArg)
+{
+    R *r = (R *)rArg;
+    r->effect = 0;
+    return r;
 }

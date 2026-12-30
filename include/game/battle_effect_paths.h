@@ -23,8 +23,10 @@ typedef struct BattleEffectLoader {
     int state;
     struct FieldMap *fields[3];
     int fieldSlot;
-    char pad3A0[0x4];
+    int baseFieldSlot;
     int houguFieldIds[2];
+    unsigned char commonLoaded;
+    unsigned char houguFieldsLoaded;
 } BattleEffectLoader;
 
 #endif

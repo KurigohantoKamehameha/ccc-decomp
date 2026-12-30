@@ -73,12 +73,6 @@ inline void HideAll(MyRoom *myRoom)
     }
 }
 
-inline void Show(MyRoom *myRoom, const char *n, const Vec2WAView &p)
-{
-    Layout_ShowPartNamed((Layout *)myRoom->layout, n, 1);
-    Layout_SetPartOffsetNamed((Layout *)myRoom->layout, n, (const Vec2 *)&p);
-}
-
 template <int N> inline void ShowList(MyRoom *myRoom, List<N> &l)
 {
     Item *item = l.items;

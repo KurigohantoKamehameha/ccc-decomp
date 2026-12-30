@@ -1,5 +1,6 @@
 #include "game/skill_data_funcs.h"
 #include "game/skill_data_globals.h"
+#include "game/skill_entry_funcs.h"
 
 short SkillData_Get04(int i)
 {
@@ -303,4 +304,32 @@ short SkillData_Get28(int i)
     u.b[0] = p[0];
     u.b[1] = p[1];
     return (short)u.s;
+}
+
+struct Item {
+    short id, count;
+};
+
+struct Rec {
+    short v[5];
+    short id, count;
+    short w[3];
+};
+
+int SkillEntry_GetIfUnlocked(Item *item, int n, unsigned char any)
+{
+    Rec it;
+    short a = item->id, b = item->count;
+    it.id = a;
+    it.count = b;
+    int r = -1;
+    if (it.id != -1) {
+        if (it.count > 0) {
+            if (n < it.count && !any)
+                return r;
+            r = it.id;
+        } else
+            r = it.id;
+    }
+    return r;
 }

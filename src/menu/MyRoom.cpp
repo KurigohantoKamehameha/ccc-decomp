@@ -1,10 +1,8 @@
-#include "game/menu_input_funcs.h"
-#include "game/sg_funcs.h"
-#include "game/asset_buffer.h"
-#include "game/array_funcs.h"
-#include "game/actor_flags.h"
 #include "game/my_room.h"
+#include "game/actor_flags.h"
 #include "game/actor_funcs.h"
+#include "game/array_funcs.h"
+#include "game/asset_buffer.h"
 #include "game/chara_ids.h"
 #include "game/chara_viewer_funcs.h"
 #include "game/chunk_funcs.h"
@@ -22,12 +20,14 @@
 #include "game/libc_funcs.h"
 #include "game/mem_funcs.h"
 #include "game/menu_indicator_funcs.h"
+#include "game/menu_input_funcs.h"
 #include "game/mob.h"
 #include "game/my_room_funcs.h"
 #include "game/my_room_globals.h"
 #include "game/my_room_item_funcs.h"
 #include "game/my_room_param.h"
 #include "game/my_room_state_funcs.h"
+#include "game/my_room_task_funcs.h"
 #include "game/my_room_task_globals.h"
 #include "game/named_id.h"
 #include "game/npc_pack_funcs.h"
@@ -39,6 +39,7 @@
 #include "game/screen_state.h"
 #include "game/se_funcs.h"
 #include "game/se_ids.h"
+#include "game/sg_funcs.h"
 #include "game/sound_funcs.h"
 #include "game/sound_globals.h"
 #include "game/state_of.h"
@@ -50,15 +51,14 @@
 #include "game/vec_copy.h"
 
 extern "C" {
-extern const ScreenStateFunc MyRoom_CommitParam_method;
 extern const char *g_MyRoomCharaPart;
-extern const ScreenStateFunc MyRoom_LoadAssets2_method;
 extern StateOf<MyRoomParam> *MyRoomState_Ctor(StateOf<MyRoomParam> *s);
 extern const char *g_MyRoomPickerFontParts[12];
 extern int g_MyRoomPickerColorParts[12];
 extern struct Vec2 g_MyRoomTextSize;
+extern const ScreenStateFunc MyRoom_CommitParam_method, MyRoom_LoadAssets2_method, MyRoom_UpdateSelect_method,
+    MyRoom_StartOpen_method;
 extern ScreenStateFunc MyRoom_NoState_method;
-extern const ScreenStateFunc MyRoom_UpdateSelect_method, MyRoom_StartOpen_method;
 }
 
 int MyRoom_CountCostumes(int mode)
@@ -1355,12 +1355,6 @@ inline void SetC(Layout *self, LayoutColor c)
 {
     for (int i = 0; i < self->partCount; i++)
         Layout_OverridePartColor((Layout *)self, i, c);
-}
-
-inline void SetD(Layout *self, LayoutColor c)
-{
-    for (int i = 0; i < self->partCount; i++)
-        Layout_SetPartColor((Layout *)self, i, c);
 }
 
 struct Obj {
@@ -2926,4 +2920,33 @@ bool MyRoom_IsState(ScreenState *state, ScreenStateFunc method)
     unused = method;
     copy = method;
     return MyRoom_StateRefEquals(state, &copy);
+}
+
+void MyRoomTask_Dtor(MyRoom *room, int flags)
+{
+    if (room) {
+        room->vtable = MyRoom_vtable;
+        FileBuf_Dtor((int)&room->file, 2);
+        Layout_Dtor(&room->popup, 2);
+        MyRoomState_Dtor(room->state, 2);
+        Layout_Delete(&room->main, 2);
+        Layout_Delete(&room->background, 2);
+        Task_Dtor((Task *)room, 0);
+        if (flags & 1)
+            Mem_Free(room);
+    }
+}
+
+void *MyRoomItem_Ctor(void *memory)
+{
+    MyRoomItem *item = (MyRoomItem *)memory;
+    item->name = 0;
+    item->part = 0;
+    item->part2 = 0;
+    item->part3 = 0;
+    item->textId = -1;
+    item->helpTextId = -1;
+    item->offsetY = 0.0f;
+    item->costumeId = -1;
+    return item;
 }

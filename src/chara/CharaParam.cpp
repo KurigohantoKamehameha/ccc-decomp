@@ -2,9 +2,31 @@
 #include "game/chara_id_funcs.h"
 #include "game/chara_param_funcs.h"
 #include "game/enemy_param_funcs.h"
+#include "game/enemy_param_globals.h"
+#include "game/libc_funcs.h"
 #include "game/master_param_funcs.h"
+#include "game/param_funcs.h"
 #include "game/save.h"
 #include "game/servant_param_funcs.h"
+
+int EnemyParam_Copy(EnemyParam *enemyParam, int id, int unused)
+{
+    short size;
+    if (id < 0x96) {
+        memset(enemyParam, 0, sizeof(EnemyParam));
+        return 0;
+    }
+    size = 0x48;
+    memcpy(enemyParam, g_EnemyParamTbl + (id - 0x96) * size, 0x48);
+    int hp, mp;
+    hp = enemyParam->baseHp;
+    mp = enemyParam->baseMp;
+    enemyParam->hp = hp;
+    enemyParam->maxHp = hp;
+    enemyParam->mp = mp;
+    enemyParam->maxMp = mp;
+    return 1;
+}
 
 typedef struct First {
     short id;
@@ -73,4 +95,11 @@ void CharaParam_SetLevel(int level, int b, CharaParamView *charaParam)
         h.v = CharaParam_FindIndex(charaParam->f0);
         MasterParam_CalcMaxMp((State *)&h, 0);
     }
+}
+
+int Param_AddPercent(int a, int b, int c, bool arg3)
+{
+    if (c != -1 && b == 1)
+        a = (int)((float)(a * (c + 100)) / 100.0f);
+    return a;
 }

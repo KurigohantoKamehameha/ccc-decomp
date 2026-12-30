@@ -598,21 +598,6 @@ inline int Max0(int v)
     return r;
 }
 
-inline void Set(Actor *actor, void *sk)
-{
-    actor->usedSkill = (int)sk;
-    if (actor->partner)
-        actor->partner->usedSkill = (int)sk;
-}
-
-inline void SetC(Actor *actor, int c, void *sk)
-{
-    actor->skillCost = c;
-    actor->usedSkill = (int)sk;
-    if (actor->partner)
-        actor->partner->usedSkill = (int)sk;
-}
-
 void DungeonMenu_UpdateSkillList(DungeonMenu *dungeonMenu)
 {
     switch (dungeonMenu->listStep) {

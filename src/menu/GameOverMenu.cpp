@@ -105,20 +105,9 @@ extern "C" {
 extern Pad g_Pad;
 }
 
-inline void Voice(int id, bool lp)
-{
-    Sound_PlayVoice(g_Sound, id, 0, lp, 0, 0x7F);
-}
-
 inline void Play(int id, bool ch)
 {
     Sound_PlaySeIndex((Sound *)g_Sound, id, ch, 0, 0x7F, 0x40);
-}
-
-inline void Start(Mob *mob, int k)
-{
-    mob->flags |= 1;
-    Mob_Play(mob, -1, k, 0);
 }
 
 void GameOverMenu_UpdateMain(GameOver *gameOver)

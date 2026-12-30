@@ -5,15 +5,6 @@
 #include "game/battle_fade_globals.h"
 #include "game/sound_globals.h"
 
-struct Effect {
-    int mode;
-    int frame;
-    int color;
-    int first;
-    int field10;
-    int last;
-};
-
 struct BattleReference {
     Battle *pointer;
 
@@ -24,11 +15,11 @@ void Battle_StartHouguFieldEnd(Battle *battle)
 {
     battle->timeFlags |= 1;
     battle->freezeFrames = 10;
-    g_BattleFadeEffect->frame = 0;
-    g_BattleFadeEffect->mode = 5;
-    g_BattleFadeEffect->color = 0xFFFFFF;
-    g_BattleFadeEffect->first = -1;
-    g_BattleFadeEffect->last = -1;
+    g_BattleFadeEffect->time = 0;
+    g_BattleFadeEffect->length = 5;
+    g_BattleFadeEffect->from = 0xFFFFFF;
+    g_BattleFadeEffect->to = -1;
+    g_BattleFadeEffect->blend = -1;
 
     Sound *sound = g_Sound;
     Atrac *stream = &(*(Atrac *)&sound->channels);
