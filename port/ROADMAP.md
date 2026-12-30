@@ -130,3 +130,7 @@ RetroAchievements has [rules for recompilations and decompilations](https://docs
 | English patch v1.0 | `ac9f138b450a32db802abcc1f135265a` | yes |
 | Japanese, PlayStation Store | `e51ae343bc32cfe2b7ff2a0857cc1083` | yes |
 | Japanese, disc | `429ad8ef6f592f365dab508551701405` | no |
+
+The programs of the disc and of the English patch have the same size in memory and the same addresses; 1,202 of 714,708 words differ. So the
+set's fixed addresses should fit the disc as well. In the set's forum topic many players cannot make an image that matches: the installer
+should show the hash it found and say whether the set knows it.
