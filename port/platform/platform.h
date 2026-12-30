@@ -19,7 +19,8 @@ void Platform_Fatal(const char *text) __attribute__((noreturn));
 // Window and frames. PumpEvents returns 0 once the player closes the game.
 int Platform_PumpEvents(void);
 void Platform_GetDrawableSize(int *width, int *height);
-void Platform_Present(void);
+// Shows a finished picture: rows from the top, red in the lowest byte of a pixel, the highest byte means nothing.
+void Platform_Present(const uint32_t *pixels, int width, int height);
 
 // Input, already mapped to PSP buttons (the bits of sceCtrlReadBufferPositive). The stick runs from 0 to 255, centre 128.
 typedef struct PlatformPad {

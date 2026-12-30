@@ -8,6 +8,8 @@
 
 static uint64_t s_Time;
 static int s_FramesLeft = -1;
+static int s_PictureStep;
+static int s_PictureCount;
 
 int Platform_Init(int argc, char **argv)
 {
@@ -15,6 +17,8 @@ int Platform_Init(int argc, char **argv)
     for (i = 1; i + 1 < argc; i++) {
         if (!strcmp(argv[i], "--frames"))
             s_FramesLeft = atoi(argv[i + 1]);
+        else if (!strcmp(argv[i], "--pictures"))
+            s_PictureStep = atoi(argv[i + 1]);
     }
     return 1;
 }
@@ -67,8 +71,25 @@ void Platform_GetDrawableSize(int *width, int *height)
     *height = 272;
 }
 
-void Platform_Present(void)
+// Saves every so many pictures as picture-NNNNN.ppm in the current folder.
+void Platform_Present(const uint32_t *pixels, int width, int height)
 {
+    char name[32];
+    FILE *file;
+    int i;
+    int number = s_PictureCount++;
+    if (!s_PictureStep || number % s_PictureStep)
+        return;
+    snprintf(name, sizeof(name), "picture-%05d.ppm", number);
+    file = fopen(name, "wb");
+    if (!file)
+        return;
+    fprintf(file, "P6 %d %d 255\n", width, height);
+    for (i = 0; i < width * height; i++) {
+        unsigned char rgb[3] = {pixels[i] & 0xFF, pixels[i] >> 8 & 0xFF, pixels[i] >> 16 & 0xFF};
+        fwrite(rgb, 1, sizeof(rgb), file);
+    }
+    fclose(file);
 }
 
 void Platform_ReadPad(PlatformPad *pad)
