@@ -2429,7 +2429,7 @@ typedef void (O::*Fn)();
 
 void MyRoom_CallState(const void *state, void *room)
 {
-    if (*((const Fn *)state))
+    if (HAS_METHOD(state))
         CALL_METHOD(((O *)room), state);
 }
 

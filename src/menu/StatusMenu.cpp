@@ -1031,7 +1031,7 @@ typedef void (StatusMenu::*Fn)();
 
 void StatusMenu_CallState(const void *state, StatusMenu *statusMenu)
 {
-    if (*((const Fn *)state))
+    if (HAS_METHOD(state))
         CALL_METHOD(statusMenu, state);
 }
 

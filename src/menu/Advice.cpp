@@ -208,7 +208,7 @@ typedef void (O::*Fn)();
 
 void Advice_CallState(const Advice *state, Advice *owner)
 {
-    if (*((const Fn *)state))
+    if (HAS_METHOD(state))
         CALL_METHOD(((O *)owner), state);
 }
 

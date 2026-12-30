@@ -533,7 +533,7 @@ typedef void (O::*Fn)();
 
 void DungeonSelect_CallState(const void *state, DungeonSelect *dungeonSelect)
 {
-    if (*((const Fn *)state))
+    if (HAS_METHOD(state))
         CALL_METHOD(((O *)dungeonSelect), state);
 }
 

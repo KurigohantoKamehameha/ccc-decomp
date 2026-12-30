@@ -318,7 +318,7 @@ typedef void (O::*Fn)();
 
 void DeadEnd_CallState(const void *state, DeadEnd *deadEnd)
 {
-    if (*((const Fn *)state))
+    if (HAS_METHOD(state))
         CALL_METHOD(((O *)deadEnd), state);
 }
 

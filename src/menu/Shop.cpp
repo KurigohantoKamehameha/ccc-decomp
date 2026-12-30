@@ -3189,7 +3189,7 @@ typedef void (O::*Fn)();
 
 void Shop_CallState(const void *state, Shop *menu)
 {
-    if (*((const Fn *)state))
+    if (HAS_METHOD(state))
         CALL_METHOD(((O *)menu), state);
 }
 

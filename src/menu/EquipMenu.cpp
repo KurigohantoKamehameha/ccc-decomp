@@ -739,7 +739,7 @@ typedef void (O::*Fn)();
 
 void EquipMenu_CallState(const void *state, void *menu)
 {
-    if (*((const Fn *)state))
+    if (HAS_METHOD(state))
         CALL_METHOD(((O *)menu), state);
 }
 

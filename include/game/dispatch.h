@@ -12,6 +12,7 @@
 #define VIRTUAL_DTOR(type) virtual ~type()
 #define ORIGINAL_CTOR(type, params, types, args, function) type params
 #define ORIGINAL_DTOR(type, function, flags) ~type()
+#define HAS_METHOD(method) (*((const Fn *)method))
 #define CALL_METHOD(object, method) (object->**((const Fn *)method))()
 
 #else
@@ -63,6 +64,13 @@ static inline void CallMethod(void *object, const void *method)
     }
     ((void (*)(void *))entry->function)(self);
 }
+
+static inline bool HasMethod(const void *method)
+{
+    const VirtualEntry *entry = (const VirtualEntry *)method;
+    return entry->index || entry->function;
+}
+#define HAS_METHOD(method) HasMethod(method)
 #define CALL_METHOD(object, method) CallMethod(object, method)
 
 #endif

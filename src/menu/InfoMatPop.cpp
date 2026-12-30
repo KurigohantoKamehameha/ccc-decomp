@@ -471,7 +471,7 @@ typedef void (InfoMatPop::*Fn)();
 
 void InfoMatPop_CallState(const void *state, InfoMatPop *infoMatPop)
 {
-    if (*((const Fn *)state))
+    if (HAS_METHOD(state))
         CALL_METHOD(infoMatPop, state);
 }
 

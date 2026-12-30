@@ -1727,7 +1727,7 @@ typedef void (O::*Fn)();
 
 void NameEntry_CallState(const void *state, NameEntry *nameEntry)
 {
-    if (*((const Fn *)state))
+    if (HAS_METHOD(state))
         CALL_METHOD(((O *)nameEntry), state);
 }
 

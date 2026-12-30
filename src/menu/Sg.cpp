@@ -1376,7 +1376,7 @@ typedef void (Sg::*Fn)();
 
 void Sg_CallState(const void *state, Sg *sg)
 {
-    if (*((const Fn *)state))
+    if (HAS_METHOD(state))
         CALL_METHOD(sg, state);
 }
 

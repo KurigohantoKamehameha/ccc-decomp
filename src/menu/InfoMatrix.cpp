@@ -1251,7 +1251,7 @@ typedef void (O::*Fn)();
 
 void InfoMatrix_CallState(const void *state, void *matrix)
 {
-    if (*((const Fn *)state))
+    if (HAS_METHOD(state))
         CALL_METHOD(((O *)matrix), state);
 }
 

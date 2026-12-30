@@ -148,7 +148,7 @@ typedef void (O::*Fn)();
 
 void DayEnd_CallState(const void *state, DayEnd *dayEnd)
 {
-    if (*((const Fn *)state))
+    if (HAS_METHOD(state))
         CALL_METHOD(((O *)dayEnd), state);
 }
 

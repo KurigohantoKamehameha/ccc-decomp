@@ -186,7 +186,7 @@ typedef void (O::*Fn)();
 
 void SkillIcon_CallState(const void *state, void *icon)
 {
-    if (*((const Fn *)state))
+    if (HAS_METHOD(state))
         CALL_METHOD(((O *)icon), state);
 }
 

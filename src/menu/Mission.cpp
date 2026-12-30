@@ -184,7 +184,7 @@ typedef void (O::*Fn)();
 
 void Mission_CallState(const Mission *state, Mission *owner)
 {
-    if (*((const Fn *)state))
+    if (HAS_METHOD(state))
         CALL_METHOD(((O *)owner), state);
 }
 

@@ -819,7 +819,7 @@ typedef void (O::*Fn)();
 
 void SaveMenu_CallState(const void *state, SaveMenu *saveMenu)
 {
-    if (*((const Fn *)state))
+    if (HAS_METHOD(state))
         CALL_METHOD(((O *)saveMenu), state);
 }
 

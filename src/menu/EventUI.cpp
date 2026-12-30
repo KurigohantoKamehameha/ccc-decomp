@@ -250,7 +250,7 @@ typedef void (O::*Fn)();
 
 void EventUI_CallState(const void *state, void *eventUi)
 {
-    if (*((const Fn *)state))
+    if (HAS_METHOD(state))
         CALL_METHOD(((O *)eventUi), state);
 }
 

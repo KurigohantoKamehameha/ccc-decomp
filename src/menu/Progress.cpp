@@ -285,7 +285,7 @@ typedef void (O::*Fn)();
 
 void Progress_CallState(const Progress *state, Progress *owner)
 {
-    if (*((const Fn *)state))
+    if (HAS_METHOD(state))
         CALL_METHOD(((O *)owner), state);
 }
 

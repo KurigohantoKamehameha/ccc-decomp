@@ -154,7 +154,7 @@ typedef void (O::*Fn)();
 
 void PoemTask_CallState(const void *state, PoemTask *poemTask)
 {
-    if (*((const Fn *)state))
+    if (HAS_METHOD(state))
         CALL_METHOD(((O *)poemTask), state);
 }
 

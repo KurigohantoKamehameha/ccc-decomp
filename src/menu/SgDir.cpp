@@ -219,7 +219,7 @@ typedef void (O::*Fn)();
 
 void SgDir_CallState(const SgDir *state, SgDir *owner)
 {
-    if (*((const Fn *)state))
+    if (HAS_METHOD(state))
         CALL_METHOD(((O *)owner), state);
 }
 

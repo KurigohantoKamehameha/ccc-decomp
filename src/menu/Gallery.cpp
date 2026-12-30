@@ -694,7 +694,7 @@ typedef void (O::*Fn)();
 
 void Gallery_CallState(const void *state, GalleryScreen *gallery)
 {
-    if (*((const Fn *)state))
+    if (HAS_METHOD(state))
         CALL_METHOD(((O *)gallery), state);
 }
 

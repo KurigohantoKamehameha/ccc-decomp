@@ -266,7 +266,7 @@ typedef void (O::*Fn)();
 
 void StaffRoll_CallState(const void *state, void *staffRoll)
 {
-    if (*((const Fn *)state))
+    if (HAS_METHOD(state))
         CALL_METHOD(((O *)staffRoll), state);
 }
 

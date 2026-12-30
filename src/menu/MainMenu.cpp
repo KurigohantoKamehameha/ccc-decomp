@@ -1275,7 +1275,7 @@ typedef void (MainMenu::*Fn)();
 
 void MainMenu_CallState(const void *f, MainMenu *mainMenu)
 {
-    if (*((const Fn *)f))
+    if (HAS_METHOD(f))
         CALL_METHOD(mainMenu, f);
 }
 

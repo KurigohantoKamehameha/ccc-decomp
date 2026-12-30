@@ -329,7 +329,7 @@ typedef void (O::*Fn)();
 
 void SvtSelect_CallState(const SvtSelect *state, SvtSelect *owner)
 {
-    if (*((const Fn *)state))
+    if (HAS_METHOD(state))
         CALL_METHOD(((O *)owner), state);
 }
 

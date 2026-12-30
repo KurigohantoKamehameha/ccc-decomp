@@ -1231,7 +1231,7 @@ typedef void (Osioki::*Fn)();
 
 void Osioki_CallState(const void *state, Osioki *osioki)
 {
-    if (*((const Fn *)state))
+    if (HAS_METHOD(state))
         CALL_METHOD(osioki, state);
 }
 
