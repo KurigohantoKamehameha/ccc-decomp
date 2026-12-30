@@ -156,9 +156,14 @@ sceMpegRingbufferPut
 sceMpegRingbufferQueryMemSize
 sceMpegUnRegistStream
 
-# Files and disc (7)
+# Files and disc (12)
+sceIoClose
 sceIoDevctl
+sceIoGetstat
 sceIoIoctl
+sceIoLseek
+sceIoOpen
+sceIoRead
 sceIoWrite
 sceUmdActivate
 sceUmdCheckMedium

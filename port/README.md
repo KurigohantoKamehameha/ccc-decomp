@@ -4,7 +4,7 @@ Builds the decompiled game for other machines than the PSP. It compiles the same
 copied. Everything the game shipped with is compiled too, including its graphics, file and sound libraries, so only the PSP's
 system calls have to be replaced.
 
-**State:** everything compiles for 32-bit x86. The system calls are stand-ins that log their name and return 0, so there is nothing
+**State:** everything compiles and links for 32-bit x86. The system calls are stand-ins that log their name and return 0, so there is nothing
 to see yet.
 
 ## Layers
@@ -74,4 +74,4 @@ new platform until something in `psp/` calls them.
 3. A desktop platform with window and input: title screen.
 4. Sound output, the mixer and ATRAC3; saves; movies.
 
-`psp/imports.txt` has all 165 system calls by service. A call counts as written as soon as a file in `psp/` defines it.
+`psp/imports.txt` has all 170 system calls by service. A call counts as written as soon as a file in `psp/` defines it.
