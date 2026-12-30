@@ -60,6 +60,7 @@ static const char *s_Battles = "";
 #define STORY_IDLE_FRAMES 120
 #define LOST_FRAMES 200000
 #define MAX_VISITS 2
+#define MAX_SAME_ANSWERS 3
 #define REMOVE_EFFECT 0x6F1E
 #define CHOICE_WAITS 10
 #define MAX_LOSSES 8
@@ -502,7 +503,6 @@ static void ReturnToStory(int frame)
     Platform_Log(text);
     s_NotesDone = 0;
     PrepareSave(s_LastScene->progress);
-    s_LastScene = 0;
 }
 
 static StoryScene *FindNextScene(void)
@@ -582,6 +582,8 @@ static int PlayStory(int frame)
 static void ChooseAnswer(void)
 {
     static bool s_IsOpen;
+    static char s_LastQuestion[600];
+    static int s_Repeats;
     char text[600];
     int length;
     if (!g_Choice || !Choice_IsActive() || g_Choice->step != CHOICE_WAITS) {
@@ -593,12 +595,17 @@ static void ChooseAnswer(void)
         while (g_Choice->row > 0 && g_Choice->disabled[g_Choice->row])
             g_Choice->row--;
     }
+    // A question that keeps coming back wants another answer.
+    if (s_Repeats >= MAX_SAME_ANSWERS)
+        g_Choice->row = s_Repeats % g_Choice->rowCount;
     if (s_IsOpen)
         return;
     s_IsOpen = true;
     length = snprintf(text, sizeof(text), "test: question at %d:", Var_Get(VAR_STORY_PROGRESS));
     for (int i = 0; i < g_Choice->rowCount; i++)
         length += snprintf(text + length, sizeof(text) - length, " [%s]", g_Choice->text[i]);
+    s_Repeats = strcmp(text, s_LastQuestion) == 0 ? s_Repeats + 1 : 0;
+    memcpy(s_LastQuestion, text, sizeof(text));
     Platform_Log(text);
 }
 
