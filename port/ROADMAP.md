@@ -79,7 +79,13 @@ Nothing is ever stretched. The picture is laid out for the chosen shape before i
 | Full menus, narration, shop, saves | the original 16:9 page in the middle, with its background carried on to the edges |
 | Markers and names above things in the world | follow the 3D view |
 
-- **Movies and full-screen drawings** keep their shape, with bars.
+- **Movies and full-screen drawings (CGs)** keep their shape and are never cropped or stretched. The rest of the screen shows the grid of the
+  battles as a frame instead of black bars:
+  - drawn by the game's own means from the player's own data, at the full resolution, so that no picture of it is needed
+  - dark and calm, darker towards the outer edge, with a soft shadow where it meets the picture; it moves very slowly or not at all
+  - fades in and out together with the movie or drawing, and is black while the picture itself is black
+  - the same frame can fill the sides when 16:9 is kept on another monitor
+  - an option in PC Settings under Display: grid (default) or black
 - Scenes that show something unbuilt in a wide picture get a limit of their own, as with the free camera.
 
 An earlier 4:3 change of the PSP version had to guess the kind of every drawing from its size and position, and flickered when a guess changed
