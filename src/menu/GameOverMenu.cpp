@@ -18,6 +18,7 @@
 #include "game/system_dialog_funcs.h"
 #include "game/system_dialog_globals.h"
 #include "game/vec_copy.h"
+#include "game/pad_buttons.h"
 
 extern "C" {
 extern const char s_csr_01[1];
@@ -152,11 +153,11 @@ void GameOverMenu_UpdateMain(GameOver *gameOver)
                 g_GameOverResult = gameOver->choice;
                 break;
             }
-        } else if (Pad_IsMenuRepeat((PadRepeat *)pad, 2)) {
+        } else if (Pad_IsMenuRepeat((PadRepeat *)pad, PAD_UP)) {
             if (--gameOver->choice < 0)
                 gameOver->choice = 1;
             moved = 1;
-        } else if (Pad_IsMenuRepeat((PadRepeat *)pad, 4)) {
+        } else if (Pad_IsMenuRepeat((PadRepeat *)pad, PAD_DOWN)) {
             if (++gameOver->choice >= 2)
                 gameOver->choice = 0;
             moved = 1;

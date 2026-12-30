@@ -529,7 +529,7 @@ void DungeonHud_SetMinimapEnemyFlag(DungeonHud *dungeonHud, int flagId, unsigned
 
 void DungeonHud_DrawOverlay(DungeonHud *dungeonHud)
 {
-    char *actor = (char *)Actor_FindByKind(ACTOR_KIND_PLAYER);
+    Actor *actor = Actor_FindByKind(ACTOR_KIND_PLAYER);
     if (actor) {
         TexColorVertex verts[4];
         memset(verts, 0, sizeof(verts));
@@ -548,8 +548,8 @@ void DungeonHud_DrawOverlay(DungeonHud *dungeonHud)
         for (int i = 0; i < 4; i++)
             verts[i].color = 0x64000000;
         Gfx_DrawPoly(verts, 0.0f, 0.0f, 0, 0, -1, 0, 12);
-        Minimap_Draw((Minimap *)BgField_GetMap(), (Marks *)(((char *)dungeonHud) + 0x150), 240.0f, 116.0f,
-            (Vec3 *)(actor + 0xA20), g_GameState.area, 4.0f, 999, 0xFF, 12, 0);
+        Minimap_Draw((Minimap *)BgField_GetMap(), (Marks *)&dungeonHud->minimapFlags, 240.0f, 116.0f,
+            (Vec3 *)&actor->position, g_GameState.area, 4.0f, 999, 0xFF, 12, 0);
     }
 }
 

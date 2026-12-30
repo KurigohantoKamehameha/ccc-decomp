@@ -105,15 +105,15 @@ void ItemMenu_Start(void)
 {
     struct ItemMenu *itemMenu = g_ItemMenu;
     if (itemMenu) {
-        struct ItemMenuParams p;
-        p.itemScroll = itemMenu->params.itemScroll;
-        p.itemRow = itemMenu->params.itemRow;
-        p.equipScroll = itemMenu->params.equipScroll;
-        p.equipRow = itemMenu->params.equipRow;
-        p.f10 = itemMenu->params.f10;
-        p.f14 = itemMenu->params.f14;
-        p.started.v = 1;
-        ItemMenu_SetParam(&itemMenu->state, &p);
+        struct ItemMenuParams next;
+        next.itemScroll = itemMenu->params.itemScroll;
+        next.itemRow = itemMenu->params.itemRow;
+        next.equipScroll = itemMenu->params.equipScroll;
+        next.equipRow = itemMenu->params.equipRow;
+        next.f10 = itemMenu->params.f10;
+        next.f14 = itemMenu->params.f14;
+        next.started.v = 1;
+        ItemMenu_SetParam(&itemMenu->state, &next);
     }
 }
 
@@ -152,7 +152,7 @@ void ItemMenu_Draw(ItemMenu *itemMenu)
     }
 }
 
-void ItemMenu_Dtor(ItemMenu *menu, int f)
+void ItemMenu_Dtor(ItemMenu *menu, int flags)
 {
     if (menu) {
         menu->vtable = ItemMenu_vtable;
@@ -166,7 +166,7 @@ void ItemMenu_Dtor(ItemMenu *menu, int f)
         __vec_delete(&menu->rows, 6, 0x140, ItemMenuRow_Dtor, 0, 0);
         Layout_Delete(&menu->layout, 2);
         Task_Dtor((Task *)menu, 0);
-        if (f & 1)
+        if (flags & 1)
             Mem_Free(menu);
     }
 }
@@ -263,9 +263,9 @@ int ItemMenu_GetItemAt(int unused, int index, int *count)
     return result;
 }
 
-int ItemMenu_GetEquipAt(int unused, int p1, int count)
+int ItemMenu_GetEquipAt(int unused, int index, int count)
 {
-    int result = (int)Equip_GetOwnedAt(p1, (int *)count);
+    int result = (int)Equip_GetOwnedAt(index, (int *)count);
     return result;
 }
 
@@ -275,17 +275,17 @@ inline void MakeTransparent(Surface *self)
     self->color = (((color >> 16) & 0xFF) << 16) | (((color >> 8) & 0xFF) << 8) | (color & 0xFF);
 }
 
-inline void I13(Surface *surface, int id)
+inline void InitAtPriority13(Surface *surface, int image)
 {
-    Surface_SetResource(surface, id);
+    Surface_SetResource(surface, image);
     surface->enabled = 1;
     surface->priority = 13;
     MakeTransparent(surface);
 }
 
-inline void I14(Surface *surface, int id)
+inline void InitAtPriority14(Surface *surface, int image)
 {
-    Surface_SetResource(surface, id);
+    Surface_SetResource(surface, image);
     surface->enabled = 1;
     surface->priority = 14;
     MakeTransparent(surface);
@@ -309,12 +309,12 @@ inline void InitSurface(Surface *surface, int image, int priority)
     MakeTransparent(surface);
 }
 
-inline void Kl(Surface *surface, int id)
+inline void InitAtPriority13Late(Surface *surface, int image)
 {
-    int k = 13;
-    Surface_SetResource(surface, id);
+    int priority = 13;
+    Surface_SetResource(surface, image);
     surface->enabled = 1;
-    surface->priority = k;
+    surface->priority = priority;
     MakeTransparent(surface);
 }
 
@@ -347,13 +347,13 @@ void ItemMenu_UpdateOpen(ItemMenu *menu)
         for (int i = 0; i < 6; i++) {
             InitSurface(&menu->rows[i].icon, 0x1350015, 13);
             AddFlags(&menu->rows[i].icon, g_SurfaceAdditive);
-            I13(&menu->rows[i].icon2, 0x1340005);
-            I13(&menu->rows[i].equippedMark, 0x1340004);
-            Kl(&menu->rows[i].surfaceF0, 0x1340044);
+            InitAtPriority13(&menu->rows[i].icon2, 0x1340005);
+            InitAtPriority13(&menu->rows[i].equippedMark, 0x1340004);
+            InitAtPriority13Late(&menu->rows[i].surfaceF0, 0x1340044);
         }
         for (int i = 0; i < 2; i++) {
-            I14(&menu->icons[i].surface0, 0x1340000);
-            I14(&menu->icons[i].surface50, 0x134000E);
+            InitAtPriority14(&menu->icons[i].surface0, 0x1340000);
+            InitAtPriority14(&menu->icons[i].surface50, 0x134000E);
         }
         MenuIndicator_Init(&menu->indicator);
         Layout_SetPriority(&menu->indicator, 14);
@@ -378,7 +378,7 @@ inline int Min(int a, int b)
 
 void ItemMenu_UpdateMain(ItemMenu *menu)
 {
-    int n = Count(menu);
+    int count = Count(menu);
     ItemMenuParams params = menu->params;
     if (MenuInput_IsCrossPressed(true))
         ItemMenu_SetState(&menu->state, ItemMenu_UpdateClose_method, false);
@@ -389,57 +389,58 @@ void ItemMenu_UpdateMain(ItemMenu *menu)
         Layout_SetPartNamed(&menu->layout, g_ItemMenuItemTtl02Part, menu->tab == 0 ? 0x135000C : 0x135000D);
         if (!menu->scrollBar.hasSaved) {
             ScrollBar_SaveState(&menu->scrollBar);
-            int c = Count(menu);
-            ScrollBar_SetupEx(&menu->scrollBar, 126.0f, (float)c * 21.0f, 0xFFBA8914, (float)c, 0xFF211803, 1, 14);
+            int newCount = Count(menu);
+            ScrollBar_SetupEx(
+                &menu->scrollBar, 126.0f, (float)newCount * 21.0f, 0xFFBA8914, (float)newCount, 0xFF211803, 1, 14);
         } else
             ScrollBar_SwapState(&menu->scrollBar);
     } else if (MenuInput_IsSquarePressed(0)) {
         menu->helpTab = menu->helpTab == 0;
         Se_Play(0x1F);
     } else {
-        int vis = Min(n, 6);
-        if (n < 6) {
-            int x = menu->tab == 0 ? params.itemScroll : params.equipScroll;
-            int y = menu->tab == 0 ? params.itemRow : params.equipRow;
-            MenuInput_ScrollList(&x, &y, n, vis);
+        int visible = Min(count, 6);
+        if (count < 6) {
+            int scroll = menu->tab == 0 ? params.itemScroll : params.equipScroll;
+            int row2 = menu->tab == 0 ? params.itemRow : params.equipRow;
+            MenuInput_ScrollList(&scroll, &row2, count, visible);
             if (menu->tab == 0) {
-                params.itemScroll = x;
-                params.itemRow = y;
+                params.itemScroll = scroll;
+                params.itemRow = row2;
             } else {
-                params.equipScroll = x;
-                params.equipRow = y;
+                params.equipScroll = scroll;
+                params.equipRow = row2;
             }
         } else if (menu->tab == 0) {
-            bool dir = false;
-            int r = ListCursor_Update(&menu->itemCursor, n, vis, (unsigned char *)&dir);
-            if (r) {
+            bool wrapped = false;
+            int moved = ListCursor_Update(&menu->itemCursor, count, visible, (unsigned char *)&wrapped);
+            if (moved) {
                 params.itemScroll = menu->itemCursor.index - menu->itemCursor.row;
                 params.itemRow = menu->itemCursor.row;
-                if (r == 2) {
-                    if (dir)
+                if (moved == 2) {
+                    if (wrapped)
                         ScrollBar_ToTop(&menu->scrollBar);
                     else
                         ScrollBar_ScrollDown(&menu->scrollBar, true);
-                } else if (r == 1) {
-                    if (dir)
+                } else if (moved == 1) {
+                    if (wrapped)
                         ScrollBar_ToEnd(&menu->scrollBar);
                     else
                         ScrollBar_ScrollUp(&menu->scrollBar, true);
                 }
             }
         } else {
-            bool dir = false;
-            int r = ListCursor_Update(&menu->equipCursor, n, vis, (unsigned char *)&dir);
-            if (r) {
+            bool wrapped = false;
+            int moved = ListCursor_Update(&menu->equipCursor, count, visible, (unsigned char *)&wrapped);
+            if (moved) {
                 params.equipScroll = menu->equipCursor.index - menu->equipCursor.row;
                 params.equipRow = menu->equipCursor.row;
-                if (r == 2) {
-                    if (dir)
+                if (moved == 2) {
+                    if (wrapped)
                         ScrollBar_ToTop(&menu->scrollBar);
                     else
                         ScrollBar_ScrollDown(&menu->scrollBar, true);
-                } else if (r == 1) {
-                    if (dir)
+                } else if (moved == 1) {
+                    if (wrapped)
                         ScrollBar_ToEnd(&menu->scrollBar);
                     else
                         ScrollBar_ScrollUp(&menu->scrollBar, true);
@@ -719,9 +720,9 @@ void ItemMenu_DrawList(ItemMenu *itemMenu)
     }
 }
 
-inline void DrawDetailSetRes(Surface *self, int r)
+inline void DrawDetailSetRes(Surface *self, int image)
 {
-    Surface_SetResource(self, r);
+    Surface_SetResource(self, image);
 }
 
 inline void DrawDetailShow(Surface *self)
@@ -754,7 +755,7 @@ inline int HelpImageOf(int tab)
     return image;
 }
 
-FORCE_INLINE void DrawDetailMpCost(ItemMenu *itemMenu, ItemMenuParams *data, int mp)
+FORCE_INLINE void DrawDetailMpCost(ItemMenu *itemMenu, ItemMenuParams *params, int mp)
 {
     if (mp < 0) {
         Layout_ShowPart(&itemMenu->layout, 0x1B, false);
@@ -771,17 +772,17 @@ FORCE_INLINE void DrawDetailMpCost(ItemMenu *itemMenu, ItemMenuParams *data, int
                 DrawDetailSetRes(&itemMenu->icons[i].surface0, HelpImageOf(itemMenu->helpTab));
         }
         if (itemMenu->tab == 1) {
-            int j = data->equipScroll + data->equipRow;
-            int e = 0;
-            char *h = (char *)ItemMenu_GetEquipAt((int)itemMenu, j, (int)&e);
-            int a = -1, b = -1;
-            Equip_GetEffectIcons((EquipParam *)h, itemMenu->helpTab, &a, &b);
+            int index = params->equipScroll + params->equipRow;
+            int owned = 0;
+            char *equip = (char *)ItemMenu_GetEquipAt((int)itemMenu, index, (int)&owned);
+            int first = -1, second = -1;
+            Equip_GetEffectIcons((EquipParam *)equip, itemMenu->helpTab, &first, &second);
             if (itemMenu->helpTab == 1) {
-                Surface_SetResource(&itemMenu->icons[0].surface0, a);
-                Surface_SetResource(&itemMenu->icons[1].surface0, b);
+                Surface_SetResource(&itemMenu->icons[0].surface0, first);
+                Surface_SetResource(&itemMenu->icons[1].surface0, second);
             } else {
-                Surface_SetResource(&itemMenu->icons[0].surface0, b);
-                Surface_SetResource(&itemMenu->icons[1].surface0, a);
+                Surface_SetResource(&itemMenu->icons[0].surface0, second);
+                Surface_SetResource(&itemMenu->icons[1].surface0, first);
             }
         }
         if (itemMenu->helpTab == 0 && itemMenu->icons[1].surface50.image >= 0) {

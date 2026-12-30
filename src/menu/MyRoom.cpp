@@ -64,22 +64,23 @@ extern const ScreenStateFunc MyRoom_CommitParam_method, MyRoom_LoadAssets2_metho
 extern ScreenStateFunc MyRoom_NoState_method;
 }
 
-int MyRoom_CountCostumes(int mode)
+int MyRoom_CountCostumes(int charaId)
 {
     int count = 0;
     int total = Item_CountOwnedInCategory(2);
     int index = 0;
-    int itemMetadata;
+    int owned;
     for (; index < total; ++index) {
-        itemMetadata = 0;
-        int *item = (int *)Item_GetOwnedInCategory(index, 2, &itemMetadata);
+        owned = 0;
+        int *item = (int *)Item_GetOwnedInCategory(index, 2, &owned);
         if (!item)
             continue;
-        if (mode == 0 || mode == 1) {
-            if (Item_IsPlayerCostume(item[0], item[1], mode))
+        if (charaId == 0 || charaId == 1) {
+            if (Item_IsPlayerCostume(item[0], item[1], charaId))
                 ++count;
-        } else if (mode == 0x11 || mode == 0x12 || mode == 0x13 || mode == 0x14) {
-            if (Item_IsServantCostume(item[0], item[1], mode))
+        } else if (charaId == CHARA_SABER || charaId == CHARA_ARCHER || charaId == CHARA_CASTER ||
+                   charaId == CHARA_GILGAMESH) {
+            if (Item_IsServantCostume(item[0], item[1], charaId))
                 ++count;
         }
     }
@@ -91,44 +92,44 @@ struct Item {
     int id;
 };
 
-int MyRoom_CountExtraItems(int mode)
+int MyRoom_CountExtraItems(int playerId)
 {
-    int n = 0;
+    int found = 0;
     int count = Item_CountOwnedInCategory(2);
     for (int i = 0; i < count; i++) {
-        int extra = 0;
-        Item *item = (Item *)Item_GetOwnedInCategory(i, 2, &extra);
+        int owned = 0;
+        Item *item = (Item *)Item_GetOwnedInCategory(i, 2, &owned);
         if (!item)
             continue;
-        if (mode == 0) {
+        if (playerId == 0) {
             if (Item_IsRoomExtra(item->kind, item->id, 0))
-                n++;
-        } else if (mode == 1) {
+                found++;
+        } else if (playerId == 1) {
             if (Item_IsRoomExtra(item->kind, item->id, 1))
-                n++;
+                found++;
         }
     }
-    return n;
+    return found;
 }
 
-int MyRoom_CountOwnedCostumes(int mode)
+int MyRoom_CountOwnedCostumes(int playerId)
 {
     int count = 0;
     int total = Item_CountOwnedInCategory(2);
     int i = 0;
-    int extra;
+    int owned;
 
     for (; i < total; ++i) {
-        extra = 0;
-        int *item = (int *)Item_GetOwnedInCategory(i, 2, &extra);
+        owned = 0;
+        int *item = (int *)Item_GetOwnedInCategory(i, 2, &owned);
         if (!item)
             continue;
-        if (mode == 0) {
+        if (playerId == 0) {
             if (Item_IsRoomCostume(item[0], item[1], 0))
                 ++count;
             else if (Item_IsRoomExtra(item[0], item[1], 0))
                 ++count;
-        } else if (mode == 1) {
+        } else if (playerId == 1) {
             if (Item_IsRoomCostume(item[0], item[1], 1))
                 ++count;
             else if (Item_IsRoomExtra(item[0], item[1], 1))
@@ -202,35 +203,35 @@ void MyRoom_ClearChanged(MyRoom *myRoom)
     myRoom->changed = 0;
 }
 
-void MyRoom_SetIconVisible(MyRoom *myRoom, bool x)
+void MyRoom_SetIconVisible(MyRoom *myRoom, bool isVisible)
 {
-    myRoom->iconVisible = x;
+    myRoom->iconVisible = isVisible;
 }
 
-void MyRoom_PlayMotion(MyRoom *myRoom, int id, bool rev, bool loop)
+void MyRoom_PlayMotion(MyRoom *myRoom, int id, bool keepsMotion, bool reversed)
 {
-    int on = 0;
+    int usesMain = 0;
     switch (id) {
     case 7:
     case 9:
         Se_Play(0x21A);
     case 8:
-        on = 1;
+        usesMain = 1;
         break;
     }
-    if (on) {
+    if (usesMain) {
         Layout_ClearFlags(&myRoom->main, g_LayoutHidden);
-        if (rev)
-            Layout_TryPlayMotion(&myRoom->main, id, 1, loop);
+        if (keepsMotion)
+            Layout_TryPlayMotion(&myRoom->main, id, 1, reversed);
         else
-            Layout_PlayMotion(&myRoom->main, id, 1, loop);
+            Layout_PlayMotion(&myRoom->main, id, 1, reversed);
         Layout_Update(&myRoom->main);
     } else {
         Layout_SetFlags(&myRoom->main, g_LayoutHidden);
-        if (rev)
-            Layout_TryPlayMotion(&myRoom->background, id, 1, loop);
+        if (keepsMotion)
+            Layout_TryPlayMotion(&myRoom->background, id, 1, reversed);
         else
-            Layout_PlayMotion(&myRoom->background, id, 1, loop);
+            Layout_PlayMotion(&myRoom->background, id, 1, reversed);
     }
 }
 
@@ -268,16 +269,16 @@ int MyRoom_LoadAssets(MyRoom *myRoom)
 
 void MyRoom_FreeTexBank(MyRoom *myRoom)
 {
-    int id;
+    int bank;
     if (g_Save.servantId == CHARA_SABER)
-        id = 0x29A;
+        bank = 0x29A;
     else if (g_Save.servantId == CHARA_ARCHER)
-        id = 0x29B;
+        bank = 0x29B;
     else if (g_Save.servantId == CHARA_CASTER)
-        id = 0x29C;
+        bank = 0x29C;
     else
-        id = 0x29D;
-    TexBank_Free(id);
+        bank = 0x29D;
+    TexBank_Free(bank);
 }
 
 void MyRoom_LoadAssets2(MyRoom *myRoom)
@@ -358,15 +359,15 @@ void MyRoom_Unload(MyRoom *myRoom)
 
 void MyRoom_CommitParam(MyRoom *myRoom)
 {
-    struct MyRoomParam p;
-    p.cursor = myRoom->param.cursor;
-    p.nextCursor = myRoom->param.nextCursor;
-    p.glassColumn = myRoom->param.glassColumn;
-    p.glassRow = myRoom->param.glassRow;
-    p.legColumn = myRoom->param.legColumn;
-    p.legRow = myRoom->param.legRow;
-    p.finished = 1;
-    MyRoom_SetParam(&myRoom->state, &p);
+    struct MyRoomParam next;
+    next.cursor = myRoom->param.cursor;
+    next.nextCursor = myRoom->param.nextCursor;
+    next.glassColumn = myRoom->param.glassColumn;
+    next.glassRow = myRoom->param.glassRow;
+    next.legColumn = myRoom->param.legColumn;
+    next.legRow = myRoom->param.legRow;
+    next.finished = 1;
+    MyRoom_SetParam(&myRoom->state, &next);
 }
 
 int MyRoom_HasFlag4A(MyRoom *myRoom)
@@ -402,17 +403,20 @@ void MyRoom_StartClose(int room)
     MyRoom_SetPhase((MyRoom *)(room + 272), 0x2);
 }
 
+#define COPY_PARAM(to, from)                                                                                           \
+    to.cursor = from.cursor;                                                                                           \
+    to.glassColumn = from.glassColumn;                                                                                 \
+    to.glassRow = from.glassRow;                                                                                       \
+    to.legColumn = from.legColumn;                                                                                     \
+    to.legRow = from.legRow;                                                                                           \
+    to.finished = from.finished
+
 void MyRoom_BackToTop(MyRoom *myRoom)
 {
-    struct MyRoomParam r;
-    r.cursor = myRoom->param.cursor;
-    r.glassColumn = myRoom->param.glassColumn;
-    r.glassRow = myRoom->param.glassRow;
-    r.legColumn = myRoom->param.legColumn;
-    r.legRow = myRoom->param.legRow;
-    r.finished = myRoom->param.finished;
-    r.nextCursor = myRoom->params[0];
-    MyRoom_SetParam(&myRoom->state, &r);
+    struct MyRoomParam next;
+    COPY_PARAM(next, myRoom->param);
+    next.nextCursor = myRoom->params[0];
+    MyRoom_SetParam(&myRoom->state, &next);
     myRoom->page = 0;
     myRoom->pendingResult = 7;
     Layout_PlayMotion(&myRoom->background, 4, 1, 0);
@@ -421,15 +425,10 @@ void MyRoom_BackToTop(MyRoom *myRoom)
 
 void MyRoom_OpenPage1(MyRoom *myRoom)
 {
-    struct MyRoomParam r;
-    r.cursor = myRoom->param.cursor;
-    r.glassColumn = myRoom->param.glassColumn;
-    r.glassRow = myRoom->param.glassRow;
-    r.legColumn = myRoom->param.legColumn;
-    r.legRow = myRoom->param.legRow;
-    r.finished = myRoom->param.finished;
-    r.nextCursor = myRoom->params[1];
-    MyRoom_SetParam(&myRoom->state, &r);
+    struct MyRoomParam next;
+    COPY_PARAM(next, myRoom->param);
+    next.nextCursor = myRoom->params[1];
+    MyRoom_SetParam(&myRoom->state, &next);
     myRoom->page = 1;
     Layout_PlayMotion(&myRoom->background, 3, 1, 0);
     MyRoom_SetPhase((MyRoom *)&myRoom->state, 1);
@@ -437,15 +436,10 @@ void MyRoom_OpenPage1(MyRoom *myRoom)
 
 void MyRoom_OpenPage1Alt(MyRoom *myRoom)
 {
-    struct MyRoomParam r;
-    r.cursor = myRoom->param.cursor;
-    r.glassColumn = myRoom->param.glassColumn;
-    r.glassRow = myRoom->param.glassRow;
-    r.legColumn = myRoom->param.legColumn;
-    r.legRow = myRoom->param.legRow;
-    r.finished = myRoom->param.finished;
-    r.nextCursor = myRoom->params[1];
-    MyRoom_SetParam(&myRoom->state, &r);
+    struct MyRoomParam next;
+    COPY_PARAM(next, myRoom->param);
+    next.nextCursor = myRoom->params[1];
+    MyRoom_SetParam(&myRoom->state, &next);
     myRoom->page = 1;
     Layout_PlayMotion(&myRoom->background, 3, 1, 0);
     MyRoom_SetPhase((MyRoom *)&myRoom->state, 1);
@@ -453,15 +447,10 @@ void MyRoom_OpenPage1Alt(MyRoom *myRoom)
 
 void MyRoom_OpenPage2(MyRoom *myRoom)
 {
-    struct MyRoomParam r;
-    r.cursor = myRoom->param.cursor;
-    r.glassColumn = myRoom->param.glassColumn;
-    r.glassRow = myRoom->param.glassRow;
-    r.legColumn = myRoom->param.legColumn;
-    r.legRow = myRoom->param.legRow;
-    r.finished = myRoom->param.finished;
-    r.nextCursor = myRoom->params[2];
-    MyRoom_SetParam(&myRoom->state, &r);
+    struct MyRoomParam next;
+    COPY_PARAM(next, myRoom->param);
+    next.nextCursor = myRoom->params[2];
+    MyRoom_SetParam(&myRoom->state, &next);
     myRoom->page = 2;
     Layout_PlayMotion(&myRoom->background, 11, 1, 0);
     MyRoom_SetPhase((MyRoom *)&myRoom->state, 14);
@@ -469,15 +458,10 @@ void MyRoom_OpenPage2(MyRoom *myRoom)
 
 void MyRoom_OpenPage4(MyRoom *myRoom)
 {
-    struct MyRoomParam r;
-    r.cursor = myRoom->param.cursor;
-    r.glassColumn = myRoom->param.glassColumn;
-    r.glassRow = myRoom->param.glassRow;
-    r.legColumn = myRoom->param.legColumn;
-    r.legRow = myRoom->param.legRow;
-    r.finished = myRoom->param.finished;
-    r.nextCursor = myRoom->params[4];
-    MyRoom_SetParam(&myRoom->state, &r);
+    struct MyRoomParam next;
+    COPY_PARAM(next, myRoom->param);
+    next.nextCursor = myRoom->params[4];
+    MyRoom_SetParam(&myRoom->state, &next);
     myRoom->page = 4;
     Layout_PlayMotion(&myRoom->background, 13, 1, 0);
     MyRoom_SetPhase((MyRoom *)&myRoom->state, 17);
@@ -485,15 +469,10 @@ void MyRoom_OpenPage4(MyRoom *myRoom)
 
 void MyRoom_OpenPage5(MyRoom *myRoom)
 {
-    struct MyRoomParam r;
-    r.cursor = myRoom->param.cursor;
-    r.glassColumn = myRoom->param.glassColumn;
-    r.glassRow = myRoom->param.glassRow;
-    r.legColumn = myRoom->param.legColumn;
-    r.legRow = myRoom->param.legRow;
-    r.finished = myRoom->param.finished;
-    r.nextCursor = myRoom->params[5];
-    MyRoom_SetParam(&myRoom->state, &r);
+    struct MyRoomParam next;
+    COPY_PARAM(next, myRoom->param);
+    next.nextCursor = myRoom->params[5];
+    MyRoom_SetParam(&myRoom->state, &next);
     myRoom->page = 5;
     Layout_PlayMotion(&myRoom->background, 15, 1, 0);
     MyRoom_SetPhase((MyRoom *)&myRoom->state, 20);
@@ -501,15 +480,10 @@ void MyRoom_OpenPage5(MyRoom *myRoom)
 
 void MyRoom_ReturnToPage4(MyRoom *myRoom)
 {
-    struct MyRoomParam r;
-    r.cursor = myRoom->param.cursor;
-    r.glassColumn = myRoom->param.glassColumn;
-    r.glassRow = myRoom->param.glassRow;
-    r.legColumn = myRoom->param.legColumn;
-    r.legRow = myRoom->param.legRow;
-    r.finished = myRoom->param.finished;
-    r.nextCursor = myRoom->params[4];
-    MyRoom_SetParam(&myRoom->state, &r);
+    struct MyRoomParam next;
+    COPY_PARAM(next, myRoom->param);
+    next.nextCursor = myRoom->params[4];
+    MyRoom_SetParam(&myRoom->state, &next);
     myRoom->page = 4;
     Layout_PlayMotion(&myRoom->background, 17, 1, 0);
     MyRoom_SetPhase((MyRoom *)&myRoom->state, 23);
@@ -517,15 +491,10 @@ void MyRoom_ReturnToPage4(MyRoom *myRoom)
 
 void MyRoom_ReturnToPage4Alt(MyRoom *myRoom)
 {
-    struct MyRoomParam r;
-    r.cursor = myRoom->param.cursor;
-    r.glassColumn = myRoom->param.glassColumn;
-    r.glassRow = myRoom->param.glassRow;
-    r.legColumn = myRoom->param.legColumn;
-    r.legRow = myRoom->param.legRow;
-    r.finished = myRoom->param.finished;
-    r.nextCursor = myRoom->params[4];
-    MyRoom_SetParam(&myRoom->state, &r);
+    struct MyRoomParam next;
+    COPY_PARAM(next, myRoom->param);
+    next.nextCursor = myRoom->params[4];
+    MyRoom_SetParam(&myRoom->state, &next);
     myRoom->page = 4;
     Layout_PlayMotion(&myRoom->background, 17, 1, 0);
     MyRoom_SetPhase((MyRoom *)&myRoom->state, 23);
@@ -533,61 +502,70 @@ void MyRoom_ReturnToPage4Alt(MyRoom *myRoom)
 
 void MyRoom_OpenCostumePage(MyRoom *myRoom)
 {
-    struct MyRoomParam r;
-    r.cursor = myRoom->param.cursor;
-    r.nextCursor = myRoom->param.nextCursor;
-    r.glassColumn = myRoom->param.glassColumn;
-    r.glassRow = myRoom->param.glassRow;
-    r.legColumn = myRoom->param.legColumn;
-    r.legRow = myRoom->param.legRow;
-    r.finished = myRoom->param.finished;
+    struct MyRoomParam next;
+    next.cursor = myRoom->param.cursor;
+    next.nextCursor = myRoom->param.nextCursor;
+    next.glassColumn = myRoom->param.glassColumn;
+    next.glassRow = myRoom->param.glassRow;
+    next.legColumn = myRoom->param.legColumn;
+    next.legRow = myRoom->param.legRow;
+    next.finished = myRoom->param.finished;
     switch (g_Save.playerId) {
     case 0:
-        r.nextCursor = myRoom->params[7];
+        next.nextCursor = myRoom->params[7];
         myRoom->page = 7;
         break;
     case 1:
-        r.nextCursor = myRoom->params[9];
+        next.nextCursor = myRoom->params[9];
         myRoom->page = 9;
         break;
     }
-    MyRoom_SetParam(&myRoom->state, &r);
+    MyRoom_SetParam(&myRoom->state, &next);
     Layout_PlayMotion(&myRoom->background, 0x13, 1, 0);
     MyRoom_SetPhase((MyRoom *)&myRoom->state, 0x1A);
 }
 
+#define GREY_OUT(color)                                                                                                \
+    color.r = 0x96;                                                                                                    \
+    color.g = 0x96;                                                                                                    \
+    color.b = 0x96
+#define HIGHLIGHT(color)                                                                                               \
+    color.r = 0xD;                                                                                                     \
+    color.g = 0x30;                                                                                                    \
+    color.b = 0x48
+#define DRAW_HELP(file, id)                                                                                            \
+    const char *help = (const char *)Chunk_Find(file, id);                                                             \
+    if (help) {                                                                                                        \
+        Vec2Zero helpPos;                                                                                              \
+        LayoutColor helpColor;                                                                                         \
+        Layout_ReadPartPos(&myRoom->background, "help01", helpPos);                                                    \
+        helpPos.y += g_LayoutTextScale.y * 0.5f;                                                                       \
+        helpColor = Layout_GetPartColorNamed(&myRoom->background, "help01");                                           \
+        Layout_DrawText(                                                                                               \
+            &myRoom->background, (const Vec2 *)&helpPos, &g_LayoutTextScale, help, helpColor.word, 0x10, 3);           \
+    }
+
 void MyRoom_DrawPage0(MyRoom *myRoom)
 {
     int i;
-    int *p124 = &myRoom->param.cursor;
+    int *cursor = &myRoom->param.cursor;
     struct MyRoomItem *topItems = myRoom->topItems;
     for (i = 0; i < myRoom->topCount; i++, topItems++) {
-        const char *txt = (const char *)Chunk_Find((int *)(myRoom->file), topItems->textId);
+        const char *text = (const char *)Chunk_Find((int *)(myRoom->file), topItems->textId);
         const char *name = topItems->name;
-        if (txt && name) {
+        if (text && name) {
             Vec2Zero pos;
-            LayoutColor col;
+            LayoutColor color;
             Layout_GetPartPos(&myRoom->background, Layout_FindPart(&myRoom->background, name), (Vec2 *)&pos);
             pos.y += g_LayoutTextScale.y * 0.5f;
-            col = Layout_GetPartColorNamed(&myRoom->background, name);
-            if (*p124 == i) {
-                col.r = 0xD;
-                col.g = 0x30;
-                col.b = 0x48;
-                const char *txt2 = (const char *)Chunk_Find((int *)(myRoom->file), topItems->helpTextId);
-                if (txt2) {
-                    Vec2Zero pos2;
-                    LayoutColor col2;
-                    Layout_ReadPartPos(&myRoom->background, "help01", pos2);
-                    pos2.y += g_LayoutTextScale.y * 0.5f;
-                    col2 = Layout_GetPartColorNamed(&myRoom->background, "help01");
-                    Layout_DrawText(
-                        &myRoom->background, (const Vec2 *)&pos2, &g_LayoutTextScale, txt2, col2.word, 0x10, 3);
-                }
+            color = Layout_GetPartColorNamed(&myRoom->background, name);
+            if (*cursor == i) {
+                HIGHLIGHT(color);
+                DRAW_HELP((int *)(myRoom->file), topItems->helpTextId);
                 MyRoom_HighlightPart(myRoom, topItems->part, i == 0);
             }
             Layout_DrawText(&myRoom->background, (const Vec2 *)&pos, (const Vec2 *)((Vec2Zero *)&g_LayoutTextScale),
-                txt, col.word, 0x10, 3);
+                text, color.word, 0x10, 3);
         }
     }
 }
@@ -595,40 +573,27 @@ void MyRoom_DrawPage0(MyRoom *myRoom)
 void MyRoom_DrawPage2(MyRoom *myRoom)
 {
     int i;
-    int *p124 = &myRoom->param.cursor;
-    struct MyRoomItem *playerCostumes = myRoom->playerCostumes;
-    for (i = 0; i < myRoom->playerCostumeCount; i++, playerCostumes++) {
-        const char *txt = (const char *)Chunk_Find((int *)(myRoom->file), playerCostumes->textId);
-        const char *name = playerCostumes->name;
-        if (txt && name) {
+    int *cursor = &myRoom->param.cursor;
+    struct MyRoomItem *item = myRoom->playerCostumes;
+    for (i = 0; i < myRoom->playerCostumeCount; i++, item++) {
+        const char *text = (const char *)Chunk_Find((int *)(myRoom->file), item->textId);
+        const char *name = item->name;
+        if (text && name) {
             Vec2Zero pos;
-            LayoutColor col;
+            LayoutColor color;
             Layout_GetPartPos(&myRoom->background, Layout_FindPart(&myRoom->background, name), (Vec2 *)&pos);
             pos.y += g_LayoutTextScale.y * 0.5f;
-            col = Layout_GetPartColorNamed(&myRoom->background, name);
-            if (MyRoom_IsPlayerCostume(myRoom, playerCostumes->costumeId)) {
-                col.r = 0x96;
-                col.g = 0x96;
-                col.b = 0x96;
-            } else if (*p124 == i) {
-                col.r = 0xD;
-                col.g = 0x30;
-                col.b = 0x48;
+            color = Layout_GetPartColorNamed(&myRoom->background, name);
+            if (MyRoom_IsPlayerCostume(myRoom, item->costumeId)) {
+                GREY_OUT(color);
+            } else if (*cursor == i) {
+                HIGHLIGHT(color);
             }
             Layout_DrawText(&myRoom->background, (const Vec2 *)&pos, (const Vec2 *)((Vec2Zero *)&g_LayoutTextScale),
-                txt, col.word, 0x10, 3);
-            if (*p124 == i) {
-                const char *txt2 = (const char *)Chunk_Find((int *)(myRoom->file), playerCostumes->helpTextId);
-                if (txt2) {
-                    Vec2Zero pos2;
-                    LayoutColor col2;
-                    Layout_ReadPartPos(&myRoom->background, "help01", pos2);
-                    pos2.y += g_LayoutTextScale.y * 0.5f;
-                    col2 = Layout_GetPartColorNamed(&myRoom->background, "help01");
-                    Layout_DrawText(
-                        &myRoom->background, (const Vec2 *)&pos2, &g_LayoutTextScale, txt2, col2.word, 0x10, 3);
-                }
-                MyRoom_HighlightPart(myRoom, playerCostumes->part, false);
+                text, color.word, 0x10, 3);
+            if (*cursor == i) {
+                DRAW_HELP((int *)(myRoom->file), item->helpTextId);
+                MyRoom_HighlightPart(myRoom, item->part, false);
             }
         }
     }
@@ -637,40 +602,27 @@ void MyRoom_DrawPage2(MyRoom *myRoom)
 void MyRoom_DrawPage3(MyRoom *myRoom)
 {
     int i;
-    int *p124 = &myRoom->param.cursor;
-    struct MyRoomItem *it = myRoom->servantCostumes;
-    for (i = 0; i < myRoom->servantCostumeCount; i++, it++) {
-        const char *txt = (const char *)Chunk_Find((int *)(myRoom->file), it->textId);
-        const char *name = it->name;
-        if (txt && name) {
+    int *cursor = &myRoom->param.cursor;
+    struct MyRoomItem *item = myRoom->servantCostumes;
+    for (i = 0; i < myRoom->servantCostumeCount; i++, item++) {
+        const char *text = (const char *)Chunk_Find((int *)(myRoom->file), item->textId);
+        const char *name = item->name;
+        if (text && name) {
             Vec2Zero pos;
-            LayoutColor col;
+            LayoutColor color;
             Layout_GetPartPos(&myRoom->background, Layout_FindPart(&myRoom->background, name), (Vec2 *)&pos);
             pos.y += g_LayoutTextScale.y * 0.5f;
-            col = Layout_GetPartColorNamed(&myRoom->background, name);
-            if (MyRoom_IsServantCostume(myRoom, it->costumeId)) {
-                col.r = 0x96;
-                col.g = 0x96;
-                col.b = 0x96;
-            } else if (*p124 == i) {
-                col.r = 0xD;
-                col.g = 0x30;
-                col.b = 0x48;
+            color = Layout_GetPartColorNamed(&myRoom->background, name);
+            if (MyRoom_IsServantCostume(myRoom, item->costumeId)) {
+                GREY_OUT(color);
+            } else if (*cursor == i) {
+                HIGHLIGHT(color);
             }
             Layout_DrawText(&myRoom->background, (const Vec2 *)&pos, (const Vec2 *)((Vec2Zero *)&g_LayoutTextScale),
-                txt, col.word, 0x10, 3);
-            if (*p124 == i) {
-                const char *txt2 = (const char *)Chunk_Find((int *)(myRoom->file), it->helpTextId);
-                if (txt2) {
-                    Vec2Zero pos2;
-                    LayoutColor col2;
-                    Layout_ReadPartPos(&myRoom->background, "help01", pos2);
-                    pos2.y += g_LayoutTextScale.y * 0.5f;
-                    col2 = Layout_GetPartColorNamed(&myRoom->background, "help01");
-                    Layout_DrawText(
-                        &myRoom->background, (const Vec2 *)&pos2, &g_LayoutTextScale, txt2, col2.word, 0x10, 3);
-                }
-                MyRoom_HighlightPart(myRoom, it->part, false);
+                text, color.word, 0x10, 3);
+            if (*cursor == i) {
+                DRAW_HELP((int *)(myRoom->file), item->helpTextId);
+                MyRoom_HighlightPart(myRoom, item->part, false);
             }
         }
     }
@@ -679,34 +631,23 @@ void MyRoom_DrawPage3(MyRoom *myRoom)
 void MyRoom_DrawPage1(MyRoom *myRoom)
 {
     int i;
-    int *p124 = &myRoom->param.cursor;
+    int *cursor = &myRoom->param.cursor;
     for (i = 0; i < 3; i++) {
-        const char *txt = (const char *)Chunk_Find((int *)(myRoom->file), i + 0xA);
-        if (txt) {
+        const char *text = (const char *)Chunk_Find((int *)(myRoom->file), i + 0xA);
+        if (text) {
             Vec2Zero pos;
-            LayoutColor col;
+            LayoutColor color;
             Layout_GetPartPos(
                 &myRoom->background, Layout_FindPart(&myRoom->background, g_MyRoomFontParts[i]), (Vec2 *)&pos);
             pos.y += g_LayoutTextScale.y * 0.5f;
-            col = Layout_GetPartColorNamed(&myRoom->background, g_MyRoomFontParts[i]);
-            if (*p124 == i) {
-                col.r = 0xD;
-                col.g = 0x30;
-                col.b = 0x48;
-                const char *txt2 = (const char *)Chunk_Find((int *)(myRoom->file), i + 0x3F2);
-                if (txt2) {
-                    Vec2Zero pos2;
-                    LayoutColor col2;
-                    Layout_ReadPartPos(&myRoom->background, "help01", pos2);
-                    pos2.y += g_LayoutTextScale.y * 0.5f;
-                    col2 = Layout_GetPartColorNamed(&myRoom->background, "help01");
-                    Layout_DrawText(
-                        &myRoom->background, (const Vec2 *)&pos2, &g_LayoutTextScale, txt2, col2.word, 0x10, 3);
-                }
+            color = Layout_GetPartColorNamed(&myRoom->background, g_MyRoomFontParts[i]);
+            if (*cursor == i) {
+                HIGHLIGHT(color);
+                DRAW_HELP((int *)(myRoom->file), i + 0x3F2);
                 MyRoom_HighlightPart(myRoom, g_MyRoomRows[i].part, false);
             }
             Layout_DrawText(&myRoom->background, (const Vec2 *)&pos, (const Vec2 *)((Vec2Zero *)&g_LayoutTextScale),
-                txt, col.word, 0x10, 3);
+                text, color.word, 0x10, 3);
         }
     }
 }
@@ -714,39 +655,26 @@ void MyRoom_DrawPage1(MyRoom *myRoom)
 void MyRoom_DrawPage4(MyRoom *myRoom)
 {
     int i;
-    int *p124 = &myRoom->param.cursor;
-    struct MyRoomItem *items3 = myRoom->items3;
-    for (i = 0; i < myRoom->items3Count; i++, items3++) {
-        const char *txt = (const char *)Chunk_Find((int *)(myRoom->file), items3->textId);
-        const char *name = items3->name;
-        if (txt && name) {
+    int *cursor = &myRoom->param.cursor;
+    struct MyRoomItem *item = myRoom->items3;
+    for (i = 0; i < myRoom->items3Count; i++, item++) {
+        const char *text = (const char *)Chunk_Find((int *)(myRoom->file), item->textId);
+        const char *name = item->name;
+        if (text && name) {
             Vec2Zero pos;
-            LayoutColor col;
+            LayoutColor color;
             Layout_GetPartPos(&myRoom->background, Layout_FindPart(&myRoom->background, name), (Vec2 *)&pos);
             pos.y += g_LayoutTextScale.y * 0.5f;
-            col = Layout_GetPartColorNamed(&myRoom->background, name);
-            if (MyRoom_IsServantCostume(myRoom, items3->costumeId)) {
-                col.r = 0x96;
-                col.g = 0x96;
-                col.b = 0x96;
-            } else if (*p124 == i) {
-                col.r = 0xD;
-                col.g = 0x30;
-                col.b = 0x48;
-                const char *txt2 = (const char *)Chunk_Find((int *)(myRoom->file), items3->helpTextId);
-                if (txt2) {
-                    Vec2Zero pos2;
-                    LayoutColor col2;
-                    Layout_ReadPartPos(&myRoom->background, "help01", pos2);
-                    pos2.y += g_LayoutTextScale.y * 0.5f;
-                    col2 = Layout_GetPartColorNamed(&myRoom->background, "help01");
-                    Layout_DrawText(
-                        &myRoom->background, (const Vec2 *)&pos2, &g_LayoutTextScale, txt2, col2.word, 0x10, 3);
-                }
-                MyRoom_HighlightPart(myRoom, items3->part, false);
+            color = Layout_GetPartColorNamed(&myRoom->background, name);
+            if (MyRoom_IsServantCostume(myRoom, item->costumeId)) {
+                GREY_OUT(color);
+            } else if (*cursor == i) {
+                HIGHLIGHT(color);
+                DRAW_HELP((int *)(myRoom->file), item->helpTextId);
+                MyRoom_HighlightPart(myRoom, item->part, false);
             }
             Layout_DrawText(&myRoom->background, (const Vec2 *)&pos, (const Vec2 *)((Vec2Zero *)&g_LayoutTextScale),
-                txt, col.word, 0x10, 3);
+                text, color.word, 0x10, 3);
         }
     }
 }
@@ -754,39 +682,26 @@ void MyRoom_DrawPage4(MyRoom *myRoom)
 void MyRoom_DrawPage5(MyRoom *myRoom)
 {
     int i;
-    int *p124 = &myRoom->param.cursor;
+    int *cursor = &myRoom->param.cursor;
     for (i = 0; i < 3; i++) {
-        const char *txt = (const char *)Chunk_Find((int *)(myRoom->file), i + 0x50);
-        if (txt) {
+        const char *text = (const char *)Chunk_Find((int *)(myRoom->file), i + 0x50);
+        if (text) {
             Vec2Zero pos;
-            LayoutColor col;
+            LayoutColor color;
             Layout_GetPartPos(
                 &myRoom->background, Layout_FindPart(&myRoom->background, g_MyRoomFontParts[i]), (Vec2 *)&pos);
             pos.y += g_LayoutTextScale.y * 0.5f;
-            col = Layout_GetPartColorNamed(&myRoom->background, g_MyRoomFontParts[i]);
-            if (*p124 == i) {
-                col.r = 0xD;
-                col.g = 0x30;
-                col.b = 0x48;
-                const char *txt2 = (const char *)Chunk_Find((int *)(myRoom->file), i + 0x438);
-                if (txt2) {
-                    Vec2Zero pos2;
-                    LayoutColor col2;
-                    Layout_ReadPartPos(&myRoom->background, "help01", pos2);
-                    pos2.y += g_LayoutTextScale.y * 0.5f;
-                    col2 = Layout_GetPartColorNamed(&myRoom->background, "help01");
-                    Layout_DrawText(
-                        &myRoom->background, (const Vec2 *)&pos2, &g_LayoutTextScale, txt2, col2.word, 0x10, 3);
-                }
+            color = Layout_GetPartColorNamed(&myRoom->background, g_MyRoomFontParts[i]);
+            if (*cursor == i) {
+                HIGHLIGHT(color);
+                DRAW_HELP((int *)(myRoom->file), i + 0x438);
                 MyRoom_HighlightPart(myRoom, g_MyRoomRows[i].part, false);
             }
             if (!MyRoom_HasAccessory(myRoom) && i == 2) {
-                col.r = 0x96;
-                col.g = 0x96;
-                col.b = 0x96;
+                GREY_OUT(color);
             }
             Layout_DrawText(&myRoom->background, (const Vec2 *)&pos, (const Vec2 *)((Vec2Zero *)&g_LayoutTextScale),
-                txt, col.word, 0x10, 3);
+                text, color.word, 0x10, 3);
         }
     }
 }
@@ -794,46 +709,31 @@ void MyRoom_DrawPage5(MyRoom *myRoom)
 void MyRoom_DrawPage7(MyRoom *myRoom)
 {
     int i;
-    int *p124 = &myRoom->param.cursor;
-    struct MyRoomItem *maleItems = myRoom->maleItems;
-    for (i = 0; i < myRoom->maleItemCount; i++, maleItems++) {
-        const char *txt = (const char *)Chunk_Find((int *)(myRoom->file), maleItems->textId);
-        const char *name = maleItems->name;
-        if (txt && name) {
+    int *cursor = &myRoom->param.cursor;
+    struct MyRoomItem *item = myRoom->maleItems;
+    for (i = 0; i < myRoom->maleItemCount; i++, item++) {
+        const char *text = (const char *)Chunk_Find((int *)(myRoom->file), item->textId);
+        const char *name = item->name;
+        if (text && name) {
             Vec2Zero pos;
-            LayoutColor col;
+            LayoutColor color;
             Layout_GetPartPos(&myRoom->background, Layout_FindPart(&myRoom->background, name), (Vec2 *)&pos);
             pos.y += g_LayoutTextScale.y * 0.5f;
-            col = Layout_GetPartColorNamed(&myRoom->background, name);
-            if (MyRoom_IsPlayerItem(myRoom, maleItems->costumeId)) {
-                col.r = 0x96;
-                col.g = 0x96;
-                col.b = 0x96;
-            } else if (*p124 == i) {
-                col.r = 0xD;
-                col.g = 0x30;
-                col.b = 0x48;
-                MyRoom_HighlightPart(myRoom, maleItems->part, false);
+            color = Layout_GetPartColorNamed(&myRoom->background, name);
+            if (MyRoom_IsPlayerItem(myRoom, item->costumeId)) {
+                GREY_OUT(color);
+            } else if (*cursor == i) {
+                HIGHLIGHT(color);
+                MyRoom_HighlightPart(myRoom, item->part, false);
             }
             if (!MyRoom_HasOtherCostume(myRoom) && i == myRoom->maleItemCount - 1) {
-                col.r = 0x96;
-                col.g = 0x96;
-                col.b = 0x96;
+                GREY_OUT(color);
             }
-            if (*p124 == i) {
-                const char *txt2 = (const char *)Chunk_Find((int *)(myRoom->file), maleItems->helpTextId);
-                if (txt2) {
-                    Vec2Zero pos2;
-                    LayoutColor col2;
-                    Layout_ReadPartPos(&myRoom->background, "help01", pos2);
-                    pos2.y += g_LayoutTextScale.y * 0.5f;
-                    col2 = Layout_GetPartColorNamed(&myRoom->background, "help01");
-                    Layout_DrawText(
-                        &myRoom->background, (const Vec2 *)&pos2, &g_LayoutTextScale, txt2, col2.word, 0x10, 3);
-                }
+            if (*cursor == i) {
+                DRAW_HELP((int *)(myRoom->file), item->helpTextId);
             }
             Layout_DrawText(&myRoom->background, (const Vec2 *)&pos, (const Vec2 *)((Vec2Zero *)&g_LayoutTextScale),
-                txt, col.word, 0x10, 3);
+                text, color.word, 0x10, 3);
         }
     }
 }
@@ -841,187 +741,172 @@ void MyRoom_DrawPage7(MyRoom *myRoom)
 void MyRoom_DrawPage9(MyRoom *myRoom)
 {
     int i;
-    int *p124 = &myRoom->param.cursor;
-    struct MyRoomItem *femaleItems = myRoom->femaleItems;
-    for (i = 0; i < myRoom->femaleItemCount; i++, femaleItems++) {
-        const char *txt = (const char *)Chunk_Find((int *)(myRoom->file), femaleItems->textId);
-        const char *name = femaleItems->name;
-        if (txt && name) {
+    int *cursor = &myRoom->param.cursor;
+    struct MyRoomItem *item = myRoom->femaleItems;
+    for (i = 0; i < myRoom->femaleItemCount; i++, item++) {
+        const char *text = (const char *)Chunk_Find((int *)(myRoom->file), item->textId);
+        const char *name = item->name;
+        if (text && name) {
             Vec2Zero pos;
-            LayoutColor col;
+            LayoutColor color;
             Layout_GetPartPos(&myRoom->background, Layout_FindPart(&myRoom->background, name), (Vec2 *)&pos);
             pos.y += g_LayoutTextScale.y * 0.5f;
-            col = Layout_GetPartColorNamed(&myRoom->background, name);
-            if (MyRoom_IsPlayerItem(myRoom, femaleItems->costumeId)) {
-                col.r = 0x96;
-                col.g = 0x96;
-                col.b = 0x96;
-            } else if (*p124 == i) {
-                col.r = 0xD;
-                col.g = 0x30;
-                col.b = 0x48;
-                MyRoom_HighlightPart(myRoom, femaleItems->part, false);
+            color = Layout_GetPartColorNamed(&myRoom->background, name);
+            if (MyRoom_IsPlayerItem(myRoom, item->costumeId)) {
+                GREY_OUT(color);
+            } else if (*cursor == i) {
+                HIGHLIGHT(color);
+                MyRoom_HighlightPart(myRoom, item->part, false);
             }
             if (!MyRoom_HasOtherCostume(myRoom) && i == myRoom->femaleItemCount - 1) {
-                col.r = 0x96;
-                col.g = 0x96;
-                col.b = 0x96;
+                GREY_OUT(color);
             }
-            if (*p124 == i) {
-                const char *txt2 = (const char *)Chunk_Find((int *)(myRoom->file), femaleItems->helpTextId);
-                if (txt2) {
-                    Vec2Zero pos2;
-                    LayoutColor col2;
-                    Layout_ReadPartPos(&myRoom->background, "help01", pos2);
-                    pos2.y += g_LayoutTextScale.y * 0.5f;
-                    col2 = Layout_GetPartColorNamed(&myRoom->background, "help01");
-                    Layout_DrawText(
-                        &myRoom->background, (const Vec2 *)&pos2, &g_LayoutTextScale, txt2, col2.word, 0x10, 3);
-                }
+            if (*cursor == i) {
+                DRAW_HELP((int *)(myRoom->file), item->helpTextId);
             }
             Layout_DrawText(&myRoom->background, (const Vec2 *)&pos, (const Vec2 *)((Vec2Zero *)&g_LayoutTextScale),
-                txt, col.word, 0x10, 3);
+                text, color.word, 0x10, 3);
         }
     }
 }
 
-void MyRoom_HighlightPart(MyRoom *myRoom, const char *name, unsigned char both)
+void MyRoom_HighlightPart(MyRoom *myRoom, const char *name, unsigned char withIcon)
 {
     Layout *layout = &myRoom->background;
-    LayoutColor c = Layout_GetPartColorNamed(layout, name);
-    c.rgba[0] = 0xD;
-    c.rgba[1] = 0x30;
-    c.rgba[2] = 0x48;
-    Layout_SetPartColorNamed(layout, name, c);
-    if (both) {
-        LayoutColor d = Layout_GetPartColorNamed(layout, "icon");
-        d.rgba[0] = 0xD;
-        d.rgba[1] = 0x30;
-        d.rgba[2] = 0x48;
-        Layout_SetPartColorNamed(layout, "icon", d);
+    LayoutColor color = Layout_GetPartColorNamed(layout, name);
+    color.rgba[0] = 0xD;
+    color.rgba[1] = 0x30;
+    color.rgba[2] = 0x48;
+    Layout_SetPartColorNamed(layout, name, color);
+    if (withIcon) {
+        LayoutColor iconColor = Layout_GetPartColorNamed(layout, "icon");
+        iconColor.rgba[0] = 0xD;
+        iconColor.rgba[1] = 0x30;
+        iconColor.rgba[2] = 0x48;
+        Layout_SetPartColorNamed(layout, "icon", iconColor);
     }
 }
 
-int MyRoom_IsPlayerCostume(MyRoom *myRoom, int x)
+int MyRoom_IsPlayerCostume(MyRoom *myRoom, int costumeId)
 {
-    unsigned int v = -1;
+    unsigned int worn = -1;
     switch (g_Save.playerOutfit) {
     case 0:
-        v = 8;
+        worn = 8;
         break;
     case 1:
-        v = 9;
+        worn = 9;
         break;
     case 2:
-        v = 0xA;
+        worn = 0xA;
         break;
     case 3:
-        v = 0xB;
+        worn = 0xB;
         break;
     }
-    if (x != v)
+    if (costumeId != worn)
         return 0;
     return 1;
 }
 
-int MyRoom_IsServantCostume(MyRoom *myRoom, int x)
+int MyRoom_IsServantCostume(MyRoom *myRoom, int costumeId)
 {
-    unsigned int v = -1;
+    unsigned int worn = -1;
     switch (g_Save.servantCostume) {
     case 0:
-        v = 0xE;
+        worn = 0xE;
         break;
     case 1:
-        v = 0xF;
+        worn = 0xF;
         break;
     case 2:
-        v = 0x10;
+        worn = 0x10;
         break;
     case 3:
-        v = 0x11;
+        worn = 0x11;
         break;
     case 4:
-        v = 0x12;
+        worn = 0x12;
         break;
     }
-    if (x != v)
+    if (costumeId != worn)
         return 0;
     return 1;
 }
 
-int MyRoom_IsPlayerItem(MyRoom *myRoom, int x)
+int MyRoom_IsPlayerItem(MyRoom *myRoom, int costumeId)
 {
     Actor *actor = Actor_FindById(g_Save.playerId);
     if (!actor)
         return 0;
-    unsigned int v = -1;
+    unsigned int worn = -1;
     if (g_Save.playerId == 0) {
         switch (Actor_GetMaleCostumePart1(actor)) {
         case 0:
-            v = 0x1A;
+            worn = 0x1A;
             break;
         case 1:
-            v = 0x1B;
+            worn = 0x1B;
             break;
         case 2:
-            v = 0x1C;
+            worn = 0x1C;
             break;
         case 3:
-            v = 0x1D;
+            worn = 0x1D;
             break;
         case 4:
-            v = 0x1E;
+            worn = 0x1E;
             break;
         }
     } else if (g_Save.playerId == 1) {
         switch (Actor_GetFemaleCostumePart1(actor)) {
         case 0:
-            v = 0x20;
+            worn = 0x20;
             break;
         case 1:
-            v = 0x21;
+            worn = 0x21;
             break;
         case 2:
-            v = 0x22;
+            worn = 0x22;
             break;
         case 3:
-            v = 0x23;
+            worn = 0x23;
             break;
         case 4:
-            v = 0x24;
+            worn = 0x24;
             break;
         }
     }
-    if (x != v)
+    if (costumeId != worn)
         return 0;
     return 1;
 }
 
 int MyRoom_HasAccessory(MyRoom *myRoom)
 {
-    int r0 = (int)Actor_FindById(g_Save.playerId);
-    if (r0 == 0) {
+    int player = (int)Actor_FindById(g_Save.playerId);
+    if (player == 0) {
         return 0;
     }
-    int hasAccessory = Actor_HasAccessory((Actor *)r0);
+    int hasAccessory = Actor_HasAccessory((Actor *)player);
     return hasAccessory;
 }
 
 int MyRoom_HasOtherCostume(MyRoom *myRoom)
 {
-    int r0 = (int)Actor_FindById(g_Save.playerId);
-    if (r0 == 0) {
+    int player = (int)Actor_FindById(g_Save.playerId);
+    if (player == 0) {
         return 0;
     }
-    int hasOtherCostume = Actor_HasOtherCostume((Actor *)r0);
+    int hasOtherCostume = Actor_HasOtherCostume((Actor *)player);
     return hasOtherCostume;
 }
 
-void MyRoom_SetViewerActive(MyRoom *myRoom, unsigned char on)
+void MyRoom_SetViewerActive(MyRoom *myRoom, unsigned char isActive)
 {
-    unsigned char prev = myRoom->viewerActive;
+    unsigned char wasActive = myRoom->viewerActive;
     Actor *actor;
-    if (on == 1) {
+    if (isActive == 1) {
         ScreenFilter_SetEnabled(0);
         actor = Actor_FindById(g_Save.playerId);
         if (actor != 0)
@@ -1030,7 +915,7 @@ void MyRoom_SetViewerActive(MyRoom *myRoom, unsigned char on)
         if (actor != 0)
             actor->stateFlags |= ACTOR_STATE_DISABLED | ACTOR_STATE_INVISIBLE | ACTOR_STATE_SHAPE_DISABLED;
         myRoom->viewerActive = 1;
-        if (prev != myRoom->viewerActive)
+        if (wasActive != myRoom->viewerActive)
             FieldObj_PushDrawFlags(1);
     } else {
         ScreenFilter_SetEnabled(1);
@@ -1041,7 +926,7 @@ void MyRoom_SetViewerActive(MyRoom *myRoom, unsigned char on)
         if (actor != 0)
             actor->stateFlags &= ~(ACTOR_STATE_DISABLED | ACTOR_STATE_INVISIBLE | ACTOR_STATE_SHAPE_DISABLED);
         myRoom->viewerActive = 0;
-        if (prev != myRoom->viewerActive)
+        if (wasActive != myRoom->viewerActive)
             FieldObj_PopDrawFlags();
     }
     if (myRoom->view != 0)
@@ -1081,19 +966,19 @@ static inline void SetPos(Layout *layout, const Pos2W &pos)
         }                                                                                                              \
     }
 
-static inline void PlacePopupAtCursor(MyRoom *o, const MyRoomParam &off, Pos2W &pos)
+static inline void PlacePopupAtCursor(MyRoom *myRoom, const MyRoomParam &params, Pos2W &pos)
 {
-    if (o->glassPickerActive == 1) {
-        pos.x += off.glassColumn * 145.0f;
-        pos.y += off.glassRow * 21.0f;
-        SetPos(&o->popup, pos);
-    } else if (o->legPickerActive == 1) {
-        pos.x += off.legColumn * 145.0f;
-        pos.y += off.legRow * 21.0f;
-        SetPos(&o->popup, pos);
+    if (myRoom->glassPickerActive == 1) {
+        pos.x += params.glassColumn * 145.0f;
+        pos.y += params.glassRow * 21.0f;
+        SetPos(&myRoom->popup, pos);
+    } else if (myRoom->legPickerActive == 1) {
+        pos.x += params.legColumn * 145.0f;
+        pos.y += params.legRow * 21.0f;
+        SetPos(&myRoom->popup, pos);
     } else {
-        pos.y += off.cursor * 21.0f;
-        SetPos(&o->popup, pos);
+        pos.y += params.cursor * 21.0f;
+        SetPos(&myRoom->popup, pos);
     }
 }
 
@@ -1398,8 +1283,8 @@ void MyRoom_UpdateOpen(MyRoom *c)
 static inline void LoadChosenOutfit(MyRoom *room)
 {
     if (Pak_IsIdle()) {
-        const MyRoomParam &t = room->param;
-        switch (room->playerCostumes[t.cursor].costumeId) {
+        const MyRoomParam &params = room->param;
+        switch (room->playerCostumes[params.cursor].costumeId) {
         case 8:
             Player_LoadModel(0);
             break;
@@ -1565,16 +1450,16 @@ static inline void TakeOffAccessory(MyRoom *room, const MyRoomParam &param)
     Se_Play(0x18);
 }
 
-static inline void LeaveMyRoom(MyRoom *room, int cmd)
+static inline void LeaveMyRoom(MyRoom *room, int result)
 {
-    if (cmd == 0x13) {
+    if (result == 0x13) {
         MyRoom_OpenPage1Alt((MyRoom *)room);
     } else {
         room->changed = 1;
         PLAY(6, 0);
         STATE(7);
     }
-    room->pendingResult = cmd;
+    room->pendingResult = result;
     Se_Play(SE_CONFIRM);
 }
 
@@ -1965,176 +1850,158 @@ void MyRoom_UpdateSelect(MyRoom *room)
 }
 }
 
-static inline int GetCase2(void)
+static inline int CountPlayerRows(void)
 {
-    int r = 0;
+    int count = 0;
     switch (g_Save.playerId) {
     case 0:
-        r = MyRoom_CountCostumes(0);
+        count = MyRoom_CountCostumes(0);
         if (MyRoom_CountOwnedCostumes(0) | MyRoom_CountExtraItems(0)) {
-            r++;
+            count++;
         }
         break;
     case 1:
-        r = MyRoom_CountCostumes(1);
+        count = MyRoom_CountCostumes(1);
         if (MyRoom_CountOwnedCostumes(1) | MyRoom_CountExtraItems(1)) {
-            r++;
+            count++;
         }
         break;
     default:
         break;
     }
-    return r;
+    return count;
 }
 
-static inline int GetCase3(void)
+static inline int CountServantRows(void)
 {
-    int r = 0;
+    int count = 0;
     switch (g_Save.servantId) {
     case CHARA_SABER:
-        r = MyRoom_CountCostumes(0x11);
+        count = MyRoom_CountCostumes(CHARA_SABER);
         break;
     case CHARA_ARCHER:
-        r = MyRoom_CountCostumes(0x12);
+        count = MyRoom_CountCostumes(CHARA_ARCHER);
         break;
     case CHARA_CASTER:
-        r = MyRoom_CountCostumes(0x13);
+        count = MyRoom_CountCostumes(CHARA_CASTER);
         break;
     case CHARA_GILGAMESH:
-        r = MyRoom_CountCostumes(0x14);
+        count = MyRoom_CountCostumes(CHARA_GILGAMESH);
         break;
     default:
         break;
     }
-    return r;
+    return count;
 }
 
 int MyRoom_GetItemCount(MyRoom *myRoom)
 {
-    int r = 0;
+    int count = 0;
     switch (myRoom->mode) {
     case 0:
-        r = 1;
+        count = 1;
         if (MyRoom_HasFlag4A(myRoom)) {
-            r++;
+            count++;
         }
         if (MyRoom_HasFlag4B(myRoom)) {
-            r++;
+            count++;
         }
         if (MyRoom_HasFlag7D(myRoom)) {
-            r++;
+            count++;
         }
         break;
     case 1:
-        r = 2;
+        count = 2;
         break;
     case 2:
-        r = GetCase2();
+        count = CountPlayerRows();
         break;
     case 3:
-        r = GetCase3();
+        count = CountServantRows();
         break;
     case 4:
-        r = 0;
+        count = 0;
         switch (g_Save.playerId) {
         case 0:
             if (MyRoom_CountOwnedCostumes(0)) {
-                r++;
+                count++;
             }
             if (MyRoom_CountExtraItems(0)) {
-                r++;
+                count++;
             }
             break;
         case 1:
             if (MyRoom_CountOwnedCostumes(1)) {
-                r++;
+                count++;
             }
             if (MyRoom_CountExtraItems(1)) {
-                r++;
+                count++;
             }
             break;
         }
-        r--;
+        count--;
         break;
     case 5:
-        r = 2;
+        count = 2;
         break;
     case 6:
-        r = 11;
+        count = 11;
         break;
     case 7:
-        r = myRoom->maleItemCount - 1;
+        count = myRoom->maleItemCount - 1;
         break;
     case 8:
-        r = 11;
+        count = 11;
         break;
     case 9:
-        r = myRoom->femaleItemCount - 1;
+        count = myRoom->femaleItemCount - 1;
         break;
     case 10:
-        r = 11;
+        count = 11;
         break;
     }
-    if (r < 0) {
-        r = 0;
+    if (count < 0) {
+        count = 0;
     }
-    return r;
+    return count;
 }
+
+#define SET_ROW(item, row, text, help, id)                                                                             \
+    item.textId = text;                                                                                                \
+    item.helpTextId = help;                                                                                            \
+    item.name = g_MyRoomFontParts[row];                                                                                \
+    item.part = g_MyRoomRows[row].part;                                                                                \
+    item.part2 = g_MyRoomRows[row].part2;                                                                              \
+    item.part3 = g_MyRoomRows[row].part3;                                                                              \
+    item.offsetY = y;                                                                                                  \
+    item.costumeId = id
 
 void MyRoom_BuildTopItems(MyRoom *myRoom)
 {
     float y;
-    int n;
+    int count;
     unsigned char flag;
     if (myRoom->topCount > 0)
         return;
     y = 0.0f;
-    n = 0;
-    myRoom->topItems[n].textId = 0;
-    myRoom->topItems[n].helpTextId = 0x3E8;
-    myRoom->topItems[n].name = g_MyRoomFontParts[0];
-    myRoom->topItems[n].part = g_MyRoomRows[0].part;
-    myRoom->topItems[n].part2 = g_MyRoomRows[0].part2;
-    myRoom->topItems[n].part3 = g_MyRoomRows[0].part3;
-    myRoom->topItems[n].offsetY = y;
-    myRoom->topItems[n].costumeId = 0;
-    n++;
+    count = 0;
+    SET_ROW(myRoom->topItems[count], 0, 0, 0x3E8, 0);
+    count++;
     if (MyRoom_HasFlag4A(myRoom)) {
-        myRoom->topItems[n].textId = 1;
-        myRoom->topItems[n].helpTextId = 0x3E9;
-        myRoom->topItems[n].name = g_MyRoomFontParts[1];
-        myRoom->topItems[n].part = g_MyRoomRows[1].part;
-        myRoom->topItems[n].part2 = g_MyRoomRows[1].part2;
-        myRoom->topItems[n].part3 = g_MyRoomRows[1].part3;
-        myRoom->topItems[n].offsetY = y;
-        myRoom->topItems[n].costumeId = 1;
-        n++;
+        SET_ROW(myRoom->topItems[count], 1, 1, 0x3E9, 1);
+        count++;
     } else {
         y -= 21.0f;
     }
     if (MyRoom_HasFlag4B(myRoom)) {
-        myRoom->topItems[n].textId = 2;
-        myRoom->topItems[n].helpTextId = 0x3EA;
-        myRoom->topItems[n].name = g_MyRoomFontParts[2];
-        myRoom->topItems[n].part = g_MyRoomRows[2].part;
-        myRoom->topItems[n].part2 = g_MyRoomRows[2].part2;
-        myRoom->topItems[n].part3 = g_MyRoomRows[2].part3;
-        myRoom->topItems[n].offsetY = y;
-        myRoom->topItems[n].costumeId = 2;
-        n++;
+        SET_ROW(myRoom->topItems[count], 2, 2, 0x3EA, 2);
+        count++;
     } else {
         y -= 21.0f;
     }
     if (MyRoom_HasFlag7D(myRoom)) {
-        myRoom->topItems[n].textId = 3;
-        myRoom->topItems[n].helpTextId = 0x3EB;
-        myRoom->topItems[n].name = g_MyRoomFontParts[3];
-        myRoom->topItems[n].part = g_MyRoomRows[3].part;
-        myRoom->topItems[n].part2 = g_MyRoomRows[3].part2;
-        myRoom->topItems[n].part3 = g_MyRoomRows[3].part3;
-        myRoom->topItems[n].offsetY = y;
-        myRoom->topItems[n].costumeId = 3;
-        n++;
+        SET_ROW(myRoom->topItems[count], 3, 3, 0x3EB, 3);
+        count++;
     } else {
         y -= 21.0f;
     }
@@ -2142,31 +2009,17 @@ void MyRoom_BuildTopItems(MyRoom *myRoom)
     if (Flag_Get(0x2A) || Flag_Get(0x3A9)) {
         flag = 1;
     }
-    int f2 = flag & 0xFF;
-    myRoom->topItems[n].textId = f2 ? 5 : 4;
-    myRoom->topItems[n].helpTextId = f2 ? 0x3ED : 0x3EC;
-    myRoom->topItems[n].name = g_MyRoomFontParts[4];
-    myRoom->topItems[n].part = g_MyRoomRows[4].part;
-    myRoom->topItems[n].part2 = g_MyRoomRows[4].part2;
-    myRoom->topItems[n].part3 = g_MyRoomRows[4].part3;
-    myRoom->topItems[n].offsetY = y;
-    myRoom->topItems[n].costumeId = 4;
-    n++;
-    myRoom->topCount = n;
+    int usesOther = flag & 0xFF;
+    SET_ROW(myRoom->topItems[count], 4, usesOther ? 5 : 4, usesOther ? 0x3ED : 0x3EC, 4);
+    count++;
+    myRoom->topCount = count;
 }
 
-static inline void AddOutfitEntry(MyRoom *myRoom, int &textId, int &helpTextId, float &y, int &n)
+static inline void AddOutfitEntry(MyRoom *myRoom, int &textId, int &helpTextId, float &y, int &count)
 {
     if (MyRoom_CountOwnedCostumes(g_Save.playerId) > 0) {
-        myRoom->playerCostumes[n].textId = textId;
-        myRoom->playerCostumes[n].helpTextId = helpTextId;
-        myRoom->playerCostumes[n].name = g_MyRoomFontParts[4];
-        myRoom->playerCostumes[n].part = g_MyRoomRows[4].part;
-        myRoom->playerCostumes[n].part2 = g_MyRoomRows[4].part2;
-        myRoom->playerCostumes[n].part3 = g_MyRoomRows[4].part3;
-        myRoom->playerCostumes[n].offsetY = y;
-        myRoom->playerCostumes[n].costumeId = 0xC;
-        n++;
+        SET_ROW(myRoom->playerCostumes[count], 4, textId, helpTextId, 0xC);
+        count++;
     } else {
         y -= 21.0f;
     }
@@ -2175,18 +2028,11 @@ static inline void AddOutfitEntry(MyRoom *myRoom, int &textId, int &helpTextId, 
 }
 
 static inline void AddFirstPlayerCostume(
-    MyRoom *myRoom, const int &kind, const int &textId, const int &helpTextId, float &y, int &n)
+    MyRoom *myRoom, const int &kind, const int &textId, const int &helpTextId, float &y, int &count)
 {
     if (Item_IsOwned(kind, 0)) {
-        myRoom->playerCostumes[n].textId = textId;
-        myRoom->playerCostumes[n].helpTextId = helpTextId;
-        myRoom->playerCostumes[n].name = g_MyRoomFontParts[0];
-        myRoom->playerCostumes[n].part = g_MyRoomRows[0].part;
-        myRoom->playerCostumes[n].part2 = g_MyRoomRows[0].part2;
-        myRoom->playerCostumes[n].part3 = g_MyRoomRows[0].part3;
-        myRoom->playerCostumes[n].offsetY = y;
-        myRoom->playerCostumes[n].costumeId = 8;
-        n++;
+        SET_ROW(myRoom->playerCostumes[count], 0, textId, helpTextId, 8);
+        count++;
     } else {
         y -= 21.0f;
     }
@@ -2194,125 +2040,83 @@ static inline void AddFirstPlayerCostume(
 
 void MyRoom_BuildPlayerCostumes(MyRoom *myRoom)
 {
-    int kind, id1, id2;
+    int kind, textId, helpTextId;
     float y;
-    int n;
+    int count;
     if (myRoom->playerCostumeCount > 0)
         return;
     kind = -1;
-    id1 = -1;
-    id2 = -1;
+    textId = -1;
+    helpTextId = -1;
     switch (g_Save.playerId) {
     case 0:
         kind = 0x19;
-        id1 = 0x14;
-        id2 = 0x3FC;
+        textId = 0x14;
+        helpTextId = 0x3FC;
         break;
     case 1:
         kind = 0x1A;
-        id1 = 0x1A;
-        id2 = 0x402;
+        textId = 0x1A;
+        helpTextId = 0x402;
         break;
     }
     y = 0.0f;
-    n = 0;
-    AddFirstPlayerCostume(myRoom, kind, id1, id2, y, n);
-    id1++;
-    id2++;
+    count = 0;
+    AddFirstPlayerCostume(myRoom, kind, textId, helpTextId, y, count);
+    textId++;
+    helpTextId++;
     if (Item_IsOwned(kind, 1)) {
-        myRoom->playerCostumes[n].textId = id1;
-        myRoom->playerCostumes[n].helpTextId = id2;
-        myRoom->playerCostumes[n].name = g_MyRoomFontParts[1];
-        myRoom->playerCostumes[n].part = g_MyRoomRows[1].part;
-        myRoom->playerCostumes[n].part2 = g_MyRoomRows[1].part2;
-        myRoom->playerCostumes[n].part3 = g_MyRoomRows[1].part3;
-        myRoom->playerCostumes[n].offsetY = y;
-        myRoom->playerCostumes[n].costumeId = 9;
-        n++;
+        SET_ROW(myRoom->playerCostumes[count], 1, textId, helpTextId, 9);
+        count++;
     } else {
         y -= 21.0f;
     }
-    id1++;
-    id2++;
+    textId++;
+    helpTextId++;
     if (Item_IsOwned(kind, 2)) {
-        myRoom->playerCostumes[n].textId = id1;
-        myRoom->playerCostumes[n].helpTextId = id2;
-        myRoom->playerCostumes[n].name = g_MyRoomFontParts[2];
-        myRoom->playerCostumes[n].part = g_MyRoomRows[2].part;
-        myRoom->playerCostumes[n].part2 = g_MyRoomRows[2].part2;
-        myRoom->playerCostumes[n].part3 = g_MyRoomRows[2].part3;
-        myRoom->playerCostumes[n].offsetY = y;
-        myRoom->playerCostumes[n].costumeId = 0xA;
-        n++;
+        SET_ROW(myRoom->playerCostumes[count], 2, textId, helpTextId, 0xA);
+        count++;
     } else {
         y -= 21.0f;
     }
-    id1++;
-    id2++;
+    textId++;
+    helpTextId++;
     if (Item_IsOwned(kind, 3)) {
-        myRoom->playerCostumes[n].textId = id1;
-        myRoom->playerCostumes[n].helpTextId = id2;
-        myRoom->playerCostumes[n].name = g_MyRoomFontParts[3];
-        myRoom->playerCostumes[n].part = g_MyRoomRows[3].part;
-        myRoom->playerCostumes[n].part2 = g_MyRoomRows[3].part2;
-        myRoom->playerCostumes[n].part3 = g_MyRoomRows[3].part3;
-        myRoom->playerCostumes[n].offsetY = y;
-        myRoom->playerCostumes[n].costumeId = 0xB;
-        n++;
+        SET_ROW(myRoom->playerCostumes[count], 3, textId, helpTextId, 0xB);
+        count++;
     } else {
         y -= 21.0f;
     }
-    id1++;
-    id2++;
+    textId++;
+    helpTextId++;
     switch (g_Save.playerId) {
     case 0:
-        AddOutfitEntry(myRoom, id1, id2, y, n);
+        AddOutfitEntry(myRoom, textId, helpTextId, y, count);
         break;
     case 1:
-        AddOutfitEntry(myRoom, id1, id2, y, n);
+        AddOutfitEntry(myRoom, textId, helpTextId, y, count);
         break;
     }
-    myRoom->playerCostumes[n].textId = id1;
-    myRoom->playerCostumes[n].helpTextId = id2;
-    myRoom->playerCostumes[n].name = g_MyRoomFontParts[5];
-    myRoom->playerCostumes[n].part = g_MyRoomRows[5].part;
-    myRoom->playerCostumes[n].part2 = g_MyRoomRows[5].part2;
-    myRoom->playerCostumes[n].part3 = g_MyRoomRows[5].part3;
-    myRoom->playerCostumes[n].offsetY = y;
-    myRoom->playerCostumes[n].costumeId = 0xD;
-    n++;
-    myRoom->playerCostumeCount = n;
+    SET_ROW(myRoom->playerCostumes[count], 5, textId, helpTextId, 0xD);
+    count++;
+    myRoom->playerCostumeCount = count;
 }
 
-static inline void AddFirstServantCostume(MyRoom *myRoom, int kind, int textId, int helpTextId, float &y, int &n)
+static inline void AddFirstServantCostume(MyRoom *myRoom, int kind, int textId, int helpTextId, float &y, int &count)
 {
     if (Item_IsOwned(kind, 0)) {
-        myRoom->servantCostumes[n].textId = textId;
-        myRoom->servantCostumes[n].helpTextId = helpTextId;
-        myRoom->servantCostumes[n].name = g_MyRoomFontParts[0];
-        myRoom->servantCostumes[n].part = g_MyRoomRows[0].part;
-        myRoom->servantCostumes[n].part2 = g_MyRoomRows[0].part2;
-        myRoom->servantCostumes[n].part3 = g_MyRoomRows[0].part3;
-        myRoom->servantCostumes[n].offsetY = y;
-        myRoom->servantCostumes[n].costumeId = 0xE;
-        n++;
+        SET_ROW(myRoom->servantCostumes[count], 0, textId, helpTextId, 0xE);
+        count++;
     } else {
         y -= 21.0f;
     }
 }
 
-static inline void AddSecondServantCostume(MyRoom *myRoom, int kind, int textId, int helpTextId, float &y, int &n)
+static inline void AddSecondServantCostume(MyRoom *myRoom, int kind, int textId, int helpTextId, float &y, int &count)
 {
     if (Item_IsOwned(kind, 1) && g_Save.servantId != CHARA_GILGAMESH) {
-        myRoom->servantCostumes[n].textId = textId;
-        myRoom->servantCostumes[n].helpTextId = helpTextId;
-        myRoom->servantCostumes[n].name = g_MyRoomFontParts[1];
-        myRoom->servantCostumes[n].part = g_MyRoomRows[1].part;
-        myRoom->servantCostumes[n].part2 = g_MyRoomRows[1].part2;
-        myRoom->servantCostumes[n].part3 = g_MyRoomRows[1].part3;
-        myRoom->servantCostumes[n].offsetY = y;
-        myRoom->servantCostumes[n].costumeId = 0xF;
-        n++;
+        SET_ROW(myRoom->servantCostumes[count], 1, textId, helpTextId, 0xF);
+        count++;
     } else {
         y -= 21.0f;
     }
@@ -2320,360 +2124,220 @@ static inline void AddSecondServantCostume(MyRoom *myRoom, int kind, int textId,
 
 void MyRoom_BuildServantCostumes(MyRoom *myRoom)
 {
-    int kind, id1, id2;
+    int kind, textId, helpTextId;
     float y;
-    int n;
+    int count;
     if (myRoom->servantCostumeCount > 0)
         return;
     kind = -1;
-    id1 = -1;
-    id2 = -1;
+    textId = -1;
+    helpTextId = -1;
     switch (g_Save.servantId) {
     case CHARA_SABER:
         kind = 0x15;
-        id1 = 0x28;
-        id2 = 0x410;
+        textId = 0x28;
+        helpTextId = 0x410;
         break;
     case CHARA_ARCHER:
         kind = 0x16;
-        id1 = 0x2E;
-        id2 = 0x416;
+        textId = 0x2E;
+        helpTextId = 0x416;
         break;
     case CHARA_CASTER:
         kind = 0x17;
-        id1 = 0x34;
-        id2 = 0x41C;
+        textId = 0x34;
+        helpTextId = 0x41C;
         break;
     case CHARA_GILGAMESH:
         kind = 0x18;
-        id1 = 0x3A;
-        id2 = 0x422;
+        textId = 0x3A;
+        helpTextId = 0x422;
         break;
     }
     y = 0.0f;
-    n = 0;
-    AddFirstServantCostume(myRoom, kind, id1, id2, y, n);
-    id1++;
-    id2++;
-    AddSecondServantCostume(myRoom, kind, id1, id2, y, n);
-    id1++;
-    id2++;
+    count = 0;
+    AddFirstServantCostume(myRoom, kind, textId, helpTextId, y, count);
+    textId++;
+    helpTextId++;
+    AddSecondServantCostume(myRoom, kind, textId, helpTextId, y, count);
+    textId++;
+    helpTextId++;
     if (Item_IsOwned(kind, 2)) {
-        myRoom->servantCostumes[n].textId = id1;
-        myRoom->servantCostumes[n].helpTextId = id2;
-        myRoom->servantCostumes[n].name = g_MyRoomFontParts[2];
-        myRoom->servantCostumes[n].part = g_MyRoomRows[2].part;
-        myRoom->servantCostumes[n].part2 = g_MyRoomRows[2].part2;
-        myRoom->servantCostumes[n].part3 = g_MyRoomRows[2].part3;
-        myRoom->servantCostumes[n].offsetY = y;
-        myRoom->servantCostumes[n].costumeId = 0x10;
-        n++;
+        SET_ROW(myRoom->servantCostumes[count], 2, textId, helpTextId, 0x10);
+        count++;
     } else {
         y -= 21.0f;
     }
-    id1++;
-    id2++;
+    textId++;
+    helpTextId++;
     if (Item_IsOwned(kind, 3)) {
-        myRoom->servantCostumes[n].textId = id1;
-        myRoom->servantCostumes[n].helpTextId = id2;
-        myRoom->servantCostumes[n].name = g_MyRoomFontParts[3];
-        myRoom->servantCostumes[n].part = g_MyRoomRows[3].part;
-        myRoom->servantCostumes[n].part2 = g_MyRoomRows[3].part2;
-        myRoom->servantCostumes[n].part3 = g_MyRoomRows[3].part3;
-        myRoom->servantCostumes[n].offsetY = y;
-        myRoom->servantCostumes[n].costumeId = 0x11;
-        n++;
+        SET_ROW(myRoom->servantCostumes[count], 3, textId, helpTextId, 0x11);
+        count++;
     } else {
         y -= 21.0f;
     }
-    id1++;
-    id2++;
+    textId++;
+    helpTextId++;
     if (Item_IsOwned(kind, 4)) {
-        myRoom->servantCostumes[n].textId = id1;
-        myRoom->servantCostumes[n].helpTextId = id2;
-        myRoom->servantCostumes[n].name = g_MyRoomFontParts[4];
-        myRoom->servantCostumes[n].part = g_MyRoomRows[4].part;
-        myRoom->servantCostumes[n].part2 = g_MyRoomRows[4].part2;
-        myRoom->servantCostumes[n].part3 = g_MyRoomRows[4].part3;
-        myRoom->servantCostumes[n].offsetY = y;
-        myRoom->servantCostumes[n].costumeId = 0x12;
-        n++;
+        SET_ROW(myRoom->servantCostumes[count], 4, textId, helpTextId, 0x12);
+        count++;
     } else {
         y -= 21.0f;
     }
-    id1++;
-    id2++;
-    myRoom->servantCostumes[n].textId = id1;
-    myRoom->servantCostumes[n].helpTextId = id2;
-    myRoom->servantCostumes[n].name = g_MyRoomFontParts[5];
-    myRoom->servantCostumes[n].part = g_MyRoomRows[5].part;
-    myRoom->servantCostumes[n].part2 = g_MyRoomRows[5].part2;
-    myRoom->servantCostumes[n].part3 = g_MyRoomRows[5].part3;
-    myRoom->servantCostumes[n].offsetY = y;
-    myRoom->servantCostumes[n].costumeId = 0x13;
-    n++;
-    myRoom->servantCostumeCount = n;
+    textId++;
+    helpTextId++;
+    SET_ROW(myRoom->servantCostumes[count], 5, textId, helpTextId, 0x13);
+    count++;
+    myRoom->servantCostumeCount = count;
 }
 
 void MyRoom_BuildItems3(MyRoom *myRoom)
 {
     float y;
-    int n;
+    int count;
     if (myRoom->items3Count > 0)
         return;
     y = 0.0f;
-    n = 0;
+    count = 0;
     switch (g_Save.playerId) {
     case 0:
         if (MyRoom_CountExtraItems(0)) {
-            myRoom->items3[0].textId = 0x46;
-            myRoom->items3[0].helpTextId = 0x42E;
-            myRoom->items3[0].name = g_MyRoomFontParts[0];
-            myRoom->items3[0].part = g_MyRoomRows[0].part;
-            myRoom->items3[0].part2 = g_MyRoomRows[0].part2;
-            myRoom->items3[0].part3 = g_MyRoomRows[0].part3;
-            myRoom->items3[0].offsetY = y;
-            myRoom->items3[0].costumeId = 0x14;
-            n = 1;
+            SET_ROW(myRoom->items3[0], 0, 0x46, 0x42E, 0x14);
+            count = 1;
         } else {
             y -= 21.0f;
         }
         if (MyRoom_CountOwnedCostumes(0)) {
-            myRoom->items3[n].textId = 0x47;
-            myRoom->items3[n].helpTextId = 0x42F;
-            myRoom->items3[n].name = g_MyRoomFontParts[1];
-            myRoom->items3[n].part = g_MyRoomRows[1].part;
-            myRoom->items3[n].part2 = g_MyRoomRows[1].part2;
-            myRoom->items3[n].part3 = g_MyRoomRows[1].part3;
-            myRoom->items3[n].offsetY = y;
-            myRoom->items3[n].costumeId = 0x15;
-            n++;
+            SET_ROW(myRoom->items3[count], 1, 0x47, 0x42F, 0x15);
+            count++;
         }
         break;
     case 1:
         if (MyRoom_CountExtraItems(1)) {
-            myRoom->items3[0].textId = 0x46;
-            myRoom->items3[0].helpTextId = 0x42E;
-            myRoom->items3[0].name = g_MyRoomFontParts[0];
-            myRoom->items3[0].part = g_MyRoomRows[0].part;
-            myRoom->items3[0].part2 = g_MyRoomRows[0].part2;
-            myRoom->items3[0].part3 = g_MyRoomRows[0].part3;
-            myRoom->items3[0].offsetY = y;
-            myRoom->items3[0].costumeId = 0x14;
-            n = 1;
+            SET_ROW(myRoom->items3[0], 0, 0x46, 0x42E, 0x14);
+            count = 1;
         } else {
             y -= 21.0f;
         }
         if (MyRoom_CountOwnedCostumes(1)) {
-            myRoom->items3[n].textId = 0x48;
-            myRoom->items3[n].helpTextId = 0x430;
-            myRoom->items3[n].name = g_MyRoomFontParts[1];
-            myRoom->items3[n].part = g_MyRoomRows[1].part;
-            myRoom->items3[n].part2 = g_MyRoomRows[1].part2;
-            myRoom->items3[n].part3 = g_MyRoomRows[1].part3;
-            myRoom->items3[n].offsetY = y;
-            myRoom->items3[n].costumeId = 0x16;
-            n++;
+            SET_ROW(myRoom->items3[count], 1, 0x48, 0x430, 0x16);
+            count++;
         }
         break;
     }
-    myRoom->items3Count = n;
+    myRoom->items3Count = count;
 }
 
 void MyRoom_BuildItemsMale(MyRoom *myRoom)
 {
-    int idx;
+    int count;
     float y;
-    int id1, id2;
+    int textId, helpTextId;
     if (myRoom->maleItemCount > 0)
         return;
     y = 0.0f;
-    idx = 0;
-    id1 = 0x5A;
-    id2 = 0x442;
+    count = 0;
+    textId = 0x5A;
+    helpTextId = 0x442;
     if (g_Save.playerId == 0) {
         if (Item_IsOwned(0x1D, 0)) {
-            myRoom->maleItems[idx].textId = id1;
-            myRoom->maleItems[idx].helpTextId = id2;
-            myRoom->maleItems[idx].name = g_MyRoomFontParts[0];
-            myRoom->maleItems[idx].part = g_MyRoomRows[0].part;
-            myRoom->maleItems[idx].part2 = g_MyRoomRows[0].part2;
-            myRoom->maleItems[idx].part3 = g_MyRoomRows[0].part3;
-            myRoom->maleItems[idx].offsetY = y;
-            myRoom->maleItems[idx].costumeId = 0x1A;
-            idx++;
+            SET_ROW(myRoom->maleItems[count], 0, textId, helpTextId, 0x1A);
+            count++;
         } else {
             y -= 21.0f;
         }
-        id1++;
-        id2++;
+        textId++;
+        helpTextId++;
         if (Item_IsOwned(0x1D, 1)) {
-            myRoom->maleItems[idx].textId = id1;
-            myRoom->maleItems[idx].helpTextId = id2;
-            myRoom->maleItems[idx].name = g_MyRoomFontParts[1];
-            myRoom->maleItems[idx].part = g_MyRoomRows[1].part;
-            myRoom->maleItems[idx].part2 = g_MyRoomRows[1].part2;
-            myRoom->maleItems[idx].part3 = g_MyRoomRows[1].part3;
-            myRoom->maleItems[idx].offsetY = y;
-            myRoom->maleItems[idx].costumeId = 0x1B;
-            idx++;
+            SET_ROW(myRoom->maleItems[count], 1, textId, helpTextId, 0x1B);
+            count++;
         } else {
             y -= 21.0f;
         }
-        id1++;
-        id2++;
+        textId++;
+        helpTextId++;
         if (Item_IsOwned(0x1D, 2)) {
-            myRoom->maleItems[idx].textId = id1;
-            myRoom->maleItems[idx].helpTextId = id2;
-            myRoom->maleItems[idx].name = g_MyRoomFontParts[2];
-            myRoom->maleItems[idx].part = g_MyRoomRows[2].part;
-            myRoom->maleItems[idx].part2 = g_MyRoomRows[2].part2;
-            myRoom->maleItems[idx].part3 = g_MyRoomRows[2].part3;
-            myRoom->maleItems[idx].offsetY = y;
-            myRoom->maleItems[idx].costumeId = 0x1C;
-            idx++;
+            SET_ROW(myRoom->maleItems[count], 2, textId, helpTextId, 0x1C);
+            count++;
         } else {
             y -= 21.0f;
         }
-        id1++;
-        id2++;
+        textId++;
+        helpTextId++;
         if (Item_IsOwned(0x1D, 3)) {
-            myRoom->maleItems[idx].textId = id1;
-            myRoom->maleItems[idx].helpTextId = id2;
-            myRoom->maleItems[idx].name = g_MyRoomFontParts[3];
-            myRoom->maleItems[idx].part = g_MyRoomRows[3].part;
-            myRoom->maleItems[idx].part2 = g_MyRoomRows[3].part2;
-            myRoom->maleItems[idx].part3 = g_MyRoomRows[3].part3;
-            myRoom->maleItems[idx].offsetY = y;
-            myRoom->maleItems[idx].costumeId = 0x1D;
-            idx++;
+            SET_ROW(myRoom->maleItems[count], 3, textId, helpTextId, 0x1D);
+            count++;
         } else {
             y -= 21.0f;
         }
-        id1++;
-        id2++;
+        textId++;
+        helpTextId++;
         if (Item_IsOwned(0x1D, 4)) {
-            myRoom->maleItems[idx].textId = id1;
-            myRoom->maleItems[idx].helpTextId = id2;
-            myRoom->maleItems[idx].name = g_MyRoomFontParts[4];
-            myRoom->maleItems[idx].part = g_MyRoomRows[4].part;
-            myRoom->maleItems[idx].part2 = g_MyRoomRows[4].part2;
-            myRoom->maleItems[idx].part3 = g_MyRoomRows[4].part3;
-            myRoom->maleItems[idx].offsetY = y;
-            myRoom->maleItems[idx].costumeId = 0x1E;
-            idx++;
+            SET_ROW(myRoom->maleItems[count], 4, textId, helpTextId, 0x1E);
+            count++;
         } else {
             y -= 21.0f;
         }
     }
-    myRoom->maleItems[idx].textId = 0x5F;
-    myRoom->maleItems[idx].helpTextId = 0x447;
-    myRoom->maleItems[idx].name = g_MyRoomFontParts[5];
-    myRoom->maleItems[idx].part = g_MyRoomRows[5].part;
-    myRoom->maleItems[idx].part2 = g_MyRoomRows[5].part2;
-    myRoom->maleItems[idx].part3 = g_MyRoomRows[5].part3;
-    myRoom->maleItems[idx].offsetY = y;
-    myRoom->maleItems[idx].costumeId = 0x1F;
-    myRoom->maleItemCount = idx + 1;
+    SET_ROW(myRoom->maleItems[count], 5, 0x5F, 0x447, 0x1F);
+    myRoom->maleItemCount = count + 1;
 }
 
 void MyRoom_BuildItemsFemale(MyRoom *myRoom)
 {
-    int idx;
+    int count;
     float y;
-    int id1, id2;
+    int textId, helpTextId;
     if (myRoom->femaleItemCount > 0)
         return;
     y = 0.0f;
-    idx = 0;
-    id1 = 0x64;
-    id2 = 0x44C;
+    count = 0;
+    textId = 0x64;
+    helpTextId = 0x44C;
     if (g_Save.playerId == 1) {
         if (Item_IsOwned(0x1E, 0)) {
-            myRoom->femaleItems[idx].textId = id1;
-            myRoom->femaleItems[idx].helpTextId = id2;
-            myRoom->femaleItems[idx].name = g_MyRoomFontParts[0];
-            myRoom->femaleItems[idx].part = g_MyRoomRows[0].part;
-            myRoom->femaleItems[idx].part2 = g_MyRoomRows[0].part2;
-            myRoom->femaleItems[idx].part3 = g_MyRoomRows[0].part3;
-            myRoom->femaleItems[idx].offsetY = y;
-            myRoom->femaleItems[idx].costumeId = 0x20;
-            idx++;
+            SET_ROW(myRoom->femaleItems[count], 0, textId, helpTextId, 0x20);
+            count++;
         } else {
             y -= 21.0f;
         }
-        id1++;
-        id2++;
+        textId++;
+        helpTextId++;
         if (Item_IsOwned(0x1E, 1)) {
-            myRoom->femaleItems[idx].textId = id1;
-            myRoom->femaleItems[idx].helpTextId = id2;
-            myRoom->femaleItems[idx].name = g_MyRoomFontParts[1];
-            myRoom->femaleItems[idx].part = g_MyRoomRows[1].part;
-            myRoom->femaleItems[idx].part2 = g_MyRoomRows[1].part2;
-            myRoom->femaleItems[idx].part3 = g_MyRoomRows[1].part3;
-            myRoom->femaleItems[idx].offsetY = y;
-            myRoom->femaleItems[idx].costumeId = 0x21;
-            idx++;
+            SET_ROW(myRoom->femaleItems[count], 1, textId, helpTextId, 0x21);
+            count++;
         } else {
             y -= 21.0f;
         }
-        id1++;
-        id2++;
+        textId++;
+        helpTextId++;
         if (Item_IsOwned(0x1E, 2)) {
-            myRoom->femaleItems[idx].textId = id1;
-            myRoom->femaleItems[idx].helpTextId = id2;
-            myRoom->femaleItems[idx].name = g_MyRoomFontParts[2];
-            myRoom->femaleItems[idx].part = g_MyRoomRows[2].part;
-            myRoom->femaleItems[idx].part2 = g_MyRoomRows[2].part2;
-            myRoom->femaleItems[idx].part3 = g_MyRoomRows[2].part3;
-            myRoom->femaleItems[idx].offsetY = y;
-            myRoom->femaleItems[idx].costumeId = 0x22;
-            idx++;
+            SET_ROW(myRoom->femaleItems[count], 2, textId, helpTextId, 0x22);
+            count++;
         } else {
             y -= 21.0f;
         }
-        id1++;
-        id2++;
+        textId++;
+        helpTextId++;
         if (Item_IsOwned(0x1E, 3)) {
-            myRoom->femaleItems[idx].textId = id1;
-            myRoom->femaleItems[idx].helpTextId = id2;
-            myRoom->femaleItems[idx].name = g_MyRoomFontParts[3];
-            myRoom->femaleItems[idx].part = g_MyRoomRows[3].part;
-            myRoom->femaleItems[idx].part2 = g_MyRoomRows[3].part2;
-            myRoom->femaleItems[idx].part3 = g_MyRoomRows[3].part3;
-            myRoom->femaleItems[idx].offsetY = y;
-            myRoom->femaleItems[idx].costumeId = 0x23;
-            idx++;
+            SET_ROW(myRoom->femaleItems[count], 3, textId, helpTextId, 0x23);
+            count++;
         } else {
             y -= 21.0f;
         }
-        id1++;
-        id2++;
+        textId++;
+        helpTextId++;
         if (Item_IsOwned(0x1E, 4)) {
-            myRoom->femaleItems[idx].textId = id1;
-            myRoom->femaleItems[idx].helpTextId = id2;
-            myRoom->femaleItems[idx].name = g_MyRoomFontParts[4];
-            myRoom->femaleItems[idx].part = g_MyRoomRows[4].part;
-            myRoom->femaleItems[idx].part2 = g_MyRoomRows[4].part2;
-            myRoom->femaleItems[idx].part3 = g_MyRoomRows[4].part3;
-            myRoom->femaleItems[idx].offsetY = y;
-            myRoom->femaleItems[idx].costumeId = 0x24;
-            idx++;
+            SET_ROW(myRoom->femaleItems[count], 4, textId, helpTextId, 0x24);
+            count++;
         } else {
             y -= 21.0f;
         }
-        id1++;
-        id2++;
+        textId++;
+        helpTextId++;
     }
-    myRoom->femaleItems[idx].textId = id1;
-    myRoom->femaleItems[idx].helpTextId = id2;
-    myRoom->femaleItems[idx].name = g_MyRoomFontParts[5];
-    myRoom->femaleItems[idx].part = g_MyRoomRows[5].part;
-    myRoom->femaleItems[idx].part2 = g_MyRoomRows[5].part2;
-    myRoom->femaleItems[idx].part3 = g_MyRoomRows[5].part3;
-    myRoom->femaleItems[idx].offsetY = y;
-    myRoom->femaleItems[idx].costumeId = 0x25;
-    myRoom->femaleItemCount = idx + 1;
+    SET_ROW(myRoom->femaleItems[count], 5, textId, helpTextId, 0x25);
+    myRoom->femaleItemCount = count + 1;
 }
 
 struct Cur {
@@ -2684,58 +2348,45 @@ void MyRoom_DrawPage10(MyRoom *myRoom)
 {
     Cur *cursor = ((Cur *)&myRoom->param);
     for (unsigned i = 0; i < 12; i++) {
-        const char *txt = (const char *)Chunk_Find((int *)&myRoom->file, i + 110);
-        if (txt) {
+        const char *text = (const char *)Chunk_Find((int *)&myRoom->file, i + 110);
+        if (text) {
             Vec2Zero pos;
-            LayoutColor col;
+            LayoutColor color;
             Layout_GetPartPos(
                 &myRoom->background, Layout_FindPart(&myRoom->background, g_MyRoomPickerFontParts[i]), (Vec2 *)&pos);
             pos.y += g_LayoutTextScale.y * 0.5f;
-            col = Layout_GetPartColorNamed(&myRoom->background, g_MyRoomPickerFontParts[i]);
-            int sel = 0;
+            color = Layout_GetPartColorNamed(&myRoom->background, g_MyRoomPickerFontParts[i]);
+            int selected = 0;
             if (myRoom->glassPickerActive)
-                sel = cursor->glassColumn * 6 + cursor->glassRow;
+                selected = cursor->glassColumn * 6 + cursor->glassRow;
             else if (myRoom->legPickerActive)
-                sel = cursor->legColumn * 6 + cursor->legRow;
-            bool off = false;
-            int r = (int)Actor_FindById(g_Save.playerId);
-            if (r) {
+                selected = cursor->legColumn * 6 + cursor->legRow;
+            bool isWorn = false;
+            int player = (int)Actor_FindById(g_Save.playerId);
+            if (player) {
                 switch (myRoom->mode) {
                 case 6:
-                    if (i + 1 == Actor_GetGlassColorId((Actor *)r))
-                        off = true;
+                    if (i + 1 == Actor_GetGlassColorId((Actor *)player))
+                        isWorn = true;
                     break;
                 case 10:
                 case 8:
-                    if (i + 1 == Actor_GetLegColorId((Actor *)r))
-                        off = true;
+                    if (i + 1 == Actor_GetLegColorId((Actor *)player))
+                        isWorn = true;
                     break;
                 }
             }
-            if (off) {
-                col.r = 0x96;
-                col.g = 0x96;
-                col.b = 0x96;
-            } else if (i == sel) {
-                col.r = 0xD;
-                col.g = 0x30;
-                col.b = 0x48;
+            if (isWorn) {
+                GREY_OUT(color);
+            } else if (i == selected) {
+                HIGHLIGHT(color);
                 MyRoom_HighlightPart(myRoom, (const char *)g_MyRoomPickerColorParts[i], false);
             }
-            if (i == sel) {
-                const char *txt2 = (const char *)Chunk_Find((int *)&myRoom->file, i + 1110);
-                if (txt2) {
-                    Vec2Zero pos2;
-                    LayoutColor col2;
-                    Layout_ReadPartPos(&myRoom->background, "help01", pos2);
-                    pos2.y += g_LayoutTextScale.y * 0.5f;
-                    col2 = Layout_GetPartColorNamed(&myRoom->background, "help01");
-                    Layout_DrawText(
-                        &myRoom->background, (const Vec2 *)&pos2, &g_LayoutTextScale, txt2, col2.word, 0x10, 3);
-                }
+            if (i == selected) {
+                DRAW_HELP((int *)&myRoom->file, i + 1110);
             }
             Layout_DrawText(&myRoom->background, (const Vec2 *)&pos, (const Vec2 *)((Vec2Zero *)&g_LayoutTextScale),
-                txt, col.word, 0x10, 3);
+                text, color.word, 0x10, 3);
         }
     }
 }
@@ -2749,19 +2400,19 @@ void MyRoom_InitGlobal(void)
 }
 
 extern "C" {
-StateOf<MyRoomParam> *MyRoomState_Ctor(StateOf<MyRoomParam> *s)
+StateOf<MyRoomParam> *MyRoomState_Ctor(StateOf<MyRoomParam> *owner)
 {
-    s->state.current = MyRoom_NoState_method;
-    s->state.previous = MyRoom_NoState_method;
-    s->state.phase = 0;
-    s->params.cursor = 0;
-    s->params.nextCursor = 0;
-    s->params.glassColumn = 0;
-    s->params.glassRow = 0;
-    s->params.legColumn = 0;
-    s->params.legRow = 0;
-    s->params.finished = 0;
-    return s;
+    owner->state.current = MyRoom_NoState_method;
+    owner->state.previous = MyRoom_NoState_method;
+    owner->state.phase = 0;
+    owner->params.cursor = 0;
+    owner->params.nextCursor = 0;
+    owner->params.glassColumn = 0;
+    owner->params.glassRow = 0;
+    owner->params.legColumn = 0;
+    owner->params.legRow = 0;
+    owner->params.finished = 0;
+    return owner;
 }
 }
 

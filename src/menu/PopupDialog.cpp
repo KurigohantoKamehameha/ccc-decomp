@@ -87,10 +87,10 @@ void PopupDialog_Dtor(PopupDialog *dialog, int flags)
         Mem_Free(dialog);
 }
 
-void PopupDialog_SetText(PopupDialog *dialog, const char *item, int index)
+void PopupDialog_SetText(PopupDialog *dialog, const char *text, int index)
 {
-    if (item && index >= 0 && index < 6) {
-        dialog->messages[index] = (char *)item;
+    if (text && index >= 0 && index < 6) {
+        dialog->messages[index] = (char *)text;
         if (!dialog->state) {
             Layout_Setup(&dialog->layout, 0x41E, 0x41E, -1, 0, 0);
             Layout_SetPartNamed(&dialog->layout, s_shar_32x32_00_2, 0x134000C);
@@ -121,27 +121,27 @@ void PopupDialog_SetNoPause(PopupDialog *dialog, int noPause)
     dialog->noPause = noPause;
 }
 
-void PopupDialog_SetMode(PopupDialog *menu, int mode)
+void PopupDialog_SetMode(PopupDialog *dialog, int mode)
 {
-    if (menu->mode == mode)
+    if (dialog->mode == mode)
         return;
-    menu->mode = mode;
-    switch (menu->mode) {
+    dialog->mode = mode;
+    switch (dialog->mode) {
     case 0:
-        menu->choice = -1;
+        dialog->choice = -1;
         break;
     case 1:
-        menu->choice = -1;
+        dialog->choice = -1;
         break;
     case 2:
-        menu->choice = -1;
+        dialog->choice = -1;
         break;
     case 3:
     case 4:
     case 5:
     case 6:
-        menu->choice = menu->mode != 3;
-        FileRef_Set(menu, (*(int *)g_DialogText), (*(int *)g_DialogTextSize));
+        dialog->choice = dialog->mode != 3;
+        FileRef_Set(dialog, (*(int *)g_DialogText), (*(int *)g_DialogTextSize));
         break;
     }
 }
@@ -189,21 +189,21 @@ inline LayoutColor GetPartColor(Layout *layout, const char *part)
     return Layout_GetPartColorNamed(layout, part);
 }
 
-void PopupDialog_PositionIcons(PopupDialog *panel)
+void PopupDialog_PositionIcons(PopupDialog *dialog)
 {
-    if (panel->mode == 3 || panel->mode == 4 || panel->mode == 5 || panel->mode == 6) {
+    if (dialog->mode == 3 || dialog->mode == 4 || dialog->mode == 5 || dialog->mode == 6) {
         Pos2W pos(0.0f, 0.0f);
-        Layout_ReadPartPos(&panel->layout, g_PopupDialogSharCsr00Part, pos);
+        Layout_ReadPartPos(&dialog->layout, g_PopupDialogSharCsr00Part, pos);
         Pos2W shift(0.0f, 0.0f);
-        if (panel->choice == 1)
+        if (dialog->choice == 1)
             shift.y = 20.0f;
-        Layout_SetPartOffsetNamed(&panel->layout, s_shar_32x32_02_2, (const Vec2 *)&shift);
-        GetPartColor(&panel->layout, g_PopupDialogSharCsr00Part);
-        Layout_SetPriority(&panel->indicator, 14);
-        Layout_SetLayer(&panel->indicator, panel->layer);
+        Layout_SetPartOffsetNamed(&dialog->layout, s_shar_32x32_02_2, (const Vec2 *)&shift);
+        GetPartColor(&dialog->layout, g_PopupDialogSharCsr00Part);
+        Layout_SetPriority(&dialog->indicator, 14);
+        Layout_SetLayer(&dialog->indicator, dialog->layer);
         pos += shift;
-        pos += (*(Pos2W *)&panel->offset);
-        *(Pos2W *)&panel->indicator.pos = pos;
+        pos += (*(Pos2W *)&dialog->offset);
+        *(Pos2W *)&dialog->indicator.pos = pos;
     }
 }
 
@@ -211,10 +211,10 @@ struct PopupDialogView : PopupDialog {
     int Se() const { return choice == 0 ? (yesSound >= 0 ? yesSound : 3) : (noSound >= 0 ? noSound : 3); }
 };
 
-inline int Pressed(int n)
+inline int Pressed(int se)
 {
-    int r = MenuInput_IsCirclePressed(n);
-    return r;
+    int isPressed = MenuInput_IsCirclePressed(se);
+    return isPressed;
 }
 
 static inline void PlayOpenMotion(PopupDialogView *view)

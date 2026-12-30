@@ -91,7 +91,7 @@ inline void Bg(Sound *self, unsigned char v)
     Sound_SetVoiceLevel(self, v);
 }
 
-inline Sound *g_Snd()
+inline Sound *GetSound()
 {
     return g_Sound;
 }
@@ -141,8 +141,8 @@ void Title_LoadAssets(void)
         g_Title = (Title *)title;
         Title_CreateMobs((Title *)title);
         Save_Reset();
-        Se(g_Snd(), g_Save.config.bgmVolume);
-        Bg(g_Snd(), g_Save.config.voiceVolume);
+        Se(GetSound(), g_Save.config.bgmVolume);
+        Bg(GetSound(), g_Save.config.voiceVolume);
         Frame_SetEffectsBeforeUi(1);
     }
 }
@@ -152,15 +152,15 @@ void Title_Close(void)
     if (!g_Title)
         return;
     GameCamera_SetMode(g_Camera, 1, 0);
-    Vec3W v;
-    v.x = 0.0f;
-    v.y = 100000.0f;
-    v.z = 10.0f;
-    (*(Vec3W *)&g_Camera->eye) = v;
-    v.x = 0.0f;
-    v.y = 10000.0f;
-    v.z = 0.0f;
-    (*(Vec3W *)&g_Camera->target) = v;
+    Vec3W pos;
+    pos.x = 0.0f;
+    pos.y = 100000.0f;
+    pos.z = 10.0f;
+    (*(Vec3W *)&g_Camera->eye) = pos;
+    pos.x = 0.0f;
+    pos.y = 10000.0f;
+    pos.z = 0.0f;
+    (*(Vec3W *)&g_Camera->target) = pos;
     Sound_StopEffects(g_Sound);
     if (EffectSystem_IsOpen())
         EffectSystem_Close();
@@ -196,47 +196,47 @@ int Title_GetResult(void)
     return g_TitleResult;
 }
 
-Title *Title_Ctor(Title *state)
+Title *Title_Ctor(Title *title)
 {
-    Task_Ctor((Task *)state, 0);
-    state->vtable = Title_vtable;
-    void *buffer = &state->text;
-    FileBuf_Ctor((FileRef *)buffer);
-    state->mob = 0;
-    state->menuMob = 0;
-    state->state = 0;
-    state->step = 0;
-    state->installState = 0;
-    state->cursor = 1;
-    state->fadeFrom = 0;
-    state->fadeTo = 0;
-    state->stateFrame = 0;
-    state->fadeFrame = 0;
-    state->fadeFrames = 0;
-    state->flags = 0;
-    state->blinkFrame = 0;
-    state->bgm = 0;
+    Task_Ctor((Task *)title, 0);
+    title->vtable = Title_vtable;
+    void *text = &title->text;
+    FileBuf_Ctor((FileRef *)text);
+    title->mob = 0;
+    title->menuMob = 0;
+    title->state = 0;
+    title->step = 0;
+    title->installState = 0;
+    title->cursor = 1;
+    title->fadeFrom = 0;
+    title->fadeTo = 0;
+    title->stateFrame = 0;
+    title->fadeFrame = 0;
+    title->fadeFrames = 0;
+    title->flags = 0;
+    title->blinkFrame = 0;
+    title->bgm = 0;
 
     Rng random;
     int roll = random.Next() % 150;
-    state->effectFrame = 0;
-    state->idleTimer = roll + 250;
+    title->effectFrame = 0;
+    title->idleTimer = roll + 250;
 
     for (unsigned int index = 0; index < 6; ++index) {
-        state->effects[index] = 0;
+        title->effects[index] = 0;
     }
-    FileRef_Set((PopupDialog *)buffer, (int)g_TitleText, g_TitleTextSize);
-    return state;
+    FileRef_Set((PopupDialog *)text, (int)g_TitleText, g_TitleTextSize);
+    return title;
 }
 
-void Title_Dtor(Title *title, int f)
+void Title_Dtor(Title *title, int flags)
 {
     if (title) {
         title->vtable = Title_vtable;
         Title_DeleteEffects(title);
         FileBuf_Dtor((int)&title->text, 2);
         Task_Dtor((Task *)title, 0);
-        if (f & 1)
+        if (flags & 1)
             Mem_Free(title);
     }
 }
@@ -253,37 +253,37 @@ void Title_CreateMobs(Title *title)
     Task_SetPriority((Task *)title, 2);
 }
 
-void Title_UpdateLoadSave(Title *shop)
+void Title_UpdateLoadSave(Title *title)
 {
-    switch (shop->installState) {
+    switch (title->installState) {
     case 0:
-        Mob_Play(shop->mob, -1, 0, 0);
+        Mob_Play(title->mob, -1, 0, 0);
         SaveDialogTask_Request(g_SystemDialog->saveDialog, 1);
-        shop->installState = 10;
+        title->installState = 10;
         break;
     case 10:
         if (SystemDialog_IsBusy(g_SystemDialog))
             break;
         if (!SaveDialog_GetResult(&g_SystemDialog->saveDialog->dialog, 0)) {
             Save_LoadFromDialog();
-            shop->installState = 60;
-            Title_StartFade(shop, 0, 0xFF, 0x1E);
+            title->installState = 60;
+            Title_StartFade(title, 0, 0xFF, 0x1E);
             Sound_StopVoiceById((int)g_Sound, 0, 0x1E);
-            int bgm = shop->bgm;
+            int bgm = title->bgm;
             Sound_ReleaseSe((int)g_Sound, bgm, 0x1A);
         } else {
-            Mob_Play(shop->mob, -1, 7, 0);
-            shop->installState = 50;
+            Mob_Play(title->mob, -1, 7, 0);
+            title->installState = 50;
         }
         break;
     case 50:
-        if (shop->mob->flags & MOB_ENDED)
-            shop->state = 0;
+        if (title->mob->flags & MOB_ENDED)
+            title->state = 0;
         break;
     case 60:
-        if (++shop->fadeFrame == shop->fadeFrames) {
-            shop->installState = 61;
-            shop->flags |= 1;
+        if (++title->fadeFrame == title->fadeFrames) {
+            title->installState = 61;
+            title->flags |= 1;
         }
         break;
     case 61:
@@ -304,40 +304,40 @@ void Title_Draw(Title *title)
     LayoutColor color = LayoutMob_GetPartColorNamed(title->mob, s_font);
     Pos2 scale(1.0f, 1.0f);
     for (int i = 0; i < 5; i++) {
-        char buf[0x200];
-        const char *t = (const char *)Chunk_Find(&title->text, i);
-        if (t) {
-            float half = Text_Measure(t, (int)g_DefaultTextSize, 0) >> 1;
+        char line[0x200];
+        const char *text = (const char *)Chunk_Find(&title->text, i);
+        if (text) {
+            float half = Text_Measure(text, (int)g_DefaultTextSize, 0) >> 1;
             if (i == 1)
-                sprintf(buf, t, g_TitleInstallSizeText);
+                sprintf(line, text, g_TitleInstallSizeText);
             else
-                sprintf(buf, t);
-            Pos2 p(pos.x - half, pos.y);
-            Text_DrawVec(
-                (const Vec2 *)&p, (const Vec2 *)&scale, (const Vec2 *)&g_LayoutTextScale, buf, color.word, 0, 14, 0);
+                sprintf(line, text);
+            Pos2 linePos(pos.x - half, pos.y);
+            Text_DrawVec((const Vec2 *)&linePos, (const Vec2 *)&scale, (const Vec2 *)&g_LayoutTextScale, line,
+                color.word, 0, 14, 0);
         }
         pos.y += 18.0f;
     }
     Title_DrawFade(title);
 }
 
-void Title_PlayCursorMotion(Title *title, int a, int b)
+void Title_PlayCursorMotion(Title *title, int from, int to)
 {
-    int c = -1;
-    if (a == 0 && b == 1)
-        c = 2;
-    else if (a == 1 && b == 2)
-        c = 8;
-    else if (a == 2 && b == 0)
-        c = 9;
-    else if (a == 0 && b == 2)
-        c = 0xB;
-    else if (a == 2 && b == 1)
-        c = 0xA;
-    else if (a == 1 && b == 0)
-        c = 4;
-    if (c >= 0)
-        Mob_Play(title->mob, -1, c, 0);
+    int motion = -1;
+    if (from == 0 && to == 1)
+        motion = 2;
+    else if (from == 1 && to == 2)
+        motion = 8;
+    else if (from == 2 && to == 0)
+        motion = 9;
+    else if (from == 0 && to == 2)
+        motion = 0xB;
+    else if (from == 2 && to == 1)
+        motion = 0xA;
+    else if (from == 1 && to == 0)
+        motion = 4;
+    if (motion >= 0)
+        Mob_Play(title->mob, -1, motion, 0);
 }
 
 typedef struct DrawPressStartMob DrawPressStartMob;
@@ -378,9 +378,9 @@ void Title_StartFade(Title *title, int fadeFrom, int fadeTo, int fadeFrames)
     title->fadeFrames = fadeFrames;
 }
 
-void Title_DrawFade(Title *fade)
+void Title_DrawFade(Title *title)
 {
-    if (fade->fadeFrames) {
+    if (title->fadeFrames) {
         TexColorVertex vertices[4];
         memset(vertices, 0, sizeof(vertices));
         vertices[0].x = 0.0f;
@@ -391,10 +391,10 @@ void Title_DrawFade(Title *fade)
         vertices[2].y = 272.0f;
         vertices[3].x = 480.0f;
         vertices[3].y = 272.0f;
-        int start = fade->fadeFrom;
+        int start = title->fadeFrom;
         float baseline = (float)start;
-        float ratio = (float)(fade->fadeTo - start) / (float)fade->fadeFrames;
-        float elapsed = (float)fade->fadeFrame;
+        float ratio = (float)(title->fadeTo - start) / (float)title->fadeFrames;
+        float elapsed = (float)title->fadeFrame;
         float delta = ratio;
         delta *= elapsed;
         float alpha = baseline + delta;
@@ -439,9 +439,9 @@ void Title_UpdateMenu(Title *title)
         Mob_Play(title->mob, -1, 1, 0);
         Mob_Play(title->menuMob, -1, 3, 0);
         title->menuMob->flags |= MOB_LOOPS;
-        int z = 0;
+        int resume = 0;
         title->step = 1;
-        Sound_PlayVoice(g_Sound, 0, 0, z, 0, 0x7F);
+        Sound_PlayVoice(g_Sound, 0, 0, resume, 0, 0x7F);
         Effect *effect = title->startEffect = EffectSystem_Create(0x2032348, 1);
         if (effect)
             effect->flags |= EFFECT_DRAWN_OVERLAY;
@@ -453,7 +453,7 @@ void Title_UpdateMenu(Title *title)
             title->step = 10;
         break;
     case 10:
-        if (IsPressed(9) || IsPressed(1)) {
+        if (IsPressed(PAD_CIRCLE) || IsPressed(PAD_START)) {
             Play(3, false);
             Mob_Play(title->mob, -1, 5, 0);
             title->step = 11;
@@ -465,9 +465,9 @@ void Title_UpdateMenu(Title *title)
         break;
     case 20: {
         int moved = 0;
-        int prev = title->cursor;
-        if (IsPressed(9) || IsPressed(1)) {
-            switch (prev) {
+        int oldCursor = title->cursor;
+        if (IsPressed(PAD_CIRCLE) || IsPressed(PAD_START)) {
+            switch (oldCursor) {
             case 0: {
                 Save_InitNew();
                 title->step = 50;
@@ -490,18 +490,18 @@ void Title_UpdateMenu(Title *title)
                 break;
             }
             g_TitleResult = title->cursor;
-        } else if (Pad_IsMenuRepeat((PadRepeat *)&g_Pad, 2)) {
+        } else if (Pad_IsMenuRepeat((PadRepeat *)&g_Pad, PAD_UP)) {
             if (--title->cursor < 0)
                 title->cursor = 2;
             moved = 1;
-        } else if (Pad_IsMenuRepeat((PadRepeat *)&g_Pad, 4)) {
+        } else if (Pad_IsMenuRepeat((PadRepeat *)&g_Pad, PAD_DOWN)) {
             if (++title->cursor >= 3)
                 title->cursor = 0;
             moved = 1;
         }
         if (moved) {
             Play(2, true);
-            Title_PlayCursorMotion(title, prev, title->cursor);
+            Title_PlayCursorMotion(title, oldCursor, title->cursor);
         }
         break;
     }
@@ -529,40 +529,40 @@ void Title_CheckInstall(Title *title)
             self->installState = 10;
         break;
     case 10:
-        if (IsPressed(10)) {
+        if (IsPressed(PAD_CROSS)) {
             Mob_Play(self->mob, -1, 13, 0);
             self->installState = 50;
             Se_Play(SE_CANCEL);
-        } else if (IsPressed(9)) {
-            Buf b;
-            InstallEntry_Ctor(&b, s_GAME_DNS, 1);
+        } else if (IsPressed(PAD_CIRCLE)) {
+            Buf entry;
+            InstallEntry_Ctor(&entry, s_GAME_DNS, 1);
             InstallTask_Create(
                 0, 0, g_TitleGameId, g_TitleUserIdKey, g_TitleGameName, g_TitleInstallText1, g_TitleInstallText2, 8);
-            void *p;
-            p = InstallTask_Get();
-            if (p)
-                InstallTask_Start((InstallTask *)p);
+            void *task;
+            task = InstallTask_Get();
+            if (task)
+                InstallTask_Start((InstallTask *)task);
             self->installState = 11;
             Sound_StopVoiceById((int)g_Sound, 0, 30);
             Se_Play(SE_CONFIRM);
-            InstallEntry_Dtor(&b, 2);
-        } else if (IsPressed(11)) {
+            InstallEntry_Dtor(&entry, 2);
+        } else if (IsPressed(PAD_SQUARE)) {
             SaveDialogTask_Request(g_SystemDialog->saveDialog, 2);
             Se_Play(SE_CONFIRM);
             self->installState = 80;
         }
         break;
     case 11: {
-        void *p = InstallTask_Get();
-        if (!p) {
+        void *task = InstallTask_Get();
+        if (!task) {
             self->installState = 10;
-        } else if (InstallTask_IsInstalled((InstallTask *)p)) {
-            int r = InstallTask_GetResult((InstallTask *)p);
-            if (r == 2) {
+        } else if (InstallTask_IsInstalled((InstallTask *)task)) {
+            int result = InstallTask_GetResult((InstallTask *)task);
+            if (result == 2) {
                 self->installState = 30;
             } else {
                 self->installState = 40;
-                if (r == 1)
+                if (result == 1)
                     Se_Play(SE_CANCEL);
             }
             if (30 == self->installState || self->installState == 40)
@@ -580,8 +580,8 @@ void Title_CheckInstall(Title *title)
         break;
     case 40: {
         Mob_Play(self->mob, -1, 13, 0);
-        int z = 0;
-        Sound_PlayVoice(g_Sound, 0, 0, z, 0, 0x7F);
+        int resume = 0;
+        Sound_PlayVoice(g_Sound, 0, 0, resume, 0, 0x7F);
         self->installState = 50;
         break;
     }

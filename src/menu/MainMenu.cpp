@@ -155,23 +155,22 @@ void *MainMenu_GetInstance(void)
 
 void MainMenu_ResetAndReleaseEquip(void)
 {
-    MainMenu *obj = &g_MainMenu;
-    char *base = (char *)obj;
-    char *task = (char *)&obj->state;
-    MainMenuParams request;
-    obj->equipRequested = 0;
-    MainMenu_SetState((ScreenState *)task, MainMenu_UpdateMain_method, 0);
-    MainMenu_SetPhase((ScreenState *)task, 0);
-    MainMenuSgPage_Leave(base + 0x4B1);
-    MainMenuEquipPage_Leave(base + 0x4B0);
-    MainMenuStatusPage_Leave(base + 0x4AC);
-    MainMenuSavePage_Leave(base + 0x4A4);
-    MainMenuItemPage_Leave(base + 0x4A0);
-    request.f4 = obj->params.f4;
-    request.page = -1;
-    MainMenu_SetParam(task, &request);
-    obj->saveFinished = 0;
-    MainMenu_CloseStub(base + 0x120);
+    MainMenu *menu = &g_MainMenu;
+    ScreenState *state = &menu->state;
+    MainMenuParams next;
+    menu->equipRequested = 0;
+    MainMenu_SetState(state, MainMenu_UpdateMain_method, 0);
+    MainMenu_SetPhase(state, 0);
+    MainMenuSgPage_Leave(&menu->sgPage);
+    MainMenuEquipPage_Leave(&menu->equipPage);
+    MainMenuStatusPage_Leave(menu->statusPage);
+    MainMenuSavePage_Leave(menu->savePage);
+    MainMenuItemPage_Leave(menu->itemPage);
+    next.f4 = menu->params.f4;
+    next.page = -1;
+    MainMenu_SetParam(state, &next);
+    menu->saveFinished = 0;
+    MainMenu_CloseStub(&menu->mainLayout);
     SgPack_Release();
     MainMenuPacks_Release();
     Equip_ReleasePack();
@@ -220,24 +219,24 @@ void MainMenu_EnableFieldUi(void)
     FieldUi_Enable();
 }
 
-void MainMenu_Dtor(char *s, int flags)
+void MainMenu_Dtor(MainMenu *menu, int flags)
 {
-    if (s) {
-        MainMenuState_Dtor(s + 0x4B4, 2);
-        Layout *base = (Layout *)(s + 0x120);
+    if (menu) {
+        MainMenuState_Dtor(&menu->state, 2);
+        Layout *base = &menu->mainLayout;
         if (base) {
-            FileBuf_Dtor((int)(s + 0x480), 2);
-            __vec_delete(s + 0x3C0, 3, 0x40, Gauge_Dtor, 0, 0);
-            Surface_Dtor((Surface *)(s + 0x370), 2);
-            Surface_Dtor((Surface *)(s + 0x320), 2);
-            Surface_Dtor((Surface *)(s + 0x2D0), 2);
-            __vec_delete(s + 0x1E0, 3, 0x50, Surface_Dtor, 0, 0);
-            Layout_Delete((Layout *)(s + 0x180), 2);
+            FileBuf_Dtor((int)&menu->text, 2);
+            __vec_delete(&menu->gauges, 3, 0x40, Gauge_Dtor, 0, 0);
+            Surface_Dtor(&menu->sgImage, 2);
+            Surface_Dtor(&menu->playerImage, 2);
+            Surface_Dtor(&menu->partnerImage, 2);
+            __vec_delete(&menu->slashes, 3, 0x50, Surface_Dtor, 0, 0);
+            Layout_Delete(&menu->textLayout, 2);
             Layout_Delete(base, 2);
         }
-        LayoutSet_Dtor((Layout *)s, 2);
+        LayoutSet_Dtor((Layout *)menu, 2);
         if (flags & 1)
-            Mem_Free(s);
+            Mem_Free(menu);
     }
 }
 
@@ -254,14 +253,15 @@ void MainMenu_SetupLayouts(MainMenu *menu)
     Layout_SetVar(&menu->mainLayout, 0, (int)MainMenu_DrawCallback);
     Layout_SetPart(&menu->mainLayout, 0, 0x134000B);
     Layout_SetFlags(&menu->mainLayout, (unsigned int)g_LayoutUseKeyOffsets);
-    Vec2A a, b;
-    a.x = 86.0f;
-    a.y = 5.0f;
-    b.x = 0.0f;
-    b.y = 0.0f;
-    Vec2A *pb = &b;
+    Vec2A gaugeStart, gaugeEnd;
+    gaugeStart.x = 86.0f;
+    gaugeStart.y = 5.0f;
+    gaugeEnd.x = 0.0f;
+    gaugeEnd.y = 0.0f;
+    Vec2A *gaugeEndPtr = &gaugeEnd;
     for (int i = 0; i < 3; i++)
-        Gauge_Setup(&menu->gauges[i], (const Vec2W *)&a, pb, (int)g_MainMenuGaugeImages[i], 1, 14, 1.0f);
+        Gauge_Setup(
+            &menu->gauges[i], (const Vec2W *)&gaugeStart, gaugeEndPtr, (int)g_MainMenuGaugeImages[i], 1, 14, 1.0f);
     Layout_Setup(&menu->textLayout, 0x41D, 0x41D, 0x12C, 1, 1);
     Init(&menu->partnerImage, -1);
     Init(&menu->playerImage, -1);
@@ -282,9 +282,9 @@ void MainMenu_SetupLayouts(MainMenu *menu)
     const char *names[10] = {s_main_hp, s_main_mp_00, s_main_mp_01, s_main_hp_gate, s_main_master_lv, s_main_no_00_00,
         s_main_no_00_01, s_main_money, s_shar_no_01_00, s_shar_ppt};
     for (unsigned int i = 0; i < 10; i++) {
-        const char *n = names[i];
-        Layout_SetPartPriority(&menu->mainLayout, Layout_FindPart(&menu->mainLayout, n),
-            Layout_GetPartPriorityNamed(&menu->mainLayout, n) + 1);
+        const char *name = names[i];
+        Layout_SetPartPriority(&menu->mainLayout, Layout_FindPart(&menu->mainLayout, name),
+            Layout_GetPartPriorityNamed(&menu->mainLayout, name) + 1);
     }
 }
 
@@ -367,8 +367,8 @@ void MainMenu_UpdateSave(MainMenu *menu)
         }
         break;
     case 3: {
-        int r = SaveMenu_IsDone();
-        if (r == 1)
+        int isDone = SaveMenu_IsDone();
+        if (isDone == 1)
             MainMenu_SetPhase(&menu->state, 4);
         else if (menu->saveFinished == 1)
             MainMenu_SetPhase(&menu->state, 6);
@@ -391,12 +391,12 @@ void MainMenu_UpdateSave(MainMenu *menu)
 
 void MainMenu_UpdateStatus(MainMenu *menu)
 {
-    struct MainMenuParams p;
+    struct MainMenuParams params;
     switch (menu->state.phase) {
     case 0:
-        p.f4 = menu->params.f4;
-        p.page = 1;
-        MainMenu_SetParam(&menu->state, &p);
+        params.f4 = menu->params.f4;
+        params.page = 1;
+        MainMenu_SetParam(&menu->state, &params);
         MainMenuStatusPage_Enter(menu->statusPage);
         MainMenu_SetPhase(&menu->state, 1);
         break;
@@ -519,10 +519,10 @@ void MainMenu_UpdateSg(MainMenu *menu)
     MainMenu_UpdateLayout(&menu->mainLayout);
 }
 
-void MainMenu_PlayLeave(Layout *set)
+void MainMenu_PlayLeave(Layout *layouts)
 {
-    Layout_PlayMotion((set + 3), 1, 1, 0);
-    Layout_StartFadeOut((set + 4), 1.0f, 0.25f);
+    Layout_PlayMotion((layouts + 3), 1, 1, 0);
+    Layout_StartFadeOut((layouts + 4), 1.0f, 0.25f);
 }
 
 void MainMenu_PlayReturn(MainMenu *menu)
@@ -562,55 +562,55 @@ int MainMenu_IsReturnDone(MainMenu *menu)
     return Layout_IsMotionStop(&menu->mainLayout);
 }
 
-static inline void AddPair(void *context, const int *pair, unsigned int *total)
+static inline void AddPair(void *menu, const int *triggers, unsigned int *total)
 {
     unsigned int i = 0;
     do {
-        int entry = pair[i];
-        *total += MainMenu_CountItem(context, entry >> 16, entry & 0xFFFF);
+        int entry = triggers[i];
+        *total += MainMenu_CountItem(menu, entry >> 16, entry & 0xFFFF);
         ++i;
     } while (i < 2);
 }
 
-int MainMenu_CountRoundTriggers(void *context)
+int MainMenu_CountRoundTriggers(void *menu)
 {
     unsigned int total = 0;
     switch (Day_GetNearestRound()) {
     case 1:
-        AddPair(context, g_Round1Triggers, &total);
+        AddPair(menu, g_Round1Triggers, &total);
         break;
     case 2:
-        AddPair(context, g_Round2Triggers, &total);
+        AddPair(menu, g_Round2Triggers, &total);
         break;
     case 3:
-        AddPair(context, g_Round3Triggers, &total);
+        AddPair(menu, g_Round3Triggers, &total);
         break;
     case 4:
-        AddPair(context, g_Round4Triggers, &total);
+        AddPair(menu, g_Round4Triggers, &total);
         break;
     case 5:
-        AddPair(context, g_Round5Triggers, &total);
+        AddPair(menu, g_Round5Triggers, &total);
         break;
     case 6:
-        AddPair(context, g_Round6Triggers, &total);
+        AddPair(menu, g_Round6Triggers, &total);
         break;
     case 7:
-        AddPair(context, g_Round7Triggers, &total);
+        AddPair(menu, g_Round7Triggers, &total);
         break;
     }
     return (int)total;
 }
 
-int MainMenu_CountItem(void *s, int kind, int id)
+int MainMenu_CountItem(void *menu, int kind, int id)
 {
-    int n = 0, count = Item_CountOwnedInCategory(2), i;
+    int found = 0, count = Item_CountOwnedInCategory(2), i;
     for (i = 0; i < count; i++) {
         int owned = 0;
         ItemParam *item = (ItemParam *)Item_GetOwnedInCategory(i, 2, &owned);
         if (item && owned > 0 && item->category == kind && item->id == id)
-            n++;
+            found++;
     }
-    return n;
+    return found;
 }
 
 void MainMenu_DrawTextAtPart(MainMenu *hud, int id, int fallback, const char *part)
@@ -1000,9 +1000,9 @@ struct Pair {
     float b;
 };
 
-FORCE_INLINE void StartMainPage(MainMenu *menu, int one, Pair &t)
+FORCE_INLINE void StartMainPage(MainMenu *menu, int isSaved, Pair &next)
 {
-    if (t.a == -1) {
+    if (next.a == -1) {
         MainMenu_ResetSelection(&menu->mainLayout);
         Layout_ResetParts(&menu->mainLayout);
         Layout_PlayMotion(&menu->mainLayout, 0, 1, 0);
@@ -1030,48 +1030,48 @@ FORCE_INLINE void StartMainPage(MainMenu *menu, int one, Pair &t)
             Layout_ShowPartNamed(&menu->textLayout, g_MainMenuTriggerParts[3], false);
             break;
         }
-        t.a = 0;
-        MainMenu_SetParam(&menu->state, (const MainMenuParams *)&t);
+        next.a = 0;
+        MainMenu_SetParam(&menu->state, (const MainMenuParams *)&next);
         MainMenu_SetPhase(&menu->state, 1);
         Se_Play(0);
-    } else if (menu->saveFinished == one)
+    } else if (menu->saveFinished == isSaved)
         MainMenu_ResetAndReleaseEquip();
     else {
-        t.a = 0;
-        MainMenu_SetParam(&menu->state, (const MainMenuParams *)&t);
+        next.a = 0;
+        MainMenu_SetParam(&menu->state, (const MainMenuParams *)&next);
         MainMenu_SetPhase(&menu->state, 3);
     }
 }
 
-static inline void PlaySelectionMotion(MainMenu *menu, int sel, int r)
+static inline void PlaySelectionMotion(MainMenu *menu, int selection, int moved)
 {
-    if (sel != menu->selection) {
+    if (selection != menu->selection) {
         unsigned int limit = 1;
-        int dir = -1, m = -1;
-        if (r == limit)
+        int dir = -1, motion = -1;
+        if (moved == limit)
             dir = 0;
-        else if (r == 2)
+        else if (moved == 2)
             dir = 1;
-        int now = sel;
-        switch (now) {
+        int row = selection;
+        switch (row) {
         case 0:
-            m = 2;
+            motion = 2;
             break;
         case 1:
-            m = 3;
+            motion = 3;
             break;
         case 2:
-            m = 4;
+            motion = 4;
             break;
         case 3:
-            m = 5;
+            motion = 5;
             break;
         case 4:
-            m = 6;
+            motion = 6;
             break;
         }
-        menu->selection = now;
-        Layout_PlayMotion(&menu->mainLayout, m, 1, 0);
+        menu->selection = row;
+        Layout_PlayMotion(&menu->mainLayout, motion, 1, 0);
         menu->moveDir = dir;
     }
 }
@@ -1225,10 +1225,10 @@ char *MainMenu_MakeSgPakName(AssetSelection *assetSelection)
     AssetSelection *selection = assetSelection;
     int charaCode = (int)SgEntry_GetCharaCode(selection->group);
     if (charaCode) {
-        int b = selection->level;
-        if (b >= 0 && b < 4) {
+        int level = selection->level;
+        if (level >= 0 && level < 4) {
             memset(g_MainMenuSgPakName, 0, 0x80);
-            sprintf(g_MainMenuSgPakName, s_pack_mainmenu_sg_s_02d, charaCode, b);
+            sprintf(g_MainMenuSgPakName, s_pack_mainmenu_sg_s_02d, charaCode, level);
             return g_MainMenuSgPakName;
         }
     }
@@ -1240,10 +1240,10 @@ char *MainMenu_MakeSgTxbPath(AssetSelection *assetSelection)
     AssetSelection *selection = assetSelection;
     int charaCode = (int)SgEntry_GetCharaCode(selection->group);
     if (charaCode) {
-        int b = selection->level;
-        if (b >= 0 && b < 4) {
+        int level = selection->level;
+        if (level >= 0 && level < 4) {
             memset(g_MainMenuSgTxbPath, 0, 0x80);
-            sprintf(g_MainMenuSgTxbPath, s_interface_mainmenu_main_sg_s_02d_txb, charaCode, b);
+            sprintf(g_MainMenuSgTxbPath, s_interface_mainmenu_main_sg_s_02d_txb, charaCode, level);
             return g_MainMenuSgTxbPath;
         }
     }
@@ -1320,7 +1320,7 @@ extern struct CtorView MainMenu_UpdateMain_method2;
 
 MainMenu *MainMenu_Ctor(MainMenu *menu)
 {
-    struct CtorView t, u;
+    struct CtorView stateRef, updateMain;
     LayoutSet_Ctor((Layout *)menu);
     Layout_Init(&menu->mainLayout);
     Layout_Init(&menu->textLayout);
@@ -1343,21 +1343,21 @@ MainMenu *MainMenu_Ctor(MainMenu *menu)
     MainMenuState_Ctor((StateOf<MainMenuParams> *)&menu->state);
     menu->saveFinished = 0;
     menu->f4D1 = 0;
-    u = MainMenu_UpdateMain_method2;
-    t = u;
-    MainMenu_SetStateRef((ScreenState *)&menu->state, (const ScreenStateFunc *)&t, 0);
+    updateMain = MainMenu_UpdateMain_method2;
+    stateRef = updateMain;
+    MainMenu_SetStateRef((ScreenState *)&menu->state, (const ScreenStateFunc *)&stateRef, 0);
     return menu;
 }
 
-void MainMenu_UpdateDigits(unsigned char *screen)
+void MainMenu_UpdateDigits(MainMenu *menu)
 {
-    MainMenu_CallState(screen + 0x4B4, (MainMenu *)screen);
-    Layout_Update((Layout *)(screen + 0x180));
-    MainMenu_UpdateWidgets((Layout *)screen);
-    if (screen[0x49C] == 1) {
+    MainMenu_CallState(&menu->state, menu);
+    Layout_Update(&menu->textLayout);
+    MainMenu_UpdateWidgets((Layout *)menu);
+    if (menu->equipRequested == 1) {
         short *stats = &g_Save.masterId;
         int value = stats[1];
-        Layout *layout = (Layout *)(screen + 0x120);
+        Layout *layout = &menu->mainLayout;
         int part = Layout_FindPart(layout, s_main_no_00_01);
         int tens = value / 10;
         if (tens < 0)

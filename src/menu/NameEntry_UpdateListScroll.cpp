@@ -54,11 +54,11 @@ static inline void ShowCursorMove(NameEntry *entry, int old, int moved)
     if (moved == 1)
         Se_Play(SE_CURSOR);
     if (old == 0 && entry->cur.row != 0) {
-        int d = entry->lastColumn - entry->cur.col;
-        if (d < 0)
-            ScrollBar_ScrollDown((ScrollBar *)entry->bar, Abs(d));
-        else if (d > 0)
-            ScrollBar_ScrollUp((ScrollBar *)entry->bar, Abs(d));
+        int distance = entry->lastColumn - entry->cur.col;
+        if (distance < 0)
+            ScrollBar_ScrollDown((ScrollBar *)entry->bar, Abs(distance));
+        else if (distance > 0)
+            ScrollBar_ScrollUp((ScrollBar *)entry->bar, Abs(distance));
         entry->lastColumn = entry->cur.col;
     }
     if (old != 0 && entry->cur.row == 0)
@@ -96,15 +96,15 @@ void NameEntry_UpdateListScroll(NameEntry *entry)
     if (entry->tableOpen != 1)
         return;
     int up = (&g_Pad.f0)[9] == 0;
-    int upR = Pad_IsMenuRepeat((PadRepeat *)&g_Pad, 3);
+    int upR = Pad_IsMenuRepeat((PadRepeat *)&g_Pad, PAD_RIGHT);
     int dn = (&g_Pad.f0)[13] == 0;
-    int dnR = Pad_IsMenuRepeat((PadRepeat *)&g_Pad, 5);
+    int dnR = Pad_IsMenuRepeat((PadRepeat *)&g_Pad, PAD_LEFT);
     int old = entry->cur.row;
     MoveBetweenRows(entry, up, upR, dn, dnR, old);
     int right = (&g_Pad.f0)[11] == 0;
-    int rightR = Pad_IsMenuRepeat((PadRepeat *)&g_Pad, 4);
+    int rightR = Pad_IsMenuRepeat((PadRepeat *)&g_Pad, PAD_DOWN);
     int left = (&g_Pad.f0)[7] == 0;
-    int leftR = Pad_IsMenuRepeat((PadRepeat *)&g_Pad, 2);
+    int leftR = Pad_IsMenuRepeat((PadRepeat *)&g_Pad, PAD_UP);
     int col = entry->cur.col;
     int moved = 0;
     if (right | rightR) {

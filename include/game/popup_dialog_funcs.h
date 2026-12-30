@@ -13,13 +13,13 @@ PopupDialog *PopupDialog_CtorEx(PopupDialog *dialog, int mode, int noPause);
 void PopupDialog_Draw(PopupDialog *popupDialog);
 void PopupDialog_Dtor(PopupDialog *dialog, int flags);
 int PopupDialog_IsOpen(PopupDialog *dialog);
-void PopupDialog_PositionIcons(PopupDialog *panel);
+void PopupDialog_PositionIcons(PopupDialog *dialog);
 void PopupDialog_SetHideDim(PopupDialog *dialog, unsigned char hideDim);
 void PopupDialog_SetLayer(PopupDialog *dialog, int layer);
-void PopupDialog_SetMode(PopupDialog *menu, int mode);
+void PopupDialog_SetMode(PopupDialog *dialog, int mode);
 void PopupDialog_SetNoPause(PopupDialog *dialog, int noPause);
 void PopupDialog_SetState(PopupDialog *dialog, int state);
-void PopupDialog_SetText(PopupDialog *dialog, const char *item, int index);
+void PopupDialog_SetText(PopupDialog *dialog, const char *text, int index);
 void PopupDialog_Update(SvtSelect *svtSelect);
 #ifdef __cplusplus
 }

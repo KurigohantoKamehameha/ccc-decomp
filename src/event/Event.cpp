@@ -270,13 +270,13 @@ void Event_RequestServantExPak(Event *event, int costume)
         servantId = save->chosenServantId;
     else
         servantId = save->servantId;
-    if (servantId == 0x11) {
+    if (servantId == CHARA_SABER) {
         sprintf(name, "chara_pack_ner%d_ex", costume);
         id = 0x61;
-    } else if (servantId == 0x12) {
+    } else if (servantId == CHARA_ARCHER) {
         sprintf(name, "chara_pack_emi%d_ex", costume);
         id = 0x62;
-    } else if (servantId == 0x13) {
+    } else if (servantId == CHARA_CASTER) {
         sprintf(name, "chara_pack_tam%d_ex", costume);
         id = 0x63;
     } else {
@@ -333,19 +333,19 @@ void Event_RequestServantPak(Event *event, int version)
         memset(name, 0, 0x80);
         save = &g_Save;
         servantId = save->servantId;
-        if (servantId == 0x26) {
+        if (servantId == CHARA_ELIZABETH_PARTNER) {
             servantId = save->chosenServantId;
             costume = save->chosenServantCostume;
         } else {
             costume = save->servantCostume;
         }
-        if (servantId == 0x11) {
+        if (servantId == CHARA_SABER) {
             sprintf(name, "chara_pack_ner%d_%d", costume, version);
             id = 0x6D;
-        } else if (servantId == 0x12) {
+        } else if (servantId == CHARA_ARCHER) {
             sprintf(name, "chara_pack_emi%d_%d", costume, version);
             id = 0x6E;
-        } else if (servantId == 0x13) {
+        } else if (servantId == CHARA_CASTER) {
             sprintf(name, "chara_pack_tam%d_%d", costume, version);
             id = 0x6F;
         } else {
@@ -886,6 +886,38 @@ void Event_ClearCurrentBusy(void)
         Event_ClearBusy((Event *)event);
 }
 
+static inline void AddLoadedPart(EventRes *eventRes, EventLoadCmd *cmd, int key)
+{
+    switch (cmd->type) {
+    case 0:
+        EventRes_AddModel(eventRes, (int)cmd->data, key);
+        break;
+    case 2:
+        EventRes_AddPicture(eventRes, cmd->data, key);
+        break;
+    case 1:
+        EventRes_AddTexture(eventRes, cmd->data, key);
+        break;
+    case 3:
+        EventRes_AddMotion(eventRes, cmd->data, key);
+        break;
+    case 4:
+        EventRes_AddEffectFile(eventRes, cmd->data, key);
+        break;
+    case 5:
+        if (g_Sound)
+            EventRes_AddSoundBank(eventRes, (int)cmd->data, key);
+        break;
+    case 6:
+        EventRes_AddCamBank(eventRes, (int)cmd->data, key);
+        break;
+    case 7:
+        if (eventRes->ready)
+            EventRes_AddActor(eventRes, cmd->charaId, cmd->variant, key);
+        break;
+    }
+}
+
 void Event_LoadFiles(EventRes *eventRes)
 {
     char name[256];
@@ -924,34 +956,7 @@ void Event_LoadFiles(EventRes *eventRes)
         for (j = 0; j < list->count; j++, cmd++) {
             if (!cmd)
                 continue;
-            switch (cmd->type) {
-            case 0:
-                EventRes_AddModel(eventRes, (int)cmd->data, key);
-                break;
-            case 2:
-                EventRes_AddPicture(eventRes, cmd->data, key);
-                break;
-            case 1:
-                EventRes_AddTexture(eventRes, cmd->data, key);
-                break;
-            case 3:
-                EventRes_AddMotion(eventRes, cmd->data, key);
-                break;
-            case 4:
-                EventRes_AddEffectFile(eventRes, cmd->data, key);
-                break;
-            case 5:
-                if (g_Sound)
-                    EventRes_AddSoundBank(eventRes, (int)cmd->data, key);
-                break;
-            case 6:
-                EventRes_AddCamBank(eventRes, (int)cmd->data, key);
-                break;
-            case 7:
-                if (eventRes->ready)
-                    EventRes_AddActor(eventRes, cmd->charaId, cmd->variant, key);
-                break;
-            }
+            AddLoadedPart(eventRes, cmd, key);
         }
         for (j = 0; j < 15; j++) {
             if (!strlen(eventRes->files2[j].name)) {
@@ -996,34 +1001,7 @@ void Event_LoadFiles2(EventRes *eventRes)
         for (j = 0; j < list->count; j++, cmd++) {
             if (!cmd)
                 continue;
-            switch (cmd->type) {
-            case 0:
-                EventRes_AddModel(eventRes, (int)cmd->data, key);
-                break;
-            case 2:
-                EventRes_AddPicture(eventRes, cmd->data, key);
-                break;
-            case 1:
-                EventRes_AddTexture(eventRes, cmd->data, key);
-                break;
-            case 3:
-                EventRes_AddMotion(eventRes, cmd->data, key);
-                break;
-            case 4:
-                EventRes_AddEffectFile(eventRes, cmd->data, key);
-                break;
-            case 5:
-                if (g_Sound)
-                    EventRes_AddSoundBank(eventRes, (int)cmd->data, key);
-                break;
-            case 6:
-                EventRes_AddCamBank(eventRes, (int)cmd->data, key);
-                break;
-            case 7:
-                if (eventRes->ready)
-                    EventRes_AddActor(eventRes, cmd->charaId, cmd->variant, key);
-                break;
-            }
+            AddLoadedPart(eventRes, cmd, key);
         }
     }
 }
@@ -1058,34 +1036,7 @@ void Event_LoadFilesById(EventRes *eventRes, int id)
         for (j = 0; j < list->count; j++, cmd++) {
             if (!cmd)
                 continue;
-            switch (cmd->type) {
-            case 0:
-                EventRes_AddModel(eventRes, (int)cmd->data, key);
-                break;
-            case 2:
-                EventRes_AddPicture(eventRes, cmd->data, key);
-                break;
-            case 1:
-                EventRes_AddTexture(eventRes, cmd->data, key);
-                break;
-            case 3:
-                EventRes_AddMotion(eventRes, cmd->data, key);
-                break;
-            case 4:
-                EventRes_AddEffectFile(eventRes, cmd->data, key);
-                break;
-            case 5:
-                if (g_Sound)
-                    EventRes_AddSoundBank(eventRes, (int)cmd->data, key);
-                break;
-            case 6:
-                EventRes_AddCamBank(eventRes, (int)cmd->data, key);
-                break;
-            case 7:
-                if (eventRes->ready)
-                    EventRes_AddActor(eventRes, cmd->charaId, cmd->variant, key);
-                break;
-            }
+            AddLoadedPart(eventRes, cmd, key);
         }
         return;
     }
@@ -1109,7 +1060,7 @@ void Event_RequestCharaPak(Event *event, int scene, unsigned char replaces, int 
     costumeId = costume;
     if (sceneId >= 6 && sceneId < 9) {
         int chosenServantId = g_Save.chosenServantId;
-        if (chosenServantId == 0x11) {
+        if (chosenServantId == CHARA_SABER) {
             sprintf(buf, "ev_d_ner_%04d_%02d", scene, costumeId);
             if (scene == 6) {
                 pakId = costume + 0x19;
@@ -1118,7 +1069,7 @@ void Event_RequestCharaPak(Event *event, int scene, unsigned char replaces, int 
             } else if (scene == 8) {
                 pakId = costume + 0x23;
             }
-        } else if (chosenServantId == 0x12) {
+        } else if (chosenServantId == CHARA_ARCHER) {
             sprintf(buf, "ev_d_emi_%04d_%02d", scene, costumeId);
             if (scene == 6) {
                 pakId = costume + 0x28;
@@ -1127,7 +1078,7 @@ void Event_RequestCharaPak(Event *event, int scene, unsigned char replaces, int 
             } else if (scene == 8) {
                 pakId = costume + 0x32;
             }
-        } else if (chosenServantId == 0x13) {
+        } else if (chosenServantId == CHARA_CASTER) {
             sprintf(buf, "ev_d_tam_%04d_%02d", scene, costumeId);
             if (scene == 6) {
                 pakId = costume + 0x37;

@@ -13,7 +13,7 @@ int SgAsset_IsLoaded(SgAsset *asset);
 void SgAsset_Release(SgAsset *asset);
 void SgAsset_Update(SgAsset *asset);
 #ifdef __cplusplus
-bool SgAsset_Request(SgAsset *asset, int kind, int who);
+bool SgAsset_Request(SgAsset *asset, int kind, int chara);
 }
 #endif
 

@@ -33,6 +33,7 @@
 #include "game/title_funcs.h"
 #include "game/vec.h"
 #include "game/vec_copy.h"
+#include "game/chara_ids.h"
 
 extern "C" {
 extern const PartId g_InfoMatPopParts[5];
@@ -119,21 +120,21 @@ int InfoMatPop_IsOpen(void)
 int InfoMatPop_IdToIndex(int charaId)
 {
     switch (charaId) {
-    case 0x24:
+    case CHARA_ELIZABETH:
         return 0;
-    case 0x22:
+    case CHARA_PASSIONLIP:
         return 1;
-    case 0x29:
+    case CHARA_KARNA:
         return 2;
-    case 0x25:
+    case CHARA_ELIZABETH_2:
         return 3;
-    case 0x23:
+    case CHARA_MELTLILITH:
         return 4;
-    case 0x27:
+    case CHARA_BB:
         return 5;
     case 0xE:
         return 6;
-    case 0x14:
+    case CHARA_GILGAMESH:
         return 7;
     }
     return -1;
@@ -143,21 +144,21 @@ unsigned int InfoMatPop_IndexToId(unsigned int index)
 {
     switch (index) {
     case 0:
-        return 0x24;
+        return CHARA_ELIZABETH;
     case 1:
-        return 0x22;
+        return CHARA_PASSIONLIP;
     case 2:
-        return 0x29;
+        return CHARA_KARNA;
     case 3:
-        return 0x25;
+        return CHARA_ELIZABETH_2;
     case 4:
-        return 0x23;
+        return CHARA_MELTLILITH;
     case 5:
-        return 0x27;
+        return CHARA_BB;
     case 6:
         return 0xe;
     case 7:
-        return 0x14;
+        return CHARA_GILGAMESH;
     default:
         return 0xffffffff;
     }

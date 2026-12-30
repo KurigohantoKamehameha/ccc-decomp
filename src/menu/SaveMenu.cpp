@@ -66,13 +66,13 @@ extern char s_pack_savemenu[1], s_pack_savemenu_pak[], s_shar_32x32_00_5[1];
 extern const char s_interface_save_msg_bin[1], s_stm_cgr_00_00[1], s_font_00_6[1], s_stm_cgr_01_00[1];
 }
 
-bool SaveMenu_Open(int kind, int first, int second)
+bool SaveMenu_Open(int kind, int resumeArea, int resumeEntry)
 {
     if (!g_SaveMenu) {
         SaveMenu *saveMenu = 0;
         SaveMenu *created = (SaveMenu *)Mem_New(0x2C0);
         if (created) {
-            SaveMenu_Ctor(created, kind, first, second);
+            SaveMenu_Ctor(created, kind, resumeArea, resumeEntry);
             saveMenu = created;
         }
         g_SaveMenu = saveMenu;
@@ -108,44 +108,44 @@ int SaveMenu_IsReady(void)
     return SaveMenu_IsState(&g_SaveMenu->state, SaveMenu_UpdateOpen_method);
 }
 
-SaveMenu *SaveMenu_Ctor(SaveMenu *screen, int kind, int first, int second)
+SaveMenu *SaveMenu_Ctor(SaveMenu *menu, int kind, int resumeArea, int resumeEntry)
 {
-    Task_Ctor((Task *)screen, 0);
-    screen->vtable = SaveMenu_vtable;
-    Layout_Init(&screen->layout);
-    Layout_Ctor(&screen->indicator);
-    FadeRect_Ctor(&screen->fade, 0xC0000000, 6, 0, 0);
-    FileBuf_Ctor(&screen->text);
-    SaveMenuState_Ctor((StateOf<SaveMenuParams> *)&screen->state);
-    PopupDialog_Ctor(&screen->dialog);
-    screen->mode = kind;
-    screen->view = 1;
-    screen->entryCount = 0;
-    screen->finishCallback = 0;
-    screen->resumeArea = first;
-    screen->resumeEntry = second;
-    screen->finished = 0;
-    screen->resetsState = 1;
-    GameFlagGuard_Ctor((GameFlagGuard *)screen->flagGuard);
-    Task_AddChild(g_RootTask, (Task *)screen);
-    Task_SetPriority((Task *)screen, 7);
-    PopupDialog_SetNoPause(&screen->dialog, 1);
-    PopupDialog_SetMode(&screen->dialog, 4);
-    PopupDialog_SetLayer(&screen->dialog, 0);
-    if (screen->mode == 6) {
-        screen->view = 2;
-        SaveMenu_SetState(&screen->state, SaveMenu_Update_method, 0);
+    Task_Ctor((Task *)menu, 0);
+    menu->vtable = SaveMenu_vtable;
+    Layout_Init(&menu->layout);
+    Layout_Ctor(&menu->indicator);
+    FadeRect_Ctor(&menu->fade, 0xC0000000, 6, 0, 0);
+    FileBuf_Ctor(&menu->text);
+    SaveMenuState_Ctor((StateOf<SaveMenuParams> *)&menu->state);
+    PopupDialog_Ctor(&menu->dialog);
+    menu->mode = kind;
+    menu->view = 1;
+    menu->entryCount = 0;
+    menu->finishCallback = 0;
+    menu->resumeArea = resumeArea;
+    menu->resumeEntry = resumeEntry;
+    menu->finished = 0;
+    menu->resetsState = 1;
+    GameFlagGuard_Ctor((GameFlagGuard *)menu->flagGuard);
+    Task_AddChild(g_RootTask, (Task *)menu);
+    Task_SetPriority((Task *)menu, 7);
+    PopupDialog_SetNoPause(&menu->dialog, 1);
+    PopupDialog_SetMode(&menu->dialog, 4);
+    PopupDialog_SetLayer(&menu->dialog, 0);
+    if (menu->mode == 6) {
+        menu->view = 2;
+        SaveMenu_SetState(&menu->state, SaveMenu_Update_method, 0);
     } else {
-        SaveMenu_SetState(&screen->state, SaveMenu_LoadPack_method, 0);
+        SaveMenu_SetState(&menu->state, SaveMenu_LoadPack_method, 0);
     }
-    if (screen->mode == 4) {
+    if (menu->mode == 4) {
         Field_RunScript(2);
         GameState_Set(1);
     }
-    if (SaveMenu_HasTwoEntries(screen))
-        screen->view = 0;
-    GameFlagGuard_Set((GameFlagGuard *)screen->flagGuard);
-    return screen;
+    if (SaveMenu_HasTwoEntries(menu))
+        menu->view = 0;
+    GameFlagGuard_Set((GameFlagGuard *)menu->flagGuard);
+    return menu;
 }
 
 typedef int code();
@@ -264,26 +264,26 @@ void SaveMenu_UpdateClose(SaveMenu *menu)
 
 void SaveMenu_Unload(SaveMenu *menu)
 {
-    SaveMenuParams request;
-    void *job;
+    SaveMenuParams next;
+    void *state;
     if (menu->mode == 4) {
         Field_RunScript(0);
         if (menu->resetsState == 1)
             GameState_Set(0);
     }
-    request.cursor = menu->params.cursor;
-    request.f4 = menu->params.f4;
-    request.initialized = 0;
-    request.f9.v = 0;
-    job = &menu->state;
-    SaveMenu_SetParam(job, &request);
+    next.cursor = menu->params.cursor;
+    next.f4 = menu->params.f4;
+    next.initialized = 0;
+    next.f9.v = 0;
+    state = &menu->state;
+    SaveMenu_SetParam(state, &next);
     MenuIndicator_Release(&menu->indicator);
     Layout_Release(&menu->layout);
     FileRef_Free((FileRef *)&g_SaveMenuText);
     TexBank_Free(0x133);
     ResTable_Remove(0x405);
     LayoutRes_Unload(0x405);
-    SaveMenu_SetState((ScreenState *)job, SaveMenu_ReleasePack_method, 0);
+    SaveMenu_SetState((ScreenState *)state, SaveMenu_ReleasePack_method, 0);
 }
 
 void SaveMenu_ReleasePack(SaveMenu *menu)
@@ -531,12 +531,12 @@ static inline void ReturnToTitle(SaveMenu *menu)
         Sound_StopEffects(g_Sound);
         MainMenu_ResetAndReleaseEquip();
         GameFlow_RequestNext((GameFlow *)GameFlow_Get());
-        bool ok = false;
+        bool canLeave = false;
         if (menu->mode == 4)
-            ok = true;
+            canLeave = true;
         else if (!MainMenu_IsSaveFinished())
-            ok = true;
-        if (ok == true) {
+            canLeave = true;
+        if (canLeave == true) {
             menu->finishCallback = GameState_SetTitleFlag;
             SaveMenu_SetState(&menu->state, SaveMenu_Unload_method, 0);
         }
@@ -545,14 +545,14 @@ static inline void ReturnToTitle(SaveMenu *menu)
 
 static inline void FinishAfterLoad(SaveMenu *menu)
 {
-    bool ok = false;
+    bool canLeave = false;
     if (menu->mode == 4) {
-        ok = true;
+        canLeave = true;
         menu->resetsState = 0;
     } else if (!MainMenu_IsSaveFinished()) {
-        ok = true;
+        canLeave = true;
     }
-    if (ok == true) {
+    if (canLeave == true) {
         menu->finishCallback = GameState_SetLoadFlag;
         SaveMenu_SetState(&menu->state, SaveMenu_Unload_method, 0);
     }
@@ -793,16 +793,16 @@ void SaveMenu_StaticInit(void)
 }
 
 extern "C" {
-StateOf<SaveMenuParams> *SaveMenuState_Ctor(StateOf<SaveMenuParams> *s)
+StateOf<SaveMenuParams> *SaveMenuState_Ctor(StateOf<SaveMenuParams> *owner)
 {
-    s->state.current = SaveMenu_NoState_method;
-    s->state.previous = SaveMenu_NoState_method;
-    s->state.phase = 0;
-    s->params.cursor = 0;
-    s->params.f4 = 0;
-    s->params.initialized = 0;
-    s->params.f9 = 0;
-    return s;
+    owner->state.current = SaveMenu_NoState_method;
+    owner->state.previous = SaveMenu_NoState_method;
+    owner->state.phase = 0;
+    owner->params.cursor = 0;
+    owner->params.f4 = 0;
+    owner->params.initialized = 0;
+    owner->params.f9 = 0;
+    return owner;
 }
 }
 
@@ -842,9 +842,9 @@ void SaveMenu_SetState(ScreenState *state, ScreenStateFunc method, bool force)
     SaveMenu_SetStateRef(state, &copy, force);
 }
 
-void SaveMenu_SetPhase(ScreenState *screenState, int x)
+void SaveMenu_SetPhase(ScreenState *screenState, int phase)
 {
-    screenState->phase = x;
+    screenState->phase = phase;
 }
 
 void SaveMenu_SetParam(void *state, const SaveMenuParams *saveMenuParams)

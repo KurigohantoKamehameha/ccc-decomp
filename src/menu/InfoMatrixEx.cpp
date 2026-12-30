@@ -37,43 +37,43 @@ static inline int ImageIndex(int value, const int &minimum, const unsigned int &
     return index;
 }
 
-void InfoMatrixEx_UpdateIcons(InfoMatrix *menu)
+void InfoMatrixEx_UpdateIcons(InfoMatrix *matrix)
 {
-    int *selected = &menu->params.chara;
-    int selection = *selected;
+    int *charaPtr = &matrix->params.chara;
+    int chara = *charaPtr;
     int i;
     for (i = 0; i < 5; ++i) {
-        Surface_SetResource(&menu->icons[i], 0x134004B);
+        Surface_SetResource(&matrix->icons[i], 0x134004B);
     }
-    if (InfoMatrix_CheckRule((MenuGroupData *)menu->rules, 16, selection)) {
-        int index = ImageIndex(menu->f1904[0], 0, 11);
-        Surface_SetResource(&menu->icons[0], g_InfoMatrixIconImages[index]);
+    if (InfoMatrix_CheckRule((MenuGroupData *)matrix->rules, 16, chara)) {
+        int index = ImageIndex(matrix->f1904[0], 0, 11);
+        Surface_SetResource(&matrix->icons[0], g_InfoMatrixIconImages[index]);
     }
-    if (InfoMatrix_CheckRule((MenuGroupData *)menu->rules, 17, selection)) {
-        int index = ImageIndex(menu->f1904[1], 0, 11);
-        Surface_SetResource(&menu->icons[1], g_InfoMatrixIconImages[index]);
+    if (InfoMatrix_CheckRule((MenuGroupData *)matrix->rules, 17, chara)) {
+        int index = ImageIndex(matrix->f1904[1], 0, 11);
+        Surface_SetResource(&matrix->icons[1], g_InfoMatrixIconImages[index]);
     }
-    if (InfoMatrix_CheckRule((MenuGroupData *)menu->rules, 18, selection)) {
-        int index = ImageIndex(menu->f1904[2], 0, 11);
-        Surface_SetResource(&menu->icons[2], g_InfoMatrixIconImages[index]);
+    if (InfoMatrix_CheckRule((MenuGroupData *)matrix->rules, 18, chara)) {
+        int index = ImageIndex(matrix->f1904[2], 0, 11);
+        Surface_SetResource(&matrix->icons[2], g_InfoMatrixIconImages[index]);
     }
-    if (InfoMatrix_CheckRule((MenuGroupData *)menu->rules, 19, selection)) {
-        int index = ImageIndex(menu->f1904[3], 0, 11);
-        Surface_SetResource(&menu->icons[3], g_InfoMatrixIconImages[index]);
+    if (InfoMatrix_CheckRule((MenuGroupData *)matrix->rules, 19, chara)) {
+        int index = ImageIndex(matrix->f1904[3], 0, 11);
+        Surface_SetResource(&matrix->icons[3], g_InfoMatrixIconImages[index]);
     }
-    if (InfoMatrix_CheckRule((MenuGroupData *)menu->rules, 20, selection)) {
-        int index = ImageIndex(menu->f1904[4], 0, 11);
-        Surface_SetResource(&menu->icons[4], g_InfoMatrixIconImages[index]);
+    if (InfoMatrix_CheckRule((MenuGroupData *)matrix->rules, 20, chara)) {
+        int index = ImageIndex(matrix->f1904[4], 0, 11);
+        Surface_SetResource(&matrix->icons[4], g_InfoMatrixIconImages[index]);
     }
 }
 
-int InfoMatrixEx_GetResourceId(InfoMatrix *menu, int index)
+int InfoMatrixEx_GetResourceId(InfoMatrix *matrix, int chara)
 {
-    int first = InfoMatrix_CheckRule((MenuGroupData *)menu->rules, 4, index);
-    int second = InfoMatrix_CheckRule((MenuGroupData *)menu->rules, 5, index);
+    int isComplete = InfoMatrix_CheckRule((MenuGroupData *)matrix->rules, 4, chara);
+    int isPartial = InfoMatrix_CheckRule((MenuGroupData *)matrix->rules, 5, chara);
     int image = 0x13D0019;
-    if (first || second) {
-        switch (index) {
+    if (isComplete || isPartial) {
+        switch (chara) {
         case 0:
             image = 0x13D001D;
             break;
@@ -81,15 +81,15 @@ int InfoMatrixEx_GetResourceId(InfoMatrix *menu, int index)
             image = 0x13D001E;
             break;
         case 2:
-            if (first)
+            if (isComplete)
                 image = 0x13D001A;
-            else if (second)
+            else if (isPartial)
                 image = 0x13D001D;
             break;
         case 3:
-            if (first)
+            if (isComplete)
                 image = 0x13D001F;
-            else if (second)
+            else if (isPartial)
                 image = 0x13D001D;
             break;
         case 4:
@@ -183,9 +183,9 @@ int InfoMatrixEx_HasAvailableGroup(MenuGroups *groups, int id, int index)
     return 0;
 }
 
-bool InfoMatrixEx_IsMotionStop(InfoMatrix *matrix, int step)
+bool InfoMatrixEx_IsMotionStop(InfoMatrix *matrix, int motion)
 {
-    switch (step) {
+    switch (motion) {
     case 0:
         if (Layout_IsMotionStop(&matrix->mainLayout)) {
             Layout_ClearFlags(&matrix->tabLayout, g_LayoutHidden);

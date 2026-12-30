@@ -23,18 +23,18 @@ extern const char s_interface_mission_mission_dat[1], s_interface_mission_missio
     s_interface_mission_mission_txb[1], s_bg01[1], s_font01[1];
 }
 
-bool Mission_Open(int a)
+bool Mission_Open(int kind)
 {
     if (!g_Mission) {
         g_MissionText.data = 0;
         g_MissionText.size = 0;
-        Mission *r = 0;
-        Mission *p = (Mission *)Mem_New(0xE0);
-        if (p) {
-            Mission_Ctor(p, a);
-            r = p;
+        Mission *mission = 0;
+        Mission *created = (Mission *)Mem_New(0xE0);
+        if (created) {
+            Mission_Ctor(created, kind);
+            mission = created;
         }
-        g_Mission = r;
+        g_Mission = mission;
     }
     return g_Mission != 0;
 }
@@ -84,14 +84,14 @@ int Mission_Ctor(Mission *mission, unsigned int kind)
     return (int)mission;
 }
 
-void Mission_Dtor(Mission *mission, int f)
+void Mission_Dtor(Mission *mission, int flags)
 {
     if (mission) {
         mission->vtable = Mission_vtable;
         MissionState_Dtor(&mission->state, 2);
         Layout_Delete(&mission->layout, 2);
         Task_Dtor((Task *)mission, 0);
-        if (f & 1)
+        if (flags & 1)
             Mem_Free(mission);
     }
 }
@@ -112,27 +112,27 @@ void Mission_LoadAssets(Mission *mission)
         Mission_SetState(state, Mission_UpdateMotion_method, 0);
 }
 
-void Mission_UpdateMotion(Mission *menu)
+void Mission_UpdateMotion(Mission *mission)
 {
-    switch (menu->state.phase) {
+    switch (mission->state.phase) {
     case 0: {
-        Layout *layout = &menu->layout;
+        Layout *layout = &mission->layout;
         Layout_Setup(layout, 0x43E, 0x43E, 0x272, 1, 1);
         Layout_SetPartNamed(layout, s_bg01, 0x134000C);
-        if (menu->kind == 1) {
+        if (mission->kind == 1) {
             Layout_SetPartNamed(layout, s_font01, 0x2720006);
         }
         Layout_PlayMotion(layout, 0, 1, 0);
-        Mission_SetPhase(&menu->state, 1);
+        Mission_SetPhase(&mission->state, 1);
         break;
     }
     case 1:
-        if (Layout_IsMotionStop(&menu->layout) == 1) {
-            Mission_SetPhase(&menu->state, 2);
+        if (Layout_IsMotionStop(&mission->layout) == 1) {
+            Mission_SetPhase(&mission->state, 2);
         }
         break;
     case 2:
-        Mission_SetState(&menu->state, Mission_Unload_method, 0);
+        Mission_SetState(&mission->state, Mission_Unload_method, 0);
         break;
     }
 }
@@ -181,10 +181,10 @@ void MissionState_Dtor(void *p, int flag)
 struct O;
 typedef void (O::*Fn)();
 
-void Mission_CallState(const Mission *mission, Mission *mission2)
+void Mission_CallState(const Mission *state, Mission *owner)
 {
-    if (*((const Fn *)mission))
-        (((O *)mission2)->**((const Fn *)mission))();
+    if (*((const Fn *)state))
+        (((O *)owner)->**((const Fn *)state))();
 }
 
 void Mission_SetStateRef(ScreenState *state, const ScreenStateFunc *method, bool force)
@@ -208,9 +208,9 @@ void Mission_SetState(ScreenState *state, ScreenStateFunc method, bool force)
     Mission_SetStateRef(state, &copy, force);
 }
 
-void Mission_SetPhase(ScreenState *screenState, int x)
+void Mission_SetPhase(ScreenState *screenState, int phase)
 {
-    screenState->phase = x;
+    screenState->phase = phase;
 }
 
 bool Mission_StateRefEquals(const ScreenState *state, const ScreenStateFunc *method)

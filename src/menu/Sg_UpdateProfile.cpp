@@ -95,17 +95,17 @@ static inline void CloseProfileWhenStopped(Sg *sg)
         ResTable_Remove(0x42C);
         LayoutRes_Unload(0x42C);
         const char *name = Sg_GetCharaPakName(sg, Sg_GetSelectedUnlockedIndex(sg));
-        char buf[0x80];
-        memset(buf, 0, 0x80);
-        sprintf(buf, s_fmt_s_s_3, name, s_pak_2);
-        Pak_Release((int)buf);
+        char pakPath[0x80];
+        memset(pakPath, 0, 0x80);
+        sprintf(pakPath, s_fmt_s_s_3, name, s_pak_2);
+        Pak_Release((int)pakPath);
     }
 }
 
-static inline void ShowUnlockedPages(Sg *sg, const AssetSelection &g)
+static inline void ShowUnlockedPages(Sg *sg, const AssetSelection &entry)
 {
-    if (g.unlocked) {
-        int level = g.level;
+    if (entry.unlocked) {
+        int level = entry.level;
         if (level >= 3) {
             Layout_ShowPartNamed(&sg->profileLayout, s_sg04_a, 1);
             Layout_ShowPartNamed(&sg->profileLayout, s_sg04_b, 1);
@@ -156,11 +156,11 @@ static inline void HandleVoiceListInput(Sg *sg, SgParams &params)
 static inline void SetupTextScrollBar(Sg *sg)
 {
     if (!g_SgPage4TextSizeReady) {
-        float w = g_DefaultTextSize;
-        float h = w + 12.0f;
+        float width = g_DefaultTextSize;
+        float height2 = width + 12.0f;
         g_SgPage4TextSizeReady = 1;
-        g_SgPage4TextSize.x = w;
-        g_SgPage4TextSize.y = h;
+        g_SgPage4TextSize.x = width;
+        g_SgPage4TextSize.y = height2;
     }
     int height = TextField_CalcHeight((int)sg->texts[3].body, 0x1C);
     ScrollBar_SetupEx(&sg->scrollBar, 177.0f, height * g_SgPage4TextSize.y, 0xFFBEB450, height - 7, 0xFF323232, 1, 8);
@@ -170,12 +170,12 @@ static inline void SetupTextScrollBar(Sg *sg)
     ScrollBar_SetPos(&sg->scrollBar, &pos);
 }
 
-static inline void SetupProfileParts(Sg *sg, AssetSelection &g)
+static inline void SetupProfileParts(Sg *sg, AssetSelection &entry)
 {
     if (Flag_Get(FLAG_GAME_CLEARED) && SgEntry_IsUnlockedByFlag71(Current(sg))) {
-        g.unlocked = 1;
-        g.level = 3;
-        g.cleared = 1;
+        entry.unlocked = 1;
+        entry.level = 3;
+        entry.cleared = 1;
     }
     Layout_ShowPartNamed(&sg->profileLayout, s_sg01_b, 1);
     Layout_ShowPartNamed(&sg->profileLayout, s_sg02_b, 1);
@@ -183,7 +183,7 @@ static inline void SetupProfileParts(Sg *sg, AssetSelection &g)
     Layout_ShowPartNamed(&sg->profileLayout, s_sg04_a, 0);
     Layout_ShowPartNamed(&sg->profileLayout, s_sg04_b, 0);
     Layout_ShowPartNamed(&sg->profileLayout, s_point4, 0);
-    ShowUnlockedPages(sg, g);
+    ShowUnlockedPages(sg, entry);
     Layout *layout;
 }
 

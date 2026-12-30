@@ -10,7 +10,7 @@ extern "C" {
 #endif
 void ReizyuLeo_Close(ReizyuLeo *reizyuLeo);
 void ReizyuLeo_Draw(ReizyuLeo *leo);
-void ReizyuLeo_Dtor(ReizyuLeo *leo, int f);
+void ReizyuLeo_Dtor(ReizyuLeo *leo, int flags);
 int ReizyuLeo_IsOpen(void);
 int ReizyuLeo_LoadAssets(int reizyu);
 void ReizyuLeo_Update(ReizyuLeo *leo);

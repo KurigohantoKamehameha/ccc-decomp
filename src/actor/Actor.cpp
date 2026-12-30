@@ -145,7 +145,7 @@ Actor *Actor_Ctor(Actor *actor)
     __vec_new(actor->paletteAnims, 4, sizeof(PaletteAnim), PaletteAnim_Ctor);
     actor->data = 0;
     actor->skillTable = 0;
-    actor->f1B98 = 0;
+    actor->freeSkills = 0;
     actor->fx = 0;
     __vec_new(actor->effects, 8, sizeof(ActorEffect *), ActorRef_Ctor);
     DList_Init((DListNode *)&actor->node);

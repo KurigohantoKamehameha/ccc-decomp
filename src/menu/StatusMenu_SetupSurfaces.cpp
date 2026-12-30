@@ -24,18 +24,18 @@ void StatusMenu_SetupSurfaces(StatusMenu *panel)
     for (int j = 0; j < 2; ++j)
         SetupSurface(&panel->surfaces[j + 5], 0x1340004, 13);
 
-    StatusMenu::Control *first = &panel->first;
+    StatusMenu::Control *hpGauge = &panel->first;
     Vec2A start, end;
     start.x = 86.0f;
     start.y = 5.0f;
     end.x = 0.0f;
     end.y = 0.0f;
-    Gauge_Setup((Gauge *)first, (const Vec2W *)&start, &end, 0x1360028, 1, 8, 1.0f);
-    StatusMenu::Control *second = &panel->second;
+    Gauge_Setup((Gauge *)hpGauge, (const Vec2W *)&start, &end, 0x1360028, 1, 8, 1.0f);
+    StatusMenu::Control *mpGauge = &panel->second;
     end.x = 86.0f;
     end.y = 5.0f;
     start.x = 0.0f;
     start.y = 0.0f;
-    Gauge_Setup((Gauge *)second, (const Vec2W *)&end, &start, 0x1360048, 1, 8, 1.0f);
+    Gauge_Setup((Gauge *)mpGauge, (const Vec2W *)&end, &start, 0x1360048, 1, 8, 1.0f);
 }
 }

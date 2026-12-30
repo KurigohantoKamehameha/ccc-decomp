@@ -24,9 +24,9 @@ SgAsset *SgAsset_Init(SgAsset *asset)
 
 void SgAsset_Release(SgAsset *asset)
 {
-    int ready = SgAsset_IsLoaded(asset);
+    int isLoaded = SgAsset_IsLoaded(asset);
     int none = -1;
-    if (ready && asset->pakName) {
+    if (isLoaded && asset->pakName) {
         char path[256];
         memset(path, 0, sizeof(path));
         unsigned int length = strlen((const char *)asset->pakName);
@@ -96,9 +96,9 @@ extern const Ent g_SgSpecialPaks[8];
 extern const Ent g_SgServantPaks[4];
 }
 
-bool SgAsset_Request(SgAsset *asset, int kind, int who)
+bool SgAsset_Request(SgAsset *asset, int kind, int chara)
 {
-    if (asset->kind == kind || kind < 0 || kind >= 9 || who > 8)
+    if (asset->kind == kind || kind < 0 || kind >= 9 || chara > 8)
         return 0;
     if (asset->step == 2 && asset->kind != kind) {
         Pak_ReleaseByName((int)asset->pakName);
@@ -106,7 +106,7 @@ bool SgAsset_Request(SgAsset *asset, int kind, int who)
     }
     SgAsset_Release(asset);
     asset->kind = kind;
-    switch (who) {
+    switch (chara) {
     case 0:
         asset->pakName = (int)(g_SgSpecialPaks[0].pak);
         asset->txbName = (int)(g_SgSpecialPaks[0].tex);

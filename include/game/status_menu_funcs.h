@@ -13,7 +13,7 @@ typedef struct Surface Surface;
 #ifdef __cplusplus
 extern "C" {
 #endif
-void StatusMenu_CallState(const void *f, StatusMenu *statusMenu);
+void StatusMenu_CallState(const void *state, StatusMenu *statusMenu);
 void StatusMenu_Close(void);
 char *StatusMenu_Ctor(char *s);
 void StatusMenu_Draw(StatusMenu *menu);
@@ -25,7 +25,7 @@ void StatusMenu_DrawServantPanel(StatusServantPanel *panel);
 void StatusMenu_DrawServantProfile(void *menu);
 void StatusMenu_Dtor(StatusMenu *menu, unsigned int mode);
 void StatusMenu_Finish(StatusMenu *menu);
-int StatusMenu_GetServantTextId(void *self, int kind, int level);
+int StatusMenu_GetServantTextId(void *menu, int servantId, int costume);
 int StatusMenu_IsDone(void);
 int StatusMenu_IsReady(void);
 void StatusMenu_LoadAssets(StatusMenu *menu);
@@ -36,7 +36,7 @@ void StatusMenu_ReleaseGauges(StatusPlayerPanel *panel);
 void StatusMenu_ReleasePack(StatusMenu *menu);
 void StatusMenu_ReleaseServantGauges(StatusServantPanel *panel);
 void StatusMenu_SetParam(void *stateArg, const void *paramsArg);
-void StatusMenu_SetPhase(ScreenState *screenState, int x);
+void StatusMenu_SetPhase(ScreenState *screenState, int phase);
 void StatusMenu_SetupExtraSurfaces(Surface *surfaces);
 void StatusMenu_SetupServantSurfaces(StatusServantPanel *panel);
 void StatusMenu_SetupSurfaces(StatusMenu *panel);
@@ -46,7 +46,7 @@ void StatusMenu_Unload(StatusMenu *menu);
 void StatusMenu_Update(StatusMenu *menu);
 void StatusMenu_UpdateClose(StatusMenu *statusMenu);
 void StatusMenu_UpdateMain(StatusMenu *menu);
-void StatusMenu_UpdateOpen(StatusMenu *status);
+void StatusMenu_UpdateOpen(StatusMenu *menu);
 void StatusMenu_UpdatePlayerPanel(StatusMenu *statusMenu);
 void StatusMenu_UpdateServantPanel(StatusMenu *statusMenu);
 #ifdef __cplusplus

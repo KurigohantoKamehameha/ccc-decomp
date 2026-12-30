@@ -404,15 +404,15 @@ void DungeonMenu_UpdateOpen(DungeonMenu *dungeonMenu)
     case 10:
         changed = 0;
         if (dungeonMenu->listStep == 10) {
-            if (IsPressed(10)) {
+            if (IsPressed(PAD_CROSS)) {
                 Play(5);
                 Mob_Play(dungeonMenu->mob, -1, 8, 0);
                 dungeonMenu->step = 20;
-            } else if (IsPressed(5) || IsPressed(6)) {
+            } else if (IsPressed(PAD_LEFT) || IsPressed(PAD_L)) {
                 if (--dungeonMenu->tabCursor <= -1)
                     dungeonMenu->tabCursor = 1;
                 changed = 1;
-            } else if (IsPressed(3) || IsPressed(7)) {
+            } else if (IsPressed(PAD_RIGHT) || IsPressed(PAD_R)) {
                 if (++dungeonMenu->tabCursor > 1) {
                     dungeonMenu->tabCursor = 0;
                 }
@@ -488,14 +488,14 @@ void DungeonMenu_UpdateItemList(DungeonMenu *dungeonMenu)
             int old = dungeonMenu->itemRow;
             if (!Held(2) && !Held(4))
                 dungeonMenu->scrollFlags &= ~1;
-            if (IsPressed(9)) {
+            if (IsPressed(PAD_CIRCLE)) {
                 if (!DungeonMenu_CanUseItem(dungeonMenu)) {
                     Play(7, true);
                 } else {
                     Play(3, false);
                     dungeonMenu->listStep = 30;
                 }
-            } else if (Pad_IsFastRepeat((PadRepeat *)&g_Pad, 2)) {
+            } else if (Pad_IsFastRepeat((PadRepeat *)&g_Pad, PAD_UP)) {
                 int scrollFlags = dungeonMenu->scrollFlags;
                 dungeonMenu->itemRow--;
                 int newFlags = 1 | scrollFlags;
@@ -518,7 +518,7 @@ void DungeonMenu_UpdateItemList(DungeonMenu *dungeonMenu)
                 }
                 dungeonMenu->scrollFlags = newFlags;
                 dir = -1;
-            } else if (Pad_IsFastRepeat((PadRepeat *)&g_Pad, 4)) {
+            } else if (Pad_IsFastRepeat((PadRepeat *)&g_Pad, PAD_DOWN)) {
                 dungeonMenu->itemRow++;
                 bool pastEnd = dungeonMenu->itemRow >= dungeonMenu->itemCount;
                 int newFlags = dungeonMenu->scrollFlags | 1;
@@ -547,7 +547,7 @@ void DungeonMenu_UpdateItemList(DungeonMenu *dungeonMenu)
                 Play(2, true);
                 DungeonMenu_ScrollList(dungeonMenu, dungeonMenu->itemCursor);
             }
-        } else if (IsPressed(9)) {
+        } else if (IsPressed(PAD_CIRCLE)) {
             Play(7, true);
         }
         break;
@@ -595,7 +595,7 @@ void DungeonMenu_UpdateSkillList(DungeonMenu *dungeonMenu)
     switch (dungeonMenu->listStep) {
     case 10: {
         int count = dungeonMenu->skillCount;
-        int isPressed = IsPressed(9);
+        int isPressed = IsPressed(PAD_CIRCLE);
         if (count) {
             int moved = 0;
             int oldRow = dungeonMenu->skillRow;
@@ -613,7 +613,7 @@ void DungeonMenu_UpdateSkillList(DungeonMenu *dungeonMenu)
                 } else {
                     Play(7, true);
                 }
-            } else if (IsPressed(2)) {
+            } else if (IsPressed(PAD_UP)) {
                 if (--dungeonMenu->skillRow < 0) {
                     dungeonMenu->skillRow = count - 1;
                     dungeonMenu->skillCursor = dungeonMenu->visibleSkills - 1;
@@ -621,7 +621,7 @@ void DungeonMenu_UpdateSkillList(DungeonMenu *dungeonMenu)
                     dungeonMenu->skillCursor = Max0(--dungeonMenu->skillCursor);
                 }
                 moved = 1;
-            } else if (IsPressed(4)) {
+            } else if (IsPressed(PAD_DOWN)) {
                 if (++dungeonMenu->skillRow >= count) {
                     dungeonMenu->skillRow = 0;
                     dungeonMenu->skillCursor = 0;
@@ -804,8 +804,6 @@ int DungeonMenu_CanApplyEffect(DungeonMenu *menu, int effectOp, int target)
         return canApply;
     }
     return 0;
-end:
-    return canApply;
 }
 
 void DungeonMenu_DrawSkillList(DungeonMenu *dungeonMenu)

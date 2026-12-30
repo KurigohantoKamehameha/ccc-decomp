@@ -199,11 +199,11 @@ int MainMenuPacks_StartLoad(CharacterAssets *assets)
     assetName = playerTextureName;
     sprintf(assets->playerPack, s_pack_mainmenu_s_02d, playerPackName, outfit);
     sprintf(assets->playerTexture, s_interface_mainmenu_main_s_02d_txb, assetName, outfit);
-    int kind = g_Save.servantId;
+    int servantId = g_Save.servantId;
     int costume = g_Save.servantCostume;
-    if (kind == CHARA_ELIZABETH_PARTNER)
+    if (servantId == CHARA_ELIZABETH_PARTNER)
         costume = 0;
-    assetName = Chara_GetName(kind);
+    assetName = Chara_GetName(servantId);
     if (assetName) {
         sprintf(assets->partnerPack, s_pack_mainmenu_s_02d, assetName, costume);
         sprintf(assets->partnerTexture, s_interface_mainmenu_main_s_02d_txb, assetName, costume);
@@ -212,7 +212,7 @@ int MainMenuPacks_StartLoad(CharacterAssets *assets)
     assets->playerId = !player ? 0x14A : 0x14F;
     assets->playerId += outfit;
     assets->playerId <<= 16;
-    switch (kind) {
+    switch (servantId) {
     case CHARA_SABER:
         assets->partnerId = 0x154;
         break;
@@ -231,7 +231,7 @@ int MainMenuPacks_StartLoad(CharacterAssets *assets)
     }
     assets->partnerId += costume;
     assets->partnerId <<= 16;
-    int ready = 1;
-    assets->state = ready;
+    int loading = 1;
+    assets->state = loading;
     return 1;
 }

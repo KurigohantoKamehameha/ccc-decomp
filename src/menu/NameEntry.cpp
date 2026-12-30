@@ -276,41 +276,41 @@ void NameEntry_UpdateOpen(NameEntry *nameEntry)
     }
 }
 
-void NameEntry_UpdateMessage(NameEntry *screen)
+void NameEntry_UpdateMessage(NameEntry *entry)
 {
-    int step = screen->state.phase;
-    screen->cursorOffset.y = 0.0f;
-    if (NameEntry_IsPrevState(&screen->state, NameEntry_UpdateName_method)) {
-        if (!screen->edited) {
-            screen->cursorOffset.x = (float)(screen->familyCursor * 18);
+    int step = entry->state.phase;
+    entry->cursorOffset.y = 0.0f;
+    if (NameEntry_IsPrevState(&entry->state, NameEntry_UpdateName_method)) {
+        if (!entry->edited) {
+            entry->cursorOffset.x = (float)(entry->familyCursor * 18);
         } else {
-            int last = screen->givenCursor;
-            if (last >= 4)
-                last = 3;
-            screen->cursorOffset.x = (float)(last * 18 + 80);
+            int column = entry->givenCursor;
+            if (column >= 4)
+                column = 3;
+            entry->cursorOffset.x = (float)(column * 18 + 80);
         }
-    } else if (NameEntry_IsPrevState(&screen->state, NameEntry_UpdateNick_method) == 1) {
-        screen->cursorOffset.x = (float)(screen->nickCursor * 18);
+    } else if (NameEntry_IsPrevState(&entry->state, NameEntry_UpdateNick_method) == 1) {
+        entry->cursorOffset.x = (float)(entry->nickCursor * 18);
     }
-    screen->tableOpen = 1;
+    entry->tableOpen = 1;
     switch (step) {
     case 0: {
-        void *entry = (void *)StringList_Find(screen->strings, screen->error);
-        PopupDialog_SetMode(&screen->dialog, 1);
-        PopupDialog_SetText(&screen->dialog, (const char *)entry, 0);
+        void *message = (void *)StringList_Find(entry->strings, entry->error);
+        PopupDialog_SetMode(&entry->dialog, 1);
+        PopupDialog_SetText(&entry->dialog, (const char *)message, 0);
         Vec2A origin;
         origin.x = 0.0f;
         origin.y = 0.0f;
-        screen->dialog.offset = origin;
-        NameEntry_SetPhase(&screen->state, 1);
+        entry->dialog.offset = origin;
+        NameEntry_SetPhase(&entry->state, 1);
         break;
     }
     case 1:
-        if (!PopupDialog_IsOpen(&screen->dialog))
-            NameEntry_SetPhase(&screen->state, 2);
+        if (!PopupDialog_IsOpen(&entry->dialog))
+            NameEntry_SetPhase(&entry->state, 2);
         break;
     case 2:
-        NameEntry_RestoreState(&screen->state);
+        NameEntry_RestoreState(&entry->state);
         break;
     }
 }
@@ -386,8 +386,8 @@ int NameEntry_UpdateButtons(NameEntry *entry, int locked, int se)
 
 bool NameEntry_HasFamilyName(NameEntry *entry)
 {
-    char *params = (char *)&entry->params;
-    return memcmp(params + 16, g_NameEntryBlankName, 8) != 0;
+    char *params2 = (char *)&entry->params;
+    return memcmp(params2 + 16, g_NameEntryBlankName, 8) != 0;
 }
 
 bool NameEntry_HasGivenName(NameEntry *entry)
@@ -515,9 +515,9 @@ char *NameEntry_GetTableChar(NameEntry *entry, int mode)
 
 unsigned int NameEntry_FindKanjiRow(NameEntry *entry, const char *key, unsigned int *out)
 {
-    unsigned int n;
+    unsigned int count;
     char want[2], got[2];
-    char *s;
+    char *text;
     unsigned int i, j;
     void *kanjiTable;
     entry->kanjiRow = -1;
@@ -528,16 +528,16 @@ unsigned int NameEntry_FindKanjiRow(NameEntry *entry, const char *key, unsigned 
         i = 0;
         kanjiTable = entry->kanjiTable;
         while (1) {
-            n = CharTable_GetRowCount((CharTable *)kanjiTable);
+            count = CharTable_GetRowCount((CharTable *)kanjiTable);
             j = 0;
-            if (n <= i)
+            if (count <= i)
                 break;
-            for (; n = CharTable_GetRowLength(kanjiTable, i), j < n; j++) {
+            for (; count = CharTable_GetRowLength(kanjiTable, i), j < count; j++) {
                 memset(got, 0, 4);
-                s = 0;
-                if (CharTable_Get((int)kanjiTable, &s, i, j) == 1) {
-                    got[0] = s[0];
-                    got[1] = s[1];
+                text = 0;
+                if (CharTable_Get((int)kanjiTable, &text, i, j) == 1) {
+                    got[0] = text[0];
+                    got[1] = text[1];
                     if (got[0] == want[0] && got[1] == want[1]) {
                         out[0] = i;
                         out[1] = j;
@@ -552,22 +552,22 @@ unsigned int NameEntry_FindKanjiRow(NameEntry *entry, const char *key, unsigned 
     return 0;
 }
 
-char *NameEntry_GetPressedKanji(NameEntry *menu)
+char *NameEntry_GetPressedKanji(NameEntry *entry)
 {
-    if (menu->tableMode != 3) {
+    if (entry->tableMode != 3) {
         return 0;
     }
-    int listIndex = menu->kanjiRow;
-    if (listIndex < 0) {
+    int row = entry->kanjiRow;
+    if (row < 0) {
         return 0;
     }
 
-    int column = menu->column;
+    int column = entry->column;
     if (column == 0) {
         return 0;
     }
 
-    int index = (int)(20u * ((unsigned int)menu->tab + menu->kanjiScroll) + column);
+    int index = (int)(20u * ((unsigned int)entry->tab + entry->kanjiScroll) + column);
     if (index < 0) {
         return 0;
     }
@@ -576,7 +576,7 @@ char *NameEntry_GetPressedKanji(NameEntry *menu)
     }
 
     char *character = 0;
-    CharTable_Get((int)menu->kanjiTable, &character, listIndex, index);
+    CharTable_Get((int)entry->kanjiTable, &character, row, index);
     return character;
 }
 
@@ -610,9 +610,30 @@ void NameEntry_WriteFamilyNameChar(NameEntry *entry, const char *character)
     NameEntry_SetParam(&entry->state, (NameRequest *)&values);
 }
 
+#define COPY_NAME_PARAMS(to, from)                                                                                     \
+    to.index = from.index;                                                                                             \
+    for (i = 0; i < 12; ++i)                                                                                           \
+        to.givenName[i] = from.givenName[i];                                                                           \
+    for (i = 0; i < 12; ++i)                                                                                           \
+        to.familyName[i] = from.familyName[i];                                                                         \
+    for (i = 0; i < 12; ++i)                                                                                           \
+        to.nickName[i] = from.nickName[i];                                                                             \
+    to.started = from.started;                                                                                         \
+    to.finished = from.finished
+#define COPY_NAME_REQUEST(to, from)                                                                                    \
+    to.index = from.index;                                                                                             \
+    for (i = 0; i < 12; ++i)                                                                                           \
+        to.last[i] = from.last[i];                                                                                     \
+    for (i = 0; i < 12; ++i)                                                                                           \
+        to.first[i] = from.first[i];                                                                                   \
+    for (i = 0; i < 12; ++i)                                                                                           \
+        to.nick[i] = from.nick[i];                                                                                     \
+    to.x = from.x;                                                                                                     \
+    to.y = from.y
+
 void NameEntry_WriteGivenNameChar(NameEntry *screen, const char *ch)
 {
-    NameEntryParams r;
+    NameEntryParams request;
     int i;
     if (!ch)
         return;
@@ -620,15 +641,7 @@ void NameEntry_WriteGivenNameChar(NameEntry *screen, const char *ch)
     int next = screen->givenCursor + 1;
     if (next >= 5) {
         NameEntryParams full;
-        full.index = screen->params.index;
-        for (i = 0; i < 12; ++i)
-            full.givenName[i] = screen->params.givenName[i];
-        for (i = 0; i < 12; ++i)
-            full.familyName[i] = screen->params.familyName[i];
-        for (i = 0; i < 12; ++i)
-            full.nickName[i] = screen->params.nickName[i];
-        full.started = screen->params.started;
-        full.finished = screen->params.finished;
+        COPY_NAME_PARAMS(full, screen->params);
         char lead = ch[0], trail = ch[1];
         int offset = 3;
         offset *= 2;
@@ -638,25 +651,17 @@ void NameEntry_WriteGivenNameChar(NameEntry *screen, const char *ch)
         NameEntry_SetParam((ScreenState *)&screen->state, (NameRequest *)fullPtr);
         return;
     }
-    r.index = screen->params.index;
-    for (i = 0; i < 12; ++i)
-        r.givenName[i] = screen->params.givenName[i];
-    for (i = 0; i < 12; ++i)
-        r.familyName[i] = screen->params.familyName[i];
-    for (i = 0; i < 12; ++i)
-        r.nickName[i] = screen->params.nickName[i];
-    r.started = screen->params.started;
-    r.finished = screen->params.finished;
+    COPY_NAME_PARAMS(request, screen->params);
     char lead = ch[0], trail = ch[1];
-    r.givenName[2 * screen->givenCursor] = lead;
-    r.givenName[2 * screen->givenCursor + 1] = trail;
+    request.givenName[2 * screen->givenCursor] = lead;
+    request.givenName[2 * screen->givenCursor + 1] = trail;
     screen->givenCursor = next;
-    NameEntry_SetParam((ScreenState *)&screen->state, (NameRequest *)&r);
+    NameEntry_SetParam((ScreenState *)&screen->state, (NameRequest *)&request);
 }
 
 void NameEntry_WriteNickChar(NameEntry *screen, const char *ch)
 {
-    NameEntryParams r;
+    NameEntryParams request;
     int i;
     if (!ch)
         return;
@@ -665,15 +670,7 @@ void NameEntry_WriteNickChar(NameEntry *screen, const char *ch)
     int offset = 6;
     if (next >= 5) {
         NameEntryParams full;
-        full.index = screen->params.index;
-        for (i = 0; i < 12; ++i)
-            full.givenName[i] = screen->params.givenName[i];
-        for (i = 0; i < 12; ++i)
-            full.familyName[i] = screen->params.familyName[i];
-        for (i = 0; i < 12; ++i)
-            full.nickName[i] = screen->params.nickName[i];
-        full.started = screen->params.started;
-        full.finished = screen->params.finished;
+        COPY_NAME_PARAMS(full, screen->params);
         char lead = ch[0], trail = ch[1];
         NameEntryParams *fullPtr = &full;
         full.nickName[offset] = lead;
@@ -681,20 +678,12 @@ void NameEntry_WriteNickChar(NameEntry *screen, const char *ch)
         NameEntry_SetParam((ScreenState *)&screen->state, (NameRequest *)fullPtr);
         return;
     }
-    r.index = screen->params.index;
-    for (i = 0; i < 12; ++i)
-        r.givenName[i] = screen->params.givenName[i];
-    for (i = 0; i < 12; ++i)
-        r.familyName[i] = screen->params.familyName[i];
-    for (i = 0; i < 12; ++i)
-        r.nickName[i] = screen->params.nickName[i];
-    r.started = screen->params.started;
-    r.finished = screen->params.finished;
+    COPY_NAME_PARAMS(request, screen->params);
     char lead = ch[0], trail = ch[1];
-    r.nickName[2 * screen->nickCursor] = lead;
-    r.nickName[2 * screen->nickCursor + 1] = trail;
+    request.nickName[2 * screen->nickCursor] = lead;
+    request.nickName[2 * screen->nickCursor + 1] = trail;
     screen->nickCursor = next;
-    NameEntry_SetParam((ScreenState *)&screen->state, (NameRequest *)&r);
+    NameEntry_SetParam((ScreenState *)&screen->state, (NameRequest *)&request);
 }
 
 void NameEntry_DeleteFamilyNameChar(NameEntry *screen)
@@ -702,15 +691,7 @@ void NameEntry_DeleteFamilyNameChar(NameEntry *screen)
     if (screen->familyCursor >= 0) {
         NameEntryParams request;
         int i;
-        request.index = screen->params.index;
-        for (i = 0; i < 12; ++i)
-            request.givenName[i] = screen->params.givenName[i];
-        for (i = 0; i < 12; ++i)
-            request.familyName[i] = screen->params.familyName[i];
-        for (i = 0; i < 12; ++i)
-            request.nickName[i] = screen->params.nickName[i];
-        request.started = screen->params.started;
-        request.finished = screen->params.finished;
+        COPY_NAME_PARAMS(request, screen->params);
         memcpy(&request.familyName[screen->familyCursor * 2], g_NameEntryBlankChar, 2);
         --screen->familyCursor;
         screen->familyCursor = screen->familyCursor < 0 ? 0 : screen->familyCursor;
@@ -728,27 +709,19 @@ void NameEntry_DeleteGivenNameChar(NameScreen *screen)
         return;
     }
     {
-        NameRequest request;
+        NameRequest changed;
         int i;
-        request.index = screen->request.index;
-        for (i = 0; i < 12; ++i)
-            request.last[i] = screen->request.last[i];
-        for (i = 0; i < 12; ++i)
-            request.first[i] = screen->request.first[i];
-        for (i = 0; i < 12; ++i)
-            request.nick[i] = screen->request.nick[i];
-        request.x = screen->request.x;
-        request.y = screen->request.y;
-        memcpy(&request.last[screen->last * 2], g_NameEntryBlankChar, 2);
+        COPY_NAME_REQUEST(changed, screen->request);
+        memcpy(&changed.last[screen->last * 2], g_NameEntryBlankChar, 2);
         --screen->last;
         if (screen->last < 0) {
             screen->last = 0;
             NameEntry_DeleteFamilyNameChar((NameEntry *)screen);
-        } else if (screen->last == 3 && memcmp(&request.last[3], g_NameEntryBlankChar, 2) != 0) {
-            memcpy(&request.last[screen->last * 2], g_NameEntryBlankChar, 2);
+        } else if (screen->last == 3 && memcmp(&changed.last[3], g_NameEntryBlankChar, 2) != 0) {
+            memcpy(&changed.last[screen->last * 2], g_NameEntryBlankChar, 2);
             --screen->last;
         }
-        NameEntry_SetParam((ScreenState *)screen->state, &request);
+        NameEntry_SetParam((ScreenState *)screen->state, &changed);
         Se_Play(SE_CANCEL);
     }
 }
@@ -756,26 +729,18 @@ void NameEntry_DeleteGivenNameChar(NameScreen *screen)
 void NameEntry_DeleteNickChar(NameScreen *screen)
 {
     if (screen->nick >= 0) {
-        NameRequest request;
+        NameRequest changed;
         int i;
-        request.index = screen->request.index;
-        for (i = 0; i < 12; ++i)
-            request.last[i] = screen->request.last[i];
-        for (i = 0; i < 12; ++i)
-            request.first[i] = screen->request.first[i];
-        for (i = 0; i < 12; ++i)
-            request.nick[i] = screen->request.nick[i];
-        request.x = screen->request.x;
-        request.y = screen->request.y;
-        memcpy(&request.nick[screen->nick * 2], g_NameEntryBlankChar, 2);
+        COPY_NAME_REQUEST(changed, screen->request);
+        memcpy(&changed.nick[screen->nick * 2], g_NameEntryBlankChar, 2);
         --screen->nick;
         if (screen->nick < 0) {
             screen->nick = 0;
-        } else if (screen->nick == 3 && memcmp(&request.nick[3], g_NameEntryBlankChar, 2) != 0) {
-            memcpy(&request.nick[screen->nick * 2], g_NameEntryBlankChar, 2);
+        } else if (screen->nick == 3 && memcmp(&changed.nick[3], g_NameEntryBlankChar, 2) != 0) {
+            memcpy(&changed.nick[screen->nick * 2], g_NameEntryBlankChar, 2);
             --screen->nick;
         }
-        NameEntry_SetParam((ScreenState *)screen->state, &request);
+        NameEntry_SetParam((ScreenState *)screen->state, &changed);
         Se_Play(SE_CANCEL);
     }
 }
@@ -788,60 +753,36 @@ void NameEntry_MoveFamilyNameCursorRight(NameEntry *screen)
     else if (next >= 5)
         return;
     {
-        NameEntryParams r;
+        NameEntryParams request;
         int i;
         Se_Play(10);
-        r.index = screen->params.index;
-        for (i = 0; i < 12; ++i)
-            r.givenName[i] = screen->params.givenName[i];
-        for (i = 0; i < 12; ++i)
-            r.familyName[i] = screen->params.familyName[i];
-        for (i = 0; i < 12; ++i)
-            r.nickName[i] = screen->params.nickName[i];
-        r.started = screen->params.started;
-        r.finished = screen->params.finished;
+        COPY_NAME_PARAMS(request, screen->params);
         ++screen->familyCursor;
-        NameEntry_SetParam((ScreenState *)&screen->state, (NameRequest *)&r);
+        NameEntry_SetParam((ScreenState *)&screen->state, (NameRequest *)&request);
     }
 }
 
 void NameEntry_MoveGivenNameCursorRight(NameEntry *screen)
 {
     if (screen->givenCursor + 1 < 4) {
-        NameEntryParams r;
+        NameEntryParams request;
         int i;
         Se_Play(10);
-        r.index = screen->params.index;
-        for (i = 0; i < 12; ++i)
-            r.givenName[i] = screen->params.givenName[i];
-        for (i = 0; i < 12; ++i)
-            r.familyName[i] = screen->params.familyName[i];
-        for (i = 0; i < 12; ++i)
-            r.nickName[i] = screen->params.nickName[i];
-        r.started = screen->params.started;
-        r.finished = screen->params.finished;
+        COPY_NAME_PARAMS(request, screen->params);
         ++screen->givenCursor;
-        NameEntry_SetParam((ScreenState *)&screen->state, (NameRequest *)&r);
+        NameEntry_SetParam((ScreenState *)&screen->state, (NameRequest *)&request);
     }
 }
 
 void NameEntry_MoveNickCursorRight(NameEntry *screen)
 {
     if (screen->nickCursor + 1 < 4) {
-        NameEntryParams r;
+        NameEntryParams request;
         int i;
         Se_Play(10);
-        r.index = screen->params.index;
-        for (i = 0; i < 12; ++i)
-            r.givenName[i] = screen->params.givenName[i];
-        for (i = 0; i < 12; ++i)
-            r.familyName[i] = screen->params.familyName[i];
-        for (i = 0; i < 12; ++i)
-            r.nickName[i] = screen->params.nickName[i];
-        r.started = screen->params.started;
-        r.finished = screen->params.finished;
+        COPY_NAME_PARAMS(request, screen->params);
         ++screen->nickCursor;
-        NameEntry_SetParam((ScreenState *)&screen->state, (NameRequest *)&r);
+        NameEntry_SetParam((ScreenState *)&screen->state, (NameRequest *)&request);
     }
 }
 
@@ -885,16 +826,16 @@ typedef struct T {
 
 int NameEntry_GetScrollRows(NameEntry *entry)
 {
-    T t;
-    int r = 0;
-    t.a = 0;
-    t.b = 0;
-    if (NameEntry_FindKanjiRow(entry, (const char *)entry->kanjiKey, (unsigned int *)&t) == 1) {
-        int rowLength = CharTable_GetRowLength(entry->kanjiTable, t.a);
+    T found;
+    int rows = 0;
+    found.a = 0;
+    found.b = 0;
+    if (NameEntry_FindKanjiRow(entry, (const char *)entry->kanjiKey, (unsigned int *)&found) == 1) {
+        int rowLength = CharTable_GetRowLength(entry->kanjiTable, found.a);
         if (rowLength >= 100)
-            r = rowLength / 20 + (rowLength % 20 > 0) - 5;
+            rows = rowLength / 20 + (rowLength % 20 > 0) - 5;
     }
-    return r;
+    return rows;
 }
 
 const char *NameEntry_GetTabPart(NameEntry *nameEntry, int i)
@@ -920,15 +861,7 @@ void NameEntry_SetDefaultNames(NameScreen *screen)
     if (MenuInput_IsSelectPressed(1)) {
         NameRequest request;
         int i;
-        request.index = screen->request.index;
-        for (i = 0; i < 12; ++i)
-            request.last[i] = screen->request.last[i];
-        for (i = 0; i < 12; ++i)
-            request.first[i] = screen->request.first[i];
-        for (i = 0; i < 12; ++i)
-            request.nick[i] = screen->request.nick[i];
-        request.x = screen->request.x;
-        request.y = screen->request.y;
+        COPY_NAME_REQUEST(request, screen->request);
         sprintf(request.last, s_default_family_name);
         sprintf(request.first, s_default_given_name);
         if (request.index == 0)
@@ -981,23 +914,23 @@ static inline void FillKanjiTable(NameEntry *nameEntry)
     for (unsigned int i = 0; i < 70; i++) {
         char *text = (char *)Chunk_Find(&nameEntry->text, g_NameEntryTable[i].id);
         if (text) {
-            int len = strlen(text);
-            if (len >= 3) {
-                int k;
+            int length = strlen(text);
+            if (length >= 3) {
+                int size;
                 int count = 0, used = 0;
-                const char *p = text;
-                while (len - used != 0) {
-                    k = Length(*p);
-                    used += k;
-                    p += k;
+                const char *cursor = text;
+                while (length - used != 0) {
+                    size = Length(*cursor);
+                    used += size;
+                    cursor += size;
                     count++;
                 }
                 if (Table_NewRowOrFail((int *)nameEntry->kanjiTable, i, count) == 1) {
-                    char *q = text;
+                    char *source = text;
                     for (int j = 0; j < count; j++) {
-                        int k = Length(*q);
-                        CharTable_Set((int)nameEntry->kanjiTable, &q, i, j);
-                        q += k;
+                        int size = Length(*source);
+                        CharTable_Set((int)nameEntry->kanjiTable, &source, i, j);
+                        source += size;
                     }
                 }
             }
@@ -1098,63 +1031,63 @@ void NameEntry_UpdateGender(NameEntry *nameEntry)
     case 1:
         if (MenuInput_IsCirclePressed(3)) {
             NameEntry_SetPhase(&nameEntry->state, 3);
-            NameRequest r = (*(NameRequest *)&nameEntry->params);
-            if (r.index == 0)
+            NameRequest request = (*(NameRequest *)&nameEntry->params);
+            if (request.index == 0)
                 Layout_PlayMotion(&nameEntry->layout, 1, 1, 0);
             else
                 Layout_PlayMotion(&nameEntry->layout, 4, 1, 0);
         } else if (MenuInput_IsLPressed(0) || MenuInput_IsLeftPressed(0)) {
-            NameRequest r = (*(NameRequest *)&nameEntry->params);
-            if (r.index == 1) {
-                r.index = 0;
+            NameRequest request = (*(NameRequest *)&nameEntry->params);
+            if (request.index == 1) {
+                request.index = 0;
                 Layout_PlayMotion(&nameEntry->layout, 3, 1, 0);
-                NameEntry_SetParam(&nameEntry->state, &r);
+                NameEntry_SetParam(&nameEntry->state, &request);
                 NameEntry_SetPhase(&nameEntry->state, 2);
                 Se_Play(SE_CURSOR);
             }
         } else if (MenuInput_IsRPressed(0) || MenuInput_IsRightPressed(0)) {
-            NameRequest r = (*(NameRequest *)&nameEntry->params);
-            if (r.index == 0) {
-                r.index = 1;
+            NameRequest request = (*(NameRequest *)&nameEntry->params);
+            if (request.index == 0) {
+                request.index = 1;
                 Layout_PlayMotion(&nameEntry->layout, 2, 1, 0);
-                NameEntry_SetParam(&nameEntry->state, &r);
+                NameEntry_SetParam(&nameEntry->state, &request);
                 NameEntry_SetPhase(&nameEntry->state, 2);
                 Se_Play(SE_CURSOR);
             }
         }
         break;
     case 2: {
-        NameRequest r;
+        NameRequest request;
         int i;
-        r.index = nameEntry->params.index;
+        request.index = nameEntry->params.index;
         for (i = 0; i < 12; ++i)
-            r.last[i] = nameEntry->params.givenName[i];
+            request.last[i] = nameEntry->params.givenName[i];
         for (i = 0; i < 12; ++i)
-            r.first[i] = nameEntry->params.familyName[i];
+            request.first[i] = nameEntry->params.familyName[i];
         for (i = 0; i < 12; ++i)
-            r.nick[i] = nameEntry->params.nickName[i];
-        r.x = nameEntry->params.started;
-        r.y = nameEntry->params.finished;
-        NameRequest *pr = &r;
+            request.nick[i] = nameEntry->params.nickName[i];
+        request.x = nameEntry->params.started;
+        request.y = nameEntry->params.finished;
+        NameRequest *requestPtr = &request;
         int moved = 0;
         if (MenuInput_IsLPressed(0) || MenuInput_IsLeftPressed(0)) {
-            if (r.index == 1) {
+            if (request.index == 1) {
                 Layout_ReverseMotion(&nameEntry->layout);
-                r.index = 0;
+                request.index = 0;
                 moved = 1;
                 Se_Play(SE_CURSOR);
             }
         } else if (MenuInput_IsRPressed(0) || MenuInput_IsRightPressed(0)) {
-            if (r.index == 0) {
+            if (request.index == 0) {
                 Layout_ReverseMotion(&nameEntry->layout);
                 moved = 1;
-                r.index = moved;
+                request.index = moved;
                 Se_Play(SE_CURSOR);
             }
         }
         if (!moved && Layout_IsMotionStop(&nameEntry->layout) == 1)
             NameEntry_SetPhase(&nameEntry->state, 1);
-        NameEntry_SetParam(&nameEntry->state, &r);
+        NameEntry_SetParam(&nameEntry->state, &request);
         break;
     }
     case 3:
@@ -1172,17 +1105,17 @@ inline bool IsPressed(int button)
 
 inline void Edit(NameEntry *menu, bool &first)
 {
-    if (IsPressed(11) == 1) {
+    if (IsPressed(PAD_SQUARE) == 1) {
         if (first)
             NameEntry_DeleteFamilyNameChar(menu);
         else
             NameEntry_DeleteGivenNameChar((NameScreen *)menu);
-    } else if (IsPressed(6) == 1) {
+    } else if (IsPressed(PAD_L) == 1) {
         if (first)
             NameEntry_MoveFamilyNameCursorLeft(menu);
         else
             NameEntry_MoveGivenNameCursorLeft(menu);
-    } else if (IsPressed(7) == 1) {
+    } else if (IsPressed(PAD_R) == 1) {
         if (first)
             NameEntry_MoveFamilyNameCursorRight(menu);
         else
@@ -1205,7 +1138,7 @@ inline void Edit(NameEntry *menu, bool &first)
 void NameEntry_UpdateName(NameEntry *entry)
 {
     entry->tableOpen = 1;
-    bool first = !entry->edited;
+    bool isFamilyName = !entry->edited;
     switch (entry->state.phase) {
     case 0:
         if (NameEntry_IsPrevState(&entry->state, NameEntry_UpdateNick_method) == 1 ||
@@ -1232,22 +1165,22 @@ void NameEntry_UpdateName(NameEntry *entry)
             break;
         if (entry->tableMode != 3) {
             if (MenuInput_IsCirclePressed(-1) && entry->column) {
-                if (first)
+                if (isFamilyName)
                     NameEntry_WriteFamilyNameChar(entry, NameEntry_GetTableChar(entry, entry->tableMode));
                 else
                     NameEntry_WriteGivenNameChar(entry, NameEntry_GetTableChar(entry, entry->tableMode));
             } else {
-                Edit(entry, first);
+                Edit(entry, isFamilyName);
             }
         } else {
             char *pressedKanji = NameEntry_GetPressedKanji(entry);
             if (pressedKanji) {
-                if (first)
+                if (isFamilyName)
                     NameEntry_WriteFamilyNameChar(entry, pressedKanji);
                 else
                     NameEntry_WriteGivenNameChar(entry, pressedKanji);
             } else {
-                Edit(entry, first);
+                Edit(entry, isFamilyName);
             }
         }
         break;
@@ -1277,29 +1210,29 @@ void NameEntry_UpdateName(NameEntry *entry)
         NameEntry_SetState(&entry->state, NameEntry_UpdateMessage_method, 0);
         break;
     }
-    if (first) {
+    if (isFamilyName) {
         entry->cursorOffset.x = entry->familyCursor * 18.0f;
         entry->cursorOffset.y = 0.0f;
     } else {
-        int n = entry->givenCursor;
-        if (n >= 4)
-            n = 3;
-        entry->cursorOffset.x = n * 18 + 80;
+        int column = entry->givenCursor;
+        if (column >= 4)
+            column = 3;
+        entry->cursorOffset.x = column * 18 + 80;
         entry->cursorOffset.y = 0.0f;
     }
 }
 
 inline bool Edit(NameEntry *entry)
 {
-    if (IsPressed(11) == true) {
+    if (IsPressed(PAD_SQUARE) == true) {
         NameEntry_DeleteNickChar((NameScreen *)entry);
         return true;
     }
-    if (IsPressed(7) == true) {
+    if (IsPressed(PAD_R) == true) {
         NameEntry_MoveNickCursorRight(entry);
         return true;
     }
-    if (IsPressed(6) == true) {
+    if (IsPressed(PAD_L) == true) {
         NameEntry_MoveNickCursorLeft(entry);
         return true;
     }
@@ -1325,8 +1258,8 @@ inline bool Edit(NameEntry *entry)
 
 void NameEntry_UpdateNick(NameEntry *menu)
 {
-    int estate = menu->state.phase;
-    switch (estate) {
+    int phase = menu->state.phase;
+    switch (phase) {
     case 0:
         if (NameEntry_IsPrevState(&menu->state, NameEntry_UpdateMessage_method) == 1 ||
             NameEntry_IsPrevState(&menu->state, NameEntry_UpdateConfirm_method) == 1) {
@@ -1370,12 +1303,12 @@ void NameEntry_UpdateNick(NameEntry *menu)
             NameEntry_SetState(&menu->state, NameEntry_UpdateConfirm_method, 0);
         break;
     }
-    int n = menu->nickCursor;
-    if (n >= 4)
-        n = 3;
-    menu->cursorOffset.x = n * 18.0f;
+    int column = menu->nickCursor;
+    if (column >= 4)
+        column = 3;
+    menu->cursorOffset.x = column * 18.0f;
     menu->cursorOffset.y = 0.0f;
-    menu->tableOpen = (estate >= 0) & (estate < 5);
+    menu->tableOpen = (phase >= 0) & (phase < 5);
 }
 
 void NameEntry_UpdateConfirm(NameEntry *nameEntry)
@@ -1384,15 +1317,15 @@ void NameEntry_UpdateConfirm(NameEntry *nameEntry)
     case 0:
         Layout *layout = &nameEntry->layout;
         Layout_ShowPartNamed(layout, s_select_base_add, 0);
-        void *t = (void *)StringList_Find(nameEntry->strings, -1);
-        char *w = (char *)&nameEntry->dialog;
-        PopupDialog_SetMode((PopupDialog *)w, 4);
-        PopupDialog_SetNoPause((PopupDialog *)w, 0);
-        PopupDialog_SetLayer((PopupDialog *)w, 1);
-        PopupDialog_SetText((PopupDialog *)w, (const char *)t, 0);
+        void *text = (void *)StringList_Find(nameEntry->strings, -1);
+        char *dialog = (char *)&nameEntry->dialog;
+        PopupDialog_SetMode((PopupDialog *)dialog, 4);
+        PopupDialog_SetNoPause((PopupDialog *)dialog, 0);
+        PopupDialog_SetLayer((PopupDialog *)dialog, 1);
+        PopupDialog_SetText((PopupDialog *)dialog, (const char *)text, 0);
         Pos2W pos(-96.0f, 35.0f);
         (*(Pos2W *)&nameEntry->dialog.offset) = pos;
-        PopupDialog_SetHideDim((PopupDialog *)w, 1);
+        PopupDialog_SetHideDim((PopupDialog *)dialog, 1);
         nameEntry->dialog.yesSound = 4;
         nameEntry->dialog.noSound = 3;
         Layout_PlayMotion(layout, 5, 1, 0);
@@ -1413,26 +1346,26 @@ void NameEntry_UpdateConfirm(NameEntry *nameEntry)
         }
         break;
     case 3:
-        char *seq = (char *)&nameEntry->state;
-        NameEntry_SetPhase((ScreenState *)seq, 5);
-        NameRequest r = (*(NameRequest *)&nameEntry->params);
-        r.x = 1;
-        NameEntry_SetParam((ScreenState *)seq, &r);
+        char *state = (char *)&nameEntry->state;
+        NameEntry_SetPhase((ScreenState *)state, 5);
+        NameRequest request = (*(NameRequest *)&nameEntry->params);
+        request.x = 1;
+        NameEntry_SetParam((ScreenState *)state, &request);
         break;
     case 4:
         if (Layout_IsMotionStop(&nameEntry->layout) == 1)
             NameEntry_SetPhase(&nameEntry->state, 5);
         break;
     case 5: {
-        NameRequest r = (*(NameRequest *)&nameEntry->params);
-        if (r.x) {
+        NameRequest request = (*(NameRequest *)&nameEntry->params);
+        if (request.x) {
             Layout_ShowPartNamed(&nameEntry->layout, s_select_base_add, 0);
             NameEntry_SetState(&nameEntry->state, NameEntry_UpdateFinish_method, 0);
         } else {
             Layout_ShowPartNamed(&nameEntry->layout, s_select_base_add, 1);
             NameEntry_SetState(&nameEntry->state, NameEntry_UpdateNick_method, 0);
         }
-        NameEntry_SetParam(&nameEntry->state, &r);
+        NameEntry_SetParam(&nameEntry->state, &request);
         break;
     }
     }
@@ -1460,35 +1393,35 @@ struct UpdateFinishH {
 
 void NameEntry_UpdateFinish(NameEntry *entry)
 {
-    NameRequest r;
+    NameRequest request;
     switch (entry->state.phase) {
     case 0:
         Layout_PlayMotion(&entry->layout, 6, 0, 0);
         NameEntry_SetPhase(&entry->state, 1);
         break;
     case 1:
-        UpdateFinishH l;
-        l.p = &entry->layout;
-        int isMotionStop = Layout_IsMotionStop((Layout *)l.p);
-        Layout *layout = (Layout *)l.p;
+        UpdateFinishH held;
+        held.p = &entry->layout;
+        int isMotionStop = Layout_IsMotionStop((Layout *)held.p);
+        Layout *layout = (Layout *)held.p;
         if (isMotionStop == 1) {
             Layout_SetFlags(layout, g_LayoutHidden);
             NameEntry_SetPhase(&entry->state, 2);
         }
         break;
     case 2:
-        r = (*(NameRequest *)&entry->params);
-        r.y = 1;
-        NameEntry_SetParam(&entry->state, &r);
+        request = (*(NameRequest *)&entry->params);
+        request.y = 1;
+        NameEntry_SetParam(&entry->state, &request);
         Save *save = &g_Save;
         Names *familyName = (Names *)save->familyName;
-        Save_SetPlayer(r.index);
-        TRIM(r.first) TRIM(r.last) TRIM(r.nick) memcpy(familyName->a, r.first, 12);
-        memcpy(familyName->b, r.last, 12);
-        memcpy(familyName->c, r.nick, 12);
-        int idx = r.index != 0;
-        save->playerId = idx;
-        switch (idx) {
+        Save_SetPlayer(request.index);
+        TRIM(request.first) TRIM(request.last) TRIM(request.nick) memcpy(familyName->a, request.first, 12);
+        memcpy(familyName->b, request.last, 12);
+        memcpy(familyName->c, request.nick, 12);
+        int playerId = request.index != 0;
+        save->playerId = playerId;
+        switch (playerId) {
         case 0:
             save->costumePart0 = 0;
             save->costumePart1 = 0;
@@ -1504,7 +1437,7 @@ void NameEntry_UpdateFinish(NameEntry *entry)
             save->legColor = 0;
             break;
         }
-        int index = CharaParam_FindIndex(idx);
+        int index = CharaParam_FindIndex(playerId);
         MasterParam_Copy((MasterParam *)&save->masterId, index);
         break;
     }
@@ -1520,9 +1453,9 @@ extern const ScreenStateFunc NameEntry_UpdateMessage_method;
 extern int g_NameEntryCursorReady;
 extern Vec2 g_NameEntryCursorStep;
 
-inline void SetupBar(NameEntry *entry, float x, float y, float z)
+inline void SetupScrollBarAt(NameEntry *entry, float x, float y, float height)
 {
-    ScrollBar_Setup(&entry->scrollBar, x, y, z, 0xFFB2E463, 0xFF323800);
+    ScrollBar_Setup(&entry->scrollBar, x, y, height, 0xFFB2E463, 0xFF323800);
 }
 
 bool NameEntry_UpdateCursor(NameEntry *entry)
@@ -1539,7 +1472,7 @@ bool NameEntry_UpdateCursor(NameEntry *entry)
                     Layout_SetPartOffsetNamed(&entry->layout, s_tab_add, (const Vec2 *)&offset);
                     (*(CursorPair *)&entry->prevColumn) = (*(CursorPair *)&entry->column);
                     Se_Play(SE_CONFIRM);
-                    SetupBar(entry, 101.0f, 0.0f, 0.0f);
+                    SetupScrollBarAt(entry, 101.0f, 0.0f, 0.0f);
                     return true;
                 }
             }
@@ -1547,7 +1480,7 @@ bool NameEntry_UpdateCursor(NameEntry *entry)
             if (entry->tableMode == 3) {
                 entry->tableMode = 0;
                 (*(CursorPair *)&entry->column) = (*(CursorPair *)&entry->savedColumn);
-                SetupBar(entry, 101.0f, 0.0f, 0.0f);
+                SetupScrollBarAt(entry, 101.0f, 0.0f, 0.0f);
                 Se_Play(6);
                 return true;
             } else if (entry->tableMode == 0) {
@@ -1567,9 +1500,9 @@ bool NameEntry_UpdateCursor(NameEntry *entry)
                         int rowLength = CharTable_GetRowLength(entry->kanjiTable, found.x);
                         int rows = rowLength / 20 + (rowLength % 20 > 0);
                         if (rows >= 6)
-                            SetupBar(entry, 101.0f, rows * 17.6f, rows);
+                            SetupScrollBarAt(entry, 101.0f, rows * 17.6f, rows);
                         else
-                            SetupBar(entry, 101.0f, 0.0f, 0.0f);
+                            SetupScrollBarAt(entry, 101.0f, 0.0f, 0.0f);
                         (*(CursorPair *)&entry->savedColumn) = (*(CursorPair *)&entry->column);
                         entry->column = 1;
                         entry->tab = 0;
@@ -1583,7 +1516,7 @@ bool NameEntry_UpdateCursor(NameEntry *entry)
             if (entry->tableMode == 3) {
                 entry->tableMode = 0;
                 (*(CursorPair *)&entry->column) = (*(CursorPair *)&entry->savedColumn);
-                SetupBar(entry, 101.0f, 0.0f, 0.0f);
+                SetupScrollBarAt(entry, 101.0f, 0.0f, 0.0f);
                 Se_Play(SE_CANCEL);
                 return true;
             }
@@ -1599,9 +1532,9 @@ inline Pos2W Add(const Pos2W &pos, const Pos2W &b)
     return t;
 }
 
-inline void AddTo(Pos2W &pos, const Pos2W &b)
+inline void AddDelta(Pos2W &pos, const Pos2W &delta)
 {
-    pos = Add(pos, b);
+    pos = Add(pos, delta);
 }
 
 inline void SetRgb(LayoutColor &color, int r, int g, int b)
@@ -1611,7 +1544,7 @@ inline void SetRgb(LayoutColor &color, int r, int g, int b)
     color.rgba[2] = b;
 }
 
-inline void AddP(Pos2W *delta, const Pos2W *source)
+inline void AddDeltaPtr(Pos2W *delta, const Pos2W *source)
 {
     *delta = Add(*delta, *source);
 }
@@ -1645,7 +1578,7 @@ static inline void ClearCharacter(char *text)
 
 static inline void MoveToNextColumn(Pos2W &pos, Pos2W &first)
 {
-    AddP(&pos, &g_NameEntryTablePos0);
+    AddDeltaPtr(&pos, &g_NameEntryTablePos0);
     pos.y = first.y;
 }
 
@@ -1716,7 +1649,7 @@ void NameEntry_DrawTable(NameEntry *entry, bool unusedOpen, void *unusedOffset)
                         Layout_DrawText(&entry->layout, (const Vec2 *)&rowPos, (const Vec2 *)&g_NameEntryTablePos2,
                             text, color1.word, 0, 3);
                 }
-                AddTo(rowPos, g_NameEntryTablePos1);
+                AddDelta(rowPos, g_NameEntryTablePos1);
             }
             MoveToNextColumn(rowPos, tablePos);
         }
@@ -1750,7 +1683,7 @@ void NameEntry_DrawTable(NameEntry *entry, bool unusedOpen, void *unusedOffset)
                         Layout_DrawText(&entry->layout, (const Vec2 *)&rowPos, (const Vec2 *)&g_NameEntryTablePos2,
                             text, color2.word, 0, 3);
                 }
-                AddTo(rowPos, g_NameEntryTablePos1);
+                AddDelta(rowPos, g_NameEntryTablePos1);
             }
             MoveToNextColumn(rowPos, tablePos);
         }
@@ -1764,18 +1697,18 @@ void NameEntry_StaticInit(void)
 }
 
 extern "C" {
-StateOf<NameEntryParams> *NameEntryState_Ctor(StateOf<NameEntryParams> *s)
+StateOf<NameEntryParams> *NameEntryState_Ctor(StateOf<NameEntryParams> *owner)
 {
-    s->state.current = NameEntry_NoState_method;
-    s->state.previous = NameEntry_NoState_method;
-    s->state.phase = 0;
-    s->params.index = 0;
-    memset(s->params.givenName, 0, sizeof(s->params.givenName));
-    memset(s->params.familyName, 0, sizeof(s->params.familyName));
-    memset(s->params.nickName, 0, sizeof(s->params.nickName));
-    s->params.started = 0;
-    s->params.finished = 0;
-    return s;
+    owner->state.current = NameEntry_NoState_method;
+    owner->state.previous = NameEntry_NoState_method;
+    owner->state.phase = 0;
+    owner->params.index = 0;
+    memset(owner->params.givenName, 0, sizeof(owner->params.givenName));
+    memset(owner->params.familyName, 0, sizeof(owner->params.familyName));
+    memset(owner->params.nickName, 0, sizeof(owner->params.nickName));
+    owner->params.started = 0;
+    owner->params.finished = 0;
+    return owner;
 }
 }
 

@@ -10,6 +10,7 @@
 #include "game/field_map.h"
 #include "game/field_map_funcs.h"
 #include "game/pak_funcs.h"
+#include "game/chara_ids.h"
 
 extern "C" {
 extern const char s_pack_0000_btl_cmn_eft[1], s_pack_0001_btl_s_d_mot[1], s_pack_0001_btl_s_mot[1];
@@ -261,17 +262,17 @@ short BattleEffectLoader_FindHouguFieldId(int unused, int slot)
         for (; i < 4; i++, p++) {
             int id = *p;
             if (id != -1 && i == slot) {
-                if (id == 0x11)
+                if (id == CHARA_SABER)
                     return 0xAA;
-                if (id == 0x12)
+                if (id == CHARA_ARCHER)
                     return 0xAB;
-                if (id == 0x13)
+                if (id == CHARA_CASTER)
                     return 0xAC;
-                if (id == 0x14)
+                if (id == CHARA_GILGAMESH)
                     return 0xAD;
-                if (id == 0x21)
+                if (id == CHARA_ARCHER_3)
                     return 0xAE;
-                if (id == 0x2D)
+                if (id == CHARA_CASTER_3)
                     return 0xAF;
             }
         }

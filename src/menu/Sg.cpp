@@ -92,24 +92,24 @@ extern const ScreenStateFunc Sg_UpdateOpen_method, Sg_LoadAssets_method, Sg_Unlo
 void *Sg_MakeDatPath(Osioki *osioki, int unused)
 {
     Osioki *sg = osioki;
-    int result = (int)Osioki_GetCharaCode(sg, sg->charaId);
-    if (result == 0) {
+    int charaCode = (int)Osioki_GetCharaCode(sg, sg->charaId);
+    if (charaCode == 0) {
         return 0;
     }
     memset(&g_SgDatPath, 0, 0x40);
-    sprintf((char *)&g_SgDatPath, (const char *)&s_ssg_s_dat, &s_interface_sg, result);
+    sprintf((char *)&g_SgDatPath, (const char *)&s_ssg_s_dat, &s_interface_sg, charaCode);
     return (&g_SgDatPath);
 }
 
 void *Sg_MakeTxbPath(Osioki *osioki, int unused)
 {
     Osioki *sg = osioki;
-    int result = (int)Osioki_GetCharaCode(sg, sg->charaId);
-    if (result == 0) {
+    int charaCode = (int)Osioki_GetCharaCode(sg, sg->charaId);
+    if (charaCode == 0) {
         return 0;
     }
     memset(&g_SgTxbPath, 0, 0x40);
-    sprintf((char *)&g_SgTxbPath, (const char *)&s_ssg_s_txb, &s_interface_sg, result);
+    sprintf((char *)&g_SgTxbPath, (const char *)&s_ssg_s_txb, &s_interface_sg, charaCode);
     return (&g_SgTxbPath);
 }
 
@@ -362,65 +362,65 @@ void Sg_RefreshListParts(Sg *sg)
     Sg_BuildRings(sg);
 }
 
-void Sg_RefreshUnlockedList(Sg *screen)
+void Sg_RefreshUnlockedList(Sg *sg)
 {
-    Sg_BuildRings(screen);
-    int count = Sg_CountUnlocked(screen) - 1;
+    Sg_BuildRings(sg);
+    int count = Sg_CountUnlocked(sg) - 1;
     int j;
     for (j = 0; j < count; ++j) {
-        IntRing_RotateBack((IntRing *)&screen->rings);
-        IntRing_RotateBack(&screen->rings[1]);
+        IntRing_RotateBack((IntRing *)&sg->rings);
+        IntRing_RotateBack(&sg->rings[1]);
     }
-    int size = IntRing_GetOffset(&screen->rings[3]);
-    int target = 9 - Sg_CountUnlocked(screen);
-    while (size != target) {
-        IntRing_RotateForward(&screen->rings[3]);
-        size = IntRing_GetOffset(&screen->rings[3]);
+    int offset = IntRing_GetOffset(&sg->rings[3]);
+    int target = 9 - Sg_CountUnlocked(sg);
+    while (offset != target) {
+        IntRing_RotateForward(&sg->rings[3]);
+        offset = IntRing_GetOffset(&sg->rings[3]);
     }
     unsigned i;
     for (i = 0; i < 8; ++i) {
         int id = 0;
-        if (IntRing_Get(&screen->rings[3], &id, i + 1)) {
+        if (IntRing_Get(&sg->rings[3], &id, i + 1)) {
             const char *part = g_SgListParts[i + 1][0];
-            int value = Sg_GetEntryImage(screen, id);
-            Layout_SetPartNamed(&screen->layout, part, value);
+            int value = Sg_GetEntryImage(sg, id);
+            Layout_SetPartNamed(&sg->layout, part, value);
         }
     }
 }
 
 void Sg_BuildRings(Sg *sg)
 {
-    int n, k;
+    int count, placed;
     Sg_GetServantImage(sg);
     IntRing_Clear(&sg->rings);
     IntRing_NewOrFail((IntRing *)&sg->rings, 9);
     for (int i = 0; i < 9; i++) {
-        int id = 0x2580001;
-        IntRing_Set((IntRing *)&sg->rings, &id, i);
+        int image = 0x2580001;
+        IntRing_Set((IntRing *)&sg->rings, &image, i);
     }
-    n = sg->list.count;
-    k = 0;
-    for (int i = 0; i < n; i++) {
-        int id = sg->list.images[i];
-        if (id == 0x2580018) {
-            IntRing_Set((IntRing *)&sg->rings, &id, 0);
+    count = sg->list.count;
+    placed = 0;
+    for (int i = 0; i < count; i++) {
+        int image = sg->list.images[i];
+        if (image == 0x2580018) {
+            IntRing_Set((IntRing *)&sg->rings, &image, 0);
         } else {
-            IntRing_Set((IntRing *)&sg->rings, &id, 8 - k);
-            k++;
+            IntRing_Set((IntRing *)&sg->rings, &image, 8 - placed);
+            placed++;
         }
     }
     IntRing_Clear(&sg->rings[1]);
     IntRing_NewOrFail(&sg->rings[1], 9);
     for (int i = 0; i < 9; i++) {
-        int id = 0x2580001;
-        IntRing_Set(&sg->rings[1], &id, i);
+        int image = 0x2580001;
+        IntRing_Set(&sg->rings[1], &image, i);
     }
-    int n2 = sg->list.count;
-    int k2 = 0;
-    for (int i = 0; i < n2; i++) {
-        int id = sg->list.images[i];
-        IntRing_Set(&sg->rings[1], &id, 8 - k2);
-        k2++;
+    int count2 = sg->list.count;
+    int placed2 = 0;
+    for (int i = 0; i < count2; i++) {
+        int image = sg->list.images[i];
+        IntRing_Set(&sg->rings[1], &image, 8 - placed2);
+        placed2++;
     }
 }
 
@@ -489,61 +489,61 @@ SgItem *Sg_GetUnlockedEntryLayout(Sg *state, int id)
     return 0;
 }
 
-Layout *Sg_GetEntryLayout(Sg *screen, int kind)
+Layout *Sg_GetEntryLayout(Sg *sg, int kind)
 {
     if (!((int *)&g_SgFiles)[2])
         return 0;
     if (kind == 6) {
         switch (g_Save.chosenServantId) {
         case CHARA_SABER: {
-            Layout *base = ((Layout *)&screen->items);
+            Layout *base = ((Layout *)&sg->items);
             return base + 8;
         }
         case CHARA_ARCHER: {
-            Layout *base = ((Layout *)&screen->items);
+            Layout *base = ((Layout *)&sg->items);
             return base + 9;
         }
         case CHARA_CASTER: {
-            Layout *base = ((Layout *)&screen->items);
+            Layout *base = ((Layout *)&sg->items);
             return base + 10;
         }
         case CHARA_GILGAMESH: {
-            Layout *base = ((Layout *)&screen->items);
+            Layout *base = ((Layout *)&sg->items);
             return base + 11;
         }
         }
     } else {
         switch (kind) {
         case 0: {
-            Layout *base = ((Layout *)&screen->items);
+            Layout *base = ((Layout *)&sg->items);
             return base + 0;
         }
         case 1: {
-            Layout *base = ((Layout *)&screen->items);
+            Layout *base = ((Layout *)&sg->items);
             return base + 1;
         }
         case 2: {
-            Layout *base = ((Layout *)&screen->items);
+            Layout *base = ((Layout *)&sg->items);
             return base + 2;
         }
         case 3: {
-            Layout *base = ((Layout *)&screen->items);
+            Layout *base = ((Layout *)&sg->items);
             return base + 3;
         }
         case 4: {
-            Layout *base = ((Layout *)&screen->items);
+            Layout *base = ((Layout *)&sg->items);
             return base + 4;
         }
         case 5: {
-            Layout *base = ((Layout *)&screen->items);
+            Layout *base = ((Layout *)&sg->items);
             return base + 5;
         }
         case 7: {
-            Layout *base = ((Layout *)&screen->items);
+            Layout *base = ((Layout *)&sg->items);
             return base + 6;
         }
         case 8: {
-            Layout *base = ((Layout *)&screen->items);
+            Layout *base = ((Layout *)&sg->items);
             return base + 7;
         }
         }
@@ -599,22 +599,22 @@ void *Sg_GetEntryText(int sg, int row, int column)
 
 int Sg_GetServantImage(Sg *sg)
 {
-    int r = -1;
+    int image = -1;
     switch (g_Save.chosenServantId) {
     case CHARA_SABER:
-        r = 0x2580012;
+        image = 0x2580012;
         break;
     case CHARA_ARCHER:
-        r = 0x2580008;
+        image = 0x2580008;
         break;
     case CHARA_CASTER:
-        r = 0x258001A;
+        image = 0x258001A;
         break;
     case CHARA_GILGAMESH:
-        r = 0x258000A;
+        image = 0x258000A;
         break;
     }
-    return r;
+    return image;
 }
 
 int Sg_GetEntryImage(Sg *sg, int index)
@@ -647,15 +647,15 @@ int Sg_GetEntryImage(Sg *sg, int index)
 int Sg_GetSelectedUnlockedIndex(Sg *sg)
 {
     SgParams *sgParams = &sg->params;
-    unsigned k = sgParams->entry;
-    if ((int)k < 0)
+    unsigned wanted = sgParams->entry;
+    if ((int)wanted < 0)
         return 9;
-    unsigned n = 0;
+    unsigned unlocked = 0;
     for (int i = 0; i < 9; i++) {
         if (Sg_IsUnlocked((int)sg, i)) {
-            if (n == k)
+            if (unlocked == wanted)
                 return i;
-            n++;
+            unlocked++;
         }
     }
     return 9;
@@ -664,25 +664,25 @@ int Sg_GetSelectedUnlockedIndex(Sg *sg)
 int Sg_GetSelectedEntry(Sg *sg)
 {
     SgParams *sgParams = &sg->params;
-    unsigned k = sgParams->entry;
-    if ((int)k < 0)
+    unsigned wanted = sgParams->entry;
+    if ((int)wanted < 0)
         return 9;
-    unsigned n = 0;
+    unsigned unlocked = 0;
     for (int i = 0; i < 9; i++) {
         if (Sg_IsUnlocked((int)sg, i)) {
-            if (n == k)
+            if (unlocked == wanted)
                 return i;
-            n++;
+            unlocked++;
         }
     }
     return 9;
 }
 
-void Sg_PositionProfileIcons(Sg *panel)
+void Sg_PositionProfileIcons(Sg *sg)
 {
     const char *part = 0;
-    SgParams *state = &panel->params;
-    switch (state->menuRow) {
+    SgParams *params = &sg->params;
+    switch (params->menuRow) {
     case 0:
         part = s_profile;
         break;
@@ -701,13 +701,13 @@ void Sg_PositionProfileIcons(Sg *panel)
     }
     if (part) {
         Pos2W pos(0.0f, 0.0f);
-        Layout_GetPartPos(&panel->profileLayout, Layout_FindPart(&panel->profileLayout, part), (Vec2 *)&pos);
-        LayoutColor color = Layout_GetPartColorNamed(&panel->profileLayout, part);
-        int count = panel->profileBarLayout.partCount;
+        Layout_GetPartPos(&sg->profileLayout, Layout_FindPart(&sg->profileLayout, part), (Vec2 *)&pos);
+        LayoutColor color = Layout_GetPartColorNamed(&sg->profileLayout, part);
+        int count = sg->profileBarLayout.partCount;
         for (int i = 0; i < count; i++) {
-            Layout_SetPartAlpha(&panel->profileBarLayout, i, color);
+            Layout_SetPartAlpha(&sg->profileBarLayout, i, color);
         }
-        *(Pos2W *)&panel->profileBarLayout.pos = pos;
+        *(Pos2W *)&sg->profileBarLayout.pos = pos;
     }
 }
 
@@ -715,33 +715,33 @@ int Sg_GetVoiceGroup(int unused, int kind)
 {
     switch (kind) {
     case 0:
-        return 2;
+        return CHARA_RIN;
     case 1:
-        return 3;
+        return CHARA_RANI;
     case 2:
-        return 0x22;
+        return CHARA_PASSIONLIP;
     case 3:
-        return 0xF;
+        return CHARA_JINAKO;
     case 4:
-        return 0x24;
+        return CHARA_ELIZABETH;
     case 5:
-        return 0x23;
+        return CHARA_MELTLILITH;
     case 6:
         switch (g_Save.chosenServantId) {
         case CHARA_SABER:
-            return 0x11;
+            return CHARA_SABER;
         case CHARA_ARCHER:
-            return 0x12;
+            return CHARA_ARCHER;
         case CHARA_CASTER:
-            return 0x13;
+            return CHARA_CASTER;
         case CHARA_GILGAMESH:
-            return 0x14;
+            return CHARA_GILGAMESH;
         }
         break;
     case 7:
-        return 0x20;
+        return CHARA_BB_MOONCANCER;
     case 8:
-        return 0x28;
+        return CHARA_KIARA;
     }
     return -1;
 }
@@ -763,8 +763,8 @@ extern VG g_SgVoices[12];
 
 inline void PlayVoice(int id)
 {
-    int z = 0;
-    Sound_PlayVoice(g_Sound, id, 1, z, 0, 0x7F);
+    int resume = 0;
+    Sound_PlayVoice(g_Sound, id, 1, resume, 0, 0x7F);
 }
 
 void Sg_PlayVoice(void *sg, int voice)
@@ -784,9 +784,9 @@ void Sg_PlayVoice(void *sg, int voice)
 
 struct MenuState;
 
-char *Sg_GetCharaPakName(Sg *menu, int entry)
+char *Sg_GetCharaPakName(Sg *sg, int entry)
 {
-    if (Sg_IsUnlocked((int)(menu), entry) != 0) {
+    if (Sg_IsUnlocked((int)(sg), entry) != 0) {
         switch (entry) {
         case 8:
             return s_pack_sg_chr_kia;
@@ -928,14 +928,14 @@ static inline void DrawProfileLayouts(Sg *screen)
     }
 }
 
-static inline void PlaceListFrame(Sg *screen, float off, Pos2W &p, int &row, Pos2W &r)
+static inline void PlaceListFrame(Sg *screen, float scroll, Pos2W &listPos, int &row, Pos2W &framePos)
 {
-    Layout_GetPartPos(&screen->layout, Layout_FindPart(&screen->layout, g_SgFrameParts[row]), (Vec2 *)&r);
-    r.y -= off;
-    r.y += row * 21.0f;
-    Layout_SetPartPos(&screen->layout, Layout_FindPart(&screen->layout, g_SgFrameParts[row]), (const Vec2 *)&r);
+    Layout_GetPartPos(&screen->layout, Layout_FindPart(&screen->layout, g_SgFrameParts[row]), (Vec2 *)&framePos);
+    framePos.y -= scroll;
+    framePos.y += row * 21.0f;
+    Layout_SetPartPos(&screen->layout, Layout_FindPart(&screen->layout, g_SgFrameParts[row]), (const Vec2 *)&framePos);
     Layout_ShowPartNamed(&screen->layout, g_SgFrameParts[row], 1);
-    p.y += 21.0f;
+    listPos.y += 21.0f;
     row++;
 }
 
@@ -1101,9 +1101,9 @@ void Sg_DrawProfile(Sg *screen)
 
 #undef TEXT_PAGE
 
-void Sg_LoadAssets(Sg *menu)
+void Sg_LoadAssets(Sg *sg)
 {
-    int step = menu->state.phase;
+    int step = sg->state.phase;
     switch (step) {
     case 0: {
         g_SgFiles.general.data = 0;
@@ -1125,53 +1125,53 @@ void Sg_LoadAssets(Sg *menu)
             !ResTable_Add(s_interface_sg_sgselect_mob, 0x429) || !ResTable_Add(s_interface_sg_sg_prof_mob, 0x42A) ||
             !ResTable_Add(s_interface_sg_sg_details_mob, 0x42B) || !ResTable_Add(s_interface_sg_sg_mot_mob_2, 0x42D) ||
             !TexBank_Load((char *)s_interface_sg_sgselect_tex_txb, 0x258, 0)) {
-            Sg_SetState(&menu->state, Sg_Unload_method, 0);
+            Sg_SetState(&sg->state, Sg_Unload_method, 0);
             break;
         }
         if (!LayoutRes_CenterScripts(0x429) || !LayoutRes_CenterScripts(0x42A) || !LayoutRes_CenterScripts(0x42B)) {
-            Sg_SetState(&menu->state, Sg_Unload_method, 0);
+            Sg_SetState(&sg->state, Sg_Unload_method, 0);
             return;
         }
-        Sg_SetPhase(&menu->state, 1);
+        Sg_SetPhase(&sg->state, 1);
         break;
     }
     case 1: {
         g_SgFiles.records.size = 0;
         g_SgFiles.records.data = File_Load(s_interface_sg_0000_bin, 0, (int *)&g_SgFiles.records.size, -1, 0, 0);
-        ScreenState *sequence = &menu->state;
+        ScreenState *state = &sg->state;
         const unsigned char *file = static_cast<const unsigned char *>(g_SgFiles.records.data);
         if (!file || !g_SgFiles.records.size) {
-            Sg_SetState(sequence, Sg_Unload_method, 0);
+            Sg_SetState(state, Sg_Unload_method, 0);
             break;
         }
         if (g_SgFiles.records.size / sizeof(SgItem) != 12) {
-            Sg_SetState(sequence, Sg_Unload_method, 0);
+            Sg_SetState(state, Sg_Unload_method, 0);
             break;
         }
         const unsigned char *source = file;
         int index = 0;
-        SgItem *destination = menu->items;
+        SgItem *destination = sg->items;
         do {
             memcpy(destination, source, sizeof(SgItem));
             ++index;
             source += sizeof(SgItem);
             ++destination;
         } while (index < 12);
-        Sg_SetState(sequence, Sg_UpdateOpen_method, 0);
+        Sg_SetState(state, Sg_UpdateOpen_method, 0);
         break;
     }
     }
 }
 
-inline void Finish(Sg *sg, SgParams *cur, void *asset)
+inline void ShowLoadedImage(Sg *sg, SgParams *params, void *asset)
 {
     if (SgAsset_IsLoaded(&sg->asset)) {
-        if (!cur->imageShown) {
+        if (!params->imageShown) {
             Layout_SetPartNamed(&sg->layout, s_chr_img, sg->asset.bank << 16);
-            cur->imageShown = 1;
+            params->imageShown = 1;
         }
     } else {
-        cur->imageShown = 0;
+        params->imageShown = 0;
     }
 }
 
@@ -1181,81 +1181,81 @@ enum {
     PREV
 };
 
-void Sg_UpdateSelect(Sg *menu, int unused)
+void Sg_UpdateSelect(Sg *sg, int unused)
 {
-    SgParams cur = menu->params;
-    switch (menu->state.phase) {
+    SgParams params = sg->params;
+    switch (sg->state.phase) {
     case 0:
         if (MenuInput_IsCrossPressed(1)) {
-            Sg_SetState(&menu->state, Sg_UpdateClose_method, 0);
+            Sg_SetState(&sg->state, Sg_UpdateClose_method, 0);
         } else if (MenuInput_IsCirclePressed(3)) {
-            char *name = Sg_GetCharaPakName(menu, menu->list.ids[cur.entry]);
+            char *name = Sg_GetCharaPakName(sg, sg->list.ids[params.entry]);
             if (name) {
                 Pak_Request(name, 0, -1, 0, 0);
-                Layout_PlayMotion(&menu->layout, 5, 1, 0);
-                Sg_SetPhase(&menu->state, 2);
+                Layout_PlayMotion(&sg->layout, 5, 1, 0);
+                Sg_SetPhase(&sg->state, 2);
             }
         } else {
-            int count = menu->list.count;
+            int count = sg->list.count;
             if (count >= 2) {
-                int cur0 = cur.entry;
-                int old = count - 1;
-                int r = MenuInput_SelectUpDownWrap((Selection *)&cur, old, 0);
-                if (r) {
-                    SgAsset_Request(&menu->asset, cur.entry, menu->list.ids[cur.entry]);
-                    if (r == 1) {
-                        if (Sg_IsAllUnlocked(menu) == 1) {
-                            Layout_PlayMotion(&menu->layout, 2, 1, 0);
-                            Sg_RotateListForward(menu);
-                        } else if (cur0 == 0) {
-                            Layout_PlayMotion(&menu->layout, 4, 1, 0);
+                int finalOldEntry = params.entry;
+                int last = count - 1;
+                int moved = MenuInput_SelectUpDownWrap((Selection *)&params, last, 0);
+                if (moved) {
+                    SgAsset_Request(&sg->asset, params.entry, sg->list.ids[params.entry]);
+                    if (moved == 1) {
+                        if (Sg_IsAllUnlocked(sg) == 1) {
+                            Layout_PlayMotion(&sg->layout, 2, 1, 0);
+                            Sg_RotateListForward(sg);
+                        } else if (finalOldEntry == 0) {
+                            Layout_PlayMotion(&sg->layout, 4, 1, 0);
                         } else {
-                            Layout_PlayMotion(&menu->layout, 2, 1, 0);
-                            Sg_RotateListForward(menu);
+                            Layout_PlayMotion(&sg->layout, 2, 1, 0);
+                            Sg_RotateListForward(sg);
                         }
-                    } else if (r == 2) {
-                        if (Sg_IsAllUnlocked(menu) == 1) {
-                            Layout_PlayMotion(&menu->layout, 1, 1, 0);
-                            Sg_RotateListBack(menu);
-                        } else if (cur0 == old) {
-                            Layout_PlayMotion(&menu->layout, 3, 1, 0);
+                    } else if (moved == 2) {
+                        if (Sg_IsAllUnlocked(sg) == 1) {
+                            Layout_PlayMotion(&sg->layout, 1, 1, 0);
+                            Sg_RotateListBack(sg);
+                        } else if (finalOldEntry == last) {
+                            Layout_PlayMotion(&sg->layout, 3, 1, 0);
                         } else {
-                            Layout_PlayMotion(&menu->layout, 1, 1, 0);
-                            Sg_RotateListBack(menu);
+                            Layout_PlayMotion(&sg->layout, 1, 1, 0);
+                            Sg_RotateListBack(sg);
                         }
                     }
-                    Sg_SetPhase(&menu->state, 1);
+                    Sg_SetPhase(&sg->state, 1);
                 }
             }
         }
         break;
     case 1: {
-        Layout *layout = &menu->layout;
-        int motion = menu->layout.motion;
+        Layout *layout = &sg->layout;
+        int motion = sg->layout.motion;
         if (Layout_GetFrame(layout) == 5) {
             switch (motion) {
             case 3:
-                Sg_RefreshListParts(menu);
+                Sg_RefreshListParts(sg);
                 break;
             case 4:
-                Sg_RefreshUnlockedList(menu);
+                Sg_RefreshUnlockedList(sg);
                 break;
             }
         }
         if (Layout_IsMotionStop(layout))
-            Sg_SetPhase(&menu->state, 0);
+            Sg_SetPhase(&sg->state, 0);
         break;
     }
     case 2:
-        if (Layout_IsMotionStop(&menu->layout) && !Pak_PendingCount()) {
-            Sg_SetPhase(&menu->state, 0);
-            Sg_LoadChara(menu, menu->list.ids[cur.entry]);
-            cur.menuRow = 0;
+        if (Layout_IsMotionStop(&sg->layout) && !Pak_PendingCount()) {
+            Sg_SetPhase(&sg->state, 0);
+            Sg_LoadChara(sg, sg->list.ids[params.entry]);
+            params.menuRow = 0;
         }
         break;
     }
-    Finish(menu, &cur, &menu->asset);
-    Sg_SetParam(&menu->state, &cur);
+    ShowLoadedImage(sg, &params, &sg->asset);
+    Sg_SetParam(&sg->state, &params);
 }
 
 inline void Clear(SgFiles *sgFiles)
@@ -1347,21 +1347,21 @@ void Sg_StaticInit(void)
 }
 
 extern "C" {
-StateOf<SgParams> *SgState_Ctor(StateOf<SgParams> *s)
+StateOf<SgParams> *SgState_Ctor(StateOf<SgParams> *owner)
 {
-    s->state.current = Sg_NoState_method;
-    s->state.previous = Sg_NoState_method;
-    s->state.phase = 0;
-    s->params.entry = 0;
-    s->params.menuRow = 0;
-    s->params.voiceRow = 0;
-    s->params.scroll = 0;
-    s->params.textPage = -1;
-    s->params.started = 0;
-    s->params.finished = 0;
-    s->params.f16 = 0;
-    s->params.imageShown = 0;
-    return s;
+    owner->state.current = Sg_NoState_method;
+    owner->state.previous = Sg_NoState_method;
+    owner->state.phase = 0;
+    owner->params.entry = 0;
+    owner->params.menuRow = 0;
+    owner->params.voiceRow = 0;
+    owner->params.scroll = 0;
+    owner->params.textPage = -1;
+    owner->params.started = 0;
+    owner->params.finished = 0;
+    owner->params.f16 = 0;
+    owner->params.imageShown = 0;
+    return owner;
 }
 }
 
@@ -1400,9 +1400,9 @@ void Sg_SetState(ScreenState *state, ScreenStateFunc method, bool force)
     Sg_SetStateRef(state, &copy, force);
 }
 
-void Sg_SetPhase(ScreenState *screenState, int x)
+void Sg_SetPhase(ScreenState *screenState, int phase)
 {
-    screenState->phase = x;
+    screenState->phase = phase;
 }
 
 void Sg_SetParam(void *state, const SgParams *sgParams)

@@ -10,15 +10,15 @@ typedef struct OsiokiParams OsiokiParams;
 #ifdef __cplusplus
 extern "C" {
 #endif
-void Osioki_ApplyDamage(Osioki *osioki, int n, int unused);
-void Osioki_CallState(const void *f, Osioki *o);
+void Osioki_ApplyDamage(Osioki *osioki, int damage, int unused);
+void Osioki_CallState(const void *state, Osioki *o);
 void Osioki_Close(int unused, int unused2, int unused3, int unused4);
 void Osioki_CreateEffect(Osioki *osioki, int kind, int unused);
 void *Osioki_Ctor(Osioki *osioki, int k);
 void Osioki_Damage(int damage);
 void Osioki_DeleteEffect(Osioki *osioki);
 void Osioki_Draw(Osioki *osioki);
-void Osioki_Dtor(Osioki *osioki, int f);
+void Osioki_Dtor(Osioki *osioki, int flags);
 void Osioki_EndEffect(void);
 void Osioki_Finish(int unused0, int unused1, int unused2, int unused3);
 const char *Osioki_GetCharaCode(Osioki *osioki, int unused);
@@ -33,7 +33,7 @@ int Osioki_IsModeDone(void);
 int Osioki_IsMotionDone(void);
 int Osioki_IsReady(void);
 int Osioki_IsValidMode(int mode);
-int Osioki_IsValidStage(int k);
+int Osioki_IsValidStage(int stage);
 void Osioki_LoadAssets(Osioki *osioki);
 void Osioki_LoadPack(Osioki *osioki);
 void *Osioki_MakeDatPath(Osioki *osioki, int unused);
@@ -59,7 +59,7 @@ void Osioki_Unload(Osioki *screen);
 void Osioki_Update(Osioki *osioki);
 void Osioki_UpdateChoice(Osioki *osioki);
 void Osioki_UpdateClose(Osioki *osioki);
-void Osioki_UpdateMain(Osioki *menu);
+void Osioki_UpdateMain(Osioki *osioki);
 void Osioki_UpdateMode0(Osioki *osioki);
 void Osioki_UpdateMode1(Osioki *osioki);
 void Osioki_UpdateMode10(Osioki *osioki);

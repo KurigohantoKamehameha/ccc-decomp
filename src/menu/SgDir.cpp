@@ -37,13 +37,13 @@ bool SgDir_Open(int selection)
     if (!g_SgDir) {
         g_SgDirText.data = 0;
         g_SgDirText.size = 0;
-        SgDir *r = 0;
-        SgDir *p = (SgDir *)Mem_New(0x220);
-        if (p) {
-            SgDir_Ctor(p, selection);
-            r = p;
+        SgDir *dir = 0;
+        SgDir *created = (SgDir *)Mem_New(0x220);
+        if (created) {
+            SgDir_Ctor(created, selection);
+            dir = created;
         }
-        g_SgDir = r;
+        g_SgDir = dir;
     }
     return g_SgDir != 0;
 }
@@ -63,11 +63,11 @@ int SgDir_IsDone(void)
 
 void SgDir_Update(SgDir *dir)
 {
-    SgDir *sgDir = ((SgDir *)&dir->state);
-    SgDir_CallState(sgDir, dir);
-    if (SgDir_IsState((ScreenState *)sgDir, SgDir_UpdateOpen_method) ||
-        SgDir_IsState((ScreenState *)sgDir, SgDir_UpdateMain_method) ||
-        SgDir_IsState((ScreenState *)sgDir, SgDir_UpdateClose_method))
+    SgDir *state = ((SgDir *)&dir->state);
+    SgDir_CallState(state, dir);
+    if (SgDir_IsState((ScreenState *)state, SgDir_UpdateOpen_method) ||
+        SgDir_IsState((ScreenState *)state, SgDir_UpdateMain_method) ||
+        SgDir_IsState((ScreenState *)state, SgDir_UpdateClose_method))
         Layout_Update(&dir->layout);
     if (dir->finished == 1)
         SgDir_Close();
@@ -78,31 +78,31 @@ void SgDir_Draw(SgDir *dir)
     Layout_Draw(&dir->layout);
 }
 
-SgDir *SgDir_Ctor(SgDir *menu, int selection)
+SgDir *SgDir_Ctor(SgDir *dir, int kind)
 {
-    Task_Ctor((Task *)menu, 0);
-    menu->vtable = SgDir_vtable;
-    Layout_Init(&menu->layout);
-    __vec_new(menu->icons, 4, sizeof(Surface), Surface_Ctor);
-    void *sequence = &menu->state;
-    SgDirState_Ctor((ScreenState *)sequence);
-    FileBuf_Ctor(&menu->text);
+    Task_Ctor((Task *)dir, 0);
+    dir->vtable = SgDir_vtable;
+    Layout_Init(&dir->layout);
+    __vec_new(dir->icons, 4, sizeof(Surface), Surface_Ctor);
+    void *state = &dir->state;
+    SgDirState_Ctor((ScreenState *)state);
+    FileBuf_Ctor(&dir->text);
 
-    menu->kind = selection;
-    menu->finished = 0;
-    if (menu->kind < 0) {
-        menu->kind = 0;
-    } else if (menu->kind >= 3) {
-        menu->kind = 2;
+    dir->kind = kind;
+    dir->finished = 0;
+    if (dir->kind < 0) {
+        dir->kind = 0;
+    } else if (dir->kind >= 3) {
+        dir->kind = 2;
     }
 
-    Task_AddChild((Task *)g_RootTask, (Task *)menu);
-    Task_SetPriority((Task *)menu, 7);
-    SgDir_SetState((ScreenState *)sequence, SgDir_LoadAssets_method, 0);
-    return menu;
+    Task_AddChild((Task *)g_RootTask, (Task *)dir);
+    Task_SetPriority((Task *)dir, 7);
+    SgDir_SetState((ScreenState *)state, SgDir_LoadAssets_method, 0);
+    return dir;
 }
 
-void SgDir_Dtor(SgDir *dir, int f)
+void SgDir_Dtor(SgDir *dir, int flags)
 {
     if (dir) {
         dir->vtable = SgDir_vtable;
@@ -111,7 +111,7 @@ void SgDir_Dtor(SgDir *dir, int f)
         __vec_delete(&dir->icons, 4, 0x50, Surface_Dtor, 0, 0);
         Layout_Delete(&dir->layout, 2);
         Task_Dtor((Task *)dir, 0);
-        if (f & 1)
+        if (flags & 1)
             Mem_Free(dir);
     }
 }
@@ -149,17 +149,17 @@ void SgDir_Finish(SgDir *dir)
     dir->finished = 1;
 }
 
-void SgDir_UpdateOpen(SgDir *menu)
+void SgDir_UpdateOpen(SgDir *dir)
 {
-    switch (menu->state.phase) {
+    switch (dir->state.phase) {
     case 0: {
-        Layout *layout = &menu->layout;
+        Layout *layout = &dir->layout;
         Layout_Setup(layout, 0x428, 0x428, 0x266, 1, 1);
-        int initial = 0x134000C;
-        Layout_SetPartNamed(layout, s_shar_32x32_01_4, initial);
-        Layout_SetPartNamed(layout, s_shar_32x32_02_3, initial);
-        Layout_SetPartNamed(layout, s_shar_32x32_03_2, initial);
-        switch (menu->kind) {
+        int bgImage = 0x134000C;
+        Layout_SetPartNamed(layout, s_shar_32x32_01_4, bgImage);
+        Layout_SetPartNamed(layout, s_shar_32x32_02_3, bgImage);
+        Layout_SetPartNamed(layout, s_shar_32x32_03_2, bgImage);
+        switch (dir->kind) {
         case 0:
             Layout_SetPartNamed(layout, s_sg_lv_00, 0x2660001);
             Layout_SetPartNamed(layout, s_sg_lv_01, 0x2660002);
@@ -175,12 +175,12 @@ void SgDir_UpdateOpen(SgDir *menu)
         }
         Layout_PlayMotion(layout, 0, 1, 0);
         Se_Play(0x222);
-        SgDir_SetPhase(&menu->state, 1);
+        SgDir_SetPhase(&dir->state, 1);
         break;
     }
     case 1:
-        if (Layout_IsMotionStop(&menu->layout) == 1) {
-            SgDir_SetState(&menu->state, SgDir_UpdateClose_method, 0);
+        if (Layout_IsMotionStop(&dir->layout) == 1) {
+            SgDir_SetState(&dir->state, SgDir_UpdateClose_method, 0);
         }
         break;
     }
@@ -216,10 +216,10 @@ void SgDirState_Dtor(void *p, int flag)
 struct O;
 typedef void (O::*Fn)();
 
-void SgDir_CallState(const SgDir *sgDir, SgDir *sgDir2)
+void SgDir_CallState(const SgDir *state, SgDir *owner)
 {
-    if (*((const Fn *)sgDir))
-        (((O *)sgDir2)->**((const Fn *)sgDir))();
+    if (*((const Fn *)state))
+        (((O *)owner)->**((const Fn *)state))();
 }
 
 void SgDir_SetStateRef(ScreenState *state, const ScreenStateFunc *method, bool force)
@@ -243,9 +243,9 @@ void SgDir_SetState(ScreenState *state, ScreenStateFunc method, bool force)
     SgDir_SetStateRef(state, &copy, force);
 }
 
-void SgDir_SetPhase(ScreenState *screenState, int x)
+void SgDir_SetPhase(ScreenState *screenState, int phase)
 {
-    screenState->phase = x;
+    screenState->phase = phase;
 }
 
 bool SgDir_StateRefEquals(const ScreenState *state, const ScreenStateFunc *method)

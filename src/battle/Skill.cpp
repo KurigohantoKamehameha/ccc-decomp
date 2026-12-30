@@ -32,7 +32,7 @@ int Skill_GetMpCost(int id, Actor *actor, unsigned char force)
     int type, value, cost, maximum, current;
     if (id < 0 || id >= 0x212)
         return 0;
-    if (((const unsigned char *)actor)[0x1B98] && !force)
+    if (actor->freeSkills && !force)
         return 0;
     type = SkillData_Get06(id);
     value = SkillData_Get08(id);

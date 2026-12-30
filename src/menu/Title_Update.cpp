@@ -56,8 +56,8 @@ void Title_Update(Title *title)
         title->effectFrame++;
     }
     if (title->step != 0x32 && title->idleTimer && --title->idleTimer == 0) {
-        Rng g;
-        title->idleTimer = g.Next() % 150 + 250;
+        Rng random;
+        title->idleTimer = random.Next() % 150 + 250;
     }
     Mob_Update(title->mob);
     Mob_UpdateParts((MobLayout *)title->mob->layout, 0, 0, 0);

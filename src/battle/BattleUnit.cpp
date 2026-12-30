@@ -200,8 +200,7 @@ void BattleUnit_UpdateScript(BattleUnit *unit)
 
 void BattleUnit_GetForward(BattleUnit *battleUnit, Vec3 *out)
 {
-    BattleUnit **pp = (BattleUnit **)battleUnit;
-    Mat4 matrix = (*(Mat4 *)&(*pp)->effectIds[4][11]);
+    Mat4 matrix = battleUnit->actor->model.matrix;
     float x = matrix.m[8], y = matrix.m[9], z = matrix.m[10];
     out->x = x;
     out->y = y;
@@ -862,38 +861,41 @@ void BattleUnit_GetBonePos(BattleUnit *unit, Vec3 *out, int kind, void *offset)
     out->z = z;
 }
 
+#define CLEAR_EVENT_LISTS(unit)                                                                                        \
+    List_ClearNoFail_0899F058((ListHead *)&unit->shotEvents);                                                          \
+    List_ClearNoFail_0899F0B8((ListHead *)&unit->shakeEvents);                                                         \
+    List_ClearNoFail_0899F118((ListHead *)&unit->showEvents);                                                          \
+    List_ClearNoFail_0899F178((ListHead *)&unit->freezeEvents);                                                        \
+    List_ClearNoFail_0899F1D8((ListHead *)&unit->slowEvents);                                                          \
+    List_ClearNoFail_0899F238((ListHead *)&unit->effectEvents);                                                        \
+    List_ClearNoFail_0899F298((ListHead *)&unit->rollEvents);                                                          \
+    List_ClearNoFail_0899F2F8((ListHead *)&unit->fovEvents);                                                           \
+    List_ClearNoFail_0899F358((ListHead *)&unit->nearEvents);                                                          \
+    List_ClearNoFail_0899F3B8((ListHead *)&unit->farEvents);                                                           \
+    List_ClearNoFail_0899F418((ListHead *)&unit->handEvents);                                                          \
+    List_ClearNoFail_0899F478((ListHead *)&unit->weaponEvents);                                                        \
+    List_ClearNoFail_0899F4D8((ListHead *)&unit->faceEvents);                                                          \
+    List_ClearNoFail_0899F538((ListHead *)&unit->blinkEvents);                                                         \
+    List_ClearNoFail_0899F598((ListHead *)&unit->damageNumberEvents);                                                  \
+    List_ClearNoFail_0899F5F8((ListHead *)&unit->fieldEvents);                                                         \
+    List_ClearNoFail_0899F658((ListHead *)&unit->screenFadeEvents);                                                    \
+    List_ClearNoFail_0899F6B8((ListHead *)&unit->holdEvents);                                                          \
+    List_ClearNoFail_0899F718((ListHead *)&unit->fieldFadeEvents);                                                     \
+    List_ClearNoFail_0899F778((ListHead *)&unit->fadeEvents);                                                          \
+    List_ClearNoFail_0899F7D8((ListHead *)&unit->actionVoiceEvents);                                                   \
+    List_ClearNoFail_0899F838((ListHead *)&unit->moveEvents);                                                          \
+    List_ClearNoFail_0899F898((ListHead *)&unit->zoomEvents);                                                          \
+    List_ClearNoFail_0899F8F8((ListHead *)&unit->shiftEvents);                                                         \
+    List_ClearNoFail_0899F958((ListHead *)&unit->bloomEvents);                                                         \
+    List_ClearNoFail_0899F9B8((ListHead *)&unit->textEvents);                                                          \
+    List_ClearNoFail_0899FA18((ListHead *)&unit->propShowEvents)
+
 void BattleUnit_ClearEvents(BattleUnit *unit, int unused)
 {
     BattleUnit_ReleaseHougu(unit);
     List_ClearNoFail_0899EFF8((ListHead *)&unit->pendingEntries);
     List_ClearNoFail_0899FA78((ListHead *)&unit->messages);
-    List_ClearNoFail_0899F058((ListHead *)&unit->shotEvents);
-    List_ClearNoFail_0899F0B8((ListHead *)&unit->shakeEvents);
-    List_ClearNoFail_0899F118((ListHead *)&unit->showEvents);
-    List_ClearNoFail_0899F178((ListHead *)&unit->freezeEvents);
-    List_ClearNoFail_0899F1D8((ListHead *)&unit->slowEvents);
-    List_ClearNoFail_0899F238((ListHead *)&unit->effectEvents);
-    List_ClearNoFail_0899F298((ListHead *)&unit->rollEvents);
-    List_ClearNoFail_0899F2F8((ListHead *)&unit->fovEvents);
-    List_ClearNoFail_0899F358((ListHead *)&unit->nearEvents);
-    List_ClearNoFail_0899F3B8((ListHead *)&unit->farEvents);
-    List_ClearNoFail_0899F418((ListHead *)&unit->handEvents);
-    List_ClearNoFail_0899F478((ListHead *)&unit->weaponEvents);
-    List_ClearNoFail_0899F4D8((ListHead *)&unit->faceEvents);
-    List_ClearNoFail_0899F538((ListHead *)&unit->blinkEvents);
-    List_ClearNoFail_0899F598((ListHead *)&unit->damageNumberEvents);
-    List_ClearNoFail_0899F5F8((ListHead *)&unit->fieldEvents);
-    List_ClearNoFail_0899F658((ListHead *)&unit->screenFadeEvents);
-    List_ClearNoFail_0899F6B8((ListHead *)&unit->holdEvents);
-    List_ClearNoFail_0899F718((ListHead *)&unit->fieldFadeEvents);
-    List_ClearNoFail_0899F778((ListHead *)&unit->fadeEvents);
-    List_ClearNoFail_0899F7D8((ListHead *)&unit->actionVoiceEvents);
-    List_ClearNoFail_0899F838((ListHead *)&unit->moveEvents);
-    List_ClearNoFail_0899F898((ListHead *)&unit->zoomEvents);
-    List_ClearNoFail_0899F8F8((ListHead *)&unit->shiftEvents);
-    List_ClearNoFail_0899F958((ListHead *)&unit->bloomEvents);
-    List_ClearNoFail_0899F9B8((ListHead *)&unit->textEvents);
-    List_ClearNoFail_0899FA18((ListHead *)&unit->propShowEvents);
+    CLEAR_EVENT_LISTS(unit);
     BattleUnit_DeleteAllEffects(unit);
     GameCamera_HaltShake(g_Camera);
     BattleUnit_Show(unit, 1, 0, 0);
@@ -1032,33 +1034,7 @@ void BattleUnit_Reset(BattleUnit *unit, int side)
     unit->chainRateBonus = unit->chargeLevel = 0;
     unit->propVisible = 0;
     List_ClearNoFail_0899FE38((ListHead *)&unit->patterns);
-    List_ClearNoFail_0899F058((ListHead *)&unit->shotEvents);
-    List_ClearNoFail_0899F0B8((ListHead *)&unit->shakeEvents);
-    List_ClearNoFail_0899F118((ListHead *)&unit->showEvents);
-    List_ClearNoFail_0899F178((ListHead *)&unit->freezeEvents);
-    List_ClearNoFail_0899F1D8((ListHead *)&unit->slowEvents);
-    List_ClearNoFail_0899F238((ListHead *)&unit->effectEvents);
-    List_ClearNoFail_0899F298((ListHead *)&unit->rollEvents);
-    List_ClearNoFail_0899F2F8((ListHead *)&unit->fovEvents);
-    List_ClearNoFail_0899F358((ListHead *)&unit->nearEvents);
-    List_ClearNoFail_0899F3B8((ListHead *)&unit->farEvents);
-    List_ClearNoFail_0899F418((ListHead *)&unit->handEvents);
-    List_ClearNoFail_0899F478((ListHead *)&unit->weaponEvents);
-    List_ClearNoFail_0899F4D8((ListHead *)&unit->faceEvents);
-    List_ClearNoFail_0899F538((ListHead *)&unit->blinkEvents);
-    List_ClearNoFail_0899F598((ListHead *)&unit->damageNumberEvents);
-    List_ClearNoFail_0899F5F8((ListHead *)&unit->fieldEvents);
-    List_ClearNoFail_0899F658((ListHead *)&unit->screenFadeEvents);
-    List_ClearNoFail_0899F6B8((ListHead *)&unit->holdEvents);
-    List_ClearNoFail_0899F718((ListHead *)&unit->fieldFadeEvents);
-    List_ClearNoFail_0899F778((ListHead *)&unit->fadeEvents);
-    List_ClearNoFail_0899F7D8((ListHead *)&unit->actionVoiceEvents);
-    List_ClearNoFail_0899F838((ListHead *)&unit->moveEvents);
-    List_ClearNoFail_0899F898((ListHead *)&unit->zoomEvents);
-    List_ClearNoFail_0899F8F8((ListHead *)&unit->shiftEvents);
-    List_ClearNoFail_0899F958((ListHead *)&unit->bloomEvents);
-    List_ClearNoFail_0899F9B8((ListHead *)&unit->textEvents);
-    List_ClearNoFail_0899FA18((ListHead *)&unit->propShowEvents);
+    CLEAR_EVENT_LISTS(unit);
     unit->turnDamage = 0;
     unit->ready = 0;
     unit->hitCount = 0;
@@ -1217,8 +1193,8 @@ bool BattleUnit_IsHealthy(BattleUnit *unit)
         return true;
     if (Battle_IsAutoBattle() && !Battle_IsKind2FPair())
         return true;
-    const unsigned char *enabled = (const unsigned char *)battle + 0x3FC;
-    if (enabled[unit->side])
+    const unsigned char *undying = battle->undying;
+    if (undying[unit->side])
         return true;
     if (unit->side == 1 && (battle->flags & BATTLE_ENEMY_UNDYING))
         return true;
@@ -1470,33 +1446,7 @@ void BattleUnit_SetState(BattleUnit *unit, int state, int motion)
     unit->frame = 0;
     List_ClearNoFail_0899EFF8((ListHead *)&unit->pendingEntries);
     List_ClearNoFail_0899FA78((ListHead *)&unit->messages);
-    List_ClearNoFail_0899F058((ListHead *)&unit->shotEvents);
-    List_ClearNoFail_0899F0B8((ListHead *)&unit->shakeEvents);
-    List_ClearNoFail_0899F118((ListHead *)&unit->showEvents);
-    List_ClearNoFail_0899F178((ListHead *)&unit->freezeEvents);
-    List_ClearNoFail_0899F1D8((ListHead *)&unit->slowEvents);
-    List_ClearNoFail_0899F238((ListHead *)&unit->effectEvents);
-    List_ClearNoFail_0899F298((ListHead *)&unit->rollEvents);
-    List_ClearNoFail_0899F2F8((ListHead *)&unit->fovEvents);
-    List_ClearNoFail_0899F358((ListHead *)&unit->nearEvents);
-    List_ClearNoFail_0899F3B8((ListHead *)&unit->farEvents);
-    List_ClearNoFail_0899F418((ListHead *)&unit->handEvents);
-    List_ClearNoFail_0899F478((ListHead *)&unit->weaponEvents);
-    List_ClearNoFail_0899F4D8((ListHead *)&unit->faceEvents);
-    List_ClearNoFail_0899F538((ListHead *)&unit->blinkEvents);
-    List_ClearNoFail_0899F598((ListHead *)&unit->damageNumberEvents);
-    List_ClearNoFail_0899F5F8((ListHead *)&unit->fieldEvents);
-    List_ClearNoFail_0899F658((ListHead *)&unit->screenFadeEvents);
-    List_ClearNoFail_0899F6B8((ListHead *)&unit->holdEvents);
-    List_ClearNoFail_0899F718((ListHead *)&unit->fieldFadeEvents);
-    List_ClearNoFail_0899F778((ListHead *)&unit->fadeEvents);
-    List_ClearNoFail_0899F7D8((ListHead *)&unit->actionVoiceEvents);
-    List_ClearNoFail_0899F838((ListHead *)&unit->moveEvents);
-    List_ClearNoFail_0899F898((ListHead *)&unit->zoomEvents);
-    List_ClearNoFail_0899F8F8((ListHead *)&unit->shiftEvents);
-    List_ClearNoFail_0899F958((ListHead *)&unit->bloomEvents);
-    List_ClearNoFail_0899F9B8((ListHead *)&unit->textEvents);
-    List_ClearNoFail_0899FA18((ListHead *)&unit->propShowEvents);
+    CLEAR_EVENT_LISTS(unit);
     unit->held = 0;
     Actor_SetSpeed(unit->actor, 1.0f);
     switch (state) {

@@ -188,20 +188,20 @@ extern char s_interface_gallery_msg_bin[1];
 extern const ScreenStateFunc Gallery_Unload_method;
 extern const ScreenStateFunc Gallery_UpdateOpen_method;
 
-void Gallery_LoadAssets(char *screen)
+void Gallery_LoadAssets(GalleryScreen *screen)
 {
     AssetBuffer *assets = &g_GalleryText;
     g_GalleryText.data = 0;
     assets->size = 0;
     int loaded = (int)LayoutRes_Load(s_interface_gallery_gallery_data_dat, 0x448, (int)1);
-    void *state = screen + 0x100;
+    ScreenState *state = &screen->state;
     if (!loaded || !ResTable_Add(s_interface_gallery_gallery_mot_mob, 0x447) ||
         !TexBank_Load(s_interface_gallery_gallery_tex_txb, 0x2EE, 0))
-        Gallery_SetState((ScreenState *)state, Gallery_Unload_method, 0);
+        Gallery_SetState(state, Gallery_Unload_method, 0);
     if (!FileRef_Load((int)s_interface_gallery_msg_bin, (FileRef *)&assets->data, (int)&assets->size))
-        Gallery_SetState((ScreenState *)state, Gallery_Unload_method, 0);
-    FileRef_Set((PopupDialog *)(screen + 0x1C4), (int)(g_GalleryText.data), (int)assets->size);
-    Gallery_SetState((ScreenState *)state, Gallery_UpdateOpen_method, 0);
+        Gallery_SetState(state, Gallery_Unload_method, 0);
+    FileRef_Set((PopupDialog *)&screen->text, (int)(g_GalleryText.data), (int)assets->size);
+    Gallery_SetState(state, Gallery_UpdateOpen_method, 0);
 }
 
 typedef struct Pair {

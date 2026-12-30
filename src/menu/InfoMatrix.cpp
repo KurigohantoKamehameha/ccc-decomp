@@ -1224,17 +1224,17 @@ void InfoMatrix_StaticInit(void)
 }
 
 extern "C" {
-StateOf<InfoMatrixParams> *InfoMatrixState_Ctor(StateOf<InfoMatrixParams> *s)
+StateOf<InfoMatrixParams> *InfoMatrixState_Ctor(StateOf<InfoMatrixParams> *owner)
 {
-    s->state.current = InfoMatrix_NoState_method;
-    s->state.previous = InfoMatrix_NoState_method;
-    s->state.phase = 0;
-    s->params.chara = 0;
-    s->params.scroll = 0;
-    s->params.slot = 0;
-    s->params.finished = 0;
-    s->params.fD = 0;
-    return s;
+    owner->state.current = InfoMatrix_NoState_method;
+    owner->state.previous = InfoMatrix_NoState_method;
+    owner->state.phase = 0;
+    owner->params.chara = 0;
+    owner->params.scroll = 0;
+    owner->params.slot = 0;
+    owner->params.finished = 0;
+    owner->params.fD = 0;
+    return owner;
 }
 }
 
@@ -1618,15 +1618,15 @@ static inline void StartDetailClose(InfoMatrix *matrix)
     InfoMatrix_SetPhase(state, 4);
 }
 
-static inline void SetupDetailScrollBar(InfoMatrix *matrix, InfoMatrixParams *shown, int k)
+static inline void SetupDetailScrollBar(InfoMatrix *matrix, InfoMatrixParams *shown, int chara)
 {
-    const InfoMatrixParams *t = shown;
+    const InfoMatrixParams *params = shown;
     if (!g_InfoMatrixDetailTextSizeReady) {
         g_InfoMatrixDetailTextSizeReady = 1;
         g_InfoMatrixDetailTextSize.x = g_DefaultTextSize;
         g_InfoMatrixDetailTextSize.y = g_DefaultTextSize + 12.0f;
     }
-    int height = TextField_CalcHeight((int)InfoMatrix_GetText(matrix, k, matrix->tab, t->slot), 28);
+    int height = TextField_CalcHeight((int)InfoMatrix_GetText(matrix, chara, matrix->tab, params->slot), 28);
     ScrollBar_SetupEx(
         &matrix->scrollBar, 177.0f, height * g_InfoMatrixDetailTextSize.y, 0xFFBEB450, height - 7, 0xFF323232, 1, 8);
 }
@@ -1962,10 +1962,10 @@ static inline void ShowCharaIcons(
         else
             Surface_SetResource(&infoMatrix->charaIcons[i], 0x13D0071);
         Show(&infoMatrix->charaIcons[i]);
-        int col = color.word;
+        int rgba = color.word;
         if (i == params->chara)
-            col = Rgba(0x0D, 0x30, 0x48, color.a);
-        SetCol(&infoMatrix->charaIcons[i], col);
+            rgba = Rgba(0x0D, 0x30, 0x48, color.a);
+        SetCol(&infoMatrix->charaIcons[i], rgba);
         (infoMatrix->charaIcons[i].pos) = pos;
         pos.y += 21.0f;
     }
@@ -1976,10 +1976,10 @@ static inline void ShowCharaNumbers(
 {
     for (int i = 0; i < 8; i++) {
         Show(&infoMatrix->numbers[i]);
-        int col = color.word;
+        int rgba = color.word;
         if (i == params->chara)
-            col = Rgba(0x0D, 0x30, 0x48, color.a);
-        SetCol(&infoMatrix->numbers[i], col);
+            rgba = Rgba(0x0D, 0x30, 0x48, color.a);
+        SetCol(&infoMatrix->numbers[i], rgba);
         (infoMatrix->numbers[i].pos) = pos;
         pos.y += 21.0f;
     }

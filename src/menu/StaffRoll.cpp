@@ -112,7 +112,7 @@ int StaffRoll_Ctor(StaffRoll *roll)
     return (int)roll;
 }
 
-void StaffRoll_Dtor(StaffRoll *roll, int f)
+void StaffRoll_Dtor(StaffRoll *roll, int flags)
 {
     if (roll) {
         roll->vtable = StaffRoll_vtable;
@@ -120,24 +120,24 @@ void StaffRoll_Dtor(StaffRoll *roll, int f)
         Layout_Delete(&roll->layoutB0, 2);
         Layout_Delete(&roll->layout, 2);
         Task_Dtor((Task *)roll, 0);
-        if (f & 1)
+        if (flags & 1)
             Mem_Free(roll);
     }
 }
 
 void StaffRoll_UpdateMain(StaffRoll *roll)
 {
-    unsigned int step;
+    unsigned int page;
     Layout *layout = &roll->layout;
-    int ready = Layout_IsMotionStop(layout);
+    int isStopped = Layout_IsMotionStop(layout);
     Layout *layoutB0 = &roll->layoutB0;
-    if (ready && Layout_IsMotionStop(layoutB0)) {
-        step = ++roll->page;
-        if (step >= 3)
+    if (isStopped && Layout_IsMotionStop(layoutB0)) {
+        page = ++roll->page;
+        if (page >= 3)
             StaffRoll_SetState(&roll->state, StaffRoll_Unload_method, 0);
         else {
-            Layout_PlayMotion(layout, g_StaffRollMotionsA[step], 1, 0);
-            Layout_PlayMotion(layoutB0, roll->page[g_StaffRollMotionsB], 1, 0);
+            Layout_PlayMotion(layout, g_StaffRollMotionsA[page], 1, 0);
+            Layout_PlayMotion(layoutB0, g_StaffRollMotionsB[roll->page], 1, 0);
             Layout_SetImageBank(layout, g_StaffRollTexBanks[roll->page]);
             Layout_SetImageBank(layoutB0, g_StaffRollTexBanks[roll->page]);
         }
@@ -181,10 +181,10 @@ void StaffRoll_ReleasePack(StaffRoll *roll)
 
 void StaffRoll_Finish(StaffRoll *roll)
 {
-    struct StaffRollParams t;
-    t.f0 = roll->params.f0;
-    t.finished.v = true;
-    StaffRoll_SetParam(&roll->state, &t);
+    struct StaffRollParams next;
+    next.f0 = roll->params.f0;
+    next.finished.v = true;
+    StaffRoll_SetParam(&roll->state, &next);
 }
 
 struct Ent {
@@ -290,9 +290,9 @@ void StaffRoll_SetState(ScreenState *state, ScreenStateFunc method, bool force)
     StaffRoll_SetStateRef(state, &copy, force);
 }
 
-void StaffRoll_SetPhase(ScreenState *screenState, int x)
+void StaffRoll_SetPhase(ScreenState *screenState, int phase)
 {
-    screenState->phase = x;
+    screenState->phase = phase;
 }
 
 void StaffRoll_SetParam(void *state, const StaffRollParams *staffRollParams)

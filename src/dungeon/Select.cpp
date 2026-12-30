@@ -26,6 +26,7 @@
 #include "game/task_globals.h"
 #include "game/text_funcs.h"
 #include "game/types.h"
+#include "game/pad_buttons.h"
 
 extern "C" {
 extern PadRepeat g_Pad;
@@ -260,7 +261,7 @@ void Select_Update(Select *select)
         break;
     case 0xA: {
         int moved = 0;
-        if ((unsigned char)(g_Pad.buttons[9].state == 0)) {
+        if ((unsigned char)(g_Pad.buttons[PAD_CIRCLE].state == 0)) {
             int areaId = Select_GetSelectedAreaId(select);
             if (select->targetRow != select->row && areaId >= 0) {
                 select->step = 0x14;
@@ -270,15 +271,15 @@ void Select_Update(Select *select)
             } else {
                 play_se(7, 1);
             }
-        } else if ((unsigned char)(g_Pad.buttons[10].state == 0)) {
+        } else if ((unsigned char)(g_Pad.buttons[PAD_CROSS].state == 0)) {
             play_se(5, 0);
             Mob_Play((Mob *)(int)(select->mob), -1, 2, 0);
             select->step = 0x1E;
-        } else if (Pad_IsMenuRepeat(&g_Pad, 2)) {
+        } else if (Pad_IsMenuRepeat(&g_Pad, PAD_UP)) {
             select->previousRow = select->row;
             select->row--;
             moved = 1;
-        } else if (Pad_IsMenuRepeat(&g_Pad, 4)) {
+        } else if (Pad_IsMenuRepeat(&g_Pad, PAD_DOWN)) {
             select->previousRow = select->row;
             select->row++;
             moved = 1;
@@ -349,5 +350,5 @@ void Select_UpdateItemColors(Select *select)
     for (k = 0; k < 5; k++)
         Select_DrawTextAtPart(select, select->mob, 0, 0, (const char *)g_SelectFontParts[k],
             (const char *)(int)StringList_Get((StringList *)g_SelectText, k), col[k]);
-    MenuIndicator_Draw((Layout *)((char *)select + 0x50));
+    MenuIndicator_Draw((Layout *)select->indicator);
 }

@@ -2527,25 +2527,25 @@ bool Battle_CanUseHougu(int i)
             BattleUnit *enemy = unitArray.u[1];
 
             switch (unit->kind) {
-            case 0x11:
+            case CHARA_SABER:
                 if (enemy->kind == 0x97)
                     canUse = idle;
                 else
                     canUse = (turn > 3 && idle) ? !locked : 0;
                 break;
-            case 0x12:
+            case CHARA_ARCHER:
                 if (enemy->kind == 0x97)
                     canUse = idle;
                 else
                     canUse = (unit->chargeLevel > 5 && unit->chargeLevel != 10 && !busy && idle) ? !locked : 0;
                 break;
-            case 0x13:
+            case CHARA_CASTER:
                 if (enemy->kind == 0x97)
                     canUse = idle;
                 else
                     canUse = ((int)unit->uses > 8 && !busy && idle) ? !locked : 0;
                 break;
-            case 0x14:
+            case CHARA_GILGAMESH:
                 bool usable = idle;
                 if (enemy->kind != 0x97) {
                     int low =
@@ -2556,7 +2556,7 @@ bool Battle_CanUseHougu(int i)
                 }
                 canUse = usable;
                 break;
-            case 0x26: {
+            case CHARA_ELIZABETH_PARTNER: {
                 int low = Chara_GetHpPercent(unit->actor) <= 50.0f;
                 canUse = low & !busy & (idle != 0);
                 break;

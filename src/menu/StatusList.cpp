@@ -59,7 +59,7 @@ void StatusList_RemoveByKey(int kind)
     }
 }
 
-FieldStatus *StatusList_Add(int charaMsg, int id, int count, int d)
+FieldStatus *StatusList_Add(int charaMsg, int id, int count, int flags)
 {
     FieldStatus *fieldStatus = 0;
     DListNode *node;
@@ -81,7 +81,7 @@ FieldStatus *StatusList_Add(int charaMsg, int id, int count, int d)
     }
     if (fieldStatus) {
         fieldStatus->kind = id;
-        fieldStatus->flags = d;
+        fieldStatus->flags = flags;
         fieldStatus->count = count;
         fieldStatus->timer = 0;
         fieldStatus->charaMsg = charaMsg;
@@ -125,26 +125,26 @@ inline void Se(int id, bool f = false)
     Sound_PlaySeIndex(g_Sound, id, f, 0, 0x7F, 0x40);
 }
 
-inline void HitB(int dmg, int col)
+inline void DamageServant(int damage, int color)
 {
     Actor *actor = Actor_FindByKind(ACTOR_KIND_SERVANT);
     if (actor) {
-        Chara_AddHp(actor, -dmg);
+        Chara_AddHp(actor, -damage);
         if (Chara_GetHp(actor) <= 0)
             Chara_SetHp(actor, 1);
-        Chara_AddMp(actor, -dmg);
-        Actor_StartTint(actor, 2, col, 0xFF969696, 0x18);
+        Chara_AddMp(actor, -damage);
+        Actor_StartTint(actor, 2, color, 0xFF969696, 0x18);
     }
 }
 
-inline void HitA(Actor *actor, int dmg, int col)
+inline void DamagePlayerMp(Actor *actor, int damage, int color)
 {
-    Chara_AddMp(actor, -dmg);
+    Chara_AddMp(actor, -damage);
     Vec3WA position = actor->position;
     position.y += 0.35;
-    DungeonDamage_Show(&actor->position, -dmg, -1, 0, 0);
+    DungeonDamage_Show(&actor->position, -damage, -1, 0, 0);
     Se(0x50);
-    Actor_StartTint(actor, 2, col, 0xFF969696, 0x18);
+    Actor_StartTint(actor, 2, color, 0xFF969696, 0x18);
 }
 
 void StatusList_Update(void)
@@ -161,34 +161,34 @@ void StatusList_Update(void)
         case 111:
         case 112:
             if (++fieldStatus->timer == 120) {
-                int dmg = 0;
-                int col = 0;
+                int damage = 0;
+                int color = 0;
                 Actor *actor = Actor_FindByKind(ACTOR_KIND_PLAYER);
                 if (fieldStatus->kind == 3) {
-                    float *x = (float *)BgField_GetPoisonRate();
-                    if (x) {
+                    float *rate = (float *)BgField_GetPoisonRate();
+                    if (rate) {
                         if (actor) {
-                            dmg = (int)((float)Chara_GetMaxMp(actor) * (*x / 100.0f));
-                            col = 0xFF2020FF;
-                            HitA(actor, dmg, col);
+                            damage = (int)((float)Chara_GetMaxMp(actor) * (*rate / 100.0f));
+                            color = 0xFF2020FF;
+                            DamagePlayerMp(actor, damage, color);
                         }
-                        HitB(dmg, col);
+                        DamageServant(damage, color);
                         fieldStatus->timer = 0;
                         break;
                     }
                 } else if (fieldStatus->kind == 111) {
-                    dmg = 1;
-                    col = 0xFF2020FF;
+                    damage = 1;
+                    color = 0xFF2020FF;
                 } else if (fieldStatus->kind == 110) {
-                    dmg = 1;
-                    col = 0xFFFFFF20;
+                    damage = 1;
+                    color = 0xFFFFFF20;
                 } else if (fieldStatus->kind == 112) {
-                    dmg = 10;
-                    col = 0xFF2020FF;
+                    damage = 10;
+                    color = 0xFF2020FF;
                 }
                 if (actor)
-                    HitA(actor, dmg, col);
-                HitB(dmg, col);
+                    DamagePlayerMp(actor, damage, color);
+                DamageServant(damage, color);
                 fieldStatus->timer = 0;
             }
             if (fieldStatus->count != -1 && --fieldStatus->count <= 0) {
@@ -200,10 +200,10 @@ void StatusList_Update(void)
             if (++fieldStatus->timer == 120) {
                 Actor *actor = Actor_FindByKind(ACTOR_KIND_PLAYER);
                 if (actor) {
-                    int id = 0x22C3000;
+                    int effect = 0x22C3000;
                     Se(0x210);
                     Vec3WA *position = &actor->position;
-                    FieldEffect_SpawnAt(id, position);
+                    FieldEffect_SpawnAt(effect, position);
                     FieldEffect_SpawnAt(0x200005A, position);
                     actor->safeTime = 0x3C;
                     actor->stateFlags |= ACTOR_STATE_HAS_REACTION;

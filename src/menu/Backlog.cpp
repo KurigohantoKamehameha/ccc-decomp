@@ -261,15 +261,15 @@ void Backlog_Update(Backlog *backlog)
         int dir = 0;
         int old = (int)backlog->scrollOffset;
         Pad *pad = &g_Pad;
-        if (IsPressed(pad, 11) || IsPressed(pad, 10)) {
+        if (IsPressed(pad, PAD_SQUARE) || IsPressed(pad, PAD_CROSS)) {
             backlog->step = 30;
             backlog->mob->flags &= ~MOB_LOOPS;
             Mob_Play(backlog->mob, -1, 1, 0);
             PlaySe(5, 0, 0, 0x7F, 0x40);
-        } else if (Pad_IsFastRepeat((PadRepeat *)pad, 2)) {
+        } else if (Pad_IsFastRepeat((PadRepeat *)pad, PAD_UP)) {
             dir = -1;
             backlog->scrollOffset += 24.0f;
-        } else if (Pad_IsFastRepeat((PadRepeat *)pad, 4)) {
+        } else if (Pad_IsFastRepeat((PadRepeat *)pad, PAD_DOWN)) {
             dir = 1;
             backlog->scrollOffset -= 24.0f;
         }

@@ -610,7 +610,7 @@ void FieldScene_Update(Field *fieldArg)
             }
             UpdateFieldScript(field, flags);
         }
-        MainMenu_UpdateDigits((unsigned char *)MainMenu_GetInstance());
+        MainMenu_UpdateDigits((MainMenu *)MainMenu_GetInstance());
         if (g_GameState.pauseMode == 0 && !Event_IsActive())
             FieldStatus_Update();
         break;

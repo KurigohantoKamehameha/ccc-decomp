@@ -70,46 +70,46 @@ int ModeSelect_Ctor(int menu)
     return menu;
 }
 
-void ModeSelect_LoadAssets(ModeSelect *menu)
+void ModeSelect_LoadAssets(ModeSelect *select)
 {
     float position[4];
     position[0] = 240.0f;
     position[1] = 136.0f;
     position[2] = 0.0f;
-    menu->state = 0;
+    select->state = 0;
 
-    FileBuf_Load(&menu->text, (int)s_interface_modeselect_modeselect_bin);
+    FileBuf_Load(&select->text, (int)s_interface_modeselect_modeselect_bin);
     TexBank_Load((char *)s_interface_modeselect_modeselect_txb, 0x105, 0);
     LayoutRes_Load(s_interface_modeselect_modeselect_00_dat, 0x4B, (int)1);
-    int motion = 0x22;
+    int pack = 0x22;
     ResTable_Add(s_interface_modeselect_0000_mob, 0x22);
     Mob_MoveRootParts(LayoutRes_Get(0x4B, 1), (const Vec3A *)position);
     Mob_SetFrame(LayoutRes_Get(0x4B, 1), 0x105);
     Mob_SetPriority(LayoutRes_Get(0x4B, 1), 0xB);
     Mob_SetPartFlags(LayoutRes_Get(0x4B, 1), 0x200);
     void *layout = LayoutRes_Get(0x4B, 1);
-    menu->mob = Mob_CreateOrFail(1, (Script *)layout, -1, 0, 0);
-    *menu->mob->packs = motion;
+    select->mob = Mob_CreateOrFail(1, (Script *)layout, -1, 0, 0);
+    *select->mob->packs = pack;
 
-    Layout *scene = &menu->indicator;
-    MenuIndicator_Init(scene);
-    Layout_SetPriority(scene, 0xB);
-    Layout_SetLayer(scene, 0);
+    Layout *indicator = &select->indicator;
+    MenuIndicator_Init(indicator);
+    Layout_SetPriority(indicator, 0xB);
+    Layout_SetLayer(indicator, 0);
 
-    int part = Mob_FindPart(menu->mob->layout, s_shar_32x32);
+    int part = Mob_FindPart(select->mob->layout, s_shar_32x32);
     if (part != -1) {
-        Mob_SetPartFrame(menu->mob->layout, part, 0x134);
-        Mob_SetPartImage(menu->mob->layout, part, 0, 0x134000C);
+        Mob_SetPartFrame(select->mob->layout, part, 0x134);
+        Mob_SetPartImage(select->mob->layout, part, 0, 0x134000C);
     }
-    part = Mob_FindPart(menu->mob->layout, s_mode_ttl02);
+    part = Mob_FindPart(select->mob->layout, s_mode_ttl02);
     if (part != -1) {
-        Mob_SetPartFrame(menu->mob->layout, part, 0x134);
-        Mob_SetPartImage(menu->mob->layout, part, 0, 0x134000C);
+        Mob_SetPartFrame(select->mob->layout, part, 0x134);
+        Mob_SetPartImage(select->mob->layout, part, 0, 0x134000C);
     }
-    part = Mob_FindPart(menu->mob->layout, s_shar_icon);
+    part = Mob_FindPart(select->mob->layout, s_shar_icon);
     if (part != -1) {
-        Mob_SetPartFrame(menu->mob->layout, part, 0x134);
-        Mob_SetPartImage(menu->mob->layout, part, 0, 0x1340011);
+        Mob_SetPartFrame(select->mob->layout, part, 0x134);
+        Mob_SetPartImage(select->mob->layout, part, 0, 0x1340011);
     }
 }
 
@@ -129,25 +129,25 @@ void ModeSelect_Draw(ModeSelect *select)
 {
     if (select->state != 30) {
         LayoutColor color;
-        int *tbl = 0;
-        int n = 0, i;
+        int *parts = 0;
+        int count = 0, i;
         switch (select->difficulty) {
         case 0:
-            tbl = g_ModeEasyParts;
-            n = 2;
+            parts = g_ModeEasyParts;
+            count = 2;
             break;
         case 1:
-            tbl = g_ModeNormalParts;
-            n = 2;
+            parts = g_ModeNormalParts;
+            count = 2;
             break;
         case 2:
-            tbl = g_ModeManiacParts;
-            n = 2;
+            parts = g_ModeManiacParts;
+            count = 2;
             break;
         }
-        if (tbl) {
-            for (i = 0; i < n; i++) {
-                int part = Mob_FindPart(select->mob->layout, (const char *)tbl[i]);
+        if (parts) {
+            for (i = 0; i < count; i++) {
+                int part = Mob_FindPart(select->mob->layout, (const char *)parts[i]);
                 if (part != -1) {
                     color = LayoutColor(Mob_GetPartColor(select->mob->layout, part));
                     color.rgba[0] = 0xD;
@@ -171,24 +171,24 @@ inline void tint(ModeSelect *self, LayoutColor color)
     }
 }
 
-void ModeSelect_DrawText(ModeSelect *card)
+void ModeSelect_DrawText(ModeSelect *select)
 {
-    int part = Mob_FindPart(card->mob->layout, s_font_00_3);
+    int part = Mob_FindPart(select->mob->layout, s_font_00_3);
     if (part == -1) {
         return;
     }
-    LayoutColor color = Mob_GetPartColor(card->mob->layout, part);
-    tint(card, color);
+    LayoutColor color = Mob_GetPartColor(select->mob->layout, part);
+    tint(select, color);
     Vec2A pos;
-    Mob_GetPartPos(card->mob->layout, part, &pos);
+    Mob_GetPartPos(select->mob->layout, part, &pos);
     float x = pos.x;
     float y = pos.y;
     const float scale = 1.0f;
-    Text_Draw(x, y, scale, scale, 15, 0x12, (const char *)Chunk_Find((char *)&card->text, card->difficulty), 0,
+    Text_Draw(x, y, scale, scale, 15, 0x12, (const char *)Chunk_Find((char *)&select->text, select->difficulty), 0,
         color.word, 0, 0x200000, 0, 0xB, 0, 0);
 }
 
-void ModeSelect_Dtor(ModeSelect *select, int f)
+void ModeSelect_Dtor(ModeSelect *select, int flags)
 {
     if (select) {
         select->vtable = ModeSelect_vtable;
@@ -198,7 +198,7 @@ void ModeSelect_Dtor(ModeSelect *select, int f)
         FileBuf_Dtor((int)&select->text, 2);
         Layout_Dtor(&select->indicator, 2);
         Task_Dtor((Task *)select, 0);
-        if (f & 1)
+        if (flags & 1)
             Mem_Free(select);
     }
 }
@@ -240,16 +240,16 @@ void ModeSelect_Update(ModeSelect *modeSelect)
         break;
     case 11: {
         int moved = 0;
-        if (IsPressed(9)) {
+        if (IsPressed(PAD_CIRCLE)) {
             Save_SetDifficulty(modeSelect->difficulty);
             Mob_Play(modeSelect->mob, -1, 0, 0);
             modeSelect->state = 12;
             Play(3, false);
-        } else if (Pad_IsMenuRepeat((PadRepeat *)&g_Pad, 2)) {
+        } else if (Pad_IsMenuRepeat((PadRepeat *)&g_Pad, PAD_UP)) {
             if (--modeSelect->difficulty < 0)
                 modeSelect->difficulty = 2;
             moved = 1;
-        } else if (Pad_IsMenuRepeat((PadRepeat *)&g_Pad, 4)) {
+        } else if (Pad_IsMenuRepeat((PadRepeat *)&g_Pad, PAD_DOWN)) {
             if (++modeSelect->difficulty >= 3)
                 modeSelect->difficulty = 0;
             moved = 1;

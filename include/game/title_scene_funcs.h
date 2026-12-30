@@ -13,7 +13,7 @@ void *TitleScene_Ctor(TitleScene *scene);
 void TitleScene_Destroy(void);
 void TitleScene_DestroyTrap(void);
 void TitleScene_Draw(void);
-void TitleScene_Dtor(TitleScene *titleScene, int f);
+void TitleScene_Dtor(TitleScene *titleScene, int flags);
 int TitleScene_IsPackReady(TitleScene *titleScene);
 int TitleScene_IsReleased(void *unused);
 void TitleScene_Open(void);

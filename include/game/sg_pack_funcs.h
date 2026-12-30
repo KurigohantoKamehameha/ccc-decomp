@@ -18,7 +18,7 @@ int SgPack_IsLoaded(void);
 int SgPack_IsReady(SgPack *pack);
 void SgPack_Release(void);
 int SgPack_Request(void);
-int SgPack_StartLoad(SgPack *paths);
+int SgPack_StartLoad(SgPack *pack);
 void SgPack_Update(void);
 void SgPack_UpdateLoad(SgPack *pack);
 #ifdef __cplusplus

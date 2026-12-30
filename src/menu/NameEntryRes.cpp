@@ -20,15 +20,15 @@ struct H {
 
 void NameEntryRes_Dtor(void *self, int flags)
 {
-    int g = flags;
-    void *q = self;
-    if (q) {
-        H h(q, g);
-        NameEntryRes_Release(q);
-        q = h.self;
-        g = h.flags;
-        if (g & 1)
-            Mem_Free(q);
+    int deleteFlags = flags;
+    void *memory = self;
+    if (memory) {
+        H held(memory, deleteFlags);
+        NameEntryRes_Release(memory);
+        memory = held.self;
+        deleteFlags = held.flags;
+        if (deleteFlags & 1)
+            Mem_Free(memory);
     }
 }
 

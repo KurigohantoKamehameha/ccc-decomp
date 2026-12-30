@@ -31,38 +31,38 @@ extern struct Ent g_PoemSequences[9];
 
 void Poem_LoadAssets(Poem *poem)
 {
-    char *lay;
-    char *anm;
-    char *tex;
-    int texid;
+    char *layoutPath;
+    char *motionPath;
+    char *texturePath;
+    int bank;
     unsigned int i;
     int kind;
-    int on;
+    int yes;
     FadeRect_FadeIn((FadeRect *)poem->fade);
     Sound_LoadBank(g_Sound, 0xB);
     poem->effectPacks[0] = File_Load("effect/field/ef050060.efc", 0, 0, -1, 0, 0);
-    on = 1;
+    yes = 1;
     EffectSystem_AddPack((int)poem->effectPacks[0], 1, 0);
     poem->effectPacks[1] = File_Load("effect/field/ef050560.efc", 0, 0, -1, 0, 0);
     EffectSystem_AddPack((int)poem->effectPacks[1], 1, 0);
     if (!EffectSystem_IsOpen()) {
         EffectSystem_Open();
-        poem->ownsEffects = on;
+        poem->ownsEffects = yes;
     }
-    lay = (char *)Poem_MakeDatPath(poem);
-    anm = (char *)Poem_MakeMobPath(poem);
-    tex = (char *)Poem_MakeTxbPath(poem);
-    texid = Poem_GetTextId(poem);
-    if (!LayoutRes_Load("interface/poem/cpt_title.dat", 0x40E, (int)1) || !LayoutRes_Load(lay, 0x40F, (int)1) ||
-        !ResTable_Add("interface/poem/cpt_title.mob", 0x418) || !ResTable_Add(anm, 0x419) ||
-        !TexBank_Load(tex, texid, 0))
+    layoutPath = (char *)Poem_MakeDatPath(poem);
+    motionPath = (char *)Poem_MakeMobPath(poem);
+    texturePath = (char *)Poem_MakeTxbPath(poem);
+    bank = Poem_GetTextId(poem);
+    if (!LayoutRes_Load("interface/poem/cpt_title.dat", 0x40E, (int)1) || !LayoutRes_Load(layoutPath, 0x40F, (int)1) ||
+        !ResTable_Add("interface/poem/cpt_title.mob", 0x418) || !ResTable_Add(motionPath, 0x419) ||
+        !TexBank_Load(texturePath, bank, 0))
         return;
-    Layout_Setup(&poem->title, 0x40E, 0x418, texid, 1, 1);
+    Layout_Setup(&poem->title, 0x40E, 0x418, bank, 1, 1);
     Layout_SetLayer(&poem->title, 1);
     for (i = 0; i < 1; i++)
         Layout_SetPartNamed(&poem->title, (const char *)g_PoemTitleParts[i].a, g_PoemTitleParts[i].b);
     Layout_SetFlags(&poem->title, g_LayoutHidden);
-    Layout_Setup(&poem->poem, 0x40F, 0x419, texid, 1, 1);
+    Layout_Setup(&poem->poem, 0x40F, 0x419, bank, 1, 1);
     Layout_SetLayer(&poem->poem, 1);
     Layout_SetFlags(&poem->poem, g_LayoutHidden);
     Layout_ShowPartNamed(&poem->poem, "light", 0);
@@ -72,7 +72,7 @@ void Poem_LoadAssets(Poem *poem)
     } else {
         poem->count = 0;
         poem->step = 0;
-        poem->finished = on;
+        poem->finished = yes;
     }
     Task_AddChild(g_RootTask, (Task *)poem);
     Task_SetPriority((Task *)poem, 7);

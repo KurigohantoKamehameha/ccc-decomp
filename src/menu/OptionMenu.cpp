@@ -84,16 +84,16 @@ extern const char s_shar_32x32_00_4[1], s_shar_32x32_01_3[1], s_shar_icon_00[1],
     s_opt_help_00[1];
 }
 
-bool OptionMenu_Open(int a)
+bool OptionMenu_Open(int layer)
 {
     if (!g_OptionMenu) {
-        OptionMenu *r = 0;
-        OptionMenu *p = (OptionMenu *)Mem_New(0x900);
-        if (p) {
-            OptionMenu_Ctor(p, a);
-            r = p;
+        OptionMenu *menu = 0;
+        OptionMenu *created = (OptionMenu *)Mem_New(0x900);
+        if (created) {
+            OptionMenu_Ctor(created, layer);
+            menu = created;
         }
-        g_OptionMenu = r;
+        g_OptionMenu = menu;
         g_OptionMenuText.data = 0;
         g_OptionMenuText.size = 0;
     }
@@ -152,7 +152,7 @@ OptionMenu *OptionMenu_Ctor(OptionMenu *menu, int layer)
     return menu;
 }
 
-void OptionMenu_Dtor(OptionMenu *menu, int f)
+void OptionMenu_Dtor(OptionMenu *menu, int flags)
 {
     if (menu) {
         menu->vtable = OptionMenu_vtable;
@@ -165,7 +165,7 @@ void OptionMenu_Dtor(OptionMenu *menu, int f)
         Layout_Delete(&menu->layoutB0, 2);
         Layout_Delete(&menu->layout, 2);
         Task_Dtor((Task *)menu, 0);
-        if (f & 1)
+        if (flags & 1)
             Mem_Free(menu);
     }
 }
@@ -175,23 +175,22 @@ typedef struct MessageSpeedRates {
     int second;
 } MessageSpeedRates;
 
-void OptionMenu_LoadConfig(OptionMenu *screen)
+void OptionMenu_LoadConfig(OptionMenu *menu)
 {
     int saved = g_Save.config.messageSpeed;
-    memset(screen->speedRates, 0, sizeof(screen->speedRates));
+    memset(menu->speedRates, 0, sizeof(menu->speedRates));
     int i;
     for (i = 0; i < 4; ++i) {
         g_Save.config.messageSpeed = i;
-        MessageSpeed_GetRates(&screen->speedRates[i][0], &screen->speedRates[i][1]);
+        MessageSpeed_GetRates(&menu->speedRates[i][0], &menu->speedRates[i][1]);
     }
     g_Save.config.messageSpeed = saved;
-    screen->current = g_Save.config;
+    menu->current = g_Save.config;
     SaveConfig defaults;
     SaveConfig_SetDefaults(&defaults);
-    screen->defaults = defaults;
-    OptionConfig_Set(&screen->config, screen->current.messageSpeed, screen->current.voiceEnabled,
-        screen->current.bgmVolume, screen->current.voiceVolume, screen->current.cameraReversed,
-        screen->current.difficulty, screen->current.useSavedData);
+    menu->defaults = defaults;
+    OptionConfig_Set(&menu->config, menu->current.messageSpeed, menu->current.voiceEnabled, menu->current.bgmVolume,
+        menu->current.voiceVolume, menu->current.cameraReversed, menu->current.difficulty, menu->current.useSavedData);
 }
 
 void OptionMenu_LoadPack(OptionMenu *menu)
@@ -274,10 +273,10 @@ void OptionMenu_ReleasePack(OptionMenu *menu)
 
 void OptionMenu_Finish(OptionMenu *menu)
 {
-    struct OptionMenuParams t;
-    t.started = menu->params.started;
-    t.finished.v = true;
-    OptionMenu_SetParam(&menu->state, &t);
+    struct OptionMenuParams next;
+    next.started = menu->params.started;
+    next.finished.v = true;
+    OptionMenu_SetParam(&menu->state, &next);
 }
 
 void OptionMenu_SetStageParts(OptionMenu *optionMenu)
@@ -297,23 +296,23 @@ void OptionMenu_ApplyVolume(OptionMenu *optionMenu, SaveConfig *saveConfig)
     Sound_SetVoiceLevel(g_Sound, ((config->voiceVolume & 0xFF) & 0xFF));
 }
 
-void OptionMenu_UpdateOpen(OptionMenu *screen)
+void OptionMenu_UpdateOpen(OptionMenu *menu)
 {
-    switch (screen->state.phase) {
+    switch (menu->state.phase) {
     case 0:
-        unsigned char *ready = &screen->params.started;
+        unsigned char *ready = &menu->params.started;
         if (*ready == 1)
-            OptionMenu_SetPhase(&screen->state, 1);
+            OptionMenu_SetPhase(&menu->state, 1);
         break;
     case 1:
-        OptionMenu_LoadConfig(screen);
-        Layout *layout = &screen->layout;
+        OptionMenu_LoadConfig(menu);
+        Layout *layout = &menu->layout;
         Layout_Setup(layout, 0x415, 0x415, 0x13B, 1, 1);
         Layout_SetFlags(layout, g_LayoutUseKeyOffsets);
-        Layout_SetLayer(layout, screen->layer);
-        Layout *layoutB0 = &screen->layoutB0;
+        Layout_SetLayer(layout, menu->layer);
+        Layout *layoutB0 = &menu->layoutB0;
         Layout_Setup(layoutB0, 0x416, 0x416, 0x13B, 1, 1);
-        MenuIndicator_Init(&screen->indicator);
+        MenuIndicator_Init(&menu->indicator);
         PartId names[3] = {{s_shar_32x32_00_4, 0x134000C}, {s_shar_32x32_01_3, 0x134000C}, {s_shar_icon_00, 0x1340011}};
         for (unsigned int i = 0; i < 3; i++)
             Layout_SetPart(layout, Layout_FindPart(layout, names[i].name), names[i].id);
@@ -322,23 +321,23 @@ void OptionMenu_UpdateOpen(OptionMenu *screen)
         for (unsigned int i = 0; i < 8; i++)
             Layout_ShowPartImageNamed(layout, hide[i], 0);
         for (int i = 0; i < 10; i++) {
-            SetupSurface(&screen->surfaces110[i], 0x13B000C, 13);
-            SetupSurface(&screen->surfaces430[i], 0x13B000C, 13);
+            SetupSurface(&menu->surfaces110[i], 0x13B000C, 13);
+            SetupSurface(&menu->surfaces430[i], 0x13B000C, 13);
         }
         for (int i = 0; i < 2; i++)
-            SetupSurface(&screen->surfaces750[i], 0x13B001B, 13);
+            SetupSurface(&menu->surfaces750[i], 0x13B001B, 13);
         Layout_PlayMotion(layout, 0, 1, 0);
         Layout_PlayMotion(layoutB0, 0, 1, 0);
-        for (int i = 0; i < screen->layoutB0.partCount; i++)
+        for (int i = 0; i < menu->layoutB0.partCount; i++)
             Layout_ShowPart(layoutB0, i, 0);
-        OptionMenu_SetPhase(&screen->state, 2);
+        OptionMenu_SetPhase(&menu->state, 2);
         break;
     case 2:
-        OptionMenu_SetStageParts(screen);
-        if (Layout_IsMotionStop(&screen->layout) == 1) {
-            for (int i = 0; i < screen->layoutB0.partCount; i++)
-                Layout_ShowPart(&screen->layoutB0, i, 1);
-            OptionMenu_SetState(&screen->state, OptionMenu_UpdateMain_method, 0);
+        OptionMenu_SetStageParts(menu);
+        if (Layout_IsMotionStop(&menu->layout) == 1) {
+            for (int i = 0; i < menu->layoutB0.partCount; i++)
+                Layout_ShowPart(&menu->layoutB0, i, 1);
+            OptionMenu_SetState(&menu->state, OptionMenu_UpdateMain_method, 0);
         }
         break;
     }
@@ -351,14 +350,14 @@ void OptionMenu_StaticInit(void)
 }
 
 extern "C" {
-StateOf<OptionMenuParams> *OptionMenuState_Ctor(StateOf<OptionMenuParams> *s)
+StateOf<OptionMenuParams> *OptionMenuState_Ctor(StateOf<OptionMenuParams> *owner)
 {
-    s->state.current = OptionMenu_NoState_method;
-    s->state.previous = OptionMenu_NoState_method;
-    s->state.phase = 0;
-    s->params.started = 0;
-    s->params.finished = 0;
-    return s;
+    owner->state.current = OptionMenu_NoState_method;
+    owner->state.previous = OptionMenu_NoState_method;
+    owner->state.phase = 0;
+    owner->params.started = 0;
+    owner->params.finished = 0;
+    return owner;
 }
 }
 
@@ -398,9 +397,9 @@ void OptionMenu_SetState(ScreenState *state, ScreenStateFunc method, bool force)
     OptionMenu_SetStateRef(state, &copy, force);
 }
 
-void OptionMenu_SetPhase(ScreenState *screenState, int x)
+void OptionMenu_SetPhase(ScreenState *screenState, int phase)
 {
-    screenState->phase = x;
+    screenState->phase = phase;
 }
 
 void OptionMenu_SetParam(void *state, const OptionMenuParams *optionMenuParams)

@@ -118,10 +118,10 @@ static inline void ColorChoices(PopupDialog *popupDialog, Two &color)
 static inline void DimScreen(PopupDialog *popupDialog, TexColorVertex *corners)
 {
     memcpy(corners, g_DialogDimQuad, sizeof(g_DialogDimQuad));
-    int a = (int)(popupDialog->fade * 102.0f);
+    int alpha = (int)(popupDialog->fade * 102.0f);
     for (int i = 0; i < 4; i++) {
-        unsigned char al = a;
-        corners[i].color = al << 24;
+        unsigned char alphaByte = alpha;
+        corners[i].color = alphaByte << 24;
     }
     Gfx_DrawPoly(corners, 0.0f, 0.0f, 0, 0, -1, popupDialog->layer, 9);
 }

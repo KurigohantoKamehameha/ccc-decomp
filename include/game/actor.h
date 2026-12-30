@@ -260,7 +260,7 @@ typedef struct Actor {
     void *data;
     int charaId;
     short *skillTable;
-    unsigned char f1B98;
+    unsigned char freeSkills;
     char pad1B99[0x3];
     int timer;
     struct Actor *targetActor;

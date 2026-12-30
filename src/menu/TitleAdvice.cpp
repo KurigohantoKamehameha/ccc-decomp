@@ -41,14 +41,14 @@ void *TitleAdvice_Ctor(TitleAdvice *advice)
     return advice;
 }
 
-void TitleAdvice_Dtor(TitleAdvice *advice, int f)
+void TitleAdvice_Dtor(TitleAdvice *advice, int flags)
 {
     if (advice) {
         advice->vtable = TitleAdvice_vtable;
         Advice_Unload((Advice *)advice);
         g_TitleAdvice = 0;
         Task_Dtor((Task *)advice, 0);
-        if (f & 1)
+        if (flags & 1)
             Mem_Free(advice);
     }
 }
@@ -76,7 +76,7 @@ struct Animation {
     void *layout;
 };
 
-static inline bool Advance()
+static inline bool IsCirclePressed()
 {
     return g_Pad.btn[PAD_CIRCLE].pressed == PAD_PRESSED;
 }
@@ -101,7 +101,7 @@ void TitleAdvice_Update(TitleAdvice *advice)
             break;
         case 12:
             ++advice->stepFrames;
-            if (Advance() || advice->stepFrames == 90) {
+            if (IsCirclePressed() || advice->stepFrames == 90) {
                 Mob_Play((Mob *)((Animation *)advice->mob), -1, 1, 0);
                 advice->step = 13;
             }
@@ -120,7 +120,7 @@ void TitleAdvice_Update(TitleAdvice *advice)
             break;
         case 15:
             ++advice->stepFrames;
-            if (Advance() || advice->stepFrames == 90) {
+            if (IsCirclePressed() || advice->stepFrames == 90) {
                 Mob_Play((Mob *)((Animation *)advice->mob), -1, 3, 0);
                 advice->step = 16;
             }

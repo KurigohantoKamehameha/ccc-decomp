@@ -41,10 +41,10 @@ void PoemTask_Draw(PoemTask *poemTask)
     Layout_Draw(&poemTask->layout);
 }
 
-void PoemTask_GetLightPos(Vec2W *out, char *obj)
+void PoemTask_GetLightPos(Vec2W *out, char *poemTask)
 {
     Vec2W pos;
-    Layout *layout = (Layout *)(obj + 0x50);
+    Layout *layout = (Layout *)(poemTask + 0x50);
     pos.x = 0.0f;
     pos.y = 0.0f;
     Layout_GetPartPos(layout, Layout_FindPart(layout, "light"), (Vec2 *)&pos);
@@ -178,9 +178,9 @@ void PoemTask_SetState(ScreenState *state, ScreenStateFunc method, bool force)
     PoemTask_SetStateRef(state, &copy, force);
 }
 
-void PoemTask_SetPhase(PoemTask *poemTask, int x)
+void PoemTask_SetPhase(PoemTask *poemTask, int phase)
 {
-    poemTask->phase = x;
+    poemTask->phase = phase;
 }
 
 bool PoemTask_StateRefEquals(const ScreenState *state, const ScreenStateFunc *method)

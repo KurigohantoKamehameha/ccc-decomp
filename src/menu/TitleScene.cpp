@@ -118,20 +118,20 @@ void *TitleScene_Ctor(TitleScene *scene)
     return scene;
 }
 
-void TitleScene_Dtor(TitleScene *titleScene, int f)
+void TitleScene_Dtor(TitleScene *titleScene, int flags)
 {
     if (titleScene) {
         titleScene->vtable = TitleScene_vtable;
         Task_Dtor((Task *)titleScene, 0);
-        if (f & 1)
+        if (flags & 1)
             Mem_Free(titleScene);
     }
 }
 
 int TitleScene_IsPackReady(TitleScene *titleScene)
 {
-    int r0 = Pak_PendingCount();
-    if (r0 != 0) {
+    int pending = Pak_PendingCount();
+    if (pending != 0) {
         return 0;
     }
     titleScene->step = 0;

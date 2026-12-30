@@ -50,11 +50,11 @@ struct R {
 
 void ReizyuLeo_Update(ReizyuLeo *leo)
 {
-    R r(((ReizyuLeo *)&leo->layout));
-    if (Layout_IsMotionStop((Layout *)r.p))
-        ReizyuLeo_Close(r.p);
+    R held(((ReizyuLeo *)&leo->layout));
+    if (Layout_IsMotionStop((Layout *)held.p))
+        ReizyuLeo_Close(held.p);
     else
-        Layout_Update((Layout *)r.p);
+        Layout_Update((Layout *)held.p);
 }
 
 void ReizyuLeo_Draw(ReizyuLeo *leo)
@@ -82,7 +82,7 @@ int ReizyuLeo_LoadAssets(int reizyu)
     return reizyu;
 }
 
-void ReizyuLeo_Dtor(ReizyuLeo *leo, int f)
+void ReizyuLeo_Dtor(ReizyuLeo *leo, int flags)
 {
     if (leo) {
         leo->vtable = ReizyuLeo_vtable;
@@ -92,7 +92,7 @@ void ReizyuLeo_Dtor(ReizyuLeo *leo, int f)
         LayoutRes_Unload(0x447);
         Layout_Delete(&leo->layout, 2);
         Task_Dtor((Task *)leo, 0);
-        if (f & 1)
+        if (flags & 1)
             Mem_Free(leo);
     }
 }

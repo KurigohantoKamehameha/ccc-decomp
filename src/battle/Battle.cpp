@@ -720,7 +720,8 @@ void Battle_ResetToStart(Battle *battle)
 
 inline bool HasReturnRun(int kind)
 {
-    if (kind == 0x11 || kind == 0x12 || kind == 0x13 || kind == 0x14 || kind == 0x26)
+    if (kind == CHARA_SABER || kind == CHARA_ARCHER || kind == CHARA_CASTER || kind == CHARA_GILGAMESH ||
+        kind == CHARA_ELIZABETH_PARTNER)
         return true;
     return false;
 }
@@ -1054,7 +1055,7 @@ static inline void SetupSlotCharacters(Battle *battle, bool &usesPreset)
         usesPreset = 0;
         for (int slot = 0; slot < 4; slot++) {
             if (slot == 0) {
-                if (battle->slotIds[slot] == 0x14) {
+                if (battle->slotIds[slot] == CHARA_GILGAMESH) {
                     switch (battle->costumes[slot]) {
                     case 2:
                         battle->paramOffsets[slot] = 1;
@@ -1653,7 +1654,7 @@ FORCE_INLINE void ApplyStartFlags(Battle *view)
 FORCE_INLINE BattleUnit *ChargeAtStart(Battle *battle, int i, BattleUnit *unit)
 {
     if (i == 0) {
-        if ((unit = battle->unitArray.At(i), unit->kind) == 0x12) {
+        if ((unit = battle->unitArray.At(i), unit->kind) == CHARA_ARCHER) {
             bool noFlag = 0;
             for (int j = 0; j < 6; j++) {
                 unit = battle->unitArray.At(i);
@@ -1666,7 +1667,7 @@ FORCE_INLINE BattleUnit *ChargeAtStart(Battle *battle, int i, BattleUnit *unit)
                     }
                 }
             }
-        } else if ((unit = battle->unitArray.At(i), unit->kind) == 0x11) {
+        } else if ((unit = battle->unitArray.At(i), unit->kind) == CHARA_SABER) {
             bool noFlag = 0;
             for (int j = 0; j < 6; j++) {
                 unit = battle->unitArray.At(i);
@@ -1704,17 +1705,17 @@ int Battle_Load(Battle *battle)
             hasParam[i] = param != 0;
             BattleUnit_Load(battle->unitArray.At(i), battle->slotIds[i], battle->paramIds[i] + battle->paramOffsets[i],
                 param, -1, battle->costumes[i], battle->modelVariants[i]);
-            if (battle->slotIds[i] == 0x11)
+            if (battle->slotIds[i] == CHARA_SABER)
                 houguFields[houguFieldCount++] = 0xAA;
-            else if (battle->slotIds[i] == 0x12)
+            else if (battle->slotIds[i] == CHARA_ARCHER)
                 houguFields[houguFieldCount++] = 0xAB;
-            else if (battle->slotIds[i] == 0x13)
+            else if (battle->slotIds[i] == CHARA_CASTER)
                 houguFields[houguFieldCount++] = 0xAC;
-            else if (battle->slotIds[i] == 0x14)
+            else if (battle->slotIds[i] == CHARA_GILGAMESH)
                 houguFields[houguFieldCount++] = 0xAD;
-            else if (battle->slotIds[i] == 0x21)
+            else if (battle->slotIds[i] == CHARA_ARCHER_3)
                 houguFields[houguFieldCount++] = 0xAE;
-            else if (battle->slotIds[i] == 0x2D)
+            else if (battle->slotIds[i] == CHARA_CASTER_3)
                 houguFields[houguFieldCount++] = 0xAF;
         } else
             battle->unitArray.u[i] = 0;
@@ -1768,8 +1769,8 @@ int Battle_Load(Battle *battle)
             }
             unit = ChargeAtStart(battle, i, unit);
             if (i == 1) {
-                if ((unit = battle->unitArray.At(i), unit->kind) == 0x27 ||
-                    (unit = battle->unitArray.At(i), unit->kind) == 0x28)
+                if ((unit = battle->unitArray.At(i), unit->kind) == CHARA_BB ||
+                    (unit = battle->unitArray.At(i), unit->kind) == CHARA_KIARA)
                     battle->forcedShot = 1;
                 if ((unit = battle->unitArray.At(i), unit->actor)->charaId == 0x55 ||
                     (unit = battle->unitArray.At(i), unit->actor)->charaId == 0x56)

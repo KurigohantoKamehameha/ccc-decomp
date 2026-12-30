@@ -47,11 +47,11 @@ void Tutorial_Open(int kind)
     Tutorial_Ctor((Tutorial *)tutorial, kind);
 }
 
-void Tutorial_RequestPack(int i)
+void Tutorial_RequestPack(int page)
 {
-    char buf[256];
-    sprintf(buf, s_pack_tutorial_s, g_TutorialNames[i]);
-    Pak_Request(buf, 0x400, -1, 0, 0);
+    char path[256];
+    sprintf(path, s_pack_tutorial_s, g_TutorialNames[page]);
+    Pak_Request(path, 0x400, -1, 0, 0);
 }
 
 void *Tutorial_Ctor(Tutorial *tutorial, int page)
@@ -70,41 +70,41 @@ void *Tutorial_Ctor(Tutorial *tutorial, int page)
     return tutorial;
 }
 
-void Tutorial_Dtor(Tutorial *tutorial, int f)
+void Tutorial_Dtor(Tutorial *tutorial, int flags)
 {
     if (tutorial) {
         tutorial->vtable = Tutorial_vtable;
         Tutorial_Unload(tutorial);
         g_Tutorial = 0;
         Task_Dtor((Task *)tutorial, 0);
-        if (f & 1)
+        if (flags & 1)
             Mem_Free(tutorial);
     }
 }
 
-void Tutorial_Draw(Tutorial *state)
+void Tutorial_Draw(Tutorial *tutorial)
 {
-    int stage = state->state;
-    if (stage != 7) {
-        int low = stage < 3;
-        int mode = state->fadeMode;
+    int state2 = tutorial->state;
+    if (state2 != 7) {
+        int isLoading = state2 < 3;
+        int fadeMode = tutorial->fadeMode;
         int overlay = 2;
 
-        if (!low && stage < 6) {
-            int asset = state->page;
-            int drawMode = mode;
-            int id = asset | 0x13A0000;
-            int color = state->fadeColor;
+        if (!isLoading && state2 < 6) {
+            int page = tutorial->page;
+            int drawMode = fadeMode;
+            int id = page | 0x13A0000;
+            int color = tutorial->fadeColor;
             unsigned char alpha = color >> 24;
             unsigned int opacity = alpha & 0xFF;
             if (overlay == drawMode) {
                 opacity = 255;
             }
             Gfx_DrawSprite(240.0f, 136.0f, 1.0f, 1.0f, 0.0f, (opacity << 24) | 0xFFFFFFu, 0, 0, id, 0, 15);
-            mode = state->fadeMode;
+            fadeMode = tutorial->fadeMode;
         }
-        if (mode == overlay) {
-            BattleHud_FillRect(state->fadeColor, -1, 0, 15, 0.0f, 0.0f, 480.0f, 272.0f);
+        if (fadeMode == overlay) {
+            BattleHud_FillRect(tutorial->fadeColor, -1, 0, 15, 0.0f, 0.0f, 480.0f, 272.0f);
         }
     }
 }
@@ -119,13 +119,13 @@ int Tutorial_IsReady(Tutorial *tutorial)
 
 void Tutorial_SetPage(Tutorial *tutorial, int page)
 {
-    int p = page;
+    int id = page;
     tutorial->tutorialId = page;
-    if (page < 0 || (int)p > 72) {
+    if (page < 0 || (int)id > 72) {
         tutorial->state = 7;
     } else {
         tutorial->state = 0;
-        Tutorial_LoadPack(tutorial, p);
+        Tutorial_LoadPack(tutorial, id);
     }
 }
 
@@ -138,17 +138,17 @@ void Tutorial_Unload(Tutorial *tutorial)
 void Tutorial_LoadPack(Tutorial *tutorial, int id)
 {
     char path[256];
-    int one = 1;
-    int missing;
-    tutorial->state = one;
+    int loading = 1;
+    int white;
+    tutorial->state = loading;
     sprintf(path, s_pack_tutorial_s, g_TutorialNames[id]);
-    missing = -1;
+    white = -1;
     Pak_Request(path, 0x400, -1, 0, 0);
-    tutorial->fadeMode = one;
+    tutorial->fadeMode = loading;
     tutorial->fadeColor = 0;
     tutorial->fadeTime = 0;
     tutorial->fadeFrom = 0;
-    tutorial->fadeTo = missing;
+    tutorial->fadeTo = white;
     if (tutorial->tutorialId != 0x1F)
         LoadScreen_SetMode(1);
 }
@@ -203,7 +203,7 @@ void Tutorial_Update(Tutorial *tutorial)
         }
         break;
     case 4:
-        if (IsPressed(9)) {
+        if (IsPressed(PAD_CIRCLE)) {
             if (tutorial->tutorialId != 31)
                 Play(3, false);
             if (++tutorial->page >= tutorial->pageCount) {
@@ -221,7 +221,7 @@ void Tutorial_Update(Tutorial *tutorial)
                     tutorial->fadeTo = 0xFFFFFF;
                 }
             }
-        } else if (IsPressed(10) && tutorial->tutorialId != 31) {
+        } else if (IsPressed(PAD_CROSS) && tutorial->tutorialId != 31) {
             if (tutorial->page > 0) {
                 tutorial->page--;
                 Play(5, false);

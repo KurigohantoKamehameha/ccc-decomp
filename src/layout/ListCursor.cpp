@@ -43,7 +43,7 @@ int ListCursor_Update(ListCursor *cursor, int count, int rows, unsigned char *wr
         int oldIndex = cursor->index;
         if (!Held(&g_Pad, 2) && !Held(&g_Pad, 4))
             cursor->repeat = 0;
-        if (Pad_IsFastRepeat((PadRepeat *)&g_Pad, 2)) {
+        if (Pad_IsFastRepeat((PadRepeat *)&g_Pad, PAD_UP)) {
             cursor->index--;
             if (cursor->index < 0) {
                 if (cursor->repeat == 1) {
@@ -66,7 +66,7 @@ int ListCursor_Update(ListCursor *cursor, int count, int rows, unsigned char *wr
             }
             cursor->repeat = 1;
             moved = 1;
-        } else if (Pad_IsFastRepeat((PadRepeat *)&g_Pad, 4)) {
+        } else if (Pad_IsFastRepeat((PadRepeat *)&g_Pad, PAD_DOWN)) {
             cursor->index++;
             if (cursor->index >= count) {
                 if (cursor->repeat) {

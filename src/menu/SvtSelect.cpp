@@ -132,9 +132,9 @@ void SvtSelect_Dtor(SvtSelect *select, unsigned int flags)
     }
 }
 
-void SvtSelect_LoadAssets(SvtSelect *menu)
+void SvtSelect_LoadAssets(SvtSelect *select)
 {
-    int step = menu->state.phase;
+    int step = select->state.phase;
     switch (step) {
     case 0:
         g_SvtSelectText.data = 0;
@@ -142,22 +142,22 @@ void SvtSelect_LoadAssets(SvtSelect *menu)
         if (!LayoutRes_Load(s_interface_svtselect_svt_select_dat, 0x402, (int)1) ||
             !ResTable_Add(s_interface_svtselect_svt_select_mob, 0x400) ||
             !TexBank_Load(s_interface_svtselect_svt_select_txb, 0x296, 0)) {
-            SvtSelect_SetState(&menu->state, SvtSelect_Unload_method, 0);
+            SvtSelect_SetState(&select->state, SvtSelect_Unload_method, 0);
         } else {
             if (!LayoutRes_CenterScripts(0x402)) {
-                SvtSelect_SetState(&menu->state, SvtSelect_Unload_method, 0);
+                SvtSelect_SetState(&select->state, SvtSelect_Unload_method, 0);
                 return;
             }
-            SvtSelect_SetPhase(&menu->state, 1);
+            SvtSelect_SetPhase(&select->state, 1);
         }
         break;
     case 1:
         if (!FileRef_Load(
                 (int)s_interface_svtselect_msg_bin, (FileRef *)&g_SvtSelectText.data, (int)&g_SvtSelectText.size)) {
-            SvtSelect_SetState(&menu->state, SvtSelect_Unload_method, 0);
+            SvtSelect_SetState(&select->state, SvtSelect_Unload_method, 0);
         } else {
-            FileRef_Set((PopupDialog *)((AssetBuffer *)&menu->text), (int)g_SvtSelectText.data, g_SvtSelectText.size);
-            SvtSelect_SetState(&menu->state, SvtSelect_UpdateOpen_method, 0);
+            FileRef_Set((PopupDialog *)((AssetBuffer *)&select->text), (int)g_SvtSelectText.data, g_SvtSelectText.size);
+            SvtSelect_SetState(&select->state, SvtSelect_UpdateOpen_method, 0);
         }
         break;
     }
@@ -209,13 +209,13 @@ void SvtSelect_Unload(SvtSelect *svtSelect)
 
 void SvtSelect_Finish(SvtSelect *select)
 {
-    struct SvtSelectParams t;
-    t.cursor = select->params.cursor;
-    t.finished.v = true;
-    SvtSelect_SetParam(&select->state, &t);
+    struct SvtSelectParams next;
+    next.cursor = select->params.cursor;
+    next.finished.v = true;
+    SvtSelect_SetParam(&select->state, &next);
 }
 
-inline void Serv(int servantId)
+inline void ChooseServant(int servantId)
 {
     g_Save.servantId = servantId;
     g_Save.chosenServantId = servantId;
@@ -225,24 +225,24 @@ void SvtSelect_UpdateMain(SvtSelect *svtSelect)
 {
     switch (svtSelect->state.phase) {
     case 0:
-        int prev = svtSelect->params.cursor;
-        SvtSelectParams info;
-        info.cursor = prev;
-        info.finished.v = svtSelect->params.finished.v;
-        int cur = prev;
+        int oldCursor = svtSelect->params.cursor;
+        SvtSelectParams params;
+        params.cursor = oldCursor;
+        params.finished.v = svtSelect->params.finished.v;
+        int cursor = oldCursor;
         if (MenuInput_IsCirclePressed(3)) {
-            switch (cur) {
+            switch (cursor) {
             case 0:
-                Serv(0x11);
+                ChooseServant(CHARA_SABER);
                 break;
             case 1:
-                Serv(0x12);
+                ChooseServant(CHARA_ARCHER);
                 break;
             case 2:
-                Serv(0x13);
+                ChooseServant(CHARA_CASTER);
                 break;
             case 3:
-                Serv(0x14);
+                ChooseServant(CHARA_GILGAMESH);
                 break;
             }
             Var_Set(VAR_SERVANT_ID, g_Save.servantId);
@@ -250,48 +250,48 @@ void SvtSelect_UpdateMain(SvtSelect *svtSelect)
             PopupDialog_SetLayer(&svtSelect->dialog, 1);
             PopupDialog_SetMode(&svtSelect->dialog, 4);
             svtSelect->dialog.yesSound = 0x2D9;
-            int id = 10;
+            int textId = 10;
             if (g_Save.servantId == CHARA_ARCHER && g_Save.playerId == 0) {
                 PopupDialog_SetMode(&svtSelect->dialog, 6);
-                id = 11;
+                textId = 11;
             }
-            PopupDialog_SetText(&svtSelect->dialog, (const char *)Chunk_Find(&svtSelect->text, id), 0);
+            PopupDialog_SetText(&svtSelect->dialog, (const char *)Chunk_Find(&svtSelect->text, textId), 0);
             SvtSelect_SetPhase(&svtSelect->state, 1);
         } else {
-            int r = MenuInput_SelectUpDownWrap((Selection *)&cur, 3, 0);
-            if (r == 2) {
-                info.cursor = cur;
-                SvtSelect_SetParam(&svtSelect->state, &info);
-                if (prev == 0 && cur == 1)
+            int result = MenuInput_SelectUpDownWrap((Selection *)&cursor, 3, 0);
+            if (result == 2) {
+                params.cursor = cursor;
+                SvtSelect_SetParam(&svtSelect->state, &params);
+                if (oldCursor == 0 && cursor == 1)
                     Layout_PlayMotion(&svtSelect->layout, 1, 1, 0);
-                else if (prev == 1 && cur == 2)
+                else if (oldCursor == 1 && cursor == 2)
                     Layout_PlayMotion(&svtSelect->layout, 2, 1, 0);
-                else if (prev == 2 && cur == 3)
+                else if (oldCursor == 2 && cursor == 3)
                     Layout_PlayMotion(&svtSelect->layout, 3, 1, 0);
-                else if (prev == 3 && cur == 0)
+                else if (oldCursor == 3 && cursor == 0)
                     Layout_PlayMotion(&svtSelect->layout, 4, 1, 0);
-            } else if (r == 1) {
-                info.cursor = cur;
-                SvtSelect_SetParam(&svtSelect->state, &info);
-                if (prev == 0 && cur == 3)
+            } else if (result == 1) {
+                params.cursor = cursor;
+                SvtSelect_SetParam(&svtSelect->state, &params);
+                if (oldCursor == 0 && cursor == 3)
                     Layout_PlayMotion(&svtSelect->layout, 5, 1, 0);
-                else if (prev == 3 && cur == 2)
+                else if (oldCursor == 3 && cursor == 2)
                     Layout_PlayMotion(&svtSelect->layout, 6, 1, 0);
-                else if (prev == 2 && cur == 1)
+                else if (oldCursor == 2 && cursor == 1)
                     Layout_PlayMotion(&svtSelect->layout, 7, 1, 0);
-                else if (prev == 1 && cur == 0)
+                else if (oldCursor == 1 && cursor == 0)
                     Layout_PlayMotion(&svtSelect->layout, 8, 1, 0);
             }
         }
         break;
     case 1:
-        int r = svtSelect->dialog.state;
-        if (r == 3) {
+        int result = svtSelect->dialog.state;
+        if (result == 3) {
             if (svtSelect->dialog.choice == 0)
                 SvtSelect_SetState(&svtSelect->state, SvtSelect_UpdateClose_method, 0);
             else
                 SvtSelect_SetPhase(&svtSelect->state, 0);
-        } else if (r == 0) {
+        } else if (result == 0) {
             SvtSelect_SetPhase(&svtSelect->state, 0);
         }
         break;
@@ -305,14 +305,14 @@ void SvtSelect_StaticInit(void)
 }
 
 extern "C" {
-StateOf<SvtSelectParams> *SvtSelectState_Ctor(StateOf<SvtSelectParams> *s)
+StateOf<SvtSelectParams> *SvtSelectState_Ctor(StateOf<SvtSelectParams> *owner)
 {
-    s->state.current = SvtSelect_NoState_method;
-    s->state.previous = SvtSelect_NoState_method;
-    s->state.phase = 0;
-    s->params.cursor = 0;
-    s->params.finished = 0;
-    return s;
+    owner->state.current = SvtSelect_NoState_method;
+    owner->state.previous = SvtSelect_NoState_method;
+    owner->state.phase = 0;
+    owner->params.cursor = 0;
+    owner->params.finished = 0;
+    return owner;
 }
 }
 
@@ -325,10 +325,10 @@ void SvtSelectState_Dtor(void *p, int flag)
 struct O;
 typedef void (O::*Fn)();
 
-void SvtSelect_CallState(const SvtSelect *svtSelect, SvtSelect *svtSelect2)
+void SvtSelect_CallState(const SvtSelect *state, SvtSelect *owner)
 {
-    if (*((const Fn *)svtSelect))
-        (((O *)svtSelect2)->**((const Fn *)svtSelect))();
+    if (*((const Fn *)state))
+        (((O *)owner)->**((const Fn *)state))();
 }
 
 void SvtSelect_SetStateRef(ScreenState *state, const ScreenStateFunc *method, bool force)
@@ -352,9 +352,9 @@ void SvtSelect_SetState(ScreenState *state, ScreenStateFunc method, bool force)
     SvtSelect_SetStateRef(state, &copy, force);
 }
 
-void SvtSelect_SetPhase(ScreenState *screenState, int x)
+void SvtSelect_SetPhase(ScreenState *screenState, int phase)
 {
-    screenState->phase = x;
+    screenState->phase = phase;
 }
 
 void SvtSelect_SetParam(void *state, const SvtSelectParams *svtSelectParams)
@@ -391,64 +391,65 @@ struct T {
 
 void SvtSelect_UpdateClose(SvtSelect *svtSelect)
 {
-    T t;
+    T rewards;
     switch (svtSelect->state.phase) {
     case 0:
-        int r = -1;
-        int *psel = &svtSelect->params.cursor;
-        switch (*psel) {
+        int servantId = -1;
+        int *cursor = &svtSelect->params.cursor;
+        switch (*cursor) {
         case 0:
             Layout_PlayMotion(&svtSelect->layout, 9, 1, 0);
-            r = 0x11;
+            servantId = CHARA_SABER;
             break;
         case 1:
             Layout_PlayMotion(&svtSelect->layout, 10, 1, 0);
-            r = 0x12;
+            servantId = CHARA_ARCHER;
             break;
         case 2:
             Layout_PlayMotion(&svtSelect->layout, 11, 1, 0);
-            r = 0x13;
+            servantId = CHARA_CASTER;
             break;
         case 3:
             Layout_PlayMotion(&svtSelect->layout, 12, 1, 0);
-            r = 0x14;
+            servantId = CHARA_GILGAMESH;
             break;
         }
-        if (r != -1) {
-            g_Save.servantId = r;
+        if (servantId != -1) {
+            g_Save.servantId = servantId;
             g_Save.servantCostume = 0;
-            g_Save.chosenServantId = r;
+            g_Save.chosenServantId = servantId;
             g_Save.chosenServantCostume = 0;
-            ServantParam_Copy((ServantParam *)g_Save.servantParam, CharaParam_FindIndex(r), g_Save.servantLevel);
-            Var_Set(VAR_SERVANT_ID, r);
-            int lv = 0;
-            if (r == CHARA_SABER && Var_Get(VAR_SABER_CLEAR_LEVEL) > 0)
-                lv = Var_Get(VAR_SABER_CLEAR_LEVEL);
-            else if (r == CHARA_ARCHER && Var_Get(VAR_ARCHER_CLEAR_LEVEL) > 0)
-                lv = Var_Get(VAR_ARCHER_CLEAR_LEVEL);
-            else if (r == CHARA_CASTER && Var_Get(VAR_CASTER_CLEAR_LEVEL) > 0)
-                lv = Var_Get(VAR_CASTER_CLEAR_LEVEL);
-            else if (r == CHARA_GILGAMESH && Var_Get(VAR_GILGAMESH_CLEAR_LEVEL) > 0)
-                lv = Var_Get(VAR_GILGAMESH_CLEAR_LEVEL);
-            if (lv > 0) {
-                g_Save.servantLevel = lv;
+            ServantParam_Copy(
+                (ServantParam *)g_Save.servantParam, CharaParam_FindIndex(servantId), g_Save.servantLevel);
+            Var_Set(VAR_SERVANT_ID, servantId);
+            int level = 0;
+            if (servantId == CHARA_SABER && Var_Get(VAR_SABER_CLEAR_LEVEL) > 0)
+                level = Var_Get(VAR_SABER_CLEAR_LEVEL);
+            else if (servantId == CHARA_ARCHER && Var_Get(VAR_ARCHER_CLEAR_LEVEL) > 0)
+                level = Var_Get(VAR_ARCHER_CLEAR_LEVEL);
+            else if (servantId == CHARA_CASTER && Var_Get(VAR_CASTER_CLEAR_LEVEL) > 0)
+                level = Var_Get(VAR_CASTER_CLEAR_LEVEL);
+            else if (servantId == CHARA_GILGAMESH && Var_Get(VAR_GILGAMESH_CLEAR_LEVEL) > 0)
+                level = Var_Get(VAR_GILGAMESH_CLEAR_LEVEL);
+            if (level > 0) {
+                g_Save.servantLevel = level;
                 Save_RecalcParams(g_Save.servantLevel);
                 g_Save.nextExp = Level_GetNextExp(g_Save.servantLevel);
                 Save_FillMasterMp();
                 Save_FillServantHpMp();
                 g_Save.totalExp = 0;
-                for (int i = 1; i < lv; i++)
+                for (int i = 1; i < level; i++)
                     g_Save.totalExp += Level_GetNextExp(i);
             }
-            t.flags[0] = 0x7B;
-            t.flags[1] = 0x7F;
-            t.items[0][0] = 0x190003;
-            t.items[0][1] = 0x1A0003;
-            t.items[1][0] = 0x190002;
-            t.items[1][1] = 0x1A0002;
+            rewards.flags[0] = 0x7B;
+            rewards.flags[1] = 0x7F;
+            rewards.items[0][0] = 0x190003;
+            rewards.items[0][1] = 0x1A0003;
+            rewards.items[1][0] = 0x190002;
+            rewards.items[1][1] = 0x1A0002;
             for (int i = 0; i < 2; i++) {
-                if (Flag_Get(t.flags[i])) {
-                    int id = g_Save.playerProfile == 0 ? t.items[i][0] : t.items[i][1];
+                if (Flag_Get(rewards.flags[i])) {
+                    int id = g_Save.playerProfile == 0 ? rewards.items[i][0] : rewards.items[i][1];
                     if (id != -1) {
                         ItemParam *item = Item_Find(id >> 16, id & 0xFFFF);
                         if (item)
@@ -462,9 +463,9 @@ void SvtSelect_UpdateClose(SvtSelect *svtSelect)
         }
         break;
     case 1:
-        H h(svtSelect);
-        int isMotionStop = Layout_IsMotionStop(&h.p->layout);
-        SvtSelect *svtSelect = h.p;
+        H held(svtSelect);
+        int isMotionStop = Layout_IsMotionStop(&held.p->layout);
+        SvtSelect *svtSelect = held.p;
         if (isMotionStop)
             SvtSelect_SetState(&svtSelect->state, SvtSelect_Unload_method, 0);
         break;

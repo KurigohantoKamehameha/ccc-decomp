@@ -26,7 +26,7 @@ int Gallery_GetPageTable(GalleryScreen *galleryScreen, int kind, GalleryPart **l
 int Gallery_IsDone(void);
 unsigned int Gallery_IsEntryAlwaysShown(GalleryScreen *gallery, int kind, int index);
 int Gallery_IsEntryUnlocked(GalleryScreen *galleryScreen, int kind, int index);
-void Gallery_LoadAssets(char *screen);
+void Gallery_LoadAssets(GalleryScreen *screen);
 void Gallery_LoadPack(GalleryScreen *screen);
 void Gallery_ReleasePack(GalleryScreen *screen);
 void Gallery_SetPage(GalleryScreen *gallery, int page);

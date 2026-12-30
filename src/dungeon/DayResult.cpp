@@ -392,6 +392,20 @@ void DayResult_SetupMob(DayResult *dayResult)
 #undef NAME_ROW
 #undef LEVEL_ROW
 
+#define COLOR_STAT(varId, name)                                                                                        \
+    {                                                                                                                  \
+        int rgb = DayResult_GetStatColor(dayResult, varId);                                                            \
+        int part = Mob_FindPart(dayResult->mob->layout, name);                                                         \
+        if (part != -1) {                                                                                              \
+            LayoutColor color;                                                                                         \
+            color = Mob_GetPartColor(dayResult->mob->layout, part);                                                    \
+            color.rgba[0] = rgb & 0xFF;                                                                                \
+            color.rgba[1] = (rgb >> 8) & 0xFF;                                                                         \
+            color.rgba[2] = (rgb >> 16) & 0xFF;                                                                        \
+            Mob_SetPartColor(dayResult->mob->layout, part, color);                                                     \
+        }                                                                                                              \
+    }
+
 void DayResult_Update(DayResult *dayResult)
 {
     if (dayResult->step) {
@@ -429,54 +443,10 @@ void DayResult_Update(DayResult *dayResult)
             Mob_SetPartColor(dayResult->mob->layout, part, color);
         }
     }
-    {
-        int rgb = DayResult_GetStatColor(dayResult, 0x34);
-        int part = Mob_FindPart(dayResult->mob->layout, "day_percent_00");
-        if (part != -1) {
-            LayoutColor color;
-            color = Mob_GetPartColor(dayResult->mob->layout, part);
-            color.rgba[0] = rgb & 0xFF;
-            color.rgba[1] = (rgb >> 8) & 0xFF;
-            color.rgba[2] = (rgb >> 16) & 0xFF;
-            Mob_SetPartColor(dayResult->mob->layout, part, color);
-        }
-    }
-    {
-        int rgb = DayResult_GetStatColor(dayResult, 0x35);
-        int part = Mob_FindPart(dayResult->mob->layout, "day_percent_01");
-        if (part != -1) {
-            LayoutColor color;
-            color = Mob_GetPartColor(dayResult->mob->layout, part);
-            color.rgba[0] = rgb & 0xFF;
-            color.rgba[1] = (rgb >> 8) & 0xFF;
-            color.rgba[2] = (rgb >> 16) & 0xFF;
-            Mob_SetPartColor(dayResult->mob->layout, part, color);
-        }
-    }
-    {
-        int rgb = DayResult_GetStatColor(dayResult, 0x32);
-        int part = Mob_FindPart(dayResult->mob->layout, "day_percent_02");
-        if (part != -1) {
-            LayoutColor color;
-            color = Mob_GetPartColor(dayResult->mob->layout, part);
-            color.rgba[0] = rgb & 0xFF;
-            color.rgba[1] = (rgb >> 8) & 0xFF;
-            color.rgba[2] = (rgb >> 16) & 0xFF;
-            Mob_SetPartColor(dayResult->mob->layout, part, color);
-        }
-    }
-    {
-        int rgb = DayResult_GetStatColor(dayResult, 0x33);
-        int part = Mob_FindPart(dayResult->mob->layout, "day_percent_03");
-        if (part != -1) {
-            LayoutColor color;
-            color = Mob_GetPartColor(dayResult->mob->layout, part);
-            color.rgba[0] = rgb & 0xFF;
-            color.rgba[1] = (rgb >> 8) & 0xFF;
-            color.rgba[2] = (rgb >> 16) & 0xFF;
-            Mob_SetPartColor(dayResult->mob->layout, part, color);
-        }
-    }
+    COLOR_STAT(0x34, "day_percent_00")
+    COLOR_STAT(0x35, "day_percent_01")
+    COLOR_STAT(0x32, "day_percent_02")
+    COLOR_STAT(0x33, "day_percent_03")
     if (DayResult_GetCharaFaces(dayResult, 0, 0)) {
         int part = Mob_FindPart(dayResult->mob->layout, (*g_DayResultFaceParts));
         if (part != -1) {

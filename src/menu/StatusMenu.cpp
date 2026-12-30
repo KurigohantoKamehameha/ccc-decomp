@@ -129,13 +129,13 @@ bool StatusMenu_Open(void)
     if (!g_StatusMenu) {
         g_StatusMenuText.data = 0;
         g_StatusMenuText.size = 0;
-        struct StatusMenu *r = 0;
-        struct StatusMenu *p = (struct StatusMenu *)Mem_New(0xFC0);
-        if (p) {
-            StatusMenu_Ctor((char *)p);
-            r = p;
+        struct StatusMenu *menu = 0;
+        struct StatusMenu *created = (struct StatusMenu *)Mem_New(0xFC0);
+        if (created) {
+            StatusMenu_Ctor((char *)created);
+            menu = created;
         }
-        g_StatusMenu = r;
+        g_StatusMenu = menu;
     }
     return g_StatusMenu != 0;
 }
@@ -362,35 +362,35 @@ extern "C" {
 extern PartFlag g_StatusMenuPartImages[18];
 }
 
-void StatusMenu_UpdateOpen(StatusMenu *status)
+void StatusMenu_UpdateOpen(StatusMenu *menu)
 {
-    switch (status->state.phase) {
+    switch (menu->state.phase) {
     case 0:
-        unsigned char *ready = &status->params.started.v;
-        if (*ready == 1)
-            StatusMenu_SetPhase(&status->state, 1);
+        unsigned char *isStarted = &menu->params.started.v;
+        if (*isStarted == 1)
+            StatusMenu_SetPhase(&menu->state, 1);
         break;
     case 1: {
-        Layout *layout = &status->layout;
+        Layout *layout = &menu->layout;
         Layout_Setup(layout, 0x407, 0x407, 0x136, 1, 1);
         for (unsigned int i = 0; i < 18; i++)
             Layout_SetPartNamed(layout, (const char *)g_StatusMenuPartImages[i].part, g_StatusMenuPartImages[i].flag);
         for (unsigned int i = 0; i < 24; i++)
             Layout_ShowPartNamed(layout, g_StatusMenuParts[i], 0);
-        StatusMenu_SetupSurfaces((StatusMenu *)&status->player);
-        StatusMenu_SetupServantSurfaces(&status->servant);
-        StatusMenu_SetupExtraSurfaces((Surface *)&status->extra);
-        MenuIndicator_Init(&status->indicator);
+        StatusMenu_SetupSurfaces((StatusMenu *)&menu->player);
+        StatusMenu_SetupServantSurfaces(&menu->servant);
+        StatusMenu_SetupExtraSurfaces((Surface *)&menu->extra);
+        MenuIndicator_Init(&menu->indicator);
         Layout_PlayMotion(layout, 4, 0, 0);
-        StatusMenu_SetPhase(&status->state, 2);
+        StatusMenu_SetPhase(&menu->state, 2);
         break;
     }
     case 2:
-        if (Layout_IsMotionStop(&status->layout) == 1) {
-            status->page = 0;
-            status->shownPage = 0;
-            status->skillsOpen = 0;
-            StatusMenu_SetState(&status->state, StatusMenu_UpdateMain_method, 0);
+        if (Layout_IsMotionStop(&menu->layout) == 1) {
+            menu->page = 0;
+            menu->shownPage = 0;
+            menu->skillsOpen = 0;
+            StatusMenu_SetState(&menu->state, StatusMenu_UpdateMain_method, 0);
         }
         break;
     }
@@ -400,10 +400,10 @@ void StatusMenu_UpdateClose(StatusMenu *statusMenu)
 {
     switch (statusMenu->state.phase) {
     case 0: {
-        int m = 6;
+        int motion = 6;
         if (statusMenu->page == 0)
-            m = 5;
-        Layout_PlayMotion(&statusMenu->layout, m, 0, 0);
+            motion = 5;
+        Layout_PlayMotion(&statusMenu->layout, motion, 0, 0);
     }
         StatusMenu_SetPhase(&statusMenu->state, 1);
         break;
@@ -721,59 +721,59 @@ inline unsigned int Clamp(int value, unsigned int low, unsigned int high)
     return result;
 }
 
-inline unsigned int Rank(int n)
+inline unsigned int RankOf(int value)
 {
-    return Clamp(EnemyId_GetBand(n), 0, 8);
+    return Clamp(EnemyId_GetBand(value), 0, 8);
 }
 
-inline void SetA(Surface *surface, int c)
+inline void SetAlphaOf(Surface *surface, int source)
 {
     int color = surface->color;
-    surface->color =
-        (((c >> 24) & 0xFF) << 24) | (((color >> 16) & 0xFF) << 16) | (((color >> 8) & 0xFF) << 8) | (color & 0xFF);
+    surface->color = (((source >> 24) & 0xFF) << 24) | (((color >> 16) & 0xFF) << 16) | (((color >> 8) & 0xFF) << 8) |
+                     (color & 0xFF);
 }
 
-static inline void DrawOutfitName(StatusMenu *drawServantProfile, Save *save)
+static inline void DrawOutfitName(StatusMenu *menu, Save *save)
 {
     Pos2W pos(0.0f, 0.0f);
-    Layout_ReadPartPos(&drawServantProfile->layout, g_StatusMenuFont03Part, pos);
-    LayoutColor partColor = Layout_GetPartColorNamed(&drawServantProfile->layout, g_StatusMenuFont03Part);
+    Layout_ReadPartPos(&menu->layout, g_StatusMenuFont03Part, pos);
+    LayoutColor partColor = Layout_GetPartColorNamed(&menu->layout, g_StatusMenuFont03Part);
     partColor.rgba[0] = 0xF0;
     partColor.rgba[1] = 0xF0;
     partColor.rgba[2] = 0xF0;
-    int id = -1;
-    if (drawServantProfile->shownPage == 0) {
+    int textId = -1;
+    if (menu->shownPage == 0) {
         switch (save->playerId) {
         case 0:
-            id = save->playerOutfit + 0x64;
+            textId = save->playerOutfit + 0x64;
             break;
         case 1:
-            id = save->playerOutfit + 0x68;
+            textId = save->playerOutfit + 0x68;
             break;
         }
-    } else if (drawServantProfile->shownPage == 1) {
+    } else if (menu->shownPage == 1) {
         switch (save->servantId) {
         case CHARA_SABER:
-            id = save->servantCostume;
+            textId = save->servantCostume;
             break;
         case CHARA_ARCHER:
-            id = save->servantCostume + 5;
+            textId = save->servantCostume + 5;
             break;
         case CHARA_CASTER:
-            id = save->servantCostume + 10;
+            textId = save->servantCostume + 10;
             break;
         case CHARA_GILGAMESH:
-            id = save->servantCostume + 15;
+            textId = save->servantCostume + 15;
             break;
         case CHARA_ELIZABETH_PARTNER:
-            id = 20;
+            textId = 20;
             break;
         }
     }
-    const char *text = (const char *)Chunk_Find(&drawServantProfile->text, id);
+    const char *text = (const char *)Chunk_Find(&menu->text, textId);
     if (text)
-        Layout_DrawText(&drawServantProfile->layout, (const Vec2 *)&pos, (const Vec2 *)((Pos2W *)&g_LayoutTextScale),
-            text, partColor.word, 16, 3);
+        Layout_DrawText(&menu->layout, (const Vec2 *)&pos, (const Vec2 *)((Pos2W *)&g_LayoutTextScale), text,
+            partColor.word, 16, 3);
 }
 
 static inline void DrawServantRanks(
@@ -799,7 +799,7 @@ static inline void DrawServantRanks(
 
 static inline void SetRank(StatusMenu *menu, int stat, int value)
 {
-    unsigned int rank = Rank(value);
+    unsigned int rank = RankOf(value);
     Surface_SetResource(&menu->servant.ranks[stat], g_RankImages[rank]);
 }
 
@@ -934,65 +934,65 @@ void StatusMenu_DrawServantProfile(void *menu)
         Layout_ReadPartPos(&drawServantProfile->layout, g_StatusMenuIcon03Part, p);
         LayoutColor color = Layout_GetPartColorNamed(&drawServantProfile->layout, g_StatusMenuIcon03Part);
         drawServantProfile->servant.skillIcon.pos = p;
-        SetA(&drawServantProfile->servant.skillIcon, color.word);
+        SetAlphaOf(&drawServantProfile->servant.skillIcon, color.word);
     }
     DrawOutfitName(drawServantProfile, save);
 }
 
-int StatusMenu_GetServantTextId(void *self, int kind, int level)
+int StatusMenu_GetServantTextId(void *menu, int servantId, int costume)
 {
-    switch (kind) {
+    switch (servantId) {
     case CHARA_SABER:
-        switch (level) {
-        case CHARA_MAN:
+        switch (costume) {
+        case 0:
             return 0x28;
-        case CHARA_WOMAN:
+        case 1:
             return 0x29;
-        case CHARA_RIN:
+        case 2:
             return 0x2A;
-        case CHARA_RANI:
+        case 3:
             return 0x2B;
-        case CHARA_SHINJI:
+        case 4:
             return 0x2C;
         }
         break;
     case CHARA_ARCHER:
-        switch (level) {
-        case CHARA_MAN:
+        switch (costume) {
+        case 0:
             return 0x2E;
-        case CHARA_WOMAN:
+        case 1:
             return 0x2F;
-        case CHARA_RIN:
+        case 2:
             return 0x30;
-        case CHARA_RANI:
+        case 3:
             return 0x31;
-        case CHARA_SHINJI:
+        case 4:
             return 0x32;
         }
         break;
     case CHARA_CASTER:
-        switch (level) {
-        case CHARA_MAN:
+        switch (costume) {
+        case 0:
             return 0x34;
-        case CHARA_WOMAN:
+        case 1:
             return 0x35;
-        case CHARA_RIN:
+        case 2:
             return 0x36;
-        case CHARA_RANI:
+        case 3:
             return 0x37;
-        case CHARA_SHINJI:
+        case 4:
             return 0x38;
         }
         break;
     case CHARA_GILGAMESH:
-        switch (level) {
-        case CHARA_MAN:
+        switch (costume) {
+        case 0:
             return 0x3A;
-        case CHARA_RIN:
+        case 2:
             return 0x3B;
-        case CHARA_RANI:
+        case 3:
             return 0x3D;
-        case CHARA_SHINJI:
+        case 4:
             return 0x3C;
         }
         break;
@@ -1027,10 +1027,10 @@ void StatusMenuState_Dtor(void *p, int flag)
 
 typedef void (StatusMenu::*Fn)();
 
-void StatusMenu_CallState(const void *f, StatusMenu *statusMenu)
+void StatusMenu_CallState(const void *state, StatusMenu *statusMenu)
 {
-    if (*((const Fn *)f))
-        (statusMenu->**((const Fn *)f))();
+    if (*((const Fn *)state))
+        (statusMenu->**((const Fn *)state))();
 }
 
 void StatusMenu_SetStateRef(ScreenState *state, const ScreenStateFunc *method, bool force)
@@ -1054,9 +1054,9 @@ void StatusMenu_SetState(ScreenState *state, ScreenStateFunc method, bool force)
     StatusMenu_SetStateRef(state, &copy, force);
 }
 
-void StatusMenu_SetPhase(ScreenState *screenState, int x)
+void StatusMenu_SetPhase(ScreenState *screenState, int phase)
 {
-    screenState->phase = x;
+    screenState->phase = phase;
 }
 
 bool StatusMenu_StateRefEquals(const ScreenState *state, const ScreenStateFunc *method)
@@ -1474,12 +1474,12 @@ struct __attribute__((aligned(16))) PositionSurfacesView : Pos2W {
     }
 };
 
-inline void PositionSurfacesAlpha(Surface *surf, int c)
+inline void SetAlphaAndHide(Surface *surface, int source)
 {
-    int color = surf->color;
-    surf->color =
-        (((c >> 24) & 0xFF) << 24) | (((color >> 16) & 0xFF) << 16) | (((color >> 8) & 0xFF) << 8) | (color & 0xFF);
-    surf->flags |= g_SurfaceHidden;
+    int color = surface->color;
+    surface->color = (((source >> 24) & 0xFF) << 24) | (((color >> 16) & 0xFF) << 16) | (((color >> 8) & 0xFF) << 8) |
+                     (color & 0xFF);
+    surface->flags |= g_SurfaceHidden;
 }
 
 inline void Alpha3(Surface *surf, int c)
@@ -1496,7 +1496,7 @@ void StatusMenu_PositionSurfaces(StatusMenu *statusMenu)
     Layout_ReadPartPos(layout, g_StatusMenuPositionSurfacesShar32x3200Part, a);
     LayoutColor partColor = Layout_GetPartColorNamed(layout, g_StatusMenuPositionSurfacesShar32x3200Part);
     for (int i = 0; i < 10; i++)
-        PositionSurfacesAlpha(&statusMenu->extra.rows[i], partColor.word);
+        SetAlphaAndHide(&statusMenu->extra.rows[i], partColor.word);
     Alpha3(&statusMenu->extra.icon, partColor.word);
     Alpha3(&statusMenu->extra.surface370, partColor.word);
     Pos2W pos;

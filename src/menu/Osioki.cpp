@@ -120,10 +120,10 @@ void Osioki_SetMode(int kind, int modeStep, int firstEffect, int secondEffect)
     Osioki_StartMode(g_Osioki, kind, modeStep, firstEffect, secondEffect, firstEffect, secondEffect);
 }
 
-int Osioki_IsValidStage(int k)
+int Osioki_IsValidStage(int stage)
 {
     for (unsigned i = 0; i < 7; i++)
-        if (k == g_OsiokiStages[i])
+        if (stage == g_OsiokiStages[i])
             return 1;
     return 0;
 }
@@ -250,7 +250,7 @@ void *Osioki_Ctor(Osioki *osioki, int charaId)
     return osioki;
 }
 
-void Osioki_Dtor(Osioki *osioki, int f)
+void Osioki_Dtor(Osioki *osioki, int flags)
 {
     if (osioki) {
         osioki->vtable = Osioki_vtable;
@@ -264,7 +264,7 @@ void Osioki_Dtor(Osioki *osioki, int f)
         Layout_Delete(&osioki->selectLayout, 2);
         Layout_Delete(&osioki->startLayout, 2);
         Task_Dtor((Task *)osioki, 0);
-        if (f & 1)
+        if (flags & 1)
             Mem_Free(osioki);
     }
 }
@@ -284,23 +284,23 @@ void Osioki_LoadPack(Osioki *osioki)
     }
 }
 
-void Osioki_UpdateMain(Osioki *menu)
+void Osioki_UpdateMain(Osioki *osioki)
 {
-    switch (menu->mode) {
+    switch (osioki->mode) {
     case 0:
-        Osioki_UpdateMode0(menu);
+        Osioki_UpdateMode0(osioki);
         return;
     case 1:
-        Osioki_UpdateMode1(menu);
+        Osioki_UpdateMode1(osioki);
         return;
     case 2:
-        Osioki_UpdateMode2(menu);
+        Osioki_UpdateMode2(osioki);
         return;
     case 3:
-        Osioki_UpdateMode3(menu);
+        Osioki_UpdateMode3(osioki);
         return;
     case 4:
-        Osioki_UpdateMode4(menu);
+        Osioki_UpdateMode4(osioki);
         return;
     case 5:
     case 6:
@@ -308,19 +308,19 @@ void Osioki_UpdateMain(Osioki *menu)
     case 8:
     case 13:
     case 14:
-        Osioki_UpdateChoice(menu);
+        Osioki_UpdateChoice(osioki);
         return;
     case 9:
-        Osioki_UpdateMode9(menu);
+        Osioki_UpdateMode9(osioki);
         return;
     case 10:
-        Osioki_UpdateMode10(menu);
+        Osioki_UpdateMode10(osioki);
         return;
     case 11:
-        Osioki_UpdateMode11(menu);
+        Osioki_UpdateMode11(osioki);
         return;
     case 12:
-        Osioki_UpdateMode12(menu);
+        Osioki_UpdateMode12(osioki);
         break;
     }
 }
@@ -714,17 +714,17 @@ int Osioki_IsHpMotionDone(Osioki *osioki)
     return Layout_IsMotionStop(&osioki->hpLayout);
 }
 
-void Osioki_ApplyDamage(Osioki *osioki, int n, int unused)
+void Osioki_ApplyDamage(Osioki *osioki, int usedDamage, int unused)
 {
     if (osioki->hp > 0) {
-        int left = osioki->hp - n;
+        int left = osioki->hp - usedDamage;
         osioki->hpAnim = 0;
         if (left < 0) {
             osioki->hp = 0;
-            osioki->damage = left + n;
+            osioki->damage = left + usedDamage;
         } else {
             osioki->hp = left;
-            osioki->damage = n;
+            osioki->damage = usedDamage;
         }
         g_OsiokiHp = osioki->hp;
         Layout_PlayMotion(&osioki->hpLayout, 13, 1, 0);
@@ -790,16 +790,16 @@ void Osioki_DeleteEffect(Osioki *osioki)
 char *Osioki_MakePakPath(Osioki *osioki, int unused, unsigned char alternate)
 {
     const char *name = Osioki_GetCharaCode(osioki, osioki->charaId);
-    char *buf;
+    char *path;
     if (!name)
         return 0;
-    buf = g_OsiokiPakPath;
-    memset(buf, 0, 64);
+    path = g_OsiokiPakPath;
+    memset(path, 0, 64);
     if (alternate == 0)
-        sprintf(buf, s_pack_osioki_s, name);
+        sprintf(path, s_pack_osioki_s, name);
     else
-        sprintf(buf, s_pack_osioki_s_pak, name);
-    return buf;
+        sprintf(path, s_pack_osioki_s_pak, name);
+    return path;
 }
 
 void *Osioki_MakeDatPath(Osioki *osioki, int unused)
@@ -995,7 +995,7 @@ void Osioki_LoadAssets(Osioki *osioki)
 
 void Osioki_UpdateOpen(Osioki *osioki)
 {
-    OsiokiParams info = osioki->params;
+    OsiokiParams params = osioki->params;
     switch (osioki->state.phase) {
     case 0:
         Layout_Setup(&osioki->startLayout, 0x432, 0x433, 0x294, 0, 1);
@@ -1006,12 +1006,12 @@ void Osioki_UpdateOpen(Osioki *osioki)
         Layout_Setup(&osioki->sgLayout, 0x42C, 0x42C, 0x265, 0, 1);
         Layout_Setup(&osioki->hpLayout, 0x437, 0x433, 0x294, 0, 1);
         Layout_ShowPartNamed(&osioki->hpLayout, s_os_hp_00, 0);
-        PartId a[1] = {{s_sg_bg, 0x134000C}};
+        PartId charaParts[1] = {{s_sg_bg, 0x134000C}};
         for (unsigned int i = 0; i < 1; i++)
-            Layout_SetPartNamed(&osioki->charaLayout, a[i].name, a[i].id);
-        PartId b[1] = {{s_bg_00, 0x134000C}};
+            Layout_SetPartNamed(&osioki->charaLayout, charaParts[i].name, charaParts[i].id);
+        PartId filterParts[1] = {{s_bg_00, 0x134000C}};
         for (unsigned int i = 0; i < 1; i++)
-            Layout_SetPartNamed(&osioki->filterLayout, b[i].name, b[i].id);
+            Layout_SetPartNamed(&osioki->filterLayout, filterParts[i].name, filterParts[i].id);
         Layout_SetFlags(&osioki->startLayout, (unsigned int)g_LayoutHidden);
         Layout_SetFlags(&osioki->selectLayout, (unsigned int)g_LayoutHidden);
         Layout_SetFlags(&osioki->cursorLayout, (unsigned int)g_LayoutHidden);
@@ -1207,15 +1207,15 @@ void Osioki_StaticInit(void)
 }
 
 extern "C" {
-StateOf<OsiokiParams> *OsiokiState_Ctor(StateOf<OsiokiParams> *s)
+StateOf<OsiokiParams> *OsiokiState_Ctor(StateOf<OsiokiParams> *owner)
 {
-    s->state.current = Osioki_NoState_method;
-    s->state.previous = Osioki_NoState_method;
-    s->state.phase = 0;
-    s->params.cursor = 0;
-    s->params.cursorState = 0;
-    s->params.ready = 1;
-    return s;
+    owner->state.current = Osioki_NoState_method;
+    owner->state.previous = Osioki_NoState_method;
+    owner->state.phase = 0;
+    owner->params.cursor = 0;
+    owner->params.cursorState = 0;
+    owner->params.ready = 1;
+    return owner;
 }
 }
 
@@ -1227,10 +1227,10 @@ void OsiokiState_Dtor(void *p, int flag)
 
 typedef void (Osioki::*Fn)();
 
-void Osioki_CallState(const void *f, Osioki *osioki)
+void Osioki_CallState(const void *state, Osioki *osioki)
 {
-    if (*((const Fn *)f))
-        (osioki->**((const Fn *)f))();
+    if (*((const Fn *)state))
+        (osioki->**((const Fn *)state))();
 }
 
 void Osioki_SetStateRef(ScreenState *state, const ScreenStateFunc *method, bool force)

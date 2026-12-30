@@ -374,11 +374,11 @@ void EventRes_ReleasePakById(EventRes *eventRes, int id)
 void EventRes_ReleaseServantExPak(void *eventRes)
 {
     int servantId = g_Save.servantId == CHARA_ELIZABETH_PARTNER ? g_Save.chosenServantId : g_Save.servantId;
-    if (servantId == 0x11)
+    if (servantId == CHARA_SABER)
         EventRes_ReleasePakById((EventRes *)eventRes, 0x61);
-    else if (servantId == 0x12)
+    else if (servantId == CHARA_ARCHER)
         EventRes_ReleasePakById((EventRes *)eventRes, 0x62);
-    else if (servantId == 0x13)
+    else if (servantId == CHARA_CASTER)
         EventRes_ReleasePakById((EventRes *)eventRes, 0x63);
     else
         EventRes_ReleasePakById((EventRes *)eventRes, 0x64);
@@ -913,21 +913,21 @@ int EventRes_GetServantPakId(EventRes *unused, int costume, int group)
     int pakGroup = group;
     if (pakGroup >= 6 && pakGroup < 9) {
         int chosenServantId = g_Save.chosenServantId;
-        if (chosenServantId == 0x11) {
+        if (chosenServantId == CHARA_SABER) {
             if (group == 6)
                 pakId = costume + 25;
             else if (group == 7)
                 pakId = costume + 30;
             else if (group == 8)
                 pakId = costume + 35;
-        } else if (chosenServantId == 0x12) {
+        } else if (chosenServantId == CHARA_ARCHER) {
             if (group == 6)
                 pakId = costume + 40;
             else if (group == 7)
                 pakId = costume + 45;
             else if (group == 8)
                 pakId = costume + 50;
-        } else if (chosenServantId == 0x13) {
+        } else if (chosenServantId == CHARA_CASTER) {
             if (group == 6)
                 pakId = costume + 55;
             else if (group == 7)

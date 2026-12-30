@@ -105,61 +105,61 @@ int Progress_Ctor(Progress *progress, unsigned int kind)
     return (int)progress;
 }
 
-void Progress_Dtor(Progress *progress, int f)
+void Progress_Dtor(Progress *progress, int flags)
 {
     if (progress) {
         progress->vtable = Progress_vtable;
         ProgressState_Dtor(&progress->state, 2);
         Layout_Delete(&progress->layout, 2);
         Task_Dtor((Task *)progress, 0);
-        if (f & 1)
+        if (flags & 1)
             Mem_Free(progress);
     }
 }
 
-void Progress_UpdateMain(Progress *menu)
+void Progress_UpdateMain(Progress *progress)
 {
-    switch (menu->state.phase) {
+    switch (progress->state.phase) {
     case 0: {
-        Layout *layout = &menu->layout;
-        int motion = Progress_GetInMotion(menu);
+        Layout *layout = &progress->layout;
+        int motion = Progress_GetInMotion(progress);
         Layout_PlayMotion(layout, motion, 1, 0);
         Layout_ClearFlags(layout, g_LayoutHidden);
-        Progress_SetPhase(&menu->state, 1);
+        Progress_SetPhase(&progress->state, 1);
         break;
     }
     case 1: {
-        if (Layout_IsMotionStop(&menu->layout)) {
-            Progress_SetPhase(&menu->state, 2);
+        if (Layout_IsMotionStop(&progress->layout)) {
+            Progress_SetPhase(&progress->state, 2);
         }
         break;
     }
     case 2: {
-        int motion = Progress_GetNextMotion(menu);
-        ScreenState *sequence = &menu->state;
+        int motion = Progress_GetNextMotion(progress);
+        ScreenState *state = &progress->state;
         if (motion >= 0) {
-            Layout_PlayMotion(&menu->layout, motion, 1, 0);
-            Progress_SetPhase(sequence, 3);
+            Layout_PlayMotion(&progress->layout, motion, 1, 0);
+            Progress_SetPhase(state, 3);
         } else {
-            Progress_SetPhase(sequence, 4);
+            Progress_SetPhase(state, 4);
         }
         break;
     }
     case 3: {
-        Layout *layout = &menu->layout;
-        if (menu->kind == 3) {
+        Layout *layout = &progress->layout;
+        if (progress->kind == 3) {
             int frame = Layout_GetFrame(layout);
             if (frame == 1 || frame == 0x1A) {
                 Se_Play(0x16);
             }
         }
         if (Layout_IsMotionStop(layout)) {
-            Progress_SetPhase(&menu->state, 4);
+            Progress_SetPhase(&progress->state, 4);
         }
         break;
     }
     case 4:
-        Progress_SetState(&menu->state, Progress_Unload_method, 0);
+        Progress_SetState(&progress->state, Progress_Unload_method, 0);
         break;
     }
 }
@@ -169,30 +169,30 @@ void Progress_LoadPack(Progress *progress)
     Progress_SetState(&progress->state, Progress_LoadAssets_method, 0);
 }
 
-void Progress_LoadAssets(Progress *menu)
+void Progress_LoadAssets(Progress *progress)
 {
-    switch (menu->state.phase) {
+    switch (progress->state.phase) {
     case 0: {
         g_ProgressText.data = 0;
         g_ProgressText.size = 0;
         if (!LayoutRes_Load(s_interface_progress_pro_all_dat, 0x443, (int)1)) {
-            Progress_SetState(&menu->state, Progress_Unload_method, 0);
+            Progress_SetState(&progress->state, Progress_Unload_method, 0);
         }
         if (!ResTable_Add(s_interface_progress_pgst_mot_mob, 0x443)) {
-            Progress_SetState(&menu->state, Progress_Unload_method, 0);
+            Progress_SetState(&progress->state, Progress_Unload_method, 0);
         }
         if (!TexBank_Load((char *)s_interface_progress_0000_txb, 0x192, 0)) {
-            Progress_SetState(&menu->state, Progress_Unload_method, 0);
+            Progress_SetState(&progress->state, Progress_Unload_method, 0);
         }
-        Progress_SetPhase(&menu->state, 1);
+        Progress_SetPhase(&progress->state, 1);
         break;
     }
     case 1: {
-        Layout *layout = &menu->layout;
+        Layout *layout = &progress->layout;
         Layout_Setup(layout, 0x443, 0x443, 0x192, 1, 1);
         Layout_SetFlags(layout, g_LayoutHidden);
         Layout_SetLayer(layout, 1);
-        Progress_SetState(&menu->state, Progress_UpdateMain_method, 0);
+        Progress_SetState(&progress->state, Progress_UpdateMain_method, 0);
         break;
     }
     }
@@ -214,9 +214,9 @@ void Progress_ReleasePack(Progress *progress)
 
 void Progress_Finish(Progress *progress)
 {
-    unsigned char l0;
-    l0 = 1;
-    Progress_SetParam(&progress->state, (const ProgressParams *)&l0);
+    unsigned char isFinished;
+    isFinished = 1;
+    Progress_SetParam(&progress->state, (const ProgressParams *)&isFinished);
 }
 
 int Progress_GetInMotion(Progress *progress)
@@ -282,10 +282,10 @@ void ProgressState_Dtor(void *p, int flag)
 struct O;
 typedef void (O::*Fn)();
 
-void Progress_CallState(const Progress *progress, Progress *progress2)
+void Progress_CallState(const Progress *state, Progress *owner)
 {
-    if (*((const Fn *)progress))
-        (((O *)progress2)->**((const Fn *)progress))();
+    if (*((const Fn *)state))
+        (((O *)owner)->**((const Fn *)state))();
 }
 
 void Progress_SetStateRef(ScreenState *state, const ScreenStateFunc *method, bool force)
@@ -309,9 +309,9 @@ void Progress_SetState(ScreenState *state, ScreenStateFunc method, bool force)
     Progress_SetStateRef(state, &copy, force);
 }
 
-void Progress_SetPhase(ScreenState *screenState, int x)
+void Progress_SetPhase(ScreenState *screenState, int phase)
 {
-    screenState->phase = x;
+    screenState->phase = phase;
 }
 
 void Progress_SetParam(void *stateArg, const ProgressParams *progressParams)

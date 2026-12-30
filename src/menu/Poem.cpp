@@ -151,20 +151,20 @@ void Poem_Draw(int poem)
 
 void Poem_GetPartPos(Vec2W *out, Poem *poem, int name)
 {
-    struct Vec2W q;
+    struct Vec2W pos;
     Layout *layout;
-    q.x = 0.0f;
-    q.y = 0.0f;
+    pos.x = 0.0f;
+    pos.y = 0.0f;
     layout = &poem->poem;
-    Layout_GetPartPos(layout, Layout_FindPart(layout, (const char *)name), (Vec2 *)&q);
-    *out = q;
+    Layout_GetPartPos(layout, Layout_FindPart(layout, (const char *)name), (Vec2 *)&pos);
+    *out = pos;
 }
 
-void Poem_GetLightPos(Vec2W *out, int a)
+void Poem_GetLightPos(Vec2W *out, int poem)
 {
-    struct Vec2W q;
-    Poem_GetPartPos(&q, (Poem *)(void *)a, (int)"light");
-    *out = q;
+    struct Vec2W pos;
+    Poem_GetPartPos(&pos, (Poem *)(void *)poem, (int)"light");
+    *out = pos;
 }
 
 void Poem_UpdateLight(Poem *poem)

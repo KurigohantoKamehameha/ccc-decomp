@@ -26,8 +26,8 @@ extern Seq g_PoemSequences[1];
 
 static inline void PlayVoice(int id)
 {
-    int z = 0;
-    Sound_PlayVoice(g_Sound, id, 1, z, 0, 0x7F);
+    int resume = 0;
+    Sound_PlayVoice(g_Sound, id, 1, resume, 0, 0x7F);
 }
 
 void Poem_Update(Poem *poem)
@@ -69,11 +69,11 @@ void Poem_Update(Poem *poem)
         poem->phase++;
         break;
     case 5: {
-        Seq *seq = &g_PoemSequences[poem->kind];
-        Step *st = &seq->steps[poem->step];
-        int voice = st->voice;
-        int motion = st->motion;
-        int delay = seq->delay;
+        Seq *sequence = &g_PoemSequences[poem->kind];
+        Step *step = &sequence->steps[poem->step];
+        int voice = step->voice;
+        int motion = step->motion;
+        int delay = sequence->delay;
         if (voice < 0) {
             Layout_PlayMotion(&poem->poem, motion, 1, 0);
             poem->phase = 7;

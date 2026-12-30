@@ -96,89 +96,89 @@ bool SgEntry_IsCleared(unsigned int id)
 
 int SgEntry_GetTexBank(AssetSelection *entry)
 {
-    int index = entry->level;
-    unsigned int resourceId = -1;
+    int level = entry->level;
+    unsigned int bank = -1;
 
-    if (index >= 0 && index < 4) {
+    if (level >= 0 && level < 4) {
         switch (entry->group) {
         case 0:
-            resourceId = 0x28A;
+            bank = 0x28A;
             break;
         case 1:
-            resourceId = 0x286;
+            bank = 0x286;
             break;
         case 2:
-            resourceId = 0x282;
+            bank = 0x282;
             break;
         case 3:
-            resourceId = 0x28E;
+            bank = 0x28E;
             break;
         case 4:
-            resourceId = 0x276;
+            bank = 0x276;
             break;
         case 5:
-            resourceId = 0x27E;
+            bank = 0x27E;
             break;
         case 7:
-            resourceId = 0x27A;
+            bank = 0x27A;
             break;
         }
-        if (resourceId != -1)
-            return resourceId + index;
+        if (bank != -1)
+            return bank + level;
     }
-    return resourceId;
+    return bank;
 }
 
-const char *SgEntry_GetCharaCode(int selection)
+const char *SgEntry_GetCharaCode(int entry)
 {
-    int chapter = -1;
-    switch (selection) {
+    int charaId = -1;
+    switch (entry) {
     case 0:
-        chapter = 2;
+        charaId = CHARA_RIN;
         break;
     case 1:
-        chapter = 3;
+        charaId = CHARA_RANI;
         break;
     case 2:
-        chapter = 0x22;
+        charaId = CHARA_PASSIONLIP;
         break;
     case 3:
         return s_zin_2;
     case 4:
-        chapter = 0x24;
+        charaId = CHARA_ELIZABETH;
         break;
     case 5:
-        chapter = 0x23;
+        charaId = CHARA_MELTLILITH;
         break;
     case 6:
         switch (g_Save.chosenServantId) {
         case CHARA_SABER:
-            chapter = 0x11;
+            charaId = CHARA_SABER;
             break;
         case CHARA_ARCHER:
-            chapter = 0x12;
+            charaId = CHARA_ARCHER;
             break;
         case CHARA_CASTER:
-            chapter = 0x13;
+            charaId = CHARA_CASTER;
             break;
         case CHARA_GILGAMESH:
-            chapter = 0x14;
+            charaId = CHARA_GILGAMESH;
             break;
         }
         break;
     case 7:
-        chapter = 0x27;
+        charaId = CHARA_BB;
         break;
     case 8:
-        chapter = 0x28;
+        charaId = CHARA_KIARA;
         break;
     }
-    return Chara_GetName(chapter);
+    return Chara_GetName(charaId);
 }
 
-int SgEntry_GetNameImage(int id)
+int SgEntry_GetNameImage(int entry)
 {
-    switch (id) {
+    switch (entry) {
     case 0:
         return 0x2580018;
     case 1:
@@ -237,9 +237,9 @@ unsigned int SgEntry_ToIndex(unsigned int id)
     }
 }
 
-int SgEntry_GetVariant(int id)
+int SgEntry_GetVariant(int entry)
 {
-    switch (id) {
+    switch (entry) {
     case 0:
         return 0;
     case 1:
@@ -272,18 +272,18 @@ int SgEntry_GetVariant(int id)
     return 12;
 }
 
-int SgEntry_IsUnlockedByFlag71(int k)
+int SgEntry_IsUnlockedByFlag71(int entry)
 {
     for (unsigned i = 0; i < 6; i++)
-        if (k == g_SgFlag71Entries[i])
+        if (entry == g_SgFlag71Entries[i])
             return 1;
     return 0;
 }
 
-const int *SgEntry_GetLevelFlags(int id)
+const int *SgEntry_GetLevelFlags(int entry)
 {
-    const int *none = 0;
-    switch (id) {
+    const int *flags = 0;
+    switch (entry) {
     case 0:
         return g_SgLevelFlags0;
     case 1:
@@ -311,15 +311,15 @@ const int *SgEntry_GetLevelFlags(int id)
     case 7:
         return g_SgLevelFlags6;
     case 8:
-        none = g_SgLevelFlags7;
+        flags = g_SgLevelFlags7;
         break;
     }
-    return none;
+    return flags;
 }
 
-bool SgEntry_IsUnlocked(int k)
+bool SgEntry_IsUnlocked(int entry)
 {
-    switch (k) {
+    switch (entry) {
     case 0:
         return Flag_Get(FLAG_SG_OPEN_RIN) != 0;
     case 1:

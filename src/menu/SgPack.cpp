@@ -108,11 +108,11 @@ void SgPack_UpdateLoad(SgPack *pack)
     }
 }
 
-int SgPack_StartLoad(SgPack *paths)
+int SgPack_StartLoad(SgPack *pack)
 {
-    if (paths->state == 2) {
-        Pak_ReleaseByName((int)paths);
-        Pak_Release((int)(paths->packPath));
+    if (pack->state == 2) {
+        Pak_ReleaseByName((int)pack);
+        Pak_Release((int)(pack->packPath));
     }
     SgPack_Release();
     AssetSelection selection;
@@ -121,24 +121,24 @@ int SgPack_StartLoad(SgPack *paths)
         SgEntry_Dtor(&selection, 2);
         return 0;
     }
-    const char *first = MainMenu_MakeSgPakName(&selection);
-    const char *second = MainMenu_MakeSgTxbPath(&selection);
-    int id = SgEntry_GetTexBank(&selection);
-    if (!first || !second || id == -1) {
+    const char *packPath = MainMenu_MakeSgPakName(&selection);
+    const char *texturePath = MainMenu_MakeSgTxbPath(&selection);
+    int bank = SgEntry_GetTexBank(&selection);
+    if (!packPath || !texturePath || bank == -1) {
         SgEntry_Dtor(&selection, 2);
         return 0;
     }
-    unsigned int firstLength = strlen(first);
-    unsigned int secondLength = strlen(second);
-    if (firstLength >= 128 || secondLength >= 128) {
+    unsigned int packLength = strlen(packPath);
+    unsigned int textureLength = strlen(texturePath);
+    if (packLength >= 128 || textureLength >= 128) {
         SgEntry_Dtor(&selection, 2);
         return 0;
     }
-    memcpy(paths->packPath, first, firstLength);
-    memcpy(paths->texturePath, second, secondLength);
-    paths->imageId = (unsigned int)id << 16;
-    int ready = 1;
-    paths->state = ready;
+    memcpy(pack->packPath, packPath, packLength);
+    memcpy(pack->texturePath, texturePath, textureLength);
+    pack->imageId = (unsigned int)bank << 16;
+    int loading = 1;
+    pack->state = loading;
     SgEntry_Dtor(&selection, 2);
     return 1;
 }

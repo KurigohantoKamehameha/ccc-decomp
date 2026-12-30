@@ -23,6 +23,7 @@
 #include "game/task_globals.h"
 #include "game/types.h"
 #include "game/vec.h"
+#include "game/pad_buttons.h"
 
 extern "C" {
 extern const char *g_ChoiceFontParts[6];
@@ -269,7 +270,7 @@ extern PadRepeat g_Pad;
 
 static inline bool IsCirclePressed(PadRepeat *padRepeat)
 {
-    return padRepeat->buttons[9].state == 0;
+    return padRepeat->buttons[PAD_CIRCLE].state == 0;
 }
 
 static inline void PlaySeB(int id, bool isCommon)
@@ -302,13 +303,13 @@ void Choice_UpdateInput(Choice *choice)
                 PlaySeB(3, false);
                 Mob_Play((Mob *)(int)((Mob *)choice->mob), -1, 4, 0);
             }
-        } else if (Pad_IsMenuRepeat(&g_Pad, 2) && choice->rowCount >= 2) {
+        } else if (Pad_IsMenuRepeat(&g_Pad, PAD_UP) && choice->rowCount >= 2) {
             choice->row--;
             if (choice->row < 0) {
                 choice->row = choice->rowCount - 1;
             }
             moved = 1;
-        } else if (Pad_IsMenuRepeat(&g_Pad, 4) && choice->rowCount >= 2) {
+        } else if (Pad_IsMenuRepeat(&g_Pad, PAD_DOWN) && choice->rowCount >= 2) {
             choice->row++;
             if (choice->row >= choice->rowCount) {
                 choice->row = 0;

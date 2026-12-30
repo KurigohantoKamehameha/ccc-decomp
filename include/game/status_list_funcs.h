@@ -6,7 +6,7 @@ typedef struct FieldStatus FieldStatus;
 #ifdef __cplusplus
 extern "C" {
 #endif
-FieldStatus *StatusList_Add(int a, int id, int c, int d);
+FieldStatus *StatusList_Add(int a, int id, int c, int flags);
 void StatusList_Create(void);
 void StatusList_Destroy(void);
 int StatusList_GetFlags(void);
