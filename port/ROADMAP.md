@@ -44,8 +44,9 @@ Parts of 3 to 6 can be done side by side. PC Settings gets each option when the 
 - [ ] 2D pictures enlarged: replacement pictures made beforehand by an optional AI step in the installer, a light filter for everyone else.
 - [ ] A sharp font for text, and Anime4K for movies.
 - [ ] Any resolution. It follows the monitor by itself and can be changed.
-- [ ] Any aspect ratio: 16:9, 16:10, 4:3, 3:2, ultrawide and others. It follows the monitor by itself and can be changed. 16:9 is the
-      original, comes first in the list and is the recommended one. Black bars fill the rest where picture and monitor differ.
+- [ ] Any aspect ratio: 16:9, 16:10, 4:3, 3:2, ultrawide and others. 16:9 is the original, comes first in the list, is the recommended one
+      and the default; "Automatic" follows the monitor. Black bars fill the rest where picture and monitor differ. When the monitor is not
+      16:9, the first start asks once: keep 16:9 (recommended) or fill the screen.
 - [ ] 60 and 120 frames per second.
 - [ ] Choice of renderer: Vulkan, OpenGL and others.
 
@@ -59,6 +60,30 @@ Things to know:
 - Blur, glow and other effects that read the screen back were made for the small picture and need their own scale.
 - Menus are built from pieces laid edge to edge. Enlarged one by one they show thin lines between them.
 - Wider pictures show parts of a scene that were never meant to be seen, and full-screen 2D pictures do not fill them.
+
+### Aspect ratio
+
+Nothing is ever stretched. The picture is laid out for the chosen shape before it is drawn:
+
+- **3D:** a wider picture shows more at the sides with the same height, a narrower one shows more above and below with the same width, so
+  nothing of the original view is cut off. Whatever the game leaves out because it lies outside the view has to follow the new view.
+- **2D goes by what it is**, known from the code that draws it:
+
+| Kind | Place |
+|---|---|
+| Backdrops, fades, tints, flashes | cover the whole picture |
+| Copies of the drawn picture (blur, narration background) | cover exactly what they were copied from |
+| Dialogue box and portraits | together at the bottom, in the middle |
+| Display of the dungeon: health, floor, map, next goal | each at its own edge or corner |
+| Battle display | in one piece, because its parts touch each other |
+| Full menus, narration, shop, saves | the original 16:9 page in the middle, with its background carried on to the edges |
+| Markers and names above things in the world | follow the 3D view |
+
+- **Movies and full-screen drawings** keep their shape, with bars.
+- Scenes that show something unbuilt in a wide picture get a limit of their own, as with the free camera.
+
+An earlier 4:3 change of the PSP version had to guess the kind of every drawing from its size and position, and flickered when a guess changed
+from one frame to the next. The port must not guess: the game's own code says what it draws.
 
 ## PC Settings
 
