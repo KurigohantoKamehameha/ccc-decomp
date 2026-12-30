@@ -24,7 +24,7 @@ owner first. Tick a box only when it works in the running program.
 6. [ ] English, and changing the language in the game
 7. [ ] Installer; game data out of the executable
 8. [ ] 64-bit, then macOS
-9. [ ] Last polish: achievements inside the game, and a preset for the Steam Deck (its screen and buttons)
+9. [ ] Last polish: achievements, and a preset for the Steam Deck (its screen and buttons)
 
 Parts of 3 to 6 can be done side by side. PC Settings gets each option when the feature behind it works; there are no options without effect.
 
@@ -109,3 +109,18 @@ Features these need, besides the ones under Input and Picture:
 - [ ] Import and export of PSP saves. On the PSP they are encrypted, and no keys may come into the repository.
 
 The original menu is in `src/menu/OptionMenu.cpp` and `src/menu/OptionConfig.cpp`. The language has its hooks in `language.h`.
+
+## Achievements
+
+- [ ] RetroAchievements for players with an account, with the set that exists for this game (number 18760 on the site), as an optional library
+- [ ] Achievements without an account, kept on the player's machine
+
+RetroAchievements has [rules for recompilations and decompilations](https://docs.retroachievements.org/general/recomps-and-decomps):
+
+- Casual mode only, no hardcore unlocks and no leaderboards. That needs no approval, but the port's name has to be registered with them.
+- Use the existing set as it is, through their library rcheevos (MIT), and never write its conditions into the port. For the same reason the
+  set cannot simply be copied for players without an account: that needs their permission and that of its authors, or a set of our own.
+- The set reads the PSP's memory by address. The port answers those reads with its own variables: `symbols/` has the original address of each,
+  and the heap needs a translation of its own.
+- The game is recognised by a hash of `PARAM.SFO` and `EBOOT.BIN` of the player's own disc, so the installer has to work it out. To check
+  first: whether the set accepts the Japanese original.
