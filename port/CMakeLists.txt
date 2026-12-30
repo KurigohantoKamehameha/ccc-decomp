@@ -73,7 +73,7 @@ target_compile_options(ccc_game PRIVATE
     $<$<COMPILE_LANGUAGE:CXX>:-fno-exceptions -fno-rtti -fno-threadsafe-statics>)
 
 # The PSP's system calls. Whatever port/psp does not define yet gets a stand-in that logs its name.
-file(GLOB PSP_SOURCES CONFIGURE_DEPENDS psp/*.c psp/*.cpp)
+file(GLOB PSP_SOURCES CONFIGURE_DEPENDS psp/*.c dialog/*.c)
 add_custom_command(OUTPUT ${GEN}/missing_calls.c
     COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tools/gen_missing.py ${GEN}/missing_calls.c ${PSP_SOURCES}
     DEPENDS ${PSP_SOURCES} psp/imports.txt tools/gen_missing.py VERBATIM)
@@ -91,6 +91,7 @@ if(CCC_LINK)
         message(FATAL_ERROR "There is no platform '${CCC_PLATFORM}' in port/platform")
     endif()
     add_library(ccc_psp OBJECT ${PSP_SOURCES})
+    target_include_directories(ccc_psp PRIVATE ${CCC_ROOT}/include)
     target_compile_options(ccc_psp PRIVATE -fno-pic $<$<NOT:$<CONFIG:Debug>>:-O3>)
     # Music and voices need a small FFmpeg (tools/build_ffmpeg.sh). Without it the game runs, but they stay silent.
     find_library(AVCODEC_LIBRARY avcodec PATHS ${FFMPEG_DIR}/lib NO_DEFAULT_PATH)

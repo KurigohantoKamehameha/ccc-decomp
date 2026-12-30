@@ -24,7 +24,8 @@ typedef struct SaveDataParams {
     int accessThread;
     int fontThread;
     int soundThread;
-    char pad1C[0x14];
+    int result;
+    char pad20[0x10];
     int mode;
     int pad34;
     int overwriteMode;
@@ -36,7 +37,8 @@ typedef struct SaveDataParams {
     unsigned int dataBufSize;
     unsigned int dataSize;
     char title[0x80];
-    char pad100[0x480];
+    char saveTitle[0x80];
+    char detail[0x400];
     unsigned char parentalLevel;
     char pad581[0x3];
     SaveDataFile icon0;

@@ -8218,6 +8218,7 @@ g_EffectNameBuffer = 0x08B6C988;
 g_LevelPakName = 0x08B6CA30;
 g_SaveKey = 0x08A1C838;
 g_ExtraSaveKey = 0x08A1C848;
+g_SaveSlotNames = 0x08A1C858;
 g_SaveTitle = 0x08A29A50;
 g_ExtraSaveTitle = 0x08A29A54;
 g_BlockHeapFillFreed = 0x08A29A00;

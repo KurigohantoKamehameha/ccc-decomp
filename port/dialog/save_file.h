@@ -1,0 +1,24 @@
+// The saves of the port: one file for each place of the game's list, without encryption.
+#ifndef PORT_SAVE_FILE_H
+#define PORT_SAVE_FILE_H
+
+#include "../platform/platform.h"
+
+#define SAVE_TITLE_SIZE 0x80
+#define SAVE_DETAIL_SIZE 0x400
+
+typedef struct SaveInfo {
+    char title[SAVE_TITLE_SIZE];
+    char detail[SAVE_DETAIL_SIZE];
+    PlatformDate date;
+} SaveInfo;
+
+// They return 0 when the save is not there, is damaged or could not be written. A failed Write leaves the old save as it was.
+int SaveFile_ReadInfo(const char *game, const char *slot, SaveInfo *info);
+int SaveFile_Read(const char *game, const char *slot, void *data, int size);
+int SaveFile_Write(const char *game, const char *slot, const SaveInfo *info, const void *data, int size);
+// A save folder copied from a PSP. The first game's is enough for the bonus this one gives for it.
+int SaveFile_IsPspFolder(const char *game, const char *slot);
+int SaveFile_Remove(const char *game, const char *slot);
+
+#endif

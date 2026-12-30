@@ -291,7 +291,7 @@ void SaveData_InitParams(SaveDialog *saveDialog, SaveDataParams *params)
     params->overwriteMode = 1;
     strcpy(params->gameName, "NPJH50505");
     strcpy(params->saveName, "SYSTEM");
-    params->saveNameList = "DATA00";
+    params->saveNameList = g_SaveSlotNames;
     strcpy(params->fileName, "SECURE.BIN");
     params->dataBuf = saveDialog->info;
     params->dataBufSize = 0x67418;
@@ -312,7 +312,7 @@ void SaveData_InitExtraParams(SaveDialog *saveDialog, SaveDataParams *params, in
     params->overwriteMode = 1;
     strcpy(params->gameName, "NPJH50247");
     strcpy(params->saveName, "SYSTEM");
-    params->saveNameList = "DATA00";
+    params->saveNameList = g_SaveSlotNames;
     strcpy(params->fileName, "SECURE.BIN");
     strcpy(params->title, g_ExtraSaveTitle);
     params->parentalLevel = 5;

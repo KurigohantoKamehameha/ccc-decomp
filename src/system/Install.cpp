@@ -22,7 +22,7 @@ int sceUtilityGamedataInstallGetStatus(void);
 int sceKernelPowerTick(int);
 int sceUtilityGamedataInstallShutdownStart(void);
 int sceUtilityGamedataInstallUpdate(int);
-extern int sceUtilityGamedataInstallInitStart();
+extern int sceUtilityGamedataInstallInitStart(Install *);
 void MsgDialogTask_Request(void *, MsgDialogInfo *);
 }
 
@@ -192,7 +192,7 @@ int Install_GetResult(Install *install)
 
 int Install_Start(Install *install)
 {
-    int result = sceUtilityGamedataInstallInitStart();
+    int result = sceUtilityGamedataInstallInitStart(install);
     if (result != 0) {
         return 0;
     }

@@ -1,0 +1,508 @@
+// The PSP's own dialogs: the list of saves, messages, and the data install, which only says that nothing is to be done.
+#include "game/msg_dialog.h"
+#include "game/save_data_params.h"
+#include "game/utility_status.h"
+
+#include "../psp/kernel.h"
+#include "overlay.h"
+#include "save_file.h"
+
+#include <stdio.h>
+#include <string.h>
+
+#define SCREEN_WIDTH 480
+#define SCREEN_HEIGHT 272
+#define SLOT_NAME 20
+#define MAX_SLOTS 100
+#define ROWS 7
+#define ROW_HEIGHT 30
+#define LIST_TOP 34
+#define LIST_WIDTH 254
+#define REPEAT_AFTER 24
+#define REPEAT_EVERY 5
+
+#define COLOR_SHADE 0xD0180C08
+#define COLOR_BAR 0xFF4A2A18
+#define COLOR_ROW 0xA0402818
+#define COLOR_ROW_CHOSEN 0xFFA06030
+#define COLOR_BOX 0xF8301C10
+#define COLOR_TEXT 0xFFFFFFFF
+#define COLOR_FAINT 0xFFC0B0A8
+
+enum {
+    PAD_UP = 0x10,
+    PAD_RIGHT = 0x20,
+    PAD_DOWN = 0x40,
+    PAD_LEFT = 0x80,
+    PAD_CIRCLE = 0x2000,
+    PAD_CROSS = 0x4000,
+    PAD_DIRECTIONS = 0xF0
+};
+
+enum {
+    RESULT_DONE = 0,
+    RESULT_CANCELLED = 1,
+    RESULT_NO_DATA = (int)0x80110307,
+    RESULT_LOAD_FAILED = (int)0x80110306,
+    RESULT_SAVE_FAILED = (int)0x80110388,
+    RESULT_DELETE_FAILED = (int)0x80110348
+};
+
+enum {
+    BUTTON_YES = 1,
+    BUTTON_NO = 2,
+    BUTTON_BACK = 3
+};
+
+typedef enum TextId {
+    TEXT_SAVE,
+    TEXT_LOAD,
+    TEXT_DELETE,
+    TEXT_NEW,
+    TEXT_ASK_SAVE,
+    TEXT_ASK_REPLACE,
+    TEXT_ASK_LOAD,
+    TEXT_ASK_DELETE,
+    TEXT_SAVED,
+    TEXT_DELETED,
+    TEXT_NO_DATA,
+    TEXT_SAVE_FAILED,
+    TEXT_LOAD_FAILED,
+    TEXT_DELETE_FAILED,
+    TEXT_NO_INSTALL,
+    TEXT_YES,
+    TEXT_NO,
+    TEXT_KEYS_LIST,
+    TEXT_KEYS_ASK,
+    TEXT_KEYS_TELL,
+    TEXT_COUNT
+} TextId;
+
+// The game says which language it wants: 0 is Japanese.
+static const char *const s_Texts[TEXT_COUNT][2] = {
+    [TEXT_SAVE] = {"セーブ", "Save"},
+    [TEXT_LOAD] = {"ロード", "Load"},
+    [TEXT_DELETE] = {"削除", "Delete"},
+    [TEXT_NEW] = {"新しいデータ", "New data"},
+    [TEXT_ASK_SAVE] = {"ここにセーブしますか？", "Save here?"},
+    [TEXT_ASK_REPLACE] = {"このデータに上書きしますか？", "Replace this data?"},
+    [TEXT_ASK_LOAD] = {"このデータをロードしますか？", "Load this data?"},
+    [TEXT_ASK_DELETE] = {"このデータを削除しますか？", "Delete this data?"},
+    [TEXT_SAVED] = {"セーブしました。", "Saved."},
+    [TEXT_DELETED] = {"削除しました。", "Deleted."},
+    [TEXT_NO_DATA] = {"データがありません。", "There is no data."},
+    [TEXT_SAVE_FAILED] = {"セーブできませんでした。", "Could not save."},
+    [TEXT_LOAD_FAILED] = {"ロードできませんでした。\nデータがこわれています。", "Could not load.\nThe data is damaged."},
+    [TEXT_DELETE_FAILED] = {"削除できませんでした。", "Could not delete."},
+    [TEXT_NO_INSTALL] = {"データはすでにインストールされています。", "The data is already installed."},
+    [TEXT_YES] = {"はい", "Yes"},
+    [TEXT_NO] = {"いいえ", "No"},
+    [TEXT_KEYS_LIST] = {"○ 決定　× 戻る", "○ Choose  × Back"},
+    [TEXT_KEYS_ASK] = {"○ 決定　× 戻る", "○ Choose  × Back"},
+    [TEXT_KEYS_TELL] = {"○ 決定", "○ OK"},
+};
+
+typedef enum Step {
+    STEP_LIST,
+    STEP_ASK,
+    STEP_TELL
+} Step;
+
+typedef struct Slot {
+    char name[SLOT_NAME];
+    int isUsed;
+    SaveInfo info;
+} Slot;
+
+// Only one dialog can be open at a time, as on the PSP.
+static int s_Status;
+static int s_Language;
+static Step s_Step;
+static char s_Message[0x200];
+static int s_HasNo;
+static int s_IsNoChosen;
+static unsigned int s_OldButtons;
+static int s_HeldSince;
+static int s_Repeats;
+
+static SaveDataParams *s_Save;
+static MsgDialogParam *s_Dialog;
+static int *s_InstallResult;
+static Slot s_Slots[MAX_SLOTS];
+static int s_SlotCount;
+static int s_Chosen;
+static int s_Top;
+static int s_ResultAfter;
+
+static const char *GetText(TextId id)
+{
+    return s_Texts[id][s_Language ? 1 : 0];
+}
+
+static void Open(int language)
+{
+    PlatformPad pad;
+    Platform_ReadPad(&pad);
+    s_Status = UTILITY_STARTING;
+    s_Language = language;
+    // What is held now belongs to the menu before.
+    s_OldButtons = pad.buttons;
+    s_Save = 0;
+    s_Dialog = 0;
+    s_InstallResult = 0;
+}
+
+// The states move on by themselves around the time in which the window is open.
+static int GetStatus(void)
+{
+    const int status = s_Status;
+    if (status == UTILITY_STARTING)
+        s_Status = UTILITY_RUNNING;
+    else if (status == UTILITY_FINISHED)
+        s_Status = UTILITY_NONE;
+    return status;
+}
+
+static int ShutDown(void)
+{
+    s_Status = UTILITY_FINISHED;
+    return 0;
+}
+
+static void ShowMessage(Step step, const char *text)
+{
+    s_Step = step;
+    s_HasNo = step == STEP_ASK;
+    s_IsNoChosen = 0;
+    snprintf(s_Message, sizeof(s_Message), "%s", text);
+}
+
+static void Tell(TextId text, int result)
+{
+    s_ResultAfter = result;
+    ShowMessage(STEP_TELL, GetText(text));
+}
+
+static unsigned int ReadPresses(void)
+{
+    PlatformPad pad;
+    unsigned int pressed;
+    const int now = Kernel_GetVblankCount();
+    Platform_ReadPad(&pad);
+    pressed = pad.buttons & ~s_OldButtons;
+    if (pad.buttons != s_OldButtons) {
+        s_HeldSince = now;
+        s_Repeats = 0;
+    } else if (now - s_HeldSince >= REPEAT_AFTER + s_Repeats * REPEAT_EVERY) {
+        s_Repeats++;
+        pressed |= pad.buttons & PAD_DIRECTIONS;
+    }
+    s_OldButtons = pad.buttons;
+    return pressed;
+}
+
+static void DrawMessage(void)
+{
+    const int size = 14;
+    const int top = 96;
+    char lines[sizeof(s_Message)];
+    char *line = lines;
+    int y = top + 16;
+    Overlay_Fill(60, top, 360, 80, COLOR_BOX);
+    snprintf(lines, sizeof(lines), "%s", s_Message);
+    while (line) {
+        char *next = strchr(line, '\n');
+        int width;
+        if (next)
+            *next++ = 0;
+        width = Overlay_GetTextWidth(size, line);
+        width = width > 340 ? 340 : width;
+        y += Overlay_Text((SCREEN_WIDTH - width) / 2, y, 341, 60, size, COLOR_TEXT, line) * (size + 3);
+        line = next;
+    }
+    if (s_HasNo) {
+        int i;
+        for (i = 0; i < 2; i++) {
+            const char *text = GetText(i ? TEXT_NO : TEXT_YES);
+            const int x = i ? 250 : 150;
+            Overlay_Fill(x, top + 54, 80, 20, i == s_IsNoChosen ? COLOR_ROW_CHOSEN : COLOR_ROW);
+            Overlay_Text(x + (80 - Overlay_GetTextWidth(size, text)) / 2, top + 57, 80, 20, size, COLOR_TEXT, text);
+        }
+    }
+}
+
+static void DrawKeys(TextId id)
+{
+    const char *text = GetText(id);
+    Overlay_Fill(0, SCREEN_HEIGHT - 20, SCREEN_WIDTH, 20, COLOR_BAR);
+    Overlay_Text(SCREEN_WIDTH - 12 - Overlay_GetTextWidth(12, text), SCREEN_HEIGHT - 17, 300, 16, 12, COLOR_TEXT, text);
+}
+
+static void DrawList(void)
+{
+    const TextId mode = s_Save->mode == SAVE_DATA_LIST_SAVE     ? TEXT_SAVE
+                        : s_Save->mode == SAVE_DATA_LIST_DELETE ? TEXT_DELETE
+                                                                : TEXT_LOAD;
+    char text[64];
+    int i;
+    Overlay_Fill(0, 0, SCREEN_WIDTH, 26, COLOR_BAR);
+    Overlay_Text(10, 5, 120, 20, 16, COLOR_TEXT, GetText(mode));
+    if (!s_SlotCount)
+        return;
+    snprintf(text, sizeof(text), "%d/%d", s_Chosen + 1, s_SlotCount);
+    Overlay_Text(SCREEN_WIDTH - 12 - Overlay_GetTextWidth(12, text), 7, 100, 16, 12, COLOR_FAINT, text);
+    for (i = s_Top; i < s_SlotCount && i < s_Top + ROWS; i++) {
+        const Slot *slot = &s_Slots[i];
+        const PlatformDate *date = &slot->info.date;
+        const int y = LIST_TOP + (i - s_Top) * ROW_HEIGHT;
+        const char *number = slot->name + strcspn(slot->name, "0123456789");
+        Overlay_Fill(8, y, LIST_WIDTH, ROW_HEIGHT - 2, i == s_Chosen ? COLOR_ROW_CHOSEN : COLOR_ROW);
+        Overlay_Text(14, y + 7, 30, 16, 14, COLOR_FAINT, number);
+        Overlay_Text(38, y + 2, LIST_WIDTH - 34, 14, 12, slot->isUsed ? COLOR_TEXT : COLOR_FAINT,
+            slot->isUsed ? slot->info.title : GetText(TEXT_NEW));
+        if (slot->isUsed && date->year) {
+            snprintf(text, sizeof(text), "%04d/%02d/%02d %02d:%02d", date->year, date->month, date->day, date->hour,
+                date->minute);
+            Overlay_Text(38, y + 16, LIST_WIDTH - 34, 12, 10, COLOR_FAINT, text);
+        }
+    }
+    Overlay_Fill(LIST_WIDTH + 14, LIST_TOP, SCREEN_WIDTH - LIST_WIDTH - 22, ROWS * ROW_HEIGHT - 2, COLOR_ROW);
+    if (s_Slots[s_Chosen].isUsed) {
+        const int x = LIST_WIDTH + 20;
+        const int width = SCREEN_WIDTH - LIST_WIDTH - 34;
+        const int lines = Overlay_Text(x, LIST_TOP + 6, width, 60, 12, COLOR_TEXT, s_Slots[s_Chosen].info.title);
+        const int top = LIST_TOP + 14 + lines * 15;
+        Overlay_Text(x, top, width, LIST_TOP + ROWS * ROW_HEIGHT - top - 4, 12, COLOR_FAINT, s_Slots[s_Chosen].info.detail);
+    }
+}
+
+static void CloseSave(int result)
+{
+    s_Save->result = result;
+    s_Status = UTILITY_QUIT;
+}
+
+static void RunSave(void)
+{
+    Slot *slot = &s_Slots[s_Chosen];
+    snprintf(s_Save->saveName, sizeof(s_Save->saveName), "%s", slot->name);
+    if (s_Save->mode == SAVE_DATA_LIST_SAVE) {
+        SaveInfo info;
+        memcpy(info.title, s_Save->saveTitle, sizeof(info.title));
+        memcpy(info.detail, s_Save->detail, sizeof(info.detail));
+        Platform_GetLocalDate(&info.date);
+        if (SaveFile_Write(s_Save->gameName, slot->name, &info, s_Save->dataBuf, s_Save->dataSize))
+            Tell(TEXT_SAVED, RESULT_DONE);
+        else
+            Tell(TEXT_SAVE_FAILED, RESULT_SAVE_FAILED);
+    } else if (s_Save->mode == SAVE_DATA_LIST_DELETE) {
+        if (SaveFile_Remove(s_Save->gameName, slot->name))
+            Tell(TEXT_DELETED, RESULT_DONE);
+        else
+            Tell(TEXT_DELETE_FAILED, RESULT_DELETE_FAILED);
+    } else if (!s_Save->dataBuf || SaveFile_Read(s_Save->gameName, slot->name, s_Save->dataBuf, s_Save->dataBufSize)) {
+        // Without a buffer the game only asks whether there is a save.
+        CloseSave(RESULT_DONE);
+    } else {
+        Tell(TEXT_LOAD_FAILED, RESULT_LOAD_FAILED);
+    }
+}
+
+static void UpdateList(unsigned int pressed)
+{
+    int to = s_Chosen;
+    if (pressed & PAD_CROSS) {
+        CloseSave(RESULT_CANCELLED);
+        return;
+    }
+    if (pressed & PAD_CIRCLE) {
+        const TextId question = s_Save->mode == SAVE_DATA_LIST_DELETE ? TEXT_ASK_DELETE
+                                : s_Save->mode == SAVE_DATA_LIST_LOAD ? TEXT_ASK_LOAD
+                                : s_Slots[s_Chosen].isUsed            ? TEXT_ASK_REPLACE
+                                                                      : TEXT_ASK_SAVE;
+        ShowMessage(STEP_ASK, GetText(question));
+        return;
+    }
+    if (pressed & (PAD_UP | PAD_DOWN))
+        to = (to + (pressed & PAD_UP ? s_SlotCount - 1 : 1)) % s_SlotCount;
+    else if (pressed & PAD_LEFT)
+        to = to < ROWS ? 0 : to - ROWS;
+    else if (pressed & PAD_RIGHT)
+        to = to + ROWS < s_SlotCount ? to + ROWS : s_SlotCount - 1;
+    s_Chosen = to;
+    if (to < s_Top)
+        s_Top = to;
+    else if (to >= s_Top + ROWS)
+        s_Top = to - ROWS + 1;
+}
+
+// Returns the button that ends the message, or 0.
+static int UpdateMessage(unsigned int pressed, int canCancel)
+{
+    if (s_HasNo && pressed & (PAD_LEFT | PAD_RIGHT))
+        s_IsNoChosen = !s_IsNoChosen;
+    if (pressed & PAD_CIRCLE)
+        return s_IsNoChosen ? BUTTON_NO : BUTTON_YES;
+    return pressed & PAD_CROSS && canCancel ? BUTTON_BACK : 0;
+}
+
+static int CompareDates(const PlatformDate *a, const PlatformDate *b)
+{
+    const int first[6] = {a->year, a->month, a->day, a->hour, a->minute, a->second};
+    const int second[6] = {b->year, b->month, b->day, b->hour, b->minute, b->second};
+    int i;
+    for (i = 0; i < 6; i++) {
+        if (first[i] != second[i])
+            return first[i] - second[i];
+    }
+    return 0;
+}
+
+static void FindSlots(void)
+{
+    const char *name = s_Save->saveNameList;
+    int latest = -1;
+    int i;
+    s_SlotCount = s_Chosen = s_Top = 0;
+    for (i = 0; i < MAX_SLOTS && name[0]; i++, name += SLOT_NAME) {
+        Slot *slot = &s_Slots[s_SlotCount];
+        memset(slot, 0, sizeof(*slot));
+        snprintf(slot->name, sizeof(slot->name), "%.*s", SLOT_NAME - 1, name);
+        slot->isUsed = SaveFile_ReadInfo(s_Save->gameName, slot->name, &slot->info);
+        if (!slot->isUsed && !s_Save->dataBuf && SaveFile_IsPspFolder(s_Save->gameName, slot->name)) {
+            slot->isUsed = 1;
+            snprintf(slot->info.title, sizeof(slot->info.title), "%s", s_Save->title);
+        }
+        if (!slot->isUsed && s_Save->mode != SAVE_DATA_LIST_SAVE)
+            continue;
+        if (slot->isUsed && (latest < 0 || CompareDates(&slot->info.date, &s_Slots[latest].info.date) > 0))
+            latest = s_SlotCount;
+        s_SlotCount++;
+    }
+    if (latest >= 0)
+        s_Chosen = latest;
+    if (s_Chosen >= ROWS)
+        s_Top = s_Chosen - ROWS + 1;
+}
+
+int sceUtilitySavedataInitStart(SaveDataParams *params)
+{
+    Open(params->language);
+    s_Save = params;
+    FindSlots();
+    s_Step = STEP_LIST;
+    if (!s_SlotCount)
+        Tell(TEXT_NO_DATA, RESULT_NO_DATA);
+    return 0;
+}
+
+int sceUtilitySavedataUpdate(int speed)
+{
+    unsigned int pressed;
+    (void)speed;
+    if (s_Status != UTILITY_RUNNING || !s_Save)
+        return 0;
+    pressed = ReadPresses();
+    if (s_Step == STEP_LIST) {
+        UpdateList(pressed);
+    } else {
+        const int button = UpdateMessage(pressed, 1);
+        if (button && s_Step == STEP_TELL)
+            CloseSave(s_ResultAfter);
+        else if (button == BUTTON_YES)
+            RunSave();
+        else if (button)
+            s_Step = STEP_LIST;
+    }
+    Overlay_Begin();
+    Overlay_Fill(0, 0, SCREEN_WIDTH, SCREEN_HEIGHT, COLOR_SHADE);
+    DrawList();
+    if (s_Step != STEP_LIST)
+        DrawMessage();
+    DrawKeys(s_Step == STEP_LIST ? TEXT_KEYS_LIST : s_Step == STEP_ASK ? TEXT_KEYS_ASK : TEXT_KEYS_TELL);
+    Overlay_End();
+    return 0;
+}
+
+int sceUtilitySavedataGetStatus(void)
+{
+    return GetStatus();
+}
+
+int sceUtilitySavedataShutdownStart(void)
+{
+    return ShutDown();
+}
+
+int sceUtilityMsgDialogInitStart(MsgDialogParam *params)
+{
+    char number[32];
+    Open(((SaveDataParams *)params)->language);
+    s_Dialog = params;
+    snprintf(number, sizeof(number), "%08X", (unsigned int)params->err);
+    ShowMessage(params->flags & MSG_DIALOG_YES_NO ? STEP_ASK : STEP_TELL,
+        params->mode == MSG_DIALOG_ERROR ? number : params->msg);
+    s_IsNoChosen = s_HasNo && params->flags & MSG_DIALOG_DEFAULT_NO;
+    return 0;
+}
+
+static void UpdateBox(int canCancel, int *button)
+{
+    *button = UpdateMessage(ReadPresses(), canCancel);
+    if (*button)
+        s_Status = UTILITY_QUIT;
+    Overlay_Begin();
+    Overlay_Fill(0, 0, SCREEN_WIDTH, SCREEN_HEIGHT, COLOR_SHADE);
+    DrawMessage();
+    DrawKeys(s_HasNo ? TEXT_KEYS_ASK : TEXT_KEYS_TELL);
+    Overlay_End();
+}
+
+int sceUtilityMsgDialogUpdate(int speed)
+{
+    (void)speed;
+    if (s_Status == UTILITY_RUNNING && s_Dialog)
+        UpdateBox(!(s_Dialog->flags & MSG_DIALOG_NO_CANCEL), &s_Dialog->pressedButton);
+    return 0;
+}
+
+int sceUtilityMsgDialogGetStatus(void)
+{
+    return GetStatus();
+}
+
+int sceUtilityMsgDialogShutdownStart(void)
+{
+    return ShutDown();
+}
+
+// The port has everything on the disk already, so the game's data install only gets an answer.
+int sceUtilityGamedataInstallInitStart(SaveDataParams *params)
+{
+    Open(params->language);
+    s_InstallResult = &params->result;
+    ShowMessage(STEP_TELL, GetText(TEXT_NO_INSTALL));
+    return 0;
+}
+
+int sceUtilityGamedataInstallUpdate(int speed)
+{
+    int button;
+    (void)speed;
+    if (s_Status != UTILITY_RUNNING || !s_InstallResult)
+        return 0;
+    UpdateBox(1, &button);
+    if (button)
+        *s_InstallResult = RESULT_CANCELLED;
+    return 0;
+}
+
+int sceUtilityGamedataInstallGetStatus(void)
+{
+    return GetStatus();
+}
+
+int sceUtilityGamedataInstallShutdownStart(void)
+{
+    return ShutDown();
+}

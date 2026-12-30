@@ -46,7 +46,7 @@ typedef struct MsgDialogParam {
     int err;
     char msg[0x200];
     int flags;
-    char pad240[4];
+    int pressedButton;
     char left[0x40];
     char right[0x40];
 } MsgDialogParam;
