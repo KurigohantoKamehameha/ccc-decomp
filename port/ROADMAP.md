@@ -24,6 +24,7 @@ owner first. Tick a box only when it works in the running program.
 6. [ ] English, and changing the language in the game
 7. [ ] Installer; game data out of the executable
 8. [ ] 64-bit, then macOS
+9. [ ] Last polish: achievements inside the game, and a preset for the Steam Deck (its screen and buttons)
 
 Parts of 3 to 6 can be done side by side. PC Settings gets each option when the feature behind it works; there are no options without effect.
 
@@ -75,12 +76,12 @@ Options asked for:
 | Category | Options |
 |---|---|
 | Display | monitor; resolution; aspect ratio; windowed, borderless or full screen; VSync; brightness |
-| Graphics | renderer (Vulkan, OpenGL, ...); graphics card; 3D resolution; enlarging of 2D pictures; smooth edges (anti-aliasing); sharper textures at a distance; blur and glow on or off |
+| Graphics | renderer (Vulkan, OpenGL, ...); graphics card; 3D resolution; enlarging of 2D pictures; smooth edges (anti-aliasing); sharper textures at a distance; blur and glow on or off; reduce flashing and screen shake (off by default); colour-blind help for battle symbols (off by default) |
 | Performance | 30, 60 or 120 frames per second; frame counter; presets Low, Medium, High and Ultra |
-| Audio | output device; mute while the window is in the background |
+| Audio | output device; separate volume for music, voices, effects and movies, where the game has none of its own; mute while the window is in the background |
 | Controls | button symbols: automatic, PlayStation, Xbox, keyboard and mouse; swap confirm and back; vibration; dead zone and sensitivity of the sticks; camera on the right stick or the mouse |
 | Buttons and keys | changing every button and key, those for fast-forward, quick save and quick load included |
-| System | language, changed without a restart; autosave when changing areas; pause when the window loses focus; open the folders of saves and screenshots; import and export PSP saves |
+| System | language, changed without a restart; text size; text speed with an "instant" choice; auto mode; autosave when changing areas; pause when the window loses focus; open the folders of saves and screenshots; import and export PSP saves |
 
 Features these need, besides the ones under Input and Picture:
 
@@ -99,6 +100,12 @@ Features these need, besides the ones under Input and Picture:
   - Scenes, battles and fixed views keep the camera the game gives them.
   - It never shows what was not built: missing walls, empty space, the back of the scenery. Each area gets limits for turning, tilting and
     distance, and the camera slows down softly before it reaches them. An area where that leaves too little keeps the original camera.
+- [ ] Auto mode, which turns the page when the voice line has ended
+- [ ] Hearing the voice of a line again from the backlog
+- [ ] Hiding the interface, and a photo mode with the free camera, within the same limits per area
+- [ ] More places for saves, with a small picture of the location
+- [ ] Backups of older saves, so that a damaged file never costs progress
+- [ ] A folder for mods: replacement pictures, music and texts. It uses the same loading as the enlarged pictures.
 - [ ] Import and export of PSP saves. On the PSP they are encrypted, and no keys may come into the repository.
 
 The original menu is in `src/menu/OptionMenu.cpp` and `src/menu/OptionConfig.cpp`. The language has its hooks in `language.h`.
