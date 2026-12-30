@@ -52,6 +52,8 @@ static const char *s_Battles = "";
 // From here on the story has dressed the servant in an outfit that has files of its own.
 #define ENDING_PROGRESS 7580
 #define ENDING_COSTUME 3
+// And from here on Rin is no longer in the school uniform.
+#define LATE_PROGRESS 5000
 
 static int s_Scenes[MAX_SCENES];
 static int s_SceneCount;
@@ -343,8 +345,9 @@ int Jump_Update(int frame)
             continue;
         snprintf(text, sizeof(text), "test: area %d, entry %d%s", area, entry, Field_Get() ? "" : ", but no field is open");
         Platform_Log(text);
-        for (int costume = VAR_RIN_COSTUME; costume <= VAR_LEO_COSTUME; costume++)
-            Var_Set(costume, 0);
+        Var_Set(VAR_SHINJI_COSTUME, 0);
+        if (s_Progress >= LATE_PROGRESS)
+            Var_Set(VAR_RIN_COSTUME, 0);
         if (s_Servant) {
             g_Save.servantLevel = s_ServantLevel;
             Save_SetServant(s_Servant);
