@@ -1,9 +1,120 @@
-# Fate/Extra CCC decompilation
+# Fate/Extra CCC decompilation and PC port
 
-A byte-matching decompilation of **Fate/Extra CCC** for the PSP (Japanese release, NPJH50505). Every function here is
-rewritten in C or C++ that compiles, with the game's original compiler, to exactly the original machine code.
+![The title screen in 21:9](docs/pictures/title-21-9.webp)
 
-The matching build is a means to an end: the goal is a native PC port.
+This project has two parts:
+
+- **A decompilation** of **Fate/Extra CCC** for the PSP (Japanese release, NPJH50505). Every function is rewritten in C or C++
+  that compiles, with the game's original compiler, to exactly the original machine code. All of the game's own code is done.
+- **A native port** made from that code. It is not an emulator: the game runs as an ordinary program on Windows and Linux.
+
+## The port
+
+It is not released yet. The first release will have a 32-bit and a 64-bit version together; the 32-bit one runs, and the 64-bit one is being
+made. Until then it can be [built from source](port/README.md). You need your own copy of the game.
+
+### Picture
+
+- **Any resolution**, 4K included. Everything in 3D is drawn at the resolution of the screen.
+- **60 frames per second**, or the original 30. The speed of the game stays the same; the pictures in between are worked out from its movements.
+- **Vulkan, Direct3D 12 and OpenGL**, and an exact software renderer. The graphics card can be chosen.
+- Optional: smoother edges, sharper textures at a distance, sharper text and 2D pictures, and movies redrawn with Anime4K.
+- **HD texture packs** made for PPSSPP work. They are not part of this project.
+
+The PSP's own resolution on the left, the port on the right:
+
+![The same place at the PSP's resolution and in the port](docs/pictures/resolution.webp)
+
+30 and 60 frames per second:
+
+![The camera turning at 30 and at 60 frames per second](docs/pictures/smooth-60-fps.webp)
+
+### Any aspect ratio
+
+16:9 is the original and the default. Other shapes show more of the place instead of stretching it, and the menus, dialogues and signs use the
+whole width. Drawings and movies keep their shape, with the grid of the game's battles as a frame around them.
+
+| 4:3 | 16:10 |
+|---|---|
+| ![The school in 4:3](docs/pictures/field-4-3.webp) | ![The school in 16:10](docs/pictures/field-16-10.webp) |
+
+| 16:9 | 21:9 |
+|---|---|
+| ![The school in 16:9](docs/pictures/field-16-9.webp) | ![The school in 21:9](docs/pictures/field-21-9.webp) |
+
+32:9:
+
+![The school in 32:9](docs/pictures/field-32-9.webp)
+
+A battle and a dialogue in 21:9:
+
+![A battle in 21:9](docs/pictures/battle-21-9.webp)
+
+![A dialogue in 21:9](docs/pictures/dialogue-21-9.webp)
+
+### Battles, dungeons and menus
+
+![One exchange of a battle](docs/pictures/battle-exchange.webp)
+
+| Dungeon | Battle |
+|---|---|
+| ![A dungeon](docs/pictures/dungeon.webp) | ![Choosing the commands of a turn](docs/pictures/battle.webp) |
+
+| Main menu | Shop |
+|---|---|
+| ![The main menu](docs/pictures/menu.webp) | ![The shop](docs/pictures/shop.webp) |
+
+### Japanese and English
+
+The language can be changed in the game, which then goes on in the same place. English needs the fan translation, which is made by its own team and
+is not part of this project; the installation adds it from the ZIP file its team hands out.
+
+![The same dialogue in Japanese and English](docs/pictures/languages.webp)
+
+### Controls
+
+- **Keyboard and mouse** everywhere: menus, battles, dungeons and dialogues. Every key and button can be changed.
+- **Gamepads** of PlayStation, Xbox and others. The buttons shown in the game are those of the device in use.
+- **A free camera** on the right stick or the mouse, within limits that keep it natural.
+- **Typed names**, with the Japanese input method of Windows for Japanese ones.
+- **Vibration** that follows the shakes of the game's camera.
+- **DualSense**: light in the colour of the Servant, touchpad as a mouse, motion camera, triggers that push back, and haptic feedback made from the
+  sound effects. So far only tested with a simulated controller.
+
+### Comfort
+
+- **Fast-forward** for scenes and battles, four times as fast. It turns the pages and stops at choices.
+- **Auto mode**, which turns the page when the voice has ended, and the voices again from the backlog.
+- **Quick save and quick load**, an autosave when changing areas, and backups of older saves.
+- **PSP saves** can be imported and exported.
+- **Photo mode**, screenshots, and hiding the interface.
+- Options for less shaking and less flashing.
+
+![Fast-forward in a scene](docs/pictures/fast-forward.webp)
+
+### PC Settings
+
+All of it is set in the game's own options, in pages that look like the rest of the game.
+
+![The page for the display](docs/pictures/pc-settings.webp)
+
+### Installation and mods
+
+At the first start the program asks for your own disc image and copies what it needs. The disc version and the PlayStation Store version both
+work, and no emulator is needed for either.
+
+| Language | English patch |
+|---|---|
+| ![Choosing the language](docs/pictures/installer-language.webp) | ![The options of the English patch](docs/pictures/installer-english.webp) |
+
+Mods are folders or ZIP files in `mods` and can replace every file of the game. The program can write the pictures as PNG and the music and voices as
+WAV for that. How it works is in the [port's own guide](port/README.md).
+
+### What comes next
+
+The 64-bit version, then macOS, touch controls and achievements. The full list is in the [roadmap](port/ROADMAP.md).
+
+# The decompilation
 
 ## Game code
 
@@ -15,7 +126,7 @@ All of the game's own code is matched. Work has moved on to naming functions and
 
 ![Library progress by library](docs/progress/libraries.svg)
 
-Middleware and SDK code that shipped inside the game. A PC port replaces most of it, so it comes second.
+Middleware and SDK code that shipped inside the game. The port replaces only the PSP's system below it.
 
 The numbers behind both pictures are in [docs/PROGRESS.md](docs/PROGRESS.md).
 
@@ -37,7 +148,7 @@ The numbers behind both pictures are in [docs/PROGRESS.md](docs/PROGRESS.md).
 ## Good to know
 
 - **No game data.** This repository has no binaries, assets, generated assembly, compilers or SDK files. You need your
-  own dump of the game.
+  own dump of the game. The screenshots here only show the port.
 - **Japanese version first.** The target is the original Japanese release. The English fan translation is kept separate.
 - **Written with AI.** Most of the code and tools are written by AI models, mainly Claude, working with the
   contributors. A match only counts when the compiled bytes are identical.
