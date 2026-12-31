@@ -127,6 +127,8 @@ not part of this project, and the software renderer does not use them.
 Mods replace files of the game without changing the installed data. Every folder in `mods` is one mod and holds files under the names the game
 uses, such as `mods/My music/sound/bgm/M01.at3`. A folder named like a pack replaces single files in that pack, such as
 `mods/My texts/pack/title.pak/interface/title/msg.bin`. If two mods have the same file, the later one in the alphabet counts.
+Music and voices can also be 16-bit WAV files: `M01.wav` stands for `M01.at3`. Music repeats from its start, or between the loop points of a `smpl`
+part that lies before the sound in the file.
 `python3 port/tools/unpack_files.py GAME.DNS` lists the names, and unpacks files to start from. These files belong to the game, so please
 only share what you made yourself.
 

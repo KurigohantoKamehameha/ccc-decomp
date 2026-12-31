@@ -150,13 +150,28 @@ static int FindFirst(const char *name)
 }
 
 // The last one of the same name counts.
-static const ModFile *FindFile(const char *name)
+static const ModFile *FindName(const char *name)
 {
     const ModFile *found = 0;
     int i;
     for (i = FindFirst(name); i < s_FileCount && !CompareNames(s_Files[i].name, name, MOST_PATH); i++)
         found = &s_Files[i];
     return found;
+}
+
+// Sounds may also be WAV files, because hardly any program writes the game's own format.
+static const ModFile *FindFile(const char *name)
+{
+    const ModFile *found = FindName(name);
+    const ModFile *wave;
+    const size_t length = strlen(name);
+    char other[MOST_PATH];
+    if (length < 4 || length >= sizeof(other) || CompareNames(name + length - 4, ".at3", 5))
+        return found;
+    strcpy(other, name);
+    strcpy(other + length - 4, ".wav");
+    wave = FindName(other);
+    return !found || (wave && wave->order > found->order) ? wave : found;
 }
 
 static const ModFile *FindPart(const char *pack, const char *part)
