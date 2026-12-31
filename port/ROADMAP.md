@@ -181,7 +181,7 @@ the result of each exchange.
 
 Features these need, besides the ones under Input and Picture:
 
-- [x] Fast-forward while a button is held: up to four times as fast, or as fast as the computer can. It is silent and turns no pages.
+- [x] Fast-forward while a button is held: scenes of the story and battles run twice as fast, with an effect on the screen. It is silent and turns no pages.
 - [x] Quick save (F5) and quick load (F9), wherever the game allows saves
 - [x] Autosave when changing areas, in a place of its own so that it never replaces a save of the player
 - [x] Vibration, which follows the shakes of the camera in the game

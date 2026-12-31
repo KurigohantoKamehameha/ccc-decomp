@@ -126,7 +126,7 @@ static int GetSizeChoice(int index, int *value, char *name, int size)
         if (index--)
             continue;
         *value = packed;
-        SDL_snprintf(name, size, "%d×%d", modes[i]->w, modes[i]->h);
+        SDL_snprintf(name, size, "%dx%d", modes[i]->w, modes[i]->h);
         isThere = 1;
     }
     SDL_free(modes);

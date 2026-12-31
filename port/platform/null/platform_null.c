@@ -229,7 +229,7 @@ int Platform_GetChoice(int setting, int index, int *value, char *name, int size)
     }
     if (setting == SETTING_SIZE && index < 4) {
         *value = sizes[index];
-        snprintf(name, size, "%d×%d", sizes[index] >> 16, sizes[index] & 0xFFFF);
+        snprintf(name, size, "%dx%d", sizes[index] >> 16, sizes[index] & 0xFFFF);
         return 1;
     }
     if (setting == SETTING_SOUND_DEVICE && index < 2) {

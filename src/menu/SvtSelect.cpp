@@ -36,6 +36,10 @@
 #include "game/var_funcs.h"
 #include "game/vec_copy.h"
 
+#ifdef CCC_PORT
+#include "menu_pointer.h"
+#endif
+
 extern "C" {
 extern const char *g_SvtSelectHelpPart;
 extern StateOf<SvtSelectParams> *SvtSelectState_Ctor(StateOf<SvtSelectParams> *s);
@@ -260,6 +264,10 @@ void SvtSelect_UpdateMain(SvtSelect *svtSelect)
             PopupDialog_SetText(&svtSelect->dialog, (const char *)Chunk_Find(&svtSelect->text, textId), 0);
             SvtSelect_SetPhase(&svtSelect->state, 1);
         } else {
+#ifdef CCC_PORT
+            static const MenuRows rows = {-1000.0f, 1000.0f, 33.0f, 4, {36.0f, 103.0f, 170.0f, 237.0f}};
+            MenuPointer_ReportRows(&rows);
+#endif
             int result = MenuInput_SelectUpDownWrap((Selection *)&cursor, 3, 0);
             if (result == 2) {
                 params.cursor = cursor;

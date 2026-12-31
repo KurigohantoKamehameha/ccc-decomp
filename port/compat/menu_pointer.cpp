@@ -92,6 +92,7 @@ static List s_List;
 static int s_IdleSteps = MOST_IDLE_STEPS;
 static Mark s_NewMark, s_Mark;
 static Sides s_NewSides, s_Sides;
+static MenuRows s_NewRows, s_Rows;
 static float s_Height = USUAL_HEIGHT;
 static bool s_IsHeightKnown;
 // Where the symbol was for which row, to learn the height
@@ -144,6 +145,11 @@ void MenuPointer_ReportMark(float x, float y)
     s_NewMark.isThere = true;
     s_NewMark.x = x;
     s_NewMark.y = y;
+}
+
+void MenuPointer_ReportRows(const MenuRows *rows)
+{
+    s_NewRows = *rows;
 }
 
 void MenuPointer_ReportSpot(float x, float y, float halfWidth, float halfHeight, int button, int isChoice)
@@ -212,6 +218,8 @@ void MenuPointer_ReportPopup(Layout *indicator)
 static bool LearnHeight(void)
 {
     const float old = s_Height;
+    if (s_Rows.count)
+        return false;
     if (s_KnownRow != NOTHING && s_KnownRow != s_List.row) {
         const float height = GetSize(s_Mark.y - s_KnownY) / GetSize((float)(s_List.row - s_KnownRow));
         // A gap between two rows makes the way longer, so the shortest one counts.
@@ -228,6 +236,13 @@ static bool LearnHeight(void)
 // The entry under the pointer, or NOTHING. Rows go over the whole width of the picture.
 static int FindEntry(const PlatformPointer *pointer)
 {
+    if (s_Rows.count) {
+        for (int i = 0; i < s_Rows.count && pointer->x >= s_Rows.left && pointer->x < s_Rows.right; i++) {
+            if (GetSize(pointer->y - s_Rows.middles[i]) <= s_Rows.halfHeight)
+                return s_List.chosen - s_List.row + i;
+        }
+        return NOTHING;
+    }
     const float way = (pointer->y - s_Mark.y) / s_Height;
     const int row = s_List.row + (int)(way < 0 ? way - 0.5f : way + 0.5f);
     if (row < 0 || row > s_List.rows)
@@ -364,6 +379,15 @@ void MenuPointer_Update(PadRepeat *pad)
     const Spot *prompt = 0;
     const bool hasBox = s_NewMark.isOnTop;
     Platform_GetPointer(&pointer);
+    s_Rows = s_NewRows;
+    s_NewRows.count = 0;
+    // A box in front has rows of its own.
+    if (hasBox)
+        s_Rows.count = 0;
+    if (s_Rows.count && s_List.row >= 0 && s_List.row < s_Rows.count) {
+        s_NewMark.isThere = true;
+        s_NewMark.y = s_Rows.middles[s_List.row];
+    }
     s_HasMoved |= pointer.isThere && last.isThere && (pointer.x != last.x || pointer.y != last.y);
     // Only when nothing moves, row and symbol belong together.
     isReady = s_NewMark.isThere && s_Mark.isThere && GetSize(s_NewMark.y - s_Mark.y) < 0.5f && s_List.row == lastRow && !s_Way;

@@ -108,7 +108,7 @@ save folder from the PSP (`NPJH50247DATA00`, or `ULUS10576DATA00` of the America
 | clicking a prompt, a tab or a picture | what it says: `□ > HELP`, the pages of the information matrix, the gallery, a floor of the dungeon |
 | Mouse wheel | up, down |
 | Q, E | L, R |
-| hold Ctrl, or the right trigger of a gamepad | runs the game up to four times faster, without sound |
+| hold Ctrl, or the right trigger of a gamepad | runs scenes of the story and battles twice as fast, without sound |
 | T, or the left trigger of a gamepad | auto mode on or off: dialogues turn their pages when the voice has ended |
 | Left, right, confirm or a click in the backlog | chooses a line with a voice and plays it again |
 | F5, F9 | quick save, quick load; only where the player can walk around |

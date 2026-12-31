@@ -16,6 +16,15 @@ typedef struct MenuGrid {
     int scrolls;
 } MenuGrid;
 
+#define MENU_POINTER_ROWS 12
+
+typedef struct MenuRows {
+    float left, right;
+    float halfHeight;
+    int count;
+    float middles[MENU_POINTER_ROWS];
+} MenuRows;
+
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -24,6 +33,8 @@ extern "C" {
 void MenuPointer_ReportList(const void *list, int chosen, int count, int row, int rows);
 // Where the symbol of the chosen entry is, for this step.
 void MenuPointer_ReportMark(float x, float y);
+// Where the rows that can be seen are, for lists without that symbol or with gaps. The last one may be further away than the others.
+void MenuPointer_ReportRows(const MenuRows *rows);
 // Every row has a value that goes from this place to the right border. A click left or right of its middle changes it.
 void MenuPointer_ReportSides(float left, float middle);
 void MenuPointer_ReportIndicator(struct Layout *indicator);

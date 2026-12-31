@@ -1,9 +1,12 @@
 #include "pc_settings.h"
 
+#include "english.h"
 #include "game_text.h"
 #include "menu_pointer.h"
 #include "quick_save.h"
 
+#include "game/gfx_funcs.h"
+#include "game/gfx_vertex.h"
 #include "game/layout_funcs.h"
 #include "game/menu_indicator_funcs.h"
 #include "game/menu_input_funcs.h"
@@ -35,12 +38,31 @@ static const int TEXT_SIZE = 16;
 static const int TITLE_SIZE = 20;
 static const int MAX_TEXT = 160;
 static const float LABEL_LEFT = 42.0f;
+// The pictures beside it start further to the left.
+static const float ENGLISH_LABEL_LEFT = 38.0f;
 static const float VALUE_MIDDLE = 352.0f;
 static const float VALUE_LEFT = 240.0f;
 static const float VALUE_WIDTH = 150.0f;
 static const float BAR_LEFT = 288.0f;
 static const float BAR_STEP = 11.0f;
 static const float NUMBER_MIDDLE = 416.0f;
+// The list that opens for a row with more than two options
+static const int FEWEST_OPTIONS = 3;
+static const int LIST_ROWS = 9;
+static const float LIST_LEFT = 246.0f;
+static const float LIST_RIGHT = 462.0f;
+static const float LIST_ROW = 19.0f;
+static const float LIST_TOP = 48.0f;
+static const float LIST_BOTTOM = 232.0f;
+static const float LIST_BORDER = 1.0f;
+static const float LIST_TEXT = 190.0f;
+static const float LIST_ARROW = 452.0f;
+static const float OPEN_ARROW = 448.0f;
+static const int LIST_TEXT_PRIORITY = 15;
+static const float HALF_ARROW = 4.0f;
+static const float HALF_ROW = 10.5f;
+// Farther than any picture goes
+static const float WIDEST = 1000.0f;
 static const float TITLE_LEFT = 180.0f;
 static const float TITLE_TOP = 26.0f;
 static const float HELP_LEFT = 25.0f;
@@ -57,6 +79,8 @@ static const unsigned int COLOR_WHITE = 0xFFFFFF;
 static const unsigned int COLOR_VALUE = 0x71F7FF;
 static const unsigned int COLOR_CHOSEN = 0x48300D;
 static const unsigned int COLOR_OFF = 0x808080;
+static const unsigned int COLOR_LIST = 0x302808;
+static const unsigned int COLOR_LIST_BORDER = 0xFFA8C85F;
 
 struct Text {
     const char *in[LANGUAGE_COUNT];
@@ -123,12 +147,12 @@ static const Option s_Renderers[] = {{RENDERER_AUTOMATIC, {{"自動", "Automatic
 static const Option s_Cards[] = {{0, {{"自動", "Automatic"}}}, {1, {{"省電力", "Power saving"}}}};
 static const Option s_Scales[] = {
     {0, {{"自動", "Automatic"}}},
-    {1, {{"480×272", "480×272"}}},
-    {2, {{"960×544", "960×544"}}},
-    {3, {{"1440×816", "1440×816"}}},
-    {4, {{"1920×1088", "1920×1088"}}},
-    {6, {{"2880×1632", "2880×1632"}}},
-    {8, {{"3840×2176", "3840×2176"}}},
+    {1, {{"480×272", "480x272"}}},
+    {2, {{"960×544", "960x544"}}},
+    {3, {{"1440×816", "1440x816"}}},
+    {4, {{"1920×1088", "1920x1088"}}},
+    {6, {{"2880×1632", "2880x1632"}}},
+    {8, {{"3840×2176", "3840x2176"}}},
 };
 static const Option s_Shapes[] = {
     {SHAPE_ORIGINAL, {{"16:9", "16:9"}}},
@@ -310,6 +334,11 @@ static int s_Indexes[PAGE_COUNT];
 // The row waits for a new key or button.
 static bool s_IsWaiting;
 static int s_WaitedSteps;
+// The open list of options, and which of them is marked and which one is at the top
+static bool s_IsListOpen;
+static int s_ListIndex, s_ListTop, s_ListCount;
+static float s_ListPlace;
+static bool s_WasPressed;
 
 static const char *Get(const Text &text)
 {
@@ -380,6 +409,20 @@ static bool GetOption(const Row &row, int index, int *value, char *name, int siz
         return true;
     }
     return Platform_GetChoice(row.target, index - row.optionCount, value, name, size);
+}
+
+static int CountOptions(const Row &row)
+{
+    char text[MAX_TEXT];
+    int count = 0, value;
+    while (GetOption(row, count, &value, text, sizeof(text)))
+        count++;
+    return count;
+}
+
+static bool HasList(const Row &row)
+{
+    return row.kind == KIND_CHOICE && CountOptions(row) >= FEWEST_OPTIONS;
 }
 
 static int FindOption(const Row &row, char *name, int size, int *count)
@@ -470,7 +513,7 @@ void PcSettings_Start(OptionMenu *menu)
 {
     s_Page = PAGE_NONE;
     s_IsChanging = false;
-    s_IsWaiting = false;
+    s_IsWaiting = s_IsListOpen = false;
     ShowParts(menu, s_InstallParts, COUNT(s_InstallParts), false);
 }
 
@@ -496,6 +539,31 @@ static void Leave(OptionMenu *menu)
     GoTo(menu, GetParent(s_Page));
 }
 
+static void GetRowPlace(OptionMenu *menu, int row, Vec2 *place, LayoutColor *color)
+{
+    const int part = Layout_FindPart(&menu->layout, g_OptionBgParts[row]);
+    Layout_GetPartPos(&menu->layout, part, place);
+    *color = Layout_GetPartColor(&menu->layout, part);
+}
+
+// All of them from the top on, and the one at the bottom
+static void ReportRows(OptionMenu *menu, int count)
+{
+    MenuRows rows = {-WIDEST, WIDEST, HALF_ROW, count + 1, {0}};
+    for (int i = 0; i <= count; i++) {
+        LayoutColor color;
+        Vec2 place;
+        GetRowPlace(menu, i == count ? BACK_ROW : i, &place, &color);
+        rows.middles[i] = place.y + TEXT_BELOW_ROW;
+    }
+    MenuPointer_ReportRows(&rows);
+}
+
+void PcSettings_ReportRows(OptionMenu *menu)
+{
+    ReportRows(menu, ROWS);
+}
+
 static void Move(OptionMenu *menu)
 {
     const int count = GetPage().rowCount + 1;
@@ -503,7 +571,8 @@ static void Move(OptionMenu *menu)
     const int old = s_Index;
     int moved;
     MenuPointer_ReportList(&s_Pages[s_Page], s_Index, count, s_Index == count - 1 ? shown - 1 : s_Index - s_Top, shown);
-    if (s_Index < count - 1 && HasSides(GetPage().rows[s_Index]))
+    ReportRows(menu, shown - 1);
+    if (s_Index < count - 1 && HasSides(GetPage().rows[s_Index]) && !HasList(GetPage().rows[s_Index]))
         MenuPointer_ReportSides(VALUE_LEFT, VALUE_MIDDLE);
     if (MenuInput_IsDownPressed(false))
         s_Index = (s_Index + 1) % count;
@@ -569,18 +638,99 @@ static void NoteChange(const Row &row)
         FindPreset();
 }
 
-static void ChangeChoice(OptionMenu *menu, const Row &row, int way)
+static void Choose(const Row &row, int index)
 {
     char name[MAX_TEXT];
-    int count, value;
-    int index = FindOption(row, 0, 0, &count);
-    index = index < 0 ? 0 : (index + way + count) % count;
-    if (count < 2 || !GetOption(row, index, &value, name, sizeof(name))) {
+    int value;
+    if (!GetOption(row, index, &value, name, sizeof(name)))
+        return;
+    Settings_Set((SettingId)row.target, value);
+    NoteChange(row);
+}
+
+static int GetListRows()
+{
+    return s_ListCount < LIST_ROWS ? s_ListCount : LIST_ROWS;
+}
+
+static void ScrollList()
+{
+    if (s_ListIndex < s_ListTop)
+        s_ListTop = s_ListIndex;
+    if (s_ListIndex >= s_ListTop + LIST_ROWS)
+        s_ListTop = s_ListIndex - LIST_ROWS + 1;
+}
+
+// The chosen option appears where the row shows it, if there is room.
+static void OpenList(OptionMenu *menu, const Row &row)
+{
+    LayoutColor color;
+    Vec2 place;
+    s_ListIndex = FindOption(row, 0, 0, &s_ListCount);
+    if (s_ListIndex < 0)
+        s_ListIndex = 0;
+    s_ListTop = 0;
+    ScrollList();
+    GetRowPlace(menu, menu->cursor, &place, &color);
+    s_ListPlace = place.y + TEXT_BELOW_ROW - LIST_ROW * ((float)(s_ListIndex - s_ListTop) + 0.5f);
+    if (s_ListPlace + LIST_ROW * (float)GetListRows() > LIST_BOTTOM)
+        s_ListPlace = LIST_BOTTOM - LIST_ROW * (float)GetListRows();
+    if (s_ListPlace < LIST_TOP)
+        s_ListPlace = LIST_TOP;
+    s_IsListOpen = true;
+    s_WasPressed = true;
+    Se_Play(SE_CONFIRM);
+}
+
+static bool IsClickedBeside()
+{
+    PlatformPointer pointer;
+    Platform_GetPointer(&pointer);
+    const bool isClicked = pointer.isPressed && !s_WasPressed;
+    s_WasPressed = pointer.isPressed != 0;
+    return isClicked && (pointer.x < LIST_LEFT || pointer.x >= LIST_RIGHT || pointer.y < s_ListPlace ||
+        pointer.y >= s_ListPlace + LIST_ROW * (float)GetListRows());
+}
+
+static void UseList(const Row &row)
+{
+    MenuRows rows = {LIST_LEFT, LIST_RIGHT, LIST_ROW / 2, GetListRows(), {0}};
+    const int old = s_ListIndex;
+    for (int i = 0; i < rows.count; i++)
+        rows.middles[i] = s_ListPlace + LIST_ROW * ((float)i + 0.5f);
+    MenuPointer_ReportList(&s_ListIndex, s_ListIndex, s_ListCount, s_ListIndex - s_ListTop, rows.count);
+    MenuPointer_ReportRows(&rows);
+    if (MenuInput_IsCrossPressed(true)) {
+        s_IsListOpen = false;
+    } else if (IsClickedBeside()) {
+        Se_Play(SE_CANCEL);
+        s_IsListOpen = false;
+    } else if (MenuInput_IsCirclePressed(SE_CONFIRM)) {
+        Choose(row, s_ListIndex);
+        s_IsListOpen = false;
+    } else if (MenuInput_IsDownPressed(false)) {
+        s_ListIndex = (s_ListIndex + 1) % s_ListCount;
+    } else if (MenuInput_IsUpPressed(false)) {
+        s_ListIndex = (s_ListIndex + s_ListCount - 1) % s_ListCount;
+    } else if (MenuInput_IsDownRepeat(false) && s_ListIndex < s_ListCount - 1) {
+        s_ListIndex++;
+    } else if (MenuInput_IsUpRepeat(false) && s_ListIndex > 0) {
+        s_ListIndex--;
+    }
+    if (old != s_ListIndex)
+        Se_Play(SE_CURSOR);
+    ScrollList();
+}
+
+static void ChangeChoice(const Row &row, int way)
+{
+    int count;
+    const int index = FindOption(row, 0, 0, &count);
+    if (count < 2) {
         Se_Play(SE_REFUSED);
         return;
     }
-    Settings_Set((SettingId)row.target, value);
-    NoteChange(row);
+    Choose(row, index < 0 ? 0 : (index + way + count) % count);
     Se_Play(SE_CURSOR);
 }
 
@@ -616,7 +766,7 @@ static void ChangeValue(OptionMenu *menu, const Row &row)
     if (isBar)
         ChangeBar(row, way);
     else
-        ChangeChoice(menu, row, way);
+        ChangeChoice(row, way);
 }
 
 static void Reset()
@@ -633,7 +783,12 @@ static void Reset()
 
 static void Confirm(OptionMenu *menu, const Row &row)
 {
-    if (row.kind == KIND_PAGE) {
+    if (HasList(row)) {
+        if (IsUsable(row))
+            OpenList(menu, row);
+        else
+            Se_Play(SE_REFUSED);
+    } else if (row.kind == KIND_PAGE) {
         Se_Play(SE_CONFIRM);
         GoTo(menu, row.target);
     } else if (row.kind == KIND_FOLDER) {
@@ -682,6 +837,10 @@ bool PcSettings_Update(OptionMenu *menu)
         WaitForInput();
         return true;
     }
+    if (s_IsListOpen) {
+        UseList(GetPage().rows[s_Index]);
+        return true;
+    }
     Move(menu);
     if (MenuInput_IsCrossPressed(true)) {
         Leave(menu);
@@ -726,12 +885,13 @@ static int GetWidth(const char *text, int size)
     return width;
 }
 
-static void Write(OptionMenu *menu, float x, float y, int size, unsigned int color, const char *text, bool isCentred)
+static void Write(OptionMenu *menu, float x, float y, int size, unsigned int color, const char *text, bool isCentred,
+    float widest = VALUE_WIDTH, int priority = TEXT_PRIORITY)
 {
     const int width = GetWidth(text, size);
     float part = 1.0f;
-    if (isCentred && width > VALUE_WIDTH)
-        part = VALUE_WIDTH / width;
+    if (isCentred && width > widest)
+        part = widest / width;
     if (isCentred)
         x -= width * part / 2;
     if (!(color >> 24))
@@ -752,7 +912,7 @@ static void Write(OptionMenu *menu, float x, float y, int size, unsigned int col
         place.y = y;
         scale.x = (int)(advance * part);
         scale.y = size;
-        Layout_DrawText(&menu->layout, &place, &scale, converted, color, 0, TEXT_PRIORITY);
+        Layout_DrawText(&menu->layout, &place, &scale, converted, color, 0, priority);
         x += count * (int)(advance * part);
         text = end;
     }
@@ -791,13 +951,6 @@ static void DrawValue(OptionMenu *menu, const Row &row, float y, unsigned int co
     Write(menu, VALUE_MIDDLE, y + TEXT_BELOW_ROW, TEXT_SIZE, color, text, true);
 }
 
-static void GetRowPlace(OptionMenu *menu, int row, Vec2 *place, LayoutColor *color)
-{
-    const int part = Layout_FindPart(&menu->layout, g_OptionBgParts[row]);
-    Layout_GetPartPos(&menu->layout, part, place);
-    *color = Layout_GetPartColor(&menu->layout, part);
-}
-
 static void DrawHelp(OptionMenu *menu, const char *help, const LayoutColor &like)
 {
     char shown[MAX_TEXT];
@@ -832,8 +985,28 @@ void PcSettings_DrawRow(OptionMenu *menu)
     if (s_Page != PAGE_NONE)
         return;
     GetRowPlace(menu, PC_SETTINGS_ROW, &place, &like);
-    Write(menu, place.x + LABEL_LEFT, place.y + TEXT_BELOW_ROW, TEXT_SIZE, GetColor(isChosen ? COLOR_CHOSEN : COLOR_WHITE, like),
+    Write(menu, place.x + BY_LANGUAGE(LABEL_LEFT, ENGLISH_LABEL_LEFT), place.y + TEXT_BELOW_ROW, TEXT_SIZE,
+        GetColor(isChosen ? COLOR_CHOSEN : COLOR_WHITE, like),
         Get(s_Pages[PAGE_MAIN].name), false);
+}
+
+// Points down, or up when half its height is negative
+static void DrawArrow(OptionMenu *menu, float x, float y, float half, unsigned int color, int priority)
+{
+    TexColorVertex corners[3];
+    memset(corners, 0, sizeof(corners));
+    corners[0].x = x - HALF_ARROW;
+    corners[1].x = x + HALF_ARROW;
+    corners[2].x = x;
+    corners[0].y = corners[1].y = y - half / 2;
+    corners[2].y = y + half;
+    corners[0].color = corners[1].color = corners[2].color = color;
+    Gfx_DrawTriangle(0.0f, 0.0f, corners, 0, 0, -1, Layout_GetLayer(&menu->layout), priority);
+}
+
+static bool IsBehindList(float top)
+{
+    return s_IsListOpen && top + 2 * HALF_ROW > s_ListPlace && top < s_ListPlace + LIST_ROW * (float)GetListRows();
 }
 
 static void DrawRows(OptionMenu *menu)
@@ -850,8 +1023,50 @@ static void DrawRows(OptionMenu *menu)
         color = GetColor(isChosen ? COLOR_CHOSEN : isUsable ? COLOR_WHITE : COLOR_OFF, like);
         valueColor = GetColor(isChosen ? COLOR_CHOSEN : isUsable ? COLOR_VALUE : COLOR_OFF, like);
         Write(menu, place.x + LABEL_LEFT, place.y + TEXT_BELOW_ROW, TEXT_SIZE, color, Get(row.name), false);
+        // Texts are drawn in front of everything, so those behind the open list have to go.
+        if (IsBehindList(place.y))
+            continue;
         if (HasValue(row))
             DrawValue(menu, row, place.y, valueColor);
+        if (HasList(row))
+            DrawArrow(menu, OPEN_ARROW, place.y + TEXT_BELOW_ROW, HALF_ARROW, valueColor, TEXT_PRIORITY);
+    }
+}
+
+static void DrawBox(OptionMenu *menu, float left, float top, float right, float bottom, unsigned int color, int priority)
+{
+    TexColorVertex corners[4];
+    memset(corners, 0, sizeof(corners));
+    for (int i = 0; i < 4; i++) {
+        corners[i].color = color;
+        corners[i].x = i % 2 ? right : left;
+        corners[i].y = i / 2 ? bottom : top;
+    }
+    Gfx_DrawPoly(corners, 0.0f, 0.0f, 0, 0, -1, Layout_GetLayer(&menu->layout), priority);
+}
+
+static void DrawList(OptionMenu *menu, const Row &row)
+{
+    const float bottom = s_ListPlace + LIST_ROW * (float)GetListRows();
+    const float marked = s_ListPlace + LIST_ROW * (float)(s_ListIndex - s_ListTop);
+    const int textPriority = LIST_TEXT_PRIORITY - Layout_GetPartPriority(&menu->layout, 0);
+    int count;
+    const int now = FindOption(row, 0, 0, &count);
+    DrawBox(menu, LIST_LEFT - LIST_BORDER, s_ListPlace - LIST_BORDER, LIST_RIGHT + LIST_BORDER, bottom + LIST_BORDER,
+        COLOR_LIST_BORDER, LIST_TEXT_PRIORITY - 1);
+    DrawBox(menu, LIST_LEFT, s_ListPlace, LIST_RIGHT, bottom, COLOR_LIST | 0xFF000000, LIST_TEXT_PRIORITY - 1);
+    DrawBox(menu, LIST_LEFT, marked, LIST_RIGHT, marked + LIST_ROW, COLOR_LIST_BORDER, LIST_TEXT_PRIORITY - 1);
+    for (int i = 0; i < GetListRows(); i++) {
+        const int index = s_ListTop + i;
+        const float y = s_ListPlace + LIST_ROW * ((float)i + 0.5f);
+        const unsigned int color = index == s_ListIndex ? COLOR_CHOSEN : index == now ? COLOR_VALUE : COLOR_WHITE;
+        char name[MAX_TEXT];
+        int value;
+        if (!GetOption(row, index, &value, name, sizeof(name)))
+            break;
+        Write(menu, (LIST_LEFT + LIST_RIGHT) / 2, y, TEXT_SIZE, color | 0xFF000000, name, true, LIST_TEXT, textPriority);
+        if ((i == 0 && s_ListTop > 0) || (i == GetListRows() - 1 && index < s_ListCount - 1))
+            DrawArrow(menu, LIST_ARROW, y, i ? HALF_ARROW : -HALF_ARROW, color | 0xFF000000, LIST_TEXT_PRIORITY);
     }
 }
 
@@ -875,7 +1090,7 @@ bool PcSettings_Draw(OptionMenu *menu)
     if (s_Page == PAGE_NONE)
         return false;
     GetRowPlace(menu, BACK_ROW, &place, &like);
-    if (menu->cursor == BACK_ROW || !HasSides(GetPage().rows[s_Index]))
+    if (menu->cursor == BACK_ROW || !HasSides(GetPage().rows[s_Index]) || HasList(GetPage().rows[s_Index]))
         Layout_SetFlags(&menu->layoutB0, g_LayoutHidden);
     Layout_Draw(&menu->layout);
     Layout_Draw(&menu->layoutB0);
@@ -886,5 +1101,7 @@ bool PcSettings_Draw(OptionMenu *menu)
     Write(menu, TITLE_LEFT, TITLE_TOP, TITLE_SIZE, GetColor(COLOR_WHITE, like), Get(GetPage().name), false);
     if (menu->cursor != BACK_ROW)
         DrawHelp(menu, Get(GetPage().rows[s_Index].help), like);
+    if (s_IsListOpen)
+        DrawList(menu, GetPage().rows[s_Index]);
     return true;
 }

@@ -599,6 +599,7 @@ void OptionMenu_UpdateMain(OptionMenu *optionMenu)
 #ifdef CCC_PORT
         if (optionMenu->cursor < PC_SETTINGS_ROW)
             MenuPointer_ReportSides(240.0f, 352.0f);
+        PcSettings_ReportRows(optionMenu);
 #endif
         int old = optionMenu->cursor;
         if (MenuInput_SelectUpDown(&optionMenu->cursor, 7, 0, 1) && old != optionMenu->cursor)

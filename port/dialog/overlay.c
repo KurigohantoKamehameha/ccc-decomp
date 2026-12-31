@@ -42,7 +42,7 @@ static void Set(int reg, uint32_t value)
 
 void Overlay_Begin(void)
 {
-    static const uint8_t off[] = {GE_FOG_ON, GE_DITHER_ON, GE_ALPHA_TEST_ON, GE_DEPTH_TEST_ON, GE_STENCIL_TEST_ON,
+    static const uint8_t off[] = {GE_FOG_ON, GE_CULL_ON, GE_DITHER_ON, GE_ALPHA_TEST_ON, GE_DEPTH_TEST_ON, GE_STENCIL_TEST_ON,
         GE_COLOR_TEST_ON, GE_LOGIC_ON, GE_CLEAR_MODE, GE_SMOOTH, GE_MASK_COLOR, GE_MASK_ALPHA, GE_SCISSOR_START};
     unsigned int i;
     s_Saved = g_Ge;
@@ -53,6 +53,13 @@ void Overlay_Begin(void)
     Set(GE_VERTEX_TYPE, 1 << 23);
     Set(GE_BLEND_ON, 1);
     Set(GE_BLEND, BLEND_BY_ALPHA);
+}
+
+// Label_Place is for what the game puts into its lists. This is drawn at once.
+void Overlay_Place(LabelPlace place)
+{
+    static uint32_t things;
+    Set(GE_PLACE, (++things & 0x7F) << 8 | place);
 }
 
 void Overlay_End(void)
@@ -109,6 +116,33 @@ void Overlay_Fill(int x, int y, int width, int height, uint32_t color)
     g_Renderer->begin();
     DrawBox(x, y, width, height, 0, 0, color);
     g_Renderer->end();
+}
+
+static void SetCorner(GeVertex *corner, int x, int y, uint32_t color)
+{
+    int i;
+    memset(corner, 0, sizeof(*corner));
+    corner->x = (float)x;
+    corner->y = (float)y;
+    corner->q = 1.0f;
+    for (i = 0; i < 4; i++)
+        corner->color[i] = color >> (i * 8) & 0xFF;
+}
+
+void Overlay_Slope(int x, int y, int width, int height, int slant, uint32_t left, uint32_t right)
+{
+    GeVertex corners[4];
+    SetCorner(&corners[0], x, y, left);
+    SetCorner(&corners[1], x + width, y, right);
+    SetCorner(&corners[2], x + slant, y + height, left);
+    SetCorner(&corners[3], x + slant + width, y + height, right);
+    Set(GE_TEXTURE_ON, 0);
+    Set(GE_SMOOTH, 1);
+    g_Renderer->begin();
+    g_Renderer->drawTriangle(&corners[0], &corners[1], &corners[2]);
+    g_Renderer->drawTriangle(&corners[2], &corners[1], &corners[3]);
+    g_Renderer->end();
+    Set(GE_SMOOTH, 0);
 }
 
 static int GetLength(const char *text)

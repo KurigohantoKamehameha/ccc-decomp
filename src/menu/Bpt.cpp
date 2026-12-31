@@ -168,24 +168,23 @@ void Bpt_Draw(Bpt *bpt)
         return;
 
     int halfWidth = TexBank_GetImage(0x1210000)->width - 5;
-    halfWidth += TexBank_GetImage(0x1210001)->width * bpt->tileCount;
+    halfWidth += BY_LANGUAGE(TexBank_GetImage(0x1210001)->width, ENGLISH_LETTER) * bpt->tileCount;
     Image *center = (Image *)TexBank_GetImage(0x1210002);
     halfWidth += center->width;
     halfWidth -= 5;
     halfWidth /= 2;
     float x = (float)(center->halfWidth - halfWidth + 240);
-    float y = (float)(BY_LANGUAGE(center->halfHeight, 7) + 192);
+    float y = (float)(center->halfHeight + 192);
     Image *left = (Image *)TexBank_GetImage(0x1210000);
     Draw(bpt, 0x1210000, x, y);
     int offset = (int)((float)left->width * 0.75f - 2.0f);
     middle = (Image *)TexBank_GetImage(0x1210001);
     for (int i = 0; i < bpt->tileCount; i++) {
         Draw(bpt, 0x1210001, x + (float)offset, y);
-        offset += middle->width;
+        offset += BY_LANGUAGE(middle->width, ENGLISH_LETTER);
     }
     Image *right = (Image *)TexBank_GetImage(0x1210002);
-    Draw(bpt, 0x1210002, (float)(offset - halfWidth + right->halfWidth + 240),
-        (float)(BY_LANGUAGE(right->halfHeight, 7) + 192));
+    Draw(bpt, 0x1210002, (float)(offset - halfWidth + right->halfWidth + 240), (float)(right->halfHeight + 192));
     Text_Draw(x + 20.0f, y + 5.0f, 1.0f, 1.0f, -1, -1, ((const char *)bpt->text), 0, (bpt->alpha << 24) | 0xD9FDFF, 0,
         0x200000, 0, 0, 0, 0);
     switch (bpt->icon) {

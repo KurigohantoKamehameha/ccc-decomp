@@ -3,6 +3,7 @@
 // hands out the turns. It also runs the interrupts, because windows and graphics want to stay on that thread.
 #include "kernel.h"
 
+#include "../compat/fast_forward.h"
 #include "../platform/platform.h"
 #include "ge.h"
 
@@ -14,7 +15,6 @@
 
 #define MAX_VBLANK_HANDLERS 16
 #define VBLANK_INTERRUPT 30
-#define FAST_SPEED 4
 // While the game runs faster, nobody needs more pictures than it usually makes.
 #define FAST_PICTURE_TIME 33333
 // Compilers for other machines use more stack than the PSP's.
@@ -214,7 +214,7 @@ static void HandleVblank(void)
     if (Platform_WantsPause())
         Pause();
     if (Platform_PumpEvents()) {
-        const int speed = Platform_WantsFast() ? FAST_SPEED : 1;
+        const int speed = Platform_WantsFast() && FastForward_IsPossible() ? FAST_FORWARD_SPEED : 1;
         if (speed != s_Speed)
             SetSpeed(speed);
         return;

@@ -2,6 +2,8 @@
 
 #include "../platform.h"
 
+#include "game/pak_funcs.h"
+#include "game/svt_select_funcs.h"
 #include "game/game_flow_funcs.h"
 #include "game/actor.h"
 #include "game/chara_ids.h"
@@ -71,6 +73,7 @@ static const char *s_Battles = "";
 #define FLAG_CLEARED_CCC 0x77
 #define GIVEN_ITEMS 3
 #define IDLE_FRAMES 600
+#define PACK_FRAMES 100
 // The credits are the longest command, with about seven minutes.
 #define STUCK_FRAMES 18000
 // From here on the story has dressed the servant in an outfit that has files of its own.
@@ -83,6 +86,7 @@ static int s_Scenes[MAX_SCENES];
 static int s_SceneCount;
 static int s_SceneStart;
 static int s_MovieStart, s_Movie;
+static int s_SelectStart;
 static int s_Servant;
 static int s_ServantLevel = 1;
 static int s_Enemy = -1;
@@ -182,6 +186,8 @@ void Jump_ReadArguments(int argc, char **argv)
             s_StoryStart = atoi(argv[i + 1]);
         else if (!strcmp(argv[i], "--scene"))
             sscanf(argv[i + 1], "%d:%d", &s_SceneStart, &s_Scene);
+        else if (!strcmp(argv[i], "--select"))
+            s_SelectStart = atoi(argv[i + 1]);
         else if (!strcmp(argv[i], "--movie"))
             sscanf(argv[i + 1], "%d:%d", &s_MovieStart, &s_Movie);
     }
@@ -652,6 +658,11 @@ int Jump_Update(int frame)
         g_GameState.demoId = s_Movie;
         GameFlow_RequestNext((GameFlow *)GameFlow_Get());
     }
+    // The game reads the file in one of its threads.
+    if (s_SelectStart && frame == s_SelectStart)
+        Pak_Request("pack/ev_scn_c00_000", 0, -1, 0, 0);
+    if (s_SelectStart && frame == s_SelectStart + PACK_FRAMES)
+        SvtSelect_Open();
     for (at = s_Battles; at && *at; at = Next(at)) {
         if (atoi(at) != frame)
             continue;

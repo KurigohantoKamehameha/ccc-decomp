@@ -21,6 +21,8 @@ bool PcSettings_Draw(struct OptionMenu *menu);
 // Writes the name of the row that opens them.
 void PcSettings_DrawRow(struct OptionMenu *menu);
 const char *PcSettings_GetRowHelp(void);
+// Tells the mouse where the rows are.
+void PcSettings_ReportRows(struct OptionMenu *menu);
 
 #ifdef __cplusplus
 }

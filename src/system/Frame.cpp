@@ -22,6 +22,7 @@
 #include "game/gu.h"
 #include "game/render_queue.h"
 #ifdef CCC_PORT
+#include "fast_forward.h"
 #include "../dialog/notice.h"
 #endif
 
@@ -76,6 +77,7 @@ void Frame_End(void)
             InstallTask_UpdateDialog((InstallTask *)installTask);
     }
 #ifdef CCC_PORT
+    FastForward_Draw();
     Notice_Draw();
 #endif
     Gfx_SwapBuffers();
