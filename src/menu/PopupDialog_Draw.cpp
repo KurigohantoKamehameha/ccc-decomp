@@ -51,6 +51,7 @@ struct Point {
 #include "game/vfpu_funcs.h"
 #ifdef CCC_PORT
 #include "menu_pointer.h"
+#include "wide.h"
 #endif
 
 // On the PSP a returned struct is an output pointer. Other machines pass the two in different ways.
@@ -198,6 +199,9 @@ static inline void DrawIndicator(PopupDialog *popupDialog, Layout *layout, Layou
 
 extern "C" void PopupDialog_Draw(PopupDialog *popupDialog)
 {
+#ifdef CCC_PORT
+    WidePlace popup(Wide_FindPopupPlace());
+#endif
     if ((popupDialog->mode != 0 || (*(int *)&g_GameState) == 0) && popupDialog->mode != -1 && popupDialog->state != 0) {
         Layout *layout = &popupDialog->layout;
         if (popupDialog->mode != 0 && !popupDialog->hideDim) {

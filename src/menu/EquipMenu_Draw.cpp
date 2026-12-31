@@ -24,6 +24,9 @@
 #include "game/shop_globals.h"
 #include "game/surface_globals.h"
 #include "game/text_globals.h"
+#ifdef CCC_PORT
+#include "wide.h"
+#endif
 
 extern "C" {
 extern const ScreenStateFunc EquipMenu_UpdateMain_method;
@@ -180,6 +183,9 @@ static inline void HideListRows(EquipMenu *menu)
 
 void EquipMenu_Draw(EquipMenu *menu)
 {
+#ifdef CCC_PORT
+    WidePlace page(LABEL_MENU_NUMBERS);
+#endif
     if (EquipMenu_IsState(&menu->state, EquipMenu_UpdateMain_method)) {
         EquipEntry *selected = 0;
         Pos2 pos(0.0f, 0.0f);

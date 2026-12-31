@@ -77,6 +77,9 @@
 #include "game/vec.h"
 #include "game/vec_copy.h"
 #include "game/vfpu_funcs.h"
+#ifdef CCC_PORT
+#include "wide.h"
+#endif
 
 extern "C" {
 extern const char *g_ShopShar32x3214Part;
@@ -943,8 +946,21 @@ struct Surf : SurfB {
     char q[8];
 };
 
+#ifdef CCC_PORT
+// From these phases on a box has taken the place of the list.
+static bool HasBox(Shop *shop)
+{
+    return (Shop_IsState(&shop->state, Shop_UpdateItemList_method) && shop->state.phase >= 10) ||
+           (Shop_IsState(&shop->state, Shop_UpdateEquipList_method) && shop->state.phase >= 8 &&
+               !shop->params.choosingSlot);
+}
+#endif
+
 void Shop_Draw(Shop *shop)
 {
+#ifdef CCC_PORT
+    WidePlace page(shop->params.choosingSlot ? LABEL_MENU_NUMBERS : HasBox(shop) ? LABEL_MENU_BOX : LABEL_MENU_LIST);
+#endif
     Layout *layout = &shop->listLayout;
     Layout_ShowPart(layout, 0x55, 0);
     if (!shop->helpTab) {
@@ -2927,6 +2943,9 @@ static inline void DrawSelectedEquip(Shop *shop, ShopParams *sel)
 
 void Shop_DrawEquipSlots(Shop *shop)
 {
+#ifdef CCC_PORT
+    WidePlace page(LABEL_MENU_NUMBERS);
+#endif
     ShopParams *params = &shop->params;
     EquipParam *slot0 = (EquipParam *)Equip_GetSlot0();
     EquipParam *slot1 = (EquipParam *)Equip_GetSlot1();

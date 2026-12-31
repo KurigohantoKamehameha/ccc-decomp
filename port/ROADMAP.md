@@ -123,7 +123,7 @@ Things to know:
 
 ### Aspect ratio
 
-Nothing is ever stretched. The picture is laid out for the chosen shape before it is drawn:
+Characters and drawn pictures are never stretched; only backgrounds, bars and lines are. The picture is laid out for the chosen shape before it is drawn:
 
 - **3D:** a wider picture shows more at the sides with the same height, a narrower one shows more above and below with the same width, so
   nothing of the original view is cut off. Whatever the game leaves out because it lies outside the view has to follow the new view.
@@ -133,10 +133,15 @@ Nothing is ever stretched. The picture is laid out for the chosen shape before i
 |---|---|
 | Backdrops, fades, tints, flashes | cover the whole picture |
 | Copies of the drawn picture (blur, narration background) | cover exactly what they were copied from |
-| Dialogue box and portraits | together at the bottom, in the middle |
+| Dialogue box | portrait, name and words at the left edge, pattern and arrow at the right one, the green over the whole width |
+| Narration | at the left edge; a sentence that was broken for the PSP's width is joined where that saves a line |
+| Choices | the bars over the whole width, the words in the middle |
+| Tiles that break up the picture before a battle | as many as the picture needs |
+| "Now Loading" | the lower right corner |
 | Display of the dungeon: health, floor, map, next goal | each at its own edge or corner |
 | Battle display | in one piece, because its parts touch each other |
-| Full menus, narration, shop, saves | the original 16:9 page in the middle, with its background carried on to the edges |
+| Full menus and shop | background, bars and lists over the whole width; words at the left edge, hints, amounts and characters at the right one; boxes in the middle |
+| Secret Garden, list of saves | in the middle, with the background and the bars carried on to the edges |
 | Markers and names above things in the world | follow the 3D view |
 
 - **Movies and full-screen drawings (CGs)** keep their shape and are never cropped or stretched. The rest of the screen shows the grid of the

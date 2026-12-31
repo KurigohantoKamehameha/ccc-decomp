@@ -11,6 +11,8 @@ extern "C" {
 int Hardware_IsOn(void);
 // What the chosen shape of the picture adds on each side, in points of the PSP's screen
 void Hardware_GetMargins(int *x, int *y);
+// How far something in a page of the menu goes to the right to be at its side of a wide picture
+int Hardware_GetMenuMove(float x, float y, int place);
 // Whether that is new, so that nothing worked out before is of use
 int Hardware_HasNewMargins(void);
 // Lets the graphics card draw from now on. Returns 0 when there is no graphics card; then the software renderer stays.

@@ -101,6 +101,9 @@ void Layout_Draw(void *);
 
 #ifdef CCC_PORT
 #include "game/mob.h"
+#ifdef CCC_PORT
+#include "wide.h"
+#endif
 
 extern "C" LayoutColor Layout_GetPartColorNamed(void *, const char *);
 #endif
@@ -144,6 +147,9 @@ FORCE_INLINE void DrawLayoutsAndSurfaces(InfoMatrix *infoMatrix)
 
 extern "C" void InfoMatrix_Draw(InfoMatrix *infoMatrix)
 {
+#ifdef CCC_PORT
+    Wide_ReportPage();
+#endif
     if (InfoMatrix_IsState(((S *)infoMatrix)->seq, InfoMatrix_UpdateOpen_method) ||
         InfoMatrix_IsState(((S *)infoMatrix)->seq, InfoMatrix_UpdateMain_method) ||
         InfoMatrix_IsState(((S *)infoMatrix)->seq, InfoMatrix_UpdateClose_method)) {

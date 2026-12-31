@@ -15,6 +15,54 @@
 #include "game/vfpu_funcs.h"
 #include "game/gu.h"
 #include "game/vram.h"
+#ifdef CCC_PORT
+#include "wide.h"
+
+extern "C" {
+#include "../psp/hardware.h"
+}
+
+// A picture of another shape has more tiles, up to one four times as wide as high.
+#define MAX_TILES 336
+
+typedef struct Tiles {
+    ScreenBreakQuad quads[MAX_TILES];
+    Mat44A matrices[MAX_TILES];
+    Vec3 position[MAX_TILES], velocity[MAX_TILES], rotation[MAX_TILES], spin[MAX_TILES], scale[MAX_TILES];
+    unsigned char alpha[MAX_TILES], red[MAX_TILES], green[MAX_TILES], blue[MAX_TILES], delay[MAX_TILES];
+} Tiles;
+
+static Tiles s_Tiles;
+static int s_TileCount, s_MoreColumns, s_MoreRows;
+
+static int CountMore(int margin)
+{
+    return (margin + 23) / 48;
+}
+
+static void FitTiles(void)
+{
+    int marginX, marginY;
+    Hardware_GetMargins(&marginX, &marginY);
+    s_MoreColumns = CountMore(marginX);
+    s_MoreRows = CountMore(marginY);
+    s_TileCount = (6 + 2 * s_MoreRows) * (21 + 4 * s_MoreColumns);
+}
+
+#define TILES (&s_Tiles)
+#define TILE_COUNT s_TileCount
+#define TILE_ROWS (6 + 2 * s_MoreRows)
+#define TILE_COLUMNS(count) ((count) + 2 * s_MoreColumns)
+#define TILE_LEFT(x) ((x) - 48.0f * s_MoreColumns)
+#define TILE_TOP (-48.0f * s_MoreRows)
+#else
+#define TILES g_ScreenBreak.work
+#define TILE_COUNT 0x7E
+#define TILE_ROWS 6
+#define TILE_COLUMNS(count) (count)
+#define TILE_LEFT(x) (x)
+#define TILE_TOP 0.0f
+#endif
 
 void ScreenBreak_FadeOut(void)
 {
@@ -103,23 +151,20 @@ void ScreenBreak_UpdateQuads(void)
             alpha = 0;
         g_ScreenBreak.noiseAlpha = alpha;
     }
-    for (i = 0; i < 126; i++) {
-        if (g_ScreenBreak.work->delay[i] < g_ScreenBreak.totalFrames / 2) {
-            g_ScreenBreak.work->red[i] -= 0x20;
-            g_ScreenBreak.work->green[i] -= 0x20;
-            g_ScreenBreak.work->blue[i] -= 0x20;
+    for (i = 0; i < TILE_COUNT; i++) {
+        if (TILES->delay[i] < g_ScreenBreak.totalFrames / 2) {
+            TILES->red[i] -= 0x20;
+            TILES->green[i] -= 0x20;
+            TILES->blue[i] -= 0x20;
         }
         if (g_ScreenBreak.holdFrames < g_ScreenBreak.frame) {
             // Original bug: divides by 0 in the last frame. The PSP allows that, a PC does not.
-            alpha = g_ScreenBreak.work->alpha[i] -
-                    g_ScreenBreak.work->alpha[i] / (g_ScreenBreak.duration - g_ScreenBreak.frame);
+            alpha = TILES->alpha[i] - TILES->alpha[i] / (g_ScreenBreak.duration - g_ScreenBreak.frame);
             if (alpha < 0)
                 alpha = 0;
-            g_ScreenBreak.work->alpha[i] = alpha;
-            Vfpu_Vec3Add(
-                &g_ScreenBreak.work->rotation[i], &g_ScreenBreak.work->rotation[i], &g_ScreenBreak.work->spin[i]);
-            Vfpu_Vec3Add(
-                &g_ScreenBreak.work->position[i], &g_ScreenBreak.work->position[i], &g_ScreenBreak.work->velocity[i]);
+            TILES->alpha[i] = alpha;
+            Vfpu_Vec3Add(&TILES->rotation[i], &TILES->rotation[i], &TILES->spin[i]);
+            Vfpu_Vec3Add(&TILES->position[i], &TILES->position[i], &TILES->velocity[i]);
         }
     }
 }
@@ -254,46 +299,45 @@ static inline float ScreenV(float x)
 }
 
 #define NEXT_A                                                                                                         \
-    g_ScreenBreak.work->delay[n] = Random_Next() & 7;                                                                  \
+    TILES->delay[n] = Random_Next() & 7;                                                                               \
     pos.x += 48.0f;                                                                                                    \
     n++;
 #define NEXT_B                                                                                                         \
-    g_ScreenBreak.work->delay[n++] = Random_Next() & 7;                                                                \
+    TILES->delay[n++] = Random_Next() & 7;                                                                             \
     pos.x += 48.0f;
 #define INIT_QUAD(X)                                                                                                   \
     {                                                                                                                  \
-        Vfpu_Vec3Add((Vec3 *)&g_ScreenBreak.work->quads[n].v[0].x, &pos, &c.v[0]);                                     \
-        Vfpu_Vec3Add((Vec3 *)&g_ScreenBreak.work->quads[n].v[1].x, &pos, &c.v[1]);                                     \
-        Vfpu_Vec3Add((Vec3 *)&g_ScreenBreak.work->quads[n].v[2].x, &pos, &c.v[2]);                                     \
-        Vfpu_Vec3Add((Vec3 *)&g_ScreenBreak.work->quads[n].v[3].x, &pos, &c.v[3]);                                     \
-        g_ScreenBreak.work->quads[n].v[0].u = ScreenU(g_ScreenBreak.work->quads[n].v[0].x);                            \
-        g_ScreenBreak.work->quads[n].v[0].v = ScreenV(g_ScreenBreak.work->quads[n].v[0].y);                            \
-        g_ScreenBreak.work->quads[n].v[1].u = ScreenU(g_ScreenBreak.work->quads[n].v[1].x);                            \
-        g_ScreenBreak.work->quads[n].v[1].v = ScreenV(g_ScreenBreak.work->quads[n].v[1].y);                            \
-        g_ScreenBreak.work->quads[n].v[2].u = ScreenU(g_ScreenBreak.work->quads[n].v[2].x);                            \
-        g_ScreenBreak.work->quads[n].v[2].v = ScreenV(g_ScreenBreak.work->quads[n].v[2].y);                            \
-        g_ScreenBreak.work->quads[n].v[3].u = ScreenU(g_ScreenBreak.work->quads[n].v[3].x);                            \
-        g_ScreenBreak.work->quads[n].v[3].v = ScreenV(g_ScreenBreak.work->quads[n].v[3].y);                            \
-        g_ScreenBreak.work->quads[n].v[0].color = g_ScreenBreak.work->quads[n].v[1].color =                            \
-            g_ScreenBreak.work->quads[n].v[2].color = g_ScreenBreak.work->quads[n].v[3].color = -1;                    \
-        g_ScreenBreak.work->alpha[n] = g_ScreenBreak.work->red[n] = g_ScreenBreak.work->green[n] =                     \
-            g_ScreenBreak.work->blue[n] = 255;                                                                         \
-        Vfpu_Vec3Copy(&g_ScreenBreak.work->position[n], &pos);                                                         \
-        Vfpu_Vec3Sub(&g_ScreenBreak.work->velocity[n], &g_ScreenBreak.work->position[n], &center);                     \
-        Vfpu_Vec3Normalize(&g_ScreenBreak.work->velocity[n], &g_ScreenBreak.work->velocity[n]);                        \
-        Vfpu_Vec3Scale(&g_ScreenBreak.work->velocity[n], &g_ScreenBreak.work->velocity[n], 5.0f);                      \
-        g_ScreenBreak.work->rotation[n].x = 0.0f;                                                                      \
-        g_ScreenBreak.work->rotation[n].y = 0.0f;                                                                      \
-        g_ScreenBreak.work->rotation[n].z = 0.0f;                                                                      \
-        g_ScreenBreak.work->spin[n].x = Random_FloatSigned() * 0.15f * 2.0f;                                           \
-        g_ScreenBreak.work->spin[n].y = Random_FloatSigned() * 0.15f * 2.0f;                                           \
-        g_ScreenBreak.work->spin[n].z = Random_FloatSigned() * 0.15f * 2.0f;                                           \
-        g_ScreenBreak.work->scale[n].x = 1.0f;                                                                         \
-        g_ScreenBreak.work->scale[n].y = 1.0f;                                                                         \
-        g_ScreenBreak.work->scale[n].z = 1.0f;                                                                         \
-        Vfpu_Mat4Identity(&g_ScreenBreak.work->matrices[n]);                                                           \
+        Vfpu_Vec3Add((Vec3 *)&TILES->quads[n].v[0].x, &pos, &c.v[0]);                                                  \
+        Vfpu_Vec3Add((Vec3 *)&TILES->quads[n].v[1].x, &pos, &c.v[1]);                                                  \
+        Vfpu_Vec3Add((Vec3 *)&TILES->quads[n].v[2].x, &pos, &c.v[2]);                                                  \
+        Vfpu_Vec3Add((Vec3 *)&TILES->quads[n].v[3].x, &pos, &c.v[3]);                                                  \
+        TILES->quads[n].v[0].u = ScreenU(TILES->quads[n].v[0].x);                                                      \
+        TILES->quads[n].v[0].v = ScreenV(TILES->quads[n].v[0].y);                                                      \
+        TILES->quads[n].v[1].u = ScreenU(TILES->quads[n].v[1].x);                                                      \
+        TILES->quads[n].v[1].v = ScreenV(TILES->quads[n].v[1].y);                                                      \
+        TILES->quads[n].v[2].u = ScreenU(TILES->quads[n].v[2].x);                                                      \
+        TILES->quads[n].v[2].v = ScreenV(TILES->quads[n].v[2].y);                                                      \
+        TILES->quads[n].v[3].u = ScreenU(TILES->quads[n].v[3].x);                                                      \
+        TILES->quads[n].v[3].v = ScreenV(TILES->quads[n].v[3].y);                                                      \
+        TILES->quads[n].v[0].color = TILES->quads[n].v[1].color = TILES->quads[n].v[2].color =                         \
+            TILES->quads[n].v[3].color = -1;                                                                           \
+        TILES->alpha[n] = TILES->red[n] = TILES->green[n] = TILES->blue[n] = 255;                                      \
+        Vfpu_Vec3Copy(&TILES->position[n], &pos);                                                                      \
+        Vfpu_Vec3Sub(&TILES->velocity[n], &TILES->position[n], &center);                                               \
+        Vfpu_Vec3Normalize(&TILES->velocity[n], &TILES->velocity[n]);                                                  \
+        Vfpu_Vec3Scale(&TILES->velocity[n], &TILES->velocity[n], 5.0f);                                                \
+        TILES->rotation[n].x = 0.0f;                                                                                   \
+        TILES->rotation[n].y = 0.0f;                                                                                   \
+        TILES->rotation[n].z = 0.0f;                                                                                   \
+        TILES->spin[n].x = Random_FloatSigned() * 0.15f * 2.0f;                                                        \
+        TILES->spin[n].y = Random_FloatSigned() * 0.15f * 2.0f;                                                        \
+        TILES->spin[n].z = Random_FloatSigned() * 0.15f * 2.0f;                                                        \
+        TILES->scale[n].x = 1.0f;                                                                                      \
+        TILES->scale[n].y = 1.0f;                                                                                      \
+        TILES->scale[n].z = 1.0f;                                                                                      \
+        Vfpu_Mat4Identity(&TILES->matrices[n]);                                                                        \
         Vfpu_Vec4Set(&t, pos.x, pos.y, pos.z, 0.0f);                                                                   \
-        Vfpu_Mat4Translate(&g_ScreenBreak.work->matrices[n], &g_ScreenBreak.work->matrices[n], &t);                    \
+        Vfpu_Mat4Translate(&TILES->matrices[n], &TILES->matrices[n], &t);                                              \
         X                                                                                                              \
     }
 
@@ -303,21 +347,24 @@ void ScreenBreak_InitQuads(void)
     Vec3 pos, center;
     Vec4A t;
     int row, col, n;
+#ifdef CCC_PORT
+    FitTiles();
+#endif
     memcpy(&c, &g_BreakQuadCorners, sizeof(c));
     pos.x = 0.0f;
-    pos.y = 0.0f;
+    pos.y = TILE_TOP;
     pos.z = 0.0f;
     center.x = 240.0f;
     center.y = 136.0f;
     center.z = 0.0f;
     n = 0;
-    for (row = 0; row < 6; row++) {
-        pos.x = 24.0f;
-        for (col = 0; col < 10; col++)
+    for (row = 0; row < TILE_ROWS; row++) {
+        pos.x = TILE_LEFT(24.0f);
+        for (col = 0; col < TILE_COLUMNS(10); col++)
             INIT_QUAD(NEXT_A)
         pos.y += 24.0f;
-        pos.x = 0.0f;
-        for (col = 0; col < 11; col++)
+        pos.x = TILE_LEFT(0.0f);
+        for (col = 0; col < TILE_COLUMNS(11); col++)
             INIT_QUAD(NEXT_B)
         pos.y += 24.0f;
     }
@@ -336,6 +383,9 @@ void ScreenBreak_DrawQuads(int arg0)
     if (!(g_ScreenBreak.flags & SCREEN_BREAK_ACTIVE) || !(g_ScreenBreak.flags & SCREEN_BREAK_READY) ||
         !g_ScreenBreak.work)
         return;
+#ifdef CCC_PORT
+    Label_Place(LABEL_WHOLE);
+#endif
     savedStatus = (Addr)sceGuGetAllStatus();
     sceGuSetAllStatus(0);
     at.x = 0.0f;
@@ -370,42 +420,42 @@ void ScreenBreak_DrawQuads(int arg0)
     sceGuTexImage(0, 0x100, 0x80, 0x100, g_ScreenBreak.texture);
     sceGuScissor(0, 0, 0x1E0, 0x110);
     sceGuEnable(GU_TEXTURE);
-    sceKernelDcacheWritebackRange(g_ScreenBreak.work->quads, 0x2F40);
-    sceGuDrawArrayN(GU_TRIANGLE_STRIP, (void *)GU_VERTEX_TEXTURED, 4, 0x7E, 0, g_ScreenBreak.work->quads);
+    sceKernelDcacheWritebackRange(TILES->quads, TILE_COUNT * sizeof(ScreenBreakQuad));
+    sceGuDrawArrayN(GU_TRIANGLE_STRIP, (void *)GU_VERTEX_TEXTURED, 4, TILE_COUNT, 0, TILES->quads);
     sceGuDisable(GU_TEXTURE);
     sceGuSetStatus(GU_FRAGMENT_2X, 1);
     sceGuBlendFunc(GU_ADD, GU_DOUBLE_SRC_ALPHA, GU_FIXED, 0, -1);
     if (!(g_ScreenBreak.flags & SCREEN_BREAK_FADING)) {
-        struct ColorVertex *vertex = (struct ColorVertex *)sceGuGetMemory(0x2760);
+        struct ColorVertex *vertex = (struct ColorVertex *)sceGuGetMemory(TILE_COUNT * 5 * sizeof(struct ColorVertex));
         int count = 0;
         int i;
         struct ColorVertex *p;
         int vertIndex = 0;
-        for (i = 0; i < 0x7E; i++) {
-            vertex[vertIndex].x = g_ScreenBreak.work->quads[i].v[0].x;
-            vertex[vertIndex].y = g_ScreenBreak.work->quads[i].v[0].y;
+        for (i = 0; i < TILE_COUNT; i++) {
+            vertex[vertIndex].x = TILES->quads[i].v[0].x;
+            vertex[vertIndex].y = TILES->quads[i].v[0].y;
             vertex[vertIndex].z = 0.0f;
-            vertex[vertIndex].color = ((unsigned int)g_ScreenBreak.work->alpha[i] << 24) | rgb;
+            vertex[vertIndex].color = ((unsigned int)TILES->alpha[i] << 24) | rgb;
             vertIndex++;
-            vertex[vertIndex].x = g_ScreenBreak.work->quads[i].v[1].x;
-            vertex[vertIndex].y = g_ScreenBreak.work->quads[i].v[1].y;
+            vertex[vertIndex].x = TILES->quads[i].v[1].x;
+            vertex[vertIndex].y = TILES->quads[i].v[1].y;
             vertex[vertIndex].z = 0.0f;
-            vertex[vertIndex].color = ((unsigned int)g_ScreenBreak.work->alpha[i] << 24) | rgb;
+            vertex[vertIndex].color = ((unsigned int)TILES->alpha[i] << 24) | rgb;
             vertIndex++;
-            vertex[vertIndex].x = g_ScreenBreak.work->quads[i].v[3].x;
-            vertex[vertIndex].y = g_ScreenBreak.work->quads[i].v[3].y;
-            vertex[vertIndex].color = ((unsigned int)g_ScreenBreak.work->alpha[i] << 24) | rgb;
+            vertex[vertIndex].x = TILES->quads[i].v[3].x;
+            vertex[vertIndex].y = TILES->quads[i].v[3].y;
+            vertex[vertIndex].color = ((unsigned int)TILES->alpha[i] << 24) | rgb;
             vertex[vertIndex].z = 0.0f;
             vertIndex++;
-            vertex[vertIndex].x = g_ScreenBreak.work->quads[i].v[2].x;
-            vertex[vertIndex].y = g_ScreenBreak.work->quads[i].v[2].y;
+            vertex[vertIndex].x = TILES->quads[i].v[2].x;
+            vertex[vertIndex].y = TILES->quads[i].v[2].y;
             vertex[vertIndex].z = 0.0f;
-            vertex[vertIndex].color = ((unsigned int)g_ScreenBreak.work->alpha[i] << 24) | rgb;
+            vertex[vertIndex].color = ((unsigned int)TILES->alpha[i] << 24) | rgb;
             vertIndex++;
-            vertex[vertIndex].x = g_ScreenBreak.work->quads[i].v[0].x;
-            vertex[vertIndex].y = g_ScreenBreak.work->quads[i].v[0].y;
+            vertex[vertIndex].x = TILES->quads[i].v[0].x;
+            vertex[vertIndex].y = TILES->quads[i].v[0].y;
             vertex[vertIndex].z = 0.0f;
-            vertex[vertIndex].color = ((unsigned int)g_ScreenBreak.work->alpha[i] << 24) | rgb;
+            vertex[vertIndex].color = ((unsigned int)TILES->alpha[i] << 24) | rgb;
             vertIndex++;
             count++;
         }
@@ -415,6 +465,9 @@ void ScreenBreak_DrawQuads(int arg0)
     sceGuSetMatrix(GU_MATRIX_PROJECTION, &m3);
     sceGuSetMatrix(GU_MATRIX_VIEW, EffectCamera_GetView(&m4));
     sceGuSetAllStatus((void *)savedStatus);
+#ifdef CCC_PORT
+    Label_Place(LABEL_MIDDLE);
+#endif
 }
 
 typedef struct InitShardsCorner {
@@ -688,55 +741,50 @@ void ScreenBreak_BuildQuadMatrices(int arg0)
     Mat44A matrix;
     int i = 0;
     memcpy(points, g_BreakQuadPoints, sizeof(points));
-    for (; i < 0x7E; i++) {
-        Vfpu_Mat4Identity(&g_ScreenBreak.work->matrices[i]);
-        g_ScreenBreak.work->quads[i].v[0].color = g_ScreenBreak.work->quads[i].v[1].color =
-            g_ScreenBreak.work->quads[i].v[2].color = g_ScreenBreak.work->quads[i].v[3].color =
-                (g_ScreenBreak.work->alpha[i] & 0xFF) << 24 | (g_ScreenBreak.work->blue[i] & 0xFF) << 16 |
-                (g_ScreenBreak.work->green[i] & 0xFF) << 8 | (g_ScreenBreak.work->red[i] & 0xFF);
-        Mat4_ScaleRow0((Mat4 *)&g_ScreenBreak.work->matrices[i], (Vec4A *)&g_ScreenBreak.work->matrices[i],
-            g_ScreenBreak.work->scale[i].x);
-        Mat4_ScaleRow1(
-            (Mat4 *)&g_ScreenBreak.work->matrices[i], &g_ScreenBreak.work->matrices[i], g_ScreenBreak.work->scale[i].y);
-        Mat4_ScaleRow2(
-            (Mat4 *)&g_ScreenBreak.work->matrices[i], &g_ScreenBreak.work->matrices[i], g_ScreenBreak.work->scale[i].z);
-        Mat4_RotateYXZ((Mat4 *)&g_ScreenBreak.work->matrices[i], (Mat4 *)&g_ScreenBreak.work->matrices[i],
-            g_ScreenBreak.work->rotation[i].x, g_ScreenBreak.work->rotation[i].y, g_ScreenBreak.work->rotation[i].z);
-        Vfpu_Vec4Set(&center, g_ScreenBreak.work->position[i].x, g_ScreenBreak.work->position[i].y,
-            g_ScreenBreak.work->position[i].z, 0.0f);
-        Vfpu_Mat4Translate(&g_ScreenBreak.work->matrices[i], &g_ScreenBreak.work->matrices[i], &center);
+    for (; i < TILE_COUNT; i++) {
+        Vfpu_Mat4Identity(&TILES->matrices[i]);
+        TILES->quads[i].v[0].color = TILES->quads[i].v[1].color = TILES->quads[i].v[2].color =
+            TILES->quads[i].v[3].color = (TILES->alpha[i] & 0xFF) << 24 | (TILES->blue[i] & 0xFF) << 16 |
+                                         (TILES->green[i] & 0xFF) << 8 | (TILES->red[i] & 0xFF);
+        Mat4_ScaleRow0((Mat4 *)&TILES->matrices[i], (Vec4A *)&TILES->matrices[i], TILES->scale[i].x);
+        Mat4_ScaleRow1((Mat4 *)&TILES->matrices[i], &TILES->matrices[i], TILES->scale[i].y);
+        Mat4_ScaleRow2((Mat4 *)&TILES->matrices[i], &TILES->matrices[i], TILES->scale[i].z);
+        Mat4_RotateYXZ((Mat4 *)&TILES->matrices[i], (Mat4 *)&TILES->matrices[i], TILES->rotation[i].x,
+            TILES->rotation[i].y, TILES->rotation[i].z);
+        Vfpu_Vec4Set(&center, TILES->position[i].x, TILES->position[i].y, TILES->position[i].z, 0.0f);
+        Vfpu_Mat4Translate(&TILES->matrices[i], &TILES->matrices[i], &center);
         Vfpu_Mat4Identity(&matrix);
         matrix.m[3][0] = points[0].x;
         matrix.m[3][1] = points[0].y;
         matrix.m[3][2] = points[0].z;
-        Vfpu_Mat4Mul(&matrix, &g_ScreenBreak.work->matrices[i], &matrix);
-        g_ScreenBreak.work->quads[i].v[0].x = matrix.m[3][0];
-        g_ScreenBreak.work->quads[i].v[0].y = matrix.m[3][1];
-        g_ScreenBreak.work->quads[i].v[0].z = matrix.m[3][2];
+        Vfpu_Mat4Mul(&matrix, &TILES->matrices[i], &matrix);
+        TILES->quads[i].v[0].x = matrix.m[3][0];
+        TILES->quads[i].v[0].y = matrix.m[3][1];
+        TILES->quads[i].v[0].z = matrix.m[3][2];
         Vfpu_Mat4Identity(&matrix);
         matrix.m[3][0] = points[1].x;
         matrix.m[3][1] = points[1].y;
         matrix.m[3][2] = points[1].z;
-        Vfpu_Mat4Mul(&matrix, &g_ScreenBreak.work->matrices[i], &matrix);
-        g_ScreenBreak.work->quads[i].v[1].x = matrix.m[3][0];
-        g_ScreenBreak.work->quads[i].v[1].y = matrix.m[3][1];
-        g_ScreenBreak.work->quads[i].v[1].z = matrix.m[3][2];
+        Vfpu_Mat4Mul(&matrix, &TILES->matrices[i], &matrix);
+        TILES->quads[i].v[1].x = matrix.m[3][0];
+        TILES->quads[i].v[1].y = matrix.m[3][1];
+        TILES->quads[i].v[1].z = matrix.m[3][2];
         Vfpu_Mat4Identity(&matrix);
         matrix.m[3][0] = points[2].x;
         matrix.m[3][1] = points[2].y;
         matrix.m[3][2] = points[2].z;
-        Vfpu_Mat4Mul(&matrix, &g_ScreenBreak.work->matrices[i], &matrix);
-        g_ScreenBreak.work->quads[i].v[2].x = matrix.m[3][0];
-        g_ScreenBreak.work->quads[i].v[2].y = matrix.m[3][1];
-        g_ScreenBreak.work->quads[i].v[2].z = matrix.m[3][2];
+        Vfpu_Mat4Mul(&matrix, &TILES->matrices[i], &matrix);
+        TILES->quads[i].v[2].x = matrix.m[3][0];
+        TILES->quads[i].v[2].y = matrix.m[3][1];
+        TILES->quads[i].v[2].z = matrix.m[3][2];
         Vfpu_Mat4Identity(&matrix);
         matrix.m[3][0] = points[3].x;
         matrix.m[3][1] = points[3].y;
         matrix.m[3][2] = points[3].z;
-        Vfpu_Mat4Mul(&matrix, &g_ScreenBreak.work->matrices[i], &matrix);
-        g_ScreenBreak.work->quads[i].v[3].x = matrix.m[3][0];
-        g_ScreenBreak.work->quads[i].v[3].y = matrix.m[3][1];
-        g_ScreenBreak.work->quads[i].v[3].z = matrix.m[3][2];
+        Vfpu_Mat4Mul(&matrix, &TILES->matrices[i], &matrix);
+        TILES->quads[i].v[3].x = matrix.m[3][0];
+        TILES->quads[i].v[3].y = matrix.m[3][1];
+        TILES->quads[i].v[3].z = matrix.m[3][2];
     }
 }
 

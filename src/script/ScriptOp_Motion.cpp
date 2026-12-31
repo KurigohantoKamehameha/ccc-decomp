@@ -13,6 +13,12 @@
 #include "game/force_inline.h"
 #ifdef CCC_PORT
 #include "reading.h"
+#include "text_lines.h"
+#define TASK_TEXT(task) ((char *)TextLines_Get(&(task)))
+#define TASK_WRAP(scroll) TextLines_GetWrap((scroll)->wrap)
+#else
+#define TASK_TEXT(task) ((char *)(task).data)
+#define TASK_WRAP(scroll) (scroll)->wrap
 #endif
 
 FORCE_INLINE void SetResult(Script *script, int value)
@@ -142,8 +148,8 @@ FORCE_INLINE void RestartText(Script *script, int i, int &count)
 #ifdef CCC_PORT
     Reading_StartText((char *)script->owner->tasks[i].data);
 #endif
-    Text_Parse(
-        (char *)script->owner->tasks[i].data, scroll->width, scroll->height, scroll->wrap, -1, 0, &count, 0, 0, 0, 10);
+    Text_Parse(TASK_TEXT(script->owner->tasks[i]), scroll->width, scroll->height, TASK_WRAP(scroll), -1, 0, &count, 0,
+        0, 0, 10);
     SetResult(script, count);
 }
 
@@ -322,9 +328,9 @@ FORCE_INLINE void GetWiderTextWidth(Script *script, int &other, int &width, int 
     scroll = (TextScroll *)task->param;
     otherScroll = (TextScroll *)tasks[other].param;
     if (scroll && otherScroll) {
-        Text_Parse((char *)task->data, scroll->width, scroll->height, scroll->wrap, -1, &width, 0, 0, 0, 0, 10);
-        Text_Parse((char *)script->owner->tasks[other].data, otherScroll->width, otherScroll->height, otherScroll->wrap,
-            -1, &otherWidth, 0, 0, 0, 0, 10);
+        Text_Parse(TASK_TEXT(*task), scroll->width, scroll->height, TASK_WRAP(scroll), -1, &width, 0, 0, 0, 0, 10);
+        Text_Parse(TASK_TEXT(script->owner->tasks[other]), otherScroll->width, otherScroll->height,
+            TASK_WRAP(otherScroll), -1, &otherWidth, 0, 0, 0, 0, 10);
         int isWider = otherWidth < width;
         next = script->pc + 3;
         script->res2 = isWider ? (script->res = width) : (script->res = otherWidth);

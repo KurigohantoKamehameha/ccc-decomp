@@ -64,6 +64,9 @@ void NextObjective_Draw(char *objective)
             Layout_Draw(layout);
             const char *fontPart = s_font_01;
             Pos2W pos = Scaled(*(((Pos2W *)&g_LayoutTextScale)), 0.5f);
+#ifdef CCC_PORT
+            WidePlace left(LABEL_BOTTOM_LEFT);
+#endif
             Layout_DrawTextNamed(
                 layout, fontPart, (const Vec2 *)((Pos2W *)&g_LayoutTextScale), text, (const Vec2 *)&pos, 0, 3, -1, 0);
         }

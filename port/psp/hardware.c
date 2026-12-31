@@ -39,6 +39,30 @@
 // A thing at the edge of the screen that is this wide spans it. Others belong to the side where they begin.
 #define SPREAD_WIDTH 400
 #define RIGHT_HALF 200
+#define MENU_HEADING_END 40
+#define MENU_HINT_LEFT 170
+#define MENU_CORNER_TOP 238
+#define MENU_CORNER_LEFT 290
+#define MENU_BUTTONS_TOP 250
+#define MENU_BUTTONS_LEFT 200
+#define MENU_BOX_TOP 84
+#define MENU_COLUMN_LEFT 300
+#define MENU_NUMBERS_LEFT 412
+#define MENU_LIST_LEFT 200
+#define MENU_LIST_RIGHT 460
+#define MENU_LINE_LEFT 100
+#define MENU_LINE_RIGHT 472
+#define MENU_LINE_HEIGHT 10
+#define MENU_TITLE_HEIGHT 70
+#define LEAST_CHARACTER_HEIGHT 200
+// The window of a dialogue gets wider between its text and the pattern at its right end.
+#define WINDOW_LEFT 160
+#define WINDOW_RIGHT 384
+// A bar behind words may slide this far from the edges. In the last columns at its ends the colour changes no more than this.
+#define BAR_EDGE 16
+#define BAR_COLUMNS 5
+#define ROW_REACH 24
+#define SMOOTH_STEP 24
 // The frame, in points of the PSP's screen
 #define FRAME_CELL 17.0f
 #define FRAME_LINE 0.5f
@@ -98,6 +122,7 @@ typedef struct Texture {
     int usedAt;
     // Whether a part of it lets nothing through, and whether that has only one colour
     int isChecked, isOpaque, isPlain;
+    uint32_t color;
     // The picture comes from a texture pack.
     int isReplaced;
     // Letters a texture pack is not used for. They are sharpened, to go with everything it makes finer.
@@ -153,12 +178,18 @@ typedef struct Thing {
     // Whether all of it was opaque, and the lowest strength of its colours
     int isOpaque;
     int alpha, light;
+    // Whether it has only one colour, and whether its left and right end can go on with their last column
+    int isPlain, isSmooth;
+    uint32_t color;
+    int hasColor;
 } Thing;
 
 static Thing s_Thing;
 static int s_IsThingNew;
 // The step has a page whose sides are taken by a frame.
 static int s_HasPage;
+// The same for the background of the menu, which has no frame
+static int s_HasMenuPage;
 // What the texture of the current shape is read from
 static Level s_Level;
 static Fetch s_Fetch;
@@ -571,7 +602,7 @@ static void UsePictureEdges(const Picture *picture)
     edges->textureY = picture->marginY;
     edges->textureWidth = picture->usedWidth;
     edges->textureHeight = picture->usedHeight;
-    if (picture->isCopy || picture->width == SCREEN_STRIDE)
+    if ((picture->isCopy || picture->width == SCREEN_STRIDE) && s_Thing.place != LABEL_WHOLE)
         edges->kind = EDGE_BY_TEXTURE;
 }
 
@@ -952,6 +983,17 @@ static void CoverMargin(GraphicsVertex *list, int count, Edges *edges)
     }
 }
 
+static int IsNear(uint32_t a, uint32_t b)
+{
+    int i;
+    for (i = 0; i < 32; i += 8) {
+        const int change = (int)(a >> i & 255) - (int)(b >> i & 255);
+        if (change > SMOOTH_STEP || change < -SMOOTH_STEP)
+            return 0;
+    }
+    return 1;
+}
+
 // Looks at the part of the texture that is used. That is only done again when it changes.
 static const Texture *CheckTexture(const GraphicsVertex *list, int count)
 {
@@ -975,6 +1017,7 @@ static const Texture *CheckTexture(const GraphicsVertex *list, int count)
     s_Texture->isChecked = s_Texture->isOpaque = s_Texture->isPlain = 1;
     memcpy(s_Texture->checkedParts, box, sizeof(box));
     first = s_Fetch(&s_Level, box[0] < limits[0] ? box[0] : 0, box[1] < limits[1] ? box[1] : 0);
+    s_Texture->color = first;
     for (y = box[1]; y < box[3] && (s_Texture->isOpaque || s_Texture->isPlain); y++) {
         for (x = box[0]; x < box[2]; x++) {
             const uint32_t color = s_Fetch(&s_Level, x, y);
@@ -1010,11 +1053,61 @@ static int FollowMovie(void)
     return s_MovieLight;
 }
 
+// From -1 at the left end of a bar to 1 at the right one
+static int GetBarPart(float x)
+{
+    return x <= BAR_EDGE ? -1 : x >= SCREEN_WIDTH - BAR_EDGE ? 1 : 0;
+}
+
+// The picture has to end with the bar, and nothing but soft changes may be there.
+static int IsEndSmooth(const GraphicsVertex *vertex, int side)
+{
+    const int column = side < 0 ? 0 : s_Level.width - 1;
+    int x, y;
+    if (vertex->u != (side < 0 ? 0 : s_Level.width) || s_Level.width < BAR_COLUMNS)
+        return 0;
+    for (y = 0; y < s_Level.height; y++) {
+        for (x = 1; x < BAR_COLUMNS; x++) {
+            if (!IsNear(s_Fetch(&s_Level, column, y), s_Fetch(&s_Level, column - side * x, y)))
+                return 0;
+        }
+    }
+    return 1;
+}
+
+static void NoteColors(const GraphicsVertex *list)
+{
+    int i;
+    const Texture *texture = s_Next.shade.hasTexture && s_Texture ? CheckTexture(list, s_Next.vertexCount) : 0;
+    const uint32_t color = texture ? texture->color : 0xFFFFFFFF;
+    if (s_Next.shade.hasTexture && !texture)
+        s_Thing.isPlain = s_Thing.isSmooth = 0;
+    if (texture) {
+        s_Thing.isPlain &= texture->isPlain;
+        for (i = 0; i < s_Next.vertexCount && s_Thing.isSmooth && !texture->isPlain; i++) {
+            const int side = GetBarPart(list[i].x - s_MarginX);
+            s_Thing.isSmooth = !side || IsEndSmooth(&list[i], side);
+        }
+    }
+    s_Thing.isPlain &= !s_Thing.hasColor || s_Thing.color == color;
+    s_Thing.color = color;
+    s_Thing.hasColor = 1;
+}
+
+static int IsMenu(void)
+{
+    return s_Thing.place >= LABEL_MENU && s_Thing.place <= LABEL_MENU_BOX;
+}
+
 static void NotePicture(void)
 {
     const GraphicsVertex *list = &s_Step->vertices.list[s_Next.firstVertex];
     int i;
-    if (!s_Next.vertexCount || !s_Thing.isOpaque)
+    if (!s_Next.vertexCount)
+        return;
+    if (s_Thing.place == LABEL_PICTURE || IsMenu())
+        NoteColors(list);
+    if (!s_Thing.isOpaque)
         return;
     // A movie is drawn in a few stripes of the same texture.
     if (s_Thing.place == LABEL_MOVIE) {
@@ -1059,20 +1152,55 @@ static void NoteLight(void)
     s_Light = (s_Light * (255 - alpha) + light * alpha) / 255;
 }
 
+// From -1 at the left part of a window to 1 at the right one
+static float GetWindowPart(float x)
+{
+    const float part = (x - WINDOW_LEFT) * 2 / (WINDOW_RIGHT - WINDOW_LEFT) - 1;
+    return part < -1 ? -1 : part > 1 ? 1 : part;
+}
+
+// Every rectangle of a bar has six corners.
+static void MoveBar(GraphicsVertex *list, int count, const Edges *edges)
+{
+    int i, k;
+    if (edges->bar == BAR_TITLE) {
+        for (i = 0; i < count; i++)
+            list[i].x += (GetBarPart(list[i].x - edges->x) > 0 ? 2 * (edges->moveX + edges->barShift) : 0) - edges->barShift;
+        return;
+    }
+    for (i = 0; i + 6 <= count; i += 6) {
+        int isEnd = 0;
+        for (k = i; k < i + 6; k++) {
+            const int end = GetBarPart(list[k].x - edges->x);
+            const int longer = end > 0 ? edges->moveX + edges->barShift : end < 0 ? edges->barShift - edges->moveX : 0;
+            isEnd = end ? end * longer : isEnd;
+            list[k].x += longer - edges->barShift;
+            list[k].u += edges->bar == BAR_PLAIN ? 0 : longer;
+        }
+        // The filter knows the width of the piece from this.
+        for (k = i; k < i + 6 && isEnd && edges->bar == BAR_SHARP; k++)
+            list[k].fog += isEnd;
+    }
+}
+
 static void MoveVertices(GraphicsVertex *list, int count, const Edges *edges)
 {
     int i;
     if (edges->stretchX || edges->stretchY) {
         for (i = 0; i < count; i++) {
-            list[i].x += (list[i].x - edges->x - SCREEN_WIDTH / 2) * 2 * edges->stretchX / SCREEN_WIDTH;
+            list[i].x += (list[i].x - edges->x - SCREEN_WIDTH / 2) * 2 * edges->stretchX / SCREEN_WIDTH + edges->moveX;
             list[i].y += (list[i].y - edges->y - SCREEN_HEIGHT / 2) * 2 * edges->stretchY / SCREEN_HEIGHT;
         }
+        return;
+    }
+    if (edges->bar) {
+        MoveBar(list, count, edges);
         return;
     }
     if (!edges->moveX && !edges->moveY)
         return;
     for (i = 0; i < count; i++) {
-        list[i].x += edges->isSpreadX && list[i].x < edges->x + SCREEN_WIDTH / 2 ? -edges->moveX : edges->moveX;
+        list[i].x += edges->isWindow ? GetWindowPart(list[i].x - edges->x) * edges->moveX : edges->isSpreadX && list[i].x < edges->x + SCREEN_WIDTH / 2 ? -edges->moveX : edges->moveX;
         list[i].y += edges->isSpreadY && list[i].y < edges->y + SCREEN_HEIGHT / 2 ? -edges->moveY : edges->moveY;
     }
 }
@@ -1080,7 +1208,7 @@ static void MoveVertices(GraphicsVertex *list, int count, const Edges *edges)
 // Limits move along, unless they are those of the whole picture.
 static void MoveLimits(GraphicsDraw *draw, const Edges *edges)
 {
-    if (!edges->isSpreadX && (draw->left > 0 || draw->right < SCREEN_WIDTH + 2 * edges->x)) {
+    if (!edges->isSpreadX && !edges->isWindow && (draw->left > 0 || draw->right < SCREEN_WIDTH + 2 * edges->x)) {
         draw->left += edges->moveX;
         draw->right += edges->moveX;
     }
@@ -1090,45 +1218,77 @@ static void MoveLimits(GraphicsDraw *draw, const Edges *edges)
     }
 }
 
-static void StretchThing(int x, int y)
+static void StretchThingBy(int x, int y, int moveX)
 {
     Edges move = {0};
     int i;
     move.x = s_MarginX;
     move.y = s_MarginY;
+    move.moveX = moveX;
     move.stretchX = x;
     move.stretchY = y;
     MoveVertices(&s_Step->vertices.list[s_Thing.firstVertex], s_Step->vertices.count - s_Thing.firstVertex, &move);
     for (i = s_Thing.firstPart; i < s_Step->partCount; i++) {
         s_Step->parts[i].shape.edges.stretchX = x;
         s_Step->parts[i].shape.edges.stretchY = y;
+        s_Step->parts[i].shape.edges.moveX = moveX;
     }
+}
+
+static void StretchThing(int x, int y)
+{
+    StretchThingBy(x, y, 0);
+}
+
+// How far a part of a dialogue goes to the side. What reaches both edges of the PSP's screen has been taken care of.
+static int GetDialogueMove(float left, float right)
+{
+    if (left <= COVER_EDGE && right >= SCREEN_WIDTH - COVER_EDGE)
+        return 0;
+    return s_Thing.place == LABEL_BOTTOM && left + right >= SCREEN_WIDTH ? s_MarginX : -s_MarginX;
+}
+
+static void ApplyMove(const Edges *move)
+{
+    int i;
+    MoveVertices(&s_Step->vertices.list[s_Thing.firstVertex], s_Step->vertices.count - s_Thing.firstVertex, move);
+    for (i = s_Thing.firstCommand; i < s_Step->commandCount; i++) {
+        if (s_Step->commands[i].kind == GRAPHICS_DRAW)
+            MoveLimits(&s_Step->commands[i].as.draw, move);
+    }
+    for (i = s_Thing.firstPart; i < s_Step->partCount; i++) {
+        s_Step->parts[i].shape.edges.moveX = move->moveX;
+        s_Step->parts[i].shape.edges.moveY = move->moveY;
+        s_Step->parts[i].shape.edges.isSpreadX = move->isSpreadX;
+        s_Step->parts[i].shape.edges.isSpreadY = move->isSpreadY;
+        s_Step->parts[i].shape.edges.isWindow = move->isWindow;
+    }
+}
+
+static void MoveThingBy(int x)
+{
+    Edges move = {0};
+    move.x = s_MarginX;
+    move.y = s_MarginY;
+    move.moveX = x;
+    ApplyMove(&move);
 }
 
 static void MoveThing(float left, float top, float right, float bottom)
 {
+    const int isDialogue = s_Thing.place >= LABEL_BOTTOM && s_Thing.place <= LABEL_TOP;
     Edges move = {0};
-    int i;
     move.x = s_MarginX;
     move.y = s_MarginY;
     move.isSpreadY = s_Thing.place == LABEL_AROUND;
-    move.isSpreadX = move.isSpreadY || right - left >= SPREAD_WIDTH;
-    move.moveX = s_Thing.place == LABEL_BOTTOM || s_Thing.place == LABEL_TOP ? 0 : move.isSpreadX || left >= RIGHT_HALF ? s_MarginX : -s_MarginX;
+    move.isWindow = s_Thing.place == LABEL_BOTTOM && left < WINDOW_LEFT && right > WINDOW_RIGHT;
+    move.isSpreadX = !isDialogue && (move.isSpreadY || right - left >= SPREAD_WIDTH);
+    move.moveX = move.isWindow || move.isSpreadX ? s_MarginX : isDialogue ? GetDialogueMove(left, right) : left >= RIGHT_HALF ? s_MarginX : -s_MarginX;
     if (s_Thing.place == LABEL_TOP)
         move.moveY = -s_MarginY;
     else
-        move.moveY = move.isSpreadY || s_Thing.place == LABEL_BOTTOM || top + bottom >= SCREEN_HEIGHT ? s_MarginY : -s_MarginY;
-    MoveVertices(&s_Step->vertices.list[s_Thing.firstVertex], s_Step->vertices.count - s_Thing.firstVertex, &move);
-    for (i = s_Thing.firstCommand; i < s_Step->commandCount; i++) {
-        if (s_Step->commands[i].kind == GRAPHICS_DRAW)
-            MoveLimits(&s_Step->commands[i].as.draw, &move);
-    }
-    for (i = s_Thing.firstPart; i < s_Step->partCount; i++) {
-        s_Step->parts[i].shape.edges.moveX = move.moveX;
-        s_Step->parts[i].shape.edges.moveY = move.moveY;
-        s_Step->parts[i].shape.edges.isSpreadX = move.isSpreadX;
-        s_Step->parts[i].shape.edges.isSpreadY = move.isSpreadY;
-    }
+        move.moveY = move.isSpreadY || isDialogue || top + bottom >= SCREEN_HEIGHT ? s_MarginY : -s_MarginY;
+    ApplyMove(&move);
 }
 
 // A layer that does not hide the scene, but ends where the PSP's screen did. Plain colours go on into the margin instead.
@@ -1141,18 +1301,48 @@ static int IsEffect(float left, float top, float right, float bottom)
     return s_MarginY ? isDown && right - left >= LEAST_EFFECT_WIDTH : isAcross && bottom - top >= LEAST_EFFECT_HEIGHT;
 }
 
-// Light and shade over the whole scene. What is drawn on top of a page belongs to that page.
-static int IsLight(float left, float top, float right, float bottom)
+// Light and shade over the scene. What is drawn on top of a page belongs to that page.
+static int IsLight(void)
 {
-    return !s_HasPage && s_Next.blend > GRAPHICS_BLEND_ALPHA && left <= COVER_EDGE && top <= COVER_EDGE &&
-        right >= SCREEN_WIDTH - COVER_EDGE && bottom >= SCREEN_HEIGHT - COVER_EDGE;
+    return !s_HasPage && s_Next.blend > GRAPHICS_BLEND_ALPHA;
 }
 
-// Decoration along the upper or lower edge, from one side to the other
+// Decoration along the upper or lower edge from one side to the other
 static int IsBand(float left, float top, float right, float bottom)
 {
     return s_Thing.place == LABEL_PICTURE && s_Shape.edges.kind == EDGE_NONE && !s_HasPage && s_MarginX && left <= COVER_EDGE &&
         right >= SCREEN_WIDTH - COVER_EDGE && bottom - top < LEAST_EFFECT_HEIGHT && (top <= COVER_EDGE || bottom >= SCREEN_HEIGHT - COVER_EDGE);
+}
+
+// A bar behind words, or a line under them, from one side to the other
+static int IsBar(float left, float top, float right, float bottom)
+{
+    return (s_Thing.place == LABEL_PICTURE || IsMenu()) && s_Shape.edges.kind == EDGE_NONE && !s_HasPage && s_MarginX &&
+        s_Thing.hasColor && s_Thing.isSmooth &&
+        left <= BAR_EDGE && (right >= SCREEN_WIDTH - BAR_EDGE || (s_HasMenuPage && s_Thing.isPlain && left <= 0)) && right - left <= SCREEN_WIDTH + BAR_EDGE && bottom - top < LEAST_EFFECT_HEIGHT;
+}
+
+static void StretchBar(int isShifted, int isTitle)
+{
+    Edges move = {0};
+    int i;
+    move.x = s_MarginX;
+    move.y = s_MarginY;
+    move.moveX = s_MarginX + BAR_EDGE;
+    move.barShift = isShifted ? s_MarginX : 0;
+    for (i = s_Thing.firstCommand; i < s_Step->commandCount; i++) {
+        GraphicsDraw *draw = &s_Step->commands[i].as.draw;
+        if (s_Step->commands[i].kind != GRAPHICS_DRAW)
+            continue;
+        move.bar = isTitle ? BAR_TITLE : s_Thing.isPlain ? BAR_PLAIN : draw->shade.sharpens ? BAR_SHARP : BAR_PICTURE;
+        draw->clampsU |= !s_Thing.isPlain && !isTitle;
+        MoveVertices(&s_Step->vertices.list[draw->firstVertex], draw->vertexCount, &move);
+    }
+    for (i = s_Thing.firstPart; i < s_Step->partCount; i++) {
+        s_Step->parts[i].shape.edges.bar = isTitle ? BAR_TITLE : s_Thing.isPlain ? BAR_PLAIN : s_Step->parts[i].shape.isSharp ? BAR_SHARP : BAR_PICTURE;
+        s_Step->parts[i].shape.edges.moveX = move.moveX;
+        s_Step->parts[i].shape.edges.barShift = move.barShift;
+    }
 }
 
 // The frame comes with the effect and goes with it, but does not flash like it.
@@ -1174,11 +1364,65 @@ static void FollowEffect(void)
     s_EffectWanted = 0;
 }
 
+// One colour over everything has no edge that would need a frame.
+static int IsPlainPage(float left, float top, float right, float bottom)
+{
+    return s_Thing.place == LABEL_PICTURE && s_Thing.isPlain && s_Thing.hasColor && s_Shape.edges.kind == EDGE_NONE && !s_HasPage && left <= COVER_EDGE &&
+        top <= COVER_EDGE && right >= SCREEN_WIDTH - COVER_EDGE && bottom >= SCREEN_HEIGHT - COVER_EDGE;
+}
+
+// Headings are at the left, and beside them and in the lower corner there is something for the right. High pictures there are characters.
+static int GetMenuMove(float left, float top, float right, float bottom)
+{
+    const int isCharacter = !s_Thing.isPlain && bottom - top >= LEAST_CHARACTER_HEIGHT;
+    return isCharacter && left >= RIGHT_HALF ? s_MarginX : Hardware_GetMenuMove(left, (top + bottom) / 2, s_Thing.place);
+}
+
+// A row of a list that begins further to the right
+static int IsMenuRow(float left, float right)
+{
+    if (!s_MarginX || left > MENU_LIST_LEFT || (s_Thing.place != LABEL_MENU_LIST && s_Thing.place != LABEL_MENU_NUMBERS))
+        return 0;
+    return right > 2 * SCREEN_WIDTH || (s_Thing.isPlain && right >= MENU_LIST_RIGHT);
+}
+
+static void PlaceInMenu(float left, float top, float right, float bottom)
+{
+    const int isAcross = left <= COVER_EDGE && right >= SCREEN_WIDTH - COVER_EDGE;
+    if (s_Shape.edges.kind == EDGE_BY_PLACE)
+        return;
+    if (isAcross && top <= COVER_EDGE && bottom >= SCREEN_HEIGHT - COVER_EDGE) {
+        StretchThing(s_MarginX, s_MarginY);
+        s_HasMenuPage = 1;
+    } else if (IsBar(left, top, right, bottom)) {
+        StretchBar(IsMenu(), 0);
+    } else if (s_MarginX && left <= MENU_LINE_LEFT && right >= MENU_LINE_RIGHT && bottom - top <= MENU_LINE_HEIGHT) {
+        // A line that begins where it did, but goes on to the right edge
+        const float part = (2 * s_MarginX + BAR_EDGE) / (MENU_LINE_RIGHT - left);
+        StretchThingBy((int)(part * SCREEN_WIDTH / 2), 0, (int)(-s_MarginX + (SCREEN_WIDTH / 2 - left) * part));
+    } else if (s_MarginX && left <= BAR_EDGE && right > 2 * SCREEN_WIDTH) {
+        // The rows of a list. Only the first quarter of their picture shows anything.
+        StretchThing(s_MarginX + s_MarginX / 10 + ROW_REACH, 0);
+    } else if (IsMenuRow(left, right)) {
+        const float part = 2 * s_MarginX / (right > SCREEN_WIDTH ? (right - left) / 4 : right - left);
+        StretchThingBy((int)(part * SCREEN_WIDTH / 2), 0, (int)(-s_MarginX + (SCREEN_WIDTH / 2 - left) * part));
+    } else {
+        MoveThingBy(GetMenuMove(left, top, right, bottom));
+    }
+}
+
+// The title of a page in the menu that is a picture together with the line below it
+static int IsMenuTitle(float left, float top, float right, float bottom)
+{
+    return s_HasMenuPage && s_MarginX && s_Thing.place == LABEL_PICTURE && left <= BAR_EDGE && top <= COVER_EDGE && right >= SCREEN_WIDTH - BAR_EDGE &&
+        bottom <= MENU_TITLE_HEIGHT;
+}
+
 static void FinishThing(void)
 {
     float left = SCREEN_WIDTH, top = SCREEN_HEIGHT, right = 0, bottom = 0;
     int i;
-    if (s_Thing.place == LABEL_MIDDLE || !s_Target || s_Target->width != SCREEN_STRIDE || (!s_MarginX && !s_MarginY) ||
+    if (s_Thing.place == LABEL_MIDDLE || s_Thing.place == LABEL_WHOLE || !s_Target || s_Target->width != SCREEN_STRIDE || (!s_MarginX && !s_MarginY) ||
         s_Thing.firstVertex >= s_Step->vertices.count)
         return;
     for (i = s_Thing.firstVertex; i < s_Step->vertices.count; i++) {
@@ -1189,13 +1433,21 @@ static void FinishThing(void)
         top = y < top ? y : top;
         bottom = y > bottom ? y : bottom;
     }
-    if (s_Thing.place > LABEL_MOVIE)
+    if (IsMenu())
+        PlaceInMenu(left, top, right, bottom);
+    else if (s_Thing.place > LABEL_MOVIE)
         MoveThing(left, top, right, bottom);
+    else if (IsMenuTitle(left, top, right, bottom))
+        StretchBar(1, 1);
+    else if (IsPlainPage(left, top, right, bottom))
+        StretchThing(s_MarginX, s_MarginY);
     else if (IsEffect(left, top, right, bottom)) {
-        if (IsLight(left, top, right, bottom))
+        if (IsLight())
             StretchThing(s_MarginX, s_MarginY);
         else
             DrawEffectFrame();
+    } else if (IsBar(left, top, right, bottom)) {
+        StretchBar(IsMenu(), 0);
     } else if (IsBand(left, top, right, bottom)) {
         StretchThing(s_MarginX, 0);
     } else if (s_Thing.isOpaque && left <= COVER_EDGE && top <= COVER_EDGE && right >= SCREEN_WIDTH - COVER_EDGE &&
@@ -1216,6 +1468,8 @@ static void StartThing(uint32_t label)
     s_Thing.isOpaque = 1;
     s_Thing.alpha = 255;
     s_Thing.light = 0;
+    s_Thing.isPlain = s_Thing.isSmooth = 1;
+    s_Thing.hasColor = 0;
     s_IsThingNew = 1;
 }
 
@@ -1284,7 +1538,7 @@ static void End(void)
     }
     if (s_IsSkipped || (!s_Next.vertexCount && s_PicturesPerStep == 1))
         return;
-    if (s_Thing.place == LABEL_PICTURE || s_Thing.place == LABEL_MOVIE)
+    if (s_Thing.place == LABEL_PICTURE || s_Thing.place == LABEL_MOVIE || IsMenu())
         NotePicture();
     NoteLight();
     if (!s_IsThingNew && last && last->kind == GRAPHICS_DRAW && IsSameDraw(&last->as.draw, &s_Next))
@@ -1785,7 +2039,7 @@ static void Show(const void *frame, int stride, int format)
     Picture *picture = format == GE_FORMAT_5551 ? FindPicture(Address_Of(frame), stride) : 0;
     Step *oldest = s_Before;
     StartThing(0);
-    s_HasPage = 0;
+    s_HasPage = s_HasMenuPage = 0;
     FollowEffect();
     if (picture && !IsStillThere(picture))
         picture = 0;
@@ -1826,6 +2080,16 @@ static const Renderer s_Renderer = {Begin, End, Keep, Flush, DrawTriangle, DrawS
 int Hardware_IsOn(void)
 {
     return s_IsOn;
+}
+
+int Hardware_GetMenuMove(float x, float y, int place)
+{
+    const int columnLeft = place == LABEL_MENU ? SCREEN_WIDTH : place == LABEL_MENU_NUMBERS ? MENU_NUMBERS_LEFT : MENU_COLUMN_LEFT;
+    const int isHint = y < MENU_HEADING_END && x >= MENU_HINT_LEFT;
+    const int isInCorner = (y > MENU_CORNER_TOP && x >= MENU_CORNER_LEFT) || (y > MENU_BUTTONS_TOP && x >= MENU_BUTTONS_LEFT);
+    if (place == LABEL_MENU_BOX && y > MENU_BOX_TOP && y < MENU_BUTTONS_TOP)
+        return 0;
+    return isHint || isInCorner || x >= columnLeft ? s_MarginX : -s_MarginX;
 }
 
 void Hardware_GetMargins(int *x, int *y)

@@ -49,6 +49,7 @@
 #include "game/vfpu_funcs.h"
 #ifdef CCC_PORT
 #include "menu_pointer.h"
+#include "wide.h"
 #include "pc_settings.h"
 #endif
 
@@ -858,6 +859,7 @@ static inline void SetNumberColor(OptionMenu *optionMenu, int row, LayoutColor &
 void OptionMenu_Draw(OptionMenu *optionMenu)
 {
 #ifdef CCC_PORT
+    WidePlace page(LABEL_MENU);
     if (PcSettings_Draw(optionMenu))
         return;
 #endif

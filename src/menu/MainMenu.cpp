@@ -66,6 +66,7 @@
 #include "game/vec_copy.h"
 #ifdef CCC_PORT
 #include "menu_pointer.h"
+#include "wide.h"
 #endif
 
 extern "C" {
@@ -845,6 +846,9 @@ static inline int FirstTextOfGroup(int group)
 
 void MainMenu_Draw(MainMenu *menu)
 {
+#ifdef CCC_PORT
+    WidePlace page(LABEL_MENU);
+#endif
     if (menu->equipRequested == 1) {
         Info floor;
         *(AssetSelection *)&floor = SgList_GetCurrent();

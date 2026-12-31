@@ -23,6 +23,16 @@ typedef enum EdgeKind {
     EDGE_BY_TEXTURE
 } EdgeKind;
 
+typedef enum BarKind {
+    BAR_NONE,
+    BAR_PLAIN,
+    BAR_PICTURE,
+    // With the filter for sharp pictures
+    BAR_SHARP,
+    // A title and the line below it. The last piece shows only the line, not quite to its end, and gets wider.
+    BAR_TITLE
+} BarKind;
+
 typedef struct Edges {
     EdgeKind kind;
     // The margins of the target and of the picture it is drawn with, and what of either the PSP uses
@@ -37,6 +47,12 @@ typedef struct Edges {
     int isSpreadX, isSpreadY;
     // It is made larger by so much at each side, so that it covers the margin as well.
     int stretchX, stretchY;
+    // The window of a dialogue: its left part goes by moveX to the left, its right part to the right, and the middle gets wider.
+    int isWindow;
+    // A bar behind words: only its ends reach further, by moveX. Its picture goes on there with its last column.
+    BarKind bar;
+    // In a menu the rest of the bar goes along with the words to the left by this.
+    int barShift;
 } Edges;
 
 // How the renderer turns shapes into vertices of the graphics card.

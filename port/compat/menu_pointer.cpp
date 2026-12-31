@@ -1,4 +1,5 @@
 #include "menu_pointer.h"
+#include "wide.h"
 
 #include "../platform/platform.h"
 #include "game/layout.h"
@@ -379,6 +380,8 @@ void MenuPointer_Update(PadRepeat *pad)
     const Spot *prompt = 0;
     const bool hasBox = s_NewMark.isOnTop;
     Platform_GetPointer(&pointer);
+    if (!hasBox)
+        Wide_FollowMenu(&pointer);
     s_Rows = s_NewRows;
     s_NewRows.count = 0;
     // A box in front has rows of its own.

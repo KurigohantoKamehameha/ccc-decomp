@@ -8,6 +8,16 @@
 #include "game/text_buf_funcs.h"
 #include "game/text_funcs.h"
 #include "game/text_scroll.h"
+#ifdef CCC_PORT
+#include "text_lines.h"
+#define TASK_TEXT TextLines_Get((const RenderTask *)task)
+#define CURSOR_TEXT TextLines_Get((const RenderTask *)renderTask)
+#define TASK_WRAP TextLines_GetWrap(BY_LANGUAGE(scroll->wrap, 80))
+#else
+#define TASK_TEXT ((const char *)task->data)
+#define CURSOR_TEXT renderTask->text
+#define TASK_WRAP scroll->wrap
+#endif
 
 void DialogBox_SetTextLayer(int layer)
 {
@@ -45,8 +55,8 @@ int DialogBox_FindTextEnd(void *script, Item *renderTask, float *x, float *y)
     int length;
     char *expanded;
     char *text;
-    length = Text_Parse(renderTask->text, scroll->width, scroll->height, -1, -1, 0, 0, 0, 0, &length, 10);
-    text = renderTask->text;
+    length = Text_Parse(CURSOR_TEXT, scroll->width, scroll->height, -1, -1, 0, 0, 0, 0, &length, 10);
+    text = (char *)CURSOR_TEXT;
     expanded = TextBuf_Reserve(length + 1);
     expanded = Text_Expand(text, expanded, length + 1);
     Text_Parse(expanded, scroll->width, scroll->height, -1, -1, &endX, &endLine, scroll->charDelay, &lineCount, 0,
@@ -147,17 +157,15 @@ int DialogBox_DrawText(MobLayout *mobLayout, Sub1 *task)
                     if (x || y) {
                         Text_DrawFormatted(task->baseX + (float)(x * 2), task->baseY + (float)(y * 2), task->baseScaleX,
                             task->baseScaleY, scroll->width, scroll->height, scroll->fadeSpan << 8,
-                            scroll->charDelay << 8, scroll->position, BY_LANGUAGE(scroll->wrap, 80),
-                            (const char *)task->data, scroll->align | 0x40, (unsigned int)task->u.c.a << 24, 0,
-                            task->frame, mobLayout->layer, task->priority, 0, 0);
+                            scroll->charDelay << 8, scroll->position, TASK_WRAP, TASK_TEXT, scroll->align | 0x40,
+                            (unsigned int)task->u.c.a << 24, 0, task->frame, mobLayout->layer, task->priority, 0, 0);
                     }
                 }
             }
         }
         Text_DrawFormatted(task->baseX, task->baseY, task->baseScaleX, task->baseScaleY, scroll->width, scroll->height,
-            scroll->fadeSpan << 8, scroll->charDelay << 8, scroll->position, BY_LANGUAGE(scroll->wrap, 80),
-            (const char *)task->data, scroll->align | 0x80, task->u.color, 0, task->frame, mobLayout->layer,
-            task->priority, 0, 0);
+            scroll->fadeSpan << 8, scroll->charDelay << 8, scroll->position, TASK_WRAP, TASK_TEXT, scroll->align | 0x80,
+            task->u.color, 0, task->frame, mobLayout->layer, task->priority, 0, 0);
     } else {
         int layer;
         if (g_DialogTextLayer < g_DialogWindowLayer) {
@@ -166,9 +174,8 @@ int DialogBox_DrawText(MobLayout *mobLayout, Sub1 *task)
             layer = g_DialogTextLayer;
         }
         Text_DrawFormatted(task->baseX, task->baseY, task->baseScaleX, task->baseScaleY, scroll->width, scroll->height,
-            scroll->fadeSpan << 8, scroll->charDelay << 8, scroll->position, BY_LANGUAGE(scroll->wrap, 80),
-            (const char *)task->data, scroll->align | 0x80, task->u.color, 0, task->frame, layer + 1, task->priority, 0,
-            0);
+            scroll->fadeSpan << 8, scroll->charDelay << 8, scroll->position, TASK_WRAP, TASK_TEXT, scroll->align | 0x80,
+            task->u.color, 0, task->frame, layer + 1, task->priority, 0, 0);
     }
     skillIcon = (void *)SkillIcon_Get();
     if (skillIcon) {

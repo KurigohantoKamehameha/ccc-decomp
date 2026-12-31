@@ -4,6 +4,8 @@
 
 #include "label.h"
 
+#include "../platform/platform.h"
+
 // How much more than the PSP's view is seen, as a factor for each direction
 void Wide_GetView(float *x, float *y);
 // The same for what the game has to draw, which is a little more while the camera turns
@@ -21,6 +23,12 @@ public:
 private:
     LabelPlace before;
 };
+// In a page of the menu the pointer means what was moved to where it is.
+void Wide_FollowMenu(PlatformPointer *pointer);
+// The page that is shown now stays in the middle, whatever the menu draws behind it.
+void Wide_ReportPage();
+// A box in front of a menu stays in the middle.
+LabelPlace Wide_FindPopupPlace();
 struct GfxCmd;
 struct MobLayout;
 struct RenderTask;

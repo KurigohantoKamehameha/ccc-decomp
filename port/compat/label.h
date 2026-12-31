@@ -19,14 +19,26 @@ typedef enum LabelPlace {
     LABEL_PICTURE,
     // The same for a movie. The frame gets dark with it.
     LABEL_MOVIE,
-    // It goes to the lower edge of the screen, but not to a side.
+    // The dialogue at the lower edge of the screen: portraits go to their side, and the window reaches from one to the other.
     LABEL_BOTTOM,
-    // The same with the upper edge.
+    // Its text begins at the left.
+    LABEL_BOTTOM_LEFT,
+    // Narration, at the left of the upper edge
     LABEL_TOP,
     // It goes to the nearest edge of the screen.
     LABEL_EDGE,
     // It is pulled apart from its middle, so that it surrounds the screen.
-    LABEL_AROUND
+    LABEL_AROUND,
+    // A page of the menu: its background and its bars reach the edges, and the rest goes to the left or to the right one.
+    LABEL_MENU,
+    // One with a list, whose tabs and last column are at the right end of the rows
+    LABEL_MENU_LIST,
+    // The same with only the numbers at the right, because above the list are values that belong together
+    LABEL_MENU_NUMBERS,
+    // One with a box in the middle
+    LABEL_MENU_BOX,
+    // It fills the picture by itself.
+    LABEL_WHOLE
 } LabelPlace;
 
 // A thing that is new has no earlier place. After the last shape comes a 0; without a name the likeliest one is taken.

@@ -14,6 +14,9 @@
 #include "game/task_funcs.h"
 #include "game/task_globals.h"
 #include "game/tex_bank_funcs.h"
+#ifdef CCC_PORT
+#include "wide.h"
+#endif
 
 extern "C" {
 extern char s_interface_cmn_i_load_txb[UNSIZED], s_interface_cmn_i_load_dat[UNSIZED],
@@ -124,5 +127,8 @@ void LoadScreen_Draw(LoadScreen *screen)
         if (!(screen->flags & LOAD_SCREEN_NO_DELAY) && screen->ticks < LOAD_SCREEN_DELAY)
             return;
     }
+#ifdef CCC_PORT
+    WidePlace edge(LABEL_EDGE);
+#endif
     Mob_Draw(screen->mob->layout, 0.0f, 0.0f, 0);
 }

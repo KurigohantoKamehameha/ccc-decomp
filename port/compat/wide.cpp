@@ -20,6 +20,8 @@ static const float HEIGHT = 272.0f;
 static const int DIALOGUE_LAYOUT = 0x20;
 static const int SENTENCE_LAYOUT = 0x23;
 static const int PLACE_NAME_LAYOUT = 0x24;
+// In points. The text of a dialogue begins further right.
+static const float NARRATION_END = 60.0f;
 // In vertical blanks
 static const int NARRATION_GAP = 10;
 
@@ -63,24 +65,36 @@ WidePlace::~WidePlace()
     s_Place = before;
 }
 
-// Narration has a frame around the whole screen, and its text begins at the top of that.
+static bool IsVisible(const RenderTask *task)
+{
+    return task->type != -1 && (task->flags & RENDER_TASK_SHOWN) && task->color.current.a;
+}
+
+// Narration has a frame around the whole screen, and its text begins at the top of that. On a black screen there is only the text.
 static bool IsNarration(const MobLayout *layout)
 {
     const RenderTask *tasks = (const RenderTask *)layout->parts;
+    bool isAtLeft = false, isInWindow = false;
     for (int i = 0; i < layout->count; i++) {
-        if (tasks[i].type != -1 && (tasks[i].type & 0xFFFF) == RENDER_TASK_SCREEN_FRAME && (tasks[i].flags & RENDER_TASK_SHOWN) &&
-            tasks[i].color.current.a)
+        if (!IsVisible(&tasks[i]))
+            continue;
+        const int type = tasks[i].type & 0xFFFF;
+        if (type == RENDER_TASK_SCREEN_FRAME)
             return true;
+        if (type == RENDER_TASK_DIALOG_TEXT && tasks[i].data) {
+            isAtLeft |= tasks[i].position[0].base < NARRATION_END;
+            isInWindow |= tasks[i].position[0].base >= NARRATION_END;
+        }
     }
-    return false;
+    return isAtLeft && !isInWindow;
 }
 
 static int s_NarratedAt = -NARRATION_GAP;
 
-static LabelPlace PlaceDialogue(const MobLayout *layout)
+static LabelPlace PlaceDialogue(const MobLayout *layout, bool isText)
 {
     if (!IsNarration(layout))
-        return LABEL_BOTTOM;
+        return isText ? LABEL_BOTTOM_LEFT : LABEL_BOTTOM;
     s_NarratedAt = Kernel_GetVblankCount();
     return LABEL_TOP;
 }
@@ -92,7 +106,7 @@ bool Wide_IsNarrating()
 
 LabelPlace Wide_FindPlace(const MobLayout *layout, const RenderTask *task)
 {
-    bool isDialogue = false;
+    bool isDialogue = false, isText = false;
     if (task->type == -1)
         return s_Place;
     switch (task->type & 0xFFFF) {
@@ -106,13 +120,51 @@ LabelPlace Wide_FindPlace(const MobLayout *layout, const RenderTask *task)
         break;
     case RENDER_TASK_DIALOG_TEXT:
     case RENDER_TASK_HIDDEN_TEXT:
+        isText = true;
     case RENDER_TASK_NAME_ICON:
     case RENDER_TASK_PORTRAIT:
     case RENDER_TASK_DIALOG_MOB:
         isDialogue = true;
         break;
     }
-    return !isDialogue ? s_Place : PlaceDialogue(layout);
+    return !isDialogue ? s_Place : PlaceDialogue(layout, isText);
+}
+
+static int s_MenuAt = -NARRATION_GAP, s_PageAt = -NARRATION_GAP;
+
+static LabelPlace s_MenuPlace;
+
+static bool IsMenu(LabelPlace place)
+{
+    return place >= LABEL_MENU && place <= LABEL_MENU_BOX;
+}
+
+static bool IsNew(int time)
+{
+    return Kernel_GetVblankCount() - time < NARRATION_GAP;
+}
+
+void Wide_ReportPage()
+{
+    s_PageAt = Kernel_GetVblankCount();
+}
+
+void Wide_FollowMenu(PlatformPointer *pointer)
+{
+    int marginX, marginY;
+    if (!IsNew(s_MenuAt) || IsNew(s_PageAt))
+        return;
+    Hardware_GetMargins(&marginX, &marginY);
+    const float right = pointer->x - marginX;
+    if (Hardware_GetMenuMove(right, pointer->y, s_MenuPlace) > 0)
+        pointer->x = right;
+    else if (Hardware_GetMenuMove(pointer->x, pointer->y, s_MenuPlace) < 0)
+        pointer->x += marginX;
+}
+
+LabelPlace Wide_FindPopupPlace()
+{
+    return IsMenu(s_Place) ? LABEL_DISPLAY : s_Place;
 }
 
 void *Wide_Mark(void *room)
@@ -131,6 +183,10 @@ bool Wide_Place(const GfxCmd *command)
         return true;
     if (place != LABEL_MIDDLE && PhotoMode_HidesInterface())
         return false;
+    if (IsMenu(place)) {
+        s_MenuAt = Kernel_GetVblankCount();
+        s_MenuPlace = place;
+    }
     if (place == LABEL_MIDDLE && isPicture)
         place = LABEL_PICTURE;
     Label_Place(place == LABEL_DISPLAY ? LABEL_MIDDLE : place);

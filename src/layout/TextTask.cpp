@@ -5,6 +5,10 @@
 #include "game/text_task_funcs.h"
 #ifdef CCC_PORT
 #include "reading.h"
+#include "text_lines.h"
+#define TASK_TEXT ((char *)TextLines_Get(renderTask))
+#else
+#define TASK_TEXT ((char *)(((RenderTask *)renderTask)->data))
 #endif
 
 int TextTask_GetPos(RenderTask *renderTask)
@@ -89,9 +93,8 @@ int TextTask_Update(MobLayout *mobLayout, RenderTask *renderTask)
     if (scroll == 0 || scroll->position == -1)
         return result;
     scroll->position += ((View *)mobLayout)->owner->speed;
-    length = Text_Parse((const char *)(((RenderTask *)renderTask)->data), scroll->width, scroll->height, -1, -1, 0, 0,
-        0, 0, &length, 10);
-    text = (char *)(((RenderTask *)renderTask)->data);
+    length = Text_Parse((const char *)TASK_TEXT, scroll->width, scroll->height, -1, -1, 0, 0, 0, 0, &length, 10);
+    text = TASK_TEXT;
     buf = TextBuf_Reserve(length + 1);
     buf = Text_Expand(text, buf, length + 1);
     Text_Parse(buf, scroll->width, scroll->height, -1, -1, 0, 0, scroll->charDelay, &endTime, 0, 10);

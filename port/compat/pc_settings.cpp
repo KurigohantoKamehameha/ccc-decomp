@@ -4,6 +4,7 @@
 #include "game_text.h"
 #include "label_text.h"
 #include "menu_pointer.h"
+#include "wide.h"
 #include "quick_save.h"
 
 #include "game/gfx_funcs.h"
@@ -785,6 +786,7 @@ static bool IsClickedBeside()
 {
     PlatformPointer pointer;
     Platform_GetPointer(&pointer);
+    Wide_FollowMenu(&pointer);
     const bool isClicked = pointer.isPressed && !s_WasPressed;
     s_WasPressed = pointer.isPressed != 0;
     return isClicked && (pointer.x < LIST_LEFT || pointer.x >= LIST_RIGHT || pointer.y < s_ListPlace ||

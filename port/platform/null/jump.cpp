@@ -36,6 +36,7 @@
 #include "game/script_funcs.h"
 #include "game/script_globals.h"
 #include "game/script_op_funcs.h"
+#include "game/shop_funcs.h"
 #include "game/var_funcs.h"
 #include "game/story_flags.h"
 #include "game/story_vars.h"
@@ -54,6 +55,7 @@ static const char *s_Flags;
 static const char *s_Battles = "";
 
 #define FREE_SCRIPT 31
+#define SHOP_LOADING 120
 #define FIRST_SKILL_CMD 21
 #define SKILL_SLOTS 12
 #define SKILL_COUNT 530
@@ -85,7 +87,7 @@ static const char *s_Battles = "";
 static int s_Scenes[MAX_SCENES];
 static int s_SceneCount;
 static int s_SceneStart;
-static int s_MovieStart, s_Movie;
+static int s_MovieStart, s_Movie, s_ShopStart;
 static int s_SelectStart;
 static int s_Servant;
 static int s_ServantLevel = 1;
@@ -188,6 +190,8 @@ void Jump_ReadArguments(int argc, char **argv)
             sscanf(argv[i + 1], "%d:%d", &s_SceneStart, &s_Scene);
         else if (!strcmp(argv[i], "--select"))
             s_SelectStart = atoi(argv[i + 1]);
+        else if (!strcmp(argv[i], "--shop"))
+            s_ShopStart = atoi(argv[i + 1]);
         else if (!strcmp(argv[i], "--movie"))
             sscanf(argv[i + 1], "%d:%d", &s_MovieStart, &s_Movie);
     }
@@ -653,6 +657,10 @@ int Jump_Update(int frame)
         PrepareSave(s_Progress);
         GoTo(area, entry);
     }
+    if (s_ShopStart && frame == s_ShopStart)
+        Shop_RequestPack();
+    if (s_ShopStart && frame == s_ShopStart + SHOP_LOADING)
+        Shop_Open();
     if (s_MovieStart && frame == s_MovieStart) {
         g_GameState.nextState = 2;
         g_GameState.demoId = s_Movie;

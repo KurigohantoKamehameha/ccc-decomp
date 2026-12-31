@@ -5,6 +5,7 @@
 //   --battle FRAME            fights an enemy of the area
 //   --scene FRAME:NUMBER      plays one of the story scenes of the area and stops after it
 //   --movie FRAME:NUMBER      plays one of the movies
+//   --shop FRAME              opens the shop
 //   --story FILE              plays the scenes listed in a file (area, scene, progress) in one go, from frame --story-from
 //   --story-notes FILE        what the scenes note at each step (progress, f or v, id, value), for the steps that are left out
 //   --money N                 begins with this much money

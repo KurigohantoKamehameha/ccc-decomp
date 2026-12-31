@@ -60,6 +60,7 @@
 
 #ifdef CCC_PORT
 #include "../../port/compat/menu_pointer.h"
+#include "wide.h"
 #endif
 
 extern "C" {
@@ -224,6 +225,9 @@ void StatusMenu_Update(StatusMenu *menu)
 
 void StatusMenu_Draw(StatusMenu *menu)
 {
+#ifdef CCC_PORT
+    WidePlace page(LABEL_MENU);
+#endif
     Layout_Draw(&menu->layout);
     ScreenState *state = &menu->state;
     if (StatusMenu_IsState(state, StatusMenu_UpdateOpen_method) ||

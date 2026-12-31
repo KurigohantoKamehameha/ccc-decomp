@@ -56,6 +56,7 @@
 #include "game/vec.h"
 #ifdef CCC_PORT
 #include "../dialog/small_picture.h"
+#include "wide.h"
 #endif
 
 extern "C" {
@@ -884,6 +885,9 @@ bool SaveMenu_IsState(ScreenState *state, ScreenStateFunc method)
 
 void SaveMenu_Draw(SaveMenu *menu)
 {
+#ifdef CCC_PORT
+    WidePlace page(LABEL_MENU);
+#endif
     if (menu->mode == 4)
         FadeRect_Draw(&menu->fade);
     int *sel = &menu->params.cursor;

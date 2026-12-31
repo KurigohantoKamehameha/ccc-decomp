@@ -50,6 +50,9 @@
 #include "game/vec.h"
 #include "game/vec_copy.h"
 #include "game/vfpu_funcs.h"
+#ifdef CCC_PORT
+#include "wide.h"
+#endif
 
 extern "C" {
 extern const PartId g_ItemMenuParts[7];
@@ -134,6 +137,9 @@ int ItemMenu_IsReady(void)
 
 void ItemMenu_Draw(ItemMenu *itemMenu)
 {
+#ifdef CCC_PORT
+    WidePlace page(LABEL_MENU_LIST);
+#endif
     int i;
     ItemMenu_DrawDetail(itemMenu);
     Layout_Draw(&itemMenu->layout);
