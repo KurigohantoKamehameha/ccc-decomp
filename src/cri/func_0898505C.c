@@ -1,6 +1,7 @@
+#include "game/addr.h"
 struct Block { char bytes[0x100]; };
 struct Coder { int f00; char head[0x100]; };
-extern void *memcpy(void *, const void *, unsigned);
+extern void *memcpy(void *, const void *, UAddr);
 extern int func_089870C4(int, char *, int, char *, int);
 
 long long func_0898505C(struct Coder *coder, char *source, long long size, char *output, long long capacity)

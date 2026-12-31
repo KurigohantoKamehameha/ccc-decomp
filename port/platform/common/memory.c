@@ -5,6 +5,8 @@
 #include <stdlib.h>
 
 #ifdef _WIN32
+#include <windows.h>
+
 #define STRINGIFY_VALUE(value) #value
 #define STRINGIFY(value) STRINGIFY_VALUE(value)
 
@@ -53,8 +55,7 @@ void *Platform_ReserveMemory(uint32_t address, uint32_t size)
 }
 #endif
 
-#if defined(_WIN32) || __SIZEOF_POINTER__ == 4
-// A 64-bit program for Windows is built for low addresses only.
+#if __SIZEOF_POINTER__ == 4
 void *Platform_NewLowMemory(size_t size)
 {
     return calloc(1, size);
@@ -70,6 +71,25 @@ void Platform_DeleteLowMemory(void *memory, size_t size)
 #define LOW_END 0x40000000u
 #define LOW_STEP 0x10000u
 
+#ifdef _WIN32
+void *Platform_NewLowMemory(size_t size)
+{
+    uintptr_t at;
+    for (at = LOW_START; at + size <= LOW_END; at += LOW_STEP) {
+        void *got = VirtualAlloc((void *)at, size, MEM_RESERVE | MEM_COMMIT, PAGE_READWRITE);
+        if (got)
+            return got;
+    }
+    return 0;
+}
+
+void Platform_DeleteLowMemory(void *memory, size_t size)
+{
+    (void)size;
+    if (memory)
+        VirtualFree(memory, 0, MEM_RELEASE);
+}
+#else
 void *Platform_NewLowMemory(size_t size)
 {
     uintptr_t at;
@@ -88,4 +108,5 @@ void Platform_DeleteLowMemory(void *memory, size_t size)
     if (memory)
         munmap(memory, size);
 }
+#endif
 #endif

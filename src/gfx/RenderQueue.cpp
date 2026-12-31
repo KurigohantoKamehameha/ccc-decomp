@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/gfx_funcs.h"
 #include "game/gfx_globals.h"
 #include "game/psp_funcs.h"
@@ -200,7 +201,7 @@ void RenderQueue_Run(int *cmd)
             cmd += 2;
             break;
         case QUEUE_CALLBACK:
-            ((void (*)(int))cmd[1])(cmd[2]);
+            ((void (*)(Addr))cmd[1])(cmd[2]);
             cmd += 3;
             break;
         case QUEUE_AMBIENT:
@@ -213,7 +214,7 @@ void RenderQueue_Run(int *cmd)
             cmd += 2;
             break;
         case QUEUE_CALLBACK_WITH_MATRIX:
-            ((void (*)(int, void *, float))cmd[1])(cmd[2], cmd + 4, ((float *)cmd)[8]);
+            ((void (*)(Addr, void *, float))cmd[1])(cmd[2], cmd + 4, ((float *)cmd)[8]);
             cmd += 12;
             break;
         }

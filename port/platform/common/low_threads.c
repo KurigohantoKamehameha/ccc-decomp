@@ -1,4 +1,4 @@
-// Threads of 64-bit programs on systems with POSIX calls.
+// Threads of 64-bit programs. The game keeps addresses of variables on the stack in 4 bytes, so its stacks have to lie in low memory.
 #define _GNU_SOURCE
 #include "../platform.h"
 
@@ -22,7 +22,6 @@ static void *RunThread(void *argument)
     return 0;
 }
 
-// The game keeps addresses of variables on the stack in 4 bytes, so its stacks have to lie in low memory.
 #define MAX_STACKS 64
 
 static struct {
@@ -71,5 +70,87 @@ int Platform_StartThread(void (*entry)(void *), void *argument, int stackSize)
     }
     pthread_mutex_unlock(&s_StackMutex);
     return isStarted;
+}
+#elif defined(_WIN64)
+#include <process.h>
+#include <stdint.h>
+#include <windows.h>
+
+// Windows does not let a program say where a stack goes, but takes the lowest place that is free. So rooms are held there from the
+// start, and one is given up right before a thread needs it.
+#define ROOM_SIZE 0x100000
+#define ROOM_COUNT 64
+#define ROOMS_START 0x20000000u
+#define LOW_END 0x80000000u
+
+typedef struct ThreadStart {
+    void (*entry)(void *);
+    void *argument;
+    HANDLE hasBegun;
+    int isLow;
+} ThreadStart;
+
+static void *s_Rooms[ROOM_COUNT];
+static SRWLOCK s_RoomLock = SRWLOCK_INIT;
+
+static void HoldRooms(void)
+{
+    int i;
+    for (i = 0; i < ROOM_COUNT; i++) {
+        if (!s_Rooms[i])
+            s_Rooms[i] = VirtualAlloc((void *)(uintptr_t)(ROOMS_START + i * ROOM_SIZE), ROOM_SIZE, MEM_RESERVE, PAGE_NOACCESS);
+    }
+}
+
+__attribute__((constructor)) static void HoldFirstRooms(void)
+{
+    HoldRooms();
+}
+
+static void GiveRoom(void)
+{
+    int i;
+    for (i = 0; i < ROOM_COUNT; i++) {
+        if (s_Rooms[i]) {
+            VirtualFree(s_Rooms[i], 0, MEM_RELEASE);
+            s_Rooms[i] = 0;
+            return;
+        }
+    }
+}
+
+static unsigned __stdcall RunThread(void *argument)
+{
+    ThreadStart *start = argument;
+    const ThreadStart copy = *start;
+    const int isLow = (uintptr_t)&copy < LOW_END;
+    start->isLow = isLow;
+    SetEvent(copy.hasBegun);
+    if (isLow)
+        copy.entry(copy.argument);
+    return 0;
+}
+
+int Platform_StartThread(void (*entry)(void *), void *argument, int stackSize)
+{
+    ThreadStart start = {entry, argument, CreateEvent(0, FALSE, FALSE, 0), 0};
+    int i;
+    if (stackSize > ROOM_SIZE)
+        return 0;
+    AcquireSRWLockExclusive(&s_RoomLock);
+    // Something else may take the place first, but not every time.
+    for (i = 0; i < ROOM_COUNT && !start.isLow; i++) {
+        HANDLE thread;
+        HoldRooms();
+        GiveRoom();
+        thread = (HANDLE)_beginthreadex(0, ROOM_SIZE, RunThread, &start, STACK_SIZE_PARAM_IS_A_RESERVATION, 0);
+        if (!thread)
+            break;
+        WaitForSingleObject(start.hasBegun, INFINITE);
+        CloseHandle(thread);
+    }
+    ReleaseSRWLockExclusive(&s_RoomLock);
+    CloseHandle(start.hasBegun);
+    return start.isLow;
 }
 #endif

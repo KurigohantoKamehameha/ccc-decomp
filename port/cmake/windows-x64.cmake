@@ -8,6 +8,6 @@ set(CMAKE_RC_COMPILER x86_64-w64-mingw32-windres)
 foreach(language C CXX)
     set(CMAKE_${language}_FLAGS_INIT "-mno-ms-bitfields")
 endforeach()
-# The game keeps addresses in 4 bytes, so the program starts low; tools/low_addresses.py does the same for its stacks and memory.
+# The game keeps addresses in 4 bytes, so the program starts low. platform/common/ puts its stacks there too.
 set(CMAKE_EXE_LINKER_FLAGS_INIT "-static -Wl,--disable-dynamicbase,--disable-high-entropy-va,--image-base,0x00400000")
 set(CMAKE_TRY_COMPILE_TARGET_TYPE STATIC_LIBRARY)

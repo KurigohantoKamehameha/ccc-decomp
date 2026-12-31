@@ -17,7 +17,7 @@ extern int criFs_BeginGroup(int p0, int p1)
   func_08972F80(p0, p1);
   if (D_08AF0D00 != 0)
   {
-    ((int (*)(int, int)) D_08AF0D00)(p0, p1);
+    ((int (*)(Addr, Addr)) D_08AF0D00)(p0, p1);
   }
   return 0;
   return 0;

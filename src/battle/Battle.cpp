@@ -2016,7 +2016,7 @@ struct EventActor {
 
 struct DrawCommand {
     int op;
-    REF_FUNCTION(void, callback, (int));
+    REF_FUNCTION(void, callback, (Addr));
     int actor;
 };
 
@@ -2030,7 +2030,7 @@ void BattleEvent_UpdateDisplay(BattleUnit *unit, bool submit)
             Addr actor = (Addr)unit->actor;
             DrawCommand *cmd = (DrawCommand *)*g_RenderQueue;
             cmd->op = 27;
-            cmd->callback = (void (*)(int))BattleUnit_DrawShadow;
+            cmd->callback = (void (*)(Addr))BattleUnit_DrawShadow;
             cmd->actor = actor;
             *g_RenderQueue += sizeof(DrawCommand);
             *(int *)*g_RenderQueue = 0;
