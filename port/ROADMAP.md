@@ -45,7 +45,8 @@ Still to do:
 - [x] Folders where each system expects them, names in UTF-8 and in the exact case, and a portable mode with everything next to the program
 - [x] Every action possible with a gamepad alone and with the keyboard alone
 - [ ] Every action possible with touch, once there is a system that needs it
-- [ ] Texts, buttons and margins that also fit small screens and televisions
+- [x] Texts, buttons and margins that also fit small screens and televisions. Texts are as large as on the PSP, whose screen was smaller than
+      any of today's. For televisions that cut off the edges there is a margin (PC Settings, Display).
 - [x] Runs with the sanitizers of the compiler, which find mistakes that only show on other machines
 - [ ] Automatic builds for each system. Nothing in the build needs the game any more.
   - [x] Linux, without window and sound, with the check for portable code
@@ -62,7 +63,7 @@ Still to do:
 6. [x] English, and changing the language in the game
 7. [ ] Installer; [x] game data out of the executable
 8. [ ] 64-bit, then macOS
-9. [ ] Last polish: achievements, and a preset for the Steam Deck (its screen and buttons)
+9. [ ] Last polish: achievements. [x] On a Steam Deck the first start chooses the full screen and its aspect ratio (not tested on one yet)
 
 Parts of 3 to 6 can be done side by side. PC Settings gets each option when the feature behind it works; there are no options without effect.
 

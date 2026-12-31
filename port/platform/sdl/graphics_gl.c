@@ -1,6 +1,7 @@
 // OpenGL 2.1, for cards that are too old for the newer libraries. It only allows drawing from one thread, but the game has
 // several, so everything it asks for waits in a list until the thread of the window comes by.
 #include "graphics_backend.h"
+#include "graphics_sdl.h"
 #include "movie.h"
 #include "../../settings.h"
 
@@ -554,7 +555,7 @@ static void DrawIntoWindow(void)
     int width, height, shownWidth, shownHeight, i;
     float scale;
     SDL_GetWindowSizeInPixels(s_Window, &width, &height);
-    scale = SDL_min((float)width / s_ShownWidth, (float)height / s_ShownHeight);
+    scale = GraphicsSdl_FitPicture(width, height, s_ShownWidth, s_ShownHeight);
     shownWidth = (int)(s_ShownWidth * scale + 0.5f);
     shownHeight = (int)(s_ShownHeight * scale + 0.5f);
     memset(corners, 0, sizeof(corners));

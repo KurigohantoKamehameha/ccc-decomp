@@ -15,6 +15,8 @@ const GraphicsDevice *GraphicsSdl_Open(SDL_Window **window, GraphicsOptions *opt
 void GraphicsSdl_Close(void);
 // Puts the newest picture into the window, if there is one. Windows belong to the first thread of a program.
 void GraphicsSdl_Update(int isWindowOld);
+// How much larger the picture is shown so that it fits, with the margin for televisions. It always is in the middle.
+float GraphicsSdl_FitPicture(int width, int height, float pictureWidth, float pictureHeight);
 // The picture on the screen; the caller frees it with SDL_free.
 uint32_t *GraphicsSdl_ReadShown(int *width, int *height);
 

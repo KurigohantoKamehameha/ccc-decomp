@@ -269,6 +269,13 @@ int Platform_Ask(const char *text, const char *first, const char *second)
     return button;
 }
 
+int Platform_IsHandheld(void)
+{
+    // Steam says so to every game.
+    const char *deck = SDL_getenv("SteamDeck");
+    return deck && !SDL_strcmp(deck, "1");
+}
+
 int Platform_GetMonitorSize(int *width, int *height)
 {
     const SDL_DisplayMode *mode = SDL_GetDesktopDisplayMode(s_Window ? SDL_GetDisplayForWindow(s_Window) : SDL_GetPrimaryDisplay());
@@ -402,7 +409,7 @@ static float GetWindowScale(int width, int height)
 {
     int marginX, marginY;
     Hardware_GetMargins(&marginX, &marginY);
-    return SDL_min((float)width / (PICTURE_WIDTH + 2 * marginX), (float)height / (PICTURE_HEIGHT + 2 * marginY));
+    return GraphicsSdl_FitPicture(width, height, (float)(PICTURE_WIDTH + 2 * marginX), (float)(PICTURE_HEIGHT + 2 * marginY));
 }
 
 // Only the thread of the window may do this.
@@ -694,10 +701,12 @@ void Platform_UpdatePicture(void)
         GraphicsSdl_Update(s_IsWindowOld);
         s_IsWindowOld = 0;
     } else if (s_IsPictureNew) {
+        const float share = GraphicsSdl_FitPicture(PICTURE_WIDTH, PICTURE_HEIGHT, PICTURE_WIDTH, PICTURE_HEIGHT);
+        const SDL_FRect place = {PICTURE_WIDTH * (1 - share) / 2, PICTURE_HEIGHT * (1 - share) / 2, PICTURE_WIDTH * share, PICTURE_HEIGHT * share};
         s_IsPictureNew = 0;
         SDL_UpdateTexture(s_Texture, 0, s_Picture, PICTURE_WIDTH * 4);
         SDL_RenderClear(s_Renderer);
-        SDL_RenderTexture(s_Renderer, s_Texture, 0, 0);
+        SDL_RenderTexture(s_Renderer, s_Texture, 0, &place);
         SDL_RenderPresent(s_Renderer);
     }
 }

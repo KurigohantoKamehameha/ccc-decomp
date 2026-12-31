@@ -61,6 +61,8 @@ static const Setting s_Settings[SETTING_COUNT] = {
     // Made from the name of the device, or 0 for the one the system uses
     [SETTING_SOUND_DEVICE] = {"sound device", 0, 0, 0x7FFFFFFF},
     [SETTING_SHAPE] = {"aspect ratio", SHAPE_ORIGINAL, SHAPE_ORIGINAL, 4000},
+    // Percent of the screen on each side that a television cuts off
+    [SETTING_MARGIN] = {"margin", 0, 0, 10},
     [SETTING_PLAIN_FRAME] = {"plain frame", 0, 0, 1},
     [SETTING_WAS_ASKED] = {"asked about aspect ratio", 0, 0, 1},
     [SETTING_CAMERA] = {"camera", CAMERA_CONTROL_STICK_AND_MOUSE, CAMERA_CONTROL_BUTTONS, CAMERA_CONTROL_STICK_AND_MOUSE},

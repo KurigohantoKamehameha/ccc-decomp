@@ -1,5 +1,6 @@
 // Vulkan, Direct3D 12 and Metal through SDL's GPU functions.
 #include "graphics_backend.h"
+#include "graphics_sdl.h"
 #include "movie.h"
 #include "../../settings.h"
 
@@ -587,7 +588,7 @@ static void Update(int isWindowOld)
         SDL_SubmitGPUCommandBuffer(commands);
         return;
     }
-    scale = SDL_min((float)width / s_ShownWidth, (float)height / s_ShownHeight);
+    scale = GraphicsSdl_FitPicture(width, height, s_ShownWidth, s_ShownHeight);
     blit.source.texture = s_Images[s_Shown].texture;
     blit.source.w = s_ShownWidth;
     blit.source.h = s_ShownHeight;

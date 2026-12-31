@@ -97,6 +97,7 @@ typedef enum SettingId {
     SETTING_SOUND_DEVICE,
     SETTING_SHAPE,
     SETTING_PLAIN_FRAME,
+    SETTING_MARGIN,
     // Not a row of the PC Settings. The question about the aspect ratio only comes once.
     SETTING_WAS_ASKED,
     SETTING_CAMERA,

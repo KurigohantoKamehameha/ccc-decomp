@@ -373,6 +373,11 @@ int Platform_Ask(const char *text, const char *first, const char *second)
     return -1;
 }
 
+int Platform_IsHandheld(void)
+{
+    return 0;
+}
+
 int Platform_GetMonitorSize(int *width, int *height)
 {
     *width = *height = 0;

@@ -47,7 +47,8 @@ int Platform_Restart(void);
 int Platform_GetChoice(int setting, int index, int *value, char *name, int size);
 // Shows the player's own files of a folder in the file manager.
 void Platform_ShowFolder(PlatformFolder folder);
-
+// Whether this is a machine to hold, with a small screen, buttons and no mouse to answer a window with.
+int Platform_IsHandheld(void);
 // Before the game runs: a question with two answers. Returns 0 for the first, 1 for the second and -1 when nobody is there to answer.
 int Platform_Ask(const char *text, const char *first, const char *second);
 // The size of the monitor the game is on, or 0 when it is not known

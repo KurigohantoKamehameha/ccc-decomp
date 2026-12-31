@@ -115,6 +115,13 @@ void GraphicsSdl_Close(void)
     s_Backend = 0;
 }
 
+float GraphicsSdl_FitPicture(int width, int height, float pictureWidth, float pictureHeight)
+{
+    // The margin is a percentage of the screen on each side.
+    const float share = 1 - Settings_Get(SETTING_MARGIN) / 50.0f;
+    return SDL_min(width / pictureWidth, height / pictureHeight) * share;
+}
+
 void GraphicsSdl_Update(int isWindowOld)
 {
     if (s_Backend)

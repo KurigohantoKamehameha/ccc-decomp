@@ -238,8 +238,8 @@ static const Row s_DisplayRows[] = {
     {KIND_CHOICE, SETTING_MONITOR, {{"モニター", "Monitor"}}, {{"表示するモニターを変更します", "Where the game is shown."}}},
     {KIND_CHOICE, SETTING_SIZE, {{"解像度", "Resolution"}}, {{"画面の大きさを変更します", "The size of window or screen."}}, s_Sizes, COUNT(s_Sizes)},
     {KIND_CHOICE, SETTING_SHAPE, {{"画面比率", "Aspect ratio"}}, {{"１６：９がこのゲーム本来の比率です", "16:9 is the original."}}, s_Shapes, COUNT(s_Shapes)},
-    {KIND_CHOICE, SETTING_PLAIN_FRAME, {{"余白", "Frame"}}, {{"ムービーやメニューの周りの表示です", "Around movies and menus."}}, s_Frames, COUNT(s_Frames)},
     {KIND_CHOICE, SETTING_VSYNC, {{"垂直同期", "VSync"}}, {{"画面のちらつきを防ぎます", "Prevents tearing."}}, s_OffOn, COUNT(s_OffOn)},
+    {KIND_BAR, SETTING_MARGIN, {{"テレビ用の余白", "TV margin"}}, {{"画面の端が切れるときに使います", "If a TV cuts off the edges."}}, 0, BAR_STEPS},
     {KIND_BAR, SETTING_BRIGHTNESS, {{"明るさ", "Brightness"}}, {{"画面の明るさを変更します", "Of the picture."}}, 0, BAR_STEPS},
 };
 static const Row s_GraphicsRows[] = {
@@ -248,6 +248,7 @@ static const Row s_GraphicsRows[] = {
     {KIND_CHOICE, SETTING_SMOOTHS_DISTANCE, {{"遠景を滑らかに", "Smooth distance"}}, {{"次の場所から有効になります", "From the next area on."}}, s_OffOn, COUNT(s_OffOn)},
     {KIND_CHOICE, SETTING_SHARPENS, {{"文字と２Ｄをくっきり", "Sharp text and 2D"}}, {{"拡大した文字と絵の輪郭を整えます", "Cleaner edges when enlarged."}}, s_OffOn, COUNT(s_OffOn)},
     {KIND_CHOICE, SETTING_REDRAWS_MOVIES, {{"ムービーをきれいに", "Redrawn movies"}}, {{"Ａｎｉｍｅ４Ｋで描き直します", "Clean lines with Anime4K."}}, s_OffOn, COUNT(s_OffOn)},
+    {KIND_CHOICE, SETTING_PLAIN_FRAME, {{"余白", "Frame"}}, {{"ムービーやメニューの周りの表示です", "Around movies and menus."}}, s_Frames, COUNT(s_Frames)},
     {KIND_CHOICE, SETTING_TEXTURE_PACK, {{"テクスチャパック", "Texture pack"}}, {{"次の起動から有効になります", "From the next start on."}}, s_OffOn, COUNT(s_OffOn)},
 };
 static const Row s_PerformanceRows[] = {

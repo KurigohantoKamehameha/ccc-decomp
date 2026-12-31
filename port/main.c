@@ -73,6 +73,13 @@ static void AskForShape(void)
     int width, height, answer;
     if (Settings_Get(SETTING_WAS_ASKED) || !Platform_GetMonitorSize(&width, &height))
         return;
+    if (Platform_IsHandheld()) {
+        Settings_Set(SETTING_WINDOW, WINDOW_BORDERLESS);
+        Settings_Set(SETTING_SHAPE, SHAPE_AUTOMATIC);
+        Settings_Set(SETTING_WAS_ASKED, 1);
+        Settings_Save();
+        return;
+    }
     // Some monitors that are sold as 16:9 miss it by a few points.
     if (width * 9 > height * 16 - height / 4 && width * 9 < height * 16 + height / 4)
         return;
