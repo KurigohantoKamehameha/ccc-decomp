@@ -48,6 +48,7 @@
 #define MENU_BOX_TOP 84
 #define MENU_COLUMN_LEFT 300
 #define MENU_NUMBERS_LEFT 412
+#define MENU_VALUES_LEFT 217
 #define MENU_LIST_LEFT 200
 #define MENU_LIST_RIGHT 460
 #define MENU_LINE_LEFT 100
@@ -1319,7 +1320,7 @@ static int IsBar(float left, float top, float right, float bottom)
 {
     return (s_Thing.place == LABEL_PICTURE || IsMenu()) && s_Shape.edges.kind == EDGE_NONE && !s_HasPage && s_MarginX &&
         s_Thing.hasColor && s_Thing.isSmooth &&
-        left <= BAR_EDGE && (right >= SCREEN_WIDTH - BAR_EDGE || ((s_HasMenuPage || s_Thing.place == LABEL_MENU_MIDDLE) && s_Thing.isPlain && left <= COVER_EDGE)) && right - left <= SCREEN_WIDTH + BAR_EDGE && bottom - top < LEAST_EFFECT_HEIGHT;
+        left <= BAR_EDGE && (right >= SCREEN_WIDTH - BAR_EDGE || (s_HasMenuPage && s_Thing.isPlain && left <= 0)) && right - left <= SCREEN_WIDTH + BAR_EDGE && bottom - top < LEAST_EFFECT_HEIGHT;
 }
 
 static void StretchBar(int isShifted, int isTitle)
@@ -1394,10 +1395,10 @@ static void PlaceInMenu(float left, float top, float right, float bottom)
     if (isAcross && top <= COVER_EDGE && bottom >= SCREEN_HEIGHT - COVER_EDGE) {
         StretchThing(s_MarginX, s_MarginY);
         s_HasMenuPage = 1;
-    } else if (IsBar(left, top, right, bottom)) {
-        StretchBar(s_Thing.place != LABEL_MENU_MIDDLE, 0);
     } else if (s_Thing.place == LABEL_MENU_MIDDLE) {
         return;
+    } else if (IsBar(left, top, right, bottom)) {
+        StretchBar(1, 0);
     } else if (s_MarginX && left <= MENU_LINE_LEFT && right >= MENU_LINE_RIGHT && bottom - top <= MENU_LINE_HEIGHT) {
         // A line that begins where it did, but goes on to the right edge
         const float part = (2 * s_MarginX + BAR_EDGE) / (MENU_LINE_RIGHT - left);
@@ -2091,6 +2092,8 @@ int Hardware_GetMenuMove(float x, float y, int place)
     const int isInCorner = (y > MENU_CORNER_TOP && x >= MENU_CORNER_LEFT) || (y > MENU_BUTTONS_TOP && x >= MENU_BUTTONS_LEFT);
     if (place == LABEL_MENU_MIDDLE)
         return 0;
+    if (place == LABEL_MENU_VALUES && y < MENU_CORNER_TOP)
+        return y >= MENU_HEADING_END && x >= MENU_VALUES_LEFT ? 0 : -s_MarginX;
     if (place == LABEL_MENU_BOX && y > MENU_BOX_TOP && y < MENU_BUTTONS_TOP)
         return 0;
     return isHint || isInCorner || x >= columnLeft ? s_MarginX : -s_MarginX;

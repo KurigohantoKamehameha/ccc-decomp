@@ -792,7 +792,8 @@ static bool IsClickedBeside()
 {
     PlatformPointer pointer;
     Platform_GetPointer(&pointer);
-    Wide_FollowMenu(&pointer);
+    if (!IsTable() && !s_IsListOpen)
+        Wide_FollowMenu(&pointer);
     const bool isClicked = pointer.isPressed && !s_WasPressed;
     s_WasPressed = pointer.isPressed != 0;
     return isClicked && (pointer.x < LIST_LEFT || pointer.x >= LIST_RIGHT || pointer.y < s_ListPlace ||
@@ -1259,12 +1260,14 @@ static void DrawCell(OptionMenu *menu, int index, const LayoutColor &like)
 
 static void DrawTable(OptionMenu *menu, const LayoutColor &like)
 {
+    WidePlace middle(LABEL_MENU_MIDDLE);
     for (int i = 0; i <= GetPage().rowCount; i++)
         DrawCell(menu, i, like);
 }
 
 static void DrawList(OptionMenu *menu, const Row &row)
 {
+    WidePlace middle(LABEL_MENU_MIDDLE);
     const float bottom = s_ListPlace + GetListRow() * (float)GetListRows();
     const float marked = s_ListPlace + GetListRow() * (float)(s_ListIndex - s_ListTop);
     const int textPriority = LIST_TEXT_PRIORITY - Layout_GetPartPriority(&menu->layout, 0);
@@ -1313,9 +1316,7 @@ bool PcSettings_Draw(OptionMenu *menu)
     Layout_Draw(&menu->layout);
     if (!IsTable())
         Layout_Draw(&menu->layoutB0);
-    if (IsTable()) {
-        DrawTable(menu, like);
-    } else {
+    if (!IsTable()) {
         MenuIndicator_Draw(&menu->indicator);
         DrawRows(menu);
         WriteName(menu, place.x + LABEL_LEFT, place.y + TEXT_BELOW_ROW, TEXT_SIZE,
@@ -1324,6 +1325,9 @@ bool PcSettings_Draw(OptionMenu *menu)
     WriteName(menu, TITLE_LEFT, TITLE_TOP, TITLE_SIZE, GetColor(COLOR_WHITE, like), Get(GetPage().name), false);
     if (s_Index != GetPage().rowCount)
         DrawHelp(menu, Get(GetPage().rows[s_Index].help), like);
+    // Last, because the mouse goes by the place of what was drawn last.
+    if (IsTable())
+        DrawTable(menu, like);
     if (s_IsListOpen)
         DrawList(menu, GetPage().rows[s_Index]);
     return true;

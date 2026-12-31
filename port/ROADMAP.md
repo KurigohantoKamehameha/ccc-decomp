@@ -150,7 +150,8 @@ Characters and drawn pictures are never stretched; only backgrounds, bars and li
 | Display of the dungeon: health, floor, map, next goal | each at its own edge or corner |
 | Battle display | in one piece, because its parts touch each other |
 | Full menus and shop | background, bars and lists over the whole width; words at the left edge, hints, amounts and characters at the right one; boxes in the middle |
-| Options, PC Settings, Secret Garden, list of saves | in the middle, with the background and the bars carried on to the edges |
+| Options, PC Settings | names at the left edge, their values in the middle of the room beside them, the table of buttons in the middle |
+| Secret Garden, list of saves | in the middle, with the background and the bars carried on to the edges |
 | Markers and names above things in the world | follow the 3D view |
 
 - **Movies and full-screen drawings (CGs)** keep their shape and are never cropped or stretched. The rest of the screen shows the grid of the
