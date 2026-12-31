@@ -174,6 +174,11 @@ int sceAtracSetDataAndGetID(const void *data, unsigned int size)
     }
     sound->loaded = size < sound->size ? size : sound->size;
     sound->file = Platform_NewLowMemory(sound->size + CODEC_PADDING);
+    if (!sound->file) {
+        Kernel_Log("no memory for a piece of music");
+        FreeSound(sound);
+        return ERROR_NO_FREE_ID;
+    }
     memcpy(sound->file, data, sound->loaded);
     sound->decodedBlock = -1;
     s_Sounds[id] = sound;

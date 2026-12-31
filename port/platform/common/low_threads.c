@@ -83,13 +83,22 @@ int Platform_StartThread(void (*entry)(void *), void *argument, int stackSize)
 #define ROOMS_START 0x20000000u
 #define LOW_END 0x80000000u
 
-typedef struct ThreadStart {
+// A thread that is done waits for the next one to start: its place would soon belong to something else.
+typedef struct Worker {
     void (*entry)(void *);
     void *argument;
+    HANDLE wake;
+    int isIdle;
+} Worker;
+
+typedef struct ThreadStart {
+    Worker *worker;
     HANDLE hasBegun;
     int isLow;
 } ThreadStart;
 
+static Worker s_Workers[ROOM_COUNT];
+static int s_WorkerCount;
 static void *s_Rooms[ROOM_COUNT];
 static SRWLOCK s_RoomLock = SRWLOCK_INIT;
 
@@ -122,22 +131,36 @@ static void GiveRoom(void)
 static unsigned __stdcall RunThread(void *argument)
 {
     ThreadStart *start = argument;
-    const ThreadStart copy = *start;
-    const int isLow = (uintptr_t)&copy < LOW_END;
+    Worker *worker = start->worker;
+    const int isLow = (uintptr_t)&start < LOW_END;
     start->isLow = isLow;
-    SetEvent(copy.hasBegun);
-    if (isLow)
-        copy.entry(copy.argument);
+    SetEvent(start->hasBegun);
+    while (isLow) {
+        WaitForSingleObject(worker->wake, INFINITE);
+        worker->entry(worker->argument);
+        __atomic_store_n(&worker->isIdle, 1, __ATOMIC_RELEASE);
+    }
     return 0;
 }
 
-int Platform_StartThread(void (*entry)(void *), void *argument, int stackSize)
+static Worker *FindIdleWorker(void)
 {
-    ThreadStart start = {entry, argument, CreateEvent(0, FALSE, FALSE, 0), 0};
     int i;
-    if (stackSize > ROOM_SIZE)
+    for (i = 0; i < s_WorkerCount; i++) {
+        if (__atomic_load_n(&s_Workers[i].isIdle, __ATOMIC_ACQUIRE))
+            return &s_Workers[i];
+    }
+    return 0;
+}
+
+static Worker *NewWorker(void)
+{
+    ThreadStart start = {&s_Workers[s_WorkerCount], 0, 0};
+    int i;
+    if (s_WorkerCount == ROOM_COUNT)
         return 0;
-    AcquireSRWLockExclusive(&s_RoomLock);
+    start.hasBegun = CreateEvent(0, FALSE, FALSE, 0);
+    start.worker->wake = CreateEvent(0, FALSE, FALSE, 0);
     // Something else may take the place first, but not every time.
     for (i = 0; i < ROOM_COUNT && !start.isLow; i++) {
         HANDLE thread;
@@ -149,8 +172,31 @@ int Platform_StartThread(void (*entry)(void *), void *argument, int stackSize)
         WaitForSingleObject(start.hasBegun, INFINITE);
         CloseHandle(thread);
     }
-    ReleaseSRWLockExclusive(&s_RoomLock);
     CloseHandle(start.hasBegun);
-    return start.isLow;
+    if (!start.isLow) {
+        CloseHandle(start.worker->wake);
+        return 0;
+    }
+    s_WorkerCount++;
+    return start.worker;
+}
+
+int Platform_StartThread(void (*entry)(void *), void *argument, int stackSize)
+{
+    Worker *worker;
+    if (stackSize > ROOM_SIZE)
+        return 0;
+    AcquireSRWLockExclusive(&s_RoomLock);
+    worker = FindIdleWorker();
+    if (!worker)
+        worker = NewWorker();
+    if (worker) {
+        worker->entry = entry;
+        worker->argument = argument;
+        worker->isIdle = 0;
+        SetEvent(worker->wake);
+    }
+    ReleaseSRWLockExclusive(&s_RoomLock);
+    return worker != 0;
 }
 #endif

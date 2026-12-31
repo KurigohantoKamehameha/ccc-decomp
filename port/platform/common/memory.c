@@ -3,6 +3,7 @@
 #include "../platform.h"
 
 #include <stdlib.h>
+#include <string.h>
 
 #ifdef _WIN32
 #include <windows.h>
@@ -67,29 +68,88 @@ void Platform_DeleteLowMemory(void *memory, size_t size)
     free(memory);
 }
 #else
-#define LOW_START 0x10000000u
 #define LOW_END 0x40000000u
-#define LOW_STEP 0x10000u
 
 #ifdef _WIN32
-void *Platform_NewLowMemory(size_t size)
+// Drivers fill low memory with their own buffers while the game runs. So the program holds what is free there from the start, in a few
+// large areas, and gives it out itself. What is only held takes no memory.
+#define HELD_START 0x24000000u
+#define UNIT 0x10000u
+#define UNIT_COUNT ((LOW_END - HELD_START) / UNIT)
+#define LEAST_AREA 0x100000u
+
+typedef enum UnitState { UNIT_FOREIGN, UNIT_FREE, UNIT_USED } UnitState;
+
+static uint8_t s_Units[UNIT_COUNT];
+// The first unit of each area. One piece of memory cannot lie in two of them.
+static uint8_t s_IsAreaStart[UNIT_COUNT];
+static SRWLOCK s_UnitLock = SRWLOCK_INIT;
+
+__attribute__((constructor)) static void HoldLowMemory(void)
 {
-    uintptr_t at;
-    for (at = LOW_START; at + size <= LOW_END; at += LOW_STEP) {
-        void *got = VirtualAlloc((void *)at, size, MEM_RESERVE | MEM_COMMIT, PAGE_READWRITE);
-        if (got)
-            return got;
+    uint32_t at = HELD_START, size, i;
+    while (at < LOW_END) {
+        for (size = LOW_END - at; size >= LEAST_AREA; size = size / 2 & ~(UNIT - 1)) {
+            if (VirtualAlloc((void *)(uintptr_t)at, size, MEM_RESERVE, PAGE_NOACCESS))
+                break;
+        }
+        if (size < LEAST_AREA) {
+            at += LEAST_AREA;
+            continue;
+        }
+        s_IsAreaStart[(at - HELD_START) / UNIT] = 1;
+        for (i = 0; i < size / UNIT; i++)
+            s_Units[(at - HELD_START) / UNIT + i] = UNIT_FREE;
+        at += size;
+    }
+}
+
+static uint32_t CountUnits(size_t size)
+{
+    return size ? (uint32_t)((size + UNIT - 1) / UNIT) : 1;
+}
+
+static void *TakeUnits(uint32_t count)
+{
+    uint32_t i, length = 0;
+    for (i = 0; i < UNIT_COUNT; i++) {
+        void *memory;
+        length = s_Units[i] != UNIT_FREE ? 0 : s_IsAreaStart[i] ? 1 : length + 1;
+        if (length < count)
+            continue;
+        memory = (void *)(uintptr_t)(HELD_START + (i + 1 - count) * UNIT);
+        if (!VirtualAlloc(memory, count * UNIT, MEM_COMMIT, PAGE_READWRITE))
+            return 0;
+        memset(&s_Units[i + 1 - count], UNIT_USED, count);
+        return memory;
     }
     return 0;
 }
 
+void *Platform_NewLowMemory(size_t size)
+{
+    void *memory = 0;
+    if (size > LOW_END - HELD_START)
+        return 0;
+    AcquireSRWLockExclusive(&s_UnitLock);
+    memory = TakeUnits(CountUnits(size));
+    ReleaseSRWLockExclusive(&s_UnitLock);
+    return memory;
+}
+
 void Platform_DeleteLowMemory(void *memory, size_t size)
 {
-    (void)size;
-    if (memory)
-        VirtualFree(memory, 0, MEM_RELEASE);
+    if (!memory)
+        return;
+    AcquireSRWLockExclusive(&s_UnitLock);
+    VirtualFree(memory, CountUnits(size) * UNIT, MEM_DECOMMIT);
+    memset(&s_Units[((uintptr_t)memory - HELD_START) / UNIT], UNIT_FREE, CountUnits(size));
+    ReleaseSRWLockExclusive(&s_UnitLock);
 }
 #else
+#define LOW_START 0x10000000u
+#define LOW_STEP 0x10000u
+
 void *Platform_NewLowMemory(size_t size)
 {
     uintptr_t at;
