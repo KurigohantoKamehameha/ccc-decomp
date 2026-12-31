@@ -145,14 +145,6 @@ The numbers behind both pictures are in [docs/PROGRESS.md](docs/PROGRESS.md).
 | [Port](port/README.md) | The port: how it is built, its layers, and how to add a platform |
 | [Notes](docs/NOTES.md) | Findings, session by session |
 
-## Good to know
-
-- **No game data.** This repository has no binaries, assets, generated assembly, compilers or SDK files. You need your
-  own dump of the game. The screenshots here only show the port.
-- **Japanese version first.** The target is the original Japanese release. The English fan translation is kept separate.
-- **Written with AI.** Most of the code and tools are written by AI models, mainly Claude, working with the
-  contributors. A match only counts when the compiled bytes are identical.
-
 ## License
 
 The code and tools are under the GNU General Public License v3.0 or later, see [LICENSE](LICENSE). Fate/Extra CCC and its
