@@ -76,6 +76,9 @@
 #include "game/field_status.h"
 #include "game/actor_kinds.h"
 #include "game/ai_events.h"
+#ifdef CCC_PORT
+#include "quick_save.h"
+#endif
 
 extern "C" {
 extern void *__vec_new(void *, int, int, void *);
@@ -481,6 +484,22 @@ FORCE_INLINE void OpenMainMenu()
     }
 }
 
+#ifdef CCC_PORT
+static bool CanOpenMenu(FieldScene *field)
+{
+    Actor *actor;
+    if (Event_IsActive() || !ScreenFx_IsFadeDone() || !ScreenFx_IsFieldFadeDone() || g_GameState.pauseMode ||
+        Event_Get())
+        return false;
+    if (!(field->flags & FIELD_CONTROLS_ENABLED))
+        return false;
+    if (g_GameState.flags & (GAME_BATTLE_PENDING | GAME_BATTLE_START | GAME_AREA_CHANGE | GAME_MAIN_MENU_LOCKED))
+        return false;
+    actor = Actor_FindByKind(ACTOR_KIND_PLAYER);
+    return actor && !(actor->stateFlags & ACTOR_STATE_BUSY) && (Flag_Get(0x1E) || !Flag_Get(FLAG_MAIN_MENU_LOCKED));
+}
+#endif
+
 FORCE_INLINE void OpenFieldMenu()
 {
     if (g_GameState.flags & GAME_DUNGEON) {
@@ -581,6 +600,9 @@ void FieldScene_Update(Field *fieldArg)
     case FIELD_STATE_RUNNING:
         BgField_UpdateCurrent();
         FieldEffect_RemoveFinished();
+#ifdef CCC_PORT
+        QuickSave_Update(field->areaId, CanOpenMenu(field));
+#endif
         if (!Event_IsActive()) {
             if (ScreenFx_IsFadeDone() && ScreenFx_IsFieldFadeDone() && g_GameState.pauseMode == 0 && !Event_Get()) {
                 Field_UpdateObjectiveTimer();

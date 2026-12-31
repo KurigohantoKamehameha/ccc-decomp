@@ -66,8 +66,13 @@ int Platform_Init(int argc, char **argv)
     Settings_Override(SETTING_RENDERER, RENDERER_SOFTWARE);
     GraphicsSdl_ReadArguments(argc, argv);
 #endif
-    for (i = 1; i < argc; i++)
+    // Its message would be in pictures that are compared; --autosave lets it save.
+    Settings_Override(SETTING_AUTOSAVES, 0);
+    for (i = 1; i < argc; i++) {
         s_IsSkipping |= !strcmp(argv[i], "--skip");
+        if (!strcmp(argv[i], "--autosave"))
+            Settings_Override(SETTING_AUTOSAVES, 1);
+    }
     for (i = 1; i + 1 < argc; i++) {
         if (!strcmp(argv[i], "--frames"))
             s_FramesLeft = atoi(argv[i + 1]);

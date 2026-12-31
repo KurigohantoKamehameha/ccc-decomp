@@ -31,6 +31,9 @@
 #include "game/var_funcs.h"
 #include "game/vec.h"
 #include "game/actor_kinds.h"
+#ifdef CCC_PORT
+#include "quick_save.h"
+#endif
 
 extern "C" {
 extern int g_SnapshotMasterParams;
@@ -207,6 +210,9 @@ void Save_LoadFromDialog(void)
 {
     memcpy(&g_Save, (const void *)(((S1 *)g_SystemDialog)->saveDialog->info + 8), 0x67410);
     Save_ApplyLoaded();
+#ifdef CCC_PORT
+    QuickSave_NoteLoaded();
+#endif
 }
 
 inline int Fix(int v)

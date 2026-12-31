@@ -4,6 +4,15 @@
 
 #include "../platform/platform.h"
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+// The places of the port itself, next to those of the game
+#define SAVE_GAME "NPJH50505"
+#define SAVE_SLOT_AUTO "AUTO"
+#define SAVE_SLOT_QUICK "QUICK"
+
 #define SAVE_TITLE_SIZE 0x80
 #define SAVE_DETAIL_SIZE 0x400
 
@@ -21,5 +30,9 @@ int SaveFile_Write(const char *game, const char *slot, const SaveInfo *info, con
 // A save folder copied from a PSP. The first game's is enough for the bonus this one gives for it.
 int SaveFile_IsPspFolder(const char *game, const char *slot);
 int SaveFile_Remove(const char *game, const char *slot);
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif

@@ -14,7 +14,7 @@
 #define SCREEN_WIDTH 480
 #define SCREEN_HEIGHT 272
 #define SLOT_NAME 20
-#define MAX_SLOTS 100
+#define MAX_SLOTS 102
 #define ROWS 7
 #define ROW_HEIGHT 30
 #define LIST_TOP 34
@@ -65,6 +65,8 @@ typedef enum TextId {
     TEXT_LOAD,
     TEXT_DELETE,
     TEXT_NEW,
+    TEXT_AUTO,
+    TEXT_QUICK,
     TEXT_ASK_SAVE,
     TEXT_ASK_REPLACE,
     TEXT_ASK_LOAD,
@@ -89,6 +91,8 @@ static const char *const s_Texts[TEXT_COUNT][LANGUAGE_COUNT] = {
     [TEXT_LOAD] = {"ロード", "Load"},
     [TEXT_DELETE] = {"削除", "Delete"},
     [TEXT_NEW] = {"新しいデータ", "New data"},
+    [TEXT_AUTO] = {"オートセーブ", "Autosave"},
+    [TEXT_QUICK] = {"クイックセーブ", "Quick save"},
     [TEXT_ASK_SAVE] = {"ここにセーブしますか？", "Save here?"},
     [TEXT_ASK_REPLACE] = {"このデータに上書きしますか？", "Replace this data?"},
     [TEXT_ASK_LOAD] = {"このデータをロードしますか？", "Load this data?"},
@@ -260,6 +264,15 @@ static void DrawKeys(TextId id)
     Overlay_Text(SCREEN_WIDTH - 12 - Overlay_GetTextWidth(12, text), SCREEN_HEIGHT - 17, 300, 16, 12, COLOR_TEXT, text);
 }
 
+static const char *GetName(const Slot *slot)
+{
+    if (!strcmp(slot->name, SAVE_SLOT_AUTO))
+        return GetText(TEXT_AUTO);
+    if (!strcmp(slot->name, SAVE_SLOT_QUICK))
+        return GetText(TEXT_QUICK);
+    return slot->isUsed ? slot->info.title : GetText(TEXT_NEW);
+}
+
 static void DrawList(void)
 {
     const TextId mode = s_Save->mode == SAVE_DATA_LIST_SAVE     ? TEXT_SAVE
@@ -281,7 +294,7 @@ static void DrawList(void)
         Overlay_Fill(8, y, LIST_WIDTH, ROW_HEIGHT - 2, i == s_Chosen ? COLOR_ROW_CHOSEN : COLOR_ROW);
         Overlay_Text(14, y + 7, 30, 16, 14, COLOR_FAINT, number);
         Overlay_Text(38, y + 2, LIST_WIDTH - 34, 14, 12, slot->isUsed ? COLOR_TEXT : COLOR_FAINT,
-            slot->isUsed ? slot->info.title : GetText(TEXT_NEW));
+            GetName(slot));
         if (slot->isUsed && date->year) {
             snprintf(text, sizeof(text), "%04d/%02d/%02d %02d:%02d", date->year, date->month, date->day, date->hour,
                 date->minute);
@@ -398,13 +411,31 @@ static int CompareDates(const PlatformDate *a, const PlatformDate *b)
     return 0;
 }
 
+// The places of the port can be loaded and deleted, but only the port saves there.
+static void AddOwnSlot(const char *name)
+{
+    Slot *slot = &s_Slots[s_SlotCount];
+    memset(slot, 0, sizeof(*slot));
+    snprintf(slot->name, sizeof(slot->name), "%s", name);
+    slot->isUsed = SaveFile_ReadInfo(SAVE_GAME, name, &slot->info);
+    s_SlotCount += slot->isUsed;
+}
+
 static void FindSlots(void)
 {
     const char *name = s_Save->saveNameList;
     int latest = -1;
     int i;
     s_SlotCount = s_Chosen = s_Top = 0;
-    for (i = 0; i < MAX_SLOTS && name[0]; i++, name += SLOT_NAME) {
+    if (s_Save->mode != SAVE_DATA_LIST_SAVE && !strcmp(s_Save->gameName, SAVE_GAME)) {
+        AddOwnSlot(SAVE_SLOT_AUTO);
+        AddOwnSlot(SAVE_SLOT_QUICK);
+    }
+    for (i = 0; i < s_SlotCount; i++) {
+        if (latest < 0 || CompareDates(&s_Slots[i].info.date, &s_Slots[latest].info.date) > 0)
+            latest = i;
+    }
+    for (; s_SlotCount < MAX_SLOTS && name[0]; name += SLOT_NAME) {
         Slot *slot = &s_Slots[s_SlotCount];
         memset(slot, 0, sizeof(*slot));
         snprintf(slot->name, sizeof(slot->name), "%.*s", SLOT_NAME - 1, name);
